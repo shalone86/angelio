@@ -6,13 +6,27 @@ import { CHECKLISTS } from "/js/art-content.js";
 import { readVox } from "/js/vox.js";
 import { readVoxMaterials, usedMaterials } from "./voxmat.js";
 import { voxThumb, voxViewer } from "./voxview.js";
-import { pewVox, dioramaBackdropVox } from "/js/voxwrite.js";
+import { pewVox, dioramaBackdropVox, boxesToVox, ANIMAL_VOX_SCALE } from "/js/voxwrite.js";
+import { ANIMAL_VARIANTS } from "/games/diorama/animals.js"; // (the hub's own copy of Monastery Porter's and Voxel Diorama's animals)
+import { GARDEN_CRITTERS } from "/js/critters.js";
 
 // Pieces the games already draw themselves, ready to download as .vox (to try his people beside them in MagicaVoxel)
 const GAME_PIECES = {
   pew: { make: pewVox, file: "game-pew.vox", label: "Download the game's pew (.vox)", note: "The game's own pew, until you upload yours." },
   backdrop: { make: dioramaBackdropVox, file: "diorama-backdrop-80x12x28.vox", label: "Download starter backdrop (80 × 12 × 28 .vox)", note: "Starter 80 × 12 × 28 guide (each 10 voxels = 1 diorama tile), until you upload yours." },
 };
+/** What an item can hand out: one piece (GAME_PIECES), or every variant of an animal (download: "animal:goat" / "critter:bug"). */
+function gamePieces(it) {
+  const [what, kind] = String(it.download ?? "").split(":");
+  if (!kind) return GAME_PIECES[it.download] ? [GAME_PIECES[it.download]] : [];
+  const list = what === "animal" ? ANIMAL_VARIANTS.filter((a) => a.kind === kind) : what === "critter" ? GARDEN_CRITTERS.filter((c) => c.species === kind) : [];
+  return list.map((a) => {
+    const letter = (a.variant ?? a.option ?? "").toString(), scale = ANIMAL_VOX_SCALE[kind] ?? 2;
+    return { make: () => boxesToVox(a.boxes, { scale }), file: `${kind}-${letter.toLowerCase()}.vox`, letter, name: a.name,
+      label: `Download the game's ${a.name} (${kind} ${letter}) .vox`,
+      note: `The game's ${kind}${list.length > 1 ? "s" : ""}, until you upload yours. Each game unit is ${scale} voxels here.` };
+  });
+}
 function download(bytes, name) {
   const url = URL.createObjectURL(new Blob([bytes], { type: "application/octet-stream" }));
   const a = h("a", { href: url, download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
@@ -193,7 +207,7 @@ async function uploadMany(files) {
 
 function renderDetail() {
   stopViewer();
-  const it = detail, v = art.voxels[it.slug];
+  const it = detail, v = art.voxels[it.slug], pieces = gamePieces(it);
   const stageEl = h("div", { class: "dt-stage" + (v && previewDark ? " dark" : "") });
   const matNote = v ? h("p", { class: "matl-note", text: "Loading model preview…" }) : null;
   let loadedModel = null, currentFps = v?.fps ?? 4;
@@ -210,6 +224,13 @@ function renderDetail() {
     onclick: () => { previewMatl = !previewMatl; matBtn.setAttribute("aria-pressed", String(previewMatl)); startViewer(); } }) : null;
   const darkBtn = v ? h("button", { class: "btn small", type: "button", "aria-pressed": String(previewDark), text: "🌙 Dark stage",
     onclick: () => { previewDark = !previewDark; darkBtn.setAttribute("aria-pressed", String(previewDark)); stageEl.classList.toggle("dark", previewDark); startViewer(); } }) : null;
+  /** The game's own version, turning in the preview (until he uploads his). */
+  function showPiece(pc) {
+    stopViewer();
+    try { viewer = voxViewer(stageEl, readVox(pc.make()), { fps: 4 }); } catch (e) { stageEl.textContent = "Couldn't show it: " + e.message; return; }
+    stageEl.querySelector(".piece-note")?.remove();
+    stageEl.append(h("p", { class: "small muted center piece-note", text: pc.note ?? "The game's own pew, until you upload yours." }));
+  }
   const back = () => { if (history.state?.detail) history.back(); else render(); };
   $("list").replaceChildren(...[ // (a missing piece is left out, not shown as "null")
     h("div", { class: "dt-top" }, [h("button", { class: "btn", type: "button", text: "← Checklist", onclick: back }), h("span", { style: "flex:1" }), tick(it)]),
@@ -225,7 +246,10 @@ function renderDetail() {
         if (!(await window.ask("Remove this model? It's kept in the trash, so Claude can bring it back."))) return;
         try { await studio("/art/vox-delete", { slug: it.slug }); voxCache.delete(it.slug); renderDetail(); } catch (e) { alert("Couldn't remove it: " + e.message); } } }) : null,
     ]),
-    GAME_PIECES[it.download] ? h("div", { class: "cl-more" }, [h("button", { class: "btn", type: "button", text: GAME_PIECES[it.download].label, onclick: () => download(GAME_PIECES[it.download].make(), GAME_PIECES[it.download].file) })]) : null,
+    ...pieces.map((pc) => h("div", { class: "cl-more" }, [
+      pieces.length > 1 && !v && !art.drawings[it.slug] ? h("button", { class: "btn small", type: "button", text: `👁 ${pc.letter}`, "aria-label": `Preview ${pc.name}`, onclick: () => showPiece(pc) }) : null,
+      h("button", { class: "btn", type: "button", text: pc.label, onclick: () => { try { download(pc.make(), pc.file); } catch (e) { alert("Couldn't make it: " + e.message); } } }),
+    ])),
     v && v.frames > 1 ? speedControl(it.slug, v, (n) => { currentFps = n; }) : null,
     h("code", { class: "small muted", text: `${it.slug}.vox` }),
   ].filter(Boolean));
@@ -238,7 +262,7 @@ function renderDetail() {
     startViewer();
   }).catch((e) => { stageEl.textContent = "Couldn't show it: " + e.message; });
   else if (art.drawings[it.slug]) { const c = thumb(art.drawings[it.slug]); c.className = "dt-pixels"; stageEl.replaceChildren(c); }
-  else if (GAME_PIECES[it.download]) { viewer = voxViewer(stageEl, readVox(GAME_PIECES[it.download].make()), { fps: 4 }); stageEl.append(h("p", { class: "small muted center", text: GAME_PIECES[it.download].note ?? "The game's own pew, until you upload yours." })); }
+  else if (pieces.length) showPiece(pieces[0]);
   else stageEl.replaceChildren(h("span", { class: "muted", text: "Nothing here yet. Upload the model from MagicaVoxel, or draw it in pixels." }));
 }
 addEventListener("popstate", () => { if (detail && !tab) render(); });

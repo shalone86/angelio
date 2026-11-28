@@ -20,6 +20,7 @@ import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wi
 import { newGame, tick, welcome, sendAway, ringBell, waiting, brotherInGate, speedOf, starsFor, multOf } from "./porter.js";
 import { PORTERS, porterById, porterOpen } from "./porters.js";
 import { WELCOMES, BUMP_LINES } from "./visitors.js";
+import { houseWords } from "./house.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
 import { createGate, loadModels, MODELS } from "./gate.js";
 
@@ -45,13 +46,13 @@ const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href
 const PORTER_SHORT = { porter: "Br. Porter", "sister-porter": "Sr. Porter", andre: "Br. André", old: "Old Br.", dog: "Dog", sister: "Portress", bell: "Bell", respected: "Respected" };
 
 function viewHome() {
-  const cur = myPorter();
+  const cur = myPorter(), hw = (t) => houseWords(t, cur.nun); // (a sister's house is a convent)
   const dKey = todayKey(), dStage = dailyStage(STAGES, "porter", dKey), dRec = S.dailyRecord(dKey);
   app.innerHTML = `
     <section class="home-head">
       <div class="home-title-wrap">
         <h1 class="home-title">Monastery Porter</h1>
-        <p class="home-sub">Welcome guests at the gate &amp; wait for brothers</p>
+        <p class="home-sub">${hw("Welcome guests at the gate &amp; wait for brothers")}</p>
       </div>
       <span class="demo-chip">🧪 Demo</span>
     </section>
@@ -75,7 +76,7 @@ function viewHome() {
         return open
           ? `<a class="stage card${cls}" href="#/play/${st.id}">
               <div class="stage-top"><span class="stage-icon">${st.icon}</span><span class="stage-tag">${tag}</span></div>
-              <b class="stage-name">${esc(st.name)}</b>
+              <b class="stage-name">${esc(hw(st.name))}</b>
               <span class="stage-stars">${"★".repeat(p.stars)}${"☆".repeat(3 - p.stars)}${best ? ` · ${best}` : " · Ready"}</span></a>`
           : `<div class="stage card locked" aria-disabled="true">
               <div class="stage-top"><span class="stage-icon">🔒</span><span class="stage-tag">Locked</span></div>
@@ -94,7 +95,7 @@ function viewHome() {
             : `<button type="button" class="char-pill locked" data-locked="1" data-locked-name="${esc(p.name)}" data-locked-req="${esc(req)}" title="${esc(req)}"><span>🔒</span><span>${esc(short)}</span></button>`;
         }).join("")}
       </div>
-      <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(cur.blurb)}</p>
+      <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(hw(cur.blurb))}</p>
     </section>
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
@@ -104,15 +105,15 @@ function viewHome() {
     S.setSetting("porter", p.id);
     app.querySelectorAll("[data-porter]").forEach((x) => { const on = x === b; x.classList.toggle("picked", on); x.setAttribute("aria-pressed", on); });
     app.querySelectorAll(".peek-locked").forEach((x) => x.classList.remove("peek-locked"));
-    if (perk) perk.innerHTML = `<b>${p.icon} ${esc(p.name)}:</b> ${esc(p.blurb)}`;
-    speak(p.say);
+    if (perk) perk.innerHTML = `<b>${p.icon} ${esc(p.name)}:</b> ${esc(houseWords(p.blurb, p.nun))}`;
+    speak(houseWords(p.say, p.nun));
   }));
   app.querySelectorAll("[data-locked]").forEach((b) => b.addEventListener("click", () => {
     app.querySelectorAll(".peek-locked").forEach((x) => x.classList.toggle("peek-locked", x === b));
     if (perk) perk.innerHTML = `<b>🔒 ${esc(b.dataset.lockedName)}:</b> ${esc(b.dataset.lockedReq)}`;
     speak(b.dataset.lockedReq);
   }));
-  speak("Someone is knocking at the monastery gate! Can you keep the gate? Pick a day.");
+  speak(hw("Someone is knocking at the monastery gate! Can you keep the gate? Pick a day."));
 }
 /** The stars on a stage, by its id (for who is open). */
 const starsFor2 = (id) => starsOf(stageById(id));
@@ -142,11 +143,11 @@ function viewPlay(stageId) {
   if (!daily && !isOpen(si, starsOf)) { location.hash = "#/"; return; }
   if (!daily) S.setSetting("lastStage", stage.id);
   document.body.classList.add("in-game", "porter-game");
-  const who = myPorter(), unlockedBefore = new Set(PORTERS.filter((p) => porterOpen(p, starsFor2)).map((p) => p.id));
+  const who = myPorter(), hw = (t) => houseWords(t, who.nun), unlockedBefore = new Set(PORTERS.filter((p) => porterOpen(p, starsFor2)).map((p) => p.id));
   const clock0 = stage.endless ? "0:00" : `${Math.floor(stage.length / 60)}:${String(stage.length % 60).padStart(2, "0")}`;
   app.innerHTML = `
     <section class="porter-play${stage.night ? " night" : ""}">
-      <canvas class="gate" aria-label="The monastery gate: swipe up or tap the gate to welcome, swipe sideways to send away"></canvas>
+      <canvas class="gate" aria-label="${hw("The monastery gate")}: swipe up or tap the gate to welcome, swipe sideways to send away"></canvas>
       <div class="pins" aria-hidden="true"></div>
       <div class="hud">
         <a class="icon-btn" href="#/" aria-label="Stop and go home">✕</a>
@@ -176,9 +177,9 @@ function viewPlay(stageId) {
       const card = $(".porter-lesson"); card.hidden = false;
       await showLesson(card, {
         emoji: stage.icon, title: stage.name,
-        rule: `Visitors knock at the gate, and the door opens by itself! <b>Swipe up</b> or <b>tap the gate</b> (or <b>👋 Welcome</b>) for people who belong — special guests earn extra points. <b>Swipe sideways</b> (or <b>🙋 Send away</b>) to kindly send everyone else on their way. Watch for <b>brothers walking out</b> through the gate and wait for them first! ${esc(stage.rule)} Someone in <b>trouble</b> always comes in!`,
+        rule: hw(`Visitors knock at the gate, and the door opens by itself! <b>Swipe up</b> or <b>tap the gate</b> (or <b>👋 Welcome</b>) for people who belong — special guests earn extra points. <b>Swipe sideways</b> (or <b>🙋 Send away</b>) to kindly send everyone else on their way. Watch for <b>brothers walking out</b> through the gate and wait for them first! ${esc(stage.rule)} Someone in <b>trouble</b> always comes in!`),
         exampleHtml: `<p class="center porter-example">🥕 🎩 ➜ ⬆️👋 &nbsp; 🐐 🏺 ➜ ⬅️➡️🙋</p>`,
-        voice: `Visitors knock at the gate, and the door opens by itself! Swipe up or tap the gate, or tap Welcome, for people who belong. Special guests earn extra points. Swipe sideways, or tap Send away, to kindly send everyone else on their way. Wait when a brother walks out through the gate so nobody bumps! ${stage.rule} Someone in trouble always comes in!`,
+        voice: hw(`Visitors knock at the gate, and the door opens by itself! Swipe up or tap the gate, or tap Welcome, for people who belong. Special guests earn extra points. Swipe sideways, or tap Send away, to kindly send everyone else on their way. Wait when a brother walks out through the gate so nobody bumps! ${stage.rule} Someone in trouble always comes in!`),
       });
       card.hidden = true;
       if (!alive) return;
@@ -193,7 +194,7 @@ function viewPlay(stageId) {
     const g = newGame({ seed: daily ? dailySeed("porter", dateKey) : Math.floor(Math.random() * 1e9), stage, porter: who });
     window.__porter = { game: g, gate }; // (for the browser tests)
     gate.sync(g, speedOf(g));
-    talk(stage.rule, { urgent: true, mascot: stage.icon });
+    talk(hw(stage.rule), { urgent: true, mascot: stage.icon });
 
     const pop = (text, x, y, cls = "") => { const el = document.createElement("div"); el.className = "pop " + cls; el.textContent = text; el.style.left = x + "px"; el.style.top = y + "px"; popsEl.append(el); setTimeout(() => el.remove(), 1300); };
     const popAt = (id, text, cls) => { const p = gate.headOf(id); if (p) pop(text, p.x, p.y - 30, cls); };
@@ -215,7 +216,7 @@ function viewPlay(stageId) {
           sfx.tap(); setTimeout(() => alive && sfx.tap(), 200);
         } else if (ev.type === "brother-start") {
           gate.brotherOut(ev.b);
-          if (!waiting(g)) talk.once("brother-out", `Brother is heading out to ${ev.b.place}. Wait for him to pass the gate!`, { mascot: ev.b.emoji });
+          if (!waiting(g)) talk.once("brother-out", hw(`Brother is heading out to ${ev.b.place}. Wait for him to pass the gate!`), { mascot: ev.b.emoji });
         } else if (ev.type === "brother-cross") {
           gate.flash(ev.b.crossDur);
         } else if (ev.type === "decided") {
@@ -226,14 +227,14 @@ function viewPlay(stageId) {
           if (ev.forgiven) { popAt(v.id, "Forgiven! 💛", "good"); stop(); talk(`That's all right! ${v.why}`, { urgent: true, mascot: "💛" }); continue; }
           if (ev.correct && ev.bumped) {
             sfx.bonk(); popDoor("Oops! Bump! 💫", "bump"); stop();
-            talk(vary("bump", BUMP_LINES), { urgent: true, mascot: "💫" });
+            talk(hw(vary("bump", BUMP_LINES)), { urgent: true, mascot: "💫" });
           } else if (ev.correct) {
             ev.how === "away" ? sfx.chime() : sfx.win();
             if (ev.special) gate.flash(1.2);
             popAt(v.id, `+${ev.points}${ev.mult > 1 ? ` ×${ev.mult}` : ""}${ev.quick ? " ⚡" : ""}`, ev.mult > 1 || ev.special ? "good" : ev.quick ? "quick" : "");
             if (ev.special) talk(v.reply, { urgent: true, mascot: v.emoji });
-            else if (!crowded) talk(ev.how === "away" ? v.later : vary("welcome", WELCOMES), { urgent: true, mascot: "⛪" });
-            else { stop(); say(bubble, ev.how === "away" ? v.later : vary("welcome", WELCOMES), { speakText: false }); } // busy: show it, don't wait for it
+            else if (!crowded) talk(ev.how === "away" ? v.later : hw(vary("welcome", WELCOMES)), { urgent: true, mascot: "⛪" });
+            else { stop(); say(bubble, ev.how === "away" ? v.later : hw(vary("welcome", WELCOMES)), { speakText: false }); } // busy: show it, don't wait for it
           } else {
             sfx.oops(); popAt(v.id, `${ev.points}`, "oops"); stop();
             rumble(v.answer === "away" ? "away" : "welcome"); // the button that would have been right
@@ -315,7 +316,7 @@ function viewPlay(stageId) {
         $('[data-act="welcome"]').classList.toggle("wait-out", !!(crossing && !who.noBump));
         const bc = $("[data-brother]");
         bc.hidden = !crossing;
-        if (crossing) bc.textContent = `${crossing.emoji} Brother heading to ${crossing.place}…`;
+        if (crossing) bc.textContent = `${crossing.emoji} ${hw("Brother")} heading to ${crossing.place}…`;
         const lm = $("[data-line]");
         if (lm) { const n = Math.min(g.queue.length, stage.maxLine), html = `<span>🚪</span>${"<i class=on></i>".repeat(n)}${"<i></i>".repeat(stage.maxLine - n)}`; if (lm.innerHTML !== html) lm.innerHTML = html; lm.classList.toggle("danger", n >= stage.maxLine - 2); }
         // the picture over each visitor's head, each outgoing brother, and (the one at the gate) how long they'll wait
@@ -358,7 +359,7 @@ function viewPlay(stageId) {
 
     async function finish() {
       answers.hidden = true; pinsEl.replaceChildren(); $("[data-brother]").hidden = true;
-      say(bubble, stage.bell);
+      say(bubble, hw(stage.bell));
       sfx.chime();
       await new Promise((r) => setTimeout(r, 3800));
       if (!alive) return;

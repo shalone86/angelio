@@ -55,6 +55,8 @@ const SEASON = "Color the parts that change with the season pink (#FF77A8, a dar
 
 // What each game needs. size: [width, height] for a pixel drawing (voxel models can be any size).
 const p = (slug, label, note) => ({ slug, label, size: [8, 8], ...(note ? { note } : {}) });
+/** An animal item: the Drawings page offers the game's own sculpts of that kind (each variant) to download as .vox (download: "animal:goat", "critter:bug"). */
+const an = (game, slug, label, note) => ({ ...p(slug, label, note), download: `${game}:${slug.split("-")[0]}` });
 export const CHECKLISTS = [
   {
     id: "candle-rack-people", title: "Candle Rack: people", game: "Candle Rack",
@@ -188,18 +190,18 @@ export const CHECKLISTS = [
   },
   {
     id: "monastery-porter-animals", title: "Monastery Porter: animals", game: "Monastery Porter",
-    note: "The animals that wander up to the monastery gate (all of them get sent kindly on their way). Each one stands and walks, facing the front like your people. Make them any size you like: a cow can be bigger than a person, a cat smaller. Until you draw one, the game uses a little animal of colored boxes. Tell me if you want more animals!",
+    note: "The animals that wander up to the monastery gate (all of them get sent kindly on their way). Each one stands and walks, facing the front like your people. Make them any size you like: a cow can be bigger than a person, a cat smaller. Until you draw one, the game uses a little animal of colored boxes. Tell me if you want more animals! To start from the game's own: open an animal, download the game's version of each variant (.vox), make it stand (idle) and walk in MagicaVoxel, and upload as <kind>-idle / <kind>-walk.",
     items: [
-      p("goat-idle", "Goat, standing", "horns and a little beard. Faces the front."), p("goat-walk", "Goat, walking"),
-      p("sheep-idle", "Sheep, standing", "a woolly coat. Faces the front."), p("sheep-walk", "Sheep, walking"),
-      p("cow-idle", "Cow, standing", "big, with spots; the biggest of them. Faces the front."), p("cow-walk", "Cow, walking"),
-      p("pig-idle", "Pig, standing", "a curly tail and a snout. Faces the front."), p("pig-walk", "Pig, walking"),
-      p("dog-idle", "Dog, standing", "a wagging tail. Faces the front."), p("dog-walk", "Dog, walking"),
-      p("cat-idle", "Cat, standing", "pointy ears; the smallest. Faces the front."), p("cat-walk", "Cat, walking"),
-      p("chicken-idle", "Chicken, standing", "a comb on its head. Faces the front."), p("chicken-walk", "Chicken, walking"),
-      p("duck-idle", "Duck, standing", "a flat beak. Faces the front."), p("duck-walk", "Duck, walking"),
-      p("rabbit-idle", "Rabbit, standing", "long ears. Faces the front."), p("rabbit-walk", "Rabbit, walking"),
-      p("horse-idle", "Horse, standing", "tall, with a mane; too big for the door. Faces the front."), p("horse-walk", "Horse, walking"),
+      an("animal", "goat-idle", "Goat, standing", "horns and a little beard. Faces the front."), an("animal", "goat-walk", "Goat, walking"),
+      an("animal", "sheep-idle", "Sheep, standing", "a woolly coat. Faces the front."), an("animal", "sheep-walk", "Sheep, walking"),
+      an("animal", "cow-idle", "Cow, standing", "big, with spots; the biggest of them. Faces the front."), an("animal", "cow-walk", "Cow, walking"),
+      an("animal", "pig-idle", "Pig, standing", "a curly tail and a snout. Faces the front."), an("animal", "pig-walk", "Pig, walking"),
+      an("animal", "dog-idle", "Dog, standing", "a wagging tail. Faces the front."), an("animal", "dog-walk", "Dog, walking"),
+      an("animal", "cat-idle", "Cat, standing", "pointy ears; the smallest. Faces the front."), an("animal", "cat-walk", "Cat, walking"),
+      an("animal", "chicken-idle", "Chicken, standing", "a comb on its head. Faces the front."), an("animal", "chicken-walk", "Chicken, walking"),
+      an("animal", "duck-idle", "Duck, standing", "a flat beak. Faces the front."), an("animal", "duck-walk", "Duck, walking"),
+      an("animal", "rabbit-idle", "Rabbit, standing", "long ears. Faces the front."), an("animal", "rabbit-walk", "Rabbit, walking"),
+      an("animal", "horse-idle", "Horse, standing", "tall, with a mane; too big for the door. Faces the front."), an("animal", "horse-walk", "Horse, walking"),
     ],
   },
   {
@@ -300,12 +302,12 @@ export const CHECKLISTS = [
   },
   {
     id: "garden-givers-critters", title: "Garden Givers: critters", game: "Garden Givers",
-    note: "Garden pests to shoo away before they eat the crops. Until made, the game builds little voxel critters.",
+    note: "Garden pests to shoo away before they eat the crops. Until made, the game builds little voxel critters. Download the game's version of each, make it stand (idle) and walk in MagicaVoxel, and upload as <kind>-idle / <kind>-walk.",
     items: [
-      p("bug-idle", "Garden beetle, resting"), p("bug-walk", "Garden beetle, crawling"),
-      p("bird-idle", "Crow, perched"), p("bird-walk", "Crow, flapping"),
-      p("squirrel-idle", "Squirrel, sitting"), p("squirrel-walk", "Squirrel, scampering"),
-      p("raccoon-idle", "Night critter, standing"), p("raccoon-walk", "Night critter, prowling", "Visits during Night Vigil."),
+      an("critter", "bug-idle", "Garden beetle, resting"), an("critter", "bug-walk", "Garden beetle, crawling"),
+      an("critter", "bird-idle", "Crow, perched"), an("critter", "bird-walk", "Crow, flapping"),
+      an("critter", "squirrel-idle", "Squirrel, sitting"), an("critter", "squirrel-walk", "Squirrel, scampering"),
+      an("critter", "raccoon-idle", "Night critter, standing"), an("critter", "raccoon-walk", "Night critter, prowling", "Visits during Night Vigil."),
     ],
   },
   {

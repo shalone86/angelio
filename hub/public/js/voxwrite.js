@@ -51,3 +51,38 @@ export function dioramaBackdropVox() {
   }
   return writeVox([W, D, H], v);
 }
+
+/** How many voxels a game unit becomes for each animal kind (Monastery Porter's and Voxel Diorama's animals, Garden Givers'
+ * critters): the big ones about 18 to 22 voxels long, the small ones more, so their details survive in MagicaVoxel. */
+export const ANIMAL_VOX_SCALE = { goat: 2, sheep: 3, cow: 2, pig: 3, dog: 3, cat: 3, chicken: 3, duck: 3, rabbit: 3, horse: 2, bug: 6, bird: 5, squirrel: 5, raccoon: 4 };
+
+/** Fill boxes [w, h, d, x, y, z, color, emissive?] (the games' sculpts: a box spans x ± w/2, y to y + h with the feet on y = 0,
+ * z ± d/2, and the animal faces +z) into whole voxels, `scale` voxels to a game unit, later boxes painting over earlier ones.
+ * Returns {size, voxels} for writeVox: the animal faces MagicaVoxel's front (-y), stands on z = 0, and x stays on the right
+ * (game x → x, game z → -y, game y → z). */
+export function rasterBoxes(boxes, { scale = 2 } = {}) {
+  const cells = (c, len) => { // the whole voxels a box covers along one axis (at least one, so a thin plate doesn't vanish)
+    const lo = (c - len / 2) * scale, hi = (c + len / 2) * scale;
+    let a = Math.round(lo - 1e-9), b = Math.round(hi - 1e-9) - 1;
+    if (b < a) a = b = Math.floor((lo + hi) / 2);
+    return [a, b];
+  };
+  const ranges = boxes.map(([w, h, d, x, y, z, color]) => ({ x: cells(x, w), y: cells(y + h / 2, h), z: cells(z, d), color: String(color).toLowerCase() }));
+  if (!ranges.length) return { size: [1, 1, 1], voxels: [] };
+  const lo = (k) => Math.min(...ranges.map((r) => r[k][0])), hi = (k) => Math.max(...ranges.map((r) => r[k][1]));
+  const [x0, y0, z0, z1] = [lo("x"), lo("y"), lo("z"), hi("z")];
+  const size = [hi("x") - x0 + 1, hi("z") - z0 + 1, hi("y") - y0 + 1]; // vox x, y (front to back), z (up)
+  if (size.some((n) => n > 256)) throw new Error(`That animal is ${size.join(" × ")} voxels: too big for MagicaVoxel (256 at most); use a smaller scale`);
+  const at = new Map();
+  for (const r of ranges) for (let gx = r.x[0]; gx <= r.x[1]; gx++) for (let gy = r.y[0]; gy <= r.y[1]; gy++) for (let gz = r.z[0]; gz <= r.z[1]; gz++) {
+    at.set(((gx - x0) * 256 + (z1 - gz)) * 256 + (gy - y0), [gx - x0, z1 - gz, gy - y0, r.color]);
+  }
+  return { size, voxels: [...at.values()] };
+}
+
+/** A sculpt's boxes as the bytes of a .vox file (see rasterBoxes). More than 255 colors would lose the extra ones, so it says so. */
+export function boxesToVox(boxes, { scale = 2 } = {}) {
+  const { size, voxels } = rasterBoxes(boxes, { scale });
+  if (new Set(voxels.map((v) => v[3])).size > 255) throw new Error("More than 255 colors: MagicaVoxel's palette holds 255");
+  return writeVox(size, voxels);
+}

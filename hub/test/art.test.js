@@ -208,3 +208,15 @@ test("a save that lands while another studio saves is refused, never written ove
   assert.equal((await call(e, "/art/save", { ...altar, name: "dove" })).status, 200, "trying again works");
   assert.deepEqual(JSON.parse(e.WATCH_MEDIA.files.get("content/art/drawings.json").body).voxels, voxels);
 });
+
+test("Monastery Porter's animals: every kind the game has is on the list, standing and walking, with the game's sculpts to download", async () => {
+  const { ANIMAL_VARIANTS } = await import("../public/games/diorama/animals.js");
+  const items = CHECKLISTS.find((l) => l.id === "monastery-porter-animals").items;
+  for (const kind of new Set(ANIMAL_VARIANTS.map((a) => a.kind))) for (const pose of ["idle", "walk"]) {
+    const it = items.find((i) => i.slug === `${kind}-${pose}`);
+    assert.ok(it, `${kind}-${pose} on the list`);
+    assert.equal(it.download, `animal:${kind}`);
+  }
+  const crit = CHECKLISTS.find((l) => l.id === "garden-givers-critters").items;
+  assert.ok(crit.every((i) => /^critter:/.test(i.download)));
+});

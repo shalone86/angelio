@@ -13,6 +13,7 @@
 // when too many people are waiting.
 import { VISITORS, ANIMALS, OUTGOING, hintFor } from "./visitors.js";
 import { STAGES } from "./stages.js";
+import { houseWords, nunKind } from "./house.js";
 
 export const ARRIVE = 0.5;        // base seconds for the next visitor to step up to the gate
 export const OUT_APPROACH = 1.0;  // base seconds for an outgoing brother to walk from chapel to gate
@@ -68,8 +69,9 @@ function arrive(g) {
   const def = list[Math.floor(g.r() * list.length) % list.length];
   g.last = def.id;
   const max = st.patience * (g.porter.patience ?? 1) * (def.vip ? VIP_PATIENCE : 1), rules = st.rules ?? st.id;
-  const v = { id: g.nextId++, def: def.id, emoji: def.emoji, kind: def.kind, robe: def.robe, vip: !!def.vip, who: def.who, line: def.line, reply: def.reply ?? "", later: def.later ?? "", why: hintFor(def, rules), answer: def.answers[rules],
-    patience: max, max, waited: 0, state: "line" };
+  const sis = !!g.porter.nun, o = (sis && def.sisters) || {}, h = (t) => houseWords(t, sis); // a sister's house is a convent: its words change (house.js)
+  const v = { id: g.nextId++, def: def.id, emoji: def.emoji, kind: o.kind ?? (sis && def.robe ? nunKind(def.kind) : def.kind), robe: def.robe, habit: sis && !!def.robe, vip: !!def.vip, who: o.who ?? h(def.who), line: o.line ?? h(def.line),
+    reply: o.reply ?? h(def.reply ?? ""), later: h(def.later ?? ""), why: o.why ?? h(hintFor(def, rules)), answer: def.answers[rules], patience: max, max, waited: 0, state: "line" };
   g.queue.push(v);
   // a timed stage: a little busier toward the bell. The feast day: every minute, the gaps between people shrink by a third (`perMinute`), down to `floor`
   const gap = st.endless ? Math.max(st.floor, e0 * st.perMinute ** (g.t / 60)) : e0 + (e1 - e0) * progress(g);

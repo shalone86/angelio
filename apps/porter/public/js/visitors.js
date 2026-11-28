@@ -8,6 +8,7 @@
 // wrong (one for the stage, else `default`, else a plain one). kind: which of his people models to use, or an animal
 // (critter in gate.js draws a stand-in of boxes until he draws it); `robe` colors a monk. Also lists outgoing brothers
 // heading through the gate to the garden, bakery or bell tower. Pure data, tested in test/porter.test.js.
+// With a sister as the porter the house is a convent (house.js rewrites these words; `sisters:` is a visiting guest's own words).
 
 const S = (sunday, guests = sunday, night = guests) => ({ sunday, guests, night }); // answers for the three days
 const ALL = (a) => S(a);
@@ -42,11 +43,13 @@ export const VISITORS = [
   { id: "bishop", who: "The bishop", emoji: "✝️", kind: "grandfather", vip: true, line: "I am the bishop. I'm visiting the brothers today.", answers: ALL("greet"),
     reply: "Welcome, Your Excellency! Thanks be to God for your visit!", why: { default: "The bishop is visiting the brothers — welcome him in!" } },
   { id: "abbot", who: "The visiting abbot", emoji: "🎩", kind: "grandfather", vip: true, line: "I'm the visiting abbot. The brothers are expecting me!", answers: S("greet", "greet", null),
-    reply: "Peace, Father Abbot! Welcome, welcome!", why: { default: "The visiting abbot is expected — welcome him in!" } },
+    reply: "Peace, Father Abbot! Welcome, welcome!", why: { default: "The visiting abbot is expected — welcome him in!" },
+    sisters: { line: "I'm the visiting abbot. The sisters are expecting me!", reply: "Peace, Father Abbot! Welcome, welcome!", why: "The visiting abbot is expected — welcome him in!" } }, // (a visiting guest stays an abbot at the convent)
   { id: "mayor", who: "The mayor", emoji: "🎖️", kind: "man", line: "I'm the mayor. I came to thank the brothers.", answers: S("greet", "greet", null),
     reply: "Welcome, Mr. Mayor! The brothers are honored.", why: { default: "The mayor came to thank the brothers — welcome him in!" } },
   { id: "mother", who: "Mother Abbess", emoji: "🕊️", kind: "grandmother", line: "I'm Mother Abbess, from the sisters' convent. Peace to you!", answers: S("greet", "greet", null),
-    reply: "Welcome, Mother! Peace to you and the sisters!", why: { default: "Mother Abbess is visiting from the convent — welcome her in!" } },
+    reply: "Welcome, Mother! Peace to you and the sisters!", why: { default: "Mother Abbess is visiting from the convent — welcome her in!" },
+    sisters: { who: "Father Abbot", kind: "grandfather", line: "I'm Father Abbot, from the brothers' monastery. Peace to you!", reply: "Welcome, Father! Peace to you and the brothers!", why: "Father Abbot is visiting from the monastery — welcome him in!" } }, // (at a convent the visitor from the other house is the abbot)
   { id: "glory", who: "Someone who says Glory to Jesus Christ", emoji: "🙏", kind: "man", line: "Glory to Jesus Christ!", answers: ALL("greet"),
     reply: "Glory forever!", why: { default: "When someone says \"Glory to Jesus Christ!\", welcome them in with \"Glory forever!\"" } },
   { id: "praised", who: "Someone who says Praised be Jesus Christ", emoji: "🙌", kind: "woman", line: "Praised be Jesus Christ!", answers: ALL("greet"),

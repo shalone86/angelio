@@ -82,7 +82,7 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   block(11, 0.1, 300, 0, 0, -150, mat(night ? "#6b5a45" : "#c8a878"));              // the path
   block(900, 0.5, 400, 0, -0.5, 200, mat(night ? "#5a5a60" : "#c9bda0"));          // the courtyard (flagstones)
   const STONE = night ? "#7a766c" : "#b8ad94", STONE_DK = night ? "#625e56" : "#a09578";
-  for (const sx of [-1, 1]) { block(30, 6, 3, sx * 25, 0, 0, mat(STONE)); block(30, 1, 3.6, sx * 25, 6, 0, mat(STONE_DK)); } // the wall, both sides of the gate
+  for (const sx of [-1, 1]) { block(390, 6, 3, sx * 205, 0, 0, mat(STONE)); block(390, 1, 3.6, sx * 205, 6, 0, mat(STONE_DK)); } // the wall, both sides of the gate (from the gateposts to x = ±400: far past any screen edge)
   for (const sx of [-1, 1]) block(4.4, 12, 4.4, sx * 8, 0, 0, mat(STONE));            // the two gateposts
   block(21, 2.6, 4.4, 0, 9.4, 0, mat(STONE)); block(21, 1, 5, 0, 12, 0, mat(STONE_DK)); // the lintel over the door
   block(1, 5, 1, 0, 13, 0, mat("#c9971f")); block(4, 1, 1, 0, 16, 0, mat("#c9971f")); // a cross on top
@@ -205,7 +205,9 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   if (dog) dog.g.scale.setScalar(1.3 * (dog.poses.idle.userData.scale ?? 1));
   async function dogChase() {
     if (!dog) return;
+    flash(1.6); // the door swings open for the dog going out (and stays open while it is in the gateway, see update())
     await dog.goTo(2.5, -6, 30); if (disposed) return;
+    flash(1.6); // and again for the way back
     await dog.goTo(dogHome.x, dogHome.z, 20, "walk", "idle"); if (disposed) return;
     dog.g.rotation.y = Math.PI;
   }
@@ -237,11 +239,14 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   const OUT_EXIT = { garden: { x: -28, z: -38 }, bakery: { x: 14, z: -72 }, tower: { x: 28, z: -30 } };
   function makeVisitor(v) {
     const animal = ANIMALS.includes(v.kind);
-    const extra = v.def === "mother" ? [v.def, "nun"]
-      : v.def === "abbot" ? [v.def, "monk"]
+    // a sister's house is a convent (house.js): its robed brothers are nuns, and the visitor from the other house is an abbot
+    const asNun = v.habit || (v.def === "mother" && v.kind === "grandmother"), asAbbot = v.def === "abbot" || (v.def === "mother" && !asNun);
+    const extra = asNun ? [v.def, "nun"]
+      : asAbbot ? [v.def, "monk"]
       : [v.def, ...(v.robe ? ["monk"] : []), ...(v.kind === "man" && hasBeard() && Math.random() < 0.5 ? ["man-beard"] : [])];
-    const look = v.def === "mother" ? { ...robed("#2b2830"), hair: "#2b2830" }
-      : v.def === "abbot" ? { ...robed("#2b2830"), hair: "#d8d4cc" }
+    const look = v.def === "mother" && asNun ? { ...robed("#2b2830"), hair: "#2b2830" }
+      : asAbbot ? { ...robed("#2b2830"), hair: "#d8d4cc" }
+      : v.habit ? { ...robed(v.robe), hair: v.robe }
       : v.robe ? robed(v.robe)
       : randomLook(Math.random, { older: /grand/.test(v.kind), clothes: true });
     const animalVariant = animal ? pickAnimalVariant(v.kind) : null;
@@ -293,7 +298,9 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   }
   /** A brother walks out from the chapel, through the gate, and off toward the garden, bakery or bell tower. */
   async function brotherOut(b) {
-    const a = actor(peoplePoses("man", ["monk", ...(hasBeard() && Math.random() < 0.5 ? ["man-beard"] : [])]), robed(b.robe ?? "#5a4030"), 1.14, b.robe ?? "#5a4030");
+    const robe = b.robe ?? "#5a4030"; // (in a convent the sisters walk out: a woman in a habit and veil)
+    const a = nun ? actor(peoplePoses("woman", ["nun"]), { ...robed(robe), hair: robe }, 1.14, robe)
+      : actor(peoplePoses("man", ["monk", ...(hasBeard() && Math.random() < 0.5 ? ["man-beard"] : [])]), robed(robe), 1.14, robe);
     a.place(CHAPEL_DOOR.x - 1, CHAPEL_DOOR.z - 1, "walk", -Math.PI * 0.75);
     brothers.set(b.id, { a, b });
     const appSpeed = 14.7 / Math.max(0.3, b.approachDur ?? 1.0);
@@ -345,6 +352,7 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
         if (f.mode === "in" && Math.abs(f.a.g.position.x) < 10 && f.a.g.position.z > -12 && f.a.g.position.z < 10) { doorBusy = true; break; }
       }
     }
+    if (!doorBusy && dog && Math.abs(dog.g.position.x) < 10 && dog.g.position.z > -12 && dog.g.position.z < 10 && dog.agent.goal) doorBusy = true; // the dog running through
     if (!doorBusy) {
       for (const b of brothers.values()) {
         if (Math.abs(b.a.g.position.x) < 10 && b.a.g.position.z > -12 && b.a.g.position.z < 10) { doorBusy = true; break; }
