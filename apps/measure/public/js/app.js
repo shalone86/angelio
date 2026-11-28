@@ -178,13 +178,15 @@ function showAnimatedLesson(stage, dock, bubble, level, isAlive, seen) {
     stage.innerHTML = `
       <div class="card anim-lesson">
         <div class="anim-info">
-          <div class="lesson-kicker">${esc(level.emoji)} Quick Lesson</div>
-          <h2 class="lesson-title">${esc(level.title)}</h2>
+          <div class="anim-head">
+            <div class="lesson-kicker">${esc(level.emoji)} Quick Lesson</div>
+            <h2 class="lesson-title">${esc(level.title)}</h2>
+          </div>
           <p class="lesson-rule">${level.teach}</p>
           ${level.example || ""}
-          <div class="row" style="margin-top:10px">
-            <button type="button" class="btn small" data-hear-lesson>🔊 Hear rule</button>
-            <a class="btn small" href="#/watch/${esc(level.id)}">🎬 Full-screen demo</a>
+          <div class="row anim-tools">
+            <button type="button" class="btn small" data-hear-lesson aria-label="Hear rule">🔊<span class="lbl"> Hear rule</span></button>
+            <a class="btn small" href="#/watch/${esc(level.id)}" aria-label="Full-screen demo">🎬<span class="lbl"> Full-screen demo</span></a>
           </div>
         </div>
         <div class="anim-demo-slot" data-demo-slot></div>

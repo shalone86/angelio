@@ -1,6 +1,10 @@
 // Approved sculpted voxel critter variants for Garden Givers (apps/garden).
 // Pure data + builder so Node unit tests and browser scene code share the same definitions.
 
+/** Voxels per game unit in the .vox the Drawings page hands out for each animal (a copy of ANIMAL_VOX_SCALE in hub/public/js/voxwrite.js,
+ * the master; each game's test checks they match). His drawn models load at 1 voxel = 1 unit, so a game shrinks them by 1 / this. */
+export const VOX_SCALE = { goat: 2, sheep: 3, cow: 2, pig: 3, dog: 3, cat: 3, chicken: 3, duck: 3, rabbit: 3, horse: 2, bug: 6, bird: 5, squirrel: 5, raccoon: 4 };
+
 export const GARDEN_CRITTERS = [
   {
     id: "bug-a",

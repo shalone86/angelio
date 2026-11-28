@@ -37,11 +37,13 @@ export function mountAnimatedDemo(container, level, { autoplay = true, compact =
         <div class="demo-hud" data-hud></div>
         <span class="demo-finger" data-finger aria-hidden="true">👆</span>
       </div>
+      <div class="demo-foot">
       <p class="demo-caption" data-cap aria-live="polite"></p>
       <div class="demo-controls">
-        <button type="button" class="btn small" data-pp aria-label="Pause">⏸ Pause</button>
-        <button type="button" class="btn small" data-replay aria-label="Replay">↻ Replay</button>
+        <button type="button" class="btn small" data-pp aria-label="Pause"><span class="ic">⏸</span><span class="lbl"> Pause</span></button>
+        <button type="button" class="btn small" data-replay aria-label="Replay"><span class="ic">↻</span><span class="lbl"> Replay</span></button>
         <span class="demo-dots" data-dots aria-hidden="true"></span>
+      </div>
       </div>
     </div>`;
   const $ = (s) => container.querySelector(s);
@@ -61,7 +63,7 @@ export function mountAnimatedDemo(container, level, { autoplay = true, compact =
 
   function drawChips() {
     if (!chipsEl) return;
-    chipsEl.innerHTML = list.map((s, i) => `<button type="button" role="tab" class="demo-chip${i === sceneIdx ? " on" : ""}" data-scene="${i}" aria-selected="${i === sceneIdx}">${i === sceneIdx ? `${i + 1} of ${list.length}: ` : `${i + 1}. `}${esc(s.title)}</button>`).join("");
+    chipsEl.innerHTML = list.map((s, i) => `<button type="button" role="tab" class="demo-chip${i === sceneIdx ? " on" : ""}" data-scene="${i}" aria-selected="${i === sceneIdx}"><span class="long">${i === sceneIdx ? `${i + 1} of ${list.length}: ` : `${i + 1}. `}${esc(s.title)}</span><span class="short">${i + 1} · ${esc(s.short)}</span></button>`).join("");
     chipsEl.querySelectorAll("[data-scene]").forEach((b) => { b.onclick = () => { stop({ count: false }); startScene(Number(b.dataset.scene)); }; });
   }
   function drawDots() {
@@ -199,7 +201,7 @@ export function mountAnimatedDemo(container, level, { autoplay = true, compact =
 
   function setPaused(p) {
     paused = p;
-    ppBtn.textContent = p ? "▶ Play" : "⏸ Pause";
+    ppBtn.innerHTML = p ? `<span class="ic">▶</span><span class="lbl"> Play</span>` : `<span class="ic">⏸</span><span class="lbl"> Pause</span>`;
     ppBtn.setAttribute("aria-label", p ? "Play" : "Pause");
     if (p) { stop({ count: false }); if (speechDoneAt == null) speechDoneAt = stepT; }
   }

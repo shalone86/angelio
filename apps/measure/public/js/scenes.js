@@ -115,6 +115,15 @@ export const SCENE_TITLES = {
   text: "Solving a word problem",
 };
 
+/** One short word for each scene, for the small pills on a phone ("1 · Heavier"). */
+export const SCENE_SHORT = {
+  "align-ruler": "Ruler", "set-clock": "Set clock", "build-money": "Money", "pour-jug": "Pour", "plot-x": "Plot",
+  "intro-find": "Find", "intro-name": "Name", compare: "Longer", "compare-diff": "How much", towers: "Taller",
+  scale: "Heavier", "scale-balance": "Balance", clock: "Clock", "clock-ampm": "a.m./p.m.", "clock-elapsed": "Elapsed",
+  "money-count": "Coins", calendar: "Calendar", "calendar-count": "Days", tally: "Tally", picture: "Picture",
+  bar: "Bar graph", lineplot: "Line plot", pitcher: "Pitcher", grid: "Area", convert: "Convert", text: "Word problem",
+};
+
 /** The kind of animated example a question needs (one per question MODE, split by what the art shows). */
 export function sceneKey(q) {
   switch (q.type) {
@@ -147,7 +156,7 @@ export function levelScenes(level) {
       if (!found.has(key)) found.set(key, q);
     }
   }
-  const list = [...found].map(([key, q]) => ({ key, title: SCENE_TITLES[key] || key, q }));
+  const list = [...found].map(([key, q]) => ({ key, title: SCENE_TITLES[key] || key, short: SCENE_SHORT[key] || SCENE_TITLES[key] || key, q }));
   cache.set(level.id, list);
   return list;
 }

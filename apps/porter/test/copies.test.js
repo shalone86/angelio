@@ -14,3 +14,9 @@ test("three.js is the same pinned copy as Candle Rack's", () => {
 });
 test("the steering (people walking around each other) is Angelio's (hub/public/js/steer.js)", () => same("../public/js/steer.js", "../../../hub/public/js/steer.js"));
 test("the sculpted animals are Angelio's (hub/public/games/diorama/animals.js)", () => same("../public/js/animals.js", "../../../hub/public/games/diorama/animals.js"));
+
+test("the drawn-animal size table is the Drawings page's (hub/public/js/voxwrite.js ANIMAL_VOX_SCALE)", async () => {
+  const { ANIMAL_VOX_SCALE } = await import("../../../hub/public/js/voxwrite.js");
+  const { VOX_SCALE } = await import("../public/js/animals.js");
+  assert.deepEqual(VOX_SCALE, ANIMAL_VOX_SCALE);
+});

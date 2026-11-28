@@ -6,7 +6,7 @@
 import { readVox, toScene } from "./vox.js";
 import { randomLook, recolor } from "./looks.js";
 import { ANIMALS, VISITORS } from "./visitors.js";
-import { variantsOf, buildAnimalGroup } from "./animals.js";
+import { variantsOf, buildAnimalGroup, VOX_SCALE } from "./animals.js";
 import { stepAgents } from "./steer.js";
 
 const ART = /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
@@ -183,6 +183,9 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
     scene.add(a.g); actors.push(a);
     return a;
   }
+  /** His drawn animals are 1 voxel = 1 unit at the size the Drawings page gave him (VOX_SCALE voxels per game unit): shrink each
+   * drawn pose to game size (feet stay on the ground: the model's own group scales about its origin). The box fallback is left alone. */
+  const shrinkDrawn = (a, kind) => { const k = 1 / (VOX_SCALE[kind] ?? 1); for (const m of Object.values(a.poses)) if (m.userData.frames?.length) m.scale.setScalar(k); };
   const remove = (a) => { scene.remove(a.g); const i = actors.indexOf(a); if (i >= 0) actors.splice(i, 1); };
   const kidOf = (kind) => (GIRLISH.has(kind) ? "child-girl" : "child");
   const peoplePoses = (kind, extra = []) => ({
@@ -201,6 +204,7 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   const dogHome = { x: PORTER_AT.x + 5, z: PORTER_AT.z + 3 };
   const companionDog = pickAnimalVariant("dog");
   const dog = who.dog ? actor({ walk: ["dog-walk"], idle: ["dog-idle", "dog-walk"] }, randomLook(), 1.3, "#a8692f", () => critter("dog", companionDog)) : null;
+  if (dog) shrinkDrawn(dog, "dog");
   dog?.place(dogHome.x, dogHome.z, "idle", Math.PI);
   if (dog) dog.g.scale.setScalar(1.3 * (dog.poses.idle.userData.scale ?? 1));
   async function dogChase() {
@@ -252,6 +256,7 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
     const animalVariant = animal ? pickAnimalVariant(v.kind) : null;
     const a = animal ? actor({ walk: [`${v.kind}-walk`], idle: [`${v.kind}-idle`, `${v.kind}-walk`] }, randomLook(), 1.05, "#f1ece0", () => critter(v.kind, animalVariant))
       : actor(peoplePoses(v.kind, extra), look, SIZE[v.kind] ?? 1, "#7d8a96");
+    if (animal) shrinkDrawn(a, v.kind);
     if (animal) a.g.scale.setScalar(1.05 * (a.poses.walk.userData.scale ?? 1));
     if (who.glow && (v.answer === "in" || v.answer === "greet")) { const halo = new THREE.Sprite(haloMat()); halo.position.set(0, 6, 0); halo.scale.set(9, 9, 1); halo.userData.glow = true; a.g.add(halo); } // Sister Portress sees who belongs
     a.place(-1.8 - Math.random() * 1.5, SPAWN_Z, "walk", 0);

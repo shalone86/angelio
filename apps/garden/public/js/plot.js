@@ -4,7 +4,7 @@
 import { readVox, toScene } from "./vox.js";
 import { randomLook, recolor } from "./looks.js";
 import { cropById } from "./crops.js";
-import { variantsOf, buildCritterGroup } from "./critters.js";
+import { variantsOf, buildCritterGroup, VOX_SCALE } from "./critters.js";
 
 const ART = typeof location !== "undefined" && /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
 
@@ -440,7 +440,7 @@ export function createPlot(canvas, { models = {}, stage, gardener }) {
   };
   const critterVisual = (type) => {
     const model = meshFor(`${type}-walk`, randomLook()) ?? meshFor(`${type}-idle`, randomLook());
-    if (model) return model;
+    if (model) { model.scale.setScalar(1 / (VOX_SCALE[type] ?? 1)); return model; } // his drawing is at the Drawings page's size: shrink to game size, feet stay on the ground
     const g = buildCritterGroup(THREE, pickCritterVariant(type), { box, mat, basicMat });
     if (type === "bug") g.scale.setScalar(0.6); // bugs are small next to the vegetables
     return g;
