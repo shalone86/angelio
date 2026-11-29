@@ -179,15 +179,15 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .game-tile:not(.soon):hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgb(15 23 42 / .12); }
 .game-tile .game-link { display: flex; flex-direction: column; flex: 1; color: var(--ink); text-decoration: none; }
 .game-tile .game-link:active { transform: translateY(2px); }
-.game-cover { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; background: linear-gradient(145deg, #dbeafe, #c7defa); }
+.game-cover { position: relative; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #dbeafe, #c7defa); }
 .game-tile[data-game="candles"] .game-cover { background: linear-gradient(145deg, #1d2042, #323e78); }
 .game-tile[data-game="usher"] .game-cover { background: linear-gradient(145deg, #f0e6d2, #dccbb0); }
 .game-tile[data-game="porter"] .game-cover { background: linear-gradient(145deg, #e5ddcc, #cfc2a9); }
 .game-tile[data-game="match"] .game-cover { background: linear-gradient(145deg, #22356a, #37559f); }
 .game-tile[data-game="garden"] .game-cover { background: linear-gradient(145deg, #4f9d48, #367834); }
-.game-cover img { width: 82px; height: 82px; border-radius: 20px; box-shadow: 0 6px 16px rgb(0 0 0 / .22); }
+.game-cover img { width: 58%; max-width: 170px; height: auto; aspect-ratio: 1; border-radius: 22%; box-shadow: 0 6px 16px rgb(0 0 0 / .22); } /* scales with the tile, centered */
 .game-cover .big-emoji { font-size: 3rem; line-height: 1; }
-@media (max-width: 520px) { .game-cover img { width: 68px; height: 68px; border-radius: 16px; } }
+
 .game-badge { position: absolute; left: 10px; top: 10px; padding: 3px 9px; border-radius: 99px; background: rgb(15 23 42 / .52); color: #fff; font: 800 .72rem/1.2 Nunito, sans-serif; letter-spacing: .03em; text-transform: uppercase; }
 .game-meta { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
 .game-meta b { font: 800 1.15rem/1.15 "Baloo 2", sans-serif; display: block; }
