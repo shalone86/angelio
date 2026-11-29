@@ -12,6 +12,7 @@
     { "binding": "GRAMMAR", "service": "grammar" },
     { "binding": "FRACTIONS", "service": "fractions" },
     { "binding": "MAPS", "service": "maps" },
+    { "binding": "MEASURE", "service": "measure" },
     { "binding": "LETTERS", "service": "letters" },
     { "binding": "READALOUD", "service": "readaloud" },
     { "binding": "SPELLING", "service": "spelling" },

@@ -40,6 +40,10 @@ export const APP_LIST = [
     blurb: "Directions, grid addresses, compass maps, polygons, symmetry, lines, angles, coordinates, and 3D volume.",
   },
   {
+    name: "Measure, Time & Money", path: "measure", subject: "math", grades: "Grades K–5", emoji: "📏",
+    blurb: "Rulers, clocks, coins and bills, pouring and weighing, graphs, and unit conversions, with a how-to video for every kind of question.",
+  },
+  {
     name: "Letter Lane", path: "letters", subject: "language", grades: "PreK–K", emoji: "🔤",
     blurb: "All 26 letters and their sounds, rhymes and beats, then short vowels, blending and building words, and little sentences.",
   },
