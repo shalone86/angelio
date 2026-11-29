@@ -4,7 +4,7 @@
   "short_name": "Spelling",
   "description": "Grade 1 to 3 phonics and reading, chunk by chunk.",
   "start_url": "./",
-  "scope": "./",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#fffaf0",

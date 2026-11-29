@@ -4,7 +4,7 @@
   "short_name": "Procession!",
   "description": "Clear potholes, broken bridges, and stray dogs ahead of the parish procession and steer them safely down the road.",
   "start_url": "./",
-  "scope": "./",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#2b6cb0",

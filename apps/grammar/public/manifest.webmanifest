@@ -4,7 +4,7 @@
   "short_name": "Grammar!",
   "description": "Fun grammar, punctuation, word spacing, capitals, and Montessori parts of speech for Grades 1, 2, and 3.",
   "start_url": "./",
-  "scope": "./",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#fffaf0",

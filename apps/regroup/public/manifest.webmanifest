@@ -4,7 +4,7 @@
   "short_name": "Regroup!",
   "description": "A regrouping game for first and second graders, with blocks and numbers that move left and right.",
   "start_url": "./",
-  "scope": "./",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#fffaf0",

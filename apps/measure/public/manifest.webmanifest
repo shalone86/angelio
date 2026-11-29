@@ -4,7 +4,7 @@
   "short_name": "Measure & Time",
   "description": "Free grades K to 5 measurement with rulers, clocks, coins, bills, liquids, mass, perimeter & area, conversions, and line plots. Everything read aloud.",
   "start_url": "./",
-  "scope": "./",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#fffaf0",

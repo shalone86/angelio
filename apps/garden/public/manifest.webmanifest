@@ -4,7 +4,7 @@
   "short_name": "Garden Givers",
   "description": "Protect the monastery garden and orchard from critters, harvest ripe produce, and deliver orders to the food bank.",
   "start_url": "./",
-  "scope": "./",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#5e9948",
