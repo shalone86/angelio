@@ -270,3 +270,9 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
   .dio-cta { background: #223556; color: var(--ink); border-color: #b58214; box-shadow: 0 4px 0 #0b1526; }
   .dio-cta.ready { background: #ffc93c; color: #3b2800; border-color: #d99a12; box-shadow: 0 4px 0 #9e6e06; }
 }
+
+/* Today's Lesson: the big button near the top of the home page */
+.today-banner { margin-top: 0; margin-bottom: 14px; min-height: 76px; background: linear-gradient(135deg, #e3f7ec, #fff4cc); box-shadow: 0 8px 0 #9fd9bb, 0 16px 30px rgb(20 163 127 / .15); }
+.today-banner:active { box-shadow: 0 4px 0 #9fd9bb; }
+.today-banner .wb-em { font-size: 2.2rem; }
+@media (prefers-color-scheme: dark) { .today-banner { background: linear-gradient(135deg, #17382e, #3a3213); } }

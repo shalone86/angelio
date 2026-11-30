@@ -19,6 +19,7 @@ import {
   STAGES,
 } from "./kit/index.js";
 import { renderExerciseBoard } from "./board.js";
+import { todayNext, todayAdvance } from "./kit/today.js";
 
 const FOLLOWUP_PROMPTS = [
   "Let's try this one!",
@@ -379,6 +380,7 @@ export class Game {
     const curIdx = STAGES.findIndex((s) => s.id === this.stage.id);
     const nextStage = curIdx >= 0 && curIdx + 1 < STAGES.length ? STAGES[curIdx + 1] : null;
 
+    const plan = todayNext(); // Today's Lesson: Next goes to the next app's stage (or the done screen)
     const card = finishCard({
       title: isPerfect ? "Perfect Score!" : `${this.stage.title} Complete!`,
       stars,
@@ -388,9 +390,9 @@ export class Game {
       subtitle: isPerfect
         ? "You solved every problem on your own! Giant sticker unlocked!"
         : "You got a mini sticker! Replay the lesson to get all green dots and unlock the giant sticker!",
-      spokenOverride: voiceSummary,
-      nextLabel: nextStage ? `Next: ${nextStage.emoji} ${nextStage.title} ▶` : null,
-      onNextLesson: nextStage ? () => new Game(nextStage, this.mount, this.onExit) : null,
+      spokenOverride: plan ? `${voiceSummary} ${plan.say}` : voiceSummary,
+      nextLabel: plan ? plan.label : nextStage ? `Next: ${nextStage.emoji} ${nextStage.title} ▶` : null,
+      onNextLesson: plan ? () => { todayAdvance(); location.href = plan.href; } : nextStage ? () => new Game(nextStage, this.mount, this.onExit) : null,
       onReplay: () => new Game(this.stage, this.mount, this.onExit),
       onNext: () => this.onExit(),
     });

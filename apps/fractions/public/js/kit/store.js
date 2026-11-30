@@ -23,6 +23,8 @@ export function init(key, extraSettings = {}) {
   state = load();
   // With 2+ kids on this device, show the active kid's face in the top bar (kit/kids.js; does nothing otherwise).
   if (typeof document !== "undefined") import("./kids.js").then((m) => m.mountFaceButton()).catch(() => {});
+  // Today's Lesson: a plan lasts only while the kid stays on its steps (kit/today.js); anywhere else it ends quietly.
+  if (typeof document !== "undefined") import("./today.js").then((m) => m.watchPlan()).catch(() => {});
 }
 
 function load() {

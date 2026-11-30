@@ -1,0 +1,72 @@
+:root { --ink: #183153; --muted: #4b6584; --card: #fff; --line: #cfe6fb; --sun: #ffc93c; --lang: #14a37f; --math: #ff8a00; }
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body { color: var(--ink); font: 17px/1.4 Nunito, system-ui, sans-serif; background: linear-gradient(#7cc4ff, #dff1ff 300px, #f2f9ff) #f2f9ff no-repeat; min-height: 100vh; -webkit-touch-callout: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: inherit; }
+.top { display: flex; align-items: center; gap: 10px; padding: max(10px, env(safe-area-inset-top)) 14px 6px; max-width: 760px; margin: 0 auto; }
+.top h1 { flex: 1; margin: 0; font: 800 1.6rem "Baloo 2", sans-serif; color: #fff; text-shadow: 0 2px 0 #3a8fd9; }
+.home img { display: block; border-radius: 10px; box-shadow: 0 2px 0 #3a8fd9; }
+.round { width: 46px; height: 46px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 3px 0 var(--line); font-size: 1.3rem; }
+.round:active, .go:active, .chip:active, .who:active { transform: translateY(3px); box-shadow: none; }
+main { max-width: 760px; margin: 0 auto; padding: 8px 14px 40px; }
+.lead { margin: 4px 4px 14px; font-weight: 700; color: #0f3a66; font-size: 1.1rem; }
+.note { margin: 10px 4px; color: var(--muted); font-size: .92rem; }
+.err { color: #b3261e; font-weight: 800; margin: 8px 4px; }
+/* who is playing */
+.who { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; text-decoration: none; }
+.face { display: grid; place-items: center; flex: none; width: 56px; height: 56px; border-radius: 50%; background: var(--kc, #ffd166); border: 4px solid #fff; box-shadow: 0 3px 0 rgb(0 0 0 / .15); font-size: 2rem; line-height: 1; }
+.who .hi { flex: 1; min-width: 0; font: 800 1.3rem "Baloo 2", sans-serif; color: #0f3a66; overflow-wrap: anywhere; }
+.grade-pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 3px 0 var(--line); font: 800 1rem "Baloo 2", sans-serif; }
+/* cards */
+.cards { display: grid; gap: 16px; }
+.lesson { position: relative; padding: 16px; border-radius: 30px; background: var(--card); border: 4px solid color-mix(in srgb, var(--c) 40%, #fff); box-shadow: 0 7px 0 color-mix(in srgb, var(--c) 35%, #fff); }
+.lesson.language { --c: var(--lang); }
+.lesson.math { --c: var(--math); }
+.lesson-head { display: flex; align-items: center; gap: 10px; }
+.lesson-head .em { font-size: 2.4rem; line-height: 1; }
+.lesson-head h2 { flex: 1; margin: 0; font: 800 1.6rem "Baloo 2", sans-serif; color: color-mix(in srgb, var(--c) 75%, var(--ink)); }
+.done-badge { font-weight: 800; font-size: .85rem; background: #e3f7ec; color: #136b45; padding: 2px 10px; border-radius: 999px; }
+.hear-card { width: 46px; height: 46px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--c) 14%, #fff); font-size: 1.2rem; }
+.steps { list-style: none; margin: 12px 0 14px; padding: 0; display: grid; gap: 8px; }
+.steps li { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 12px; border-radius: 20px; background: color-mix(in srgb, var(--c) 10%, #fff); }
+.steps .ic { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 14px; background: #fff; font-size: 1.6rem; box-shadow: 0 2px 0 color-mix(in srgb, var(--c) 30%, #fff); }
+.steps b { display: block; font: 800 1.05rem "Baloo 2", sans-serif; line-height: 1.15; }
+.steps small { display: block; color: var(--muted); font-weight: 700; font-size: .85rem; line-height: 1.2; }
+.go { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 64px; border: 0; border-radius: 24px; background: var(--c); color: #fff; font: 800 1.4rem "Baloo 2", sans-serif;
+  box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 60%, #000); text-shadow: 0 1px 0 rgb(0 0 0 / .25); }
+.empty { color: var(--muted); font-weight: 700; }
+/* grade question */
+.panel { background: var(--card); border-radius: 28px; padding: 16px; box-shadow: 0 6px 0 var(--line); }
+.panel h2 { margin: 0 0 4px; font: 800 1.5rem "Baloo 2", sans-serif; }
+.chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+.chip { min-height: 64px; padding: 0 8px; border: 4px solid transparent; border-radius: 20px; background: #dff1ff; font: 800 1.35rem "Baloo 2", sans-serif; box-shadow: 0 4px 0 var(--line); }
+.chip[aria-pressed=true] { border-color: var(--sun); background: #fff7d6; }
+/* done */
+.party { text-align: center; padding: 10px 0 0; position: relative; }
+.party .sticker { display: inline-grid; place-items: center; width: 170px; height: 170px; border-radius: 50%; background: #fff; font-size: 6rem; line-height: 1; border: 6px solid var(--sun); box-shadow: 0 8px 0 #d99a12; animation: pop .7s cubic-bezier(.2, 1.6, .4, 1) both; }
+.party h2 { margin: 14px 0 4px; font: 800 2rem "Baloo 2", sans-serif; color: #0f3a66; }
+.party p { margin: 0 0 6px; font-weight: 700; color: var(--muted); }
+.actions { display: grid; gap: 12px; margin-top: 18px; }
+.actions .go { --c: var(--sun); color: #4a3300; text-shadow: none; box-shadow: 0 5px 0 #d99a12; text-decoration: none; }
+.actions .go.plain { --c: #fff; color: var(--ink); box-shadow: 0 5px 0 var(--line); }
+.rain { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+.rain i { position: absolute; top: -40px; font-style: normal; font-size: 1.8rem; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+@keyframes pop { from { transform: scale(.2); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .rain { display: none; } .party .sticker { animation: none; } }
+:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
+@media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; align-items: start; } }
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #eaf3ff; --muted: #b4c7e0; --card: #1c2b45; --line: #2c4670; }
+  body { background: #0f1a2e; }
+  .lead, .who .hi, .party h2 { color: #cfe6fb; }
+  .round, .grade-pill { background: #1c2b45; }
+  .steps li { background: color-mix(in srgb, var(--c) 18%, #1c2b45); }
+  .steps .ic { background: #253a5c; }
+  .chip { background: #253a5c; } .chip[aria-pressed=true] { background: #4a3d12; }
+  .lesson-head h2 { color: color-mix(in srgb, var(--c) 55%, #fff); }
+  .done-badge { background: #1d4d38; color: #bff0d6; }
+  .party .sticker { background: #1c2b45; }
+  .actions .go.plain { --c: #1c2b45; }
+}

@@ -8,6 +8,7 @@ import { sfx } from "./sound.js";
 import { confetti } from "./fx.js";
 import { spoken } from "./speech.js";
 import { vary } from "./vary.js";
+import { todayNext, todayAdvance } from "./today.js";
 import { STICKER_WORLD, DIORAMA_WORLD, BOX_COST, bellsForRound, loadBells, awardBells } from "./stickers.js";
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -92,6 +93,8 @@ export function markDot(root, k, helped) {
  */
 export function showFinish(app, { id, stars, mistakes, title, done, again, next, onAgain, byStars = false, voxelStickers = byStars, bells = byStars }) {
   document.body.classList.remove("in-game");
+  const plan = todayNext(); // in Today's Lesson, Next goes to the next app's stage (or the done screen), not the next stage here
+  if (plan) next = { href: plan.href, label: plan.label, today: true };
   const big = byStars ? stars >= 3 : (stars >= 3 || mistakes === 0);
   const perfect = !byStars && mistakes === 0;
   let pool = STICKERS;
@@ -161,11 +164,13 @@ export function showFinish(app, { id, stars, mistakes, title, done, again, next,
       <div class="row center">
         <a class="btn big${st.big ? "" : " primary"}" href="${again}" data-again>🔁 ${againLabel}</a>
         <a class="btn big" href="#/">🏠 Home</a>
-        ${next ? `<a class="btn big${st.big ? " primary" : ""}" href="${next.href}">${next.label}</a>` : ""}
+        ${next ? `<a class="btn big${st.big || next.today ? " primary" : ""}"${next.today ? " data-today-next" : ""} href="${next.href}">${next.label}</a>` : ""}
       </div>
       <p class="finish-links" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:10px"><a class="btn world-link" href="https://angelio.org/"><img src="https://angelio.org/icon.svg" alt="" width="22" height="22" style="vertical-align:-5px;border-radius:6px"> All Angelio games</a>${bells ? ` <a class="btn world-link" href="${DIORAMA_WORLD}">🧱 Voxel Diorama</a>` : ""}${STICKER_WORLD ? ` <a class="btn world-link" href="${STICKER_WORLD}">🌍 Sticker World</a>` : ""}</p>
     </section>`;
-  speak(spokenLine);
+  speak(plan ? `${spokenLine} ${plan.say}` : spokenLine);
+  const tn = app.querySelector("[data-today-next]");
+  if (tn) tn.addEventListener("click", () => todayAdvance());
   if (onAgain) app.querySelector("[data-again]").onclick = (e) => { e.preventDefault(); onAgain(); };
 }
 

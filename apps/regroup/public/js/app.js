@@ -21,6 +21,7 @@ import { viewShow } from "./show.js";
 import { jingleOnce } from "./kit/jingle.js";
 import { vary } from "./kit/vary.js";
 import { STICKER_WORLD } from "./kit/stickers.js";
+import { todayNext, todayAdvance } from "./kit/today.js";
 
 const app = document.getElementById("app");
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -310,6 +311,8 @@ function finishStage(stage, mistakes) {
 
 function showFinish({ id, stars, mistakes, title, done, again, next }) {
   document.body.classList.remove("in-game");
+  const plan = todayNext(); // Today's Lesson: Next goes to the next app's stage (or the done screen)
+  if (plan) next = { href: plan.href, label: plan.label, today: true };
   const perfect = mistakes === 0;
   const st = S.finishLevel(id, stars, pick(STICKERS), perfect);
   sfx.fanfare();
@@ -329,14 +332,15 @@ function showFinish({ id, stars, mistakes, title, done, again, next }) {
       <div class="row center">
         <a class="btn big${st.big ? "" : " primary"}" href="${again}" data-again>🔁 ${st.big ? "Play again" : "Try for giant!"}</a>
         <a class="btn big" href="#/">🏠 Home</a>
-        ${next ? `<a class="btn big${st.big ? " primary" : ""}" href="${next.href}">${next.label}</a>` : ""}
+        ${next ? `<a class="btn big${st.big || next.today ? " primary" : ""}"${next.today ? " data-today-next" : ""} href="${next.href}">${next.label}</a>` : ""}
       </div>
       <p class="finish-links" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:10px"><a class="btn world-link" href="https://angelio.org/"><img src="https://angelio.org/icon.svg" alt="" width="22" height="22" style="vertical-align:-5px;border-radius:6px"> All Angelio games</a> <a class="btn world-link" href="${STICKER_WORLD}">🌍 Sticker World</a></p>
     </section>`;
-  speak(st.grew ? "Wow! Your sticker grew into a giant sticker!"
+  speak((st.grew ? "Wow! Your sticker grew into a giant sticker!"
     : st.isNew && st.big ? vary("giant", ["You did it with no mistakes! You got a giant sticker!", "Perfect! Here's a giant sticker!"])
     : st.isNew ? vary("mini", ["You did it! You got a mini sticker. Play again with no mistakes to make it giant!", "Nice work! Here's a mini sticker. No mistakes next time makes it giant!"])
-    : perfect ? "You did it! No mistakes!" : "You did it!");
+    : perfect ? "You did it! No mistakes!" : "You did it!") + (plan ? ` ${plan.say}` : ""));
+  app.querySelector("[data-today-next]")?.addEventListener("click", () => todayAdvance());
   app.querySelector("[data-again]").onclick = (e) => { e.preventDefault(); route(); };
 }
 
