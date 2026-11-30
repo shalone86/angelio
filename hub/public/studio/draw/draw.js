@@ -6,9 +6,10 @@ import { CHECKLISTS } from "/js/art-content.js";
 import { readVox } from "/js/vox.js";
 import { readVoxMaterials, usedMaterials } from "./voxmat.js";
 import { voxThumb, voxViewer } from "./voxview.js";
-import { pewVox, dioramaBackdropVox, boxesToVox, ANIMAL_VOX_SCALE } from "/js/voxwrite.js";
+import { pewVox, dioramaBackdropVox, boxesToVox, writeVox, ANIMAL_VOX_SCALE } from "/js/voxwrite.js";
 import { ANIMAL_VARIANTS } from "/games/diorama/animals.js"; // (the hub's own copy of Monastery Porter's and Voxel Diorama's animals)
 import { GARDEN_CRITTERS } from "/js/critters.js";
+import { buildScene, SCENES, SCENE_PEOPLE } from "/js/course-scenes.js";
 
 // Pieces the games already draw themselves, ready to download as .vox (to try his people beside them in MagicaVoxel)
 const GAME_PIECES = {
@@ -18,6 +19,11 @@ const GAME_PIECES = {
 /** What an item can hand out: one piece (GAME_PIECES), or every variant of an animal (download: "animal:goat" / "critter:bug"). */
 function gamePieces(it) {
   const [what, kind] = String(it.download ?? "").split(":");
+  if (what === "course" && SCENES[kind]) { // a Watch & Sing course scene: the props the course page builds
+    const who = (SCENE_PEOPLE[kind] ?? []).map((p) => `${p.want}${p.fallback.length ? ` (until then ${p.fallback.join(" or ")})` : ""}`);
+    return [{ make: () => { const m = buildScene(kind); return writeVox(m.size, m.voxels); }, file: `course-${kind}.vox`, label: "Download my version of this scene (.vox)",
+      note: `The course page builds this from props until you upload yours.${who.length ? ` Your characters in it: ${who.join(", ")}. They are added by the page, so they are not in this file.` : " No characters in this one."}` }];
+  }
   if (!kind) return GAME_PIECES[it.download] ? [GAME_PIECES[it.download]] : [];
   const list = what === "animal" ? ANIMAL_VARIANTS.filter((a) => a.kind === kind) : what === "critter" ? GARDEN_CRITTERS.filter((c) => c.species === kind) : [];
   return list.map((a) => {

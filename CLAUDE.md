@@ -10,6 +10,10 @@
 - **The shared kit has one master copy: `kit/`** (voice, stickers, store, finish screen, Next button…). Never edit an app's
   `public/js/kit/` copy: change `kit/`, run `npm run kit-sync`, bump each app's sw.js VERSION, test, commit. `npm test` fails
   if any copy drifts. Articulate isn't on the kit (older, separate design).
+- **Watch & Sing course scenes** (Nov 2026): each course page's hero is a procedural voxel scene of props (`hub/public/js/course-scenes.js` is
+  the master; `apps/watch/public/js/` has a tested copy, drawn by `scene-draw.js`/`scene-hero.js`). Each is on his Drawings checklist (group
+  "Watch & Sing course scenes", slug `course-<id>`) with a .vox download; his upload with that slug wins. His own characters may stand in
+  (`SCENE_PEOPLE`: wanted slug + stand-ins he already has). Never generate characters. No scene for a course: blurred first-lesson poster.
 - **The workshop** (`workshop/`, Nov 2026): the Lesson Studio, moved from shalone86/sdcourses (now the archive). It makes
   his kids videos (script, recording, timing, video, approval) and sends each to Watch & Sing. It runs on his Mac only:
   not deployed, not in the npm workspaces (`cd workshop && npm install` there). Its own notes: `workshop/CLAUDE.md`;

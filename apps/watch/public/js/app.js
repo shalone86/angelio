@@ -15,6 +15,8 @@ import { keepDockVisible } from "./kit/dock.js";
 import { leadIn, praise, tryAgain } from "./kit/vary.js";
 import { esc, starsHtml, starsFor, nextButton, say, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { ASK, spoken, answerText } from "./quiz.js";
+import { SCENES, sceneIdForCourse } from "./course-scenes.js";
+import { mountScene } from "./scene-hero.js";
 
 const app = document.getElementById("app");
 let LIB = { courses: [], albums: [], lessons: [], songs: [] };
@@ -178,11 +180,23 @@ function viewCourse(id) {
   const items = c.items.map(lessonById).filter(Boolean);
   const next = items.find((l) => !watched(l.id)) ?? items[0];
   const n = items.indexOf(next) + 1;
+  // The hero: a little voxel scene of props for the course (his own model or characters replace mine, see
+  // course-scenes.js); a course with no scene gets the blurred picture of its first lesson.
+  const sid = sceneIdForCourse(c), scene = sid && SCENES[sid];
+  const heroStyle = scene ? ` style="--sky1:${scene.sky[0]};--sky2:${scene.sky[1]}"` : items[0]?.poster ? ` style="--hero:url('${esc(items[0].poster)}')"` : "";
+  const seen = items.filter((l) => watched(l.id)).length;
   app.innerHTML = `
-    <section class="watch">
-      <div class="watch-top"><a class="icon-btn" href="#/" aria-label="Back">✕</a>
-        <h1 class="watch-title"><span aria-hidden="true">${c.emoji}</span> ${esc(c.title)}</h1></div>
-      <a class="btn big primary start-btn" href="#/course/${c.id}/${next.id}">▶ ${items.some((l) => watched(l.id)) ? `Keep going: lesson ${n}` : "Start the course"}</a>
+    <section class="watch course-page">
+      <a class="back-pill" href="#/">← All courses</a>
+      <div class="course-hero${scene ? " has-scene" : ""}"${heroStyle}>
+        <div class="course-text">
+          <span class="course-emoji" aria-hidden="true">${c.emoji}</span>
+          <h1 class="course-title">${esc(c.title)}</h1>
+          <p class="course-count">${items.length} lesson${items.length === 1 ? "" : "s"}${seen ? ` · ${seen} watched` : ""}</p>
+          <a class="btn big primary start-btn" href="#/course/${c.id}/${next.id}">▶ ${seen ? `Keep going: lesson ${n}` : "Start the course"}</a>
+        </div>
+        ${scene ? `<div class="course-stage"><canvas aria-hidden="true"></canvas></div>` : ""}
+      </div>
       <ol class="course-list">
         ${items.map((l, i) => `
           <li><a class="course-item${l === next ? " next" : ""}" href="#/course/${c.id}/${l.id}">
@@ -193,6 +207,8 @@ function viewCourse(id) {
       </ol>
     </section>`;
   speak(`${c.title}. ${items.length} lessons.`);
+  const canvas = scene && app.querySelector(".course-stage canvas");
+  return canvas ? mountScene(canvas, sid) : undefined;
 }
 
 // ───────── a lesson ─────────

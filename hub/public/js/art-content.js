@@ -8,6 +8,8 @@
 // and a note here (voxels: {slug: {saved, frames, size, fps}}; fps: how fast the frames play, frames a second). A checklist item is "made" when it has either.
 // CHECKLISTS: what each game needs. His ticks are kept with the drawings (done: {slug: true}).
 
+import { COURSE_SCENE_ITEMS } from "./course-scenes.js";
+
 export const CODES = "0123456789abcdefghijklmnopqrstuvwxyz";
 export const artSlug = (name) => String(name ?? "").toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
 
@@ -351,6 +353,20 @@ export const CHECKLISTS = [
     items: [
       { slug: "diorama-pine", label: "Evergreen pine tree", size: [16, 24], note: "Starter nature tree in the Voxel Diorama." },
       { slug: "diorama-flowers", label: "Flower bed planter", size: [16, 8], note: "Colorful voxel planter for gardens & courtyards." },
+    ],
+  },
+  {
+    id: "watch-course-scenes", title: "Watch & Sing course scenes", game: "Watch & Sing",
+    note: "The little 3D picture at the top of each course page. I build each from props only (a wreath, a tree, a church…) and your own characters stand in it where they fit. Download mine to start from, or make your own: upload a model with the same name and yours replaces mine on the course page. Characters in a scene are always yours: the page uses the ones you have made (listed under each scene).",
+    items: COURSE_SCENE_ITEMS,
+  },
+  {
+    id: "watch-course-people", title: "Watch & Sing course scenes: characters", game: "Watch & Sing",
+    note: "Characters the course scenes would like. Until you make one, the scene uses a character you already have; make it and it takes over by itself. Characters 8 × 8 × 8, facing front.",
+    items: [
+      p("pope-idle", "A pope, standing", "White cassock and zucchetto. Stands in front of the keys in the Popes course (until then: the priest)."),
+      p("mary-magdalene-idle", "Mary Magdalene, standing", "Stands by the empty tomb in the Easter course (until then: the woman)."),
+      p("penitent-kneel", "Someone kneeling in penance", "Kneels at the foot of the cross in the Lent course (until then: the kneeling man)."),
     ],
   },
   {
