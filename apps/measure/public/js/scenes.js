@@ -11,7 +11,7 @@
 // Order inside an act: the finger glides, taps, `set` happens (at the tap), `to` tweens, then `then`.
 import { LEVELS, makeLevel, formatTime, formatMoney, plural, unitWord, sayAmount } from "./measure.js";
 import {
-  fracLabel, compareLengthSvg, COMPARE_GEOM, rulerSvg, rulerGeom, clockSvg, clockPoint, CLOCK, coinSvg, moneyTraySvg,
+  numberLineSvg, numberLineGeom, unitPicSvg, fracLabel, compareLengthSvg, COMPARE_GEOM, rulerSvg, rulerGeom, clockSvg, clockPoint, CLOCK, coinSvg, moneyTraySvg,
   trayGeom, trayItems, drawCurrencyShape, MONEY_META, scaleSvg, pitcherSvg, pitcherY, PITCHER, chartSvg, lineplotGeom,
   barGeom, chartRowY, calendarSvg, rectGridSvg, rectGeom, conversionCardSvg,
 } from "./measure-svg.js";
@@ -110,7 +110,9 @@ export const SCENE_TITLES = {
   bar: "Reading a bar graph",
   lineplot: "Reading a line plot",
   pitcher: "Pouring a little more",
-  grid: "Perimeter and area",
+  grid: "Perimeter: around the border",
+  "grid-area": "Area: squares inside",
+  numline: "Hopping on a number line",
   convert: "Changing units",
   text: "Solving a word problem",
 };
@@ -121,7 +123,7 @@ export const SCENE_SHORT = {
   "intro-find": "Find", "intro-name": "Name", compare: "Longer", "compare-diff": "How much", towers: "Taller",
   scale: "Heavier", "scale-balance": "Balance", clock: "Clock", "clock-ampm": "a.m./p.m.", "clock-elapsed": "Elapsed",
   "money-count": "Coins", calendar: "Calendar", "calendar-count": "Days", tally: "Tally", picture: "Picture",
-  bar: "Bar graph", lineplot: "Line plot", pitcher: "Pitcher", grid: "Area", convert: "Convert", text: "Word problem",
+  bar: "Bar graph", lineplot: "Line plot", pitcher: "Pitcher", grid: "Perimeter", "grid-area": "Area", numline: "Number line", convert: "Convert", text: "Word problem",
 };
 
 /** The kind of animated example a question needs (one per question MODE, split by what the art shows). */
@@ -140,7 +142,8 @@ export function sceneKey(q) {
   if (q.calendar) return /days after/i.test(q.prompt) ? "calendar-count" : "calendar";
   if (q.chart) return q.chart.kind;
   if (q.pitcher) return "pitcher";
-  if (q.rectGrid) return "grid";
+  if (q.numberLine) return "numline";
+  if (q.rectGrid) return q.rectGrid.mode === "area" ? "grid-area" : "grid";
   if (q.convert) return "convert";
   return "text";
 }
@@ -445,6 +448,8 @@ export function specSvg(spec, size = 150) {
   if (spec.pitcher) return pitcherSvg({ ...spec.pitcher, size: Math.round(size * 0.8) });
   if (spec.scale) return scaleSvg({ ...spec.scale, size: Math.round(size * 1.3) });
   if (spec.convert) return conversionCardSvg({ ...spec.convert, size: Math.round(size * 1.2) });
+  if (spec.unitPic) return unitPicSvg({ ...spec.unitPic, size: Math.round(size * 1.3) });
+  if (spec.rectGrid) return rectGridSvg({ ...spec.rectGrid, size: Math.round(size * 1.15) });
   return "";
 }
 
@@ -583,7 +588,7 @@ function clockRead(q, level) {
     key: "clock", prompt: q.prompt,
     state0: { m: base, pick: 0 },
     render,
-    hud: (st) => `<div class="demo-row"><span class="demo-readout">Minutes: <b>${Math.floor(((st.m - base) % 60) / 5 + 1e-6) * 5 || (st.m - base > 1 ? 0 : 0)}</b></span></div>${chips(q, st)}`,
+    hud: (st) => `<div class="demo-row"><span class="demo-readout">Minutes: <b>${m % 5 ? Math.max(0, Math.round(st.m - base)) : Math.floor(((st.m - base) % 60) / 5 + 1e-6) * 5}</b></span></div>${chips(q, st)}`,
     steps: [
       { caption: `First look at the short red hour hand. It points ${m === 0 ? "right at" : "just past"} ${h}, so the hour is ${h}.`, acts: [{ finger: { fn: (st) => hourTip(st.m) } }, { wait: 800 }] },
       {
@@ -619,9 +624,9 @@ function clockElapsed(q, level) {
     render: (st) => `${banner(q)}${(() => { const p = clockParts(st.m); return clockSvg({ hour: p.hour, minute: p.minute, showMinuteRing: ring, size: 250 }); })()}`,
     hud: (st) => `<div class="demo-row"><span class="demo-readout">Time that passed: <b>${Math.round(st.m - start)} min</b></span></div>${chips(q, st)}`,
     steps: [
-      { caption: `The story starts at ${formatTime(el.sh, el.sm)}. The clock shows the start. Then ${el.add} minutes go by.`, acts: [{ finger: { fn: (st) => hourTip(st.m) } }, { finger: { fn: (st) => minuteTip(st.m) }, travel: 1100 }] },
+      { caption: `The story starts at ${formatTime(el.sh, el.sm)}. The clock shows the start. Then ${el.len || `${el.add} minutes`} go by.`, acts: [{ finger: { fn: (st) => hourTip(st.m) } }, { finger: { fn: (st) => minuteTip(st.m) }, travel: 1100 }] },
       {
-        caption: `Move the minute hand forward ${el.add} minutes. ${q.hint}`,
+        caption: `Move the minute hand forward ${el.len || `${el.add} minutes`}. ${q.hint}`,
         acts: [{ finger: { fn: (st) => minuteTip(st.m) }, travel: 500, to: { m: start + el.add }, ms: 1500 + el.add * 45 }],
       },
       pickStep(q, `Tap ${q.answer}. ${q.why}`),
@@ -859,7 +864,7 @@ function gridScene(q) {
   };
   const squareAt = (n) => { const i = Math.max(0, Math.min(area - 1, Math.ceil(n) - 1)); return [G.padL + (i % R.cols) * G.step + G.step / 2, G.padT + Math.floor(i / R.cols) * G.step + G.step / 2]; };
   return {
-    key: "grid", prompt: q.prompt,
+    key: perim ? "grid" : "grid-area", prompt: q.prompt,
     state0: { trace: 0, fillN: 0, pick: 0 },
     render: (st) => rectGridSvg({ ...R, size: 310, trace: perim ? st.trace : null, fillCount: perim ? null : Math.round(st.fillN) }),
     hud: (st) => {
@@ -898,6 +903,34 @@ function convertScene(q) {
   };
 }
 
+// ── number line: hop to add or subtract fractions ──
+function numLineScene(q) {
+  const N = q.numberLine, J = N.jumps;
+  const geom = numberLineGeom(N);
+  const posAt = (p) => {
+    const i = Math.min(J.length - 1, Math.max(0, Math.ceil(p - 1e-9) - 1));
+    const j = J[i], t = Math.max(0, Math.min(1, p - i));
+    return j.from + (j.to - j.from) * t;
+  };
+  const end = J[J.length - 1].to;
+  const hopAct = (i) => ({ finger: { fn: (st) => ({ svg: [geom.px(st.p <= i ? J[i].from : posAt(st.p)), geom.baseY - 22] }) }, travel: i === 0 ? 700 : 300, to: { p: i + 1 }, ms: 900 });
+  const wholeHop = Math.abs(J[0].to - J[0].from) >= 1 - 1e-9;
+  const steps = [
+    { caption: `Start at ${fracLabel(N.start)} on the number line. The red dot shows where we are.`, acts: [{ finger: { svg: [geom.px(N.start), geom.baseY - 22] }, travel: 900 }, { wait: 500 }] },
+  ];
+  if (wholeHop) steps.push({ caption: `Hop the whole numbers first. ${J[0].label} takes us to ${fracLabel(J[0].to)}.`, acts: [hopAct(0)] });
+  const rest = J.map((_, i) => i).slice(wholeHop ? 1 : 0);
+  if (rest.length) steps.push({ caption: `Now hop the fraction pieces, one at a time. ${q.hint}`, acts: rest.map(hopAct) });
+  steps.push(pickStep(q, `We land on ${fracLabel(end)}. Tap ${q.answer}. ${q.why}`));
+  return {
+    key: "numline", prompt: q.prompt,
+    state0: { p: 0, pick: 0 },
+    render: (st) => numberLineSvg({ ...N, progress: st.p, start: st.p > 0.01 ? posAt(st.p) : N.start, size: 360 }),
+    hud: (st) => `<div class="demo-row"><span class="demo-readout">Start <b>${fracLabel(N.start)}</b>${st.p >= J.length - 1e-6 ? ` → lands on <b>${fracLabel(end)}</b>` : ""}</span></div>${chips(q, st)}`,
+    steps,
+  };
+}
+
 /** The animated scene for one sample question. */
 export function buildScene(key, q, level) {
   switch (key) {
@@ -923,7 +956,8 @@ export function buildScene(key, q, level) {
     case "bar": return barGraph(q);
     case "lineplot": return linePlotRead(q);
     case "pitcher": return pitcherMore(q);
-    case "grid": return gridScene(q);
+    case "grid": case "grid-area": return gridScene(q);
+    case "numline": return numLineScene(q);
     case "convert": return convertScene(q);
     default: return textProblem(q);
   }

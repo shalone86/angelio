@@ -1,4 +1,4 @@
-// Measurement, Time & Money (Grades K to 5, 23 levels). Pure logic & generators (no DOM); tested in test/measure.test.js.
+// Measurement, Time & Money (Grades K to 5, 27 levels). Pure logic & generators (no DOM); tested in test/measure.test.js.
 import { fracLabel, plural, unitWord } from "./measure-svg.js";
 
 export { plural, unitWord };
@@ -13,17 +13,17 @@ export const GRADES = [
   },
   {
     n: 2, title: "2nd Grade", emoji: "📏",
-    blurb: "Meet the Ruler (start at 0!), measuring in inches & cm, coins up to $1.00, 5-minute clocks, and picture/bar graphs.",
+    blurb: "Meet the Ruler (start at 0!), measuring in inches & cm, coins up to $1.00, 5-minute clocks, picture/bar graphs, and Meet Feet, Yards & Meters.",
     levels: ["Rulers (in/cm) & coins to $1.00", "5-minute clocks, graphs & units"],
   },
   {
     n: 3, title: "3rd Grade", emoji: "⏱️",
-    blurb: "Exact & elapsed time, dollars & making change, quarter-inch line plots, Meet Liquids & Mass, and perimeter vs. area.",
+    blurb: "Meet Exact Minutes, elapsed time, dollars & making change, quarter-inch line plots, Meet Liquids & Mass, and Meet Perimeter & Area.",
     levels: ["Time, change & quarter-inch plots", "Liquids, mass & perimeter/area"],
   },
   {
     n: 4, title: "Grades 4–5", emoji: "🚀",
-    blurb: "Meet Unit Conversions, converting customary & metric units, multi-step schedules, decimal budgets, and fractional line plots.",
+    blurb: "Meet Unit Conversions, converting customary & metric units, multi-step schedules, decimal budgets, adding fractions on a number line, and fractional line plots.",
     levels: ["Unit conversions & schedules", "Decimal budgets & fractional plots"],
   },
 ];
@@ -151,6 +151,45 @@ const INTRO_CONVERT = [
   { id: "gkg", name: "Grams ↔ Kilograms", badge: "1,000 g = 1 kg", clue: "Kilo means 1,000! Same for 1,000 mL = 1 L.", convert: { leftText: "1 kg", rightText: "1,000 g", sub: "1 L = 1,000 mL", color: "#dcf6e6", stroke: "#137a41" }, say: "Kilo means one thousand! One kilogram equals 1,000 grams, just like 1 liter equals 1,000 milliliters." },
 ];
 
+// "Meet Exact Minutes": count by 5s to the number, then count the little ticks one by one.
+const exactCard = (id, h, m) => {
+  const fives = Math.floor(m / 5), ones = m % 5;
+  const t = formatTime(h, m);
+  const counted = counting5(fives);
+  const tail = Array.from({ length: ones }, (_, i) => fives * 5 + i + 1).join(", ");
+  return {
+    id, name: `${t} (${fives * 5} and ${ones} more)`, badge: `${fives} fives + ${ones}`,
+    clue: `Count by 5s: ${counted}. Then count ${ones} tiny tick${ones === 1 ? "" : "s"}: ${tail}. That is ${m} minutes.`,
+    say: `Count by fives: ${counted}. Then count the tiny ticks one at a time: ${tail}. The minute hand says ${m} minutes, so the time is ${t}!`,
+    clock: { hour: h, minute: m, showMinuteRing: true },
+  };
+};
+function counting5(n) { return Array.from({ length: n }, (_, i) => (i + 1) * 5).join(", "); }
+const INTRO_EXACT = [
+  exactCard("e723", 7, 23), exactCard("e107", 1, 7), exactCard("e944", 9, 44),
+  exactCard("e1238", 12, 38), exactCard("e251", 2, 51), exactCard("e516", 5, 16),
+];
+
+// "Meet feet, yards & meters": the big length units, with pictures to hold on to.
+const INTRO_UNITS = [
+  { id: "foot", name: "A foot (ft)", badge: "1 ft = 12 in", clue: "A school ruler is 1 foot long: 12 inches.", say: "A foot is as long as a school ruler. It has twelve inches in it!", unitPic: { emoji: "📏", segs: 1, segText: "1 ft", label: "1 foot = a ruler" } },
+  { id: "yard", name: "A yard (yd)", badge: "1 yd = 3 ft", clue: "One big giant step is about 1 yard: the length of 3 rulers in a row.", say: "A yard is three feet, like three rulers in a row. One giant step is about a yard!", unitPic: { emoji: "🚶", segs: 3, segText: "1 ft", label: "1 yard = 3 feet" } },
+  { id: "meter", name: "A meter (m)", badge: "1 m = 100 cm", clue: "A door is about 1 meter wide: a little longer than a yard.", say: "A meter is a little longer than a yard. A door is about one meter wide. A meter has one hundred centimeters!", unitPic: { emoji: "🚪", segs: 3, segText: "1 ft", extra: 0.28, label: "1 meter: a bit more than a yard" } },
+  { id: "small", name: "Inches & centimeters", badge: "tiny things", clue: "Tiny things like a ladybug or a crayon use inches or centimeters.", say: "For tiny things like a ladybug or a crayon, use inches or centimeters!", unitPic: { emoji: "🐞", segs: 0.25, label: "small: inches or cm" } },
+  { id: "rooms", name: "Feet for rooms & doors", badge: "room-size", clue: "A couch is about 6 feet long, and a door is about 7 feet tall.", say: "For things the size of a couch or a door, feet are just right. A door is about seven feet tall!", unitPic: { emoji: "🛋️", segs: 2, segText: "1 ft", extra: 4, label: "a couch is about 6 feet" } },
+  { id: "big", name: "Yards or meters for big places", badge: "far away", clue: "A soccer field is about 100 yards or 100 meters long.", say: "For big places like a soccer field, use yards or meters. A soccer field is about one hundred yards long!", unitPic: { emoji: "⚽", segs: 3, segText: "1 yd", extra: 0.55, label: "a field: about 100 yards" } },
+];
+
+// "Meet Perimeter & Area": walk the border, cover the inside, and what "square feet" means.
+const INTRO_PERIM = [
+  { id: "perimeter", name: "Perimeter: walk the border", badge: "all the way around", clue: "Perimeter is the distance around the outside edge, like walking along a fence.", say: "Perimeter is the walk all the way around the outside edge, like a fence around a garden!", rectGrid: { rows: 3, cols: 4, unit: "ft", mode: "perimeter" } },
+  { id: "area", name: "Area: cover the inside", badge: "squares inside", clue: "Area is how many squares cover the inside, like tiles on a rug.", say: "Area is how many squares it takes to cover the inside, like tiles on a floor!", rectGrid: { rows: 3, cols: 4, unit: "ft", mode: "area" } },
+  { id: "sqft", name: "One square foot (sq ft)", badge: "1 ft by 1 ft", clue: "A square foot is a square that is 1 foot on every side. We count area in square feet.", say: "A square foot is a square one foot on each side. We count area in square feet, and write it sq ft!", rectGrid: { rows: 1, cols: 1, unit: "ft", mode: "area" } },
+  { id: "perim-add", name: "Perimeter adds the sides", badge: "5 + 2 + 5 + 2 = 14 ft", clue: "Walk the border and add every side: 5 + 2 + 5 + 2 = 14 ft.", say: "To find perimeter, walk the border and add every side: five plus two plus five plus two is fourteen feet!", rectGrid: { rows: 2, cols: 5, unit: "ft", mode: "perimeter" } },
+  { id: "area-count", name: "Area counts the squares", badge: "10 sq ft", clue: "2 rows of 5 squares: 5 + 5 = 10 square feet.", say: "To find area, count the squares: two rows of five make ten square feet!", rectGrid: { rows: 2, cols: 5, unit: "ft", mode: "area" } },
+  { id: "both", name: "Both on one rectangle", badge: "feet vs. sq ft", clue: "The border is in feet. The squares inside are in square feet.", say: "Same rectangle, two questions! The border is measured in feet, and the squares inside are measured in square feet.", rectGrid: { rows: 3, cols: 3, unit: "ft", mode: "both" } },
+];
+
 function genIntroMatch(cards, rand) {
   const pool = cards.length >= PER_LEVEL
     ? shuffle(cards, rand).slice(0, PER_LEVEL)
@@ -176,6 +215,8 @@ function genIntroMatch(cards, rand) {
       : card.ruler ? { ruler: card.ruler }
       : card.pitcher ? { pitcher: card.pitcher }
       : card.scale ? { scale: card.scale }
+      : card.unitPic ? { unitPic: card.unitPic }
+      : card.rectGrid ? { rectGrid: card.rectGrid }
       : { convert: card.convert };
 
     if (askType === "visual") {
@@ -659,59 +700,92 @@ function genG2EstimateUnit(rand) {
 }
 
 function genG3ElapsedTime(rand) {
+  // A ramp: read the exact minute, then whole hours, then 5-minute steps, then crossing the hour.
   const hrs = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], rand);
   const exactMins = shuffle([7, 13, 18, 24, 32, 38, 44, 51], rand);
+  const two = (n) => String(n).padStart(2, "0");
 
-  const exactItems = [0, 1].map((i) => {
-    const h = hrs[i], m = exactMins[i], ans = formatTime(h, m);
-    return {
-      type: "choose", clock: { hour: h, minute: m },
-      prompt: "Read the exact minute on this clock!",
-      say: i === 0 ? "Count by 5s first, then count the single minute ticks past the number!" : "Check every single minute tick for the blue hand. What exact time is it?",
-      choices: uniqueChoices(ans, [formatTime(h, m + 5), formatTime(h, Math.max(1, m - 2)), formatTime(h, (m + 1) % 60)], rand, 3),
-      answer: ans,
-      hint: `Count by 5s up to ${Math.floor(m / 5) * 5}, then add ${m % 5} tiny tick marks!`,
-      why: `The clock shows ${ans} (${Math.floor(m / 5) * 5} + ${m % 5} = ${m} minutes)!`,
-    };
-  });
-
-  const WORD = [
-    { sh: 3, sm: 15, add: 35, act: "Reading time" },
-    { sh: 4, sm: 20, add: 25, act: "Piano practice" },
-    { sh: 1, sm: 40, add: 30, act: "Art project" },
-    { sh: 5, sm: 10, add: 45, act: "Soccer game" },
-  ];
-  const wordItems = shuffle(WORD, rand).slice(0, 2).map((w) => {
+  const wordQ = (w, kind, foils) => {
     const end = addMinutes(w.sh, w.sm, w.add);
     const ans = formatTime(end.hour, end.minute);
     const sStr = formatTime(w.sh, w.sm);
+    const hoursLong = w.add % 60 === 0;
+    const len = hoursLong ? plural(w.add / 60, "hours") : plural(w.add, "minutes");
+    let hint, say;
+    if (kind === "hours") {
+      hint = `Each hour moves the short hand ahead one number and the minutes stay :${two(w.sm)}. Count the hours: ${Array.from({ length: w.add / 60 }, (_, i) => formatTime(w.sh + i + 1, w.sm)).join(", ")}.`;
+      say = `${w.act} starts at ${sStr} and lasts ${len}. Count one hour at a time. What time does it end?`;
+    } else if (kind === "cross") {
+      const toNext = 60 - w.sm, left = w.add - toNext, nextH = formatTime(w.sh + 1, 0);
+      hint = `Count up to the next hour first: ${sStr} to ${nextH} is ${plural(toNext, "minutes")}. Then ${w.add} − ${toNext} = ${left} more minutes, so ${ans}.`;
+      say = `${w.act} starts at ${sStr} and lasts ${len}. Count to the next hour first, then the rest. What time does it end?`;
+    } else {
+      hint = `Count by 5s from ${sStr}: ${Array.from({ length: Math.min(6, w.add / 5) }, (_, i) => formatTime(w.sh, w.sm + (i + 1) * 5)).join(", ")}${w.add / 5 > 6 ? ", …" : ""} until ${len} have passed.`;
+      say = `${w.act} starts at ${sStr} and lasts ${len}. Count by fives on the clock. What time does it finish?`;
+    }
     return {
       type: "choose", clock: { hour: w.sh, minute: w.sm },
-      elapsed: { sh: w.sh, sm: w.sm, add: w.add },
-      prompt: `${w.act} starts at ${sStr} and lasts ${w.add} minutes. When does it end?`,
-      say: `${w.act} starts at ${sStr} and lasts ${w.add} minutes. What time does it finish?`,
-      choices: uniqueChoices(ans, [formatTime(end.hour, (end.minute + 10) % 60), formatTime(end.hour, (end.minute + 50) % 60), formatTime(w.sh, w.sm + 20)], rand, 3),
+      elapsed: { sh: w.sh, sm: w.sm, add: w.add, len },
+      prompt: `${w.act} starts at ${sStr} and lasts ${len}. When does it end?`,
+      say,
+      choices: uniqueChoices(ans, foils(end), rand, 3),
       answer: ans,
-      hint: w.sm + w.add >= 60 ? `Count ${60 - w.sm} minutes to the next hour, then ${w.sm + w.add - 60} more!` : `Add ${w.add} minutes onto :${String(w.sm).padStart(2, "0")}!`,
-      why: `${sStr} plus ${w.add} minutes lands at ${ans}!`,
+      hint,
+      why: `${sStr} plus ${len} lands at ${ans}!`,
     };
-  });
-
-  const setItems = [2, 3].map((i) => {
-    const sh = hrs[i + 2], sm = 15 + i * 5;
-    const add = i === 2 ? 25 : 35;
+  };
+  const setQ = (sh, sm, add) => {
     const end = addMinutes(sh, sm, add);
-    const endStr = formatTime(end.hour, end.minute);
+    const endStr = formatTime(end.hour, end.minute), sStr = formatTime(sh, sm);
+    const cross = sm + add > 60;
     return {
       type: "set-clock", startHour: sh, startMinute: sm, targetHour: end.hour, targetMinute: end.minute, stepMinutes: 5,
-      prompt: `Clock starts at ${formatTime(sh, sm)}. Advance it ${add} minutes!`,
-      say: `The clock shows ${formatTime(sh, sm)}. Spin the hands ahead ${add} minutes to the finishing time.`,
-      hint: `Count ${add / 5} clicks of +5 min forward from ${formatTime(sh, sm)}!`,
-      why: `${formatTime(sh, sm)} + ${add} minutes = ${endStr}!`,
+      prompt: `Clock starts at ${sStr}. Advance it ${plural(add, "minutes")}!`,
+      say: `The clock shows ${sStr}. Spin the hands ahead ${plural(add, "minutes")} to the finishing time.`,
+      hint: cross
+        ? `Count to the next hour first: ${sStr} to ${formatTime(sh + 1, 0)} is ${plural(60 - sm, "minutes")}. Then ${plural(add - (60 - sm), "minutes")} more, to ${endStr}!`
+        : `Count ${add / 5} clicks of +5 min forward from ${sStr}!`,
+      why: `${sStr} + ${plural(add, "minutes")} = ${endStr}!`,
     };
-  });
+  };
 
-  return shuffle([...exactItems, ...wordItems, ...setItems], rand);
+  // 1. read the exact minute (what "Meet Exact Minutes" taught)
+  const h0 = hrs[0], m0 = exactMins[0], ans0 = formatTime(h0, m0);
+  const readQ = {
+    type: "choose", clock: { hour: h0, minute: m0 },
+    prompt: "Read the exact minute on this clock!",
+    say: "Count by 5s first, then count the single minute ticks past the number!",
+    choices: uniqueChoices(ans0, [formatTime(h0, m0 + 5), formatTime(h0, Math.max(1, m0 - 2)), formatTime(h0, (m0 + 1) % 60)], rand, 3),
+    answer: ans0,
+    hint: `Count by 5s up to ${Math.floor(m0 / 5) * 5}, then add ${m0 % 5} tiny tick marks!`,
+    why: `The clock shows ${ans0} (${Math.floor(m0 / 5) * 5} + ${m0 % 5} = ${m0} minutes)!`,
+  };
+
+  // 2. whole hours
+  const HOURS = shuffle([
+    { sh: 3, sm: 20, add: 120, act: "Movie" }, { sh: 2, sm: 15, add: 180, act: "Car ride" },
+    { sh: 6, sm: 30, add: 60, act: "Swim lesson" }, { sh: 9, sm: 10, add: 120, act: "Hike" },
+  ], rand)[0];
+  const hoursQ = wordQ(HOURS, "hours", (end) => [formatTime(end.hour, (end.minute + 30) % 60), formatTime(end.hour + 1, end.minute), formatTime(end.hour - 1, end.minute)]);
+
+  // 3-4. 5-minute steps, no crossing
+  const FIVES = shuffle([
+    { sh: 3, sm: 15, add: 25, act: "Reading time" }, { sh: 4, sm: 20, add: 30, act: "Piano practice" },
+    { sh: 1, sm: 10, add: 35, act: "Art project" }, { sh: 5, sm: 5, add: 40, act: "Soccer game" }, { sh: 8, sm: 25, add: 20, act: "Story time" },
+  ], rand);
+  const fiveFoils = (end) => [formatTime(end.hour, (end.minute + 10) % 60), formatTime(end.hour, (end.minute + 50) % 60), formatTime(end.hour, (end.minute + 5) % 60)];
+  const fivesQ = wordQ(FIVES[0], "fives", fiveFoils);
+  const fivesSetQ = setQ(FIVES[1].sh, FIVES[1].sm, FIVES[1].add);
+
+  // 5-6. crossing the hour
+  const CROSS = shuffle([
+    { sh: 3, sm: 40, add: 30, act: "Bike ride" }, { sh: 7, sm: 45, add: 35, act: "Dinner" },
+    { sh: 10, sm: 50, add: 25, act: "Science show" }, { sh: 2, sm: 35, add: 45, act: "Park visit" }, { sh: 6, sm: 50, add: 40, act: "Bath and book" },
+  ], rand);
+  const crossQ = wordQ(CROSS[0], "cross", (end) => [formatTime(end.hour - 1, end.minute), formatTime(CROSS[0].sh, (end.minute + 30) % 60), formatTime(end.hour, (end.minute + 10) % 60)]);
+  const crossSetQ = setQ(CROSS[1].sh, CROSS[1].sm, CROSS[1].add);
+
+  return [readQ, hoursQ, fivesQ, fivesSetQ, crossQ, crossSetQ];
 }
 
 function genG3MoneyChange(rand) {
@@ -898,14 +972,15 @@ function genG3PourWeigh(rand) {
 }
 
 function genG3PerimeterArea(rand) {
+  // Stages: two perimeter questions, then two area questions, then one of each mixed.
   const RECTS = shuffle([
     [3, 4], [2, 5], [3, 6], [4, 5], [2, 7], [4, 4], [3, 5], [2, 6],
   ], rand).slice(0, PER_LEVEL);
+  const MODES = ["perimeter", "perimeter", "area", "area", ...shuffle(["perimeter", "area"], rand)];
 
   return RECTS.map(([rows, cols], i) => {
     const perim = 2 * (rows + cols), area = rows * cols;
-    const isPerim = i % 2 === 0;
-    if (isPerim) {
+    if (MODES[i] === "perimeter") {
       const ans = `${perim} ft`;
       return {
         type: "choose",
@@ -922,11 +997,11 @@ function genG3PerimeterArea(rand) {
     return {
       type: "choose",
       rectGrid: { rows, cols, unit: "ft", mode: "area" },
-      prompt: `Find the AREA (unit squares covering this ${rows} × ${cols} ft rug)!`,
-      say: `Multiply rows times columns (${rows} times ${cols}) to count the blue unit squares inside!`,
+      prompt: `Find the AREA (square feet of this ${rows} × ${cols} ft rug)!`,
+      say: `Count the blue squares inside, each one is 1 square foot. ${rows} rows of ${cols}: multiply ${rows} times ${cols}!`,
       choices: uniqueChoices(ans, [`${perim} sq ft`, `${area + cols} sq ft`, `${Math.max(4, area - rows)} sq ft`], rand, 3),
       answer: ans,
-      hint: `Area = Length × Width = ${rows} rows of ${cols} squares!`,
+      hint: `Each square is 1 sq ft. Area = ${rows} rows of ${cols} squares: ${rows} × ${cols}!`,
       why: `${rows} × ${cols} = ${area} square feet covering the inside!`,
     };
   });
@@ -1024,6 +1099,75 @@ function genG5BudgetChange(rand) {
   }));
 
   return shuffle([...chooseItems, ...buildItems], rand);
+}
+
+// Same-denominator add and subtract on a number line: the bridge to the fractional line plots.
+const eighths = (w, n, d) => w * 8 + n * (8 / d);
+function genG5FracBridge(rand) {
+  const SLOTS = [
+    // quarters, adding (the half is 2 quarters)
+    { op: "+", unit: 2, den: 4, pool: [[eighths(0, 1, 4), eighths(0, 1, 2)], [eighths(0, 1, 2), eighths(0, 1, 4)], [eighths(0, 1, 4), eighths(0, 1, 4)]] },
+    // quarters, subtracting
+    { op: "−", unit: 2, den: 4, pool: [[eighths(0, 3, 4), eighths(0, 1, 4)], [eighths(0, 3, 4), eighths(0, 1, 2)], [eighths(0, 1, 2), eighths(0, 1, 4)]] },
+    // whole parts and fraction parts, adding
+    { op: "+", unit: 2, den: 4, pool: [[eighths(2, 1, 4), eighths(1, 1, 2)], [eighths(1, 1, 4), eighths(2, 1, 2)], [eighths(3, 1, 2), eighths(1, 1, 4)], [eighths(1, 1, 2), eighths(2, 1, 4)]] },
+    // whole parts and fraction parts, subtracting (2¾ − 1¼)
+    { op: "−", unit: 2, den: 4, pool: [[eighths(2, 3, 4), eighths(1, 1, 4)], [eighths(3, 1, 2), eighths(1, 1, 4)], [eighths(3, 3, 4), eighths(1, 1, 2)], [eighths(2, 1, 2), eighths(1, 1, 4)]] },
+    // eighths, adding
+    { op: "+", unit: 1, den: 8, pool: [[1, 3], [3, 2], [2, 3], [1, 2]] },
+    // eighths with whole parts, subtracting
+    { op: "−", unit: 1, den: 8, pool: [[eighths(2, 5, 8), eighths(1, 1, 8)], [eighths(3, 7, 8), eighths(1, 3, 8)], [eighths(2, 3, 8), eighths(1, 1, 8)]] },
+  ];
+  const word = (n, den) => (den === 4 ? (n === 1 ? "quarter" : "quarters") : (n === 1 ? "eighth" : "eighths"));
+  return SLOTS.map((slot, qi) => {
+    const [a8, b8] = pick(slot.pool, rand);
+    const plus = slot.op === "+";
+    const r8 = plus ? a8 + b8 : a8 - b8;
+    const step = slot.den === 4 ? 0.25 : 0.125, u = slot.unit;   // u = eighths in one step
+    const a = a8 / 8, b = b8 / 8, r = r8 / 8;
+    const lo = Math.floor(Math.min(a, r) + 1e-9), hi = Math.ceil(Math.max(a, r) - 1e-9) || 1;
+    const wb = Math.floor(b8 / 8), fb8 = b8 % 8;
+    const sign = plus ? 1 : -1;
+    const jumps = [];
+    let at = a;
+    const hop = (d8, label) => { const to = at + sign * d8 / 8; jumps.push({ from: at, to, label }); at = to; };
+    if (wb > 0) hop(wb * 8, `${plus ? "+" : "−"}${wb}`);
+    for (let k = 0; k < fb8 / u; k++) hop(u, `${plus ? "+" : "−"}${fracLabel(u / 8)}`);
+
+    const den = slot.den, mult = 8 / den;
+    const fa = (a8 % 8) / mult, fbn = (b8 % 8) / mult, fr = (r8 % 8) / mult;
+    const ansTxt = `${fracLabel(r)} in`;
+    const cands = [r + (plus ? step : -step), r - (plus ? step : -step), r + 1, r - 1, plus ? a : b].filter((v) => v > 0 && Math.abs(v - r) > 1e-9);
+    const foils = cands.map((v) => `${fracLabel(v)} in`);
+    const A = `${fracLabel(a)} in`, B = `${fracLabel(b)} in`;
+    const sym = plus ? "+" : "−";
+    let hint, say;
+    if (qi < 2) {
+      const na = a8 / mult, nb = b8 / mult;
+      hint = `Count in ${word(2, den)}: ${fracLabel(a)} is ${na}/${den}, ${fracLabel(b)} is ${nb}/${den}. ${na}/${den} ${sym} ${nb}/${den} = ${na + sign * nb}/${den}, which is ${fracLabel(r)}.`;
+      say = `${plus ? "Hop forward" : "Hop back"} on the number line, one ${word(1, den)} at a time. What is ${fracLabel(a)} ${plus ? "plus" : "minus"} ${fracLabel(b)}?`;
+    } else if (qi < 4) {
+      const wa = Math.floor(a8 / 8);
+      hint = `Whole parts first: ${wa} ${sym} ${wb} = ${wa + sign * wb}. Fraction parts: ${fa}/${den} ${sym} ${fbn}/${den} = ${fa + sign * fbn}/${den}${(fa + sign * fbn) ? ` = ${fracLabel((fa + sign * fbn) / den)}` : ""}. Put them together: ${fracLabel(r)}.`;
+      say = `Start at ${fracLabel(a)}. ${plus ? "Hop ahead" : "Hop back"} the whole number first, then the fraction. What is ${fracLabel(a)} ${plus ? "plus" : "minus"} ${fracLabel(b)}?`;
+    } else {
+      const wa = Math.floor(a8 / 8);
+      hint = wa || wb
+        ? `Whole parts: ${wa} ${sym} ${wb} = ${wa + sign * wb}. Eighths: ${fa}/8 ${sym} ${fbn}/8 = ${fa + sign * fbn}/8${(fa + sign * fbn) ? ` = ${fracLabel((fa + sign * fbn) / 8)}` : ""}. Together: ${fracLabel(r)}.`
+        : `Count in eighths: ${a8}/8 ${sym} ${b8}/8 = ${r8}/8, which is ${fracLabel(r)}.`;
+      say = `Eighths are tiny hops: 8 of them make one whole. What is ${fracLabel(a)} ${plus ? "plus" : "minus"} ${fracLabel(b)}?`;
+    }
+    return {
+      type: "choose",
+      numberLine: { from: lo, to: hi, step, start: a, jumps, unit: "in" },
+      prompt: `${A} ${sym} ${B} = ? Hop on the number line!`,
+      say,
+      choices: uniqueChoices(ansTxt, foils, rand, 3),
+      answer: ansTxt,
+      hint,
+      why: `${fracLabel(a)} ${sym} ${fracLabel(b)} = ${fracLabel(r)} inches!`,
+    };
+  });
 }
 
 function genG5FracLinePlot(rand) {
@@ -1195,18 +1339,34 @@ export const LEVELS = [
     gen: genG2Graphs,
   },
   {
+    id: "g2-units-intro", grade: 2, level: 2, title: "Meet Feet, Yards & Meters", emoji: "👣",
+    introCards: INTRO_UNITS,
+    teach: "A <b>foot</b> is a ruler (12 in). A <b>yard</b> is 3 rulers, about one giant step. A <b>meter</b> is a little more than a yard, about a door's width.",
+    say: "Let's meet the big length units! A foot is as long as a ruler. A yard is three feet, about one giant step. A meter is a little longer than a yard. Tap each card.",
+    example: `<div class="ex-line">1 ft = a ruler · 1 yd = 3 ft · 1 m ≈ a door's width</div>`,
+    gen: (rand) => genIntroMatch(INTRO_UNITS, rand),
+  },
+  {
     id: "g2-estimate-unit", grade: 2, level: 2, title: "Pick the Unit & Tool", emoji: "📐",
-    teach: "Small items use <b>inches</b> or <b>centimeters</b>; big rooms, cars, and fields use <b>feet, yards,</b> or <b>meters</b>.",
-    say: "Picture the real size of each object and choose the best unit or measuring tool!",
-    example: `<div class="ex-line">Ladybug → cm · Pencil → in · Door → ft</div>`,
+    teach: "Tiny things use <b>inches</b> or <b>cm</b>. Rooms and doors use <b>feet</b> (a ruler is 1 ft). Big places use <b>yards</b> or <b>meters</b> (a giant step is about 1 yd).",
+    say: "Picture the real size of each object and choose the best unit or measuring tool! A ruler is one foot, and a giant step is about one yard.",
+    example: `<div class="ex-line">Ladybug → cm · Pencil → in · Door → ft · Field → yd</div>`,
     gen: genG2EstimateUnit,
   },
   // 3rd Grade · Level 1
   {
+    id: "g3-exact-intro", grade: 3, level: 1, title: "Meet Exact Minutes", emoji: "🔢",
+    introCards: INTRO_EXACT,
+    teach: "Count by <b>5s</b> to the last number, then count the <b>little ticks</b> one by one: 7:23 is 4 fives (20) + 3 more.",
+    say: "Let's read the exact minute! First count by fives around the clock. Then count the tiny ticks one at a time. Seven twenty-three is four fives, that is twenty, plus three more. Tap each card.",
+    example: `<div class="ex-line">5, 10, 15, 20 … then 21, 22, 23 → <b>7:23</b></div>`,
+    gen: (rand) => genIntroMatch(INTRO_EXACT, rand),
+  },
+  {
     id: "g3-elapsed-time", grade: 3, level: 1, title: "Exact & Elapsed Time", emoji: "⏱️",
-    teach: "Count by 5s, then 1s for <b>exact minutes</b>, and jump ahead cleanly on the clock to find finishing times.",
-    say: "Tell time to the exact minute and jump forward on the clock to solve elapsed-time problems!",
-    example: `<div class="ex-line">3:15 + 35 min = <b>3:50</b></div>`,
+    teach: "To find the end time, add the minutes that go by. Whole hours first, then 5-minute steps. Past the next hour? Count <b>up to the hour</b> first, then the rest.",
+    say: "Find the finishing time! Start at three forty and add thirty minutes. Count up to four o'clock: that is twenty minutes. Ten minutes are left, so it ends at four ten.",
+    example: `<div class="ex-line">3:40 + 30 min → 4:00 is 20 · 10 more → <b>4:10</b></div>`,
     gen: genG3ElapsedTime,
   },
   {
@@ -1240,9 +1400,17 @@ export const LEVELS = [
     gen: genG3PourWeigh,
   },
   {
+    id: "g3-perimeter-intro", grade: 3, level: 2, title: "Meet Perimeter & Area", emoji: "📐",
+    introCards: INTRO_PERIM,
+    teach: "<b>Perimeter</b> is the walk around the border (feet). <b>Area</b> is the squares that cover the inside. A <b>square foot</b> is a square 1 foot on each side.",
+    say: "Let's meet perimeter and area! Perimeter is walking around the border, like a fence. Area is covering the inside with squares, like a rug. A square foot is a square one foot on every side. Tap each card.",
+    example: `<div class="ex-line">Border = ft · Squares inside = sq ft</div>`,
+    gen: (rand) => genIntroMatch(INTRO_PERIM, rand),
+  },
+  {
     id: "g3-perimeter-area", grade: 3, level: 2, title: "Perimeter & Area", emoji: "🟩",
-    teach: "<b>Perimeter</b> adds all 4 sides around the <b>outside edge</b>; <b>Area</b> multiplies <b>rows × columns</b> inside!",
-    say: "Remember: perimeter walks the outside border, while area counts unit squares filling the inside!",
+    teach: "First <b>perimeter</b>: add all 4 sides around the border (ft). Then <b>area</b>: count the unit squares inside, <b>rows × columns</b> (sq ft). Then both mixed!",
+    say: "Remember: perimeter walks the outside border in feet, while area counts the squares filling the inside in square feet!",
     example: `<div class="ex-line">3 × 4: Perimeter = 14 ft · Area = 12 sq ft</div>`,
     gen: genG3PerimeterArea,
   },
@@ -1278,6 +1446,13 @@ export const LEVELS = [
     gen: genG5BudgetChange,
   },
   {
+    id: "g5-frac-bridge", grade: 4, level: 2, title: "Add & Subtract Fractions", emoji: "➕",
+    teach: "Hop on a number line. Same-size pieces: <b>¼ + ½</b> is ¼ + 2/4 = 3/4. With wholes, do the <b>whole parts</b> then the <b>fraction parts</b>: 2¾ − 1¼ = 1 and 2/4 = 1½.",
+    say: "Let's add and subtract fractions on a number line! Count the equal pieces. One quarter plus one half is one quarter plus two quarters, three quarters. With whole numbers, hop the wholes first, then the fractions.",
+    example: `<div class="ex-line">2¾ − 1¼ → wholes 2 − 1 = 1 · ¾ − ¼ = 2/4 = ½ → <b>1½</b></div>`,
+    gen: genG5FracBridge,
+  },
+  {
     id: "g5-frac-lineplot", grade: 4, level: 2, title: "Fractional Line Plots", emoji: "📈",
     teach: "Read, plot, add, and find differences across <b>⅛, ¼, and ½ inch</b> measurements stacked on line plots!",
     say: "Answer multi-step fraction questions from stacked X marks on eighth- and quarter-inch line plots!",
@@ -1297,7 +1472,7 @@ export function makeLevel(level, seed = Date.now()) {
 export const starsFor = (mistakes) => (mistakes === 0 ? 3 : mistakes <= 3 ? 2 : 1);
 
 /** Levels where every question has numbers to work out (money, time, conversion, multi-step): the ✏️ scratchpad is always offered. */
-const SCRATCH_LEVELS = new Set(["g2-coins-dollar", "g3-elapsed-time", "g3-money-change", "g3-pour-weigh", "g3-perimeter-area", "g4-convert-units", "g4-schedules", "g5-budget-change", "g5-frac-lineplot"]);
+const SCRATCH_LEVELS = new Set(["g2-coins-dollar", "g3-elapsed-time", "g3-money-change", "g3-pour-weigh", "g3-perimeter-area", "g4-convert-units", "g4-schedules", "g5-budget-change", "g5-frac-bridge", "g5-frac-lineplot"]);
 
 /** Does this question get the ✏️ scratchpad? Grades 2-5 only (never the Montessori intros) and only with numbers to work with. */
 export function wantsScratch(level, q) {

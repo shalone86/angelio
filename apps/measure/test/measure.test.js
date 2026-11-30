@@ -11,7 +11,7 @@ import {
 import {
   MONEY_META, fracLabel, compareLengthSvg, rulerSvg, clockSvg, coinSvg,
   moneyTraySvg, scaleSvg, pitcherSvg, chartSvg, calendarSvg, rectGridSvg,
-  conversionCardSvg,
+  conversionCardSvg, unitPicSvg, numberLineSvg,
 } from "../public/js/measure-svg.js";
 import { plural, unitWord, wantsScratch } from "../public/js/measure.js";
 import { COMPARE_GEOM } from "../public/js/measure-svg.js";
@@ -20,30 +20,30 @@ import { levelScenes, buildScene, sceneKey, evalStep, endOfStep, plainTarget, st
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PUB = path.resolve(HERE, "../public");
 
-test("curriculum structure: 4 grade bands, 23 unique levels, 5 Montessori intros", () => {
+test("curriculum structure: 4 grade bands, 27 unique levels, 8 Montessori intros", () => {
   assert.equal(PER_LEVEL, 6);
   assert.equal(GRADES.length, 4);
-  assert.equal(LEVELS.length, 23);
+  assert.equal(LEVELS.length, 27);
 
   const ids = LEVELS.map((l) => l.id);
-  assert.equal(new Set(ids).size, 23, "every level has a unique id");
+  assert.equal(new Set(ids).size, 27, "every level has a unique id");
   for (const id of ids) {
     assert.equal(levelById(id)?.id, id);
     assert.ok(levelScenes(levelById(id)).length >= 1, `animated scene exists for ${id}`);
   }
 
   const intros = LEVELS.filter((l) => Array.isArray(l.introCards));
-  assert.equal(intros.length, 5);
+  assert.equal(intros.length, 8);
   for (const l of intros) {
     assert.ok(l.introCards.length >= 5, `${l.id} has >= 5 intro cards`);
     for (const c of l.introCards) {
       assert.ok(c.id && c.name && c.badge && c.clue && c.say, `${l.id}:${c.id} has intro card text`);
-      assert.ok(c.coin || c.clock || c.ruler || c.pitcher || c.scale || c.convert, `${l.id}:${c.id} has visual`);
+      assert.ok(c.coin || c.clock || c.ruler || c.pitcher || c.scale || c.convert || c.unitPic || c.rectGrid, `${l.id}:${c.id} has visual`);
     }
   }
 });
 
-test("all 23 levels × 200 seeds produce valid 6-question rounds without undefined/NaN", () => {
+test("all 27 levels × 200 seeds produce valid 6-question rounds without undefined/NaN", () => {
   const validTypes = new Set(["choose", "intro-match", "align-ruler", "set-clock", "build-money", "pour-jug", "plot-x"]);
 
   for (const lvl of LEVELS) {
@@ -261,4 +261,124 @@ test("service worker ASSETS all exist on disk in public/", () => {
     const abs = path.join(PUB, rel);
     assert.ok(fs.existsSync(abs), `sw.js asset exists: ${rel}`);
   }
+});
+
+// ───────── teaching blind spots: bridge levels ─────────
+
+const idsList = () => LEVELS.map((l) => l.id);
+const pairs = [
+  ["g2-units-intro", "g2-estimate-unit"],
+  ["g3-exact-intro", "g3-elapsed-time"],
+  ["g3-perimeter-intro", "g3-perimeter-area"],
+  ["g5-frac-bridge", "g5-frac-lineplot"],
+];
+
+test("new bridge levels sit right before the level they introduce, in the same grade and band", () => {
+  const ids = idsList();
+  for (const [a, b] of pairs) {
+    assert.equal(ids.indexOf(a) + 1, ids.indexOf(b), `${a} is right before ${b}`);
+    assert.equal(levelById(a).grade, levelById(b).grade);
+    assert.equal(levelById(a).level, levelById(b).level);
+  }
+  for (const id of ["g2-units-intro", "g3-exact-intro", "g3-perimeter-intro"]) assert.ok(levelById(id).introCards.length >= 6);
+});
+
+test("bridge levels: 100 seeds of valid questions (answer among unique choices, plural helper, each mode has a scene)", () => {
+  const bad = /\b1 (cups|quarters|hours|minutes|feet|yards|inches|meters|eighths)\b/;
+  for (const [a] of pairs) {
+    const lvl = levelById(a);
+    for (let seed = 1; seed <= 100; seed++) {
+      const qs = makeLevel(lvl, seed);
+      assert.equal(qs.length, PER_LEVEL);
+      for (const q of qs) {
+        assert.ok(q.prompt && q.say && q.hint && q.why, `${a} text`);
+        const text = [q.prompt, q.say, q.hint, q.why, ...(q.choices || [])].join(" | ");
+        assert.ok(!/undefined|NaN/.test(text) && !bad.test(text), `${a}: ${text.slice(0, 120)}`);
+        if (q.choices) {
+          assert.equal(new Set(q.choices).size, q.choices.length, `${a} choices unique`);
+          assert.ok(q.choices.includes(q.answer), `${a} answer among choices`);
+        }
+        assert.ok(levelScenes(lvl).some((s) => s.key === sceneKey(q)), `${a} has a scene for ${sceneKey(q)}`);
+      }
+    }
+    assert.ok(levelScenes(lvl).length >= 1);
+  }
+});
+
+test("g3-elapsed-time ramps: exact read, whole hours, 5-minute steps, then crossing the hour", () => {
+  const lvl = levelById("g3-elapsed-time");
+  for (let seed = 1; seed <= 100; seed++) {
+    const [read, hours, fives, fivesSet, cross, crossSet] = makeLevel(lvl, seed);
+    assert.ok(/exact minute/.test(read.prompt));
+    assert.ok(hours.elapsed.add % 60 === 0 && /hour/.test(hours.prompt), "whole hours");
+    assert.ok(fives.elapsed.sm + fives.elapsed.add < 60 && fives.elapsed.add % 5 === 0, "5-minute steps, same hour");
+    assert.ok(fivesSet.type === "set-clock" && fivesSet.startMinute + (((fivesSet.targetHour - fivesSet.startHour + 12) % 12) * 60 + fivesSet.targetMinute - fivesSet.startMinute) < 60 + fivesSet.startMinute);
+    assert.ok(cross.elapsed.sm + cross.elapsed.add > 60, "crosses the hour");
+    assert.match(cross.hint, /next hour/);
+    assert.equal(crossSet.type, "set-clock");
+    for (const q of [hours, fives, cross]) {
+      const end = addMinutes(q.elapsed.sh, q.elapsed.sm, q.elapsed.add);
+      assert.equal(q.answer, formatTime(end.hour, end.minute));
+    }
+  }
+  assert.match(lvl.example, /3:40 \+ 30 min/);
+  assert.match(lvl.example, /4:10/);
+});
+
+test("Meet Exact Minutes: every card's count adds up to its clock", () => {
+  for (const c of levelById("g3-exact-intro").introCards) {
+    const [h, m] = [c.clock.hour, c.clock.minute];
+    assert.ok(c.name.startsWith(formatTime(h, m)));
+    assert.match(c.badge, new RegExp(`^${Math.floor(m / 5)} fives \\+ ${m % 5}$`));
+  }
+});
+
+test("perimeter & area: perimeter first, then area, then mixed; areas say sq ft", () => {
+  const lvl = levelById("g3-perimeter-area");
+  for (let seed = 1; seed <= 100; seed++) {
+    const modes = makeLevel(lvl, seed).map((q) => q.rectGrid.mode);
+    assert.deepEqual(modes.slice(0, 4), ["perimeter", "perimeter", "area", "area"]);
+    assert.deepEqual([...modes.slice(4)].sort(), ["area", "perimeter"]);
+    for (const q of makeLevel(lvl, seed)) if (q.rectGrid.mode === "area") assert.match(q.answer, / sq ft$/);
+  }
+  const keys = levelScenes(lvl).map((s) => s.key);
+  assert.deepEqual(keys.sort(), ["grid", "grid-area"]);
+  const intro = levelById("g3-perimeter-intro").introCards;
+  assert.ok(intro.some((c) => /square foot/i.test(c.name)) && intro.some((c) => /sq ft/.test(c.say)));
+});
+
+test("Meet feet, yards & meters covers all three units with a picture each", () => {
+  const cards = levelById("g2-units-intro").introCards;
+  for (const word of ["foot", "yard", "meter"]) assert.ok(cards.some((c) => new RegExp(word, "i").test(c.name) && c.unitPic), word);
+  for (const c of cards) assert.ok(!/NaN|undefined/.test(unitPicSvg(c.unitPic)));
+  assert.match(levelById("g2-estimate-unit").teach, /yard/);
+});
+
+test("fraction bridge: answers are right and the number line hops land on them", () => {
+  const lvl = levelById("g5-frac-bridge");
+  for (let seed = 1; seed <= 100; seed++) {
+    for (const q of makeLevel(lvl, seed)) {
+      const N = q.numberLine, last = N.jumps[N.jumps.length - 1];
+      assert.equal(`${fracLabel(last.to)} in`, q.answer);
+      assert.ok(N.from <= Math.min(N.start, last.to) && N.to >= Math.max(N.start, last.to));
+      assert.ok(!/NaN|undefined/.test(numberLineSvg({ ...N, progress: 1.5 })));
+    }
+  }
+  const [q1, q2, q3, q4] = makeLevel(lvl, 3);
+  assert.ok(q1.numberLine.step === 0.25 && q2.numberLine.step === 0.25 && q3.numberLine.jumps.length >= 2 && /Whole parts/.test(q4.hint));
+});
+
+test("saved progress is by level id: inserting levels locks nobody out, and old saves keep their stars", async () => {
+  const OLD = ["k1-compare", "k1-coins-intro", "k1-coins-count", "k1-clock-intro", "k1-clock-half", "k1-calendar-tally", "g2-ruler-intro", "g2-ruler-measure", "g2-coins-dollar", "g2-clock-5min", "g2-graphs", "g2-estimate-unit", "g3-elapsed-time", "g3-money-change", "g3-quarter-lineplot", "g3-liquid-mass-intro", "g3-pour-weigh", "g3-perimeter-area", "g4-convert-intro", "g4-convert-units", "g4-schedules", "g5-budget-change", "g5-frac-lineplot"];
+  const ids = idsList();
+  for (const id of OLD) assert.ok(ids.includes(id), `${id} still exists`);
+  assert.equal(ids.length, OLD.length + 4);
+  const mem = { "measure:v1": JSON.stringify({ levels: Object.fromEntries(OLD.map((id) => [id, { plays: 1, done: 1, stars: 2 }])), stickers: [], solved: 9, settings: {} }) };
+  globalThis.localStorage = { getItem: (k) => mem[k] ?? null, setItem: (k, v) => { mem[k] = String(v); } };
+  const S = await import("../public/js/kit/store.js?measure-progress");
+  S.init("measure:v1", {});
+  for (const id of OLD) assert.equal(S.progress(id).stars, 2, `${id} keeps its stars`);
+  for (const [a] of pairs) assert.equal(S.progress(a).stars, 0, `${a} starts fresh and is playable`);
+  assert.equal(S.solved(), 9);
+  delete globalThis.localStorage;
 });

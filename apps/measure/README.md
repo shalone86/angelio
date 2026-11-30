@@ -1,6 +1,6 @@
 # Measurement, Time & Money
 
-Free **K–5** measurement, time and money practice, part of [Angelio](https://angelio.org/math/). 23 levels, everything read aloud, works offline, no accounts.
+Free **K–5** measurement, time and money practice, part of [Angelio](https://angelio.org/math/). 27 levels, everything read aloud, works offline, no accounts.
 
 **What it does**
 - 🎬 **Animated walkthroughs, one for every kind of question** (ruler, clock, coins, pitcher, line plot, scales, graphs…). A 👆 finger taps and the art moves, step by step, with a spoken caption. It loops like a GIF. Shown before practice, on `#/watch/:id`, and as a dismissible "Watch how" card the first time a new kind of question appears.

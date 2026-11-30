@@ -19,7 +19,7 @@ import { levelScenes, sceneKey } from "./scenes.js";
 import {
   MONEY_META, fracLabel, compareLengthSvg, rulerSvg, clockSvg, coinSvg,
   moneyTraySvg, scaleSvg, pitcherSvg, chartSvg, calendarSvg, rectGridSvg,
-  conversionCardSvg,
+  conversionCardSvg, numberLineSvg, unitPicSvg,
 } from "./measure-svg.js";
 import { mountAnimatedDemo, viewWatch } from "./watch.js";
 
@@ -44,13 +44,15 @@ function renderSpecVisual(spec, { compact = false, interactivePlot = false } = {
   if (spec.pitcher) parts.push(`<div class="vis-box">${pitcherSvg({ ...spec.pitcher, size: compact ? 104 : 178 })}</div>`);
   if (spec.scale) parts.push(`<div class="vis-box">${scaleSvg({ ...spec.scale, size: compact ? 150 : 272 })}</div>`);
   if (spec.convert) parts.push(`<div class="vis-box">${conversionCardSvg({ ...spec.convert, size: compact ? 162 : 228 })}</div>`);
+  if (spec.unitPic) parts.push(`<div class="vis-box">${unitPicSvg({ ...spec.unitPic, size: compact ? 170 : 240 })}</div>`);
+  if (spec.numberLine) parts.push(`<div class="vis-box">${numberLineSvg({ ...spec.numberLine, jumps: [], size: compact ? 260 : 340 })}</div>`);
   if (spec.comparePair) {
     parts.push(`<div class="vis-box">${compareLengthSvg(spec.comparePair.a, spec.comparePair.b, { vertical: !!spec.comparePair.vertical, size: 306 })}</div>`);
   }
   if (spec.moneyTray) parts.push(`<div class="vis-box">${moneyTraySvg(spec.moneyTray, { size: 332 })}</div>`);
   if (spec.calendar) parts.push(`<div class="vis-box">${calendarSvg({ ...spec.calendar, size: 280 })}</div>`);
   if (spec.chart) parts.push(`<div class="vis-box">${chartSvg({ ...spec.chart, interactive: interactivePlot, size: 336 })}</div>`);
-  if (spec.rectGrid) parts.push(`<div class="vis-box">${rectGridSvg({ ...spec.rectGrid, size: 224 })}</div>`);
+  if (spec.rectGrid) parts.push(`<div class="vis-box">${rectGridSvg({ ...spec.rectGrid, size: compact ? 140 : 224 })}</div>`);
   return parts.join("");
 }
 

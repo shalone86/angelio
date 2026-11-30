@@ -596,3 +596,71 @@ export function conversionCardSvg({ leftText, rightText, sub = "", color = "#e3f
     <text x="120" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#4f4668">${esc(sub)}</text>
   </svg>`;
 }
+
+/** Picture card for sizes: an emoji over a bar of `segs` equal pieces (a ruler is one piece), an optional dashed `extra` piece, and a label. */
+export function unitPicSvg({ emoji = "📏", segs = 1, segText = "", extra = 0, label = "", size = 215 } = {}) {
+  const W = 240, H = 140, barY = 78, barH = 24;
+  const seg = Math.min(56, 204 / Math.max(0.5, segs + extra));
+  const total = Math.max(0.2, segs) * seg + (extra ? extra * seg : 0);
+  const x0 = (W - total) / 2;
+  let body = "";
+  const whole = Math.floor(segs + 1e-9);
+  for (let i = 0; i < whole; i++) {
+    body += `<rect x="${(x0 + i * seg).toFixed(1)}" y="${barY}" width="${seg}" height="${barH}" fill="${i % 2 ? "#ffe9b8" : "#fff4cc"}" stroke="#d96a00" stroke-width="2.2"/>`;
+    if (segText) body += `<text x="${(x0 + i * seg + seg / 2).toFixed(1)}" y="${barY + 16}" text-anchor="middle" font-size="11" font-weight="900" fill="#7a3d00">${esc(segText)}</text>`;
+  }
+  const rest = segs - whole;
+  if (rest > 1e-6) body += `<rect x="${(x0 + whole * seg).toFixed(1)}" y="${barY}" width="${(rest * seg).toFixed(1)}" height="${barH}" fill="#fff4cc" stroke="#d96a00" stroke-width="2.2"/>`;
+  if (extra) body += `<rect x="${(x0 + segs * seg).toFixed(1)}" y="${barY}" width="${(extra * seg).toFixed(1)}" height="${barH}" fill="#e3f0ff" stroke="#135ea9" stroke-width="2.2" stroke-dasharray="5 4"/>`;
+  return `<svg ${NS} viewBox="0 0 ${W} ${H}" width="${size}" height="${Math.round(size * (H / W))}" class="geo-svg" aria-hidden="true">
+    <rect x="4" y="4" width="${W - 8}" height="${H - 8}" rx="16" fill="#fffdf7" stroke="#d7e6f7" stroke-width="2"/>
+    <text x="${W / 2}" y="60" text-anchor="middle" font-size="44">${esc(emoji)}</text>
+    ${body}
+    <text x="${W / 2}" y="${barY + barH + 22}" text-anchor="middle" font-size="12.5" font-weight="900" fill="#2b2340">${esc(label)}</text>
+  </svg>`;
+}
+
+/** Number line layout (viewBox units): `px(v)` is the x of a value, `baseY` the line. */
+export function numberLineGeom({ from = 0, to = 1 } = {}) {
+  const W = 350, H = 110, xL = 26, xR = W - 26, baseY = 72;
+  return { W, H, xL, xR, baseY, px: (v) => xL + ((v - from) / Math.max(0.25, to - from)) * (xR - xL) };
+}
+
+/**
+ * A number line from `from` to `to` with a tick every `step` (a fraction of 1), and hops drawn as arcs above it.
+ * `jumps` = [{ from, to, label }]; `progress` (0..jumps.length) draws that many hops (the last one part-way).
+ */
+export function numberLineSvg({ from = 0, to = 1, step = 0.25, start = null, jumps = [], progress = jumps.length, size = 340 } = {}) {
+  const { W, H, baseY, xL, xR, px } = numberLineGeom({ from, to });
+  const n = Math.round((to - from) / step);
+  const everyLabel = n <= 9;
+  let ticks = "";
+  for (let i = 0; i <= n; i++) {
+    const v = from + i * step;
+    const whole = Math.abs(v - Math.round(v)) < 1e-9;
+    const half = Math.abs(v * 2 - Math.round(v * 2)) < 1e-9;
+    const x = px(v);
+    ticks += `<line x1="${x.toFixed(1)}" y1="${baseY - (whole ? 9 : 6)}" x2="${x.toFixed(1)}" y2="${baseY + (whole ? 9 : 6)}" stroke="#135ea9" stroke-width="${whole ? 2.6 : 1.6}"/>`;
+    if (everyLabel || whole || half) ticks += `<text x="${x.toFixed(1)}" y="${baseY + 25}" text-anchor="middle" font-size="${whole ? 13 : 11}" font-weight="${whole ? 900 : 800}" fill="${whole ? "#2b2340" : "#4f4668"}">${fracLabel(v)}</text>`;
+  }
+  let arcs = "";
+  const colors = ["#e56b00", "#16a34a", "#7c3aed", "#d9226b", "#0e7490", "#b45309"];
+  jumps.forEach((j, i) => {
+    const p = Math.max(0, Math.min(1, progress - i));
+    if (p <= 0) return;
+    const a = px(j.from), b = px(j.from + (j.to - j.from) * p);
+    if (Math.abs(b - a) < 0.5) return;
+    const mid = (a + b) / 2, rise = Math.min(34, 12 + Math.abs(b - a) * 0.22);
+    const c = colors[i % colors.length];
+    arcs += `<path d="M ${a.toFixed(1)} ${baseY - 4} Q ${mid.toFixed(1)} ${(baseY - 4 - rise * 2).toFixed(1)} ${b.toFixed(1)} ${baseY - 4}" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/>`;
+    const dir = b >= a ? 1 : -1;
+    arcs += `<path d="M ${(b - dir * 7).toFixed(1)} ${baseY - 12} L ${b.toFixed(1)} ${baseY - 4} L ${(b - dir * 8).toFixed(1)} ${baseY + 1}" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+    if (p >= 1 && j.label) arcs += `<text x="${mid.toFixed(1)}" y="${(baseY - 8 - rise).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="900" fill="${c}">${esc(j.label)}</text>`;
+  });
+  const dot = start == null ? "" : `<circle cx="${px(start).toFixed(1)}" cy="${baseY}" r="6" fill="#e5484d" stroke="#fff" stroke-width="2"/>`;
+  return `<svg ${NS} viewBox="0 0 ${W} ${H}" width="${size}" height="${Math.round(size * (H / W))}" class="geo-svg" aria-hidden="true">
+    <rect x="2" y="2" width="${W - 4}" height="${H - 4}" rx="14" fill="#fffdf7" stroke="#d7e6f7" stroke-width="2"/>
+    <line x1="${xL - 8}" y1="${baseY}" x2="${xR + 8}" y2="${baseY}" stroke="#135ea9" stroke-width="3" stroke-linecap="round"/>
+    ${ticks}${arcs}${dot}
+  </svg>`;
+}
