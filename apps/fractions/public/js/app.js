@@ -13,7 +13,7 @@ import { keepDockVisible } from "./kit/dock.js";
 import { showLesson } from "./kit/lesson.js";
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
 import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
-import { GRADES, STAGES, stageById, PER_STAGE, makeStage, fractionWords, parseFrac, starsFor } from "./fractions.js";
+import { GRADES, STAGES, nextStage, stageById, PER_STAGE, makeStage, fractionWords, parseFrac, starsFor } from "./fractions.js";
 import { LESSONS } from "./lessons.js";
 import { shapeSvg, barSvg, fracHtml } from "./draw.js";
 import { viewSenseList, viewSense } from "./senseview.js";
@@ -59,7 +59,7 @@ function tell(bubble, text) {
 // ───────── home ─────────
 
 function viewHome() {
-  const next = STAGES.find((s) => !S.progress(s.id).done) ?? STAGES[0];
+  const next = nextStage((id) => S.progress(id).done);
   app.innerHTML = `
     <section class="hero">
       <h1 class="title">Fraction Feast</h1>
@@ -203,7 +203,7 @@ const ASK = {
     ctx.board.innerHTML = `${thingLine(q)}<div class="shape-wrap">${shapeSvg(q)}</div>`;
     tell(ctx.bubble, `${lead}${q.prompt}`);
     countParts(ctx.board);
-    await choose(ctx, q, (c) => esc(c), { hint: "Count the equal parts. Two parts are halves, three are thirds, four are fourths." });
+    await choose(ctx, q, (c) => esc(c), { hint: q.hint ?? "Count the equal parts. Two parts are halves, three are thirds, four are fourths." });
   },
 
   // Grade 3: what fraction is shaded?

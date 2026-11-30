@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { STAGES, makeStage, makeQuestion, fractionWords, parseFrac, sameValue, seeded, unequalCuts, PER_STAGE } from "../public/js/fractions.js";
+import { STAGES, nextStage, makeStage, makeQuestion, fractionWords, parseFrac, sameValue, seeded, unequalCuts, PER_STAGE } from "../public/js/fractions.js";
 import { LESSONS } from "../public/js/lessons.js";
 import { shapeSvg, barSvg } from "../public/js/draw.js";
 
@@ -73,4 +73,53 @@ test("unequal cuts are clearly unequal", () => {
 test("bars draw the right number of parts", () => {
   assert.equal((barSvg(2, 6).match(/<path/g) ?? []).length, 6);
   assert.equal((barSvg(2, 6).match(/part on/g) ?? []).length, 2);
+});
+
+test("bridge level: Meet Sixths & Eighths sits right before g3-name", () => {
+  const ids = STAGES.map((s) => s.id);
+  assert.equal(ids.indexOf("g3-meet") + 1, ids.indexOf("g3-name"));
+  assert.ok(ids.indexOf("g3-meet") > ids.indexOf("g2-shade"));
+  assert.ok(LESSONS["g3-meet"].voice.includes("sixth") && LESSONS["g3-meet"].voice.includes("eighth"));
+  // earlier levels never use 6 or 8
+  for (const s of STAGES.slice(0, ids.indexOf("g3-meet"))) for (const d of s.dens ?? []) assert.ok(d < 6, s.id);
+});
+
+test("bridge level questions are valid over 100 seeds", () => {
+  const stage = STAGES.find((s) => s.id === "g3-meet");
+  const types = new Set(), dens = new Set();
+  for (let seed = 1; seed <= 100; seed++) {
+    const qs = makeStage(stage, seed);
+    assert.equal(qs.length, PER_STAGE);
+    for (const q of qs) {
+      const where = `seed ${seed}: ${q.prompt}`;
+      types.add(q.type); dens.add(q.n);
+      assert.ok([6, 8].includes(q.n), where);
+      assert.ok(q.k === undefined || (q.k >= 1 && q.k <= 3), where);
+      if (q.choices) {
+        assert.ok(q.choices.includes(q.answer), `${where} answer among choices`);
+        assert.equal(new Set(q.choices).size, q.choices.length, `${where} no duplicate choices`);
+        for (const c of q.choices) {
+          if (q.type === "name") { const [a, b] = parseFrac(c); assert.ok([6, 8].includes(b) && a >= 1 && a <= b, where); }
+          else assert.ok(["sixths", "eighths"].includes(c), where);
+        }
+      }
+      if (q.type === "name") assert.equal(q.choices.filter((c) => sameValue(parseFrac(c), [q.k, q.n])).length, 1, where);
+      if (q.type === "parts") assert.equal(q.answer, q.n === 6 ? "sixths" : "eighths", where);
+    }
+  }
+  assert.deepEqual([...types].sort(), ["name", "parts", "shade"]);
+  assert.deepEqual([...dens].sort(), [6, 8]);
+});
+
+test("progress is safe: a new level never sends anyone backwards or loses stars", () => {
+  const ids = STAGES.map((s) => s.id);
+  // someone who finished everything up to g3-compare in the old list (no g3-meet)
+  const old = new Set(ids.filter((id) => id !== "g3-meet"));
+  assert.equal(nextStage((id) => old.has(id)).id, STAGES[0].id); // all done: wraps to start, as before
+  const partial = new Set(["g1-fair", "g1-halves-fourths", "g2-parts", "g2-shade", "g3-name"]);
+  assert.equal(nextStage((id) => partial.has(id)).id, "g3-line"); // not pushed back to the bridge
+  const upToShade = new Set(["g1-fair", "g1-halves-fourths", "g2-parts", "g2-shade"]);
+  assert.equal(nextStage((id) => upToShade.has(id)).id, "g3-meet"); // new learners meet it
+  // progress is keyed by level id, so existing ids are unchanged
+  for (const id of ["g1-fair", "g1-halves-fourths", "g2-parts", "g2-shade", "g3-name", "g3-line", "g3-equal", "g3-compare"]) assert.ok(ids.includes(id), id);
 });

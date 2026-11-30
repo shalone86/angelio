@@ -185,6 +185,14 @@ export function exampleFor(stage) {
   return { op, places: stage.places, ...ex[op] };
 }
 
+/** The "borrow across a zero" example (3 and 4 digits): the zero has nothing to give, so it passes the trade along. */
+export function zeroExampleFor(stage) {
+  const ex = { 3: { a: 402, b: 158 }, 4: { a: 5003, b: 1847 } }[stage.places];
+  return ex ? { op: "sub", places: stage.places, ...ex } : null;
+}
+/** Does this level's Watch how also show the zero example? (Only where zero-crossing problems can appear.) */
+export const hasZeroDemo = (stage) => stage.op !== "add" && stage.places >= 3;
+
 /** Stars for a finished stage of 5 problems, from the number of wrong answers. */
 // 3 stars only with no mistakes, matching the giant sticker (any mistake: a mini sticker and a yellow dot).
 export const starsFor = (mistakes) => (mistakes === 0 ? 3 : mistakes <= 3 ? 2 : 1);

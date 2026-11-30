@@ -7,7 +7,7 @@
 export const GRADES = [
   { n: 1, title: "Fair Shares", emoji: "🐣", blurb: "Equal parts, halves and fourths." },
   { n: 2, title: "Halves, Thirds & Fourths", emoji: "🦊", blurb: "Name the parts and shade them." },
-  { n: 3, title: "Fractions as Numbers", emoji: "🦉", blurb: "Name them, place them on a line, compare them." },
+  { n: 3, title: "Fractions as Numbers", emoji: "🦉", blurb: "Meet sixths and eighths, name fractions, place them on a line, compare them." },
 ];
 
 export const STAGES = [
@@ -15,11 +15,17 @@ export const STAGES = [
   { id: "g1-halves-fourths", grade: 1, type: "shade", title: "Halves & Fourths", emoji: "🥧", dens: [2, 4], unit: true },
   { id: "g2-parts", grade: 2, type: "parts", title: "How Many Parts?", emoji: "🍞", dens: [2, 3, 4] },
   { id: "g2-shade", grade: 2, type: "shade", title: "Shade It!", emoji: "🎨", dens: [2, 3, 4] },
+  { id: "g3-meet", grade: 3, type: "meet", title: "Meet Sixths & Eighths", emoji: "🍰", dens: [6, 8], bridge: true },
   { id: "g3-name", grade: 3, type: "name", title: "Name the Fraction", emoji: "🔢", dens: [2, 3, 4, 6, 8] },
   { id: "g3-line", grade: 3, type: "line", title: "Number Line", emoji: "📏", dens: [2, 3, 4, 6, 8] },
   { id: "g3-equal", grade: 3, type: "equal", title: "Equal Fractions", emoji: "🟰" },
   { id: "g3-compare", grade: 3, type: "compare", title: "Bigger or Smaller?", emoji: "⚖️" },
 ];
+/** Where "Play" goes next: the first level not finished. A bridge level added later is skipped for
+ *  anyone who already finished a level after it (so old progress never sends them backwards). */
+export function nextStage(isDone) {
+  return STAGES.find((s, i) => !isDone(s.id) && !(s.bridge && STAGES.slice(i + 1).some((t) => isDone(t.id)))) ?? STAGES[0];
+}
 export const stageById = (id) => STAGES.find((s) => s.id === id);
 export const PER_STAGE = 5;
 
@@ -95,6 +101,14 @@ export function makeQuestion(stage, index, rand) {
   const shape = shapeFor(rand);
   const thing = thingFor(shape, rand);
   switch (stage.type) {
+    case "meet": {
+      // The bridge to sixths and eighths: count the parts, name the fraction, shade it. 6 and 8 take turns.
+      const n = [6, 8][(index + (stage.flip ?? 0)) % 2];
+      const kind = index % 3;
+      if (kind === 0) return makeQuestion({ type: "parts", dens: [n], choices: ["sixths", "eighths"], hint: "Count the equal parts. Six parts are sixths. Eight parts are eighths." }, index, rand);
+      if (kind === 1) return makeQuestion({ type: "name", dens: [n], pair: true, maxK: 3 }, index, rand);
+      return makeQuestion({ type: "shade", dens: [n], maxK: 3 }, index, rand);
+    }
     case "fair": {
       const n = pick(rand, stage.dens);
       const fair = index % 2 === 0 ? rand() < 0.5 : rand() >= 0.5;
@@ -108,7 +122,7 @@ export function makeQuestion(stage, index, rand) {
     }
     case "shade": {
       const n = pick(rand, stage.dens);
-      const k = stage.unit ? 1 : int(rand, 1, n - 1);
+      const k = stage.unit ? 1 : int(rand, 1, Math.min(n - 1, stage.maxK ?? n - 1));
       return {
         type: "shade", shape, thing, n, cuts: equalCuts(n), k,
         prompt: `Shade ${fractionWords(k, n)} of the ${thing.name}.`,
@@ -122,15 +136,18 @@ export function makeQuestion(stage, index, rand) {
         type: "parts", shape, thing, n, cuts: equalCuts(n),
         prompt: `The ${thing.name} is cut into equal parts. What are the parts called?`,
         answer: MANY[n],
-        choices: ["halves", "thirds", "fourths"],
+        choices: stage.choices ?? ["halves", "thirds", "fourths"],
+        hint: stage.hint,
         explain: `${NUM[n][0].toUpperCase() + NUM[n].slice(1)} equal parts are called ${MANY[n]}.`,
       };
     }
     case "name": {
       const n = pick(rand, stage.dens);
-      const k = int(rand, 1, n - 1);
+      const k = int(rand, 1, Math.min(n - 1, stage.maxK ?? n - 1));
       const right = fracKey(k, n);
-      const wrongs = new Set([fracKey(n - k, n), fracKey(k, n + 1), fracKey(k, n - 1 || 2), fracKey(Math.min(k + 1, n), n)]);
+      const wrongs = stage.pair // bridge level: wrong answers stay with sixths and eighths
+        ? new Set([fracKey(n - k, n), fracKey(k, n === 6 ? 8 : 6), fracKey(Math.min(k + 1, n), n)])
+        : new Set([fracKey(n - k, n), fracKey(k, n + 1), fracKey(k, n - 1 || 2), fracKey(Math.min(k + 1, n), n)]);
       wrongs.delete(right);
       const pool = [...wrongs].filter((f) => { const [a, b] = parseFrac(f); return a >= 1 && b >= 2 && a <= b; });
       return {
@@ -189,6 +206,7 @@ export function makeQuestion(stage, index, rand) {
 
 export function makeStage(stage, seed = Date.now()) {
   const rand = seeded(seed);
+  if (stage.type === "meet") stage = { ...stage, flip: rand() < 0.5 ? 1 : 0 };
   const out = [];
   for (let i = 0; i < PER_STAGE; i++) {
     let q, tries = 0;

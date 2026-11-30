@@ -2,7 +2,7 @@
 // 1 ten breaks into 10 ones (it moves right). Plain ES modules, no build step (same setup as
 // the articulation and Hablar apps).
 
-import { PLACES, WORLDS, OPS, STAGES, stageById, makeStage, exampleFor, starsFor, PROBLEMS_PER_STAGE } from "./math.js";
+import { PLACES, WORLDS, OPS, STAGES, stageById, makeStage, exampleFor, zeroExampleFor, hasZeroDemo, starsFor, PROBLEMS_PER_STAGE } from "./math.js";
 import { Game } from "./game.js";
 import { viewMat } from "./mat.js";
 import * as B from "./board.js";
@@ -352,8 +352,17 @@ function viewWatch(id) {
   wireToggles(shell, () => game);
   (async () => {
     game = new Game(exampleFor(stage), shell.els, { auto: true, blocks: true });
-    const res = await game.run();
+    let res = await game.run();
     if (!res || !alive) return;
+    if (hasZeroDemo(stage)) {
+      // A second worked example: borrowing across a zero (402 − 158).
+      await game.say("Now a tricky one! Watch out for a zero.");
+      if (!alive) return;
+      game.destroy();
+      game = new Game(zeroExampleFor(stage), shell.els, { auto: true, blocks: true });
+      res = await game.run();
+      if (!res || !alive) return;
+    }
     B.setSlow(1);
     speak("Now it's your turn!");
     shell.els.dock.innerHTML = `<div class="row center"><a class="btn big" href="#/watch/${stage.id}" data-again>🔁 Watch again</a><a class="btn big primary pulse" href="#/play/${stage.id}">▶ My turn!</a></div>`;
