@@ -18,6 +18,8 @@ import { introFor } from "./lessons.js";
 import { keepDockVisible } from "./kit/dock.js";
 import { SENSE_LEVELS, words } from "./sense.js";
 import { viewShow } from "./show.js";
+import { EST_LEVELS, estLevel, estForGrade } from "./estimate.js";
+import { viewEstimate, viewEstWatch } from "./estview.js";
 import { jingleOnce } from "./kit/jingle.js";
 import { vary } from "./kit/vary.js";
 import { STICKER_WORLD } from "./kit/stickers.js";
@@ -105,6 +107,7 @@ function viewHome() {
       <p class="muted small">${nw.emoji} ${esc(nw.title)} · ${OPS[next.op].emoji} ${OPS[next.op].title}</p>
       <nav class="grade-jump" aria-label="Jump to a grade">
         ${WORLDS.map((w) => `<button type="button" class="grade-chip" data-grade="${w.n}">${w.emoji} Grade ${w.n}</button>`).join("")}
+        <button type="button" class="grade-chip" data-grade="4">🚀 Grade 4</button>
       </nav>
     </section>
 
@@ -126,8 +129,17 @@ function viewHome() {
               <a class="stage-watch" href="#/watch/${s.id}" aria-label="Watch how: ${OPS[s.op].title}">🎬 Watch how</a>
             </div>`;
           }).join("")}
+          ${estCards(w.n, next)}
         </div>
       </section>`).join("")}
+
+    <section class="world w4" id="grade-4">
+      <div class="world-head">
+        <span class="world-emoji" aria-hidden="true">🚀</span>
+        <div><h2>Grade 4: Round &amp; Estimate</h2><p class="muted small">Round to any place, then estimate big sums and differences. <b class="about">≈</b> means about.</p></div>
+      </div>
+      <div class="stage-grid">${estCards(4, next)}</div>
+    </section>
 
     ${senseSection()}
 
@@ -156,6 +168,27 @@ function viewHome() {
   // Back on Home: open at the grade they were last on (after the router's scroll to the top).
   const lastG = Number(S.settings().lastGrade || 0);
   if (lastG > 1) setTimeout(() => document.getElementById(`grade-${lastG}`)?.scrollIntoView({ behavior: "auto", block: "start" }), 0);
+}
+
+/** The estimation cards that belong at a grade (Rounding, Estimate…): same look as a stage card, with Watch how. */
+function estCards(grade, next) {
+  return estForGrade(grade).map((L) => {
+    const pr = S.progress(L.id);
+    return `<div class="stage-card est-stage-card${pr.done ? " done" : ""}">
+      <a class="stage-main" href="#/play/${L.id}"><span class="stage-emoji">${L.emoji}</span><b>${esc(L.label)}</b>${starsHtml(pr.stars)}</a>
+      <a class="stage-watch" href="#/watch/${L.id}" aria-label="Watch how: ${esc(L.title)}">🎬 Watch how</a>
+    </div>`;
+  }).join("");
+}
+
+function finishEst(level, mistakes, next) {
+  showFinish({
+    id: level.id, stars: starsFor(mistakes), mistakes,
+    title: pick(["Great estimating!", "You're a rounding star!", "Super estimator!", "Wow!"]),
+    done: `${level.title}: 6 questions done.`,
+    again: `#/play/${level.id}`,
+    next: next ? { href: `#/play/${next.id}`, label: `Next: ${next.emoji} ${next.label} ▶` } : null,
+  });
 }
 
 // ───────────────────────── number sense ─────────────────────────
@@ -243,6 +276,7 @@ function wireToggles(shell, getGame) {
 }
 
 function viewPlay(id) {
+  if (estLevel(id)) { S.setSetting("lastGrade", estLevel(id).grade); return viewEstimate(app, id, { finish: finishEst }); }
   const stage = stageById(id);
   if (!stage) { location.hash = "#/"; return; }
   S.setSetting("lastGrade", stage.world); // Home opens at this grade next time
@@ -347,6 +381,7 @@ function showFinish({ id, stars, mistakes, title, done, again, next }) {
 // ───────────────────────── watch how (auto-play lesson) ─────────────────────────
 
 function viewWatch(id) {
+  if (estLevel(id)) return viewEstWatch(app, id, { again: route });
   const stage = stageById(id);
   if (!stage) { location.hash = "#/"; return; }
   const shell = playShell(stage, { watch: true });

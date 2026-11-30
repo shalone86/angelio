@@ -3,13 +3,14 @@
 import { appGrade, doneIn } from "./kit/today.js";
 import { LEVELS } from "./problems.js";
 import { PREK_LEVELS } from "./prek.js";
+const ABOUT = PREK_LEVELS.filter((l) => l.topic === "estimate"); // "About how many?" is for K, not PreK
 
 /** This app's stages for a grade label, in order: [{ id, title }]. Empty when the app has none for it. */
 export function stagesFor(grade) {
   const g = appGrade("snap", grade);
   if (g == null) return [];
-  // PreK: every stage, numbers first (as in the app); Kindergarten: just the numbers (counting, snapping and splitting to 10).
-  const list = g === "prek" ? [...LEVELS, ...PREK_LEVELS] : LEVELS;
+  // PreK: every stage, numbers first (as in the app); Kindergarten: the numbers (counting, snapping and splitting to 10), then About how many?
+  const list = g === "prek" ? [...LEVELS, ...PREK_LEVELS.filter((l) => l.topic !== "estimate")] : [...LEVELS, ...ABOUT];
   return list.map((s) => ({ id: s.id, title: s.title }));
 }
 /** Has the kid finished this stage? Reads this app's own save ("snapsplit:v1"). */

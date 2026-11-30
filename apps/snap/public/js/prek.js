@@ -26,6 +26,7 @@ export const TOPICS = [
   { id: "colors", title: "Colors & sorting", emoji: "🎨", blurb: "Find colors, sort into baskets, and spot the one that doesn't belong." },
   { id: "patterns", title: "Patterns", emoji: "🔁", blurb: "Red, blue, red, blue… what comes next?" },
   { id: "compare", title: "More or fewer", emoji: "⚖️", blurb: "More, fewer or the same; big and small; long and short." },
+  { id: "estimate", title: "About how many?", emoji: "🫙", blurb: "Too many to count fast? Make a good guess: about 5, about 10, about 20." },
 ];
 export const PREK_LEVELS = [
   { id: "shapes-1", topic: "shapes", type: "find-shape", pool: BASIC, n: 3, title: "Find the shape", emoji: "🔷" },
@@ -41,7 +42,23 @@ export const PREK_LEVELS = [
   { id: "more-fewer", topic: "compare", type: "compare", same: false, title: "Which has more?", emoji: "⚖️" },
   { id: "more-same", topic: "compare", type: "compare", same: true, title: "More, fewer or the same?", emoji: "🟰" },
   { id: "sizes", topic: "compare", type: "size", title: "Big and small", emoji: "🐘" },
+  // Estimating (K and up): a jar of things, pick "about 5 / 10 / 20". `opts` are the guesses.
+  { id: "about-1", topic: "estimate", type: "about", opts: [5, 10, 20], title: "About how many?", emoji: "🫙" },
+  { id: "about-2", topic: "estimate", type: "about", opts: [10, 20, 30], title: "Bigger jars", emoji: "🍯" },
+  { id: "about-3", topic: "estimate", type: "about", opts: [5, 10, 15, 20], title: "A closer guess", emoji: "🎯" },
 ];
+
+/** Index of the guess nearest to n (a tie goes to the bigger one: halfway rounds up). */
+export function nearestOpt(n, opts) {
+  let best = 0;
+  opts.forEach((o, i) => { const d = Math.abs(o - n), db = Math.abs(opts[best] - n); if (d < db || (d === db && o > opts[best])) best = i; });
+  return best;
+}
+/** Which guesses count as a good estimate of n: the nearest, and any within half of n (so "about 20" for 14 still gets praise). */
+export function aboutOk(n, opts) {
+  const best = nearestOpt(n, opts);
+  return opts.map((o, i) => i === best || Math.abs(o - n) <= n / 2);
+}
 
 const pick = (rand, a) => a[Math.floor(rand() * a.length)];
 const shuffle = (a, rand) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -126,6 +143,18 @@ export function makePrekQuestion(level, k, rand) {
       const answer = ask === "more" ? groups.indexOf(big) : groups.indexOf(small);
       return { type: "compare", ask, things, emoji, groups, answer, withSame: !!level.same,
         say: `Which group has ${ask} ${things}?${level.same ? " Or are they the same?" : ""}`, prompt: `Which has ${ask}?` };
+    }
+    case "about": {
+      const [things, emoji] = pick(rand, THINGS);
+      const opts = level.opts;
+      // a jar clearly near one of the guesses (never exactly halfway between two), different each question
+      const target = (k + Math.floor(rand() * opts.length)) % opts.length;
+      let n, tries = 0;
+      do n = Math.max(3, Math.round(opts[target] * (0.75 + rand() * 0.5)));
+      while (tries++ < 200 && (n > 36 || opts.some((o, i) => i + 1 < opts.length && n * 2 === o + opts[i + 1]) || nearestOpt(n, opts) !== target));
+      const best = nearestOpt(n, opts);
+      return { type: "about", things, emoji, n, opts, answer: best, ok: aboutOk(n, opts),
+        say: `Look at the ${things}! About how many are there? Don't count them all. Make a good guess!`, prompt: "About how many?" };
     }
     case "size": {
       const kinds = [

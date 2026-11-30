@@ -62,6 +62,9 @@ export const PREK_LESSONS = {
     exampleHtml: `<div class="lesson-row prek-row" style="align-items:flex-end"><span class="lesson-focus" style="font-size:3.4rem">🌲</span><span class="lesson-focus" style="font-size:1.8rem">🌲</span></div><p class="lesson-say"><span class="lesson-focus">This tree is <b>taller</b>!</span></p>`,
     voice: "Some things are bigger and some are smaller. Some are longer and some are shorter. Some are taller. Look carefully, and compare!" },
 };
+PREK_LESSONS.about = { emoji: "🫙", title: "About how many?", rule: "Too many to count fast? Make a <b>good guess</b>! <b>About</b> means <b>close</b>, not exact. Is it about 5, about 10, or about 20?",
+  exampleHtml: `<div class="jar lesson-focus" aria-hidden="true">${"🍎".repeat(11)}</div><p class="lesson-say lesson-focus">Looks like <b>about 10</b>!</p>`,
+  voice: "Sometimes there are too many to count fast. Then we make a good guess! About means close, not exact. This jar has a lot of apples. Is it about five, about ten, or about twenty? It looks like about ten. Then we count to see how close we were!" };
 export const prekLessonFor = (level) => PREK_LESSONS[level.id === "shapes-2" ? "find-shape-2" : level.id === "more-same" ? "compare-same" : level.type];
 
 // ───────── answering ─────────
@@ -166,6 +169,7 @@ export async function runPrekQuestion(q, ctx) {
       });
     }
     case "sort": return sortQuestion(q, ctx);
+    case "about": return aboutQuestion(q, ctx);
   }
 }
 
@@ -179,6 +183,56 @@ const LONG = 300;
 const lenOf = (s) => Math.round(LONG * s);
 const pencil = (s) => { const L = lenOf(s); return `<svg viewBox="0 0 ${L} 40" preserveAspectRatio="xMinYMid meet" style="width:${Math.round(s * 100)}%" aria-hidden="true"><rect x="22" y="8" width="${L - 50}" height="24" rx="3" fill="#f2c94c" stroke="#c9a227" stroke-width="2"/><polygon points="22,8 0,20 22,32" fill="#f4d9b0"/><polygon points="7,16 0,20 7,24" fill="#333"/><rect x="${L - 28}" y="8" width="22" height="24" rx="4" fill="#f28ca0"/></svg>`; };
 const snake = (s) => { const L = lenOf(s); return `<svg viewBox="0 0 ${L} 40" preserveAspectRatio="xMinYMid meet" style="width:${Math.round(s * 100)}%" aria-hidden="true"><rect x="0" y="10" width="${L - 15}" height="20" rx="10" fill="#27ae60"/><circle cx="${L - 18}" cy="20" r="14" fill="#27ae60"/><circle cx="${L - 13}" cy="15" r="3" fill="#fff"/><circle cx="${L - 12}" cy="15" r="1.5" fill="#000"/></svg>`; };
+
+/**
+ * "About how many?": a jar of things, a few guesses. The nearest guess is great, a close one still gets praise (no mistake);
+ * a far one gets a gentle hint, and after two the best guess is shown. Then the jar counts up, one by one, to the exact number.
+ */
+async function aboutQuestion(q, ctx) {
+  const { stage, dock, bubble } = ctx;
+  const size = q.n <= 12 ? "l" : q.n <= 24 ? "m" : "s";
+  stage.innerHTML = `<div class="jar ${size}" aria-label="a jar of ${q.things}">${Array.from({ length: q.n }, (_, i) => `<span class="jar-item" style="--r:${(i * 37) % 23 - 11}deg">${q.emoji}</span>`).join("")}</div><div class="jar-count" aria-live="polite" hidden>0</div>`;
+  dock.innerHTML = `<div class="choices about-choices n${q.opts.length}">${q.opts.map((o, i) => `<button class="choice-card about-card" data-i="${i}" aria-label="about ${o}"><small>about</small><b>${o}</b></button>`).join("")}</div>`;
+  say(bubble, `${opener(ctx)}${q.say}`);
+  const buttons = [...dock.querySelectorAll("[data-i]")];
+  const ok = await new Promise((resolve) => {
+    let tries = 0;
+    buttons.forEach((b) => b.onclick = () => {
+      if (!ctx.alive() || b.disabled) return;
+      sfx.select();
+      const i = +b.dataset.i;
+      if (q.ok[i]) { // the nearest guess, or a close one: both are good estimating
+        buttons.forEach((x) => { x.disabled = true; });
+        b.classList.add("right"); sfx.right(); FX.confetti(i === q.answer ? 20 : 8);
+        say(bubble, i === q.answer ? vary("about-best", ["Great guess!", "Wow, a super guess!", "That's very close!"]) : vary("about-close", ["Nice guess! That's close.", "Good thinking! Close enough!", "Close! A good estimate."]));
+        return resolve(true);
+      }
+      tries++; ctx.miss();
+      b.classList.add("wrong"); b.disabled = true; FX.shake(b); sfx.oops();
+      if (tries >= 2) {
+        buttons.forEach((x) => { x.disabled = true; if (+x.dataset.i === q.answer) x.classList.add("right"); });
+        say(bubble, `Let's look together. It looks like about ${q.opts[q.answer]}.`);
+        return setTimeout(() => resolve(false), 1200);
+      }
+      say(bubble, vary("about-hint", ["Take another look. Is it a little or a lot?", "Hmm, look again. Does it look like more, or fewer?", "Try again! Make a good guess."]));
+    });
+  });
+  if (!ctx.alive()) return ok;
+  // the exact count, counted up one by one
+  const items = [...stage.querySelectorAll(".jar-item")], counter = stage.querySelector(".jar-count");
+  counter.hidden = false;
+  await new Promise((r) => setTimeout(r, 700));
+  const gap = Math.max(40, Math.min(160, 2000 / q.n));
+  for (let i = 0; i < items.length; i++) {
+    if (!ctx.alive()) return ok;
+    items[i].classList.add("counted"); counter.textContent = String(i + 1); sfx.key(i + 1);
+    await new Promise((r) => setTimeout(r, gap));
+  }
+  FX.pop(counter, 1.3);
+  say(bubble, `There are exactly ${q.n}! ${q.opts[q.answer] === q.n ? "You guessed it exactly!" : `Your guess of about ${q.opts[q.answer]} was a good one.`}`);
+  await new Promise((r) => setTimeout(r, 900));
+  return ok;
+}
 
 /** Sort: one piece at a time; tap its basket. A wrong basket shakes and says which one. */
 function sortQuestion(q, ctx) {
