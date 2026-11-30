@@ -397,8 +397,8 @@ export const STAGES = [
     title: "Meet Irregular Verbs",
     emoji: "🔀",
     mode: "irregular-intro",
-    blurb: "Some verbs don't add -ed: go → went, see → saw, eat → ate.",
-    why: "Most verbs add -ed for the past. Irregular verbs change into a new word you just have to know!",
+    blurb: "Rule-breaker verbs: run becomes ran, go becomes went.",
+    why: "Most verbs add -ed for yesterday. Rule-breaker verbs change into a new word you just have to know!",
   },
   {
     id: "g2-past-verbs",
@@ -1119,55 +1119,55 @@ const BANK_G2_PAST_TENSE = [
   { prompt: "She _____ a shiny penny on the sidewalk.", correct: "found", choices: ["found", "finded", "find"], hint: 'Find changes to "found" in the past!', spoken: "She found a shiny penny on the sidewalk." },
 ];
 
-/** The most common irregular verbs kids meet first (Meet Irregular Verbs). `trap` is the wrong "-ed" form kids are tempted to say. */
+/** The eight most common irregular verbs ("rule-breakers") kids meet first. `trap` is the wrong "-ed" form they are tempted to say.
+ *  `rest` finishes the picture sentence: "I run to the gate." `emoji` is the picture for both the Today and Yesterday panels. */
 export const IRREGULAR_VERBS = [
-  { base: "go", past: "went", trap: "goed", emoji: "🚶", now: "Today I go to the park.", then: "Yesterday I went to the park." },
-  { base: "see", past: "saw", trap: "seed", emoji: "👀", now: "Today I see a bird.", then: "Yesterday I saw a bird." },
-  { base: "eat", past: "ate", trap: "eated", emoji: "🍎", now: "Today I eat an apple.", then: "Yesterday I ate an apple." },
-  { base: "run", past: "ran", trap: "runned", emoji: "🏃", now: "Today I run to the gate.", then: "Yesterday I ran to the gate." },
-  { base: "come", past: "came", trap: "comed", emoji: "👋", now: "Today I come home.", then: "Yesterday I came home." },
-  { base: "have", past: "had", trap: "haved", emoji: "🎒", now: "Today I have a snack.", then: "Yesterday I had a snack." },
-  { base: "do", past: "did", trap: "doed", emoji: "✅", now: "Today I do my work.", then: "Yesterday I did my work." },
-  { base: "say", past: "said", trap: "sayed", emoji: "💬", now: "Today I say hello.", then: "Yesterday I said hello." },
-  { base: "make", past: "made", trap: "maked", emoji: "🧁", now: "Today I make a cake.", then: "Yesterday I made a cake." },
-  { base: "get", past: "got", trap: "getted", emoji: "🎁", now: "Today I get a gift.", then: "Yesterday I got a gift." },
-  { base: "take", past: "took", trap: "taked", emoji: "📸", now: "Today I take a photo.", then: "Yesterday I took a photo." },
-  { base: "give", past: "gave", trap: "gived", emoji: "🎀", now: "Today I give a hug.", then: "Yesterday I gave a hug." },
-  { base: "sit", past: "sat", trap: "sitted", emoji: "🪑", now: "Today I sit on the chair.", then: "Yesterday I sat on the chair." },
-  { base: "find", past: "found", trap: "finded", emoji: "🔍", now: "Today I find a shell.", then: "Yesterday I found a shell." },
-  { base: "think", past: "thought", trap: "thinked", emoji: "💭", now: "Today I think of Mom.", then: "Yesterday I thought of Mom." },
-  { base: "buy", past: "bought", trap: "buyed", emoji: "🛒", now: "Today I buy some milk.", then: "Yesterday I bought some milk." },
+  { base: "go", past: "went", trap: "goed", s: "goes", emoji: "🚶", rest: "to the park" },
+  { base: "run", past: "ran", trap: "runned", s: "runs", emoji: "🏃", rest: "to the gate" },
+  { base: "eat", past: "ate", trap: "eated", s: "eats", emoji: "🍎", rest: "an apple" },
+  { base: "see", past: "saw", trap: "seed", s: "sees", emoji: "👀", rest: "a bird" },
+  { base: "come", past: "came", trap: "comed", s: "comes", emoji: "👋", rest: "home" },
+  { base: "sit", past: "sat", trap: "sitted", s: "sits", emoji: "🪑", rest: "on the chair" },
+  { base: "make", past: "made", trap: "maked", s: "makes", emoji: "🧁", rest: "a cake" },
+  { base: "get", past: "got", trap: "getted", s: "gets", emoji: "🎁", rest: "a gift" },
 ];
 
+const capFirst = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+
 const IRREG_ASKS = {
-  past: ["Pick the past of this verb:", "What does this verb change into for yesterday?", "Which word tells it already happened?"],
-  blank: ["Pick the verb that fits yesterday:", "It already happened. Which verb fits?", "Fill the blank with the past verb:"],
-  present: ["Pick the verb for today:", "Which word is the verb for right now?", "Go back to today. Which verb is it?"],
+  yesterday: ["Finish Yesterday's sentence!", "Which word goes in Yesterday?", "Help Yesterday's picture. Tap the right word!"],
+  today: ["Finish Today's sentence!", "Which word goes in Today?", "Help Today's picture. Tap the right word!"],
 };
 
-/** Questions for Meet Irregular Verbs: past from the verb, fill-in-the-blank with the -ed trap, and the reverse. */
+/**
+ * Questions for Meet Irregular Verbs: ONE picture story with two panels, Today (sun) and Yesterday (moon), one blank.
+ *  - "yesterday" (most): Today I run. Yesterday I ___.  → ran / runned / run   (runned is the -ed trap)
+ *  - "today" (a few): Yesterday I ran. Today I ___.     → run / ran / runs
+ * `readText` is what is read aloud (the blank is "what word?", never a symbol).
+ */
 function irregularQuestions(s, seed, avoidKeys) {
   const picked = pickRotating(IRREGULAR_VERBS.map((v) => ({ ...v, key: `irreg-${v.base}` })), seed, avoidKeys);
-  const kinds = shuffle(["past", "blank", "present", "past", "blank"], seed + 7);
+  const kinds = shuffle(["yesterday", "yesterday", "yesterday", "today", "yesterday"], seed + 7);
   return picked.map((v, idx) => {
     const kind = kinds[idx % kinds.length];
-    const others = shuffle(IRREGULAR_VERBS.filter((o) => o.base !== v.base), seed + idx * 3);
-    const base = { stageId: s.id, key: v.key, mode: "choice", index: idx, spoken: `Today I ${v.base}. Yesterday I ${v.past}.` };
-    if (kind === "present") {
-      return { ...base, instruction: IRREG_ASKS.present[(seed + idx) % 3], prompt: `${v.past} → ?`, readText: `The past verb is ${v.past}. What is the verb for today?`,
-        answer: v.base, choices: shuffle([v.base, others[0].base, others[1].base], seed + idx),
-        hint: `${v.past} is the past of ${v.base}. Today we say ${v.base}!` };
+    const nowLine = `I ${v.base} ${v.rest}.`;
+    const thenLine = `I ${v.past} ${v.rest}.`;
+    const common = { stageId: s.id, key: v.key, mode: "choice", subMode: "irregular-story", index: idx, emoji: v.emoji, askDay: kind, blankDay: kind === "yesterday" ? "yesterday" : "today",
+      spoken: `Yes! Yesterday ${thenLine} ${capFirst(v.base)} becomes ${v.past}!` };
+    if (kind === "today") {
+      return { ...common, instruction: IRREG_ASKS.today[(seed + idx) % 3], answer: v.base, choices: shuffle([v.base, v.past, v.s], seed + idx * 5),
+        story: { yesterday: thenLine, today: `I ___ ${v.rest}.` },
+        readText: `Yesterday I ${v.past} ${v.rest}. Today I, what word?`,
+        hint: `Today we say ${v.base}. Yesterday we said ${v.past}!`,
+        feedback: { [v.past]: `${capFirst(v.past)}? That is the Yesterday word. Today we say ${v.base}!`, [v.s]: `${capFirst(v.s)}? With I, we say ${v.base}!` },
+        spoken: `Yes! Today ${nowLine} Yesterday ${thenLine}` };
     }
-    const answer = v.past;
-    const choices = shuffle([v.past, v.trap, others[0].past], seed + idx);
-    const hint = `${v.base} is irregular: it changes to ${v.past}! Never ${v.trap}.`;
-    if (kind === "blank") {
-      const blanked = v.then.replace(new RegExp(`\\b${v.past}\\b`), "_____");
-      return { ...base, subMode: "fill-blank", blankPos: "verb", instruction: IRREG_ASKS.blank[(seed + idx) % 3], prompt: `${blanked} (${v.base})`,
-        trap: v.trap, answer, choices, hint };
-    }
-    return { ...base, instruction: IRREG_ASKS.past[(seed + idx) % 3], prompt: `${v.base} → ?`, readText: `The verb is ${v.base}. What is its past?`,
-      trap: v.trap, answer, choices, hint };
+    return { ...common, instruction: IRREG_ASKS.yesterday[(seed + idx) % 3], answer: v.past, trap: v.trap, choices: shuffle([v.past, v.trap, v.base], seed + idx * 5),
+      story: { today: nowLine, yesterday: `I ___ ${v.rest}.` },
+      readText: `Today I ${v.base} ${v.rest}. Yesterday I, what word?`,
+      hint: `${capFirst(v.base)} is a rule-breaker! It does not say ${v.trap}. ${capFirst(v.base)} becomes ${v.past}.`,
+      feedback: { [v.trap]: `${capFirst(v.trap)}? Rule-breaker alert! ${capFirst(v.base)} does not say ${v.trap}. It says ${v.past}!`,
+        [v.base]: `${capFirst(v.base)} is the Today word. Yesterday needs a new word! ${capFirst(v.base)} becomes ${v.past}.` } };
   });
 }
 
@@ -1978,14 +1978,14 @@ export function lessonIntroFor(stage) {
   }
 
   if (s.mode === "irregular-intro") {
-    const wall = IRREGULAR_VERBS.map((v) => `<button type="button" class="verb-card" data-verb-say="Today I ${v.base}. Yesterday I ${v.past}." aria-label="${v.base}, past ${v.past}">
-        <span class="verb-emoji" aria-hidden="true">${v.emoji}</span><span class="verb-pair">${v.base} → <b>${v.past}</b></span></button>`).join("");
+    const wall = IRREGULAR_VERBS.map((v) => `<button type="button" class="verb-card" data-verb-say="${capFirst(v.base)} becomes ${v.past}! Yesterday I ${v.past} ${v.rest}." aria-label="${v.base} becomes ${v.past}">
+        <span class="verb-emoji" aria-hidden="true">${v.emoji}</span><span class="verb-from">${v.base}</span><span class="verb-arrow" aria-hidden="true">⬇</span><b class="verb-to">${v.past}</b></button>`).join("");
     return {
       badgeHtml: "🔀",
       title: s.title,
-      rule: "Most verbs add <b>-ed</b>: <i>jump → jumped</i>. <b>Irregular verbs</b> change into a new word!",
-      exampleHtml: `<div class="verb-wall">${wall}</div><div class="onboarding-caption">Tap a card to hear it!</div>`,
-      voice: "Most verbs add E-D to tell about yesterday, like jump becomes jumped. But irregular verbs change into a brand new word! Go becomes went. See becomes saw. Eat becomes ate. Tap any card to hear more!",
+      rule: `Most words add <b>-ed</b>: jump <span class="verb-arrow" aria-hidden="true">➜</span> jumped.<br>Rule-breakers change: <b>run <span class="verb-arrow" aria-hidden="true">➜</span> ran</b>!`,
+      exampleHtml: `<div class="verb-wall">${wall}</div><div class="onboarding-caption">Tap a picture to hear it!</div>`,
+      voice: "Meet irregular verbs! They are the rule-breakers. Most words add E D to tell about yesterday. Today I jump. Yesterday I jumped. But some words are rule-breakers! They change into a brand new word. Today I run. Yesterday I ran. Tap a picture to hear each one, like go and went.",
     };
   }
 

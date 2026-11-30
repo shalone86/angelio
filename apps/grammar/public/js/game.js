@@ -33,6 +33,8 @@ const FOLLOWUP_PROMPTS = [
   "Ready for the next one? Let's go!",
 ];
 
+const capDay = (d) => d.charAt(0).toUpperCase() + d.slice(1);
+
 export class Game {
   constructor(app, stage, { onFinish, onAgain } = {}) {
     this.app = app;
@@ -46,6 +48,9 @@ export class Game {
     this.alive = true;
     this.mistakes = 0;
   }
+
+  /** Stages whose whole question (picture sentence and choices) is read to the child, like grade 1. */
+  readsAll() { return this.stage.mode === "irregular-intro"; }
 
   /** What 💬 reads: the instruction, the sentence (never in a way that gives the answer away) and the choices. */
   readAloudText(q) {
@@ -73,7 +78,7 @@ export class Game {
 
   /** Grade 1: a clear "Hear it again" button right above the sentence (the same as 💬 in the top bar). */
   addHearAgain(q) {
-    if (this.stage.world !== 1 || q.mode === "montessori-intro" || !this.stageEl.firstElementChild) return;
+    if ((this.stage.world !== 1 && !this.readsAll()) || q.mode === "montessori-intro" || !this.stageEl.firstElementChild) return;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "hear-again";
@@ -117,7 +122,7 @@ export class Game {
 
       // Grade 1 readers hear the whole question (the sentence and the choices), not just the instruction;
       // not in sentence-order levels, where hearing the sentence would give the answer away.
-      const readAll = this.stage.world === 1 && q.mode !== "order" && q.mode !== "montessori-intro";
+      const readAll = (this.stage.world === 1 || this.readsAll()) && q.mode !== "order" && q.mode !== "montessori-intro";
       if (k === 0 || this.stage.mode === "mix") {
         say(this.bubble, q.instruction, readAll ? { spokenOverride: this.readAloudText(q) } : {});
       } else {
@@ -269,10 +274,10 @@ export class Game {
    * Helper for in-place 1st and 2nd mistake handling.
    * Returns true if the question should now end and reveal the guided answer.
    */
-  handleMistake(questionMistakes, q) {
+  handleMistake(questionMistakes, q, tapped) {
     this.mistakes++;
     if (questionMistakes === 1) {
-      say(this.bubble, `Not quite! ${q.hint}`);
+      say(this.bubble, q.feedback?.[tapped] ?? `Not quite! ${q.hint}`);
       return false;
     }
     say(this.bubble, `I'll give you the answer! ${q.hint}`);
@@ -482,6 +487,38 @@ export class Game {
         <div class="choices">
           ${choices.map((c, idx) => `<button class="choice-card" data-choice-idx="${idx}">${esc(c)}</button>`).join("")}
         </div>`;
+    } else if (q.subMode === "irregular-story") {
+      // Two picture panels: Today (sun) and Yesterday (moon). One has a blank; tap a panel to hear it.
+      const panel = (day, tag, icon, line) => `
+        <button type="button" class="story-panel ${day}" data-say-panel="${day}" aria-label="${tag}. ${esc(line.replace("___", "what word?"))}">
+          <span class="story-tag"><span class="story-icon" aria-hidden="true">${icon}</span>${tag}</span>
+          <span class="story-pic" aria-hidden="true">${q.emoji}</span>
+          <span class="story-line">${esc(line).replace("___", `<span class="story-blank" data-story-blank>?</span>`)}</span>
+        </button>`;
+      this.stageEl.innerHTML = `
+        <div class="story-frame">
+          ${panel("today", "Today", "☀️", q.story.today)}
+          ${panel("yesterday", "Yesterday", "🌙", q.story.yesterday)}
+        </div>`;
+      this.dock.innerHTML = `
+        <div class="choices irreg-choices">
+          ${choices.map((c, idx) => `
+            <div class="irreg-choice">
+              <button class="choice-card" data-choice-idx="${idx}">${esc(c)}</button>
+              <button type="button" class="hear-choice" data-hear-choice="${esc(c)}" aria-label="Hear ${esc(c)}">🔊</button>
+            </div>`).join("")}
+        </div>`;
+      this.stageEl.querySelectorAll("[data-say-panel]").forEach((b) => {
+        b.onclick = () => {
+          sfx.click();
+          const day = b.dataset.sayPanel;
+          const line = q.story[day];
+          speak(line.includes("___") ? `${capDay(day)} ${line.split("___")[0].trim()}, what word?` : `${capDay(day)} ${line}`, { force: true });
+        };
+      });
+      this.dock.querySelectorAll("[data-hear-choice]").forEach((b) => {
+        b.onclick = () => { sfx.click(); speak(b.dataset.hearChoice, { force: true }); };
+      });
     } else if (q.subMode === "fragment") {
       const analyzed = analyzeSentence(q.sentence || q.prompt);
       this.stageEl.innerHTML = `
@@ -544,6 +581,12 @@ export class Game {
         punctBox.classList.add("filled", "correct-flash");
         FX.pop(punctBox, 1.3);
       }
+      const storyBlank = this.stageEl.querySelector("[data-story-blank]");
+      if (storyBlank) {
+        storyBlank.textContent = q.answer;
+        storyBlank.classList.add("filled", "correct-flash");
+        FX.pop(storyBlank, 1.25);
+      }
       const blankSlot = this.stageEl.querySelector("[data-blank-slot]");
       if (blankSlot) {
         const trailing = blankSlot.dataset.trailing || "";
@@ -592,7 +635,7 @@ export class Game {
             sfx.oops();
             FX.shake(btn);
             questionMistakes++;
-            const shouldReveal = this.handleMistake(questionMistakes, q);
+            const shouldReveal = this.handleMistake(questionMistakes, q, val);
             if (shouldReveal) {
               allButtons.forEach((b) => { b.disabled = true; });
               await this.revealAnswer(q);
