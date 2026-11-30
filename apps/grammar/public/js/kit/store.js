@@ -21,6 +21,8 @@ export function init(key, extraSettings = {}) {
   KEY = key;
   DEFAULTS = { settings: { ...BASE_SETTINGS, ...extraSettings }, levels: {}, seen: {}, stickers: [], solved: 0 };
   state = load();
+  // With 2+ kids on this device, show the active kid's face in the top bar (kit/kids.js; does nothing otherwise).
+  if (typeof document !== "undefined") import("./kids.js").then((m) => m.mountFaceButton()).catch(() => {});
 }
 
 function load() {

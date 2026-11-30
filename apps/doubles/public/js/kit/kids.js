@@ -1,0 +1,196 @@
+// "Who's playing?": several kids, one device, each with their own progress, stickers and bells in every app.
+// No logins and nothing leaves the device: it is all localStorage on angelio.org.
+//
+// How it works (swap, don't rewrite): the ACTIVE kid's data lives in the normal keys ("grammar:v1",
+// "angelio:stickers"…), so no app needs to know about kids. Switching kid stashes every kid key into one JSON blob
+// ("angelio:kid:<id>"), clears those keys, and loads the other kid's blob into the normal keys. That swap runs only on the
+// picker page (angelio.org/kids/), never in the middle of a game. "angelio:kids" holds { active, list: [...] }.
+//
+// Kid keys (travel with the kid): every app's "<name>:v1" save (progress, stickers, settings, last grade), the shared
+// stickers "angelio:stickers", Parish Bells "angelio:bells", the Sticker World layout "angelio:world", the diorama
+// "angelio:diorama". Everything else is a device key and never moves: "angelio:voice", "angelio:code" (family speech code),
+// "angelio:world-sound", "angelio:world-intro", "angelio:reading-content" (cached lessons), the admin and studio keys.
+//
+// The master copy is kit/kids.js; the hub (hub/public/js/kids.js) and Articulate (apps/articulate/public/js/kids.js) carry
+// identical copies (npm run kit-sync; npm test checks).
+
+export const KIDS_KEY = "angelio:kids";
+export const STASH_PREFIX = "angelio:kid:";
+const KID_EXACT = new Set(["angelio:stickers", "angelio:bells", "angelio:world", "angelio:diorama"]);
+const APP_SAVE = /^[a-z][a-z0-9-]*:v\d+$/; // "<app>:v1": future apps' saves are kid keys with no change here
+
+/** Does this localStorage key belong to the kid (true) or to the device (false)? */
+export function isKidKey(key) {
+  if (typeof key !== "string" || key.startsWith("angelio:kid")) return false; // our own bookkeeping
+  return KID_EXACT.has(key) || APP_SAVE.test(key);
+}
+
+export const FACES = ["🦁", "🐯", "🐻", "🐼", "🐨", "🐸", "🐵", "🦊", "🐰", "🐶", "🐱", "🦄"];
+export const COLORS = ["#ffd166", "#ff9f80", "#8fd3a8", "#9ad0ff", "#c5b3ff", "#ffb3d1", "#f4a261", "#7fd1c8"];
+export const GRADES = ["PreK", "K", "1", "2", "3", "4", "5"];
+/** How a grade is said aloud. */
+export const gradeName = (g) => (g === "PreK" ? "pre-K" : g === "K" ? "kindergarten" : GRADES.includes(g) ? `grade ${g}` : "");
+
+const defaultStore = () => { try { return typeof localStorage !== "undefined" ? localStorage : null; } catch { return null; } };
+const get = (s, k) => { try { return s.getItem(k); } catch { return null; } };
+const parse = (raw) => { try { return JSON.parse(raw); } catch { return null; } };
+function keysOf(s) {
+  if (typeof s.key === "function" && typeof s.length === "number") { const out = []; for (let i = 0; i < s.length; i++) out.push(s.key(i)); return out; }
+  return Object.keys(s);
+}
+const liveKidKeys = (s) => keysOf(s).filter(isKidKey);
+
+/** { active, list: [{ id, name, face, color, grade }] }, or null when this device has no kids set up. */
+export function kidsState(store = defaultStore()) {
+  if (!store) return null;
+  const st = parse(get(store, KIDS_KEY));
+  if (!st || !Array.isArray(st.list) || !st.list.length) return null;
+  const list = st.list.filter((k) => k && typeof k.id === "string").map((k) => ({
+    id: k.id, name: String(k.name ?? "").slice(0, 20), face: k.face || FACES[0], color: k.color || COLORS[0], grade: GRADES.includes(k.grade) ? k.grade : "",
+  }));
+  if (!list.length) return null;
+  return { active: list.some((k) => k.id === st.active) ? st.active : list[0].id, list };
+}
+/** The kid playing now ({ id, name, face, color, grade }), or null on a device with no kids set up. */
+export function activeKid(store = defaultStore()) {
+  const st = kidsState(store);
+  return st ? st.list.find((k) => k.id === st.active) : null;
+}
+export const kidCount = (store = defaultStore()) => kidsState(store)?.list.length ?? 0;
+
+const newId = () => `k${Math.random().toString(36).slice(2, 8)}${Date.now().toString(36).slice(-3)}`;
+const cleanName = (n) => String(n ?? "").replace(/\s+/g, " ").trim().slice(0, 20);
+const writeState = (s, st) => s.setItem(KIDS_KEY, JSON.stringify(st));
+const stashKey = (id) => STASH_PREFIX + id;
+
+/** Add a kid. The first kid adopts whatever is already saved on this device, so nobody loses progress. */
+export function addKid(store, { name = "", face, grade = "" } = {}) {
+  const st = kidsState(store);
+  const list = st?.list ?? [];
+  const kid = { id: newId(), name: cleanName(name), face: FACES.includes(face) ? face : FACES[list.length % FACES.length], color: COLORS[list.length % COLORS.length], grade: GRADES.includes(grade) ? grade : "" };
+  if (!st) { writeState(store, { active: kid.id, list: [kid] }); return kid; } // first kid: the saves already in the normal keys are theirs
+  store.setItem(stashKey(kid.id), JSON.stringify({ v: 1, data: {} })); // a fresh kid starts with nothing
+  writeState(store, { active: st.active, list: [...list, kid] });
+  return kid;
+}
+
+/** Rename or change the face or grade. */
+export function updateKid(store, id, patch = {}) {
+  const st = kidsState(store);
+  if (!st?.list.some((k) => k.id === id)) return null;
+  const list = st.list.map((k) => (k.id !== id ? k : {
+    ...k,
+    ...("name" in patch ? { name: cleanName(patch.name) } : {}),
+    ...(FACES.includes(patch.face) ? { face: patch.face } : {}),
+    ...("grade" in patch ? { grade: GRADES.includes(patch.grade) ? patch.grade : "" } : {}),
+  }));
+  writeState(store, { active: st.active, list });
+  return list.find((k) => k.id === id);
+}
+
+/**
+ * Make `id` the playing kid. Safe: the current kid's stash is written (and read back) before anything is cleared, and if
+ * anything throws, every key is put back as it was. Returns true when done (or already active), false when it was undone.
+ */
+export function switchKid(store, id) {
+  const st = kidsState(store);
+  if (!st || !st.list.some((k) => k.id === id)) return false;
+  if (st.active === id) return true;
+  const live = liveKidKeys(store);
+  const before = Object.fromEntries(live.map((k) => [k, get(store, k)]));
+  const mineKey = stashKey(st.active), theirKey = stashKey(id);
+  const wasMine = get(store, mineKey), wasState = get(store, KIDS_KEY);
+  try {
+    const mine = JSON.stringify({ v: 1, data: before });
+    store.setItem(mineKey, mine); // 1. save the current kid first…
+    if (get(store, mineKey) !== mine) throw new Error("stash did not stick");
+    const theirs = parse(get(store, theirKey))?.data ?? {};
+    for (const k of live) store.removeItem(k); // 2. …then clear…
+    for (const [k, v] of Object.entries(theirs)) if (isKidKey(k) && typeof v === "string") store.setItem(k, v); // 3. …and load the other kid's
+    writeState(store, { active: id, list: st.list });
+    return true;
+  } catch {
+    try {
+      for (const k of liveKidKeys(store)) store.removeItem(k);
+      for (const [k, v] of Object.entries(before)) if (v != null) store.setItem(k, v);
+      if (wasMine == null) store.removeItem(mineKey); else store.setItem(mineKey, wasMine);
+      if (wasState == null) store.removeItem(KIDS_KEY); else store.setItem(KIDS_KEY, wasState);
+    } catch { /* storage is really broken: nothing more to do */ }
+    return false;
+  }
+}
+
+/** Remove a kid and their saves. The last kid removed returns the device to the plain one-kid way. */
+export function removeKid(store, id) {
+  const st = kidsState(store);
+  if (!st?.list.some((k) => k.id === id)) return false;
+  if (st.list.length === 1) {
+    for (const k of liveKidKeys(store)) store.removeItem(k);
+    store.removeItem(stashKey(id)); store.removeItem(KIDS_KEY);
+    return true;
+  }
+  if (st.active === id) {
+    const next = st.list.find((k) => k.id !== id);
+    if (!switchKid(store, next.id)) return false;
+  }
+  const now = kidsState(store);
+  store.removeItem(stashKey(id));
+  writeState(store, { active: now.active, list: now.list.filter((k) => k.id !== id) });
+  return true;
+}
+
+const HELLOS = [
+  (n) => `Hi, ${n}! Let's play.`,
+  (n) => `Hello, ${n}! Ready to learn?`,
+  (n) => `Yay, it's ${n}! Let's go.`,
+  (n) => `Welcome back, ${n}!`,
+  (n) => `Hi ${n}! What shall we play today?`,
+];
+const HELLOS_NO_NAME = ["Hi there! Let's play.", "Hello! Ready to learn?", "Yay, you're here! Let's go.", "Welcome back! Let's play."];
+/** A varied greeting, never the same one twice in a row (pass the last index as `avoid`). Returns { text, i }. */
+export function greeting(kid, avoid = -1, rnd = Math.random) {
+  const pool = kid?.name ? HELLOS : HELLOS_NO_NAME;
+  let i = Math.floor(rnd() * pool.length) % pool.length;
+  if (i === avoid && pool.length > 1) i = (i + 1) % pool.length;
+  return { text: kid?.name ? pool[i](kid.name) : pool[i], i };
+}
+
+/** Where the picker should send you after picking: only a path on this site (never another address). */
+export function safeBack(raw) {
+  const s = String(raw ?? "");
+  return s.startsWith("/") && !s.startsWith("//") && !s.startsWith("/\\") && !/[\u0000-\u001f]/.test(s) ? s : "/";
+}
+
+// ───────── the little face in each app's top bar (only when 2+ kids exist) ─────────
+
+/** Put the active kid's round face in the page's top bar; it goes to the picker and back. Does nothing for 0 or 1 kids. */
+export function mountFaceButton(doc = typeof document !== "undefined" ? document : null, store = defaultStore()) {
+  if (!doc || !store || doc.querySelector(".kid-face")) return null;
+  const st = kidsState(store);
+  if (!st || st.list.length < 2) return null;
+  const kid = st.list.find((k) => k.id === st.active);
+  if (!doc.getElementById("kid-face-css")) {
+    const css = doc.createElement("style");
+    css.id = "kid-face-css";
+    css.textContent = ".kid-face{display:inline-grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--kc,#ffd166);border:3px solid #fff;box-shadow:0 2px 0 rgb(0 0 0/.2);font-size:21px;line-height:1;text-decoration:none;margin:0 2px}.kid-face:active{transform:translateY(2px);box-shadow:none}.kid-face.float{position:fixed;top:max(8px,env(safe-area-inset-top));right:8px;z-index:50}";
+    doc.head.appendChild(css);
+  }
+  const a = doc.createElement("a");
+  a.className = "kid-face";
+  a.style.setProperty("--kc", kid.color);
+  a.textContent = kid.face;
+  const label = kid.name ? `Who's playing? Now playing: ${kid.name}` : "Who's playing?";
+  a.setAttribute("aria-label", label); a.title = label;
+  const win = doc.defaultView ?? globalThis;
+  const setHref = () => { a.href = `/kids/?back=${encodeURIComponent(win.location.pathname + win.location.search + win.location.hash)}`; };
+  setHref();
+  win.addEventListener("hashchange", setHref);
+  const bar = doc.querySelector(".topbar, .section-header, .home-header, header.top"); // the apps, then the hub's pages
+  const homes = bar ? bar.querySelectorAll(".hub-link, .section-feather") : [];
+  if (homes.length) homes[homes.length - 1].after(a);
+  else if (bar) bar.prepend(a);
+  else { a.classList.add("float"); doc.body.appendChild(a); }
+  // Coming back with the Back button can show an old page held in memory: if the kid changed meanwhile, start fresh.
+  win.addEventListener("pageshow", (e) => { if (e.persisted && activeKid(store)?.id !== kid.id) win.location.reload(); });
+  return a;
+}
