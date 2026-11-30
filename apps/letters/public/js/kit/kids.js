@@ -139,6 +139,52 @@ export function removeKid(store, id) {
   return true;
 }
 
+// ───────── moving a kid to another device (hub/worker/move.js holds the data for up to 10 minutes) ─────────
+
+/** What to send for one kid: { kid: {name, face, color, grade}, data: { <kid key>: <string> } }. The playing kid's saves are
+ *  read live; any other kid's from their stash. Nothing is changed here. Returns null when this kid isn't on the device. */
+export function exportKid(store, id) {
+  const st = kidsState(store);
+  const k = st?.list.find((x) => x.id === id);
+  if (!k) return null;
+  const data = {};
+  if (st.active === id) for (const key of liveKidKeys(store)) { const v = get(store, key); if (typeof v === "string") data[key] = v; }
+  else for (const [key, v] of Object.entries(parse(get(store, stashKey(id)))?.data ?? {})) if (isKidKey(key) && typeof v === "string") data[key] = v;
+  return { kid: { name: k.name, face: k.face, color: k.color, grade: k.grade }, data };
+}
+
+/** Add a moved kid as a NEW kid (new id). Anything that isn't a kid key is ignored. On a device with no kids yet, the saves
+ *  already here become kid 1 first, so nothing is lost; the new kid is stashed, not switched to (the picker offers "Play as").
+ *  A device with no saves at all simply starts with the new kid. Returns the new kid, or null when the payload is no good. */
+export function importKid(store, payload) {
+  if (!payload || typeof payload !== "object" || !payload.data || typeof payload.data !== "object") return null;
+  const data = {};
+  for (const [key, v] of Object.entries(payload.data)) if (isKidKey(key) && typeof v === "string") data[key] = v;
+  const p = payload.kid && typeof payload.kid === "object" ? payload.kid : {};
+  let st = kidsState(store);
+  const wasEmptyDevice = !st && !liveKidKeys(store).length;
+  const hadState = get(store, KIDS_KEY);
+  try {
+    if (!st && !wasEmptyDevice) { addKid(store, {}); st = kidsState(store); } // 1. the saves here become kid 1
+    const list = st?.list ?? [];
+    const kid = {
+      id: newId(), name: cleanName(p.name), face: FACES.includes(p.face) ? p.face : FACES[list.length % FACES.length],
+      color: COLORS.includes(p.color) ? p.color : COLORS[list.length % COLORS.length], grade: GRADES.includes(p.grade) ? p.grade : "",
+    };
+    if (wasEmptyDevice) { // 2a. nothing here to protect: the new kid plays right away
+      for (const [key, v] of Object.entries(data)) store.setItem(key, v);
+      writeState(store, { active: kid.id, list: [kid] });
+    } else { // 2b. stash them; the playing kid and the device's keys stay as they were
+      store.setItem(stashKey(kid.id), JSON.stringify({ v: 1, data }));
+      writeState(store, { active: st.active, list: [...list, kid] });
+    }
+    return kid;
+  } catch {
+    try { if (hadState == null) store.removeItem(KIDS_KEY); else store.setItem(KIDS_KEY, hadState); } catch { /* nothing more to do */ }
+    return null;
+  }
+}
+
 const HELLOS = [
   (n) => `Hi, ${n}! Let's play.`,
   (n) => `Hello, ${n}! Ready to learn?`,

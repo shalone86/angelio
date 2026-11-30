@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  isKidKey, kidsState, activeKid, addKid, updateKid, switchKid, removeKid, greeting, safeBack, mountFaceButton, KIDS_KEY, FACES,
+  isKidKey, kidsState, activeKid, addKid, updateKid, switchKid, removeKid, greeting, safeBack, mountFaceButton, exportKid, importKid, KIDS_KEY, FACES,
 } from "../public/js/kit/kids.js";
 
 // A localStorage stand-in; `failOn(op, key, n)` makes one write throw, to test the rollback.
@@ -132,4 +132,78 @@ test("the face button appears only with 2+ kids", () => {
   assert.ok(a);
   assert.equal(a.href, "/kids/?back=%2Fgrammar%2F%23%2Fx");
   assert.equal(a.textContent, activeKid(s).face);
+});
+
+test("exportKid: the playing kid is read live, another kid from their stash; nothing changes", () => {
+  const s = mem({ ...A, "angelio:voice": "m" });
+  const mia = addKid(s, { name: "Mia", face: "🦄", grade: "2" });
+  const leo = addKid(s, { name: "Leo" });
+  switchKid(s, leo.id); // Mia is now stashed
+  s.setItem("grammar:v1", '{"leo":1}');
+  const before = s.dump();
+  const a = exportKid(s, leo.id), b = exportKid(s, mia.id);
+  assert.deepEqual(a.data, { "grammar:v1": '{"leo":1}' });
+  assert.deepEqual(a.kid, { name: "Leo", face: leo.face, color: leo.color, grade: "" });
+  assert.deepEqual(b.data, A);
+  assert.equal(b.kid.name, "Mia"); assert.equal(b.kid.face, "🦄"); assert.equal(b.kid.grade, "2");
+  assert.deepEqual(s.dump(), before);
+  assert.equal(exportKid(s, "nope"), null);
+});
+
+test("importKid: a moved kid becomes a NEW kid, stashed; the playing kid and device keys are untouched", () => {
+  const s = mem({ "grammar:v1": '{"me":1}', "angelio:voice": "m" });
+  addKid(s, { name: "Ann" });
+  const before = s.dump();
+  const payload = { kid: { name: "Mia", face: "🦄", color: "#ffd166", grade: "2" }, data: A };
+  const mia = importKid(s, payload);
+  assert.equal(mia.name, "Mia"); assert.equal(mia.face, "🦄"); assert.equal(mia.grade, "2");
+  const st = kidsState(s);
+  assert.equal(st.list.length, 2); assert.equal(st.active, st.list[0].id); // not switched
+  assert.notEqual(mia.id, st.list[0].id);
+  assert.equal(s.getItem("grammar:v1"), '{"me":1}'); assert.equal(s.getItem("angelio:voice"), "m");
+  assert.deepEqual(JSON.parse(s.getItem(`angelio:kid:${mia.id}`)).data, A);
+  // the same kid moved twice is two kids (never overwrites)
+  const again = importKid(s, payload);
+  assert.notEqual(again.id, mia.id);
+  // and playing as her brings the saves live
+  assert.equal(switchKid(s, mia.id), true);
+  assert.equal(s.getItem("angelio:bells"), '{"bells":120}');
+  assert.equal(JSON.parse(s.getItem(`angelio:kid:${st.list[0].id}`)).data["grammar:v1"], '{"me":1}');
+  assert.notDeepEqual(s.dump(), before);
+});
+
+test("importKid ignores anything that isn't a kid key or a string, and refuses a bad payload", () => {
+  const s = mem();
+  assert.equal(importKid(s, null), null); assert.equal(importKid(s, { kid: {} }), null); assert.equal(importKid(s, "x"), null);
+  const s2 = mem({ "grammar:v1": "mine" });
+  const k = importKid(s2, { kid: { name: "  Mia  ", face: "💥", grade: "9" }, data: { "angelio:voice": "evil", "angelio:kids": "x", "angelio:kid:zz": "x", "grammar:v1": 5, "porter:v1": "ok" } });
+  assert.equal(k.name, "Mia"); assert.ok(FACES.includes(k.face)); assert.equal(k.grade, "");
+  assert.deepEqual(JSON.parse(s2.getItem(`angelio:kid:${k.id}`)).data, { "porter:v1": "ok" });
+  assert.equal(s2.getItem("angelio:voice"), null);
+});
+
+test("importKid on a device with no kids yet: its saves become kid 1 first, nothing is lost", () => {
+  const s = mem({ ...A, "angelio:voice": "m" });
+  const mia = importKid(s, { kid: { name: "Mia" }, data: { "porter:v1": "p" } });
+  const st = kidsState(s);
+  assert.equal(st.list.length, 2); assert.equal(st.list[1].id, mia.id); assert.equal(st.active, st.list[0].id);
+  assert.equal(s.getItem("grammar:v1"), A["grammar:v1"]); assert.equal(s.getItem("angelio:stickers"), A["angelio:stickers"]);
+  assert.equal(s.getItem("porter:v1"), null); assert.equal(s.getItem("angelio:voice"), "m");
+  assert.deepEqual(JSON.parse(s.getItem(`angelio:kid:${mia.id}`)).data, { "porter:v1": "p" });
+});
+
+test("importKid on a device with nothing saved: the moved kid just starts playing", () => {
+  const s = mem({ "angelio:voice": "m" });
+  const mia = importKid(s, { kid: { name: "Mia" }, data: A });
+  const st = kidsState(s);
+  assert.equal(st.list.length, 1); assert.equal(st.active, mia.id);
+  assert.equal(s.getItem("angelio:bells"), '{"bells":120}'); assert.equal(s.getItem("angelio:voice"), "m");
+});
+
+test("importKid puts everything back if storage fails", () => {
+  const s = mem({ ...A });
+  s.failSet = (k) => k.startsWith("angelio:kid:");
+  assert.equal(importKid(s, { kid: { name: "Mia" }, data: { "porter:v1": "p" } }), null);
+  assert.equal(s.getItem(KIDS_KEY) == null || kidsState(s) != null, true);
+  assert.equal(s.getItem("grammar:v1"), A["grammar:v1"]);
 });
