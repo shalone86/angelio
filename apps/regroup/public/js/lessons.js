@@ -1,7 +1,7 @@
 // "How it works" cards shown before the first problem of each level (kit lesson.js).
 // Built from each level's own worked example, so the numbers match "Watch how".
 
-import { PLACES, WORLDS, exampleFor, plan, digits } from "./math.js";
+import { PLACES, WORLDS, count, exampleFor, zeroExampleFor, hasZeroDemo, plan, digits } from "./math.js";
 
 const c = (i, text) => `<b class="c${i}">${text}</b>`; // text in a place's color
 const name = (i) => PLACES[i].name;
@@ -27,11 +27,30 @@ function addCard(stage, w) {
   };
 }
 
+/** The extra worked example for levels where a zero can be in the way: 402 − 158. */
+function zeroSteps(stage) {
+  const ex = zeroExampleFor(stage), P = ex.places;
+  const cols = plan(ex).cols;
+  const top = cols.map((c, i) => (i === 0 ? c.work : c.top)); // the number after the trades, per place
+  const parts = top.map((n, i) => ({ n, i })).reverse();
+  const say = parts.map(({ n, i }) => count(n, i)).join(", ");
+  const html = parts.map(({ n, i }) => c(i, `${n} ${n === 1 ? PLACES[i].one : PLACES[i].name}`)).join(", ");
+  const html2 = `
+      <p class="lesson-problem lesson-zero">${colored(ex.a, P)} − ${colored(ex.b, P)}</p>
+      ${step(`A <b>0</b> can't give: pass the trade along!`)}
+      ${step(`${colored(ex.a, P)} → ${html}`)}`;
+  return {
+    html: html2,
+    voice: ` Watch out for a zero! A zero has nothing to give, so the trade passes along. For example, ${ex.a} minus ${ex.b}: ${ex.a} becomes ${say}. Now we can take away.`,
+  };
+}
+
 function subCard(stage, w) {
   const ex = exampleFor({ ...stage, op: "sub" });
   const P = ex.places;
   const col = plan(ex).cols.find((x) => x.regroup);
   const i = col.i;
+  const z = hasZeroDemo(stage) ? zeroSteps(stage) : null;
   return {
     emoji: w.emoji,
     title: "Taking away with a trade",
@@ -40,8 +59,8 @@ function subCard(stage, w) {
       <p class="lesson-problem">${colored(ex.a, P)} − ${colored(ex.b, P)}</p>
       ${step(`${c(i, `${col.top} − ${col.bot}`)}? Not enough ${c(i, name(i))}!`)}
       ${step(`1 ${c(i + 1, one(i + 1))} → 10 ${c(i, name(i))}, and it moves right ➡. Now ${c(i, `${col.work} − ${col.bot} = ${col.digit}`)}`)}
-      ${step(`${colored(ex.a, P)} − ${colored(ex.b, P)} = ${colored(ex.a - ex.b, P)} ✅`)}`,
-    voice: `Take away one lane at a time, starting with the ones. If there aren't enough, trade one from the next lane for ten, and it moves right. For example, ${ex.a} minus ${ex.b}: ${col.top} take away ${col.bot}? Not enough! Trade one ${one(i + 1)} for ten ${name(i)}. Now ${col.work} take away ${col.bot} is ${col.digit}. The answer is ${ex.a - ex.b}.`,
+      ${z ? "" : step(`${colored(ex.a, P)} − ${colored(ex.b, P)} = ${colored(ex.a - ex.b, P)} ✅`)}${z ? z.html : ""}`,
+    voice: `Take away one lane at a time, starting with the ones. If there aren't enough, trade one from the next lane for ten, and it moves right. For example, ${ex.a} minus ${ex.b}: ${col.top} take away ${col.bot}? Not enough! Trade one ${one(i + 1)} for ten ${name(i)}. Now ${col.work} take away ${col.bot} is ${col.digit}. The answer is ${ex.a - ex.b}.${z ? z.voice : ""}`,
   };
 }
 
@@ -50,14 +69,15 @@ export function introFor(stage) {
   const w = WORLDS[stage.world - 1];
   if (stage.op === "add") return addCard(stage, w);
   if (stage.op === "sub") return subCard(stage, w);
+  const z = hasZeroDemo(stage) ? zeroSteps(stage) : null;
   return {
     emoji: w.emoji,
     title: "Adding and taking away",
     rule: "Look at the sign first! <b>+</b>: when a lane gets 10 or more, trade it <b>left ⬅</b>. <b>−</b>: when a lane doesn't have enough, trade from the left, and it moves <b>right ➡</b>.",
     exampleHtml: `
       ${step(`<b>+</b> 10 ${c(0, "ones")} → 1 ${c(1, "ten")} ⬅`)}
-      ${step(`<b>−</b> 1 ${c(1, "ten")} → 10 ${c(0, "ones")} ➡`)}`,
-    voice: "Look at the sign first! When you add and a lane gets ten or more, trade it to the left. When you take away and a lane doesn't have enough, trade from the left, and it moves right.",
+      ${step(`<b>−</b> 1 ${c(1, "ten")} → 10 ${c(0, "ones")} ➡`)}${z ? z.html : ""}`,
+    voice: "Look at the sign first! When you add and a lane gets ten or more, trade it to the left. When you take away and a lane doesn't have enough, trade from the left, and it moves right." + (z ? z.voice : ""),
   };
 }
 

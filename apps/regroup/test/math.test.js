@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   STAGES, PROBLEMS_PER_STAGE, digits, fromDigits, addPlan, subPlan, makeStage, regroupCols, crossesZero,
-  difficulty, exampleFor, starsFor, lengthOf,
+  difficulty, exampleFor, starsFor, lengthOf, zeroExampleFor, hasZeroDemo,
 } from "../public/js/math.js";
 
 test("digits are ones first and round-trip", () => {
@@ -130,4 +130,26 @@ test("look-alike numbers fit the places", () => {
   }
   assert.ok(lookalikes(305, 3).includes(35), "dropping the zero is a classic mistake");
   assert.ok(lookalikes(47, 2).includes(74));
+});
+
+test("borrowing across a zero: example and demo exist, and the arithmetic is right", () => {
+  for (const s of STAGES) {
+    const z = zeroExampleFor(s);
+    if (!hasZeroDemo(s)) { assert.ok(s.op === "add" || s.places < 3, s.id); continue; }
+    assert.ok(z && z.op === "sub" && z.places === s.places, s.id);
+    assert.ok(crossesZero(z), `${s.id} example really crosses a zero`);
+    const p = subPlan(z.a, z.b, z.places);
+    assert.equal(fromDigits(p.cols.map((c) => c.digit)), z.a - z.b);
+  }
+  const z = subPlan(402, 158, 3);
+  assert.deepEqual([z.cols[2].top, z.cols[1].top, z.cols[0].work], [3, 9, 12]); // 3 hundreds, 9 tens, 12 ones
+  assert.equal(z.answer, 244);
+  assert.ok(STAGES.some((s) => s.id === "2-sub" && hasZeroDemo(s)));
+});
+
+test("zero-crossing problems wait for the later questions of a stage", () => {
+  for (const s of STAGES.filter((x) => x.op !== "add" && x.places >= 3)) {
+    const firstZero = s.places === 3 ? 4 : 3;
+    for (let i = 0; i < PROBLEMS_PER_STAGE; i++) assert.equal(!!difficulty(s.places, i).zero, i >= firstZero, `${s.id} #${i}`);
+  }
 });
