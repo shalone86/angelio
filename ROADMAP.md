@@ -262,7 +262,12 @@ upload always wins over the procedural one.
 
 **Next after the character art: outfits (owner, Nov 30, 2026).** Revisit Crossy Road style outfit changes: skins for the
 player characters in the games (unlocked with bells or stars), for more replayability than the Voxel Diorama alone. First
-he finishes all the character art the games need; outfits come after.
+he finishes all the character art the games need; outfits come after. Per game (his plan):
+- **Skins on the player:** the new bell game (replacing Choir), Procession, Garden Givers, Mass Usher and Saints Cooking,
+  where you see your character.
+- **Decorations instead:**
+  - **Monastery Porter:** garden pieces you pick to sit near you at the gate (bushes, flowers…).
+  - **Candle Rack:** statue choices in the Roman church and icon choices on the Byzantine iconostasis.
 
 **Games page (Nov 22, 2026): angelio.org/games/** ("🎮 Games" in the top menu; a banner on the home page). Every
 app in the "games" group of hub/public/js/apps.js, with your best score and stars, and the coming-soon games; it can be
