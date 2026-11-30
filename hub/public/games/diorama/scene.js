@@ -1011,6 +1011,11 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
     zoomBy: (delta) => { target.dist = Math.max(76, Math.min(186, target.dist + delta)); },
     resetCamera: () => { target.theta = 0.64; target.phi = 0.72; target.dist = 140; },
     resize,
+    /** Screen position (px inside the canvas) of a tile's middle, or of a placed piece's body. */
+    tileToScreen: (gx, gz, lift = 0) => {
+      const v = new THREE.Vector3(tileCoord(gx), lift, tileCoord(gz)).project(camera);
+      return { x: (v.x * 0.5 + 0.5) * canvas.clientWidth, y: (-v.y * 0.5 + 0.5) * canvas.clientHeight };
+    },
     dispose: () => {
       cancelAnimationFrame(raf);
       renderer.dispose();

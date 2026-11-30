@@ -80,7 +80,7 @@ export const BASES = [
     palette: { sky: "#272348", slab: "#6f4928", rim: "#d4a438", tileA: "#eee0c6", tileB: "#dfc8a2", accent: "#c8262f" },
   }),
   baseDef({
-    id: "meadow", name: "Shepherd's Meadow", short: "Meadow", emoji: "🐑", rarity: "special",
+    id: "meadow", name: "Shepherd's Meadow", short: "Meadow", emoji: "🐑", starter: true, rarity: "special",
     say: "Shepherd's sunny meadow!",
     blurb: "A sparkling blue brook and split-rail fence for flocks.",
     style: "meadow",
