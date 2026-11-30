@@ -268,6 +268,19 @@ he finishes all the character art the games need; outfits come after. Per game (
 - **Decorations instead:**
   - **Monastery Porter:** garden pieces you pick to sit near you at the gate (bushes, flowers…).
   - **Candle Rack:** statue choices in the Roman church and icon choices on the Byzantine iconostasis.
+- **Bells vs. skins (decided Nov 30, 2026):** they don't compete. **Bells buy diorama things** (the Prize Box);
+  **skins are earned by playing that game** (stars or milestones, e.g. 3 stars on every stage, 100 families seated), never bought.
+
+**Voxel Diorama: a toy box, not a game (ideas, Nov 30, 2026).** His kids love Sticker World as it is, so first watch whether
+they go back to the diorama on their own; if they still pick Sticker World, do only the first two below and let Prize Boxes
+also give Sticker World stickers (bells feed what they already love). Ideas, from why artists make dioramas (a story frozen
+in one moment, light, showing it off):
+- **Nativity scene** (the crèche, the classic Catholic diorama): set up your own manger scene; later an Easter garden and saints' stories.
+- **Day and night:** a time-of-day slider; candles and lanterns kids place glow at night.
+- **Seasons:** snow at Christmas, flowers at Easter, the liturgical colors, changing through the year.
+- **Posing and little stories:** turn characters to face each other, give one a speech bubble.
+- **Photo mode:** hide the buttons, zoom, snap a picture to keep.
+- **Tap to bring it alive:** the bell rings, a sheep baas, the fountain splashes.
 
 **Games page (Nov 22, 2026): angelio.org/games/** ("🎮 Games" in the top menu; a banner on the home page). Every
 app in the "games" group of hub/public/js/apps.js, with your best score and stars, and the coming-soon games; it can be
