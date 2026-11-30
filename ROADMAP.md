@@ -255,6 +255,15 @@ is the content, so they never need new levels.
    - **5 routes & 5 unlockable crew:** *Parish Town*, *Market Day*, *River Crossing* (Washed-Out Bridge boss), *Candlelight Vigil* (night + wind gusts), and endless *Feast Procession* (rotating 60s stretches + all 4 bosses), plus Sacristan, Hospitality, Groundskeeper, Choir Director, and Monsignor.
    - **16 upgrades & 4 synergies:** Full pick-1-of-3 roguelite pool (*Thurifer*, *The Angelus*, *Parish Council*, *Aspergillum*), `byStars: true` voxel stickers + Parish Bells + Today's Challenge (`+25 🔔`).
    - **8-game Angelio finish line (decided Nov 27, 2026):** Live (6): Candle Rack, Mass Usher, Monastery Porter, Saints Match, Garden Givers, Procession! Final 2 coming soon: **Parish Kitchen** (recipe orders) and **Bell Tower** (rhythm chimes, no voice recordings needed).
+**Art rule for every game (owner, Nov 30, 2026):** voxel **characters are always his own** (people, priests,
+monks, nuns, the players): never generated. **Props, animals and buildings may be procedural** (made in code), but each one
+goes on his Drawings checklist (angelio.org/studio/draw/) with a downloadable .vox, so he can tweak or replace it; his
+upload always wins over the procedural one.
+
+**Next after the character art: outfits (owner, Nov 30, 2026).** Revisit Crossy Road style outfit changes: skins for the
+player characters in the games (unlocked with bells or stars), for more replayability than the Voxel Diorama alone. First
+he finishes all the character art the games need; outfits come after.
+
 **Games page (Nov 22, 2026): angelio.org/games/** ("🎮 Games" in the top menu; a banner on the home page). Every
 app in the "games" group of hub/public/js/apps.js, with your best score and stars, and the coming-soon games; it can be
 added to a phone's home screen as "Angelio Games". **Parish Map (confirmed Nov 24, 2026):** turn `/games/` into a living
