@@ -39,9 +39,9 @@ const EXPECT = {
   grammar: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/ },
   spell: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/ },
   write: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g4-/, 5: /^g4-/ },
-  snap: { PreK: /./, K: /^(count|snap|split|mix)-/ },
+  snap: { PreK: /./, K: /^(count|snap|split|mix|about)-/, 1: /^(mix|about)-/ },
   doubles: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/ },
-  regroup: { 1: /^1-/, 2: /^2-/, 3: /^3-/ },
+  regroup: { 1: /^1-/, 2: /^(2-|est-round-10$)/, 3: /^(3-|est-)/, 4: /^est-any$/ },
   fractions: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/ },
   measure: { K: /^k1-/, 1: /^k1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g[45]-/, 5: /^g[45]-/ },
   maps: { K: /^k1-/, 1: /^k1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g[45]-/, 5: /^g[45]-/ },
@@ -81,8 +81,9 @@ test("which apps are in each track for each grade", () => {
   assert.equal(show("language", "5"), "write");
   assert.equal(show("math", "PreK"), "snap");
   assert.equal(show("math", "K"), "snap,measure,maps");
-  for (const g of ["1", "2", "3"]) assert.equal(show("math", g), "doubles,regroup,fractions,measure,maps");
-  assert.equal(show("math", "4"), "measure,maps");
+  assert.equal(show("math", "1"), "snap,doubles,regroup,fractions,measure,maps");
+  for (const g of ["2", "3"]) assert.equal(show("math", g), "doubles,regroup,fractions,measure,maps");
+  assert.equal(show("math", "4"), "regroup,measure,maps");
   assert.equal(show("math", "5"), "measure,maps");
 });
 
@@ -171,14 +172,14 @@ test("Math plan: 3 of the grade's apps, picked by the date; the same day always 
   const used = new Set(); for (const c of combos) c.split(",").forEach((x) => used.add(x));
   assert.equal(used.size, 5); // every one of the five gets its turn
 });
-test("Math plan for grades with few apps: PreK is Snap only, 4th grade has Measure and Maps, 2 stages each", () => {
+test("Math plan for grades with few apps: PreK is Snap only, 4th grade has Regroup, Measure and Maps, 1 stage each", () => {
   const pk = pickPlan({ track: "math", grade: "PreK", modules: REAL });
   assert.deepEqual([...new Set(pk.steps.map((s) => s.app))], ["snap"]);
   assert.equal(pk.steps.length, 3);
   const g4 = pickPlan({ track: "math", grade: "4", date: "2026-11-30", modules: REAL });
-  assert.deepEqual([...new Set(g4.steps.map((s) => s.app))].sort(), ["maps", "measure"]);
-  assert.equal(g4.steps.length, 4);
-  assert.deepEqual(g4.steps.map((s) => s.stage).slice(0, 2).every((id) => /^g4-/.test(id)), true);
+  assert.deepEqual([...new Set(g4.steps.map((s) => s.app))].sort(), ["maps", "measure", "regroup"]);
+  assert.equal(g4.steps.length, 3); // three apps, one stage each
+  assert.deepEqual(g4.steps.map((s) => s.stage).every((id) => /^(g4-|est-any$)/.test(id)), true);
 });
 test("plans only include apps that have stages for the grade (and can be broken app by app)", () => {
   for (const track of Object.keys(TRACKS)) for (const g of GRADE_LABELS) {

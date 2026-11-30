@@ -96,6 +96,8 @@ export const ABOUT = {
   "write/g3-write-sentence": "Write your own sentence: composition.", "write/g4-vivid": "Descriptive writing: vivid details, show don't tell.",
   "write/g4-summary": "Summarizing: retell the main points in a few sentences.", "write/g4-revise": "Revising and editing: proofreading your writing.",
   "write/g4-write-vivid": "Write with vivid detail: descriptive writing.", "write/g4-edit-summarize": "Editing and summarizing.",
+  "snap/about-1": "Estimating: about how many in a jar? Make a good guess, about 5, 10 or 20.", "snap/about-2": "Estimating bigger jars: about 10, 20 or 30. Estimation.", "snap/about-3": "Estimating: a closer guess, about 5, 10, 15 or 20.",
+  "regroup/est-round-10": "Rounding to the nearest ten. Estimation, round up or down.", "regroup/est-round-100": "Rounding to the nearest hundred. Estimation.", "regroup/est-sum": "Estimating sums and differences by rounding first. Estimation.", "regroup/est-any": "Rounding to any place (tens, hundreds, thousands) and estimating. Estimation.",
   "snap/count-5": "Counting objects up to 5. One-to-one counting.", "snap/snap-5": "Number bonds to 5: snap blocks together to make 5. Addition.", "snap/split-5": "Break 5 into two parts. Subtraction, number bonds.",
   "snap/count-10": "Counting objects up to 10.", "snap/snap-10": "Number bonds to 10: make 10. Addition.", "snap/split-10": "Break 10 into two parts. Subtraction, number bonds.",
   "snap/mix-10": "Number bonds to 10: adding and taking apart.", "snap/shapes-1": "Shapes: circle, square, triangle.", "snap/shapes-2": "Shapes: rectangle, oval, more shapes.",

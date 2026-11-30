@@ -77,7 +77,7 @@ test("every stage has a Meet card and a demo that explain ≈ as about", () => {
 test("Today's Lesson lists them, and old stage ids and progress are unchanged", () => {
   assert.ok(stagesFor("2").some((s) => s.id === "est-round-10"));
   assert.deepEqual(stagesFor("3").map((s) => s.id).slice(-2), ["est-round-100", "est-sum"]);
-  assert.deepEqual(stagesFor("4"), [], "grade 4 waits for the shared grade table");
+  assert.deepEqual(stagesFor("4").map((s) => s.id), ["est-any"]);
   assert.deepEqual(stagesFor("2").filter((s) => !s.id.startsWith("est")).map((s) => s.id), ["2-add", "2-sub", "2-mix"]);
   assert.deepEqual(stagesFor("PreK"), []);
   assert.ok(!STAGES.some((s) => s.id.startsWith("est")), "estimation is beside the trading stages, not inside them");

@@ -10,6 +10,8 @@ export function stagesFor(grade) {
   const g = appGrade("snap", grade);
   if (g == null) return [];
   // PreK: every stage, numbers first (as in the app); Kindergarten: the numbers (counting, snapping and splitting to 10), then About how many?
+  // 1st grade: the mixed snap-or-split review, then About how many? (bigger guesses)
+  if (String(grade) === "1") return [...LEVELS.filter((l) => l.id === "mix-10"), ...ABOUT].map((s) => ({ id: s.id, title: s.title }));
   const list = g === "prek" ? [...LEVELS, ...PREK_LEVELS.filter((l) => l.topic !== "estimate")] : [...LEVELS, ...ABOUT];
   return list.map((s) => ({ id: s.id, title: s.title }));
 }
