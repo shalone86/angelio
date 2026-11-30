@@ -4,6 +4,7 @@ import {
   loadBells, saveBells, loadDiorama, saveDiorama, demoDiorama, topWorldTabs,
   canOpenBox, openPrizeBox, placePiece, movePiece, rotatePiece, removePiece, clearBase, setBase,
 } from "./store.js";
+import { createTour } from "./tour.js";
 import { loadModels, createDioramaScene, renderThumbnails, createSpotlight, createBaseSpotlight } from "./scene.js";
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -96,6 +97,7 @@ let movingUid = null;     // selected UID currently in "move to empty tile" mode
 let models = {};
 let thumbs = {};
 let spotlight = null;
+let hops = 0;             // times a figure has hopped (the tour waits for one)
 
 const stageCanvas = $("#stage");
 const scene = createDioramaScene(stageCanvas, {
@@ -105,14 +107,14 @@ const scene = createDioramaScene(stageCanvas, {
       sfx.rotate();
       return;
     }
-    selectedUid = selectedUid === uid ? null : uid;
-    if (selectedUid) {
-      const item = currentItems().find((x) => x.uid === selectedUid);
-      const p = pieceById(item?.id);
-      if (p) {
-        (sfx[p.sound] ?? sfx.hop)();
-        scene.hop(uid);
-      }
+    // Tapping a figure selects it and makes it hop (tap again: hop again; tap an empty square to let go).
+    selectedUid = uid;
+    const item = currentItems().find((x) => x.uid === selectedUid);
+    const p = pieceById(item?.id);
+    if (p) {
+      (sfx[p.sound] ?? sfx.hop)();
+      scene.hop(uid);
+      hops += 1;
     }
     syncSelectionUi();
   },
@@ -522,6 +524,7 @@ $("#sel-bar").addEventListener("click", (e) => {
     const p = pieceById(item?.id);
     (sfx[p?.sound] ?? sfx.hop)();
     scene.hop(selectedUid);
+    hops += 1;
   } else if (act === "move") {
     movingUid = movingUid === selectedUid ? null : selectedUid;
     placingId = null;
@@ -592,12 +595,54 @@ addEventListener("keydown", (e) => {
   }
 });
 
+// ───────── How to play (hand tour) ─────────
+const tour = createTour({
+  say,
+  getState: () => ({ placingId, selectedUid, hops, count: currentItems().length }),
+  targets: (id) => {
+    if (id === "pick") {
+      const card = $('.piece-card[data-piece="parish-boy"]') ?? $(".piece-card[data-piece]");
+      if (!card) return null;
+      card.scrollIntoView({ block: "nearest" });
+      const r = card.getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height * 0.45 };
+    }
+    const sr = stageCanvas.getBoundingClientRect();
+    if (id === "place") {
+      const taken = new Set(currentItems().map((x) => `${x.gx},${x.gz}`));
+      const spot = [[3, 3], [4, 4], [3, 4], [4, 3], [2, 3], [5, 3], [3, 5], [1, 1]].find(([x, z]) => !taken.has(`${x},${z}`)) ?? [0, 0];
+      const p = scene.tileToScreen(spot[0], spot[1]);
+      return { x: sr.left + p.x, y: sr.top + p.y };
+    }
+    if (id === "hop") {
+      const it = currentItems()[currentItems().length - 1];
+      if (!it) return null;
+      const p = scene.tileToScreen(it.gx, it.gz, 4);
+      return { x: sr.left + p.x, y: sr.top + p.y };
+    }
+    if (id === "bells") {
+      const r = $("#prize-btn").getBoundingClientRect();
+      return { x: r.left + r.width / 2, y: r.top + r.height * 0.7 };
+    }
+    return null;
+  },
+  onStep: (id) => {
+    // Once the friend is down, let go of "placing" so tapping the friend makes them hop.
+    if (id === "hop") { placingId = null; movingUid = null; selectedUid = null; renderShelf(); syncSelectionUi(); }
+  },
+  onDone: () => {
+    if (!diorama.tourSeen) diorama = saveDiorama({ ...diorama, tourSeen: true }, activeStore);
+  },
+});
+$("#help-btn").onclick = () => { sfx.pop(); if (tour.isActive()) tour.stop(); else tour.start(); };
+
 // ───────── Boot ─────────
 renderTopBar();
 renderBoard();
 thumbs = renderThumbnails(PIECES, models);
 renderShelf();
 
+if (!DEMO && !diorama.tourSeen && !location.hash) setTimeout(() => tour.start(), 900);
 if (location.hash === "#box") openPrizeModal();
 else if (location.hash === "#worlds") openWorldsModal();
 
@@ -644,6 +689,7 @@ window.__diorama = {
     models: Object.keys(models).length,
   }),
   openBox: () => openPrizeModal(),
+  startTour: () => tour.start(),
   openWorlds: () => openWorldsModal(),
   switchWorld: (id) => switchWorld(id),
 };
