@@ -255,9 +255,40 @@ export function stepSpawnInterval(g) {
   return mean * (0.8 + g.rng() * 0.4);
 }
 
+export const ANIMALS = ["dog", "cat"];
+export const SAME_NEAR = 45;   // road length in which one kind of animal may not repeat
+export const ANIMAL_NEAR = 70; // road length in which at most ANIMAL_MAX animals may be
+export const ANIMAL_MAX = 2;
+
+/** Which animal comes next: the kind seen less so far (so cats and dogs stay even), never three of one kind
+ *  in a row, and not one that is already close by. Returns null when animals are crowded (use something else). */
+export function pickAnimal(g, kinds = ANIMALS) {
+  const have = ANIMALS.filter((k) => kinds.includes(k));
+  const live = g.obs.filter((o) => !o.done && ANIMALS.includes(o.kind) && o.z < SPAWN_Z + ANIMAL_NEAR);
+  if (!have.length || live.length >= ANIMAL_MAX) return null;
+  const n = (g.animalCount ??= { dog: 0, cat: 0 });
+  const last = g.animalRun ?? [];
+  let ok = have.filter((k) => !live.some((o) => o.kind === k && o.z < SPAWN_Z + SAME_NEAR));
+  if (last.length >= 2 && last[0] === last[1]) ok = ok.filter((k) => k !== last[0]);
+  if (!ok.length) return null;
+  const fewest = Math.min(...ok.map((k) => n[k]));
+  const pool = ok.filter((k) => n[k] === fewest);
+  const kind = pool[Math.floor(g.rng() * pool.length)];
+  n[kind] += 1;
+  g.animalRun = [kind, last[0]];
+  return kind;
+}
+
+/** What comes next from the stage's kinds. Cats and dogs share ONE slot, so animals are never doubled up. */
+export function pickKind(g) {
+  const list = g.stage.kinds ?? ["pothole", "person", "car"];
+  const slots = [...new Set(list.map((k) => (ANIMALS.includes(k) ? "animal" : k)))];
+  const pick = slots[Math.floor(g.rng() * slots.length)];
+  return pick === "animal" ? (pickAnimal(g, list) ?? "pothole") : pick;
+}
+
 function spawnNextWave(g) {
-  const kinds = g.stage.kinds ?? ["pothole", "person", "car"];
-  const kind = kinds[Math.floor(g.rng() * kinds.length)];
+  const kind = pickKind(g);
   const laneIdx = Math.floor(g.rng() * 3);
   const x = LANE_X[laneIdx];
 

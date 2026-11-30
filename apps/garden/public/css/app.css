@@ -205,3 +205,20 @@ body.garden-game .topbar { display: none; }
 .finish .finish-links { margin: 14px 0 0 !important; padding-top: 10px; border-top: 1px solid var(--border); gap: 8px !important; }
 .finish .finish-links .btn.world-link { flex: 1 1 140px; justify-content: center; padding: 8px 12px; font-size: .88rem; border-radius: 14px; background: transparent; border: 1.5px solid var(--border); box-shadow: none; color: var(--muted); }
 .finish .finish-links .btn.world-link:hover { color: var(--text); border-color: var(--text); }
+
+/* The pointing hand: tutorial and hints */
+.guide-hand { position: absolute; z-index: 9; width: 0; height: 0; pointer-events: none; transition: left .9s cubic-bezier(.4, 0, .2, 1), top .9s cubic-bezier(.4, 0, .2, 1); }
+.guide-hand[hidden] { display: none; }
+.gh-finger { position: absolute; left: -22px; top: -6px; font-size: 4rem; line-height: 1; filter: drop-shadow(0 4px 3px rgb(0 0 0 / .4)); animation: ghBob 1s ease-in-out infinite; transform-origin: 50% 20%; }
+.gh-ripple { position: absolute; left: -34px; top: -34px; width: 68px; height: 68px; border-radius: 50%; border: 5px solid #fff; box-shadow: 0 0 10px #ffd45c; opacity: 0; }
+.guide-hand.tap .gh-finger { animation: ghTap .45s ease-out; }
+.guide-hand.tap .gh-ripple { animation: ghRipple .7s ease-out; }
+@keyframes ghBob { 50% { transform: translateY(8px); } }
+@keyframes ghTap { 40% { transform: translateY(-12px) scale(.85); } 100% { transform: none; } }
+@keyframes ghRipple { from { opacity: 1; transform: scale(.3); } to { opacity: 0; transform: scale(1.5); } }
+@media (max-width: 440px) {
+  .garden-play .hud { gap: 5px; padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
+  .garden-play .hud .icon-btn { width: 40px; height: 40px; }
+  .garden-play .clock, .garden-play .score { padding: 5px 9px; font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .gh-finger { animation: none; } .guide-hand { transition: none; } }

@@ -33,10 +33,10 @@ export const STAGES = [
     id: "night", progress: "procession-night", name: "Candlelight Vigil", icon: "🌙",
     length: 75, after: "river", star2: 500, star3: 1100,
     night: true, stretch: "night",
-    kinds: ["pothole", "wanderer", "cat", "puddle"], gap: [2.8, 1.85], speedStart: 11.0,
+    kinds: ["pothole", "wanderer", "cat", "dog", "puddle"], gap: [2.8, 1.85], speedStart: 11.0,
     windEvery: 28, bridgeEvery: 0,
-    blurb: "Evening procession! Keep street lamps glowing while puddles spread and cats dart across lanes.",
-    rule: "Keep dark street lamps lit along the sidewalk and watch for darting cats!",
+    blurb: "Evening procession! Keep street lamps glowing while puddles spread and cats and pups cross the lanes.",
+    rule: "Keep dark street lamps lit along the sidewalk and watch for darting cats and pups!",
   },
   {
     id: "endless", progress: "procession-endless", name: "Feast Procession", icon: "🚩",
