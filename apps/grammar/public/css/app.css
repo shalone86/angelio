@@ -582,3 +582,14 @@
   font: 800 1rem var(--font-body); cursor: pointer; box-shadow: 0 3px 0 rgb(29 127 224 / .25); }
 .hear-again:active { transform: translateY(2px); box-shadow: none; }
 @media (orientation: landscape) and (max-height: 520px) { .hear-again { margin-bottom: 4px; min-height: 34px; padding: 3px 12px; font-size: .9rem; } }
+
+/* Meet Irregular Verbs: a wall of tappable verb cards (3 across, even on a small phone) */
+.verb-wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px; }
+.verb-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 58px; padding: 4px 2px;
+  border: 2px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }
+.verb-card .verb-emoji { font-size: 1.3rem; line-height: 1; }
+.verb-card .verb-pair { font-size: 0.8rem; font-weight: 700; text-align: center; line-height: 1.15; }
+.verb-card .verb-pair b { display: block; }
+.verb-card .verb-pair b { color: var(--accent-strong); }
+.verb-card.on { border-color: var(--good); background: var(--good-soft); transform: scale(1.05); }
+@media (min-width: 601px) { .verb-wall { grid-template-columns: repeat(4, minmax(0, 1fr)); } .verb-card .verb-pair { font-size: 1rem; } }

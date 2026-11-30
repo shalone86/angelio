@@ -50,6 +50,7 @@ export class Game {
   /** What 💬 reads: the instruction, the sentence (never in a way that gives the answer away) and the choices. */
   readAloudText(q) {
     const plain = (t) => String(t ?? "").replace(/<[^>]+>/g, "").replace(/_{2,}/g, " blank ").replace(/\s+/g, " ").trim();
+    if (q.readText) return `${plain(q.instruction)} ${q.readText} Is it ${q.choices.join(", ").replace(/, ([^,]*)$/, ", or $1")}?`;
     const parts = [plain(q.instruction)];
     const words = (list) => (list ?? []).map((w) => (typeof w === "string" ? w : w.word)).join(" ");
     let sentence = "";
@@ -214,6 +215,15 @@ export class Game {
       }, 950);
     };
     animateExample();
+
+    this.stageEl.querySelectorAll("[data-verb-say]").forEach((card) => {
+      card.onclick = () => {
+        sfx.pop?.();
+        this.stageEl.querySelectorAll(".verb-card.on").forEach((c) => c.classList.remove("on"));
+        card.classList.add("on");
+        speak(card.dataset.verbSay, { force: true });
+      };
+    });
 
     const hearBtn = this.stageEl.querySelector("[data-hear-intro]");
     if (hearBtn) {
