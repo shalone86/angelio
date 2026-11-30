@@ -17,6 +17,8 @@ import { esc, starsHtml, starsFor, nextButton, say, markDot, showFinish, sticker
 import { ASK, spoken, answerText } from "./quiz.js";
 import { SCENES, sceneIdForCourse } from "./course-scenes.js";
 import { mountScene } from "./scene-hero.js";
+import { seasonOn, matchesSeason } from "./season.js";
+import { vary } from "./kit/vary.js";
 
 const app = document.getElementById("app");
 let LIB = { courses: [], albums: [], lessons: [], songs: [] };
@@ -125,6 +127,39 @@ function ofTheDay(list, salt) {
   return list.length ? list[(day * 7 + salt) % list.length] : null;
 }
 
+// ───────── the season shelf: "It's Advent!" with what fits the Church's year (Ordinary Time: nothing) ─────────
+
+// ?date=2026-12-10 (or localStorage "watch:date") shows another day, to preview a season. Harmless; for testing.
+function seasonToday() {
+  let d = new URLSearchParams(location.search).get("date");
+  if (!d) { try { d = localStorage.getItem("watch:date"); } catch { /* none */ } }
+  return /^\d{4}-\d{2}-\d{2}$/.test(d ?? "") ? d : new Date();
+}
+function seasonShelf() {
+  const se = seasonOn(seasonToday());
+  if (se.id === "ordinary") return "";
+  const courses = LIB.courses.filter((c) => matchesSeason(c, se.id)), albums = LIB.albums.filter((a) => matchesSeason(a, se.id));
+  const lessons = newest(LIB.lessons).filter((l) => matchesSeason(l, se.id));
+  const songs = newest(LIB.songs).filter((x) => matchesSeason(x, se.id));
+  const cards = [
+    ...courses.map((c) => groupCard(`#/course/${c.id}`, c, LIB.lessons, "lessons")),
+    ...albums.map((a) => groupCard(`#/album/${a.id}`, a, LIB.songs, "songs")),
+    ...lessons.map((l) => card(`#/lesson/${l.id}`, l, l.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(l.id).stars)}</span>` : "")),
+    ...songs.map((x) => card(`#/song/${x.id}`, x)),
+  ].slice(0, 12);
+  if (!cards.length) return "";
+  const line = vary(`season-${se.id}`, se.lines);
+  return `
+  <section class="shelf season-shelf" style="--season:${se.color}" data-season="${se.id}">
+    <div class="season-head">
+      <h2 class="shelf-title"><span aria-hidden="true">${se.emoji}</span> It's ${esc(se.label)}!</h2>
+      <button class="btn season-say" data-say="${esc(line)}" aria-label="Hear it read aloud">🔊 Hear it</button>
+    </div>
+    <p class="shelf-blurb season-line">${esc(line)}</p>
+    <div class="shelf-row">${cards.join("")}</div>
+  </section>`;
+}
+
 // Home remembers where you scrolled, so coming back from a video lands where you were.
 const HOME_SCROLL = "watch:homeScroll";
 function viewHome() {
@@ -142,9 +177,11 @@ function viewHome() {
       ${lesson ? today(`#/lesson/${lesson.id}`, "📚 Lesson of the day", lesson, lesson.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(lesson.id).stars)}</span>` : "") : ""}
       ${song ? today(`#/song/${song.id}`, "🎵 Song of the day", song) : ""}
     </section>
+    ${seasonShelf()}
     ${Object.entries(LISTS).map(([k, L]) => shelf(L.emoji, L.title, L.blurb, L.cards().slice(0, 12).join(""), k)).join("")}
     ${stickerBook()}
     ${STICKER_WORLD && !S.stickers().length ? `<p class="center"><a class="btn world-link" href="${STICKER_WORLD}">🌍 Play in Sticker World</a></p>` : ""}`;
+  app.querySelector("[data-say]")?.addEventListener("click", (e) => speak(e.currentTarget.dataset.say, { force: true }));
   // Back to where you were: the page and each shelf's sideways scroll.
   let saved = null;
   try { saved = JSON.parse(sessionStorage.getItem(HOME_SCROLL) ?? "null"); } catch { /* none */ }

@@ -70,6 +70,13 @@
 .today-label { font: 800 .95rem var(--font-body); color: var(--accent-strong); padding: 0 4px; }
 .shelf-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .see-all { flex: none; }
+/* The season shelf at the top of home: tinted in the liturgical color */
+.season-shelf { margin: 12px 0 4px; padding: 10px 12px 2px; border-radius: 22px; border: 3px solid var(--season);
+  background: color-mix(in srgb, var(--season) 14%, var(--surface)); }
+.season-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.season-shelf .shelf-title { color: var(--season); font-size: 1.4rem; filter: brightness(.82); }
+.season-say { flex: none; min-height: 48px; padding: 8px 16px; font-weight: 800; }
+.season-line { font-weight: 800; color: var(--text); opacity: .85; }
 
 /* Who wrote and sang it: big and tappable */
 .credits { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }

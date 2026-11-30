@@ -12,6 +12,8 @@ const same = (mine, theirs) => {
 test("the scenes are Angelio's (hub/public/js/course-scenes.js)", () => same("../public/js/course-scenes.js", "../../../hub/public/js/course-scenes.js"));
 test("the .vox reader is Angelio's (hub/public/js/vox.js)", () => same("../public/js/vox.js", "../../../hub/public/js/vox.js"));
 
+test("the season calendar is Angelio's (hub/public/js/season.js)", () => same("../public/js/season.js", "../../../hub/public/js/season.js"));
+
 test("every course in the library gets a scene, or the blurred first lesson as a fallback", () => {
   const lib = JSON.parse(fs.readFileSync(new URL("../public/data/library.json", import.meta.url), "utf8"));
   assert.ok(lib.courses.length > 0);

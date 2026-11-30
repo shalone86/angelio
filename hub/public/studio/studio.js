@@ -2,6 +2,7 @@
 // (the real Watch & Sing in an iframe, sent the unsaved library); Save makes them live (worker/studio.js).
 // Unsaved work is kept on this device until it's saved. Content rules: /js/watch-content.js.
 import { validateLibrary, newId } from "/js/watch-content.js";
+import { SEASONS, SEASON_IDS, guessSeasons, cleanSeasons } from "/js/season.js";
 
 const $ = (id) => document.getElementById(id);
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -195,6 +196,32 @@ function basics(col, x, what) {
     h("div", { class: "row" }, h("div", { class: "grow" }, field("Date", x.date, (v) => { x.date = v; }, { type: "date" })),
       what === "song" ? h("a", { class: "btn", href: `/admin/leadsheet?id=${encodeURIComponent(x.id)}`, target: "_blank", style: "margin-top:24px;font-weight:800" }, "📄 Lead sheet ↗") : null)));
 }
+/** "Show this during…": seasons saved as x.seasons (missing = Angelio guesses from the title; [] = never seasonal). */
+function seasonCard(col, x) {
+  const own = cleanSeasons(x.seasons);
+  const none = h("input", { type: "checkbox", checked: !!own && own.length === 0 });
+  const boxes = SEASON_IDS.map((id) => h("input", { type: "checkbox", checked: !!own?.includes(id), "data-season": id }));
+  const guess = h("p", { class: "muted", style: "margin:6px 0 0;font-size:.85rem" });
+  const sync = () => {
+    const picked = SEASON_IDS.filter((_, i) => boxes[i].checked);
+    if (picked.length) { none.checked = false; x.seasons = picked; }
+    else if (none.checked) x.seasons = [];
+    else delete x.seasons;
+    const g = guessSeasons(x, tab === "lessons" ? lib.courses.filter((c) => c.items.includes(x.id)).map((c) => c.title).join(" ") : "");
+    guess.textContent = x.seasons ? "" : g.length ? `Right now Angelio guesses: ${g.map((id) => SEASONS[id].label).join(", ")}.` : "Right now Angelio guesses: not seasonal.";
+    changed(`Seasons of “${x.title}”`, { list: false });
+  };
+  boxes.forEach((b) => { b.onchange = sync; });
+  none.onchange = () => { if (none.checked) boxes.forEach((b) => { b.checked = false; }); sync(); };
+  col.append(card("📅 Show this during",
+    h("div", { class: "season-boxes", style: "display:flex;flex-wrap:wrap;gap:8px 18px" },
+      ...SEASON_IDS.map((id, i) => h("label", { class: "row", style: "font-weight:700" }, boxes[i], `${SEASONS[id].emoji} ${SEASONS[id].label}`)),
+      h("label", { class: "row", style: "font-weight:700" }, none, "🚫 Never seasonal")),
+    h("p", { class: "muted", style: "margin:6px 0 0;font-size:.85rem" }, "Leave all off to let Angelio guess from the title. It shows at the top of Watch & Sing during those seasons."),
+    guess));
+  const g = guessSeasons(x, tab === "lessons" ? lib.courses.filter((c) => c.items.includes(x.id)).map((c) => c.title).join(" ") : "");
+  if (!x.seasons) guess.textContent = g.length ? `Right now Angelio guesses: ${g.map((id) => SEASONS[id].label).join(", ")}.` : "Right now Angelio guesses: not seasonal.";
+}
 function removeItem(x) {
   if (!confirm(`Delete “${x.title}”? (History can bring it back.)`)) return;
   lib[tab] = lib[tab].filter((y) => y !== x);
@@ -282,6 +309,7 @@ function membership(col, x, groups, label) {
 // ── lessons and their quiz ──
 function lessonEditor(col, x) {
   basics(col, x, "lesson");
+  seasonCard(col, x);
   mediaCard(col, x);
   membership(col, x, lib.courses, "🎓 In these courses");
   quizEditor(col, x);
@@ -359,6 +387,7 @@ const ROLES = { written: "Written by", sung: "Sung by", backing: "Backing vocals
 const DL_KINDS = ["🎧 Song (audio)", "🎼 Instrumental", "📄 Lead sheet", "🎬 Video", "📄 Words", "🎵 Other"];
 function songEditor(col, x) {
   basics(col, x, "song");
+  seasonCard(col, x);
   mediaCard(col, x);
   x.credits ??= {};
   const creds = h("div");
@@ -405,6 +434,7 @@ function groupEditor(col, g) {
   title.oninput = () => { retitle(g, title.value); changed(`Edited “${g.title}”`); };
   col.append(card([tab === "courses" ? "🎓 Course" : "💿 Album", h("span", { class: "space" }), h("button", { class: "small danger", onclick: () => removeItem(g) }, "🗑 Delete")],
     h("div", { class: "row" }, h("div", { style: "width:90px;flex:none" }, field("Emoji", g.emoji, (v) => { g.emoji = v; })), h("div", { class: "grow" }, h("label", { class: "f" }, "Title"), title))));
+  seasonCard(col, g);
   const box = h("div");
   const redraw = () => {
     box.innerHTML = "";

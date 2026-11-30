@@ -60,6 +60,17 @@ test("load (the app's copy at first), save (live, with the old one kept), stale 
   assert.ok(again.ok);
 });
 
+test("seasons round-trip through a Studio save, and junk is dropped", async () => {
+  const e = env();
+  const lib = JSON.parse(LIB);
+  lib.courses[0].seasons = ["advent", "nonsense"]; lib.songs[0].seasons = [];
+  const r = await (await call(e, "POST", "/watch", JSON.stringify(lib))).json();
+  assert.ok(r.ok, JSON.stringify(r));
+  const back = (await (await call(e, "GET", "/watch")).json()).library;
+  assert.deepEqual(back.courses[0].seasons, ["advent"]);
+  assert.deepEqual(back.songs[0].seasons, []);
+});
+
 test("a broken library is refused and nothing changes", async () => {
   const e = env();
   const lib = JSON.parse(LIB);

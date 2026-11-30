@@ -41,3 +41,17 @@ test("new ids never clash; a save rebuilds people", () => {
   assert.ok(saved.people.find((p) => p.id === "jane-newname").songs.includes(l.songs[0].id));
   assert.equal(validateLibrary(saved).errors.length, 0);
 });
+
+test("seasons: unknown values are warned about, then dropped on save; a good list stays", () => {
+  const l = copy();
+  l.lessons[0].seasons = ["lent", "bogus"]; l.songs[0].seasons = []; l.courses[0].seasons = "advent"; l.albums[0].seasons = ["easter"];
+  const { errors, warnings } = validateLibrary(l);
+  assert.deepEqual(errors, []);
+  assert.ok(warnings.some((w) => /unknown season was dropped/.test(w)) && warnings.some((w) => /aren't a list/.test(w)));
+  const saved = prepareForSave(l);
+  assert.deepEqual(saved.lessons[0].seasons, ["lent"]);
+  assert.deepEqual(saved.songs[0].seasons, []); // never seasonal stays
+  assert.equal("seasons" in saved.courses[0], false);
+  assert.deepEqual(saved.albums[0].seasons, ["easter"]);
+  assert.equal(validateLibrary(saved).warnings.some((w) => /season/.test(w)), false);
+});
