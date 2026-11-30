@@ -871,7 +871,7 @@ const ASK = {
 
       const ok = await new Promise((resolve) => {
         const ed = wireSentenceSession(ctx, {
-          writeBox, initial: "",
+          writeBox, initial: q.starter ? `${q.starter} ` : "",
           render: ({ text, pos, shift, done }) => {
             const checks = evaluateChecklist(text, q);
             checklistEl.innerHTML = checks.map((c) =>

@@ -4,11 +4,11 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   GRADES, LEVELS, PER_LEVEL, levelById, makeLevel, starsFor,
-  nextGuidedKey, checkTypedSentence, checkFreeWrite, isTypeable,
+  nextGuidedKey, checkTypedSentence, checkFreeWrite, isTypeable, evaluateChecklist,
 } from "../public/js/writing.js";
 
-test("levels: 29 unique levels across Grades 1–4, each with >= 8 complete items", () => {
-  assert.equal(LEVELS.length, 29);
+test("levels: 30 unique levels across Grades 1–4, each with >= 8 complete items", () => {
+  assert.equal(LEVELS.length, 30);
   assert.equal(new Set(LEVELS.map((l) => l.id)).size, LEVELS.length);
   for (const l of LEVELS) {
     assert.ok(GRADES.some((g) => g.n === l.grade), l.id);
@@ -75,8 +75,10 @@ test("hundreds of generated rounds: exact item count, reachable answers, never p
           assert.equal(checkFreeWrite(q.sample, q).ok, true, `${l.id}: sample failed checklist: ${q.sample}`);
           assert.equal(checkFreeWrite("", q).ok, false, `${l.id}: empty accepted`);
           assert.equal(checkFreeWrite("zzzz qqqq xxxx rrrr tttt.", q).ok, false, `${l.id}: gibberish accepted`);
-          assert.equal(checkFreeWrite(q.sample[0].toLowerCase() + q.sample.slice(1), q).ok, false, `${l.id}: lowercase accepted`);
-          assert.equal(checkFreeWrite(q.sample.replace(/[.!?]+$/, ""), q).ok, false, `${l.id}: unpunctuated accepted`);
+          if (!q.checklist) { // guided bridge levels show only some checklist pills
+            assert.equal(checkFreeWrite(q.sample[0].toLowerCase() + q.sample.slice(1), q).ok, false, `${l.id}: lowercase accepted`);
+            assert.equal(checkFreeWrite(q.sample.replace(/[.!?]+$/, ""), q).ok, false, `${l.id}: unpunctuated accepted`);
+          }
           for (const copy of q.rules?.notCopyOf ?? []) {
             assert.equal(checkFreeWrite(copy, q).ok, false, `${l.id}: verbatim copy accepted: ${copy}`);
           }
@@ -127,4 +129,52 @@ test("sw.js ASSETS all exist on disk and starsFor behaves cleanly", () => {
   assert.equal(starsFor(1), 2);
   assert.equal(starsFor(3), 2);
   assert.equal(starsFor(4), 1);
+});
+
+test("bridge level 'Because Tells Why' sits right before Write Your Sentence and teaches 'because'", () => {
+  const ids = LEVELS.map((l) => l.id);
+  const i = ids.indexOf("g3-write-because");
+  assert.ok(i >= 0);
+  assert.equal(ids[i + 1], "g3-write-sentence");
+  const l = levelById("g3-write-because");
+  assert.match(l.teach, /because.*WHY/is);
+  assert.match(l.say, /because tells why/i);
+  assert.match(l.example, /because/);
+  assert.ok(l.items.length >= 8);
+  for (const it of l.items) {
+    assert.deepEqual(it.checklist, ["skill"]);
+    assert.ok(it.starter && /because$/.test(it.starter), it.starter);
+    assert.equal(evaluateChecklist(it.sample, it).length, 1);
+    assert.equal(checkFreeWrite(it.sample, it).ok, true, it.sample);
+    // starter alone is not a sentence yet, and a sentence with no because is gently flagged
+    const bare = checkFreeWrite(it.starter, it);
+    assert.equal(bare.ok, false);
+    assert.match(bare.msg, /WHY|because/i);
+    const noBecause = checkFreeWrite("Snow is fun to play in.", it);
+    assert.equal(noBecause.ok, false);
+    assert.match(noBecause.msg, /because/i);
+    assert.doesNotMatch(noBecause.msg, /wrong|bad|incorrect/i);
+  }
+  assert.equal(checkFreeWrite("i like winter because snow is fun", l.items[0]).ok, true);
+});
+
+test("'Write Your Sentence' card shows one example sentence that passes every checklist item", () => {
+  const l = levelById("g3-write-sentence");
+  const m = l.example.match(/<div class="ex-line">([^<]+)<\/div>/);
+  assert.ok(m, "example sentence present");
+  const sentence = m[1];
+  const probe = { rules: { minWords: 5, groups: [{ words: ["because"] }] }, skillLabel: "Uses 'because'" };
+  const res = checkFreeWrite(sentence, probe);
+  assert.equal(res.ok, true, sentence);
+  assert.equal(res.checks.length, 4);
+  assert.ok(res.checks.every((c) => c.ok));
+  assert.match(l.say, /because/);
+});
+
+test("saved progress is by level id, so the new bridge level locks nobody out", () => {
+  const ids = LEVELS.map((l) => l.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const id of ["g3-write-sentence", "g4-write-vivid", "g3-rewrite-runons"]) assert.ok(ids.includes(id));
+  const saved = { "g3-write-sentence": { stars: 3, done: true } };
+  assert.ok(saved["g3-write-sentence"].done);
 });

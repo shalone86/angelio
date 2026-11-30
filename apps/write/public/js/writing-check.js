@@ -144,6 +144,12 @@ function checkSkillRule(typed, words, rules, item) {
     }
     return { ok: false, failMsg: rules.skillMsg ?? item.hint };
   }
+  if (rules.becauseReason) {
+    // "because" followed by at least two more words (a starter alone must not pass)
+    if (/\bbecause\s+\S+\s+\S+/i.test(typed)) return { ok: true, failMsg: "" };
+    if (/\bbecause\b/i.test(typed)) return { ok: false, failMsg: rules.skillMsg ?? "Nice start! Now tell WHY: finish the sentence after 'because'." };
+    return { ok: false, failMsg: rules.skillMsg ?? "Use the word 'because' to tell WHY." };
+  }
   if (rules.groups?.length) {
     const minGroups = rules.minGroups ?? rules.groups.length;
     let hits = 0;
@@ -186,12 +192,14 @@ export function evaluateChecklist(rawInput, item) {
 
   const skill = typed ? checkSkillRule(typed, words, rules, item) : { ok: false, failMsg: rules.skillMsg ?? item.hint };
 
-  return [
+  const all = [
     { id: "caps", label: "Aa Capital", ok: capsOk, failMsg: "Start with a capital letter (use ⇧ Shift)." },
     { id: "end", label: ".?! End mark", ok: endOk, failMsg: "Finish with a period (.), question mark (?), or exclamation mark (!)." },
     { id: "length", label: `${minWords}+ words`, ok: readable, failMsg: lenFail },
     { id: "skill", label: item.skillLabel ?? "On topic", ok: readable && skill.ok, failMsg: skill.failMsg },
   ];
+  // A guided level can show just some pills (item.checklist: ["skill"]) to keep the first step small.
+  return item.checklist ? all.filter((c) => item.checklist.includes(c.id)) : all;
 }
 
 /** Final check when the child taps ✓ Check on an open-ended `write-free` question. */
