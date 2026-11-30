@@ -351,7 +351,7 @@ export function compassSvg({ size = 84 } = {}) {
 
 /** Interactive Quadrant I (0..6 × 0..6) coordinate plane SVG. */
 export function coordPlaneSvg({
-  points = [], interactive = false, selected = null, wrong = null, showDrops = null, size = 290,
+  points = [], interactive = false, selected = null, wrong = null, showDrops = null, hiAxis = null, size = 290,
 } = {}) {
   const max = 6, padL = 42, padR = 22, padT = 20, padB = 40, step = 36;
   const W = padL + max * step + padR, H = padT + max * step + padB;
@@ -368,6 +368,12 @@ export function coordPlaneSvg({
   }
   grid += `<text x="${px(3)}" y="${H - 4}" text-anchor="middle" font-size="12" font-weight="800" fill="#135ea9">x (across) →</text>`;
   grid += `<text x="14" y="${py(3)}" text-anchor="middle" font-size="12" font-weight="800" fill="#135ea9" transform="rotate(-90 14 ${py(3)})">y (up) →</text>`;
+
+  const hiLine = hiAxis === "x"
+    ? `<line x1="${px(0)}" y1="${py(0)}" x2="${px(max)}" y2="${py(0)}" stroke="#ff8a00" stroke-width="7" stroke-linecap="round"/>`
+    : hiAxis === "y"
+      ? `<line x1="${px(0)}" y1="${py(0)}" x2="${px(0)}" y2="${py(max)}" stroke="#ff8a00" stroke-width="7" stroke-linecap="round"/>`
+      : "";
 
   const drops = showDrops ? (() => {
     const [dx, dy] = showDrops;
@@ -391,7 +397,7 @@ export function coordPlaneSvg({
   const selPin = selected ? `<circle cx="${px(selected[0])}" cy="${py(selected[1])}" r="9.5" fill="#1ea55b" stroke="#fff" stroke-width="3"/>` : "";
   const wrongPin = wrong ? `<circle cx="${px(wrong[0])}" cy="${py(wrong[1])}" r="9" fill="#e5484d" stroke="#fff" stroke-width="2.5" opacity=".7"/>` : "";
 
-  return `<svg ${NS} viewBox="0 0 ${W} ${H}" width="${size}" height="${Math.round(size * (H / W))}" class="coord-svg">${grid}${drops}${hits}${pins}${wrongPin}${selPin}</svg>`;
+  return `<svg ${NS} viewBox="0 0 ${W} ${H}" width="${size}" height="${Math.round(size * (H / W))}" class="coord-svg">${grid}${hiLine}${drops}${hits}${pins}${wrongPin}${selPin}</svg>`;
 }
 
 /** Painter's-order isometric 3D unit-cube stack SVG (heights[row][col]). */

@@ -441,6 +441,40 @@ function buildFrames(id) {
         },
       ];
 
+    case "g3-symmetry-intro":
+      return [
+        {
+          caption: "Fold a square down the middle: both halves match!",
+          say: "Let's fold a square. If we fold it down the middle, both halves match exactly.",
+          visual: `${shapeSvg({ kind: "square" }, { size: 124, fold: "v" })}<div class="step-pill">A fold line ✓ halves match</div>`,
+          sound: "pop",
+        },
+        {
+          caption: "A square folds 4 ways: up-down, side-to-side, and 2 diagonals!",
+          say: "A square also folds side to side and along both diagonals. That makes four lines of symmetry.",
+          visual: `${shapeSvg({ kind: "square" }, { size: 124, showSym: true })}<div class="step-pill">Square · 4 lines</div>`,
+          sound: "pop",
+        },
+        {
+          caption: "A rectangle has only 2. Its diagonal folds do NOT match!",
+          say: "A rectangle folds up and down and side to side, but the diagonal folds do not match. Just two lines.",
+          visual: `${shapeSvg({ kind: "rectangle" }, { size: 124, showSym: true })}<div class="step-pill">Rectangle · 2 lines</div>`,
+          sound: "pop",
+        },
+        {
+          caption: "An equilateral triangle folds 3 ways: one from each corner.",
+          say: "An equilateral triangle folds three ways, one from each corner to the middle of the opposite side.",
+          visual: `${shapeSvg({ kind: "triangle" }, { size: 124, showSym: true })}<div class="step-pill">Triangle · 3 lines</div>`,
+          sound: "pop",
+        },
+        {
+          caption: "A slanted parallelogram has 0 lines. No fold ever matches!",
+          say: "A slanted parallelogram has zero lines of symmetry. No fold makes the halves match.",
+          visual: `${shapeSvg({ kind: "parallelogram" }, { size: 124, showSym: true })}${demoChoices(["0", "2", "4"], { pick: "0" })}`,
+          sound: "right",
+        },
+      ];
+
     case "g3-symmetry-lines":
       return [
         {
@@ -458,6 +492,40 @@ function buildFrames(id) {
           caption: "So a rectangle has 2 lines of symmetry ✓",
           say: "Two matching folds means a rectangle has 2 lines of symmetry!",
           visual: `${shapeSvg({ kind: "rectangle" }, { size: 122, showSym: true })}${demoChoices(["1", "2", "4"], { pick: "2" })}`,
+          sound: "right",
+        },
+      ];
+
+    case "g4-coord-intro":
+      return [
+        {
+          caption: "The origin (0, 0) is where we always start!",
+          say: "This red dot is the origin. It is zero across and zero up. We always start here.",
+          visual: `${coordPlaneSvg({ points: [{ x: 0, y: 0, label: "O", color: "#e5484d" }], size: 205 })}<div class="step-pill">Origin · (0, 0)</div>`,
+          sound: "pop",
+        },
+        {
+          caption: "The x-axis runs ACROSS the bottom. x = how far across →",
+          say: "The orange line is the x-axis. It runs across the bottom, and x tells how far to walk across.",
+          visual: coordPlaneSvg({ hiAxis: "x", size: 205 }),
+          sound: "pop",
+        },
+        {
+          caption: "The y-axis goes UP the side. y = how far up ↑",
+          say: "The orange line is the y-axis. It goes up the side, and y tells how far to climb up.",
+          visual: coordPlaneSvg({ hiAxis: "y", size: 205 }),
+          sound: "pop",
+        },
+        {
+          caption: "Across first, then up: (3, 2) is 3 across, 2 up.",
+          say: "To find three comma two, start at the origin. Walk three across, then climb two up.",
+          visual: `${coordPlaneSvg({ points: [{ x: 3, y: 2, label: "P", color: "#e5484d" }], showDrops: [3, 2], size: 190 })}<div class="step-pill">(3, 2) → across 3, up 2</div>`,
+          sound: "right",
+        },
+        {
+          caption: "Order matters! (2, 5) and (5, 2) are different spots.",
+          say: "Order matters! Two comma five is two across and five up. Five comma two is five across and two up. Different places!",
+          visual: `${coordPlaneSvg({ points: [{ x: 2, y: 5, label: "(2, 5)", color: "#1d7fe0" }, { x: 5, y: 2, label: "(5, 2)", color: "#e5484d" }], size: 190 })}${demoChoices(["(2, 5)", "(5, 2)"], { pick: "(5, 2)" })}`,
           sound: "right",
         },
       ];
@@ -541,6 +609,40 @@ function buildFrames(id) {
         },
       ];
 
+    case "g5-volume-intro":
+      return [
+        {
+          caption: "One little cube = 1 cubic unit.",
+          say: "This is one unit cube. It is one cubic unit of space.",
+          visual: `${volumeSvg([[1]], { size: 90 })}<div class="vol-readout">1 cube = <b>1</b> cubic unit</div>`,
+          sound: "pop",
+        },
+        {
+          caption: "Count them one by one: 1, 2, 3, 4!",
+          say: "To find volume, count the cubes one by one: one, two, three, four.",
+          visual: `${volumeSvg([[1, 1], [1, 1]], { size: 120 })}<div class="vol-readout">1 + 1 + 1 + 1 = <b>4</b> cubes</div>`,
+          sound: "pop",
+        },
+        {
+          caption: "Faster: count by LAYERS. One layer = 4, two layers = 4 + 4 = 8!",
+          say: "Faster: count one flat layer, which is four cubes. Two layers make four plus four, eight cubes.",
+          visual: `${volumeSvg([[2, 2], [2, 2]], { dims: { l: 2, w: 2, h: 2 }, size: 140 })}<div class="vol-readout right">4 + 4 = <b>8</b> cubic units ✓</div>`,
+          sound: "pop",
+        },
+        {
+          caption: "Fastest: Length × Width × Height = 3 × 2 × 2 = 12!",
+          say: "Fastest of all: multiply length times width times height. Three times two times two is twelve.",
+          visual: `${volumeSvg([[2, 2, 2], [2, 2, 2]], { dims: { l: 3, w: 2, h: 2 }, size: 150 })}<div class="vol-readout right">3 × 2 × 2 = <b>12</b> cubic units ✓</div>`,
+          sound: "right",
+        },
+        {
+          caption: "Hidden cubes count too! The tall tower has a cube underneath.",
+          say: "Careful! Some cubes hide under the tall tower or behind the front ones. They still count!",
+          visual: `${volumeSvg([[3, 2], [2, 1]], { size: 150 })}<div class="vol-readout right">3 + 2 + 2 + 1 = <b>8</b> cubes, even the hidden ones ✓</div>`,
+          sound: "right",
+        },
+      ];
+
     case "g5-volume":
     default: {
       const layer1 = [[1, 1, 1], [1, 1, 1]];
@@ -555,6 +657,18 @@ function buildFrames(id) {
           caption: "Stack a 2nd layer of 6 cubes on top (+ Layer) → 12 cubic units!",
           say: "Add a second layer of six cubes! Two layers times six gives twelve cubic units.",
           visual: `${volumeSvg(layer2, { dims: { l: 3, w: 2, h: 2 }, size: 155 })}<div class="vol-readout right">2 layers × (3 × 2) = <b>12</b> cubic units ✓</div>`,
+          sound: "pop",
+        },
+        {
+          caption: "Stepped stack: count EVERY column, even cubes hiding behind or under!",
+          say: "Some stacks have steps. Cubes hide behind the front ones and under the tall towers, but they still count. Count each column.",
+          visual: `${volumeSvg([[3, 2], [2, 1]], { size: 150 })}<div class="vol-readout">Columns: 3 + 2 + 2 + 1 = <b>8</b> cubes</div>`,
+          sound: "pop",
+        },
+        {
+          caption: "Add up every column: 3 + 2 + 2 + 1 = 8 cubes ✓",
+          say: "Three plus two plus two plus one is eight cubes, including the hidden ones!",
+          visual: `${volumeSvg([[3, 2], [2, 1]], { size: 150 })}${demoChoices(["7 cubes", "8 cubes", "6 cubes"], { pick: "8 cubes" })}`,
           sound: "right",
         },
       ];

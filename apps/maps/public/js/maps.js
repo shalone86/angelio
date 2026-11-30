@@ -1,4 +1,4 @@
-// Maps, Grids & Geometry (Grades K to 5, 23 levels). Pure logic & generators (no DOM); tested in test/maps.test.js.
+// Maps, Grids & Geometry (Grades K to 5, 26 levels). Pure logic & generators (no DOM); tested in test/maps.test.js.
 
 export const PER_LEVEL = 6;
 
@@ -656,17 +656,20 @@ function genG3Quadrilaterals(rand) {
 }
 
 function genG3SymmetryLines(rand) {
-  const COUNTS = [
+  const EASY = [
     { kind: "square", name: "square", n: 4, why: "A square has 4 lines: vertical, horizontal, and both diagonals!" },
     { kind: "rectangle", name: "rectangle", n: 2, why: "A rectangle has 2 lines of symmetry (up-down and side-to-side; diagonals do not match)." },
     { kind: "triangle", name: "equilateral triangle", n: 3, why: "An equilateral triangle has 3 equal corners, so 3 lines of symmetry!" },
     { kind: "iso-tall", name: "tall isosceles triangle", n: 1, why: "Two sides match, giving 1 vertical line of symmetry." },
-    { kind: "hexagon", name: "regular hexagon", n: 6, why: "A regular 6-sided hexagon has 6 lines of symmetry!" },
-    { kind: "pentagon", name: "regular pentagon", n: 5, why: "A regular 5-sided pentagon has 5 lines of symmetry!" },
     { kind: "parallelogram", name: "parallelogram", n: 0, why: "A slanted parallelogram has 0 lines of symmetry!" },
     { kind: "kite", name: "kite", n: 1, why: "A kite folds evenly down its center spine: 1 line of symmetry." },
   ];
-  const picks = shuffle(COUNTS, rand).slice(0, 4).map((it) => {
+  // Regular 5- and 6-sided shapes (5 and 6 folds) come last, once the easy folds are warmed up.
+  const HARD = [
+    { kind: "hexagon", name: "regular hexagon", n: 6, why: "A regular 6-sided hexagon has 6 lines of symmetry: one for each side!" },
+    { kind: "pentagon", name: "regular pentagon", n: 5, why: "A regular 5-sided pentagon has 5 lines of symmetry: one for each side!" },
+  ];
+  const mk = (it, hard) => {
     const foils = shuffle([0, 1, 2, 3, 4, 5, 6].filter((x) => x !== it.n), rand).slice(0, 2);
     return {
       type: "choose", shape: { kind: it.kind }, revealSymAfter: true,
@@ -674,16 +677,22 @@ function genG3SymmetryLines(rand) {
       say: `Imagine folding this ${it.name} every way where both sides match. How many lines of symmetry does it have?`,
       choices: shuffle([String(it.n), ...foils.map(String)], rand),
       answer: String(it.n),
-      hint: "Try up-and-down, side-to-side, and corner-to-corner!",
+      hint: hard ? "A regular shape with equal sides has one fold line for each side. Count the sides!" : "Try up-and-down, side-to-side, and corner-to-corner!",
       why: it.why,
     };
-  });
+  };
+  const easyPicks = shuffle(EASY, rand);
+  // always teach the 0-lines shape in the easy part
+  const para = easyPicks.find((e) => e.kind === "parallelogram");
+  const easy = [para, ...easyPicks.filter((e) => e !== para).slice(0, 2)];
+  const counts = shuffle(easy, rand).map((it) => mk(it, false));
+  const hardCount = mk(pick(HARD, rand), true);
   const FOLDS = [
     { kind: "rectangle", good: "v", bad: ["diag", "bad-h"], name: "rectangle" },
     { kind: "sym-heart", good: "v", bad: ["h", "bad-v"], name: "heart" },
     { kind: "iso-tall", good: "v", bad: ["h", "bad-v"], name: "triangle" },
   ];
-  const foldPicks = shuffle(FOLDS, rand).slice(0, 2).map((f) => {
+  const folds = shuffle(FOLDS, rand).slice(0, 2).map((f) => {
     const opts = shuffle([
       { label: "Fold A", spec: { kind: f.kind, fold: f.good }, ok: true },
       { label: "Fold B", spec: { kind: f.kind, fold: f.bad[0] }, ok: false },
@@ -700,7 +709,7 @@ function genG3SymmetryLines(rand) {
       why: `That dashed line divides the ${f.name} into two mirror halves!`,
     };
   });
-  return shuffle([...picks, ...foldPicks], rand);
+  return [counts[0], folds[0], counts[1], folds[1], counts[2], hardCount];
 }
 
 function genG4CoordRead(rand) {
@@ -883,7 +892,8 @@ function genG5Volume(rand) {
     };
   });
 
-  return shuffle([...prisms, ...steppedItems, ...buildItems], rand);
+  // Ease in: plain boxes first, then building layers, stepped stacks last.
+  return [...shuffle(prisms, rand), ...shuffle(buildItems, rand), ...shuffle(steppedItems, rand)];
 }
 
 // ───────── Montessori-Style Concept Intro Decks & Generators ─────────
@@ -933,11 +943,7 @@ const INTRO_PROTRACTOR = [
   { id: "supp", name: "180° Line Split", badge: "add to 180°", clue: "Two parts along a straight line add up to 180° (110° + 70° = 180°).", say: "When a flat 180-degree line splits into two parts, subtract from 180 to find the missing part!", angle: { split: { total: 180, known: 110, showAnswer: true } } },
 ];
 
-function genIntroMatch(cards, rand) {
-  const pool = cards.length >= PER_LEVEL
-    ? shuffle(cards, rand).slice(0, PER_LEVEL)
-    : [...shuffle(cards, rand), ...shuffle(cards, rand)].slice(0, PER_LEVEL);
-
+function introQuestion(cards, card, askType, i, rand) {
   const visualPrompts = [
     (c) => `Tap the picture that shows a ${c.name}!`,
     (c) => `Which picture matches the ${c.name}?`,
@@ -948,41 +954,196 @@ function genIntroMatch(cards, rand) {
     "Look at the visual clues. What do we call this?",
     "Match this picture to its geometry name!",
   ];
+  const others = shuffle(cards.filter((x) => x.id !== card.id), rand).slice(0, 2);
+  const opts = shuffle([card, ...others], rand);
+  const visualSpec = card.shape ? { shape: card.shape, showDecor: Boolean(card.showDecor), fold: card.fold, showSym: Boolean(card.showSym) }
+    : card.lineKind ? { lineKind: card.lineKind }
+    : card.coord ? { coord: card.coord }
+    : card.vol ? { vol: card.vol }
+    : { angle: card.angle };
 
-  return pool.map((card, i) => {
-    const askType = i % 2 === 0 ? "visual" : "name";
-    const others = shuffle(cards.filter((x) => x.id !== card.id), rand).slice(0, 2);
-    const opts = shuffle([card, ...others], rand);
-    const visualSpec = card.shape ? { shape: card.shape, showDecor: Boolean(card.showDecor) }
-      : card.lineKind ? { lineKind: card.lineKind }
-      : { angle: card.angle };
-
-    if (askType === "visual") {
-      return {
-        type: "intro-match", askType, target: card,
-        prompt: `Find the ${card.name}!`,
-        say: visualPrompts[i % visualPrompts.length](card),
-        choices: opts.map((x) => x.name),
-        choiceSpecs: Object.fromEntries(opts.map((x) => [x.name, x])),
-        answer: card.name,
-        hint: `Remember: ${card.name} — ${card.clue}`,
-        why: card.say,
-      };
-    }
+  if (askType === "visual") {
     return {
-      type: "intro-match", askType, target: card, ...visualSpec,
-      prompt: `What does this picture show?`,
-      say: namePrompts[i % namePrompts.length],
+      type: "intro-match", askType, target: card,
+      prompt: `Find the ${card.name}!`,
+      say: visualPrompts[i % visualPrompts.length](card),
       choices: opts.map((x) => x.name),
       choiceSpecs: Object.fromEntries(opts.map((x) => [x.name, x])),
       answer: card.name,
-      hint: `Hint clue: ${card.badge} — ${card.clue}`,
+      hint: `Remember: ${card.name} — ${card.clue}`,
       why: card.say,
     };
-  });
+  }
+  return {
+    type: "intro-match", askType, target: card, ...visualSpec,
+    prompt: `What does this picture show?`,
+    say: namePrompts[i % namePrompts.length],
+    choices: opts.map((x) => x.name),
+    choiceSpecs: Object.fromEntries(opts.map((x) => [x.name, x])),
+    answer: card.name,
+    hint: `Hint clue: ${card.badge} — ${card.clue}`,
+    why: card.say,
+  };
 }
 
-// ───────── LEVELS (23 levels across Grades K–5) ─────────
+function genIntroMatch(cards, rand) {
+  const pool = cards.length >= PER_LEVEL
+    ? shuffle(cards, rand).slice(0, PER_LEVEL)
+    : [...shuffle(cards, rand), ...shuffle(cards, rand)].slice(0, PER_LEVEL);
+  return pool.map((card, i) => introQuestion(cards, card, i % 2 === 0 ? "visual" : "name", i, rand));
+}
+
+// ───────── "Meet…" intros for the coordinate plane, volume, and lines of symmetry ─────────
+
+const INTRO_COORD = [
+  { id: "origin", name: "The Origin", badge: "(0, 0)", clue: "Start here! Zero across and zero up.", say: "This is the origin, where we always start. It is zero across and zero up, written zero comma zero.", coord: { points: [{ x: 0, y: 0, label: "O", color: "#e5484d" }] } },
+  { id: "x-axis", name: "The x-axis", badge: "across →", clue: "The flat line along the bottom. x tells how far to walk across.", say: "This is the x-axis, the flat line along the bottom. The first number, x, tells how far to walk across.", coord: { hiAxis: "x" } },
+  { id: "y-axis", name: "The y-axis", badge: "up ↑", clue: "The tall line on the left. y tells how far to climb up.", say: "This is the y-axis, the tall line on the left. The second number, y, tells how far to climb up.", coord: { hiAxis: "y" } },
+  { id: "across-up", name: "Across, then Up", badge: "(3, 2)", clue: "Walk 3 across, then climb 2 up: (3, 2).", say: "To find the point three comma two, start at zero. Walk three across, then climb two up!", coord: { points: [{ x: 3, y: 2, label: "P", color: "#e5484d" }], showDrops: [3, 2] } },
+  { id: "order", name: "Order Matters", badge: "(5, 2) ≠ (2, 5)", clue: "(5, 2) is 5 across and 2 up. (2, 5) is somewhere else!", say: "Order matters! Five comma two means five across and two up. Two comma five is a different spot.", coord: { points: [{ x: 5, y: 2, label: "(5, 2)", color: "#e5484d" }, { x: 2, y: 5, label: "(2, 5)", color: "#1d7fe0" }] } },
+];
+
+const INTRO_VOLUME = [
+  { id: "one-cube", name: "One Unit Cube", badge: "1 cubic unit", clue: "One little cube is 1 cubic unit.", say: "This is one unit cube. It takes up one cubic unit of space.", vol: { heights: [[1]] } },
+  { id: "count-one", name: "Count One by One", badge: "1, 2, 3, 4", clue: "Point at each cube and count: 1, 2, 3, 4.", say: "You can find volume by counting every cube, one by one: one, two, three, four.", vol: { heights: [[1, 1], [1, 1]] } },
+  { id: "layers", name: "Count by Layers", badge: "4 + 4 = 8", clue: "One flat layer holds 4 cubes. Two layers hold 4 + 4 = 8.", say: "Faster: count one flat layer, which is four cubes. Two layers make four plus four, eight cubes.", vol: { heights: [[2, 2], [2, 2]], dims: { l: 2, w: 2, h: 2 } } },
+  { id: "lwh", name: "Length × Width × Height", badge: "3 × 2 × 2 = 12", clue: "Length × width gives one layer. Times the height gives all the cubes.", say: "Fastest: multiply length times width times height. Three times two times two is twelve cubic units.", vol: { heights: [[2, 2, 2], [2, 2, 2]], dims: { l: 3, w: 2, h: 2 } } },
+  { id: "hidden", name: "Hidden Cubes Count", badge: "behind & under", clue: "Cubes hiding behind or under the tall towers still count!", say: "Some cubes hide behind the front ones or underneath the tall towers. They still count, so count every column!", vol: { heights: [[3, 2], [2, 1]] } },
+];
+
+const INTRO_SYMMETRY = [
+  { id: "fold-line", name: "A Fold Line", badge: "halves match", clue: "A line of symmetry is a fold where both halves match exactly.", say: "A line of symmetry is a fold line that makes both halves match exactly, like closing a book.", shape: { kind: "sym-heart" }, fold: "v" },
+  { id: "square", name: "Square", badge: "4 lines", clue: "Fold it up-down, side-to-side, and both corner-to-corner: 4 lines.", say: "A square folds four ways: up and down, side to side, and both diagonals. That is 4 lines of symmetry.", shape: { kind: "square" }, showSym: true },
+  { id: "rectangle", name: "Rectangle", badge: "2 lines", clue: "Only up-down and side-to-side match. Diagonals do not!", say: "A rectangle has only 2 lines of symmetry. The diagonal folds do not match, because the corners do not line up.", shape: { kind: "rectangle" }, showSym: true },
+  { id: "triangle", name: "Equilateral Triangle", badge: "3 lines", clue: "All 3 sides are equal, so it folds 3 ways.", say: "An equilateral triangle has three equal sides, so it folds three ways: 3 lines of symmetry.", shape: { kind: "triangle" }, showSym: true },
+  { id: "isosceles", name: "Isosceles Triangle", badge: "1 line", clue: "Two sides match, so it folds down the middle just once.", say: "An isosceles triangle has two matching sides, so it has just 1 line of symmetry, straight down the middle.", shape: { kind: "iso-tall" }, showSym: true },
+  { id: "kite", name: "Kite", badge: "1 line", clue: "A kite folds down its long center line.", say: "A kite folds down its long center line, so it has 1 line of symmetry.", shape: { kind: "kite" }, showSym: true },
+  { id: "parallelogram", name: "Parallelogram", badge: "0 lines", clue: "No fold makes the halves match. It has none!", say: "A slanted parallelogram has zero lines of symmetry. Try any fold, and the halves never match.", shape: { kind: "parallelogram" }, showSym: true },
+];
+
+function genCoordIntro(rand) {
+  const [origin, xAxis, yAxis] = INTRO_COORD;
+  const intro = [origin, xAxis, yAxis].map((c, i) => introQuestion(INTRO_COORD, c, "name", i, rand));
+  const reads = shuffle([[2, 5], [5, 2], [1, 4], [4, 1], [3, 6], [6, 3]], rand).slice(0, 2).map(([x, y], i) => {
+    const L = i ? "B" : "A";
+    const ans = `(${x}, ${y})`, swap = `(${y}, ${x})`, near = `(${x === 6 ? 5 : x + 1}, ${y})`;
+    return {
+      type: "choose", coordRead: { point: [x, y], label: L },
+      prompt: `What are the coordinates (x, y) of point ${L}?`,
+      say: `Start at the origin. Walk across to point ${L} first, then climb up. Which pair says across first, then up?`,
+      choices: shuffle([ans, swap, near], rand),
+      answer: ans,
+      hint: `Walk across ${x}, then climb up ${y}. Across number goes first!`,
+      why: `Point ${L} is ${x} across and ${y} up: ${ans}!`,
+    };
+  });
+  const [tx, ty] = pick([[3, 2], [2, 4], [4, 3]], rand);
+  const plot = {
+    type: "plot-point", target: [tx, ty], fixed: [],
+    prompt: `Tap the grid to plot point (${tx}, ${ty})!`,
+    say: `Start at the origin. Walk ${tx} across, then climb ${ty} up, and tap that crossing.`,
+    hint: `First number (${tx}) goes across; second number (${ty}) goes up.`,
+    why: `Bullseye! (${tx}, ${ty}) is ${tx} across and ${ty} up.`,
+  };
+  return [...intro, ...reads, plot];
+}
+
+function genVolumeIntro(rand) {
+  const mkChoose = (heights, dims, v, unit, prompt, say, hint, why) => {
+    const foils = [...new Set([v + 1, Math.max(1, v - 1), v + 2].filter((n) => n !== v))].slice(0, 2);
+    return {
+      type: "choose", volume: { heights, ...(dims ? { dims } : {}) },
+      prompt, say, hint, why,
+      choices: shuffle([`${v} ${unit}`, ...foils.map((n) => `${n} ${unit}`)], rand),
+      answer: `${v} ${unit}`,
+    };
+  };
+  const rowLen = pick([3, 4], rand);
+  const out = [
+    mkChoose([Array(rowLen).fill(1)], null, rowLen, "cubes",
+      "Count the cubes one by one. How many?",
+      "Point at each cube and count them one by one. How many unit cubes are there?",
+      "Touch each cube once: 1, 2, 3...", `${rowLen} cubes, counted one by one!`),
+    mkChoose([[1, 1], [1, 1]], null, 4, "cubes",
+      "Count every cube in this flat layer.",
+      "This is one flat layer. Count every unit cube. How many are there?",
+      "Two in the front row and two in the back row.", "2 + 2 = 4 cubes in one layer!"),
+    mkChoose([[2, 2], [2, 2]], { l: 2, w: 2, h: 2 }, 8, "cubic units",
+      "One layer has 4 cubes. There are 2 layers. How many cubes?",
+      "One flat layer has four cubes, and the box has two layers. How many cubes in all?",
+      "4 + 4 = ?", "4 + 4 = 8 cubic units!"),
+    mkChoose([[2, 2, 2], [2, 2, 2]], { l: 3, w: 2, h: 2 }, 12, "cubic units",
+      "Use length × width × height: 3 × 2 × 2.",
+      "This box is three long, two wide, and two tall. Multiply length times width times height. What is the volume?",
+      "3 × 2 = 6 in one layer, then 2 layers.", "3 × 2 × 2 = 12 cubic units!"),
+    mkChoose([[2, 1], [1, 1]], null, 5, "cubes",
+      "Count EVERY cube, even the hidden ones under the tall tower!",
+      "Some cubes are hiding underneath the tall tower. They still count! How many cubes are there in all?",
+      "The tall tower has 2 cubes stacked. Count each column and add.", "2 + 1 + 1 + 1 = 5 cubes!"),
+  ];
+  const [l, w, h] = pick([[4, 2, 2], [5, 2, 1], [3, 3, 2]], rand);
+  const v = l * w * h;
+  const foils = [...new Set([l + w + h, v + l, Math.max(1, v - w)])].filter((n) => n !== v).slice(0, 2);
+  out.push({
+    type: "choose", volume: { heights: makePrismHeights(l, w, h), dims: { l, w, h } },
+    prompt: `Find the volume (${l} × ${w} × ${h}) in cubic units!`,
+    say: `This box is ${l} long, ${w} wide, and ${h} tall. Multiply to find how many unit cubes fit.`,
+    choices: shuffle([`${v} cubic units`, ...foils.map((n) => `${n} cubic units`)], rand),
+    answer: `${v} cubic units`,
+    hint: `One layer has ${l} × ${w} = ${l * w} cubes, and there are ${h} layers.`,
+    why: `${l} × ${w} × ${h} = ${v} cubic units!`,
+  });
+  return out;
+}
+
+function genSymmetryIntro(rand) {
+  const mk = (card, n, name, foilPool) => {
+    const foils = shuffle(foilPool.filter((x) => x !== n), rand).slice(0, 2);
+    return {
+      type: "choose", shape: card.shape, revealSymAfter: true,
+      prompt: `How many lines of symmetry does this ${name} have?`,
+      say: `Imagine folding this ${name} every way where both sides match. How many fold lines work?`,
+      choices: shuffle([String(n), ...foils.map(String)], rand),
+      answer: String(n),
+      hint: "Try up-and-down, side-to-side, and corner-to-corner folds.",
+      why: card.say,
+    };
+  };
+  const pool = [0, 1, 2, 3, 4];
+  const byId = Object.fromEntries(INTRO_SYMMETRY.map((c) => [c.id, c]));
+  const fold = (kind, name, good, bad) => {
+    const opts = shuffle([
+      { label: "Fold A", spec: { kind, fold: good }, ok: true },
+      { label: "Fold B", spec: { kind, fold: bad[0] }, ok: false },
+      { label: "Fold C", spec: { kind, fold: bad[1] }, ok: false },
+    ], rand);
+    return {
+      type: "choose",
+      prompt: `Which dashed line is a true line of symmetry on the ${name}?`,
+      say: `Pick the ${name} where the dashed fold line splits it into two matching halves.`,
+      choices: opts.map((x) => x.label),
+      choiceSvgs: Object.fromEntries(opts.map((x) => [x.label, x.spec])),
+      answer: opts.find((x) => x.ok).label,
+      hint: "Both sides of the dashed line must look exactly the same.",
+      why: `That dashed line divides the ${name} into two mirror halves!`,
+    };
+  };
+  const tail = shuffle([
+    mk(byId.triangle, 3, "equilateral triangle", pool),
+    mk(byId.isosceles, 1, "tall isosceles triangle", pool),
+    mk(byId.kite, 1, "kite", pool),
+  ], rand).slice(0, 2);
+  return [
+    fold("sym-heart", "heart", "v", ["h", "bad-v"]),
+    mk(byId.rectangle, 2, "rectangle", pool),
+    mk(byId.square, 4, "square", pool),
+    fold("rectangle", "rectangle", "v", ["diag", "bad-h"]),
+    mk(byId.parallelogram, 0, "parallelogram", pool),
+    tail[0],
+  ];
+}
+
+// ───────── LEVELS (26 levels across Grades K–5) ─────────
 
 export const LEVELS = [
   // Grades K–1 · Level 1
@@ -1115,6 +1276,14 @@ export const LEVELS = [
     gen: genG3Quadrilaterals,
   },
   {
+    id: "g3-symmetry-intro", grade: 3, level: 2, title: "Meet Lines of Symmetry", emoji: "🔎",
+    introCards: INTRO_SYMMETRY,
+    teach: "A <b>line of symmetry</b> is a fold where both halves match. Some shapes have <b>many</b>, some <b>one</b>, and some have <b>none</b>!",
+    say: "Let's meet lines of symmetry! Tap each shape to see its fold lines. Some shapes fold many ways, and a parallelogram has none.",
+    example: `<div class="ex-line">Square 4 · Rectangle 2 · Triangle 3 · Parallelogram 0</div>`,
+    gen: genSymmetryIntro,
+  },
+  {
     id: "g3-symmetry-lines", grade: 3, level: 2, title: "Lines of Symmetry", emoji: "✨",
     teach: "Shapes can have <b>0, 1, 2, 3, 4, 5, or 6</b> lines of symmetry—every fold where both halves match!",
     say: "Count every fold line that splits the shape into two exact matching halves. Remember, a rectangle's diagonals do not match!",
@@ -1122,6 +1291,14 @@ export const LEVELS = [
     gen: genG3SymmetryLines,
   },
   // Grades 4–5 · Level 1
+  {
+    id: "g4-coord-intro", grade: 4, level: 1, title: "Meet the Coordinate Plane", emoji: "🔎",
+    introCards: INTRO_COORD,
+    teach: "Meet the <b>origin (0, 0)</b>, the <b>x-axis</b> (across), and the <b>y-axis</b> (up). Always go <b>across first, then up</b>!",
+    say: "Let's meet the coordinate plane! Tap each card to learn the origin, the x-axis, the y-axis, and why we go across first, then up.",
+    example: `<div class="ex-line">Start at (0, 0) · across <b>x</b> → · up <b>y</b> ↑</div>`,
+    gen: genCoordIntro,
+  },
   {
     id: "g4-coord-read", grade: 4, level: 1, title: "Read Coordinates", emoji: "🎯",
     teach: "In an ordered pair <b>(x, y)</b>, the first number <b>x walks across</b> from 0, and the second number <b>y climbs up</b>!",
@@ -1152,6 +1329,14 @@ export const LEVELS = [
     gen: genG4MeasureAngles,
   },
   // Grades 4–5 · Level 2
+  {
+    id: "g5-volume-intro", grade: 4, level: 2, title: "Meet Volume", emoji: "🔎",
+    introCards: INTRO_VOLUME,
+    teach: "<b>Volume</b> is how many unit cubes fit inside. Count them <b>one by one</b>, then <b>by layers</b>, then <b>length × width × height</b>!",
+    say: "Let's meet volume! Tap each card to see how to count cubes one by one, by layers, and by multiplying, and why hidden cubes still count.",
+    example: `<div class="ex-line">1 by 1 · layers 4 + 4 · <b>3 × 2 × 2 = 12</b></div>`,
+    gen: genVolumeIntro,
+  },
   {
     id: "g5-volume", grade: 4, level: 2, title: "3D Cube Volume", emoji: "🧊",
     teach: "<b>Volume</b> counts unit cubes inside a 3D solid: <b>Length × Width × Height</b> = layers × cubes per layer!",

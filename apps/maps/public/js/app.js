@@ -109,7 +109,9 @@ function wireHearBtns(root) {
 }
 
 function cardVisualHtml(spec, size = 148) {
-  if (spec.shape) return shapeSvg(spec.shape, { size, showDecor: Boolean(spec.showDecor), fold: spec.fold });
+  if (spec.shape) return shapeSvg(spec.shape, { size, showDecor: Boolean(spec.showDecor), fold: spec.fold, showSym: Boolean(spec.showSym) });
+  if (spec.coord) return coordPlaneSvg({ ...spec.coord, size: Math.round(size * 1.3) });
+  if (spec.vol) return volumeSvg(spec.vol.heights, { dims: spec.vol.dims, size });
   if (spec.lineKind) return linesSvg(spec.lineKind, { size });
   if (spec.angle) return angleSvg({ ...spec.angle, size });
   return "";

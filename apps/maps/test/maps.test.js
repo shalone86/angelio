@@ -6,8 +6,8 @@ import { GRADES, LEVELS, PER_LEVEL, levelById, makeLevel, starsFor, stepPos, che
 import { shapeSvg, linesSvg, angleSvg, compassSvg, coordPlaneSvg, volumeSvg, pathOverlaySvg } from "../public/js/maps-svg.js";
 import { DEMO_IDS } from "../public/js/watch.js";
 
-test("levels: 23 unique levels across Grades K–5, clean metadata & Watch How coverage", () => {
-  assert.equal(LEVELS.length, 23);
+test("levels: 26 unique levels across Grades K–5, clean metadata & Watch How coverage", () => {
+  assert.equal(LEVELS.length, 26);
   assert.equal(new Set(LEVELS.map((l) => l.id)).size, LEVELS.length);
   for (const l of LEVELS) {
     assert.ok(GRADES.some((g) => g.n === l.grade), l.id);
@@ -110,6 +110,8 @@ test("200 seeded rounds per level: exact count, unambiguous answers, wording & S
             if (spec.shape) assert.ok(shapeSvg(spec.shape, { showDecor: Boolean(spec.showDecor) }).includes("<svg"));
             if (spec.lineKind) assert.ok(linesSvg(spec.lineKind).includes("<svg"));
             if (spec.angle) assert.ok(angleSvg(spec.angle).includes("<svg"));
+            if (spec.coord) assert.ok(coordPlaneSvg(spec.coord).includes("<svg"));
+            if (spec.vol) assert.ok(volumeSvg(spec.vol.heights, { dims: spec.vol.dims }).includes("<svg"));
           }
         } else if (q.type === "tap-cell") {
           assert.ok(q.target[0] >= 0 && q.target[0] < q.rows);
@@ -168,4 +170,69 @@ test("sw.js ASSETS all exist on disk and starsFor behaves cleanly", () => {
   assert.equal(starsFor(1), 2);
   assert.equal(starsFor(3), 2);
   assert.equal(starsFor(4), 1);
+});
+
+test("new Meet intros sit right before the levels they introduce", () => {
+  const ids = LEVELS.map((l) => l.id);
+  for (const [intro, next] of [["g4-coord-intro", "g4-coord-read"], ["g5-volume-intro", "g5-volume"], ["g3-symmetry-intro", "g3-symmetry-lines"]]) {
+    assert.equal(ids.indexOf(intro) + 1, ids.indexOf(next), `${intro} must come right before ${next}`);
+    const l = levelById(intro), n = levelById(next);
+    assert.equal(l.grade, n.grade); assert.equal(l.level, n.level);
+    assert.ok(l.introCards.length >= 4);
+    assert.ok(DEMO_IDS.includes(intro));
+  }
+});
+
+test("new intros: 100 seeds of valid questions, with the teaching order we promised", () => {
+  for (const id of ["g4-coord-intro", "g5-volume-intro", "g3-symmetry-intro"]) {
+    const l = levelById(id);
+    for (let seed = 1; seed <= 100; seed++) {
+      const qs = makeLevel(l, seed);
+      assert.equal(qs.length, PER_LEVEL, `${id} ${seed}`);
+      for (const q of qs) {
+        assert.ok(q.prompt && q.say && q.hint && q.why, id);
+        if (q.type === "choose" || q.type === "intro-match") {
+          assert.equal(new Set(q.choices).size, q.choices.length, `${id}: duplicate choices`);
+          assert.ok(q.choices.includes(q.answer), `${id}: answer not in choices`);
+        }
+      }
+      if (id === "g4-coord-intro") {
+        const reads = qs.filter((q) => q.coordRead);
+        assert.equal(reads.length, 2);
+        for (const q of reads) {
+          const [x, y] = q.coordRead.point;
+          assert.ok(q.choices.includes(`(${y}, ${x})`), "swapped-pair trap");
+        }
+        assert.ok(qs.some((q) => q.type === "plot-point"));
+      }
+    }
+  }
+});
+
+test("g5-volume eases in: plain boxes, then building, then stepped stacks last", () => {
+  for (let seed = 1; seed <= 100; seed++) {
+    const qs = makeLevel(levelById("g5-volume"), seed);
+    assert.ok(qs[0].volume?.dims && qs[1].volume?.dims, "first two are plain boxes");
+    assert.equal(qs[2].type, "build-volume"); assert.equal(qs[3].type, "build-volume");
+    assert.ok(qs[4].volume && !qs[4].volume.dims && qs[5].volume && !qs[5].volume.dims, "stepped stacks last");
+  }
+});
+
+test("g3-symmetry-lines holds pentagon/hexagon to the last question", () => {
+  for (let seed = 1; seed <= 100; seed++) {
+    const qs = makeLevel(levelById("g3-symmetry-lines"), seed);
+    qs.slice(0, 5).forEach((q) => assert.ok(!["pentagon", "hexagon"].includes(q.shape?.kind), `early hard shape seed=${seed}`));
+    assert.ok(["pentagon", "hexagon"].includes(qs[5].shape?.kind));
+    assert.ok(qs.some((q) => q.shape?.kind === "parallelogram"), "0-line shape always taught");
+  }
+});
+
+test("inserted levels keep old progress: ids unchanged and nothing is locked", () => {
+  const OLD = ["k1-position", "k1-step-path", "k1-sides-corners", "k1-symmetry-yesno", "k1-find-landmark", "g2-grid-address", "g2-compass", "g2-map-key",
+    "g2-polygons-intro", "g2-polygons", "g2-mirror-grid", "g3-lines-intro", "g3-lines", "g3-angles-intro", "g3-angles", "g3-quadrilaterals-intro",
+    "g3-quadrilaterals", "g3-symmetry-lines", "g4-coord-read", "g4-coord-plot", "g4-angles-intro", "g4-measure-angles", "g5-volume"];
+  for (const id of OLD) assert.ok(levelById(id), `old level id still exists: ${id}`);
+  // Progress is stored by level id and every level is open: no code gates on "previous level done".
+  const app = fs.readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
+  assert.ok(!/locked|unlock|isOpen/i.test(app), "no level locking in app.js");
 });
