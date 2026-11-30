@@ -200,11 +200,13 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .game-tile .tile-say:hover { background: rgb(15 23 42 / .58); }
 @media (prefers-color-scheme: dark) { .game-tile { border-color: rgb(255 255 255 / .1); } }
 
-.parent-tools a {
-  display: grid; gap: 4px; padding: 12px 14px; border-radius: 20px;
+.parent-tools a, .parent-tools button {
+  display: grid; gap: 4px; padding: 12px 14px; border-radius: 20px; min-height: 44px;
   color: var(--ink); background: var(--sky-2); text-decoration: none;
 }
-.parent-tools a:hover strong { text-decoration: underline; }
+.parent-tools button { border: 0; font: inherit; text-align: left; cursor: pointer; width: 100%; }
+.parent-tools a:hover strong, .parent-tools button:hover strong { text-decoration: underline; }
+.parent-tools :is(a, button):focus-visible { outline: 4px solid var(--sun, #ffc83d); outline-offset: 2px; }
 .parent-tools span { color: var(--muted); }
 
 .section-header { flex-wrap: nowrap; gap: 8px; }
