@@ -27,6 +27,11 @@ voice; donations welcome; a paid Pro voice (natural Cloudflare voice) with an ac
     * **Saint of the Day Videos:** Character-hosted (no on-camera setup required) for fast, sustainable production.
 * **Back-Burner / Future:** Physical books, card games, and character plushies remain parked until the digital catalog and Angelio core suite are complete.
 
+## Next up (Nov 30, 2026, after he tests today's work)
+
+- **Fill every app up to 5th grade** where it stops short (Today's Lesson shows the gaps: Grammar and Spelling have no 4th–5th stages, Writing has no 5th). One app at a time, with "Meet …" intros where a new idea starts.
+- Then **blind-spot batch 2** (~30 smaller lesson-card fixes from the Nov 30 audit, plus short-i/short-o sentences in Letter Lane that use untaught words).
+
 ## Family voices (Nov 21, 2026)
 
 Family and friends record the lines every game says most (the 48 shared ones first; more per game if they like), and
