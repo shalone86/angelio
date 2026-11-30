@@ -5,13 +5,14 @@ import { jingleOnce } from "./kit/jingle.js";
 S.init("garden:v1", { best: 0 });
 
 import { createRouter } from "./kit/router.js";
-import { speak, stop } from "./kit/tts.js";
+import { speak, stop, whenQuiet } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { showLesson } from "./kit/lesson.js";
-import { todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
+import { todayKey, todayLabel, dailySeed, dailyStage, vary } from "./kit/vary.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
-import { cropById } from "./crops.js";
+import { cropById, pestById } from "./crops.js";
+import { createHand, createHints, hintLine, tutorialStepsFor, TUTORIAL_DONE } from "./guide.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
 import { GARDENERS, gardenerById, gardenerOpen } from "./gardeners.js";
 import { newGame, tick, tapSpot, tapPest, orderReward, multOf, starsFor, timeLeft } from "./garden.js";
@@ -127,6 +128,7 @@ function viewPlay(stageId) {
         <a class="icon-btn" href="#/" aria-label="Stop and go home">✕</a>
         <div class="clock" aria-label="${stage.endless ? "Time survived" : "Time left"}"><span class="clock-label">${daily ? "📅 " : ""}${stage.icon} ${esc(stage.name)}</span> <b data-clock>${clock0}</b></div>
         <div class="score"><b data-score>0</b><span data-combo class="streak"></span></div>
+        <button class="icon-btn" data-help aria-label="How to play" title="How to play">❓</button>
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
       </div>
       ${stage.endless ? `<div class="eaten-meter" data-eaten aria-label="Produce eaten (when the row fills, the stage is over)"></div>` : ""}
@@ -139,7 +141,9 @@ function viewPlay(stageId) {
 
   const $ = (s) => app.querySelector(s);
   const bubble = $(".garden-bubble"), canvas = $("canvas.plot"), pinsEl = $("[data-pins]"), eatenEl = $("[data-eaten]"), ordersEl = $("[data-orders]"), popsEl = $(".pops");
-  let alive = true, ended = false, raf = 0, plot = null, g = null, stopListeners = () => {};
+  let alive = true, ended = false, raf = 0, plot = null, g = null, hand = null, stopListeners = () => {};
+  let paused = !S.settings().guideSeen, skipTour = false, touring = false, hintTimer = 0;
+  const hints = createHints();
 
   function finish() {
     if (ended || !alive) return;
@@ -219,6 +223,8 @@ function viewPlay(stageId) {
 
   function handle(events) {
     for (const ev of events) {
+      if (ev.type === "shoo" || ev.type === "shoo-hit") { hints.noted("bug"); if (hand?.visible && !touring) hideHint(); }
+      if (ev.type === "pick") { hints.noted("fruit"); if (hand?.visible && !touring) hideHint(); }
       if (ev.type === "shoo") {
         sfx.tap();
         plot.shoo(ev.pest.id);
@@ -303,6 +309,7 @@ function viewPlay(stageId) {
     window.__garden = { game: g, plot };
 
     const spotPins = new Map(), pestPins = new Map();
+    hand = createHand($(".garden-play"));
     let last = performance.now(), lastOrderHtml = "", lastEatenHtml = "";
 
     function syncEaten() {
@@ -346,6 +353,7 @@ function viewPlay(stageId) {
 
     const onCanvasTap = (e) => {
       if (ended || g.over) return;
+      if (touring) { skipTour = true; return; }
       const hit = plot.pickAt(e.clientX, e.clientY);
       if (hit?.pestId) handle(tapPest(g, hit.pestId));
       else if (hit?.spotId) handle(tapSpot(g, hit.spotId));
@@ -354,6 +362,7 @@ function viewPlay(stageId) {
 
     const onPinClick = (e) => {
       if (ended || g.over) return;
+      if (touring) { skipTour = true; return; }
       const b = e.target.closest("[data-pest], [data-spot]");
       if (!b) return;
       if (b.dataset.pest) handle(tapPest(g, Number(b.dataset.pest)));
@@ -365,7 +374,76 @@ function viewPlay(stageId) {
       removeEventListener("resize", fitView);
       canvas.removeEventListener("pointerdown", onCanvasTap);
       pinsEl.removeEventListener("click", onPinClick);
+      helpBtn?.removeEventListener("click", onHelp);
+      clearInterval(hintTimer);
     };
+
+    // The pointing hand: a tutorial for a first game (and from the ❓ button), and hints in play.
+    const wait = (ms) => new Promise((r) => { const t0 = performance.now(), iv = setInterval(() => { if (skipTour || !alive || performance.now() - t0 >= ms) { clearInterval(iv); r(); } }, 60); });
+    const spoke = async (line) => { say(bubble, line); await Promise.race([Promise.all([whenQuiet(), wait(1900)]), wait(7000)]); };
+    const spotEl = (kind) => {
+      if (kind === "bug") { const p = g.pests[0]; return p && pestPins.get(p.id); }
+      return [...spotPins.values()].find((b) => b.classList.contains("wanted")) ?? [...spotPins.values()][0];
+    };
+    function hideHint() { clearInterval(hintTimer); hand.hide(); }
+    function showHint(kind) {
+      if (!spotEl(kind)) return;
+      hand.pointAt(() => spotEl(kind));
+      say(bubble, hintLine(kind));
+      clearInterval(hintTimer);
+      let n = 0;
+      hintTimer = setInterval(() => { if (++n > 4 || !spotEl(kind)) return hideHint(); hand.tap(); }, 1100);
+      setTimeout(hand.tap, 700);
+    }
+    async function tour() {
+      if (touring || ended || g.over) return;
+      touring = true; skipTour = false; paused = true;
+      hideHint();
+      const steps = tutorialStepsFor(stage);
+      let demo = null;
+      for (const step of steps) {
+        if (skipTour || !alive) break;
+        if (step.id === "bug") {
+          const def = pestById(stage.pests.find((id) => pestById(id).isBug) ?? stage.pests[0]);
+          const busy = new Set(g.pests.map((x) => x.spotId));
+          const sp = g.spots.find((x) => !busy.has(x.id) && def.targets.includes(x.kind)) ?? g.spots.find((x) => !busy.has(x.id)) ?? g.spots[0];
+          demo = { id: ++g.pestIds, type: def.id, name: def.name, emoji: def.emoji, isBug: def.isBug, points: def.points, hp: 1, maxHp: 1, spotId: sp.id, x: sp.x, z: sp.z, age: 0, left: 99, max: 99 };
+          g.pests.push(demo);
+          await wait(700);
+          const id = demo.id;
+          hand.pointAt(() => pestPins.get(id));
+          await wait(900);
+          await spoke(step.line);
+          if (skipTour) break;
+          hand.tap(); await wait(450);
+          sfx.tap(); plot.shoo(id); pop("+5", plot.spotTop(sp.id));
+          g.pests = g.pests.filter((x) => x.id !== id); demo = null;
+          await wait(700);
+        } else {
+          const need = new Set(g.orders.flatMap((o) => o.items.filter((it) => !it.done).map((it) => it.crop)));
+          const busy = new Set(g.pests.map((x) => x.spotId));
+          const sp = g.spots.find((x) => x.ripe && !busy.has(x.id) && need.has(x.crop)) ?? g.spots.find((x) => x.ripe && !busy.has(x.id));
+          if (!sp) continue;
+          hand.pointAt(() => spotPins.get(sp.id));
+          await wait(900);
+          await spoke(step.line);
+          if (skipTour) break;
+          hand.tap(); await wait(450);
+          sfx.pop(); plot.focusSpot(sp.id); pop(cropById(sp.crop).emoji, plot.spotTop(sp.id));
+          await wait(700);
+        }
+      }
+      if (demo) { g.pests = g.pests.filter((x) => x.id !== demo.id); }
+      hand.hide();
+      if (!skipTour && alive) { say(bubble, vary("tour-done", TUTORIAL_DONE)); await Promise.race([whenQuiet(), wait(3000)]); }
+      S.setSetting("guideSeen", true);
+      touring = false; skipTour = false; paused = false;
+      if (alive) say(bubble, stage.rule, { speakText: false });
+    }
+    const onHelp = () => { if (!ended && !touring) tour(); };
+    const helpBtn = $("[data-help]");
+    helpBtn?.addEventListener("click", onHelp);
+    if (paused) tour();
 
     function syncPins(needed) {
       const seenSpot = new Set();
@@ -429,7 +507,7 @@ function viewPlay(stageId) {
       if (!alive || ended) return;
       const dt = document.hidden ? 0 : Math.min(0.1, (now - last) / 1000);
       last = now;
-      handle(tick(g, dt));
+      if (!paused) handle(tick(g, dt));
       if (ended || g.over) return;
 
       plot.sync(g);
@@ -442,6 +520,12 @@ function viewPlay(stageId) {
       syncEaten();
       const needed = syncOrders();
       syncPins(needed);
+      hand.follow();
+      if (!paused && !touring && !hand.visible) {
+        const wanted = !!needed && g.spots.some((x) => x.ripe && needed.has(x.crop) && !g.pests.some((p) => p.spotId === x.id));
+        const kind = hints.tick(dt, { wanted, pests: g.pests.length });
+        if (kind) showHint(kind);
+      }
 
       raf = requestAnimationFrame(frame);
     };

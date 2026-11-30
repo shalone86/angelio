@@ -17,12 +17,12 @@ const memStore = (init = {}) => {
   return { m, getItem: (k) => m[k] ?? null, setItem: (k, v) => { m[k] = String(v); } };
 };
 
-test("diorama catalog has 54 pieces (including 26 animal variants), 14 worlds (only chapel starter), valid categories, and clean merge", () => {
+test("diorama catalog has 54 pieces (including 26 animal variants), 14 worlds (chapel and meadow free), valid categories, and clean merge", () => {
   assert.equal(GRID, 8);
   assert.equal(BOX_COST, 100);
   assert.equal(BASES.length, 14);
   assert.equal(DEFAULT_BASES.length, 14);
-  assert.deepEqual(STARTER_BASE_IDS, ["chapel"]);
+  assert.deepEqual(STARTER_BASE_IDS, ["chapel", "meadow"]);
   assert.equal(new Set(BASES.map((b) => b.id)).size, 14);
   for (const b of BASES) {
     assert.ok(b.name && b.short && b.emoji && b.backdropSlug && b.style && b.palette?.sky && b.palette?.tileA);
@@ -65,31 +65,31 @@ test("shared kit bellsForRound and awardBells accumulate cleanly across arcade r
   assert.deepEqual(loadBells(store), { bells: 100, earned: 100, spent: 0 });
 });
 
-test("Prize Box unlocks both figurines (50) and worlds (13) with zero duplicates until complete", () => {
+test("Prize Box unlocks both figurines (50) and worlds (12) with zero duplicates until complete", () => {
   let bells = { bells: 0, earned: 0, spent: 0 };
   let dio = defaultDiorama();
-  assert.deepEqual(dio.unlockedBases, ["chapel"]);
+  assert.deepEqual(dio.unlockedBases, ["chapel", "meadow"]);
 
   const wCheck = canOpenBox(bells, dio);
   assert.equal(wCheck.ok, true);
   assert.equal(wCheck.free, true);
   assert.equal(wCheck.reason, "welcome");
-  assert.equal(wCheck.remaining, 63);
+  assert.equal(wCheck.remaining, 62);
 
   const wOpen = openPrizeBox(bells, dio, () => 0.2);
   assert.equal(wOpen.ok, true);
   assert.equal(wOpen.free, true);
   assert.equal(wOpen.bells.bells, 0);
   assert.equal(wOpen.diorama.welcomeClaimed, true);
-  assert.equal(wOpen.diorama.unlocked.length + wOpen.diorama.unlockedBases.length, 6);
+  assert.equal(wOpen.diorama.unlocked.length + wOpen.diorama.unlockedBases.length, 7);
 
   bells = wOpen.bells;
   dio = wOpen.diorama;
   assert.equal(canOpenBox(bells, dio).reason, "need-bells");
   assert.equal(canOpenBox(bells, dio).need, BOX_COST);
 
-  // Give enough bells for all remaining 62 boxes (pieces + worlds)
-  bells = { bells: 62 * BOX_COST, earned: 62 * BOX_COST, spent: 0 };
+  // Give enough bells for all remaining 61 boxes (pieces + worlds)
+  bells = { bells: 61 * BOX_COST, earned: 61 * BOX_COST, spent: 0 };
   let step = 0;
   let sawBase = false, sawPiece = false;
   while (dio.unlocked.length < PIECES.length || dio.unlockedBases.length < BASES.length) {
@@ -104,7 +104,7 @@ test("Prize Box unlocks both figurines (50) and worlds (13) with zero duplicates
 
   assert.ok(sawBase && sawPiece, "boxes unbox both bases and figurines");
   assert.equal(bells.bells, 0);
-  assert.equal(bells.spent, 62 * BOX_COST);
+  assert.equal(bells.spent, 61 * BOX_COST);
   assert.equal(new Set(dio.unlocked).size, 54);
   assert.equal(new Set(dio.unlockedBases).size, 14);
   assert.equal(canOpenBox({ bells: 500, earned: 500, spent: 0 }, dio).reason, "complete");
@@ -215,8 +215,8 @@ test("Studio Diorama API reads, cleans, backs up history, and serves public scen
 
 test("topWorldTabs prioritizes populated and most-viewed unlocked worlds while keeping active world visible", () => {
   let dio = defaultDiorama();
-  // Only starter chapel unlocked -> returns [chapel]
-  assert.deepEqual(topWorldTabs(dio).map((b) => b.id), ["chapel"]);
+  // Only the two free worlds unlocked -> chapel (has figures) first
+  assert.deepEqual(topWorldTabs(dio).map((b) => b.id), ["chapel", "meadow"]);
 
   // Unlock 5 more worlds, empty except chapel and moon
   dio = {
@@ -257,4 +257,40 @@ test("demoDiorama unlocks all 54 pieces and 14 worlds with valid seeded builds",
       seen.add(key);
     }
   }
+});
+
+test("two free scenes for new saves and for older one-scene saves; purchases stay", () => {
+  const fresh = loadDiorama(memStore());
+  assert.deepEqual([...fresh.unlockedBases].sort(), ["chapel", "meadow"]);
+  assert.equal(fresh.tourSeen, false);
+
+  // An older save that only had chapel (and a bought world) gets meadow too, nothing is lost.
+  const old = memStore({ [DIORAMA_KEY]: JSON.stringify({ version: 2, unlocked: ["prop-pew"], unlockedBases: ["chapel", "moon"], welcomeClaimed: true, base: "moon", placed: {} }) });
+  const loaded = loadDiorama(old);
+  assert.deepEqual([...loaded.unlockedBases].sort(), ["chapel", "meadow", "moon"]);
+  assert.equal(loaded.base, "moon");
+  assert.equal(loaded.tourSeen, true, "players who already opened their box have seen the basics");
+
+  // Meadow can be used right away and is not a Prize Box reward.
+  assert.equal(setBase(fresh, "meadow").ok, true);
+  assert.equal(placePiece(fresh, "meadow", "parish-boy", 1, 1).ok, true);
+  const rewards = canOpenBox({ bells: 0 }, fresh);
+  assert.equal(rewards.remaining, 62);
+
+  // The tour flag survives saving and opening a box.
+  const seen = { ...fresh, tourSeen: true };
+  assert.equal(openPrizeBox({ bells: 0 }, seen, () => 0.1).diorama.tourSeen, true);
+});
+
+test("hand tour has spoken steps with varied nudge lines and a Help button", async () => {
+  const { TOUR_STEPS, TOUR_DONE_LINES } = await import("../public/games/diorama/tour.js");
+  assert.deepEqual(TOUR_STEPS.map((s) => s.id), ["pick", "place", "hop", "bells"]);
+  for (const s of TOUR_STEPS) assert.ok(s.lines.length >= 1 && s.lines.every((l) => l.length > 10), s.id);
+  for (const s of TOUR_STEPS.filter((x) => !x.manual)) assert.ok(s.lines.length >= 3, `${s.id} has varied nudges`);
+  assert.ok(TOUR_DONE_LINES.length >= 3);
+  const { readFileSync } = await import("node:fs");
+  const html = readFileSync(new URL("../public/games/diorama/index.html", import.meta.url), "utf8");
+  assert.match(html, /id="help-btn"/);
+  const sw = readFileSync(new URL("../public/games/sw.js", import.meta.url), "utf8");
+  assert.match(sw, /diorama\/tour\.js/);
 });

@@ -14,7 +14,7 @@ export const MODELS = [
   "man-walk", "man-idle", "man-beard-walk", "man-beard-idle",
   "woman-walk", "woman-idle", "child-walk", "child-girl-walk",
   "grandfather-walk", "grandmother-walk",
-  "dog-idle", "dog-walk",
+  "dog-idle", "dog-walk", "cat-idle", "cat-walk",
   "procession-pothole", "procession-lamp", "procession-car", "procession-truck",
   "procession-bridge", "procession-band", "procession-angel",
 ];
@@ -396,6 +396,11 @@ export function createRoad(canvas, { models = {}, crewInfo }) {
         g.add(pup);
         g.userData = { pup };
       }
+    } else if (o.kind === "cat" && (models["cat-walk"] || models["cat-idle"])) {
+      // His own cat (Drawings → animals: cat-idle / cat-walk) wins over the stand-in below.
+      const c = makePerson(["cat-walk", "cat-idle"], {}, 0.8);
+      g.add(c.g);
+      g.userData = { actor: c };
     } else if (o.kind === "cat") {
       const coat = CAT_COLORS[o.tintIdx % CAT_COLORS.length];
       const cat = new THREE.Group();
@@ -629,6 +634,11 @@ export function createRoad(canvas, { models = {}, crewInfo }) {
           pup.rotation.y = o.vx < 0 ? Math.PI : 0;
           pup.position.y = Math.abs(Math.sin(time * 14)) * 0.45;
         }
+      } else if (o.kind === "cat" && mesh.userData.actor) {
+        const a = mesh.userData.actor;
+        a.g.rotation.y = (o.vx !== 0 ? o.vx : o.dashDir ?? 1) < 0 ? -Math.PI / 2 : Math.PI / 2;
+        a.setWalk(Math.abs(o.vx) > 1);
+        animFrames(a.walkMesh, time);
       } else if (o.kind === "cat") {
         const { cat, tail } = mesh.userData;
         cat.rotation.y = (o.vx !== 0 ? o.vx : o.dashDir ?? 1) < 0 ? Math.PI : 0;
