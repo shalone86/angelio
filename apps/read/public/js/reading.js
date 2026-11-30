@@ -63,6 +63,10 @@ export const CVC = [
   ["nut", "🥜"], ["leg", "🦵"], ["lip", "👄"], ["pot", "🍲"], ["fin", "🦈"],
 ];
 
+/** Words we "just know" (not sounded out): taught once, before the first short-vowel sentences. */
+export const SIGHT = [["the", "the cat"], ["a", "a hat"]];
+const SIGHT_DECOYS = ["cat", "hat", "sat", "map", "dad", "pan"];
+
 const phonics = (grade, level) => PATTERNS.filter((p) => p.grade === grade && p.level === level && !p.hidden)
   .map((p) => ({ id: p.id, grade, level, type: "phonics", pattern: p.id, title: p.title, emoji: p.emoji }));
 
@@ -78,6 +82,7 @@ const allStages = () => [
   { id: "p-rhymes", grade: 1, level: 2, type: "rhyme", title: "Rhyme Time", emoji: "🎵" },
   { id: "p-beats", grade: 1, level: 2, type: "beats", title: "Clap the Beats", emoji: "🥁" },
   // Kindergarten: short vowels one at a time (phonics.js), then blend and build any short-vowel word
+  { id: "k-sight", grade: 2, level: 1, type: "sight", title: "Meet the and a", emoji: "👋" },
   ...phonics(2, 1),
   { id: "k-blend", grade: 2, level: 1, type: "blend", title: "Blend It!", emoji: "🧩" },
   { id: "k-build", grade: 2, level: 1, type: "build", title: "Build It!", emoji: "🏗️" },
@@ -150,6 +155,13 @@ export function makeQuestion(stage, k, rand) {
       if (k % 2) return { type: "case", up: true, letter: l, prompt: `Find big ${l.toUpperCase()}`, say: `This is little ${l}. Find big ${l.toUpperCase()}.`,
         answer: l.toUpperCase(), choices: choices.map((x) => x.toUpperCase()), big: l.toUpperCase(), shown: l };
       return { type: "case", letter: l, prompt: `Find little ${l}`, say: `This is big ${l.toUpperCase()}. Find little ${l}.`, answer: l, choices, big: l.toUpperCase(), shown: l.toUpperCase() };
+    }
+    case "sight": {
+      // Words we just know: hear "the" or "a" and tap it, among the other word and a sounded-out one. Alternates.
+      const [w, phrase] = SIGHT[k % SIGHT.length];
+      const choices = [w, ...SIGHT.map(([x]) => x).filter((x) => x !== w), pick(rand, SIGHT_DECOYS)];
+      return { type: "sight", word: w, phrase, prompt: `Find the word “${w}”`, say: `Find the word: ${w}. Like in ${phrase}.`,
+        answer: w, choices: shuffle(choices, rand).map((x) => ({ word: x })) };
     }
     case "blend": {
       const [w, e] = pick(rand, CVC);

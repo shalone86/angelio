@@ -63,3 +63,28 @@ test("questions: eight per level; the answer is always a choice, no duplicate ch
     }
   }
 });
+
+// ── oi/ou/ow: "ow" has two sounds, and the card says so ──
+import { LESSONS, buildPatternLessons } from "../public/js/lessons.js";
+import { STAGES, makeStage } from "../public/js/reading.js";
+
+test("oi, oy, ou, ow card shows ow as in cow AND as in snow, read aloud, and survives Studio copies", () => {
+  buildPatternLessons();
+  const c = LESSONS["g2-oi-ou"];
+  assert.match(c.rule, /two sounds/);
+  assert.match(c.exampleHtml, />c<\/span>/); assert.match(c.exampleHtml, /🐮/); assert.match(c.exampleHtml, /☃️/); assert.match(c.exampleHtml, /sn/);
+  assert.match(c.voice, /cow/); assert.match(c.voice, /snow/); assert.match(c.voice, /{{oh}}/); assert.match(c.voice, /real word/);
+  // a Studio copy without any of this still gets the card
+  const p = PATTERNS.find((x) => x.id === "g2-oi-ou"), saved = { ...p, teach: "old text", say: "old voice" };
+  PATTERNS.splice(PATTERNS.indexOf(p), 1, saved);
+  try { buildPatternLessons(); assert.match(LESSONS["g2-oi-ou"].voice, /snow/); } finally { PATTERNS.splice(PATTERNS.indexOf(saved), 1, p); buildPatternLessons(); }
+});
+
+test("oi/ou/ow: questions stay valid over seeds, and no question word is read only one way (ow words are all the ow sound)", () => {
+  const stage = STAGES.find((s) => s.id === "g2-oi-ou");
+  for (let seed = 1; seed < 400; seed++) for (const q of makeStage(stage, seed)) {
+    if (q.choices) assert.ok(q.choices.map((c) => c.word ?? c).includes(q.answer));
+    if (q.chunks) for (const c of q.chunks) if (c.t === "ow") assert.equal(c.s, "ow");
+  }
+  assert.ok(PATTERNS.find((x) => x.id === "g2-oi-ou").pictures.every(([s]) => !/ow:oh/.test(s)), "no oh-sound ow among the questions here");
+});

@@ -203,12 +203,14 @@ function viewPlay(id) {
 function lessonFor(level) {
   let ex = "";
   if (level.kind === "pattern") {
-    ex = `<div class="lesson-words">${level.words.slice(0, 3).map(([spec, emoji]) => `<span class="lesson-word lesson-focus"><span class="pic">${emoji}</span>${wordHtml(wordOf(spec), focusIndexes(spec))}</span>`).join("")}</div>`;
+    const shown = level.cardWords ? level.words.filter(([sp]) => level.cardWords.includes(sp)) : level.words.slice(0, 3);
+    ex = `<div class="lesson-words">${shown.map(([spec, emoji]) => `<span class="lesson-word lesson-focus"><span class="pic">${emoji}</span>${wordHtml(wordOf(spec), focusIndexes(spec))}</span>`).join("")}</div>`;
   } else if (level.kind === "rule") {
     ex = `<div class="lesson-words">${level.words.slice(0, 2).map(([w, base, end, emoji]) => `<span class="lesson-word lesson-focus"><span class="pic">${emoji}</span><span class="rule-sum">${esc(base)} + ${esc(end)}</span><span class="spelled">${esc(w)}</span></span>`).join("")}</div>`;
   } else if (level.kind === "abc") {
     ex = `<div class="lesson-words">${["cat", "clock", "crab"].map((w) => `<span class="lesson-word lesson-focus"><span class="spelled"><b class="hl">${w.slice(0, 2)}</b>${w.slice(2)}</span></span>`).join("")}</div>`;
   }
+  if (level.twoSounds) ex += `<div class="lesson-words">${level.twoSounds.map(([spec, emoji, say]) => `<span class="lesson-word lesson-focus"><span class="pic">${emoji}</span>${wordHtml(wordOf(spec), focusIndexes(spec))}<span class="muted small">says ${esc(say)}</span></span>`).join("")}</div>`;
   return { emoji: level.emoji, title: level.title, rule: level.teach, exampleHtml: ex, voice: level.say };
 }
 

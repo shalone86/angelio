@@ -197,8 +197,10 @@ export const LEVELS = [
   {
     id: "g2-oi-ou", grade: 4, level: 2, kind: "pattern", title: "oi, oy, ou, ow", emoji: "🐮",
     alt: { oi: ["oy", "o"], oy: ["oi", "o"], ou: ["ow", "o"], ow: ["ou", "o"] },
-    teach: "<b>oi</b> in the middle (c<b>oi</b>n), <b>oy</b> at the end (b<b>oy</b>). <b>ou</b> and <b>ow</b> both say ow (h<b>ou</b>se, c<b>ow</b>).",
-    say: "The {{oy}} sound: o, i in the middle, like coin. O, y at the end, like boy. The {{ow}} sound can be o, u, like house, or o, w, like cow.",
+    teach: "<b>oi</b> in the middle (c<b>oi</b>n), <b>oy</b> at the end (b<b>oy</b>). <b>ou</b> and <b>ow</b> both say ow (h<b>ou</b>se, c<b>ow</b>). Careful: <b>ow</b> can also say oh (sn<b>ow</b>). Try both sounds, then pick the real word!",
+    say: "The {{oy}} sound: o, i in the middle, like coin. O, y at the end, like boy. The {{ow}} sound can be o, u, like house, or o, w, like cow. But look out: o, w has two sounds! In cow it says {{ow}}, and in snow it says {{oh}}. Try both sounds, and pick the real word.",
+    cardWords: ["c(oi)n", "h(ou)se"],
+    twoSounds: [["c(ow)", "🐮", "ow"], ["sn(ow)", "☃️", "oh"]], // shown on the card only; snow isn't a question word here (oa and ow teaches it)
     words: [["c(oi)n", "🪙"], ["(oi)l", "🛢️"], ["s(oi)l", "🪴"], ["b(oy)", "👦"], ["t(oy)", "🧸"], ["cl(ou)d", "☁️"], ["h(ou)se", "🏠"], ["m(ou)se", "🐭"],
       ["c(ow)", "🐮"], ["(ow)l", "🦉"], ["cr(ow)n", "👑"], ["cl(ow)n", "🤡"]],
   },

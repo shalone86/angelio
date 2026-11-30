@@ -169,3 +169,24 @@ test("QWERTY layout has all 26 unique letters and activates for 3rd grade or tog
   assert.equal(usesQwerty(g2, { qwerty: true }), true);
   assert.equal(usesQwerty(MINE, { qwerty: true }), true);
 });
+
+// ── oi/ou/ow: ow has two sounds; the card shows both ──
+test("oi, oy, ou, ow: the card teaches ow as in cow and as in snow; snow is only on the card, not asked", () => {
+  const l = LEVELS.find((x) => x.id === "g2-oi-ou");
+  assert.match(l.teach, /sn<b>ow<\/b>/); assert.match(l.teach, /real word/);
+  assert.match(l.say, /{{ow}}/); assert.match(l.say, /{{oh}}/); assert.match(l.say, /snow/);
+  assert.deepEqual(l.twoSounds.map(([s]) => wordOf(s)), ["cow", "snow"]);
+  for (const [s] of l.twoSounds) assert.ok(focusIndexes(s).length > 0);
+  assert.ok(!ALL_WORDS_OF(l).includes("snow"), "snow is taught by oa and ow, not asked here");
+  for (const spec of l.cardWords) assert.ok(l.words.some(([s]) => s === spec), spec);
+});
+const ALL_WORDS_OF = (l) => l.words.map(([s]) => wordOf(s));
+
+test("oi, oy, ou, ow: questions valid over seeds; a wrong pick is never a real word the picture could mean", () => {
+  const l = LEVELS.find((x) => x.id === "g2-oi-ou");
+  const real = new Set(ALL_WORDS_OF(l));
+  for (let seed = 1; seed < 500; seed++) for (const q of makeLevel(l, seed)) {
+    if (q.type === "pick") for (const c of q.choices) if (c !== q.answer) assert.ok(!real.has(c), `${c} is another word of the level`);
+    if (q.choices) assert.ok(q.choices.includes(q.answer));
+  }
+});

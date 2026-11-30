@@ -143,6 +143,8 @@ function viewPlay(id) {
   return () => { alive = false; };
 }
 
+/** "ow" says ow (cow) or oh (snow): in the oi/ou lesson, a hint never leaves it at one sound. */
+const owTip = (q) => (q.pattern === "g2-oi-ou" && /ow/.test(q.word ?? "") ? " Remember, ow can say ow like cow, or oh like snow. Try both and pick the real word." : "");
 function hintFor(q) {
   switch (q.type) {
     case "letters": return `Listen: ${soundSay(q.letter)}. Look for the letter at the start of ${q.picture[0]}.`;
@@ -151,12 +153,13 @@ function hintFor(q) {
     case "rhyme": return `Rhyming words sound the same at the end. ${q.word}… listen to the end of each one.`;
     case "beats": return `Say it slowly and clap: ${q.parts.join("… ")}.`;
     case "case": return `Little ${q.letter} is the small shape of big ${q.big}. Trace them in the air!`;
-    case "build-chunks": return `Say it slowly: ${q.chunks.filter((c) => !c.silent).map((c) => snd(c.s)).join("… ")}. Find each chunk in order.`;
+    case "build-chunks": return `Say it slowly: ${q.chunks.filter((c) => !c.silent).map((c) => snd(c.s)).join("… ")}. Find each chunk in order.${owTip(q)}`;
     case "pick-sentence": return "Read each sentence, then look at the picture. Which one tells about it?";
     case "blend": return "Tap each letter to hear its sound, then press Blend and listen.";
     case "build": return `Say it slowly: ${q.letters.map((l) => snd(LETTERS[l].sound)).join("… ")}. One letter for each sound.`;
-    case "sound-out": return `Tap each chunk and say its sound: ${q.chunks.filter((c) => !c.silent).map((c) => snd(c.s)).join("… ")}. Now say them faster!`;
-    case "find-word": return `Listen again: ${q.word}. Look at each word and sound it out, chunk by chunk.`;
+    case "sound-out": return `Tap each chunk and say its sound: ${q.chunks.filter((c) => !c.silent).map((c) => snd(c.s)).join("… ")}. Now say them faster!${owTip(q)}`;
+    case "sight": return `This word is “${q.word}”, like in ${q.phrase}. Hear it again, then find it.`;
+    case "find-word": return `Listen again: ${q.word}. Look at each word and sound it out, chunk by chunk.${owTip(q)}`;
     case "read-sentence": return "Tap any word you're not sure about to hear it. Then read the whole sentence again.";
   }
   return "Take your time!";
@@ -206,6 +209,7 @@ function rightLine(q) {
     case "case": return `Big ${q.big}, little ${q.letter}.`;
     case "blend": return `${q.letters.map((l) => snd(LETTERS[l].sound)).join(", ")}: ${q.word}!`;
     case "sound-out": return `${q.chunks.filter((c) => !c.silent).map((c) => snd(c.s)).join(", ")}: ${q.word}!`;
+    case "sight": return `That's ${q.word}, like in ${q.phrase}!`;
     case "find-word": return `That's ${q.word}!`;
     case "read-sentence": return q.text;
     case "pick-sentence": return q.text;
@@ -265,7 +269,14 @@ const ASK = {
     ctx.board.querySelector(".blend-btn").onclick = () => pat.syllables
       ? wholeThenSlow(tiles, q.word) // big words: the whole word, then slowly, chunks lighting up
       : sayInOrder(tiles, q.chunks.map((c) => c.s)); // the sounds, not the word: blending is the child's job
-    await choose(ctx, q, q.choices.map(pictureOnly).join(""), { onWrong: (v) => `That's ${v}. Tap the chunks and sound it out again.` });
+    await choose(ctx, q, q.choices.map(pictureOnly).join(""), { onWrong: (v) => `That's ${v}. Tap the chunks and sound it out again.${owTip(q)}` });
+  },
+  // Words we just know (the, a): hear one, tap it. Tapping a word also says it.
+  async sight(q, ctx) {
+    ctx.board.innerHTML = `<button class="hear-big" data-own-sound aria-label="Hear the word">🔊<span>Hear the word</span></button>`;
+    ctx.board.querySelector(".hear-big").onclick = () => speak(`${q.word}, like in ${q.phrase}`, { force: true });
+    await choose(ctx, q, q.choices.map((c) => `<button class="choice-card word-card" data-v="${esc(c.word)}"><span class="chunked"><span class="chunk">${esc(c.word)}</span></span></button>`).join(""),
+      { onWrong: (v) => `That word says ${v}. Listen: ${q.word}, like in ${q.phrase}.` });
   },
   // Phonics: hear a word, find it among similar words.
   async "find-word"(q, ctx) {

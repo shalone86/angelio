@@ -35,7 +35,7 @@ const ABOUT = `
     <li><b>PreK, Level 1:</b> all 26 letters and their sounds in four small groups (s a t p i n · m d g o c k · e u r h b f l ·
       j v w x y z q), and big and little letters both ways.</li>
     <li><b>PreK, Level 2:</b> the first sound in a word, rhymes, and clapping the beats (syllables).</li>
-    <li><b>Kindergarten, Level 1:</b> short a, i and o one at a time, then blending and building any three-letter word.</li>
+    <li><b>Kindergarten, Level 1:</b> the words <i>the</i> and <i>a</i> (words we just know), then short a, i and o one at a time, then blending and building any three-letter word.</li>
     <li><b>Kindergarten, Level 2:</b> short u and e, -ck at the end (duck), sh ch th, two words in one (sunset), adding -s (cats, runs),
       and little sentences.</li>
   </ul>
@@ -47,7 +47,8 @@ const ABOUT = `
 // ───────── home ─────────
 
 function viewHome() {
-  const next = STAGES.find((s) => !S.progress(s.id).done) ?? STAGES[0];
+  // "Meet the and a" came later: anyone already past Short a doesn't get sent back to it.
+  const next = STAGES.find((s) => !S.progress(s.id).done && !(s.id === "k-sight" && S.progress("k-short-a").done)) ?? STAGES[0];
   app.innerHTML = `
     <section class="hero">
       <h1 class="title">Letter Lane</h1>
@@ -154,6 +155,7 @@ function hintFor(q) {
     case "blend": return "Tap each letter to hear its sound, then press Blend and listen.";
     case "build": return `Say it slowly: ${q.letters.map((l) => snd(LETTERS[l].sound)).join("… ")}. One letter for each sound.`;
     case "sound-out": return `Tap each chunk and say its sound: ${q.chunks.filter((c) => !c.silent).map((c) => snd(c.s)).join("… ")}. Now say them faster!`;
+    case "sight": return `This word is “${q.word}”, like in ${q.phrase}. Hear it again, then find it.`;
     case "find-word": return `Listen again: ${q.word}. Look at each word and sound it out, chunk by chunk.`;
     case "read-sentence": return "Tap any word you're not sure about to hear it. Then read the whole sentence again.";
   }
@@ -204,6 +206,7 @@ function rightLine(q) {
     case "case": return `Big ${q.big}, little ${q.letter}.`;
     case "blend": return `${q.letters.map((l) => snd(LETTERS[l].sound)).join(", ")}: ${q.word}!`;
     case "sound-out": return `${q.chunks.filter((c) => !c.silent).map((c) => snd(c.s)).join(", ")}: ${q.word}!`;
+    case "sight": return `That's ${q.word}, like in ${q.phrase}!`;
     case "find-word": return `That's ${q.word}!`;
     case "read-sentence": return q.text;
     case "pick-sentence": return q.text;
@@ -264,6 +267,13 @@ const ASK = {
       ? wholeThenSlow(tiles, q.word) // big words: the whole word, then slowly, chunks lighting up
       : sayInOrder(tiles, q.chunks.map((c) => c.s)); // the sounds, not the word: blending is the child's job
     await choose(ctx, q, q.choices.map(pictureOnly).join(""), { onWrong: (v) => `That's ${v}. Tap the chunks and sound it out again.` });
+  },
+  // Words we just know (the, a): hear one, tap it. Tapping a word also says it.
+  async sight(q, ctx) {
+    ctx.board.innerHTML = `<button class="hear-big" data-own-sound aria-label="Hear the word">🔊<span>Hear the word</span></button>`;
+    ctx.board.querySelector(".hear-big").onclick = () => speak(`${q.word}, like in ${q.phrase}`, { force: true });
+    await choose(ctx, q, q.choices.map((c) => `<button class="choice-card word-card" data-v="${esc(c.word)}"><span class="chunked"><span class="chunk">${esc(c.word)}</span></span></button>`).join(""),
+      { onWrong: (v) => `That word says ${v}. Listen: ${q.word}, like in ${q.phrase}.` });
   },
   // Phonics: hear a word, find it among similar words.
   async "find-word"(q, ctx) {
