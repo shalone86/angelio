@@ -45,6 +45,15 @@
     <span><b>Today's Lesson</b><br>A few short games, picked for you: one for words, one for math.</span>
     <span class="wb-go" aria-hidden="true">▶</span>
   </a>
+  <section id="skill-search" class="skill-search" aria-labelledby="skill-h">
+    <form role="search" autocomplete="off">
+      <label for="skill-q" id="skill-h">🔎 Grown-ups: find a skill</label>
+      <div class="sk-box"><input id="skill-q" type="search" role="combobox" aria-expanded="false" aria-controls="skill-results" aria-autocomplete="list" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Search a skill: rounding, commas, telling time…"><button type="button" id="skill-clear" aria-label="Clear the search" hidden>✕</button></div>
+      <div id="skill-grades" class="sk-grades" role="group" aria-label="Grade"></div>
+    </form>
+    <p id="skill-status" class="sk-status" role="status" aria-live="polite"></p>
+    <ul id="skill-results" class="sk-list" role="listbox" aria-label="Skills found"></ul>
+  </section>
   <div id="apps"></div>
   <a class="world-banner games-banner" href="/games/">
     <span class="wb-em" aria-hidden="true">🎮</span>
@@ -86,6 +95,7 @@
   </footer>
 </main>
 <script type="module" src="js/hub.js"></script>
+<script type="module" src="js/skill-search-ui.js"></script>
 <script type="module">import("/js/kids.js").then((m) => m.mountFaceButton()).catch(() => {});</script>
 </body>
 </html>
