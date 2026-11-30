@@ -216,11 +216,48 @@ export function gradeText(labels) {
   return plain ? `Grades ${first}–${last}` : `${nice(first)}–${nice(last)}`;
 }
 
+const WATCH_SKIP_TAGS = /catholic-kids|^songs-by|^uncategorized$/;
+/**
+ * Watch & Sing: its lessons, songs, courses and albums, from the library the Watch app itself loads (/watch/data/library.json,
+ * the Studio's live copy). Hidden items are left out, like the app does. Each links to the route that opens it.
+ */
+export function watchEntries(lib) {
+  if (!lib || typeof lib !== "object") return [];
+  const out = [];
+  const ok = (x) => x && typeof x.id === "string" && /^[\w-]+$/.test(x.id) && typeof x.title === "string" && x.title && !x.hidden;
+  const list = (a) => (Array.isArray(a) ? a.filter(ok) : []);
+  const lessons = list(lib.lessons), songs = list(lib.songs);
+  const lessonIds = new Set(lessons.map((l) => l.id)), songIds = new Set(songs.map((s) => s.id));
+  const courseOf = new Map(), albumOf = new Map();
+  for (const c of list(lib.courses)) for (const id of c.items ?? []) if (lessonIds.has(id) && !courseOf.has(id)) courseOf.set(id, c);
+  for (const a of list(lib.albums)) for (const id of a.items ?? []) if (songIds.has(id) && !albumOf.has(id)) albumOf.set(id, a);
+  const tagWords = (x) => (Array.isArray(x.tags) ? x.tags.filter((t) => typeof t === "string" && !WATCH_SKIP_TAGS.test(t)).join(" ").replace(/-/g, " ") : "");
+  const credit = (x) => Object.values(x.credits ?? {}).flat().join(" ");
+  const base = { app: "watch", appName: "Watch & Sing", grades: [], watch: true };
+  const short = (t) => String(t ?? "").replace(/\s+/g, " ").trim().slice(0, 110);
+  for (const c of list(lib.courses).filter((c) => (c.items ?? []).some((id) => lessonIds.has(id)))) {
+    const first = c.items.find((id) => lessonIds.has(id));
+    out.push({ ...base, id: `course:${c.id}`, kind: "watch", emoji: "🎓", title: c.title, about: short(c.about) || "A course of video lessons, one after another.", label: "Watch & Sing · Course", href: `/watch/#/course/${c.id}`, firstLesson: first, extra: "course lessons videos" });
+  }
+  for (const l of lessons) {
+    const c = courseOf.get(l.id);
+    out.push({ ...base, id: `lesson:${l.id}`, kind: "watch", emoji: "🎬", title: l.title, about: short(l.about) || (c ? `Video lesson in the course ${c.title}.` : "Video lesson."), label: `Watch & Sing · Lesson${c ? ` · ${c.title}` : ""}`, href: c ? `/watch/#/course/${c.id}/${l.id}` : `/watch/#/lesson/${l.id}`, extra: `lesson video ${c?.title ?? ""} ${tagWords(l)} ${l.quiz?.length ? "quiz" : ""}` });
+  }
+  for (const s of songs) {
+    const a = albumOf.get(s.id);
+    out.push({ ...base, id: `song:${s.id}`, kind: "watch", emoji: "🎵", title: s.title, about: short(s.about) || (a ? `Song on the album ${a.title}.` : "Song to sing along with."), label: `Watch & Sing · Song${a ? ` · ${a.title}` : ""}`, href: a ? `/watch/#/album/${a.id}/${s.id}` : `/watch/#/song/${s.id}`, extra: `song sing music ${a?.title ?? ""} ${tagWords(s)} ${credit(s)}` });
+  }
+  for (const a of list(lib.albums).filter((a) => (a.items ?? []).some((id) => songIds.has(id)))) {
+    out.push({ ...base, id: `album:${a.id}`, kind: "watch", emoji: "💿", title: a.title, about: "An album of songs that play one after another.", label: "Watch & Sing · Album", href: `/watch/#/album/${a.id}`, extra: "album songs music sing" });
+  }
+  return out;
+}
+
 /**
  * Build the index. modules = { app: { stagesFor } } (each app's js/today.js). Stages that appear in several grades (Measure's
  * K and 1, Maps' 4 and 5) are one entry with all their grades. Whole apps are added after the stages.
  */
-export function buildIndex(modules) {
+export function buildIndex(modules, library = null) {
   const out = [];
   const seen = new Map();
   for (const app of Object.keys(TODAY_APPS)) {
@@ -241,7 +278,9 @@ export function buildIndex(modules) {
     }
   }
   for (const w of WHOLE_APPS) out.push({ app: w.app, id: "", kind: "app", emoji: w.emoji, appName: w.name, title: w.title, about: w.about, grades: [], href: w.path ?? `/${w.app}/`, order: out.length, extra: w.words });
+  for (const e of watchEntries(library)) out.push({ ...e, order: out.length });
   for (const e of out) {
+    e.label ||= `${e.appName} · ${e.grades.length ? gradeText(e.grades) : "All ages"}`;
     e.gradeLabel = e.grades.length ? gradeText(e.grades) : "All ages";
     e.tokens = words(`${e.appName} ${e.title} ${e.about} ${e.extra} ${e.grades.map((g) => (/^\d$/.test(g) ? `grade ${g}` : g === "K" ? "kindergarten k" : g)).join(" ")}`);
     e.titleTokens = words(`${e.appName} ${e.title}`);
@@ -316,7 +355,8 @@ export function search(index, query, { grade = "" } = {}) {
   if (!alive.length) return [];
   const hits = [];
   for (const e of index) {
-    if (grade && e.kind === "stage" && !e.grades.includes(grade)) continue;
+    if (grade === "watch") { if (e.app !== "watch") continue; }
+    else if (grade && (e.kind === "watch" || (e.kind === "stage" && !e.grades.includes(grade)))) continue;
     let total = 0;
     let ok = true;
     for (const p of alive) {

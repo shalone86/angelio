@@ -74,12 +74,64 @@ test("a stage can say its own about line, and a stage with none is found by its 
   assert.ok(search(custom, "regrouping").length === 2, "the app's words reach it");
 });
 
-test("the home page has the search bar, wired to the module, with a label and listbox", () => {
+const LIB = JSON.parse(fs.readFileSync(new URL("../../apps/watch/public/data/library.json", import.meta.url), "utf8"));
+const withWatch = buildIndex(mods, LIB);
+const wids = (q, o) => search(withWatch, q, o).filter((e) => e.app === "watch");
+const watchItems = withWatch.filter((e) => e.kind === "watch");
+
+test("Watch & Sing's lessons, songs, courses and albums are indexed, with routes the app has", () => {
+  const visible = (a) => a.filter((x) => !x.hidden);
+  const n = visible(LIB.lessons).length + visible(LIB.songs).length;
+  assert.ok(watchItems.filter((e) => /^(lesson|song):/.test(e.id)).length === n);
+  const lessonIds = new Set(LIB.lessons.map((l) => l.id)), songIds = new Set(LIB.songs.map((s) => s.id));
+  const courseIds = new Set(LIB.courses.map((c) => c.id)), albumIds = new Set(LIB.albums.map((a) => a.id));
+  for (const e of watchItems) {
+    assert.ok(e.title && e.emoji && e.label && e.href.startsWith("/watch/#/"), e.id);
+    const p = e.href.slice("/watch/#/".length).split("/");
+    if (p[0] === "lesson") assert.ok(lessonIds.has(p[1]));
+    else if (p[0] === "song") assert.ok(songIds.has(p[1]));
+    else if (p[0] === "course") { assert.ok(courseIds.has(p[1])); if (p[2]) assert.ok(lessonIds.has(p[2])); }
+    else if (p[0] === "album") { assert.ok(albumIds.has(p[1])); if (p[2]) assert.ok(songIds.has(p[2])); }
+    else assert.fail(`bad route ${e.href}`);
+    assert.ok(["🎬", "🎵", "🎓", "💿"].includes(e.emoji));
+  }
+  assert.ok(watchItems.some((e) => e.emoji === "🎬") && watchItems.some((e) => e.emoji === "🎵"));
+});
+
+test("Watch lessons are found by their words, and hidden or broken entries are left out", () => {
+  assert.ok(wids("advent")[0].href === "/watch/#/course/advent/what-is-advent" || wids("advent").some((e) => e.href === "/watch/#/course/advent/what-is-advent"));
+  assert.ok(wids("christmas tree").some((e) => e.id === "lesson:what-is-a-the-history-of-the-christmas-tree"));
+  assert.ok(wids("jesse tree").some((e) => e.id === "lesson:what-is-a-jesse-tree"));
+  if (LIB.lessons.concat(LIB.songs).some((x) => /rosary/i.test(x.title))) assert.ok(wids("rosary").length);
+  assert.ok(ids("commas").includes("grammar/g2-commas-series"), "skills still found with Watch in the index");
+  const lib = { lessons: [{ id: "a", title: "Visible Zebra" }, { id: "b", title: "Hidden Zebra", hidden: true }, { id: "bad id!", title: "Broken Zebra" }, { title: "No id Zebra" }, null], songs: "oops", courses: [{ id: "c", title: "Zebras", items: ["a", "gone"] }] };
+  const idx = buildIndex({}, lib);
+  assert.deepEqual(search(idx, "zebra").filter((e) => e.kind === "watch").map((e) => e.id).sort(), ["course:c", "lesson:a"]);
+  assert.equal(search(idx, "visible zebra")[0].href, "/watch/#/course/c/a");
+  assert.ok(buildIndex({}, null).every((e) => e.kind === "app"));
+});
+
+test("the Watch & Sing filter shows only Watch; a grade hides Watch items", () => {
+  const w = search(withWatch, "advent", { grade: "watch" });
+  assert.ok(w.length && w.every((e) => e.app === "watch"));
+  assert.ok(search(withWatch, "fractions", { grade: "watch" }).every((e) => e.app === "watch"));
+  assert.ok(search(withWatch, "advent", { grade: "2" }).every((e) => e.kind !== "watch"));
+});
+
+test("the search lives in the parents section and in the nav bar of every hub page, from one shared script", () => {
   const html = fs.readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
-  assert.match(html, /id="skill-q"[^>]*placeholder="Search a skill: rounding, commas, telling time…"/);
-  assert.match(html, /<label for="skill-q"/);
-  assert.match(html, /role="listbox"/);
-  assert.match(html, /src="js\/skill-search-ui\.js"/);
-  assert.ok(html.indexOf("today-banner") < html.indexOf('id="skill-search"') && html.indexOf('id="skill-search"') < html.indexOf('id="apps"'));
+  const tools = html.slice(html.indexOf('id="parent-tools"'), html.indexOf('id="about"'));
+  assert.match(tools, /<button type="button" data-skill-open[^>]*>/);
+  assert.match(tools, /Big Number Board/); assert.match(tools, /Show &amp; Copy Board/); assert.match(tools, /Skill Search/);
+  assert.ok(html.indexOf("today-banner") < html.indexOf('id="apps"') && !html.includes('id="skill-search"'), "no search bar at the top any more");
+  for (const page of ["index.html", "games/index.html", "math/index.html", "reading/index.html", "stickers/index.html", "today/index.html", "kids/index.html", "privacy.html"]) {
+    const h = fs.readFileSync(new URL(`../public/${page}`, import.meta.url), "utf8");
+    assert.match(h, /<script type="module" src="\/js\/skill-search-ui\.js"><\/script>/, page);
+    assert.match(h, /<header/, page);
+  }
+  const ui = fs.readFileSync(new URL("../public/js/skill-search-ui.js", import.meta.url), "utf8");
+  assert.match(ui, /aria-label", "Search skills"/); assert.match(ui, /role", "dialog"/); assert.match(ui, /Escape/); assert.match(ui, /\/watch\/data\/library\.json/);
+  assert.match(ui, /sk-open/); assert.match(ui, /🎬 Watch &amp; Sing/);
+  assert.ok(fs.existsSync(new URL("../public/css/skill-search.css", import.meta.url)));
   assert.ok(expandQuery("carry").length === 1);
 });
