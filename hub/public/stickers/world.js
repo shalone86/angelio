@@ -96,7 +96,6 @@ function render() {
   offWindow?.(); offWindow = null;
   const scene = sceneById(world.scene);
   const placed = (world.placed[scene.id] ??= []);
-  const usedHere = new Set(placed.filter((p) => p.k.startsWith("s:")).map((p) => p.k.slice(2)));
   const props = PROPS.filter((p) => points >= p.need).flatMap((p) => p.items);
   const nextProps = PROPS.find((p) => points < p.need);
   app.innerHTML = `
@@ -125,7 +124,7 @@ function render() {
         </div>
         <div class="pieces">
           ${tab === "mine"
-            ? (stickers.length ? stickers.map((s) => `<button class="piece ${s.big ? "big" : "mini"}${usedHere.has(s.key) ? " used" : ""}" data-k="s:${s.key}" title="${s.big ? "Giant" : "Mini"} sticker from ${s.game}">${art(s.e)}</button>`).join("")
+            ? (stickers.length ? stickers.map((s) => `<button class="piece ${s.big ? "big" : "mini"}" data-k="s:${s.key}" title="${s.big ? "Giant" : "Mini"} sticker from ${s.game}">${art(s.e)}</button>`).join("")
               : `<p class="empty">Finish a level in any <a href="/">Angelio game</a> to earn stickers. No mistakes makes a giant one!</p>`)
             : props.map((e) => `<button class="piece prop" data-k="p:${e}">${e}</button>`).join("") + (nextProps ? `<p class="next-up">🔒 ${nextProps.items.join(" ")} at ${nextProps.need} ⭐</p>` : "")}
         </div>
@@ -157,7 +156,6 @@ function wire(scene, placed) {
 
   // Tray pieces: drag into the scene, or tap to drop one in a free-ish spot.
   app.querySelectorAll(".piece").forEach((el) => el.addEventListener("pointerdown", (e) => {
-    if (el.classList.contains("used")) { sfx.locked(); say("That sticker is already in this playset."); return; }
     drag(e, el.innerHTML, (x, y, moved) => {
       if (!moved) { x = 15 + Math.random() * 70; y = 45 + Math.random() * 45; }
       else if (x == null) return;
