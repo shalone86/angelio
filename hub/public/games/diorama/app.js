@@ -5,6 +5,11 @@ import {
   canOpenBox, openPrizeBox, placePiece, movePiece, rotatePiece, removePiece, clearBase, setBase,
 } from "./store.js";
 import { createTour } from "./tour.js";
+
+// Optional kid sync (js/sync.js): the diorama holds its bells and pieces in memory, so it only PUSHES; what other devices
+// sent is written at the next open of any app (never under a page that is playing).
+const syncSoon = () => import("/js/sync.js").then((m) => m.noteChange()).catch(() => {});
+if (!new URLSearchParams(location.search).has("demo")) import("/js/sync.js").then((m) => m.startAutoSync()).catch(() => {});
 import { loadModels, createDioramaScene, renderThumbnails, createSpotlight, createBaseSpotlight } from "./scene.js";
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -446,6 +451,7 @@ function triggerUnbox() {
   }
   bells = saveBells(res.bells, activeStore);
   diorama = saveDiorama(res.diorama, activeStore);
+  syncSoon();
   sfx.fanfare();
   if (res.kind === "base") {
     say(`You unlocked a new diorama world: ${res.base.name}! ${res.base.blurb}`);

@@ -54,7 +54,7 @@ export const GRADE_IDS = {
   snap: { PreK: "prek", K: "numbers", 1: "numbers" },
   doubles: { 1: 1, 2: 2, 3: 3 },
   regroup: { 1: 1, 2: 2, 3: 3, 4: 4 },
-  fractions: { 1: 1, 2: 2, 3: 3 },
+  fractions: { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 },
   measure: { K: 1, 1: 1, 2: 2, 3: 3, 4: 4, 5: 4 },
   maps: { K: 1, 1: 1, 2: 2, 3: 3, 4: 4, 5: 4 },
 };

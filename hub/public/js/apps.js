@@ -32,7 +32,7 @@ export const APP_LIST = [
     blurb: "Speech practice: say the word, hear it back, and see which sounds came through.",
   },
   {
-    name: "Fraction Feast", path: "fractions", subject: "math", grades: "Grades 1–3", emoji: "🥧",
+    name: "Fraction Feast", path: "fractions", subject: "math", grades: "Grades 1–5", emoji: "🥧",
     blurb: "Fair shares, halves to eighths, the number line, equal fractions and comparing.",
   },
   {

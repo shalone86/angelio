@@ -1,6 +1,7 @@
 // Saved progress and pure board helpers for the 3D Voxel Diorama & Prize Box.
 // Pure ES module with injectable `store` (localStorage-compatible) so unit tests run cleanly in Node.
 
+import { bellsSpend, deviceId } from "../../js/sync-merge.js";
 import { GRID, BOX_COST, BASES, PIECES, STARTER_IDS, pieceById, baseById } from "./catalog.js";
 
 export const BELLS_KEY = "angelio:bells";
@@ -19,7 +20,7 @@ export function loadBells(store = null) {
   const s = getStore(store);
   try {
     const raw = JSON.parse(s?.getItem(BELLS_KEY) ?? "null") ?? {};
-    return { bells: clampInt(raw.bells), earned: clampInt(raw.earned), spent: clampInt(raw.spent) };
+    return { bells: clampInt(raw.bells), earned: clampInt(raw.earned), spent: clampInt(raw.spent), ...(raw.l && typeof raw.l === "object" ? { l: raw.l } : {}) }; // `l`: the per-device ledger for sync
   } catch {
     return { bells: 0, earned: 0, spent: 0 };
   }
@@ -27,7 +28,7 @@ export function loadBells(store = null) {
 
 export function saveBells(b, store = null) {
   const s = getStore(store);
-  const clean = { bells: clampInt(b?.bells), earned: clampInt(b?.earned), spent: clampInt(b?.spent) };
+  const clean = { bells: clampInt(b?.bells), earned: clampInt(b?.earned), spent: clampInt(b?.spent), ...(b?.l && typeof b.l === "object" ? { l: b.l } : {}) };
   try { s?.setItem(BELLS_KEY, JSON.stringify(clean)); } catch { /* storage blocked */ }
   return clean;
 }
@@ -185,8 +186,8 @@ export function openPrizeBox(bellsState, dioramaState, rng = Math.random, bases 
   }
 
   const nextBells = check.free
-    ? { bells: clampInt(bellsState?.bells), earned: clampInt(bellsState?.earned), spent: clampInt(bellsState?.spent) }
-    : { bells: clampInt(bellsState?.bells) - BOX_COST, earned: clampInt(bellsState?.earned), spent: clampInt(bellsState?.spent) + BOX_COST };
+    ? { bells: clampInt(bellsState?.bells), earned: clampInt(bellsState?.earned), spent: clampInt(bellsState?.spent), ...(bellsState?.l ? { l: bellsState.l } : {}) }
+    : bellsSpend(bellsState, deviceId(), BOX_COST); // keeps this device's ledger (kit/sync-merge.js) so sync can't lose or double the spend
 
   const placed = clonePlaced(dioramaState.placed, bases);
   const nextUnlocked = [...(dioramaState.unlocked ?? STARTER_IDS)];
