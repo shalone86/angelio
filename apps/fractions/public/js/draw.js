@@ -45,7 +45,7 @@ export function shapeSvg({ shape, cuts }, shaded = new Set()) {
 
 /** A fraction bar: n equal parts, the first k shaded. Same width for every bar so they compare. */
 export function barSvg(k, n, tone = "") {
-  return `<svg class="fbar ${tone}" viewBox="0 0 300 44" role="img" aria-label="${k} of ${n} parts shaded">
+  return `<svg class="fbar ${tone}${n > 20 ? " dense" : ""}" viewBox="0 0 300 44" role="img" aria-label="${k} of ${n} parts shaded">
     ${strips(Array(n).fill(1 / n), 292, 36, 4, 4).map((d, i) => `<path class="part${i < k ? " on" : ""}" d="${d}"/>`).join("")}
   </svg>`;
 }

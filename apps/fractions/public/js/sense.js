@@ -1,4 +1,4 @@
-// Fraction Sense question banks and round generator for Grades 1, 2, and 3.
+// Fraction Sense question banks and round generator for Grades 1 to 5.
 
 export const SENSE_QUESTIONS_PER_ROUND = 6;
 
@@ -6,6 +6,8 @@ export const SENSE_LEVELS = [
   { id: "g1", grade: 1, title: "Grade 1: Halves, Thirds & Fourths", emoji: "🍕" },
   { id: "g2", grade: 2, title: "Grade 2: Naming & Parts of a Fraction", emoji: "🥧" },
   { id: "g3", grade: 3, title: "Grade 3: Number Line & Comparing", emoji: "📏" },
+  { id: "g4", grade: 4, title: "Grade 4: Equal Fractions & Decimals", emoji: "🔢" },
+  { id: "g5", grade: 5, title: "Grade 5: Sharing, Times & Percent", emoji: "💯" },
 ];
 
 const BANK_G1 = [
@@ -143,6 +145,25 @@ const BANK_G3 = [
   },
 ];
 
+const BANK_G4 = [
+  { q: "Which fraction is equal to 2/3?", answer: "6/9", choices: ["6/9", "5/6", "4/9", "3/4"], hint: "Multiply the top and the bottom by the same number: 2 × 3 and 3 × 3." },
+  { q: "Which is bigger: 3/8 or 1/2?", answer: "1/2", choices: ["1/2", "3/8"], hint: "Half of 8 is 4, so 3/8 is less than a half." },
+  { q: "What is 3/4 + 3/4?", answer: "6/4", choices: ["6/4", "6/8", "3/4", "9/4"], hint: "The pieces are the same size, so add the tops and keep the bottom." },
+  { q: "2 1/3 is the same as which fraction?", answer: "7/3", choices: ["7/3", "6/3", "5/3", "21/3"], hint: "2 wholes is 6/3. Add 1/3 more." },
+  { q: "What is 3 × 1/5?", answer: "3/5", choices: ["3/5", "3/15", "1/15", "5/3"], hint: "3 groups of one fifth is 3 fifths." },
+  { q: "Which decimal is the same as 7/10?", answer: "0.7", choices: ["0.7", "0.07", "7.0", "0.17"], hint: "Tenths go right after the decimal point." },
+  { q: "Which is greater: 0.3 or 0.27?", answer: "0.3", choices: ["0.3", "0.27"], hint: "0.3 is the same as 0.30, which is more than 0.27." },
+];
+const BANK_G5 = [
+  { q: "What is 1/2 + 1/4?", answer: "3/4", choices: ["3/4", "2/6", "2/4", "1/6"], hint: "1/2 is 2/4. Then 2/4 + 1/4." },
+  { q: "3 pizzas are shared fairly by 4 kids. How much does each kid get?", answer: "3/4", choices: ["3/4", "4/3", "1/4", "3/7"], hint: "3 ÷ 4 = 3/4." },
+  { q: "What is 1/2 × 1/3?", answer: "1/6", choices: ["1/6", "2/5", "1/5", "2/6"], hint: "Multiply the tops and multiply the bottoms." },
+  { q: "What is 2/3 of 12?", answer: "8", choices: ["8", "4", "6", "10"], hint: "12 ÷ 3 = 4. Then take 2 of them." },
+  { q: "What is 1/3 ÷ 2?", answer: "1/6", choices: ["1/6", "2/3", "1/5", "1/1"], hint: "Cut one third into 2 equal pieces: 6 pieces fit in the whole." },
+  { q: "How many fourths fit in 3 wholes?", answer: "12", choices: ["12", "7", "3", "4"], hint: "4 fourths in each whole, 3 wholes." },
+  { q: "Which is the same as 50%?", answer: "1/2", choices: ["1/2", "1/5", "1/10", "1/4"], hint: "Percent means out of 100. 50 out of 100 is one half." },
+];
+
 function shuffle(arr, seed) {
   const copy = [...arr];
   let s = seed | 0;
@@ -155,7 +176,7 @@ function shuffle(arr, seed) {
 }
 
 export function makeFractionSenseRound(grade = 1, seed = 1) {
-  const bank = grade === 1 ? BANK_G1 : grade === 2 ? BANK_G2 : BANK_G3;
+  const bank = [null, BANK_G1, BANK_G2, BANK_G3, BANK_G4, BANK_G5][grade] ?? BANK_G3;
   return shuffle(bank, seed)
     .slice(0, SENSE_QUESTIONS_PER_ROUND)
     .map((item, idx) => ({
