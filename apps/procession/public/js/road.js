@@ -2,6 +2,8 @@
 // Loads Shalone's .vox models from /api/art with crisp procedural 3D stand-ins for road hazards & helpers.
 import { readVox, toScene } from "./vox.js";
 import { randomLook, recolor } from "./looks.js";
+import { buildAnimalGroup } from "./animals.js";
+import { pickVariant, roadScale } from "./critters.js";
 import { LANE_X, FRONT_Z, SPAWN_Z, ROAD_HALF, CHURCH_STOP_Z, stretchOf, isNight } from "./procession.js";
 
 const ART = typeof location !== "undefined" && /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
@@ -259,6 +261,20 @@ export function createRoad(canvas, { models = {}, crewInfo }) {
     g.userData.frames = [];
     return g;
   };
+  // His Porter dogs and cats (animals.js + critters.js), in a wrapper that faces +x like the old stand-ins so the trot / dash
+  // code below turns and bobs it the same way. null if the builder fails (the stand-ins below are the fallback).
+  const porterAnimal = (kind) => {
+    try {
+      const v = pickVariant(kind);
+      if (!v) return null;
+      const body = buildAnimalGroup(THREE, v, { box, mat, basicMat: (c) => new THREE.MeshBasicMaterial({ color: c }) });
+      body.scale.setScalar(roadScale(kind, body.userData.bounds));
+      body.rotation.y = Math.PI / 2; // the animals face +z, the road's animals face +x
+      const wrap = new THREE.Group();
+      wrap.add(body);
+      return wrap;
+    } catch { return null; }
+  };
   const makePerson = (slugs, look, scale = 1.0, vestment = null) => {
     const g = new THREE.Group();
     const walkSlug = slugs.find((n) => models[n]) ?? null;
@@ -344,6 +360,7 @@ export function createRoad(canvas, { models = {}, crewInfo }) {
 
   function buildObstacleMesh(o) {
     const g = new THREE.Group();
+    let cat;
     if (o.kind === "pothole") {
       const hole = block(12, 0.24, 8.6, 0, 0.18, 0, mat("#272b34"), g);
       block(8.5, 0.26, 5.5, -0.5, 0.20, 0.3, mat("#161920"), g);
@@ -382,14 +399,18 @@ export function createRoad(canvas, { models = {}, crewInfo }) {
       for (const wx of [-5.2, 0.5, 6.4]) for (const wz of [-4.3, 4.3]) block(3.0, 2.8, 1.1, wx, 0, wz, mat("#1c1f24"), g);
       g.userData = {};
     } else if (o.kind === "dog") {
+      let pup;
       if (models["dog-walk"] || models["dog-idle"]) {
         const d = makePerson(["dog-walk", "dog-idle"], {}, 0.95);
         g.add(d.g);
         g.userData = { actor: d };
+      } else if ((pup = porterAnimal("dog"))) {
+        g.add(pup);
+        g.userData = { pup, wag: null };
       } else {
         // Stand-in pup, built to read clearly as a DOG next to the cats: bigger, white with brown patches,
         // floppy ears hanging down, a long snout with a black nose, a red collar and a wagging tail.
-        const pup = new THREE.Group();
+        pup = new THREE.Group();
         const fur = mat("#f3ead8"), patch = mat("#9a5a24"), dark = mat("#2a1a10");
         block(5.6, 2.6, 3.0, 0, 1.4, 0, fur, pup);                       // body
         block(2.2, 0.3, 3.05, -0.6, 3.75, 0, patch, pup);                // patch on the back
@@ -415,9 +436,12 @@ export function createRoad(canvas, { models = {}, crewInfo }) {
       const c = makePerson(["cat-walk", "cat-idle"], {}, 0.8);
       g.add(c.g);
       g.userData = { actor: c };
+    } else if (o.kind === "cat" && (cat = porterAnimal("cat"))) {
+      g.add(cat);
+      g.userData = { cat, tail: null };
     } else if (o.kind === "cat") {
       const coat = CAT_COLORS[o.tintIdx % CAT_COLORS.length];
-      const cat = new THREE.Group();
+      cat = new THREE.Group();
       block(4.4, 2.0, 2.3, 0, 0.9, 0, mat(coat), cat);
       for (const lx of [-1.5, 1.5]) for (const lz of [-0.7, 0.7]) block(0.7, 1.0, 0.7, lx, 0, lz, mat("#f4efe2"), cat);
       block(2.3, 2.1, 2.3, 2.1, 2.1, 0, mat(coat), cat);
@@ -659,7 +683,7 @@ export function createRoad(canvas, { models = {}, crewInfo }) {
         cat.rotation.y = (o.vx !== 0 ? o.vx : o.dashDir ?? 1) < 0 ? Math.PI : 0;
         const dashing = Math.abs(o.vx) > 1;
         cat.position.y = dashing ? Math.abs(Math.sin(time * 16)) * 0.45 : 0;
-        tail.rotation.z = Math.sin(time * (dashing ? 14 : 6) + o.id) * 0.25;
+        if (tail) tail.rotation.z = Math.sin(time * (dashing ? 14 : 6) + o.id) * 0.25;
       } else if (o.kind === "bossBand") {
         const w = Math.sin(time * 12) * 0.14;
         mesh.userData.members?.forEach((m, i) => { m.position.y = Math.abs(Math.sin(time * 10 + i)) * 0.6; m.rotation.z = w; });
