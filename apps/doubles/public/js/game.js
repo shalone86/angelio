@@ -392,6 +392,7 @@ export class Game {
         : "You got a mini sticker! Replay the lesson to get all green dots and unlock the giant sticker!",
       spokenOverride: plan ? `${voiceSummary} ${plan.say}` : voiceSummary,
       nextLabel: plan ? plan.label : nextStage ? `Next: ${nextStage.emoji} ${nextStage.title} ▶` : null,
+      inPlan: !!plan,
       onNextLesson: plan ? () => { todayAdvance(); location.href = plan.href; } : nextStage ? () => new Game(nextStage, this.mount, this.onExit) : null,
       onReplay: () => new Game(this.stage, this.mount, this.onExit),
       onNext: () => this.onExit(),
