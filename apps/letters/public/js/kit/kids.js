@@ -47,6 +47,7 @@ export function kidsState(store = defaultStore()) {
   if (!st || !Array.isArray(st.list) || !st.list.length) return null;
   const list = st.list.filter((k) => k && typeof k.id === "string").map((k) => ({
     id: k.id, name: String(k.name ?? "").slice(0, 20), face: k.face || FACES[0], color: k.color || COLORS[0], grade: GRADES.includes(k.grade) ? k.grade : "",
+    ...(typeof k.sync?.code === "string" && k.sync.code ? { sync: { code: k.sync.code.slice(0, 40) } } : {}), // linked for sync (kit/sync.js)
   }));
   if (!list.length) return null;
   return { active: list.some((k) => k.id === st.active) ? st.active : list[0].id, list };
@@ -82,8 +83,22 @@ export function updateKid(store, id, patch = {}) {
     ...k,
     ...("name" in patch ? { name: cleanName(patch.name) } : {}),
     ...(FACES.includes(patch.face) ? { face: patch.face } : {}),
+    ...(COLORS.includes(patch.color) ? { color: patch.color } : {}),
     ...("grade" in patch ? { grade: GRADES.includes(patch.grade) ? patch.grade : "" } : {}),
   }));
+  writeState(store, { active: st.active, list });
+  return list.find((k) => k.id === id);
+}
+
+/** Link a kid to a sync code (kit/sync.js), or unlink with `sync = null`. The name never goes with it. */
+export function setKidSync(store, id, sync) {
+  const st = kidsState(store);
+  if (!st?.list.some((k) => k.id === id)) return null;
+  const list = st.list.map((k) => {
+    if (k.id !== id) return k;
+    const { sync: _old, ...rest } = k;
+    return sync?.code ? { ...rest, sync: { code: String(sync.code) } } : rest;
+  });
   writeState(store, { active: st.active, list });
   return list.find((k) => k.id === id);
 }

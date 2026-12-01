@@ -1,6 +1,7 @@
 // "How it works" cards, one per level, shown before the first question.
 
 import { shapeSvg, barSvg, fracHtml } from "./draw.js";
+import { LESSONS45 } from "./lessons45.js";
 
 const eq = (n) => Array(n).fill(1 / n);
 const on = (...i) => new Set(i);
@@ -89,3 +90,6 @@ export const LESSONS = {
     voice: "When the bottom numbers are the same, more parts is bigger. When the top numbers are the same, more cuts make smaller pieces. So one eighth is less than one half. Look at the bars!",
   },
 };
+
+// Mix-Up levels and Grades 4 and 5 live in lessons45.js.
+Object.assign(LESSONS, LESSONS45);

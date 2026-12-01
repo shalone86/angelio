@@ -15,7 +15,7 @@ import { fractionWords } from "./fractions.js";
 /** "Which is 1/2?" → stacked fractions on screen. */
 const fmt = (text) => esc(text).replace(/(\d+)\/(\d+)/g, (_, a, b) => fracHtml(+a, +b));
 /** "1/2" → "one half" for the voice. */
-const voiceOf = (text) => String(text).replace(/(\d+)\/(\d+)/g, (_, a, b) => fractionWords(+a, +b));
+const voiceOf = (text) => String(text).replace(/(\d+)\/(\d+)/g, (_, a, b) => fractionWords(+a, +b)).replace(/(\d+)\s*%/g, "$1 percent");
 const isFrac = (c) => /^\d+\/\d+$/.test(c);
 
 export function viewSenseList(app) {

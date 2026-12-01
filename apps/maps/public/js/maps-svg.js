@@ -494,3 +494,168 @@ export function pathOverlaySvg({ rows, cols, pathLine }, { showNumbers = false, 
     ${badges}${arrow}
   </svg>`;
 }
+
+// ───────── Chance: spinners, marble bags, coins, dice, the chance line, tallies and bar graphs ─────────
+
+export const CHANCE_COLORS = {
+  red: { hex: "#e5484d", ink: "#fff" },
+  blue: { hex: "#1d7fe0", ink: "#fff" },
+  green: { hex: "#16a34a", ink: "#fff" },
+  yellow: { hex: "#f5b400", ink: "#4a3500" },
+  purple: { hex: "#7c3aed", ink: "#fff" },
+  orange: { hex: "#ff8a00", ink: "#3d2000" },
+};
+const cc = (name) => CHANCE_COLORS[name] ?? { hex: "#9aa5b8", ink: "#fff" };
+const initial = (name) => String(name ?? "?").charAt(0).toUpperCase();
+export const cap1 = (s) => String(s ?? "").charAt(0).toUpperCase() + String(s ?? "").slice(1);
+
+/** The spinner: equal pie sections, one colour name per section; the wheel turns under a fixed pointer. */
+export function spinnerSvg(sections, { size = 170, angle = 0, spinTo = null } = {}) {
+  const n = sections.length, s = 360 / n;
+  const pt = (deg, r = 84) => [100 + r * Math.cos((deg * Math.PI) / 180), 100 + r * Math.sin((deg * Math.PI) / 180)];
+  const wedges = sections.map((name, i) => {
+    const a0 = -90 + i * s, a1 = a0 + s, [x0, y0] = pt(a0), [x1, y1] = pt(a1), [tx, ty] = pt(a0 + s / 2, 56);
+    return `<path d="M100,100 L${x0.toFixed(1)},${y0.toFixed(1)} A84,84 0 0 1 ${x1.toFixed(1)},${y1.toFixed(1)} Z" fill="${cc(name).hex}" stroke="#fff" stroke-width="3"/>`
+      + (n <= 8 ? `<text x="${tx.toFixed(1)}" y="${(ty + 6).toFixed(1)}" text-anchor="middle" font-size="18" font-weight="800" fill="${cc(name).ink}" font-family="inherit">${initial(name)}</text>` : "");
+  }).join("");
+  const wheelStyle = spinTo != null ? `--to:${spinTo}deg` : `transform:rotate(${angle}deg)`;
+  return `<svg ${NS} class="chance-svg spinner-svg" viewBox="0 0 200 200" width="${size}" height="${size}" role="img" aria-label="Spinner with ${n} equal sections: ${esc(sections.join(", "))}">
+    <g class="spin-wheel${spinTo != null ? " spin-anim" : ""}" style="${wheelStyle}">${wedges}<circle cx="100" cy="100" r="9" fill="#fff" stroke="#2b2340" stroke-width="3"/></g>
+    <circle cx="100" cy="100" r="85" fill="none" stroke="#2b2340" stroke-width="4"/>
+    <path d="M87,2 L113,2 L100,26 Z" fill="#2b2340" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+  </svg>`;
+}
+
+/** The wheel angle that puts the middle of section `i` (of `n`) under the pointer. */
+export const wheelAngleFor = (i, n) => -((i + 0.5) * 360) / n;
+
+/** Marbles in the order they sit in the bag (a fixed scatter so colours are mixed, same every time). */
+export function bagMarbles(counts) {
+  const list = Object.entries(counts).flatMap(([name, k]) => Array(k).fill(name));
+  const n = list.length;
+  let stride = 5;
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  while (gcd(stride, n || 1) !== 1) stride++;
+  return Array.from({ length: n }, (_, i) => list[(i * stride) % n]);
+}
+
+/** A marble bag; `pull` lifts one marble of that colour out of the top (animated). */
+export function bagSvg(counts, { size = 170, pull = null } = {}) {
+  const marbles = bagMarbles(counts), n = marbles.length;
+  const rows = Math.max(1, Math.ceil(n / 4)), per = Math.ceil(n / rows);
+  const pulled = pull ? marbles.findIndex((m) => m === pull) : -1;
+  let k = 0;
+  const dots = [];
+  for (let r = 0; r < rows; r++) {
+    const inRow = Math.min(per, n - k), y = 142 + (r - (rows - 1) / 2) * 27;
+    for (let c = 0; c < inRow; c++, k++) {
+      const x = 90 + (c - (inRow - 1) / 2) * 27, name = marbles[k];
+      dots.push(`<g class="marble${k === pulled ? " pull-marble" : ""}"><circle cx="${x}" cy="${y}" r="12" fill="${cc(name).hex}" stroke="#fff" stroke-width="2.5"/>`
+        + `<circle cx="${x - 4}" cy="${y - 4}" r="3.2" fill="#fff" fill-opacity=".55"/>`
+        + `<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="12" font-weight="800" fill="${cc(name).ink}" font-family="inherit">${initial(name)}</text></g>`);
+    }
+  }
+  const total = Object.values(counts).reduce((a, b) => a + b, 0);
+  const label = Object.entries(counts).map(([c, v]) => `${v} ${c}`).join(", ");
+  return `<svg ${NS} class="chance-svg bag-svg" viewBox="0 0 180 200" width="${size}" height="${Math.round(size * 200 / 180)}" role="img" aria-label="Bag of ${total} marbles: ${esc(label)}">
+    <path d="M64,66 Q52,92 34,120 Q20,152 40,178 Q90,196 140,178 Q160,152 146,120 Q128,92 116,66 Z" fill="#f6e2c0" stroke="#8a5a28" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M60,64 Q90,78 120,64" fill="none" stroke="#8a5a28" stroke-width="4" stroke-linecap="round"/>
+    <rect x="66" y="56" width="48" height="10" rx="5" fill="#e5484d" stroke="#a3262b" stroke-width="2"/>
+    ${dots.join("")}
+  </svg>`;
+}
+
+/** A coin: heads and tails side by side (optionally flipping). */
+export function coinSvg({ size = 170, flip = false } = {}) {
+  const coin = (cx, letter, word) => `<g class="coin${flip ? " coin-flip" : ""}"><circle cx="${cx}" cy="64" r="46" fill="#f5b400" stroke="#a87400" stroke-width="5"/>`
+    + `<circle cx="${cx}" cy="64" r="36" fill="none" stroke="#fff3c4" stroke-width="3" stroke-dasharray="4 5"/>`
+    + `<text x="${cx}" y="76" text-anchor="middle" font-size="34" font-weight="900" fill="#7a5200" font-family="inherit">${letter}</text></g>`
+    + `<text x="${cx}" y="132" text-anchor="middle" font-size="15" font-weight="800" fill="#2b2340" font-family="inherit">${word}</text>`;
+  return `<svg ${NS} class="chance-svg coin-svg" viewBox="0 0 240 140" width="${Math.round(size * 1.3)}" height="${Math.round(size * 1.3 * 140 / 240)}" role="img" aria-label="A coin: heads or tails">${coin(62, "H", "Heads")}${coin(178, "T", "Tails")}</svg>`;
+}
+
+const PIPS = { 1: [[1, 1]], 2: [[0, 0], [2, 2]], 3: [[0, 0], [1, 1], [2, 2]], 4: [[0, 0], [0, 2], [2, 0], [2, 2]], 5: [[0, 0], [0, 2], [1, 1], [2, 0], [2, 2]], 6: [[0, 0], [1, 0], [2, 0], [0, 2], [1, 2], [2, 2]] };
+/** The six faces of a fair die; `mark` rings the faces in that list. */
+export function dieSvg({ size = 200, mark = [] } = {}) {
+  const faces = [1, 2, 3, 4, 5, 6].map((v, i) => {
+    const x = 6 + (i % 3) * 66, y = 6 + Math.floor(i / 3) * 66, on = mark.includes(v);
+    return `<rect x="${x}" y="${y}" width="58" height="58" rx="10" fill="${on ? "#fff4cc" : "#fff"}" stroke="${on ? "#ff8a00" : "#2b2340"}" stroke-width="${on ? 5 : 3}"/>`
+      + PIPS[v].map(([a, b]) => `<circle cx="${x + 14 + a * 15}" cy="${y + 14 + b * 15}" r="5" fill="#2b2340"/>`).join("");
+  }).join("");
+  return `<svg ${NS} class="chance-svg die-svg" viewBox="0 0 204 138" width="${size}" height="${Math.round(size * 138 / 204)}" role="img" aria-label="The six faces of a die">${faces}</svg>`;
+}
+
+export const CHANCE_LINE = [
+  { key: "impossible", label: "Impossible", pos: 0 },
+  { key: "unlikely", label: "Unlikely", pos: 0.25 },
+  { key: "equal", label: "Equal", pos: 0.5 },
+  { key: "likely", label: "Likely", pos: 0.75 },
+  { key: "certain", label: "Certain", pos: 1 },
+];
+/** The chance line from impossible to certain, with a pin on `mark` (a key above, or "all" for none). */
+export function chanceLineSvg(mark = "all", { width = 300 } = {}) {
+  const X = (p) => 28 + p * 264;
+  const ticks = CHANCE_LINE.map((t) => {
+    const on = t.key === mark;
+    return `<circle cx="${X(t.pos)}" cy="46" r="${on ? 9 : 5}" fill="${on ? "#ff8a00" : "#fff"}" stroke="#2b2340" stroke-width="3"/>`
+      + `<text x="${X(t.pos)}" y="82" text-anchor="middle" font-size="12.5" font-weight="${on ? 900 : 700}" fill="${on ? "#9a5200" : "#2b2340"}" font-family="inherit">${t.label}</text>`;
+  }).join("");
+  const hit = CHANCE_LINE.find((t) => t.key === mark);
+  const pin = hit ? `<path d="M${X(hit.pos) - 9},12 L${X(hit.pos) + 9},12 L${X(hit.pos)},31 Z" fill="#ff8a00" stroke="#2b2340" stroke-width="2.5" stroke-linejoin="round"/>` : "";
+  return `<svg ${NS} class="chance-svg chance-line" viewBox="0 0 320 92" width="${width}" height="${Math.round(width * 92 / 320)}" role="img" aria-label="Chance line from impossible to certain${hit ? `, pointing at ${hit.label}` : ""}">
+    <defs><linearGradient id="clg" x1="0" x2="1"><stop offset="0" stop-color="#e5484d"/><stop offset=".5" stop-color="#f5b400"/><stop offset="1" stop-color="#16a34a"/></linearGradient></defs>
+    <rect x="28" y="41" width="264" height="10" rx="5" fill="url(#clg)"/>${ticks}${pin}
+  </svg>`;
+}
+
+/** Bar graph of counts: bars = [{ label, value, color }]. */
+export function barGraphSvg({ bars, max = 20, step = 5, size = 300, title = "Spins" } = {}) {
+  const L = 40, B = 168, T = 22, W = 270, n = bars.length, slot = (W - L) / n, bw = Math.min(54, slot * 0.6);
+  const Y = (v) => B - (v / max) * (B - T);
+  const grid = [];
+  for (let v = 0; v <= max; v += step) {
+    grid.push(`<line x1="${L}" x2="${W + 6}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v ? "#d7e6f7" : "#2b2340"}" stroke-width="${v ? 1.5 : 3}"/>`
+      + `<text x="${L - 7}" y="${Y(v) + 4}" text-anchor="end" font-size="12" font-weight="700" fill="#4f4668" font-family="inherit">${v}</text>`);
+  }
+  const rects = bars.map((b, i) => {
+    const x = L + slot * i + (slot - bw) / 2, h = (B - Y(b.value));
+    return `<rect x="${x.toFixed(1)}" y="${Y(b.value).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="5" fill="${cc(b.color).hex}" stroke="#2b2340" stroke-width="2.5"/>`
+      + `<text x="${(x + bw / 2).toFixed(1)}" y="${(Y(b.value) - 5).toFixed(1)}" text-anchor="middle" font-size="14" font-weight="900" fill="#2b2340" font-family="inherit">${b.value}</text>`
+      + `<text x="${(x + bw / 2).toFixed(1)}" y="${B + 18}" text-anchor="middle" font-size="13" font-weight="800" fill="#2b2340" font-family="inherit">${esc(cap1(b.label))}</text>`;
+  }).join("");
+  return `<svg ${NS} class="chance-svg bar-graph" viewBox="0 0 ${W + 14} 196" width="${size}" height="${Math.round(size * 196 / (W + 14))}" role="img" aria-label="Bar graph of ${esc(title)}: ${esc(bars.map((b) => `${b.label} ${b.value}`).join(", "))}">
+    ${grid.join("")}<text x="2" y="12" font-size="12" font-weight="800" fill="#4f4668" font-family="inherit">${esc(title)}</text>${rects}
+  </svg>`;
+}
+
+/** Tally marks per colour (groups of five get a slash). */
+export function tallyHtml(tallies, order) {
+  return `<div class="tally-board">${order.map((name) => {
+    const v = tallies[name] ?? 0, groups = Math.floor(v / 5), rest = v % 5;
+    const marks = Array.from({ length: groups }, () => `<span class="tg five" aria-hidden="true">||||</span>`).join("")
+      + (rest ? `<span class="tg" aria-hidden="true">${"|".repeat(rest)}</span>` : "");
+    return `<div class="tally-row"><span class="tally-dot" style="background:${cc(name).hex}"></span><b>${esc(cap1(name))}</b><span class="tally-marks">${marks}</span><span class="tally-n">${v}</span></div>`;
+  }).join("")}</div>`;
+}
+
+/** A fraction drawn stacked (top over bottom). */
+export const fracHtml = (n, d) => `<span class="frac" role="img" aria-label="${n} out of ${d}"><span>${n}</span><span>${d}</span></span>`;
+
+/**
+ * One chance picture from a spec: { spinner:{sections,angle?,spinTo?} | bag:{counts,pull?} | coin:{flip?} | die:{mark?} |
+ * line:key | graph:{bars,max,step,title} | pair:[spec, spec] }, optional caption. Object and line stack together.
+ */
+export function chanceVisual(spec, { size = 170 } = {}) {
+  if (!spec) return "";
+  if (spec.pair) {
+    return `<div class="chance-pair">${spec.pair.map((p) => `<figure class="chance-fig">${chanceVisual({ ...p, caption: null }, { size: Math.min(size, 150) })}<figcaption>${esc(p.caption ?? "")}</figcaption></figure>`).join("")}</div>`;
+  }
+  const parts = [];
+  if (spec.spinner) parts.push(spinnerSvg(spec.spinner.sections, { size, angle: spec.spinner.angle ?? 0, spinTo: spec.spinner.spinTo ?? null }));
+  if (spec.bag) parts.push(bagSvg(spec.bag.counts, { size: Math.round(size * 0.92), pull: spec.bag.pull ?? null }));
+  if (spec.coin) parts.push(coinSvg({ size: Math.round(size * 0.9), flip: Boolean(spec.coin.flip) }));
+  if (spec.die) parts.push(dieSvg({ size: Math.round(size * 1.1), mark: spec.die.mark ?? [] }));
+  if (spec.graph) parts.push(barGraphSvg({ ...spec.graph, size: Math.round(size * 1.7) }));
+  if (spec.line) parts.push(chanceLineSvg(spec.line, { width: Math.round(Math.max(size * 1.7, 220)) }));
+  return `<div class="chance-vis">${parts.join("")}${spec.caption ? `<div class="chance-cap">${esc(spec.caption)}</div>` : ""}</div>`;
+}

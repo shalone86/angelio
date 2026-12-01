@@ -1,4 +1,4 @@
-// Maps, Grids & Geometry (Grades K to 5, 26 levels). Pure logic & generators (no DOM); tested in test/maps.test.js.
+// Maps, Grids & Geometry (Grades K to 5, 29 levels). Pure logic & generators (no DOM); tested in test/maps.test.js.
 
 export const PER_LEVEL = 6;
 
@@ -10,18 +10,18 @@ export const GRADES = [
   },
   {
     n: 2, title: "2nd Grade", emoji: "🧭",
-    blurb: "Grid addresses (A3, B4), compass directions (N, S, E, W), map scale & distance, polygon intro, and mirror grids.",
-    levels: ["Grid addresses & compass maps", "Polygons & mirror patterns"],
+    blurb: "Grid addresses (A3, B4), compass directions (N, S, E, W), map scale & distance, polygon intro, mirror grids, and a first look at chance.",
+    levels: ["Grid addresses & compass maps", "Polygons & mirror patterns", "Chance: how likely?"],
   },
   {
     n: 3, title: "3rd Grade", emoji: "📐",
-    blurb: "Montessori introductions and practice for lines, rays, angles, quadrilaterals, and lines of symmetry.",
-    levels: ["Lines & angles", "Quadrilaterals & symmetry"],
+    blurb: "Montessori introductions and practice for lines, rays, angles, quadrilaterals, lines of symmetry, and chance experiments.",
+    levels: ["Lines & angles", "Quadrilaterals & symmetry", "Chance: which is more likely?"],
   },
   {
     n: 4, title: "Grades 4–5", emoji: "🚀",
-    blurb: "Quadrant I (x, y) coordinates, protractor & missing-angle practice, and 3D unit-cube volume.",
-    levels: ["Coordinate plane & protractors", "3D unit-cube volume"],
+    blurb: "Quadrant I (x, y) coordinates, protractor & missing-angle practice, 3D unit-cube volume, and chance as a fraction.",
+    levels: ["Coordinate plane & protractors", "3D unit-cube volume", "Chance as a fraction"],
   },
 ];
 
@@ -960,6 +960,7 @@ function introQuestion(cards, card, askType, i, rand) {
     : card.lineKind ? { lineKind: card.lineKind }
     : card.coord ? { coord: card.coord }
     : card.vol ? { vol: card.vol }
+    : card.chance ? { chance: card.chance }
     : { angle: card.angle };
 
   if (askType === "visual") {
@@ -1143,7 +1144,313 @@ function genSymmetryIntro(rand) {
   ];
 }
 
-// ───────── LEVELS (26 levels across Grades K–5) ─────────
+// ───────── Chance (probability): Meet Chance (G2), Which is more likely? (G3), Chance as a fraction (G4–5) ─────────
+
+const NW = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
+const CH_COLORS = ["red", "blue", "green", "yellow", "purple", "orange"];
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+
+/**
+ * The one rule for likelihood words: 0 = impossible, all = certain, exactly half = equally likely,
+ * less than half = unlikely, more than half = likely.
+ */
+export function chanceWord(fav, total) {
+  if (fav <= 0) return "impossible";
+  if (fav >= total) return "certain";
+  if (fav * 2 === total) return "equally likely";
+  return fav * 2 < total ? "unlikely" : "likely";
+}
+
+/** { fav, total } for pulling / spinning `color` from a chance picture (bag or spinner). */
+export function chanceOf(spec, color) {
+  if (spec.bag) {
+    const total = Object.values(spec.bag.counts).reduce((a, b) => a + b, 0);
+    return { fav: spec.bag.counts[color] ?? 0, total };
+  }
+  if (spec.spinner) return { fav: spec.spinner.sections.filter((c) => c === color).length, total: spec.spinner.sections.length };
+  if (spec.coin) return { fav: 1, total: 2 };
+  throw new Error("chanceOf: unknown picture");
+}
+
+const mid = (s) => (s.startsWith("The ") ? s.toLowerCase() : s);
+const sectionsFrom = (counts) => Object.entries(counts).flatMap(([c, k]) => Array(k).fill(c));
+const bagOf = (counts, caption) => ({ bag: { counts }, ...(caption ? { caption } : {}) });
+const spinnerOf = (counts, caption) => ({ spinner: { sections: sectionsFrom(counts) }, ...(caption ? { caption } : {}) });
+const fracKey = (n, d) => `${n / gcd(n, d)}/${d / gcd(n, d)}`;
+const fracSay = (c) => { const [n, d] = c.split("/").map(Number); return `${NW[n]} out of ${NW[d]}`; };
+const wordsOf = (counts) => Object.entries(counts).map(([c, k]) => `${NW[k]} ${c}`);
+
+const INTRO_CHANCE = [
+  { id: "impossible", name: "Impossible", badge: "never happens", clue: "No chance at all. It can never happen.", say: "Impossible means it can never happen. You cannot pull a red marble from a bag that only has blue marbles.",
+    chance: { line: "impossible", bag: { counts: { blue: 6 } } } },
+  { id: "unlikely", name: "Unlikely", badge: "a small chance", clue: "It could happen, but probably won't.", say: "Unlikely means it could happen, but probably won't. This spinner has just one red part, so landing on red is unlikely.",
+    chance: { line: "unlikely", spinner: { sections: sectionsFrom({ red: 1, blue: 7 }) } } },
+  { id: "equal", name: "Equally likely", badge: "50-50", clue: "Both outcomes have the same chance, like a fair coin.", say: "Equally likely means each outcome has the same chance. A fair coin lands on heads or tails equally often.",
+    chance: { line: "equal", coin: {} } },
+  { id: "likely", name: "Likely", badge: "a big chance", clue: "It will probably happen.", say: "Likely means it will probably happen. This bag is almost all red, so pulling a red marble is likely.",
+    chance: { line: "likely", bag: { counts: { red: 8, blue: 2 } } } },
+  { id: "certain", name: "Certain", badge: "always happens", clue: "It will always happen. It is sure!", say: "Certain means it will always happen. Every part of this spinner is green, so you are certain to spin green.",
+    chance: { line: "certain", spinner: { sections: sectionsFrom({ green: 6 }) } } },
+];
+
+const ALL_WORDS = ["impossible", "unlikely", "equally likely", "likely", "certain"];
+/** Three word choices (answer + 2 wrong ones). Never offers a word that is also loosely true for the answer. */
+function wordChoices(answer, rand) {
+  const ban = answer === "impossible" ? ["unlikely"] : answer === "certain" ? ["likely"] : [];
+  const others = shuffle(ALL_WORDS.filter((w) => w !== answer && !ban.includes(w)), rand).slice(0, 2);
+  return shuffle([answer, ...others], rand).map(cap);
+}
+
+function genChanceIntro(rand) {
+  const [c1, c2, c3, c4] = shuffle(CH_COLORS, rand);
+  const card = pick(INTRO_CHANCE, rand);
+  const noBan = INTRO_CHANCE.filter((x) => x.id !== card.id && !(card.id === "impossible" && x.id === "unlikely") && !(card.id === "certain" && x.id === "likely"));
+  const opts = shuffle([card, ...shuffle(noBan, rand).slice(0, 2)], rand);
+  const match = {
+    type: "intro-match", askType: "name", target: card, chance: card.chance,
+    prompt: "Which word matches this picture?",
+    say: "Look at the picture and the chance line. Which word tells how likely it is?",
+    choices: opts.map((x) => x.name),
+    choiceSpecs: Object.fromEntries(opts.map((x) => [x.name, x])),
+    answer: card.name,
+    hint: `Check the pin on the chance line. ${card.clue}`,
+    why: card.say,
+  };
+
+  const tot = 10;
+  const bagQ = (majority, colA, colB, big) => {
+    const counts = { [colA]: big, [colB]: tot - big };
+    const col = majority ? colA : colB, fav = counts[col], word = chanceWord(fav, tot);
+    return {
+      type: "choose", chance: bagOf(counts), chanceColor: col, hearChoices: true,
+      prompt: `A bag has ${wordsOf(counts).join(" and ")} marbles. Is pulling ${col} likely or unlikely?`,
+      say: `A bag has ${wordsOf(counts).join(" and ")} marbles. Is pulling a ${col} marble likely or unlikely?`,
+      choices: shuffle(["Likely", "Unlikely"], rand), answer: cap(word),
+      hint: `Count the ${col} marbles. Are there a lot of them, or just a few?`,
+      why: `${cap(NW[fav])} of the ${NW[tot]} marbles are ${col}, so pulling ${col} is ${word}.`,
+    };
+  };
+  const impossible = {
+    type: "choose", chance: spinnerOf({ [c3]: 4, [c4]: 2 }), chanceColor: c1, hearChoices: true,
+    prompt: `Can you spin ${c1} on this spinner?`,
+    say: `Look at this spinner. Can you spin ${c1}? Is it impossible, likely, or certain?`,
+    choices: wordChoices("impossible", rand), answer: "Impossible",
+    hint: `Look for ${c1} on the spinner. Is there any ${c1} part?`,
+    why: `There is no ${c1} on this spinner, so spinning ${c1} is impossible.`,
+  };
+  const certain = {
+    type: "choose", chance: spinnerOf({ [c2]: 6 }), chanceColor: c2, hearChoices: true,
+    prompt: `Will this spinner land on ${c2}?`,
+    say: `Look at this spinner. Will it land on ${c2}? Is it impossible, equally likely, or certain?`,
+    choices: wordChoices("certain", rand), answer: "Certain",
+    hint: `Every part of the spinner is the same color. What is the chance?`,
+    why: `Every part is ${c2}, so landing on ${c2} is certain.`,
+  };
+  const coin = {
+    type: "choose", chance: { coin: {} }, hearChoices: true,
+    prompt: "Flip a coin. How likely is heads?",
+    say: "Flip a fair coin. It has two sides, heads and tails. How likely is heads?",
+    choices: shuffle(["Equally likely", "Impossible", "Certain"], rand), answer: "Equally likely",
+    hint: "A coin has two sides. Does heads get a bigger chance than tails?",
+    why: "Heads and tails have the same chance, so heads is equally likely.",
+  };
+  return [match, bagQ(true, c1, c2, pick([7, 8, 9], rand)), impossible, bagQ(false, c2, c3, pick([7, 8, 9], rand)), certain, coin];
+}
+
+/** Two pictures with different chances of `color`, same number of parts in each (so counting is enough). */
+function comparePair(kinds, rand) {
+  const [c1, c2] = shuffle(CH_COLORS, rand);
+  const t = pick([6, 8], rand);
+  const ks = kinds;
+  const a = 1 + Math.floor(rand() * (t - 1));
+  let b = 1 + Math.floor(rand() * (t - 1));
+  if (b === a) b = a === t - 1 ? a - 1 : a + 1;
+  const make = (kind, favN, caption) => (kind === "spinner" ? spinnerOf({ [c1]: favN, [c2]: t - favN }, caption) : bagOf({ [c1]: favN, [c2]: t - favN }, caption));
+  return { c1, t, a, b, ks, make };
+}
+
+function genChanceCompare(rand) {
+  const qs = [];
+  const kindsList = [["bag", "bag"], ["spinner", "spinner"], ["spinner", "bag"]];
+  kindsList.forEach((kinds, qi) => {
+    const { c1, t, a, b, ks, make } = comparePair(kinds, rand);
+    const names = qi === 2 ? ["The spinner", "The bag"] : ks[0] === "spinner" ? ["Spinner A", "Spinner B"] : ["Bag A", "Bag B"];
+    const caps = qi === 2 ? ["Spinner", "Bag"] : names;
+    const pair = [make(ks[0], a, caps[0]), make(ks[1], b, caps[1])];
+    const win = a > b ? 0 : 1, lose = 1 - win, wf = win ? b : a, lf = win ? a : b;
+    const noun = qi === 2 ? "this spinner or this bag" : ks[0] === "spinner" ? "spinner" : "bag";
+    qs.push({
+      type: "choose", chance: { pair }, chanceColor: c1, hearChoices: true,
+      prompt: qi === 2 ? `Which gives a better chance of ${c1}: the spinner or the bag?` : `Which ${noun} is more likely to give ${c1}?`,
+      say: qi === 2 ? `Look at the spinner and the bag. Which one gives a better chance of ${c1}?`
+        : `Look at both. Which ${noun} is more likely to give ${c1}? Count the ${c1} in each one.`,
+      choices: shuffle([...names, "Same chance"], rand), answer: names[win],
+      hint: `Count the ${c1} parts in each one, out of ${NW[t]}. More ${c1} means more likely.`,
+      why: `${names[win]} has ${NW[wf]} ${c1} out of ${NW[t]}, and ${mid(names[lose])} has only ${NW[lf]}. More ${c1} means more likely.`,
+    });
+  });
+
+  const presets = [{ red: 3, blue: 1 }, { green: 3, yellow: 1 }, { blue: 4, orange: 2 }, { red: 3, blue: 2, yellow: 1 }, { green: 4, purple: 2 }];
+  const counts = pick(presets, rand), sections = sectionsFrom(counts), order = Object.keys(counts);
+  const SPINS = 20;
+  let outcomes = [], tallies = {}, top = null;
+  for (let tries = 0; tries < 500; tries++) {
+    outcomes = Array.from({ length: SPINS }, () => Math.floor(rand() * sections.length));
+    tallies = Object.fromEntries(order.map((c) => [c, 0]));
+    for (const i of outcomes) tallies[sections[i]]++;
+    const vals = Object.values(tallies).sort((x, y) => y - x);
+    if (vals[0] > vals[1] && vals[vals.length - 1] >= 1) break;
+  }
+  top = order.reduce((best, c) => (tallies[c] > tallies[best] ? c : best), order[0]);
+  const most = order.reduce((best, c) => (counts[c] > counts[best] ? c : best), order[0]);
+  const least = order.reduce((best, c) => (counts[c] < counts[best] ? c : best), order[0]);
+  qs.push({
+    type: "spin-experiment", chance: { spinner: { sections } }, sections, outcomes, tallies, order, top, spins: SPINS,
+    prompt: "Spin the spinner 20 times and count!",
+    say: "Let's try it! Tap Spin and watch where the spinner lands. We will count every spin with tally marks. Spin twenty times!",
+    hint: "Tap the big Spin button. You can also tap Spin five times to go faster.",
+    why: `${cap(top)} landed the most, ${NW[tallies[top]]} times. A graph helps us see it. But chance doesn't promise: if we spun twenty more times, the numbers would wobble.`,
+  });
+  const graph = { bars: order.map((c) => ({ label: c, value: tallies[c], color: c })), max: 20, step: 5, title: "Spins" };
+  qs.push({
+    type: "choose", chance: { graph }, hearChoices: true,
+    prompt: "Which color did the spinner land on the most?",
+    say: "Look at the bar graph of our spins. Which color did the spinner land on the most? Find the tallest bar.",
+    choices: order.length < 3 ? shuffle([...order.map(cap), "It was a tie"], rand) : shuffle(order.map(cap), rand), answer: cap(top),
+    hint: "The tallest bar is the color that came up the most.",
+    why: `The ${top} bar is the tallest, with ${NW[tallies[top]]} spins.`,
+  });
+  qs.push({
+    type: "choose", chance: { spinner: { sections } }, chanceColor: least, hearChoices: true,
+    prompt: `Most of this spinner is ${most}. Can it still land on ${least}?`,
+    say: `Most of this spinner is ${most}. Can it still land on ${least}?`,
+    choices: shuffle(["Yes, it still can", `No, ${most} always wins`, `No, it never will`], rand), answer: "Yes, it still can",
+    hint: `There is some ${least} on the spinner. Chance doesn't promise what happens next.`,
+    why: `Yes! There is a ${least} part, so it can happen. Chance doesn't promise.`,
+  });
+  return qs;
+}
+
+/** Answer + two wrong fractions of different value, all proper (top no bigger than bottom). */
+function fracChoices(n, d, rand) {
+  const key = fracKey(n, d);
+  const cands = [`${d - n}/${d}`, `${n}/${d - n}`, `${n + 1}/${d}`, `${n}/${d + 1}`, `1/${d}`, `${n - 1}/${d}`, `${n}/${n + d}`];
+  const ok = [], seen = new Set([key]);
+  for (const c of shuffle(cands, rand)) {
+    const [x, y] = c.split("/").map(Number);
+    if (x < 1 || y < 1 || x > y || seen.has(fracKey(x, y))) continue;
+    seen.add(fracKey(x, y)); ok.push(c);
+  }
+  return shuffle([`${n}/${d}`, ...ok.slice(0, 2)], rand);
+}
+
+function fracQuestion({ chance, prompt, say, hint, n, d, why, rand }) {
+  const choices = fracChoices(n, d, rand);
+  return {
+    type: "choose", chance, hearChoices: true, prompt, say, hint, why,
+    choices, answer: `${n}/${d}`, choiceSay: Object.fromEntries(choices.map((c) => [c, fracSay(c)])),
+    fraction: { n, d },
+  };
+}
+
+/** Three bags, one colour: totals may differ. Values are all different (cross-multiply check) and not too close. */
+function bagTrio(totals, rand, { gap = 0.08 } = {}) {
+  for (let tries = 0; tries < 400; tries++) {
+    const ts = typeof totals === "function" ? totals() : totals;
+    const gs = ts.map((t) => 1 + Math.floor(rand() * (t - 1)));
+    const v = gs.map((g, i) => g / ts[i]);
+    const sorted = [...v].sort((x, y) => y - x);
+    if (sorted[0] - sorted[1] >= gap && sorted[1] - sorted[2] >= gap / 2) return { ts, gs };
+  }
+  return { ts: [8, 8, 8], gs: [3, 5, 2] };
+}
+
+function bestBagQuestion(totals, rand, extra) {
+  const [col, other] = shuffle(CH_COLORS, rand);
+  const { ts, gs } = bagTrio(totals, rand);
+  const L = ["A", "B", "C"];
+  const pair = ts.map((t, i) => bagOf({ [col]: gs[i], [other]: t - gs[i] }, `Bag ${L[i]}: ${gs[i]} ${col} of ${t}`));
+  const vals = gs.map((g, i) => g / ts[i]);
+  const w = vals.indexOf(Math.max(...vals));
+  const names = L.map((x) => `Bag ${x}`);
+  return {
+    type: "choose", chance: { pair }, chanceColor: col, hearChoices: true, bestOf: { gs, ts },
+    prompt: `Which bag gives the best chance of ${col}?`,
+    say: `Look at the three bags. Which bag gives the best chance of pulling ${col}? ${extra}`,
+    choices: names, answer: names[w],
+    hint: `For each bag, think: ${col} out of all the marbles. Which bag has the biggest part of ${col}?`,
+    why: `${names[w]} has ${NW[gs[w]]} ${col} out of ${NW[ts[w]]}. That is the biggest part ${col} of the three bags.`,
+  };
+}
+
+function genChanceFraction(rand) {
+  const [c1, c2, c3] = shuffle(CH_COLORS, rand);
+  const out = [];
+  // 1. two colours
+  const t1 = pick([8, 10], rand), a1 = pick(t1 === 8 ? [3, 5] : [3, 7], rand);
+  out.push(fracQuestion({
+    chance: bagOf({ [c1]: a1, [c2]: t1 - a1 }), n: a1, d: t1, rand,
+    prompt: `A bag has ${a1} ${c1} and ${t1 - a1} ${c2} marbles. What is the chance of pulling ${c1}?`,
+    say: `A bag has ${wordsOf({ [c1]: a1, [c2]: t1 - a1 }).join(" and ")} marbles. What is the chance of pulling ${c1}? Say how many ${c1} out of how many marbles.`,
+    hint: `Count the ${c1} marbles for the top number. Count all the marbles for the bottom number.`,
+    why: `${cap(NW[a1])} out of ${NW[t1]} marbles are ${c1}, so the chance of ${c1} is ${NW[a1]} out of ${NW[t1]}.`,
+  }));
+  // 2. spinner or coin (equally likely parts)
+  if (rand() < 0.5) {
+    const n2 = pick([5, 6, 8], rand), k2 = pick([1, 2, 3].filter((k) => k * 2 !== n2), rand);
+    out.push(fracQuestion({
+      chance: spinnerOf({ [c3]: k2, [c2]: n2 - k2 }), n: k2, d: n2, rand,
+      prompt: `A spinner has ${n2} equal parts. ${k2} ${k2 === 1 ? "is" : "are"} ${c3}. What is the chance of spinning ${c3}?`,
+      say: `A spinner has ${NW[n2]} equal parts. ${cap(NW[k2])} ${k2 === 1 ? "is" : "are"} ${c3}. What is the chance of spinning ${c3}?`,
+      hint: `Count the ${c3} parts, then count all the equal parts.`,
+      why: `${cap(NW[k2])} of the ${NW[n2]} equal parts are ${c3}, so the chance is ${NW[k2]} out of ${NW[n2]}.`,
+    }));
+  } else {
+    const choices = shuffle(["1/2", "1/3", "2/3"], rand);
+    out.push({
+      type: "choose", chance: { coin: {} }, hearChoices: true, fraction: { n: 1, d: 2 },
+      prompt: "A fair coin has 2 sides. What is the chance of heads?",
+      say: "A fair coin has two sides, and they are equally likely. What is the chance of heads? One side out of two.",
+      hint: "Heads is one side out of the two sides.",
+      why: "Heads is one side out of two equally likely sides, so the chance is one out of two.",
+      choices, answer: "1/2", choiceSay: { "1/2": "one out of two", "1/3": "one out of three", "2/3": "two out of three" },
+    });
+  }
+  // 3. a fair die
+  const dieQs = [
+    { k: 1, mark: [pick([2, 3, 4, 5], rand)], words: null },
+    { k: 3, mark: [2, 4, 6], words: "an even number" },
+    { k: 2, mark: [5, 6], words: "a number bigger than 4" },
+    { k: 2, mark: [1, 2], words: "a 1 or a 2" },
+  ];
+  const dq = pick(dieQs, rand), what = dq.words ?? `a ${dq.mark[0]}`;
+  const sayWhat = dq.words ? dq.words.replace("a 1 or a 2", "a one or a two") : `a ${NW[dq.mark[0]]}`;
+  out.push(fracQuestion({
+    chance: { die: { mark: dq.mark } }, n: dq.k, d: 6, rand,
+    prompt: `A fair die has 6 equal faces. What is the chance of rolling ${what}?`,
+    say: `A fair die has six equal faces. What is the chance of rolling ${sayWhat}? Count the faces that win, out of six.`,
+    hint: `Count the circled faces for the top number. A die has six faces in all.`,
+    why: `${cap(NW[dq.k])} of the six faces win, so the chance is ${NW[dq.k]} out of six.`,
+  }));
+  // 4. three colours
+  const cnt = pick([{ [c1]: 2, [c2]: 3, [c3]: 2 }, { [c1]: 3, [c2]: 1, [c3]: 4 }, { [c1]: 4, [c2]: 2, [c3]: 3 }], rand);
+  const colX = pick(Object.keys(cnt), rand), tot3 = Object.values(cnt).reduce((x, y) => x + y, 0);
+  out.push(fracQuestion({
+    chance: bagOf(cnt), n: cnt[colX], d: tot3, rand,
+    prompt: `Look at the marbles. What is the chance of pulling ${colX}?`,
+    say: `Count the ${colX} marbles, and count all the marbles in the bag. What is the chance of pulling ${colX}?`,
+    hint: `${cap(colX)} marbles on top, all the marbles on the bottom.`,
+    why: `${cap(NW[cnt[colX]])} out of ${NW[tot3]} marbles are ${colX}, so the chance is ${NW[cnt[colX]]} out of ${NW[tot3]}.`,
+  }));
+  // 5. best bag, same total   6. best bag, different totals (compare unlike fractions)
+  const same = pick([8, 10, 12], rand);
+  out.push(bestBagQuestion([same, same, same], rand, "All three bags have the same number of marbles."));
+  out.push(bestBagQuestion(() => shuffle([4, 5, 6, 8, 10], rand).slice(0, 3), rand, "The bags have different numbers of marbles, so compare the fractions."));
+  return out;
+}
+
+// ───────── LEVELS (29 levels across Grades K–5) ─────────
 
 export const LEVELS = [
   // Grades K–1 · Level 1
@@ -1228,6 +1535,15 @@ export const LEVELS = [
     example: `<div class="ex-line">Left edge ↔ Right edge · Middle ↔ Middle</div>`,
     gen: genG2MirrorGrid,
   },
+  // 2nd Grade · Level 3 · Chance
+  {
+    id: "g2-chance-intro", grade: 2, level: 3, title: "Meet Chance", emoji: "🎲",
+    introCards: INTRO_CHANCE,
+    teach: "<b>Chance</b> tells how likely something is: <b>impossible</b>, <b>unlikely</b>, <b>equally likely</b>, <b>likely</b>, or <b>certain</b>. Tap each card!",
+    say: "Let's meet chance! Chance tells us how likely something is. Tap each card to see a spinner, a bag of marbles, or a coin, and hear the word.",
+    example: `<div class="ex-line">Impossible · Unlikely · Equally likely · Likely · Certain</div>`,
+    gen: genChanceIntro,
+  },
   // 3rd Grade · Level 1
   {
     id: "g3-lines-intro", grade: 3, level: 1, title: "Meet Lines & Rays", emoji: "🔎",
@@ -1290,6 +1606,14 @@ export const LEVELS = [
     example: `<div class="ex-line">Rectangle: 2 · Triangle: 3 · Square: 4</div>`,
     gen: genG3SymmetryLines,
   },
+  // 3rd Grade · Level 3 · Chance experiments
+  {
+    id: "g3-chance-compare", grade: 3, level: 3, title: "Which Is More Likely?", emoji: "🌀",
+    teach: "More of a color means a <b>better chance</b>. Then try it: <b>spin 20 times</b>, count with tally marks, and graph it. <b>Chance doesn't promise</b>, so results wobble!",
+    say: "Which is more likely? Count the colors to compare. Then we will spin a spinner twenty times, count the results, and make a bar graph. Remember, chance doesn't promise!",
+    example: `<div class="ex-line">More red parts = more likely to spin red</div>`,
+    gen: genChanceCompare,
+  },
   // Grades 4–5 · Level 1
   {
     id: "g4-coord-intro", grade: 4, level: 1, title: "Meet the Coordinate Plane", emoji: "🔎",
@@ -1343,6 +1667,14 @@ export const LEVELS = [
     say: "Find the volume in cubic units by counting every unit cube or multiplying Length times Width times Height!",
     example: `<div class="ex-line">3 × 2 = 6 per layer · 2 layers = <b>12</b> cubes</div>`,
     gen: genG5Volume,
+  },
+  // Grades 4–5 · Level 3 · Chance as a fraction
+  {
+    id: "g4-chance-fraction", grade: 4, level: 3, title: "Chance as a Fraction", emoji: "🔴",
+    teach: "Chance is a fraction: <b>winning parts ÷ all equal parts</b>. 3 red out of 8 marbles is <b>3/8</b>. A die is <b>1/6</b> for each face and a coin is <b>1/2</b>.",
+    say: "Chance is a fraction! Count the winning parts for the top number, and all the equal parts for the bottom number. Three red marbles out of eight is three out of eight.",
+    example: `<div class="ex-line">3 red out of 8 marbles → <b>3/8</b> · fair die <b>1/6</b> · coin <b>1/2</b></div>`,
+    gen: genChanceFraction,
   },
 ];
 

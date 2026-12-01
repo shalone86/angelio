@@ -62,7 +62,8 @@ test("shared kit bellsForRound and awardBells accumulate cleanly across arcade r
   r = awardBells(40, store);
   assert.deepEqual(r, { added: 40, bells: 100, earned: 100, spent: 0, ready: true });
   assert.deepEqual(kitLoadBells(store), { bells: 100, earned: 100, spent: 0 });
-  assert.deepEqual(loadBells(store), { bells: 100, earned: 100, spent: 0 });
+  const { l, ...fields } = loadBells(store); // the ledger `l` rides along for sync
+  assert.deepEqual(fields, { bells: 100, earned: 100, spent: 0 }); assert.ok(l);
 });
 
 test("Prize Box unlocks both figurines (50) and worlds (12) with zero duplicates until complete", () => {

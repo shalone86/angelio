@@ -29,6 +29,8 @@
   // Family codes and daily safety caps, shared with the app Workers (worker/codes.js).
   // The admin page (/admin/) needs a secret: npx wrangler secret put ADMIN_KEY
   "kv_namespaces": [{ "binding": "CODES", "id": "a39d9bda676b420394c3eaba35975dec" }],
+  // Optional kid sync (worker/sync.js): one JSON document per sync code; rows not updated for 365 days are deleted by the nightly cron.
+  "d1_databases": [{ "binding": "SYNC", "database_name": "angelio-sync", "database_id": "62160895-7c47-4144-8712-89afad8e6eaf", "migrations_dir": "migrations" }],
   // The Angelio Studio (worker/studio.js): Watch & Sing's library, its history and uploads, in the media bucket.
   "r2_buckets": [{ "binding": "WATCH_MEDIA", "bucket_name": "watch-media" }],
   // Nightly Studio backup to GitHub, 3:47 am Central (needs the GITHUB_TOKEN secret).

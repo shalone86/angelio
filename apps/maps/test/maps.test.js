@@ -2,12 +2,13 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { GRADES, LEVELS, PER_LEVEL, levelById, makeLevel, starsFor, stepPos, checkMirrorGrid } from "../public/js/maps.js";
-import { shapeSvg, linesSvg, angleSvg, compassSvg, coordPlaneSvg, volumeSvg, pathOverlaySvg } from "../public/js/maps-svg.js";
+import { GRADES, LEVELS, PER_LEVEL, levelById, makeLevel, starsFor, stepPos, checkMirrorGrid, chanceWord, chanceOf } from "../public/js/maps.js";
+import { shapeSvg, linesSvg, angleSvg, compassSvg, coordPlaneSvg, volumeSvg, pathOverlaySvg, chanceVisual, barGraphSvg, tallyHtml } from "../public/js/maps-svg.js";
+import { stagesFor } from "../public/js/today.js";
 import { DEMO_IDS } from "../public/js/watch.js";
 
-test("levels: 26 unique levels across Grades K–5, clean metadata & Watch How coverage", () => {
-  assert.equal(LEVELS.length, 26);
+test("levels: 29 unique levels across Grades K–5, clean metadata & Watch How coverage", () => {
+  assert.equal(LEVELS.length, 29);
   assert.equal(new Set(LEVELS.map((l) => l.id)).size, LEVELS.length);
   for (const l of LEVELS) {
     assert.ok(GRADES.some((g) => g.n === l.grade), l.id);
@@ -86,6 +87,7 @@ test("200 seeded rounds per level: exact count, unambiguous answers, wording & S
             assert.ok(q.choices.includes(`(${cy}, ${cx})`), `${l.id}: swap distractor missing`);
             assert.ok(coordPlaneSvg({ points: [{ x: cx, y: cy, label: q.coordRead.label }] }).includes("<svg"));
           }
+          if (q.chance) assert.ok(chanceVisual(q.chance).includes("<svg"), `${l.id}: chance picture`);
           if (q.volume) {
             const h = q.volume.heights;
             assert.ok(volumeSvg(h, { dims: q.volume.dims }).includes("<svg"));
@@ -112,7 +114,11 @@ test("200 seeded rounds per level: exact count, unambiguous answers, wording & S
             if (spec.angle) assert.ok(angleSvg(spec.angle).includes("<svg"));
             if (spec.coord) assert.ok(coordPlaneSvg(spec.coord).includes("<svg"));
             if (spec.vol) assert.ok(volumeSvg(spec.vol.heights, { dims: spec.vol.dims }).includes("<svg"));
+            if (spec.chance) assert.ok(chanceVisual(spec.chance).includes("<svg"));
           }
+        } else if (q.type === "spin-experiment") {
+          assert.equal(q.outcomes.length, q.spins);
+          assert.ok(chanceVisual(q.chance).includes("<svg") && tallyHtml(q.tallies, q.order).includes("tally-row"));
         } else if (q.type === "tap-cell") {
           assert.ok(q.target[0] >= 0 && q.target[0] < q.rows);
           assert.ok(q.target[1] >= 0 && q.target[1] < q.cols);
@@ -235,4 +241,146 @@ test("inserted levels keep old progress: ids unchanged and nothing is locked", (
   // Progress is stored by level id and every level is open: no code gates on "previous level done".
   const app = fs.readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
   assert.ok(!/locked|unlock|isOpen/i.test(app), "no level locking in app.js");
+});
+
+// ───────── Chance ─────────
+
+const CHANCE_IDS = ["g2-chance-intro", "g3-chance-compare", "g4-chance-fraction"];
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+const reduce = (n, d) => `${n / gcd(n, d)}/${d / gcd(n, d)}`;
+const sayHasFraction = (s) => /\d\s*\/\s*\d/.test(s);
+
+test("chanceWord: 0 impossible, all certain, exactly half equally likely, less than half unlikely, more than half likely", () => {
+  assert.equal(chanceWord(0, 8), "impossible");
+  assert.equal(chanceWord(8, 8), "certain");
+  assert.equal(chanceWord(4, 8), "equally likely");
+  assert.equal(chanceWord(1, 10), "unlikely");
+  assert.equal(chanceWord(4, 9), "unlikely");
+  assert.equal(chanceWord(5, 9), "likely");
+  assert.equal(chanceWord(9, 10), "likely");
+});
+
+test("chance stages sit in their grades, after the old ones, with intro cards and demos", () => {
+  const ids = LEVELS.map((l) => l.id);
+  for (const [id, grade] of [["g2-chance-intro", 2], ["g3-chance-compare", 3], ["g4-chance-fraction", 4]]) {
+    const l = levelById(id);
+    assert.equal(l.grade, grade); assert.equal(l.level, 3);
+    assert.ok(DEMO_IDS.includes(id));
+  }
+  assert.ok(levelById("g2-chance-intro").introCards.length >= 4);
+  assert.ok(ids.indexOf("g2-chance-intro") > ids.indexOf("g2-mirror-grid"));
+  assert.ok(ids.indexOf("g3-chance-compare") > ids.indexOf("g3-symmetry-lines"));
+  assert.ok(ids.indexOf("g4-chance-fraction") > ids.indexOf("g5-volume"));
+});
+
+test("chance: 200 seeds, every bag/spinner is labelled right, choices unique, one right answer, nothing read as 3/8", () => {
+  for (const id of CHANCE_IDS) {
+    for (let seed = 1; seed <= 200; seed++) {
+      const qs = makeLevel(levelById(id), seed);
+      assert.equal(qs.length, PER_LEVEL);
+      for (const q of qs) {
+        assert.ok(!sayHasFraction(q.say + q.hint + q.why), `${id}: a fraction would be read badly: ${q.say} ${q.hint} ${q.why}`);
+        if (q.type === "spin-experiment") continue;
+        assert.equal(new Set(q.choices).size, q.choices.length, `${id}: duplicate choices`);
+        assert.equal(q.choices.filter((c) => c === q.answer).length, 1, `${id}: exactly one right answer`);
+        if (q.type === "intro-match") continue;
+        assert.ok(q.hearChoices, `${id}: choices can be heard`);
+        for (const c of q.choices) {
+          if (q.choiceSay) assert.ok(q.choiceSay[c] && !sayHasFraction(q.choiceSay[c]), `${id}: spoken form of ${c}`);
+        }
+        // Likelihood words follow the one rule, recomputed from the picture itself.
+        if (id === "g2-chance-intro" && q.chanceColor) {
+          const { fav, total } = chanceOf(q.chance, q.chanceColor);
+          assert.equal(q.answer.toLowerCase(), chanceWord(fav, total), `${id}: ${q.prompt}`);
+          assert.ok(total <= 12);
+        }
+        if (id === "g2-chance-intro" && q.chance.coin) assert.equal(q.answer, "Equally likely");
+        if (id === "g2-chance-intro" && q.chanceColor) {
+          const w = chanceWord(...Object.values(chanceOf(q.chance, q.chanceColor)));
+          // never offer a neighbour word that is also loosely true
+          if (w === "impossible") assert.ok(!q.choices.includes("Unlikely"));
+          if (w === "certain") assert.ok(!q.choices.includes("Likely"));
+        }
+      }
+    }
+  }
+});
+
+test("chance intro cards: every card's picture matches its word", () => {
+  const cards = levelById("g2-chance-intro").introCards;
+  const want = { impossible: "impossible", unlikely: "unlikely", likely: "likely", certain: "certain", equal: "equally likely" };
+  for (const c of cards) {
+    assert.equal(c.chance.line, c.id);
+    if (c.chance.coin) { assert.equal(c.id, "equal"); continue; }
+    const color = c.id === "impossible" ? "red" : c.id === "unlikely" ? "red" : c.id === "likely" ? "red" : "green";
+    const { fav, total } = chanceOf(c.chance, color);
+    assert.equal(chanceWord(fav, total), want[c.id], c.id);
+  }
+});
+
+test("g3 compare: the winner always has the bigger share, never a tie; experiment tallies add up", () => {
+  for (let seed = 1; seed <= 200; seed++) {
+    const qs = makeLevel(levelById("g3-chance-compare"), seed);
+    qs.slice(0, 3).forEach((q) => {
+      const [a, b] = q.chance.pair.map((p) => chanceOf(p, q.chanceColor));
+      assert.notEqual(a.fav / a.total, b.fav / b.total, "no ties");
+      assert.equal(a.total, b.total);
+      const win = a.fav > b.fav ? 0 : 1;
+      assert.equal(q.answer, q.choices.find((c) => c === q.answer));
+      assert.ok(q.answer.endsWith(["A", "B"][win]) || (q.answer === ["The spinner", "The bag"][win]), `${q.answer} for ${a.fav} vs ${b.fav}`);
+    });
+    const ex = qs[3];
+    assert.equal(ex.type, "spin-experiment");
+    assert.equal(ex.outcomes.length, 20);
+    assert.equal(Object.values(ex.tallies).reduce((x, y) => x + y, 0), 20, "tallies sum to the spins");
+    const recount = {};
+    for (const i of ex.outcomes) { assert.ok(i >= 0 && i < ex.sections.length); recount[ex.sections[i]] = (recount[ex.sections[i]] ?? 0) + 1; }
+    for (const c of ex.order) assert.equal(recount[c] ?? 0, ex.tallies[c]);
+    const vals = Object.values(ex.tallies).sort((x, y) => y - x);
+    assert.ok(vals[0] > vals[1], "one clear winner for the graph question");
+    const g = qs[4];
+    assert.deepEqual(g.chance.graph.bars.map((b) => b.value), ex.order.map((c) => ex.tallies[c]));
+    assert.equal(g.answer.toLowerCase(), ex.top);
+    assert.ok(barGraphSvg(g.chance.graph).includes("<rect"));
+    assert.equal(makeLevel(levelById("g3-chance-compare"), seed)[3].outcomes.join(), ex.outcomes.join(), "seeded: same seed, same spins");
+  }
+});
+
+test("g4 fractions: answers are fav/total as counted, no wrong choice has the same value, best bag is truly best", () => {
+  for (let seed = 1; seed <= 200; seed++) {
+    const qs = makeLevel(levelById("g4-chance-fraction"), seed);
+    for (const q of qs) {
+      if (q.fraction) {
+        const { n, d } = q.fraction;
+        assert.equal(q.answer, `${n}/${d}`, "answer is not reduced behind the kid's back");
+        const keys = q.choices.map((c) => { const [x, y] = c.split("/").map(Number); return reduce(x, y); });
+        assert.equal(new Set(keys).size, q.choices.length, `same-value choices: ${q.choices}`);
+        if (q.chance.bag) {
+          const total = Object.values(q.chance.bag.counts).reduce((x, y) => x + y, 0);
+          assert.equal(total, d, "bottom number is the whole bag");
+          assert.ok(Object.values(q.chance.bag.counts).includes(n), "top number is one colour's count");
+        }
+        if (q.chance.spinner) assert.equal(q.chance.spinner.sections.length, d);
+      }
+      if (q.bestOf) {
+        const { gs, ts } = q.bestOf;
+        const v = gs.map((g, i) => g / ts[i]);
+        const best = v.indexOf(Math.max(...v));
+        assert.equal(q.answer, `Bag ${"ABC"[best]}`);
+        assert.equal(v.filter((x) => x === v[best]).length, 1, "a single best bag");
+        q.chance.pair.forEach((p, i) => assert.equal(chanceOf(p, q.chanceColor).fav, gs[i]));
+      }
+    }
+    const last = qs[5].bestOf.ts;
+    assert.equal(new Set(last).size, 3, "grade 5 compare uses unlike totals");
+    assert.equal(new Set(qs[4].bestOf.ts).size, 1, "grade 4 compare uses like totals");
+  }
+});
+
+test("today.js offers the chance stages for the right grades and keeps the old ones", () => {
+  const has = (g, id) => stagesFor(g).some((s) => s.id === id);
+  assert.ok(has("2", "g2-chance-intro") && has("2", "g2-polygons"));
+  assert.ok(has("3", "g3-chance-compare") && has("3", "g3-lines"));
+  assert.ok(has("4", "g4-chance-fraction") && has("5", "g4-chance-fraction") && has("4", "g5-volume"));
+  assert.ok(!has("K", "g2-chance-intro"));
 });
