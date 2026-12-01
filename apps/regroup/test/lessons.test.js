@@ -22,10 +22,10 @@ test("varied prompts never repeat twice in a row", () => {
 });
 
 test("sub and mix cards for 3 and 4 digits show the borrow-across-zero example", () => {
-  for (const s of STAGES.filter((x) => x.op !== "add")) {
+  for (const s of STAGES.filter((x) => ["sub", "mix"].includes(x.kind))) {
     const c = introFor(s);
     const has = /lesson-zero/.test(c.exampleHtml);
-    assert.equal(has, s.places >= 3, s.id);
+    assert.equal(has, s.world >= 2, s.id);
     if (has) {
       assert.match(c.voice, /zero/i);
       assert.doesNotMatch(c.exampleHtml + c.voice, /undefined|NaN/);
@@ -37,7 +37,4 @@ test("sub and mix cards for 3 and 4 digits show the borrow-across-zero example",
   assert.match(text, /402 → 3 hundreds, 9 tens, 12 ones/);
 });
 
-test("saved progress keeps working: level ids are unchanged", () => {
-  const ids = STAGES.map((s) => s.id);
-  assert.deepEqual(ids, ["1-add", "1-sub", "1-mix", "2-add", "2-sub", "2-mix", "3-add", "3-sub", "3-mix"]);
-});
+

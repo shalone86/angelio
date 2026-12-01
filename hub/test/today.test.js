@@ -41,8 +41,8 @@ const EXPECT = {
   write: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g4-/, 5: /^g4-/ },
   snap: { PreK: /./, K: /^(count|snap|split|mix|about)-/, 1: /^(mix|about)-/ },
   doubles: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/ },
-  regroup: { 1: /^1-/, 2: /^(2-|est-round-10$)/, 3: /^(3-|est-)/, 4: /^est-any$/ },
-  fractions: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/ },
+  regroup: { 1: /^1-/, 2: /^(2-|est-round-10$)/, 3: /^(3-|est-)/, 4: /^(4-|est-any$)/, 5: /^5-/ },
+  fractions: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g4-/, 5: /^g5-/ },
   measure: { K: /^k1-/, 1: /^k1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g[45]-/, 5: /^g[45]-/ },
   maps: { K: /^k1-/, 1: /^k1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g[45]-/, 5: /^g[45]-/ },
 };
@@ -83,8 +83,8 @@ test("which apps are in each track for each grade", () => {
   assert.equal(show("math", "K"), "snap,measure,maps");
   assert.equal(show("math", "1"), "snap,doubles,regroup,fractions,measure,maps");
   for (const g of ["2", "3"]) assert.equal(show("math", g), "doubles,regroup,fractions,measure,maps");
-  assert.equal(show("math", "4"), "regroup,measure,maps");
-  assert.equal(show("math", "5"), "measure,maps");
+  assert.equal(show("math", "4"), "regroup,fractions,measure,maps");
+  assert.equal(show("math", "5"), "regroup,fractions,measure,maps");
 });
 
 // ───────── real saved shapes ─────────
@@ -172,14 +172,18 @@ test("Math plan: 3 of the grade's apps, picked by the date; the same day always 
   const used = new Set(); for (const c of combos) c.split(",").forEach((x) => used.add(x));
   assert.equal(used.size, 5); // every one of the five gets its turn
 });
-test("Math plan for grades with few apps: PreK is Snap only, 4th grade has Regroup, Measure and Maps, 1 stage each", () => {
+test("Math plan for grades with few apps: PreK is Snap only, 4th grade has Regroup, Fractions, Measure and Maps (3 by date), 5th has Fractions, Measure and Maps, 1 stage each", () => {
   const pk = pickPlan({ track: "math", grade: "PreK", modules: REAL });
   assert.deepEqual([...new Set(pk.steps.map((s) => s.app))], ["snap"]);
   assert.equal(pk.steps.length, 3);
   const g4 = pickPlan({ track: "math", grade: "4", date: "2026-11-30", modules: REAL });
-  assert.deepEqual([...new Set(g4.steps.map((s) => s.app))].sort(), ["maps", "measure", "regroup"]);
+  const apps4 = [...new Set(g4.steps.map((s) => s.app))];
+  assert.equal(apps4.length, 3);
+  assert.ok(apps4.every((a) => ["regroup", "fractions", "measure", "maps"].includes(a)));
   assert.equal(g4.steps.length, 3); // three apps, one stage each
-  assert.deepEqual(g4.steps.map((s) => s.stage).every((id) => /^(g4-|est-any$)/.test(id)), true);
+  assert.deepEqual(g4.steps.map((s) => s.stage).every((id) => /^(g[45]-|[45]-|est-any$)/.test(id)), true);
+  const g5 = pickPlan({ track: "math", grade: "5", date: "2026-11-30", modules: REAL });
+  assert.equal(new Set(g5.steps.map((s) => s.app)).size, 3); // three of Regroup, Fractions, Measure, Maps
 });
 test("plans only include apps that have stages for the grade (and can be broken app by app)", () => {
   for (const track of Object.keys(TRACKS)) for (const g of GRADE_LABELS) {
@@ -274,4 +278,60 @@ test("the done sticker is shared like every app's (angelio:stickers), once per d
   assert.deepEqual(doneToday(s, "2026-12-01"), []);
   assert.equal(Object.keys(JSON.parse(s.getItem("angelio:stickers"))).length, 2);
   for (const k of Object.keys(s.dump())) assert.ok(isKidKey(k), k);
+});
+
+// ───────── "Meet" stages first ─────────
+import { isIntro } from "../public/js/today.js";
+const saveOf = (ids) => ({ levels: Object.fromEntries(ids.map((id) => [id, { plays: 1, done: 1, stars: 3, at: 1 }])) });
+
+test("intro detection: ids, 'Meet' titles and the explicit intro flag", () => {
+  assert.ok(isIntro({ id: "g4-coord-intro", title: "x" }));
+  assert.ok(isIntro({ id: "k-sight", title: "Meet the and a" }));
+  assert.ok(isIntro({ id: "g3-write-because", title: "Because", intro: true }));
+  assert.ok(!isIntro({ id: "g3-lines", title: "Points, Lines & Rays" }));
+});
+
+test("Meet first: for every app and grade, no picked stage skips an undone intro (data-driven, includes Fractions and Regroup)", () => {
+  let intros = 0;
+  for (const a of APPS) for (const g of GRADE_LABELS) {
+    const list = mods[a].stagesFor(g);
+    if (!list.length) continue;
+    const states = [[]]; // a fresh kid
+    list.forEach((s) => { if (isIntro(s)) { intros++; states.push(list.filter((x) => x.id !== s.id).map((x) => x.id)); } }); // did everything except this intro
+    list.forEach((s, i) => states.push(list.slice(0, i).map((x) => x.id))); // did the first i stages
+    for (const done of states) {
+      const saved = saveOf(done);
+      for (const n of [1, 2, 3]) {
+        const picked = pickStages(mods[a], saved, g, n);
+        picked.forEach((s, k) => {
+          const at = list.findIndex((x) => x.id === s.id);
+          if (at < 0) return; // rolled to a later grade: that grade's own list is checked in its turn
+          for (const before of list.slice(0, at)) assert.ok(!isIntro(before) || mods[a].isDone(saved, before.id) || picked.slice(0, k).some((p) => p.id === before.id), `${a}/${g}: picked ${s.id} before undone intro ${before.id}`);
+        });
+      }
+    }
+  }
+  assert.ok(intros >= 10, "the apps really have intro stages");
+});
+
+test("Meet first: the picker puts an undone intro ahead of a later stage, even if an app's order is wrong", () => {
+  const mk = (list) => ({ stagesFor: () => list, isDone: (s, id) => doneIn(s, id) });
+  const wrong = mk([{ id: "a-1", title: "A one" }, { id: "a-2", title: "A two" }, { id: "a-intro", title: "Meet A", intro: true }, { id: "a-3", title: "A three" }]);
+  // a-1 is done, so a-2 comes first, but the intro sits after it: nothing before a-2 to skip
+  assert.deepEqual(pickStages(wrong, saveOf(["a-1"]), "2", 1).map((s) => s.id), ["a-2"]);
+  // a kid with a-1 and a-2 done is offered the intro, then a-3 only after it
+  assert.deepEqual(pickStages(wrong, saveOf(["a-1", "a-2"]), "2", 2).map((s) => s.id), ["a-intro", "a-3"]);
+  const ok = mk([{ id: "a-intro", title: "Meet A", intro: true }, { id: "a-1", title: "A one" }]);
+  assert.deepEqual(pickStages(ok, saveOf([]), "2", 2).map((s) => s.id), ["a-intro", "a-1"]);
+  assert.deepEqual(pickStages(ok, saveOf(["a-intro"]), "2", 1).map((s) => s.id), ["a-1"]);
+});
+
+test("Meet first: a fresh kid's Language (2nd grade) and Math (4th grade) plans start each app on its Meet stage when its list opens with one", () => {
+  for (const [track, grade] of [["language", "2"], ["math", "4"]]) {
+    const plan = pickPlan({ track, grade, modules: mods, saved: {} });
+    for (const step of plan.steps) {
+      const list = mods[step.app].stagesFor(grade);
+      if (isIntro(list[0])) assert.equal(step.stage, list[0].id, `${step.app} starts with its Meet stage`);
+    }
+  }
 });

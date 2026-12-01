@@ -134,7 +134,9 @@ body.proc-game .topbar { display: none; }
   pointer-events: auto; background: transparent; border: 0; cursor: pointer; padding: 2px;
 }
 .opin-tag {
-  padding: 2px 7px; border-radius: 99px; background: rgb(255 251 240 / .94); color: #1f2b3d;
+  /* A single emoji sits in a true circle (min size = height); longer labels ("🌉 Bridge!") grow into a pill. */
+  display: inline-grid; place-items: center; box-sizing: border-box; min-width: 2.1em; height: 2.1em;
+  padding: 0 .4em; line-height: 1; border-radius: 99px; background: rgb(255 251 240 / .94); color: #1f2b3d;
   border: 2px solid #2b6cb0; font: 800 .78rem/1.1 var(--font-display); white-space: nowrap;
   box-shadow: 0 2px 0 rgb(0 0 0 / .24);
 }
