@@ -5,8 +5,8 @@
 - **One repo:** all of Angelio is here: `hub/` (angelio.org), `apps/<name>/` (each app, still its own Worker
   with its own wrangler.jsonc), `template/` (the app template). The old per-app repos (snap-split, regroup,
   doubles, grammar, fractions, letterlane, readaloud, watch, articulation, app-template) are archives: work here.
-  `npm install` once at the top; `npm test` runs every suite; deploy with `npm run deploy -- <app>` (it refuses
-  uncommitted work).
+  `npm install` once at the top; `npm test` runs every suite. Pushing to main tests and deploys every app, then the hub
+  (`.github/workflows/deploy.yml`; "Studio backup:" commits skip it). By hand: `npm run deploy -- <app>` (it refuses uncommitted work).
 - **The shared kit has one master copy: `kit/`** (voice, stickers, store, finish screen, Next button…). Never edit an app's
   `public/js/kit/` copy: change `kit/`, run `npm run kit-sync`, bump each app's sw.js VERSION, test, commit. `npm test` fails
   if any copy drifts. Articulate isn't on the kit (older, separate design).
