@@ -33,16 +33,21 @@ export const APPS = {
 import { normalizeCode, newCode, codeStatus, day, month } from "./codes.js";
 import { stripeApi } from "./stripe.js";
 import { moveApi } from "./move.js";
+import { syncApi, cleanupSync } from "./sync.js";
 import { studioApi, backupToGitHub, READING_LIVE, ART_LIVE, CANDLES_LAYOUT, DIORAMA_SCENES, voxKey } from "./studio.js";
 import { artSlug } from "../public/js/art-content.js";
 import { voiceSet, publicClips, isPrivate, putClip, deleteClip, voiceLinkApi, voicesAdminApi } from "./voices.js";
 
 export default {
   // Every night: copy the Studio's library into GitHub (does nothing without a GITHUB_TOKEN secret).
-  async scheduled(event, env, ctx) { ctx.waitUntil(backupToGitHub(env).then((r) => console.log("studio backup", JSON.stringify(r)))); },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(backupToGitHub(env).then((r) => console.log("studio backup", JSON.stringify(r))));
+    ctx.waitUntil(cleanupSync(env).then((n) => console.log("sync cleanup", n)).catch(() => {})); // kid sync: documents idle for 365 days
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === "/api/move" || url.pathname.startsWith("/api/move/")) return moveApi(request, url, env).catch(() => json({ error: "Something went wrong. Please try again." }, 500));
+    if (url.pathname.startsWith("/api/sync/")) return syncApi(request, url, env).catch(() => json({ error: "Something went wrong. Please try again." }, 500));
     if (url.pathname.startsWith("/api/stripe/")) return stripeApi(request, url, env).catch((e) => json({ error: String(e?.message ?? e) }, 500));
     if (url.pathname.startsWith("/api/")) return api(request, url, env).catch((e) => json({ error: String(e?.message ?? e) }, 500));
     const [, first = "", ...rest] = url.pathname.split("/");

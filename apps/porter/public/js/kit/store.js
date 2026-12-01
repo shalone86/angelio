@@ -12,6 +12,7 @@ const BASE_SETTINGS = {
 };
 
 import { shareSticker } from "./stickers.js";
+import { applyPendingSync, startAutoSync, noteChange } from "./sync.js";
 
 let KEY = "app:v1";
 let DEFAULTS = { settings: { ...BASE_SETTINGS }, levels: {}, seen: {}, stickers: [], solved: 0 };
@@ -20,7 +21,9 @@ let state = structuredClone(DEFAULTS);
 export function init(key, extraSettings = {}) {
   KEY = key;
   DEFAULTS = { settings: { ...BASE_SETTINGS, ...extraSettings }, levels: {}, seen: {}, stickers: [], solved: 0 };
+  applyPendingSync(); // a merge from another device waits for the next open: write it before reading the save (kit/sync.js)
   state = load();
+  startAutoSync(); // optional kid sync: does nothing unless the playing kid is linked to a code
   // With 2+ kids on this device, show the active kid's face in the top bar (kit/kids.js; does nothing otherwise).
   if (typeof document !== "undefined") import("./kids.js").then((m) => m.mountFaceButton()).catch(() => {});
   // Today's Lesson: a plan lasts only while the kid stays on its steps (kit/today.js); anywhere else it ends quietly.
@@ -41,6 +44,7 @@ function load() {
 }
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage blocked */ }
+  noteChange();
 }
 
 export const settings = () => state.settings;
