@@ -387,14 +387,28 @@ export function createRoad(canvas, { models = {}, crewInfo }) {
         g.add(d.g);
         g.userData = { actor: d };
       } else {
+        // Stand-in pup, built to read clearly as a DOG next to the cats: bigger, white with brown patches,
+        // floppy ears hanging down, a long snout with a black nose, a red collar and a wagging tail.
         const pup = new THREE.Group();
-        block(4.8, 2.4, 2.8, 0, 0.8, 0, mat("#b57335"), pup);
-        block(2.6, 2.4, 2.6, 2.2, 2.2, 0, mat("#c98743"), pup);
-        block(1.0, 1.6, 0.9, -2.5, 2.4, 0, mat("#7a4a1e"), pup);
-        block(0.8, 1.0, 0.8, 2.0, 4.3, 0.9, mat("#6b3f16"), pup);
-        block(0.8, 1.0, 0.8, 2.0, 4.3, -0.9, mat("#6b3f16"), pup);
+        const fur = mat("#f3ead8"), patch = mat("#9a5a24"), dark = mat("#2a1a10");
+        block(5.6, 2.6, 3.0, 0, 1.4, 0, fur, pup);                       // body
+        block(2.2, 0.3, 3.05, -0.6, 3.75, 0, patch, pup);                // patch on the back
+        for (const lx of [-2.0, 2.0]) for (const lz of [-0.9, 0.9]) block(0.9, 1.5, 0.9, lx, 0, lz, fur, pup); // legs
+        block(0.5, 0.9, 3.1, 2.55, 3.4, 0, mat("#d8322d"), pup);         // red collar
+        block(2.8, 2.6, 2.8, 3.6, 3.2, 0, fur, pup);                     // head
+        block(1.8, 1.3, 1.9, 5.5, 3.3, 0, mat("#e6dac2"), pup);          // long snout
+        block(0.5, 0.6, 0.8, 6.45, 4.0, 0, dark, pup);                   // nose
+        block(0.4, 0.5, 0.5, 4.9, 4.9, 0.7, dark, pup);                  // eyes
+        block(0.4, 0.5, 0.5, 4.9, 4.9, -0.7, dark, pup);
+        block(1.4, 2.4, 0.5, 3.4, 2.4, 1.55, patch, pup);                // floppy ears hanging down
+        block(1.4, 2.4, 0.5, 3.4, 2.4, -1.55, patch, pup);
+        const wag = new THREE.Group();
+        wag.position.set(-2.9, 3.6, 0);
+        block(0.7, 0.7, 2.0, -0.4, 0, 0, patch, wag);                     // tail (wags side to side)
+        pup.add(wag);
+        pup.scale.setScalar(1.1);
         g.add(pup);
-        g.userData = { pup };
+        g.userData = { pup, wag };
       }
     } else if (o.kind === "cat" && (models["cat-walk"] || models["cat-idle"])) {
       // His own cat (Drawings → animals: cat-idle / cat-walk) wins over the stand-in below.
@@ -633,6 +647,7 @@ export function createRoad(canvas, { models = {}, crewInfo }) {
         } else if (pup) {
           pup.rotation.y = o.vx < 0 ? Math.PI : 0;
           pup.position.y = Math.abs(Math.sin(time * 14)) * 0.45;
+          if (mesh.userData.wag) mesh.userData.wag.rotation.y = Math.sin(time * 18) * 0.7;
         }
       } else if (o.kind === "cat" && mesh.userData.actor) {
         const a = mesh.userData.actor;
