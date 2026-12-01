@@ -208,6 +208,7 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .parent-tools a:hover strong, .parent-tools button:hover strong { text-decoration: underline; }
 .parent-tools :is(a, button):focus-visible { outline: 4px solid var(--sun, #ffc83d); outline-offset: 2px; }
 .parent-tools span { color: var(--muted); }
+.parent-tools .kids-card-face.on { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--kc, #ffd166); border: 2px solid #fff; box-shadow: 0 1px 0 rgb(0 0 0 / .2); font-size: 18px; line-height: 1; vertical-align: middle; color: inherit; }
 
 .section-header { flex-wrap: nowrap; gap: 8px; }
 .section-feather {

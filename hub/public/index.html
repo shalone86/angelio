@@ -62,6 +62,7 @@
     <div class="duo parent-tools">
       <a href="/regroup/#/show"><strong>🔢 Big Number Board</strong><span>Show a number in standard, expanded, and word form.</span></a>
       <a href="/grammar/#/copy"><strong>📝 Show &amp; Copy Board</strong><span>Display words or sentences with optional Montessori grammar symbols.</span></a>
+      <a href="/kids/" data-kids-card><strong><span class="kids-card-face" aria-hidden="true">🙂</span> Kids &amp; devices</strong><span>Add a kid, switch kids, sync or move a kid to another device.</span></a>
       <button type="button" data-skill-open aria-haspopup="dialog"><strong>🔍 Skill Search</strong><span>Find the right game, Watch &amp; Sing lesson or song: try “commas”, “telling time” or “advent”.</span></button>
     </div>
   </section>
@@ -88,6 +89,7 @@
 </main>
 <script type="module" src="js/hub.js"></script>
 <script type="module" src="/js/skill-search-ui.js"></script>
-<script type="module">import("/js/kids.js").then((m) => m.mountFaceButton()).catch(() => {});</script>
+<script type="module">import("/js/kids.js").then((m) => m.mountFaceButton()).catch(() => {});
+import("/js/kids-card.js").then((m) => m.mountKidsCard()).catch(() => {});</script>
 </body>
 </html>
