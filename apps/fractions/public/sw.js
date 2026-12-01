@@ -14,7 +14,7 @@ const ASSETS = [
   "js/fractions.js", "js/fractions45.js", "js/words.js", "js/entry.js", "js/place.js", "js/asks.js", "js/visuals.js",
   "js/draw.js", "js/lessons.js", "js/lessons45.js", "js/sense.js", "js/senseview.js",
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
-  "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/lesson.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/today.js",
+  "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/lesson.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/today.js",
 ];
 
 self.addEventListener("install", (e) => {

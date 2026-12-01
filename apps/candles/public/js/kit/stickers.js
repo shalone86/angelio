@@ -6,6 +6,8 @@
 // One sticker per level: a mini one when the level had mistakes, giant when it had none.
 // A mini sticker grows into a giant one when the level is played again with no mistakes.
 
+import { bellsLedger, bellsEarn, deviceId } from "./sync-merge.js";
+
 const KEY = "angelio:stickers";
 export const STICKER_WORLD = "https://angelio.org/stickers/"; // set to "" in your own app to hide the link
 
@@ -36,10 +38,14 @@ export function loadBells(store = typeof localStorage !== "undefined" ? localSto
   }
 }
 
+/** Earn bells. Stored as { bells, earned, spent, l }: `bells` is the balance apps read; `l` is this kid's per-device ledger
+ *  ({ <deviceId>: { e, s } }, kit/sync-merge.js) that lets devices sync without losing or doubling bells. */
 export function awardBells(amount, store = typeof localStorage !== "undefined" ? localStorage : null) {
   const added = Math.max(0, Math.round(Number(amount) || 0));
-  const cur = loadBells(store);
-  const next = { bells: cur.bells + added, earned: cur.earned + added, spent: cur.spent };
+  let raw = null;
+  try { raw = JSON.parse(store?.getItem(BELLS_KEY) ?? "null"); } catch { /* start fresh */ }
+  const next = bellsEarn(raw ?? {}, deviceId(store), added);
   try { store?.setItem(BELLS_KEY, JSON.stringify(next)); } catch { /* storage blocked */ }
-  return { added, ...next, ready: next.bells >= BOX_COST };
+  const { l: _l, ...out } = next;
+  return { added, ...out, ready: next.bells >= BOX_COST };
 }

@@ -243,3 +243,32 @@
   .play-top .dots { gap: 4px; min-width: 0; }
   .play-top .dots i { width: 9px; height: 9px; }
 }
+
+/* Chance: spinners, marble bags, coins, dice, tallies, bar graphs */
+.chance-vis { display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 100%; }
+.chance-svg { max-width: 100%; height: auto; display: block; overflow: visible; }
+.chance-cap, .chance-fig figcaption { font: 800 .9rem/1.25 var(--font-body); color: #2b2340; text-align: center; }
+.chance-pair { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 14px; max-width: 100%; }
+.chance-fig { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.spin-wheel { transform-origin: 100px 100px; transform-box: view-box; }
+.spin-anim { animation: chance-spin 2.4s cubic-bezier(.17, .67, .2, 1) .3s both; }
+@keyframes chance-spin { from { transform: rotate(0deg); } to { transform: rotate(var(--to, 1080deg)); } }
+.pull-marble { animation: chance-pull 1.6s ease-in-out .5s both; transform-box: fill-box; transform-origin: center; }
+@keyframes chance-pull { 0% { transform: translate(0, 0) scale(1); } 70% { transform: translate(0, -78px) scale(1.5); } 100% { transform: translate(0, -78px) scale(1.5); } }
+.coin-flip { animation: chance-flip 1.6s ease-in-out .3s both; transform-box: fill-box; transform-origin: center; }
+@keyframes chance-flip { 0%, 100% { transform: scaleY(1); } 20% { transform: scaleY(.08); } 40% { transform: scaleY(1); } 60% { transform: scaleY(.08); } 80% { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .spin-anim, .pull-marble, .coin-flip { animation-duration: .01s; animation-delay: 0s; } }
+
+.spin-stage { width: 100%; max-width: 420px; }
+.spin-count { font: 800 1rem var(--font-body); color: #2b2340; }
+.tally-board { display: flex; flex-direction: column; gap: 4px; width: 100%; min-width: 220px; }
+.tally-row { display: flex; align-items: center; gap: 8px; font: 800 1rem var(--font-body); color: #2b2340; min-height: 30px; }
+.tally-row b { width: 58px; flex: none; }
+.tally-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #2b2340; flex: none; }
+.tally-marks { flex: 1; display: flex; flex-wrap: wrap; gap: 8px; font: 900 1.25rem/1 var(--font-display); letter-spacing: 3px; }
+.tg { position: relative; display: inline-block; }
+.tg.five::after { content: ""; position: absolute; left: -2px; right: 0; top: 50%; border-top: 3px solid #e5484d; transform: rotate(-18deg); }
+.tally-n { font: 900 1.1rem var(--font-display); min-width: 26px; text-align: right; }
+
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1.05; font-weight: 900; }
+.frac span:first-child { border-bottom: 3px solid currentColor; padding: 0 5px 1px; }

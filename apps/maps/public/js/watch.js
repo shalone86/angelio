@@ -1,4 +1,4 @@
-// Animated "Watch How" worked-example engine for all 23 Maps, Grids & Geometry levels.
+// Animated "Watch How" worked-example engine for all the Maps, Grids & Geometry levels.
 // Drives both the #/watch/:id full screen and the compact pre-game lesson card demo.
 
 import * as S from "./kit/store.js";
@@ -7,7 +7,7 @@ import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { esc, wireVoiceToggle } from "./kit/ui.js";
 import { LEVELS, levelById } from "./maps.js";
-import { shapeSvg, linesSvg, angleSvg, compassSvg, coordPlaneSvg, volumeSvg, pathOverlaySvg } from "./maps-svg.js";
+import { shapeSvg, linesSvg, angleSvg, compassSvg, coordPlaneSvg, volumeSvg, pathOverlaySvg, chanceVisual, tallyHtml, fracHtml, wheelAngleFor } from "./maps-svg.js";
 
 const COLS_AZ = ["A", "B", "C", "D", "E"];
 const eqPos = (a, b) => a && b && a[0] === b[0] && a[1] === b[1];
@@ -642,6 +642,135 @@ function buildFrames(id) {
           sound: "right",
         },
       ];
+
+    case "g2-chance-intro": {
+      const spin = (secs, i) => ({ sections: secs, spinTo: Math.round(1080 + wheelAngleFor(i, secs.length)) });
+      const redBlue = ["red", "blue", "blue", "blue", "blue", "blue", "blue", "blue"];
+      return [
+        {
+          caption: "Chance tells how likely something is.",
+          say: "Chance tells us how likely something is. It goes from impossible all the way to certain.",
+          visual: chanceVisual({ line: "all" }, { size: 150 }),
+        },
+        {
+          caption: "Spin! Only 1 part is red. Landing on red is unlikely.",
+          say: "Spin the spinner. Only one part out of eight is red, so landing on red is unlikely.",
+          visual: chanceVisual({ spinner: spin(redBlue, 3), line: "unlikely" }, { size: 150 }),
+          sound: "pop",
+        },
+        {
+          caption: "Pull a marble! Most are red, so red is likely.",
+          say: "Pull a marble from the bag. Nine of the ten marbles are red, so pulling red is likely.",
+          visual: chanceVisual({ bag: { counts: { red: 9, blue: 1 }, pull: "red" }, line: "likely" }, { size: 150 }),
+          sound: "pop",
+        },
+        {
+          caption: "Flip a coin: heads or tails are equally likely.",
+          say: "Flip a coin. Heads and tails have the same chance, so they are equally likely.",
+          visual: chanceVisual({ coin: { flip: true }, line: "equal" }, { size: 150 }),
+          sound: "pop",
+        },
+        {
+          caption: "Red from a bag of only blue? Impossible!",
+          say: "Can you pull a red marble from a bag with only blue marbles? No, that is impossible.",
+          visual: chanceVisual({ bag: { counts: { blue: 6 } }, line: "impossible" }, { size: 150 }),
+          sound: "pop",
+        },
+        {
+          caption: "A spinner that is all green: green is certain!",
+          say: "Every part of this spinner is green, so landing on green is certain. It will always happen!",
+          visual: chanceVisual({ spinner: spin(Array(6).fill("green"), 2), line: "certain" }, { size: 150 }),
+          sound: "right",
+        },
+      ];
+    }
+
+    case "g3-chance-compare": {
+      const pair = [
+        { bag: { counts: { red: 2, blue: 6 } }, caption: "Bag A" },
+        { bag: { counts: { red: 6, blue: 2 } }, caption: "Bag B" },
+      ];
+      const spinSecs = ["red", "red", "red", "blue"];
+      const graph = (r, b) => ({ bars: [{ label: "red", value: r, color: "red" }, { label: "blue", value: b, color: "blue" }], max: 20, step: 5, title: "Spins" });
+      const tal = (r, b) => tallyHtml({ red: r, blue: b }, ["red", "blue"]);
+      return [
+        {
+          caption: "Which bag is more likely to give red? Count the red!",
+          say: "Which bag is more likely to give red? Count the red marbles in each bag.",
+          visual: `${chanceVisual({ pair }, { size: 130 })}${demoChoices(["Bag A", "Bag B", "Same chance"])}`,
+        },
+        {
+          caption: "Bag B has 6 red, Bag A only 2. Bag B is more likely!",
+          say: "Bag B has six red marbles and bag A has only two. More red means more likely, so bag B.",
+          visual: `${chanceVisual({ pair }, { size: 130 })}${demoChoices(["Bag A", "Bag B", "Same chance"], { pick: "Bag B" })}`,
+          sound: "right",
+        },
+        {
+          caption: "Now spin 20 times! After 5 spins: 3 red, 2 blue.",
+          say: "Now let's spin twenty times and count every spin. After five spins we have three red and two blue.",
+          visual: `${chanceVisual({ spinner: { sections: spinSecs, spinTo: Math.round(1080 + wheelAngleFor(3, 4)) } }, { size: 120 })}${tal(3, 2)}`,
+          sound: "pop",
+        },
+        {
+          caption: "After 20 spins: 13 red, 7 blue.",
+          say: "After twenty spins we have thirteen red and seven blue.",
+          visual: tal(13, 7),
+          sound: "pop",
+        },
+        {
+          caption: "Make a bar graph of the tallies: red is the tallest bar!",
+          say: "A bar graph shows the tallies. Red has the tallest bar.",
+          visual: chanceVisual({ graph: graph(13, 7) }, { size: 150 }),
+          sound: "right",
+        },
+        {
+          caption: "Spin 20 more: 11 red, 9 blue. Chance doesn't promise!",
+          say: "Spin twenty more times and the numbers change a little: eleven red and nine blue. Chance doesn't promise exactly what happens.",
+          visual: chanceVisual({ graph: graph(11, 9) }, { size: 150 }),
+          sound: "pop",
+        },
+      ];
+    }
+
+    case "g4-chance-fraction": {
+      const bag = { red: 3, blue: 5 };
+      const trio = [
+        { bag: { counts: { green: 3, blue: 5 } }, caption: "Bag A: 3 green of 8" },
+        { bag: { counts: { green: 2, blue: 3 } }, caption: "Bag B: 2 green of 5" },
+        { bag: { counts: { green: 5, blue: 5 } }, caption: "Bag C: 5 green of 10" },
+      ];
+      return [
+        {
+          caption: "3 red marbles out of 8 marbles in all.",
+          say: "This bag has eight marbles in all. Three of them are red.",
+          visual: chanceVisual({ bag: { counts: bag } }, { size: 150 }),
+        },
+        {
+          caption: "Chance of red = red marbles out of all marbles = 3/8.",
+          say: "The chance of pulling red is red marbles out of all the marbles. That is three out of eight.",
+          visual: `${chanceVisual({ bag: { counts: bag, pull: "red" } }, { size: 150 })}<div class="step-pill">Chance of red: ${fracHtml(3, 8)}</div>`,
+          sound: "pop",
+        },
+        {
+          caption: "A fair die has 6 equal faces. One face is a 4: 1/6.",
+          say: "A fair die has six equal faces. Only one face is a four, so the chance is one out of six.",
+          visual: `${chanceVisual({ die: { mark: [4] } }, { size: 140 })}<div class="step-pill">Chance of a 4: ${fracHtml(1, 6)}</div>`,
+          sound: "pop",
+        },
+        {
+          caption: "A fair coin has 2 sides. Heads is 1/2.",
+          say: "A fair coin has two sides. Heads is one out of two.",
+          visual: `${chanceVisual({ coin: { flip: true } }, { size: 140 })}<div class="step-pill">Chance of heads: ${fracHtml(1, 2)}</div>`,
+          sound: "pop",
+        },
+        {
+          caption: "Best chance of green? Compare 3/8, 2/5 and 5/10. Half is the biggest!",
+          say: "Which bag gives the best chance of green? Compare three out of eight, two out of five, and five out of ten. Five out of ten is one half, the biggest, so bag C.",
+          visual: `${chanceVisual({ pair: trio }, { size: 100 })}${demoChoices(["Bag A", "Bag B", "Bag C"], { pick: "Bag C" })}`,
+          sound: "right",
+        },
+      ];
+    }
 
     case "g5-volume":
     default: {
