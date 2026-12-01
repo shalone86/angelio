@@ -63,6 +63,9 @@ const newId = () => `k${Math.random().toString(36).slice(2, 8)}${Date.now().toSt
 const cleanName = (n) => String(n ?? "").replace(/\s+/g, " ").trim().slice(0, 20);
 const writeState = (s, st) => s.setItem(KIDS_KEY, JSON.stringify(st));
 const stashKey = (id) => STASH_PREFIX + id;
+/** A kid's sync bookkeeping (kit/sync.js): this device's last-merged copy and a merge waiting for the next open. Device keys, never kid keys. */
+export const syncKeysOf = (id) => [`angelio:sync:${id}`, `angelio:syncpending:${id}`];
+const forgetSync = (store, id) => { for (const k of syncKeysOf(id)) { try { store.removeItem(k); } catch { /* nothing more to do */ } } };
 
 /** Add a kid. The first kid adopts whatever is already saved on this device, so nobody loses progress. */
 export function addKid(store, { name = "", face, grade = "" } = {}) {
@@ -141,7 +144,7 @@ export function removeKid(store, id) {
   if (!st?.list.some((k) => k.id === id)) return false;
   if (st.list.length === 1) {
     for (const k of liveKidKeys(store)) store.removeItem(k);
-    store.removeItem(stashKey(id)); store.removeItem(KIDS_KEY);
+    store.removeItem(stashKey(id)); store.removeItem(KIDS_KEY); forgetSync(store, id);
     return true;
   }
   if (st.active === id) {
@@ -149,7 +152,7 @@ export function removeKid(store, id) {
     if (!switchKid(store, next.id)) return false;
   }
   const now = kidsState(store);
-  store.removeItem(stashKey(id));
+  store.removeItem(stashKey(id)); forgetSync(store, id);
   writeState(store, { active: now.active, list: now.list.filter((k) => k.id !== id) });
   return true;
 }

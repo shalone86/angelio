@@ -31,6 +31,15 @@ function kidOf(store, kidId) {
 }
 const syncState = (store, id) => readJson(store, stateKey(id)) ?? {};
 
+/** Is a merge from another device parked for the playing kid? (kit/sync-banner.js offers "Update" for it on an app's home screen.) */
+export function hasPendingSync(store = defaultStore()) {
+  try {
+    const st = store && kidsState(store);
+    const kid = st?.list.find((k) => k.id === st.active);
+    return !!(kid?.sync && store.getItem(pendingKey(kid.id)));
+  } catch { return false; }
+}
+
 /** What applying `doc` would change for this kid: { writes: { key: string }, profile: {…} } (empty when nothing). */
 function changesFor(store, kid, doc, now = Date.now()) {
   const dev = deviceId(store);
@@ -188,6 +197,7 @@ export function startAutoSync(o = {}) {
   setTimeout(() => go(MIN_PUSH_GAP), 2000);
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") go(10_000); });
   window.addEventListener("online", () => go(10_000));
+  setInterval(() => { if (document.visibilityState === "visible") go(90_000); }, 90_000); // so a change from another device can show up while this one sits on a home screen
 }
 /** A save just happened (kit/store.js calls this): push soon, but never more often than once a minute. */
 export function noteChange(o = {}) {

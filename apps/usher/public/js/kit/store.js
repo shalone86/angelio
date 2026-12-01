@@ -13,6 +13,8 @@ const BASE_SETTINGS = {
 
 import { shareSticker } from "./stickers.js";
 import { applyPendingSync, startAutoSync, noteChange } from "./sync.js";
+import { activeKid } from "./kids.js";
+import { startOverSynced, startOverWarning } from "./sync-ui.js";
 
 let KEY = "app:v1";
 let DEFAULTS = { settings: { ...BASE_SETTINGS }, levels: {}, seen: {}, stickers: [], solved: 0 };
@@ -28,6 +30,8 @@ export function init(key, extraSettings = {}) {
   if (typeof document !== "undefined") import("./kids.js").then((m) => m.mountFaceButton()).catch(() => {});
   // Today's Lesson: a plan lasts only while the kid stays on its steps (kit/today.js); anywhere else it ends quietly.
   if (typeof document !== "undefined") import("./today.js").then((m) => m.watchPlan()).catch(() => {});
+  // "New progress from another device — Update", on a home screen only (kit/sync-banner.js; does nothing unless a merge is waiting).
+  if (typeof document !== "undefined") import("./sync-banner.js").then((m) => m.mountSyncBanner()).catch(() => {});
 }
 
 function load() {
@@ -85,7 +89,17 @@ export function finishLevel(id, stars, sticker = null, big = stars >= 3) {
   if (entry) shareSticker(KEY.split(":")[0], id, entry.e, entry.big);
   return entry ? { e: entry.e, big: entry.big, isNew, grew, first } : { e: null, big: false, isNew: false, grew: false, first };
 }
-export function resetProgress() { state.levels = {}; state.stickers = []; state.solved = 0; save(); }
+/** Start over. For a kid synced with other devices it also unlinks them and erases the online copy (else the other devices would hand it all back): the grown-up is asked first. */
+export function resetProgress() {
+  let synced = false;
+  try { synced = !!activeKid()?.sync?.code; } catch { /* no kids on this device */ }
+  if (synced) {
+    if (typeof confirm === "function" && !confirm(startOverWarning)) return false;
+    startOverSynced();
+  }
+  state.levels = {}; state.stickers = []; state.solved = 0; save();
+  return true;
+}
 
 export function dailyRecord(dateKey) {
   const cur = state.settings.daily;

@@ -2,6 +2,9 @@
 // Moving a kid to another device: /api/move gives a 6-letter code (hub/worker/move.js; the data is deleted when used or after 10 minutes).
 // The swap itself lives in /js/kids.js (a copy of kit/kids.js); it only ever runs here, never in the middle of a game.
 import { FACES, GRADES, gradeName, kidsState, addKid, updateKid, switchKid, removeKid, exportKid, importKid, greeting, safeBack } from "/js/kids.js";
+import { createCode, linkKid, unlinkKid, syncNow, SYNC_API } from "/js/sync.js";
+import { WORDS, CODE_ALPHABET } from "/js/sync-merge.js";
+import { syncStatus, syncStateOf, codeParts, sayChar, isFinalWord, parseCodeInput, assembleCode, kidLinkedTo, hasKidSaves } from "/js/sync-ui.js";
 
 const app = document.getElementById("app");
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -12,7 +15,7 @@ const back = safeBack(new URLSearchParams(location.search).get("back"));
 document.getElementById("home").href = back === "/" ? "/" : back;
 document.getElementById("home").setAttribute("aria-label", back === "/" ? "Angelio home" : "Back to what you were playing");
 
-let view = { mode: "pick" }; // pick | form {id?, face, name, grade} | confirm {id} | move {id, state, code, ends} | bring {letters, state}
+let view = { mode: "pick" }; // pick | form {id?, face, name, grade, synced?} | confirm {id, kind?} | move {id, state, code, ends} | bring {letters, state} | sync {id, state, status, showCode} | link {word, chars, state, error}
 let grown = false, busy = false, lastHello = -1, message = "";
 let said = "";
 let notice = "", timer = 0, spellTok = 0, boxLit = -1;
@@ -50,6 +53,8 @@ function render() {
   if (view.mode === "bring") return renderBring();
   if (view.mode === "form") return renderForm(st);
   if (view.mode === "confirm") return renderConfirm(st);
+  if (view.mode === "sync") return renderSync(st);
+  if (view.mode === "link") return renderLink();
   const kids = st?.list ?? [];
   const lead = kids.length ? "Tap your face to play!" : "Give everyone their own stickers and progress. Add a kid to start.";
   const cards = kids.map((k) => `<div class="card">
@@ -59,7 +64,8 @@ function render() {
         ${k.grade ? `<small>${k.grade === "PreK" || k.grade === "K" ? esc(k.grade) : `Grade ${esc(k.grade)}`}</small>` : ""}
       </button>
       ${grown ? `<div class="tools"><button data-edit="${esc(k.id)}">Change</button><button class="danger" data-remove="${esc(k.id)}">Remove</button></div>
-        <div class="tools"><button data-move="${esc(k.id)}">📲 Move to another device</button></div>` : ""}
+        <div class="tools"><button data-move="${esc(k.id)}">📲 Move to another device</button></div>
+        <div class="tools"><button data-sync="${esc(k.id)}">${k.sync ? "🔄 Synced: manage" : "🔄 Keep in sync on other devices"}</button></div>` : ""}
     </div>`).join("");
   app.innerHTML = `<p class="lead">${esc(lead)}</p>
     ${notice ? `<p class="ok" role="status">${esc(notice)}</p>` : ""}
@@ -67,6 +73,7 @@ function render() {
     <div class="grid">${cards}</div>
     <button class="big" data-add>➕ Add a kid</button>
     <button class="big plain" data-bring>📥 Bring a kid here</button>
+    <button class="big plain" data-link>🔄 Sync a kid from another device</button>
     ${kids.length ? "" : `<p class="note">Stickers and progress already on this device go to the first kid you add.</p>`}
     ${grown && !kids.length ? `<button class="big plain" data-move-device>📲 Move this device's progress to another device</button>` : ""}
     ${grown ? `<button class="big plain" data-done>✔ Done</button>`
@@ -80,7 +87,8 @@ function render() {
 function renderForm() {
   const f = view;
   app.innerHTML = `<div class="panel">
-      <h2>${f.id ? "Change this kid" : "Add a kid"}</h2>
+      <h2>${f.synced ? "Who is this on this device?" : f.id ? "Change this kid" : "Add a kid"}</h2>
+      ${f.synced ? `<p class="ok" role="status">Synced! Their progress is here.</p><p class="note">Names stay on each device. The name is never saved online.</p>` : ""}
       <label>Pick a face</label>
       <div class="faces" role="group" aria-label="Faces">${FACES.map((e) => `<button class="face-pick" data-face="${e}" aria-pressed="${f.face === e}" aria-label="${e}">${e}</button>`).join("")}</div>
       <label for="nm">First name (you can leave it empty)</label>
@@ -88,9 +96,9 @@ function renderForm() {
       <label>Grade</label>
       <div class="chips" role="group" aria-label="Grade">${GRADES.map((g) => `<button class="chip" data-grade="${g}" aria-pressed="${f.grade === g}">${g}</button>`).join("")}</div>
       ${!f.id && !kidsState(store) ? `<p class="note">Stickers and progress already on this device will belong to this kid.</p>` : ""}
-      <div class="row"><button class="big plain" data-cancel>Cancel</button><button class="big" data-save>Save</button></div>
+      <div class="row"><button class="big plain" data-cancel>${f.synced ? "Skip" : "Cancel"}</button><button class="big" data-save>Save</button></div>
     </div>`;
-  said = "Pick a face, and type a name if you like.";
+  said = f.synced ? "Now pick a name and a face for this device. Names stay on each device." : "Pick a face, and type a name if you like.";
   const nm = document.getElementById("nm");
   nm.oninput = () => { f.name = nm.value; };
   app.querySelectorAll("[data-face]").forEach((b) => b.onclick = () => { f.face = b.dataset.face; app.querySelectorAll("[data-face]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); });
@@ -104,9 +112,10 @@ function renderForm() {
       if (f.id) updateKid(store, f.id, { name: nm.value, face: f.face, grade: f.grade });
       else addKid(store, { name: nm.value, face: f.face, grade: f.grade });
       message = "";
+      if (f.synced) notice = `${nm.value.trim() || "Your kid"} is synced here! Tap the face to play.`;
     } catch { message = "Could not save. Is this browser blocking storage?"; }
     view = { mode: "pick" }; render();
-    say(f.id ? "All changed!" : "Hooray! Now tap your face to play.");
+    say(f.synced ? "Hooray! Now tap the face to play." : f.id ? "All changed!" : "Hooray! Now tap your face to play.");
   };
 }
 
@@ -114,20 +123,44 @@ function renderConfirm(st) {
   const k = st?.list.find((x) => x.id === view.id);
   if (!k) { view = { mode: "pick" }; return render(); }
   const only = st.list.length === 1;
+  const kind = view.kind || "remove";
+  const danger = `style="background:#ffb3ad;box-shadow:0 5px 0 #d97d76;color:#4a0f0a"`;
+  const who = `<p class="kid-line"><span style="font-size:2.4rem">${esc(k.face)}</span> <b>${esc(kidName(k))}</b></p>`;
+  if (kind === "erase") {
+    app.innerHTML = `<div class="panel"><h2>Are you sure?</h2>${who}
+      <p>This stops syncing ${esc(kidName(k))} on every device and erases the online copy. The progress, stickers and bells on each device stay where they are. This cannot be undone.</p>
+      ${view.error ? `<p class="err" role="alert">${esc(view.error)}</p>` : ""}
+      <div class="row"><button class="big plain" data-cancel>No, keep syncing</button><button class="big" data-yes ${danger}>Yes, erase it</button></div></div>`;
+    said = `Stop syncing ${kidName(k)} everywhere and erase the online copy? Are you sure?`;
+    app.querySelector("[data-cancel]").onclick = () => { view = { mode: "sync", id: k.id }; render(); };
+    app.querySelector("[data-yes]").onclick = async () => {
+      try { await unlinkKid(k.id, { erase: true }); notice = `${kidName(k)} is not synced anymore, and the online copy is erased.`; view = { mode: "pick" }; }
+      catch (e) { view = { ...view, error: e.kind === "offline" ? "We could not reach the internet. Nothing was changed." : "That did not work. Nothing was changed." }; }
+      render();
+    };
+    return;
+  }
   app.innerHTML = `<div class="panel">
-      <h2>Are you sure?</h2>
-      <p class="kid-line"><span style="font-size:2.4rem">${esc(k.face)}</span> <b>${esc(kidName(k))}</b></p>
+      <h2>Are you sure?</h2>${who}
       <p>This erases ${esc(kidName(k))}'s stickers, bells and progress in every app on this device. It cannot be undone.${only ? " Everyone else's saves are not affected, because nobody else is here." : ""}</p>
-      <div class="row"><button class="big plain" data-cancel>No, keep</button><button class="big" data-yes style="background:#ffb3ad;box-shadow:0 5px 0 #d97d76;color:#4a0f0a">Yes, remove</button></div>
+      ${k.sync ? `<p>${esc(kidName(k))} is synced with other devices. You can keep the online copy (other devices keep working) or erase it too.</p>` : ""}
+      ${view.error ? `<p class="err" role="alert">${esc(view.error)}</p>` : ""}
+      <div class="row"><button class="big plain" data-cancel>No, keep</button><button class="big" data-yes ${danger}>Yes, remove${k.sync ? " here" : ""}</button></div>
+      ${k.sync ? `<button class="big" data-yes-erase ${danger}>Yes, remove and erase the online copy</button>` : ""}
     </div>`;
   said = `Remove ${kidName(k)}? Are you sure?`;
   app.querySelector("[data-cancel]").onclick = () => { view = { mode: "pick" }; render(); };
-  app.querySelector("[data-yes]").onclick = () => {
+  const remove = async (erase) => {
     let ok = false;
-    try { ok = removeKid(store, k.id); } catch { /* fall through */ }
+    try {
+      if (erase) await unlinkKid(k.id, { erase: true });
+      ok = removeKid(store, k.id);
+    } catch (e) { view = { ...view, error: e.kind === "offline" ? "We could not reach the internet to erase the online copy. Nothing was removed." : "That did not work. Nothing was removed." }; return render(); }
     message = ok ? "" : "Could not remove. Nothing was changed.";
     view = { mode: "pick" }; render();
   };
+  app.querySelector("[data-yes]").onclick = () => remove(false);
+  app.querySelector("[data-yes-erase]")?.addEventListener("click", () => remove(true));
 }
 
 // ───────── move a kid to another device ─────────
@@ -197,6 +230,7 @@ function renderMove(st) {
         <p class="steps">On the other device, open <b>angelio.org/kids</b>, then tap <b>“Bring a kid here”</b> and type these letters.</p>
         <button class="big plain" data-hear-code>🔊 Say the letters again</button>`}
       <p class="note">The code works one time. After that, or after 10 minutes, it is gone from our server.</p>
+      <p class="note">A moved kid arrives on the other device <b>not synced</b>. To keep two devices up to date, use “Keep in sync on other devices” instead.</p>
       <div class="row"><button class="big" data-cancel>✔ Done</button></div>
       <button class="big plain" data-remove-here>Remove ${esc(kidName(k))} from this device?</button>
     </div>`;
@@ -270,6 +304,198 @@ function renderBring() {
   }
 }
 
+// ───────── keep a kid in sync with other devices (kit/sync.js; the Worker is hub/worker/sync.js) ─────────
+const syncOf = (id) => kidsState(store)?.list.find((k) => k.id === id);
+const whoLine = (k) => `<p class="kid-line"><span style="font-size:2.4rem">${esc(k.face)}</span> <b>${esc(kidName(k))}</b></p>`;
+const failWords = (e) => (e?.kind === "offline" ? "We could not reach the internet. Nothing was changed." : e?.kind === "slow-down" ? "That's a lot of tries. Please wait a little." : e?.kind === "unknown-code" ? "That code didn't work. Check the letters and try again." : "That did not work. Nothing was changed. Please try again.");
+
+function openSync(id) {
+  view = { mode: "sync", id, showCode: false }; message = ""; render();
+  if (syncOf(id)?.sync) refreshSync();
+}
+async function refreshSync() {
+  const mine = view;
+  mine.checking = true; render();
+  const res = await syncNow(mine.id, { apply: true }); // the picker holds no save in memory, so a merge can be written right away
+  if (view !== mine) return;
+  mine.checking = false; mine.result = res; render();
+}
+
+async function readSyncCode(code) {
+  const tok = ++spellTok;
+  const [w, a, b] = codeParts(code), chars = [...(a + b)];
+  const lit = (i) => document.querySelectorAll(".code .word, .code .ch").forEach((el, j) => el.classList.toggle("lit", j === i));
+  await say("Your code is:");
+  for (let i = -1; i < chars.length; i++) {
+    if (tok !== spellTok || view.mode !== "sync") return;
+    lit(i + 1);
+    await say(i < 0 ? w.toLowerCase() : sayChar(chars[i]));
+    await new Promise((r) => setTimeout(r, 180));
+  }
+  lit(-1);
+}
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { /* fall back below */ }
+  try {
+    const t = document.createElement("textarea"); t.value = text; t.style.position = "fixed"; t.style.opacity = "0"; document.body.appendChild(t); t.select();
+    const ok = document.execCommand("copy"); t.remove(); return ok;
+  } catch { return false; }
+}
+
+function renderSync(st) {
+  const v = view, k = st?.list.find((x) => x.id === v.id);
+  if (!k) { view = { mode: "pick" }; return render(); }
+  const name = kidName(k), who = whoLine(k);
+  if (!k.sync) {
+    app.innerHTML = `<div class="panel">
+        <h2>Keep ${esc(name)} in sync</h2>${who}
+        <p>Turn this on to see ${esc(name)}'s progress, stickers and bells on other devices too. They are saved online under a random code.</p>
+        <p class="note">No name, email or password is saved. Names stay on each device.</p>
+        ${v.error ? `<p class="err" role="alert">${esc(v.error)}</p>` : ""}
+        <div class="row"><button class="big plain" data-cancel>Back</button><button class="big" data-on ${v.busy ? "disabled" : ""}>${v.busy ? "One moment…" : "Turn on"}</button></div>
+      </div>`;
+    said = `Keep ${name} in sync on other devices. Grown-ups, tap Turn on to get a code.`;
+    app.querySelector("[data-cancel]").onclick = () => { view = { mode: "pick" }; render(); };
+    app.querySelector("[data-on]").onclick = async () => {
+      if (v.busy) return;
+      v.busy = true; v.error = ""; render();
+      try { await createCode(k.id, { apply: true }); v.showCode = true; v.result = null; }
+      catch (e) { v.error = failWords(e); }
+      v.busy = false; render();
+      if (v.showCode) readSyncCode(syncOf(k.id).sync.code);
+    };
+    return;
+  }
+  const state = syncStateOf(store, k.id);
+  const stt = v.checking ? { kind: "busy", text: "Checking…" } : syncStatus(v.result ?? null, state);
+  let codeBlock = "";
+  if (v.showCode) {
+    const [w, a, b] = codeParts(k.sync.code);
+    const cell = (c) => `<span class="ch" aria-hidden="true">${esc(c)}</span>`;
+    codeBlock = `<div class="code sync" role="img" aria-label="Your sync code is ${esc(w.toLowerCase())}, ${esc([...(a + b)].join(", "))}">
+        <span class="word" aria-hidden="true">${esc(w)}</span><span class="grp">${[...a].map(cell).join("")}</span><span class="grp">${[...b].map(cell).join("")}</span></div>
+      <div class="row"><button class="big plain" data-copy>📋 Copy</button><button class="big plain" data-hear-code>🔊 Say it</button></div>
+      <ol class="steps"><li>On the other device, open <b>angelio.org/kids</b>.</li><li>Hold <b>Grown-ups</b>, then tap <b>“Sync a kid from another device”</b>.</li><li>Type this code.</li></ol>`;
+  }
+  app.innerHTML = `<div class="panel">
+      <h2>${esc(name)} is synced</h2>${who}
+      <p class="${stt.good ? "ok" : stt.kind === "busy" ? "note" : "err"}" role="status" data-status>${esc(stt.text)}</p>
+      ${codeBlock}
+      ${v.error ? `<p class="err" role="alert">${esc(v.error)}</p>` : ""}
+      <button class="big" data-now ${v.checking ? "disabled" : ""}>🔄 Sync now</button>
+      <button class="big plain" data-show>${v.showCode ? "Hide code" : "Show code"}</button>
+      <button class="big plain" data-stop>Stop syncing on this device</button>
+      <p class="note">This device keeps its progress and the online copy stays for the other devices.</p>
+      <button class="big plain" data-erase style="color:#b3261e">Stop syncing everywhere and erase the online copy</button>
+      <button class="big" data-cancel>✔ Done</button>
+    </div>`;
+  said = `${name} is synced. ${stt.text.replace("✓", "")}.`;
+  app.querySelector("[data-cancel]").onclick = () => { spellTok++; view = { mode: "pick" }; render(); };
+  app.querySelector("[data-now]").onclick = () => { v.error = ""; refreshSync(); };
+  app.querySelector("[data-show]").onclick = () => { spellTok++; v.showCode = !v.showCode; render(); };
+  app.querySelector("[data-erase]").onclick = () => { spellTok++; view = { mode: "confirm", id: k.id, kind: "erase" }; render(); };
+  app.querySelector("[data-stop]").onclick = async () => {
+    try { await unlinkKid(k.id); notice = `${name} is not synced on this device anymore. Their progress here stays.`; view = { mode: "pick" }; }
+    catch { v.error = "That did not work. Nothing was changed."; }
+    render();
+  };
+  app.querySelector("[data-copy]")?.addEventListener("click", async (e) => {
+    const ok = await copyText(k.sync.code);
+    e.target.textContent = ok ? "Copied ✓" : "Select and copy it by hand";
+  });
+  app.querySelector("[data-hear-code]")?.addEventListener("click", () => readSyncCode(k.sync.code));
+}
+
+// "Sync a kid from another device": a word and 8 characters. Anything pasted is read forgivingly (spaces, dashes, case).
+function renderLink() {
+  const v = view;
+  const cell = (i) => `<input class="ch" data-i="${i}" type="text" inputmode="text" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Character ${i + 1}" value="${esc(v.chars[i] || "")}">`;
+  app.innerHTML = `<div class="panel">
+      <h2>Sync a kid from another device</h2>
+      <p class="steps">On the other device, open <b>Grown-ups</b>, then <b>“Keep in sync on other devices”</b>. Type the code it shows: first the word, then 8 letters or numbers. You can paste it too.</p>
+      <div class="code in sync" role="group" aria-label="The sync code">
+        <input class="word" data-w type="text" maxlength="12" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="WORD" aria-label="The word" value="${esc(v.word || "")}">
+        <span class="grp">${[0, 1, 2, 3].map(cell).join("")}</span><span class="grp">${[4, 5, 6, 7].map(cell).join("")}</span>
+      </div>
+      ${v.error ? `<p class="err" role="alert">${esc(v.error)}</p>` : ""}
+      <div class="row"><button class="big plain" data-cancel>Cancel</button><button class="big" data-go ${v.state === "loading" ? "disabled" : ""}>${v.state === "loading" ? "One moment…" : "Connect"}</button></div>
+      <p class="note">This makes a new kid on this device with the same progress and stickers. Names stay on each device: you pick one next.</p>
+    </div>`;
+  said = v.error || "Type the sync code from the other device: the word first, then eight letters or numbers.";
+  const wordEl = app.querySelector("[data-w]"), chs = [...app.querySelectorAll(".ch")];
+  const read = () => ({ word: wordEl.value.toUpperCase(), chars: chs.map((b) => b.value.toUpperCase()) });
+  const put = (parsed, from) => { // a word (when there is one) and characters starting at box `from`
+    if (parsed.word) wordEl.value = parsed.word;
+    parsed.chars.forEach((c, j) => { if (from + j < 8) chs[from + j].value = c; });
+    const next = Math.min(from + parsed.chars.length, 7);
+    if (assembleCode(wordEl.value, chs.map((b) => b.value))) return true;
+    chs[next].focus();
+    return false;
+  };
+  wordEl.addEventListener("input", () => {
+    const raw = wordEl.value.toUpperCase();
+    const clean = raw.replace(/[^A-Z]/g, "");
+    if (/[^A-Z]/.test(raw) && parseCodeInput(raw).chars.length) { if (put(parseCodeInput(raw), 0)) go(); return; } // a whole code typed or pasted in here
+    wordEl.value = clean;
+    if (WORDS.includes(clean) && (clean !== raw || isFinalWord(clean))) chs[0].focus();
+  });
+  wordEl.addEventListener("paste", (e) => { e.preventDefault(); if (put(parseCodeInput(e.clipboardData?.getData("text") || ""), 0)) go(); });
+  wordEl.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+  chs.forEach((b, i) => {
+    b.addEventListener("input", () => {
+      const cs = [...b.value.toUpperCase()].filter((c) => CODE_ALPHABET.includes(c));
+      b.value = cs[0] || "";
+      if (cs.length > 1) { if (put({ word: "", chars: cs }, i)) go(); return; }
+      if (cs.length && i < 7) chs[i + 1].focus();
+      if (cs.length && i === 7 && assembleCode(wordEl.value, chs.map((x) => x.value))) go(); // the last character typed: connect
+    });
+    b.addEventListener("keydown", (e) => {
+      if (e.key === "Backspace" && !b.value) { (i > 0 ? chs[i - 1] : wordEl).focus(); if (i > 0) chs[i - 1].value = ""; e.preventDefault(); }
+      if (e.key === "Enter") go();
+    });
+    b.addEventListener("paste", (e) => {
+      e.preventDefault();
+      const p = parseCodeInput(e.clipboardData?.getData("text") || "");
+      if (put(p, p.word ? 0 : i)) go();
+    });
+    b.addEventListener("focus", () => b.select());
+  });
+  app.querySelector("[data-cancel]").onclick = () => { view = { mode: "pick" }; render(); };
+  app.querySelector("[data-go]").onclick = () => go();
+  if (!v.state && !v.error) wordEl.focus();
+
+  async function go() {
+    if (v.state === "loading") return;
+    const { word, chars } = read();
+    const fail = (error) => { view = { mode: "link", word, chars, error }; render(); say(error); };
+    const code = assembleCode(word, chars);
+    if (!code) return fail("That code doesn't look right. It is a word, then 8 letters or numbers.");
+    const here = kidLinkedTo(store, code);
+    if (here) return fail(`${kidName(here)} is already synced on this device with that code. Tap their face to play.`);
+    view = { mode: "link", word, chars, state: "loading" }; render();
+    let r;
+    try { r = await fetch(`${SYNC_API}/${code}`); } catch { return fail(failWords({ kind: "offline" })); }
+    if (r.status === 404) return fail(failWords({ kind: "unknown-code" }));
+    if (!r.ok) return fail(failWords({ kind: r.status === 429 ? "slow-down" : "failed" }));
+    let kid = null, res = null;
+    try {
+      if (!kidsState(store) && hasKidSaves(store)) addKid(store, {}); // saves already here become kid 1 first, so nothing is lost
+      // Start from the face, color and grade already online, so this device's defaults don't win the merge over them.
+      const prof = (await r.json().catch(() => ({})))?.doc?.profile ?? {};
+      kid = addKid(store, { face: prof.face?.v, grade: prof.grade?.v });
+      if (prof.color?.v) updateKid(store, kid.id, { color: prof.color.v });
+      res = await linkKid(kid.id, code, { apply: true });
+    } catch (e) { res = { ok: false, error: e?.kind }; }
+    if (!res?.ok) {
+      try { if (kid) removeKid(store, kid.id); } catch { /* nothing more to do */ }
+      return fail(failWords(res?.offline ? { kind: "offline" } : { kind: res?.error === "slow-down" ? "slow-down" : "failed" }));
+    }
+    const k = syncOf(kid.id) ?? kid;
+    view = { mode: "form", id: kid.id, face: k.face, name: "", grade: k.grade || "", synced: true }; message = ""; render();
+  }
+}
+
 function wire() {
   app.querySelectorAll("[data-pick]").forEach((b) => b.onclick = () => pick(b.dataset.pick));
   app.querySelector("[data-add]")?.addEventListener("click", () => {
@@ -283,6 +509,8 @@ function wire() {
   app.querySelectorAll("[data-move]").forEach((b) => b.onclick = () => startMove(b.dataset.move));
   app.querySelector("[data-move-device]")?.addEventListener("click", () => startMove(null));
   app.querySelector("[data-bring]")?.addEventListener("click", () => { view = { mode: "bring", letters: [] }; message = ""; render(); });
+  app.querySelector("[data-link]")?.addEventListener("click", () => { view = { mode: "link", word: "", chars: [] }; message = ""; render(); });
+  app.querySelectorAll("[data-sync]").forEach((b) => b.onclick = () => openSync(b.dataset.sync));
   app.querySelectorAll("[data-remove]").forEach((b) => b.onclick = () => { view = { mode: "confirm", id: b.dataset.remove }; render(); });
   app.querySelector("[data-done]")?.addEventListener("click", () => { grown = false; render(); });
   const h = app.querySelector("[data-grown]");
@@ -317,5 +545,9 @@ async function pick(id) {
   location.href = back;
 }
 
-document.getElementById("hear").onclick = () => (view.mode === "move" && view.code && Date.now() < view.ends ? readCode(view.code) : say(said || "Who's playing?"));
+document.getElementById("hear").onclick = () => {
+  if (view.mode === "move" && view.code && Date.now() < view.ends) return readCode(view.code);
+  const code = view.mode === "sync" && view.showCode ? kidsState(store)?.list.find((x) => x.id === view.id)?.sync?.code : "";
+  return code ? readSyncCode(code) : say(said || "Who's playing?");
+};
 render();
