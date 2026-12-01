@@ -13,7 +13,7 @@ import { keepDockVisible } from "./kit/dock.js";
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
 import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { GRADES, LEVELS, PER_LEVEL, levelById, makeLevel, starsFor, stepPos, checkMirrorGrid } from "./maps.js";
-import { shapeSvg, linesSvg, angleSvg, compassSvg, coordPlaneSvg, volumeSvg, pathOverlaySvg } from "./maps-svg.js";
+import { shapeSvg, linesSvg, angleSvg, compassSvg, coordPlaneSvg, volumeSvg, pathOverlaySvg, chanceVisual, spinnerSvg, barGraphSvg, tallyHtml, wheelAngleFor, cap1 } from "./maps-svg.js";
 import { mountAnimatedDemo, viewWatch } from "./watch.js";
 
 const app = document.getElementById("app");
@@ -36,6 +36,9 @@ const ABOUT = `
       counting block distance with map scales, an interactive polygon explorer before naming shapes, and mirror grids.</li>
     <li><b>3rd Grade:</b> Montessori-style introductions before quizzing points, lines, rays, angles (with Corner Tester),
       quadrilaterals with side/angle marks, and lines of symmetry.</li>
+    <li><b>Chance:</b> Grade 2 meets impossible, unlikely, equally likely, likely and certain with spinners, marble bags and coins;
+      Grade 3 compares chances, spins 20 times, tallies and graphs the results (and learns that results wobble);
+      Grades 4–5 write chance as a fraction (3 out of 8) and compare bags with different totals.</li>
     <li><b>Grades 4–5:</b> reading and plotting ordered pairs (x, y) on the Quadrant I coordinate plane,
       a protractor guide before measuring angles and finding missing degrees, and 3D unit-cube volume.</li>
   </ul>
@@ -56,7 +59,7 @@ function viewHome() {
       </nav>
     </section>
     ${GRADES.map((g) => {
-      const lvs = [1, 2].map((lv) => ({ lv, list: LEVELS.filter((s) => s.grade === g.n && s.level === lv) })).filter((x) => x.list.length);
+      const lvs = [1, 2, 3].map((lv) => ({ lv, list: LEVELS.filter((s) => s.grade === g.n && s.level === lv) })).filter((x) => x.list.length);
       return `
       <section class="grade" id="grade-${g.n}">
         <h2 class="grade-title"><span aria-hidden="true">${g.emoji}</span> ${esc(g.title)}</h2>
@@ -112,6 +115,7 @@ function cardVisualHtml(spec, size = 148) {
   if (spec.shape) return shapeSvg(spec.shape, { size, showDecor: Boolean(spec.showDecor), fold: spec.fold, showSym: Boolean(spec.showSym) });
   if (spec.coord) return coordPlaneSvg({ ...spec.coord, size: Math.round(size * 1.3) });
   if (spec.vol) return volumeSvg(spec.vol.heights, { dims: spec.vol.dims, size });
+  if (spec.chance) return chanceVisual(spec.chance, { size: Math.round(size * 0.85) });
   if (spec.lineKind) return linesSvg(spec.lineKind, { size });
   if (spec.angle) return angleSvg({ ...spec.angle, size });
   return "";
@@ -410,6 +414,7 @@ function boardVisualHtml(q, { cornerTest = false, revealAfter = false } = {}) {
     return `<div class="svg-stage">${coordPlaneSvg({ points: [{ x, y, label: q.coordRead.label, color: "#e5484d" }], showDrops: revealAfter ? [x, y] : null })}</div>`;
   }
   if (q.volume) return `<div class="svg-stage">${volumeSvg(q.volume.heights, { dims: q.volume.dims })}</div>`;
+  if (q.chance) return `<div class="svg-stage">${chanceVisual(q.chance, { size: 200 })}</div>`;
   if (q.grid) return renderGridHtml(q, { clickable: false, showNumbers: revealAfter });
   if (q.text) return `<div class="passage">${esc(q.text)}</div>`;
   return "";
@@ -437,7 +442,7 @@ const ASK = {
         ? `<button type="button" class="choice-card svg-pick" data-v="${esc(c)}">${shapeSvg(q.choiceSvgs[c], { size: 92, fold: q.choiceSvgs[c].fold })}<span class="svg-lbl">${esc(c)}</span></button>`
         : `<button type="button" class="choice-card geo-choice" data-v="${esc(c)}">${esc(c)}</button>`;
       if (!showAudio) return btn;
-      const hear = `<button type="button" class="icon-btn choice-hear" data-own-sound data-hear="${esc(spokenChoice(c))}" aria-label="Hear ${esc(spokenChoice(c))}">🔊</button>`;
+      const hear = `<button type="button" class="icon-btn choice-hear" data-own-sound data-hear="${esc(q.choiceSay?.[c] ?? spokenChoice(c))}" aria-label="Hear ${esc(q.choiceSay?.[c] ?? spokenChoice(c))}">🔊</button>`;
       return `<div class="${hasSvgs ? "svg-pick-wrap" : "choice-audio-wrap"}">${btn}${hear}</div>`;
     }).join("")}</div>`;
     wireHearBtns(ctx.dock);
@@ -780,6 +785,72 @@ const ASK = {
     if (ok) { sfx.right(); FX.confetti(20); const p = praise(); ctx.tell(p, `${p} ${q.why}`); return; }
     ctx.tell(`Here is (${tx}, ${ty})!`, `Here is (${tx}, ${ty}). ${q.why}`);
     await new Promise((r) => setTimeout(r, 1700));
+  },
+
+  // Spin the spinner 20 times (outcomes are seeded in the question), tally every spin, then show the bar graph.
+  async "spin-experiment"(q, ctx) {
+    const n = q.spins, sections = q.sections, secN = sections.length;
+    const calm = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const tallies = Object.fromEntries(q.order.map((c) => [c, 0]));
+    let spun = 0, busy = false, rot = 0;
+    ctx.board.innerHTML = `
+      <div class="svg-stage spin-stage">
+        <div class="spin-slot" data-spin-slot>${spinnerSvg(sections, { size: 168 })}</div>
+        <div class="spin-count"><b data-count>0</b> of ${n} spins</div>
+        <div data-tally>${tallyHtml(tallies, q.order)}</div>
+        <div data-graph></div>
+      </div>`;
+    const wheel = ctx.board.querySelector(".spin-wheel");
+    ctx.dock.innerHTML = `<div class="dpad-actions">
+      <button type="button" class="btn big primary" data-own-sound data-spin>🌀 Spin</button>
+      <button type="button" class="btn big" data-own-sound data-spin5>Spin 5 times</button>
+    </div>`;
+    const btns = [...ctx.dock.querySelectorAll("button")];
+    const setBusy = (b) => { busy = b; btns.forEach((x) => { x.disabled = b || spun >= n; }); };
+    const pause = (ms) => new Promise((r) => setTimeout(r, calm ? Math.min(ms, 200) : ms));
+
+    async function spinOnce(fast) {
+      const i = q.outcomes[spun];
+      const jitter = ((((spun * 37) % 11) - 5) / 5) * (360 / secN) * 0.3;
+      const want = wheelAngleFor(i, secN) + jitter;
+      const delta = (((want - rot) % 360) + 360) % 360;
+      rot += (fast ? 360 : 360 * 3) + delta;
+      wheel.style.transition = calm ? "none" : `transform ${fast ? 0.55 : 1.6}s cubic-bezier(.17,.67,.2,1)`;
+      wheel.style.transform = `rotate(${rot}deg)`;
+      sfx.select();
+      await pause(fast ? 650 : 1750);
+      if (!ctx.alive()) return false;
+      const color = sections[i];
+      tallies[color]++; spun++;
+      ctx.board.querySelector("[data-count]").textContent = spun;
+      ctx.board.querySelector("[data-tally]").innerHTML = tallyHtml(tallies, q.order);
+      sfx.pop();
+      if (!fast) speak(cap1(color), { force: true });
+      return true;
+    }
+    let finish = () => {};
+    async function run(times) {
+      if (busy || spun >= n) return;
+      setBusy(true);
+      for (let k = 0; k < times && spun < n; k++) { if (!(await spinOnce(times > 1))) return; }
+      if (spun >= n) { finish(); return; }
+      setBusy(false);
+    }
+    return new Promise((resolve) => {
+      finish = () => {
+        setBusy(true);
+        ctx.dock.innerHTML = "";
+        const graph = { bars: q.order.map((c) => ({ label: c, value: tallies[c], color: c })), max: n, step: 5, title: "Spins" };
+        ctx.board.querySelector("[data-spin-slot]").style.display = "none";
+        ctx.board.querySelector("[data-graph]").innerHTML = barGraphSvg({ ...graph, size: 290 });
+        sfx.right(); FX.confetti(14);
+        const p = praise();
+        ctx.tell(`${p} ${cap1(q.top)} won with ${tallies[q.top]}. Chance doesn't promise, so the numbers can wobble.`, `${p} ${q.why}`);
+        setTimeout(resolve, 900);
+      };
+      ctx.dock.querySelector("[data-spin]").onclick = () => run(1);
+      ctx.dock.querySelector("[data-spin5]").onclick = () => run(Math.min(5, n - spun));
+    });
   },
 
   // Interactive 3D isometric layer builder for Grade 5 unit-cube volume.
