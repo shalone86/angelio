@@ -2,8 +2,10 @@
 // 1 ten breaks into 10 ones (it moves right). Plain ES modules, no build step (same setup as
 // the articulation and Hablar apps).
 
-import { PLACES, WORLDS, OPS, STAGES, stageById, makeStage, exampleFor, zeroExampleFor, hasZeroDemo, starsFor, PROBLEMS_PER_STAGE } from "./math.js";
+import { PLACES, INT_PLACES, DEC_PLACES, WORLDS, STAGES, WATCH_KINDS, stageById, stagesOfWorld, makeStage, itemKey, countOf, exampleFor, zeroExampleFor, hasZeroDemo, starsFor } from "./math.js";
 import { Game } from "./game.js";
+import { Quick } from "./quick.js";
+import { Meet } from "./meet.js";
 import { viewMat } from "./mat.js";
 import * as B from "./board.js";
 import { speak, stop, clearAutoMute, browserVoices, preload, whenQuiet } from "./kit/tts.js";
@@ -46,7 +48,7 @@ const stickerHtml = (e) => (String(e).startsWith("art:")
   : esc(e));
 
 const starsHtml = (n) => `<span class="stars" aria-label="${n} of 3 stars">${"★".repeat(n)}<span class="off">${"★".repeat(3 - n)}</span></span>`;
-const placeChips = (places) => PLACES.slice(0, places).reverse().map((p, k) => `<span class="chipmini c${places - 1 - k}">${p.letter}</span>`).join("");
+const placeChips = (places, PL = INT_PLACES) => PL.slice(0, places).reverse().map((p, k) => `<span class="chipmini c${places - 1 - k}">${p.letter}</span>`).join("");
 
 /** The stage the big Play button opens: first unfinished, then the first without 3 stars. */
 function nextStage() {
@@ -99,15 +101,21 @@ function viewHome() {
   const next = nextStage();
   const nw = WORLDS[next.world - 1];
   const stickers = S.stickers();
+  const stageCard = (s) => {
+    const pr = S.progress(s.id);
+    return `<div class="stage-card${pr.done ? " done" : ""}${s.id === next.id ? " next" : ""}">
+              <a class="stage-main" href="#/play/${s.id}"><span class="stage-emoji">${s.emoji}</span><b>${esc(s.label)}</b>${starsHtml(pr.stars)}</a>
+              ${WATCH_KINDS.includes(s.kind) ? `<a class="stage-watch" href="#/watch/${s.id}" aria-label="Watch how: ${esc(s.label)}">🎬 Watch how</a>` : ""}
+            </div>`;
+  };
   app.innerHTML = `
     <section class="hero">
       <h1 class="title" aria-label="Regroup!"><span class="c3">R</span><span class="c2">e</span><span class="c1">g</span><span class="c0">r</span><span class="c3">o</span><span class="c2">u</span><span class="c1">p</span><span class="c0">!</span></h1>
       <p class="lede">Trade <b class="c0">10 ones</b> for <b class="c1">1 ten</b>. It moves <b>left</b> ⬅<br>Break <b class="c1">1 ten</b> into <b class="c0">10 ones</b>. It moves <b>right</b> ➡</p>
       <a class="btn big primary play-btn" href="#/play/${next.id}">▶ Play</a>
-      <p class="muted small">${nw.emoji} ${esc(nw.title)} · ${OPS[next.op].emoji} ${OPS[next.op].title}</p>
+      <p class="muted small">${nw.emoji} ${esc(nw.title)} · ${next.emoji} ${esc(next.label)}</p>
       <nav class="grade-jump" aria-label="Jump to a grade">
         ${WORLDS.map((w) => `<button type="button" class="grade-chip" data-grade="${w.n}">${w.emoji} Grade ${w.n}</button>`).join("")}
-        <button type="button" class="grade-chip" data-grade="4">🚀 Grade 4</button>
       </nav>
     </section>
 
@@ -119,27 +127,13 @@ function viewHome() {
       <section class="world w${w.n}" id="grade-${w.n}">
         <div class="world-head">
           <span class="world-emoji" aria-hidden="true">${w.emoji}</span>
-          <div><h2>${placeChips(w.places)} Grade ${w.n}: ${esc(w.title)}</h2><p class="muted small">${esc(w.blurb)}</p></div>
+          <div><h2>${placeChips(w.dec ? w.places : w.places, w.dec ? DEC_PLACES : INT_PLACES)} Grade ${w.n}: ${esc(w.title)}</h2><p class="muted small">${esc(w.blurb)}</p></div>
         </div>
         <div class="stage-grid">
-          ${STAGES.filter((s) => s.world === w.n).map((s) => {
-            const pr = S.progress(s.id);
-            return `<div class="stage-card${pr.done ? " done" : ""}${s.id === next.id ? " next" : ""}">
-              <a class="stage-main" href="#/play/${s.id}"><span class="stage-emoji">${OPS[s.op].emoji}</span><b>${OPS[s.op].title}</b>${starsHtml(pr.stars)}</a>
-              <a class="stage-watch" href="#/watch/${s.id}" aria-label="Watch how: ${OPS[s.op].title}">🎬 Watch how</a>
-            </div>`;
-          }).join("")}
+          ${stagesOfWorld(w.n).map(stageCard).join("")}
           ${estCards(w.n, next)}
         </div>
       </section>`).join("")}
-
-    <section class="world w4" id="grade-4">
-      <div class="world-head">
-        <span class="world-emoji" aria-hidden="true">🚀</span>
-        <div><h2>Grade 4: Round &amp; Estimate</h2><p class="muted small">Round to any place, then estimate big sums and differences. <b class="about">≈</b> means about.</p></div>
-      </div>
-      <div class="stage-grid">${estCards(4, next)}</div>
-    </section>
 
     ${senseSection()}
 
@@ -223,7 +217,7 @@ function viewNumbers() {
 
 function finishSense(level, mistakes, next) {
   showFinish({
-    id: level.id, stars: starsFor(Math.max(0, mistakes - 1)), mistakes,
+    id: level.id, stars: starsFor(mistakes), mistakes,
     title: pick(["Number star!", "You know your numbers!", "Super number sense!", "Wow!"]),
     done: `${level.title}: 8 questions done.`,
     again: `#/sense/${level.id}`,
@@ -240,7 +234,7 @@ function playShell(stage, { watch = false } = {}) {
     <section class="play">
       <div class="play-top">
         <a class="icon-btn" href="#/" aria-label="Exit">✕</a>
-        <div class="dots" aria-label="Progress">${watch ? `<span class="watch-tag">🎬 Watch how</span>` : Array.from({ length: PROBLEMS_PER_STAGE }, (_, k) => `<i data-dot="${k}"></i>`).join("")}</div>
+        <div class="dots" aria-label="Progress">${watch ? `<span class="watch-tag">🎬 Watch how</span>` : Array.from({ length: countOf(stage) }, (_, k) => `<i data-dot="${k}"></i>`).join("")}</div>
         <button class="icon-btn toggle" data-blocks aria-pressed="true" title="Show blocks">🧱</button>
         <button class="icon-btn toggle" data-voice aria-pressed="${S.settings().readAloud}" title="Read aloud">🔊</button>
       </div>
@@ -258,8 +252,8 @@ function playShell(stage, { watch = false } = {}) {
   return { els, blocksBtn, voiceBtn };
 }
 
-function wireToggles(shell, getGame) {
-  let blocks = S.settings().blocks;
+function wireToggles(shell, getGame, initial = S.settings().blocks) {
+  let blocks = initial;
   shell.blocksBtn.setAttribute("aria-pressed", blocks);
   shell.blocksBtn.onclick = () => {
     blocks = !blocks;
@@ -275,6 +269,8 @@ function wireToggles(shell, getGame) {
   return () => blocks;
 }
 
+const QUICK_TYPES = ["need", "missing", "add3", "align"];
+
 function viewPlay(id) {
   if (estLevel(id)) { S.setSetting("lastGrade", estLevel(id).grade); return viewEstimate(app, id, { finish: finishEst }); }
   const stage = stageById(id);
@@ -283,29 +279,51 @@ function viewPlay(id) {
   const shell = playShell(stage);
   let game = null;
   let alive = true;
-  const blocksOn = wireToggles(shell, () => game);
-  const problems = makeStage(stage, Date.now(), S.seenQuestions(stage.id));
-  S.rememberQuestions(stage.id, problems.map((p) => `${p.op}:${p.a}:${p.b}`), 25);
-  let mistakes = 0;
+  // Big numbers on a phone: six lanes of blocks are tiny, so start with the numbers only (the 🧱 button brings blocks back).
+  const compact = stage.world === 4 && window.innerWidth < 560;
+  const blocksOn = wireToggles(shell, () => game, compact ? false : S.settings().blocks);
+  const meet = stage.kind === "meet";
+  const problems = meet ? [] : makeStage(stage, Date.now(), S.seenQuestions(stage.id));
+  if (!meet) S.rememberQuestions(stage.id, problems.map(itemKey), 25);
+  let mistakes = 0, hints = 0;
 
   (async () => {
     // "How it works" card first (Listen / Skip / Start), like Grammar and Doubles.
     shell.els.bubble.querySelector(".say").textContent = "Here's how it works!";
     await showLesson(shell.els.board, introFor(stage));
     if (!alive) return;
-    for (let k = 0; k < problems.length && alive; k++) {
-      app.querySelectorAll("[data-dot]").forEach((d) => d.classList.toggle("now", +d.dataset.dot === k));
-      game = new Game(problems[k], shell.els, { blocks: blocksOn(), index: k });
+    const mark = (k, assisted) => {
+      app.querySelector(`[data-dot="${k}"]`)?.classList.add(assisted ? "assisted" : "done"); // yellow if it took a mistake
+      app.querySelectorAll("[data-dot]").forEach((d) => d.classList.toggle("now", +d.dataset.dot === k + 1));
+    };
+    if (meet) {
+      app.querySelector('[data-dot="0"]')?.classList.add("now");
+      game = new Meet(stage, shell.els);
+      game.onStep = (k, assisted) => { S.solvedOne(); mark(k, assisted); };
       const res = await game.run();
       if (!res || !alive) return;
       mistakes += res.mistakes;
+      await nextButton(shell.els.dock, "Finish 🏁");
+      if (!alive) return;
+      game.destroy();
+      finishStage(stage, mistakes, hints);
+      return;
+    }
+    for (let k = 0; k < problems.length && alive; k++) {
+      app.querySelectorAll("[data-dot]").forEach((d) => d.classList.toggle("now", +d.dataset.dot === k));
+      const item = problems[k];
+      game = QUICK_TYPES.includes(item.type) ? new Quick(item, shell.els, { index: k }) : new Game(item, shell.els, { blocks: blocksOn(), index: k });
+      const res = await game.run();
+      if (!res || !alive) return;
+      mistakes += res.mistakes;
+      hints += res.hints ?? 0;
       S.solvedOne();
-      app.querySelector(`[data-dot="${k}"]`)?.classList.add(res.mistakes ? "assisted" : "done"); // yellow if it took a mistake
+      mark(k, res.mistakes || res.hints);
       await nextButton(shell.els.dock, k < problems.length - 1 ? "Next problem ▶" : "Finish 🏁");
       if (!alive) return;
       game.destroy();
     }
-    if (alive) finishStage(stage, mistakes);
+    if (alive) finishStage(stage, mistakes, hints);
   })();
 
   return () => { alive = false; game?.destroy(); };
@@ -332,14 +350,15 @@ function nextButton(dock, label) {
 }
 const AUTO_NEXT_MS = 5000;
 
-function finishStage(stage, mistakes) {
+function finishStage(stage, mistakes, hints = 0) {
   const next = STAGES[STAGES.indexOf(stage) + 1];
+  const n = countOf(stage);
   showFinish({
-    id: stage.id, stars: starsFor(mistakes), mistakes,
+    id: stage.id, stars: starsFor(mistakes, hints), mistakes: mistakes + hints,
     title: pick(["Amazing trading!", "You did it!", "Super star!", "Regroup champion!"]),
-    done: `${PROBLEMS_PER_STAGE} problems done.`,
+    done: `${n} ${stage.kind === "meet" ? "steps" : "problems"} done.`,
     again: `#/play/${stage.id}`,
-    next: next ? { href: `#/play/${next.id}`, label: `Next: ${OPS[next.op].emoji} ${OPS[next.op].title}${next.world !== stage.world ? ` · ${WORLDS[next.world - 1].emoji}` : ""} ▶` } : null,
+    next: next ? { href: `#/play/${next.id}`, label: `Next: ${next.emoji} ${next.label}${next.world !== stage.world ? ` · ${WORLDS[next.world - 1].emoji}` : ""} ▶` } : null,
   });
 }
 
@@ -390,10 +409,17 @@ function viewWatch(id) {
   let alive = true;
   wireToggles(shell, () => game);
   (async () => {
-    game = new Game(exampleFor(stage), shell.els, { auto: true, blocks: true });
-    let res = await game.run();
-    if (!res || !alive) return;
-    if (hasZeroDemo(stage)) {
+    let res;
+    if (stage.kind === "zeros") {
+      game = new Game(zeroExampleFor(stage), shell.els, { auto: true, blocks: true });
+      res = await game.run();
+      if (!res || !alive) return;
+    } else {
+      game = new Game(exampleFor(stage), shell.els, { auto: true, blocks: true });
+      res = await game.run();
+      if (!res || !alive) return;
+    }
+    if (stage.kind !== "zeros" && hasZeroDemo(stage)) {
       // A second worked example: borrowing across a zero (402 − 158).
       await game.say("Now a tricky one! Watch out for a zero.");
       if (!alive) return;
@@ -445,7 +471,8 @@ async function viewGrownups() {
         <p>Every place has its own color, everywhere in the game: <b class="c0">ones</b>, <b class="c1">tens</b>, <b class="c2">hundreds</b>, <b class="c3">thousands</b>. The numbers sit in colored lanes, and the blocks sit right under them in the same lanes, so a digit and its blocks always match.</p>
         <p><b>Adding:</b> kids push the blocks together, count, and when there are 10 or more, they tap the ones (the blocks, or the lane when the blocks are hidden) to trade. Ten cubes snap into a rod, turn green and fly <b>left</b> into the tens lane, while the little 1 flies left to the top of the tens column at the same time.</p>
         <p><b>Taking away:</b> kids decide whether there are enough. If not, they do the trade themselves: tap the 4 in the tens to take 1 ten (it becomes 3), then tap the ones to move it over. The rod flies <b>right</b> and breaks into 10 cubes, and the 2 becomes 12. When a lane doesn't change, they tap its number to bring it down. Then they tap blocks to take them away and count what's left.</p>
-        <p>Levels: ${WORLDS.map((w) => `${w.emoji} ${esc(w.title)}`).join(" → ")}. Each has Add, Take away and Mix, five problems each. Problems start gentle (one trade, a 1-digit number) and grow to several trades, including taking away across a zero.</p>
+        <p>Worlds: ${WORLDS.map((w) => `${w.emoji} ${esc(w.title)}`).join(" → ")}. Each starts with <b>Meet trading</b> on a little mat, then <b>Trade or not?</b> (some problems need no trade at all), Add, Take away and Mix with eight problems each, then missing digits, checking with the opposite, story problems, adding three numbers and a mixed review. Problems start gentle (one trade, a short number) and grow to several trades, including taking away across zeros. Big Numbers goes to 6 digits (on a phone the blocks start hidden; tap 🧱 to bring them back). Decimals & Money lines up the decimal point and trades tenths and hundredths.</p>
+        <p>Three stars: no hints and at most one mistake. A giant sticker still needs no mistakes at all.</p>
         <p>Hide the blocks (🧱) to practice with just the numbers; the moving digits still show the trade. The <b>Play Mat</b> is free play: bundle and break as much as you like.</p>
         <p class="muted small">Progress is saved in this browser only. Nothing is sent anywhere except the sentences that are read aloud, if the Cloudflare voice is on.</p>
       </div>
