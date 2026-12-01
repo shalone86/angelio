@@ -5,7 +5,7 @@
 // away (new pieces hidden), then fly look-alike ghosts in a fixed overlay from the old spots to
 // the new ones and reveal the real pieces when they land. The board is always the truth.
 
-import { PLACES } from "./math.js";
+import { INT_PLACES } from "./math.js";
 import { sfx } from "./kit/sound.js";
 
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms * speed()));
@@ -29,7 +29,7 @@ export const clearFx = () => fxLayer().replaceChildren();
 
 // ───────────────────────── pieces ─────────────────────────
 
-const PIECE_NAMES = ["one cube", "ten rod", "hundred flat", "thousand cube"];
+const PIECE_NAMES = ["one cube", "ten rod", "hundred flat", "thousand cube", "ten-thousand disc", "hundred-thousand disc"];
 
 export function piece(i) {
   const el = document.createElement("span");
@@ -54,8 +54,8 @@ export function fillTray(tray, i, n, hidden = 0) {
 /** Lanes from left (biggest place) to right (ones). */
 export const lanesOrder = (places) => Array.from({ length: places }, (_, k) => places - 1 - k);
 
-export function laneHead(i) {
-  const p = PLACES[i];
+export function laneHead(i, PL = INT_PLACES) {
+  const p = PL[i];
   return `<div class="lh"><span class="chip">${p.letter}</span><span class="lname">${p.Name}</span></div>`;
 }
 

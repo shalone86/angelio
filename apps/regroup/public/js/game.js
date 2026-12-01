@@ -1,7 +1,9 @@
 // One problem, step by step, right to left, with blocks and numbers side by side in colored lanes.
 // The same code runs a "Watch how" lesson: with auto=true it presses the buttons itself.
 
-import { PLACES, OPS, count, digits, lengthOf, plan } from "./math.js";
+import { OPS, count, digits, lengthOf, plan, placesFor, fmtProb } from "./math.js";
+import { spoken } from "./spoken.js";
+export { spoken };
 import * as B from "./board.js";
 import { speak, stop } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
@@ -9,25 +11,9 @@ import { vary, leadIn, praise, tryAgain } from "./kit/vary.js";
 
 class Abort extends Error {}
 
-const name = (i) => PLACES[i].name;
-const one = (i) => PLACES[i].one;
 const dg = (n, i, cls = "") => `<b class="d c${i} ${cls}">${n}</b>`;
 /** Write a number in a lane: a 2-digit value in lane i shows its first digit in lane i+1's color. */
 const dgs = (v, i, cls = "") => String(v).split("").map((ch, k, all) => dg(ch, i + (all.length - 1 - k), k === 0 && all.length > 1 ? `${cls} lead` : cls)).join("");
-
-/** Turn on-screen text into something nice to hear. */
-export function spoken(text) {
-  return text
-    .replace(/<[^>]+>/g, "")
-    .replace(/\p{Extended_Pictographic}|️/gu, "")
-    .replace(/\s*=\s*\?/g, " equals what?")
-    .replace(/\s*−\s*/g, " minus ")
-    .replace(/\s*\+\s*/g, " plus ")
-    .replace(/\s*=\s*/g, " equals ")
-    .replace(/[⬅➡]/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
 
 export class Game {
   /**
@@ -44,7 +30,11 @@ export class Game {
     this.dead = false;
     this.pending = null;
     this.plan = plan(prob);
-    this.lenB = lengthOf(prob.b);
+    this.PL = placesFor(prob);
+    this.dec = prob.dec || 0;
+    this.lenB = Math.max(lengthOf(prob.b), this.dec ? this.dec + 1 : 0); // 4.75 + 0.68 still shows the 0 ones
+    this.hints = 0; // times the kid asked the game to do something for them
+    this.t = (n) => fmtProb(prob, n); // a number the way it is written ($4.75, 50,003)
     // board state
     this.tray = { a: digits(prob.a, this.P), b: prob.op === "add" ? digits(prob.b, this.P) : Array(this.P).fill(0) };
     this.hidden = { a: Array(this.P).fill(0), b: Array(this.P).fill(0) };
@@ -56,6 +46,10 @@ export class Game {
     this.active = -1;
     this.build();
   }
+
+  name(i) { return this.PL[i].name; }
+  one(i) { return this.PL[i].one; }
+  cnt(n, i) { return count(n, i, this.PL); }
 
   // ───────────── lifecycle ─────────────
 
@@ -82,19 +76,60 @@ export class Game {
       const { a, b, op } = this.p;
       // The first problem gets a plain intro; later ones start with a different lead-in each time.
       const opener = this.index > 0 ? `${leadIn()} ` : "";
-      const startOnes = vary("start-ones", ["Start with the ones.", "We always start with the ones.", "Ones first!", "Let's start on the right, with the ones."]);
-      await this.say(op === "add" ? `${opener}${a} + ${b}. ${startOnes}` : `${opener}${a} − ${b}. ${startOnes}`);
+      const low = this.name(0);
+      const startOnes = this.dec
+        ? vary("start-dec", [`Line up the decimal points. Start with the ${low}.`, `The points line up! Start on the right, with the ${low}.`, `Start with the ${low}, on the right.`])
+        : vary("start-ones", [`Start with the ${low}.`, `We always start with the ${low}.`, "Ones first!", `Let's start on the right, with the ${low}.`]);
+      await this.preamble();
+      await this.say(op === "add" ? `${opener}${this.t(a)} + ${this.t(b)}. ${startOnes}` : `${opener}${this.t(a)} − ${this.t(b)}. ${startOnes}`);
       for (let i = 0; i < this.P; i++) {
         this.setActive(i);
         if (op === "add") await this.addColumn(i);
         else await this.subColumn(i);
       }
       this.setActive(-1);
-      return await this.finish();
+      const res = await this.finish();
+      await this.checkAfter();
+      return { ...res, mistakes: this.mistakes };
     } catch (e) {
       if (e instanceof Abort) return null;
       throw e;
     }
+  }
+
+  /** Story problems read the story and ask "add or take away?"; checks say what is being checked. */
+  async preamble() {
+    const p = this.p;
+    if (p.story) {
+      await this.say(p.story.text, { wait: true });
+      await this.choice(
+        [{ label: "➕ Add", value: "add" }, { label: "➖ Take away", value: "sub" }],
+        p.op,
+        `Hmm. ${p.story.cue}`,
+      );
+      await this.say(`Yes! ${p.story.cue} Let's write it as a number sentence.`, { wait: true });
+    } else if (p.check) {
+      const c = p.check;
+      const back = p.op === "sub" ? "take away" : "add";
+      await this.say(`Someone says ${this.t(c.a)} ${OPS[c.op].sign} ${this.t(c.b)} = ${this.t(c.claim)}. Is that right? Let's check with the opposite: ${back}!`, { wait: true });
+    }
+  }
+
+  /** After a check: did we get the first number back? */
+  async checkAfter() {
+    const c = this.p.check;
+    if (!c) return;
+    const got = this.p.op === "sub" ? this.p.a - this.p.b : this.p.a + this.p.b;
+    await this.say(`We got ${this.t(got)}. Is that the same as ${this.t(c.a)}?`);
+    const same = got === c.a;
+    await this.choice(
+      [{ label: "✅ Yes, the same", value: true }, { label: "❌ No, different", value: false }],
+      same,
+      same ? `${this.t(got)} is the same as ${this.t(c.a)}!` : `${this.t(got)} is not ${this.t(c.a)}. They are different.`,
+    );
+    this.dock("");
+    if (same) await this.say(`Yes! We got ${this.t(c.a)} back, so ${this.t(c.a)} ${OPS[c.op].sign} ${this.t(c.b)} = ${this.t(c.claim)} is right! ✅`, { wait: true });
+    else await this.say(`No! We got ${this.t(got)}, not ${this.t(c.a)}. So ${this.t(c.claim)} is not right. It should be ${this.t(c.truth)}.`, { wait: true });
   }
 
   // ───────────── drawing ─────────────
@@ -102,9 +137,10 @@ export class Game {
   build() {
     const { op } = this.p;
     const sign = OPS[op].sign;
+    const sepAt = this.dec ? this.dec - 1 : this.P >= 5 ? 2 : -1; // the lane that has the point (or comma) on its left
     const lanes = B.lanesOrder(this.P).map((i) => `
-      <div class="lane p${i}" data-i="${i}">
-        ${B.laneHead(i)}
+      <div class="lane p${i}${i === sepAt ? ` sep-before ${this.dec ? "sep-dot" : "sep-comma"}` : ""}" data-i="${i}">
+        ${B.laneHead(i, this.PL)}
         <div class="cell carry"></div>
         <div class="cell top"></div>
         <div class="cell bot"></div>
@@ -115,7 +151,7 @@ export class Game {
         </div>
       </div>`).join("");
     this.els.board.innerHTML = `
-      <div class="board places-${this.P} op-${op}${this.blocks ? "" : " no-blocks"}">
+      <div class="board places-${this.P} op-${op}${this.dec ? " is-dec" : ""}${this.blocks ? "" : " no-blocks"}">
         <div class="signs"><div class="lh"></div><div class="cell carry"></div><div class="cell top"></div><div class="cell bot">${sign}</div><div class="cell ans"></div></div>
         ${lanes}
       </div>`;
@@ -131,7 +167,7 @@ export class Game {
     const A = digits(this.p.a, this.P), Bd = digits(this.p.b, this.P);
     for (let i = 0; i < this.P; i++) {
       this.q(i, ".carry").innerHTML = this.carry[i];
-      this.q(i, ".top").innerHTML = dg(A[i], i, this.struck[i] ? "struck" : "");
+      this.q(i, ".top").innerHTML = i < lengthOf(this.p.a) || this.dec ? dg(A[i], i, this.struck[i] ? "struck" : "") : "";
       this.q(i, ".bot").innerHTML = i < this.lenB ? dg(Bd[i], i) : "";
       this.q(i, ".ans").innerHTML = this.ans[i];
       B.fillTray(this.q(i, ".ta"), i, this.tray.a[i], this.hidden.a[i]);
@@ -313,7 +349,7 @@ export class Game {
     const lane = this.lane[i];
     const origCount = this.tray.a[i];
     let removed = 0;
-    const label = () => `Take away ${count(n, i)}, then tap Done!`;
+    const label = () => `Take away ${this.cnt(n, i)}, then tap Done!`;
     this.els.bubble.querySelector(".say").innerHTML = label();
     speak(spoken(label()));
     const renderDock = () => {
@@ -386,6 +422,7 @@ export class Game {
       };
       const all = async () => {
         this.els.dock.querySelector("[data-all]")?.remove();
+        if (!this.auto) this.hints++;
         if (removed > n) {
           removed = 0;
           this.tray.a[i] = origCount;
@@ -408,11 +445,11 @@ export class Game {
     const c = this.plan.cols[i];
     const terms = [c.carryIn ? 1 : null, c.top, i < this.lenB ? c.bot : null].filter((x) => x !== null);
     if (terms.length === 1) {
-      await this.bringDown(i, c.top, `No more ${name(i)} to add, so the ${c.top} stays the same. Bring it down! Tap the ${c.top}.`);
+      await this.bringDown(i, c.top, `No more ${this.name(i)} to add, so the ${c.top} stays the same. Bring it down! Tap the ${c.top}.`);
       return;
     }
     if (this.blocks && this.tray.b[i] > 0) {
-      await this.say(vary("push", [`Push the ${name(i)} together!`, `Slide the ${name(i)} together!`, `Put the ${name(i)} together!`, `Let's push the ${name(i)} together!`, `Squish the ${name(i)} together!`]));
+      await this.say(vary("push", [`Push the ${this.name(i)} together!`, `Slide the ${this.name(i)} together!`, `Put the ${this.name(i)} together!`, `Let's push the ${this.name(i)} together!`, `Squish the ${this.name(i)} together!`]));
       await this.action("🤲 Push together", { tap: this.q(i, ".trays") });
       await this.mergeCol(i);
     } else {
@@ -420,26 +457,27 @@ export class Game {
       this.tray.b[i] = 0;
       this.paint();
     }
-    await this.say(`${vary("how-many", [`How many ${name(i)}?`, `Count the ${name(i)}.`, `How many ${name(i)} now?`, `What do the ${name(i)} make?`])} ${terms.join(" + ")} = ?`);
+    await this.say(`${vary("how-many", [`How many ${this.name(i)}?`, `Count the ${this.name(i)}.`, `How many ${this.name(i)} now?`, `What do the ${this.name(i)} make?`])} ${terms.join(" + ")} = ?`);
     const v = await this.numberPad({
       correct: c.sum,
       alt: c.regroup ? c.digit : null,
-      hint: this.blocks ? `Count the ${PLACES[i].name} in the ${PLACES[i].Name} lane!` : `Start at ${Math.max(...terms)} and count up.`,
+      hint: this.blocks ? `Count the ${this.PL[i].name} in the ${this.PL[i].Name} lane!` : `Start at ${Math.max(...terms)} and count up.`,
     });
     if (c.regroup) {
       this.ans[i] = dgs(c.sum, i, "fresh");
       this.paint();
-      const intro = v === c.sum ? `Yes! ${c.sum} ${name(i)}!` : `Yes, ${c.digit} goes here!`;
-      await this.say(`${intro} That's too many for one lane. 10 ${name(i)} make 1 ${one(i + 1)}. Tap the ${name(i)} to trade 10 of them for 1 ${one(i + 1)}. It moves LEFT ⬅`);
+      const intro = v === c.sum ? `Yes! ${c.sum} ${this.name(i)}!` : `Yes, ${c.digit} goes here!`;
+      const across = this.dec && i === this.dec - 1 ? " It crosses the decimal point!" : "";
+      await this.say(`${intro} That's too many for one lane. 10 ${this.name(i)} make 1 ${this.one(i + 1)}. Tap the ${this.name(i)} to trade 10 of them for 1 ${this.one(i + 1)}. It moves LEFT ⬅${across}`);
       // With blocks: tap the blocks. Without: tap anywhere in the lane (the number, the box…).
-      await this.tapOn(this.blocks ? [this.q(i, ".ta")] : [this.lane[i]], `Tap the ${name(i)}, in the ${PLACES[i].Name} lane!`);
+      await this.tapOn(this.blocks ? [this.q(i, ".ta")] : [this.lane[i]], `Tap the ${this.name(i)}, in the ${this.PL[i].Name} lane!`);
       await this.tradeUp(i);
-      await this.say(`${count(c.digit, i)} stay here, and 1 ${one(i + 1)} moved over to the ${name(i + 1)}!`, { wait: true });
+      await this.say(`${this.cnt(c.digit, i)} stay here, and 1 ${this.one(i + 1)} moved over to the ${this.name(i + 1)}!`, { wait: true });
     } else {
       this.ans[i] = dgs(c.digit, i, "fresh");
       this.paint();
       B.pop(this.q(i, ".ans"));
-      await this.say(`${praise()} ${count(c.sum, i)}.`, { wait: this.auto });
+      await this.say(`${praise()} ${this.cnt(c.sum, i)}.`, { wait: this.auto });
       if (!this.auto) await this.wait(700);
     }
   }
@@ -458,7 +496,7 @@ export class Game {
   /** 10 in lane i → 1 in lane i+1, in the blocks and in the numbers at the same time. */
   async tradeUp(i) {
     const c = this.plan.cols[i];
-    B.arrow(this.lane[i], this.lane[i + 1], `10 ${name(i)} = 1 ${one(i + 1)}`, i + 1);
+    B.arrow(this.lane[i], this.lane[i + 1], `10 ${this.name(i)} = 1 ${this.one(i + 1)}`, i + 1);
     const blocks = this.blocks
       ? B.bundle(this.q(i, ".ta"), this.q(i + 1, ".ta"), i, () => {
         this.tray.a[i] -= 10;
@@ -490,39 +528,39 @@ export class Game {
     const c = this.plan.cols[i];
     const bot = c.bot;
     const work = this.work[i];
-    const lastNonZero = Math.max(0, ...this.plan.cols.filter((x) => x.digit).map((x) => x.i));
+    const lastNonZero = Math.max(0, this.dec, ...this.plan.cols.filter((x) => x.digit).map((x) => x.i)); // a decimal keeps its ones place (0.45)
     if (bot === 0) {
       if (work === 0 && i > lastNonZero) {
         this.ans[i] = "";
         this.paint();
-        await this.say(`No ${name(i)} left. We're done with this lane!`, { wait: true });
+        await this.say(`No ${this.name(i)} left. We're done with this lane!`, { wait: true });
         return;
       }
-      await this.bringDown(i, work, `No ${name(i)} to take away, so the ${work} stays the same. Bring it down! Tap the ${work}.`);
+      await this.bringDown(i, work, `No ${this.name(i)} to take away, so the ${work} stays the same. Bring it down! Tap the ${work}.`);
       return;
     }
     const enough = work >= bot;
-    await this.say(vary("enough", [`We have ${count(work, i)}. Is that enough to take away ${bot}?`, `There are ${count(work, i)}. Can we take away ${bot}?`, `${count(work, i)}. Do we have enough to take away ${bot}?`]));
+    await this.say(vary("enough", [`We have ${this.cnt(work, i)}. Is that enough to take away ${bot}?`, `There are ${this.cnt(work, i)}. Can we take away ${bot}?`, `${this.cnt(work, i)}. Do we have enough to take away ${bot}?`]));
     await this.choice(
       [{ label: "✅ Yes, enough!", value: true }, { label: "🔁 No, trade!", value: false }],
       enough,
-      enough ? `We have ${work}. That's enough to take away ${bot}! No trade needed.` : `We only have ${count(work, i)}. We can't take away ${bot}! Let's trade.`,
+      enough ? `We have ${work}. That's enough to take away ${bot}! No trade needed.` : `We only have ${this.cnt(work, i)}. We can't take away ${bot}! Let's trade.`,
     );
     if (!enough) {
       const chain = c.chain;
       const giver = chain[0];
       if (chain.length > 1) {
-        await this.say(`Oh no, there are no ${name(i + 1)} to trade! We have to go over to the ${name(giver)} first.`, { wait: true });
+        await this.say(`Oh no, there are no ${this.name(i + 1)} to trade! We have to go over to the ${this.name(giver)} first.`, { wait: true });
       }
       for (const k of chain) await this.tradeDown(k);
-      await this.say(`Now we have ${count(this.work[i], i)}!`, { wait: true });
+      await this.say(`Now we have ${this.cnt(this.work[i], i)}!`, { wait: true });
     }
     this.note[i] = `take away <b class="c${i}">${bot}</b>`;
     this.paint();
     if (this.blocks) await this.takeAway(i, bot);
     else { this.tray.a[i] -= bot; this.paint(); }
     await this.say(`${this.work[i]} − ${bot} = ?`);
-    await this.numberPad({ correct: c.digit, hint: this.blocks ? `Count the ${name(i)} that are left!` : `Start at ${this.work[i]} and count back ${bot}.` });
+    await this.numberPad({ correct: c.digit, hint: this.blocks ? `Count the ${this.name(i)} that are left!` : `Start at ${this.work[i]} and count back ${bot}.` });
     const leadingZero = c.digit === 0 && i > lastNonZero;
     this.ans[i] = dg(c.digit, i, leadingZero ? "fresh zero-lead" : "fresh");
     this.paint();
@@ -541,15 +579,15 @@ export class Game {
   async tradeDown(k) {
     const i = k - 1;
     const v = this.work[k];
-    await this.say(`Tap the ${v} in the ${name(k)} to take away 1 ${one(k)}.`);
-    await this.tapOn([this.srcCell(k), this.q(k, ".ta")], `We need 1 ${one(k)}. Tap the ${v} in the ${PLACES[k].Name} lane!`);
+    await this.say(`Tap the ${v} in the ${this.name(k)} to take away 1 ${this.one(k)}.`);
+    await this.tapOn([this.srcCell(k), this.q(k, ".ta")], `We need 1 ${this.one(k)}. Tap the ${v} in the ${this.PL[k].Name} lane!`);
 
     // 1) take one from lane k: cross out, write v − 1, pick up "1 ten" (and lift a rod)
     const fromCell = this.srcCell(k);
     this.work[k] -= 1;
     this.struck[k] = true;
     this.paint();
-    const held = B.hold(fromCell, `${dg(1, k)}<small class="c${k}">${one(k)}</small>`, "chip");
+    const held = B.hold(fromCell, `${dg(1, k)}<small class="c${k}">${this.one(k)}</small>`, "chip");
     await this.wait(250);
     this.carry[k] = dg(this.work[k], k, "fresh");
     this.q(k, ".carry").innerHTML = this.carry[k];
@@ -559,12 +597,12 @@ export class Game {
     rod?.classList.add("lifted");
     sfx.lift();
 
-    await this.say(`${v} − 1 = ${v - 1}. Now tap the ${name(i)} to move the ${one(k)} over ➡`);
-    await this.tapOn([this.lane[i]], `Move it to the ${PLACES[i].Name} lane, the one on the right ➡`, [this.lane[k]]);
+    await this.say(`${v} − 1 = ${v - 1}. Now tap the ${this.name(i)} to move the ${this.one(k)} over ➡`);
+    await this.tapOn([this.lane[i]], `Move it to the ${this.PL[i].Name} lane, the one on the right ➡`, [this.lane[k]]);
 
     // 2) move it right: the chip flies over, the block breaks into 10, the number grows by 10
     const before = this.work[i];
-    B.arrow(this.lane[k], this.lane[i], `1 ${one(k)} = 10 ${name(i)}`, i);
+    B.arrow(this.lane[k], this.lane[i], `1 ${this.one(k)} = 10 ${this.name(i)}`, i);
     const blocks = this.blocks
       ? B.breakApart(this.q(k, ".ta"), this.q(i, ".ta"), i, () => {
         this.tray.a[k] -= 1;
@@ -586,21 +624,21 @@ export class Game {
     })();
     await Promise.all([blocks, numbers]);
     this.paint();
-    await this.say(`1 ${one(k)} is 10 ${name(i)}. ${before} + 10 = ${this.work[i]} ${name(i)}!`, { wait: true });
+    await this.say(`1 ${this.one(k)} is 10 ${this.name(i)}. ${before} + 10 = ${this.work[i]} ${this.name(i)}!`, { wait: true });
   }
 
   /** Copy a number that doesn't change straight down into the answer, by tapping it. */
   async bringDown(i, value, msg) {
     const src = this.srcCell(i);
     await this.say(msg);
-    await this.tapOn([src, this.q(i, ".ans")], `Tap the ${value} at the top of the ${PLACES[i].Name} lane.`);
+    await this.tapOn([src, this.q(i, ".ans")], `Tap the ${value} at the top of the ${this.PL[i].Name} lane.`);
     sfx.slide();
     await B.flyDigit(src, this.q(i, ".ans"), dg(value, i), "", { arc: 0, dur: 650 });
     this.ans[i] = dg(value, i, "fresh");
     this.paint();
     B.pop(this.q(i, ".ans"), 1.4);
     sfx.right();
-    await this.say(`${value} ${value === 1 ? one(i) : name(i)}. Same as before!`, { wait: true });
+    await this.say(`${value} ${value === 1 ? this.one(i) : this.name(i)}. Same as before!`, { wait: true });
   }
 
   /**
@@ -650,8 +688,8 @@ export class Game {
     sfx.win();
     B.confetti(40);
     this.dock("");
-    await this.say(`${a} ${OPS[op].sign} ${b} = <b class="answer">${total}</b> 🎉 ${vary("done", ["Awesome!", "You did it!", "Super trading!", "Great job!", "Wow!", "You're a regrouping star!", "Fantastic!"])}`, { wait: true });
-    return { mistakes: this.mistakes, total };
+    await this.say(`${this.t(a)} ${OPS[op].sign} ${this.t(b)} = <b class="answer">${this.t(total)}</b> 🎉 ${vary("done", ["Awesome!", "You did it!", "Super trading!", "Great job!", "Wow!", "You're a regrouping star!", "Fantastic!"])}`, { wait: true });
+    return { mistakes: this.mistakes, hints: this.hints, total };
   }
 }
 

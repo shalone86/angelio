@@ -16,7 +16,7 @@ export const APP_LIST = [
     blurb: "PreK math: counting and snapping blocks, shapes, colors and sorting, patterns, and more or fewer.",
   },
   {
-    name: "Regroup!", path: "regroup", subject: "math", grades: "Grades 1–3", emoji: "🔁",
+    name: "Regroup!", path: "regroup", subject: "math", grades: "Grades 1–5", emoji: "🔁",
     blurb: "Adding and taking away with trading: 10 ones make 1 ten. Watch the blocks move!",
   },
   {
