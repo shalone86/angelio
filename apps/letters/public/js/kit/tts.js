@@ -108,8 +108,14 @@ export function browserVoices() {
   return speechSynthesis.getVoices().filter((v) => v.lang?.toLowerCase().startsWith("en"));
 }
 
+// Offline (a plane, a long drive), only the device's own voices can speak: the online ones ("Google …", some
+// "natural" voices) say nothing without the internet.
+const offline = () => typeof navigator !== "undefined" && navigator.onLine === false;
+
 function pickVoice() {
-  const voices = browserVoices();
+  const all = browserVoices();
+  const local = all.filter((v) => v.localService !== false);
+  const voices = offline() && local.length ? local : all;
   return voices.find((v) => v.name === settings().browserVoice)
     ?? voices.find((v) => /en[-_]US/i.test(v.lang) && /natural|neural|enhanced|premium|google|samantha/i.test(v.name))
     ?? voices.find((v) => /en[-_]US/i.test(v.lang)) ?? voices[0] ?? null;
@@ -122,7 +128,7 @@ let serverFailedAt = 0;
 
 async function useServer() {
   const src = settings().ttsSource;
-  if (src === "browser") return false;
+  if (src === "browser" || offline()) return false;
   if (Date.now() - serverFailedAt < RETRY_SERVER_MS) return false;
   if (src === "server") return true;
   return !!(await health()).tts;

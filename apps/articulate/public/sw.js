@@ -5,12 +5,13 @@
 // Strategy: network first for the app (so updates show up right away),
 // falling back to the cache when offline; cache first for fonts and voice clips.
 
-const VERSION = "v25";
+const VERSION = "v26";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "articulate";
 const SHELL = `${APP}-shell-${VERSION}`;
 const RUNTIME = `${APP}-runtime-v1`;
+importScripts("js/sw-offline.js"); // trip downloads and the offline fallback, shared by every app (kit/sw-offline.js)
 
 const ASSETS = [
   "./", "index.html", "manifest.webmanifest", "icon.svg",
@@ -20,6 +21,7 @@ const ASSETS = [
   "js/sound.js", "js/store.js", "js/jingle.js", "js/tts.js", "js/wav.js",
   "js/data/phonemes.js", "js/data/graphemes.js", "js/data/lessons.js",
   "js/data/homophones.js", "js/data/word-sentences.js", "js/data/languages.js", "js/data/l1-focus.js",
+  "js/sw-offline.js",
 ];
 
 self.addEventListener("install", (e) => {
@@ -41,7 +43,8 @@ async function networkFirst(req) {
     if (res.ok) cache.put(req, res.clone());
     return res;
   } catch {
-    return (await cache.match(req, { ignoreSearch: true })) ?? (await cache.match("index.html")) ?? Response.error();
+    return (await cache.match(req, { ignoreSearch: true })) ?? (await self.angelioOffline.saved(req))
+      ?? (req.mode === "navigate" ? await cache.match("index.html") : undefined) ?? Response.error();
   }
 }
 
@@ -58,6 +61,8 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return; // speech checks (POST) always go to the network
   const url = new URL(req.url);
+  const trip = self.angelioOffline.handle(req); // saved for a trip: Watch videos, recorded voices, shared data
+  if (trip) return e.respondWith(trip);
   if (url.origin === location.origin && url.pathname.endsWith("/api/tts")) return e.respondWith(cacheFirst(req));
   if (url.origin === location.origin && url.pathname.includes("/api/")) return; // health etc.: live only
   if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) return e.respondWith(cacheFirst(req));

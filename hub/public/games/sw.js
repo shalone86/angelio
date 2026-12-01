@@ -2,9 +2,10 @@
 // Navigations: network first, falling back to the saved page. Everything else: show what is saved,
 // refresh it in the background. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v15";
+const VERSION = "v16";
 const CACHE = `games-shell-${VERSION}`;
 const RUNTIME = "games-runtime-v1";
+importScripts("/js/sw-offline.js"); // trip downloads and the offline fallback, shared by every app (kit/sw-offline.js)
 
 const ASSETS = [
   "/games/", "/games/index.html", "/games/games.js", "/games/manifest.webmanifest", "/games/icon.svg",
@@ -12,7 +13,7 @@ const ASSETS = [
   "/games/icons/apple-touch-icon.png", "/icon.svg", "/css/hub.css", "/fonts/fonts.css", "/js/apps.js", "/js/jingle.js",
   "/games/diorama/", "/games/diorama/index.html", "/games/diorama/diorama.css",
   "/games/diorama/animals.js", "/games/diorama/catalog.js", "/games/diorama/store.js", "/games/diorama/scene.js", "/games/diorama/app.js", "/games/diorama/tour.js",
-  "/js/vox.js", "/js/sync-merge.js", "/js/sync.js", "/js/kids.js", "/vendor/three-r128.min.js",
+  "/js/vox.js", "/js/sync-merge.js", "/js/sync.js", "/js/kids.js", "/vendor/three-r128.min.js", "/js/sw-offline.js",
 ];
 
 self.addEventListener("install", (e) => {
@@ -45,6 +46,8 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  const trip = self.angelioOffline.handle(req); // saved for a trip: Watch videos, recorded voices, shared data
+  if (trip) return e.respondWith(trip);
   if (url.origin === location.origin && /^\/api\/(art(\/vox)?|diorama\/scenes)$/.test(url.pathname)) return e.respondWith(artNetworkFirst(req));
   if (url.origin !== location.origin || url.pathname.startsWith("/api/")) return;
   if (req.mode === "navigate") {
@@ -65,6 +68,6 @@ self.addEventListener("fetch", (e) => {
     const cache = await caches.open(CACHE);
     const hit = await cache.match(req);
     const fresh = fetch(req).then((res) => { if (res.ok) cache.put(req, res.clone()); return res; }).catch(() => null);
-    return hit ?? (await fresh) ?? Response.error();
+    return hit ?? (await fresh) ?? (await self.angelioOffline.saved(req)) ?? Response.error();
   })());
 });

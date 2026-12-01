@@ -77,6 +77,14 @@ function start(video) {
   const big = video.parentElement.querySelector(".big-play");
   big.onclick = () => { big.hidden = true; video.play().catch(() => {}); };
   video.onplay = () => { big.hidden = true; };
+  // With no internet, only videos a grown-up downloaded (angelio.org/trip/) can play: say so, kindly, out loud.
+  video.onerror = () => {
+    if (navigator.onLine !== false || video.parentElement.querySelector(".offline-note")) return;
+    const line = "This video isn't saved on this device. Pick another one, or watch it when we're back online.";
+    big.hidden = true;
+    video.insertAdjacentHTML("afterend", `<p class="offline-note" role="status">📵 ${esc(line)}</p>`);
+    speak(line);
+  };
   video.play().catch(() => { big.hidden = false; }); // some browsers only play after a tap
 }
 

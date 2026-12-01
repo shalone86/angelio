@@ -14,6 +14,9 @@
   the master; `apps/watch/public/js/` has a tested copy, drawn by `scene-draw.js`/`scene-hero.js`). Each is on his Drawings checklist (group
   "Watch & Sing course scenes", slug `course-<id>`) with a .vox download; his upload with that slug wins. His own characters may stand in
   (`SCENE_PEOPLE`: wanted slug + stand-ins he already has). Never generate characters. No scene for a course: blurred first-lesson poster.
+- **Trip mode** (Dec 2026, angelio.org/trip/): one button saves every app offline. Each app's `sw.js` ASSETS must list every file
+  its pages load (`hub/test/trip-assets.test.js` fails until it does); the hub's own list is generated: run `node tools/offline-assets.mjs`
+  after changing a hub page. Shared offline part: `kit/sw-offline.js` (videos with seeking, recorded voices, shared data).
 - **The workshop** (`workshop/`, Nov 2026): the Lesson Studio, moved from shalone86/sdcourses (now the archive). It makes
   his kids videos (script, recording, timing, video, approval) and sends each to Watch & Sing. It runs on his Mac only:
   not deployed, not in the npm workspaces (`cd workshop && npm install` there). Its own notes: `workshop/CLAUDE.md`;
