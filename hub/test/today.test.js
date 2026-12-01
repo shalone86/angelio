@@ -41,7 +41,7 @@ const EXPECT = {
   write: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g4-/, 5: /^g4-/ },
   snap: { PreK: /./, K: /^(count|snap|split|mix|about)-/, 1: /^(mix|about)-/ },
   doubles: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/ },
-  regroup: { 1: /^1-/, 2: /^(2-|est-round-10$)/, 3: /^(3-|est-)/, 4: /^est-any$/ },
+  regroup: { 1: /^1-/, 2: /^(2-|est-round-10$)/, 3: /^(3-|est-)/, 4: /^(4-|est-any$)/, 5: /^5-/ },
   fractions: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g4-/, 5: /^g5-/ },
   measure: { K: /^k1-/, 1: /^k1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g[45]-/, 5: /^g[45]-/ },
   maps: { K: /^k1-/, 1: /^k1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g[45]-/, 5: /^g[45]-/ },
@@ -84,7 +84,7 @@ test("which apps are in each track for each grade", () => {
   assert.equal(show("math", "1"), "snap,doubles,regroup,fractions,measure,maps");
   for (const g of ["2", "3"]) assert.equal(show("math", g), "doubles,regroup,fractions,measure,maps");
   assert.equal(show("math", "4"), "regroup,fractions,measure,maps");
-  assert.equal(show("math", "5"), "fractions,measure,maps");
+  assert.equal(show("math", "5"), "regroup,fractions,measure,maps");
 });
 
 // ───────── real saved shapes ─────────
@@ -181,9 +181,9 @@ test("Math plan for grades with few apps: PreK is Snap only, 4th grade has Regro
   assert.equal(apps4.length, 3);
   assert.ok(apps4.every((a) => ["regroup", "fractions", "measure", "maps"].includes(a)));
   assert.equal(g4.steps.length, 3); // three apps, one stage each
-  assert.deepEqual(g4.steps.map((s) => s.stage).every((id) => /^(g[45]-|est-any$)/.test(id)), true);
+  assert.deepEqual(g4.steps.map((s) => s.stage).every((id) => /^(g[45]-|[45]-|est-any$)/.test(id)), true);
   const g5 = pickPlan({ track: "math", grade: "5", date: "2026-11-30", modules: REAL });
-  assert.deepEqual([...new Set(g5.steps.map((s) => s.app))].sort(), ["fractions", "maps", "measure"]);
+  assert.equal(new Set(g5.steps.map((s) => s.app)).size, 3); // three of Regroup, Fractions, Measure, Maps
 });
 test("plans only include apps that have stages for the grade (and can be broken app by app)", () => {
   for (const track of Object.keys(TRACKS)) for (const g of GRADE_LABELS) {
