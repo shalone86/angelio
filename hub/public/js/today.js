@@ -54,7 +54,7 @@ export const GRADE_IDS = {
   snap: { PreK: "prek", K: "numbers", 1: "numbers" },
   doubles: { 1: 1, 2: 2, 3: 3 },
   regroup: { 1: 1, 2: 2, 3: 3, 4: 4 },
-  fractions: { 1: 1, 2: 2, 3: 3 },
+  fractions: { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 },
   measure: { K: 1, 1: 1, 2: 2, 3: 3, 4: 4, 5: 4 },
   maps: { K: 1, 1: 1, 2: 2, 3: 3, 4: 4, 5: 4 },
 };
@@ -70,6 +70,11 @@ export const doneIn = (saved, id) => { const p = levelsOf(saved)[id]; return !!p
 const playedAt = (saved, id) => Number(levelsOf(saved)[id]?.at) || 0;
 
 // ───────── picking ─────────
+/** Is this stage an intro ("Meet …", an explorer/intro-cards level)? An app's today.js can mark it `intro: true`; else the id or title says so. */
+export const isIntro = (s) => !!s && (s.intro === true || /(^|-)intro(-|$)/.test(String(s.id)) || /^meet\b/i.test(String(s.title ?? "")));
+/** The entry an app's today.js gives for a stage: { id, title } plus `intro: true` when it is one (or `intro` is passed). */
+export const stageEntry = (s, intro = false) => ({ id: s.id, title: s.title, ...(intro || isIntro(s) ? { intro: true } : {}) });
+
 /** A small deterministic random generator from a string (the same day always gives the same plan). */
 export function seeded(str) {
   let h = 1779033703 ^ String(str).length;
@@ -88,15 +93,26 @@ export const dateKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMon
 export function pickStages(mod, saved, grade, n = 1) {
   const own = mod.stagesFor(grade) ?? [];
   const open = (list) => list.filter((s) => !mod.isDone(saved, s.id));
+  let src = own;
   let pool = open(own);
   if (!pool.length) {
     for (const g of GRADE_LABELS.slice(GRADE_LABELS.indexOf(grade) + 1)) {
-      pool = open(mod.stagesFor(g) ?? []);
+      src = mod.stagesFor(g) ?? [];
+      pool = open(src);
       if (pool.length) break;
     }
   }
-  if (!pool.length) pool = own.map((s, i) => ({ s, i })).sort((a, b) => playedAt(saved, a.s.id) - playedAt(saved, b.s.id) || a.i - b.i).map((x) => x.s);
-  return pool.slice(0, n);
+  if (!pool.length) { src = own; pool = own.map((s, i) => ({ s, i })).sort((a, b) => playedAt(saved, a.s.id) - playedAt(saved, b.s.id) || a.i - b.i).map((x) => x.s); }
+  // Meet-first rule: a stage never comes before an intro ("Meet …") that sits earlier in the app's list and isn't done yet.
+  const picked = [];
+  for (const s of pool) {
+    if (picked.length >= n) break;
+    const at = src.findIndex((x) => x.id === s.id);
+    const intro = src.slice(0, Math.max(0, at)).find((x) => isIntro(x) && !mod.isDone(saved, x.id) && !picked.some((p) => p.id === x.id));
+    const take = intro ?? s;
+    if (!picked.some((x) => x.id === take.id)) picked.push(take);
+  }
+  return picked;
 }
 
 /** How many stages each app gives, so every track is about 3 to 4 steps. */
@@ -155,9 +171,9 @@ export function todayNext(loc = typeof location !== "undefined" ? location : nul
   if (!todayStep(loc, store)) return null;
   const plan = readPlan(store);
   const nx = plan.steps[plan.i + 1];
-  if (!nx) return { href: DONE_URL, label: "🎉 All done! ▶", say: "That's all for today's lesson! Tap to finish.", last: true, today: true };
+  if (!nx) return { href: DONE_URL, label: "🎉 Finish today's lesson! ▶", say: "That's all for today's lesson! Tap the orange Finish button!", last: true, today: true };
   const a = TODAY_APPS[nx.app];
-  return { href: stageHref(nx), label: `Next: ${a.emoji} ${a.name} ▶`, say: `Next, let's do ${a.say}!`, last: false, today: true };
+  return { href: stageHref(nx), label: `Next: ${a.emoji} ${a.name} ▶`, say: `Next, let's do ${a.say}! Tap the orange Next button!`, last: false, today: true };
 }
 /** The Next button was pressed: move the plan on one step. */
 export function todayAdvance(store = session()) {

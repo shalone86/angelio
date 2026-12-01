@@ -80,6 +80,7 @@ export function finishCard({
   grew = false,
   nextLabel = null,
   onNextLesson = null,
+  inPlan = false, // Today's Lesson: only the big Next button and a small Try again
   onReplay,
   onNext,
 }) {
@@ -125,11 +126,20 @@ export function finishCard({
         ]
       : []),
   ]);
+  if (inPlan && nextLabel && onNextLesson) {
+    actions.replaceChildren(
+      el("button", { class: "btn big primary", "data-today-next": "", text: nextLabel, onclick: () => { sfx.go(); onNextLesson(); } }),
+      el("div", { style: "flex-basis:100%;text-align:center" }, [
+        el("button", { class: "btn small", "data-again": "", text: "🔁 Try again", onclick: () => { sfx.go(); if (onReplay) onReplay(); } }),
+      ]),
+    );
+  }
   const world = el("p", { class: "finish-links", style: "display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:10px" }, [
     el("a", { class: "btn world-link", href: "https://angelio.org/", html: `<img src="https://angelio.org/icon.svg" alt="" width="22" height="22" style="vertical-align:-5px;border-radius:6px"> All Angelio games` }), " ",
     el("a", { class: "btn world-link", href: "https://angelio.org/stickers/", text: "🌍 Sticker World" }),
   ]);
-  sec.append(starsEl, h1, stickerEl, subEl, actions, world);
+  sec.append(starsEl, h1, stickerEl, subEl, actions);
+  if (!inPlan) sec.append(world);
 
   const voiceMsg =
     (grew ? "Wow! Your sticker grew into a giant sticker!" : null) ||
