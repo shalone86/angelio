@@ -319,7 +319,7 @@ export const PIECES = [
     blurb: "A harvest cart piled high for the food bank.", sound: "pop",
   },
 
-  // ── Parish & Monastery Animals (26 sculpted variants) ──
+  // ── Parish & Monastery Animals (30 sculpted variants) ──
   {
     id: "prop-sheep", name: "Woolly Lamb", category: "animals", rarity: "common",
     vox: ["sheep-idle"], animal: "sheep-a", procedural: "sheep",
@@ -330,13 +330,13 @@ export const PIECES = [
     vox: ["dog-idle"], animal: "dog-a", procedural: "dog",
     blurb: "The friendly monastery pup with floppy ears and a wagging tail!", sound: "dog",
   },
-  // (the geese walk across Procession!, not the Diorama)
-  ...ANIMAL_VARIANTS.filter((a) => a.id !== "sheep-a" && a.id !== "dog-a" && a.kind !== "goose").map((a) => ({
+  ...ANIMAL_VARIANTS.filter((a) => a.id !== "sheep-a" && a.id !== "dog-a").map((a) => ({
     id: `animal-${a.id}`,
     name: a.name,
     category: "animals",
     rarity: a.rarity,
-    vox: [`${a.kind}-idle`],
+    // geese use their own checklist slugs (goose-a..d, Procession! group), so one upload applies everywhere
+    vox: [a.kind === "goose" ? a.id : `${a.kind}-idle`],
     animal: a.id,
     blurb: a.blurb,
     sound: a.sound,

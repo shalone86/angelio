@@ -182,12 +182,12 @@ export function spawnFlock(g, { x = 0, z = SPAWN_Z, dir = 1, count = null } = {}
   const goslings = n >= 5 ? 1 + Math.floor(r() * 2) : n === 4 ? 1 : (r() < 0.5 ? 1 : 0);
   const m = n - goslings;
   const fid = (g.flockId = (g.flockId ?? 0) + 1);
-  const pool = [...GOOSE_ADULTS].sort(() => r() - 0.5);
+  const style = GOOSE_ADULTS[Math.floor(r() * GOOSE_ADULTS.length)]; // one adult style per flock, never mixed
   const out = [];
   const adults = [];
   for (let i = 0; i < m; i++) {
     const gx = Math.max(-ROAD_HALF - 4, Math.min(ROAD_HALF + 4, x + (i - (m - 1) / 2) * GOOSE_GAP));
-    adults.push(spawnOb(g, "goose", gx, z + (r() - 0.5) * 4, { vx: dir * GOOSE_WALK, dir, flock: fid, variant: pool[i % pool.length], gosling: false }));
+    adults.push(spawnOb(g, "goose", gx, z + (r() - 0.5) * 4, { vx: dir * GOOSE_WALK, dir, flock: fid, variant: style, gosling: false }));
   }
   const behind = [0, m - 1, Math.floor(m / 2)];
   for (let i = 0; i < goslings; i++) {

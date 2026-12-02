@@ -324,8 +324,8 @@ test("special guests carry a short name for reminders", () => {
   const g = at(porterById("porter"), MIX.greet); assert.ok(g.front.who);
 });
 
-test("sculpted animal variants match Shalone's 26 approved designs across all 10 gate animals", () => {
-  assert.equal(ANIMAL_VARIANTS.filter((a) => a.kind !== "goose").length, 26);
+test("sculpted animal variants match Shalone's approved designs: 26 for the 10 gate animals plus 4 geese", () => {
+  assert.equal(ANIMAL_VARIANTS.length, 30);
   const expected = {
     goat: ["A", "B", "C"], sheep: ["A", "B"], cow: ["A", "B"], pig: ["A", "B", "C"],
     dog: ["A", "B", "C"], cat: ["A", "B"], chicken: ["A", "B", "C"], duck: ["A", "B", "C"],
@@ -335,4 +335,5 @@ test("sculpted animal variants match Shalone's 26 approved designs across all 10
     assert.deepEqual(variantsOf(kind).map((v) => v.variant), expected[kind], kind);
     for (const v of variantsOf(kind)) assert.ok(v.boxes.length >= 6 && v.porterScale > 0.7, v.id);
   }
+  assert.deepEqual(variantsOf("goose").map((v) => v.variant), ["A", "B", "C", "D"]); // not gate animals; they walk Procession and the Diorama
 });

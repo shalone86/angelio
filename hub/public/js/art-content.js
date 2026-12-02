@@ -371,7 +371,7 @@ export const CHECKLISTS = [
   },
   {
     id: "procession-geese", title: "Procession!: the flock of geese", game: "Procession!",
-    note: "A flock of geese slowly waddles across the road, and each goose has its own meter to shoo it off. Four geese, each one a single model facing the front (the game waddles, bobs the neck and flaps by itself). Until you upload one, the game uses its own sculpted goose. To start from the game's own: open a goose and download its .vox, change it in MagicaVoxel (any colors, any size you like) and upload it here under the same name. Your upload wins.",
+    note: "A flock of geese slowly waddles across the road, and each goose has its own meter to shoo it off. Four geese, each one a single model facing the front (the game waddles, bobs the neck and flaps by itself; the same four are Voxel Diorama figurines). Until you upload one, the game uses its own sculpted goose. To start from the game's own: open a goose and download its .vox, change it in MagicaVoxel (any colors, any size you like) and upload it here under the same name. Your upload wins.",
     items: [
       an("animal", "goose-a", "Grey goose", "grey-brown, orange bill and feet. The everyday goose. Faces the front."),
       an("animal", "goose-b", "White farm goose", "snow white, a knob above its orange bill. Faces the front."),

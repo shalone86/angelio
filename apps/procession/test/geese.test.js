@@ -61,7 +61,8 @@ test("a flock is 3 to 5 geese in single file, a lane-width apart, each gosling f
       assert.ok(Math.sign(mum.x - k.x) === Math.sign(mum.dir), "…walking behind her");
       assert.equal(k.variant, "goose-d");
     }
-    assert.ok(adults.every((o) => ["goose-a", "goose-b", "goose-c"].includes(o.variant)), "mixed adult geese");
+    assert.ok(["goose-a", "goose-b", "goose-c"].includes(adults[0].variant));
+    assert.equal(new Set(adults.map((o) => o.variant)).size, 1, "one adult style per flock");
     assert.ok(flock.every((o) => o.vx === o.dir * GOOSE_WALK && Math.abs(o.vx) < 3 && o.flock === flock[0].flock));
     assert.ok(flock.every((o) => !MOVING_KINDS.has(o.kind) && o.pr === 0 && !o.done));
   }
@@ -176,4 +177,15 @@ test("playing Market Day and River Crossing: never a flock before 60 s, at most 
   assert.ok(times.length >= 3 && times[0] >= FLOCK_AFTER, `endless flocks at ${times.map((x) => x | 0)}`);
   for (let i = 1; i < times.length; i++) assert.ok(times[i] - times[i - 1] >= FLOCK_EVERY - 0.1);
   assert.ok(STAGES.every((s) => s.kinds.every((k) => k === "geese" || KINDS[k])));
+});
+
+test("over many flocks all three adult styles appear, and goslings turn up", () => {
+  const styles = new Set(); let kids = 0;
+  for (let seed = 1; seed < 60; seed++) {
+    const flock = spawnFlock(bare("market", lcg(seed)), { x: 0 });
+    styles.add(flock.find((o) => !o.gosling).variant);
+    kids += flock.filter((o) => o.gosling).length;
+  }
+  assert.deepEqual([...styles].sort(), ["goose-a", "goose-b", "goose-c"]);
+  assert.ok(kids > 0);
 });
