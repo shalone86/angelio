@@ -4,11 +4,13 @@
 // The library: { courses: [{ id, title, emoji, items: [lessonId] }], albums: [{ id, title, emoji, items: [songId] }],
 //   people: [{ id, name, songs: [songId] }]  ← rebuilt from the songs' credits on every save,
 //   lessons: [{ id, title, about, video, poster, date, tags, quiz: [question], quizDraft, transcript, hidden }],
-//   songs: [{ id, title, about, video, poster, date, tags, credits: { role: [name] }, downloads: [{ kind, label, url }], hidden }] }
+//   songs: [{ id, title, about, video, poster, date, tags, credits: { role: [name] }, downloads: [{ kind, label, url }], hidden,
+//     player?: { color, bpm, offset, beats, duration, sections, lines, characters } }] }  ← an animated ("3D") song: see song-data.js
 // Quiz questions: choice { q, choices, answer: index } · blank { q with ____, words, answer: word } ·
 //   order { q, items in the right order } · match { q, pairs: [[left, right]] }; each may have "why".
 
 import { SEASON_IDS, cleanSeasons } from "./season.js";
+import { cleanPlayer, playable } from "./song-data.js";
 // Every course, lesson, song and album may have `seasons: ["advent","christmas","lent","holyweek","easter"]`
 // (show it during those seasons; [] = never seasonal; missing = Angelio guesses from the title: see season.js).
 
@@ -77,6 +79,16 @@ export function validateLibrary(lib) {
     if (!x.video && !x.hidden) warnings.push(`“${x.title}” has no video yet.`);
     if (x.date && !/^\d{4}-\d{2}-\d{2}$/.test(x.date)) errors.push(`“${x.title}”: the date should look like 2026-11-17.`);
   }
+  for (const s of lib.songs) {
+    if (s.player == null) continue;
+    const c = cleanPlayer(s.player);
+    if (!s.player || typeof s.player !== "object" || Array.isArray(s.player)) errors.push(`“${s.title}”: its animated-song data isn't an object.`);
+    else {
+      if (!playable(c.player)) warnings.push(`“${s.title}”: the animated song has no beat yet, so it plays as a video. Use “Find the beat”.`);
+      c.notes.forEach((n) => warnings.push(`“${s.title}”: ${n}`));
+      if (!c.player.audio && !(s.downloads ?? []).some((d) => /Song \(audio\)/.test(d?.kind ?? "") && /\.(mp3|m4a|wav)$/i.test(d?.url ?? ""))) warnings.push(`“${s.title}”: the animated song needs a “🎧 Song (audio)” download to play, so it plays as a video.`);
+    }
+  }
   for (const s of lib.songs) for (const d of s.downloads ?? []) if (!isMedia(d?.url) && !/^\/leadsheet\//.test(d?.url ?? "")) errors.push(`“${s.title}”: the download “${d?.label ?? d?.kind}” has no file.`);
   for (const l of lib.lessons) (l.quiz ?? []).forEach((q, i) => {
     const where = `“${l.title}”, question ${i + 1}`;
@@ -107,6 +119,12 @@ export function prepareForSave(lib) {
     const { seasons, ...rest } = x, clean = cleanSeasons(seasons);
     return clean && (clean.length || !seasons.length) ? { ...rest, seasons: clean } : rest;
   });
-  lib = { ...lib, courses: tidy(lib.courses), albums: tidy(lib.albums), lessons: tidy(lib.lessons), songs: tidy(lib.songs) };
+  // An animated song's data is cleaned (bad parts dropped); if nothing usable is left, it's removed and the song is a video again.
+  const tidyPlayer = (list) => (list ?? []).map((x) => {
+    if (!x || x.player == null) return x;
+    const { player, ...rest } = x, c = cleanPlayer(player);
+    return c ? { ...rest, player: c.player } : rest;
+  });
+  lib = { ...lib, courses: tidy(lib.courses), albums: tidy(lib.albums), lessons: tidy(lib.lessons), songs: tidyPlayer(tidy(lib.songs)) };
   return { ...lib, people: derivePeople(lib), built: new Date().toISOString().slice(0, 10), source: "Angelio Studio" };
 }

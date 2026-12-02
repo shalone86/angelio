@@ -3,6 +3,7 @@
 // Unsaved work is kept on this device until it's saved. Content rules: /js/watch-content.js.
 import { validateLibrary, newId } from "/js/watch-content.js";
 import { SEASONS, SEASON_IDS, guessSeasons, cleanSeasons } from "/js/season.js";
+import { song3dCard } from "./song3d.js";
 
 const $ = (id) => document.getElementById(id);
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -389,6 +390,7 @@ function songEditor(col, x) {
   basics(col, x, "song");
   seasonCard(col, x);
   mediaCard(col, x);
+  col.append(song3dCard({ h, card, media, changed, rerender: () => renderEditor(), toast }, x));
   x.credits ??= {};
   const creds = h("div");
   const redrawCreds = () => {

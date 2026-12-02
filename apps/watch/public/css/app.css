@@ -304,3 +304,50 @@
 }
 @media (max-width: 560px) { .course-hero:not(.has-scene) { min-height: 240px; } .course-stage { height: 220px; } }
 @media (prefers-reduced-motion: reduce) { .course-stage canvas { transition: none; } }
+
+/* ───────── animated songs (js/song3d/) ───────── */
+.s3d { position: relative; width: 100%; border-radius: 18px; overflow: hidden; background: #1d1232; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.s3d-stage { position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 72vh; touch-action: manipulation; }
+@media (min-width: 640px) { .s3d-stage { aspect-ratio: 16 / 9; } }
+.s3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+.s3d-wipe { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.s3d-wipe.go { animation: s3d-flash .5s ease-out; }
+@keyframes s3d-flash { from { opacity: .55; } to { opacity: 0; } }
+.s3d-big { position: absolute; inset: 0; margin: auto; width: 132px; height: 132px; border-radius: 50%; border: 0; display: grid; place-content: center; gap: 0;
+  background: var(--accent); color: var(--accent-ink); box-shadow: 0 7px 0 var(--accent-strong), 0 0 0 10px rgb(255 255 255 / .28); cursor: pointer; font-family: inherit; animation: s3d-bob 1.4s ease-in-out infinite; }
+.s3d-big span { font-size: 2.6rem; line-height: 1; }
+.s3d-big b { font-size: 1.3rem; }
+.s3d-big[hidden] { display: none; }
+@keyframes s3d-bob { 50% { transform: scale(1.07); } }
+.s3d-note { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; padding: 16px 20px; text-align: center; background: rgb(0 0 0 / .62); color: #fff; font-weight: 800; font-size: 1.15rem; line-height: 1.35; }
+.s3d-note[hidden] { display: none; }
+.s3d-words { position: absolute; left: 8px; right: 8px; bottom: 10px; display: grid; gap: 4px; justify-items: center; text-align: center; pointer-events: none; }
+.s3d-words.off, .s3d-words[hidden], .s3d-words.empty { display: none; }
+.s3d-line { max-width: 100%; padding: 6px 14px 8px; border-radius: 16px; background: rgb(24 10 48 / .62); color: #fff; font: 800 clamp(1.25rem, 5.2vw, 2.3rem)/1.18 var(--font-display, var(--font-body)); text-wrap: balance; word-spacing: .14em; text-shadow: 0 2px 0 rgb(0 0 0 / .35); }
+.s3d-line:empty { display: none; }
+.s3d-line.pop { animation: s3d-pop .22s ease-out; }
+@keyframes s3d-pop { from { transform: translateY(8px) scale(.96); opacity: .4; } }
+.s3d-line .w { display: inline-block; transition: color .08s, transform .12s; }
+.s3d-line .w.lit { color: #ffe066; }
+.s3d-line .w.now { transform: scale(1.08) translateY(-3px); }
+.s3d-next { font: 700 clamp(.9rem, 3.2vw, 1.2rem)/1.2 var(--font-body); color: rgb(255 255 255 / .75); padding: 2px 10px; border-radius: 10px; background: rgb(24 10 48 / .38); text-wrap: balance; }
+.s3d-next:empty { display: none; }
+.s3d-bar { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #2a1a4a; color: #fff; }
+.s3d-btn { flex: none; min-width: 48px; height: 48px; border-radius: 14px; border: 0; background: rgb(255 255 255 / .16); color: #fff; font-size: 1.4rem; cursor: pointer; display: grid; place-items: center; }
+.s3d-btn[hidden] { display: none; }
+.s3d-btn[aria-pressed="false"] { opacity: .55; }
+.s3d-play { min-width: 56px; height: 56px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 1.5rem; box-shadow: 0 3px 0 var(--accent-strong); }
+.s3d-scrub { flex: 1 1 auto; min-width: 0; height: 44px; accent-color: #ffe066; background: transparent; }
+.s3d-time { flex: none; font: 700 .85rem var(--font-body); font-variant-numeric: tabular-nums; opacity: .85; min-width: 6.4em; text-align: center; }
+@media (max-width: 520px) { .s3d-time { display: none; } .s3d-btn { min-width: 44px; } }
+.s3d.full { position: fixed; inset: 0; z-index: 100; border-radius: 0; height: 100dvh; background: #000; }
+.s3d.full .s3d-stage { flex: 1 1 auto; aspect-ratio: auto; max-height: none; }
+.s3d.full { background: #1d1232; }
+@media (orientation: portrait) { .s3d.full { justify-content: center; } .s3d.full .s3d-stage { flex: none; aspect-ratio: 1 / 1.1; } }
+.s3d.full .s3d-bar { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+html.s3d-lock, html.s3d-lock body { overflow: hidden; }
+.s3d-badge { position: absolute; top: 8px; left: 8px; z-index: 2; pointer-events: none; font: 800 .78rem var(--font-body); padding: 3px 10px; border-radius: 999px; background: #ffe066; color: #4a3200; box-shadow: 0 2px 0 rgb(0 0 0 / .2); }
+.card-badge { position: absolute; top: 6px; left: 6px; z-index: 1; font: 800 .72rem var(--font-body); padding: 2px 8px; border-radius: 999px; background: #ffe066; color: #4a3200; box-shadow: 0 2px 0 rgb(0 0 0 / .18); }
+.s3d-switch { display: flex; justify-content: center; }
+.s3d-switch .btn { min-height: 48px; }
+@media (prefers-reduced-motion: reduce) { .s3d-big, .s3d-wipe.go, .s3d-line.pop { animation: none; } .s3d-line .w, .s3d-line .w.now { transition: none; transform: none; } }

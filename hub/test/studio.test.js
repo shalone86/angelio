@@ -71,6 +71,29 @@ test("seasons round-trip through a Studio save, and junk is dropped", async () =
   assert.deepEqual(back.songs[0].seasons, []);
 });
 
+test("an animated song's player data round-trips through a Studio save: words, times, dancers; junk dropped", async () => {
+  const e = env();
+  const lib = JSON.parse(LIB);
+  const song = lib.songs.find((x) => x.downloads.some((d) => /Song \(audio\)/.test(d.kind)));
+  song.player = {
+    color: "#ff7a59", bpm: 95, offset: 0.627, beats: [0.627, 1.259, 1.89, 2.522], duration: 81.2,
+    lines: [{ text: "Line one", at: 1.5 }, { text: "Line two" }, { text: "", at: 3 }],
+    characters: [{ slug: "priest-idle", move: "spin" }, { slug: "BAD SLUG" }], junk: true,
+  };
+  const r = await (await call(e, "POST", "/watch", JSON.stringify(lib))).json();
+  assert.ok(r.ok, JSON.stringify(r));
+  const back = (await (await call(e, "GET", "/watch")).json()).library.songs.find((x) => x.id === song.id);
+  assert.deepEqual(back.player, {
+    color: "#ff7a59", bpm: 95, offset: 0.627, beats: [0.627, 1.259, 1.89, 2.522], duration: 81.2,
+    lines: [{ text: "Line one", at: 1.5 }, { text: "Line two" }], characters: [{ slug: "priest-idle", move: "spin" }],
+  });
+  // not an object: refused, nothing saved
+  song.player = "yes";
+  const bad = await call(e, "POST", `/watch?base=${encodeURIComponent((await (await call(e, "GET", "/watch")).json()).version)}`, JSON.stringify(lib));
+  assert.equal(bad.status, 400);
+  assert.match((await bad.json()).errors.join(" "), /animated-song data/);
+});
+
 test("a broken library is refused and nothing changes", async () => {
   const e = env();
   const lib = JSON.parse(LIB);

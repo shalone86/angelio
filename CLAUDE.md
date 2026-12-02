@@ -32,6 +32,11 @@
   generated. Props, animals and buildings may be procedural, but each must be on his Drawings checklist with a downloadable
   .vox so he can tweak or replace it (his upload wins).
   Once he approves a procedural prop, building or animal, also add it to the Voxel Diorama (same checklist slug, his upload wins).
+- **Animated songs** (Dec 2026, prototype: `8th-commandment-do-not-lie`): a song with `player` data in the library plays as a
+  three.js stage (`apps/watch/public/js/song3d/`; his voxel characters from `/api/art` dance on the beat; words optional) instead of
+  its MP4: the song is just its audio (about 2 MB), and trip mode saves that instead of the video. Rules and helpers:
+  `hub/public/js/song-data.js` (master; `song3d/data.js` is the copy), beats: `song-beats.js`, Studio: `studio/song3d.js` (beat,
+  dancers, color, words, tap timing). Never write his lyrics; no voxel props here (scenery is plain shapes). Later: MP4 export.
 - **Workflow (owner's wish, Nov 2026):** plan with the big model, then hand the coding to a Sonnet subagent whenever that saves tokens.
 - This is part of **Angelio** (angelio.org), the owner's brand of free kids' learning apps. The
   hub is shalone86/angelio; shared building blocks come from shalone86/app-template.

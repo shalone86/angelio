@@ -32,7 +32,7 @@ export default {
     if (moved) return moved;
     // The library: the Angelio Studio's live copy in R2 (content/watch/library.json), else the one in the app.
     if (url.pathname === "/data/library.json") return library(request, env);
-    // How big each video and picture is, for "Get ready for a trip" (angelio.org/trip/): { "files/…mp4": bytes }.
+    // How big each video, picture and song (audio/) is, for "Get ready for a trip" (angelio.org/trip/): { "files/…mp4": bytes }.
     if (url.pathname === "/data/sizes.json") return sizes(env, ctx);
     if (url.pathname.startsWith("/media/")) return media(request, env, url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
@@ -143,7 +143,7 @@ export async function sizes(env, ctx) {
   if (hit) return hit;
   const out = {};
   let calls = 0;
-  for (const prefix of ["files/", "images/size/w600/"]) {
+  for (const prefix of ["files/", "images/size/w600/", "audio/"]) {
     let cursor;
     do {
       const page = await env.MEDIA.list({ prefix, cursor, limit: 1000 });

@@ -5,7 +5,7 @@
 // (an app's icon, the Watch library…). The Studio, the recording pages and the API go straight to the network.
 // ASSETS is written by `node tools/offline-assets.mjs` (it follows each page's files); bump VERSION when files change.
 
-const VERSION = "v2";
+const VERSION = "v3";
 const SHELL = `hub-shell-${VERSION}`;
 importScripts("/js/sw-offline.js"); // trip downloads and the offline fallback, shared by every app (kit/sw-offline.js)
 
@@ -14,22 +14,23 @@ const ASSETS = [
   "/fonts/andika-700.woff2", "/fonts/baloo2-400-800.woff2", "/fonts/fonts.css", "/fonts/nunito-400-800.woff2",
   "/icon.svg", "/icons/apple-touch-icon.png", "/icons/icon-192.png", "/js/apps.js",
   "/js/hub.js", "/js/jingle.js", "/js/kids-card.js", "/js/kids.js",
-  "/js/season.js", "/js/skill-search-ui.js", "/js/skill-search.js", "/js/sw-offline.js",
-  "/js/sync-merge.js", "/js/sync-ui.js", "/js/sync.js", "/js/today.js",
-  "/js/trip.js", "/kids/", "/kids/kids-page.js", "/kids/kids.css",
-  "/manifest.webmanifest", "/math/", "/math/icon.svg", "/privacy",
-  "/reading/", "/reading/icon.svg", "/stickers/", "/stickers/art/advent-wreath.svg",
-  "/stickers/art/agnus-dei.svg", "/stickers/art/baby-jesus.svg", "/stickers/art/bible.svg", "/stickers/art/chalice.svg",
-  "/stickers/art/guardian-angel.svg", "/stickers/art/holy-family.svg", "/stickers/art/lily.svg", "/stickers/art/loaves-fishes.svg",
-  "/stickers/art/mary.svg", "/stickers/art/monstrance.svg", "/stickers/art/rosary.svg", "/stickers/art/sacred-heart.svg",
-  "/stickers/art/st-francis.svg", "/stickers/art/st-joseph.svg", "/stickers/data.js", "/stickers/scenes-more.js",
-  "/stickers/scenes.js", "/stickers/vox/child-girl-kneel.svg", "/stickers/vox/child-girl-walk.svg", "/stickers/vox/child-kneel.svg",
-  "/stickers/vox/child-walk.svg", "/stickers/vox/east-priest-cense.svg", "/stickers/vox/east-priest-phelonion-idle.svg", "/stickers/vox/east-server-cross-idle.svg",
-  "/stickers/vox/east-server-ripidion-idle.svg", "/stickers/vox/grandfather-idle.svg", "/stickers/vox/grandmother-idle.svg", "/stickers/vox/man-walk.svg",
-  "/stickers/vox/priest-bless.svg", "/stickers/vox/priest-idle.svg", "/stickers/vox/priest-mass-idle.svg", "/stickers/vox/server-candle-idle.svg",
-  "/stickers/vox/server-cross-idle.svg", "/stickers/vox/server-light.svg", "/stickers/vox/woman-kneel.svg", "/stickers/world.css",
-  "/stickers/world.js", "/terms", "/today/", "/today/today-page.js",
-  "/today/today.css", "/trip/", "/trip/trip-page.js", "/trip/trip.css",
+  "/js/season.js", "/js/skill-search-ui.js", "/js/skill-search.js", "/js/song-data.js",
+  "/js/sw-offline.js", "/js/sync-merge.js", "/js/sync-ui.js", "/js/sync.js",
+  "/js/today.js", "/js/trip.js", "/kids/", "/kids/kids-page.js",
+  "/kids/kids.css", "/manifest.webmanifest", "/math/", "/math/icon.svg",
+  "/privacy", "/reading/", "/reading/icon.svg", "/stickers/",
+  "/stickers/art/advent-wreath.svg", "/stickers/art/agnus-dei.svg", "/stickers/art/baby-jesus.svg", "/stickers/art/bible.svg",
+  "/stickers/art/chalice.svg", "/stickers/art/guardian-angel.svg", "/stickers/art/holy-family.svg", "/stickers/art/lily.svg",
+  "/stickers/art/loaves-fishes.svg", "/stickers/art/mary.svg", "/stickers/art/monstrance.svg", "/stickers/art/rosary.svg",
+  "/stickers/art/sacred-heart.svg", "/stickers/art/st-francis.svg", "/stickers/art/st-joseph.svg", "/stickers/data.js",
+  "/stickers/scenes-more.js", "/stickers/scenes.js", "/stickers/vox/child-girl-kneel.svg", "/stickers/vox/child-girl-walk.svg",
+  "/stickers/vox/child-kneel.svg", "/stickers/vox/child-walk.svg", "/stickers/vox/east-priest-cense.svg", "/stickers/vox/east-priest-phelonion-idle.svg",
+  "/stickers/vox/east-server-cross-idle.svg", "/stickers/vox/east-server-ripidion-idle.svg", "/stickers/vox/grandfather-idle.svg", "/stickers/vox/grandmother-idle.svg",
+  "/stickers/vox/man-walk.svg", "/stickers/vox/priest-bless.svg", "/stickers/vox/priest-idle.svg", "/stickers/vox/priest-mass-idle.svg",
+  "/stickers/vox/server-candle-idle.svg", "/stickers/vox/server-cross-idle.svg", "/stickers/vox/server-light.svg", "/stickers/vox/woman-kneel.svg",
+  "/stickers/world.css", "/stickers/world.js", "/terms", "/today/",
+  "/today/today-page.js", "/today/today.css", "/trip/", "/trip/trip-page.js",
+  "/trip/trip.css",
 ];
 const SAVED = new Set(ASSETS);
 

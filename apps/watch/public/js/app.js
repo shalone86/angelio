@@ -19,6 +19,7 @@ import { SCENES, sceneIdForCourse } from "./course-scenes.js";
 import { mountScene } from "./scene-hero.js";
 import { seasonOn, matchesSeason } from "./season.js";
 import { vary } from "./kit/vary.js";
+import { cleanPlayer, playable, timedLines } from "./song3d/data.js";
 
 const app = document.getElementById("app");
 let LIB = { courses: [], albums: [], lessons: [], songs: [] };
@@ -66,10 +67,20 @@ const route = createRouter([
 
 // ───────── the player: starts by itself; if the browser says no, a big ▶ ─────────
 
-function player(item) {
+// An animated song (a song with `player` data and its audio): { player, audio }, else null and it plays as a video.
+// The data is cleaned first, so a bad entry in the library can never break the page.
+function threeSong(item) {
+  if (!item?.player) return null;
+  const player = cleanPlayer(item.player)?.player;
+  if (!player || !playable(player)) return null;
+  const audio = player.audio ?? (item.downloads ?? []).find((d) => /Song \(audio\)/.test(d.kind) && /\.(mp3|m4a|wav)$/i.test(d.url))?.url;
+  return audio ? { player, audio } : null;
+}
+
+function player(item, idle = false) {
   return `
     <div class="video-wrap">
-      <video controls playsinline autoplay preload="auto" poster="${esc(item.poster ?? "")}" src="${esc(item.video)}"></video>
+      <video controls playsinline ${idle ? "" : `autoplay src="${esc(item.video)}"`} preload="auto" poster="${esc(item.poster ?? "")}"></video>
       <button class="big-play" hidden aria-label="Play">▶</button>
     </div>`;
 }
@@ -96,7 +107,7 @@ const leadSheets = () => (sheetIds ??= fetch("/api/leadsheets").then((r) => (r.o
 
 const card = (href, item, extra = "") => `
   <a class="video-card" href="${href}">
-    <span class="thumb"><img src="${esc(item.poster ?? "")}" alt="" loading="lazy">${watched(item.id) ? '<span class="seen">✓</span>' : ""}</span>
+    <span class="thumb"><img src="${esc(item.poster ?? "")}" alt="" loading="lazy">${threeSong(item) ? '<span class="card-badge">✨ New</span>' : ""}${watched(item.id) ? '<span class="seen">✓</span>' : ""}</span>
     <span class="video-title">${esc(item.title)}</span>${extra}
   </a>`;
 const groupCard = (href, g, list, noun) => {
@@ -428,20 +439,68 @@ function viewSongs(songId, albumId) {
     <section class="watch">
       <div class="watch-top"><a class="icon-btn" href="#/" aria-label="Back">✕</a>
         <h1 class="watch-title"><span class="now-title"></span>${album ? `<span class="muted small course-of">${album.emoji} ${esc(album.title)}</span>` : ""}</h1></div>
-      ${player(s)}
+      <div class="s3d-slot" hidden></div>
+      ${player(s, !!threeSong(s))}
+      <div class="s3d-switch" hidden></div>
       <div class="credits-box"></div>
       <h2 class="shelf-title">🎶 Up next</h2>
       <div class="playlist"></div>
       <details class="card downloads"><summary>⬇️ For grown-ups: downloads</summary><div class="dl-list"></div></details>
     </section>`;
   const video = app.querySelector("video"), list = app.querySelector(".playlist");
+  const slot = app.querySelector(".s3d-slot"), wrap = app.querySelector(".video-wrap"), switchRow = app.querySelector(".s3d-switch");
+  let s3d = null, token = 0;
+  const preferVideo = new Set(); // songs the grown-up chose to watch as a video this time
+  const stop3d = () => { token++; s3d?.destroy(); s3d = null; slot.innerHTML = ""; };
+  const next = () => {
+    markWatched(s.id);
+    const i = ids.indexOf(s.id);
+    const nx = songById(ids[(i + 1) % ids.length]);
+    if (nx && (album ? i + 1 < ids.length : true)) show(nx, true);
+  };
+  const playVideo = (song) => {
+    stop3d(); slot.hidden = true; wrap.hidden = false;
+    if (video.getAttribute("src") !== song.video) { video.poster = song.poster ?? ""; video.src = song.video; }
+    start(video);
+  };
+  // The animated version: three.js and his characters load only now. If anything goes wrong, the video plays instead.
+  const play3d = async (song, p) => {
+    stop3d(); const mine = token;
+    video.pause(); wrap.hidden = true; slot.hidden = false;
+    slot.innerHTML = `<p class="center muted s3d-loading">Getting the stage ready… 🎶</p>`;
+    try {
+      const mod = await import("./song3d/player.js");
+      const built = await mod.mountSong(slot, { item: song, player: p.player, audioUrl: p.audio, onEnd: next, threeSrc: "vendor/three-r128.min.js", virtual: new URLSearchParams(location.search).has("virtual") });
+      if (mine !== token) { built.destroy(); return; }
+      s3d = built;
+      slot.addEventListener("s3d-offline", (e) => speak(e.detail));
+      built.play();
+    } catch (e) {
+      if (mine !== token) return;
+      console.warn("animated song:", e);
+      playVideo(song);
+    }
+  };
+  // The page for one song: the animated version if it has one, else its video.
+  const open = (song) => {
+    const p = threeSong(song);
+    switchRow.hidden = !p || !song.video;
+    if (p && !preferVideo.has(song.id)) {
+      switchRow.innerHTML = song.video ? `<button class="btn" data-mode="video">🎬 Watch the video</button>` : "";
+      play3d(song, p);
+    } else {
+      switchRow.innerHTML = p ? `<button class="btn" data-mode="3d">✨ Animated song</button>` : "";
+      playVideo(song);
+    }
+    switchRow.querySelector("[data-mode]")?.addEventListener("click", (e) => { if (e.currentTarget.dataset.mode === "video") preferVideo.add(song.id); else preferVideo.delete(song.id); open(song); });
+  };
   // Change the song inside the same player (no new page), so the next song can start by itself on iPads too.
   const show = (song, play) => {
     s = song;
     app.querySelector(".now-title").textContent = song.title;
     app.querySelector(".credits-box").innerHTML = creditsHtml(song);
     history.replaceState(null, "", album ? `#/album/${album.id}/${song.id}` : `#/song/${song.id}`);
-    if (play) { video.poster = song.poster ?? ""; video.src = song.video; start(video); }
+    if (play) open(song);
     const i = ids.indexOf(song.id), rest = [...ids.slice(i + 1), ...ids.slice(0, i)].map(songById).filter(Boolean);
     list.innerHTML = rest.slice(0, album || queue ? 60 : 12).map((x) => `
       <button class="playlist-item" data-song="${x.id}"><img src="${esc(x.poster ?? "")}" alt="" loading="lazy"><span>${esc(x.title)}</span>${watched(x.id) ? "<span class=\"seen-mini\">✓</span>" : ""}</button>`).join("");
@@ -452,7 +511,9 @@ function viewSongs(songId, albumId) {
       const dls = song.downloads.filter((d) => !(made && /lead sheet/i.test(d.kind)));
       const counts = {};
       dls.forEach((d) => { counts[d.kind] = (counts[d.kind] ?? 0) + 1; });
-      app.querySelector(".dl-list").innerHTML = (made ? `<a class="btn small" href="/leadsheet/?id=${encodeURIComponent(song.id)}">📄 Lead sheet</a>` : "")
+      const p3 = threeSong(song);
+      app.querySelector(".dl-list").innerHTML = (p3 && !timedLines(p3.player.lines).length ? `<p class="muted small">✨ This animated song has no words yet. <a href="https://angelio.org/studio/" target="_blank" rel="noopener">Add them in the Studio</a>: Songs, then 3D song.</p>` : "")
+        + (made ? `<a class="btn small" href="/leadsheet/?id=${encodeURIComponent(song.id)}">📄 Lead sheet</a>` : "")
         + (dls.length ? dls.map((d) => `<a class="btn small" href="${esc(d.url)}"${/\.(pdf|png|jpe?g|webp|gif)$/i.test(d.url) ? "" : " download"} target="_blank" rel="noopener">${d.kind}${counts[d.kind] > 1 ? `: ${esc(d.label)}` : ""}</a>`).join("")
           : made ? "" : `<p class="muted small">No downloads for this song yet.</p>`);
     };
@@ -460,14 +521,9 @@ function viewSongs(songId, albumId) {
     leadSheets().then(fill);
   };
   show(s, false);
-  start(video);
-  video.onended = () => {
-    markWatched(s.id);
-    const i = ids.indexOf(s.id);
-    const nx = songById(ids[(i + 1) % ids.length]);
-    if (nx && (album ? i + 1 < ids.length : true)) show(nx, true);
-  };
-  return () => video.pause();
+  open(s);
+  video.onended = next;
+  return () => { video.pause(); stop3d(); };
 }
 
 // ───────── start ─────────

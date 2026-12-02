@@ -6,6 +6,7 @@
 // The caches' names match kit/sw-offline.js, which every service worker uses to find these again offline.
 import { APP_LIST } from "./apps.js";
 import { seasonOn, matchesSeason } from "./season.js";
+import { cleanPlayer, playable } from "./song-data.js";
 
 export const CACHES = { media: "angelio-media", voice: "angelio-voice", data: "angelio-data" };
 /** This device's record of the last download: { at, apps: { id: VERSION }, ticked: [row ids], voice: "f" }. */
@@ -40,6 +41,20 @@ export function mediaKey(p) {
   try { return decodeURIComponent(k); } catch { return k; }
 }
 
+/**
+ * The files one video or song needs for a trip. A song with an animated player (angelio.org/watch, js/song3d/) saves its
+ * audio, about 2 MB, instead of its 20–60 MB video: the dancers are drawn on the device from his saved models, and the
+ * beat and words are in the library. (Its video is still there online, as "Watch the video".)
+ */
+export function itemFiles(x) {
+  const p = x.player ? cleanPlayer(x.player)?.player : null;
+  if (p && playable(p)) {
+    const audio = p.audio ?? (x.downloads ?? []).find((d) => /Song \(audio\)/.test(d?.kind ?? "") && /\.(mp3|m4a|wav)$/i.test(d?.url ?? ""))?.url;
+    if (audio) return [audio, x.poster];
+  }
+  return [x.video, x.poster];
+}
+
 /** The library as the app shows it: hidden videos left out, and empty courses and albums with them. */
 export function visibleLibrary(j = {}) {
   const lessons = (j.lessons ?? []).filter((x) => !x.hidden), songs = (j.songs ?? []).filter((x) => !x.hidden);
@@ -63,7 +78,7 @@ export function watchRows(library, date = new Date()) {
     return {
       id: `${kind}:${g.id}`, kind, title: g.title, emoji: g.emoji ?? (kind === "course" ? "📚" : "🎵"), count: items.length,
       noun: items.length === 1 ? noun : `${noun}s`,
-      files: [...new Set(items.flatMap((x) => [x.video, x.poster]).filter(Boolean).map(mediaUrl))],
+      files: [...new Set(items.flatMap(itemFiles).filter(Boolean).map(mediaUrl))],
       seasonal: matchesSeason(g, season.id) || items.some((x) => matchesSeason(x, season.id)),
     };
   };

@@ -35,12 +35,12 @@ test("errors let the app use the device voice", async () => {
   assert.equal((await (await call({ AI: ai() }, "/api/health")).json()).tts, true);
 });
 
-test("sizes.json lists every video and picture size from R2, in a few list calls, cached", async () => {
-  const objects = { "files/2023/07/a.mp4": 5_000_000, "files/2024/05/a.mp3": 900, "images/size/w600/2023/06/1.png": 40_000, "content/watch/library.json": 10 };
+test("sizes.json lists every video, song and picture size from R2, in a few list calls, cached", async () => {
+  const objects = { "audio/a-song.mp3": 1_951_807, "files/2023/07/a.mp4": 5_000_000, "files/2024/05/a.mp3": 900, "images/size/w600/2023/06/1.png": 40_000, "content/watch/library.json": 10 };
   const MEDIA = { calls: 0, async list({ prefix }) { this.calls++; return { truncated: false, objects: Object.entries(objects).filter(([k]) => k.startsWith(prefix)).map(([key, size]) => ({ key, size })) }; } };
   const r = await call({ MEDIA }, "/data/sizes.json");
-  assert.deepEqual(await r.json(), { "files/2023/07/a.mp4": 5_000_000, "files/2024/05/a.mp3": 900, "images/size/w600/2023/06/1.png": 40_000 });
-  assert.equal(MEDIA.calls, 2);
+  assert.deepEqual(await r.json(), { "files/2023/07/a.mp4": 5_000_000, "files/2024/05/a.mp3": 900, "images/size/w600/2023/06/1.png": 40_000, "audio/a-song.mp3": 1_951_807 });
+  assert.equal(MEDIA.calls, 3);
   await call({ MEDIA }, "/data/sizes.json");
-  assert.equal(MEDIA.calls, 2, "the second ask comes from the edge cache");
+  assert.equal(MEDIA.calls, 3, "the second ask comes from the edge cache");
 });
