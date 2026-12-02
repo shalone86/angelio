@@ -5,6 +5,10 @@ import { ANIMAL_VARIANTS } from "./animals.js";
 
 export const GRID = 8;
 export const BOX_COST = 100;
+export const EARLY_BOX_COST = 50;   // the first few prize boxes are cheaper
+export const EARLY_BOXES = 5;       // ...the first 5 a kid opens (the free welcome box does not count)
+/** Price of the next prize box, given how many paid boxes were already opened. */
+export const boxCostFor = (opened) => (Math.max(0, Number(opened) || 0) < EARLY_BOXES ? EARLY_BOX_COST : BOX_COST);
 
 export const CATEGORIES = [
   { id: "all", label: "All", emoji: "✨" },

@@ -1,10 +1,11 @@
 // 3D Voxel Diorama & Prize Box controller (angelio.org/games/diorama/).
-import { BOX_COST, CATEGORIES, DEFAULT_BASES, PIECES, pieceById, baseById, mergeBases } from "./catalog.js";
+import { CATEGORIES, DEFAULT_BASES, PIECES, pieceById, baseById, mergeBases } from "./catalog.js";
 import {
   loadBells, saveBells, loadDiorama, saveDiorama, demoDiorama, topWorldTabs,
   canOpenBox, openPrizeBox, placePiece, movePiece, rotatePiece, removePiece, clearBase, setBase,
 } from "./store.js";
 import { createTour } from "./tour.js";
+import { herdOf, countLine, groupTapLine, staggerDelays } from "./herd.js";
 
 // Optional kid sync (js/sync.js): the diorama holds its bells and pieces in memory, so it only PUSHES; what other devices
 // sent is written at the next open of any app (never under a page that is playing).
@@ -116,11 +117,7 @@ const scene = createDioramaScene(stageCanvas, {
     selectedUid = uid;
     const item = currentItems().find((x) => x.uid === selectedUid);
     const p = pieceById(item?.id);
-    if (p) {
-      (sfx[p.sound] ?? sfx.hop)();
-      scene.hop(uid);
-      hops += 1;
-    }
+    if (p) herdHop(uid);
     syncSelectionUi();
   },
   onTapTile: (gx, gz) => {
@@ -147,6 +144,7 @@ const scene = createDioramaScene(stageCanvas, {
         renderTopBar();
         renderBoard(r.item.uid);
         renderShelf();
+        announceCount(placingId);
       } else {
         setHint("Tap an empty square to place it!");
       }
@@ -160,6 +158,35 @@ const scene = createDioramaScene(stageCanvas, {
 });
 
 const currentItems = () => diorama.placed[diorama.base] ?? [];
+
+// Herd fun: tapping a figure makes every copy of that piece hop in a quick ripple (one sound, one spoken count).
+let bubbleTimer = 0;
+function showCountBubble(text) {
+  const b = $("#count-bubble");
+  if (!b) return;
+  b.textContent = text;
+  b.hidden = false;
+  b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+  clearTimeout(bubbleTimer);
+  bubbleTimer = setTimeout(() => { b.hidden = true; }, 2200);
+}
+function herdHop(uid) {
+  const herd = herdOf(currentItems(), uid);
+  const p = pieceById(herd[0]?.id);
+  if (!p) return;
+  (sfx[p.sound] ?? sfx.hop)();
+  const delays = staggerDelays(herd.length);
+  herd.forEach((it, i) => setTimeout(() => scene.hop(it.uid), delays[i]));
+  hops += 1;
+  const line = groupTapLine(herd.length, p);
+  if (line) { say(line); showCountBubble(String(herd.length)); }
+}
+function announceCount(pieceId) {
+  const n = currentItems().filter((x) => x.id === pieceId).length;
+  const p = pieceById(pieceId);
+  const line = countLine(n, p);
+  if (line) { say(line); showCountBubble(String(n)); }
+}
 
 function setHint(custom = null) {
   const pill = $("#hint");
@@ -228,13 +255,13 @@ function renderTopBar() {
     chip.textContent = "🎁 FREE!";
     btn.classList.add("ready");
   } else if (check.ok) {
-    chip.textContent = `🎁 Open (${BOX_COST})`;
+    chip.textContent = `🎁 Open (${check.cost})`;
     btn.classList.add("ready");
   } else if (check.reason === "complete") {
     chip.textContent = "🏆 All!";
     btn.classList.remove("ready");
   } else {
-    chip.textContent = `🎁 ${bells.bells}/${BOX_COST}`;
+    chip.textContent = `🎁 ${bells.bells}/${check.cost}`;
     btn.classList.remove("ready");
   }
 
@@ -425,15 +452,15 @@ function openPrizeModal(forceReveal = null) {
         <button type="button" class="gift-crate" id="crate-tap" aria-label="Tap to open Prize Box"><span class="gift-bow">🎀</span></button>
       </div>
       <h2 id="prize-heading">${check.free ? "Free Welcome Prize Box!" : "Parish Prize Box"}</h2>
-      <p>${check.free ? "Welcome! Tap the gift crate to unlock your first extra figurine or world." : `Spend ${BOX_COST} Parish Bells to unlock a new figurine or diorama world (${check.remaining} left).`}</p>
-      <button type="button" class="prize-cta" id="open-now">🎁 ${check.free ? "Open FREE Box!" : `Open Box (${BOX_COST} 🔔)`}</button>
+      <p>${check.free ? "Welcome! Tap the gift crate to unlock your first extra figurine or world." : `Spend ${check.cost} Parish Bells to unlock a new figurine or diorama world (${check.remaining} left).`}</p>
+      <button type="button" class="prize-cta" id="open-now">🎁 ${check.free ? "Open FREE Box!" : `Open Box (${check.cost} 🔔)`}</button>
     `;
     $("#crate-tap").onclick = triggerUnbox;
     $("#open-now").onclick = triggerUnbox;
     return;
   }
 
-  const pct = Math.min(100, Math.round((bells.bells / BOX_COST) * 100));
+  const pct = Math.min(100, Math.round((bells.bells / check.cost) * 100));
   body.innerHTML = `
     <div class="gift-stage"><div style="font-size:4rem;opacity:.85">🎁</div></div>
     <h2 id="prize-heading">Need ${check.need} More Bells!</h2>
@@ -526,11 +553,7 @@ $("#sel-bar").addEventListener("click", (e) => {
       renderBoard();
     }
   } else if (act === "hop") {
-    const item = currentItems().find((x) => x.uid === selectedUid);
-    const p = pieceById(item?.id);
-    (sfx[p?.sound] ?? sfx.hop)();
-    scene.hop(selectedUid);
-    hops += 1;
+    herdHop(selectedUid);
   } else if (act === "move") {
     movingUid = movingUid === selectedUid ? null : selectedUid;
     placingId = null;
