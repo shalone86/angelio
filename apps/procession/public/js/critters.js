@@ -4,7 +4,9 @@ import { variantsOf } from "./animals.js";
 /** Commons turn up most; the special and rare ones now and then (like Monastery Porter's own animals). */
 export const RARITY_WEIGHT = { common: 5, special: 2, rare: 2 };
 /** How long (game units, nose to tail) each road animal should be: the cat is smaller than the dog, like the old stand-ins. */
-export const ROAD_LENGTH = { dog: 8.5, cat: 6 };
+export const ROAD_LENGTH = { dog: 8.5, cat: 6, goose: 7.5 };
+/** Length of one particular variant when it differs from its kind: the gosling is half a goose. */
+export const ROAD_LENGTH_BY_ID = { "goose-d": 4.4 };
 
 export function pickVariant(kind, rand = Math.random) {
   const list = variantsOf(kind);
@@ -16,4 +18,4 @@ export function pickVariant(kind, rand = Math.random) {
 }
 
 /** Scale that makes a built animal (bounds.d is its length on z) the road length for its kind. */
-export const roadScale = (kind, bounds) => (ROAD_LENGTH[kind] ?? 8) / Math.max(1, bounds?.d ?? 1);
+export const roadScale = (kind, bounds, id = null) => (ROAD_LENGTH_BY_ID[id] ?? ROAD_LENGTH[kind] ?? 8) / Math.max(1, bounds?.d ?? 1);

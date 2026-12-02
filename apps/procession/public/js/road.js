@@ -2,7 +2,7 @@
 // Loads Shalone's .vox models from /api/art with crisp procedural 3D stand-ins for road hazards & helpers.
 import { readVox, toScene } from "./vox.js";
 import { randomLook, recolor } from "./looks.js";
-import { buildAnimalGroup } from "./animals.js";
+import { buildAnimalGroup, animalVariantById, VOX_SCALE } from "./animals.js";
 import { pickVariant, roadScale } from "./critters.js";
 import { LANE_X, FRONT_Z, SPAWN_Z, ROAD_HALF, CHURCH_STOP_Z, stretchOf, isNight } from "./procession.js";
 
@@ -17,6 +17,8 @@ export const MODELS = [
   "woman-walk", "woman-idle", "child-walk", "child-girl-walk",
   "grandfather-walk", "grandmother-walk",
   "dog-idle", "dog-walk", "cat-idle", "cat-walk",
+  "goose-a", "goose-b", "goose-c", "goose-d", // his geese (Drawings → Procession!: geese); until he draws one, the sculpted goose below
+
   "procession-pothole", "procession-lamp", "procession-car", "procession-truck",
   "procession-bridge", "procession-band", "procession-angel",
 ];
@@ -275,6 +277,22 @@ export function createRoad(canvas, { models = {}, crewInfo }) {
       return wrap;
     } catch { return null; }
   };
+  // One goose of the flock: his own model (goose-a … goose-d, 1 voxel = 1/3 unit like Porter's animals) wins over the sculpted one.
+  // face (turned the way it walks) > roll (waddle and hop) > the goose, facing +x like the other road animals.
+  const gooseMesh = (o) => {
+    const v = animalVariantById(o.variant) ?? animalVariantById("goose-a");
+    const face = new THREE.Group(), roll = new THREE.Group();
+    face.add(roll);
+    const built = buildAnimalGroup(THREE, v, { box, mat, basicMat: (c) => new THREE.MeshBasicMaterial({ color: c }) });
+    const k = roadScale("goose", built.userData.bounds, v.id);
+    let body = built, parts = built.userData.parts ?? {};
+    const own = models[v.id] && meshFor(v.id, {});
+    if (own?.userData.frames?.length) { body = own; parts = {}; body.scale.setScalar(k / (VOX_SCALE.goose ?? 1)); }
+    else body.scale.setScalar(k);
+    body.rotation.y = Math.PI / 2; // the animals face +z, the road's animals face +x
+    roll.add(body);
+    return { face, roll, parts, own: body === own };
+  };
   const makePerson = (slugs, look, scale = 1.0, vestment = null) => {
     const g = new THREE.Group();
     const walkSlug = slugs.find((n) => models[n]) ?? null;
@@ -431,6 +449,10 @@ export function createRoad(canvas, { models = {}, crewInfo }) {
         g.add(pup);
         g.userData = { pup, wag };
       }
+    } else if (o.kind === "goose") {
+      const gs = gooseMesh(o);
+      g.add(gs.face);
+      g.userData = { goose: gs };
     } else if (o.kind === "cat" && (models["cat-walk"] || models["cat-idle"])) {
       // His own cat (Drawings → animals: cat-idle / cat-walk) wins over the stand-in below.
       const c = makePerson(["cat-walk", "cat-idle"], {}, 0.8);
@@ -673,6 +695,17 @@ export function createRoad(canvas, { models = {}, crewInfo }) {
           pup.position.y = Math.abs(Math.sin(time * 14)) * 0.45;
           if (mesh.userData.wag) mesh.userData.wag.rotation.y = Math.sin(time * 18) * 0.7;
         }
+      } else if (o.kind === "goose") {
+        const gs = mesh.userData.goose, { head, wingL, wingR } = gs.parts;
+        const ph = o.id * 1.7, run = o.done;
+        gs.face.rotation.y = (o.dir ?? 1) < 0 ? Math.PI : 0;
+        // waddle: roll side to side and bob along the way; shooed: hop and hurry
+        gs.roll.rotation.x = Math.sin(time * (run ? 24 : 5.2) + ph) * (run ? 0.16 : 0.1);
+        gs.roll.position.y = run ? Math.abs(Math.sin(time * 18 + ph)) * 1.1 : Math.abs(Math.sin(time * 5.2 + ph)) * 0.18;
+        const flap = run ? 0.95 + Math.sin(time * 34 + ph) * 0.65 : frac > 0 ? 0.32 + Math.sin(time * 26 + ph) * 0.22 * frac : 0;
+        if (wingL) wingL.rotation.z = -flap;
+        if (wingR) wingR.rotation.z = flap;
+        if (head) head.rotation.x = run ? -0.45 : Math.sin(time * 5.2 + ph + 1.2) * 0.13 + frac * 0.2; // neck bob (beak up when shooed)
       } else if (o.kind === "cat" && mesh.userData.actor) {
         const a = mesh.userData.actor;
         a.g.rotation.y = (o.vx !== 0 ? o.vx : o.dashDir ?? 1) < 0 ? -Math.PI / 2 : Math.PI / 2;

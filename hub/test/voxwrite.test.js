@@ -70,3 +70,21 @@ test("every variant of every animal and critter converts, in 256 voxels and 255 
     assert.ok(vox.palette.length <= 256);
   }
 });
+
+test("the four geese round-trip as .vox at 3 voxels a unit, each a different look, standing and facing the front", () => {
+  const geese = ANIMAL_VARIANTS.filter((a) => a.kind === "goose");
+  assert.deepEqual(geese.map((g) => g.id), ["goose-a", "goose-b", "goose-c", "goose-d"]);
+  assert.equal(ANIMAL_VOX_SCALE.goose, 3);
+  const looks = new Set();
+  for (const goose of geese) {
+    const vox = readVox(boxesToVox(goose.boxes, { scale: ANIMAL_VOX_SCALE.goose })), f = vox.frames[0];
+    assert.ok(f.size.every((n) => n >= 8 && n <= 40), `${goose.id} ${f.size.join("×")}`);
+    assert.ok(f.voxels.length > 300, goose.id);
+    assert.ok(f.voxels.every(([x, y, z]) => x < f.size[0] && y < f.size[1] && z < f.size[2]));
+    assert.ok(f.voxels.some((v) => v[2] === 0), `${goose.id} stands on the ground`);
+    const top = Math.max(...f.voxels.map((v) => v[2]));
+    assert.ok(f.voxels.filter((v) => v[2] === top).every((v) => v[1] < f.size[1] * 0.5), `${goose.id}: the head is high and at the front`);
+    looks.add([...new Set(f.voxels.map((v) => vox.palette[v[3]]))].sort().join());
+  }
+  assert.equal(looks.size, 4);
+});

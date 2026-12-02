@@ -41,7 +41,7 @@ test("diorama catalog has 54 pieces (including 26 animal variants), 14 worlds (c
   }
   const catalogAnimals = new Set(PIECES.filter((p) => p.animal).map((p) => p.animal));
   assert.equal(catalogAnimals.size, 26);
-  for (const av of ANIMAL_VARIANTS) assert.ok(catalogAnimals.has(av.id), `catalog missing animal ${av.id}`);
+  for (const av of ANIMAL_VARIANTS.filter((a) => a.kind !== "goose")) assert.ok(catalogAnimals.has(av.id), `catalog missing animal ${av.id}`);
 
   const custom = cleanScene({ id: "My Forest!", name: "Secret Woods", emoji: "🌲", style: "cabin", palette: { sky: "#123456" } });
   assert.equal(custom.id, "my-forest");

@@ -48,6 +48,10 @@ test("every checklist item has a good name, a size the editor allows, and no rep
   for (const i of matchItems) if (i.slug !== "saint-halo") assert.match(i.slug, /^saint-[a-z0-9-]+-idle$/);
   const gardenItems = CHECKLISTS.filter((c) => c.game === "Garden Givers").flatMap((c) => c.items);
   assert.ok(gardenItems.some((i) => i.slug === "bug-idle") && gardenItems.some((i) => i.slug === "garden-foodbank"));
+  const geese = CHECKLISTS.find((c) => c.id === "procession-geese");
+  assert.equal(geese.game, "Procession!");
+  assert.deepEqual(geese.items.map((i) => i.slug), ["goose-a", "goose-b", "goose-c", "goose-d"]);
+  assert.ok(geese.items.every((i) => i.download === "animal:goose" && i.label && i.note));
   const dioramaItems = CHECKLISTS.filter((c) => c.game === "Voxel Diorama").flatMap((c) => c.items);
   for (const s of ["diorama-bg-chapel", "diorama-bg-moon", "diorama-bg-fuji", "diorama-bg-islands", "diorama-pine", "diorama-flowers"]) {
     assert.ok(dioramaItems.some((i) => i.slug === s), s);
@@ -212,11 +216,12 @@ test("a save that lands while another studio saves is refused, never written ove
 test("Monastery Porter's animals: every kind the game has is on the list, standing and walking, with the game's sculpts to download", async () => {
   const { ANIMAL_VARIANTS } = await import("../public/games/diorama/animals.js");
   const items = CHECKLISTS.find((l) => l.id === "monastery-porter-animals").items;
-  for (const kind of new Set(ANIMAL_VARIANTS.map((a) => a.kind))) for (const pose of ["idle", "walk"]) {
+  for (const kind of new Set(ANIMAL_VARIANTS.map((a) => a.kind).filter((k) => k !== "goose"))) for (const pose of ["idle", "walk"]) {
     const it = items.find((i) => i.slug === `${kind}-${pose}`);
     assert.ok(it, `${kind}-${pose} on the list`);
     assert.equal(it.download, `animal:${kind}`);
   }
+  // (the geese have their own list, under Procession!: goose-a … goose-d)
   const crit = CHECKLISTS.find((l) => l.id === "garden-givers-critters").items;
   assert.ok(crit.every((i) => /^critter:/.test(i.download)));
 });

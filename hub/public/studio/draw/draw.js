@@ -25,7 +25,9 @@ function gamePieces(it) {
       note: `The course page builds this from props until you upload yours.${who.length ? ` Your characters in it: ${who.join(", ")}. They are added by the page, so they are not in this file.` : " No characters in this one."}` }];
   }
   if (!kind) return GAME_PIECES[it.download] ? [GAME_PIECES[it.download]] : [];
-  const list = what === "animal" ? ANIMAL_VARIANTS.filter((a) => a.kind === kind) : what === "critter" ? GARDEN_CRITTERS.filter((c) => c.species === kind) : [];
+  let list = what === "animal" ? ANIMAL_VARIANTS.filter((a) => a.kind === kind) : what === "critter" ? GARDEN_CRITTERS.filter((c) => c.species === kind) : [];
+  const one = /^[a-z]+-([a-z])$/.exec(it.slug)?.[1]; // an item named for one look (goose-b) hands out only that look
+  if (one && list.some((a) => String(a.variant ?? "").toLowerCase() === one)) list = list.filter((a) => String(a.variant ?? "").toLowerCase() === one);
   return list.map((a) => {
     const letter = (a.variant ?? a.option ?? "").toString(), scale = ANIMAL_VOX_SCALE[kind] ?? 2;
     return { make: () => boxesToVox(a.boxes, { scale }), file: `${kind}-${letter.toLowerCase()}.vox`, letter, name: a.name,

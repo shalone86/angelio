@@ -330,7 +330,8 @@ export const PIECES = [
     vox: ["dog-idle"], animal: "dog-a", procedural: "dog",
     blurb: "The friendly monastery pup with floppy ears and a wagging tail!", sound: "dog",
   },
-  ...ANIMAL_VARIANTS.filter((a) => a.id !== "sheep-a" && a.id !== "dog-a").map((a) => ({
+  // (the geese walk across Procession!, not the Diorama)
+  ...ANIMAL_VARIANTS.filter((a) => a.id !== "sheep-a" && a.id !== "dog-a" && a.kind !== "goose").map((a) => ({
     id: `animal-${a.id}`,
     name: a.name,
     category: "animals",

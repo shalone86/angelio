@@ -27,11 +27,32 @@ export const KINDS = {
   brokenBridge: { halfW: 9.2, halfZ: 6.5, need: 1.40, pts: 25,  hz: true,  cat: "hole",  msg: "Watch out — a broken bridge!" },
   dog:          { halfW: 5.0, halfZ: 4.5, need: 0.65, pts: 30,  hz: true,  cat: "crowd", moveOut: 28, msg: "A playful pup ran right across the path!" },
   cat:          { halfW: 4.6, halfZ: 4.2, need: 0.60, pts: 35,  hz: true,  cat: "crowd", moveOut: 28, msg: "A darting parish cat crossed the path!" },
+  // One goose of a flock (spawnFlock): its own meter, a bit shorter than other single hazards. The gosling is smaller still.
+  goose:        { halfW: 3.4, halfZ: 3.4, need: 0.50, pts: 45,  hz: true,  cat: "crowd", moveOut: 30, msg: "A goose waddled right into the procession!" },
   truck:        { halfW: 9.2, halfZ: 11.5,need: 2.65, pts: 100, hz: true,  cat: "crowd", moveOut: 13, msg: "A delivery truck blocked the way!" },
   puddle:       { halfW: 6.5, halfZ: 5.5, need: 1.05, pts: 25,  hz: true,  cat: "hole",  msg: "They splashed in a spreading puddle!" },
   bossBridge:   { halfW: 30,  halfZ: 8.5, need: 3.00, pts: 500, hz: true,  cat: "hole",  boss: true, msg: "They had to wade through the river!" },
   bossBand:     { halfW: 17.5,halfZ: 6.5, need: 3.10, pts: 400, hz: true,  cat: "crowd", slow: 0.68, boss: true, moveOut: 26, msg: "A marching band marched into the procession!" },
 };
+
+// ── The flock of geese ──
+export const GOOSE_WALK = 2.6;        // how fast they waddle across the road (the wanderers walk at 10.5)
+export const GOOSE_GAP = 20;          // one lane-width between one goose and the next
+export const GOSLING_BEHIND = 7.5;    // a gosling walks this far behind the adult it follows
+export const FLOCK_AFTER = 60;        // never before the first minute of a stage
+export const GEESE_CHANCE = 0.45;     // chance that a spawn is the flock, once one is allowed
+export const FLOCK_EVERY = 40;        // seconds between one flock and the next
+export const NEED_GOSLING = 0.40;
+export const FLOCK_BONUS = 80;       // for shooing every goose of a flock
+export const FLOCK_GRACE = 0.9;       // geese of one flock that bump the procession together cost one candle, not one each
+export const GOOSE_ADULTS = ["goose-a", "goose-b", "goose-c"];
+// What the crew says (spoken): the first flock ever gets the full explanation, later ones a different line each time.
+export const GEESE_INTRO = "A flock of geese! Shoo each one off the road!";
+export const GEESE_LINES = ["Geese on the road! Shoo every one!", "Here come the geese! Tap each one to shoo it!", "Honk honk! A flock of geese is crossing!",
+  "Waddle waddle! Shoo each goose, one at a time!", "Look, geese! Each one needs its own shoo!"];
+export const GEESE_DONE = ["All the geese are shooed! Well done!", "The whole flock is gone! Hooray!", "Not one goose left on the road!", "Honk honk, goodbye geese!"];
+
+const BIG_KINDS = new Set(["car", "truck", "brokenBridge", "bossBridge", "bossBand"]);
 
 const STRETCHES = [
   { id: "town",   name: "Parish Town!",       say: "Back in town — faster and busier!" },
@@ -152,6 +173,46 @@ function spawnOb(g, kind, x, z, extra = null) {
   return o;
 }
 
+/** A flock of 3-5 geese walking slowly across the road in single file, one lane-width apart (a gosling follows each of its
+ * adults a little way behind). Each goose is its own hazard with its own `pr` meter, `variant` (which goose model) and `flock` id.
+ * `x` is where the middle of the line is, `dir` which way they walk (1 = to the right). Returns the geese. */
+export function spawnFlock(g, { x = 0, z = SPAWN_Z, dir = 1, count = null } = {}) {
+  const r = g.rng;
+  const n = count ?? 3 + Math.floor(r() * 3);
+  const goslings = n >= 5 ? 1 + Math.floor(r() * 2) : n === 4 ? 1 : (r() < 0.5 ? 1 : 0);
+  const m = n - goslings;
+  const fid = (g.flockId = (g.flockId ?? 0) + 1);
+  const pool = [...GOOSE_ADULTS].sort(() => r() - 0.5);
+  const out = [];
+  const adults = [];
+  for (let i = 0; i < m; i++) {
+    const gx = Math.max(-ROAD_HALF - 4, Math.min(ROAD_HALF + 4, x + (i - (m - 1) / 2) * GOOSE_GAP));
+    adults.push(spawnOb(g, "goose", gx, z + (r() - 0.5) * 4, { vx: dir * GOOSE_WALK, dir, flock: fid, variant: pool[i % pool.length], gosling: false }));
+  }
+  const behind = [0, m - 1, Math.floor(m / 2)];
+  for (let i = 0; i < goslings; i++) {
+    const mum = adults[behind[i % behind.length]];
+    const o = spawnOb(g, "goose", mum.x - dir * GOSLING_BEHIND * (1 + Math.floor(i / 3) * 0.1), mum.z + 1.5 + i,
+      { vx: dir * GOOSE_WALK, dir, flock: fid, variant: "goose-d", gosling: true, need: NEED_GOSLING, halfW: 2.8, halfZ: 2.8, follows: mum.id });
+    adults.push(o);
+  }
+  out.push(...adults);
+  g.lastFlockAt = g.elapsed;
+  return out;
+}
+
+/** Is a flock allowed now? Not on a stage's first minute, never two at once or soon after one, never right after another
+ * big obstacle (cars, trucks, bridges, bosses, a storm), and not in the last seconds of a timed stage. */
+export function canFlock(g) {
+  if (g.elapsed < FLOCK_AFTER) return false;
+  if (g.lastFlockAt != null && g.elapsed - g.lastFlockAt < FLOCK_EVERY) return false;
+  if (g.stormTimer > 0) return false;
+  if (!g.stage.endless && g.stage.length - g.elapsed < 8) return false;
+  if (g.obs.some((o) => o.kind === "goose" && (!o.done || o.z < SPAWN_Z + 70))) return false;
+  if (g.obs.some((o) => BIG_KINDS.has(o.kind) && !o.done && o.z < SPAWN_Z + 60)) return false;
+  return true;
+}
+
 /** Steer the procession between Left (0), Center (1), and Right (2) lanes. */
 export function steerProcession(g, target, relative = true) {
   if (g.over) return false;
@@ -200,7 +261,14 @@ function awardFix(g, o, events) {
   g.score += gained;
   events.push({ type: "fixed", o, pts: gained, mult, streak: g.streak });
 
-  if (o.moveOut) o.vx = o.x < 0 ? -o.moveOut : o.moveOut;
+  if (o.kind === "goose") {
+    o.vx = (o.dir ?? 1) * o.moveOut; // flaps and hurries off the way it was walking
+    const mates = g.obs.filter((m) => m.kind === "goose" && m.flock === o.flock);
+    if (mates.every((m) => m.done)) {
+      g.score += FLOCK_BONUS;
+      events.push({ type: "flockClear", flock: o.flock, pts: FLOCK_BONUS, n: mates.length });
+    }
+  } else if (o.moveOut) o.vx = o.x < 0 ? -o.moveOut : o.moveOut;
   if (g.streak === 10 || g.streak === 25 || g.streak === 50) {
     events.push({ type: "milestone", streak: g.streak, mult });
   }
@@ -279,20 +347,27 @@ export function pickAnimal(g, kinds = ANIMALS) {
   return kind;
 }
 
-/** What comes next from the stage's kinds. Cats and dogs share ONE slot, so animals are never doubled up. */
+/** What comes next from the stage's kinds. Cats and dogs share ONE slot, so animals are never doubled up. A flock of geese
+ * ("geese") is only one of the choices while canFlock says so. */
 export function pickKind(g) {
-  const list = g.stage.kinds ?? ["pothole", "person", "car"];
+  const list = (g.stage.kinds ?? ["pothole", "person", "car"]).filter((k) => k !== "geese" || canFlock(g));
+  if (list.includes("geese") && g.rng() < GEESE_CHANCE) return "geese"; // timed stages have only a short window after the first minute
   const slots = [...new Set(list.map((k) => (ANIMALS.includes(k) ? "animal" : k)))];
   const pick = slots[Math.floor(g.rng() * slots.length)];
   return pick === "animal" ? (pickAnimal(g, list) ?? "pothole") : pick;
 }
 
-function spawnNextWave(g) {
+function spawnNextWave(g, events) {
   const kind = pickKind(g);
   const laneIdx = Math.floor(g.rng() * 3);
   const x = LANE_X[laneIdx];
 
-  if (kind === "person") {
+  if (kind === "geese") {
+    const dir = g.rng() < 0.5 ? -1 : 1;
+    const geese = spawnFlock(g, { x: (g.rng() - 0.5) * 16, dir });
+    g.spawnTimer += 2.5; // room to deal with them before anything else comes
+    events.push({ type: "flock", n: geese.length, dir });
+  } else if (kind === "person") {
     const side = g.rng() < 0.5 ? -SIDEWALK_X : SIDEWALK_X;
     spawnOb(g, "person", side, SPAWN_Z + 12 + g.rng() * 14, { targetX: x });
   } else if (kind === "wanderer") {
@@ -519,11 +594,15 @@ export function tick(g, dt) {
   // Check obstacle fixing progress & procession collisions
   const fixRate = g.crewInfo.perk === "fastFix" ? 1.5 : 1.0;
   const reachPad = 5.8;
+  // Geese are shooed one at a time: only the goose nearest the runner (of those in reach) fills its meter.
+  const inReach = (o) => Math.abs(crew.x - o.x) <= o.halfW + reachPad && Math.abs(crew.z - o.z) <= o.halfZ + reachPad;
+  const nearestGoose = g.obs.filter((o) => o.kind === "goose" && !o.done && inReach(o))
+    .sort((a, b) => Math.hypot(crew.x - a.x, crew.z - a.z) - Math.hypot(crew.x - b.x, crew.z - b.z) || a.id - b.id)[0] ?? null;
 
   for (const o of g.obs) {
 
     if (!o.done) {
-      const nearCrew = Math.abs(crew.x - o.x) <= o.halfW + reachPad && Math.abs(crew.z - o.z) <= o.halfZ + reachPad;
+      const nearCrew = inReach(o) && (o.kind !== "goose" || o === nearestGoose);
       if (nearCrew) {
         crew.fixingId = o.id;
         o.pr += fixRate * step;
@@ -541,7 +620,11 @@ export function tick(g, dt) {
           events.push({ type: "dimLamp", o });
         }
       } else if (Math.abs(o.x - g.procX) < o.halfW + PROC_HALF_W) {
-        handleStumble(g, o, events);
+        if (o.kind === "goose" && (g.flockHit?.[o.flock] ?? -1) > g.t) { /* the same flock, the same bump: one candle only */ }
+        else {
+          if (o.kind === "goose") (g.flockHit ??= {})[o.flock] = g.t + FLOCK_GRACE;
+          handleStumble(g, o, events);
+        }
       } else {
         o.dodged = true;
         g.dodges += 1;
@@ -558,7 +641,7 @@ export function tick(g, dt) {
   g.spawnTimer -= step;
   if (g.spawnTimer <= 0 && !g.over && canSpawn) {
     g.spawnTimer = stepSpawnInterval(g);
-    spawnNextWave(g);
+    spawnNextWave(g, events);
   }
 
   // Street lamps along sidewalks

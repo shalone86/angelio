@@ -54,7 +54,7 @@ export function dioramaBackdropVox() {
 
 /** How many voxels a game unit becomes for each animal kind (Monastery Porter's and Voxel Diorama's animals, Garden Givers'
  * critters): the big ones about 18 to 22 voxels long, the small ones more, so their details survive in MagicaVoxel. */
-export const ANIMAL_VOX_SCALE = { goat: 2, sheep: 3, cow: 2, pig: 3, dog: 3, cat: 3, chicken: 3, duck: 3, rabbit: 3, horse: 2, bug: 6, bird: 5, squirrel: 5, raccoon: 4 };
+export const ANIMAL_VOX_SCALE = { goat: 2, sheep: 3, cow: 2, pig: 3, dog: 3, cat: 3, chicken: 3, duck: 3, goose: 3, rabbit: 3, horse: 2, bug: 6, bird: 5, squirrel: 5, raccoon: 4 };
 
 /** Fill boxes [w, h, d, x, y, z, color, emissive?] (the games' sculpts: a box spans x ± w/2, y to y + h with the feet on y = 0,
  * z ± d/2, and the animal faces +z) into whole voxels, `scale` voxels to a game unit, later boxes painting over earlier ones.

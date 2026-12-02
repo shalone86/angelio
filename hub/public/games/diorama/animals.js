@@ -23,7 +23,27 @@ const pairX = (fn) => [-1, 1].flatMap(fn);
 
 /** Voxels per game unit in the .vox the Drawings page hands out for each animal (a copy of ANIMAL_VOX_SCALE in hub/public/js/voxwrite.js,
  * the master; each game's test checks they match). His drawn models load at 1 voxel = 1 unit, so a game shrinks them by 1 / this. */
-export const VOX_SCALE = { goat: 2, sheep: 3, cow: 2, pig: 3, dog: 3, cat: 3, chicken: 3, duck: 3, rabbit: 3, horse: 2, bug: 6, bird: 5, squirrel: 5, raccoon: 4 };
+export const VOX_SCALE = { goat: 2, sheep: 3, cow: 2, pig: 3, dog: 3, cat: 3, chicken: 3, duck: 3, goose: 3, rabbit: 3, horse: 2, bug: 6, bird: 5, squirrel: 5, raccoon: 4 };
+
+/** A goose from a palette (c): the same long-necked, folded-wing shape in every colour so each one reads as a goose at a glance.
+ * The 9th item of a box names a part that moves on its own (see `parts` on the variant: head = the neck and head, wingL / wingR). */
+const GOOSE_PARTS = { head: [0, 2.9, 1.9], wingL: [-1.6, 3.2, 1.0], wingR: [1.6, 3.2, 1.0] };
+const gooseBoxes = (c) => [
+  ...pairX((sx) => [
+    [0.42, 1.0, 0.42, sx * 0.75, 0.25, -0.1, c.leg],
+    [1.3, 0.25, 1.5, sx * 0.75, 0, 0.35, c.foot ?? c.leg],
+  ]),
+  [2.9, 2.0, 4.4, 0, 1.25, 0, c.body], [2.96, 0.8, 3.2, 0, 1.25, 0.3, c.belly], [2.5, 1.9, 1.3, 0, 1.9, 2.0, c.chest ?? c.body],
+  ...pairX((sx) => {
+    const part = sx < 0 ? "wingL" : "wingR";
+    return [[0.5, 1.8, 3.4, sx * 1.6, 1.5, -0.3, c.wing, false, part], [0.54, 0.45, 3.3, sx * 1.62, 1.45, -0.3, c.wingEdge ?? c.wing, false, part]];
+  }),
+  [1.5, 0.9, 1.5, 0, 2.5, -2.5, c.tail ?? c.wing], [1.6, 0.5, 0.45, 0, 2.3, -3.0, c.rump ?? c.tail ?? c.wing],
+  [1.1, 1.7, 1.1, 0, 2.9, 2.2, c.neck, false, "head"], [1.0, 1.4, 1.0, 0, 4.5, 2.55, c.neck, false, "head"],
+  [1.5, 1.3, 1.7, 0, 5.5, 3.0, c.head ?? c.neck, false, "head"], [0.95, 0.5, 1.4, 0, 5.7, 4.25, c.bill, false, "head"],
+  ...(c.extra ?? []),
+  ...pairX((sx) => [[0.3, 0.45, 0.45, sx * 0.78, 6.1, 3.45, "#16161a", false, "head"]]),
+];
 
 export const ANIMAL_VARIANTS = [
   // ── Goats (A, B, C) ──
@@ -351,6 +371,42 @@ export const ANIMAL_VARIANTS = [
     ],
   },
 
+  // ── Geese (A, B, C, D): the flock that waddles across Procession's road ──
+  {
+    id: "goose-a", kind: "goose", variant: "A", name: "Grey Goose", rarity: "common", sound: "goose", porterScale: 0.85, parts: GOOSE_PARTS,
+    blurb: "A grey-brown greylag goose with an orange bill and orange feet.",
+    boxes: gooseBoxes({ body: "#8d8072", belly: "#d6cdbd", wing: "#6d6154", wingEdge: "#b7ab99", neck: "#a89b8b", bill: "#f08a1c", leg: "#ee8a22", rump: "#f1ede4" }),
+  },
+  {
+    id: "goose-b", kind: "goose", variant: "B", name: "White Farm Goose", rarity: "special", sound: "goose", porterScale: 0.85, parts: GOOSE_PARTS,
+    blurb: "A snowy farmyard goose with an orange bill and a little knob on top.",
+    boxes: gooseBoxes({ body: "#f6f3ec", belly: "#fffdf8", wing: "#e3ded1", wingEdge: "#fbf8f1", neck: "#f6f3ec", bill: "#f39a1f", leg: "#ee8a22", rump: "#fffdf8",
+      extra: [[0.7, 0.5, 0.6, 0, 6.2, 3.7, "#e8801a", false, "head"]] }),
+  },
+  {
+    id: "goose-c", kind: "goose", variant: "C", name: "Canada Goose", rarity: "rare", sound: "goose", porterScale: 0.85, parts: GOOSE_PARTS,
+    blurb: "A brown Canada goose with a black neck and head and a white chin strap.",
+    boxes: gooseBoxes({ body: "#8a6a49", belly: "#eadfca", wing: "#6d5236", wingEdge: "#a5855f", neck: "#1f1f24", bill: "#1b1b1f", leg: "#2b2b30", tail: "#1f1f24", rump: "#f7f4ec",
+      extra: pairX((sx) => [[0.3, 0.95, 1.0, sx * 0.72, 5.15, 3.0, "#f7f4ec", false, "head"]]) }),
+  },
+  {
+    id: "goose-d", kind: "goose", variant: "D", name: "Gosling", rarity: "special", sound: "goose", porterScale: 0.6,
+    parts: { head: [0, 2.2, 1.2], wingL: [-1.35, 2.8, 0.2], wingR: [1.35, 2.8, 0.2] },
+    blurb: "A small fluffy yellow gosling who follows its mum everywhere.",
+    boxes: [
+      ...pairX((sx) => [[0.45, 0.8, 0.45, sx * 0.7, 0.2, 0, "#f08a1c"], [1.2, 0.22, 1.3, sx * 0.7, 0, 0.3, "#f08a1c"]]),
+      [2.7, 2.1, 3.0, 0, 1.0, 0, "#f5d84f"], [2.8, 0.9, 2.4, 0, 1.0, 0.3, "#fbeb90"], [2.3, 1.6, 1.1, 0, 1.5, 1.4, "#f8e06a"],
+      ...pairX((sx) => {
+        const part = sx < 0 ? "wingL" : "wingR";
+        return [[0.45, 1.3, 2.0, sx * 1.4, 1.5, -0.1, "#e2bc36", false, part]];
+      }),
+      [1.2, 0.8, 1.0, 0, 2.1, -1.8, "#f5d84f"],
+      [1.3, 1.1, 1.3, 0, 2.2, 1.6, "#f8e06a", false, "head"], [1.8, 1.6, 1.8, 0, 3.2, 1.9, "#f8e06a", false, "head"],
+      [0.9, 0.4, 0.9, 0, 3.4, 3.1, "#f08a1c", false, "head"],
+      ...pairX((sx) => [[0.3, 0.45, 0.45, sx * 0.92, 3.95, 2.35, "#16161a", false, "head"]]),
+    ],
+  },
+
   // ── Rabbits (A, B, C) ──
   {
     id: "rabbit-a", kind: "rabbit", variant: "A", name: "Cottontail Bunny", rarity: "common", sound: "pop", porterScale: 0.84,
@@ -437,14 +493,22 @@ export function buildAnimalGroup(THREE, variant, { box, mat, basicMat = null, fi
   const g = new THREE.Group();
   const body = new THREE.Group();
   const list = variant?.boxes ?? [];
+  const parts = {}; // pieces that move on their own (a goose's neck and wings), each turning about its own pivot
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity, minZ = Infinity, maxZ = -Infinity;
 
-  for (const [w, h, d, x, y, z, col, emissive] of list) {
+  for (const [w, h, d, x, y, z, col, emissive, part] of list) {
     const m = emissive && basicMat ? basicMat(col) : mat(col);
     const mesh = new THREE.Mesh(box, m);
     mesh.scale.set(w, h, d);
-    mesh.position.set(x, y + h / 2, z);
-    body.add(mesh);
+    const piv = part ? variant.parts?.[part] : null;
+    if (piv) {
+      if (!parts[part]) { parts[part] = new THREE.Group(); parts[part].position.set(piv[0], piv[1], piv[2]); body.add(parts[part]); }
+      mesh.position.set(x - piv[0], y + h / 2 - piv[1], z - piv[2]);
+      parts[part].add(mesh);
+    } else {
+      mesh.position.set(x, y + h / 2, z);
+      body.add(mesh);
+    }
     minX = Math.min(minX, x - w / 2); maxX = Math.max(maxX, x + w / 2);
     minY = Math.min(minY, y); maxY = Math.max(maxY, y + h);
     minZ = Math.min(minZ, z - d / 2); maxZ = Math.max(maxZ, z + d / 2);
@@ -461,6 +525,7 @@ export function buildAnimalGroup(THREE, variant, { box, mat, basicMat = null, fi
   body.scale.setScalar(scale);
   g.add(body);
   g.userData.frames = [];
+  g.userData.parts = parts;
   g.userData.scale = variant?.porterScale ?? 1;
   g.userData.bounds = { w: spanX * scale, h: spanY * scale, d: spanZ * scale };
   return g;

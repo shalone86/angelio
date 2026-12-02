@@ -7,13 +7,14 @@ import { createRouter } from "./kit/router.js";
 import { speak, stop } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
-import { todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
+import { todayKey, todayLabel, dailySeed, dailyStage, vary } from "./kit/vary.js";
+import { honk } from "./honk.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
 import { CREW, crewById, crewOpen } from "./crew.js";
 import {
   newGame, tick, steerProcession, setTarget, setStick,
-  starsFor, multiplierOf, KINDS, MOVING_KINDS, isNight, FRONT_Z, SPAWN_Z,
+  starsFor, multiplierOf, KINDS, MOVING_KINDS, isNight, FRONT_Z, SPAWN_Z, ROAD_HALF, spawnFlock, GEESE_INTRO, GEESE_LINES, GEESE_DONE,
 } from "./procession.js";
 import { createRoad, loadModels, MODELS } from "./road.js";
 
@@ -280,6 +281,7 @@ function viewPlay(stageId) {
     const liveIds = new Set();
     for (const o of g.obs) {
       if (o.done || o.z <= SPAWN_Z + 8 || o.z >= FRONT_Z - 2) continue;
+      if (o.kind === "goose" && Math.abs(o.x) > ROAD_HALF + 6) continue; // still off the side of the screen
       liveIds.add(o.id);
       let btn = pinMap.get(o.id);
       if (!btn) {
@@ -291,13 +293,13 @@ function viewPlay(stageId) {
         const lbl = o.kind === "pothole" ? "🕳️" : o.kind === "lamp" ? (urgentLamp ? "💡!" : "💡")
           : o.kind === "person" ? "🚶" : o.kind === "wanderer" ? "🚶↔"
           : o.kind === "car" ? "🚗" : o.kind === "truck" ? "🚚" : o.kind === "dog" ? "🐕" : o.kind === "cat" ? "🐱"
-          : o.kind === "puddle" ? "💧" : o.kind === "brokenBridge" ? "🪵"
+          : o.kind === "goose" ? "🪿" : o.kind === "puddle" ? "💧" : o.kind === "brokenBridge" ? "🪵"
           : o.kind === "bossBridge" ? "🌉 Bridge!" : "🎺 Band!";
         btn.innerHTML = `<span class="opin-tag">${lbl}</span><div class="opin-bar" hidden><i></i></div>`;
         pins.appendChild(btn);
         pinMap.set(o.id, btn);
       }
-      const pt = road.project(o.x, 4.5, o.z);
+      const pt = road.project(o.x, o.gosling ? 3.2 : 5.2, o.z);
       btn.style.left = `${pt.x}px`;
       btn.style.top = `${pt.y}px`;
       const bar = btn.querySelector(".opin-bar");
@@ -316,7 +318,18 @@ function viewPlay(stageId) {
       if (ev.type === "fixed") {
         sfx.pop();
         const pt = road.project(ev.o.x, 6, ev.o.z);
-        popAt(pt.x, pt.y, `+${ev.pts}`, ev.mult > 1 ? "good" : "");
+        if (ev.o.kind === "goose") honk(ev.o.gosling ? 1.6 : 1);
+        popAt(pt.x, pt.y, `${ev.o.kind === "goose" ? "Honk! " : ""}+${ev.pts}`, ev.mult > 1 ? "good" : "");
+      } else if (ev.type === "flock") {
+        sfx.oops();
+        const first = !S.settings().geeseSeen;
+        if (first) S.setSetting("geeseSeen", true);
+        say(bubble, first ? GEESE_INTRO : vary("geese", GEESE_LINES));
+      } else if (ev.type === "flockClear") {
+        sfx.win();
+        const pt = road.project(g.crew.x, 9, g.crew.z);
+        popAt(pt.x, pt.y, `Flock cleared! +${ev.pts}`, "good");
+        say(bubble, vary("geese-done", GEESE_DONE));
       } else if (ev.type === "dodged") {
         sfx.chime?.();
         const pt = road.project(ev.o.x, 6, FRONT_Z - 4);
@@ -424,7 +437,8 @@ function viewPlay(stageId) {
     walkTo: (x, z) => setTarget(g, x, z, null),
     toChurch: () => { if (!stage.endless) { g.elapsed = Math.max(0, stage.length - 3.0); g.obs = []; } },
     finish: (score = g.score) => { g.score = score; g.won = true; g.over = true; finishRound(); },
-    spawnTest: (kind, x = 0, z = -42) => {
+    spawnTest: (kind, x = 0, z = -42, dir = 1) => {
+      if (kind === "geese") return spawnFlock(g, { x, z, dir, count: 5 }).map((o) => o.id);
       const q = KINDS[kind];
       if (!q) return;
       g.obs.push({
