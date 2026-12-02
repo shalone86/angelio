@@ -1,0 +1,537 @@
+# Source quotes for the Catechism Music Series: 32 songs (the plan, and the videos each song goes with, is in the
+# Angelio ROADMAP.md, "Catechism Music Series"). Source material only: no lyrics, song lines or suggested wording. The
+# words of the songs are Shalone's. Gathered Dec 2, 2026 (first as a Claude Doc); this file is the copy to keep.
+#
+# Check it: npm run check-songs (or npm run check-songs -- 11 for one song). Like npm run check for a lesson.
+#   CCC quotes were checked word for word on vatican.va (Dec 2, 2026).
+#   CoP quotes (Christ – Our Pascha) were read by eye from the PDF: the check needs sources-local/ugcc-catechism.txt,
+#   so run it on the Mac before using one. Those marked lessons: true are already in a lesson and checked there.
+#   CoP 227's paragraph number is a best guess (the paragraph starts on the page before).
+#
+# Each song:
+#   leads      which tradition the topic mainly belongs to: east, west or both
+#   about      what the song covers, when that needs saying
+#   quotes     text: the exact words · cite · page: the CoP's printed page (the PDF's page is 20 more) · also: the same
+#              words in the other catechism · source: an id under sources · part: the sacrament or season, in a list
+#              song (11, 13) · note · lessons: already in one of his lessons · east_west: shows how East and West differ
+#   east_west  where East and West say or do it differently
+# The titles of songs 7 and 25 to 32 are working names.
+#
+# Not in either catechism: Ash Wednesday, the name Clean Monday, the West's date for St Michael. The CoP isn't laid out
+# by the Ten Commandments (song 15 uses its lines on God's Law). The West's Glory Be wording, the Kyrie and the Litany
+# of the Saints weren't in what was checked.
+
+sources:
+  - {id: ccc-pg, label: 'Catechism of the Catholic Church, 59, 62, 64', url: https://www.vatican.va/archive/ENG0015/__PG.HTM}
+  - {id: ccc-p17, label: 'Catechism of the Catholic Church, 233, 234, 253', url: https://www.vatican.va/archive/ENG0015/__P17.HTM}
+  - {id: ccc-p19, label: 'Catechism of the Catholic Church, 279, 293, 295', url: https://www.vatican.va/archive/ENG0015/__P19.HTM}
+  - {id: ccc-p1a, label: 'Catechism of the Catholic Church, 329, 331, 336', url: https://www.vatican.va/archive/ENG0015/__P1A.HTM}
+  - {id: ccc-p1c, label: 'Catechism of the Catholic Church, 410', url: https://www.vatican.va/archive/ENG0015/__P1C.HTM}
+  - {id: ccc-p1j, label: 'Catechism of the Catholic Church, 456, 460, 464', url: https://www.vatican.va/archive/ENG0015/__P1J.HTM}
+  - {id: ccc-p1k, label: 'Catechism of the Catholic Church, 495', url: https://www.vatican.va/archive/ENG0015/__P1K.HTM}
+  - {id: ccc-p1l, label: 'Catechism of the Catholic Church, 524, 528, 540', url: https://www.vatican.va/archive/ENG0015/__P1L.HTM}
+  - {id: ccc-p1s, label: 'Catechism of the Catholic Church, 638', url: https://www.vatican.va/archive/ENG0015/__P1S.HTM}
+  - {id: ccc-p1t, label: 'Catechism of the Catholic Church, 659', url: https://www.vatican.va/archive/ENG0015/__P1T.HTM}
+  - {id: ccc-p21, label: 'Catechism of the Catholic Church, 696', url: https://www.vatican.va/archive/ENG0015/__P21.HTM}
+  - {id: ccc-p24, label: 'Catechism of the Catholic Church, 732', url: https://www.vatican.va/archive/ENG0015/__P24.HTM}
+  - {id: ccc-p29, label: 'Catechism of the Catholic Church, 827', url: https://www.vatican.va/archive/ENG0015/__P29.HTM}
+  - {id: ccc-p2a, label: 'Catechism of the Catholic Church, 889, 891', url: https://www.vatican.va/archive/ENG0015/__P2A.HTM}
+  - {id: ccc-p2b, label: 'Catechism of the Catholic Church, 946, 956, 962', url: https://www.vatican.va/archive/ENG0015/__P2B.HTM}
+  - {id: ccc-p2c, label: 'Catechism of the Catholic Church, 971', url: https://www.vatican.va/archive/ENG0015/__P2C.HTM}
+  - {id: ccc-p2m, label: 'Catechism of the Catholic Church, 1025', url: https://www.vatican.va/archive/ENG0015/__P2M.HTM}
+  - {id: ccc-p38, label: 'Catechism of the Catholic Church, 1159', url: https://www.vatican.va/archive/ENG0015/__P38.HTM}
+  - {id: ccc-p39, label: 'Catechism of the Catholic Church, 1166, 1169, 1174, 1175, 1178', url: https://www.vatican.va/archive/ENG0015/__P39.HTM}
+  - {id: ccc-p3a, label: 'Catechism of the Catholic Church, 1181, 1183', url: https://www.vatican.va/archive/ENG0015/__P3A.HTM}
+  - {id: ccc-p3c, label: 'Catechism of the Catholic Church, 1203', url: https://www.vatican.va/archive/ENG0015/__P3C.HTM}
+  - {id: ccc-p3g, label: 'Catechism of the Catholic Church, 1213', url: https://www.vatican.va/archive/ENG0015/__P3G.HTM}
+  - {id: ccc-p3h, label: 'Catechism of the Catholic Church, 1216', url: https://www.vatican.va/archive/ENG0015/__P3H.HTM}
+  - {id: ccc-p3j, label: 'Catechism of the Catholic Church, 1239, 1243, 1244', url: https://www.vatican.va/archive/ENG0015/__P3J.HTM}
+  - {id: ccc-p3q, label: 'Catechism of the Catholic Church, 1290, 1292', url: https://www.vatican.va/archive/ENG0015/__P3Q.HTM}
+  - {id: ccc-p3r, label: 'Catechism of the Catholic Church, 1300', url: https://www.vatican.va/archive/ENG0015/__P3R.HTM}
+  - {id: ccc-p3x, label: 'Catechism of the Catholic Church, 1324', url: https://www.vatican.va/archive/ENG0015/__P3X.HTM}
+  - {id: ccc-p3y, label: 'Catechism of the Catholic Church, 1330', url: https://www.vatican.va/archive/ENG0015/__P3Y.HTM}
+  - {id: ccc-p40, label: 'Catechism of the Catholic Church, 1346, 1348, 1350, 1353, 1355', url: https://www.vatican.va/archive/ENG0015/__P40.HTM}
+  - {id: ccc-p41, label: 'Catechism of the Catholic Church, 1374, 1378, 1379, 1380', url: https://www.vatican.va/archive/ENG0015/__P41.HTM}
+  - {id: ccc-p47, label: 'Catechism of the Catholic Church, 1424', url: https://www.vatican.va/archive/ENG0015/__P47.HTM}
+  - {id: ccc-p4b, label: 'Catechism of the Catholic Church, 1434, 1438', url: https://www.vatican.va/archive/ENG0015/__P4B.HTM}
+  - {id: ccc-p4c, label: 'Catechism of the Catholic Church, 1441', url: https://www.vatican.va/archive/ENG0015/__P4C.HTM}
+  - {id: ccc-p4f, label: 'Catechism of the Catholic Church, 1468', url: https://www.vatican.va/archive/ENG0015/__P4F.HTM}
+  - {id: ccc-p4x, label: 'Catechism of the Catholic Church, 1580', url: https://www.vatican.va/archive/ENG0015/__P4X.HTM}
+  - {id: ccc-p52, label: 'Catechism of the Catholic Church, 1623', url: https://www.vatican.va/archive/ENG0015/__P52.HTM}
+  - {id: ccc-p58, label: 'Catechism of the Catholic Church, 1674', url: https://www.vatican.va/archive/ENG0015/__P58.HTM}
+  - {id: ccc-p5i, label: 'Catechism of the Catholic Church, 1716, 1717', url: https://www.vatican.va/archive/ENG0015/__P5I.HTM}
+  - {id: ccc-p5j, label: 'Catechism of the Catholic Church, 1718', url: https://www.vatican.va/archive/ENG0015/__P5J.HTM}
+  - {id: ccc-p61, label: 'Catechism of the Catholic Church, 1789', url: https://www.vatican.va/archive/ENG0015/__P61.HTM}
+  - {id: ccc-p66, label: 'Catechism of the Catholic Church, 1813', url: https://www.vatican.va/archive/ENG0015/__P66.HTM}
+  - {id: ccc-p75, label: 'Catechism of the Catholic Church, 2043', url: https://www.vatican.va/archive/ENG0015/__P75.HTM}
+  - {id: ccc-p78, label: 'Catechism of the Catholic Church, 2055, 2056, 2067', url: https://www.vatican.va/archive/ENG0015/__P78.HTM}
+  - {id: ccc-p7k, label: 'Catechism of the Catholic Church, 2157', url: https://www.vatican.va/archive/ENG0015/__P7K.HTM}
+  - {id: ccc-p7o, label: 'Catechism of the Catholic Church, 2174, 2180, 2184', url: https://www.vatican.va/archive/ENG0015/__P7O.HTM}
+  - {id: ccc-p8f, label: 'Catechism of the Catholic Church, 2447', url: https://www.vatican.va/archive/ENG0015/__P8F.HTM}
+  - {id: ccc-p8z, label: 'Catechism of the Catholic Church, 2559, 2560', url: https://www.vatican.va/archive/ENG0015/__P8Z.HTM}
+  - {id: ccc-p97, label: 'Catechism of the Catholic Church, 2631', url: https://www.vatican.va/archive/ENG0015/__P97.HTM}
+  - {id: ccc-p98, label: 'Catechism of the Catholic Church, 2635', url: https://www.vatican.va/archive/ENG0015/__P98.HTM}
+  - {id: ccc-p9a, label: 'Catechism of the Catholic Church, 2639, 2641', url: https://www.vatican.va/archive/ENG0015/__P9A.HTM}
+  - {id: ccc-p9f, label: 'Catechism of the Catholic Church, 2667, 2668, 2676, 2677, 2678, 2679', url: https://www.vatican.va/archive/ENG0015/__P9F.HTM}
+  - {id: ccc-p9h, label: 'Catechism of the Catholic Church, 2691', url: https://www.vatican.va/archive/ENG0015/__P9H.HTM}
+  - {id: ccc-p9j, label: 'Catechism of the Catholic Church, 2697, 2698', url: https://www.vatican.va/archive/ENG0015/__P9J.HTM}
+  - {id: ccc-p9k, label: 'Catechism of the Catholic Church, 2700', url: https://www.vatican.va/archive/ENG0015/__P9K.HTM}
+  - {id: ccc-p9v, label: 'Catechism of the Catholic Church, 2759', url: https://www.vatican.va/archive/ENG0015/__P9V.HTM}
+  - {id: ccc-p9w, label: 'Catechism of the Catholic Church, 2761', url: https://www.vatican.va/archive/ENG0015/__P9W.HTM}
+  - {id: ccc-pad, label: 'Catechism of the Catholic Church, 2855, 2856', url: https://www.vatican.va/archive/ENG0015/__PAD.HTM}
+  - {id: cop, label: 'Christ – Our Pascha: Catechism of the Ukrainian Catholic Church', file: sources-local/ugcc-catechism.txt, url: https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf}
+
+songs:
+  - n: 1
+    title: 'Maker of Heaven and Earth'
+    leads: both
+    quotes:
+      - {text: 'In the beginning God created the heavens and the earth.', cite: 'CCC 279', source: 'ccc-p19', lessons: true}
+      - {text: 'Creatures came into existence when the key of love opened his hand.', cite: 'CCC 293', source: 'ccc-p19', lessons: true}
+      - {text: 'We believe that God created the world according to his wisdom.', cite: 'CCC 295', source: 'ccc-p19'}
+      - {text: 'Like an artist, God creates a masterpiece; he examines his creation with attention, and he delights in it.', cite: 'CoP 107', source: 'cop', lessons: true}
+      - {text: 'God has created everything and governs all things.', cite: 'CoP 74', page: 34, source: 'cop'}
+      - {text: 'God is holy, that is, totally different from all creation. There is no other like God. He is unique.', cite: 'CoP 75', page: 34, source: 'cop'}
+
+  - n: 2
+    title: 'Three in One'
+    leads: both
+    quotes:
+      - {text: 'The mystery of the Most Holy Trinity is the central mystery of Christian faith and life.', cite: 'CCC 234', source: 'ccc-p17'}
+      - {text: 'The Trinity is One. We do not confess three Gods, but one God in three persons', cite: 'CCC 253', source: 'ccc-p17'}
+      - {text: 'Christians are baptized in the name of the Father and of the Son and of the Holy Spirit: not in their names', cite: 'CCC 233', source: 'ccc-p17'}
+      - {text: 'We Believe in the Trinity, One in Essence and Undivided', cite: 'CoP heading before 71', page: 33, source: 'cop'}
+      - {text: 'Joining the first three fingers of our hand is a sign of our profession of faith in the Holy Trinity', cite: 'CoP 626', source: 'cop', lessons: true}
+      - {text: 'The Father is our hope, the Son our refuge, the Holy Spirit our protection: O Holy Trinity, our God, glory to you.', cite: 'CoP Daily Prayers', page: 312, source: 'cop'}
+
+  - n: 3
+    title: 'Messengers & Warriors'
+    leads: both
+    quotes:
+      - {text: 'With their whole beings the angels are servants and messengers of God.', cite: 'CCC 329', source: 'ccc-p1a'}
+      - {text: 'Beside each believer stands an angel as protector and shepherd leading him to life.', cite: 'CCC 336', source: 'ccc-p1a'}
+      - {text: 'Christ is the centre of the angelic world.', cite: 'CCC 331', source: 'ccc-p1a'}
+      - {text: 'The angels are beacons, who reflect the Light of God.', cite: 'CoP 114', page: 46, source: 'cop'}
+      - {text: 'Who is like God?', cite: 'CoP 143', page: 55, source: 'cop', note: 'what the name Michael means in Hebrew'}
+      - {text: 'the Archangel Michael who led the battle against the fallen spirits, is called Archistrategos Theou, "the chief commander of God''s army."', cite: 'CoP 143', page: 55, source: 'cop'}
+      - {text: 'All you heavenly powers, holy angels and archangels, pray to God for us sinners.', cite: 'CoP Daily Prayers', page: 312, source: 'cop'}
+    east_west:
+      - 'the East keeps Michael''s feast on November 8/21 and gives every Monday to the angels (CoP 143). Neither catechism gives the West''s date for Michael.'
+
+  - n: 4
+    title: 'From Adam to Jesus'
+    leads: both
+    quotes:
+      - {text: 'After his fall, man was not abandoned by God.', cite: 'CCC 410', source: 'ccc-p1c'}
+      - {text: 'Immediately after their fall, God announces to Adam and Eve his promise of salvation.', cite: 'CoP 160', page: 60, source: 'cop'}
+      - {text: 'In the contest between good and evil, in the end, good shall overcome', cite: 'CoP 160', page: 60, source: 'cop'}
+      - {text: 'In order to gather together scattered humanity God calls Abram from his country, his kindred and his father''s house', cite: 'CCC 59', source: 'ccc-pg'}
+      - {text: 'After the patriarchs, God formed Israel as his people by freeing them from slavery in Egypt.', cite: 'CCC 62', source: 'ccc-pg'}
+      - {text: 'Through the prophets, God forms his people in the hope of salvation', cite: 'CCC 64', source: 'ccc-pg'}
+      - {text: 'The name Emmanuel (from the Hebrew God is with us)', cite: 'CoP 162', page: 60, source: 'cop'}
+
+  - n: 5
+    title: 'God Became Man'
+    leads: both
+    quotes:
+      - {text: 'For us men and for our salvation he came down from heaven;', cite: 'CCC 456', source: 'ccc-p1j'}
+      - {text: 'Jesus Christ is true God and true man.', cite: 'CCC 464', source: 'ccc-p1j'}
+      - {text: 'Hence the Church confesses that Mary is truly "Mother of God" (Theotokos).', cite: 'CCC 495', source: 'ccc-p1k'}
+      - {text: 'For the Son of God became man so that we might become God.', cite: 'CCC 460', source: 'ccc-p1j'}
+      - {text: 'God Became Human that Humans Might Become God', cite: 'CoP heading', page: 65, source: 'cop'}
+      - {text: 'the invisible one is seen, the impalpable one is touched, the one beyond time enters into time, the Son of God becomes the Son of Man.', cite: 'CoP 179', page: 66, source: 'cop', note: 'St Gregory the Theologian'}
+    east_west:
+      - 'both say it the same way here. “Became man so that we might become God” is a line the East leans on most.'
+
+  - n: 6
+    title: 'Cross, Tomb & Sky'
+    leads: both
+    about: 'The tomb part (Christ pulling Adam and Eve out of Hades) comes from the East''s Resurrection icon'
+    quotes:
+      - {text: 'The tree of the cross, an instrument of death, becomes the tree of life.', cite: 'CoP 227', page: 82, source: 'cop'}
+      - {text: 'The arms of Christ spread out upon the cross become the embrace of God and a blessing for all people.', cite: 'CoP 227', page: 82, source: 'cop'}
+      - {text: 'The light-bearing Christ dispels the gloom of death, scatters the darkness of Hades in order to find Adam and Eve.', cite: 'CoP 230', page: 83, source: 'cop'}
+      - {text: 'Christ is risen from the dead, trampling death by death, and to those in the tombs giving life,', cite: 'CoP 235', page: 84, source: 'cop'}
+      - {text: 'Christ is risen from the dead! / Dying, he conquered death; / To the dead, he has given life.', cite: 'CCC 638', source: 'ccc-p1s'}
+      - {text: 'So then the Lord Jesus, after he had spoken to them, was taken up into heaven, and sat down at the right hand of God.', cite: 'CCC 659', source: 'ccc-p1t'}
+      - {text: 'Just as Christ ascended in glory, so in glory he will also return again.', cite: 'CoP 237', page: 85, source: 'cop'}
+    east_west:
+      - 'the two catechisms print the Easter hymn in different English (CCC 638 and CoP 235 above).'
+
+  - n: 7
+    title: 'Spirit and Church'
+    leads: both
+    quotes:
+      - {text: 'On the fiftieth day after Christ''s Resurrection, the Church celebrates the Descent of the Holy Spirit upon the apostles', cite: 'CoP 255', page: 91, source: 'cop'}
+      - {text: 'fire symbolizes the transforming energy of the Holy Spirit''s actions.', cite: 'CCC 696', source: 'ccc-p21'}
+      - {text: 'one, holy, catholic, and apostolic.', cite: 'CoP 283', page: 99, source: 'cop'}
+      - {text: 'All members of the Church, including her ministers, must acknowledge that they are sinners.', cite: 'CCC 827', source: 'ccc-p29'}
+      - {text: 'The greatest miracle that takes place in the Holy Church is the transfiguration of a sinner into a saint.', cite: 'CoP 289', page: 101, source: 'cop'}
+      - {text: 'Christ who is the Truth willed to confer on her a share in his own infallibility.', cite: 'CCC 889', source: 'ccc-p2a'}
+      - {text: 'The Roman Pontiff, head of the college of bishops, enjoys this infallibility in virtue of his office', cite: 'CCC 891', source: 'ccc-p2a'}
+      - {text: 'with the ministry of the Bishop of Rome serving to guarantee the preservation of orthodox teaching, and fidelity to it.', cite: 'CoP 287', page: 101, source: 'cop', east_west: true}
+    east_west:
+      - 'the CoP says it more softly: “with the ministry of the Bishop of Rome serving to guarantee the preservation of orthodox teaching, and fidelity to it.” (CoP 287, p. 101)'
+
+  - n: 8
+    title: 'Water & Light'
+    leads: both
+    quotes:
+      - {text: 'Through Baptism we are freed from sin and reborn as sons of God', cite: 'CCC 1213', source: 'ccc-p3g'}
+      - {text: 'The servant of God, (name), is baptized in the name of the Father, and of the Son, and of the Holy Spirit. Amen.', cite: 'CoP 421', page: 145, source: 'cop'}
+      - {text: 'This bath is called enlightenment', cite: 'CCC 1216', source: 'ccc-p3h'}
+      - {text: 'The white garment symbolizes that the person baptized has "put on Christ,"', cite: 'CCC 1243', source: 'ccc-p3j'}
+      - {text: 'so also the one who was illumined by Christ in Baptism is called to be a "light of the world"', cite: 'CoP 422', page: 145, source: 'cop'}
+      - {text: 'having been born in Christ through the Holy Spirit, we remain children of the Father forever.', cite: 'CoP 423', page: 145, source: 'cop'}
+      - {text: 'Baptism is performed in the most expressive way by triple immersion in the baptismal water.', cite: 'CCC 1239', source: 'ccc-p3j', east_west: true}
+      - {text: 'This is why in the tradition of the Eastern Church, these three Holy Mysteries are celebrated together.', cite: 'CoP 408', page: 140, source: 'cop', east_west: true}
+    east_west:
+      - '“Baptism is performed in the most expressive way by triple immersion in the baptismal water.” (CCC 1239) In the East, Chrismation and first Communion come right after, even for babies: “This is why in the tradition of the Eastern Church, these three Holy Mysteries are celebrated together.” (CoP 408, p. 140)'
+
+  - n: 9
+    title: 'Bread & Wine'
+    leads: both
+    about: 'Only the Eucharist and the Real Presence; the walk through the service is in songs 25 and 26'
+    quotes:
+      - {text: 'The Eucharist is "the source and summit of the Christian life."', cite: 'CCC 1324', source: 'ccc-p3x'}
+      - {text: 'the whole Christ is truly, really, and substantially contained.', cite: 'CCC 1374', source: 'ccc-p41'}
+      - {text: 'In the Mystery of Holy Communion, Christ gives us his very self, his Body and Blood, as nourishment for our growth in the new life.', cite: 'CoP 432', page: 148, source: 'cop'}
+      - {text: 'At the Liturgy, Christ offers us, as he did the apostles, a communion not of simple bread and wine but of his true Body and Blood.', cite: 'CoP 436', page: 150, source: 'cop'}
+      - {text: 'Those who eat my flesh and drink my blood have eternal life, and I will raise them up on the last day', cite: 'CoP 432', page: 148, source: 'cop', note: 'John 6:54'}
+      - {text: 'In other words, we become one Church.', cite: 'CoP 433', page: 149, source: 'cop'}
+      - {text: 'I have willed to become your brother.', cite: 'CoP 434', page: 149, source: 'cop', note: 'St John Chrysostom'}
+      - {text: 'For this reason our Church offers Communion to the newly baptized.', cite: 'CoP 431', page: 148, source: 'cop', east_west: true}
+      - {text: 'by giving Holy Communion to all the newly baptized and confirmed, even little children', cite: 'CCC 1244', source: 'ccc-p3j', east_west: true}
+    east_west:
+      - 'same belief. The East gives Communion to babies right after Baptism: “For this reason our Church offers Communion to the newly baptized.” (CoP 431, p. 148) The CCC notes it too: “by giving Holy Communion to all the newly baptized and confirmed, even little children” (CCC 1244)'
+
+  - n: 10
+    title: 'Clean Slate'
+    leads: both
+    quotes:
+      - {text: 'Only God forgives sins.', cite: 'CCC 1441', source: 'ccc-p4c'}
+      - {text: 'Be reconciled to God.', cite: 'CCC 1424', source: 'ccc-p47'}
+      - {text: 'the Lord does not reject us and does not turn away from us', cite: 'CoP 449', page: 154, source: 'cop'}
+      - {text: 'The priest pronounces the prayer of absolution (the loosing from the bondage of sin) and every penitent thereby receives Christ''s forgiveness.', cite: 'CoP 450', page: 154, source: 'cop'}
+      - {text: 'restoring us to God''s grace and joining us with him in an intimate friendship.', cite: 'CCC 1468', source: 'ccc-p4f'}
+      - {text: 'Wash me and I shall be whiter than snow;', cite: 'CoP Daily Prayers', page: 310, source: 'cop', note: 'Psalm 50'}
+      - {text: 'Create in me a pure heart, O God, and renew a right spirit within me.', cite: 'CoP Daily Prayers', page: 310, source: 'cop', note: 'Psalm 50'}
+      - {text: 'the whole family approaches the Holy Mystery of Confession.', cite: 'CoP 461', page: 157, source: 'cop', east_west: true}
+    east_west:
+      - 'the East ties Confession to its four fasts, when “the whole family approaches the Holy Mystery of Confession.” (CoP 461, p. 157)'
+
+  - n: 11
+    title: 'The Other Four'
+    leads: both
+    about: 'One core line per sacrament, for a list song'
+    quotes:
+      - {text: 'The seal of the gift of the Holy Spirit.', cite: 'CoP 429', page: 148, source: 'cop', part: 'Chrismation (Confirmation)', note: 'the priest''s words'}
+      - {text: 'The seal of the gift that is the Holy Spirit.', cite: 'CCC 1300', source: 'ccc-p3r', part: 'Chrismation (Confirmation)'}
+      - {text: 'it celebrates the Mystery of Holy Anointing for the healing of soul and body, and for the forgiveness of sins.', cite: 'CoP 464', page: 158, source: 'cop', part: 'Anointing of the Sick'}
+      - {text: 'In the Holy Mystery of Marriage, the Church blesses a man and woman called by Christ to create a domestic church—a Christian family.', cite: 'CoP 470', page: 160, source: 'cop', part: 'Marriage'}
+      - {text: 'Christ passes on his pastorship to his chosen apostles whom he called, and also to their successors.', cite: 'CoP 485', page: 164, source: 'cop', part: 'Holy Orders'}
+      - {text: 'the East has kept them united, so that Confirmation is conferred by the priest who baptizes.', cite: 'CCC 1290', source: 'ccc-p3q', part: 'Chrismation with Baptism', east_west: true}
+      - {text: 'The practice of the Eastern Churches gives greater emphasis to the unity of Christian initiation.', cite: 'CCC 1292', source: 'ccc-p3q', part: 'Chrismation with Baptism', east_west: true}
+      - {text: 'In the Eastern liturgies the minister of this sacrament (which is called "Crowning") is the priest or bishop', cite: 'CCC 1623', source: 'ccc-p52', part: 'Marriage', east_west: true}
+      - {text: 'the spouses, as ministers of Christ''s grace, mutually confer upon each other the sacrament of Matrimony', cite: 'CCC 1623', source: 'ccc-p52', part: 'Marriage', east_west: true}
+      - {text: 'married men can be ordained as deacons and priests.', cite: 'CCC 1580', source: 'ccc-p4x', part: 'Orders', lessons: true, east_west: true}
+    east_west:
+      - 'Chrismation with Baptism: “the East has kept them united, so that Confirmation is conferred by the priest who baptizes.” (CCC 1290) and “The practice of the Eastern Churches gives greater emphasis to the unity of Christian initiation.” (CCC 1292)'
+      - 'Marriage: “In the Eastern liturgies the minister of this sacrament (which is called "Crowning") is the priest or bishop” while in the West “the spouses, as ministers of Christ''s grace, mutually confer upon each other the sacrament of Matrimony” (CCC 1623)'
+      - 'Orders: in the East “married men can be ordained as deacons and priests.” (CCC 1580) (in your lessons)'
+
+  - n: 12
+    title: 'Inside God''s House'
+    leads: both
+    about: 'The icons and the icon screen lead from the East'
+    quotes:
+      - {text: 'A church, "a house of prayer in which the Eucharist is celebrated and reserved,"', cite: 'CCC 1181', source: 'ccc-p3a'}
+      - {text: 'The church''s dome is a symbol of heaven,', cite: 'CoP 584', page: 194, source: 'cop'}
+      - {text: 'One dome symbolizes the one God, three domes the Most Holy Trinity, and five domes Christ and the four evangelists.', cite: 'CoP 584', page: 194, source: 'cop'}
+      - {text: 'the icons on the iconostasis manifest the invisible presence of Christ and the saints.', cite: 'CoP 588', page: 196, source: 'cop'}
+      - {text: 'the doors to God''s eternal kingdom.', cite: 'CoP 601', source: 'cop', note: 'the Royal Doors', lessons: true}
+      - {text: 'The sacred image, the liturgical icon, principally represents Christ.', cite: 'CCC 1159', source: 'ccc-p38', lessons: true}
+      - {text: 'In the icon, we venerate not the image but the imaged person,', cite: 'CoP 591', page: 196, source: 'cop'}
+
+  - n: 13
+    title: 'Seasons of the Year'
+    leads: both
+    about: 'Pascha leads from the East. One core line per season, for a list song'
+    quotes:
+      - {text: 'by sharing in the long preparation for the Saviour''s first coming, the faithful renew their ardent desire for his second coming.', cite: 'CCC 524', source: 'ccc-p1l', part: 'Advent', lessons: true}
+      - {text: 'Their meaning lies in the manifestation of Christ, the Light that overcomes the darkness of sin.', cite: 'CoP 574', page: 191, source: 'cop', part: 'Christmas and Theophany'}
+      - {text: 'By the solemn forty days of Lent the Church unites herself each year to the mystery of Jesus in the desert.', cite: 'CCC 540', source: 'ccc-p1l', part: 'Lent', note: 'more in song 31'}
+      - {text: 'Therefore Easter is not simply one feast among others, but the "Feast of feasts," the "Solemnity of solemnities,"', cite: 'CCC 1169', source: 'ccc-p39', part: 'Pascha (Easter)'}
+      - {text: 'On that day, the Holy Trinity is fully revealed.', cite: 'CCC 732', source: 'ccc-p24', part: 'Pentecost'}
+      - {text: 'During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ', cite: 'CoP 175', source: 'cop', part: 'Advent', lessons: true, east_west: true}
+      - {text: 'December 25/January 7', cite: 'CoP 574', page: 191, source: 'cop', part: 'Christmas and Theophany', east_west: true}
+      - {text: 'January 6/19', cite: 'CoP 574', page: 191, source: 'cop', part: 'Christmas and Theophany', east_west: true}
+      - {text: 'the great feast of Epiphany celebrates the adoration of Jesus by the wise men (magi) from the East', cite: 'CCC 528', source: 'ccc-p1l', part: 'Christmas and Theophany', lessons: true, east_west: true}
+      - {text: 'On the feast of Theophany in Ukraine, an ice cross is erected as a sign and a memorial of baptism;', cite: 'CoP 202', page: 74, source: 'cop', part: 'Christmas and Theophany', east_west: true}
+      - {text: 'Pascha, Pascha of the Lord, for from death to life, and from earth to heaven Christ God has led us.', cite: 'CoP 215', page: 78, source: 'cop', part: 'Pascha', east_west: true}
+      - {text: 'The faithful leave the church with lit candles and process three times around the church.', cite: 'CoP 235', page: 84, source: 'cop', part: 'Pascha', east_west: true}
+    east_west:
+      - 'Advent: the East keeps a Nativity Fast: “During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ” (CoP 175) (in your lessons)'
+      - 'Christmas and Theophany: the CoP gives two dates for each, “December 25/January 7” and “January 6/19” (CoP 574, p. 191). The West''s January feast centers on the wise men: “the great feast of Epiphany celebrates the adoration of Jesus by the wise men (magi) from the East” (CCC 528) (in your lessons). The East''s centers on Jesus'' baptism: “On the feast of Theophany in Ukraine, an ice cross is erected as a sign and a memorial of baptism;” (CoP 202, p. 74)'
+      - 'Pascha: “Pascha, Pascha of the Lord, for from death to life, and from earth to heaven Christ God has led us.” (CoP 215, p. 78) and “The faithful leave the church with lit candles and process three times around the church.” (CoP 235, p. 84)'
+
+  - n: 14
+    title: 'Love God, Love Neighbor'
+    leads: both
+    quotes:
+      - {text: 'You shall love the Lord your God with all your heart, and with all your soul, and with all your mind.', cite: 'CCC 2055', source: 'ccc-p78'}
+      - {text: 'and a second is like it: You shall love your neighbor as yourself.', cite: 'CCC 2055', source: 'ccc-p78'}
+      - {text: 'I give you a new commandment, that you love one another.', cite: 'CoP 378', page: 131, source: 'cop', note: 'John 13:34'}
+      - {text: 'the Golden Rule: "Whatever you wish that men would do to you, do so to them."', cite: 'CCC 1789', source: 'ccc-p61'}
+      - {text: 'There are three theological virtues: faith, hope, and charity.', cite: 'CCC 1813', source: 'ccc-p66'}
+      - {text: 'Christian love is the foundation of all interpersonal relations and all social life.', cite: 'CoP 936', page: 291, source: 'cop'}
+      - {text: 'Through virtue, a person becomes capable of living and acting in Christ.', cite: 'CoP 831', page: 266, source: 'cop'}
+
+  - n: 15
+    title: 'Ten Ways to Love'
+    leads: west
+    about: 'The CCC is laid out by the Ten Commandments; the CoP is not, so its lines are about God''s Law'
+    quotes:
+      - {text: 'The word "Decalogue" means literally "ten words."', cite: 'CCC 2056', source: 'ccc-p78'}
+      - {text: 'The Ten Commandments state what is required in the love of God and love of neighbor.', cite: 'CCC 2067', source: 'ccc-p78'}
+      - {text: 'the first three concern love of God, and the other seven love of neighbor.', cite: 'CCC 2067', source: 'ccc-p78'}
+      - {text: 'Out of love for us, the Lord reveals to us his Law as the "path of life"', cite: 'CoP 823', page: 264, source: 'cop'}
+      - {text: 'We are called to walk along this path which leads from the slavery of sin to the freedom of God''s children.', cite: 'CoP 823', page: 264, source: 'cop'}
+      - {text: 'God''s Law in no way contradicts human freedom;', cite: 'CoP 823', page: 264, source: 'cop'}
+
+  - n: 16
+    title: 'Sunday Is for Rest'
+    leads: both
+    quotes:
+      - {text: 'Jesus rose from the dead "on the first day of the week."', cite: 'CCC 2174', source: 'ccc-p7o'}
+      - {text: 'Sunday, then, became the eighth day, the day of celebrating Christ''s Resurrection.', cite: 'CoP 558', page: 185, source: 'cop'}
+      - {text: 'Every Sunday is a commemoration of Pascha, when at the Divine Liturgy the Risen Christ manifests his presence.', cite: 'CoP 559', page: 185, source: 'cop'}
+      - {text: 'which day is appropriately called the Lord''s Day or Sunday.', cite: 'CCC 1166', source: 'ccc-p39'}
+      - {text: 'the institution of the Lord''s Day helps everyone enjoy adequate rest and leisure', cite: 'CCC 2184', source: 'ccc-p7o'}
+      - {text: 'On Sundays and other holy days of obligation the faithful are bound to participate in the Mass.', cite: 'CCC 2180', source: 'ccc-p7o'}
+
+  - n: 17
+    title: 'Blessed Are...'
+    leads: both
+    quotes:
+      - {text: 'Blessed are the poor in spirit, for theirs is the kingdom of heaven.', cite: 'CCC 1716', also: 'CoP 204, p. 74', source: 'ccc-p5i'}
+      - {text: 'Blessed are the pure in heart, for they shall see God.', cite: 'CCC 1716', source: 'ccc-p5i'}
+      - {text: 'Blessed are the peacemakers, for they shall be called sons of God.', cite: 'CCC 1716', source: 'ccc-p5i'}
+      - {text: 'The Beatitudes depict the countenance of Jesus Christ and portray his charity.', cite: 'CCC 1717', source: 'ccc-p5i'}
+      - {text: 'The Beatitudes respond to the natural desire for happiness.', cite: 'CCC 1718', source: 'ccc-p5j'}
+      - {text: 'God alone satisfies.', cite: 'CCC 1718', source: 'ccc-p5j'}
+      - {text: 'An "icon in words" that portrays the kingdom of God is the Sermon on the Mount, especially the Beatitudes announced by Christ:', cite: 'CoP 204', page: 74, source: 'cop'}
+
+  - n: 18
+    title: 'Hands & Heart'
+    leads: both
+    quotes:
+      - {text: 'The works of mercy are charitable actions by which we come to the aid of our neighbor', cite: 'CCC 2447', source: 'ccc-p8f'}
+      - {text: 'feeding the hungry, sheltering the homeless, clothing the naked, visiting the sick and imprisoned, and burying the dead.', cite: 'CCC 2447', source: 'ccc-p8f'}
+      - {text: 'Instructing, advising, consoling, comforting are spiritual works of mercy, as are forgiving and bearing wrongs patiently.', cite: 'CCC 2447', source: 'ccc-p8f'}
+      - {text: 'Acts of mercy are the social manifestations of Christian love.', cite: 'CoP 936', page: 291, source: 'cop'}
+      - {text: 'Almsgiving as a manifestation of love for one''s neighbour is an imitation of God himself.', cite: 'CoP 787', page: 256, source: 'cop'}
+      - {text: 'It was God who first revealed his mercy towards us.', cite: 'CoP 787', page: 256, source: 'cop'}
+
+  - n: 19
+    title: 'Talking to God'
+    leads: both
+    quotes:
+      - {text: 'Prayer is the raising of one''s mind and heart to God or the requesting of good things from God.', cite: 'CCC 2559', source: 'ccc-p8z'}
+      - {text: 'God thirsts that we may thirst for him.', cite: 'CCC 2560', source: 'ccc-p8z'}
+      - {text: 'Through his Word, God speaks to man.', cite: 'CCC 2700', source: 'ccc-p9k'}
+      - {text: 'The Christian begins his day, his prayers, and his activities with the Sign of the Cross:', cite: 'CCC 2157', source: 'ccc-p7k'}
+      - {text: 'In the name of the Father, and of the Son, and of the Holy Spirit. Amen.', cite: 'CoP Daily Prayers', page: 309, source: 'cop'}
+      - {text: 'Glory be to You, our God, glory be to You.', cite: 'CoP Daily Prayers', page: 309, source: 'cop', note: 'how the daily prayers begin'}
+      - {text: 'from the forehead to the breast and from the right shoulder to the left', cite: 'CoP 626', source: 'cop', lessons: true, east_west: true}
+    east_west:
+      - 'the East signs “from the forehead to the breast and from the right shoulder to the left” (CoP 626) (in your lessons). The West goes left to right; the CCC doesn''t spell that out.'
+
+  - n: 20
+    title: 'Our Father'
+    leads: both
+    quotes:
+      - {text: 'Lord, teach us to pray, as John taught his disciples.', cite: 'CCC 2759', also: 'CoP 674, p. 219', source: 'ccc-p9v', note: 'Luke 11:1'}
+      - {text: 'The Lord''s Prayer "is truly the summary of the whole gospel."', cite: 'CCC 2761', source: 'ccc-p9w'}
+      - {text: 'The "Our Father" is the core of Holy Scripture, an "epitome of the whole Gospel."', cite: 'CoP 675', page: 219, source: 'cop'}
+      - {text: 'God is not my or your Father, but our Father, and he unites us around the Lord''s Banquet table.', cite: 'CoP 384', page: 133, source: 'cop'}
+      - {text: 'The final doxology, "For the kingdom, the power and the glory are yours, now and forever,"', cite: 'CCC 2855', source: 'ccc-pad'}
+      - {text: 'Then, after the prayer is over you say ''Amen,'' which means ''So be it,''', cite: 'CCC 2856', source: 'ccc-pad'}
+      # The prayer itself is printed in CoP 674, p. 219.
+
+  - n: 21
+    title: 'Hail Mary'
+    leads: both
+    about: 'The two pray it in different words'
+    quotes:
+      - {text: 'Hail Mary \[or Rejoice, Mary\]: the greeting of the angel Gabriel opens this prayer.', cite: 'CCC 2676', source: 'ccc-p9f'}
+      - {text: 'we can entrust all our cares and petitions to her', cite: 'CCC 2677', source: 'ccc-p9f'}
+      - {text: 'Most holy Mother of God, save us.', cite: 'CoP 313', page: 110, source: 'cop'}
+      - {text: 'The icon Hodegetria (from the Greek, meaning the one who shows the way) portrays the Mother of God who points to Christ', cite: 'CoP 312', page: 110, source: 'cop'}
+      - {text: 'Mary is the perfect Orans (prayer), a figure of the Church.', cite: 'CCC 2679', source: 'ccc-p9f'}
+      - {text: 'Rejoice, Mother of God, Virgin Mary, full of grace, the Lord is with you. Blessed are you among women, and blessed is the fruit of your womb; for you have borne Christ, the Saviour and Redeemer of our souls.', cite: 'CoP Daily Prayers', page: 311, source: 'cop', east_west: true}
+      - {text: 'Holy Mary, Mother of God', cite: 'CCC 2677', source: 'ccc-p9f', east_west: true}
+      - {text: 'The most ancient among the known akathists is that dedicated to the most holy Mother of God.', cite: 'CoP 526', page: 176, source: 'cop', east_west: true}
+    east_west:
+      - 'the Eastern form: “Rejoice, Mother of God, Virgin Mary, full of grace, the Lord is with you. Blessed are you among women, and blessed is the fruit of your womb; for you have borne Christ, the Saviour and Redeemer of our souls.” (CoP Daily Prayers, p. 311) The West''s second half starts “Holy Mary, Mother of God” (CCC 2677). The East also sings the Akathist to Mary: “The most ancient among the known akathists is that dedicated to the most holy Mother of God.” (CoP 526, p. 176)'
+
+  - n: 22
+    title: 'Glory Be'
+    leads: both
+    quotes:
+      - {text: 'Glory be to the Father and to the Son and to the Holy Spirit, now and for ever and ever. Amen.', cite: 'CoP Daily Prayers', page: 309, source: 'cop'}
+      - {text: 'Praise is the form of prayer which recognizes most immediately that God is God.', cite: 'CCC 2639', source: 'ccc-p9a'}
+      - {text: 'It lauds God for his own sake and gives him glory, quite beyond what he does, but simply because HE IS.', cite: 'CCC 2639', source: 'ccc-p9a'}
+      - {text: '\[Address\] one another in psalms and hymns and spiritual songs, singing and making melody to the Lord with all your heart.', cite: 'CCC 2641', source: 'ccc-p9a'}
+      - {text: 'the Father, the Son, and the Holy Spirit, the Trinity one in being and undivided.', cite: 'CoP 373', page: 129, source: 'cop'}
+    east_west:
+      - 'the East ends “now and for ever and ever” as above. The West ends “as it was in the beginning, is now, and ever shall be”, but I didn''t find the Glory Be printed in the CCC, so take that wording from your own prayer book.'
+
+  - n: 23
+    title: 'Beads & Breath'
+    leads: both
+    about: 'The Jesus Prayer and prayer rope from the East, the Rosary from the West'
+    quotes:
+      - {text: 'Lord, Jesus Christ, Son of God, have mercy on me, a sinner.', cite: 'CoP 693', page: 226, source: 'cop'}
+      - {text: 'The invocation of the holy name of Jesus is the simplest way of praying always.', cite: 'CCC 2668', source: 'ccc-p9f'}
+      - {text: 'the number of repetitions is not an aim in itself; it is a means to implant in the heart an awareness of the Saviour''s presence.', cite: 'CoP 694', page: 226, source: 'cop'}
+      - {text: 'Marian prayer, such as the rosary, an "epitome of the whole Gospel,"', cite: 'CCC 971', source: 'ccc-p2c'}
+      - {text: 'Together with the Jesus Prayer, some in our Church also pray the Marian Rosary.', cite: 'CoP 695', page: 226, source: 'cop'}
+      - {text: 'us', cite: 'CCC 2667', source: 'ccc-p9f', east_west: true}
+      - {text: 'Lord Jesus Christ, Son of God, have mercy on us sinners.', cite: 'CCC 2667', source: 'ccc-p9f', east_west: true}
+      - {text: 'a circle of one hundred knots', cite: 'CoP 694', page: 226, source: 'cop', east_west: true}
+    east_west:
+      - 'the CCC gives the Jesus Prayer with “us”: “Lord Jesus Christ, Son of God, have mercy on us sinners.” (CCC 2667) The CoP says the Eastern prayer rope often has “a circle of one hundred knots” (CoP 694, p. 226).'
+
+  - n: 24
+    title: 'Morning & Night'
+    leads: both
+    quotes:
+      - {text: 'According to Christian tradition, the family prays in the morning and in the evening, before a meal and after it.', cite: 'CoP 659', page: 214, source: 'cop'}
+      - {text: 'Some are daily, such as morning and evening prayer, grace before and after meals, the Liturgy of the Hours.', cite: 'CCC 2698', source: 'ccc-p9j'}
+      - {text: 'We must remember God more often than we draw breath.', cite: 'CCC 2697', source: 'ccc-p9j'}
+      - {text: 'For personal prayer, this can be a "prayer corner" with the Sacred Scriptures and icons', cite: 'CCC 2691', source: 'ccc-p9h'}
+      - {text: 'The part of the home where icons are placed is called the icon corner.', cite: 'CoP 657', page: 214, source: 'cop'}
+      - {text: 'A family prays together and grows together in virtue in the presence of these icons.', cite: 'CoP 658', page: 214, source: 'cop'}
+
+  - n: 25
+    title: 'The Mass'
+    leads: west
+    quotes:
+      - {text: 'All gather together. Christians come together in one place for the Eucharistic assembly.', cite: 'CCC 1348', source: 'ccc-p40'}
+      - {text: 'the liturgy of the Word, with readings, homily and general intercessions;', cite: 'CCC 1346', source: 'ccc-p40'}
+      - {text: 'the liturgy of the Eucharist, with the presentation of the bread and wine, the consecratory thanksgiving, and communion.', cite: 'CCC 1346', source: 'ccc-p40'}
+      - {text: 'Then, sometimes in procession, the bread and wine are brought to the altar;', cite: 'CCC 1350', source: 'ccc-p40'}
+      - {text: 'In the epiclesis, the Church asks the Father to send his Holy Spirit', cite: 'CCC 1353', source: 'ccc-p40'}
+      - {text: 'In the communion, preceded by the Lord''s prayer and the breaking of the bread, the faithful receive', cite: 'CCC 1355', source: 'ccc-p40'}
+      - {text: 'together form "one single act of worship"', cite: 'CCC 1346', source: 'ccc-p40'}
+
+  - n: 26
+    title: 'The Divine Liturgy'
+    leads: east
+    quotes:
+      - {text: 'Blessed be the kingdom of the Father, and of the Son, and of the Holy Spirit, now and for ever and ever.', cite: 'CoP 358', page: 125, source: 'cop', note: 'how it begins'}
+      - {text: 'in the Divine Liturgy Christ feeds us first with his Word (in the Epistle, the Gospel, and the homily), and then with his Body and Blood (Communion).', cite: 'CoP 356', page: 125, source: 'cop'}
+      - {text: 'Wisdom! Stand aright!', cite: 'CoP 361', page: 126, source: 'cop', note: 'the Little Entrance'}
+      - {text: 'Come, let us worship and fall down before Christ.', cite: 'CoP 361', page: 126, source: 'cop', note: 'the Little Entrance'}
+      - {text: 'The Cherubic Hymn prepares us for the Banquet of the Eucharist.', cite: 'CoP 371', page: 129, source: 'cop'}
+      - {text: 'Christ is among us.', cite: 'CoP 373', page: 129, source: 'cop', note: 'the kiss of peace'}
+      - {text: 'He is and will be.', cite: 'CoP 373', page: 129, source: 'cop', note: 'the kiss of peace'}
+      - {text: 'The holy Things for the holy!', cite: 'CoP 386', page: 133, source: 'cop'}
+      - {text: 'One is holy, one is Lord, Jesus Christ.', cite: 'CoP 386', page: 133, source: 'cop'}
+      - {text: 'The Holy and Divine Liturgy, because the Church''s whole liturgy finds its center and most intense expression', cite: 'CCC 1330', source: 'ccc-p3y', east_west: true}
+      - {text: 'of equal right and dignity', cite: 'CCC 1203', source: 'ccc-p3c', lessons: true, east_west: true}
+    east_west:
+      - 'the CCC uses the Eastern name too: “The Holy and Divine Liturgy, because the Church''s whole liturgy finds its center and most intense expression” (CCC 1330). Both are “of equal right and dignity” (CCC 1203) (in your lessons).'
+
+  - n: 27
+    title: 'The Hours'
+    leads: both
+    quotes:
+      - {text: 'Seven times a day I praise you, for your righteous ordinances', cite: 'CoP 540', page: 180, source: 'cop', note: 'Psalm 118\[119\]:164'}
+      - {text: 'The foundation of this rule of prayer is the Psalms.', cite: 'CoP 540', page: 180, source: 'cop'}
+      - {text: 'so devised that the whole course of the day and night is made holy by the praise of God.', cite: 'CCC 1174', source: 'ccc-p39'}
+      - {text: 'The Liturgy of the Hours is intended to become the prayer of the whole People of God.', cite: 'CCC 1175', source: 'ccc-p39'}
+      - {text: 'The Liturgy of the Hours, which is like an extension of the Eucharistic celebration,', cite: 'CCC 1178', source: 'ccc-p39'}
+      - {text: 'Horologion (Chasoslov)', cite: 'CoP', page: 179, source: 'cop', east_west: true}
+      - {text: 'And there was evening and there was morning', cite: 'CoP', page: 180, source: 'cop', note: 'Genesis 1:5', east_west: true}
+    east_west:
+      - 'the East''s book is the “Horologion (Chasoslov)” (CoP, p. 179), and its day starts at evening, after “And there was evening and there was morning” (Genesis 1:5) (CoP, p. 180).'
+
+  - n: 28
+    title: 'Vespers'
+    leads: east
+    quotes:
+      - {text: 'Great Vespers is celebrated each Saturday evening and Resurrection Matins every Sunday morning.', cite: 'CoP 541', page: 180, source: 'cop'}
+      - {text: 'Important elements of Vespers are incense and light.', cite: 'CoP 542', page: 181, source: 'cop'}
+      - {text: 'The rising smoke of incense expresses our penitential prayer ascending to the Lord.', cite: 'CoP 542', page: 181, source: 'cop'}
+      - {text: 'in the ancient hymn "Tranquil Light," we sing of Christ', cite: 'CoP 542', page: 181, source: 'cop'}
+      - {text: 'Vespers culminates in the singing of the Song of Simeon, "Now you dismiss your servant, O Lord"', cite: 'CoP 543', page: 181, source: 'cop'}
+      - {text: 'Let my prayer rise like incense before you,', cite: 'CoP 402', page: 138, source: 'cop', note: 'quoted for the Lenten Presanctified Liturgy'}
+      - {text: 'morning and evening prayer', cite: 'CCC 2698', source: 'ccc-p9j', east_west: true}
+    east_west:
+      - 'in the West, evening prayer is part of the Liturgy of the Hours: “morning and evening prayer” (CCC 2698).'
+
+  - n: 29
+    title: 'Adoration'
+    leads: west
+    quotes:
+      - {text: 'In the liturgy of the Mass we express our faith in the real presence of Christ under the species of bread and wine', cite: 'CCC 1378', source: 'ccc-p41'}
+      - {text: 'exposing them to the solemn veneration of the faithful, and carrying them in procession.', cite: 'CCC 1378', source: 'ccc-p41'}
+      - {text: 'the Church became conscious of the meaning of silent adoration of the Lord present under the Eucharistic species.', cite: 'CCC 1379', source: 'ccc-p41'}
+      - {text: 'Jesus awaits us in this sacrament of love.', cite: 'CCC 1380', source: 'ccc-p41'}
+      - {text: 'The tabernacle is to be situated "in churches in a most worthy place with the greatest honor."', cite: 'CCC 1183', source: 'ccc-p3a'}
+      - {text: 'The Church solemnly confesses and teaches that at the Liturgy we receive the true Body of Christ', cite: 'CoP 436', page: 150, source: 'cop', east_west: true}
+    east_west:
+      - 'the belief is shared: “The Church solemnly confesses and teaches that at the Liturgy we receive the true Body of Christ” (CoP 436, p. 150). The CoP pages I read don''t describe adoration outside the Liturgy.'
+
+  - n: 30
+    title: 'Lord, Have Mercy (the litanies)'
+    leads: both
+    quotes:
+      - {text: 'Lord, have mercy.', cite: 'CoP Daily Prayers', page: 309, source: 'cop', note: 'said 3 times, and 12 times'}
+      - {text: 'In the Litany of Peace we bring before the Lord the Church''s prayer for the whole world.', cite: 'CoP 359', page: 125, source: 'cop'}
+      - {text: 'The Litany of Peace teaches the faithful to place common needs before private ones.', cite: 'CoP 359', page: 125, source: 'cop'}
+      - {text: 'Holy God, Holy and Mighty, Holy and Immortal, have mercy on us.', cite: 'CoP Daily Prayers', page: 309, source: 'cop'}
+      - {text: 'God, be merciful to me a sinner!', cite: 'CCC 2631', source: 'ccc-p97'}
+      - {text: 'God, be merciful to me, a sinner.', cite: 'CoP Daily Prayers', page: 312, source: 'cop'}
+      - {text: 'Since Abraham, intercession - asking on behalf of another has been characteristic of a heart attuned to God''s mercy.', cite: 'CCC 2635', source: 'ccc-p98'}
+      - {text: 'In these intercessory prayer-services we ask for God''s mercy, protection, and help.', cite: 'CoP 528', page: 176, source: 'cop', note: 'the Moleben'}
+      - {text: 'In the East, the litany called the Akathistos and the Paraclesis remained closer to the choral office in the Byzantine churches', cite: 'CCC 2678', source: 'ccc-p9f', east_west: true}
+    east_west:
+      - '“In the East, the litany called the Akathistos and the Paraclesis remained closer to the choral office in the Byzantine churches” (CCC 2678). The West''s Kyrie at Mass and its Litany of the Saints weren''t in what I checked.'
+
+  - n: 31
+    title: 'Lent and Fasting'
+    leads: both
+    about: 'Covers Ash Wednesday, Clean Monday, the Great Fast, both ways of fasting, and the Stations'
+    quotes:
+      - {text: 'By the solemn forty days of Lent the Church unites herself each year to the mystery of Jesus in the desert.', cite: 'CCC 540', source: 'ccc-p1l'}
+      - {text: 'It was and is a way of imitating the forty-day fast of Christ during which he fought the devil''s temptations and overcame them.', cite: 'CoP 786', page: 255, source: 'cop'}
+      - {text: 'Scripture and the Fathers insist above all on three forms, fasting, prayer, and almsgiving', cite: 'CCC 1434', source: 'ccc-p4b'}
+      - {text: 'On Cheesefare (or Forgiveness) Sunday the Church calls us to take the first step in repentance—mutual forgiveness.', cite: 'CoP 568', page: 189, source: 'cop'}
+      - {text: 'Let us set out with joy upon the season of the Fast, and prepare ourselves for spiritual combat.', cite: 'CoP 569', page: 189, source: 'cop', note: 'sung at Vespers on the Monday of the first week'}
+      - {text: 'Let the ear fast also.', cite: 'CoP 786', page: 256, source: 'cop', note: 'St John Chrysostom'}
+      - {text: 'they help us acquire mastery over our instincts and freedom of heart.', cite: 'CCC 2043', source: 'ccc-p75', note: 'on the days of fasting and abstinence'}
+      - {text: 'processions, the stations of the cross, religious dances, the rosary, medals', cite: 'CCC 1674', source: 'ccc-p58'}
+      - {text: 'the Sunday of the Publican (Tax Collector) and the Pharisee; the Sunday of the Prodigal Son; Meatfare Sunday; and Cheesefare Sunday.', cite: 'CoP 568', page: 189, source: 'cop', part: 'How it starts', east_west: true}
+      - {text: 'Fasting takes hold of the entire being: the body through restraint in food and drink, and the soul through restraint of the passions.', cite: 'CoP 786', page: 255, source: 'cop', part: 'What fasting means', east_west: true}
+      - {text: 'Lent, and each Friday in memory of the death of the Lord', cite: 'CCC 1438', source: 'ccc-p4b', part: 'What fasting means', east_west: true}
+      - {text: 'Let me see my own sins and not judge my brothers and sisters;', cite: 'CoP Daily Prayers', page: 312, source: 'cop', part: 'The East''s Lenten prayer', note: 'Prayer of St Ephrem, said with prostrations', east_west: true}
+    east_west:
+      - 'How it starts: the East counts down with four Sundays before Lent, “the Sunday of the Publican (Tax Collector) and the Pharisee; the Sunday of the Prodigal Son; Meatfare Sunday; and Cheesefare Sunday.” (CoP 568, p. 189) Neither catechism names Ash Wednesday or Clean Monday.'
+      - 'What fasting means: “Fasting takes hold of the entire being: the body through restraint in food and drink, and the soul through restraint of the passions.” (CoP 786, p. 255) The West keeps “Lent, and each Friday in memory of the death of the Lord” (CCC 1438).'
+      - 'The East''s Lenten prayer: “Let me see my own sins and not judge my brothers and sisters;” (Prayer of St Ephrem, said with prostrations) (CoP Daily Prayers, p. 312)'
+
+  - n: 32
+    title: 'Heaven and the Saints'
+    leads: both
+    quotes:
+      - {text: 'To live in heaven is "to be with Christ."', cite: 'CCC 1025', source: 'ccc-p2m'}
+      - {text: 'After confessing "the holy catholic Church," the Apostles'' Creed adds "the communion of saints."', cite: 'CCC 946', source: 'ccc-p2b'}
+      - {text: 'those who are pilgrims on earth, the dead who are being purified, and the blessed in heaven, all together forming one Church;', cite: 'CCC 962', source: 'ccc-p2b'}
+      - {text: 'They do not cease to intercede with the Father for us', cite: 'CCC 956', source: 'ccc-p2b'}
+      - {text: 'They are all living icons of God, witnesses and bearers of the new creation.', cite: 'CoP 310', page: 109, source: 'cop'}
+      - {text: 'The date of the veneration of saints is usually the day of their death, that is, their birth to heaven.', cite: 'CoP 577', page: 193, source: 'cop'}
+      - {text: 'Holy, glorious and all-praiseworthy apostles, prophets, martyrs, and all you saints: pray to God for us sinners.', cite: 'CoP Daily Prayers', page: 312, source: 'cop'}
+      - {text: 'grant rest among the saints, where there is no pain, no sorrow, no mourning, but only life without end.', cite: 'CoP 562', page: 187, source: 'cop', note: 'prayer for the departed'}
