@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "stills": "node scripts/stills.mjs",
     "check": "node scripts/check-quotes.mjs",
+    "check-songs": "node scripts/check-song-quotes.mjs",
     "new": "node scripts/new.mjs",
     "voxels": "node scripts/voxels.mjs",
     "drawings-sync": "node scripts/art-sync.mjs",
