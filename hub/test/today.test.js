@@ -335,3 +335,134 @@ test("Meet first: a fresh kid's Language (2nd grade) and Math (4th grade) plans 
     }
   }
 });
+
+// ───────── the stars rule, per app (data-driven over every app and grade) ─────────
+const rec = (list, stars, t0 = 1000) => ({ levels: Object.fromEntries(list.map((s, i) => [s.id, { plays: 1, done: 1, stars: typeof stars === "function" ? stars(s, i) : stars, at: t0 + i }])) });
+const ids = (arr) => arr.map((s) => s.id);
+const higher = (a, g) => GRADE_LABELS.slice(GRADE_LABELS.indexOf(g) + 1).find((x) => mods[a].stagesFor(x).length);
+// the first undone stage in list order (a "Meet" stage that sits earlier in the list is undone too, so it is the first)
+const firstOpen = (list, saved, a) => list.find((s) => !mods[a].isDone(saved, s.id));
+
+test("starsOf: 0 when not done, the best stars when done, 3 for a done stage that records no stars", () => {
+  for (const a of APPS) {
+    assert.equal(mods[a].starsOf(null, "x"), 0);
+    assert.equal(mods[a].starsOf({ levels: { x: { done: 1, stars: 1 } } }, "x"), 1);
+    assert.equal(mods[a].starsOf({ levels: { x: { done: 1, stars: 0 } } }, "x"), 0); // done, 0 stars: still to practice
+    assert.equal(mods[a].starsOf({ levels: { x: { done: 1 } } }, "x"), 3); // no stars awarded: satisfied
+    assert.equal(mods[a].starsOf({ levels: { x: { done: 0, stars: 0 } } }, "x"), 0);
+  }
+  assert.equal(mods.regroup.starsOf({ stages: { "1-add": { done: 1, stars: 2 } } }, "1-add"), 2); // Regroup's older save
+});
+
+test("starsOf agrees with each app's own star logic, on saves the kit's store really writes", async () => {
+  const m = mem();
+  globalThis.localStorage = m;
+  const S = await import("../../kit/store.js?today-stars");
+  const own = {
+    letters: (await import("../../apps/letters/public/js/reading.js")).starsFor, read: (await import("../../apps/read/public/js/reading.js")).starsFor,
+    spell: (await import("../../apps/spell/public/js/spelling.js")).starsFor, write: (await import("../../apps/write/public/js/writing.js")).starsFor,
+    fractions: (m2 => (x) => m2(x, 0))((await import("../../apps/fractions/public/js/fractions.js")).starsFor),
+    measure: (await import("../../apps/measure/public/js/measure.js")).starsFor, maps: (await import("../../apps/maps/public/js/maps.js")).starsFor,
+    regroup: (m2 => (x) => m2(x, 0))((await import("../../apps/regroup/public/js/math.js")).starsFor),
+    grammar: (await import("../../kit/ui.js")).starsFor, snap: (await import("../../kit/ui.js")).starsFor, doubles: (await import("../../kit/ui.js")).starsFor,
+  };
+  for (const a of APPS) {
+    S.init(TODAY_APPS[a].save);
+    for (const [mistakes, want] of [[0, 3], [2, 2], [9, 1]]) {
+      const st = (a === "fractions" ? (x) => own[a](x) : own[a])(mistakes);
+      if (a !== "fractions") assert.equal(st, want, `${a}: ${mistakes} mistakes`);
+      S.finishLevel(`s-${a}-${mistakes}`, st, null, false);
+    }
+    S.finishLevel(`s-${a}-0`, 1, null, false); // a worse replay keeps the best
+    const saved = JSON.parse(m.getItem(TODAY_APPS[a].save));
+    assert.equal(mods[a].starsOf(saved, `s-${a}-0`), own[a](0));
+    assert.equal(mods[a].starsOf(saved, `s-${a}-2`), own[a](2));
+    assert.equal(mods[a].starsOf(saved, `s-${a}-9`), own[a](9));
+    assert.equal(mods[a].starsOf(saved, `s-${a}-none`), 0);
+  }
+  delete globalThis.localStorage;
+});
+
+test("the rule, for every app and grade: fresh kid → first unfinished (Meet first)", () => {
+  for (const a of APPS) for (const g of GRADE_LABELS) {
+    const list = mods[a].stagesFor(g);
+    if (!list.length) continue;
+    const [p] = pickStages(mods[a], null, g, 1);
+    assert.equal(p.id, firstOpen(list, null, a).id, `${a}/${g}`);
+    assert.deepEqual(p.why, { kind: "new" });
+  }
+});
+
+test("the rule, for every app and grade: all done, some with 1 star → those, lowest stars first, then longest since played", () => {
+  for (const a of APPS) for (const g of GRADE_LABELS) {
+    const list = mods[a].stagesFor(g);
+    if (list.length < 3) continue;
+    // stage 0: 1 star (played recently), stage 1: 0 stars, stage 2: 1 star (played long ago), the rest 3 stars
+    const saved = { levels: Object.fromEntries(list.map((s, i) => [s.id, { plays: 1, done: 1, stars: i === 0 ? 1 : i === 1 ? 0 : i === 2 ? 1 : 3, at: i === 0 ? 900 : i === 2 ? 100 : 500 }])) };
+    const got = pickStages(mods[a], saved, g, 3);
+    assert.deepEqual(ids(got), [list[1].id, list[2].id, list[0].id], `${a}/${g}`);
+    assert.deepEqual(got.map((s) => s.why), [{ kind: "again", stars: 0 }, { kind: "again", stars: 1 }, { kind: "again", stars: 1 }]);
+    // without times it is list order among equals
+    const noTime = { levels: Object.fromEntries(list.map((s, i) => [s.id, { done: 1, stars: i < 2 ? 1 : 3 }])) };
+    assert.deepEqual(ids(pickStages(mods[a], noTime, g, 2)), [list[0].id, list[1].id], `${a}/${g} no times`);
+  }
+});
+
+test("the rule, for every app and grade: every stage at the grade 2+ stars → the next grade up (Meet first), the kid's grade never changes", () => {
+  let moved = 0;
+  for (const a of APPS) for (const g of GRADE_LABELS) {
+    const list = mods[a].stagesFor(g);
+    if (!list.length) continue;
+    const saved = rec(list, (s, i) => (i % 2 ? 2 : 3));
+    // (some apps share stage ids between grades, e.g. Read Aloud's Magic e, so skip any higher grade the saves already finished)
+    const up = GRADE_LABELS.slice(GRADE_LABELS.indexOf(g) + 1).find((x) => mods[a].stagesFor(x).some((s) => !mods[a].isDone(saved, s.id)));
+    const got = pickStages(mods[a], saved, g, 1);
+    if (up) {
+      moved++;
+      const upList = mods[a].stagesFor(up);
+      assert.equal(got[0].id, firstOpen(upList, saved, a).id, `${a}/${g} → ${up}`);
+      assert.deepEqual(got[0].why, { kind: "next", grade: up });
+    } else { // nothing above: replays the fewest stars / oldest at its own grade
+      assert.ok(list.some((s) => s.id === got[0].id), `${a}/${g} replays its own`);
+      assert.equal(got[0].why.kind, "again");
+    }
+  }
+  assert.ok(moved >= 10, "several apps really have a next grade");
+});
+
+test("the rule: a 1-star stage keeps the app at the kid's grade even if the next grade is open; at the next grade the same rule applies", () => {
+  const list = mods.grammar.stagesFor("1"), up = mods.grammar.stagesFor("2");
+  const saved = rec(list, (s, i) => (i === 0 ? 1 : 3));
+  assert.equal(pickStages(mods.grammar, saved, "1", 1)[0].id, list[0].id);
+  const all3 = rec(list, 3);
+  assert.equal(pickStages(mods.grammar, all3, "1", 1)[0].id, firstOpen(up, all3, "grammar").id);
+  // the next grade fully done with a 1-star: that stage comes, labelled with its grade
+  const both = { levels: { ...all3.levels, ...rec(up, (s, i) => (i === 1 ? 1 : 3)).levels } };
+  const p = pickStages(mods.grammar, both, "1", 1)[0];
+  assert.equal(p.id, up[1].id);
+  assert.deepEqual(p.why, { kind: "again", stars: 1, grade: "2" });
+});
+
+test("the rule: stages that record no stars count as satisfied, so they don't block moving up", () => {
+  const list = mods.grammar.stagesFor("1"), up = mods.grammar.stagesFor("2");
+  const saved = { levels: Object.fromEntries(list.map((s) => [s.id, { done: 1 }])) };
+  assert.equal(pickStages(mods.grammar, saved, "1", 1)[0].id, firstOpen(up, saved, "grammar").id);
+});
+
+test("the rule: everything at every grade 2+ stars → the fewest stars, then oldest, at the kid's own grade", () => {
+  const list = mods.grammar.stagesFor("3"); // the top grade of Grammar
+  const saved = { levels: Object.fromEntries(list.map((s, i) => [s.id, { done: 1, stars: i === 3 ? 2 : 3, at: 100 + i }])) };
+  assert.equal(pickStages(mods.grammar, saved, "3", 1)[0].id, list[3].id);
+  assert.deepEqual(pickStages(mods.grammar, saved, "3", 1)[0].why, { kind: "again", stars: 2 });
+});
+
+test("plans carry each step's why, per app, so one app can move up while another practises", () => {
+  const read = mods.read.stagesFor("2"), gram = mods.grammar.stagesFor("2");
+  const saved = { read: rec(read, 3), grammar: rec(gram, (s, i) => (i === 0 ? 1 : 3)) };
+  const p = pickPlan({ track: "language", grade: "2", modules: REAL, saved });
+  const by = Object.fromEntries(p.steps.map((s) => [s.app, s]));
+  assert.deepEqual(by.read.why, { kind: "next", grade: "3" });
+  assert.deepEqual(by.grammar.why, { kind: "again", stars: 1 });
+  assert.deepEqual(by.spell.why, { kind: "new" });
+  assert.equal(readPlan({ getItem: () => JSON.stringify(p) }).steps.length, p.steps.length); // the saved plan still reads fine
+});

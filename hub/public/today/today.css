@@ -70,3 +70,4 @@ main { max-width: 760px; margin: 0 auto; padding: 8px 14px 40px; }
   .party .sticker { background: #1c2b45; }
   .actions .go.plain { --c: #1c2b45; }
 }
+.steps small.why { margin-top: 2px; font-size: .78rem; font-weight: 800; color: color-mix(in srgb, var(--c) 70%, var(--muted)); }

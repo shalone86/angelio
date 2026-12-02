@@ -46,6 +46,10 @@ async function loadApps(grade) {
   }));
 }
 const plans = (grade) => Object.fromEntries(Object.keys(TRACKS).map((t) => [t, pickPlan({ track: t, grade, date: dateKey(), modules, saved: saves })]));
+const star = (n) => "★".repeat(n) + "☆".repeat(3 - n);
+/** A small, kind line for parents on why this stage is here: "New", "Practice again ★☆☆", "Next grade: Grade 4". */
+const gname = (g) => { const n = gradeName(g); return n.charAt(0).toUpperCase() + n.slice(1); };
+const whyText = (w) => (!w ? "" : w.kind === "next" ? `Next grade: ${gname(w.grade)}` : w.kind === "again" ? `Practice again ${star(Math.max(0, Math.min(3, w.stars | 0)))}${w.grade ? ` · ${gname(w.grade)}` : ""}` : "New");
 const join = (names) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`);
 
 // ───────── screens ─────────
@@ -65,7 +69,7 @@ async function home() {
     return `<section class="lesson ${t}" aria-label="${T.title} lesson">
       <div class="lesson-head"><span class="em" aria-hidden="true">${T.emoji}</span><h2>${T.title}</h2>${done.includes(t) ? `<span class="done-badge">✔ Done today</span>` : ""}
         <button class="hear-card" data-hear="${t}" aria-label="Read the ${T.title} lesson to me">🔊</button></div>
-      <ol class="steps">${p.steps.map((s) => `<li><span class="ic" aria-hidden="true">${TODAY_APPS[s.app].emoji}</span><span><b>${esc(TODAY_APPS[s.app].name)}</b><small>${esc(s.title)}</small></span></li>`).join("")}</ol>
+      <ol class="steps">${p.steps.map((s) => `<li><span class="ic" aria-hidden="true">${TODAY_APPS[s.app].emoji}</span><span><b>${esc(TODAY_APPS[s.app].name)}</b><small>${esc(s.title)}</small>${s.why ? `<small class="why" data-why="${esc(s.why.kind)}">${esc(whyText(s.why))}</small>` : ""}</span></li>`).join("")}</ol>
       <button class="go" data-start="${t}">▶ Start ${T.title}</button></section>`;
   };
   const sayCard = (t) => ps[t] ? `${TRACKS[t].title}: ${join(ps[t].steps.map((s) => TODAY_APPS[s.app].say))}.` : "";

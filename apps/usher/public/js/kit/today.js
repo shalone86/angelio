@@ -2,8 +2,8 @@
 // for math, for the kid's grade. It adds no questions: every step is a stage the app already has.
 //
 // How it works. Each app that can be in a plan has a tiny js/today.js: stagesFor(grade) (its stages for a grade label,
-// in order) and isDone(saved, id) (reads its own save). The hub page (angelio.org/today/) loads those by URL, picks the
-// first unfinished stage per app (pickPlan), and keeps the running plan in sessionStorage "angelio:today":
+// in order), isDone(saved, id) and starsOf(saved, id) (0 to 3; read its own save). The hub page (angelio.org/today/) loads those by URL, picks per app (pickPlan: first unfinished at the kid's grade, then
+// stages under 2 stars, then the next grade up; see pickStages), and keeps the running plan in sessionStorage "angelio:today":
 //   { track, grade, steps: [{ app, stage, title }], i }
 // A plan only counts while the page you are on is step i (todayStep): the app opens that stage by its normal
 // "#/play/<id>" address, and when it finishes, the finish screen's Next button comes from todayNext() (the next app's
@@ -67,6 +67,13 @@ export const appsFor = (track, label) => (TRACKS[track]?.order ?? []).filter((a)
 const levelsOf = (saved) => saved?.levels ?? saved?.stages ?? {}; // Regroup's older saves called them "stages"
 /** Has this stage been finished at least once? (every app's save is the kit's store: levels[id] = { plays, done, stars, at }) */
 export const doneIn = (saved, id) => { const p = levelsOf(saved)[id]; return !!p && (p.done > 0 || p.stars > 0); };
+/** The best stars (0 to 3) on a stage. 0 = not done yet (or done with 0 stars). A done stage whose record carries no stars at all
+ *  (one that doesn't award them) counts as 3, so it never holds the kid back from the next grade. */
+export const starsIn = (saved, id) => {
+  if (!doneIn(saved, id)) return 0;
+  const n = levelsOf(saved)[id].stars;
+  return typeof n === "number" && Number.isFinite(n) ? Math.max(0, Math.min(3, Math.round(n))) : 3;
+};
 const playedAt = (saved, id) => Number(levelsOf(saved)[id]?.at) || 0;
 
 // ───────── picking ─────────
@@ -87,32 +94,41 @@ export function seeded(str) {
 export const dateKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 /**
- * The stages one app contributes: the first `n` unfinished stages at the kid's grade; if all are done, the next grade up
- * that has an unfinished one; if everything is done, the oldest-played ones again. `mod` = { stagesFor, isDone }.
+ * The stages one app contributes, by the owner's rule (the kid's own grade never changes; the app moves up a grade):
+ *  1. the first unfinished stages at the kid's grade (a "Meet" stage first);
+ *  2. if all are done: stages with fewer than 2 stars, fewest stars first, then the longest since played (list order if no time);
+ *  3. only when every stage at the grade has 2+ stars does the app go to the next grade's stages, with the same rule there;
+ *  4. when everything the app has is 2+ stars: the stage with the fewest stars / oldest again.
+ * `mod` = { stagesFor, isDone, starsOf? } (an app's js/today.js). Each pick is { id, title, intro?, why }, where why is
+ * { kind: "new" | "again" | "next", stars?, grade? } so the page can say, kindly, why it was chosen.
  */
 export function pickStages(mod, saved, grade, n = 1) {
-  const own = mod.stagesFor(grade) ?? [];
-  const open = (list) => list.filter((s) => !mod.isDone(saved, s.id));
-  let src = own;
-  let pool = open(own);
-  if (!pool.length) {
-    for (const g of GRADE_LABELS.slice(GRADE_LABELS.indexOf(grade) + 1)) {
-      src = mod.stagesFor(g) ?? [];
-      pool = open(src);
-      if (pool.length) break;
+  const stars = (id) => (mod.starsOf ? mod.starsOf(saved, id) : mod.isDone(saved, id) ? 3 : 0);
+  const withWhy = (s, why) => ({ ...s, why });
+  const meetFirst = (src, pool, why) => {
+    // Meet-first rule: a stage never comes before an intro ("Meet …") that sits earlier in the app's list and isn't done yet.
+    const picked = [];
+    for (const s of pool) {
+      if (picked.length >= n) break;
+      const at = src.findIndex((x) => x.id === s.id);
+      const intro = src.slice(0, Math.max(0, at)).find((x) => isIntro(x) && !mod.isDone(saved, x.id) && !picked.some((p) => p.id === x.id));
+      const take = intro ?? s;
+      if (!picked.some((x) => x.id === take.id)) picked.push(take);
     }
+    return picked.map((s) => withWhy(s, why));
+  };
+  const again = (list) => list.map((s, i) => ({ s, i, st: stars(s.id) })).sort((a, b) => a.st - b.st || playedAt(saved, a.s.id) - playedAt(saved, b.s.id) || a.i - b.i);
+  const own = mod.stagesFor(grade) ?? [];
+  for (const g of GRADE_LABELS.slice(GRADE_LABELS.indexOf(grade))) {
+    const src = g === grade ? own : mod.stagesFor(g) ?? [];
+    if (!src.length) continue;
+    const next = g === grade ? null : g;
+    const open = src.filter((s) => !mod.isDone(saved, s.id));
+    if (open.length) return meetFirst(src, open, next ? { kind: "next", grade: next } : { kind: "new" });
+    const weak = again(src).filter((x) => x.st < 2);
+    if (weak.length) return weak.slice(0, n).map((x) => withWhy(x.s, { kind: "again", stars: x.st, ...(next ? { grade: next } : {}) }));
   }
-  if (!pool.length) { src = own; pool = own.map((s, i) => ({ s, i })).sort((a, b) => playedAt(saved, a.s.id) - playedAt(saved, b.s.id) || a.i - b.i).map((x) => x.s); }
-  // Meet-first rule: a stage never comes before an intro ("Meet …") that sits earlier in the app's list and isn't done yet.
-  const picked = [];
-  for (const s of pool) {
-    if (picked.length >= n) break;
-    const at = src.findIndex((x) => x.id === s.id);
-    const intro = src.slice(0, Math.max(0, at)).find((x) => isIntro(x) && !mod.isDone(saved, x.id) && !picked.some((p) => p.id === x.id));
-    const take = intro ?? s;
-    if (!picked.some((x) => x.id === take.id)) picked.push(take);
-  }
-  return picked;
+  return again(own).slice(0, n).map((x) => withWhy(x.s, { kind: "again", stars: x.st }));
 }
 
 /** How many stages each app gives, so every track is about 3 to 4 steps. */
@@ -121,7 +137,7 @@ const MATH_APPS = 3;
 
 /**
  * Today's plan: { track, grade, steps: [{ app, stage, title }], i: 0 }, or null when nothing fits.
- * modules = { app: { stagesFor, isDone } } (the apps' js/today.js), saved = { app: that app's parsed save }.
+ * modules = { app: { stagesFor, isDone, starsOf } } (the apps' js/today.js), saved = { app: that app's parsed save }.
  * Language uses every language app that has stages for the grade; Math uses 3 of the grade's apps, which ones depends on the date.
  */
 export function pickPlan({ track, grade, date = dateKey(), modules, saved = {} }) {
@@ -133,7 +149,7 @@ export function pickPlan({ track, grade, date = dateKey(), modules, saved = {} }
     apps = keyed.slice(0, MATH_APPS).map((x) => x[1]);
   }
   const n = perApp(apps.length);
-  const steps = apps.flatMap((app) => pickStages(modules[app], saved[app] ?? null, grade, n).map((s) => ({ app, stage: s.id, title: s.title })));
+  const steps = apps.flatMap((app) => pickStages(modules[app], saved[app] ?? null, grade, n).map((s) => ({ app, stage: s.id, title: s.title, why: s.why })));
   return steps.length ? { track, grade, steps, i: 0 } : null;
 }
 

@@ -1,7 +1,7 @@
 // Today's Lesson (angelio.org/today/): the stages this app can offer for a grade, and which are done. The hub loads this by URL.
 // Grade labels ("PreK", "K", "1" … "5") are mapped to this app's own grade ids by the one table in kit/today.js.
 // Fraction Feast has stages for grades 1 to 5, so that table needs `fractions: { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 }`.
-import { appGrade, doneIn } from "./kit/today.js";
+import { appGrade, doneIn, starsIn } from "./kit/today.js";
 import { STAGES } from "./fractions.js";
 
 /** A few words for the hub's skill search, for the stages whose title alone wouldn't find them. */
@@ -36,3 +36,5 @@ export function stagesFor(grade) {
 }
 /** Has the kid finished this stage? Reads this app's own save ("fractions:v1"). */
 export const isDone = (saved, id) => doneIn(saved, id);
+/** Best stars on this stage, 0 to 3 (0 = not done yet). Stars are saved by the kit's store: levels[id].stars. */
+export const starsOf = (saved, id) => starsIn(saved, id);
