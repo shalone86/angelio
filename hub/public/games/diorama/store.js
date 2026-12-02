@@ -2,7 +2,7 @@
 // Pure ES module with injectable `store` (localStorage-compatible) so unit tests run cleanly in Node.
 
 import { bellsSpend, deviceId } from "../../js/sync-merge.js";
-import { GRID, BOX_COST, BASES, PIECES, STARTER_IDS, pieceById, baseById } from "./catalog.js";
+import { GRID, BOX_COST, boxCostFor, BASES, PIECES, STARTER_IDS, pieceById, baseById } from "./catalog.js";
 
 export const BELLS_KEY = "angelio:bells";
 export const DIORAMA_KEY = "angelio:diorama";
@@ -50,6 +50,7 @@ export function defaultDiorama(bases = BASES) {
     unlocked: [...STARTER_IDS],
     unlockedBases,
     welcomeClaimed: false,
+    opened: 0,
     tourSeen: false,
     base: start,
     views: { [start]: 1 },
@@ -126,6 +127,7 @@ export function loadDiorama(store = null, bases = BASES) {
     unlocked: [...unlockedSet],
     unlockedBases: [...unlockedBaseSet],
     welcomeClaimed: !!raw.welcomeClaimed,
+    opened: clampInt(raw.opened),
     tourSeen: raw.tourSeen === undefined ? !!raw.welcomeClaimed : !!raw.tourSeen,
     base,
     views,
@@ -154,13 +156,25 @@ export const lockedRewards = (state, bases = BASES) => [
   ...lockedBases(state, bases).map((b) => ({ kind: "base", item: b, weight: BASE_WEIGHT[b.rarity] ?? 3 })),
 ];
 
+/** Paid boxes this kid has opened. Stored as `opened`, but never less than what the unlocks prove (extras unlocked minus the welcome box),
+ * so a save that lost the number, or a synced newer-wins copy from another device, still prices the next box sensibly. */
+export function boxesOpened(state, bases = BASES) {
+  const extraPieces = (state?.unlocked ?? []).filter((id) => !STARTER_IDS.includes(id)).length;
+  const starters = new Set(starterBases(bases));
+  const extraBases = (state?.unlockedBases ?? []).filter((id) => !starters.has(id)).length;
+  const proven = Math.max(0, extraPieces + extraBases - (state?.welcomeClaimed ? 1 : 0));
+  return Math.max(clampInt(state?.opened), proven);
+}
+export const nextBoxCost = (state, bases = BASES) => boxCostFor(boxesOpened(state, bases));
+
 export function canOpenBox(bellsState, dioramaState, bases = BASES) {
   const rewards = lockedRewards(dioramaState, bases);
-  if (!rewards.length) return { ok: false, free: false, cost: BOX_COST, remaining: 0, need: 0, reason: "complete" };
+  const cost = nextBoxCost(dioramaState, bases);
+  if (!rewards.length) return { ok: false, free: false, cost, remaining: 0, need: 0, reason: "complete" };
   if (!dioramaState?.welcomeClaimed) return { ok: true, free: true, cost: 0, remaining: rewards.length, need: 0, reason: "welcome" };
   const bells = clampInt(bellsState?.bells);
-  if (bells >= BOX_COST) return { ok: true, free: false, cost: BOX_COST, remaining: rewards.length, need: 0, reason: "bells" };
-  return { ok: false, free: false, cost: BOX_COST, remaining: rewards.length, need: BOX_COST - bells, reason: "need-bells" };
+  if (bells >= cost) return { ok: true, free: false, cost, remaining: rewards.length, need: 0, reason: "bells" };
+  return { ok: false, free: false, cost, remaining: rewards.length, need: cost - bells, reason: "need-bells" };
 }
 
 const clonePlaced = (placed, bases = BASES) => {
@@ -187,7 +201,7 @@ export function openPrizeBox(bellsState, dioramaState, rng = Math.random, bases 
 
   const nextBells = check.free
     ? { bells: clampInt(bellsState?.bells), earned: clampInt(bellsState?.earned), spent: clampInt(bellsState?.spent), ...(bellsState?.l ? { l: bellsState.l } : {}) }
-    : bellsSpend(bellsState, deviceId(), BOX_COST); // keeps this device's ledger (kit/sync-merge.js) so sync can't lose or double the spend
+    : bellsSpend(bellsState, deviceId(), check.cost); // keeps this device's ledger (kit/sync-merge.js) so sync can't lose or double the spend
 
   const placed = clonePlaced(dioramaState.placed, bases);
   const nextUnlocked = [...(dioramaState.unlocked ?? STARTER_IDS)];
@@ -205,6 +219,7 @@ export function openPrizeBox(bellsState, dioramaState, rng = Math.random, bases 
     unlocked: nextUnlocked,
     unlockedBases: nextBases,
     welcomeClaimed: true,
+    opened: check.free ? boxesOpened(dioramaState, bases) : boxesOpened(dioramaState, bases) + 1,
     tourSeen: !!dioramaState.tourSeen,
     base: dioramaState.base,
     views: { ...(dioramaState.views ?? {}) },

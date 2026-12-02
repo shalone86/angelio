@@ -57,7 +57,7 @@ test("two devices: earn, spend, sync twice both ways → identical, balance righ
   A.setItem("grammar:v1", save({ s1: { plays: 3, done: 3, stars: 3 } }));
   globalThis.localStorage = B;
   try {
-    const spend = openPrizeBox(loadBells(B), { ...loadDiorama(B), welcomeClaimed: true }, () => 0.5);
+    const spend = openPrizeBox(loadBells(B), { ...loadDiorama(B), welcomeClaimed: true, opened: 5 }, () => 0.5);
     assert.equal(spend.ok, true);
     B.setItem("angelio:bells", JSON.stringify(spend.bells));
   } finally { delete globalThis.localStorage; }

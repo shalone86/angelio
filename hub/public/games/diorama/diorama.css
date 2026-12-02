@@ -393,3 +393,12 @@ button, a { font: inherit; color: inherit; }
 .tour-skip { background: var(--soft, #eaf3ff); color: #2a6db3; border: 1.5px solid var(--border, #cfe0f5) !important; }
 @media (prefers-color-scheme: dark) { .tour-bubble { background: #1c2b45; } .tour-text { color: #e8f1ff; } }
 @media (prefers-reduced-motion: reduce) { .tour-hand { transition: none; } .tour-hand.tap .tour-finger, .tour-hand.tap .tour-ripple { animation: none; } }
+
+/* Herd count: a big number pops over the tabletop for a moment */
+.count-bubble { position: absolute; z-index: 15; left: 50%; top: 14%; transform: translateX(-50%); min-width: 76px; padding: 6px 22px;
+  border-radius: 99px; background: #fff; border: 3px solid var(--teal, #16a374); box-shadow: 0 6px 18px rgb(24 49 83 / .25);
+  font: 800 2.4rem/1.1 "Baloo 2", Nunito, sans-serif; color: #12315a; text-align: center; pointer-events: none; }
+.count-bubble[hidden] { display: none; }
+.count-bubble.pop { animation: countPop .5s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes countPop { 0% { transform: translateX(-50%) scale(.3); opacity: 0; } 100% { transform: translateX(-50%) scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .count-bubble.pop { animation: none; } }
