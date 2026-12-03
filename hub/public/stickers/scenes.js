@@ -1,4 +1,5 @@
 import { MORE_SCENES, MORE_PROPS } from "./scenes-more.js";
+import { GROW_SCENES, GROW_PROPS } from "./scenes-600.js";
 // Sticker World playsets: each is a little scene (SVG) that unlocks as kids earn stickers.
 // Points: a giant sticker counts 2, a mini sticker 1.
 
@@ -103,5 +104,5 @@ const BASE_PROPS = [
   { need: 22, items: ["🚀", "🛸", "🐉", "👑"] },
 ];
 
-export const SCENES = [...BASE_SCENES, ...MORE_SCENES].sort((a, b) => a.need - b.need);
-export const PROPS = [...BASE_PROPS, ...MORE_PROPS].sort((a, b) => a.need - b.need);
+export const SCENES = [...BASE_SCENES, ...MORE_SCENES, ...GROW_SCENES].sort((a, b) => a.need - b.need);
+export const PROPS = [...BASE_PROPS, ...MORE_PROPS, ...GROW_PROPS].sort((a, b) => a.need - b.need);
