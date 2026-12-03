@@ -42,9 +42,17 @@ export function clipUrl(index, sentence, want = local("angelio:voice") || "f", c
 /**
  * The narrator. say(text) reads it sentence by sentence and resolves when it's done (or stopped); stop() ends it.
  * opts.online: false to use only the device voice (the preview page off angelio.org).
+ * opts.onSilent(): called when nothing could be heard (no voice on this device, or it wouldn't start), so the page can
+ * say so; opts.onSound(): called when a line starts playing.
  */
-export function jesseVoice({ online = true } = {}) {
+export function jesseVoice({ online = true, onSilent = () => {}, onSound = () => {} } = {}) {
   let index = null, run = 0;
+  const synth = typeof speechSynthesis !== "undefined" ? speechSynthesis : null;
+  let voices = [];
+  const loadVoices = () => { try { voices = synth.getVoices() || []; } catch { /* none */ } };
+  if (synth) { loadVoices(); try { synth.addEventListener?.("voiceschanged", loadVoices); } catch { /* old */ } } // they load late on phones
+  const english = () => voices.find((v) => /^en[-_]US/i.test(v.lang) && v.localService) || voices.find((v) => /^en/i.test(v.lang));
+  const keep = new Set(); // phones drop an utterance's events if nothing holds it
   const player = typeof Audio !== "undefined" ? new Audio() : null;
   if (online && typeof fetch !== "undefined") {
     const code = local("angelio:code");
@@ -58,16 +66,24 @@ export function jesseVoice({ online = true } = {}) {
     player.onended = player.onpause = done;
     player.onerror = () => { done(); rej(new Error("clip")); };
     player.src = url;
-    player.play().catch((e) => { done(); rej(e); });
+    player.play().then(() => onSound()).catch((e) => { done(); rej(e); });
   });
+  // the device's own voice. Started straight from the tap (no await before it), or phones won't let it speak.
   const device = (text) => new Promise((res) => {
-    try {
-      const u = new SpeechSynthesisUtterance(text);
-      u.rate = 0.95; u.pitch = 1.05;
-      const t = setTimeout(res, 2500 + text.length * 120);
-      u.onend = u.onerror = () => { clearTimeout(t); res(); };
-      speechSynthesis.speak(u);
-    } catch { res(); }
+    if (!synth || typeof SpeechSynthesisUtterance === "undefined") { onSilent(); return res("silent"); }
+    let started = false;
+    const u = new SpeechSynthesisUtterance(text);
+    const end = (how) => { clearTimeout(t); clearTimeout(check); keep.delete(u); res(how); };
+    u.lang = "en-US"; u.rate = 0.95; u.pitch = 1.05;
+    const v = english(); if (v) u.voice = v;
+    u.onstart = () => { started = true; onSound(); };
+    u.onend = () => end();
+    u.onerror = (e) => { if (/interrupted|canceled/.test(e?.error ?? "")) return end(); onSilent(); end("silent"); };
+    const t = setTimeout(() => end(), 2500 + text.length * 120);
+    // nothing after a few seconds: this device isn't speaking (no voice installed, or the page isn't allowed to)
+    const check = setTimeout(() => { if (!started && !synth.speaking) { onSilent(); try { synth.cancel(); } catch { /* fine */ } end("silent"); } }, 3000);
+    keep.add(u);
+    try { synth.resume(); synth.speak(u); } catch { onSilent(); end("silent"); }
   });
   let serverOk = online, unlocked = false;
   // Phones only let a page speak after a tap: the first say() comes from a tap, so it wakes both voices up at once
@@ -75,7 +91,7 @@ export function jesseVoice({ online = true } = {}) {
   function unlock() {
     if (unlocked) return;
     unlocked = true;
-    try { speechSynthesis.speak(new SpeechSynthesisUtterance(" ")); } catch { /* no voice */ }
+    try { if (synth && online) synth.speak(new SpeechSynthesisUtterance(" ")); } catch { /* no voice */ }
     try { if (player) { player.muted = true; player.src = SILENCE; player.play().then(() => { player.pause(); player.muted = false; }, () => { player.muted = false; }); } } catch { /* fine */ }
   }
   async function sayOne(s, id) {
@@ -91,18 +107,19 @@ export function jesseVoice({ online = true } = {}) {
         await play(url); return;
       } catch { serverOk = false; }
     }
-    if (id === run) await device(s);
+    return id === run ? device(s) : undefined;
   }
   return {
     async say(text) {
       const id = ++run;
       this.stop(false); unlock();
-      for (const s of sentences(text)) { if (id !== run) return; await sayOne(s, id); }
+      // (once the device voice can't be heard, the rest of this text isn't tried: the page says why instead)
+      for (const s of sentences(text)) { if (id !== run || (await sayOne(s, id)) === "silent") return; }
     },
     stop(bump = true) {
       if (bump) run++;
       try { if (player && !player.paused) player.pause(); } catch { /* ignore */ }
-      try { speechSynthesis.cancel(); } catch { /* no voice */ }
+      try { if (synth && (synth.speaking || synth.pending)) synth.cancel(); } catch { /* no voice */ }
     },
   };
 }

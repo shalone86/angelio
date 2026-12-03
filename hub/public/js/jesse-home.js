@@ -22,10 +22,14 @@ export async function startJesse() {
   const ui = {
     stage: $("jesse-stage"), status: $("jesse-status"), card: $("jesse-card"), cardName: $("jesse-name"), cardRef: $("jesse-ref"),
     cardLine: $("jesse-line"), cardJesus: $("jesse-jesus"), cardSay: $("jesse-say"), watchBtn: $("jesse-watch"), skipBtn: $("jesse-skip"),
-    hint: $("jesse-hint"), caption: $("jesse-caption"), openBtn: $("jesse-open"), hangBtn: $("jesse-hang"),
+    hint: $("jesse-hint"), caption: $("jesse-caption"), soundHint: $("jesse-nosound"), openBtn: $("jesse-open"), hangBtn: $("jesse-hang"),
   };
   // read aloud in the family's recorded voices (the same pick as the games), the computer voice only for the rest
-  const voice = jesseVoice();
+  // (and a note on the tree when this device can't play sound at all)
+  const voice = jesseVoice({
+    onSilent: () => { if (ui.soundHint) ui.soundHint.hidden = false; },
+    onSound: () => { if (ui.soundHint) ui.soundHint.hidden = true; },
+  });
   ui.speak = (text) => voice.say(text);
   ui.hush = () => voice.stop();
   ui.status.textContent = statusLine(info, save);

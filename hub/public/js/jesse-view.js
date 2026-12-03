@@ -42,12 +42,13 @@ function parts(ui) {
   if (!ui.skipBtn) { ui.skipBtn = make("button", "jesse-skip", "Skip ⏭", ui.stage); ui.skipBtn.type = "button"; ui.skipBtn.hidden = true; }
   if (!ui.hint) ui.hint = make("p", "jesse-hint", "Drag to turn the tree. Pinch to zoom.", ui.stage);
   if (!ui.caption) ui.caption = make("p", "jesse-caption", "", ui.stage); // the day's name on the scene while it plays
+  if (!ui.soundHint) { ui.soundHint = make("p", "jesse-nosound", "🔇 No sound here. Turn the volume up, or open this page in your web browser.", ui.stage); ui.soundHint.hidden = true; }
   return ui;
 }
 
 /**
  * Show the tree in `ui.stage` (a sized box). ui: {stage, status, card, cardName, cardRef, cardLine, cardSay, openBtn,
- * hangBtn} and, if the page has them, {cardJesus, watchBtn, skipBtn, hint, caption}; ui.speak(text) → Promise (done speaking)
+ * hangBtn} and, if the page has them, {cardJesus, watchBtn, skipBtn, hint, caption, soundHint}; ui.speak(text) → Promise (done speaking)
  * and ui.hush() read aloud (without them the card's 🔊 is clicked, for a page that reads [data-say]).
  * info from jesseDay; save from cleanSave; store(save) keeps it.
  */
@@ -236,6 +237,12 @@ export async function mountJesseTree(ui, info, save, store) {
     resize(); await fade(1); refresh();
   }
   ui.skipBtn.addEventListener("click", () => { if (story) { hush(); story.done(); } });
+  /** A tap on an ornament already on the tree: its card and story again (spoken from inside the tap). */
+  function revisit(id) {
+    if (story || busy) return;
+    const spoken = showCard(id, true);
+    if (SCENES[id]) playStory(id, spoken);
+  }
   ui.watchBtn.addEventListener("click", () => {
     if (story || busy || !cardId) return;
     const id = cardId;
@@ -280,10 +287,25 @@ export async function mountJesseTree(ui, info, save, store) {
     if (hand.length) holdNext(); else refresh();
   }
 
-  // pointing: drag to turn, pinch to zoom; tap a box, tap the tree to hang, drag a hung ornament, tap one to hear it
+  // pointing: drag to turn, pinch to zoom; tap a box, tap the tree to hang, drag a hung ornament, tap one to see its
+  // story again
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   const point = (e) => { const r = renderer.domElement.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera); return r; };
   const hitOf = (list) => ray.intersectObjects(list.map((g) => g.userData.hit), false)[0]?.object;
+  /** The hung ornament under the finger: the one it touches, else the nearest on screen within a fingertip of it. */
+  function hungUnder(e) {
+    const r = point(e), list = [...hung.values()], h = hitOf(list);
+    if (h) return list.find((g) => g.userData.hit === h);
+    const px = e.clientX - r.left, py = e.clientY - r.top, reach = Math.max(28, r.width * 0.06);
+    let best = null, bestD = reach;
+    for (const g of list) {
+      const q = g.position.clone().project(camera);
+      if (q.z > 1) continue; // behind the camera
+      const d = Math.hypot(((q.x + 1) / 2) * r.width - px, ((1 - q.y) / 2) * r.height - py);
+      if (d < bestD) { bestD = d; best = g; }
+    }
+    return best;
+  }
   /** The free spot under the finger: the nearest to the camera among those within reach of the pointer on screen. */
   function spotUnder(e, except) {
     const r = point(e), px = e.clientX - r.left, py = e.clientY - r.top, reach = Math.max(36, r.width * 0.07);
@@ -316,9 +338,8 @@ export async function mountJesseTree(ui, info, save, store) {
     }
     down = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, moved: false };
     if (held || busy) return;
-    point(e);
-    const h = hitOf([...hung.values()]);
-    if (h) { const g = [...hung.values()].find((x) => x.userData.hit === h); dragging = { g, home: g.position.clone() }; }
+    const g = hungUnder(e);
+    if (g) dragging = { g, home: g.position.clone() };
   });
   el.addEventListener("pointermove", (e) => {
     if (!pointers.has(e.pointerId)) return;
@@ -329,7 +350,7 @@ export async function mountJesseTree(ui, info, save, store) {
       pinch = d; return;
     }
     if (!down) return;
-    if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8) down.moved = true;
+    if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 10) down.moved = true; // a finger wobbles a little on a tap
     if (dragging) { if (down.moved) { const s = spotUnder(e, dragging.g.userData.id); if (s) { dragging.g.position.copy(s); kick(); } } return; }
     if (down.moved) {
       const w = el.getBoundingClientRect().width || 600;
@@ -348,7 +369,7 @@ export async function mountJesseTree(ui, info, save, store) {
     if (dragging) {
       const { g, home } = dragging; dragging = null;
       if (d.moved) { save = hang(save, g.userData.id, [g.position.x, g.position.y, g.position.z]); store(save); }
-      else { g.position.copy(home); showCard(g.userData.id, true); }
+      else { g.position.copy(home); revisit(g.userData.id); }
       kick(); return;
     }
     if (d.moved || e.type === "pointercancel" || story) return; // that was a turn
