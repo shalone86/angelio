@@ -109,3 +109,10 @@ test("the shared module: sides by screen half, tallies, the 'together' summary (
   assert.equal(takeTogether(), false);
   armTogether(); assert.equal(takeTogether(), true); assert.equal(takeTogether(), false); // one round only
 });
+
+test("the other side's taps do nothing, quietly: no 'your friend's' message in the app", async () => {
+  const { readFileSync } = await import("node:fs");
+  const app = readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
+  assert.ok(!/friend/i.test(app));
+  assert.ok(/r\.type === "other-side"\) return false/.test(app));
+});
