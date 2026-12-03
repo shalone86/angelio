@@ -79,9 +79,10 @@ export function jesseVoice({ online = true, onSilent = () => {}, onSound = () =>
     u.onstart = () => { started = true; onSound(); };
     u.onend = () => end();
     u.onerror = (e) => { if (/interrupted|canceled/.test(e?.error ?? "")) return end(); onSilent(); end("silent"); };
-    const t = setTimeout(() => end(), 2500 + text.length * 120);
+    const t = setTimeout(() => end(), 5000 + text.length * 120); // (after the check below)
     // nothing after a few seconds: this device isn't speaking (no voice installed, or the page isn't allowed to)
-    const check = setTimeout(() => { if (!started && !synth.speaking) { onSilent(); try { synth.cancel(); } catch { /* fine */ } end("silent"); } }, 3000);
+    // (a voice stuck "speaking" with nothing coming out counts too: it happens in desktop browsers)
+    const check = setTimeout(() => { if (!started) { onSilent(); try { synth.cancel(); } catch { /* fine */ } end("silent"); } }, 4000);
     keep.add(u);
     try { synth.resume(); synth.speak(u); } catch { onSilent(); end("silent"); }
   });

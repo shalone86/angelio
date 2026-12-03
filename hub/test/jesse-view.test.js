@@ -97,9 +97,14 @@ test("the device voice starts inside the tap, and a device that can't speak says
   const t0 = Date.now();
   await jesseVoice({ online: false, onSilent: () => silent++ }).say("Noah. God told Noah to build an ark.");
   assert.equal(silent, 1); assert.deepEqual(spoken, ["Noah."], "it stops trying after the first line");
-  assert.ok(Date.now() - t0 < 4000);
+  assert.ok(Date.now() - t0 < 5500);
+  // a voice stuck "speaking" that never starts the line
+  globalThis.speechSynthesis.speaking = true;
+  await jesseVoice({ online: false, onSilent: () => silent++ }).say("Noah.");
+  assert.equal(silent, 2);
+  globalThis.speechSynthesis.speaking = false;
   // no voice at all
   delete globalThis.speechSynthesis;
   await jesseVoice({ online: false, onSilent: () => silent++ }).say("Noah.");
-  assert.equal(silent, 2);
+  assert.equal(silent, 3);
 });
