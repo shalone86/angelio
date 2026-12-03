@@ -1,6 +1,6 @@
 {
- "source": "https://kids.methodiusmedia.com",
- "built": "2026-11-16",
+ "source": "Angelio Studio",
+ "built": "2026-12-02",
  "courses": [
   {
    "id": "intro-to-byzantine-rite",
@@ -4443,7 +4443,6 @@
     "color": "#ffb23f",
     "bpm": 95,
     "offset": 0.627,
-    "duration": 81.2,
     "beats": [
      0.627,
      1.259,
@@ -4574,6 +4573,7 @@
      80.206,
      80.838
     ],
+    "duration": 81.2,
     "characters": [
      {
       "slug": "woman-idle",
