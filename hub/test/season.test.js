@@ -76,3 +76,25 @@ test("today's library: each season has something to show", () => {
     assert.ok(n >= 2, `${id}: ${n}`);
   }
 });
+
+import { eligible, ofTheDay } from "../public/js/day-picks.js";
+import fs2 from "node:fs";
+test("home 'of the day' picks are season-aware", () => {
+  const lib = JSON.parse(fs2.readFileSync(new URL("../../apps/watch/public/data/library.json", import.meta.url)));
+  const lessons = lib.lessons.filter((x) => !x.hidden);
+  assert.ok(lessons.some((l) => /lent/i.test(l.title)));
+  for (let d = 1; d <= 24; d++) {
+    const day = `2026-12-${String(d).padStart(2, "0")}`;
+    for (const salt of [0, 3, 5]) {
+      const p = ofTheDay(lessons, salt, day);
+      assert.ok(p, day);
+      assert.ok(!seasonsOf(p).includes("lent"), `${day}: ${p.title}`);
+      assert.ok(matchesSeason(p, "advent"), `${day}: ${p.title}`);
+    }
+  }
+  for (const day of ["2027-02-15", "2027-03-01"]) {
+    const pool = eligible(lessons, day);
+    assert.ok(pool.length && pool.every((x) => matchesSeason(x, "lent")), day);
+  }
+  assert.equal(eligible(lessons, "2027-07-15"), lessons); // Ordinary Time unchanged
+});
