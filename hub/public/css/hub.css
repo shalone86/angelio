@@ -117,6 +117,10 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 @media (max-width: 400px) {
   .home-header nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* The catalog (#apps) is filled by hub.js after the page first paints. Until then, hide what comes after it, so the
+   Games box doesn't flash up near the top and then jump down. If the script never runs, it all shows after 3s anyway. */
+#apps:empty ~ * { visibility: hidden; animation: show-late 0s 3s forwards; }
+@keyframes show-late { to { visibility: visible; } }
 .subject { margin-top: 18px; padding: 14px 14px 18px; border-radius: 30px; background: color-mix(in srgb, var(--c) 12%, var(--card)); box-shadow: 0 6px 0 color-mix(in srgb, var(--c) 30%, transparent); }
 .subject h2 { margin: 0 0 12px 6px; color: color-mix(in srgb, var(--c) 75%, var(--ink)); font-size: 1.45rem; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
