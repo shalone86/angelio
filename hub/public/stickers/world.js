@@ -3,13 +3,14 @@
 // tray to put it away. More stickers open more playsets and more things to add.
 
 import { SCENES, PROPS } from "./scenes.js";
-import { loadStickers, pointsFor, loadWorld, saveWorld } from "./data.js";
+import { loadStickers, pointsFor, loadWorld, saveWorld, markNew } from "./data.js";
 import { jingleOnce, playJingle } from "../js/jingle.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 // Stickers are emoji, or our own drawings ("art:mary") / voxel characters ("vox:priest-bless"), sized like emoji.
 const ART_NAMES = { mary: "Mary", "baby-jesus": "Baby Jesus", "sacred-heart": "Sacred Heart", chalice: "Chalice", monstrance: "Monstrance", bible: "Holy Bible", lily: "Lily",
-  "st-joseph": "St. Joseph", "st-francis": "St. Francis", "guardian-angel": "Guardian angel", "holy-family": "The Holy Family", rosary: "Rosary", "agnus-dei": "Lamb of God", "advent-wreath": "Advent wreath", "loaves-fishes": "Loaves and fishes" };
+  "st-joseph": "St. Joseph", "st-francis": "St. Francis", "guardian-angel": "Guardian angel", "holy-family": "The Holy Family", rosary: "Rosary", "agnus-dei": "Lamb of God", "advent-wreath": "Advent wreath", "loaves-fishes": "Loaves and fishes",
+  altar: "Altar", tabernacle: "Tabernacle", ambo: "Ambo", font: "Baptismal font", "paschal-candle": "Easter candle", censer: "Censer" };
 const VOX_NAMES = {
   "priest-bless": "Father Blessing", "priest-mass-idle": "Father at Mass", "priest-idle": "Father",
   "east-priest-cense": "Father Censing", "east-priest-phelonion-idle": "Eastern Priest",
@@ -30,6 +31,10 @@ const world = loadWorld();
 const sceneById = (id) => SCENES.find((s) => s.id === id);
 const unlocked = (s) => points >= s.need;
 if (!unlocked(sceneById(world.scene) ?? SCENES[0])) world.scene = "meadow";
+// Stickers won since the last visit wait in a "✨ New!" row at the top of the tray until they're put in a playset.
+{ const n = markNew(stickers, world); world.seenAt = n.seenAt; world.newKeys = n.newKeys; if (n.changed) saveWorld(world); }
+const isNew = (s) => world.newKeys.includes(s.key);
+const newLine = (n) => n === 1 ? "You have 1 new sticker! Put it in your playset!" : `You have ${n} new stickers! Put them in your playset!`;
 let tab = stickers.length ? "mine" : "things";
 let soundOn = (() => { try { return localStorage.getItem("angelio:world-sound") !== "off"; } catch { return true; } })();
 
@@ -94,6 +99,8 @@ const app = $("#world");
 let offWindow = null, wheelSave = 0, hintSaid = false;
 function render() {
   offWindow?.(); offWindow = null;
+  // Keep the tray where it was scrolled to (a redraw after every drop would jump it back to the start).
+  const scrolled = [...app.querySelectorAll("[data-strip]")].map((el) => [el.dataset.strip, el.scrollLeft, el.scrollTop]);
   const scene = sceneById(world.scene);
   const placed = (world.placed[scene.id] ??= []);
   const props = PROPS.filter((p) => points >= p.need).flatMap((p) => p.items);
@@ -118,21 +125,32 @@ function render() {
           <button data-tool="smaller" aria-label="Smaller">➖</button><button data-tool="bigger" aria-label="Bigger">➕</button><button data-tool="flip" aria-label="Turn around">↔️</button><button data-tool="dance" aria-label="Dance">💃</button></div>` : ""}
       </div>
       <div class="tray">
+        ${(() => {
+          const fresh = world.newKeys.map((k) => stickers.find((s) => s.key === k)).filter(Boolean);
+          return fresh.length ? `<section class="new-row" aria-label="New stickers">
+          <button class="new-say" data-new-say><span class="sparkle" aria-hidden="true">✨</span> New! <span>${newLine(fresh.length)}</span></button>
+          <div class="pieces new-pieces" data-strip="new">${fresh.map(pieceHtml).join("")}</div></section>` : "";
+        })()}
         <div class="tabs" role="tablist">
           <button role="tab" class="tab${tab === "mine" ? " on" : ""}" data-tab="mine">⭐ My stickers <small>${stickers.length}</small></button>
           <button role="tab" class="tab${tab === "things" ? " on" : ""}" data-tab="things">🌳 Things</button>
         </div>
-        <div class="pieces">
-          ${tab === "mine"
-            ? (stickers.length ? stickers.map((s) => `<button class="piece ${s.big ? "big" : "mini"}" data-k="s:${s.key}" title="${s.big ? "Giant" : "Mini"} sticker from ${s.game}">${art(s.e)}</button>`).join("")
-              : `<p class="empty">Finish a level in any <a href="/">Angelio game</a> to earn stickers. No mistakes makes a giant one!</p>`)
-            : props.map((e) => `<button class="piece prop" data-k="p:${e}">${e}</button>`).join("") + (nextProps ? `<p class="next-up">🔒 ${nextProps.items.join(" ")} at ${nextProps.need} ⭐</p>` : "")}
-        </div>
+        ${tab === "mine"
+          ? (stickers.length ? `<div class="pieces" data-strip="mine">${stickers.filter((s) => !isNew(s)).map(pieceHtml).join("")}</div>`
+            : `<p class="empty">Finish a level in any <a href="/">Angelio game</a> to earn stickers. No mistakes makes a giant one!</p>`)
+          : `<div class="pieces" data-strip="things">${props.map((e) => `<button class="piece prop" data-k="p:${e}">${art(e)}</button>`).join("")}</div>`
+            + (nextProps ? `<p class="next-up">🔒 ${nextProps.items.map(art).join(" ")} at ${nextProps.need} ⭐</p>` : "")}
         <p class="tip">Drag or tap to add · tap a sticker to dance and resize (or pinch it) · drag back here to put away</p>
       </div>
     </div>`;
+  for (const [strip, left, top] of scrolled) {
+    const el = app.querySelector(`[data-strip="${strip}"]`);
+    if (el) { el.scrollLeft = left; el.scrollTop = top; }
+  }
   wire(scene, placed);
 }
+
+const pieceHtml = (s) => `<button class="piece ${s.big ? "big" : "mini"}${isNew(s) ? " fresh" : ""}" data-k="s:${s.key}" title="${s.big ? "Giant" : "Mini"} sticker from ${s.game}">${art(s.e)}</button>`;
 
 /** Lower on the screen = closer = bigger, like a real playset. */
 const stickerOf = (p) => (p.k.startsWith("s:") ? stickers.find((x) => x.key === p.k.slice(2)) : null);
@@ -152,6 +170,8 @@ function wire(scene, placed) {
     world.scene = s.id; selected = null; saveWorld(world); render(); openLid(true);
   });
   app.querySelectorAll("[data-tab]").forEach((b) => b.onclick = () => { tab = b.dataset.tab; sfx.pick(); render(); });
+  const newSay = $("[data-new-say]", app);
+  if (newSay) newSay.onclick = () => say(newLine(world.newKeys.length));
   const sceneEl = $(".scene", app), tray = $(".tray", app);
 
   // Tray pieces: drag into the scene, or tap to drop one in a free-ish spot.
@@ -160,6 +180,7 @@ function wire(scene, placed) {
       if (!moved) { x = 15 + Math.random() * 70; y = 45 + Math.random() * 45; }
       else if (x == null) return;
       placed.push({ k: el.dataset.k, x, y });
+      world.newKeys = world.newKeys.filter((k) => `s:${k}` !== el.dataset.k); // not new once it's in a playset
       sfx.drop(); saveWorld(world); render();
       const it = app.querySelector(`.item[data-i="${placed.length - 1}"]`);
       it?.classList.add("dance-hop");
@@ -277,6 +298,11 @@ function wire(scene, placed) {
     document.querySelectorAll(".ghost").forEach((g) => g.remove());
     const start = { x: e.clientX, y: e.clientY };
     let ghost = null, moved = false;
+    // A finger in the tray: a swipe along the tray scrolls it (the browser does that, see touch-action in world.css);
+    // only a drag across it, toward the playset, picks the sticker up. A mouse drags whichever way it goes.
+    const strip = !source && e.pointerType !== "mouse" ? e.target.closest?.(".pieces") : null;
+    const along = strip ? getComputedStyle(strip).touchAction : "";
+    const scrolls = along.includes("pan-x") ? "x" : along.includes("pan-y") ? "y" : null;
     const pos = (ev) => {
       const r = sceneEl.getBoundingClientRect();
       const inside = ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom;
@@ -289,6 +315,8 @@ function wire(scene, placed) {
       if (ev.pointerId !== e.pointerId) return;
       if (pinching) return;
       if (!moved && Math.hypot(ev.clientX - start.x, ev.clientY - start.y) > 8) {
+        const dx = Math.abs(ev.clientX - start.x), dy = Math.abs(ev.clientY - start.y);
+        if ((scrolls === "x" && dx > dy) || (scrolls === "y" && dy > dx)) { stop(); return; } // a swipe: let the tray scroll
         moved = true; sfx.pick();
         ghost = document.createElement("div"); ghost.className = "ghost"; ghost.innerHTML = emoji; document.body.append(ghost);
         if (source) source.style.opacity = "0.25";
@@ -344,7 +372,9 @@ openLid(false);
 jingleOnce("stickers", () => soundOn);
 addEventListener("pointerdown", () => {
   const newly = SCENES.filter((s) => s.need > world.seenPoints && s.need <= points && s.need > 0);
-  if (newly.length) { setTimeout(() => say(`New playset open: ${newly.map((s) => s.name).join(" and ")}!`), 900); }
+  const fresh = world.newKeys.length ? ` ${newLine(world.newKeys.length)}` : "";
+  if (newly.length) { setTimeout(() => say(`New playset open: ${newly.map((s) => s.name).join(" and ")}!${fresh}`), 900); }
+  else if (fresh) { setTimeout(() => say(fresh.trim()), 900); }
   else { try { if (!localStorage.getItem("angelio:world-intro")) { localStorage.setItem("angelio:world-intro", "1"); setTimeout(() => say(HOW), 900); } } catch { /* ignore */ } }
   world.seenPoints = points; saveWorld(world);
 }, { once: true, capture: true });
