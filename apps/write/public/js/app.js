@@ -10,6 +10,8 @@ import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
 import { showLesson } from "./kit/lesson.js";
+import { pointTo } from "./kit/point.js";
+import { isIntro } from "./kit/today.js";
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
 import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { GRADES, LEVELS, PER_LEVEL, levelById, makeLevel, starsFor, QWERTY_ROWS, normalizeSpaces, nextGuidedKey, checkTypedSentence, evaluateChecklist, checkFreeWrite } from "./writing.js";
@@ -646,7 +648,7 @@ const ASK = {
   // Grade 1 beginner keyboard: type each letter of the missing word into inline boxes.
   async "type-word"(q, ctx) {
     document.body.classList.add("has-qwerty");
-    let unbind = () => {}, idleTimer = 0;
+    let unbind = () => {}, idleTimer = 0, hand = null;
     try {
       const [before, after] = q.text.split("___");
       const letters = [...q.answer];
@@ -702,6 +704,9 @@ const ASK = {
       };
 
       ctx.onHint = () => { manualGuide = true; paint(); };
+      // Meet the Keyboard: the pointing hand comes to the glowing key when the kid is stuck (no glow, no hand).
+      hand = isIntro(ctx.level) ? pointTo(() => ctx.dock.querySelector(".qkey.guide"), { host: ctx.board }) : null;
+      ctx.onCleanup?.(() => hand?.stop());
       const cleanTimer = () => clearTimeout(idleTimer);
       ctx.onCleanup?.(cleanTimer);
 
@@ -753,7 +758,7 @@ const ASK = {
       ctx.tell("Here's the word.", `Here's the word: ${q.why}`);
       await new Promise((r) => setTimeout(r, 1600));
     } finally {
-      clearTimeout(idleTimer); unbind();
+      clearTimeout(idleTimer); unbind(); hand?.stop();
       document.body.classList.remove("has-qwerty");
     }
   },

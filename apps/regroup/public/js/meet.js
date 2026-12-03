@@ -5,6 +5,7 @@ import { placesFor, meetTasks, count } from "./math.js";
 import * as B from "./board.js";
 import { sfx } from "./kit/sound.js";
 import { praise, vary } from "./kit/vary.js";
+import { pointTo } from "./kit/point.js";
 import { Runner, Abort } from "./runner.js";
 
 export class Meet extends Runner {
@@ -65,7 +66,13 @@ export class Meet extends Runner {
 
   async button(label) {
     this.dock(`<button class="btn big primary pulse" data-go>${label}</button>`);
-    await this.input((done) => { this.els.dock.querySelector("[data-go]").onclick = () => { sfx.click(); this.dock(""); done(); }; });
+    const btn = this.els.dock.querySelector("[data-go]");
+    const hand = pointTo(() => btn, { host: btn }); // the pointing hand: this is the button to tap (never a quiz answer)
+    try {
+      await this.input((done) => { btn.onclick = () => { sfx.click(); this.dock(""); done(); }; });
+    } finally {
+      hand.stop();
+    }
   }
 
   async quiz(ask, t, value, nameOf) {

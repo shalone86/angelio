@@ -1,7 +1,7 @@
 // Offline support (same strategy as articulation and Hablar): network first for the app so
 // updates show right away, cache first for fonts and voice clips. The game itself works offline.
 
-const VERSION = "v56";
+const VERSION = "v57";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "regroup";
@@ -11,7 +11,7 @@ importScripts("js/kit/sw-offline.js"); // trip downloads and the offline fallbac
 
 const ASSETS = [
   "./", "index.html", "manifest.webmanifest", "icon.svg", "icons/icon-192.png", "icons/apple-touch-icon.png", "css/app.css",
-  "js/app.js", "js/kit/api.js", "js/kit/dock.js", "js/kit/lesson.js", "js/lessons.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js", "js/board.js", "js/game.js", "js/mat.js", "js/math.js", "js/sense.js", "js/senseview.js", "js/estimate.js", "js/estlessons.js", "js/estview.js", "js/show.js", "js/spoken.js", "js/runner.js", "js/quick.js", "js/meet.js", "js/kit/sound.js", "js/kit/store.js", "js/kit/tts.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/speech.js", "js/kit/ui.js",
+  "js/app.js", "js/kit/api.js", "js/kit/dock.js", "js/kit/lesson.js", "js/kit/point.js", "js/lessons.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js", "js/board.js", "js/game.js", "js/mat.js", "js/math.js", "js/sense.js", "js/senseview.js", "js/estimate.js", "js/estlessons.js", "js/estview.js", "js/show.js", "js/spoken.js", "js/runner.js", "js/quick.js", "js/meet.js", "js/kit/sound.js", "js/kit/store.js", "js/kit/tts.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/speech.js", "js/kit/ui.js",
   "js/today.js", "js/kit/sw-offline.js",
 ];
 

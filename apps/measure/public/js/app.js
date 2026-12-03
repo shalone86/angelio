@@ -15,6 +15,7 @@ import {
   formatTime, formatMoney, checkMoney, plural, wantsScratch,
 } from "./measure.js";
 import { mountScratchpad } from "./kit/scratch.js";
+import { pointTo } from "./kit/point.js";
 import { levelScenes, sceneKey } from "./scenes.js";
 import {
   MONEY_META, fracLabel, compareLengthSvg, rulerSvg, clockSvg, coinSvg,
@@ -148,6 +149,7 @@ function showMontessoriExplorer(stage, dock, bubble, level, isAlive) {
           ▶ ${ready ? "Start the Quiz!" : `Start Quiz (${doneCount}/${cards.length} explored)`}
         </button>`;
       dock.querySelector("[data-start-quiz]").onclick = () => {
+        hand.stop();
         if (!isAlive()) return;
         sfx.go();
         resolve();
@@ -169,6 +171,9 @@ function showMontessoriExplorer(stage, dock, bubble, level, isAlive) {
       };
     });
 
+    // The pointing hand (a Meet lesson): the next card still to explore, then Start the Quiz.
+    const explorer = stage.querySelector(".explorer-card");
+    const hand = pointTo(() => explorer.querySelector(".explore-item:not(.seen)") ?? dock.querySelector("[data-start-quiz]"), { host: explorer });
     drawDock();
   });
 }
