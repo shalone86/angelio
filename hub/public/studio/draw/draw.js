@@ -10,6 +10,7 @@ import { pewVox, dioramaBackdropVox, boxesToVox, writeVox, ANIMAL_VOX_SCALE } fr
 import { ANIMAL_VARIANTS } from "/games/diorama/animals.js"; // (the hub's own copy of Monastery Porter's and Voxel Diorama's animals)
 import { GARDEN_CRITTERS } from "/js/critters.js";
 import { buildScene, SCENES, SCENE_PEOPLE } from "/js/course-scenes.js";
+import { buildJesse } from "/js/jesse-models.js";
 
 // Pieces the games already draw themselves, ready to download as .vox (to try his people beside them in MagicaVoxel)
 const GAME_PIECES = {
@@ -23,6 +24,11 @@ function gamePieces(it) {
     const who = (SCENE_PEOPLE[kind] ?? []).map((p) => `${p.want}${p.fallback.length ? ` (until then ${p.fallback.join(" or ")})` : ""}`);
     return [{ make: () => { const m = buildScene(kind); return writeVox(m.size, m.voxels); }, file: `course-${kind}.vox`, label: "Download my version of this scene (.vox)",
       note: `The course page builds this from props until you upload yours.${who.length ? ` Your characters in it: ${who.join(", ")}. They are added by the page, so they are not in this file.` : " No characters in this one."}` }];
+  }
+  if (what === "jesse" && kind) { // a Jesse Tree piece: the prop the home page builds until he uploads his
+    const m = buildJesse(kind);
+    if (m) return [{ make: () => writeVox(m.size, m.voxels), file: `${it.slug}.vox`, label: "Download my version (.vox)",
+      note: `The Jesse Tree builds this ${m.size.join(" × ")} prop until you upload yours. No people in it.` }];
   }
   if (!kind) return GAME_PIECES[it.download] ? [GAME_PIECES[it.download]] : [];
   let list = what === "animal" ? ANIMAL_VARIANTS.filter((a) => a.kind === kind) : what === "critter" ? GARDEN_CRITTERS.filter((c) => c.species === kind) : [];

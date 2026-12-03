@@ -9,6 +9,7 @@
 // CHECKLISTS: what each game needs. His ticks are kept with the drawings (done: {slug: true}).
 
 import { COURSE_SCENE_ITEMS } from "./course-scenes.js";
+import { JESSE_ITEMS } from "./jesse-models.js";
 
 export const CODES = "0123456789abcdefghijklmnopqrstuvwxyz";
 export const artSlug = (name) => String(name ?? "").toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
@@ -60,6 +61,11 @@ const p = (slug, label, note) => ({ slug, label, size: [8, 8], ...(note ? { note
 /** An animal item: the Drawings page offers the game's own sculpts of that kind (each variant) to download as .vox (download: "animal:goat", "critter:bug"). */
 const an = (game, slug, label, note) => ({ ...p(slug, label, note), download: `${game}:${slug.split("-")[0]}` });
 export const CHECKLISTS = [
+  {
+    id: "jesse-tree", title: "Jesse Tree: tree, box and ornaments", game: "Jesse Tree (home page, Advent)",
+    note: "The Jesse Tree on the home page in Advent: one prize box a day, Creation to the Nativity, from your family's Jesse Tree Adventure sheet. Every piece here is a prop, never a person: Mary is a lily, Gabriel a herald's trumpet, the Nativity an empty manger under the star (until you make the people). Each one is built in for now. Download mine, change it in MagicaVoxel and upload it with the same name, and yours is used instead.",
+    items: JESSE_ITEMS,
+  },
   {
     id: "candle-rack-people", title: "Candle Rack: people", game: "Candle Rack",
     note: "Each round is the time before Mass or the Divine Liturgy: the priest and the server get the church ready while people come early to pray. Characters 8 × 8 × 8, facing front, one .vox per pose.",

@@ -40,6 +40,19 @@
     <h1>Pick a game!</h1>
     <p class="lede">Free learning games that read everything out loud. Tap 🔊 to hear what a game is.</p>
   </section>
+  <section id="jesse" class="panel jesse" hidden aria-labelledby="jesse-h">
+    <h2 id="jesse-h">🌿 Jesse Tree <button type="button" class="tile-say" data-say="Jesse Tree. Every day of Advent, a new box is waiting under the tree. Open it, hear the story, and hang the ornament anywhere you like." aria-label="Hear about the Jesse Tree">🔊</button></h2>
+    <p class="jesse-status" id="jesse-status" aria-live="polite"></p>
+    <div class="jesse-stage" id="jesse-stage">
+      <div class="jesse-card" id="jesse-card" hidden>
+        <b id="jesse-name"></b> <span class="jesse-ref" id="jesse-ref"></span>
+        <p id="jesse-line"></p>
+        <button type="button" class="tile-say" id="jesse-say" data-say="" aria-label="Hear it again">🔊</button>
+      </div>
+    </div>
+    <p class="jesse-actions"><button type="button" class="btn-jesse" id="jesse-open" hidden>🎁 Open a box</button>
+      <button type="button" class="btn-jesse" id="jesse-hang" hidden>🌿 Hang it for me</button></p>
+  </section>
   <a class="world-banner today-banner" href="/today/">
     <span class="wb-em" aria-hidden="true">📅</span>
     <span><b>Today's Lesson</b><br>A few short games, picked for you: one for words, one for math.</span>
@@ -90,6 +103,7 @@
   </footer>
 </main>
 <script type="module" src="js/hub.js"></script>
+<script type="module" src="/js/jesse-home.js"></script>
 <script type="module" src="/js/skill-search-ui.js"></script>
 <script type="module">import("/js/kids.js").then((m) => m.mountFaceButton()).catch(() => {});
 import("/js/kids-card.js").then((m) => m.mountKidsCard()).catch(() => {});</script>
