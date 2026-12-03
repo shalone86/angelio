@@ -226,7 +226,9 @@ export async function mountJesseTree(ui, info, save, store) {
         story.spoken = true; story.until = Math.max(story.until, performance.now() + 1200);
       });
       kick();
+      requestAnimationFrame(() => fade(1)); // the scene is drawn on the faded-out canvas: bring it back to show it
     });
+    await fade(0);
     story = null; view.dispose();
     ui.skipBtn.hidden = true; ui.watchBtn.hidden = !SCENES[id];
     resize(); await fade(1); refresh();
