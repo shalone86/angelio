@@ -103,7 +103,7 @@ export async function loadLayout() {
 }
 
 /** The church, drawn into `canvas`. */
-export function createChurch(canvas, { season, models = {}, rite = "roman", hex = season.hex, dark = false, taper = false, layout = {}, chapel = false, withHelpers = true }) {
+export function createChurch(canvas, { season, models = {}, rite = "roman", hex = season.hex, dark = false, taper = false, layout = {}, chapel = false, withHelpers = true, together = false }) {
   const THREE = T();
   const BYZ = rite === "byzantine";
   const SP = spotsFor(BYZ ? "byzantine" : "roman", layout);
@@ -243,6 +243,12 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
       hits.push(hit); candles.push({ g, glass, wax, flame, core, ring, phase: Math.random() * 6 });
     }
   });
+  // Two players: the floor is tinted down the aisle, blue on the left, red on the right, with a soft line between
+  if (together) {
+    const strip = (x0, x1, hex, op) => { const m = new THREE.Mesh(box, new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: op, depthWrite: false }));
+      m.scale.set(x1 - x0, 0.05, 22); m.position.set((x0 + x1) / 2, 0.08, 2.5); m.renderOrder = 1; scene.add(m); return m; };
+    strip(-26, -0.3, "#2f7de1", 0.2); strip(0.3, 26, "#e0453f", 0.2); strip(-0.3, 0.3, "#ffffff", 0.55);
+  }
   scene.updateMatrixWorld(true);
   /** Where a candle is in the church (its rack may be turned). */
   const candleWorld = (id) => candles[id].g.getWorldPosition(new THREE.Vector3());
@@ -468,7 +474,7 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
       const low = c.lit && c.life < 0.25;
       const blocked = g.people.some((p) => g.t >= p.at && p.rack === c.rack && (c.slot === p.slot || c.slot === p.slot + 1));
       const want = !g.over && c.active && !blocked && (!c.lit || low);
-      v.ring.material.color.set(low ? "#ff9a2e" : "#fff1a8");
+      v.ring.material.color.set(low ? "#ff9a2e" : together ? (c.rack % 2 ? "#ff8f88" : "#8fc0ff") : "#fff1a8");
       v.ring.material.opacity = want ? (low ? 0.28 + 0.22 * Math.abs(Math.sin(time * 7)) : 0.2 + 0.12 * Math.sin(time * 3 + v.phase)) : 0;
       v.ring.visible = want;
       const f = c.lit ? (low ? 0.45 + 0.35 * Math.abs(Math.sin(time * 18 + v.phase)) : 0.85 + 0.15 * Math.sin(time * 9 + v.phase)) : 0;
@@ -483,8 +489,8 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
     if (dark) { const k = g.candles.filter((c) => c.active && c.lit).length / 16; hemi.intensity = 0.12 + 0.45 * k; sun.intensity = 0.05 + 0.3 * k; }
     // the big candle glows "tap me" when the taper is out or nearly
     if (taper) {
-      const want = !g.over && g.taper <= 1;
-      bigRing.visible = want; bigRing.material.opacity = want ? (g.taper ? 0.22 : 0.3 + 0.25 * Math.abs(Math.sin(time * 6))) : 0;
+      const lowT = g.players === 2 ? Math.min(g.tp.blue, g.tp.red) : g.taper, want = !g.over && lowT <= 1;
+      bigRing.visible = want; bigRing.material.opacity = want ? (lowT ? 0.22 : 0.3 + 0.25 * Math.abs(Math.sin(time * 6))) : 0;
       const bf = 0.85 + 0.15 * Math.sin(time * 8); bigFlame.scale.set(0.5 * bf, 1.1 * bf, 0.5 * bf);
     }
     for (const d of royal) { d.open = d.open ?? 0; d.open += ((doorsOpen ? 1 : 0) - d.open) * Math.min(1, dt * 2.5); d.pivot.rotation.y = d.side * d.open * 1.6; }

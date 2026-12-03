@@ -65,3 +65,10 @@ The game is a demo until the rest of the art and the music are in. Then:
 **People walk around each other** (`public/js/steer.js`, a copy of `hub/public/js/steer.js`; tested in `hub/test/steer.test.js`): people coming
 to pray and leaving steer around each other and the kneelers; the priest and servers walk straight to what they're doing and everyone else
 walks around them.
+
+**Play together** (Dec 2026): a small "👥 Play together" chip on the home page → a short setup → one round for two on one
+device. The church is split down the aisle: **Blue plays the left racks, Red the right** (`sideOfRack` in game.js: even racks
+Blue, odd Red, in every church incl. the chapel). A finger's player is the screen half it touched; the other side's candles
+do nothing (gently). One shared score and combo, each side has its own taper and tally; busier (`TOGETHER` in game.js).
+Every round starts solo again. The reusable part (chip, setup, colors, counters, "Together you lit 26 candles!") is
+`kit/together.js`, for Usher, Porter, Garden and Procession too.
