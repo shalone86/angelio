@@ -14,6 +14,8 @@ import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { say, nextButton, starsFor, showFinish, pick, esc } from "./kit/ui.js";
 import { speak, stop as stopTts } from "./kit/tts.js";
+import { pointTo } from "./kit/point.js";
+import { isIntro } from "./kit/today.js";
 import * as S from "./kit/store.js";
 import {
   wordTileHtml,
@@ -225,10 +227,16 @@ export class Game {
       card.onclick = () => {
         sfx.pop?.();
         this.stageEl.querySelectorAll(".verb-card.on").forEach((c) => c.classList.remove("on"));
-        card.classList.add("on");
+        card.classList.add("on", "heard");
         speak(card.dataset.verbSay, { force: true });
       };
     });
+
+    // The pointing hand, in a Meet lesson: each picture still to hear, then Start.
+    const introCard = this.stageEl.querySelector(".onboarding-card");
+    const hand = /^meet\b/i.test(intro.title) || isIntro(this.stage)
+      ? pointTo(() => introCard.querySelector(".verb-card:not(.heard)") ?? introCard.querySelector("[data-start-lesson]"), { host: introCard })
+      : null;
 
     const hearBtn = this.stageEl.querySelector("[data-hear-intro]");
     if (hearBtn) {
@@ -244,6 +252,7 @@ export class Game {
       const proceed = () => {
         if (done) return;
         done = true;
+        hand?.stop();
         if (animTimer) clearTimeout(animTimer);
         if (this.bubble) this.bubble.style.display = "";
         document.removeEventListener("keydown", onKey);
