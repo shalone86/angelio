@@ -38,7 +38,8 @@ Replace the demo in `public/js/app.js` (a small "count the dots" level that show
 | `tts.js` | `speak(text)`: the Worker's voice when it's there, otherwise the device's voice, with fallbacks that never block the game |
 | `sound.js` | `sfx.tap()`, `sfx.key(n)` (a note per digit), `sfx.snap()`, `sfx.crack()`, `sfx.right()`, `sfx.oops()`, `sfx.fanfare()` and more, made with Web Audio (no files) |
 | `fx.js` | Motion: `capture()` + `flip()` to animate things to new places, `move()` along arcs, `pop()`, `shake()`, `vanish()`, `flyHtml()`, `confetti()` |
-| `lesson.js` | `await showLesson(container, { title, rule, exampleHtml, voice })`: a "How it works" card with an animated example, read aloud, and Listen / Skip / Start |
+| `lesson.js` | `await showLesson(container, { title, rule, exampleHtml, voice })`: a "How it works" card with an animated example, read aloud, and Listen / Skip / Start (a Meet card's Start gets the pointing hand) |
+| `point.js` | `pointTo(() => elementToTap, { host })`: a big 👆 that, after the voice and a quiet spell, glides to what a kid should tap next; any tap hides it. For Meet lessons; it never points at an answer |
 | `vary.js` | Variety so kids don't hear the same line: `leadIn()` ("How about this one?"), `praise()`, `tryAgain()`, `vary(key, [...])` |
 | `ui.js` | Speech bubble `say()`, `nextButton()`, `starsFor(mistakes)`, `showFinish()` with stickers, `stickerBook()`, the grown-ups page, click sounds |
 | `dock.js` | `keepDockVisible()`: the bottom answer bar stays on screen when a child pinch-zooms |

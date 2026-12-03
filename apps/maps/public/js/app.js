@@ -10,6 +10,7 @@ import { speak, stop, unmark } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
+import { pointTo } from "./kit/point.js";
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
 import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { GRADES, LEVELS, PER_LEVEL, levelById, makeLevel, starsFor, stepPos, checkMirrorGrid } from "./maps.js";
@@ -259,12 +260,16 @@ function showMontessoriExplorer(board, dock, bubble, level, ctx) {
 
   render();
   speak(level.say);
+  // The pointing hand (a Meet lesson): the next card still to explore, then Let's Practice. Not during Hear all.
+  const hand = pointTo(() => (touring ? null : board.querySelector(".explorer-chip:not(.seen)") ?? board.querySelector("[data-exp-start]")), { host: board });
+  ctx.onCleanup(() => hand.stop());
 
   return new Promise((resolve) => {
     let finished = false;
     finishExplorer = () => {
       if (finished) return;
       finished = true;
+      hand.stop();
       alive = false;
       touring = false;
       stop({ count: false });

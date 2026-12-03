@@ -8,11 +8,18 @@
 //     exampleHtml: `... <span class="lesson-focus">…</span> ...`,   // .lesson-focus parts pop in
 //     voice: "When you have ten ones, ...",
 //   });
+//
+// A Meet lesson's card (its title starts with "Meet", or { point: true }) gets the pointing hand on Start ▶ once the
+// voice is done and the kid has been still for a moment (kit/point.js).
 
 import { speak, stop, clearAutoMute } from "./tts.js";
 import { sfx } from "./sound.js";
+import { pointTo } from "./point.js";
 
-export function showLesson(container, intro) {
+/** Is this card a Meet lesson's? Its title starts with "Meet" (tags aside). */
+export const isMeetCard = (intro) => /^\s*meet\b/i.test(String(intro?.title ?? "").replace(/<[^>]*>/g, ""));
+
+export function showLesson(container, intro, { point = isMeetCard(intro) } = {}) {
   if (!intro) return Promise.resolve();
   clearAutoMute();
   container.innerHTML = `
@@ -46,9 +53,12 @@ export function showLesson(container, intro) {
   };
   animate();
   speak(intro.voice);
+  const card = container.querySelector(".lesson-card");
+  const hand = point ? pointTo(() => card.querySelector("[data-lesson-start]"), { host: card }) : null;
 
   return new Promise((resolve) => {
     const done = () => {
+      hand?.stop();
       timers.splice(0).forEach(clearTimeout);
       document.removeEventListener("keydown", onKey);
       stop({ count: false });
