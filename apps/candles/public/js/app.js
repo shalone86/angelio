@@ -197,7 +197,7 @@ function viewPlay(stageId) {
     let lastMult = 1;
     const lightAt = (id, x, y, player) => {
       const r = tapCandle(g, id, player);
-      if (r.type === "other-side") { sfx.tap(); talk.once("side", vary("side", ["That one is your friend's. Try one on your side!", "Stay on your own side. There are plenty!"])); return false; }
+      if (r.type === "other-side") return false; // the other player's side: nothing happens, quietly (no message)
       if (r.type === "lit" || r.type === "just-in-time") {
         sfx.chime();
         pop(`+${r.points}`, x, y, `${r.type === "just-in-time" ? "jit" : ""} ${two ? player : ""}`);

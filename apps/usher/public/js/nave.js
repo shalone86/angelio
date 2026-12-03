@@ -6,7 +6,7 @@
 // family wears the family's color.
 import { readVox, toScene } from "./vox.js";
 import { randomLook, recolor } from "./looks.js";
-import { ROWS, SEATS, pewOf } from "./usher.js";
+import { ROWS, SEATS, pewOf, lanesOf } from "./usher.js";
 
 const ART = typeof location !== "undefined" && /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
 
@@ -54,9 +54,12 @@ export function seatSpot(pew, s) {
   return { x: side === 0 ? -x : x, z: FRONT_Z + row * ROW_GAP };
 }
 /** Where you stand to seat a pew: across the aisle facing its open lane so the family turns in cleanly. */
-export const pewEnd = (pew) => { const { row, side } = pewOf(pew); return { x: side === 0 ? 3.2 : -3.2, z: FRONT_Z + row * ROW_GAP - 1.5 }; };
+export const pewEnd = (pew, two = false) => { const { row, side } = pewOf(pew); return { x: two ? (side === 0 ? -4.4 : 4.4) : (side === 0 ? 3.2 : -3.2), z: FRONT_Z + row * ROW_GAP - 1.5 }; };
+// Two players: each usher stays on their own half of the aisle (Blue left, Red right), families come in at their own side of the doors.
+export const TWO = { blue: { color: "#2f7de1", home: -7, axis: -2.2 }, red: { color: "#e0453f", home: 7, axis: 2.2 } };
+export const doorOffsets2 = (n) => doorOffsets(n).map(([x, z]) => [x * 0.55, z]);
 
-export function createNave(canvas, { models = {}, rite = "roman", night = false, usherId = "usher", speed = 1 }) {
+export function createNave(canvas, { models = {}, rite = "roman", night = false, usherId = "usher", speed = 1, two = false }) {
   const BYZ = rite === "byzantine";
   const THREE = window.THREE;
   const R = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -75,6 +78,10 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   const W = AISLE + SEAT_W * SEATS + 5, backZ = FRONT_Z + ROWS * ROW_GAP;
   block(W * 2, 0.5, DOORS_Z - FRONT_Z + 38, 0, -0.5, (DOORS_Z + 18 + FRONT_Z - 20) / 2, mat("#cdbb98"));            // floor
   block(7.0, 0.12, DOORS_Z - FRONT_Z + 28, 0, 0, (DOORS_Z + 14 + FRONT_Z - 14) / 2, mat("#a8323a"));                  // aisle carpet
+  if (two) for (const sx of [-1, 1]) { // Blue's pews and Red's pews: a soft color on the floor under each side
+    const m = new THREE.MeshBasicMaterial({ color: sx < 0 ? TWO.blue.color : TWO.red.color, transparent: true, opacity: 0.3, depthWrite: false });
+    block(W - AISLE + 0.5, 0.05, DOORS_Z - FRONT_Z + 6, sx * (AISLE + (W - AISLE) / 2 - 0.25), 0.03, (DOORS_Z + FRONT_Z) / 2 + 3, m);
+  }
   block(W * 2, 0.6, 14, 0, 0, FRONT_Z - 12, mat("#b9a886"));                                                          // sanctuary step
   block(14, 5, 5, 0, 0.6, FRONT_Z - 14, mat("#f1ead8")); block(10, 3, 0.3, 0, 1.6, FRONT_Z - 11.4, mat("#2f8a4c")); // altar and its cloth
   block(0.6, 9, 0.6, 0, 5.6, FRONT_Z - 16, mat("#c9971f")); block(4, 0.6, 0.6, 0, 12, FRONT_Z - 16, mat("#c9971f")); // cross
@@ -228,10 +235,22 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   // you: the usher (his server stands in until the usher's poses are made)
   // which usher you picked (ushers.js): his models when he makes them, stand-ins until then
   const U = { usher: ["usher", "server", 1.06], young: ["usher-young", "child", 0.89], experienced: ["usher-old", "grandfather", 1.02], respected: ["usher-respected", "man", 1.06] }[usherId] ?? ["usher", "server", 1.06];
-  const usher = actor({ idle: [`${U[0]}-idle`, `${U[1]}-idle`, `${U[1]}-walk`, "server-idle"], walk: [`${U[0]}-walk`, `${U[1]}-walk`, "server-walk"],
+  const mkUsher = () => actor({ idle: [`${U[0]}-idle`, `${U[1]}-idle`, `${U[1]}-walk`, "server-idle"], walk: [`${U[0]}-walk`, `${U[1]}-walk`, "server-walk"],
     point: [`${U[0]}-point`, `${U[0]}-idle`, `${U[1]}-idle`, `${U[1]}-walk`, "server-idle"] }, randomLook(), U[2], "#2a3a5a");
-  const HOME = { x: 0, z: DOORS_Z - 4 };
-  usher.place(HOME.x, HOME.z, "idle");
+  // the doors' lines: one (solo), or one for Blue and one for Red, each with its own usher, its own spot at the doors and its own column up the aisle
+  const lanes = {};
+  for (const id of two ? ["blue", "red"] : ["solo"]) {
+    const lane = { id, usher: mkUsher(), home: { x: two ? TWO[id].home : 0, z: DOORS_Z - 4 }, axis: two ? TWO[id].axis : 0, walking: [], dir: id === "red" ? 5 : -5 };
+    lane.usher.place(lane.home.x, lane.home.z, "idle");
+    if (two) { // a colored ring on the floor under the usher and a colored gem over their head: who is Blue's and who is Red's
+      const c = TWO[id].color, ring = new THREE.Mesh(new THREE.RingGeometry(3, 4.2, 28), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide, transparent: true, opacity: 0.95 }));
+      ring.rotation.x = -Math.PI / 2; ring.position.y = 0.2; lane.usher.g.add(ring);
+      const gem = block(2.2, 2.2, 2.2, 0, 11.6, 0, new THREE.MeshBasicMaterial({ color: c }), lane.usher.g); gem.rotation.set(0.6, 0.8, 0);
+      block(3.8, 1.2, 2.8, 0, 3.2, 0, mat(c), lane.usher.g); // a sash around the middle
+    }
+    lanes[id] = lane;
+  }
+  const laneFor = (side) => lanes[side ?? "solo"] ?? lanes.solo;
   // Nobody up front while families come in; when Mass begins, the priest and servers process up the aisle (a Byzantine
   // church: out of the royal doors, the priest censing). At Adoration, the priest kneels before the altar the whole night.
   const priest = actor(BYZ ? { idle: ["east-priest-phelonion-idle", "east-priest-cense"], walk: ["east-priest-cense", "east-priest-phelonion-walk"], kneel: ["priest-kneel", "priest-idle"] }
@@ -266,7 +285,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
 
   // ── people: everyone seated (by their id), and the family walking with you ──
   const seated = new Map(); // pid → actor
-  let walking = []; // the family with you: their actors, by place in the family
+  // (the family walking with each usher: lane.walking, their actors by place in the family)
   let entryDone = Promise.resolve();
   /** Bring the screen up to date with the rules: new people appear, anyone whose seat changed slides there. */
   function sync(g) {
@@ -277,6 +296,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
       let a = seated.get(who.pid);
       if (!a) {
         const fam = who.family ? g.families[who.family] : null, i = fam ? fam.pids.indexOf(who.pid) : -1;
+        const walking = fam ? laneFor(fam.side).walking : [];
         a = fam && walking[i] ? walking[i] : person(who.kind, fam?.color, /^grand/.test(who.kind));
         // into the pew the way people do: up the aisle to the pew, then along the space in front of the seats (never
         // through the pews), then sit
@@ -289,42 +309,47 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
     // People start in queue order, never passing one another. Same speed on every walking leg,
     // plus extra space at the corner, prevents the line compressing as the leader turns.
     if (entering.length) {
-      entryDone = Promise.all(entering.sort((a, b) => a.i - b.i).map(({ a, spot, rest }, idx) => {
+      const mine = Promise.all(entering.sort((a, b) => a.i - b.i).map(({ a, spot, rest }, idx) => {
         const lane = spot.z - LANE, ax = Math.sign(spot.x) * 2.2;
         return a.goTo(ax, lane, ENTRY_SPEED, "walk", "walk", entryDelay(idx))
           .then(() => a.goTo(spot.x, lane, ENTRY_SPEED))
           .then(() => a.goTo(spot.x, spot.z, ENTRY_SPEED, "walk", rest))
           .then(() => { a.entering = false; });
       }));
+      entryDone = Promise.all([entryDone, mine]); // (two sides can be coming in at once)
+      pewGlow.forEach((m, id) => { m.userData.on = lanesOf(g).some((l) => l.at === id); });
+      return mine;
     }
-    pewGlow.forEach((m, id) => { m.userData.on = g.at === id; });
-    return entryDone;
+    pewGlow.forEach((m, id) => { m.userData.on = lanesOf(g).some((l) => l.at === id); });
+    return Promise.resolve();
   }
-  /** The family at the front of the line comes in with you (spaced in a semicircle behind you at the doors). */
-  function family(fam) {
-    for (const a of walking) if (a) { scene.remove(a.g); actors.splice(actors.indexOf(a), 1); }
-    walking = fam ? fam.kinds.map((k, i) => (i < fam.seated ? null : person(k, fam.color, /^grand/.test(k)))) : [];
-    const active = walking.filter(Boolean);
-    const offs = doorOffsets(active.length);
-    active.forEach((a, i) => a.place(HOME.x + offs[i][0], HOME.z + offs[i][1], "idle", Math.PI));
+  /** The family at the front of the line comes in with you (spaced in a semicircle behind you at the doors). `side`: Blue's or Red's line. */
+  function family(fam, side) {
+    const lane = laneFor(side);
+    for (const a of lane.walking) if (a) { scene.remove(a.g); actors.splice(actors.indexOf(a), 1); }
+    lane.walking = fam ? fam.kinds.map((k, i) => (i < fam.seated ? null : person(k, fam.color, /^grand/.test(k)))) : [];
+    const active = lane.walking.filter(Boolean);
+    const offs = (two ? doorOffsets2 : doorOffsets)(active.length);
+    active.forEach((a, i) => a.place(lane.home.x + offs[i][0], lane.home.z + offs[i][1], "idle", Math.PI));
   }
   /** Walk to a pew's end (up the aisle), the family following cleanly in single file behind you. */
-  async function walkTo(pew) {
-    const { side } = pewOf(pew), end = pewEnd(pew), famX = side === 0 ? -2.2 : 2.2;
-    const active = walking.filter(Boolean);
+  async function walkTo(pew, side) {
+    const lane = laneFor(side), usher = lane.usher, ax = lane.axis;
+    const { side: pewSide } = pewOf(pew), end = pewEnd(pew, two), famX = two ? ax : (pewSide === 0 ? -2.2 : 2.2);
+    const active = lane.walking.filter(Boolean);
     await Promise.all([
-      usher.goTo(0, usher.g.position.z, 20 * speed),
-      ...active.map((a, i) => a.goTo(0, usher.g.position.z + 5.2 + i * WALK_GAP, 20 * speed)),
+      usher.goTo(ax, usher.g.position.z, 20 * speed),
+      ...active.map((a, i) => a.goTo(ax, usher.g.position.z + 5.2 + i * WALK_GAP, 20 * speed)),
     ]);
     await Promise.all([
-      usher.goTo(0, end.z + 2.5, 20 * speed),
-      ...active.map((a, i) => a.goTo(0, end.z + 2.5 + 5.2 + i * WALK_GAP, 20 * speed)),
+      usher.goTo(ax, end.z + 2.5, 20 * speed),
+      ...active.map((a, i) => a.goTo(ax, end.z + 2.5 + 5.2 + i * WALK_GAP, 20 * speed)),
     ]);
     await Promise.all([
       usher.goTo(end.x, end.z, 20 * speed),
       ...active.map((a, i) => a.goTo(famX, end.z + 2.5 + i * WALK_GAP, 20 * speed)),
     ]);
-    usher.pose("point"); usher.g.rotation.y = side === 0 ? -Math.PI / 2 : Math.PI / 2;
+    usher.pose("point"); usher.g.rotation.y = pewSide === 0 ? -Math.PI / 2 : Math.PI / 2;
     active.forEach((a) => { a.pose("idle"); a.g.rotation.y = Math.PI; });
   }
   /** Someone finished praying (Adoration): they get up, walk down the aisle and out the doors. */
@@ -340,8 +365,8 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   /** Mass begins: you step aside, and the priest and servers process up the aisle (or out of the royal doors). */
   async function procession() {
     await entryDone;
-    walking.forEach((a) => a && (a.g.visible = false));
-    await usher.goTo(-5, HOME.z + 1, 20); usher.pose("idle"); usher.g.rotation.y = Math.PI / 2;
+    for (const l of Object.values(lanes)) l.walking.forEach((a) => a && (a.g.visible = false));
+    await Promise.all(Object.values(lanes).map(async (l) => { await l.usher.goTo(l.home.x + l.dir, l.home.z + 1, 20); l.usher.pose("idle"); l.usher.g.rotation.y = l.dir < 0 ? Math.PI / 2 : -Math.PI / 2; }));
     for (const a of [priest, ...servers]) a.g.visible = true;
     const altar = FRONT_Z - 9;
     if (BYZ) {
@@ -358,7 +383,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
     }
     for (const a of [priest, ...servers]) a.g.rotation.y = 0;
   }
-  async function walkHome() { await usher.goTo(0, usher.g.position.z, 20 * speed); await usher.goTo(HOME.x, HOME.z, 20 * speed); usher.pose("idle"); usher.g.rotation.y = Math.PI; }
+  async function walkHome(side) { const { usher, axis, home } = laneFor(side); await usher.goTo(axis, usher.g.position.z, 20 * speed); await usher.goTo(home.x, home.z, 20 * speed); usher.pose("idle"); usher.g.rotation.y = Math.PI; }
 
   // ── each frame ──
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
@@ -418,6 +443,6 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
 
   /** Where each pew's button goes on screen: just beyond its wall end, at seat height. */
   const pewButton = (pew) => { const s = seatSpot(pew, SEATS - 1); return screenOf(s.x + (s.x < 0 ? -4.2 : 4.2), 2.5, s.z); };
-  return { update, resize, pick, sync, family, walkTo, walkHome, personLeave, procession, pewButton, screenOf, stayers, usherAt: () => screenOf(usher.g.position.x, 11, usher.g.position.z),
+  return { update, resize, pick, sync, family, walkTo, walkHome, personLeave, procession, pewButton, screenOf, stayers, usherAt: (side) => { const u = laneFor(side).usher; return screenOf(u.g.position.x, 11, u.g.position.z); },
     pewScreen: (pew) => { const s = seatSpot(pew, 2); return screenOf(s.x, 6, s.z); }, hasModels: () => Object.keys(models), dispose: () => { R.dispose(); R.forceContextLoss?.(); } };
 }
