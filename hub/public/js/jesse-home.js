@@ -22,7 +22,7 @@ export async function startJesse() {
   const ui = {
     stage: $("jesse-stage"), status: $("jesse-status"), card: $("jesse-card"), cardName: $("jesse-name"), cardRef: $("jesse-ref"),
     cardLine: $("jesse-line"), cardJesus: $("jesse-jesus"), cardSay: $("jesse-say"), watchBtn: $("jesse-watch"), skipBtn: $("jesse-skip"),
-    hint: $("jesse-hint"), openBtn: $("jesse-open"), hangBtn: $("jesse-hang"),
+    hint: $("jesse-hint"), caption: $("jesse-caption"), openBtn: $("jesse-open"), hangBtn: $("jesse-hang"),
   };
   // read aloud in the family's recorded voices (the same pick as the games), the computer voice only for the rest
   const voice = jesseVoice();

@@ -41,12 +41,13 @@ function parts(ui) {
   if (!ui.watchBtn) { ui.watchBtn = make("button", "jesse-watch", "▶ Watch the story", ui.card); ui.watchBtn.type = "button"; }
   if (!ui.skipBtn) { ui.skipBtn = make("button", "jesse-skip", "Skip ⏭", ui.stage); ui.skipBtn.type = "button"; ui.skipBtn.hidden = true; }
   if (!ui.hint) ui.hint = make("p", "jesse-hint", "Drag to turn the tree. Pinch to zoom.", ui.stage);
+  if (!ui.caption) ui.caption = make("p", "jesse-caption", "", ui.stage); // the day's name on the scene while it plays
   return ui;
 }
 
 /**
  * Show the tree in `ui.stage` (a sized box). ui: {stage, status, card, cardName, cardRef, cardLine, cardSay, openBtn,
- * hangBtn} and, if the page has them, {cardJesus, watchBtn, skipBtn, hint}; ui.speak(text) → Promise (done speaking)
+ * hangBtn} and, if the page has them, {cardJesus, watchBtn, skipBtn, hint, caption}; ui.speak(text) → Promise (done speaking)
  * and ui.hush() read aloud (without them the card's 🔊 is clicked, for a page that reads [data-say]).
  * info from jesseDay; save from cleanSave; store(save) keeps it.
  */
@@ -200,6 +201,7 @@ export async function mountJesseTree(ui, info, save, store) {
     cardId = id;
     ui.cardName.textContent = o.name; ui.cardRef.textContent = o.ref; ui.cardLine.textContent = o.line;
     ui.cardJesus.textContent = o.jesus;
+    ui.caption.textContent = `${o.name} · ${o.ref}`;
     if (!ui.speak) ui.cardSay.dataset.say = narration(o);
     ui.watchBtn.hidden = !SCENES[id] || !!story;
     ui.card.hidden = false;

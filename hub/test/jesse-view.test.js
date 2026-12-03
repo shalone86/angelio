@@ -39,3 +39,13 @@ test("the story scene is shown (the canvas fades back in) while it plays, and th
   assert.equal(view.story, null);
   assert.equal(canvas.style.opacity, "1", "the tree can be seen again");
 });
+
+test("the card sits under the tree, not over it, so it never covers a story scene; the scene shows a one-line caption", () => {
+  const html = fs.readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
+  const stage = html.slice(html.indexOf('id="jesse-stage"'), html.indexOf("</div>", html.indexOf('id="jesse-stage"')));
+  assert.ok(!stage.includes("jesse-card"), "the card is outside the stage");
+  assert.ok(stage.includes('id="jesse-caption"'), "the caption is on the stage");
+  const css = fs.readFileSync(new URL("../public/css/hub.css", import.meta.url), "utf8");
+  assert.doesNotMatch(css.match(/\.jesse-card \{[^}]*\}/)[0], /absolute/);
+  assert.match(css, /\.jesse-stage\[data-mode="story"\] \.jesse-caption \{ display: block; \}/);
+});
