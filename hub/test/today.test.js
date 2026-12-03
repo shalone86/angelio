@@ -130,13 +130,13 @@ test("pickStages: all done at the grade rolls to the next grade up; all done eve
   assert.deepEqual(pickStages(stagesMod, all, "2", 1).map((s) => s.id), ["b1"]);
   assert.deepEqual(pickStages(stagesMod, null, "3", 1), []);
 });
-test("pickStages with the real apps: Grammar 2nd grade done → 3rd grade; Letter Lane PreK done → Kindergarten", () => {
+test("pickStages with the real apps: Grammar 2nd grade done → 3rd grade; Letter Lane PreK done stays PreK", () => {
   const g2 = mods.grammar.stagesFor("2");
   const done = { levels: Object.fromEntries(g2.map((s) => [s.id, { done: 1, stars: 3 }])) };
   assert.match(pickStages(mods.grammar, done, "2", 1)[0].id, /^g3-/);
   const p = mods.letters.stagesFor("PreK");
   const doneP = { levels: Object.fromEntries(p.map((s) => [s.id, { done: 1, stars: 3 }])) };
-  assert.equal(pickStages(mods.letters, doneP, "PreK", 1)[0].id, "k-sight");
+  assert.ok(p.some((s) => s.id === pickStages(mods.letters, doneP, "PreK", 1)[0].id), "PreK never moves up to K on its own");
 });
 
 const REAL = Object.fromEntries(APPS.map((a) => [a, mods[a]]));
@@ -410,10 +410,10 @@ test("the rule, for every app and grade: all done, some with 1 star → those, l
 
 test("the rule, for every app and grade: every stage at the grade 2+ stars → the next grade up (Meet first), the kid's grade never changes", () => {
   let moved = 0;
-  for (const a of APPS) for (const g of GRADE_LABELS) {
+  for (const a of APPS) for (const g of GRADE_LABELS.filter((x) => x !== "PreK")) { // PreK stays PreK (own test)
     const list = mods[a].stagesFor(g);
     if (!list.length) continue;
-    const saved = rec(list, (s, i) => (i % 2 && g !== "PreK" ? 2 : 3)); // PreK needs 3 stars everywhere to move up
+    const saved = rec(list, (s, i) => (i % 2 ? 2 : 3)); // PreK needs 3 stars everywhere to move up
     // (some apps share stage ids between grades, e.g. Read Aloud's Magic e, so skip any higher grade the saves already finished)
     const up = GRADE_LABELS.slice(GRADE_LABELS.indexOf(g) + 1).find((x) => mods[a].stagesFor(x).some((s) => !mods[a].isDone(saved, s.id)));
     const got = pickStages(mods[a], saved, g, 1);
@@ -467,7 +467,7 @@ test("plans carry each step's why, per app, so one app can move up while another
   assert.equal(readPlan({ getItem: () => JSON.stringify(p) }).steps.length, p.steps.length); // the saved plan still reads fine
 });
 
-test("PreK practises to 3 stars: a 2-star PreK stage keeps the app at PreK; all 3 stars moves up to K", () => {
+test("PreK practises to 3 stars and never moves up to K on its own", () => {
   for (const a of APPS) {
     const list = mods[a].stagesFor("PreK"), up = mods[a].stagesFor("K");
     if (!list.length || !up.length) continue;
@@ -476,6 +476,8 @@ test("PreK practises to 3 stars: a 2-star PreK stage keeps the app at PreK; all 
     assert.equal(got.id, list[0].id, `${a}: a 2-star PreK stage comes back`);
     assert.deepEqual(got.why, { kind: "again", stars: 2 });
     const all3 = rec(list, 3);
-    assert.equal(pickStages(mods[a], all3, "PreK", 1)[0].why.grade, "K", `${a}: all 3 stars → K`);
+    const p = pickStages(mods[a], all3, "PreK", 1)[0];
+    assert.ok(list.some((s) => s.id === p.id), `${a}: PreK never moves up to K on its own`);
+    assert.equal(p.why.kind, "again");
   }
 });

@@ -121,7 +121,8 @@ export function pickStages(mod, saved, grade, n = 1) {
   };
   const again = (list) => list.map((s, i) => ({ s, i, st: stars(s.id) })).sort((a, b) => a.st - b.st || playedAt(saved, a.s.id) - playedAt(saved, b.s.id) || a.i - b.i);
   const own = mod.stagesFor(grade) ?? [];
-  for (const g of GRADE_LABELS.slice(GRADE_LABELS.indexOf(grade))) {
+  // PreK never moves up on its own (owner's call): a parent changes the kid's grade to K when ready.
+  for (const g of grade === "PreK" ? [grade] : GRADE_LABELS.slice(GRADE_LABELS.indexOf(grade))) {
     const src = g === grade ? own : mod.stagesFor(g) ?? [];
     if (!src.length) continue;
     const next = g === grade ? null : g;
