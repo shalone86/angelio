@@ -413,7 +413,7 @@ test("the rule, for every app and grade: every stage at the grade 2+ stars → t
   for (const a of APPS) for (const g of GRADE_LABELS) {
     const list = mods[a].stagesFor(g);
     if (!list.length) continue;
-    const saved = rec(list, (s, i) => (i % 2 ? 2 : 3));
+    const saved = rec(list, (s, i) => (i % 2 && g !== "PreK" ? 2 : 3)); // PreK needs 3 stars everywhere to move up
     // (some apps share stage ids between grades, e.g. Read Aloud's Magic e, so skip any higher grade the saves already finished)
     const up = GRADE_LABELS.slice(GRADE_LABELS.indexOf(g) + 1).find((x) => mods[a].stagesFor(x).some((s) => !mods[a].isDone(saved, s.id)));
     const got = pickStages(mods[a], saved, g, 1);
@@ -465,4 +465,17 @@ test("plans carry each step's why, per app, so one app can move up while another
   assert.deepEqual(by.grammar.why, { kind: "again", stars: 1 });
   assert.deepEqual(by.spell.why, { kind: "new" });
   assert.equal(readPlan({ getItem: () => JSON.stringify(p) }).steps.length, p.steps.length); // the saved plan still reads fine
+});
+
+test("PreK practises to 3 stars: a 2-star PreK stage keeps the app at PreK; all 3 stars moves up to K", () => {
+  for (const a of APPS) {
+    const list = mods[a].stagesFor("PreK"), up = mods[a].stagesFor("K");
+    if (!list.length || !up.length) continue;
+    const twoStar = rec(list, (s, i) => (i === 0 ? 2 : 3));
+    const got = pickStages(mods[a], twoStar, "PreK", 1)[0];
+    assert.equal(got.id, list[0].id, `${a}: a 2-star PreK stage comes back`);
+    assert.deepEqual(got.why, { kind: "again", stars: 2 });
+    const all3 = rec(list, 3);
+    assert.equal(pickStages(mods[a], all3, "PreK", 1)[0].why.grade, "K", `${a}: all 3 stars → K`);
+  }
 });

@@ -102,6 +102,8 @@ export const dateKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMon
  * `mod` = { stagesFor, isDone, starsOf? } (an app's js/today.js). Each pick is { id, title, intro?, why }, where why is
  * { kind: "new" | "again" | "next", stars?, grade? } so the page can say, kindly, why it was chosen.
  */
+/** Stars every stage at the kid's grade needs before an app moves on to the next grade: PreK practices to 3 stars (owner's call), the rest to 2. */
+export const moveUpAt = (grade) => (grade === "PreK" ? 3 : 2);
 export function pickStages(mod, saved, grade, n = 1) {
   const stars = (id) => (mod.starsOf ? mod.starsOf(saved, id) : mod.isDone(saved, id) ? 3 : 0);
   const withWhy = (s, why) => ({ ...s, why });
@@ -125,7 +127,7 @@ export function pickStages(mod, saved, grade, n = 1) {
     const next = g === grade ? null : g;
     const open = src.filter((s) => !mod.isDone(saved, s.id));
     if (open.length) return meetFirst(src, open, next ? { kind: "next", grade: next } : { kind: "new" });
-    const weak = again(src).filter((x) => x.st < 2);
+    const weak = again(src).filter((x) => x.st < moveUpAt(grade));
     if (weak.length) return weak.slice(0, n).map((x) => withWhy(x.s, { kind: "again", stars: x.st, ...(next ? { grade: next } : {}) }));
   }
   return again(own).slice(0, n).map((x) => withWhy(x.s, { kind: "again", stars: x.st }));
