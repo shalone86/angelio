@@ -42,7 +42,7 @@ const CAT_COLORS = ["#e08a38", "#32353d", "#b8afa4", "#d9c2a3", "#4c433b"];
 const BAND_ROBES = ["#c8262f", "#e3b341", "#2e5fa8", "#e3b341", "#c8262f"];
 const FOLK_SLUGS = ["child-walk", "child-girl-walk", "man-walk", "woman-walk", "grandfather-walk", "grandmother-walk"];
 
-export function createRoad(canvas, { models = {}, crewInfo }) {
+export function createRoad(canvas, { models = {}, crewInfo, together = false }) {
   const THREE = window.THREE;
   const R = new THREE.WebGLRenderer({ canvas, antialias: true });
   R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -350,20 +350,33 @@ export function createRoad(canvas, { models = {}, crewInfo }) {
   addProc(["child-girl-walk", "child-girl-idle"], 0, 13.2, randomLook(Math.random, { clothes: true }));
   addProc(["grandfather-walk", "man-beard-walk"], 4.5, 13.0, randomLook(Math.random, { older: true, clothes: true }));
 
-  // Player Advance Crew actor — starts facing away (-Z, Math.PI) up the road
-  const crewLook = { ...randomLook(), shirt: "#2e5fa8", dress: "#c8262f", belt: "#f4efe2" };
-  const crewActor = makePerson([crewInfo.voxWalk, crewInfo.voxIdle], crewLook, 1.12, SEASON_VESTMENT);
-  crewActor.g.rotation.y = Math.PI;
-  scene.add(crewActor.g);
-
-  // Subtle reach ring around advance crew
-  const reachRing = new THREE.Mesh(
-    new THREE.RingGeometry(8.5, 9.2, 32),
-    new THREE.MeshBasicMaterial({ color: "#fff1a8", side: THREE.DoubleSide, transparent: true, opacity: 0.45, depthWrite: false })
-  );
-  reachRing.rotation.x = -Math.PI / 2;
-  reachRing.position.y = 0.25;
-  scene.add(reachRing);
+  // Player Advance Crew actor(s) — start facing away (-Z, Math.PI) up the road. Two players: his same helper model twice, one in
+  // Blue (a blue shirt and a blue ring on the ground) and one in Red.
+  const crewActors = [];
+  const addCrew = (look, ringHex) => {
+    const actor = makePerson([crewInfo.voxWalk, crewInfo.voxIdle], look, 1.12, SEASON_VESTMENT);
+    actor.g.rotation.y = Math.PI;
+    scene.add(actor.g);
+    // Subtle reach ring around advance crew
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(8.5, 9.2, 32),
+      new THREE.MeshBasicMaterial({ color: ringHex, side: THREE.DoubleSide, transparent: true, opacity: 0.45, depthWrite: false })
+    );
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.y = 0.25;
+    scene.add(ring);
+    if (together) { // a bobbing blue or red diamond over the head, so each helper is easy to tell apart
+      const gem = new THREE.Mesh(new THREE.OctahedronGeometry(1.5), new THREE.MeshBasicMaterial({ color: ringHex }));
+      gem.scale.y = 1.5; gem.position.y = 14;
+      actor.g.add(gem);
+    }
+    crewActors.push({ actor, ring });
+  };
+  const baseLook = randomLook();
+  if (together) {
+    addCrew({ ...baseLook, shirt: "#2f7de1", dress: "#2f7de1", belt: "#f4efe2" }, "#2f7de1");
+    addCrew({ ...baseLook, shirt: "#e0453f", dress: "#e0453f", belt: "#f4efe2" }, "#e0453f");
+  } else addCrew({ ...baseLook, shirt: "#2e5fa8", dress: "#c8262f", belt: "#f4efe2" }, "#fff1a8");
 
   const obMeshes = new Map();
   let bellFxTimer = 0;
@@ -636,14 +649,16 @@ export function createRoad(canvas, { models = {}, crewInfo }) {
     procLight.intensity = litProc ? (night ? 1.85 : 0.75) + Math.sin(time * 10) * 0.12 : 0;
 
     // Crew position, smooth facing rotation, & reach ring
-    crewActor.g.position.set(g.crew.x, 0, g.crew.z);
-    const diff = Math.atan2(Math.sin(g.crew.dir - crewActor.g.rotation.y), Math.cos(g.crew.dir - crewActor.g.rotation.y));
-    crewActor.g.rotation.y += diff * Math.min(1, dt * 18);
-    crewActor.setWalk(g.crew.moving);
-    animFrames(g.crew.moving ? crewActor.walkMesh : crewActor.idleMesh, time);
-
-    reachRing.position.set(g.crew.x, 0.25, g.crew.z);
-    reachRing.material.opacity = g.crew.fixingId ? 0.55 : 0.24;
+    (g.runners ?? [g.crew]).forEach((c, i) => {
+      const { actor, ring } = crewActors[i] ?? crewActors[0];
+      actor.g.position.set(c.x, 0, c.z);
+      const diff = Math.atan2(Math.sin(c.dir - actor.g.rotation.y), Math.cos(c.dir - actor.g.rotation.y));
+      actor.g.rotation.y += diff * Math.min(1, dt * 18);
+      actor.setWalk(c.moving);
+      animFrames(c.moving ? actor.walkMesh : actor.idleMesh, time);
+      ring.position.set(c.x, 0.25, c.z);
+      ring.material.opacity = c.fixingId ? 0.6 : together ? 0.4 : 0.24;
+    });
 
     if (bellFxTimer > 0) {
       bellFxTimer -= dt;

@@ -210,3 +210,29 @@ body.match-game .topbar { display: none; }
 .finish .finish-links .btn.world-link { flex: 1 1 140px; justify-content: center; padding: 8px 12px; font-size: .88rem; border-radius: 14px; background: transparent; border: 1.5px solid var(--border); box-shadow: none; color: var(--muted); }
 .finish .finish-links .btn.world-link:hover { color: var(--text); border-color: var(--text); }
 .games-link-top { margin-left: -4px; background: linear-gradient(#7b4fd6, #b98cff); box-shadow: 0 2px 0 #5a35a8; }
+
+/* Two players. Take turns: a Blue / Red banner over the one board. Race: two small boards (side by side wide, stacked tall). */
+.turn-pill { font-weight: 900; font-size: 1.05rem; padding: 5px 16px; border-radius: 99px; color: #fff; box-shadow: 0 2px 0 rgb(0 0 0 / .25); }
+.turn-pill.blue { background: #2f7de1; } .turn-pill.red { background: #e0453f; }
+.board[data-turn="blue"] { box-shadow: 0 0 0 4px #2f7de1; } .board[data-turn="red"] { box-shadow: 0 0 0 4px #e0453f; }
+.board.feast-rush[data-turn] { box-shadow: 0 0 0 4px #ffd45c, 0 0 26px rgb(255 196 40 / .65); }
+.pop.blue { color: #d6e8ff; text-shadow: 0 2px 0 #12408a, 0 0 8px #2f7de1; } .pop.red { color: #ffe0dd; text-shadow: 0 2px 0 #8a1812, 0 0 8px #e0453f; }
+.race { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-height: 0; }
+.race .lane { display: grid; grid-template-rows: auto 1fr; min-height: 0; min-width: 0; border-radius: 20px; padding: 4px; border: 3px solid; }
+.race .lane.blue { border-color: #2f7de1; background: rgb(47 125 225 / .1); } .race .lane.red { border-color: #e0453f; background: rgb(224 69 63 / .1); }
+.race .lane.done { opacity: .9; }
+.lane-head { display: flex; align-items: center; gap: 6px; justify-content: center; font-weight: 900; color: #fff; border-radius: 12px; padding: 3px 10px; margin: 0 0 4px; font-size: .95rem; }
+.lane-head.blue { background: #2f7de1; } .lane-head.red { background: #e0453f; }
+.lane-head b { font-variant-numeric: tabular-nums; } .lane-of { opacity: .8; }
+.race .board { max-width: none; width: 100%; min-height: 0; gap: 5px; padding: 2px; --cols: 3; }
+.race .board[data-pairs] { --cols: 3; max-width: none; }
+.race .mcard { max-height: none; aspect-ratio: auto; height: 100%; min-height: 0; }
+.race .board { grid-auto-rows: minmax(0, 1fr); }
+.race .card-name { font-size: clamp(.6rem, 1.7vw, .8rem); }
+.race .symbol-medallion { font-size: clamp(1.4rem, 4vw, 2.2rem); }
+.race .saint-vox { width: 56%; }
+@media (orientation: portrait) {
+  .race { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  .race .board, .race .board[data-pairs] { --cols: 4; }
+}
+@media (orientation: landscape) and (max-height: 520px) { .race-play .race { grid-column: 1; grid-row: 2; } }

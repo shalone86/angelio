@@ -12,7 +12,7 @@ if (!S.settings().scoreScaleV2) {
 }
 
 import { createRouter } from "./kit/router.js";
-import { speak, stop } from "./kit/tts.js";
+import { speak, stop, whenQuiet } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { showLesson } from "./kit/lesson.js";
@@ -23,6 +23,9 @@ import { STAGES, stageById, isOpen } from "./stages.js";
 import { HELPERS, helperById, helperOpen } from "./helpers.js";
 import { newGame, tick, flip, useHint, multOf, starsFor, timeLeft, cardById } from "./match.js";
 import { loadPortraits } from "./portraits.js";
+import { togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherSummaryHtml } from "./kit/together.js";
+import { playRace } from "./race.js";
+import { renderBoardCards, syncBoardCards, cardSpeech } from "./board.js";
 
 const app = document.getElementById("app");
 const GAMES = "https://angelio.org/games/";
@@ -42,6 +45,13 @@ const starsOf = (st) => S.progress(progressId(st)).stars;
 const starsById = (id) => starsOf(stageById(id));
 const myHelper = () => { const h = helperById(S.settings().helper); return helperOpen(h, starsById) ? h : HELPERS[0]; };
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
+
+// What the setup sheet picked for the next round (used once, with armTogether)
+let pendingMode = "turns";
+export const TOGETHER_MODES = [{ id: "turns", label: "🔁 Take turns" }, { id: "race", label: "🏁 Race" }];
+const TURN_LINES = { blue: ["Blue's turn!", "Your turn, Blue!", "Go ahead, Blue!", "Blue, find a pair!"], red: ["Red's turn!", "Your turn, Red!", "Go ahead, Red!", "Red, find a pair!"] };
+const AGAIN_LINES = { blue: ["Blue again!", "Blue goes again!"], red: ["Red again!", "Red goes again!"] };
+const MEMORY_CHEERS = ["Great memories!", "What good memories!", "You two remember so well!", "Wonderful matching, both of you!", "Sharp eyes, both of you!"];
 
 const HELPER_SHORT = { starter: "Server", anthony: "Anthony", lucy: "Lucy", chrysostom: "Chrysostom", clare: "Clare", carlo: "Carlo", cecilia: "Cecilia" };
 
@@ -96,8 +106,20 @@ function viewHome() {
       </div>
       <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(cur.blurb)}</p>
     </section>
+    ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
+  // "Play together": a small chip, a short setup (which stage, take turns or race), then one round for two (the next starts solo again)
+  wireTogetherChip(app, () => {
+    const open = STAGES.filter((st, i) => isOpen(i, starsOf));
+    const last = open.find((st) => st.id === S.settings().lastStage) ?? open[0];
+    openTogetherSetup({
+      choices: open.map((st) => ({ id: st.id, label: `${st.icon} ${st.name}` })), chosen: last.id,
+      intro: "Blue and Red take turns, or race on two boards.", split: false, ask: "Ready?",
+      second: { label: "How to play", choices: TOGETHER_MODES, chosen: "turns" },
+      onPlay: (id, mode) => { pendingMode = mode ?? "turns"; armTogether(); location.hash = `#/play/${id}`; },
+    });
+  });
   const perk = app.querySelector(".char-perk");
   app.querySelectorAll("[data-helper]").forEach((b) => b.addEventListener("click", () => {
     const h = helperById(b.dataset.helper);
@@ -117,11 +139,14 @@ function viewHome() {
 
 function viewPlay(stageId) {
   const daily = stageId === "daily", dateKey = todayKey();
+  const mode = !daily && takeTogether() ? pendingMode : null; // set up on the home page; every new round starts solo again
+  const two = mode === "turns", race = mode === "race";
   const stage = daily ? dailyStage(STAGES, "match", dateKey) : stageById(stageId ?? S.settings().lastStage), si = STAGES.indexOf(stage);
   if (!daily && !isOpen(si, starsOf)) { location.hash = "#/"; return; }
   if (!daily) S.setSetting("lastStage", stage.id);
   document.body.classList.add("in-game", "match-game");
   const helper = myHelper();
+  if (race) return playRace({ app, stage, helper, route });
   const unlockedBefore = new Set(HELPERS.filter((h) => helperOpen(h, starsById)).map((h) => h.id));
   const initSec = stage.endless ? (stage.startTime ?? 40) : (stage.length ?? 90);
   const clock0 = `${Math.floor(initSec / 60)}:${String(initSec % 60).padStart(2, "0")}`;
@@ -135,6 +160,7 @@ function viewPlay(stageId) {
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
       </div>
       <div class="status-strip">
+        ${two ? `<div class="turn-pill blue" data-turn role="status" aria-live="polite"></div>` : ""}
         <div class="status-pill" data-status>Get ready…</div>
         ${helper.hint ? `<button type="button" class="btn hint-btn" data-hint>🔍 Find Pair</button>` : ""}
       </div>
@@ -147,7 +173,7 @@ function viewPlay(stageId) {
 
   const $ = (s) => app.querySelector(s);
   const bubble = $(".match-bubble"), boardEl = $("[data-board]"), popsEl = $(".pops"), statusEl = $("[data-status]");
-  const hintBtn = $("[data-hint]");
+  const hintBtn = $("[data-hint]"), turnEl = $("[data-turn]");
   let alive = true, ended = false, raf = 0, cardEls = new Map(), g = null, stopListeners = () => {};
 
   function finish() {
@@ -167,10 +193,11 @@ function viewPlay(stageId) {
       newBest = dr.newBest;
       bestLine = `<p class="final-score">📅 Today (${esc(todayLabel())}) · <b>${score}</b>${dr.newBest ? " · new daily best!" : ` · today's best: ${dr.best}`}</p>`;
     } else {
-      const old = S.settings()[bestKey(stage)] || 0;
+      const bk = two ? `${bestKey(stage)}-2p` : bestKey(stage); // a round for two keeps its own best
+      const old = S.settings()[bk] || 0;
       const best = Math.max(old, score);
       newBest = score > old;
-      S.setSetting(bestKey(stage), best);
+      S.setSetting(bk, best);
       bestLine = `<p class="final-score">You scored <b>${score}</b>${newBest ? " · a new best!" : ` · best: ${best}`}</p>`;
     }
     showFinish(app, {
@@ -207,9 +234,15 @@ function viewPlay(stageId) {
         speak(h.say);
       }));
     }
+    if (two) {
+      const sum = togetherSummaryHtml(g.by, { verb: "found", thing: "pair", cheer: vary("memory-cheer", MEMORY_CHEERS) });
+      const line = `Blue found ${g.by.blue}, Red found ${g.by.red}. ${sum.cheer}`;
+      app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", sum.html);
+      whenQuiet().then(() => { if (alive && app.querySelector(".tg-sum")) speak(line); }); // after the sticker line, not over it
+    }
     app.querySelector(".finish h1")?.insertAdjacentHTML("afterend",
       `${bestLine}
-       <p class="muted">${g.wavesCleared} waves cleared · ${g.matches} matches · best streak ${g.bestStreak}${g.sharpEyes ? ` · ${g.sharpEyes} Sharp Eye` : ""}${stars < 3 ? ` · ${stage.star3} for three stars` : ""}</p>`);
+       <p class="muted">${g.wavesCleared} waves cleared · ${g.matches} matches · best streak ${g.bestStreak}${g.sharpEyes ? ` · ${g.sharpEyes} Sharp Eye` : ""}${stars < 3 ? ` · ${g.stage.star3} for three stars` : ""}</p>`);
     const all = app.querySelector('.finish .finish-links a[href="https://angelio.org/"]');
     if (all) all.href = GAMES;
   }
@@ -225,65 +258,19 @@ function viewPlay(stageId) {
     setTimeout(() => el.remove(), 1200);
   };
 
+  // Take turns: the banner says whose turn it is (and it is spoken once, a different line each time)
+  let shownTurn = null;
+  const showTurn = (turn, line) => {
+    if (!two || !turnEl) return;
+    turnEl.className = `turn-pill ${turn}`;
+    turnEl.textContent = `${turn === "blue" ? "🔵" : "🔴"} ${turn === "blue" ? "Blue" : "Red"}'s turn`;
+    boardEl.dataset.turn = turn;
+    if (turn !== shownTurn || line) { shownTurn = turn; speak(line ?? vary(`turn-${turn}`, TURN_LINES[turn])); }
+  };
+
   let portraits = new Map();
-  const cardSpeech = (card, s) => (card.kind === "saint" ? s.name : `${s.symbolLabel}! ${s.clue}`);
-
-  function renderBoard() {
-    boardEl.replaceChildren();
-    cardEls = new Map();
-    const pairs = g.cards.length / 2;
-    boardEl.dataset.pairs = String(pairs);
-    for (const c of g.cards) {
-      const s = saintById(c.saintId);
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "mcard";
-      btn.dataset.id = c.id;
-      btn.style.order = String(c.slot);
-      if (c.golden) btn.classList.add("golden");
-      if (c.faceUp) btn.classList.add("face-up");
-
-      const p = portraits.get(s.id);
-      const faceHtml = c.kind === "saint"
-        ? `<img class="saint-vox" src="${p?.frames?.[0] ?? ""}" data-saint="${s.id}" data-frame="0" alt="${esc(s.name)}" draggable="false">
-           <span class="card-name">${esc(s.short)}</span>
-           <span class="card-badge">${c.golden ? "✨" : ""}</span>`
-        : `<span class="symbol-medallion" aria-hidden="true">${s.symbol}</span>
-           <span class="card-name">${esc(s.symbolLabel)}</span>
-           <span class="card-badge">${c.golden ? "✨" : "Sign"}</span>`;
-
-      btn.innerHTML = `
-        <span class="mcard-inner">
-          <span class="mcard-face mcard-back" aria-hidden="true">
-            <span class="back-cross">✝</span>
-            <span class="back-swap" hidden>💨</span>
-          </span>
-          <span class="mcard-face mcard-front" style="--card-bg:${esc(s.cardBg)}">
-            ${faceHtml}
-          </span>
-        </span>`;
-      btn.setAttribute("aria-label", c.faceUp ? cardSpeech(c, s) : "Hidden saint card");
-      boardEl.append(btn);
-      cardEls.set(c.id, btn);
-    }
-    if (hintBtn) hintBtn.disabled = false;
-  }
-
-  function syncCards() {
-    for (const c of g.cards) {
-      const el = cardEls.get(c.id);
-      if (!el) continue;
-      const s = saintById(c.saintId);
-      el.classList.toggle("face-up", c.faceUp || c.matched);
-      el.classList.toggle("matched", c.matched);
-      el.classList.toggle("hinted", c.hinted);
-      el.classList.toggle("swapped", c.swapped && !c.matched);
-      const swapTag = el.querySelector(".back-swap");
-      if (swapTag) swapTag.hidden = !c.swapped || c.matched;
-      el.disabled = c.matched;
-      el.setAttribute("aria-label", c.faceUp || c.matched ? cardSpeech(c, s) : "Hidden saint card");
-    }
-  }
+  const renderBoard = () => { cardEls = renderBoardCards(g, boardEl, portraits); if (hintBtn) hintBtn.disabled = false; };
+  const syncCards = () => syncBoardCards(g, cardEls);
 
   let swapTimer = 0;
   function animateWindSwap(ids) {
@@ -340,10 +327,12 @@ function viewPlay(stageId) {
           ev.sharpEye ? "⚡ Sharp Eye!" : "",
           ev.timeAdded ? `+${ev.timeAdded.toFixed(1)}s` : "",
         ].filter(Boolean).join(" ");
-        pop(tags, cardEls.get(ev.ids[1]), ev.golden || ev.rush ? "good" : ev.sharpEye ? "quick" : "");
+        pop(tags, cardEls.get(ev.ids[1]), `${ev.golden || ev.rush ? "good" : ev.sharpEye ? "quick" : ""} ${ev.by ?? ""}`);
         say(bubble, `<b>${esc(s.name)}!</b> ${esc(s.blurb)}`, { speakText: false });
+        if (two && ev.by && !g.over) showTurn(ev.by, vary(`again-${ev.by}`, AGAIN_LINES[ev.by])); // a match keeps the turn
       } else if (ev.type === "mismatch") {
         sfx.oops();
+        if (two && ev.turn) showTurn(ev.turn);
         syncCards();
         ev.ids.forEach((id) => {
           const el = cardEls.get(id);
@@ -402,9 +391,10 @@ function viewPlay(stageId) {
     portraits = await loadPortraits(saintsForStage(stage.id));
     if (!alive) return;
 
-    g = newGame({ seed: daily ? dailySeed("match", dateKey) : Math.floor(Math.random() * 1e9), stage, helper });
+    g = newGame({ seed: daily ? dailySeed("match", dateKey) : Math.floor(Math.random() * 1e9), stage, helper, players: two ? 2 : 1 });
     window.__match = { game: g };
     renderBoard();
+    showTurn("blue", "Blue goes first! Peek fast!");
     say(bubble, `Peek fast! ${esc(stage.name)} starts!`, { speakText: false });
 
     const onBoardClick = (e) => {

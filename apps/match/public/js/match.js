@@ -62,15 +62,28 @@ function dealWave(g) {
   g.swapLeft = g.swapInterval;
 }
 
-export function newGame({ seed = 1, stage = stageById("apostles"), helper = helperById("starter") } = {}) {
+// Two players, taking turns on one board: Blue first; a match keeps the turn, a miss passes it. The round runs longer and asks
+// for more points to match, since two share it.
+export const TOGETHER = { time: 1.5, stars: 1.5 };
+export const otherPlayer = (p) => (p === "blue" ? "red" : "blue");
+
+/** `players: 2` is "Take turns" (one board, Blue then Red). `single: true` is one board, one wave, no clock: a Race lane
+ * (the game's `over` goes true the moment the wave is cleared). */
+export function newGame({ seed = 1, stage = stageById("apostles"), helper = helperById("starter"), players = 1, single = false, wave = 1 } = {}) {
+  if (players === 2) stage = { ...stage, ...(stage.length ? { length: Math.round(stage.length * TOGETHER.time) } : {}), star2: Math.round(stage.star2 * TOGETHER.stars), star3: Math.round(stage.star3 * TOGETHER.stars) };
+  if (single) stage = { ...stage, endless: false, length: 3600 };
   const g = {
+    players,
+    single,
+    turn: "blue",
+    by: { blue: 0, red: 0 },
     seed,
     stage,
     helper,
     r: rng(seed),
     t: 0,
     clock: stage.endless ? (stage.startTime ?? 45) : (stage.length ?? 90),
-    wave: 1,
+    wave,
     wavesCleared: 0,
     score: 0,
     matches: 0,
@@ -244,6 +257,8 @@ export function flip(g, cardId) {
     g.open = [];
     g.streak += 1;
     g.matches += 1;
+    const by = g.players === 2 ? g.turn : undefined;
+    if (by) g.by[by] += 1;
     g.bestStreak = Math.max(g.bestStreak, g.streak);
     g.comboLeft = g.comboWindow;
 
@@ -270,6 +285,7 @@ export function flip(g, cardId) {
 
     events.push({
       type: "match",
+      by,
       ids: [a.id, b.id],
       saintId: a.saintId,
       symbolPair,
@@ -295,6 +311,7 @@ export function flip(g, cardId) {
       g.phase = "clear";
       g.clearLeft = CLEAR_DELAY;
       events.push({ type: "wave-clear", wave: g.wave, bonus, flawless, timeAdded: waveTime });
+      if (g.single) { g.over = true; g.phase = "over"; events.push({ type: "board-done" }); } // a Race lane stops at its one board
     }
     return events;
   }
@@ -310,7 +327,8 @@ export function flip(g, cardId) {
     g.comboLeft = 0;
   }
   g.mismatchLeft = MISMATCH_TIME;
-  events.push({ type: "mismatch", ids: [a.id, b.id], forgiven });
+  if (g.players === 2) g.turn = otherPlayer(g.turn); // a miss passes the turn
+  events.push({ type: "mismatch", ids: [a.id, b.id], forgiven, turn: g.players === 2 ? g.turn : undefined });
   return events;
 }
 

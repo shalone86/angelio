@@ -101,18 +101,20 @@ export function togetherChip() {
 export function wireTogetherChip(root, onTap) { root.querySelector("[data-together]")?.addEventListener("click", onTap); }
 
 /** The setup sheet: the split picture, one line read aloud, an optional row of choices (`choices: [{id, label}]`, `chosen`),
- * and Play. Calls `onPlay(choiceId)`; "Not now" just closes. Returns a close function. */
-export function openTogetherSetup({ choices = [], chosen, onPlay, ask = "Ready?" } = {}) {
+ * optionally a second row (`second: {label, choices, chosen}`, e.g. take turns or race), `intro`/`split: false` for a game that
+ * isn't played by sides, and Play. Calls `onPlay(choiceId, secondChoiceId)`; "Not now" just closes. Returns a close function. */
+export function openTogetherSetup({ choices = [], chosen, onPlay, ask = "Ready?", second, intro, split = true } = {}) {
   style();
   const back = document.createElement("div");
   back.className = "tg-back";
-  const text = `Blue plays the left side, Red plays the right side. ${ask}`;
-  let pick = chosen ?? choices[0]?.id;
+  const text = `${intro ?? "Blue plays the left side, Red plays the right side."} ${ask}`;
+  let pick = chosen ?? choices[0]?.id, pick2 = second?.chosen ?? second?.choices?.[0]?.id;
   back.innerHTML = `<div class="tg-sheet" role="dialog" aria-modal="true" aria-label="Play together">
       <h2>👥 Play together</h2>
-      <div class="tg-split" aria-hidden="true"><div class="blue"><span><span class="big">🔵</span>Blue<br>left side</span></div><div class="red"><span><span class="big">🔴</span>Red<br>right side</span></div></div>
-      <p>Blue plays the <b>left</b> side.<br>Red plays the <b>right</b> side.<br>${esc(ask)}</p>
+      ${split ? `<div class="tg-split" aria-hidden="true"><div class="blue"><span><span class="big">🔵</span>Blue<br>left side</span></div><div class="red"><span><span class="big">🔴</span>Red<br>right side</span></div></div>` : ""}
+      <p>${intro ? `${esc(intro)}<br>` : "Blue plays the <b>left</b> side.<br>Red plays the <b>right</b> side.<br>"}${esc(ask)}</p>
       ${choices.length > 1 ? `<div class="tg-stages" role="group" aria-label="Pick a place">${choices.map((c) => `<button type="button" data-c="${esc(c.id)}" aria-pressed="${c.id === pick}">${esc(c.label)}</button>`).join("")}</div>` : ""}
+      ${second?.choices?.length > 1 ? `<div class="tg-stages" role="group" aria-label="${esc(second.label ?? "How to play")}">${second.choices.map((c) => `<button type="button" data-c2="${esc(c.id)}" aria-pressed="${c.id === pick2}">${esc(c.label)}</button>`).join("")}</div>` : ""}
       <button type="button" class="tg-go" data-go>▶ Play</button>
       <button type="button" class="tg-no" data-no>Not now</button>
     </div>`;
@@ -122,8 +124,11 @@ export function openTogetherSetup({ choices = [], chosen, onPlay, ask = "Ready?"
   back.querySelectorAll("[data-c]").forEach((b) => b.addEventListener("click", () => {
     pick = b.dataset.c; back.querySelectorAll("[data-c]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
   }));
+  back.querySelectorAll("[data-c2]").forEach((b) => b.addEventListener("click", () => {
+    pick2 = b.dataset.c2; back.querySelectorAll("[data-c2]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  }));
   back.querySelector("[data-no]").addEventListener("click", close);
-  back.querySelector("[data-go]").addEventListener("click", () => { close(); onPlay?.(pick); });
+  back.querySelector("[data-go]").addEventListener("click", () => { close(); onPlay?.(pick, pick2); });
   speak(text);
   return close;
 }
