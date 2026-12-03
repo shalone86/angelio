@@ -2,6 +2,7 @@
 
 import { SUBJECTS, APP_LIST } from "./apps.js";
 import { jingleOnce } from "./jingle.js";
+import { ofTheDay } from "./day-picks.js";
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
@@ -27,10 +28,12 @@ catalog.innerHTML = SUBJECTS.filter((s) => subject ? s.id === subject : !s.page)
 }).join("");
 
 // Watch & Sing's box: the app, plus today's course, lesson and song (the same picks as inside the app).
-const ofTheDay = (list, salt) => {
-  const d = new Date(), day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
-  return list.length ? list[(day * 7 + salt) % list.length] : null;
-};
+// ?date=2026-12-10 (or localStorage "watch:date", like Watch & Sing) previews another day.
+const today = (() => {
+  let d = new URLSearchParams(location.search).get("date");
+  if (!d) { try { d = localStorage.getItem("watch:date"); } catch { /* none */ } }
+  return /^\d{4}-\d{2}-\d{2}$/.test(d ?? "") ? d : new Date();
+})();
 const dayTile = (href, label, title, pic, emoji) => `
   <div class="tile day">
     <a class="tile-go" href="${href}" aria-label="${esc(label)}: ${esc(title)}">
@@ -44,13 +47,34 @@ if (faithTiles) fetch("/watch/data/library.json").then((r) => r.json()).then((li
   const lessons = lib.lessons.filter((x) => !x.hidden), songs = lib.songs.filter((x) => !x.hidden);
   const ids = new Set(lessons.map((x) => x.id));
   const courses = lib.courses.map((c) => ({ ...c, items: c.items.filter((i) => ids.has(i)) })).filter((c) => c.items.length);
-  const course = ofTheDay(courses, 5), lesson = ofTheDay(lessons, 0), song = ofTheDay(songs, 3);
+  const course = ofTheDay(courses, 5, today), lesson = ofTheDay(lessons, 0, today), song = ofTheDay(songs, 3, today);
   const first = course && lessons.find((l) => l.id === course.items[0]);
   faithTiles.insertAdjacentHTML("beforeend",
     (course ? dayTile(`/watch/#/course/${course.id}`, "Course of the day", course.title, first?.poster, course.emoji) : "")
     + (lesson ? dayTile(`/watch/#/lesson/${lesson.id}`, "Lesson of the day", lesson.title, lesson.poster) : "")
     + (song ? dayTile(`/watch/#/song/${song.id}`, "Song of the day", song.title, song.poster) : ""));
 }).catch(() => {});
+
+// Games' box, built like Watch & Sing's: the Games app card, today's game and two more, picked by date (Sticker World is the button below).
+const gameTile = (g, label) => `<div class="tile">
+    <a class="tile-go" href="/${g.path}/" aria-label="${esc(label)}: ${esc(g.name)}">
+      <img src="/${g.path}/icon.svg" alt="" width="88" height="88" loading="lazy">
+      <b>${esc(g.name)}</b><small>${esc(label)}</small><p>${esc(g.blurb)}</p>
+    </a>
+    <button type="button" class="tile-say" data-say="${esc(`${label}: ${g.name}. ${g.blurb}`)}" aria-label="Hear about ${esc(g.name)}">🔊</button>
+  </div>`;
+const gamesTiles = document.querySelector("#games .tiles");
+if (gamesTiles) {
+  const picks = [];
+  let pool = APP_LIST.filter((a) => a.subject === "games" && a.path);
+  for (const salt of [2, 4, 6]) {
+    const g = ofTheDay(pool, salt, today);
+    if (!g) break;
+    picks.push(g);
+    pool = pool.filter((x) => x !== g);
+  }
+  gamesTiles.insertAdjacentHTML("beforeend", picks.map((g, i) => gameTile(g, i ? "Try this game" : "Game of the day")).join(""));
+}
 
 const soon = APP_LIST.filter((a) => !a.path && (subject ? a.subject === subject : a.subject !== "games")); // Games has its own coming-soon tiles
 document.getElementById("soon").innerHTML = soon.length ? `<section class="soon-row" aria-label="Coming soon"><h3>Coming soon</h3>

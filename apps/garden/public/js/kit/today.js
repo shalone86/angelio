@@ -51,7 +51,7 @@ export const GRADE_IDS = {
   grammar: { 1: 1, 2: 2, 3: 3 },
   spell: { 1: 3, 2: 4, 3: 5 },
   write: { 1: 1, 2: 2, 3: 3, 4: 4, 5: 4 },
-  snap: { PreK: "prek", K: "numbers", 1: "numbers" },
+  snap: { PreK: "prek", K: "numbers" },
   doubles: { 1: 1, 2: 2, 3: 3 },
   regroup: { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 },
   fractions: { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 },
@@ -102,6 +102,8 @@ export const dateKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMon
  * `mod` = { stagesFor, isDone, starsOf? } (an app's js/today.js). Each pick is { id, title, intro?, why }, where why is
  * { kind: "new" | "again" | "next", stars?, grade? } so the page can say, kindly, why it was chosen.
  */
+/** Stars every stage at the kid's grade needs before an app moves on to the next grade: PreK practices to 3 stars (owner's call), the rest to 2. */
+export const moveUpAt = (grade) => (grade === "PreK" ? 3 : 2);
 export function pickStages(mod, saved, grade, n = 1) {
   const stars = (id) => (mod.starsOf ? mod.starsOf(saved, id) : mod.isDone(saved, id) ? 3 : 0);
   const withWhy = (s, why) => ({ ...s, why });
@@ -119,13 +121,14 @@ export function pickStages(mod, saved, grade, n = 1) {
   };
   const again = (list) => list.map((s, i) => ({ s, i, st: stars(s.id) })).sort((a, b) => a.st - b.st || playedAt(saved, a.s.id) - playedAt(saved, b.s.id) || a.i - b.i);
   const own = mod.stagesFor(grade) ?? [];
-  for (const g of GRADE_LABELS.slice(GRADE_LABELS.indexOf(grade))) {
+  // PreK never moves up on its own (owner's call): a parent changes the kid's grade to K when ready.
+  for (const g of grade === "PreK" ? [grade] : GRADE_LABELS.slice(GRADE_LABELS.indexOf(grade))) {
     const src = g === grade ? own : mod.stagesFor(g) ?? [];
     if (!src.length) continue;
     const next = g === grade ? null : g;
     const open = src.filter((s) => !mod.isDone(saved, s.id));
     if (open.length) return meetFirst(src, open, next ? { kind: "next", grade: next } : { kind: "new" });
-    const weak = again(src).filter((x) => x.st < 2);
+    const weak = again(src).filter((x) => x.st < moveUpAt(grade));
     if (weak.length) return weak.slice(0, n).map((x) => withWhy(x.s, { kind: "again", stars: x.st, ...(next ? { grade: next } : {}) }));
   }
   return again(own).slice(0, n).map((x) => withWhy(x.s, { kind: "again", stars: x.st }));

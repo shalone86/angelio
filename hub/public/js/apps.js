@@ -6,7 +6,7 @@ export const SUBJECTS = [
   { id: "language", title: "Reading & Writing", emoji: "📖", color: "#14a37f" },
   { id: "faith", title: "Watch & Sing", emoji: "🎵", color: "#ff7a59" },
   { id: "history", title: "History", emoji: "🗺️", color: "#7c5cff" },
-  // the games have their own page (angelio.org/games/); the home page has a banner to it, not tiles
+  // the games have their own page (angelio.org/games/); the home page has a box with the Games app, today's game and more
   { id: "games", title: "Games", emoji: "🎮", color: "#e0453f", page: "/games/" },
 ];
 

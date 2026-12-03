@@ -33,6 +33,7 @@
       <a href="/reading/">📖 Reading</a>
       <a href="/watch/">🎵 Watch &amp; Sing</a>
       <a href="/games/">🎮 Games</a>
+      <a href="/stickers/">🌍 Sticker World</a>
     </nav>
   </header>
   <section class="hero">
@@ -40,6 +41,18 @@
     <h1>Pick a game!</h1>
     <p class="lede">Free learning games that read everything out loud. Tap 🔊 to hear what a game is.</p>
   </section>
+  <div class="lesson-row">
+    <a class="world-banner today-banner" href="/today/">
+      <span class="wb-em" aria-hidden="true">📅</span>
+      <span><b>Today's Lesson</b><br>A few short games, picked for you: one for words, one for math.</span>
+      <span class="wb-go" aria-hidden="true">▶</span>
+    </a>
+    <button type="button" class="world-banner jesse-banner" id="jesse-btn" hidden aria-expanded="false" aria-controls="jesse">
+      <span class="wb-em" aria-hidden="true">🌿</span>
+      <span><b>Jesse Tree</b><br><span id="jesse-btn-line">Open today's Advent box!</span></span>
+      <span class="wb-go" aria-hidden="true">▶</span>
+    </button>
+  </div>
   <section id="jesse" class="panel jesse" hidden aria-labelledby="jesse-h">
     <h2 id="jesse-h">🌿 Jesse Tree <button type="button" class="tile-say" data-say="Jesse Tree. It is one big story, from Creation to the birth of Jesus. Every day of Advent, a new box is waiting under the tree. Open it, watch the story, and hang the ornament anywhere you like." aria-label="Hear about the Jesse Tree">🔊</button></h2>
     <p class="jesse-status" id="jesse-status" aria-live="polite"></p>
@@ -59,17 +72,17 @@
       <button type="button" class="tile-say" id="jesse-say" aria-label="Hear it again">🔊</button>
     </div>
   </section>
-  <a class="world-banner today-banner" href="/today/">
-    <span class="wb-em" aria-hidden="true">📅</span>
-    <span><b>Today's Lesson</b><br>A few short games, picked for you: one for words, one for math.</span>
-    <span class="wb-go" aria-hidden="true">▶</span>
-  </a>
   <div id="apps"></div>
-  <a class="world-banner games-banner" href="/games/">
-    <span class="wb-em" aria-hidden="true">🎮</span>
-    <span><b>Games</b><br>Candle Rack, Mass Usher and more: get the church ready and seat the families!</span>
-    <span class="wb-go" aria-hidden="true">▶</span>
-  </a>
+  <section class="subject" id="games" aria-label="Games" style="--c:#e0453f"><h2><span aria-hidden="true">🎮</span> Games</h2>
+    <div class="tiles">
+      <div class="tile">
+        <a class="tile-go" href="/games/" aria-label="Games: Candle Rack, Mass Usher and more. Get the church ready and seat the families!">
+          <img src="/games/icon.svg" alt="" width="88" height="88" loading="lazy">
+          <b>Games</b><small>All ages</small><p>Candle Rack, Mass Usher and more: get the church ready and seat the families!</p>
+        </a>
+        <button type="button" class="tile-say" data-say="Games. Candle Rack, Mass Usher and more: get the church ready and seat the families!" aria-label="Hear about Games">🔊</button>
+      </div>
+    </div></section>
   <p class="sticker-world-action"><a class="sticker-world-button" href="/stickers/">🌍 Play in Sticker World</a></p>
   <section id="readers" class="panel readers" hidden aria-labelledby="readers-h"><h2 id="readers-h">🗣️ Who reads to you?</h2>
     <p class="muted-s">Real people we know recorded the words the games say most. Pick a voice for every game!</p>

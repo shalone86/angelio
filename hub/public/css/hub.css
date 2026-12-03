@@ -131,7 +131,7 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .tile-go p { display: none; margin: 4px 0 0; color: var(--muted); font-size: .86rem; line-height: 1.3; }
 @media (min-width: 720px) {
   .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  #faith .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #faith .tiles, #games .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .tile-go p { display: block; }
 }
 .tile-say { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border-radius: 50%; border: 0; font-size: 1.15rem; cursor: pointer;
@@ -166,11 +166,6 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .reader { font: 800 1.05rem Nunito, sans-serif; display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 8px 16px; border-radius: 99px; border: 2px solid #b9d8f5; background: var(--card); color: var(--ink); cursor: pointer; }
 .reader .em { font-size: 1.5rem; }
 .reader[aria-pressed="true"] { background: #2a6db3; border-color: #2a6db3; color: #fff; }
-
-/* The Games banner on the home page (to angelio.org/games/) */
-.games-banner { background: linear-gradient(135deg, #ffe1d6, #fff4cc); box-shadow: 0 8px 0 #f0b79e; }
-.games-banner:active { box-shadow: 0 4px 0 #f0b79e; }
-@media (prefers-color-scheme: dark) { .games-banner { background: linear-gradient(135deg, #3a1f2a, #3a3213); } }
 
 /* The games page: sleek cover capsules (Option 4+1 hybrid) with aligned art, quiet footer, & corner speaker */
 .game-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; margin: 12px 0 28px; }
@@ -219,10 +214,11 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 
 .sticker-world-action { margin: 28px 0 0; text-align: center; }
 .sticker-world-button {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 52px;
-  padding: 8px 18px; border: 2px solid #eedec2; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 76px;
+  width: min(100%, 520px); box-sizing: border-box;
+  padding: 14px 32px; border: 2px solid #eedec2; border-radius: 999px;
   color: var(--ink); background: linear-gradient(#e3f0ff, var(--card));
-  box-shadow: 0 4px 0 #eedec2; font: 800 1.25rem/1.2 "Baloo 2", Nunito, sans-serif;
+  box-shadow: 0 4px 0 #eedec2; font: 800 1.7rem/1.2 "Baloo 2", Nunito, sans-serif;
   text-decoration: none;
 }
 .sticker-world-button:hover { text-decoration: underline; }
@@ -279,6 +275,15 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .today-banner:active { box-shadow: 0 4px 0 #9fd9bb; }
 .today-banner .wb-em { font-size: 2.2rem; }
 @media (prefers-color-scheme: dark) { .today-banner { background: linear-gradient(135deg, #17382e, #3a3213); } }
+/* Today's Lesson with the Jesse Tree button beside it (Advent only); stacked on a phone */
+.lesson-row { display: flex; gap: 14px; max-width: 760px; margin: 0 auto 14px; }
+.lesson-row > .world-banner { flex: 1 1 0; margin: 0; max-width: none; }
+.jesse-banner { border: 0; font: inherit; text-align: left; cursor: pointer; min-height: 76px; background: linear-gradient(135deg, #f1e8ff, #fff4cc); box-shadow: 0 8px 0 #c9b2ea, 0 16px 30px rgb(107 63 160 / .15); }
+.jesse-banner:active { box-shadow: 0 4px 0 #c9b2ea; }
+.jesse-banner .wb-em { font-size: 2.2rem; }
+.jesse-banner[aria-expanded="true"] .wb-go { transform: rotate(90deg); }
+@media (max-width: 640px) { .lesson-row { flex-direction: column; } }
+@media (prefers-color-scheme: dark) { .jesse-banner { background: linear-gradient(135deg, #2b2440, #3a3213); box-shadow: 0 8px 0 #0b1526; } }
 /* The Jesse Tree (Advent and Christmas only): an olive tree with the day's prize box at its foot (js/jesse-home.js) */
 .jesse { position: relative; background: linear-gradient(#f7efe0, #fffaf0); box-shadow: 0 8px 0 #e3cfa8; }
 .jesse h2 { display: flex; align-items: center; gap: 10px; color: #5b2f86; }
