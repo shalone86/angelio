@@ -167,11 +167,6 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .reader .em { font-size: 1.5rem; }
 .reader[aria-pressed="true"] { background: #2a6db3; border-color: #2a6db3; color: #fff; }
 
-/* An emoji in place of an app icon on a tile (Sticker World, Voxel Diorama) */
-.tile-emoji { display: grid; place-items: center; width: 88px; height: 88px; border-radius: 22px; font-size: 3rem; line-height: 1;
-  background: color-mix(in srgb, var(--c) 18%, #fff); box-shadow: 0 4px 10px rgb(0 0 0 / .12); }
-@media (prefers-color-scheme: dark) { .tile-emoji { background: #253a5c; } }
-
 /* The games page: sleek cover capsules (Option 4+1 hybrid) with aligned art, quiet footer, & corner speaker */
 .game-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; margin: 12px 0 28px; }
 @media (max-width: 520px) { .game-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }

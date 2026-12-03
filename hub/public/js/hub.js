@@ -55,29 +55,25 @@ if (faithTiles) fetch("/watch/data/library.json").then((r) => r.json()).then((li
     + (song ? dayTile(`/watch/#/song/${song.id}`, "Song of the day", song.title, song.poster) : ""));
 }).catch(() => {});
 
-// Games' box, built like Watch & Sing's: the Games app, today's game, Sticker World and the Voxel Diorama.
-const iconTile = (href, label, title, blurb, emoji, say) => `
-  <div class="tile">
-    <a class="tile-go" href="${href}" aria-label="${esc(title)}: ${esc(blurb)}">
-      <span class="tile-emoji" aria-hidden="true">${emoji}</span>
-      <b>${esc(title)}</b><small>${esc(label)}</small><p>${esc(blurb)}</p>
+// Games' box, built like Watch & Sing's: the Games app card, today's game and two more, picked by date (Sticker World is the button below).
+const gameTile = (g, label) => `<div class="tile">
+    <a class="tile-go" href="/${g.path}/" aria-label="${esc(label)}: ${esc(g.name)}">
+      <img src="/${g.path}/icon.svg" alt="" width="88" height="88" loading="lazy">
+      <b>${esc(g.name)}</b><small>${esc(label)}</small><p>${esc(g.blurb)}</p>
     </a>
-    <button type="button" class="tile-say" data-say="${esc(say)}" aria-label="Hear about ${esc(title)}">🔊</button>
+    <button type="button" class="tile-say" data-say="${esc(`${label}: ${g.name}. ${g.blurb}`)}" aria-label="Hear about ${esc(g.name)}">🔊</button>
   </div>`;
 const gamesTiles = document.querySelector("#games .tiles");
 if (gamesTiles) {
-  const live = APP_LIST.filter((a) => a.subject === "games" && a.path);
-  const g = ofTheDay(live, 2, today);
-  gamesTiles.insertAdjacentHTML("beforeend",
-    (g ? `<div class="tile">
-    <a class="tile-go" href="/${g.path}/" aria-label="Game of the day: ${esc(g.name)}">
-      <img src="/${g.path}/icon.svg" alt="" width="88" height="88" loading="lazy">
-      <b>${esc(g.name)}</b><small>Game of the day</small><p>${esc(g.blurb)}</p>
-    </a>
-    <button type="button" class="tile-say" data-say="${esc(`Game of the day: ${g.name}. ${g.blurb}`)}" aria-label="Hear about ${esc(g.name)}">🔊</button>
-  </div>` : "")
-    + iconTile("/stickers/", "All ages", "Sticker World", "Decorate scenes with stickers and play in a little world.", "🌍", "Sticker World. Decorate scenes with stickers and play in a little world.")
-    + iconTile("/games/diorama/", "All ages", "Voxel Diorama", "Build a 3D parish scene with your bells.", "🧱", "Voxel Diorama. Build a little 3D parish scene with the bells you earn."));
+  const picks = [];
+  let pool = APP_LIST.filter((a) => a.subject === "games" && a.path);
+  for (const salt of [2, 4, 6]) {
+    const g = ofTheDay(pool, salt, today);
+    if (!g) break;
+    picks.push(g);
+    pool = pool.filter((x) => x !== g);
+  }
+  gamesTiles.insertAdjacentHTML("beforeend", picks.map((g, i) => gameTile(g, i ? "Try this game" : "Game of the day")).join(""));
 }
 
 const soon = APP_LIST.filter((a) => !a.path && (subject ? a.subject === subject : a.subject !== "games")); // Games has its own coming-soon tiles
