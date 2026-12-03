@@ -82,11 +82,11 @@ export function swAssets(swText, base = "/") {
 // The pages a family uses on a trip (the games and apps have their own workers). Add a page here and run
 //   node tools/offline-assets.mjs
 // to rewrite the hub worker's ASSETS (and bump its VERSION).
-export const HUB_PAGES = ["/", "/today/", "/kids/", "/stickers/", "/math/", "/reading/", "/trip/", "/privacy", "/terms"];
+export const HUB_PAGES = ["/", "/today/", "/kids/", "/stickers/", "/math/", "/reading/", "/read-together/", "/trip/", "/privacy", "/terms"];
 // Pictures the pages build in code (not in their HTML): every sticker in Sticker World.
 export const HUB_FOLDERS = ["/stickers/art/", "/stickers/vox/"];
 // Loaded on demand from code with a computed name, or from a dialog (the Skill Search and its look), and the workers' shared part.
-export const HUB_EXTRA = ["/js/skill-search.js", "/css/skill-search.css", "/js/today.js", "/js/sw-offline.js"];
+export const HUB_EXTRA = ["/js/skill-search.js", "/css/skill-search.css", "/js/today.js", "/js/sw-offline.js", "/data/fluency.json"];
 
 /** Everything the hub worker should precache: hub files only (an app's files are its own worker's). */
 export function hubAssets(hubRoot = "hub/public") {

@@ -13,6 +13,7 @@ export const WHOLE_APPS = [
   { app: "articulate", emoji: "🗣️", name: "Articulate", title: "Speech sounds", about: "Say a word, hear it back, and see which sounds came through. Speech practice for r, s, th, l, sh and more.", words: "articulation speech therapy pronunciation talking sounds lisp stutter r s th l" },
   { app: "watch", emoji: "🎵", name: "Watch & Sing", title: "Songs & lessons", about: "Songs, sing-alongs and short video lessons for kids, with the words that light up.", words: "songs videos sing music lessons rosary prayers catholic faith hymns" },
   { app: "regroup", path: "/regroup/#/show", emoji: "🔢", name: "Big Number Board", title: "Show a number", about: "Show a number in standard, expanded and word form, for teaching place value.", words: "place value expanded form number words board parent tool" },
+  { app: "read-together", path: "/read-together/", emoji: "📖", name: "Read Together", title: "Reading practice", about: "A parent and a child read short sentences and stories together. Tap a stuck word to split it into sounds. Seven levels.", words: "reading practice fluency read together reading aloud decoding sounding out stuck word stories parent tool" },
   { app: "grammar", path: "/grammar/#/copy", emoji: "📝", name: "Show & Copy Board", title: "Words to copy", about: "Display words or sentences with Montessori grammar symbols for copywork.", words: "copywork copy handwriting montessori symbols board parent tool" },
 ];
 

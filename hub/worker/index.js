@@ -34,7 +34,7 @@ import { normalizeCode, newCode, codeStatus, day, month } from "./codes.js";
 import { stripeApi } from "./stripe.js";
 import { moveApi } from "./move.js";
 import { syncApi, cleanupSync } from "./sync.js";
-import { studioApi, backupToGitHub, READING_LIVE, ART_LIVE, CANDLES_LAYOUT, DIORAMA_SCENES, voxKey } from "./studio.js";
+import { studioApi, backupToGitHub, READING_LIVE, FLUENCY_LIVE, ART_LIVE, CANDLES_LAYOUT, DIORAMA_SCENES, voxKey } from "./studio.js";
 import { artSlug } from "../public/js/art-content.js";
 import { voiceSet, publicClips, isPrivate, putClip, deleteClip, voiceLinkApi, voicesAdminApi } from "./voices.js";
 
@@ -166,6 +166,12 @@ async function api(request, url, env) {
   if (route === "GET /api/content/reading") {
     const obj = env.WATCH_MEDIA ? await env.WATCH_MEDIA.get(READING_LIVE) : null;
     if (!obj) return json({ error: "no saved lessons" }, 404);
+    return new Response(obj.body, { headers: { "content-type": "application/json", "cache-control": "public, max-age=60", etag: obj.httpEtag } });
+  }
+  // Read Together's readings saved in the Studio (the page loads them; 404 = use data/fluency.json).
+  if (route === "GET /api/content/fluency") {
+    const obj = env.WATCH_MEDIA ? await env.WATCH_MEDIA.get(FLUENCY_LIVE) : null;
+    if (!obj) return json({ error: "no saved readings" }, 404);
     return new Response(obj.body, { headers: { "content-type": "application/json", "cache-control": "public, max-age=60", etag: obj.httpEtag } });
   }
   // Her drawings (the Studio's Drawings page): everyone may read them (Claude and the games load them here).
