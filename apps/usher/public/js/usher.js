@@ -50,30 +50,49 @@ export function familyKinds(size, r) {
 /** pew id → {row, side}; side 0 = left of the aisle, 1 = right. */
 export const pewOf = (id) => ({ row: Math.floor(id / 2), side: id % 2 });
 
-export function newGame({ seed = 1, length = ROUND, stage = SUNDAY, regulars, usher = {} } = {}) {
-  const r = rng(seed);
+// TOGETHER (two players on one device, kit/together.js): split down the aisle. Blue seats the left pews, Red the right
+// pews, each with their own usher at the front and their own stream of families at the doors. One shared score.
+// Each side has half the room, so each side's families come about 1.7 times as slowly (together a little busier than solo).
+export const TOGETHER = { every: 1.7, regulars: 0.75, stars: 1.15 };
+export const SIDES = ["blue", "red"];
+/** Which player a pew belongs to: the left pews (even ids) are Blue's, the right pews Red's. */
+export const sideOfPew = (id) => (pewOf(id).side === 0 ? "blue" : "red");
+/** The lines of families at the doors: just the game itself when solo, one for each side when two play. */
+export const lanesOf = (g) => (g.players === 2 ? SIDES.map((s) => g.lanes[s]) : [g]);
+/** The line a pew's family comes from (`side`: "blue" | "red"; ignored when solo). */
+const laneOf = (g, side) => (g.players === 2 ? g.lanes[side] : g);
+
+export function newGame({ seed = 1, length = ROUND, stage = SUNDAY, regulars, usher = {}, players = 1 } = {}) {
+  const r = rng(seed), two = players === 2;
   stage = { ...SUNDAY, ...stage };
-  regulars ??= stage.regulars;
+  if (two) stage = { ...stage, star2: Math.round(stage.star2 * TOGETHER.stars), star3: Math.round(stage.star3 * TOGETHER.stars) };
+  regulars ??= stage.regulars * (two ? TOGETHER.regulars : 1);
   if (stage.endless) length = Infinity;
   // the pews, with some regulars already sitting here and there (some of them won't scoot: "stay")
   const pews = Array.from({ length: (ROWS + 1) * 2 }, (_, id) => ({ id, ...pewOf(id), standing: isStanding(id), seats: Array(SEATS).fill(null) }));
   let pid = 1;
   for (const p of pews) if (!p.standing) for (let s = 0; s < SEATS; s++) if (r() < regulars) p.seats[s] = { family: 0, stay: r() < 0.3, pid: pid++, kind: pick(KINDS_ALONE, r) };
   const g = { r, t: 0, length, stage, usher, pews, nextPid: pid, left: 0, queue: [], nextFamily: 1, nextArrival: 0, families: {}, at: null, group: null,
-    score: 0, together: 0, split: 0, seatedPeople: 0, over: false };
+    score: 0, together: 0, split: 0, seatedPeople: 0, over: false, players: two ? 2 : 1 };
+  if (two) {
+    // each side: its own line at the doors, its own pew it's at, and its own tally of the people it seated
+    g.lanes = Object.fromEntries(SIDES.map((side) => [side, { side, queue: [], at: null, nextArrival: 0 }]));
+    g.by = { blue: { people: 0, families: 0 }, red: { people: 0, families: 0 } };
+  }
   if (stage.endless) for (const p of pews) for (const who of p.seats) if (who) who.until = stayTime(g) * (0.3 + r() * 0.7); // already praying a while
-  arrive(g);
+  for (const lane of lanesOf(g)) arrive(g, lane);
   return g;
 }
 
-function arrive(g) {
+function arrive(g, lane = g) {
   const d = difficulty(progress(g), g.stage), id = g.nextFamily++;
   const size = 1 + Math.floor(g.r() * d.biggest);
   const fam = { id, size, color: COLORS[(id - 1) % COLORS.length], parts: [], seated: 0, stay: Array.from({ length: size }, () => g.r() < 0.15),
     kinds: familyKinds(size, g.r), pids: Array.from({ length: size }, () => g.nextPid++) };
-  g.families[id] = fam; g.queue.push(id);
-  if (g.queue.length === 1) fam.front = g.t; // first in line: the clock for "quick!" starts
-  g.nextArrival = g.t + d.every * (0.8 + g.r() * 0.4);
+  if (lane.side) fam.side = lane.side;
+  g.families[id] = fam; lane.queue.push(id);
+  if (lane.queue.length === 1) fam.front = g.t; // first in line: the clock for "quick!" starts
+  lane.nextArrival = g.t + d.every * (g.players === 2 ? TOGETHER.every : 1) * (0.8 + g.r() * 0.4);
   return fam;
 }
 
@@ -82,47 +101,51 @@ export function tick(g, dt) {
   const ev = [];
   if (g.over) return ev;
   g.t = Math.min(g.length, g.t + dt);
-  if (g.t >= g.nextArrival && g.t < g.length - 5) { const f = arrive(g); ev.push({ type: "arrive", id: f.id, size: f.size }); }
+  for (const lane of lanesOf(g)) if (g.t >= lane.nextArrival && g.t < g.length - 5) { const f = arrive(g, lane); ev.push({ type: "arrive", id: f.id, size: f.size, side: lane.side }); }
   if (g.stage.endless) {
     // people finish praying and go home, one by one (their seat is free again)
     for (const p of g.pews) p.seats.forEach((who, s) => {
       if (who?.until != null && g.t >= who.until) { p.seats[s] = null; g.left++; ev.push({ type: "leave", pew: p.id, seat: s, pid: who.pid }); }
     });
     // the night is over when the line at the doors gets too long
-    if (g.queue.length >= g.stage.maxLine) { g.over = true; ev.push({ type: "end", reason: "line", time: g.t }); }
+    if (lanesOf(g).some((l) => l.queue.length >= g.stage.maxLine)) { g.over = true; ev.push({ type: "end", reason: "line", time: g.t }); }
     return ev;
   }
   // every seat and standing place is taken: Mass starts now, even with time left
   if (g.pews.every((p) => p.seats.every(Boolean))) {
     g.over = true;
-    const waiting = g.queue.reduce((n, id) => n + g.families[id].size - g.families[id].seated, 0);
+    const waiting = waitingPeople(g);
     ev.push({ type: "end", reason: "full", waiting, left: g.length - g.t });
     return ev;
   }
   if (g.t >= g.length) {
     g.over = true;
-    const waiting = g.queue.reduce((n, id) => n + g.families[id].size - g.families[id].seated, 0);
-    ev.push({ type: "end", waiting });
+    ev.push({ type: "end", waiting: waitingPeople(g) });
   }
   return ev;
 }
 
-/** The family being seated now (the first in line), or null. */
-export const current = (g) => (g.queue.length ? g.families[g.queue[0]] : null);
+const waitingPeople = (g) => lanesOf(g).reduce((n, l) => n + l.queue.reduce((m, id) => m + g.families[id].size - g.families[id].seated, 0), 0);
+/** The family being seated now (the first in line; `side` is Blue's or Red's line when two play), or null. */
+export const current = (g, side) => { const l = laneOf(g, side); return l.queue.length ? g.families[l.queue[0]] : null; };
 const empties = (p) => p.seats.filter((s) => !s).length;
 
-/** Tap a pew. With a family to seat: walk them there ({type: 'walk'}); tapped again at that pew: seat them. */
-export function tapPew(g, id) {
-  const fam = current(g), p = g.pews[id];
-  if (g.over || !fam || !p) return { type: "none" };
-  if (g.at !== id) { g.at = id; return { type: "walk", pew: id }; }
+/** Tap a pew. With a family to seat: walk them there ({type: 'walk'}); tapped again at that pew: seat them.
+ * When two play, `player` is whose finger it was: a pew only answers its own side (the other side's taps do nothing). */
+export function tapPew(g, id, player) {
+  const p = g.pews[id];
+  if (g.over || !p) return { type: "none" };
+  if (g.players === 2 && player !== sideOfPew(id)) return { type: "other-side" };
+  const lane = laneOf(g, sideOfPew(id)), fam = current(g, sideOfPew(id));
+  if (!fam) return { type: "none" };
+  if (lane.at !== id) { lane.at = id; return { type: "walk", pew: id }; }
   return seat(g, id);
 }
 
 /** Seat as many of the family as fit in this pew, together where possible (the longest run of empty seats first). */
 export function seat(g, id) {
-  const fam = current(g), p = g.pews[id];
-  if (!fam || g.at !== id) return { type: "none" };
+  const side = sideOfPew(id), lane = laneOf(g, side), fam = current(g, side), p = g.pews[id];
+  if (!fam || lane.at !== id) return { type: "none" };
   let left = fam.size - fam.seated;
   if (!empties(p)) return { type: "full", pew: id };
   const placed = [], reserved = p.seats.slice();
@@ -146,14 +169,16 @@ export function seat(g, id) {
     fam.seated++;
   }
   g.seatedPeople += placed.length;
+  if (g.by) g.by[side].people += placed.length;
   if (fam.seated < fam.size) return { type: "some", pew: id, placed, left: fam.size - fam.seated };
   // the whole family is seated: score it (a little more if quick), and back to the doors for the next one
   const quick = g.t - (fam.front ?? g.t) <= QUICK;
   const points = familyPoints(fam) + (quick ? 3 * fam.size : 0);
   g.score += points;
   if (fam.parts.length === 1) g.together++; else g.split++;
-  g.queue.shift(); g.at = null;
-  if (g.queue.length) g.families[g.queue[0]].front = g.t;
+  if (g.by) g.by[side].families++;
+  lane.queue.shift(); lane.at = null;
+  if (lane.queue.length) g.families[lane.queue[0]].front = g.t;
   return { type: "seated", pew: id, placed, points, quick, together: fam.parts.length === 1, family: fam.id };
 }
 
@@ -174,7 +199,7 @@ export function familyPoints(fam) {
  * keeping their order; someone who won't scoot (stay) stays, and the others stop at them. Only at the pew you're at. */
 export function scoot(g, id, dir) {
   const p = g.pews[id];
-  if (g.over || g.at !== id || !p) return { type: "none" };
+  if (g.over || !p || laneOf(g, sideOfPew(id)).at !== id) return { type: "none" };
   if (g.usher.noScoot) return { type: "shy", pew: id }; // the young usher doesn't ask anyone to scoot
   const firm = (who) => who.stay && !g.usher.moveStayers; // the respected usher moves even people who like their spot
   const before = JSON.stringify(p.seats);
@@ -198,8 +223,8 @@ export const longestRun = (p) => { let best = 0, n = 0; for (const s of p.seats)
 /** The experienced usher: on reaching a pew, people scoot whichever way makes the most room (or the room the family
  * needs, toward the wall if both do). */
 export function autoScoot(g, id) {
-  const p = g.pews[id], fam = current(g);
-  if (!g.usher.autoScoot || g.over || g.at !== id || !p || !fam) return { type: "none" };
+  const p = g.pews[id], fam = current(g, sideOfPew(id));
+  if (!g.usher.autoScoot || g.over || !p || laneOf(g, sideOfPew(id)).at !== id || !fam) return { type: "none" };
   const need = fam.size - fam.seated, before = p.seats;
   const tryDir = (dir) => { p.seats = before; scoot(g, id, dir); const run = longestRun(p), seats = p.seats; p.seats = before; return { dir, run, seats }; };
   const [wall, aisle] = [tryDir(+1), tryDir(-1)];

@@ -10,13 +10,14 @@ import { jingleOnce } from "./kit/jingle.js";
 S.init("usher:v1", { best: 0 });
 
 import { createRouter } from "./kit/router.js";
-import { speak, stop } from "./kit/tts.js";
+import { speak, stop, whenQuiet } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { showLesson } from "./kit/lesson.js";
 import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
-import { newGame, tick, tapPew, scoot, autoScoot, current, starsFor } from "./usher.js";
+import { newGame, tick, tapPew, scoot, autoScoot, current, starsFor, sideOfPew } from "./usher.js";
+import { sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml } from "./kit/together.js";
 import { USHERS, usherById, usherOpen } from "./ushers.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
 import { createNave, loadModels, MODELS } from "./nave.js";
@@ -37,7 +38,7 @@ const route = createRouter([
 
 // each stage's stars and best score (Sunday Mass keeps the ones from before there were stages)
 const progressId = (st) => st.progress ?? `usher-${st.id}`;
-const bestKey = (st) => (st.id === "sunday" ? "best" : `best-${st.id}`);
+const bestKey = (st, two = false) => (two ? `best2-${st.id}` : st.id === "sunday" ? "best" : `best-${st.id}`); // two players keep their own best
 const starsOf = (st) => S.progress(progressId(st)).stars;
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 
@@ -92,8 +93,17 @@ function viewHome() {
       </div>
       <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(cur.blurb)}</p>
     </section>
+    ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
+  // "Play together": a small chip, a short setup, then a round for two (the next round starts solo again)
+  wireTogetherChip(app, () => {
+    const open = STAGES.filter((st, i) => isOpen(i, starsOf));
+    const last = open.find((st) => st.id === S.settings().lastStage) ?? open[0];
+    openTogetherSetup({ choices: open.map((st) => ({ id: st.id, label: `${st.icon} ${st.name}` })), chosen: last.id,
+      ask: "Each of you has an usher and your own families. Ready?",
+      onPlay: (id) => { armTogether(); location.hash = `#/play/${id}`; } });
+  });
   const perk = app.querySelector(".char-perk");
   app.querySelectorAll("[data-usher]").forEach((b) => b.addEventListener("click", () => {
     const u = usherById(b.dataset.usher);
@@ -134,6 +144,7 @@ const dots = (fam, n = fam.size - fam.seated) => `<span class="fam" style="--c:$
 function viewPlay(stageId) {
   // "Play" in the top bar (#/play, no stage): the church played last; #/play/daily: Today's Challenge
   const daily = stageId === "daily", dateKey = todayKey();
+  const two = !daily && takeTogether(); // set up on the home page; every new round starts solo again (Today's Challenge is always solo)
   const stage = daily ? dailyStage(STAGES, "usher", dateKey) : stageById(stageId ?? S.settings().lastStage), si = STAGES.indexOf(stage);
   if (!daily && !isOpen(si, starsOf)) { location.hash = "#/"; return; }
   if (!daily) S.setSetting("lastStage", stage.id);
@@ -151,7 +162,8 @@ function viewPlay(stageId) {
         <div class="score"><b data-score>0</b></div>
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
       </div>
-      <div class="line-up" aria-label="Families waiting"><span data-with></span><span class="queue" data-queue></span>${stage.endless ? `<span class="wait-meter" data-wait aria-label="How long the line at the doors is"></span>` : ""}</div>
+      ${two ? `<div class="line-up two" aria-label="Families waiting">${["blue", "red"].map((side) => `<div class="lu ${side}"><span data-with="${side}"></span><span class="queue" data-queue="${side}"></span>${stage.endless ? `<span class="wait-meter" data-wait="${side}" aria-label="How long the ${side} line at the doors is"></span>` : ""}</div>`).join("")}</div>`
+        : `<div class="line-up" aria-label="Families waiting"><span data-with=""></span><span class="queue" data-queue=""></span>${stage.endless ? `<span class="wait-meter" data-wait="" aria-label="How long the line at the doors is"></span>` : ""}</div>`}
       <div class="pins" aria-hidden="true"></div>
       <div class="bubble ush-bubble" aria-live="polite"><span class="mascot" aria-hidden="true">⛪</span><p class="say"></p></div>
       <div class="pops" aria-hidden="true"></div>
@@ -161,10 +173,14 @@ function viewPlay(stageId) {
   const $ = (s) => app.querySelector(s);
   const bubble = $(".ush-bubble"), popsEl = $(".pops"), pinsEl = $(".pins"), canvas = $("canvas.nave"), btns = $("[data-pew-btns]");
   const talk = talker(bubble);
-  let alive = true, raf = 0, walking = false, nave = null;
+  let alive = true, raf = 0, nave = null;
+  // each side (or the one solo line) has its own state: is its usher walking, and which family is at its doors
+  const sides = two ? ["blue", "red"] : [undefined];
+  const lane = new Map(sides.map((side) => [side, { walking: false, lastFront: null }]));
+  const withSel = (side, k) => `[data-${k}="${side ?? ""}"]`;
 
   (async () => {
-    if (!daily && !S.progress(progressId(stage)).plays && (si === 0 || stage.endless)) {
+    if (!two && !daily && !S.progress(progressId(stage)).plays && (si === 0 || stage.endless)) {
       const card = $(".ush-lesson"); card.hidden = false;
       await showLesson(card, stage.endless ? {
         emoji: stage.icon, title: stage.name,
@@ -184,92 +200,115 @@ function viewPlay(stageId) {
     const models = await loadModels(MODELS);
     if (!alive) return;
     const who = myUsher();
-    nave = createNave(canvas, { models, rite: stage.rite, night: !!stage.endless, usherId: who.id, speed: who.speed });
+    nave = createNave(canvas, { models, rite: stage.rite, night: !!stage.endless, usherId: who.id, speed: who.speed, two });
     const fitView = () => nave?.resize({ top: ($(".hud")?.offsetHeight ?? 56) + 6, bottom: (bubble.offsetHeight || 60) + ($(".line-up")?.offsetHeight ?? 40) + 20 });
     fitView(); addEventListener("resize", fitView);
-    const g = newGame({ seed: daily ? dailySeed("usher", dateKey) : Math.floor(Math.random() * 1e9), stage, usher: who });
+    const g = newGame({ seed: daily ? dailySeed("usher", dateKey) : Math.floor(Math.random() * 1e9), stage, usher: who, players: two ? 2 : 1 });
     window.__usher = { game: g, nave }; // (for the browser tests)
-    nave.sync(g); nave.family(current(g));
-    talk(stage.say, { urgent: true });
+    const laneAt = (side) => (two ? g.lanes[side].at : g.at);
+    for (const side of sides) { nave.family(current(g, side), side); lane.get(side).lastFront = current(g, side)?.id ?? null; }
+    nave.sync(g);
+    // two players: a shared score, and each side's people seated
+    const counters = two ? togetherCounters($(".ush-play"), { top: `${($(".hud")?.offsetHeight ?? 56) + 2}px` }) : null;
+    talk(two ? "Blue seats the left pews. Red seats the right pews. Families are coming in on both sides!" : stage.say, { urgent: true });
 
     const pop = (text, x, y, cls = "") => { const el = document.createElement("div"); el.className = "pop " + cls; el.textContent = text; el.style.left = x + "px"; el.style.top = y + "px"; popsEl.append(el); setTimeout(() => el.remove(), 1200); };
-    const popAt = (id, text, cls) => { const p = nave.pewScreen(id); pop(text, p.x, p.y - 20, cls); };
+    const popAt = (id, text, cls = "") => { const p = nave.pewScreen(id); pop(text, p.x, p.y - 20, `${cls} ${two ? sideOfPew(id) : ""}`); };
 
     // ── a big button by each pew (its empty seats on it): the only way to pick a pew, so taps land cleanly ──
-    btns.innerHTML = g.pews.map((p) => `<button type="button" class="pew-btn${p.standing ? " stand" : ""}" data-pew="${p.id}" aria-label="${p.standing ? "Standing room" : `Pew ${p.id + 1}`}"></button>`).join("");
+    btns.innerHTML = g.pews.map((p) => `<button type="button" class="pew-btn${p.standing ? " stand" : ""}${two ? ` ${sideOfPew(p.id)}` : ""}" data-pew="${p.id}" aria-label="${p.standing ? "Standing room" : `Pew ${p.id + 1}`}"></button>`).join("");
     const btnOf = (id) => btns.querySelector(`[data-pew="${id}"]`);
     // a pew is picked by its button or by tapping the pew itself (a swipe never picks one)
-    const choose = async (id) => {
-      if (walking || g.over || id == null) return;
-      const r = tapPew(g, id);
+    const choose = async (id, player) => {
+      if (g.over || id == null) return;
+      const side = two ? sideOfPew(id) : undefined, L = lane.get(side);
+      if (L.walking) return;
+      const r = tapPew(g, id, player);
+      if (r.type === "other-side") return; // the other player's pew: nothing happens, quietly
       if (r.type === "walk") {
-        walking = true; sfx.tap(); nave.sync(g);
-        await nave.walkTo(id); walking = false;
+        L.walking = true; sfx.tap(); nave.sync(g);
+        await nave.walkTo(id, side); L.walking = false;
         // the experienced usher: people scoot as soon as you get there
         if (autoScoot(g, id).type === "scooted") { sfx.whoosh(); nave.sync(g); talk.once("auto", "Scoot over, please! People make room right away for the experienced usher."); }
         const empty = g.pews[id].seats.filter((s) => !s).length;
-        if (current(g) && empty === 0) talk("This pew is full. Tap a different pew!");
+        if (current(g, side) && empty === 0) talk("This pew is full. Tap a different pew!");
         else talk.once("at-pew", who.noScoot ? "Tap the pew again to seat them!" : "Swipe to make room, then tap the button again to seat them!");
         return;
       }
       if (r.type === "full") { sfx.tap(); talk("This pew is full. Tap a different pew!", { urgent: true }); return; }
       if (r.type === "some") {
-        walking = true; sfx.chime(); await nave.sync(g); walking = false;
+        L.walking = true; sfx.chime(); await nave.sync(g); L.walking = false;
+        if (two) counters.set(side, g.by[side].people);
         if (!g.over) talk(`${NUM[r.left] ?? r.left} more to seat. Tap another pew!`, { urgent: true }); return;
       }
       if (r.type === "seated") {
-        walking = true; const entered = nave.sync(g);
+        L.walking = true; const entered = nave.sync(g);
+        if (two) counters.set(side, g.by[side].people);
         if (g.pews[id].standing) talk.once("stand", "They can stand at the back. A seat is better, but standing works when the pews are full!", { urgent: true });
         if (r.together) { sfx.win(); popAt(id, `Together! +${r.points}`, "good"); talk(vary("together", ["Together! Wonderful!", "The whole family, side by side!", "Perfect, all together!"])); }
         else { sfx.chime(); popAt(id, `+${r.points}`); talk.once("split", "Seated! Families like to sit together, so try to keep them in one pew."); }
         if (r.quick) setTimeout(() => popAt(id, "Quick! ⚡", "quick"), 350);
         await entered;
-        if (g.over || !alive) { walking = false; return; }
-        await nave.walkHome(); walking = false;
+        if (g.over || !alive) { L.walking = false; return; }
+        await nave.walkHome(side); L.walking = false;
         if (g.over || !alive) return;
-        nave.family(current(g));
+        nave.family(current(g, side), side);
       }
     };
-    btns.addEventListener("click", (e) => { const b = e.target.closest("[data-pew]"); if (b) choose(+b.dataset.pew); });
+    // two players: a button belongs to whoever's finger is on that half of the screen (a key press, with no position, to the pew's own side)
+    btns.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-pew]"); if (!b) return;
+      const id = +b.dataset.pew;
+      choose(id, two ? (e.detail === 0 ? sideOfPew(id) : sideOfX(e.clientX, innerWidth)) : undefined);
+    });
 
     // ── a tap on a pew picks it; a swipe anywhere scoots the pew you're at (it never picks a different pew) ──
-    let down = null;
-    canvas.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY }; });
+    const downs = new Map(); // one per finger (two kids can tap and swipe at once); in two players each finger keeps the half of the screen it first touched
+    canvas.addEventListener("pointerdown", (e) => { downs.set(e.pointerId, { x: e.clientX, y: e.clientY, player: two ? sideOfX(e.clientX - canvas.getBoundingClientRect().left, canvas.clientWidth) : undefined }); });
+    canvas.addEventListener("pointercancel", (e) => downs.delete(e.pointerId));
     canvas.addEventListener("pointerup", (e) => {
-      if (!down || g.over) { down = null; return; }
-      const down0 = down, dx = e.clientX - down.x; down = null;
-      if (Math.abs(dx) < 24) { if (Math.abs(e.clientY - down0.y) < 24) choose(nave.pick(e.clientX, e.clientY)); return; }
-      if (g.at === null || walking) { sfx.tap(); talk.once("swipe-first", "Pick a pew first, then swipe to make room."); return; }
+      const down = downs.get(e.pointerId); downs.delete(e.pointerId);
+      if (!down || g.over) return;
+      const dx = e.clientX - down.x, side = two ? down.player : undefined;
+      if (Math.abs(dx) < 24) { if (Math.abs(e.clientY - down.y) < 24) choose(nave.pick(e.clientX, e.clientY), down.player); return; }
+      const at = laneAt(side);
+      if (at === null || lane.get(side).walking) { sfx.tap(); talk.once("swipe-first", "Pick a pew first, then swipe to make room."); return; }
       // toward the wall is +1 (a left pew's wall is on the left of the screen, a right pew's on the right)
-      const dir = (g.at % 2 === 0 ? -dx : dx) > 0 ? 1 : -1;
-      const r = scoot(g, g.at, dir);
+      const dir = (at % 2 === 0 ? -dx : dx) > 0 ? 1 : -1;
+      const r = scoot(g, at, dir);
       if (r.type === "shy") { sfx.tap(); talk.once("shy", "The young usher is too shy to ask people to scoot. Find a pew with room!", { urgent: true }); return; }
       if (r.type === "scooted") { sfx.whoosh(); nave.sync(g); talk.once("scooted", "Scoot over, please! Now tap the button to seat the family."); }
       else sfx.tap();
     });
 
     // ── the clock, arrivals, people going home, and what's on screen ──
-    let last = performance.now(), ended = false, endReason = null, lastFront = current(g)?.id ?? null;
+    let last = performance.now(), ended = false, endReason = null;
     const pins = new Map();
     const frame = (now) => {
       if (!alive) return;
       const dt = document.hidden ? 0 : Math.min(0.1, (now - last) / 1000); last = now;
       if (!ended) {
         for (const ev of tick(g, dt)) {
-          if (ev.type === "arrive") { sfx.pop(); talk.once("arrive", stage.endless ? "Someone else came to pray!" : "Another family just came in!"); if (stage.endless && g.queue.length >= stage.maxLine - 1) talk("The line at the doors is getting long!", { urgent: true }); }
+          if (ev.type === "arrive") { sfx.pop(); talk.once("arrive", stage.endless ? "Someone else came to pray!" : two ? "More families just came in!" : "Another family just came in!"); if (stage.endless && Math.max(...sides.map((s) => (two ? g.lanes[s] : g).queue.length)) >= stage.maxLine - 1) talk("The line at the doors is getting long!", { urgent: true }); }
           else if (ev.type === "leave") { nave.personLeave(ev.pid); talk.once("leave", "Someone finished praying and went home. A seat is free!"); }
           else if (ev.type === "end") { ended = true; endReason = ev.reason ?? "mass"; }
         }
-        const fam = current(g);
-        if (fam && fam.id !== lastFront && !walking && g.at === null) { lastFront = fam.id; nave.family(fam); }
-        if (fam && fam.id === lastFront && !walking && g.at === null && !fam.announced) { fam.announced = true; talk(`${fam.size === 1 ? "One person" : `A family of ${NUM[fam.size] ?? fam.size}`}! Tap a pew for them.`); }
-        if (!fam && lastFront !== null && !walking) { lastFront = null; nave.family(null); }
-        $("[data-with]").innerHTML = fam ? `<b>Now:</b> ${dots(fam)}` : "";
-        // Adoration: the night ends when the line at the doors fills this meter (one box a person or family waiting)
-        const meter = $("[data-wait]");
-        if (meter) { const n = Math.min(g.queue.length, stage.maxLine), html = `🚪 ${"<i class=on></i>".repeat(n)}${"<i></i>".repeat(stage.maxLine - n)}`;
-          if (meter.innerHTML !== html) meter.innerHTML = html; meter.classList.toggle("danger", n >= stage.maxLine - 2); }
-        $("[data-queue]").innerHTML = g.queue.length > 1 ? `<b>Next:</b> ${g.queue.slice(1, 4).map((id) => dots(g.families[id])).join("")}${g.queue.length > 4 ? ` <b>+${g.queue.length - 4}</b>` : ""}` : "";
+        for (const side of sides) {
+          const L = lane.get(side), ln = two ? g.lanes[side] : g, fam = current(g, side);
+          if (fam && fam.id !== L.lastFront && !L.walking && ln.at === null) { L.lastFront = fam.id; nave.family(fam, side); }
+          if (fam && fam.id === L.lastFront && !L.walking && ln.at === null && !fam.announced) {
+            fam.announced = true;
+            if (!two) talk(`${fam.size === 1 ? "One person" : `A family of ${NUM[fam.size] ?? fam.size}`}! Tap a pew for them.`);
+            else talk.once(`first-${side}`, `${side === "blue" ? "Blue" : "Red"}, ${fam.size === 1 ? "one person" : `a family of ${NUM[fam.size] ?? fam.size}`}! Tap a pew on your side.`); // said once for each side
+          }
+          if (!fam && L.lastFront !== null && !L.walking) { L.lastFront = null; nave.family(null, side); }
+          $(withSel(side, "with")).innerHTML = fam ? `<b>Now:</b> ${dots(fam)}` : "";
+          // Adoration: the night ends when the line at the doors fills this meter (one box a person or family waiting)
+          const meter = $(withSel(side, "wait"));
+          if (meter) { const n = Math.min(ln.queue.length, stage.maxLine), html = `🚪 ${"<i class=on></i>".repeat(n)}${"<i></i>".repeat(stage.maxLine - n)}`;
+            if (meter.innerHTML !== html) meter.innerHTML = html; meter.classList.toggle("danger", n >= stage.maxLine - 2); }
+          $(withSel(side, "queue")).innerHTML = ln.queue.length > 1 ? `<b>Next:</b> ${ln.queue.slice(1, 4).map((id) => dots(g.families[id])).join("")}${ln.queue.length > 4 ? ` <b>+${ln.queue.length - 4}</b>` : ""}` : "";
+        }
         const secs = stage.endless ? Math.floor(g.t) : Math.max(0, Math.ceil(g.length - g.t));
         $("[data-clock]").textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
         $("[data-score]").textContent = g.score;
@@ -279,9 +318,9 @@ function viewPlay(stageId) {
           b.style.left = at.x + "px"; b.style.top = at.y + "px";
           // no numbers on them: counting the empty seats is part of the game
           // standing room at the back shows a 🧍 (fewer points than a seat)
-          const here = g.at === id, label = here ? (standing ? "Stand!" : "Sit!") : standing ? "🧍" : "";
+          const here = laneAt(two ? sideOfPew(id) : undefined) === id, label = here ? (standing ? "Stand!" : "Sit!") : standing ? "🧍" : "";
           if (b.textContent !== label) b.textContent = label;
-          b.classList.toggle("here", here); b.disabled = walking;
+          b.classList.toggle("here", here); b.disabled = lane.get(two ? sideOfPew(id) : undefined).walking;
           b.setAttribute("aria-label", here ? (standing ? "Have them stand here" : "Seat them in this pew") : standing ? "Standing room at the back" : `Pew ${id + 1}`);
         }
         // the 📌 over anyone who won't scoot
@@ -302,7 +341,7 @@ function viewPlay(stageId) {
     async function finish() {
       btns.hidden = true;
       if (endReason === "full") {
-        say(bubble, `The church is full! ${service === "Liturgy" ? "The Divine Liturgy" : "Mass"} can start early. Ding, dong! Thank you for being such a kind usher!`);
+        say(bubble, `The church is full! ${service === "Liturgy" ? "The Divine Liturgy" : "Mass"} can start early. Ding, dong! Thank you for being ${two ? "such kind ushers" : "such a kind usher"}!`);
         await nave.procession();
         await new Promise((r) => setTimeout(r, 1200));
       } else if (endReason === "line") {
@@ -310,7 +349,7 @@ function viewPlay(stageId) {
         say(bubble, `The line at the doors got too long. Time to rest! You ushered for ${m} minute${m === 1 ? "" : "s"} and ${sec} seconds.`);
         await new Promise((r) => setTimeout(r, 3500));
       } else {
-        say(bubble, `Ding, dong! ${service === "Liturgy" ? "The Divine Liturgy" : "Mass"} is starting. Thank you for being such a kind usher!`);
+        say(bubble, `Ding, dong! ${service === "Liturgy" ? "The Divine Liturgy" : "Mass"} is starting. Thank you for being ${two ? "such kind ushers" : "such a kind usher"}!`);
         await nave.procession();
         await new Promise((r) => setTimeout(r, 1200));
       }
@@ -322,17 +361,17 @@ function viewPlay(stageId) {
         newBest = dr.newBest;
         bestLine = `<p class="final-score">📅 Today (${esc(todayLabel())}) · <b>${g.score}</b>${dr.newBest ? " · new daily best!" : ` · today's best: ${dr.best}`}</p>`;
       } else {
-        const old = S.settings()[bestKey(stage)] || 0;
+        const old = S.settings()[bestKey(stage, two)] || 0;
         const best = Math.max(old, g.score);
         newBest = g.score > old;
-        S.setSetting(bestKey(stage), best);
-        bestLine = `<p class="final-score">You scored <b>${g.score}</b>${newBest ? " · a new best!" : ` · your best: ${best}`}</p>`;
+        S.setSetting(bestKey(stage, two), best);
+        bestLine = `<p class="final-score">${two ? "Together you scored" : "You scored"} <b>${g.score}</b>${newBest ? " · a new best!" : ` · ${two ? "your best together" : "your best"}: ${best}`}</p>`;
       }
       cancelAnimationFrame(raf); nave.dispose(); nave = null;
       document.body.classList.remove("usher-game");
       showFinish(app, { id: daily ? `daily-${dateKey}` : progressId(stage), stars, mistakes: 0, byStars: true,
         title: daily ? (newBest ? "New daily best!" : "Today's Challenge!") : newBest ? "A new best!" : stage.endless ? "What a night!" : `Everyone's ready for ${service === "Liturgy" ? "the Liturgy" : "Mass"}!`,
-        done: `You scored ${g.score}.`, again: daily ? "#/play/daily" : `#/play/${stage.id}`, onAgain: route, next: opens ? { href: `#/play/${nextStage.id}`, label: `${nextStage.icon} ${nextStage.name}` } : null });
+        done: `${two ? "Together you scored" : "You scored"} ${g.score}.`, again: daily ? "#/play/daily" : `#/play/${stage.id}`, onAgain: route, next: opens ? { href: `#/play/${nextStage.id}`, label: `${nextStage.icon} ${nextStage.name}` } : null });
       const fresh = USHERS.filter((u) => usherOpen(u, starsById) && !unlockedBefore.has(u.id));
       if (fresh.length) app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", `<p class="finish-unlock">🎉 You can play as ${fresh.map((u) => `<b>${esc(u.name)}</b>`).join(" and ")} now!</p>`);
       const openUshers = USHERS.filter((u) => usherOpen(u, starsById)), pickedId = myUsher().id;
@@ -350,8 +389,13 @@ function viewPlay(stageId) {
           sfx.select(); speak(u.say);
         }));
       }
+      if (two) {
+        const sum = togetherSummaryHtml({ blue: g.by.blue.people, red: g.by.red.people }, { verb: "seated", thing: "person", things: "people" });
+        app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", sum.html);
+        whenQuiet().then(() => { if (alive) speak(sum.spoken); }); // after the sticker line, not over it
+      }
       app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", `${bestLine}
-        <p class="muted">${stage.endless ? `ushered ${Math.floor(g.t / 60)}:${String(Math.floor(g.t % 60)).padStart(2, "0")} · ${g.left} went home · ` : ""}${g.together} families together · ${g.split} split up · ${g.seatedPeople} people seated${stars < 3 ? ` · ${stage.star3} for three stars` : ""}</p>`);
+        <p class="muted">${stage.endless ? `ushered ${Math.floor(g.t / 60)}:${String(Math.floor(g.t % 60)).padStart(2, "0")} · ${g.left} went home · ` : ""}${g.together} families together · ${g.split} split up · ${g.seatedPeople} people seated${stars < 3 ? ` · ${g.stage.star3} for three stars` : ""}</p>`);
       // the finish screen's "All Angelio games" goes to the games page here, not the home page
       const all = app.querySelector(".finish .finish-links a[href=\"https://angelio.org/\"]"); if (all) all.href = "https://angelio.org/games/";
     }

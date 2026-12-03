@@ -4,16 +4,17 @@ import { jingleOnce } from "./kit/jingle.js";
 S.init("procession:v1", { best: 0 });
 
 import { createRouter } from "./kit/router.js";
-import { speak, stop } from "./kit/tts.js";
+import { speak, stop, whenQuiet } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { todayKey, todayLabel, dailySeed, dailyStage, vary } from "./kit/vary.js";
 import { honk } from "./honk.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
+import { sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml } from "./kit/together.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
 import { CREW, crewById, crewOpen } from "./crew.js";
 import {
-  newGame, tick, steerProcession, setTarget, setStick,
+  newGame, tick, steerProcession, setTarget, setStick, runnerOf, sideOfOb, canFix,
   starsFor, multiplierOf, KINDS, MOVING_KINDS, isNight, FRONT_Z, SPAWN_Z, ROAD_HALF, spawnFlock, GEESE_INTRO, GEESE_LINES, GEESE_DONE,
 } from "./procession.js";
 import { createRoad, loadModels, MODELS } from "./road.js";
@@ -86,8 +87,16 @@ function viewHome() {
       </div>
       <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(cur.blurb)}</p>
     </section>
+    ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
+  // "Play together": a small chip, a short setup, then one procession for two (the next one starts solo again)
+  wireTogetherChip(app, () => {
+    const open = STAGES.filter((st, i) => isOpen(i, starsOf));
+    const last = open.find((st) => st.id === S.settings().lastStage) ?? open[0];
+    openTogetherSetup({ choices: open.map((st) => ({ id: st.id, label: `${st.icon} ${st.name}` })), chosen: last.id,
+      onPlay: (id) => { armTogether(); location.hash = `#/play/${id}`; } });
+  });
 
   const perk = app.querySelector(".char-perk");
   app.querySelectorAll("[data-crew]").forEach((b) => b.addEventListener("click", () => {
@@ -108,6 +117,7 @@ function viewHome() {
 
 function viewPlay(stageId) {
   const daily = stageId === "daily", dateKey = todayKey();
+  const two = !daily && takeTogether(); // set up on the home page; every new round starts solo again
   const stage = daily ? dailyStage(STAGES, "procession", dateKey) : stageById(stageId ?? S.settings().lastStage), si = STAGES.indexOf(stage);
   if (!daily && !isOpen(si, starsOf)) { location.hash = "#/"; return; }
   if (!daily) S.setSetting("lastStage", stage.id);
@@ -156,7 +166,9 @@ function viewPlay(stageId) {
   const candlesEl = app.querySelector("[data-candles]");
 
   const rng = daily ? dailySeed("procession", dateKey) : Math.random;
-  const g = newGame(stage, { crewId: who.id, rng });
+  const g = newGame(stage, { crewId: who.id, rng, players: two ? 2 : 1 });
+  const counters = two ? togetherCounters(app.querySelector(".proc-play"), { top: `${(app.querySelector(".hud")?.offsetHeight ?? 50) + 40}px` }) : null;
+  const syncCounters = () => { if (counters) { counters.set("blue", g.by.blue); counters.set("red", g.by.red); } };
   let road = null;
   let alive = true, ended = false, raf = 0, prevTime = performance.now();
   const keysHeld = new Set();
@@ -191,12 +203,15 @@ function viewPlay(stageId) {
   app.querySelector("#steer-r").onclick = () => doSteer(1, true);
   app.querySelectorAll("[data-lane]").forEach((b) => { b.onclick = () => doSteer(Number(b.dataset.lane), false); });
 
-  let dragStart = null;
-  let dragged = false;
+  // Each finger belongs to the half of the screen it first touched (two players: Blue left, Red right) and moves only that
+  // player's helper; a tap on the other player's hazard just does nothing.
+  const fingers = new Map();
+  const playerAt = (clientX) => { if (!two) return undefined; const r = canvas.getBoundingClientRect(); return sideOfX(clientX - r.left, r.width); };
+  const runnerFor = (player) => (player ? runnerOf(g, player) : g.crew);
   canvas.addEventListener("pointerdown", (e) => {
     if (!road || g.over || g.arriving) return;
-    dragStart = { x: e.clientX, y: e.clientY };
-    dragged = false;
+    const player = playerAt(e.clientX), runner = runnerFor(player);
+    fingers.set(e.pointerId, { x: e.clientX, y: e.clientY, dragged: false, player, runner });
     const pt = road.pickRoadPoint(e.clientX, e.clientY);
     if (pt) {
       if (pt.z >= FRONT_Z - 4) {
@@ -204,23 +219,24 @@ function viewPlay(stageId) {
         doSteer(targetLane, false);
       } else {
         const nearOb = g.obs.reduce((best, o) => {
-          if (o.done) return best;
+          if (o.done || !canFix(runner, o)) return best;
           const d = Math.hypot(o.x - pt.x, o.z - pt.z);
           return d < Math.max(10, o.halfW + 4) && (!best || d < best.d) ? { o, d } : best;
         }, null)?.o;
         const lockOb = nearOb && !MOVING_KINDS.has(nearOb.kind) ? nearOb : null;
-        setTarget(g, lockOb ? lockOb.x : pt.x, lockOb ? lockOb.z : pt.z, lockOb?.id ?? null);
+        setTarget(g, lockOb ? lockOb.x : pt.x, lockOb ? lockOb.z : pt.z, lockOb?.id ?? null, runner);
       }
     }
   });
   canvas.addEventListener("pointermove", (e) => {
-    if (!dragStart || !road || g.over || g.arriving) return;
-    if (!dragged && Math.hypot(e.clientX - dragStart.x, e.clientY - dragStart.y) < 10) return;
-    dragged = true;
+    const f = fingers.get(e.pointerId);
+    if (!f || !road || g.over || g.arriving) return;
+    if (!f.dragged && Math.hypot(e.clientX - f.x, e.clientY - f.y) < 10) return;
+    f.dragged = true;
     const pt = road.pickRoadPoint(e.clientX, e.clientY);
-    if (pt && pt.z < FRONT_Z - 3) setTarget(g, pt.x, pt.z, null);
+    if (pt && pt.z < FRONT_Z - 3) setTarget(g, pt.x, pt.z, null, f.runner);
   });
-  const endRoadDrag = () => { dragStart = null; dragged = false; };
+  const endRoadDrag = (e) => { fingers.delete(e.pointerId); };
   addEventListener("pointerup", endRoadDrag);
   addEventListener("pointercancel", endRoadDrag);
 
@@ -228,13 +244,21 @@ function viewPlay(stageId) {
     const btn = e.target.closest("[data-ob]");
     if (!btn || !road || g.over || g.arriving) return;
     const ob = g.obs.find((o) => o.id === Number(btn.dataset.ob) && !o.done);
-    if (ob) { sfx.tap(); setTarget(g, ob.x, ob.z, MOVING_KINDS.has(ob.kind) ? null : ob.id); }
+    if (!ob) return;
+    const runner = runnerFor(playerAt(e.clientX));
+    if (!canFix(runner, ob)) return; // the other player's hazard: nothing happens, quietly
+    sfx.tap();
+    setTarget(g, ob.x, ob.z, MOVING_KINDS.has(ob.kind) ? null : ob.id, runner);
   });
 
   function updateKeyMove() {
     const dx = (keysHeld.has("arrowright") || keysHeld.has("d") ? 1 : 0) - (keysHeld.has("arrowleft") || keysHeld.has("a") ? 1 : 0);
     const dz = (keysHeld.has("arrowdown") || keysHeld.has("s") ? 1 : 0) - (keysHeld.has("arrowup") || keysHeld.has("w") ? 1 : 0);
-    setStick(g, dx, dz);
+    if (!two) { setStick(g, dx, dz); return; }
+    // two players on one keyboard: W A S D move Blue's helper, the arrow keys Red's
+    const k2 = (x) => (keysHeld.has(x) ? 1 : 0);
+    setStick(g, k2("d") - k2("a"), k2("s") - k2("w"), runnerOf(g, "blue"));
+    setStick(g, k2("arrowright") - k2("arrowleft"), k2("arrowdown") - k2("arrowup"), runnerOf(g, "red"));
   }
   const onKeyDown = (e) => {
     if (!alive || !road || g.over || g.arriving) return;
@@ -299,6 +323,7 @@ function viewPlay(stageId) {
         pins.appendChild(btn);
         pinMap.set(o.id, btn);
       }
+      if (two) btn.dataset.side = sideOfOb(o);
       const pt = road.project(o.x, o.gosling ? 3.2 : 5.2, o.z);
       btn.style.left = `${pt.x}px`;
       btn.style.top = `${pt.y}px`;
@@ -319,7 +344,7 @@ function viewPlay(stageId) {
         sfx.pop();
         const pt = road.project(ev.o.x, 6, ev.o.z);
         if (ev.o.kind === "goose") honk(ev.o.gosling ? 1.6 : 1);
-        popAt(pt.x, pt.y, `${ev.o.kind === "goose" ? "Honk! " : ""}+${ev.pts}`, ev.mult > 1 ? "good" : "");
+        popAt(pt.x, pt.y, `${ev.o.kind === "goose" ? "Honk! " : ""}+${ev.pts}`, `${ev.mult > 1 ? "good" : ""} ${ev.by ?? ""}`);
       } else if (ev.type === "flock") {
         sfx.oops();
         const first = !S.settings().geeseSeen;
@@ -373,9 +398,10 @@ function viewPlay(stageId) {
     ended = true;
     cleanup();
 
-    const stars = starsFor(stage, g.score, g.won);
-    const prevBest = S.settings()[bestKey(stage)] || 0;
-    if (g.score > prevBest) S.setSetting(bestKey(stage), g.score);
+    const stars = starsFor(g.stage, g.score, g.won);
+    const bk = two ? `${bestKey(stage)}-2p` : bestKey(stage); // a procession for two keeps its own best
+    const prevBest = S.settings()[bk] || 0;
+    if (g.score > prevBest) S.setSetting(bk, g.score);
     const dailyRec = daily ? S.saveDaily(dateKey, g.score, stars) : null;
     const dailyNote = daily ? (dailyRec.newBest ? `New Today's Challenge best: ${g.score}!` : `Today's best: ${dailyRec.best}`) : "";
     const starsAfter = (st) => (!daily && st.id === stage.id) ? Math.max(starsOf(st), stars) : starsOf(st);
@@ -393,6 +419,11 @@ function viewPlay(stageId) {
       onAgain: () => viewPlay(daily ? "daily" : stage.id),
       next: nextStage ? { label: `Play ${nextStage.name} →`, href: `#/play/${nextStage.id}` } : null,
     });
+    if (two) {
+      const sum = togetherSummaryHtml(g.by, { verb: "cleared", thing: "hazard" });
+      app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", sum.html);
+      whenQuiet().then(() => { if (!app.querySelector(".tg-sum")) return; speak(sum.spoken); }); // after the sticker line, not over it
+    }
     const newlyOpen = CREW.filter((c) => !unlockedBefore.has(c.id) && crewOpen(c, starsById));
     if (dailyNote) app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", `<p class="muted">${esc(dailyNote)}</p>`);
     if (newlyOpen.length) app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", `<p class="finish-unlock">${newlyOpen.map((c) => `${c.icon} ${esc(c.name)} joined!`).join(" · ")}</p>`);
@@ -421,6 +452,7 @@ function viewPlay(stageId) {
     road?.sync(g);
     syncHud();
     renderPins();
+    syncCounters();
     if (events.length) handleEvents(events);
     if (alive) raf = requestAnimationFrame(frame);
   }
@@ -428,13 +460,14 @@ function viewPlay(stageId) {
   window.__procession = {
     getState: () => ({
       ready: !!road, score: g.score, procLane: g.procLane, candles: g.candles,
-      fixes: g.fixes, dir: g.crew.dir, x: g.crew.x, z: g.crew.z, obs: g.obs.length,
+      fixes: g.fixes, players: g.players, by: { ...g.by }, runners: g.runners.map((r) => ({ side: r.side, x: r.x, z: r.z, target: r.target?.obId ?? null })),
+      dir: g.crew.dir, x: g.crew.x, z: g.crew.z, obs: g.obs.length,
       arriving: g.arriving, churchZ: g.churchZ,
       targetOb: g.crew.target?.obId ?? null,
       firstObDist: g.obs[0] ? Number(Math.hypot(g.crew.x - g.obs[0].x, g.crew.z - g.obs[0].z).toFixed(2)) : null,
     }),
     steer: (d, r = true) => doSteer(d, r),
-    walkTo: (x, z) => setTarget(g, x, z, null),
+    walkTo: (x, z, player) => setTarget(g, x, z, null, runnerFor(player)),
     toChurch: () => { if (!stage.endless) { g.elapsed = Math.max(0, stage.length - 3.0); g.obs = []; } },
     finish: (score = g.score) => { g.score = score; g.won = true; g.over = true; finishRound(); },
     spawnTest: (kind, x = 0, z = -42, dir = 1) => {
@@ -456,11 +489,11 @@ function viewPlay(stageId) {
   // Wait for decoded .vox models BEFORE building the 3D scene so stand-in characters never flash.
   modelsPromise.then((models) => {
     if (!alive || !canvas.isConnected) return;
-    road = createRoad(canvas, { models, crewInfo: who });
+    road = createRoad(canvas, { models, crewInfo: who, together: two });
     road.sync(g);
     syncHud();
     renderPins();
-    say(bubble, stage.rule);
+    say(bubble, two ? `${stage.rule} Blue helps on the left, Red on the right!` : stage.rule);
     prevTime = performance.now();
     raf = requestAnimationFrame(frame);
   });

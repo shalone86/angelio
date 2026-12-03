@@ -183,3 +183,17 @@ a.stage:active { transform: translateY(2px); box-shadow: none; }
 .finish .finish-links { margin: 14px 0 0 !important; padding-top: 10px; border-top: 1px solid var(--border); gap: 8px !important; }
 .finish .finish-links .btn.world-link { flex: 1 1 140px; justify-content: center; padding: 8px 12px; font-size: .88rem; border-radius: 14px; background: transparent; border: 1.5px solid var(--border); box-shadow: none; color: var(--muted); }
 .finish .finish-links .btn.world-link:hover { color: var(--text); border-color: var(--text); }
+
+/* Two players (kit/together.js has the counters' and the end summary's own styles): Blue's pews on the left, Red's on the right */
+.pew-btn.blue { background: #2f7de1; box-shadow: 0 3px 0 #1a4f96, 0 4px 10px rgb(0 0 0 / .3); }
+.pew-btn.red { background: #e0453f; box-shadow: 0 3px 0 #9a1f1a, 0 4px 10px rgb(0 0 0 / .3); }
+.pew-btn.stand.blue { background: #b8742a; border-color: #2f7de1; }
+.pew-btn.stand.red { background: #b8742a; border-color: #e0453f; }
+.pew-btn.here.blue, .pew-btn.here.red { background: #2fa866; box-shadow: 0 3px 0 #1f7a49, 0 0 0 5px rgb(255 215 94 / .8); }
+.line-up.two { left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); transform: none; width: auto; max-width: none; gap: 8px; padding: 0; background: none; box-shadow: none; flex-wrap: nowrap; }
+.line-up.two .lu { flex: 1 1 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px; padding: 5px 8px; border-radius: 16px; box-shadow: 0 2px 0 rgb(0 0 0 / .2); font-size: .92rem; }
+.line-up.two .lu.blue { background: #dcebff; border: 2px solid #2f7de1; }
+.line-up.two .lu.red { background: #ffe1de; border: 2px solid #e0453f; }
+.line-up.two .lu:has(> span:empty + span:empty:last-child) { visibility: hidden; }
+.line-up.two .queue { gap: 4px; }
+@media (orientation: landscape) and (max-height: 520px) { .line-up.two { left: auto; right: 0; width: 256px; flex-wrap: wrap; } }

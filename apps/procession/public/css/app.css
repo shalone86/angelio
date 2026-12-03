@@ -213,3 +213,8 @@ body.proc-game .topbar { display: none; }
 .finish .finish-links { margin: 14px 0 0 !important; padding-top: 10px; border-top: 1px solid var(--border); gap: 8px !important; }
 .finish .finish-links .btn.world-link { flex: 1 1 140px; justify-content: center; padding: 8px 12px; font-size: .88rem; border-radius: 14px; background: transparent; border: 1.5px solid var(--border); box-shadow: none; color: var(--muted); }
 .finish .finish-links .btn.world-link:hover { color: var(--text); border-color: var(--text); }
+
+/* Two players: each hazard's pin has a blue (left half) or red (right half) ring; the middle of the road is for both */
+.opin[data-side="blue"] .opin-tag { border-color: #2f7de1; box-shadow: 0 0 0 3px #cfe2fb, 0 2px 0 rgb(0 0 0 / .24); }
+.opin[data-side="red"] .opin-tag { border-color: #e0453f; box-shadow: 0 0 0 3px #fbd5d2, 0 2px 0 rgb(0 0 0 / .24); }
+.opin[data-side="both"] .opin-tag { border-color: #2f7de1; box-shadow: 0 0 0 3px #e0453f, 0 2px 0 rgb(0 0 0 / .24); }

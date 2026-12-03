@@ -52,6 +52,21 @@ export const GEESE_LINES = ["Geese on the road! Shoo every one!", "Here come the
   "Waddle waddle! Shoo each goose, one at a time!", "Look, geese! Each one needs its own shoo!"];
 export const GEESE_DONE = ["All the geese are shooed! Well done!", "The whole flock is gone! Hooray!", "Not one goose left on the road!", "Honk honk, goodbye geese!"];
 
+// ── Two players (Play together): Blue works the left half of the road, Red the right half ──
+export const TOGETHER = { gap: 0.72, extraCandles: 2, stars: 1.6, mid: 2.5, wide: 12, overlap: 3 };
+/** Whose hazard is this? By its x on the road: left of the middle is Blue's, right of it Red's. A hazard in the middle of the road
+ * (or a big one that spans it: the river, the band, a wide puddle) is for both. A goose belongs to whichever side it is on right now. */
+export function sideOfOb(o) {
+  if (o.kind !== "goose" && (o.halfW >= TOGETHER.wide || Math.abs(o.x) < TOGETHER.mid)) return "both";
+  return o.x < 0 ? "blue" : "red";
+}
+/** May this runner fix this hazard? A solo runner (no side) may fix anything. */
+export const canFix = (runner, o) => !runner.side || sideOfOb(o) === "both" || sideOfOb(o) === runner.side;
+/** The one player a fix counts for when the hazard was "both": the side its middle is on. */
+const tallySide = (o) => (o.x < 0 ? "blue" : "red");
+const newRunner = (x, side) => ({ x, z: 6, stickX: 0, stickZ: 0, target: null, fixingId: null, moving: false, dir: Math.PI, side });
+const runnerBounds = (r) => (r.side === "blue" ? { ...CREW_BOUNDS, maxX: TOGETHER.overlap } : r.side === "red" ? { ...CREW_BOUNDS, minX: -TOGETHER.overlap } : CREW_BOUNDS);
+
 const BIG_KINDS = new Set(["car", "truck", "brokenBridge", "bossBridge", "bossBand"]);
 
 const STRETCHES = [
@@ -81,12 +96,20 @@ export function starsFor(stage, score, survived) {
   return (survived && !stage.endless) || score >= 120 ? 1 : 0;
 }
 
-export function newGame(stage, { crewId = "sacristan", rng = Math.random } = {}) {
+export function newGame(stage, { crewId = "sacristan", rng = Math.random, players = 1 } = {}) {
   const who = crewById(crewId);
-  const candles = who.perk === "candle" ? 6 : 5;
+  const two = players === 2;
+  let candles = who.perk === "candle" ? 6 : 5;
+  if (two) { // a busier road for two: more candles to share, and the stars asked for are a bit higher
+    candles = Math.min(MAX_CANDLES, candles + TOGETHER.extraCandles);
+    stage = { ...stage, star2: Math.round(stage.star2 * TOGETHER.stars), star3: Math.round(stage.star3 * TOGETHER.stars) };
+  }
+  const runners = two ? [newRunner(-14, "blue"), newRunner(14, "red")] : [newRunner(0)];
 
   const g = {
     stage,
+    players: two ? 2 : 1,
+    by: { blue: 0, red: 0 },
     crewInfo: who,
     rng,
     t: 0,
@@ -105,15 +128,9 @@ export function newGame(stage, { crewId = "sacristan", rng = Math.random } = {})
     procX: LANE_X[1],
     wobble: 0,
 
-    // Advance crew runner — starts facing away (-Z, Math.PI) up the road
-    crew: {
-      x: 0, z: 6,
-      stickX: 0, stickZ: 0,
-      target: null, // { x, z, obId }
-      fixingId: null,
-      moving: false,
-      dir: Math.PI,
-    },
+    // Advance crew runner(s) — start facing away (-Z, Math.PI) up the road. Two players: [Blue's, Red's]; g.crew is always the first.
+    runners,
+    crew: runners[0],
 
     obs: [],
     nextId: 1,
@@ -123,6 +140,7 @@ export function newGame(stage, { crewId = "sacristan", rng = Math.random } = {})
     speedNow: stage.speedStart ?? 11.0,
     gap: [...(stage.gap ?? [2.6, 1.5])],
     spawnTimer: 1.5,
+    pace: two ? TOGETHER.gap : 1,
     lampTimer: stage.night ? 3.2 : 2.2,
     bridgeTimer: stage.bridgeEvery ? stage.bridgeEvery * 0.65 : Infinity,
     windTimer: stage.windEvery ? stage.windEvery * 0.8 : Infinity,
@@ -225,32 +243,32 @@ export function steerProcession(g, target, relative = true) {
 }
 
 /** Tap anywhere on the road or on an obstacle to send the advance crew running there. */
-export function setTarget(g, x, z, obId = null) {
+export function setTarget(g, x, z, obId = null, runner = g.crew) {
   if (g.over) return;
-  g.crew.stickX = 0;
-  g.crew.stickZ = 0;
-  g.crew.target = {
-    x: Math.max(CREW_BOUNDS.minX, Math.min(CREW_BOUNDS.maxX, x)),
-    z: Math.max(CREW_BOUNDS.minZ, Math.min(CREW_BOUNDS.maxZ, z)),
-    obId,
-  };
+  const b = runnerBounds(runner);
+  runner.stickX = 0;
+  runner.stickZ = 0;
+  runner.target = { x: Math.max(b.minX, Math.min(b.maxX, x)), z: Math.max(b.minZ, Math.min(b.maxZ, z)), obId };
 }
+/** Two players: the runner for "blue" or "red" (the one runner when playing alone). */
+export const runnerOf = (g, player) => g.runners.find((r) => r.side === player) ?? g.crew;
 
 /** Continuous directional input (keyboard arrows / WASD / thumb drag). */
-export function setStick(g, dx, dz) {
+export function setStick(g, dx, dz, runner = g.crew) {
   const len = Math.hypot(dx, dz);
   if (len < 0.05) {
-    g.crew.stickX = 0;
-    g.crew.stickZ = 0;
+    runner.stickX = 0;
+    runner.stickZ = 0;
     return;
   }
-  g.crew.stickX = dx / len;
-  g.crew.stickZ = dz / len;
-  g.crew.target = null;
+  runner.stickX = dx / len;
+  runner.stickZ = dz / len;
+  runner.target = null;
 }
 
-function awardFix(g, o, events) {
+function awardFix(g, o, events, by) {
   if (o.done) return;
+  if (g.players === 2) { by = by ?? tallySide(o); g.by[by] += 1; } else by = undefined;
   o.done = true;
   o.pr = o.need;
   g.streak += 1;
@@ -259,7 +277,7 @@ function awardFix(g, o, events) {
   const mult = multiplierOf(g);
   const gained = o.pts * mult;
   g.score += gained;
-  events.push({ type: "fixed", o, pts: gained, mult, streak: g.streak });
+  events.push({ type: "fixed", o, pts: gained, mult, streak: g.streak, by });
 
   if (o.kind === "goose") {
     o.vx = (o.dir ?? 1) * o.moveOut; // flaps and hurries off the way it was walking
@@ -315,12 +333,12 @@ export function stepSpawnInterval(g) {
     const scale = Math.max(0.28, Math.pow(0.78, minsFloor));
     const [a] = g.gap;
     const base = a * scale;
-    return Math.max(0.55, base * (0.75 + g.rng() * 0.5));
+    return Math.max(0.55, base * (0.75 + g.rng() * 0.5) * (g.pace ?? 1));
   }
   const frac = Math.min(1, g.elapsed / Math.max(1, g.stage.length));
   const [a, b] = g.gap;
   const mean = a + (b - a) * frac;
-  return mean * (0.8 + g.rng() * 0.4);
+  return mean * (0.8 + g.rng() * 0.4) * (g.pace ?? 1);
 }
 
 export const ANIMALS = ["dog", "cat"];
@@ -400,19 +418,21 @@ export function tick(g, dt) {
     const pdx = LANE_X[1] - g.procX;
     const maxProcStep = 56 * step;
     g.procX = Math.abs(pdx) <= maxProcStep ? LANE_X[1] : g.procX + Math.sign(pdx) * maxProcStep;
-    const dx = 0 - g.crew.x;
-    const dz = CHURCH_STOP_Z + CHURCH.front + CREW_R + 1 - g.crew.z; // on the steps in front of the doors
-    const d = Math.hypot(dx, dz);
-    if (d > 1) {
-      const mv = Math.min(d, 36 * step);
-      g.crew.x += (dx / d) * mv;
-      g.crew.z += (dz / d) * mv;
-      g.crew.moving = true;
-      g.crew.dir = Math.atan2(dx, dz);
-      outOfChurch(g);
-    } else {
-      g.crew.moving = false;
-      g.crew.dir = Math.PI;
+    for (const c of g.runners) {
+      const dx = (c.side === "blue" ? -4 : c.side === "red" ? 4 : 0) - c.x;
+      const dz = CHURCH_STOP_Z + CHURCH.front + CREW_R + 1 - c.z; // on the steps in front of the doors
+      const d = Math.hypot(dx, dz);
+      if (d > 1) {
+        const mv = Math.min(d, 36 * step);
+        c.x += (dx / d) * mv;
+        c.z += (dz / d) * mv;
+        c.moving = true;
+        c.dir = Math.atan2(dx, dz);
+        outOfChurch(g, c);
+      } else {
+        c.moving = false;
+        c.dir = Math.PI;
+      }
     }
     if (g.arriveT >= 2.2) {
       g.over = true;
@@ -432,9 +452,7 @@ export function tick(g, dt) {
     g.procLane = 1;
     g.speedNow = 0;
     g.obs = [];
-    g.crew.target = null;
-    g.crew.stickX = 0;
-    g.crew.stickZ = 0;
+    for (const c of g.runners) { c.target = null; c.stickX = 0; c.stickZ = 0; }
     events.push({ type: "church", msg: "We made it to church! The parish bells are ringing!" });
     return events;
   }
@@ -489,7 +507,7 @@ export function tick(g, dt) {
       const target = g.obs.filter((o) => !o.done && !o.boss && o.z > SPAWN_Z + 4 && o.z < FRONT_Z - 2)
         .sort((a, b) => b.z - a.z)[0];
       if (target) {
-        awardFix(g, target, events);
+        awardFix(g, target, events, g.players === 2 ? tallySide(target) : undefined);
         events.push({ type: "bell", o: target });
       }
     }
@@ -543,70 +561,27 @@ export function tick(g, dt) {
 
   // Crew movement & facing: faces away up road (Math.PI) when idle, fixing, or running forward; faces camera (0) only when walking back toward procession!
   const crewSpeed = g.crewInfo.perk === "speed" ? 45 : 36;
-  const crew = g.crew;
-  crew.fixingId = null;
-  if (crew.stickX !== 0 || crew.stickZ !== 0) {
-    crew.x += crew.stickX * crewSpeed * step;
-    crew.z += crew.stickZ * crewSpeed * step + targetRoadSpeed * step * 0.35;
-    crew.moving = true;
-    crew.dir = Math.atan2(crew.stickX, crew.stickZ);
-  } else if (crew.target) {
-    const tracked = crew.target.obId ? g.obs.find((o) => o.id === crew.target.obId && !o.done) : null;
-    if (crew.target.obId && !tracked) {
-      crew.target = null;
-      crew.moving = false;
-      crew.dir = Math.PI;
-    } else {
-      if (!tracked) {
-        crew.target.z = Math.min(CREW_BOUNDS.maxZ, crew.target.z + targetRoadSpeed * step);
-      }
-      const tx = Math.max(CREW_BOUNDS.minX, Math.min(CREW_BOUNDS.maxX, tracked ? tracked.x : crew.target.x));
-      const tz = Math.max(CREW_BOUNDS.minZ, Math.min(CREW_BOUNDS.maxZ, tracked ? tracked.z : crew.target.z));
-      const dx = tx - crew.x, dz = tz - crew.z;
-      const d = Math.hypot(dx, dz);
-      const stepReach = crewSpeed * step;
-      if (tracked && d <= stepReach) {
-        crew.x = tx;
-        crew.z = tz;
-        crew.moving = false;
-        crew.dir = Math.PI;
-      } else if (d > 0.8) {
-        const mv = Math.min(d, stepReach);
-        crew.x += (dx / d) * mv;
-        crew.z += (dz / d) * mv;
-        crew.moving = true;
-        crew.dir = Math.atan2(dx, dz);
-      } else {
-        crew.target = null;
-        crew.moving = false;
-        crew.dir = Math.PI;
-      }
-    }
-  } else {
-    crew.moving = false;
-    crew.dir = Math.PI;
-    crew.z = Math.min(CREW_BOUNDS.maxZ, crew.z + targetRoadSpeed * step * 0.25);
-  }
-  crew.x = Math.max(CREW_BOUNDS.minX, Math.min(CREW_BOUNDS.maxX, crew.x));
-  crew.z = Math.max(CREW_BOUNDS.minZ, Math.min(CREW_BOUNDS.maxZ, crew.z));
-  outOfChurch(g);
+  for (const crew of g.runners) moveRunner(g, crew, step, targetRoadSpeed, crewSpeed);
 
   // Check obstacle fixing progress & procession collisions
   const fixRate = g.crewInfo.perk === "fastFix" ? 1.5 : 1.0;
   const reachPad = 5.8;
-  // Geese are shooed one at a time: only the goose nearest the runner (of those in reach) fills its meter.
-  const inReach = (o) => Math.abs(crew.x - o.x) <= o.halfW + reachPad && Math.abs(crew.z - o.z) <= o.halfZ + reachPad;
-  const nearestGoose = g.obs.filter((o) => o.kind === "goose" && !o.done && inReach(o))
-    .sort((a, b) => Math.hypot(crew.x - a.x, crew.z - a.z) - Math.hypot(crew.x - b.x, crew.z - b.z) || a.id - b.id)[0] ?? null;
+  const inReach = (crew, o) => Math.abs(crew.x - o.x) <= o.halfW + reachPad && Math.abs(crew.z - o.z) <= o.halfZ + reachPad;
+  // Geese are shooed one at a time: only the goose nearest each runner (of those in reach, on its side) fills its meter.
+  const nearestGoose = new Map(g.runners.map((crew) => [crew, g.obs.filter((o) => o.kind === "goose" && !o.done && inReach(crew, o) && canFix(crew, o))
+    .sort((a, b) => Math.hypot(crew.x - a.x, crew.z - a.z) - Math.hypot(crew.x - b.x, crew.z - b.z) || a.id - b.id)[0] ?? null]));
 
   for (const o of g.obs) {
 
     if (!o.done) {
-      const nearCrew = inReach(o) && (o.kind !== "goose" || o === nearestGoose);
-      if (nearCrew) {
-        crew.fixingId = o.id;
-        o.pr += fixRate * step;
-        if (o.pr >= o.need) awardFix(g, o, events);
+      for (const crew of g.runners) {
+        if (o.done) break;
+        const nearCrew = inReach(crew, o) && canFix(crew, o) && (o.kind !== "goose" || o === nearestGoose.get(crew));
+        if (nearCrew) {
+          crew.fixingId = o.id;
+          o.pr += fixRate * step;
+          if (o.pr >= o.need) awardFix(g, o, events, crew.side);
+        }
       }
     }
 
@@ -704,11 +679,63 @@ export function tick(g, dt) {
   return events;
 }
 
+
+/** One runner's walking for this step: thumb-stick, else toward the tapped hazard or spot, else drifting back with the road. */
+function moveRunner(g, crew, step, targetRoadSpeed, crewSpeed) {
+  const B = runnerBounds(crew);
+  crew.fixingId = null;
+  if (crew.stickX !== 0 || crew.stickZ !== 0) {
+    crew.x += crew.stickX * crewSpeed * step;
+    crew.z += crew.stickZ * crewSpeed * step + targetRoadSpeed * step * 0.35;
+    crew.moving = true;
+    crew.dir = Math.atan2(crew.stickX, crew.stickZ);
+  } else if (crew.target) {
+    const tracked = crew.target.obId ? g.obs.find((o) => o.id === crew.target.obId && !o.done && canFix(crew, o)) : null;
+    if (crew.target.obId && !tracked) {
+      crew.target = null;
+      crew.moving = false;
+      crew.dir = Math.PI;
+    } else {
+      if (!tracked) {
+        crew.target.z = Math.min(B.maxZ, crew.target.z + targetRoadSpeed * step);
+      }
+      const tx = Math.max(B.minX, Math.min(B.maxX, tracked ? tracked.x : crew.target.x));
+      const tz = Math.max(B.minZ, Math.min(B.maxZ, tracked ? tracked.z : crew.target.z));
+      const dx = tx - crew.x, dz = tz - crew.z;
+      const d = Math.hypot(dx, dz);
+      const stepReach = crewSpeed * step;
+      if (tracked && d <= stepReach) {
+        crew.x = tx;
+        crew.z = tz;
+        crew.moving = false;
+        crew.dir = Math.PI;
+      } else if (d > 0.8) {
+        const mv = Math.min(d, stepReach);
+        crew.x += (dx / d) * mv;
+        crew.z += (dz / d) * mv;
+        crew.moving = true;
+        crew.dir = Math.atan2(dx, dz);
+      } else {
+        crew.target = null;
+        crew.moving = false;
+        crew.dir = Math.PI;
+      }
+    }
+  } else {
+    crew.moving = false;
+    crew.dir = Math.PI;
+    crew.z = Math.min(B.maxZ, crew.z + targetRoadSpeed * step * 0.25);
+  }
+  crew.x = Math.max(B.minX, Math.min(B.maxX, crew.x));
+  crew.z = Math.max(B.minZ, Math.min(B.maxZ, crew.z));
+  outOfChurch(g, crew);
+}
+
 /** The runner bumps into the church instead of walking through its walls: pushed out the nearest way (its sides or its
  * front; as the church rolls in toward the procession, its front pushes the runner along). */
-export function outOfChurch(g) {
+export function outOfChurch(g, c = g.crew) {
   if (g.churchZ == null) return;
-  const c = g.crew, zFront = g.churchZ + CHURCH.front + CREW_R, zBack = g.churchZ - CHURCH.back - CREW_R, half = CHURCH.halfW + CREW_R;
+  const zFront = g.churchZ + CHURCH.front + CREW_R, zBack = g.churchZ - CHURCH.back - CREW_R, half = CHURCH.halfW + CREW_R;
   if (c.z <= zBack || c.z >= zFront || Math.abs(c.x) >= half) return;
   const toFront = zFront - c.z, toSide = half - Math.abs(c.x);
   if (toSide < toFront) c.x = Math.sign(c.x || 1) * half; else c.z = zFront;
