@@ -51,7 +51,7 @@ export const GRADE_IDS = {
   grammar: { 1: 1, 2: 2, 3: 3 },
   spell: { 1: 3, 2: 4, 3: 5 },
   write: { 1: 1, 2: 2, 3: 3, 4: 4, 5: 4 },
-  snap: { PreK: "prek", K: "numbers", 1: "numbers" },
+  snap: { PreK: "prek", K: "numbers" },
   doubles: { 1: 1, 2: 2, 3: 3 },
   regroup: { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 },
   fractions: { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 },
