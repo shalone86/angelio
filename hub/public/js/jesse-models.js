@@ -8,17 +8,17 @@
 // Ornaments fit in 16 × 16 × 16 with a gold hanging loop on top; the tree is 48 across. Pure: no DOM.
 import { ORNAMENTS } from "./jesse-tree.js";
 
-const hash = (x, y, z) => (((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 3, 83492791)) >>> 0) % 1000) / 1000;
+export const hash = (x, y, z) => (((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 3, 83492791)) >>> 0) % 1000) / 1000;
 const rgb = (hex) => { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
 const toHex = (c) => "#" + c.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join("");
-const shade = (hex, k) => toHex(rgb(hex).map((v) => v * k));
+export const shade = (hex, k) => toHex(rgb(hex).map((v) => v * k));
 /** A color with a little speckle from place to place. */
-const tex = (hex, amt = 0.07) => (x, y, z) => shade(hex, 1 + (Math.round((hash(x, y, z) - 0.5) * 8) / 4) * amt); // 9 steps, so a palette stays small
+export const tex = (hex, amt = 0.07) => (x, y, z) => shade(hex, 1 + (Math.round((hash(x, y, z) - 0.5) * 8) / 4) * amt); // 9 steps, so a palette stays small
 
-const GOLD = "#e8b84a", WOOD = "#8a5a2e", WHITE = "#f6f3ea";
+export const GOLD = "#e8b84a", WOOD = "#8a5a2e", WHITE = "#f6f3ea";
 
 /** A tiny voxel sculptor (the same idea as course-scenes.js). */
-class V {
+export class V {
   constructor(lim) { this.lim = lim; this.m = new Map(); }
   key(x, y, z) { return (x * 128 + y) * 128 + z; }
   set(x, y, z, c) {
@@ -51,7 +51,7 @@ class V {
 }
 
 /** A five-pointed-ish star facing the viewer. */
-function star(v, cx, y, cz, c = "#ffd84a") {
+export function star(v, cx, y, cz, c = "#ffd84a") {
   v.bitmap(cx - 2, y, cz + 2, ["..*..", ".***.", "*****", ".***.", "*...*"].map((r, i) => (i === 4 ? ".*.*." : r)), { "*": c });
   v.set(cx, y - 1, cz, "#fff6c0");
 }
@@ -258,19 +258,19 @@ function addLoop(v) {
   v.set(cx, cy, top + 1, GOLD); v.set(cx - 1, cy, top + 2, GOLD); v.set(cx + 1, cy, top + 2, GOLD); v.set(cx, cy, top + 3, GOLD);
 }
 
-const done = (v, lim) => {
+export const done = (v, lim) => {
   const voxels = v.voxels();
   const top = Math.max(...voxels.map((p) => p[2])) + 1;
   return { size: [lim, lim, top], voxels };
 };
 
-/** The built-in ornament for an id: {size, voxels} (or null). */
-export function buildOrnament(id) {
+/** The built-in ornament for an id: {size, voxels} (or null). Without its loop for a verse scene (loop false). */
+export function buildOrnament(id, loop = true) {
   const b = BUILD[id];
   if (!b) return null;
   const v = new V(20);
   b(v);
-  addLoop(v);
+  if (loop) addLoop(v);
   return done(v, 16);
 }
 

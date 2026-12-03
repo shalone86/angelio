@@ -1,43 +1,21 @@
 // The Jesse Tree itself (three.js r128, the global THREE): an olive tree with the day's prize boxes at its foot. Tap a
-// box: it wiggles, the lid pops off and the ornament rises out, spinning, and its story is read aloud. Then tap (or
-// drag to) a spot on the tree to hang it there; hung ornaments can be dragged to a new spot, or tapped to hear them
-// again. His own .vox models (Drawings, slugs jesse-*) replace the built-in ones. Only jesse-home.js loads this.
+// box: it wiggles, the lid pops off and the ornament rises out, then the day's verse scene plays (jesse-play.js) while
+// the story, and how it points to Jesus, is read aloud. Then tap (or drag to) a spot on the tree to hang it there.
+// Drag the tree to walk around it, pinch (or the mouse wheel, after a click) to come closer, so ornaments can hang on
+// every side. Hung ornaments can be dragged to a new spot, or tapped to hear them and watch their story again.
+// His own .vox models (Drawings, slugs jesse-*) replace the built-in ones. Only jesse-home.js loads this.
 import { ORNAMENTS, waiting, openNext, hang, statusLine } from "./jesse-tree.js";
 import { buildJesse, jesseSlug } from "./jesse-models.js";
+import { SCENES } from "./jesse-scenes.js";
+import { sceneOf, meshOf, piece, storyScene } from "./jesse-play.js";
+import { narration } from "./jesse-voice.js";
 import { readVox, toScene } from "./vox.js";
 
 const T = () => globalThis.THREE;
 const ORN = 4.8, BOX = 7.2; // an ornament's and a box's height, in tree voxels
 const SPACING = 4.6; // ornaments don't hang closer than this
 const reduced = () => matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-
-/** {size, voxels} (MagicaVoxel numbers) → [x, y, z, hex] with y up, centered, standing on y = 0, facing +z. */
-const sceneOf = (m) => m.voxels.map(([x, y, z, c]) => [x - m.size[0] / 2 + 0.5, z + 0.5, -(y - m.size[1] / 2 + 0.5), c]);
-
-let cube;
-/** Voxels as one instanced mesh in a group. */
-function meshOf(cells) {
-  const THREE = T();
-  cube ??= new THREE.BoxGeometry(1, 1, 1);
-  const im = new THREE.InstancedMesh(cube, new THREE.MeshLambertMaterial(), cells.length);
-  const d = new THREE.Object3D(), col = new THREE.Color();
-  cells.forEach(([x, y, z, c], i) => { d.position.set(x, y, z); d.updateMatrix(); im.setMatrixAt(i, d.matrix); im.setColorAt(i, col.set(c)); });
-  return im;
-}
-
-/** A model scaled to a height, hanging from its top (origin at the top center) or standing (origin at the bottom). */
-function piece(cells, height, from = "bottom") {
-  const THREE = T(), g = new THREE.Group(), inner = new THREE.Group();
-  const ys = cells.map((c) => c[1]), top = Math.max(...ys) + 0.5, bot = Math.min(...ys) - 0.5;
-  const w = Math.max(...cells.map((c) => Math.max(Math.abs(c[0]), Math.abs(c[2])))) * 2 + 1;
-  const s = height / Math.max(top - bot, w * 0.8);
-  inner.add(meshOf(cells)); inner.scale.setScalar(s); inner.position.y = from === "top" ? -top * s : -bot * s;
-  g.add(inner);
-  const hit = new THREE.Mesh(new THREE.BoxGeometry(w * s, (top - bot) * s, w * s), new THREE.MeshBasicMaterial({ visible: false }));
-  hit.position.y = from === "top" ? -((top - bot) * s) / 2 : ((top - bot) * s) / 2;
-  g.add(hit); g.userData.hit = hit;
-  return g;
-}
+const words = (t) => String(t).split(/\s+/).length;
 
 /** His uploads with a jesse-* slug: {slug: cells} (frame 0). Quietly {} offline. */
 async function loadHis() {
@@ -56,12 +34,25 @@ async function loadHis() {
   return out;
 }
 
+/** The parts of the panel this needs: the given ones, and any the page left out (made here). */
+function parts(ui) {
+  const make = (tag, cls, text, parent) => { const e = document.createElement(tag); e.className = cls; if (text) e.textContent = text; parent.append(e); return e; };
+  if (!ui.cardJesus) ui.cardJesus = make("p", "jesse-jesus", "", ui.card);
+  if (!ui.watchBtn) { ui.watchBtn = make("button", "jesse-watch", "▶ Watch the story", ui.card); ui.watchBtn.type = "button"; }
+  if (!ui.skipBtn) { ui.skipBtn = make("button", "jesse-skip", "Skip ⏭", ui.stage); ui.skipBtn.type = "button"; ui.skipBtn.hidden = true; }
+  if (!ui.hint) ui.hint = make("p", "jesse-hint", "Drag to turn the tree. Pinch to zoom.", ui.stage);
+  return ui;
+}
+
 /**
  * Show the tree in `ui.stage` (a sized box). ui: {stage, status, card, cardName, cardRef, cardLine, cardSay, openBtn,
- * hangBtn}; info from jesseDay; save from cleanSave; store(save) keeps it.
+ * hangBtn} and, if the page has them, {cardJesus, watchBtn, skipBtn, hint}; ui.speak(text) → Promise (done speaking)
+ * and ui.hush() read aloud (without them the card's 🔊 is clicked, for a page that reads [data-say]).
+ * info from jesseDay; save from cleanSave; store(save) keeps it.
  */
 export async function mountJesseTree(ui, info, save, store) {
   const THREE = T();
+  parts(ui);
   const his = await loadHis();
   const cellsFor = (what) => his[what === "olive-tree" ? "jesse-olive-tree" : what === "box" ? "jesse-box" : what === "box-lid" ? "jesse-box-lid" : jesseSlug(what)]
     ?? sceneOf(buildJesse(what));
@@ -72,8 +63,8 @@ export async function mountJesseTree(ui, info, save, store) {
   const scene = new THREE.Scene();
   scene.add(new THREE.HemisphereLight(0xfff6e0, 0x8a7a5a, 0.85));
   const sun = new THREE.DirectionalLight(0xffffff, 0.55); sun.position.set(30, 60, 40); scene.add(sun);
+  const back = new THREE.DirectionalLight(0xfff0d0, 0.3); back.position.set(-30, 40, -40); scene.add(back); // so the far side isn't dark
   const camera = new THREE.PerspectiveCamera(38, 1, 1, 400);
-  camera.position.set(16, 26, 70); camera.lookAt(0, 15, 4);
 
   // the tree, and the spots on it where an ornament can hang: a leaf or branch with room below it
   const treeCells = cellsFor("olive-tree");
@@ -95,6 +86,25 @@ export async function mountJesseTree(ui, info, save, store) {
     if ((x + y + z) % 2 && !isFilled(x + ox, y, z + oz) && !isFilled(x + 2 * ox, y, z + 2 * oz) && !isFilled(x + ox, y - 1, z + oz)) spots.push(new THREE.Vector3(x + n.x * 1.2, y, z + n.z * 1.2));
   }
   const centre = spots.reduce((a, p) => a.clone().add(p), new THREE.Vector3()).multiplyScalar(1 / Math.max(1, spots.length));
+
+  // the camera walks around the tree: an angle around it, a height angle and a distance, all looking at its middle
+  const target = new THREE.Vector3(mid.x, Math.max(12, centre.y * 0.8), mid.z);
+  const start = new THREE.Vector3(16, 26, 70).sub(target);
+  const orbit = { theta: Math.atan2(start.x, start.z), phi: Math.acos(start.y / start.length()), r: start.length() };
+  const R_MIN = 30, R_MAX = 120, PHI_MIN = 0.35, PHI_MAX = 1.5;
+  const right = new THREE.Vector3();
+  let held = null, busy = false;
+  /** Where an ornament is held up: between the camera and the tree, a little to the right. */
+  const holdAt = () => target.clone().lerp(camera.position, 0.42).addScaledVector(right, orbit.r * 0.07).add(new THREE.Vector3(0, 1, 0));
+  function placeCamera() {
+    orbit.phi = Math.min(PHI_MAX, Math.max(PHI_MIN, orbit.phi));
+    orbit.r = Math.min(R_MAX, Math.max(R_MIN, orbit.r));
+    const r = orbit.r * (camera.aspect < 0.9 ? 1.25 : 1);
+    camera.position.set(target.x + r * Math.sin(orbit.phi) * Math.sin(orbit.theta), target.y + r * Math.cos(orbit.phi), target.z + r * Math.sin(orbit.phi) * Math.cos(orbit.theta));
+    camera.lookAt(target); camera.updateMatrixWorld();
+    right.set(Math.cos(orbit.theta), 0, -Math.sin(orbit.theta));
+    if (held && !busy) held.position.copy(holdAt());
+  }
 
   // hung ornaments
   const hung = new Map(); // id → group
@@ -129,23 +139,37 @@ export async function mountJesseTree(ui, info, save, store) {
   layBoxes();
 
   // what's held up in front of the tree
-  let held = null;
-  const HOLD = new THREE.Vector3(6, 20, 26);
   function holdNext() {
     held = hand.length ? ornament(hand[0]) : null;
-    if (held) { held.position.copy(HOLD); held.scale.setScalar(1.6); scene.add(held); }
+    if (held) { held.position.copy(holdAt()); held.scale.setScalar(1.6); scene.add(held); }
     refresh();
   }
 
-  // animation: a list of tweens, run while there are any (and while something is held, so it turns)
+  // the story scene, while one plays
+  let story = null; // { view, t0, dur, until, spoken, done }
+  const fade = (to) => new Promise((res) => {
+    const el = renderer.domElement;
+    if (reduced() || !el.style) return res();
+    el.style.transition = "opacity .25s"; el.style.opacity = String(to);
+    setTimeout(res, 260);
+  });
+
+  // animation: a list of tweens, run while there are any (and while something is held, so it turns, or a story plays)
   const tweens = [];
-  let raf = 0, last = 0;
+  let raf = 0, last = 0, dragging = null;
   const tween = (ms, step, done) => new Promise((res) => { tweens.push({ t0: performance.now(), ms: reduced() ? Math.min(ms, 120) : ms, step, done: () => { done?.(); res(); } }); kick(); });
   const ease = (k) => 1 - (1 - k) ** 3;
   function frame(now) {
     raf = 0;
     const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
     for (const tw of [...tweens]) { const k = Math.min(1, (now - tw.t0) / tw.ms); tw.step(k); if (k >= 1) { tweens.splice(tweens.indexOf(tw), 1); tw.done(); } }
+    if (story) {
+      const s = Math.max(0, (now - story.t0) / 1000);
+      story.view.update(reduced() ? 0.6 : Math.min(1, s / story.dur), s);
+      renderer.render(story.view.scene, story.view.camera);
+      if (now >= story.until && story.spoken) story.done();
+      kick(); return;
+    }
     if (held && !dragging && !reduced()) held.rotation.y += dt * 1.6;
     renderer.render(scene, camera);
     if (tweens.length || (held && !reduced())) kick(); else last = 0;
@@ -155,56 +179,104 @@ export async function mountJesseTree(ui, info, save, store) {
   function resize() {
     const w = ui.stage.clientWidth || 600, h = ui.stage.clientHeight || 480;
     renderer.setSize(w, h); camera.aspect = w / h;
-    camera.fov = w / h < 0.9 ? 52 : 38; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); kick();
+    camera.fov = w / h < 0.9 ? 52 : 38; camera.updateProjectionMatrix();
+    if (story) { story.view.camera.aspect = w / h; story.view.camera.fov = w / h < 0.9 ? 54 : 40; story.view.camera.updateProjectionMatrix(); }
+    placeCamera(); kick();
   }
   new ResizeObserver(resize).observe(ui.stage); resize();
 
-  // the card: its name, reading and line, and 🔊 (hub.js reads any [data-say] aloud)
+  // reading aloud: the page's narrator (family voices first), else the card's 🔊 for a page that reads [data-say]
+  const speak = (text) => {
+    if (ui.speak) return Promise.resolve(ui.speak(text)).catch(() => {});
+    ui.cardSay.dataset.say = text; ui.cardSay.click();
+    return new Promise((res) => setTimeout(res, 1200 + words(text) * 380));
+  };
+  const hush = () => { try { ui.hush?.(); } catch { /* fine */ } };
+
+  // the card: its name, reading, story and how it points to Jesus
+  let cardId = null;
   function showCard(id, say) {
     const o = ORNAMENTS.find((x) => x.id === id);
+    cardId = id;
     ui.cardName.textContent = o.name; ui.cardRef.textContent = o.ref; ui.cardLine.textContent = o.line;
-    ui.cardSay.dataset.say = `${o.name}. ${o.line}`; ui.card.hidden = false;
-    if (say) ui.cardSay.click(); // inside the tap, so the browser lets it speak
+    ui.cardJesus.textContent = o.jesus;
+    if (!ui.speak) ui.cardSay.dataset.say = narration(o);
+    ui.watchBtn.hidden = !SCENES[id] || !!story;
+    ui.card.hidden = false;
+    return say ? speak(narration(o, { story: say === "story" })) : null; // inside the tap, so the browser lets it speak
   }
+  ui.cardSay.addEventListener("click", (e) => {
+    if (!ui.speak || !cardId) return;
+    e.stopPropagation(); speak(narration(ORNAMENTS.find((o) => o.id === cardId)));
+  });
+
+  /** Play a day's scene: fades to it, plays while `spoken` (a promise) reads, for at least a few seconds; ends on Skip. */
+  async function playStory(id, spoken) {
+    const view = storyScene(id, his);
+    if (!view) return;
+    ui.openBtn.hidden = ui.hangBtn.hidden = true;
+    await fade(0);
+    const now = performance.now(), est = 4 + words(narration(ORNAMENTS.find((o) => o.id === id), { story: true })) * 0.38;
+    view.camera.aspect = camera.aspect; view.camera.fov = camera.aspect < 0.9 ? 54 : 40; view.camera.updateProjectionMatrix();
+    ui.stage.dataset.mode = "story"; ui.skipBtn.hidden = false; ui.watchBtn.hidden = true;
+    await new Promise((res) => {
+      story = { view, t0: now, dur: Math.min(22, est), until: now + 6000, spoken: false, done: res };
+      Promise.race([spoken, new Promise((r) => setTimeout(r, 30000))]).then(() => {
+        if (!story || story.view !== view) return;
+        story.spoken = true; story.until = Math.max(story.until, performance.now() + 1200);
+      });
+      kick();
+    });
+    story = null; view.dispose();
+    ui.skipBtn.hidden = true; ui.watchBtn.hidden = !SCENES[id];
+    resize(); await fade(1); refresh();
+  }
+  ui.skipBtn.addEventListener("click", () => { if (story) { hush(); story.done(); } });
+  ui.watchBtn.addEventListener("click", () => {
+    if (story || busy || !cardId) return;
+    const id = cardId;
+    playStory(id, showCard(id, "story"));
+  });
+
   function refresh() {
     ui.status.textContent = statusLine(info, save);
-    ui.openBtn.hidden = !!held || !boxes.length;
-    ui.hangBtn.hidden = !held;
-    ui.stage.dataset.mode = held ? "hang" : boxes.length ? "open" : "done";
+    ui.openBtn.hidden = !!held || !boxes.length || !!story;
+    ui.hangBtn.hidden = !held || !!story;
+    ui.stage.dataset.mode = story ? "story" : held ? "hang" : boxes.length ? "open" : "done";
     kick();
   }
 
-  let busy = false;
   async function openBox() {
-    if (busy || held || !boxes.length) return;
+    if (busy || held || story || !boxes.length) return;
     const next = openNext(save, info.due);
     if (!next.ornament) return;
     busy = true;
     save = next.save; store(save); hand.push(next.ornament.id);
-    showCard(next.ornament.id, true);
+    const id = next.ornament.id, spoken = showCard(id, "story");
     const b = boxes[0], lid = b.userData.lid, y0 = lid.position.y;
     await tween(520, (k) => { b.rotation.z = Math.sin(k * Math.PI * 6) * 0.12 * (1 - k); });
     await tween(420, (k) => { lid.position.y = y0 + ease(k) * 10; lid.rotation.z = ease(k) * 1.2; lid.position.x = ease(k) * 4; },
       () => scene.remove(lid));
     held = ornament(hand[0]); scene.add(held);
     const from = b.position.clone().setY(BOX * 0.6);
-    await tween(700, (k) => { held.position.lerpVectors(from, HOLD, ease(k)); held.scale.setScalar(0.4 + 1.2 * ease(k)); held.rotation.y = k * 6.3; });
-    layBoxes(); busy = false; refresh();
+    await tween(700, (k) => { held.position.lerpVectors(from, holdAt(), ease(k)); held.scale.setScalar(0.4 + 1.2 * ease(k)); held.rotation.y = k * 6.3; });
+    layBoxes(); busy = false;
+    await playStory(id, spoken);
   }
 
   async function hangAt(spot) {
-    if (!held || !spot || busy) return;
+    if (!held || !spot || busy || story) return;
     busy = true;
     const g = held, id = g.userData.id, from = g.position.clone(), s0 = g.scale.x, r0 = g.rotation.y % (Math.PI * 2);
     held = null; hand = hand.slice(1);
     await tween(480, (k) => { g.position.lerpVectors(from, spot, ease(k)); g.scale.setScalar(s0 + (1 - s0) * ease(k)); g.rotation.y = r0 * (1 - ease(k)); });
     await tween(600, (k) => { g.rotation.z = Math.sin(k * Math.PI * 3) * 0.25 * (1 - k); });
     hung.set(id, g); save = hang(save, id, [spot.x, spot.y, spot.z]); store(save);
-    busy = false; ui.card.hidden = true;
+    busy = false; ui.card.hidden = true; cardId = null;
     if (hand.length) holdNext(); else refresh();
   }
 
-  // pointing: tap a box, tap the tree to hang, drag a hung ornament, tap one to hear it
+  // pointing: drag to turn, pinch to zoom; tap a box, tap the tree to hang, drag a hung ornament, tap one to hear it
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   const point = (e) => { const r = renderer.domElement.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera); return r; };
   const hitOf = (list) => ray.intersectObjects(list.map((g) => g.userData.hit), false)[0]?.object;
@@ -221,46 +293,97 @@ export async function mountJesseTree(ui, info, save, store) {
     }
     return best;
   }
-  let dragging = null, down = null;
   const el = renderer.domElement;
   el.style.touchAction = "none";
+  el.tabIndex = 0;
+  el.setAttribute?.("aria-label", "The Jesse Tree. Drag to turn it, pinch to zoom.");
+  const pointers = new Map(); // id → {x, y}
+  let down = null, turned = false, pinch = 0;
+  const turnedOnce = () => { if (!turned) { turned = true; ui.hint.hidden = true; } };
+  const gap = () => { const [a, b] = [...pointers.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
   el.addEventListener("pointerdown", (e) => {
-    down = { x: e.clientX, y: e.clientY };
+    if (story) return;
+    el.focus?.({ preventScroll: true });
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    try { el.setPointerCapture(e.pointerId); } catch { /* fine */ }
+    if (pointers.size === 2) { // a second finger: zoom, and forget the first finger's drag
+      if (dragging) { dragging.g.position.copy(dragging.home); dragging = null; }
+      pinch = gap(); down = null; return;
+    }
+    down = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, moved: false };
     if (held || busy) return;
     point(e);
     const h = hitOf([...hung.values()]);
-    if (h) { const g = [...hung.values()].find((x) => x.userData.hit === h); dragging = { g, home: g.position.clone() }; el.setPointerCapture(e.pointerId); }
+    if (h) { const g = [...hung.values()].find((x) => x.userData.hit === h); dragging = { g, home: g.position.clone() }; }
   });
   el.addEventListener("pointermove", (e) => {
-    if (!dragging && !(held && e.buttons)) return;
-    if (dragging) { const s = spotUnder(e, dragging.g.userData.id); if (s) { dragging.g.position.copy(s); kick(); } }
+    if (!pointers.has(e.pointerId)) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size >= 2) {
+      const d = gap();
+      if (pinch && d) { orbit.r *= pinch / d; placeCamera(); kick(); turnedOnce(); }
+      pinch = d; return;
+    }
+    if (!down) return;
+    if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8) down.moved = true;
+    if (dragging) { if (down.moved) { const s = spotUnder(e, dragging.g.userData.id); if (s) { dragging.g.position.copy(s); kick(); } } return; }
+    if (down.moved) {
+      const w = el.getBoundingClientRect().width || 600;
+      orbit.theta -= ((e.clientX - down.lx) / w) * Math.PI * 1.6;
+      orbit.phi -= ((e.clientY - down.ly) / w) * Math.PI * 0.9;
+      placeCamera(); kick(); turnedOnce();
+    }
+    down.lx = e.clientX; down.ly = e.clientY;
   });
-  el.addEventListener("pointerup", (e) => {
-    const moved = down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8;
-    down = null;
+  const lift = (e) => {
+    pointers.delete(e.pointerId);
+    if (pointers.size) return; // still pinching
+    pinch = 0;
+    const d = down; down = null;
+    if (!d) return; // the end of a pinch
     if (dragging) {
       const { g, home } = dragging; dragging = null;
-      if (moved) { save = hang(save, g.userData.id, [g.position.x, g.position.y, g.position.z]); store(save); }
+      if (d.moved) { save = hang(save, g.userData.id, [g.position.x, g.position.y, g.position.z]); store(save); }
       else { g.position.copy(home); showCard(g.userData.id, true); }
       kick(); return;
     }
+    if (d.moved || e.type === "pointercancel" || story) return; // that was a turn
     if (held) {
       const s = spotUnder(e);
       if (s) hangAt(s);
-      else { ui.status.textContent = "Tap the leaves or a branch to hang it there."; }
+      else { ui.status.textContent = "Tap the leaves or a branch to hang it there. Drag to turn the tree."; }
       return;
     }
     point(e);
     if (hitOf(boxes)) openBox();
+  };
+  el.addEventListener("pointerup", lift);
+  el.addEventListener("pointercancel", lift);
+  // the mouse wheel zooms once the tree has been clicked (or with a trackpad pinch), so the page still scrolls past it
+  el.addEventListener("wheel", (e) => {
+    if (story || !(e.ctrlKey || document.activeElement === el)) return;
+    e.preventDefault();
+    orbit.r *= Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * 0.004); placeCamera(); kick();
+  }, { passive: false });
+  el.addEventListener("keydown", (e) => {
+    const k = { ArrowLeft: [0.15, 0, 1], ArrowRight: [-0.15, 0, 1], ArrowUp: [0, 0.1, 1], ArrowDown: [0, -0.1, 1], "+": [0, 0, 0.85], "=": [0, 0, 0.85], "-": [0, 0, 1.18] }[e.key];
+    if (!k || story) return;
+    e.preventDefault();
+    orbit.theta += k[0]; orbit.phi += k[1]; orbit.r *= k[2]; placeCamera(); kick(); turnedOnce();
   });
 
   ui.openBtn.addEventListener("click", openBox);
-  // "Hang it for me": a free spot on the front of the tree, at a height not used much yet
+  // "Hang it for me": a free spot on the side of the tree you're looking at, near the middle of the screen
   ui.hangBtn.addEventListener("click", () => {
-    const near = camera.position.distanceTo(centre) - 2, front = spots.filter((s) => free(s) && camera.position.distanceTo(s) < near && Math.abs(s.x) < 18);
-    hangAt(front[Math.floor(Math.random() * front.length)] ?? nearestSpot(centre));
+    const toCam = camera.position.clone().sub(target).setY(0).normalize();
+    const front = spots.filter((s) => {
+      if (!free(s)) return false;
+      const out = s.clone().sub(target).setY(0);
+      return out.dot(toCam) > 2 && Math.abs(out.dot(right)) < 18;
+    });
+    hangAt(front[Math.floor(Math.random() * front.length)] ?? nearestSpot(camera.position));
   });
 
   if (hand.length) holdNext(); else refresh();
-  return { get save() { return save; }, spots, camera };
+  return { get save() { return save; }, spots, camera, orbit, get story() { return story; } };
 }

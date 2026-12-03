@@ -2,7 +2,8 @@
 // The lines Mom and Dad can record (angelio.org/admin/sounds, the "Lines" tabs), one sentence each:
 //   • every game's "How it works" cards: each app is opened in a browser (Playwright) and every level's card
 //     is shown, and what the voice says is written down (the games call window.__angelioSaid; see kit/tts.js);
-//   • the lines every game shares: praise, "try again", "let's try this one", the finish screen.
+//   • the lines every game shares: praise, "try again", "let's try this one", the finish screen;
+//   • the Jesse Tree's stories (the home page in Advent).
 // Lines with a changing number or word ("Find 7") aren't listed: they stay with the robot voice.
 // Writes hub/public/admin/lines.json. Run again after changing a game's words:  node tools/voice-lines.mjs
 // Needs Playwright with Chromium (installed in the cloud container; elsewhere: npx playwright install chromium).
@@ -71,6 +72,10 @@ const shared = [
 const sharedLines = new Map();
 for (const [t, where] of shared) for (const s of sentences(t)) if (!sharedLines.has(s)) sharedLines.set(s, where);
 groups.unshift({ name: "Every game", lines: [...sharedLines].map(([text, where]) => ({ text, where })) });
+
+// The Jesse Tree on the home page (Advent): each day's story, read when its box opens (hub/public/js/jesse-voice.js).
+const jesse = await import(path.join(ROOT, "hub/public/js/jesse-voice.js")), { ORNAMENTS } = await import(path.join(ROOT, "hub/public/js/jesse-tree.js"));
+groups.push({ name: "Jesse Tree", lines: jesse.jesseLines(ORNAMENTS) });
 
 // A sentence already in an earlier group isn't listed again.
 const seen = new Set();

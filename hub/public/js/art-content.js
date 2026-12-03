@@ -10,6 +10,7 @@
 
 import { COURSE_SCENE_ITEMS } from "./course-scenes.js";
 import { JESSE_ITEMS } from "./jesse-models.js";
+import { CAST_ITEMS } from "./jesse-scenes.js";
 
 export const CODES = "0123456789abcdefghijklmnopqrstuvwxyz";
 export const artSlug = (name) => String(name ?? "").toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
@@ -65,6 +66,11 @@ export const CHECKLISTS = [
     id: "jesse-tree", title: "Jesse Tree: tree, box and ornaments", game: "Jesse Tree (home page, Advent)",
     note: "The Jesse Tree on the home page in Advent: one prize box a day, Creation to the Nativity, from your family's Jesse Tree Adventure sheet. Every piece here is a prop, never a person: Mary is a lily, Gabriel a herald's trumpet, the Nativity an empty manger under the star (until you make the people). Each one is built in for now. Download mine, change it in MagicaVoxel and upload it with the same name, and yours is used instead.",
     items: JESSE_ITEMS,
+  },
+  {
+    id: "jesse-cast", title: "Jesse Tree: people for the story scenes", game: "Jesse Tree (home page, Advent)",
+    note: "After a box opens, a short scene plays for that day's story while it's read aloud: the props, the place, the sky and the light are built in, and the people are yours. Each one here has a spot waiting in its scene; until you upload it, the scene plays without that person. Facing front, standing on the ground (the scene sizes them).",
+    items: CAST_ITEMS,
   },
   {
     id: "candle-rack-people", title: "Candle Rack: people", game: "Candle Rack",

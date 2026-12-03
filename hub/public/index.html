@@ -41,13 +41,17 @@
     <p class="lede">Free learning games that read everything out loud. Tap 🔊 to hear what a game is.</p>
   </section>
   <section id="jesse" class="panel jesse" hidden aria-labelledby="jesse-h">
-    <h2 id="jesse-h">🌿 Jesse Tree <button type="button" class="tile-say" data-say="Jesse Tree. Every day of Advent, a new box is waiting under the tree. Open it, hear the story, and hang the ornament anywhere you like." aria-label="Hear about the Jesse Tree">🔊</button></h2>
+    <h2 id="jesse-h">🌿 Jesse Tree <button type="button" class="tile-say" data-say="Jesse Tree. It is one big story, from Creation to the birth of Jesus. Every day of Advent, a new box is waiting under the tree. Open it, watch the story, and hang the ornament anywhere you like." aria-label="Hear about the Jesse Tree">🔊</button></h2>
     <p class="jesse-status" id="jesse-status" aria-live="polite"></p>
     <div class="jesse-stage" id="jesse-stage">
+      <p class="jesse-hint" id="jesse-hint">Drag to turn the tree. Pinch to zoom.</p>
+      <button type="button" class="jesse-skip" id="jesse-skip" hidden>Skip ⏭</button>
       <div class="jesse-card" id="jesse-card" hidden>
         <b id="jesse-name"></b> <span class="jesse-ref" id="jesse-ref"></span>
         <p id="jesse-line"></p>
-        <button type="button" class="tile-say" id="jesse-say" data-say="" aria-label="Hear it again">🔊</button>
+        <p class="jesse-jesus" id="jesse-jesus"></p>
+        <button type="button" class="jesse-watch" id="jesse-watch" hidden>▶ Watch the story</button>
+        <button type="button" class="tile-say" id="jesse-say" aria-label="Hear it again">🔊</button>
       </div>
     </div>
     <p class="jesse-actions"><button type="button" class="btn-jesse" id="jesse-open" hidden>🎁 Open a box</button>

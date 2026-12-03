@@ -1,0 +1,115 @@
+// The Jesse Tree's narrator: the family's own recordings first, the computer voice only for what nobody recorded.
+// The same pick as every game (localStorage "angelio:voice": "f" Mom, "m" Dad, "v-…" family and friends, or "robot");
+// a sentence that voice didn't record is read by Mom, else Dad, else the games' voice (/snap/api/tts), else the
+// device's own voice. Lines are found by their exact words, one sentence each, with the same id the recorder uses
+// (lineId, as in kit/tts.js), so recording "Abraham." and the day's line at angelio.org/admin/sounds ("Jesse Tree"
+// group) is all it takes. Kept small on purpose: kit/tts.js would bring the games' whole store onto the home page.
+//
+//   const voice = jesseVoice(); await voice.say("Abraham. God called Abraham…"); voice.stop();
+
+import { STORY } from "./jesse-tree.js";
+
+/** The id of a line: "line-" + a short hash of its words (the same as kit/tts.js and the recorder). */
+export function lineId(text) {
+  let h = 0x811c9dc5;
+  for (const ch of String(text).replace(/\s+/g, " ").trim()) { h ^= ch.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
+  return `line-${h.toString(36)}`;
+}
+
+/** One sentence each, as they are recorded. */
+export const sentences = (t) => String(t ?? "").split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter((s) => /\p{L}/u.test(s));
+
+/** What a day says: its name, its story and how it points to Jesus; when its box opens, first the reminder that the
+ *  Jesse Tree is one story (STORY). */
+export const narration = (o, { story = false } = {}) => `${story ? `${STORY} ` : ""}${o.name}. ${o.line} ${o.jesus}`;
+
+const SILENCE = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+const local = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
+
+/** A recording of this sentence: its /api/clip URL in the chosen voice (or Mom's, then Dad's), else null. */
+export function clipUrl(index, sentence, want = local("angelio:voice") || "f", code = local("angelio:code")) {
+  if (!index || want === "robot") return null;
+  for (const s of [sentence, sentence.replace(/\.$/, "")]) {
+    const id = lineId(s);
+    for (const set of [...new Set([want, "f", "m"])]) {
+      const v = index[set]?.[id];
+      if (v != null) return `/api/clip?set=${set}&id=${id}&v=${v}${set.startsWith("v-") && code ? `&code=${encodeURIComponent(code)}` : ""}`;
+    }
+  }
+  return null;
+}
+
+/**
+ * The narrator. say(text) reads it sentence by sentence and resolves when it's done (or stopped); stop() ends it.
+ * opts.online: false to use only the device voice (the preview page off angelio.org).
+ */
+export function jesseVoice({ online = true } = {}) {
+  let index = null, run = 0;
+  const player = typeof Audio !== "undefined" ? new Audio() : null;
+  if (online && typeof fetch !== "undefined") {
+    const code = local("angelio:code");
+    fetch("/api/clips", code ? { headers: { "x-angelio-code": code } } : undefined).then((r) => (r.ok ? r.json() : null))
+      .then((j) => { index = j?.clips ?? null; }).catch(() => {});
+  }
+  const play = (url) => new Promise((res, rej) => {
+    if (!player) return rej(new Error("no audio"));
+    const done = () => { player.onended = player.onpause = player.onerror = null; clearTimeout(t); res(); };
+    const t = setTimeout(done, 20000);
+    player.onended = player.onpause = done;
+    player.onerror = () => { done(); rej(new Error("clip")); };
+    player.src = url;
+    player.play().catch((e) => { done(); rej(e); });
+  });
+  const device = (text) => new Promise((res) => {
+    try {
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 0.95; u.pitch = 1.05;
+      const t = setTimeout(res, 2500 + text.length * 120);
+      u.onend = u.onerror = () => { clearTimeout(t); res(); };
+      speechSynthesis.speak(u);
+    } catch { res(); }
+  });
+  let serverOk = online, unlocked = false;
+  // Phones only let a page speak after a tap: the first say() comes from a tap, so it wakes both voices up at once
+  // (the clip or voice that really speaks may come after a fetch, outside the tap).
+  function unlock() {
+    if (unlocked) return;
+    unlocked = true;
+    try { speechSynthesis.speak(new SpeechSynthesisUtterance(" ")); } catch { /* no voice */ }
+    try { if (player) { player.muted = true; player.src = SILENCE; player.play().then(() => { player.pause(); player.muted = false; }, () => { player.muted = false; }); } } catch { /* fine */ }
+  }
+  async function sayOne(s, id) {
+    const clip = clipUrl(index, s);
+    if (clip) { try { await play(clip); return; } catch { /* the voice below */ } }
+    if (id !== run) return;
+    if (serverOk) {
+      try {
+        const r = await fetch(`/snap/api/tts?${new URLSearchParams({ text: s, voice: "", v: "4" })}`);
+        if (!r.ok) throw new Error("voice");
+        const url = URL.createObjectURL(await r.blob());
+        if (id !== run) return;
+        await play(url); return;
+      } catch { serverOk = false; }
+    }
+    if (id === run) await device(s);
+  }
+  return {
+    async say(text) {
+      const id = ++run;
+      this.stop(false); unlock();
+      for (const s of sentences(text)) { if (id !== run) return; await sayOne(s, id); }
+    },
+    stop(bump = true) {
+      if (bump) run++;
+      try { if (player && !player.paused) player.pause(); } catch { /* ignore */ }
+      try { speechSynthesis.cancel(); } catch { /* no voice */ }
+    },
+  };
+}
+
+/** Every sentence the Jesse Tree says, for the recording list (admin/lines.json, group "Jesse Tree"): [{ text, where }]. */
+export function jesseLines(ornaments) {
+  const out = new Map([[STORY, "Jesse Tree: every day's story starts with this"]]);
+  ornaments.forEach((o, i) => { for (const s of sentences(narration(o))) if (!out.has(s)) out.set(s, `Jesse Tree day ${i + 1}: ${o.name}`); });
+  return [...out].map(([text, where]) => ({ text, where }));
+}

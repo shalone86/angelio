@@ -2,6 +2,7 @@
 // load three.js and the tree (jesse-view.js), so the rest of the year the home page loads nothing more.
 // ?jesse=2026-12-20 previews another day (nothing is saved while previewing).
 import { jesseDay, cleanSave, statusLine, SAVE_KEY } from "./jesse-tree.js";
+import { jesseVoice } from "./jesse-voice.js";
 
 const $ = (id) => document.getElementById(id);
 
@@ -20,8 +21,13 @@ export async function startJesse() {
 
   const ui = {
     stage: $("jesse-stage"), status: $("jesse-status"), card: $("jesse-card"), cardName: $("jesse-name"), cardRef: $("jesse-ref"),
-    cardLine: $("jesse-line"), cardSay: $("jesse-say"), openBtn: $("jesse-open"), hangBtn: $("jesse-hang"),
+    cardLine: $("jesse-line"), cardJesus: $("jesse-jesus"), cardSay: $("jesse-say"), watchBtn: $("jesse-watch"), skipBtn: $("jesse-skip"),
+    hint: $("jesse-hint"), openBtn: $("jesse-open"), hangBtn: $("jesse-hang"),
   };
+  // read aloud in the family's recorded voices (the same pick as the games), the computer voice only for the rest
+  const voice = jesseVoice();
+  ui.speak = (text) => voice.say(text);
+  ui.hush = () => voice.stop();
   ui.status.textContent = statusLine(info, save);
   // the tree waits until the panel is near the screen
   await new Promise((res) => {
