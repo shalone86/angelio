@@ -69,6 +69,9 @@ function style() {
 .tg-split > .blue { background: ${PLAYERS.blue.hex}; } .tg-split > .red { background: ${PLAYERS.red.hex}; }
 .tg-split::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 6px; margin-left: -3px; background: repeating-linear-gradient(#fff 0 10px, transparent 10px 18px); }
 .tg-split span.big { display: block; font-size: 2rem; }
+.tg-split.v { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; height: 150px; }
+.tg-split.v::after { left: 0; right: 0; top: 50%; bottom: auto; width: auto; height: 6px; margin: -3px 0 0; background: repeating-linear-gradient(90deg, #fff 0 10px, transparent 10px 18px); }
+.tg-split.v span.big { display: inline; font-size: 1.6rem; margin-right: 6px; }
 .tg-stages { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 10px 0 4px; }
 .tg-stages button { min-height: 44px; padding: 6px 12px; border-radius: 14px; border: 2px solid #cfd6e4; background: #fff; font: inherit; font-weight: 800; font-size: .88rem; color: inherit; cursor: pointer; }
 .tg-stages button[aria-pressed="true"] { border-color: #3b2a12; background: #ffe9a8; }
@@ -102,16 +105,17 @@ export function wireTogetherChip(root, onTap) { root.querySelector("[data-togeth
 
 /** The setup sheet: the split picture, one line read aloud, an optional row of choices (`choices: [{id, label}]`, `chosen`),
  * and Play. Calls `onPlay(choiceId)`; "Not now" just closes. Returns a close function. */
-export function openTogetherSetup({ choices = [], chosen, onPlay, ask = "Ready?" } = {}) {
+export function openTogetherSetup({ choices = [], chosen, onPlay, ask = "Ready?", vertical = false } = {}) {
   style();
   const back = document.createElement("div");
   back.className = "tg-back";
-  const text = `Blue plays the left side, Red plays the right side. ${ask}`;
+  const [a, b] = vertical ? ["top", "bottom"] : ["left", "right"]; // an upright screen is split top / bottom
+  const text = `Blue plays the ${a} side, Red plays the ${b} side. ${ask}`;
   let pick = chosen ?? choices[0]?.id;
   back.innerHTML = `<div class="tg-sheet" role="dialog" aria-modal="true" aria-label="Play together">
       <h2>👥 Play together</h2>
-      <div class="tg-split" aria-hidden="true"><div class="blue"><span><span class="big">🔵</span>Blue<br>left side</span></div><div class="red"><span><span class="big">🔴</span>Red<br>right side</span></div></div>
-      <p>Blue plays the <b>left</b> side.<br>Red plays the <b>right</b> side.<br>${esc(ask)}</p>
+      <div class="tg-split${vertical ? " v" : ""}" aria-hidden="true"><div class="blue"><span><span class="big">🔵</span>Blue${vertical ? " " : "<br>"}${a} side</span></div><div class="red"><span><span class="big">🔴</span>Red${vertical ? " " : "<br>"}${b} side</span></div></div>
+      <p>Blue plays the <b>${a}</b> side.<br>Red plays the <b>${b}</b> side.<br>${esc(ask)}</p>
       ${choices.length > 1 ? `<div class="tg-stages" role="group" aria-label="Pick a place">${choices.map((c) => `<button type="button" data-c="${esc(c.id)}" aria-pressed="${c.id === pick}">${esc(c.label)}</button>`).join("")}</div>` : ""}
       <button type="button" class="tg-go" data-go>▶ Play</button>
       <button type="button" class="tg-no" data-no>Not now</button>

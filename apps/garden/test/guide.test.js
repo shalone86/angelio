@@ -49,7 +49,7 @@ test("hint: ignored bugs get the hand, and shooing resets it", () => {
 test("the app wires the tutorial: replay button, remembered, lines read aloud, cached offline", () => {
   const app = fs.readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
   assert.ok(app.includes("data-help") && app.includes("guideSeen"));
-  assert.ok(app.includes("spoke(step.line)") && app.includes("say(bubble, line)"), "tutorial lines go through say(), which reads aloud");
+  assert.ok(app.includes("spoke(line)") && app.includes("step.line") && app.includes("say(bubble, line)"), "tutorial lines go through say(), which reads aloud");
   const sw = fs.readFileSync(new URL("../public/sw.js", import.meta.url), "utf8");
   assert.ok(sw.includes("js/guide.js"));
 });

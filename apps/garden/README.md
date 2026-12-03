@@ -20,6 +20,13 @@ An Angelio game (`angelio.org/garden/`), **a playable demo** for now: protect th
 - Start as **Brother Gardener** or **Sister Gardener** (reusing shared `monk` / `nun` voxel models; stationary walkers hold frame `0` cleanly until `-idle` models are uploaded in Studio).
 - Unlock 4 specialist gardeners (2 monks, 2 nuns): **Brother Bug-Shooer** (auto-shoos bugs), **Sister Double Harvest** (1 tap picks 2 items), **Brother Patient** (food bank orders stay fresh longer), and **Sister Green Thumb** (crops ripen & regrow faster). Pick on Home or right on the Finish screen.
 
+**Play together** (Dec 2026): the "👥 Play together" chip on Home → setup → one round for two on one device. **Two gardens with the
+Food Bank cart between them**: Blue's on the left, Red's on the right (upright screens: Blue on top, Red below; the camera turns).
+Each garden has half the plants and its own critters; the orders are shared. A finger belongs to the side of the cart it touched
+(`plot.sideAt`, `sideOfPoint` in garden.js); taps on the other garden do nothing, quietly. One score and combo, busier
+(`twoStage`), its own best (`best-<stage>-2p`), end screen "Together you filled N baskets! Blue x · Red y". Every round starts
+solo again; Today's Challenge is solo. Shared part: `kit/together.js`.
+
 More details: [Games & Apps Handbook](../../docs/games-guide.md).
 
 ```sh

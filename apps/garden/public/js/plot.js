@@ -5,6 +5,9 @@ import { readVox, toScene } from "./vox.js";
 import { randomLook, recolor } from "./looks.js";
 import { cropById } from "./crops.js";
 import { variantsOf, buildCritterGroup, VOX_SCALE } from "./critters.js";
+import { GARDEN_X, CART_POS, sideOfPoint } from "./garden.js";
+
+const SIDE_HEX = { blue: "#2f7de1", red: "#e0453f" }; // the Play together colors (kit/together.js PLAYERS)
 
 const ART = typeof location !== "undefined" && /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
 
@@ -94,6 +97,8 @@ export function createPlot(canvas, { models = {}, stage, gardener }) {
   const R = new THREE.WebGLRenderer({ canvas, antialias: true });
   R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   const night = !!stage.night;
+  const two = !!stage.together; // two gardens with the Food Bank cart between them
+  let vertical = false;        // an upright screen: Blue's garden is on top, Red's below (the camera turns)
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(night ? "#233630" : "#70b258");
   const cam = new THREE.PerspectiveCamera(38, 1, 0.5, 600);
@@ -124,15 +129,29 @@ export function createPlot(canvas, { models = {}, stage, gardener }) {
   scene.add(sun);
 
   block(360, 0.5, 280, 0, -0.5, -20, mat(night ? "#233630" : "#70b258")); // meadow
-  block(46, 0.12, 5.2, 2, 0, -0.5, mat(night ? "#5c5342" : "#ccb184"));   // central dirt path
-  block(12, 0.12, 22, 14, 0, -2, mat(night ? "#5c5342" : "#ccb184"));    // lane toward food bank
+  const DIRT = night ? "#5c5342" : "#ccb184";
+  if (two) {
+    block(70, 0.12, 5.2, 0, 0, CART_POS.z, mat(DIRT)); // the path from one garden through the cart to the other
+    for (const side of ["blue", "red"]) { // each garden: a darker patch with a low colored fence on three sides (the cart side is open)
+      const cx = GARDEN_X[side], dir = side === "blue" ? -1 : 1, hex = SIDE_HEX[side];
+      block(21.6, 0.14, 22, cx, 0, -2.6, mat(night ? "#2a4034" : "#62a24c"));
+      block(21.6, 0.7, 0.5, cx, 0, 8.4, mat(hex));
+      block(21.6, 0.7, 0.5, cx, 0, -13.6, mat(hex));
+      block(0.5, 0.7, 22.5, cx + dir * 10.8, 0, -2.6, mat(hex));
+      block(0.5, 7, 0.5, cx + dir * 10.8, 0, 8.4, mat("#5c3a1e"));            // a flag in the garden's color
+      block(3.2, 2.2, 0.3, cx + dir * 10.8 - dir * 1.7, 4.8, 8.4, mat(hex));
+    }
+  } else {
+    block(46, 0.12, 5.2, 2, 0, -0.5, mat(DIRT));   // central dirt path
+    block(12, 0.12, 22, 14, 0, -2, mat(DIRT));    // lane toward food bank
+  }
 
   // Back monastery stone wall + garden lanterns
   const STONE = night ? "#68665e" : "#b8ad94";
   const STONE_DK = night ? "#525049" : "#9c9178";
-  block(66, 6, 2.2, 1, 0, -18.5, mat(STONE));
-  block(67, 1, 2.6, 1, 6, -18.5, mat(STONE_DK));
-  for (const lx of [-18, -6, 6, 18]) {
+  block(two ? 78 : 66, 6, 2.2, two ? 0 : 1, 0, -18.5, mat(STONE));
+  block(two ? 79 : 67, 1, 2.6, two ? 0 : 1, 6, -18.5, mat(STONE_DK));
+  for (const lx of two ? [-30, -10, 10, 30] : [-18, -6, 6, 18]) {
     block(1.4, 2, 1.4, lx, 7, -18.5, mat("#2e2a24"));
     block(0.9, 1.2, 0.9, lx, 7.4, -18.5, new THREE.MeshBasicMaterial({ color: night ? "#ffd87a" : "#ffeab0" }));
     if (night) {
@@ -143,7 +162,7 @@ export function createPlot(canvas, { models = {}, stage, gardener }) {
   }
 
   // Food Bank cart & awning on the right (where courier monks deliver baskets)
-  const BANK_POS = { x: 20, z: -2.5 };
+  const BANK_POS = two ? { x: CART_POS.x, z: CART_POS.z } : { x: 20, z: -2.5 };
   const bankGroup = new THREE.Group();
   bankGroup.position.set(BANK_POS.x, 0, BANK_POS.z);
   scene.add(bankGroup);
@@ -228,14 +247,21 @@ export function createPlot(canvas, { models = {}, stage, gardener }) {
   };
 
   // Player gardener (tends spots & shoos pests)
-  const HOME_AT = { x: -3, z: -0.5 };
-  const player = makePerson(gardener, 1.08);
-  player.g.position.set(HOME_AT.x, 0, HOME_AT.z);
-  let playerTarget = null, playerReturnAt = 0;
+  // Two players: one gardener in each garden, in that player's color
+  const gardeners = (two ? ["blue", "red"] : ["solo"]).map((side) => {
+    const home = two ? { x: GARDEN_X[side], z: 1.4 } : { x: -3, z: -0.5 };
+    const actor = makePerson(two ? { ...gardener, robe: SIDE_HEX[side] } : gardener, 1.08);
+    actor.g.position.set(home.x, 0, home.z);
+    return { side, home, actor, target: null, returnAt: 0 };
+  });
+  const gardenerOf = (side) => gardeners.find((x) => x.side === side) ?? gardeners[0];
 
   // Persistent courier helpers: widely separated posts + round-robin dispatch so neither helper overlaps or sits unused
   const MAX_COURIERS = 2;
-  const HELPER_POSTS = [
+  const HELPER_POSTS = two ? [
+    { side: "blue", home: { x: -9.6, z: CART_POS.z - 1.2 }, bank: { x: -5.4, z: CART_POS.z - 1.1 } },
+    { side: "red", home: { x: 9.6, z: CART_POS.z - 1.2 }, bank: { x: 5.4, z: CART_POS.z - 1.1 } },
+  ] : [
     { home: { x: 9.0, z: -4.2 }, bank: { x: BANK_POS.x - 4.5, z: -3.6 } },
     { home: { x: 9.0, z: 2.2 }, bank: { x: BANK_POS.x - 4.5, z: -0.4 } },
   ];
@@ -271,12 +297,19 @@ export function createPlot(canvas, { models = {}, stage, gardener }) {
       basket.position.set(0, 2.7, 1.5);
       actor.g.add(basket);
       actor.g.position.set(post.home.x, 0, post.home.z);
-      actor.g.rotation.y = -Math.PI / 2;
+      actor.g.rotation.y = two ? (post.side === "blue" ? Math.PI / 2 : -Math.PI / 2) : -Math.PI / 2;
       actor.setWalk(false);
-      couriers.push({ actor, basket, crops: null, home: post.home, bank: post.bank, state: "idle" });
+      couriers.push({ actor, basket, crops: null, home: post.home, bank: post.bank, side: post.side, state: "idle" });
     });
   }
-  function deliver(crops) {
+  function deliver(crops, side) {
+    for (let i = 0; i < couriers.length; i++) { // the courier from the garden that picked it goes first
+      const idx = (nextCourier + i) % couriers.length;
+      if (couriers[idx].state === "idle" && (!side || couriers[idx].side === side)) {
+        startDelivery(couriers[idx], crops);
+        return;
+      }
+    }
     for (let i = 0; i < couriers.length; i++) {
       const idx = (nextCourier + i) % couriers.length;
       if (couriers[idx].state === "idle") {
@@ -474,12 +507,15 @@ export function createPlot(canvas, { models = {}, stage, gardener }) {
       : sp.spot.kind === "herb"
       ? (sp.spot.z <= -10 ? { x: 0, z: 3.4 } : { x: 2.8, z: 0 })
       : { x: 0, z: 2.8 };
-    playerTarget = clearTarget({ x: sp.spot.x + off.x, z: sp.spot.z + off.z }, treeColliders, 0.3);
-    playerReturnAt = time + 1.1;
+    const gd = gardenerOf(sp.spot.side);
+    gd.target = clearTarget({ x: sp.spot.x + off.x, z: sp.spot.z + off.z }, treeColliders, 0.3);
+    gd.returnAt = time + 1.1;
   }
 
   // Responsive framing via view offset (same pattern as Porter & Usher)
-  const KEEP = [[-22, 0, -17], [25, 0, 6], [-22, 0, 6], [25, 0, -17], [0, 13.5, -13]];
+  const KEEP = two
+    ? [[-32, 0, -16], [32, 0, 9.5], [-32, 0, 9.5], [32, 0, -16], [-GARDEN_X.red, 12.5, -11], [GARDEN_X.red, 12.5, -11], [0, 9, CART_POS.z]]
+    : [[-22, 0, -17], [25, 0, 6], [-22, 0, 6], [25, 0, -17], [0, 13.5, -13]];
   let pad = { top: 105, bottom: 70 };
   function resize(newPad) {
     if (newPad) pad = newPad;
@@ -488,9 +524,13 @@ export function createPlot(canvas, { models = {}, stage, gardener }) {
     R.setSize(w, h, false);
     cam.aspect = w / h;
     cam.clearViewOffset();
-    const top = 1 - (2 * pad.top) / h, bottom = -1 + (2 * pad.bottom) / h, look = new THREE.Vector3(1.5, 0, -5), v = new THREE.Vector3();
-    for (let d = 22; d < 280; d += 1) {
-      cam.position.set(1.5, d * 0.86, 14 + d * 0.52);
+    vertical = two && h > w;
+    const top = 1 - (2 * pad.top) / h, bottom = -1 + (2 * pad.bottom) / h, v = new THREE.Vector3();
+    const look = two ? new THREE.Vector3(0, 0, CART_POS.z) : new THREE.Vector3(1.5, 0, -5);
+    for (let d = 22; d < 320; d += 1) {
+      if (!two) cam.position.set(1.5, d * 0.86, 14 + d * 0.52);
+      else if (vertical) cam.position.set(look.x + d * 0.36 + 14, d * 1.0, look.z); // looking along the garden row from Red's end: Blue is up the screen
+      else cam.position.set(look.x, d * 0.86, look.z + 17 + d * 0.52);
       cam.lookAt(look);
       cam.updateProjectionMatrix();
       cam.updateMatrixWorld();
@@ -591,18 +631,20 @@ export function createPlot(canvas, { models = {}, stage, gardener }) {
     time += dt;
 
     // Player movement toward recent action spot (sliding around trees), then return to HOME_AT.
-    const dest = (playerTarget && time < playerReturnAt) ? playerTarget : HOME_AT;
-    const dist = Math.hypot(dest.x - player.g.position.x, dest.z - player.g.position.z);
-    if (dist > 0.35) {
-      const step = stepWithCollisions(player.g.position, dest, 14 * dt, treeColliders);
-      player.g.position.x = step.x;
-      player.g.position.z = step.z;
-      if (step.rot != null) player.g.rotation.y = step.rot;
-      player.setWalk(step.moved);
-    } else {
-      player.setWalk(false);
+    for (const gd of gardeners) {
+      const player = gd.actor, dest = (gd.target && time < gd.returnAt) ? gd.target : gd.home;
+      const dist = Math.hypot(dest.x - player.g.position.x, dest.z - player.g.position.z);
+      if (dist > 0.35) {
+        const step = stepWithCollisions(player.g.position, dest, 14 * dt, treeColliders);
+        player.g.position.x = step.x;
+        player.g.position.z = step.z;
+        if (step.rot != null) player.g.rotation.y = step.rot;
+        player.setWalk(step.moved);
+      } else {
+        player.setWalk(false);
+      }
+      player.tick(dt);
     }
-    player.tick(dt);
 
     // Persistent courier helpers carry baskets to the Food Bank wagon and return to their posts
     for (const c of couriers) {
@@ -612,7 +654,7 @@ export function createPlot(canvas, { models = {}, stage, gardener }) {
       const cdx = goal.x - c.actor.g.position.x, cdz = goal.z - c.actor.g.position.z;
       const cdist = Math.hypot(cdx, cdz);
       if (cdist > 0.4) {
-        const s = Math.min(cdist, 11 * dt);
+        const s = Math.min(cdist, (two ? 7 : 11) * dt);
         c.actor.g.position.x += (cdx / cdist) * s;
         c.actor.g.position.z += (cdz / cdist) * s;
         c.actor.g.rotation.y = Math.atan2(cdx, cdz);
@@ -627,7 +669,7 @@ export function createPlot(canvas, { models = {}, stage, gardener }) {
         startDelivery(c, pendingDeliveries.shift());
       } else {
         c.actor.g.position.set(c.home.x, 0, c.home.z);
-        c.actor.g.rotation.y = -Math.PI / 2;
+        c.actor.g.rotation.y = two ? (c.side === "blue" ? Math.PI / 2 : -Math.PI / 2) : -Math.PI / 2;
         c.state = "idle";
         c.actor.setWalk(false);
       }
@@ -666,6 +708,13 @@ export function createPlot(canvas, { models = {}, stage, gardener }) {
     deliver,
     focusSpot,
     pickAt,
+    get vertical() { return vertical; },
+    /** Which player owns a screen point: the side of the cart it is on (Blue left or on top, Red right or below). */
+    sideAt(clientX, clientY) {
+      const r = canvas.getBoundingClientRect(), c = project(CART_POS.x, 0, CART_POS.z);
+      return sideOfPoint({ x: clientX - r.left, y: clientY - r.top }, { vertical, split: vertical ? c.y : c.x });
+    },
+    cartTop() { return project(CART_POS.x, 7, CART_POS.z); },
     resize,
     update,
     screenOf: project,

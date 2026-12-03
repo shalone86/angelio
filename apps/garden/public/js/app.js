@@ -15,7 +15,8 @@ import { cropById, pestById } from "./crops.js";
 import { createHand, createHints, hintLine, tutorialStepsFor, TUTORIAL_DONE } from "./guide.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
 import { GARDENERS, gardenerById, gardenerOpen } from "./gardeners.js";
-import { newGame, tick, tapSpot, tapPest, orderReward, multOf, starsFor, timeLeft } from "./garden.js";
+import { newGame, tick, tapSpot, tapPest, orderReward, multOf, starsFor, timeLeft, sideOfSpot, sideOfPest } from "./garden.js";
+import { PLAYERS, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml } from "./kit/together.js";
 import { createPlot, loadModels, MODELS } from "./plot.js";
 
 const app = document.getElementById("app");
@@ -90,8 +91,16 @@ function viewHome() {
       </div>
       <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(cur.blurb)}</p>
     </section>
+    ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
+  // "Play together": a small chip, a short setup, then one round for two (the next round starts solo again)
+  wireTogetherChip(app, () => {
+    const open = STAGES.filter((st, i) => isOpen(i, starsOf));
+    const last = open.find((st) => st.id === S.settings().lastStage) ?? open[0];
+    openTogetherSetup({ choices: open.map((st) => ({ id: st.id, label: `${st.icon} ${st.name}` })), chosen: last.id, vertical: innerHeight > innerWidth,
+      onPlay: (id) => { armTogether(); location.hash = `#/play/${id}`; } });
+  });
   const perk = app.querySelector(".char-perk");
   app.querySelectorAll("[data-gd]").forEach((b) => b.addEventListener("click", () => {
     const gd = gardenerById(b.dataset.gd);
@@ -111,6 +120,7 @@ function viewHome() {
 
 function viewPlay(stageId) {
   const daily = stageId === "daily", dateKey = todayKey();
+  const two = !daily && takeTogether(); // set up on the home page; every new round starts solo again (Today's Challenge is always solo)
   const stage = daily ? dailyStage(STAGES, "garden", dateKey) : stageById(stageId ?? S.settings().lastStage), si = STAGES.indexOf(stage);
   if (!daily && !isOpen(si, starsOf)) { location.hash = "#/"; return; }
   if (!daily) S.setSetting("lastStage", stage.id);
@@ -144,6 +154,16 @@ function viewPlay(stageId) {
   let alive = true, ended = false, raf = 0, plot = null, g = null, hand = null, stopListeners = () => {};
   let paused = !S.settings().guideSeen, skipTour = false, touring = false, hintTimer = 0;
   const hints = createHints();
+  const hintsBy = two ? { blue: createHints(), red: createHints() } : null; // one set of idle timers per player
+  const hintsOf = (p) => (two ? hintsBy[p] : hints);
+  let hintSide = null, counters = null;
+  const syncCounters = () => {
+    if (!counters || !g) return;
+    for (const p of ["blue", "red"]) {
+      counters.set(p, stage.vigil ? g.by[p].shooed : g.by[p].delivered);
+      counters.extra(p, stage.vigil ? "" : `🐛 ${g.by[p].shooed}`);
+    }
+  };
 
   function finish() {
     if (ended || !alive) return;
@@ -167,10 +187,11 @@ function viewPlay(stageId) {
       newBest = dr.newBest;
       bestLine = `<p class="final-score">📅 Today (${esc(todayLabel())}) · <b>${score}</b>${dr.newBest ? " · new daily best!" : ` · today's best: ${dr.best}`}</p>`;
     } else {
-      const old = S.settings()[bestKey(stage)] || 0;
+      const bk = two ? `${bestKey(stage)}-2p` : bestKey(stage); // a round for two keeps its own best
+      const old = S.settings()[bk] || 0;
       const best = Math.max(old, score);
       newBest = score > old;
-      S.setSetting(bestKey(stage), best);
+      S.setSetting(bk, best);
       bestLine = `<p class="final-score">You scored <b>${score}</b>${newBest ? " · a new best!" : ` · best: ${best}`}</p>`;
     }
     showFinish(app, {
@@ -184,6 +205,14 @@ function viewPlay(stageId) {
       onAgain: route,
       next: opens ? { href: `#/play/${next.id}`, label: `${next.icon} ${next.name}` } : null,
     });
+    if (two) {
+      const cheer = vary("tg-cheer", ["What a team!", "Hooray for teamwork!", "Two gardeners, one Food Bank!", "Well done, both of you!", "You two make a great team!", "Fantastic, together!"]);
+      const sum = stage.vigil
+        ? togetherSummaryHtml({ blue: g.by.blue.shooed, red: g.by.red.shooed }, { verb: "shooed", thing: "critter", cheer })
+        : togetherSummaryHtml({ blue: g.by.blue.delivered, red: g.by.red.delivered }, { verb: "filled", thing: "basket", cheer });
+      app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", sum.html);
+      whenQuiet().then(() => { if (alive) speak(sum.spoken); }); // after the sticker line, not over it
+    }
     const fresh = GARDENERS.filter((gd) => gardenerOpen(gd, starsById) && !unlockedBefore.has(gd.id));
     if (fresh.length) {
       app.querySelector(".finish h1")?.insertAdjacentHTML("afterend",
@@ -206,7 +235,7 @@ function viewPlay(stageId) {
     }));
     app.querySelector(".finish h1")?.insertAdjacentHTML("afterend",
       `${bestLine}
-       <p class="muted">${stage.endless ? `kept the garden ${Math.floor(g.t / 60)}:${String(Math.floor(g.t % 60)).padStart(2, "0")} · Wave ${g.wave} · ` : ""}${stage.vigil ? `${g.shooed} critters shooed · ${g.eaten} nibbled · best combo ${g.bestStreak}` : `${g.delivered} baskets delivered · ${g.shooed + g.autoShooed} critters shooed · ${g.eaten} nibbled`}${stars < 3 ? ` · ${stage.star3} for three stars` : ""}</p>`);
+       <p class="muted">${stage.endless ? `kept the garden ${Math.floor(g.t / 60)}:${String(Math.floor(g.t % 60)).padStart(2, "0")} · Wave ${g.wave} · ` : ""}${stage.vigil ? `${g.shooed} critters shooed · ${g.eaten} nibbled · best combo ${g.bestStreak}` : `${g.delivered} baskets delivered · ${g.shooed + g.autoShooed} critters shooed · ${g.eaten} nibbled`}${stars < 3 ? ` · ${g.stage.star3} for three stars` : ""}</p>`);
     const all = app.querySelector('.finish .finish-links a[href="https://angelio.org/"]');
     if (all) all.href = GAMES;
   }
@@ -223,18 +252,20 @@ function viewPlay(stageId) {
 
   function handle(events) {
     for (const ev of events) {
-      if (ev.type === "shoo" || ev.type === "shoo-hit") { hints.noted("bug"); if (hand?.visible && !touring) hideHint(); }
-      if (ev.type === "pick") { hints.noted("fruit"); if (hand?.visible && !touring) hideHint(); }
+      const mine = two ? ev.player : undefined, tint = two && ev.player ? ev.player : "";
+      const ownHint = !two || !hintSide || hintSide === ev.player; // two players: only the player the hand points at puts it away
+      if (ev.type === "shoo" || ev.type === "shoo-hit") { hintsOf(mine)?.noted("bug"); if (hand?.visible && !touring && ownHint) hideHint(); }
+      if (ev.type === "pick") { hintsOf(mine)?.noted("fruit"); if (hand?.visible && !touring && ownHint) hideHint(); }
       if (ev.type === "shoo") {
         sfx.tap();
         plot.shoo(ev.pest.id);
         if (ev.spot) plot.focusSpot(ev.spot.id);
-        pop(`+${ev.points}${ev.mult > 1 ? ` ×${ev.mult}` : ""}`, plot.spotTop(ev.spot?.id), ev.quick ? "quick" : "");
+        pop(`+${ev.points}${ev.mult > 1 ? ` ×${ev.mult}` : ""}`, plot.spotTop(ev.spot?.id), `${ev.quick ? "quick" : ""} ${tint}`);
       } else if (ev.type === "shoo-hit") {
         sfx.bonk();
         plot.nudgePest(ev.pest.id);
         if (ev.spot) plot.focusSpot(ev.spot.id);
-        pop("Tap again! 👆", plot.spotTop(ev.spot?.id), "quick");
+        pop("Tap again! 👆", plot.spotTop(ev.spot?.id), `quick ${tint}`);
       } else if (ev.type === "auto-shoo") {
         sfx.chime();
         plot.shoo(ev.pest.id);
@@ -247,12 +278,12 @@ function viewPlay(stageId) {
         sfx.pop();
         plot.focusSpot(ev.spot.id);
         const c = cropById(ev.spot.crop);
-        pop(`${ev.count > 1 ? `${ev.count}× ` : ""}${c.emoji}`, plot.spotTop(ev.spot.id), "");
+        pop(`${ev.count > 1 ? `${ev.count}× ` : ""}${c.emoji}`, plot.spotTop(ev.spot.id), tint);
       } else if (ev.type === "deliver") {
         sfx.win();
-        plot.deliver(ev.order.items.map((x) => x.crop));
-        pop(`🧺 Delivered! +${ev.reward}`, plot.screenOf(20, 7, -2.5), "good");
-        say(bubble, ev.late ? "Basket delivered! Try delivering before the Food Bank waits too long." : "Courier monk is walking the basket to the Food Bank!", { speakText: false });
+        plot.deliver(ev.order.items.map((x) => x.crop), ev.player);
+        pop(`🧺 Delivered! +${ev.reward}`, two ? plot.cartTop() : plot.screenOf(20, 7, -2.5), "good");
+        say(bubble, two ? vary("tg-basket", ["Another basket for the Food Bank. Great teamwork!", "A full basket! You two are a good team!", "Hooray, the basket is on its way!"]) : ev.late ? "Basket delivered! Try delivering before the Food Bank waits too long." : "Courier monk is walking the basket to the Food Bank!", { speakText: false });
       } else if (ev.type === "wrong-crop") {
         sfx.oops();
         pop("Not needed!", plot.spotTop(ev.spot.id), "oops");
@@ -261,15 +292,16 @@ function viewPlay(stageId) {
         sfx.away();
       } else if (ev.type === "guard-bonus") {
         sfx.chime();
-        pop(`🌙 +${ev.points} (${ev.intact}/${ev.total} safe)`, plot.screenOf(0, 6, -4), "good");
+        pop(`🌙 +${ev.points} (${ev.intact}/${ev.total} safe)`, two ? plot.cartTop() : plot.screenOf(0, 6, -4), "good");
       } else if (ev.type === "wave") {
         sfx.whoosh();
-        pop(`🐛 Wave ${ev.wave}! More critters!`, plot.screenOf(0, 8, -5), "oops");
+        pop(`🐛 Wave ${ev.wave}! More critters!`, two ? plot.cartTop() : plot.screenOf(0, 8, -5), "oops");
         say(bubble, `Wave ${ev.wave}! More bugs and critters are swarming in!`, { speakText: false });
       } else if (ev.type === "end") {
         finish();
       }
     }
+    syncCounters();
   }
 
   (async () => {
@@ -299,14 +331,43 @@ function viewPlay(stageId) {
     const models = await loadModels(MODELS);
     if (!alive) return;
 
-    plot = createPlot(canvas, { models, stage, gardener: who });
+    const g0 = newGame({ seed: daily ? dailySeed("garden", dateKey) : Math.floor(Math.random() * 1e9), stage, gardener: who, players: two ? 2 : 1 });
+    plot = createPlot(canvas, { models, stage: g0.stage, gardener: who });
     const side = matchMedia("(orientation: landscape) and (max-height: 520px)");
-    const fitView = () => plot?.resize({
-      top: ($(".hud")?.offsetHeight ?? 52) + (eatenEl?.offsetHeight ? eatenEl.offsetHeight + 8 : 0) + (ordersEl.offsetHeight || 56) + 12,
-      bottom: side.matches ? 10 : (bubble.offsetHeight || 54) + 16,
-    });
-    g = newGame({ seed: daily ? dailySeed("garden", dateKey) : Math.floor(Math.random() * 1e9), stage, gardener: who });
+    const root = $(".garden-play");
+    if (two) root.classList.add("two");
+    const fitView = () => {
+      if (!plot) return;
+      const top = ($(".hud")?.offsetHeight ?? 52) + (eatenEl?.offsetHeight ? eatenEl.offsetHeight + 8 : 0) + (ordersEl.offsetHeight || 56) + 12;
+      const bottom = side.matches ? 10 : (bubble.offsetHeight || 54) + 16;
+      if (two) {
+        const v = innerHeight > innerWidth; // room for the two counters: both under the orders (left and right), or Blue's on top and Red's at the bottom
+        root.classList.toggle("v", v);
+        root.style.setProperty("--tgtop", `${top - 6}px`);
+        root.style.setProperty("--tgbot", `${bottom}px`);
+        plot.resize({ top: top + 34, bottom: Math.max(bottom, v ? 112 : 0) + (v ? 34 : 0) }); // the bubble's text changes: leave room for three lines
+      } else plot.resize({ top, bottom });
+    };
+    g = g0;
+    // two players: the orders bar always has room for all its cards (measured with stand-ins, so the garden doesn't move when they wrap),
+    // and the counters follow the orders bar and the speech bubble (only their place changes)
+    let ordersWatch = null;
+    if (two) {
+      if (g0.stage.maxOrders > 0) {
+        ordersEl.innerHTML = Array.from({ length: g0.stage.maxOrders }, () => `<div class="order-card"><div class="order-items">🍎🍎🍎</div><span class="order-pts">+25</span><span class="order-bar"><i></i></span></div>`).join("");
+        ordersEl.style.minHeight = `${ordersEl.offsetHeight}px`;
+        ordersEl.innerHTML = "";
+      }
+      if (typeof ResizeObserver !== "undefined") {
+        ordersWatch = new ResizeObserver(() => {
+          root.style.setProperty("--tgtop", `${($(".hud")?.offsetHeight ?? 52) + (eatenEl?.offsetHeight ? eatenEl.offsetHeight + 8 : 0) + (ordersEl.offsetHeight || 56) + 6}px`);
+          root.style.setProperty("--tgbot", `${(bubble.offsetHeight || 54) + 16}px`);
+        });
+        ordersWatch.observe(ordersEl); ordersWatch.observe(bubble);
+      }
+    }
     window.__garden = { game: g, plot };
+    if (two) { counters = togetherCounters(root, { top: "0px" }); }
 
     const spotPins = new Map(), pestPins = new Map();
     hand = createHand($(".garden-play"));
@@ -349,14 +410,19 @@ function viewPlay(stageId) {
     syncOrders();
     fitView();
     addEventListener("resize", fitView);
-    say(bubble, stage.rule, { speakText: false });
+    syncCounters();
+    // two players: say where each one plays (read aloud at the start, unless the first-game tour is about to talk)
+    const introTwo = () => `${PLAYERS.blue.name} plays the ${plot.vertical ? "top" : "left"} garden, ${PLAYERS.red.name} plays the ${plot.vertical ? "bottom" : "right"} garden. ${stage.vigil ? "Guard your crops together!" : "Fill the Food Bank orders together!"}`;
+    if (two) say(bubble, introTwo(), { speakText: !paused });
+    else say(bubble, stage.rule, { speakText: false });
 
     const onCanvasTap = (e) => {
       if (ended || g.over) return;
       if (touring) { skipTour = true; return; }
       const hit = plot.pickAt(e.clientX, e.clientY);
-      if (hit?.pestId) handle(tapPest(g, hit.pestId));
-      else if (hit?.spotId) handle(tapSpot(g, hit.spotId));
+      const who = two ? plot.sideAt(e.clientX, e.clientY) : undefined; // the half of the screen this finger touched
+      if (hit?.pestId) handle(tapPest(g, hit.pestId, who));
+      else if (hit?.spotId) handle(tapSpot(g, hit.spotId, who));
     };
     canvas.addEventListener("pointerdown", onCanvasTap);
 
@@ -365,8 +431,9 @@ function viewPlay(stageId) {
       if (touring) { skipTour = true; return; }
       const b = e.target.closest("[data-pest], [data-spot]");
       if (!b) return;
-      if (b.dataset.pest) handle(tapPest(g, Number(b.dataset.pest)));
-      else if (b.dataset.spot) handle(tapSpot(g, b.dataset.spot));
+      const who = two ? plot.sideAt(e.clientX, e.clientY) : undefined;
+      if (b.dataset.pest) handle(tapPest(g, Number(b.dataset.pest), who));
+      else if (b.dataset.spot) handle(tapSpot(g, b.dataset.spot, who));
     };
     pinsEl.addEventListener("click", onPinClick);
 
@@ -376,23 +443,27 @@ function viewPlay(stageId) {
       pinsEl.removeEventListener("click", onPinClick);
       helpBtn?.removeEventListener("click", onHelp);
       clearInterval(hintTimer);
+      ordersWatch?.disconnect();
     };
 
     // The pointing hand: a tutorial for a first game (and from the ❓ button), and hints in play.
     const wait = (ms) => new Promise((r) => { const t0 = performance.now(), iv = setInterval(() => { if (skipTour || !alive || performance.now() - t0 >= ms) { clearInterval(iv); r(); } }, 60); });
     const spoke = async (line) => { say(bubble, line); await Promise.race([Promise.all([whenQuiet(), wait(1900)]), wait(7000)]); };
-    const spotEl = (kind) => {
-      if (kind === "bug") { const p = g.pests[0]; return p && pestPins.get(p.id); }
-      return [...spotPins.values()].find((b) => b.classList.contains("wanted")) ?? [...spotPins.values()][0];
+    // two players: the hand points into one player's garden (side), with that player's name in the line
+    const spotEl = (kind, side) => {
+      if (kind === "bug") { const p = g.pests.find((x) => !side || sideOfPest(g, x) === side); return p && pestPins.get(p.id); }
+      const pins = [...spotPins].filter(([id]) => !side || sideOfSpot(g, id) === side).map(([, b]) => b);
+      return pins.find((b) => b.classList.contains("wanted")) ?? pins[0];
     };
-    function hideHint() { clearInterval(hintTimer); hand.hide(); }
-    function showHint(kind) {
-      if (!spotEl(kind)) return;
-      hand.pointAt(() => spotEl(kind));
-      say(bubble, hintLine(kind));
+    function hideHint() { clearInterval(hintTimer); hand.hide(); hintSide = null; }
+    function showHint(kind, side) {
+      if (!spotEl(kind, side)) return;
+      hintSide = side ?? null;
+      hand.pointAt(() => spotEl(kind, side));
+      say(bubble, side ? `${PLAYERS[side].name}! ${hintLine(kind)}` : hintLine(kind));
       clearInterval(hintTimer);
       let n = 0;
-      hintTimer = setInterval(() => { if (++n > 4 || !spotEl(kind)) return hideHint(); hand.tap(); }, 1100);
+      hintTimer = setInterval(() => { if (++n > 4 || !spotEl(kind, side)) return hideHint(); hand.tap(); }, 1100);
       setTimeout(hand.tap, 700);
     }
     async function tour() {
@@ -401,35 +472,39 @@ function viewPlay(stageId) {
       hideHint();
       const steps = tutorialStepsFor(stage);
       let demo = null;
-      for (const step of steps) {
+      // two players: each step is shown in Blue's garden, then in Red's
+      const turns = two ? steps.flatMap((step) => ["blue", "red"].map((side) => ({ step, side }))) : steps.map((step) => ({ step, side: undefined }));
+      for (const { step, side } of turns) {
         if (skipTour || !alive) break;
+        const mine = (x) => !side || x.side === side;
+        const line = !two ? step.line : side === "blue" ? `Blue, ${step.line[0].toLowerCase()}${step.line.slice(1)}` : `Red, your turn! ${step.line}`;
         if (step.id === "bug") {
           const def = pestById(stage.pests.find((id) => pestById(id).isBug) ?? stage.pests[0]);
           const busy = new Set(g.pests.map((x) => x.spotId));
-          const sp = g.spots.find((x) => !busy.has(x.id) && def.targets.includes(x.kind)) ?? g.spots.find((x) => !busy.has(x.id)) ?? g.spots[0];
+          const sp = g.spots.find((x) => mine(x) && !busy.has(x.id) && def.targets.includes(x.kind)) ?? g.spots.find((x) => mine(x) && !busy.has(x.id)) ?? g.spots[0];
           demo = { id: ++g.pestIds, type: def.id, name: def.name, emoji: def.emoji, isBug: def.isBug, points: def.points, hp: 1, maxHp: 1, spotId: sp.id, x: sp.x, z: sp.z, age: 0, left: 99, max: 99 };
           g.pests.push(demo);
           await wait(700);
           const id = demo.id;
           hand.pointAt(() => pestPins.get(id));
           await wait(900);
-          await spoke(step.line);
+          await spoke(line);
           if (skipTour) break;
           hand.tap(); await wait(450);
-          sfx.tap(); plot.shoo(id); pop("+5", plot.spotTop(sp.id));
+          sfx.tap(); plot.shoo(id); pop("+5", plot.spotTop(sp.id), side ?? "");
           g.pests = g.pests.filter((x) => x.id !== id); demo = null;
           await wait(700);
         } else {
           const need = new Set(g.orders.flatMap((o) => o.items.filter((it) => !it.done).map((it) => it.crop)));
           const busy = new Set(g.pests.map((x) => x.spotId));
-          const sp = g.spots.find((x) => x.ripe && !busy.has(x.id) && need.has(x.crop)) ?? g.spots.find((x) => x.ripe && !busy.has(x.id));
+          const sp = g.spots.find((x) => mine(x) && x.ripe && !busy.has(x.id) && need.has(x.crop)) ?? g.spots.find((x) => mine(x) && x.ripe && !busy.has(x.id));
           if (!sp) continue;
           hand.pointAt(() => spotPins.get(sp.id));
           await wait(900);
-          await spoke(step.line);
+          await spoke(line);
           if (skipTour) break;
           hand.tap(); await wait(450);
-          sfx.pop(); plot.focusSpot(sp.id); pop(cropById(sp.crop).emoji, plot.spotTop(sp.id));
+          sfx.pop(); plot.focusSpot(sp.id); pop(cropById(sp.crop).emoji, plot.spotTop(sp.id), side ?? "");
           await wait(700);
         }
       }
@@ -438,7 +513,7 @@ function viewPlay(stageId) {
       if (!skipTour && alive) { say(bubble, vary("tour-done", TUTORIAL_DONE)); await Promise.race([whenQuiet(), wait(3000)]); }
       S.setSetting("guideSeen", true);
       touring = false; skipTour = false; paused = false;
-      if (alive) say(bubble, stage.rule, { speakText: false });
+      if (alive) say(bubble, two ? introTwo() : stage.rule, { speakText: false });
     }
     const onHelp = () => { if (!ended && !touring) tour(); };
     const helpBtn = $("[data-help]");
@@ -522,9 +597,14 @@ function viewPlay(stageId) {
       syncPins(needed);
       hand.follow();
       if (!paused && !touring && !hand.visible) {
-        const wanted = !!needed && g.spots.some((x) => x.ripe && needed.has(x.crop) && !g.pests.some((p) => p.spotId === x.id));
-        const kind = hints.tick(dt, { wanted, pests: g.pests.length });
-        if (kind) showHint(kind);
+        const idleHint = (side) => {
+          const mine = (x) => !side || x.side === side;
+          const wanted = !!needed && g.spots.some((x) => mine(x) && x.ripe && needed.has(x.crop) && !g.pests.some((p) => p.spotId === x.id));
+          const kind = (side ? hintsBy[side] : hints).tick(dt, { wanted, pests: g.pests.filter((p) => !side || sideOfPest(g, p) === side).length });
+          if (kind) showHint(kind, side);
+          return !!kind;
+        };
+        if (two) { if (!idleHint("blue")) idleHint("red"); } else idleHint();
       }
 
       raf = requestAnimationFrame(frame);
