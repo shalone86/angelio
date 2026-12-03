@@ -14,6 +14,12 @@ test("the Jesse Tree button sits right beside Today's Lesson, with the tree's pa
   assert.match(html, /<section id="jesse" class="panel jesse" hidden/);
 });
 
+test("stacked on a phone, each card grows to fit its words (no zero-height flex basis)", () => {
+  const css = fs.readFileSync(new URL("../public/css/hub.css", import.meta.url), "utf8");
+  const phone = css.match(/@media \(max-width: 640px\) \{ \.lesson-row \{ flex-direction: column; \}(.*?)\} \}/)?.[1] ?? "";
+  assert.match(phone, /\.lesson-row > \.world-banner \{ flex: none; /, "a column with flex-basis 0 squashes the cards and their text spills out");
+});
+
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 let loads = 0;
 async function home(day) {

@@ -282,7 +282,7 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .jesse-banner:active { box-shadow: 0 4px 0 #c9b2ea; }
 .jesse-banner .wb-em { font-size: 2.2rem; }
 .jesse-banner[aria-expanded="true"] .wb-go { transform: rotate(90deg); }
-@media (max-width: 640px) { .lesson-row { flex-direction: column; } }
+@media (max-width: 640px) { .lesson-row { flex-direction: column; } .lesson-row > .world-banner { flex: none; } } /* stacked: each card as tall as its words */
 @media (prefers-color-scheme: dark) { .jesse-banner { background: linear-gradient(135deg, #2b2440, #3a3213); box-shadow: 0 8px 0 #0b1526; } }
 /* The Jesse Tree (Advent and Christmas only): an olive tree with the day's prize box at its foot (js/jesse-home.js) */
 .jesse { position: relative; background: linear-gradient(#f7efe0, #fffaf0); box-shadow: 0 8px 0 #e3cfa8; }
