@@ -22,8 +22,12 @@ nav a:hover, .home-header .gu:hover { background: rgb(255 255 255 / .4); }
 .hero { text-align: center; padding: 22px 0 56px; position: relative; }
 .hero > * { position: relative; z-index: 1; }
 .sun { position: absolute !important; z-index: 0 !important; right: 4%; top: 0; width: 90px; height: 90px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 14px rgb(255 201 60 / .25), 0 0 60px var(--sun); }
-.feather { font-size: 4rem; display: inline-block; animation: drift 5s ease-in-out infinite; filter: drop-shadow(0 6px 6px rgb(0 0 0 / .12)); }
+/* The feather is a drawing (the logo's own feather), not the 🪶 emoji, which old browsers show as an empty box. */
+.feather { font-size: 4rem; display: inline-block; animation: drift 5.6s ease-in-out infinite; filter: drop-shadow(0 6px 6px rgb(0 0 0 / .12)); }
+.feather svg { display: block; width: 1.15em; height: 1.15em; }
 @keyframes drift { 0%, 100% { transform: translate(-10px, 0) rotate(-14deg); } 50% { transform: translate(10px, -12px) rotate(10deg); } }
+/* A branch rocks from its stem instead of floating. */
+@keyframes rock { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(7deg); } }
 h1 { font: 800 clamp(2.4rem, 9vw, 4rem)/1 "Baloo 2", sans-serif; color: #fff; text-shadow: 0 3px 0 #3a8fd9, 0 8px 20px rgb(30 80 150 / .3); margin: 6px 0 12px; }
 .lede { max-width: 32em; margin: 0 auto 20px; font-size: 1.12rem; font-weight: 700; color: #1f4470; }
 .cta { display: inline-block; background: var(--sun); color: #4a3300; font: 800 1.2rem "Baloo 2", sans-serif; padding: 12px 30px; border-radius: 999px; text-decoration: none; box-shadow: 0 5px 0 #d99a12; }
@@ -67,7 +71,7 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
   .cloud, .cloud::before, .cloud::after { background: #2b4470; } .cardc small { color: #9fcdff; } a { color: #9fcdff; }
   .cardc.soon { background: rgb(28 43 69 / .55); border-color: #2b4470; }
 }
-@media (prefers-reduced-motion: reduce) { .feather { animation: none; } html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { .feather, .wb-em { animation: none; } html { scroll-behavior: auto; } }
 
 /* ".org" on the logo, so nobody types .com by mistake */
 .brand .tld { font-size: .95rem; margin-left: 1px; align-self: flex-end; margin-bottom: 6px; color: #fff7d6; }
@@ -78,7 +82,9 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .world-banner { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; margin: 0 auto 6px; max-width: 760px; padding: 14px 18px; border-radius: 28px;
   background: linear-gradient(135deg, #fff, #fff4cc); color: var(--ink); text-decoration: none; box-shadow: 0 8px 0 #f1d27a, 0 16px 30px rgb(170 120 40 / .15); }
 .world-banner b { font: 800 1.35rem "Baloo 2", sans-serif; }
-.wb-em { font-size: 2.8rem; animation: drift 5s ease-in-out infinite; }
+/* Each icon keeps its own beat (different lengths, started partway in), so they never sway in step. */
+.wb-em { font-size: 2.8rem; animation: drift 6.8s ease-in-out -2.3s infinite; }
+.wb-em.wb-branch { transform-origin: 30% 90%; animation: rock 4.4s ease-in-out -1.1s infinite; }
 .wb-go { margin-left: auto; font-size: 1.4rem; background: var(--sun); border-radius: 50%; width: 46px; height: 46px; flex: none; display: grid; place-items: center; color: #4a3300; }
 .world-banner:active { transform: translateY(4px); box-shadow: 0 4px 0 #f1d27a; }
 @media (prefers-color-scheme: dark) { .only-org { background: #3a3213; } .world-banner { background: linear-gradient(135deg, #1c2b45, #3a3213); } }

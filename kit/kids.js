@@ -14,6 +14,8 @@
 // The master copy is kit/kids.js; the hub (hub/public/js/kids.js) and Articulate (apps/articulate/public/js/kids.js) carry
 // identical copies (npm run kit-sync; npm test checks).
 
+import "./emoji-fallback.js"; // every page loads this file, so it carries the old-browser emoji pictures too
+
 export const KIDS_KEY = "angelio:kids";
 export const STASH_PREFIX = "angelio:kid:";
 const KID_EXACT = new Set(["angelio:stickers", "angelio:bells", "angelio:world", "angelio:diorama"]);

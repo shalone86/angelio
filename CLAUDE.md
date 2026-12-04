@@ -24,6 +24,9 @@
 - **Read Together** (Dec 2026, angelio.org/read-together/, parents section): fluency practice, parent + child. Words and levels: `hub/public/js/fluency-words.js`
   (hearts, rules, overrides; chunk sounds come from `apps/letters/public/js/phonics.js`), rules: `fluency-content.js` (every passage word must be decodable at its
   level or a heart word; `npm test` checks), state `readtogether:v1`. Master content: Studio → Read Together (`content/reading/fluency.json`); `hub/public/data/fluency.json` is the fallback.
+- **Newer emoji on old browsers** (Dec 2026): emoji from 2019 on (🪁 🪙 🫏, joined ones like 🧑‍🌾) show as empty boxes on old browsers, so
+  `kit/emoji-fallback.js` (loaded by kids.js) swaps them for Twemoji pictures in `hub/public/emoji/` there; elsewhere it does nothing.
+  `npm test` fails if a page uses one with no picture: `node tools/emoji-check.mjs --add` downloads it (then bump the hub sw.js VERSION).
 - **The Studio comes first** (ROADMAP.md): the owner must be able to edit everything without code or AI.
 - **The Studio holds the master copy of content** (angelio.org/studio, R2 bucket `watch-media`): Watch & Sing's library
   (`content/watch/library.json`) and the reading lessons (`content/reading/lessons.json`, Letter Lane + Read Aloud). The copies

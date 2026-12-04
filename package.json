@@ -9,7 +9,8 @@
     "template"
   ],
   "scripts": {
-    "test": "node tools/kit-check.mjs --strict && node tools/each.mjs test",
+    "test": "node tools/kit-check.mjs --strict && node tools/emoji-check.mjs && node tools/each.mjs test",
+    "emoji-check": "node tools/emoji-check.mjs",
     "deploy": "node tools/deploy.mjs",
     "kit-check": "node tools/kit-check.mjs",
     "kit-sync": "node tools/kit-sync.mjs"
