@@ -108,6 +108,7 @@
 .match-col { display: flex; flex-direction: column; gap: 10px; }
 .match-l, .match-r { font: 800 1.05rem var(--font-body); min-height: 56px; padding: 10px 12px; }
 .match-l.picked { outline: 4px solid var(--accent); }
+.match-demo .choice-card { pointer-events: none; } /* the pointing hand's example: a tap skips it (match-demo.js) */
 .matched.c1 { background: #dff3e4; border-color: #1ea55b; } .matched.c2 { background: #e3efff; border-color: #1d7fe0; }
 .matched.c3 { background: #fff1d6; border-color: #ff8a00; } .matched.c4 { background: #f1e8ff; border-color: #7c5cff; }
 .matched.c5 { background: #ffe3e4; border-color: #e5484d; } .matched.c6 { background: #e6f7f7; border-color: #0aa5a5; }

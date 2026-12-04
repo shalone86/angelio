@@ -342,7 +342,7 @@ function viewQuiz(id, courseId) {
     <div class="dock"></div>`;
   wireVoiceToggle(app.querySelector("[data-voice]"));
   const bubble = app.querySelector(".bubble"), dock = app.querySelector(".dock"), answers = app.querySelector(".answers"), why = app.querySelector(".why");
-  let alive = true, mistakes = 0, current = "";
+  let alive = true, mistakes = 0, current = "", shownMatch = false;
   app.querySelector("[data-read]").onclick = () => current && speak(current, { force: true });
 
   (async () => {
@@ -353,7 +353,10 @@ function viewQuiz(id, courseId) {
       bubble.querySelector(".say").textContent = q.type === "blank" ? q.q.replace(/_{2,}/g, "___") : q.q;
       current = spoken(q);
       speak(`${k ? `${leadIn()} ` : ""}${current}`);
+      const example = q.type === "match" && !shownMatch; // the first match question shows how, with the pointing hand
+      if (example) shownMatch = true;
       const miss = await (ASK[q.type] ?? ASK.choice)(q, answers, {
+        example,
         onMiss: (n) => { if (n === 1) { const t = tryAgain(); bubble.querySelector(".say").textContent = `${t} Think about the video.`; speak(`${t} Think about the video.`); } },
       });
       if (!alive) return;
