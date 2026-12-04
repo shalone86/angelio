@@ -19,10 +19,12 @@ import { shapeSvg, barSvg, fracHtml } from "./draw.js";
 import { makeAsks } from "./asks.js";
 import { viewSenseList, viewSense } from "./senseview.js";
 
+import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
+import * as todayMod from "./today.js";
 const app = document.getElementById("app");
 
 const route = createRouter([
-  [/^$/, viewHome],
+  [/^$/, () => { viewHome(); mountKeepGoing(app, "fractions", todayMod, S.settings().lastGrade); }],
   [/^play\/([\w-]+)$/, viewPlay],
   [/^sense$/, () => viewSenseList(app)],
   [/^sense\/([\w-]+)$/, (id) => viewSense(app, id)],

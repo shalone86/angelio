@@ -19,10 +19,12 @@ import { applyPatterns, onFresh } from "./content.js";
 import { patternById, chunks, focusIndexes, patternWord } from "./phonics.js";
 import { snd } from "./letter-sounds.js";
 
+import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
+import * as todayMod from "./today.js";
 const app = document.getElementById("app");
 
 const route = createRouter([
-  [/^$/, viewHome],
+  [/^$/, () => { viewHome(); mountKeepGoing(app, "letters", todayMod, S.settings().lastGrade); }],
   [/^play\/([\w-]+)$/, viewPlay],
   [/^grownups$/, () => { viewGrownups(app, { about: ABOUT }); addSoundVoiceSetting(app); }],
 ], {

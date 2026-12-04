@@ -25,6 +25,8 @@ import { renderCopyBoard } from "./copy.js";
 import { renderMat } from "./mat.js";
 import { renderSense } from "./senseview.js";
 
+import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
+import * as todayMod from "./today.js";
 const appEl = document.getElementById("app");
 const dockEl = document.getElementById("dock");
 initDock(dockEl);
@@ -115,7 +117,7 @@ function renderHome() {
 
 jingleOnce("doubles", () => Store.settings().sounds !== false); // the app's little logo sound, on the first tap
 
-route("/", () => renderHome());
+route("/", () => { renderHome(); mountKeepGoing(appEl, "doubles", todayMod); });
 
 route("/play/:id", ({ id }) => {
   const stage = STAGES.find((s) => s.id === id) || STAGES[0];

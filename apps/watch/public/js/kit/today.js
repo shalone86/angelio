@@ -7,12 +7,19 @@
 //   { track, grade, steps: [{ app, stage, title }], i }
 // A plan only counts while the page you are on is step i (todayStep): the app opens that stage by its normal
 // "#/play/<id>" address, and when it finishes, the finish screen's Next button comes from todayNext() (the next app's
-// stage address, or /today/?done=1 after the last). Going anywhere else (Home, ✕, another game) ends the plan quietly
-// (watchPlan, started by the kit's store). Nothing here is saved on the server.
+// stage address, or /today/?done=1 after the last). Going anywhere else (Home, ✕, another game) pauses it (watchPlan,
+// started by the kit's store: it drops the session plan, nothing is lost).
+//
+// What was done is kept per kid and per day in the kid's own record "today:v1" (a kid key, so it travels with the kid):
+//   plans: { date, language: { grade, t, steps: [{ app, stage, title }], done: ["app/stage"] }, math: { … } }
+// A step is done when its stage finished inside the plan (markStepDone, from the finish screen) or when the app's own save
+// shows it finished after the plan began (progressOf). The Today page resumes at the first unfinished step, with the SAME
+// stages (never re-picked). A new day is a new plan. While in a plan, ✕/Home on a play screen asks "Leave today's lesson?"
+// first (leaveSheet / confirmLeave). Nothing here is saved on the server.
 //
 // The master copy is kit/today.js; the hub (hub/public/js/today.js) carries an identical copy (npm run kit-sync).
 
-import { GRADES, gradeName } from "./kids.js";
+import { GRADES, gradeName, activeKid } from "./kids.js";
 
 export const PLAN_KEY = "angelio:today";
 /** The kid's own record (a kid key, so it travels with the kid): { grade, done: { "2026-11-30": ["language"] }, last }. */
@@ -169,8 +176,8 @@ export function readPlan(store = session()) {
     return { track: p.track, grade: String(p.grade ?? ""), steps: p.steps.map((s) => ({ app: s.app, stage: String(s.stage), title: s.title })), i: Math.max(0, Number(p.i) || 0) };
   } catch { return null; }
 }
-export function startPlan(plan, store = session()) {
-  try { store?.setItem(PLAN_KEY, JSON.stringify({ ...plan, i: 0 })); return true; } catch { return false; }
+export function startPlan(plan, store = session(), i = 0) {
+  try { store?.setItem(PLAN_KEY, JSON.stringify({ ...plan, i: Math.max(0, i | 0) })); return true; } catch { return false; }
 }
 export function endToday(store = session()) { try { store?.removeItem(PLAN_KEY); } catch { /* ignore */ } }
 /** Where a step lives: the app's normal address for opening that stage. */
@@ -185,27 +192,84 @@ export function todayStep(loc = typeof location !== "undefined" ? location : nul
   const m = String(loc.hash ?? "").match(/^#\/?play\/([\w-]+)(?:\/go)?$/);
   return m && m[1] === step.stage ? step : null;
 }
+/** The index of the step after the current one that is not finished yet, or -1 when none is left (finished ones are skipped). */
+function nextIndex(plan, local) {
+  const done = readSaved(plan.track, local)?.done ?? [];
+  for (let j = plan.i + 1; j < plan.steps.length; j++) if (!done.includes(stepKey(plan.steps[j]))) return j;
+  return -1;
+}
 /** What the finish screen's Next button should be while in a plan, else null: { href, label, say, last }. */
-export function todayNext(loc = typeof location !== "undefined" ? location : null, store = session()) {
+export function todayNext(loc = typeof location !== "undefined" ? location : null, store = session(), local = defaultStore()) {
   if (!todayStep(loc, store)) return null;
   const plan = readPlan(store);
-  const nx = plan.steps[plan.i + 1];
-  if (!nx) return { href: DONE_URL, label: "🎉 Finish today's lesson! ▶", say: "That's all for today's lesson! Tap the orange Finish button!", last: true, today: true };
+  const j = nextIndex(plan, local);
+  if (j < 0) return { href: DONE_URL, label: "🎉 Finish today's lesson! ▶", say: "That's all for today's lesson! Tap the orange Finish button!", last: true, today: true };
+  const nx = plan.steps[j];
   const a = TODAY_APPS[nx.app];
   return { href: stageHref(nx), label: `Next: ${a.emoji} ${a.name} ▶`, say: `Next, let's do ${a.say}! Tap the orange Next button!`, last: false, today: true };
 }
-/** The Next button was pressed: move the plan on one step. */
-export function todayAdvance(store = session()) {
+/** The Next button was pressed: move the plan on to the next unfinished step (past the end after the last). */
+export function todayAdvance(store = session(), local = defaultStore()) {
   const plan = readPlan(store);
   if (!plan) return;
-  try { store.setItem(PLAN_KEY, JSON.stringify({ ...plan, i: plan.i + 1 })); } catch { /* ignore */ }
+  const j = nextIndex(plan, local);
+  try { store.setItem(PLAN_KEY, JSON.stringify({ ...plan, i: j < 0 ? plan.steps.length : j })); } catch { /* ignore */ }
 }
-/** A plan only lasts while the kid stays on its steps: anywhere else (Home, ✕, another game) it ends, quietly. */
+/** The finish screen of a plan step: remember in the kid's record that this step is done (so leaving, or closing the tab, keeps it). */
+export function todayMarkDone(loc = typeof location !== "undefined" ? location : null, store = session(), local = defaultStore()) {
+  const step = todayStep(loc, store);
+  if (!step) return false;
+  const plan = readPlan(store);
+  const saved = readSaved(plan.track, local);
+  if (!saved) savePlan(local, plan);
+  return markStepDone(local, plan.track, step);
+}
+/** A plan only lasts while the kid stays on its steps: anywhere else it is paused (the session plan is dropped; the record keeps
+ *  what was done). Also asks "Leave today's lesson?" before an ✕/Home on a play screen takes them away. */
 export function watchPlan(win = typeof window !== "undefined" ? window : null, store = session()) {
   if (!win || !store) return;
   const check = () => { if (readPlan(store) && !todayStep(win.location, store)) endToday(store); };
   check();
   win.addEventListener("hashchange", check);
+  win.document?.addEventListener?.("click", (e) => {
+    const a = e.target?.closest?.("a.icon-btn");
+    if (!a || !/^(exit|home)$/i.test(a.getAttribute("aria-label") ?? "") || !todayStep(win.location, store)) return;
+    e.preventDefault(); e.stopPropagation();
+    leaveSheet(win.document, () => { win.location.href = a.href; });
+  }, true);
+}
+/** Run `go` (leave the stage) at once, or after the friendly "Leave today's lesson?" sheet when this page is a step of a plan. */
+export function confirmLeave(go, win = typeof window !== "undefined" ? window : null, store = session()) {
+  if (win && store && todayStep(win.location, store)) leaveSheet(win.document, go); else go();
+}
+export const LEAVE_TITLE = "Leave today's lesson?";
+export const LEAVE_TEXT = "You can come back anytime — we'll keep your place.";
+const LEAVE_LINES = ["Leave today's lesson? You can come back anytime. We'll keep your place!", "Want to stop for now? Don't worry. We'll keep your place!", "Leaving already? You can come back anytime, and we'll keep your place!"];
+/** The sheet: [Keep playing] [Leave], big buttons, read aloud. Returns the element. Escape or tapping outside = Keep playing. */
+export function leaveSheet(doc, go) {
+  doc.querySelector("[data-leave-sheet]")?.remove();
+  const box = doc.createElement("div");
+  box.setAttribute("data-leave-sheet", "");
+  box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", LEAVE_TITLE);
+  box.style.cssText = "position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.45)";
+  const btn = "min-height:64px;padding:12px 20px;border-radius:20px;font:inherit;font-weight:800;font-size:1.2rem;cursor:pointer;border:3px solid var(--accent-strong,#d96a00);";
+  box.innerHTML = `<div style="width:min(100%,420px);background:var(--surface,#fff);color:var(--ink,#222);border-radius:24px;padding:22px 18px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.3)">
+      <h2 style="margin:0 0 8px;font-size:1.5rem">${LEAVE_TITLE}</h2>
+      <p style="margin:0 0 18px;font-size:1.1rem">${LEAVE_TEXT}</p>
+      <div style="display:grid;gap:12px"><button type="button" data-keep style="${btn}background:var(--accent,#ff8a00);color:var(--accent-ink,#fff)">▶ Keep playing</button>
+      <button type="button" data-leave style="${btn}background:var(--surface,#fff);color:inherit;border-color:var(--border,#ccc)">Leave</button></div></div>`;
+  const prev = doc.activeElement;
+  const close = () => { box.remove(); doc.removeEventListener("keydown", onKey, true); try { prev?.focus?.(); } catch { /* ignore */ } };
+  const onKey = (e) => { if (e.key === "Escape") { e.stopPropagation(); close(); } };
+  doc.addEventListener("keydown", onKey, true);
+  box.querySelector("[data-keep]").onclick = close;
+  box.querySelector("[data-leave]").onclick = () => { close(); go(); };
+  box.addEventListener("click", (e) => { if (e.target === box) close(); });
+  (doc.body ?? doc.documentElement).appendChild(box);
+  box.querySelector("[data-keep]").focus();
+  // read it aloud, in the app's voice (the hub's copy has no voice files: it never shows this sheet)
+  Promise.all([import("./tts.js"), import("./vary.js")]).then(([t, v]) => { if (box.isConnected) t.speak(v.vary("leaveToday", LEAVE_LINES)); }).catch(() => {});
+  return box;
 }
 
 // ───────── the kid's grade and what they did today ─────────
@@ -246,6 +310,105 @@ export function recordDone(store, track, date = dateKey(), rnd = Math.random) {
   const e = all[key]?.e ?? DONE_STICKERS[Math.floor(rnd() * DONE_STICKERS.length) % DONE_STICKERS.length];
   if (isNew) { all[key] = { e, big: true, t: Date.now() }; try { store.setItem("angelio:stickers", JSON.stringify(all)); } catch { /* storage blocked */ } }
   return { e, isNew };
+}
+
+// ───────── today's plan, kept per kid and per day (so leaving doesn't lose it) ─────────
+export const stepKey = (s) => `${s.app}/${s.stage}`;
+/** Today's saved plan for a track from the kid's record, or null (none, another day, or odd data). { grade, t, steps, done: ["app/stage"] } */
+export function readSaved(track, store = defaultStore(), date = dateKey()) {
+  const p = readRecord(store).plans;
+  const t = p && p.date === date && TRACKS[track] ? p[track] : null;
+  if (!t || !Array.isArray(t.steps) || !t.steps.length || !t.steps.every(goodStep)) return null;
+  return {
+    grade: String(t.grade ?? ""), t: Number(t.t) || 0,
+    steps: t.steps.map((s) => ({ app: s.app, stage: String(s.stage), title: s.title })),
+    done: (Array.isArray(t.done) ? t.done : []).filter((k) => typeof k === "string"),
+  };
+}
+/** Start (or restart) today's plan for its track in the kid's record: { track, grade, steps }. Other tracks of the day are kept. */
+export function savePlan(store, plan, { date = dateKey(), now = Date.now(), done = [] } = {}) {
+  if (!store || !TRACKS[plan?.track] || !Array.isArray(plan.steps)) return false;
+  const rec = readRecord(store);
+  const same = rec.plans?.date === date ? rec.plans : {};
+  writeRecord(store, { ...rec, plans: { ...same, date, [plan.track]: { grade: String(plan.grade ?? ""), t: now, steps: plan.steps.map((s) => ({ app: s.app, stage: String(s.stage), title: s.title })), done: [...done] } } });
+  return true;
+}
+/** This step's stage finished inside the plan: remember it. */
+export function markStepDone(store, track, step, date = dateKey()) {
+  const saved = readSaved(track, store, date);
+  if (!saved || !store) return false;
+  const k = stepKey(step);
+  if (saved.done.includes(k)) return true;
+  const rec = readRecord(store);
+  writeRecord(store, { ...rec, plans: { ...rec.plans, [track]: { ...rec.plans[track], done: [...saved.done, k] } } });
+  return true;
+}
+/** Which of a saved plan's steps are done: recorded in the plan, or finished (in the app's own save) after the plan began, even outside it.
+ *  saves = { app: that app's parsed save }. Returns { flags: [bool per step], count, total, first } (first = index of the first unfinished step, -1 when all done). */
+export function progressOf(saved, saves = {}) {
+  const flags = saved.steps.map((s) => saved.done.includes(stepKey(s)) || (doneIn(saves[s.app], s.stage) && (Number(levelsOf(saves[s.app])[s.stage]?.at) || 0) >= saved.t));
+  return { flags, count: flags.filter(Boolean).length, total: flags.length, first: flags.indexOf(false) };
+}
+/** Every track started today and not finished yet: [{ track, count, total }] with 0 < count < total (the hub's banner says "Keep going"). Uses only what the plan recorded. */
+export function inProgress(store = defaultStore(), date = dateKey()) {
+  return Object.keys(TRACKS).map((track) => {
+    const sv = readSaved(track, store, date);
+    if (!sv) return null;
+    const count = sv.steps.filter((s) => sv.done.includes(stepKey(s))).length;
+    return count > 0 && count < sv.steps.length && !doneToday(store, date).includes(track) ? { track, count, total: sv.steps.length } : null;
+  }).filter(Boolean);
+}
+
+// ───────── "▶ Keep going" at the top of a learning app's home: the kid's next lesson in that one app ─────────
+/** An app's grade id → the grade label whose stages it is (the first label that maps to it), or "". */
+export const labelOfAppGrade = (app, id) => GRADE_LABELS.find((g) => String(appGrade(app, g)) === String(id)) ?? "";
+/**
+ * The kid's next lesson in one app, by Today's Lesson's rules (pickStages: Meet first, 1-star practice, PreK never moves up):
+ * { stage: { id, title, … }, grade } or null. The grade is the playing kid's, else the one saved with their record, else the
+ * app's remembered grade (its own id), else the app's lowest.
+ */
+export function keepGoingPick(appId, mod, { kid = activeKid(), store = defaultStore(), remembered, saved } = {}) {
+  const save = saved !== undefined ? saved : parse(store?.getItem(TODAY_APPS[appId]?.save ?? "") ?? "null");
+  const tries = [kid?.grade, gradeOf(null, store), remembered != null && remembered !== "" ? labelOfAppGrade(appId, remembered) : "", GRADE_LABELS.find((g) => (mod.stagesFor(g) ?? []).length)];
+  for (const g of tries) {
+    if (!g || !GRADE_LABELS.includes(g) || !(mod.stagesFor(g) ?? []).length) continue;
+    const [stage] = pickStages(mod, save, g, 1);
+    if (stage) return { stage, grade: g };
+  }
+  return null;
+}
+const KG_CSS = `.keep-going{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto 0;padding:0 16px;max-width:560px}
+.keep-going .kg-go{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:72px;text-decoration:none;font-size:1.35rem}
+.keep-going .kg-go small{font-weight:600;font-size:.85rem;opacity:.9}.keep-going .kg-hear{min-width:56px;min-height:56px;font-size:1.4rem}`;
+/** Put the big "▶ Keep going" button at the top of an app's home (root = the app's #app element). One line in each app. */
+export function mountKeepGoing(root, appId, mod, remembered, opts = {}) {
+  const doc = root?.ownerDocument;
+  if (!doc) return null;
+  root.querySelector(".keep-going")?.remove();
+  let pick = null;
+  try { pick = keepGoingPick(appId, mod, { remembered, ...opts }); } catch { /* an odd save: no button */ }
+  if (!pick) return null;
+  if (!doc.getElementById("keep-going-css")) { const st = doc.createElement("style"); st.id = "keep-going-css"; st.textContent = KG_CSS; doc.head.appendChild(st); }
+  const t = pick.stage.title;
+  const box = doc.createElement("div");
+  box.className = "keep-going";
+  const esc = (x) => String(x).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  box.innerHTML = `<a class="btn big primary kg-go" href="#/play/${esc(pick.stage.id)}">▶ Keep going<small>${esc(t)}</small></a>
+    <button type="button" class="btn kg-hear" aria-label="Hear: keep going with ${esc(t)}">🔊</button>`;
+  root.prepend(box);
+  // Several homes scroll down to the kid's last grade right after drawing: bring the button back into view (their own later scrolling is theirs).
+  const win = doc.defaultView;
+  setTimeout(() => { if (box.isConnected && win?.scrollY > 0) win.scrollTo(0, 0); }, 40);
+  const lines = [`Keep going with ${t}!`, `Next up: ${t}!`, `Let's keep going. ${t}!`];
+  let said = false;
+  const talk = (now) => Promise.all([import("./tts.js"), import("./vary.js"), import("./speech.js")]).then(async ([m, v, sp]) => {
+    if (!box.isConnected) return;
+    if (!now) await m.whenQuiet();
+    if (box.isConnected && (now || !said)) { said = true; m.speak(sp.spoken(v.vary("keepGoing", lines))); }
+  }).catch(() => {});
+  box.querySelector(".kg-hear").onclick = () => talk(true);
+  talk(false);
+  return box;
 }
 
 // ───────── words ─────────

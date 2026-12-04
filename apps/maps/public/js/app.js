@@ -17,10 +17,12 @@ import { GRADES, LEVELS, PER_LEVEL, levelById, makeLevel, starsFor, stepPos, che
 import { shapeSvg, linesSvg, angleSvg, compassSvg, coordPlaneSvg, volumeSvg, pathOverlaySvg, chanceVisual, spinnerSvg, barGraphSvg, tallyHtml, wheelAngleFor, cap1 } from "./maps-svg.js";
 import { mountAnimatedDemo, viewWatch } from "./watch.js";
 
+import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
+import * as todayMod from "./today.js";
 const app = document.getElementById("app");
 
 const route = createRouter([
-  [/^$/, viewHome],
+  [/^$/, () => { viewHome(); mountKeepGoing(app, "maps", todayMod, S.settings().lastGrade); }],
   [/^play\/([\w-]+)(?:\/(go))?$/, (id, go) => viewPlay(id, { skipIntro: Boolean(go) })],
   [/^watch\/([\w-]+)$/, (id) => viewWatch(app, id)],
   [/^grownups$/, () => viewGrownups(app, { about: ABOUT })],

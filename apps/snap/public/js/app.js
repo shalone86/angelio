@@ -22,11 +22,13 @@ import { runPrekQuestion, prekLessonFor } from "./prek-view.js";
 const ALL = [...LEVELS.map((l) => ({ ...l, topic: "numbers" })), ...PREK_LEVELS];
 const levelById = (id) => ALL.find((l) => l.id === id);
 
+import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
+import * as todayMod from "./today.js";
 const app = document.getElementById("app");
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 const route = createRouter([
-  [/^$/, viewHome],
+  [/^$/, () => { viewHome(); mountKeepGoing(app, "snap", todayMod); }],
   [/^play\/([\w-]+)$/, viewPlay],
   [/^free$/, viewFree],
   [/^grownups$/, () => viewGrownups(app, {

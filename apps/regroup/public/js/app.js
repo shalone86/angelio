@@ -25,8 +25,10 @@ import { viewEstimate, viewEstWatch } from "./estview.js";
 import { jingleOnce } from "./kit/jingle.js";
 import { vary } from "./kit/vary.js";
 import { STICKER_WORLD } from "./kit/stickers.js";
-import { todayNext, todayAdvance } from "./kit/today.js";
+import { todayNext, todayAdvance, todayMarkDone } from "./kit/today.js";
 
+import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
+import * as todayMod from "./today.js";
 const app = document.getElementById("app");
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
@@ -61,7 +63,7 @@ function nextStage() {
 
 let cleanup = null;
 const routes = [
-  [/^$/, viewHome],
+  [/^$/, () => { viewHome(); mountKeepGoing(app, "regroup", todayMod, S.settings().lastGrade); }],
   [/^play\/([\w-]+)$/, viewPlay],
   [/^watch\/([\w-]+)$/, viewWatch],
   [/^mat(?:\/(\d))?$/, (n) => viewMat(app, Number(n ?? 2))],
@@ -365,7 +367,7 @@ function finishStage(stage, mistakes, hints = 0) {
 function showFinish({ id, stars, mistakes, title, done, again, next }) {
   document.body.classList.remove("in-game");
   const plan = todayNext(); // Today's Lesson: Next goes to the next app's stage (or the done screen)
-  if (plan) next = { href: plan.href, label: plan.label, today: true };
+  if (plan) { todayMarkDone(); next = { href: plan.href, label: plan.label, today: true }; }
   const perfect = mistakes === 0;
   const st = S.finishLevel(id, stars, pick(STICKERS), perfect);
   sfx.fanfare();
@@ -383,7 +385,7 @@ function showFinish({ id, stars, mistakes, title, done, again, next }) {
       <p class="new-sticker ${st.big ? "big-sticker" : "mini-sticker"}${st.grew ? " grew" : ""}"><span>${stickerHtml(st.e)}</span><br>${label}</p>
       ${line ? `<p class="muted">${esc(line)}</p>` : ""}
       ${plan ? `<div class="row center"><a class="btn big primary" data-today-next href="${next.href}">${next.label}</a></div>
-      <p class="row center" style="margin-top:6px"><a class="btn small" href="${again}" data-again>🔁 Try again</a></p>` : `<div class="row center">
+      <p class="row center" style="margin-top:6px"><a class="btn small" href="${again}" data-again>🔁 Try again</a> <a class="btn small" href="/today/">📅 Today's Lesson</a></p>` : `<div class="row center">
         <a class="btn big${st.big ? "" : " primary"}" href="${again}" data-again>🔁 ${st.big ? "Play again" : "Try for giant!"}</a>
         <a class="btn big" href="#/">🏠 Home</a>
         ${next ? `<a class="btn big${st.big ? " primary" : ""}" href="${next.href}">${next.label}</a>` : ""}

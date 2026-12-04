@@ -131,6 +131,7 @@ export function finishCard({
       el("button", { class: "btn big primary", "data-today-next": "", text: nextLabel, onclick: () => { sfx.go(); onNextLesson(); } }),
       el("div", { style: "flex-basis:100%;text-align:center" }, [
         el("button", { class: "btn small", "data-again": "", text: "🔁 Try again", onclick: () => { sfx.go(); if (onReplay) onReplay(); } }),
+        el("a", { class: "btn small", style: "margin-left:8px", href: "/today/", text: "📅 Today's Lesson" }),
       ]),
     );
   }

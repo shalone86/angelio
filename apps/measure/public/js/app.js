@@ -29,6 +29,8 @@ installClickSounds();
 keepDockVisible();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
+import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
+import * as todayMod from "./today.js";
 const app = document.getElementById("app");
 let activeRun = 0;
 
@@ -881,7 +883,7 @@ async function play(id, { skipIntro = false, replay = false } = {}) {
 
 const route = createRouter(
   [
-    [/^$/, () => viewHome()],
+    [/^$/, () => { viewHome(); mountKeepGoing(app, "measure", todayMod); }],
     [/^play\/([\w-]+)(?:\/(go))?$/, (id, go) => play(id, { skipIntro: go === "go" })],
     [/^watch\/([\w-]+)$/, (id) => viewWatch(app, id)],
     [/^grownups$/, () => viewGrownupsPage()],

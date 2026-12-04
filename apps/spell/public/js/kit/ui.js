@@ -8,7 +8,7 @@ import { sfx } from "./sound.js";
 import { confetti } from "./fx.js";
 import { spoken } from "./speech.js";
 import { vary } from "./vary.js";
-import { todayNext, todayAdvance } from "./today.js";
+import { todayNext, todayAdvance, todayMarkDone } from "./today.js";
 import { STICKER_WORLD, DIORAMA_WORLD, BOX_COST, bellsForRound, loadBells, awardBells } from "./stickers.js";
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -94,6 +94,7 @@ export function markDot(root, k, helped) {
 export function showFinish(app, { id, stars, mistakes, title, done, again, next, onAgain, byStars = false, voxelStickers = byStars, bells = byStars }) {
   document.body.classList.remove("in-game");
   const plan = todayNext(); // in Today's Lesson, Next goes to the next app's stage (or the done screen), not the next stage here
+  if (plan) todayMarkDone(); // this step is done: kept in the kid's record, so leaving now doesn't lose it
   if (plan) next = { href: plan.href, label: plan.label, today: true };
   const big = byStars ? stars >= 3 : (stars >= 3 || mistakes === 0);
   const perfect = !byStars && mistakes === 0;
@@ -162,7 +163,7 @@ export function showFinish(app, { id, stars, mistakes, title, done, again, next,
       ${line ? `<p class="muted">${esc(line)}</p>` : ""}
       ${plan ? "" : bellCard}
       ${plan ? `<div class="row center"><a class="btn big primary" data-today-next href="${next.href}">${next.label}</a></div>
-      <p class="row center" style="margin-top:6px"><a class="btn small" href="${again}" data-again>🔁 Try again</a></p>` : `<div class="row center">
+      <p class="row center" style="margin-top:6px"><a class="btn small" href="${again}" data-again>🔁 Try again</a> <a class="btn small" href="/today/">📅 Today's Lesson</a></p>` : `<div class="row center">
         <a class="btn big${st.big ? "" : " primary"}" href="${again}" data-again>🔁 ${againLabel}</a>
         <a class="btn big" href="#/">🏠 Home</a>
         ${next ? `<a class="btn big${st.big ? " primary" : ""}" href="${next.href}">${next.label}</a>` : ""}

@@ -16,10 +16,12 @@ import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
 import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { GRADES, LEVELS, PER_LEVEL, levelById, makeLevel, starsFor, QWERTY_ROWS, normalizeSpaces, nextGuidedKey, checkTypedSentence, evaluateChecklist, checkFreeWrite } from "./writing.js";
 
+import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
+import * as todayMod from "./today.js";
 const app = document.getElementById("app");
 
 const route = createRouter([
-  [/^$/, viewHome],
+  [/^$/, () => { viewHome(); mountKeepGoing(app, "write", todayMod, S.settings().lastGrade); }],
   [/^play\/([\w-]+)$/, viewPlay],
   [/^grownups$/, () => {
     viewGrownups(app, { about: ABOUT });

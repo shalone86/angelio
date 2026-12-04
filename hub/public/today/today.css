@@ -31,6 +31,10 @@ main { max-width: 760px; margin: 0 auto; padding: 8px 14px 40px; }
 .steps { list-style: none; margin: 12px 0 14px; padding: 0; display: grid; gap: 8px; }
 .steps li { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 6px 12px; border-radius: 20px; background: color-mix(in srgb, var(--c) 10%, #fff); }
 .steps .ic { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 14px; background: #fff; font-size: 1.6rem; box-shadow: 0 2px 0 color-mix(in srgb, var(--c) 30%, #fff); }
+a.go { text-decoration: none; }
+.steps li.done { background: color-mix(in srgb, #2e9e5b 16%, #fff); }
+.steps li.done .ic { background: #2e9e5b; color: #fff; font-weight: 900; box-shadow: 0 2px 0 #1f7a43; }
+.steps li.done b { text-decoration: line-through; text-decoration-thickness: 2px; opacity: .75; }
 .steps b { display: block; font: 800 1.05rem "Baloo 2", sans-serif; line-height: 1.15; }
 .steps small { display: block; color: var(--muted); font-weight: 700; font-size: .85rem; line-height: 1.2; }
 .go { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 64px; border: 0; border-radius: 24px; background: var(--c); color: #fff; font: 800 1.4rem "Baloo 2", sans-serif;
@@ -64,6 +68,7 @@ main { max-width: 760px; margin: 0 auto; padding: 8px 14px 40px; }
   .round, .grade-pill { background: #1c2b45; }
   .steps li { background: color-mix(in srgb, var(--c) 18%, #1c2b45); }
   .steps .ic { background: #253a5c; }
+  .steps li.done { background: color-mix(in srgb, #2e9e5b 28%, #1c2b45); }
   .chip { background: #253a5c; } .chip[aria-pressed=true] { background: #4a3d12; }
   .lesson-head h2 { color: color-mix(in srgb, var(--c) 55%, #fff); }
   .done-badge { background: #1d4d38; color: #bff0d6; }

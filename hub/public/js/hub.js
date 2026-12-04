@@ -3,6 +3,7 @@
 import { SUBJECTS, APP_LIST } from "./apps.js";
 import { jingleOnce } from "./jingle.js";
 import { ofTheDay } from "./day-picks.js";
+import { inProgress, TRACKS } from "./today.js";
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
@@ -179,3 +180,13 @@ if (codeForm) showCode(getCode());
     if (sample) new Audio(`/api/clip?set=${set}&id=${lineId(sample)}&v=${idx[lineId(sample)]}${set.startsWith("v-") && code ? `&code=${encodeURIComponent(code)}` : ""}`).play().catch(() => {});
   };
 })();
+
+// Today's Lesson banner: a plan the kid has started today and not finished says "Keep going" (kept per kid by kit/today.js).
+try {
+  const line = document.getElementById("today-line");
+  const left = line ? inProgress() : [];
+  if (left.length) {
+    const p = left[0];
+    line.textContent = `▶ Keep going · ${TRACKS[p.track].title}, ${p.count} of ${p.total} done`;
+  }
+} catch { /* no storage: the usual words stay */ }
