@@ -673,6 +673,11 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
     door: (open) => { doorTarget = open ? 1 : 0; },
     hasModels: () => Object.keys(models),
     bigSpot: () => ({ x: BIG.x, y: BYZ ? 7 : 8, z: BIG.z }),
+    /** Where things are on the screen, for the pointing hand: a candle, the big candle, the sanctuary lamp, the priest or the server. */
+    candleScreen: (id) => { const v = candleWorld(id); return screenOf(v.x, v.y + 1.2, v.z); },
+    bigScreen: () => screenOf(BIG.x, BYZ ? 6 : 7, BIG.z),
+    lampScreen: () => screenOf(L.x, L.y, L.z),
+    helperScreen: (who) => { const a = helpers[who]; return a ? screenOf(a.g.position.x, 6, a.g.position.z) : null; },
     dispose: () => { R.dispose(); R.forceContextLoss?.(); },
   };
 }

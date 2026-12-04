@@ -188,3 +188,19 @@ a.stage:active { transform: translateY(2px); box-shadow: none; }
 .tg-count .taper.out { animation: none; background: none; }
 .tg-count .taper i.on { background: radial-gradient(circle at 50% 70%, #fff3b0, #ffb02e 60%, #ff7a1a); }
 .pop.blue.jit, .pop.red.jit { font-size: 1.8rem; }
+
+/* Play first (kit/playfirst.js): one big Play button, one line, everything else small under it */
+.candle-hero { justify-content: center; text-align: center; gap: 6px 12px; padding: 4px 0 0; }
+.candle-hero .home-title { font-size: clamp(1.3rem, 5.2vw, 1.9rem); }
+.pf-row .tg-chip-row { margin: 0; }
+.daily-card { padding: 7px 12px; margin: 2px 0 6px; }
+.daily-stage { font-size: .88rem; }
+.pf-more .stages { margin: 2px 0 0; gap: 7px; }
+.pf-more .stage { min-height: 70px; padding: 8px 9px; }
+.pf-more .stage-name { font-size: .84rem; }
+.stickers-small .sticker-book { margin: 6px 0; padding: 7px 11px; }
+.stickers-small .sticker-book .muted.small { display: none; }
+.how-pop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 14px; background: rgb(20 14 40 / .6); overflow: auto; }
+.how-pop[hidden] { display: none; }
+.how-card { width: min(94vw, 560px); max-height: 92vh; overflow: auto; }
+@media (min-width: 1024px) { .pf-play { min-height: 110px; } }
