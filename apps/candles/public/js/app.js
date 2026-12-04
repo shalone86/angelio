@@ -18,6 +18,8 @@ import { newGame, taperOf, sideOfCandle, tick, tapCandle, tapLamp, tapBigCandle,
 import { seasonOf, byzantineSeasonOf, COLORS } from "./season.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
 import { createChurch, loadModels, loadLayout, MODELS } from "./church.js";
+import { playButton, howToButton, wireHowTo, moreSection } from "./kit/playfirst.js";
+import { pickPlay, HOME_LINE, homeSpeech, TIP_LINES, darkenForTutorial, coachFor } from "./start.js";
 
 const app = document.getElementById("app");
 const season = seasonOf(new Date());
@@ -42,28 +44,51 @@ const bestKey = (st) => (st.id === "sunday" ? "best" : `best-${st.id}`);
 const starsOf = (st) => S.progress(progressId(st)).stars;
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="https://angelio.org/games/">🎮 All the Angelio games</a></p>`;
 
+// "How it works": the old lesson card, now behind the small ❓ on the home page (and nothing before a first round)
+function lessonFor(stage) {
+  const si = STAGES.indexOf(stage);
+  return stage.endless ? {
+    emoji: stage.icon, title: stage.name,
+    rule: "It's late at night in the adoration chapel. Keep the candles burning near Jesus <b>as long as you can</b>. People still come to pray, but there's <b>nobody to help</b>. If <b>too many candles</b> are out at once, the night is over. The candles burn faster and faster as the night goes on!",
+    exampleHtml: `<p class="center lesson-candles">🌙 🕯️ 🕯️ ✨ 🕯️ 🕯️</p>`,
+    voice: "It's late at night in the adoration chapel. Keep the candles burning near Jesus as long as you can. People still come to pray, but there's nobody to help. Your taper lights six candles, then light it again at the big candle. If too many candles are out at once, the night is over. The candles burn faster and faster as the night goes on!",
+  } : si > 0 ? {
+    emoji: stage.icon, title: stage.name,
+    rule: `You carry a <b>taper</b> now. It lights <b>${stage.taper}</b> candles, then tap the <b>big candle</b> to light it again.${stage.dark ? " The church starts <b>dark</b>: bring the light to every candle!" : ""}`,
+    exampleHtml: `<p class="center lesson-candles">${"🔥".repeat(Math.min(stage.taper, 6))} ➜ 🕯️</p>`,
+    voice: `${stage.blurb} You carry a taper now. It lights ${stage.taper} candles. When it's out, tap the big candle to light it again.`,
+  } : {
+    emoji: "🕯️", title: "Get the church ready",
+    rule: "Tap the <b>glowing</b> candles to light them, quickly for a <b>combo</b>. Tap the <b>red lamp</b> when it's low. If someone kneels in the way, tap the <b>priest</b> or the <b>server</b> to help.",
+    exampleHtml: `<p class="center lesson-candles">🕯️ 🕯️ 🔴 🙏</p>`,
+    voice: "Mass starts soon! Tap the glowing candles to light them. Light them quickly, one after another, for a combo! Tap the red lamp when it gets low; it must never go out. And if someone kneels in the way, tap the priest or the altar server, and he'll help.",
+  };
+}
+
+// the stage the big Play button (and the top bar's Play) starts: a new kid the first, then the next one not finished yet
+const playStage = () => pickPlay({ starsOf, last: S.settings().lastStage });
+
 function viewHome() {
   const dKey = todayKey(), dStage = dailyStage(STAGES, "candles", dKey), dRec = S.dailyRecord(dKey);
+  const go = playStage();
   app.innerHTML = `
     <section class="home-head candle-hero">
-      <div class="home-title-wrap">
-        <h1 class="home-title">Candle Rack</h1>
-        <p class="home-sub">Light the candles and keep the lamp burning</p>
-      </div>
+      <h1 class="home-title">${HOME_LINE}</h1>
       <span class="season-chip" style="--season:${season.hex}"><span></span>${esc(season.name)}</span>
     </section>
+    ${playButton({ href: `#/play/${go.id}`, sub: go.name })}
+    <div class="pf-row">${howToButton()}${togetherChip()}</div>
     <a class="daily-card" href="#/play/daily">
       <span class="daily-left">
         <span class="daily-badge">📅 Today's Challenge</span>
         <b class="daily-stage">${dStage.icon} ${esc(dStage.name)}</b>
-        <span class="daily-date">${esc(todayLabel())}</span>
       </span>
       <span class="daily-right">
-        <span>${dRec.plays ? `${"★".repeat(dRec.stars)}${"☆".repeat(3 - dRec.stars)} · ${dRec.best}` : "Same run for all"}</span>
+        <span>${dRec.plays ? `${"★".repeat(dRec.stars)}${"☆".repeat(3 - dRec.stars)} · ${dRec.best}` : ""}</span>
         <span class="daily-cta">${dRec.plays ? "Retry" : "Play"} →</span>
       </span>
     </a>
-    <section class="stages stages-5">
+    ${moreSection({ title: "More stages", html: `<section class="stages stages-5">
       ${STAGES.map((st, i) => {
         const open = isOpen(i, starsOf), p = S.progress(progressId(st)), best = S.settings()[bestKey(st)] || 0;
         const req = st.opensAfter ? stageById(st.opensAfter) : STAGES[i - 1];
@@ -79,18 +104,28 @@ function viewHome() {
               <b class="stage-name">${esc(st.name)}</b>
               <span class="stage-req">2★ ${esc(req.name)}</span></div>`;
       }).join("")}
-    </section>
-    ${togetherChip()}
-    ${stickerBook({ byStars: true })}
-    ${gamesLink}`;
+    </section>` })}
+    <div class="stickers-small">${stickerBook({ byStars: true })}</div>
+    ${gamesLink}
+    <div class="how-pop" hidden><div class="how-card"></div></div>`;
+  // ❓ How to play: the old "How it works" card for the stage Play starts; Start ▶ there plays it
+  wireHowTo(app, async () => {
+    const pop = app.querySelector(".how-pop"), card = pop.querySelector(".how-card");
+    pop.hidden = false;
+    let play = false;
+    card.addEventListener("click", (e) => { if (e.target.closest("[data-lesson-start]")) play = true; }, true);
+    await showLesson(card, lessonFor(go));
+    pop.hidden = true;
+    if (play) location.hash = `#/play/${go.id}`;
+  });
   // "Play together": a small chip, a short setup, then a round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
     const open = STAGES.filter((st, i) => isOpen(i, starsOf));
-    const last = open.find((st) => st.id === S.settings().lastStage) ?? open[0];
+    const last = open.find((st) => st.id === S.settings().lastStage) ?? go;
     openTogetherSetup({ choices: open.map((st) => ({ id: st.id, label: `${st.icon} ${st.name}` })), chosen: last.id,
       onPlay: (id) => { armTogether(); location.hash = `#/play/${id}`; } });
   });
-  speak(`${season.say} Mass starts soon. Can you get the church ready? Pick a church.`);
+  speak(homeSpeech(go));
 }
 
 // what to say: most lines only once a round (after that a sound and a pop-up are enough), never too close together
@@ -109,10 +144,10 @@ function talker(bubble) {
 }
 
 function viewPlay(stageId) {
-  // "Play" in the top bar (#/play, no stage): the church played last; #/play/daily: Today's Challenge
+  // "Play" in the top bar (#/play, no stage): the same stage the big Play button starts; #/play/daily: Today's Challenge
   const daily = stageId === "daily", dateKey = todayKey();
   const two = !daily && takeTogether(); // set up on the home page; every new round starts solo again
-  const stage = daily ? dailyStage(STAGES, "candles", dateKey) : stageById(stageId ?? S.settings().lastStage), si = STAGES.indexOf(stage);
+  const stage = daily ? dailyStage(STAGES, "candles", dateKey) : stageId ? stageById(stageId) : playStage(), si = STAGES.indexOf(stage);
   if (!daily && !isOpen(si, starsOf)) { location.hash = "#/"; return; }
   if (!daily) S.setSetting("lastStage", stage.id);
   const service = stage.rite === "byzantine" ? "Liturgy" : "Mass"; // a Byzantine church: the Divine Liturgy, not Mass
@@ -140,31 +175,13 @@ function viewPlay(stageId) {
   const $ = (s) => app.querySelector(s);
   const canvas = $("canvas.church"), bubble = $(".candle-bubble"), prayersEl = $(".prayers"), popsEl = $(".pops");
   const talk = talker(bubble);
+  // teach by doing (kit/playfirst.js): on a kid's first rounds the hand shows each idea the first time it matters, with one line
+  const coach = two ? null : coachFor(S, (line) => talk(line, { urgent: true }));
+  const tip = (id, at) => !!coach?.tip(id, vary(`tip-${id}`, TIP_LINES[id]), at);
+  const tipDone = (id) => coach?.done(id);
   let alive = true, church = null, raf = 0;
 
   (async () => {
-    // "How it works", the first time (and whenever asked again from the card)
-    if (!daily && !S.progress(progressId(stage)).plays && (si === 0 || stage.taper)) {
-      const card = $(".candle-lesson"); card.hidden = false;
-      await showLesson(card, stage.endless ? {
-        emoji: stage.icon, title: stage.name,
-        rule: "It's late at night in the adoration chapel. Keep the candles burning near Jesus <b>as long as you can</b>. People still come to pray, but there's <b>nobody to help</b>. If <b>too many candles</b> are out at once, the night is over. The candles burn faster and faster as the night goes on!",
-        exampleHtml: `<p class="center lesson-candles">🌙 🕯️ 🕯️ ✨ 🕯️ 🕯️</p>`,
-        voice: "It's late at night in the adoration chapel. Keep the candles burning near Jesus as long as you can. People still come to pray, but there's nobody to help. Your taper lights six candles, then light it again at the big candle. If too many candles are out at once, the night is over. The candles burn faster and faster as the night goes on!",
-      } : si > 0 ? {
-        emoji: stage.icon, title: stage.name,
-        rule: `You carry a <b>taper</b> now. It lights <b>${stage.taper}</b> candles, then tap the <b>big candle</b> to light it again.${stage.dark ? " The church starts <b>dark</b>: bring the light to every candle!" : ""}`,
-        exampleHtml: `<p class="center lesson-candles">${"🔥".repeat(Math.min(stage.taper, 6))} ➜ 🕯️</p>`,
-        voice: `${stage.blurb} You carry a taper now. It lights ${stage.taper} candles. When it's out, tap the big candle to light it again.`,
-      } : {
-        emoji: "🕯️", title: "Get the church ready",
-        rule: "Tap the <b>glowing</b> candles to light them, quickly for a <b>combo</b>. Tap the <b>red lamp</b> when it's low. If someone kneels in the way, tap the <b>priest</b> or the <b>server</b> to help.",
-        exampleHtml: `<p class="center lesson-candles">🕯️ 🕯️ 🔴 🙏</p>`,
-        voice: "Mass starts soon! Tap the glowing candles to light them. Light them quickly, one after another, for a combo! Tap the red lamp when it gets low; it must never go out. And if someone kneels in the way, tap the priest or the altar server, and he'll help.",
-      });
-      card.hidden = true;
-      if (!alive) return;
-    }
     say(bubble, "Getting the church ready…", { speakText: false });
     const [models, layout] = await Promise.all([loadModels(MODELS), loadLayout()]);
     if (!alive) return;
@@ -174,10 +191,12 @@ function viewPlay(stageId) {
     const fitView = () => church?.resize({ top: ($(".hud")?.offsetHeight ?? 60) + 6, bottom: (bubble.offsetHeight || 60) + 16 });
     fitView(); addEventListener("resize", fitView);
     const g = newGame({ seed: daily ? dailySeed("candles", dateKey) : Math.floor(Math.random() * 1e9), stage, players: two ? 2 : 1 });
+    const tutId = coach && !daily && !coach.seen("light") ? darkenForTutorial(g) : null; // the first round: one candle starts out
     const counters = two ? togetherCounters($(".candle-play"), { top: `${($(".hud")?.offsetHeight ?? 60) + 2 + (stage.endless ? 30 : 0)}px` }) : null;
     const prayers = new Map(); // person id → 🙏 above their head
     window.__candleRack = { game: g, church }; // (for the browser tests; nothing reads it in the game)
-    talk(stage.color ? stage.say : `${season.say} ${stage.say}`, { urgent: true });
+    const lightSpot = () => { const id = tutId != null && needsLight(tutId) ? tutId : needy(g)[0]; return id == null ? null : church.candleScreen(id); };
+    if (tutId == null || !tip("light", lightSpot)) talk(stage.color ? stage.say : `${season.say} ${stage.say}`, { urgent: true });
     // the taper: one flame per candle it can still light
     const taperEl = $("[data-taper]");
     const flames = (n) => Array.from({ length: stage.taper }, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("");
@@ -199,17 +218,17 @@ function viewPlay(stageId) {
       const r = tapCandle(g, id, player);
       if (r.type === "other-side") return false; // the other player's side: nothing happens, quietly (no message)
       if (r.type === "lit" || r.type === "just-in-time") {
-        sfx.chime();
+        sfx.chime(); tipDone("light");
         pop(`+${r.points}`, x, y, `${r.type === "just-in-time" ? "jit" : ""} ${two ? player : ""}`);
         if (two) counters.set(player, g.by[player].lit);
         if (r.type === "just-in-time") talk.once("jit", vary("jit", ["Just in time!", "Phew, just in time!", "Saved it!"]));
         if (r.mult > lastMult) { sfx.pop(); talk.once("combo", "A combo! Keep lighting quickly!"); }
         lastMult = r.mult;
         showTaper();
-        if (stage.taper && taperOf(g, player) === 0) talk.once("taper-out", "Your taper is out! Tap the big candle to light it again.", { urgent: true });
+        if (stage.taper && taperOf(g, player) === 0 && !tip("taper", () => church.bigScreen())) talk.once("taper-out", "Your taper is out! Tap the big candle to light it again.", { urgent: true });
         return true;
       }
-      if (r.type === "no-taper") { sfx.tap(); pop("🕯️", x, y); talk("Your taper is out! Tap the big candle.", { urgent: true }); return false; }
+      if (r.type === "no-taper") { sfx.tap(); pop("🕯️", x, y); if (!tip("taper", () => church.bigScreen())) talk("Your taper is out! Tap the big candle.", { urgent: true }); return false; }
       if (r.type === "blocked") { sfx.tap(); pop("🙏", x, y); talk.once("blocked", stage.helpers === false ? "Someone is praying there. They'll finish soon!" : "Someone is praying there. Tap the priest or the server, and he'll light those from behind!", { urgent: true }); }
       return false;
     };
@@ -217,6 +236,7 @@ function viewPlay(stageId) {
     // with the most candles needing light behind them); the person keeps praying and leaves on their own
     // Tapping him always does something: someone in the way first, else a candle that's out, else a thumbs-up.
     const sendHelp = (who, x, y) => {
+      tipDone("person");
       if (church.helperBusy(who)) { sfx.tap(); pop("⏳", x, y); talk.once("busy", "He's busy. Just a moment!"); return; }
       const waiting = g.people.filter((p) => g.t >= p.at && blockedNeedy(g, p.id).length);
       if (!waiting.length) {
@@ -256,10 +276,10 @@ function viewPlay(stageId) {
       if (!hit) return;
       canvas.setPointerCapture(e.pointerId);
       if (hit.kind === "helper") { sendHelp(hit.who, e.clientX, e.clientY); return; }
-      if (hit.kind === "big") { const r = tapBigCandle(g); if (r.type === "taper") { sfx.pop(); pop("🔥", e.clientX, e.clientY, "lamp"); showTaper(); } else sfx.tap(); return; }
+      if (hit.kind === "big") { const r = tapBigCandle(g); if (r.type === "taper") { tipDone("taper"); sfx.pop(); pop("🔥", e.clientX, e.clientY, "lamp"); showTaper(); } else sfx.tap(); return; }
       if (hit.kind === "lamp") {
         const r = tapLamp(g);
-        if (r.type === "filled" || r.type === "relit") { sfx.pop(); pop(r.points ? `+${r.points}` : "🔥", e.clientX, e.clientY, "lamp"); if (r.type === "relit") talk.once("relit", "The lamp is burning again. Keep it lit!"); }
+        if (r.type === "filled" || r.type === "relit") { tipDone("lamp"); sfx.pop(); pop(r.points ? `+${r.points}` : "🔥", e.clientX, e.clientY, "lamp"); if (r.type === "relit") talk.once("relit", "The lamp is burning again. Keep it lit!"); }
         else sfx.tap();
         return;
       }
@@ -305,14 +325,14 @@ function viewPlay(stageId) {
         for (const ev of tick(g, dt)) {
           if (ev.type === "creak") { sfx.whoosh(); church.door(true); talk.once("creak", "The door is open! Watch out for the wind!", { urgent: true }); }
           else if (ev.type === "gust") { church.door(false); church.gust(ev.rack, ev.row); if (ev.ids.length) { sfx.crack(); talk.once("gust", "Whoosh! The wind blew some out."); } }
-          else if (ev.type === "lamp-low") talk(vary("lamp-low", ["The sanctuary lamp needs oil! Tap the red lamp.", "The red lamp is getting low!", "Oil for the lamp, quick!"]), { urgent: true });
+          else if (ev.type === "lamp-low") { if (!tip("lamp", () => church.lampScreen())) talk(vary("lamp-low", ["The sanctuary lamp needs oil! Tap the red lamp.", "The red lamp is getting low!", "Oil for the lamp, quick!"]), { urgent: true }); }
           else if (ev.type === "lamp-out") { sfx.oops(); talk(vary("lamp-out", ["Oh no, the sanctuary lamp went out! Tap it to light it again.", "The lamp went out! Tap it."]), { urgent: true }); }
           else if (ev.type === "out") talk.once("out", "A candle went out. You can light it again!");
           else if (ev.type === "combo-end") lastMult = 1;
           else if (ev.type === "person") {
             church.personArrive(ev, WALK_IN);
             const el = document.createElement("div"); el.className = "prayer"; el.textContent = "🙏"; prayersEl.append(el); prayers.set(ev.id, el);
-            if (stage.helpers !== false) setTimeout(() => { if (alive && !ended && g.people.some((p) => p.id === ev.id)) talk.once("person", "Someone came to pray. Tap the priest or the server to light the candles behind them.", { urgent: true }); }, WALK_IN * 1000);
+            if (stage.helpers !== false) setTimeout(() => { if (alive && !ended && g.people.some((p) => p.id === ev.id) && !tip("person", () => church.helperScreen("priest"))) talk.once("person", "Someone came to pray. Tap the priest or the server to light the candles behind them.", { urgent: true }); }, WALK_IN * 1000);
           }
           else if (ev.type === "person-left") { prayers.get(ev.id)?.remove(); prayers.delete(ev.id); church.personLeave(ev.id); }
           else if (ev.type === "dark") { sfx.oops(); talk(vary("dark", ["The chapel is getting dark! Light more candles!", "It's getting so dark! Quick, light the candles!"]), { urgent: true }); }
@@ -338,6 +358,7 @@ function viewPlay(stageId) {
     raf = requestAnimationFrame(frame);
 
     async function finish() {
+      coach?.stop();
       for (const [id, el] of prayers) { el.remove(); church.personLeave(id); }
       prayers.clear();
       const watched = `${Math.floor(g.t / 60)} minute${Math.floor(g.t / 60) === 1 ? "" : "s"} and ${Math.floor(g.t % 60)} seconds`;
@@ -385,7 +406,7 @@ function viewPlay(stageId) {
     }
   })();
 
-  return () => { alive = false; cancelAnimationFrame(raf); church?.dispose(); church = null; };
+  return () => { alive = false; coach?.stop(); cancelAnimationFrame(raf); church?.dispose(); church = null; };
 }
 
 // church bells: a few soft rings, made with Web Audio (no files)
