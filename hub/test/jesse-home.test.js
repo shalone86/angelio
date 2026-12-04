@@ -26,14 +26,16 @@ async function home(day) {
   const els = {};
   const el = (id) => (els[id] ??= { id, hidden: ["jesse", "jesse-btn"].includes(id), textContent: "", dataset: {}, attrs: {}, l: {}, style: {},
     setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(t, f) { this.l[t] = f; }, scrollIntoView() { this.scrolled = true; }, classList: { add() {} } });
-  globalThis.document = { getElementById: el };
+  const docL = {};
+  globalThis.document = { getElementById: el, addEventListener(t, f) { (docL[t] ??= []).push(f); } };
   globalThis.location = { search: `?jesse=${day}` };
   globalThis.localStorage = { getItem: () => null, setItem() {} };
   globalThis.matchMedia = () => ({ matches: true });
   globalThis.fetch = async () => ({ ok: false });
   await import(`../public/js/jesse-home.js?day=${day}&n=${++loads}`);
   await wait(20);
-  return { btn: el("jesse-btn"), panel: el("jesse"), line: el("jesse-btn-line") };
+  const key = (k) => { for (const f of docL.keydown ?? []) f({ key: k }); };
+  return { btn: el("jesse-btn"), panel: el("jesse"), line: el("jesse-btn-line"), close: el("jesse-close"), key };
 }
 
 test("shown in Advent only: from the first Sunday of Advent to Christmas Eve", async () => {
@@ -49,4 +51,17 @@ test("a tap opens the panel under it (and the tree loads only then); a second ta
   assert.equal(panel.hidden, false); assert.equal(btn.attrs["aria-expanded"], "true"); assert.ok(panel.scrolled);
   btn.l.click();
   assert.equal(panel.hidden, true); assert.equal(btn.attrs["aria-expanded"], "false");
+});
+
+test("the panel's own ✕ Close (and Escape) folds it away and brings you back to the button", async () => {
+  const { btn, panel, close, key } = await home("2026-12-04");
+  btn.l.click();
+  assert.equal(panel.hidden, false);
+  close.l.click();
+  assert.equal(panel.hidden, true); assert.equal(btn.attrs["aria-expanded"], "false"); assert.ok(btn.scrolled, "back at the button");
+  btn.l.click(); assert.equal(panel.hidden, false);
+  key("Escape");
+  assert.equal(panel.hidden, true);
+  const html = fs.readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
+  assert.match(html, /<section id="jesse"[^>]*>\s*<button type="button" class="jesse-close" id="jesse-close" aria-label="Close the Jesse Tree">✕ Close<\/button>/);
 });
