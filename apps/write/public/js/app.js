@@ -5,12 +5,13 @@ import { jingleOnce } from "./kit/jingle.js";
 S.init("writing:v1", { keyHints: "auto" });
 
 import { createRouter } from "./kit/router.js";
-import { speak, stop, unmark } from "./kit/tts.js";
+import { speak, stop, unmark, whenQuiet } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
 import { showLesson } from "./kit/lesson.js";
 import { pointTo } from "./kit/point.js";
+import { watchStuck, placeholderFor } from "./stuck.js";
 import { isIntro } from "./kit/today.js";
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
 import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
@@ -768,7 +769,7 @@ const ASK = {
   // Type a full sentence (exact/multi-variant match with smart capital, punctuation & word diagnostics).
   async "type-sentence"(q, ctx) {
     document.body.classList.add("has-qwerty");
-    let unbind = () => {}, idleTimer = 0;
+    let unbind = () => {}, idleTimer = 0, stuck = null;
     try {
       const promptCard = q.model
         ? `<div class="scene-badge" aria-hidden="true">${q.emoji ?? "✍️"}</div>
@@ -788,6 +789,7 @@ const ASK = {
       const writeBox = ctx.board.querySelector(".write-box");
       const keyHints = S.settings().keyHints ?? "auto";
       let tries = 0, manualGuide = false, idleGuide = false, ed = null;
+      const now = { text: q.prefill ?? "", done: false };
 
       const guideFor = (text, shift, done) => {
         if (done || !q.answer || keyHints === "off") return null;
@@ -797,8 +799,9 @@ const ASK = {
         if (q.model) {
           if (ctx.qIndex < 2 || manualGuide || idleGuide) return cand;
           if (ctx.qIndex === 2 && !/^[a-z]$/.test(cand)) return cand;
+          return null;
         }
-        return null;
+        return stuck?.active && !q.prefill ? cand : null; // fixing / combining: a key lights only once the kid is stuck
       };
       const ghostFor = (text, pos, done) => {
         if (done || !q.model || keyHints === "off" || ctx.qIndex >= (ctx.level.ghostCount ?? 0)) return "";
@@ -813,15 +816,27 @@ const ASK = {
 
       ctx.onHint = () => { manualGuide = true; ed?.paint(); };
       ctx.onCleanup?.(() => clearTimeout(idleTimer));
+      // Fix, combine or edit a sentence (no model to copy): if the kid sits still a long while, the pointing hand
+      // shows where to start on the keyboard and the voice says what to do, once (stuck.js).
+      if (!q.model) {
+        stuck = watchStuck({
+          q, getText: () => now.text, isDone: () => now.done || !ctx.alive(), paint: () => ed?.paint(), tell: ctx.tell,
+          keyEl: () => ctx.dock.querySelector(".qkey.guide"), writeBox, host: ctx.board, quiet: whenQuiet,
+        });
+        ctx.onCleanup?.(() => stuck?.stop());
+        writeBox.addEventListener("pointerdown", () => stuck?.poke());
+      }
+      const placeholder = placeholderFor(q);
 
       const ok = await new Promise((resolve) => {
         ed = wireSentenceSession(ctx, {
           writeBox, initial: q.prefill ?? "",
-          onActivity: () => armIdle(false),
+          onActivity: () => { armIdle(false); stuck?.poke(); },
           render: ({ text, pos, shift, done }) => {
+            now.text = text; now.done = done;
             renderWriteBox(writeBox, {
               text, pos, ghostRest: ghostFor(text, pos, done),
-              placeholder: "Tap keys or type your sentence here…", disabled: done,
+              placeholder, disabled: done,
             });
             updateKeyboardState(ctx.dock, { shift, guideKey: guideFor(text, shift, done), disabled: done });
           },
@@ -844,7 +859,7 @@ const ASK = {
       ctx.tell("Here's one great way to write it.", `Here's one great way to write it. ${q.answer}`);
       await new Promise((r) => setTimeout(r, 1800));
     } finally {
-      clearTimeout(idleTimer); unbind();
+      clearTimeout(idleTimer); unbind(); stuck?.stop();
       document.body.classList.remove("has-qwerty");
     }
   },
