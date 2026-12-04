@@ -193,6 +193,12 @@
 .ruler-stage, .clock-stage, .money-stage, .jug-stage, .plot-stage {
   display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%;
 }
+/* Set the clock: drag the hands (app.js askSetClock). */
+.clock-drag { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; }
+.clock-drag.dragging { cursor: grabbing; }
+.clock-drag.done { cursor: default; }
+.clock-drag.drag-minute .hand-min { stroke-width: 7.5; }
+.clock-drag.drag-hour .hand-hr { stroke-width: 10; }
 .ruler-controls, .clock-controls, .jug-controls, .tray-tools {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
 }

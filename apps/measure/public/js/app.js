@@ -1,7 +1,7 @@
 // Measurement, Time & Money (Grades K–5) — screens, Montessori explorers, animated lessons, and 7 interactive play modes.
 import * as S from "./kit/store.js";
 import { createRouter } from "./kit/router.js";
-import { speak, stop, isVoiceActive } from "./kit/tts.js";
+import { speak as speakRaw, stop, isVoiceActive } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import {
   esc, starsHtml, nextButton, markDot, showFinish, stickerBook,
@@ -12,7 +12,7 @@ import { leadIn, praise, tryAgain } from "./kit/vary.js";
 import { jingleOnce } from "./kit/jingle.js";
 import {
   PER_LEVEL, GRADES, LEVELS, levelById, makeLevel, starsFor,
-  formatTime, formatMoney, checkMoney, plural, wantsScratch, SKIP_WARN, warnBeforeSkip,
+  formatTime, formatMoney, checkMoney, plural, wantsScratch, SKIP_WARN, warnBeforeSkip, pickHand, turnHand, snapClock,
 } from "./measure.js";
 import { mountScratchpad } from "./kit/scratch.js";
 import { pointTo } from "./kit/point.js";
@@ -20,7 +20,7 @@ import { levelScenes, sceneKey } from "./scenes.js";
 import {
   MONEY_META, fracLabel, compareLengthSvg, rulerSvg, clockSvg, coinSvg,
   moneyTraySvg, scaleSvg, pitcherSvg, chartSvg, calendarSvg, rectGridSvg,
-  conversionCardSvg, numberLineSvg, unitPicSvg, RULER_SLIDE, dragRuler, rulerGeom,
+  conversionCardSvg, numberLineSvg, unitPicSvg, RULER_SLIDE, dragRuler, rulerGeom, forVoice, CLOCK,
 } from "./measure-svg.js";
 import { mountAnimatedDemo, viewWatch } from "./watch.js";
 
@@ -31,6 +31,10 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").ca
 
 import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
 import * as todayMod from "./today.js";
+
+// Everything spoken says its units in full ("+5m" is "plus 5 minutes", not "5 meters").
+const speak = (text, opts) => speakRaw(forVoice(text), opts);
+
 const app = document.getElementById("app");
 let activeRun = 0;
 
@@ -568,46 +572,89 @@ async function askSetClock(stage, dock, bubble, q, ctx) {
     return { hour: Math.floor(m / 60) || 12, minute: m % 60 };
   };
 
+  const btns = step >= 30
+    ? [-60, -30, 30, 60]
+    : [-60, -step, step, 60];
+  const label = (d) => (Math.abs(d) === 60 ? `${d < 0 ? "−" : "+"}1 hr` : `${d < 0 ? "−" : "+"}${Math.abs(d)}m`);
+
+  stage.innerHTML = `
+    <div class="clock-stage">
+      <div class="vis-box clock-drag" data-face></div>
+      <div class="clock-controls">
+        ${btns.map((d) => `<button type="button" class="btn small" data-delta="${d}">${label(d)}</button>`).join("")}
+      </div>
+    </div>`;
+  const face = stage.querySelector("[data-face]");
+
+  // Only the face is redrawn (cheap), so a hand can be dragged without the page jumping.
   const drawClock = () => {
     const hm = curHM();
-    const btns = step >= 30
-      ? [
-          { d: -60, lbl: "−1 hr" },
-          { d: -30, lbl: "−30m" },
-          { d: 30, lbl: "+30m" },
-          { d: 60, lbl: "+1 hr" },
-        ]
-      : [
-          { d: -60, lbl: "−1 hr" },
-          { d: -step, lbl: `−${step}m` },
-          { d: step, lbl: `+${step}m` },
-          { d: 60, lbl: "+1 hr" },
-        ];
-
-    stage.innerHTML = `
-      <div class="clock-stage">
-        <div class="vis-box">${clockSvg({ hour: hm.hour, minute: hm.minute, showMinuteRing: !!q.showMinuteRing || step < 30, size: 224 })}</div>
-        <div class="clock-controls">
-          ${btns.map((b) => `<button type="button" class="btn small" data-delta="${b.d}" ${solved ? "disabled" : ""}>${b.lbl}</button>`).join("")}
-        </div>
-      </div>`;
-
-    stage.querySelectorAll("[data-delta]").forEach((b) => {
-      b.onclick = () => {
-        if (!ctx.isAlive() || solved) return;
-        totalMin = (totalMin + Number(b.dataset.delta) + 720) % 720;
-        sfx.tap();
-        drawClock();
-      };
-    });
+    face.innerHTML = clockSvg({ hour: hm.hour, minute: hm.minute, showMinuteRing: !!q.showMinuteRing || step < 30, size: 224 });
+    face.classList.toggle("done", solved);
+    stage.querySelectorAll("[data-delta]").forEach((b) => { b.disabled = solved; });
   };
+
+  stage.querySelectorAll("[data-delta]").forEach((b) => {
+    b.onclick = () => {
+      if (!ctx.isAlive() || solved) return;
+      totalMin = (totalMin + Number(b.dataset.delta) + 720) % 720;
+      sfx.tap();
+      drawClock();
+    };
+  });
+
+  // Drag a hand round the face (mouse, finger or pen). The buttons still work; an old browser without pointer
+  // events just has the buttons.
+  if (typeof window !== "undefined" && "PointerEvent" in window) {
+    let drag = null;
+    let lastTick = 0;
+    const where = (e) => {
+      const box = face.querySelector("svg")?.getBoundingClientRect();
+      if (!box || !box.width) return null;
+      const k = 220 / box.width; // the clock's viewBox is 220 wide
+      const x = (e.clientX - box.left) * k - CLOCK.cx, y = (e.clientY - box.top) * k - CLOCK.cy;
+      return { deg: ((Math.atan2(y, x) * 180) / Math.PI + 90 + 360) % 360, dist: Math.hypot(x, y) };
+    };
+    face.addEventListener("pointerdown", (e) => {
+      if (!ctx.isAlive() || solved || drag) return;
+      const p = where(e);
+      const hand = p && pickHand(totalMin, p.deg, p.dist, CLOCK.r);
+      if (!hand) return;
+      e.preventDefault();
+      try { face.setPointerCapture(e.pointerId); } catch { /* older browsers */ }
+      drag = { id: e.pointerId, hand, deg: p.deg, raw: totalMin, keep: totalMin % 60 };
+      face.classList.add("dragging", `drag-${hand}`);
+    });
+    face.addEventListener("pointermove", (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const p = where(e);
+      if (!p) return;
+      e.preventDefault();
+      drag.raw = turnHand(drag.raw, drag.hand, drag.deg, p.deg);
+      drag.deg = p.deg;
+      const next = snapClock(drag.raw, drag.hand, step, drag.keep);
+      if (next !== totalMin) {
+        totalMin = next;
+        const now = Date.now();
+        if (now - lastTick > 70) { sfx.tap(); lastTick = now; } // a soft tick as it clicks round
+        drawClock();
+      }
+    });
+    const letGo = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      drag = null;
+      face.classList.remove("dragging", "drag-minute", "drag-hour");
+    };
+    face.addEventListener("pointerup", letGo);
+    face.addEventListener("pointercancel", letGo);
+  }
 
   drawClock();
 
   await new Promise((resolve) => {
     dock.innerHTML = `
       <button type="button" class="btn big primary" data-check-clock>✓ Check Clock</button>
-      <p class="hint">Red short hand = hour · Blue long hand = minutes</p>`;
+      <p class="hint">Red short hand = hour · Blue long hand = minutes · Drag a hand to turn it</p>`;
 
     dock.querySelector("[data-check-clock]").onclick = () => {
       if (!ctx.isAlive() || solved) return;

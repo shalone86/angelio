@@ -60,6 +60,44 @@ export function formatTime(hour, minute) {
   return `${h}:${String(m).padStart(2, "0")}`;
 }
 
+// ───────── dragging the clock hands (set-clock questions) ─────────
+// The hands are geared like a real clock: the long blue hand going once round moves the red hand one hour on; the
+// red hand moves the time a whole hour at a time and keeps the minutes. Times are minutes past 12:00 (0–719).
+
+/** Where the hands of `total` point, in degrees from 12 (clockwise). */
+export function handAngles(total) {
+  const t = ((total % 720) + 720) % 720;
+  return { minute: (t % 60) * 6, hour: t / 2 };
+}
+const angleGap = (a, b) => Math.abs(((((a - b) % 360) + 540) % 360) - 180);
+
+/**
+ * Which hand a finger at `deg` degrees, `dist` from the centre (the face's radius is `r`), picks up: "minute",
+ * "hour" or null. Generous for small fingers: anywhere near a hand's direction counts; near both, the short red
+ * hand wins close to the centre and the long blue hand further out.
+ */
+export function pickHand(total, deg, dist, r = 86) {
+  if (dist > r * 1.25) return null;
+  const a = handAngles(total), REACH = 32;
+  const nearMin = angleGap(deg, a.minute) <= REACH, nearHr = angleGap(deg, a.hour) <= REACH;
+  if (nearMin && nearHr) return dist < r * 0.5 ? "hour" : "minute";
+  return nearMin ? "minute" : nearHr ? "hour" : null;
+}
+
+/** The time after a hand is turned from `fromDeg` to `toDeg` (unsnapped; small turns, so going past 12 carries the hour). */
+export function turnHand(total, hand, fromDeg, toDeg) {
+  const d = ((((toDeg - fromDeg) % 360) + 540) % 360) - 180;
+  return total + (hand === "hour" ? d * 2 : d / 6);
+}
+
+/** Snap a dragged time to the question's step (5 minutes, 30…); the red hand keeps `keepMinute` and moves whole hours. */
+export function snapClock(total, hand, step, keepMinute = 0) {
+  const t = hand === "hour"
+    ? Math.round((total - keepMinute) / 60) * 60 + keepMinute
+    : Math.round(total / step) * step;
+  return ((t % 720) + 720) % 720;
+}
+
 /** Add `delta` minutes on a 12-hour analog clock. */
 export function addMinutes(hour, minute, delta) {
   const start = (((hour % 12) + 12) % 12) * 60 + minute;
@@ -392,7 +430,7 @@ function genK1ClockHalf(rand) {
 
   const setSay = [
     (ans) => `Spin the clock hands until it shows ${ans.replace(":00", " o'clock")}.`,
-    (ans) => `Use the buttons to set this clock to ${ans}!`,
+    (ans) => `Drag the hands, or use the buttons, to set this clock to ${ans}!`,
     (ans) => `Move the hands forward or back to show ${ans}.`,
   ];
   const setItems = [3, 4, 5].map((i) => {

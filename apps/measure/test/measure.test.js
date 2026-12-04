@@ -382,3 +382,75 @@ test("saved progress is by level id: inserting levels locks nobody out, and old 
   assert.equal(S.solved(), 9);
   delete globalThis.localStorage;
 });
+
+test("the voice says units in full: \"+5m\" is plus 5 minutes, never 5 meters", async () => {
+  const { forVoice } = await import("../public/js/measure-svg.js");
+  const cases = {
+    "Tap +5m 3 times and watch the blue minute hand move.": "Tap plus 5 minutes 3 times and watch the blue minute hand move.",
+    "First the hours. Tap −1 hr 2 times.": "First the hours. Tap minus 1 hour 2 times.",
+    "Tap +30m once": "Tap plus 30 minutes once",
+    "Count 5 clicks of +5 min forward": "Count 5 clicks of plus 5 minutes forward",
+    "Clue: 60 min = 1 hr": "Clue: 60 minutes = 1 hour",
+    "1 m = 100 cm": "1 meter = 100 centimeters",
+    "about 4 m long": "about 4 meters long",
+    "the key ends right at 2 in!": "the key ends right at 2 inches!",
+    "Half-Inch (3½ in)": "Half-Inch (3½ inches)",
+    "Clue: 1 ft = 12 in — A ruler": "Clue: 1 foot = 12 inches — A ruler",
+    "Each square is 1 sq ft.": "Each square is 1 square foot.",
+    "10 sq ft": "10 square feet",
+    "Clue: 1 L = 1,000 mL": "Clue: 1 liter = 1,000 milliliters",
+    "Clue: 16 oz = 1 lb": "Clue: 16 ounces = 1 pound",
+    "4 qt = 1 gal": "4 quarts = 1 gallon",
+    "Is 7:30 in the morning a.m. or p.m.?": "Is 7:30 in the morning a.m. or p.m.?",
+    "We need to make 14¢ in the tray.": "We need to make 14¢ in the tray.",
+    "The time is 3:05!": "The time is 3:05!",
+  };
+  for (const [text, said] of Object.entries(cases)) assert.equal(forVoice(text), said);
+
+  // Nothing the app reads aloud is left with a short unit after a number.
+  const SHORT = /(?<![\w:.,])\d[\d,]*(?:\.\d+)?[½¼¾]?\s?(?:m|hr|hrs|min|mins|ft|yd|cm|mm|mL|L|g|kg|oz|lb|lbs|qt|pt|gal|sq)\b/;
+  const check = (where, t) => { if (t) assert.ok(!SHORT.test(forVoice(t)), `${where} still says a short unit: ${forVoice(t)}`); };
+  for (const lvl of LEVELS) {
+    check(`${lvl.id} say`, lvl.say);
+    for (const c of lvl.introCards || []) check(`${lvl.id}:${c.id}`, c.say);
+    for (let seed = 1; seed <= 40; seed++) for (const q of makeLevel(lvl, seed)) for (const k of ["say", "hint", "why"]) check(`${lvl.id} ${k}`, q[k]);
+    for (const { key, q } of levelScenes(lvl)) for (const st of buildScene(key, q, lvl).steps) check(`${lvl.id}/${key} caption`, st.caption);
+  }
+});
+
+test("dragging the clock hands: geared like a real clock, snapped to the question's step", async () => {
+  const { handAngles, pickHand, turnHand, snapClock } = await import("../public/js/measure.js");
+  const t = (h, m) => ((h % 12) * 60 + m) % 720;
+
+  assert.deepEqual(handAngles(t(3, 0)), { minute: 0, hour: 90 });
+  assert.deepEqual(handAngles(t(6, 30)), { minute: 180, hour: 195 });
+
+  // At 3:00 the long hand points at 12, the short one at 3.
+  assert.equal(pickHand(t(3, 0), 5, 70), "minute");
+  assert.equal(pickHand(t(3, 0), 85, 30), "hour");
+  assert.equal(pickHand(t(3, 0), 200, 60), null, "the empty part of the face picks up nothing");
+  assert.equal(pickHand(t(3, 0), 0, 300), null, "outside the clock");
+  // Both hands near 12 at 12:00: close to the centre is the short hand, further out the long one.
+  assert.equal(pickHand(t(12, 0), 0, 20), "hour");
+  assert.equal(pickHand(t(12, 0), 0, 70), "minute");
+
+  // The long hand going past 12 carries the hour, both ways.
+  let raw = t(3, 50);
+  for (let d = 300; d < 375; d += 5) raw = turnHand(raw, "minute", d % 360, (d + 5) % 360); // 3:50 on past the 12
+  assert.equal(snapClock(raw, "minute", 5), t(4, 5));
+  raw = t(4, 5);
+  raw = turnHand(raw, "minute", 30, 330); // backwards through 12: a short turn of −60°
+  assert.equal(snapClock(raw, "minute", 5), t(3, 55));
+
+  // Snapping: 5-minute questions click in fives, half-hour questions in halves.
+  assert.equal(snapClock(t(3, 7), "minute", 5), t(3, 5));
+  assert.equal(snapClock(t(3, 8), "minute", 5), t(3, 10));
+  assert.equal(snapClock(t(3, 20), "minute", 30), t(3, 30));
+  assert.equal(snapClock(t(11, 58), "minute", 5), t(12, 0));
+
+  // The short hand moves whole hours and keeps the minutes.
+  raw = turnHand(t(3, 15), "hour", 97.5, 127.5); // a turn of 30° = 1 hour
+  assert.equal(snapClock(raw, "hour", 5, 15), t(4, 15));
+  raw = turnHand(t(1, 30), "hour", 45, 5); // back past 12
+  assert.equal(snapClock(raw, "hour", 5, 30), t(12, 30));
+});
