@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>Easter candle</title>
+<circle cx="32" cy="8" r="7" fill="#ffd54a" opacity=".3"/>
+<path d="M32 12c-4-5 0-9 0-10 0 1 4 5 0 10z" fill="#ffb02e" stroke="#e0612a" stroke-width="1"/>
+<path d="M32 12v3" stroke="#3a2a1a" stroke-width="1.2"/>
+<rect x="25" y="15" width="14" height="37" rx="2" fill="#fffdf2" stroke="#d8c690" stroke-width="2"/>
+<path d="M32 21v22M26 29h12" stroke="#e5343f" stroke-width="2.5" stroke-linecap="round"/>
+<g fill="#b8282f"><circle cx="32" cy="23" r="1.4"/><circle cx="32" cy="29" r="1.4"/><circle cx="32" cy="37" r="1.4"/><circle cx="27.5" cy="29" r="1.4"/><circle cx="36.5" cy="29" r="1.4"/></g>
+<path d="M28 47h8" stroke="#e5343f" stroke-width="2" stroke-linecap="round"/>
+<path d="M22 52h20l-3 6H25z" fill="#f2c230" stroke="#b8860b" stroke-width="2" stroke-linejoin="round"/>
+<path d="M18 62c0-3 6-4 14-4s14 1 14 4z" fill="#e3ad1f" stroke="#b8860b" stroke-width="2" stroke-linejoin="round"/>
+</svg>

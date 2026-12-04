@@ -4,12 +4,14 @@
 //   blank   — tap the word that fits in the sentence     { q: "… ____ …", words, answer, why }
 //   order   — tap the steps in order                     { q, items (in the right order), why }
 //   match   — tap one on the left, then its partner      { q, pairs: [[left, right], …], why }
+//             (with example: true, the pointing hand first shows one pair, then undoes it)
 // Each ask… function fills `box`, resolves with the number of mistakes when the question is done.
 
 import { speak } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { esc } from "./kit/ui.js";
+import { showMatchExample } from "./match-demo.js";
 
 const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const listed = (cs) => (cs.length === 2 ? cs.join(", or ") : `${cs.slice(0, -1).join(", ")}, or ${cs.at(-1)}`);
@@ -98,7 +100,7 @@ export function askOrder(q, box, { onMiss } = {}) {
   });
 }
 
-export function askMatch(q, box, { onMiss } = {}) {
+export function askMatch(q, box, { onMiss, example = false } = {}) {
   const rights = shuffle(q.pairs.map(([, r]) => r));
   box.innerHTML = `
     <div class="match-cols">
@@ -129,6 +131,7 @@ export function askMatch(q, box, { onMiss } = {}) {
       miss++; missFor[picked] = (missFor[picked] ?? 0) + 1; wrong(b); setTimeout(() => b.classList.remove("wrong"), 600); onMiss?.(miss);
       if (missFor[picked] >= 2) join(picked);
     });
+    if (example) showMatchExample(box, box.querySelector('[data-l="0"]'), box.querySelector(`[data-r="${CSS.escape(q.pairs[0][1])}"]`), { sfx });
   });
 }
 

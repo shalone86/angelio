@@ -148,7 +148,6 @@ body.garden-game .topbar { display: none; }
 .gpin.pest.urgent .pbar i { background: #e0453f; }
 
 .garden-play .garden-bubble { position: absolute; left: 0; right: 0; margin: 0 auto; bottom: calc(10px + env(safe-area-inset-bottom)); width: min(94vw, 560px); z-index: 5; }
-.garden-play .garden-lesson { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 560px); max-height: 88vh; overflow: auto; z-index: 40; }
 .garden-example { font-size: 1.9rem; }
 .pops { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 8; }
 .pop { position: fixed; transform: translate(-50%, -50%); font-weight: 900; font-size: 1.25rem; color: #fff; text-shadow: 0 2px 0 #264a1f, 0 0 6px #3a7a2f; animation: popup 1.15s ease-out forwards; white-space: nowrap; }
@@ -205,3 +204,38 @@ body.garden-game .topbar { display: none; }
 .finish .finish-links { margin: 14px 0 0 !important; padding-top: 10px; border-top: 1px solid var(--border); gap: 8px !important; }
 .finish .finish-links .btn.world-link { flex: 1 1 140px; justify-content: center; padding: 8px 12px; font-size: .88rem; border-radius: 14px; background: transparent; border: 1.5px solid var(--border); box-shadow: none; color: var(--muted); }
 .finish .finish-links .btn.world-link:hover { color: var(--text); border-color: var(--text); }
+
+/* The pointing hand: tutorial and hints */
+.guide-hand { position: absolute; z-index: 9; width: 0; height: 0; pointer-events: none; transition: left .9s cubic-bezier(.4, 0, .2, 1), top .9s cubic-bezier(.4, 0, .2, 1); }
+.guide-hand[hidden] { display: none; }
+.gh-finger { position: absolute; left: -22px; top: -6px; font-size: 4rem; line-height: 1; filter: drop-shadow(0 4px 3px rgb(0 0 0 / .4)); animation: ghBob 1s ease-in-out infinite; transform-origin: 50% 20%; }
+.gh-ripple { position: absolute; left: -34px; top: -34px; width: 68px; height: 68px; border-radius: 50%; border: 5px solid #fff; box-shadow: 0 0 10px #ffd45c; opacity: 0; }
+.guide-hand.tap .gh-finger { animation: ghTap .45s ease-out; }
+.guide-hand.tap .gh-ripple { animation: ghRipple .7s ease-out; }
+@keyframes ghBob { 50% { transform: translateY(8px); } }
+@keyframes ghTap { 40% { transform: translateY(-12px) scale(.85); } 100% { transform: none; } }
+@keyframes ghRipple { from { opacity: 1; transform: scale(.3); } to { opacity: 0; transform: scale(1.5); } }
+@media (max-width: 440px) {
+  .garden-play .hud { gap: 5px; padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
+  .garden-play .hud .icon-btn { width: 40px; height: 40px; }
+  .garden-play .clock, .garden-play .score { padding: 5px 9px; font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .gh-finger { animation: none; } .guide-hand { transition: none; } }
+
+/* Two players (kit/together.js has the counters' own styles): the counters sit under the orders, Blue left and Red right;
+   on an upright screen Blue's is on top and Red's at the bottom, matching the gardens */
+.garden-play .tg-counts { top: 0 !important; bottom: 0; }
+.garden-play .tg-count { position: absolute; top: var(--tgtop, 90px); padding: 3px 10px; font-size: .95rem; }
+.garden-play .tg-count.blue { left: max(10px, env(safe-area-inset-left)); }
+.garden-play .tg-count.red { right: max(10px, env(safe-area-inset-right)); }
+.garden-play.v .tg-count.red { right: auto; left: max(10px, env(safe-area-inset-left)); top: auto; bottom: var(--tgbot, 80px); }
+.garden-play.two .garden-bubble { width: min(94vw, 620px); }
+.pop.blue, .pop.red { font-size: 1.4rem; }
+@media (max-width: 440px) { /* phone, two players: more cards, so smaller ones (three fit in a row) */
+  .garden-play.two .orders-bar { gap: 5px; }
+  .garden-play.two .order-card { min-width: 0; padding: 4px 7px; gap: 3px 5px; border-radius: 12px; }
+  .garden-play.two .order-items { font-size: 1.05rem; gap: 2px; }
+  .garden-play.two .order-pts { font-size: .85rem; }
+}
+.garden-play.two .orders-bar { width: 96vw; }
+.garden-play.two .orders-bar { align-items: flex-start; }

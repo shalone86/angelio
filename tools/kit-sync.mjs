@@ -5,6 +5,10 @@
 // Articulate isn't on the kit: it's an older, separate design with its own voice and recorder.
 import fs from "node:fs";
 export const KIT_APPS = ["template", ...fs.readdirSync("apps").filter((a) => a !== "articulate").map((a) => `apps/${a}`)];
+// Other places that carry an identical copy of one kit file (the hub and Articulate aren't on the kit).
+export const EXTRA_COPIES = [["kit/kids.js", "hub/public/js/kids.js"], ["kit/kids.js", "apps/articulate/public/js/kids.js"], ["kit/today.js", "hub/public/js/today.js"], ["kit/sync-merge.js", "hub/public/js/sync-merge.js"], ["kit/sync.js", "hub/public/js/sync.js"], ["kit/sync-ui.js", "hub/public/js/sync-ui.js"],
+  ["kit/sw-offline.js", "hub/public/js/sw-offline.js"], ["kit/sw-offline.js", "apps/articulate/public/js/sw-offline.js"],
+  ["kit/emoji-fallback.js", "hub/public/js/emoji-fallback.js"], ["kit/emoji-fallback.js", "apps/articulate/public/js/emoji-fallback.js"]];
 export const KIT_FILES = fs.readdirSync("kit").filter((f) => f.endsWith(".js"));
 if (process.argv[1]?.endsWith("kit-sync.mjs")) {
   let changed = 0;
@@ -15,6 +19,10 @@ if (process.argv[1]?.endsWith("kit-sync.mjs")) {
       const src = fs.readFileSync(`kit/${f}`);
       if (!fs.existsSync(`${dest}/${f}`) || !src.equals(fs.readFileSync(`${dest}/${f}`))) { fs.writeFileSync(`${dest}/${f}`, src); changed++; }
     }
+  }
+  for (const [from, to] of EXTRA_COPIES) {
+    const src = fs.readFileSync(from);
+    if (!fs.existsSync(to) || !src.equals(fs.readFileSync(to))) { fs.writeFileSync(to, src); changed++; }
   }
   console.log(changed ? `kit-sync: updated ${changed} files in ${KIT_APPS.length} apps. Bump each changed app's sw.js VERSION, test, commit.` : "kit-sync: every app already matches kit/.");
 }

@@ -4,7 +4,7 @@
   "short_name": "Fraction Feast",
   "description": "Fraction games for grades 1 to 3, read aloud.",
   "start_url": "./",
-  "scope": "./",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#fffaf0",

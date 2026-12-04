@@ -32,6 +32,8 @@ export default {
     if (moved) return moved;
     // The library: the Angelio Studio's live copy in R2 (content/watch/library.json), else the one in the app.
     if (url.pathname === "/data/library.json") return library(request, env);
+    // How big each video, picture and song (audio/) is, for "Get ready for a trip" (angelio.org/trip/): { "files/…mp4": bytes }.
+    if (url.pathname === "/data/sizes.json") return sizes(env, ctx);
     if (url.pathname.startsWith("/media/")) return media(request, env, url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
 
@@ -131,6 +133,28 @@ async function media(request, env, url) {
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+
+/** The size of every file in the bucket's video and picture folders (listed, not opened: a few calls in all). */
+export async function sizes(env, ctx) {
+  if (!env.MEDIA) return json({}, 503);
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  const key = new Request("https://watch.cache/sizes-v1");
+  const hit = await cache?.match(key);
+  if (hit) return hit;
+  const out = {};
+  let calls = 0;
+  for (const prefix of ["files/", "images/size/w600/", "audio/"]) {
+    let cursor;
+    do {
+      const page = await env.MEDIA.list({ prefix, cursor, limit: 1000 });
+      for (const o of page.objects) out[o.key] = o.size;
+      cursor = page.truncated ? page.cursor : undefined;
+    } while (cursor && ++calls < 20);
+  }
+  const res = new Response(JSON.stringify(out), { headers: { "content-type": "application/json", "cache-control": "public, max-age=600" } });
+  if (cache) ctx?.waitUntil?.(cache.put(key, res.clone()));
+  return res;
+}
 
 /** The Studio's live library from R2, never cached for long (a save shows at once); the app's own copy if there's none. */
 export async function library(request, env) {

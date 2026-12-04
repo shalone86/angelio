@@ -42,6 +42,26 @@ export const pointsFor = (stickers) => stickers.reduce((n, s) => n + (s.big ? 2 
 
 export function loadWorld(store = localStorage) {
   const w = read(store, WORLD, {});
-  return { scene: w.scene ?? "meadow", placed: w.placed ?? {}, seenPoints: w.seenPoints ?? 0 };
+  return { scene: w.scene ?? "meadow", placed: w.placed ?? {}, seenPoints: w.seenPoints ?? 0,
+    seenAt: typeof w.seenAt === "number" ? w.seenAt : null, newKeys: Array.isArray(w.newKeys) ? w.newKeys : [] };
+}
+
+const WEEK = 7 * 24 * 60 * 60 * 1000;
+/**
+ * The "✨ New!" row: stickers won since the last visit (sticker t > world.seenAt). They stay new until they're put in a
+ * playset, for a week at most. The very first visit has nothing new (we can't tell). Newest first.
+ * Returns { seenAt, newKeys, changed }: save the world when changed.
+ */
+export function markNew(stickers, world, now = Date.now()) {
+  if (world.seenAt == null) return { seenAt: now, newKeys: [], changed: true };
+  const byKey = new Map(stickers.map((s) => [s.key, s]));
+  const placed = new Set(Object.values(world.placed ?? {}).flat().map((p) => p?.k));
+  const fresh = stickers.filter((s) => s.t > world.seenAt).map((s) => s.key);
+  const newKeys = [...new Set([...(world.newKeys ?? []), ...fresh])]
+    .filter((k) => byKey.has(k) && !placed.has(`s:${k}`) && now - byKey.get(k).t < WEEK)
+    .sort((a, b) => byKey.get(b).t - byKey.get(a).t);
+  const seenAt = fresh.length ? Math.max(now, ...fresh.map((k) => byKey.get(k).t)) : world.seenAt;
+  const changed = seenAt !== world.seenAt || newKeys.join("\n") !== (world.newKeys ?? []).join("\n");
+  return { seenAt, newKeys, changed };
 }
 export const saveWorld = (w, store = localStorage) => write(store, WORLD, w);

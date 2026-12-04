@@ -5,15 +5,28 @@
 - **One repo:** all of Angelio is here: `hub/` (angelio.org), `apps/<name>/` (each app, still its own Worker
   with its own wrangler.jsonc), `template/` (the app template). The old per-app repos (snap-split, regroup,
   doubles, grammar, fractions, letterlane, readaloud, watch, articulation, app-template) are archives: work here.
-  `npm install` once at the top; `npm test` runs every suite; deploy with `npm run deploy -- <app>` (it refuses
-  uncommitted work).
+  `npm install` once at the top; `npm test` runs every suite. Pushing to main tests and deploys every app, then the hub
+  (`.github/workflows/deploy.yml`; "Studio backup:" commits skip it). By hand: `npm run deploy -- <app>` (it refuses uncommitted work).
 - **The shared kit has one master copy: `kit/`** (voice, stickers, store, finish screen, Next button…). Never edit an app's
   `public/js/kit/` copy: change `kit/`, run `npm run kit-sync`, bump each app's sw.js VERSION, test, commit. `npm test` fails
   if any copy drifts. Articulate isn't on the kit (older, separate design).
+- **Watch & Sing course scenes** (Nov 2026): each course page's hero is a procedural voxel scene of props (`hub/public/js/course-scenes.js` is
+  the master; `apps/watch/public/js/` has a tested copy, drawn by `scene-draw.js`/`scene-hero.js`). Each is on his Drawings checklist (group
+  "Watch & Sing course scenes", slug `course-<id>`) with a .vox download; his upload with that slug wins. His own characters may stand in
+  (`SCENE_PEOPLE`: wanted slug + stand-ins he already has). Never generate characters. No scene for a course: blurred first-lesson poster.
+- **Trip mode** (Dec 2026, angelio.org/trip/): one button saves every app offline. Each app's `sw.js` ASSETS must list every file
+  its pages load (`hub/test/trip-assets.test.js` fails until it does); the hub's own list is generated: run `node tools/offline-assets.mjs`
+  after changing a hub page. Shared offline part: `kit/sw-offline.js` (videos with seeking, recorded voices, shared data).
 - **The workshop** (`workshop/`, Nov 2026): the Lesson Studio, moved from shalone86/sdcourses (now the archive). It makes
   his kids videos (script, recording, timing, video, approval) and sends each to Watch & Sing. It runs on his Mac only:
   not deployed, not in the npm workspaces (`cd workshop && npm install` there). Its own notes: `workshop/CLAUDE.md`;
   the video checklist: `workshop/plan/videos.yml`; the `/lesson` skill: `.claude/skills/lesson/`.
+- **Read Together** (Dec 2026, angelio.org/read-together/, parents section): fluency practice, parent + child. Words and levels: `hub/public/js/fluency-words.js`
+  (hearts, rules, overrides; chunk sounds come from `apps/letters/public/js/phonics.js`), rules: `fluency-content.js` (every passage word must be decodable at its
+  level or a heart word; `npm test` checks), state `readtogether:v1`. Master content: Studio → Read Together (`content/reading/fluency.json`); `hub/public/data/fluency.json` is the fallback.
+- **Newer emoji on old browsers** (Dec 2026): emoji from 2019 on (🪁 🪙 🫏, joined ones like 🧑‍🌾) show as empty boxes on old browsers, so
+  `kit/emoji-fallback.js` (loaded by kids.js) swaps them for Twemoji pictures in `hub/public/emoji/` there; elsewhere it does nothing.
+  `npm test` fails if a page uses one with no picture: `node tools/emoji-check.mjs --add` downloads it (then bump the hub sw.js VERSION).
 - **The Studio comes first** (ROADMAP.md): the owner must be able to edit everything without code or AI.
 - **The Studio holds the master copy of content** (angelio.org/studio, R2 bucket `watch-media`): Watch & Sing's library
   (`content/watch/library.json`) and the reading lessons (`content/reading/lessons.json`, Letter Lane + Read Aloud). The copies
@@ -21,6 +34,15 @@
   them doesn't change what people see once he has saved in the Studio. To change content, change it in the Studio (or ask
   him to), or update R2 and say so. Backup commits ("Studio backup: …") land on main: pull before working.
 
+- **Voxel art (owner's rule, Nov 30, 2026):** characters (people, priests, monks, nuns, players) are always made by him, never
+  generated. Props, animals and buildings may be procedural, but each must be on his Drawings checklist with a downloadable
+  .vox so he can tweak or replace it (his upload wins).
+  Once he approves a procedural prop, building or animal, also add it to the Voxel Diorama (same checklist slug, his upload wins).
+- **Animated songs** (Dec 2026, prototype: `8th-commandment-do-not-lie`): a song with `player` data in the library plays as a
+  three.js stage (`apps/watch/public/js/song3d/`; his voxel characters from `/api/art` dance on the beat; words optional) instead of
+  its MP4: the song is just its audio (about 2 MB), and trip mode saves that instead of the video. Rules and helpers:
+  `hub/public/js/song-data.js` (master; `song3d/data.js` is the copy), beats: `song-beats.js`, Studio: `studio/song3d.js` (beat,
+  dancers, color, words, tap timing). Never write his lyrics; no voxel props here (scenery is plain shapes). Later: MP4 export.
 - **Workflow (owner's wish, Nov 2026):** plan with the big model, then hand the coding to a Sonnet subagent whenever that saves tokens.
 - This is part of **Angelio** (angelio.org), the owner's brand of free kids' learning apps. The
   hub is shalone86/angelio; shared building blocks come from shalone86/app-template.

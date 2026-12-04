@@ -18,6 +18,8 @@ Plain HTML, CSS and ES modules in `public/`, with no build step. It's built on t
 - `public/js/draw.js`: SVG circles, rectangles and bars cut into parts.
 - `public/js/lessons.js`: the "How it works" cards.
 - `public/js/app.js`: screens and interactions.
+- `public/js/entry.js`: "type it" boxes. Typing a box's number moves on to the next box by itself (→, Enter, Tab, / and ↓ too; ⌫ in an empty box goes back).
+- `public/js/fit.js`: keeps the whole question above the number pad on short screens (laptops) by shrinking the picture.
 - `worker/`: Cloudflare Worker for the read-aloud voice (optional; the device voice works without it).
 
 ```bash

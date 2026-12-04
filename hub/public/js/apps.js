@@ -6,7 +6,7 @@ export const SUBJECTS = [
   { id: "language", title: "Reading & Writing", emoji: "📖", color: "#14a37f" },
   { id: "faith", title: "Watch & Sing", emoji: "🎵", color: "#ff7a59" },
   { id: "history", title: "History", emoji: "🗺️", color: "#7c5cff" },
-  // the games have their own page (angelio.org/games/); the home page has a banner to it, not tiles
+  // the games have their own page (angelio.org/games/); the home page has a box with the Games app, today's game and more
   { id: "games", title: "Games", emoji: "🎮", color: "#e0453f", page: "/games/" },
 ];
 
@@ -16,7 +16,7 @@ export const APP_LIST = [
     blurb: "PreK math: counting and snapping blocks, shapes, colors and sorting, patterns, and more or fewer.",
   },
   {
-    name: "Regroup!", path: "regroup", subject: "math", grades: "Grades 1–3", emoji: "🔁",
+    name: "Regroup!", path: "regroup", subject: "math", grades: "Grades 1–5", emoji: "🔁",
     blurb: "Adding and taking away with trading: 10 ones make 1 ten. Watch the blocks move!",
   },
   {
@@ -32,8 +32,16 @@ export const APP_LIST = [
     blurb: "Speech practice: say the word, hear it back, and see which sounds came through.",
   },
   {
-    name: "Fraction Feast", path: "fractions", subject: "math", grades: "Grades 1–3", emoji: "🥧",
+    name: "Fraction Feast", path: "fractions", subject: "math", grades: "Grades 1–5", emoji: "🥧",
     blurb: "Fair shares, halves to eighths, the number line, equal fractions and comparing.",
+  },
+  {
+    name: "Maps & Grids", path: "maps", subject: "math", grades: "Grades K–5", emoji: "🗺️",
+    blurb: "Directions, grid addresses, compass maps, polygons, symmetry, lines, angles, coordinates, and 3D volume.",
+  },
+  {
+    name: "Measure, Time & Money", path: "measure", subject: "math", grades: "Grades K–5", emoji: "📏",
+    blurb: "Rulers, clocks, coins and bills, pouring and weighing, graphs, and unit conversions, with a how-to video for every kind of question.",
   },
   {
     name: "Letter Lane", path: "letters", subject: "language", grades: "PreK–K", emoji: "🔤",
@@ -46,6 +54,10 @@ export const APP_LIST = [
   {
     name: "Spelling", path: "spell", subject: "language", grades: "Grades 1–3", emoji: "🐝",
     blurb: "Hear a word and spell it: short vowels to magic e, vowel teams, the rules for endings, ABC order, and this week's words from school.",
+  },
+  {
+    name: "Writing Skills", path: "write", subject: "language", grades: "Grades 1–4", emoji: "📝",
+    blurb: "Build, fix, and type sentences on the keyboard, write friendly letters, organize paragraphs, and summarize.",
   },
   {
     name: "Watch & Sing", path: "watch", subject: "faith", grades: "All ages", emoji: "🎵",
@@ -76,12 +88,21 @@ export const APP_LIST = [
     blurb: "Guard crops & pack Food Bank baskets",
     say: "Garden Givers. Shoo critters off the monastery garden and orchard, pick ripe produce, and deliver baskets to the food bank.",
   },
-  // Coming soon (see ROADMAP.md)
   {
-    name: "Choir", subject: "games", grades: "All ages", emoji: "🎶",
-    blurb: "Tap along in the choir loft",
-    say: "Choir. Coming soon: tap along with the music in the choir loft as the beat gets faster.",
+    name: "Procession!", path: "procession", subject: "games", grades: "All ages", emoji: "🚩",
+    blurb: "Clear the road & guide the procession",
+    say: "Procession. Run ahead of the parish procession to fix potholes, light street lamps, and steer the parish safely down the road.",
   },
-  { name: "Writing Skills", subject: "language", grades: "Grades 1–4", emoji: "📝", blurb: "From sentences to paragraphs: build, fix and grow your writing." },
+  // Coming soon (final 2 of the 8-game set in ROADMAP.md)
+  {
+    name: "Parish Kitchen", subject: "games", grades: "All ages", emoji: "🍞",
+    blurb: "Cook feast meals for pilgrims",
+    say: "Parish Kitchen. Coming soon: tap ingredients in order to cook warm meals for pilgrims and feast days.",
+  },
+  {
+    name: "Bell Tower", subject: "games", grades: "All ages", emoji: "🔔",
+    blurb: "Ring the church bells on the beat",
+    say: "Bell Tower. Coming soon: swing and ring the parish bells on the beat for Sunday Mass and feasts.",
+  },
   { name: "Catholic History", subject: "history", grades: "All ages", emoji: "⛪", blurb: "Saints, the early Church and the great moments, on drag-and-drop timelines." },
 ];

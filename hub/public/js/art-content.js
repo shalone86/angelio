@@ -8,6 +8,10 @@
 // and a note here (voxels: {slug: {saved, frames, size, fps}}; fps: how fast the frames play, frames a second). A checklist item is "made" when it has either.
 // CHECKLISTS: what each game needs. His ticks are kept with the drawings (done: {slug: true}).
 
+import { COURSE_SCENE_ITEMS } from "./course-scenes.js";
+import { JESSE_ITEMS } from "./jesse-models.js";
+import { CAST_ITEMS } from "./jesse-scenes.js";
+
 export const CODES = "0123456789abcdefghijklmnopqrstuvwxyz";
 export const artSlug = (name) => String(name ?? "").toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
 
@@ -55,7 +59,19 @@ const SEASON = "Color the parts that change with the season pink (#FF77A8, a dar
 
 // What each game needs. size: [width, height] for a pixel drawing (voxel models can be any size).
 const p = (slug, label, note) => ({ slug, label, size: [8, 8], ...(note ? { note } : {}) });
+/** An animal item: the Drawings page offers the game's own sculpts of that kind (each variant) to download as .vox (download: "animal:goat", "critter:bug"). */
+const an = (game, slug, label, note) => ({ ...p(slug, label, note), download: `${game}:${slug.split("-")[0]}` });
 export const CHECKLISTS = [
+  {
+    id: "jesse-tree", title: "Jesse Tree: tree, box and ornaments", game: "Jesse Tree (home page, Advent)",
+    note: "The Jesse Tree on the home page in Advent: one prize box a day, Creation to the Nativity, from your family's Jesse Tree Adventure sheet. Every piece here is a prop, never a person: Mary is a lily, Gabriel a herald's trumpet, the Nativity an empty manger under the star (until you make the people). Each one is built in for now. Download mine, change it in MagicaVoxel and upload it with the same name, and yours is used instead.",
+    items: JESSE_ITEMS,
+  },
+  {
+    id: "jesse-cast", title: "Jesse Tree: people for the story scenes", game: "Jesse Tree (home page, Advent)",
+    note: "After a box opens, a short scene plays for that day's story while it's read aloud: the props, the place, the sky and the light are built in, and the people are yours. Each one here has a spot waiting in its scene; until you upload it, the scene plays without that person. Facing front, standing on the ground (the scene sizes them).",
+    items: CAST_ITEMS,
+  },
   {
     id: "candle-rack-people", title: "Candle Rack: people", game: "Candle Rack",
     note: "Each round is the time before Mass or the Divine Liturgy: the priest and the server get the church ready while people come early to pray. Characters 8 × 8 × 8, facing front, one .vox per pose.",
@@ -188,18 +204,18 @@ export const CHECKLISTS = [
   },
   {
     id: "monastery-porter-animals", title: "Monastery Porter: animals", game: "Monastery Porter",
-    note: "The animals that wander up to the monastery gate (all of them get sent kindly on their way). Each one stands and walks, facing the front like your people. Make them any size you like: a cow can be bigger than a person, a cat smaller. Until you draw one, the game uses a little animal of colored boxes. Tell me if you want more animals!",
+    note: "The animals that wander up to the monastery gate (all of them get sent kindly on their way). Each one stands and walks, facing the front like your people. Make them any size you like: a cow can be bigger than a person, a cat smaller. Until you draw one, the game uses a little animal of colored boxes. Tell me if you want more animals! To start from the game's own: open an animal, download the game's version of each variant (.vox), make it stand (idle) and walk in MagicaVoxel, and upload as <kind>-idle / <kind>-walk.",
     items: [
-      p("goat-idle", "Goat, standing", "horns and a little beard. Faces the front."), p("goat-walk", "Goat, walking"),
-      p("sheep-idle", "Sheep, standing", "a woolly coat. Faces the front."), p("sheep-walk", "Sheep, walking"),
-      p("cow-idle", "Cow, standing", "big, with spots; the biggest of them. Faces the front."), p("cow-walk", "Cow, walking"),
-      p("pig-idle", "Pig, standing", "a curly tail and a snout. Faces the front."), p("pig-walk", "Pig, walking"),
-      p("dog-idle", "Dog, standing", "a wagging tail. Faces the front."), p("dog-walk", "Dog, walking"),
-      p("cat-idle", "Cat, standing", "pointy ears; the smallest. Faces the front."), p("cat-walk", "Cat, walking"),
-      p("chicken-idle", "Chicken, standing", "a comb on its head. Faces the front."), p("chicken-walk", "Chicken, walking"),
-      p("duck-idle", "Duck, standing", "a flat beak. Faces the front."), p("duck-walk", "Duck, walking"),
-      p("rabbit-idle", "Rabbit, standing", "long ears. Faces the front."), p("rabbit-walk", "Rabbit, walking"),
-      p("horse-idle", "Horse, standing", "tall, with a mane; too big for the door. Faces the front."), p("horse-walk", "Horse, walking"),
+      an("animal", "goat-idle", "Goat, standing", "horns and a little beard. Faces the front."), an("animal", "goat-walk", "Goat, walking"),
+      an("animal", "sheep-idle", "Sheep, standing", "a woolly coat. Faces the front."), an("animal", "sheep-walk", "Sheep, walking"),
+      an("animal", "cow-idle", "Cow, standing", "big, with spots; the biggest of them. Faces the front."), an("animal", "cow-walk", "Cow, walking"),
+      an("animal", "pig-idle", "Pig, standing", "a curly tail and a snout. Faces the front."), an("animal", "pig-walk", "Pig, walking"),
+      an("animal", "dog-idle", "Dog, standing", "a wagging tail. Faces the front."), an("animal", "dog-walk", "Dog, walking"),
+      an("animal", "cat-idle", "Cat, standing", "pointy ears; the smallest. Faces the front."), an("animal", "cat-walk", "Cat, walking"),
+      an("animal", "chicken-idle", "Chicken, standing", "a comb on its head. Faces the front."), an("animal", "chicken-walk", "Chicken, walking"),
+      an("animal", "duck-idle", "Duck, standing", "a flat beak. Faces the front."), an("animal", "duck-walk", "Duck, walking"),
+      an("animal", "rabbit-idle", "Rabbit, standing", "long ears. Faces the front."), an("animal", "rabbit-walk", "Rabbit, walking"),
+      an("animal", "horse-idle", "Horse, standing", "tall, with a mane; too big for the door. Faces the front."), an("animal", "horse-walk", "Horse, walking"),
     ],
   },
   {
@@ -300,12 +316,12 @@ export const CHECKLISTS = [
   },
   {
     id: "garden-givers-critters", title: "Garden Givers: critters", game: "Garden Givers",
-    note: "Garden pests to shoo away before they eat the crops. Until made, the game builds little voxel critters.",
+    note: "Garden pests to shoo away before they eat the crops. Until made, the game builds little voxel critters. Download the game's version of each, make it stand (idle) and walk in MagicaVoxel, and upload as <kind>-idle / <kind>-walk.",
     items: [
-      p("bug-idle", "Garden beetle, resting"), p("bug-walk", "Garden beetle, crawling"),
-      p("bird-idle", "Crow, perched"), p("bird-walk", "Crow, flapping"),
-      p("squirrel-idle", "Squirrel, sitting"), p("squirrel-walk", "Squirrel, scampering"),
-      p("raccoon-idle", "Night critter, standing"), p("raccoon-walk", "Night critter, prowling", "Visits during Night Vigil."),
+      an("critter", "bug-idle", "Garden beetle, resting"), an("critter", "bug-walk", "Garden beetle, crawling"),
+      an("critter", "bird-idle", "Crow, perched"), an("critter", "bird-walk", "Crow, flapping"),
+      an("critter", "squirrel-idle", "Squirrel, sitting"), an("critter", "squirrel-walk", "Squirrel, scampering"),
+      an("critter", "raccoon-idle", "Night critter, standing"), an("critter", "raccoon-walk", "Night critter, prowling", "Visits during Night Vigil."),
     ],
   },
   {
@@ -321,6 +337,71 @@ export const CHECKLISTS = [
       { slug: "garden-herb-mint", label: "Mint planter", size: [8, 8] },
       { slug: "garden-basket", label: "Harvest basket", size: [8, 8], note: "Carried by the courier monk." },
       { slug: "garden-foodbank", label: "Food bank cart", size: [24, 16], note: "Striped awning wagon on the right side of the path." },
+    ],
+  },
+  {
+    id: "diorama-backdrops", title: "Voxel Diorama: backdrops", game: "Voxel Diorama",
+    note: "Design custom 3D backdrops for the 8 × 8 Voxel Diorama tabletop. Recommended 1:1 size: 80 wide (X) × 12–20 deep (Y) × 24–36 tall (Z), facing forward (-Y) just like your people — or draw half-scale (40 × 8–10 × 16–20) and the diorama auto-fits it along the back edge. Download the starter 80 × 12 × 28 guide on any item below.",
+    items: [
+      { slug: "diorama-bg-chapel", label: "Backdrop: Little Chapel", size: [64, 32], download: "backdrop", note: "Sandstone sanctuary wall & glowing stained-glass windows." },
+      { slug: "diorama-bg-garden", label: "Backdrop: Monastery Garden", size: [64, 32], download: "backdrop", note: "Mossy stone garden wall & blooms." },
+      { slug: "diorama-bg-courtyard", label: "Backdrop: Parish Courtyard", size: [64, 32], download: "backdrop", note: "Carved sandstone arches or colonnade pillars." },
+      { slug: "diorama-bg-byzantine", label: "Backdrop: Byzantine Church", size: [64, 32], download: "backdrop", note: "Golden iconostasis with Royal Doors & icons." },
+      { slug: "diorama-bg-meadow", label: "Backdrop: Shepherd's Meadow", size: [64, 32], download: "backdrop", note: "Rolling pasture fence beside a clear blue brook." },
+      { slug: "diorama-bg-hall", label: "Backdrop: Parish Hall", size: [64, 32], download: "backdrop", note: "Cozy brick hearth & parish bunting banners." },
+      { slug: "diorama-bg-snow", label: "Backdrop: Midnight Christmas", size: [64, 32], download: "backdrop", note: "Snowy night chapel under the golden star." },
+      { slug: "diorama-bg-hilltop", label: "Backdrop: Hilltop Shrine", size: [64, 32], download: "backdrop", note: "Stone hilltop grotto nestled among soft clouds." },
+      { slug: "diorama-bg-moon", label: "Backdrop: The Moon", size: [64, 32], download: "backdrop", note: "Lunar crater ridge with planet Earth in the stars." },
+      { slug: "diorama-bg-clouds", label: "Backdrop: Cloud Kingdom", size: [64, 32], download: "backdrop", note: "Fluffy cloud banks beneath a bright voxel rainbow." },
+      { slug: "diorama-bg-cabin", label: "Backdrop: Woodland Cabin", size: [64, 32], download: "backdrop", note: "Timber cabin beside tall pines and a forest stream." },
+      { slug: "diorama-bg-suburb", label: "Backdrop: Sunny Suburb", size: [64, 32], download: "backdrop", note: "Neighborhood homes behind a white picket fence." },
+      { slug: "diorama-bg-fuji", label: "Backdrop: Mount Fuji", size: [64, 32], download: "backdrop", note: "Snow-capped Mount Fuji, crimson Torii gate & sakura trees." },
+      { slug: "diorama-bg-islands", label: "Backdrop: Tropical Islands", size: [64, 32], download: "backdrop", note: "Turquoise surf, swaying palm trees & distant volcano island." },
+    ],
+  },
+  {
+    id: "diorama-props", title: "Voxel Diorama: props", game: "Voxel Diorama",
+    note: "Extra voxel props made especially for the 3D Voxel Diorama (8 × 8 × 8 or up to 16 × 16 × 24; sits inside one 10 × 10 diorama tile).",
+    items: [
+      { slug: "diorama-pine", label: "Evergreen pine tree", size: [16, 24], note: "Starter nature tree in the Voxel Diorama." },
+      { slug: "diorama-flowers", label: "Flower bed planter", size: [16, 8], note: "Colorful voxel planter for gardens & courtyards." },
+    ],
+  },
+  {
+    id: "watch-course-scenes", title: "Watch & Sing course scenes", game: "Watch & Sing",
+    note: "The little 3D picture at the top of each course page. I build each from props only (a wreath, a tree, a church…) and your own characters stand in it where they fit. Download mine to start from, or make your own: upload a model with the same name and yours replaces mine on the course page. Characters in a scene are always yours: the page uses the ones you have made (listed under each scene).",
+    items: COURSE_SCENE_ITEMS,
+  },
+  {
+    id: "watch-course-people", title: "Watch & Sing course scenes: characters", game: "Watch & Sing",
+    note: "Characters the course scenes would like. Until you make one, the scene uses a character you already have; make it and it takes over by itself. Characters 8 × 8 × 8, facing front.",
+    items: [
+      p("pope-idle", "A pope, standing", "White cassock and zucchetto. Stands in front of the keys in the Popes course (until then: the priest)."),
+      p("mary-magdalene-idle", "Mary Magdalene, standing", "Stands by the empty tomb in the Easter course (until then: the woman)."),
+      p("penitent-kneel", "Someone kneeling in penance", "Kneels at the foot of the cross in the Lent course (until then: the kneeling man)."),
+    ],
+  },
+  {
+    id: "procession-geese", title: "Procession!: the flock of geese", game: "Procession!",
+    note: "A flock of geese slowly waddles across the road, and each goose has its own meter to shoo it off. Four geese, each one a single model facing the front (the game waddles, bobs the neck and flaps by itself; the same four are Voxel Diorama figurines). Until you upload one, the game uses its own sculpted goose. To start from the game's own: open a goose and download its .vox, change it in MagicaVoxel (any colors, any size you like) and upload it here under the same name. Your upload wins.",
+    items: [
+      an("animal", "goose-a", "Grey goose", "grey-brown, orange bill and feet. The everyday goose. Faces the front."),
+      an("animal", "goose-b", "White farm goose", "snow white, a knob above its orange bill. Faces the front."),
+      an("animal", "goose-c", "Canada goose", "black neck and head, a white chin strap, a brown body. Faces the front."),
+      an("animal", "goose-d", "Gosling", "small and fluffy yellow; it follows a grown-up goose. Faces the front."),
+    ],
+  },
+  {
+    id: "procession-props", title: "Procession!: road props", game: "Procession!",
+    note: "Clergy, crew, parishioners, and the parish pup reuse your existing .vox models. These road hazards render as clean voxel stand-ins until you draw custom ones.",
+    items: [
+      { slug: "procession-pothole", label: "Road pothole", size: [16, 8], note: "Dark dip on the street." },
+      { slug: "procession-lamp", label: "Street lamp", size: [8, 16], note: "Lights up at dusk and night." },
+      { slug: "procession-car", label: "Parked car", size: [16, 16], note: "Side-view sedan." },
+      { slug: "procession-truck", label: "Delivery truck", size: [24, 16], note: "Big boxy van across one lane." },
+      { slug: "procession-bridge", label: "Bridge plank", size: [16, 16], note: "Wooden plank spanning broken & washed-out bridges." },
+      { slug: "procession-band", label: "Marching band player", size: [8, 8], note: "Brass horn or drum marcher." },
+      { slug: "procession-angel", label: "Guardian angel", size: [8, 8], note: "Swoops in for the Guardian Angel upgrade." },
     ],
   },
 ];

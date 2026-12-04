@@ -12,3 +12,10 @@ test("the looks are Candle Rack's (apps/candles/public/js/looks.js)", () => same
 test("three.js is the same pinned copy as Candle Rack's", () => {
   assert.ok(fs.readFileSync(new URL("../public/vendor/three-r128.min.js", import.meta.url)).equals(fs.readFileSync(new URL("../../candles/public/vendor/three-r128.min.js", import.meta.url))));
 });
+test("the critters are the same ones the Drawings page hands out as .vox (hub/public/js/critters.js)", () => same("../../../hub/public/js/critters.js", "../public/js/critters.js"));
+
+test("the drawn-animal size table is the Drawings page's (hub/public/js/voxwrite.js ANIMAL_VOX_SCALE)", async () => {
+  const { ANIMAL_VOX_SCALE } = await import("../../../hub/public/js/voxwrite.js");
+  const { VOX_SCALE } = await import("../public/js/critters.js");
+  assert.deepEqual(VOX_SCALE, ANIMAL_VOX_SCALE);
+});

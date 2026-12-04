@@ -1,0 +1,49 @@
+:root { --ink: #183153; --muted: #4b6584; --card: #fff; --line: #cfe6fb; --sun: #ffc93c; --ok: #1f8a3f; }
+* { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body { color: var(--ink); font: 17px/1.4 Nunito, system-ui, sans-serif; background: linear-gradient(#7cc4ff, #dff1ff 300px, #f2f9ff) #f2f9ff no-repeat; min-height: 100vh; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.top { display: flex; align-items: center; gap: 10px; padding: max(10px, env(safe-area-inset-top)) 14px 6px; max-width: 760px; margin: 0 auto; }
+.top h1 { flex: 1; margin: 0; font: 800 1.6rem "Baloo 2", sans-serif; color: #fff; text-shadow: 0 2px 0 #3a8fd9; }
+.home img { display: block; border-radius: 10px; box-shadow: 0 2px 0 #3a8fd9; }
+main { max-width: 760px; margin: 0 auto; padding: 8px 14px 40px; display: grid; gap: 14px; }
+.lead { margin: 4px 4px 0; font-weight: 700; color: #0f3a66; font-size: 1.1rem; }
+.note { margin: 8px 2px; color: var(--muted); font-size: .95rem; }
+.center { text-align: center; }
+.state { margin: 0; padding: 12px 16px; border-radius: 20px; background: #fff; font: 800 1.15rem "Baloo 2", sans-serif; box-shadow: 0 4px 0 var(--line); }
+.state.ready { background: #e6f8ea; color: #145a2c; }
+.state.update { background: #fff7d6; color: #5b4300; }
+.panel { background: var(--card); border-radius: 28px; padding: 16px; box-shadow: 0 6px 0 var(--line); min-width: 0; }
+.panel h2 { margin: 0 0 4px; font: 800 1.35rem "Baloo 2", sans-serif; }
+.panel p { margin: 8px 0; }
+
+.checklist { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.checklist li.muted { color: var(--muted); }
+.pick { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 56px; padding: 8px 12px; border: 3px solid var(--line); border-radius: 18px; background: #fff; cursor: pointer; }
+.pick:has(input:checked) { border-color: var(--sun); background: #fffbea; }
+.pick input { width: 26px; height: 26px; margin: 0; accent-color: #e0a000; }
+.pick .em { font-size: 1.5rem; line-height: 1; }
+.pick .what { min-width: 0; overflow-wrap: anywhere; }
+.pick .what b { display: block; font-weight: 800; }
+.pick .what small { color: var(--muted); }
+.pick .got { font-weight: 800; font-size: .85rem; color: var(--ok); white-space: nowrap; }
+.pick .mini { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: #e7f1fb; overflow: hidden; }
+.pick .mini i { display: block; height: 100%; width: 0; background: var(--sun); transition: width .2s; }
+.season-tag { display: inline-block; margin-left: 4px; padding: 0 8px; border-radius: 999px; background: #efe6fb; color: #4d2b80; font-size: .75rem; font-weight: 800; }
+
+.big { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 64px; margin-top: 12px; padding: 8px 14px; border: 0; border-radius: 24px; background: var(--sun); color: #4a3300;
+  font: 800 1.25rem "Baloo 2", sans-serif; box-shadow: 0 5px 0 #d99a12; text-align: center; }
+.big:active { transform: translateY(3px); box-shadow: none; }
+.big[disabled] { opacity: .65; cursor: default; }
+.bar { height: 14px; margin-top: 14px; border-radius: 7px; background: #e7f1fb; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffc93c, #ffb000); transition: width .25s; }
+.apps { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.apps li { padding: 4px 10px; border-radius: 999px; background: #eef6fd; font-size: .85rem; font-weight: 700; }
+.apps li.done { background: #e6f8ea; color: #145a2c; }
+.apps li.fail { background: #fde8e6; color: #8c1d14; }
+.works { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.works li { padding-left: 30px; position: relative; }
+.works li::before { position: absolute; left: 0; top: 0; font-weight: 800; }
+.works .yes::before { content: "✓"; color: var(--ok); }
+.works .no::before { content: "✕"; color: #b3261e; }
+.plain-btn { min-height: 48px; padding: 0 20px; border: 0; border-radius: 16px; background: #fff; font-weight: 800; color: #b3261e; box-shadow: 0 3px 0 var(--line); }

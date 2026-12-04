@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { PREK_LEVELS, TOPICS, makePrekLevel, SHAPES, COLORS } from "../public/js/prek.js";
+import { PREK_LEVELS, TOPICS, makePrekLevel, SHAPES, COLORS, nearestOpt, aboutOk } from "../public/js/prek.js";
 
 const key = (c) => `${c.shape}/${c.color}/${c.scale ?? 1}`;
 
@@ -62,4 +62,24 @@ test("every level: five questions, each with one right answer that's really righ
 test("level ids are unique and every topic has levels", () => {
   assert.equal(new Set(PREK_LEVELS.map((l) => l.id)).size, PREK_LEVELS.length);
   for (const t of TOPICS.filter((t) => t.id !== "numbers")) assert.ok(PREK_LEVELS.filter((l) => l.topic === t.id).length >= 3, t.id);
+});
+
+test("About how many?: one nearest guess, close guesses still count, the jar is a sensible size", () => {
+  const levels = PREK_LEVELS.filter((l) => l.topic === "estimate");
+  assert.equal(levels.length, 3);
+  for (const level of levels) for (let seed = 1; seed < 300; seed++) {
+    for (const q of makePrekLevel(level, seed)) {
+      assert.equal(q.type, "about");
+      assert.equal(new Set(q.opts).size, q.opts.length, "guesses are different");
+      assert.equal(q.answer, nearestOpt(q.n, q.opts));
+      assert.ok(q.ok[q.answer], "the best guess is always ok");
+      assert.ok(q.n >= 3 && q.n <= 36, `n ${q.n}`);
+      const d = q.opts.map((o) => Math.abs(o - q.n));
+      assert.equal(d.filter((x) => x === Math.min(...d)).length, 1, "never a tie");
+      assert.ok(!/undefined|NaN/.test(q.say + q.prompt));
+    }
+  }
+  assert.equal(nearestOpt(15, [10, 20]), 1, "halfway rounds up");
+  assert.deepEqual(aboutOk(14, [5, 10, 20]), [false, true, true], "20 is close enough for 14");
+  assert.deepEqual(aboutOk(12, [5, 10, 20]), [false, true, false]);
 });

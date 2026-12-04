@@ -1,0 +1,4 @@
+Emoji pictures shown on older browsers that can't draw newer emoji.
+Twemoji graphics by Twitter, Inc. and other contributors (github.com/jdecked/twemoji), licensed CC-BY 4.0:
+https://creativecommons.org/licenses/by/4.0/
+Files from the @twemoji/svg 15.0.0 package. Add more with: node tools/emoji-check.mjs --add

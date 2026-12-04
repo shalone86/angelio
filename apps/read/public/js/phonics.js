@@ -42,7 +42,7 @@ export const PATTERNS = [
     say: "The letter a says {{ah}}, like apple, and cat. Let's sound out words with {{ah}} in the middle!",
     pictures: [["c|a|t", "🐱"], ["h|a|t", "🎩"], ["b|a|t", "🦇"], ["m|a|p", "🗺️"], ["p|a|n", "🍳"], ["v|a|n", "🚐"], ["j|a|m", "🍯"], ["b|a|g", "👜"]],
     words: ["r|a|n", "s|a|t", "m|a|d", "c|a|p", "t|a|g", "d|a|d", "f|a|n", "t|a|p", "h|a|m", "n|a|p"],
-    sentences: [["The cat sat.", "🐱"], ["Dad has a hat.", "🎩"], ["A bat ran.", "🦇"], ["Pam has a map.", "🗺️"], ["The van is tan.", "🚐"], ["Jam in a pan.", "🍳"]],
+    sentences: [["The cat sat.", "🐱"], ["Dad had a hat.", "🎩"], ["A bat ran.", "🦇"], ["Pam had a map.", "🗺️"], ["The van ran.", "🚐"], ["Tap the pan.", "🍳"]],
   },
   {
     id: "k-short-i", grade: 2, level: 1, title: "Short i", emoji: "🐷", focus: ["i"],

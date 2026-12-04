@@ -10,8 +10,10 @@
 import { validateLibrary, prepareForSave } from "../public/js/watch-content.js";
 import { imagesApi } from "./images.js";
 import { validateReading } from "../public/js/reading-content.js";
+import { validateFluency } from "../public/js/fluency-content.js";
 import * as phonics from "../../apps/letters/public/js/phonics.js";
 import { checkDrawing, artSlug, emptyArt } from "../public/js/art-content.js";
+import { cleanScene } from "../public/games/diorama/catalog.js";
 import { readVox, MAX_VOX_BYTES } from "../public/js/vox.js";
 
 const TYPES = { "video/mp4": "mp4", "video/quicktime": "mov", "video/webm": "webm", "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif", "audio/mpeg": "mp3", "audio/mp4": "m4a", "audio/wav": "wav", "application/pdf": "pdf" };
@@ -29,9 +31,14 @@ const DOCS = {
   reading: { live: "content/reading/lessons.json", history: "content/reading/history/", backup: "backup/reading-lessons.json",
     check: (d) => validateReading(d, phonics), prepare: (d) => ({ patterns: d.patterns, saved: new Date().toISOString().slice(0, 10) }),
     builtIn: async () => ({ patterns: structuredClone(phonics.PATTERNS) }) },
+  // Read Together's passages (angelio.org/read-together/): by level, plus the words and hearts added in the Studio. Before the first save, the repo copy.
+  fluency: { live: "content/reading/fluency.json", history: "content/reading/fluency-history/", backup: "backup/fluency.json",
+    check: (d) => validateFluency(d, phonics), prepare: (d) => ({ passages: d.passages, words: d.words ?? {}, hearts: d.hearts ?? {}, saved: new Date().toISOString().slice(0, 10) }),
+    builtIn: async (env) => { const r = env.ASSETS ? await env.ASSETS.fetch("https://angelio.org/data/fluency.json") : null; if (!r?.ok) throw new Error("Couldn't read the readings."); return r.json(); } },
 };
 export const LIVE = DOCS.watch.live;
 export const READING_LIVE = DOCS.reading.live;
+export const FLUENCY_LIVE = DOCS.fluency.live;
 
 // His drawings (the Studio's Drawings page): one small document with every drawing, his favorites and his checklist
 // ticks. Each save keeps the drawing's old version in content/art/history/<slug>/; a deleted one goes to content/art/trash/.
@@ -41,6 +48,17 @@ export const ART_LIVE = "content/art/drawings.json";
 // Candle Rack's placements: for each church, spots by name, each only {x, y, z, turn} numbers in range (anything else is
 // dropped, so a bad save can never break the game; the game lays these over its own, apps/candles/public/js/church.js).
 export const CANDLES_LAYOUT = "content/candles/layout.json";
+export const DIORAMA_SCENES = "content/diorama/scenes.json";
+export function cleanDioramaScenes(list) {
+  const out = [], seen = new Set();
+  for (const raw of Array.isArray(list) ? list : []) {
+    const clean = cleanScene(raw);
+    if (!clean || seen.has(clean.id)) continue;
+    seen.add(clean.id);
+    out.push(clean);
+  }
+  return out;
+}
 const CANDLE_SPOTS = ["priestHome", "serverHome", "big", "lamp", "priestStart", "endPriest", "endCross", "endCandleL", "endCandleR"];
 const RANGE = { x: [-24, 24], y: [0, 22], z: [-16, 16], turn: [-7, 7] };
 export function cleanLayout(layout) {
@@ -90,7 +108,7 @@ async function studioRoutes(request, url, env) {
   if (!env.WATCH_MEDIA) return json({ error: "The Studio's storage isn't connected (WATCH_MEDIA)." }, 503);
   const path = url.pathname.replace(/^\/api\/admin\/studio/, "");
   const q = (k) => url.searchParams.get(k);
-  const m = /^\/(watch|reading)(\/history|\/version)?$/.exec(path);
+  const m = /^\/(watch|reading|fluency)(\/history|\/version)?$/.exec(path);
   if (m) {
     const doc = DOCS[m[1]], route = `${request.method} ${m[2] ?? ""}`;
     if (route === "GET ") return json(await current(env, doc));
@@ -169,6 +187,22 @@ async function studioRoutes(request, url, env) {
     if (old) await env.WATCH_MEDIA.put(`content/candles/history/${stamp()}.json`, await old.text(), { httpMetadata: { contentType: "application/json" } });
     await env.WATCH_MEDIA.put(CANDLES_LAYOUT, JSON.stringify(layout), { httpMetadata: { contentType: "application/json" } });
     return json({ ok: true, layout });
+  }
+
+  // ── Voxel Diorama: custom worlds (public at /api/diorama/scenes); history kept for undo ──
+  if (route === "GET /diorama") {
+    const obj = await env.WATCH_MEDIA.get(DIORAMA_SCENES);
+    const doc = obj ? await obj.json() : { scenes: [] };
+    return json({ scenes: cleanDioramaScenes(doc?.scenes) });
+  }
+  if (route === "POST /diorama") {
+    let body;
+    try { body = JSON.parse(await request.text()); } catch { return json({ error: "That wasn't readable." }, 400); }
+    const scenes = cleanDioramaScenes(body.scenes);
+    const old = await env.WATCH_MEDIA.get(DIORAMA_SCENES);
+    if (old) await env.WATCH_MEDIA.put(`content/diorama/history/${stamp()}.json`, await old.text(), { httpMetadata: { contentType: "application/json" } });
+    await env.WATCH_MEDIA.put(DIORAMA_SCENES, JSON.stringify({ scenes, saved: new Date().toISOString() }), { httpMetadata: { contentType: "application/json" } });
+    return json({ ok: true, scenes });
   }
 
   // ── drawings ──
@@ -278,7 +312,7 @@ export async function backupToGitHub(env) {
     for (const [name, doc] of Object.entries(DOCS)) {
       const obj = await env.WATCH_MEDIA?.get(doc.live);
       if (!obj) continue;
-      const r = await putFile(doc.backup, new TextEncoder().encode(JSON.stringify(await obj.json(), null, 1) + "\n"), `Studio backup: ${name === "watch" ? "Watch & Sing library" : "reading lessons"}`);
+      const r = await putFile(doc.backup, new TextEncoder().encode(JSON.stringify(await obj.json(), null, 1) + "\n"), `Studio backup: ${name === "watch" ? "Watch & Sing library" : name === "fluency" ? "Read Together readings" : "reading lessons"}`);
       if (!r.same) out.commits++;
     }
     if (!env.CODES) return out;

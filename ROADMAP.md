@@ -15,6 +15,26 @@ voice; donations welcome; a paid Pro voice (natural Cloudflare voice) with an ac
 | Read Aloud | /read/ | 1–3 | shalone86/readaloud |
 | Articulate | /articulate/ (and articulate.shalonely.com, kept on purpose: a friend uses it) | All ages | shalone86/articulation |
 
+## Read Together (Dec 3, 2026, live)
+A parents-section page (`/read-together/`, not a game): a parent sits with a child who can read; 7 levels, ~20 readings each (sentences, paragraphs, little stories). Tap a stuck word: chunks; tap again: each sound, then the word. Tapped words come back until read cleanly 3 times. No stickers, scores or timer. Studio: Read Together (`content/reading/fluency.json`). **Later, maybe:** a words-per-minute timer for the parent; a Studio picker for the readings by word.
+
+## Direction Update: Consolidating Pico Parish into Angelio (Nov 2026)
+
+* **Sunsetting Standalone Pico Parish:** Pausing standalone PICO-8 pixel-art games, comics, and merch for Pico Parish to prevent double duty across separate art pipelines and focus on finishing Angelio for immediate family use.
+* **Unified 3D Voxel Pipeline:** Standardizing kids' content on Angelio's 3D voxel style (MagicaVoxel / Blender / Three.js), which bridges web games, videos, and future picture books or physical merch without rebuilding assets.
+* **San Pico Integration:**
+    * **Game Hub Concept:** Evolve the Angelio games page into a lightweight San Pico parish town map where tapping buildings launches specific activities (schoolhouse for math/grammar, church for saints/catechism, library for reading).
+    * **Saint of the Day Shorts:** Produce 1-minute Three.js voxel videos hosted by a parish character (e.g., Father Felix or Sister Sophia) using reusable town/chapel sets and personal voiceovers.
+* **Video Format Split:**
+    * **Lessons & Catechism Songs:** Full-screen personal intro/outro + selective picture-in-picture camera bubble during key teaching moments, dropping out during dense voxel action.
+    * **Saint of the Day Videos:** Character-hosted (no on-camera setup required) for fast, sustainable production.
+* **Back-Burner / Future:** Physical books, card games, and character plushies remain parked until the digital catalog and Angelio core suite are complete.
+
+## Next up (Nov 30, 2026, after he tests today's work)
+
+- **Fill every app up to 5th grade** where it stops short (Today's Lesson shows the gaps: Grammar and Spelling have no 4th–5th stages, Writing has no 5th). One app at a time, with "Meet …" intros where a new idea starts.
+- Then **blind-spot batch 2** (~30 smaller lesson-card fixes from the Nov 30 audit, plus short-i/short-o sentences in Letter Lane that use untaught words).
+
 ## Family voices (Nov 21, 2026)
 
 Family and friends record the lines every game says most (the 48 shared ones first; more per game if they like), and
@@ -127,8 +147,47 @@ comics and seasons are a welcome "bonus shelf", not required.
 generated art, some robot voice): Pico Parish pixel style throughout, his face in each one (the kids love it), East and West
 together, up to date. The old scripts are a head start. The video set is finished when every pillar lesson (~45) and every
 church history stop (~25) has its new video and quiz: about 70 in all. Old videos stay up until their new one replaces them;
-saints, popes and seasonal extras beyond that are a bonus shelf. Music stays open-ended.
+saints, popes and seasonal extras beyond that are a bonus shelf. Music stays open-ended beyond the 24-song Catechism Music Series below.
 - **Lesson Studio Procedural VFX (`workshop/video/`):** Reserve MagicaVoxel VFX marker hexes (e.g., flame tip, smoke/incense emitter) and render deterministic per-frame flickering radial candle glow, curling rising smoke puffs, and halo shimmer directly in `workshop/video/voxel-draw.js` and `Voxel.tsx` (zero external 3D software required).
+
+## Catechism Music Series (24 Songs)
+Companion songs paired with `workshop/plan/videos.yml` and procedural voxel music videos (`voxel-draw.js` / `Voxel.tsx`):
+
+### 1. The Creed — What We Believe (`believe`, 7 songs)
+Upbeat, storytelling-style tracks walking through salvation history:
+1. **Maker of Heaven and Earth** (`who-is-god`)
+2. **Three in One** (`what-is-the-trinity`)
+3. **Messengers & Warriors** (`what-are-angels`, `who-is-saint-michael-the-archangel`)
+4. **From Adam to Jesus** (`the-story-of-salvation`)
+5. **God Became Man** (`why-did-god-become-man`, `the-life-of-jesus`, `who-is-mary`)
+6. **Cross, Tomb & Sky** (`why-did-jesus-die-on-the-cross`, `what-is-the-resurrection-of-christ`, `what-is-the-ascension`)
+7. **Fire, One Church & Heaven** (`who-is-the-holy-spirit`, `what-is-the-church`, `why-are-there-bad-people-in-the-church`, `what-is-heaven`, `what-is-infallibility`)
+
+### 2. The Sacraments — How We Worship (`celebrate`, 6 songs)
+Concrete, visual voxel tracks (with East/West side-by-side and Schoolhouse Rock!-style list):
+8. **Water & Light** (`what-is-baptism`)
+9. **Bread & Wine** (`what-is-the-eucharist`, `what-happens-at-mass`)
+10. **Clean Slate** (`what-is-confession`)
+11. **The Other Four** (`what-is-confirmation`, `what-is-anointing-of-the-sick`, `what-is-marriage`, `what-is-holy-orders`)
+12. **Inside God's House** (`why-are-there-statues-and-paintings-in-churches`, `what-is-the-byzantine-rite`, `what-does-byzantine-mean`, `inside-a-byzantine-church`)
+13. **Seasons of the Year** (`what-is-advent`, `what-is-christmas`, `what-is-lent`, `what-is-holy-week`, `what-does-pascha-mean`)
+
+### 3. The Commandments & Beatitudes — How We Live (`live`, 5 songs)
+Call-and-response grooves and two-chord vamps:
+14. **Love God, Love Neighbor** (`what-is-the-golden-rule-moral-lesson`, `what-are-virtues`)
+15. **Ten Ways to Love** (`the-ten-commandments-loving-god`, `the-ten-commandments-loving-others`)
+16. **Sunday Is for Rest** (`when-and-why-should-we-stay-home-from-mass`)
+17. **Blessed Are...** (`what-are-the-beatitudes`)
+18. **Hands & Heart** (`what-are-the-works-of-mercy`, `what-is-penance`)
+
+### 4. Prayer — How We Talk to God (`pray`, 6 songs)
+Slower, melodic, lullaby-adjacent tracks for morning and bedtime routines:
+19. **Talking to God** (`an-introduction-to-prayer`, `what-is-vocal-prayer`, `why-should-we-make-the-sign-of-the-cross`, `the-sign-of-the-cross`)
+20. **Our Father** (`the-our-father`)
+21. **Hail Mary** (`the-hail-mary`)
+22. **Glory Be** (`the-glory-be`)
+23. **Beads & Breath** (`the-jesus-prayer`, `the-rosary`)
+24. **Morning & Night** (`morning-and-night-prayers`, `what-are-the-stations-of-the-cross`)
 
 **Church history, East and West, very short** (owner, Nov 18): one walk from Pentecost to today, joined to the salvation
 history timeline, so parents have it in one place. Fenced: about 25 stops, a couple per few centuries; each stop is one short
@@ -199,6 +258,38 @@ is the content, so they never need new levels.
    - **Core loop:** Keep bugs, birds, squirrels, and night critters off the fruit and veggies growing in the garden beds, orchard trees, and herb planters. Tap ripe produce matching Food Bank orders to harvest and auto-deliver (showing up to 2 courier monks at a time walking baskets down to the food bank wagon). Order rewards decay toward 0 and then tick negative points if kept waiting.
    - **4 timed stages (0:45 each) + Endless Harvest:** (1) *The Garden* (vegetable beds only), (2) *The Orchard* (adds fruit trees), (3) *The Herb Garden* (adds herbs to pick & protect), (4) *Night Vigil* (protects all food types at night; no picking or delivery; `1★` just for playing, `250 / 425` for `2★ / 3★`), plus (5) **Endless Harvest** (opens with 2★ on *The Garden*; `500 / 1600` for `2★ / 3★`: more bugs and critters arrive every 30 seconds until the eaten-produce meter fills at `maxEaten: 10`).
    - **Starters & 4 unlockable gardeners (2 monks, 2 nuns):** Choose **Brother Gardener** or **Sister Gardener** starters (reusing shared `monk` / `nun` models), plus **Brother Bug-Shooer** (auto-shoos bugs), **Sister Double Harvest** (1 tap = 2 items), **Brother Patient** (orders stay fresh longer before losing points), and **Sister Green Thumb** (crops ripen and regrow faster), pickable on home and finish screens.
+9. **Procession!** **v1 live at angelio.org/procession/** (`apps/procession/`, ported from PICO-8 `carts/procession.p8`):
+   - **Core loop + touch steering:** Walk ahead of the parish procession to patch potholes, light street lamps, mend broken bridges, and wave cars, people, pups, and trucks off the road — OR tap `◀ ▶` / swipe the bottom lane bar (`Q`/`E` keys) to steer the procession cleanly across 3 lanes around single-lane trouble!
+   - **5 routes & 5 unlockable crew:** *Parish Town*, *Market Day*, *River Crossing* (Washed-Out Bridge boss), *Candlelight Vigil* (night + wind gusts), and endless *Feast Procession* (rotating 60s stretches + all 4 bosses), plus Sacristan, Hospitality, Groundskeeper, Choir Director, and Monsignor.
+   - **16 upgrades & 4 synergies:** Full pick-1-of-3 roguelite pool (*Thurifer*, *The Angelus*, *Parish Council*, *Aspergillum*), `byStars: true` voxel stickers + Parish Bells + Today's Challenge (`+25 🔔`).
+   - **8-game Angelio finish line (decided Nov 27, 2026):** Live (6): Candle Rack, Mass Usher, Monastery Porter, Saints Match, Garden Givers, Procession! Final 2 coming soon: **Parish Kitchen** (recipe orders) and **Bell Tower** (rhythm chimes, no voice recordings needed).
+**Art rule for every game (owner, Nov 30, 2026):** voxel **characters are always his own** (people, priests,
+monks, nuns, the players): never generated. **Props, animals and buildings may be procedural** (made in code), but each one
+goes on his Drawings checklist (angelio.org/studio/draw/) with a downloadable .vox, so he can tweak or replace it; his
+upload always wins over the procedural one.
+
+**Next after the character art: outfits (owner, Nov 30, 2026).** Revisit Crossy Road style outfit changes: skins for the
+player characters in the games (unlocked with bells or stars), for more replayability than the Voxel Diorama alone. First
+he finishes all the character art the games need; outfits come after. Per game (his plan):
+- **Skins on the player:** the new bell game (replacing Choir), Procession, Garden Givers, Mass Usher and Saints Cooking,
+  where you see your character.
+- **Decorations instead:**
+  - **Monastery Porter:** garden pieces you pick to sit near you at the gate (bushes, flowers…).
+  - **Candle Rack:** statue choices in the Roman church and icon choices on the Byzantine iconostasis.
+- **Bells vs. skins (decided Nov 30, 2026):** they don't compete. **Bells buy diorama things** (the Prize Box);
+  **skins are earned by playing that game** (stars or milestones, e.g. 3 stars on every stage, 100 families seated), never bought.
+
+**Voxel Diorama: a toy box, not a game (ideas, Nov 30, 2026).** His kids love Sticker World as it is, so first watch whether
+they go back to the diorama on their own; if they still pick Sticker World, do only the first two below and let Prize Boxes
+also give Sticker World stickers (bells feed what they already love). Ideas, from why artists make dioramas (a story frozen
+in one moment, light, showing it off):
+- **Nativity scene** (the crèche, the classic Catholic diorama): set up your own manger scene; later an Easter garden and saints' stories.
+- **Day and night:** a time-of-day slider; candles and lanterns kids place glow at night.
+- **Seasons:** snow at Christmas, flowers at Easter, the liturgical colors, changing through the year.
+- **Posing and little stories:** turn characters to face each other, give one a speech bubble.
+- **Photo mode:** hide the buttons, zoom, snap a picture to keep.
+- **Tap to bring it alive:** the bell rings, a sheep baas, the fountain splashes.
+
 **Games page (Nov 22, 2026): angelio.org/games/** ("🎮 Games" in the top menu; a banner on the home page). Every
 app in the "games" group of hub/public/js/apps.js, with your best score and stars, and the coming-soon games; it can be
 added to a phone's home screen as "Angelio Games". **Parish Map (confirmed Nov 24, 2026):** turn `/games/` into a living
@@ -214,7 +305,7 @@ collection while giving every game "one more run" depth without heavy downloads:
 
 **2D Sticker World & 3D Voxel Room (confirmed Nov 24, 2026):** Keep **two separate places** rather than replacing the 2D board:
 - **2D Sticker World (`/stickers/`):** Keep as a dedicated 2D sticker playground (kids love placing flat stickers) and expand it with **more playset stages** and **even more stickers**.
-- **3D Voxel Diorama & Prize Box (live Nov 26, 2026 at `/games/diorama/`):** Kids earn **Parish Bells (🔔)** across all 5 arcade games (`25 / 40 / 60` + `+25` Today's Challenge bonus) to open zero-duplicate **Prize Boxes** (`100 🔔`, plus 1 free Welcome Box) unlocking **30 3D figurines and church/garden props** to arrange freely (unlimited copies) across **Chapel, Monastery Garden, and Courtyard** 8×8 tabletop scenes.
+- **3D Voxel Diorama & Prize Box (live Nov 26, 2026 at `/games/diorama/` + Studio editor at `/studio/diorama/`):** Kids earn **Parish Bells (🔔)** across all 5 arcade games (`25 / 40 / 60` + `+25` Today's Challenge bonus) to open zero-duplicate **Prize Boxes** (`100 🔔`, plus 1 free Welcome Box) unlocking **30 figurines/props** and **14 unlockable worlds** (Chapel free + Garden, Courtyard, Byzantine, Meadow, Hall, Christmas, Hilltop Shrine, The Moon, Clouds, Woodland Cabin, Sunny Suburb, Mount Fuji, Islands). Studio Drawings checklist includes all backdrop `.vox` items (`80 × 12 × 28` 1:1 guide) and Studio's Diorama Scene Editor publishes new worlds straight to the live site.
 - **Collectible Tiers & Watch & Sing Rewards (Nov 24, 2026):** Learning games award 2D stickers (`art:` / emoji); the 5 arcade games now award 3D voxel stickers (`vox:`, 18 isometric SVGs baked from `art/vox/` via `tools/vox-stickers.mjs` as the genesis of the Voxel Desk). For **Watch & Sing** songs and videos (planned):
   - **Stained-glass medallions (`glass:`):** glowing stained-glass stickers tied to songs and videos.
   - **Video desk icons / figurines:** topic-based collectibles for each video — either designed in MagicaVoxel (`.vox`, serving double duty as both baked 2D Sticker World stickers and real 3D figurines that sit on the **3D Voxel Desk**) or generated as topic SVGs.
@@ -358,18 +449,19 @@ wherever a sound is marked `{{tuh}}` in spoken text (kit `tts.js` → `setClips`
   Read Aloud (short vowels, -ck/ll/ss/ff, sh/ch/th, blends, magic e, vowel teams, bossy r, endings), plus suffix
   rules (drop e, double, y → i, f → ves), silent letters, ABC order, and **My Words** (weekly school lists a
   parent types in). Next: guide words, homophones (their/there), sentences read aloud for each word.
-- ~~**Writing skills**~~ (1–4, built Nov 26, 2026 in `apps/write/`, `angelio.org/write/`, ready to deploy): 21 levels
-  across Grades 1–4 — complete sentences, building/finishing/expanding/combining sentences, fixing run-ons,
-  beginning/middle/end, how-to steps, friendly letters & envelopes, topic/closing sentences, "what doesn't belong",
-  transitions, fact vs. opinion + reasons, ordering paragraphs, "show don't tell", summaries, and editing drafts.
+- ~~**Writing skills**~~ (1–4, live Nov 26, 2026 in `apps/write/`, `angelio.org/write/`): 29 levels across Grades 1–4
+  (21 concept/sentence/paragraph/letter levels + 8 dedicated `⌨️ Write` QWERTY keyboard levels with glowing beginner hints,
+  draft editing in place, and a live Grade 3–4 Writer's Checklist) — complete sentences, building/finishing/expanding/combining
+  sentences, fixing run-ons, beginning/middle/end, how-to steps, friendly letters & envelopes, topic/closing sentences,
+  "what doesn't belong", transitions, fact vs. opinion + reasons, ordering paragraphs, "show don't tell", summaries, and editing drafts.
 - ~~**Fractions**~~: live as **Fraction Feast** (angelio.org/fractions/). Next ideas: animate equivalent fractions (cut each half into 2 → 4 quarters), fractions greater than 1, grade 4.
 - **Multiplication & division beyond Doubles** (folded into **Doubles**, G4–5 cap): arrays → area model, dealing into groups, remainders.
-- **Measurement, Time & Money** (K–3, optional G4–5 — expands A8 into 4 tabs): drag a ruler to measure (start at 0, not at the end!), inches and
-  centimeters, longer/shorter; liquids: pour between cups and jugs to compare and measure capacity (cups,
-  quarts, liters); weight on a balance scale; clocks, elapsed time & calendars; money (coins, bills, making change); and charts & graphs (tallies, picture/bar graphs, line plots).
-- **Maps, Grids & Geometry** (K–3, optional G4–5 — expands A7): left/right/above/below, follow directions on a grid ("3 steps right, 2 up"), find
-  things by row and column (A3, B5), simple coordinates / `(x, y)` coordinate plane, map key and compass rose (N, S, E, W), plus lines, angles, polygons, symmetry, and (G5) unit-cube volume.
-  Pairs well with the history apps' maps later.
+- ~~**Measurement, Time & Money**~~ (K–5, built Nov 28, 2026 in `apps/measure/`, `angelio.org/measure/`, ready to deploy): 23 levels across Grades K–5 (18 core levels + 5 Montessori-style concept introductions before coins, clocks, rulers starting at `0`, liquids/mass, and unit conversions), plus animated **🎬 Watch how** demos and K–1 answer audio previews — draggable align-to-`0` ruler (`in`, `¼`/`½`/`¾` in, `cm`), spinning analog clock (`:00`, `:30`, 5 min, exact min, elapsed time, schedules), US coins & bills (`build-money` & making change), tilting balance scale, pouring liquid pitchers (`cups/pt/qt/gal`, `mL/L`), perimeter & area grids, calendars, tally/picture/bar graphs, and fractional (`⅛`/`¼`/`½`) line plots.
+- ~~**Maps, Grids & Geometry**~~ (K–5, built Nov 27, 2026 in `apps/maps/`, `angelio.org/maps/`, ready to deploy): 23 levels across Grades K–5 (18 core levels + 5 Montessori-style concept introductions before polygons, lines, angles, quadrilaterals, and protractors), plus animated **🎬 Watch how** problem walkthroughs on every level and K–1 answer audio previews —
+  position words (`Find the picture left of the kitten`), grid step paths, sides & corners, Match/No match symmetry + lines of symmetry, town/parish map keys, grid addresses (`A3`, `B4`),
+  compass rose (`The School is ___ of the Bakery`) & block scale (exit-edge dashed trail starting past the start square), polygons, varied-prompt mirror grid, points/segments/rays/lines,
+  angles with Corner Tester, quadrilaterals, reading & plotting Quadrant I `(x, y)` coordinates, protractors & missing angles,
+  and 3D unit-cube volume (`L × W × H` + interactive layer builder). Pairs well with the history apps' maps later.
 - **Catholic history**: saints, the early Church, councils and great moments on drag-and-drop timelines; maps of missions and pilgrimages.
 - **World history**: build timelines and maps yourself (drag events, place civilizations), memory games.
 - **U.S. history**: interactive maps and timelines from the first peoples to today.
@@ -420,26 +512,26 @@ Topics only: we write all our own sentences, pictures and wording.
 
 Reviewed against PreK–5 Math & ELA scopes (IXL PreK–Grade 5). Core rule: **zero new Reading/Writing tiles** (stay at 6: the 4 live + Spelling and Writing Skills already on the hub) and **at most 2 new Math tiles** (Measurement and Maps & Grids already on the roadmap, making 6 Math tiles total). Drop standalone *Word Workshop*, *Comprehension*, *Geometry*, and *Multiplication 3–4* app ideas by folding them into existing apps.
 
-Ship **PreK–3 essentials first** as the v1.0 finish line; treat the **Grade 4–5 cap** as optional final levels inside the same apps (never new apps).
+**All learning apps extend through Grades 4–5 (owner note, Nov 27, 2026):** Rather than leaving Grades 4–5 as an optional maybe-later extra, extend all existing K–3/1–4 learning apps (`Regroup!`, `Doubles`, `Fraction Feast`, `Read Aloud`, `Grammar!`, `Spelling`, `Writing Skills` → Grade 5) and finish **Measurement, Time & Money** through Grade 5 as well, keeping each subject inside the existing 6-tile footprint (never new apps).
 
 ### Math (6 tiles total)
 - **PreK Math** (was Snap & Split) *(PreK → PreK–K)*: Add **count to 20 / teen numbers**, **Make 10 & bridge to 20** (two ten-frames), **3D solid shapes**, **sides & corners**, and **position words**.
-- **Regroup!** *(1–3, optional G4–5)*: Add **compare (`< > =`) & order**, **even/odd**, **rounding (10/100)**, and **word problems**. *(G4–5 cap: a **Decimals** world using the same colored trading lanes.)*
-- **Doubles** *(1–3, optional G4–5)*: Add **`×0, 1, 3, 6, 7, 8, 9` strategy levels** (facts to 12), **Area & Perimeter** on the existing array grid, and **word problems**. *(G4–5 cap: area-model multi-digit ×, division with remainders, factors/primes, order of operations.)*
-- **Fraction Feast** *(1–3, optional G4–5)*: Add **fractions = whole numbers** and ordering. *(G4–5 cap: mixed numbers / fractions > 1, add/subtract fractions, multiply fractions, fractions ↔ decimals.)*
-- **Measurement, Time & Money** *(K–3, optional G4–5 — expands planned A8 into 4 tabs)*:
+- **Regroup!** *(1–3 → extend to 4–5)*: Add **compare (`< > =`) & order**, **even/odd**, **rounding (10/100)**, and **word problems**, plus **G4–5 cap** (**Decimals** world using the same colored trading lanes, multi-digit arithmetic).
+- **Doubles** *(1–3 → extend to 4–5)*: Add **`×0, 1, 3, 6, 7, 8, 9` strategy levels** (facts to 12), **Area & Perimeter** on the existing array grid, and **word problems**, plus **G4–5 cap** (area-model multi-digit ×, division with remainders, factors/primes, order of operations).
+- **Fraction Feast** *(1–3 → extend to 4–5)*: Add **fractions = whole numbers** and ordering, plus **G4–5 cap** (mixed numbers / fractions > 1, add/subtract fractions, multiply fractions, fractions ↔ decimals).
+- **Measurement, Time & Money** *(K–5 — expands planned A8 into 4 tabs)*:
   1. **Rulers, Weight & Volume** *(+ G4–5 unit conversions)*
   2. **Clocks, Elapsed Time & Calendars**
   3. **Money** *(coins, bills, counting, making change)*
   4. **Charts & Graphs** *(tallies, picture/bar graphs, line plots; G4–5 mean/median/mode)*
-- **Maps, Grids & Geometry** *(K–3, optional G4–5 — expands planned A7)*: Directions, grids, compass rose, plus **lines, angles, polygons & symmetry**. *(G4–5 cap: `(x, y)` coordinate plane and unit-cube volume.)*
+- **Maps, Grids & Geometry** *(K–5, built Nov 27, 2026 in `apps/maps/`, ready to deploy)*: Directions, grid paths & addresses, compass rose & block scale, polygons, mirror grid & lines of symmetry, points/segments/rays/lines, angles (+ Corner Tester), quadrilaterals, Quadrant I `(x, y)` coordinates, protractors & missing angles, and 3D unit-cube volume.
 
 ### Reading & Writing (6 tiles total — no new tiles)
 - **Letter Lane** *(PreK–K)*: Add **Sight / Heart words**, **ending & middle sounds**, **Swap-a-Sound** (phoneme manipulation), **confused letters** (`b/d`, `p/q`), **vowels vs. consonants**, and `wh/qu/x` + `-ff/-ll/-ss/-zz`.
 - **Read Aloud** *(1–3, optional G4–5)*: Add **Sight / Heart words** (G1–2), **open vs. closed syllables**, **Short Stories with comprehension questions** (4–6 graded stories per grade covering sequence, main idea, character/setting, cause/effect, inference; G4–5 theme/POV/author's purpose), and **Word Meaning** (synonyms/antonyms, context clues, affix meanings; G4–5 Greek/Latin roots & similes/idioms).
 - **Grammar!** *(1–3, optional G4–5)*: Add **Proofreading marks** *(next up)*, **run-ons**, **4 sentence types**, **subject & predicate**, **helping/linking verbs & future tense**, **confused homophones** (`to/too/two`, `there/their/they're`, `your/you're`, `its/it's`), and **abbreviations/titles**. *(G4–5 cap: 6 compact levels — compound/complex sentences, prepositional phrases, progressive/perfect/modal verbs, reflexive/relative pronouns, adj vs. adv, title formatting.)*
 - **Spelling** *(built Nov 26, 2026 in `apps/spell/`, ready to deploy)*: Phonics-order spelling + parent lists + **suffix spelling rules** (drop `e`, double consonant, `y → i`, `-f/-fe`) + **ABC order** *(next: guide words)*.
-- **Writing Skills** *(built Nov 26, 2026 in `apps/write/`, ready to deploy)*: Sentence building/expanding/combining, paragraph ordering + **"doesn't belong"**, **topic & concluding sentences**, transitions, **fact vs. opinion + reasons**, friendly letters & envelopes. *(G4 cap: show don't tell, short summarizing, editing.)*
+- **Writing Skills** *(live Nov 26, 2026 in `apps/write/`, `angelio.org/write/`, 29 levels)*: Sentence building/expanding/combining, scaffolded QWERTY typing (`⌨️ Write` track across Grades 1–4), paragraph ordering + **"doesn't belong"**, **topic & concluding sentences**, transitions, **fact vs. opinion + reasons**, friendly letters & envelopes. *(G4 cap: show don't tell, short summarizing, in-place draft editing & open-ended checklist writing.)*
 - **Articulate**: Keep as-is.
 
 ### Explicitly Out (to prevent bloat)

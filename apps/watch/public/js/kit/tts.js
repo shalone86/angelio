@@ -7,7 +7,7 @@
 // - One <audio> element is reused, and every playback promise settles (ended, paused, error or
 //   timeout), so a failed clip can never block the game.
 
-import { settings } from "./store.js";
+import { settings, setSetting } from "./store.js";
 import { numberToWords } from "./speech.js";
 import { health, serverTts } from "./api.js";
 
@@ -16,13 +16,121 @@ const player = typeof Audio !== "undefined" ? new Audio() : null;
 let playId = 0;
 let utterance; // Chrome drops events for garbage-collected utterances
 
+export const CUTOFF_MUTE_LIMIT = 5;
+
+/** Tracks consecutive interrupted lines so fast readers auto-mute instead of stacking cut-off voice clips. */
+export function createCutoffTracker({ limit = CUTOFF_MUTE_LIMIT, minElapsedMs = 150, windowMs = 45000 } = {}) {
+  let active = false;
+  let startedAt = 0;
+  let streak = 0;
+  let lastCutAt = 0;
+
+  return {
+    onStart(now = Date.now()) {
+      active = true;
+      startedAt = now;
+    },
+    onFinish() {
+      active = false;
+      streak = 0;
+      lastCutAt = 0;
+    },
+    onStop({ count = true, now = Date.now() } = {}) {
+      if (!active) return { cutoff: false, streak, muted: false };
+      active = false;
+      if (!count) return { cutoff: false, streak, muted: false };
+      if (now - startedAt < minElapsedMs) return { cutoff: false, streak, muted: false };
+      if (lastCutAt && now - lastCutAt > windowMs) streak = 0;
+      streak += 1;
+      lastCutAt = now;
+      if (streak >= limit) {
+        streak = 0;
+        lastCutAt = 0;
+        return { cutoff: true, streak: limit, muted: true };
+      }
+      return { cutoff: true, streak, muted: false };
+    },
+    reset() {
+      active = false;
+      streak = 0;
+      lastCutAt = 0;
+    },
+    getStreak() {
+      return streak;
+    },
+  };
+}
+
+const cutoffs = createCutoffTracker();
+let autoMuted = false;
+// A kid who turns the voice back on after it paused itself wants it: no more auto-pauses until they leave
+// this game (a page reload or another app starts fresh). Moving between levels keeps it.
+let keptOn = false;
+
+export const isAutoMuted = () => autoMuted;
+export const isVoiceKeptOn = () => keptOn;
+
+/** Call when the kid taps the voice button on. If the voice had paused itself, it now stays on for the rest of the game. */
+export function voiceTurnedOnByKid() {
+  if (autoMuted) keptOn = true;
+  return keptOn;
+}
+
+/** Forget the kid's "keep it on" (tests, or a fresh game). */
+export function forgetVoiceKeptOn() {
+  keptOn = false;
+}
+export const isVoiceActive = () => Boolean(settings().readAloud && !autoMuted);
+
+function syncVoiceButtons() {
+  if (typeof document === "undefined") return;
+  const active = isVoiceActive();
+  document.querySelectorAll("[data-voice]").forEach((b) => b.setAttribute("aria-pressed", String(active)));
+}
+
+export function resetCutoffs() {
+  autoMuted = false;
+  cutoffs.reset();
+  syncVoiceButtons();
+}
+
+/** Clear temporary 5-cutoff auto-mute when entering a new game/level without touching saved manual mute. */
+export function clearAutoMute() {
+  cutoffs.reset();
+  if (!autoMuted) return false;
+  autoMuted = false;
+  syncVoiceButtons();
+  if (typeof window !== "undefined" && typeof CustomEvent !== "undefined") {
+    window.dispatchEvent(new CustomEvent("angelio:voice-auto-unmuted"));
+  }
+  return true;
+}
+
+if (typeof window !== "undefined") {
+  window.addEventListener("hashchange", () => clearAutoMute());
+}
+
+function autoMuteVoice() {
+  autoMuted = true;
+  syncVoiceButtons();
+  if (typeof window !== "undefined" && typeof CustomEvent !== "undefined") {
+    window.dispatchEvent(new CustomEvent("angelio:voice-auto-muted"));
+  }
+}
+
 export function browserVoices() {
   if (typeof speechSynthesis === "undefined") return [];
   return speechSynthesis.getVoices().filter((v) => v.lang?.toLowerCase().startsWith("en"));
 }
 
+// Offline (a plane, a long drive), only the device's own voices can speak: the online ones ("Google …", some
+// "natural" voices) say nothing without the internet.
+const offline = () => typeof navigator !== "undefined" && navigator.onLine === false;
+
 function pickVoice() {
-  const voices = browserVoices();
+  const all = browserVoices();
+  const local = all.filter((v) => v.localService !== false);
+  const voices = offline() && local.length ? local : all;
   return voices.find((v) => v.name === settings().browserVoice)
     ?? voices.find((v) => /en[-_]US/i.test(v.lang) && /natural|neural|enhanced|premium|google|samantha/i.test(v.name))
     ?? voices.find((v) => /en[-_]US/i.test(v.lang)) ?? voices[0] ?? null;
@@ -35,7 +143,7 @@ let serverFailedAt = 0;
 
 async function useServer() {
   const src = settings().ttsSource;
-  if (src === "browser") return false;
+  if (src === "browser" || offline()) return false;
   if (Date.now() - serverFailedAt < RETRY_SERVER_MS) return false;
   if (src === "server") return true;
   return !!(await health()).tts;
@@ -51,10 +159,16 @@ function serverUrl(text, voice) {
   return cache.get(key);
 }
 
-export function stop() {
+export function stop({ count = true } = {}) {
   playId++;
   if (player && !player.paused) player.pause();
   if (typeof speechSynthesis !== "undefined" && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
+  if (count && isVoiceActive() && !keptOn) {
+    const res = cutoffs.onStop({ count: true });
+    if (res.muted) autoMuteVoice();
+  } else {
+    cutoffs.onStop({ count: false });
+  }
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -244,7 +358,7 @@ export function preload(texts) {
   const worker = async () => {
     while (queue.length && failures < 3) {
       const text = queue.shift();
-      if (!settings().readAloud || !(await useServer())) return;
+      if (!isVoiceActive() || !(await useServer())) return;
       try { await serverUrl(text, settings().voice); } catch { failures++; }
     }
   };
@@ -268,14 +382,23 @@ export async function whenQuiet() {
 
 async function speakNow(raw, { force = false, rate: speed = 1 } = {}) {
   const text = cleanText(raw);
-  if (!text || (!settings().readAloud && !force)) return;
-  stop();
+  if (!text || (!isVoiceActive() && !force)) return;
+  if (force) {
+    cutoffs.reset();
+    stop({ count: false });
+  } else {
+    stop({ count: true });
+    if (!isVoiceActive()) return;
+    cutoffs.onStart();
+  }
   const id = playId;
   const rate = (settings().slow ? 0.8 : 1) * speed;
   try {
     if (player && (await useServer())) {
       try {
-        return await playPieces(text, rate, id, true);
+        await playPieces(text, rate, id, true);
+        if (!force && id === playId) cutoffs.onFinish();
+        return;
       } catch (e) {
         if (!/play/i.test(String(e?.message))) serverFailedAt = Date.now();
         if (id !== playId) return;
@@ -283,6 +406,7 @@ async function speakNow(raw, { force = false, rate: speed = 1 } = {}) {
       }
     }
     await playPieces(text, rate, id, false);
+    if (!force && id === playId) cutoffs.onFinish();
   } catch (e) { console.warn(e); }
 }
 

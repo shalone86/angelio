@@ -1,0 +1,170 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { ORNAMENTS, ORNAMENT_IDS, STORY, jesseDay, cleanSave, waiting, openNext, hang, statusLine } from "../public/js/jesse-tree.js";
+import { buildOrnament, buildBox, buildTree, buildJesse, JESSE_ITEMS, jesseSlug } from "../public/js/jesse-models.js";
+import { CHECKLISTS } from "../public/js/art-content.js";
+import { writeVox } from "../public/js/voxwrite.js";
+import { readVox, MAX_VOX_BYTES } from "../public/js/vox.js";
+import { SCENES, CAST_ITEMS, castSlug, buildPiece, buildGround, sceneProps } from "../public/js/jesse-scenes.js";
+import { lineId, narration, sentences, clipUrl, jesseLines } from "../public/js/jesse-voice.js";
+import { lineId as kitLineId } from "../../kit/tts.js";
+import fs from "node:fs";
+
+test("the sheet's 28 ornaments, in order, each with a reading and a line to read aloud", () => {
+  assert.equal(ORNAMENTS.length, 28);
+  assert.equal(new Set(ORNAMENT_IDS).size, 28);
+  assert.equal(ORNAMENT_IDS[0], "creation");
+  assert.equal(ORNAMENT_IDS.at(-1), "nativity");
+  for (const o of ORNAMENTS) {
+    assert.match(o.id, /^[a-z]+(-[a-z]+)*$/);
+    assert.ok(o.name && o.ref && o.line.length > 10, o.id);
+    assert.match(o.jesus, /Jesus|Savior/, `${o.id} says how it points to Jesus`);
+  }
+  assert.match(STORY, /one big story, from Creation to the birth of Jesus/);
+});
+
+test("Advent 2026: day 1 is Sunday Nov 29, one box a day, every box left opens on Dec 24", () => {
+  assert.deepEqual(jesseDay("2026-11-28"), { show: false, season: "off", year: null, day: null, due: 0 });
+  assert.deepEqual(jesseDay("2026-11-29"), { show: true, season: "advent", year: 2026, day: 1, due: 1 });
+  assert.deepEqual(jesseDay("2026-12-03"), { show: true, season: "advent", year: 2026, day: 5, due: 5 });
+  assert.equal(jesseDay("2026-12-06").due, 8); // Moses on the second Sunday, as on the sheet
+  assert.equal(ORNAMENTS[7].id, "moses");
+  assert.equal(jesseDay("2026-12-23").due, 25);
+  assert.deepEqual(jesseDay("2026-12-24"), { show: true, season: "advent", year: 2026, day: 26, due: 28 });
+  assert.deepEqual(jesseDay("2026-12-25"), { show: true, season: "christmas", year: 2026, day: null, due: 28 });
+});
+
+test("the tree stays up through the Baptism of the Lord, counted as the Advent before it", () => {
+  const jan = jesseDay("2027-01-05");
+  assert.equal(jan.show, true); assert.equal(jan.year, 2026); assert.equal(jan.due, 28);
+  assert.equal(jesseDay("2027-02-01").show, false);
+  assert.equal(jesseDay("2026-07-04").show, false);
+  assert.equal(jesseDay("not a date").show, false);
+  assert.equal(jesseDay("2026-02-30").show, false);
+});
+
+test("boxes open in order, nothing is skipped, and a save only keeps what is real", () => {
+  let s = cleanSave(null, 2026);
+  assert.deepEqual(s, { year: 2026, opened: [], placed: {} });
+  assert.equal(waiting(s, 3).length, 3);
+  let r = openNext(s, 3); s = r.save;
+  assert.equal(r.ornament.id, "creation");
+  r = openNext(s, 3); s = r.save; assert.equal(r.ornament.id, "adam-eve");
+  s = hang(s, "creation", [1.234, 20, 3]);
+  assert.deepEqual(s.placed.creation, [1.23, 20, 3]);
+  assert.equal(hang(s, "noah", [0, 0, 0]), s, "an unopened ornament can't be hung");
+  assert.equal(statusLine(jesseDay("2026-11-30"), s), "Day 2 of Advent.");
+  assert.equal(statusLine(jesseDay("2026-12-01"), s), "Day 3 of Advent. A box is waiting for you!");
+  s = openNext(s, 3).save;
+  assert.equal(openNext(s, 3).ornament, null, "no box before its day");
+  const back = cleanSave(JSON.parse(JSON.stringify({ ...s, opened: [...s.opened, "made-up"], placed: { ...s.placed, noah: [1, 2, 3], adam: "x" } })), 2026);
+  assert.deepEqual(back.opened, ["creation", "adam-eve", "noah"]);
+  assert.deepEqual(Object.keys(back.placed), ["creation", "noah"], "a bad spot is dropped");
+  assert.deepEqual(cleanSave(s, 2027).opened, [], "a new Advent starts a new tree");
+  assert.equal(statusLine(jesseDay("2026-12-26"), { year: 2026, opened: ORNAMENT_IDS, placed: {} }), "Merry Christmas! Your Jesse Tree is finished.");
+});
+
+/** A model fits its size, has real colors, fits a .vox palette and reads back the same. */
+function checkModel(name, m, max) {
+  assert.ok(m.voxels.length > 20, `${name} has something in it`);
+  assert.ok(m.size.every((n) => n >= 1 && n <= max), `${name} size ${m.size}`);
+  assert.ok(new Set(m.voxels.map((v) => v[3])).size <= 255, `${name} fits a .vox palette`);
+  for (const [x, y, z, c] of m.voxels) {
+    assert.ok(x >= 0 && y >= 0 && z >= 0 && x < m.size[0] && y < m.size[1] && z < m.size[2], `${name} voxel ${x},${y},${z} inside ${m.size}`);
+    assert.match(c, /^#[0-9a-f]{6}$/i);
+  }
+  const bytes = writeVox(m.size, m.voxels);
+  assert.ok(bytes.length < MAX_VOX_BYTES);
+  const f = readVox(bytes).frames[0];
+  assert.deepEqual(f.size, m.size);
+  assert.equal(f.voxels.length, m.voxels.length);
+}
+
+test("every ornament, the box and the olive tree are good .vox models", () => {
+  for (const id of ORNAMENT_IDS) {
+    const m = buildOrnament(id);
+    checkModel(id, m, 24);
+    assert.equal(m.size[0], 16); assert.equal(m.size[1], 16);
+  }
+  const { base, lid } = buildBox();
+  checkModel("box", base, 16); checkModel("box-lid", lid, 16);
+  checkModel("olive-tree", buildTree(), 48);
+  assert.equal(buildOrnament("not-one"), null);
+  assert.equal(buildJesse("olive-tree").voxels.length, buildTree().voxels.length);
+});
+
+test("the Jesse Tree group on his Drawings checklist: the tree, the box, its lid and the 28 ornaments, each to download", () => {
+  const group = CHECKLISTS.find((l) => l.id === "jesse-tree");
+  assert.ok(group);
+  assert.equal(group.items, JESSE_ITEMS);
+  assert.deepEqual(group.items.map((i) => i.slug), ["jesse-olive-tree", "jesse-box", "jesse-box-lid", ...ORNAMENT_IDS.map(jesseSlug)]);
+  for (const i of group.items) {
+    assert.match(i.download, /^jesse:[a-z-]+$/);
+    assert.ok(buildJesse(i.download.slice(6)), i.slug);
+    assert.match(i.note, /Props only/);
+  }
+  assert.match(group.note, /never a person/);
+});
+
+test("props only: no ornament is a person (his rule: characters are only ever his)", () => {
+  for (const f of ["jesse-models.js", "jesse-scenes.js", "jesse-play.js"]) {
+    const src = fs.readFileSync(new URL(`../public/js/${f}`, import.meta.url), "utf8");
+    assert.doesNotMatch(src, /\b(face|skin|hair|eyes|person|figure)\s*[:=(]/i, f);
+    assert.doesNotMatch(src, /from\s+["'][^"']*(people|kids-card|characters)/, f);
+  }
+});
+
+test("a story scene for every day: its pieces are good models, people only as spots for his own", () => {
+  assert.deepEqual(Object.keys(SCENES).sort(), [...ORNAMENT_IDS].sort());
+  const seen = new Set();
+  for (const id of ORNAMENT_IDS) {
+    const S = SCENES[id];
+    assert.equal(S.sky.length, 2); assert.ok(["push", "orbit", "rise", "pan"].includes(S.cam), id);
+    checkModel(`${id} ground`, buildGround(S.ground), 48);
+    for (const p of sceneProps(id)) {
+      if (seen.has(p.name)) continue; seen.add(p.name);
+      checkModel(`${id} ${p.name}`, buildPiece(p.name), 48);
+    }
+    for (const f of S.fx) assert.ok(["stars", "light", "glow", "sparkle", "rain", "fire", "dust", "notes", "smoke", "climb"].includes(f.kind), `${id} ${f.kind}`);
+    for (const c of S.cast) { assert.match(castSlug(id, c.role), /^jesse-cast-\d\d-[a-z]+$/); assert.equal(c.at.length, 2); }
+  }
+  assert.equal(castSlug("creation", "x"), "jesse-cast-01-x");
+  assert.equal(castSlug("nativity", "mary"), "jesse-cast-28-mary");
+  const group = CHECKLISTS.find((l) => l.id === "jesse-cast");
+  assert.equal(group.items, CAST_ITEMS);
+  assert.equal(CAST_ITEMS.length, ORNAMENT_IDS.reduce((n, id) => n + SCENES[id].cast.length, 0));
+  assert.equal(new Set(CAST_ITEMS.map((i) => i.slug)).size, CAST_ITEMS.length);
+});
+
+test("the narrator: the family's recordings by the same line ids as the games, Mom then Dad, then the computer voice", () => {
+  for (const t of ["Abraham.", STORY, "Mary said yes to God: let it be done to me according to your word."]) assert.equal(lineId(t), kitLineId(t));
+  const o = ORNAMENTS.find((x) => x.id === "noah");
+  assert.equal(narration(o), `Noah. ${o.line} ${o.jesus}`);
+  assert.ok(narration(o, { story: true }).startsWith(STORY));
+  assert.deepEqual(sentences("Noah. Two by two! Yes?"), ["Noah.", "Two by two!", "Yes?"]);
+  const index = { f: { [lineId("Noah.")]: 3 }, m: { [lineId("Noah.")]: 5, [lineId("Two by two!")]: 1 }, "v-gran": { [lineId("Noah.")]: 9 } };
+  assert.equal(clipUrl(index, "Noah.", "m"), `/api/clip?set=m&id=${lineId("Noah.")}&v=5`);
+  assert.equal(clipUrl(index, "Noah.", "v-gran", "abc"), `/api/clip?set=v-gran&id=${lineId("Noah.")}&v=9&code=abc`);
+  assert.equal(clipUrl(index, "Two by two!", "v-gran"), `/api/clip?set=m&id=${lineId("Two by two!")}&v=1`, "Dad reads what Gran didn't record");
+  assert.equal(clipUrl(index, "Noah.", "robot"), null);
+  assert.equal(clipUrl(index, "Not recorded.", "f"), null);
+});
+
+test("every sentence the Jesse Tree says is on the recording list (admin/lines.json, group Jesse Tree)", () => {
+  const lines = JSON.parse(fs.readFileSync(new URL("../public/admin/lines.json", import.meta.url), "utf8"));
+  const all = new Set(lines.groups.flatMap((g) => g.lines.map((l) => l.text)));
+  const want = jesseLines(ORNAMENTS);
+  assert.equal(want[0].text, STORY);
+  for (const l of want) assert.ok(all.has(l.text), l.text);
+  assert.ok(lines.groups.some((g) => g.name === "Jesse Tree"));
+  assert.match(fs.readFileSync(new URL("../../tools/voice-lines.mjs", import.meta.url), "utf8"), /jesseLines\(ORNAMENTS\)/);
+});
+
+test("the home page has the Jesse Tree panel, hidden until Advent, and loads three.js only from jesse-home.js", () => {
+  const html = fs.readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
+  assert.match(html, /<section id="jesse"[^>]* hidden/);
+  assert.match(html, /src="\/js\/jesse-home\.js"/);
+  assert.doesNotMatch(html, /three-r128/);
+  const home = fs.readFileSync(new URL("../public/js/jesse-home.js", import.meta.url), "utf8");
+  assert.match(home, /import\("\/vendor\/three-r128\.min\.js"\)/);
+});

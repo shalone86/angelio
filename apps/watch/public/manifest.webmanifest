@@ -4,7 +4,7 @@
   "short_name": "Watch & Sing",
   "description": "Catholic video lessons with little quizzes, and songs to sing along with.",
   "start_url": "./",
-  "scope": "./",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#fffaf0",

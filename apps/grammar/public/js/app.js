@@ -28,10 +28,12 @@ import { viewMat } from "./mat.js";
 import { viewSense, viewSenseList } from "./senseview.js";
 import { viewCopy } from "./copy.js";
 
+import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
+import * as todayMod from "./today.js";
 const app = document.getElementById("app");
 
 const route = createRouter([
-  [/^$/, viewHome],
+  [/^$/, () => { viewHome(); mountKeepGoing(app, "grammar", todayMod); }],
   [/^play\/([\w-]+)$/, viewPlay],
   [/^watch\/([\w-]+)$/, (id) => viewWatch(app, id, { onPlay: () => (location.hash = `#/play/${id}`) })],
   [/^mat$/, () => viewMat(app)],

@@ -392,6 +392,15 @@ export const STAGES = [
     why: "Montessori uses an orange circle for adverbs, orbiting the red verb circle.",
   },
   {
+    id: "g2-irregular-intro",
+    world: 2,
+    title: "Meet Irregular Verbs",
+    emoji: "🔀",
+    mode: "irregular-intro",
+    blurb: "Rule-breaker verbs: run becomes ran, go becomes went.",
+    why: "Most verbs add -ed for yesterday. Rule-breaker verbs change into a new word you just have to know!",
+  },
+  {
     id: "g2-past-verbs",
     world: 2,
     title: "Past Tense Verbs",
@@ -415,8 +424,8 @@ export const STAGES = [
     title: "Sentence vs Fragment",
     emoji: "⚖️",
     mode: "choice-fragment",
-    blurb: "Does it have a who (subject) and a what happened (predicate)?",
-    why: "A complete sentence needs both a naming part (subject) and an action part (predicate).",
+    blurb: "Is it a complete thought? Or is something missing?",
+    why: "A sentence is a complete thought: who, what they did, and nothing left hanging.",
   },
   {
     id: "g2-is-are",
@@ -537,11 +546,20 @@ export const STAGES = [
   {
     id: "g3-commas-address",
     world: 3,
-    title: "Commas in Addresses & Clauses",
+    title: "Commas in Addresses",
     emoji: "✉️",
     mode: "commas-address",
-    blurb: "Austin, Texas · When the bell rang, we went inside.",
-    why: "Commas separate city from state, and introductory clauses from the main sentence.",
+    blurb: "Austin, Texas · Seattle, Washington.",
+    why: "A comma separates the city from the state.",
+  },
+  {
+    id: "g3-commas-intro",
+    world: 3,
+    title: "Comma After the Beginning",
+    emoji: "🔔",
+    mode: "commas-intro",
+    blurb: "When the bell rang, we went inside.",
+    why: "Words like When, After, Before, and Although start a beginning part. A comma goes where it ends.",
   },
   {
     id: "g3-montessori-analysis",
@@ -1101,6 +1119,58 @@ const BANK_G2_PAST_TENSE = [
   { prompt: "She _____ a shiny penny on the sidewalk.", correct: "found", choices: ["found", "finded", "find"], hint: 'Find changes to "found" in the past!', spoken: "She found a shiny penny on the sidewalk." },
 ];
 
+/** The eight most common irregular verbs ("rule-breakers") kids meet first. `trap` is the wrong "-ed" form they are tempted to say.
+ *  `rest` finishes the picture sentence: "I run to the gate." `emoji` is the picture for both the Today and Yesterday panels. */
+export const IRREGULAR_VERBS = [
+  { base: "go", past: "went", trap: "goed", s: "goes", emoji: "🚶", rest: "to the park" },
+  { base: "run", past: "ran", trap: "runned", s: "runs", emoji: "🏃", rest: "to the gate" },
+  { base: "eat", past: "ate", trap: "eated", s: "eats", emoji: "🍎", rest: "an apple" },
+  { base: "see", past: "saw", trap: "seed", s: "sees", emoji: "👀", rest: "a bird" },
+  { base: "come", past: "came", trap: "comed", s: "comes", emoji: "👋", rest: "home" },
+  { base: "sit", past: "sat", trap: "sitted", s: "sits", emoji: "🪑", rest: "on the chair" },
+  { base: "make", past: "made", trap: "maked", s: "makes", emoji: "🧁", rest: "a cake" },
+  { base: "get", past: "got", trap: "getted", s: "gets", emoji: "🎁", rest: "a gift" },
+];
+
+const capFirst = (w) => w.charAt(0).toUpperCase() + w.slice(1);
+
+const IRREG_ASKS = {
+  yesterday: ["Finish Yesterday's sentence!", "Which word goes in Yesterday?", "Help Yesterday's picture. Tap the right word!"],
+  today: ["Finish Today's sentence!", "Which word goes in Today?", "Help Today's picture. Tap the right word!"],
+};
+
+/**
+ * Questions for Meet Irregular Verbs: ONE picture story with two panels, Today (sun) and Yesterday (moon), one blank.
+ *  - "yesterday" (most): Today I run. Yesterday I ___.  → ran / runned / run   (runned is the -ed trap)
+ *  - "today" (a few): Yesterday I ran. Today I ___.     → run / ran / runs
+ * `readText` is what is read aloud (the blank is "what word?", never a symbol).
+ */
+function irregularQuestions(s, seed, avoidKeys) {
+  const picked = pickRotating(IRREGULAR_VERBS.map((v) => ({ ...v, key: `irreg-${v.base}` })), seed, avoidKeys);
+  const kinds = shuffle(["yesterday", "yesterday", "yesterday", "today", "yesterday"], seed + 7);
+  return picked.map((v, idx) => {
+    const kind = kinds[idx % kinds.length];
+    const nowLine = `I ${v.base} ${v.rest}.`;
+    const thenLine = `I ${v.past} ${v.rest}.`;
+    const common = { stageId: s.id, key: v.key, mode: "choice", subMode: "irregular-story", index: idx, emoji: v.emoji, askDay: kind, blankDay: kind === "yesterday" ? "yesterday" : "today",
+      spoken: `Yes! Yesterday ${thenLine} ${capFirst(v.base)} becomes ${v.past}!` };
+    if (kind === "today") {
+      return { ...common, instruction: IRREG_ASKS.today[(seed + idx) % 3], answer: v.base, choices: shuffle([v.base, v.past, v.s], seed + idx * 5),
+        story: { yesterday: thenLine, today: `I ___ ${v.rest}.` },
+        readText: `Yesterday I ${v.past} ${v.rest}. Today I, what word?`,
+        hint: `Today we say ${v.base}. Yesterday we said ${v.past}!`,
+        feedback: { [v.past]: `${capFirst(v.past)}? That is the Yesterday word. Today we say ${v.base}!`, [v.s]: `${capFirst(v.s)}? With I, we say ${v.base}!` },
+        spoken: `Yes! Today ${nowLine} Yesterday ${thenLine}` };
+    }
+    return { ...common, instruction: IRREG_ASKS.yesterday[(seed + idx) % 3], answer: v.past, trap: v.trap, choices: shuffle([v.past, v.trap, v.base], seed + idx * 5),
+      story: { today: nowLine, yesterday: `I ___ ${v.rest}.` },
+      readText: `Today I ${v.base} ${v.rest}. Yesterday I, what word?`,
+      hint: `${capFirst(v.base)} is a rule-breaker! It does not say ${v.trap}. ${capFirst(v.base)} becomes ${v.past}.`,
+      feedback: { [v.trap]: `${capFirst(v.trap)}? Rule-breaker alert! ${capFirst(v.base)} does not say ${v.trap}. It says ${v.past}!`,
+        [v.base]: `${capFirst(v.base)} is the Today word. Yesterday needs a new word! ${capFirst(v.base)} becomes ${v.past}.` } };
+  });
+}
+
 /** Grade 2 Irregular Plurals: 12 varied items */
 const BANK_G2_IRREG_PLURALS = [
   { prompt: "The shepherds watched their _____ by night.", singular: "sheep", correct: "sheep", choices: ["sheeps", "sheep", "sheepes"], hint: "One sheep, two sheep! Sheep stays the same.", spoken: "The shepherds watched their sheep by night." },
@@ -1119,21 +1189,23 @@ const BANK_G2_IRREG_PLURALS = [
 ];
 
 /** Grade 2 Complete vs Fragment: 12 varied items */
-const BANK_G2_FRAGMENTS = [
-  { sentence: "The bells rang on Easter morning.", isComplete: true, reason: "It has a subject (the bells) and an action (rang).", hint: "Who? The bells. What did they do? They rang. That's a complete sentence!", spoken: "The bells rang on Easter morning." },
-  { sentence: "Lit the tall Advent candle.", isComplete: false, reason: "Missing subject. Who lit the candle?", hint: "This only has an action. Who lit the candle? It needs a subject!", spoken: "Lit the tall Advent candle." },
-  { sentence: "The little brown rabbit.", isComplete: false, reason: "Missing predicate (action). What did the rabbit do?", hint: "This only has a subject (who). It needs an action verb!", spoken: "The little brown rabbit." },
-  { sentence: "The little brown rabbit hopped away.", isComplete: true, reason: "Complete! Subject = rabbit, predicate = hopped away.", hint: "Has both who (rabbit) and what it did (hopped)!", spoken: "The little brown rabbit hopped away." },
-  { sentence: "Swam quickly across the wide river.", isComplete: false, reason: "Missing subject. Who swam?", hint: "We don't know who did the swimming! It is a fragment.", spoken: "Swam quickly across the wide river." },
-  { sentence: "Maya swam quickly across the wide river.", isComplete: true, reason: "Complete! Maya (subject) swam (verb).", hint: "Has both a subject and an action predicate!", spoken: "Maya swam quickly across the wide river." },
-  { sentence: "Because the storm started.", isComplete: false, reason: "Incomplete thought. What happened because of the storm?", hint: "This leaves us hanging! It is a fragment.", spoken: "Because the storm started." },
-  { sentence: "Under the old wooden bridge.", isComplete: false, reason: "Just tells where! Missing who and what happened.", hint: "Where is not a whole sentence! It needs a subject and verb.", spoken: "Under the old wooden bridge." },
-  { sentence: "The shiny red fire truck raced by.", isComplete: true, reason: "Complete! Fire truck (subject) raced by (verb).", hint: "Tells who (fire truck) and what it did (raced by)!", spoken: "The shiny red fire truck raced by." },
-  { sentence: "Ate all the crunchy peanut butter cookies.", isComplete: false, reason: "Missing subject! Who ate the cookies?", hint: "We don't know who ate them! It is a fragment.", spoken: "Ate all the crunchy peanut butter cookies." },
-  { sentence: "Our friendly dog wagged his fluffy tail.", isComplete: true, reason: "Complete! Dog (subject) wagged (verb).", hint: "Has both a subject and an action!", spoken: "Our friendly dog wagged his fluffy tail." },
-  { sentence: "Three yellow ducks in the pond.", isComplete: false, reason: "Missing action verb! What did the ducks do?", hint: "No verb here! What are the ducks doing?", spoken: "Three yellow ducks in the pond." },
-  { sentence: "Bright stars twinkled in the night sky.", isComplete: true, reason: "Complete! Stars (subject) twinkled (verb).", hint: "Tells what twinkled in the sky!", spoken: "Bright stars twinkled in the night sky." },
-  { sentence: "Jumped high over the garden fence.", isComplete: false, reason: "Missing subject! Who jumped?", hint: "Needs a subject to tell who jumped!", spoken: "Jumped high over the garden fence." },
+export const BANK_G2_FRAGMENTS = [
+  { sentence: "The bells rang on Easter morning.", kind: "complete", isComplete: true, reason: "It has a subject (the bells) and an action (rang).", hint: "Who? The bells. What did they do? They rang. That's a complete sentence!", spoken: "The bells rang on Easter morning." },
+  { sentence: "Lit the tall Advent candle.", kind: "who", isComplete: false, reason: "Missing subject. Who lit the candle?", hint: "This only has an action. Who lit the candle? It needs a subject!", spoken: "Lit the tall Advent candle." },
+  { sentence: "The little brown rabbit.", kind: "action", isComplete: false, reason: "Missing predicate (action). What did the rabbit do?", hint: "This only has a subject (who). It needs an action verb!", spoken: "The little brown rabbit." },
+  { sentence: "The little brown rabbit hopped away.", kind: "complete", isComplete: true, reason: "Complete! Subject = rabbit, predicate = hopped away.", hint: "Has both who (rabbit) and what it did (hopped)!", spoken: "The little brown rabbit hopped away." },
+  { sentence: "Swam quickly across the wide river.", kind: "who", isComplete: false, reason: "Missing subject. Who swam?", hint: "We don't know who did the swimming! It is a fragment.", spoken: "Swam quickly across the wide river." },
+  { sentence: "Maya swam quickly across the wide river.", kind: "complete", isComplete: true, reason: "Complete! Maya (subject) swam (verb).", hint: "Has both a subject and an action predicate!", spoken: "Maya swam quickly across the wide river." },
+  { sentence: "Because the storm started.", kind: "unfinished", isComplete: false, reason: "Unfinished thought. Because the storm started... what happened?", hint: "Because starts a thought that is not finished. It leaves us hanging, so it is a fragment!", spoken: "Because the storm started." },
+  { sentence: "Under the old wooden bridge.", kind: "who", isComplete: false, reason: "Missing who. It only tells where. Who was under the bridge, and what did they do?", hint: "This only tells where. Who was there? What did they do? A sentence is a complete thought!", spoken: "Under the old wooden bridge." },
+  { sentence: "The shiny red fire truck raced by.", kind: "complete", isComplete: true, reason: "Complete! Fire truck (subject) raced by (verb).", hint: "Tells who (fire truck) and what it did (raced by)!", spoken: "The shiny red fire truck raced by." },
+  { sentence: "Ate all the crunchy peanut butter cookies.", kind: "who", isComplete: false, reason: "Missing subject! Who ate the cookies?", hint: "We don't know who ate them! It is a fragment.", spoken: "Ate all the crunchy peanut butter cookies." },
+  { sentence: "Our friendly dog wagged his fluffy tail.", kind: "complete", isComplete: true, reason: "Complete! Dog (subject) wagged (verb).", hint: "Has both a subject and an action!", spoken: "Our friendly dog wagged his fluffy tail." },
+  { sentence: "Three yellow ducks in the pond.", kind: "action", isComplete: false, reason: "Missing action verb! What did the ducks do?", hint: "No verb here! What are the ducks doing?", spoken: "Three yellow ducks in the pond." },
+  { sentence: "Bright stars twinkled in the night sky.", kind: "complete", isComplete: true, reason: "Complete! Stars (subject) twinkled (verb).", hint: "Tells what twinkled in the sky!", spoken: "Bright stars twinkled in the night sky." },
+  { sentence: "When the church bell rang.", kind: "unfinished", isComplete: false, reason: "Unfinished thought. When the bell rang... what happened?", hint: "When starts a thought that is not finished. What happened when the bell rang?", spoken: "When the church bell rang." },
+  { sentence: "If we leave early.", kind: "unfinished", isComplete: false, reason: "Unfinished thought. If we leave early... then what?", hint: "If starts a thought that is not finished. Then what will happen?", spoken: "If we leave early." },
+  { sentence: "Jumped high over the garden fence.", kind: "who", isComplete: false, reason: "Missing subject! Who jumped?", hint: "Needs a subject to tell who jumped!", spoken: "Jumped high over the garden fence." },
 ];
 
 /** Grade 3 Order Bank: 12 complex clauses & prepositional phrases */
@@ -1286,17 +1358,21 @@ const BANK_G3_COMPARATIVES = [
 ];
 
 /** Grade 3 Commas in Addresses: 10 varied items */
-const BANK_G3_COMMAS_ADDRESS = [
-  { lead: "After we prayed the rosary we ate dinner.", correct: "After we prayed the rosary, we ate dinner.", choices: ["After we prayed the rosary, we ate dinner.", "After, we prayed the rosary we ate dinner.", "After we prayed, the rosary we ate dinner."], hint: "Put a comma after the starting part: After we prayed the rosary,", spoken: "After we prayed the rosary, we ate dinner." },
+export const BANK_G3_COMMAS_ADDRESS = [
   { lead: "We mailed a postcard to Seattle Washington.", correct: "We mailed a postcard to Seattle, Washington.", choices: ["We mailed a postcard to Seattle, Washington.", "We mailed, a postcard to Seattle Washington.", "We mailed a postcard, to Seattle Washington."], hint: "Separate city from state with a comma: Seattle, Washington.", spoken: "We mailed a postcard to Seattle, Washington." },
-  { lead: "When the school bell rang we lined up.", correct: "When the school bell rang, we lined up.", choices: ["When the school bell rang, we lined up.", "When, the school bell rang we lined up.", "When the school, bell rang we lined up."], hint: "Put a comma after the introductory clause: When the school bell rang,", spoken: "When the school bell rang, we lined up." },
   { lead: "My pen pal lives in Orlando Florida.", correct: "My pen pal lives in Orlando, Florida.", choices: ["My pen pal lives in Orlando, Florida.", "My pen pal, lives in Orlando Florida.", "My pen pal lives, in Orlando Florida."], hint: "Comma between city and state: Orlando, Florida.", spoken: "My pen pal lives in Orlando, Florida." },
-  { lead: "Although it was chilly we played soccer outside.", correct: "Although it was chilly, we played soccer outside.", choices: ["Although it was chilly, we played soccer outside.", "Although, it was chilly we played soccer outside.", "Although it was chilly we played soccer, outside."], hint: "Introductory clause comma: Although it was chilly,", spoken: "Although it was chilly, we played soccer outside." },
   { lead: "The president lives in Washington D.C.", correct: "The president lives in Washington, D.C.", choices: ["The president lives in Washington, D.C.", "The president lives, in Washington D.C.", "The president, lives in Washington D.C."], hint: "Comma between city and district: Washington, D.C.", spoken: "The president lives in Washington, D.C." },
-  { lead: "Before the sun rose the rooster crowed loudly.", correct: "Before the sun rose, the rooster crowed loudly.", choices: ["Before the sun rose, the rooster crowed loudly.", "Before, the sun rose the rooster crowed loudly.", "Before the sun rose the rooster, crowed loudly."], hint: "Comma after introductory part: Before the sun rose,", spoken: "Before the sun rose, the rooster crowed loudly." },
   { lead: "Grandma moved to Denver Colorado last year.", correct: "Grandma moved to Denver, Colorado, last year.", choices: ["Grandma moved to Denver, Colorado, last year.", "Grandma moved, to Denver Colorado last year.", "Grandma moved to, Denver Colorado last year."], hint: "Put a comma between the city and the state, and after the state: Denver, Colorado, last year.", spoken: "Grandma moved to Denver, Colorado, last year." },
-  { lead: "After the rain stopped a rainbow appeared.", correct: "After the rain stopped, a rainbow appeared.", choices: ["After the rain stopped, a rainbow appeared.", "After, the rain stopped a rainbow appeared.", "After the rain, stopped a rainbow appeared."], hint: "Put a comma after the introductory clause: After the rain stopped,", spoken: "After the rain stopped, a rainbow appeared." },
   { lead: "Our cousins visited Austin Texas in spring.", correct: "Our cousins visited Austin, Texas, in spring.", choices: ["Our cousins visited Austin, Texas, in spring.", "Our cousins, visited Austin Texas in spring.", "Our cousins visited, Austin Texas in spring."], hint: "Put a comma between the city and the state, and after the state: Austin, Texas, in spring.", spoken: "Our cousins visited Austin, Texas, in spring." },
+];
+
+/** Grade 3: comma after an introductory clause (When…, After…, Before…, Although…, While…) */
+export const BANK_G3_COMMAS_INTRO = [
+  { lead: "After we prayed the rosary we ate dinner.", correct: "After we prayed the rosary, we ate dinner.", choices: ["After we prayed the rosary, we ate dinner.", "After, we prayed the rosary we ate dinner.", "After we prayed, the rosary we ate dinner."], hint: "Put a comma after the starting part: After we prayed the rosary,", spoken: "After we prayed the rosary, we ate dinner." },
+  { lead: "When the school bell rang we lined up.", correct: "When the school bell rang, we lined up.", choices: ["When the school bell rang, we lined up.", "When, the school bell rang we lined up.", "When the school, bell rang we lined up."], hint: "Put a comma after the introductory clause: When the school bell rang,", spoken: "When the school bell rang, we lined up." },
+  { lead: "Although it was chilly we played soccer outside.", correct: "Although it was chilly, we played soccer outside.", choices: ["Although it was chilly, we played soccer outside.", "Although, it was chilly we played soccer outside.", "Although it was chilly we played soccer, outside."], hint: "Introductory clause comma: Although it was chilly,", spoken: "Although it was chilly, we played soccer outside." },
+  { lead: "Before the sun rose the rooster crowed loudly.", correct: "Before the sun rose, the rooster crowed loudly.", choices: ["Before the sun rose, the rooster crowed loudly.", "Before, the sun rose the rooster crowed loudly.", "Before the sun rose the rooster, crowed loudly."], hint: "Comma after introductory part: Before the sun rose,", spoken: "Before the sun rose, the rooster crowed loudly." },
+  { lead: "After the rain stopped a rainbow appeared.", correct: "After the rain stopped, a rainbow appeared.", choices: ["After the rain stopped, a rainbow appeared.", "After, the rain stopped a rainbow appeared.", "After the rain, stopped a rainbow appeared."], hint: "Put a comma after the introductory clause: After the rain stopped,", spoken: "After the rain stopped, a rainbow appeared." },
   { lead: "While Mom cooked dinner we set the table.", correct: "While Mom cooked dinner, we set the table.", choices: ["While Mom cooked dinner, we set the table.", "While, Mom cooked dinner we set the table.", "While Mom cooked, dinner we set the table."], hint: "Put a comma after the opening part: While Mom cooked dinner,", spoken: "While Mom cooked dinner, we set the table." },
 ];
 
@@ -1619,7 +1695,7 @@ export function makeStage(stage, seed = 1, avoidKeys = []) {
         mode: "choice",
         subMode: "sentence-pick",
         index: idx,
-        instruction: "Tap the sentence with the comma in the right place:",
+        instruction: s.mode === "commas-intro" ? "Tap the sentence with the comma where the beginning part ends:" : "Tap the sentence with the comma in the right place:",
         prompt: q.lead,
         answer: q.correct,
         choices: shuffle(q.choices, seed + idx),
@@ -1663,6 +1739,9 @@ export function makeStage(stage, seed = 1, avoidKeys = []) {
         spoken: q.spoken,
       }));
     }
+
+    case "irregular-intro":
+      return irregularQuestions(s, seed, avoidKeys);
 
     case "choice-tense": {
       const sh = pickRotating(BANK_G2_PAST_TENSE, seed, avoidKeys);
@@ -1792,15 +1871,16 @@ export function makeStage(stage, seed = 1, avoidKeys = []) {
       }));
     }
 
-    case "commas-address": {
-      const sh = pickRotating(BANK_G3_COMMAS_ADDRESS, seed, avoidKeys);
+    case "commas-address":
+    case "commas-intro": {
+      const sh = pickRotating(s.mode === "commas-intro" ? BANK_G3_COMMAS_INTRO : BANK_G3_COMMAS_ADDRESS, seed, avoidKeys);
       return sh.map((q, idx) => ({
         stageId: s.id,
         key: itemKey(q),
         mode: "choice",
         subMode: "sentence-pick",
         index: idx,
-        instruction: "Tap the sentence with the comma in the right place:",
+        instruction: s.mode === "commas-intro" ? "Tap the sentence with the comma where the beginning part ends:" : "Tap the sentence with the comma in the right place:",
         prompt: q.lead,
         answer: q.correct,
         choices: shuffle(q.choices, seed + idx),
@@ -1894,6 +1974,18 @@ export function lessonIntroFor(stage) {
       exampleHtml: `<div class="mi-legend">${list.map((m) => `
         <div class="mi-legend-row onboarding-focus">${montessoriSvg(m.id, 30)}<b style="color:${m.colorInk ?? m.colorDark ?? m.color}">${m.name}</b><span>${m.desc}</span></div>`).join("")}</div>`,
       voice: `Every kind of word has its own shape and color. ${list.map((m) => `${m.name}: ${say[m.id] ?? "its own symbol"}. ${m.desc}.`).join(" ")} Now let's practice!`,
+    };
+  }
+
+  if (s.mode === "irregular-intro") {
+    const wall = IRREGULAR_VERBS.map((v) => `<button type="button" class="verb-card" data-verb-say="${capFirst(v.base)} becomes ${v.past}! Yesterday I ${v.past} ${v.rest}." aria-label="${v.base} becomes ${v.past}">
+        <span class="verb-emoji" aria-hidden="true">${v.emoji}</span><span class="verb-from">${v.base}</span><span class="verb-arrow" aria-hidden="true">⬇</span><b class="verb-to">${v.past}</b></button>`).join("");
+    return {
+      badgeHtml: "🔀",
+      title: s.title,
+      rule: `Most words add <b>-ed</b>: jump <span class="verb-arrow" aria-hidden="true">➜</span> jumped.<br>Rule-breakers change: <b>run <span class="verb-arrow" aria-hidden="true">➜</span> ran</b>!`,
+      exampleHtml: `<div class="verb-wall">${wall}</div><div class="onboarding-caption">Tap a picture to hear it!</div>`,
+      voice: "Meet irregular verbs! They are the rule-breakers. Most words add E D to tell about yesterday. Today I jump. Yesterday I jumped. But some words are rule-breakers! They change into a brand new word. Today I run. Yesterday I ran. Tap a picture to hear each one, like go and went.",
     };
   }
 
@@ -2146,23 +2238,44 @@ export function lessonIntroFor(stage) {
       return {
         title: s.title,
         badgeHtml: "🧩",
-        voice: "A complete sentence must have two parts: a subject that tells who or what, and a verb that tells what happened! If one part is missing, it is called a fragment.",
-        rule: "A <b>Complete Sentence</b> tells <i>WHO</i> (subject) + <i>WHAT HAPPENED</i> (verb).",
+        voice: "A complete sentence is a complete thought. It tells who, and what they did, and it doesn't leave you hanging. A fragment is missing something. Maybe it's missing the who, like Lit the candle. Who lit it? Maybe it's missing the action, like The little rabbit. What did the rabbit do? Or it starts a thought that isn't finished, like Because the storm started. What happened? Words like because, when, if, and after start a thought that needs more.",
+        rule: "A <b>sentence</b> is a <b>complete thought</b>. A <b>fragment</b> leaves you wondering.",
+        exampleHtml: `<div class="onboarding-example-row"><div class="word-tile onboarding-focus">The rabbit hopped. ✅</div></div>
+          <div class="onboarding-example-row"><div class="word-tile">Lit the candle. <small>Who lit it?</small></div></div>
+          <div class="onboarding-example-row"><div class="word-tile">The little rabbit. <small>What did it do?</small></div></div>
+          <div class="onboarding-example-row"><div class="word-tile">Because the storm started. <small>What happened?</small></div></div>
+          <div class="onboarding-caption">Fragments are missing <b>who</b>, missing the <b>action</b>, or start with <b>because / when / if / after</b> and stop too soon.</div>`,
+      };
+
+    case "commas-address":
+      return {
+        title: s.title,
+        badgeHtml: "✉️",
+        voice: "When you write a city and a state, put a comma between them. Seattle, comma, Washington. If the sentence keeps going after the state, put a comma after the state too. Tap the sentence with the commas in the right place!",
+        rule: "Put a <b>comma</b> between a <b>city</b> and its <b>state</b>.",
         exampleHtml: `<div class="onboarding-example-row">
-          <div class="word-tile pos-article">The</div>
-          <div class="word-tile pos-noun">rabbit</div>
-          <div class="word-tile pos-verb onboarding-focus">hopped.</div>
-        </div><div class="onboarding-caption">Has <b>who</b> (The rabbit) + <b>action</b> (hopped) = <b>Complete Sentence ✅</b></div>`,
+          <div class="word-tile onboarding-focus">We visited Austin<span class="punct-highlight">,</span> Texas<span class="punct-highlight">,</span> in spring. ✅</div>
+        </div><div class="onboarding-caption">A comma after the city, and another after the state when the sentence goes on.</div>`,
+      };
+
+    case "commas-intro":
+      return {
+        title: s.title,
+        badgeHtml: "🔔",
+        voice: "Some sentences start with a beginning part, like When the bell rang, or After we ate, or Before the sun rose, or Although it was cold. The beginning part can't stand alone. Put a comma where the beginning part ends, and then the main part comes next. When the bell rang, comma, we went inside.",
+        rule: "<b>When… After… Before… Although…</b> start a beginning part. Put a <b>comma</b> where it ends.",
+        exampleHtml: `<div class="onboarding-example-row">
+          <div class="word-tile onboarding-focus">When the bell rang<span class="punct-highlight">,</span> we went inside. ✅</div>
+        </div><div class="onboarding-caption">Beginning part, <b>comma</b>, then the main part.</div>`,
       };
 
     case "commas-series":
     case "commas-dates":
-    case "commas-address":
       return {
         title: s.title,
         badgeHtml: "🍓",
-        voice: "Commas help readers pause in the right spot! Use commas between items in a list of three, between the day and year in a date, and between a city and state. Tap the sentence that has the commas in the right place!",
-        rule: "Use <b>commas (,)</b> to separate items in a list, dates, greetings, or city and state.",
+        voice: "Commas help readers pause in the right spot! Use commas between items in a list of three, and between the day and year in a date. Tap the sentence that has the commas in the right place!",
+        rule: "Use <b>commas (,)</b> to separate items in a list, and in dates and greetings.",
         exampleHtml: `<div class="onboarding-example-row">
           <div class="word-tile onboarding-focus">I bought apples<span class="punct-highlight">,</span> bananas<span class="punct-highlight">,</span> and grapes. ✅</div>
         </div><div class="onboarding-caption">Tap the sentence option that puts commas in the right spots!</div>`,

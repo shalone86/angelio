@@ -1,0 +1,74 @@
+// Offline for the hub's own pages (angelio.org/, Today's Lesson, Who's playing?, Sticker World, the subject pages
+// and the trip page). Registered only by "Get ready for a trip" (angelio.org/trip/), at scope "/". Each app and the
+// Games page have their own worker, which wins inside its folder.
+// Pages and files: the network first (updates show right away), the saved copy offline, from any cache on the site
+// (an app's icon, the Watch library…). The Studio, the recording pages and the API go straight to the network.
+// ASSETS is written by `node tools/offline-assets.mjs` (it follows each page's files); bump VERSION when files change.
+
+const VERSION = "v19";
+const SHELL = `hub-shell-${VERSION}`;
+importScripts("/js/sw-offline.js"); // trip downloads and the offline fallback, shared by every app (kit/sw-offline.js)
+
+const ASSETS = [
+  "/", "/css/hub.css", "/css/skill-search.css", "/data/fluency.json",
+  "/fonts/andika-400.woff2", "/fonts/andika-700.woff2", "/fonts/baloo2-400-800.woff2", "/fonts/fonts.css",
+  "/fonts/nunito-400-800.woff2", "/icon.svg", "/icons/apple-touch-icon.png", "/icons/icon-192.png",
+  "/js/apps.js", "/js/day-picks.js", "/js/emoji-fallback.js", "/js/fluency-content.js",
+  "/js/fluency-words.js", "/js/hub.js", "/js/jesse-guide.js", "/js/jesse-home.js",
+  "/js/jesse-models.js", "/js/jesse-play.js", "/js/jesse-scenes.js", "/js/jesse-tree.js",
+  "/js/jesse-view.js", "/js/jesse-voice.js", "/js/jingle.js", "/js/kids-card.js",
+  "/js/kids.js", "/js/season.js", "/js/skill-search-ui.js", "/js/skill-search.js",
+  "/js/song-data.js", "/js/sw-offline.js", "/js/sync-merge.js", "/js/sync-ui.js",
+  "/js/sync.js", "/js/today.js", "/js/trip.js", "/js/vox.js",
+  "/kids/", "/kids/kids-page.js", "/kids/kids.css", "/manifest.webmanifest",
+  "/math/", "/math/icon.svg", "/privacy", "/read-together/",
+  "/read-together/icon.svg", "/read-together/page.js", "/read-together/read-together.css", "/read-together/sound.js",
+  "/read-together/state.js", "/reading/", "/reading/icon.svg", "/stickers/",
+  "/stickers/art/advent-wreath.svg", "/stickers/art/agnus-dei.svg", "/stickers/art/altar.svg", "/stickers/art/ambo.svg",
+  "/stickers/art/baby-jesus.svg", "/stickers/art/bible.svg", "/stickers/art/censer.svg", "/stickers/art/chalice.svg",
+  "/stickers/art/font.svg", "/stickers/art/guardian-angel.svg", "/stickers/art/holy-family.svg", "/stickers/art/lily.svg",
+  "/stickers/art/loaves-fishes.svg", "/stickers/art/mary.svg", "/stickers/art/monstrance.svg", "/stickers/art/paschal-candle.svg",
+  "/stickers/art/rosary.svg", "/stickers/art/sacred-heart.svg", "/stickers/art/st-francis.svg", "/stickers/art/st-joseph.svg",
+  "/stickers/art/tabernacle.svg", "/stickers/data.js", "/stickers/scenes-600.js", "/stickers/scenes-more.js",
+  "/stickers/scenes.js", "/stickers/vox/child-girl-kneel.svg", "/stickers/vox/child-girl-walk.svg", "/stickers/vox/child-kneel.svg",
+  "/stickers/vox/child-walk.svg", "/stickers/vox/east-priest-cense.svg", "/stickers/vox/east-priest-phelonion-idle.svg", "/stickers/vox/east-server-cross-idle.svg",
+  "/stickers/vox/east-server-ripidion-idle.svg", "/stickers/vox/grandfather-idle.svg", "/stickers/vox/grandmother-idle.svg", "/stickers/vox/man-walk.svg",
+  "/stickers/vox/priest-bless.svg", "/stickers/vox/priest-idle.svg", "/stickers/vox/priest-mass-idle.svg", "/stickers/vox/server-candle-idle.svg",
+  "/stickers/vox/server-cross-idle.svg", "/stickers/vox/server-light.svg", "/stickers/vox/woman-kneel.svg", "/stickers/world.css",
+  "/stickers/world.js", "/terms", "/today/", "/today/today-page.js",
+  "/today/today.css", "/today/track-view.js", "/trip/", "/trip/trip-page.js",
+  "/trip/trip.css", "/vendor/three-r128.min.js",
+];
+const SAVED = new Set(ASSETS);
+
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(SHELL).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys()
+    .then((keys) => Promise.all(keys.filter((k) => k.startsWith("hub-shell-") && k !== SHELL).map((k) => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+
+async function networkFirst(req, path) {
+  try {
+    const res = await fetch(req);
+    if (res.ok && SAVED.has(path)) (await caches.open(SHELL)).put(path, res.clone()).catch(() => {});
+    return res;
+  } catch {
+    return (await (await caches.open(SHELL)).match(path)) ?? (await self.angelioOffline.saved(req)) ?? Response.error();
+  }
+}
+
+self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
+  // the Studio, the recording pages and the speech models: always the network, never this worker
+  if (/^\/(studio|admin|voice|speech|models)(\/|$)/.test(url.pathname)) return;
+  const trip = self.angelioOffline.handle(req); // saved for a trip: Watch videos, recorded voices, shared data
+  if (trip) return e.respondWith(trip);
+  if (url.pathname.includes("/api/") || req.headers.has("range")) return;
+  e.respondWith(networkFirst(req, url.pathname));
+});

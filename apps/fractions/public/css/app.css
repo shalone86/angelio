@@ -18,7 +18,7 @@ b.top { color: var(--frac-top); } b.bottom { color: var(--frac-bottom); }
 .grade-chip { font: 800 .95rem var(--font-body); color: var(--text); background: var(--surface); border: 2px solid var(--border);
   border-radius: 999px; padding: 6px 11px; box-shadow: var(--shadow); cursor: pointer; white-space: nowrap; }
 .grade-chip:active { transform: translateY(3px); box-shadow: none; }
-#grade-1, #grade-2, #grade-3 { scroll-margin-top: 70px; }
+#grade-1, #grade-2, #grade-3, #grade-4, #grade-5 { scroll-margin-top: 70px; }
 
 /* Board */
 .board { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px; }
@@ -138,3 +138,139 @@ b.top { color: var(--frac-top); } b.bottom { color: var(--frac-bottom); }
   .sense-words .choice-card { font-size: .9rem; padding: 6px 8px; }
 }
 .sense-link { margin-top: 10px; }
+
+/* ───────── Grades 4 and 5, build-it, type-it and number-line questions ───────── */
+.fbar.dense .part { stroke-width: .5; }
+.fbar .part.on { transition: fill .2s; }
+.visual { display: grid; place-items: center; width: min(100%, 520px); }
+.mixed-bars, .group-bars { display: flex; flex-wrap: wrap; gap: 6px 10px; justify-content: center; }
+.mixed-bars .fbar { width: min(46%, 220px); }
+.group-bars .fbar { width: min(30%, 170px); }
+.share-pies { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.share-pies .shape { width: 84px; max-height: 84px; }
+.grid100 { width: min(60vw, 190px); height: auto; }
+.grid100 .cell { fill: var(--part); stroke: var(--edge); stroke-width: .6; }
+.grid100 .cell.on { fill: var(--shade); }
+.area { width: min(86%, 300px); height: auto; }
+.area .ac { fill: var(--part); stroke: var(--edge); stroke-width: 1.5; }
+.area .ac.ona { fill: #ffc680; } .area .ac.onb { fill: #a9d0ff; } .area .ac.both { fill: #b36be0; }
+.dots { width: min(86%, 300px); height: auto; max-height: 150px; }
+.dots .dot { fill: var(--part); stroke: var(--edge); stroke-width: 2; }
+.dots .dot.on { fill: var(--shade); }
+.cutbar .cut { stroke: var(--edge); stroke-width: 2.5; stroke-dasharray: 44; stroke-dashoffset: 44; transition: stroke-dashoffset .9s ease-out .2s; }
+.lesson-focus-on .cutbar .cut, .lesson-focus-on.cutbar .cut { stroke-dashoffset: 0; }
+.demo-eqn { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; justify-content: center; font: 800 1.35rem var(--font-display); margin-top: 8px; }
+.demo-sym { font: 800 1.5rem var(--font-display); color: var(--accent-strong); }
+.demo-eqn small { font: 700 .85rem var(--font-body); color: var(--muted); }
+.lesson-example .mixed-bars .fbar, .lesson-example .group-bars .fbar { width: min(30%, 120px); }
+.lesson-example .grid100 { width: 130px; } .lesson-example .area { width: 170px; } .lesson-example .dots { max-height: 110px; }
+.lesson-example .share-pies .shape { width: 64px; }
+.lesson-example .bars { gap: 4px; }
+
+/* pick a picture */
+.pick-choices { flex-wrap: nowrap; width: 100%; }
+.pick-choices .choice-card { flex: 1; min-width: 0; min-height: 0; padding: 8px; }
+.pick-choices .shape { width: 100%; max-height: 86px; }
+.pick-hint { font: 700 .95rem var(--font-body); }
+.mc-choices .choice-card { flex: 1 1 42%; font-size: 1.35rem; min-height: 60px; padding: 8px 10px; }
+.mc-choices .sym { font: 800 2rem var(--font-display); line-height: 1; }
+.mc-choices small { display: block; font-size: .75rem; color: var(--muted); }
+.mc-choices .choice-card:has(.sym) { flex-direction: column; flex: 1 1 28%; min-width: 0; }
+.readline-choices .choice-card { font-size: 1.6rem; flex: 1; min-width: 0; }
+
+/* split a bar */
+.split-wrap { width: min(100%, 420px); }
+.splitbar { max-height: 120px; }
+.splitbar .part { fill: var(--part); } .splitbar .part.alt { fill: #ffe3b8; }
+.splitbar .notch { stroke: var(--edge); stroke-width: 1.5; opacity: .5; }
+.splitbar .cutline { stroke: var(--frac-bottom); stroke-width: 4; stroke-linecap: round; }
+.qmark { font: 800 1.6rem var(--font-display); color: var(--muted); }
+.bar-slot.tappable .part { cursor: pointer; }
+
+/* order */
+.order-slots { display: flex; gap: 8px; justify-content: center; width: 100%; }
+.order-slots .slot { flex: 1; max-width: 110px; min-height: 64px; border: 3px dashed var(--border); border-radius: 16px; display: grid; place-items: center; font: 700 .8rem var(--font-body); color: var(--muted); text-align: center; padding: 2px; }
+.order-slots .slot.filled { border-style: solid; border-color: var(--good); background: var(--good-soft); color: var(--text); font-size: 1.5rem; }
+.order-choices .choice-card { flex: 1; min-width: 0; font-size: 1.6rem; }
+
+/* type-it */
+.eq-row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: center; font: 800 1.7rem var(--font-display); margin: 4px 0; }
+.eq-t, .eq-n { font: 800 1.45rem var(--font-display); }
+.fld { display: inline-block; min-width: 1.7em; min-height: 1.4em; padding: 0 .2em; border: 3px dashed var(--accent-strong); border-radius: 10px; background: var(--surface); text-align: center; cursor: pointer; line-height: 1.4em; font: 800 1em var(--font-display); color: var(--text); }
+.fld.filled { border-style: solid; }
+/* The box you're typing in glows, with a blinking cursor; when typing moves on by itself, the next box hops. */
+.fld.focus { border-style: solid; border-color: var(--accent); background: var(--surface-2); animation: fld-glow 1.4s ease-in-out infinite;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 16px color-mix(in srgb, var(--accent) 55%, transparent); }
+.fld.focus::after { content: ""; display: inline-block; width: 3px; height: .85em; margin-left: 2px; vertical-align: -.08em; border-radius: 2px;
+  background: currentColor; animation: fld-caret 1s steps(1) infinite; }
+.fld.fresh { background: color-mix(in srgb, var(--accent) 30%, var(--surface)); } /* tapped a filled box: the next digit replaces it */
+.fld.arrive { animation: fld-arrive .45s ease-out, fld-glow 1.4s ease-in-out .45s infinite; }
+@keyframes fld-glow { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 26px color-mix(in srgb, var(--accent) 70%, transparent); } }
+@keyframes fld-caret { 50% { opacity: 0; } }
+@keyframes fld-arrive { 0% { transform: scale(.8); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .fld.focus, .fld.arrive, .fld.focus::after { animation: none; } }
+.frac.ffr b .fld { color: var(--frac-top); } .frac.ffr i .fld { color: var(--frac-bottom); }
+.frac.ffr { margin: 0 .2em; }
+.frac.ffr b { border-bottom-color: var(--text); }
+.keypad { width: min(100%, 420px); display: grid; gap: 6px; }
+.keys { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
+.key { min-height: 46px; border-radius: 12px; border: 3px solid var(--border); background: var(--surface); box-shadow: var(--shadow); font: 800 1.35rem var(--font-display); color: var(--text); cursor: pointer; touch-action: manipulation; }
+.key:active { transform: translateY(3px); box-shadow: none; }
+.key[hidden] { display: none; }
+.key.alt { background: var(--surface-2); }
+.keypad .row { gap: 8px; }
+.keypad .btn.big { min-height: 48px; padding: 8px 18px; }
+
+/* number line you tap anywhere on */
+.nline.free { height: 130px; }
+.nline.free .nl-track { top: 66px; }
+.nline.free .nl-end { top: 86px; }
+.nline.free .nl-segs i + i { border-left-width: 2px; }
+.nline.free:not(.ticked) .nl-track { background: var(--surface-2); }
+.nl-hit { position: absolute; left: -12px; right: -12px; top: 10px; height: 100px; cursor: pointer; touch-action: manipulation; }
+.nl-flag { position: absolute; top: 14px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.nl-flag[hidden] { display: none; }
+.nl-flag i { width: 5px; height: 48px; background: var(--frac-bottom); border-radius: 3px; order: 2; }
+.nl-flag b { order: 1; background: var(--frac-bottom); color: #fff; border-radius: 8px; padding: 2px 8px; min-width: 22px; min-height: 18px; font: 800 1rem var(--font-display); }
+.nl-flag b:empty { min-height: 12px; padding: 0 12px; }
+.nl-flag.right i, .nl-flag.right b { background: var(--good); }
+.nl-flag.wrong i, .nl-flag.wrong b { background: var(--bad); }
+.nl-flag b .frac b { background: none; color: #fff; padding: 0 .1em; } .nl-flag b .frac i { color: #fff; background: none; width: auto; height: auto; }
+.place-label { margin: 0; font-size: 1.6rem; text-align: center; }
+.place-note { font-size: 1.6rem; }
+
+@media (max-width: 480px) {
+  .play-top { gap: 5px; }
+  .play-top .icon-btn { width: 40px; height: 40px; flex: none; }
+  .play-top .dots { gap: 5px; min-width: 0; }
+  .play-top .dots i { width: 11px; height: 11px; }
+  .eq-row { font-size: 1.45rem; }
+  .eq-t, .eq-n { font-size: 1.2rem; }
+  .key { min-height: 44px; font-size: 1.25rem; }
+  .keys { gap: 4px; }
+  .grid100 { width: min(46vw, 150px); }
+  .pick-choices .shape { max-height: 76px; }
+  .mc-choices .choice-card { font-size: 1.2rem; }
+  .lesson-example .grid100 { width: 110px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .keys { grid-template-columns: repeat(6, 1fr); }
+  .key { min-height: 34px; font-size: 1.1rem; }
+  .keypad .btn.big { min-height: 38px; }
+  .grid100 { width: 110px; } .area { width: 200px; }
+  .nline.free { height: 96px; } .nline.free .nl-track { top: 50px; } .nline.free .nl-end { top: 68px; font-size: 1.1rem; }
+  .nl-flag { top: 4px; } .nl-flag i { height: 36px; } .nl-hit { top: 0; height: 90px; }
+  .eq-row { font-size: 1.3rem; }
+  .pick-choices { flex-direction: row; }
+  .mc-choices { flex-direction: row; flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) { .cutbar .cut { transition: none; stroke-dashoffset: 0; } }
+
+/* The page's bottom padding is the bottom bar's real height (fit.js sets --dock-h), so nothing hides under it. */
+.play, body.has-keypad .play { padding-bottom: calc(var(--dock-h, 210px) + 12px); }
+/* Laptops and wide tablets: the number pad in one row with → and Check beside it, so the question gets the height. */
+@media (min-width: 980px) and (min-height: 521px) {
+  .keypad { width: auto; display: flex; align-items: center; gap: 12px; }
+  .keys { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 54px; }
+  .keypad .row { margin-top: 0; flex-wrap: nowrap; }
+}

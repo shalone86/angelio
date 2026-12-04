@@ -1,18 +1,23 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v33";
+const VERSION = "v57";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "watch";
 const SHELL = `${APP}-shell-${VERSION}`;
 const RUNTIME = `${APP}-runtime-v1`;
+importScripts("js/kit/sw-offline.js"); // trip downloads and the offline fallback, shared by every app (kit/sw-offline.js)
 
 const ASSETS = [
   "./", "index.html", "manifest.webmanifest", "icon.svg", "icons/icon-192.png", "icons/apple-touch-icon.png",
-  "css/base.css", "css/app.css", "js/app.js", "js/quiz.js", "data/library.json",
+  "css/base.css", "css/app.css", "js/app.js", "js/nav.js", "js/quiz.js", "js/quiz-voice.js", "js/match-demo.js", "js/kit/point.js", "data/library.json",
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
-  "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/lesson.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js",
+  "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/lesson.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js",
+  "js/course-scenes.js", "js/season.js", "js/scene-draw.js", "js/scene-hero.js", "js/vox.js",
+  // animated songs: loaded when one opens (three.js is the same pinned r128 file the games use)
+  "js/song3d/data.js", "js/song3d/player.js", "js/song3d/stage.js", "js/song3d/vox-mesh.js", "vendor/three-r128.min.js",
+  "js/kit/sw-offline.js",
 ];
 
 self.addEventListener("install", (e) => {
@@ -30,7 +35,8 @@ async function networkFirst(req) {
     if (res.ok) cache.put(req, res.clone());
     return res;
   } catch {
-    return (await cache.match(req, { ignoreSearch: true })) ?? (await cache.match("index.html")) ?? Response.error();
+    return (await cache.match(req, { ignoreSearch: true })) ?? (await self.angelioOffline.saved(req))
+      ?? (req.mode === "navigate" ? await cache.match("index.html") : undefined) ?? Response.error();
   }
 }
 async function cacheFirst(req) {
@@ -45,9 +51,10 @@ self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  const trip = self.angelioOffline.handle(req); // saved for a trip: Watch videos, recorded voices, shared data
+  if (trip) return e.respondWith(trip);
   if (url.origin === location.origin && url.pathname.endsWith("/api/tts")) return e.respondWith(cacheFirst(req));
   if (url.origin === location.origin && url.pathname.includes("/api/")) return;
-  if (url.origin === location.origin && url.pathname.includes("/media/")) return; // videos stream straight from the server
   if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) return e.respondWith(cacheFirst(req));
   if (url.origin === location.origin) e.respondWith(networkFirst(req));
 });

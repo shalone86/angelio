@@ -1,6 +1,7 @@
 // "How it works" cards, one per level, shown before the first question.
 
 import { shapeSvg, barSvg, fracHtml } from "./draw.js";
+import { LESSONS45 } from "./lessons45.js";
 
 const eq = (n) => Array(n).fill(1 / n);
 const on = (...i) => new Set(i);
@@ -42,6 +43,15 @@ export const LESSONS = {
     </div>`,
     voice: "Two thirds means two of the three equal parts. Tap the parts to shade them, then press check.",
   },
+  "g3-meet": {
+    emoji: "🍰", title: "Meet sixths and eighths",
+    rule: `Cut into <b>6</b> equal parts: <b>sixths</b>. Cut into <b>8</b>: <b>eighths</b>. The <b class="bottom">bottom number</b> is how many equal parts. The <b class="top">top number</b> is how many are shaded.`,
+    exampleHtml: `<div class="lesson-pair">
+      <span class="lesson-focus">${shapeSvg({ shape: "circle", cuts: eq(6) }, on(0))}<b class="lesson-frac-lbl">${fracHtml(1, 6)}</b><b>one sixth</b></span>
+      <span class="lesson-focus">${shapeSvg({ shape: "circle", cuts: eq(8) }, on(0, 1, 2))}<b class="lesson-frac-lbl">${fracHtml(3, 8)}</b><b>three eighths</b></span>
+    </div>`,
+    voice: "Now we meet two new fractions! Cut a shape into six equal parts, and each part is one sixth. Cut it into eight equal parts, and each part is one eighth. The bottom number tells how many equal parts there are in all. The top number tells how many are shaded. One of six is one sixth. Three of eight is three eighths.",
+  },
   "g3-name": {
     emoji: "🔢", title: "Writing a fraction",
     rule: `The <b class="top">top number</b> counts the shaded parts. The <b class="bottom">bottom number</b> counts all the equal parts.`,
@@ -80,3 +90,6 @@ export const LESSONS = {
     voice: "When the bottom numbers are the same, more parts is bigger. When the top numbers are the same, more cuts make smaller pieces. So one eighth is less than one half. Look at the bars!",
   },
 };
+
+// Mix-Up levels and Grades 4 and 5 live in lessons45.js.
+Object.assign(LESSONS, LESSONS45);

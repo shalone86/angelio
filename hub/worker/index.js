@@ -13,9 +13,12 @@ export const APPS = {
   doubles: "DOUBLES", // Doubles (doubles Worker)
   grammar: "GRAMMAR", // Grammar (grammar Worker)
   fractions: "FRACTIONS", // Fraction Feast (fractions Worker)
+  maps: "MAPS", // Maps, Grids & Geometry (maps Worker)
+  measure: "MEASURE", // Measurement, Time & Money (measure Worker)
   letters: "LETTERS", // Letter Lane (letters Worker)
   read: "READALOUD", // Read Aloud (readaloud Worker)
   spell: "SPELLING", // Spelling (spelling Worker)
+  write: "WRITING", // Writing Skills (writing Worker)
   watch: "WATCH", // Watch & Sing (watch Worker): the kids video lessons, quizzes and songs
   // Articulate also keeps its own address (articulate.shalonely.com): both work, no redirect.
   articulate: "ARTICULATE", // Articulate (articulation Worker)
@@ -24,19 +27,27 @@ export const APPS = {
   porter: "PORTER", // Monastery Porter (porter Worker): keeping the monastery door (a demo)
   match: "MATCH", // Saints Match (match Worker): arcade memory cards with the saints (a demo)
   garden: "GARDEN", // Garden Givers (garden Worker): protect crops & deliver to the food bank (a demo)
+  procession: "PROCESSION", // Procession! (procession Worker): clear the road ahead of the procession
 };
 
 import { normalizeCode, newCode, codeStatus, day, month } from "./codes.js";
 import { stripeApi } from "./stripe.js";
-import { studioApi, backupToGitHub, READING_LIVE, ART_LIVE, CANDLES_LAYOUT, voxKey } from "./studio.js";
+import { moveApi } from "./move.js";
+import { syncApi, cleanupSync } from "./sync.js";
+import { studioApi, backupToGitHub, READING_LIVE, FLUENCY_LIVE, ART_LIVE, CANDLES_LAYOUT, DIORAMA_SCENES, voxKey } from "./studio.js";
 import { artSlug } from "../public/js/art-content.js";
 import { voiceSet, publicClips, isPrivate, putClip, deleteClip, voiceLinkApi, voicesAdminApi } from "./voices.js";
 
 export default {
   // Every night: copy the Studio's library into GitHub (does nothing without a GITHUB_TOKEN secret).
-  async scheduled(event, env, ctx) { ctx.waitUntil(backupToGitHub(env).then((r) => console.log("studio backup", JSON.stringify(r)))); },
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(backupToGitHub(env).then((r) => console.log("studio backup", JSON.stringify(r))));
+    ctx.waitUntil(cleanupSync(env).then((n) => console.log("sync cleanup", n)).catch(() => {})); // kid sync: documents idle for 365 days
+  },
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/move" || url.pathname.startsWith("/api/move/")) return moveApi(request, url, env).catch(() => json({ error: "Something went wrong. Please try again." }, 500));
+    if (url.pathname.startsWith("/api/sync/")) return syncApi(request, url, env).catch(() => json({ error: "Something went wrong. Please try again." }, 500));
     if (url.pathname.startsWith("/api/stripe/")) return stripeApi(request, url, env).catch((e) => json({ error: String(e?.message ?? e) }, 500));
     if (url.pathname.startsWith("/api/")) return api(request, url, env).catch((e) => json({ error: String(e?.message ?? e) }, 500));
     const [, first = "", ...rest] = url.pathname.split("/");
@@ -157,6 +168,12 @@ async function api(request, url, env) {
     if (!obj) return json({ error: "no saved lessons" }, 404);
     return new Response(obj.body, { headers: { "content-type": "application/json", "cache-control": "public, max-age=60", etag: obj.httpEtag } });
   }
+  // Read Together's readings saved in the Studio (the page loads them; 404 = use data/fluency.json).
+  if (route === "GET /api/content/fluency") {
+    const obj = env.WATCH_MEDIA ? await env.WATCH_MEDIA.get(FLUENCY_LIVE) : null;
+    if (!obj) return json({ error: "no saved readings" }, 404);
+    return new Response(obj.body, { headers: { "content-type": "application/json", "cache-control": "public, max-age=60", etag: obj.httpEtag } });
+  }
   // Her drawings (the Studio's Drawings page): everyone may read them (Claude and the games load them here).
   if (route === "GET /api/art") {
     const obj = env.WATCH_MEDIA ? await env.WATCH_MEDIA.get(ART_LIVE) : null;
@@ -167,6 +184,11 @@ async function api(request, url, env) {
   if (route === "GET /api/candles/layout") {
     const obj = env.WATCH_MEDIA ? await env.WATCH_MEDIA.get(CANDLES_LAYOUT) : null;
     return new Response(obj ? obj.body : "{}", { headers: { "content-type": "application/json", "cache-control": "public, max-age=20", "access-control-allow-origin": "*" } });
+  }
+  // Custom Voxel Diorama scenes created in Angelio Studio (/studio/diorama/)
+  if (route === "GET /api/diorama/scenes") {
+    const obj = env.WATCH_MEDIA ? await env.WATCH_MEDIA.get(DIORAMA_SCENES) : null;
+    return new Response(obj ? obj.body : '{"scenes":[]}', { headers: { "content-type": "application/json", "cache-control": "public, max-age=20", "access-control-allow-origin": "*" } });
   }
   if (route === "GET /api/art/vox") {
     const slug = artSlug(url.searchParams.get("slug"));

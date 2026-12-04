@@ -35,6 +35,11 @@ export const LESSONS = {
     exampleHtml: `<div class="lesson-pair"><span class="lesson-focus abc">A a</span><span class="lesson-focus abc">B b</span><span class="lesson-focus abc">D d</span></div>`,
     voice: "Every letter has a big shape and a little shape. Big A, little a. Big B, little b. They make the same sound. Big letters start names and sentences!",
   },
+  "k-sight": {
+    emoji: "👋", title: "Meet the and a", rule: "Some words we don't sound out. We just <b>know</b> them. Two of them are <b>the</b> and <b>a</b>. You will see them in lots of sentences!",
+    exampleHtml: `<div class="lesson-pair"><span class="lesson-focus abc">the</span><span class="lesson-focus abc">a</span><span class="lesson-focus">the <span class="pic big">🐱</span></span><span class="lesson-focus">a <span class="pic big">🎩</span></span></div>`,
+    voice: "Some words we don't sound out. We just know them! This word is the. The cat. And this word is a. A hat. You will see the, and a, in lots of sentences. Let's find them!",
+  },
   "k-blend": {
     emoji: "🧩", title: "Blend the sounds", rule: "Tap each letter to hear its sound. Then press <b>Blend</b> and slide the sounds together into a word!",
     exampleHtml: `<div class="lesson-pair"><span class="lesson-focus abc">c</span><span class="lesson-focus abc">a</span><span class="lesson-focus abc">t</span><span class="lesson-focus">→ <span class="pic big">🐱</span></span></div>`,
@@ -65,6 +70,17 @@ export function buildPatternLessons() {
       exampleHtml: `<div class="lesson-words">${ex.map(word).join("")}</div>`,
       voice: `${p.say} Let's practice: ${ex.map(([s]) => wordOf(s)).join(", ")}!`,
     };
+    // Cards that need more than the first three picture words (kept here so a saved Studio lesson still gets them).
+    if (p.id === "g2-oi-ou") {
+      const two = [["c|ow", "🐮", "ow"], ["sn|ow:oh", "☃️", "oh"]];
+      LESSONS[p.id] = {
+        ...LESSONS[p.id],
+        rule: `${p.teach} <b>ow</b> has <b>two sounds</b>: <b>ow</b> in c<b>ow</b>, and <b>oh</b> in sn<b>ow</b>. Try both, then pick the real word!`,
+        exampleHtml: `<div class="lesson-words">${word(["c|oi|n", "🪙"])}${two.map(([spec, e, say]) => `${word([spec, e])}`).join("")}</div>
+          <p class="muted small" style="text-align:center;margin:8px 0 0">ow says <b>ow</b> (cow) or <b>oh</b> (snow). Try both!</p>`,
+        voice: `${p.say} But look out: o, w has two sounds! In cow, it says {{ow}}. In snow, it says {{oh}}. When a word with o, w looks tricky, try both sounds, and pick the one that is a real word. Let's practice: coin, cow, snow!`,
+      };
+    }
   }
 }
 buildPatternLessons();

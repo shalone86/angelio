@@ -4,7 +4,7 @@
   "short_name": "Candle Rack",
   "description": "Get the church ready before Mass: light the candles, keep the sanctuary lamp burning, and light a candle for each prayer.",
   "start_url": "./",
-  "scope": "./",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#1a1430",

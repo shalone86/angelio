@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Get ready for a trip · Angelio</title>
+  <meta name="description" content="Save Angelio on this device so the apps, games and your chosen Watch &amp; Sing videos work with no internet.">
+  <meta name="theme-color" content="#5bb4ff">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="preload" href="https://angelio.org/fonts/nunito-400-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://angelio.org/fonts/baloo2-400-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="https://angelio.org/fonts/fonts.css">
+  <link rel="stylesheet" href="trip.css">
+</head>
+<body>
+  <header class="top">
+    <a class="home" href="/" aria-label="Angelio home" title="Angelio home"><img src="/icon.svg" width="34" height="34" alt=""></a>
+    <h1>Get ready for a trip</h1>
+  </header>
+  <main>
+    <p class="lead">Save Angelio on this device, so it works on a plane or a long drive with no internet.</p>
+    <p class="state" id="state" role="status" aria-live="polite">Checking this device…</p>
+
+    <section class="panel" aria-labelledby="videos-title">
+      <h2 id="videos-title">🎵 Watch &amp; Sing videos</h2>
+      <p class="note">Videos are big, so pick the ones you want. What fits the season is ticked for you.</p>
+      <ul class="checklist" id="videos"><li class="muted">Loading the videos…</li></ul>
+    </section>
+
+    <section class="panel" aria-labelledby="get-title">
+      <h2 id="get-title">⬇️ Download</h2>
+      <p class="note" id="sizes">Every app and game (about 12 MB), the recorded voices and the videos you ticked.</p>
+      <button class="big" id="go">⬇️ Download all the learning apps</button>
+      <div class="bar" id="bar" hidden><i></i></div>
+      <p class="note" id="progress" aria-live="polite"></p>
+      <ul class="apps" id="apps" aria-label="Apps"></ul>
+      <p class="note" id="storage"></p>
+    </section>
+
+    <section class="panel ios" id="ios" hidden>
+      <h2>📱 On iPhone or iPad</h2>
+      <p>Add Angelio to your Home Screen first (Share, then <b>Add to Home Screen</b>), open it from there, and download in it. The Home Screen app keeps its own downloads, apart from Safari.</p>
+      <p class="note">Safari can clear a website's downloads after a week or two without a visit. The Home Screen app keeps them.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="works-title">
+      <h2 id="works-title">What works offline</h2>
+      <ul class="works">
+        <li class="yes">Every app and game, Today's Lesson and Sticker World</li>
+        <li class="yes">The videos you downloaded</li>
+        <li class="yes">Mom's and Dad's recorded lines. Other words are read by the device's own voice.</li>
+        <li class="no">Videos you didn't download</li>
+        <li class="no">Speech checks (the games that listen) need the internet</li>
+        <li class="no">Syncing kids between devices waits until you're back online</li>
+      </ul>
+    </section>
+
+    <p class="center"><button class="plain-btn" id="remove" hidden>Remove downloads</button></p>
+  </main>
+  <script type="module" src="trip-page.js"></script>
+</body>
+</html>

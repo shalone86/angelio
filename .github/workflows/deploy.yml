@@ -1,0 +1,57 @@
+# Every change to main is tested, then every app and the hub go live on Cloudflare.
+# Needs two repository secrets: CLOUDFLARE_API_TOKEN ("Edit Cloudflare Workers" template) and CLOUDFLARE_ACCOUNT_ID.
+# Studio backups (commits starting "Studio backup:") don't deploy: they only copy content the Studio already serves.
+# Run it by hand: Actions > Test and deploy > Run workflow. Rollback: Cloudflare dashboard > Workers > the app > Deployments.
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: ${{ !startsWith(github.event.head_commit.message, 'Studio backup:') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install (versions locked in package-lock.json)
+        run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Deploy every app, then the hub
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID repository secrets to deploy."
+            exit 1
+          fi
+          failed=""
+          for app in $(ls apps); do
+            echo "::group::$app"
+            npm run deploy -- "$app" || failed="$failed $app"
+            echo "::endgroup::"
+          done
+          if [ -n "$failed" ]; then
+            echo "::error::These apps didn't deploy:$failed. The hub waits until they do; run the workflow again."
+            exit 1
+          fi
+          npm run deploy -- hub

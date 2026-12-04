@@ -4,7 +4,7 @@
   "short_name": "PreK Math",
   "description": "PreK counting, adding and taking away with blocks that snap together and split apart.",
   "start_url": "./",
-  "scope": "./",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#fffaf0",

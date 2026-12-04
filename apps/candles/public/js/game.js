@@ -30,10 +30,10 @@ export function rng(seed) {
 
 /** How hard it is p of the way through (0 → 1): how many candles burn, how fast, how often drafts and people come.
  * `total`: how many candle spots the church has (16 on two racks; the chapel's four racks have 32). */
-export function difficulty(p, total = 16) {
+export function difficulty(p, total = 16, more = 1) {
   const q = Math.max(0, Math.min(1, p));
   return {
-    active: Math.min(total, Math.round(((6 + q * 10) * total) / 16)), // 6 of 16 candles at the start, all near the end
+    active: Math.min(total, Math.round((((6 + q * 10) * total) / 16) * more)), // 6 of 16 candles at the start, all near the end
     burn: 1 + q * 1.2,                             // burn speed
     draftEvery: q < 0.2 ? Infinity : 22 - q * 10,  // no drafts in the first ~18 s
     personEvery: 14 - q * 6,
@@ -50,8 +50,19 @@ export const outLimit = (g) => Math.max(10, Math.round(g.candles.filter((c) => c
 /** How far into the round it is, 0 → 1 (an endless night: how far up the ramp). */
 const progress = (g) => (g.stage.endless ? Math.min(1, g.t / RAMP) : g.t / g.length);
 
-export function newGame({ seed = 1, length = ROUND, stage = SUNDAY } = {}) {
+// TOGETHER (two players on one device, kit/together.js): the church is split down the aisle, Blue plays the left racks
+// (0, 2), Red the right (1, 3). One shared score, combo and lamp; each side has its own taper and tally. A bit busier so
+// two kids have enough to do, and the star goals grow with it.
+export const TOGETHER = { burn: 1.25, people: 1.35, extraPeople: 1, more: 1.3, stars: 1.7 };
+/** Which side a rack is on: the even racks stand left of the aisle (Blue), the odd ones right (Red). Same in every church. */
+export const sideOfRack = (rack) => (rack % 2 ? "red" : "blue");
+/** Which player's candle this is. */
+export const sideOfCandle = (g, id) => sideOfRack(g.candles[id]?.rack ?? 0);
+
+export function newGame({ seed = 1, length = ROUND, stage = SUNDAY, players = 1 } = {}) {
   const r = rng(seed);
+  if (players === 2) stage = { ...stage, burn: (stage.burn ?? 1) * TOGETHER.burn, peopleRate: (stage.peopleRate ?? 1) * TOGETHER.people,
+    maxPeople: (stage.maxPeople ?? 2) + TOGETHER.extraPeople, star2: Math.round((stage.star2 ?? 30) * TOGETHER.stars), star3: Math.round((stage.star3 ?? 450) * TOGETHER.stars) };
   const candles = [], racks = stage.racks ?? RACKS;
   if (stage.endless) length = Infinity;
   for (let rack = 0; rack < racks; rack++) for (let row = 0; row < ROWS; row++) for (let slot = 0; slot < PER_ROW; slot++) {
@@ -59,7 +70,8 @@ export function newGame({ seed = 1, length = ROUND, stage = SUNDAY } = {}) {
   }
   const g = { r, t: 0, length, candles, lamp: 1, lampOut: false, score: 0, combo: 0, bestCombo: 0, lastLight: -Infinity,
     lit: 0, justInTime: 0, outs: 0, helperLit: 0, ready: 0, people: [], nextPerson: 10, nextDraft: Infinity, draft: null,
-    over: false, nextPersonId: 1, stage: { ...SUNDAY, ...stage }, taper: stage.taper ?? 0, tapers: 0, racks, dark: 0, darkWarned: false };
+    over: false, nextPersonId: 1, stage: { ...SUNDAY, ...stage }, taper: stage.taper ?? 0, tapers: 0, racks, dark: 0, darkWarned: false,
+    players, by: { blue: { lit: 0, points: 0 }, red: { lit: 0, points: 0 } }, tp: { blue: stage.taper ?? 0, red: stage.taper ?? 0 } };
   g.nextPerson = 10 / g.stage.peopleRate;
   activate(g);
   // the first ones already burning (at Pascha, all dark)
@@ -73,7 +85,7 @@ const mult = (g) => multFor(g.combo);
 
 /** Turn on candle spots as the round gets busier (they start out, waiting to be lit). */
 function activate(g) {
-  const want = difficulty(progress(g), g.candles.length).active;
+  const want = difficulty(progress(g), g.candles.length, g.players === 2 ? TOGETHER.more : 1).active;
   // fill every rack evenly: the first spot of each rack's rows, then the second…
   const order = [];
   for (let slot = 0; slot < PER_ROW; slot++) for (let rack = 0; rack < g.racks; rack++) for (let row = 0; row < ROWS; row++) order.push(rack * ROWS * PER_ROW + row * PER_ROW + slot);
@@ -91,7 +103,7 @@ export function tick(g, dt) {
   const ev = [];
   if (g.over) return ev;
   g.t = Math.min(g.length, g.t + dt);
-  const d = difficulty(progress(g), g.candles.length);
+  const d = difficulty(progress(g), g.candles.length, g.players === 2 ? TOGETHER.more : 1);
   if (g.stage.endless) d.burn *= 0.6 + g.t / FASTER; // slow at first, then faster and faster all night
   const before = g.candles.filter((c) => c.active).length;
   activate(g);
@@ -163,14 +175,16 @@ export function tick(g, dt) {
 
 /** Tap a candle. Returns {type: 'lit' | 'just-in-time' | 'already' | 'blocked' | 'no-taper' | 'inactive', points, combo,
  * person?, taper?}. */
-export function tapCandle(g, id) {
+export function tapCandle(g, id, player) {
   const c = g.candles[id];
   if (!c || g.over || !c.active) return { type: "inactive", points: 0 };
+  const two = g.players === 2;
+  if (two && sideOfRack(c.rack) !== player) return { type: "other-side", points: 0 }; // not your side: nothing happens
   const person = blockerOf(g, id);
   if (person) return { type: "blocked", points: 0, person };
   if (c.lit && c.life >= LOW) return { type: "already", points: 0 };
-  if (g.stage.taper && g.taper <= 0) return { type: "no-taper", points: 0 };
-  if (g.stage.taper) g.taper--;
+  if (g.stage.taper && taperOf(g, player) <= 0) return { type: "no-taper", points: 0 };
+  if (g.stage.taper) { if (two) g.tp[player]--; else g.taper--; }
   const jit = c.lit; // still burning, but low
   c.lit = true; c.life = 1;
   g.combo = g.t - g.lastLight <= COMBO_GAP ? g.combo + 1 : 1;
@@ -179,22 +193,27 @@ export function tapCandle(g, id) {
   const points = (jit ? 3 : 1) * mult(g);
   if (jit) g.justInTime++; else g.lit++;
   g.score += points;
-  return { type: jit ? "just-in-time" : "lit", points, combo: g.combo, mult: mult(g), taper: g.taper };
+  if (two) { g.by[player].lit++; g.by[player].points += points; }
+  return { type: jit ? "just-in-time" : "lit", points, combo: g.combo, mult: mult(g), taper: taperOf(g, player), player };
 }
 
+/** The candles this player's taper can still light (solo: the one taper). */
+export const taperOf = (g, player) => (g.players === 2 ? g.tp[player] ?? 0 : g.taper);
+
 /** The bonus for lighting `n` candles in one swipe (three or more), added to the score. */
-export function chainBonus(g, n) {
+export function chainBonus(g, n, player) {
   const bonus = n >= 3 ? (n - 2) * 2 * mult(g) : 0;
   g.score += bonus;
+  if (bonus && g.players === 2 && g.by[player]) g.by[player].points += bonus;
   return bonus;
 }
 
 /** A swipe that passed over these candles, in order: each one as a tap, and a bonus for three or more lit. */
-export function swipe(g, ids) {
+export function swipe(g, ids, player) {
   const seen = [...new Set(ids)];
-  const results = seen.map((id) => ({ id, ...tapCandle(g, id) }));
+  const results = seen.map((id) => ({ id, ...tapCandle(g, id, player) }));
   const good = results.filter((x) => x.type === "lit" || x.type === "just-in-time").length;
-  const bonus = chainBonus(g, good);
+  const bonus = chainBonus(g, good, player);
   return { results, chain: good >= 3 ? good : 0, bonus };
 }
 
@@ -222,8 +241,15 @@ export function lightFree(g, id) {
 /** Tap the big candle: light the taper again (full). The combo keeps going if the child is quick about it. */
 export function tapBigCandle(g) {
   if (g.over || !g.stage.taper) return { type: "inactive" };
-  if (g.taper >= g.stage.taper) return { type: "full" };
-  g.taper = g.stage.taper; g.tapers++;
+  // together: the one big candle belongs to both, and lights both tapers (whoever taps it)
+  if (g.players === 2) {
+    if (g.tp.blue >= g.stage.taper && g.tp.red >= g.stage.taper) return { type: "full" };
+    g.tp.blue = g.tp.red = g.stage.taper;
+  } else {
+    if (g.taper >= g.stage.taper) return { type: "full" };
+    g.taper = g.stage.taper;
+  }
+  g.tapers++;
   if (g.combo) g.lastLight = g.t; // the trip to the big candle doesn't break the combo
   return { type: "taper" };
 }

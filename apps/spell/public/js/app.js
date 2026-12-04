@@ -6,7 +6,7 @@ S.init("spelling:v1", { myWords: "", qwerty: false });
 
 import { createRouter } from "./kit/router.js";
 import { speak, stop, unmark, preloadSounds } from "./kit/tts.js";
-import { addSoundVoiceSetting } from "./clips.js"; // Mom's and Dad's recorded sounds ({{ay}}, {{shh}}) in the lessons
+import { addSoundVoiceSetting, voicePickerHtml, wireVoicePicker } from "./clips.js"; // Mom's and Dad's recorded sounds ({{ay}}, {{shh}}) in the lessons
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
@@ -15,11 +15,13 @@ import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
 import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { GRADES, LEVELS, MINE, levelById, makeLevel, PER_LEVEL, starsFor, wordOf, focusIndexes, letterNames, parseMyWords, LETTER_SOUNDS, soundIdsFor, soundSpeak, QWERTY_ROWS, usesQwerty } from "./spelling.js";
 
+import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
+import * as todayMod from "./today.js";
 const app = document.getElementById("app");
 const myWords = () => parseMyWords(S.settings().myWords);
 
 const route = createRouter([
-  [/^$/, viewHome],
+  [/^$/, () => { viewHome(); mountKeepGoing(app, "spell", todayMod, S.settings().lastGrade); }],
   [/^play\/([\w-]+)$/, viewPlay],
   [/^words$/, viewWords],
   [/^grownups$/, () => {
@@ -60,6 +62,7 @@ function viewHome() {
       <h1 class="title">Spelling</h1>
       <p class="lede">Hear a word, then spell it, letter by letter!</p>
       <a class="btn big primary play-btn" href="#/play/${next.id}">▶ Play</a>
+      ${voicePickerHtml()}
       <div class="my-words-card">
         ${mine.length
           ? `<a class="level-card mine" href="#/play/${MINE.id}"><span class="emoji">${MINE.emoji}</span>My Words <span class="muted small">(${mine.length})</span>${starsHtml(S.progress(MINE.id).stars)}</a>
@@ -84,6 +87,7 @@ function viewHome() {
         </div>`).join("")}
       </section>`).join("")}
     ${stickerBook()}`;
+  wireVoicePicker(app, speak);
   app.querySelectorAll("[data-grade]").forEach((btn) => {
     btn.onclick = () => {
       S.setSetting("lastGrade", Number(btn.dataset.grade));
@@ -201,12 +205,14 @@ function viewPlay(id) {
 function lessonFor(level) {
   let ex = "";
   if (level.kind === "pattern") {
-    ex = `<div class="lesson-words">${level.words.slice(0, 3).map(([spec, emoji]) => `<span class="lesson-word lesson-focus"><span class="pic">${emoji}</span>${wordHtml(wordOf(spec), focusIndexes(spec))}</span>`).join("")}</div>`;
+    const shown = level.cardWords ? level.words.filter(([sp]) => level.cardWords.includes(sp)) : level.words.slice(0, 3);
+    ex = `<div class="lesson-words">${shown.map(([spec, emoji]) => `<span class="lesson-word lesson-focus"><span class="pic">${emoji}</span>${wordHtml(wordOf(spec), focusIndexes(spec))}</span>`).join("")}</div>`;
   } else if (level.kind === "rule") {
     ex = `<div class="lesson-words">${level.words.slice(0, 2).map(([w, base, end, emoji]) => `<span class="lesson-word lesson-focus"><span class="pic">${emoji}</span><span class="rule-sum">${esc(base)} + ${esc(end)}</span><span class="spelled">${esc(w)}</span></span>`).join("")}</div>`;
   } else if (level.kind === "abc") {
     ex = `<div class="lesson-words">${["cat", "clock", "crab"].map((w) => `<span class="lesson-word lesson-focus"><span class="spelled"><b class="hl">${w.slice(0, 2)}</b>${w.slice(2)}</span></span>`).join("")}</div>`;
   }
+  if (level.twoSounds) ex += `<div class="lesson-words">${level.twoSounds.map(([spec, emoji, say]) => `<span class="lesson-word lesson-focus"><span class="pic">${emoji}</span>${wordHtml(wordOf(spec), focusIndexes(spec))}<span class="muted small">says ${esc(say)}</span></span>`).join("")}</div>`;
   return { emoji: level.emoji, title: level.title, rule: level.teach, exampleHtml: ex, voice: level.say };
 }
 

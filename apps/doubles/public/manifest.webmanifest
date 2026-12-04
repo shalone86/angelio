@@ -3,6 +3,7 @@
   "short_name": "Doubles!",
   "description": "Montessori doubles, halves, equal groups, arrays, multiplication, and fair-share division for Grades 1, 2, and 3.",
   "start_url": "./",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#fffaf0",
   "theme_color": "#ff8a00",

@@ -23,8 +23,6 @@ body.candle-game main { max-width: none; padding: 0 !important; }
 .candle-play .streak { color: #c25b00; margin-left: 4px; }
 .candle-play .candle-bubble { position: absolute; left: 0; right: 0; margin: 0 auto; bottom: calc(10px + env(safe-area-inset-bottom)); top: auto;
   width: min(92vw, 560px); z-index: 5; } /* centered with margins: the kit's pop animation replaces any transform for a moment */
-.candle-play .candle-lesson { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 560px); max-height: 88vh; overflow: auto; z-index: 10; }
-.lesson-candles { font-size: 2.6rem; letter-spacing: .3em; }
 .prayers, .pops { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .prayer { position: absolute; transform: translate(-50%, -100%); font-size: 2.2rem; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .5)); animation: pray 1.6s ease-in-out infinite; }
 @keyframes pray { 50% { transform: translate(-50%, -112%); } }
@@ -181,3 +179,10 @@ a.stage:active { transform: translateY(2px); box-shadow: none; }
 .finish .finish-links { margin: 14px 0 0 !important; padding-top: 10px; border-top: 1px solid var(--border); gap: 8px !important; }
 .finish .finish-links .btn.world-link { flex: 1 1 140px; justify-content: center; padding: 8px 12px; font-size: .88rem; border-radius: 14px; background: transparent; border: 1.5px solid var(--border); box-shadow: none; color: var(--muted); }
 .finish .finish-links .btn.world-link:hover { color: var(--text); border-color: var(--text); }
+
+/* Two players (kit/together.js has the counters' own styles) */
+.tg-count .taper, .candle-play .tg-count .taper { background: none; box-shadow: none; padding: 0; gap: 2px; }
+.tg-count .taper i { width: 6px; height: 10px; background: rgb(255 255 255 / .35); }
+.tg-count .taper.out { animation: none; background: none; }
+.tg-count .taper i.on { background: radial-gradient(circle at 50% 70%, #fff3b0, #ffb02e 60%, #ff7a1a); }
+.pop.blue.jit, .pop.red.jit { font-size: 1.8rem; }

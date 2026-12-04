@@ -283,3 +283,6 @@ export const MORE_PROPS = [
   { need: 108, items: ["🏴‍☠️", "💰", "🗺️", "⚓"] },
   { need: 126, items: ["🌈", "☁️", "✨", "🎶"] },
 ];
+
+// The drawing helpers, shared with the next playsets (scenes-600.js).
+export const SHAPES = { sky, cloud, sun, stars, hill, pine, snowPine, tree, palm, cactus, cypress, flowers, leaves, snowflakes, columns };

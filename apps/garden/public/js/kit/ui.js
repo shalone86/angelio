@@ -2,12 +2,13 @@
 // the grown-ups settings card, and a click sound for every button.
 
 import * as S from "./store.js";
-import { speak, stop, browserVoices, whenQuiet, chooseVoice, chosenVoice, familyVoices } from "./tts.js";
+import { speak, stop, resetCutoffs, clearAutoMute, isVoiceActive, voiceTurnedOnByKid, browserVoices, whenQuiet, chooseVoice, chosenVoice, familyVoices } from "./tts.js";
 import { health } from "./api.js";
 import { sfx } from "./sound.js";
 import { confetti } from "./fx.js";
 import { spoken } from "./speech.js";
 import { vary } from "./vary.js";
+import { todayNext, todayAdvance, todayMarkDone } from "./today.js";
 import { STICKER_WORLD, DIORAMA_WORLD, BOX_COST, bellsForRound, loadBells, awardBells } from "./stickers.js";
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -92,6 +93,9 @@ export function markDot(root, k, helped) {
  */
 export function showFinish(app, { id, stars, mistakes, title, done, again, next, onAgain, byStars = false, voxelStickers = byStars, bells = byStars }) {
   document.body.classList.remove("in-game");
+  const plan = todayNext(); // in Today's Lesson, Next goes to the next app's stage (or the done screen), not the next stage here
+  if (plan) todayMarkDone(); // this step is done: kept in the kid's record, so leaving now doesn't lose it
+  if (plan) next = { href: plan.href, label: plan.label, today: true };
   const big = byStars ? stars >= 3 : (stars >= 3 || mistakes === 0);
   const perfect = !byStars && mistakes === 0;
   let pool = STICKERS;
@@ -157,15 +161,18 @@ export function showFinish(app, { id, stars, mistakes, title, done, again, next,
       <h1>${heading}</h1>
       ${st.e ? `<p class="new-sticker ${st.big ? "big-sticker" : "mini-sticker"}${st.grew ? " grew" : ""}"><span>${stickerHtml(st.e)}</span><br>${label}</p>` : ""}
       ${line ? `<p class="muted">${esc(line)}</p>` : ""}
-      ${bellCard}
-      <div class="row center">
+      ${plan ? "" : bellCard}
+      ${plan ? `<div class="row center"><a class="btn big primary" data-today-next href="${next.href}">${next.label}</a></div>
+      <p class="row center" style="margin-top:6px"><a class="btn small" href="${again}" data-again>🔁 Try again</a> <a class="btn small" href="/today/">📅 Today's Lesson</a></p>` : `<div class="row center">
         <a class="btn big${st.big ? "" : " primary"}" href="${again}" data-again>🔁 ${againLabel}</a>
         <a class="btn big" href="#/">🏠 Home</a>
         ${next ? `<a class="btn big${st.big ? " primary" : ""}" href="${next.href}">${next.label}</a>` : ""}
-      </div>
-      <p class="finish-links" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:10px"><a class="btn world-link" href="https://angelio.org/"><img src="https://angelio.org/icon.svg" alt="" width="22" height="22" style="vertical-align:-5px;border-radius:6px"> All Angelio games</a>${bells ? ` <a class="btn world-link" href="${DIORAMA_WORLD}">🧱 Voxel Diorama</a>` : ""}${STICKER_WORLD ? ` <a class="btn world-link" href="${STICKER_WORLD}">🌍 Sticker World</a>` : ""}</p>
+      </div>`}
+      ${plan ? "" : `<p class="finish-links" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:10px"><a class="btn world-link" href="https://angelio.org/"><img src="https://angelio.org/icon.svg" alt="" width="22" height="22" style="vertical-align:-5px;border-radius:6px"> All Angelio games</a>${bells ? ` <a class="btn world-link" href="${DIORAMA_WORLD}">🧱 Voxel Diorama</a>` : ""}${STICKER_WORLD ? ` <a class="btn world-link" href="${STICKER_WORLD}">🌍 Sticker World</a>` : ""}</p>`}
     </section>`;
-  speak(spokenLine);
+  speak(plan ? `${spokenLine} ${plan.say}` : spokenLine);
+  const tn = app.querySelector("[data-today-next]");
+  if (tn) tn.addEventListener("click", () => todayAdvance());
   if (onAgain) app.querySelector("[data-again]").onclick = (e) => { e.preventDefault(); onAgain(); };
 }
 
@@ -228,7 +235,11 @@ export async function viewGrownups(app, { extraToggles = [], about = "" } = {}) 
   const voiceSelect = app.querySelector('[data-k="voice"]');
   if (voiceSelect && s.voice) voiceSelect.value = s.voice;
   app.querySelectorAll("[data-k]").forEach((el) => {
-    el.onchange = () => S.setSetting(el.dataset.k, el.type === "checkbox" ? el.checked : el.value);
+    el.onchange = () => {
+      const val = el.type === "checkbox" ? el.checked : el.value;
+      S.setSetting(el.dataset.k, val);
+      if (el.dataset.k === "readAloud") resetCutoffs();
+    };
   });
   showVoicePicker(app.querySelector("[data-voice-picker]"));
   app.querySelector("[data-test]").onclick = () => speak("Hello! Let's learn something fun.", { force: true });
@@ -269,14 +280,43 @@ export function installClickSounds(skip = "[data-own-sound], .key, .choice-card,
   }, true);
 }
 
+let muteNoticeInstalled = false;
+let muteNoticeTimer = 0;
+function showVoiceAutoMutedNotice() {
+  if (typeof document === "undefined") return;
+  let el = document.getElementById("angelio-voice-toast");
+  if (!el) {
+    el = document.createElement("div");
+    el.id = "angelio-voice-toast";
+    el.setAttribute("role", "status");
+    el.style.cssText = "position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;padding:8px 14px;border-radius:999px;background:#183153;color:#fff;border:2px solid #ffc93c;box-shadow:0 8px 24px rgb(0 0 0 /.28);font:800 14px/1.3 Nunito,system-ui,sans-serif;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis";
+    document.body.appendChild(el);
+  }
+  el.textContent = "🔇 Voice paused for this level — tap 🔊 anytime";
+  el.hidden = false;
+  clearTimeout(muteNoticeTimer);
+  muteNoticeTimer = setTimeout(() => { el.hidden = true; }, 3800);
+}
+
 /** A voice / read-aloud toggle button. */
 export function wireVoiceToggle(btn) {
-  btn.setAttribute("aria-pressed", S.settings().readAloud);
+  if (!btn) return;
+  clearAutoMute();
+  if (!muteNoticeInstalled && typeof window !== "undefined") {
+    muteNoticeInstalled = true;
+    window.addEventListener("angelio:voice-auto-muted", () => {
+      document.querySelectorAll("[data-voice]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+      showVoiceAutoMutedNotice();
+    });
+  }
+  btn.setAttribute("aria-pressed", String(isVoiceActive()));
   btn.onclick = () => {
-    const on = !S.settings().readAloud;
+    const on = !isVoiceActive();
+    if (on) voiceTurnedOnByKid(); // turned back on after an auto-pause: keep it on for the rest of the game
     S.setSetting("readAloud", on);
-    btn.setAttribute("aria-pressed", on);
+    resetCutoffs();
+    btn.setAttribute("aria-pressed", String(on));
     sfx.toggle();
-    if (!on) stop();
+    if (!on) stop({ count: false });
   };
 }

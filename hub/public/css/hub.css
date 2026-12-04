@@ -22,8 +22,12 @@ nav a:hover, .home-header .gu:hover { background: rgb(255 255 255 / .4); }
 .hero { text-align: center; padding: 22px 0 56px; position: relative; }
 .hero > * { position: relative; z-index: 1; }
 .sun { position: absolute !important; z-index: 0 !important; right: 4%; top: 0; width: 90px; height: 90px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 14px rgb(255 201 60 / .25), 0 0 60px var(--sun); }
-.feather { font-size: 4rem; display: inline-block; animation: drift 5s ease-in-out infinite; filter: drop-shadow(0 6px 6px rgb(0 0 0 / .12)); }
+/* The feather is a drawing (the logo's own feather), not the 🪶 emoji, which old browsers show as an empty box. */
+.feather { font-size: 4rem; display: inline-block; animation: drift 5.6s ease-in-out infinite; filter: drop-shadow(0 6px 6px rgb(0 0 0 / .12)); }
+.feather svg { display: block; width: 1.15em; height: 1.15em; }
 @keyframes drift { 0%, 100% { transform: translate(-10px, 0) rotate(-14deg); } 50% { transform: translate(10px, -12px) rotate(10deg); } }
+/* A branch rocks from its stem instead of floating. */
+@keyframes rock { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(7deg); } }
 h1 { font: 800 clamp(2.4rem, 9vw, 4rem)/1 "Baloo 2", sans-serif; color: #fff; text-shadow: 0 3px 0 #3a8fd9, 0 8px 20px rgb(30 80 150 / .3); margin: 6px 0 12px; }
 .lede { max-width: 32em; margin: 0 auto 20px; font-size: 1.12rem; font-weight: 700; color: #1f4470; }
 .cta { display: inline-block; background: var(--sun); color: #4a3300; font: 800 1.2rem "Baloo 2", sans-serif; padding: 12px 30px; border-radius: 999px; text-decoration: none; box-shadow: 0 5px 0 #d99a12; }
@@ -67,7 +71,7 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
   .cloud, .cloud::before, .cloud::after { background: #2b4470; } .cardc small { color: #9fcdff; } a { color: #9fcdff; }
   .cardc.soon { background: rgb(28 43 69 / .55); border-color: #2b4470; }
 }
-@media (prefers-reduced-motion: reduce) { .feather { animation: none; } html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { .feather, .wb-em { animation: none; } html { scroll-behavior: auto; } }
 
 /* ".org" on the logo, so nobody types .com by mistake */
 .brand .tld { font-size: .95rem; margin-left: 1px; align-self: flex-end; margin-bottom: 6px; color: #fff7d6; }
@@ -78,7 +82,9 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .world-banner { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; margin: 0 auto 6px; max-width: 760px; padding: 14px 18px; border-radius: 28px;
   background: linear-gradient(135deg, #fff, #fff4cc); color: var(--ink); text-decoration: none; box-shadow: 0 8px 0 #f1d27a, 0 16px 30px rgb(170 120 40 / .15); }
 .world-banner b { font: 800 1.35rem "Baloo 2", sans-serif; }
-.wb-em { font-size: 2.8rem; animation: drift 5s ease-in-out infinite; }
+/* Each icon keeps its own beat (different lengths, started partway in), so they never sway in step. */
+.wb-em { font-size: 2.8rem; animation: drift 6.8s ease-in-out -2.3s infinite; }
+.wb-em.wb-branch { transform-origin: 30% 90%; animation: rock 4.4s ease-in-out -1.1s infinite; }
 .wb-go { margin-left: auto; font-size: 1.4rem; background: var(--sun); border-radius: 50%; width: 46px; height: 46px; flex: none; display: grid; place-items: center; color: #4a3300; }
 .world-banner:active { transform: translateY(4px); box-shadow: 0 4px 0 #f1d27a; }
 @media (prefers-color-scheme: dark) { .only-org { background: #3a3213; } .world-banner { background: linear-gradient(135deg, #1c2b45, #3a3213); } }
@@ -117,6 +123,10 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 @media (max-width: 400px) {
   .home-header nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* The catalog (#apps) is filled by hub.js after the page first paints. Until then, hide what comes after it, so the
+   Games box doesn't flash up near the top and then jump down. If the script never runs, it all shows after 3s anyway. */
+#apps:empty ~ * { visibility: hidden; animation: show-late 0s 3s forwards; }
+@keyframes show-late { to { visibility: visible; } }
 .subject { margin-top: 18px; padding: 14px 14px 18px; border-radius: 30px; background: color-mix(in srgb, var(--c) 12%, var(--card)); box-shadow: 0 6px 0 color-mix(in srgb, var(--c) 30%, transparent); }
 .subject h2 { margin: 0 0 12px 6px; color: color-mix(in srgb, var(--c) 75%, var(--ink)); font-size: 1.45rem; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
@@ -129,7 +139,11 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .tile-go b { font: 800 1.15rem/1.15 "Baloo 2", sans-serif; margin-top: 4px; }
 .tile-go small { background: color-mix(in srgb, var(--c) 16%, #fff); color: color-mix(in srgb, var(--c) 70%, #000); font-weight: 800; font-size: .74rem; padding: 1px 9px; border-radius: 999px; }
 .tile-go p { display: none; margin: 4px 0 0; color: var(--muted); font-size: .86rem; line-height: 1.3; }
-@media (min-width: 720px) { .tiles { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } .tile-go p { display: block; } }
+@media (min-width: 720px) {
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #faith .tiles, #games .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tile-go p { display: block; }
+}
 .tile-say { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border-radius: 50%; border: 0; font-size: 1.15rem; cursor: pointer;
   background: color-mix(in srgb, var(--c) 18%, #fff); box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 35%, #fff); }
 .tile-say.saying { animation: say-pulse .8s ease-in-out infinite; }
@@ -163,11 +177,6 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .reader .em { font-size: 1.5rem; }
 .reader[aria-pressed="true"] { background: #2a6db3; border-color: #2a6db3; color: #fff; }
 
-/* The Games banner on the home page (to angelio.org/games/) */
-.games-banner { background: linear-gradient(135deg, #ffe1d6, #fff4cc); box-shadow: 0 8px 0 #f0b79e; }
-.games-banner:active { box-shadow: 0 4px 0 #f0b79e; }
-@media (prefers-color-scheme: dark) { .games-banner { background: linear-gradient(135deg, #3a1f2a, #3a3213); } }
-
 /* The games page: sleek cover capsules (Option 4+1 hybrid) with aligned art, quiet footer, & corner speaker */
 .game-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; margin: 12px 0 28px; }
 @media (max-width: 520px) { .game-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
@@ -175,15 +184,15 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .game-tile:not(.soon):hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgb(15 23 42 / .12); }
 .game-tile .game-link { display: flex; flex-direction: column; flex: 1; color: var(--ink); text-decoration: none; }
 .game-tile .game-link:active { transform: translateY(2px); }
-.game-cover { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; background: linear-gradient(145deg, #dbeafe, #c7defa); }
+.game-cover { position: relative; aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #dbeafe, #c7defa); }
 .game-tile[data-game="candles"] .game-cover { background: linear-gradient(145deg, #1d2042, #323e78); }
 .game-tile[data-game="usher"] .game-cover { background: linear-gradient(145deg, #f0e6d2, #dccbb0); }
 .game-tile[data-game="porter"] .game-cover { background: linear-gradient(145deg, #e5ddcc, #cfc2a9); }
 .game-tile[data-game="match"] .game-cover { background: linear-gradient(145deg, #22356a, #37559f); }
 .game-tile[data-game="garden"] .game-cover { background: linear-gradient(145deg, #4f9d48, #367834); }
-.game-cover img { width: 82px; height: 82px; border-radius: 20px; box-shadow: 0 6px 16px rgb(0 0 0 / .22); }
+.game-cover img { width: 58%; max-width: 170px; height: auto; aspect-ratio: 1; border-radius: 22%; box-shadow: 0 6px 16px rgb(0 0 0 / .22); } /* scales with the tile, centered */
 .game-cover .big-emoji { font-size: 3rem; line-height: 1; }
-@media (max-width: 520px) { .game-cover img { width: 68px; height: 68px; border-radius: 16px; } }
+
 .game-badge { position: absolute; left: 10px; top: 10px; padding: 3px 9px; border-radius: 99px; background: rgb(15 23 42 / .52); color: #fff; font: 800 .72rem/1.2 Nunito, sans-serif; letter-spacing: .03em; text-transform: uppercase; }
 .game-meta { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
 .game-meta b { font: 800 1.15rem/1.15 "Baloo 2", sans-serif; display: block; }
@@ -191,17 +200,25 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .game-foot { margin-top: auto; padding-top: 8px; display: flex; align-items: center; justify-content: space-between; font-size: .88rem; white-space: nowrap; }
 .game-tile .mine { font-weight: 800; color: #b8860b; }
 .game-tile .game-cta { font-weight: 800; color: var(--muted); font-size: .84rem; }
+.game-tile .game-play { display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 0 12px 12px; border-radius: 16px; background: linear-gradient(#ff9a1f, #e87500); color: #fff; text-decoration: none;
+  font: 800 1.3rem/1 "Baloo 2", sans-serif; letter-spacing: .02em; box-shadow: 0 4px 0 #b85a00, 0 6px 12px rgb(0 0 0 / .14); transition: transform .08s; }
+.game-tile .game-play:hover { filter: brightness(1.05); }
+.game-tile .game-play:active { transform: translateY(3px); box-shadow: 0 1px 0 #b85a00; }
+.game-tile .game-play:focus-visible { outline: 4px solid var(--sun, #ffc93c); outline-offset: 2px; }
 .game-tile.soon { opacity: .72; }
 .game-tile .tile-say { position: absolute; right: 8px; top: 8px; width: 34px; height: 34px; padding: 0; border-radius: 999px; border: 0; box-shadow: none; background: rgb(15 23 42 / .38); color: #fff; font-size: .95rem; display: grid; place-items: center; backdrop-filter: blur(4px); }
 .game-tile .tile-say:hover { background: rgb(15 23 42 / .58); }
 @media (prefers-color-scheme: dark) { .game-tile { border-color: rgb(255 255 255 / .1); } }
 
-.parent-tools a {
-  display: grid; gap: 4px; padding: 12px 14px; border-radius: 20px;
+.parent-tools a, .parent-tools button {
+  display: grid; gap: 4px; padding: 12px 14px; border-radius: 20px; min-height: 44px;
   color: var(--ink); background: var(--sky-2); text-decoration: none;
 }
-.parent-tools a:hover strong { text-decoration: underline; }
+.parent-tools button { border: 0; font: inherit; text-align: left; cursor: pointer; width: 100%; }
+.parent-tools a:hover strong, .parent-tools button:hover strong { text-decoration: underline; }
+.parent-tools :is(a, button):focus-visible { outline: 4px solid var(--sun, #ffc83d); outline-offset: 2px; }
 .parent-tools span { color: var(--muted); }
+.parent-tools .kids-card-face.on { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--kc, #ffd166); border: 2px solid #fff; box-shadow: 0 1px 0 rgb(0 0 0 / .2); font-size: 18px; line-height: 1; vertical-align: middle; color: inherit; }
 
 .section-header { flex-wrap: nowrap; gap: 8px; }
 .section-feather {
@@ -212,10 +229,11 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 
 .sticker-world-action { margin: 28px 0 0; text-align: center; }
 .sticker-world-button {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 52px;
-  padding: 8px 18px; border: 2px solid #eedec2; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 76px;
+  width: min(100%, 520px); box-sizing: border-box;
+  padding: 14px 32px; border: 2px solid #eedec2; border-radius: 999px;
   color: var(--ink); background: linear-gradient(#e3f0ff, var(--card));
-  box-shadow: 0 4px 0 #eedec2; font: 800 1.25rem/1.2 "Baloo 2", Nunito, sans-serif;
+  box-shadow: 0 4px 0 #eedec2; font: 800 1.7rem/1.2 "Baloo 2", Nunito, sans-serif;
   text-decoration: none;
 }
 .sticker-world-button:hover { text-decoration: underline; }
@@ -259,8 +277,63 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .dio-cta:active { transform: translateY(3px); box-shadow: none; }
 @media (prefers-color-scheme: dark) {
   .bell-pill { background: #3a3114; color: #ffe185; border-color: #b58214; box-shadow: 0 3px 0 #0b1526; }
+  .bell-ready { background: #ffc93c; color: #3b2800; }
   .diorama-banner { background: linear-gradient(135deg, #1c2b45, #3a3014); border-color: #b58214; box-shadow: 0 7px 0 #0b1526; }
   .dio-title small { color: #ffd975; }
   .dio-bar { background: #14223a; border-color: #544520; }
   .dio-cta { background: #223556; color: var(--ink); border-color: #b58214; box-shadow: 0 4px 0 #0b1526; }
+  .dio-cta.ready { background: #ffc93c; color: #3b2800; border-color: #d99a12; box-shadow: 0 4px 0 #9e6e06; }
+}
+
+/* Today's Lesson: the big button near the top of the home page */
+.today-banner { margin-top: 0; margin-bottom: 14px; min-height: 76px; background: linear-gradient(135deg, #e3f7ec, #fff4cc); box-shadow: 0 8px 0 #9fd9bb, 0 16px 30px rgb(20 163 127 / .15); }
+.today-banner:active { box-shadow: 0 4px 0 #9fd9bb; }
+.today-banner .wb-em { font-size: 2.2rem; }
+@media (prefers-color-scheme: dark) { .today-banner { background: linear-gradient(135deg, #17382e, #3a3213); } }
+/* Today's Lesson with the Jesse Tree button beside it (Advent only); stacked on a phone */
+.lesson-row { display: flex; gap: 14px; max-width: 760px; margin: 0 auto 14px; }
+.lesson-row > .world-banner { flex: 1 1 0; margin: 0; max-width: none; }
+.jesse-banner { border: 0; font: inherit; text-align: left; cursor: pointer; min-height: 76px; background: linear-gradient(135deg, #f1e8ff, #fff4cc); box-shadow: 0 8px 0 #c9b2ea, 0 16px 30px rgb(107 63 160 / .15); }
+.jesse-banner:active { box-shadow: 0 4px 0 #c9b2ea; }
+.jesse-banner .wb-em { font-size: 2.2rem; }
+.jesse-banner[aria-expanded="true"] .wb-go { transform: rotate(90deg); }
+@media (max-width: 640px) { .lesson-row { flex-direction: column; } .lesson-row > .world-banner { flex: none; } } /* stacked: each card as tall as its words */
+@media (prefers-color-scheme: dark) { .jesse-banner { background: linear-gradient(135deg, #2b2440, #3a3213); box-shadow: 0 8px 0 #0b1526; } }
+/* The Jesse Tree (Advent and Christmas only): an olive tree with the day's prize box at its foot (js/jesse-home.js) */
+.jesse { position: relative; background: linear-gradient(#f7efe0, #fffaf0); box-shadow: 0 8px 0 #e3cfa8; }
+.jesse h2 { display: flex; align-items: center; gap: 10px; color: #5b2f86; padding-right: 112px; }
+.jesse-close { position: absolute; top: 14px; right: 14px; z-index: 2; min-height: 48px; padding: 6px 18px; border: 0; border-radius: 999px; font: 800 1.05rem "Baloo 2", sans-serif; cursor: pointer; background: #fff; color: #5b2f86; box-shadow: 0 4px 0 #c9b2ea; }
+.jesse-close:active { transform: translateY(3px); box-shadow: none; }
+.jesse h2 .tile-say { position: static; }
+.jesse-status { margin: 0 0 8px; font-weight: 800; color: #6b4a1e; }
+.jesse-stage { position: relative; width: 100%; height: min(72vh, 560px); border-radius: 20px; overflow: hidden; background: linear-gradient(#cfe8ff, #f4e9d2 75%); }
+.jesse-stage canvas { display: block; width: 100%; height: 100%; cursor: pointer; }
+.jesse-stage[data-mode="hang"] canvas { cursor: crosshair; }
+.jesse-nogl { display: none; }
+.jesse-card { position: relative; margin: 12px 0 0; padding: 12px 64px 12px 16px; border-radius: 18px; background: rgb(255 255 255 / .94); box-shadow: 0 4px 14px rgb(60 30 90 / .18); color: #183153; }
+.jesse-card b { font: 800 1.25rem "Baloo 2", sans-serif; color: #5b2f86; }
+.jesse-ref { font-weight: 700; color: #8a6a2e; }
+.jesse-card p { margin: 4px 0 0; font-weight: 700; }
+.jesse-card .tile-say { top: 50%; transform: translateY(-50%); }
+.jesse-jesus { color: #6b3fa0; }
+.jesse-jesus::before { content: "✝ "; color: #c08a12; }
+.jesse-watch { margin-top: 8px; min-height: 40px; padding: 4px 16px; border: 0; border-radius: 999px; font: 800 1rem "Baloo 2", sans-serif; cursor: pointer; background: #eee4ff; color: #5b2f86; }
+.jesse-skip { position: absolute; top: 12px; right: 12px; min-height: 44px; padding: 6px 18px; border: 0; border-radius: 999px; font: 800 1rem "Baloo 2", sans-serif; cursor: pointer; background: rgb(255 255 255 / .9); color: #5b2f86; box-shadow: 0 3px 0 rgb(60 30 90 / .25); }
+.jesse-hint { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); margin: 0; padding: 4px 14px; border-radius: 999px; background: rgb(255 255 255 / .8); color: #4b6584; font-weight: 800; font-size: 14px; white-space: nowrap; pointer-events: none; }
+.jesse-stage[data-mode="story"] .jesse-hint { display: none; }
+.jesse-caption { display: none; position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); max-width: calc(100% - 24px); margin: 0; padding: 4px 16px; border-radius: 999px; background: rgb(255 255 255 / .85); color: #5b2f86; font: 800 1rem "Baloo 2", sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+.jesse-stage[data-mode="story"] .jesse-caption { display: block; }
+.jesse-nosound { position: absolute; top: 62px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); margin: 0; padding: 4px 14px; border-radius: 14px; background: rgb(255 255 255 / .9); color: #8a3b12; font-weight: 800; font-size: 14px; text-align: center; pointer-events: none; }
+.jesse-nosound[hidden] { display: none; }
+.jesse-stage[data-mode="story"] canvas { cursor: default; }
+.jesse-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 12px 0 0; }
+.btn-jesse { min-height: 48px; padding: 8px 22px; border: 0; border-radius: 999px; font: 800 1.1rem "Baloo 2", sans-serif; cursor: pointer; background: #6b3fa0; color: #fff; box-shadow: 0 5px 0 #43206b; }
+.btn-jesse:active { transform: translateY(4px); box-shadow: none; }
+#jesse-hang { background: #f2c230; color: #4a3300; box-shadow: 0 5px 0 #c08a12; }
+@media (prefers-color-scheme: dark) {
+  .jesse { background: linear-gradient(#2b2440, #1c2b45); box-shadow: 0 8px 0 #0b1526; }
+  .jesse h2 { color: #d9c2ff; } .jesse-status { color: #f2d9a8; }
+  .jesse-stage { background: linear-gradient(#1d3a66, #3a3424 80%); }
+  .jesse-jesus { color: #d9c2ff; } .jesse-watch { background: #2b2440; color: #d9c2ff; } .jesse-hint, .jesse-skip, .jesse-caption, .jesse-close { background: rgb(28 43 69 / .9); color: #d9c2ff; } .jesse-nosound { background: rgb(28 43 69 / .92); color: #ffcf9e; }
+  .jesse-card { background: rgb(28 43 69 / .95); color: #eaf3ff; } .jesse-card b { color: #d9c2ff; } .jesse-ref { color: #f2d9a8; }
 }

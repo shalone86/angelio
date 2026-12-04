@@ -4,7 +4,7 @@
   "short_name": "Articulation",
   "description": "Pronunciation practice for English learners and kids: flip cards for every English sound and spelling, with recording, listening and a speech checker.",
   "start_url": "./",
-  "scope": "./",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#fff6e8",

@@ -4,7 +4,7 @@
   "short_name": "Mass Usher",
   "description": "Seat the families coming to Mass: make room in the pews and keep families together.",
   "start_url": "./",
-  "scope": "./",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#e9dcc4",

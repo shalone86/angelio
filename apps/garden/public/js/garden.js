@@ -23,6 +23,40 @@ const LAYOUT = [
   { id: "h4", kind: "herb", crop: "mint", x: -19, z: -14 },
 ];
 
+// ---- Two players (Play together): two gardens with the Food Bank cart between them -------------------------------------
+// Blue's garden is on the left (top, on an upright screen), Red's on the right (bottom); the cart is in the middle.
+// Each garden is half the plants of the solo garden, the critters come to each one, and the orders are shared.
+export const SIDES2 = ["blue", "red"];
+export const GARDEN_X = { blue: -20.5, red: 20.5 };
+export const CART_POS = { x: 0, z: -2.5 };
+const LOCAL = [ // one garden, local x/z (Red's is mirrored left to right)
+  { id: "b1", kind: "bed", crop: "carrot", x: -7, z: 5 },
+  { id: "b2", kind: "bed", crop: "tomato", x: 0, z: 5 },
+  { id: "b3", kind: "bed", crop: "celery", x: 7, z: 5 },
+  { id: "t1", kind: "tree", crop: "apple", x: -6, z: -9 },
+  { id: "t2", kind: "tree", crop: "pear", x: 6, z: -9 },
+  { id: "h1", kind: "herb", crop: "basil", x: -7, z: -2.5 },
+  { id: "h2", kind: "herb", crop: "mint", x: 7, z: -2.5 },
+];
+export const twoLayout = (kinds) => SIDES2.flatMap((side) => LOCAL.filter((s) => kinds.includes(s.kind)).map((s) => ({
+  ...s, id: `${side}-${s.id}`, side, x: GARDEN_X[side] + (side === "blue" ? s.x : -s.x), z: s.z,
+})));
+/** A round for two is a bit busier (critters come more often, one more order) and the star scores scale with it. */
+export function twoStage(stage) {
+  const five = (n) => Math.round((n * 1.7) / 5) * 5;
+  return {
+    ...stage, together: true,
+    pestEvery: stage.pestEvery.map((v) => Math.round(v * 0.62 * 100) / 100),
+    maxOrders: stage.maxOrders > 0 ? stage.maxOrders + 1 : 0,
+    maxEaten: stage.maxEaten ? Math.round(stage.maxEaten * 1.5) : stage.maxEaten,
+    star2: five(stage.star2), star3: five(stage.star3),
+  };
+}
+/** Which player a tap belongs to, by the layout: left of the cart (landscape) or above it (an upright screen) is Blue. */
+export const sideOfPoint = (pt, { vertical = false, split }) => ((vertical ? pt.y : pt.x) < split ? "blue" : "red");
+export const sideOfSpot = (g, spotId) => g.spots.find((s) => s.id === spotId)?.side;
+export const sideOfPest = (g, pest) => sideOfSpot(g, pest.spotId);
+
 function rng(seed = 1) {
   let s = (seed >>> 0) || 1;
   return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
@@ -49,8 +83,9 @@ function makeOrder(g) {
   return { id: ++g.orderIds, items, age: 0, fresh, basePoints, penalized: 0 };
 }
 
-export function newGame({ seed = 1, stage = stageById("garden"), gardener = gardenerById("brother") } = {}) {
-  const spots = LAYOUT.filter((s) => stage.kinds.includes(s.kind)).map((s) => ({
+export function newGame({ seed = 1, stage: soloStage = stageById("garden"), gardener = gardenerById("brother"), players = 1 } = {}) {
+  const two = players === 2, stage = two ? twoStage(soloStage) : soloStage;
+  const spots = (two ? twoLayout(stage.kinds) : LAYOUT.filter((s) => stage.kinds.includes(s.kind))).map((s) => ({
     ...s,
     ripe: true,
     grow: 1,
@@ -60,6 +95,8 @@ export function newGame({ seed = 1, stage = stageById("garden"), gardener = gard
     seed,
     stage,
     gardener,
+    players: two ? 2 : 1,
+    by: { blue: { shooed: 0, picked: 0, delivered: 0 }, red: { shooed: 0, picked: 0, delivered: 0 } }, // what each side did (two players)
     r: rng(seed),
     t: 0,
     length: stage.endless ? Infinity : (stage.length ?? 45),
@@ -103,8 +140,14 @@ export function starsFor(g) {
 function spawnPest(g, events) {
   const busy = new Set(g.pests.map((p) => p.spotId));
   const pool = g.stage.pests.map(pestById);
-  let free = g.spots.filter((s) => !busy.has(s.id) && (g.stage.vigil || s.ripe || g.r() < (g.stage.endless ? 0.5 : 0.35)));
-  if (!free.length && (g.stage.endless || g.stage.vigil)) free = g.spots.filter((s) => !busy.has(s.id));
+  let spots = g.spots;
+  if (g.players === 2) { // critters come to both gardens: the garden with fewer right now is next
+    const n = (side) => g.pests.filter((p) => sideOfPest(g, p) === side).length;
+    const side = n("blue") === n("red") ? SIDES2[Math.floor(g.r() * 2)] : n("blue") < n("red") ? "blue" : "red";
+    spots = g.spots.filter((s) => s.side === side);
+  }
+  let free = spots.filter((s) => !busy.has(s.id) && (g.stage.vigil || s.ripe || g.r() < (g.stage.endless ? 0.5 : 0.35)));
+  if (!free.length && (g.stage.endless || g.stage.vigil)) free = spots.filter((s) => !busy.has(s.id));
   if (!free.length) return;
   const targetSpot = free[Math.floor(g.r() * free.length)];
   const allowed = pool.filter((p) => p.targets.includes(targetSpot.kind));
@@ -266,38 +309,41 @@ export function tick(g, dt) {
   return events;
 }
 
-export function tapPest(g, pestId) {
+export function tapPest(g, pestId, player) {
   const events = [];
   if (g.over) return events;
   const idx = g.pests.findIndex((p) => p.id === pestId);
   if (idx < 0) return events;
   const p = g.pests[idx];
   const sp = g.spots.find((s) => s.id === p.spotId);
+  if (g.players === 2 && sp?.side !== player) return events; // the other garden: nothing happens, quietly
   p.hp = (p.hp ?? 1) - 1;
   if (p.hp > 0) {
     p.left = Math.min(p.max, p.left + 1.4);
-    events.push({ type: "shoo-hit", pest: p, spot: sp, leftHp: p.hp });
+    events.push({ type: "shoo-hit", pest: p, spot: sp, leftHp: p.hp, player });
     return events;
   }
   g.pests.splice(idx, 1);
   g.streak += 1;
   g.shooed += 1;
+  if (player && g.by[player]) g.by[player].shooed += 1;
   g.bestStreak = Math.max(g.bestStreak, g.streak);
   const quick = p.left >= p.max * 0.55;
   const mult = multOf(g);
   const points = Math.max(1, Math.round((p.points + (quick ? 2 : 0)) * mult * (g.gardener.pointsScale ?? 1)));
   g.score += points;
-  events.push({ type: "shoo", pest: p, spot: sp, points, mult, quick });
+  events.push({ type: "shoo", pest: p, spot: sp, points, mult, quick, player });
   return events;
 }
 
-export function tapSpot(g, spotId) {
+export function tapSpot(g, spotId, player) {
   if (g.over) return [];
-  const p = g.pests.find((x) => x.spotId === spotId);
-  if (p) return tapPest(g, p.id);
-
   const sp = g.spots.find((s) => s.id === spotId);
   if (!sp) return [];
+  if (g.players === 2 && sp.side !== player) return []; // the other garden: nothing happens, quietly
+  const p = g.pests.find((x) => x.spotId === spotId);
+  if (p) return tapPest(g, p.id, player);
+
   if (g.stage.vigil) return [{ type: "vigil-safe", spot: sp }];
   if (!sp.ripe) return [{ type: "growing", spot: sp }];
 
@@ -329,7 +375,8 @@ export function tapSpot(g, spotId) {
   sp.ripe = false;
   sp.grow = 0;
   g.picked += taken;
-  events.push({ type: "pick", spot: sp, count: taken });
+  if (player && g.by[player]) g.by[player].picked += taken;
+  events.push({ type: "pick", spot: sp, count: taken, player });
 
   for (const ord of touched) {
     if (ord.items.every((it) => it.done)) {
@@ -338,10 +385,11 @@ export function tapSpot(g, spotId) {
       const reward = Math.max(0, orderReward(ord));
       g.score += reward;
       g.delivered += 1;
+      if (player && g.by[player]) g.by[player].delivered += 1; // the basket counts for whoever put its last item in
       g.streak += 1;
       g.bestStreak = Math.max(g.bestStreak, g.streak);
       if (g.orders.length < g.stage.maxOrders) g.nextOrderIn = Math.min(g.nextOrderIn, 0.9);
-      events.push({ type: "deliver", order: ord, reward, late: ord.penalized > 0 });
+      events.push({ type: "deliver", order: ord, reward, late: ord.penalized > 0, player });
     }
   }
   return events;

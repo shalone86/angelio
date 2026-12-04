@@ -4,7 +4,7 @@
   "short_name": "My App",
   "description": "One sentence about the app.",
   "start_url": "./",
-  "scope": "./",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#fffaf0",

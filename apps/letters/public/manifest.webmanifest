@@ -4,7 +4,7 @@
   "short_name": "Letter Lane",
   "description": "PreK and Kindergarten reading games, read aloud.",
   "start_url": "./",
-  "scope": "./",
+  "scope": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#fffaf0",

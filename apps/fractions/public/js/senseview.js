@@ -10,12 +10,13 @@ import { speak } from "./kit/tts.js";
 import { praise, tryAgain, leadIn } from "./kit/vary.js";
 import * as S from "./kit/store.js";
 import { fracHtml } from "./draw.js";
+import { watchFit } from "./fit.js";
 import { fractionWords } from "./fractions.js";
 
 /** "Which is 1/2?" → stacked fractions on screen. */
 const fmt = (text) => esc(text).replace(/(\d+)\/(\d+)/g, (_, a, b) => fracHtml(+a, +b));
 /** "1/2" → "one half" for the voice. */
-const voiceOf = (text) => String(text).replace(/(\d+)\/(\d+)/g, (_, a, b) => fractionWords(+a, +b));
+const voiceOf = (text) => String(text).replace(/(\d+)\/(\d+)/g, (_, a, b) => fractionWords(+a, +b)).replace(/(\d+)\s*%/g, "$1 percent");
 const isFrac = (c) => /^\d+\/\d+$/.test(c);
 
 export function viewSenseList(app) {
@@ -50,6 +51,7 @@ export function viewSense(app, levelId) {
   wireVoiceToggle(app.querySelector("[data-voice]"));
 
   const bubble = app.querySelector(".bubble"), board = app.querySelector(".sense-board"), dock = app.querySelector(".dock");
+  const unfit = watchFit(app.querySelector(".play"), dock);
   const tell = (text, voice = voiceOf(text)) => {
     bubble.querySelector(".say").innerHTML = fmt(text);
     bubble.animate?.([{ transform: "scale(1)" }, { transform: "scale(1.03)" }, { transform: "scale(1)" }], { duration: 280 });
@@ -110,5 +112,5 @@ export function viewSense(app, levelId) {
       next: nx ? { href: `#/sense/${nx.id}`, label: `Next: ${nx.emoji} ${nx.title} ▶` } : { href: "#/", label: "🏠 Fraction Feast" },
     });
   })();
-  return () => { alive = false; };
+  return () => { alive = false; unfit(); };
 }

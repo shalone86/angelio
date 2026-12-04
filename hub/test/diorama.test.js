@@ -1,9 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { GRID, BOX_COST, CATEGORIES, BASES, PIECES, STARTER_IDS, pieceById } from "../public/games/diorama/catalog.js";
+import worker from "../worker/index.js";
+import {
+  GRID, BOX_COST, EARLY_BOX_COST, CATEGORIES, BASES, DEFAULT_BASES, STARTER_BASE_IDS, PIECES, STARTER_IDS,
+  pieceById, baseById, cleanScene, mergeBases,
+} from "../public/games/diorama/catalog.js";
+import { ANIMAL_VARIANTS, animalVariantById } from "../public/games/diorama/animals.js";
 import {
   BELLS_KEY, DIORAMA_KEY, loadBells, saveBells, defaultDiorama, loadDiorama, saveDiorama,
-  canOpenBox, openPrizeBox, placePiece, movePiece, rotatePiece, removePiece, clearBase, setBase,
+  demoDiorama, topWorldTabs, canOpenBox, openPrizeBox, placePiece, movePiece, rotatePiece, removePiece, clearBase, setBase,
 } from "../public/games/diorama/store.js";
 import { bellsForRound, awardBells, loadBells as kitLoadBells } from "../../kit/stickers.js";
 
@@ -12,20 +17,39 @@ const memStore = (init = {}) => {
   return { m, getItem: (k) => m[k] ?? null, setItem: (k, v) => { m[k] = String(v); } };
 };
 
-test("diorama catalog has 30 unique pieces, 4 starters, 3 bases, and valid categories", () => {
+test("diorama catalog has 58 pieces (including 30 animal variants), 14 worlds (chapel and meadow free), valid categories, and clean merge", () => {
   assert.equal(GRID, 8);
   assert.equal(BOX_COST, 100);
-  assert.equal(BASES.length, 3);
-  assert.equal(PIECES.length, 30);
+  assert.equal(BASES.length, 14);
+  assert.equal(DEFAULT_BASES.length, 14);
+  assert.deepEqual(STARTER_BASE_IDS, ["chapel", "meadow"]);
+  assert.equal(new Set(BASES.map((b) => b.id)).size, 14);
+  for (const b of BASES) {
+    assert.ok(b.name && b.short && b.emoji && b.backdropSlug && b.style && b.palette?.sky && b.palette?.tileA);
+  }
+
+  assert.equal(PIECES.length, 58);
   assert.equal(STARTER_IDS.length, 4);
-  assert.equal(new Set(PIECES.map((p) => p.id)).size, 30);
+  assert.equal(new Set(PIECES.map((p) => p.id)).size, 58);
   const catIds = new Set(CATEGORIES.map((c) => c.id).filter((id) => id !== "all"));
   for (const p of PIECES) {
     assert.ok(catIds.has(p.category), `${p.id} category ${p.category}`);
     assert.ok(["common", "special", "rare"].includes(p.rarity), `${p.id} rarity ${p.rarity}`);
     assert.ok(p.name && p.blurb && Array.isArray(p.vox) && p.vox.length > 0, `${p.id} metadata`);
+    if (p.animal) assert.ok(animalVariantById(p.animal), `${p.id} links valid animal ${p.animal}`);
     assert.equal(pieceById(p.id), p);
   }
+  const catalogAnimals = new Set(PIECES.filter((p) => p.animal).map((p) => p.animal));
+  assert.equal(catalogAnimals.size, 30);
+  for (const av of ANIMAL_VARIANTS) assert.ok(catalogAnimals.has(av.id), `catalog missing animal ${av.id}`);
+
+  const custom = cleanScene({ id: "My Forest!", name: "Secret Woods", emoji: "🌲", style: "cabin", palette: { sky: "#123456" } });
+  assert.equal(custom.id, "my-forest");
+  assert.equal(custom.palette.sky, "#123456");
+  const merged = mergeBases(DEFAULT_BASES, [custom, { id: "moon", name: "Blue Moon", emoji: "🌕" }]);
+  assert.equal(merged.length, 15);
+  assert.equal(baseById("my-forest", merged).name, "Secret Woods");
+  assert.equal(baseById("moon", merged).name, "Blue Moon");
 });
 
 test("shared kit bellsForRound and awardBells accumulate cleanly across arcade rounds", () => {
@@ -38,52 +62,68 @@ test("shared kit bellsForRound and awardBells accumulate cleanly across arcade r
   r = awardBells(40, store);
   assert.deepEqual(r, { added: 40, bells: 100, earned: 100, spent: 0, ready: true });
   assert.deepEqual(kitLoadBells(store), { bells: 100, earned: 100, spent: 0 });
-  assert.deepEqual(loadBells(store), { bells: 100, earned: 100, spent: 0 });
+  const { l, ...fields } = loadBells(store); // the ledger `l` rides along for sync
+  assert.deepEqual(fields, { bells: 100, earned: 100, spent: 0 }); assert.ok(l);
 });
 
-test("Prize Box grants free welcome box, spends 100 bells per roll, yields zero duplicates, and stops at 30/30", () => {
+test("Prize Box unlocks both figurines (54) and worlds (12) with zero duplicates until complete", () => {
   let bells = { bells: 0, earned: 0, spent: 0 };
   let dio = defaultDiorama();
+  assert.deepEqual(dio.unlockedBases, ["chapel", "meadow"]);
 
   const wCheck = canOpenBox(bells, dio);
   assert.equal(wCheck.ok, true);
   assert.equal(wCheck.free, true);
   assert.equal(wCheck.reason, "welcome");
+  assert.equal(wCheck.remaining, 66);
 
   const wOpen = openPrizeBox(bells, dio, () => 0.2);
   assert.equal(wOpen.ok, true);
   assert.equal(wOpen.free, true);
   assert.equal(wOpen.bells.bells, 0);
   assert.equal(wOpen.diorama.welcomeClaimed, true);
-  assert.equal(wOpen.diorama.unlocked.length, 5);
-  assert.ok(!STARTER_IDS.includes(wOpen.piece.id));
+  assert.equal(wOpen.diorama.unlocked.length + wOpen.diorama.unlockedBases.length, 7);
 
   bells = wOpen.bells;
   dio = wOpen.diorama;
   assert.equal(canOpenBox(bells, dio).reason, "need-bells");
-  assert.equal(canOpenBox(bells, dio).need, BOX_COST);
+  assert.equal(canOpenBox(bells, dio).need, EARLY_BOX_COST);
 
-  // Give enough bells for all remaining 25 boxes and unbox every piece
-  bells = { bells: 25 * BOX_COST, earned: 25 * BOX_COST, spent: 0 };
+  // Give enough bells for all remaining 65 boxes (pieces + worlds)
+  bells = { bells: (5 * EARLY_BOX_COST + 60 * BOX_COST), earned: 65 * BOX_COST, spent: 0 };
   let step = 0;
-  while (dio.unlocked.length < PIECES.length) {
+  let sawBase = false, sawPiece = false;
+  while (dio.unlocked.length < PIECES.length || dio.unlockedBases.length < BASES.length) {
     const r = openPrizeBox(bells, dio, () => ((step++ * 37) % 100) / 100);
     assert.equal(r.ok, true);
     assert.equal(r.free, false);
+    if (r.kind === "base") sawBase = true;
+    if (r.kind === "piece") sawPiece = true;
     bells = r.bells;
     dio = r.diorama;
   }
 
+  assert.ok(sawBase && sawPiece, "boxes unbox both bases and figurines");
   assert.equal(bells.bells, 0);
-  assert.equal(bells.spent, 25 * BOX_COST);
-  assert.equal(new Set(dio.unlocked).size, 30);
+  assert.equal(bells.spent, (5 * EARLY_BOX_COST + 60 * BOX_COST));
+  assert.equal(new Set(dio.unlocked).size, 58);
+  assert.equal(new Set(dio.unlockedBases).size, 14);
   assert.equal(canOpenBox({ bells: 500, earned: 500, spent: 0 }, dio).reason, "complete");
   assert.equal(openPrizeBox({ bells: 500, earned: 500, spent: 0 }, dio).ok, false);
 });
 
-test("diorama board placement supports multiple copies, collision checks, move/rotate/remove/clear, and persistence", () => {
+test("diorama board placement checks unlocked worlds, unlimited piece copies, v1 migration, and persistence", () => {
   let dio = defaultDiorama();
-  // Multiple copies of an unlocked starter are allowed on empty tiles
+  // Switching or placing on a locked world is refused until unlocked
+  assert.equal(setBase(dio, "moon").reason, "locked");
+  assert.equal(placePiece(dio, "moon", "parish-boy", 0, 0).reason, "locked-base");
+
+  // Unlock a world & switch into it
+  dio = { ...dio, unlockedBases: [...dio.unlockedBases, "garden"] };
+  dio = setBase(dio, "garden").diorama;
+  assert.equal(dio.base, "garden");
+
+  // Multiple copies on chapel are allowed
   let r = placePiece(dio, "chapel", "prop-pew", 0, 0, 0);
   assert.equal(r.ok, true);
   dio = r.diorama;
@@ -93,58 +133,247 @@ test("diorama board placement supports multiple copies, collision checks, move/r
   assert.equal(r.ok, true);
   dio = r.diorama;
 
-  // Reject occupied, locked, or out-of-bounds
   assert.equal(placePiece(dio, "chapel", "parish-boy", 0, 0).reason, "occupied");
   assert.equal(placePiece(dio, "chapel", "prop-altar", 7, 7).reason, "locked");
   assert.equal(placePiece(dio, "chapel", "parish-boy", 8, 0).reason, "out-of-bounds");
   assert.equal(placePiece(dio, "chapel", "parish-boy", -1, 0).reason, "out-of-bounds");
 
-  // Rotate wraps modulo 4
   r = rotatePiece(dio, "chapel", uid1, 3);
   assert.equal(r.item.rot, 3);
   r = rotatePiece(r.diorama, "chapel", uid1, 2);
   assert.equal(r.item.rot, 1);
   dio = r.diorama;
 
-  // Move to free vs occupied tile
   assert.equal(movePiece(dio, "chapel", uid1, 1, 0).reason, "occupied");
   r = movePiece(dio, "chapel", uid1, 6, 7);
   assert.equal(r.ok, true);
   assert.deepEqual([r.item.gx, r.item.gz], [6, 7]);
   dio = r.diorama;
 
-  // Remove, switch base, clear
   dio = removePiece(dio, "chapel", uid1).diorama;
   assert.ok(!dio.placed.chapel.some((x) => x.uid === uid1));
-  dio = setBase(dio, "garden").diorama;
-  assert.equal(dio.base, "garden");
   dio = clearBase(dio, "chapel").diorama;
   assert.equal(dio.placed.chapel.length, 0);
 
-  // Save/load round-trip & sanitization of corrupted state
-  const store = memStore();
+  // v1 migration preserves bases where user had already placed items
+  const store = memStore({
+    [DIORAMA_KEY]: JSON.stringify({
+      unlocked: ["priest-feast"],
+      base: "courtyard",
+      placed: {
+        chapel: [{ uid: "a", id: "priest-feast", gx: 2, gz: 2, rot: 9 }],
+        courtyard: [{ uid: "b", id: "parish-boy", gx: 1, gz: 1, rot: 0 }],
+      },
+    }),
+  });
+  const migrated = loadDiorama(store);
+  assert.ok(migrated.unlockedBases.includes("chapel") && migrated.unlockedBases.includes("courtyard"));
+  assert.equal(migrated.base, "courtyard");
+  assert.equal(migrated.placed.chapel[0].rot, 1);
+
   saveBells({ bells: 140, earned: 240, spent: 100 }, store);
   saveDiorama(dio, store);
   assert.deepEqual(loadBells(store), { bells: 140, earned: 240, spent: 100 });
   assert.equal(loadDiorama(store).base, "garden");
-
-  store.setItem(DIORAMA_KEY, JSON.stringify({
-    unlocked: ["priest-feast", "not-real"],
-    base: "nope",
-    placed: {
-      chapel: [
-        { uid: "a", id: "priest-feast", gx: 2, gz: 2, rot: 9 },
-        { uid: "b", id: "prop-altar", gx: 3, gz: 3, rot: 0 }, // locked -> filtered
-        { uid: "c", id: "parish-boy", gx: 2, gz: 2, rot: 0 }, // colliding tile -> filtered
-        { uid: "d", id: "parish-boy", gx: 99, gz: 0, rot: 0 }, // OOB -> filtered
-      ],
-    },
-  }));
-  const cleaned = loadDiorama(store);
-  assert.equal(cleaned.base, "chapel");
-  assert.ok(STARTER_IDS.every((id) => cleaned.unlocked.includes(id)));
-  assert.ok(cleaned.unlocked.includes("priest-feast"));
-  assert.equal(cleaned.placed.chapel.length, 1);
-  assert.equal(cleaned.placed.chapel[0].rot, 1);
   assert.ok(BELLS_KEY === "angelio:bells");
+});
+
+test("Studio Diorama API reads, cleans, backs up history, and serves public scenes", async () => {
+  const files = new Map();
+  let n = 0;
+  const WATCH_MEDIA = {
+    async get(key) { const f = files.get(key); return f ? { body: f.body, httpEtag: `"${f.etag}"`, json: async () => JSON.parse(f.body), text: async () => f.body } : null; },
+    async put(key, body) { const etag = `e${++n}`; files.set(key, { body: String(body), etag }); return { etag }; },
+  };
+  const env = { ADMIN_KEY: "secret", CODES: { get: async () => null }, WATCH_MEDIA, ASSETS: { fetch: async () => new Response("hub") } };
+
+  const initPub = await (await worker.fetch(new Request("https://angelio.org/api/diorama/scenes"), env)).json();
+  assert.deepEqual(initPub, { scenes: [] });
+
+  const unauth = await worker.fetch(new Request("https://angelio.org/api/admin/studio/diorama", { headers: { "x-admin-key": "wrong" } }), env);
+  assert.equal(unauth.status, 401);
+
+  const post1 = await worker.fetch(new Request("https://angelio.org/api/admin/studio/diorama", {
+    method: "POST",
+    headers: { "x-admin-key": "secret" },
+    body: JSON.stringify({ scenes: [{ name: "Nazareth Home", emoji: "🏠", style: "cabin", palette: { sky: "#ffeedd" } }] }),
+  }), env);
+  const j1 = await post1.json();
+  assert.equal(j1.ok, true);
+  assert.equal(j1.scenes.length, 1);
+  assert.equal(j1.scenes[0].id, "nazareth-home");
+
+  await worker.fetch(new Request("https://angelio.org/api/admin/studio/diorama", {
+    method: "POST",
+    headers: { "x-admin-key": "secret" },
+    body: JSON.stringify({ scenes: [{ id: "nazareth-home", name: "Nazareth Workshop", emoji: "🪚" }] }),
+  }), env);
+  assert.ok([...files.keys()].some((k) => k.startsWith("content/diorama/history/")));
+
+  const pub = await (await worker.fetch(new Request("https://angelio.org/api/diorama/scenes"), env)).json();
+  assert.equal(pub.scenes[0].name, "Nazareth Workshop");
+});
+
+test("topWorldTabs prioritizes populated and most-viewed unlocked worlds while keeping active world visible", () => {
+  let dio = defaultDiorama();
+  // Only the two free worlds unlocked -> chapel (has figures) first
+  assert.deepEqual(topWorldTabs(dio).map((b) => b.id), ["chapel", "meadow"]);
+
+  // Unlock 5 more worlds, empty except chapel and moon
+  dio = {
+    ...dio,
+    unlockedBases: ["chapel", "garden", "courtyard", "meadow", "moon", "fuji"],
+    views: { chapel: 1, garden: 10, courtyard: 8, moon: 4, fuji: 2 },
+  };
+  dio = placePiece(dio, "moon", "parish-boy", 1, 1).diorama;
+  dio = placePiece(dio, "fuji", "parish-boy", 2, 2).diorama;
+
+  // Populated worlds (chapel, moon, fuji) outrank empty garden/courtyard even when garden has more views
+  let tabs = topWorldTabs(dio, BASES, 3).map((b) => b.id);
+  assert.deepEqual(tabs, ["moon", "fuji", "chapel"]);
+
+  // Switching to courtyard bumps views and keeps active courtyard visible in top 3
+  dio = setBase(dio, "courtyard").diorama;
+  assert.equal(dio.views.courtyard, 9);
+  tabs = topWorldTabs(dio, BASES, 3).map((b) => b.id);
+  assert.ok(tabs.includes("courtyard"));
+  assert.equal(tabs.length, 3);
+});
+
+test("demoDiorama unlocks all 58 pieces and 14 worlds with valid seeded builds", () => {
+  const demo = demoDiorama(BASES);
+  assert.equal(demo.unlocked.length, 58);
+  assert.equal(demo.unlockedBases.length, 14);
+  assert.equal(demo.welcomeClaimed, true);
+  assert.deepEqual(topWorldTabs(demo, BASES, 3).map((b) => b.id), ["chapel", "fuji", "moon"]);
+
+  for (const [bid, items] of Object.entries(demo.placed)) {
+    assert.ok(baseById(bid, BASES));
+    const seen = new Set();
+    for (const it of items) {
+      assert.ok(pieceById(it.id), `valid piece ${it.id}`);
+      assert.ok(it.gx >= 0 && it.gx < GRID && it.gz >= 0 && it.gz < GRID);
+      const key = `${it.gx},${it.gz}`;
+      assert.ok(!seen.has(key), `duplicate tile ${bid}:${key}`);
+      seen.add(key);
+    }
+  }
+});
+
+test("two free scenes for new saves and for older one-scene saves; purchases stay", () => {
+  const fresh = loadDiorama(memStore());
+  assert.deepEqual([...fresh.unlockedBases].sort(), ["chapel", "meadow"]);
+  assert.equal(fresh.tourSeen, false);
+
+  // An older save that only had chapel (and a bought world) gets meadow too, nothing is lost.
+  const old = memStore({ [DIORAMA_KEY]: JSON.stringify({ version: 2, unlocked: ["prop-pew"], unlockedBases: ["chapel", "moon"], welcomeClaimed: true, base: "moon", placed: {} }) });
+  const loaded = loadDiorama(old);
+  assert.deepEqual([...loaded.unlockedBases].sort(), ["chapel", "meadow", "moon"]);
+  assert.equal(loaded.base, "moon");
+  assert.equal(loaded.tourSeen, true, "players who already opened their box have seen the basics");
+
+  // Meadow can be used right away and is not a Prize Box reward.
+  assert.equal(setBase(fresh, "meadow").ok, true);
+  assert.equal(placePiece(fresh, "meadow", "parish-boy", 1, 1).ok, true);
+  const rewards = canOpenBox({ bells: 0 }, fresh);
+  assert.equal(rewards.remaining, 66);
+
+  // The tour flag survives saving and opening a box.
+  const seen = { ...fresh, tourSeen: true };
+  assert.equal(openPrizeBox({ bells: 0 }, seen, () => 0.1).diorama.tourSeen, true);
+});
+
+test("hand tour has spoken steps with varied nudge lines and a Help button", async () => {
+  const { TOUR_STEPS, TOUR_DONE_LINES } = await import("../public/games/diorama/tour.js");
+  assert.deepEqual(TOUR_STEPS.map((s) => s.id), ["pick", "place", "hop", "bells"]);
+  for (const s of TOUR_STEPS) assert.ok(s.lines.length >= 1 && s.lines.every((l) => l.length > 10), s.id);
+  for (const s of TOUR_STEPS.filter((x) => !x.manual)) assert.ok(s.lines.length >= 3, `${s.id} has varied nudges`);
+  assert.ok(TOUR_DONE_LINES.length >= 3);
+  const { readFileSync } = await import("node:fs");
+  const html = readFileSync(new URL("../public/games/diorama/index.html", import.meta.url), "utf8");
+  assert.match(html, /id="help-btn"/);
+  const sw = readFileSync(new URL("../public/games/sw.js", import.meta.url), "utf8");
+  assert.match(sw, /diorama\/tour\.js/);
+});
+
+test("geese are in the diorama on their checklist slugs goose-a..d", () => {
+  for (const id of ["goose-a", "goose-b", "goose-c", "goose-d"]) {
+    const p = PIECES.find((x) => x.animal === id);
+    assert.ok(p, `diorama has ${id}`);
+    assert.deepEqual(p.vox, [id]);
+  }
+});
+
+// ───────── herd, counting, early box prices ─────────
+import { herdOf, pieceWords, isCountMilestone, countLine, groupTapLine, staggerDelays } from "../public/games/diorama/herd.js";
+import { boxCostFor, EARLY_BOXES } from "../public/games/diorama/catalog.js";
+import { boxesOpened, nextBoxCost } from "../public/games/diorama/store.js";
+
+test("herd: tapping selects only copies of the same piece, tapped one first", () => {
+  const items = [
+    { uid: "a", id: "animal-horse-a" }, { uid: "b", id: "prop-sheep" }, { uid: "c", id: "animal-horse-a" },
+    { uid: "d", id: "animal-horse-b" }, { uid: "e", id: "animal-horse-a" },
+  ];
+  assert.deepEqual(herdOf(items, "c").map((x) => x.uid), ["c", "a", "e"]);
+  assert.deepEqual(herdOf(items, "b").map((x) => x.uid), ["b"]);
+  assert.deepEqual(herdOf(items, "zzz"), []);
+  const d = staggerDelays(6, () => 0.5);
+  assert.equal(d[0], 0);
+  for (let i = 1; i < d.length; i++) { const gap = d[i] - d[i - 1]; assert.ok(gap >= 30 && gap <= 60, `gap ${gap}`); }
+});
+
+test("herd: plural names, milestones and varied lines", () => {
+  const w = (id) => pieceWords(pieceById(id));
+  assert.deepEqual(w("prop-sheep"), ["sheep", "sheep"]);
+  assert.deepEqual(pieceWords({ name: "Brave Goose", animal: "goose-a" }), ["goose", "geese"]);
+  const horse = PIECES.find((p) => p.animal && animalVariantById(p.animal).kind === "horse");
+  assert.equal(pieceWords(horse)[1], "horses");
+  assert.equal(pieceWords({ name: "Cherry Pony" })[1], "cherry ponies");
+  assert.equal(pieceWords({ name: "Church Bench" })[1], "church benches");
+  assert.equal(pieceWords({ name: "Mouse", plural: "Mice" })[1], "mice");
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 9, 10, 11, 15, 20, 25].filter(isCountMilestone), [3, 5, 10, 15, 20, 25]);
+  assert.equal(countLine(2, horse), null);
+  assert.equal(countLine(4, horse), null);
+  const lines = new Set([0, 0.4, 0.9].map((r) => countLine(15, horse, r)));
+  assert.equal(lines.size, 3);
+  assert.ok(lines.has("You have 15 horses!") && lines.has("Look, 15 horses!") && lines.has("That's a herd of 15 horses!"));
+  assert.equal(groupTapLine(2, horse), null);
+  assert.match(groupTapLine(12, horse, 0), /^12 horses hop!$/);
+});
+
+test("box price: 50 bells for the first 5 opened, then 100; welcome box does not count; ledger spend matches", () => {
+  assert.equal(EARLY_BOX_COST, 50); assert.equal(EARLY_BOXES, 5);
+  assert.deepEqual([0, 1, 4, 5, 6].map(boxCostFor), [50, 50, 50, 100, 100]);
+  let bells = { bells: 1000, earned: 1000, spent: 0 };
+  let dio = defaultDiorama();
+  assert.equal(canOpenBox(bells, dio).free, true);
+  let r = openPrizeBox(bells, dio, () => 0.1);
+  assert.ok(r.free); assert.equal(r.bells.bells, 1000); // welcome is free
+  dio = r.diorama; assert.equal(boxesOpened(dio), 0); assert.equal(canOpenBox(bells, dio).cost, 50);
+  const costs = [];
+  for (let i = 0; i < 7; i++) {
+    const c = canOpenBox(bells, dio); costs.push(c.cost);
+    r = openPrizeBox(bells, dio, () => 0.3);
+    assert.ok(r.ok);
+    assert.equal(bells.bells - r.bells.bells, c.cost);
+    bells = r.bells; dio = r.diorama;
+  }
+  assert.deepEqual(costs, [50, 50, 50, 50, 50, 100, 100]);
+  assert.equal(boxesOpened(dio), 7);
+  // need-more message uses the right price
+  const poor = canOpenBox({ bells: 20, earned: 20, spent: 0 }, { ...defaultDiorama(), welcomeClaimed: true });
+  assert.deepEqual([poor.ok, poor.cost, poor.need], [false, 50, 30]);
+  const late = canOpenBox({ bells: 20, earned: 20, spent: 0 }, { ...dio });
+  assert.deepEqual([late.cost, late.need], [100, 80]);
+});
+
+test("box count survives a save that lost it or a synced copy: derived from unlocks, stored value wins when larger", () => {
+  let dio = defaultDiorama(); dio = { ...dio, welcomeClaimed: true };
+  assert.equal(boxesOpened(dio), 0);
+  const extra = PIECES.filter((p) => !p.starter).slice(0, 6).map((p) => p.id);
+  const six = { ...dio, opened: 0, unlocked: [...dio.unlocked, ...extra] };
+  assert.equal(boxesOpened(six), 5); // 6 extras minus the welcome one
+  assert.equal(nextBoxCost(six), 100);
+  assert.equal(nextBoxCost({ ...dio, opened: 7 }), 100);
+  assert.equal(loadDiorama(memStore({ [DIORAMA_KEY]: JSON.stringify({ ...dio, opened: 3 }) })).opened, 3);
 });

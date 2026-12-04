@@ -36,3 +36,45 @@ test("thousands of questions: the answer is always a choice, no repeats in a cho
     }
   }
 });
+
+// ── "Meet the and a": sight words come before the first short-vowel sentences ──
+import { PATTERNS, wordOf, makePhonics } from "../public/js/phonics.js";
+import { LESSONS } from "../public/js/lessons.js";
+import { seeded } from "../public/js/reading.js";
+
+// Every level id that has ever shipped: saved progress is keyed by these, so none may disappear or move grade.
+const SHIPPED = ["p-letters-1", "p-letters-2", "p-letters-3", "p-letters-4", "k-big-little", "p-first-sounds", "p-rhymes", "p-beats",
+  "k-short-a", "k-short-i", "k-short-o", "k-blend", "k-build", "k-short-u", "k-short-e"];
+
+test("Meet the and a comes first in Kindergarten; blend and build stay after Short a; no shipped level is lost", () => {
+  const ids = STAGES.map((s) => s.id);
+  for (const id of SHIPPED) assert.ok(ids.includes(id), `${id} still exists (saved progress is keyed by it)`);
+  assert.ok(ids.indexOf("k-sight") >= 0 && ids.indexOf("k-sight") < ids.indexOf("k-short-a"), "sight words before short a");
+  const s = STAGES.find((x) => x.id === "k-sight");
+  assert.equal(s.grade, 2); assert.equal(s.level, 1);
+  assert.ok(LESSONS["k-sight"].voice.includes("the") && LESSONS["k-sight"].voice.includes(" a"), "a card that is read aloud");
+});
+
+test("Meet the and a: valid questions over many seeds, both words asked, a gentle hint source", () => {
+  const stage = STAGES.find((x) => x.id === "k-sight");
+  for (let seed = 1; seed < 400; seed++) {
+    const qs = makeStage(stage, seed);
+    assert.equal(qs.length, PER_STAGE);
+    assert.deepEqual(new Set(qs.map((q) => q.answer)), new Set(["the", "a"]));
+    for (const q of qs) {
+      assert.equal(q.type, "sight");
+      assert.equal(q.choices.length, 3);
+      assert.ok(q.choices.some((c) => c.word === q.answer) && new Set(q.choices.map((c) => c.word)).size === 3);
+      assert.ok(q.phrase.split(" ").includes(q.answer) && q.say.includes(q.phrase));
+    }
+  }
+});
+
+test("Short a sentences use only words a child can sound out, plus the and a", () => {
+  const p = PATTERNS.find((x) => x.id === "k-short-a");
+  const known = new Set([...p.pictures.map(([s]) => wordOf(s)), ...p.words.map(wordOf), "the", "a"]);
+  // names and little words that are plain sounded-out three-letter words with the sounds taught by now
+  const ok = new Set(["pam", "dad", "jam", "can", "had", "ran", "sat", "van", "tan", "cat", "hat", "bat", "map", "pan"]);
+  for (const [text] of p.sentences) for (const w of text.toLowerCase().replace(/[^a-z ]/g, "").split(" ")) assert.ok(known.has(w) || ok.has(w), `"${text}": ${w} is not decodable yet`);
+  for (let seed = 1; seed < 100; seed++) for (const q of makePhonics(p, seeded(seed))) assert.ok(q.choices || q.tiles || q.text);
+});

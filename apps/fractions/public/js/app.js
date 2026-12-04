@@ -1,5 +1,5 @@
-// Fraction Feast: fractions for grades 1–3. Cut shapes into fair shares, shade them, name them,
-// put them on a number line and compare them. Plain ES modules, no build step.
+// Fraction Feast: fractions for grades 1–5. Cut shapes into fair shares, shade them, name them, put them on a
+// number line, compare them, add them, multiply them, and meet decimals and percent. Plain ES modules, no build step.
 
 import * as S from "./kit/store.js";
 import { jingleOnce } from "./kit/jingle.js";
@@ -13,21 +13,25 @@ import { keepDockVisible } from "./kit/dock.js";
 import { showLesson } from "./kit/lesson.js";
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
 import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
-import { GRADES, STAGES, stageById, PER_STAGE, makeStage, fractionWords, parseFrac, starsFor } from "./fractions.js";
+import { GRADES, STAGES, nextStage, stageById, PER_STAGE, makeStage, fractionWords, mixedWords, parseFrac, starsFor } from "./fractions.js";
 import { LESSONS } from "./lessons.js";
 import { shapeSvg, barSvg, fracHtml } from "./draw.js";
+import { makeAsks } from "./asks.js";
+import { watchFit } from "./fit.js";
 import { viewSenseList, viewSense } from "./senseview.js";
 
+import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
+import * as todayMod from "./today.js";
 const app = document.getElementById("app");
 
 const route = createRouter([
-  [/^$/, viewHome],
+  [/^$/, () => { viewHome(); mountKeepGoing(app, "fractions", todayMod, S.settings().lastGrade); }],
   [/^play\/([\w-]+)$/, viewPlay],
   [/^sense$/, () => viewSenseList(app)],
   [/^sense\/([\w-]+)$/, (id) => viewSense(app, id)],
   [/^grownups$/, () => viewGrownups(app, { about: ABOUT })],
 ], {
-  before() { stop(); FX.clearFx(); document.body.classList.remove("in-game"); },
+  before() { stop(); FX.clearFx(); document.body.classList.remove("in-game", "has-keypad"); },
 });
 
 const ABOUT = `
@@ -36,7 +40,10 @@ const ABOUT = `
     <li><b>Grade 1:</b> fair shares (equal parts), halves and fourths of a shape.</li>
     <li><b>Grade 2:</b> halves, thirds and fourths; naming the parts and shading a fraction.</li>
     <li><b>Grade 3:</b> fractions as numbers: naming them, placing them on a number line from 0 to 1, equal fractions, and comparing.</li>
+    <li><b>Grade 4:</b> equal fractions by multiplying, comparing unlike fractions, breaking a fraction apart, adding and subtracting, mixed numbers, a whole number times a fraction, and tenths and hundredths as decimals.</li>
+    <li><b>Grade 5:</b> adding and subtracting unlike fractions, fractions as sharing, fraction times fraction, a fraction of a number, dividing with unit fractions, word problems, and a first look at percent.</li>
   </ul>
+  <p>Every level has 8 questions and they get harder as you go. Some you tap, some you build (shade, cut, place on the number line) and some you type. <b>3 stars</b> means no hints used and at most one mistake, so stars show real mastery. Each grade ends with a mix-up level.</p>
   <p>The top number (how many parts we have) is always <b style="color:var(--frac-top)">orange</b>, the bottom number (how many equal parts in all) is always <b style="color:var(--frac-bottom)">blue</b>.</p>
   <p>A mistake gets a hint and a second try; after that the answer is shown and explained, and the game moves on.</p>`;
 
@@ -46,12 +53,15 @@ const ABOUT = `
 const fmt = (text) => esc(text).replace(/(\d+)\/(\d+)/g, (_, a, b) => fracHtml(+a, +b));
 /** "3/4" → "three fourths", " < " → " is less than " (voice). */
 const voiceOf = (text) => String(text)
+  .replace(/(\d+) (\d+)\/(\d+)/g, (_, w, a, b) => mixedWords(+w, +a, +b)) // 2 1/4 → "two and one fourth"
   .replace(/(\d+)\/(\d+)/g, (_, a, b) => fractionWords(+a, +b))
+  .replace(/(\d+(?:\.\d+)?)\s*%/g, "$1 percent") // never "%"
+  .replace(/\$(\d+)/g, "$1 dollars")
   .replace(/ < /g, " is less than ").replace(/ > /g, " is more than ").replace(/ = /g, " equals ");
 
-function tell(bubble, text) {
+function tell(bubble, text, extraVoice = "") {
   bubble.querySelector(".say").innerHTML = fmt(text);
-  bubble.lastSaid = voiceOf(text);
+  bubble.lastSaid = voiceOf(text) + voiceOf(extraVoice);
   bubble.animate?.([{ transform: "scale(1)" }, { transform: "scale(1.03)" }, { transform: "scale(1)" }], { duration: 300 });
   speak(bubble.lastSaid);
 }
@@ -59,7 +69,7 @@ function tell(bubble, text) {
 // ───────── home ─────────
 
 function viewHome() {
-  const next = STAGES.find((s) => !S.progress(s.id).done) ?? STAGES[0];
+  const next = nextStage((id) => S.progress(id).done);
   app.innerHTML = `
     <section class="hero">
       <h1 class="title">Fraction Feast</h1>
@@ -108,6 +118,7 @@ function viewPlay(id) {
         <a class="icon-btn" href="#/" aria-label="Exit">✕</a>
         <div class="dots">${Array.from({ length: PER_STAGE }, (_, k) => `<i data-dot="${k}"></i>`).join("")}</div>
         <button class="icon-btn" data-repeat aria-label="Say it again" title="Say it again">💬</button>
+        <button class="icon-btn" data-hint aria-label="Hint" title="Hint (a hint means no third star)">💡</button>
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
       </div>
       <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${stage.emoji}</span><p class="say"></p></div>
@@ -116,9 +127,16 @@ function viewPlay(id) {
     <div class="dock"></div>`;
   wireVoiceToggle(app.querySelector("[data-voice]"));
   const bubble = app.querySelector(".bubble"), dock = app.querySelector(".dock"), board = app.querySelector(".board");
+  const unfit = watchFit(app.querySelector(".play"), dock); // the whole question on one screen (fit.js)
   app.querySelector("[data-repeat]").onclick = () => bubble.lastSaid && speak(bubble.lastSaid, { force: true });
-  let alive = true, mistakes = 0;
+  let alive = true, mistakes = 0, hints = 0, current = null;
   const ctx = { bubble, dock, board, alive: () => alive, miss: () => mistakes++ };
+  // 💡 asks for a hint. Stars mean mastery: 3 stars only with no hints asked for and at most one mistake.
+  app.querySelector("[data-hint]").onclick = () => {
+    if (!current) return;
+    hints++;
+    tell(bubble, `💡 ${current.hint ?? "Look at the picture and take your time."}`);
+  };
 
   (async () => {
     await showLesson(board, LESSONS[stage.id]);
@@ -126,23 +144,24 @@ function viewPlay(id) {
     const qs = makeStage(stage);
     for (let k = 0; k < qs.length && alive; k++) {
       app.querySelectorAll("[data-dot]").forEach((d) => d.classList.toggle("now", +d.dataset.dot === k));
-      const q = qs[k], before = mistakes;
+      const q = (current = qs[k]), before = mistakes, hintsBefore = hints;
       await ASK[q.type](q, ctx, k === 0 ? "" : `${leadIn()} `);
+      current = null;
       if (!alive) return;
-      markDot(app, k, mistakes > before); // yellow if it took a mistake
+      markDot(app, k, mistakes > before || hints > hintsBefore); // yellow if it took a mistake or a hint
       S.solvedOne();
       await nextButton(dock, k < qs.length - 1 ? "Next ▶" : "Finish 🏁");
     }
     if (!alive) return;
     const i = STAGES.indexOf(stage), nx = STAGES[i + 1];
     showFinish(app, {
-      id: stage.id, stars: starsFor(mistakes), mistakes, title: vary("finish", ["You did it!", "What a feast!", "Fraction champion!", "Wonderful work!"]),
+      id: stage.id, stars: starsFor(mistakes, hints), mistakes, title: vary("finish", ["You did it!", "What a feast!", "Fraction champion!", "Wonderful work!"]),
       done: `${PER_STAGE} done.`,
       again: `#/play/${stage.id}`, onAgain: route,
       next: nx ? { href: `#/play/${nx.id}`, label: `Next: ${nx.emoji} ${nx.title} ▶` } : null,
     });
   })();
-  return () => { alive = false; };
+  return () => { alive = false; unfit(); };
 }
 
 /** Right answer: sound, sparkle, and what it means. */
@@ -162,7 +181,7 @@ function wrong(ctx, el, tries, hint) {
 }
 
 /** Buttons in the dock; resolves when the right one is pressed (or after two misses, with the answer shown). */
-function choose(ctx, q, labelHtml, { onPick, hint, explainWrong } = {}) {
+function choose(ctx, q, labelHtml, { onPick, hint, explainWrong, answerText } = {}) {
   const { dock } = ctx;
   dock.innerHTML = `<div class="choices ${q.type}-choices">${q.choices.map((c) => `<button class="choice-card" data-v="${esc(c)}">${labelHtml(c)}</button>`).join("")}</div>`;
   let tries = 0;
@@ -178,7 +197,7 @@ function choose(ctx, q, labelHtml, { onPick, hint, explainWrong } = {}) {
         const ok = dock.querySelector(`[data-v="${CSS.escape(String(q.answer))}"]`);
         ok?.classList.add("right");
         dock.querySelectorAll("[data-v]").forEach((x) => x.disabled = true);
-        tell(ctx.bubble, `The answer is ${String(q.answer)}. ${q.explain}`);
+        tell(ctx.bubble, `The answer is ${answerText ?? String(q.answer)}. ${q.explain}`);
         resolve();
       }
     });
@@ -203,12 +222,12 @@ const ASK = {
     ctx.board.innerHTML = `${thingLine(q)}<div class="shape-wrap">${shapeSvg(q)}</div>`;
     tell(ctx.bubble, `${lead}${q.prompt}`);
     countParts(ctx.board);
-    await choose(ctx, q, (c) => esc(c), { hint: "Count the equal parts. Two parts are halves, three are thirds, four are fourths." });
+    await choose(ctx, q, (c) => esc(c), { hint: q.hint ?? "Count the equal parts. Two parts are halves, three are thirds, four are fourths." });
   },
 
   // Grade 3: what fraction is shaded?
   async name(q, ctx, lead) {
-    const shaded = shadedSet(q);
+    const shaded = new Set(q.shaded);
     ctx.board.innerHTML = `${thingLine(q)}<div class="shape-wrap">${shapeSvg(q, shaded)}</div>`;
     tell(ctx.bubble, `${lead}${q.prompt}`);
     await choose(ctx, q, (c) => fracHtml(...parseFrac(c)), {
@@ -301,7 +320,7 @@ const ASK = {
     };
     await choose(ctx, q, (c) => fracHtml(...parseFrac(c)), {
       onPick: showBar,
-      explainWrong: (v) => `Look at the bars: ${v} isn't the same length as ${q.k}/${q.n}.`,
+      explainWrong: (v) => (q.odd ? `${v} IS the same amount as ${q.k}/${q.n}. Look for the one that's different.` : `Look at the bars: ${v} isn't the same length as ${q.k}/${q.n}.`),
     });
     showBar(q.answer);
   },
@@ -324,14 +343,8 @@ const ASK = {
   },
 };
 
-/** Which parts are shaded for "name" questions: in a row for circles and bars, scattered in rectangles now and then. */
-function shadedSet(q) {
-  const idx = [...Array(q.n).keys()];
-  if (q.shape === "rect" && Math.random() < 0.5) {
-    for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
-  }
-  return new Set(idx.slice(0, q.k));
-}
+// The newer kinds of question (asks.js) share this app's helpers.
+Object.assign(ASK, makeAsks({ tell, right, wrong, choose, fmt, voiceOf, esc, sfx, FX }));
 
 /** Little numbers pop onto each part, one by one, to help count. */
 function countParts(board) {
