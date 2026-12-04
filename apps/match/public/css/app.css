@@ -154,7 +154,6 @@ body.match-game .topbar { display: none; }
 .card-badge { position: absolute; top: 4px; right: 6px; font-size: .72rem; font-weight: 800; opacity: .75; }
 
 .match-play .match-bubble { width: min(96vw, 580px); margin: 0 auto; z-index: 5; }
-.match-play .match-lesson { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 560px); max-height: 88vh; overflow: auto; z-index: 40; }
 .match-example { font-size: 1.9rem; }
 .pops { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 20; }
 .pop { position: fixed; transform: translate(-50%, -50%); font-weight: 900; font-size: 1.25rem; color: #fff; text-shadow: 0 2px 0 #23386b, 0 0 8px #35549e; animation: popup 1.15s ease-out forwards; white-space: nowrap; }

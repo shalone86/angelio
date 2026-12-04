@@ -10,7 +10,6 @@ import { createRouter } from "./kit/router.js";
 import { speak, stop, whenQuiet } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
-import { showLesson } from "./kit/lesson.js";
 import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { PLAYERS, sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml } from "./kit/together.js";
@@ -18,15 +17,16 @@ import { newGame, taperOf, sideOfCandle, tick, tapCandle, tapLamp, tapBigCandle,
 import { seasonOf, byzantineSeasonOf, COLORS } from "./season.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
 import { createChurch, loadModels, loadLayout, MODELS } from "./church.js";
-import { playButton, howToButton, wireHowTo, moreSection } from "./kit/playfirst.js";
-import { pickPlay, HOME_LINE, homeSpeech, TIP_LINES, darkenForTutorial, coachFor } from "./start.js";
+import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
+import { TIP_LINES, darkenForTutorial } from "./start.js";
 
 const app = document.getElementById("app");
 const season = seasonOf(new Date());
 
 
 const route = createRouter([
-  [/^$/, viewHome],
+  [/^$/, () => viewHome()],
+  [/^menu$/, () => viewHome(true)],
   [/^play(?:\/([a-z]+))?$/, viewPlay],
   [/^grownups$/, () => viewGrownups(app, { about: `<p><b>Candle Rack</b> is a little game about getting the church ready before Mass or the Divine
     Liturgy: lighting the votive candles (or the tapers, in a Byzantine church) and keeping the sanctuary lamp burning, while people come in to pray (tap the
@@ -44,51 +44,34 @@ const bestKey = (st) => (st.id === "sunday" ? "best" : `best-${st.id}`);
 const starsOf = (st) => S.progress(progressId(st)).stars;
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="https://angelio.org/games/">🎮 All the Angelio games</a></p>`;
 
-// "How it works": the old lesson card, now behind the small ❓ on the home page (and nothing before a first round)
-function lessonFor(stage) {
-  const si = STAGES.indexOf(stage);
-  return stage.endless ? {
-    emoji: stage.icon, title: stage.name,
-    rule: "It's late at night in the adoration chapel. Keep the candles burning near Jesus <b>as long as you can</b>. People still come to pray, but there's <b>nobody to help</b>. If <b>too many candles</b> are out at once, the night is over. The candles burn faster and faster as the night goes on!",
-    exampleHtml: `<p class="center lesson-candles">🌙 🕯️ 🕯️ ✨ 🕯️ 🕯️</p>`,
-    voice: "It's late at night in the adoration chapel. Keep the candles burning near Jesus as long as you can. People still come to pray, but there's nobody to help. Your taper lights six candles, then light it again at the big candle. If too many candles are out at once, the night is over. The candles burn faster and faster as the night goes on!",
-  } : si > 0 ? {
-    emoji: stage.icon, title: stage.name,
-    rule: `You carry a <b>taper</b> now. It lights <b>${stage.taper}</b> candles, then tap the <b>big candle</b> to light it again.${stage.dark ? " The church starts <b>dark</b>: bring the light to every candle!" : ""}`,
-    exampleHtml: `<p class="center lesson-candles">${"🔥".repeat(Math.min(stage.taper, 6))} ➜ 🕯️</p>`,
-    voice: `${stage.blurb} You carry a taper now. It lights ${stage.taper} candles. When it's out, tap the big candle to light it again.`,
-  } : {
-    emoji: "🕯️", title: "Get the church ready",
-    rule: "Tap the <b>glowing</b> candles to light them, quickly for a <b>combo</b>. Tap the <b>red lamp</b> when it's low. If someone kneels in the way, tap the <b>priest</b> or the <b>server</b> to help.",
-    exampleHtml: `<p class="center lesson-candles">🕯️ 🕯️ 🔴 🙏</p>`,
-    voice: "Mass starts soon! Tap the glowing candles to light them. Light them quickly, one after another, for a combo! Tap the red lamp when it gets low; it must never go out. And if someone kneels in the way, tap the priest or the altar server, and he'll help.",
-  };
-}
+// the stage "Play" with no stage (#/play, the Games page's ▶ Play) starts: a new kid the first, then the next one not finished yet
+const playStage = () => pickPlay({ stages: STAGES, isOpen, starsOf, last: S.settings().lastStage });
 
-// the stage the big Play button (and the top bar's Play) starts: a new kid the first, then the next one not finished yet
-const playStage = () => pickPlay({ starsOf, last: S.settings().lastStage });
-
-function viewHome() {
+function viewHome(menu = false) {
+  // a kid who has never played goes straight into the first stage; #/menu (the Games page's "Menu") always shows this menu
+  const first = menu ? null : firstVisit(S, STAGES);
+  if (first) { location.replace(`#/play/${first.id}`); return; }
   const dKey = todayKey(), dStage = dailyStage(STAGES, "candles", dKey), dRec = S.dailyRecord(dKey);
-  const go = playStage();
   app.innerHTML = `
     <section class="home-head candle-hero">
-      <h1 class="home-title">${HOME_LINE}</h1>
+      <div class="home-title-wrap">
+        <h1 class="home-title">Candle Rack</h1>
+        <p class="home-sub">Light the candles and keep the lamp burning</p>
+      </div>
       <span class="season-chip" style="--season:${season.hex}"><span></span>${esc(season.name)}</span>
     </section>
-    ${playButton({ href: `#/play/${go.id}`, sub: go.name })}
-    <div class="pf-row">${howToButton()}${togetherChip()}</div>
     <a class="daily-card" href="#/play/daily">
       <span class="daily-left">
         <span class="daily-badge">📅 Today's Challenge</span>
         <b class="daily-stage">${dStage.icon} ${esc(dStage.name)}</b>
+        <span class="daily-date">${esc(todayLabel())}</span>
       </span>
       <span class="daily-right">
-        <span>${dRec.plays ? `${"★".repeat(dRec.stars)}${"☆".repeat(3 - dRec.stars)} · ${dRec.best}` : ""}</span>
+        <span>${dRec.plays ? `${"★".repeat(dRec.stars)}${"☆".repeat(3 - dRec.stars)} · ${dRec.best}` : "Same run for all"}</span>
         <span class="daily-cta">${dRec.plays ? "Retry" : "Play"} →</span>
       </span>
     </a>
-    ${moreSection({ title: "More stages", html: `<section class="stages stages-5">
+    <section class="stages stages-5">
       ${STAGES.map((st, i) => {
         const open = isOpen(i, starsOf), p = S.progress(progressId(st)), best = S.settings()[bestKey(st)] || 0;
         const req = st.opensAfter ? stageById(st.opensAfter) : STAGES[i - 1];
@@ -104,28 +87,18 @@ function viewHome() {
               <b class="stage-name">${esc(st.name)}</b>
               <span class="stage-req">2★ ${esc(req.name)}</span></div>`;
       }).join("")}
-    </section>` })}
-    <div class="stickers-small">${stickerBook({ byStars: true })}</div>
-    ${gamesLink}
-    <div class="how-pop" hidden><div class="how-card"></div></div>`;
-  // ❓ How to play: the old "How it works" card for the stage Play starts; Start ▶ there plays it
-  wireHowTo(app, async () => {
-    const pop = app.querySelector(".how-pop"), card = pop.querySelector(".how-card");
-    pop.hidden = false;
-    let play = false;
-    card.addEventListener("click", (e) => { if (e.target.closest("[data-lesson-start]")) play = true; }, true);
-    await showLesson(card, lessonFor(go));
-    pop.hidden = true;
-    if (play) location.hash = `#/play/${go.id}`;
-  });
+    </section>
+    ${togetherChip()}
+    ${stickerBook({ byStars: true })}
+    ${gamesLink}`;
   // "Play together": a small chip, a short setup, then a round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
     const open = STAGES.filter((st, i) => isOpen(i, starsOf));
-    const last = open.find((st) => st.id === S.settings().lastStage) ?? go;
+    const last = open.find((st) => st.id === S.settings().lastStage) ?? open[0];
     openTogetherSetup({ choices: open.map((st) => ({ id: st.id, label: `${st.icon} ${st.name}` })), chosen: last.id,
       onPlay: (id) => { armTogether(); location.hash = `#/play/${id}`; } });
   });
-  speak(homeSpeech(go));
+  speak(`${season.say} Mass starts soon. Can you get the church ready? Pick a church.`);
 }
 
 // what to say: most lines only once a round (after that a sound and a pop-up are enough), never too close together
@@ -169,7 +142,6 @@ function viewPlay(stageId) {
       <div class="combo-meter" hidden aria-hidden="true"><b>0</b><em>COMBO</em><i>×1</i><span></span></div>
       <div class="prayers" aria-hidden="true"></div>
       <div class="pops" aria-hidden="true"></div>
-      <div class="card candle-lesson" hidden></div>
     </section>`;
   wireVoiceToggle(app.querySelector("[data-voice]"));
   const $ = (s) => app.querySelector(s);

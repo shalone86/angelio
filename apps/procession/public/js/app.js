@@ -8,6 +8,7 @@ import { speak, stop, whenQuiet } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { todayKey, todayLabel, dailySeed, dailyStage, vary } from "./kit/vary.js";
+import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
 import { honk } from "./honk.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml } from "./kit/together.js";
@@ -15,7 +16,7 @@ import { STAGES, stageById, isOpen } from "./stages.js";
 import { CREW, crewById, crewOpen } from "./crew.js";
 import {
   newGame, tick, steerProcession, setTarget, setStick, runnerOf, sideOfOb, canFix,
-  starsFor, multiplierOf, KINDS, MOVING_KINDS, isNight, FRONT_Z, SPAWN_Z, ROAD_HALF, spawnFlock, GEESE_INTRO, GEESE_LINES, GEESE_DONE,
+  starsFor, multiplierOf, KINDS, MOVING_KINDS, isNight, FRONT_Z, SPAWN_Z, ROAD_HALF, LANE_X, spawnFlock, GEESE_INTRO, GEESE_LINES, GEESE_DONE,
 } from "./procession.js";
 import { createRoad, loadModels, MODELS } from "./road.js";
 
@@ -25,7 +26,8 @@ const modelsPromise = loadModels(MODELS);
 const app = document.getElementById("app");
 const GAMES = "https://angelio.org/games/";
 const route = createRouter([
-  [/^$/, viewHome],
+  [/^$/, () => viewHome()],
+  [/^menu$/, () => viewHome(true)],
   [/^play(?:\/([a-z]+))?$/, viewPlay],
   [/^grownups$/, () => viewGrownups(app, { about: `<p><b>Procession!</b> is a fast, gentle touch arcade game built from the
     Pico Parish PICO-8 game. Walk ahead of the procession to patch potholes, light street lamps, repair broken bridges, and wave cars &amp; pups off the road — or tap <b>◀ / ▶</b> to steer the procession cleanly around single-lane hazards! Unlock five helpers with special skills. Nothing is collected; best scores and Parish Bells stay on this device.</p>` })],
@@ -38,7 +40,13 @@ const starsById = (id) => starsOf(stageById(id));
 const myCrew = () => { const c = crewById(S.settings().crew); return crewOpen(c, starsById) ? c : CREW[0]; };
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 
-function viewHome() {
+// the stage "Play" with no stage (#/play, the Games page's ▶ Play) starts: a new kid the first, then the next one not finished yet
+const playStage = () => pickPlay({ stages: STAGES, isOpen, starsOf, last: S.settings().lastStage });
+
+function viewHome(menu = false) {
+  // a kid who has never played goes straight into the first stage; #/menu (the Games page's "Menu") always shows this menu
+  const first = menu ? null : firstVisit(S, STAGES);
+  if (first) { location.replace(`#/play/${first.id}`); return; }
   const cur = myCrew();
   const dKey = todayKey(), dStage = dailyStage(STAGES, "procession", dKey), dRec = S.dailyRecord(dKey);
   app.innerHTML = `
@@ -118,7 +126,7 @@ function viewHome() {
 function viewPlay(stageId) {
   const daily = stageId === "daily", dateKey = todayKey();
   const two = !daily && takeTogether(); // set up on the home page; every new round starts solo again
-  const stage = daily ? dailyStage(STAGES, "procession", dateKey) : stageById(stageId ?? S.settings().lastStage), si = STAGES.indexOf(stage);
+  const stage = daily ? dailyStage(STAGES, "procession", dateKey) : (stageId ? stageById(stageId) : playStage()), si = STAGES.indexOf(stage);
   if (!daily && !isOpen(si, starsOf)) { location.hash = "#/"; return; }
   if (!daily) S.setSetting("lastStage", stage.id);
   document.body.classList.add("proc-game");
@@ -196,6 +204,7 @@ function viewPlay(stageId) {
     if (!road || g.over || g.arriving) return;
     if (steerProcession(g, dir, rel)) {
       sfx.tap();
+      coach?.done("steer");
       renderSteering();
     }
   }
@@ -284,6 +293,20 @@ function viewPlay(stageId) {
   const pinMap = new Map();
   let lastCandlesKey = "";
 
+  // teach by doing (kit/playfirst.js): on a kid's first rounds a hand shows the first fix and the first steer, once per kid; never with two players or in Today's Challenge
+  const coach = two || daily ? null : coachFor(S, (line) => say(bubble, line));
+  const center = (el) => { const r = el?.getBoundingClientRect(); return r?.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; };
+  let tipOb = null; // the hazard the hand is showing now
+  function coachStep() {
+    if (!coach || !road || g.over || g.arriving) return;
+    if (coach.active && tipOb && (tipOb.done || !g.obs.includes(tipOb))) { coach.stop(); tipOb = null; } // it's gone without a fix: the hand tries again with the next one
+    if (coach.active) return;
+    const fix = g.obs.find((o) => !o.done && o.z > SPAWN_Z + 14 && o.z < FRONT_Z - 14 && canFix(g.crew, o) && pinMap.has(o.id));
+    if (fix && coach.tip("fix", vary("tip-fix", ["Tap the hazard to fix it!", "Tap it, and your helper runs to fix it!", "See that? Tap it to fix it before the procession gets there!"]), () => center(pinMap.get(fix.id)))) { tipOb = fix; return; }
+    const hit = g.obs.find((o) => !o.done && o.hz && Math.abs(o.x - LANE_X[g.procLane]) < o.halfW + 8 && o.z > -30 && o.z < FRONT_Z - 8);
+    if (hit && coach.tip("steer", vary("tip-steer", ["The procession is heading for trouble! Tap an arrow to steer around it.", "Tap ◀ or ▶ to steer the procession into another lane!"]), () => center(app.querySelector(g.procLane === 0 ? "#steer-r" : "#steer-l")))) tipOb = hit;
+  }
+
   function syncHud() {
     const sec = stage.endless ? Math.floor(g.elapsed) : Math.max(0, Math.ceil(stage.length - g.elapsed));
     clockEl.textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`;
@@ -341,7 +364,7 @@ function viewPlay(stageId) {
   function handleEvents(events) {
     for (const ev of events) {
       if (ev.type === "fixed") {
-        sfx.pop();
+        sfx.pop(); coach?.done("fix");
         const pt = road.project(ev.o.x, 6, ev.o.z);
         if (ev.o.kind === "goose") honk(ev.o.gosling ? 1.6 : 1);
         popAt(pt.x, pt.y, `${ev.o.kind === "goose" ? "Honk! " : ""}+${ev.pts}`, `${ev.mult > 1 ? "good" : ""} ${ev.by ?? ""}`);
@@ -389,6 +412,7 @@ function viewPlay(stageId) {
     removeEventListener("keydown", onKeyDown);
     removeEventListener("keyup", onKeyUp);
     removeEventListener("resize", onResize);
+    coach?.stop();
     road?.dispose();
     road = null;
   }
@@ -452,6 +476,7 @@ function viewPlay(stageId) {
     road?.sync(g);
     syncHud();
     renderPins();
+    coachStep();
     syncCounters();
     if (events.length) handleEvents(events);
     if (alive) raf = requestAnimationFrame(frame);

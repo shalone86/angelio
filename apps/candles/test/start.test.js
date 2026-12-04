@@ -1,12 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { pickPlay, coachFor, darkenForTutorial, homeSpeech, HOME_LINE, TIP_LINES, DONE_STARS } from "../public/js/start.js";
-import { nextStage, playButton, howToButton, moreSection, spotEl, createCoach } from "../public/js/kit/playfirst.js";
-import { STAGES } from "../public/js/stages.js";
+import { darkenForTutorial, TIP_LINES } from "../public/js/start.js";
+import { nextStage, pickPlay as pick, neverPlayed, firstVisit, coachFor, spotEl, createCoach, DONE_STARS } from "../public/js/kit/playfirst.js";
+import { STAGES, isOpen } from "../public/js/stages.js";
 import { newGame, needy } from "../public/js/game.js";
 
 const stars = (o) => (st) => o[st.id] ?? 0;
+const pickPlay = ({ starsOf, last }) => pick({ stages: STAGES, isOpen, starsOf, last });
 const ids = STAGES.map((s) => s.id); // sunday, liturgy, christmas, pascha, adoration
 
 test("Play: a new kid starts the first stage", () => {
@@ -36,17 +37,6 @@ test("the generic pick works for any game's stages", () => {
   assert.equal(nextStage(st, { done: (s) => s.id === "a" }).id, "b");
   assert.equal(nextStage(st, { open: (i) => i < 2, done: () => true, last: "c" }).id, "a"); // the last one played is locked: the first
   assert.equal(nextStage(st, { done: () => true, last: "b" }).id, "b");
-});
-
-test("what the start screen says: one line, then the stage Play starts", () => {
-  assert.equal(HOME_LINE, "Light the candles before Mass!");
-  assert.equal(homeSpeech(STAGES[1]), "Light the candles before Mass! Tap Play for Divine Liturgy.");
-  const html = playButton({ href: "#/play/sunday", sub: "Sunday Mass" });
-  assert.match(html, /href="#\/play\/sunday"/);
-  assert.match(html, /▶ Play/);
-  assert.match(html, /aria-label="Play, Sunday Mass"/);
-  assert.match(howToButton(), /data-how/);
-  assert.match(moreSection({ title: "More stages", html: "<p>x</p>" }), /<details class="pf-more"><summary>More stages<\/summary>/);
 });
 
 // a kid's save, as the game keeps it (kit/store.js)
@@ -110,12 +100,37 @@ test("the first round starts with one candle out, so the first tap is obvious", 
   assert.deepEqual(needy(g), [id]);
 });
 
-test("deep links and the top bar's Play are unchanged (#/play/<stage> goes straight into the round)", () => {
+test("#/play with no stage starts the next stage; #/play/<stage> and Today's Challenge are unchanged", () => {
   const src = fs.readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
   assert.match(src, /\[\/\^play\(\?:\\\/\(\[a-z\]\+\)\)\?\$\/, viewPlay\]/);
-  assert.match(src, /stageId \? stageById\(stageId\)/);
+  assert.match(src, /stageId \? stageById\(stageId\) : playStage\(\)/);
   assert.match(src, /if \(!daily && !isOpen\(si, starsOf\)\) \{ location\.hash = "#\/"; return; \}/);
-  assert.equal((src.match(/showLesson\(/g) ?? []).length, 1, "the How it works card only opens from ❓, never before a round");
+  assert.equal((src.match(/showLesson\(/g) ?? []).length, 0, "no lesson card before a round: the hand teaches");
+});
+test("the home menu is the stage-card home again (stages, Today's Challenge, Play together, stickers), and a never-played kid skips it once", () => {
+  const src = fs.readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
+  for (const bit of ['class="stages stages-5"', 'class="stage card', 'href="#/play/daily"', "Today's Challenge", "togetherChip()", "stickerBook({ byStars: true })"]) assert.ok(src.includes(bit), bit);
+  assert.ok(!src.includes("pf-play") && !src.includes("moreSection"), "the Play-first home is gone");
+  assert.match(src, /\[\/\^menu\$\/, \(\) => viewHome\(true\)\]/);
+  assert.match(src, /firstVisit\(S, STAGES\)/);
+});
+test("a kid who never played goes straight in; after a round (or a best score, or Today's Challenge) the menu shows", async () => {
+  const { S } = await storeFor("candles:v1");
+  assert.equal(neverPlayed(S), true);
+  const k = (await import(`../public/js/kit/playfirst.js?fresh${Math.random()}`));
+  assert.equal(k.firstVisit(S, STAGES).id, "sunday", "the first, ordinary stage");
+  assert.equal(k.firstVisit(S, STAGES), null, "only once per page load: ✕ in the first round shows the menu");
+  S.setSetting("lastStage", "sunday"); // starting a round isn't playing one
+  assert.equal(neverPlayed(S), true);
+  S.finishLevel("rack-sunday", 1);
+  assert.equal(neverPlayed(S), false);
+  delete globalThis.localStorage;
+  for (const set of [(S2) => S2.setSetting("best", 40), (S2) => S2.saveDaily("2026-12-04", 10, 1)]) {
+    const { S: S2 } = await storeFor("candles:v1");
+    set(S2);
+    assert.equal(neverPlayed(S2), false);
+    delete globalThis.localStorage;
+  }
 });
 test("remembered choices: the last stage is saved, and Play comes back to it when everything is done", async () => {
   const { S } = await storeFor("candles:v1");

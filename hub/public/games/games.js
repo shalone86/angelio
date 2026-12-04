@@ -25,7 +25,7 @@ const tile = (a) => {
   const m = a.path ? mine(a.path) : null;
   const spoken = a.say ?? `${a.name}. ${a.blurb}`;
   return `<article class="game-tile${a.path ? "" : " soon"}" data-game="${esc(a.path || "soon")}">
-    <a class="game-link" href="${a.path ? `/${a.path}/` : "#soon"}" ${a.path ? "" : 'aria-disabled="true" tabindex="-1"'} aria-label="${esc(a.name)}: ${esc(a.blurb)}">
+    <a class="game-link" href="${a.path ? `/${a.path}/#/menu` : "#soon"}" ${a.path ? "" : 'aria-disabled="true" tabindex="-1"'} aria-label="${esc(a.name)}: ${esc(a.blurb)}">
       <div class="game-cover">
         ${a.path ? `<img src="/${a.path}/icon.svg" alt="" width="84" height="84">` : `<span class="big-emoji" aria-hidden="true">${a.emoji}</span>`}
         ${!a.path ? `<span class="game-badge">Soon</span>` : ""}
@@ -34,16 +34,20 @@ const tile = (a) => {
         <b>${esc(a.name)}</b>
         <p>${esc(a.blurb)}</p>
         <div class="game-foot">
-          ${m ? `<span class="mine">${"★".repeat(m.stars)}${"☆".repeat(3 - m.stars)}${m.best ? ` · ${m.best}` : ""}</span>` : `<span class="game-cta">${a.path ? "Tap to play" : "Coming soon"}</span>`}
+          ${m ? `<span class="mine">${"★".repeat(m.stars)}${"☆".repeat(3 - m.stars)}${m.best ? ` · ${m.best}` : ""}</span>` : `<span class="game-cta">${a.path ? "Menu" : "Coming soon"}</span>`}
         </div>
       </div>
     </a>
+    ${a.path ? `<a class="game-play" href="/${a.path}/#/play" data-play="${esc(a.path)}" aria-label="Play ${esc(a.name)} now">▶ Play</a>` : ""}
     <button type="button" class="tile-say" data-say="${esc(spoken)}" aria-label="Hear about ${esc(a.name)}">🔊</button>
   </article>`;
 };
 document.getElementById("games").innerHTML = games.filter((a) => a.path).map(tile).join("");
 document.getElementById("soon").innerHTML = games.filter((a) => !a.path).map(tile).join("");
 document.getElementById("soon").addEventListener("click", (e) => { if (e.target.closest('a[aria-disabled="true"]')) e.preventDefault(); });
+
+// ▶ Play goes straight into the game's next stage (/<game>/#/play: a new kid's first, then the next one not finished yet);
+// the rest of the tile opens the game's own menu (/<game>/#/menu).
 
 // Parish Bells + Prize Box + 3D Voxel Diorama progress across the arcade games
 function renderDioramaBanner(bases = DEFAULT_BASES) {

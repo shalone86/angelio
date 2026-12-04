@@ -23,8 +23,6 @@ body.candle-game main { max-width: none; padding: 0 !important; }
 .candle-play .streak { color: #c25b00; margin-left: 4px; }
 .candle-play .candle-bubble { position: absolute; left: 0; right: 0; margin: 0 auto; bottom: calc(10px + env(safe-area-inset-bottom)); top: auto;
   width: min(92vw, 560px); z-index: 5; } /* centered with margins: the kit's pop animation replaces any transform for a moment */
-.candle-play .candle-lesson { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 560px); max-height: 88vh; overflow: auto; z-index: 10; }
-.lesson-candles { font-size: 2.6rem; letter-spacing: .3em; }
 .prayers, .pops { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .prayer { position: absolute; transform: translate(-50%, -100%); font-size: 2.2rem; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .5)); animation: pray 1.6s ease-in-out infinite; }
 @keyframes pray { 50% { transform: translate(-50%, -112%); } }
@@ -188,19 +186,3 @@ a.stage:active { transform: translateY(2px); box-shadow: none; }
 .tg-count .taper.out { animation: none; background: none; }
 .tg-count .taper i.on { background: radial-gradient(circle at 50% 70%, #fff3b0, #ffb02e 60%, #ff7a1a); }
 .pop.blue.jit, .pop.red.jit { font-size: 1.8rem; }
-
-/* Play first (kit/playfirst.js): one big Play button, one line, everything else small under it */
-.candle-hero { justify-content: center; text-align: center; gap: 6px 12px; padding: 4px 0 0; }
-.candle-hero .home-title { font-size: clamp(1.3rem, 5.2vw, 1.9rem); }
-.pf-row .tg-chip-row { margin: 0; }
-.daily-card { padding: 7px 12px; margin: 2px 0 6px; }
-.daily-stage { font-size: .88rem; }
-.pf-more .stages { margin: 2px 0 0; gap: 7px; }
-.pf-more .stage { min-height: 70px; padding: 8px 9px; }
-.pf-more .stage-name { font-size: .84rem; }
-.stickers-small .sticker-book { margin: 6px 0; padding: 7px 11px; }
-.stickers-small .sticker-book .muted.small { display: none; }
-.how-pop { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 14px; background: rgb(20 14 40 / .6); overflow: auto; }
-.how-pop[hidden] { display: none; }
-.how-card { width: min(94vw, 560px); max-height: 92vh; overflow: auto; }
-@media (min-width: 1024px) { .pf-play { min-height: 110px; } }

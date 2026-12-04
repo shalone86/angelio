@@ -8,7 +8,7 @@ import { createRouter } from "./kit/router.js";
 import { speak, stop, whenQuiet } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
-import { showLesson } from "./kit/lesson.js";
+import { pickPlay, firstVisit } from "./kit/playfirst.js";
 import { todayKey, todayLabel, dailySeed, dailyStage, vary } from "./kit/vary.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { cropById, pestById } from "./crops.js";
@@ -22,7 +22,8 @@ import { createPlot, loadModels, MODELS } from "./plot.js";
 const app = document.getElementById("app");
 const GAMES = "https://angelio.org/games/";
 const route = createRouter([
-  [/^$/, viewHome],
+  [/^$/, () => viewHome()],
+  [/^menu$/, () => viewHome(true)],
   [/^play(?:\/([a-z]+))?$/, viewPlay],
   [/^grownups$/, () => viewGrownups(app, { about: `<p><b>Garden Givers</b> is a monastery garden and harvest game with
     four 45-second stages (veggie beds, the fruit orchard, herbs, and Night Vigil) plus <b>Endless Harvest</b>. Tap critters to shoo them off
@@ -40,7 +41,13 @@ const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href
 
 const GARDENER_SHORT = { brother: "Brother", sister: "Sister", bugs: "Bug-Shooer", double: "Double", patient: "Patient", green: "Green Thumb" };
 
-function viewHome() {
+// the stage "Play" with no stage (#/play, the Games page's ▶ Play) starts: a new kid the first, then the next one not finished yet
+const playStage = () => pickPlay({ stages: STAGES, isOpen, starsOf, last: S.settings().lastStage });
+
+function viewHome(menu = false) {
+  // a kid who has never played goes straight into the first stage; #/menu (the Games page's "Menu") always shows this menu
+  const first = menu ? null : firstVisit(S, STAGES);
+  if (first) { location.replace(`#/play/${first.id}`); return; }
   const cur = myGardener();
   const dKey = todayKey(), dStage = dailyStage(STAGES, "garden", dKey), dRec = S.dailyRecord(dKey);
   app.innerHTML = `
@@ -121,7 +128,7 @@ function viewHome() {
 function viewPlay(stageId) {
   const daily = stageId === "daily", dateKey = todayKey();
   const two = !daily && takeTogether(); // set up on the home page; every new round starts solo again (Today's Challenge is always solo)
-  const stage = daily ? dailyStage(STAGES, "garden", dateKey) : stageById(stageId ?? S.settings().lastStage), si = STAGES.indexOf(stage);
+  const stage = daily ? dailyStage(STAGES, "garden", dateKey) : (stageId ? stageById(stageId) : playStage()), si = STAGES.indexOf(stage);
   if (!daily && !isOpen(si, starsOf)) { location.hash = "#/"; return; }
   if (!daily) S.setSetting("lastStage", stage.id);
   document.body.classList.add("in-game", "garden-game");
@@ -145,7 +152,6 @@ function viewPlay(stageId) {
       <div class="orders-bar" data-orders></div>
       <div class="bubble garden-bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${who.icon}</span><p class="say"></p></div>
       <div class="pops" aria-hidden="true"></div>
-      <div class="card garden-lesson" hidden></div>
     </section>`;
   wireVoiceToggle(app.querySelector("[data-voice]"));
 
@@ -305,28 +311,6 @@ function viewPlay(stageId) {
   }
 
   (async () => {
-    if (!daily && !S.progress(progressId(stage)).plays) {
-      const card = $(".garden-lesson");
-      card.hidden = false;
-      await showLesson(card, {
-        emoji: stage.icon,
-        title: stage.name,
-        rule: stage.vigil
-          ? `Night falls on the monastery garden! Critters swarm faster as dawn nears — tap raccoons and squirrels twice to shoo them off and guard every plant!`
-          : stage.endless
-          ? `Endless harvest! Tap critters fast to shoo them and fill Food Bank orders. Every 30 seconds more critters swarm in — once ${stage.maxEaten} crops are eaten, the stage ends!`
-          : `Bugs and critters come for your crops — tap them fast to shoo them off! Tap ripe produce matching the <b>Food Bank</b> orders above to pack each basket automatically before it waits too long!`,
-        exampleHtml: `<p class="center garden-example">${stage.vigil ? "🐛 🐦 🐿️ 🦝 ➜ 👆" : "🐛 ➜ 👆 &nbsp; 🥕 🍎 ➜ 🧺 ➜ 🚐"}</p>`,
-        voice: stage.vigil
-          ? `Night falls on the garden! More critters swarm in as dawn draws near, and raccoons and squirrels take two taps!`
-          : stage.endless
-          ? `Endless harvest! More critters come every thirty seconds. Protect your crops and fill Food Bank orders before the eaten meter fills up!`
-          : `Tap bugs and critters fast to shoo them off! Then tap ripe fruits and veggies that the Food Bank ordered before they wait too long!`,
-      });
-      card.hidden = true;
-      if (!alive) return;
-    }
-
     say(bubble, "Opening the garden gate…", { speakText: false });
     const models = await loadModels(MODELS);
     if (!alive) return;

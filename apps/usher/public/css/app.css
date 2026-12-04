@@ -32,7 +32,6 @@ body.usher-game .topbar { display: none; }
 .pins { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .pin { position: absolute; transform: translate(-50%, -100%); font-size: 1rem; filter: drop-shadow(0 1px 1px rgb(0 0 0 / .4)); }
 .ush-play .ush-bubble { position: absolute; left: 0; right: 0; margin: 0 auto; bottom: calc(10px + env(safe-area-inset-bottom)); width: min(94vw, 560px); z-index: 5; }
-.ush-play .ush-lesson { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 560px); max-height: 88vh; overflow: auto; z-index: 40; } /* above the bubble (sideways it sits in a fixed column) */
 .ush-example { font-size: 2.2rem; }
 .pops { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 6; }
 .pop { position: absolute; transform: translate(-50%, -50%); font-weight: 900; font-size: 1.3rem; color: #fff; text-shadow: 0 2px 0 #2a4a7a, 0 0 6px #2a6db3; animation: popup 1.2s ease-out forwards; white-space: nowrap; }

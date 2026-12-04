@@ -1,16 +1,14 @@
-// "Play first": the start screen of an arcade game. One tap, nothing to read, then you're playing.
+// "Play first": the way an arcade game starts. Nothing to read, one tap and you're playing.
 //
-//   1. A big ▶ Play button at the top starts the right stage: a new kid gets the first, a returning kid the next one not
-//      finished yet (or the one played last when they're all done). `nextStage` picks it; `playButton` draws it.
-//   2. Teach by doing: on a kid's first rounds a pointing hand shows each new idea at the moment it first matters, with one
+//   1. Play with no stage (`#/play`, the Games page's big ▶ Play) starts the right stage: a new kid gets the first, a
+//      returning kid the next one not finished yet (or the one played last when they're all done). `pickPlay` picks it.
+//   2. A kid who has never played the game goes straight into its first stage when the game opens (`neverPlayed`,
+//      `firstVisit`); after a round the game's own home menu shows as usual (`#/menu` always opens it).
+//   3. Teach by doing: on a kid's first rounds a pointing hand shows each new idea at the moment it first matters, with one
 //      spoken line (`createCoach`: tip(id, line, where) … done(id)). Which tips were seen is saved per kid by the game.
-//   3. Everything else sits under Play, smaller: `moreSection` (a collapsed "More stages ▾"), `howToButton` (a small ❓ that opens
-//      the game's existing "How it works" card).
 //
-// Candle Rack is the first game on it (apps/candles/public/js/app.js); Usher, Porter, Garden, Procession and Match can follow.
-//
-//   const stage = nextStage(STAGES, { open: (i) => isOpen(i, starsOf), done: (st) => starsOf(st) >= 2, last: S.settings().lastStage });
-//   app.innerHTML = `${playButton({ href: `#/play/${stage.id}`, sub: stage.name })} ${howToButton()} ${moreSection({ title: "More stages", html })}`;
+//   const go = pickPlay({ stages: STAGES, isOpen, starsOf, last: S.settings().lastStage });
+//   const first = firstVisit(S, STAGES);   // the stage to start straight away, or null (home shows)
 
 import { pointTo } from "./point.js";
 
@@ -26,53 +24,33 @@ export function nextStage(stages, { open = () => true, done = () => false, last 
   return (i >= 0 && open(i) ? stages[i] : null) ?? stages[0];
 }
 
-const CSS = `.pf-play{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:min(100%,520px);min-height:96px;margin:10px auto 8px;padding:12px 18px;border-radius:28px;
- text-decoration:none;color:var(--accent-ink,#fff);background:linear-gradient(var(--accent,#ff8a00),var(--accent-strong,#d96a00));box-shadow:0 6px 0 var(--accent-strong,#d96a00),0 10px 18px rgb(0 0 0/.18);
- animation:pfPulse 2.4s ease-in-out infinite;transition:transform .08s}
-.pf-play:active{transform:translateY(4px);box-shadow:0 2px 0 var(--accent-strong,#d96a00)}
-.pf-go{font:800 clamp(2rem,9vw,2.8rem)/1.05 var(--font-display,inherit);letter-spacing:.02em}
-.pf-sub{font-weight:800;font-size:1rem;opacity:.92}
-.pf-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:4px 0 10px}
-.pf-how{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border-radius:999px;font:inherit;font-weight:800;font-size:.92rem;cursor:pointer;
- background:var(--surface,#fff);color:var(--text,#222);border:1.5px solid var(--border,#ddd);box-shadow:0 2px 0 var(--border,#ddd)}
-.pf-how:active{transform:translateY(1px)}
-.pf-more{margin:6px 0 10px;border-radius:16px;border:1.5px solid var(--border,#ddd);background:var(--surface,#fff)}
-.pf-more>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:8px 14px;font-weight:800;cursor:pointer;list-style:none}
-.pf-more>summary::-webkit-details-marker{display:none}
-.pf-more>summary::after{content:"▾";font-size:1.1rem;transition:transform .15s}
-.pf-more[open]>summary::after{transform:rotate(180deg)}
-.pf-more>.pf-body{padding:0 10px 10px}
-@keyframes pfPulse{50%{transform:scale(1.025)}}
-@media (prefers-reduced-motion:reduce){.pf-play{animation:none}.pf-more>summary::after{transition:none}}`;
+/** Two stars finish a stage (they open the next one). */
+export const DONE_STARS = 2;
 
-/** Add the start-screen styles once (every helper below does it). */
-export function style(doc = typeof document !== "undefined" ? document : null) {
-  if (!doc?.head || doc.getElementById("pf-css")) return;
-  const s = doc.createElement("style");
-  s.id = "pf-css";
-  s.textContent = CSS;
-  doc.head.append(s);
+/** The stage `#/play` (no stage) starts: nextStage over a game's STAGES. isOpen(i, starsOf) is the game's own rule. */
+export function pickPlay({ stages, isOpen, starsOf, last = null }) {
+  return nextStage(stages, { open: (i) => isOpen(i, starsOf), done: (st) => (starsOf(st) ?? 0) >= DONE_STARS, last });
 }
 
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-
-/** The big Play button (HTML): a link to `href`, "▶ Play" large and the stage's name small under it. */
-export function playButton({ href, label = "Play", sub = "" } = {}) {
-  style();
-  return `<a class="pf-play" href="${esc(href)}" data-play aria-label="${esc(sub ? `${label}, ${sub}` : label)}"><span class="pf-go">▶ ${esc(label)}</span>${sub ? `<small class="pf-sub">${esc(sub)}</small>` : ""}</a>`;
+/** Has this kid never played the game? No finished round in any stage, no best score, no Today's Challenge. `S` is kit/store.js. */
+export function neverPlayed(S) {
+  const lv = Object.values(S.levels() ?? {});
+  if (lv.some((l) => (l?.plays ?? 0) > 0 || (l?.stars ?? 0) > 0)) return false;
+  const st = S.settings();
+  if ((st.daily?.plays ?? 0) > 0) return false;
+  return !Object.entries(st).some(([k, v]) => /^best/.test(k) && Number(v) > 0);
 }
 
-/** The small ❓ "How to play" button (HTML); wire it with `wireHowTo`. */
-export function howToButton(label = "How to play") {
-  style();
-  return `<button type="button" class="pf-how" data-how>❓ ${esc(label)}</button>`;
-}
-export function wireHowTo(root, onTap) { root.querySelector("[data-how]")?.addEventListener("click", onTap); }
-
-/** A collapsed section under Play, e.g. "More stages ▾" (HTML; `open` starts it open). */
-export function moreSection({ title, html, open = false } = {}) {
-  style();
-  return `<details class="pf-more"${open ? " open" : ""}><summary>${esc(title)}</summary><div class="pf-body">${html}</div></details>`;
+let autoUsed = false;
+/**
+ * The stage to start at once when the game's home opens, or null: only for a kid who has never played, and only once per
+ * page load (so ✕ in that first round shows the menu instead of starting it again). The first stage of the list is the
+ * easiest ordinary one in every game, never an endless stage or Today's Challenge.
+ */
+export function firstVisit(S, stages) {
+  if (autoUsed || !neverPlayed(S)) return null;
+  autoUsed = true;
+  return stages.find((st) => !st.endless) ?? stages[0];
 }
 
 /** Something the pointing hand can aim at: a spot on the screen, given by `at()` ({ x, y } or null), about `size` px wide. */
@@ -111,3 +89,6 @@ export function createCoach({ seen, save, say, wait = 700, hand = (next, opts) =
     get active() { return active; },
   };
 }
+
+/** The first-round coach for a kid, kept in the game's save as `tips` (a list of seen tip ids). `S` is kit/store.js; `hand` is for tests. */
+export const coachFor = (S, say, hand) => createCoach({ seen: () => S.settings().tips ?? [], save: (list) => S.setSetting("tips", list), say, ...(hand ? { hand } : {}) });

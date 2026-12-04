@@ -13,7 +13,7 @@ import { createRouter } from "./kit/router.js";
 import { speak, stop, whenQuiet } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
-import { showLesson } from "./kit/lesson.js";
+import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
 import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { newGame, tick, tapPew, scoot, autoScoot, current, starsFor, sideOfPew } from "./usher.js";
@@ -25,7 +25,8 @@ import { createNave, loadModels, MODELS } from "./nave.js";
 const app = document.getElementById("app");
 const GAMES = "https://angelio.org/games/"; // all the Angelio games (angelio.org/games/)
 const route = createRouter([
-  [/^$/, viewHome],
+  [/^$/, () => viewHome()],
+  [/^menu$/, () => viewHome(true)],
   [/^play(?:\/([a-z]+))?$/, viewPlay],
   [/^grownups$/, () => viewGrownups(app, { about: `<p><b>Mass Usher</b> is a little game about seating families before Mass.
     Tap a pew (or the round button by it) to walk a family there, swipe so people scoot down and make room, and tap again to seat them.
@@ -42,7 +43,13 @@ const bestKey = (st, two = false) => (two ? `best2-${st.id}` : st.id === "sunday
 const starsOf = (st) => S.progress(progressId(st)).stars;
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 
-function viewHome() {
+// the stage "Play" with no stage (#/play, the Games page's ▶ Play) starts: a new kid the first, then the next one not finished yet
+const playStage = () => pickPlay({ stages: STAGES, isOpen, starsOf, last: S.settings().lastStage });
+
+function viewHome(menu = false) {
+  // a kid who has never played goes straight into the first stage; #/menu (the Games page's "Menu") always shows this menu
+  const first = menu ? null : firstVisit(S, STAGES);
+  if (first) { location.replace(`#/play/${first.id}`); return; }
   const cur = myUsher();
   const dKey = todayKey(), dStage = dailyStage(STAGES, "usher", dKey), dRec = S.dailyRecord(dKey);
   const shortName = (u) => (u.name === "Usher" ? "Usher" : u.name.replace(/ Usher$/, ""));
@@ -142,10 +149,10 @@ const NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eig
 const dots = (fam, n = fam.size - fam.seated) => `<span class="fam" style="--c:${fam.color}">${"<i></i>".repeat(n)}</span>`;
 
 function viewPlay(stageId) {
-  // "Play" in the top bar (#/play, no stage): the church played last; #/play/daily: Today's Challenge
+  // "Play" in the top bar (#/play, no stage): the next stage, like the Games page's ▶ Play; #/play/daily: Today's Challenge
   const daily = stageId === "daily", dateKey = todayKey();
   const two = !daily && takeTogether(); // set up on the home page; every new round starts solo again (Today's Challenge is always solo)
-  const stage = daily ? dailyStage(STAGES, "usher", dateKey) : stageById(stageId ?? S.settings().lastStage), si = STAGES.indexOf(stage);
+  const stage = daily ? dailyStage(STAGES, "usher", dateKey) : (stageId ? stageById(stageId) : playStage()), si = STAGES.indexOf(stage);
   if (!daily && !isOpen(si, starsOf)) { location.hash = "#/"; return; }
   if (!daily) S.setSetting("lastStage", stage.id);
   const service = stage.rite === "byzantine" ? "Liturgy" : "Mass"; // a Byzantine church: the Divine Liturgy, not Mass
@@ -167,12 +174,15 @@ function viewPlay(stageId) {
       <div class="pins" aria-hidden="true"></div>
       <div class="bubble ush-bubble" aria-live="polite"><span class="mascot" aria-hidden="true">⛪</span><p class="say"></p></div>
       <div class="pops" aria-hidden="true"></div>
-      <div class="card ush-lesson" hidden></div>
     </section>`;
   wireVoiceToggle(app.querySelector("[data-voice]"));
   const $ = (s) => app.querySelector(s);
   const bubble = $(".ush-bubble"), popsEl = $(".pops"), pinsEl = $(".pins"), canvas = $("canvas.nave"), btns = $("[data-pew-btns]");
   const talk = talker(bubble);
+  // teach by doing (kit/playfirst.js): on a kid's first rounds a hand shows the first tap and the second, once per kid; never with two players or in Today's Challenge
+  const coach = two || daily ? null : coachFor(S, (line) => talk(line, { urgent: true }));
+  const tip = (id, lines, at) => !!coach?.tip(id, vary(`tip-${id}`, lines), at);
+  const tipDone = (id) => coach?.done(id);
   let alive = true, raf = 0, nave = null;
   // each side (or the one solo line) has its own state: is its usher walking, and which family is at its doors
   const sides = two ? ["blue", "red"] : [undefined];
@@ -180,22 +190,6 @@ function viewPlay(stageId) {
   const withSel = (side, k) => `[data-${k}="${side ?? ""}"]`;
 
   (async () => {
-    if (!two && !daily && !S.progress(progressId(stage)).plays && (si === 0 || stage.endless)) {
-      const card = $(".ush-lesson"); card.hidden = false;
-      await showLesson(card, stage.endless ? {
-        emoji: stage.icon, title: stage.name,
-        rule: "Late at night, people come to pray and <b>go home</b> again. Keep seating them! If the <b>line at the doors</b> gets too long, the night is over.",
-        exampleHtml: `<p class="center ush-example">🌙 🧍🧍 ➜ 🪑🪑</p>`,
-        voice: "It's late at night, and Jesus is on the altar for adoration. People come to pray, and after a while they go home again, so seats free up. Keep seating everyone! If the line at the doors gets too long, the night is over.",
-      } : {
-        emoji: "⛪", title: "Seat the families",
-        rule: "Tap a <b>pew</b> (or the round button by it) to walk a family there. <b>Swipe</b> so the people in that pew scoot down. Tap it <b>again</b> to seat the family. Seat each family <b>together</b>!",
-        exampleHtml: `<p class="center ush-example">👨‍👩‍👧 ➜ 🪑🪑🪑</p>`,
-        voice: "Families are coming to Mass! Tap a pew to walk a family there. Swipe so the people in that pew scoot down and make room. Then tap the pew again to seat the family. Families like to sit together!",
-      });
-      card.hidden = true;
-      if (!alive) return;
-    }
     say(bubble, "Opening the church doors…", { speakText: false });
     const models = await loadModels(MODELS);
     if (!alive) return;
@@ -218,6 +212,9 @@ function viewPlay(stageId) {
     // ── a big button by each pew (its empty seats on it): the only way to pick a pew, so taps land cleanly ──
     btns.innerHTML = g.pews.map((p) => `<button type="button" class="pew-btn${p.standing ? " stand" : ""}${two ? ` ${sideOfPew(p.id)}` : ""}" data-pew="${p.id}" aria-label="${p.standing ? "Standing room" : `Pew ${p.id + 1}`}"></button>`).join("");
     const btnOf = (id) => btns.querySelector(`[data-pew="${id}"]`);
+    const spotOf = (id) => () => { const r = btnOf(id)?.getBoundingClientRect(); return r?.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; };
+    // the pew the hand shows first: a seat for the whole family if there is one
+    const pewForHand = () => { const f = current(g), need = f ? f.size - f.seated : 1; return (g.pews.find((p) => !p.standing && p.seats.filter((x) => !x).length >= need) ?? g.pews.find((p) => !p.standing) ?? g.pews[0]).id; };
     // a pew is picked by its button or by tapping the pew itself (a swipe never picks one)
     const choose = async (id, player) => {
       if (g.over || id == null) return;
@@ -226,23 +223,23 @@ function viewPlay(stageId) {
       const r = tapPew(g, id, player);
       if (r.type === "other-side") return; // the other player's pew: nothing happens, quietly
       if (r.type === "walk") {
-        L.walking = true; sfx.tap(); nave.sync(g);
+        L.walking = true; sfx.tap(); nave.sync(g); tipDone("walk");
         await nave.walkTo(id, side); L.walking = false;
         // the experienced usher: people scoot as soon as you get there
         if (autoScoot(g, id).type === "scooted") { sfx.whoosh(); nave.sync(g); talk.once("auto", "Scoot over, please! People make room right away for the experienced usher."); }
         const empty = g.pews[id].seats.filter((s) => !s).length;
         if (current(g, side) && empty === 0) talk("This pew is full. Tap a different pew!");
-        else talk.once("at-pew", who.noScoot ? "Tap the pew again to seat them!" : "Swipe to make room, then tap the button again to seat them!");
+        else if (!tip("sit", ["Now tap the button again to seat them!", "Tap the button to sit the family down!"], spotOf(id))) talk.once("at-pew", who.noScoot ? "Tap the pew again to seat them!" : "Swipe to make room, then tap the button again to seat them!");
         return;
       }
       if (r.type === "full") { sfx.tap(); talk("This pew is full. Tap a different pew!", { urgent: true }); return; }
       if (r.type === "some") {
-        L.walking = true; sfx.chime(); await nave.sync(g); L.walking = false;
+        tipDone("sit"); L.walking = true; sfx.chime(); await nave.sync(g); L.walking = false;
         if (two) counters.set(side, g.by[side].people);
         if (!g.over) talk(`${NUM[r.left] ?? r.left} more to seat. Tap another pew!`, { urgent: true }); return;
       }
       if (r.type === "seated") {
-        L.walking = true; const entered = nave.sync(g);
+        tipDone("sit"); L.walking = true; const entered = nave.sync(g);
         if (two) counters.set(side, g.by[side].people);
         if (g.pews[id].standing) talk.once("stand", "They can stand at the back. A seat is better, but standing works when the pews are full!", { urgent: true });
         if (r.together) { sfx.win(); popAt(id, `Together! +${r.points}`, "good"); talk(vary("together", ["Together! Wonderful!", "The whole family, side by side!", "Perfect, all together!"])); }
@@ -298,7 +295,7 @@ function viewPlay(stageId) {
           if (fam && fam.id !== L.lastFront && !L.walking && ln.at === null) { L.lastFront = fam.id; nave.family(fam, side); }
           if (fam && fam.id === L.lastFront && !L.walking && ln.at === null && !fam.announced) {
             fam.announced = true;
-            if (!two) talk(`${fam.size === 1 ? "One person" : `A family of ${NUM[fam.size] ?? fam.size}`}! Tap a pew for them.`);
+            if (!two) { if (!tip("walk", ["A family! Tap a pew to walk them there.", "Tap a pew, and you walk the family to it!"], spotOf(pewForHand()))) talk(`${fam.size === 1 ? "One person" : `A family of ${NUM[fam.size] ?? fam.size}`}! Tap a pew for them.`); }
             else talk.once(`first-${side}`, `${side === "blue" ? "Blue" : "Red"}, ${fam.size === 1 ? "one person" : `a family of ${NUM[fam.size] ?? fam.size}`}! Tap a pew on your side.`); // said once for each side
           }
           if (!fam && L.lastFront !== null && !L.walking) { L.lastFront = null; nave.family(null, side); }
@@ -339,6 +336,7 @@ function viewPlay(stageId) {
     raf = requestAnimationFrame(frame);
 
     async function finish() {
+      coach?.stop();
       btns.hidden = true;
       if (endReason === "full") {
         say(bubble, `The church is full! ${service === "Liturgy" ? "The Divine Liturgy" : "Mass"} can start early. Ding, dong! Thank you for being ${two ? "such kind ushers" : "such a kind usher"}!`);
@@ -401,7 +399,7 @@ function viewPlay(stageId) {
     }
   })();
 
-  return () => { alive = false; cancelAnimationFrame(raf); nave?.dispose(); nave = null; };
+  return () => { alive = false; coach?.stop(); cancelAnimationFrame(raf); nave?.dispose(); nave = null; };
 }
 
 installClickSounds();

@@ -53,7 +53,6 @@ body.porter-game .topbar { display: none; }
 @keyframes outPulse { 50% { opacity: .55; } }
 .line-meter ~ .brother-chip { top: calc(96px + env(safe-area-inset-top)); }
 .porter-play .porter-bubble { position: absolute; left: 0; right: 0; margin: 0 auto; bottom: calc(10px + env(safe-area-inset-bottom)); width: min(94vw, 560px); z-index: 5; }
-.porter-play .porter-lesson { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 560px); max-height: 88vh; overflow: auto; z-index: 40; }
 .porter-example { font-size: 2.2rem; }
 .pops { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 6; }
 .pop { position: absolute; transform: translate(-50%, -50%); font-weight: 900; font-size: 1.3rem; color: #fff; text-shadow: 0 2px 0 #2a4a7a, 0 0 6px #2a6db3; animation: popup 1.3s ease-out forwards; white-space: nowrap; }

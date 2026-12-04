@@ -11,10 +11,10 @@ import { jingleOnce } from "./kit/jingle.js";
 S.init("porter:v1", { best: 0 });
 
 import { createRouter } from "./kit/router.js";
-import { speak, stop } from "./kit/tts.js";
+import { speak, stop, whenQuiet } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
-import { showLesson } from "./kit/lesson.js";
+import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
 import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { newGame, tick, welcome, sendAway, ringBell, waiting, brotherInGate, speedOf, starsFor, multOf } from "./porter.js";
@@ -27,7 +27,8 @@ import { createGate, loadModels, MODELS } from "./gate.js";
 const app = document.getElementById("app");
 const GAMES = "https://angelio.org/games/"; // all the Angelio games (angelio.org/games/)
 const route = createRouter([
-  [/^$/, viewHome],
+  [/^$/, () => viewHome()],
+  [/^menu$/, () => viewHome(true)],
   [/^play(?:\/([a-z]+))?$/, viewPlay],
   [/^grownups$/, () => viewGrownups(app, { about: `<p><b>Monastery Porter</b> is a little game about keeping the gate of a monastery, the way St. Benedict's
     porter did: he answered every knock with "Thanks be to God." Visitors knock and tell you who they are. Swipe up or tap the gate (or tap Welcome) to let
@@ -45,7 +46,13 @@ const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href
 
 const PORTER_SHORT = { porter: "Br. Porter", "sister-porter": "Sr. Porter", andre: "Br. André", old: "Old Br.", dog: "Dog", sister: "Portress", bell: "Bell", respected: "Respected" };
 
-function viewHome() {
+// the stage "Play" with no stage (#/play, the Games page's ▶ Play) starts: a new kid the first, then the next one not finished yet
+const playStage = () => pickPlay({ stages: STAGES, isOpen, starsOf, last: S.settings().lastStage });
+
+function viewHome(menu = false) {
+  // a kid who has never played goes straight into the first stage; #/menu (the Games page's "Menu") always shows this menu
+  const first = menu ? null : firstVisit(S, STAGES);
+  if (first) { location.replace(`#/play/${first.id}`); return; }
   const cur = myPorter(), hw = (t) => houseWords(t, cur.nun); // (a sister's house is a convent)
   const dKey = todayKey(), dStage = dailyStage(STAGES, "porter", dKey), dRec = S.dailyRecord(dKey);
   app.innerHTML = `
@@ -137,9 +144,9 @@ function talker(bubble) {
 }
 
 function viewPlay(stageId) {
-  // "Play" in the top bar (#/play, no stage): the day played last; #/play/daily: Today's Challenge
+  // "Play" in the top bar (#/play, no stage): the next day, like the Games page's ▶ Play; #/play/daily: Today's Challenge
   const daily = stageId === "daily", dateKey = todayKey();
-  const stage = daily ? dailyStage(STAGES, "porter", dateKey) : stageById(stageId ?? S.settings().lastStage), si = STAGES.indexOf(stage);
+  const stage = daily ? dailyStage(STAGES, "porter", dateKey) : (stageId ? stageById(stageId) : playStage()), si = STAGES.indexOf(stage);
   if (!daily && !isOpen(si, starsOf)) { location.hash = "#/"; return; }
   if (!daily) S.setSetting("lastStage", stage.id);
   document.body.classList.add("in-game", "porter-game");
@@ -164,26 +171,18 @@ function viewPlay(stageId) {
       </div>
       <div class="bubble porter-bubble" aria-live="polite"><span class="mascot" aria-hidden="true">⛪</span><p class="say"></p></div>
       <div class="pops" aria-hidden="true"></div>
-      <div class="card porter-lesson" hidden></div>
     </section>`;
   wireVoiceToggle(app.querySelector("[data-voice]"));
   const $ = (s) => app.querySelector(s);
   const bubble = $(".porter-bubble"), popsEl = $(".pops"), pinsEl = $(".pins"), canvas = $("canvas.gate"), answers = $("[data-answers]");
   const talk = talker(bubble);
+  // teach by doing (kit/playfirst.js): on a kid's first rounds a hand shows the first Welcome and the first Send away, once per kid; never in Today's Challenge.
+  // The line waits until the visitor has finished talking (it is what tells you who they are).
+  const coach = daily ? null : coachFor(S, (line) => whenQuiet().then(() => { if (alive) talk(line, { urgent: true }); }));
+  const buttonSpot = (act) => () => { const r = $(`[data-act="${act}"]`)?.getBoundingClientRect(); return r?.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; };
   let alive = true, raf = 0, gate = null, stopListeners = () => {};
 
   (async () => {
-    if (!daily && !S.progress(progressId(stage)).plays) {
-      const card = $(".porter-lesson"); card.hidden = false;
-      await showLesson(card, {
-        emoji: stage.icon, title: stage.name,
-        rule: hw(`Visitors knock at the gate, and the door opens by itself! <b>Swipe up</b> or <b>tap the gate</b> (or <b>👋 Welcome</b>) for people who belong — special guests earn extra points. <b>Swipe sideways</b> (or <b>🙋 Send away</b>) to kindly send everyone else on their way. Watch for <b>brothers walking out</b> through the gate and wait for them first! ${esc(stage.rule)} Someone in <b>trouble</b> always comes in!`),
-        exampleHtml: `<p class="center porter-example">🥕 🎩 ➜ ⬆️👋 &nbsp; 🐐 🏺 ➜ ⬅️➡️🙋</p>`,
-        voice: hw(`Visitors knock at the gate, and the door opens by itself! Swipe up or tap the gate, or tap Welcome, for people who belong. Special guests earn extra points. Swipe sideways, or tap Send away, to kindly send everyone else on their way. Wait when a brother walks out through the gate so nobody bumps! ${stage.rule} Someone in trouble always comes in!`),
-      });
-      card.hidden = true;
-      if (!alive) return;
-    }
     say(bubble, "Opening the gate…", { speakText: false });
     const models = await loadModels(MODELS);
     if (!alive) return;
@@ -254,6 +253,7 @@ function viewPlay(stageId) {
     const act = (what, dir = 1) => {
       if (ended || g.over) return;
       handle(what === "welcome" ? welcome(g) : what === "bell" ? ringBell(g) : sendAway(g), dir);
+      coach?.done(what);
     };
     answers.addEventListener("click", (e) => { const b = e.target.closest("[data-act]"); if (b && !b.disabled) act(b.dataset.act); });
     const keys = (e) => {
@@ -304,6 +304,10 @@ function viewPlay(stageId) {
         $("[data-score]").textContent = Math.round(g.score);
         const m = multOf(g); $("[data-combo]").textContent = m > 1 ? `×${m}` : "";
         const at = waiting(g);
+        if (coach && at?.state === "waiting") { // the first visitor who belongs, then the first who doesn't
+          if (at.answer === "away") coach.tip("away", vary("tip-away", ["This one doesn't belong. Tap Send away, or swipe sideways!", "Tap Send away to kindly send them on!"]), buttonSpot("away"));
+          else coach.tip("welcome", vary("tip-welcome", ["This one belongs! Tap Welcome to let them in.", "Tap Welcome, or swipe up, to let them in!"]), buttonSpot("welcome"));
+        }
         for (const b of answers.querySelectorAll('[data-act="welcome"], [data-act="away"]')) b.disabled = !at;
         if (who.dog) { // the dog is barking: Send away says so (not just grayed out) for a moment
           const barking = g.t < g.dogUntil, aw = answers.querySelector('[data-act="away"]');
@@ -358,6 +362,7 @@ function viewPlay(stageId) {
     raf = requestAnimationFrame(frame);
 
     async function finish() {
+      coach?.stop();
       answers.hidden = true; pinsEl.replaceChildren(); $("[data-brother]").hidden = true;
       say(bubble, hw(stage.bell));
       sfx.chime();
@@ -402,7 +407,7 @@ function viewPlay(stageId) {
       const all = app.querySelector(".finish .finish-links a[href=\"https://angelio.org/\"]"); if (all) all.href = GAMES;
     }
   })();
-  return () => { alive = false; cancelAnimationFrame(raf); gate?.dispose(); gate = null; stopListeners(); };
+  return () => { alive = false; coach?.stop(); cancelAnimationFrame(raf); gate?.dispose(); gate = null; stopListeners(); };
 }
 
 installClickSounds();

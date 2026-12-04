@@ -15,7 +15,7 @@ import { createRouter } from "./kit/router.js";
 import { speak, stop, whenQuiet } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
-import { showLesson } from "./kit/lesson.js";
+import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
 import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { saintById, saintsForStage } from "./saints.js";
@@ -30,7 +30,8 @@ import { renderBoardCards, syncBoardCards, cardSpeech } from "./board.js";
 const app = document.getElementById("app");
 const GAMES = "https://angelio.org/games/";
 const route = createRouter([
-  [/^$/, viewHome],
+  [/^$/, () => viewHome()],
+  [/^menu$/, () => viewHome(true)],
   [/^play(?:\/([a-z-]+))?$/, viewPlay],
   [/^grownups$/, () => viewGrownups(app, { about: `<p><b>Saints Match</b> is a fast arcade matching game with Catholic saints
     from East and West and the signs by which we recognize them — like St. Peter's keys, St. Paul's sword, and St. Thérèse's roses.
@@ -55,7 +56,13 @@ const MEMORY_CHEERS = ["Great memories!", "What good memories!", "You two rememb
 
 const HELPER_SHORT = { starter: "Server", anthony: "Anthony", lucy: "Lucy", chrysostom: "Chrysostom", clare: "Clare", carlo: "Carlo", cecilia: "Cecilia" };
 
-function viewHome() {
+// the stage "Play" with no stage (#/play, the Games page's ▶ Play) starts: a new kid the first, then the next one not finished yet
+const playStage = () => pickPlay({ stages: STAGES, isOpen, starsOf, last: S.settings().lastStage });
+
+function viewHome(menu = false) {
+  // a kid who has never played goes straight into the first stage; #/menu (the Games page's "Menu") always shows this menu
+  const first = menu ? null : firstVisit(S, STAGES);
+  if (first) { location.replace(`#/play/${first.id}`); return; }
   const cur = myHelper();
   const dKey = todayKey(), dStage = dailyStage(STAGES, "match", dKey), dRec = S.dailyRecord(dKey);
   app.innerHTML = `
@@ -141,7 +148,7 @@ function viewPlay(stageId) {
   const daily = stageId === "daily", dateKey = todayKey();
   const mode = !daily && takeTogether() ? pendingMode : null; // set up on the home page; every new round starts solo again
   const two = mode === "turns", race = mode === "race";
-  const stage = daily ? dailyStage(STAGES, "match", dateKey) : stageById(stageId ?? S.settings().lastStage), si = STAGES.indexOf(stage);
+  const stage = daily ? dailyStage(STAGES, "match", dateKey) : (stageId ? stageById(stageId) : playStage()), si = STAGES.indexOf(stage);
   if (!daily && !isOpen(si, starsOf)) { location.hash = "#/"; return; }
   if (!daily) S.setSetting("lastStage", stage.id);
   document.body.classList.add("in-game", "match-game");
@@ -167,7 +174,6 @@ function viewPlay(stageId) {
       <div class="board" data-board></div>
       <div class="bubble match-bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${helper.icon}</span><p class="say"></p></div>
       <div class="pops" aria-hidden="true"></div>
-      <div class="card match-lesson" hidden></div>
     </section>`;
   wireVoiceToggle(app.querySelector("[data-voice]"));
 
@@ -175,10 +181,15 @@ function viewPlay(stageId) {
   const bubble = $(".match-bubble"), boardEl = $("[data-board]"), popsEl = $(".pops"), statusEl = $("[data-status]");
   const hintBtn = $("[data-hint]"), turnEl = $("[data-turn]");
   let alive = true, ended = false, raf = 0, cardEls = new Map(), g = null, stopListeners = () => {};
+  // teach by doing (kit/playfirst.js): on a kid's first rounds a hand shows the first card to turn and then to find its partner, once per kid; never with two players or in Today's Challenge
+  const coach = two || daily ? null : coachFor(S, (line) => say(bubble, line));
+  const cardSpot = (id) => () => { const r = cardEls.get(id)?.getBoundingClientRect(); return r?.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; };
+  const facedown = () => g.cards.filter((c) => !c.faceUp && !c.matched);
 
   function finish() {
     if (ended || !alive) return;
     ended = true;
+    coach?.stop();
     cancelAnimationFrame(raf);
     stopListeners();
     const cl = $("[data-clock]");
@@ -309,15 +320,21 @@ function viewPlay(stageId) {
         sfx.tap();
         syncCards();
         say(bubble, stage.rule, { speakText: false });
+        const down = facedown();
+        if (down.length) coach?.tip("flip", vary("tip-flip", ["Tap a card to turn it over!", "Tap any card to see who is hiding!"]), cardSpot(down[Math.floor(down.length / 2)].id));
       } else if (ev.type === "flip") {
-        sfx.tap();
+        sfx.tap(); coach?.done("flip");
         syncCards();
         lastFlip = ev.card;
         const s = saintById(ev.card.saintId);
         // Show card info quietly during fast tapping so speech never gets cut off.
-        if (g.open.length === 1) say(bubble, cardSpeech(ev.card, s), { speakText: false });
+        if (g.open.length === 1) {
+          const other = facedown().find((c) => c.saintId !== ev.card.saintId); // any card but its partner: the hand never gives the answer away
+          if (!(other && coach?.tip("pair", vary("tip-pair", ["Now tap another card to find its partner!", "Where is its partner? Tap another card!"]), cardSpot(other.id)))) say(bubble, cardSpeech(ev.card, s), { speakText: false });
+        }
       } else if (ev.type === "match") {
         const s = saintById(ev.saintId);
+        coach?.done("pair");
         ev.golden ? sfx.fanfare() : sfx.win();
         syncCards();
         const tags = [
@@ -331,7 +348,7 @@ function viewPlay(stageId) {
         say(bubble, `<b>${esc(s.name)}!</b> ${esc(s.blurb)}`, { speakText: false });
         if (two && ev.by && !g.over) showTurn(ev.by, vary(`again-${ev.by}`, AGAIN_LINES[ev.by])); // a match keeps the turn
       } else if (ev.type === "mismatch") {
-        sfx.oops();
+        sfx.oops(); coach?.done("pair");
         if (two && ev.turn) showTurn(ev.turn);
         syncCards();
         ev.ids.forEach((id) => {
@@ -373,20 +390,6 @@ function viewPlay(stageId) {
   }
 
   (async () => {
-    if (!daily && !S.progress(progressId(stage)).plays) {
-      const card = $(".match-lesson");
-      card.hidden = false;
-      await showLesson(card, {
-        emoji: stage.icon,
-        title: stage.name,
-        rule: `Every board flashes face-up for <b>2 seconds</b> — look fast! Then match pairs of saints (or a <b>Saint</b> and their <b>Sign</b>) to build your combo multiplier. Match the shimmering <b>✨ Golden Halo</b> pair for double-points <b>Feast Rush</b>, and track <b>🌬️ Wind Swaps</b> for Sharp Eye bonus points!`,
-        exampleHtml: `<p class="center match-example">🧔🔑 ➜ 🗝️ &nbsp; ✨ ➜ <b>2×</b> &nbsp; 🌬️ ➜ ⚡</p>`,
-        voice: `Every board flashes face-up for two seconds, so look fast! Match pairs of saints, or a saint and their sign, to build your combo. Match the Golden Halo pair for double points Feast Rush, and spot cards moved by the wind for Sharp Eye bonus points!`,
-      });
-      card.hidden = true;
-      if (!alive) return;
-    }
-
     say(bubble, "Getting the saint cards ready…", { speakText: false });
     portraits = await loadPortraits(saintsForStage(stage.id));
     if (!alive) return;
@@ -459,7 +462,7 @@ function viewPlay(stageId) {
     raf = requestAnimationFrame(frame);
   })();
 
-  return () => { alive = false; cancelAnimationFrame(raf); stopListeners(); };
+  return () => { alive = false; coach?.stop(); cancelAnimationFrame(raf); stopListeners(); };
 }
 
 installClickSounds();
