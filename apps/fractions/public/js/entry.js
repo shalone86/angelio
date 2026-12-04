@@ -54,3 +54,64 @@ export function checkEntry(q, vals) {
   }
   return { ok: true };
 }
+
+// ───────── moving between boxes while typing ─────────
+
+/** How many digits a box takes before typing moves on by itself: as many as its answer has. null when there's no
+ *  set length (decimals, a common bottom number, the parts of a sum): then only →, Enter, Tab, / or ↓ move on. */
+export function boxLength(q, id) {
+  if (q.keys === "dec" || q.mode === "multiple" || q.mode === "sum") return null;
+  const a = q.answer?.[id];
+  return a == null ? null : String(a).length;
+}
+
+/** The next box after `id` that is still empty (reading order, then round to the start), or null if all are filled. */
+export function nextEmpty(ids, vals, id) {
+  const i = ids.indexOf(id);
+  for (let s = 1; s < ids.length; s++) {
+    const x = ids[(i + s) % ids.length];
+    if (!vals[x]) return x;
+  }
+  return null;
+}
+
+/**
+ * One key in a "type it" question. Returns the new { vals, focus, fresh, check, moved }: fresh means the next digit
+ * replaces what the box holds (after tapping or arrowing onto a filled box); check means Enter with every box filled;
+ * moved means the cursor jumped to another box by itself (so the screen can show it). check on an empty box lets
+ * Check say "type a number in every box first".
+ * Keys: "0"–"9", ".", "back", "next" (→ button, Tab, /, ↓, →), "prev" (↑, ←), "enter".
+ */
+export function typeKey(q, ids, state, k) {
+  const vals = { ...state.vals };
+  let { focus } = state, fresh = !!state.fresh, check = false, moved = false;
+  const dec = q.keys === "dec";
+  const cur = vals[focus] ?? "";
+  const step = (d) => { focus = ids[(ids.indexOf(focus) + d + ids.length) % ids.length]; fresh = !!vals[focus]; };
+  if (k === "back") {
+    if (cur) { vals[focus] = cur.slice(0, -1); fresh = false; }
+    else if (ids.indexOf(focus) > 0) { // empty box: go back up to the box before and rub out its last digit
+      focus = ids[ids.indexOf(focus) - 1];
+      vals[focus] = (vals[focus] ?? "").slice(0, -1);
+      fresh = false;
+    }
+  } else if (k === "next" || k === "prev") {
+    if (ids.length > 1) step(k === "next" ? 1 : -1);
+  } else if (k === "enter") {
+    const empty = cur ? nextEmpty(ids, vals, focus) : null;
+    if (empty) { focus = empty; fresh = false; } else check = true; // all filled, or this box is empty: Check says what's missing
+  } else if (k === ".") {
+    const base = fresh ? "" : cur;
+    if (dec && !base.includes(".")) { vals[focus] = base === "" ? "0." : `${base}.`; fresh = false; }
+  } else if (/^[0-9]$/.test(k)) {
+    const base = fresh ? "" : cur;
+    fresh = false;
+    if (base.length < (dec ? 5 : 3)) vals[focus] = base === "0" && !dec ? k : base + k;
+    const len = boxLength(q, focus);
+    if (len && vals[focus].length >= len) {
+      const to = nextEmpty(ids, vals, focus);
+      if (to) { focus = to; moved = true; }
+    }
+  }
+  return { vals, focus, fresh, check, moved };
+}

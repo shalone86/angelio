@@ -4,7 +4,7 @@
 
 import { shapeSvg, barSvg, fracHtml } from "./draw.js";
 import { visualHtml } from "./visuals.js";
-import { fieldIds, checkEntry } from "./entry.js";
+import { fieldIds, checkEntry, typeKey } from "./entry.js";
 import { inTolerance, snapTo } from "./place.js";
 import { fractionWords } from "./words.js";
 
@@ -181,52 +181,63 @@ export function makeAsks(h) {
     }).join("");
   }
 
-  /** Type the answer: boxes in the picture, a number pad in the dock. */
+  /** Type the answer: boxes in the picture, a number pad in the dock. Typing a box's number moves on to the next box
+   *  by itself (entry.js typeKey); →, Enter, Tab, / and ↓ move on too, and ⌫ in an empty box goes back. */
   async function enter(q, ctx, lead) {
     const ids = [...new Set(fieldIds(q))];
-    const vals = {};
-    let focus = ids[0], tries = 0, done = false;
+    let st = { vals: {}, focus: ids[0], fresh: false };
+    let tries = 0, done = false;
     ctx.board.innerHTML = `${visualHtml(q.visual)}<div class="eq-row">${layoutHtml(q)}</div>`;
     document.body.classList.add("has-keypad");
     tell(ctx.bubble, `${lead}${q.prompt}`);
     const boxes = (id) => [...ctx.board.querySelectorAll(`[data-f="${id}"]`)];
-    const refresh = () => ids.forEach((id) => boxes(id).forEach((b) => { b.textContent = vals[id] ?? ""; b.classList.toggle("focus", id === focus && !done); b.classList.toggle("filled", !!vals[id]); }));
+    const refresh = () => ids.forEach((id) => boxes(id).forEach((b) => {
+      b.textContent = st.vals[id] ?? "";
+      b.classList.toggle("focus", id === st.focus && !done);
+      b.classList.toggle("fresh", id === st.focus && st.fresh && !done);
+      b.classList.toggle("filled", !!st.vals[id]);
+    }));
+    /** The cursor jumped to another box: make it hop so the eye follows it. */
+    const arrive = () => boxes(st.focus).forEach((b) => { b.classList.remove("arrive"); void b.offsetWidth; b.classList.add("arrive"); });
     const dec = q.keys === "dec";
     const keys = [..."1234567890"].map((d) => `<button class="key" data-k="${d}">${d}</button>`).join("");
     ctx.dock.innerHTML = `<div class="keypad">
       <div class="keys">${keys}<button class="key" data-k="." ${dec ? "" : "hidden"}>.</button><button class="key alt" data-k="back" aria-label="erase">⌫</button></div>
       <div class="row center"><button class="btn big" data-next-box ${ids.length > 1 ? "" : "hidden"} aria-label="next box">→</button><button class="btn big primary" data-check>✓ Check</button></div></div>`;
     refresh();
-    ids.forEach((id) => boxes(id).forEach((b) => { b.onclick = () => { if (done) return; focus = id; sfx.select(); refresh(); }; }));
+    ids.forEach((id) => boxes(id).forEach((b) => { b.onclick = () => { if (done) return; st = { ...st, focus: id, fresh: !!st.vals[id] }; sfx.select(); refresh(); }; }));
     const press = (k) => {
       if (done || !ctx.alive()) return;
-      const cur = vals[focus] ?? "";
-      if (k === "back") vals[focus] = cur.slice(0, -1);
-      else if (k === ".") { if (dec && !cur.includes(".")) vals[focus] = cur === "" ? "0." : `${cur}.`; }
-      else if (cur.length < (dec ? 5 : 3)) vals[focus] = cur === "0" && !dec ? k : cur + k;
-      sfx.key(1);
+      const before = st.focus;
+      const r = typeKey(q, ids, st, k);
+      st = { vals: r.vals, focus: r.focus, fresh: r.fresh };
+      if (r.check) { ctx.dock.querySelector("[data-check]").click(); return; }
+      if (k === "back") sfx.back(); else if (st.focus !== before) sfx.select(); else sfx.key(1);
       refresh();
+      if (r.moved || st.focus !== before) arrive();
     };
     ctx.dock.querySelectorAll("[data-k]").forEach((b) => b.onclick = () => press(b.dataset.k));
-    ctx.dock.querySelector("[data-next-box]").onclick = () => { focus = ids[(ids.indexOf(focus) + 1) % ids.length]; sfx.select(); refresh(); };
+    ctx.dock.querySelector("[data-next-box]").onclick = () => press("next");
+    const KEYS = { Backspace: "back", Delete: "back", Tab: "next", "/": "next", ArrowDown: "next", ArrowRight: "next", ArrowUp: "prev", ArrowLeft: "prev", Enter: "enter" };
     const onKey = (e) => {
-      if (done || e.ctrlKey || e.metaKey) return;
-      if (/^[0-9.]$/.test(e.key)) press(e.key);
-      else if (e.key === "Backspace") press("back");
-      else if (e.key === "Tab") { e.preventDefault(); ctx.dock.querySelector("[data-next-box]").click(); }
+      if (done || e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = /^[0-9.]$/.test(e.key) ? e.key : e.key === "Tab" && e.shiftKey ? "prev" : KEYS[e.key];
+      if (!k) return;
+      e.preventDefault(); // Enter would also press the focused button; / opens quick find in Firefox
+      press(k);
     };
     document.addEventListener("keydown", onKey);
     try {
       await new Promise((resolve) => {
         ctx.dock.querySelector("[data-check]").onclick = () => {
           if (done || !ctx.alive()) return;
-          const res = checkEntry(q, vals);
+          const res = checkEntry(q, st.vals);
           const wrap = ctx.board.querySelector(".eq-row");
-          if (res.empty) { sfx.back(); tell(ctx.bubble, "Type a number in every box first."); const miss = ids.find((id) => !vals[id]); if (miss) { focus = miss; refresh(); } return; }
+          if (res.empty) { sfx.back(); tell(ctx.bubble, "Type a number in every box first."); const miss = ids.find((id) => !st.vals[id]); if (miss) { st = { ...st, focus: miss, fresh: false }; refresh(); arrive(); } return; }
           if (res.ok) { done = true; refresh(); right(ctx, wrap, q.explain); resolve(); return; }
           if (wrong(ctx, wrap, ++tries, res.hint ?? q.hint)) {
             done = true;
-            for (const id of ids) vals[id] = String(q.answer[id] ?? vals[id] ?? "");
+            st = { ...st, vals: Object.fromEntries(ids.map((id) => [id, String(q.answer[id] ?? st.vals[id] ?? "")])) };
             refresh();
             tell(ctx.bubble, `Here's the answer. ${q.explain}`);
             resolve();

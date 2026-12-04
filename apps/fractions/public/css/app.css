@@ -197,8 +197,18 @@ b.top { color: var(--frac-top); } b.bottom { color: var(--frac-bottom); }
 .eq-row { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: center; font: 800 1.7rem var(--font-display); margin: 4px 0; }
 .eq-t, .eq-n { font: 800 1.45rem var(--font-display); }
 .fld { display: inline-block; min-width: 1.7em; min-height: 1.4em; padding: 0 .2em; border: 3px dashed var(--accent-strong); border-radius: 10px; background: var(--surface); text-align: center; cursor: pointer; line-height: 1.4em; font: 800 1em var(--font-display); color: var(--text); }
-.fld.focus { border-style: solid; background: var(--accent-soft, #fff1d6); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 40%, transparent); }
 .fld.filled { border-style: solid; }
+/* The box you're typing in glows, with a blinking cursor; when typing moves on by itself, the next box hops. */
+.fld.focus { border-style: solid; border-color: var(--accent); background: var(--surface-2); animation: fld-glow 1.4s ease-in-out infinite;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 45%, transparent), 0 0 16px color-mix(in srgb, var(--accent) 55%, transparent); }
+.fld.focus::after { content: ""; display: inline-block; width: 3px; height: .85em; margin-left: 2px; vertical-align: -.08em; border-radius: 2px;
+  background: currentColor; animation: fld-caret 1s steps(1) infinite; }
+.fld.fresh { background: color-mix(in srgb, var(--accent) 30%, var(--surface)); } /* tapped a filled box: the next digit replaces it */
+.fld.arrive { animation: fld-arrive .45s ease-out, fld-glow 1.4s ease-in-out .45s infinite; }
+@keyframes fld-glow { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 26px color-mix(in srgb, var(--accent) 70%, transparent); } }
+@keyframes fld-caret { 50% { opacity: 0; } }
+@keyframes fld-arrive { 0% { transform: scale(.8); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .fld.focus, .fld.arrive, .fld.focus::after { animation: none; } }
 .frac.ffr b .fld { color: var(--frac-top); } .frac.ffr i .fld { color: var(--frac-bottom); }
 .frac.ffr { margin: 0 .2em; }
 .frac.ffr b { border-bottom-color: var(--text); }
@@ -210,7 +220,6 @@ b.top { color: var(--frac-top); } b.bottom { color: var(--frac-bottom); }
 .key.alt { background: var(--surface-2); }
 .keypad .row { gap: 8px; }
 .keypad .btn.big { min-height: 48px; padding: 8px 18px; }
-body.has-keypad .play { padding-bottom: 214px; }
 
 /* number line you tap anywhere on */
 .nline.free { height: 130px; }
@@ -239,14 +248,12 @@ body.has-keypad .play { padding-bottom: 214px; }
   .eq-t, .eq-n { font-size: 1.2rem; }
   .key { min-height: 44px; font-size: 1.25rem; }
   .keys { gap: 4px; }
-  body.has-keypad .play { padding-bottom: 196px; }
   .grid100 { width: min(46vw, 150px); }
   .pick-choices .shape { max-height: 76px; }
   .mc-choices .choice-card { font-size: 1.2rem; }
   .lesson-example .grid100 { width: 110px; }
 }
 @media (orientation: landscape) and (max-height: 520px) {
-  body.has-keypad .play { padding-bottom: 12px; }
   .keys { grid-template-columns: repeat(6, 1fr); }
   .key { min-height: 34px; font-size: 1.1rem; }
   .keypad .btn.big { min-height: 38px; }
@@ -258,3 +265,12 @@ body.has-keypad .play { padding-bottom: 214px; }
   .mc-choices { flex-direction: row; flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) { .cutbar .cut { transition: none; stroke-dashoffset: 0; } }
+
+/* The page's bottom padding is the bottom bar's real height (fit.js sets --dock-h), so nothing hides under it. */
+.play, body.has-keypad .play { padding-bottom: calc(var(--dock-h, 210px) + 12px); }
+/* Laptops and wide tablets: the number pad in one row with → and Check beside it, so the question gets the height. */
+@media (min-width: 980px) and (min-height: 521px) {
+  .keypad { width: auto; display: flex; align-items: center; gap: 12px; }
+  .keys { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 54px; }
+  .keypad .row { margin-top: 0; flex-wrap: nowrap; }
+}

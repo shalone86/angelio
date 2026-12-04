@@ -17,6 +17,7 @@ import { GRADES, STAGES, nextStage, stageById, PER_STAGE, makeStage, fractionWor
 import { LESSONS } from "./lessons.js";
 import { shapeSvg, barSvg, fracHtml } from "./draw.js";
 import { makeAsks } from "./asks.js";
+import { watchFit } from "./fit.js";
 import { viewSenseList, viewSense } from "./senseview.js";
 
 import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
@@ -126,6 +127,7 @@ function viewPlay(id) {
     <div class="dock"></div>`;
   wireVoiceToggle(app.querySelector("[data-voice]"));
   const bubble = app.querySelector(".bubble"), dock = app.querySelector(".dock"), board = app.querySelector(".board");
+  const unfit = watchFit(app.querySelector(".play"), dock); // the whole question on one screen (fit.js)
   app.querySelector("[data-repeat]").onclick = () => bubble.lastSaid && speak(bubble.lastSaid, { force: true });
   let alive = true, mistakes = 0, hints = 0, current = null;
   const ctx = { bubble, dock, board, alive: () => alive, miss: () => mistakes++ };
@@ -159,7 +161,7 @@ function viewPlay(id) {
       next: nx ? { href: `#/play/${nx.id}`, label: `Next: ${nx.emoji} ${nx.title} ▶` } : null,
     });
   })();
-  return () => { alive = false; };
+  return () => { alive = false; unfit(); };
 }
 
 /** Right answer: sound, sparkle, and what it means. */
