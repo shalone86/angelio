@@ -44,6 +44,36 @@ export function unitWord(n, unit) {
 /** "1 cup", "3 cups", "250 mL". */
 export const plural = (n, unit) => `${n} ${unitWord(n, unit)}`;
 
+// Short units after a number, as the voice should say them. Text on screen keeps "+5m", "1 hr", "4 qt"; device
+// voices read "5m" as "5 meters" and "hr" as letters, so everything spoken goes through forVoice() first.
+const SAY_UNITS = {
+  hr: ["hour", "hours"], hrs: ["hour", "hours"], min: ["minute", "minutes"], mins: ["minute", "minutes"],
+  sec: ["second", "seconds"], secs: ["second", "seconds"],
+  ft: ["foot", "feet"], yd: ["yard", "yards"], m: ["meter", "meters"], cm: ["centimeter", "centimeters"],
+  mm: ["millimeter", "millimeters"], km: ["kilometer", "kilometers"], in: ["inch", "inches"],
+  mL: ["milliliter", "milliliters"], L: ["liter", "liters"], g: ["gram", "grams"], kg: ["kilogram", "kilograms"],
+  oz: ["ounce", "ounces"], lb: ["pound", "pounds"], lbs: ["pound", "pounds"],
+  qt: ["quart", "quarts"], pt: ["pint", "pints"], gal: ["gallon", "gallons"],
+};
+const NUM = String.raw`(?<![\w:.,/])(\d[\d,]*(?:\.\d+)?[½¼¾⅛⅜⅝⅞]?|[½¼¾⅛⅜⅝⅞])`;
+const unitFor = (n, key, sq = false) => {
+  const [one, many] = SAY_UNITS[key];
+  const word = /^1$/.test(n) ? one : many;
+  return `${n} ${sq ? "square " : ""}${word}`;
+};
+/** "Tap +5m 3 times" → "Tap plus 5 minutes 3 times"; "1 m = 100 cm" → "1 meter = 100 centimeters". */
+export function forVoice(text) {
+  return String(text ?? "")
+    // the clock's step buttons: "+5m", "−30m", "+1 hr", "+5 min"
+    .replace(/([+−])\s?(\d+)\s?(m|min|mins|hr|hrs)\b/g, (_, sign, n, u) =>
+      `${sign === "+" ? "plus" : "minus"} ${unitFor(n, u === "m" ? "min" : u)}`)
+    .replace(new RegExp(`${NUM}\\s?sq\\s?(ft|yd|m|cm|in)\\b`, "g"), (_, n, u) => unitFor(n, u, true))
+    // "in" only where it ends the phrase ("2 in!", "(3½ in)", "12 in ="), never "7:30 in the morning"
+    .replace(new RegExp(`${NUM}\\s?in\\b(?=\\s*(?:[.,!?;:)=—–]|$))`, "g"), (_, n) => unitFor(n, "in"))
+    .replace(new RegExp(`${NUM}\\s?(hrs|hr|mins|min|secs|sec|ft|yd|mm|cm|km|m|mL|kg|g|L|oz|lbs|lb|qt|pt|gal)\\b`, "g"),
+      (_, n, u) => unitFor(n, u));
+}
+
 /** Draw an everyday measurable object of exact pixel width `w` starting at `(x, y)` center baseline. */
 export function objectArt(kind, x, y, w, h = 28) {
   const x2 = x + w;
@@ -254,8 +284,8 @@ export function clockSvg({ hour = 3, minute = 0, showMinuteRing = false, showHan
     const hrDeg = ((hour % 12) + minute / 60) * 30;
     const [hx, hy] = pt(hrDeg, r - 38);
     const [mx, my] = pt(minDeg, r - 18);
-    hands = `<line x1="${cx}" y1="${cy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#1d7fe0" stroke-width="5" stroke-linecap="round"/>
-      <line x1="${cx}" y1="${cy}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#e5484d" stroke-width="7.5" stroke-linecap="round"/>
+    hands = `<line x1="${cx}" y1="${cy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#1d7fe0" stroke-width="5" stroke-linecap="round" class="hand-min"/>
+      <line x1="${cx}" y1="${cy}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#e5484d" stroke-width="7.5" stroke-linecap="round" class="hand-hr"/>
       <circle cx="${cx}" cy="${cy}" r="6.5" fill="#2b2340"/>`;
   }
 

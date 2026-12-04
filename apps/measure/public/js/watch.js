@@ -3,9 +3,13 @@
 // a pointing finger that glides and taps, captions that are read aloud, and a loop like a GIF.
 import { levelById, LEVELS } from "./measure.js";
 import { levelScenes, buildScene, sceneKey, SCENE_TITLES, evalStep, endOfStep, plainTarget, tapTimes, stepAnimMs } from "./scenes.js";
-import { speak, stop, isVoiceActive, whenQuiet } from "./kit/tts.js";
+import { speak as speakRaw, stop, isVoiceActive, whenQuiet } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import { esc } from "./kit/ui.js";
+import { forVoice } from "./measure-svg.js";
+
+// Everything spoken says its units in full ("+5m" is "plus 5 minutes", not "5 meters").
+const speak = (text, opts) => speakRaw(forVoice(text), opts);
 
 const MIN_STEP_MS = 3000;   // every step lasts at least this long
 const AFTER_SPEECH_MS = 600; // and 0.6 s after the voice finishes
