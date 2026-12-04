@@ -76,3 +76,19 @@ a.go { text-decoration: none; }
   .actions .go.plain { --c: #1c2b45; }
 }
 .steps small.why { margin-top: 2px; font-size: .78rem; font-weight: 800; color: color-mix(in srgb, var(--c) 70%, var(--muted)); }
+/* a track finished for today: the steps stay ticked and the card says so (no Start button) */
+.lesson.finished { border-color: color-mix(in srgb, #2e9e5b 45%, #fff); box-shadow: 0 7px 0 color-mix(in srgb, #2e9e5b 35%, #fff); }
+.all-done, .day-done { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 16px; border-radius: 24px; background: #e3f7ec; color: #136b45; border: 3px solid #2e9e5b; }
+.all-done b, .day-done b { display: block; font: 800 1.35rem "Baloo 2", sans-serif; line-height: 1.15; }
+.all-done small, .day-done small { display: block; font-weight: 700; font-size: .92rem; }
+.party-em { font-size: 2.2rem; line-height: 1; flex: none; }
+.day-done { margin: 0 0 16px; background: #fff7d6; color: #5a4100; border-color: var(--sun); box-shadow: 0 5px 0 #d99a12; }
+.day-done .party-em { font-size: 2.8rem; animation: pop .7s cubic-bezier(.2, 1.6, .4, 1) both; }
+.party .day-note { color: #136b45; }
+@media (prefers-reduced-motion: reduce) { .day-done .party-em { animation: none; } }
+@media (prefers-color-scheme: dark) {
+  .all-done { background: #1d4d38; color: #bff0d6; }
+  .day-done { background: #4a3d12; color: #ffe9a8; }
+  .lesson.finished { border-color: #2e9e5b; box-shadow: 0 7px 0 #1f7a43; }
+  .party .day-note { color: #bff0d6; }
+}
