@@ -201,6 +201,10 @@
 }
 .align-pill.ok { background: var(--good-soft); color: var(--green-ink); border-color: var(--good); }
 .align-pill.warn { background: var(--red-soft); color: var(--red-ink); border-color: var(--red); }
+/* The ruler slides by dragging it too (askAlignRuler): sideways is the drag, up-and-down still scrolls the page. */
+.ruler-drag.can-drag { cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.ruler-drag.dragging { cursor: grabbing; }
+.ruler-drag.dragging .ruler-body { filter: drop-shadow(0 3px 3px rgb(0 0 0 / .25)); }
 
 .denom-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .denom-btn {
@@ -320,3 +324,6 @@
   .demo-card { flex: 1 1 0; min-width: 0; padding: 4px; border-width: 2px; }
   .demo-card svg { width: 100%; max-width: 100%; max-height: 22vh; }
 }
+
+/* "You haven't learned this yet. Are you sure you want to skip?" under a new-question walkthrough (showWatchHow). */
+.skip-ask { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; }
