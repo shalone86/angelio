@@ -41,6 +41,14 @@ test("→, Enter, Tab-like keys and / move on; Enter with all filled checks", ()
   assert.equal(st.check, true);
 });
 
+test("Enter on a blank question does nothing (the Enter that pressed Next must not say 'type a number first')", () => {
+  const st = typeAll(frac, ["enter"]);
+  assert.equal(st.check, false);
+  assert.equal(st.focus, "t");
+  const q = { ...frac, mode: "sum", sumIds: ["t", "b"], total: 9 };
+  assert.equal(typeAll(q, ["3", "next", "enter"]).check, true, "some typed, this box empty: Check says what's missing");
+});
+
 test("backspace in an empty bottom box goes back up and rubs out the top's last digit", () => {
   let st = typeAll(frac, ["3"]);
   assert.equal(st.focus, "b");
