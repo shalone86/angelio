@@ -157,6 +157,19 @@ export function rulerGeom({ max = 6, hasObj = true, rulerOffset = 0 } = {}) {
   return { W, H, OBJ_LEFT_X, CAP, maxSpan, stepPx, zeroX, rX, rW, rY, rH };
 }
 
+/** How far the align-ruler question lets the ruler slide, in rulerOffset steps (the Slide buttons stop here too). */
+export const RULER_SLIDE = { min: -2, max: 2 };
+
+/**
+ * Dragging the ruler: `start` is the rulerOffset when the finger went down, `dx` how far it has moved in viewBox
+ * units. Returns `live` (where the ruler is drawn while dragging, kept inside the slide range) and `snap` (the
+ * whole step it lands on when the finger lifts).
+ */
+export function dragRuler(start, dx, { cap = rulerGeom().CAP, min = RULER_SLIDE.min, max = RULER_SLIDE.max } = {}) {
+  const live = Math.min(max, Math.max(min, start + dx / cap));
+  return { live, snap: Math.round(live) || 0 };
+}
+
 /**
  * Interactive/static Ruler SVG with physical margin BEFORE 0!
  * `rulerOffset` shifts the ruler in half-cap steps (`rulerOffset = 0` aligns `0` with object start at `OBJ_LEFT_X`).
@@ -197,9 +210,11 @@ export function rulerSvg({
   return `<svg ${NS} viewBox="0 0 ${W} ${H}" width="${size}" height="${Math.round(size * (H / W))}" class="geo-svg ruler-svg" aria-hidden="true">
     ${obj ? objectArt(obj.kind, OBJ_LEFT_X, 34, objW, 26) : ""}
     ${guides}${ansGuide}
+    <g class="ruler-body" data-ruler-body>
     <rect x="${rX}" y="${rY}" width="${rW}" height="${rH}" rx="8" fill="#ffe580" stroke="#9e6b00" stroke-width="2.8"/>
     <rect x="${rX + 1.5}" y="${rY + 1.5}" width="${Math.max(4, CAP - 2)}" height="${rH - 3}" rx="6" fill="#ffd45c" opacity=".65"/>
     ${ticks}${unitTag}
+    </g>
   </svg>`;
 }
 

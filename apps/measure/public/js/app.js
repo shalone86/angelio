@@ -12,7 +12,7 @@ import { leadIn, praise, tryAgain } from "./kit/vary.js";
 import { jingleOnce } from "./kit/jingle.js";
 import {
   PER_LEVEL, GRADES, LEVELS, levelById, makeLevel, starsFor,
-  formatTime, formatMoney, checkMoney, plural, wantsScratch,
+  formatTime, formatMoney, checkMoney, plural, wantsScratch, SKIP_WARN, warnBeforeSkip,
 } from "./measure.js";
 import { mountScratchpad } from "./kit/scratch.js";
 import { pointTo } from "./kit/point.js";
@@ -20,7 +20,7 @@ import { levelScenes, sceneKey } from "./scenes.js";
 import {
   MONEY_META, fracLabel, compareLengthSvg, rulerSvg, clockSvg, coinSvg,
   moneyTraySvg, scaleSvg, pitcherSvg, chartSvg, calendarSvg, rectGridSvg,
-  conversionCardSvg, numberLineSvg, unitPicSvg,
+  conversionCardSvg, numberLineSvg, unitPicSvg, RULER_SLIDE, dragRuler, rulerGeom,
 } from "./measure-svg.js";
 import { mountAnimatedDemo, viewWatch } from "./watch.js";
 
@@ -214,21 +214,47 @@ function showAnimatedLesson(stage, dock, bubble, level, isAlive, seen) {
   });
 }
 
-// A new kind of question: show its animated walkthrough first, in a card the child can dismiss.
+// A new kind of question: show its animated walkthrough first, in a card the child can dismiss. Leaving before
+// the walkthrough has played to the end asks first (SKIP_WARN, read aloud), unless the child has already
+// finished this level once: "Keep watching" starts it over, "Skip" goes on to the question.
 function showWatchHow(stage, dock, bubble, level, key, isAlive) {
   return new Promise((resolve) => {
     const title = levelScenes(level).find((s) => s.key === key)?.title || "this kind of question";
-    showMsg(bubble, `<b>👀 Watch how:</b> ${esc(title)}`, `Here comes a new kind of question. Watch how to do it!`, { doSpeak: isVoiceActive() });
+    const intro = [`<b>👀 Watch how:</b> ${esc(title)}`, "Here comes a new kind of question. Watch how to do it!"];
+    showMsg(bubble, intro[0], intro[1], { doSpeak: isVoiceActive() });
     stage.innerHTML = `<div class="card watch-how"><div class="lesson-kicker">👀 Watch how</div><div data-slot></div></div>`;
-    const stopDemo = mountAnimatedDemo(stage.querySelector("[data-slot]"), level, { autoplay: true, compact: true, only: key });
-    dock.innerHTML = `<button type="button" class="btn big primary pulse" data-got>▶ I've got it!</button>`;
-    dock.querySelector("[data-got]").onclick = () => {
+    let watched = false;
+    const stopDemo = mountAnimatedDemo(stage.querySelector("[data-slot]"), level, { autoplay: true, compact: true, only: key, onSceneDone: () => { watched = true; } });
+    const leave = () => {
       stopDemo();
       stop({ count: false });
       if (!isAlive()) return;
       sfx.go();
       resolve();
     };
+    const gotIt = () => {
+      dock.innerHTML = `<button type="button" class="btn big primary pulse" data-got>▶ I've got it!</button>`;
+      dock.querySelector("[data-got]").onclick = () => {
+        if (!isAlive()) return;
+        if (!warnBeforeSkip({ watched, levelDone: S.progress(level.id).done })) return leave();
+        // Not learned yet: hold the walkthrough and ask first, out loud.
+        stopDemo.pause?.();
+        showMsg(bubble, `🤔 <b>${esc(SKIP_WARN)}</b>`, SKIP_WARN, { doSpeak: isVoiceActive(), force: true });
+        dock.innerHTML = `
+          <div class="skip-ask" role="group" aria-label="${esc(SKIP_WARN)}">
+            <button type="button" class="btn big primary pulse" data-keep-watching>👀 Keep watching</button>
+            <button type="button" class="btn big" data-skip-anyway>Skip ⏭</button>
+          </div>`;
+        dock.querySelector("[data-keep-watching]").onclick = () => {
+          if (!isAlive()) return;
+          showMsg(bubble, intro[0], intro[1], { doSpeak: false });
+          stopDemo.replay?.();
+          gotIt();
+        };
+        dock.querySelector("[data-skip-anyway]").onclick = leave;
+      };
+    };
+    gotIt();
   });
 }
 
@@ -410,16 +436,17 @@ async function askAlignRuler(stage, dock, bubble, q, ctx) {
   let mistakesHere = 0;
   let helped = false;
   let solved = false;
+  const pill = (on) => [on ? "align-pill ok" : "align-pill warn", on ? "0 mark ✓ Aligned!" : "Drag the ruler to line up 0"];
 
   const drawStage = () => {
-    const aligned = offset === 0;
+    const [pillCls, pillTxt] = pill(offset === 0);
     stage.innerHTML = `
       <div class="ruler-stage">
-        <div class="vis-box">${rulerSvg({ ...q.ruler, rulerOffset: offset, showZeroGuide: true, showAnswer: solved, size: 368 })}</div>
+        <div class="vis-box ruler-drag${solved ? "" : " can-drag"}" data-ruler-drag>${rulerSvg({ ...q.ruler, rulerOffset: offset, showZeroGuide: true, showAnswer: solved, size: 368 })}</div>
         <div class="ruler-controls">
-          <button type="button" class="btn small" data-slide="-1" ${offset <= -2 || solved ? "disabled" : ""}>⬅️ Slide Left</button>
-          <span class="align-pill ${aligned ? "ok" : "warn"}">${aligned ? "0 mark ✓ Aligned!" : "Slide ruler to line up 0"}</span>
-          <button type="button" class="btn small" data-slide="1" ${offset >= 2 || solved ? "disabled" : ""}>Slide Right ➡️</button>
+          <button type="button" class="btn small" data-slide="-1" ${offset <= RULER_SLIDE.min || solved ? "disabled" : ""}>⬅️ Slide Left</button>
+          <span class="${pillCls}" data-pill>${pillTxt}</span>
+          <button type="button" class="btn small" data-slide="1" ${offset >= RULER_SLIDE.max || solved ? "disabled" : ""}>Slide Right ➡️</button>
         </div>
       </div>`;
 
@@ -430,6 +457,55 @@ async function askAlignRuler(stage, dock, bubble, q, ctx) {
         sfx.tap();
         if (offset === 0) sfx.snap();
         drawStage();
+      };
+    });
+    wireRulerDrag(stage.querySelector("[data-ruler-drag]"));
+  };
+
+  // Drag the ruler itself (finger or mouse), as well as the Slide buttons: it follows the finger, clicks at each
+  // step, snaps when let go. Up-and-down stays a page scroll (touch-action: pan-y in app.css).
+  const wireRulerDrag = (box) => {
+    const svg = box?.querySelector("svg");
+    const body = svg?.querySelector("[data-ruler-body]");
+    if (!body || solved || !window.PointerEvent) return;
+    const pillEl = stage.querySelector("[data-pill]");
+    let drag = null;
+    const end = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const moved = drag.moved, snap = drag.snap;
+      drag = null;
+      box.classList.remove("dragging");
+      if (!moved || !ctx.isAlive() || solved) return;
+      offset = snap;
+      drawStage();
+    };
+    box.addEventListener("pointerdown", (e) => {
+      if (!ctx.isAlive() || solved || drag || (e.pointerType === "mouse" && e.button !== 0)) return;
+      const w = svg.getBoundingClientRect().width;
+      drag = { id: e.pointerId, x: e.clientX, perPx: w > 0 ? svg.viewBox.baseVal.width / w : 1, snap: offset, moved: false };
+      box.setPointerCapture?.(e.pointerId);
+    });
+    box.addEventListener("pointermove", (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dxPx = e.clientX - drag.x;
+      if (!drag.moved && Math.abs(dxPx) < 4) return; // a tap, not a drag
+      if (!drag.moved) { drag.moved = true; box.classList.add("dragging"); }
+      e.preventDefault();
+      const { live, snap } = dragRuler(offset, dxPx * drag.perPx);
+      body.setAttribute("transform", `translate(${((live - offset) * rulerGeom().CAP).toFixed(1)} 0)`);
+      if (snap !== drag.snap) {
+        drag.snap = snap;
+        sfx.tap();
+        if (snap === 0) sfx.snap();
+        const [cls, txt] = pill(snap === 0);
+        if (pillEl) { pillEl.className = cls; pillEl.textContent = txt; }
+      }
+    });
+    box.addEventListener("pointerup", end);
+    box.addEventListener("pointercancel", end);
+  };
+
+  drawStage();
       };
     });
   };
@@ -449,7 +525,7 @@ async function askAlignRuler(stage, dock, bubble, q, ctx) {
           sfx.oops();
           mistakesHere++;
           helped = true;
-          const warn = "Watch out — zero is not lined up yet! Slide the ruler until the green 0 mark lines up first.";
+          const warn = "Watch out — zero is not lined up yet! Drag or slide the ruler until the green 0 mark lines up first.";
           showMsg(bubble, esc(warn), warn, { doSpeak: isVoiceActive() });
           stage.querySelector(".ruler-stage")?.animate?.([{ transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "translateX(0)" }], { duration: 240 });
           return;

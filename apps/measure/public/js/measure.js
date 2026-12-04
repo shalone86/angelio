@@ -508,7 +508,7 @@ function genG2RulerMeasure(rand) {
       say: alignSay[i % alignSay.length](o),
       choices: uniqueChoices(ans, [`${o.units + 1} ${o.unit}`, `${Math.max(1, o.units - 1)} ${o.unit}`, `${o.units + 2} ${o.unit}`], rand, 3),
       answer: ans,
-      hint: `Tap ⬅️ / ➡️ Slide until "0 mark ✓" is green, then read the number above the right tip!`,
+      hint: `Drag the ruler, or tap ⬅️ / ➡️ Slide, until "0 mark ✓" is green. Then read the number above the right tip!`,
       why: `Starting cleanly at 0, the ${o.name} ends right at ${ans}!`,
     };
   });
@@ -1313,7 +1313,7 @@ export const LEVELS = [
     id: "g2-ruler-measure", grade: 2, level: 1, title: "Measure with a Ruler", emoji: "📏",
     teach: "Slide the ruler first so <b>0</b> lines up cleanly with the left end, then read inches (<b>in</b>) or centimeters (<b>cm</b>).",
     say: "First slide the ruler until zero lines up with the start of the picture, then tap how long it measures!",
-    example: `<div class="ex-line">Slide ⬅️➡️ to <b>0 mark ✓</b> → read tip!</div>`,
+    example: `<div class="ex-line">Drag or slide ⬅️➡️ to <b>0 mark ✓</b> → read tip!</div>`,
     gen: genG2RulerMeasure,
   },
   {
@@ -1480,3 +1480,9 @@ export function wantsScratch(level, q) {
   if (SCRATCH_LEVELS.has(level.id)) return true;
   return /\d/.test(`${q.prompt} ${q.text ?? ""} ${q.say ?? ""}`);
 }
+
+/** What a new-question walkthrough ("👀 Watch how") says when a child tries to leave it before learning it. */
+export const SKIP_WARN = "You haven't learned this yet. Are you sure you want to skip?";
+
+/** Should "I've got it!" ask first? Only when the walkthrough hasn't played to the end and the level was never finished. */
+export const warnBeforeSkip = ({ watched = false, levelDone = 0 } = {}) => !watched && !(levelDone > 0);
