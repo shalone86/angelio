@@ -207,7 +207,8 @@ export function mountAnimatedDemo(container, level, { autoplay = true, compact =
   }
 
   ppBtn.onclick = () => setPaused(!paused);
-  $("[data-replay]").onclick = () => { stop({ count: false }); setPaused(false); startScene(sceneIdx); };
+  const replay = () => { stop({ count: false }); setPaused(false); startScene(sceneIdx); };
+  $("[data-replay]").onclick = replay;
 
   setPaused(!autoplay);
   startScene(0);
@@ -219,6 +220,10 @@ export function mountAnimatedDemo(container, level, { autoplay = true, compact =
     cancelAnimationFrame(raf);
     stop({ count: false });
   }
+  // The returned function stops the demo; .pause() and .replay() let the "Watch how" card hold it while it asks
+  // "are you sure you want to skip?" and start it over on "Keep watching".
+  cleanup.pause = () => { if (!dead) setPaused(true); };
+  cleanup.replay = () => { if (!dead) replay(); };
   return cleanup;
 }
 
