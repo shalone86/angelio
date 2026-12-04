@@ -37,21 +37,36 @@ export async function startJesse() {
   $("jesse-btn-line").textContent = left > 0 ? (left === 1 ? "A box is waiting for you!" : `${left} boxes are waiting for you!`) : "See your tree and its stories.";
   button.hidden = false;
 
-  // the tree waits for the button: a tap opens the panel (and a second tap folds it away)
-  await new Promise((res) => {
-    button.addEventListener("click", () => {
-      const open = section.hidden;
-      section.hidden = !open; button.setAttribute("aria-expanded", String(open));
-      if (open) { section.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); res(); }
-    });
-  });
-  try {
-    await import("/vendor/three-r128.min.js"); // sets globalThis.THREE
-    const { mountJesseTree } = await import("./jesse-view.js");
-    await mountJesseTree(ui, info, save, store);
-  } catch {
-    ui.stage.classList.add("jesse-nogl");
-    ui.status.textContent = "This device can't show the Jesse Tree. Try another browser!";
+  // The button opens the panel under it (only then is the tree loaded) and closes it again; so do the panel's own
+  // ✕ Close and the Escape key. Closing stops the reading and any story, and brings you back to the button.
+  const close = $("jesse-close");
+  let view = null, loading = null;
+  const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const setOpen = (open) => {
+    section.hidden = !open; button.setAttribute("aria-expanded", String(open));
+    if (open) {
+      section.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "start" });
+      loading ??= load();
+    } else {
+      try { view?.pause(); } catch { /* fine */ }
+      voice.stop();
+      button.scrollIntoView({ behavior: reduced() ? "auto" : "smooth", block: "center" });
+      button.focus?.({ preventScroll: true });
+    }
+  };
+  button.addEventListener("click", () => setOpen(section.hidden));
+  close?.addEventListener("click", () => setOpen(false));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !section.hidden) setOpen(false); });
+
+  async function load() {
+    try {
+      await import("/vendor/three-r128.min.js"); // sets globalThis.THREE
+      const { mountJesseTree } = await import("./jesse-view.js");
+      view = await mountJesseTree(ui, info, save, store);
+    } catch {
+      ui.stage.classList.add("jesse-nogl");
+      ui.status.textContent = "This device can't show the Jesse Tree. Try another browser!";
+    }
   }
 }
 

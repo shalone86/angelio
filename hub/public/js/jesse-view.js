@@ -10,6 +10,7 @@ import { SCENES } from "./jesse-scenes.js";
 import { sceneOf, meshOf, piece, storyScene } from "./jesse-play.js";
 import { narration } from "./jesse-voice.js";
 import { readVox, toScene } from "./vox.js";
+import { jesseGuide } from "./jesse-guide.js";
 
 const T = () => globalThis.THREE;
 const ORN = 4.8, BOX = 7.2; // an ornament's and a box's height, in tree voxels
@@ -188,10 +189,13 @@ export async function mountJesseTree(ui, info, save, store) {
   new ResizeObserver(resize).observe(ui.stage); resize();
 
   // reading aloud: the page's narrator (family voices first), else the card's 🔊 for a page that reads [data-say]
+  let talking = 0; // lines being read right now (the pointing hand waits for them)
   const speak = (text) => {
-    if (ui.speak) return Promise.resolve(ui.speak(text)).catch(() => {});
-    ui.cardSay.dataset.say = text; ui.cardSay.click();
-    return new Promise((res) => setTimeout(res, 1200 + words(text) * 380));
+    talking++;
+    let p;
+    if (ui.speak) p = Promise.resolve(ui.speak(text)).catch(() => {});
+    else { ui.cardSay.dataset.say = text; ui.cardSay.click(); p = new Promise((res) => setTimeout(res, 1200 + words(text) * 380)); }
+    return p.finally(() => { talking--; });
   };
   const hush = () => { try { ui.hush?.(); } catch { /* fine */ } };
 
@@ -283,6 +287,7 @@ export async function mountJesseTree(ui, info, save, store) {
     await tween(480, (k) => { g.position.lerpVectors(from, spot, ease(k)); g.scale.setScalar(s0 + (1 - s0) * ease(k)); g.rotation.y = r0 * (1 - ease(k)); });
     await tween(600, (k) => { g.rotation.z = Math.sin(k * Math.PI * 3) * 0.25 * (1 - k); });
     hung.set(id, g); save = hang(save, id, [spot.x, spot.y, spot.z]); store(save);
+    guide?.stop(); guide = null; // the first one is on the tree: they know how now
     busy = false; ui.card.hidden = true; cardId = null;
     if (hand.length) holdNext(); else refresh();
   }
@@ -410,5 +415,38 @@ export async function mountJesseTree(ui, info, save, store) {
   });
 
   if (hand.length) holdNext(); else refresh();
-  return { get save() { return save; }, spots, camera, orbit, get story() { return story; } };
+
+  // A first-timer's pointing hand (until the first ornament is on the tree): the box to tap, then where to hang it.
+  const onScreen = (v) => {
+    const q = v.clone().project(camera);
+    if (q.z > 1) return null;
+    const w = ui.stage.clientWidth || 0, h = ui.stage.clientHeight || 0;
+    return { x: ((q.x + 1) / 2) * w, y: ((1 - q.y) / 2) * h };
+  };
+  /** Where the hand shows a held ornament going: a free spot on the near side of the tree, nearest the middle. */
+  const showSpot = () => {
+    const toCam = camera.position.clone().sub(target).setY(0).normalize();
+    const mid = { x: (ui.stage.clientWidth || 0) / 2, y: (ui.stage.clientHeight || 0) * 0.45 };
+    let best = null, bestD = Infinity;
+    for (const s of spots) {
+      if (!free(s) || s.clone().sub(target).setY(0).dot(toCam) <= 2) continue;
+      const p = onScreen(s);
+      if (!p) continue;
+      const d = Math.hypot(p.x - mid.x, p.y - mid.y);
+      if (d < bestD) { bestD = d; best = p; }
+    }
+    return best;
+  };
+  let guide = Object.keys(save.placed).length ? null : jesseGuide(ui.stage, () => {
+    if (story || busy || talking || dragging || pointers.size) return null;
+    if (held) { const to = showSpot(), from = onScreen(held.position); return to ? { from, to } : null; }
+    if (boxes.length) { const to = onScreen(boxes[0].position.clone().setY(BOX * 0.5)); return to ? { to } : null; }
+    return null;
+  });
+
+  return {
+    get save() { return save; }, spots, camera, orbit, get story() { return story; }, get guide() { return guide; },
+    /** The panel is closing: stop reading, end a story that's playing. */
+    pause() { hush(); if (story) story.done(); },
+  };
 }

@@ -290,7 +290,9 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 @media (prefers-color-scheme: dark) { .jesse-banner { background: linear-gradient(135deg, #2b2440, #3a3213); box-shadow: 0 8px 0 #0b1526; } }
 /* The Jesse Tree (Advent and Christmas only): an olive tree with the day's prize box at its foot (js/jesse-home.js) */
 .jesse { position: relative; background: linear-gradient(#f7efe0, #fffaf0); box-shadow: 0 8px 0 #e3cfa8; }
-.jesse h2 { display: flex; align-items: center; gap: 10px; color: #5b2f86; }
+.jesse h2 { display: flex; align-items: center; gap: 10px; color: #5b2f86; padding-right: 112px; }
+.jesse-close { position: absolute; top: 14px; right: 14px; z-index: 2; min-height: 48px; padding: 6px 18px; border: 0; border-radius: 999px; font: 800 1.05rem "Baloo 2", sans-serif; cursor: pointer; background: #fff; color: #5b2f86; box-shadow: 0 4px 0 #c9b2ea; }
+.jesse-close:active { transform: translateY(3px); box-shadow: none; }
 .jesse h2 .tile-say { position: static; }
 .jesse-status { margin: 0 0 8px; font-weight: 800; color: #6b4a1e; }
 .jesse-stage { position: relative; width: 100%; height: min(72vh, 560px); border-radius: 20px; overflow: hidden; background: linear-gradient(#cfe8ff, #f4e9d2 75%); }
@@ -321,6 +323,6 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
   .jesse { background: linear-gradient(#2b2440, #1c2b45); box-shadow: 0 8px 0 #0b1526; }
   .jesse h2 { color: #d9c2ff; } .jesse-status { color: #f2d9a8; }
   .jesse-stage { background: linear-gradient(#1d3a66, #3a3424 80%); }
-  .jesse-jesus { color: #d9c2ff; } .jesse-watch { background: #2b2440; color: #d9c2ff; } .jesse-hint, .jesse-skip, .jesse-caption { background: rgb(28 43 69 / .9); color: #d9c2ff; } .jesse-nosound { background: rgb(28 43 69 / .92); color: #ffcf9e; }
+  .jesse-jesus { color: #d9c2ff; } .jesse-watch { background: #2b2440; color: #d9c2ff; } .jesse-hint, .jesse-skip, .jesse-caption, .jesse-close { background: rgb(28 43 69 / .9); color: #d9c2ff; } .jesse-nosound { background: rgb(28 43 69 / .92); color: #ffcf9e; }
   .jesse-card { background: rgb(28 43 69 / .95); color: #eaf3ff; } .jesse-card b { color: #d9c2ff; } .jesse-ref { color: #f2d9a8; }
 }
