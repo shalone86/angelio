@@ -2,7 +2,7 @@
 // the grown-ups settings card, and a click sound for every button.
 
 import * as S from "./store.js";
-import { speak, stop, resetCutoffs, clearAutoMute, isVoiceActive, browserVoices, whenQuiet, chooseVoice, chosenVoice, familyVoices } from "./tts.js";
+import { speak, stop, resetCutoffs, clearAutoMute, isVoiceActive, voiceTurnedOnByKid, browserVoices, whenQuiet, chooseVoice, chosenVoice, familyVoices } from "./tts.js";
 import { health } from "./api.js";
 import { sfx } from "./sound.js";
 import { confetti } from "./fx.js";
@@ -312,6 +312,7 @@ export function wireVoiceToggle(btn) {
   btn.setAttribute("aria-pressed", String(isVoiceActive()));
   btn.onclick = () => {
     const on = !isVoiceActive();
+    if (on) voiceTurnedOnByKid(); // turned back on after an auto-pause: keep it on for the rest of the game
     S.setSetting("readAloud", on);
     resetCutoffs();
     btn.setAttribute("aria-pressed", String(on));
