@@ -15,6 +15,7 @@ import { keepDockVisible } from "./kit/dock.js";
 import { leadIn, praise, tryAgain } from "./kit/vary.js";
 import { esc, starsHtml, starsFor, nextButton, say, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { ASK, spoken, answerText } from "./quiz.js";
+import { afterVoice, beforeWhy } from "./quiz-voice.js";
 import { SCENES, sceneIdForCourse } from "./course-scenes.js";
 import { mountScene } from "./scene-hero.js";
 import { seasonOn, matchesSeason } from "./season.js";
@@ -357,10 +358,14 @@ function viewQuiz(id, courseId) {
       });
       if (!alive) return;
       mistakes += miss;
+      if (q.type !== "choice") { // the word they just tapped finishes before the praise (a choice says nothing on tap)
+        await afterVoice(1500);
+        if (!alive) return;
+      }
       say(bubble, miss >= 2 && (q.type === "choice" || q.type === "blank") ? `Here's the answer: ${esc(answerText(q))}.` : praise());
       if (q.why) { // say why before Next starts counting, so it isn't cut off
         why.innerHTML = `<p>📜 ${esc(q.why)}</p>`; why.hidden = false;
-        await new Promise((r) => setTimeout(r, 1100));
+        await beforeWhy(); // the praise finishes first, so the why doesn't cut it off
         if (!alive) return;
         speak(q.why);
       }
