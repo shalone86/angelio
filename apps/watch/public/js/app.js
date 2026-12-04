@@ -20,6 +20,7 @@ import { mountScene } from "./scene-hero.js";
 import { seasonOn, matchesSeason } from "./season.js";
 import { vary } from "./kit/vary.js";
 import { cleanPlayer, playable, timedLines } from "./song3d/data.js";
+import { backTarget, lengthLabel } from "./nav.js";
 
 const app = document.getElementById("app");
 let LIB = { courses: [], albums: [], lessons: [], songs: [] };
@@ -44,6 +45,7 @@ const ABOUT = `
   <p>All lessons and songs are written, drawn and performed by Shalone Cason and friends.</p>
   <p><a class="btn small" href="#/review">📝 Review every quiz (answers shown)</a></p>`;
 
+let prevHash = "", hereHash = ""; // the page before this one, for the back pill
 const route = createRouter([
   [/^$/, viewHome],
   [/^course\/([\w-]+)$/, viewCourse],
@@ -60,6 +62,7 @@ const route = createRouter([
   [/^review$/, viewReview],
 ], {
   before() {
+    prevHash = hereHash; hereHash = location.hash;
     stop(); FX.clearFx(); document.body.classList.remove("in-game");
     document.documentElement.classList.toggle("watch-home", /^#?\/?$/.test(location.hash));
   },
@@ -76,6 +79,11 @@ function threeSong(item) {
   const audio = player.audio ?? (item.downloads ?? []).find((d) => /Song \(audio\)/.test(d.kind) && /\.(mp3|m4a|wav)$/i.test(d.url))?.url;
   return audio ? { player, audio } : null;
 }
+
+// The top of a lesson, song or person page: a sticky back pill, then a header card with the title and a small line under it.
+const pageHead = (back, titleHtml, sub) => `
+      <a class="back-pill" href="${esc(back.href)}">${esc(back.label)}</a>
+      <header class="page-card"><h1 class="watch-title">${titleHtml}</h1><p class="page-sub">${sub}</p></header>`;
 
 function player(item, idle = false) {
   return `
@@ -276,11 +284,10 @@ function viewLesson(id, courseId) {
   const list = course ? course.items : null;
   const nextId = list ? list[list.indexOf(l.id) + 1] : null;
   const next = nextId && lessonById(nextId);
-  const back = course ? `#/course/${course.id}` : "#/";
+  const back = backTarget({ course, from: prevHash });
   app.innerHTML = `
     <section class="watch">
-      <div class="watch-top"><a class="icon-btn" href="${back}" aria-label="Back">✕</a>
-        <h1 class="watch-title">${esc(l.title)}${course ? `<span class="muted small course-of">${esc(course.title)} · ${list.indexOf(l.id) + 1} of ${list.length}</span>` : ""}</h1></div>
+      ${pageHead(back, esc(l.title), esc(course ? `Lesson ${list.indexOf(l.id) + 1} of ${list.length} · ${course.title}` : "Lesson"))}
       ${player(l)}
       <div class="watch-actions">
         ${l.quiz ? `<a class="btn big primary" href="${course ? `#/course/${course.id}/${l.id}/quiz` : `#/quiz/${l.id}`}" data-quiz>📝 Quiz time!</a>` : ""}
@@ -292,6 +299,7 @@ function viewLesson(id, courseId) {
     </section>`;
   const video = app.querySelector("video");
   start(video);
+  if (!course) video.onloadedmetadata = () => { app.querySelector(".page-sub").textContent = lengthLabel("Lesson", video.duration); };
   const words = app.querySelector(".words"), wbtn = app.querySelector("[data-words]");
   if (wbtn) wbtn.onclick = () => { words.hidden = !words.hidden; wbtn.setAttribute("aria-expanded", String(!words.hidden)); };
   let timer;
@@ -390,7 +398,7 @@ function viewReview() {
   const withQuiz = LIB.lessons.filter((l) => l.quiz);
   app.innerHTML = `
     <section class="review">
-      <div class="watch-top"><a class="icon-btn" href="#/grownups" aria-label="Back">✕</a><h1 class="watch-title">📝 Every quiz</h1></div>
+      ${pageHead({ href: "#/grownups", label: "← Back" }, "📝 Every quiz", "Answers shown")}
       <p class="muted">${withQuiz.length} lessons, ${withQuiz.reduce((n, l) => n + l.quiz.length, 0)} questions. ✅ marks the right answer; “order” shows the right order.
         <b>Draft</b> means written from the video's words and not checked yet. To change one, tell your helper or edit <code>content/quizzes.json</code>.</p>
       ${withQuiz.map((l) => `
@@ -414,8 +422,7 @@ function viewPerson(id) {
   const roleOf = (s) => ROLES.filter(([k]) => s.credits?.[k]?.some((n) => personId(n) === id)).map(([, label]) => label.split(" ")[0]).join(" ");
   app.innerHTML = `
     <section class="watch">
-      <div class="watch-top"><a class="icon-btn" href="javascript:history.back()" aria-label="Back">✕</a>
-        <h1 class="watch-title">🎤 ${esc(p.name)}<span class="muted small course-of">${songs.length} song${songs.length === 1 ? "" : "s"}</span></h1></div>
+      ${pageHead(backTarget({ from: prevHash }), `🎤 ${esc(p.name)}`, `${songs.length} song${songs.length === 1 ? "" : "s"}`)}
       <a class="btn big primary start-btn" href="#/song/${songs[0]?.id}" data-play-all>▶ Play their songs</a>
       <div class="video-grid">${songs.map((s) => `
         <a class="video-card" href="#/song/${s.id}"><span class="thumb"><img src="${esc(s.poster ?? "")}" alt="" loading="lazy"></span>
@@ -437,8 +444,7 @@ function viewSongs(songId, albumId) {
   if (!s) { location.hash = "#/"; return; }
   app.innerHTML = `
     <section class="watch">
-      <div class="watch-top"><a class="icon-btn" href="#/" aria-label="Back">✕</a>
-        <h1 class="watch-title"><span class="now-title"></span>${album ? `<span class="muted small course-of">${album.emoji} ${esc(album.title)}</span>` : ""}</h1></div>
+      ${pageHead(backTarget({ album, from: prevHash }), '<span class="now-title"></span>', "")}
       <div class="s3d-slot" hidden></div>
       ${player(s, !!threeSong(s))}
       <div class="s3d-switch" hidden></div>
@@ -450,6 +456,9 @@ function viewSongs(songId, albumId) {
   const video = app.querySelector("video"), list = app.querySelector(".playlist");
   const slot = app.querySelector(".s3d-slot"), wrap = app.querySelector(".video-wrap"), switchRow = app.querySelector(".s3d-switch");
   let s3d = null, token = 0;
+  // "Song · 3 min" (the length once the video knows it), with the album's name after it.
+  const paintSub = (secs) => { app.querySelector(".page-sub").textContent = lengthLabel("Song", secs) + (album ? ` · ${album.emoji} ${album.title}` : ""); };
+  video.onloadedmetadata = () => paintSub(video.duration);
   const preferVideo = new Set(); // songs the grown-up chose to watch as a video this time
   const stop3d = () => { token++; s3d?.destroy(); s3d = null; slot.innerHTML = ""; };
   const next = () => {
@@ -498,6 +507,7 @@ function viewSongs(songId, albumId) {
   const show = (song, play) => {
     s = song;
     app.querySelector(".now-title").textContent = song.title;
+    paintSub();
     app.querySelector(".credits-box").innerHTML = creditsHtml(song);
     history.replaceState(null, "", album ? `#/album/${album.id}/${song.id}` : `#/song/${song.id}`);
     if (play) open(song);

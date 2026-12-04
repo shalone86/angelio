@@ -25,8 +25,12 @@
   padding: 8px; background: var(--bg); border-radius: 0 0 16px 16px; }
 .watch-title { font-size: 1.25rem; margin: 0; line-height: 1.2; display: flex; flex-direction: column; }
 .course-of { font-weight: 700; }
-.video-wrap { position: relative; width: 100%; border-radius: 18px; overflow: hidden; background: #000; box-shadow: var(--shadow); }
-.video-wrap video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 70vh; background: #000; }
+/* The box is always 16:9 and as wide as fits under 70% of the window's height, centred, so a 16:9 video fills it with
+   no black bars (before, a short window squeezed the video's height inside a full-width box: bars at the sides).
+   A video of another shape is letterboxed evenly inside it. */
+.video-wrap { position: relative; width: min(100%, calc(70vh * 16 / 9)); aspect-ratio: 16 / 9; margin-inline: auto; border-radius: 18px; overflow: hidden; background: #000; box-shadow: var(--shadow); }
+.video-wrap video { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+@supports (height: 1dvh) { .video-wrap { width: min(100%, calc(70dvh * 16 / 9)); } }
 .big-play { position: absolute; inset: 0; margin: auto; width: 110px; height: 110px; border-radius: 50%; border: 0; font-size: 3rem;
   background: var(--accent); color: #fff; box-shadow: 0 6px 0 var(--accent-strong); cursor: pointer; }
 .offline-note { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; padding: 16px 20px; text-align: center; background: rgb(0 0 0 / .62); color: #fff; font-weight: 800; font-size: 1.15rem; line-height: 1.35; }
@@ -122,7 +126,7 @@
 @media (orientation: landscape) and (max-height: 520px) {
   .watch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(200px, 32%); align-items: start; gap: 10px; }
   .watch > :not(.video-wrap):not(.watch-actions) { grid-column: 1 / -1; }
-  .video-wrap video { max-height: calc(100vh - 110px); }
+  .video-wrap { width: min(100%, calc((100vh - 110px) * 16 / 9)); }
   .watch-actions { flex-direction: column; align-items: stretch; }
   .answer-choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); max-width: none; }
   .choice-card.answer { min-height: 48px; padding: 8px 12px; font-size: 1rem; }
@@ -263,6 +267,11 @@
 }
 .watch-app .big-play { color: var(--accent-ink); }
 
+/* A lesson, song or person page: the back pill (sticky), then a card with the title and a small line under it. */
+.page-card { padding: 8px 18px 10px; border-radius: 20px; background: var(--watch-paper); box-shadow: 0 4px 0 var(--watch-edge); }
+.page-card .watch-title { font-size: clamp(1.4rem, 5vw, 1.9rem); line-height: 1.15; }
+.page-sub { margin: 2px 0 0; font-weight: 800; color: var(--watch-muted); }
+.page-sub:empty { display: none; }
 /* A title is one line of text (emoji and words side by side), with the course's name on its own line under it. */
 .watch-title { display: block; }
 .watch-title .course-of { display: block; }
@@ -271,7 +280,7 @@
 
 /* A course page: a "← All courses" pill, then a hero card. The hero shows a voxel scene of props for the course
    (a canvas, drawn by js/scene-hero.js) on a sky of the course's color, or, with no scene, the blurred first lesson. */
-.course-page .back-pill {
+.back-pill {
   position: sticky; top: calc(var(--topbar-h, 0px) + 8px); z-index: 6; align-self: flex-start;
   display: inline-flex; align-items: center; min-height: 48px; padding: 0 18px; border-radius: 999px; text-decoration: none;
   font: 800 1.05rem var(--font-display); color: var(--watch-ink); background: var(--watch-paper); box-shadow: 0 4px 0 var(--watch-edge);
@@ -306,7 +315,7 @@
 @media (prefers-reduced-motion: reduce) { .course-stage canvas { transition: none; } }
 
 /* ───────── animated songs (js/song3d/) ───────── */
-.s3d { position: relative; width: 100%; border-radius: 18px; overflow: hidden; background: #1d1232; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.s3d { position: relative; width: min(100%, calc(72vh * 16 / 9)); margin-inline: auto; border-radius: 18px; overflow: hidden; background: #1d1232; box-shadow: var(--shadow); display: flex; flex-direction: column; }
 .s3d-stage { position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: 72vh; touch-action: manipulation; }
 @media (min-width: 640px) { .s3d-stage { aspect-ratio: 16 / 9; } }
 .s3d-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
@@ -340,7 +349,7 @@
 .s3d-scrub { flex: 1 1 auto; min-width: 0; height: 44px; accent-color: #ffe066; background: transparent; }
 .s3d-time { flex: none; font: 700 .85rem var(--font-body); font-variant-numeric: tabular-nums; opacity: .85; min-width: 6.4em; text-align: center; }
 @media (max-width: 520px) { .s3d-time { display: none; } .s3d-btn { min-width: 44px; } }
-.s3d.full { position: fixed; inset: 0; z-index: 100; border-radius: 0; height: 100dvh; background: #000; }
+.s3d.full { width: auto; position: fixed; inset: 0; z-index: 100; border-radius: 0; height: 100dvh; background: #000; }
 .s3d.full .s3d-stage { flex: 1 1 auto; aspect-ratio: auto; max-height: none; }
 .s3d.full { background: #1d1232; }
 @media (orientation: portrait) { .s3d.full { justify-content: center; } .s3d.full .s3d-stage { flex: none; aspect-ratio: 1 / 1.1; } }
