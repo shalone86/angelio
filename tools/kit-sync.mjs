@@ -7,7 +7,8 @@ import fs from "node:fs";
 export const KIT_APPS = ["template", ...fs.readdirSync("apps").filter((a) => a !== "articulate").map((a) => `apps/${a}`)];
 // Other places that carry an identical copy of one kit file (the hub and Articulate aren't on the kit).
 export const EXTRA_COPIES = [["kit/kids.js", "hub/public/js/kids.js"], ["kit/kids.js", "apps/articulate/public/js/kids.js"], ["kit/today.js", "hub/public/js/today.js"], ["kit/sync-merge.js", "hub/public/js/sync-merge.js"], ["kit/sync.js", "hub/public/js/sync.js"], ["kit/sync-ui.js", "hub/public/js/sync-ui.js"],
-  ["kit/sw-offline.js", "hub/public/js/sw-offline.js"], ["kit/sw-offline.js", "apps/articulate/public/js/sw-offline.js"]];
+  ["kit/sw-offline.js", "hub/public/js/sw-offline.js"], ["kit/sw-offline.js", "apps/articulate/public/js/sw-offline.js"],
+  ["kit/emoji-fallback.js", "hub/public/js/emoji-fallback.js"], ["kit/emoji-fallback.js", "apps/articulate/public/js/emoji-fallback.js"]];
 export const KIT_FILES = fs.readdirSync("kit").filter((f) => f.endsWith(".js"));
 if (process.argv[1]?.endsWith("kit-sync.mjs")) {
   let changed = 0;
