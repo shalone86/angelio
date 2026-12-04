@@ -1,0 +1,144 @@
+# "Is it pagan?" video 2 of 3 (owner, Dec 4, 2026): a short video for any age, to send anyone who says Halloween is
+# pagan or evil. An OUTLINE, drafted by Claude: each point has its anchor quotation and the facts behind it (notes).
+# Shalone writes the explanations, the intro and the outro in his own words. Aim: 2–3 minutes, about 350–400 words.
+# Not for this year: Halloween has passed, so Christmas comes first.
+status: draft
+course: celebrate
+number: 4
+slug: is-halloween-pagan
+title: Is Halloween Pagan?
+excerpt: >-
+  Where do the name and the date of Halloween come from? The Christian feast of All Saints, and the night before it.
+
+sources:
+  - id: ce-all-saints
+    label: Catholic Encyclopedia (1907), All Saints' Day
+    url: https://www.newadvent.org/cathen/01315a.htm
+  - id: ugcc
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church, 562, 577"
+    file: sources-local/ugcc-catechism.txt
+    url: https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf
+  - id: ccc-p39
+    label: Catechism of the Catholic Church, 1173
+    url: https://www.vatican.va/archive/ENG0015/__P39.HTM
+  - id: ccc-p2b
+    label: Catechism of the Catholic Church, 958
+    url: https://www.vatican.va/archive/ENG0015/__P2B.HTM
+  # Background only (never quoted).
+  - id: ca-fake-pagan
+    label: "Jon Sorensen, The (Fake) Pagan History of Halloween, Catholic Answers Magazine, Oct 31, 2025"
+    url: https://www.catholic.com/magazine/online-edition/is-halloween-a-pagan-festival
+    reference: true
+  - id: ca-tract
+    label: "Is Halloween Demonic? The Truth About All Hallows' Eve, Catholic Answers tract"
+    url: https://www.catholic.com/tract/is-halloween-demonic-the-truth-about-all-hallows-eve
+    reference: true
+  - id: cwr-allhallowtide
+    label: "Thomas L. McDonald, The Season of the Dead: The origins and practice of Allhallowtide, Catholic World Report"
+    url: https://www.catholicworldreport.com/2025/10/31/the-season-of-the-dead-the-origins-and-practice-of-allhallowtide/
+    reference: true
+
+intro:
+  # Shalone writes the start of the intro before this; it always ends with these words (his).
+  text: >-
+    I'm your host Shalone Cason, and let's begin in the name of the Father and of the Son and of the Holy Spirit.
+  notes:
+    - Aim for about 30–40 words in front of the fixed lines.
+    - "The question to open with: have you heard someone say Halloween is pagan, or that Christians shouldn't keep it? Let's look at where its name and its date really come from."
+  scenes:
+    - type: title
+    - type: host
+      at: I'm your host
+    - type: trinity
+      at: in the name of the Father
+      cues: {son: the Son, spirit: the Holy Spirit}
+
+points:
+  - heading: All Hallows' Eve
+    quote:
+      lead: The old Catholic Encyclopedia tells us where the name comes from.
+      text: >-
+        The vigil of this feast is popularly called "Hallowe'en" or "Halloween".
+      source: ce-all-saints
+      cite: Catholic Encyclopedia, All Saints' Day
+      highlight: Halloween
+    text: ""   # Shalone's words, 60–100.
+    notes:
+      - "Hallow is an old English word for a saint, a holy one. Halloween is short for All Hallows' Eve: the evening before All Saints' Day, November 1 (Catholic Answers tract)."
+      - "A vigil is the night before a big feast, like Christmas Eve. The Catholic Encyclopedia says the vigil seems to have been kept as early as the feast itself."
+      - "So the name itself is Christian: it means the night before the feast of all the saints."
+      - "Quiz idea: what does hallow mean? (a saint / a ghost / a pumpkin)"
+
+  - heading: Why November 1?
+    quote:
+      lead: So why is All Saints' Day on November 1? It was set by a pope, in Rome.
+      text: >-
+        Gregory III (731-741) consecrated a chapel in the Basilica of St. Peter to all the saints and fixed the
+        anniversary for 1 November.
+      source: ce-all-saints
+      cite: Catholic Encyclopedia, All Saints' Day
+      highlight: 1 November
+    text: ""
+    notes:
+      - "Christians kept the day each martyr died from the earliest times. A shared day for all of them shows up first in the East: at Antioch, on the Sunday after Pentecost; St. Ephrem (373) and St. John Chrysostom (407) mention one (Catholic Encyclopedia)."
+      - "In Rome, Pope Boniface IV gave the Pantheon to Mary and all the martyrs on May 13, 609 or 610. Gregory III (731–741) set November 1 for a chapel in St. Peter's, and Gregory IV (827–844) made it the day for the whole Church (Catholic Encyclopedia)."
+      - "The East still keeps All Saints in spring, on the Sunday after Pentecost: the feast never depended on an autumn festival. (Check the CoP's wording before saying it on camera.)"
+      - "Samhain: very little is known about it. It marked the start of winter in Ireland, and the evidence doesn't show jack-o'-lanterns, witches, ghosts or religious ceremonies (Catholic Answers). Historian Ronald Hutton found no evidence in medieval records that November 1 was a big festival across the Celtic lands (quoted by Catholic Answers). Catholic World Report finds no sign it was a festival of the dead."
+      - "Most of today's Halloween customs grew up in the last 500 years (Catholic Answers). Nobody wrote down why Gregory III picked November 1; some think it fit the end of harvest (Catholic World Report). Don't claim more than that."
+      - "Quiz idea: who moved All Saints' Day to November 1? (a pope in Rome / Irish druids / a king)"
+
+  - heading: Friends in heaven
+    quote:
+      lead: The Byzantine catechism, Christ – Our Pascha, tells us why saints' days fall when they do.
+      text: >-
+        The date of the veneration of saints is usually the day of their death, that is, their birth to heaven.
+      source: ugcc
+      cite: Christ – Our Pascha 577
+      highlight: birth to heaven
+    text: ""
+    notes:
+      - "Christians don't celebrate death or darkness: a saint's last day on earth is their birthday in heaven. Halloween is the night before we thank God for all of them, the famous and the unknown."
+      - "The West's line, if you'd rather quote the Catechism of the Catholic Church: \"When the Church keeps the memorials of martyrs and other saints during the annual cycle, she proclaims the Paschal mystery\" (CCC 1173)."
+      - "All Souls' Day, November 2, is for praying for everyone who has died. St. Odilo started it for his monks at Cluny in 998 (Catholic World Report). CCC 958 says our prayer for them is capable not only of helping them, but also of making their intercession for us effective."
+      - "Going door to door has Christian roots too: in England, people went souling, asking for soul cakes and praying for the dead (Catholic World Report)."
+      - "Quiz idea (true or false): a saint's feast is usually the day they died, their birthday in heaven. (true)"
+
+outro:
+  # Shalone writes the start of the outro before this; it always ends with these words (his).
+  text: >-
+    Thanks for learning with us. I've been your host Shalone, and until next time, stay holy, my friends.
+  notes:
+    - "Recap: All Hallows' Eve · why November 1 · friends in heaven."
+    - "If someone tells you Halloween is pagan, send them this video."
+    - Aim for about 30–40 words, ending with your usual sign-off.
+  scenes:
+    - type: recap
+
+# Quotes: the Catholic Encyclopedia and CCC lines were read on their pages (Dec 4, 2026). The CoP 577 line was read by
+# eye from the PDF (it's in workshop/plan/song-quotes.yml on PR #2 too): run npm run check on the Mac before recording.
+
+voxels:
+  note: "Characters are 8 × 8 × 8, facing front, one .vox per pose (same as Candle Rack)."
+  characters:
+    - slug: pope-idle
+      label: Pope (Gregory III)
+      note: "Point 2 — blessing the new chapel (shared with other lessons)"
+    - slug: east-bishop-idle
+      label: Eastern bishop
+      note: "Point 2 — Antioch's feast of all saints"
+    - slug: saints-crowd
+      label: A crowd of saints with halos
+      note: "Point 3 — all the saints, famous and unknown"
+  props:
+    - slug: vigil-candle
+      label: Vigil candle
+      note: "Point 1 — the night before the feast"
+    - slug: pantheon
+      label: The Pantheon in Rome
+      note: "Point 2 — given to Mary and all the martyrs, 609"
+    - slug: calendar-page
+      label: Calendar page
+      note: "Point 2 — October 31 and November 1 (shared with the Christmas video)"
+    - slug: soul-cakes
+      label: Soul cakes on a plate
+      note: "Point 3 — souling"

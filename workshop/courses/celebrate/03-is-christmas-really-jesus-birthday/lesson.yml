@@ -1,0 +1,191 @@
+# "Is it pagan?" video 1 of 3 (owner, Dec 4, 2026): a short video for any age, to send anyone who says Christmas isn't
+# really Jesus' birthday or was taken from a pagan festival. Christmas first, as soon as he can. Built on the new research
+# by Tom Schmidt that Inspiring Philosophy covered on Dec 2, 2026 ("TOP Scholar Debunks Christmas is Pagan!").
+# A STARTER, drafted by Claude: facts and quotations first, for Shalone to rework in his own words; the intro and outro
+# are his. Aim: 2–3 minutes, about 350–400 words in all.
+status: draft
+course: celebrate
+number: 3
+slug: is-christmas-really-jesus-birthday
+title: Is Christmas Really Jesus' Birthday?
+excerpt: >-
+  Did Christians borrow Christmas from a pagan sun festival? What the earliest Christian writers say about December 25.
+
+sources:
+  - id: ccc-p1d
+    label: Catechism of the Catholic Church, 423
+    url: https://www.vatican.va/archive/ENG0015/__P1D.HTM
+  - id: augustine-trinity
+    label: Saint Augustine, On the Trinity, Book IV, chapter 5
+    url: https://www.newadvent.org/fathers/130104.htm
+  - id: ugcc
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church, 574"
+    file: sources-local/ugcc-catechism.txt
+    url: https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf
+  # Background only (never quoted; the paper itself couldn't be read from the cloud, so its details come from these).
+  - id: schmidt-2026
+    label: "T. C. Schmidt, The Earliest References to Jesus's Birth on December 25: the Case of Victorinus of Pettau and Alexander of Jerusalem, Vigiliae Christianae (2026)"
+    url: https://brill.com/view/journals/vc/aop/article-10.1163-15700720-bja10131/article-10.1163-15700720-bja10131.xml
+    reference: true
+  - id: ip-schmidt
+    label: "InspiringPhilosophy, TOP Scholar Debunks Christmas is Pagan! (with Tom Schmidt), Dec 2, 2026"
+    url: https://www.youtube.com/live/rlt6EotYcN0
+    reference: true
+  - id: tyndale-schmidt
+    label: "Tyndale House, Who stole Christmas Day? (interview with Thomas C. Schmidt), Nov 30, 2026"
+    url: https://tyndalehouse.com/2026/11/30/who-stole-christmas-day/
+    reference: true
+  - id: heidelblog-schmidt
+    label: "R. Scott Clark, New Light On The Possible Date Of Jesus' Birth, Heidelblog, Dec 4, 2026"
+    url: https://heidelblog.net/2026/12/new-light-on-the-possible-date-of-jesus-birth/
+    reference: true
+  - id: hfa-pagan-christmas
+    label: "Tim O'Neill, Pagan Christmas, Again, History for Atheists"
+    url: https://historyforatheists.com/2024/12/pagan-christmas-again/
+    reference: true
+
+intro:
+  # Shalone writes the start of the intro before this; it always ends with these words (his).
+  text: >-
+    I'm your host Shalone Cason, and let's begin in the name of the Father and of the Son and of the Holy Spirit.
+  notes:
+    - Aim for about 30–40 words in front of the fixed lines (the video is short).
+    - "The question to open with: have you heard someone say Christmas isn't really Jesus' birthday, or that Christians took it from a pagan sun festival? Let's see what history says."
+    - It's made for any age, to send to anyone who asks.
+  scenes:
+    - type: title
+    - type: host         # your photo and name, when you say "I'm your host"
+      at: I'm your host
+    - type: trinity      # triangle (Father), cross (Son), dove (Holy Spirit)
+      at: in the name of the Father
+      cues: {son: the Son, spirit: the Holy Spirit}
+
+points:
+  - heading: A real birth
+    quote:
+      lead: Christmas starts with a real birth. The Catechism tells us when and where it happened.
+      text: >-
+        born a Jew of a daughter of Israel at Bethlehem at the time of King Herod the Great and the emperor Caesar
+        Augustus
+      source: ccc-p1d
+      cite: Catechism 423
+      highlight: at Bethlehem
+    text: >-
+      Some people say Jesus is just a legend, like a fairy tale. But the Gospels put his birth in real history, when King
+      Herod ruled Judea and Caesar Augustus ruled Rome. Those are real rulers that history remembers. So Christmas isn't
+      a party for a made-up story. It celebrates the day God's own Son was born as a real baby, in a real town called
+      Bethlehem.
+    visuals: []
+    quiz:
+      type: choice
+      question: Who was the Roman emperor when Jesus was born?
+      options:
+        - Caesar Augustus
+        - Aurelian
+        - Constantine
+      answer: 0
+      why: >-
+        Jesus was born "at Bethlehem at the time of King Herod the Great and the emperor Caesar Augustus" (Catechism 423).
+
+  - heading: A Christian date
+    quote:
+      lead: So where did December 25 come from? Saint Augustine, writing about 1,600 years ago, tells us what Christians believed.
+      text: >-
+        He is believed to have been conceived on the 25th of March … But He was born, according to tradition, upon
+        December the 25th.
+      source: augustine-trinity
+      cite: Saint Augustine, On the Trinity 4.5
+      highlight: December the 25th
+    text: >-
+      Early Christians believed Jesus began to grow inside Mary on March 25, the same date they believed he died on the
+      cross. Count nine months from March 25, and you land on December 25. And in 2026, a scholar named Tom Schmidt
+      showed that a bishop, Saint Victorinus, wrote down December 25 and said he found it in the writings of a bishop of
+      Jerusalem who died around the year 251. That's before Rome built its temple to the sun god, around 274.
+    visuals: []
+    quiz:
+      type: choice
+      question: How did early Christians get December 25?
+      options:
+        - They counted nine months from March 25
+        - They copied a sun festival
+        - They picked a day at random
+      answer: 0
+      why: >-
+        Saint Augustine: "He is believed to have been conceived on the 25th of March" (On the Trinity 4.5). Nine months
+        later is December 25.
+
+  - heading: Never a waste of time
+    quote:
+      lead: A Byzantine catechism tells us what the feasts of Christmas and Theophany are really about.
+      text: >-
+        Their meaning lies in the manifestation of Christ, the Light that overcomes the darkness of sin.
+      source: ugcc
+      cite: Christ – Our Pascha 574
+      highlight: the Light
+    text: >-
+      Nobody can prove Jesus was born on exactly December 25, and the Church doesn't need to. If your family has your
+      party on a Saturday instead of your real birthday, it's still your birthday! What matters is that Jesus really was
+      born. East and West celebrate the same baby, on December 25 or, on the old calendar, January 7. A day spent
+      thanking God for Jesus is never wasted.
+    visuals: []
+    quiz:
+      type: truefalse
+      question: Many Eastern Christians celebrate Christmas on January 7.
+      answer: true
+      why: >-
+        True! Christ – Our Pascha gives the date as "December 25/January 7" (574): the same day, on the old calendar.
+
+outro:
+  # Shalone writes the start of the outro before this; it always ends with these words (his).
+  text: >-
+    Thanks for learning with us. I've been your host Shalone, and until next time, stay holy, my friends.
+  notes:
+    - "Recap: a real birth · a Christian date · never a waste of time."
+    - "If someone tells you Christmas is pagan, send them this video."
+    - Aim for about 30–40 words, ending with your usual sign-off.
+  scenes:
+    - type: recap
+
+# Facts behind point 2, for Shalone (from the background sources above; check before saying more than the script does):
+#   - Victorinus of Pettau: bishop and martyr (died about 304, under Diocletian). A chronological fragment of his, kept in a
+#     9th-century manuscript, gives December 25 and says he found the dates in the writings of Alexander of Jerusalem
+#     (died about 251, in prison at Caesarea), who said he had them "from the exemplars of the apostles" (exemplaribus
+#     apostolorum). Schmidt argues the fragment is genuine; whether Alexander's appeal to the apostles can be checked
+#     stays open (Heidelblog; forschung-und-wissen.de).
+#   - Hippolytus of Rome may be earlier still: his Commentary on Daniel (4.23.3, about 204–215) gives December 25, though
+#     manuscripts differ and its authenticity is sometimes disputed; his Chronicon (about 235) counts nine months from
+#     March 25 (Tyndale House; History for Atheists). Julius Africanus (about 221) also reached a March 25 conception.
+#   - The sun: Aurelian built a temple to Sol in 274 (some sources say 275); whether it was dedicated on December 25 is
+#     disputed. The first written record of a sun feast on December 25 ("N. INVICTI") is the Calendar of 354, the same
+#     book that lists Christ's birth on December 25 in a list dated 336 (History for Atheists; forschung-und-wissen.de).
+#   - Saturnalia was December 17 (later stretched to the 23rd), never the 25th (History for Atheists, citing Macrobius).
+#   - Don't say Jesus was certainly born on December 25: none of the sources claim that.
+
+voxels:
+  note: "Characters are 8 × 8 × 8, facing front, one .vox per pose (same as Candle Rack)."
+  characters:
+    - slug: mary-idle
+      label: Mary
+      note: "Point 1 — by the manger (shared with What Is Christmas?)"
+    - slug: st-joseph-idle
+      label: Saint Joseph
+      note: "Point 1 — by the manger (shared with What Is Christmas?)"
+    - slug: st-augustine-idle
+      label: Saint Augustine
+      note: "Point 2 — bishop with a book, writing about the date"
+    - slug: bishop-idle
+      label: Early bishop (Saint Victorinus)
+      note: "Point 2 — writing December 25 on a scroll (shared with Holy Orders)"
+  props:
+    - slug: manger
+      label: Manger with baby Jesus
+      note: "Point 1 (shared with What Is Christmas?)"
+    - slug: calendar-page
+      label: Calendar page
+      note: "Point 2 — flips from March 25 to December 25 (nine months)"
+    - slug: sun-temple
+      label: Roman sun temple
+      note: "Point 2 — Rome's temple to the sun god, about 274"
+    - slug: bethlehem-star
+      label: Star of Bethlehem
+      note: "Point 3 — Christ the Light (shared with What Is Christmas?)"
