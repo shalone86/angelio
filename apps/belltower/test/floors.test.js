@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   FLOORS, floorById, isOpen, EIGHT, BOARD, ENDLESS, seeded, rangeOf, randomPhrase, QUARTERS, quarterNotes, rounds,
-  callChange, angelusNotes, planRun, boardKnocks, medleyHymns, medleyPart,
+  callChange, angelusNotes, planRun, boardKnocks, medleyHymns, medleyPart, hasBeat, metroKey, metroOn,
 } from "../public/js/floors.js";
 import { hymnById, notesOf, inSeason } from "../public/js/hymns.js";
 import { pageById } from "../public/js/book.js";
@@ -186,4 +186,21 @@ test("the medley only rings hymns in season, each a little faster", () => {
   const a = medleyPart(h, 0), b = medleyPart(h, 3);
   assert.ok(b.speed > a.speed);
   for (const n of a.notes) assert.ok(a.bells.includes(n.d));
+});
+
+test("the metronome: on for a hymn they haven't rung, off once they choose, only on floors with a beat to keep", () => {
+  assert.equal(metroOn(undefined, "joyful"), true);
+  assert.equal(metroOn({}, "joyful"), true);
+  assert.equal(metroOn({ joyful: false }, "joyful"), false);
+  assert.equal(metroOn({ joyful: false }, "holy"), true, "a new hymn starts with it on");
+  for (const f of FLOORS) for (const plays of [0, 1, 2]) {
+    const run = planRun(f, { tags: ["ordinary"], rand: seeded(7), plays, hour: 10 });
+    const timed = run.parts.filter((p) => ["timed", "hold", "medley"].includes(p.kind));
+    assert.equal(hasBeat(run), timed.length > 0, f.id);
+    assert.ok(metroKey(run, f), f.id);
+    // the same seed and count plan the same hymn, so "Try again without the metronome" rings it again
+    assert.equal(metroKey(planRun(f, { tags: ["ordinary"], rand: seeded(7), plays, hour: 10 }), f), metroKey(run, f), f.id);
+  }
+  assert.ok(FLOORS.some((f) => hasBeat(planRun(f, { tags: ["ordinary"], rand: seeded(3), hour: 10 }))));
+  assert.ok(!hasBeat(planRun(floorById("change"), { tags: ["ordinary"], rand: seeded(3), hour: 10 })), "change ringing copies rows: no beat");
 });

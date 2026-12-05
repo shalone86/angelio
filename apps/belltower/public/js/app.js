@@ -11,7 +11,7 @@ import * as FX from "./kit/fx.js";
 import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
 import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
 import { esc, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
-import { FLOORS, floorById, isOpen, planRun, seeded, ENDLESS } from "./floors.js";
+import { FLOORS, floorById, isOpen, planRun, seeded, ENDLESS, hasBeat, metroKey, metroOn } from "./floors.js";
 import { RINGERS, ringerById, ringerOpen } from "./ringers.js";
 import { hymnById, notesOf, wordsOf, WAITING } from "./hymns.js";
 import { churchYear, seasonTags, SEASON_CHOICES } from "./church.js";
@@ -56,6 +56,14 @@ function learn(id) {
   newPages.push(p);
   return p.line;
 }
+
+// "Try again without the metronome": the same round again (the same seed and count, so the same hymn), with it off.
+let replay = null;
+const setMetroFor = (key, on) => {
+  const m = { ...(S.settings().metro ?? {}) };
+  if (on) delete m[key]; else m[key] = false;
+  S.setSetting("metro", m);
+};
 
 // The voice in play: important lines may stop what's being said; small ones ("Your turn!") wait their turn,
 // so the voice is never cut off over and over (the kit pauses a voice that keeps getting cut off).
@@ -159,21 +167,33 @@ function viewPlay(stageId) {
   document.body.classList.add("in-game", "bell-game");
   const ringer = myRinger(), cy = season(), tags = seasonTags(cy);
   const openBefore = new Set(RINGERS.filter((r) => ringerOpen(r, starsById)).map((r) => r.id));
-  const seed = daily ? dailySeed("belltower", dateKey) : Math.floor(Math.random() * 1e9);
+  const again = replay?.stage === (daily ? "daily" : floor.id) ? replay : null;
+  replay = null;
+  const seed = again ? again.seed : daily ? dailySeed("belltower", dateKey) : Math.floor(Math.random() * 1e9);
   const d = new Date(), hour = d.getHours() % 12 || 12, mins = d.getHours() * 60 + d.getMinutes();
   const angelus = !daily && !floor.endless && mins >= 11 * 60 + 40 && mins <= 12 * 60 + 20 && S.settings().angelusDay !== dateKey;
   if (angelus) S.setSetting("angelusDay", dateKey);
-  const ctx = { tags, rand: seeded(seed), plays: S.progress(progressId(floor)).plays, hour, angelus, ringer, speed: daily ? 1 + (seed % 3) * 0.05 : 1 };
+  const ctx = { tags, rand: seeded(seed), plays: again ? again.plays : S.progress(progressId(floor)).plays, hour, angelus, ringer, speed: daily ? 1 + (seed % 3) * 0.05 : 1 };
   const run = planRun(floor, ctx);
+  // the metronome ticks the beat: on for a hymn they haven't rung yet; their choice for each hymn is remembered
+  const mKey = metroKey(run, floor);
+  if (again) setMetroFor(mKey, again.metro);
+  let metro = hasBeat(run) ? metroOn(S.settings().metro, mKey) : null;
   newPages = [];
   let alive = true, handlers = { tap() {}, release() {}, skip() {} };
   const view = mountTower(app, {
     title: `${daily ? "📅 " : ""}${floor.icon} ${esc(floor.name)}`, cy, ringer, portrait: null,
-    tower: towerFor(floor.id, { christmas: cy.id === "christmas", hour: d.getHours() }),
+    tower: towerFor(floor.id, { christmas: cy.id === "christmas", hour: d.getHours() }), metro,
     onTap: (dd, e) => handlers.tap(dd, e), onRelease: (dd, e) => handlers.release(dd, e), onSkip: () => { stop({ count: false }); handlers.skip(); },
   });
   wireVoiceToggle(app.querySelector("[data-voice]"));
   const bubbleSay = (line) => view.speakLine(line);
+  view.metroBtn?.addEventListener("click", () => {
+    metro = !metro;
+    setMetroFor(mKey, metro);
+    view.setMetro(metro);
+    speakIn(bubbleSay, metro ? vary("metro-on", ["Metronome on. Tick, tock: it keeps the beat!", "Metronome on. Ring with the ticks!"]) : vary("metro-off", ["Metronome off. Keep the beat yourself!", "Metronome off."]));
+  });
   const coach = daily ? null : coachFor(S, (line) => speakIn(bubbleSay, line));
   loadPortraits([ringer]).then((m) => {
     const p = m.get(ringer.id);
@@ -184,7 +204,7 @@ function viewPlay(stageId) {
 
   const begin = async () => {
     const out = await playRun({
-      view, run, ringer, ctx, alive: () => alive, coach,
+      view, run, ringer, ctx, alive: () => alive, coach, metro: () => !!metro,
       handlers: (h) => { handlers = h; },
       say: (line, opts) => speakIn(bubbleSay, line, opts),
       quiet: () => whenQuiet(),
@@ -246,6 +266,16 @@ function viewPlay(stageId) {
     if (newPages.length) app.querySelector(".finish .row.center")?.insertAdjacentHTML("beforebegin", `<a class="book-new" href="#/book">📖 ${newPages.length === 1 ? "A new page" : `${newPages.length} new pages`} in your Bell Ringer's Book: ${newPages.map((p) => esc(p.title)).join(", ")}</a>`);
     if (h?.lines.some((l) => l.w)) app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", singAlong(h));
     wireSingAlong(h);
+    if (out.metro) { // rung with the metronome: the same round again, without it
+      app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", `<p class="center no-metro"><button type="button" class="btn big" data-no-metro>Try again without the metronome</button></p>`);
+      const b = app.querySelector("[data-no-metro]");
+      b?.addEventListener("click", () => {
+        const target = daily ? "#/play/daily" : `#/play/${floor.id}`;
+        replay = { stage: daily ? "daily" : floor.id, seed, plays: ctx.plays, metro: false };
+        if (location.hash === target) route(); else location.hash = target;
+      });
+      if (stars >= 2) whenQuiet().then(() => { if (b?.isConnected) speak("Ready for a challenge? Try it again without the metronome!"); });
+    }
     const open = RINGERS.filter((r) => ringerOpen(r, starsById));
     if (open.length >= 2) {
       const pickedId = myRinger().id;

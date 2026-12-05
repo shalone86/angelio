@@ -6,7 +6,9 @@ ropes, then read them off the staff, floor by floor up the tower. The plan it's 
 
 **Does:** real public-domain hymns, rung by ear first and then read in color and in black ink; a season banner and
 seasonal hymns from the date; a Bell Ringer's Book of one-line facts read aloud once; a sing-along with the words on the
-finish screen ("Sing it"). **Doesn't:** show words while ringing, buy upgrades between verses, or play any recording:
+finish screen ("Sing it"); a metronome button (on for a hymn they haven't rung yet, remembered per hymn; the finish screen
+offers "Try again without the metronome"); each bell's rope grip in that bell's color, pulled down and springing back when rung.
+**Doesn't:** show words while ringing, buy upgrades between verses, or play any recording:
 every sound is made in code.
 
 ## Floors (`public/js/floors.js`)
@@ -48,7 +50,7 @@ note; `npm test` checks every line.
 ## Files
 
 - `notes.js`, `hymns.js`, `floors.js`, `ring.js`, `ringers.js`, `book.js`, `church.js`: the rules and content (pure, tested).
-- `audio.js`: the bells, the choir's "ah", the wooden board and the clonk, all Web Audio.
+- `audio.js`: the bells, the choir's "ah", the wooden board, the metronome's tock and the clonk, all Web Audio.
 - `tower.js` (the belfry, lanes and bells on screen), `play.js` (one round), `app.js` (the pages).
 - Copies kept the same by `test/copies.test.js`: `season.js` (Candle Rack), `portraits.js` (Saints Match), `vox.js`,
   `looks.js`, three.js.

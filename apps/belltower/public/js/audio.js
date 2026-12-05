@@ -2,7 +2,7 @@
 //   A church bell is a few fixed overtones (the hum an octave below, the prime, a minor third, a fifth, the nominal …),
 //   each fading at its own speed, plus a short clang when the clapper strikes. The tower adds a little echo.
 //   The Eastern choir's "ah" is a buzzy tone shaped by four filters at the "ah" vowel's resonances, a few voices wide.
-//   The wooden board (semantron) is a short knock of filtered noise and a falling tone.
+//   The wooden board (semantron) is a short knock of filtered noise and a falling tone; the metronome a higher, shorter tock.
 // Timing runs on the audio clock (now()), so taps line up even on slow tablets. Sounds off → everything is silent,
 // and the clock still runs.
 import { settings } from "./kit/store.js";
@@ -105,6 +105,16 @@ export function knock({ at = null, vol = 1 } = {}) {
 export function tick(at = null, accent = false) {
   if (!ctx() || !settings().sounds) return;
   noiseBurst(Math.max(at ?? 0, ac.currentTime) + 0.005, { dur: 0.02, freq: accent ? 2400 : 1800, q: 3, vol: accent ? 0.18 : 0.1 });
+}
+
+/** The metronome on every beat: a small, high wood block (higher and shorter than the board's knock, so they don't mix up). */
+export function tock(at = null) {
+  if (!ctx() || !settings().sounds) return;
+  const t = Math.max(at ?? 0, ac.currentTime) + 0.005, o = ac.createOscillator(), g = ac.createGain();
+  o.type = "triangle"; o.frequency.setValueAtTime(1500, t); o.frequency.exponentialRampToValueAtTime(1150, t + 0.04);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+  o.connect(g); out(g, 1, 0.12); o.start(t); o.stop(t + 0.09);
+  noiseBurst(t, { dur: 0.015, freq: 3200, q: 2, vol: 0.12 });
 }
 
 // The choir's "ah": the resonances of an "ah" (Hz, loudness).

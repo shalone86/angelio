@@ -155,6 +155,12 @@ body.bell-game .topbar { display: none; }
 .bt-play.sideways .hud-l { flex: 0 1 auto; max-width: max(150px, calc(var(--side) - 14px)); flex-wrap: wrap; }
 .bt-play.sideways .hud-r { max-width: max(150px, calc(var(--side) - 14px)); flex-direction: column; align-items: flex-end; }
 .bt-play .icon-btn { background: rgb(255 251 242 / .92); flex: none; }
+.hud-btns { display: flex; gap: 8px; }
+/* the metronome: its arm swings over on each beat while it's on */
+.metro svg { width: 28px; height: 28px; }
+.metro .arm { transform-box: view-box; transform-origin: 12px 17.5px; transform: rotate(-16deg); transition: transform .14s ease-in-out; }
+.metro.right .arm { transform: rotate(16deg); }
+.metro[aria-pressed="false"] .arm { transform: none; }
 .bt-label { flex: 1; min-width: 0; color: #fff; font: 800 1rem/1.15 var(--font-display); text-shadow: 0 1px 2px rgb(0 0 0 / .6), 0 0 6px rgb(0 0 0 / .35); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bt-play.sideways .bt-label { flex-basis: 100%; white-space: normal; }
 .bt-label span { font-weight: 700; opacity: .9; }
@@ -182,17 +188,25 @@ body.bell-game .topbar { display: none; }
 @keyframes cue { from { transform: scale(1.5); opacity: 0; } }
 .start-btn { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 3; white-space: nowrap; max-width: 96%; }
 
-/* the grips: each bell's rope comes down out of the window to a striped sally, with its name under it */
+/* the grips: each bell's rope comes down out of the window to a sally in that bell's own color, with its name under it.
+   Ringing pulls the rope down by --dip (set by tower.js, the same dip the rope in the window takes) and lets it spring back. */
 .bells { position: absolute; z-index: 2; display: flex; align-items: stretch; }
 .bell, .pad, .board-btn { flex: 1 1 0; min-width: 0; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px;
   padding: 0 0 2px; border: 0; background: none; color: #2b2416; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
-.bell .rope { flex: 1 1 auto; min-height: 3px; width: 4px; background: rgb(226 204 160 / .9); }
-.bell .sally { flex: none; width: clamp(8px, 34%, 16px); height: 46%; border-radius: 6px; transition: transform .08s, box-shadow .15s;
-  background: repeating-linear-gradient(180deg, #c0392b 0 5px, #f4efe2 5px 9px, #2a5fb0 9px 14px); box-shadow: 0 2px 0 rgb(0 0 0 / .3); }
-.bell.swing .sally { animation: pull .45s ease-out; }
-.bell.swing-soft .sally { animation: pull-soft .35s ease-out; }
-@keyframes pull { 30% { transform: translateY(6px); } }
-@keyframes pull-soft { 30% { transform: translateY(3px); } }
+.bell .rope { position: relative; flex: 1 1 auto; min-height: 3px; width: 4px; background: repeating-linear-gradient(160deg, #e2cca0 0 4px, #b89b68 4px 6px); }
+.bell .rope::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 18px; background: inherit; } /* no gap above while it's pulled down */
+.bell .sally { flex: none; width: clamp(10px, 36%, 18px); height: 46%; border-radius: 7px; transition: transform .08s, box-shadow .15s;
+  background: linear-gradient(90deg, rgb(255 255 255 / .38), rgb(255 255 255 / 0) 45%, rgb(0 0 0 / .22)), var(--c); box-shadow: 0 2px 0 rgb(0 0 0 / .3); }
+.bell.swing .rope, .bell.swing .sally { animation: pull .55s linear; }
+.bell.swing-soft .rope, .bell.swing-soft .sally { animation: pull-soft .45s linear; }
+@keyframes pull {
+  0% { transform: none; animation-timing-function: ease-out; }
+  20% { transform: translateY(var(--dip, 12px)); animation-timing-function: ease-in-out; }
+  52% { transform: translateY(calc(var(--dip, 12px) * -.22)); animation-timing-function: ease-in-out; }
+  76% { transform: translateY(calc(var(--dip, 12px) * .07)); }
+  100% { transform: none; }
+}
+@keyframes pull-soft { 0% { transform: none; animation-timing-function: ease-out; } 25% { transform: translateY(calc(var(--dip, 12px) * .45)); } 100% { transform: none; } }
 .bell.lit .sally { box-shadow: 0 0 10px 3px var(--c), 0 0 3px #fff; }
 .bell.ahead .sally { box-shadow: 0 0 8px 3px #fff4b8; }
 .bell.held .sally, .pad.held i { transform: translateY(4px); }
@@ -244,7 +258,8 @@ body.bell-game .topbar { display: none; }
 .pop.amen, .pop.feast { color: #fff3b0; font-size: 1.7rem; text-shadow: 0 3px 0 #7a4a00, 0 0 14px #ffb02e; }
 @keyframes popup { to { transform: translate(-50%, -190%); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .bell .sally, .board-btn .plank, .dove, .pop, .cue, .rain, .bt-ringer .mascot { animation: none !important; }
+  .bell .sally, .bell .rope, .board-btn .plank, .dove, .pop, .cue, .rain, .bt-ringer .mascot { animation: none !important; }
+  .metro .arm { transition: none; }
 }
 
 /* Finish: what you rang, and the sing-along (the first verse; "Sing it" plays the tune slowly and lights each word) */

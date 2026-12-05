@@ -18,8 +18,10 @@ export function mix(a, b, t) {
 }
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "="];
 const px = (v) => `${Math.round(v)}px`;
+// The metronome button: a little wooden metronome whose arm swings on each beat while it's on (drawn in code).
+const METRONOME = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 2.5h6.8L20 21.5H4z" fill="#b9863a" stroke="#6b4a1c" stroke-width="1.2" stroke-linejoin="round"/><path d="M6.4 17.2h11.2" stroke="#f4e4c0" stroke-width="1.6"/><g class="arm"><path d="M12 17.5V5" stroke="#2b2416" stroke-width="2" stroke-linecap="round"/><rect x="10.2" y="7.6" width="3.6" height="2.6" rx=".8" fill="#2b2416"/></g></svg>`;
 
-export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", onTap, onRelease, onSkip }) {
+export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", metro = null, onTap, onRelease, onSkip }) {
   const take = B.TOWERS[tower] ?? B.TOWERS.spire;
   app.innerHTML = `
     <section class="bt-play" data-tower="${take.id}" style="--season:${cy.hex};--inside:${take.inside};--trim:${take.trimC};--ground:${take.ground}">
@@ -34,7 +36,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
       <div class="hud">
         <div class="hud-l"><a class="icon-btn" href="#/" aria-label="Stop and go home">✕</a><div class="bt-label"><b data-title>${title}</b><span data-part></span></div></div>
         <div class="hud-r"><div class="score"><div class="score-row"><b data-score>0</b><span data-mult class="streak"></span></div><span class="combo-bar"><i data-streakbar></i></span></div>
-        <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button></div>
+        <div class="hud-btns">${metro === null ? "" : `<button type="button" class="icon-btn toggle metro" data-metro aria-pressed="${metro}" title="Metronome" aria-label="Metronome">${METRONOME}</button>`}<button class="icon-btn toggle" data-voice title="Read aloud">🔊</button></div></div>
       </div>
       <span class="people" data-people>⛪ 0</span>
       <div class="doves" data-doves></div>
@@ -48,6 +50,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
   const glCanvas = $(".bt-gl"), win = $(".bt-window"), probe = $(".safe-probe");
   let bells = [], els = new Map(), look = { names: false, color: true, pads: false }, revealed = new Set();
   let W = 0, H = 0, W0 = 0, H0 = 0, dpr = 1; // the screen's size, and the lanes'
+  let dip = 10; const pulled = new Map(), still = window.matchMedia?.("(prefers-reduced-motion: reduce)"); // a rope's pull: how far (px) and when, so the rope in the window comes down with its grip
 
   // ── the 3D tower ──
   const THREE = window.THREE;
@@ -203,6 +206,8 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
     root.classList.toggle("sideways", sideways);
     const O = B.overlayRects(L), place = (el, b) => Object.assign(el.style, { left: px(b.x), top: px(b.y), width: px(b.w), height: px(b.h) });
     place(lanes, O.lanes); place(bellsEl, O.grips);
+    dip = B.clamp(Math.round(O.grips.h * 0.22), 6, 14); // how far a rope comes down when it's pulled
+    root.style.setProperty("--dip", px(dip));
     const safeL = probe.offsetWidth || 0, rx = Math.max(O.ringer.x, safeL + 4);
     place(ringerEl, { ...O.ringer, x: rx, w: O.ringer.h });
     root.style.setProperty("--rh", px(O.ringer.h));
@@ -326,6 +331,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
   const swing = (d, cls = "swing") => {
     const s = bellState.get(d);
     if (s) { s.t0 = performance.now() / 1000; s.amp = cls === "swing-soft" ? 0.18 : 0.42; }
+    if (!still?.matches) pulled.set(d, { t0: performance.now() / 1000, k: cls === "swing-soft" ? 0.45 : 1 });
     const b = els.get(d); if (!b) return;
     b.classList.remove("swing", "swing-soft"); void b.offsetWidth; b.classList.add(cls);
   };
@@ -417,12 +423,12 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
     if (f.style === "staff" || f.style === "color" || f.style === "ink") return drawStaff(f);
     const n = bells.length, cw = W / n, hitY = H - 10;
     const look = Math.max(1.3, f.look);
-    // ropes (or the board's lane, or the pads' lanes); their striped grips hang just below, on the window's sill
+    // ropes (or the board's lane, or the pads' lanes); their grips, each in its bell's color, hang just below, on the window's sill
     for (let i = 0; i < n; i++) {
       const x = cw * (i + 0.5);
       if (f.style === "board") { g.fillStyle = "rgb(255 230 190 / .1)"; g.fillRect(x - cw * 0.3, 0, cw * 0.6, H); continue; }
       if (f.style === "hold") { g.fillStyle = "rgb(255 255 255 / .07)"; g.fillRect(i * cw + 3, 0, cw - 6, H); continue; }
-      g.strokeStyle = "rgb(226 204 160 / .85)"; g.lineWidth = 4; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke();
+      drawRope(x, H, pullOf(bells[i]));
     }
     if (f.staff === "faint") drawFaintStaff();
     g.strokeStyle = "rgb(255 255 255 / .6)"; g.lineWidth = 2; g.beginPath(); g.moveTo(0, hitY); g.lineTo(W, hitY); g.stroke();
@@ -446,6 +452,24 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
     }
     if (f.glowAhead) clearGlow("ahead");
     if (f.glowAhead) for (const nt of f.notes) if (!nt.state && !nt.grace && nt.t - f.time < f.beat * 1.2 && nt.t - f.time > 0) glow(nt.d, true, "ahead");
+  }
+  // a rope: plain with darker twists every few pixels; pulled, the twists slide down with its grip and back up
+  function drawRope(x, H, off) {
+    g.strokeStyle = "rgb(226 204 160 / .85)"; g.lineWidth = 4; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke();
+    g.strokeStyle = "rgb(150 120 72 / .8)"; g.lineWidth = 1.5; g.beginPath();
+    for (let y = (off % 7) - 7; y < H; y += 7) { g.moveTo(x - 2, y + 1.5); g.lineTo(x + 2, y - 1.5); }
+    g.stroke();
+  }
+  // the grip's pull in the CSS (app.css @keyframes pull): down to the dip, a little bounce up, then still
+  function pullOf(d) {
+    const p = pulled.get(d);
+    if (!p) return 0;
+    const e = performance.now() / 1000 - p.t0, T = p.k < 1 ? 0.45 : 0.55;
+    if (e >= T) { pulled.delete(d); return 0; }
+    const u = e / T, ease = (a) => 0.5 - 0.5 * Math.cos(Math.PI * a);
+    const v = p.k < 1 ? (u < 0.25 ? 1 - (1 - u / 0.25) ** 2 : 1 - (u - 0.25) / 0.75)
+      : u < 0.2 ? 1 - (1 - u / 0.2) ** 2 : u < 0.52 ? 1 - 1.22 * ease((u - 0.2) / 0.32) : u < 0.76 ? -0.22 + 0.29 * ease((u - 0.52) / 0.24) : 0.07 * (1 - (u - 0.76) / 0.24);
+    return dip * p.k * v;
   }
   function drawFaintStaff() {
     g.strokeStyle = "rgb(255 240 210 / .16)"; g.lineWidth = 1.5;
@@ -516,9 +540,15 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
     }
   }
 
+  // the metronome button: on or off, and its arm swings over on each beat
+  const metroBtn = $("[data-metro]");
+  const setMetro = (on) => { if (metroBtn) { metroBtn.setAttribute("aria-pressed", String(!!on)); metroBtn.setAttribute("aria-label", on ? "Metronome on" : "Metronome off"); } };
+  const tock = (k) => metroBtn?.classList.toggle("right", k % 2 === 1);
+  setMetro(metro);
+
   relayout(true);
   return {
-    hang, reveal, swing, glow, clearGlow, held, setPart, speakLine, setScore, pop, dove, storm, cue, row, draw, destroy,
+    hang, reveal, swing, glow, clearGlow, held, setPart, speakLine, setScore, pop, dove, storm, cue, row, draw, destroy, setMetro, tock, metroBtn,
     get bells() { return bells; }, el: root, tower: take.id,
   };
 }

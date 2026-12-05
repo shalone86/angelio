@@ -21,8 +21,9 @@ export const firstLine = (h) => (h?.lines?.[0]?.w ? wordsOf(h.lines[0]).map((w) 
 /**
  * Play a run. env: { view, run, ringer, ctx (floors ctx), say(line, { soft }) → speaks and shows (a soft line is skipped if
  * the voice is busy), quiet() → resolves when the
- * voice is done, learn(id) → the page's line the first time (else null), alive(), coach, onAmen() }.
- * Returns { st, rows, hymns, endless } once the run ends (or the kid leaves).
+ * voice is done, learn(id) → the page's line the first time (else null), alive(), coach, onAmen(), metro() → is the
+ * metronome on right now (it can be switched mid-round) }.
+ * Returns { st, rows, hymns, endless, metro } once the run ends (or the kid leaves); metro: the metronome ticked in it.
  */
 export async function playRun(env) {
   const { view, run, ringer, say, quiet, learn, alive } = env;
@@ -30,7 +31,7 @@ export async function playRun(env) {
   const win = windowsFor(ringer);
   let tap = () => {}, release = () => {}, skip = () => {};
   env.handlers({ tap: (d, e) => tap(d, e), release: (d, e) => release(d, e), skip: () => skip() });
-  const out = { st, rows: 0, hymns: 0, endless: null, rang: [] };
+  const out = { st, rows: 0, hymns: 0, endless: null, rang: [], metro: false };
 
   const wait = (sec) => new Promise((r) => setTimeout(r, sec * 1000));
   const ringIt = (d, opts = {}) => {
@@ -164,6 +165,18 @@ export async function playRun(env) {
       () => env.spotOf(first.d));
     const voices = new Map();
     const t = () => A.now() - start;
+    // the metronome: a tock on every beat after the count-in, to the last note, scheduled a moment ahead on the audio clock
+    let nextBeat = 4, shownBeat = -1;
+    const metronome = () => {
+      const on = !!env.metro?.(), clock = A.now();
+      while (nextBeat * chart.beat <= chart.end + 0.01 && start + nextBeat * chart.beat < clock + 0.12) {
+        const at = start + nextBeat * chart.beat;
+        if (on && at > clock - 0.03) { A.tock(at); out.metro = true; }
+        nextBeat++;
+      }
+      const k = Math.floor((clock - start) / chart.beat);
+      if (on && k !== shownBeat && k >= 0 && k * chart.beat <= chart.end + 0.01) { shownBeat = k; view.tock?.(k); }
+    };
     tap = (d, e) => {
       const T = A.eventTime(e) - start, now = A.now();
       env.coach?.done(style === "ink" || style === "color" ? "staff" : "ropes");
@@ -203,6 +216,7 @@ export async function playRun(env) {
     await new Promise((resolve) => {
       const frame = () => {
         if (!alive()) return resolve();
+        metronome();
         const now = t();
         if (hold) for (const n of chart.notes) {
           if (!n.sung && n.t - now < 0.25) { n.sung = true; voices.set(n, A.sing(n.d, { at: start + n.t, dur: n.dur * 0.96, vol: 0.8 })); }

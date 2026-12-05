@@ -14,6 +14,11 @@ export const FLOORS = [
   { id: "medley", name: "Hymn Medley", icon: "🎼", tag: "Endless", sub: "Every hymn, faster and faster", after: "lights-out", endless: true },
 ];
 export const floorById = (id) => FLOORS.find((f) => f.id === id) ?? FLOORS[0];
+/** The metronome ticks the beat in a run's timed parts (ropes, staff, board, choir); a run of only follow-me phrases has none. */
+export const hasBeat = (run) => run.parts.some((p) => ["timed", "hold", "medley"].includes(p.kind));
+/** It remembers each hymn (or, with no hymn, the floor): on for one they haven't rung yet, off once they've chosen to ring it without. */
+export const metroKey = (run, floor) => run.sing ?? floor.id;
+export const metroOn = (prefs, key) => (prefs ?? {})[key] !== false;
 /** The first floor is open; every other opens with 2★ on the floor it comes `after`. starsOf(floor) → stars. */
 export const isOpen = (i, starsOf) => !FLOORS[i]?.after || (starsOf(floorById(FLOORS[i].after)) ?? 0) >= 2;
 
