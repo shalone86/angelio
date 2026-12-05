@@ -353,7 +353,7 @@ function viewPlay(stageId) {
       }
       if (!alive) return;
       const stars = starsFor(g), nextStage = STAGES[si + 1];
-      let newBest, bestLine, opens = !daily && nextStage && !nextStage.endless && Math.max(stars, starsOf(stage)) >= 2;
+      let newBest, beatBest = false, bestLine, opens = !daily && nextStage && !nextStage.endless && Math.max(stars, starsOf(stage)) >= 2;
       if (daily) {
         const dr = S.saveDaily(dateKey, g.score, stars);
         newBest = dr.newBest;
@@ -362,12 +362,13 @@ function viewPlay(stageId) {
         const old = S.settings()[bestKey(stage, two)] || 0;
         const best = Math.max(old, g.score);
         newBest = g.score > old;
+        beatBest = newBest && old > 0; // bonus bells only for beating a best you had
         S.setSetting(bestKey(stage, two), best);
         bestLine = `<p class="final-score">${two ? "Together you scored" : "You scored"} <b>${g.score}</b>${newBest ? " · a new best!" : ` · ${two ? "your best together" : "your best"}: ${best}`}</p>`;
       }
       cancelAnimationFrame(raf); nave.dispose(); nave = null;
       document.body.classList.remove("usher-game");
-      showFinish(app, { id: daily ? `daily-${dateKey}` : progressId(stage), stars, mistakes: 0, byStars: true,
+      showFinish(app, { id: daily ? `daily-${dateKey}` : progressId(stage), stars, mistakes: 0, byStars: true, newBest: beatBest,
         title: daily ? (newBest ? "New daily best!" : "Today's Challenge!") : newBest ? "A new best!" : stage.endless ? "What a night!" : `Everyone's ready for ${service === "Liturgy" ? "the Liturgy" : "Mass"}!`,
         done: `${two ? "Together you scored" : "You scored"} ${g.score}.`, again: daily ? "#/play/daily" : `#/play/${stage.id}`, onAgain: route, next: opens ? { href: `#/play/${nextStage.id}`, label: `${nextStage.icon} ${nextStage.name}` } : null });
       const fresh = USHERS.filter((u) => usherOpen(u, starsById) && !unlockedBefore.has(u.id));

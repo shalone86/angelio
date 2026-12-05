@@ -5,7 +5,7 @@ import { SAINTS, saintById, saintsForStage } from "../public/js/saints.js";
 import { STAGES, stageById, isOpen, waveConfig } from "../public/js/stages.js";
 import { HELPERS, helperById, helperOpen } from "../public/js/helpers.js";
 import { headHaloSpot } from "../public/js/portraits.js";
-import { newGame, tick, flip, useHint, multOf, starsFor, timeLeft, cardById, MISMATCH_TIME, CLEAR_DELAY } from "../public/js/match.js";
+import { newGame, tick, flip, useHint, multOf, starsFor, timeLeft, cardById, MISMATCH_TIME, CLEAR_DELAY, FIRST_LOOK } from "../public/js/match.js";
 
 test("saints catalog: 6 per stage, unique slugs and symbols, M/F parity outside Apostles", () => {
   assert.equal(SAINTS.length, 36);
@@ -46,14 +46,14 @@ test("stages & helpers unlock with 2 stars on prerequisites (including Endless a
   assert.equal(helperOpen(helperById("anthony"), (id) => (id === "apostles" ? 2 : 0)), true);
 });
 
-test("2-second peek, matching combos, instant 3rd-card flip on mismatch, golden Feast Rush, and wave clear", () => {
+test("3-second first look, matching combos, instant 3rd-card flip on mismatch, golden Feast Rush, and wave clear", () => {
   const g = newGame({ seed: 7, stage: stageById("early"), helper: helperById("starter") });
   assert.equal(g.phase, "peek");
   assert.ok(g.cards.every((c) => c.faceUp));
   // Cannot flip while peeking
   assert.equal(flip(g, g.cards[0].id).length, 0);
 
-  const peekEvents = tick(g, 2.05);
+  const peekEvents = tick(g, FIRST_LOOK + 0.05); // the first board gets the longer first look
   assert.ok(peekEvents.some((e) => e.type === "peek-end"));
   assert.equal(g.phase, "play");
   assert.ok(g.cards.every((c) => !c.faceUp));
@@ -100,7 +100,7 @@ test("2-second peek, matching combos, instant 3rd-card flip on mismatch, golden 
 
 test("wind swaps move two face-down cards and Sharp Eye awards bonus points", () => {
   const g = newGame({ seed: 11, stage: stageById("patrons"), helper: helperById("starter") });
-  tick(g, 2.1); // enter play
+  tick(g, FIRST_LOOK + 0.1); // enter play
   const cfg = waveConfig(g.stage, 1);
   assert.ok(cfg.swapEvery > 0);
 
@@ -123,7 +123,7 @@ test("wind swaps move two face-down cards and Sharp Eye awards bonus points", ()
 test("patron helpers apply their distinct skills and trade-offs", () => {
   // St. Anthony: hint marks a pair once per wave
   const ant = newGame({ seed: 3, stage: stageById("apostles"), helper: helperById("anthony") });
-  tick(ant, 2.1);
+  tick(ant, FIRST_LOOK + 0.1);
   const hEv = useHint(ant);
   assert.equal(hEv.length, 1);
   assert.equal(hEv[0].ids.filter((id) => cardById(ant, id).hinted).length, 2);
@@ -131,7 +131,7 @@ test("patron helpers apply their distinct skills and trade-offs", () => {
 
   // St. Clare: forgives first mismatch per wave without breaking streak
   const clare = newGame({ seed: 4, stage: stageById("western"), helper: helperById("clare") });
-  tick(clare, 2.1);
+  tick(clare, FIRST_LOOK + 0.1);
   const p = clare.cards.filter((c) => c.pairId === clare.cards[0].pairId);
   flip(clare, p[0].id);
   flip(clare, p[1].id);
@@ -146,12 +146,12 @@ test("patron helpers apply their distinct skills and trade-offs", () => {
 
   // St. Cecilia: suppresses wind swaps even on Patron Saints
   const cec = newGame({ seed: 5, stage: stageById("patrons"), helper: helperById("cecilia") });
-  tick(cec, 2.1);
+  tick(cec, FIRST_LOOK + 0.1);
   assert.equal(cec.swapInterval, 0);
 
   // St. Carlo: climbs to x6 on fast chains
   const carlo = newGame({ seed: 6, stage: stageById("modern"), helper: helperById("carlo") });
-  tick(carlo, 2.5);
+  tick(carlo, FIRST_LOOK + 0.1);
   assert.equal(carlo.maxMult, 6);
   assert.equal(carlo.comboStep, 1);
 });

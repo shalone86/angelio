@@ -4,11 +4,12 @@
 import { ANIMAL_VARIANTS } from "./animals.js";
 
 export const GRID = 8;
-export const BOX_COST = 100;
-export const EARLY_BOX_COST = 50;   // the first few prize boxes are cheaper
-export const EARLY_BOXES = 5;       // ...the first 5 a kid opens (the free welcome box does not count)
-/** Price of the next prize box, given how many paid boxes were already opened. */
-export const boxCostFor = (opened) => (Math.max(0, Number(opened) || 0) < EARLY_BOXES ? EARLY_BOX_COST : BOX_COST);
+// Prize Box prices live in the shared kit (kit/stickers.js, copied to /js/stickers.js) so every game's finish screen
+// shows the same price the diorama charges: a Mystery Box costs 25 for the first ten paid boxes, then 30, 35 … 75.
+export { mysteryBoxCost, STAGE_BOX_COST } from "../../js/stickers.js";
+import { mysteryBoxCost } from "../../js/stickers.js";
+/** Price of the next Mystery Box, given how many paid Mystery Boxes were already opened. */
+export const boxCostFor = (opened) => mysteryBoxCost(opened);
 
 export const CATEGORIES = [
   { id: "all", label: "All", emoji: "✨" },
@@ -17,6 +18,7 @@ export const CATEGORIES = [
   { id: "props", label: "Church", emoji: "🪑" },
   { id: "nature", label: "Garden", emoji: "🌿" },
   { id: "animals", label: "Animals", emoji: "🐾" },
+  { id: "items", label: "Carry", emoji: "🧺" },
 ];
 
 export const STYLE_OPTIONS = [
@@ -167,25 +169,25 @@ export const PIECES = [
     blurb: "Carries a bright glowing altar candle.", sound: "chime",
   },
   {
-    id: "priest-sunday", name: "Sunday Priest", category: "clergy", rarity: "common",
+    id: "priest-sunday", name: "Sunday Priest", category: "clergy", holdsHoly: true, rarity: "common",
     vox: ["priest-mass-idle", "priest-idle"], vestment: "#2f8a4c",
     look: { hair: "#2e1d12", skin: "#efc6a0", eyes: "#3b2414", shirt: "#1d1b22", shoes: "#1b1410" },
     blurb: "Ready for Sunday Mass in green vestments.", sound: "chime",
   },
   {
-    id: "priest-feast", name: "Blessing Priest", category: "clergy", rarity: "rare",
+    id: "priest-feast", name: "Blessing Priest", category: "clergy", holdsHoly: true, rarity: "rare",
     vox: ["priest-bless", "priest-mass-idle"], vestment: "#e3b341",
     look: { hair: "#6b4226", skin: "#f6d7b8", eyes: "#2f6db5", shirt: "#1d1b22", shoes: "#1b1410" },
     blurb: "Raises his hand in a joyful feast-day blessing!", sound: "bell",
   },
   {
-    id: "priest-eastern", name: "Eastern Priest", category: "clergy", rarity: "rare",
+    id: "priest-eastern", name: "Eastern Priest", category: "clergy", holdsHoly: true, rarity: "rare",
     vox: ["east-priest-cense", "east-priest-phelonion-idle"], vestment: "#c8262f",
     look: { hair: "#4a2c1a", skin: "#e2b085", eyes: "#5a3a1e", shirt: "#2b2135", shoes: "#1b1410" },
     blurb: "Swings a fragrant golden censer for Divine Liturgy.", sound: "bell",
   },
   {
-    id: "priest-advent", name: "Advent Priest", category: "clergy", rarity: "special",
+    id: "priest-advent", name: "Advent Priest", category: "clergy", holdsHoly: true, rarity: "special",
     vox: ["east-priest-phelonion-idle", "priest-mass-idle"], vestment: "#6b3fa0",
     look: { hair: "#8f8f8f", skin: "#efc6a0", eyes: "#3f7a4a", shirt: "#1d1b22", shoes: "#1b1410" },
     blurb: "Wears royal purple for Advent and Lent.", sound: "chime",
@@ -345,6 +347,40 @@ export const PIECES = [
     blurb: a.blurb,
     sound: a.sound,
   })),
+
+  // ── Things to carry (8): give one to a figure, or set it down anywhere. Made from voxels in items.js; his upload wins. ──
+  {
+    id: "item-taper", name: "Beeswax Taper", category: "items", rarity: "common", item: "taper", plural: "tapers",
+    vox: ["church-byz-taper"], blurb: "A thin beeswax candle, like at the Easter Vigil.", sound: "chime",
+  },
+  {
+    id: "item-votive", name: "Votive Candle", category: "items", rarity: "common", item: "votive",
+    vox: ["church-votive-candle"], blurb: "A little red prayer candle.", sound: "chime",
+  },
+  {
+    id: "item-basket", name: "Harvest Basket", category: "items", rarity: "common", item: "basket",
+    vox: ["garden-basket"], blurb: "A basket of apples from the garden.", sound: "pop",
+  },
+  {
+    id: "item-bouquet", name: "Flowers", category: "items", rarity: "common", item: "bouquet", plural: "bunches of flowers",
+    vox: ["diorama-bouquet"], blurb: "A bunch of flowers for Our Lady.", sound: "pop",
+  },
+  {
+    id: "item-bread", name: "Loaf of Bread", category: "items", rarity: "common", item: "bread", plural: "loaves of bread",
+    vox: ["diorama-bread"], blurb: "Warm bread to share.", sound: "pop",
+  },
+  {
+    id: "item-cross", name: "Processional Cross", category: "items", rarity: "special", item: "cross", plural: "processional crosses",
+    vox: ["diorama-cross"], blurb: "The tall cross that leads the procession.", sound: "chime",
+  },
+  {
+    id: "item-censer", name: "Censer", category: "items", rarity: "special", item: "censer",
+    vox: ["diorama-censer"], blurb: "Sweet incense rising up like a prayer.", sound: "bell",
+  },
+  {
+    id: "item-ripidion", name: "Ripidion", category: "items", rarity: "rare", item: "ripidion",
+    vox: ["diorama-ripidion"], blurb: "A shining golden fan with a seraph.", sound: "chime",
+  },
 ];
 
 export const STARTER_IDS = PIECES.filter((p) => p.starter).map((p) => p.id);

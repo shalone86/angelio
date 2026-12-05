@@ -5,6 +5,9 @@
 import { readVox, toScene } from "/js/vox.js";
 import { GRID, BASES, pieceById, baseById } from "./catalog.js";
 import { animalVariantById, buildAnimalGroup } from "./animals.js";
+import { itemModel } from "./items.js";
+import { HAND_MARKER, bodyOf, ownPoseOf, poseModel } from "./poses.js";
+import { seatHeight, holdSize, canStack } from "./rules.js";
 
 const CELL = 10;
 const BOARD_W = GRID * CELL;
@@ -121,8 +124,12 @@ function createInstancedBuilder(mats) {
   return { mat, basicMat, vox };
 }
 
-function meshFromVox(slug, model, piece, mats) {
-  const all = model.vox.frames.flatMap((_, f) => toScene(model.vox, f));
+/** One model as a group of frames. opts.frames: which frames to show (a pose in a "<body>-poses" file); opts.lit: give the
+ *  flame tips a glow. A voxel in the hand marker color (#00ff00) isn't drawn: it marks where a held item goes. */
+function meshFromVox(slug, model, piece, mats, opts = {}) {
+  const use = (opts.frames ?? model.vox.frames.map((_, i) => i)).filter((i) => model.vox.frames[i]);
+  const isHand = (c) => String(c[3]).toLowerCase() === HAND_MARKER;
+  const all = use.flatMap((f) => toScene(model.vox, f)).filter((c) => !isHand(c));
   if (!all.length) return null;
   const minX = Math.min(...all.map((c) => c[0])), maxX = Math.max(...all.map((c) => c[0]));
   const minY = Math.min(...all.map((c) => c[1])), maxY = Math.max(...all.map((c) => c[1]));
@@ -146,10 +153,14 @@ function meshFromVox(slug, model, piece, mats) {
   const o = new THREE.Object3D();
   const col = new THREE.Color();
 
-  const frames = model.vox.frames.map((_, f) => {
-    const cells = toScene(model.vox, f).map(([x, y, z, c]) => [x - cx, y - baseY, z - cz, c]);
+  let hand = null;
+  const frames = use.map((f, fi) => {
+    const withHand = toScene(model.vox, f).map(([x, y, z, c]) => [x - cx, y - baseY, z - cz, c]);
+    const handCell = withHand.find(isHand);
+    if (handCell && !hand) hand = new THREE.Vector3(handCell[0] * fit, handCell[1] * fit, handCell[2] * fit);
+    const cells = withHand.filter((c) => !isHand(c));
     // Highlight bright flame tips on candle/light models and censer emitter marker (#ccffff).
-    const isLightModel = /-candle|-light$/.test(slug);
+    const isLightModel = opts.lit || /-candle|-light$/.test(slug);
     const topY = isLightModel && cells.length ? Math.max(...cells.map((c) => c[1])) : Infinity;
     const tips = isLightModel ? cells.filter((c) => c[1] >= topY - 0.6 && /#f|#e|#ff/i.test(c[3])) : [];
     const tipSet = new Set(tips);
@@ -185,7 +196,7 @@ function meshFromVox(slug, model, piece, mats) {
       fr.add(sp);
     }
 
-    fr.visible = f === 0;
+    fr.visible = fi === 0;
     root.add(fr);
     return fr;
   });
@@ -195,6 +206,7 @@ function meshFromVox(slug, model, piece, mats) {
   g.userData.flames = flames;
   g.userData.emitters = emitters;
   g.userData.bounds = { w: spanX * fit, h: spanY * fit, d: spanZ * fit };
+  g.userData.hand = hand;
   return g;
 }
 
@@ -401,14 +413,32 @@ function buildFallbackPerson(piece, mats) {
   return g;
 }
 
-export function buildPieceObject(piece, models = {}, mats = new Map()) {
-  const wrap = new THREE.Group();
+const LIT_ITEMS = new Set(["taper", "votive"]);
+
+/** The figure itself (no shadow): his drawing (in a pose, when asked and drawn), else a sculpted animal, a made prop or
+ *  a simple stand-in. */
+function buildInner(piece, models, mats, { pose = null } = {}) {
+  const lit = LIT_ITEMS.has(piece.item);
   let inner = null;
-  for (const slug of piece.vox ?? []) {
+  const body = bodyOf(piece.id);
+  if (pose && body && pose !== ownPoseOf(piece.id)) {
+    const pm = poseModel(body, pose, models);
+    if (pm) inner = meshFromVox(pm.slug, models[pm.slug], piece, mats, { frames: pm.frames });
+  }
+  if (!inner && body && pose === ownPoseOf(piece.id) && models[`${body}-poses`]) {
+    // His one-file-per-body poses win over the older single drawings, when that frame is drawn.
+    const pm = poseModel(body, pose, models);
+    if (pm?.frames) inner = meshFromVox(pm.slug, models[pm.slug], piece, mats, { frames: pm.frames });
+  }
+  for (const slug of inner ? [] : piece.vox ?? []) {
     if (models[slug]) {
-      inner = meshFromVox(slug, models[slug], piece, mats);
+      inner = meshFromVox(slug, models[slug], piece, mats, { lit });
       if (inner) break;
     }
+  }
+  if (!inner && piece.item) {
+    const m = itemModel(piece.item);
+    if (m) inner = meshFromVox(piece.vox?.[0] ?? `diorama-${piece.item}`, m, piece, mats, { lit });
   }
   if (!inner && piece.animal) {
     const av = animalVariantById(piece.animal);
@@ -419,6 +449,20 @@ export function buildPieceObject(piece, models = {}, mats = new Map()) {
   }
   if (!inner && piece.procedural) inner = buildProcedural(piece.procedural, mats);
   if (!inner) inner = buildFallbackPerson(piece, mats);
+  return inner;
+}
+
+/** Which drawing a piece would use (so the scene rebuilds a figure when his upload arrives). */
+export function modelSig(piece, models, pose = null) {
+  const body = bodyOf(piece?.id);
+  const pm = pose && body ? poseModel(body, pose, models) : null;
+  if (pm) return `${pm.slug}:${pm.frames ?? "all"}`;
+  return piece?.vox?.find((slug) => models[slug]) ?? "fallback";
+}
+
+export function buildPieceObject(piece, models = {}, mats = new Map(), { pose = null } = {}) {
+  const wrap = new THREE.Group();
+  const inner = buildInner(piece, models, mats, { pose });
 
   // Subtle circular contact shadow beneath each figurine.
   const shadowMat = mats.get("shadow") ?? new THREE.MeshBasicMaterial({ color: "#1c2330", transparent: true, opacity: 0.16, depthWrite: false });
@@ -429,6 +473,8 @@ export function buildPieceObject(piece, models = {}, mats = new Map()) {
   wrap.add(disc);
   wrap.add(inner);
 
+  wrap.userData.disc = disc;
+  wrap.userData.hand = inner.userData.hand ?? null;
   wrap.userData.inner = inner;
   wrap.userData.bounds = inner.userData.bounds ?? null;
   wrap.userData.frames = inner.userData.frames ?? [];
@@ -700,6 +746,66 @@ function populateBoardGroup(boardGroup, baseObj, models, mats) {
   }
 }
 
+/** Put a carried item in a figure's hands: at his hand marker when the pose has one, else held in front. */
+function attachHeld(wrap, itemPiece, models, mats) {
+  const hb = wrap.userData.bounds;
+  const holderH = hb?.h ?? 6.5;
+  const inner = buildInner(itemPiece, models, mats);
+  let itemH = inner.userData.bounds?.h;
+  if (!itemH) {
+    const b = new THREE.Box3().setFromObject(inner);
+    itemH = Math.max(0.5, b.max.y - b.min.y);
+  }
+  const k = Math.min(1, (holderH * holdSize(itemPiece)) / itemH);
+  inner.scale.multiplyScalar(k);
+  const objH = itemH * k;
+  const hand = wrap.userData.hand;
+  if (hand) inner.position.set(hand.x, hand.y - objH * 0.35, hand.z);
+  else inner.position.set(0, holderH * 0.42 - objH * 0.35, hb ? hb.d / 2 + 0.8 : 2.6);
+  wrap.add(inner);
+  wrap.userData.held = inner;
+  wrap.userData.heldFrames = inner.userData.frames ?? [];
+  wrap.userData.flames = [...(wrap.userData.flames ?? []), ...(inner.userData.flames ?? [])];
+  wrap.userData.emitters = [...(wrap.userData.emitters ?? []), ...(inner.userData.emitters ?? [])];
+}
+
+// Emoji speech bubbles, drawn once per emoji on a little canvas.
+const bubbleTex = new Map();
+function getBubbleTex(e) {
+  if (bubbleTex.has(e)) return bubbleTex.get(e);
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const x = c.getContext("2d");
+  x.fillStyle = "#ffffff";
+  x.strokeStyle = "#2b3445";
+  x.lineWidth = 5;
+  x.beginPath();
+  x.moveTo(36, 8); x.lineTo(92, 8); x.quadraticCurveTo(120, 8, 120, 36); x.lineTo(120, 70);
+  x.quadraticCurveTo(120, 98, 92, 98); x.lineTo(76, 98); x.lineTo(64, 120); x.lineTo(52, 98); x.lineTo(36, 98);
+  x.quadraticCurveTo(8, 98, 8, 70); x.lineTo(8, 36); x.quadraticCurveTo(8, 8, 36, 8);
+  x.closePath();
+  x.fill();
+  x.stroke();
+  x.font = "60px 'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
+  x.textAlign = "center";
+  x.textBaseline = "middle";
+  x.fillStyle = "#2b3445";
+  x.fillText(e, 64, 56);
+  const t = new THREE.CanvasTexture(c);
+  bubbleTex.set(e, t);
+  return t;
+}
+function attachBubble(wrap, e) {
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: getBubbleTex(e), transparent: true, depthTest: false, depthWrite: false }));
+  sp.renderOrder = 20;
+  sp.scale.set(6.4, 6.4, 1);
+  const y = (wrap.userData.bounds?.h ?? 6.5) + 4;
+  sp.position.set(0, y, 0);
+  wrap.add(sp);
+  wrap.userData.bubble = sp;
+  wrap.userData.bubbleY = y;
+}
+
 export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -779,25 +885,42 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
         placedMap.delete(uid);
       }
     }
-    for (const item of items) {
+    const byUid = new Map(items.map((x) => [x.uid, x]));
+    // Floors first, so a figure on top knows how tall its pew, horse or wagon is.
+    const ordered = [...items.filter((x) => !x.on), ...items.filter((x) => x.on)];
+    for (const item of ordered) {
       const piece = pieceById(item.id);
       if (!piece) continue;
-      const sig = piece.vox?.find((slug) => models[slug]) ?? "fallback";
+      const under = item.on ? byUid.get(item.on) : null;
+      const underPiece = under ? pieceById(under.id) : null;
+      let pose = item.pose ?? null;
+      if (!pose && underPiece) {
+        // A rider sits down on a pew, a horse or the wagon, once he has drawn that body sitting.
+        const body = bodyOf(piece.id);
+        if (body && canStack(underPiece, piece).sit && poseModel(body, "sit", models)) pose = "sit";
+      }
+      const held = item.hold ? pieceById(item.hold) : null;
+      const sig = [modelSig(piece, models, pose), pose ?? "", item.hold ?? "", held ? modelSig(held, models) : "", item.say ?? ""].join("|");
       let rec = placedMap.get(item.uid);
       if (!rec || rec.id !== item.id || rec.sig !== sig) {
         const prevPop = rec?.pop ?? 0, prevHop = rec?.hop ?? 0;
         if (rec) piecesGroup.remove(rec.group);
-        const group = buildPieceObject(piece, models, mats);
+        const group = buildPieceObject(piece, models, mats, { pose });
+        if (held) attachHeld(group, held, models, mats);
+        if (item.say) attachBubble(group, item.say);
         group.userData.uid = item.uid;
         group.traverse((o) => { o.userData.uid = item.uid; });
         piecesGroup.add(group);
-        rec = { group, id: item.id, sig, gx: item.gx, gz: item.gz, rot: item.rot, pop: item.uid === popUid ? 1 : prevPop, hop: prevHop, ring: 0 };
+        rec = { group, id: item.id, sig, gx: item.gx, gz: item.gz, rot: item.rot, pop: item.uid === popUid ? 1 : prevPop, hop: prevHop, ring: 0, lift: 0 };
         placedMap.set(item.uid, rec);
       }
       rec.gx = item.gx;
       rec.gz = item.gz;
       rec.rot = item.rot;
-      rec.group.position.set(tileCoord(item.gx), 0, tileCoord(item.gz));
+      rec.on = under ? under.uid : null;
+      rec.seat = under ? seatHeight(underPiece, placedMap.get(under.uid)?.group.userData.bounds) : 0;
+      if (rec.group.userData.disc) rec.group.userData.disc.visible = !under;
+      rec.group.position.set(tileCoord(item.gx), rec.seat, tileCoord(item.gz));
       rec.group.rotation.y = (item.rot * Math.PI) / 2;
       rec.group.traverse((o) => { o.userData.gx = item.gx; o.userData.gz = item.gz; });
     }
@@ -942,6 +1065,11 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
         const k = Math.floor(time * (ud.fps ?? 4)) % frames.length;
         frames.forEach((f, i) => { f.visible = i === k; });
       }
+      if (ud.heldFrames?.length > 1) {
+        const k = Math.floor(time * 4) % ud.heldFrames.length;
+        ud.heldFrames.forEach((f, i) => { f.visible = i === k; });
+      }
+      if (ud.bubble) ud.bubble.position.y = ud.bubbleY + Math.sin(time * 2.4 + rec.gx) * 0.35;
       for (const sp of ud.flames ?? []) {
         const b = sp.userData.flameBase ?? 2.0;
         const k = b * (0.9 + 0.2 * Math.sin(time * 11 + sp.id));
@@ -967,19 +1095,23 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
           puffs.push({ sp, life: 0, seed: Math.random() * 6 });
         }
       }
+      rec.lift = 0;
       if (rec.pop > 0) {
         rec.pop = Math.max(0, rec.pop - dt * 3.2);
         const s = 1 + Math.sin(rec.pop * Math.PI) * 0.35;
         rec.group.scale.set(s, 1 / Math.sqrt(s), s);
       } else if (rec.hop > 0) {
         rec.hop = Math.max(0, rec.hop - dt * 2.2);
-        rec.group.position.y = Math.sin((1 - rec.hop) * Math.PI) * 3.6;
+        rec.lift = Math.sin((1 - rec.hop) * Math.PI) * 3.6;
         const s = 1 + Math.sin((1 - rec.hop) * Math.PI) * 0.14;
         rec.group.scale.set(1 / Math.sqrt(s), s, 1 / Math.sqrt(s));
       } else {
-        rec.group.position.y = 0;
         rec.group.scale.set(1, 1, 1);
       }
+    }
+    // A figure on a horse, pew or wagon rides along when it hops.
+    for (const rec of placedMap.values()) {
+      rec.group.position.y = (rec.seat ?? 0) + rec.lift + (rec.on ? placedMap.get(rec.on)?.lift ?? 0 : 0);
     }
 
     for (let i = puffs.length - 1; i >= 0; i--) {
@@ -1076,7 +1208,7 @@ export function renderThumbnails(pieces, models) {
 }
 
 /** Turntable 3D spotlight renderer inside the Prize Box modal. */
-export function createSpotlight(canvas, piece, models) {
+export function createSpotlight(canvas, piece, models, { pose = null } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   const w = canvas.clientWidth || 240, h = canvas.clientHeight || 220;
@@ -1095,7 +1227,7 @@ export function createSpotlight(canvas, piece, models) {
   ped.position.y = -0.7;
   scene.add(ped);
 
-  const obj = buildPieceObject(piece, models);
+  const obj = buildPieceObject(piece, models, new Map(), { pose });
   scene.add(obj);
 
   const b = obj.userData.bounds;

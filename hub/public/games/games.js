@@ -3,8 +3,9 @@
 // the coming-soon games. Later this page can become a map of a little parish, each game a building (ROADMAP.md).
 import { APP_LIST } from "/js/apps.js";
 import { jingleOnce } from "/js/jingle.js";
-import { BOX_COST, DEFAULT_BASES, PIECES, mergeBases } from "/games/diorama/catalog.js";
-import { loadBells, loadDiorama, canOpenBox } from "/games/diorama/store.js";
+import { DEFAULT_BASES, PIECES, mergeBases } from "/games/diorama/catalog.js";
+import { loadBells, loadDiorama } from "/games/diorama/store.js";
+import { prizeBoxStatus } from "/js/stickers.js";
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
@@ -53,32 +54,38 @@ document.getElementById("soon").addEventListener("click", (e) => { if (e.target.
 function renderDioramaBanner(bases = DEFAULT_BASES) {
   const bells = loadBells();
   const diorama = loadDiorama(null, bases);
-  const check = canOpenBox(bells, diorama, bases);
+  // The next Mystery Box, priced the same way the diorama prices it (its save holds the next price).
+  const box = prizeBoxStatus(bells.bells);
+  const welcome = box.free && !diorama.welcomeClaimed;
   const pill = document.getElementById("bell-pill");
   if (pill) {
-    pill.href = check.ok ? "/games/diorama/#box" : "/games/diorama/";
-    pill.innerHTML = check.reason === "welcome"
+    pill.href = box.ready ? "/games/diorama/#box" : "/games/diorama/";
+    pill.innerHTML = box.free
       ? `🔔 ${bells.bells} <span class="bell-ready">🎁 FREE!</span>`
-      : check.ok
+      : box.ready
         ? `🔔 ${bells.bells} <span class="bell-ready">🎁 Open!</span>`
-        : `🔔 ${bells.bells}/${BOX_COST}`;
+        : box.done ? `🔔 ${bells.bells}` : `🔔 ${bells.bells}/${box.cost}`;
   }
   const banner = document.getElementById("diorama-banner");
   if (banner) {
-    const pct = check.reason === "welcome" || check.reason === "complete" ? 100 : Math.min(100, Math.round((bells.bells / BOX_COST) * 100));
-    const ctaHref = check.ok ? "/games/diorama/#box" : "/games/diorama/";
-    const ctaText = check.reason === "welcome"
+    const pct = box.ready || box.done ? 100 : Math.min(100, Math.round((bells.bells / Math.max(1, box.cost)) * 100));
+    const ctaHref = box.ready ? "/games/diorama/#box" : "/games/diorama/";
+    const ctaText = welcome
       ? "🎁 Open Welcome Box! (FREE)"
-      : check.ok
-        ? `🎁 Open Prize Box! (${BOX_COST} 🔔)`
-        : "🧱 Build Your Diorama";
-    const status = check.reason === "welcome"
-      ? "A free welcome figurine or world is waiting in your Prize Box!"
-      : check.ok
-        ? `You have ${bells.bells} 🔔 — ready to unlock a new figurine or world!`
-        : check.reason === "complete"
-          ? `All ${PIECES.length} figurines & ${bases.length} worlds unlocked — build away!`
-          : `${check.need} more 🔔 from any game to unlock more figurines & worlds!`;
+      : box.free
+        ? "🎀 Open your FREE Mystery Box!"
+        : box.ready
+          ? `🎁 Open Prize Box! (${box.cost} 🔔)`
+          : "🧱 Build Your Diorama";
+    const status = welcome
+      ? "A free welcome figurine is waiting in your Prize Box!"
+      : box.free
+        ? "A free Mystery Box is waiting!"
+        : box.ready
+          ? `You have ${bells.bells} 🔔. Ready to open a Prize Box!`
+          : box.done
+            ? `All ${PIECES.length} figurines & ${bases.length} worlds unlocked. Build away!`
+            : `${box.need} more 🔔 from any game opens the next Prize Box!`;
     banner.innerHTML = `
       <div class="dio-info">
         <div class="dio-title"><span class="dio-ic" aria-hidden="true">🧱</span><div><b>Voxel Diorama &amp; Prize Box</b><small>${diorama.unlocked.length}/${PIECES.length} figurines · ${diorama.unlockedBases.length}/${bases.length} worlds · 🔔 ${bells.bells}</small></div></div>
@@ -86,7 +93,7 @@ function renderDioramaBanner(bases = DEFAULT_BASES) {
         <div class="dio-bar" aria-hidden="true"><i style="width:${pct}%"></i></div>
       </div>
       <div class="dio-actions">
-        <a class="dio-cta${check.ok ? " ready" : ""}" href="${ctaHref}">${ctaText}</a>
+        <a class="dio-cta${box.ready ? " ready" : ""}" href="${ctaHref}">${ctaText}</a>
       </div>
     `;
   }

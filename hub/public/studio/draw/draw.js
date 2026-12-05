@@ -11,6 +11,7 @@ import { ANIMAL_VARIANTS } from "/games/diorama/animals.js"; // (the hub's own c
 import { GARDEN_CRITTERS } from "/js/critters.js";
 import { buildScene, SCENES, SCENE_PEOPLE } from "/js/course-scenes.js";
 import { buildJesse } from "/js/jesse-models.js";
+import { itemVox } from "/games/diorama/items.js";
 
 // Pieces the games already draw themselves, ready to download as .vox (to try his people beside them in MagicaVoxel)
 const GAME_PIECES = {
@@ -29,6 +30,11 @@ function gamePieces(it) {
     const m = buildJesse(kind);
     if (m) return [{ make: () => writeVox(m.size, m.voxels), file: `${it.slug}.vox`, label: "Download my version (.vox)",
       note: `The Jesse Tree builds this ${m.size.join(" × ")} prop until you upload yours. No people in it.` }];
+  }
+  if (what === "item" && kind) { // a prop to carry in the Voxel Diorama: the one the diorama makes until he uploads his
+    const m = itemVox(kind);
+    if (m) return [{ make: () => writeVox(m.size, m.voxels), file: `${it.slug}.vox`, label: "Download the Voxel Diorama's version (.vox)",
+      note: `The Voxel Diorama makes this ${m.size.join(" × ")} prop until you upload yours. No people in it.` }];
   }
   if (!kind) return GAME_PIECES[it.download] ? [GAME_PIECES[it.download]] : [];
   let list = what === "animal" ? ANIMAL_VARIANTS.filter((a) => a.kind === kind) : what === "critter" ? GARDEN_CRITTERS.filter((c) => c.species === kind) : [];

@@ -344,7 +344,7 @@ function viewPlay(stageId) {
       if (!alive) return;
       const stars = starsFor(g);
       const nextStage = STAGES[si + 1];
-      let newBest, bestLine, opens = !daily && nextStage && Math.max(stars, starsOf(stage)) >= 2;
+      let newBest, beatBest = false, bestLine, opens = !daily && nextStage && Math.max(stars, starsOf(stage)) >= 2;
       if (daily) {
         const dr = S.saveDaily(dateKey, g.score, stars);
         newBest = dr.newBest;
@@ -354,13 +354,14 @@ function viewPlay(stageId) {
         const old = S.settings()[bk] || 0;
         const best = Math.max(old, g.score);
         newBest = g.score > old;
+        beatBest = newBest && old > 0; // bonus bells only for beating a best you had
         S.setSetting(bk, best);
         bestLine = `<p class="final-score">You scored <b>${g.score}</b>${newBest ? " · a new best!" : ` · your best: ${best}`}</p>`;
       }
       cancelAnimationFrame(raf); church.dispose(); church = null;
       document.body.classList.remove("candle-game"); // the finish screen scrolls like any page
       showFinish(app, {
-        id: daily ? `daily-${dateKey}` : progressId(stage), stars, mistakes: 0, byStars: true,
+        id: daily ? `daily-${dateKey}` : progressId(stage), stars, mistakes: 0, byStars: true, newBest: beatBest,
         title: daily ? (newBest ? "New daily best!" : "Today's Challenge!") : newBest ? "A new best!" : stage.endless ? "What a night!" : "The church is ready!",
         done: `You scored ${g.score}.`, again: daily ? "#/play/daily" : `#/play/${stage.id}`, onAgain: route,
         next: opens ? { href: `#/play/${nextStage.id}`, label: `${nextStage.icon} ${nextStage.name}` } : null,

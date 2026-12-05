@@ -107,7 +107,7 @@ export function playRace({ app, stage, helper, route }) {
       } else if (ev.type === "mismatch") {
         sfx.oops(); syncBoardCards(g, cardEls);
         ev.ids.forEach((id) => { const el = cardEls.get(id); if (el) { el.classList.remove("mismatch"); void el.offsetWidth; el.classList.add("mismatch"); } });
-      } else if (ev.type === "close") syncBoardCards(g, cardEls);
+      } else if (ev.type === "close" || ev.type === "glow" || ev.type === "hint-end") syncBoardCards(g, cardEls); // glow: the friendly glow after misses
       else if (ev.type === "board-done" && !lane.doneAt) laneDone(lane);
     }
   }

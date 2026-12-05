@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import worker from "../worker/index.js";
 import {
-  GRID, BOX_COST, EARLY_BOX_COST, CATEGORIES, BASES, DEFAULT_BASES, STARTER_BASE_IDS, PIECES, STARTER_IDS,
+  GRID, STAGE_BOX_COST, mysteryBoxCost, CATEGORIES, BASES, DEFAULT_BASES, STARTER_BASE_IDS, PIECES, STARTER_IDS,
   pieceById, baseById, cleanScene, mergeBases,
 } from "../public/games/diorama/catalog.js";
 import { ANIMAL_VARIANTS, animalVariantById } from "../public/games/diorama/animals.js";
@@ -17,9 +17,9 @@ const memStore = (init = {}) => {
   return { m, getItem: (k) => m[k] ?? null, setItem: (k, v) => { m[k] = String(v); } };
 };
 
-test("diorama catalog has 58 pieces (including 30 animal variants), 14 worlds (chapel and meadow free), valid categories, and clean merge", () => {
+test("diorama catalog has 66 pieces (including 30 animal variants and 8 things to carry), 14 worlds (chapel and meadow free), valid categories, and clean merge", () => {
   assert.equal(GRID, 8);
-  assert.equal(BOX_COST, 100);
+  assert.equal(STAGE_BOX_COST, 120);
   assert.equal(BASES.length, 14);
   assert.equal(DEFAULT_BASES.length, 14);
   assert.deepEqual(STARTER_BASE_IDS, ["chapel", "meadow"]);
@@ -28,9 +28,10 @@ test("diorama catalog has 58 pieces (including 30 animal variants), 14 worlds (c
     assert.ok(b.name && b.short && b.emoji && b.backdropSlug && b.style && b.palette?.sky && b.palette?.tileA);
   }
 
-  assert.equal(PIECES.length, 58);
+  assert.equal(PIECES.length, 66);
+  assert.equal(PIECES.filter((p) => p.item).length, 8);
   assert.equal(STARTER_IDS.length, 4);
-  assert.equal(new Set(PIECES.map((p) => p.id)).size, 58);
+  assert.equal(new Set(PIECES.map((p) => p.id)).size, 66);
   const catIds = new Set(CATEGORIES.map((c) => c.id).filter((id) => id !== "all"));
   for (const p of PIECES) {
     assert.ok(catIds.has(p.category), `${p.id} category ${p.category}`);
@@ -57,16 +58,17 @@ test("shared kit bellsForRound and awardBells accumulate cleanly across arcade r
   assert.deepEqual([bellsForRound(1), bellsForRound(2), bellsForRound(3)], [25, 40, 60]);
   assert.deepEqual([bellsForRound(1, true), bellsForRound(2, true), bellsForRound(3, true)], [50, 65, 85]);
 
-  let r = awardBells(60, store);
-  assert.deepEqual(r, { added: 60, bells: 60, earned: 60, spent: 0, ready: false });
-  r = awardBells(40, store);
-  assert.deepEqual(r, { added: 40, bells: 100, earned: 100, spent: 0, ready: true });
+  store.setItem(DIORAMA_KEY, JSON.stringify({ ...defaultDiorama(), welcomeClaimed: true, opened: 12 })); // next Mystery Box: 40
+  let r = awardBells(30, store);
+  assert.deepEqual([r.added, r.bells, r.earned, r.spent, r.ready, r.box.cost, r.box.need], [30, 30, 30, 0, false, 40, 10]);
+  r = awardBells(70, store);
+  assert.deepEqual([r.added, r.bells, r.earned, r.spent, r.ready], [70, 100, 100, 0, true]);
   assert.deepEqual(kitLoadBells(store), { bells: 100, earned: 100, spent: 0 });
   const { l, ...fields } = loadBells(store); // the ledger `l` rides along for sync
   assert.deepEqual(fields, { bells: 100, earned: 100, spent: 0 }); assert.ok(l);
 });
 
-test("Prize Box unlocks both figurines (54) and worlds (12) with zero duplicates until complete", () => {
+test("Prize Box unlocks every figurine (62), world (12) and drawn pose with zero duplicates until complete", () => {
   let bells = { bells: 0, earned: 0, spent: 0 };
   let dio = defaultDiorama();
   assert.deepEqual(dio.unlockedBases, ["chapel", "meadow"]);
@@ -75,26 +77,32 @@ test("Prize Box unlocks both figurines (54) and worlds (12) with zero duplicates
   assert.equal(wCheck.ok, true);
   assert.equal(wCheck.free, true);
   assert.equal(wCheck.reason, "welcome");
-  assert.equal(wCheck.remaining, 66);
+  assert.equal(wCheck.remaining, 74);
 
   const wOpen = openPrizeBox(bells, dio, () => 0.2);
   assert.equal(wOpen.ok, true);
   assert.equal(wOpen.free, true);
   assert.equal(wOpen.bells.bells, 0);
   assert.equal(wOpen.diorama.welcomeClaimed, true);
+  assert.equal(wOpen.kind, "piece", "the welcome box gives a figure");
   assert.equal(wOpen.diorama.unlocked.length + wOpen.diorama.unlockedBases.length, 7);
 
   bells = wOpen.bells;
   dio = wOpen.diorama;
   assert.equal(canOpenBox(bells, dio).reason, "need-bells");
-  assert.equal(canOpenBox(bells, dio).need, EARLY_BOX_COST);
+  assert.equal(canOpenBox(bells, dio).need, 25);
 
-  // Give enough bells for all remaining 65 boxes (pieces + worlds)
-  bells = { bells: (5 * EARLY_BOX_COST + 60 * BOX_COST), earned: 65 * BOX_COST, spent: 0 };
+  // Give enough bells for all remaining 73 boxes (pieces + worlds) and 2 drawn poses
+  const poseRewards = [{ body: "child", pose: "wave" }, { body: "child", pose: "peek" }];
+  let price = 0;
+  for (let n = 0; n < 75; n++) price += mysteryBoxCost(n);
+  bells = { bells: price, earned: price, spent: 0 };
   let step = 0;
-  let sawBase = false, sawPiece = false;
-  while (dio.unlocked.length < PIECES.length || dio.unlockedBases.length < BASES.length) {
-    const r = openPrizeBox(bells, dio, () => ((step++ * 37) % 100) / 100);
+  let sawBase = false, sawPiece = false, sawPose = false;
+  const left = () => poseRewards.filter((p) => !(dio.poses?.[p.body] ?? []).includes(p.pose));
+  while (dio.unlocked.length < PIECES.length || dio.unlockedBases.length < BASES.length || left().length) {
+    const r = openPrizeBox(bells, dio, () => ((step++ * 37) % 100) / 100, BASES, { poseRewards: left() });
+    if (r.kind === "pose") sawPose = true;
     assert.equal(r.ok, true);
     assert.equal(r.free, false);
     if (r.kind === "base") sawBase = true;
@@ -103,10 +111,11 @@ test("Prize Box unlocks both figurines (54) and worlds (12) with zero duplicates
     dio = r.diorama;
   }
 
-  assert.ok(sawBase && sawPiece, "boxes unbox both bases and figurines");
+  assert.ok(sawBase && sawPiece && sawPose, "boxes unbox bases, figurines and poses");
   assert.equal(bells.bells, 0);
-  assert.equal(bells.spent, (5 * EARLY_BOX_COST + 60 * BOX_COST));
-  assert.equal(new Set(dio.unlocked).size, 58);
+  assert.equal(bells.spent, price);
+  assert.deepEqual([...dio.poses.child].sort(), ["peek", "wave"]);
+  assert.equal(new Set(dio.unlocked).size, 66);
   assert.equal(new Set(dio.unlockedBases).size, 14);
   assert.equal(canOpenBox({ bells: 500, earned: 500, spent: 0 }, dio).reason, "complete");
   assert.equal(openPrizeBox({ bells: 500, earned: 500, spent: 0 }, dio).ok, false);
@@ -240,9 +249,9 @@ test("topWorldTabs prioritizes populated and most-viewed unlocked worlds while k
   assert.equal(tabs.length, 3);
 });
 
-test("demoDiorama unlocks all 58 pieces and 14 worlds with valid seeded builds", () => {
+test("demoDiorama unlocks all 66 pieces and 14 worlds with valid seeded builds", () => {
   const demo = demoDiorama(BASES);
-  assert.equal(demo.unlocked.length, 58);
+  assert.equal(demo.unlocked.length, 66);
   assert.equal(demo.unlockedBases.length, 14);
   assert.equal(demo.welcomeClaimed, true);
   assert.deepEqual(topWorldTabs(demo, BASES, 3).map((b) => b.id), ["chapel", "fuji", "moon"]);
@@ -253,7 +262,7 @@ test("demoDiorama unlocks all 58 pieces and 14 worlds with valid seeded builds",
     for (const it of items) {
       assert.ok(pieceById(it.id), `valid piece ${it.id}`);
       assert.ok(it.gx >= 0 && it.gx < GRID && it.gz >= 0 && it.gz < GRID);
-      const key = `${it.gx},${it.gz}`;
+      const key = `${it.gx},${it.gz}${it.on ? `+${it.on}` : ""}`;
       assert.ok(!seen.has(key), `duplicate tile ${bid}:${key}`);
       seen.add(key);
     }
@@ -276,7 +285,7 @@ test("two free scenes for new saves and for older one-scene saves; purchases sta
   assert.equal(setBase(fresh, "meadow").ok, true);
   assert.equal(placePiece(fresh, "meadow", "parish-boy", 1, 1).ok, true);
   const rewards = canOpenBox({ bells: 0 }, fresh);
-  assert.equal(rewards.remaining, 66);
+  assert.equal(rewards.remaining, 74);
 
   // The tour flag survives saving and opening a box.
   const seen = { ...fresh, tourSeen: true };
@@ -306,7 +315,7 @@ test("geese are in the diorama on their checklist slugs goose-a..d", () => {
 
 // ───────── herd, counting, early box prices ─────────
 import { herdOf, pieceWords, isCountMilestone, countLine, groupTapLine, staggerDelays } from "../public/games/diorama/herd.js";
-import { boxCostFor, EARLY_BOXES } from "../public/games/diorama/catalog.js";
+import { boxCostFor } from "../public/games/diorama/catalog.js";
 import { boxesOpened, nextBoxCost } from "../public/games/diorama/store.js";
 
 test("herd: tapping selects only copies of the same piece, tapped one first", () => {
@@ -341,30 +350,29 @@ test("herd: plural names, milestones and varied lines", () => {
   assert.match(groupTapLine(12, horse, 0), /^12 horses hop!$/);
 });
 
-test("box price: 50 bells for the first 5 opened, then 100; welcome box does not count; ledger spend matches", () => {
-  assert.equal(EARLY_BOX_COST, 50); assert.equal(EARLY_BOXES, 5);
-  assert.deepEqual([0, 1, 4, 5, 6].map(boxCostFor), [50, 50, 50, 100, 100]);
-  let bells = { bells: 1000, earned: 1000, spent: 0 };
+test("box price: 25 bells for the first 10 paid boxes, then 30 ... 75; welcome box does not count; ledger spend matches", () => {
+  assert.deepEqual([0, 1, 9, 10, 11, 18, 19, 30].map(boxCostFor), [25, 25, 25, 30, 35, 70, 75, 75]);
+  let bells = { bells: 2000, earned: 2000, spent: 0 };
   let dio = defaultDiorama();
   assert.equal(canOpenBox(bells, dio).free, true);
   let r = openPrizeBox(bells, dio, () => 0.1);
-  assert.ok(r.free); assert.equal(r.bells.bells, 1000); // welcome is free
-  dio = r.diorama; assert.equal(boxesOpened(dio), 0); assert.equal(canOpenBox(bells, dio).cost, 50);
+  assert.ok(r.free); assert.equal(r.bells.bells, 2000); // welcome is free
+  dio = r.diorama; assert.equal(boxesOpened(dio), 0); assert.equal(canOpenBox(bells, dio).cost, 25);
   const costs = [];
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 13; i++) {
     const c = canOpenBox(bells, dio); costs.push(c.cost);
     r = openPrizeBox(bells, dio, () => 0.3);
     assert.ok(r.ok);
     assert.equal(bells.bells - r.bells.bells, c.cost);
     bells = r.bells; dio = r.diorama;
   }
-  assert.deepEqual(costs, [50, 50, 50, 50, 50, 100, 100]);
-  assert.equal(boxesOpened(dio), 7);
+  assert.deepEqual(costs, [25, 25, 25, 25, 25, 25, 25, 25, 25, 25, 30, 35, 40]);
+  assert.equal(boxesOpened(dio), 13);
   // need-more message uses the right price
   const poor = canOpenBox({ bells: 20, earned: 20, spent: 0 }, { ...defaultDiorama(), welcomeClaimed: true });
-  assert.deepEqual([poor.ok, poor.cost, poor.need], [false, 50, 30]);
+  assert.deepEqual([poor.ok, poor.cost, poor.need], [false, 25, 5]);
   const late = canOpenBox({ bells: 20, earned: 20, spent: 0 }, { ...dio });
-  assert.deepEqual([late.cost, late.need], [100, 80]);
+  assert.deepEqual([late.cost, late.need], [45, 25]);
 });
 
 test("box count survives a save that lost it or a synced copy: derived from unlocks, stored value wins when larger", () => {
@@ -373,7 +381,10 @@ test("box count survives a save that lost it or a synced copy: derived from unlo
   const extra = PIECES.filter((p) => !p.starter).slice(0, 6).map((p) => p.id);
   const six = { ...dio, opened: 0, unlocked: [...dio.unlocked, ...extra] };
   assert.equal(boxesOpened(six), 5); // 6 extras minus the welcome one
-  assert.equal(nextBoxCost(six), 100);
-  assert.equal(nextBoxCost({ ...dio, opened: 7 }), 100);
+  assert.equal(nextBoxCost(six), 25);
+  assert.equal(nextBoxCost({ ...dio, opened: 12 }), 40);
+  // Stage Boxes and free ribbon boxes don't raise the Mystery price; won poses do (they came from Mystery Boxes)
+  assert.equal(boxesOpened({ ...six, stageBoxes: 2, freeOpened: 1 }), 2);
+  assert.equal(boxesOpened({ ...six, poses: { child: ["wave", "peek"] } }), 7);
   assert.equal(loadDiorama(memStore({ [DIORAMA_KEY]: JSON.stringify({ ...dio, opened: 3 }) })).opened, 3);
 });
