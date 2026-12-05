@@ -1,0 +1,130 @@
+# Arcade prize boxes & diorama play: a plan
+
+**A plan only (Dec 5, 2026).** Nothing here is built yet. Read it, cross out what you don't want, answer the questions at the end.
+
+## Where it stands now (from the code)
+
+- **Bells:** the 6 arcade games pay 25 (1★), 40 (2★) or 60 (3★) a round, +25 for Today's Challenge. About 45 a game (`kit/stickers.js`).
+- **Prize Box:** a free welcome box, the first 5 paid boxes cost 50, then 100 each. Each box is a random pick from everything still locked, weighted by rarity (`hub/public/games/diorama/catalog.js`, `store.js`).
+- **What's left to unlock:** 54 figures (30 of them animals) and 12 stages. A new stage turns up about every 5th box. Unlocking everything takes 6,250 bells, about 140 games.
+- **Over half of every box (53%) is an animal.**
+- **Diorama:** an 8 × 8 board, one thing per square. Tap a figure to turn, hop (copies hop together), move or remove it. Herds are counted aloud at 3, 5, 10, 15, 20…
+- **Small bug found:** the game's finish screen and the Games page always say "/100" and "40 more 🔔 for a Prize Box", even while the box costs 50. A kid with 60 bells is told to keep playing when a box is ready.
+
+## The loop
+
+```mermaid
+flowchart LR
+  A[Learning games] --> B[Sticker World] --> C[Arcade game]
+  C -->|bells| D{Prize shelf}
+  D -->|25 to 75| E[Mystery Box]
+  D -->|120| F[Stage Box]
+  E --> G[Diorama]
+  F --> G
+  G -->|want something new| C
+```
+
+## 1. Two boxes instead of one
+
+| Box | What's inside | Price |
+|---|---|---|
+| 🎁 **Mystery Box** | One surprise figure: a person, clergy, prop or animal. Never a stage. | 25, rising to 75 |
+| 🌍 **Stage Box** | Always a stage. Shows **3 locked stages, she picks 1** (fewer when fewer are left). | 120 (about 3 two-star games) |
+
+**Mystery Box prices** (the welcome box stays free and gives a figure):
+
+| Paid Mystery Box | Price | Feels like |
+|---|---|---|
+| 1st to 10th | 25 | every finished game opens a box, even with 1 star |
+| 11th to 19th | 30, 35 … 70 (+5 each) | a box every game or so |
+| 20th on | 75 | about two games |
+
+- **Leftovers become stages.** A game pays 25 to 60 and an early box costs 25, so up to 35 bells pile up each game. Without trying, a kid has a Stage Box about every 6 games; a saver gets one every 3.
+- **Small choices.** A new kid sees two boxes. The Stage Box shows only 3 stages, each with its picture, name read aloud.
+- **Ending sooner:** everything costs 4,690 bells (3,250 for figures + 1,440 for stages), about 100 games, instead of 140. The first 10 games give about 11 things (10 figures and 1 or 2 stages), instead of about 7 today.
+- **Old saves keep working.** The price is worked out from what's already unlocked, as it is now, so your kids keep everything and their next boxes just get cheaper.
+
+**Themed boxes, later (only if they ask):** 🐾 Animals, 👨‍👩‍👧 People & clergy, ⛪ Church & garden. They appear on the shelf after 15 Mystery Boxes, at the Mystery price + 10. Easy to build, because every figure already has a category. But animals are already half of every Mystery Box, so wait and see.
+
+## 2. Getting better earns more bells
+
+The rule: reward getting better at the game, not time spent or coming back every day.
+
+| Bonus | Bells | Notes |
+|---|---|---|
+| New best score on a stage | +15 | the games already know (they say "a new best!") |
+| First 3 stars on a stage | +50, once per stage | mastery pays once, then it's yours |
+| Herd ribbon: 20 of one animal on one stage | a free Mystery Box, once per kind (11 kinds) | celebrates what they already love doing |
+
+**Leave out:** daily login streaks, "come back tomorrow" timers and anything a kid loses by skipping a day. Today's Challenge stays as it is (+25, optional).
+
+## 3. A natural ending
+
+When everything is unlocked: a "You collected them all!" moment (read aloud, confetti), the prize shelf closes, and bells become a lifetime count ("1,240 bells rung!"). A stage you add later in the Studio reopens the Stage Box with a "New!" badge. No new tiers just to keep them playing.
+
+## 4. New diorama play
+
+No new characters are generated: every pose and sitting figure below is your drawing.
+
+### 💬 Emoji bubbles (characters talking)
+
+- Tap a figure, then 💬: a tray of 12 emoji, each read aloud with a word: 👋 "Hello!", ❤️ "I love you!", ❓ "Hmm?", 🙏 "Let's pray.", 🎵 "La la la!", 💤 "Sleepy…", 😀, 😢, 👍, 🍞, 🔔 "Ding dong!", ⭐ "Wow!"
+- The bubble floats over the head and always faces the camera. Tapping the figure says its line again. Two figures turned to face each other with bubbles look like they're talking.
+- Emoji only, no typing: nothing for a young kid to spell, and no text kept.
+- **How:** each placed figure saves its emoji; the scene draws a little bubble picture above the figure. Only emoji from before 2019, so old tablets show them.
+- **Effort: small. Art: none.**
+
+### 🪑 Stacking, two levels
+
+| Bottom | Can go on top | Looks like |
+|---|---|---|
+| Pew | people, clergy, small animals | sitting (with a sitting pose) |
+| Horse, cow | people, clergy, a horse on a horse, small animals | riding on its back |
+| Harvest Wagon | people, animals | riding |
+| Bell Arch, Stone Well | people | standing on top |
+| Altar, Monstrance, Sanctuary Lamp, Candle Rack | nothing (holy) | |
+| People, clergy | nothing on heads (later: a priest holds the monstrance) | |
+
+- **Two levels only:** whatever is on top can't carry anything.
+- **Holy items** never go under anyone or on top of anything. The one exception, later: a priest holds the monstrance in his hands.
+- **Big props** (trees, Bell Arch, well, wagon, altar) never go on top.
+- With a figure picked, tapping a filled square puts it on top if allowed. If not, a gentle line: "The bell can't go on a person. Try a person on the bell!"
+- A horse hops with its rider. Moving the horse moves both. Removing the horse sets the rider on the floor.
+- **How:** one floor spot and one top spot per square; each thing that can carry gets a seat height, tuned by hand for your models.
+- **Effort: medium.** The priest holding the monstrance is a second, medium step (a hand spot and a smaller size).
+- **Art:** the sitting poses are already on your Mass Usher drawings checklist (`man-sit`, `woman-sit`, `child-sit`, `child-girl-sit`, `grandfather-sit`, `grandmother-sit`). Draw them once and both games use them. Until then, a figure stands on the pew seat.
+
+### 🤝 Poses, like action figures
+
+**A. Pose files (recommended).** You draw a few whole-body poses for each body. The diorama gets a **Pose** button that steps through the ones you've drawn. One pose file covers every figure on that body, because the marker colors recolor it (Parish Boy and Praying Boy share the boy).
+- Handshake: two figures facing each other, both "reach". Hide and seek: one "peek" (hands over eyes), another sitting behind a pew or tree.
+- **Art, to start:** 3 poses × 4 bodies (man, woman, boy, girl) = 12 small files: `-wave`, `-reach`, `-peek`. Later: `-point`, `-cheer`, the grandparents, priest and server.
+- **Effort: small**, once a few poses exist.
+
+**B. Separate arms (a real action figure).** You save each character with its arms as separate named objects (`armL`, `armR`) in MagicaVoxel, and the diorama turns each arm at the shoulder.
+- **Effort: big.** The shared .vox reader (`hub/public/js/vox.js`, used by the Studio, the songs and every game) merges a model's objects into one today, so it would need to keep named parts. Every character would need re-saving in parts.
+- At 8 × 8 × 8, an arm is 1 or 2 voxels thick, so a turned arm looks chunky at the shoulder.
+
+Start with A. Try B only if poses feel too limited.
+
+## Suggested order
+
+1. Fix the "/100" bell display (tiny).
+2. Two boxes and the new prices.
+3. Emoji bubbles.
+4. Bells for getting better, and the herd ribbon.
+5. Stacking: sit, ride, stand on.
+6. Poses, once you've drawn a few.
+7. If wanted: themed boxes, the ending, the priest holding the monstrance.
+
+Every step keeps the kid rules: read aloud, big targets, gentle "not there" lines, and new files on the trip-mode list.
+
+## Questions for you
+
+1. **Stage Box:** pick 1 of 3 (recommended), pick any, or a random stage?
+2. **Prices:** Mystery 25 rising to 75, Stage 120. Too fast, too slow?
+3. **Stages only from the Stage Box?** (The plan says yes, so each box keeps its promise.)
+4. **Herd ribbon:** a free box at 20 of one animal, or just a cheer?
+5. **Holy items:** monstrance, altar, sanctuary lamp, candle rack. Any others, like the altar cross?
+6. **Procession:** which part is the hard "matching" for your son? (In the code, a helper only fixes trouble on its own side of the road.) Or did he mean Saints Match?
+7. **Poses:** which three first?
