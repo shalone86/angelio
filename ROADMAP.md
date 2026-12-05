@@ -289,6 +289,7 @@ in one moment, light, showing it off):
 - **Posing and little stories:** turn characters to face each other, give one a speech bubble.
 - **Photo mode:** hide the buttons, zoom, snap a picture to keep.
 - **Tap to bring it alive:** the bell rings, a sheep baas, the fountain splashes.
+- **Plan for prize boxes and new diorama play (Dec 5, 2026, not built yet):** [docs/arcade-plan.md](docs/arcade-plan.md): a Mystery Box and a Stage Box, cheaper early boxes, bells for getting better, emoji bubbles, two-level stacking (sit, ride, stand on), poses as prize unlocks, held items, and an easier start for Saints Match.
 
 **Games page (Nov 22, 2026): angelio.org/games/** ("🎮 Games" in the top menu; a banner on the home page). Every
 app in the "games" group of hub/public/js/apps.js, with your best score and stars, and the coming-soon games; it can be
