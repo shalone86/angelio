@@ -1,6 +1,6 @@
 # Bell Tower: a play plan
 
-**A plan only (updated Dec 5, 2026, with your answers).** Nothing here is built. Cross out what you don't want and answer the three questions at the end.
+**A plan only (updated Dec 5, 2026, with your answers).** Nothing here is built. Cross out what you don't want. Your answers are under Decided at the end.
 Bell Tower replaces the Choir game: hymns are rung on bells, and the bells are made in code.
 
 **In one line:** climb a bell tower floor by floor. First you copy the bells (Simon Says), then you ring them on the beat as
@@ -79,9 +79,42 @@ board (the semantron). So this floor is about rhythm and singing.
   rhythm), and it grows each round. The wooden board's knocks start slow and speed up, the way monks tap it.
 - **Sing:** the choir sings an Eastern hymn (Christ Is Risen at Pascha) and you hold each note on glowing pads as it's sung.
   Holding, not tapping, is new here.
-- **The voice, never AI:** either a choir "ah" made in code (the same way a synth makes a pad sound: plain math, no recordings),
-  or your own voice singing one "ah" per note, which the game reuses for every hymn. Question 2.
-- **Words:** the old Church Slavonic or none. Newer English translations may not be free to use.
+- **The voice, never AI:** a choir "ah" made in code (your pick), the way a synth makes a pad sound: plain math, no recordings.
+- **Words:** only "Christ is risen!" or the old Church Slavonic. Newer English translations may not be free to use.
+
+### Christ Is Risen (read from your screenshot)
+
+G major, so G is do. Each note is one beat unless a number says more. "sol," is the sol below do, and sol·mi is one
+syllable sung on two notes. Seven bells, from the sol below do up to la, so it's sung on the Eastern floor at Pascha and
+rung on the Carillon at Easter.
+
+| Line | Notes |
+|---|---|
+| 1 "Christ is risen!" | sol, do mi sol 2 |
+| 2 "Christ is risen!" | sol·mi fa re 2 do 2 |
+| 3 | fa mi re 2 re 2 mi fa sol 2 mi 2 |
+| 4 | same as line 3 |
+| 5 | sol, sol, fa 3 mi re do re 2 re 2 |
+| 6 | sol, sol, sol 3 fa mi re mi 2 mi 2 |
+| 7 | sol, sol, la 3 sol fa mi re 2 re 2 |
+| 8 "Christ is risen!" | re 2 la 2 sol·fa mi 4 |
+| 9 "Christ is risen!" | sol 2 sol 2 sol 2 mi 4 |
+
+A hidden lesson: after the same two low notes, lines 5, 6 and 7 are one tune sung a bell higher each time (fa, then sol, then la).
+
+**Is it free to use?**
+
+- **The tune: yes, most likely.** It's a traditional Carpatho-Rusyn Easter song with no composer. The Cantor Institute says
+  it "circulated in manuscript form" in parishes, and every printed version is "recognizable as a version of the same song".
+  The Slavonic hymn was printed in the Basilian *Tserkovni Pisni* in 1926 (before 1931). The oldest printed music they found
+  is a 1963 seminary choir setting. We type only the bare tune ourselves, never their harmony, page layout or edits.
+  For zero doubt, check it against an older printing in your book.
+- **The English verses: don't use them.** They're a 20th-century translation (the page names who did the first verse; the
+  rest is unknown), so treat them as under copyright. That's why the lines above have no words, and the plan (a public repo)
+  doesn't copy them.
+- **Safe for the sing-along:** "Christ is risen!" on lines 1, 2, 8 and 9 (the ancient Easter greeting, free to anyone), or
+  the Slavonic "Christos voskres!", with the choir's "ah" on the lines between. The full 1926 Slavonic verse would be free
+  too, if we find a copy.
 
 ## The hymns
 
@@ -113,7 +146,7 @@ so free to use, the same as CC0. On our bells a tune may start on any bell; only
 - **Lent:** O Sacred Head (1601); Attende Domine (chant).
 - **Easter:** Jesus Christ Is Risen Today (1708, [hymnary](https://hymnary.org/hymn/PH1904/134)); The Strife Is O'er (1861); O Sons and Daughters (chant).
 - **Pentecost, Mary, the Eucharist:** Veni Creator Spiritus, Salve Regina, Adoro Te Devote, Tantum Ergo (all chant).
-- **Eastern (notes from your book):** Christ Is Risen, Many Years, Lord Have Mercy, It Is Truly Right.
+- **Eastern (notes from your book):** Christ Is Risen (done, above), then Many Years, Lord Have Mercy, It Is Truly Right when you send them.
 
 That's about 30 more. Chants have no beat, so they're rung in Follow mode or given an even pulse.
 
@@ -177,12 +210,10 @@ Book**, a collectible (like stickers) kids can reread any time.
 - Later, in the Studio: add a hymn by tapping its melody on the bells.
 - Every file on the trip-mode list.
 
-## Questions for you
+## Decided (your answers, Dec 5)
 
-1. **Words: my pick is no words while you ring.** Reading words and notes at once is too much, and kids need their eyes on the
-   bells. Instead the voice reads the title and first line before each hymn, and the finish screen shows the first verse with
-   a "Sing it" button that plays the tune slowly while each word lights up. Words only from hymnals before 1931. OK, or words
-   under the notes, or none at all?
-2. **The Eastern choir's voice:** the code-made "ah", your own voice (one sung "ah" per note), or skip the singing and keep
-   only the bells and the wooden board?
-3. **Eastern hymns:** can you send the notes for Christ Is Risen (and any others you want) from your prostopinije book?
+1. **Words:** none while you ring. The voice reads the title and first line before each hymn, and the finish screen shows the
+   first verse with a "Sing it" button that plays the tune slowly while each word lights up. Words only from hymnals before 1931.
+2. **The Eastern choir's voice:** the code-made "ah".
+3. **Christ Is Risen:** read from your screenshot (above). The other Eastern hymns when you send them.
+4. **Pull request:** opened as a draft. Nothing is built yet.
