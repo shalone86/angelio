@@ -262,7 +262,12 @@ is the content, so they never need new levels.
    - **Core loop + touch steering:** Walk ahead of the parish procession to patch potholes, light street lamps, mend broken bridges, and wave cars, people, pups, and trucks off the road — OR tap `◀ ▶` / swipe the bottom lane bar (`Q`/`E` keys) to steer the procession cleanly across 3 lanes around single-lane trouble!
    - **5 routes & 5 unlockable crew:** *Parish Town*, *Market Day*, *River Crossing* (Washed-Out Bridge boss), *Candlelight Vigil* (night + wind gusts), and endless *Feast Procession* (rotating 60s stretches + all 4 bosses), plus Sacristan, Hospitality, Groundskeeper, Choir Director, and Monsignor.
    - **16 upgrades & 4 synergies:** Full pick-1-of-3 roguelite pool (*Thurifer*, *The Angelus*, *Parish Council*, *Aspergillum*), `byStars: true` voxel stickers + Parish Bells + Today's Challenge (`+25 🔔`).
-   - **8-game Angelio finish line (decided Nov 27, 2026):** Live (6): Candle Rack, Mass Usher, Monastery Porter, Saints Match, Garden Givers, Procession! Final 2 coming soon: **Parish Kitchen** (recipe orders) and **Bell Tower** (rhythm chimes, no voice recordings needed).
+   - **8-game Angelio finish line (decided Nov 27, 2026):** Live (7): Candle Rack, Mass Usher, Monastery Porter, Saints Match, Garden Givers, Procession!, Bell Tower. Final 1 coming soon: **Parish Kitchen** (recipe orders).
+10. **Bell Tower.** **v1 built Dec 5, 2026** (`apps/belltower/`, angelio.org/belltower/ once merged; the plan is on PR 19):
+   - **Core loop:** copy the bells (Follow), ring on the beat as lights slide down the ropes, then read the notes off a staff, in color and then in ink. Every tune is a real public-domain hymn (`hymns.js`); no words while ringing, a sing-along on the finish screen.
+   - **9 floors:** Ding-Dong, The Clock, The Eastern Belfry (wooden board, choir "ah" at Pascha), Brother Guido's Six, Ring of Eight, Lights Out, The Carillon, plus endless Change Ringing and Hymn Medley. Today's Challenge, the Angelus at noon, the Bell Ringer's Book (18 one-line facts).
+   - **Ringers, no upgrades:** Brother or Sister Ringer, then 6 saints who join at 2★, each with a strength and a catch (`ringers.js`).
+   - **Every sound made in code** (`audio.js`): bells, the choir's "ah", the board. **Next:** the 3D voxel belfry (props on his checklist), the waiting hymns, a handbell duet for two.
 **Art rule for every game (owner, Nov 30, 2026):** voxel **characters are always his own** (people, priests,
 monks, nuns, the players): never generated. **Props, animals and buildings may be procedural** (made in code), but each one
 goes on his Drawings checklist (angelio.org/studio/draw/) with a downloadable .vox, so he can tweak or replace it; his

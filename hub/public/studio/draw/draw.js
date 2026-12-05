@@ -12,6 +12,7 @@ import { GARDEN_CRITTERS } from "/js/critters.js";
 import { buildScene, SCENES, SCENE_PEOPLE } from "/js/course-scenes.js";
 import { buildJesse } from "/js/jesse-models.js";
 import { itemVox } from "/games/diorama/items.js";
+import { towerVox, propVox, TOWERS } from "/js/belfry.js";
 
 // Pieces the games already draw themselves, ready to download as .vox (to try his people beside them in MagicaVoxel)
 const GAME_PIECES = {
@@ -35,6 +36,12 @@ function gamePieces(it) {
     const m = itemVox(kind);
     if (m) return [{ make: () => writeVox(m.size, m.voxels), file: `${it.slug}.vox`, label: "Download the Voxel Diorama's version (.vox)",
       note: `The Voxel Diorama makes this ${m.size.join(" × ")} prop until you upload yours. No people in it.` }];
+  }
+  if (what === "belltower" && kind) { // Bell Tower's towers and props: what the game builds until he uploads his
+    const m = TOWERS[kind] ? towerVox(kind) : propVox(kind);
+    if (m) return [{ make: () => writeVox(m.size, m.voxels), file: `${it.slug}.vox`, label: "Download my version (.vox)",
+      note: TOWERS[kind] ? `The game builds this tower to fit each screen; this one is ${m.size.join(" × ")}, as on a phone, with three bells' arches. No people or bells in it.`
+        : `The game makes this ${m.size.join(" × ")} prop until you upload yours.` }];
   }
   if (!kind) return GAME_PIECES[it.download] ? [GAME_PIECES[it.download]] : [];
   let list = what === "animal" ? ANIMAL_VARIANTS.filter((a) => a.kind === kind) : what === "critter" ? GARDEN_CRITTERS.filter((c) => c.species === kind) : [];
