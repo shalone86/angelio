@@ -276,6 +276,7 @@ he finishes all the character art the games need; outfits come after. Per game (
 - **Decorations instead:**
   - **Monastery Porter:** garden pieces you pick to sit near you at the gate (bushes, flowers…).
   - **Candle Rack:** statue choices in the Roman church and icon choices on the Byzantine iconostasis.
+  - **Saints Match:** card designs instead of skins (holographic, foil, a slight 3D tilt; owner, Dec 5, 2026). Plan: `docs/card-designs-plan.md`.
 - **Bells vs. skins (decided Nov 30, 2026):** they don't compete. **Bells buy diorama things** (the Prize Box);
   **skins are earned by playing that game** (stars or milestones, e.g. 3 stars on every stage, 100 families seated), never bought.
 

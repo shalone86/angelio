@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saints Match card designs: try-out</title>
+<!--
+  A try-out of one card design for Saints Match (Holographic, with a slight 3D tilt), next to today's Classic card.
+  One file, no libraries, no fonts, nothing loaded from anywhere. Not part of the app and not deployed (docs/ isn't).
+  Plan: docs/card-designs-plan.md.
+
+  How it works: each card has two thin layers behind its picture and name. The "shine" is a rainbow stripe gradient
+  blended with color-dodge, and the "glare" is a soft white spot. Moving a finger or the mouse over a card sets four
+  numbers on it (--rx, --ry: the tilt; --mx, --my: where the light falls), and the CSS turns those into the tilt and
+  slides the rainbow. The picture and name sit above both layers, so the artwork is never painted over.
+-->
+<style>
+  :root {
+    --navy: #2b4278;
+    --ink: #2b2416;
+    --muted: #5b4d36;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink);
+    font: 16px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at top, #f7ecd6, #e8d9b8);
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 18px 16px 40px; }
+  h1 { margin: 0 0 4px; font-size: 1.45rem; color: var(--navy); }
+  .lead { margin: 0 0 14px; color: var(--muted); font-weight: 600; font-size: .95rem; }
+  h2 { margin: 18px 0 8px; font-size: 1.05rem; color: var(--navy); }
+  .row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 560px) { .row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  figure { margin: 0; }
+  figcaption { margin-top: 7px; text-align: center; font-weight: 800; font-size: .82rem; color: var(--muted); }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 18px 0 0; padding: 10px 14px;
+    border-radius: 14px; background: rgb(255 251 242 / .85); box-shadow: 0 2px 0 rgb(0 0 0 / .1); font-weight: 700; font-size: .92rem; }
+  .controls label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+  .controls input { width: 20px; height: 20px; }
+  .note { margin: 14px 2px 0; color: var(--muted); font-size: .88rem; }
+
+  /* ---- Today's card (copied from apps/match/public/css/app.css, trimmed) ---- */
+  .mcard { position: relative; display: block; width: 100%; aspect-ratio: 4 / 4.6; max-height: 190px; border: 0; padding: 0;
+    background: transparent; cursor: pointer; perspective: 700px; touch-action: none; -webkit-tap-highlight-color: transparent; }
+  .mcard-tilt { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d;
+    transform: rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg)); }
+  .mcard.resting .mcard-tilt { transition: transform .45s cubic-bezier(.22, .85, .38, 1); }
+  .mcard-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d;
+    transition: transform .32s cubic-bezier(.22, .85, .38, 1); }
+  .mcard.face-up .mcard-inner { transform: rotateY(180deg); }
+  .mcard-face { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 6px 4px;
+    isolation: isolate; box-shadow: 0 4px 0 rgb(0 0 0 / .22), 0 6px 14px rgb(0 0 0 / .12); }
+  .mcard-back { background: linear-gradient(150deg, #35549e, #23386b); border: 3px solid #f7f1e3; color: #ffd45c; }
+  .back-cross { position: relative; z-index: 2; font-size: clamp(1.6rem, 6vw, 2.4rem); font-weight: 900; text-shadow: 0 2px 0 rgb(0 0 0 / .25); }
+  .mcard-front { transform: rotateY(180deg); background: var(--card-bg, #fff7e2); border: 3px solid #fff; color: #261f14; }
+  .symbol-medallion { position: relative; z-index: 2; font-size: clamp(2.3rem, 9vw, 3.3rem); line-height: 1; }
+  .card-name { position: relative; z-index: 2; font: 800 clamp(.8rem, 2.8vw, 1rem)/1.05 system-ui, sans-serif; text-align: center; }
+  .card-badge { position: absolute; z-index: 2; top: 4px; right: 7px; font-size: .74rem; font-weight: 800; opacity: .75; }
+  .mcard.golden .mcard-back { border-color: #ffd45c; box-shadow: 0 4px 0 #b87a00, 0 0 14px rgb(255 212 92 / .7); }
+  .mcard.golden .mcard-front { border-color: #ffd45c; box-shadow: 0 0 0 2px #f0b62a inset, 0 4px 0 #b87a00; }
+  .mcard.matched .mcard-front { border-color: #2fa866; box-shadow: 0 0 0 2px #2fa866 inset; }
+
+  /* ---- The Holographic design: two layers under the picture and the name ---- */
+  .shine, .glare { position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; }
+  .design-holo .shine {
+    background:
+      repeating-linear-gradient(115deg,
+        hsl(355 90% 66%) 0%, hsl(40 95% 62%) 4%, hsl(95 70% 58%) 8%, hsl(180 80% 58%) 12%,
+        hsl(225 85% 68%) 16%, hsl(290 75% 70%) 20%, hsl(355 90% 66%) 24%),
+      repeating-linear-gradient(45deg, rgb(255 255 255 / .18) 0 2px, transparent 2px 9px);
+    background-size: 300% 300%, 100% 100%;
+    background-position: calc(var(--mx, 50) * 1%) calc(var(--my, 50) * 1%), 0 0;
+    mix-blend-mode: color-dodge;
+    opacity: calc(.32 + var(--hyp, 0) * .4);
+  }
+  .design-holo .mcard-back .shine { opacity: calc(.45 + var(--hyp, 0) * .4); }
+  .design-holo .glare {
+    background: radial-gradient(circle at calc(var(--mx, 50) * 1%) calc(var(--my, 50) * 1%), rgb(255 255 255 / .75), rgb(255 255 255 / 0) 55%);
+    mix-blend-mode: soft-light;
+    opacity: calc(.25 + var(--hyp, 0) * .75);
+  }
+  /* a quick sweep of light each time a card turns over */
+  .design-holo .mcard.sweep .shine { animation: sweep .75s ease-out; }
+  @keyframes sweep { from { background-position: 0% 0%, 0 0; } to { background-position: 100% 100%, 0 0; } }
+  /* the game's signals stay louder than the design: the gold border of the Feast Rush pair, the green of a match */
+  .design-holo .mcard.golden .mcard-face { border-width: 4px; }
+
+  /* old browsers without blending: a plain soft sheen instead */
+  @supports not (mix-blend-mode: color-dodge) {
+    .design-holo .shine { background: linear-gradient(115deg, rgb(255 255 255 / 0) 30%, rgb(255 255 255 / .35) 50%, rgb(255 255 255 / 0) 70%); opacity: 1; }
+    .design-holo .glare { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mcard-tilt, .mcard-inner { transition: none !important; transform: none; }
+    .mcard.face-up .mcard-inner { transform: rotateY(180deg); }
+    .design-holo .mcard.sweep .shine { animation: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Saints Match card designs: try-out</h1>
+  <p class="lead">Move a finger or the mouse over a card to tilt it. Tap a card to turn it over.</p>
+
+  <h2>Classic (today)</h2>
+  <div class="row design-classic">
+    <figure><button type="button" class="mcard" aria-label="Card back"><span class="mcard-tilt"><span class="mcard-inner">
+      <span class="mcard-face mcard-back"><span class="back-cross">✝</span></span>
+      <span class="mcard-face mcard-front" style="--card-bg:#e8eefc"><span class="symbol-medallion">🗝️</span><span class="card-name">Keys</span><span class="card-badge">Sign</span></span>
+    </span></span></button><figcaption>Back</figcaption></figure>
+    <figure><button type="button" class="mcard face-up" aria-label="Keys"><span class="mcard-tilt"><span class="mcard-inner">
+      <span class="mcard-face mcard-back"><span class="back-cross">✝</span></span>
+      <span class="mcard-face mcard-front" style="--card-bg:#e8eefc"><span class="symbol-medallion">🗝️</span><span class="card-name">Keys</span><span class="card-badge">Sign</span></span>
+    </span></span></button><figcaption>Front</figcaption></figure>
+  </div>
+
+  <h2>Holographic</h2>
+  <div class="row design-holo">
+    <figure><button type="button" class="mcard" aria-label="Card back"><span class="mcard-tilt"><span class="mcard-inner">
+      <span class="mcard-face mcard-back"><span class="shine"></span><span class="glare"></span><span class="back-cross">✝</span></span>
+      <span class="mcard-face mcard-front" style="--card-bg:#e8eefc"><span class="shine"></span><span class="glare"></span><span class="symbol-medallion">🗝️</span><span class="card-name">Keys</span><span class="card-badge">Sign</span></span>
+    </span></span></button><figcaption>Back</figcaption></figure>
+    <figure><button type="button" class="mcard face-up" aria-label="Keys"><span class="mcard-tilt"><span class="mcard-inner">
+      <span class="mcard-face mcard-back"><span class="shine"></span><span class="glare"></span><span class="back-cross">✝</span></span>
+      <span class="mcard-face mcard-front" style="--card-bg:#e8eefc"><span class="shine"></span><span class="glare"></span><span class="symbol-medallion">🗝️</span><span class="card-name">Keys</span><span class="card-badge">Sign</span></span>
+    </span></span></button><figcaption>Front</figcaption></figure>
+    <figure><button type="button" class="mcard face-up golden" aria-label="Shell, the Feast Rush pair"><span class="mcard-tilt"><span class="mcard-inner">
+      <span class="mcard-face mcard-back"><span class="shine"></span><span class="glare"></span><span class="back-cross">✝</span></span>
+      <span class="mcard-face mcard-front" style="--card-bg:#fcf1df"><span class="shine"></span><span class="glare"></span><span class="symbol-medallion">🐚</span><span class="card-name">Shell</span><span class="card-badge">✨</span></span>
+    </span></span></button><figcaption>Feast Rush pair</figcaption></figure>
+    <figure><button type="button" class="mcard face-up matched" aria-label="Sword, matched"><span class="mcard-tilt"><span class="mcard-inner">
+      <span class="mcard-face mcard-back"><span class="shine"></span><span class="glare"></span><span class="back-cross">✝</span></span>
+      <span class="mcard-face mcard-front" style="--card-bg:#fbe7e5"><span class="shine"></span><span class="glare"></span><span class="symbol-medallion">⚔️</span><span class="card-name">Sword</span><span class="card-badge">Sign</span></span>
+    </span></span></button><figcaption>Matched</figcaption></figure>
+  </div>
+
+  <div class="controls">
+    <label><input type="checkbox" data-sway checked> Gentle sway when nobody touches (how a tablet would look)</label>
+  </div>
+  <p class="note">Sign cards only here: on a saint card your portrait sits on top of the shine, the same way the emoji does, so the effect never covers your drawing.</p>
+</main>
+
+<script>
+  // Tilt: at most 10 degrees ("a slight angle"). One pointer handler per card; the CSS does the rest.
+  const MAX = 10;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const cards = [...document.querySelectorAll(".design-holo .mcard")]; // Classic stays flat, as it is today
+  const held = new Set();
+
+  function setLight(card, px, py) {
+    // px, py: where the finger is on the card, 0 to 1
+    const hyp = Math.min(1, Math.hypot(px - 0.5, py - 0.5) * 2);
+    const s = card.style;
+    s.setProperty("--ry", ((px - 0.5) * 2 * MAX).toFixed(2));
+    s.setProperty("--rx", ((0.5 - py) * 2 * MAX).toFixed(2));
+    s.setProperty("--mx", (px * 100).toFixed(1));
+    s.setProperty("--my", (py * 100).toFixed(1));
+    s.setProperty("--hyp", hyp.toFixed(3));
+  }
+  function rest(card) {
+    held.delete(card);
+    card.classList.add("resting");
+    setLight(card, 0.5, 0.5);
+  }
+
+  for (const card of cards) {
+    card.classList.add("resting");
+    const follow = (e) => {
+      if (reduce.matches) return;
+      if (e.pointerType !== "mouse" && !held.has(card)) return; // touch: only while the finger is down
+      const r = card.getBoundingClientRect();
+      card.classList.remove("resting");
+      setLight(card, Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)));
+    };
+    card.addEventListener("pointerdown", (e) => { held.add(card); follow(e); });
+    card.addEventListener("pointermove", follow);
+    card.addEventListener("pointerup", () => rest(card));
+    card.addEventListener("pointercancel", () => rest(card));
+    card.addEventListener("pointerleave", () => rest(card));
+  }
+  for (const card of document.querySelectorAll(".mcard")) {
+    card.addEventListener("click", () => {
+      card.classList.toggle("face-up");
+      card.classList.remove("sweep"); void card.offsetWidth; card.classList.add("sweep");
+    });
+    card.addEventListener("animationend", () => card.classList.remove("sweep"));
+  }
+
+  // Gentle sway: a slow drift of the light on cards nobody is touching, each a little out of step.
+  const swayBox = document.querySelector("[data-sway]");
+  let t0 = performance.now();
+  function sway(now) {
+    if (swayBox.checked && !reduce.matches && !document.hidden) {
+      const t = (now - t0) / 1000;
+      cards.forEach((card, i) => {
+        if (held.has(card) || card.matches(":hover")) return;
+        card.classList.remove("resting");
+        setLight(card, 0.5 + 0.32 * Math.sin(t * 0.7 + i * 1.3), 0.5 + 0.22 * Math.cos(t * 0.55 + i * 0.9));
+      });
+    }
+    requestAnimationFrame(sway);
+  }
+  swayBox.addEventListener("change", () => { if (!swayBox.checked) cards.forEach(rest); });
+  requestAnimationFrame(sway);
+</script>
+</body>
+</html>
