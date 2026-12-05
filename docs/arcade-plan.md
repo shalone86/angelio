@@ -28,7 +28,7 @@ flowchart LR
 
 | Box | What's inside | Price |
 |---|---|---|
-| 🎁 **Mystery Box** | One surprise figure: a person, clergy, prop or animal. Never a stage. | 25, rising to 75 |
+| 🎁 **Mystery Box** | One surprise: a figure (person, clergy, prop or animal), or a new pose or item for a figure she owns. Never a stage. | 25, rising to 75 |
 | 🌍 **Stage Box** | Always a stage. Shows **3 locked stages, she picks 1** (fewer when fewer are left). | 120 (about 3 two-star games) |
 
 **Mystery Box prices** (the welcome box stays free and gives a figure):
@@ -41,7 +41,7 @@ flowchart LR
 
 - **Leftovers become stages.** A game pays 25 to 60 and an early box costs 25, so up to 35 bells pile up each game. Without trying, a kid has a Stage Box about every 6 games; a saver gets one every 3.
 - **Small choices.** A new kid sees two boxes. The Stage Box shows only 3 stages, each with its picture, name read aloud.
-- **Ending sooner:** everything costs 4,690 bells (3,250 for figures + 1,440 for stages), about 100 games, instead of 140. The first 10 games give about 11 things (10 figures and 1 or 2 stages), instead of about 7 today.
+- **Ending sooner:** everything costs 4,690 bells (3,250 for figures + 1,440 for stages), about 100 games, instead of 140. Each pose or item you add later makes it about 75 bells longer. The first 10 games give about 11 things (10 figures and 1 or 2 stages), instead of about 7 today.
 - **Old saves keep working.** The price is worked out from what's already unlocked, as it is now, so your kids keep everything and their next boxes just get cheaper.
 
 **Themed boxes, later (only if they ask):** 🐾 Animals, 👨‍👩‍👧 People & clergy, ⛪ Church & garden. They appear on the shelf after 15 Mystery Boxes, at the Mystery price + 10. Easy to build, because every figure already has a category. But animals are already half of every Mystery Box, so wait and see.
@@ -64,7 +64,7 @@ When everything is unlocked: a "You collected them all!" moment (read aloud, con
 
 ## 4. New diorama play
 
-No new characters are generated: every pose and sitting figure below is your drawing.
+No new characters are generated: every pose and sitting figure below is your drawing. Held items are props, so I can make those.
 
 ### 💬 Emoji bubbles (characters talking)
 
@@ -83,15 +83,15 @@ No new characters are generated: every pose and sitting figure below is your dra
 | Harvest Wagon | people, animals | riding |
 | Bell Arch, Stone Well | people | standing on top |
 | Altar, Monstrance, Sanctuary Lamp, Candle Rack | nothing (holy) | |
-| People, clergy | nothing on heads (later: a priest holds the monstrance) | |
+| People, clergy | nothing on heads (items go in hands: see Held items) | |
 
 - **Two levels only:** whatever is on top can't carry anything.
-- **Holy items** never go under anyone or on top of anything. The one exception, later: a priest holds the monstrance in his hands.
+- **Holy items** never go under anyone or on top of anything. A priest can hold the monstrance in his hands instead (see Held items).
 - **Big props** (trees, Bell Arch, well, wagon, altar) never go on top.
 - With a figure picked, tapping a filled square puts it on top if allowed. If not, a gentle line: "The bell can't go on a person. Try a person on the bell!"
 - A horse hops with its rider. Moving the horse moves both. Removing the horse sets the rider on the floor.
 - **How:** one floor spot and one top spot per square; each thing that can carry gets a seat height, tuned by hand for your models.
-- **Effort: medium.** The priest holding the monstrance is a second, medium step (a hand spot and a smaller size).
+- **Effort: medium.**
 - **Art:** the sitting poses are already on your Mass Usher drawings checklist (`man-sit`, `woman-sit`, `child-sit`, `child-girl-sit`, `grandfather-sit`, `grandmother-sit`). Draw them once and both games use them. Until then, a figure stands on the pew seat.
 
 ### 🤝 Poses, like action figures
@@ -107,6 +107,32 @@ No new characters are generated: every pose and sitting figure below is your dra
 
 Start with A. Try B only if poses feel too limited.
 
+#### Poses and outfits in the prize box
+
+- **A character is an outfit.** A new character is a body you've drawn in new colors (Parish Boy and Praying Boy are both the boy). An outfit with a new shape (a cassock, a habit, a cape) is a new body, and its poses get drawn again.
+- **Poses come from the Mystery Box.** Next to figures, a box can hold a new pose for a body she owns: "The boy can wave now!" One pose works for every outfit on that body. Only poses you've drawn go in the box.
+- **Each figure brings the pose it has today.** Praying Boy brings kneel to every boy. Cross Server brings the cross to every server.
+- **Pick a pose:** tap a figure, then Pose steps through what that body has.
+- **Servers:** Candle, Cross and Taper Server stay three different servers (their hair and skin differ). Once all three are in, any server can carry the candle, the cross or the taper. Nothing is renamed, so old saves keep working.
+- **Effort: small**, on top of poses (a list of unlocked poses for each body).
+
+#### Held items
+
+- **One hold pose per body:** hands in front, empty, with **one voxel in a "hand" marker color** where the item goes. Same trick as the smoke spot in your Eastern Priest's censer (`#ccffff`). The game puts any item there, shown small, so one drawing holds every item.
+- Your candle, cross, taper, ripidion and censer drawings stay as poses: they look better than a plain hold.
+- **To give an item:** pick it, tap a figure. The figure switches to hold and takes it. Removing the figure sets the item on the floor.
+- **Not allowed:** a gentle line, like "Only a priest holds the monstrance. Try the Sunday Priest!" or "That's too big to carry. Try the lantern!"
+
+| Kind | Items (checked against the diorama's pieces) | Who may hold |
+|---|---|---|
+| 🧺 Everyday | Path Lantern; small animals, shown smaller in the arms (lamb, pup, cat, rabbit, chicken, duck). New: harvest basket (on your checklist), flowers, bread | anyone |
+| 🕯️ Liturgical | New: beeswax taper and votive candle (on your checklist), processional cross, censer, ripidion | servers and clergy |
+| ✨ Most holy | Monstrance | priests only, and never under anyone |
+| Too big | Pew, altar, candle rack, sanctuary lamp, bell arch, well, trees, flower bed, wagon, horse, cow, goat, pig, goose | nobody |
+
+- Today the candle, cross, taper, censer and ripidion exist only inside your server and priest drawings, so they'd be new small pieces. They're props: I can make them, each on your Drawings checklist with a .vox, and your upload wins.
+- **Effort: medium** (the hand spot, fitting items to the hand, the who-may-hold list). **Art:** a hold pose for each body (below).
+
 #### Poses for each character
 
 The diorama's 16 characters use 10 bodies. Each pose is one file per body, named `<body>-<pose>`, in your marker colors.
@@ -115,24 +141,24 @@ The diorama's 16 characters use 10 bodies. Each pose is one file per body, named
 - **wave:** hello, for talking with bubbles
 - **reach:** both arms out: handshake, hug, giving
 - **peek:** hands over eyes, the seeker in hide and seek
-- **hold:** hands together in front, empty, so the monstrance can sit in them (later)
+- **hold:** hands in front, empty, with the hand marker voxel: holds any item (see Held items)
 
 | Body (file name) | Diorama characters | Already drawn | Poses to draw |
 |---|---|---|---|
-| Boy (`child`) | Parish Boy, Praying Boy | idle, walk, kneel | sit\*, wave, reach, peek |
-| Girl (`child-girl`) | Parish Girl, Praying Girl | idle, walk, kneel | sit\*, wave, reach, peek |
-| Bearded man (`man-beard`) | Parish Dad | idle, walk, kneel | sit, wave, reach, peek |
-| Woman (`woman`) | Parish Mom | idle, walk, kneel | sit\*, wave, reach, peek |
-| Grandfather (`grandfather`) | Grandfather | idle, walk | sit\*, wave, reach |
-| Grandmother (`grandmother`) | Grandmother | idle, walk | sit\*, wave, reach |
+| Boy (`child`) | Parish Boy, Praying Boy | idle, walk, kneel | sit\*, wave, reach, peek, hold |
+| Girl (`child-girl`) | Parish Girl, Praying Girl | idle, walk, kneel | sit\*, wave, reach, peek, hold |
+| Bearded man (`man-beard`) | Parish Dad | idle, walk, kneel | sit, wave, reach, peek, hold |
+| Woman (`woman`) | Parish Mom | idle, walk, kneel | sit\*, wave, reach, peek, hold |
+| Grandfather (`grandfather`) | Grandfather | idle, walk | sit\*, wave, reach, hold |
+| Grandmother (`grandmother`) | Grandmother | idle, walk | sit\*, wave, reach, hold |
 | Priest (`priest`) | Sunday Priest, Blessing Priest | bless, Mass idle and walk | sit, hold |
 | Eastern priest (`east-priest`) | Eastern Priest, Advent Priest | cense, phelonion idle and walk | sit, hold |
-| Server (`server`) | Candle, Cross and Taper Servers | idle, walk, candle, cross, light | sit, wave |
-| Eastern server (`east-server`) | Ripidion Server | ripidion, cross, light | sit |
+| Server (`server`) | Candle, Cross and Taper Servers | idle, walk, candle, cross, light | sit, wave, hold |
+| Eastern server (`east-server`) | Ripidion Server | ripidion, cross, light | sit, hold |
 
 \* Already on your Mass Usher checklist. That list has `man-sit`, but the diorama's dad is the bearded man, so he needs `man-beard-sit` (or he borrows `man-sit` and loses the beard while sitting). "Already drawn" is from the repo's Nov 30 art backup, so it may be behind.
 
-29 files in all, 5 of them already on your list. **Start with the 12:** wave, reach and peek for the boy, girl, bearded man and woman. When you're ready, they go on your Drawings checklist as a "Diorama poses" group.
+Hold is new for 8 bodies: everyone but the two priests, who had it already. 37 files in all, 5 of them already on your list. **Start with the 12:** wave, reach and peek for the boy, girl, bearded man and woman. **Then hold** for the priest (the monstrance) and the boy and girl (lambs and lanterns). When you're ready, they go on your Drawings checklist as a "Diorama poses" group.
 
 ## Suggested order
 
@@ -141,8 +167,9 @@ The diorama's 16 characters use 10 bodies. Each pose is one file per body, named
 3. Emoji bubbles.
 4. Bells for getting better, and the herd ribbon.
 5. Stacking: sit, ride, stand on.
-6. Poses, once you've drawn a few.
-7. If wanted: themed boxes, the ending, the priest holding the monstrance.
+6. Poses in the Mystery Box, once you've drawn a few.
+7. Held items, once a few hold poses exist.
+8. If wanted: themed boxes, the ending.
 
 Every step keeps the kid rules: read aloud, big targets, gentle "not there" lines, and new files on the trip-mode list.
 
@@ -155,3 +182,6 @@ Every step keeps the kid rules: read aloud, big targets, gentle "not there" line
 5. **Holy items:** monstrance, altar, sanctuary lamp, candle rack. Any others, like the altar cross?
 6. **Procession:** which part is the hard "matching" for your son? (In the code, a helper only fixes trouble on its own side of the road.) Or did he mean Saints Match?
 7. **Poses:** are wave, reach and peek the right first three?
+8. **Pose unlocks:** one pose for every outfit on that body (the plan), or each character separately?
+9. **Candles:** servers and clergy only, or anyone? (Everyone holds one at the Easter Vigil and Candlemas.)
+10. **Monstrance:** priests only, or St. Clare too (your drawing of her holds one) if saints come to the diorama?
