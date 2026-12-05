@@ -29,6 +29,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
       <canvas class="bt-gl" aria-hidden="true"></canvas>
       <div class="bt-window" aria-hidden="true"></div>
       <div class="rain" aria-hidden="true"></div>
+      <canvas class="rope-tops" aria-hidden="true"></canvas>
       <div class="lanes" data-lanes><canvas></canvas><div class="row-strip" data-row></div><div class="cue" data-cue></div></div>
       <div class="bells" data-bells></div>
       <div class="bt-ringer" data-ringer>${portrait ? `<img class="ringer-face" src="${portrait}" alt="">` : `<span class="mascot" aria-hidden="true">${ringer.icon}</span>`}</div>
@@ -48,8 +49,11 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
   const root = $(".bt-play"), lanes = $("[data-lanes]"), canvas = lanes.querySelector("canvas"), g = canvas.getContext("2d");
   const bellsEl = $("[data-bells]"), popsEl = $(".pops"), say = $(".say"), ringerEl = $("[data-ringer]"), bubble = $(".bt-bubble");
   const glCanvas = $(".bt-gl"), win = $(".bt-window"), probe = $(".safe-probe");
+  const topsC = $(".rope-tops"), gt = topsC.getContext("2d");
   let bells = [], els = new Map(), look = { names: false, color: true, pads: false }, revealed = new Set();
   let W = 0, H = 0, W0 = 0, H0 = 0, dpr = 1; // the screen's size, and the lanes'
+  let O = null, tops = [], reach = 0; // where the overlays sit; how far each rope runs above the lanes to meet its rope up in the tower
+  let cur = null, dirty = true; // what the lanes show now (null: just the ropes), and whether they need painting again
   let dip = 10; const pulled = new Map(), still = window.matchMedia?.("(prefers-reduced-motion: reduce)"); // a rope's pull: how far (px) and when, so the rope in the window comes down with its grip
 
   // ── the 3D tower ──
@@ -92,9 +96,10 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
     for (let i = 0; i < nv; i++) { const r = lm.col[i * 3]; shade[i] = r; groups[i] = r > 0 ? Math.round((lm.col[i * 3 + 2] / r) * 255) - 1 : 0; }
     const lightsGeo = geo(lm);
     grp.add(new THREE.Mesh(lightsGeo, matV));
+    const ropes = [];
     for (const r of S.ropes) {
-      const len = Math.max(0.5, r.y1 - r.y0), m = new THREE.Mesh(new THREE.BoxGeometry(0.35, len, 0.35), new THREE.MeshBasicMaterial({ color: take.rope }));
-      m.position.set(r.x, (r.y0 + r.y1) / 2, r.z); grp.add(m);
+      const len = Math.max(0.5, r.y1 - r.y0), m = new THREE.Mesh(new THREE.BoxGeometry(0.6, len, 0.6), new THREE.MeshBasicMaterial({ color: take.rope }));
+      m.position.set(r.x, (r.y0 + r.y1) / 2, r.z); grp.add(m); ropes.push(m);
     }
     if (theirs.house) {
       const G = theirs.houseGrid, hg = theirs.houseGeo ??= geo(B.meshGrid(G));
@@ -105,7 +110,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
         grp.add(m);
       }
     }
-    const c = { S, grp, lights: { geo: lightsGeo, groups, shade }, lit: -1 };
+    const c = { S, grp, ropes, lights: { geo: lightsGeo, groups, shade }, lit: -1 };
     cache.set(key, c);
     while (cache.size > 3) { const [k0, old] = cache.entries().next().value; cache.delete(k0); disposeGroup(old.grp); }
     return c;
@@ -204,7 +209,8 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
     const safeTop = probe.offsetHeight || 0, pv = H / (sideways ? B.clamp(Math.round(H / 6.4), 54, 84) : B.clamp(Math.round(H / 6), 100, 160));
     L = B.layout(take, W, H, { topV: sideways ? 0 : Math.ceil(safeTop / pv) });
     root.classList.toggle("sideways", sideways);
-    const O = B.overlayRects(L), place = (el, b) => Object.assign(el.style, { left: px(b.x), top: px(b.y), width: px(b.w), height: px(b.h) });
+    O = B.overlayRects(L);
+    const place = (el, b) => Object.assign(el.style, { left: px(b.x), top: px(b.y), width: px(b.w), height: px(b.h) });
     place(lanes, O.lanes); place(bellsEl, O.grips);
     dip = B.clamp(Math.round(O.grips.h * 0.22), 6, 14); // how far a rope comes down when it's pulled
     root.style.setProperty("--dip", px(dip));
@@ -237,6 +243,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
     const board = bells[0] === BOARD, n = board ? 1 : Math.max(1, bells.length || 3);
     const c = staticFor(n, board);
     if (built !== c) { if (built) scene.remove(built.grp); built = c; scene.add(c.grp); }
+    for (const m of c.ropes) m.visible = !look.pads; // the pads have no ropes
     paintLights(c, lit);
     hangBells3d();
     const key = `${W}x${H}`;
@@ -255,8 +262,22 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
     dpr = Math.min(2, window.devicePixelRatio || 1); W0 = r.width; H0 = r.height;
     canvas.width = Math.round(W0 * dpr); canvas.height = Math.round(H0 * dpr);
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // the ropes up in the tower stop at the belfry floor; a strip just above the lanes joins each one to its rope in the lanes
+    tops = []; reach = 0;
+    if (R && built && O && ropesShow()) {
+      tops = built.S.ropes.map((rp) => Math.max(0, O.lanes.y - B.proj(L, rp.x, rp.y0, rp.z)[1]));
+      reach = Math.ceil(Math.max(0, ...tops)) + 1;
+    }
+    topsC.hidden = reach < 3;
+    if (!topsC.hidden) {
+      Object.assign(topsC.style, { left: px(O.lanes.x), top: px(O.lanes.y - reach), width: px(O.lanes.w), height: px(reach) });
+      topsC.width = Math.round(O.lanes.w * dpr); topsC.height = Math.round(reach * dpr);
+      gt.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
     $("[data-turn]").hidden = !(bells.length > 8 && W < H && W < 600);
+    dirty = true;
   };
+  const ropesShow = () => bells.length > 0 && bells[0] !== BOARD && !look.pads;
   const lro = new ResizeObserver(fit); lro.observe(lanes);
 
   // one frame: swings, glows and doves
@@ -264,6 +285,8 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
   const frame = (ms) => {
     if (!glCanvas.isConnected) { destroy(); return; } // the finish screen took its place
     raf = requestAnimationFrame(frame);
+    if (!cur && (dirty || pulled.size)) paint(null); // between the timed parts, the ropes still come down when pulled
+    if (!R) return;
     const t = ms / 1000;
     for (const s of bellState.values()) {
       const e = t - s.t0;
@@ -285,7 +308,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
     }
     if (R && L) R.render(scene, camera);
   };
-  if (R) raf = requestAnimationFrame(frame);
+  raf = requestAnimationFrame(frame);
 
   // his props, when he has uploaded some
   loadProps().then((p) => {
@@ -301,6 +324,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
   // ── the bells' grips along the window's bottom ──
   function hang(list, opts = {}) {
     bells = list.slice().sort((a, b) => a - b);
+    pulled.clear();
     look = { names: !!opts.names, reveal: opts.names === "reveal", color: opts.color !== false, soft: !!opts.soft, pads: !!opts.pads };
     if (!look.reveal) revealed = new Set();
     root.dataset.n = bells.length;
@@ -331,7 +355,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
   const swing = (d, cls = "swing") => {
     const s = bellState.get(d);
     if (s) { s.t0 = performance.now() / 1000; s.amp = cls === "swing-soft" ? 0.18 : 0.42; }
-    if (!still?.matches) pulled.set(d, { t0: performance.now() / 1000, k: cls === "swing-soft" ? 0.45 : 1 });
+    if (!still?.matches && ropesShow()) pulled.set(d, { t0: performance.now() / 1000, k: cls === "swing-soft" ? 0.45 : 1 });
     const b = els.get(d); if (!b) return;
     b.classList.remove("swing", "swing-soft"); void b.offsetWidth; b.classList.add(cls);
   };
@@ -415,20 +439,30 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
   const row = (html) => { $("[data-row]").innerHTML = html ?? ""; };
 
   // ── the lanes: one drawing per frame ──
-  function draw(f) {
+  function draw(f) { cur = f ?? null; paint(cur); }
+  function paint(f) {
     const W = W0, H = H0;
+    dirty = false;
     g.clearRect(0, 0, W, H);
     lanes.dataset.cols = f && ["ropes", "board", "hold"].includes(f.style) ? "1" : "";
+    for (const d of [...pulled.keys()]) pullOf(d); // drop the pulls that are over
+    // every rope runs from its bell down to its grip, whatever the lanes show over it
+    const n = bells.length, cw = W / n, ropes = ropesShow();
+    if (!topsC.hidden) gt.clearRect(0, 0, W, reach);
+    if (ropes) for (let i = 0; i < n; i++) {
+      const x = cw * (i + 0.5), off = pullOf(bells[i]);
+      drawRope(g, x, 0, H, 0, off);
+      if (!topsC.hidden && tops[i] !== undefined) drawRope(gt, x, reach - tops[i] - 1, reach, reach, off);
+    }
     if (!f) return;
     if (f.style === "staff" || f.style === "color" || f.style === "ink") return drawStaff(f);
-    const n = bells.length, cw = W / n, hitY = H - 10;
+    const hitY = H - 10;
     const look = Math.max(1.3, f.look);
-    // ropes (or the board's lane, or the pads' lanes); their grips, each in its bell's color, hang just below, on the window's sill
+    // the board's lane, or the pads' lanes; the ropes' grips, each in its bell's color, hang just below, on the window's sill
     for (let i = 0; i < n; i++) {
       const x = cw * (i + 0.5);
       if (f.style === "board") { g.fillStyle = "rgb(255 230 190 / .1)"; g.fillRect(x - cw * 0.3, 0, cw * 0.6, H); continue; }
       if (f.style === "hold") { g.fillStyle = "rgb(255 255 255 / .07)"; g.fillRect(i * cw + 3, 0, cw - 6, H); continue; }
-      drawRope(x, H, pullOf(bells[i]));
     }
     if (f.staff === "faint") drawFaintStaff();
     g.strokeStyle = "rgb(255 255 255 / .6)"; g.lineWidth = 2; g.beginPath(); g.moveTo(0, hitY); g.lineTo(W, hitY); g.stroke();
@@ -453,12 +487,14 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
     if (f.glowAhead) clearGlow("ahead");
     if (f.glowAhead) for (const nt of f.notes) if (!nt.state && !nt.grace && nt.t - f.time < f.beat * 1.2 && nt.t - f.time > 0) glow(nt.d, true, "ahead");
   }
-  // a rope: plain with darker twists every few pixels; pulled, the twists slide down with its grip and back up
-  function drawRope(x, H, off) {
-    g.strokeStyle = "rgb(226 204 160 / .85)"; g.lineWidth = 4; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, H); g.stroke();
-    g.strokeStyle = "rgb(150 120 72 / .8)"; g.lineWidth = 1.5; g.beginPath();
-    for (let y = (off % 7) - 7; y < H; y += 7) { g.moveTo(x - 2, y + 1.5); g.lineTo(x + 2, y - 1.5); }
-    g.stroke();
+  // a rope from y0 to y1: plain with darker twists every few pixels; pulled, the twists slide down with its grip and back up.
+  // base is where the lanes' top is on this canvas, so the twists line up across the two canvases
+  function drawRope(c, x, y0, y1, base, off) {
+    c.strokeStyle = "rgb(226 204 160 / .9)"; c.lineWidth = 4; c.beginPath(); c.moveTo(x, y0); c.lineTo(x, y1); c.stroke();
+    c.save(); c.beginPath(); c.rect(x - 3, y0, 6, y1 - y0); c.clip();
+    c.strokeStyle = "rgb(150 120 72 / .8)"; c.lineWidth = 1.5; c.beginPath();
+    for (let y = y0 + ((((base + off - y0) % 7) + 7) % 7) - 7; y < y1 + 7; y += 7) { c.moveTo(x - 2, y + 1.5); c.lineTo(x + 2, y - 1.5); }
+    c.stroke(); c.restore();
   }
   // the grip's pull in the CSS (app.css @keyframes pull): down to the dip, a little bounce up, then still
   function pullOf(d) {
@@ -499,7 +535,17 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
     const yOf = (d) => bottom - staffPos(d) * (s / 2);
     const hi = Math.max(...ds), lo = Math.min(...ds);
     const playX = 74, look = Math.max(2, f.look * 1.25), right = W - 12;
-    g.fillStyle = ink ? "rgb(255 250 238 / .96)" : "rgb(255 250 238 / .92)"; roundRect(2, 2, W - 4, H - 4, 12); g.fill();
+    // the paper is only as tall as the staff, a little above the middle, so the ropes show above and below it
+    const tall = (topPos - botPos) * (s / 2) + 4, oy = Math.max(0, (H - tall - 4) * 0.42);
+    g.save(); g.translate(0, oy);
+    g.fillStyle = ink ? "rgb(255 250 238 / .96)" : "rgb(255 250 238 / .93)"; roundRect(2, 2, W - 4, tall, 12); g.fill();
+    // the ropes still show faintly through the paper, under the staff lines and the notes
+    if (ropesShow()) {
+      const cw = W / bells.length;
+      g.strokeStyle = "rgb(226 204 160 / .5)"; g.lineWidth = 4; g.beginPath();
+      for (let i = 0; i < bells.length; i++) { g.moveTo(cw * (i + 0.5), 2); g.lineTo(cw * (i + 0.5), 2 + tall); }
+      g.stroke();
+    }
     g.strokeStyle = INK; g.lineWidth = 1.4;
     for (let k = 0; k < 5; k++) { const y = bottom - k * s; g.beginPath(); g.moveTo(14, y); g.lineTo(W - 14, y); g.stroke(); }
     // the "do" tag: where do sits on this staff
@@ -528,6 +574,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
       }
       g.globalAlpha = 1;
     }
+    g.restore();
   }
 
   function destroy() {

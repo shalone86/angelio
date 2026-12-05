@@ -44,6 +44,24 @@ for (const id of TOWER_IDS) {
   });
 }
 
+// Each rope in the tower comes down right over its lane, and stops just above the lanes:
+// the page draws the short bit between, so every rope runs whole from its bell to its grip.
+test("every rope in the tower lines up with its lane and ends just above it", () => {
+  for (const id of TOWER_IDS) for (const [W, H] of [...UPRIGHT, ...SIDEWAYS]) {
+    const L = layout(TOWERS[id], W, H, { topV: 2 }), O = overlayRects(L);
+    for (const n of [1, 3, 8, 12]) {
+      const S = buildScene(L, n, { town: false }), cw = O.lanes.w / n;
+      assert.equal(S.ropes.length, n);
+      for (const r of S.ropes) {
+        const [x0, y0] = proj(L, r.x, r.y0, r.z), [x1] = proj(L, r.x, r.y1, r.z), lane = O.lanes.x + cw * (r.i + 0.5);
+        assert.ok(Math.abs(x0 - lane) < 1.5 && Math.abs(x1 - lane) < 1.5, `${id} ${W}x${H} n=${n}: rope ${r.i} is off its lane`);
+        const gap = O.lanes.y - y0;
+        assert.ok(gap > -6 && gap < 60, `${id} ${W}x${H} n=${n}: rope ${r.i} ends ${Math.round(gap)}px above the lanes`);
+      }
+    }
+  }
+});
+
 test("each floor rings in its own tower", () => {
   assert.equal(towerFor("carillon"), "clock");
   assert.equal(towerFor("eastern", { christmas: true, hour: 22 }), "eastern");
