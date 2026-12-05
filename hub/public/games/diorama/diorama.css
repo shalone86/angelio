@@ -147,7 +147,17 @@ button, a { font: inherit; color: inherit; }
 }
 .sel-bar[hidden] { display: none; }
 .sel-name { font: 800 1rem "Baloo 2", Nunito, sans-serif; padding: 0 4px; white-space: nowrap; }
-.sel-btns { display: flex; gap: 6px; }
+.sel-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.sel-btns button[hidden] { display: none; }
+/* Emoji a figure can say: 12 big buttons */
+.emoji-tray { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; width: 100%; }
+.emoji-tray[hidden] { display: none; }
+.emoji-tray button {
+  min-height: 48px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--soft);
+  font-size: 1.6rem; line-height: 1; cursor: pointer;
+}
+.emoji-tray button[aria-pressed="true"] { border-color: var(--teal); box-shadow: 0 0 0 3px rgb(22 163 116 / .25); }
+@media (max-width: 420px) { .emoji-tray { grid-template-columns: repeat(5, 1fr); } }
 .sel-btns button {
   min-height: 38px; padding: 5px 10px; border-radius: 12px; border: 1.5px solid var(--border);
   background: var(--soft); font-weight: 800; font-size: .86rem; cursor: pointer;
@@ -307,6 +317,26 @@ button, a { font: inherit; color: inherit; }
 }
 .world-card b { font: 800 .95rem/1.15 "Baloo 2", Nunito, sans-serif; }
 .world-card small { font-size: .78rem; color: var(--muted); font-weight: 700; }
+/* Prize boxes: Mystery Box and Stage Box side by side */
+.box-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 6px 0 14px; }
+.box-card {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 10px; min-height: 170px;
+  border-radius: 20px; border: 2px solid var(--border); background: var(--card); cursor: pointer;
+  box-shadow: 0 4px 0 var(--border); transition: transform .08s; color: inherit; font: inherit;
+}
+.box-card:active { transform: translateY(3px); box-shadow: none; }
+.box-card.ready { border-color: var(--gold-dark); box-shadow: 0 4px 0 var(--gold-dark); }
+.box-card.stage.ready { border-color: #2a6db3; box-shadow: 0 4px 0 #2a6db3; }
+.box-card[disabled] { opacity: .6; cursor: default; }
+.box-emoji { font-size: 3rem; line-height: 1.1; }
+.box-card b { font: 800 1.1rem/1.15 "Baloo 2", Nunito, sans-serif; }
+.box-card small { font-size: .8rem; color: var(--muted); font-weight: 700; }
+.box-price { margin-top: auto; padding: 4px 12px; border-radius: 99px; background: var(--soft); font-weight: 900; font-size: .9rem; }
+.box-card.ready .box-price { background: var(--gold); color: var(--on-gold); }
+.stage-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 6px 0 12px; text-align: left; }
+.stage-card[aria-pressed="true"] { border-color: var(--teal); box-shadow: 0 0 0 4px rgb(22 163 116 / .3); }
+.prize-cta[hidden] { display: none; }
+.pose-reveal { font-size: 5rem; line-height: 220px; text-align: center; }
 .rarity-tag {
   display: inline-block; padding: 3px 12px; border-radius: 99px; font-weight: 900; font-size: .82rem;
   letter-spacing: .04em; background: #e8fbf4; color: #0c6b49;
@@ -365,6 +395,8 @@ button, a { font: inherit; color: inherit; }
   .rarity-tag.rare { background: #4f3a0c; color: #ffe07d; }
   .world-card.locked { opacity: .92; background: #16243b; }
   .world-chip { background: rgb(15 28 51 / .88); color: #eaf3ff; }
+  .emoji-tray button { background: #253a5c; }
+  .box-price { background: #253a5c; color: #eaf3ff; }
 }
 @media (prefers-reduced-motion: reduce) {
   .prize-top-btn.ready, .sunburst, .gift-crate { animation: none; }

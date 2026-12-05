@@ -52,34 +52,34 @@ test("two devices: earn, spend, sync twice both ways → identical, balance righ
   assert.equal(applyPendingSync(B), false, "applied once");
   assert.equal(activeKid(B).grade, "2"); assert.equal(activeKid(B).name, "Mia on the iPad");
 
-  // both offline: A earns 30 more and a better score; B opens a prize box (spends 100) and plays s2 again
+  // both offline: A earns 30 more and a better score; B opens a prize box (a late one: spends 75) and plays s2 again
   awardBells(30, A);
   A.setItem("grammar:v1", save({ s1: { plays: 3, done: 3, stars: 3 } }));
   globalThis.localStorage = B;
   try {
-    const spend = openPrizeBox(loadBells(B), { ...loadDiorama(B), welcomeClaimed: true, opened: 5 }, () => 0.5);
+    const spend = openPrizeBox(loadBells(B), { ...loadDiorama(B), welcomeClaimed: true, opened: 19 }, () => 0.5);
     assert.equal(spend.ok, true);
     B.setItem("angelio:bells", JSON.stringify(spend.bells));
   } finally { delete globalThis.localStorage; }
-  assert.equal(bellsOf(B), 25);
+  assert.equal(bellsOf(B), 50);
   B.setItem("grammar:v1", save({ s1: { plays: 2, done: 2, stars: 3 }, s2: { plays: 4, done: 4, stars: 3 } }));
   offlineB.on = true;
   assert.deepEqual(await syncNow(null, { store: B, fetch: fb, sleep }), { ok: false, offline: true });
-  assert.equal(bellsOf(B), 25, "offline changes nothing");
+  assert.equal(bellsOf(B), 50, "offline changes nothing");
   offlineB.on = false;
 
   for (let i = 0; i < 2; i++) {
     for (const [s, f] of [[A, fa], [B, fb]]) { assert.equal((await syncNow(null, { store: s, fetch: f, sleep })).ok, true); applyPendingSync(s); }
   }
-  // 100 + 25 + 30 earned, 100 spent
-  for (const s of [A, B]) { assert.equal(bellsOf(s), 55); assert.equal(level(s, "s1").plays, 3); assert.equal(level(s, "s2").stars, 3); }
+  // 100 + 25 + 30 earned, 75 spent
+  for (const s of [A, B]) { assert.equal(bellsOf(s), 80); assert.equal(level(s, "s1").plays, 3); assert.equal(level(s, "s2").stars, 3); }
   for (const k of ["grammar:v1", "angelio:bells", "angelio:stickers"]) assert.equal(A.getItem(k), B.getItem(k), k);
   assert.deepEqual(Object.keys(JSON.parse(A.getItem("angelio:stickers"))).sort(), ["grammar/s1", "grammar/s2"]);
   assert.equal(JSON.parse(A.getItem("angelio:bells")).earned, 155);
   // syncing again changes nothing, and the bells don't grow
   const before = A.getItem("angelio:bells");
   for (let i = 0; i < 3; i++) { await syncNow(null, { store: A, fetch: fa, sleep }); await syncNow(null, { store: B, fetch: fb, sleep }); applyPendingSync(A); applyPendingSync(B); }
-  assert.equal(A.getItem("angelio:bells"), before); assert.equal(bellsOf(B), 55);
+  assert.equal(A.getItem("angelio:bells"), before); assert.equal(bellsOf(B), 80);
   // the kid's name never left either device, and no device key travelled
   assert.ok(!sent.some((b) => /Mia/.test(b)));
   assert.ok(!sent.some((b) => /angelio:(voice|code|device|sync)/.test(b)));
