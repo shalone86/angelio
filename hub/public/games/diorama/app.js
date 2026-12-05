@@ -309,6 +309,8 @@ function renderTopBar() {
     </button>`;
   }).join("");
   $("#worlds-count").textContent = `${diorama.unlockedBases.length}/${bases.length}`;
+  const here = baseById(diorama.base, bases) ?? bases[0];
+  $("#world-name").textContent = `${here.emoji} ${here.short ?? here.name}`;
 
   if (DEMO) {
     $("#demo-bar").hidden = false;
@@ -335,6 +337,7 @@ function renderTopBar() {
 
   $("#sound-btn").textContent = soundOn ? "🔊" : "🔇";
   $("#sound-btn").setAttribute("aria-pressed", String(soundOn));
+  $("#more-sound").textContent = soundOn ? "🔊 Sound on" : "🔇 Sound off";
 }
 
 function renderBoard(popUid = null) {
@@ -734,12 +737,14 @@ $("#shelf").addEventListener("click", (e) => {
     movingUid = null;
     selectedUid = null;
     sfx.pop();
+    closeSheets();
     renderShelf();
     syncSelectionUi();
     return;
   }
   if (e.target.closest("[data-locked]")) {
     sfx.rotate();
+    closeSheets();
     openPrizeModal();
   }
 });
@@ -788,6 +793,11 @@ $("#sel-bar").addEventListener("click", (e) => {
     } else {
       say("There's no room to set it down.");
     }
+  } else if (act === "done") {
+    selectedUid = null;
+    movingUid = null;
+    sfx.rotate();
+    syncSelectionUi();
   } else if (act === "remove") {
     const r = removePiece(diorama, diorama.base, selectedUid, bases);
     if (r.ok) {
@@ -810,7 +820,7 @@ $("#hint-cancel").onclick = () => {
   syncSelectionUi();
 };
 
-$("#clear-btn").onclick = () => {
+function clearScene() {
   if (!currentItems().length) return;
   const info = baseById(diorama.base, bases);
   if (!confirm(`Clear all figurines from ${info?.name ?? "this scene"}? Your unlocked collection stays saved.`)) return;
@@ -824,18 +834,48 @@ $("#clear-btn").onclick = () => {
     renderBoard();
     renderShelf();
   }
-};
+}
+$("#clear-btn").onclick = clearScene;
 
 $("#cam-in").onclick = () => { scene.zoomBy(-18); sfx.rotate(); };
 $("#cam-out").onclick = () => { scene.zoomBy(18); sfx.rotate(); };
-$("#cam-reset").onclick = () => { scene.resetCamera(); sfx.rotate(); };
+const resetView = () => { scene.resetCamera(); sfx.rotate(); };
+$("#cam-reset").onclick = resetView;
 
-$("#sound-btn").onclick = () => {
+function toggleSound() {
   soundOn = !soundOn;
   try { localStorage.setItem("angelio:world-sound", soundOn ? "on" : "off"); } catch { /* ignore */ }
   if (!soundOn) try { speechSynthesis.cancel(); voiceAudio?.pause(); } catch { /* ignore */ }
   renderTopBar();
-};
+}
+$("#sound-btn").onclick = toggleSound;
+
+// ───────── Phones: the figurines and More drawers ─────────
+// The "Corners" phone layout (diorama.css, PHONE_QUERY) keeps the shelf and the little buttons in drawers.
+// On tablets and computers these classes change nothing: the shelf is always out and the drawers never show.
+export const PHONE_QUERY = "(max-width: 599px), (max-height: 499px)";
+const isPhone = () => typeof matchMedia === "function" && matchMedia(PHONE_QUERY).matches;
+function openSheet(which) {
+  document.body.classList.toggle("sheet-open", which === "shelf");
+  document.body.classList.toggle("more-open", which === "more");
+  sfx.pop();
+}
+function closeSheets() {
+  document.body.classList.remove("sheet-open", "more-open");
+}
+$("#fig-btn").onclick = () => openSheet("shelf");
+$("#more-btn").onclick = () => openSheet("more");
+$("#world-pill").onclick = openWorldsModal;
+for (const b of document.querySelectorAll("[data-close-sheet]")) b.addEventListener("click", closeSheets);
+$("#more-sheet").addEventListener("click", (e) => {
+  const what = e.target.closest("[data-more]")?.dataset.more;
+  if (!what) return;
+  if (what === "sound") return toggleSound();
+  closeSheets();
+  if (what === "help") toggleHelp();
+  else if (what === "reset") resetView();
+  else if (what === "clear") clearScene();
+});
 
 $("#prize-btn").onclick = () => openPrizeModal();
 $("#prize-close").onclick = closePrizeModal;
@@ -850,6 +890,7 @@ addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     if (!$("#prize-modal").hidden) closePrizeModal();
     if (!$("#worlds-modal").hidden) closeWorldsModal();
+    closeSheets();
   }
 });
 
@@ -859,6 +900,12 @@ const tour = createTour({
   getState: () => ({ placingId, selectedUid, hops, count: currentItems().length }),
   targets: (id) => {
     if (id === "pick") {
+      // Phones: point at the Figurines button until the drawer is open.
+      if (isPhone() && !document.body.classList.contains("sheet-open")) {
+        const r = $("#fig-btn").getBoundingClientRect();
+        if (!r.width) return null; // a figure's menu is up: the button steps aside
+        return { x: r.left + r.width / 2, y: r.top + r.height * 0.55 };
+      }
       const card = $('.piece-card[data-piece="parish-boy"]') ?? $(".piece-card[data-piece]");
       if (!card) return null;
       card.scrollIntoView({ block: "nearest" });
@@ -892,7 +939,8 @@ const tour = createTour({
     if (!diorama.tourSeen) diorama = save({ ...diorama, tourSeen: true });
   },
 });
-$("#help-btn").onclick = () => { sfx.pop(); if (tour.isActive()) tour.stop(); else tour.start(); };
+function toggleHelp() { sfx.pop(); if (tour.isActive()) tour.stop(); else tour.start(); }
+$("#help-btn").onclick = toggleHelp;
 
 // ───────── Boot ─────────
 renderTopBar();
