@@ -187,7 +187,7 @@ function viewPlay(stageId) {
     const score = Math.round(g.score);
     const stars = starsFor(g);
     const next = STAGES[si + 1];
-    let newBest, bestLine, opens = !daily && next && isOpen(si + 1, (s) => (s.id === stage.id ? Math.max(stars, starsOf(s)) : starsOf(s)));
+    let newBest, beatBest = false, bestLine, opens = !daily && next && isOpen(si + 1, (s) => (s.id === stage.id ? Math.max(stars, starsOf(s)) : starsOf(s)));
     if (daily) {
       const dr = S.saveDaily(dateKey, score, stars);
       newBest = dr.newBest;
@@ -197,6 +197,7 @@ function viewPlay(stageId) {
       const old = S.settings()[bk] || 0;
       const best = Math.max(old, score);
       newBest = score > old;
+      beatBest = newBest && old > 0; // bonus bells only for beating a best you had
       S.setSetting(bk, best);
       bestLine = `<p class="final-score">You scored <b>${score}</b>${newBest ? " · a new best!" : ` · best: ${best}`}</p>`;
     }
@@ -205,6 +206,7 @@ function viewPlay(stageId) {
       stars,
       mistakes: g.wrong,
       byStars: true,
+      newBest: beatBest,
       title: daily ? (newBest ? "New daily best!" : "Today's Challenge!") : newBest ? "A new best!" : stage.endless ? "What a harvest!" : stage.vigil ? "Dawn is here!" : "Harvest blessed!",
       done: `You scored ${score}.`,
       again: daily ? "#/play/daily" : `#/play/${stage.id}`,

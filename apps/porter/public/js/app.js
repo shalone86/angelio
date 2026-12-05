@@ -369,7 +369,7 @@ function viewPlay(stageId) {
       await new Promise((r) => setTimeout(r, 3800));
       if (!alive) return;
       const score = Math.round(g.score), stars = starsFor(g), next = STAGES[si + 1];
-      let newBest, bestLine, opens = !daily && next && !next.endless && Math.max(stars, starsOf(stage)) >= 2;
+      let newBest, beatBest = false, bestLine, opens = !daily && next && !next.endless && Math.max(stars, starsOf(stage)) >= 2;
       if (daily) {
         const dr = S.saveDaily(dateKey, score, stars);
         newBest = dr.newBest;
@@ -378,12 +378,13 @@ function viewPlay(stageId) {
         const old = S.settings()[bestKey(stage)] || 0;
         const best = Math.max(old, score);
         newBest = score > old;
+        beatBest = newBest && old > 0; // bonus bells only for beating a best you had
         S.setSetting(bestKey(stage), best);
         bestLine = `<p class="final-score">You scored <b>${score}</b>${newBest ? " · a new best!" : ` · your best: ${best}`}</p>`;
       }
       cancelAnimationFrame(raf); gate.dispose(); gate = null; stopListeners();
       document.body.classList.remove("porter-game");
-      showFinish(app, { id: daily ? `daily-${dateKey}` : progressId(stage), stars, mistakes: g.wrong, byStars: true,
+      showFinish(app, { id: daily ? `daily-${dateKey}` : progressId(stage), stars, mistakes: g.wrong, byStars: true, newBest: beatBest,
         title: daily ? (newBest ? "New daily best!" : "Today's Challenge!") : newBest ? "A new best!" : stage.endless ? "What a feast day!" : "The gate is kept!",
         done: `You scored ${score}.`, again: daily ? "#/play/daily" : `#/play/${stage.id}`, onAgain: route, next: opens ? { href: `#/play/${next.id}`, label: `${next.icon} ${next.name}` } : null });
       const fresh = PORTERS.filter((p) => porterOpen(p, starsFor2) && !unlockedBefore.has(p.id));
