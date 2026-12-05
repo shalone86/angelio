@@ -1,0 +1,83 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { HYMNS, WAITING, hymnById, inSeason, syllables, wordsOf, notesOf } from "../public/js/hymns.js";
+import { parseLine, parseNote, tokenOf, LOW, HIGH, staffPos, ledgers, bellsOf } from "../public/js/notes.js";
+
+test("notes read and write the same way", () => {
+  for (let d = LOW; d <= HIGH; d++) assert.equal(parseNote(tokenOf(d)), d);
+  assert.equal(parseNote("sol,"), -3);
+  assert.equal(parseNote("do'"), 7);
+  assert.equal(parseNote("bong"), null);
+  assert.deepEqual(parseLine("do re:2 - mi:.5"), [{ d: 0, beats: 1 }, { d: 1, beats: 2 }, { d: null, beats: 1 }, { d: 2, beats: 0.5 }]);
+  assert.throws(() => parseLine("do:0"));
+  assert.throws(() => parseLine("doo"));
+  assert.deepEqual(ledgers(0), [-2]); // do sits on a ledger line below the staff
+  assert.deepEqual(ledgers(2), []); // mi is the bottom line
+  assert.equal(staffPos(2), 0);
+  assert.deepEqual(bellsOf([{ d: 4 }, { d: null }, { d: 0 }, { d: 4 }]), [0, 4]);
+});
+
+test("every hymn has an id, a title, a credit and a speed, and ids are unique", () => {
+  const ids = HYMNS.map((h) => h.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const h of HYMNS) {
+    assert.ok(h.id && h.title && h.credit, h.id);
+    assert.ok(h.bpm >= 50 && h.bpm <= 180, `${h.id} bpm`);
+  }
+});
+
+test("every line parses, stays on the Carillon's bells and has words for the sing-along", () => {
+  for (const h of HYMNS) {
+    for (const [i, line] of h.lines.entries()) {
+      const where = `${h.id} line ${i + 1}`;
+      const notes = parseLine(line.n);
+      assert.ok(notes.length, where);
+      for (const n of notes) if (n.d !== null) assert.ok(n.d >= LOW && n.d <= HIGH, `${where}: ${n.d} is off the bells`);
+      assert.ok(line.w || line.t, `${where} has no words`);
+      if (line.w) assert.equal(syllables(line).length, notes.length, `${where}: one syllable (or _) per note`);
+    }
+  }
+});
+
+test("the Westminster changes are four notes each, on the clock's bells", () => {
+  const w = hymnById("westminster");
+  assert.equal(w.changes.length, 5);
+  for (const c of w.changes) {
+    const notes = parseLine(c);
+    assert.equal(notes.length, 4, c);
+    for (const n of notes) assert.ok([0, 3, 4, 5].includes(n.d), c);
+  }
+});
+
+test("syllables join into words, and a held note stays with its word", () => {
+  const line = { w: "Si- _ lent night," };
+  assert.deepEqual(wordsOf(line), [{ text: "Silent", from: 0, to: 2 }, { text: "night,", from: 3, to: 3 }]);
+  assert.deepEqual(wordsOf({ w: "Christ _ is ri- sen!" }).map((w) => w.text), ["Christ", "is", "risen!"]);
+  assert.deepEqual(wordsOf({ t: "(ah)" }), [{ text: "(ah)", from: 0, to: Infinity }]);
+  const joy = wordsOf(hymnById("joyful").lines[0]).map((w) => w.text).join(" ");
+  assert.equal(joy, "Joyful, joyful, we adore Thee, God of glory, Lord of love;");
+});
+
+test("notesOf keeps each note's line and place", () => {
+  const h = hymnById("old-hundredth");
+  const all = notesOf(h);
+  assert.equal(all.length, h.lines.reduce((s, l) => s + parseLine(l.n).length, 0));
+  const second = notesOf(h, [1]);
+  assert.ok(second.every((n) => n.line === 1));
+  assert.deepEqual(second.map((n) => n.at), second.map((_, i) => i));
+});
+
+test("seasons: Silent Night only at Christmas, Christ Is Risen only at Pascha, the rest all year", () => {
+  assert.ok(inSeason(hymnById("silent-night"), "christmas"));
+  assert.ok(inSeason(hymnById("silent-night"), ["advent", "christmas"]));
+  assert.ok(!inSeason(hymnById("silent-night"), ["ordinary"]));
+  assert.ok(inSeason(hymnById("christ-risen"), ["easter", "pascha"]));
+  assert.ok(!inSeason(hymnById("christ-risen"), "lent"));
+  assert.ok(inSeason(hymnById("holy"), []));
+  assert.ok(hymnById("christ-risen").eastern);
+});
+
+test("the tunes still waiting for a check are listed for the grown-ups", () => {
+  assert.ok(WAITING.length > 0);
+  for (const w of WAITING) assert.ok(!HYMNS.some((h) => h.title === w), `${w} is both waiting and ringing`);
+});

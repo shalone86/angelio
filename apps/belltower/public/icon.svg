@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2f63"/><stop offset=".62" stop-color="#6a4b7c"/><stop offset="1" stop-color="#f2b277"/></linearGradient>
+    <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a1c"/><stop offset=".35" stop-color="#e7b45a"/><stop offset=".6" stop-color="#c58a32"/><stop offset="1" stop-color="#7a4e18"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#sky)"/>
+  <rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="#ffd45c" stroke-width="10" opacity=".45"/>
+  <!-- the beam the bell hangs from -->
+  <rect x="120" y="92" width="272" height="34" rx="10" fill="#5a3d22"/>
+  <rect x="236" y="112" width="40" height="40" rx="8" fill="#3a2614"/>
+  <!-- the bell -->
+  <path d="M256 140c18 0 30 10 30 24v8c58 12 86 62 90 134 4 66 18 98 50 120v22H86v-22c32-22 46-54 50-120 4-72 32-122 90-134v-8c0-14 12-24 30-24z" fill="url(#bronze)" stroke="#4a2f10" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M100 430h312" stroke="#ffe7a8" stroke-width="10" opacity=".55"/>
+  <path d="M196 222c-14 30-20 80-20 128" stroke="#fff3c9" stroke-width="16" stroke-linecap="round" fill="none" opacity=".5"/>
+  <circle cx="256" cy="466" r="22" fill="#4a2f10"/>
+  <!-- the ring: sound waves -->
+  <path d="M424 246c22 26 22 70 0 96M452 218c36 42 36 110 0 152" stroke="#ffd45c" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M88 246c-22 26-22 70 0 96M60 218c-36 42-36 110 0 152" stroke="#ffd45c" stroke-width="12" stroke-linecap="round" fill="none"/>
+</svg>
