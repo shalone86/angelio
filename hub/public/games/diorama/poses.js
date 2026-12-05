@@ -116,7 +116,8 @@ export function poseRewards(state, models = {}) {
   const out = [];
   for (const body of bodies) {
     const have = new Set([...broughtPoses(body, state?.unlocked), ...(state?.poses?.[body] ?? [])]);
-    for (const pose of SHEET_POSES) if (pose !== "stand" && !have.has(pose) && poseModel(body, pose, models)) out.push({ body, pose });
+    // Standing too: Parish Mom kneels, so standing up is new for her.
+    for (const pose of SHEET_POSES) if (!have.has(pose) && poseModel(body, pose, models)) out.push({ body, pose });
   }
   return out;
 }

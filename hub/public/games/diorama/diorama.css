@@ -138,10 +138,12 @@ button, a { font: inherit; color: inherit; }
 }
 .cam-btn:active { transform: translateY(2px); }
 
+/* The figure's menu: a short bar along the bottom of the stage. Pinned to both sides (not left: 50%), so on a phone
+   it can use the whole width and stays one or two rows instead of squeezing into a tall box over the board. */
 .sel-bar {
-  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
-  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
-  max-width: min(94%, 520px); padding: 7px 12px; border-radius: 20px;
+  position: absolute; left: 8px; right: 8px; bottom: 10px; margin: 0 auto; width: fit-content;
+  display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; justify-content: center;
+  max-width: 520px; padding: 7px 12px; border-radius: 20px;
   background: rgb(255 255 255 / .96); border: 2px solid var(--gold-dark);
   box-shadow: 0 6px 18px rgb(24 49 83 / .2); z-index: 4;
 }
@@ -158,6 +160,12 @@ button, a { font: inherit; color: inherit; }
 }
 .emoji-tray button[aria-pressed="true"] { border-color: var(--teal); box-shadow: 0 0 0 3px rgb(22 163 116 / .25); }
 @media (max-width: 420px) { .emoji-tray { grid-template-columns: repeat(5, 1fr); } }
+@media (max-width: 480px) {
+  .sel-bar { padding: 6px 8px; border-radius: 16px; }
+  .sel-name { width: 100%; text-align: center; font-size: .92rem; line-height: 1.1; }
+  .sel-btns { gap: 5px; }
+  .sel-btns button { padding: 5px 8px; }
+}
 .sel-btns button {
   min-height: 38px; padding: 5px 10px; border-radius: 12px; border: 1.5px solid var(--border);
   background: var(--soft); font-weight: 800; font-size: .86rem; cursor: pointer;

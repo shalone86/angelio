@@ -243,7 +243,9 @@ test("poses come from her figures, or from the Mystery Box once he has drawn the
   const models = { "child-poses": sheet([0, 3, 5, 7]), "server-candle-idle": {} };
   const state = { unlocked: ["parish-boy", "praying-boy", "server-candle"], poses: { child: ["peek"] } };
   assert.deepEqual(posesFor("parish-boy", state, models), ["stand", "kneel", "peek"]);
-  assert.deepEqual(poseRewards(state, models), [{ body: "child", pose: "wave" }], "drawn, not hers yet, not stand");
+  assert.deepEqual(poseRewards(state, models), [{ body: "child", pose: "wave" }], "drawn and not hers yet");
+  // Parish Mom kneels, so standing (his woman-idle drawing) is new for her
+  assert.deepEqual(poseRewards({ unlocked: ["parish-mom"] }, { "woman-idle": {}, "woman-kneel": {} }), [{ body: "woman", pose: "stand" }]);
   assert.deepEqual(poseRewards({ unlocked: ["parish-girl"] }, models), [], "only for bodies she owns");
 
   // the box can hand one out, and it counts toward the price like any prize
