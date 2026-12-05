@@ -13,7 +13,10 @@
 </head>
 <body>
   <header class="dio-top">
-    <a class="back-btn" href="/games/" aria-label="Back to Angelio Games">← Games</a>
+    <a class="back-btn" href="/games/" aria-label="Back to Angelio Games">←<span class="back-word"> Games</span></a>
+    <button type="button" class="world-pill" id="world-pill" aria-haspopup="dialog" aria-label="Pick a world">
+      <span id="world-name">🌍 World</span><span aria-hidden="true">▾</span>
+    </button>
     <div class="world-bar">
       <div class="base-tabs" id="base-tabs" role="group" aria-label="Quick diorama worlds"></div>
       <button type="button" class="worlds-btn" id="worlds-btn" aria-haspopup="dialog" aria-label="Browse all diorama worlds">
@@ -28,6 +31,7 @@
       </button>
       <button type="button" class="icon-pill" id="help-btn" aria-label="How to play">❓</button>
       <button type="button" class="icon-pill" id="sound-btn" aria-pressed="true" aria-label="Toggle sound">🔊</button>
+      <button type="button" class="icon-pill more-btn" id="more-btn" aria-haspopup="dialog" aria-label="More">⋯</button>
     </div>
   </header>
   <div class="demo-bar" id="demo-bar" hidden>
@@ -61,23 +65,45 @@
           <button type="button" data-act="pose" hidden>🤸 Pose</button>
           <button type="button" data-act="letgo" hidden>✋ Let go</button>
           <button type="button" class="danger" data-act="remove">🗑️</button>
+          <button type="button" class="sel-done" data-act="done" aria-label="Done">✕</button>
         </div>
         <div class="emoji-tray" id="emoji-tray" role="group" aria-label="What they say" hidden></div>
       </div>
+
+      <!-- Phones only: one big button opens the figurines drawer -->
+      <button type="button" class="fig-btn" id="fig-btn" aria-haspopup="dialog">🧸 Figurines</button>
     </section>
 
-    <aside class="dio-shelf" aria-label="Figurines collection">
+    <aside class="dio-shelf" id="shelf-sheet" aria-label="Figurines collection">
+      <div class="sheet-grab" aria-hidden="true"></div>
       <div class="shelf-head">
         <div class="shelf-title">
           <strong>My Figurines</strong>
           <span class="count-pill" id="count-pill">4 / 30</span>
         </div>
         <button type="button" class="clear-btn" id="clear-btn">Clear scene</button>
+        <button type="button" class="sheet-close" data-close-sheet aria-label="Close">✕</button>
       </div>
       <div class="cat-tabs" id="cats" role="tablist" aria-label="Figurine categories"></div>
       <div class="shelf-grid" id="shelf"></div>
     </aside>
   </main>
+
+  <!-- Phones only: the drawers' shade and the More drawer (help, sound, view, clear) -->
+  <div class="sheet-scrim" id="sheet-scrim" data-close-sheet></div>
+  <section class="more-sheet" id="more-sheet" role="dialog" aria-label="More">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <header class="shelf-head">
+      <strong class="shelf-title">More</strong>
+      <button type="button" class="sheet-close" data-close-sheet aria-label="Close">✕</button>
+    </header>
+    <div class="more-list">
+      <button type="button" data-more="help">❓ How to play</button>
+      <button type="button" data-more="sound" id="more-sound">🔊 Sound on</button>
+      <button type="button" data-more="reset">↺ Reset the view</button>
+      <button type="button" data-more="clear">🧹 Clear this scene</button>
+    </div>
+  </section>
 
   <div class="prize-modal" id="worlds-modal" role="dialog" aria-modal="true" aria-labelledby="worlds-heading" hidden>
     <div class="prize-backdrop" id="worlds-backdrop"></div>
