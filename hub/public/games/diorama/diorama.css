@@ -520,6 +520,8 @@ button, a { font: inherit; color: inherit; }
   }
   .sheet-open .sheet-scrim, .more-open .sheet-scrim { opacity: 1; visibility: visible; transition: opacity .2s; }
   .sheet-grab { display: block; flex: none; width: 44px; height: 5px; border-radius: 9px; background: var(--border); margin: 8px auto 0; }
+  /* Swipe a drawer down to close it (swipe.js); the list scrolls back to its top first */
+  .shelf-grid, .more-list { overscroll-behavior: contain; }
   .shelf-head { padding: 8px 12px 6px 16px; }
   .sheet-close {
     display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%;

@@ -45,3 +45,26 @@ test("the phone-only buttons and drawers are in the page and hidden everywhere e
   const before = css.slice(0, css.indexOf(`@media ${QUERY} {`));
   assert.match(before, /\.world-pill, \.more-btn, \.fig-btn, \.sheet-grab, \.sheet-close, \.sheet-scrim, \.more-sheet, \.sel-done \{ display: none; \}/);
 });
+
+// ───────── swipe a drawer to close it ─────────
+import { swipeIntent, closeDistance } from "../public/games/diorama/swipe.js";
+
+test("drawers close with a swipe toward their edge, and lists scroll back first", () => {
+  // Standing up: the drawer is at the bottom, so a swipe down closes it
+  assert.equal(swipeIntent(0, 12), "close");
+  assert.equal(swipeIntent(3, 12), "close");
+  assert.equal(swipeIntent(0, -12), "scroll", "up scrolls the list");
+  assert.equal(swipeIntent(14, 5), "scroll", "sideways scrolls the category chips");
+  assert.equal(swipeIntent(0, 12, { listScrolled: true }), "scroll", "a scrolled list scrolls back up first");
+  // Lying down: the drawer is on the right, so a swipe right closes it
+  assert.equal(swipeIntent(12, 2, { sideways: true }), "close");
+  assert.equal(swipeIntent(-12, 0, { sideways: true }), "scroll");
+  assert.equal(swipeIntent(2, 12, { sideways: true }), "scroll", "up and down scrolls the list");
+  // A short drag springs back; a quarter of the drawer (at most 110px) closes it
+  assert.equal(closeDistance(460), 110);
+  assert.equal(closeDistance(300), 75);
+  assert.equal(closeDistance(100), 40);
+  assert.match(app, /attachSwipeClose\(\$\("#shelf-sheet"\)/);
+  assert.match(app, /attachSwipeClose\(\$\("#more-sheet"\)/);
+  assert.match(readFileSync(new URL("../public/games/sw.js", import.meta.url), "utf8"), /diorama\/swipe\.js/);
+});

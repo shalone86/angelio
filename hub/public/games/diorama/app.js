@@ -8,6 +8,7 @@ import {
 import { dropOnto, EMOJI, emojiWord, canTalk, RIBBON_COUNT } from "./rules.js";
 import { poseRewards, posesFor, poseLine, ownPoseOf, POSE_WORDS, POSE_EMOJI, BODIES, SHEET_POSES, PIECE_POSE } from "./poses.js";
 import { createTour } from "./tour.js";
+import { attachSwipeClose } from "./swipe.js";
 import { herdOf, countLine, groupTapLine, staggerDelays } from "./herd.js";
 
 // Optional kid sync (js/sync.js): the diorama holds its bells and pieces in memory, so it only PUSHES; what other devices
@@ -867,6 +868,10 @@ $("#fig-btn").onclick = () => openSheet("shelf");
 $("#more-btn").onclick = () => openSheet("more");
 $("#world-pill").onclick = openWorldsModal;
 for (const b of document.querySelectorAll("[data-close-sheet]")) b.addEventListener("click", closeSheets);
+// Swipe a drawer down to close it (to the right when the phone lies down and the drawer sits on the right).
+const sideways = () => typeof matchMedia === "function" && matchMedia("(max-height: 499px) and (orientation: landscape)").matches;
+attachSwipeClose($("#shelf-sheet"), { onClose: closeSheets, enabled: isPhone, sideways, scrollers: [$("#shelf"), $("#cats")] });
+attachSwipeClose($("#more-sheet"), { onClose: closeSheets, enabled: isPhone, sideways, scrollers: [$(".more-list")] });
 $("#more-sheet").addEventListener("click", (e) => {
   const what = e.target.closest("[data-more]")?.dataset.more;
   if (!what) return;
