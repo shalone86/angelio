@@ -1,7 +1,7 @@
 # Bell Tower: a play plan
 
-**A plan only (Dec 5, 2026).** Nothing here is built. Cross out what you don't want and answer the questions at the end.
-Bell Tower replaces the Choir game, so it needs no voice recordings.
+**A plan only (updated Dec 5, 2026, with your answers).** Nothing here is built. Cross out what you don't want and answer the three questions at the end.
+Bell Tower replaces the Choir game: hymns are rung on bells, and the bells are made in code.
 
 **In one line:** climb a bell tower floor by floor. First you copy the bells (Simon Says), then you ring them on the beat as
 lights slide down the ropes (Guitar Hero), then you read the notes off a staff. Every tune is a real hymn, and partway up the
@@ -26,11 +26,28 @@ flowchart LR
   - **Feast Peal** (like Saints Match's Feast Rush): a long streak makes every tap ring a three-bell chord, double points for 10 seconds.
   - **Golden grace notes:** extra notes you may ring for bonus points. Skipping one costs nothing.
   - **Bring it home:** the last note of each hymn is hidden. Ring the bell that ends it (nearly always do) for an "Amen!" bonus.
-  - **Pick one of three** between verses: gloves (wider timing), a lantern (the next note glows early), a new rope (one retry
-    a verse), a big clapper (double points on do), Slow Sunday (slower, fewer points), Feast Day (faster, more points).
+  - **No upgrades between verses.** You get better, and saints join you between floors (below).
   - **Today's Challenge:** the date picks the hymn, the speed and one twist (+25 🔔, as in every game).
-  - **The Church year:** the season dresses the tower (purple in Advent and Lent, white at Christmas and Easter) and picks a floor's featured hymn where one fits.
+  - **The Church year:** the season dresses the tower (purple in Advent and Lent, white at Christmas and Easter) and picks each floor's featured hymn where one fits.
   - **Noon Angelus:** played near noon (by the device's clock), the tower first rings the Angelus: three, three, three, then a peal. Ring along for a bonus.
+
+## Saints who ring with you
+
+Like Saints Match's helpers: a starter, then 3 male and 3 female saints, each opened by 2★ on a floor. Each brings one
+strength and one trade-off, so there's no best pick, only the one that suits the hymn. Pick one before a hymn.
+
+| Ringer | Opens at | Strength | Trade-off |
+|---|---|---|---|
+| **Brother or Sister Ringer** (starter) | | Balanced: streaks build to ×4 | |
+| 🎵 **St. Cecilia** (patron of music) | 2★ Ding-Dong | The next bell glows a beat early | Feast Peal needs a longer streak |
+| 🔔 **St. Dunstan** (patron of bell ringers) | 2★ The Clock | Strong arm: late or early taps still count (wider timing) | Perfect taps score a little less |
+| 🐝 **St. John Chrysostom** ("golden mouth") | 2★ Eastern Belfry | The hidden last note shows faintly, and Amen pays double | No Feast Peal |
+| 📖 **St. Benedict** (his monks sang their prayers) | 2★ Guido's Six | Your first miss each hymn keeps the streak | Streaks stop at ×3 |
+| ☀️ **St. Clare** (her name means "bright") | 2★ Ring of Eight | Black notes keep a soft color in Lights Out | ×0.8 points |
+| 🎼 **St. Hildegard** (wrote her own chants) | 2★ Lights Out | More golden grace notes, worth double | The hymn runs 10% faster |
+
+St. Cecilia, St. Clare, St. Benedict and St. John Chrysostom are already Saints Match saints (same slugs), so whatever you
+draw for one game shows in both. Until you draw a saint, a stand-in shows, as Saints Match does now.
 
 ## The floors
 
@@ -38,39 +55,70 @@ The bells hang in one row: big and low on the left, small and high on the right.
 
 | Floor | Bells | How you play | What's new | Speed |
 |---|---|---|---|---|
-| 1. Ding-Dong | 3: sol and mi, then la | Follow | Colors only, no names. Phrases grow 2, 3, 4, 6 notes. | Waits for you |
-| 2. The Clock | 5: adds do and fa | Follow, then Ropes | The tower clock: quarter, half, three quarters, hour (4, 8, 12, 16 notes), then ring the hour on the big bell. The ropes start halfway. | 60% |
+| 1. Ding-Dong | 3: sol and mi, then **la at Christmas, do the rest of the year** | Follow | Colors only, no names. Phrases grow 2, 3, 4, 6 notes, ending in Silent Night or Holy, Holy, Holy. | Waits for you |
+| 2. The Clock | 5: do, mi, fa, sol, la (the season's missing bell joins fa) | Follow, then Ropes | The tower clock: quarter, half, three quarters, hour (4, 8, 12, 16 notes), then ring the hour on the big bell. The ropes start halfway. | 60% |
+| Side: The Eastern Belfry | A big bell, little bells, a wooden board, then the choir | Follow, then Hold | Opens after 2★ on The Clock. Details below. | Waits, then 75% |
 | 3. Brother Guido's Six | 6: adds re | Ropes | The bells get their names (story below). A faint staff shows behind the ropes. | 75% |
 | 4. Ring of Eight | 8: adds ti and high do | Staff in color | The staff takes over and the ropes fade. Ti arrives "pulling" up to do. | 90% |
 | 5. Lights Out | 8 | Staff in ink | A storm blows out the bell lights; only the monks' book is left. Verse 2 is faster. | 100%, then 110% |
+| 6. The Carillon | 15: from the sol below do to the sol above high do | Staff in color, then ink | The big hymns, whole. Each hymn hangs only the bells it uses (8 to 11), so taps stay big. Notes below and above the staff get little extra lines. | 90%, then 100% |
 | Endless: Change Ringing | 8 | Follow, forever | Real English bell ringing: ring top to bottom ("rounds"), then the caller swaps two bells each row and you ring the new order. Made by rule, so it never runs out. | Speeds up |
-| Endless: Hymn Medley | 8 | Staff in ink | Every hymn, shuffled, a little faster each time. | Speeds up |
+| Endless: Hymn Medley | 8, then 15 | Staff in ink | Every hymn you've opened, shuffled, a little faster each time. | Speeds up |
 
 - **Stars and unlocks** like the other games: 1★ for finishing, 2★ and 3★ for score, and 2★ opens the next floor. Change Ringing opens after 2★ on The Clock, Hymn Medley after Lights Out.
 - **Timing:** perfect within 70 ms, good within 150 ms. Easy mode counts loose taps (250 ms), as the old Choir plan wanted.
-- **Phones:** up to 6 bells fit a phone held upright. At 8 the game asks to turn it sideways. Tablets fit all 8 either way.
+- **Phones:** up to 6 bells fit a phone held upright. At 8 or more the game asks to turn it sideways. Tablets fit 8 either way.
+- **Our Carillon has no sharps or flats** (white keys only), so every hymn here must be in one key. The checker below makes sure.
+
+### The Eastern Belfry
+
+Eastern churches do ring bells, but in rhythms, not tunes, and many monasteries call people to prayer by tapping a long wooden
+board (the semantron). So this floor is about rhythm and singing.
+
+- **Ring:** the big bell keeps the beat and the little bells chatter over it in a pattern. Copy the pattern (Simon Says with
+  rhythm), and it grows each round. The wooden board's knocks start slow and speed up, the way monks tap it.
+- **Sing:** the choir sings an Eastern hymn (Christ Is Risen at Pascha) and you hold each note on glowing pads as it's sung.
+  Holding, not tapping, is new here.
+- **The voice, never AI:** either a choir "ah" made in code (the same way a synth makes a pad sound: plain math, no recordings),
+  or your own voice singing one "ah" per note, which the game reuses for every hymn. Question 2.
+- **Words:** the old Church Slavonic or none. Newer English translations may not be free to use.
 
 ## The hymns
 
-Every tune is the real melody, copied note for note from an old hymnal (US public domain: published before 1931).
-On our bells a tune may start on any bell; only the steps between notes matter.
+Every tune is the real melody, copied note for note from an old hymnal. Public domain in the US (published before 1931),
+so free to use, the same as CC0. On our bells a tune may start on any bell; only the steps between notes matter.
+
+**Checked** (first line read from the hymnal's notes):
 
 | Floor | Hymn (tune) | Why it fits there | Public domain | Source |
 |---|---|---|---|---|
-| 1 | **Silent Night** (STILLE NACHT), first line | "Si-lent night, ho-ly night" is only sol, la, sol, mi: floor 1's three bells. Kids know it in four notes. | Franz Gruber 1818; English words John F. Young 1859 | [hymnary](https://hymnary.org/hymn/CCEH/89) |
-| 1 and 2 | **The Angelus bell** (a custom, not a hymn) | One bell and a rhythm to copy: three, three, three, then a peal. | Centuries old | [Wikipedia](https://en.wikipedia.org/wiki/Angelus) |
-| 2 | **Westminster Quarters** (a clock chime, not a hymn) | Four bells (do, fa, sol, la here), and it grows by itself each quarter hour: Simon Says for real. | Written 1793 | [Wikipedia](https://en.wikipedia.org/wiki/Westminster_Quarters) |
-| 3 | **Ut queant laxis** (hymn to St John the Baptist) | Its lines start one bell higher each time: ut, re, mi, fa, sol, la. It's where the note names come from. | 8th-century words, medieval melody | [Wikipedia](https://en.wikipedia.org/wiki/Ut_queant_laxis) |
-| 3 | **Joyful, Joyful, We Adore Thee** (HYMN TO JOY), lines 1, 2 and 4 | Only do to sol, five neighbor bells, almost all steps. (Line 3 needs a bell below do, so it waits.) | Beethoven 1824; Henry van Dyke 1907 | [hymnary](https://hymnary.org/hymn/CYBER/3409) |
-| 4 and 5 | **Joy to the World** (ANTIOCH) | It opens with all 8 bells top to bottom, exactly how tower bells ring "rounds", and the whole tune fits the octave. "Let earth receive her King" ends ti to do. | Isaac Watts 1719; tune arranged by Lowell Mason in the 1830s, "from Handel" | [hymnary](https://hymnary.org/hymn/CCEH/88) |
-| 5 | All of the above | Tunes you know, now read from black notes. | | |
+| 1 (Christmas) | **Silent Night** (STILLE NACHT), first line | "Si-lent night, ho-ly night" is sol, la, sol, mi. | Gruber 1818; English 1859 | [hymnary](https://hymnary.org/hymn/CCEH/89) |
+| 1 (all year), 2 | **Holy, Holy, Holy** (NICAEA) | "Ho-ly, ho-ly, ho-ly" climbs do, do, mi, mi, sol, sol: three bells. Floor 2 adds la for "Lord God Almighty". | Dykes 1861; Heber 1826 | [hymnary](https://hymnary.org/hymn/CCEH/1) |
+| 1 and 2 | **The Angelus bell** (a custom) | One bell and a rhythm to copy: three, three, three, then a peal. | Centuries old | [Wikipedia](https://en.wikipedia.org/wiki/Angelus) |
+| 2 | **Westminster Quarters** (a clock chime) | Four bells (do, fa, sol, la here), and it grows each quarter hour: Simon Says for real. | 1793 | [Wikipedia](https://en.wikipedia.org/wiki/Westminster_Quarters) |
+| 3 | **Ut queant laxis** (to St John the Baptist) | Its lines start one bell higher each time: ut, re, mi, fa, sol, la. It's where the note names come from. | 8th-century words, medieval melody | [Wikipedia](https://en.wikipedia.org/wiki/Ut_queant_laxis) |
+| 3 | **Joyful, Joyful, We Adore Thee** (HYMN TO JOY), lines 1, 2, 4 | Only do to sol, almost all steps. | Beethoven 1824; van Dyke 1907 | [hymnary](https://hymnary.org/hymn/CYBER/3409) |
+| 4 and 5 | **Joy to the World** (ANTIOCH) | It opens with all 8 bells top to bottom, exactly how tower bells ring "rounds". | Watts 1719; Mason 1830s | [hymnary](https://hymnary.org/hymn/CCEH/88) |
+| 6 | **Immaculate Mary** (LOURDES HYMN) | Starts on the sol below do. | Grenoble 1882 | [hymnary](https://hymnary.org/tune/lourdes_hymn) |
+| 6 | **Holy God, We Praise Thy Name** (GROSSER GOTT) | Dips to the ti below do. | Vienna, about 1774 | [hymnary](https://hymnary.org/tune/grosser_gott) |
+| 6 (Christmas) | **O Come, All Ye Faithful** (ADESTE FIDELES) | Leaps to the sol below do. | J. F. Wade, 1700s | [hymnary](https://hymnary.org/hymn/CCEH/81) |
+| 6 (Advent) | **O Come, O Come, Emmanuel** (VENI EMMANUEL) | Same bells, but it starts on la: a minor key. | 15th-century French; Helmore 1854 | [hymnary](https://hymnary.org/hymn/CCEH/78) |
+| 6 | **Silent Night** and **Joyful, Joyful**, whole | Silent Night climbs to the fa above high do; Joyful's line 3 dips below do. | as above | |
 
-**Too wide for 8 bells** (they'd need the Carillon in question 1): Immaculate Mary ([LOURDES HYMN](https://hymnary.org/tune/lourdes_hymn), Grenoble 1882) starts on the sol below do;
-Holy God, We Praise Thy Name ([GROSSER GOTT](https://hymnary.org/tune/grosser_gott), Vienna, about 1774) dips to the ti below do in its first line;
-Silent Night's last line climbs past the high do; and line 3 of Joyful, Joyful.
+**More to add** (public domain; the checker puts each on the right floor once its notes are typed in):
 
-**To check while building:** Ut queant laxis must stay within do to la. If a note falls outside, it moves up to floor 4.
-A test checks every hymn: each note must be a bell its floor has.
+- **All year:** Now Thank We All Our God (NUN DANKET, 1647, [hymnary](https://hymnary.org/hymn/H4B1936/19)); All Creatures of Our God and King (LASST UNS ERFREUEN, 1623, [Wikipedia](https://en.wikipedia.org/wiki/Lasst_uns_erfreuen)); Praise God From Whom All Blessings Flow (OLD HUNDREDTH, 1551, [Wikipedia](https://en.wikipedia.org/wiki/Old_100th)); Faith of Our Fathers (ST. CATHERINE, 1860s, [hymnary](https://hymnary.org/hymn/AHCS1922/320)); Amazing Grace (NEW BRITAIN, 1835, [Wikipedia](https://en.wikipedia.org/wiki/New_Britain_(tune))); Praise to the Lord (LOBE DEN HERREN, 1665); O God, Our Help in Ages Past (ST. ANNE, 1708); Crown Him With Many Crowns (DIADEMATA, 1868); Come, Holy Ghost (LAMBILLOTTE, 1800s).
+- **Advent:** Creator of the Stars of Night (chant).
+- **Christmas:** Hark! The Herald Angels Sing (1840); Angels We Have Heard on High (French carol); Of the Father's Love Begotten (1582); Good King Wenceslas (1582); Lo, How a Rose (1599); the bell tune from Shchedryk, which became Carol of the Bells (Leontovych 1916: his melody only, since the English words and arrangement are from 1936 and not free).
+- **Lent:** O Sacred Head (1601); Attende Domine (chant).
+- **Easter:** Jesus Christ Is Risen Today (1708, [hymnary](https://hymnary.org/hymn/PH1904/134)); The Strife Is O'er (1861); O Sons and Daughters (chant).
+- **Pentecost, Mary, the Eucharist:** Veni Creator Spiritus, Salve Regina, Adoro Te Devote, Tantum Ergo (all chant).
+- **Eastern (notes from your book):** Christ Is Risen, Many Years, Lord Have Mercy, It Is Truly Right.
+
+That's about 30 more. Chants have no beat, so they're rung in Follow mode or given an even pulse.
+
+**The checker:** a test reads every hymn and fails if a note isn't a bell its floor has, or is a sharp or flat. It also
+reports each hymn's lowest and highest bell, so placing a new hymn is just reading that line.
 
 ## The learning, slipped in
 
@@ -79,8 +127,8 @@ Book**, a collectible (like stickers) kids can reread any time.
 
 | When | What happens in play | The one line |
 |---|---|---|
-| Floor 1, third bell | It hangs between the others, by size | "Big bells ring low. Little bells ring high." |
-| Floor 1, last phrase | The bells play Silent Night's first line | "You just rang Silent Night!" |
+| Floor 1, third bell | It hangs in its place, by size | "Big bells ring low. Little bells ring high." |
+| Floor 1, last phrase | The bells play the season's tune | "You just rang Silent Night!" or "You just rang Holy, Holy, Holy!" |
 | Floor 2 | The clock rings every quarter hour | "Tower clocks have rung this tune since 1793." |
 | Any hymn's end | The hidden last note (Bring it home) | After three hymns: "Hymns like to end on do, the home bell." |
 | Floor 3 start | Brother Guido walks in with a book; each bell gets its name tag as you ring Ut queant laxis | "About a thousand years ago, a monk named Guido named the notes from this hymn so his choir could learn songs faster." |
@@ -89,8 +137,13 @@ Book**, a collectible (like stickers) kids can reread any time.
 | Floor 4, high do | Low do and high do ring together | "Same name, higher bell. That's an octave." |
 | Floor 4, Joy to the World | Rounds first, then the hymn | "Bell ringers call this rounds. It's how Joy to the World begins!" |
 | Floor 5 | Lights out | "No lights? Read the notes, like the monks did." |
-| First Feast Peal | Three bells at once | "Do, mi and sol together make a chord." |
+| Floor 6 | So many bells | "A carillon has so many bells, it's played from a keyboard with your fists." |
+| Floor 6, a low note | A little line under the staff | "Notes too low or high for the staff get their own little lines." |
+| Floor 6, Emmanuel | Same bells, starting on la | "Start on la instead of do, and the bells sound sad and waiting. That's a minor key." |
+| Eastern Belfry | Rhythms, then the wooden board | "Eastern churches ring their bells in rhythms, not tunes." |
+| First Feast Peal | Three bells at once | "Do, mi and sol together make a chord. Holy, Holy, Holy climbs it!" |
 | Book page only | | "Ut became do because it's easier to sing, and the seventh note, ti, came centuries later." |
+| Book page only | | "Eastern hymns are sung in eight tones, one each week, in turn." |
 
 ## Bells for the arcade
 
@@ -102,36 +155,34 @@ Book**, a collectible (like stickers) kids can reread any time.
 
 ## What it needs from you
 
-- **Your art (characters):** the ringers you play (two starters, as in Garden Givers), Brother Guido (a monk with a book) for
-  floor 3, and townsfolk walking to church.
-- **Props** (made in code, each on your Drawings checklist with a .vox, your upload wins): 8 bells in graduated sizes, the bell
+- **Your art (characters):**
+  - New: **St. Dunstan** and **St. Hildegard**.
+  - Shared with Saints Match: St. Cecilia, St. Clare, St. Benedict, St. John Chrysostom.
+  - Reused: Brother and Sister Ringer from your monk and nun models in new robe colors (as Garden Givers does), Brother Guido
+    the same way with a book, and townsfolk walking to church. Draw your own versions of any of them whenever you like.
+- **Props** (made in code, each on your Drawings checklist with a .vox, your upload wins): bells in graduated sizes, the bell
   frame and wheels, ropes with striped grips, the tower room and belfry arches, a clock face, a lectern with the monks' book,
-  doves, the town below.
-- **Bell sounds (no AI anywhere), pick one:**
-  1. **Built in code (start here):** a church bell's sound is a few fixed overtones (one is a minor third, which is why bells
-     sound like bells). Web Audio adds them up with plain math, as the kit's sounds already do. No files, works offline, any pitch.
-  2. **Your own recordings:** 8 single hits (13 for a Carillon) from handbells, chimes or a bell sound on your synth. Uploaded in
-     the Studio, yours replace the code bells.
-  3. **Free samples:** the tubular bells in Versilian Studios' VSCO 2 Community Edition, released as public domain (check the
-     license on its download page first).
-- **No voices:** the hymns are rung on the bells, and the one-liners use the kit's read-aloud voice like every game.
+  a carillon keyboard, an onion-domed belfry and the wooden board for the Eastern floor, doves, the town below.
+- **Bell sound: made in code** (your pick). A church bell's sound is a few fixed overtones, one of them a minor third, added
+  up with plain math in Web Audio, as the kit's sounds already do. No files, works offline, any pitch.
+- **No AI voices or music anywhere.** The one-liners use the kit's read-aloud voice like every game.
 
 ## How it would be built (short)
 
 - `apps/belltower/` from the template, like the other games: three.js r128 for the voxel tower, plain HTML for the ropes and
   the staff so they stay sharp on every screen.
 - Timing runs on the audio clock, so taps line up even on slow tablets.
-- Hymns live in one data file (title, floor, speed, notes as solfège with lengths, source). A test fails if a hymn uses a
-  bell its floor doesn't have.
+- Hymns live in one data file (title, floor, season, speed, notes as solfège with lengths, source), plus the checker test.
+- Saints live in a `ringers.js` like Saints Match's `helpers.js`.
 - Later, in the Studio: add a hymn by tapping its melody on the bells.
 - Every file on the trip-mode list.
 
 ## Questions for you
 
-1. **Stop at 8 bells, or add a Carillon floor** with a few bells below do and above high do? It would bring in Immaculate Mary,
-   Holy God, We Praise Thy Name and all of Silent Night.
-2. **An Eastern hymn?** A Ruthenian prostopinije melody (Christ Is Risen, for Pascha) would fit if you give me the notes from
-   your book. Slavic church bells are mostly rung in rhythms, not tunes: worth an Eastern rhythm floor?
-3. **Bell sound:** start with the code bells, or record your own set?
-4. **Words:** show the first verse under the notes, or no words at all?
-5. **Silent Night on floor 1 all year,** or swap in another tune outside Christmas?
+1. **Words: my pick is no words while you ring.** Reading words and notes at once is too much, and kids need their eyes on the
+   bells. Instead the voice reads the title and first line before each hymn, and the finish screen shows the first verse with
+   a "Sing it" button that plays the tune slowly while each word lights up. Words only from hymnals before 1931. OK, or words
+   under the notes, or none at all?
+2. **The Eastern choir's voice:** the code-made "ah", your own voice (one sung "ah" per note), or skip the singing and keep
+   only the bells and the wooden board?
+3. **Eastern hymns:** can you send the notes for Christ Is Risen (and any others you want) from your prostopinije book?
