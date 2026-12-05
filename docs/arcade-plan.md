@@ -1,6 +1,6 @@
 # Arcade prize boxes & diorama play: a plan
 
-**A plan only (Dec 5, 2026).** Nothing here is built yet. Read it, cross out what you don't want, answer the questions at the end.
+**A plan only (Dec 5, 2026).** Nothing here is built yet. Your answers to its questions are folded in (see the end).
 
 ## Where it stands now (from the code)
 
@@ -28,8 +28,8 @@ flowchart LR
 
 | Box | What's inside | Price |
 |---|---|---|
-| 🎁 **Mystery Box** | One surprise: a figure (person, clergy, prop or animal), or a new pose or item for a figure she owns. Never a stage. | 25, rising to 75 |
-| 🌍 **Stage Box** | Always a stage. Shows **3 locked stages, she picks 1** (fewer when fewer are left). | 120 (about 3 two-star games) |
+| 🎁 **Mystery Box** | One surprise: a figure (person, clergy, prop or animal), now and then a stage, or a new pose or item for a figure she owns. | 25, rising to 75 |
+| 🌍 **Stage Box** | Always a stage, and she chooses it: shows **3 locked stages, she picks 1** (fewer when fewer are left). | 120 (about 3 two-star games) |
 
 **Mystery Box prices** (the welcome box stays free and gives a figure):
 
@@ -39,9 +39,10 @@ flowchart LR
 | 11th to 19th | 30, 35 … 70 (+5 each) | a box every game or so |
 | 20th on | 75 | about two games |
 
-- **Leftovers become stages.** A game pays 25 to 60 and an early box costs 25, so up to 35 bells pile up each game. Without trying, a kid has a Stage Box about every 6 games; a saver gets one every 3.
+- **Stages in both boxes.** In the Mystery Box, each locked stage counts half as much as a figure in the draw, so early on about 1 box in 10 is a surprise stage. The Stage Box is the sure way, with a choice.
+- **Leftovers become stages early.** A game pays 25 to 60 and the first boxes cost 25, so bells pile up: over the first 10 or so games, a kid has a Stage Box about every 6 games without trying. After that, a Stage Box means saving on purpose.
 - **Small choices.** A new kid sees two boxes. The Stage Box shows only 3 stages, each with its picture, name read aloud.
-- **Ending sooner:** everything costs 4,690 bells (3,250 for figures + 1,440 for stages), about 100 games, instead of 140. Each pose or item you add later makes it about 75 bells longer. The first 10 games give about 11 things (10 figures and 1 or 2 stages), instead of about 7 today.
+- **Ending sooner:** everything costs 4,150 to 4,690 bells, about 95 to 105 games, instead of 6,250 and 140. The low end is every stage from Mystery Boxes, the high end every stage from the Stage Box. In a test run of these rules, a kid who opens a box whenever they can spent about 4,200 bells (94 games) and got most stages from Mystery Boxes. Each pose or item you add later makes it about 75 bells longer. The first 10 games give about 11 things (1 or 2 of them stages), instead of about 7 today.
 - **Old saves keep working.** The price is worked out from what's already unlocked, as it is now, so your kids keep everything and their next boxes just get cheaper.
 
 **Themed boxes, later (only if they ask):** 🐾 Animals, 👨‍👩‍👧 People & clergy, ⛪ Church & garden. They appear on the shelf after 15 Mystery Boxes, at the Mystery price + 10. Easy to build, because every figure already has a category. But animals are already half of every Mystery Box, so wait and see.
@@ -57,6 +58,18 @@ The rule: reward getting better at the game, not time spent or coming back every
 | Herd ribbon: 20 of one animal on one stage | a free Mystery Box, once per kind (11 kinds) | celebrates what they already love doing |
 
 **Leave out:** daily login streaks, "come back tomorrow" timers and anything a kid loses by skipping a day. Today's Challenge stays as it is (+25, optional).
+
+### Saints Match: easier to start, same top
+
+Your son finds the matching in Saints Match hard. In the code, a board gives a 2-second look before the cards flip. From The Apostles' third board, saints match their signs (Peter and the keys) and the wind starts swapping cards. The helpers that make it easier (St. Anthony's hint, St. Lucy's longer look) unlock only after 2 stars.
+
+| Change | What it does | Effort |
+|---|---|---|
+| Meet the six | Before a stage, its 6 saints in a row, each with its sign, read aloud ("St. Peter: the keys"). One tap to start; skippable once the stage has 2 stars. | small |
+| Longer first look | Each stage's first board shows the cards for 3 seconds instead of 2. Later boards stay at 2. | tiny |
+| Friendly glow | After 3 misses in a row on one board, the next card's partner glows for a moment. Free, with no points lost (St. Anthony's hint costs points). | small |
+
+Star scores don't change, so 3 stars still means he's mastered it. Only Saints Match changes.
 
 ## 3. A natural ending
 
@@ -125,9 +138,9 @@ Start with A. Try B only if poses feel too limited.
 
 | Kind | Items (checked against the diorama's pieces) | Who may hold |
 |---|---|---|
-| 🧺 Everyday | Path Lantern; small animals, shown smaller in the arms (lamb, pup, cat, rabbit, chicken, duck). New: harvest basket (on your checklist), flowers, bread | anyone |
-| 🕯️ Liturgical | New: beeswax taper and votive candle (on your checklist), processional cross, censer, ripidion | servers and clergy |
-| ✨ Most holy | Monstrance | priests only, and never under anyone |
+| 🧺 Everyday | Path Lantern; small animals, shown smaller in the arms (lamb, pup, cat, rabbit, chicken, duck). New: beeswax taper and votive candle (on your checklist; everyone holds one at the Easter Vigil and Candlemas), harvest basket (on your checklist), flowers, bread | anyone |
+| 🕯️ Liturgical | New: processional cross, censer, ripidion | servers and clergy |
+| ✨ Most holy | Monstrance | priests, and St. Clare if saints come to the diorama (your drawing of her holds one); never under anyone |
 | Too big | Pew, altar, candle rack, sanctuary lamp, bell arch, well, trees, flower bed, wagon, horse, cow, goat, pig, goose | nobody |
 
 - Today the candle, cross, taper, censer and ripidion exist only inside your server and priest drawings, so they'd be new small pieces. They're props: I can make them, each on your Drawings checklist with a .vox, and your upload wins.
@@ -164,24 +177,25 @@ Hold is new for 8 bodies: everyone but the two priests, who had it already. 37 f
 
 1. Fix the "/100" bell display (tiny).
 2. Two boxes and the new prices.
-3. Emoji bubbles.
-4. Bells for getting better, and the herd ribbon.
-5. Stacking: sit, ride, stand on.
-6. Poses in the Mystery Box, once you've drawn a few.
-7. Held items, once a few hold poses exist.
-8. If wanted: themed boxes, the ending.
+3. Saints Match: easier to start.
+4. Emoji bubbles.
+5. Bells for getting better, and the herd ribbon.
+6. Stacking: sit, ride, stand on.
+7. Poses in the Mystery Box, once you've drawn a few.
+8. Held items, once a few hold poses exist.
+9. If wanted: themed boxes, the ending.
 
 Every step keeps the kid rules: read aloud, big targets, gentle "not there" lines, and new files on the trip-mode list.
 
-## Questions for you
+## Your answers (Dec 5)
 
-1. **Stage Box:** pick 1 of 3 (recommended), pick any, or a random stage?
-2. **Prices:** Mystery 25 rising to 75, Stage 120. Too fast, too slow?
-3. **Stages only from the Stage Box?** (The plan says yes, so each box keeps its promise.)
-4. **Herd ribbon:** a free box at 20 of one animal, or just a cheer?
-5. **Holy items:** monstrance, altar, sanctuary lamp, candle rack. Any others, like the altar cross?
-6. **Procession:** which part is the hard "matching" for your son? (In the code, a helper only fixes trouble on its own side of the road.) Or did he mean Saints Match?
-7. **Poses:** are wave, reach and peek the right first three?
-8. **Pose unlocks:** one pose for every outfit on that body (the plan), or each character separately?
-9. **Candles:** servers and clergy only, or anyone? (Everyone holds one at the Easter Vigil and Candlemas.)
-10. **Monstrance:** priests only, or St. Clare too (your drawing of her holds one) if saints come to the diorama?
+1. **Stage Box:** pick 1 of 3.
+2. **Prices:** about right (Mystery 25 rising to 75, Stage 120).
+3. **Stages:** from both boxes: now and then in a Mystery Box, by choice in the Stage Box.
+4. **Herd ribbon:** a free Mystery Box.
+5. **Holy items:** monstrance, altar, sanctuary lamp and candle rack. That's all.
+6. **Hard matching:** Saints Match (see section 2).
+7. **First poses:** wave, reach and peek.
+8. **Pose unlocks:** one pose works for every outfit on that body.
+9. **Candles:** anyone may hold one.
+10. **Monstrance:** priests, and St. Clare if saints come to the diorama.
