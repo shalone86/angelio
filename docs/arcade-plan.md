@@ -98,7 +98,7 @@ No new characters are generated: every pose and sitting figure below is your dra
 
 **A. Pose files (recommended).** You draw a few whole-body poses for each body. The diorama gets a **Pose** button that steps through the ones you've drawn. One pose file covers every figure on that body, because the marker colors recolor it (Parish Boy and Praying Boy share the boy).
 - Handshake: two figures facing each other, both "reach". Hide and seek: one "peek" (hands over eyes), another sitting behind a pew or tree.
-- **Art, to start:** 3 poses × 4 bodies (man, woman, boy, girl) = 12 small files: `-wave`, `-reach`, `-peek`. Later: `-point`, `-cheer`, the grandparents, priest and server.
+- **Art:** see "Poses for each character" below. To start: 3 poses × 4 bodies (boy, girl, bearded man, woman) = 12 small files.
 - **Effort: small**, once a few poses exist.
 
 **B. Separate arms (a real action figure).** You save each character with its arms as separate named objects (`armL`, `armR`) in MagicaVoxel, and the diorama turns each arm at the shoulder.
@@ -106,6 +106,33 @@ No new characters are generated: every pose and sitting figure below is your dra
 - At 8 × 8 × 8, an arm is 1 or 2 voxels thick, so a turned arm looks chunky at the shoulder.
 
 Start with A. Try B only if poses feel too limited.
+
+#### Poses for each character
+
+The diorama's 16 characters use 10 bodies. Each pose is one file per body, named `<body>-<pose>`, in your marker colors.
+
+- **sit:** on a pew or a horse (stacking)
+- **wave:** hello, for talking with bubbles
+- **reach:** both arms out: handshake, hug, giving
+- **peek:** hands over eyes, the seeker in hide and seek
+- **hold:** hands together in front, empty, so the monstrance can sit in them (later)
+
+| Body (file name) | Diorama characters | Already drawn | Poses to draw |
+|---|---|---|---|
+| Boy (`child`) | Parish Boy, Praying Boy | idle, walk, kneel | sit\*, wave, reach, peek |
+| Girl (`child-girl`) | Parish Girl, Praying Girl | idle, walk, kneel | sit\*, wave, reach, peek |
+| Bearded man (`man-beard`) | Parish Dad | idle, walk, kneel | sit, wave, reach, peek |
+| Woman (`woman`) | Parish Mom | idle, walk, kneel | sit\*, wave, reach, peek |
+| Grandfather (`grandfather`) | Grandfather | idle, walk | sit\*, wave, reach |
+| Grandmother (`grandmother`) | Grandmother | idle, walk | sit\*, wave, reach |
+| Priest (`priest`) | Sunday Priest, Blessing Priest | bless, Mass idle and walk | sit, hold |
+| Eastern priest (`east-priest`) | Eastern Priest, Advent Priest | cense, phelonion idle and walk | sit, hold |
+| Server (`server`) | Candle, Cross and Taper Servers | idle, walk, candle, cross, light | sit, wave |
+| Eastern server (`east-server`) | Ripidion Server | ripidion, cross, light | sit |
+
+\* Already on your Mass Usher checklist. That list has `man-sit`, but the diorama's dad is the bearded man, so he needs `man-beard-sit` (or he borrows `man-sit` and loses the beard while sitting). "Already drawn" is from the repo's Nov 30 art backup, so it may be behind.
+
+29 files in all, 5 of them already on your list. **Start with the 12:** wave, reach and peek for the boy, girl, bearded man and woman. When you're ready, they go on your Drawings checklist as a "Diorama poses" group.
 
 ## Suggested order
 
@@ -127,4 +154,4 @@ Every step keeps the kid rules: read aloud, big targets, gentle "not there" line
 4. **Herd ribbon:** a free box at 20 of one animal, or just a cheer?
 5. **Holy items:** monstrance, altar, sanctuary lamp, candle rack. Any others, like the altar cross?
 6. **Procession:** which part is the hard "matching" for your son? (In the code, a helper only fixes trouble on its own side of the road.) Or did he mean Saints Match?
-7. **Poses:** which three first?
+7. **Poses:** are wave, reach and peek the right first three?
