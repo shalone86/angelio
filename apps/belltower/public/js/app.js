@@ -18,6 +18,7 @@ import { churchYear, seasonTags, SEASON_CHOICES } from "./church.js";
 import { PAGES, pageById } from "./book.js";
 import { starsFor } from "./ring.js";
 import { mountTower } from "./tower.js";
+import { towerFor } from "./belfry.js";
 import { playRun } from "./play.js";
 import { loadPortraits } from "./portraits.js";
 import * as A from "./audio.js";
@@ -168,6 +169,7 @@ function viewPlay(stageId) {
   let alive = true, handlers = { tap() {}, release() {}, skip() {} };
   const view = mountTower(app, {
     title: `${daily ? "📅 " : ""}${floor.icon} ${esc(floor.name)}`, cy, ringer, portrait: null,
+    tower: towerFor(floor.id, { christmas: cy.id === "christmas", hour: d.getHours() }),
     onTap: (dd, e) => handlers.tap(dd, e), onRelease: (dd, e) => handlers.release(dd, e), onSkip: () => { stop({ count: false }); handlers.skip(); },
   });
   wireVoiceToggle(app.querySelector("[data-voice]"));
@@ -176,7 +178,7 @@ function viewPlay(stageId) {
   loadPortraits([ringer]).then((m) => {
     const p = m.get(ringer.id);
     if (!alive || !p?.frames?.length) return;
-    const slot = app.querySelector(".bt-bubble .mascot");
+    const slot = app.querySelector("[data-ringer] .mascot");
     if (slot) slot.outerHTML = `<img class="ringer-face" src="${p.frames[0]}" alt="">`;
   }).catch(() => {});
 

@@ -14,3 +14,4 @@ test("three.js is the same pinned copy as Candle Rack's", () => {
 });
 test("the church year is Candle Rack's (apps/candles/public/js/season.js)", () => same("../public/js/season.js", "../../candles/public/js/season.js"));
 test("the portraits are Saints Match's (apps/match/public/js/portraits.js)", () => same("../public/js/portraits.js", "../../match/public/js/portraits.js"));
+test("the voxel towers are the hub's (hub/public/js/belfry.js), shared with the Drawings page", () => same("../public/js/belfry.js", "../../../hub/public/js/belfry.js"));

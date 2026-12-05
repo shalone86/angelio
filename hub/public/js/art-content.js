@@ -425,6 +425,20 @@ export const CHECKLISTS = [
       p("saint-hildegard-idle", "St. Hildegard", "Abbess and composer: a black habit, white veil, holding a sheet of music."),
     ],
   },
+  {
+    id: "bell-tower-props", title: "Bell Tower: towers and props", game: "Bell Tower",
+    note: "Everything around the ringers, made in code: four towers (one for each kind of floor), the bells, the doves, the wooden board and the houses of the town. Download mine, change it in MagicaVoxel and upload it with the same name: your bell, dove, board and house go into the game right away. The towers stretch to fit each phone and tablet, so an uploaded tower isn't used in the game yet; download them to try your ringers beside them.",
+    items: [
+      { slug: "bell-tower-spire", label: "Stone spire", size: [16, 32], download: "belltower:spire", note: "The main tower for the early floors: stone, a pointed spire with four little pinnacles, a gold cross." },
+      { slug: "bell-tower-clock", label: "Clock tower", size: [16, 32], download: "belltower:clock", note: "The Carillon floor: brick, a green pyramid roof, the clock above the window and the bells hanging in the window." },
+      { slug: "bell-tower-eastern", label: "Eastern belfry", size: [16, 32], download: "belltower:eastern", note: "The Eastern floor: white plaster, round arches, a blue onion dome and a three-bar cross." },
+      { slug: "bell-tower-night", label: "Night tower", size: [16, 32], download: "belltower:night", note: "Christmas and evenings (7 pm to 6 am): sandstone, a stepped gable with a round window that lights up." },
+      { slug: "bell-tower-bell", label: "Bell", size: [8, 8], download: "belltower:bell", note: "Every bell in the game. Paint the band pink (#FF00FF): the game colors it for each note. Hung from the top middle and sized to each bell." },
+      { slug: "bell-tower-dove", label: "Dove", size: [8, 8], download: "belltower:dove", note: "Facing right. Flies over the town, and up from the belfry when a family comes to church." },
+      { slug: "bell-tower-board", label: "Wooden board (semantron)", size: [16, 8], download: "belltower:board", note: "The Eastern floor's board, struck with a mallet. Hangs from its middle, long side left to right." },
+      { slug: "bell-tower-house", label: "Town house", size: [8, 8], download: "belltower:house", note: "One house, used all over the town at the tower's foot (sized to each spot). Its windows don't light up the way mine do." },
+    ],
+  },
 ];
 
 /** Every slug a checklist names (for the page). */
