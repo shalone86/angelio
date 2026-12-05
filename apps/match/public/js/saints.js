@@ -312,3 +312,6 @@ export const SAINTS = [
 
 export const saintById = (id) => SAINTS.find((s) => s.id === id);
 export const saintsForStage = (stageId) => (stageId === "rush" ? SAINTS : SAINTS.filter((s) => s.stage === stageId));
+
+/** What "Meet the six" says for a saint, from its own name and sign: "St. Peter: the keys". */
+export const meetLine = (s) => `${s.name}: the ${s.symbolLabel.toLowerCase().replace(/ & /g, " and ")}`;

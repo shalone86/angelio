@@ -5,6 +5,9 @@ import { stageById, waveConfig } from "./stages.js";
 import { helperById } from "./helpers.js";
 
 export const FLASH_TIME = 2.0;
+export const FIRST_LOOK = 3.0; // the first board of a game gets one more second to look (later boards keep FLASH_TIME)
+export const GLOW_AFTER = 3; // misses in a row on one board before the friendly glow
+export const GLOW_TIME = 1.2; // how long the friendly glow shows the partner card
 export const MISMATCH_TIME = 0.72;
 export const CLEAR_DELAY = 0.65;
 export const COMBO_WINDOW = 4.6;
@@ -23,7 +26,8 @@ function shuffle(arr, r) {
   return out;
 }
 
-function dealWave(g) {
+/** Deal a new board. `look` is how long the cards show face up (the helper's peekBonus adds on top). */
+function dealWave(g, look = FLASH_TIME) {
   const cfg = waveConfig(g.stage, g.wave);
   const pool = saintsForStage(g.stage.id);
   const chosen = [];
@@ -50,13 +54,14 @@ function dealWave(g) {
   g.cards = shuffle(rawCards, g.r).map((c, slot) => ({ ...c, slot }));
   g.open = [];
   g.phase = "peek";
-  g.peekLeft = Math.max(0.7, FLASH_TIME + (g.helper.peekBonus ?? 0));
+  g.peekLeft = Math.max(0.7, look + (g.helper.peekBonus ?? 0));
   g.mismatchLeft = 0;
   g.clearLeft = 0;
   g.hintLeft = 0;
   g.hintUsedThisWave = false;
   g.waveMisses = 0;
   g.waveForgives = 0;
+  g.missRun = 0; // misses in a row on this board (for the friendly glow)
   const swapScale = g.helper.swapScale ?? 1;
   g.swapInterval = (!cfg.swapEvery || g.helper.noSwap) ? 0 : Math.max(3.5, cfg.swapEvery * swapScale);
   g.swapLeft = g.swapInterval;
@@ -109,10 +114,11 @@ export function newGame({ seed = 1, stage = stageById("apostles"), helper = help
     hintUsedThisWave: false,
     waveMisses: 0,
     waveForgives: 0,
+    missRun: 0,
     swapInterval: 0,
     swapLeft: 0,
   };
-  dealWave(g);
+  dealWave(g, FIRST_LOOK); // a longer first look
   return g;
 }
 
@@ -244,7 +250,18 @@ export function flip(g, cardId) {
   c.faceUp = true;
   g.open.push(c.id);
   events.push({ type: "flip", card: c });
-  if (g.open.length < 2) return events;
+  if (g.open.length < 2) {
+    // Friendly glow: after a few misses in a row on this board, the next first card's partner glows for a moment.
+    // It's free: no points lost, no hint used, no change to stars. Then the miss run starts again.
+    if (g.missRun >= GLOW_AFTER) {
+      const mate = g.cards.find((x) => x.pairId === c.pairId && x.id !== c.id);
+      g.missRun = 0;
+      mate.hinted = true;
+      g.hintLeft = Math.max(g.hintLeft, GLOW_TIME); // never cuts St. Anthony's longer hint short
+      events.push({ type: "glow", ids: [mate.id], saintId: c.saintId });
+    }
+    return events;
+  }
 
   const a = cardById(g, g.open[0]);
   const b = cardById(g, g.open[1]);
@@ -255,6 +272,7 @@ export function flip(g, cardId) {
     a.hinted = false;
     b.hinted = false;
     g.open = [];
+    g.missRun = 0; // a match ends the run of misses
     g.streak += 1;
     g.matches += 1;
     const by = g.players === 2 ? g.turn : undefined;
@@ -316,6 +334,7 @@ export function flip(g, cardId) {
     return events;
   }
 
+  g.missRun += 1; // every miss counts toward the friendly glow, even one St. Clare forgives
   const forgiveMax = g.helper.forgivePerWave ?? 0;
   const forgiven = g.waveForgives < forgiveMax;
   if (forgiven) {
