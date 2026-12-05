@@ -1,0 +1,150 @@
+// The hymns Bell Tower rings. Every tune and every word here is public domain (all before 1931), copied note for note:
+// see "Where each tune comes from" in the README before adding one. test/hymns.test.js checks every line.
+//
+// A line: n is the melody (notes.js: "do re mi:2", ":" beats, "-" a rest). w is the words, one syllable per note:
+// a syllable ending in "-" joins the next into one word, "_" holds the syllable before over one more note.
+// A line with t (plain text) lights up as a whole on the sing-along, for lines whose words don't sit one per note.
+// No words show while ringing; they come on the finish screen ("Sing it").
+// seasons: when the hymn is rung (null = all year). Church year names come from season.js.
+import { parseLine } from "./notes.js";
+
+export const HYMNS = [
+  {
+    id: "holy", title: "Holy, Holy, Holy", tune: "NICAEA", credit: "Words: Reginald Heber, 1826. Tune: John B. Dykes, 1861.",
+    bpm: 84, seasons: null, part: "The first line",
+    lines: [{ n: "do do mi mi sol:2 sol:2", w: "Ho- ly, ho- ly, ho- ly!" }],
+  },
+  {
+    id: "silent-night-start", title: "Silent Night", tune: "STILLE NACHT", credit: "Words: Joseph Mohr, 1818, tr. John F. Young, 1859. Tune: Franz X. Gruber, 1818.",
+    bpm: 150, seasons: ["christmas"], part: "The first line",
+    lines: [
+      { n: "sol:3 la sol:2 mi:6", w: "Si- _ lent night," },
+      { n: "sol:3 la sol:2 mi:6", w: "Ho- _ ly night," },
+    ],
+  },
+  {
+    id: "westminster", title: "Westminster Quarters", tune: "WESTMINSTER QUARTERS", credit: "Tower clock chime, Cambridge, 1793.",
+    bpm: 72, seasons: null,
+    // with do on the low bell: the four chime bells are do, fa, sol and la. Each "change" is four notes; the clock rings
+    // 1 change at quarter past, 2 at half past, 3 at quarter to, 4 on the hour (then the big bell counts the hour).
+    changes: ["la sol fa do:2", "fa la sol do:2", "fa sol la fa:2", "la fa sol do:2", "do sol la fa:2"],
+    lines: [],
+  },
+  {
+    id: "guido", title: "Brother Guido's Notes", tune: "UT QUEANT LAXIS", credit: "Hymn for St. John the Baptist, 8th century. Note names: Guido of Arezzo, about 1030.",
+    bpm: 80, seasons: null, part: "The first note of each line",
+    lines: [
+      { n: "do re mi fa sol la:2", w: "Ut re mi fa sol la" },
+      { n: "la sol fa mi re do:2", w: "la sol fa mi re ut" },
+    ],
+  },
+  {
+    id: "joyful-short", title: "Joyful, Joyful", tune: "HYMN TO JOY", credit: "Words: Henry van Dyke, 1907. Tune: Ludwig van Beethoven, 1824.",
+    bpm: 100, seasons: null, part: "Lines 1, 2 and 4",
+    lines: [
+      { n: "mi mi fa sol sol fa mi re do do re mi mi:1.5 re:.5 re:2", w: "Joy- ful, joy- ful, we a- dore Thee, God of glo- ry, Lord of love;" },
+      { n: "mi mi fa sol sol fa mi re do do re mi re:1.5 do:.5 do:2", w: "Hearts un- fold like flowers be- fore Thee, Op'- ning to the sun a- bove." },
+      { n: "mi mi fa sol sol fa mi re do do re mi re:1.5 do:.5 do:2", w: "Giv- er of im- mor- tal glad- ness, Fill us with the light of day!" },
+    ],
+  },
+  {
+    id: "joyful", title: "Joyful, Joyful", tune: "HYMN TO JOY", credit: "Words: Henry van Dyke, 1907. Tune: Ludwig van Beethoven, 1824.",
+    bpm: 100, seasons: null,
+    lines: [
+      { n: "mi mi fa sol sol fa mi re do do re mi mi:1.5 re:.5 re:2", w: "Joy- ful, joy- ful, we a- dore Thee, God of glo- ry, Lord of love;" },
+      { n: "mi mi fa sol sol fa mi re do do re mi re:1.5 do:.5 do:2", w: "Hearts un- fold like flowers be- fore Thee, Op'- ning to the sun a- bove." },
+      { n: "re re mi do re mi:.5 fa:.5 mi do re mi:.5 fa:.5 mi re do re sol,:2", w: "Melt the clouds of sin and _ sad- ness; Drive the _ dark of doubt a- way;" },
+      { n: "mi mi fa sol sol fa mi re do do re mi re:1.5 do:.5 do:2", w: "Giv- er of im- mor- tal glad- ness, Fill us with the light of day!" },
+    ],
+  },
+  {
+    id: "joy-world", title: "Joy to the World", tune: "ANTIOCH", credit: "Words: Isaac Watts, 1719. Tune: arranged by Lowell Mason, 1839.",
+    bpm: 150, seasons: null, part: "The first two lines",
+    lines: [
+      { n: "do':2 ti:1.5 la:.5 sol:3 fa mi:2 re:2 do:3", w: "Joy to the world! the Lord is come;" },
+      { n: "sol la:3 la ti:3 ti do':4", w: "Let earth re- ceive her King;" },
+    ],
+  },
+  {
+    id: "old-hundredth", title: "Praise God, from Whom All Blessings Flow", tune: "OLD HUNDREDTH", credit: "Words: Thomas Ken, 1674. Tune: Louis Bourgeois, 1551.",
+    bpm: 84, seasons: null,
+    lines: [
+      { n: "do:2 do ti, la, sol, do re mi:2", w: "Praise God, from whom all bless- ings flow;" },
+      { n: "mi:2 mi mi re do fa mi re:2", w: "Praise Him, all crea- tures here be- low;" },
+      { n: "do:2 re mi re do la, ti, do:2", w: "Praise Him a- bove, ye heav'n- ly host;" },
+      { n: "sol:2 mi do re fa mi re do:2", w: "Praise Fa- ther, Son, and Ho- ly Ghost." },
+    ],
+  },
+  {
+    id: "silent-night", title: "Silent Night", tune: "STILLE NACHT", credit: "Words: Joseph Mohr, 1818, tr. John F. Young, 1859. Tune: Franz X. Gruber, 1818.",
+    bpm: 150, seasons: ["christmas"],
+    lines: [
+      { n: "sol:3 la sol:2 mi:6", w: "Si- _ lent night," },
+      { n: "sol:3 la sol:2 mi:6", w: "Ho- _ ly night," },
+      { n: "re':4 re':2 ti:6", w: "All is calm," },
+      { n: "do':4 do':2 sol:6", w: "all is bright," },
+      { n: "la:4 la:2 do':3 ti la:2 sol:3 la sol:2 mi:6", w: "Round yon Vir- gin Mo- ther _ and Child," },
+      { n: "la:4 la:2 do':3 ti la:2 sol:3 la sol:2 mi:6", w: "Ho- ly In- fant so ten- der and mild," },
+      { n: "re':4 re':2 fa':3 re' ti:2 do':6 mi':6", t: "Sleep in heav'nly peace," },
+      { n: "do':3 sol mi:2 sol:3 fa re:2 do:12", t: "sleep in heav'nly peace." },
+    ],
+  },
+  {
+    // Christ Is Risen, the Paschal troparion as sung from the family's church book (read note for note from its page).
+    // Words: only "Christ is risen!" where they sit one per note; the choir sings "ah" on the rest.
+    id: "christ-risen", title: "Christ Is Risen", tune: "Paschal troparion", credit: "Eastern Catholic chant, as sung from your church's book.",
+    bpm: 96, seasons: ["pascha"], eastern: true,
+    lines: [
+      { n: "sol, do mi sol:2", w: "Christ is ri- sen!" },
+      { n: "sol mi fa re:2 do:2", w: "Christ _ is ri- sen!" },
+      { n: "fa mi re:2 re:2 mi fa sol:2 mi:2", t: "(ah)" },
+      { n: "fa mi re:2 re:2 mi fa sol:2 mi:2", t: "(ah)" },
+      { n: "sol, sol, fa:3 mi re do re:2 re:2", t: "(ah)" },
+      { n: "sol, sol, sol:3 fa mi re mi:2 mi:2", t: "(ah)" },
+      { n: "sol, sol, la:3 sol fa mi re:2 re:2", t: "(ah)" },
+      { n: "re:2 la:2 sol fa mi:4", w: "Christ is ri- _ sen!" },
+      { n: "sol:2 sol:2 sol:2 mi:4", w: "Christ is ri- sen!" },
+    ],
+  },
+];
+
+// Tunes from the plan that wait for a note-for-note check against a printed source before they ring here.
+export const WAITING = [
+  "Holy, Holy, Holy (the rest of NICAEA)", "Immaculate Mary (LOURDES HYMN)", "Holy God, We Praise Thy Name (GROSSER GOTT)",
+  "O Come, All Ye Faithful (ADESTE FIDELES)", "O Come, O Come, Emmanuel (VENI EMMANUEL)", "Ut queant laxis (the whole chant)",
+];
+
+export const hymnById = (id) => HYMNS.find((h) => h.id === id) ?? null;
+/** In season: a hymn with no `seasons` rings all year; `tags` is one season name or a list (church.js seasonTags). */
+export const inSeason = (h, tags) => !h.seasons || [tags].flat().some((t) => h.seasons.includes(t));
+
+/** A line's words, one entry per note: { syl, word, start } (syl is null on a held note; word: which word it's in). */
+export function syllables(line) {
+  if (!line.w) return null;
+  let word = -1, joining = false;
+  return line.w.trim().split(/\s+/).map((tok) => {
+    if (tok === "_") return { syl: null, word: Math.max(0, word), start: false };
+    const start = !joining;
+    if (start) word++;
+    joining = tok.endsWith("-");
+    return { syl: joining ? tok.slice(0, -1) : tok, word, start };
+  });
+}
+
+/** A line's words for showing, in order, with the notes each one covers: [{ text, from, to }]. */
+export function wordsOf(line) {
+  if (!line.w) return [{ text: line.t ?? "", from: 0, to: Infinity }];
+  const out = [];
+  syllables(line).forEach((s, i) => {
+    const w = (out[s.word] ??= { text: "", from: i, to: i });
+    if (s.syl !== null) w.text += s.syl;
+    w.to = i;
+  });
+  return out;
+}
+
+/** Every note of the chosen lines in order: { d, beats, line, at } (at: the note's place in its line). */
+export function notesOf(hymn, lines = null) {
+  const pick = lines ?? hymn.lines.map((_, i) => i);
+  return pick.flatMap((li) => parseLine(hymn.lines[li].n).map((n, at) => ({ ...n, line: li, at })));
+}

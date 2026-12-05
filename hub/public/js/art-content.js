@@ -415,6 +415,16 @@ export const CHECKLISTS = [
       { slug: "procession-angel", label: "Guardian angel", size: [8, 8], note: "Swoops in for the Guardian Angel upgrade." },
     ],
   },
+  {
+    id: "bell-tower-ringers", title: "Bell Tower: the ringers", game: "Bell Tower",
+    note: "Who rings the bells with you, shown in the corner while you ring and on the home page. Idle only, facing front. St. Cecilia, St. Clare, St. Benedict and St. John Chrysostom ring here too: draw them on the Saints Match lists and they show in both games. Until you upload one, the game shows a stand-in made from your monk, nun or priest model.",
+    items: [
+      p("bell-ringer-brother-idle", "Brother Ringer", "A monk in a brown habit with a bell rope in his hands. Rings from the start."),
+      p("bell-ringer-sister-idle", "Sister Ringer", "A sister in a dark habit with a white cord, holding a handbell. Rings from the start."),
+      p("saint-dunstan-idle", "St. Dunstan", "Bishop of Canterbury and patron of bell ringers: a bishop's cope and mitre, holding a small bell."),
+      p("saint-hildegard-idle", "St. Hildegard", "Abbess and composer: a black habit, white veil, holding a sheet of music."),
+    ],
+  },
 ];
 
 /** Every slug a checklist names (for the page). */
