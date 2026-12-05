@@ -3,7 +3,7 @@
 import { SUBJECTS, APP_LIST } from "./apps.js";
 import { jingleOnce } from "./jingle.js";
 import { ofTheDay } from "./day-picks.js";
-import { inProgress, TRACKS } from "./today.js";
+import { inProgress, doneToday, TRACKS } from "./today.js";
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
@@ -181,12 +181,19 @@ if (codeForm) showCode(getCode());
   };
 })();
 
-// Today's Lesson banner: a plan the kid has started today and not finished says "Keep going" (kept per kid by kit/today.js).
+// Today's Lesson banner: a plan the kid has started today and not finished says "Keep going" (kept per kid by kit/today.js);
+// a finished day says so.
 try {
   const line = document.getElementById("today-line");
   const left = line ? inProgress() : [];
+  const done = line ? doneToday() : [];
   if (left.length) {
     const p = left[0];
     line.textContent = `▶ Keep going · ${TRACKS[p.track].title}, ${p.count} of ${p.total} done`;
+  } else if (done.length >= Object.keys(TRACKS).length) {
+    line.textContent = "✔ All done for today! See you tomorrow.";
+  } else if (done.length) {
+    const other = Object.keys(TRACKS).find((t) => !done.includes(t));
+    line.textContent = `✔ ${TRACKS[done[0]].title} done today · ${TRACKS[other].title} is waiting`;
   }
 } catch { /* no storage: the usual words stay */ }

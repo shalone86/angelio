@@ -9,6 +9,9 @@ import {
   isVoiceActive,
   clearAutoMute,
   resetCutoffs,
+  voiceTurnedOnByKid,
+  isVoiceKeptOn,
+  forgetVoiceKeptOn,
 } from "../../kit/tts.js";
 import { settings, setSetting } from "../../kit/store.js";
 
@@ -109,6 +112,76 @@ test("auto-mute is temporary per level and resets on clearAutoMute without overr
     assert.equal(isVoiceActive(), false);
   } finally {
     setSetting("readAloud", true);
+    resetCutoffs();
+    globalThis.speechSynthesis = prevSynth;
+    globalThis.SpeechSynthesisUtterance = prevUtt;
+  }
+});
+
+test("a kid who turns the voice back on after an auto-pause keeps it on for the rest of the game", async () => {
+  const prevSynth = globalThis.speechSynthesis;
+  const prevUtt = globalThis.SpeechSynthesisUtterance;
+  let currentUtt = null;
+  const mockSynth = {
+    speaking: false,
+    pending: false,
+    getVoices: () => [{ name: "Test English", lang: "en-US" }],
+    resume: () => {},
+    speak: (u) => { currentUtt = u; mockSynth.speaking = true; u.onstart?.(); },
+    cancel: () => { mockSynth.speaking = false; const u = currentUtt; currentUtt = null; u?.onend?.(); },
+  };
+  globalThis.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+  globalThis.speechSynthesis = mockSynth;
+  const skipFive = async (tag) => {
+    for (let i = 0; i < 5; i++) {
+      speak(`${tag} line ${i}`);
+      await new Promise((r) => setTimeout(r, 175));
+      stop({ count: true });
+    }
+  };
+
+  try {
+    setSetting("readAloud", true);
+    forgetVoiceKeptOn();
+    resetCutoffs();
+
+    // Turning the voice on when it never paused itself changes nothing: auto-pause still works.
+    assert.equal(voiceTurnedOnByKid(), false);
+    assert.equal(isVoiceKeptOn(), false);
+    await skipFive("Before");
+    assert.equal(isAutoMuted(), true);
+
+    // The kid taps 🔊 (what wireVoiceToggle does): voice is back and kept on.
+    assert.equal(voiceTurnedOnByKid(), true);
+    setSetting("readAloud", true);
+    resetCutoffs();
+    assert.equal(isVoiceActive(), true);
+    assert.equal(isVoiceKeptOn(), true);
+
+    // Skipping fast again no longer pauses it.
+    await skipFive("After");
+    assert.equal(isAutoMuted(), false);
+    assert.equal(isVoiceActive(), true);
+
+    // A new level in the same game keeps it on too.
+    clearAutoMute();
+    await skipFive("Next level");
+    assert.equal(isAutoMuted(), false);
+    assert.equal(isVoiceActive(), true);
+
+    // The kid can still turn it off on purpose.
+    setSetting("readAloud", false);
+    assert.equal(isVoiceActive(), false);
+
+    // A fresh game starts with auto-pause working again.
+    setSetting("readAloud", true);
+    forgetVoiceKeptOn();
+    resetCutoffs();
+    await skipFive("Fresh game");
+    assert.equal(isAutoMuted(), true);
+  } finally {
+    setSetting("readAloud", true);
+    forgetVoiceKeptOn();
     resetCutoffs();
     globalThis.speechSynthesis = prevSynth;
     globalThis.SpeechSynthesisUtterance = prevUtt;

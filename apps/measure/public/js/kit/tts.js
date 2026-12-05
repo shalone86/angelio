@@ -63,8 +63,23 @@ export function createCutoffTracker({ limit = CUTOFF_MUTE_LIMIT, minElapsedMs = 
 
 const cutoffs = createCutoffTracker();
 let autoMuted = false;
+// A kid who turns the voice back on after it paused itself wants it: no more auto-pauses until they leave
+// this game (a page reload or another app starts fresh). Moving between levels keeps it.
+let keptOn = false;
 
 export const isAutoMuted = () => autoMuted;
+export const isVoiceKeptOn = () => keptOn;
+
+/** Call when the kid taps the voice button on. If the voice had paused itself, it now stays on for the rest of the game. */
+export function voiceTurnedOnByKid() {
+  if (autoMuted) keptOn = true;
+  return keptOn;
+}
+
+/** Forget the kid's "keep it on" (tests, or a fresh game). */
+export function forgetVoiceKeptOn() {
+  keptOn = false;
+}
 export const isVoiceActive = () => Boolean(settings().readAloud && !autoMuted);
 
 function syncVoiceButtons() {
@@ -148,7 +163,7 @@ export function stop({ count = true } = {}) {
   playId++;
   if (player && !player.paused) player.pause();
   if (typeof speechSynthesis !== "undefined" && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
-  if (count && isVoiceActive()) {
+  if (count && isVoiceActive() && !keptOn) {
     const res = cutoffs.onStop({ count: true });
     if (res.muted) autoMuteVoice();
   } else {
