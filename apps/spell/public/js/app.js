@@ -1,4 +1,4 @@
-// Spelling: grades 1 to 3, plus the family's own weekly words. Plain ES modules, no build step.
+// Spelling: grades 1 to 5, plus the family's own weekly words. Plain ES modules, no build step.
 
 import * as S from "./kit/store.js";
 import { jingleOnce } from "./kit/jingle.js";
@@ -13,7 +13,7 @@ import { keepDockVisible } from "./kit/dock.js";
 import { showLesson } from "./kit/lesson.js";
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
 import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
-import { GRADES, LEVELS, MINE, levelById, makeLevel, PER_LEVEL, starsFor, wordOf, focusIndexes, letterNames, parseMyWords, LETTER_SOUNDS, soundIdsFor, soundSpeak, QWERTY_ROWS, usesQwerty } from "./spelling.js";
+import { GRADES, LEVELS, MINE, levelById, makeLevel, PER_LEVEL, starsFor, wordOf, focusIndexes, letterNames, parseMyWords, LETTER_SOUNDS, soundIdsFor, soundSpeak, QWERTY_ROWS, usesQwerty, splitSentence } from "./spelling.js";
 
 import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
 import * as todayMod from "./today.js";
@@ -26,7 +26,7 @@ const route = createRouter([
   [/^words$/, viewWords],
   [/^grownups$/, () => {
     viewGrownups(app, {
-      extraToggles: [["qwerty", "Full QWERTY keyboard for all grades", "3rd grade always uses the full A–Z keyboard. Turn this on for 1st grade, 2nd grade, and My Words too."]],
+      extraToggles: [["qwerty", "Full QWERTY keyboard for all grades", "3rd to 5th grade always use the full A–Z keyboard. Turn this on for 1st grade, 2nd grade, and My Words too."]],
       about: ABOUT,
     });
     addMyWordsLink();
@@ -44,10 +44,17 @@ const ABOUT = `
     <li><b>2nd grade:</b> magic e, ai/ay, ee/ea, oa/ow; then igh and y, y at the end (baby), bossy r, oi/oy and ou/ow, tch and dge.</li>
     <li><b>3rd grade:</b> the rules for adding endings (drop the e, double the last letter, y to i, f to ves); then silent letters,
       -tion/-ture/-le, and ABC order (by the first, then the second letter).</li>
+    <li><b>4th grade:</b> oo/ew/ue, au/aw, soft c and g, ph and gh; then prefixes (un, re, pre, dis, mis), suffixes (-ful, -less,
+      -ness, -ly), homophones (night, knight) and dictionary guide words.</li>
+    <li><b>5th grade:</b> i before e, doubling in longer words (beginning, visiting), -able/-ible, -sion/-tion; then word roots
+      (tele, scope, graph, port), more homophones (pray, prey), guide words to the third letter, and more silent letters.</li>
   </ul>
+  <p>From 4th grade, every word comes with a short sentence, read aloud and shown with the word left out, as in a spelling bee.
+    Homophones are picked by the sentence they fit. (there/their/they're, to/too/two, your/you're and its/it's are in
+    <a href="https://angelio.org/grammar/">Grammar!</a>.)</p>
   <p>Each level starts with a card that explains the pattern. Then your child picks the right spelling of three, fills in the
     missing part of a word (with 1st-grade 🔊 buttons to preview Mom or Dad saying each phonetic sound), and spells words with
-    letter tiles or by typing on a physical or full 3rd-grade QWERTY keyboard. The wrong choices are the mistakes kids really make
+    letter tiles or by typing on a physical or full QWERTY keyboard (always on from 3rd grade). The wrong choices are the mistakes kids really make
     (rane for rain, duk for duck, hoping for hopping), never a real word that sounds the same.</p>
   <p><b>My Words:</b> type this week's spelling list from school, and it becomes a level of its own at the top of the home page.</p>
   <p>A mistake gets a hint and a second try; after that the answer is shown and spelled out, and the game moves on.</p>`;
@@ -208,7 +215,12 @@ function lessonFor(level) {
     const shown = level.cardWords ? level.words.filter(([sp]) => level.cardWords.includes(sp)) : level.words.slice(0, 3);
     ex = `<div class="lesson-words">${shown.map(([spec, emoji]) => `<span class="lesson-word lesson-focus"><span class="pic">${emoji}</span>${wordHtml(wordOf(spec), focusIndexes(spec))}</span>`).join("")}</div>`;
   } else if (level.kind === "rule") {
-    ex = `<div class="lesson-words">${level.words.slice(0, 2).map(([w, base, end, emoji]) => `<span class="lesson-word lesson-focus"><span class="pic">${emoji}</span><span class="rule-sum">${esc(base)} + ${esc(end)}</span><span class="spelled">${esc(w)}</span></span>`).join("")}</div>`;
+    ex = `<div class="lesson-words">${level.words.slice(0, 2).map(([w, base, end, emoji]) => `<span class="lesson-word lesson-focus"><span class="pic">${emoji}</span><span class="rule-sum">${esc(level.prefix ? `${end} + ${base}` : `${base} + ${end}`)}</span><span class="spelled">${esc(w)}</span></span>`).join("")}</div>`;
+  } else if (level.kind === "homophone") {
+    ex = `<div class="lesson-words">${level.words.slice(0, 4).map(([w, emoji]) => `<span class="lesson-word lesson-focus"><span class="pic">${emoji}</span><span class="spelled">${esc(w)}</span></span>`).join("")}</div>`;
+  } else if (level.kind === "guide") {
+    const { guides: [a, b], word } = level.example;
+    ex = dictPage([a, b], `<span class="dict-word on lesson-focus">${esc(word)} ✓</span>`);
   } else if (level.kind === "abc") {
     ex = `<div class="lesson-words">${["cat", "clock", "crab"].map((w) => `<span class="lesson-word lesson-focus"><span class="spelled"><b class="hl">${w.slice(0, 2)}</b>${w.slice(2)}</span></span>`).join("")}</div>`;
   }
@@ -216,27 +228,52 @@ function lessonFor(level) {
   return { emoji: level.emoji, title: level.title, rule: level.teach, exampleHtml: ex, voice: level.say };
 }
 
+/** A dictionary page with its two guide words at the top (the letter that decides in color), and what's on it. */
+const dictPage = ([a, b], inside = "", p = -1) => `<div class="dict-page"><div class="dict-top"><span class="spelled">${hlAt(a, p)}</span><span class="dict-dots" aria-hidden="true">📖</span><span class="spelled">${hlAt(b, p)}</span></div>${inside}</div>`;
+/** A word with its letter at p in color (none when p < 0). */
+const hlAt = (w, p) => (p < 0 ? esc(w) : `${esc(w.slice(0, p))}<b class="hl">${esc(w[p])}</b>${esc(w.slice(p + 1))}`);
+const NTH = ["first", "second", "third", "fourth"];
+
 /** A word in big letters, with some letters (the tricky part) in color. */
 const wordHtml = (w, hl = []) => `<span class="spelled">${[...w].map((c, i) => (hl.includes(i) ? `<b class="hl">${esc(c)}</b>` : esc(c))).join("")}</span>`;
 const plain = (html) => String(html).replace(/<[^>]+>/g, "");
 
 function hintFor(q, level) {
   if (q.type === "abc") return q.second ? `They all start with ${q.words[0][0]}, so look at the second letter. Which one comes first in the ABC?` : "Look at the first letter of each word. Which letter comes first in the ABC?";
+  if (q.type === "page" || q.type === "where") {
+    const same = q.p ? `They all start with ${q.guides[0].slice(0, q.p)}, so look` : "Look";
+    return `${same} at the ${NTH[q.p]} letter. Is it between ${q.guides[0][q.p]} and ${q.guides[1][q.p]} in the ABC?`;
+  }
+  if (q.type === "fit") return `Read the sentence: ${q.sentence} Which word means that?`;
   if (level.kind === "mine") return `Say it slowly: ${q.word}. Listen for every sound, and write a letter for each one.`;
   return `Say it slowly: ${q.word}. ${plain(level.teach)}`;
 }
-const rightLine = (q) => (q.type === "abc" ? `${q.answer.split(" ").join(", ")}.` : `${q.word}: ${letterNames(q.word)}.`);
+function rightLine(q) {
+  if (q.type === "abc") return `${q.answer.split(" ").join(", ")}.`;
+  const [a, b] = q.guides ?? [];
+  if (q.type === "page" || (q.type === "where" && q.answer === "on")) return `${q.word} comes between ${a} and ${b}.`;
+  if (q.type === "where") return q.answer === "before" ? `${q.word} comes before ${a}.` : `${q.word} comes after ${b}.`;
+  return `${q.word}: ${letterNames(q.word)}.`;
+}
 
 // ───────── shared pieces ─────────
 
-/** The picture (or a big "hear it" button for My Words) with a 🔊 to hear the word again. */
+/** The picture (or a big "hear it" button for My Words) with a 🔊 to hear the word again, and its sentence with a blank. */
 function pictureHtml(q) {
-  if (!q.emoji) return `<button class="hear-big" data-own-sound data-hear aria-label="Hear the word">🔊<span>Hear the word</span></button>`;
+  const line = sentenceHtml(q);
+  if (!q.emoji) return `<button class="hear-big${line ? " slim" : ""}" data-own-sound data-hear aria-label="Hear the word">🔊<span>Hear the word</span></button>${line}`;
   return `<div class="sound-card small"><span class="pic big" aria-hidden="true">${q.emoji}</span>
-    <button class="hear-sound" data-own-sound data-hear aria-label="Hear the word">🔊</button></div>`;
+    <button class="hear-sound" data-own-sound data-hear aria-label="Hear the word">🔊</button></div>${line}`;
 }
-const wireHear = (ctx, q) => { const b = ctx.board.querySelector("[data-hear]"); if (b) b.onclick = () => speak(q.word, { force: true }); };
-const ruleSum = (q) => (q.base ? `<div class="rule-sum big">${esc(q.base)} <span class="plus">+</span> ${esc(q.end)}</div>` : "");
+/** The word's sentence, with a blank where the word goes (filled in once it's right). */
+function sentenceHtml(q) {
+  const parts = q.sentence ? splitSentence(q.sentence, q.word) : null;
+  if (!parts) return "";
+  return `<p class="sentence">${esc(parts[0])}<span class="gap" aria-label="blank">&nbsp;</span>${esc(parts[1])}</p>`;
+}
+const fillGap = (ctx, q) => ctx.board.querySelectorAll(".gap").forEach((g) => { g.textContent = q.word; g.classList.add("filled"); });
+const wireHear = (ctx, q) => { const b = ctx.board.querySelector("[data-hear]"); if (b) b.onclick = () => speak(q.sentence ? `${q.word}. ${q.sentence}` : q.word, { force: true }); };
+const ruleSum = (q) => { const [a, b] = q.parts ?? [q.base, q.end]; return a ? `<div class="rule-sum big">${esc(a)} <span class="plus">+</span> ${esc(b)}</div>` : ""; };
 
 /** Choices in the dock; resolves on the right one (or after two misses, with the answer shown). */
 function choose(ctx, q, kind, html, { onRight } = {}) {
@@ -323,7 +360,8 @@ const ASK = {
   async pick(q, ctx) {
     ctx.board.innerHTML = `${pictureHtml(q)}${ruleSum(q)}`;
     wireHear(ctx, q);
-    await choose(ctx, q, "word-choices", q.choices.map((c) => `<button class="choice-card word-pick" data-v="${esc(c)}"><span class="spelled">${esc(c)}</span></button>`).join(""));
+    await choose(ctx, q, "word-choices", q.choices.map((c) => `<button class="choice-card word-pick" data-v="${esc(c)}"><span class="spelled">${esc(c)}</span></button>`).join(""),
+      { onRight: () => fillGap(ctx, q) });
   },
   // Rule levels: base + ending = ? (the same as pick, with the sum shown).
   async rule(q, ctx) { return ASK.pick(q, ctx); },
@@ -342,7 +380,7 @@ const ASK = {
       return `<div class="sound-choice">${btn}<button type="button" class="hear-mini" data-own-sound data-say-sound="${esc(soundSpeak(c, { end }))}" aria-label="Hear sound for ${esc(c)}">🔊</button></div>`;
     };
     await choose(ctx, q, "letter-choices", q.choices.map(choiceBtn).join(""),
-      { onRight: () => { blank.textContent = q.answer; blank.classList.add("filled"); FX.pop(blank, 1.1); } });
+      { onRight: () => { blank.textContent = q.answer; blank.classList.add("filled"); FX.pop(blank, 1.1); fillGap(ctx, q); } });
   },
   // Spell it from letter tiles (1st/2nd grade) or a full 26-letter QWERTY keyboard (3rd grade or toggle), plus physical keyboard typing.
   async spell(q, ctx) {
@@ -411,6 +449,7 @@ const ASK = {
             onBackspace: () => { const b = ctx.dock.querySelector("[data-back]"); if (b) FX.pop(b, 1.08); backspace(); },
           });
         });
+        fillGap(ctx, q);
         if (ok) { sfx.right(); FX.confetti(20); const p = praise(); ctx.tell(p, `${p} ${rightLine(q)}`); return; }
         ctx.tell("Here's the answer.", `Here's how to spell it: ${rightLine(q)}`);
         await new Promise((r) => setTimeout(r, 1600));
@@ -450,6 +489,7 @@ const ASK = {
       onFail: () => `Listen again: ${q.word}.`,
     });
     unbind();
+    fillGap(ctx, q);
     if (ok) { sfx.right(); FX.confetti(20); const p = praise(); ctx.tell(p, `${p} ${rightLine(q)}`); return; }
     ctx.tell("Here's the answer.", `Here's how to spell it: ${rightLine(q)}`);
     await new Promise((r) => setTimeout(r, 1600));
@@ -468,6 +508,26 @@ const ASK = {
     if (ok) { sfx.right(); FX.confetti(20); const p = praise(); ctx.tell(p, `${p} ${rightLine(q)}`); return; }
     ctx.tell("Here's the answer.", `Here's the A B C order: ${rightLine(q)}`);
     await new Promise((r) => setTimeout(r, 1600));
+  },
+  // Homophones: the sentence with a blank; pick the word that sounds the same but fits it.
+  async fit(q, ctx) {
+    ctx.board.innerHTML = pictureHtml(q);
+    wireHear(ctx, q);
+    await choose(ctx, q, "word-choices", q.choices.map((c) => `<button class="choice-card word-pick" data-v="${esc(c)}"><span class="spelled">${esc(c)}</span></button>`).join(""),
+      { onRight: () => fillGap(ctx, q) });
+  },
+  // Guide words: which of three words is on this dictionary page?
+  async page(q, ctx) {
+    ctx.board.innerHTML = dictPage(q.guides, `<span class="dict-word empty">?</span>`, q.p);
+    const spot = ctx.board.querySelector(".dict-word");
+    await choose(ctx, q, "word-choices", q.choices.map((c) => `<button class="choice-card word-pick" data-v="${esc(c)}"><span class="spelled">${hlAt(c, q.p)}</span></button>`).join(""),
+      { onRight: () => { spot.textContent = q.answer; spot.classList.replace("empty", "on"); FX.pop(spot, 1.1); } });
+  },
+  // Guide words: does this word go before the page, on it, or after it?
+  async where(q, ctx) {
+    ctx.board.innerHTML = `<div class="where-word spelled">${hlAt(q.word, q.p)}</div>${dictPage(q.guides, "", q.p)}`;
+    const label = { before: "⬅️ Before", on: "📖 On this page", after: "After ➡️" };
+    await choose(ctx, q, "word-choices where-choices", q.choices.map((c) => `<button class="choice-card word-pick" data-v="${c}"><span class="where-label">${label[c]}</span></button>`).join(""));
   },
 };
 

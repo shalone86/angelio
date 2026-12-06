@@ -1,7 +1,10 @@
-// Spelling, grades 1 to 3: the spelling patterns in the same order as Read Aloud (short vowels, -ck, sh ch th,
+// Spelling, grades 1 to 5: the spelling patterns in the same order as Read Aloud (short vowels, -ck, sh ch th,
 // blends, endings, magic e, vowel teams, bossy r…), then the rules for adding endings (drop the e, double the
 // last letter, y to i, f to ves), silent letters, ABC order, and the family's own weekly words ("My Words").
+// 4th and 5th grade (their levels are in spelling45.js) add prefixes and suffixes, homophones in sentences,
+// dictionary guide words and word roots; every word there comes with a short sentence, read aloud.
 // Pure data and question making (no DOM); tested in test/spelling.test.js.
+import { LEVELS_45, GRADES_45, HOMOPHONES_45, GUIDE_WORDS } from "./spelling45.js";
 //
 // A word is written with its tricky part in brackets: "r(ai)n". The tricky part is what the level teaches; the
 // other ways to spell that sound (ALT) make the wrong choices: "rayn", "rane". "x_e" is a magic-e spelling:
@@ -48,6 +51,7 @@ export const HOMOPHONE_GROUPS = [
   ["dear", "deer"], ["wear", "where"], ["flour", "flower"], ["hour", "our"], ["for", "four"],
   ["cent", "scent", "sent"], ["cell", "sell"], ["fur", "fir"], ["blue", "blew"], ["wood", "would"],
   ["red", "read"], ["led", "lead"], ["threw", "through"], ["weather", "whether"],
+  ...HOMOPHONES_45,
 ];
 const HOMO_MAP = new Map();
 for (const group of HOMOPHONE_GROUPS) {
@@ -68,9 +72,11 @@ export const BAD_WORDS = new Set([
 export const badFoil = (word, foil) => !foil || foil === word || foil.length < 2 || sameSound(word, foil) || BAD_WORDS.has(foil);
 
 // The levels. kind: "pattern" (a spelling pattern: pick the spelling, fill the missing part, spell it),
-// "rule" (add an ending: base + ending = ?), "abc" (ABC order), "mine" (the family's words, set on the grown-ups page).
+// "rule" (add an ending: base + ending = ?, or a prefix: un + lock = ?), "abc" (ABC order), "homophone" (which word
+// fits the sentence?), "guide" (dictionary guide words), "mine" (the family's words, set on the grown-ups page).
 // alt: for each tricky part, the other ways to spell it (the first two make the wrong choices).
-// words: [spec, emoji]; rule words: [word, base, ending, emoji, [two wrong spellings]].
+// words: [spec, emoji, sentence?]; rule words: [word, base, ending, emoji, [two wrong spellings], sentence?].
+// A "Meet …" level starts a new idea, so it asks more easy questions and fewer to spell.
 const SHORT = { a: ["i", "o", "u"], i: ["a", "o", "u"], o: ["a", "u", "i"], u: ["a", "o", "i"], e: ["a", "o", "u"] };
 
 export const LEVELS = [
@@ -269,6 +275,8 @@ export const LEVELS = [
     teach: "Put words in <b>ABC order</b> by their first letter. Same first letter? Look at the <b>second</b> letter: <b>ca</b>t, <b>cl</b>ock, <b>cr</b>ab.",
     say: "To put words in A B C order, look at the first letter of each word. If two words start with the same letter, look at the second letter instead. Cat, clock, crab!",
   },
+  // ── 4th and 5th grade (spelling45.js) ──
+  ...LEVELS_45,
 ];
 
 /** The family's own words (the grown-ups page): a level of its own, shown first. */
@@ -283,10 +291,19 @@ export const GRADES = [
     levels: ["Long vowels", "More vowel teams"] },
   { n: 5, title: "3rd Grade", emoji: "🦁", blurb: "The rules for endings (drop the e, double it, y to i, f to ves), silent letters, -tion -ture -le, and ABC order.",
     levels: ["Adding endings", "Tricky spellings and ABC order"] },
+  ...GRADES_45,
 ];
 
 export const levelById = (id) => (id === MINE.id ? MINE : LEVELS.find((l) => l.id === id));
 export const PER_LEVEL = 8;
+/** A "Meet …" level: the first look at a new idea. */
+export const isMeet = (level) => /^meet\b/i.test(level?.title ?? "");
+
+/** The sentence around a word: [before, after], to show it with a blank (null when the word isn't in it). */
+export function splitSentence(sentence, word) {
+  const m = new RegExp(`\\b${word}\\b`, "i").exec(sentence ?? "");
+  return m ? [sentence.slice(0, m.index), sentence.slice(m.index + m[0].length)] : null;
+}
 
 /** The family's words from the grown-ups page: letters only, lowercase, no repeats. */
 export function parseMyWords(text) {
@@ -351,24 +368,27 @@ export function wrongSpellings(level, spec, rand) {
 //  rule:    base + ending = ?  (pick), then spell the new word
 
 function pickQ(word, emoji, wrong, rand, extra = {}) {
-  return { type: "pick", word, emoji, prompt: "Which one is spelled right?", say: `Which one spells ${word}? ${word}.`,
-    answer: word, choices: shuffle([word, ...wrong], rand), ...extra };
+  const say = extra.sentence ? `Which one spells ${word}? ${extra.sentence}` : `Which one spells ${word}? ${word}.`;
+  return { type: "pick", word, emoji, prompt: "Which one is spelled right?", say, answer: word, choices: shuffle([word, ...wrong], rand), ...extra };
 }
-function missingQ(level, spec, emoji, rand) {
+function missingQ(level, spec, emoji, rand, sentence = "") {
   const { pre, focus, post } = parse(spec);
   const w = wordOf(spec);
   const others = (level.alt[focus] ?? []).filter((o) => !o.includes("_") && !badFoil(w, spellWith(spec, o)));
-  return { type: "missing", word: w, spec, emoji, pre, post, prompt: "What's missing?", say: `${w}. Which letters are missing from ${w}?`,
-    answer: focus, choices: shuffle([focus, ...others.slice(0, 2)], rand) };
+  const say = sentence ? `${sentence} Which letters are missing from ${w}?` : `${w}. Which letters are missing from ${w}?`;
+  return { type: "missing", word: w, spec, emoji, pre, post, prompt: "What's missing?", say,
+    answer: focus, choices: shuffle([focus, ...others.slice(0, 2)], rand), ...(sentence ? { sentence } : {}) };
 }
 /** Letter tiles: the word's letters plus look-alikes (the other ways to spell the tricky part, then any letters). */
-export function spellQ(word, emoji, rand, { extra = 3, tempt = "", spec = null } = {}) {
+export function spellQ(word, emoji, rand, { extra = 3, tempt = "", spec = null, sentence = "" } = {}) {
+  const n = Math.max(3, Math.min(extra, 14 - word.length)); // a long word gets fewer extra tiles (14 at most, so they fit)
   const extras = [];
   const mine = new Set(word);
   for (const c of [...tempt]) if (/[a-z]/.test(c) && !mine.has(c) && !extras.includes(c)) extras.push(c);
-  for (const c of shuffle([...ABC], rand)) { if (extras.length >= extra) break; if (!mine.has(c) && !extras.includes(c) && c !== "q" && c !== "x") extras.push(c); }
-  return { type: "spell", word, emoji, spec, prompt: "Spell it!", say: `Spell ${word}. ${word}.`, answer: word, letters: [...word],
-    tiles: shuffle([...word, ...extras.slice(0, extra)], rand) };
+  for (const c of shuffle([...ABC], rand)) { if (extras.length >= n) break; if (!mine.has(c) && !extras.includes(c) && c !== "q" && c !== "x") extras.push(c); }
+  const say = sentence ? `Spell ${word}. ${sentence} ${word}.` : `Spell ${word}. ${word}.`;
+  return { type: "spell", word, emoji, spec, prompt: "Spell it!", say, answer: word, letters: [...word],
+    tiles: shuffle([...word, ...extras.slice(0, n)], rand), ...(sentence ? { sentence } : {}) };
 }
 function abcQ(pool, k, rand, usedFirst = new Set()) {
   // Questions 1–4: three or four words with different first letters. 5–8: the same first letter, look at the second.
@@ -398,17 +418,77 @@ function abcQ(pool, k, rand, usedFirst = new Set()) {
   return { type: "abc", second: false, words, prompt: "Tap them in ABC order", say: "Tap the words in A B C order. Which one comes first?", answer: sorted };
 }
 
-const sayEnd = (e) => ({ ing: "I, N, G", ed: "E, D", es: "E, S", s: "S" }[e] ?? e);
+const sayEnd = (e) => ({ ing: "I, N, G", ed: "E, D", es: "E, S", s: "S" }[e] ?? letterNames(e));
 
-/** All the words in the levels (for ABC order). */
-export const ALL_WORDS = [...new Set(LEVELS.flatMap((l) => (l.words ?? []).map((w) => (l.kind === "rule" ? w[0] : wordOf(w[0])))))].sort();
+// ───────── guide words ─────────
+// A dictionary page shows two guide words, its first and last word. Every word here shares its first p letters
+// with the others, and its letter at p (0 = the first) is different, so that letter decides the ABC order.
+
+/** Words that share their first p letters, by their letter at p: [Map(letter → words)]. */
+function guideGroups(pool, p) {
+  const by = new Map();
+  for (const w of pool) {
+    if (w.length <= p) continue;
+    const k = w.slice(0, p);
+    if (!by.has(k)) by.set(k, new Map());
+    const m = by.get(k);
+    if (!m.has(w[p])) m.set(w[p], []);
+    m.get(w[p]).push(w);
+  }
+  return [...by.values()];
+}
+/** n words that share their first p letters, each with a different letter at p, in ABC order. */
+function spread(pool, p, n, rand) {
+  const m = pick(rand, guideGroups(pool, p).filter((g) => g.size >= n));
+  return shuffle([...m.keys()], rand).slice(0, n).sort().map((l) => pick(rand, m.get(l)));
+}
+/** Which of three words is on the page? One comes before the first guide word, one between, one after the last. */
+export function pageQ(pool, p, rand) {
+  const [before, g1, on, g2, after] = spread(pool, p, 5, rand);
+  return { type: "page", word: on, guides: [g1, g2], p, prompt: "Which word is on this page?",
+    say: `The guide words are ${g1} and ${g2}. Which word is on this page?`, answer: on, choices: shuffle([before, on, after], rand) };
+}
+/** Where does a word go: before this page, on it, or after it? */
+export function whereQ(pool, p, spot, rand) {
+  const [a, b, c] = spread(pool, p, 3, rand);
+  const [g1, w, g2] = spot === "before" ? [b, a, c] : spot === "on" ? [a, b, c] : [a, c, b];
+  return { type: "where", word: w, guides: [g1, g2], p, prompt: `Where does ${w} go?`,
+    say: `The guide words are ${g1} and ${g2}. Where does ${w} go: before this page, on this page, or after it?`,
+    answer: spot, choices: ["before", "on", "after"] };
+}
+export const GUIDE_POOL = [...new Set(GUIDE_WORDS)].sort();
+
+/** All the words in a level (pattern words are written with brackets). */
+const levelWords = (l) => (l.words ?? []).map((w) => (l.kind === "pattern" ? wordOf(w[0]) : w[0]));
+/** All the words in the levels. */
+export const ALL_WORDS = [...new Set(LEVELS.flatMap(levelWords))].sort();
+/** The words of the levels up to a grade (ABC order in 3rd grade uses only 1st to 3rd grade words). */
+export const wordsUpTo = (grade) => [...new Set(LEVELS.filter((l) => l.grade <= grade).flatMap(levelWords))].sort();
 
 export function makeLevel(level, seed = Date.now(), myWords = []) {
   const rand = seeded(seed);
   const extra = level.grade >= 5 ? 4 : 3;
+  const intro = isMeet(level);
   if (level.kind === "abc") {
-    const usedFirst = new Set();
-    return Array.from({ length: PER_LEVEL }, (_, k) => abcQ(ALL_WORDS, k, rand, usedFirst));
+    const usedFirst = new Set(), pool = wordsUpTo(level.grade);
+    return Array.from({ length: PER_LEVEL }, (_, k) => abcQ(pool, k, rand, usedFirst));
+  }
+  if (level.kind === "guide") {
+    const out = level.depth.page.map((p) => pageQ(GUIDE_POOL, p, rand));
+    const spots = shuffle(["before", "on", "after", pick(rand, ["before", "on", "after"])], rand);
+    level.depth.where.forEach((p, k) => out.push(whereQ(GUIDE_POOL, p, spots[k % spots.length], rand)));
+    return out;
+  }
+  if (level.kind === "homophone") {
+    // which word fits the sentence (the choices are the words that sound the same), then spell it
+    const ws = shuffle(level.words, rand), nFit = intro ? 5 : 4;
+    const twinsOf = (w) => level.words.map(([x]) => x).filter((x) => sameSound(w, x));
+    const out = ws.slice(0, nFit).map(([w, emoji, sentence]) => ({ type: "fit", word: w, emoji, sentence, prompt: "Which word fits?",
+      say: `${sentence} Which word fits?`, answer: w, choices: shuffle([w, ...twinsOf(w)], rand) }));
+    for (const [w, emoji, sentence] of ws.slice(nFit, PER_LEVEL)) {
+      out.push({ ...spellQ(w, emoji, rand, { extra, tempt: twinsOf(w).join(""), sentence }), say: `Spell ${w}, as in: ${sentence}` });
+    }
+    return out;
   }
   if (level.kind === "mine") {
     if (!myWords.length) return [];
@@ -417,23 +497,30 @@ export function makeLevel(level, seed = Date.now(), myWords = []) {
     return ws.map((w, k) => (k < 3 ? pickQ(w, "", lookAlikes(w, rand).slice(0, 2), rand) : spellQ(w, "", rand, { extra })));
   }
   if (level.kind === "rule") {
-    const ws = shuffle(level.words, rand);
-    const out = ws.slice(0, 4).map(([w, base, end, emoji, foils]) => pickQ(w, emoji, foils, rand,
-      { type: "rule", base, end, prompt: `${base} + ${end} = ?`, say: `${base}, plus ${sayEnd(end)}. How do you spell ${w}?` }));
-    for (const [w, base, end, emoji, foils] of ws.slice(4, 8)) out.push({ ...spellQ(w, emoji, rand, { extra, tempt: foils.join("") }), base, end, say: `Spell ${w}. ${base}, plus ${sayEnd(end)}: ${w}.` });
+    // base + ending (or prefix + base): 4 pick then 4 spell; a "Meet" level: 5 pick then 3 spell
+    const ws = shuffle(level.words, rand), nPick = intro ? 5 : 4;
+    const sum = (base, end) => (level.prefix ? `${letterNames(end)}, plus ${base}` : `${base}, plus ${sayEnd(end)}`);
+    const parts = (base, end) => (level.prefix ? [end, base] : [base, end]);
+    const out = ws.slice(0, nPick).map(([w, base, end, emoji, foils, sentence = ""]) => pickQ(w, emoji, foils, rand,
+      { type: "rule", base, end, parts: parts(base, end), prompt: `${parts(base, end).join(" + ")} = ?`,
+        say: `${sum(base, end)}. How do you spell ${w}?${sentence ? ` ${sentence}` : ""}`, ...(sentence ? { sentence } : {}) }));
+    for (const [w, base, end, emoji, foils, sentence = ""] of ws.slice(nPick, PER_LEVEL)) {
+      out.push({ ...spellQ(w, emoji, rand, { extra, tempt: foils.join(""), sentence }), base, end, parts: parts(base, end),
+        say: sentence ? `Spell ${w}: ${sum(base, end)}. ${sentence}` : `Spell ${w}. ${sum(base, end)}: ${w}.` });
+    }
     return out;
   }
-  // a spelling pattern: 2 pick, 2 missing (or 2 more pick), 4 spell; easy to hard
-  const ws = shuffle(level.words, rand);
+  // a spelling pattern: 2 pick, 2 missing (or 2 more pick), 4 spell; easy to hard. A "Meet" level: 3 pick, 3 missing, 2 spell.
+  const ws = shuffle(level.words, rand), nPick = intro ? 3 : 2, nMissing = intro ? 3 : 2;
   const out = [];
-  ws.slice(0, 2).forEach(([spec, emoji]) => out.push(pickQ(wordOf(spec), emoji, wrongSpellings(level, spec, rand), rand, { spec })));
-  ws.slice(2, 4).forEach(([spec, emoji]) => {
-    const m = level.missing === false ? null : missingQ(level, spec, emoji, rand);
-    out.push(m && m.choices.length >= 2 ? m : pickQ(wordOf(spec), emoji, wrongSpellings(level, spec, rand), rand, { spec }));
+  ws.slice(0, nPick).forEach(([spec, emoji, sentence = ""]) => out.push(pickQ(wordOf(spec), emoji, wrongSpellings(level, spec, rand), rand, { spec, ...(sentence ? { sentence } : {}) })));
+  ws.slice(nPick, nPick + nMissing).forEach(([spec, emoji, sentence = ""]) => {
+    const m = level.missing === false ? null : missingQ(level, spec, emoji, rand, sentence);
+    out.push(m && m.choices.length >= 2 ? m : pickQ(wordOf(spec), emoji, wrongSpellings(level, spec, rand), rand, { spec, ...(sentence ? { sentence } : {}) }));
   });
-  ws.slice(4, 8).forEach(([spec, emoji]) => {
+  ws.slice(nPick + nMissing, PER_LEVEL).forEach(([spec, emoji, sentence = ""]) => {
     const tempt = (level.alt?.[parse(spec).focus] ?? []).join("");
-    out.push(spellQ(wordOf(spec), emoji, rand, { extra, tempt, spec }));
+    out.push(spellQ(wordOf(spec), emoji, rand, { extra, tempt, spec, sentence }));
   });
   return out;
 }
@@ -476,5 +563,5 @@ export const QWERTY_ROWS = [
   ["z", "x", "c", "v", "b", "n", "m"],
 ];
 
-/** 3rd grade always uses the full QWERTY keyboard; other grades use it when turned on in Grown-ups. */
+/** 3rd to 5th grade always use the full QWERTY keyboard; other grades use it when turned on in Grown-ups. */
 export const usesQwerty = (level, settings = {}) => Boolean(level?.grade >= 5 || settings?.qwerty);
