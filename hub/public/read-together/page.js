@@ -3,7 +3,7 @@
 // chunks; tapping again plays each chunk's sound, then the whole word. Words tapped come back in later readings.
 // No stickers, no scores, no timer. Content: the Studio (/api/content/fluency) or data/fluency.json; words and levels: js/fluency-words.js.
 import * as P from "/letters/js/phonics.js";
-import { makeLexicon, pieces, sentences, LEVELS } from "/js/fluency-words.js";
+import { makeLexicon, pieces, sentences, LEVELS, MAX_LEVEL } from "/js/fluency-words.js";
 import { cleanFluency, sampleFor } from "/js/fluency-content.js";
 import { activeKid, safeBack } from "/js/kids.js";
 import * as St from "./state.js";
@@ -13,7 +13,7 @@ const app = document.getElementById("app");
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
 const PX = [26, 32, 38, 44, 52, 60]; // text sizes
-const GRADE = { 1: "about Kindergarten", 2: "about Kindergarten to 1st", 3: "about 1st grade", 4: "about 1st to 2nd", 5: "about 2nd grade", 6: "about 2nd to 3rd", 7: "about 3rd grade" };
+const GRADE = { 1: "about Kindergarten", 2: "about Kindergarten to 1st", 3: "about 1st grade", 4: "about 1st to 2nd", 5: "about 2nd grade", 6: "about 2nd to 3rd", 7: "about 3rd grade", 8: "about 4th grade", 9: "about 5th grade" };
 const STUDIO = new URLSearchParams(location.search).has("studio");
 document.getElementById("home").href = safeBack(new URLSearchParams(location.search).get("back"));
 
@@ -93,6 +93,7 @@ const cur = () => session.list[session.i];
 function stepsOf(p) {
   const out = [];
   p.pages.forEach((text, page) => { if (st.one) sentences(text).forEach((s, si, all) => out.push({ page, text: s, si, n: all.length })); else out.push({ page, text, si: 0, n: 1 }); });
+  if (p.talk?.length) out.push({ page: p.pages.length - 1, text: p.talk.join(" "), si: 0, n: 1, talk: true }); // after the last page
   return out;
 }
 function startSession(level, carry) {
@@ -172,7 +173,7 @@ function levelsHtml() {
 function readHtml() {
   const p = cur(), steps = stepsOf(p), s = steps[session.step], L = levelOf(p.level);
   const story = p.pages.length > 1;
-  const counts = [story ? `Page ${s.page + 1} of ${p.pages.length}` : "", st.one && s.n > 1 ? `Sentence ${s.si + 1} of ${s.n}` : ""].filter(Boolean).join(" · ");
+  const counts = s.talk ? "Talk it over" : [story ? `Page ${s.page + 1} of ${p.pages.length}` : "", st.one && s.n > 1 ? `Sentence ${s.si + 1} of ${s.n}` : ""].filter(Boolean).join(" · ");
   const last = session.step === steps.length - 1, lastReading = session.i === session.list.length - 1;
   const lk = sel ? look(sel.key, sel.level, sel.o) : null;
   const hint = !sel ? `<span class="tip">Tap a word if they get stuck.</span>`
@@ -182,7 +183,7 @@ function readHtml() {
       ${[["one", "One sentence at a time", "Show each sentence on its own."], ["finger", "Reading finger", "A soft highlight you move word by word."], ["roomy", "Roomy lines", "Extra space between lines."]].map(([k, t, d]) =>
         `<div class="opt"><span>${t}<small>${d}</small></span><button class="pill" role="switch" aria-checked="${!!st[k]}" aria-pressed="${!!st[k]}" data-act="opt" data-k="${k}">${st[k] ? "On" : "Off"}</button></div>`).join("")}
       <div class="opt"><span>Level ${L.id}: ${esc(L.name)}<small>Switch any time. Your choice is saved.</small></span>
-        <button class="pill" data-act="easier" ${st.level <= 1 ? "disabled" : ""}>Too hard ▼</button><button class="pill" data-act="harder" ${st.level >= 7 ? "disabled" : ""}>Too easy ▲</button></div>
+        <button class="pill" data-act="easier" ${st.level <= 1 ? "disabled" : ""}>Too hard ▼</button><button class="pill" data-act="harder" ${st.level >= MAX_LEVEL ? "disabled" : ""}>Too easy ▲</button></div>
       <div class="opt"><span>All done for now?</span><button class="pill" data-act="finish">Finish</button></div>
     </div>` : "";
   return `<div class="bar">
@@ -191,17 +192,23 @@ function readHtml() {
       <button class="pill" data-act="bigger" aria-label="Bigger text" ${st.size >= St.SIZES - 1 ? "disabled" : ""}>A+</button>
       <button class="pill" data-act="sheet" aria-label="Settings" aria-expanded="${session.sheet}">⚙</button>
     </div>${sheet}
-    <section class="card" aria-label="Reading">
+    ${s.talk ? `<section class="card talk" aria-label="Talk it over">
+      <button class="hear" data-act="hear" aria-label="Read the questions to me">🔊 Read it to me</button>
+      <h2>💬 Talk it over</h2>
+      <ol style="--fs:${PX[st.size]}px">${p.talk.map((q) => `<li>${esc(q)}</li>`).join("")}</ol>
+    </section>
+    <div class="hint"><span class="tip">Ask one at a time and let your child answer first. Looking back at the story is fine.</span></div>`
+    : `<section class="card" aria-label="Reading">
       <button class="hear" data-act="hear" aria-label="Read it to me">🔊 Read it to me</button>
       <div class="text${st.roomy ? "" : " tight"}" id="text" style="--fs:${PX[st.size]}px" aria-live="polite">${textHtml(s.text, p.level, "t", { fin: st.finger ? fingerAt : -1 })}</div>
     </section>
-    <div class="hint" id="hint" aria-live="polite">${hint}</div>
-    ${st.finger ? `<div class="fingerbar"><button class="pill" data-act="fback" aria-label="Finger back one word">◀</button><span aria-hidden="true">☝️ finger</span><button class="pill" data-act="fnext" aria-label="Finger forward one word">▶</button></div>` : ""}
+    <div class="hint" id="hint" aria-live="polite">${hint}</div>`}
+    ${st.finger && !s.talk ? `<div class="fingerbar"><button class="pill" data-act="fback" aria-label="Finger back one word">◀</button><span aria-hidden="true">☝️ finger</span><button class="pill" data-act="fnext" aria-label="Finger forward one word">▶</button></div>` : ""}
     <div class="nav"><button class="btn light" data-act="back" ${session.step === 0 ? "disabled" : ""}>◀ Back</button>
       <button class="btn green" data-act="next">${last ? (lastReading ? "Finish ✓" : "Next reading ▶") : "Next ▶"}</button></div>`;
 }
 
-function wordChips(words, level = 7) {
+function wordChips(words, level = MAX_LEVEL) {
   return `<div class="chips">${words.map((w) => `<div class="pw" style="--fs:${PX[Math.min(st.size, 3)]}px">${textHtml(w, level, "p:" + w)}</div>`).join("")}</div>`;
 }
 function endHtml() {
@@ -232,8 +239,9 @@ function render() {
 }
 /** Redraw just the text and the hint (a word opened or closed), without jumping the page. */
 function redrawText() {
-  if (view === "read") {
-    const p = cur(), s = stepsOf(p)[session.step];
+  const s = view === "read" ? stepsOf(cur())[session.step] : null;
+  if (s && !s.talk) {
+    const p = cur();
     document.getElementById("text").innerHTML = textHtml(s.text, p.level, "t", { fin: st.finger ? fingerAt : -1 });
     const lk = sel ? look(sel.key, sel.level, sel.o) : null;
     document.getElementById("hint").innerHTML = !sel ? `<span class="tip">Tap a word if they get stuck.</span>`
@@ -289,7 +297,7 @@ function act(a, b) {
     case "bigger": st.size = Math.min(St.SIZES - 1, st.size + 1); save(); return render();
     case "opt": { const k = b.dataset.k; st[k] = !st[k]; if (k === "one") session.step = 0; save(); fingerAt = 0; return render(); }
     case "easier": if (st.level > 1) { st.level--; save(); return startSession(st.level, session?.all); } return;
-    case "harder": if (st.level < 7) { st.level++; save(); return startSession(st.level, session?.all); } return;
+    case "harder": if (st.level < MAX_LEVEL) { st.level++; save(); return startSession(st.level, session?.all); } return;
     case "fnext": case "fback": {
       const n = pieces(stepsOf(cur())[session.step].text).filter((x) => x.word).length;
       fingerAt = Math.max(0, Math.min(n - 1, fingerAt + (a === "fnext" ? 1 : -1)));

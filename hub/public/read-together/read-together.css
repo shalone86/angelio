@@ -68,6 +68,10 @@ h2 { margin: 0 0 6px; font: 800 1.5rem "Baloo 2", sans-serif; color: #0f3a66; }
 .ch.on { background: #ffe27a; transform: translateY(-.06em) scale(1.08); }
 .ch:active { background: #ffe27a; }
 .punct { white-space: pre-wrap; }
+/* talk it over: two questions after a story, for the grown-up to ask */
+.card.talk { justify-content: flex-start; background: #fffbea; }
+.card.talk h2 { margin: 18px 0 6px; font: 800 1.5rem "Baloo 2", sans-serif; color: #8a6a00; }
+.card.talk ol { margin: 0; padding-left: 1.3em; display: grid; gap: .7em; font: 600 clamp(19px, calc(var(--fs) * var(--scale) * .62), 30px)/1.4 Nunito, system-ui, sans-serif; color: #14243b; }
 .hint { display: flex; align-items: center; gap: 12px; min-height: 76px; margin: 12px 4px 6px; color: var(--muted); font-weight: 700; }
 .hint .btn { flex: none; min-height: 60px; }
 .hint .tip { flex: 1; font-size: .98rem; line-height: 1.3; }
