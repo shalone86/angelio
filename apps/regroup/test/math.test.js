@@ -75,7 +75,8 @@ test("expanded form leaves out zeros", () => {
 });
 
 test("every number-sense question has its answer among unique choices", () => {
-  for (const L of SENSE_LEVELS) {
+  for (const L of SENSE_LEVELS.filter((x) => !x.kind)) { // the classic round (grades 1-4); sense45.test.js has the rest
+    const sizes = [].concat(L.places);
     for (let seed = 1; seed <= 80; seed++) {
       const round = makeRound(L.places, seed);
       assert.equal(new Set(round.map((q) => q.type)).size, round.length, "each type once");
@@ -85,7 +86,8 @@ test("every number-sense question has its answer among unique choices", () => {
         assert.ok(vals.includes(q.answer), `${q.type} ${q.n}: answer missing`);
         assert.equal(new Set(vals).size, vals.length, `${q.type} ${q.n}: duplicate choices`);
         assert.ok(vals.length >= 2, `${q.type} ${q.n}: too few choices`);
-        assert.equal(String(q.n).length, L.places, `${q.type} ${q.n}: wrong size`);
+        assert.ok(sizes.includes(String(q.n).length), `${q.type} ${q.n}: wrong size`);
+        if (q.type === "placeOf" || q.type === "digitIn") assert.ok(vals.length <= 4, "4 choices at most");
         assert.ok(explain(q).length > 5, `${q.type}: explanation`);
         if (q.type === "toExpanded") assert.equal(new Set(vals.map(expanded)).size, vals.length);
         if (q.type === "toWords" || q.type === "fromWords") assert.equal(new Set(vals.map(words)).size, vals.length);

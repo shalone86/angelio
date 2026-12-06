@@ -1,9 +1,11 @@
 // Number Sense rounds: standard form, expanded form, number words, blocks and place value,
 // as multiple-choice questions. Every place keeps its color (the help); for "which place"
 // questions the number starts plain and lights up in color once it's answered.
+// Grades 4-5 (sense45.js) add big numbers, comparing (> < =), ten times as much, and decimals to thousandths.
 
-import { PLACES } from "./math.js";
-import { wordParts, expandedParts, makeRound, explain, words, senseLevel, SENSE_LEVELS, QUESTIONS_PER_ROUND } from "./sense.js";
+import { INT_PLACES } from "./math.js";
+import { wordParts, expandedParts, explain, words, senseLevel, SENSE_LEVELS, QUESTIONS_PER_ROUND, placeDigits, placeInfo, placeClass, fmtN, splitNum } from "./sense.js";
+import { roundFor } from "./sense45.js";
 import * as B from "./board.js";
 import { speak } from "./kit/tts.js";
 import { wireVoiceToggle } from "./kit/ui.js";
@@ -14,30 +16,62 @@ import { senseIntro } from "./lessons.js";
 import { leadIn } from "./kit/vary.js";
 
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
+/** Grades 4-5 lines read well aloud: 1/10 is "one tenth", × is "times". */
+const sayable = (t) => String(t).replace(/1\/100\b/g, "one hundredth").replace(/1\/10\b/g, "one tenth")
+  .replace(/ × /g, " times ").replace(/ = /g, " equals ").replace(/ < /g, " is less than ").replace(/ > /g, " is greater than ");
+const SIGN_LABEL = { "<": "is less than", "=": "is equal to", ">": "is greater than" };
 
 // ───────── renderers (each place in its color) ─────────
 
-export function numberHtml(n, places, { plain = false, mark = -1 } = {}) {
-  const s = String(n).padStart(places, " ");
-  return `<span class="num-big">${[...s].map((ch, k) => {
-    const i = places - 1 - k;
-    if (ch === " ") return "";
-    return `<b class="nd ${plain ? "plain" : `c${i}`}${i === mark ? " marked" : ""}" data-place="${i}">${ch}</b>`;
+/** A number with each digit in its place's color, with its comma (5 digits up) or point. `mark`: a place or a list of them. */
+export function numberHtml(x, { plain = false, mark = null } = {}) {
+  const marks = [].concat(mark ?? []);
+  const commas = splitNum(x).whole.length >= 5;
+  const ds = placeDigits(x);
+  return `<span class="num-big${ds.length >= 5 ? " long" : ""}">${ds.map(({ ch, i }) => {
+    const pt = i === -1 ? `<b class="nd pt">.</b>` : "";
+    const cm = commas && i > 0 && i % 3 === 0 ? `<b class="nd cm">,</b>` : "";
+    return `${pt}<b class="nd ${plain ? "plain" : placeClass(i)}${marks.includes(i) ? " marked" : ""}" data-place="${i}" data-l="${placeInfo(i).letter}">${ch}</b>${cm}`;
   }).join("")}</span>`;
 }
-const expandedHtml = (n) => `<span class="exp">${expandedParts(n).map((p) => `<b class="c${p.place}">${p.value}</b>`).join(`<i> + </i>`)}</span>`;
-const wordsHtml = (n) => `<span class="wrd">${wordParts(n).map((p) => `<b class="c${p.place}">${p.text}</b>`).join(" ").replace(/ <b class="c0">-/, `<b class="c0">-`)}</span>`;
-const placeHtml = (i) => `<span class="plc"><span class="chipmini c${i}">${PLACES[i].letter}</span> ${PLACES[i].Name}</span>`;
+const expandedHtml = (x) => `<span class="exp">${expandedParts(x).map((p) => `<b class="${placeClass(p.place)}">${fmtN(p.value)}</b>`).join(`<i> + </i>`)}</span>`;
+const wordsHtml = (x) => `<span class="wrd">${wordParts(x).map((p) => `<b class="${p.place === null ? "wj" : placeClass(p.place)}">${p.text}</b>`).join(" ").replace(/ (<b class="[^"]*">-)/g, "$1")}</span>`;
+const placeHtml = (i) => `<span class="plc"><span class="chipmini ${placeClass(i)}">${placeInfo(i).letter}</span> ${placeInfo(i).Name}</span>`;
+const formHtml = (kind, x) => (kind === "words" ? wordsHtml(x) : kind === "expanded" ? expandedHtml(x) : numberHtml(x));
+const listHtml = (vals, sep = "") => `<span class="lst">${vals.map((v) => `<span class="lst-i">${numberHtml(v)}</span>`).join(sep)}</span>`;
 
-function choiceHtml(c, places) {
+function choiceHtml(c) {
   switch (c.kind) {
-    case "number": return numberHtml(c.value, String(c.value).length);
+    case "number": return numberHtml(c.value);
+    case "plain": return `<span class="num-big"><b class="nd plain">${fmtN(c.value)}</b></span>`;
     case "expanded": return expandedHtml(c.value);
     case "words": return wordsHtml(c.value);
     case "place": return placeHtml(c.value);
     case "digit": return `<span class="num-big"><b class="nd plain">${c.value}</b></span>`;
+    case "sign": return `<span class="sign" aria-label="${SIGN_LABEL[c.value]}">${c.value}</span>`;
+    case "rel": return `<span class="rel">${c.label}</span>`;
+    case "list": return listHtml(c.value.split("|"), "<i>→</i>");
   }
   return String(c.value);
+}
+
+/** The question's card: what to look at. */
+function showHtml(q) {
+  const s = q.show, x = s.value ?? q.n;
+  switch (s.kind) {
+    case "blocks": return blocksHtml(q.n, q.places);
+    case "number": return numberHtml(x, { plain: s.plain, mark: s.mark });
+    case "expanded": return expandedHtml(x);
+    case "words": return `${wordsHtml(x)}<button class="icon-btn hear" aria-label="Hear the words">🔊</button>`;
+    case "compare": {
+      const hear = s.left.kind === "words" ? `<button class="icon-btn hear" aria-label="Hear the words">🔊</button>` : "";
+      return `<div class="cmp"><span class="cmp-side cmp-${s.left.kind}">${formHtml(s.left.kind, s.left.value)}</span><span class="cmp-circle" aria-label="Which sign?">?</span><span class="cmp-side">${formHtml(s.right.kind, s.right.value)}</span></div>${hear}`;
+    }
+    case "text": return `<span class="q-text">${s.text}</span>`;
+    case "list": return listHtml(s.values);
+    case "eq": return `<div class="eq">${s.items.map((it) => (it.t ? `<span class="eq-t">${it.t}</span>` : it.place !== undefined ? placeHtml(it.place) : numberHtml(it.n))).join("")}</div>`;
+  }
+  return "";
 }
 
 function blocksHtml(n, places) {
@@ -52,7 +86,8 @@ export function viewSense(app, id, { finish }) {
   const level = senseLevel(id);
   if (!level) { location.hash = "#/"; return; }
   document.body.classList.add("in-game");
-  const round = makeRound(level.places, Date.now());
+  const round = roundFor(level, Date.now());
+  const voiceOf = (text, own) => own ?? (level.kind ? sayable(text) : text); // grades 1-3 say exactly what's shown
   let k = 0, mistakes = 0, alive = true, lastSaid = "";
 
   app.innerHTML = `
@@ -76,7 +111,7 @@ export function viewSense(app, id, { finish }) {
   const $ = (sel) => app.querySelector(sel);
   const dock = $(".dock");
 
-  const say = (text) => { $(".say").textContent = text; lastSaid = text; B.pop($(".bubble"), 1.03); speak(text); };
+  const say = (text, voice = text) => { $(".say").textContent = text; lastSaid = voice; B.pop($(".bubble"), 1.03); speak(voice); };
   wireVoiceToggle($("[data-voice]"));
   $(".replay").onclick = () => speak(lastSaid, { force: true });
 
@@ -87,20 +122,18 @@ export function viewSense(app, id, { finish }) {
     $(".q-explain").textContent = "";
     const card = $(".q-card");
     const s = q.show;
-    if (s.kind === "blocks") {
-      card.innerHTML = blocksHtml(q.n, q.places);
-      [...String(q.n).padStart(q.places, "0")].reverse().forEach((d, i) => B.fillTray(card.querySelector(`.ta.p${i}`), i, +d));
-    } else if (s.kind === "number") card.innerHTML = numberHtml(q.n, q.places, { plain: s.plain, mark: s.mark ?? -1 });
-    else if (s.kind === "expanded") card.innerHTML = expandedHtml(q.n);
-    else if (s.kind === "words") card.innerHTML = `${wordsHtml(q.n)}<button class="icon-btn hear" aria-label="Hear the words">🔊</button>`;
+    card.innerHTML = showHtml(q);
+    if (s.kind === "blocks") [...String(q.n).padStart(q.places, "0")].reverse().forEach((d, i) => B.fillTray(card.querySelector(`.ta.p${i}`), i, +d));
     card.className = `q-card show-${s.kind}`;
     B.pop(card, 1.04);
-    card.querySelector(".hear")?.addEventListener("click", () => speak(words(q.n), { force: true }));
+    const heard = s.kind === "compare" ? s.left.value : s.value ?? q.n;
+    card.querySelector(".hear")?.addEventListener("click", () => speak(words(heard), { force: true }));
 
     const kind = q.choices[0].kind;
     $(".q-choices").className = `q-choices kind-${kind} n${q.choices.length}`;
-    $(".q-choices").innerHTML = q.choices.map((c, j) => `<button class="choice-card" data-j="${j}">${choiceHtml(c, q.places)}</button>`).join("");
-    say(k === 0 ? q.ask : `${leadIn()} ${q.ask}`);
+    $(".q-choices").innerHTML = q.choices.map((c, j) => `<button class="choice-card" data-j="${j}">${choiceHtml(c)}</button>`).join("");
+    const lead = k === 0 ? "" : `${leadIn()} `;
+    say(lead + q.ask, lead + voiceOf(q.ask, q.askSay));
     let tries = 0;
     $(".q-choices").onclick = async (e) => {
       const btn = e.target.closest(".choice-card");
@@ -118,7 +151,7 @@ export function viewSense(app, id, { finish }) {
       if (tries >= 2) {
         const right = [...app.querySelectorAll(".choice-card")].find((b) => q.choices[+b.dataset.j].value === q.answer);
         correct(right, true);
-      } else say(hint(q));
+      } else say(hint(q), voiceOf(hint(q)));
     };
   }
 
@@ -128,11 +161,13 @@ export function viewSense(app, id, { finish }) {
     btn.classList.add("right");
     if (!shown) { sfx.right(); B.confetti(18); } else sfx.land();
     // Light the number up in its colors and label the places.
-    $(".q-card").querySelectorAll(".nd.plain").forEach((d) => { d.classList.remove("plain"); d.classList.add(`c${d.dataset.place}`, "lit"); });
+    $(".q-card").querySelectorAll(".nd.plain").forEach((d) => { d.classList.remove("plain"); d.classList.add(placeClass(+d.dataset.place), "lit"); });
+    const circle = $(".q-card .cmp-circle");
+    if (circle) { circle.textContent = q.answer; circle.classList.add("filled"); circle.setAttribute("aria-label", SIGN_LABEL[q.answer]); }
     const text = explain(q);
     $(".q-explain").textContent = text;
     const praise = shown ? "Here's the answer." : pick(["Yes!", "That's right!", "You got it!", "Great!", "Correct!"]);
-    say(`${praise} ${text}`);
+    say(`${praise} ${text}`, `${praise} ${voiceOf(text, q.explainSay)}`);
     app.querySelector(`[data-dot="${k}"]`)?.classList.add(tries > 0 ? "assisted" : "done"); // yellow if it took a mistake
     S.solvedOne();
     dock.innerHTML = `<button class="btn big primary pulse" data-next>${k < round.length - 1 ? "Next ▶" : "Finish 🏁"}</button>`;
@@ -145,13 +180,15 @@ export function viewSense(app, id, { finish }) {
   }
 
   function hint(q) {
+    if (q.hint) return q.hint; // grades 4-5 questions carry their own
+    const P = INT_PLACES;
     switch (q.type) {
       case "blocks": return "Not quite. Count the blocks in each lane: each lane is one digit.";
       case "toExpanded": case "fromExpanded": return "Not quite. Look at each colored part: which place is it in?";
-      case "toWords": case "fromWords": return "Not quite. Match the colors: thousands, hundreds, tens, ones.";
-      case "digitIn": return `Not quite. Count places from the right: ones, tens, hundreds, thousands.`;
+      case "toWords": case "fromWords": return q.places > 4 ? "Not quite. Say the part before the comma, then thousand, then the rest." : "Not quite. Match the colors: thousands, hundreds, tens, ones.";
+      case "digitIn": return `Not quite. Count places from the right: ones, tens, hundreds, thousands${q.places > 4 ? ", ten-thousands, hundred-thousands" : ""}.`;
       case "placeOf": return `Not quite. The ones are on the far right. Count places to the left.`;
-      case "valueOf": return `Not quite. A digit in the ${PLACES[q.place].name} place is worth that many ${PLACES[q.place].name}.`;
+      case "valueOf": return `Not quite. A digit in the ${P[q.place].name} place is worth that many ${P[q.place].name}.`;
     }
     return "Try again!";
   }

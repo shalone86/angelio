@@ -3,6 +3,7 @@
 
 import { PLACES, WORLDS, count, exampleFor, zeroExampleFor, hasZeroDemo, plan, digits, placesFor, fmtProb, meetTasks } from "./math.js";
 import { spoken } from "./spoken.js";
+import { placeDigits, placeClass, placeInfo, splitNum, fmtN, words, expandedParts } from "./sense.js";
 
 const c = (i, text) => `<b class="c${i}">${text}</b>`; // text in a place's color
 const step = (html) => `<div class="lesson-step lesson-focus">${html}</div>`;
@@ -207,8 +208,79 @@ export function introFor(stage) {
   return { ...card, voice: spoken(card.voice) };
 }
 
+// ───────── Number Sense, grades 4-5 ─────────
+
+const pc = (i, text) => `<b class="${placeClass(i)}">${text}</b>`; // any place, decimals too
+/** A number in its places' colors, with its comma (5 digits up) or point: 254,316 and 3.475. */
+const num = (x) => {
+  const commas = splitNum(x).whole.length >= 5;
+  return placeDigits(x).map(({ ch, i }) => `${i === -1 ? "." : ""}${pc(i, ch)}${commas && i === 3 ? "," : ""}`).join("");
+};
+const pname = (i) => pc(i, placeInfo(i).name);
+const exp = (x) => expandedParts(x).map((p) => pc(p.place, fmtN(p.value))).join(" + ");
+
+const SENSE_CARDS = {
+  "sense-6": () => ({
+    title: "Meet Big Numbers",
+    rule: `After the ${pname(3)} come the ${pname(4)} and the ${pname(5)}. A <b>comma</b> marks the thousands: say the part before it, then <b>thousand</b>.`,
+    exampleHtml: `
+      <p class="lesson-problem">${num(254316)}</p>
+      ${step(exp(254316))}
+      ${step(`${pc(5, "two hundred")} ${pc(4, "fifty")}${pc(3, "-four")} thousand, ${pc(2, "three hundred")} ${pc(1, "sixteen")}`)}`,
+    voice: "After the thousands come the ten-thousands and the hundred-thousands. A comma marks the thousands: say the part before it, then thousand, then the rest. 254,316 is two hundred fifty-four thousand, three hundred sixteen.",
+  }),
+  "sense-cmp": () => ({
+    title: "Meet Greater & Less",
+    rule: `Start at the <b>biggest place</b>, on the left. The first place that's different decides. <b>&gt;</b> is greater than, <b>&lt;</b> is less than: the open side faces the bigger number.`,
+    exampleHtml: `
+      <p class="lesson-problem">${num(45219)} ? ${num(45912)}</p>
+      ${step(`Same ${pname(4)}, same ${pname(3)}.`)}
+      ${step(`The ${pname(2)} decide: ${pc(2, "2 hundreds")} &lt; ${pc(2, "9 hundreds")}`)}
+      ${step(`${num(45219)} &lt; ${num(45912)} ✅`)}`,
+    voice: "Start at the biggest place, on the left. The first place that's different decides. For example, 45,219 and 45,912 have the same ten-thousands and the same thousands. The hundreds decide: 2 hundreds is less than 9 hundreds, so 45,219 is less than 45,912. The open side of the sign faces the bigger number.",
+  }),
+  "sense-x10": () => ({
+    title: "Meet Ten Times as Much",
+    rule: `Each place is worth <b>10 times</b> as much as the place to its right. 10 times as much moves a digit one place <b>left ⬅</b>.`,
+    exampleHtml: `
+      <p class="lesson-problem">${num(4)} → ${num(40)} → ${num(400)} → ${num(4000)}</p>
+      ${step(`10 × ${num(40)} = ${num(400)}: the 4 moves from the ${pname(1)} to the ${pname(2)} ⬅`)}
+      ${step(`${num(3000)} = 30 ${pname(2)}, because 10 ${pname(2)} make 1 ${pc(3, "thousand")}`)}`,
+    voice: "Each place is worth 10 times as much as the place to its right. 4, 40, 400, 4000. 10 times 40 is 400: the 4 moves one place left, from the tens to the hundreds. And 3000 is 30 hundreds, because 10 hundreds make a thousand.",
+  }),
+  "sense-dec": () => ({
+    title: "Meet Decimal Places",
+    rule: `After the <b>point</b> come the ${pname(-1)}, ${pname(-2)} and ${pname(-3)}. Say the whole number, then <b>and</b>, then the part after the point and the last place's name.`,
+    exampleHtml: `
+      <p class="lesson-problem">${num("3.475")}</p>
+      ${step(exp("3.475"))}
+      ${step(`${pc(0, "three")} and ${pc(-1, "four hundred")} ${pc(-2, "seventy")}${pc(-3, "-five thousandths")}`)}`,
+    voice: "After the point come the tenths, the hundredths and the thousandths. Look at this number: 3, then the point, then 4, 7, 5. It's 3, plus 4 tenths, plus 7 hundredths, plus 5 thousandths. We say it: three and four hundred seventy-five thousandths.",
+  }),
+  "sense-dcmp": () => ({
+    title: "Line up the points",
+    rule: `A longer decimal isn't always bigger! Line up the points and add zeros so both have the same places (${num("0.5")} = ${num("0.50")}). Then compare from the left.`,
+    exampleHtml: `
+      <p class="lesson-problem">${num("0.5")} ? ${num("0.45")}</p>
+      ${step(`${num("0.50")} and ${num("0.45")}`)}
+      ${step(`The ${pname(-1)} decide: ${pc(-1, "5 tenths")} &gt; ${pc(-1, "4 tenths")}`)}
+      ${step(`${num("0.5")} &gt; ${num("0.45")} ✅`)}`,
+    voice: "A longer decimal isn't always bigger! Line up the points, and add zeros so both have the same places. Five tenths is the same as fifty hundredths. Compare it with forty-five hundredths: the tenths decide, 5 tenths is more than 4 tenths. So five tenths is greater.",
+  }),
+  "sense-tenth": () => ({
+    title: "Meet One Tenth",
+    rule: `One place to the <b>right</b> is worth <b>1/10</b> as much ➡. One place to the left is worth 10 times as much ⬅.`,
+    exampleHtml: `
+      <p class="lesson-problem">${num(4)} → ${num("0.4")} → ${num("0.04")}</p>
+      ${step(`1/10 of ${num(4)} = ${num("0.4")}: the 4 moves from the ${pname(0)} to the ${pname(-1)} ➡`)}
+      ${step(`10 × ${num("0.4")} = ${num(4)} ⬅`)}`,
+    voice: "One place to the right is worth one tenth as much. One tenth of 4 is four tenths: the 4 moves from the ones to the tenths. And one place to the left is worth 10 times as much: 10 times four tenths is 4.",
+  }),
+};
+
 /** The card for a Number Sense round. */
 export function senseIntro(level) {
+  if (SENSE_CARDS[level.id]) return { emoji: level.emoji, ...SENSE_CARDS[level.id]() };
   const n = { 2: 47, 3: 347, 4: 2347 }[level.places] ?? 347;
   const P = level.places;
   const parts = digits(n, P).map((d, i) => ({ d, i })).reverse();
