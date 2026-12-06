@@ -1,4 +1,4 @@
-// Writing Skills: grades 1 to 4 (sentences, combining, run-ons, letters, paragraphs, keyboard writing). Plain ES modules, no build step.
+// Writing Skills: grades 1 to 5 (sentences, combining, run-ons, letters, paragraphs, essays, keyboard writing). Plain ES modules, no build step.
 
 import * as S from "./kit/store.js";
 import { jingleOnce } from "./kit/jingle.js";
@@ -54,6 +54,8 @@ const ABOUT = `
     <li><b>3rd Grade:</b> topic and closing sentences, <b>Fix &amp; Rewrite</b> run-ons, transitions, facts vs. opinions, ordering paragraphs,
       and <b>Write Your Sentence</b> with a live Writer's Checklist.</li>
     <li><b>4th Grade:</b> "show, don't tell" sensory writing (both multiple choice and <b>Write It Vivid</b>), revising drafts right inside the editor box, and writing 1-sentence summaries.</li>
+    <li><b>5th Grade:</b> <b>Meet the Essay</b> (introduction, body, conclusion), building an essay in order, backing up reasons with evidence,
+      <b>Give an Example</b>, bigger linking words (<b>Link &amp; Type</b>), hooks, dialogue, and trimming extra words.</li>
   </ul>
   <p>Every prompt, passage, and sentence choice has a 🔊 button, and kids can listen back to what they wrote anytime.
     Our custom QWERTY keyboard stays right in the app with zero OS autocorrect, and responds to both touch and physical keyboards.</p>`;
@@ -133,7 +135,9 @@ function viewPlay(id) {
   app.querySelector("[data-hint]").onclick = () => { if (!current) return; ctx.onHint?.(); tell(`💡 ${current.hint}`); };
 
   (async () => {
-    await showLesson(board, { emoji: level.emoji, title: level.title, rule: level.teach, exampleHtml: level.example, voice: level.say });
+    const lesson = showLesson(board, { emoji: level.emoji, title: level.title, rule: level.teach, exampleHtml: level.example, voice: level.say });
+    wireSayRow(board); // tappable parts on a lesson card (Meet the Essay)
+    await lesson;
     if (!alive) return;
     const qs = makeLevel(level);
     for (let k = 0; k < qs.length && alive; k++) {
@@ -164,7 +168,7 @@ function viewPlay(id) {
 const blankHtml = (s) => esc(s).replace(/___/g, `<span class="blank" aria-label="blank"></span>`);
 
 function formatPassage(text) {
-  const m = /^(Plain sentence|Short sentence|Fix|Run-on|Telling sentence|Opinion|Draft):\s*(.+)$/s.exec(text);
+  const m = /^(Plain sentence|Short sentence|Fix|Run-on|Telling sentence|Opinion|Draft|Wordy|Topic):\s*(.+)$/s.exec(text);
   if (!m) return `<div class="passage">${blankHtml(text)}</div>`;
   return `<div class="passage"><span class="tag-label">${esc(m[1])}</span><div class="passage-text">${blankHtml(m[2])}</div></div>`;
 }
@@ -405,7 +409,7 @@ const ASK = {
     const rb = ctx.board.querySelector("[data-read-board]");
     if (rb) rb.onclick = () => speak(boardVoiceText(q), { force: true });
 
-    const isShort = q.choices.length === 2 && q.choices.every((c) => c.length <= 20 && !/[.!?]$/.test(c));
+    const isShort = q.short || (q.choices.length === 2 && q.choices.every((c) => c.length <= 20 && !/[.!?]$/.test(c)));
     const kind = isShort ? "short-choices" : "sentence-choices";
     const choiceHtml = q.choices.map((c) => isShort
       ? `<button type="button" class="choice-card short-card" data-v="${esc(c)}">${esc(c)}</button>`
