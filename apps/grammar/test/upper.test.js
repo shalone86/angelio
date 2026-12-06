@@ -231,3 +231,12 @@ test("the answer bar never covers the question: room follows its height, phrase 
   assert.match(read("js/game.js"), /phrase-choices/);
   assert.match(read("css/app.css"), /\.choices\.phrase-choices \{[^}]*flex-direction: column/);
 });
+
+test("the Keep going button on Home is a normal size, not a full-width bar", async () => {
+  const { readFileSync } = await import("node:fs");
+  const css = readFileSync(new URL("../public/js/kit/today.js", import.meta.url), "utf8").match(/const KG_CSS = `([^`]*)`/)[1];
+  const go = css.match(/\.keep-going \.kg-go\{([^}]*)\}/)[1];
+  assert.doesNotMatch(go, /flex:1;/);
+  assert.equal(Number(go.match(/min-height:(\d+)px/)[1]) <= 56, true);
+  assert.equal(parseFloat(go.match(/font-size:([\d.]+)rem/)[1]) <= 1.15, true);
+});
