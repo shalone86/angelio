@@ -1,5 +1,5 @@
 // Angelio Studio: Read Together's readings (angelio.org/read-together/). A reading is a sentence, a paragraph or a little
-// story (several pages) at one of 7 levels. Every word must be easy enough for its level, or a heart word (known by sight);
+// story (several pages) at one of 9 levels, with up to 3 questions to talk over together after it. Every word must be easy enough for its level, or a heart word (known by sight);
 // the rules are /js/fluency-words.js and /js/fluency-content.js, the same ones the server and the page use.
 // Words the rules can't split get their chunks added here ("sh|i|p"); they're saved in the same document.
 import * as P from "/letters/js/phonics.js";
@@ -196,6 +196,10 @@ function renderEditor() {
   };
   draw();
   col.append(card("✍️ Text", h("p", { class: "muted", style: "margin:0" }, "A page is one or two short paragraphs. Parish life is welcome; keep it warm, not preachy."), pbox));
+  col.append(card(["💬 Talk it over", h("span", { class: "muted" }, "(optional)")],
+    h("p", { class: "muted", style: "margin:0" }, "Questions to talk over together after the reading, one per line (up to 3). The grown-up asks them, so any words are fine."),
+    input((p.talk ?? []).join("\n"), (v) => { const qs = v.split("\n").map((x) => x.trim()).filter(Boolean); if (qs.length) p.talk = qs; else delete p.talk; },
+      { area: true, rows: 3, note: `Questions for “${label(p)}”`, placeholder: "What would you have done?\nWhy do you think she smiled?" })));
   col.append(card(["🔤 Every word", h("span", { class: "muted" }, "(pink: a heart word; red: needs fixing)")], h("div", { id: "wordchips" })));
   const mine = Object.entries(doc.words), hearts = Object.entries(doc.hearts);
   if (mine.length || hearts.length) col.append(card("🧩 Words added here",

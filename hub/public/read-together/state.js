@@ -1,10 +1,12 @@
 // Read Together's saved state for one kid (the key "readtogether:v1" is a kid key: it moves and syncs with the kid)
 // and how a session is picked. Pure functions, no page in here (tests: hub/test/read-together.test.js).
 //
-//   { level: 0 (not picked) | 1-7, size: 0-5 (text size), roomy: true (extra line spacing), one: false (a sentence at a time),
+//   { level: 0 (not picked) | 1-9, size: 0-5 (text size), roomy: true (extra line spacing), one: false (a sentence at a time),
 //     finger: false (the reading finger), done: { passageId: "YYYY-MM-DD" },
 //     words: { word: { n: times it was tapped, ok: readings since without a tap, last: "YYYY-MM-DD" } } }
 // A word comes back in later readings until it has been read 3 times without a tap, then it's learned and forgotten.
+
+import { MAX_LEVEL } from "../js/fluency-words.js";
 
 export const KEY = "readtogether:v1";
 export const SIZES = 6, LEARNED_AFTER = 3, SESSION_LENGTH = 5;
@@ -23,7 +25,7 @@ export function cleanState(raw) {
     words[w] = { n: int(v.n, 1, 999, 1), ok: int(v.ok, 0, 99, 0), last: /^\d{4}-\d\d-\d\d$/.test(v.last) ? v.last : "" };
   }
   for (const [id, day] of Object.entries(raw.done && typeof raw.done === "object" ? raw.done : {}).slice(0, 1000)) if (/^[a-z0-9-]{1,60}$/.test(id) && /^\d{4}-\d\d-\d\d$/.test(day)) done[id] = day;
-  return { level: int(raw.level, 0, 7, 0), size: int(raw.size, 0, SIZES - 1, d.size), roomy: raw.roomy !== false, one: raw.one === true, finger: raw.finger === true, done, words };
+  return { level: int(raw.level, 0, MAX_LEVEL, 0), size: int(raw.size, 0, SIZES - 1, d.size), roomy: raw.roomy !== false, one: raw.one === true, finger: raw.finger === true, done, words };
 }
 export function loadState(store) {
   try { return cleanState(JSON.parse(store.getItem(KEY))); } catch { return defaultState(); }
@@ -85,6 +87,6 @@ export function advice(level, readWords, tappedCount) {
   if (readWords < 20) return null;
   const rate = tappedCount / readWords;
   if (rate > 0.2 && level > 1) return { to: level - 1, text: "That was a stretch. An easier level may feel better." };
-  if (tappedCount === 0 && level < 7) return { to: level + 1, text: "Smooth reading! Ready to try the next level?" };
+  if (tappedCount === 0 && level < MAX_LEVEL) return { to: level + 1, text: "Smooth reading! Ready to try the next level?" };
   return null;
 }

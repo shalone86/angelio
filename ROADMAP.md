@@ -16,7 +16,7 @@ voice; donations welcome; a paid Pro voice (natural Cloudflare voice) with an ac
 | Articulate | /articulate/ (and articulate.shalonely.com, kept on purpose: a friend uses it) | All ages | shalone86/articulation |
 
 ## Read Together (Dec 3, 2026, live)
-A parents-section page (`/read-together/`, not a game): a parent sits with a child who can read; 7 levels, ~20 readings each (sentences, paragraphs, little stories). Tap a stuck word: chunks; tap again: each sound, then the word. Tapped words come back until read cleanly 3 times. No stickers, scores or timer. Studio: Read Together (`content/reading/fluency.json`). **Later, maybe:** a words-per-minute timer for the parent; a Studio picker for the readings by word.
+A parents-section page (`/read-together/`, not a game): a parent sits with a child who can read; 9 levels (K to 5th), ~20 readings each (sentences, paragraphs, little stories). Levels 8 and 9 (4th and 5th grade, Dec 6) add longer stories with word parts and roots, each ending with two questions to talk over together (Studio: "Talk it over"). Tap a stuck word: chunks; tap again: each sound, then the word. Tapped words come back until read cleanly 3 times. No stickers, scores or timer. Studio: Read Together (`content/reading/fluency.json`). **Later, maybe:** a words-per-minute timer for the parent; a Studio picker for the readings by word.
 
 ## Direction Update: Consolidating Pico Parish into Angelio (Nov 2026)
 

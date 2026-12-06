@@ -13,7 +13,7 @@ const DATA = fs.readFileSync(new URL("../public/data/fluency.json", import.meta.
 const doc = JSON.parse(DATA);
 const lex = makeLexicon(P, doc);
 
-test("the readings: about 20 for each of the 7 levels, a mix of sentences, paragraphs and stories", () => {
+test("the readings: about 20 for each of the 9 levels, a mix of sentences, paragraphs and stories", () => {
   for (const L of LEVELS) {
     const at = doc.passages.filter((p) => p.level === L.id), kinds = at.map(kindOf);
     assert.ok(at.length >= 17 && at.length <= 24, `level ${L.id} has ${at.length}`);
@@ -57,7 +57,7 @@ test("hand-checked words and heart words are well formed", () => {
     assert.deepEqual(checkSpec(w, spec.replace(/^~/, ""), spec.startsWith("~"), P), [], w);
     assert.ok(level >= 1 && level <= 99);
   }
-  assert.ok(Object.keys(HEARTS).length === 7);
+  assert.ok(Object.keys(HEARTS).length === LEVELS.length);
 });
 
 test("how words split: a few of each kind", () => {
@@ -75,9 +75,31 @@ test("how words split: a few of each kind", () => {
   assert.equal(at("cow", 5).spec, "c|ow");
 });
 
+test("4th and 5th grade: stories end with two questions to talk over, and the new word parts split well", () => {
+  for (const L of [8, 9]) for (const p of doc.passages.filter((x) => x.level === L && kindOf(x) === "story")) assert.equal(p.talk?.length, 2, p.id);
+  const withTalk = doc.passages.find((p) => p.talk);
+  assert.deepEqual(cleanFluency(doc, P).passages.find((p) => p.id === withTalk.id).talk, withTalk.talk);
+  assert.ok(!("talk" in cleanFluency(doc, P).passages[0]));
+  const errs = (talk) => checkPassage({ id: "t", level: 1, pages: ["The cat sat."], talk }, lex, P).errors;
+  assert.deepEqual(errs(["Why do you think the cat sat there?", "What would you do?"]), []); // any words: the grown-up reads them
+  for (const bad of [["a", "b", "c", "d"], [""], ["<b>no</b>"], "Why?", ["x".repeat(200)], [5]]) assert.ok(errs(bad).length, JSON.stringify(bad));
+  const at = (w, l) => lex.lookup(w, l);
+  assert.equal(at("telescope").spec, "tele:telluh|scope");
+  assert.equal(at("telescope", 8).kind, "hard");
+  assert.equal(at("subway").spec, "sub|way");
+  assert.equal(at("underground").spec, "under|ground");
+  assert.equal(at("unicorn").spec, "uni:yoona|corn"); // a Letter Lane 4th grade lesson word
+  assert.equal(at("tiger", 6).kind, "chunks"); // a lesson word the rules could already read keeps its earlier level
+  assert.equal(at("making").spec, "mak:make|ing"); // the quiet e dropped: the voice says "make", then "ing"
+  assert.equal(at("hopping").spec, "hop|ping");
+  assert.equal(at("heavy").spec, "h|ea:eh|v|y:ee"); // irregular, but a lesson teaches it
+  assert.equal(at("neighbor's", 7).kind, "heart");
+  assert.equal(St.cleanState({ level: 9 }).level, 9);
+});
+
 test("a bad passage is dropped; the page never breaks", () => {
   const bad = structuredClone(doc);
-  bad.passages.push({ id: "bad-hard", level: 1, pages: ["The elephant stampeded through the jungle."] }, { id: "bad-empty", level: 2, pages: [] }, null, { id: "bad-level", level: 9, pages: ["Hi."] },
+  bad.passages.push({ id: "bad-hard", level: 1, pages: ["The elephant stampeded through the jungle."] }, { id: "bad-empty", level: 2, pages: [] }, null, { id: "bad-level", level: 10, pages: ["Hi."] },
     { id: "bad-char", level: 1, pages: ["The cat <b>sat</b>."] }, { id: "hid", level: 1, hidden: true, pages: ["The cat sat."] });
   const clean = cleanFluency(bad, P);
   assert.equal(clean.passages.length, doc.passages.length);

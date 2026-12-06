@@ -1,11 +1,12 @@
 // Read Together's content document (Studio → Read Together; R2 content/reading/fluency.json; fallback hub/public/data/fluency.json):
-//   { passages: [{ id, level 1-7, title?, pages: ["text", …], hidden? }], words: { word: { spec, level, syl? } }, hearts: { word: level }, saved }
+//   { passages: [{ id, level 1-9, title?, pages: ["text", …], talk?: ["question", …], hidden? }], words: { word: { spec, level, syl? } }, hearts: { word: level }, saved }
 // A passage with one page is a sentence (one sentence) or a paragraph; with several pages it is a story.
+// talk: questions to talk over together after the reading (the grown-up reads them, so they aren't word-checked).
 // The same rules run in the Studio page, in the hub Worker's save route and in the reading page, so one bad passage can
 // never break what a family sees: cleanFluency() drops anything that doesn't pass.
-import { makeLexicon, pieces, sentences, LEVELS } from "./fluency-words.js";
+import { makeLexicon, pieces, sentences, LEVELS, MAX_LEVEL } from "./fluency-words.js";
 
-export const MAX_PAGES = 6, MAX_WORDS_PAGE = 90;
+export const MAX_PAGES = 6, MAX_WORDS_PAGE = 90, MAX_TALK = 3, MAX_TALK_CHARS = 160;
 export const kindOf = (p) => (p.pages.length > 1 ? "story" : sentences(p.pages[0] ?? "").length > 1 ? "paragraph" : "sentence");
 const ID = /^[a-z0-9][a-z0-9-]{0,59}$/;
 const TEXT_OK = /^[A-Za-z0-9 .,!?'’"“”;:\-—\n]+$/;
@@ -30,10 +31,10 @@ export function checkExtras(doc, P) {
   for (const [w, v] of Object.entries(doc?.words ?? {})) {
     if (!/^[A-Za-z]+(?:['’][A-Za-z]+)*$/.test(w)) { out.push({ word: w, problem: "a word is just letters" }); continue; }
     if (!v || typeof v.spec !== "string") { out.push({ word: w, problem: "needs its chunks, like sh|i|p" }); continue; }
-    if (!(v.level >= 1 && v.level <= 7)) out.push({ word: w, problem: "pick its level (1 to 7)" });
+    if (!(v.level >= 1 && v.level <= MAX_LEVEL)) out.push({ word: w, problem: `pick its level (1 to ${MAX_LEVEL})` });
     for (const m of checkSpec(w, v.spec.replace(/^~/, ""), v.syl || v.spec.startsWith("~"), P)) out.push({ word: w, problem: m });
   }
-  for (const [w, lv] of Object.entries(doc?.hearts ?? {})) if (!/^[A-Za-z]+(?:['’][A-Za-z]+)*$/.test(w) || !(lv >= 1 && lv <= 7)) out.push({ word: w, problem: "a heart word is letters, with a level 1 to 7" });
+  for (const [w, lv] of Object.entries(doc?.hearts ?? {})) if (!/^[A-Za-z]+(?:['’][A-Za-z]+)*$/.test(w) || !(lv >= 1 && lv <= MAX_LEVEL)) out.push({ word: w, problem: `a heart word is letters, with a level 1 to ${MAX_LEVEL}` });
   return out;
 }
 const cleanExtras = (doc, P) => {
@@ -50,7 +51,16 @@ export function checkPassage(p, lex, P) {
   const err = (m) => errors.push(`${name}: ${m}`);
   if (!p || typeof p !== "object") return { errors: ["An empty passage."], warnings, problems: [] };
   if (!ID.test(p.id ?? "")) err("its id should be lowercase letters, numbers and dashes.");
-  if (!Number.isInteger(p.level) || p.level < 1 || p.level > 7) err("pick a level (1 to 7).");
+  if (!Number.isInteger(p.level) || p.level < 1 || p.level > MAX_LEVEL) err(`pick a level (1 to ${MAX_LEVEL}).`);
+  if (p.talk !== undefined) {
+    if (!Array.isArray(p.talk) || p.talk.length > MAX_TALK) err(`“Talk it over” has at most ${MAX_TALK} questions.`);
+    else p.talk.forEach((q, i) => {
+      const t = typeof q === "string" ? q.trim() : "";
+      if (!t) err(`talk question ${i + 1} is empty.`);
+      else if (t.length > MAX_TALK_CHARS) err(`talk question ${i + 1} is too long (${MAX_TALK_CHARS} letters at most).`);
+      else if (!TEXT_OK.test(t)) err(`talk question ${i + 1} has a character we can't show.`);
+    });
+  }
   if (!Array.isArray(p.pages) || !p.pages.length) { err("needs at least one page of text."); return { errors, warnings, problems: [] }; }
   if (p.pages.length > MAX_PAGES) err(`a story has at most ${MAX_PAGES} pages.`);
   const problems = []; // { word, page, why, level, guess } for the Studio
@@ -109,7 +119,8 @@ export function cleanFluency(doc, P) {
         if (!p || p.hidden || ids.has(p.id)) continue;
         if (checkPassage(p, lex, P).errors.length) continue;
         ids.add(p.id);
-        passages.push({ id: p.id, level: p.level, title: String(p.title ?? ""), pages: p.pages.map((t) => String(t).trim()) });
+        const talk = Array.isArray(p.talk) ? p.talk.map((q) => String(q).trim()).filter(Boolean) : [];
+        passages.push({ id: p.id, level: p.level, title: String(p.title ?? ""), pages: p.pages.map((t) => String(t).trim()), ...(talk.length ? { talk } : {}) });
       } catch { /* one bad passage is skipped */ }
     }
     return { passages, ...extras };
@@ -121,4 +132,4 @@ export function sampleFor(level, passages) {
   const p = passages.find((x) => x.level === level && x.pages.length === 1 && sentences(x.pages[0]).length === 1) ?? passages.find((x) => x.level === level);
   return p ? sentences(p.pages[0])[0] : "";
 }
-export { LEVELS };
+export { LEVELS, MAX_LEVEL };

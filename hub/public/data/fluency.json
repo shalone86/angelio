@@ -1,5 +1,5 @@
 {
- "saved": "2026-12-03",
+ "saved": "2026-12-06",
  "passages": [
   {
    "id": "l1-cat-mat",
@@ -1123,6 +1123,357 @@
     "A storm had washed away the old wooden bridge. The village children could not cross the river to reach school. Everyone felt sad.",
     "Mister Lopez, the carpenter, had an idea. He asked the neighbors to help. Some brought lumber, some brought tools, and some brought sandwiches for the workers.",
     "In just three days, a strong new bridge stood over the river. The children cheered and ran across. Together, the village had built something wonderful."
+   ]
+  },
+  {
+   "id": "l8-dolphin",
+   "level": 8,
+   "pages": [
+    "A dolphin leaped over the waves, and everyone on the boat cheered."
+   ]
+  },
+  {
+   "id": "l8-trophy",
+   "level": 8,
+   "pages": [
+    "Our team misplaced the trophy, but we found it under a pile of jackets."
+   ]
+  },
+  {
+   "id": "l8-bicycle",
+   "level": 8,
+   "pages": [
+    "My sister rode her new bicycle nonstop around the parish parking lot."
+   ]
+  },
+  {
+   "id": "l8-sweater",
+   "level": 8,
+   "pages": [
+    "Grandma knitted a heavy sweater for each of her eight grandchildren."
+   ]
+  },
+  {
+   "id": "l8-subway",
+   "level": 8,
+   "pages": [
+    "We rode the subway underground to the museum downtown."
+   ]
+  },
+  {
+   "id": "l8-baker",
+   "level": 8,
+   "pages": [
+    "The baker and the florist opened their shops before the sun came up."
+   ]
+  },
+  {
+   "id": "l8-phone",
+   "level": 8,
+   "title": "Grandpa's Joke",
+   "pages": [
+    "Grandpa called on the phone to tell us a joke. He laughed so hard at the end that he started to cough. Then we laughed too, even though we did not get the joke."
+   ]
+  },
+  {
+   "id": "l8-field",
+   "level": 8,
+   "title": "The Field",
+   "pages": [
+    "Behind our barn is a wide field. In spring, it fills with wild flowers, and in the fall, the neighbor's cows chew the dry grass. A shy deer comes to the edge of the field each evening."
+   ]
+  },
+  {
+   "id": "l8-overslept",
+   "level": 8,
+   "title": "A Rushed Morning",
+   "pages": [
+    "On Monday, Mom overslept, and we missed the bus. Dad drove us to school instead. We ate toast in the car and still made it before the bell."
+   ]
+  },
+  {
+   "id": "l8-artist",
+   "level": 8,
+   "title": "The Artist",
+   "pages": [
+    "The artist set up her easel by the river. She painted the bridge, the trees, and a heron standing in the water. When she finished, the visitors who had gathered to watch clapped."
+   ]
+  },
+  {
+   "id": "l8-inventor",
+   "level": 8,
+   "title": "The Inventor",
+   "pages": [
+    "Ella wants to be an inventor. She has already built a machine that feeds the cat. It is noisy and a little messy, but the cat does not seem to mind one bit."
+   ]
+  },
+  {
+   "id": "l8-choir",
+   "level": 8,
+   "title": "The Choir",
+   "pages": [
+    "The choir director lifted her hands, and the singers began. The music filled the church from the floor to the ceiling. For a moment, even the babies were silent."
+   ]
+  },
+  {
+   "id": "l8-weather",
+   "level": 8,
+   "title": "Stormy Weather",
+   "pages": [
+    "The weather report said a storm was coming. We brought the bikes inside and closed the windows. That night, the thunder rumbled, but we were cozy under a heavy blanket."
+   ]
+  },
+  {
+   "id": "l8-field-trip",
+   "level": 8,
+   "title": "The Field Trip",
+   "pages": [
+    "On Thursday, the fourth grade took a field trip to the science museum. The bus ride was long, so Marco and his friend Ben played a guessing game the whole way there.",
+    "At the museum, a guide named Miss Phelps showed them a giant model of a dolphin. \"Dolphins are not fish,\" she said. \"They breathe air, just like you and me.\"",
+    "Next, they walked down a ramp into a dark room. It was built to look like the inside of a submarine. Ben pressed his nose to the round window and pretended to spot a whale.",
+    "On the ride home, Marco was quiet. He was thinking about the ocean and all the creatures that live under the waves. \"Someday,\" he said, \"I want to explore down there.\""
+   ],
+   "talk": [
+    "What would you most like to see at a museum?",
+    "Why do you think Marco was so quiet on the ride home?"
+   ]
+  },
+  {
+   "id": "l8-socks",
+   "level": 8,
+   "title": "Mismatched Socks",
+   "pages": [
+    "Theo could never find two socks that matched. Every morning, he dug through his drawer and came out with one striped sock and one spotted sock.",
+    "At first, he felt silly. Then one day, his friend Rosa noticed. \"I like your socks,\" she said. \"They look like they belong to a painter.\"",
+    "The next day, Rosa wore mismatched socks too. So did Ben, and so did their teacher, Mister Grant. Soon half the class was doing it.",
+    "By Friday, the principal made it official. \"From now on,\" she said, \"every Friday will be Mismatch Day.\" Theo grinned. His messy sock drawer had started something new."
+   ],
+   "talk": [
+    "How do you think Theo felt when Rosa said she liked his socks?",
+    "Have you ever started something that other people joined in on?"
+   ]
+  },
+  {
+   "id": "l8-play",
+   "level": 8,
+   "title": "The Christmas Play",
+   "pages": [
+    "Every December, our parish puts on a Christmas play. This year, I was chosen to be a shepherd. My little sister, Lucy, was one of eight sheep.",
+    "We practiced for weeks in the parish hall. The director, Miss Bell, helped us remember our lines. Lucy kept forgetting to say her one word, so she practiced at home, even at dinner.",
+    "On the night of the play, the church was full. My hands were shaking. Then I saw Grandpa in the front row, holding up his phone to take a photo, and I felt better.",
+    "Everything went well until Lucy sneezed in the middle of the angel's song. Everyone laughed, even the angel. Afterward, Father Paul said it was the best play he had ever seen."
+   ],
+   "talk": [
+    "Why do you think Father Paul liked the play so much, even with the sneeze?",
+    "Have you ever felt nervous in front of people? What helped?"
+   ]
+  },
+  {
+   "id": "l8-unicycle",
+   "level": 8,
+   "title": "Uncle Ray's Unicycle",
+   "pages": [
+    "Uncle Ray can ride a unicycle. It has just one wheel and no handlebars. When he rides it down our street, the neighbors come out of their houses to watch.",
+    "\"Uni means one,\" he told me. \"A bicycle has two wheels, and a tricycle has three. A unicycle is the trickiest of all.\" Then he wobbled, waved his arms, and kept on going.",
+    "I asked if I could try. Uncle Ray held my hands while I climbed on. I wobbled to the left, then to the right, and then I landed in the grass. I was laughing too hard to get up.",
+    "Every day that summer, I practiced. By August, I could ride from our mailbox to the neighbor's tree without falling. Uncle Ray said that was a good start, and he was proud of me."
+   ],
+   "talk": [
+    "Why do you think the storyteller kept practicing, even after landing in the grass?",
+    "What is something hard that you would like to learn?"
+   ]
+  },
+  {
+   "id": "l8-food-drive",
+   "level": 8,
+   "title": "The Food Drive",
+   "pages": [
+    "Our parish holds a food drive every November. This year, my class wanted to collect more cans than ever before. We set a goal of three hundred cans.",
+    "We made posters and hung them in the hallway. Jada, the best artist in our class, painted a giant can of soup. Every morning, our teacher counted the cans in the box.",
+    "At first, the cans came in slowly. Then the fifth grade challenged us to a contest. Soon the box was overflowing, and we had to put a second box under the table.",
+    "On the last day, we had four hundred and twelve cans. A helper from the food pantry came to pick them up. She told us that our cans would feed many families this winter."
+   ],
+   "talk": [
+    "Why do you think the cans came in faster after the contest started?",
+    "What is a way our family could help someone this winter?"
+   ]
+  },
+  {
+   "id": "l9-telescope",
+   "level": 9,
+   "pages": [
+    "Through the telescope, we could see the craters on the moon."
+   ]
+  },
+  {
+   "id": "l9-treasure",
+   "level": 9,
+   "pages": [
+    "The old map promised buried treasure under the oak tree."
+   ]
+  },
+  {
+   "id": "l9-magician",
+   "level": 9,
+   "pages": [
+    "The magician made a coin vanish, then pulled it out from behind my ear."
+   ]
+  },
+  {
+   "id": "l9-portable",
+   "level": 9,
+   "pages": [
+    "Dad packed a portable radio so we could hear the game at the lake."
+   ]
+  },
+  {
+   "id": "l9-dictionary",
+   "level": 9,
+   "pages": [
+    "When I find a word I do not know, I look it up in the dictionary."
+   ]
+  },
+  {
+   "id": "l9-famous",
+   "level": 9,
+   "pages": [
+    "A famous musician visited our school and played the piano for us."
+   ]
+  },
+  {
+   "id": "l9-microscope",
+   "level": 9,
+   "title": "One Drop",
+   "pages": [
+    "Under the microscope, a single drop of pond water came alive. Tiny creatures spun and wiggled across the glass. I could not believe so much life was hiding in one drop."
+   ]
+  },
+  {
+   "id": "l9-construction",
+   "level": 9,
+   "title": "The New Library",
+   "pages": [
+    "A construction crew is building a new library on our street. Every morning, I watch the crane lift steel beams into the air. The workers say the structure will be finished by spring."
+   ]
+  },
+  {
+   "id": "l9-inspection",
+   "level": 9,
+   "title": "Before the Trip",
+   "pages": [
+    "Before our trip, Dad did an inspection of the car. He checked the tires, the oil, and the lights. \"A careful driver is a safe driver,\" he said."
+   ]
+  },
+  {
+   "id": "l9-decision",
+   "level": 9,
+   "title": "A Hard Decision",
+   "pages": [
+    "Choosing between the two puppies was a hard decision. One was calm, and one was curious about everything. In the end, we chose the curious one, and she has been in trouble ever since."
+   ]
+  },
+  {
+   "id": "l9-autograph",
+   "level": 9,
+   "title": "The Autograph",
+   "pages": [
+    "At the ball game, a famous player signed my baseball. I keep the autograph on a shelf above my bed, where I can see it every morning."
+   ]
+  },
+  {
+   "id": "l9-transform",
+   "level": 9,
+   "title": "The Butterfly",
+   "pages": [
+    "In science class, we watched a caterpillar transform. It hung very still inside its case for about two weeks. Then a butterfly crawled out and dried its wings in the sun."
+   ]
+  },
+  {
+   "id": "l9-respect",
+   "level": 9,
+   "title": "Good Players",
+   "pages": [
+    "Our coach says respect is the most important part of the game. We shake hands with the other team whether we win or lose. That is what good players do."
+   ]
+  },
+  {
+   "id": "l9-telescope-story",
+   "level": 9,
+   "title": "Grandpa's Telescope",
+   "pages": [
+    "For my birthday, Grandpa gave me his old telescope. It came in a leather case that smelled like his attic. \"This telescope has seen a lot of stars,\" he said.",
+    "That night, we carried it to the top of the hill behind his house. The air was cold and the sky was clear. Grandpa showed me how to focus the lens by turning a tiny knob.",
+    "First we looked at the moon. I could see mountains and deep craters. Then Grandpa pointed the telescope at a bright dot. \"That is Jupiter,\" he said. \"Look closely, and you will see its moons.\"",
+    "I counted four tiny specks of light beside the planet. They looked like they were waiting in line. I could hardly believe I was seeing another world from our hill.",
+    "On the walk home, Grandpa told me that he got the telescope when he was my age. \"Now it belongs to you,\" he said. \"Someday you will pass it on, too.\""
+   ],
+   "talk": [
+    "Why do you think Grandpa gave away his telescope?",
+    "If you could look at anything through a telescope, what would it be?"
+   ]
+  },
+  {
+   "id": "l9-science-fair",
+   "level": 9,
+   "title": "The Science Fair",
+   "pages": [
+    "Every spring, our school has a science fair. This year, Priya wanted to find out which objects a magnet could attract. She made a list to test: a paper clip, a penny, a spoon, a nail, and a button.",
+    "Her prediction was that every metal object would stick to the magnet. She tested each object three times and wrote the results in her notebook.",
+    "The paper clip and the nail jumped right to the magnet. But the penny and the spoon did not move at all. Priya was surprised. She had been so sure they would stick.",
+    "She asked her teacher why. Mister Chen explained that only some metals, like iron, are attracted to magnets. \"A good scientist does not mind being wrong,\" he said. \"That is how we learn.\"",
+    "At the science fair, Priya put a big sign on her table: My Prediction Was Wrong! People kept stopping to read it. By the end of the day, she had won a blue ribbon."
+   ],
+   "talk": [
+    "Why did Mister Chen say it was fine for Priya to be wrong?",
+    "What is something you would like to test, the way Priya did?"
+   ]
+  },
+  {
+   "id": "l9-picnic",
+   "level": 9,
+   "title": "The Interrupted Picnic",
+   "pages": [
+    "The parish picnic started out perfect. There were hot dogs on the grill, a game of kickball in the field, and a long table covered with pies.",
+    "Then the sky turned dark. A loud crack of thunder interrupted Father Mike in the middle of his blessing. Everyone looked up as the first drops began to fall.",
+    "In an instant, the picnic transformed into a race. People grabbed plates, chairs, and coolers and ran for the parish hall. Mister Ortiz carried two pies at once and did not drop a crumb.",
+    "Inside, it was crowded and noisy, but nobody seemed to mind. The kickball players pushed the tables together, and the choir started singing. Someone found a box of board games.",
+    "By the time the rain stopped, nobody wanted to go back outside. Father Mike finished his blessing and laughed. \"Next year,\" he said, \"we will just have the picnic inside.\""
+   ],
+   "talk": [
+    "How did the people at the picnic make the best of the storm?",
+    "Can you remember a time when plans changed but it turned out fine?"
+   ]
+  },
+  {
+   "id": "l9-treasure-hunt",
+   "level": 9,
+   "title": "The Treasure Hunt",
+   "pages": [
+    "My cousin Leo loves puzzles, so for his birthday, I made him a treasure hunt. I wrote the clues on cards and hid them all around the house and the backyard.",
+    "The first clue said: Measure ten steps from the back door, then look down. Leo counted carefully and found the second clue tucked under a flat rock.",
+    "The clues led him to the mailbox, the swing set, and the bottom of the laundry basket. One clue was in a secret code, and it took him a long time to solve it.",
+    "The last clue sent him to the garage. Inside an old toolbox, he found the treasure: a jar of chocolate coins and a new book of puzzles. Leo shouted so loud that the neighbors heard him.",
+    "Later, he told me it was the best birthday he had ever had. Making the hunt took me two whole days, but seeing him so happy was a real pleasure."
+   ],
+   "talk": [
+    "Why do you think the storyteller enjoyed making the treasure hunt?",
+    "If you made a treasure hunt, where would you hide the last clue?"
+   ]
+  },
+  {
+   "id": "l9-wolf",
+   "level": 9,
+   "title": "Saint Francis and the Wolf",
+   "pages": [
+    "Long ago, in a small town on a hill, the people were afraid. A huge wolf was attacking their animals, and some said it had attacked people too. No one dared to leave the town walls.",
+    "Saint Francis heard about the trouble and decided to visit. The people begged him not to go outside. \"The wolf is dangerous,\" they said. But Francis was not afraid.",
+    "He walked into the hills until the wolf rushed at him with its teeth showing. Francis made the Sign of the Cross and spoke gently. \"Brother Wolf,\" he said, \"come here. I will not hurt you.\"",
+    "The wolf stopped and lay down at his feet. Francis made an agreement with it. If the town would give the wolf food every day, the wolf would never hurt anyone again.",
+    "The wolf kept its promise. For two years it walked through the streets like a friendly dog, and the people fed it at their doors. When it died, the whole town was sad to see it go."
+   ],
+   "talk": [
+    "Why do you think Francis was not afraid of the wolf?",
+    "The wolf was hungry, not wicked. How did solving that problem bring peace?"
    ]
   }
  ],
