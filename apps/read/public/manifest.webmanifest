@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Read Aloud",
   "short_name": "Read Aloud",
-  "description": "Grade 1 to 3 phonics and reading, chunk by chunk.",
+  "description": "Grade 1 to 5 phonics and reading, chunk by chunk.",
   "start_url": "./",
   "scope": "/",
   "display": "standalone",

@@ -48,8 +48,8 @@ export const APP_LIST = [
     blurb: "All 26 letters and their sounds, rhymes and beats, then short vowels, blending and building words, and little sentences.",
   },
   {
-    name: "Read Aloud", path: "read", subject: "language", grades: "Grades 1–3", emoji: "📖",
-    blurb: "Blends, endings, long vowels, bossy r, prefixes and more: sound out, spell, and read sentences that grow with each grade.",
+    name: "Read Aloud", path: "read", subject: "language", grades: "Grades 1–5", emoji: "📖",
+    blurb: "Blends, endings, long vowels, bossy r, prefixes, Greek and Latin roots and more: sound out, spell, and read sentences that grow with each grade.",
   },
   {
     name: "Spelling", path: "spell", subject: "language", grades: "Grades 1–5", emoji: "🐝",

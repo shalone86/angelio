@@ -1,7 +1,8 @@
-// Phonics from Kindergarten to 3rd grade, in the "break the word into its sound chunks" style:
+// Phonics from Kindergarten to 5th grade, in the "break the word into its sound chunks" style:
 // digraphs (sh, ch, th), blends, magic e, vowel teams (ai, ee, oa, igh), r-controlled vowels
 // (ar, or, er/ir/ur), oi/oy and ou/ow, trigraphs (tch, dge), syllables, silent letters, and
-// endings (-tion, -ture, -le). Each pattern is taught alone, in words, and in sentences.
+// endings (-tion, -ture, -le); then (4th, 5th) open and closed syllables, ph and gh, prefixes,
+// suffixes, Greek and Latin roots, and word cousins. Each pattern is taught alone, in words, and in sentences.
 //
 // Words are written as chunks: "sh|i|p". A chunk can carry its own sound after a colon:
 // "c|a:ay|k|e:" means a says "ay" and e is silent (shown faded). Pure data, tested in test/phonics.test.js.
@@ -13,7 +14,7 @@ export const CHUNK_SOUNDS = {
   sh: "shh", ch: "chuh", th: "thuh", wh: "wuh", ck: "kuh", ink: "ink", unk: "unk", ong: "ong", ll: "lll", ss: "sss", ff: "fff",
   ee: "ee", ea: "ee", ai: "ay", ay: "ay", oa: "oh", igh: "eye", ar: "ar", or: "or", er: "er", ir: "er", ur: "er",
   oi: "oy", oy: "oy", ou: "ow", ow: "ow", tch: "chuh", dge: "juh", kn: "nnn", wr: "rrr", mb: "mmm",
-  tion: "shun", ture: "cher", le: "ul", qu: "kwuh",
+  tion: "shun", ture: "cher", le: "ul", qu: "kwuh", ph: "fff", gh: "fff", ie: "ee", ei: "ay", eigh: "ay",
   oo: "oo", ew: "oo", ue: "oo", au: "aw", aw: "aw", es: "iz", ly: "lee", ing: "ing",
   j: "juh", v: "vvv", w: "wuh", x: "ks", y: "yuh", z: "zzz",
   // blends: both sounds, quickly, as one chunk
@@ -32,8 +33,10 @@ export function chunks(spec, syllables = false) {
 }
 export const wordOf = (spec) => spec.split("|").map((p) => p.split(":")[0]).join("");
 
-// Each pattern: grade (2 = K, 3 = 1st, 4 = 2nd, 5 = 3rd) and level (1 or 2), the chunks it teaches, how to say them,
-// picture words [chunks, emoji], more words to read, and sentences [text, emoji].
+// Each pattern: grade (2 = K, 3 = 1st, 4 = 2nd, 5 = 3rd, 6 = 4th, 7 = 5th) and level (1 or 2), the chunks it teaches,
+// how to say them, picture words [chunks, emoji], more words to read, and sentences [text, emoji].
+// Flags: syllables (chunks are word parts), start (the part is at the start), magic, soft, quiet (the quiet
+// letters are what it teaches), listed (in sentences, only the lesson's own words light up).
 export const PATTERNS = [
   // ── Kindergarten: Level 1 ──
   {
@@ -324,6 +327,195 @@ export const PATTERNS = [
       ["My painting is so colorful. It has every color of the rainbow.", "🎨"],
     ],
   },
+  // ── 4th grade: Level 1 ──
+  {
+    id: "g4-meet-syllables", grade: 6, level: 1, title: "Meet Open and Closed Syllables", emoji: "🐯", focus: [], syllables: true,
+    teach: "A chunk that ends with a vowel is <b>open</b>: the vowel says its name (<b>ti</b>·ger, <b>ze</b>·bra). A chunk that ends with a consonant is <b>closed</b>: the vowel is short (<b>rob</b>·in, <b>cam</b>·el).",
+    say: "Let's meet two kinds of word chunks! When a chunk ends with a vowel, it's open, and the vowel says its name. {{tie}}, {{gur}}, tiger. {{zee}}, {{bruh}}, zebra. When a chunk ends with a consonant, it's closed, and the vowel is short. {{rob}}, {{in}}, robin. If one way doesn't sound like a real word, try the other way!",
+    pictures: [["ti:tie|ger:gur", "🐯"], ["ze:zee|bra:bruh", "🦓"], ["spi:spy|der:dur", "🕷️"], ["ba:bay|con:kun", "🥓"], ["tu:too|lip", "🌷"], ["lem|on:un", "🍋"], ["cam|el:ul", "🐪"], ["rob|in", "🐦"]],
+    words: ["ho:hoh|tel", "si:sy|lent:lunt", "mo:moh|ment:munt", "e:ee|ven:vun", "fro:froh|zen:zun", "ti:tie|ny:nee", "la:lay|bel:bul", "hu:hyoo|man:mun", "stu:stoo|dent:dunt", "vis|it", "sev|en:un", "wag|on:un"],
+    sentences: [
+      ["A striped tiger rested in the tall grass. Its long tail swished back and forth in the sun.", "🐯"],
+      ["A tiny spider spun a web on our front porch. In the morning it sparkled with drops of water.", "🕷️"],
+      ["Dad made bacon and eggs for breakfast. The whole kitchen smelled so good that we all came running.", "🥓"],
+      ["The camel walked across the hot desert for days. It can go a long time without a drink of water.", "🐪"],
+      ["We planted a red tulip by the front steps. Every spring it comes back and opens wide.", "🌷"],
+      ["A robin landed on the fence with a worm. She flew back to her nest to feed her babies.", "🐦"],
+    ],
+  },
+  {
+    id: "g4-ph-gh", grade: 6, level: 1, title: "ph and gh Say f", emoji: "🐬", focus: ["ph", "gh"], listed: true,
+    teach: "<b>ph</b> says f (<b>ph</b>one, dol<b>ph</b>in). At the end of a few words, <b>gh</b> says f too (lau<b>gh</b>, rou<b>gh</b>).",
+    say: "P, h says {{fff}}, just like f! Phone. Dolphin. Elephant. At the end of some words, g, h says {{fff}} too: laugh, cough, rough. Watch out, because g, h can also be quiet, like in night.",
+    pictures: [["e|l|e:uh|ph|a:uh|n|t", "🐘"], ["d|o|l|ph|i|n", "🐬"], ["tr|o:oh|ph|y:ee", "🏆"], ["ph|o:oh|t|o:oh", "📷"], ["ph|o:oh|n|e:", "📱"], ["gr|a|ph", "📈"], ["l|au:ah|gh", "😂"], ["c|ou:aw|gh", "🤧"]],
+    words: ["r|ou:uh|gh", "t|ou:uh|gh", "e:ih|n|ou:uh|gh", "a|l|ph|a:uh|b|e|t", "n|e|ph|ew:yoo", "ph|o|n|i|c|s", "or|ph|a:uh|n", "l|au:ah|gh|t|er"],
+    sentences: [
+      ["The baby elephant sprayed water with its long trunk. Everyone at the zoo started to laugh!", "🐘"],
+      ["A dolphin jumped high out of the waves. Dad took a photo just in time to catch it!", "🐬"],
+      ["Our team won a shiny gold trophy at the end of the season. We all cheered and jumped around.", "🏆"],
+      ["I had a bad cough all week, so I stayed home from school. Mom made me hot soup and tea.", "🤧"],
+      ["Grandpa called me on the phone to say happy birthday. He sang the whole song, and it was very loud!", "📱"],
+      ["My little cousin can sing the whole alphabet. She knows every letter from A to Z!", "🔤"],
+    ],
+  },
+  {
+    id: "g4-tricky-teams", grade: 6, level: 1, title: "Tricky Teams: ea, ie, ei", emoji: "🍞", focus: ["ea", "ie", "ei", "eigh"], listed: true,
+    teach: "Some vowel teams have a second sound. <b>ea</b> can say short e (br<b>ea</b>d), <b>ie</b> can say ee (p<b>ie</b>ce), and <b>ei</b> or <b>eigh</b> can say ay (r<b>ei</b>ndeer, <b>eigh</b>t).",
+    say: "These vowel teams can play tricks! E, a can say {{eh}}, like bread, and feather. I, e can say {{ee}}, like piece, and shield. E, i and e, i, g, h can say {{ay}}, like reindeer, and eight. If a word sounds funny, try the other sound!",
+    pictures: [["br|ea:eh|d", "🍞"], ["f|ea:eh|th|er", "🪶"], ["sw|ea:eh|t|er", "🧥"], ["sh|ie:ee|l|d", "🛡️"], ["p|ie:ee|c:sss|e:", "🧩"], ["eigh:ay|t", "8️⃣"], ["r|ei:ay|n|d|ee|r", "🦌"], ["sl|eigh:ay", "🛷"]],
+    words: ["h|ea:eh|d", "th|r|ea:eh|d", "h|ea:eh|v|y:ee", "w|ea:eh|th|er", "f|ie:ee|l|d", "th|ie:ee|f", "ch|ie:ee|f", "w|eigh:ay", "v|ei:ay|n", "n|eigh:ay|b|or:er"],
+    sentences: [
+      ["Grandma baked fresh bread this morning. The whole house smelled so good that we ate two slices each!", "🍞"],
+      ["Eight reindeer pulled the sleigh across the snowy sky. The bells on their harness jingled all night long.", "🦌"],
+      ["I found a feather in the field behind our barn. It was soft and blue with a white tip.", "🪶"],
+      ["The weather turned cold, so Mom gave me a heavy sweater. I wore it to the game on Saturday.", "🧥"],
+      ["One piece of the puzzle was missing. Our neighbor found it under the couch the next day!", "🧩"],
+      ["The knight held up his shield to block the arrow. Then he rode his horse back to the castle.", "🛡️"],
+    ],
+  },
+  // ── 4th grade: Level 2 ──
+  {
+    id: "g4-meet-number-prefixes", grade: 6, level: 2, title: "Meet Prefixes That Count", emoji: "🦄", focus: ["uni", "bi", "tri", "oct", "cent"], syllables: true, wordParts: true, start: true, listed: true,
+    teach: "Some prefixes count! <b>uni</b>- means one (<b>uni</b>corn), <b>bi</b>- means two (<b>bi</b>cycle), <b>tri</b>- means three (<b>tri</b>angle), <b>oct</b>- means eight (<b>oct</b>opus), and <b>cent</b>- means a hundred (<b>cent</b>ury).",
+    say: "Let's meet prefixes that count! U, n, i means one: a unicorn has one horn. B, i means two: a bicycle has two wheels. T, r, i means three: a triangle has three sides. O, c, t means eight: an octopus has eight arms. And c, e, n, t means a hundred: a century is a hundred years.",
+    pictures: [["uni:yoona|corn", "🦄"], ["bi:by|cy:sih|cle:kul", "🚲"], ["tri:try|an:ang|gle:gul", "🔺"], ["oct|o:uh|pus", "🐙"], ["oct|a:uh|gon", "🛑"], ["cent|i:ih|pede:peed", "🐛"]],
+    words: ["uni:yoona|form", "uni:yoona|cy:sy|cle:kul", "bi:by|plane", "tri:try|cy:sih|cle:kul", "tri:try|o:oh", "tri:try|pod", "tri:trih|ple:pul", "cent|u:yuh|ry:ree", "cent|i:ih|me:muh|ter", "oct|ave:iv"],
+    sentences: [
+      ["A unicorn has just one horn on its head. Uni means one, so the word tells you how many!", "🦄"],
+      ["My bicycle has two wheels, and my little brother's tricycle has three. Bi means two, and tri means three.", "🚲"],
+      ["An octopus has eight long arms. A stop sign is an octagon, and it has eight sides.", "🐙"],
+      ["Draw a triangle with three straight lines. Then draw a shape with eight sides and give it a name.", "🔺"],
+      ["A centipede crawled out from under a rock. Cent means a hundred, but it did not have that many legs!", "🐛"],
+      ["Our school band has a trio of drummers. They wear a blue uniform with gold buttons.", "🥁"],
+    ],
+  },
+  {
+    id: "g4-prefixes", grade: 6, level: 2, title: "Beginnings: mis-, non-, over-, under-, sub-", emoji: "🚇", focus: ["mis", "non", "over", "under", "sub"], syllables: true, wordParts: true, start: true, listed: true,
+    teach: "<b>mis</b>- means wrong (<b>mis</b>spell), <b>non</b>- means not (<b>non</b>stop), <b>over</b>- means too much or above (<b>over</b>flow), <b>under</b>- means below (<b>under</b>line), and <b>sub</b>- means under (<b>sub</b>way).",
+    say: "Here are more word beginnings. M, i, s means wrong: misspell. N, o, n means not: nonstop. Over means too much, or above: overflow. Under means below: underline. And s, u, b means under too: a subway runs under the city.",
+    pictures: [["sub|way", "🚇"], ["sub|tract", "➖"], ["over|coat", "🧥"], ["over|joyed", "🤩"], ["mis|match", "🧦"], ["non|stop", "✈️"]],
+    words: ["mis|spell", "mis|lead:leed", "mis|place", "non|sense", "non|fic:fik|tion", "over|sleep", "over|flow", "under|line", "under|ground", "sub|ze:zee|ro:roh"],
+    sentences: [
+      ["We rode the subway under the city to the museum. It was loud and fast, and the tunnel was dark.", "🚇"],
+      ["I always misplace one sock in the wash. Today my socks were a mismatch, one red and one green!", "🧦"],
+      ["Our flight was nonstop from Chicago to Florida. We landed in time to swim before dinner.", "✈️"],
+      ["When you subtract three from ten, you get seven. To subtract means to take some away.", "➖"],
+      ["Grandma was overjoyed when we came to visit. She hugged us so tight and baked a pie.", "🤩"],
+      ["Please underline the title of your story. Mis means wrong, so check that you did not misspell it!", "✏️"],
+      ["I put on my overcoat and boots before I went out. The snow was so deep it came up to my knees.", "🧥"],
+    ],
+  },
+  {
+    id: "g4-who-does-it", grade: 6, level: 2, title: "Who Does It? -er, -or, -ist", emoji: "🎨", focus: ["er", "or", "ist"], syllables: true, wordParts: true, listed: true,
+    teach: "These endings mean <b>a person who</b> does something: a teach<b>er</b> teaches, an act<b>or</b> acts, and an art<b>ist</b> makes art.",
+    say: "These word endings mean a person who does something. E, r: a teacher teaches, a farmer farms. O, r: an actor acts, a sailor sails. I, s, t: an artist makes art, and a dentist takes care of teeth.",
+    pictures: [["art|ist", "🎨"], ["dent|ist", "🦷"], ["flor|ist", "💐"], ["act|or", "🎭"], ["sail|or", "⛵"], ["farm|er", "🚜"], ["in|vent|or", "💡"]],
+    words: ["teach|er", "paint|er", "sing|er", "vis|it|or", "ed|it|or", "tour:toor|ist", "sci:sy|en:un|tist", "cy:sy|clist", "pi:pee|an|ist", "ba:bay|ker"],
+    sentences: [
+      ["The artist painted a big mural on the side of the library. It showed kids reading books under a tree.", "🎨"],
+      ["I went to the dentist to get my teeth cleaned. She said I brush very well and gave me a sticker.", "🦷"],
+      ["The florist made a bunch of roses for Mom's birthday. Dad hid them in the garage until dinner.", "💐"],
+      ["The actor wore a gold crown in the school play. He forgot one line, but nobody even noticed.", "🎭"],
+      ["An old sailor told us stories about the sea. He sailed his little boat all the way around the world.", "⛵"],
+      ["The farmer drove his tractor out to the field. A farmer is a person who farms, and a baker is a person who bakes.", "🚜"],
+      ["The inventor built a robot that can fold socks. It works, but it is very slow!", "💡"],
+    ],
+  },
+  // ── 5th grade: Level 1 ──
+  {
+    id: "g5-meet-greek-roots", grade: 7, level: 1, title: "Meet Greek Roots", emoji: "🔭", focus: ["tele", "micro", "photo", "auto", "graph", "phone", "scope"], syllables: true, wordParts: true, listed: true,
+    teach: "Many long words are built from old <b>Greek roots</b>: <b>tele</b> means far, <b>micro</b> means small, <b>phone</b> means sound, <b>photo</b> means light, <b>graph</b> means write, and <b>scope</b> means look.",
+    say: "Let's meet roots! A root is a word part that comes from long ago. These come from Greek. Tele means far. Micro means small. Phone means sound. Photo means light. Graph means to write. Scope means to look. Put them together: a telescope looks far away!",
+    pictures: [["tele:telluh|scope", "🔭"], ["micro:mykroh|scope", "🔬"], ["tele:telluh|phone", "☎️"], ["micro:mykroh|phone", "🎤"], ["photo:fohtoh|graph", "📷"], ["auto:awtoh|graph", "✍️"], ["saxo:saksuh|phone", "🎷"]],
+    words: ["tele:telluh|graph", "para:pairuh|graph", "photo:fohtoh|cop:kop|y:ee", "xylo:zyluh|phone", "peri:pairih|scope", "auto:awtoh|mo:muh|bile:beel", "auto:awtoh|pi:py|lot", "micro:mykroh|wave", "micro:mykroh|chip"],
+    sentences: [
+      ["Tele means far, and scope means to look. A telescope helps us look at the moon and the stars far away.", "🔭"],
+      ["Micro means very small. Under the microscope, one drop of pond water was full of tiny living things!", "🔬"],
+      ["Phone means sound. Long ago, people used a telephone with a cord, and you had to stand right next to the wall.", "☎️"],
+      ["Photo means light, and graph means to write or draw. A camera uses light to make a photograph.", "📷"],
+      ["Auto means self. When a famous player writes her own name for you, that is her autograph!", "✍️"],
+      ["The singer held the microphone close to her mouth. Her voice was so loud that the whole gym could hear it.", "🎤"],
+      ["My uncle plays the saxophone in a jazz band. The sound is smooth and low, like a warm summer night.", "🎷"],
+    ],
+  },
+  {
+    id: "g5-latin-roots", grade: 7, level: 1, title: "Latin Roots: port, rupt, struct, spect, dict", emoji: "🌋", focus: ["port", "rupt", "struct", "spect", "dict"], syllables: true, wordParts: true, listed: true,
+    teach: "These roots come from <b>Latin</b>: <b>port</b> means carry, <b>rupt</b> means break, <b>struct</b> means build, <b>spect</b> means look, and <b>dict</b> means say.",
+    say: "More roots, from Latin this time. Port means carry: a truck can transport things. Rupt means break: a volcano can erupt. Struct means build. Spect means look. And dict means say: to predict is to say what will happen.",
+    pictures: [["trans|port", "🚚"], ["port|a:uh|ble:bul", "📻"], ["e:ih|rupt", "🌋"], ["con|struct|ion:shun", "🏗️"], ["in|spect", "🔍"], ["spect|a:uh|cles:kulz", "👓"], ["dict|ion:shun|ar:air|y:ee", "📖"], ["pre:prih|dict", "🔮"]],
+    words: ["im|port", "re:rih|port", "ex|port", "air|port", "ab|rupt", "in|ter|rupt", "dis|rupt", "struct|ure:cher", "in|struct", "re:rih|spect", "spect|a:ay|tor:ter", "ver|dict"],
+    sentences: [
+      ["Port means to carry. A big truck can transport a whole load of apples from the farm to the store.", "🚚"],
+      ["Rupt means to break. When a volcano starts to erupt, hot rock breaks out through the top of the mountain.", "🌋"],
+      ["Struct means to build. The construction crew worked all summer, and now there is a new library on our street.", "🏗️"],
+      ["Spect means to look. Grandpa put on his spectacles to inspect the tiny print on the old map.", "🔍"],
+      ["Dict means to say. I predict it will snow tonight, because the sky is gray and the air smells cold.", "🔮"],
+      ["When I find a word I don't know, I look it up in the dictionary. It tells me what the word means.", "📖"],
+      ["We flew home from the airport late at night. My little sister slept the whole way in her seat.", "✈️"],
+    ],
+  },
+  {
+    id: "g5-more-roots", grade: 7, level: 1, title: "More Roots: tract, ject, form, vis", emoji: "🚜", focus: ["tract", "ject", "form", "vis"], syllables: true, wordParts: true, listed: true,
+    teach: "More roots: <b>tract</b> means pull, <b>ject</b> means throw, <b>form</b> means shape, and <b>vis</b> means see. Find the root, and you can often guess what the word means!",
+    say: "Here are more roots. Tract means pull: a tractor pulls. Ject means throw: a projector throws a picture on the wall. Form means shape: to transform is to change shape. And vis means see: television lets us see far away.",
+    pictures: [["tract|or:er", "🚜"], ["at:uh|tract", "🧲"], ["pro:pruh|ject|or:er", "📽️"], ["in|ject|ion:shun", "💉"], ["tele:telluh|vis:vizh|ion:un", "📺"], ["vis|or:er", "🧢"]],
+    words: ["ex|tract", "dis|tract", "re:rih|ject", "ob|ject", "in|form", "trans|form", "re:rih|form", "plat|form", "vis|it", "vis|i:ih|ble:bul"],
+    sentences: [
+      ["Tract means to pull. The tractor pulled our wagon full of pumpkins all the way up the hill.", "🚜"],
+      ["A magnet can attract a paper clip from across the table. It pulls the clip right to it with a click.", "🧲"],
+      ["Ject means to throw. The projector throws a big picture of the movie onto the wall.", "📽️"],
+      ["Vis means to see. We can see shows from far away on the television in the living room.", "📺"],
+      ["Form means shape. A caterpillar can transform into a butterfly, and its whole shape changes in about two weeks.", "🦋"],
+      ["The nurse gave me a quick injection in my arm. It made me wince, but then I got a sticker.", "💉"],
+    ],
+  },
+  // ── 5th grade: Level 2 ──
+  {
+    id: "g5-sion-sure", grade: 7, level: 2, title: "Endings: -sion, -cian, -sure", emoji: "💰", focus: ["sion", "cian", "sure"], syllables: true, listed: true,
+    teach: "Some endings have their own sounds: <b>sion</b> says zhun (vi<b>sion</b>) or shun (mis<b>sion</b>), <b>cian</b> says shun and names a person (musi<b>cian</b>), and <b>sure</b> says zher (trea<b>sure</b>).",
+    say: "These endings have their own sounds. S, i, o, n says {{zhun}}, like vision, or {{shun}}, like mission. C, i, a, n says {{shun}} too, and it means a person who does something, like a musician. And s, u, r, e says {{zher}}, like treasure, and measure.",
+    pictures: [["trea:treh|sure:zher", "💰"], ["mea:meh|sure:zher", "📏"], ["ex|plo:ploh|sion:zhun", "💥"], ["mu:myoo|si:zih|cian:shun", "🎻"], ["ma:muh|gi:jih|cian:shun", "🎩"], ["di:dih|vi:vih|sion:zhun", "➗"]],
+    words: ["plea:pleh|sure:zher", "clo:kloh|sure:zher", "ex|po:poh|sure:zher", "de:dih|ci:sih|sion:zhun", "col:kuh|li:lih|sion:zhun", "con:kun|fu:fyoo|sion:zhun", "mis|sion:shun", "e:ih|lec|tri|cian:shun", "ex|ten|sion:shun", "vi|sion:zhun"],
+    sentences: [
+      ["We dug in the sand and found a box of treasure. Inside were old coins and a shiny gold ring!", "💰"],
+      ["Use a ruler to measure the table. Then we will know if the new tablecloth is long enough.", "📏"],
+      ["The fireworks ended with a giant explosion of color. The whole sky lit up red, white, and blue.", "💥"],
+      ["A musician played the violin at our church on Sunday. The music was so beautiful that nobody made a sound.", "🎻"],
+      ["The magician pulled a rabbit out of his tall black hat. Then he made it disappear again!", "🎩"],
+      ["In math class we learned long division today. It was hard at first, but now it makes sense.", "➗"],
+    ],
+  },
+  {
+    id: "g5-ous-able", grade: 7, level: 2, title: "Endings: -ous, -able, -ible", emoji: "😋", focus: ["ous", "able", "ible"], syllables: true, listed: true,
+    teach: "<b>-ous</b> means full of (joy<b>ous</b>, danger<b>ous</b>). <b>-able</b> and <b>-ible</b> mean can be (wash<b>able</b>, ed<b>ible</b>), and both say uh-bul.",
+    say: "These endings change what a word means. O, u, s means full of: joyous is full of joy, and dangerous is full of danger. A, b, l, e and i, b, l, e mean can be. Washable means it can be washed. Edible means it can be eaten. Both endings say uh, bul.",
+    pictures: [["de:dih|li:lih|cious:shus", "😋"], ["cu:kyoo|ri:ree|ous:us", "🤔"], ["e:ih|nor|mous:mus", "🦕"], ["ner|vous:vus", "😬"], ["com:kum|fort:fert|able:uh bul", "🛋️"], ["wash|able:uh bul", "🧼"], ["ed|ible:ih bul", "🍄"]],
+    words: ["fa:fay|mous:mus", "dan:dayn|ger:jer|ous:us", "joy|ous:us", "poi|son:zun|ous:us", "break:brayk|able:uh bul", "read|able:uh bul", "lik:lyk|able:uh bul", "pos|sible:sih bul", "ter|rible:rih bul", "in|vis|ible:ih bul", "hor|rible:rih bul"],
+    sentences: [
+      ["Mom made a delicious apple pie for dessert. We each had two slices with a scoop of ice cream.", "😋"],
+      ["My little brother is so curious about bugs. He asks a hundred questions about every one he finds.", "🤔"],
+      ["The museum has an enormous dinosaur skeleton. Its head is taller than my dad, and its tail fills the whole hall.", "🦕"],
+      ["I felt nervous before my piano recital. Once I started to play, my hands stopped shaking.", "😬"],
+      ["Our old couch is so comfortable that Grandpa falls asleep on it. He snores all through the evening news.", "🛋️"],
+      ["Some mushrooms are edible, but some are poisonous. Never eat one you find outside unless a grown-up says it is safe.", "🍄"],
+    ],
+  },
+  {
+    id: "g5-meet-word-cousins", grade: 7, level: 2, title: "Meet Word Cousins", emoji: "💪", focus: [], syllables: true, quiet: true, listed: true,
+    teach: "Some words have a <b>quiet letter</b>. A <b>word cousin</b> from the same family lets you hear it: mus<b>c</b>le and mus<b>c</b>ular, si<b>g</b>n and si<b>g</b>nal, autum<b>n</b> and autum<b>n</b>al.",
+    say: "Let's meet word cousins! Some words have a quiet letter, like the c in muscle. But a cousin word, from the same family, says that letter out loud: muscular! Sign has a quiet g, and its cousin signal lets you hear it. When you spell a word with a quiet letter, think of its cousin.",
+    pictures: [["mus|c:|le:ul", "💪"], ["au:aw|tum|n:", "🍂"], ["col:kahl|um|n:", "🏛️"], ["si:sy|g:|n:nnn", "🛑"], ["bom|b:", "💣"], ["crum|b:", "🍪"], ["hym:him|n:", "🎶"]],
+    words: ["de:dih|si:zy|g:|n:nnn", "re:rih|si:zy|g:|n:nnn", "con:kun|dem|n:", "sol|em:um|n:", "mois|t:|en:un", "fas|t:|en:un", "has:hays|t:|en:un", "de:deh|b:|t:tuh", "dou:dow|b:|t:tuh"],
+    sentences: [
+      ["You can't hear the c in muscle. But you can hear it in its cousin, muscular, so that's how you remember it!", "💪"],
+      ["In autumn the leaves turn red and gold. The n is quiet in autumn, but you hear it in autumnal.", "🍂"],
+      ["A tall white column holds up the roof of the church. A writer for a newspaper column is called a columnist.", "🏛️"],
+      ["The g in sign is quiet. In signal and signature, its cousins, you can hear the g loud and clear.", "🛑"],
+      ["A crumb of my cookie fell on the floor. Crumble is its cousin, and there you can hear the b.", "🍪"],
+      ["We sang a hymn at Mass, and Dad found the page in the hymnal. You can hear the n in hymnal!", "🎶"],
+      ["Please fasten your seat belt before we go. Fast is the cousin of fasten, and in fast you can hear the t.", "🚗"],
+    ],
+  },
 ];
 export const patternById = (id) => PATTERNS.find((p) => p.id === id);
 
@@ -398,6 +590,7 @@ export function pickSentence(pattern, [text, emoji], rand) {
 
 /** Highlight a pattern inside a word for display: which chunk indexes are part of the pattern. */
 export function focusIndexes(pattern, ch) {
+  if (pattern.quiet) return ch.map((c, i) => (c.silent ? i : -1)).filter((i) => i >= 0);
   if (pattern.soft) return ch.map((c, i) => ((c.t === "c" && c.s === "sss") || (c.t === "g" && c.s === "juh") ? i : -1)).filter((i) => i >= 0);
   if (pattern.start) return pattern.focus.includes(ch[0]?.t) ? [0] : [];
   if (pattern.magic) return ch.map((c, i) => (c.s && ["ay", "eye", "oh", "yoo", "oo"].includes(c.s) && "aiou".includes(c.t)) || c.silent ? i : -1).filter((i) => i >= 0);
@@ -414,6 +607,10 @@ export function focusIndexes(pattern, ch) {
 export function patternWord(pattern, word) {
   const w = word.toLowerCase().replace(/[^a-z]/g, "");
   if (!w) return false;
+  if (pattern.listed) { // the lesson's own words (and their -s, -es)
+    const own = new Set([...pattern.pictures.map(([s]) => s), ...pattern.words].map((s) => wordOf(s).toLowerCase()));
+    return own.has(w) || (w.endsWith("s") && own.has(w.slice(0, -1))) || (w.endsWith("es") && own.has(w.slice(0, -2)));
+  }
   if (pattern.soft) return /[cg][eiy]/.test(w);
   if (pattern.start) return pattern.focus.some((f) => w.startsWith(f) && w.length > f.length + 2);
   if (pattern.magic) return /[aeiou][^aeiou]e$/.test(w) && !/ee$/.test(w);
