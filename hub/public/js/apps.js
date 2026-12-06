@@ -93,12 +93,12 @@ export const APP_LIST = [
     blurb: "Clear the road & guide the procession",
     say: "Procession. Run ahead of the parish procession to fix potholes, light street lamps, and steer the parish safely down the road.",
   },
-  // Coming soon (final 2 of the 8-game set in ROADMAP.md)
   {
-    name: "Parish Kitchen", subject: "games", grades: "All ages", emoji: "🍞",
-    blurb: "Cook feast meals for pilgrims",
-    say: "Parish Kitchen. Coming soon: tap ingredients in order to cook warm meals for pilgrims and feast days.",
+    name: "Parish Kitchen", path: "kitchen", subject: "games", grades: "All ages", emoji: "🍳",
+    blurb: "Prep & cook saint-inspired feast meals",
+    say: "Parish Kitchen. Tap ingredients, chop, measure, cook, and serve warm meals inspired by the saints.",
   },
+  // Coming soon (final game of the 8-game set in ROADMAP.md)
   {
     name: "Bell Tower", subject: "games", grades: "All ages", emoji: "🔔",
     blurb: "Ring the church bells on the beat",

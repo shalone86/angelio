@@ -3,6 +3,7 @@
 // garden props (auto-upgrading to his custom .vox slugs whenever uploaded) plus tidy chibi stand-ins offline.
 
 import { readVox, toScene } from "/js/vox.js";
+import { buildFood, foodToScene } from "../../js/food-voxels.js";
 import { GRID, BASES, pieceById, baseById } from "./catalog.js";
 import { animalVariantById, buildAnimalGroup } from "./animals.js";
 
@@ -401,6 +402,29 @@ function buildFallbackPerson(piece, mats) {
   return g;
 }
 
+function buildFoodPiece(foodId) {
+  const model = buildFood(foodId);
+  const cells = foodToScene(model);
+  const g = new THREE.Group();
+  if (!cells.length) return g;
+  const im = new THREE.InstancedMesh(getBox(), new THREE.MeshLambertMaterial(), cells.length);
+  im.frustumCulled = false;
+  const o = new THREE.Object3D();
+  const col = new THREE.Color();
+  cells.forEach(([x, y, z, hex], i) => {
+    o.position.set(x, y, z);
+    o.updateMatrix();
+    im.setMatrixAt(i, o.matrix);
+    im.setColorAt(i, col.set(hex));
+  });
+  im.instanceMatrix.needsUpdate = true;
+  if (im.instanceColor) im.instanceColor.needsUpdate = true;
+  const fit = 6.5 / Math.max(model.size[0], model.size[1]);
+  im.scale.setScalar(fit);
+  g.add(im);
+  return g;
+}
+
 export function buildPieceObject(piece, models = {}, mats = new Map()) {
   const wrap = new THREE.Group();
   let inner = null;
@@ -417,6 +441,7 @@ export function buildPieceObject(piece, models = {}, mats = new Map()) {
       inner = buildAnimalGroup(THREE, av, { box: getBox(), mat: b.mat, basicMat: b.basicMat, fit: 7.8 });
     }
   }
+  if (!inner && piece.food) inner = buildFoodPiece(piece.food);
   if (!inner && piece.procedural) inner = buildProcedural(piece.procedural, mats);
   if (!inner) inner = buildFallbackPerson(piece, mats);
 

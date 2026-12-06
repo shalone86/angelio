@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#7d2953"/>
+  <!-- warm kitchen counter -->
+  <rect x="44" y="344" width="424" height="112" rx="22" fill="#222e53"/>
+  <rect x="44" y="328" width="424" height="44" rx="14" fill="#fff0e7"/>
+  <!-- chef toque -->
+  <rect x="176" y="72" width="160" height="72" rx="34" fill="#ffffff"/>
+  <circle cx="194" cy="98" r="40" fill="#ffffff"/>
+  <circle cx="256" cy="84" r="46" fill="#ffffff"/>
+  <circle cx="318" cy="98" r="40" fill="#ffffff"/>
+  <rect x="182" y="128" width="148" height="42" rx="10" fill="#f1e8dc"/>
+  <!-- golden key lime pie on serving plate -->
+  <ellipse cx="256" cy="336" rx="148" ry="38" fill="#e2e8f0"/>
+  <ellipse cx="256" cy="316" rx="118" ry="42" fill="#d4944a"/>
+  <ellipse cx="256" cy="306" rx="100" ry="32" fill="#5ec726"/>
+  <!-- golden key -->
+  <circle cx="222" cy="304" r="18" fill="none" stroke="#fde047" stroke-width="11"/>
+  <rect x="238" y="299" width="66" height="11" rx="5" fill="#fde047"/>
+  <rect x="282" y="308" width="10" height="16" rx="3" fill="#fbbf24"/>
+  <rect x="296" y="308" width="10" height="12" rx="3" fill="#fbbf24"/>
+  <!-- service bell -->
+  <rect x="372" y="294" width="70" height="14" rx="6" fill="#222e53"/>
+  <path d="M380 294c0-28 54-28 54 0z" fill="#fbbf24"/>
+  <rect x="401" y="266" width="12" height="10" rx="4" fill="#fff0e7"/>
+</svg>

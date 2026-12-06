@@ -11,6 +11,7 @@
 import { COURSE_SCENE_ITEMS } from "./course-scenes.js";
 import { JESSE_ITEMS } from "./jesse-models.js";
 import { CAST_ITEMS } from "./jesse-scenes.js";
+import { FOOD_CATALOG } from "./food-voxels.js";
 
 export const CODES = "0123456789abcdefghijklmnopqrstuvwxyz";
 export const artSlug = (name) => String(name ?? "").toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
@@ -403,6 +404,27 @@ export const CHECKLISTS = [
       { slug: "procession-band", label: "Marching band player", size: [8, 8], note: "Brass horn or drum marcher." },
       { slug: "procession-angel", label: "Guardian angel", size: [8, 8], note: "Swoops in for the Guardian Angel upgrade." },
     ],
+  },
+  {
+    id: "parish-kitchen-people", title: "Parish Kitchen: people", game: "Parish Kitchen",
+    note: "Your existing characters (man-idle, woman-idle, priest-idle, grandmother-idle, grandfather-idle, child-girl-idle, server-idle, server-walk) stand in until you draw custom kitchen outfits.",
+    items: [
+      p("chef-idle", "Parish Chef, standing", "Stands behind the kitchen counter with chef colors."),
+      p("chef-walk", "Parish Chef, walking"),
+      p("kitchen-server-idle", "Kitchen Server, standing", "Carries the serving tray from the right counter."),
+      p("kitchen-server-walk", "Kitchen Server, walking"),
+    ],
+  },
+  {
+    id: "parish-kitchen-foods", title: "Parish Kitchen: ingredients & dishes", game: "Parish Kitchen",
+    note: "All 27 high-res food voxels built for the kitchen (8 ingredients, 18 saint dishes, and the burnt dish). Download any .vox to tweak in MagicaVoxel; your upload wins.",
+    items: FOOD_CATALOG.map((f) => ({
+      slug: f.slug,
+      label: f.name,
+      size: [16, 16],
+      download: `food:${f.id}`,
+      note: f.note,
+    })),
   },
 ];
 

@@ -262,7 +262,7 @@ is the content, so they never need new levels.
    - **Core loop + touch steering:** Walk ahead of the parish procession to patch potholes, light street lamps, mend broken bridges, and wave cars, people, pups, and trucks off the road — OR tap `◀ ▶` / swipe the bottom lane bar (`Q`/`E` keys) to steer the procession cleanly across 3 lanes around single-lane trouble!
    - **5 routes & 5 unlockable crew:** *Parish Town*, *Market Day*, *River Crossing* (Washed-Out Bridge boss), *Candlelight Vigil* (night + wind gusts), and endless *Feast Procession* (rotating 60s stretches + all 4 bosses), plus Sacristan, Hospitality, Groundskeeper, Choir Director, and Monsignor.
    - **16 upgrades & 4 synergies:** Full pick-1-of-3 roguelite pool (*Thurifer*, *The Angelus*, *Parish Council*, *Aspergillum*), `byStars: true` voxel stickers + Parish Bells + Today's Challenge (`+25 🔔`).
-   - **8-game Angelio finish line (decided Nov 27, 2026):** Live (6): Candle Rack, Mass Usher, Monastery Porter, Saints Match, Garden Givers, Procession! Final 2 coming soon: **Parish Kitchen** (recipe orders) and **Bell Tower** (rhythm chimes, no voice recordings needed).
+   - **8-game Angelio finish line (decided Nov 27, 2026):** Live (7): Candle Rack, Mass Usher, Monastery Porter, Saints Match, Garden Givers, Procession!, Parish Kitchen (`apps/kitchen/`). Final 1 coming soon: **Bell Tower** (rhythm chimes, no voice recordings needed).
 **Art rule for every game (owner, Nov 30, 2026):** voxel **characters are always his own** (people, priests,
 monks, nuns, the players): never generated. **Props, animals and buildings may be procedural** (made in code), but each one
 goes on his Drawings checklist (angelio.org/studio/draw/) with a downloadable .vox, so he can tweak or replace it; his

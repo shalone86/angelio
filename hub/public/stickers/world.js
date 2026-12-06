@@ -18,6 +18,17 @@ const VOX_NAMES = {
   "east-server-ripidion-idle": "Ripidion Server", "east-server-cross-idle": "Eastern Cross Server",
   "child-walk": "Boy", "child-girl-walk": "Girl", "child-kneel": "Boy Praying", "child-girl-kneel": "Girl Praying",
   "man-walk": "Man", "woman-kneel": "Woman Praying", "grandfather-idle": "Grandfather", "grandmother-idle": "Grandmother",
+  "food-butter": "Churned Butter", "food-lime": "Key Lime", "food-honey": "Wildflower Honey", "food-herb": "Fresh Herbs",
+  "food-cheese": "Golden Cheese", "food-dough": "Artisan Dough", "food-fish": "Fresh Fish", "food-pepper": "Fiery Red Pepper",
+  "dish-john-tonic": "St. John's Honey-Lime Bowl", "dish-francis-bowl": "St. Francis's Simple Garden Bowl",
+  "dish-hildegard-tea": "St. Hildegard's Herb-Honey Tonic", "dish-kateri-citrus": "St. Kateri's Fresh Citrus Greens",
+  "dish-francis-salad": "St. Francis's Chopped Salad", "dish-john-citrus": "St. John's Chopped Citrus Bowl",
+  "dish-drogo-coffee": "St. Drogo's Honey Coffee", "dish-hildegard-steep": "St. Hildegard's Steeped Tea",
+  "dish-citrus-spritzer": "St. Francis's Citrus Spritzer", "dish-martha-butter": "St. Martha's Herb-Butter Sauce",
+  "dish-brigid-glaze": "St. Brigid's Warm Honey Butter", "dish-patrick-melt": "St. Patrick's Shamrock Melt",
+  "dish-martha-dip": "St. Martha's Warm Honey Dip", "dish-peter-pie": "St. Peter's Key Lime Pie",
+  "dish-brigid-scones": "St. Brigid's Butter Scones", "dish-clare-pesto": "St. Clare's Blended Herb Pesto",
+  "dish-andrew-fish": "St. Andrew's Roasted Fish", "dish-george-braise": "St. George's Braised Dragon Fish",
 };
 const art = (e) => {
   const s = String(e ?? "");

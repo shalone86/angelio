@@ -5,7 +5,7 @@
 // (an app's icon, the Watch library…). The Studio, the recording pages and the API go straight to the network.
 // ASSETS is written by `node tools/offline-assets.mjs` (it follows each page's files); bump VERSION when files change.
 
-const VERSION = "v19";
+const VERSION = "v21";
 const SHELL = `hub-shell-${VERSION}`;
 importScripts("/js/sw-offline.js"); // trip downloads and the offline fallback, shared by every app (kit/sw-offline.js)
 
@@ -31,13 +31,19 @@ const ASSETS = [
   "/stickers/art/rosary.svg", "/stickers/art/sacred-heart.svg", "/stickers/art/st-francis.svg", "/stickers/art/st-joseph.svg",
   "/stickers/art/tabernacle.svg", "/stickers/data.js", "/stickers/scenes-600.js", "/stickers/scenes-more.js",
   "/stickers/scenes.js", "/stickers/vox/child-girl-kneel.svg", "/stickers/vox/child-girl-walk.svg", "/stickers/vox/child-kneel.svg",
-  "/stickers/vox/child-walk.svg", "/stickers/vox/east-priest-cense.svg", "/stickers/vox/east-priest-phelonion-idle.svg", "/stickers/vox/east-server-cross-idle.svg",
-  "/stickers/vox/east-server-ripidion-idle.svg", "/stickers/vox/grandfather-idle.svg", "/stickers/vox/grandmother-idle.svg", "/stickers/vox/man-walk.svg",
-  "/stickers/vox/priest-bless.svg", "/stickers/vox/priest-idle.svg", "/stickers/vox/priest-mass-idle.svg", "/stickers/vox/server-candle-idle.svg",
-  "/stickers/vox/server-cross-idle.svg", "/stickers/vox/server-light.svg", "/stickers/vox/woman-kneel.svg", "/stickers/world.css",
-  "/stickers/world.js", "/terms", "/today/", "/today/today-page.js",
-  "/today/today.css", "/today/track-view.js", "/trip/", "/trip/trip-page.js",
-  "/trip/trip.css", "/vendor/three-r128.min.js",
+  "/stickers/vox/child-walk.svg", "/stickers/vox/dish-andrew-fish.svg", "/stickers/vox/dish-brigid-glaze.svg", "/stickers/vox/dish-brigid-scones.svg",
+  "/stickers/vox/dish-citrus-spritzer.svg", "/stickers/vox/dish-clare-pesto.svg", "/stickers/vox/dish-drogo-coffee.svg", "/stickers/vox/dish-francis-bowl.svg",
+  "/stickers/vox/dish-francis-salad.svg", "/stickers/vox/dish-george-braise.svg", "/stickers/vox/dish-hildegard-steep.svg", "/stickers/vox/dish-hildegard-tea.svg",
+  "/stickers/vox/dish-john-citrus.svg", "/stickers/vox/dish-john-tonic.svg", "/stickers/vox/dish-kateri-citrus.svg", "/stickers/vox/dish-martha-butter.svg",
+  "/stickers/vox/dish-martha-dip.svg", "/stickers/vox/dish-patrick-melt.svg", "/stickers/vox/dish-peter-pie.svg", "/stickers/vox/east-priest-cense.svg",
+  "/stickers/vox/east-priest-phelonion-idle.svg", "/stickers/vox/east-server-cross-idle.svg", "/stickers/vox/east-server-ripidion-idle.svg", "/stickers/vox/food-butter.svg",
+  "/stickers/vox/food-cheese.svg", "/stickers/vox/food-dough.svg", "/stickers/vox/food-fish.svg", "/stickers/vox/food-herb.svg",
+  "/stickers/vox/food-honey.svg", "/stickers/vox/food-lime.svg", "/stickers/vox/food-pepper.svg", "/stickers/vox/grandfather-idle.svg",
+  "/stickers/vox/grandmother-idle.svg", "/stickers/vox/man-walk.svg", "/stickers/vox/priest-bless.svg", "/stickers/vox/priest-idle.svg",
+  "/stickers/vox/priest-mass-idle.svg", "/stickers/vox/server-candle-idle.svg", "/stickers/vox/server-cross-idle.svg", "/stickers/vox/server-light.svg",
+  "/stickers/vox/woman-kneel.svg", "/stickers/world.css", "/stickers/world.js", "/terms",
+  "/today/", "/today/today-page.js", "/today/today.css", "/today/track-view.js",
+  "/trip/", "/trip/trip-page.js", "/trip/trip.css", "/vendor/three-r128.min.js",
 ];
 const SAVED = new Set(ASSETS);
 

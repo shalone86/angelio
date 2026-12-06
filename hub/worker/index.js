@@ -28,6 +28,7 @@ export const APPS = {
   match: "MATCH", // Saints Match (match Worker): arcade memory cards with the saints (a demo)
   garden: "GARDEN", // Garden Givers (garden Worker): protect crops & deliver to the food bank (a demo)
   procession: "PROCESSION", // Procession! (procession Worker): clear the road ahead of the procession
+  kitchen: "KITCHEN", // Parish Kitchen (kitchen Worker): 3D voxel cooking game with saint dishes
 };
 
 import { normalizeCode, newCode, codeStatus, day, month } from "./codes.js";

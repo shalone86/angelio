@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Parish Kitchen",
+  "short_name": "Kitchen",
+  "description": "Tap ingredients, prep, measure, cook, and serve saint-inspired feast meals in the parish kitchen.",
+  "start_url": "./",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#7d2953",
+  "theme_color": "#7d2953",
+  "categories": ["education", "kids"],
+  "lang": "en-US",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

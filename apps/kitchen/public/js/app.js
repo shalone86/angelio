@@ -1,0 +1,928 @@
+// Parish Kitchen: cook saint-inspired dishes in 3D voxels with Angelio's arcade menus, chefs, and stickers.
+import * as S from "./kit/store.js";
+import { jingleOnce } from "./kit/jingle.js";
+S.init("kitchen:v1", { best: 0, highlights: true, expertTimers: false });
+
+import { createRouter } from "./kit/router.js";
+import { speak, stop, whenQuiet } from "./kit/tts.js";
+import * as FX from "./kit/fx.js";
+import { pickPlay, firstVisit, coachFor, spotEl } from "./kit/playfirst.js";
+import { pointTo } from "./kit/point.js";
+import { todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
+import { esc, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
+import { INGREDIENTS, ING_MAP, STATIONS, formatMeasure, stepToEmoji } from "./recipes.js";
+import { STAGES, stageById, isOpen } from "./stages.js";
+import { CHEFS, chefById, chefOpen } from "./chefs.js";
+import {
+  newGame, tick, tapIngredient, tapStation, measureAdd, measureDump, measurePour,
+  currentStep, neededIngredients, shortNextPrompt, timeLeft, multOf, starsFor,
+} from "./kitchen.js";
+import { createKitchenScene, loadModels, MODELS } from "./scene.js";
+import { playSfx } from "./sfx.js";
+
+const app = document.getElementById("app");
+const GAMES = "https://angelio.org/games/";
+
+let speechBusy = false;
+let speechQueue = [];
+let speechGen = 0;
+
+function resetSpeech() {
+  speechGen++;
+  speechQueue = [];
+  speechBusy = false;
+  stop({ count: false });
+}
+
+function sayQueued(text, { dropIfBusy = false } = {}) {
+  const clean = String(text ?? "").trim();
+  if (!clean) return;
+  if (speechBusy && dropIfBusy) return;
+  if (speechQueue[speechQueue.length - 1] === clean) return;
+  if (speechQueue.length >= 1) speechQueue.shift(); // keep latest pending line; never cut off the active line
+  speechQueue.push(clean);
+  if (speechBusy) return;
+  speechBusy = true;
+  const gen = speechGen;
+  (async () => {
+    try {
+      while (speechQueue.length && gen === speechGen) {
+        const next = speechQueue.shift();
+        await speak(next);
+      }
+    } finally {
+      if (gen === speechGen) speechBusy = false;
+    }
+  })();
+}
+
+const route = createRouter(
+  [
+    [/^$/, () => viewHome()],
+    [/^menu$/, () => viewHome(true)],
+    [/^play(?:\/([a-z]+))?$/, viewPlay],
+    [
+      /^grownups$/,
+      () =>
+        viewGrownups(app, {
+          extraToggles: [
+            ["highlights", "Highlight needed foods", "Glows and bounces the next ingredients to tap."],
+            ["expertTimers", "Expert cook timers", "Adds beep-and-pull burn risk if food stays in the skillet or oven too long."],
+          ],
+          about: `<p><b>Parish Kitchen</b> is a 3D voxel cooking arcade game with seven scaffolded stages (from cold prep and chopping up to measuring, baking, blending, roasting, and braising) plus <b>Endless Rush</b>. Every served dish shares a quick story about a Catholic saint! Cooking timers auto-finish safely by default for kids, or grown-ups can turn on <b>Expert cook timers</b>.</p>`,
+        }),
+    ],
+  ],
+  {
+    before() {
+      resetSpeech();
+      FX.clearFx();
+      document.body.classList.remove("in-game", "kitchen-game");
+    },
+  }
+);
+
+const progressId = (st) => st.progress ?? `kitchen-${st.id}`;
+const bestKey = (st) => (st.id === "cold" ? "best" : `best-${st.id}`);
+const starsOf = (st) => S.progress(progressId(st)).stars;
+const starsById = (id) => starsOf(stageById(id));
+const myChef = () => {
+  const c = chefById(S.settings().chef);
+  return chefOpen(c, starsById) ? c : CHEFS[0];
+};
+const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
+
+const playStage = () => pickPlay({ stages: STAGES, isOpen, starsOf, last: S.settings().lastStage });
+
+function viewHome(menu = false, silent = false) {
+  const first = menu ? null : firstVisit(S, STAGES);
+  if (first) { location.replace(`#/play/${first.id}`); return; }
+  const cur = myChef();
+  const st = S.settings();
+  const hi = st.highlights !== false;
+  const exp = !!st.expertTimers;
+  const dKey = todayKey();
+  const dStage = dailyStage(STAGES, "kitchen", dKey);
+  const dRec = S.dailyRecord(dKey);
+
+  app.innerHTML = `
+    <section class="home-head">
+      <div class="home-title-wrap">
+        <h1 class="home-title">Parish Kitchen</h1>
+        <p class="home-sub">Cook saint-inspired feast meals!</p>
+      </div>
+      <div class="mode-pills">
+        <button type="button" class="mode-pill${hi ? " on" : ""}" data-opt="highlights" aria-pressed="${hi}">✨ Highlights ${hi ? "On" : "Off"}</button>
+        <button type="button" class="mode-pill${exp ? " on" : ""}" data-opt="expertTimers" aria-pressed="${exp}">🔥 Expert ${exp ? "On" : "Off"}</button>
+      </div>
+    </section>
+    <a class="daily-card" href="#/play/daily">
+      <span class="daily-left">
+        <span class="daily-badge">📅 Today's Challenge</span>
+        <b class="daily-stage">${dStage.icon} ${esc(dStage.name)}</b>
+        <span class="daily-date">${esc(todayLabel())}</span>
+      </span>
+      <span class="daily-right">
+        <span>${dRec.plays ? `${"★".repeat(dRec.stars)}${"☆".repeat(3 - dRec.stars)} · ${dRec.best}` : "Same run for all"}</span>
+        <span class="daily-cta">${dRec.plays ? "Retry" : "Play"} →</span>
+      </span>
+    </a>
+    <section class="stages stages-4">
+      ${STAGES.map((stg, i) => {
+        const open = isOpen(i, starsOf);
+        const p = S.progress(progressId(stg));
+        const best = S.settings()[bestKey(stg)] || 0;
+        const req = stg.after ? stageById(stg.after) : STAGES[i - 1];
+        const tag = stg.endless ? "Endless" : `0:${String(stg.length).padStart(2, "0")}`;
+        return open
+          ? `<a class="stage card${stg.endless ? " endless" : ""}" href="#/play/${stg.id}">
+              <div class="stage-top"><span class="stage-icon">${stg.icon}</span><span class="stage-tag">${tag}</span></div>
+              <b class="stage-name">${esc(stg.name)}</b>
+              <span class="stage-stars">${"★".repeat(p.stars)}${"☆".repeat(3 - p.stars)}${best ? ` · ${best}` : " · Ready"}</span></a>`
+          : `<div class="stage card locked" aria-disabled="true">
+              <div class="stage-top"><span class="stage-icon">🔒</span><span class="stage-tag">Locked</span></div>
+              <b class="stage-name">${esc(stg.name)}</b>
+              <span class="stage-req">2★ ${esc(req.name)}</span></div>`;
+      }).join("")}
+    </section>
+    <section class="char-dock" aria-label="Your Chef">
+      <div class="char-pills">
+        ${CHEFS.map((ch) => {
+          const open = chefOpen(ch, starsById);
+          const picked = cur.id === ch.id;
+          const req = ch.opens ? `Get 2★ in ${stageById(ch.opens.stage).name} to unlock ${ch.name}.` : "";
+          return open
+            ? `<button type="button" class="char-pill${picked ? " picked" : ""}" data-chef="${ch.id}" aria-pressed="${picked}"><span>${ch.icon}</span><span>${esc(ch.short)}</span></button>`
+            : `<button type="button" class="char-pill locked" data-locked="1" data-locked-name="${esc(ch.name)}" data-locked-req="${esc(req)}" title="${esc(req)}"><span>🔒</span><span>${esc(ch.short)}</span></button>`;
+        }).join("")}
+      </div>
+      <p class="char-perk"><b>${cur.icon} ${esc(cur.name)} (${esc(cur.skill)}):</b> ${esc(cur.blurb)}</p>
+    </section>
+    ${stickerBook({ byStars: true })}
+    ${gamesLink}`;
+
+  app.querySelectorAll("[data-opt]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.opt;
+      const next = k === "highlights" ? S.settings().highlights === false : !S.settings().expertTimers;
+      S.setSetting(k, next);
+      viewHome(true, true);
+    })
+  );
+
+  const perk = app.querySelector(".char-perk");
+  app.querySelectorAll("[data-chef]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const ch = chefById(b.dataset.chef);
+      S.setSetting("chef", ch.id);
+      app.querySelectorAll("[data-chef]").forEach((x) => {
+        const on = x === b;
+        x.classList.toggle("picked", on);
+        x.setAttribute("aria-pressed", String(on));
+      });
+      app.querySelectorAll(".peek-locked").forEach((x) => x.classList.remove("peek-locked"));
+      if (perk) perk.innerHTML = `<b>${ch.icon} ${esc(ch.name)} (${esc(ch.skill)}):</b> ${esc(ch.blurb)}`;
+      sayQueued(ch.say);
+    })
+  );
+  app.querySelectorAll("[data-locked]").forEach((b) =>
+    b.addEventListener("click", () => {
+      app.querySelectorAll(".peek-locked").forEach((x) => x.classList.toggle("peek-locked", x === b));
+      if (perk) perk.innerHTML = `<b>🔒 ${esc(b.dataset.lockedName)}:</b> ${esc(b.dataset.lockedReq)}`;
+      sayQueued(b.dataset.lockedReq);
+    })
+  );
+
+  if (!silent) sayQueued("Pick a stage in Parish Kitchen!");
+}
+
+function viewPlay(stageId) {
+  const daily = stageId === "daily";
+  const dateKey = todayKey();
+  const stage = daily ? dailyStage(STAGES, "kitchen", dateKey) : stageId ? stageById(stageId) : playStage();
+  const si = STAGES.indexOf(stage);
+  if (!daily && !isOpen(si, starsOf)) {
+    location.hash = "#/menu";
+    return;
+  }
+  if (!daily) S.setSetting("lastStage", stage.id);
+  document.body.classList.add("in-game", "kitchen-game");
+
+  const who = myChef();
+  const unlockedBefore = new Set(CHEFS.filter((ch) => chefOpen(ch, starsById)).map((ch) => ch.id));
+  const initSec = stage.endless ? 0 : stage.length;
+  const clock0 = `${Math.floor(initSec / 60)}:${String(initSec % 60).padStart(2, "0")}`;
+
+  app.innerHTML = `
+    <section class="kitchen-play">
+      <div class="kitchen-hud">
+        <a class="icon-btn" href="#/menu" aria-label="Menu">✕</a>
+        <div class="clock" aria-label="${stage.endless ? "Time survived" : "Time left"}">
+          <span class="clock-label">${daily ? "📅 " : ""}${stage.icon} ${esc(stage.name)}</span>
+          <b data-clock>${clock0}</b>
+        </div>
+        ${stage.endless ? `<div class="hearts" data-hearts aria-label="Hearts">❤️❤️❤️</div>` : ""}
+        <div class="score"><b data-score>0</b><span data-combo class="streak"></span></div>
+        <button class="icon-btn" data-help aria-label="How to play" title="How to play">❓</button>
+        <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
+      </div>
+      <div class="kitchen-body">
+        <div class="kitchen-stage">
+          <div class="emoji-strip" data-strip></div>
+          <div class="canvas-wrap" id="canvas-wrap">
+            <canvas class="kitchen-canvas" aria-label="3D Voxel Parish Kitchen"></canvas>
+            <div class="world-labels" id="world-labels" hidden>
+              <div class="world-timer" data-world-timer hidden>
+                <div class="wt-row"><span data-wt-icon>🍳</span><strong data-wt-text>2s</strong></div>
+                <div class="wt-bar"><div class="wt-fill" data-wt-fill></div></div>
+              </div>
+              <div class="world-cue" data-world-cue hidden></div>
+              <div class="world-side-cue" data-world-side hidden></div>
+            </div>
+            <div class="wash-box" data-wash>
+              <div class="wash-title">🧼 Wash Your Hands!</div>
+              <p class="wash-sub" data-wash-sub>Tap 3 times with soap before cooking!</p>
+              <div class="wash-bubbles" data-wash-bubbles aria-hidden="true"></div>
+              <div class="wash-dots" data-wash-dots>
+                <span class="w-dot"></span><span class="w-dot"></span><span class="w-dot"></span>
+              </div>
+              <button type="button" class="wash-btn" data-wash-btn>🧼 Scrub! (0/3)</button>
+            </div>
+            <div class="measure-box" data-measure hidden>
+              <div class="measure-head" data-m-title>Measure Butter</div>
+              <div class="measure-target" data-m-target>Need 1/4 cup</div>
+              <div class="measure-gauge"><div class="measure-fill" data-m-fill></div><div class="measure-mark" data-m-mark></div></div>
+              <div class="measure-cur" data-m-cur>0 cup</div>
+              <div class="measure-btns">
+                <button type="button" class="m-btn add" data-m-add>+ Scoop</button>
+                <button type="button" class="m-btn" data-m-dump>Dump</button>
+                <button type="button" class="m-btn pour" data-m-pour>Pour!</button>
+              </div>
+            </div>
+            <div class="serve-toast" data-toast hidden aria-live="polite">
+              <div class="serve-toast-top"><span class="serve-badge" data-t-badge></span><strong data-t-title></strong></div>
+              <p data-t-body></p>
+            </div>
+          </div>
+        </div>
+        <aside class="recipe-panel" aria-label="Recipe" data-rp>
+          <div class="rp-mini">
+            <div class="rp-mini-top">
+              <span class="strip-title" data-mini-dish></span>
+              <div class="strip-steps" data-mini-steps></div>
+              <div class="patience-track"><div class="patience-fill" data-mini-pat></div></div>
+              <button type="button" class="rp-toggle" data-rp-toggle aria-expanded="false">Steps ▴</button>
+            </div>
+            <div class="rp-mini-now" data-mini-now></div>
+          </div>
+          <div class="rp-full">
+            <div class="rp-head"><span class="rp-dish" data-rp-dish></span><span class="rp-mech" data-rp-mech></span></div>
+            <div class="rp-cook" data-rp-cook hidden></div>
+            <div class="rp-side" data-rp-side hidden></div>
+            <div class="rp-steps" data-rp-steps></div>
+            <div class="rp-chef">${who.icon} ${esc(who.name)} · ${esc(who.skill)}</div>
+          </div>
+        </aside>
+      </div>
+    </section>`;
+
+  wireVoiceToggle(app.querySelector("[data-voice]"));
+
+  const $ = (s) => app.querySelector(s);
+  const wrap = $("#canvas-wrap");
+  const canvas = $("canvas.kitchen-canvas");
+  const labelsEl = $("#world-labels");
+  const stripEl = $("[data-strip]");
+  const measureEl = $("[data-measure]");
+  const toastEl = $("[data-toast]");
+  const rpEl = $("[data-rp]");
+  const rpToggle = $("[data-rp-toggle]");
+  const timerEl = $("[data-world-timer]");
+  const cueEl = $("[data-world-cue]");
+  const sideCueEl = $("[data-world-side]");
+  const washBox = $("[data-wash]");
+  const washBtn = $("[data-wash-btn]");
+  const washSub = $("[data-wash-sub]");
+  const washBubbles = $("[data-wash-bubbles]");
+  rpToggle.addEventListener("click", () => {
+    const open = rpEl.classList.toggle("open");
+    rpToggle.setAttribute("aria-expanded", String(open));
+    rpToggle.textContent = open ? "Hide ▾" : "Steps ▴";
+  });
+
+  const coach = coachFor(S, sayQueued);
+  const g = newGame({
+    stage,
+    chef: who,
+    expertTimers: !!S.settings().expertTimers,
+    seed: daily ? dailySeed("kitchen", dateKey) : null,
+  });
+
+  let alive = true;
+  let ended = false;
+  let raf = 0;
+  let scene = null;
+  let idleHand = null;
+  let handsClean = false;
+  let washTaps = 0;
+  let washTimer = 0;
+  let toastTimer = 0;
+  let measureOpenedAt = 0;
+  let lastActionAt = performance.now();
+  let idleHintKey = "";
+  const spotCache = new Map();
+  const getSpot = (key, fn, size = 70) => {
+    if (!spotCache.has(key)) spotCache.set(key, spotEl(fn, size));
+    return spotCache.get(key);
+  };
+  const markActive = () => {
+    lastActionAt = performance.now();
+    idleHintKey = "";
+  };
+
+  sayQueued("Wash your hands!");
+  washBox.addEventListener("click", () => {
+    if (!alive || ended || handsClean || washTaps >= 3) return;
+    washTaps += 1;
+    markActive();
+    playSfx("wash", washTaps - 1, S.settings().sounds !== false);
+    washBox.querySelectorAll(".w-dot").forEach((d, idx) => d.classList.toggle("on", idx < washTaps));
+    for (let i = 0; i < 4; i++) {
+      const b = document.createElement("span");
+      b.className = "w-bubble";
+      b.textContent = "🫧";
+      b.style.left = `${14 + Math.random() * 72}%`;
+      b.style.animationDelay = `${i * 45}ms`;
+      washBubbles.appendChild(b);
+      setTimeout(() => b.remove(), 750);
+    }
+    if (washTaps < 3) {
+      washBtn.textContent = washTaps === 1 ? "🫧 Scrub! (1/3)" : "💧 Rinse! (2/3)";
+      return;
+    }
+    washBox.classList.add("clean");
+    washBtn.textContent = "✨ Clean! Let's cook!";
+    washSub.textContent = "Nice and clean!";
+    playSfx("ding", 0, S.settings().sounds !== false);
+    scene?.handleEvents([{ type: "hop" }]);
+    washTimer = setTimeout(() => {
+      if (!alive || ended) return;
+      handsClean = true;
+      washBox.hidden = true;
+      labelsEl.hidden = false;
+      markActive();
+      renderUI();
+      updateWorldLabels();
+    }, 420);
+  });
+
+  // Create world label tags once
+  const labelNodes = {};
+  const addTag = (key, text) => {
+    const el = document.createElement("div");
+    el.className = "world-tag";
+    el.textContent = text;
+    labelsEl.appendChild(el);
+    labelNodes[key] = el;
+  };
+  Object.values(STATIONS).forEach((st) => addTag(`st_${st.id}`, st.label));
+  INGREDIENTS.forEach((ing) => addTag(`ing_${ing.id}`, ing.name));
+
+  function showToast(badge, title, body, isError) {
+    $("[data-t-badge]").textContent = badge;
+    $("[data-t-title]").textContent = title;
+    $("[data-t-body]").textContent = body;
+    toastEl.classList.toggle("err", !!isError);
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      if (alive) toastEl.hidden = true;
+    }, isError ? 2600 : 4200);
+  }
+
+  function renderUI() {
+    const dish = g.dish;
+    const step = currentStep(g);
+    const secs = stage.endless ? Math.floor(g.t) : Math.ceil(timeLeft(g));
+    $("[data-clock]").textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
+    $("[data-score]").textContent = Math.round(g.score);
+    const m = multOf(g);
+    $("[data-combo]").textContent = m > 1 ? `×${m}` : "";
+    const heartsEl = $("[data-hearts]");
+    if (heartsEl) heartsEl.textContent = "❤️".repeat(g.hearts) + "🤍".repeat(Math.max(0, g.maxHearts - g.hearts));
+
+    // Top emoji recipe strip + compact mobile bar
+    const pRatio = g.orderMaxPatience > 0 ? Math.max(0, Math.min(1, g.orderPatience / g.orderMaxPatience)) : 1;
+    const stepsChipsHtml = dish.steps
+      .map((st, i) => {
+        const cls = i < g.stepIdx ? "done" : i === g.stepIdx ? "now" : "";
+        return `<span class="strip-chip ${cls}">${stepToEmoji(st, i === g.stepIdx, g.chopCount)}</span>`;
+      })
+      .join("");
+    stripEl.innerHTML = `
+      <span class="strip-title">${esc(dish.shortName)}</span>
+      <div class="strip-steps">${stepsChipsHtml}</div>
+      <div class="patience-track"><div class="patience-fill${pRatio < 0.35 ? " low" : ""}" style="width:${(pRatio * 100).toFixed(0)}%"></div></div>`;
+
+    $("[data-mini-dish]").textContent = dish.shortName;
+    $("[data-mini-steps]").innerHTML = stepsChipsHtml;
+    const miniPatEl = $("[data-mini-pat]");
+    miniPatEl.style.width = `${(pRatio * 100).toFixed(0)}%`;
+    miniPatEl.classList.toggle("low", pRatio < 0.35);
+
+    // Recipe Panel
+    $("[data-rp-dish]").textContent = dish.name;
+    $("[data-rp-mech]").textContent = dish.mech;
+    const cookEl = $("[data-rp-cook]");
+    if (g.cooking) {
+      const pct = Math.min(100, Math.round((g.cooking.elapsed / g.cooking.duration) * 100));
+      cookEl.hidden = false;
+      cookEl.textContent = g.cooking.done
+        ? `🔔 ${STATIONS[g.cooking.station].label} ready! Tap Plate now!`
+        : `⏳ ${g.cooking.verb} in ${STATIONS[g.cooking.station].label} (${pct}%)`;
+    } else {
+      cookEl.hidden = true;
+    }
+
+    const sideEl = $("[data-rp-side]");
+    if (g.sideDrink) {
+      sideEl.hidden = false;
+      sideEl.textContent = `☕ Bonus +${g.sideDrink.pts}: Tap Kettle for ${g.sideDrink.name}!`;
+    } else {
+      sideEl.hidden = true;
+    }
+
+    $("[data-rp-steps]").innerHTML = dish.steps
+      .map((st, i) => {
+        const cls = i < g.stepIdx ? "done" : i === g.stepIdx ? "now" : "";
+        const prefix = i < g.stepIdx ? "✓" : i === g.stepIdx ? "▶" : `${i + 1}.`;
+        return `<div class="rp-step ${cls}"><span>${prefix}</span><span>${esc(st.label)}</span></div>`;
+      })
+      .join("");
+
+    const miniNowEl = $("[data-mini-now]");
+    miniNowEl.classList.remove("is-cook", "is-side", "is-warn");
+    if (g.burntStation) {
+      miniNowEl.textContent = "🗑️ Burnt! Tap Trash to clear!";
+      miniNowEl.classList.add("is-warn");
+    } else if (g.cooking) {
+      miniNowEl.textContent = cookEl.textContent;
+      miniNowEl.classList.add("is-cook");
+    } else if (g.sideDrink) {
+      miniNowEl.textContent = sideEl.textContent;
+      miniNowEl.classList.add("is-side");
+    } else if (step) {
+      miniNowEl.textContent = `▶ ${step.label}`;
+    } else {
+      miniNowEl.textContent = "";
+    }
+
+    // Measuring widget
+    if (g.measuring) {
+      if (measureEl.hidden) measureOpenedAt = performance.now();
+      measureEl.hidden = false;
+      const ms = g.measuring;
+      const maxVal = ms.unit === "cup" ? 4 : ms.unit === "ml" ? 200 : 3;
+      $("[data-m-title]").textContent = `${ING_MAP[ms.ing].emoji} Measure ${ING_MAP[ms.ing].name}`;
+      $("[data-m-target]").textContent = `Target: ${formatMeasure(ms.unit, ms.target)}`;
+      $("[data-m-cur]").textContent = formatMeasure(ms.unit, ms.current);
+      $("[data-m-fill]").style.width = `${Math.min(100, (ms.current / maxVal) * 100)}%`;
+      $("[data-m-mark]").style.left = `${Math.min(98, (ms.target / maxVal) * 100)}%`;
+      $("[data-m-add]").textContent = ms.unit === "cup" ? "+ ¼ Cup" : ms.unit === "ml" ? "+ 50 ml" : "+ 1 Dash";
+    } else {
+      measureEl.hidden = true;
+    }
+
+    // First-round Stage 1 coach (only on Stage 1 when not daily, after washing hands)
+    if (handsClean && !daily && stage.id === "cold" && !ended && step) {
+      const needed = neededIngredients(g);
+      if (step.type === "gather" && needed.length && !coach.seen("kitchen-gather")) {
+        coach.tip("kitchen-gather", `Tap ${ING_MAP[needed[0]].name}!`, () => {
+          const p = scene?.projectCenter("ingredient", needed[0]);
+          return p ? { x: p.clientX, y: p.clientY } : null;
+        });
+      } else if (step.type === "plate" && !coach.seen("kitchen-plate")) {
+        coach.done("kitchen-gather");
+        coach.tip("kitchen-plate", "Tap the plate!", () => {
+          const p = scene?.projectCenter("station", "plate");
+          return p ? { x: p.clientX, y: p.clientY } : null;
+        });
+      } else if (step.type === "serve" && !coach.seen("kitchen-serve")) {
+        coach.done("kitchen-plate");
+        coach.tip("kitchen-serve", "Ring the bell!", () => {
+          const p = scene?.projectCenter("station", "bell");
+          return p ? { x: p.clientX, y: p.clientY } : null;
+        });
+      }
+    }
+  }
+
+  function handleEvents(events) {
+    scene?.handleEvents(events);
+    for (const ev of events) {
+      if (ev.type === "sfx") {
+        playSfx(ev.name, ev.idx ?? 0, S.settings().sounds !== false);
+      } else if (ev.type === "banner") {
+        showToast(ev.badge, ev.title, ev.body, ev.error);
+        if (ev.error) {
+          const cue = shortNextPrompt(g);
+          if (cue) sayQueued(cue, { dropIfBusy: true });
+        }
+      } else if (ev.type === "serve") {
+        coach.done("kitchen-serve");
+        showToast(ev.banner.badge, ev.banner.title, ev.banner.body, false);
+      } else if (ev.type === "sideServe") {
+        showToast(`+${ev.sideDrink.pts} Side!`, ev.sideDrink.name, ev.sideDrink.liner, false);
+      } else if (ev.type === "finish") {
+        finish();
+      }
+    }
+  }
+
+  function finish() {
+    if (ended || !alive) return;
+    ended = true;
+    cancelAnimationFrame(raf);
+    coach.stop();
+    idleHand?.stop();
+    idleHand = null;
+    scene?.dispose();
+    scene = null;
+    clearTimeout(toastTimer);
+    clearTimeout(washTimer);
+    document.body.classList.remove("kitchen-game");
+
+    const score = Math.round(g.score);
+    const stars = starsFor(g);
+    const next = STAGES[si + 1];
+    let newBest;
+    let bestLine;
+    const opens = !daily && next && isOpen(si + 1, (s) => (s.id === stage.id ? Math.max(stars, starsOf(s)) : starsOf(s)));
+
+    if (daily) {
+      const dr = S.saveDaily(dateKey, score, stars);
+      newBest = dr.newBest;
+      bestLine = `<p class="final-score">📅 Today (${esc(todayLabel())}) · <b>${score}</b>${dr.newBest ? " · new daily best!" : ` · today's best: ${dr.best}`}</p>`;
+    } else {
+      const bk = bestKey(stage);
+      const old = S.settings()[bk] || 0;
+      const best = Math.max(old, score);
+      newBest = score > old;
+      S.setSetting(bk, best);
+      bestLine = `<p class="final-score">You scored <b>${score}</b>${newBest ? " · a new best!" : ` · best: ${best}`}</p>`;
+    }
+
+    showFinish(app, {
+      id: daily ? `daily-${dateKey}` : progressId(stage),
+      stars,
+      mistakes: g.wrong,
+      byStars: true,
+      title: daily ? (newBest ? "New daily best!" : "Today's Challenge!") : newBest ? "A new best!" : stage.endless ? "Kitchen Rush Complete!" : "Feast Served!",
+      done: `You scored ${score}.`,
+      again: daily ? "#/play/daily" : `#/play/${stage.id}`,
+      onAgain: route,
+      next: opens ? { href: `#/play/${next.id}`, label: `${next.icon} ${next.name}` } : null,
+    });
+
+    const fresh = CHEFS.filter((ch) => chefOpen(ch, starsById) && !unlockedBefore.has(ch.id));
+    if (fresh.length) {
+      app
+        .querySelector(".finish h1")
+        ?.insertAdjacentHTML("afterend", `<p class="finish-unlock">🎉 ${fresh.map((ch) => `<b>${esc(ch.name)}</b>`).join(" and ")} joined the kitchen!</p>`);
+    }
+
+    const openChefs = CHEFS.filter((ch) => chefOpen(ch, starsById));
+    const pickedId = myChef().id;
+    app.querySelector(".finish .row.center")?.insertAdjacentHTML(
+      "afterend",
+      `
+      <div class="finish-pick">
+        <p class="finish-pick-label">Pick your chef for next time:</p>
+        <div class="finish-picks">
+          ${openChefs
+            .map(
+              (ch) =>
+                `<button type="button" class="pick-chip${ch.id === pickedId ? " picked" : ""}" data-pick="${ch.id}" aria-pressed="${ch.id === pickedId}"><span>${ch.icon}</span><b>${esc(ch.short)}</b>${!unlockedBefore.has(ch.id) ? `<span class="pick-new">✨ New!</span>` : ""}</button>`
+            )
+            .join("")}
+        </div>
+      </div>`
+    );
+
+    app.querySelectorAll("[data-pick]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const ch = chefById(b.dataset.pick);
+        S.setSetting("chef", ch.id);
+        app.querySelectorAll("[data-pick]").forEach((x) => {
+          const on = x === b;
+          x.classList.toggle("picked", on);
+          x.setAttribute("aria-pressed", String(on));
+        });
+        playSfx("pop", 1, S.settings().sounds !== false);
+        sayQueued(ch.say);
+      })
+    );
+
+    app
+      .querySelector(".finish h1")
+      ?.insertAdjacentHTML(
+        "afterend",
+        `${bestLine}<p class="muted">${g.dishesDone} ${g.dishesDone === 1 ? "dish" : "dishes"} served · best streak ${g.bestStreak}${g.sideDrinksServed ? ` · ${g.sideDrinksServed} side drinks` : ""}${stars < 3 ? ` · ${stage.star3} for three stars` : ""}</p>`
+      );
+
+    const all = app.querySelector('.finish .finish-links a[href="https://angelio.org/"]');
+    if (all) all.href = GAMES;
+    whenQuiet();
+  }
+
+  // Measuring buttons (350ms ghost-click guard)
+  $("[data-m-add]").addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (performance.now() - measureOpenedAt < 350) return;
+    markActive();
+    handleEvents(measureAdd(g).events);
+    renderUI();
+  });
+  $("[data-m-dump]").addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (performance.now() - measureOpenedAt < 350) return;
+    markActive();
+    handleEvents(measureDump(g).events);
+    renderUI();
+  });
+  $("[data-m-pour]").addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (performance.now() - measureOpenedAt < 350) return;
+    markActive();
+    handleEvents(measurePour(g).events);
+    renderUI();
+  });
+
+  $("[data-help]").addEventListener("click", () => {
+    showToast("How to Play", stage.name, stage.rule, false);
+    sayQueued(stage.rule);
+  });
+
+  function placeClamp(el, pos, w, h) {
+    el.style.left = `${Math.max(46, Math.min(w - 46, pos.x))}px`;
+    el.style.top = `${Math.max(36, Math.min(h - 14, pos.y))}px`;
+  }
+
+  function updateWorldLabels() {
+    if (!scene || !handsClean) return;
+    const step = currentStep(g);
+    const needed = neededIngredients(g);
+    const hi = S.settings().highlights !== false;
+    const w = wrap.clientWidth || 360;
+    const h = wrap.clientHeight || 360;
+
+    Object.keys(STATIONS).forEach((k) => {
+      const el = labelNodes[`st_${k}`];
+      const pos = scene.projectAnchor("station", k);
+      if (!pos) {
+        el.style.display = "none";
+        return;
+      }
+      el.style.display = "block";
+      el.style.left = `${pos.x}px`;
+      el.style.top = `${pos.y}px`;
+      el.classList.toggle("anchor-bottom", pos.anchor === "bottom");
+      const isActive = !g.cooking && !g.measuring && !g.burntStation && step?.station === k && step.type !== "gather" && step.type !== "measure";
+      const isSide = k === "kettle" && !!g.sideDrink;
+      el.classList.toggle("active-st", isActive || (g.burntStation && k === "trash"));
+      el.classList.toggle("side-st", isSide);
+    });
+
+    INGREDIENTS.forEach((ing) => {
+      const el = labelNodes[`ing_${ing.id}`];
+      const pos = scene.projectAnchor("ingredient", ing.id);
+      if (!pos) {
+        el.style.display = "none";
+        return;
+      }
+      el.style.display = "block";
+      el.style.left = `${pos.x}px`;
+      el.style.top = `${pos.y}px`;
+      el.classList.toggle("anchor-bottom", pos.anchor === "bottom");
+      el.classList.toggle("active-ing", hi && needed.includes(ing.id));
+    });
+
+    // Floating world-space cooking timer above the active appliance
+    if (g.cooking) {
+      const tPos = scene.projectTop("station", g.cooking.station);
+      if (tPos) {
+        timerEl.hidden = false;
+        placeClamp(timerEl, tPos, w, h);
+        const iconEl = $("[data-wt-icon]");
+        const textEl = $("[data-wt-text]");
+        const fillEl = $("[data-wt-fill]");
+        if (!g.cooking.done) {
+          const rate = g.chef.id === "fastcook" ? 2 : 1;
+          const rem = Math.max(0.1, (g.cooking.duration - g.cooking.elapsed) / rate);
+          const pct = Math.min(100, (g.cooking.elapsed / g.cooking.duration) * 100);
+          timerEl.classList.remove("wt-ready", "wt-burn");
+          iconEl.textContent = STATIONS[g.cooking.station].emoji;
+          textEl.textContent = `${Math.ceil(rem)}s`;
+          fillEl.style.width = `${pct.toFixed(0)}%`;
+        } else {
+          const burnFrac = Math.min(1, g.cooking.burnElapsed / g.cooking.burnLimit);
+          const burnRem = Math.max(0, Math.ceil(g.cooking.burnLimit - g.cooking.burnElapsed));
+          const urgent = burnFrac >= 0.45;
+          timerEl.classList.toggle("wt-ready", !urgent);
+          timerEl.classList.toggle("wt-burn", urgent);
+          iconEl.textContent = urgent ? "🔥" : "✅";
+          textEl.textContent = urgent ? `Quick! ${burnRem}s` : "Done!";
+          fillEl.style.width = `${((1 - burnFrac) * 100).toFixed(0)}%`;
+        }
+      } else {
+        timerEl.hidden = true;
+      }
+    } else {
+      timerEl.hidden = true;
+    }
+
+    // World-space action cue right over the station/ingredient to tap (no looking down at recipe!)
+    let cuePos = null;
+    let cueText = "";
+    let cueCls = "";
+    if (g.burntStation) {
+      cuePos = scene.projectTop("station", "trash");
+      cueText = "🗑️ Toss!";
+      cueCls = "cue-warn";
+    } else if (g.cooking && g.cooking.done && g.expertTimers && !g.cooking.isProcessor) {
+      cuePos = scene.projectTop("station", "plate");
+      cueText = "🍽️ Plate!";
+      cueCls = "cue-go";
+    } else if (!g.cooking && !g.measuring && step) {
+      if (step.type === "chop") {
+        cuePos = scene.projectTop("station", "board");
+        cueText = `🔪 Chop! ${g.chopCount}/${step.taps}`;
+        cueCls = "cue-chop";
+      } else if (step.type === "move") {
+        cuePos = scene.projectTop("station", step.station);
+        cueText = `➡️ ${STATIONS[step.station].emoji} Move!`;
+        cueCls = "cue-go";
+      } else if (step.type === "cook") {
+        cuePos = scene.projectTop("station", step.station);
+        cueText = `${STATIONS[step.station].emoji} ${step.verb || "Cook"}!`;
+        cueCls = "cue-go";
+      } else if (step.type === "process") {
+        cuePos = scene.projectTop("station", "processor");
+        cueText = "🌪️ Blend!";
+        cueCls = "cue-go";
+      } else if (step.type === "brew") {
+        cuePos = scene.projectTop("station", "kettle");
+        cueText = "🫖 Brew!";
+        cueCls = "cue-go";
+      } else if (step.type === "plate") {
+        cuePos = scene.projectTop("station", "plate");
+        cueText = "🍽️ Plate!";
+        cueCls = "cue-go";
+      } else if (step.type === "serve") {
+        cuePos = scene.projectTop("station", "bell");
+        cueText = "🔔 Serve!";
+        cueCls = "cue-go";
+      } else if (step.type === "measure") {
+        cuePos = scene.projectTop("ingredient", step.ing);
+        cueText = "📏 Measure!";
+        cueCls = "cue-go";
+      }
+    }
+    if (cuePos && cueText) {
+      cueEl.hidden = false;
+      cueEl.textContent = cueText;
+      cueEl.className = `world-cue ${cueCls}`;
+      placeClamp(cueEl, cuePos, w, h);
+    } else {
+      cueEl.hidden = true;
+    }
+
+    // Bonus Kettle side-drink cue
+    if (g.sideDrink && g.cooking?.station !== "kettle") {
+      const sPos = scene.projectTop("station", "kettle");
+      if (sPos) {
+        sideCueEl.hidden = false;
+        sideCueEl.textContent = `☕ +${g.sideDrink.pts}!`;
+        placeClamp(sideCueEl, sPos, w, h);
+      } else {
+        sideCueEl.hidden = true;
+      }
+    } else {
+      sideCueEl.hidden = true;
+    }
+  }
+
+  function nextIdleTarget() {
+    if (!alive || ended || g.over || !scene || coach.active) return null;
+    if (!handsClean) return washTaps < 3 ? washBtn : null;
+    if (g.measuring) {
+      return g.measuring.current < g.measuring.target ? $("[data-m-add]") : g.measuring.current === g.measuring.target ? $("[data-m-pour]") : $("[data-m-dump]");
+    }
+    if (g.burntStation) return getSpot("st_trash", () => scene?.projectCenter("station", "trash"), 72);
+    if (g.cooking) {
+      if (g.cooking.done && g.expertTimers && !g.cooking.isProcessor) return getSpot("st_plate", () => scene?.projectCenter("station", "plate"), 76);
+      if (g.sideDrink) return getSpot("st_kettle", () => scene?.projectCenter("station", "kettle"), 72);
+      return null;
+    }
+    const step = currentStep(g);
+    if (!step) return null;
+    if (step.type === "gather" || step.type === "measure") {
+      const needed = neededIngredients(g);
+      return needed.length ? getSpot(`ing_${needed[0]}`, () => scene?.projectCenter("ingredient", needed[0]), 66) : null;
+    }
+    return step.station ? getSpot(`st_${step.station}`, () => scene?.projectCenter("station", step.station), 76) : null;
+  }
+
+  let onResize = null;
+  let onTap = null;
+  let onKey = null;
+
+  (async () => {
+    const models = await loadModels(MODELS);
+    if (!alive || ended) return;
+
+    scene = createKitchenScene(canvas, {
+      models,
+      onContextLost: () => {
+        showToast("Display Reset", "Restoring 3D View", "Tap to continue cooking!", true);
+      },
+    });
+    scene.setChef(who);
+    scene.resize();
+    renderUI();
+    updateWorldLabels();
+    idleHand = pointTo(nextIdleTarget, { host: wrap, wait: 4000 });
+
+    onResize = () => scene?.resize();
+    window.addEventListener("resize", onResize);
+    onKey = () => markActive();
+    window.addEventListener("keydown", onKey);
+
+    onTap = (e) => {
+      if (!alive || ended || !scene || !handsClean) return;
+      markActive();
+      if (rpEl.classList.contains("open")) {
+        rpEl.classList.remove("open");
+        rpToggle.setAttribute("aria-expanded", "false");
+        rpToggle.textContent = "Steps ▴";
+      }
+      const hit = scene.pick(e.clientX, e.clientY);
+      if (!hit) return;
+      const res = hit.kind === "ingredient" ? tapIngredient(g, hit.id) : tapStation(g, hit.id);
+      handleEvents(res.events);
+      if (!ended) renderUI();
+    };
+    canvas.addEventListener("pointerdown", onTap);
+
+    let last = performance.now();
+    const frame = (now) => {
+      if (!alive || ended) return;
+      const dt = document.hidden ? 0 : Math.min(0.1, (now - last) / 1000);
+      last = now;
+      if (!handsClean) {
+        scene.update(dt, g, { highlights: false });
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      handleEvents(tick(g, dt).events);
+      if (ended || g.over) return;
+      scene.update(dt, g, { highlights: S.settings().highlights !== false });
+      renderUI();
+      updateWorldLabels();
+
+      const waitingPassively = Boolean(g.cooking && !g.cooking.done && !g.sideDrink);
+      if (waitingPassively || coach.active) {
+        lastActionAt = now;
+      } else if (now - lastActionAt >= 4000) {
+        const key = `${g.dishesDone}:${g.stepIdx}:${g.gathered.length}:${g.chopCount}:${g.measuring?.current ?? ""}:${g.burntStation ?? ""}:${g.cooking?.done ? 1 : 0}:${g.sideDrink ? 1 : 0}`;
+        if (key !== idleHintKey) {
+          idleHintKey = key;
+          const hint = shortNextPrompt(g);
+          if (hint) sayQueued(hint, { dropIfBusy: true });
+        }
+      }
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+  })();
+
+  return () => {
+    alive = false;
+    cancelAnimationFrame(raf);
+    clearTimeout(toastTimer);
+    clearTimeout(washTimer);
+    coach.stop();
+    idleHand?.stop();
+    idleHand = null;
+    if (onResize) window.removeEventListener("resize", onResize);
+    if (onKey) window.removeEventListener("keydown", onKey);
+    if (onTap) canvas.removeEventListener("pointerdown", onTap);
+    scene?.dispose();
+    scene = null;
+  };
+}
+
+installClickSounds();
+jingleOnce("kitchen", () => S.settings().sounds);
+route();
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});

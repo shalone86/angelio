@@ -56,6 +56,10 @@ test("every checklist item has a good name, a size the editor allows, and no rep
   for (const s of ["diorama-bg-chapel", "diorama-bg-moon", "diorama-bg-fuji", "diorama-bg-islands", "diorama-pine", "diorama-flowers"]) {
     assert.ok(dioramaItems.some((i) => i.slug === s), s);
   }
+  const kitchenFoods = CHECKLISTS.find((c) => c.id === "parish-kitchen-foods");
+  assert.equal(kitchenFoods.game, "Parish Kitchen");
+  assert.equal(kitchenFoods.items.length, 27);
+  assert.ok(kitchenFoods.items.every((i) => /^food:/.test(i.download) && i.label && i.note));
 });
 
 test("save, keep the old version, favorite, tick, delete to the trash; anyone can read them", async () => {

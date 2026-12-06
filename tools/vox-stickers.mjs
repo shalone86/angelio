@@ -7,6 +7,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { readVox } from "../hub/public/js/vox.js";
 import { recolor } from "../apps/candles/public/js/looks.js";
+import { FOOD_CATALOG, buildFood } from "../hub/public/js/food-voxels.js";
+import { writeVox } from "../hub/public/js/voxwrite.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC_DIR = join(ROOT, "art", "vox");
@@ -94,7 +96,7 @@ function project(x, y, z) {
   return [rx, -(y * CP - rz * SP)]; // [screenX, svgY]
 }
 
-export function renderVoxSvg(voxBytes, { name, look, vestment }) {
+export function renderVoxSvg(voxBytes, { name, look, vestment, rawColor = false }) {
   const vox = readVox(voxBytes);
   const { size: [sx, sy], voxels } = vox.frames[0];
   const filled = new Set(voxels.map(([x, y, z]) => `${x},${y},${z}`));
@@ -103,7 +105,8 @@ export function renderVoxSvg(voxBytes, { name, look, vestment }) {
     const x = mvx - sx / 2 + 0.5;
     const y = mvz + 0.5;
     const z = -(mvy - sy / 2 + 0.5);
-    const baseHex = recolor(vox.palette[c] ?? "#ff00ff", look, vestment);
+    const rawHex = vox.palette[c] ?? "#ff00ff";
+    const baseHex = rawColor ? rawHex : recolor(rawHex, look, vestment);
     const depth = x * CAM.x + y * CAM.y + z * CAM.z;
     return { mvx, mvy, mvz, x, y, z, baseHex, depth };
   }).sort((a, b) => a.depth - b.depth);
@@ -151,5 +154,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const svg = renderVoxSvg(bytes, item);
     writeFileSync(join(OUT_DIR, `${item.slug}.svg`), svg, "utf8");
   }
-  console.log(`Generated ${VOX_MANIFEST.length} voxel stickers in ${OUT_DIR}`);
+  const foods = FOOD_CATALOG.filter((f) => f.id !== "burnt_lump");
+  for (const f of foods) {
+    const model = buildFood(f.id);
+    const bytes = writeVox(model.size, model.voxels);
+    const svg = renderVoxSvg(bytes, { name: f.name, rawColor: true });
+    writeFileSync(join(OUT_DIR, `${f.slug}.svg`), svg, "utf8");
+  }
+  console.log(`Generated ${VOX_MANIFEST.length + foods.length} voxel stickers in ${OUT_DIR}`);
 }

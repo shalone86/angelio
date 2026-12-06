@@ -2,6 +2,7 @@
 // Pure data module: 54 collectible figurines/props, 14 unlockable 3D worlds, and Studio scene merge helpers.
 
 import { ANIMAL_VARIANTS } from "./animals.js";
+import { FOOD_CATALOG } from "../../js/food-voxels.js";
 
 export const GRID = 8;
 export const BOX_COST = 100;
@@ -17,6 +18,7 @@ export const CATEGORIES = [
   { id: "props", label: "Church", emoji: "🪑" },
   { id: "nature", label: "Garden", emoji: "🌿" },
   { id: "animals", label: "Animals", emoji: "🐾" },
+  { id: "kitchen", label: "Kitchen", emoji: "🥧" },
 ];
 
 export const STYLE_OPTIONS = [
@@ -344,6 +346,18 @@ export const PIECES = [
     animal: a.id,
     blurb: a.blurb,
     sound: a.sound,
+  })),
+
+  // ── Parish Kitchen (26 food voxels) ──
+  ...FOOD_CATALOG.filter((f) => f.id !== "burnt_lump").map((f) => ({
+    id: `kitchen-${f.id}`,
+    name: f.name,
+    category: "kitchen",
+    rarity: f.category === "ingredient" ? "common" : f.category === "warm" ? "rare" : "special",
+    vox: [f.slug],
+    food: f.id,
+    blurb: f.note,
+    sound: "pop",
   })),
 ];
 
