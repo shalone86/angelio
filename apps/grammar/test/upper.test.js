@@ -219,3 +219,15 @@ test("Today's Lesson offers grades 4 and 5, with the Meet levels marked as intro
     assert.ok(list.filter((x) => x.intro).length >= 1, `grade ${g} has a Meet level`);
   }
 });
+
+// Shalone's phone (Dec 6): three long answers made the fixed answer bar taller than the room left for it,
+// so it covered the sentence. The room now follows the bar's real height, and phrase answers stack evenly.
+test("the answer bar never covers the question: room follows its height, phrase answers stack evenly", async () => {
+  const { readFileSync } = await import("node:fs");
+  const read = (p) => readFileSync(new URL(`../public/${p}`, import.meta.url), "utf8");
+  assert.match(read("css/base.css"), /\.play \{ padding-bottom: calc\(var\(--dock-h/);
+  assert.match(read("js/app.js"), /\nreserveDockSpace\(\);/);
+  assert.match(read("js/app.js"), /--dock-h/);
+  assert.match(read("js/game.js"), /phrase-choices/);
+  assert.match(read("css/app.css"), /\.choices\.phrase-choices \{[^}]*flex-direction: column/);
+});

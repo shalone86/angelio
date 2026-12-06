@@ -453,6 +453,8 @@ export class Game {
   async playChoice(q) {
     const choices = q.choices || [];
     let questionMistakes = 0;
+    // Answers of more than one word ("chewed my shoe") stack in one column at the same size.
+    const phraseClass = choices.some((c) => /\s/.test(String(c))) ? " phrase-choices" : "";
 
     if (q.mode === "punct-end") {
       const analyzed = analyzeSentence(q.lead);
@@ -498,7 +500,7 @@ export class Game {
         </div>`;
 
       this.dock.innerHTML = `
-        <div class="choices">
+        <div class="choices${phraseClass}">
           ${choices.map((c, idx) => `<button class="choice-card" data-choice-idx="${idx}">${esc(c)}</button>`).join("")}
         </div>`;
     } else if (q.subMode === "irregular-story") {
@@ -573,7 +575,7 @@ export class Game {
           </div>
         </div>`;
       this.dock.innerHTML = `
-        <div class="choices">
+        <div class="choices${phraseClass}">
           ${choices.map((c, idx) => `<button class="choice-card" data-choice-idx="${idx}">${esc(c)}</button>`).join("")}
         </div>`;
     }

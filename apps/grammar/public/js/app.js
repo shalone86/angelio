@@ -187,6 +187,26 @@ installClickSounds();
 jingleOnce("grammar", () => S.settings().sounds); // the app's little logo sound, on the first tap
 route();
 keepDockVisible();
+reserveDockSpace();
+
+// The answer bar sits fixed at the bottom and grows with its buttons (three long answers stack up), so the
+// play screen keeps room under it for its real height, not a guess. Short screens then scroll; nothing hides.
+function reserveDockSpace() {
+  if (typeof ResizeObserver === "undefined") return;
+  let watched = null;
+  const ro = new ResizeObserver(() => {
+    if (watched) document.documentElement.style.setProperty("--dock-h", `${Math.ceil(watched.offsetHeight)}px`);
+  });
+  const find = () => {
+    const dock = app.querySelector(".dock");
+    if (dock === watched) return;
+    if (watched) ro.unobserve(watched);
+    watched = dock;
+    if (dock) ro.observe(dock);
+  };
+  new MutationObserver(find).observe(app, { childList: true });
+  find();
+}
 
 // Offline support. Updates never reload the page by themselves (a tap during a reload would open a
 // game and then drop the child back on Home). The offline files fetch fresh copies first, so the next
