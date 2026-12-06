@@ -1,4 +1,4 @@
-// Read Aloud: grades 1 to 3 phonics and reading. Plain ES modules, no build step.
+// Read Aloud: grades 1 to 5 phonics and reading. Plain ES modules, no build step.
 
 import * as S from "./kit/store.js";
 import { jingleOnce } from "./kit/jingle.js";
@@ -40,11 +40,15 @@ const ABOUT = `
       oi/oy and ou/ow, soft c and g (city, gem), silent letters (kn, wr, mb), tch and dge.</li>
     <li><b>3rd grade:</b> big words in chunks, oo/ew/ue and au/aw, prefixes (un-, re-, dis-, pre-); then the endings -tion, -ture, -le,
       -ful, -less and -ness.</li>
+    <li><b>4th grade:</b> open and closed syllables (ti·ger, rob·in), ph and gh (dolphin, laugh), tricky ea, ie and ei (bread, piece,
+      eight); then prefixes that count (uni-, bi-, tri-), mis-, non-, over-, under-, sub-, and -er, -or, -ist (a person who).</li>
+    <li><b>5th grade:</b> Greek and Latin roots (tele·scope, micro·phone, trans·port, in·spect, tract·or); then the endings -sion,
+      -cian, -sure, -ous, -able and -ible, and word cousins (the quiet c in muscle, heard in muscular).</li>
   </ul>
   <p>Each level starts with a card that says how the chunk sounds. Then your child taps each chunk to hear it and sounds the
     word out (n · igh · t), finds a word they hear, spells words from their chunks, reads sentences (tapping any word for help), and picks which of three
     sentences matches a picture (they differ by one word, so every word has to be read). Sentences grow with
-    each grade, up to two sentences in 3rd grade. Reading the sentences out loud together helps. For letters and first
+    each grade, to two sentences from 3rd grade on. Reading the sentences out loud together helps. For letters and first
     sounds (PreK and Kindergarten), try <a href="https://angelio.org/letters/">Letter Lane</a>.</p>
   <p>A mistake gets a hint and a second try; after that the answer is shown, and the game moves on.</p>`;
 
@@ -117,16 +121,25 @@ function viewPlay(id) {
     speak(voice);
   };
   const ctx = { bubble, dock, board, tell, alive: () => alive, miss: () => mistakes++ };
+  const play = app.querySelector(".play");
+  // Room under the last line for the bar at the bottom, however tall it is, so nothing hides behind it.
+  const dockRoom = window.ResizeObserver && new ResizeObserver(() => play.style.setProperty("--dock-h", `${dock.offsetHeight}px`));
+  dockRoom?.observe(dock);
   app.querySelector("[data-read]").onclick = () => current && speak(current.say, { force: true });
   app.querySelector("[data-hint]").onclick = () => current && tell(`💡 ${hintFor(current)}`);
 
   (async () => {
-    await showLesson(board, LESSONS[stage.id]);
+    play.classList.add("in-lesson"); // the speech bubble is empty while the card talks: hidden, for room
+    const lesson = showLesson(board, LESSONS[stage.id]);
+    fitLesson(board);
+    await lesson;
+    play.classList.remove("in-lesson");
     if (!alive) return;
     const qs = makeStage(stage);
     for (let k = 0; k < qs.length && alive; k++) {
       app.querySelectorAll("[data-dot]").forEach((d) => d.classList.toggle("now", +d.dataset.dot === k));
       const q = (current = qs[k]), before = mistakes;
+      if (window.scrollY > 0) window.scrollTo({ top: 0 }); // each question starts at the top
       tell(q.prompt, `${k ? `${leadIn()} ` : ""}${q.say}`);
       await ASK[q.type](q, ctx);
       if (!alive) return;
@@ -142,7 +155,23 @@ function viewPlay(id) {
       next: nx ? { href: `#/play/${nx.id}`, label: `Next: ${nx.emoji} ${nx.title} ▶` } : null,
     });
   })();
-  return () => { alive = false; };
+  return () => { alive = false; dockRoom?.disconnect(); };
+}
+
+/** Phones: a long "How it works" card gets smaller type until its example and Start ▶ fit on the screen. */
+function fitLesson(board) {
+  const card = board.querySelector(".lesson-card");
+  if (!card) return;
+  const fit = () => {
+    if (!card.isConnected) return;
+    card.classList.remove("tight", "tighter");
+    // The board, not the card: the card slides in from 12px lower, which would count as too long.
+    const over = () => board.getBoundingClientRect().top + window.scrollY + board.offsetHeight > window.innerHeight - 6;
+    if (over()) card.classList.add("tight");
+    if (over()) card.classList.add("tighter");
+  };
+  fit();
+  document.fonts?.ready.then(fit);
 }
 
 /** "ow" says ow (cow) or oh (snow): in the oi/ou lesson, a hint never leaves it at one sound. */
@@ -341,10 +370,11 @@ const ASK = {
     });
   },
   // Phonics (1st grade on): a picture and three of the lesson's sentences; one goes with it.
+  // The sentences go under the picture, not in the bar at the bottom: three long ones there covered the picture on a phone.
   async "pick-sentence"(q, ctx) {
-    ctx.board.innerHTML = `<div class="sound-card"><span class="pic big" aria-hidden="true">${q.emoji}</span></div>`;
+    ctx.board.innerHTML = `<div class="sound-card"><span class="pic big" aria-hidden="true">${q.emoji}</span></div><div class="pick-list"></div>`;
     ctx.dock.innerHTML = "";
-    await choose(ctx, q, q.choices.map((c) => `<div class="pick-row"><button class="choice-card sentence-card" data-v="${esc(c.word)}">${esc(c.word)}</button><button class="icon-btn say-row" data-own-sound data-say-row="${esc(c.word)}" aria-label="Hear it">🔊</button></div>`).join(""),
+    await choose({ ...ctx, dock: ctx.board.querySelector(".pick-list") }, q, q.choices.map((c) => `<div class="pick-row"><button class="choice-card sentence-card" data-v="${esc(c.word)}">${esc(c.word)}</button><button class="icon-btn say-row" data-own-sound data-say-row="${esc(c.word)}" aria-label="Hear it">🔊</button></div>`).join(""),
       { onWrong: () => "Look at the picture again, and read each sentence. Which one tells about it?" });
   },
   // PreK: hear a sound, find its letter.

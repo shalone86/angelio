@@ -4,7 +4,7 @@ import { PATTERNS, chunks, wordOf, makePhonics, focusIndexes, patternWord } from
 import { seeded } from "../public/js/reading.js";
 
 const words = (t) => t.split(/\s+/).length;
-const LIMITS = { 2: [2, 4], 3: [4, 7], 4: [7, 11], 5: [12, 30] }; // K, 1st, 2nd, 3rd (3rd: two sentences)
+const LIMITS = { 2: [2, 4], 3: [4, 7], 4: [7, 11], 5: [12, 30], 6: [14, 32], 7: [16, 34] }; // K, 1st, 2nd, 3rd, 4th, 5th (3rd on: two sentences)
 
 test("every pattern: enough pictures, words and sentences; chunks spell the word and every chunk has a sound", () => {
   const ids = new Set();
@@ -18,7 +18,7 @@ test("every pattern: enough pictures, words and sentences; chunks spell the word
       const ch = chunks(spec, p.syllables);
       assert.equal(ch.map((c) => c.t).join(""), wordOf(spec), spec);
       for (const c of ch) assert.ok(c.silent || (c.s && !/undefined/.test(c.s)), `${spec}: chunk ${c.t} has no sound`);
-      if (p.focus.length || p.magic) assert.ok(focusIndexes(p, ch).length > 0, `${p.id}: ${spec} shows the pattern`);
+      if (p.focus.length || p.magic || p.quiet) assert.ok(focusIndexes(p, ch).length > 0, `${p.id}: ${spec} shows the pattern`);
     }
     const all = [...p.pictures.map(([s]) => wordOf(s)), ...p.words.map(wordOf)];
     assert.equal(new Set(all).size, all.length, `${p.id}: repeated word`);
@@ -26,8 +26,8 @@ test("every pattern: enough pictures, words and sentences; chunks spell the word
       const [lo, hi] = LIMITS[p.grade];
       assert.ok(words(t) >= lo && words(t) <= hi, `${p.id}: "${t}" has ${words(t)} words, want ${lo}–${hi}`);
       assert.match(t, /^[A-Z].*[.!?]$/, t);
-      if (p.grade === 5) assert.ok(t.split(/[.!?]\s/).length >= 2, `${p.id}: 3rd grade reads two sentences: ${t}`);
-      if (p.focus.length || p.magic) assert.ok(t.split(/\s+/).some((w) => patternWord(p, w)), `${p.id}: "${t}" uses the pattern`);
+      if (p.grade >= 5) assert.ok(t.split(/[.!?]\s/).length >= 2, `${p.id}: 3rd grade on reads two sentences: ${t}`);
+      if (p.focus.length || p.magic || p.quiet) assert.ok(t.split(/\s+/).some((w) => patternWord(p, w)), `${p.id}: "${t}" uses the pattern`);
       assert.ok(e, t);
     }
     assert.equal(new Set(p.sentences.map(([, e]) => e)).size, p.sentences.length, `${p.id}: each sentence's picture is different`);
@@ -87,4 +87,20 @@ test("oi/ou/ow: questions stay valid over seeds, and no question word is read on
     if (q.chunks) for (const c of q.chunks) if (c.t === "ow") assert.equal(c.s, "ow");
   }
   assert.ok(PATTERNS.find((x) => x.id === "g2-oi-ou").pictures.every(([s]) => !/ow:oh/.test(s)), "no oh-sound ow among the questions here");
+});
+
+// ── 4th and 5th grade: long words, word parts, roots and word cousins ──
+test("4th and 5th grade: two levels each, a Meet lesson where a new idea starts, word parts light up, quiet letters too", () => {
+  for (const g of [6, 7]) for (const lv of [1, 2]) assert.ok(PATTERNS.filter((p) => p.grade === g && p.level === lv).length >= 3, `grade ${g} level ${lv}`);
+  const meet = PATTERNS.filter((p) => p.grade >= 6 && /^Meet\b/.test(p.title)).map((p) => p.id);
+  assert.deepEqual(meet, ["g4-meet-syllables", "g4-meet-number-prefixes", "g5-meet-greek-roots", "g5-meet-word-cousins"]);
+  // a root lights up as one part: tele·scope
+  const greek = PATTERNS.find((p) => p.id === "g5-meet-greek-roots"), ch = chunks("tele:telluh|scope", true);
+  assert.deepEqual(focusIndexes(greek, ch), [0, 1]);
+  // word cousins: only the quiet letter lights up (mus·c·le)
+  const cousins = PATTERNS.find((p) => p.id === "g5-meet-word-cousins");
+  assert.deepEqual(focusIndexes(cousins, chunks("mus|c:|le:ul", true)), [1]);
+  // listed: only the lesson's own words light up in a sentence, so "night" isn't a ph/gh word
+  const ph = PATTERNS.find((p) => p.id === "g4-ph-gh");
+  assert.ok(patternWord(ph, "laugh!") && patternWord(ph, "phones") && !patternWord(ph, "night") && !patternWord(ph, "high"));
 });

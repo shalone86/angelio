@@ -1,4 +1,4 @@
-// The reading levels, PreK to 3rd grade: letters and their sounds, first sounds, rhymes, beats, big and
+// The reading levels, PreK to 5th grade: letters and their sounds, first sounds, rhymes, beats, big and
 // little letters, blending and building words, then the phonics lessons in phonics.js.
 // Pure data and question making (no DOM); tested in test/reading.test.js.
 //
@@ -8,7 +8,7 @@ import "./content.js"; // the Studio's lessons, in place before the levels below
 // Letter order follows the common early-phonics groups: s a t p i n, then m d g o c k, then e u r h b f l,
 // then the rest (j v w x y z q).
 //
-// Shared by Letter Lane (PreK, K) and Read Aloud (1st to 3rd grade): grades.js says which grades an app shows.
+// Shared by Letter Lane (PreK, K) and Read Aloud (1st to 5th grade): grades.js says which grades an app shows.
 import { APP_GRADES } from "./grades.js";
 
 const ALL_GRADES = [
@@ -22,6 +22,10 @@ const ALL_GRADES = [
     levels: ["Long vowels", "Bossy r, oi and ou, soft c and g, silent letters"] },
   { n: 5, title: "3rd Grade", emoji: "🦁", blurb: "Big words in chunks, oo and aw, prefixes (un-, re-), and endings like -tion, -ful and -ness.",
     levels: ["Big words, oo and aw, beginnings", "Endings"] },
+  { n: 6, title: "4th Grade", emoji: "🐻", blurb: "Open and closed syllables, ph and gh, tricky ea, ie and ei; then prefixes that count, mis-, over-, sub-, and -er, -or, -ist.",
+    levels: ["Long words, syllable by syllable", "Word parts at the start and end"] },
+  { n: 7, title: "5th Grade", emoji: "🐳", blurb: "Greek and Latin roots (tele, micro, port, spect, tract); then the endings -sion, -sure, -ous, -able, and word cousins.",
+    levels: ["Roots from long ago", "Endings and word cousins"] },
 ];
 export const GRADES = ALL_GRADES.filter((g) => APP_GRADES.includes(g.n));
 
@@ -87,8 +91,8 @@ const allStages = () => [
   { id: "k-blend", grade: 2, level: 1, type: "blend", title: "Blend It!", emoji: "🧩" },
   { id: "k-build", grade: 2, level: 1, type: "build", title: "Build It!", emoji: "🏗️" },
   ...phonics(2, 2),
-  // 1st to 3rd grade (Read Aloud): phonics.js, two levels each
-  ...[3, 4, 5].flatMap((g) => [...phonics(g, 1), ...phonics(g, 2)]),
+  // 1st to 5th grade (Read Aloud): phonics.js, two levels each
+  ...[3, 4, 5, 6, 7].flatMap((g) => [...phonics(g, 1), ...phonics(g, 2)]),
 ];
 export let STAGES = allStages().filter((s) => APP_GRADES.includes(s.grade));
 /** Build the levels again after the lessons change (the Studio's preview, or a fresher copy). */
