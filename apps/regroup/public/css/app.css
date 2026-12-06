@@ -884,3 +884,53 @@ button.nl-end:active { transform: translateX(-50%) translateY(3px); }
 .padz { font-style: normal; color: var(--muted); }
 .lesson-lined { font-family: ui-monospace, Menlo, Consolas, monospace; text-align: center; line-height: 1.3; }
 .blankmark { display: inline-block; border: 3px dashed var(--muted); border-radius: 8px; padding: 0 .1em; color: var(--muted); }
+
+/* ───────── Number Sense grades 4-5: decimal place colors, comparing, ten times as much ───────── */
+/* Tenths teal, hundredths olive, thousandths brown (Number Sense keeps every place's color; the trading decimal world uses lanes). */
+:root {
+  --cd1: #0f9a94; --cd1-soft: #d8f5f3; --cd1-ink: #0b6a66;
+  --cd2: #7a8f12; --cd2-soft: #eef4d4; --cd2-ink: #4f5d08;
+  --cd3: #9a6232; --cd3-soft: #f6e9dd; --cd3-ink: #6b4019;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --cd1: #2fd1c8; --cd1-soft: #11393a; --cd1-ink: #8fe9e3;
+    --cd2: #b5cf3c; --cd2-soft: #2f3712; --cd2-ink: #d6ec8a;
+    --cd3: #d39a66; --cd3-soft: #3e2a1a; --cd3-ink: #f0c9a3;
+  }
+}
+:root[data-theme="dark"] {
+  --cd1: #2fd1c8; --cd1-soft: #11393a; --cd1-ink: #8fe9e3;
+  --cd2: #b5cf3c; --cd2-soft: #2f3712; --cd2-ink: #d6ec8a;
+  --cd3: #d39a66; --cd3-soft: #3e2a1a; --cd3-ink: #f0c9a3;
+}
+.cd1, .nd.cd1 { color: var(--cd1-ink); } .cd2, .nd.cd2 { color: var(--cd2-ink); } .cd3, .nd.cd3 { color: var(--cd3-ink); }
+.chipmini.cd1 { background: var(--cd1); } .chipmini.cd2 { background: var(--cd2); } .chipmini.cd3 { background: var(--cd3); }
+.nd.pt, .nd.cm { color: var(--muted); }
+.nd.lit[data-l]::before { content: attr(data-l); }
+.nd.lit[data-place^="-"]::before { font-size: .7rem; }
+.wrd .wj { color: var(--text); }
+.sense-grade { font-size: 1rem; margin: 14px 0 6px; color: var(--muted); }
+.q-card .num-big.long { font-size: clamp(2.4rem, 12vw, 4rem); letter-spacing: .03em; }
+.choice-card .num-big.long { font-size: clamp(1.45rem, 6.6vw, 2.3rem); letter-spacing: .02em; }
+.q-choices.kind-sign { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sign { font: 800 3rem/1 var(--font-display); }
+.rel { font: 800 1.15rem/1.25 var(--font-display); }
+.q-choices.kind-list { grid-template-columns: 1fr; }
+.lst { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; }
+.lst i { font-style: normal; font-weight: 800; color: var(--muted); }
+.lst .num-big, .choice-card .lst .num-big.long { font-size: clamp(1.3rem, 5.5vw, 1.9rem); letter-spacing: .02em; }
+.q-card .lst-i { padding: 4px 10px; border-radius: 12px; background: var(--surface-2); }
+.q-card .lst .num-big, .q-card .lst .num-big.long { font-size: clamp(1.6rem, 7vw, 2.4rem); }
+.cmp { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 14px; }
+.cmp .num-big, .cmp .num-big.long { font-size: clamp(2rem, 9vw, 3.2rem); }
+.cmp-words, .cmp-expanded { flex-basis: 100%; }
+.cmp .wrd, .cmp .exp { font-size: clamp(1.2rem, 5vw, 1.7rem); }
+.cmp-circle { display: inline-grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; border: 3px dashed var(--border); font: 800 2rem/1 var(--font-display); color: var(--muted); }
+.cmp-circle.filled { border-style: solid; border-color: var(--good); color: var(--good); background: var(--good-soft); animation: hop .6s ease-out; }
+.q-card.show-compare:has(.hear) { padding-bottom: 50px; }
+.q-text { font: 800 2rem var(--font-display); }
+.eq { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; }
+.eq .num-big, .eq .num-big.long { font-size: clamp(2.2rem, 11vw, 3.4rem); }
+.eq-t { font: 800 clamp(1.5rem, 7vw, 2.2rem) var(--font-display); color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .cmp-circle.filled { animation: none; } }
