@@ -1,8 +1,9 @@
 // Doubles! Curriculum data, Montessori bead bar colors, problem banks, rotating stage generator,
-// and onboarding explanations for Grades 1, 2, and 3.
+// and onboarding explanations for Grades 1, 2, and 3 (Grades 4 and 5 are in upper.js).
 // Pure ES module with no DOM dependencies so it can be unit-tested in Node.
 
 import { numberToWords } from "./kit/speech.js";
+import { UPPER_WORLDS, UPPER_STAGES, makeUpperRaw, upperIntro } from "./upper.js";
 
 export const QUESTIONS_PER_STAGE = 5;
 
@@ -82,6 +83,8 @@ export const WORLDS = [
     blurb: "Deal items equally onto plates, bundle groups, master × and ÷ fact-family triangles, and find missing factors!",
     subtitle: "Deal items equally onto plates, bundle groups, master × and ÷ fact-family triangles, and find missing factors!",
   },
+  // Grades 4 and 5 live in upper.js
+  ...UPPER_WORLDS,
 ];
 
 export const STAGES = [
@@ -216,8 +219,12 @@ export const STAGES = [
     title: "Doubles, Halves, × & ÷ Mix",
     emoji: "🏆",
     mode: "mix",
+    mixWorlds: [1, 2, 3],
     blurb: "Put all your doubling, halving, multiplication, and division powers together!",
   },
+
+  // ── WORLDS 4 and 5 (Grades 4 and 5, from upper.js) ──
+  ...UPPER_STAGES,
 ];
 
 export function stageById(id) {
@@ -811,7 +818,7 @@ function makeStageRaw(s, seed = 1, avoidKeys = []) {
     }
 
     case "mix": {
-      const worldStages = STAGES.filter((st) => st.mode !== "mix");
+      const worldStages = STAGES.filter((st) => st.mode !== "mix" && (!s.mixWorlds || s.mixWorlds.includes(st.world)));
       const chosenStages = shuffle(worldStages, seed).slice(0, QUESTIONS_PER_STAGE);
       return chosenStages.map((sub, i) => {
         const subProblems = makeStage(sub, seed + i * 19, avoidKeys);
@@ -824,7 +831,7 @@ function makeStageRaw(s, seed = 1, avoidKeys = []) {
     }
 
     default:
-      return [];
+      return makeUpperRaw(s, seed, avoidKeys); // Grades 4 and 5 (upper.js); [] for anything else
   }
 }
 
@@ -1078,6 +1085,7 @@ function lessonIntroRaw(s) {
       };
 
     default:
+      if (s.world >= 4 && s.mode !== "mix") return { title: s.title, badgeHtml: s.emoji, ...upperIntro(s) };
       return {
         title: s.title,
         badgeHtml: s.emoji || "🏆",

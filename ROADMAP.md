@@ -9,7 +9,7 @@ voice; donations welcome; a paid Pro voice (natural Cloudflare voice) with an ac
 |---|---|---|---|
 | PreK Math | /snap/ | PreK | shalone86/snap-split |
 | Regroup! | /regroup/ | 1–3 | shalone86/regroup |
-| Doubles | /doubles/ | 1–3 | not on GitHub yet |
+| Doubles | /doubles/ | 1–5 | not on GitHub yet |
 | Grammar! | /grammar/ | 1–5 | not on GitHub yet |
 | Letter Lane | /letters/ | PreK–K | shalone86/letterlane |
 | Read Aloud | /read/ | 1–3 | shalone86/readaloud |
@@ -32,7 +32,7 @@ A parents-section page (`/read-together/`, not a game): a parent sits with a chi
 
 ## Next up (Nov 30, 2026, after he tests today's work)
 
-- **Fill every app up to 5th grade** where it stops short. Grammar!, Spelling and Writing reached 5th grade on Dec 6, 2026. Today's Lesson still shows Read Aloud and Doubles stopping at 3rd grade. One app at a time, with "Meet …" intros where a new idea starts.
+- **Fill every app up to 5th grade** where it stops short. Grammar!, Spelling and Writing reached 5th grade on Dec 6, 2026, and Doubles on Dec 6 too (draft PR, live once merged). Today's Lesson still shows Read Aloud stopping at 3rd grade. One app at a time, with "Meet …" intros where a new idea starts.
 - Then **blind-spot batch 2** (~30 smaller lesson-card fixes from the Nov 30 audit, plus short-i/short-o sentences in Letter Lane that use untaught words).
 
 ## Family voices (Nov 21, 2026)
@@ -471,7 +471,7 @@ wherever a sound is marked `{{tuh}}` in spoken text (kit `tts.js` → `setClips`
   Back It Up (evidence for a reason), Give an Example (free writing), Link Your Ideas (in contrast, similarly, consequently,
   specifically, in addition), Hook the Reader, Let Them Talk (dialogue), Trim the Extra Words, Link & Type.
 - ~~**Fractions**~~: live as **Fraction Feast** (angelio.org/fractions/). Next ideas: animate equivalent fractions (cut each half into 2 → 4 quarters), fractions greater than 1, grade 4.
-- **Multiplication & division beyond Doubles** (folded into **Doubles**, G4–5 cap): arrays → area model, dealing into groups, remainders.
+- **Multiplication & division beyond Doubles** (folded into **Doubles**, G4–5 cap): arrays → area model, dealing into groups, remainders. Built Dec 6, 2026.
 - ~~**Measurement, Time & Money**~~ (K–5, built Nov 28, 2026 in `apps/measure/`, `angelio.org/measure/`, ready to deploy): 23 levels across Grades K–5 (18 core levels + 5 Montessori-style concept introductions before coins, clocks, rulers starting at `0`, liquids/mass, and unit conversions), plus animated **🎬 Watch how** demos and K–1 answer audio previews — draggable align-to-`0` ruler (`in`, `¼`/`½`/`¾` in, `cm`), spinning analog clock (`:00`, `:30`, 5 min, exact min, elapsed time, schedules), US coins & bills (`build-money` & making change), tilting balance scale, pouring liquid pitchers (`cups/pt/qt/gal`, `mL/L`), perimeter & area grids, calendars, tally/picture/bar graphs, and fractional (`⅛`/`¼`/`½`) line plots.
 - ~~**Maps, Grids & Geometry**~~ (K–5, built Nov 27, 2026 in `apps/maps/`, `angelio.org/maps/`, ready to deploy): 23 levels across Grades K–5 (18 core levels + 5 Montessori-style concept introductions before polygons, lines, angles, quadrilaterals, and protractors), plus animated **🎬 Watch how** problem walkthroughs on every level and K–1 answer audio previews —
   position words (`Find the picture left of the kitten`), grid step paths, sides & corners, Match/No match symmetry + lines of symmetry, town/parish map keys, grid addresses (`A3`, `B4`),
@@ -533,7 +533,7 @@ Reviewed against PreK–5 Math & ELA scopes (IXL PreK–Grade 5). Core rule: **z
 ### Math (6 tiles total)
 - **PreK Math** (was Snap & Split) *(PreK → PreK–K)*: Add **count to 20 / teen numbers**, **Make 10 & bridge to 20** (two ten-frames), **3D solid shapes**, **sides & corners**, and **position words**.
 - **Regroup!** *(1–3 → extend to 4–5)*: Add **compare (`< > =`) & order**, **even/odd**, **rounding (10/100)**, and **word problems**, plus **G4–5 cap** (**Decimals** world using the same colored trading lanes, multi-digit arithmetic).
-- **Doubles** *(1–3 → extend to 4–5)*: Add **`×0, 1, 3, 6, 7, 8, 9` strategy levels** (facts to 12), **Area & Perimeter** on the existing array grid, and **word problems**, plus **G4–5 cap** (area-model multi-digit ×, division with remainders, factors/primes, order of operations).
+- **Doubles** *(1–5)*: **Grades 4–5 built (Dec 6, 2026)**, each worked by tapping: times tens and hundreds, Meet the Area Model (1 × 2-digit, 1 × 3-digit, 2 × 2-digit), Meet Remainders, leftover stories (round up, full groups, leftovers), sharing tens then ones, factor pairs and primes; Meet Order of Operations, words to expressions, × and ÷ by 10, 100, 1,000 and powers of 10, Meet the Stacked Way, 2-digit divisors (partial quotients), decimal and money doubles and halves, groups of tenths; an All-Stars round each. Still to add: the strategy levels and Area & Perimeter below, Doubles Sense for 4–5. Earlier plan: Add **`×0, 1, 3, 6, 7, 8, 9` strategy levels** (facts to 12), **Area & Perimeter** on the existing array grid, and **word problems**, plus **G4–5 cap** (area-model multi-digit ×, division with remainders, factors/primes, order of operations).
 - **Fraction Feast** *(1–3 → extend to 4–5)*: Add **fractions = whole numbers** and ordering, plus **G4–5 cap** (mixed numbers / fractions > 1, add/subtract fractions, multiply fractions, fractions ↔ decimals).
 - **Measurement, Time & Money** *(K–5 — expands planned A8 into 4 tabs)*:
   1. **Rulers, Weight & Volume** *(+ G4–5 unit conversions)*

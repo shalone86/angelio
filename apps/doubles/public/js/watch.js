@@ -69,7 +69,7 @@ export function renderWatch(mount, stageId) {
       <div class="prompt-mode">🎬 Step 1 of 3 — Look at the Problem</div>
       <div class="prompt-instruction">${sampleQ.instruction}</div>
     `;
-    await speak(`${intro.title}. ${spoken(sampleQ.instruction)}`);
+    await speak(`${intro.title}. ${spoken(sampleQ.say || sampleQ.instruction)}`);
     if (myRun !== runId || !boardWrap.isConnected) return;
     await sleep(600);
     if (myRun !== runId || !boardWrap.isConnected) return;
@@ -105,7 +105,7 @@ export function renderWatch(mount, stageId) {
     });
     sfx.chime();
     burst();
-    await speak(`${spoken(sampleQ.hint)} The answer is ${sampleQ.answer}!`);
+    await speak(`${spoken(sampleQ.hintSay || sampleQ.hint)} The answer is ${spoken(sampleQ.answerSay || sampleQ.answer)}!`);
   }
 
   const controls = el(
