@@ -3,7 +3,7 @@
 // the bells or the notes reach the reading line. Hold: the choir sings, you hold the pads. Endless: rows or hymns
 // until the slips run out.
 import * as A from "./audio.js";
-import { newScore, newHymn, addPar, hit, miss, grace, amen, multFor, feasting, buildChart, judge, sweep, heldFor, follow, windowsFor, melodyNotes } from "./ring.js";
+import { newScore, newHymn, addPar, hit, miss, grace, amen, multFor, feasting, buildChart, judge, sweep, heldFor, follow, windowsFor, melodyNotes, WIN } from "./ring.js";
 import { BOARD, EIGHT, ENDLESS, callChange, rounds, medleyHymns, medleyPart } from "./floors.js";
 import { hymnById, wordsOf } from "./hymns.js";
 import { nameOf } from "./notes.js";
@@ -12,11 +12,49 @@ import { vary } from "./kit/vary.js";
 const LISTEN = ["Listen!", "Listen to the bells!", "The tower rings first.", "Listen closely!"];
 const YOUR_TURN = ["Your turn!", "Now you ring it!", "Ring it back!", "Your turn to ring!"];
 const NICE = ["Lovely ringing!", "Just right!", "Beautiful!", "The town can hear you!", "Ding-dong, well done!"];
+const TUNE_NOW = ["Now a real hymn!", "Here comes a hymn!", "Listen, it's a hymn!"];
+const FEAST = ["Feast Peal! Double points!", "A Feast Peal! Every bell rings a chord!", "Feast Peal!"];
+const AMEN = ["Amen!", "Amen! You brought it home!", "Amen! Right on the home bell!"];
+const ROUNDS = ["Rounds: every bell, highest to lowest!", "Start with rounds!"];
+const CHANGE = ["Change!", "Swap!", "A new order!", "Listen for the swap!"];
 const QUALITY = { perfect: "Perfect!", good: "Good!", ok: "OK" };
 
 const SOFT = { soft: true }; // small lines (Listen!, Your turn!, Amen!) wait their turn instead of cutting the voice off
 /** The words of a hymn's first line, read before it's rung: "Joyful, joyful, we adore Thee…" */
 export const firstLine = (h) => (h?.lines?.[0]?.w ? wordsOf(h.lines[0]).map((w) => w.text).join(" ") : "");
+/** What a hymn's part says before it's rung: its title, then the words of its first line. */
+const titleLine = (h) => `${h.title}.${firstLine(h) ? ` ${firstLine(h)}` : ""}`;
+
+/**
+ * The next note to ring in a timed part, for the pointing hand: the first one not rung or missed yet that can still be
+ * caught at time `now`. Golden extra notes are left out (they're a bonus), and so is a hidden last note (finding the
+ * home bell is the puzzle). null when there's nothing left.
+ */
+export function nextToRing(chart, now, win = WIN) {
+  for (const n of chart.notes) if (!n.state && !n.grace && !n.hidden && now <= n.t + win.ok) return n;
+  return null;
+}
+
+/**
+ * Every line a run might say (its stock lines, its hymns, and the book pages not found yet), so the voice can be made
+ * before it's needed. learned: the ids of the book pages already found; pageLine(id): a page's line; medley: the
+ * medley's hymns.
+ */
+export function runLines(run, { learned = [], pageLine = () => null, medley = [] } = {}) {
+  const out = [...LISTEN, ...YOUR_TURN, ...NICE, ...TUNE_NOW, ...FEAST, ...AMEN];
+  const page = (id) => { if (id && !learned.includes(id)) out.push(pageLine(id)); };
+  ["tune", "chord", "home-do"].forEach(page);
+  for (const part of run.parts) {
+    page(part.fact);
+    const h = part.hymn ? hymnById(part.hymn) : null;
+    if (part.kind === "follow" && h) out.push(`You just rang ${h.title}!`);
+    else if (h && !part.quietTitle) out.push(titleLine(h));
+    if (part.label) out.push(part.label);
+    if (part.kind === "change") out.push(...ROUNDS, ...CHANGE);
+    if (part.kind === "medley") for (const m of medley) out.push(titleLine(m));
+  }
+  return [...new Set(out.filter(Boolean))];
+}
 
 /**
  * Play a run. env: { view, run, ringer, ctx (floors ctx), say(line, { soft }) → speaks and shows (a soft line is skipped if
@@ -30,7 +68,8 @@ export async function playRun(env) {
   const st = newScore(ringer);
   const win = windowsFor(ringer);
   let tap = () => {}, release = () => {}, skip = () => {};
-  env.handlers({ tap: (d, e) => tap(d, e), release: (d, e) => release(d, e), skip: () => skip() });
+  let want = () => null; // the bell to ring next, for the pointing hand when the kid waits (null: nothing to ring now)
+  env.handlers({ tap: (d, e) => tap(d, e), release: (d, e) => release(d, e), skip: () => skip(), want: () => want() });
   const out = { st, rows: 0, hymns: 0, endless: null, rang: [], metro: false };
 
   const wait = (sec) => new Promise((r) => setTimeout(r, sec * 1000));
@@ -50,23 +89,23 @@ export async function playRun(env) {
     const fact = part.fact ? learn(part.fact) : null;
     const h = part.hymn && part.kind !== "follow" ? hymnById(part.hymn) : null;
     if (fact) await talk(fact);
-    if (h && !part.quietTitle) await talk(`${h.title}.${firstLine(h) ? ` ${firstLine(h)}` : ""}`, 7);
+    if (h && !part.quietTitle) await talk(titleLine(h), 7);
     else if (!fact && part.label) say(part.label, SOFT);
   };
   const scored = (r, d, n = null) => {
     if (r.feastStarted) {
       view.pop("Feast Peal! ×2", null, "feast");
       const f = learn("chord");
-      if (f) say(f); else say(vary("feast", ["Feast Peal! Double points!", "A Feast Peal! Every bell rings a chord!", "Feast Peal!"]), SOFT);
+      if (f) say(f); else say(vary("feast", FEAST), SOFT);
     }
     if (r.home) view.pop("Home! +30", d, "good");
     if (r.families) { view.dove(); view.pop("👨‍👩‍👧 +4", null, "good"); }
     if (n?.hidden) {
       const p = amen(st);
       view.pop(`Amen! +${p}`, d, "amen");
-      say(vary("amen", ["Amen!", "Amen! You brought it home!", "Amen! Right on the home bell!"]), SOFT);
+      say(vary("amen", AMEN), SOFT);
       const line = env.onAmen?.();
-      if (line) setTimeout(() => alive() && say(line), 1400);
+      if (line) say(line); // waits for "Amen!" to finish
     }
     hud();
   };
@@ -92,6 +131,7 @@ export async function playRun(env) {
     const wrong = [];
     const hint = () => { if (ringer.glowAhead && phrase[pos]) { view.clearGlow("ahead"); view.glow(phrase[pos].d, true, "ahead"); } };
     dots(phrase, 0); hint();
+    want = () => (pos < phrase.length ? phrase[pos].d : null);
     env.coach?.tip("follow", "Ring the bells the tower rang, in the same order!", () => env.spotOf(phrase[0].d));
     const nudge = () => { idle = setTimeout(() => { if (!alive() || pos >= phrase.length) return; view.glow(phrase[pos].d, true, "ahead"); nudge(); }, 7000); };
     nudge();
@@ -112,7 +152,7 @@ export async function playRun(env) {
       }
       pos++;
       dots(phrase, pos, wrong);
-      if (pos >= phrase.length) { clearTimeout(idle); view.clearGlow("ahead"); tap = () => {}; setTimeout(() => resolve(wrong.length), 350); }
+      if (pos >= phrase.length) { clearTimeout(idle); view.clearGlow("ahead"); tap = () => {}; want = () => null; setTimeout(() => resolve(wrong.length), 350); }
       else hint();
     };
   });
@@ -122,7 +162,7 @@ export async function playRun(env) {
     await intro(part);
     for (let p = 0; p < part.phrases.length && alive(); p++) {
       const phrase = part.phrases[p];
-      if (p === part.tuneAt) say(vary("tune-now", ["Now a real hymn!", "Here comes a hymn!", "Listen, it's a hymn!"]), SOFT);
+      if (p === part.tuneAt) say(vary("tune-now", TUNE_NOW), SOFT);
       else say(vary("listen", LISTEN), SOFT);
       view.cue("👂", "listen");
       await demo(phrase, part.bpm);
@@ -165,6 +205,7 @@ export async function playRun(env) {
       () => env.spotOf(first.d));
     const voices = new Map();
     const t = () => A.now() - start;
+    want = () => nextToRing(chart, t(), win)?.d ?? null;
     // the metronome: a tock on every beat after the count-in, to the last note, scheduled a moment ahead on the audio clock
     let nextBeat = 4, shownBeat = -1;
     const metronome = () => {
@@ -235,7 +276,7 @@ export async function playRun(env) {
       };
       requestAnimationFrame(frame);
     });
-    tap = () => {}; release = () => {};
+    tap = () => {}; release = () => {}; want = () => null;
     view.clearGlow("ahead"); view.draw(null);
     if (part.hymn && part.endsHymn) out.rang.push(part.hymn);
   }
@@ -259,7 +300,7 @@ export async function playRun(env) {
     const rand = env.ctx.rand ?? Math.random;
     while (alive() && slips < ENDLESS.change.slips) {
       view.setPart(i === 0 ? "Rounds" : `Row ${i + 1}`);
-      say(i === 0 ? vary("rounds", ["Rounds: every bell, highest to lowest!", "Start with rounds!"]) : vary("change", ["Change!", "Swap!", "A new order!", "Listen for the swap!"]), SOFT);
+      say(i === 0 ? vary("rounds", ROUNDS) : vary("change", CHANGE), SOFT);
       const phrase = row.map((d) => ({ d, beats: 0.5 }));
       await demo(phrase, part.bpm, 1.03 ** i);
       if (!alive()) return;

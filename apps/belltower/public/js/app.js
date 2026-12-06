@@ -5,13 +5,15 @@ import * as S from "./kit/store.js";
 S.init("belltower:v1", { best: 0, ringer: "brother", book: [], amens: 0, season: "" });
 
 import { createRouter } from "./kit/router.js";
-import { speak, stop, whenQuiet } from "./kit/tts.js";
+import { speak, stop, whenQuiet, preload } from "./kit/tts.js";
+import { pointTo } from "./kit/point.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
+import { voiceLine, sentences } from "./voice.js";
 import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
 import { esc, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
-import { FLOORS, floorById, isOpen, planRun, seeded, ENDLESS, hasBeat, metroKey, metroOn } from "./floors.js";
+import { FLOORS, floorById, isOpen, planRun, seeded, ENDLESS, hasBeat, metroKey, metroOn, medleyHymns } from "./floors.js";
 import { RINGERS, ringerById, ringerOpen } from "./ringers.js";
 import { hymnById, notesOf, wordsOf, WAITING } from "./hymns.js";
 import { churchYear, seasonTags, SEASON_CHOICES } from "./church.js";
@@ -19,11 +21,19 @@ import { PAGES, pageById } from "./book.js";
 import { starsFor } from "./ring.js";
 import { mountTower } from "./tower.js";
 import { towerFor } from "./belfry.js";
-import { playRun } from "./play.js";
+import { playRun, runLines } from "./play.js";
 import { loadPortraits } from "./portraits.js";
 import * as A from "./audio.js";
 
 const app = document.getElementById("app");
+// The voice in play: one line at a time (voice.js). Leaving a screen drops what's still waiting to be said.
+const voice = voiceLine(speak);
+const quietAll = () => voice.quiet().then(() => whenQuiet());
+// The pointing hand of the screen showing now (kit/point.js): stopped when the screen changes. In play it comes after
+// the kit's 3 quiet seconds (a round can't wait long); on the menu and the finish screen after 8 (Fix & Type's wait).
+const MENU_WAIT_MS = 8000;
+let hand = null;
+const stopHand = () => { hand?.stop(); hand = null; };
 const GAMES = "https://angelio.org/games/";
 const route = createRouter([
   [/^$/, () => viewHome()],
@@ -31,7 +41,7 @@ const route = createRouter([
   [/^play(?:\/([a-z-]+))?$/, viewPlay],
   [/^book$/, viewBook],
   [/^grownups$/, viewGrown],
-], { before() { stop(); FX.clearFx(); document.body.classList.remove("in-game", "bell-game"); } });
+], { before() { voice.clear(); stopHand(); stop(); FX.clearFx(); document.body.classList.remove("in-game", "bell-game"); } });
 
 const progressId = (f) => `belltower-${f.id}`;
 const bestKey = (f) => `best-${f.id}`;
@@ -57,6 +67,12 @@ function learn(id) {
   return p.line;
 }
 
+const METRO_ON = ["Metronome on. Tick, tock: it keeps the beat!", "Metronome on. Ring with the ticks!"];
+const METRO_OFF = ["Metronome off. Keep the beat yourself!", "Metronome off."];
+const NO_METRO = "Ready for a challenge? Try it again without the metronome!";
+// The coach's first-round tips (play.js), made ahead with the round's lines.
+const TIPS = ["Ring the bells the tower rang, in the same order!", "Ring each note's bell when it reaches the yellow line!", "Hold the glowing pad while the choir sings!", "Ring the bell when its light reaches the bottom!"];
+
 // "Try again without the metronome": the same round again (the same seed and count, so the same hymn), with it off.
 let replay = null;
 const setMetroFor = (key, on) => {
@@ -65,14 +81,11 @@ const setMetroFor = (key, on) => {
   S.setSetting("metro", m);
 };
 
-// The voice in play: important lines may stop what's being said; small ones ("Your turn!") wait their turn,
-// so the voice is never cut off over and over (the kit pauses a voice that keeps getting cut off).
-let talking = false;
-function speakIn(bubbleSay, line, { soft = false } = {}) {
+// Lines in play show in the ringer's bubble and wait their turn (voice.js): a small one ("Your turn!") is let go when
+// the voice is busy, so nothing is ever cut off halfway.
+function speakIn(bubbleSay, line, { soft = false, key } = {}) {
   if (bubbleSay) bubbleSay(line);
-  if (soft && talking) return;
-  talking = true;
-  speak(line).finally(() => { talking = false; });
+  voice.say(line, { soft, key });
 }
 
 // The first tap of a visit rings a little peal (and wakes the sound up, which browsers only allow after a tap).
@@ -156,6 +169,9 @@ function viewHome(menu = false) {
     speak(b.dataset.lockedReq);
   }));
   speak("Pick a floor of the Bell Tower!");
+  // A kid who waits: the hand shows the floor to play next (the one the big Play would start).
+  const go = playStage();
+  hand = pointTo(() => app.querySelector(`.floors a[href="#/play/${go.id}"]`), { host: app.querySelector(".floors"), wait: MENU_WAIT_MS });
 }
 
 function viewPlay(stageId) {
@@ -192,7 +208,7 @@ function viewPlay(stageId) {
     metro = !metro;
     setMetroFor(mKey, metro);
     view.setMetro(metro);
-    speakIn(bubbleSay, metro ? vary("metro-on", ["Metronome on. Tick, tock: it keeps the beat!", "Metronome on. Ring with the ticks!"]) : vary("metro-off", ["Metronome off. Keep the beat yourself!", "Metronome off."]));
+    speakIn(bubbleSay, metro ? vary("metro-on", METRO_ON) : vary("metro-off", METRO_OFF), { key: "metro" });
   });
   const coach = daily ? null : coachFor(S, (line) => speakIn(bubbleSay, line));
   loadPortraits([ringer]).then((m) => {
@@ -202,17 +218,33 @@ function viewPlay(stageId) {
     if (slot) slot.outerHTML = `<img class="ringer-face" src="${p.frames[0]}" alt="">`;
   }).catch(() => {});
 
+  // Make the round's lines now, so each one starts straight away when it's time to say it.
+  preload(sentences([
+    ...runLines(run, { learned: S.settings().book ?? [], pageLine: (id) => pageById(id)?.line, medley: run.parts.some((p) => p.kind === "medley") ? medleyHymns(tags) : [] }),
+    ...(hasBeat(run) ? [...METRO_ON, ...METRO_OFF, NO_METRO] : []), ...(coach ? TIPS : []),
+  ]));
+  // A kid who waits in play: the hand shows the bell to ring next (play.js: the next bell to ring back, the next note
+  // coming down, the board, the pad to hold), and nothing while the tower rings or the coach is pointing already.
+  const grip = (dd) => { const b = app.querySelector(`.bells [data-d="${dd}"]`); return b?.querySelector(".sally") ?? b; };
+  const handInPlay = () => {
+    stopHand();
+    hand = pointTo(() => { if (coach?.active) return null; const dd = handlers.want?.(); return dd == null ? null : grip(dd); }, { host: view.el, quiet: quietAll });
+  };
   const begin = async () => {
+    handInPlay();
     const out = await playRun({
       view, run, ringer, ctx, alive: () => alive, coach, metro: () => !!metro,
       handlers: (h) => { handlers = h; },
       say: (line, opts) => speakIn(bubbleSay, line, opts),
-      quiet: () => whenQuiet(),
+      quiet: quietAll,
       learn,
       onAmen: () => { const n = (S.settings().amens ?? 0) + 1; S.setSetting("amens", n); return n >= 3 ? learn("home-do") : null; },
       spotOf: (dd) => { const r = app.querySelector(`.bells [data-d="${dd}"]`)?.getBoundingClientRect(); return r?.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; },
     });
     coach?.stop();
+    stopHand();
+    voice.drop(); // lines still waiting are about a round that's over
+    if (alive) await Promise.race([quietAll(), new Promise((r) => setTimeout(r, 4000))]); // let the last line finish
     if (alive) finish(out);
   };
   // Sound can only start after a tap: until the audio is awake, one big button starts the round.
@@ -222,6 +254,7 @@ function viewPlay(stageId) {
     app.querySelector("[data-lanes]").insertAdjacentHTML("beforeend", `<button type="button" class="btn big primary start-btn" data-start>🔔 Ring the bells!</button>`);
     app.querySelector("[data-start]").addEventListener("click", (e) => { e.currentTarget.remove(); A.ctx()?.resume?.(); begin(); });
     speakIn(bubbleSay, `${floor.name}! Tap the big button to start.`);
+    hand = pointTo(() => app.querySelector("[data-start]"), { host: app.querySelector("[data-start]"), quiet: quietAll });
   } else begin();
 
   function finish(out) {
@@ -274,7 +307,7 @@ function viewPlay(stageId) {
         replay = { stage: daily ? "daily" : floor.id, seed, plays: ctx.plays, metro: false };
         if (location.hash === target) route(); else location.hash = target;
       });
-      if (stars >= 2) whenQuiet().then(() => { if (b?.isConnected) speak("Ready for a challenge? Try it again without the metronome!"); });
+      if (stars >= 2) whenQuiet().then(() => { if (b?.isConnected) speak(NO_METRO); });
     }
     const open = RINGERS.filter((r) => ringerOpen(r, starsById));
     if (open.length >= 2) {
@@ -293,9 +326,13 @@ function viewPlay(stageId) {
     }
     const all = app.querySelector('.finish .finish-links a[href="https://angelio.org/"]');
     if (all) all.href = GAMES;
+    // A kid who waits: the hand shows the main button (the one the voice asks for: without the metronome, the next
+    // floor, or try again).
+    const box = app.querySelector(".finish"), noMetro = stars >= 2 ? app.querySelector("[data-no-metro]") : null;
+    hand = pointTo(() => noMetro ?? box?.querySelector(".row.center .btn.primary") ?? box?.querySelector("[data-again]"), { host: box, wait: MENU_WAIT_MS });
   }
 
-  return () => { alive = false; coach?.stop(); view.destroy(); };
+  return () => { alive = false; coach?.stop(); stopHand(); voice.clear(); view.destroy(); };
 }
 
 // ── The sing-along: the first verse under the finish screen, and "Sing it" plays the tune slowly while each word lights up ──
