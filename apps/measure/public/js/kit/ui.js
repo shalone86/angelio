@@ -9,7 +9,7 @@ import { confetti } from "./fx.js";
 import { spoken } from "./speech.js";
 import { vary } from "./vary.js";
 import { todayNext, todayAdvance, todayMarkDone } from "./today.js";
-import { STICKER_WORLD, DIORAMA_WORLD, BOX_COST, bellsForRound, loadBells, awardBells } from "./stickers.js";
+import { STICKER_WORLD, DIORAMA_WORLD, bellsForRound, bonusBells, loadBells, awardBells, prizeBoxStatus } from "./stickers.js";
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
@@ -101,8 +101,9 @@ export function markDot(root, k, helped) {
  * Stars, the level's sticker, confetti and "play again / next". One sticker per level:
  * when `byStars` is true, 3 stars earns a giant sticker (regardless of mistakes), 2 stars earns
  * a mini sticker, and <2 stars earns no new sticker. Otherwise 0 mistakes (or 3 stars) makes it giant.
+ * `newBest`: the game beat a best score above 0 on this stage (a bonus bell reward in the arcade games).
  */
-export function showFinish(app, { id, stars, mistakes, title, done, again, next, onAgain, byStars = false, voxelStickers = byStars, bells = byStars }) {
+export function showFinish(app, { id, stars, mistakes, title, done, again, next, onAgain, byStars = false, voxelStickers = byStars, bells = byStars, newBest = false }) {
   document.body.classList.remove("in-game");
   const plan = todayNext(); // in Today's Lesson, Next goes to the next app's stage (or the done screen), not the next stage here
   if (plan) todayMarkDone(); // this step is done: kept in the kid's record, so leaving now doesn't lose it
@@ -120,23 +121,31 @@ export function showFinish(app, { id, stars, mistakes, title, done, again, next,
     pool = fresh.length ? fresh : VOX_STICKERS;
   }
   const earn = byStars && stars < 2 ? null : pick(pool);
+  const prevStars = S.progress(id).stars ?? 0; // before this round counts: for the "first 3 stars" bonus
   const st = S.finishLevel(id, stars, earn, big);
   const isDaily = String(id ?? "").startsWith("daily-");
-  const bellGain = bells ? awardBells(bellsForRound(stars, isDaily)) : null;
-  const bellNeed = bellGain ? Math.max(0, BOX_COST - bellGain.bells) : 0;
-  const bellPct = bellGain ? Math.min(100, Math.round((bellGain.bells / BOX_COST) * 100)) : 0;
+  // Bonus bells for getting better: a new best (the game says so: a best above 0 was beaten) and a stage's first 3 stars.
+  const bonus = bells ? bonusBells({ newBest: !!newBest, firstThree: byStars && stars >= 3 && prevStars < 3, daily: isDaily }) : [];
+  const bellGain = bells ? awardBells(bellsForRound(stars, isDaily) + bonus.reduce((n, b) => n + b.bells, 0)) : null;
+  const box = bellGain?.box;
+  const bellPct = !box ? 0 : box.free || box.done ? 100 : Math.min(100, Math.round((bellGain.bells / box.cost) * 100));
+  const boxLine = !box ? "" : box.done ? "You've unlocked every prize. Build away!"
+    : box.free ? "A free Prize Box is waiting for your Voxel Diorama!"
+    : box.ready ? "A Mystery Box is waiting for your Voxel Diorama!" : `${box.need} more 🔔 for a Mystery Box!`;
   const bellCard = bellGain ? `
       <div class="bell-reward" style="max-width:440px;margin:12px auto 16px;padding:12px 16px;border-radius:18px;background:var(--surface);border:2px solid var(--yellow-dark);box-shadow:0 3px 0 var(--border);display:grid;gap:8px;text-align:left">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800">
           <span>🔔 +${bellGain.added} Parish Bells${isDaily ? ` <small style="color:var(--yellow-ink)">· Daily bonus!</small>` : ""}</span>
           <span style="color:var(--yellow-ink)">${bellGain.bells} 🔔</span>
         </div>
+        ${bonus.length ? `<div style="display:flex;flex-wrap:wrap;gap:6px">${bonus.map((b) => `<span style="padding:2px 10px;border-radius:99px;background:var(--yellow-soft);color:var(--yellow-ink);font-weight:800;font-size:.9rem">${b.id === "newBest" ? "🏅" : "⭐"} ${b.label} +${b.bells}</span>`).join("")}</div>` : ""}
         <div style="height:10px;border-radius:99px;background:var(--yellow-soft);overflow:hidden;border:1px solid var(--border)"><i style="display:block;height:100%;width:${bellPct}%;background:linear-gradient(90deg,var(--yellow-dark),var(--yellow))"></i></div>
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.9rem;font-weight:700">
-          <span class="muted">${bellGain.ready ? "A 3D Prize Box is waiting for your Voxel Diorama!" : `${bellNeed} more 🔔 for a Prize Box!`}</span>
+          <span class="muted">${boxLine}</span>
           ${bellGain.ready ? `<a class="btn small primary" href="${DIORAMA_WORLD}#box">🎁 Open Prize Box!</a>` : `<a class="btn small" href="${DIORAMA_WORLD}">🧱 Diorama</a>`}
         </div>
       </div>` : "";
+  const bonusSay = bonus.map((b) => b.id === "newBest" ? `New best! ${b.bells} bonus bells!` : `First three stars! ${b.bells} bonus bells!`).join(" ");
   sfx.fanfare();
   confetti(big ? 100 : st.e ? 45 : 20);
   const line = byStars
@@ -181,7 +190,7 @@ export function showFinish(app, { id, stars, mistakes, title, done, again, next,
       </div>`}
       ${plan ? "" : `<p class="finish-links" style="display:flex;flex-wrap:wrap;justify-content:center;align-items:stretch;gap:10px"><a class="btn world-link" href="https://angelio.org/"><img src="https://angelio.org/icon.svg" alt="" width="22" height="22" style="vertical-align:-5px;border-radius:6px"> All Angelio games</a>${bells ? ` <a class="btn world-link" href="${DIORAMA_WORLD}">🧱 Voxel Diorama</a>` : ""}${STICKER_WORLD ? ` <a class="btn world-link" href="${STICKER_WORLD}">🌍 Sticker World</a>` : ""}</p>`}
     </section>`;
-  speak(plan ? `${spokenLine} ${plan.say}` : spokenLine);
+  speak(plan ? `${spokenLine} ${plan.say}` : bonusSay ? `${spokenLine} ${bonusSay}` : spokenLine);
   const tn = app.querySelector("[data-today-next]");
   if (tn) tn.addEventListener("click", () => todayAdvance());
   if (onAgain) app.querySelector("[data-again]").onclick = (e) => { e.preventDefault(); onAgain(); };
@@ -196,10 +205,10 @@ export function stickerBook({ byStars = false } = {}) {
   const count = byStars ? `${st.length} ${st.length === 1 ? "sticker" : "stickers"}` : `${S.solved()} solved`;
   const worldLink = STICKER_WORLD && st.length ? `<a class="btn world-link" href="${STICKER_WORLD}">🌍 Play in Sticker World</a>` : "";
   const bellAction = byStars ? (() => {
-    const b = loadBells();
-    return b.bells >= BOX_COST
-      ? `<a class="btn world-link" href="${DIORAMA_WORLD}#box" style="background:var(--yellow-soft);border-color:var(--yellow-dark);color:var(--yellow-ink)">🎁 Prize Box Ready! (${b.bells} 🔔)</a>`
-      : `<a class="btn world-link" href="${DIORAMA_WORLD}">🧱 Voxel Diorama · 🔔 ${b.bells}/${BOX_COST}</a>`;
+    const b = loadBells(), box = prizeBoxStatus(b.bells);
+    return box.ready
+      ? `<a class="btn world-link" href="${DIORAMA_WORLD}#box" style="background:var(--yellow-soft);border-color:var(--yellow-dark);color:var(--yellow-ink)">🎁 Prize Box Ready! (${box.free ? "free" : `${b.bells} 🔔`})</a>`
+      : `<a class="btn world-link" href="${DIORAMA_WORLD}">🧱 Voxel Diorama · 🔔 ${b.bells}${box.done ? "" : `/${box.cost}`}</a>`;
   })() : "";
   const links = byStars ? `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-items:center">${worldLink}${bellAction}</div>` : worldLink;
   return `<section class="sticker-book">

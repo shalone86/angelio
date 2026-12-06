@@ -110,3 +110,7 @@ export function waveConfig(stage, wave) {
       };
   }
 }
+
+/** "Meet the six" before a stage: only while it has under 2 stars, and never for Today's Challenge or the endless Rush
+ * (Rush mixes all 36 saints). */
+export const meetTheSix = (stage, { daily = false, stars = 0 } = {}) => !daily && !stage.endless && (stars ?? 0) < 2;

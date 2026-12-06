@@ -4,7 +4,7 @@ import fs from "node:fs";
 import { loadStickers, pointsFor, normalize, markNew, SHARED } from "../public/stickers/data.js";
 import { SCENES, PROPS } from "../public/stickers/scenes.js";
 import { VOX_STICKERS, VOX_NAMES, stickerBook } from "../../kit/ui.js";
-import { bellsForRound, awardBells } from "../../kit/stickers.js";
+import { bellsForRound, awardBells, prizeBoxStatus, mysteryBoxCost, STAGE_BOX_COST, bonusBells, DIORAMA_KEY } from "../../kit/stickers.js";
 
 const fakeStore = (init = {}) => { const m = { ...init }; return { m, getItem: (k) => m[k] ?? null, setItem: (k, v) => { m[k] = String(v); } }; };
 
@@ -53,14 +53,46 @@ test("every voxel sticker in kit/ui.js has a baked SVG and Sticker World mapping
 
 test("arcade stickerBook renders Parish Bells / Voxel Diorama link and learning book does not", () => {
   const arcade = stickerBook({ byStars: true });
-  assert.match(arcade, /Voxel Diorama/);
+  assert.match(arcade, /games\/diorama\//);
   const learn = stickerBook();
-  assert.doesNotMatch(learn, /Voxel Diorama/);
+  assert.doesNotMatch(learn, /games\/diorama\//);
 
   const store = fakeStore();
   const r = awardBells(bellsForRound(3, true), store);
   assert.equal(r.bells, 85);
-  assert.equal(r.ready, false);
+  assert.equal(r.ready, true, "no diorama yet: the welcome box is free");
+  assert.equal(r.box.free, true);
+});
+
+test("the finish screen reads the real next Prize Box, not a fixed 100", () => {
+  const save = (o) => fakeStore({ [DIORAMA_KEY]: JSON.stringify({ version: 2, welcomeClaimed: true, ...o }) });
+  // an old save without boxCost is priced from the boxes it opened
+  assert.deepEqual(prizeBoxStatus(10, save({ opened: 0 })), { free: false, cost: 25, ready: false, need: 15, done: false });
+  assert.equal(prizeBoxStatus(25, save({ opened: 3 })).ready, true);
+  assert.equal(prizeBoxStatus(0, save({ opened: 12 })).cost, 40);
+  // the diorama's own boxCost wins, a free ribbon box is free, and 0 means every prize is out
+  assert.equal(prizeBoxStatus(0, save({ opened: 0, boxCost: 55 })).cost, 55);
+  assert.equal(prizeBoxStatus(0, save({ opened: 4, freeBoxes: 1 })).free, true);
+  assert.equal(prizeBoxStatus(500, save({ opened: 30, boxCost: 0 })).done, true);
+  // a broken save never breaks the finish screen
+  assert.equal(prizeBoxStatus(5, fakeStore({ [DIORAMA_KEY]: "{oops" })).free, true);
+});
+
+test("Mystery Box prices: 25 for the first ten, then up by 5 to 75; Stage Box 120", () => {
+  assert.deepEqual([0, 9, 10, 11, 18, 19, 40].map(mysteryBoxCost), [25, 25, 30, 35, 70, 75, 75]);
+  assert.equal(mysteryBoxCost(-3), 25);
+  assert.equal(mysteryBoxCost("x"), 25);
+  assert.equal(STAGE_BOX_COST, 120);
+  let total = 0;
+  for (let n = 0; n < 10; n++) total += mysteryBoxCost(n);
+  assert.equal(total, 250, "ten boxes for what used to buy two and a half");
+});
+
+test("bonus bells: a new best +15, first 3 stars +50, none in Today's Challenge", () => {
+  assert.deepEqual(bonusBells({}), []);
+  assert.deepEqual(bonusBells({ newBest: true }).map((b) => b.bells), [15]);
+  assert.deepEqual(bonusBells({ newBest: true, firstThree: true }).map((b) => b.bells), [15, 50]);
+  assert.deepEqual(bonusBells({ newBest: true, firstThree: true, daily: true }), []);
 });
 
 test("playsets keep coming up to about 600 points, each with its own drawing", () => {

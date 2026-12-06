@@ -18,8 +18,8 @@ import * as FX from "./kit/fx.js";
 import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
 import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
-import { saintById, saintsForStage } from "./saints.js";
-import { STAGES, stageById, isOpen } from "./stages.js";
+import { saintById, saintsForStage, meetLine } from "./saints.js";
+import { STAGES, stageById, isOpen, meetTheSix } from "./stages.js";
 import { HELPERS, helperById, helperOpen } from "./helpers.js";
 import { newGame, tick, flip, useHint, multOf, starsFor, timeLeft, cardById } from "./match.js";
 import { loadPortraits } from "./portraits.js";
@@ -180,7 +180,7 @@ function viewPlay(stageId) {
   const $ = (s) => app.querySelector(s);
   const bubble = $(".match-bubble"), boardEl = $("[data-board]"), popsEl = $(".pops"), statusEl = $("[data-status]");
   const hintBtn = $("[data-hint]"), turnEl = $("[data-turn]");
-  let alive = true, ended = false, raf = 0, cardEls = new Map(), g = null, stopListeners = () => {};
+  let alive = true, ended = false, raf = 0, cardEls = new Map(), g = null, stopListeners = () => {}, endMeet = () => {};
   // teach by doing (kit/playfirst.js): on a kid's first rounds a hand shows the first card to turn and then to find its partner, once per kid; never with two players or in Today's Challenge
   const coach = two || daily ? null : coachFor(S, (line) => say(bubble, line));
   const cardSpot = (id) => () => { const r = cardEls.get(id)?.getBoundingClientRect(); return r?.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; };
@@ -198,7 +198,7 @@ function viewPlay(stageId) {
     const score = Math.round(g.score);
     const stars = starsFor(g);
     const next = STAGES[si + 1];
-    let newBest, bestLine, opens = !daily && next && Math.max(stars, starsOf(stage)) >= 2;
+    let newBest, beatBest = false, bestLine, opens = !daily && next && Math.max(stars, starsOf(stage)) >= 2;
     if (daily) {
       const dr = S.saveDaily(dateKey, score, stars);
       newBest = dr.newBest;
@@ -208,6 +208,7 @@ function viewPlay(stageId) {
       const old = S.settings()[bk] || 0;
       const best = Math.max(old, score);
       newBest = score > old;
+      beatBest = newBest && old > 0; // bonus bells only for beating a best you already had
       S.setSetting(bk, best);
       bestLine = `<p class="final-score">You scored <b>${score}</b>${newBest ? " · a new best!" : ` · best: ${best}`}</p>`;
     }
@@ -216,6 +217,7 @@ function viewPlay(stageId) {
       stars,
       mistakes: g.wrong,
       byStars: true,
+      newBest: beatBest,
       title: daily ? (newBest ? "New daily best!" : "Today's Challenge!") : newBest ? "A new best!" : stage.endless ? "What a rush!" : "Well matched!",
       done: `You scored ${score}.`,
       again: daily ? "#/play/daily" : `#/play/${stage.id}`,
@@ -312,6 +314,7 @@ function viewPlay(stageId) {
 
   let windBannerUntil = 0;
   const MISS_LINES = ["Not quite yet!", "Almost! Keep looking.", "Try another pair!"];
+  const GLOW_LINES = ["Look for the glow!", "Its partner is glowing!", "See the glow? That's its partner!"];
 
   function handle(events) {
     let lastFlip = null;
@@ -375,6 +378,12 @@ function viewPlay(stageId) {
         syncCards();
         pop("🔍 Found one!", cardEls.get(ev.ids[0]), "good");
         say(bubble, `Look at the glowing cards for <b>${esc(saintById(ev.saintId).name)}</b>!`, { speakText: false });
+      } else if (ev.type === "glow") {
+        // the friendly glow after a few misses in a row (free: no points, no hint used)
+        sfx.chime();
+        syncCards();
+        const cardLine = lastFlip ? cardSpeech(lastFlip, saintById(lastFlip.saintId)) : "";
+        say(bubble, `${esc(cardLine ? `${cardLine} — ` : "")}✨ ${vary("glow", GLOW_LINES)}`, { speakText: false });
       } else if (ev.type === "hint-end") {
         syncCards();
       } else if (ev.type === "wave-clear") {
@@ -393,6 +402,16 @@ function viewPlay(stageId) {
     say(bubble, "Getting the saint cards ready…", { speakText: false });
     portraits = await loadPortraits(saintsForStage(stage.id));
     if (!alive) return;
+
+    // "Meet the six" first, while this stage is new to the kid (under 2 stars; never Today's Challenge or Rush)
+    if (meetTheSix(stage, { daily, stars: starsOf(stage) })) {
+      statusEl.textContent = "👋 Meet the saints!";
+      if (hintBtn) hintBtn.disabled = true;
+      await new Promise((resolve) => {
+        endMeet = meetSix({ playEl: $(".match-play"), boardEl, bubble, saints: saintsForStage(stage.id), portraits, isAlive: () => alive, onPlay: resolve });
+      });
+      if (!alive) return;
+    }
 
     g = newGame({ seed: daily ? dailySeed("match", dateKey) : Math.floor(Math.random() * 1e9), stage, helper, players: two ? 2 : 1 });
     window.__match = { game: g };
@@ -462,7 +481,67 @@ function viewPlay(stageId) {
     raf = requestAnimationFrame(frame);
   })();
 
-  return () => { alive = false; coach?.stop(); cancelAnimationFrame(raf); stopListeners(); };
+  return () => { alive = false; endMeet(); coach?.stop(); cancelAnimationFrame(raf); stopListeners(); };
+}
+
+// "Meet the six": before a stage the kid hasn't learned yet, its six saints and their signs, each read aloud in turn
+// ("St. Peter: the keys", from saints.js meetLine). Tap a saint to hear it again; "Let's play!" (or Skip) starts the
+// round right here, no reload. Returns a function that ends it (also used when the kid leaves the page).
+const MEET_HI = ["Meet the six saints and their signs!", "Here are six saints and their signs!", "Say hello to six saints and their signs!"];
+const MEET_GO = ["Ready? Tap Let's play!", "When you're ready, tap Let's play!", "Now tap Let's play!"];
+
+function meetSix({ playEl, boardEl, bubble, saints, portraits, isAlive, onPlay }) {
+  const el = document.createElement("div");
+  el.className = "meet";
+  el.innerHTML = `
+    <h2 class="meet-title">👋 Meet the six!</h2>
+    <div class="meet-grid">
+      ${saints.map((s, i) => {
+        const pic = portraits.get(s.id)?.frames?.[0]; // the saint's portrait when it loaded, else the sign as on a card
+        return `<button type="button" class="meet-tile" data-meet="${i}" style="--card-bg:${esc(s.cardBg)}" aria-label="${esc(meetLine(s))}">
+          ${pic ? `<img class="saint-vox" src="${pic}" alt="" draggable="false">` : `<span class="symbol-medallion" aria-hidden="true">${s.symbol}</span>`}
+          <b class="meet-name">${esc(s.short)}</b>
+          <span class="meet-sign"><span aria-hidden="true">${s.symbol}</span> ${esc(s.symbolLabel)}</span>
+        </button>`;
+      }).join("")}
+    </div>
+    <div class="meet-go">
+      <button type="button" class="btn big primary" data-meet-play>▶ Let's play!</button>
+      <button type="button" class="btn small ghosty" data-meet-skip>Skip</button>
+    </div>`;
+  boardEl.before(el);
+  playEl.classList.add("meeting");
+
+  const tiles = [...el.querySelectorAll("[data-meet]")];
+  let over = false, touched = false;
+  const lightTile = (i) => tiles.forEach((t, k) => t.classList.toggle("speaking", k === i));
+  const tell = (text) => { say(bubble, esc(text), { speakText: false }); return speak(text); };
+  const read = (i) => { lightTile(i); return tell(meetLine(saints[i])); };
+  const end = () => {
+    if (over) return;
+    over = true;
+    stop({ count: false });
+    el.remove();
+    playEl.classList.remove("meeting");
+    onPlay();
+  };
+  // a tap is the kid choosing to hear a saint, so it isn't counted as a cut-off line (the voice pauses itself after a few)
+  tiles.forEach((t, i) => t.addEventListener("click", () => { touched = true; stop({ count: false }); read(i); }));
+  el.querySelector("[data-meet-play]").addEventListener("click", end);
+  el.querySelector("[data-meet-skip]").addEventListener("click", end);
+
+  // Read them all once, one after another; a tap on a saint takes over (the kid is exploring on their own).
+  const still = () => !over && !touched && isAlive();
+  const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+  async function readAll() {
+    await tell(vary("meet-hi", MEET_HI));
+    for (let i = 0; i < saints.length && still(); i++) await Promise.all([read(i), pause(900)]); // the pause paces it when the voice is off
+    if (!still()) return;
+    lightTile(-1);
+    tell(vary("meet-go", MEET_GO));
+  }
+  readAll();
+  return end;
 }
 
 installClickSounds();

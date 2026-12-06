@@ -559,15 +559,18 @@ function viewPlay(stageId) {
     let bestLine;
     const opens = !daily && next && isOpen(si + 1, (s) => (s.id === stage.id ? Math.max(stars, starsOf(s)) : starsOf(s)));
 
+    let beatOldBest = false;
     if (daily) {
       const dr = S.saveDaily(dateKey, score, stars);
       newBest = dr.newBest;
+      beatOldBest = dr.newBest;
       bestLine = `<p class="final-score">📅 Today (${esc(todayLabel())}) · <b>${score}</b>${dr.newBest ? " · new daily best!" : ` · today's best: ${dr.best}`}</p>`;
     } else {
       const bk = bestKey(stage);
       const old = S.settings()[bk] || 0;
       const best = Math.max(old, score);
       newBest = score > old;
+      beatOldBest = score > old && old > 0;
       S.setSetting(bk, best);
       bestLine = `<p class="final-score">You scored <b>${score}</b>${newBest ? " · a new best!" : ` · best: ${best}`}</p>`;
     }
@@ -577,6 +580,7 @@ function viewPlay(stageId) {
       stars,
       mistakes: g.wrong,
       byStars: true,
+      newBest: beatOldBest,
       title: daily ? (newBest ? "New daily best!" : "Today's Challenge!") : newBest ? "A new best!" : stage.endless ? "Kitchen Rush Complete!" : "Feast Served!",
       done: `You scored ${score}.`,
       again: daily ? "#/play/daily" : `#/play/${stage.id}`,

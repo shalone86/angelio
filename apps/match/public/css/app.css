@@ -235,3 +235,29 @@ body.match-game .topbar { display: none; }
   .race .board, .race .board[data-pairs] { --cols: 4; }
 }
 @media (orientation: landscape) and (max-height: 520px) { .race-play .race { grid-column: 1; grid-row: 2; } }
+
+/* "Meet the six": before a new stage, its six saints and their signs (tap one to hear it again), then "Let's play!" */
+.match-play.meeting .board { display: none; }
+.meet { display: flex; flex-direction: column; align-items: center; gap: 10px; min-height: 0; overflow-y: auto;
+  width: min(100%, 620px); margin: 0 auto; padding: 4px; }
+.meet > :first-child { margin-top: auto; } .meet > :last-child { margin-bottom: auto; } /* centered, and still scrolls on a short screen */
+.meet-title { margin: 0; font-size: clamp(1.3rem, 5vw, 1.8rem); color: #2b4278; }
+.meet-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.meet-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 112px; padding: 8px 4px;
+  border-radius: 16px; border: 3px solid #fff; background: var(--card-bg, #fff7e2); color: #261f14; cursor: pointer; touch-action: manipulation;
+  box-shadow: 0 4px 0 rgb(0 0 0 / .22), 0 6px 14px rgb(0 0 0 / .12); transition: transform .12s, box-shadow .2s; }
+.meet-tile:active { transform: translateY(3px); box-shadow: 0 1px 0 rgb(0 0 0 / .22); }
+.meet-tile.speaking { border-color: #ffd45c; box-shadow: 0 0 0 4px #ffd45c, 0 0 18px #ffb703; transform: scale(1.04); }
+.meet-tile .saint-vox { width: 62%; max-width: 74px; }
+.meet-tile .symbol-medallion { font-size: clamp(2rem, 7vw, 2.8rem); }
+.meet-name { font: 800 clamp(.82rem, 2.6vw, 1rem)/1.1 var(--font-display); text-align: center; }
+.meet-sign { font-size: clamp(.74rem, 2.2vw, .88rem); font-weight: 800; color: #5b4a2c; text-align: center; line-height: 1.15; }
+.meet-go { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
+.meet-go .btn.big { min-width: 200px; }
+.meet-go .btn.ghosty { color: #5b4a2c; border-color: #b9a27a; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .match-play .meet { grid-column: 1; grid-row: 2; }
+  .meet-tile { min-height: 84px; }
+  .meet-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) { .meet-tile { transition: none; } .meet-tile.speaking { transform: none; } }

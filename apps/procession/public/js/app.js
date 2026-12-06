@@ -437,6 +437,7 @@ function viewPlay(stageId) {
       stars,
       mistakes: g.candles < 5 ? 5 - g.candles : 0,
       byStars: true,
+      newBest: !daily && prevBest > 0 && g.score > prevBest, // bonus bells for beating a best you had
       title: g.won ? `Way Cleared! ${g.score}` : `Procession Ended · ${g.score}`,
       done: `${g.fixes} hazards cleared · ${g.dodges} dodged · ${g.candles}🕯️ left`,
       again: `#/play/${daily ? "daily" : stage.id}`,

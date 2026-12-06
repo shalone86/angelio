@@ -62,14 +62,14 @@ test("the hub's worker stays out of the Studio, the recorders and the API", () =
   assert.match(hubSw, /if \(url\.origin !== location\.origin\) return;/);
 });
 
-test("the trip page's 'about 12 MB' for the apps is still about right", () => {
+test("the trip page's 'about 19 MB' for the apps is still about right", () => {
   let bytes = 0;
   const size = (f) => { try { return fs.statSync(f).size; } catch { try { return fs.statSync(`${f}.html`).size; } catch { return 0; } } };
   for (const a of APPS) for (const p of appAssets[a]) if (p.startsWith(`/${a}/`)) bytes += size(`apps/${a}/public/${p.slice(a.length + 2)}${p.endsWith("/") ? "index.html" : ""}`);
   for (const p of [...HUB, ...GAMES]) bytes += size(`hub/public${p}${p.endsWith("/") ? "index.html" : ""}`);
   const mb = bytes / 1e6;
-  assert.ok(mb > 8 && mb < 18, `the apps are about ${mb.toFixed(1)} MB: update "about 12 MB" in hub/public/trip/`);
-  assert.ok(fs.readFileSync("hub/public/trip/index.html", "utf8").includes("about 12 MB"));
+  assert.ok(mb > 14 && mb < 25, `the apps are about ${mb.toFixed(1)} MB: update "about 19 MB" in hub/public/trip/`);
+  assert.ok(fs.readFileSync("hub/public/trip/index.html", "utf8").includes("about 19 MB"));
 });
 
 test("the parents section links to the trip page", () => {

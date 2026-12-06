@@ -1,10 +1,14 @@
 // 3D Voxel Diorama & Prize Box controller (angelio.org/games/diorama/).
 import { CATEGORIES, DEFAULT_BASES, PIECES, pieceById, baseById, mergeBases } from "./catalog.js";
 import {
-  loadBells, saveBells, loadDiorama, saveDiorama, demoDiorama, topWorldTabs,
-  canOpenBox, openPrizeBox, placePiece, movePiece, rotatePiece, removePiece, clearBase, setBase,
+  loadBells, saveBells, loadDiorama, saveDiorama, demoDiorama, topWorldTabs, lockedRewards, nextBoxCost, DIORAMA_KEY,
+  canOpenBox, openPrizeBox, canOpenStageBox, stageChoices, openStageBox, checkRibbon,
+  placePiece, stackPiece, giveItem, letGo, movePiece, moveOnto, rotatePiece, removePiece, setPose, setSay, clearBase, setBase,
 } from "./store.js";
+import { dropOnto, EMOJI, emojiWord, canTalk, RIBBON_COUNT } from "./rules.js";
+import { poseRewards, posesFor, poseLine, ownPoseOf, POSE_WORDS, POSE_EMOJI, BODIES, SHEET_POSES, PIECE_POSE } from "./poses.js";
 import { createTour } from "./tour.js";
+import { attachSwipeClose } from "./swipe.js";
 import { herdOf, countLine, groupTapLine, staggerDelays } from "./herd.js";
 
 // Optional kid sync (js/sync.js): the diorama holds its bells and pieces in memory, so it only PUSHES; what other devices
@@ -93,14 +97,17 @@ async function say(text) {
 }
 
 // ───────── State ─────────
+let models = {};
 let bases = mergeBases(DEFAULT_BASES, []);
+// Poses he has drawn for bodies she owns can come out of the Mystery Box too.
+const posePrizes = (d = diorama) => poseRewards(d, models);
+const save = (d) => saveDiorama(d, activeStore, { bases, poseRewards: posePrizes(d) });
 let bells = DEMO ? saveBells({ bells: 999, earned: 999, spent: 0 }, activeStore) : loadBells();
-let diorama = DEMO ? saveDiorama(demoDiorama(bases), activeStore) : loadDiorama(null, bases);
+let diorama = DEMO ? save(demoDiorama(bases)) : loadDiorama(null, bases);
 let category = "all";
 let placingId = null;     // unlocked piece ID armed for tapping tiles
 let selectedUid = null;   // placed item UID currently selected on the board
 let movingUid = null;     // selected UID currently in "move to empty tile" mode
-let models = {};
 let thumbs = {};
 let spotlight = null;
 let hops = 0;             // times a figure has hopped (the tour waits for one)
@@ -109,22 +116,23 @@ const stageCanvas = $("#stage");
 const scene = createDioramaScene(stageCanvas, {
   onTapPiece: (uid) => {
     if (placingId || movingUid) {
-      setHint("That tile already has something! Tap an empty square.");
-      sfx.rotate();
+      dropOn(uid);
       return;
     }
     // Tapping a figure selects it and makes it hop (tap again: hop again; tap an empty square to let go).
     selectedUid = uid;
+    closeEmojiTray();
     const item = currentItems().find((x) => x.uid === selectedUid);
     const p = pieceById(item?.id);
     if (p) herdHop(uid);
+    if (item?.say) say(emojiWord(item.say));
     syncSelectionUi();
   },
   onTapTile: (gx, gz) => {
     if (movingUid) {
       const r = movePiece(diorama, diorama.base, movingUid, gx, gz, bases);
       if (r.ok) {
-        diorama = saveDiorama(r.diorama, activeStore);
+        diorama = save(r.diorama);
         sfx.pop();
         selectedUid = movingUid;
         movingUid = null;
@@ -137,7 +145,7 @@ const scene = createDioramaScene(stageCanvas, {
     if (placingId) {
       const r = placePiece(diorama, diorama.base, placingId, gx, gz, 0, bases);
       if (r.ok) {
-        diorama = saveDiorama(r.diorama, activeStore);
+        diorama = save(r.diorama);
         const p = pieceById(placingId);
         (sfx[p?.sound] ?? sfx.pop)();
         selectedUid = r.item.uid;
@@ -145,6 +153,7 @@ const scene = createDioramaScene(stageCanvas, {
         renderBoard(r.item.uid);
         renderShelf();
         announceCount(placingId);
+        checkRibbonNow();
       } else {
         setHint("Tap an empty square to place it!");
       }
@@ -158,6 +167,62 @@ const scene = createDioramaScene(stageCanvas, {
 });
 
 const currentItems = () => diorama.placed[diorama.base] ?? [];
+
+/** While placing or moving, tapping a figure: a person takes something small into their hands, and anything else
+ *  tries to go on top of it (a person on the pew, a lamb in the wagon). A "no" is read aloud, gently. */
+function dropOn(targetUid) {
+  const list = currentItems();
+  const target = list.find((x) => x.uid === targetUid);
+  if (!target) return;
+  if (movingUid && (target.uid === movingUid || target.on === movingUid)) {
+    setHint("Tap an empty square, or another figure!");
+    return;
+  }
+  const topId = placingId ?? list.find((x) => x.uid === movingUid)?.id;
+  if (!topId) return;
+  const rule = dropOnto(target.id, topId, {
+    bottomIsTop: !!target.on,
+    bottomHasTop: list.some((x) => x.on === target.uid),
+    topHasTop: !!movingUid && list.some((x) => x.on === movingUid),
+  });
+  const no = (line) => { setHint(line); say(line); sfx.rotate(); };
+  if (!rule.ok) return no(rule.say);
+  const r = rule.action === "hold"
+    ? giveItem(diorama, diorama.base, target.uid, topId, { fromUid: movingUid }, bases)
+    : movingUid ? moveOnto(diorama, diorama.base, movingUid, target.uid, bases)
+      : stackPiece(diorama, diorama.base, topId, target.uid, bases);
+  if (!r.ok) return no(r.say ?? "Try an empty square!");
+  diorama = save(r.diorama);
+  syncSoon();
+  const top = pieceById(topId), bottom = pieceById(target.id);
+  (sfx[top?.sound] ?? sfx.pop)();
+  if (rule.action === "hold") {
+    selectedUid = target.uid;
+    say(`${bottom.name} is holding the ${top.name}!`);
+  } else {
+    selectedUid = movingUid ?? r.item.uid;
+    say(`${top.name} is on the ${bottom.name}!`);
+  }
+  movingUid = null;
+  renderTopBar();
+  renderBoard(selectedUid);
+  renderShelf();
+  checkRibbonNow();
+}
+
+// Herd ribbon: 20 of one animal on one stage earns a free Mystery Box (once for each kind of animal).
+const RIBBON_WORDS = { sheep: "sheep", mouse: "mice", goose: "geese" };
+function checkRibbonNow() {
+  const r = checkRibbon(diorama, diorama.base);
+  if (!r.ribbon) return false;
+  diorama = save(r.diorama);
+  syncSoon();
+  sfx.fanfare();
+  say(`A ribbon for your ${RIBBON_COUNT} ${RIBBON_WORDS[r.ribbon] ?? `${r.ribbon}s`}! A free Mystery Box is waiting!`);
+  showCountBubble("🎀");
+  renderTopBar();
+  return true;
+}
 
 // Herd fun: tapping a figure makes every copy of that piece hop in a quick ripple (one sound, one spoken count).
 let bubbleTimer = 0;
@@ -216,12 +281,16 @@ function syncSelectionUi() {
   if (!item) {
     selectedUid = null;
     bar.hidden = true;
+    closeEmojiTray();
     scene.setSelection(null, null);
     setHint();
     return;
   }
   const piece = pieceById(item.id);
   $("#sel-name").textContent = piece?.name ?? "Figurine";
+  $('[data-act="talk"]').hidden = !canTalk(piece);
+  $('[data-act="pose"]').hidden = posesFor(item.id, diorama, models).length < 2;
+  $('[data-act="letgo"]').hidden = !item.hold;
   bar.hidden = false;
   scene.setSelection(item.gx, item.gz, movingUid ? "move" : "select");
   setHint();
@@ -241,18 +310,20 @@ function renderTopBar() {
     </button>`;
   }).join("");
   $("#worlds-count").textContent = `${diorama.unlockedBases.length}/${bases.length}`;
+  const here = baseById(diorama.base, bases) ?? bases[0];
+  $("#world-name").textContent = `${here.emoji} ${here.short ?? here.name}`;
 
   if (DEMO) {
     $("#demo-bar").hidden = false;
     $("#demo-text").innerHTML = `✨ <strong>Demo Mode</strong> — All ${PIECES.length} figurines &amp; ${bases.length} worlds unlocked (local preview, real save untouched)`;
   }
 
-  const check = canOpenBox(bells, diorama, bases);
+  const check = canOpenBox(bells, diorama, bases, { poseRewards: posePrizes() });
   $("#top-bells").textContent = `🔔 ${bells.bells}`;
   const chip = $("#prize-chip");
   const btn = $("#prize-btn");
-  if (check.reason === "welcome") {
-    chip.textContent = "🎁 FREE!";
+  if (check.free) {
+    chip.textContent = check.reason === "ribbon" ? "🎀 FREE!" : "🎁 FREE!";
     btn.classList.add("ready");
   } else if (check.ok) {
     chip.textContent = `🎁 Open (${check.cost})`;
@@ -267,6 +338,7 @@ function renderTopBar() {
 
   $("#sound-btn").textContent = soundOn ? "🔊" : "🔇";
   $("#sound-btn").setAttribute("aria-pressed", String(soundOn));
+  $("#more-sound").textContent = soundOn ? "🔊 Sound on" : "🔇 Sound off";
 }
 
 function renderBoard(popUid = null) {
@@ -316,7 +388,7 @@ function renderShelf() {
 function switchWorld(baseId) {
   const r = setBase(diorama, baseId, bases);
   if (!r.ok) return false;
-  diorama = saveDiorama(r.diorama, activeStore);
+  diorama = save(r.diorama);
   selectedUid = null;
   movingUid = null;
   const info = baseById(diorama.base, bases);
@@ -363,6 +435,17 @@ function cleanupSpotlight() {
   spotlight = null;
 }
 
+const worldSwatch = (b) => `background:linear-gradient(135deg, ${b.palette.sky} 0%, ${b.palette.tileA} 68%, ${b.palette.accent} 100%)`;
+const mysteryCheck = () => canOpenBox(bells, diorama, bases, { poseRewards: posePrizes() });
+const anotherButton = () => {
+  const c = mysteryCheck();
+  return c.ok ? `<button type="button" class="prize-cta secondary" id="open-another">🎁 Open Another (${c.free ? "FREE" : `${c.cost} 🔔`})</button>` : "";
+};
+function wireAnother() {
+  const another = $("#open-another");
+  if (another) another.onclick = () => triggerUnbox();
+}
+
 function openPrizeModal(forceReveal = null) {
   cleanupSpotlight();
   const modal = $("#prize-modal");
@@ -372,7 +455,6 @@ function openPrizeModal(forceReveal = null) {
 
   const body = $("#prize-body");
   if (forceReveal) {
-    const nextCheck = canOpenBox(bells, diorama, bases);
     if (forceReveal.kind === "base") {
       const b = forceReveal.base;
       body.innerHTML = `
@@ -381,15 +463,32 @@ function openPrizeModal(forceReveal = null) {
         <h2 id="prize-heading">${b.emoji} ${b.name}</h2>
         <p>${b.blurb}</p>
         <button type="button" class="prize-cta teal" id="visit-won">🌍 Visit ${b.short ?? b.name}!</button>
-        ${nextCheck.ok ? `<button type="button" class="prize-cta secondary" id="open-another">🎁 Open Another (${nextCheck.cost} 🔔)</button>` : ""}
+        ${anotherButton()}
       `;
       spotlight = createBaseSpotlight($("#prize-canvas"), b, models);
       $("#visit-won").onclick = () => {
         closePrizeModal();
         switchWorld(b.id);
       };
-      const another = $("#open-another");
-      if (another) another.onclick = () => triggerUnbox();
+      wireAnother();
+      return;
+    }
+
+    if (forceReveal.kind === "pose") {
+      const { body: who, pose } = forceReveal.pose;
+      // Show it on one of her figures with that body, in the new pose.
+      const showId = Object.entries(PIECE_POSE).find(([id, [b]]) => b === who && diorama.unlocked.includes(id))?.[0];
+      body.innerHTML = `
+        <div class="reveal-stage">${showId ? `<canvas id="prize-canvas" width="240" height="220"></canvas>` : `<div class="pose-reveal">${POSE_EMOJI[pose] ?? "✨"}</div>`}</div>
+        <span class="rarity-tag special">${POSE_EMOJI[pose] ?? "✨"} NEW POSE!</span>
+        <h2 id="prize-heading">${poseLine(who, pose)}</h2>
+        <p>Tap the ${BODIES[who]?.name ?? "figure"} in your diorama, then tap Pose.</p>
+        <button type="button" class="prize-cta teal" id="done-pose">🧱 Back to my diorama</button>
+        ${anotherButton()}
+      `;
+      if (showId) spotlight = createSpotlight($("#prize-canvas"), pieceById(showId), models, { pose });
+      $("#done-pose").onclick = closePrizeModal;
+      wireAnother();
       return;
     }
 
@@ -401,7 +500,7 @@ function openPrizeModal(forceReveal = null) {
       <h2 id="prize-heading">${p.name}</h2>
       <p>${p.blurb}</p>
       <button type="button" class="prize-cta teal" id="place-won">🧱 Place in Diorama!</button>
-      ${nextCheck.ok ? `<button type="button" class="prize-cta secondary" id="open-another">🎁 Open Another (${nextCheck.cost} 🔔)</button>` : ""}
+      ${anotherButton()}
     `;
     spotlight = createSpotlight($("#prize-canvas"), p, models);
     $("#place-won").onclick = () => {
@@ -412,12 +511,11 @@ function openPrizeModal(forceReveal = null) {
       renderShelf();
       syncSelectionUi();
     };
-    const another = $("#open-another");
-    if (another) another.onclick = () => triggerUnbox();
+    wireAnother();
     return;
   }
 
-  const check = canOpenBox(bells, diorama, bases);
+  const check = mysteryCheck();
   if (check.reason === "complete") {
     body.innerHTML = `
       <div class="gift-stage"><div class="sunburst"></div><div style="position:relative;font-size:4.2rem">🏆</div></div>
@@ -445,55 +543,163 @@ function openPrizeModal(forceReveal = null) {
     return;
   }
 
-  if (check.ok) {
+  if (check.reason === "welcome") {
     body.innerHTML = `
       <div class="gift-stage">
         <div class="sunburst"></div>
         <button type="button" class="gift-crate" id="crate-tap" aria-label="Tap to open Prize Box"><span class="gift-bow">🎀</span></button>
       </div>
-      <h2 id="prize-heading">${check.free ? "Free Welcome Prize Box!" : "Parish Prize Box"}</h2>
-      <p>${check.free ? "Welcome! Tap the gift crate to unlock your first extra figurine or world." : `Spend ${check.cost} Parish Bells to unlock a new figurine or diorama world (${check.remaining} left).`}</p>
-      <button type="button" class="prize-cta" id="open-now">🎁 ${check.free ? "Open FREE Box!" : `Open Box (${check.cost} 🔔)`}</button>
+      <h2 id="prize-heading">Free Welcome Prize Box!</h2>
+      <p>Welcome! Tap the gift crate to unlock your first extra figurine.</p>
+      <button type="button" class="prize-cta" id="open-now">🎁 Open FREE Box!</button>
     `;
     $("#crate-tap").onclick = triggerUnbox;
     $("#open-now").onclick = triggerUnbox;
     return;
   }
 
-  const pct = Math.min(100, Math.round((bells.bells / check.cost) * 100));
+  // Two boxes: the Mystery Box (a surprise figure, stage or pose) and the Stage Box (she picks 1 of 3 stages).
+  const stage = canOpenStageBox(bells, diorama, bases);
+  const mysteryPrice = check.free ? (check.reason === "ribbon" ? "🎀 FREE!" : "FREE!") : check.ok ? `${check.cost} 🔔` : `Need ${check.need} more 🔔`;
+  const stagePrice = stage.reason === "complete" ? "All stages are yours!" : stage.ok ? `${stage.cost} 🔔` : `Need ${stage.need} more 🔔`;
+  const pct = check.ok ? 100 : Math.min(100, Math.round((bells.bells / Math.max(1, check.cost)) * 100));
   body.innerHTML = `
-    <div class="gift-stage"><div style="font-size:4rem;opacity:.85">🎁</div></div>
-    <h2 id="prize-heading">Need ${check.need} More Bells!</h2>
+    <h2 id="prize-heading">Pick a box!</h2>
+    <div class="box-pick">
+      <button type="button" class="box-card${check.ok ? " ready" : ""}" id="pick-mystery">
+        <span class="box-emoji">🎁</span>
+        <b>Mystery Box</b>
+        <small>A surprise: a figure, a stage or a new pose</small>
+        <span class="box-price">${mysteryPrice}</span>
+      </button>
+      <button type="button" class="box-card stage${stage.ok ? " ready" : ""}" id="pick-stage"${stage.reason === "complete" ? " disabled" : ""}>
+        <span class="box-emoji">🌍</span>
+        <b>Stage Box</b>
+        <small>Pick 1 of 3 new stages</small>
+        <span class="box-price">${stagePrice}</span>
+      </button>
+    </div>
+    ${check.ok ? "" : `<div class="bell-bar"><i style="width:${pct}%"></i></div>
     <p>Play Candle Rack, Mass Usher, Monastery Porter, Saints Match, or Garden Givers to earn Parish Bells.</p>
-    <div class="bell-bar"><i style="width:${pct}%"></i></div>
-    <a class="prize-cta" href="/games/">🎮 Play a Game</a>
+    <a class="prize-cta" href="/games/">🎮 Play a Game</a>`}
   `;
+  say(check.free ? "A free Mystery Box! Tap it to open it." : "Pick a box! The Mystery Box is a surprise. The Stage Box lets you pick a new stage.");
+  $("#pick-mystery").onclick = () => {
+    if (check.ok) return triggerUnbox();
+    sfx.rotate();
+    say(`You need ${check.need} more bells for the Mystery Box. Play a game to earn bells!`);
+  };
+  $("#pick-stage").onclick = () => {
+    if (stage.ok) return openStageChoices();
+    sfx.rotate();
+    say(stage.reason === "complete" ? "You have every stage!" : `You need ${stage.need} more bells for the Stage Box. Play a game to earn bells!`);
+  };
+}
+
+/** Stage Box: three stages to pick from. The first tap reads a stage aloud; the big button takes it. */
+function openStageChoices() {
+  const check = canOpenStageBox(bells, diorama, bases);
+  if (!check.ok) return openPrizeModal();
+  const r = stageChoices(diorama, bases, Math.random);
+  if (r.diorama !== diorama) diorama = save(r.diorama);
+  const offer = r.offer.map((id) => baseById(id, bases)).filter(Boolean);
+  const body = $("#prize-body");
+  body.innerHTML = `
+    <h2 id="prize-heading">Pick a new stage!</h2>
+    <div class="stage-pick">${offer.map((b) => `
+      <button type="button" class="world-card stage-card" data-stage="${b.id}" aria-pressed="false">
+        <div class="world-swatch" style="${worldSwatch(b)}"><span>${b.emoji}</span></div>
+        <b>${b.name}</b>
+        <small>${b.blurb}</small>
+      </button>`).join("")}
+    </div>
+    <button type="button" class="prize-cta teal" id="take-stage" hidden></button>
+    <button type="button" class="prize-cta secondary" id="stage-back">← Back</button>
+  `;
+  say(`Pick a new stage! ${offer.map((b) => b.name).join(", ")}.`);
+  let picked = null;
+  body.querySelectorAll("[data-stage]").forEach((card) => {
+    card.onclick = () => {
+      picked = baseById(card.dataset.stage, bases);
+      body.querySelectorAll("[data-stage]").forEach((c) => c.setAttribute("aria-pressed", String(c === card)));
+      const take = $("#take-stage");
+      take.hidden = false;
+      take.textContent = `🌍 Take ${picked.short ?? picked.name}! (${check.cost} 🔔)`;
+      sfx.pop();
+      say(`${picked.name}. ${picked.blurb}`);
+    };
+  });
+  $("#take-stage").onclick = () => {
+    if (!picked) return;
+    const res = openStageBox(bells, diorama, picked.id, bases);
+    if (!res.ok) return openPrizeModal();
+    bells = saveBells(res.bells, activeStore);
+    diorama = save(res.diorama);
+    syncSoon();
+    sfx.fanfare();
+    say(`You unlocked a new diorama world: ${res.base.name}! ${res.base.blurb}`);
+    renderTopBar();
+    renderShelf();
+    openPrizeModal({ kind: "base", base: res.base });
+  };
+  $("#stage-back").onclick = () => openPrizeModal();
 }
 
 function triggerUnbox() {
-  const res = openPrizeBox(bells, diorama, Math.random, bases);
+  const res = openPrizeBox(bells, diorama, Math.random, bases, { poseRewards: posePrizes() });
   if (!res.ok) {
     openPrizeModal();
     return;
   }
   bells = saveBells(res.bells, activeStore);
-  diorama = saveDiorama(res.diorama, activeStore);
+  diorama = save(res.diorama);
   syncSoon();
   sfx.fanfare();
   if (res.kind === "base") {
     say(`You unlocked a new diorama world: ${res.base.name}! ${res.base.blurb}`);
+  } else if (res.kind === "pose") {
+    say(poseLine(res.pose.body, res.pose.pose));
   } else {
     say(`You unlocked ${res.piece.name}! ${res.piece.blurb}`);
   }
   renderTopBar();
   renderShelf();
-  openPrizeModal(res.kind === "base" ? { kind: "base", base: res.base } : { kind: "piece", piece: res.piece });
+  syncSelectionUi();
+  openPrizeModal(res.kind === "base" ? { kind: "base", base: res.base } : res.kind === "pose" ? { kind: "pose", pose: res.pose } : { kind: "piece", piece: res.piece });
 }
 
 function closePrizeModal() {
   cleanupSpotlight();
   $("#prize-modal").hidden = true;
 }
+
+// ───────── Emoji bubbles ─────────
+function closeEmojiTray() {
+  const t = $("#emoji-tray");
+  if (t) t.hidden = true;
+}
+function toggleEmojiTray() {
+  const t = $("#emoji-tray");
+  if (!t.hidden) { closeEmojiTray(); return; }
+  const item = currentItems().find((x) => x.uid === selectedUid);
+  t.innerHTML = EMOJI.map((x) => `<button type="button" data-emoji="${x.e}" aria-label="${x.word}" aria-pressed="${item?.say === x.e}">${x.e}</button>`).join("")
+    + `<button type="button" data-emoji="" aria-label="No bubble">✖️</button>`;
+  t.hidden = false;
+  sfx.pop();
+  say("What do they say?");
+}
+$("#emoji-tray").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-emoji]");
+  if (!b || !selectedUid) return;
+  const emoji = b.dataset.emoji || null;
+  const r = setSay(diorama, diorama.base, selectedUid, emoji, bases);
+  if (!r.ok) return;
+  diorama = save(r.diorama);
+  sfx.pop();
+  if (emoji) say(emojiWord(emoji));
+  closeEmojiTray();
+  renderBoard();
+});
 
 // ───────── Wire Events ─────────
 $("#base-tabs").addEventListener("click", (e) => {
@@ -532,12 +738,14 @@ $("#shelf").addEventListener("click", (e) => {
     movingUid = null;
     selectedUid = null;
     sfx.pop();
+    closeSheets();
     renderShelf();
     syncSelectionUi();
     return;
   }
   if (e.target.closest("[data-locked]")) {
     sfx.rotate();
+    closeSheets();
     openPrizeModal();
   }
 });
@@ -548,7 +756,7 @@ $("#sel-bar").addEventListener("click", (e) => {
   if (act === "rotate") {
     const r = rotatePiece(diorama, diorama.base, selectedUid, 1, bases);
     if (r.ok) {
-      diorama = saveDiorama(r.diorama, activeStore);
+      diorama = save(r.diorama);
       sfx.rotate();
       renderBoard();
     }
@@ -559,10 +767,42 @@ $("#sel-bar").addEventListener("click", (e) => {
     placingId = null;
     sfx.pop();
     syncSelectionUi();
+  } else if (act === "talk") {
+    toggleEmojiTray();
+  } else if (act === "pose") {
+    const item = currentItems().find((x) => x.uid === selectedUid);
+    const list = posesFor(item?.id, diorama, models);
+    if (list.length < 2) return;
+    const now = item.pose ?? ownPoseOf(item.id);
+    const next = list[(list.indexOf(now) + 1) % list.length];
+    const r = setPose(diorama, diorama.base, selectedUid, next === ownPoseOf(item.id) ? null : next, bases);
+    if (r.ok) {
+      diorama = save(r.diorama);
+      sfx.pop();
+      const w = POSE_WORDS[next] ?? next;
+      say(`${w[0].toUpperCase()}${w.slice(1)}!`);
+      renderBoard();
+    }
+  } else if (act === "letgo") {
+    const item = currentItems().find((x) => x.uid === selectedUid);
+    const r = letGo(diorama, diorama.base, selectedUid, bases);
+    if (r.ok) {
+      diorama = save(r.diorama);
+      sfx.remove();
+      say(`The ${pieceById(item.hold)?.name ?? "thing"} is on the floor.`);
+      renderBoard();
+    } else {
+      say("There's no room to set it down.");
+    }
+  } else if (act === "done") {
+    selectedUid = null;
+    movingUid = null;
+    sfx.rotate();
+    syncSelectionUi();
   } else if (act === "remove") {
     const r = removePiece(diorama, diorama.base, selectedUid, bases);
     if (r.ok) {
-      diorama = saveDiorama(r.diorama, activeStore);
+      diorama = save(r.diorama);
       selectedUid = null;
       movingUid = null;
       sfx.remove();
@@ -581,13 +821,13 @@ $("#hint-cancel").onclick = () => {
   syncSelectionUi();
 };
 
-$("#clear-btn").onclick = () => {
+function clearScene() {
   if (!currentItems().length) return;
   const info = baseById(diorama.base, bases);
   if (!confirm(`Clear all figurines from ${info?.name ?? "this scene"}? Your unlocked collection stays saved.`)) return;
   const r = clearBase(diorama, diorama.base, bases);
   if (r.ok) {
-    diorama = saveDiorama(r.diorama, activeStore);
+    diorama = save(r.diorama);
     selectedUid = null;
     movingUid = null;
     sfx.remove();
@@ -595,18 +835,52 @@ $("#clear-btn").onclick = () => {
     renderBoard();
     renderShelf();
   }
-};
+}
+$("#clear-btn").onclick = clearScene;
 
 $("#cam-in").onclick = () => { scene.zoomBy(-18); sfx.rotate(); };
 $("#cam-out").onclick = () => { scene.zoomBy(18); sfx.rotate(); };
-$("#cam-reset").onclick = () => { scene.resetCamera(); sfx.rotate(); };
+const resetView = () => { scene.resetCamera(); sfx.rotate(); };
+$("#cam-reset").onclick = resetView;
 
-$("#sound-btn").onclick = () => {
+function toggleSound() {
   soundOn = !soundOn;
   try { localStorage.setItem("angelio:world-sound", soundOn ? "on" : "off"); } catch { /* ignore */ }
   if (!soundOn) try { speechSynthesis.cancel(); voiceAudio?.pause(); } catch { /* ignore */ }
   renderTopBar();
-};
+}
+$("#sound-btn").onclick = toggleSound;
+
+// ───────── Phones: the figurines and More drawers ─────────
+// The "Corners" phone layout (diorama.css, PHONE_QUERY) keeps the shelf and the little buttons in drawers.
+// On tablets and computers these classes change nothing: the shelf is always out and the drawers never show.
+export const PHONE_QUERY = "(max-width: 599px), (max-height: 499px)";
+const isPhone = () => typeof matchMedia === "function" && matchMedia(PHONE_QUERY).matches;
+function openSheet(which) {
+  document.body.classList.toggle("sheet-open", which === "shelf");
+  document.body.classList.toggle("more-open", which === "more");
+  sfx.pop();
+}
+function closeSheets() {
+  document.body.classList.remove("sheet-open", "more-open");
+}
+$("#fig-btn").onclick = () => openSheet("shelf");
+$("#more-btn").onclick = () => openSheet("more");
+$("#world-pill").onclick = openWorldsModal;
+for (const b of document.querySelectorAll("[data-close-sheet]")) b.addEventListener("click", closeSheets);
+// Swipe a drawer down to close it (to the right when the phone lies down and the drawer sits on the right).
+const sideways = () => typeof matchMedia === "function" && matchMedia("(max-height: 499px) and (orientation: landscape)").matches;
+attachSwipeClose($("#shelf-sheet"), { onClose: closeSheets, enabled: isPhone, sideways, scrollers: [$("#shelf"), $("#cats")] });
+attachSwipeClose($("#more-sheet"), { onClose: closeSheets, enabled: isPhone, sideways, scrollers: [$(".more-list")] });
+$("#more-sheet").addEventListener("click", (e) => {
+  const what = e.target.closest("[data-more]")?.dataset.more;
+  if (!what) return;
+  if (what === "sound") return toggleSound();
+  closeSheets();
+  if (what === "help") toggleHelp();
+  else if (what === "reset") resetView();
+  else if (what === "clear") clearScene();
+});
 
 $("#prize-btn").onclick = () => openPrizeModal();
 $("#prize-close").onclick = closePrizeModal;
@@ -621,6 +895,7 @@ addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     if (!$("#prize-modal").hidden) closePrizeModal();
     if (!$("#worlds-modal").hidden) closeWorldsModal();
+    closeSheets();
   }
 });
 
@@ -630,6 +905,12 @@ const tour = createTour({
   getState: () => ({ placingId, selectedUid, hops, count: currentItems().length }),
   targets: (id) => {
     if (id === "pick") {
+      // Phones: point at the Figurines button until the drawer is open.
+      if (isPhone() && !document.body.classList.contains("sheet-open")) {
+        const r = $("#fig-btn").getBoundingClientRect();
+        if (!r.width) return null; // a figure's menu is up: the button steps aside
+        return { x: r.left + r.width / 2, y: r.top + r.height * 0.55 };
+      }
       const card = $('.piece-card[data-piece="parish-boy"]') ?? $(".piece-card[data-piece]");
       if (!card) return null;
       card.scrollIntoView({ block: "nearest" });
@@ -660,10 +941,11 @@ const tour = createTour({
     if (id === "hop") { placingId = null; movingUid = null; selectedUid = null; renderShelf(); syncSelectionUi(); }
   },
   onDone: () => {
-    if (!diorama.tourSeen) diorama = saveDiorama({ ...diorama, tourSeen: true }, activeStore);
+    if (!diorama.tourSeen) diorama = save({ ...diorama, tourSeen: true });
   },
 });
-$("#help-btn").onclick = () => { sfx.pop(); if (tour.isActive()) tour.stop(); else tour.start(); };
+function toggleHelp() { sfx.pop(); if (tour.isActive()) tour.stop(); else tour.start(); }
+$("#help-btn").onclick = toggleHelp;
 
 // ───────── Boot ─────────
 renderTopBar();
@@ -674,6 +956,17 @@ renderShelf();
 if (!DEMO && !diorama.tourSeen && !location.hash) setTimeout(() => tour.start(), 900);
 if (location.hash === "#box") openPrizeModal();
 else if (location.hash === "#worlds") openWorldsModal();
+
+// Once his drawings are in, the next box's price (which every game's finish screen reads) counts the poses he drew.
+function refreshBoxCost() {
+  if (DEMO) return;
+  try {
+    const raw = JSON.parse(localStorage.getItem(DIORAMA_KEY) ?? "null");
+    if (!raw) return;
+    const want = lockedRewards(diorama, bases, posePrizes()).length ? nextBoxCost(diorama, bases) : 0;
+    if (raw.boxCost !== want) diorama = save(diorama);
+  } catch { /* storage blocked */ }
+}
 
 async function loadStudioScenes() {
   try {
@@ -692,7 +985,7 @@ loadStudioScenes().then(async (custom) => {
     if (DEMO) {
       const placed = { ...diorama.placed };
       for (const b of bases) placed[b.id] ??= [];
-      diorama = saveDiorama({ ...diorama, unlockedBases: bases.map((b) => b.id), placed }, activeStore);
+      diorama = save({ ...diorama, unlockedBases: bases.map((b) => b.id), placed });
     } else {
       diorama = loadDiorama(null, bases);
     }
@@ -702,13 +995,20 @@ loadStudioScenes().then(async (custom) => {
   const allSlugs = [
     ...PIECES.flatMap((p) => p.vox ?? []),
     ...bases.map((b) => b.backdropSlug).filter(Boolean),
+    // His poses: one "<body>-poses" file each, the body's own drawings, or one file per pose (docs/diorama-poses.md)
+    ...Object.entries(BODIES).flatMap(([body, b]) => [
+      `${body}-poses`, ...Object.values(b.own).flat(), ...SHEET_POSES.map((pose) => `${body}-${pose}`),
+    ]),
   ];
   const loaded = await loadModels(allSlugs);
-  if (!Object.keys(loaded).length) return;
-  models = loaded;
-  thumbs = renderThumbnails(PIECES, models);
-  renderBoard();
-  renderShelf();
+  if (Object.keys(loaded).length) {
+    models = loaded;
+    thumbs = renderThumbnails(PIECES, models);
+    renderBoard();
+    renderShelf();
+  }
+  refreshBoxCost();
+  renderTopBar();
 });
 
 window.__diorama = {

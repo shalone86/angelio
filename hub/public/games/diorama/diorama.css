@@ -138,16 +138,34 @@ button, a { font: inherit; color: inherit; }
 }
 .cam-btn:active { transform: translateY(2px); }
 
+/* The figure's menu: a short bar along the bottom of the stage. Pinned to both sides (not left: 50%), so on a phone
+   it can use the whole width and stays one or two rows instead of squeezing into a tall box over the board. */
 .sel-bar {
-  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
-  display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center;
-  max-width: min(94%, 520px); padding: 7px 12px; border-radius: 20px;
+  position: absolute; left: 8px; right: 8px; bottom: 10px; margin: 0 auto; width: fit-content;
+  display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; justify-content: center;
+  max-width: 520px; padding: 7px 12px; border-radius: 20px;
   background: rgb(255 255 255 / .96); border: 2px solid var(--gold-dark);
   box-shadow: 0 6px 18px rgb(24 49 83 / .2); z-index: 4;
 }
 .sel-bar[hidden] { display: none; }
 .sel-name { font: 800 1rem "Baloo 2", Nunito, sans-serif; padding: 0 4px; white-space: nowrap; }
-.sel-btns { display: flex; gap: 6px; }
+.sel-btns { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.sel-btns button[hidden] { display: none; }
+/* Emoji a figure can say: 12 big buttons */
+.emoji-tray { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; width: 100%; }
+.emoji-tray[hidden] { display: none; }
+.emoji-tray button {
+  min-height: 48px; border-radius: 14px; border: 1.5px solid var(--border); background: var(--soft);
+  font-size: 1.6rem; line-height: 1; cursor: pointer;
+}
+.emoji-tray button[aria-pressed="true"] { border-color: var(--teal); box-shadow: 0 0 0 3px rgb(22 163 116 / .25); }
+@media (max-width: 420px) { .emoji-tray { grid-template-columns: repeat(5, 1fr); } }
+@media (max-width: 480px) {
+  .sel-bar { padding: 6px 8px; border-radius: 16px; }
+  .sel-name { width: 100%; text-align: center; font-size: .92rem; line-height: 1.1; }
+  .sel-btns { gap: 5px; }
+  .sel-btns button { padding: 5px 8px; }
+}
 .sel-btns button {
   min-height: 38px; padding: 5px 10px; border-radius: 12px; border: 1.5px solid var(--border);
   background: var(--soft); font-weight: 800; font-size: .86rem; cursor: pointer;
@@ -307,6 +325,26 @@ button, a { font: inherit; color: inherit; }
 }
 .world-card b { font: 800 .95rem/1.15 "Baloo 2", Nunito, sans-serif; }
 .world-card small { font-size: .78rem; color: var(--muted); font-weight: 700; }
+/* Prize boxes: Mystery Box and Stage Box side by side */
+.box-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 6px 0 14px; }
+.box-card {
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 10px; min-height: 170px;
+  border-radius: 20px; border: 2px solid var(--border); background: var(--card); cursor: pointer;
+  box-shadow: 0 4px 0 var(--border); transition: transform .08s; color: inherit; font: inherit;
+}
+.box-card:active { transform: translateY(3px); box-shadow: none; }
+.box-card.ready { border-color: var(--gold-dark); box-shadow: 0 4px 0 var(--gold-dark); }
+.box-card.stage.ready { border-color: #2a6db3; box-shadow: 0 4px 0 #2a6db3; }
+.box-card[disabled] { opacity: .6; cursor: default; }
+.box-emoji { font-size: 3rem; line-height: 1.1; }
+.box-card b { font: 800 1.1rem/1.15 "Baloo 2", Nunito, sans-serif; }
+.box-card small { font-size: .8rem; color: var(--muted); font-weight: 700; }
+.box-price { margin-top: auto; padding: 4px 12px; border-radius: 99px; background: var(--soft); font-weight: 900; font-size: .9rem; }
+.box-card.ready .box-price { background: var(--gold); color: var(--on-gold); }
+.stage-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 6px 0 12px; text-align: left; }
+.stage-card[aria-pressed="true"] { border-color: var(--teal); box-shadow: 0 0 0 4px rgb(22 163 116 / .3); }
+.prize-cta[hidden] { display: none; }
+.pose-reveal { font-size: 5rem; line-height: 220px; text-align: center; }
 .rarity-tag {
   display: inline-block; padding: 3px 12px; border-radius: 99px; font-weight: 900; font-size: .82rem;
   letter-spacing: .04em; background: #e8fbf4; color: #0c6b49;
@@ -365,6 +403,8 @@ button, a { font: inherit; color: inherit; }
   .rarity-tag.rare { background: #4f3a0c; color: #ffe07d; }
   .world-card.locked { opacity: .92; background: #16243b; }
   .world-chip { background: rgb(15 28 51 / .88); color: #eaf3ff; }
+  .emoji-tray button { background: #253a5c; }
+  .box-price { background: #253a5c; color: #eaf3ff; }
 }
 @media (prefers-reduced-motion: reduce) {
   .prize-top-btn.ready, .sunburst, .gift-crate { animation: none; }
@@ -402,3 +442,127 @@ button, a { font: inherit; color: inherit; }
 .count-bubble.pop { animation: countPop .5s cubic-bezier(.3, 1.6, .5, 1); }
 @keyframes countPop { 0% { transform: translateX(-50%) scale(.3); opacity: 0; } 100% { transform: translateX(-50%) scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .count-bubble.pop { animation: none; } }
+
+/* ── Phones: the "Corners" layout (Dec 2026) ──
+   The scene fills the screen. Back and the world sit top left, bells and More top right, one big Figurines
+   button at the bottom; the shelf and the small buttons (help, sound, reset view, clear) live in drawers.
+   A screen counts as a phone under 600px wide standing up, or under 500px tall lying down. Every tablet is
+   bigger both ways (an iPad mini is 744 wide standing, about 690 tall lying down), so tablets and computers keep
+   the layout above. PHONE_QUERY in app.js is the same query; hub/test/diorama-phone.test.js checks both. */
+:root { --float: rgb(255 255 255 / .94); }
+@media (prefers-color-scheme: dark) { :root { --float: rgb(28 43 69 / .94); } }
+.world-pill, .more-btn, .fig-btn, .sheet-grab, .sheet-close, .sheet-scrim, .more-sheet, .sel-done { display: none; }
+
+@media (max-width: 599px), (max-height: 499px) {
+  /* The corners float over the scene */
+  .dio-top {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 12; flex-wrap: nowrap; gap: 8px;
+    background: none; border: 0; pointer-events: none;
+    padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left));
+  }
+  .dio-top > * { pointer-events: auto; }
+  .world-bar, #help-btn, #sound-btn, .cam-ctrls, .clear-btn, .back-word { display: none; }
+  .back-btn, .more-btn {
+    flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; min-width: 0; min-height: 0;
+    padding: 0; border-radius: 50%; border: 1.5px solid var(--border); background: var(--float);
+    font-size: 1.3rem; font-weight: 900; line-height: 1; box-shadow: 0 3px 10px rgb(24 49 83 / .22);
+  }
+  .world-pill {
+    display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 46vw; height: 44px; padding: 0 14px;
+    border-radius: 99px; border: 1.5px solid var(--border); background: var(--float); color: var(--ink); cursor: pointer;
+    font: 800 .95rem "Baloo 2", Nunito, sans-serif; box-shadow: 0 3px 10px rgb(24 49 83 / .22);
+  }
+  #world-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .top-actions { flex: none; gap: 8px; }
+  .prize-top-btn {
+    min-height: 44px; padding: 3px 5px 3px 11px; gap: 6px; font-size: .9rem;
+    box-shadow: 0 3px 10px rgb(24 49 83 / .22);
+  }
+  .prize-chip { padding: 3px 8px; font-size: .8rem; }
+  .demo-bar { order: 2; font-size: .72rem; padding: 3px 8px max(3px, env(safe-area-inset-bottom)); }
+
+  /* The scene takes the whole screen */
+  .dio-main { display: block; position: relative; }
+  .dio-stage { position: absolute; inset: 0; }
+
+  /* The green hint shows only while placing or moving, under the top corners */
+  .hint-pill { display: none; }
+  .hint-pill.active-mode {
+    display: inline-flex; left: 50%; right: auto; top: calc(max(10px, env(safe-area-inset-top)) + 54px);
+    transform: translateX(-50%); width: max-content; max-width: calc(100% - 20px); z-index: 5;
+  }
+
+  /* One big Figurines button; it steps aside while placing or while a figure's menu is up */
+  .fig-btn {
+    display: inline-flex; align-items: center; gap: 8px; position: absolute; left: 50%; z-index: 4;
+    bottom: max(16px, calc(env(safe-area-inset-bottom) + 8px)); transform: translateX(-50%);
+    min-height: 56px; padding: 0 26px; border-radius: 99px; border: 0; cursor: pointer; white-space: nowrap;
+    background: var(--gold); color: var(--on-gold); font: 800 1.2rem "Baloo 2", Nunito, sans-serif;
+    box-shadow: 0 4px 0 var(--gold-dark), 0 8px 18px rgb(24 49 83 / .28);
+  }
+  .fig-btn:active { transform: translate(-50%, 3px); box-shadow: 0 1px 0 var(--gold-dark); }
+  .hint-pill.active-mode ~ .fig-btn, .sel-bar:not([hidden]) ~ .fig-btn { display: none; }
+  .sel-bar { bottom: max(10px, env(safe-area-inset-bottom)); }
+  .sel-done { display: inline-block; }
+
+  /* Drawers: the figurines shelf and More slide up from the bottom */
+  .dio-shelf, .more-sheet {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; border: 0; background: var(--card);
+    border-radius: 22px 22px 0 0; box-shadow: 0 -8px 24px rgb(0 0 0 / .25);
+    transform: translateY(105%); visibility: hidden; transition: transform .25s ease, visibility 0s linear .25s;
+  }
+  .dio-shelf { height: 68vh; height: 68dvh; }
+  .more-sheet { display: flex; flex-direction: column; max-height: 80vh; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .sheet-open .dio-shelf, .more-open .more-sheet { transform: none; visibility: visible; transition: transform .25s ease; }
+  .sheet-scrim {
+    display: block; position: fixed; inset: 0; z-index: 25; background: rgb(15 26 48 / .38);
+    opacity: 0; visibility: hidden; transition: opacity .2s, visibility 0s linear .2s;
+  }
+  .sheet-open .sheet-scrim, .more-open .sheet-scrim { opacity: 1; visibility: visible; transition: opacity .2s; }
+  .sheet-grab { display: block; flex: none; width: 44px; height: 5px; border-radius: 9px; background: var(--border); margin: 8px auto 0; }
+  /* Swipe a drawer down to close it (swipe.js); the list scrolls back to its top first */
+  .shelf-grid, .more-list { overscroll-behavior: contain; }
+  .shelf-head { padding: 8px 12px 6px 16px; }
+  .sheet-close {
+    display: inline-grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%;
+    border: 1.5px solid var(--border); background: var(--soft); font-weight: 900; font-size: 1rem; cursor: pointer;
+  }
+  .more-list { display: grid; gap: 8px; padding: 4px 12px 8px; overflow-y: auto; }
+  .more-list button {
+    display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 16px; border-radius: 14px;
+    border: 1.5px solid var(--border); background: var(--soft); font-weight: 800; font-size: 1.05rem; text-align: left; cursor: pointer;
+  }
+
+  /* How to play: the bubble keeps clear of whatever the hand points at */
+  .tour-bubble { bottom: calc(max(16px, env(safe-area-inset-bottom) + 8px) + 68px); }
+  .hint-pill.active-mode ~ .tour-bubble { bottom: max(12px, env(safe-area-inset-bottom)); }
+  .sheet-open .tour-bubble, .sel-bar:not([hidden]) ~ .tour-bubble {
+    top: calc(max(10px, env(safe-area-inset-top)) + 56px); bottom: auto;
+  }
+}
+/* Small phones: the bells count steps aside (the box chip still shows it) */
+@media (max-width: 389px) {
+  #top-bells { display: none; }
+  .prize-top-btn { padding-left: 5px; }
+}
+/* Phones lying down: drawers come in from the right, everything sits lower and tighter */
+@media (max-height: 499px) and (orientation: landscape) {
+  .dio-shelf, .more-sheet {
+    top: 0; left: auto; width: min(50%, 440px); height: auto; max-height: none; border-radius: 22px 0 0 22px;
+    transform: translateX(105%); padding-top: env(safe-area-inset-top); padding-right: env(safe-area-inset-right);
+  }
+  .more-sheet { width: min(44%, 340px); }
+  .sheet-grab { display: none; }
+  .fig-btn { min-height: 50px; bottom: max(10px, env(safe-area-inset-bottom)); }
+  .sel-bar { padding: 5px 8px; }
+  .sel-name { display: none; }
+  .sel-btns button { min-height: 36px; }
+  .emoji-tray button { min-height: 40px; font-size: 1.4rem; }
+  .tour-bubble {
+    left: max(10px, env(safe-area-inset-left)); transform: none; width: min(34%, 300px);
+    bottom: max(10px, env(safe-area-inset-bottom)); padding: 8px 10px;
+  }
+  .sheet-open .tour-bubble { top: auto; bottom: max(10px, env(safe-area-inset-bottom)); }
+  .tour-text { font-size: .95rem; }
+  .tour-btns button { min-height: 42px; min-width: 72px; }
+}

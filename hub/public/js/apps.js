@@ -94,15 +94,14 @@ export const APP_LIST = [
     say: "Procession. Run ahead of the parish procession to fix potholes, light street lamps, and steer the parish safely down the road.",
   },
   {
+    name: "Bell Tower", path: "belltower", subject: "games", grades: "All ages", emoji: "🔔",
+    blurb: "Ring real hymns on the church bells",
+    say: "Bell Tower. Copy the bells, ring real hymns on the ropes, then read them off the staff, floor by floor up the tower.",
+  },
+  {
     name: "Parish Kitchen", path: "kitchen", subject: "games", grades: "All ages", emoji: "🍳",
     blurb: "Prep & cook saint-inspired feast meals",
     say: "Parish Kitchen. Tap ingredients, chop, measure, cook, and serve warm meals inspired by the saints.",
-  },
-  // Coming soon (final game of the 8-game set in ROADMAP.md)
-  {
-    name: "Bell Tower", subject: "games", grades: "All ages", emoji: "🔔",
-    blurb: "Ring the church bells on the beat",
-    say: "Bell Tower. Coming soon: swing and ring the parish bells on the beat for Sunday Mass and feasts.",
   },
   { name: "Catholic History", subject: "history", grades: "All ages", emoji: "⛪", blurb: "Saints, the early Church and the great moments, on drag-and-drop timelines." },
 ];

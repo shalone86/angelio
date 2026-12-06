@@ -12,6 +12,7 @@ import { COURSE_SCENE_ITEMS } from "./course-scenes.js";
 import { JESSE_ITEMS } from "./jesse-models.js";
 import { CAST_ITEMS } from "./jesse-scenes.js";
 import { FOOD_CATALOG } from "./food-voxels.js";
+import { BODIES, POSE_FRAMES } from "../games/diorama/poses.js";
 
 export const CODES = "0123456789abcdefghijklmnopqrstuvwxyz";
 export const artSlug = (name) => String(name ?? "").toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
@@ -119,7 +120,7 @@ export const CHECKLISTS = [
       { slug: "church-roman-altar", label: "Altar", size: [32, 16], note: "With its front cloth. " + SEASON },
       { slug: "church-roman-tabernacle", label: "Tabernacle", size: [16, 16], note: "With its veil. " + SEASON },
       { slug: "church-votive-rack", label: "Votive rack", size: [32, 16], note: "The stand only, with empty spots; each candle is its own drawing (next)." },
-      { slug: "church-votive-candle", label: "Votive candle", size: [8, 8], note: "Frame 1 out, the other frames lit and flickering. Paint the glass pink: the game colors it for each prayer." },
+      { slug: "church-votive-candle", label: "Votive candle", size: [8, 8], download: "item:votive", note: "Frame 1 out, the other frames lit and flickering. Paint the glass pink: the game colors it for each prayer. Also carried in the Voxel Diorama." },
       { slug: "church-window", label: "Window", size: [16, 32], note: "Stained glass. Both churches can use it." },
       { slug: "church-door", label: "Door", size: [16, 32], note: "Frame 1 shut, frame 2 open (the drafts come in)." },
       { slug: "church-pew", label: "Pew", size: [32, 16], note: "Seen from the front or the side, your pick." },
@@ -138,7 +139,7 @@ export const CHECKLISTS = [
       { slug: "church-byz-iconostasis-right", label: "Iconostasis, right", size: [32, 32] },
       { slug: "church-byz-tetrapod", label: "Tetrapod", size: [16, 16], note: "With its cloth and an icon. " + SEASON },
       { slug: "church-byz-taper-stand", label: "Taper stand", size: [32, 16], note: "The tray of sand, empty; each taper is its own drawing (next)." },
-      { slug: "church-byz-taper", label: "Beeswax taper", size: [8, 16], note: "Thin and tall. Frame 1 out, the other frames lit." },
+      { slug: "church-byz-taper", label: "Beeswax taper", size: [8, 16], download: "item:taper", note: "Thin and tall. Frame 1 out, the other frames lit. Also carried in the Voxel Diorama." },
       { slug: "church-byz-lampada", label: "Lampada", size: [8, 16], note: "Hanging oil lamp. Paint the glass pink: the game colors it for each prayer and season." },
     ],
   },
@@ -336,7 +337,7 @@ export const CHECKLISTS = [
       { slug: "garden-pear-tree", label: "Pear tree", size: [16, 24] },
       { slug: "garden-herb-basil", label: "Basil planter", size: [8, 8] },
       { slug: "garden-herb-mint", label: "Mint planter", size: [8, 8] },
-      { slug: "garden-basket", label: "Harvest basket", size: [8, 8], note: "Carried by the courier monk." },
+      { slug: "garden-basket", label: "Harvest basket", size: [8, 8], download: "item:basket", note: "Carried by the courier monk, and by anyone in the Voxel Diorama." },
       { slug: "garden-foodbank", label: "Food bank cart", size: [24, 16], note: "Striped awning wagon on the right side of the path." },
     ],
   },
@@ -366,7 +367,17 @@ export const CHECKLISTS = [
     items: [
       { slug: "diorama-pine", label: "Evergreen pine tree", size: [16, 24], note: "Starter nature tree in the Voxel Diorama." },
       { slug: "diorama-flowers", label: "Flower bed planter", size: [16, 8], note: "Colorful voxel planter for gardens & courtyards." },
+      { slug: "diorama-bouquet", label: "Flowers to carry", size: [8, 8], download: "item:bouquet", note: "A bunch of flowers anyone can hold. I made one; yours replaces it." },
+      { slug: "diorama-bread", label: "Loaf of bread", size: [8, 8], download: "item:bread", note: "Anyone can hold it. I made one; yours replaces it." },
+      { slug: "diorama-cross", label: "Processional cross", size: [8, 24], download: "item:cross", note: "Only servers and priests carry it. Tall, on a pole. I made one; yours replaces it." },
+      { slug: "diorama-censer", label: "Censer", size: [8, 16], download: "item:censer", note: "Only servers and priests carry it. One #CCFFFF voxel is where the smoke comes out. I made one; yours replaces it." },
+      { slug: "diorama-ripidion", label: "Ripidion (liturgical fan)", size: [8, 24], download: "item:ripidion", note: "Only servers and priests carry it. A round golden fan on a pole. I made one; yours replaces it." },
     ],
+  },
+  {
+    id: "diorama-poses", title: "Voxel Diorama: poses", game: "Voxel Diorama",
+    note: `One .vox file for each body, with every pose as a frame, always in this order: ${Object.entries(POSE_FRAMES).map(([pose, f]) => `${pose} ${f.map((i) => i + 1).join(" and ")}`).join(", ")}. Draw them over time: a frame that is empty or looks just like the frame before it counts as not drawn yet, and the game keeps today's look for it. In the hold frame, paint one voxel #00FF00 where the hand holds things (the game doesn't draw it). A pose works for every outfit on that body. Start with wave, reach and peek. Guide: docs/diorama-poses.md.`,
+    items: Object.entries(BODIES).map(([body, b]) => ({ slug: `${body}-poses`, label: `Poses: the ${b.name}`, size: [8, 8], note: `All of the ${b.name}'s poses as frames, in the order above.` })),
   },
   {
     id: "watch-course-scenes", title: "Watch & Sing course scenes", game: "Watch & Sing",
@@ -425,6 +436,30 @@ export const CHECKLISTS = [
       download: `food:${f.id}`,
       note: f.note,
     })),
+  },
+  {
+    id: "bell-tower-ringers", title: "Bell Tower: the ringers", game: "Bell Tower",
+    note: "Who rings the bells with you, shown in the corner while you ring and on the home page. Idle only, facing front. St. Cecilia, St. Clare, St. Benedict and St. John Chrysostom ring here too: draw them on the Saints Match lists and they show in both games. Until you upload one, the game shows a stand-in made from your monk, nun or priest model.",
+    items: [
+      p("bell-ringer-brother-idle", "Brother Ringer", "A monk in a brown habit with a bell rope in his hands. Rings from the start."),
+      p("bell-ringer-sister-idle", "Sister Ringer", "A sister in a dark habit with a white cord, holding a handbell. Rings from the start."),
+      p("saint-dunstan-idle", "St. Dunstan", "Bishop of Canterbury and patron of bell ringers: a bishop's cope and mitre, holding a small bell."),
+      p("saint-hildegard-idle", "St. Hildegard", "Abbess and composer: a black habit, white veil, holding a sheet of music."),
+    ],
+  },
+  {
+    id: "bell-tower-props", title: "Bell Tower: towers and props", game: "Bell Tower",
+    note: "Everything around the ringers, made in code: four towers (one for each kind of floor), the bells, the doves, the wooden board and the houses of the town. Download mine, change it in MagicaVoxel and upload it with the same name: your bell, dove, board and house go into the game right away. The towers stretch to fit each phone and tablet, so an uploaded tower isn't used in the game yet; download them to try your ringers beside them.",
+    items: [
+      { slug: "bell-tower-spire", label: "Stone spire", size: [16, 32], download: "belltower:spire", note: "The main tower for the early floors: stone, a pointed spire with four little pinnacles, a gold cross." },
+      { slug: "bell-tower-clock", label: "Clock tower", size: [16, 32], download: "belltower:clock", note: "The Carillon floor: brick, a green pyramid roof, the clock above the window and the bells hanging in the window." },
+      { slug: "bell-tower-eastern", label: "Eastern belfry", size: [16, 32], download: "belltower:eastern", note: "The Eastern floor: white plaster, round arches, a blue onion dome and a three-bar cross." },
+      { slug: "bell-tower-night", label: "Night tower", size: [16, 32], download: "belltower:night", note: "Christmas and evenings (7 pm to 6 am): sandstone, a stepped gable with a round window that lights up." },
+      { slug: "bell-tower-bell", label: "Bell", size: [8, 8], download: "belltower:bell", note: "Every bell in the game. Paint the band pink (#FF00FF): the game colors it for each note. Hung from the top middle and sized to each bell." },
+      { slug: "bell-tower-dove", label: "Dove", size: [8, 8], download: "belltower:dove", note: "Facing right. Flies over the town, and up from the belfry when a family comes to church." },
+      { slug: "bell-tower-board", label: "Wooden board (semantron)", size: [16, 8], download: "belltower:board", note: "The Eastern floor's board, struck with a mallet. Hangs from its middle, long side left to right." },
+      { slug: "bell-tower-house", label: "Town house", size: [8, 8], download: "belltower:house", note: "One house, used all over the town at the tower's foot (sized to each spot). Its windows don't light up the way mine do." },
+    ],
   },
 ];
 

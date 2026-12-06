@@ -2,13 +2,15 @@
 // Pure ES module with injectable `store` (localStorage-compatible) so unit tests run cleanly in Node.
 
 import { bellsSpend, deviceId } from "../../js/sync-merge.js";
-import { GRID, BOX_COST, boxCostFor, BASES, PIECES, STARTER_IDS, pieceById, baseById } from "./catalog.js";
+import { GRID, STAGE_BOX_COST, boxCostFor, BASES, PIECES, STARTER_IDS, pieceById, baseById } from "./catalog.js";
+import { canStack, canHold, emojiWord, canTalk, herdsOf } from "./rules.js";
+import { BODIES, isPoseName } from "./poses.js";
 
 export const BELLS_KEY = "angelio:bells";
 export const DIORAMA_KEY = "angelio:diorama";
 
 const PIECE_WEIGHT = { common: 4, special: 3, rare: 2 };
-const BASE_WEIGHT = { common: 4, special: 4, rare: 3 };
+const POSE_WEIGHT = 3;
 const clampInt = (v) => (Number.isFinite(Number(v)) ? Math.max(0, Math.floor(Number(v))) : 0);
 const getStore = (store) => store ?? (typeof localStorage !== "undefined" ? localStorage : null);
 const starterBases = (bases) => {
@@ -51,11 +53,75 @@ export function defaultDiorama(bases = BASES) {
     unlockedBases,
     welcomeClaimed: false,
     opened: 0,
+    ...emptyExtras(),
     tourSeen: false,
     base: start,
     views: { [start]: 1 },
     placed,
   };
+}
+
+/** Fields added in Dec 2026 (Stage Box, ribbon boxes, poses). Older saves get these defaults. */
+function emptyExtras() {
+  return { stageBoxes: 0, freeBoxes: 0, freeOpened: 0, ribbons: [], poses: {}, stageOffer: [] };
+}
+function cleanExtras(raw, bases) {
+  const out = emptyExtras();
+  out.stageBoxes = clampInt(raw?.stageBoxes);
+  out.freeBoxes = Math.min(20, clampInt(raw?.freeBoxes));
+  out.freeOpened = clampInt(raw?.freeOpened);
+  if (Array.isArray(raw?.ribbons)) out.ribbons = [...new Set(raw.ribbons.filter((k) => typeof k === "string" && /^[a-z]{2,12}$/.test(k)))];
+  if (raw?.poses && typeof raw.poses === "object") {
+    for (const [body, list] of Object.entries(raw.poses)) {
+      if (!BODIES[body] || !Array.isArray(list)) continue;
+      const ok = [...new Set(list.filter(isPoseName))];
+      if (ok.length) out.poses[body] = ok;
+    }
+  }
+  if (Array.isArray(raw?.stageOffer)) out.stageOffer = raw.stageOffer.filter((id) => baseById(id, bases)).slice(0, 3);
+  return out;
+}
+
+const validTile = (gx, gz) => Number.isInteger(gx) && Number.isInteger(gz) && gx >= 0 && gx < GRID && gz >= 0 && gz < GRID;
+const cleanRot = (r) => (((Math.floor(Number(r) || 0)) % 4) + 4) % 4;
+
+/** One stage's saved figures, cleaned: one on the floor of each square and at most one on top of it (when the rules
+ *  allow), held items and poses only when allowed, and emoji only from the bubble list. Anything odd is dropped. */
+function cleanPlaced(list, owns, seenUids, baseId) {
+  const rows = [];
+  for (const item of list) {
+    if (!item || typeof item !== "object" || !owns(item.id)) continue;
+    const gx = Number(item.gx), gz = Number(item.gz);
+    if (!validTile(gx, gz)) continue;
+    rows.push({ item, gx, gz, key: `${gx},${gz}`, oldUid: String(item.uid || "").trim() });
+  }
+  const floorAt = new Map(); // square -> floor row
+  for (const r of rows) if (!r.item.on && !floorAt.has(r.key)) floorAt.set(r.key, r);
+  const topAt = new Map();
+  for (const r of rows) {
+    const f = floorAt.get(r.key);
+    if (!r.item.on || !f || topAt.has(r.key) || r.item.on !== f.oldUid || !f.oldUid) continue;
+    if (canStack(f.item.id, r.item.id).ok) topAt.set(r.key, r);
+  }
+  for (const r of rows) {
+    // What it stood on is gone: it stands on the floor of that square, if the square is free.
+    if (r.item.on && topAt.get(r.key) !== r && !floorAt.has(r.key)) floorAt.set(r.key, r);
+  }
+  const out = [];
+  const newUid = new Map();
+  for (const r of [...floorAt.values(), ...topAt.values()]) {
+    let uid = r.oldUid;
+    if (!uid || seenUids.has(uid)) uid = `p-${baseId[0]}-${r.gx}-${r.gz}-${seenUids.size + 1}`;
+    seenUids.add(uid);
+    newUid.set(r, uid);
+    const clean = { uid, id: r.item.id, gx: r.gx, gz: r.gz, rot: cleanRot(r.item.rot) };
+    if (topAt.get(r.key) === r) clean.on = newUid.get(floorAt.get(r.key));
+    if (r.item.hold && owns(r.item.hold) && canHold(r.item.id, r.item.hold).ok) clean.hold = r.item.hold;
+    if (isPoseName(r.item.pose)) clean.pose = r.item.pose;
+    if (emojiWord(r.item.say) && canTalk(r.item.id)) clean.say = r.item.say;
+    out.push(clean);
+  }
+  return out;
 }
 
 export function loadDiorama(store = null, bases = BASES) {
@@ -86,24 +152,11 @@ export function loadDiorama(store = null, bases = BASES) {
 
   const placed = {};
   const seenUids = new Set();
+  const owns = (id) => unlockedSet.has(id) && !!pieceById(id);
 
   for (const b of bases) {
     const list = Array.isArray(raw.placed?.[b.id]) ? raw.placed[b.id] : [];
-    const seenTiles = new Set();
-    placed[b.id] = [];
-    for (const item of list) {
-      if (!item || typeof item !== "object" || !unlockedSet.has(item.id)) continue;
-      const gx = Number(item.gx), gz = Number(item.gz);
-      if (!Number.isInteger(gx) || !Number.isInteger(gz) || gx < 0 || gx >= GRID || gz < 0 || gz >= GRID) continue;
-      const tk = `${gx},${gz}`;
-      if (seenTiles.has(tk)) continue;
-      seenTiles.add(tk);
-      let uid = String(item.uid || "").trim();
-      if (!uid || seenUids.has(uid)) uid = `p-${b.id[0]}-${gx}-${gz}-${seenUids.size + 1}`;
-      seenUids.add(uid);
-      const rot = (((Number(item.rot) || 0) % 4) + 4) % 4;
-      placed[b.id].push({ uid, id: item.id, gx, gz, rot: Math.floor(rot) });
-    }
+    placed[b.id] = cleanPlaced(list, owns, seenUids, b.id);
   }
   // Preserve placed items for any saved custom Studio base temporarily absent (e.g. offline first load)
   if (raw.placed && typeof raw.placed === "object") {
@@ -128,6 +181,7 @@ export function loadDiorama(store = null, bases = BASES) {
     unlockedBases: [...unlockedBaseSet],
     welcomeClaimed: !!raw.welcomeClaimed,
     opened: clampInt(raw.opened),
+    ...cleanExtras(raw, bases),
     tourSeen: raw.tourSeen === undefined ? !!raw.welcomeClaimed : !!raw.tourSeen,
     base,
     views,
@@ -135,10 +189,13 @@ export function loadDiorama(store = null, bases = BASES) {
   };
 }
 
-export function saveDiorama(state, store = null) {
+/** Save, with `boxCost` (the next Mystery Box's price, or 0 once every prize is out) so every game's finish screen
+ *  (kit/stickers.js prizeBoxStatus) shows the same price the diorama charges. */
+export function saveDiorama(state, store = null, { bases = BASES, poseRewards = [] } = {}) {
   const s = getStore(store);
-  try { s?.setItem(DIORAMA_KEY, JSON.stringify(state)); } catch { /* storage blocked */ }
-  return state;
+  const out = { ...state, boxCost: lockedRewards(state, bases, poseRewards).length ? nextBoxCost(state, bases) : 0 };
+  try { s?.setItem(DIORAMA_KEY, JSON.stringify(out)); } catch { /* storage blocked */ }
+  return out;
 }
 
 export const lockedPieces = (state) => {
@@ -151,27 +208,38 @@ export const lockedBases = (state, bases = BASES) => {
   return bases.filter((b) => !owned.has(b.id));
 };
 
-export const lockedRewards = (state, bases = BASES) => [
-  ...lockedPieces(state).map((p) => ({ kind: "piece", item: p, weight: PIECE_WEIGHT[p.rarity] ?? 2 })),
-  ...lockedBases(state, bases).map((b) => ({ kind: "base", item: b, weight: BASE_WEIGHT[b.rarity] ?? 3 })),
-];
+/** What a Mystery Box can hold. Figures by rarity; each locked stage counts half as much as an average locked figure
+ *  (the Stage Box is the sure way to a stage); poses he has drawn for bodies she owns (`poseRewards`, from poses.js). */
+export function lockedRewards(state, bases = BASES, poseRewards = []) {
+  const pieces = lockedPieces(state).map((p) => ({ kind: "piece", item: p, weight: PIECE_WEIGHT[p.rarity] ?? 2 }));
+  const avg = pieces.length ? pieces.reduce((n, r) => n + r.weight, 0) / pieces.length : 3;
+  return [
+    ...pieces,
+    ...lockedBases(state, bases).map((b) => ({ kind: "base", item: b, weight: avg / 2 })),
+    ...(poseRewards ?? []).map((p) => ({ kind: "pose", item: p, weight: POSE_WEIGHT })),
+  ];
+}
 
-/** Paid boxes this kid has opened. Stored as `opened`, but never less than what the unlocks prove (extras unlocked minus the welcome box),
- * so a save that lost the number, or a synced newer-wins copy from another device, still prices the next box sensibly. */
+/** Paid Mystery Boxes this kid has opened. Stored as `opened`, but never less than what the unlocks prove (extras
+ * unlocked, minus the welcome box, Stage Boxes and free ribbon boxes), so a save that lost the number, or a synced
+ * newer-wins copy from another device, still prices the next box sensibly. */
 export function boxesOpened(state, bases = BASES) {
   const extraPieces = (state?.unlocked ?? []).filter((id) => !STARTER_IDS.includes(id)).length;
   const starters = new Set(starterBases(bases));
   const extraBases = (state?.unlockedBases ?? []).filter((id) => !starters.has(id)).length;
-  const proven = Math.max(0, extraPieces + extraBases - (state?.welcomeClaimed ? 1 : 0));
+  const wonPoses = Object.values(state?.poses ?? {}).reduce((n, l) => n + (Array.isArray(l) ? l.length : 0), 0);
+  const notPaid = (state?.welcomeClaimed ? 1 : 0) + clampInt(state?.stageBoxes) + clampInt(state?.freeOpened);
+  const proven = Math.max(0, extraPieces + extraBases + wonPoses - notPaid);
   return Math.max(clampInt(state?.opened), proven);
 }
 export const nextBoxCost = (state, bases = BASES) => boxCostFor(boxesOpened(state, bases));
 
-export function canOpenBox(bellsState, dioramaState, bases = BASES) {
-  const rewards = lockedRewards(dioramaState, bases);
+export function canOpenBox(bellsState, dioramaState, bases = BASES, { poseRewards = [] } = {}) {
+  const rewards = lockedRewards(dioramaState, bases, poseRewards);
   const cost = nextBoxCost(dioramaState, bases);
   if (!rewards.length) return { ok: false, free: false, cost, remaining: 0, need: 0, reason: "complete" };
   if (!dioramaState?.welcomeClaimed) return { ok: true, free: true, cost: 0, remaining: rewards.length, need: 0, reason: "welcome" };
+  if (clampInt(dioramaState?.freeBoxes) > 0) return { ok: true, free: true, cost: 0, remaining: rewards.length, need: 0, reason: "ribbon" };
   const bells = clampInt(bellsState?.bells);
   if (bells >= cost) return { ok: true, free: false, cost, remaining: rewards.length, need: 0, reason: "bells" };
   return { ok: false, free: false, cost, remaining: rewards.length, need: cost - bells, reason: "need-bells" };
@@ -186,11 +254,29 @@ const clonePlaced = (placed, bases = BASES) => {
   return out;
 };
 
-export function openPrizeBox(bellsState, dioramaState, rng = Math.random, bases = BASES) {
-  const check = canOpenBox(bellsState, dioramaState, bases);
+const keepBells = (b) => ({ bells: clampInt(b?.bells), earned: clampInt(b?.earned), spent: clampInt(b?.spent), ...(b?.l ? { l: b.l } : {}) });
+const nextState = (d, bases, patch) => ({
+  ...d,
+  version: 2,
+  unlocked: [...(d.unlocked ?? STARTER_IDS)],
+  unlockedBases: [...(d.unlockedBases ?? starterBases(bases))],
+  ...emptyExtras(),
+  stageBoxes: clampInt(d.stageBoxes), freeBoxes: clampInt(d.freeBoxes), freeOpened: clampInt(d.freeOpened),
+  ribbons: [...(d.ribbons ?? [])],
+  poses: Object.fromEntries(Object.entries(d.poses ?? {}).map(([k, v]) => [k, [...v]])),
+  stageOffer: [...(d.stageOffer ?? [])],
+  views: { ...(d.views ?? {}) },
+  placed: clonePlaced(d.placed, bases),
+  ...patch,
+});
+
+/** Open a Mystery Box: free (welcome or ribbon) or for bells. The welcome box always gives a figure. */
+export function openPrizeBox(bellsState, dioramaState, rng = Math.random, bases = BASES, { poseRewards = [] } = {}) {
+  const check = canOpenBox(bellsState, dioramaState, bases, { poseRewards });
   if (!check.ok) return { ok: false, reason: check.reason, need: check.need };
 
-  const rewards = lockedRewards(dioramaState, bases);
+  let rewards = lockedRewards(dioramaState, bases, poseRewards);
+  if (check.reason === "welcome" && rewards.some((r) => r.kind === "piece")) rewards = rewards.filter((r) => r.kind === "piece");
   const total = rewards.reduce((sum, r) => sum + r.weight, 0);
   let roll = Math.max(0, Math.min(0.999999999, Number(rng()))) * total;
   let picked = rewards[rewards.length - 1];
@@ -199,102 +285,256 @@ export function openPrizeBox(bellsState, dioramaState, rng = Math.random, bases 
     if (roll <= 0) { picked = r; break; }
   }
 
-  const nextBells = check.free
-    ? { bells: clampInt(bellsState?.bells), earned: clampInt(bellsState?.earned), spent: clampInt(bellsState?.spent), ...(bellsState?.l ? { l: bellsState.l } : {}) }
-    : bellsSpend(bellsState, deviceId(), check.cost); // keeps this device's ledger (kit/sync-merge.js) so sync can't lose or double the spend
-
-  const placed = clonePlaced(dioramaState.placed, bases);
-  const nextUnlocked = [...(dioramaState.unlocked ?? STARTER_IDS)];
-  const nextBases = [...(dioramaState.unlockedBases ?? starterBases(bases))];
+  const nextBells = check.free ? keepBells(bellsState) : bellsSpend(bellsState, deviceId(), check.cost); // keeps this device's ledger (kit/sync-merge.js) so sync can't lose or double the spend
+  const opened = boxesOpened(dioramaState, bases);
+  const d = nextState(dioramaState, bases, {
+    welcomeClaimed: true,
+    opened: check.free ? opened : opened + 1,
+  });
+  if (check.reason === "ribbon") { d.freeBoxes = Math.max(0, d.freeBoxes - 1); d.freeOpened += 1; }
 
   if (picked.kind === "base") {
-    if (!nextBases.includes(picked.item.id)) nextBases.push(picked.item.id);
-    placed[picked.item.id] ??= [];
-  } else {
-    if (!nextUnlocked.includes(picked.item.id)) nextUnlocked.push(picked.item.id);
-  }
-
-  const nextDiorama = {
-    version: 2,
-    unlocked: nextUnlocked,
-    unlockedBases: nextBases,
-    welcomeClaimed: true,
-    opened: check.free ? boxesOpened(dioramaState, bases) : boxesOpened(dioramaState, bases) + 1,
-    tourSeen: !!dioramaState.tourSeen,
-    base: dioramaState.base,
-    views: { ...(dioramaState.views ?? {}) },
-    placed,
-  };
+    if (!d.unlockedBases.includes(picked.item.id)) d.unlockedBases.push(picked.item.id);
+    d.placed[picked.item.id] ??= [];
+    d.stageOffer = d.stageOffer.filter((id) => id !== picked.item.id);
+  } else if (picked.kind === "pose") {
+    const { body, pose } = picked.item;
+    d.poses[body] = [...new Set([...(d.poses[body] ?? []), pose])];
+  } else if (!d.unlocked.includes(picked.item.id)) d.unlocked.push(picked.item.id);
 
   return {
     ok: true,
     kind: picked.kind,
-    ...(picked.kind === "base" ? { base: picked.item } : { piece: picked.item }),
+    ...(picked.kind === "base" ? { base: picked.item } : picked.kind === "pose" ? { pose: picked.item } : { piece: picked.item }),
     free: check.free,
+    reason: check.reason,
     bells: nextBells,
-    diorama: nextDiorama,
+    diorama: d,
     remaining: rewards.length - 1,
   };
 }
 
-const validTile = (gx, gz) => Number.isInteger(gx) && Number.isInteger(gz) && gx >= 0 && gx < GRID && gz >= 0 && gz < GRID;
+// ── Stage Box: 120 bells, she picks 1 of 3 locked stages ──
+export function canOpenStageBox(bellsState, dioramaState, bases = BASES) {
+  const left = lockedBases(dioramaState, bases).length;
+  const cost = STAGE_BOX_COST;
+  if (!left) return { ok: false, cost, need: 0, left, reason: "complete" };
+  if (!dioramaState?.welcomeClaimed) return { ok: false, cost, need: 0, left, reason: "welcome-first" };
+  const bells = clampInt(bellsState?.bells);
+  if (bells >= cost) return { ok: true, cost, need: 0, left, reason: "bells" };
+  return { ok: false, cost, need: cost - bells, left, reason: "need-bells" };
+}
+
+/** The 3 stages (fewer near the end) a Stage Box offers. The offer is saved, so closing and reopening the box shows
+ *  the same three until she picks. Returns { offer: [stage ids], diorama }. */
+export function stageChoices(dioramaState, bases = BASES, rng = Math.random) {
+  const locked = lockedBases(dioramaState, bases).map((b) => b.id);
+  const want = Math.min(3, locked.length);
+  const kept = (dioramaState?.stageOffer ?? []).filter((id) => locked.includes(id));
+  if (kept.length === want && want > 0) return { offer: kept, diorama: dioramaState };
+  const pool = locked.filter((id) => !kept.includes(id));
+  const offer = [...kept];
+  while (offer.length < want && pool.length) offer.push(pool.splice(Math.floor(Math.max(0, Math.min(0.999999, Number(rng()))) * pool.length), 1)[0]);
+  return { offer, diorama: { ...dioramaState, stageOffer: offer } };
+}
+
+export function openStageBox(bellsState, dioramaState, baseId, bases = BASES) {
+  const check = canOpenStageBox(bellsState, dioramaState, bases);
+  if (!check.ok) return { ok: false, reason: check.reason, need: check.need };
+  if (!(dioramaState.stageOffer ?? []).includes(baseId) || !lockedBases(dioramaState, bases).some((b) => b.id === baseId)) {
+    return { ok: false, reason: "not-offered", need: 0 };
+  }
+  const d = nextState(dioramaState, bases, { stageOffer: [] });
+  d.stageBoxes += 1;
+  d.unlockedBases.push(baseId);
+  d.placed[baseId] ??= [];
+  return { ok: true, kind: "base", base: baseById(baseId, bases), bells: bellsSpend(bellsState, deviceId(), check.cost), diorama: d };
+}
+
+/** Herd ribbon: 20 of one animal kind on one stage gives a free Mystery Box, once per kind.
+ *  Returns { diorama, ribbon: kind } when a new ribbon is won, else { diorama } unchanged. */
+export function checkRibbon(dioramaState, baseId) {
+  const had = new Set(dioramaState?.ribbons ?? []);
+  const won = herdsOf(dioramaState?.placed?.[baseId] ?? []).find((h) => !had.has(h.kind));
+  if (!won) return { diorama: dioramaState };
+  return {
+    ribbon: won.kind,
+    diorama: { ...dioramaState, ribbons: [...had, won.kind], freeBoxes: clampInt(dioramaState.freeBoxes) + 1 },
+  };
+}
+
+const newUid = (state) => {
+  const existing = new Set(Object.values(state.placed ?? {}).flat().map((x) => x.uid));
+  let uid = `p-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+  while (existing.has(uid)) uid += "x";
+  return uid;
+};
+const canUseBase = (state, baseId, bases) =>
+  !baseById(baseId, bases) ? "bad-base" : !(state.unlockedBases ?? starterBases(bases)).includes(baseId) ? "locked-base" : null;
+const topOf = (list, uid) => list.find((x) => x.on === uid) ?? null;
+const pieceIdOf = (state, baseId, uid) => (state.placed?.[baseId] ?? []).find((x) => x.uid === uid)?.id ?? null;
+
+/** The nearest empty square to (gx, gz), or null when the stage is full. */
+export function nearestEmpty(list, gx, gz, skip = new Set()) {
+  let best = null, bestD = Infinity;
+  for (let x = 0; x < GRID; x++) for (let z = 0; z < GRID; z++) {
+    if (list.some((it) => it.gx === x && it.gz === z && !skip.has(it.uid))) continue;
+    const d = Math.abs(x - gx) + Math.abs(z - gz) + (z < gz ? 0.1 : 0); // ties: toward the front
+    if (d < bestD) { bestD = d; best = { gx: x, gz: z }; }
+  }
+  return best;
+}
 
 export function placePiece(state, baseId, pieceId, gx, gz, rot = 0, bases = BASES) {
-  if (!baseById(baseId, bases)) return { ok: false, diorama: state, reason: "bad-base" };
-  if (!(state.unlockedBases ?? starterBases(bases)).includes(baseId)) return { ok: false, diorama: state, reason: "locked-base" };
+  const bad = canUseBase(state, baseId, bases);
+  if (bad) return { ok: false, diorama: state, reason: bad };
   if (!pieceById(pieceId) || !state.unlocked.includes(pieceId)) return { ok: false, diorama: state, reason: "locked" };
   if (!validTile(gx, gz)) return { ok: false, diorama: state, reason: "out-of-bounds" };
 
   const list = state.placed?.[baseId] ?? [];
   if (list.some((x) => x.gx === gx && x.gz === gz)) return { ok: false, diorama: state, reason: "occupied" };
 
-  const existingUids = new Set(Object.values(state.placed ?? {}).flat().map((x) => x.uid));
-  let uid = `p-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
-  while (existingUids.has(uid)) uid += "x";
-
-  const cleanRot = (((Math.floor(Number(rot) || 0)) % 4) + 4) % 4;
-  const item = { uid, id: pieceId, gx, gz, rot: cleanRot };
+  const item = { uid: newUid(state), id: pieceId, gx, gz, rot: cleanRot(rot) };
   const placed = clonePlaced(state.placed, bases);
   placed[baseId].push(item);
-
   return { ok: true, diorama: { ...state, placed }, item };
 }
 
+/** Put a new figure from the shelf on top of a placed one (a person on a pew, a lamb in the wagon). */
+export function stackPiece(state, baseId, pieceId, bottomUid, bases = BASES) {
+  const bad = canUseBase(state, baseId, bases);
+  if (bad) return { ok: false, diorama: state, reason: bad };
+  if (!pieceById(pieceId) || !state.unlocked.includes(pieceId)) return { ok: false, diorama: state, reason: "locked" };
+  const list = state.placed?.[baseId] ?? [];
+  const bottom = list.find((x) => x.uid === bottomUid);
+  if (!bottom) return { ok: false, diorama: state, reason: "missing" };
+  const rule = canStack(bottom.id, pieceId, { bottomIsTop: !!bottom.on, bottomHasTop: !!topOf(list, bottom.uid) });
+  if (!rule.ok) return { ok: false, diorama: state, reason: "rule", say: rule.say };
+  const item = { uid: newUid(state), id: pieceId, gx: bottom.gx, gz: bottom.gz, rot: bottom.rot, on: bottom.uid };
+  const placed = clonePlaced(state.placed, bases);
+  placed[baseId].push(item);
+  return { ok: true, diorama: { ...state, placed }, item };
+}
+
+/** Give a person something to hold: a piece from the shelf, or (with `fromUid`) a figure already on the stage. */
+export function giveItem(state, baseId, holderUid, itemId, { fromUid = null } = {}, bases = BASES) {
+  const bad = canUseBase(state, baseId, bases);
+  if (bad) return { ok: false, diorama: state, reason: bad };
+  if (!pieceById(itemId) || !state.unlocked.includes(itemId)) return { ok: false, diorama: state, reason: "locked" };
+  const list = state.placed?.[baseId] ?? [];
+  const holder = list.find((x) => x.uid === holderUid);
+  if (!holder || holderUid === fromUid) return { ok: false, diorama: state, reason: "missing" };
+  const rule = canHold(holder.id, itemId);
+  if (!rule.ok) return { ok: false, diorama: state, reason: "rule", say: rule.say };
+  let r = { ok: true, diorama: state };
+  if (fromUid) {
+    if (pieceIdOf(state, baseId, fromUid) !== itemId) return { ok: false, diorama: state, reason: "missing" };
+    r = removePiece(state, baseId, fromUid, bases);
+  }
+  const placed = clonePlaced(r.diorama.placed, bases);
+  const old = holder.hold;
+  placed[baseId] = placed[baseId].map((x) => (x.uid === holderUid ? { ...x, hold: itemId } : x));
+  let d = { ...r.diorama, placed };
+  // A figure already holding something sets the old item down nearby.
+  if (old && old !== itemId) d = dropOnFloor(d, baseId, old, holder.gx, holder.gz, bases);
+  return { ok: true, diorama: d, item: placed[baseId].find((x) => x.uid === holderUid) };
+}
+
+function dropOnFloor(state, baseId, pieceId, gx, gz, bases) {
+  const spot = nearestEmpty(state.placed?.[baseId] ?? [], gx, gz);
+  if (!spot) return state;
+  const placed = clonePlaced(state.placed, bases);
+  placed[baseId].push({ uid: newUid(state), id: pieceId, gx: spot.gx, gz: spot.gz, rot: 0 });
+  return { ...state, placed };
+}
+
+/** Let go of a held item: it goes on the nearest empty square. */
+export function letGo(state, baseId, uid, bases = BASES) {
+  const list = state.placed?.[baseId] ?? [];
+  const it = list.find((x) => x.uid === uid);
+  if (!it?.hold) return { ok: false, diorama: state, reason: "missing" };
+  const placed = clonePlaced(state.placed, bases);
+  placed[baseId] = placed[baseId].map((x) => { if (x.uid !== uid) return x; const { hold: _h, ...rest } = x; return rest; });
+  return { ok: true, diorama: dropOnFloor({ ...state, placed }, baseId, it.hold, it.gx, it.gz, bases) };
+}
+
+/** Move a figure to an empty square (what rides on it comes along; a rider steps off onto the floor). */
 export function movePiece(state, baseId, uid, gx, gz, bases = BASES) {
   if (!baseById(baseId, bases)) return { ok: false, diorama: state, reason: "bad-base" };
   if (!validTile(gx, gz)) return { ok: false, diorama: state, reason: "out-of-bounds" };
   const list = state.placed?.[baseId] ?? [];
-  const idx = list.findIndex((x) => x.uid === uid);
-  if (idx < 0) return { ok: false, diorama: state, reason: "missing" };
-  if (list.some((x) => x.uid !== uid && x.gx === gx && x.gz === gz)) return { ok: false, diorama: state, reason: "occupied" };
+  const me = list.find((x) => x.uid === uid);
+  if (!me) return { ok: false, diorama: state, reason: "missing" };
+  const rider = topOf(list, uid);
+  const mine = new Set([uid, rider?.uid].filter(Boolean));
+  if (list.some((x) => !mine.has(x.uid) && x.gx === gx && x.gz === gz)) return { ok: false, diorama: state, reason: "occupied" };
 
   const placed = clonePlaced(state.placed, bases);
-  const item = { ...placed[baseId][idx], gx, gz };
-  placed[baseId][idx] = item;
-  return { ok: true, diorama: { ...state, placed }, item };
+  placed[baseId] = placed[baseId].map((x) => {
+    if (x.uid === uid) { const { on: _on, ...rest } = x; return { ...rest, gx, gz }; }
+    if (rider && x.uid === rider.uid) return { ...x, gx, gz };
+    return x;
+  });
+  return { ok: true, diorama: { ...state, placed }, item: placed[baseId].find((x) => x.uid === uid) };
+}
+
+/** Move a placed figure on top of another one. */
+export function moveOnto(state, baseId, uid, bottomUid, bases = BASES) {
+  if (!baseById(baseId, bases)) return { ok: false, diorama: state, reason: "bad-base" };
+  const list = state.placed?.[baseId] ?? [];
+  const me = list.find((x) => x.uid === uid), bottom = list.find((x) => x.uid === bottomUid);
+  if (!me || !bottom || uid === bottomUid || bottom.on === uid) return { ok: false, diorama: state, reason: "missing" };
+  const rule = canStack(bottom.id, me.id, { bottomIsTop: !!bottom.on, bottomHasTop: !!topOf(list, bottomUid), topHasTop: !!topOf(list, uid) });
+  if (!rule.ok) return { ok: false, diorama: state, reason: "rule", say: rule.say };
+  const placed = clonePlaced(state.placed, bases);
+  placed[baseId] = placed[baseId].map((x) => (x.uid === uid ? { ...x, gx: bottom.gx, gz: bottom.gz, rot: bottom.rot, on: bottomUid } : x));
+  return { ok: true, diorama: { ...state, placed }, item: placed[baseId].find((x) => x.uid === uid) };
 }
 
 export function rotatePiece(state, baseId, uid, delta = 1, bases = BASES) {
   if (!baseById(baseId, bases)) return { ok: false, diorama: state, reason: "bad-base" };
   const list = state.placed?.[baseId] ?? [];
-  const idx = list.findIndex((x) => x.uid === uid);
-  if (idx < 0) return { ok: false, diorama: state, reason: "missing" };
-
+  const me = list.find((x) => x.uid === uid);
+  if (!me) return { ok: false, diorama: state, reason: "missing" };
+  const rot = cleanRot(me.rot + Math.floor(Number(delta) || 0));
   const placed = clonePlaced(state.placed, bases);
-  const rot = (((placed[baseId][idx].rot + Math.floor(Number(delta) || 0)) % 4) + 4) % 4;
-  const item = { ...placed[baseId][idx], rot };
-  placed[baseId][idx] = item;
-  return { ok: true, diorama: { ...state, placed }, item };
+  // A rider turns with what it rides on.
+  placed[baseId] = placed[baseId].map((x) => (x.uid === uid || x.on === uid ? { ...x, rot } : x));
+  return { ok: true, diorama: { ...state, placed }, item: placed[baseId].find((x) => x.uid === uid) };
 }
 
+/** Take a figure off the stage. Whoever rode on it stays on that square; what it held is set down nearby. */
 export function removePiece(state, baseId, uid, bases = BASES) {
   if (!baseById(baseId, bases)) return { ok: false, diorama: state, reason: "bad-base" };
   const list = state.placed?.[baseId] ?? [];
-  if (!list.some((x) => x.uid === uid)) return { ok: false, diorama: state, reason: "missing" };
+  const me = list.find((x) => x.uid === uid);
+  if (!me) return { ok: false, diorama: state, reason: "missing" };
 
   const placed = clonePlaced(state.placed, bases);
-  placed[baseId] = placed[baseId].filter((x) => x.uid !== uid);
-  return { ok: true, diorama: { ...state, placed } };
+  placed[baseId] = placed[baseId].filter((x) => x.uid !== uid).map((x) => {
+    if (x.on !== uid) return x;
+    const { on: _on, ...rest } = x;
+    return { ...rest, ...(me.on ? { on: me.on } : {}) };
+  });
+  let d = { ...state, placed };
+  if (me.hold) d = dropOnFloor(d, baseId, me.hold, me.gx, me.gz, bases);
+  return { ok: true, diorama: d };
+}
+
+/** Set a figure's pose (null: its own look) or its emoji bubble (null: none). */
+export function setPose(state, baseId, uid, pose, bases = BASES) {
+  return editItem(state, baseId, uid, (x) => { const { pose: _p, ...rest } = x; return pose && isPoseName(pose) ? { ...rest, pose } : rest; }, bases);
+}
+export function setSay(state, baseId, uid, emoji, bases = BASES) {
+  if (emoji && (!emojiWord(emoji) || !canTalk(pieceIdOf(state, baseId, uid)))) return { ok: false, diorama: state, reason: "bad-emoji" };
+  return editItem(state, baseId, uid, (x) => { const { say: _s, ...rest } = x; return emoji ? { ...rest, say: emoji } : rest; }, bases);
+}
+function editItem(state, baseId, uid, fn, bases) {
+  if (!baseById(baseId, bases)) return { ok: false, diorama: state, reason: "bad-base" };
+  if (!(state.placed?.[baseId] ?? []).some((x) => x.uid === uid)) return { ok: false, diorama: state, reason: "missing" };
+  const placed = clonePlaced(state.placed, bases);
+  placed[baseId] = placed[baseId].map((x) => (x.uid === uid ? fn(x) : x));
+  return { ok: true, diorama: { ...state, placed }, item: placed[baseId].find((x) => x.uid === uid) };
 }
 
 export function clearBase(state, baseId, bases = BASES) {
@@ -353,8 +593,9 @@ export function demoDiorama(bases = BASES) {
       { uid: "d-ch-4", id: "prop-candle-rack", gx: 6, gz: 2, rot: 0 },
       { uid: "d-ch-5", id: "prop-pew", gx: 2, gz: 5, rot: 0 },
       { uid: "d-ch-6", id: "prop-pew", gx: 5, gz: 5, rot: 0 },
-      { uid: "d-ch-7", id: "parish-boy", gx: 2, gz: 6, rot: 3 },
-      { uid: "d-ch-8", id: "parish-girl", gx: 5, gz: 6, rot: 3 },
+      { uid: "d-ch-7", id: "parish-boy", gx: 2, gz: 6, rot: 3, say: "👋" },
+      { uid: "d-ch-8", id: "parish-girl", gx: 5, gz: 6, rot: 3, hold: "item-bouquet" },
+      { uid: "d-ch-9", id: "praying-girl", gx: 5, gz: 5, rot: 0, on: "d-ch-6" },
     ],
     fuji: [
       { uid: "d-fj-1", id: "prop-bell-tower", gx: 3, gz: 1, rot: 0 },
@@ -389,6 +630,7 @@ export function demoDiorama(bases = BASES) {
     unlocked: PIECES.map((p) => p.id),
     unlockedBases,
     welcomeClaimed: true,
+    ...emptyExtras(),
     tourSeen: true,
     base: unlockedBases[0] ?? "chapel",
     views: { chapel: 5, fuji: 4, moon: 3, islands: 2 },
