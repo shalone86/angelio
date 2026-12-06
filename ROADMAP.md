@@ -10,7 +10,7 @@ voice; donations welcome; a paid Pro voice (natural Cloudflare voice) with an ac
 | PreK Math | /snap/ | PreK | shalone86/snap-split |
 | Regroup! | /regroup/ | 1–3 | shalone86/regroup |
 | Doubles | /doubles/ | 1–3 | not on GitHub yet |
-| Grammar! | /grammar/ | 1–3 | not on GitHub yet |
+| Grammar! | /grammar/ | 1–5 | not on GitHub yet |
 | Letter Lane | /letters/ | PreK–K | shalone86/letterlane |
 | Read Aloud | /read/ | 1–3 | shalone86/readaloud |
 | Articulate | /articulate/ (and articulate.shalonely.com, kept on purpose: a friend uses it) | All ages | shalone86/articulation |
@@ -538,7 +538,7 @@ Reviewed against PreK–5 Math & ELA scopes (IXL PreK–Grade 5). Core rule: **z
 ### Reading & Writing (6 tiles total — no new tiles)
 - **Letter Lane** *(PreK–K)*: Add **Sight / Heart words**, **ending & middle sounds**, **Swap-a-Sound** (phoneme manipulation), **confused letters** (`b/d`, `p/q`), **vowels vs. consonants**, and `wh/qu/x` + `-ff/-ll/-ss/-zz`.
 - **Read Aloud** *(1–3, optional G4–5)*: Add **Sight / Heart words** (G1–2), **open vs. closed syllables**, **Short Stories with comprehension questions** (4–6 graded stories per grade covering sequence, main idea, character/setting, cause/effect, inference; G4–5 theme/POV/author's purpose), and **Word Meaning** (synonyms/antonyms, context clues, affix meanings; G4–5 Greek/Latin roots & similes/idioms).
-- **Grammar!** *(1–3, optional G4–5)*: Add **Proofreading marks** *(next up)*, **run-ons**, **4 sentence types**, **subject & predicate**, **helping/linking verbs & future tense**, **confused homophones** (`to/too/two`, `there/their/they're`, `your/you're`, `its/it's`), and **abbreviations/titles**. *(G4–5 cap: 6 compact levels — compound/complex sentences, prepositional phrases, progressive/perfect/modal verbs, reflexive/relative pronouns, adj vs. adv, title formatting.)*
+- **Grammar!** *(1–5)*: **Grades 4–5 built (Dec 6, 2026)**: Meet Subject & Predicate, run-ons, and/but/so/or, prepositional phrases, Meet the Helping Verbs (-ing), who/which/whose/where, sound-alike words, adjective or adverb; Meet the Perfect Tenses, keeping the time the same, because/although/unless, either/neither/both, myself/themselves, commas (yes, names, little questions), titles; an All-Stars round each. Still to add: proofreading marks, 4 sentence types, abbreviations, modal verbs, Grammar Sense for 4–5. Earlier plan: Add **Proofreading marks** *(next up)*, **run-ons**, **4 sentence types**, **subject & predicate**, **helping/linking verbs & future tense**, **confused homophones** (`to/too/two`, `there/their/they're`, `your/you're`, `its/it's`), and **abbreviations/titles**. *(G4–5 cap: 6 compact levels — compound/complex sentences, prepositional phrases, progressive/perfect/modal verbs, reflexive/relative pronouns, adj vs. adv, title formatting.)*
 - **Spelling** *(built Nov 26, 2026 in `apps/spell/`, ready to deploy)*: Phonics-order spelling + parent lists + **suffix spelling rules** (drop `e`, double consonant, `y → i`, `-f/-fe`) + **ABC order** *(next: guide words)*.
 - **Writing Skills** *(live Nov 26, 2026 in `apps/write/`, `angelio.org/write/`, 29 levels)*: Sentence building/expanding/combining, scaffolded QWERTY typing (`⌨️ Write` track across Grades 1–4), paragraph ordering + **"doesn't belong"**, **topic & concluding sentences**, transitions, **fact vs. opinion + reasons**, friendly letters & envelopes. *(G4 cap: show don't tell, short summarizing, in-place draft editing & open-ended checklist writing.)*
 - **Articulate**: Keep as-is.

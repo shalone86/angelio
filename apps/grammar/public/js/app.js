@@ -1,4 +1,4 @@
-// Grammar! Words, Capitals, Spacing & Montessori Parts of Speech for Grades 1, 2, and 3.
+// Grammar! Words, Capitals, Spacing & Montessori Parts of Speech for Grades 1 to 5.
 // Plain ES modules, no build step.
 
 import * as S from "./kit/store.js";
@@ -46,11 +46,13 @@ const route = createRouter([
       ["speakWordsOnTap", "Speak words on tap", "Pronounce individual word cards when tapped."],
     ],
     about: `
-      <p><b>Grammar!</b> teaches foundational language arts, mechanics, and Montessori grammar for 1st, 2nd, and 3rd graders:</p>
+      <p><b>Grammar!</b> teaches foundational language arts, mechanics, and Montessori grammar for 1st through 5th graders:</p>
       <ul>
         <li><b>Grade 1 (Foundations):</b> Capital starts, pronoun "I" and names, finger spacing between words, ending punctuation (. ? !), and Montessori nouns, verbs, and adjectives.</li>
         <li><b>Grade 2 (Conventions):</b> Proper nouns (days, months, holidays, places), commas in lists and dates, contractions with apostrophes, pronouns, adverbs, and past tense verbs.</li>
         <li><b>Grade 3 (Sentence Mastery):</b> Dialogue quotation marks, possessive nouns with apostrophes, prepositions, conjunctions, subject-verb agreement, and full Montessori sentence analysis.</li>
+        <li><b>Grade 4 (Sentence Building):</b> Subject and predicate, fixing run-ons, compound sentences (and, but, so, or), prepositional phrases, helping verbs with -ing, who/which/whose/where, sound-alike words, and adjective or adverb.</li>
+        <li><b>Grade 5 (Editing):</b> Perfect tenses, keeping verb tenses the same, complex sentences (because, although, unless), word pairs (either/or, neither/nor), myself and themselves, commas with yes, names, and little questions, and writing titles.</li>
       </ul>
       <p><b>Montessori Grammar Symbols:</b> In Montessori education, geometric shapes and colors make abstract grammar visual and tangible (Black Triangle = Noun, Red Circle = Verb, Blue Triangles = Adjectives & Articles, Purple Triangle = Pronoun, Green Crescent = Preposition, Pink Bar = Conjunction).</p>
       <p><b>Gentle Feedback:</b> Every instruction is read aloud for non-readers. On a first mistake, kids get a gentle hint; on a second mistake, the guided answer is shown with praise. Stars, not scores!</p>

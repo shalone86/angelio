@@ -1,5 +1,7 @@
 import { USAGE_BANKS, USAGE_INSTRUCTIONS, USAGE_INTROS } from "./usage.js";
-// Grammar! Curriculum data, Montessori parts of speech, question banks, and generators for Grades 1, 2, and 3.
+import { UPPER_BANKS, UPPER_INTROS, upperQuestion } from "./upper.js";
+// Grammar! Curriculum data, Montessori parts of speech, question banks, and generators for Grades 1 to 5
+// (grades 4 and 5 keep their banks in upper.js).
 // Pure ES module with no external dependencies. Tested in test/grammar.test.js.
 
 export const PARTS_OF_SPEECH = {
@@ -186,6 +188,22 @@ export const WORLDS = [
     emoji: "🦉",
     blurb: "Dialogue quotes, possessives, prepositions, conjunctions, and full sentence parsing.",
     grades: "3rd Grade",
+  },
+  {
+    n: 4,
+    id: "g4",
+    title: "Grade 4: Sentence Builders",
+    emoji: "🦅",
+    blurb: "Subject and predicate, run-ons, joining words, prepositional phrases, -ing verbs, and sound-alike words.",
+    grades: "4th Grade",
+  },
+  {
+    n: 5,
+    id: "g5",
+    title: "Grade 5: Master Editors",
+    emoji: "🦁",
+    blurb: "Perfect tenses, keeping the time the same, complex sentences, word pairs, commas, and titles.",
+    grades: "5th Grade",
   },
 ];
 
@@ -578,6 +596,180 @@ export const STAGES = [
     mode: "mix",
     blurb: "Master all Grade 1, 2, and 3 grammar skills!",
     why: "You are now a true Grammar Champion!",
+  },
+  // ── Grade 4 ──
+  {
+    id: "g4-subject-intro",
+    world: 4,
+    title: "Meet Subject & Predicate",
+    emoji: "✂️",
+    mode: "upper",
+    bank: "subject-predicate",
+    readsAll: true,
+    blurb: "The tall girl (subject) kicked the ball (predicate).",
+    why: "Every sentence has a subject (who or what) and a predicate (what it does).",
+  },
+  {
+    id: "g4-run-ons",
+    world: 4,
+    title: "Fix the Run-On",
+    emoji: "🚧",
+    mode: "upper",
+    bank: "run-ons",
+    blurb: "Two thoughts need a period, or a comma and a joining word.",
+    why: "A run-on crashes two thoughts together. A period or a comma and and, but, or so fixes it.",
+  },
+  {
+    id: "g4-compound",
+    world: 4,
+    title: "And, But, So, Or",
+    emoji: "🔗",
+    mode: "upper",
+    bank: "compound",
+    blurb: "I wanted to play, but it rained.",
+    why: "A comma and a joining word make two sentences into one compound sentence.",
+  },
+  {
+    id: "g4-prepositional",
+    world: 4,
+    title: "Prepositional Phrases",
+    emoji: "🌉",
+    mode: "upper",
+    bank: "prepositional",
+    blurb: "under the warm blanket · across the old bridge",
+    why: "A prepositional phrase starts with a word like in, on, or under and ends with a noun.",
+  },
+  {
+    id: "g4-progressive-intro",
+    world: 4,
+    title: "Meet the Helping Verbs",
+    emoji: "⏳",
+    mode: "upper",
+    bank: "progressive",
+    readsAll: true,
+    blurb: "was jumping · is jumping · will be jumping",
+    why: "The helper word tells the time: was (before), is (now), will be (later).",
+  },
+  {
+    id: "g4-relative",
+    world: 4,
+    title: "Who, Which, Whose, Where",
+    emoji: "👥",
+    mode: "upper",
+    bank: "relative",
+    blurb: "a friend who sings · the park where we play",
+    why: "Who for people, which for things, whose for owning, where for places.",
+  },
+  {
+    id: "g4-homophones",
+    world: 4,
+    title: "Sound-Alike Words",
+    emoji: "👂",
+    mode: "upper",
+    bank: "homophones",
+    blurb: "their, there, they're · your, you're · its, it's · to, too, two",
+    why: "Words that sound alike have different jobs. Say the long way (they are) to check.",
+  },
+  {
+    id: "g4-adj-adv",
+    world: 4,
+    title: "Adjective or Adverb?",
+    emoji: "🐢",
+    mode: "upper",
+    bank: "adj-adv",
+    blurb: "a slow turtle · it moved slowly · we played well",
+    why: "Adjectives describe things. Adverbs tell how something is done.",
+  },
+  {
+    id: "g4-mix",
+    world: 4,
+    title: "Grade 4 All-Stars",
+    emoji: "🏆",
+    mode: "mix",
+    blurb: "Challenge round covering Grade 4 sentences and grammar!",
+    why: "Strong sentences make your writing clear and easy to read.",
+  },
+
+  // ── Grade 5 ──
+  {
+    id: "g5-perfect-intro",
+    world: 5,
+    title: "Meet the Perfect Tenses",
+    emoji: "🏁",
+    mode: "upper",
+    bank: "perfect",
+    readsAll: true,
+    blurb: "have finished · had finished · will have finished",
+    why: "Have or has: up to now. Had: before another past thing. Will have: by a time that's coming.",
+  },
+  {
+    id: "g5-tense-shift",
+    world: 5,
+    title: "Keep the Time the Same",
+    emoji: "🕰️",
+    mode: "upper",
+    bank: "tense-shift",
+    blurb: "Yesterday I went to the park and played.",
+    why: "When two actions happen at the same time, their verbs tell the same time.",
+  },
+  {
+    id: "g5-complex",
+    world: 5,
+    title: "Because, Although, Unless",
+    emoji: "🧠",
+    mode: "upper",
+    bank: "complex",
+    blurb: "We played outside, although it was cold.",
+    why: "Words like because, although, unless, and until join two ideas and show how they connect.",
+  },
+  {
+    id: "g5-correlative",
+    world: 5,
+    title: "Either, Neither, Both",
+    emoji: "🧦",
+    mode: "upper",
+    bank: "correlative",
+    blurb: "either soup or salad · neither Sam nor Lily",
+    why: "Some joining words come in pairs: either or, neither nor, both and, not only but also.",
+  },
+  {
+    id: "g5-reflexive",
+    world: 5,
+    title: "Myself, Himself, Themselves",
+    emoji: "🙋",
+    mode: "upper",
+    bank: "reflexive",
+    blurb: "Leo made it by himself. Mom and I went.",
+    why: "Use -self for one and -selves for more than one. Hisself and theirselves aren't words.",
+  },
+  {
+    id: "g5-commas",
+    world: 5,
+    title: "Commas: Yes, Names, Questions",
+    emoji: "✋",
+    mode: "upper",
+    bank: "commas",
+    blurb: "Yes, I can. · Dad, can you help? · It's cold, isn't it?",
+    why: "Commas set off yes, no, and well, the name of the person you talk to, and little questions at the end.",
+  },
+  {
+    id: "g5-titles",
+    world: 5,
+    title: "Titles: Quotes or Slanted?",
+    emoji: "📚",
+    mode: "upper",
+    bank: "titles",
+    blurb: "We sang \"Silent Night\" at Mass.",
+    why: "Short works like songs go in quotation marks. Books are written in slanted letters.",
+  },
+  {
+    id: "g5-mix",
+    world: 5,
+    title: "Grade 5 Grammar Champion",
+    emoji: "👑",
+    mode: "mix",
+    blurb: "Master all of Grade 5's grammar skills!",
+    why: "You are now a true Grammar Champion, ready for middle school!",
   },
 ];
 
@@ -1936,6 +2128,11 @@ export function makeStage(stage, seed = 1, avoidKeys = []) {
       }));
     }
 
+    case "upper": {
+      const sh = pickRotating(UPPER_BANKS[s.bank] ?? [], seed, avoidKeys);
+      return sh.map((q, idx) => ({ ...upperQuestion(s.id, s.bank, q, shuffle(q.choices, seed + idx), idx), key: itemKey(q) }));
+    }
+
     case "mix": {
       const worldStages = STAGES.filter((st) => st.world === s.world && st.mode !== "mix");
       const chosenStages = shuffle(worldStages, seed).slice(0, QUESTIONS_PER_STAGE);
@@ -2203,6 +2400,18 @@ export function lessonIntroFor(stage) {
         exampleHtml: `<div class="onboarding-example-row">${it.words.map((w, i) => `<div class="word-tile${i === it.focus ? " onboarding-focus" : ""}">${w}</div>`).join("")}</div>
           <div class="onboarding-caption">Pick the word below to pop it into the sentence!</div>`,
       };
+    }
+
+    case "upper": {
+      const it = UPPER_INTROS[s.bank];
+      if (!it) return null;
+      const attr = (t) => t.replace(/"/g, "&quot;");
+      const exampleHtml = it.meet
+        ? `<div class="verb-wall meet-wall">${it.meet.map((m) => `<button type="button" class="verb-card meet-card" data-verb-say="${attr(m.say)}" aria-label="${attr(`${m.label}: ${m.word}`)}">
+            <span class="verb-emoji" aria-hidden="true">${m.emoji}</span><span class="verb-from">${m.label}</span><b class="verb-to">${m.word}</b></button>`).join("")}</div>
+          <div class="onboarding-caption">Tap each card to hear it!</div>`
+        : `<div class="onboarding-example-row">${it.words.map((w, i) => `<div class="word-tile${i === it.focus ? " onboarding-focus" : ""}">${w}</div>`).join("")}</div>`;
+      return { title: s.title, badgeHtml: it.badge, voice: it.voice, rule: it.rule, exampleHtml };
     }
 
     case "choice-tense":
