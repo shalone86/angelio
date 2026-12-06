@@ -32,6 +32,18 @@ export function init(key, extraSettings = {}) {
   if (typeof document !== "undefined") import("./today.js").then((m) => m.watchPlan()).catch(() => {});
   // "New progress from another device — Update", on a home screen only (kit/sync-banner.js; does nothing unless a merge is waiting).
   if (typeof document !== "undefined") import("./sync-banner.js").then((m) => m.mountSyncBanner()).catch(() => {});
+  // The lesson the kid last opened: Home comes back to its card (kit/today.js showLastLesson).
+  if (typeof window !== "undefined" && window.location) {
+    noteLesson(window.location.hash);
+    if (!watching) { watching = true; window.addEventListener?.("hashchange", () => noteLesson(window.location.hash)); }
+  }
+}
+
+let watching = false;
+/** "#/play/<id>", "#/watch/<id>" or "#/sense/<id>" (also with more after it, like Measure's "/go"): remember <id> as the last lesson opened. */
+export function noteLesson(hash) {
+  const m = String(hash ?? "").match(/^#\/(?:play|watch|sense)\/([\w-]+)/);
+  if (m && state.settings.lastLesson !== m[1]) setSetting("lastLesson", m[1]);
 }
 
 function load() {

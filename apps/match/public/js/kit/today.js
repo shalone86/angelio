@@ -386,6 +386,7 @@ const KG_CSS = `.keep-going{display:flex;align-items:center;justify-content:cent
 export function mountKeepGoing(root, appId, mod, remembered, opts = {}) {
   const doc = root?.ownerDocument;
   if (!doc) return null;
+  showLastLesson(root, appId, opts); // every learning app's Home calls this function, so Home comes back to the last lesson here
   root.querySelector(".keep-going")?.remove();
   let pick = null;
   try { pick = keepGoingPick(appId, mod, { remembered, ...opts }); } catch { /* an odd save: no button */ }
@@ -398,9 +399,6 @@ export function mountKeepGoing(root, appId, mod, remembered, opts = {}) {
   box.innerHTML = `<a class="btn big primary kg-go" href="#/play/${esc(pick.stage.id)}">▶ Keep going<small>${esc(t)}</small></a>
     <button type="button" class="btn kg-hear" aria-label="Hear: keep going with ${esc(t)}">🔊</button>`;
   root.prepend(box);
-  // Several homes scroll down to the kid's last grade right after drawing: bring the button back into view (their own later scrolling is theirs).
-  const win = doc.defaultView;
-  setTimeout(() => { if (box.isConnected && win?.scrollY > 0) win.scrollTo(0, 0); }, 40);
   const lines = [`Keep going with ${t}!`, `Next up: ${t}!`, `Let's keep going. ${t}!`];
   let said = false;
   const talk = (now) => Promise.all([import("./tts.js"), import("./vary.js"), import("./speech.js")]).then(async ([m, v, sp]) => {
@@ -411,6 +409,41 @@ export function mountKeepGoing(root, appId, mod, remembered, opts = {}) {
   box.querySelector(".kg-hear").onclick = () => talk(true);
   talk(false);
   return box;
+}
+
+// ───────── back on Home: the lesson the kid last opened comes back into view ─────────
+/** The card of lesson `id` on an app's Home: [data-lesson="id"] (Doubles' cards are buttons), else the card around its
+ *  #/play/, #/watch/ or #/sense/ link. Never the Keep going or big Play button, which can point at the same lesson. */
+export function lessonCard(root, id) {
+  if (!root?.querySelector || !/^[\w-]+$/.test(String(id ?? ""))) return null;
+  const tagged = root.querySelector(`[data-lesson="${id}"]`);
+  if (tagged) return tagged;
+  for (const kind of ["play", "watch", "sense"]) {
+    const a = [...root.querySelectorAll(`a[href="#/${kind}/${id}"]`)].find((x) => !x.closest(".keep-going") && !x.classList.contains("play-btn"));
+    if (a) return a.closest(".stage-card, .level-card") ?? a;
+  }
+  return null;
+}
+/**
+ * Back on an app's Home, bring the lesson the kid last opened into view (settings.lastLesson in the app's own save; kit/store.js
+ * keeps it). When the whole card shows from the top of the page, the page stays at the top, so "▶ Keep going" shows too;
+ * otherwise the card goes to the middle of the screen. Nothing remembered, or no card for it on this page: the app's own
+ * jump to the kid's last grade stands. Runs a moment after drawing, after the router's scroll to the top and the app's own.
+ */
+export function showLastLesson(root, appId, { store = defaultStore(), delay = 40 } = {}) {
+  const win = root?.ownerDocument?.defaultView;
+  if (!win) return;
+  const id = parse(store?.getItem(TODAY_APPS[appId]?.save ?? "") ?? "null")?.settings?.lastLesson;
+  if (!id) return;
+  const home = win.location?.hash;
+  win.setTimeout(() => {
+    if (!root.isConnected || win.location?.hash !== home) return; // they already went somewhere else
+    const card = lessonCard(root, id);
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    if (r.bottom + (win.scrollY || 0) <= win.innerHeight - 8) win.scrollTo(0, 0);
+    else card.scrollIntoView({ block: "center", behavior: "auto" });
+  }, delay);
 }
 
 // ───────── words ─────────

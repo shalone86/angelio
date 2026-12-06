@@ -71,7 +71,7 @@ function renderHome() {
         el("p", { class: "world-sub", text: w.subtitle }),
       ]),
       el("div", { class: "stage-grid" }, STAGES.filter((st) => st.world === w.id).map((st) =>
-        el("div", { class: `stage-card${st.id === next.id ? " is-next" : ""}` }, [
+        el("div", { class: `stage-card${st.id === next.id ? " is-next" : ""}`, "data-lesson": st.id }, [
           el("button", { class: "stage-main", onclick: () => go(st.id), "aria-label": `Play ${st.title}`, html: `
             <span class="stage-emoji">${st.emoji}</span>
             <span class="stage-title">${st.title}</span>

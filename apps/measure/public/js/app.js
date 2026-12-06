@@ -510,11 +510,6 @@ async function askAlignRuler(stage, dock, bubble, q, ctx) {
   };
 
   drawStage();
-      };
-    });
-  };
-
-  drawStage();
 
   await new Promise((resolve) => {
     dock.innerHTML = `
