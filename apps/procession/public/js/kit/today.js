@@ -49,7 +49,7 @@ export const TRACKS = {
 /**
  * THE grade table: a kid's grade label ("PreK", "K", "1" … "5") → each app's own grade id. They differ: Spelling calls
  * 1st grade "3", Read Aloud too (its grades 3 to 5 are 1st to 3rd), Letter Lane's 1 and 2 are PreK and K, Grammar,
- * Doubles and Regroup have "worlds" 1 to 3, Measure and Maps share "K–1" and "4–5" levels, Snap has two sets of stages.
+ * Doubles and Regroup have "worlds" 1 to 5, Measure and Maps share "K–1" and "4–5" levels, Snap has two sets of stages.
  * An app with no entry for a grade has no stages for it.
  */
 export const GRADE_IDS = {
@@ -59,7 +59,7 @@ export const GRADE_IDS = {
   spell: { 1: 3, 2: 4, 3: 5, 4: 6, 5: 7 },
   write: { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 },
   snap: { PreK: "prek", K: "numbers" },
-  doubles: { 1: 1, 2: 2, 3: 3 },
+  doubles: { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 },
   regroup: { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 },
   fractions: { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 },
   measure: { K: 1, 1: 1, 2: 2, 3: 3, 4: 4, 5: 4 },

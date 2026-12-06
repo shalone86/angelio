@@ -20,8 +20,8 @@ export const APP_LIST = [
     blurb: "Adding and taking away with trading: 10 ones make 1 ten. Watch the blocks move!",
   },
   {
-    name: "Doubles", path: "doubles", subject: "math", grades: "Grades 1–3", emoji: "🪞",
-    blurb: "Doubles and halves, then equal groups, arrays, multiplication and division.",
+    name: "Doubles", path: "doubles", subject: "math", grades: "Grades 1–5", emoji: "🪞",
+    blurb: "Doubles and halves, multiplication and division, then area models, remainders, factors, order of operations and decimals.",
   },
   {
     name: "Grammar!", path: "grammar", subject: "language", grades: "Grades 1–5", emoji: "✏️",

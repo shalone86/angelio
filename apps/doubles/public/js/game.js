@@ -20,6 +20,10 @@ import {
 } from "./kit/index.js";
 import { renderExerciseBoard } from "./board.js";
 import { todayNext, todayAdvance, todayMarkDone, confirmLeave } from "./kit/today.js";
+import { whenQuiet } from "./kit/tts.js";
+import { UPPER_KINDS } from "./upper.js";
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const FOLLOWUP_PROMPTS = [
   "Let's try this one!",
@@ -209,7 +213,7 @@ export class Game {
   getSpokenText(q, isRepeat = false) {
     if (!q) return "";
     if (this.idx === 0 || isRepeat) {
-      return spoken(q.instruction);
+      return spoken(q.say || q.instruction);
     }
     const lead = FOLLOWUP_PROMPTS[(this.idx - 1) % FOLLOWUP_PROMPTS.length];
     return `${lead} ${spoken(q.questionVoice || q.instruction)}`;
@@ -259,12 +263,12 @@ export class Game {
           sfx.pop();
           // Each board's own way to work it out (not every board has beads to tap).
           const hasBeads = !!this.stageEl.querySelector("circle[stroke]");
-          const tapWhat = q.kind === "missing-double" ? "Tap a twin to add beads to both, and count them!"
+          const tapWhat = q.tapWhat || (q.kind === "missing-double" ? "Tap a twin to add beads to both, and count them!"
             : q.kind === "ten-five" || q.kind === "big-double" ? "Tap each ten-bar to count by tens!"
             : q.kind === "fact-family" ? `Use the triangle: ${q.product} is the total. Count by ${q.a}s: ${q.a}, ${q.a * 2}, ${q.a * 3}… How many ${q.a}s make ${q.product}?`
             : q.kind === "missing-factor" ? `Tap the plus button to add bars of ${q.known} until the total is ${q.product}. Then count the bars!`
             : hasBeads ? "Tap the beads to count them!"
-            : "Look carefully at the picture, and count!";
+            : "Look carefully at the picture, and count!");
           const gentleClue = q.clue ? `Think about ${q.clue}! ${tapWhat}` : tapWhat;
           this.showHint(gentleClue, false);
           speak(spoken(gentleClue));
@@ -300,9 +304,12 @@ export class Game {
       // Varied praise (never the same twice in a row), with a gentle Angelio touch now and then.
       const praise = nextPraise();
       this.feedbackBanner.innerHTML = `<span>🌟 ${praise} ${q.hint}</span>`;
-      speak(`${praise} ${spoken(q.hint)}`);
-
-      setTimeout(() => this.advance(this.qMistakes > 0), 1250); // yellow dot if it took a mistake
+      // Grades 4–5 hints are longer: say the short answer sentence, and wait for it before moving on.
+      const upper = UPPER_KINDS.includes(q.kind);
+      speak(`${praise} ${spoken(upper ? q.spoken : q.hint)}`);
+      const assisted = this.qMistakes > 0; // yellow dot if it took a mistake
+      const at = this.idx;
+      Promise.all([sleep(1250), upper ? whenQuiet() : null]).then(() => { if (this.idx === at && this.stageEl.isConnected) this.advance(assisted); });
     } else {
       this.mistakes++;
       this.qMistakes++;
@@ -314,7 +321,7 @@ export class Game {
       }
 
       if (this.qMistakes === 1) {
-        const tryHint = `Not quite! Tap the visual board above to count the beads and try again!`;
+        const tryHint = q.tryHint || `Not quite! Tap the visual board above to count the beads and try again!`;
         this.showHint(tryHint, true);
         speak(tryHint);
       } else {
@@ -343,7 +350,7 @@ export class Game {
             this.advance(true);
           },
         }]);
-        speak(`I'll give you the answer! ${spoken(q.hint)}`);
+        speak(`I'll give you the answer! ${spoken(q.hintSay || q.hint)}`);
       }
     }
   }
