@@ -204,3 +204,50 @@ button.chunk.blending { background: var(--yellow); transform: translateY(-6px); 
   border: 3px solid var(--border, #e5d9c3); background: var(--surface); color: var(--text); }
 .vp span { font-size: 1.5rem; vertical-align: -3px; }
 .vp.on { border-color: var(--accent, #ff8a00); background: color-mix(in srgb, var(--accent, #ff8a00) 16%, var(--surface)); box-shadow: 0 3px 0 var(--accent, #ff8a00); }
+
+/* ───────── Phones (Dec 2026): nothing hides behind the bottom bar, and the "How it works" card fits ───────── */
+/* Room under the page for the bottom bar, as tall as it really is (app.js measures it). Not when sideways: the bar is a column then. */
+@media not all and (orientation: landscape) and (max-height: 520px) {
+  .play { padding-bottom: calc(var(--dock-h, 194px) + 16px); }
+}
+/* Pick the sentence: the sentences sit under the picture (app.js), so the picture always shows. */
+.pick-list { width: 100%; }
+/* While the card talks, the speech bubble is empty: hide it, for room. */
+.play.in-lesson .bubble { display: none; }
+.lesson-card { position: relative; }
+@media (max-width: 480px) {
+  .play.in-lesson .board { padding: 6px; }
+  .lesson-card { padding: 10px 12px 12px; }
+  /* Skip goes to the corner, so the title gets the whole width instead of four short lines. */
+  .lesson-head [data-lesson-skip] { position: absolute; top: 6px; right: 8px; padding: 3px 10px; font-size: .8rem; min-height: 0; }
+  .lesson-kicker { line-height: 26px; }
+  .lesson-emoji { font-size: 1.8rem; }
+  .lesson-title { font-size: 1.18rem; line-height: 1.2; }
+  .lesson-rule { font-size: 1rem; line-height: 1.45; margin: 8px 0; }
+  .lesson-example { padding: 6px 8px 10px; }
+  .lesson-example-label { margin-bottom: 4px; }
+  /* The three example words side by side, smaller */
+  .lesson-words { gap: 6px; }
+  .lesson-word { padding: 4px 6px; gap: 2px; }
+  .lesson-word .chunk { font-size: 1.3rem; }
+  .lesson-word .pic { font-size: 1.35rem; }
+  .lesson-word .chunked { gap: 2px; }
+  .lesson-word .dot { font-size: 1.1rem; }
+  .lesson-actions { margin-top: 10px; gap: 8px; }
+  .lesson-actions .btn { padding: 8px 14px; }
+  .lesson-actions .btn.big { font-size: 1.15rem; min-height: 50px; padding: 8px 22px; }
+  /* Pick the sentence: a little tighter so all three fit */
+  .sentence-card { padding: 10px 12px; }
+  .say-row { width: 44px; height: 44px; }
+}
+/* Still too long for the screen (app.js adds these): smaller again, so the example and Start ▶ show. */
+.lesson-card.tight .lesson-title { font-size: 1.08rem; }
+.lesson-card.tight .lesson-rule { font-size: .94rem; line-height: 1.38; margin: 6px 0; }
+.lesson-card.tight .lesson-example { padding: 4px 8px 8px; }
+.lesson-card.tight .lesson-actions { margin-top: 8px; }
+.lesson-card.tighter .lesson-rule { font-size: .88rem; }
+.lesson-card.tighter .lesson-word .chunk, .lesson-card.tighter .lesson-letter .abc { font-size: 1.1rem; }
+.lesson-card.tighter .lesson-word .pic, .lesson-card.tighter .lesson-letter .pic { font-size: 1.1rem; }
+.lesson-card.tighter .lesson-pair { font-size: 1.2rem; }
+.lesson-card.tighter .lesson-pair .pic.big { font-size: 2.2rem; }
+.lesson-card.tighter .btn.big { min-height: 44px; }

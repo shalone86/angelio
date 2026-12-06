@@ -121,16 +121,25 @@ function viewPlay(id) {
     speak(voice);
   };
   const ctx = { bubble, dock, board, tell, alive: () => alive, miss: () => mistakes++ };
+  const play = app.querySelector(".play");
+  // Room under the last line for the bar at the bottom, however tall it is, so nothing hides behind it.
+  const dockRoom = window.ResizeObserver && new ResizeObserver(() => play.style.setProperty("--dock-h", `${dock.offsetHeight}px`));
+  dockRoom?.observe(dock);
   app.querySelector("[data-read]").onclick = () => current && speak(current.say, { force: true });
   app.querySelector("[data-hint]").onclick = () => current && tell(`💡 ${hintFor(current)}`);
 
   (async () => {
-    await showLesson(board, LESSONS[stage.id]);
+    play.classList.add("in-lesson"); // the speech bubble is empty while the card talks: hidden, for room
+    const lesson = showLesson(board, LESSONS[stage.id]);
+    fitLesson(board);
+    await lesson;
+    play.classList.remove("in-lesson");
     if (!alive) return;
     const qs = makeStage(stage);
     for (let k = 0; k < qs.length && alive; k++) {
       app.querySelectorAll("[data-dot]").forEach((d) => d.classList.toggle("now", +d.dataset.dot === k));
       const q = (current = qs[k]), before = mistakes;
+      if (window.scrollY > 0) window.scrollTo({ top: 0 }); // each question starts at the top
       tell(q.prompt, `${k ? `${leadIn()} ` : ""}${q.say}`);
       await ASK[q.type](q, ctx);
       if (!alive) return;
@@ -146,7 +155,23 @@ function viewPlay(id) {
       next: nx ? { href: `#/play/${nx.id}`, label: `Next: ${nx.emoji} ${nx.title} ▶` } : null,
     });
   })();
-  return () => { alive = false; };
+  return () => { alive = false; dockRoom?.disconnect(); };
+}
+
+/** Phones: a long "How it works" card gets smaller type until its example and Start ▶ fit on the screen. */
+function fitLesson(board) {
+  const card = board.querySelector(".lesson-card");
+  if (!card) return;
+  const fit = () => {
+    if (!card.isConnected) return;
+    card.classList.remove("tight", "tighter");
+    // The board, not the card: the card slides in from 12px lower, which would count as too long.
+    const over = () => board.getBoundingClientRect().top + window.scrollY + board.offsetHeight > window.innerHeight - 6;
+    if (over()) card.classList.add("tight");
+    if (over()) card.classList.add("tighter");
+  };
+  fit();
+  document.fonts?.ready.then(fit);
 }
 
 /** "ow" says ow (cow) or oh (snow): in the oi/ou lesson, a hint never leaves it at one sound. */
@@ -345,10 +370,11 @@ const ASK = {
     });
   },
   // Phonics (1st grade on): a picture and three of the lesson's sentences; one goes with it.
+  // The sentences go under the picture, not in the bar at the bottom: three long ones there covered the picture on a phone.
   async "pick-sentence"(q, ctx) {
-    ctx.board.innerHTML = `<div class="sound-card"><span class="pic big" aria-hidden="true">${q.emoji}</span></div>`;
+    ctx.board.innerHTML = `<div class="sound-card"><span class="pic big" aria-hidden="true">${q.emoji}</span></div><div class="pick-list"></div>`;
     ctx.dock.innerHTML = "";
-    await choose(ctx, q, q.choices.map((c) => `<div class="pick-row"><button class="choice-card sentence-card" data-v="${esc(c.word)}">${esc(c.word)}</button><button class="icon-btn say-row" data-own-sound data-say-row="${esc(c.word)}" aria-label="Hear it">🔊</button></div>`).join(""),
+    await choose({ ...ctx, dock: ctx.board.querySelector(".pick-list") }, q, q.choices.map((c) => `<div class="pick-row"><button class="choice-card sentence-card" data-v="${esc(c.word)}">${esc(c.word)}</button><button class="icon-btn say-row" data-own-sound data-say-row="${esc(c.word)}" aria-label="Hear it">🔊</button></div>`).join(""),
       { onWrong: () => "Look at the picture again, and read each sentence. Which one tells about it?" });
   },
   // PreK: hear a sound, find its letter.
