@@ -5,7 +5,7 @@
 // (an app's icon, the Watch library…). The Studio, the recording pages and the API go straight to the network.
 // ASSETS is written by `node tools/offline-assets.mjs` (it follows each page's files); bump VERSION when files change.
 
-const VERSION = "v21";
+const VERSION = "v22";
 const SHELL = `hub-shell-${VERSION}`;
 importScripts("/js/sw-offline.js"); // trip downloads and the offline fallback, shared by every app (kit/sw-offline.js)
 
@@ -30,7 +30,9 @@ const ASSETS = [
   "/stickers/art/loaves-fishes.svg", "/stickers/art/mary.svg", "/stickers/art/monstrance.svg", "/stickers/art/paschal-candle.svg",
   "/stickers/art/rosary.svg", "/stickers/art/sacred-heart.svg", "/stickers/art/st-francis.svg", "/stickers/art/st-joseph.svg",
   "/stickers/art/tabernacle.svg", "/stickers/data.js", "/stickers/scenes-600.js", "/stickers/scenes-more.js",
-  "/stickers/scenes.js", "/stickers/vox/child-girl-kneel.svg", "/stickers/vox/child-girl-walk.svg", "/stickers/vox/child-kneel.svg",
+  "/stickers/scenes.js", "/stickers/vox/bell-tower-bell.svg", "/stickers/vox/bell-tower-board.svg", "/stickers/vox/bell-tower-clock.svg",
+  "/stickers/vox/bell-tower-dove.svg", "/stickers/vox/bell-tower-eastern.svg", "/stickers/vox/bell-tower-house.svg", "/stickers/vox/bell-tower-night.svg",
+  "/stickers/vox/bell-tower-spire.svg", "/stickers/vox/child-girl-kneel.svg", "/stickers/vox/child-girl-walk.svg", "/stickers/vox/child-kneel.svg",
   "/stickers/vox/child-walk.svg", "/stickers/vox/dish-andrew-fish.svg", "/stickers/vox/dish-brigid-glaze.svg", "/stickers/vox/dish-brigid-scones.svg",
   "/stickers/vox/dish-citrus-spritzer.svg", "/stickers/vox/dish-clare-pesto.svg", "/stickers/vox/dish-drogo-coffee.svg", "/stickers/vox/dish-francis-bowl.svg",
   "/stickers/vox/dish-francis-salad.svg", "/stickers/vox/dish-george-braise.svg", "/stickers/vox/dish-hildegard-steep.svg", "/stickers/vox/dish-hildegard-tea.svg",

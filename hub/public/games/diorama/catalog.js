@@ -1,5 +1,5 @@
 // Catalog for the 3D Voxel Diorama & Prize Box (angelio.org/games/diorama/).
-// Pure data module: 54 collectible figurines/props, 14 unlockable 3D worlds, and Studio scene merge helpers.
+// Pure data module: 100 collectible figurines/props, 14 unlockable 3D worlds, and Studio scene merge helpers.
 
 import { ANIMAL_VARIANTS } from "./animals.js";
 import { FOOD_CATALOG } from "../../js/food-voxels.js";
@@ -305,6 +305,40 @@ export const PIECES = [
     blurb: "A warm glowing lantern along the stone path.", sound: "chime",
   },
 
+  // ── From Bell Tower (8): the game's towers and props. Made in belfry-props.js; his upload with the same slug wins. ──
+  {
+    id: "prop-stone-spire", name: "Stone Spire", category: "props", rarity: "special", belfry: "spire", fit: [9.6, 28],
+    vox: ["bell-tower-spire"], blurb: "A stone bell tower with a tall pointed spire and a gold cross.", sound: "bell",
+  },
+  {
+    id: "prop-clock-tower", name: "Clock Tower", category: "props", rarity: "rare", belfry: "clock", fit: [9.6, 28],
+    vox: ["bell-tower-clock"], blurb: "A brick tower with a big clock and a green roof.", sound: "bell",
+  },
+  {
+    id: "prop-eastern-belfry", name: "Eastern Belfry", category: "props", rarity: "rare", belfry: "eastern", fit: [9.6, 28],
+    vox: ["bell-tower-eastern"], blurb: "A white belfry with a blue onion dome and a three-bar cross.", sound: "bell",
+  },
+  {
+    id: "prop-night-tower", name: "Night Tower", category: "props", rarity: "rare", belfry: "night", fit: [9.6, 28],
+    vox: ["bell-tower-night"], blurb: "A sandstone tower with a round window that glows.", sound: "bell",
+  },
+  {
+    id: "prop-church-bell", name: "Church Bell", category: "props", rarity: "special", belfry: "bell", fit: [7, 8],
+    vox: ["bell-tower-bell"], swap: { "#ff00ff": "#e3b341" }, blurb: "A big bronze bell with a gold band. Ding dong!", sound: "bell",
+  },
+  {
+    id: "prop-semantron", name: "Wooden Board", category: "props", rarity: "special", belfry: "board",
+    vox: ["bell-tower-board"], blurb: "The semantron: monks strike this board with a mallet to call everyone to prayer.", sound: "pop",
+  },
+  {
+    id: "prop-town-house", name: "Town House", category: "props", rarity: "common", belfry: "house", fit: [7, 9],
+    vox: ["bell-tower-house"], blurb: "A little house from the town at the foot of the bell tower.", sound: "pop",
+  },
+  {
+    id: "prop-dove", name: "White Dove", category: "animals", rarity: "special", belfry: "dove", fit: [5, 4],
+    vox: ["bell-tower-dove"], blurb: "A white dove, like the ones that fly up from the belfry.", sound: "chime",
+  },
+
   // ── Garden, Nature & Animals (6) ──
   {
     id: "prop-pine", name: "Evergreen Pine", category: "nature", rarity: "common", starter: true,
@@ -350,7 +384,7 @@ export const PIECES = [
     sound: a.sound,
   })),
 
-  // ── Parish Kitchen (26 food voxels) ──
+  // ── Convent Kitchen (26 food voxels) ──
   ...FOOD_CATALOG.filter((f) => f.id !== "burnt_lump").map((f) => ({
     id: `kitchen-${f.id}`,
     name: f.name,

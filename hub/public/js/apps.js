@@ -99,9 +99,9 @@ export const APP_LIST = [
     say: "Bell Tower. Copy the bells, ring real hymns on the ropes, then read them off the staff, floor by floor up the tower.",
   },
   {
-    name: "Parish Kitchen", path: "kitchen", subject: "games", grades: "All ages", emoji: "🍳",
+    name: "Convent Kitchen", path: "kitchen", subject: "games", grades: "All ages", emoji: "🍳",
     blurb: "Prep & cook saint-inspired feast meals",
-    say: "Parish Kitchen. Tap ingredients, chop, measure, cook, and serve warm meals inspired by the saints.",
+    say: "Convent Kitchen. Help the sisters cook the parish dinner: chop, measure, cook, and serve warm meals inspired by the saints.",
   },
   { name: "Catholic History", subject: "history", grades: "All ages", emoji: "⛪", blurb: "Saints, the early Church and the great moments, on drag-and-drop timelines." },
 ];

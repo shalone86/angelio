@@ -17,7 +17,7 @@ const memStore = (init = {}) => {
   return { m, getItem: (k) => m[k] ?? null, setItem: (k, v) => { m[k] = String(v); } };
 };
 
-test("diorama catalog has 92 pieces (including 30 animal variants, 26 kitchen foods, and 8 things to carry), 14 worlds (chapel and meadow free), valid categories, and clean merge", () => {
+test("diorama catalog has 100 pieces (including 30 animal variants, 26 kitchen foods, 8 Bell Tower pieces and 8 things to carry), 14 worlds (chapel and meadow free), valid categories, and clean merge", () => {
   assert.equal(GRID, 8);
   assert.equal(STAGE_BOX_COST, 120);
   assert.equal(BASES.length, 14);
@@ -28,11 +28,11 @@ test("diorama catalog has 92 pieces (including 30 animal variants, 26 kitchen fo
     assert.ok(b.name && b.short && b.emoji && b.backdropSlug && b.style && b.palette?.sky && b.palette?.tileA);
   }
 
-  assert.equal(PIECES.length, 92);
+  assert.equal(PIECES.length, 100);
   assert.equal(PIECES.filter((p) => p.food).length, 26);
   assert.equal(PIECES.filter((p) => p.item).length, 8);
   assert.equal(STARTER_IDS.length, 4);
-  assert.equal(new Set(PIECES.map((p) => p.id)).size, 92);
+  assert.equal(new Set(PIECES.map((p) => p.id)).size, 100);
   const catIds = new Set(CATEGORIES.map((c) => c.id).filter((id) => id !== "all"));
   for (const p of PIECES) {
     assert.ok(catIds.has(p.category), `${p.id} category ${p.category}`);
@@ -69,7 +69,7 @@ test("shared kit bellsForRound and awardBells accumulate cleanly across arcade r
   assert.deepEqual(fields, { bells: 100, earned: 100, spent: 0 }); assert.ok(l);
 });
 
-test("Prize Box unlocks every figurine (62), world (12) and drawn pose with zero duplicates until complete", () => {
+test("Prize Box unlocks every figurine (70), world (12) and drawn pose with zero duplicates until complete", () => {
   let bells = { bells: 0, earned: 0, spent: 0 };
   let dio = defaultDiorama();
   assert.deepEqual(dio.unlockedBases, ["chapel", "meadow"]);
@@ -78,7 +78,7 @@ test("Prize Box unlocks every figurine (62), world (12) and drawn pose with zero
   assert.equal(wCheck.ok, true);
   assert.equal(wCheck.free, true);
   assert.equal(wCheck.reason, "welcome");
-  assert.equal(wCheck.remaining, 100);
+  assert.equal(wCheck.remaining, 108);
 
   const wOpen = openPrizeBox(bells, dio, () => 0.2);
   assert.equal(wOpen.ok, true);
@@ -93,10 +93,10 @@ test("Prize Box unlocks every figurine (62), world (12) and drawn pose with zero
   assert.equal(canOpenBox(bells, dio).reason, "need-bells");
   assert.equal(canOpenBox(bells, dio).need, 25);
 
-  // Give enough bells for all remaining 99 boxes (pieces + worlds) and 2 drawn poses
+  // Give enough bells for all remaining 107 boxes (pieces + worlds) and 2 drawn poses
   const poseRewards = [{ body: "child", pose: "wave" }, { body: "child", pose: "peek" }];
   let price = 0;
-  for (let n = 0; n < 101; n++) price += mysteryBoxCost(n);
+  for (let n = 0; n < 109; n++) price += mysteryBoxCost(n);
   bells = { bells: price, earned: price, spent: 0 };
   let step = 0;
   let sawBase = false, sawPiece = false, sawPose = false;
@@ -116,7 +116,7 @@ test("Prize Box unlocks every figurine (62), world (12) and drawn pose with zero
   assert.equal(bells.bells, 0);
   assert.equal(bells.spent, price);
   assert.deepEqual([...dio.poses.child].sort(), ["peek", "wave"]);
-  assert.equal(new Set(dio.unlocked).size, 92);
+  assert.equal(new Set(dio.unlocked).size, 100);
   assert.equal(new Set(dio.unlockedBases).size, 14);
   assert.equal(canOpenBox({ bells: 500, earned: 500, spent: 0 }, dio).reason, "complete");
   assert.equal(openPrizeBox({ bells: 500, earned: 500, spent: 0 }, dio).ok, false);
@@ -250,9 +250,9 @@ test("topWorldTabs prioritizes populated and most-viewed unlocked worlds while k
   assert.equal(tabs.length, 3);
 });
 
-test("demoDiorama unlocks all 92 pieces and 14 worlds with valid seeded builds", () => {
+test("demoDiorama unlocks all 100 pieces and 14 worlds with valid seeded builds", () => {
   const demo = demoDiorama(BASES);
-  assert.equal(demo.unlocked.length, 92);
+  assert.equal(demo.unlocked.length, 100);
   assert.equal(demo.unlockedBases.length, 14);
   assert.equal(demo.welcomeClaimed, true);
   assert.deepEqual(topWorldTabs(demo, BASES, 3).map((b) => b.id), ["chapel", "fuji", "moon"]);
@@ -286,7 +286,7 @@ test("two free scenes for new saves and for older one-scene saves; purchases sta
   assert.equal(setBase(fresh, "meadow").ok, true);
   assert.equal(placePiece(fresh, "meadow", "parish-boy", 1, 1).ok, true);
   const rewards = canOpenBox({ bells: 0 }, fresh);
-  assert.equal(rewards.remaining, 100);
+  assert.equal(rewards.remaining, 108);
 
   // The tour flag survives saving and opening a box.
   const seen = { ...fresh, tourSeen: true };
@@ -388,4 +388,27 @@ test("box count survives a save that lost it or a synced copy: derived from unlo
   assert.equal(boxesOpened({ ...six, stageBoxes: 2, freeOpened: 1 }), 2);
   assert.equal(boxesOpened({ ...six, poses: { child: ["wave", "peek"] } }), 7);
   assert.equal(loadDiorama(memStore({ [DIORAMA_KEY]: JSON.stringify({ ...dio, opened: 3 }) })).opened, 3);
+});
+
+test("Bell Tower's towers and props are in the diorama on the game's checklist slugs, made in code until he uploads his", async () => {
+  const { BELFRY_KINDS, belfryVox, belfryModel } = await import("../public/games/diorama/belfry-props.js");
+  const { CHECKLISTS } = await import("../public/js/art-content.js");
+  const slugs = new Set(CHECKLISTS.find((l) => l.id === "bell-tower-props").items.map((i) => i.slug));
+  const pieces = PIECES.filter((p) => p.belfry);
+  assert.deepEqual(pieces.map((p) => p.belfry).sort(), [...BELFRY_KINDS].sort());
+  for (const p of pieces) {
+    assert.ok(slugs.has(p.vox[0]), `${p.id} uses checklist slug ${p.vox[0]}`);
+    const v = belfryVox(p.belfry);
+    assert.ok(v.voxels.length > 20, `${p.belfry} has voxels`);
+    assert.ok(v.voxels.length < 4000, `${p.belfry} stays light for phones (${v.voxels.length})`);
+    assert.ok(v.voxels.every(([x, y, z, c]) => x >= 0 && y >= 0 && z >= 0 && x < v.size[0] && y < v.size[1] && z < v.size[2] && /^#[0-9a-f]{6}$/.test(c)), `${p.belfry} voxels in bounds`);
+    assert.ok(belfryModel(p.belfry).vox.frames[0].voxels.length === v.voxels.length);
+    if (["spire", "clock", "eastern", "night"].includes(p.belfry)) {
+      assert.ok(v.size[0] <= 16 && v.size[1] <= 16, `${p.belfry} stands on one tile`);
+      assert.ok(v.size[2] > 30, `${p.belfry} is a tall tower`);
+    }
+  }
+  // the code-made bell has no pink band; his upload's pink band turns gold on the table
+  assert.ok(!belfryVox("bell").voxels.some((v) => v[3] === "#ff00ff"));
+  assert.equal(pieceById("prop-church-bell").swap["#ff00ff"], "#e3b341");
 });

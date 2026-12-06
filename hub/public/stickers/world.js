@@ -28,7 +28,9 @@ const VOX_NAMES = {
   "dish-brigid-glaze": "St. Brigid's Warm Honey Butter", "dish-patrick-melt": "St. Patrick's Shamrock Melt",
   "dish-martha-dip": "St. Martha's Warm Honey Dip", "dish-peter-pie": "St. Peter's Key Lime Pie",
   "dish-brigid-scones": "St. Brigid's Butter Scones", "dish-clare-pesto": "St. Clare's Blended Herb Pesto",
-  "dish-andrew-fish": "St. Andrew's Roasted Fish", "dish-george-braise": "St. George's Braised Dragon Fish",
+  "dish-andrew-fish": "St. Andrew's Roasted Fish", "dish-george-braise": "St. George's Braised Dragon Fish",  // Bell Tower's towers and props, baked from the game's voxels (tools/vox-stickers.mjs): things to add, after the church things.
+  "bell-tower-spire": "Stone Spire", "bell-tower-clock": "Clock Tower", "bell-tower-eastern": "Eastern Belfry", "bell-tower-night": "Night Tower",
+  "bell-tower-bell": "Church Bell", "bell-tower-board": "Wooden Board", "bell-tower-dove": "White Dove", "bell-tower-house": "Town House",
 };
 const art = (e) => {
   const s = String(e ?? "");

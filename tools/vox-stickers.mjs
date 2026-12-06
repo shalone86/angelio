@@ -9,6 +9,7 @@ import { readVox } from "../hub/public/js/vox.js";
 import { recolor } from "../apps/candles/public/js/looks.js";
 import { FOOD_CATALOG, buildFood } from "../hub/public/js/food-voxels.js";
 import { writeVox } from "../hub/public/js/voxwrite.js";
+import { belfryVox } from "../hub/public/games/diorama/belfry-props.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC_DIR = join(ROOT, "art", "vox");
@@ -54,6 +55,18 @@ export const VOX_MANIFEST = [
     look: { hair: "#d8d4cc", skin: "#b97f55", eyes: "#3b2414", dress: "#e07a2e", belt: "#4a2c1a", shoes: "#4a2c1a" } },
 ];
 
+// Bell Tower's towers and props, made in code (hub/public/games/diorama/belfry-props.js) until he uploads his.
+export const BELFRY_STICKERS = [
+  { slug: "bell-tower-spire", kind: "spire", name: "Stone Spire" },
+  { slug: "bell-tower-clock", kind: "clock", name: "Clock Tower" },
+  { slug: "bell-tower-eastern", kind: "eastern", name: "Eastern Belfry" },
+  { slug: "bell-tower-night", kind: "night", name: "Night Tower" },
+  { slug: "bell-tower-bell", kind: "bell", name: "Church Bell" },
+  { slug: "bell-tower-board", kind: "board", name: "Wooden Board" },
+  { slug: "bell-tower-dove", kind: "dove", name: "White Dove" },
+  { slug: "bell-tower-house", kind: "house", name: "Town House" },
+];
+
 const YAW = 0.48;   // ~27.5 deg around +Y so the front (+Z) and left (-X) faces read together
 const PITCH = 0.39; // ~22.3 deg downward tilt
 const CY = Math.cos(YAW), SY = Math.sin(YAW);
@@ -96,10 +109,25 @@ function project(x, y, z) {
   return [rx, -(y * CP - rz * SP)]; // [screenX, svgY]
 }
 
-export function renderVoxSvg(voxBytes, { name, look, vestment, rawColor = false }) {
+export function renderVoxSvg(voxBytes, { name, look, vestment, rawColor = false, outsideOnly = false }) {
   const vox = readVox(voxBytes);
-  const { size: [sx, sy], voxels } = vox.frames[0];
+  const { size: [sx, sy, sz], voxels } = vox.frames[0];
   const filled = new Set(voxels.map(([x, y, z]) => `${x},${y},${z}`));
+  // outsideOnly: draw only faces that touch the air outside the model, not the inside of a hollow tower (much smaller files).
+  let outside = null;
+  if (outsideOnly) {
+    outside = new Set(["-1,-1,-1"]);
+    const todo = [[-1, -1, -1]];
+    while (todo.length) {
+      const [x, y, z] = todo.pop();
+      for (const [dx, dy, dz] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) {
+        const n = [x + dx, y + dy, z + dz], k = n.join(",");
+        if (n[0] < -1 || n[1] < -1 || n[2] < -1 || n[0] > sx || n[1] > sy || n[2] > sz || outside.has(k) || filled.has(k)) continue;
+        outside.add(k);
+        todo.push(n);
+      }
+    }
+  }
 
   const cubes = voxels.map(([mvx, mvy, mvz, c]) => {
     const x = mvx - sx / 2 + 0.5;
@@ -116,7 +144,8 @@ export function renderVoxSvg(voxBytes, { name, look, vestment, rawColor = false 
   let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
   for (const v of cubes) {
     for (const f of FACES) {
-      if (filled.has(`${v.mvx + f.dMv[0]},${v.mvy + f.dMv[1]},${v.mvz + f.dMv[2]}`)) continue;
+      const nk = `${v.mvx + f.dMv[0]},${v.mvy + f.dMv[1]},${v.mvz + f.dMv[2]}`;
+      if (filled.has(nk) || (outside && !outside.has(nk))) continue;
       const pts = f.corners.map(([dx, dy, dz]) => {
         const p = project(v.x + dx, v.y + dy, v.z + dz);
         if (p[0] < minX) minX = p[0];
@@ -161,5 +190,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const svg = renderVoxSvg(bytes, { name: f.name, rawColor: true });
     writeFileSync(join(OUT_DIR, `${f.slug}.svg`), svg, "utf8");
   }
-  console.log(`Generated ${VOX_MANIFEST.length + foods.length} voxel stickers in ${OUT_DIR}`);
+  for (const b of BELFRY_STICKERS) {
+    const { size, voxels } = belfryVox(b.kind);
+    writeFileSync(join(OUT_DIR, `${b.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: b.name, rawColor: true, outsideOnly: true }), "utf8");
+  }
+  console.log(`Generated ${VOX_MANIFEST.length + foods.length + BELFRY_STICKERS.length} voxel stickers in ${OUT_DIR}`);
 }

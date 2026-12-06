@@ -16,6 +16,6 @@ test("three.js is the same pinned copy as Candle Rack's", () => {
       .equals(fs.readFileSync(new URL("../../candles/public/vendor/three-r128.min.js", import.meta.url)))
   );
 });
-test("the hub copy of food-voxels.js matches Parish Kitchen's master", () => {
+test("the hub copy of food-voxels.js matches Convent Kitchen's master", () => {
   same("../../../hub/public/js/food-voxels.js", "../public/js/food-voxels.js");
 });

@@ -1,4 +1,4 @@
-// Parish Kitchen: cook saint-inspired dishes in 3D voxels with Angelio's arcade menus, chefs, and stickers.
+// Convent Kitchen: cook saint-inspired dishes in 3D voxels with Angelio's arcade menus, chefs, and stickers.
 import * as S from "./kit/store.js";
 import { jingleOnce } from "./kit/jingle.js";
 S.init("kitchen:v1", { best: 0, highlights: true, expertTimers: false });
@@ -23,6 +23,9 @@ import { playSfx } from "./sfx.js";
 const app = document.getElementById("app");
 const GAMES = "https://angelio.org/games/";
 
+// What you're doing and why: on the home page and before the first round (shown on the wash card and said aloud).
+const INTRO = "The sisters are cooking the parish dinner tonight! Make each dish before the guests get hungry.";
+let introSaid = false;
 let speechBusy = false;
 let speechQueue = [];
 let speechGen = 0;
@@ -69,7 +72,7 @@ const route = createRouter(
             ["highlights", "Highlight needed foods", "Glows and bounces the next ingredients to tap."],
             ["expertTimers", "Expert cook timers", "Adds beep-and-pull burn risk if food stays in the skillet or oven too long."],
           ],
-          about: `<p><b>Parish Kitchen</b> is a 3D voxel cooking arcade game with seven scaffolded stages (from cold prep and chopping up to measuring, baking, blending, roasting, and braising) plus <b>Endless Rush</b>. Every served dish shares a quick story about a Catholic saint! Cooking timers auto-finish safely by default for kids, or grown-ups can turn on <b>Expert cook timers</b>.</p>`,
+          about: `<p><b>Convent Kitchen</b>: the sisters are cooking the parish dinner! It is a 3D voxel cooking arcade game with seven scaffolded stages (from cold prep and chopping up to measuring, baking, blending, roasting, and braising) plus <b>Endless Rush</b>. Every served dish shares a quick story about a Catholic saint! Cooking timers auto-finish safely by default for kids, or grown-ups can turn on <b>Expert cook timers</b>.</p>`,
         }),
     ],
   ],
@@ -108,8 +111,8 @@ function viewHome(menu = false, silent = false) {
   app.innerHTML = `
     <section class="home-head">
       <div class="home-title-wrap">
-        <h1 class="home-title">Parish Kitchen</h1>
-        <p class="home-sub">Cook saint-inspired feast meals!</p>
+        <h1 class="home-title">Convent Kitchen</h1>
+        <p class="home-sub">${INTRO}</p>
       </div>
       <div class="mode-pills">
         <button type="button" class="mode-pill${hi ? " on" : ""}" data-opt="highlights" aria-pressed="${hi}">✨ Highlights ${hi ? "On" : "Off"}</button>
@@ -193,7 +196,7 @@ function viewHome(menu = false, silent = false) {
     })
   );
 
-  if (!silent) sayQueued("Pick a stage in Parish Kitchen!");
+  if (!silent) sayQueued("Pick a stage in Convent Kitchen!");
 }
 
 function viewPlay(stageId) {
@@ -230,7 +233,7 @@ function viewPlay(stageId) {
         <div class="kitchen-stage">
           <div class="emoji-strip" data-strip></div>
           <div class="canvas-wrap" id="canvas-wrap">
-            <canvas class="kitchen-canvas" aria-label="3D Voxel Parish Kitchen"></canvas>
+            <canvas class="kitchen-canvas" aria-label="3D Voxel Convent Kitchen"></canvas>
             <div class="world-labels" id="world-labels" hidden>
               <div class="world-timer" data-world-timer hidden>
                 <div class="wt-row"><span data-wt-icon>🍳</span><strong data-wt-text>2s</strong></div>
@@ -240,6 +243,7 @@ function viewPlay(stageId) {
               <div class="world-side-cue" data-world-side hidden></div>
             </div>
             <div class="wash-box" data-wash>
+              ${introSaid ? "" : `<p class="wash-intro">${INTRO}</p>`}
               <div class="wash-title">🧼 Wash Your Hands!</div>
               <p class="wash-sub" data-wash-sub>Tap 3 times with soap before cooking!</p>
               <div class="wash-bubbles" data-wash-bubbles aria-hidden="true"></div>
@@ -340,7 +344,9 @@ function viewPlay(stageId) {
     idleHintKey = "";
   };
 
-  sayQueued("Wash your hands!");
+  // The first round since the page opened starts with what we're doing and why; after that, just the hands.
+  sayQueued(introSaid ? "Wash your hands!" : `${INTRO} First, wash your hands!`);
+  introSaid = true;
   washBox.addEventListener("click", () => {
     if (!alive || ended || handsClean || washTaps >= 3) return;
     washTaps += 1;

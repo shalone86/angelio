@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Parish Kitchen",
+  "name": "Convent Kitchen",
   "short_name": "Kitchen",
-  "description": "Tap ingredients, prep, measure, cook, and serve saint-inspired feast meals in the parish kitchen.",
+  "description": "Tap ingredients, prep, measure, cook, and serve saint-inspired feast meals in the convent kitchen.",
   "start_url": "./",
   "scope": "/",
   "display": "standalone",
