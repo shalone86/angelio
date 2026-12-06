@@ -1,4 +1,4 @@
-// Angelio Studio: the reading lessons of Letter Lane (Kindergarten) and Read Aloud (1st to 3rd grade). A lesson
+// Angelio Studio: the reading lessons of Letter Lane (Kindergarten) and Read Aloud (1st to 5th grade). A lesson
 // teaches some chunks (sh, ai, -ing…) with picture words, more words and sentences; the games make the questions.
 // The preview runs the real game (/letters/ or /read/ with ?studio) on the unsaved lessons. Save makes them live:
 // both apps load them from /api/content/reading. Rules: /js/reading-content.js (the same ones the server uses).
@@ -110,7 +110,7 @@ $("restartBtn").onclick = () => startPreview();
 $("search").oninput = () => { query = $("search").value.trim().toLowerCase(); renderList(); };
 function renderList() {
   const box = $("list"); box.innerHTML = "";
-  for (const g of [2, 3, 4, 5]) for (const lv of [1, 2]) {
+  for (const g of [2, 3, 4, 5, 6, 7]) for (const lv of [1, 2]) {
     const items = lessons().filter((p) => p.grade === g && p.level === lv && (!query || `${p.title} ${p.focus?.join(" ")}`.toLowerCase().includes(query)));
     if (!items.length) continue;
     box.append(h("div", { class: "group-title" }, `${GRADE_NAMES[g]} · Level ${lv}`));
@@ -175,7 +175,7 @@ function renderEditor() {
     p.title = v;
     if (!savedIds.has(p.id)) { let id = slug(v), k = 2; while (lessons().some((x) => x !== p && x.id === id)) id = `${slug(v)}-${k++}`; p.id = id; sel = id; }
   }, { note: "Edited a lesson", list: true });
-  const grade = h("select", { onchange: () => { p.grade = Number(grade.value); changed(`Moved “${p.title}”`, { editor: true }); } }, ...[2, 3, 4, 5].map((g) => h("option", { value: g, selected: p.grade === g }, GRADE_NAMES[g])));
+  const grade = h("select", { onchange: () => { p.grade = Number(grade.value); changed(`Moved “${p.title}”`, { editor: true }); } }, ...[2, 3, 4, 5, 6, 7].map((g) => h("option", { value: g, selected: p.grade === g }, GRADE_NAMES[g])));
   const level = h("select", { onchange: () => { p.level = Number(level.value); changed(`Moved “${p.title}”`, { editor: true }); } }, ...[1, 2].map((l) => h("option", { value: l, selected: p.level === l }, `Level ${l}`)));
   const move = (d) => {
     const same = lessons().filter((x) => x.grade === p.grade && x.level === p.level), i = same.indexOf(p), other = same[i + d];
@@ -202,7 +202,9 @@ function renderEditor() {
       flag("wordParts", "Parts are whole words", "sun|set, jump|ing: the voice says them, nothing to record"),
       flag("magic", "Magic e", "highlights the vowel that says its name and the quiet e"),
       flag("soft", "Soft c and g", "highlights c and g that say s and j"),
-      flag("start", "Beginnings", "the taught part is at the start (un|lock)"))));
+      flag("start", "Beginnings", "the taught part is at the start (un|lock)"),
+      flag("quiet", "Quiet letters", "highlights the quiet letters (mus|c:|le)"),
+      flag("listed", "Only its own words light up", "in sentences, only this lesson's words are highlighted"))));
   // how it works card
   col.append(card("💡 How it works card",
     labeled("On the card (you can use <b>bold</b>)", input(p.teach, (v) => { p.teach = v; }, { area: true, rows: 3 })),
@@ -243,14 +245,14 @@ function renderEditor() {
       const count = h("span", { class: "count" });
       const upd = () => { const n = String(s[0] ?? "").trim().split(/\s+/).filter(Boolean).length; count.textContent = n; count.classList.toggle("bad", n < lo || n > hi); };
       upd();
-      sbox.append(h("div", { class: "wrow sent" }, input(s[0], (v) => { s[0] = v; upd(); }, { placeholder: p.grade === 5 ? "Two sentences. Like this one." : "The ship is red.", note: `Sentences of “${p.title}”` }),
+      sbox.append(h("div", { class: "wrow sent" }, input(s[0], (v) => { s[0] = v; upd(); }, { placeholder: p.grade >= 5 ? "Two sentences. Like this one." : "The ship is red.", note: `Sentences of “${p.title}”` }),
         input(s[1], (v) => { s[1] = v.trim(); }, { placeholder: "🚢", note: `Sentences of “${p.title}”` }), count,
         h("button", { class: "small danger", onclick: () => { p.sentences.splice(k, 1); drawS(); changed(`Sentences of “${p.title}”`); } }, "✕")));
     });
     sbox.append(h("button", { class: "small", onclick: () => { p.sentences.push(["", ""]); drawS(); } }, "+ a sentence"));
   };
   drawS();
-  col.append(card(["💬 Sentences", h("span", { class: "muted" }, `(at least 5; ${GRADE_NAMES[p.grade] ?? ""}: ${lo} to ${hi} words${p.grade === 5 ? ", two sentences" : ""}; each with its own picture)`)], sbox));
+  col.append(card(["💬 Sentences", h("span", { class: "muted" }, `(at least 5; ${GRADE_NAMES[p.grade] ?? ""}: ${lo} to ${hi} words${p.grade >= 5 ? ", two sentences" : ""}; each with its own picture)`)], sbox));
   lessonProblems();
 }
 

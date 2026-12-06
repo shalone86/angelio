@@ -12,7 +12,7 @@ voice; donations welcome; a paid Pro voice (natural Cloudflare voice) with an ac
 | Doubles | /doubles/ | 1–5 | not on GitHub yet |
 | Grammar! | /grammar/ | 1–5 | not on GitHub yet |
 | Letter Lane | /letters/ | PreK–K | shalone86/letterlane |
-| Read Aloud | /read/ | 1–3 | shalone86/readaloud |
+| Read Aloud | /read/ | 1–5 | shalone86/readaloud |
 | Articulate | /articulate/ (and articulate.shalonely.com, kept on purpose: a friend uses it) | All ages | shalone86/articulation |
 
 ## Read Together (Dec 3, 2026, live)
@@ -32,7 +32,7 @@ A parents-section page (`/read-together/`, not a game): a parent sits with a chi
 
 ## Next up (Nov 30, 2026, after he tests today's work)
 
-- **Fill every app up to 5th grade** where it stops short. Grammar!, Spelling and Writing reached 5th grade on Dec 6, 2026, and Doubles on Dec 6 too (draft PR, live once merged). Today's Lesson still shows Read Aloud stopping at 3rd grade. One app at a time, with "Meet …" intros where a new idea starts.
+- **Fill every app up to 5th grade** where it stops short. Grammar!, Spelling and Writing reached 5th grade on Dec 6, 2026, then Doubles, and Read Aloud (draft PR, live once merged: syllable types, ph/gh, prefixes, Greek and Latin roots, word cousins). One app at a time, with "Meet …" intros where a new idea starts.
 - Then **blind-spot batch 2** (~30 smaller lesson-card fixes from the Nov 30 audit, plus short-i/short-o sentences in Letter Lane that use untaught words).
 
 ## Family voices (Nov 21, 2026)
