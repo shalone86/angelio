@@ -55,7 +55,7 @@ export const TRACKS = {
 export const GRADE_IDS = {
   letters: { PreK: 1, K: 2 },
   read: { 1: 3, 2: 4, 3: 5 },
-  grammar: { 1: 1, 2: 2, 3: 3 },
+  grammar: { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 },
   spell: { 1: 3, 2: 4, 3: 5 },
   write: { 1: 1, 2: 2, 3: 3, 4: 4, 5: 4 },
   snap: { PreK: "prek", K: "numbers" },
@@ -377,9 +377,11 @@ export function keepGoingPick(appId, mod, { kid = activeKid(), store = defaultSt
   }
   return null;
 }
-const KG_CSS = `.keep-going{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px auto 0;padding:0 16px;max-width:560px}
-.keep-going .kg-go{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:72px;text-decoration:none;font-size:1.35rem}
-.keep-going .kg-go small{font-weight:600;font-size:.85rem;opacity:.9}.keep-going .kg-hear{min-width:56px;min-height:56px;font-size:1.4rem}`;
+// A normal-size button (Shalone, Dec 6: the old full-width one was "huge everywhere"), still an easy tap.
+const KG_CSS = `.keep-going{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto 0;padding:0 16px;max-width:560px}
+.keep-going .kg-go{flex:0 1 auto;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:0;max-width:100%;min-height:52px;padding:6px 22px;text-decoration:none;font-size:1.1rem;line-height:1.2}
+.keep-going .kg-go small{font-weight:600;font-size:.8rem;opacity:.9;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.keep-going .kg-hear{min-width:48px;min-height:48px;padding:0;font-size:1.15rem}`;
 /** Put the big "▶ Keep going" button at the top of an app's home (root = the app's #app element). One line in each app. */
 export function mountKeepGoing(root, appId, mod, remembered, opts = {}) {
   const doc = root?.ownerDocument;
