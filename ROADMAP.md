@@ -8,7 +8,7 @@ voice; donations welcome; a paid Pro voice (natural Cloudflare voice) with an ac
 | App | Path | Grades | Repo |
 |---|---|---|---|
 | PreK Math | /snap/ | PreK | shalone86/snap-split |
-| Regroup! | /regroup/ | 1–3 | shalone86/regroup |
+| Regroup! | /regroup/ | 1–5 | shalone86/regroup |
 | Doubles | /doubles/ | 1–5 | not on GitHub yet |
 | Grammar! | /grammar/ | 1–5 | not on GitHub yet |
 | Letter Lane | /letters/ | PreK–K | shalone86/letterlane |
@@ -532,7 +532,7 @@ Reviewed against PreK–5 Math & ELA scopes (IXL PreK–Grade 5). Core rule: **z
 
 ### Math (6 tiles total)
 - **PreK Math** (was Snap & Split) *(PreK → PreK–K)*: Add **count to 20 / teen numbers**, **Make 10 & bridge to 20** (two ten-frames), **3D solid shapes**, **sides & corners**, and **position words**.
-- **Regroup!** *(1–3 → extend to 4–5)*: Add **compare (`< > =`) & order**, **even/odd**, **rounding (10/100)**, and **word problems**, plus **G4–5 cap** (**Decimals** world using the same colored trading lanes, multi-digit arithmetic).
+- **Regroup!** *(1–3 → extend to 4–5)*: Add **compare (`< > =`) & order**, **even/odd**, **rounding (10/100)**, and **word problems**, plus **G4–5 cap** (**Decimals** world using the same colored trading lanes, multi-digit arithmetic). **Number Sense 4–5 (Dec 6, 2026):** big numbers to 999,999, compare & order (`< > =`), ten times as much, decimal places to thousandths, comparing decimals, ten times & one tenth.
 - **Doubles** *(1–5)*: **Grades 4–5 built (Dec 6, 2026)**, each worked by tapping: times tens and hundreds, Meet the Area Model (1 × 2-digit, 1 × 3-digit, 2 × 2-digit), Meet Remainders, leftover stories (round up, full groups, leftovers), sharing tens then ones, factor pairs and primes; Meet Order of Operations, words to expressions, × and ÷ by 10, 100, 1,000 and powers of 10, Meet the Stacked Way, 2-digit divisors (partial quotients), decimal and money doubles and halves, groups of tenths; an All-Stars round each. Still to add: the strategy levels and Area & Perimeter below, Doubles Sense for 4–5. Earlier plan: Add **`×0, 1, 3, 6, 7, 8, 9` strategy levels** (facts to 12), **Area & Perimeter** on the existing array grid, and **word problems**, plus **G4–5 cap** (area-model multi-digit ×, division with remainders, factors/primes, order of operations).
 - **Fraction Feast** *(1–3 → extend to 4–5)*: Add **fractions = whole numbers** and ordering, plus **G4–5 cap** (mixed numbers / fractions > 1, add/subtract fractions, multiply fractions, fractions ↔ decimals).
 - **Measurement, Time & Money** *(K–5 — expands planned A8 into 4 tabs)*:

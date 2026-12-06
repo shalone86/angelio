@@ -18,7 +18,7 @@ import { viewSense } from "./senseview.js";
 import { showLesson } from "./kit/lesson.js";
 import { introFor } from "./lessons.js";
 import { keepDockVisible } from "./kit/dock.js";
-import { SENSE_LEVELS, words } from "./sense.js";
+import { SENSE_LEVELS, SENSE_GRADES, words, placeClass, placeInfo } from "./sense.js";
 import { viewShow } from "./show.js";
 import { EST_LEVELS, estLevel, estForGrade } from "./estimate.js";
 import { viewEstimate, viewEstWatch } from "./estview.js";
@@ -194,23 +194,26 @@ function senseSection() {
     <section class="world sense-home">
       <div class="world-head">
         <span class="world-emoji" aria-hidden="true">🔢</span>
-        <div><h2>Number Sense</h2><p class="muted small">Numbers, words, expanded form, blocks and places. What number is in the tens place?</p></div>
+        <div><h2>Number Sense</h2><p class="muted small">Numbers, words, expanded form, blocks and places. What number is in the tens place? Grades 4 and 5: big numbers, greater and less, and decimals.</p></div>
       </div>
+      ${SENSE_GRADES.map((g) => `
+      <h3 class="sense-grade">Grade ${g}</h3>
       <div class="stage-grid">
-        ${SENSE_LEVELS.map((L) => {
+        ${SENSE_LEVELS.filter((L) => L.grade === g).map((L) => {
           const pr = S.progress(L.id);
+          const chips = L.chips.map((i) => `<span class="chipmini ${placeClass(i)}">${placeInfo(i).letter}</span>`).join("");
           return `<div class="stage-card${pr.done ? " done" : ""}">
-            <a class="stage-main" href="#/sense/${L.id}"><span class="stage-emoji">${L.emoji}</span><span>${placeChips(L.places)}</span><b>${L.title}</b>${starsHtml(pr.stars)}</a>
+            <a class="stage-main" href="#/sense/${L.id}"><span class="stage-emoji">${L.emoji}</span><span>${chips}</span><b>${L.title}</b>${starsHtml(pr.stars)}</a>
           </div>`;
         }).join("")}
-      </div>
+      </div>`).join("")}
       <p class="sense-sample small muted"><b class="c2">300</b> + <b class="c1">40</b> + <b class="c0">7</b> = <b class="c2">3</b><b class="c1">4</b><b class="c0">7</b> = <b class="c2">three hundred</b> <b class="c1">forty</b><b class="c0">-seven</b></p>
     </section>`;
 }
 
 function viewNumbers() {
   app.innerHTML = `<h1>Number Sense</h1>
-    <p class="muted">8 questions a round: read the blocks, match standard form, expanded form and number words (both ways), and find what digit is in each place and how much it's worth.</p>
+    <p class="muted">8 questions a round: read the blocks, match standard form, expanded form and number words (both ways), and find what digit is in each place and how much it's worth. Grades 4 and 5 add big numbers to 999,999, comparing with &gt; &lt; =, ten times as much, and decimals to thousandths.</p>
     <div class="row mb-3">
       <a class="btn primary" href="#/show">🔢 Open Big Number Board</a>
     </div>
