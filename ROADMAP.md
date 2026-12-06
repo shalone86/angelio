@@ -10,7 +10,7 @@ voice; donations welcome; a paid Pro voice (natural Cloudflare voice) with an ac
 | PreK Math | /snap/ | PreK | shalone86/snap-split |
 | Regroup! | /regroup/ | 1–3 | shalone86/regroup |
 | Doubles | /doubles/ | 1–3 | not on GitHub yet |
-| Grammar! | /grammar/ | 1–3 | not on GitHub yet |
+| Grammar! | /grammar/ | 1–5 | not on GitHub yet |
 | Letter Lane | /letters/ | PreK–K | shalone86/letterlane |
 | Read Aloud | /read/ | 1–3 | shalone86/readaloud |
 | Articulate | /articulate/ (and articulate.shalonely.com, kept on purpose: a friend uses it) | All ages | shalone86/articulation |
@@ -32,7 +32,7 @@ A parents-section page (`/read-together/`, not a game): a parent sits with a chi
 
 ## Next up (Nov 30, 2026, after he tests today's work)
 
-- **Fill every app up to 5th grade** where it stops short (Today's Lesson shows the gaps: Grammar and Spelling have no 4th–5th stages, Writing has no 5th). One app at a time, with "Meet …" intros where a new idea starts.
+- **Fill every app up to 5th grade** where it stops short. Grammar!, Spelling and Writing reached 5th grade on Dec 6, 2026. Today's Lesson still shows Read Aloud and Doubles stopping at 3rd grade. One app at a time, with "Meet …" intros where a new idea starts.
 - Then **blind-spot batch 2** (~30 smaller lesson-card fixes from the Nov 30 audit, plus short-i/short-o sentences in Letter Lane that use untaught words).
 
 ## Family voices (Nov 21, 2026)
@@ -457,7 +457,7 @@ wherever a sound is marked `{{tuh}}` in spoken text (kit `tts.js` → `setClips`
   right spelling of three, fill the missing part, and build it from letter tiles, in the same phonics order as
   Read Aloud (short vowels, -ck/ll/ss/ff, sh/ch/th, blends, magic e, vowel teams, bossy r, endings), plus suffix
   rules (drop e, double, y → i, f → ves), silent letters, ABC order, and **My Words** (weekly school lists a
-  parent types in). **4th–5th grade** (Dec 6, 2026, draft PR): oo/ew/ue, au/aw, soft c and g, ph/gh, Meet prefixes,
+  parent types in). **4th–5th grade** (Dec 6, 2026): oo/ew/ue, au/aw, soft c and g, ph/gh, Meet prefixes,
   -ful/-less/-ness/-ly, Meet homophones, Meet guide words; i before e, doubling in longer words, -able/-ible,
   -sion/-tion, Meet word roots, more homophones, guide words to the 3rd letter, more silent letters. Every 4th–5th
   word has a sentence read aloud and shown with a blank. there/their/they're, to/too/two, your/you're, its/it's stay
@@ -467,6 +467,9 @@ wherever a sound is marked `{{tuh}}` in spoken text (kit `tts.js` → `setClips`
   draft editing in place, and a live Grade 3–4 Writer's Checklist) — complete sentences, building/finishing/expanding/combining
   sentences, fixing run-ons, beginning/middle/end, how-to steps, friendly letters & envelopes, topic/closing sentences,
   "what doesn't belong", transitions, fact vs. opinion + reasons, ordering paragraphs, "show don't tell", summaries, and editing drafts.
+  **5th grade** (Dec 2026, 9 levels, now 39 in all): Meet the Essay (tap the introduction, body and conclusion), Build the Essay,
+  Back It Up (evidence for a reason), Give an Example (free writing), Link Your Ideas (in contrast, similarly, consequently,
+  specifically, in addition), Hook the Reader, Let Them Talk (dialogue), Trim the Extra Words, Link & Type.
 - ~~**Fractions**~~: live as **Fraction Feast** (angelio.org/fractions/). Next ideas: animate equivalent fractions (cut each half into 2 → 4 quarters), fractions greater than 1, grade 4.
 - **Multiplication & division beyond Doubles** (folded into **Doubles**, G4–5 cap): arrays → area model, dealing into groups, remainders.
 - ~~**Measurement, Time & Money**~~ (K–5, built Nov 28, 2026 in `apps/measure/`, `angelio.org/measure/`, ready to deploy): 23 levels across Grades K–5 (18 core levels + 5 Montessori-style concept introductions before coins, clocks, rulers starting at `0`, liquids/mass, and unit conversions), plus animated **🎬 Watch how** demos and K–1 answer audio previews — draggable align-to-`0` ruler (`in`, `¼`/`½`/`¾` in, `cm`), spinning analog clock (`:00`, `:30`, 5 min, exact min, elapsed time, schedules), US coins & bills (`build-money` & making change), tilting balance scale, pouring liquid pitchers (`cups/pt/qt/gal`, `mL/L`), perimeter & area grids, calendars, tally/picture/bar graphs, and fractional (`⅛`/`¼`/`½`) line plots.
@@ -542,9 +545,9 @@ Reviewed against PreK–5 Math & ELA scopes (IXL PreK–Grade 5). Core rule: **z
 ### Reading & Writing (6 tiles total — no new tiles)
 - **Letter Lane** *(PreK–K)*: Add **Sight / Heart words**, **ending & middle sounds**, **Swap-a-Sound** (phoneme manipulation), **confused letters** (`b/d`, `p/q`), **vowels vs. consonants**, and `wh/qu/x` + `-ff/-ll/-ss/-zz`.
 - **Read Aloud** *(1–3, optional G4–5)*: Add **Sight / Heart words** (G1–2), **open vs. closed syllables**, **Short Stories with comprehension questions** (4–6 graded stories per grade covering sequence, main idea, character/setting, cause/effect, inference; G4–5 theme/POV/author's purpose), and **Word Meaning** (synonyms/antonyms, context clues, affix meanings; G4–5 Greek/Latin roots & similes/idioms).
-- **Grammar!** *(1–3, optional G4–5)*: Add **Proofreading marks** *(next up)*, **run-ons**, **4 sentence types**, **subject & predicate**, **helping/linking verbs & future tense**, **confused homophones** (`to/too/two`, `there/their/they're`, `your/you're`, `its/it's`), and **abbreviations/titles**. *(G4–5 cap: 6 compact levels — compound/complex sentences, prepositional phrases, progressive/perfect/modal verbs, reflexive/relative pronouns, adj vs. adv, title formatting.)*
-- **Spelling** *(built Nov 26, 2026 in `apps/spell/`, ready to deploy)*: Phonics-order spelling + parent lists + **suffix spelling rules** (drop `e`, double consonant, `y → i`, `-f/-fe`) + **ABC order**; 4th–5th: prefixes, suffixes, homophones in sentences, **guide words**, word roots *(Dec 6, 2026)*.
-- **Writing Skills** *(live Nov 26, 2026 in `apps/write/`, `angelio.org/write/`, 29 levels)*: Sentence building/expanding/combining, scaffolded QWERTY typing (`⌨️ Write` track across Grades 1–4), paragraph ordering + **"doesn't belong"**, **topic & concluding sentences**, transitions, **fact vs. opinion + reasons**, friendly letters & envelopes. *(G4 cap: show don't tell, short summarizing, in-place draft editing & open-ended checklist writing.)*
+- **Grammar!** *(1–5)*: **Grades 4–5 built (Dec 6, 2026)**: Meet Subject & Predicate, run-ons, and/but/so/or, prepositional phrases, Meet the Helping Verbs (-ing), who/which/whose/where, sound-alike words, adjective or adverb; Meet the Perfect Tenses, keeping the time the same, because/although/unless, either/neither/both, myself/themselves, commas (yes, names, little questions), titles; an All-Stars round each. Still to add: proofreading marks, 4 sentence types, abbreviations, modal verbs, Grammar Sense for 4–5. Earlier plan: Add **Proofreading marks** *(next up)*, **run-ons**, **4 sentence types**, **subject & predicate**, **helping/linking verbs & future tense**, **confused homophones** (`to/too/two`, `there/their/they're`, `your/you're`, `its/it's`), and **abbreviations/titles**. *(G4–5 cap: 6 compact levels — compound/complex sentences, prepositional phrases, progressive/perfect/modal verbs, reflexive/relative pronouns, adj vs. adv, title formatting.)*
+- **Spelling** *(1–5; 1–3 built Nov 26, 4–5 Dec 6, 2026, in `apps/spell/`)*: Phonics-order spelling + parent lists + **suffix spelling rules** (drop `e`, double consonant, `y → i`, `-f/-fe`) + **ABC order**; 4th–5th: prefixes, suffixes, homophones in sentences, **guide words**, word roots *(Dec 6, 2026)*.
+- **Writing Skills** *(live Nov 26, 2026 in `apps/write/`, `angelio.org/write/`, 39 levels through Grade 5)*: Sentence building/expanding/combining, scaffolded QWERTY typing (`⌨️ Write` track across Grades 1–5), paragraph ordering + **"doesn't belong"**, **topic & concluding sentences**, transitions, **fact vs. opinion + reasons**, friendly letters & envelopes. *(G4: show don't tell, short summarizing, in-place draft editing & open-ended checklist writing. G5: essay structure, evidence and examples, bigger linking words, hooks, dialogue, trimming wordy sentences.)*
 - **Articulate**: Keep as-is.
 
 ### Explicitly Out (to prevent bloat)

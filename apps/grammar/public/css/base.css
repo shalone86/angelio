@@ -116,7 +116,8 @@ body.in-game .topbar { display: none; }
 .sticker-item.mini { font-size: 1.35rem; opacity: 0.85; }
 
 /* play screen */
-.play { padding-bottom: 210px; }
+/* The answer bar is fixed to the bottom; app.js keeps --dock-h at its real height, so nothing hides under it. */
+.play { padding-bottom: calc(var(--dock-h, 194px) + 16px); }
 .play-top { display: flex; align-items: center; gap: 8px; padding: 8px 0; }
 .dots { flex: 1; display: flex; justify-content: center; gap: 8px; }
 .dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--border); transition: .3s; }

@@ -181,7 +181,7 @@ export function viewWatch(app, stageId, { onPlay } = {}) {
         <div class="choice-watch-box">
           ${q.subMode !== "sentence-pick" ? `<p class="choice-prompt-text mb-4">${esc(q.prompt || q.lead)}</p>` : ""}
           <div class="choices">
-            ${(q.choices || [q.answer]).map((c) => `<div class="choice-card${c === q.answer ? " right" : ""}">${esc(c)}</div>`).join("")}
+            ${(q.choices || [q.answer]).map((c) => `<div class="choice-card${c === q.answer ? " right" : ""}">${esc(c).replace(/\*([^*]+)\*/g, '<i class="title-i">$1</i>')}</div>`).join("")}
           </div>
         </div>`;
 
@@ -189,7 +189,7 @@ export function viewWatch(app, stageId, { onPlay } = {}) {
       if (!alive) return;
       sfx.right();
       FX.confetti(25);
-      say(bubble, `The correct answer is "${q.answer}"! ${q.hint}`);
+      say(bubble, `The correct answer is "${String(q.answer).replace(/\*/g, "")}"! ${q.hint}`);
     }
   })();
 

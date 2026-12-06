@@ -34,6 +34,15 @@
 .ex-chip { font: 700 1rem/1.35 "Andika", var(--font-body); padding: 6px 12px; border-radius: 12px; background: var(--surface); border: 2px solid var(--border); }
 .ex-chip.good { border-color: var(--green); background: var(--green-soft); color: var(--green-ink); }
 .ex-chip.warn { border-color: var(--red); background: var(--red-soft); color: var(--red-ink); }
+/* Meet the Essay: the essay as a stack of tappable parts (each reads its job aloud) */
+.essay-map { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 420px; margin: 0 auto; }
+.essay-map .essay-part { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; width: 100%; min-height: 48px;
+  padding: 8px 14px; border-radius: 14px; border: 2px solid var(--border); background: var(--surface); color: inherit;
+  font: 700 1rem/1.3 "Andika", var(--font-body); text-align: left; cursor: pointer; }
+.essay-map .essay-part span { font-weight: 600; font-size: .92rem; opacity: .85; }
+.essay-map .essay-part.ep-intro, .essay-map .essay-part.ep-end { border-color: var(--purple); background: var(--purple-soft); color: var(--purple-ink); }
+.essay-map .essay-part.ep-body { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-ink); margin-left: 18px; width: calc(100% - 18px); }
+.essay-map .essay-part:active { transform: scale(.98); }
 .word-pill { font: 700 1.15rem "Andika", var(--font-body); padding: 6px 12px; border-radius: 12px; background: var(--surface); border: 2px solid var(--blue); }
 .blank-demo { display: inline-block; padding: 1px 10px; border-radius: 8px; border: 2px dashed var(--accent-strong); background: var(--yellow-soft); color: var(--red-ink); }
 
