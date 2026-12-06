@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Spelling",
   "short_name": "Spelling",
-  "description": "Grade 1 to 3 phonics and reading, chunk by chunk.",
+  "description": "Grade 1 to 5 spelling, everything read aloud.",
   "start_url": "./",
   "scope": "/",
   "display": "standalone",

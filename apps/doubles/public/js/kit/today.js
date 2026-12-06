@@ -56,7 +56,7 @@ export const GRADE_IDS = {
   letters: { PreK: 1, K: 2 },
   read: { 1: 3, 2: 4, 3: 5 },
   grammar: { 1: 1, 2: 2, 3: 3 },
-  spell: { 1: 3, 2: 4, 3: 5 },
+  spell: { 1: 3, 2: 4, 3: 5, 4: 6, 5: 7 },
   write: { 1: 1, 2: 2, 3: 3, 4: 4, 5: 4 },
   snap: { PreK: "prek", K: "numbers" },
   doubles: { 1: 1, 2: 2, 3: 3 },

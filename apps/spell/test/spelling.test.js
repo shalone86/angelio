@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { LEVELS, MINE, GRADES, makeLevel, wordOf, spellWith, parse, focusIndexes, wrongSpellings, lookAlikes, parseMyWords, sameSound, BAD_WORDS, badFoil, ALL_WORDS, PER_LEVEL, seeded, LETTER_SOUNDS, CHUNK_SOUNDS, soundIdsFor, soundSpeak, QWERTY_ROWS, usesQwerty } from "../public/js/spelling.js";
+import { LEVELS, MINE, GRADES, makeLevel, wordOf, spellWith, parse, focusIndexes, wrongSpellings, lookAlikes, parseMyWords, sameSound, BAD_WORDS, badFoil, ALL_WORDS, PER_LEVEL, seeded, LETTER_SOUNDS, CHUNK_SOUNDS, soundIdsFor, soundSpeak, QWERTY_ROWS, usesQwerty, splitSentence, wordsUpTo, isMeet, GUIDE_POOL } from "../public/js/spelling.js";
+import { stagesFor } from "../public/js/today.js";
 
 test("words: brackets parse, magic e puts the e at the end, the tricky part is highlighted", () => {
   assert.equal(wordOf("r(ai)n"), "rain");
@@ -19,8 +20,8 @@ test("every level is well formed: ids unique, grades known, enough words with pi
     assert.ok(l.teach && l.say && l.title && l.emoji, l.id);
     if (l.kind === "pattern") {
       assert.ok(l.words.length >= 8, `${l.id}: at least 8 words`);
-      for (const [spec, emoji] of l.words) {
-        assert.ok(emoji, `${spec}: picture`);
+      for (const [spec, emoji, sentence] of l.words) {
+        assert.ok(emoji || sentence, `${spec}: a picture or a sentence`);
         assert.ok(l.alt[parse(spec).focus], `${l.id}: ${spec} has other spellings for ${parse(spec).focus}`);
       }
       assert.equal(new Set(l.words.map(([s]) => wordOf(s))).size, l.words.length, `${l.id}: no repeats`);
@@ -29,6 +30,7 @@ test("every level is well formed: ids unique, grades known, enough words with pi
       assert.ok(l.words.length >= 8, `${l.id}: at least 8 words`);
       for (const [w, base, end, emoji, foils] of l.words) {
         assert.ok(emoji && base && end, w);
+        assert.ok(l.prefix ? w.startsWith(end) : true, `${w}: starts with its prefix ${end}`);
         assert.equal(foils.length, 2, `${w}: two wrong spellings`);
         assert.ok(!foils.includes(w) && new Set(foils).size === 2, `${w}: wrong spellings differ from it`);
       }
@@ -88,7 +90,8 @@ test("thousands of levels: 8 questions, the answer is always reachable, no dupli
           const full = q.type === "missing" ? q.pre + c + q.post : c;
           if (full !== q.word) {
             assert.ok(!BAD_WORDS.has(full), `${l.id}: bad choice ${full}`);
-            assert.ok(!sameSound(q.word, full), `${l.id}: homophone ${q.word}/${full}`);
+            // a homophone question's choices are the words that sound the same, on purpose
+            if (q.type !== "fit") assert.ok(!sameSound(q.word, full), `${l.id}: homophone ${q.word}/${full}`);
           }
         }
       }
@@ -189,4 +192,128 @@ test("oi, oy, ou, ow: questions valid over seeds; a wrong pick is never a real w
     if (q.type === "pick") for (const c of q.choices) if (c !== q.answer) assert.ok(!real.has(c), `${c} is another word of the level`);
     if (q.choices) assert.ok(q.choices.includes(q.answer));
   }
+});
+
+// ───────── 4th and 5th grade ─────────
+const G45 = LEVELS.filter((l) => l.grade >= 6);
+
+test("4th and 5th grade: two grades, two levels each, a Meet level where a new idea starts, an about line for each", () => {
+  assert.deepEqual(GRADES.map((g) => g.n), [3, 4, 5, 6, 7]);
+  for (const g of [6, 7]) for (const lv of [1, 2]) assert.ok(G45.filter((l) => l.grade === g && l.level === lv).length >= 4, `grade ${g} level ${lv}`);
+  for (const id of ["g4-meet-prefix", "g4-meet-homophones", "g4-meet-guide", "g5-meet-roots"]) assert.ok(isMeet(LEVELS.find((l) => l.id === id)), id);
+  for (const l of G45) {
+    assert.match(l.id, l.grade === 6 ? /^g4-/ : /^g5-/);
+    assert.ok(l.about && l.about.length < 160, `${l.id}: about`);
+  }
+});
+
+test("4th and 5th grade: every word has a short sentence that uses it, so it can be read aloud and shown with a blank", () => {
+  for (const l of G45.filter((x) => x.words)) for (const w of l.words) {
+    const word = l.kind === "pattern" ? wordOf(w[0]) : w[0];
+    const sentence = l.kind === "rule" ? w[5] : w[2];
+    assert.ok(sentence, `${l.id}: ${word} needs a sentence`);
+    assert.ok(splitSentence(sentence, word), `${l.id}: "${sentence}" uses ${word}`);
+    assert.ok(sentence.split(/\s+/).length <= 9, `${l.id}: "${sentence}" is short`);
+    assert.match(sentence, /[.!?]$/, sentence);
+    assert.ok(word.length <= 11, `${word}: 11 letters at most (the letter boxes fit)`);
+  }
+  assert.deepEqual(splitSentence("Peace be with you.", "peace"), ["", " be with you."]);
+  assert.equal(splitSentence("I see the sea.", "sea")[0], "I see the ");
+  assert.equal(splitSentence("The moon.", "moo"), null, "whole words only");
+});
+
+test("4th and 5th grade questions: the sentence is read aloud, spelling-bee style", () => {
+  for (const l of G45.filter((x) => x.words)) for (let seed = 1; seed < 40; seed++) for (const q of makeLevel(l, seed)) {
+    assert.ok(q.sentence, `${l.id}: ${q.type} ${q.word} has its sentence`);
+    assert.ok(q.say.includes(q.sentence), `${l.id}: "${q.say}" reads the sentence`);
+  }
+});
+
+test("prefixes: the prefix comes first and every letter is kept (un + lock, mis + spell)", () => {
+  const l = LEVELS.find((x) => x.id === "g4-meet-prefix");
+  for (const [w, base, pre] of l.words) assert.equal(pre + base, w);
+  for (let seed = 1; seed < 50; seed++) for (const q of makeLevel(l, seed)) {
+    assert.deepEqual(q.parts, [q.end, q.base]);
+    assert.match(q.say, /^(Spell \w+: )?[A-Z](, [A-Z])*, plus \w+/, q.say);
+    if (q.type === "rule") assert.equal(q.prompt, `${q.end} + ${q.base} = ?`);
+  }
+  assert.ok(l.words.some(([w]) => w === "misspell"));
+  const suf = LEVELS.find((x) => x.id === "g4-suffix");
+  for (const q of makeLevel(suf, 3)) assert.deepEqual(q.parts, [q.base, q.end]);
+});
+
+test("Meet levels ask more easy questions first: more picks, fewer to spell", () => {
+  const count = (qs, t) => qs.filter((q) => q.type === t).length;
+  for (let seed = 1; seed < 30; seed++) {
+    const roots = makeLevel(LEVELS.find((x) => x.id === "g5-meet-roots"), seed);
+    assert.equal(count(roots, "spell"), 2);
+    const pre = makeLevel(LEVELS.find((x) => x.id === "g4-meet-prefix"), seed);
+    assert.equal(count(pre, "spell"), 3);
+    const homo = makeLevel(LEVELS.find((x) => x.id === "g4-meet-homophones"), seed);
+    assert.equal(count(homo, "fit"), 5);
+    assert.equal(count(makeLevel(LEVELS.find((x) => x.id === "g5-homophones"), seed), "fit"), 4);
+    assert.equal(count(makeLevel(LEVELS.find((x) => x.id === "g4-oo-ew"), seed), "spell"), 4);
+  }
+});
+
+test("homophones: every word has a sound-alike in its level; the choices are exactly the words that sound the same", () => {
+  for (const l of LEVELS.filter((x) => x.kind === "homophone")) {
+    const words = l.words.map(([w]) => w);
+    assert.equal(new Set(words).size, words.length, `${l.id}: no repeats`);
+    for (const w of words) assert.ok(words.some((x) => sameSound(w, x)), `${l.id}: ${w} has a sound-alike here`);
+    // there/their/they're, to/too/two, your/you're and its/it's are taught in Grammar!
+    for (const w of ["there", "their", "to", "too", "two", "your", "its"]) assert.ok(!words.includes(w), `${l.id}: ${w} is Grammar's`);
+    for (let seed = 1; seed < 200; seed++) for (const q of makeLevel(l, seed)) {
+      if (q.type !== "fit") continue;
+      assert.ok(q.choices.length >= 2 && q.choices.includes(q.answer), `${q.choices}`);
+      for (const c of q.choices) if (c !== q.answer) assert.ok(sameSound(q.answer, c), `${q.answer}/${c}`);
+      assert.match(q.say, /Which word fits\?$/);
+    }
+  }
+});
+
+test("guide words: the answer is always right by ABC order, and the letter that decides is the one the level teaches", () => {
+  const between = (w, [a, b]) => a < w && w < b;
+  for (const l of LEVELS.filter((x) => x.kind === "guide")) for (let seed = 1; seed < 300; seed++) {
+    const qs = makeLevel(l, seed);
+    assert.deepEqual(qs.map((q) => q.type), [...l.depth.page.map(() => "page"), ...l.depth.where.map(() => "where")]);
+    assert.deepEqual(qs.map((q) => q.p), [...l.depth.page, ...l.depth.where]);
+    for (const q of qs) {
+      const [a, b] = q.guides;
+      assert.ok(a < b, `${a} < ${b}`);
+      const all = q.type === "page" ? [a, b, ...q.choices] : [a, b, q.word];
+      assert.equal(new Set(all.map((w) => w.slice(0, q.p))).size, 1, `${all}: same first ${q.p} letters`);
+      assert.equal(new Set(all.map((w) => w[q.p])).size, all.length, `${all}: letter ${q.p + 1} decides`);
+      for (const w of all) assert.ok(GUIDE_POOL.includes(w), w);
+      if (q.type === "page") {
+        assert.equal(q.choices.filter((c) => between(c, q.guides)).length, 1, `${q.guides}: ${q.choices}`);
+        assert.ok(between(q.answer, q.guides));
+      } else {
+        const spot = q.word < a ? "before" : q.word > b ? "after" : "on";
+        assert.equal(q.answer, spot, `${q.word} on ${a}…${b}`);
+        assert.deepEqual(q.choices, ["before", "on", "after"]);
+      }
+    }
+  }
+  const spots = new Set();
+  for (let seed = 1; seed < 20; seed++) for (const q of makeLevel(LEVELS.find((x) => x.id === "g5-guide"), seed)) if (q.type === "where") spots.add(q.answer);
+  assert.deepEqual([...spots].sort(), ["after", "before", "on"]);
+});
+
+test("ABC order in 3rd grade uses only 1st to 3rd grade words", () => {
+  const pool = new Set(wordsUpTo(5));
+  assert.ok(pool.size > 150);
+  const abc = LEVELS.find((x) => x.id === "g3-abc");
+  for (let seed = 1; seed < 100; seed++) for (const q of makeLevel(abc, seed)) for (const w of q.words) assert.ok(pool.has(w), w);
+});
+
+test("4th and 5th grade use the full keyboard; Today's Lesson offers them for grades 4 and 5", () => {
+  for (const l of G45) assert.equal(usesQwerty(l, {}), true, l.id);
+  for (const [label, prefix] of [["4", /^g4-/], ["5", /^g5-/]]) {
+    const st = stagesFor(label);
+    assert.ok(st.length >= 8, label);
+    for (const s of st) { assert.match(s.id, prefix); assert.ok(s.about, s.id); }
+    assert.ok(st.some((s) => s.intro), `${label}: a Meet stage`);
+  }
+  assert.ok(stagesFor("3").every((s) => /^g3-/.test(s.id)));
 });

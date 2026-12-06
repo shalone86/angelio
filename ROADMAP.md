@@ -457,7 +457,11 @@ wherever a sound is marked `{{tuh}}` in spoken text (kit `tts.js` → `setClips`
   right spelling of three, fill the missing part, and build it from letter tiles, in the same phonics order as
   Read Aloud (short vowels, -ck/ll/ss/ff, sh/ch/th, blends, magic e, vowel teams, bossy r, endings), plus suffix
   rules (drop e, double, y → i, f → ves), silent letters, ABC order, and **My Words** (weekly school lists a
-  parent types in). Next: guide words, homophones (their/there), sentences read aloud for each word.
+  parent types in). **4th–5th grade** (Dec 6, 2026, draft PR): oo/ew/ue, au/aw, soft c and g, ph/gh, Meet prefixes,
+  -ful/-less/-ness/-ly, Meet homophones, Meet guide words; i before e, doubling in longer words, -able/-ible,
+  -sion/-tion, Meet word roots, more homophones, guide words to the 3rd letter, more silent letters. Every 4th–5th
+  word has a sentence read aloud and shown with a blank. there/their/they're, to/too/two, your/you're, its/it's stay
+  in Grammar!. Next: recorded word lists, sentences for 1st–3rd grade words.
 - ~~**Writing skills**~~ (1–4, live Nov 26, 2026 in `apps/write/`, `angelio.org/write/`): 29 levels across Grades 1–4
   (21 concept/sentence/paragraph/letter levels + 8 dedicated `⌨️ Write` QWERTY keyboard levels with glowing beginner hints,
   draft editing in place, and a live Grade 3–4 Writer's Checklist) — complete sentences, building/finishing/expanding/combining
@@ -539,7 +543,7 @@ Reviewed against PreK–5 Math & ELA scopes (IXL PreK–Grade 5). Core rule: **z
 - **Letter Lane** *(PreK–K)*: Add **Sight / Heart words**, **ending & middle sounds**, **Swap-a-Sound** (phoneme manipulation), **confused letters** (`b/d`, `p/q`), **vowels vs. consonants**, and `wh/qu/x` + `-ff/-ll/-ss/-zz`.
 - **Read Aloud** *(1–3, optional G4–5)*: Add **Sight / Heart words** (G1–2), **open vs. closed syllables**, **Short Stories with comprehension questions** (4–6 graded stories per grade covering sequence, main idea, character/setting, cause/effect, inference; G4–5 theme/POV/author's purpose), and **Word Meaning** (synonyms/antonyms, context clues, affix meanings; G4–5 Greek/Latin roots & similes/idioms).
 - **Grammar!** *(1–3, optional G4–5)*: Add **Proofreading marks** *(next up)*, **run-ons**, **4 sentence types**, **subject & predicate**, **helping/linking verbs & future tense**, **confused homophones** (`to/too/two`, `there/their/they're`, `your/you're`, `its/it's`), and **abbreviations/titles**. *(G4–5 cap: 6 compact levels — compound/complex sentences, prepositional phrases, progressive/perfect/modal verbs, reflexive/relative pronouns, adj vs. adv, title formatting.)*
-- **Spelling** *(built Nov 26, 2026 in `apps/spell/`, ready to deploy)*: Phonics-order spelling + parent lists + **suffix spelling rules** (drop `e`, double consonant, `y → i`, `-f/-fe`) + **ABC order** *(next: guide words)*.
+- **Spelling** *(built Nov 26, 2026 in `apps/spell/`, ready to deploy)*: Phonics-order spelling + parent lists + **suffix spelling rules** (drop `e`, double consonant, `y → i`, `-f/-fe`) + **ABC order**; 4th–5th: prefixes, suffixes, homophones in sentences, **guide words**, word roots *(Dec 6, 2026)*.
 - **Writing Skills** *(live Nov 26, 2026 in `apps/write/`, `angelio.org/write/`, 29 levels)*: Sentence building/expanding/combining, scaffolded QWERTY typing (`⌨️ Write` track across Grades 1–4), paragraph ordering + **"doesn't belong"**, **topic & concluding sentences**, transitions, **fact vs. opinion + reasons**, friendly letters & envelopes. *(G4 cap: show don't tell, short summarizing, in-place draft editing & open-ended checklist writing.)*
 - **Articulate**: Keep as-is.
 

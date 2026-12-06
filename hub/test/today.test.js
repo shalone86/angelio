@@ -37,7 +37,7 @@ const EXPECT = {
   letters: { PreK: /^(p-|k-big)/, K: /^k-/ },
   read: { 1: /^g1-/, 2: /^g[123]-/, 3: /^g3-/ }, // (2nd grade's Magic e is named g1-magic-e, its silent letters g3-silent)
   grammar: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/ },
-  spell: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/ },
+  spell: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g4-/, 5: /^g5-/ },
   write: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g4-/, 5: /^g4-/ },
   snap: { PreK: /./, K: /^(count|snap|split|mix|about)-/ },
   doubles: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/ },
@@ -77,8 +77,8 @@ test("which apps are in each track for each grade", () => {
   assert.equal(show("language", "PreK"), "letters");
   assert.equal(show("language", "K"), "letters");
   for (const g of ["1", "2", "3"]) assert.equal(show("language", g), "read,grammar,spell,write");
-  assert.equal(show("language", "4"), "write");
-  assert.equal(show("language", "5"), "write");
+  assert.equal(show("language", "4"), "spell,write");
+  assert.equal(show("language", "5"), "spell,write");
   assert.equal(show("math", "PreK"), "snap");
   assert.equal(show("math", "K"), "snap,measure,maps");
   assert.equal(show("math", "1"), "doubles,regroup,fractions,measure,maps");
@@ -151,7 +151,7 @@ test("Language plan: one stage from each language app for the grade, in order; P
   assert.deepEqual([...new Set(pk.steps.map((s) => s.app))], ["letters"]);
   assert.equal(pk.steps.length, 3);
   const g5 = pickPlan({ track: "language", grade: "5", modules: REAL });
-  assert.deepEqual([...new Set(g5.steps.map((s) => s.app))], ["write"]);
+  assert.deepEqual([...new Set(g5.steps.map((s) => s.app))], ["spell", "write"]);
 });
 test("a finished stage is skipped, the next one in that app is chosen", () => {
   const first = mods.spell.stagesFor("1")[0].id;
