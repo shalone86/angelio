@@ -1,12 +1,19 @@
 // View for Grammar Sense: Fast quiz mode with Montessori symbols and colors.
 
-import { SENSE_LEVELS, SENSE_QUESTIONS_PER_ROUND, makeSenseRound } from "./sense.js";
+import { SENSE_LEVELS, SENSE_QUESTIONS_PER_ROUND, makeSenseRound, plainTitle, filled } from "./sense.js";
 import { PARTS_OF_SPEECH, montessoriSvg } from "./grammar.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { say, nextButton, starsFor, showFinish, pick, esc } from "./kit/ui.js";
 import { speak, stop } from "./kit/tts.js";
 import * as S from "./kit/store.js";
+
+// *Book titles* show slanted; a _____ shows as an empty slot until it's solved.
+const titleHtml = (t) => esc(t).replace(/\*([^*]+)\*/g, '<i class="title-i">$1</i>');
+const sentenceHtml = (q, solved = false) => titleHtml(q.sentence).replace("_____",
+  solved ? `<b class="sense-fill">${esc(q.answer)}</b>` : '<span class="sense-blank" aria-label="blank">_____</span>');
+/** How a line is read aloud: no title stars, and a blank is read as "blank". */
+const spokenLine = (t) => plainTitle(t).replace(/_{2,}/g, " blank ").replace(/\s+/g, " ").trim();
 
 export function viewSenseList(app) {
   app.innerHTML = `
@@ -60,7 +67,7 @@ export function viewSense(app, levelId) {
   let mistakes = 0;
   let current = null;
   // 💬 reads the question and every choice; 💡 gives the hint.
-  const readText = (q) => `${q.q} Is it ${q.choices.join(", ").replace(/, ([^,]*)$/, ", or $1")}?`;
+  const readText = (q) => spokenLine(`${q.q} ${q.sentence ?? ""} Is it ${q.choices.join(", ").replace(/, ([^,]*)$/, ", or $1")}?`);
   app.querySelector("[data-read]").onclick = () => current && speak(readText(current), { force: true });
   app.querySelector("[data-hint]").onclick = () => {
     if (!current) return;
@@ -80,13 +87,14 @@ export function viewSense(app, levelId) {
         <div class="sense-q-card">
           ${meta ? `<div class="sense-pos-badge">${montessoriSvg(q.pos, 28)} <span>${meta.name}</span></div>` : ""}
           <p class="sense-q-text">${esc(q.q)}</p>
+          ${q.sentence ? `<p class="sense-sentence" data-sentence>${sentenceHtml(q)}</p>` : ""}
         </div>`;
       current = q;
       say(bubble, q.q, { spokenOverride: readText(q) }); // read the choices too, for kids still learning to read
 
       dock.innerHTML = `
-        <div class="choices">
-          ${q.choices.map((c) => `<button class="choice-card" data-val="${esc(c)}">${esc(c)}</button>`).join("")}
+        <div class="choices${q.choices.some((c) => /\s/.test(c)) ? " phrase-choices" : ""}">
+          ${q.choices.map((c) => `<button class="choice-card" data-val="${esc(c)}" aria-label="${esc(plainTitle(c))}">${titleHtml(c)}</button>`).join("")}
         </div>`;
 
       let missed = false, revealed = false;
@@ -122,11 +130,16 @@ export function viewSense(app, levelId) {
                   if (b.dataset.val === q.answer) b.classList.add("right");
                 });
                 dots[k]?.classList.add("assisted");
-                say(bubble, `Here's the answer: "${q.answer}". ${q.hint ?? ""}`);
+                const sentenceEl = stage.querySelector("[data-sentence]");
+                if (sentenceEl && q.sentence.includes("_____")) sentenceEl.innerHTML = sentenceHtml(q, true);
+                // a whole sentence is shown as it is; a word or phrase in quotes
+                const shown = /[.?!]$/.test(plainTitle(q.answer)) ? titleHtml(q.answer) : `"${titleHtml(q.answer)}".`;
+                say(bubble, `Here's the answer: ${shown} ${esc(q.hint ?? "")}`,
+                  { spokenOverride: spokenLine(`Here's the answer: ${q.answer}. ${q.hint ?? ""}`) });
                 revealed = true;
                 setTimeout(resolve, 1400); // let them see the answer, then the usual Next button
               } else {
-                say(bubble, q.hint || "Try another choice!");
+                say(bubble, esc(q.feedback?.[val] || q.hint || "Try another choice!"));
               }
             }
           };
@@ -134,7 +147,15 @@ export function viewSense(app, levelId) {
       });
 
       if (!alive) return;
-      if (!revealed) say(bubble, `${pick(["Yes!", "Super!", "Correct!"])}`);
+      if (!revealed) {
+        // Grades 4 and 5: the blank fills in, and the whole sentence (or what was found) is read back.
+        const sentenceEl = stage.querySelector("[data-sentence]");
+        const blankLine = sentenceEl && q.sentence.includes("_____");
+        if (blankLine) sentenceEl.innerHTML = sentenceHtml(q, true);
+        const back = q.spoken ?? (blankLine ? filled(q) : "");
+        const cheer = pick(["Yes!", "Super!", "Correct!"]);
+        say(bubble, back ? `${cheer} ${titleHtml(back)}` : cheer, back ? { spokenOverride: spokenLine(`${cheer} ${back}`) } : {});
+      }
       await nextButton(dock, k < SENSE_QUESTIONS_PER_ROUND - 1 ? "Next ▶" : "Finish 🏁");
     }
 
