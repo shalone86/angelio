@@ -25,6 +25,9 @@ import {
   initCapitalExercise,
 } from "./board.js";
 
+/** A choice sentence on screen: book titles written *like this* show slanted (grade 5 titles). */
+const titleHtml = (t) => esc(t).replace(/\*([^*]+)\*/g, '<i class="title-i">$1</i>');
+
 const FOLLOWUP_PROMPTS = [
   "Let's try this one!",
   "Now, try this question!",
@@ -52,11 +55,11 @@ export class Game {
   }
 
   /** Stages whose whole question (picture sentence and choices) is read to the child, like grade 1. */
-  readsAll() { return this.stage.mode === "irregular-intro"; }
+  readsAll() { return this.stage.mode === "irregular-intro" || this.stage.readsAll === true; }
 
   /** What 💬 reads: the instruction, the sentence (never in a way that gives the answer away) and the choices. */
   readAloudText(q) {
-    const plain = (t) => String(t ?? "").replace(/<[^>]+>/g, "").replace(/_{2,}/g, " blank ").replace(/\s+/g, " ").trim();
+    const plain = (t) => String(t ?? "").replace(/<[^>]+>/g, "").replace(/\*/g, "").replace(/_{2,}/g, " blank ").replace(/\s+/g, " ").trim();
     if (q.readText) return `${plain(q.instruction)} ${q.readText} Is it ${q.choices.join(", ").replace(/, ([^,]*)$/, ", or $1")}?`;
     const parts = [plain(q.instruction)];
     const words = (list) => (list ?? []).map((w) => (typeof w === "string" ? w : w.word)).join(" ");
@@ -129,7 +132,9 @@ export class Game {
         say(this.bubble, q.instruction, readAll ? { spokenOverride: this.readAloudText(q) } : {});
       } else {
         const leadIn = FOLLOWUP_PROMPTS[(k - 1) % FOLLOWUP_PROMPTS.length];
-        const spokenPrompt = readAll ? `${leadIn} ${this.readAloudText(q)}` : q.clue ? `${leadIn} Find ${q.clue}!` : leadIn;
+        const spokenPrompt = readAll ? `${leadIn} ${this.readAloudText(q)}`
+          : q.sayInstruction ? `${leadIn} ${q.instruction}` // grades 4-5 questions about a sentence: each one asks something new
+          : q.clue ? `${leadIn} Find ${q.clue}!` : leadIn;
         say(this.bubble, `<b>${leadIn}</b> ${q.instruction}`, { spokenOverride: spokenPrompt });
       }
 
@@ -553,17 +558,18 @@ export class Game {
             ${choices.map((c, idx) => `
               <button type="button" class="choice-card sentence-option-card" data-choice-idx="${idx}">
                 <span class="option-letter">${String.fromCharCode(65 + idx)}</span>
-                <span class="option-sentence">${esc(c)}</span>
+                <span class="option-sentence">${titleHtml(c)}</span>
               </button>
             `).join("")}
           </div>
         </div>`;
       this.dock.innerHTML = "";
     } else {
+      // Grades 4-5 "ask" questions show the sentence on a card; the right words light up once found.
       this.stageEl.innerHTML = `
         <div class="choice-stage">
           <div class="choice-prompt-card">
-            <p class="choice-prompt-text">${esc(q.prompt || q.lead)}</p>
+            <p class="choice-prompt-text"${q.subMode === "ask" ? " data-ask-sentence" : ""}>${esc(q.prompt || q.lead)}</p>
           </div>
         </div>`;
       this.dock.innerHTML = `
@@ -595,6 +601,12 @@ export class Game {
         storyBlank.textContent = q.answer;
         storyBlank.classList.add("filled", "correct-flash");
         FX.pop(storyBlank, 1.25);
+      }
+      const askSentence = this.stageEl.querySelector("[data-ask-sentence]");
+      const at = askSentence ? String(q.prompt).indexOf(q.answer) : -1;
+      if (at >= 0) {
+        askSentence.innerHTML = `${esc(q.prompt.slice(0, at))}<mark class="ask-mark">${esc(q.answer)}</mark>${esc(q.prompt.slice(at + q.answer.length))}`;
+        FX.pop(askSentence, 1.06);
       }
       const blankSlot = this.stageEl.querySelector("[data-blank-slot]");
       if (blankSlot) {
