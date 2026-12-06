@@ -56,8 +56,8 @@ export const APP_LIST = [
     blurb: "Hear a word and spell it: short vowels to magic e, vowel teams, the rules for endings, ABC order, and this week's words from school.",
   },
   {
-    name: "Writing Skills", path: "write", subject: "language", grades: "Grades 1–4", emoji: "📝",
-    blurb: "Build, fix, and type sentences on the keyboard, write friendly letters, organize paragraphs, and summarize.",
+    name: "Writing Skills", path: "write", subject: "language", grades: "Grades 1–5", emoji: "📝",
+    blurb: "Build, fix, and type sentences on the keyboard, write friendly letters, organize paragraphs, summarize, and plan essays.",
   },
   {
     name: "Watch & Sing", path: "watch", subject: "faith", grades: "All ages", emoji: "🎵",

@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Writing Skills",
   "short_name": "Writing Skills",
-  "description": "Free grade 1 to 4 writing skills: build sentences, fix run-ons, write friendly letters, order paragraphs, and summarize. Everything read aloud.",
+  "description": "Free grade 1 to 5 writing skills: build sentences, fix run-ons, write friendly letters, order paragraphs, summarize, and plan essays. Everything read aloud.",
   "start_url": "./",
   "scope": "/",
   "display": "standalone",

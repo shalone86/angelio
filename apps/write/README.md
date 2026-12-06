@@ -1,6 +1,6 @@
 # Writing Skills 📝
 
-Free grade 1 to 4 writing skills, with everything read aloud. Part of [Angelio](https://angelio.org).
+Free grade 1 to 5 writing skills, with everything read aloud. Part of [Angelio](https://angelio.org).
 Play at **[angelio.org/write/](https://angelio.org/write/)**.
 
 | | Level 1 | Level 2 |
@@ -9,6 +9,7 @@ Play at **[angelio.org/write/](https://angelio.org/write/)**.
 | 2nd Grade | Stretch the sentence, Combine sentences, Fix run-ons | Beginning/middle/end, How-to order, Friendly letters & envelopes |
 | 3rd Grade | Topic sentences, What doesn't belong?, Concluding sentences | Transition words, Fact or opinion?, Order the paragraph |
 | 4th Grade | Show, don't tell · Short summaries · Be the editor | |
+| 5th Grade | Meet the Essay, Build the essay, Back it up, Give an example | Linking words, Hook the reader, Let them talk, Trim extra words, Link & type |
 
 Each level begins with a short "How it works" card, then 6 questions across four interactive modes:
 
@@ -19,7 +20,8 @@ Each level begins with a short "How it works" card, then 6 questions across four
 
 ## Code
 
-- `public/js/writing-data.js`: 21 levels × 8 items (168 handcrafted prompts, passages, letters, and paragraphs).
+- `public/js/writing-data.js`: the choose, build and order levels (handcrafted prompts, passages, letters, paragraphs and essays).
+- `public/js/writing-write-data.js`: the keyboard writing levels (typing, editing and free writing with a live checklist).
 - `public/js/writing.js`: level lookup, seeded shuffling, and question generator (no DOM; tested in `test/writing.test.js`).
 - `public/js/app.js`: screens and interactions. Shared kit in `public/js/kit/` (master copy: `kit/` at the top).
 

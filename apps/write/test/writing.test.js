@@ -2,13 +2,16 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { stagesFor } from "../public/js/today.js";
+import { isIntro } from "../public/js/kit/today.js";
 import {
   GRADES, LEVELS, PER_LEVEL, levelById, makeLevel, starsFor,
   nextGuidedKey, checkTypedSentence, checkFreeWrite, isTypeable, evaluateChecklist,
 } from "../public/js/writing.js";
 
-test("levels: 30 unique levels across Grades 1–4, each with >= 8 complete items", () => {
-  assert.equal(LEVELS.length, 30);
+test("levels: 39 unique levels across Grades 1–5, each with >= 8 complete items", () => {
+  assert.equal(LEVELS.length, 39);
+  assert.deepEqual(GRADES.map((g) => g.n), [1, 2, 3, 4, 5]);
   assert.equal(new Set(LEVELS.map((l) => l.id)).size, LEVELS.length);
   for (const l of LEVELS) {
     assert.ok(GRADES.some((g) => g.n === l.grade), l.id);
@@ -177,4 +180,49 @@ test("saved progress is by level id, so the new bridge level locks nobody out", 
   for (const id of ["g3-write-sentence", "g4-write-vivid", "g3-rewrite-runons"]) assert.ok(ids.includes(id));
   const saved = { "g3-write-sentence": { stars: 3, done: true } };
   assert.ok(saved["g3-write-sentence"].done);
+});
+
+test("5th grade: Meet the Essay comes first, every level has both sets, and Today's Lesson offers it", () => {
+  const g5 = LEVELS.filter((l) => l.grade === 5);
+  assert.equal(g5.length, 9);
+  assert.equal(g5[0].id, "g5-essay-intro");
+  assert.ok(isIntro(g5[0]), "Meet the Essay counts as an intro");
+  assert.deepEqual([...new Set(g5.map((l) => l.level))], [1, 2]);
+  // the tappable essay parts on the How-it-works card each have a line to read aloud
+  const parts = [...g5[0].example.matchAll(/data-say-row="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(parts.length, 4);
+  for (const it of g5[0].items) assert.ok(it.short && it.choices.includes(it.answer));
+  for (const it of levelById("g5-essay-order").items) assert.deepEqual(it.labels, ["Introduction", "Body", "Body", "Conclusion"]);
+  const stages = stagesFor("5");
+  assert.deepEqual(stages.map((s) => s.id), g5.map((l) => l.id));
+  assert.equal(stages[0].intro, true);
+});
+
+test("'Give an Example' wants a real example, not the starter alone or the reason again", () => {
+  for (const it of levelById("g5-write-example").items) {
+    assert.equal(it.starter, "For example,");
+    assert.equal(checkFreeWrite(it.starter, it).ok, false, "starter alone");
+    const reason = it.rules.notCopyOf[0];
+    const again = checkFreeWrite(`For example, ${reason[0].toLowerCase()}${reason.slice(1)}`, it);
+    assert.equal(again.ok, false, `repeated reason accepted: ${reason}`);
+    assert.equal(checkFreeWrite(it.sample, it).ok, true, it.sample);
+  }
+  const dog = levelById("g5-write-example").items[0];
+  assert.equal(checkFreeWrite("For example, my cousin walks two big dogs after school every day.", dog).ok, true);
+  const noStart = checkFreeWrite("My cousin walks two big dogs after school every day.", dog);
+  assert.equal(noStart.ok, false);
+  assert.match(noStart.msg, /For example/);
+});
+
+test("'Link & Type' edits the draft in place: comma after the linking word, next word lowercase", () => {
+  for (const it of levelById("g5-link-type").items) {
+    assert.equal(checkTypedSentence(it.prefill, it).ok, false);
+    assert.equal(checkTypedSentence(it.answer, it).ok, true);
+    const [first, word] = it.answer.split(/(?<=\.) /);
+    assert.match(word, /^[A-Z][a-z ]+, [a-z]/, it.answer);
+    assert.ok(it.prefill.startsWith(first), it.prefill);
+  }
+  const trail = levelById("g5-link-type").items[0];
+  assert.equal(checkTypedSentence("The trail was steep and rocky. However, We made it to the top.", trail).kind, "caps");
+  assert.equal(checkTypedSentence("The trail was steep and rocky. However we made it to the top.", trail).kind, "punct");
 });
