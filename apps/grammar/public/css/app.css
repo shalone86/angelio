@@ -283,6 +283,23 @@
 }
 .option-sentence { flex: 1; line-height: 1.35; }
 
+/* Grades 4-5 questions about a sentence: the sentence on a card, the right words marked once found */
+.choice-prompt-card { max-width: 640px; margin: 0 auto 8px; padding: 14px 18px; border: 2px solid var(--border); border-radius: 18px;
+  background: var(--surface); box-shadow: var(--shadow); text-align: center; }
+.choice-prompt-text { margin: 0; font-size: 1.35rem; font-weight: 800; line-height: 1.45; }
+/* Answers of more than one word: one column, every button the same width and a calmer size */
+.choices.phrase-choices { flex-direction: column; align-items: stretch; width: 100%; max-width: 520px; margin: 0 auto; gap: 8px; }
+.phrase-choices .choice-card { min-height: 56px; padding: 8px 14px; font-size: 1.45rem; line-height: 1.2; }
+/* Short screens (small phones, a page inside another app): tighter spacing so the sentence and the answers both fit */
+@media (max-height: 760px) and (orientation: portrait) {
+  .phrase-choices .choice-card { min-height: 48px; font-size: 1.25rem; padding: 6px 12px; }
+  .choices.phrase-choices { gap: 6px; }
+  .choice-stage { padding: 8px 0; }
+  .choice-prompt-card { padding: 10px 14px; }
+  .choice-prompt-text { font-size: 1.2rem; line-height: 1.4; }
+}
+.ask-mark { padding: 0 4px; border-radius: 8px; background: var(--good-soft); color: inherit; box-shadow: inset 0 0 0 2px var(--good); }
+
 /* ── Montessori Classifier ── */
 .classifier-stage { text-align: center; padding: 12px 0; }
 .target-badge {
@@ -537,6 +554,7 @@
   .track-slots, .bank-tray { gap: 6px; min-height: 48px; }
   .choices { flex-direction: column; align-items: stretch; gap: 6px; }
   .choice-card { min-height: 52px; padding: 6px 10px; font-size: 1.3rem; }
+  .phrase-choices .choice-card { min-height: 46px; font-size: 1.1rem; }
   .analysis-palette { grid-template-columns: repeat(2, 1fr) !important; gap: 6px; }
   .btn.big { font-size: 1.05rem; padding: 8px 14px; min-height: 46px; }
   .onboarding-card { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; align-items: start; padding: 10px 12px; }
@@ -593,6 +611,12 @@
 .verb-card .verb-to { font-size: 1rem; line-height: 1.15; color: var(--accent-strong); }
 .verb-card.on { border-color: var(--good); background: var(--good-soft); transform: scale(1.05); }
 @media (min-width: 601px) { .verb-card .verb-from { font-size: 1.1rem; } .verb-card .verb-to { font-size: 1.2rem; } }
+/* Grades 4-5 Meet cards: three across, a picture, a small label, and the words */
+.verb-wall.meet-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.meet-card .verb-from { font-size: .8rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--muted, #888); }
+.meet-card .verb-to { padding: 0 2px; text-align: center; }
+/* Grade 5 titles: book titles show slanted */
+.title-i { font-style: italic; font-family: Georgia, "Times New Roman", serif; }
 
 /* Meet Irregular Verbs questions: a Today panel (sun) and a Yesterday panel (moon), one blank, 🔊 beside each choice */
 .story-frame { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 520px; margin: 0 auto; }

@@ -36,7 +36,7 @@ test("every app that can be in a plan has js/today.js, a save key and the kit's 
 const EXPECT = {
   letters: { PreK: /^(p-|k-big)/, K: /^k-/ },
   read: { 1: /^g1-/, 2: /^g[123]-/, 3: /^g3-/ }, // (2nd grade's Magic e is named g1-magic-e, its silent letters g3-silent)
-  grammar: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/ },
+  grammar: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g4-/, 5: /^g5-/ },
   spell: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/ },
   write: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g4-/, 5: /^g5-/ },
   snap: { PreK: /./, K: /^(count|snap|split|mix|about)-/ },
@@ -77,8 +77,8 @@ test("which apps are in each track for each grade", () => {
   assert.equal(show("language", "PreK"), "letters");
   assert.equal(show("language", "K"), "letters");
   for (const g of ["1", "2", "3"]) assert.equal(show("language", g), "read,grammar,spell,write");
-  assert.equal(show("language", "4"), "write");
-  assert.equal(show("language", "5"), "write");
+  assert.equal(show("language", "4"), "grammar,write");
+  assert.equal(show("language", "5"), "grammar,write");
   assert.equal(show("math", "PreK"), "snap");
   assert.equal(show("math", "K"), "snap,measure,maps");
   assert.equal(show("math", "1"), "doubles,regroup,fractions,measure,maps");
@@ -151,7 +151,7 @@ test("Language plan: one stage from each language app for the grade, in order; P
   assert.deepEqual([...new Set(pk.steps.map((s) => s.app))], ["letters"]);
   assert.equal(pk.steps.length, 3);
   const g5 = pickPlan({ track: "language", grade: "5", modules: REAL });
-  assert.deepEqual([...new Set(g5.steps.map((s) => s.app))], ["write"]);
+  assert.deepEqual([...new Set(g5.steps.map((s) => s.app))], ["grammar", "write"]);
 });
 test("a finished stage is skipped, the next one in that app is chosen", () => {
   const first = mods.spell.stagesFor("1")[0].id;
@@ -450,10 +450,10 @@ test("the rule: stages that record no stars count as satisfied, so they don't bl
 });
 
 test("the rule: everything at every grade 2+ stars → the fewest stars, then oldest, at the kid's own grade", () => {
-  const list = mods.grammar.stagesFor("3"); // the top grade of Grammar
+  const list = mods.grammar.stagesFor("5"); // the top grade of Grammar
   const saved = { levels: Object.fromEntries(list.map((s, i) => [s.id, { done: 1, stars: i === 3 ? 2 : 3, at: 100 + i }])) };
-  assert.equal(pickStages(mods.grammar, saved, "3", 1)[0].id, list[3].id);
-  assert.deepEqual(pickStages(mods.grammar, saved, "3", 1)[0].why, { kind: "again", stars: 2 });
+  assert.equal(pickStages(mods.grammar, saved, "5", 1)[0].id, list[3].id);
+  assert.deepEqual(pickStages(mods.grammar, saved, "5", 1)[0].why, { kind: "again", stars: 2 });
 });
 
 test("plans carry each step's why, per app, so one app can move up while another practises", () => {

@@ -24,7 +24,7 @@ export const APP_LIST = [
     blurb: "Doubles and halves, then equal groups, arrays, multiplication and division.",
   },
   {
-    name: "Grammar!", path: "grammar", subject: "language", grades: "Grades 1–3", emoji: "✏️",
+    name: "Grammar!", path: "grammar", subject: "language", grades: "Grades 1–5", emoji: "✏️",
     blurb: "Capitals, spaces, end marks, commas, and the parts of speech with Montessori symbols.",
   },
   {
