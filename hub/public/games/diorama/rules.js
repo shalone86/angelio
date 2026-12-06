@@ -6,7 +6,8 @@ import { animalVariantById } from "./animals.js";
 /** Holy things: never under anyone and never on top of anything (his answer: these four). */
 export const HOLY = new Set(["prop-altar", "prop-monstrance", "prop-lamp", "prop-candle-rack"]);
 /** Too big to ever go on top. */
-const BIG = new Set(["prop-pine", "prop-apple-tree", "prop-bell-tower", "prop-well", "prop-wagon", "prop-altar", "prop-flowers", "prop-pew"]);
+const BIG = new Set(["prop-pine", "prop-apple-tree", "prop-bell-tower", "prop-well", "prop-wagon", "prop-altar", "prop-flowers", "prop-pew",
+  "prop-stone-spire", "prop-clock-tower", "prop-eastern-belfry", "prop-night-tower", "prop-church-bell", "prop-semantron", "prop-town-house"]);
 const SMALL_KINDS = new Set(["sheep", "dog", "cat", "rabbit", "chicken", "duck", "mouse"]);
 
 export const animalKind = (piece) => (piece?.animal ? animalVariantById(piece.animal)?.kind ?? null : null);
@@ -65,13 +66,13 @@ const ITEM_KIND = { taper: "everyday", votive: "everyday", basket: "everyday", b
   cross: "liturgical", censer: "liturgical", ripidion: "liturgical" };
 /** How big an item looks in the hands, as a share of the holder's height. */
 const HOLD_SIZE = { taper: 0.45, votive: 0.2, basket: 0.28, bouquet: 0.3, bread: 0.2, cross: 0.95, censer: 0.42, ripidion: 0.9,
-  "prop-lantern": 0.32, animal: 0.38, "prop-monstrance": 0.42 };
+  "prop-lantern": 0.32, "prop-dove": 0.3, animal: 0.38, "prop-monstrance": 0.42 };
 
 export function holdKind(pieceIn) {
   const p = asPiece(pieceIn);
   if (!p) return null;
   if (p.item) return ITEM_KIND[p.item] ?? "everyday";
-  if (p.id === "prop-lantern" || isSmallAnimal(p)) return "everyday";
+  if (p.id === "prop-lantern" || p.id === "prop-dove" || isSmallAnimal(p)) return "everyday";
   if (p.id === "prop-monstrance") return "holy";
   return null; // too big
 }

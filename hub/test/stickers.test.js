@@ -111,6 +111,17 @@ test("playsets keep coming up to about 600 points, each with its own drawing", (
   assert.ok(PROPS.at(-1).need >= 500, "things to add keep coming too");
 });
 
+test("every voxel thing to add (vox:) has a baked picture and a name", () => {
+  const worldSrc = fs.readFileSync(new URL("../public/stickers/world.js", import.meta.url), "utf8");
+  const vox = PROPS.flatMap((p) => p.items).filter((e) => e.startsWith("vox:"));
+  assert.ok(vox.includes("vox:bell-tower-bell"), "Bell Tower's props are things to add");
+  for (const e of vox) {
+    const slug = e.slice(4);
+    assert.ok(fs.existsSync(new URL(`../public/stickers/vox/${slug}.svg`, import.meta.url)), `${slug}.svg exists`);
+    assert.ok(worldSrc.includes(`"${slug}": "`), `world.js names ${slug}`);
+  }
+});
+
 test("every drawn thing (art:) has a picture and a name", () => {
   const worldSrc = fs.readFileSync(new URL("../public/stickers/world.js", import.meta.url), "utf8");
   for (const e of PROPS.flatMap((p) => p.items).filter((e) => e.startsWith("art:"))) {

@@ -1,6 +1,6 @@
-# Parish Kitchen
+# Convent Kitchen
 
-3D voxel cooking arcade game for Angelio (`angelio.org/kitchen/`).
+3D voxel cooking arcade game for Angelio (`angelio.org/kitchen/`). Intro: "The sisters are cooking the parish dinner tonight! Make each dish before the guests get hungry."
 
 ## Does
 - 7 scaffolded stages (`30s` Cold Prep & Chopping, `60s` Butter & Drinks, Measure & Sauté, Dough & Baking, Food Processor, Roast & Braise) + **Endless Rush** (3 hearts).

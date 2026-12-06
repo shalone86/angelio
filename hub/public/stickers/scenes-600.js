@@ -350,7 +350,7 @@ export const GROW_SCENES = [
   },
 ];
 
-/** More things to add, unlocking between the new playsets. "art:altar" and friends are drawings in art/. */
+/** More things to add, unlocking between the new playsets. "art:altar" and friends are drawings in art/; "vox:bell-tower-…" are Bell Tower's voxels, baked in vox/. */
 export const GROW_PROPS = [
   { need: 145, items: ["🎁", "🧦", "🍪", "🥛"] },
   { need: 158, items: ["🏮", "🪔", "🫖", "🧤"] },
@@ -364,6 +364,8 @@ export const GROW_PROPS = [
   { need: 284, items: ["🚌", "🚒", "🚑", "🚦"] },
   { need: 316, items: ["🔥", "art:paschal-candle", "art:censer", "📜"] },
   { need: 336, items: ["art:altar", "art:tabernacle", "art:ambo", "art:font"] },
+  { need: 345, items: ["vox:bell-tower-spire", "vox:bell-tower-clock", "vox:bell-tower-eastern", "vox:bell-tower-night"] },
+  { need: 348, items: ["vox:bell-tower-bell", "vox:bell-tower-board", "vox:bell-tower-dove", "vox:bell-tower-house"] },
   { need: 354, items: ["🍇", "🫒", "🌽", "🍓"] },
   { need: 374, items: ["🧸", "🪀", "🪁", "🧩"] },
   { need: 395, items: ["🐸", "🦆", "🐢", "🦩"] },

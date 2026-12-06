@@ -417,7 +417,7 @@ export const CHECKLISTS = [
     ],
   },
   {
-    id: "parish-kitchen-people", title: "Parish Kitchen: people", game: "Parish Kitchen",
+    id: "parish-kitchen-people", title: "Convent Kitchen: people", game: "Convent Kitchen",
     note: "Your existing characters (man-idle, woman-idle, priest-idle, grandmother-idle, grandfather-idle, child-girl-idle, server-idle, server-walk) stand in until you draw custom kitchen outfits.",
     items: [
       p("chef-idle", "Parish Chef, standing", "Stands behind the kitchen counter with chef colors."),
@@ -427,7 +427,7 @@ export const CHECKLISTS = [
     ],
   },
   {
-    id: "parish-kitchen-foods", title: "Parish Kitchen: ingredients & dishes", game: "Parish Kitchen",
+    id: "parish-kitchen-foods", title: "Convent Kitchen: ingredients & dishes", game: "Convent Kitchen",
     note: "All 27 high-res food voxels built for the kitchen (8 ingredients, 18 saint dishes, and the burnt dish). Download any .vox to tweak in MagicaVoxel; your upload wins.",
     items: FOOD_CATALOG.map((f) => ({
       slug: f.slug,
@@ -449,7 +449,7 @@ export const CHECKLISTS = [
   },
   {
     id: "bell-tower-props", title: "Bell Tower: towers and props", game: "Bell Tower",
-    note: "Everything around the ringers, made in code: four towers (one for each kind of floor), the bells, the doves, the wooden board and the houses of the town. Download mine, change it in MagicaVoxel and upload it with the same name: your bell, dove, board and house go into the game right away. The towers stretch to fit each phone and tablet, so an uploaded tower isn't used in the game yet; download them to try your ringers beside them.",
+    note: "Everything around the ringers, made in code: four towers (one for each kind of floor), the bells, the doves, the wooden board and the houses of the town. Download mine, change it in MagicaVoxel and upload it with the same name: your bell, dove, board and house go into the game right away. The towers stretch to fit each phone and tablet, so an uploaded tower isn't used in the game yet; download them to try your ringers beside them. All eight are also Voxel Diorama prizes and Sticker World stickers: an upload shows in the diorama, while the stickers keep these code-made pictures.",
     items: [
       { slug: "bell-tower-spire", label: "Stone spire", size: [16, 32], download: "belltower:spire", note: "The main tower for the early floors: stone, a pointed spire with four little pinnacles, a gold cross." },
       { slug: "bell-tower-clock", label: "Clock tower", size: [16, 32], download: "belltower:clock", note: "The Carillon floor: brick, a green pyramid roof, the clock above the window and the bells hanging in the window." },

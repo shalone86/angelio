@@ -7,6 +7,7 @@ import { buildFood, foodToScene } from "../../js/food-voxels.js";
 import { GRID, BASES, pieceById, baseById } from "./catalog.js";
 import { animalVariantById, buildAnimalGroup } from "./animals.js";
 import { itemModel } from "./items.js";
+import { belfryModel } from "./belfry-props.js";
 import { HAND_MARKER, bodyOf, ownPoseOf, poseModel } from "./poses.js";
 import { seatHeight, holdSize, canStack } from "./rules.js";
 
@@ -139,7 +140,9 @@ function meshFromVox(slug, model, piece, mats, opts = {}) {
   const cz = (minZ + maxZ) / 2;
   const baseY = minY - 0.5;
   const spanX = maxX - minX + 1, spanY = maxY - minY + 1, spanZ = maxZ - minZ + 1;
-  const fit = Math.min(1, 8.6 / Math.max(spanX, spanZ), 15 / Math.max(1, spanY));
+  // Most figures fit in 8.6 wide and 15 tall; a piece's own `fit` ([wide, tall]) lets a bell tower stand taller.
+  const [fitW, fitH] = piece.fit ?? [8.6, 15];
+  const fit = Math.min(1, fitW / Math.max(spanX, spanZ), fitH / Math.max(1, spanY));
 
   const g = new THREE.Group();
   const root = new THREE.Group();
@@ -179,7 +182,7 @@ function meshFromVox(slug, model, piece, mats, opts = {}) {
         o.position.set(x, y, z);
         o.updateMatrix();
         im.setMatrixAt(i, o.matrix);
-        im.setColorAt(i, col.set(recolorVoxel(c, look, vestment)));
+        im.setColorAt(i, col.set(recolorVoxel(piece.swap?.[String(c).toLowerCase()] ?? c, look, vestment)));
       });
       im.instanceMatrix.needsUpdate = true;
       if (im.instanceColor) im.instanceColor.needsUpdate = true;
@@ -463,6 +466,10 @@ function buildInner(piece, models, mats, { pose = null } = {}) {
   if (!inner && piece.item) {
     const m = itemModel(piece.item);
     if (m) inner = meshFromVox(piece.vox?.[0] ?? `diorama-${piece.item}`, m, piece, mats, { lit });
+  }
+  if (!inner && piece.belfry) { // Bell Tower's towers and props, made in code until he uploads his
+    const m = belfryModel(piece.belfry);
+    if (m) inner = meshFromVox(piece.vox?.[0] ?? `belfry-${piece.belfry}`, m, piece, mats);
   }
   if (!inner && piece.animal) {
     const av = animalVariantById(piece.animal);

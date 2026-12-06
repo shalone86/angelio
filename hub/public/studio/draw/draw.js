@@ -36,7 +36,7 @@ function gamePieces(it) {
   if (what === "food" && kind) {
     const m = buildFood(kind);
     if (m) return [{ make: () => writeVox(m.size, m.voxels), file: `${it.slug}.vox`, label: "Download my version (.vox)",
-      note: `Parish Kitchen uses this ${m.size.join(" × ")} food voxel until you upload yours.` }];
+      note: `Convent Kitchen uses this ${m.size.join(" × ")} food voxel until you upload yours.` }];
   }
   if (what === "item" && kind) { // a prop to carry in the Voxel Diorama: the one the diorama makes until he uploads his
     const m = itemVox(kind);
