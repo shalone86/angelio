@@ -12,7 +12,7 @@ import { todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
 import { esc, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { INGREDIENTS, ING_MAP, STATIONS, formatMeasure, stepToEmoji } from "./recipes.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
-import { CHEFS, chefById, chefOpen } from "./chefs.js";
+import { CHEFS, chefById, chefOpen, houseOf, introFor } from "./chefs.js";
 import {
   newGame, tick, tapIngredient, tapStation, measureAdd, measureDump, measurePour,
   currentStep, neededIngredients, shortNextPrompt, timeLeft, multOf, starsFor,
@@ -23,8 +23,8 @@ import { playSfx } from "./sfx.js";
 const app = document.getElementById("app");
 const GAMES = "https://angelio.org/games/";
 
-// What you're doing and why: on the home page and before the first round (shown on the wash card and said aloud).
-const INTRO = "The sisters are cooking the parish dinner tonight! Make each dish before the guests get hungry.";
+// What you're doing and why (introFor in chefs.js): on the home page and before the first round (shown on the wash
+// card and said aloud). It says "the sisters", or "the brothers" when the kid's chef is a monk.
 let introSaid = false;
 let speechBusy = false;
 let speechQueue = [];
@@ -72,7 +72,7 @@ const route = createRouter(
             ["highlights", "Highlight needed foods", "Glows and bounces the next ingredients to tap."],
             ["expertTimers", "Expert cook timers", "Adds beep-and-pull burn risk if food stays in the skillet or oven too long."],
           ],
-          about: `<p><b>Convent Kitchen</b>: the sisters are cooking the parish dinner! It is a 3D voxel cooking arcade game with seven scaffolded stages (from cold prep and chopping up to measuring, baking, blending, roasting, and braising) plus <b>Endless Rush</b>. Every served dish shares a quick story about a Catholic saint! Cooking timers auto-finish safely by default for kids, or grown-ups can turn on <b>Expert cook timers</b>.</p>`,
+          about: `<p><b>Convent Kitchen</b>: the ${houseOf(myChef())} are cooking the parish dinner! It is a 3D voxel cooking arcade game with seven scaffolded stages (from cold prep and chopping up to measuring, baking, blending, roasting, and braising) plus <b>Endless Rush</b>. Every served dish shares a quick story about a Catholic saint! Cooking timers auto-finish safely by default for kids, or grown-ups can turn on <b>Expert cook timers</b>.</p>`,
         }),
     ],
   ],
@@ -112,7 +112,7 @@ function viewHome(menu = false, silent = false) {
     <section class="home-head">
       <div class="home-title-wrap">
         <h1 class="home-title">Convent Kitchen</h1>
-        <p class="home-sub">${INTRO}</p>
+        <p class="home-sub">${esc(introFor(cur))}</p>
       </div>
       <div class="mode-pills">
         <button type="button" class="mode-pill${hi ? " on" : ""}" data-opt="highlights" aria-pressed="${hi}">✨ Highlights ${hi ? "On" : "Off"}</button>
@@ -185,6 +185,8 @@ function viewHome(menu = false, silent = false) {
       });
       app.querySelectorAll(".peek-locked").forEach((x) => x.classList.remove("peek-locked"));
       if (perk) perk.innerHTML = `<b>${ch.icon} ${esc(ch.name)} (${esc(ch.skill)}):</b> ${esc(ch.blurb)}`;
+      const sub = app.querySelector(".home-sub");
+      if (sub) sub.textContent = introFor(ch);
       sayQueued(ch.say);
     })
   );
@@ -243,10 +245,15 @@ function viewPlay(stageId) {
               <div class="world-side-cue" data-world-side hidden></div>
             </div>
             <div class="wash-box" data-wash>
-              ${introSaid ? "" : `<p class="wash-intro">${INTRO}</p>`}
-              <div class="wash-title">🧼 Wash Your Hands!</div>
+              ${introSaid ? "" : `<p class="wash-intro">${esc(introFor(who))}</p>`}
+              <div class="wash-title" data-wash-title>🧼 Wash Your Hands!</div>
               <p class="wash-sub" data-wash-sub>Tap 3 times with soap before cooking!</p>
-              <div class="wash-bubbles" data-wash-bubbles aria-hidden="true"></div>
+              <div class="wash-sink" data-wash-sink aria-hidden="true">
+                <span class="wash-hands" data-wash-hands>🤲</span>
+                <div class="wash-foam" data-wash-foam></div>
+                <div class="wash-water"><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="wash-sparkles"><i>✨</i><i>✨</i><i>✨</i><i>✨</i></div>
+              </div>
               <div class="wash-dots" data-wash-dots>
                 <span class="w-dot"></span><span class="w-dot"></span><span class="w-dot"></span>
               </div>
@@ -307,7 +314,10 @@ function viewPlay(stageId) {
   const washBox = $("[data-wash]");
   const washBtn = $("[data-wash-btn]");
   const washSub = $("[data-wash-sub]");
-  const washBubbles = $("[data-wash-bubbles]");
+  const washTitle = $("[data-wash-title]");
+  const washSink = $("[data-wash-sink]");
+  const washHands = $("[data-wash-hands]");
+  const washFoam = $("[data-wash-foam]");
   rpToggle.addEventListener("click", () => {
     const open = rpEl.classList.toggle("open");
     rpToggle.setAttribute("aria-expanded", String(open));
@@ -345,41 +355,66 @@ function viewPlay(stageId) {
   };
 
   // The first round since the page opened starts with what we're doing and why; after that, just the hands.
-  sayQueued(introSaid ? "Wash your hands!" : `${INTRO} First, wash your hands!`);
+  sayQueued(introSaid ? "Wash your hands!" : `${introFor(who)} First, wash your hands!`);
   introSaid = true;
+  // Washing hands (his wish, Dec 6 2026): the first two taps scrub soap bubbles onto the hands, the last tap's water
+  // washes them off, then a quick screen of sparkling clean hands (a tap skips it) before the round starts.
+  const RINSE_MS = 700;
+  const SPARKLE_MS = 950;
+  let washDone = false;
+  const startCooking = () => {
+    if (!alive || ended || handsClean) return;
+    clearTimeout(washTimer);
+    handsClean = true;
+    washBox.hidden = true;
+    labelsEl.hidden = false;
+    markActive();
+    renderUI();
+    updateWorldLabels();
+  };
+  const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
   washBox.addEventListener("click", () => {
-    if (!alive || ended || handsClean || washTaps >= 3) return;
+    if (!alive || ended || handsClean) return;
+    if (washDone) { startCooking(); return; } // a tap on the sparkling hands starts right away
+    if (washTaps >= 3) return;
     washTaps += 1;
     markActive();
-    playSfx("wash", washTaps - 1, S.settings().sounds !== false);
     washBox.querySelectorAll(".w-dot").forEach((d, idx) => d.classList.toggle("on", idx < washTaps));
-    for (let i = 0; i < 4; i++) {
-      const b = document.createElement("span");
-      b.className = "w-bubble";
-      b.textContent = "🫧";
-      b.style.left = `${14 + Math.random() * 72}%`;
-      b.style.animationDelay = `${i * 45}ms`;
-      washBubbles.appendChild(b);
-      setTimeout(() => b.remove(), 750);
-    }
     if (washTaps < 3) {
+      playSfx("wash", washTaps - 1, S.settings().sounds !== false);
+      restart(washHands, "rub");
+      for (let i = 0; i < 5; i++) {
+        const b = document.createElement("span");
+        b.className = "w-foam";
+        const size = 12 + Math.random() * 14;
+        b.style.width = b.style.height = `${size.toFixed(0)}px`;
+        b.style.left = `${18 + Math.random() * 64}%`;
+        b.style.top = `${22 + Math.random() * 52}%`;
+        b.style.animationDelay = `${i * 50}ms`;
+        washFoam.appendChild(b);
+      }
       washBtn.textContent = washTaps === 1 ? "🫧 Scrub! (1/3)" : "💧 Rinse! (2/3)";
       return;
     }
-    washBox.classList.add("clean");
-    washBtn.textContent = "✨ Clean! Let's cook!";
-    washSub.textContent = "Nice and clean!";
-    playSfx("ding", 0, S.settings().sounds !== false);
-    scene?.handleEvents([{ type: "hop" }]);
+    // The rinse: water pours, and the bubbles slide off the hands.
+    playSfx("rinse", 0, S.settings().sounds !== false);
+    washSink.classList.add("rinse");
+    washFoam.querySelectorAll(".w-foam").forEach((b, i) => { b.style.animationDelay = `${(i % 5) * 60}ms`; });
+    washBtn.textContent = "💧 Rinse!";
     washTimer = setTimeout(() => {
       if (!alive || ended) return;
-      handsClean = true;
-      washBox.hidden = true;
-      labelsEl.hidden = false;
-      markActive();
-      renderUI();
-      updateWorldLabels();
-    }, 420);
+      washDone = true;
+      washFoam.textContent = "";
+      washSink.classList.remove("rinse");
+      washSink.classList.add("sparkle");
+      washBox.classList.add("clean");
+      washTitle.textContent = "✨ Sparkling clean hands!";
+      washBtn.textContent = "✨ Let's cook!";
+      playSfx("ding", 0, S.settings().sounds !== false);
+      sayQueued("Sparkling clean!", { dropIfBusy: true });
+      scene?.handleEvents([{ type: "hop" }]);
+      washTimer = setTimeout(startCooking, SPARKLE_MS);
+    }, RINSE_MS);
   });
 
   // Create world label tags once

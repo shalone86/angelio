@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { INGREDIENTS, DISH_POOL, formatMeasure } from "../public/js/recipes.js";
 import { STAGES, stageById, isOpen } from "../public/js/stages.js";
-import { CHEFS, chefById, chefOpen } from "../public/js/chefs.js";
+import { CHEFS, chefById, chefOpen, houseOf, introFor } from "../public/js/chefs.js";
 import {
   newGame, tick, tapIngredient, tapStation, measureAdd, measureDump, measurePour,
   currentStep, shortNextPrompt, starsFor, timeLeft,
@@ -43,11 +43,11 @@ function completeCurrentDish(g, { fastDt = 0.2 } = {}) {
   assert.equal(g.dishesDone, startDishes + 1, `Failed to complete ${g.dish?.id}`);
 }
 
-test("8 ingredients, 18 saint dishes, 8 stages, and 8 chefs are valid and complete", () => {
+test("8 ingredients, 18 saint dishes, 8 stages, and 9 chefs are valid and complete", () => {
   assert.equal(INGREDIENTS.length, 8);
   assert.equal(Object.keys(DISH_POOL).length, 18);
   assert.equal(STAGES.length, 8);
-  assert.equal(CHEFS.length, 8);
+  assert.equal(CHEFS.length, 9);
   assert.equal(FOOD_CATALOG.length, 27);
   for (const dish of Object.values(DISH_POOL)) {
     assert.ok(FOOD_CATALOG.some((f) => f.id === dish.foodId), `missing food voxel for ${dish.id}`);
@@ -217,10 +217,11 @@ test("Skillet cook state tracks melted butter and clears on plate and trash", ()
   assert.equal(g2.skilletCooked, false);
 });
 
-test("All 8 chefs carry saint or monastic names", () => {
+test("All 9 chefs carry saint or monastic names", () => {
   assert.deepEqual(
     CHEFS.map((c) => c.name),
     [
+      "Sister Teresa",
       "Brother Lawrence",
       "St. Euphrosynos",
       "St. Paschal",
@@ -267,4 +268,27 @@ test("shortNextPrompt gives concise action-first cues across gather, chop, measu
   assert.equal(shortNextPrompt(coldG), "Tap the plate!");
   tapStation(coldG, "plate");
   assert.equal(shortNextPrompt(coldG), "Ring the bell!");
+});
+
+test("a sister cooks on first play, and a saved pick stays", () => {
+  assert.equal(CHEFS[0].id, "sister");
+  assert.equal(chefById(undefined).id, "sister", "no saved pick: the sister");
+  assert.equal(chefById("gone").id, "sister");
+  assert.equal(chefOpen(CHEFS[0], () => 0), true);
+  assert.equal(chefById("novice").name, "Brother Lawrence", "a kid who picked Brother Lawrence keeps him");
+  assert.equal(chefOpen(chefById("novice"), () => 0), true, "both starters are open from the start");
+  assert.equal(newGame({ stage: "cold" }).chef.id, "sister");
+  assert.equal(CHEFS[0].models[0], "nun-idle", "she shows his Nun once he draws it");
+  assert.equal(chefById("novice").models[0], "monk-idle", "he shows his Monk once he draws it");
+});
+
+test("the words follow the chef: sisters, or brothers when a kid picks a monk", () => {
+  assert.equal(houseOf(chefById("sister")), "sisters");
+  assert.match(introFor(chefById("sister")), /^The sisters are cooking the parish dinner tonight!/);
+  assert.match(introFor(chefById("novice")), /^The brothers are cooking the parish dinner tonight!/);
+  assert.deepEqual(CHEFS.filter((c) => c.brothers).map((c) => c.id), ["novice", "autochop", "fastcook", "patient"]);
+  for (const id of ["autoskillet", "automeasure", "autobake", "autoplate"]) assert.equal(houseOf(chefById(id)), "sisters", id);
+  // the men use men's models and the women women's (until his chef-idle is drawn)
+  const women = new Set(["sister", "automeasure", "autobake", "autoplate"]);
+  for (const c of CHEFS) assert.equal(c.models.at(-1), women.has(c.id) ? "woman-idle" : "man-idle", c.id);
 });
