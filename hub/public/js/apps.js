@@ -52,8 +52,8 @@ export const APP_LIST = [
     blurb: "Blends, endings, long vowels, bossy r, prefixes and more: sound out, spell, and read sentences that grow with each grade.",
   },
   {
-    name: "Spelling", path: "spell", subject: "language", grades: "Grades 1–3", emoji: "🐝",
-    blurb: "Hear a word and spell it: short vowels to magic e, vowel teams, the rules for endings, ABC order, and this week's words from school.",
+    name: "Spelling", path: "spell", subject: "language", grades: "Grades 1–5", emoji: "🐝",
+    blurb: "Hear a word and spell it: short vowels to magic e, vowel teams, the rules for endings, prefixes, homophones, guide words, and this week's words from school.",
   },
   {
     name: "Writing Skills", path: "write", subject: "language", grades: "Grades 1–5", emoji: "📝",
