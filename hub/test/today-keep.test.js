@@ -144,7 +144,7 @@ test("Keep going's grade: the kid's, else the record's, else the app's remembere
   assert.equal(keepGoingPick("grammar", mods.grammar, { kid: null, store: mem(), saved: null }).grade, "1", "nothing known: the app's lowest");
   assert.equal(labelOfAppGrade("spell", 3), "1");
   assert.equal(labelOfAppGrade("letters", 99), "");
-  assert.equal(keepGoingPick("doubles", mods.doubles, { kid: { grade: "5" }, store: mem(), saved: null }).grade, "1", "a grade the app has nothing for falls back, never an empty button");
+  assert.equal(keepGoingPick("read", mods.read, { kid: { grade: "5" }, store: mem(), saved: null }).grade, "1", "a grade the app has nothing for falls back, never an empty button");
 });
 
 function dateOf() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }

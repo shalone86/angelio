@@ -40,7 +40,7 @@ const EXPECT = {
   spell: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g4-/, 5: /^g5-/ },
   write: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g4-/, 5: /^g5-/ },
   snap: { PreK: /./, K: /^(count|snap|split|mix|about)-/ },
-  doubles: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/ },
+  doubles: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g4-/, 5: /^g5-/ },
   regroup: { 1: /^1-/, 2: /^(2-|est-round-10$)/, 3: /^(3-|est-)/, 4: /^(4-|est-any$)/, 5: /^5-/ },
   fractions: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g4-/, 5: /^g5-/ },
   measure: { K: /^k1-/, 1: /^k1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g[45]-/, 5: /^g[45]-/ },
@@ -83,8 +83,8 @@ test("which apps are in each track for each grade", () => {
   assert.equal(show("math", "K"), "snap,measure,maps");
   assert.equal(show("math", "1"), "doubles,regroup,fractions,measure,maps");
   for (const g of ["2", "3"]) assert.equal(show("math", g), "doubles,regroup,fractions,measure,maps");
-  assert.equal(show("math", "4"), "regroup,fractions,measure,maps");
-  assert.equal(show("math", "5"), "regroup,fractions,measure,maps");
+  assert.equal(show("math", "4"), "doubles,regroup,fractions,measure,maps");
+  assert.equal(show("math", "5"), "doubles,regroup,fractions,measure,maps");
 });
 
 // ───────── real saved shapes ─────────

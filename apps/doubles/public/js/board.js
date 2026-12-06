@@ -5,6 +5,8 @@
 // Every board also attaches `stageEl.revealSolution = () => ...` for correct answers & 2nd-mistake reveals.
 
 import { el, sfx, speak, warmUp, beadBarSvg, beadColorFor } from "./kit/index.js";
+import { renderUpperBoard } from "./board45.js";
+import { UPPER_KINDS } from "./upper.js";
 
 function tenAndUnitSvg(n) {
   const tens = Math.floor(n / 10);
@@ -871,15 +873,21 @@ export function renderExerciseBoard(q, stageEl, onPick) {
     };
   }
 
+  // ── Grades 4–5: their own tap-to-solve boards (board45.js) ──
+  const upper = UPPER_KINDS.includes(q.kind);
+  if (upper) renderUpperBoard(q, { visualCard, eqBar, stageEl, fillEquationSlots });
+
   // ── CHOICE BUTTONS (Colorful tactile Montessori answer tiles) ──
-  (q.options || []).forEach((opt) => {
-    const color = beadColorFor(opt <= 10 ? opt : (opt % 10) || 10);
+  (q.options || []).forEach((opt, i) => {
+    const num = Number(opt);
+    const isNum = Number.isInteger(num) && num > 0;
+    const color = beadColorFor(isNum ? (num <= 10 ? num : (num % 10) || 10) : [3, 5, 8, 2][i % 4]);
     const btn = el("button", {
-      class: "choice-tile-btn",
+      class: `choice-tile-btn${String(opt).length > 5 ? " choice-text" : ""}`,
       style: `--tile-accent:${color.fill}`,
       html: `
         <span class="choice-num">${opt}</span>
-        ${opt >= 1 && opt <= 10 ? `<span class="choice-mini-bar">${beadBarSvg(opt, 7)}</span>` : ""}
+        ${!upper && isNum && num <= 10 ? `<span class="choice-mini-bar">${beadBarSvg(num, 7)}</span>` : ""}
       `,
       onclick: () => {
         onPick(opt, btn, choiceBtns);

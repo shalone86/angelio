@@ -1427,3 +1427,147 @@
 .gold-ten-col.counted, .ten-bar-wrap.counted, .unit-bar-wrap.counted { outline: 3px solid var(--yellow, #ffc93c); outline-offset: 2px; border-radius: 8px; }
 .count-badge { position: absolute; top: -10px; right: -8px; background: var(--accent, #ff8a00); color: #fff; font: 800 13px var(--font-body);
   border-radius: 999px; padding: 1px 7px; box-shadow: 0 2px 0 rgb(0 0 0 / .15); }
+
+/* ───────── Grades 4–5 boards (board45.js) ───────── */
+.u-board { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.u-board .pile-title { margin-bottom: 0; }
+.u-run { margin-top: 2px; }
+.u-run:disabled { opacity: 1; background: var(--green-soft); color: var(--green-ink); border-color: var(--green); cursor: default; }
+.hidden-soft { display: none !important; }
+
+/* Pieces: ones, ten-bars, hundred squares; wholes, tenths, hundredths; dollars, dimes, pennies */
+.u-icons { display: inline-flex; flex-wrap: wrap; gap: 3px; align-items: flex-end; justify-content: center; max-width: 100%; }
+.u-icons b { font-size: 13px; color: var(--muted); align-self: center; }
+.u-one, .u-hundth { width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+.u-ten, .u-tenth { width: 8px; height: 40px; border-radius: 3px; background: var(--blue);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 3px, rgb(255 255 255 / .55) 3px 4px); }
+.u-hundred, .u-whole { width: 40px; height: 40px; border-radius: 4px; background-color: var(--red);
+  background-image: linear-gradient(to right, rgb(255 255 255 / .45) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / .45) 1px, transparent 1px);
+  background-size: 4px 4px; }
+.u-whole { background-color: var(--purple); }
+.u-tenth { background-color: var(--blue); }
+.u-hundth { background: var(--green); }
+.u-dollar { width: 40px; height: 22px; border-radius: 4px; background: var(--green-soft); border: 2px solid var(--green); }
+.u-dollar::after { content: "$1"; display: block; font: 900 11px/18px var(--font-body); color: var(--green-ink); text-align: center; }
+.u-dime, .u-penny { width: 24px; height: 24px; border-radius: 50%; background: var(--surface-2); border: 2px solid var(--muted); }
+.u-dime::after { content: "10¢"; display: block; font: 900 8px/20px var(--font-body); color: var(--text); text-align: center; }
+.u-penny { width: 20px; height: 20px; background: var(--yellow-soft); border-color: var(--yellow-dark); }
+.u-penny::after { content: "1¢"; display: block; font: 900 8px/16px var(--font-body); color: var(--yellow-ink); text-align: center; }
+.u-piece-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.u-piece-count { font-size: 14px; font-weight: 800; color: var(--text); }
+
+/* Groups you tap to count (times tens, groups of tenths) */
+.u-groups { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.u-group { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 10px; min-width: 64px;
+  background: var(--surface-2); border: 3px solid var(--border); border-radius: 14px; cursor: pointer; font-family: inherit; color: var(--text); }
+.u-group.counted { background: var(--green-soft); border-color: var(--green); }
+.u-group-top { font-weight: 900; font-size: 15px; }
+.u-dec-group .u-piece-row { gap: 4px; }
+.u-dec-group .u-piece-count { font-size: 12px; }
+
+/* Area models */
+.u-area { display: grid; gap: 6px; width: 100%; max-width: 560px; align-items: stretch; }
+.u-area-corner, .u-area-head { display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: var(--purple-ink); }
+.u-area-side { padding: 0 6px; }
+.u-area-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px 4px;
+  border: 3px solid var(--border); border-radius: 12px; cursor: pointer; font-family: inherit; color: var(--text); background: var(--surface-2); min-width: 0; }
+.u-place-1 { background: var(--green-soft); }
+.u-place-2 { background: var(--blue-soft); }
+.u-place-3 { background: var(--red-soft); }
+.u-place-4 { background: var(--yellow-soft); }
+.u-area-box.counted { border-color: var(--green); }
+.u-area-fact { font-size: 13px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.u-area-val { font-size: 20px; font-weight: 900; }
+
+/* Dealing onto plates, leftovers bowl */
+.u-pile { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.u-cookies { font-size: 18px; line-height: 1.2; word-break: break-all; max-width: 100%; }
+.u-plate { cursor: default; }
+.u-bowl { background: var(--yellow-soft); border: 3px dashed var(--yellow-dark); border-radius: 999px; padding: 8px 22px; min-width: 120px; }
+.u-slots { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; max-width: 110px; }
+.u-dot { width: var(--dot, 12px); height: var(--dot, 12px); border-radius: 50%; border: 2px solid var(--border); background: var(--surface); box-sizing: border-box; }
+.u-dot.on { background: var(--accent); border-color: var(--accent-strong); }
+.share-plate.u-partial { background: var(--yellow-soft); border-style: dashed; border-color: var(--yellow-dark); }
+.u-place { display: flex; flex-direction: column; gap: 4px; }
+
+/* Factor rectangles */
+.u-rows-pick { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.u-row-btn { padding: 6px 10px; border-radius: 999px; border: 2px solid var(--border); background: var(--surface); font: 800 14px var(--font-body); color: var(--text); cursor: pointer; }
+.u-row-btn.on { background: var(--purple-soft); border-color: var(--purple); color: var(--purple-ink); }
+.u-rect { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; min-height: 20px; }
+.u-rect-row { display: flex; gap: 2px; }
+.u-rect .u-dot { border-width: 1px; }
+.u-rect-row.u-extra .u-dot.on { background: var(--red); border-color: var(--red-ink); }
+.u-found { font-size: 15px; font-weight: 700; color: var(--text); }
+
+/* Order of operations and words to expressions */
+.u-rules { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.u-rules span { background: var(--purple-soft); color: var(--purple-ink); border-radius: 999px; padding: 3px 10px; font-weight: 900; font-size: 14px; }
+.u-expr { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; font-size: 28px; font-weight: 900; }
+.u-tok { padding: 2px 4px; border-radius: 10px; }
+.u-paren { color: var(--purple); }
+.u-fresh { background: var(--green-soft); color: var(--green-ink); animation: u-pop .35s ease-out; }
+@keyframes u-pop { from { transform: scale(.6); } to { transform: scale(1); } }
+.u-op-btn { min-width: 48px; height: 48px; border-radius: 14px; border: 3px solid var(--purple); background: var(--surface); color: var(--purple-ink);
+  font: 900 26px var(--font-body); cursor: pointer; }
+.u-op-btn:disabled { border-color: var(--border); color: var(--text); cursor: default; }
+.u-words { font-size: 20px; font-weight: 700; gap: 0 4px; line-height: 1.6; }
+.u-key { padding: 0 8px; margin: 0 2px; border-radius: 10px; border: 2px solid var(--accent); background: var(--yellow-soft); color: var(--text);
+  font: inherit; font-weight: 900; cursor: pointer; }
+.u-key.on { background: var(--green-soft); border-color: var(--green); }
+.u-meanings { display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: var(--text); }
+
+/* Place-value chart */
+.u-chart { display: flex; align-items: stretch; justify-content: center; gap: 4px; width: 100%; }
+.u-col { flex: 1 1 0; max-width: 76px; min-width: 0; display: flex; flex-direction: column; border: 2px solid var(--border); border-radius: 10px; overflow: hidden; }
+.u-head { font-size: 11px; font-weight: 800; color: var(--muted); background: var(--surface-2); padding: 3px 2px; hyphens: manual; overflow-wrap: anywhere; min-height: 28px; display: flex; align-items: center; justify-content: center; }
+.u-digit { font-size: 30px; font-weight: 900; height: 46px; line-height: 46px; color: var(--text); transition: all .25s ease; }
+.u-digit.u-zero, .u-zero { color: var(--muted); opacity: .55; }
+.u-point { align-self: flex-end; font-size: 34px; font-weight: 900; line-height: 46px; color: var(--accent-strong); }
+
+/* The stacked way */
+.u-stack { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 4px 10px; }
+.u-num { font-size: 30px; font-weight: 900; text-align: right; font-variant-numeric: tabular-nums; letter-spacing: 2px; }
+.u-line { grid-column: 1 / -1; height: 3px; background: var(--text); border-radius: 2px; }
+.u-stack-row { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px; padding: 4px 10px;
+  border: 3px dashed var(--accent); border-radius: 12px; background: var(--surface); cursor: pointer; font-family: inherit; color: var(--text); }
+.u-stack-row.counted { border-style: solid; border-color: var(--green); background: var(--green-soft); }
+.u-stack-note { font-size: 13px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+
+/* Dividing by 2-digit numbers */
+.u-chunks { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 420px; }
+.u-chunk { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--surface-2); border-radius: 12px; padding: 6px 12px;
+  font-size: 18px; font-weight: 700; animation: u-pop .3s ease-out; }
+.u-chunk-tag { background: var(--purple-soft); color: var(--purple-ink); border-radius: 999px; padding: 2px 10px; font-size: 14px; font-weight: 900; white-space: nowrap; }
+
+/* Decimal doubles and halves */
+.u-dec-row { display: flex; gap: 10px; justify-content: center; width: 100%; }
+.u-dec-card { flex: 1 1 0; max-width: 260px; min-width: 0; background: var(--surface-2); border: 3px solid var(--border); border-radius: 16px; padding: 8px;
+  display: flex; flex-direction: column; gap: 6px; align-items: center; font-family: inherit; color: var(--text); }
+button.u-dec-card { cursor: pointer; }
+.u-dec-pieces { display: flex; flex-direction: column; gap: 6px; align-items: center; font-size: 28px; }
+.u-dec-card.u-spent { opacity: .45; }
+
+/* Answer tiles with words or long numbers, and long equations */
+.choice-tile-btn.choice-text .choice-num { font-size: 22px; line-height: 1.15; overflow-wrap: anywhere; }
+.equation-banner.u-long { font-size: 24px; gap: 8px; padding: 10px 12px; }
+.equation-banner.u-long .eq-token { padding: 2px 10px; min-width: 0; }
+.equation-banner.u-long .empty-box { font-size: 24px; height: 46px; }
+
+@media (max-width: 480px), (orientation: landscape) and (max-height: 520px) {
+  .u-board { gap: 6px; }
+  .u-expr { font-size: 22px; gap: 4px; }
+  .u-op-btn { min-width: 42px; height: 42px; font-size: 22px; }
+  .u-words { font-size: 17px; }
+  .u-digit { font-size: 24px; height: 38px; line-height: 38px; }
+  .u-point { font-size: 28px; line-height: 38px; }
+  .u-head { font-size: 9.5px; }
+  .u-num { font-size: 24px; }
+  .u-chunk { font-size: 15px; padding: 4px 8px; }
+  .u-area-val { font-size: 16px; }
+  .u-area-fact { font-size: 11px; }
+  .u-area-head { font-size: 15px; }
+  .u-group { min-width: 52px; padding: 6px; }
+  .choice-tile-btn.choice-text .choice-num { font-size: 17px; }
+  .equation-banner.u-long, .equation-banner.u-long * { font-size: 18px; }
+}

@@ -147,7 +147,7 @@ route("/grownups", () => {
   stopSpeak();
   renderGrownups(appEl, () => (location.hash = "#/"), {
     title: "Doubles, Halves, Multiplication & Division",
-    subtitle: "Montessori Bead Bars, Mirror Doubles, Fair-Share Halves, Arrays & Fact Families (Grades 1–3)",
+    subtitle: "Montessori Bead Bars, Mirror Doubles, Fair-Share Halves, Arrays, Fact Families, Area Models, Remainders & Decimals (Grades 1–5)",
   });
   setDock([]);
 
