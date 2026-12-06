@@ -38,7 +38,7 @@ const EXPECT = {
   read: { 1: /^g1-/, 2: /^g[123]-/, 3: /^g3-/ }, // (2nd grade's Magic e is named g1-magic-e, its silent letters g3-silent)
   grammar: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g4-/, 5: /^g5-/ },
   spell: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/ },
-  write: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g4-/, 5: /^g4-/ },
+  write: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g4-/, 5: /^g5-/ },
   snap: { PreK: /./, K: /^(count|snap|split|mix|about)-/ },
   doubles: { 1: /^g1-/, 2: /^g2-/, 3: /^g3-/ },
   regroup: { 1: /^1-/, 2: /^(2-|est-round-10$)/, 3: /^(3-|est-)/, 4: /^(4-|est-any$)/, 5: /^5-/ },

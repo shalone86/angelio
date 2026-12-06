@@ -1,4 +1,4 @@
-// Writing Skills logic for Grades 1 to 4: level lookup, seeded shuffling, and question building.
+// Writing Skills logic for Grades 1 to 5: level lookup, seeded shuffling, and question building.
 // Pure data & question generation (no DOM); tested in test/writing.test.js.
 
 import { GRADES, LEVELS } from "./writing-data.js";
