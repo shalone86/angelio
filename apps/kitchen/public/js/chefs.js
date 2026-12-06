@@ -1,14 +1,29 @@
-// 8 unlockable chefs in Parish Kitchen (apps/kitchen), rendered with Shalone's canonical .vox models.
+// The chefs of Convent Kitchen (apps/kitchen), rendered with Shalone's canonical .vox models.
 // Pure data: used by kitchen.js, scene.js, app.js, and tests.
+// A sister cooks on first play (his wish, Dec 6 2026): she is first, so a kid with no saved pick gets her.
+// `brothers: true` marks the monks: when a kid picks one, the game's words say "the brothers" (introFor below).
+// `models` is the order to try his voxel models in; each chef shows the first one he has uploaded.
 
 export const CHEFS = [
+  {
+    id: "sister",
+    name: "Sister Teresa",
+    short: "Sr. Teresa",
+    icon: "👩‍🍳",
+    skill: "Manual Play",
+    models: ["nun-idle", "chef-idle", "woman-idle"],
+    look: { hair: "#2b2d42", skin: "#f6d7b8", eyes: "#2a1a10", shirt: "#2b2d42", dress: "#2b2d42", belt: "#f4efe2", shoes: "#1b1410" },
+    blurb: "Standard manual controls across every station.",
+    say: "Sister Teresa ties on her apron. God walks among the pots and pans!",
+  },
   {
     id: "novice",
     name: "Brother Lawrence",
     short: "Br. Lawrence",
     icon: "👨‍🍳",
     skill: "Manual Play",
-    models: ["chef-idle", "man-idle"],
+    brothers: true,
+    models: ["monk-idle", "chef-idle", "man-idle"],
     look: { hair: "#4a2c1a", skin: "#efc6a0", eyes: "#2a1a10", shirt: "#f4efe2", belt: "#4a2c1a", shoes: "#1b1410" },
     blurb: "Standard manual controls across every station.",
     say: "Brother Lawrence ties on his apron and prays among the pots and pans!",
@@ -20,7 +35,8 @@ export const CHEFS = [
     icon: "🔪",
     skill: "Auto-Chop",
     opens: { stage: "chop", stars: 2 },
-    models: ["chef-idle", "woman-idle"],
+    brothers: true,
+    models: ["chef-idle", "man-idle"],
     look: { hair: "#2e1d12", skin: "#e2b085", eyes: "#2a1a10", shirt: "#2f8a4c", dress: "#2f8a4c", belt: "#4a2c1a", shoes: "#1b1410" },
     blurb: "Automatically chops ingredients as soon as they reach the Board!",
     say: "Saint Euphrosynos chops herbs and citrus on the board with joyful care!",
@@ -32,6 +48,7 @@ export const CHEFS = [
     icon: "⚡",
     skill: "2× Cook Speed",
     opens: { stage: "melt", stars: 2 },
+    brothers: true,
     models: ["chef-idle", "man-beard-idle", "man-idle"],
     look: { hair: "#6b4226", skin: "#f6d7b8", eyes: "#2f6db5", shirt: "#e07a2e", belt: "#1b1410", shoes: "#1b1410" },
     blurb: "Cooks, brews, and blends twice as fast at every station!",
@@ -44,7 +61,7 @@ export const CHEFS = [
     icon: "🍳",
     skill: "Auto-Skillet",
     opens: { stage: "melt", stars: 2 },
-    models: ["chef-idle", "woman-idle"],
+    models: ["chef-idle", "man-idle"],
     look: { hair: "#8a3b1e", skin: "#f6d7b8", eyes: "#3f7a4a", shirt: "#c8262f", dress: "#c8262f", belt: "#1b1410", shoes: "#1b1410" },
     blurb: "Automatically stirs and cooks Skillet steps!",
     say: "Saint Lawrence tends the hot skillet automatically!",
@@ -56,9 +73,8 @@ export const CHEFS = [
     icon: "🥣",
     skill: "Auto-Measure",
     opens: { stage: "measure", stars: 2 },
-    models: ["chef-idle", "priest-idle", "man-idle"],
-    look: { hair: "#4a2c1a", skin: "#cf9a6c", eyes: "#3b2414", shirt: "#2e5fa8", belt: "#4a2c1a", shoes: "#1b1410" },
-    vestment: "#2e5fa8",
+    models: ["chef-idle", "woman-idle"],
+    look: { hair: "#4a2c1a", skin: "#cf9a6c", eyes: "#3b2414", shirt: "#2e5fa8", dress: "#2e5fa8", belt: "#4a2c1a", shoes: "#1b1410" },
     blurb: "Pours exact cups, milliliters, and dashes instantly in one tap!",
     say: "Saint Hildegard measures every cup, drop, and dash in one tap!",
   },
@@ -93,6 +109,7 @@ export const CHEFS = [
     icon: "💛",
     skill: "+50% Patience",
     opens: { stage: "roast", stars: 2 },
+    brothers: true,
     models: ["chef-idle", "grandfather-idle", "man-idle"],
     look: { hair: "#b3b0aa", skin: "#e2b085", eyes: "#5a3a1e", shirt: "#6b3fa0", belt: "#4a2c1a", shoes: "#1b1410" },
     blurb: "Parish guests wait 50% longer on every order!",
@@ -103,3 +120,9 @@ export const CHEFS = [
 export const chefById = (id) => CHEFS.find((c) => c.id === id) ?? CHEFS[0];
 
 export const chefOpen = (chef, starsOfId) => !chef.opens || (starsOfId(chef.opens.stage) ?? 0) >= chef.opens.stars;
+
+/** Who is cooking tonight: "brothers" when the kid's chef is a monk, "sisters" for everyone else. */
+export const houseOf = (chef) => (chef?.brothers ? "brothers" : "sisters");
+
+/** What you're doing and why (home page, wash card, said aloud before the first round), in the words of the kid's chef. */
+export const introFor = (chef) => `The ${houseOf(chef)} are cooking the parish dinner tonight! Make each dish before the guests get hungry.`;

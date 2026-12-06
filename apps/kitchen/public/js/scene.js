@@ -19,6 +19,8 @@ export const MODELS = [
   "kitchen-server-walk",
   "man-idle",
   "woman-idle",
+  "nun-idle",
+  "monk-idle",
   "man-beard-idle",
   "priest-idle",
   "grandmother-idle",

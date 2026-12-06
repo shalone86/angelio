@@ -78,5 +78,8 @@ export function playSfx(name, idx = 0, enabled = true) {
       tone(660 + idx * 100, 0.09, "sine", 0.12, 0.05);
       tone(820 + idx * 110, 0.1, "triangle", 0.1, 0.1);
       break;
+    case "rinse": // water drops washing the bubbles off
+      [1480, 1180, 1620, 980, 1320, 1060].forEach((f, i) => tone(f, 0.06, "sine", 0.1, i * 0.065));
+      break;
   }
 }

@@ -200,12 +200,57 @@ canvas.kitchen-canvas { display: block; width: 100%; height: 100%; touch-action:
   font: 800 1.02rem var(--font-display); cursor: pointer; touch-action: manipulation; box-shadow: 0 4px 0 #0369a1; }
 .wash-box.clean .wash-btn { background: #16a34a; box-shadow: 0 4px 0 #15803d; }
 .wash-btn:active { transform: translateY(2px); }
-.wash-bubbles { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
-.w-bubble { position: absolute; bottom: 42%; font-size: 1.35rem; animation: bubbleUp .72s ease-out forwards; }
-@keyframes bubbleUp {
-  0% { opacity: 0; transform: translate(-50%, 6px) scale(.6); }
-  25% { opacity: 1; }
-  100% { opacity: 0; transform: translate(-50%, -62px) scale(1.2); }
+/* The hands at the sink: two taps scrub soap bubbles on, the third tap's water washes them off, then they sparkle */
+.wash-sink { position: relative; width: 156px; height: 80px; margin: 2px auto 10px; border-radius: 18px; overflow: hidden;
+  background: linear-gradient(#e0f2fe, #bae6fd); border: 2px solid #bae6fd; transition: background .3s ease; }
+.wash-hands { position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); font-size: 3rem; line-height: 1; }
+.wash-hands.rub { animation: handRub .5s ease-in-out; }
+@keyframes handRub {
+  0%, 100% { transform: translate(-50%, -50%) rotate(0); }
+  20% { transform: translate(-58%, -50%) rotate(-9deg); }
+  40% { transform: translate(-42%, -50%) rotate(9deg); }
+  60% { transform: translate(-56%, -50%) rotate(-6deg); }
+  80% { transform: translate(-44%, -50%) rotate(6deg); }
+}
+.wash-foam, .wash-water, .wash-sparkles { position: absolute; inset: 0; pointer-events: none; }
+.w-foam { position: absolute; border-radius: 50%; transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 32% 30%, #ffffff 0 20%, rgba(255, 255, 255, .8) 36%, rgba(186, 230, 253, .6) 72%, rgba(125, 211, 252, .45) 100%);
+  border: 1.5px solid rgba(255, 255, 255, .95); box-shadow: 0 1px 3px rgba(2, 132, 199, .3);
+  animation: foamIn .34s cubic-bezier(.3, 1.6, .5, 1) backwards; }
+@keyframes foamIn { from { opacity: 0; transform: translate(-50%, -50%) scale(0); } }
+.wash-sink.rinse { background: linear-gradient(#bae6fd, #7dd3fc); }
+.wash-sink.rinse .w-foam { animation: foamOff .45s ease-in forwards; }
+@keyframes foamOff { to { opacity: 0; transform: translate(-50%, calc(-50% + 48px)) scale(.55); } }
+.wash-water { opacity: 0; transition: opacity .12s ease; }
+.wash-sink.rinse .wash-water { opacity: 1; }
+.wash-water i { position: absolute; top: -40%; width: 6px; height: 42%; border-radius: 4px;
+  background: linear-gradient(rgba(56, 189, 248, 0), #0ea5e9); animation: pour .34s linear infinite; }
+.wash-water i:nth-child(1) { left: 18%; }
+.wash-water i:nth-child(2) { left: 34%; animation-delay: .12s; }
+.wash-water i:nth-child(3) { left: 50%; animation-delay: .05s; }
+.wash-water i:nth-child(4) { left: 66%; animation-delay: .19s; }
+.wash-water i:nth-child(5) { left: 82%; animation-delay: .09s; }
+@keyframes pour { to { transform: translateY(340%); } }
+.wash-sparkles { opacity: 0; }
+.wash-sparkles i { position: absolute; font-style: normal; font-size: 1.15rem; line-height: 1; animation: twinkle .6s ease-in-out infinite alternate; }
+.wash-sparkles i:nth-child(1) { left: 10%; top: 10%; }
+.wash-sparkles i:nth-child(2) { right: 10%; top: 6%; animation-delay: .2s; }
+.wash-sparkles i:nth-child(3) { left: 14%; bottom: 8%; animation-delay: .35s; }
+.wash-sparkles i:nth-child(4) { right: 14%; bottom: 12%; animation-delay: .1s; }
+@keyframes twinkle { from { opacity: .35; transform: scale(.55) rotate(0); } to { opacity: 1; transform: scale(1.15) rotate(18deg); } }
+.wash-sink.sparkle { height: 96px; border-color: #86efac; background: radial-gradient(circle, #fefce8 0 35%, #dcfce7 80%); }
+.wash-sink.sparkle .wash-sparkles { opacity: 1; }
+.wash-sink.sparkle .wash-hands { filter: drop-shadow(0 0 8px #fde68a); animation: handsShine .45s cubic-bezier(.3, 1.6, .5, 1) forwards; }
+@keyframes handsShine { from { transform: translate(-50%, -50%) scale(.8); } to { transform: translate(-50%, -50%) scale(1.25); } }
+.wash-box.clean .wash-intro, .wash-box.clean .wash-sub, .wash-box.clean .wash-dots { display: none; }
+@media (orientation: landscape) and (max-height: 520px) {
+  .wash-box { padding: 10px 14px 10px; }
+  .wash-sink { height: 58px; margin-bottom: 6px; }
+  .wash-sink.sparkle { height: 70px; }
+  .wash-hands { font-size: 2.3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wash-hands.rub, .w-foam, .wash-water i, .wash-sparkles i, .wash-sink.sparkle .wash-hands { animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 
 /* Interactive Measuring Cup / Dash Shaker centered in 3D play area */

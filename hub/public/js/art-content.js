@@ -418,7 +418,7 @@ export const CHECKLISTS = [
   },
   {
     id: "parish-kitchen-people", title: "Convent Kitchen: people", game: "Convent Kitchen",
-    note: "Your existing characters (man-idle, woman-idle, priest-idle, grandmother-idle, grandfather-idle, child-girl-idle, server-idle, server-walk) stand in until you draw custom kitchen outfits.",
+    note: "Your existing characters (man-idle, woman-idle, priest-idle, grandmother-idle, grandfather-idle, child-girl-idle, server-idle, server-walk) stand in until you draw custom kitchen outfits. The two starting cooks wear your Nun and Monk (nun-idle, monk-idle) first: Sister Teresa, who cooks on first play, and Brother Lawrence.",
     items: [
       p("chef-idle", "Parish Chef, standing", "Stands behind the kitchen counter with chef colors."),
       p("chef-walk", "Parish Chef, walking"),
