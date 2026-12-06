@@ -1,5 +1,7 @@
 // Pure typing, keyboard guidance, and Writer's Checklist helpers (no DOM).
-// Used by js/writing.js, js/app.js, and tested in test/writing.test.js.
+// Used by js/writing.js, js/app.js, and tested in test/writing.test.js and test/real-words.test.js.
+
+import { wordKind } from "./writing-words.js";
 
 export const QWERTY_ROWS = [
   ["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"],
@@ -77,21 +79,76 @@ export function checkTypedSentence(rawInput, item) {
   return { ok: false, kind: "other", msg: item.hint };
 }
 
-// ───────── Grade 3–4 Writer's Checklist (free writing) ─────────
+// ───────── Grade 3–5 Writer's Checklist (free writing) ─────────
 
-const TINY_VOWELLESS = new Set(["brr", "hmm", "shh", "nth", "tst"]);
+// Words a writer may repeat on purpose ("very very", "drip drip drip", "knock knock").
+const REPEAT_OK = new Set([
+  "very", "really", "so", "far", "more", "round", "on", "again", "no", "yes", "ha", "bye", "now", "come", "go",
+  "knock", "tick", "tock", "drip", "drop", "ding", "dong", "boom", "bang", "buzz", "tap", "splash", "plop", "woof",
+  "meow", "ho", "la", "choo", "beep", "honk", "zoom", "clap", "chop", "hop", "yum", "wow", "pitter", "patter",
+  "boo", "hip", "hooray", "tweet", "chirp", "hoot", "baa", "moo", "oink", "quack", "ribbit", "achoo", "flap", "thump",
+  "crunch", "crack", "pop", "puff", "huff", "zzz", "shh", "toot", "clink", "clank", "bong", "rumble",
+]);
 
-function looksReadable(words, minWords) {
-  const tokens = words.map((w) => w.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, "")).filter(Boolean);
-  if (tokens.length < minWords) return false;
-  for (const tok of tokens) {
-    const letters = tok.replace(/[^A-Za-z]/g, "");
-    if (!letters) continue;
-    if (/(.)\1{3}/i.test(letters)) return false;
-    if (letters.length >= 3 && !/[aeiouy]/i.test(letters) && !TINY_VOWELLESS.has(letters.toLowerCase())) return false;
+const quote = (w) => `"${w}"`;
+
+/**
+ * The "Real words" check: no made-up or filler words, no word typed twice in a row, and not the same
+ * few words over and over. Kind to young spellers: small typos count as real words (see writing-words.js),
+ * capitalized names count, and one word it doesn't know (two in a long sentence) is let go.
+ */
+export function checkRealWords(rawInput) {
+  const typed = normalizeSpaces(rawInput);
+  const parts = typed ? typed.split(" ") : [];
+  const toks = [];
+  for (const part of parts) {
+    // A part ends a phrase when it ends in punctuation ("Boom! Boom!" is not a typed-twice mistake).
+    const pieces = part.split(/[-–—/]+/).filter(Boolean);
+    pieces.forEach((p, i) => {
+      const core = p.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9']+$/g, "").replace(/'+$/, "");
+      if (!core) return;
+      toks.push({ core, letters: core.replace(/'/g, ""), breakAfter: i === pieces.length - 1 && /[,.;:!?"]$/.test(p) });
+    });
   }
-  const unique = new Set(tokens.map((t) => t.toLowerCase()));
-  return unique.size >= Math.min(4, minWords);
+  if (!toks.length) return { ok: false, failMsg: "Write a sentence with real words." };
+
+  for (let i = 1; i < toks.length; i++) {
+    const a = toks[i - 1].letters.toLowerCase();
+    const b = toks[i].letters.toLowerCase();
+    if (a === b && !toks[i - 1].breakAfter && !REPEAT_OK.has(a)) {
+      return { ok: false, failMsg: `You typed ${quote(toks[i].letters)} two times in a row. Take one out!` };
+    }
+  }
+
+  const unknown = [];
+  let names = 0;
+  for (const t of toks) {
+    if (/\d/.test(t.letters)) continue; // numbers are fine
+    if (!/^[A-Za-z]+$/.test(t.letters)) { unknown.push(t.core); continue; }
+    const kind = wordKind(t.letters);
+    if (kind === "filler") return { ok: false, failMsg: `${quote(t.letters)} is a filler word. Use a word that tells something!` };
+    if (kind === "known" || kind === "close") continue;
+    // A capital letter can start a name (Leo, Rex, Grandma Rose). Two per sentence.
+    if (/^[A-Z][a-z]+$/.test(t.letters) && /[aeiouy]/i.test(t.letters) && names < 2) { names++; continue; }
+    unknown.push(t.letters);
+  }
+  const allowed = toks.length >= 12 ? 2 : 1;
+  if (unknown.length > allowed) {
+    const two = unknown.slice(0, 2).map(quote);
+    return {
+      ok: false,
+      failMsg: unknown.length === 1 || two[0] === two[1]
+        ? `Hmm, I don't know the word ${two[0]}. Check the spelling, or use a word you know.`
+        : `Hmm, I don't know the words ${two[0]} and ${two[1]}. Check the spelling, or use words you know.`,
+    };
+  }
+
+  const lower = toks.map((t) => t.letters.toLowerCase());
+  const unique = new Set(lower).size;
+  if (unique < Math.min(4, lower.length) || (lower.length >= 8 && unique / lower.length < 0.5)) {
+    return { ok: false, failMsg: "Try not to use the same words over and over. Add a new idea!" };
+  }
+  return { ok: true, failMsg: "" };
 }
 
 function normPlain(s) {
@@ -138,10 +195,13 @@ function checkSkillRule(typed, words, rules, item) {
     const hasAvoid = new RegExp(`\\b${escRe(rules.avoidWord)}\\b`, "i").test(typed);
     const hasVivid = (rules.vividStems ?? []).some((st) => matchStem(typed, st));
     if (hasVivid) return { ok: true, failMsg: "" };
-    if (!hasAvoid && words.length >= (rules.creativeWords ?? 8)) return { ok: true, failMsg: "" };
+    // A longer sentence may show it in its own way, but it still has to be about the prompt's scene.
+    const onTopic = (rules.topicStems ?? []).some((st) => matchStem(typed, st));
+    if (!hasAvoid && onTopic && words.length >= (rules.creativeWords ?? 8)) return { ok: true, failMsg: "" };
     if (hasAvoid) {
       return { ok: false, failMsg: `Show it with sights, sounds, or actions instead of using the word "${rules.avoidWord}"!` };
     }
+    if (!onTopic && rules.topicMsg) return { ok: false, failMsg: rules.topicMsg };
     return { ok: false, failMsg: rules.skillMsg ?? item.hint };
   }
   if (rules.becauseReason) {
@@ -171,7 +231,7 @@ function checkSkillRule(typed, words, rules, item) {
   return { ok: true, failMsg: "" };
 }
 
-/** Live evaluation for the 4 Writer's Checklist badges (`Aa Capital`, `.?! End mark`, words, skill). */
+/** Live evaluation for the Writer's Checklist badges (`Aa Capital`, `.?! End mark`, words, `Real words`, skill). */
 export function evaluateChecklist(rawInput, item) {
   const typed = normalizeSpaces(rawInput);
   const rules = item.rules ?? {};
@@ -183,22 +243,22 @@ export function evaluateChecklist(rawInput, item) {
   const endOk = /[.!?]$/.test(typed);
   const tooShort = words.length < minWords;
   const tooLong = words.length > maxWords;
-  const readable = !tooShort && !tooLong && looksReadable(words, minWords);
+  const lengthOk = !tooShort && !tooLong;
   const lenFail = tooShort
     ? `Write a full sentence (at least ${minWords} words).`
-    : tooLong
-      ? `Keep it to one clear sentence (${maxWords} words or fewer).`
-      : "Use real words with spaces between them.";
+    : `Keep it to one clear sentence (${maxWords} words or fewer).`;
 
+  const real = typed ? checkRealWords(typed) : { ok: false, failMsg: "Write a sentence with real words." };
   const skill = typed ? checkSkillRule(typed, words, rules, item) : { ok: false, failMsg: rules.skillMsg ?? item.hint };
 
   const all = [
     { id: "caps", label: "Aa Capital", ok: capsOk, failMsg: "Start with a capital letter (use ⇧ Shift)." },
     { id: "end", label: ".?! End mark", ok: endOk, failMsg: "Finish with a period (.), question mark (?), or exclamation mark (!)." },
-    { id: "length", label: `${minWords}+ words`, ok: readable, failMsg: lenFail },
-    { id: "skill", label: item.skillLabel ?? "On topic", ok: readable && skill.ok, failMsg: skill.failMsg },
+    { id: "length", label: `${minWords}+ words`, ok: lengthOk, failMsg: lenFail },
+    { id: "words", label: "Real words", ok: real.ok, failMsg: real.failMsg },
+    { id: "skill", label: item.skillLabel ?? "On topic", ok: lengthOk && skill.ok, failMsg: skill.failMsg },
   ];
-  // A guided level can show just some pills (item.checklist: ["skill"]) to keep the first step small.
+  // A guided level can show just some pills (item.checklist: ["words", "skill"]) to keep the first step small.
   return item.checklist ? all.filter((c) => item.checklist.includes(c.id)) : all;
 }
 

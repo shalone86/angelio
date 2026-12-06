@@ -22,6 +22,10 @@ Each level begins with a short "How it works" card, then 6 questions across four
 
 - `public/js/writing-data.js`: the choose, build and order levels (handcrafted prompts, passages, letters, paragraphs and essays).
 - `public/js/writing-write-data.js`: the keyboard writing levels (typing, editing and free writing with a live checklist).
+- `public/js/writing-check.js`: the live checklist. Free writing must use **real words** (no made-up or filler
+  words, no word typed twice, small typos forgiven, one unknown word let go) and stay on the prompt's topic.
+  The word list (`writing-wordlist.js`, common words from [SCOWL](http://wordlist.aspell.net/) plus kid, sound and
+  church words) is made by `node scripts/make-words.mjs <scowl>/final`; add missing words to its EXTRA list.
 - `public/js/writing.js`: level lookup, seeded shuffling, and question generator (no DOM; tested in `test/writing.test.js`).
 - `public/js/app.js`: screens and interactions. Shared kit in `public/js/kit/` (master copy: `kit/` at the top).
 
@@ -33,3 +37,4 @@ npm run deploy -- write   # from the top of the repo
 ## License
 
 MIT, see [LICENSE](LICENSE). The name "Angelio" and its logo are not part of the license.
+The word list in `public/js/writing-wordlist.js` is from SCOWL, copyright Kevin Atkinson, under the notice at the top of that file.

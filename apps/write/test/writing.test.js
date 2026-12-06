@@ -145,9 +145,9 @@ test("bridge level 'Because Tells Why' sits right before Write Your Sentence and
   assert.match(l.example, /because/);
   assert.ok(l.items.length >= 8);
   for (const it of l.items) {
-    assert.deepEqual(it.checklist, ["skill"]);
+    assert.deepEqual(it.checklist, ["words", "skill"]);
     assert.ok(it.starter && /because$/.test(it.starter), it.starter);
-    assert.equal(evaluateChecklist(it.sample, it).length, 1);
+    assert.equal(evaluateChecklist(it.sample, it).length, 2);
     assert.equal(checkFreeWrite(it.sample, it).ok, true, it.sample);
     // starter alone is not a sentence yet, and a sentence with no because is gently flagged
     const bare = checkFreeWrite(it.starter, it);
@@ -169,8 +169,11 @@ test("'Write Your Sentence' card shows one example sentence that passes every ch
   const probe = { rules: { minWords: 5, groups: [{ words: ["because"] }] }, skillLabel: "Uses 'because'" };
   const res = checkFreeWrite(sentence, probe);
   assert.equal(res.ok, true, sentence);
-  assert.equal(res.checks.length, 4);
+  assert.equal(res.checks.length, 5);
   assert.ok(res.checks.every((c) => c.ok));
+  // the card's example chips match the pills a child sees
+  const chips = [...l.example.matchAll(/<span class="ex-chip[^"]*">([^<]+)<\/span>/g)].map((x) => x[1]);
+  assert.deepEqual(chips, res.checks.map((c) => c.label));
   assert.match(l.say, /because/);
 });
 
