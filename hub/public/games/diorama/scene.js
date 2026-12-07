@@ -4,16 +4,15 @@
 
 import { readVox, toScene } from "/js/vox.js";
 import { buildFood, foodToScene } from "../../js/food-voxels.js";
-import { GRID, BASES, pieceById, baseById } from "./catalog.js";
+import { GRID, BASES, pieceById, baseById, lightSpecOf } from "./catalog.js";
 import { animalVariantById, buildAnimalGroup } from "./animals.js";
 import { itemModel } from "./items.js";
 import { belfryModel } from "./belfry-props.js";
 import { HAND_MARKER, bodyOf, ownPoseOf, poseModel } from "./poses.js";
 import { holdSize, canStack } from "./rules.js";
 import { collectBoxes, footprintHalf, standHeight } from "./stand.js";
-
-const CELL = 10;
-const BOARD_W = GRID * CELL;
+import { populateToyboxBoard, CELL, BOARD_W, tileCoord } from "./stages.js";
+import { createAtmosphereSystem, applyRenderStyle } from "./atmosphere.js";
 
 // Exact MagicaVoxel marker colors from apps/candles/public/js/looks.js so recoloring matches every game.
 const MARK = {
@@ -108,8 +107,8 @@ function haloSprite(x, y, z, scale = 2.4) {
 
 function createInstancedBuilder(mats) {
   const mat = (hex, opts = null) => {
-    const k = opts ? `${hex}:${JSON.stringify(opts)}` : hex;
-    if (!mats.has(k)) mats.set(k, new THREE.MeshLambertMaterial({ color: hex, ...(opts ?? {}) }));
+    const k = opts ? `std:${hex}:${JSON.stringify(opts)}` : `std:${hex}`;
+    if (!mats.has(k)) mats.set(k, new THREE.MeshStandardMaterial({ color: hex, roughness: 0.84, metalness: 0.04, ...(opts ?? {}) }));
     return mats.get(k);
   };
   const basicMat = (hex) => {
@@ -121,6 +120,8 @@ function createInstancedBuilder(mats) {
     const m = new THREE.Mesh(getBox(), mat(hex, opts));
     m.scale.set(w, h, d);
     m.position.set(x, y + h / 2, z);
+    m.castShadow = true;
+    m.receiveShadow = true;
     parent.add(m);
     return m;
   };
@@ -178,7 +179,9 @@ function meshFromVox(slug, model, piece, mats, opts = {}) {
     }
 
     if (body.length) {
-      const im = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial(), body.length);
+      const im = new THREE.InstancedMesh(box, new THREE.MeshStandardMaterial({ roughness: 0.82, metalness: 0.04 }), body.length);
+      im.castShadow = true;
+      im.receiveShadow = true;
       body.forEach(([x, y, z, c], i) => {
         o.position.set(x, y, z);
         o.updateMatrix();
@@ -326,6 +329,26 @@ function buildProcedural(kind, mats) {
     vox(g, 1.6, 1.8, 1.6, 1.4, 4.7, 0, "#ffd875", { emissive: "#ffb326", emissiveIntensity: 0.55 });
     vox(g, 2.0, 0.5, 2.0, 1.4, 6.4, 0, "#2f333b");
     tip(g, 1.4, 5.2, 0, 2.8);
+  } else if (kind === "lantern-post") {
+    vox(g, 2.8, 1.0, 2.8, 0, 0, 0, "#626873");
+    vox(g, 1.8, 0.8, 1.8, 0, 1.0, 0, "#3c414a");
+    vox(g, 0.75, 7.6, 0.75, 0, 1.8, 0, "#2a2e36");
+    vox(g, 2.8, 0.6, 0.7, 1.0, 9.2, 0, "#2a2e36");
+    vox(g, 1.8, 2.0, 1.8, 1.9, 6.9, 0, "#ffe48f", { emissive: "#ffbe44", emissiveIntensity: 0.75 });
+    vox(g, 2.4, 0.55, 2.4, 1.9, 8.9, 0, "#23272e");
+    vox(g, 1.2, 0.45, 1.2, 1.9, 9.45, 0, "#23272e");
+    tip(g, 1.9, 7.6, 0, 3.2);
+  } else if (kind === "campfire") {
+    for (const [rx, rz, col] of [[-2.4, -0.8, "#7b818d"], [-2.4, 0.9, "#656b75"], [2.4, -0.9, "#656b75"], [2.4, 0.8, "#7b818d"],
+      [-0.9, -2.4, "#656b75"], [0.9, -2.4, "#7b818d"], [-0.9, 2.4, "#7b818d"], [0.9, 2.4, "#656b75"],
+      [-1.8, -1.8, "#707682"], [1.8, -1.8, "#707682"], [-1.8, 1.8, "#707682"], [1.8, 1.8, "#707682"]]) {
+      vox(g, 1.15, 0.9, 1.15, rx, 0, rz, col);
+    }
+    vox(g, 3.6, 0.75, 0.85, 0, 0, 0, "#5c3b24");
+    vox(g, 0.85, 0.75, 3.6, 0, 0.25, 0, "#4a2e1b");
+    vox(g, 1.8, 1.1, 1.8, 0, 0.8, 0, "#ff681a", { emissive: "#ff4800", emissiveIntensity: 0.75 });
+    vox(g, 1.2, 1.2, 1.2, 0, 1.7, 0, "#ff9e24", { emissive: "#ff7a00", emissiveIntensity: 0.75 });
+    tip(g, 0, 2.7, 0, 3.4);
   } else if (kind === "pine") {
     vox(g, 1.6, 2.6, 1.6, 0, 0, 0, "#6d4526");
     vox(g, 6.4, 2.6, 6.4, 0, 2.2, 0, "#2a6e3e");
@@ -423,7 +446,9 @@ function buildFoodPiece(foodId) {
   const cells = foodToScene(model);
   const g = new THREE.Group();
   if (!cells.length) return g;
-  const im = new THREE.InstancedMesh(getBox(), new THREE.MeshLambertMaterial(), cells.length);
+  const im = new THREE.InstancedMesh(getBox(), new THREE.MeshStandardMaterial({ roughness: 0.82, metalness: 0.04 }), cells.length);
+  im.castShadow = true;
+  im.receiveShadow = true;
   im.frustumCulled = false;
   const o = new THREE.Object3D();
   const col = new THREE.Color();
@@ -503,10 +528,22 @@ export function buildPieceObject(piece, models = {}, mats = new Map(), { pose = 
   const disc = new THREE.Mesh(new THREE.CircleGeometry(3.2, 16), shadowMat);
   disc.rotation.x = -Math.PI / 2;
   disc.position.y = 0.11;
+  disc.userData.skipStyle = true;
   wrap.add(disc);
+
+  const ripMat = mats.get("ripple") ?? new THREE.MeshBasicMaterial({ color: "#eefbff", transparent: true, opacity: 0.68, side: THREE.DoubleSide, depthWrite: false });
+  mats.set("ripple", ripMat);
+  const ripple = new THREE.Mesh(new THREE.RingGeometry(2.3, 3.2, 20), ripMat);
+  ripple.rotation.x = -Math.PI / 2;
+  ripple.visible = false;
+  ripple.renderOrder = 3;
+  ripple.userData.skipStyle = true;
+  wrap.add(ripple);
+
   wrap.add(inner);
 
   wrap.userData.disc = disc;
+  wrap.userData.ripple = ripple;
   wrap.userData.hand = inner.userData.hand ?? null;
   wrap.userData.inner = inner;
   wrap.userData.bounds = inner.userData.bounds ?? null;
@@ -518,8 +555,6 @@ export function buildPieceObject(piece, models = {}, mats = new Map(), { pose = 
   wrap.userData.tail = inner.userData.tail ?? null;
   return wrap;
 }
-
-const tileCoord = (g) => (g - GRID / 2 + 0.5) * CELL;
 
 /** Build an uploaded MagicaVoxel (.vox) backdrop sized 1:1 (80×12–20×24–36) or half-scale auto-fit along North rim. */
 function buildBackdropVox(model) {
@@ -541,7 +576,9 @@ function buildBackdropVox(model) {
     const cells = toScene(model.vox, f).map(([x, y, z, c]) => [x - cx, y - baseY, z - cz, c]);
     const fr = new THREE.Group();
     if (cells.length) {
-      const im = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial(), cells.length);
+      const im = new THREE.InstancedMesh(box, new THREE.MeshStandardMaterial({ roughness: 0.82, metalness: 0.04 }), cells.length);
+      im.castShadow = true;
+      im.receiveShadow = true;
       cells.forEach(([x, y, z, c], i) => {
         o.position.set(x, y, z);
         o.updateMatrix();
@@ -561,223 +598,7 @@ function buildBackdropVox(model) {
   return g;
 }
 
-/** Populate a tabletop boardGroup for `baseObj`, preferring custom uploaded `.vox` backdrop with 14 procedural worlds. */
-function populateBoardGroup(boardGroup, baseObj, models, mats) {
-  while (boardGroup.children.length) boardGroup.remove(boardGroup.children[0]);
-  boardGroup.userData.backdropFrames = [];
-  boardGroup.userData.backdropFps = 4;
-
-  const base = baseObj ?? BASES[0];
-  const pal = base.palette ?? BASES[0].palette;
-  const { vox } = createInstancedBuilder(mats);
-  const BZ = -BOARD_W / 2 - 1.3;
-
-  // Tabletop plinth (distinct non-overlapping Y layers so WebGL never z-fights)
-  vox(boardGroup, BOARD_W + 6, 4.0, BOARD_W + 6, 0, -4.6, 0, pal.slab);
-  vox(boardGroup, BOARD_W + 4.4, 0.45, BOARD_W + 4.4, 0, -0.6, 0, pal.rim);
-
-  // 8×8 checkerboard grid tiles sitting flush at y = 0
-  for (let gx = 0; gx < GRID; gx++) {
-    for (let gz = 0; gz < GRID; gz++) {
-      const col = (gx + gz) % 2 === 0 ? pal.tileA : pal.tileB;
-      vox(boardGroup, CELL - 0.35, 0.15, CELL - 0.35, tileCoord(gx), -0.15, tileCoord(gz), col);
-    }
-  }
-
-  // Flat floor accents always belong to the scene (e.g. chapel aisle carpet / stepping stones / clouds puff rim)
-  const style = base.style ?? "plain";
-  if (style === "chapel") {
-    for (let gz = 1; gz < GRID; gz++) vox(boardGroup, 5.2, 0.08, CELL - 0.5, 0, 0.02, tileCoord(gz), pal.accent || "#b2323b");
-  } else if (style === "garden") {
-    for (let gx = 0; gx < GRID; gx++) if (gx % 2 === 0) vox(boardGroup, 4.6, 0.08, 4.6, tileCoord(gx), 0.02, tileCoord(3), pal.accent || "#c7c0b0");
-  } else if (style === "byzantine") {
-    for (let gz = 1; gz < GRID; gz++) {
-      vox(boardGroup, 6.2, 0.05, CELL - 0.4, 0, 0.01, tileCoord(gz), "#e4b23c");
-      vox(boardGroup, 4.6, 0.08, CELL - 0.5, 0, 0.02, tileCoord(gz), pal.accent || "#c8262f");
-    }
-  } else if (style === "moon") {
-    for (const [cx, cz] of [[-35, -35], [35, 35], [-35, 35]]) {
-      vox(boardGroup, 7.2, 0.4, 1.2, cx, 0.01, cz - 3.2, "#8c94a8");
-      vox(boardGroup, 7.2, 0.4, 1.2, cx, 0.01, cz + 3.2, "#8c94a8");
-      vox(boardGroup, 1.2, 0.4, 5.2, cx - 3.0, 0.01, cz, "#8c94a8");
-      vox(boardGroup, 1.2, 0.4, 5.2, cx + 3.0, 0.01, cz, "#8c94a8");
-    }
-  } else if (style === "clouds") {
-    for (const [px, pz, pw] of [[-41, -18, 8], [41, -12, 8], [-39, 18, 9], [40, 22, 8]]) {
-      vox(boardGroup, pw, 2.2, 10, px, -0.4, pz, "#ffffff");
-      vox(boardGroup, pw - 2, 1.6, 7, px, 1.8, pz, "#f2f8ff");
-    }
-  } else if (style === "suburb") {
-    vox(boardGroup, BOARD_W + 4, 0.12, 4.2, 0, 0.01, BOARD_W / 2 - 2.2, "#cfd6de");
-  }
-
-  // Custom Studio/Checklist `.vox` backdrop overrides the procedural north wall when uploaded!
-  const customModel = base.backdropSlug ? models?.[base.backdropSlug] : null;
-  if (customModel) {
-    const built = buildBackdropVox(customModel);
-    if (built) {
-      boardGroup.add(built);
-      boardGroup.userData.backdropFrames = built.userData.frames;
-      boardGroup.userData.backdropFps = built.userData.fps;
-      return;
-    }
-  }
-
-  if (style === "chapel") {
-    vox(boardGroup, BOARD_W + 2, 11, 1.8, 0, 0, BZ, "#e4d8be");
-    [-24, 0, 24].forEach((gx, i) => {
-      const col = ["#4b8be0", "#e65b65", "#f0c846"][i];
-      vox(boardGroup, 7.6, 6.2, 2.0, gx, 2.6, BZ, col, { emissive: col, emissiveIntensity: 0.25 });
-    });
-  } else if (style === "garden") {
-    vox(boardGroup, BOARD_W + 2, 2.4, 1.6, 0, 0, BZ, "#8c968b");
-    for (const sx of [-BOARD_W / 2 - 1.2, BOARD_W / 2 + 1.2]) vox(boardGroup, 1.6, 2.2, 26, sx, 0, -26, "#8c968b");
-    for (const [fx, fcol] of [[-32, "#e85d7c"], [-16, "#ffcb3c"], [16, "#55a3ff"], [32, "#e85d7c"]]) {
-      vox(boardGroup, 2.4, 1.2, 2.0, fx, 2.4, BZ, "#4e9442");
-      vox(boardGroup, 1.1, 0.9, 1.1, fx, 3.5, BZ, fcol);
-    }
-  } else if (style === "courtyard") {
-    vox(boardGroup, BOARD_W + 2, 2.0, 1.6, 0, 0, BZ, "#b8ae9f");
-    for (const px of [-36, -12, 12, 36]) {
-      vox(boardGroup, 2.6, 8.2, 2.6, px, 2.0, BZ, "#d8cebe");
-      vox(boardGroup, 3.2, 1.0, 3.2, px, 10.2, BZ, "#c6bba8");
-    }
-  } else if (style === "byzantine") {
-    vox(boardGroup, BOARD_W + 2, 14, 2.0, 0, 0, BZ, "#d4a438");
-    vox(boardGroup, BOARD_W + 4, 1.6, 2.4, 0, 14, BZ, "#b8841c");
-    vox(boardGroup, 9.2, 11.2, 2.2, 0, 0.4, BZ, "#783c1c");
-    vox(boardGroup, 0.7, 3.4, 0.7, 0, 15.6, BZ, "#ffd85e");
-    vox(boardGroup, 2.6, 0.65, 0.65, 0, 17.5, BZ, "#ffd85e");
-    [[-30, "#2e4f9a"], [-16, "#9a2b2b"], [16, "#4d7a3a"], [30, "#6f3b96"]].forEach(([ix, icol]) => {
-      vox(boardGroup, 7.6, 8.6, 2.2, ix, 3.0, BZ, icol, { emissive: icol, emissiveIntensity: 0.14 });
-    });
-  } else if (style === "meadow") {
-    vox(boardGroup, BOARD_W + 2, 1.4, 5.2, 0, 0, BZ - 1.5, pal.accent || "#429ae0");
-    vox(boardGroup, 18, 0.4, 1.4, -14, 1.3, BZ - 1.4, "#c9ebff");
-    vox(boardGroup, 22, 0.4, 1.4, 18, 1.3, BZ - 1.6, "#c9ebff");
-    for (let x = -36; x <= 36; x += 12) vox(boardGroup, 1.4, 4.6, 1.4, x, 0, BZ + 0.8, "#8c5c2e");
-    vox(boardGroup, BOARD_W, 0.9, 0.8, 0, 3.1, BZ + 0.8, "#a6703b");
-    vox(boardGroup, BOARD_W, 0.9, 0.8, 0, 1.6, BZ + 0.8, "#a6703b");
-  } else if (style === "hall") {
-    vox(boardGroup, BOARD_W + 2, 13, 2.0, 0, 0, BZ, "#9e483c");
-    // Stone hearth + glowing fire in center
-    vox(boardGroup, 14, 9.5, 2.6, 0, 0, BZ + 0.2, "#8f8980");
-    vox(boardGroup, 7.6, 5.2, 2.8, 0, 0.6, BZ + 0.3, "#2a1d1a");
-    vox(boardGroup, 5.2, 2.4, 1.4, 0, 0.8, BZ + 1.0, "#ff781f", { emissive: "#ff5500", emissiveIntensity: 0.8 });
-    vox(boardGroup, 2.6, 1.6, 1.4, 0, 2.8, BZ + 1.0, "#ffe46a", { emissive: "#ffb326", emissiveIntensity: 0.7 });
-    const flagCols = ["#e05252", "#4e8fe0", "#f2c641", "#3ea666"];
-    for (let i = -5; i <= 5; i++) vox(boardGroup, 4.2, 2.4, 0.6, i * 6.8, 10.6 - (Math.abs(i) % 2), BZ + 1.2, flagCols[Math.abs(i) % 4]);
-  } else if (style === "snow") {
-    // Twinkling star cubes + snow-roofed chapel + bright Christmas star
-    for (const [sx, sy] of [[-32, 21], [-18, 26], [22, 25], [34, 19], [-8, 28], [14, 29]]) {
-      vox(boardGroup, 1.1, 1.1, 1.1, sx, sy, BZ - 2, "#fff5c0", { emissive: "#ffd24c", emissiveIntensity: 0.8 });
-    }
-    vox(boardGroup, 36, 12, 3.0, 0, 0, BZ - 0.6, "#d2dfee");
-    vox(boardGroup, 40, 2.4, 4.0, 0, 12, BZ - 0.6, "#ffffff"); // snow roof
-    vox(boardGroup, 14, 17, 3.0, 0, 0, BZ - 0.6, "#dce8f5"); // steeple
-    vox(boardGroup, 16, 2.6, 3.6, 0, 17, BZ - 0.6, "#ffffff");
-    for (const wx of [-12, 12]) vox(boardGroup, 4.2, 5.6, 3.2, wx, 4.2, BZ - 0.6, "#ffcb47", { emissive: "#ffaa1c", emissiveIntensity: 0.75 });
-    // Christmas star above steeple
-    vox(boardGroup, 2.2, 6.2, 1.2, 0, 22, BZ, "#ffd84d", { emissive: "#ffb300", emissiveIntensity: 0.85 });
-    vox(boardGroup, 6.2, 2.2, 1.2, 0, 24, BZ, "#ffd84d", { emissive: "#ffb300", emissiveIntensity: 0.85 });
-    for (const px of [-29, 29]) {
-      vox(boardGroup, 2.2, 3.0, 2.2, px, 0, BZ, "#5e3d22");
-      vox(boardGroup, 8.6, 4.0, 6.0, px, 2.8, BZ, "#2d6e46");
-      vox(boardGroup, 6.4, 3.2, 4.6, px, 6.8, BZ, "#ffffff");
-    }
-  } else if (style === "hilltop") {
-    vox(boardGroup, BOARD_W + 2, 3.6, 3.0, 0, 0, BZ - 0.4, "#8a8278");
-    vox(boardGroup, 24, 12, 3.6, 0, 3.6, BZ - 0.4, "#9e968c");
-    vox(boardGroup, 12, 8.6, 2.2, 0, 4.2, BZ + 0.6, "#5a9fe0", { emissive: "#2f6db5", emissiveIntensity: 0.25 });
-    vox(boardGroup, 1.2, 2.2, 1.2, -3.5, 4.4, BZ + 1.8, "#ffe26a", { emissive: "#ff9d00", emissiveIntensity: 0.75 });
-    vox(boardGroup, 1.2, 2.2, 1.2, 3.5, 4.4, BZ + 1.8, "#ffe26a", { emissive: "#ff9d00", emissiveIntensity: 0.75 });
-    for (const cx of [-28, 28]) {
-      vox(boardGroup, 16, 4.2, 4.2, cx, 11, BZ - 1, "#ffffff");
-      vox(boardGroup, 10, 3.0, 3.0, cx + (cx < 0 ? 3 : -3), 15.2, BZ - 1, "#f2f8ff");
-    }
-  } else if (style === "moon") {
-    // Jagged lunar ridge + glowing planet Earth in the cosmos
-    [[-34, 7], [-22, 11], [-10, 6], [8, 9], [24, 12], [35, 8]].forEach(([rx, rh]) => {
-      vox(boardGroup, 14, rh, 4.0, rx, 0, BZ - 0.8, "#6a7284");
-    });
-    // Voxel Earth floating high behind the Moon
-    vox(boardGroup, 14, 14, 10, 0, 15, BZ - 4, "#2d7ce6", { emissive: "#16489c", emissiveIntensity: 0.28 });
-    vox(boardGroup, 6, 5, 10.6, -2.5, 20, BZ - 4, "#4cb85b", { emissive: "#2c7a38", emissiveIntensity: 0.22 });
-    vox(boardGroup, 5, 4, 10.6, 3.0, 17, BZ - 4, "#4cb85b", { emissive: "#2c7a38", emissiveIntensity: 0.22 });
-    vox(boardGroup, 8, 2.2, 10.8, 1.0, 25.5, BZ - 4, "#ffffff");
-    vox(boardGroup, 6, 1.8, 10.8, -3.5, 16.5, BZ - 4, "#ffffff");
-  } else if (style === "clouds") {
-    // Seven-band voxel rainbow arch + fluffy cloud banks
-    const rainbow = ["#ff5a65", "#ff9a3c", "#ffd93c", "#54c86a", "#4da6ff", "#6e6be8", "#c46ce8"];
-    rainbow.forEach((col, band) => {
-      const r = 34 - band * 2.2;
-      for (let step = -7; step <= 7; step++) {
-        const a = (step / 7) * 1.25;
-        vox(boardGroup, 4.2, 2.4, 2.4, Math.sin(a) * r, Math.cos(a) * r - 4, BZ - 1.2, col, { emissive: col, emissiveIntensity: 0.22 });
-      }
-    });
-    for (const cx of [-30, 30]) {
-      vox(boardGroup, 18, 5.2, 6.2, cx, 0, BZ, "#ffffff");
-      vox(boardGroup, 11, 4.2, 4.6, cx, 5.2, BZ, "#eff6ff");
-    }
-  } else if (style === "cabin") {
-    // Sparkling stream + cozy log cabin + pines
-    vox(boardGroup, BOARD_W + 2, 0.8, 4.8, 0, 0, BZ - 1.0, "#3b95d9");
-    vox(boardGroup, 26, 11, 5.0, -4, 0.8, BZ - 2.2, "#85522d");
-    vox(boardGroup, 30, 3.6, 6.0, -4, 11.8, BZ - 2.2, "#5c3518"); // gable base
-    vox(boardGroup, 18, 3.4, 5.0, -4, 15.4, BZ - 2.2, "#4b2b12");
-    vox(boardGroup, 3.2, 7.6, 3.2, 6, 12.2, BZ - 2.2, "#8c877f"); // chimney
-    vox(boardGroup, 6.2, 5.2, 5.2, -9, 4.2, BZ - 2.2, "#ffd95e", { emissive: "#ffad1c", emissiveIntensity: 0.6 });
-    vox(boardGroup, 4.2, 7.8, 5.2, 1.5, 0.8, BZ - 2.2, "#4f2c14"); // cabin door
-    for (const px of [24, 34, -30]) {
-      vox(boardGroup, 2.2, 3.2, 2.2, px, 0, BZ - 1, "#5c381c");
-      vox(boardGroup, 9.2, 4.8, 6.0, px, 3.2, BZ - 1, "#2d6d3f");
-      vox(boardGroup, 6.4, 4.6, 4.4, px, 8.0, BZ - 1, "#37854b");
-    }
-  } else if (style === "suburb") {
-    // Crisp white picket fence + 3 colorful houses
-    vox(boardGroup, BOARD_W + 2, 1.0, 0.8, 0, 1.2, BZ + 1.2, "#ffffff");
-    for (let x = -38; x <= 38; x += 4) vox(boardGroup, 1.4, 3.2, 1.0, x, 0, BZ + 1.2, "#ffffff");
-    [[-26, "#f4e3c3", "#d84c44"], [0, "#dbeeff", "#3c6cb0"], [26, "#ffe4d9", "#d98b26"]].forEach(([hx, wall, roof]) => {
-      vox(boardGroup, 15, 9.2, 5.0, hx, 0, BZ - 2.4, wall);
-      vox(boardGroup, 17, 3.4, 6.0, hx, 9.2, BZ - 2.4, roof);
-      vox(boardGroup, 10, 2.8, 4.6, hx, 12.6, BZ - 2.4, roof);
-      vox(boardGroup, 3.4, 3.4, 5.2, hx - 3.6, 3.8, BZ - 2.4, "#fff29e", { emissive: "#ffbe3b", emissiveIntensity: 0.4 });
-      vox(boardGroup, 2.8, 5.0, 5.2, hx + 3.2, 0, BZ - 2.4, "#6d4224");
-    });
-  } else if (style === "fuji") {
-    // Crimson Torii gate centered + cherry blossom corner trees + grand snow-capped Mount Fuji
-    vox(boardGroup, 58, 10, 4.0, 0, 0, BZ - 4.0, "#4b6b9e");
-    vox(boardGroup, 42, 8.2, 4.0, 0, 10, BZ - 4.0, "#597bb0");
-    vox(boardGroup, 26, 6.6, 4.0, 0, 18.2, BZ - 4.0, "#ffffff");
-    vox(boardGroup, 14, 3.4, 4.0, 0, 24.8, BZ - 4.0, "#ffffff");
-    // Crimson Torii Gate in foreground of north border
-    for (const tx of [-7.5, 7.5]) vox(boardGroup, 2.2, 12, 2.2, tx, 0, BZ + 0.6, "#d93535");
-    vox(boardGroup, 21, 1.6, 2.2, 0, 9.2, BZ + 0.6, "#d93535");
-    vox(boardGroup, 25, 2.0, 2.8, 0, 12.0, BZ + 0.6, "#2a2424");
-    for (const sx of [-31, 31]) {
-      vox(boardGroup, 2.2, 5.4, 2.2, sx, 0, BZ, "#664228");
-      vox(boardGroup, 10, 5.2, 5.6, sx, 5.2, BZ, "#ff9ec7");
-      vox(boardGroup, 6.8, 3.2, 4.2, sx, 10.4, BZ, "#ffc9df");
-    }
-  } else if (style === "islands") {
-    // Turquoise ocean surf strip + twin curved palms + distant lush green volcano island
-    vox(boardGroup, BOARD_W + 4, 1.0, 6.2, 0, -0.2, BZ - 1.8, "#26b7d4");
-    vox(boardGroup, 36, 0.4, 1.4, -14, 0.8, BZ - 0.6, "#bdf7ff");
-    vox(boardGroup, 28, 0.4, 1.4, 20, 0.8, BZ - 1.2, "#bdf7ff");
-    vox(boardGroup, 26, 6.5, 4.0, 0, 0.8, BZ - 4.4, "#3ea354");
-    vox(boardGroup, 14, 5.5, 4.0, 0, 7.3, BZ - 4.4, "#54b868");
-    for (const px of [-31, 31]) {
-      const lean = px < 0 ? 1 : -1;
-      vox(boardGroup, 1.8, 4.2, 1.8, px, 0, BZ, "#7a542e");
-      vox(boardGroup, 1.7, 4.4, 1.7, px + lean * 1.2, 4.2, BZ, "#875f37");
-      vox(boardGroup, 1.6, 3.6, 1.6, px + lean * 2.2, 8.6, BZ, "#91683d");
-      vox(boardGroup, 10.4, 1.6, 4.0, px + lean * 2.4, 12.2, BZ, "#4ca64a");
-      vox(boardGroup, 4.0, 1.6, 10.4, px + lean * 2.4, 12.2, BZ, "#5ab858");
-      vox(boardGroup, 1.2, 1.2, 1.2, px + lean * 1.2, 11.0, BZ, "#5a3918");
-    }
-  }
-}
+// Procedural 15 Toybox worlds live in ./stages.js (populateToyboxBoard).
 
 /** Put a carried item in a figure's hands: at his hand marker when the pose has one, else held in front. */
 function attachHeld(wrap, itemPiece, models, mats) {
@@ -839,17 +660,45 @@ function attachBubble(wrap, e) {
   wrap.userData.bubbleY = y;
 }
 
-export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
+export function createDioramaScene(canvas, { onTapTile, onTapPiece, onTimeTick } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(36, 1, 1, 500);
+  const camera = new THREE.PerspectiveCamera(36, 1, 1, 600);
   const mats = new Map();
 
-  scene.add(new THREE.HemisphereLight("#fff8eb", "#566378", 0.96));
-  const sun = new THREE.DirectionalLight("#ffe8be", 0.58);
+  const hemi = new THREE.HemisphereLight("#fff8eb", "#566378", 0.92);
+  scene.add(hemi);
+  const sun = new THREE.DirectionalLight("#ffe8be", 0.95);
   sun.position.set(42, 76, 48);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.camera.left = -64;
+  sun.shadow.camera.right = 64;
+  sun.shadow.camera.top = 64;
+  sun.shadow.camera.bottom = -64;
+  sun.shadow.camera.near = 10;
+  sun.shadow.camera.far = 220;
+  sun.shadow.bias = -0.0008;
   scene.add(sun);
+
+  const rim = new THREE.DirectionalLight("#c8ddff", 0.3);
+  rim.position.set(-48, 36, -50);
+  scene.add(rim);
+
+  // Pool of 6 reusable PointLights so many lamps/candles stay 60fps on phones
+  const lightPool = Array.from({ length: 6 }, () => {
+    const pl = new THREE.PointLight("#ffcc66", 0, 48, 1.45);
+    pl.castShadow = false;
+    scene.add(pl);
+    return pl;
+  });
+
+  const atmosphere = createAtmosphereSystem(scene, { hemi, sun, rim });
 
   const boardGroup = new THREE.Group();
   scene.add(boardGroup);
@@ -868,11 +717,13 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
   // Selection ring (golden when selecting, sky-teal when in place/move mode)
   const ringGroup = new THREE.Group();
   ringGroup.visible = false;
+  ringGroup.userData.skipStyle = true;
   const ringMat = new THREE.MeshBasicMaterial({ color: "#ffc93c" });
   const bar = (w, d, x, z) => {
     const m = new THREE.Mesh(getBox(), ringMat);
     m.scale.set(w, 0.35, d);
     m.position.set(x, 0.25, z);
+    m.userData.skipStyle = true;
     ringGroup.add(m);
   };
   bar(9.2, 0.65, 0, -4.3);
@@ -884,11 +735,17 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
   const placedMap = new Map();
   const puffs = [];
   let currentSig = null;
+  let currentBaseId = BASES[0].id;
+  let boardMeta = { tileHeights: null, waterDepths: null, waterTiles: [], emissiveWindows: [], theaterRig: null, stageLights: [], stageClouds: [], dustMotes: null, autoFadeObjs: [] };
   let time = 0;
 
+  const floorHeight = (gx, gz) => boardMeta?.tileHeights?.[gx]?.[gz] ?? 0;
+
   // Orbit camera state
-  const target = { theta: 0.64, phi: 0.72, dist: 140 };
-  const camState = { theta: 0.64, phi: 0.72, dist: 140 };
+  const DEFAULT_CAM = { theta: 0.64, phi: 0.72, dist: 140 };
+  const THEATER_CAM = { theta: 0.0, phi: 1.24, dist: 128 };
+  const target = { ...DEFAULT_CAM };
+  const camState = { ...DEFAULT_CAM };
   const updateCamera = () => {
     const r = camState.dist;
     const sinPhi = Math.sin(camState.phi);
@@ -900,14 +757,44 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
     camera.lookAt(0, 6, -3);
   };
 
+  function refreshStyle() {
+    const cfg = atmosphere.getConfig();
+    applyRenderStyle([boardGroup, piecesGroup], cfg.style);
+    canvas.classList.toggle("pixel-mode", cfg.style === "pixel");
+  }
+
+  function setAtmosphere(cfg) {
+    const prevStyle = atmosphere.getConfig().style;
+    atmosphere.setConfig(cfg, currentBaseId);
+    const next = atmosphere.getConfig();
+    if (boardMeta.theaterRig) {
+      boardMeta.theaterRig.setCurtain(next.curtain);
+      boardMeta.theaterRig.setSpotBrightness(next.lightBoost);
+    }
+    if (prevStyle !== next.style) {
+      refreshStyle();
+      resize();
+    }
+  }
+
   function setBase(baseOrId, models = {}) {
     const baseObj = typeof baseOrId === "string" ? (baseById(baseOrId) ?? BASES[0]) : (baseOrId ?? BASES[0]);
+    const prevBaseId = currentBaseId;
+    currentBaseId = baseObj.id;
     const hasCustom = !!(baseObj.backdropSlug && models?.[baseObj.backdropSlug]);
     const sig = `${baseObj.id}:${baseObj.style}:${baseObj.backdropSlug}:${hasCustom ? "vox" : "proc"}:${JSON.stringify(baseObj.palette)}`;
     if (currentSig === sig) return;
     currentSig = sig;
-    scene.background = new THREE.Color(baseObj.palette?.sky ?? "#dbeeff");
-    populateBoardGroup(boardGroup, baseObj, models, mats);
+    if (currentBaseId === "theater" && prevBaseId !== "theater") Object.assign(target, THEATER_CAM);
+    else if (prevBaseId === "theater" && currentBaseId !== "theater") Object.assign(target, DEFAULT_CAM);
+    boardMeta = populateToyboxBoard(boardGroup, baseObj, models, mats, { buildBackdropVox });
+    const cfg = atmosphere.getConfig();
+    atmosphere.setConfig(cfg, currentBaseId);
+    if (boardMeta.theaterRig) {
+      boardMeta.theaterRig.setCurtain(cfg.curtain);
+      boardMeta.theaterRig.setSpotBrightness(cfg.lightBoost);
+    }
+    refreshStyle();
   }
 
   function syncPlaced(items, models, { popUid = null } = {}) {
@@ -918,6 +805,7 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
         placedMap.delete(uid);
       }
     }
+    let builtNew = false;
     const byUid = new Map(items.map((x) => [x.uid, x]));
     // Floors first, then each level up, so a figure on top knows how tall what it stands on is.
     const depthOf = (it) => { let n = 0; for (let t = it; t?.on && n < 20; t = byUid.get(t.on)) n++; return n; };
@@ -937,6 +825,7 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
       const sig = [modelSig(piece, models, pose), pose ?? "", item.hold ?? "", held ? modelSig(held, models) : "", item.say ?? ""].join("|");
       let rec = placedMap.get(item.uid);
       if (!rec || rec.id !== item.id || rec.sig !== sig) {
+        builtNew = true;
         const prevPop = rec?.pop ?? 0, prevHop = rec?.hop ?? 0;
         if (rec) piecesGroup.remove(rec.group);
         const group = buildPieceObject(piece, models, mats, { pose });
@@ -947,20 +836,28 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
         group.userData.uid = item.uid;
         group.traverse((o) => { o.userData.uid = item.uid; });
         piecesGroup.add(group);
-        rec = { group, boxes, id: item.id, sig, gx: item.gx, gz: item.gz, rot: item.rot, pop: item.uid === popUid ? 1 : prevPop, hop: prevHop, ring: 0, lift: 0 };
+        rec = { group, boxes, id: item.id, sig, item, gx: item.gx, gz: item.gz, rot: item.rot, pop: item.uid === popUid ? 1 : prevPop, hop: prevHop, ring: 0, lift: 0 };
         placedMap.set(item.uid, rec);
       }
+      rec.item = item;
       rec.gx = item.gx;
       rec.gz = item.gz;
       rec.rot = item.rot;
       rec.on = under ? under.uid : null;
       const underRec = under ? placedMap.get(under.uid) : null;
-      rec.seat = underRec ? underRec.seat + standHeight(underRec.boxes, footprintHalf(rec.boxes)) : 0;
-      if (rec.group.userData.disc) rec.group.userData.disc.visible = !under;
+      const wDepth = under ? 0 : (boardMeta.waterDepths?.[item.gx]?.[item.gz] ?? 0);
+      rec.seat = underRec ? underRec.seat + standHeight(underRec.boxes, footprintHalf(rec.boxes)) : floorHeight(item.gx, item.gz) - wDepth;
+      rec.wDepth = wDepth;
+      if (rec.group.userData.disc) rec.group.userData.disc.visible = !under && wDepth === 0;
+      if (rec.group.userData.ripple) {
+        rec.group.userData.ripple.visible = !under && wDepth > 0;
+        rec.group.userData.ripple.position.y = wDepth + 0.08;
+      }
       rec.group.position.set(tileCoord(item.gx), rec.seat, tileCoord(item.gz));
       rec.group.rotation.y = (item.rot * Math.PI) / 2;
       rec.group.traverse((o) => { o.userData.gx = item.gx; o.userData.gz = item.gz; });
     }
+    if (builtNew && atmosphere.getConfig().style !== "studio") refreshStyle();
   }
 
   function setSelection(gx, gz, mode = "select") {
@@ -969,7 +866,7 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
       return;
     }
     ringGroup.visible = true;
-    ringGroup.position.set(tileCoord(gx), 0, tileCoord(gz));
+    ringGroup.position.set(tileCoord(gx), floorHeight(gx, gz) + 0.06, tileCoord(gz));
     ringMat.color.set(mode === "place" || mode === "move" ? "#16c79a" : "#ffc93c");
   }
 
@@ -1013,7 +910,7 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
       lastSingle = { x: e.clientX, y: e.clientY };
       moved = Math.max(moved, Math.hypot(e.clientX - dragStart.x, e.clientY - dragStart.y));
       target.theta -= dx * 0.009;
-      target.phi = Math.max(0.42, Math.min(1.22, target.phi - dy * 0.007));
+      target.phi = Math.max(0.42, Math.min(1.38, target.phi - dy * 0.007));
     } else if (activePointers.size === 2) {
       const pts = [...activePointers.values()];
       const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
@@ -1049,6 +946,11 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
         return;
       }
     }
+    const floorHits = ray.intersectObjects(boardGroup.children, false).filter((h) => h.object.userData?.isFloorTile);
+    if (floorHits.length) {
+      const { gx, gz } = floorHits[0].object.userData;
+      if (gx >= 0 && gx < GRID && gz >= 0 && gz < GRID) { onTapTile?.(gx, gz); return; }
+    }
     const tileHits = ray.intersectObject(hitPlane, false);
     if (tileHits.length) {
       const pt = tileHits[0].point;
@@ -1067,7 +969,13 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
   function resize() {
     const w = Math.max(1, canvas.clientWidth);
     const h = Math.max(1, canvas.clientHeight);
-    renderer.setSize(w, h, false);
+    if (atmosphere.getConfig().style === "pixel") {
+      renderer.setPixelRatio(1);
+      renderer.setSize(Math.max(160, Math.floor(w / 4)), Math.max(90, Math.floor(h / 4)), false);
+    } else {
+      renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+      renderer.setSize(w, h, false);
+    }
     camera.aspect = w / h;
     camera.fov = camera.aspect < 1.1 ? Math.min(52, 38 / Math.max(0.72, camera.aspect)) : 38;
     camera.updateProjectionMatrix();
@@ -1078,6 +986,48 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
     const dt = document.hidden ? 0 : Math.min(0.08, (now - last) / 1000);
     last = now;
     time += dt;
+
+    atmosphere.update(dt, time, currentBaseId);
+    const atmCfg = atmosphere.getConfig();
+    if (atmCfg.cycle && onTimeTick) onTimeTick(atmCfg.time);
+
+    const dusk = atmosphere.getDuskFactor();
+    const boost = atmCfg.lightBoost ?? 1;
+
+    // Gentle shimmering waves on water/surf tiles
+    for (const wt of boardMeta.waterTiles) {
+      wt.mesh.position.y = wt.baseY + Math.sin(time * 2.4 + wt.gx * 0.7 + wt.gz * 0.6) * 0.08;
+    }
+
+    // Floating clouds above & around Cloud Kingdom
+    for (const sc of boardMeta.stageClouds ?? []) {
+      sc.group.position.x = sc.baseX + Math.sin(time * 0.25 + sc.phase) * 6.5;
+      sc.group.position.y = sc.baseY + Math.cos(time * 0.7 + sc.phase) * 0.85;
+    }
+
+    // Floating golden dust motes in Puppet Theater spotlight beams
+    if (boardMeta.dustMotes) {
+      const attr = boardMeta.dustMotes.geometry.attributes.position;
+      const arr = attr.array;
+      for (let i = 0; i < arr.length; i += 3) {
+        arr[i + 1] += dt * 0.7;
+        arr[i] += Math.sin(time + i) * dt * 0.35;
+        if (arr[i + 1] > 28) arr[i + 1] = 1.5;
+      }
+      attr.needsUpdate = true;
+    }
+
+    // Auto-fade overhead front theater valance when user tilts high overhead
+    for (const obj of boardMeta.autoFadeObjs ?? []) {
+      obj.visible = camState.phi >= 0.94;
+    }
+
+    // Architectural glowing windows / stars brighten at dusk
+    for (const ew of boardMeta.emissiveWindows) {
+      if (ew.mesh?.material?.emissiveIntensity !== undefined) {
+        ew.mesh.material.emissiveIntensity = (0.18 + dusk * 0.85) * ew.mult * Math.min(1.5, boost);
+      }
+    }
 
     camState.theta += (target.theta - camState.theta) * Math.min(1, dt * 14);
     camState.phi += (target.phi - camState.phi) * Math.min(1, dt * 14);
@@ -1095,6 +1045,19 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
       bgFrames.forEach((f, i) => { f.visible = i === k; });
     }
 
+    const lightCandidates = [];
+    for (const sl of boardMeta.stageLights) {
+      const flick = sl.flicker ? 0.88 + 0.12 * Math.sin(time * 10 + sl.x) : 1;
+      lightCandidates.push({
+        color: sl.color,
+        intensity: sl.intensity * (0.45 + dusk * 0.95) * boost * flick,
+        distance: sl.distance,
+        x: sl.x,
+        y: sl.y,
+        z: sl.z,
+      });
+    }
+
     for (const rec of placedMap.values()) {
       const ud = rec.group.userData;
       const frames = ud.frames;
@@ -1107,11 +1070,28 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
         ud.heldFrames.forEach((f, i) => { f.visible = i === k; });
       }
       if (ud.bubble) ud.bubble.position.y = ud.bubbleY + Math.sin(time * 2.4 + rec.gx) * 0.35;
+
+      const glow = rec.item?.glow ?? 1;
       for (const sp of ud.flames ?? []) {
         const b = sp.userData.flameBase ?? 2.0;
-        const k = b * (0.9 + 0.2 * Math.sin(time * 11 + sp.id));
+        const k = b * Math.max(0, glow) * (0.9 + 0.2 * Math.sin(time * 11 + sp.id));
+        sp.visible = glow > 0.02;
         sp.scale.set(k, k, 1);
       }
+
+      const lSpec = lightSpecOf(rec.item?.id) || (rec.item?.hold ? lightSpecOf(rec.item.hold) : null);
+      if (lSpec && glow > 0.02) {
+        const flick = lSpec.flicker ? 0.86 + 0.14 * Math.sin(time * 12 + rec.gx * 3 + rec.gz) * Math.cos(time * 7) : 1;
+        lightCandidates.push({
+          color: lSpec.color,
+          intensity: lSpec.intensity * glow * (0.38 + dusk * 1.15) * boost * flick,
+          distance: lSpec.distance,
+          x: rec.group.position.x,
+          y: rec.group.position.y + lSpec.y,
+          z: rec.group.position.z,
+        });
+      }
+
       if (ud.tail) ud.tail.rotation.z = Math.sin(time * 9) * 0.45;
       if (ud.bell) {
         if (rec.ring > 0) {
@@ -1146,11 +1126,24 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
         rec.group.scale.set(1, 1, 1);
       }
     }
-    // A figure on a horse, pew or wagon rides along when it hops.
+    // A figure on a horse, pew or wagon rides along when it hops; ground shadow and water ripple stay at surface level.
     for (const rec of placedMap.values()) {
       let up = rec.lift;
       for (let t = placedMap.get(rec.on), n = 0; t && n < 20; t = placedMap.get(t.on), n++) up += t.lift;
       rec.group.position.y = (rec.seat ?? 0) + up;
+
+      const ud = rec.group.userData;
+      const sy = rec.group.scale.y || 1, sx = rec.group.scale.x || 1, sz = rec.group.scale.z || 1;
+      if (ud.disc && ud.disc.visible) {
+        ud.disc.position.y = (0.11 - up) / sy;
+        const sh = Math.max(0.55, 1 - up * 0.08);
+        ud.disc.scale.set(sh / sx, sh / sz, 1);
+      }
+      if (ud.ripple && ud.ripple.visible) {
+        ud.ripple.position.y = ((rec.wDepth ?? 0) + 0.08 - up) / sy;
+        const rs = (0.94 + 0.1 * Math.sin(time * 3.2 + rec.gx + rec.gz)) * (1 + up * 0.05);
+        ud.ripple.scale.set(rs / sx, rs / sz, 1);
+      }
     }
 
     for (let i = puffs.length - 1; i >= 0; i--) {
@@ -1168,6 +1161,21 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
       }
     }
 
+    // Assign top 6 pooled PointLights
+    lightCandidates.sort((a, b) => b.intensity - a.intensity);
+    for (let i = 0; i < lightPool.length; i++) {
+      const pl = lightPool[i];
+      const src = lightCandidates[i];
+      if (src && src.intensity > 0.02) {
+        pl.color.set(src.color);
+        pl.intensity = src.intensity;
+        pl.distance = src.distance;
+        pl.position.set(src.x, src.y, src.z);
+      } else {
+        pl.intensity = 0;
+      }
+    }
+
     renderer.render(scene, camera);
     raf = requestAnimationFrame(loop);
   };
@@ -1176,15 +1184,17 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
 
   return {
     setBase,
+    setAtmosphere,
+    getAtmosphere: () => atmosphere.getConfig(),
     syncPlaced,
     setSelection,
     hop,
     zoomBy: (delta) => { target.dist = Math.max(76, Math.min(186, target.dist + delta)); },
-    resetCamera: () => { target.theta = 0.64; target.phi = 0.72; target.dist = 140; },
+    resetCamera: () => { Object.assign(target, currentBaseId === "theater" ? THEATER_CAM : DEFAULT_CAM); },
     resize,
     /** Screen position (px inside the canvas) of a tile's middle, or of a placed piece's body. */
     tileToScreen: (gx, gz, lift = 0) => {
-      const v = new THREE.Vector3(tileCoord(gx), lift, tileCoord(gz)).project(camera);
+      const v = new THREE.Vector3(tileCoord(gx), floorHeight(gx, gz) + lift, tileCoord(gz)).project(camera);
       return { x: (v.x * 0.5 + 0.5) * canvas.clientWidth, y: (-v.y * 0.5 + 0.5) * canvas.clientHeight };
     },
     dispose: () => {
@@ -1335,7 +1345,7 @@ export function createBaseSpotlight(canvas, baseObj, models = {}) {
 
   const boardGroup = new THREE.Group();
   const mats = new Map();
-  populateBoardGroup(boardGroup, baseObj, models, mats);
+  populateToyboxBoard(boardGroup, baseObj, models, mats, { buildBackdropVox });
   scene.add(boardGroup);
 
   const cam = new THREE.PerspectiveCamera(36, w / h, 1, 500);

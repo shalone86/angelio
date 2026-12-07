@@ -29,6 +29,7 @@
         <span id="top-bells">🔔 0</span>
         <span class="prize-chip" id="prize-chip">🎁 Box</span>
       </button>
+      <button type="button" class="icon-pill" id="atmos-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Sky, weather and look">🌤️</button>
       <button type="button" class="icon-pill" id="help-btn" aria-label="How to play">❓</button>
       <button type="button" class="icon-pill" id="sound-btn" aria-pressed="true" aria-label="Toggle sound">🔊</button>
       <button type="button" class="icon-pill more-btn" id="more-btn" aria-haspopup="dialog" aria-label="More">⋯</button>
@@ -62,13 +63,63 @@
           <button type="button" data-act="hop">💃 Hop</button>
           <button type="button" data-act="move">👆 Move</button>
           <button type="button" data-act="talk" aria-label="Talk">💬</button>
+          <button type="button" data-act="glow" hidden>💡 Glow</button>
           <button type="button" data-act="pose" hidden>🤸 Pose</button>
           <button type="button" data-act="letgo" hidden>✋ Let go</button>
           <button type="button" class="danger" data-act="remove">🗑️</button>
           <button type="button" class="sel-done" data-act="done" aria-label="Done">✕</button>
         </div>
         <div class="emoji-tray" id="emoji-tray" role="group" aria-label="What they say" hidden></div>
+        <div class="glow-tray" id="glow-tray" role="group" aria-label="Light brightness" hidden>
+          <span class="glow-lbl">💡</span>
+          <input type="range" id="glow-slider" min="0" max="2" step="0.05" value="1" aria-label="Light brightness">
+          <button type="button" class="glow-chip" data-glow="0">Off</button>
+          <button type="button" class="glow-chip" data-glow="0.5">Soft</button>
+          <button type="button" class="glow-chip" data-glow="1">Warm</button>
+          <button type="button" class="glow-chip" data-glow="1.8">Bright</button>
+        </div>
       </div>
+
+      <section class="atmos-panel" id="atmos-panel" role="dialog" aria-label="Sky, weather and style" hidden>
+        <header class="atmos-head">
+          <strong>🌤️ Sky, Weather &amp; Style</strong>
+          <button type="button" class="atmos-reset" id="atmos-reset">Reset</button>
+          <button type="button" class="atmos-close" id="atmos-close" aria-label="Close">✕</button>
+        </header>
+        <div class="atmos-row">
+          <span class="atmos-lbl">Mood</span>
+          <div class="atmos-chips" id="atmos-moods"></div>
+        </div>
+        <div class="atmos-row">
+          <div class="atmos-line">
+            <span class="atmos-lbl">Time <strong id="atmos-clock">11:12</strong></span>
+            <button type="button" class="atmos-chip" id="atmos-cycle">▶ Cycle</button>
+          </div>
+          <input type="range" id="atmos-time" min="0" max="24" step="0.1" value="11.2" aria-label="Time of day">
+        </div>
+        <div class="atmos-row">
+          <span class="atmos-lbl">Weather</span>
+          <div class="atmos-chips" id="atmos-weather"></div>
+        </div>
+        <div class="atmos-row">
+          <div class="atmos-line">
+            <span class="atmos-lbl">Stage Lights</span>
+            <span class="atmos-val" id="atmos-light-val">100%</span>
+          </div>
+          <input type="range" id="atmos-light" min="0" max="2" step="0.05" value="1" aria-label="Stage light brightness">
+        </div>
+        <div class="atmos-row" id="atmos-curtain-row" hidden>
+          <div class="atmos-line">
+            <span class="atmos-lbl">Curtains</span>
+            <span class="atmos-val" id="atmos-curtain-val">85%</span>
+          </div>
+          <input type="range" id="atmos-curtain" min="0" max="100" step="1" value="85" aria-label="Theater curtains open">
+        </div>
+        <div class="atmos-row">
+          <span class="atmos-lbl">Style</span>
+          <div class="atmos-chips" id="atmos-styles"></div>
+        </div>
+      </section>
 
       <!-- Phones only: one big button opens the figurines drawer -->
       <button type="button" class="fig-btn" id="fig-btn" aria-haspopup="dialog">🧸 Figurines</button>
@@ -98,6 +149,7 @@
       <button type="button" class="sheet-close" data-close-sheet aria-label="Close">✕</button>
     </header>
     <div class="more-list">
+      <button type="button" data-more="atmos">🌤️ Sky, weather &amp; style</button>
       <button type="button" data-more="help">❓ How to play</button>
       <button type="button" data-more="sound" id="more-sound">🔊 Sound on</button>
       <button type="button" data-more="reset">↺ Reset the view</button>

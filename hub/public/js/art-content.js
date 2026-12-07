@@ -359,6 +359,7 @@ export const CHECKLISTS = [
       { slug: "diorama-bg-suburb", label: "Backdrop: Sunny Suburb", size: [64, 32], download: "backdrop", note: "Neighborhood homes behind a white picket fence." },
       { slug: "diorama-bg-fuji", label: "Backdrop: Mount Fuji", size: [64, 32], download: "backdrop", note: "Snow-capped Mount Fuji, crimson Torii gate & sakura trees." },
       { slug: "diorama-bg-islands", label: "Backdrop: Tropical Islands", size: [64, 32], download: "backdrop", note: "Turquoise surf, swaying palm trees & distant volcano island." },
+      { slug: "diorama-bg-theater", label: "Backdrop: Puppet Theater", size: [64, 32], download: "backdrop", note: "Gilded proscenium, velvet curtains & overhead stage spotlights." },
     ],
   },
   {
@@ -367,6 +368,8 @@ export const CHECKLISTS = [
     items: [
       { slug: "diorama-pine", label: "Evergreen pine tree", size: [16, 24], note: "Starter nature tree in the Voxel Diorama." },
       { slug: "diorama-flowers", label: "Flower bed planter", size: [16, 8], note: "Colorful voxel planter for gardens & courtyards." },
+      { slug: "diorama-campfire", label: "Cozy campfire", size: [16, 16], note: "Warm stone campfire that casts flickering light at night." },
+      { slug: "diorama-lantern-post", label: "Tall lantern post", size: [16, 24], note: "Wrought-iron path lamp that lights up the diorama." },
       { slug: "diorama-bouquet", label: "Flowers to carry", size: [8, 8], download: "item:bouquet", note: "A bunch of flowers anyone can hold. I made one; yours replaces it." },
       { slug: "diorama-bread", label: "Loaf of bread", size: [8, 8], download: "item:bread", note: "Anyone can hold it. I made one; yours replaces it." },
       { slug: "diorama-cross", label: "Processional cross", size: [8, 24], download: "item:cross", note: "Only servers and priests carry it. Tall, on a pole. I made one; yours replaces it." },

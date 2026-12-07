@@ -443,6 +443,53 @@ button, a { font: inherit; color: inherit; }
 @keyframes countPop { 0% { transform: translateX(-50%) scale(.3); opacity: 0; } 100% { transform: translateX(-50%) scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .count-bubble.pop { animation: none; } }
 
+.dio-stage canvas.pixel-mode { image-rendering: pixelated; image-rendering: crisp-edges; }
+
+/* Glow slider inside selection bar */
+.glow-tray {
+  display: flex; align-items: center; gap: 6px; width: 100%; padding-top: 2px;
+}
+.glow-tray[hidden] { display: none; }
+.glow-lbl { font-size: 1.05rem; }
+.glow-tray input[type="range"] { flex: 1; min-width: 72px; accent-color: #d99a12; cursor: pointer; }
+.glow-chip {
+  min-height: 30px; padding: 3px 8px; border-radius: 10px; border: 1.5px solid var(--border);
+  background: var(--soft); font-size: .78rem; font-weight: 800; cursor: pointer;
+}
+.glow-chip[aria-pressed="true"] { background: var(--gold); border-color: var(--gold-dark); color: var(--on-gold); }
+
+/* Clutter-free floating Atmosphere & Style popover */
+.atmos-panel {
+  position: absolute; top: 10px; right: 58px; z-index: 16;
+  width: min(312px, calc(100% - 20px)); max-height: calc(100% - 24px); overflow-y: auto;
+  padding: 11px 12px; border-radius: 20px;
+  background: rgb(255 255 255 / .96); border: 2px solid var(--border);
+  box-shadow: 0 10px 28px rgb(24 49 83 / .24);
+  display: flex; flex-direction: column; gap: 9px;
+}
+.atmos-panel[hidden] { display: none; }
+.atmos-head { display: flex; align-items: center; gap: 6px; font: 800 .96rem "Baloo 2", Nunito, sans-serif; }
+.atmos-reset {
+  margin-left: auto; min-height: 28px; padding: 2px 9px; border-radius: 99px;
+  border: 1.5px solid var(--border); background: var(--soft); font-size: .76rem; font-weight: 800; cursor: pointer;
+}
+.atmos-close {
+  width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--border);
+  background: var(--soft); font-weight: 900; font-size: .85rem; cursor: pointer;
+}
+.atmos-row { display: flex; flex-direction: column; gap: 4px; }
+.atmos-row[hidden] { display: none; }
+.atmos-line { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.atmos-lbl { font-size: .78rem; font-weight: 800; color: var(--muted); }
+.atmos-val { font-size: .78rem; font-weight: 800; color: var(--ink); }
+.atmos-row input[type="range"] { width: 100%; accent-color: #2a6db3; cursor: pointer; }
+.atmos-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.atmos-chip {
+  min-height: 28px; padding: 3px 8px; border-radius: 99px; border: 1.5px solid var(--border);
+  background: var(--card); color: var(--ink); font-size: .76rem; font-weight: 800; cursor: pointer;
+}
+.atmos-chip[aria-pressed="true"] { background: #2a6db3; border-color: #2a6db3; color: #fff; }
+
 /* ── Phones: the "Corners" layout (Dec 2026) ──
    The scene fills the screen. Back and the world sit top left, bells and More top right, one big Figurines
    button at the bottom; the shelf and the small buttons (help, sound, reset view, clear) live in drawers.
@@ -461,7 +508,8 @@ button, a { font: inherit; color: inherit; }
     padding: max(10px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 0 max(10px, env(safe-area-inset-left));
   }
   .dio-top > * { pointer-events: auto; }
-  .world-bar, #help-btn, #sound-btn, .cam-ctrls, .clear-btn, .back-word { display: none; }
+  .world-bar, #atmos-btn, #help-btn, #sound-btn, .cam-ctrls, .clear-btn, .back-word { display: none; }
+  .atmos-panel { left: 10px; right: 10px; top: calc(max(10px, env(safe-area-inset-top)) + 52px); margin: 0 auto; }
   .back-btn, .more-btn {
     flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; min-width: 0; min-height: 0;
     padding: 0; border-radius: 50%; border: 1.5px solid var(--border); background: var(--float);

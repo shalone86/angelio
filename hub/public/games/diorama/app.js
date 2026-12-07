@@ -1,10 +1,12 @@
 // 3D Voxel Diorama & Prize Box controller (angelio.org/games/diorama/).
-import { CATEGORIES, DEFAULT_BASES, PIECES, pieceById, baseById, mergeBases } from "./catalog.js";
+import { CATEGORIES, DEFAULT_BASES, PIECES, pieceById, baseById, mergeBases, isLightPiece } from "./catalog.js";
 import {
   loadBells, saveBells, loadDiorama, saveDiorama, demoDiorama, topWorldTabs, lockedRewards, nextBoxCost, DIORAMA_KEY,
   canOpenBox, openPrizeBox, canOpenStageBox, stageChoices, openStageBox, checkRibbon,
-  placePiece, stackPiece, giveItem, letGo, movePiece, moveOnto, rotatePiece, removePiece, setPose, setSay, clearBase, setBase,
+  placePiece, stackPiece, giveItem, letGo, movePiece, moveOnto, rotatePiece, removePiece, setPose, setSay, setGlow,
+  getWorldMood, setWorldMood, clearBase, setBase, WORLD_DEFAULT_MOODS,
 } from "./store.js";
+import { MOOD_PRESETS, WEATHER_MODES, RENDER_STYLES, formatClock } from "./atmosphere.js";
 import { dropOnto, EMOJI, emojiWord, canTalk, RIBBON_COUNT } from "./rules.js";
 import { poseRewards, posesFor, poseLine, ownPoseOf, POSE_WORDS, POSE_EMOJI, BODIES, SHEET_POSES, PIECE_POSE } from "./poses.js";
 import { createTour } from "./tour.js";
@@ -114,6 +116,11 @@ let hops = 0;             // times a figure has hopped (the tour waits for one)
 
 const stageCanvas = $("#stage");
 const scene = createDioramaScene(stageCanvas, {
+  onTimeTick: (h) => {
+    const sl = $("#atmos-time"), clk = $("#atmos-clock");
+    if (sl) sl.value = h.toFixed(1);
+    if (clk) clk.textContent = formatClock(h);
+  },
   onTapPiece: (uid) => {
     if (placingId || movingUid) {
       dropOn(uid);
@@ -281,6 +288,7 @@ function syncSelectionUi() {
     selectedUid = null;
     bar.hidden = true;
     closeEmojiTray();
+    closeGlowTray();
     scene.setSelection(null, null);
     setHint();
     return;
@@ -288,6 +296,10 @@ function syncSelectionUi() {
   const piece = pieceById(item.id);
   $("#sel-name").textContent = piece?.name ?? "Figurine";
   $('[data-act="talk"]').hidden = !canTalk(piece);
+  const canGlow = isLightPiece(item);
+  $('[data-act="glow"]').hidden = !canGlow;
+  if (!canGlow) closeGlowTray();
+  else syncGlowTray(item);
   $('[data-act="pose"]').hidden = posesFor(item.id, diorama, models).length < 2;
   $('[data-act="letgo"]').hidden = !item.hold;
   bar.hidden = false;
@@ -344,6 +356,8 @@ function renderBoard(popUid = null) {
   const activeBase = baseById(diorama.base, bases) ?? bases[0];
   scene.setBase(activeBase, models);
   scene.syncPlaced(currentItems(), models, { popUid });
+  scene.setAtmosphere(getWorldMood(diorama, activeBase.id));
+  syncAtmosUi();
   syncSelectionUi();
 }
 
@@ -672,7 +686,45 @@ function closePrizeModal() {
   $("#prize-modal").hidden = true;
 }
 
-// ───────── Emoji bubbles ─────────
+// ───────── Emoji bubbles & Per-Piece Glow ─────────
+function closeGlowTray() {
+  const g = $("#glow-tray");
+  if (g) g.hidden = true;
+}
+function syncGlowTray(item) {
+  const val = item?.glow ?? 1;
+  const sl = $("#glow-slider");
+  if (sl) sl.value = String(val);
+  document.querySelectorAll("#glow-tray [data-glow]").forEach((b) => {
+    b.setAttribute("aria-pressed", String(Math.abs(Number(b.dataset.glow) - val) < 0.08));
+  });
+}
+function toggleGlowTray() {
+  const g = $("#glow-tray");
+  if (!g.hidden) { closeGlowTray(); return; }
+  closeEmojiTray();
+  const item = currentItems().find((x) => x.uid === selectedUid);
+  syncGlowTray(item);
+  g.hidden = false;
+  sfx.pop();
+}
+function applyItemGlow(val) {
+  if (!selectedUid) return;
+  const r = setGlow(diorama, diorama.base, selectedUid, val, bases);
+  if (!r.ok) return;
+  diorama = save(r.diorama);
+  const item = currentItems().find((x) => x.uid === selectedUid);
+  syncGlowTray(item);
+  scene.syncPlaced(currentItems(), models);
+}
+$("#glow-slider").addEventListener("input", (e) => applyItemGlow(Number(e.target.value)));
+$("#glow-tray").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-glow]");
+  if (!b) return;
+  sfx.pop();
+  applyItemGlow(Number(b.dataset.glow));
+});
+
 function closeEmojiTray() {
   const t = $("#emoji-tray");
   if (t) t.hidden = true;
@@ -680,6 +732,7 @@ function closeEmojiTray() {
 function toggleEmojiTray() {
   const t = $("#emoji-tray");
   if (!t.hidden) { closeEmojiTray(); return; }
+  closeGlowTray();
   const item = currentItems().find((x) => x.uid === selectedUid);
   t.innerHTML = EMOJI.map((x) => `<button type="button" data-emoji="${x.e}" aria-label="${x.word}" aria-pressed="${item?.say === x.e}">${x.e}</button>`).join("")
     + `<button type="button" data-emoji="" aria-label="No bubble">✖️</button>`;
@@ -768,6 +821,8 @@ $("#sel-bar").addEventListener("click", (e) => {
     syncSelectionUi();
   } else if (act === "talk") {
     toggleEmojiTray();
+  } else if (act === "glow") {
+    toggleGlowTray();
   } else if (act === "pose") {
     const item = currentItems().find((x) => x.uid === selectedUid);
     const list = posesFor(item?.id, diorama, models);
@@ -876,9 +931,123 @@ $("#more-sheet").addEventListener("click", (e) => {
   if (!what) return;
   if (what === "sound") return toggleSound();
   closeSheets();
-  if (what === "help") toggleHelp();
+  if (what === "atmos") toggleAtmosPanel(true);
+  else if (what === "help") toggleHelp();
   else if (what === "reset") resetView();
   else if (what === "clear") clearScene();
+});
+
+// ───────── Clutter-free Atmosphere, Weather & Render Style Popover ─────────
+function buildAtmosChips() {
+  $("#atmos-moods").innerHTML = MOOD_PRESETS.map((m) =>
+    `<button type="button" class="atmos-chip" data-mood="${m.id}" aria-pressed="false">${m.label}</button>`
+  ).join("");
+  $("#atmos-weather").innerHTML = WEATHER_MODES.map((w) =>
+    `<button type="button" class="atmos-chip" data-weather="${w.id}" aria-pressed="false">${w.label}</button>`
+  ).join("");
+  $("#atmos-styles").innerHTML = RENDER_STYLES.map((s) =>
+    `<button type="button" class="atmos-chip" data-style="${s.id}" aria-pressed="false">${s.label}</button>`
+  ).join("");
+}
+buildAtmosChips();
+
+function syncAtmosUi() {
+  const m = getWorldMood(diorama, diorama.base);
+  const slTime = $("#atmos-time");
+  if (slTime) slTime.value = String(m.time);
+  const clk = $("#atmos-clock");
+  if (clk) clk.textContent = formatClock(m.time);
+  const cyc = $("#atmos-cycle");
+  if (cyc) {
+    cyc.setAttribute("aria-pressed", String(!!m.cycle));
+    cyc.textContent = m.cycle ? "⏸ Pause" : "▶ Cycle";
+  }
+  const slLight = $("#atmos-light");
+  if (slLight) slLight.value = String(m.lightBoost);
+  const lv = $("#atmos-light-val");
+  if (lv) lv.textContent = `${Math.round(m.lightBoost * 100)}%`;
+
+  const curtRow = $("#atmos-curtain-row");
+  if (curtRow) curtRow.hidden = diorama.base !== "theater";
+  const slCurt = $("#atmos-curtain");
+  if (slCurt) slCurt.value = String(m.curtain);
+  const cv = $("#atmos-curtain-val");
+  if (cv) cv.textContent = `${Math.round(m.curtain)}%`;
+
+  document.querySelectorAll("#atmos-moods [data-mood]").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.mood === m.mood));
+  });
+  document.querySelectorAll("#atmos-weather [data-weather]").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.weather === m.weather));
+  });
+  document.querySelectorAll("#atmos-styles [data-style]").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.style === m.style));
+  });
+}
+
+function updateAtmos(patch) {
+  const r = setWorldMood(diorama, diorama.base, patch, bases);
+  if (!r.ok) return;
+  diorama = save(r.diorama);
+  const next = getWorldMood(diorama, diorama.base);
+  scene.setAtmosphere(next);
+  syncAtmosUi();
+}
+
+function toggleAtmosPanel(force = null) {
+  const panel = $("#atmos-panel");
+  const open = force !== null ? force : panel.hidden;
+  panel.hidden = !open;
+  $("#atmos-btn").setAttribute("aria-expanded", String(open));
+  if (open) syncAtmosUi();
+  sfx.pop();
+}
+
+$("#atmos-btn").onclick = () => toggleAtmosPanel();
+$("#atmos-close").onclick = () => toggleAtmosPanel(false);
+$("#atmos-reset").onclick = () => {
+  const def = WORLD_DEFAULT_MOODS[diorama.base] ?? WORLD_DEFAULT_MOODS.chapel;
+  updateAtmos({ ...def });
+  sfx.rotate();
+};
+$("#atmos-time").addEventListener("input", (e) => {
+  updateAtmos({ time: Number(e.target.value), mood: "default", cycle: false });
+});
+$("#atmos-cycle").onclick = () => {
+  const cur = getWorldMood(diorama, diorama.base);
+  updateAtmos({ cycle: !cur.cycle });
+  sfx.pop();
+};
+$("#atmos-light").addEventListener("input", (e) => {
+  updateAtmos({ lightBoost: Number(e.target.value) });
+});
+$("#atmos-curtain").addEventListener("input", (e) => {
+  updateAtmos({ curtain: Number(e.target.value) });
+});
+$("#atmos-moods").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-mood]");
+  if (!b) return;
+  const preset = MOOD_PRESETS.find((x) => x.id === b.dataset.mood);
+  if (!preset) return;
+  sfx.pop();
+  if (preset.id === "default") {
+    const def = WORLD_DEFAULT_MOODS[diorama.base] ?? WORLD_DEFAULT_MOODS.chapel;
+    updateAtmos({ mood: "default", time: def.time, cycle: false });
+  } else {
+    updateAtmos({ mood: preset.id, time: preset.time, cycle: false });
+  }
+});
+$("#atmos-weather").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-weather]");
+  if (!b) return;
+  sfx.pop();
+  updateAtmos({ weather: b.dataset.weather });
+});
+$("#atmos-styles").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-style]");
+  if (!b) return;
+  sfx.rotate();
+  updateAtmos({ style: b.dataset.style });
 });
 
 $("#prize-btn").onclick = () => openPrizeModal();
@@ -894,6 +1063,7 @@ addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     if (!$("#prize-modal").hidden) closePrizeModal();
     if (!$("#worlds-modal").hidden) closeWorldsModal();
+    if (!$("#atmos-panel").hidden) toggleAtmosPanel(false);
     closeSheets();
   }
 });

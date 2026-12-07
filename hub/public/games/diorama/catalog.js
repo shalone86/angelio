@@ -38,6 +38,7 @@ export const STYLE_OPTIONS = [
   { id: "suburb", label: "Neighborhood houses & fence" },
   { id: "fuji", label: "Mount Fuji, Torii gate & sakura" },
   { id: "islands", label: "Ocean surf, palms & volcano" },
+  { id: "theater", label: "Puppet theater & spotlights" },
   { id: "plain", label: "Plain tabletop only" },
 ];
 
@@ -156,6 +157,13 @@ export const BASES = [
     blurb: "Golden sand beside turquoise surf, palms, and a distant island.",
     style: "islands",
     palette: { sky: "#a9e8ff", slab: "#1d8eb8", rim: "#33b7d9", tileA: "#f6df9b", tileB: "#eed285", accent: "#27b8c9" },
+  }),
+  baseDef({
+    id: "theater", name: "Puppet Theater", short: "Theater", emoji: "🎭", starter: true, rarity: "special",
+    say: "Curtains up at the puppet theater!",
+    blurb: "Velvet curtains, glowing footlights, and spotlights you can dim or brighten.",
+    style: "theater",
+    palette: { sky: "#180a10", slab: "#3b1722", rim: "#d8a84e", tileA: "#7b4c2a", tileB: "#6b4122", accent: "#a82238" },
   }),
 ];
 
@@ -304,6 +312,11 @@ export const PIECES = [
     vox: ["porter-lantern"], procedural: "lantern",
     blurb: "A warm glowing lantern along the stone path.", sound: "chime",
   },
+  {
+    id: "prop-lantern-post", name: "Lantern Post", category: "props", rarity: "common", starter: true,
+    vox: ["diorama-lantern-post"], procedural: "lantern-post",
+    blurb: "A tall wrought-iron lantern post that lights up your path.", sound: "chime",
+  },
 
   // ── From Bell Tower (8): the game's towers and props. Made in belfry-props.js; his upload with the same slug wins. ──
   {
@@ -354,6 +367,11 @@ export const PIECES = [
     id: "prop-flowers", name: "Flower Bed", category: "nature", rarity: "common",
     vox: ["diorama-flowers"], procedural: "flowers",
     blurb: "A wooden planter bursting with colorful blossoms.", sound: "pop",
+  },
+  {
+    id: "prop-campfire", name: "Cozy Campfire", category: "nature", rarity: "common", starter: true,
+    vox: ["diorama-campfire"], procedural: "campfire",
+    blurb: "A warm stone campfire that glows in the dark!", sound: "pop",
   },
   {
     id: "prop-wagon", name: "Harvest Wagon", category: "nature", rarity: "special",
@@ -511,6 +529,7 @@ export const PROP_WEIGHT_LOAD = {
   "prop-flowers": { weight: "medium", load: "small" },
   "prop-monstrance": { weight: "small", load: "none" }, "prop-lamp": { weight: "small", load: "none" },
   "prop-lantern": { weight: "tiny", load: "none" }, "prop-dove": { weight: "tiny", load: "none" },
+  "prop-campfire": { weight: "medium", load: "none" }, "prop-lantern-post": { weight: "medium", load: "none" },
 };
 /** How heavy a piece is. */
 export function weightOf(pieceIn) {
@@ -533,3 +552,32 @@ export function maxLoadOf(pieceIn) {
 }
 /** 0 = none, 1 = tiny … 4 = large. */
 export const weightRank = (cls) => WEIGHT_CLASSES.indexOf(cls) + 1;
+
+// ── Light emitters (glow brightness can be adjusted per piece from 0 to 2) ──
+export const LIGHT_SPECS = {
+  "prop-campfire": { color: "#ff7e29", intensity: 2.0, distance: 34, y: 2.8, flicker: true },
+  "prop-lantern-post": { color: "#ffbe55", intensity: 1.75, distance: 34, y: 8.6, flicker: false },
+  "prop-lantern": { color: "#ffcc66", intensity: 1.45, distance: 26, y: 5.4, flicker: false },
+  "prop-lamp": { color: "#ff4252", intensity: 1.35, distance: 24, y: 5.4, flicker: true },
+  "prop-candle-rack": { color: "#ffd074", intensity: 1.5, distance: 26, y: 5.2, flicker: true },
+  "prop-altar": { color: "#ffd480", intensity: 1.35, distance: 26, y: 6.4, flicker: true },
+  "prop-monstrance": { color: "#ffe178", intensity: 1.6, distance: 28, y: 5.8, flicker: false },
+  "prop-night-tower": { color: "#ffc86b", intensity: 1.3, distance: 28, y: 12.0, flicker: false },
+  "server-candle": { color: "#ffd074", intensity: 1.15, distance: 22, y: 4.5, flicker: true },
+  "server-taper": { color: "#ffd074", intensity: 1.15, distance: 22, y: 4.5, flicker: true },
+  "item-taper": { color: "#ffd074", intensity: 1.0, distance: 18, y: 3.2, flicker: true },
+  "item-votive": { color: "#ff9a52", intensity: 0.95, distance: 18, y: 2.4, flicker: true },
+};
+
+/** Light emitter spec for a piece ID (or piece object), or null. */
+export function lightSpecOf(pieceIn) {
+  const id = typeof pieceIn === "string" ? pieceIn : pieceIn?.id;
+  return LIGHT_SPECS[id] ?? null;
+}
+
+/** True when a piece or placed item (directly or via what it holds) emits adjustable light. */
+export function isLightPiece(itemOrPiece) {
+  if (!itemOrPiece) return false;
+  if (typeof itemOrPiece === "string") return !!LIGHT_SPECS[itemOrPiece];
+  return !!(LIGHT_SPECS[itemOrPiece.id] || (itemOrPiece.hold && LIGHT_SPECS[itemOrPiece.hold]));
+}

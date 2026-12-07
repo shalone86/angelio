@@ -2,7 +2,7 @@
 // Pure ES module with injectable `store` (localStorage-compatible) so unit tests run cleanly in Node.
 
 import { bellsSpend, deviceId } from "../../js/sync-merge.js";
-import { GRID, STAGE_BOX_COST, boxCostFor, BASES, PIECES, STARTER_IDS, pieceById, baseById } from "./catalog.js";
+import { GRID, STAGE_BOX_COST, boxCostFor, BASES, PIECES, STARTER_IDS, pieceById, baseById, isLightPiece } from "./catalog.js";
 import { canStack, canHold, emojiWord, canTalk, herdsOf } from "./rules.js";
 import { BODIES, isPoseName } from "./poses.js";
 
@@ -63,8 +63,45 @@ export function defaultDiorama(bases = BASES) {
 
 /** Fields added in Dec 2026 (Stage Box, ribbon boxes, poses). Older saves get these defaults. */
 function emptyExtras() {
-  return { stageBoxes: 0, freeBoxes: 0, freeOpened: 0, ribbons: [], poses: {}, stageOffer: [] };
+  return { stageBoxes: 0, freeBoxes: 0, freeOpened: 0, ribbons: [], poses: {}, stageOffer: [], moods: {} };
 }
+const VALID_WEATHERS = new Set(["clear", "snow", "rain", "fireflies", "leaves"]);
+const VALID_STYLES = new Set(["studio", "comic", "clay", "pixel", "blueprint"]);
+const VALID_MOODS = new Set(["default", "golden", "vespers", "dawn", "moonlit", "bright"]);
+const clampNum = (v, lo, hi, fb) => (Number.isFinite(Number(v)) ? Math.max(lo, Math.min(hi, Number(v))) : fb);
+
+export const WORLD_DEFAULT_MOODS = {
+  chapel: { time: 10.8, weather: "clear", mood: "default", style: "studio", lightBoost: 1, curtain: 85, cycle: false },
+  garden: { time: 11.4, weather: "clear", mood: "default", style: "studio", lightBoost: 1, curtain: 85, cycle: false },
+  courtyard: { time: 16.5, weather: "clear", mood: "default", style: "studio", lightBoost: 1, curtain: 85, cycle: false },
+  byzantine: { time: 19.2, weather: "clear", mood: "default", style: "studio", lightBoost: 1.2, curtain: 85, cycle: false },
+  meadow: { time: 11.2, weather: "clear", mood: "default", style: "studio", lightBoost: 1, curtain: 85, cycle: false },
+  hall: { time: 17.8, weather: "clear", mood: "default", style: "studio", lightBoost: 1.15, curtain: 85, cycle: false },
+  snow: { time: 22.5, weather: "snow", mood: "default", style: "studio", lightBoost: 1.2, curtain: 85, cycle: false },
+  hilltop: { time: 8.2, weather: "clear", mood: "default", style: "studio", lightBoost: 1, curtain: 85, cycle: false },
+  moon: { time: 23.2, weather: "clear", mood: "default", style: "studio", lightBoost: 1.15, curtain: 85, cycle: false },
+  clouds: { time: 11.8, weather: "clear", mood: "default", style: "studio", lightBoost: 1, curtain: 85, cycle: false },
+  cabin: { time: 17.6, weather: "fireflies", mood: "default", style: "studio", lightBoost: 1.15, curtain: 85, cycle: false },
+  suburb: { time: 12.2, weather: "clear", mood: "default", style: "studio", lightBoost: 1, curtain: 85, cycle: false },
+  fuji: { time: 7.4, weather: "clear", mood: "default", style: "studio", lightBoost: 1, curtain: 85, cycle: false },
+  islands: { time: 13.0, weather: "clear", mood: "default", style: "studio", lightBoost: 1, curtain: 85, cycle: false },
+  theater: { time: 21.0, weather: "clear", mood: "default", style: "studio", lightBoost: 1.25, curtain: 85, cycle: false },
+};
+
+function cleanMoodEntry(raw, baseId) {
+  const def = WORLD_DEFAULT_MOODS[baseId] ?? WORLD_DEFAULT_MOODS.chapel;
+  if (!raw || typeof raw !== "object") return { ...def };
+  return {
+    time: Math.round(clampNum(raw.time, 0, 24, def.time) * 20) / 20,
+    weather: VALID_WEATHERS.has(raw.weather) ? raw.weather : def.weather,
+    mood: VALID_MOODS.has(raw.mood) ? raw.mood : def.mood,
+    style: VALID_STYLES.has(raw.style) ? raw.style : def.style,
+    lightBoost: Math.round(clampNum(raw.lightBoost, 0, 2, def.lightBoost) * 20) / 20,
+    curtain: Math.round(clampNum(raw.curtain, 0, 100, def.curtain)),
+    cycle: Boolean(raw.cycle),
+  };
+}
+
 function cleanExtras(raw, bases) {
   const out = emptyExtras();
   out.stageBoxes = clampInt(raw?.stageBoxes);
@@ -79,6 +116,11 @@ function cleanExtras(raw, bases) {
     }
   }
   if (Array.isArray(raw?.stageOffer)) out.stageOffer = raw.stageOffer.filter((id) => baseById(id, bases)).slice(0, 3);
+  if (raw?.moods && typeof raw.moods === "object") {
+    for (const [bid, m] of Object.entries(raw.moods)) {
+      if (baseById(bid, bases) && m && typeof m === "object") out.moods[bid] = cleanMoodEntry(m, bid);
+    }
+  }
   return out;
 }
 
@@ -132,6 +174,10 @@ function cleanPlaced(list, owns, seenUids, baseId) {
     if (r.item.hold && owns(r.item.hold) && canHold(r.item.id, r.item.hold).ok) clean.hold = r.item.hold;
     if (isPoseName(r.item.pose)) clean.pose = r.item.pose;
     if (emojiWord(r.item.say) && canTalk(r.item.id)) clean.say = r.item.say;
+    if (r.item.glow !== undefined && Number.isFinite(Number(r.item.glow)) && isLightPiece(clean)) {
+      const g = Math.round(Math.max(0, Math.min(2, Number(r.item.glow))) * 20) / 20;
+      if (Math.abs(g - 1) >= 0.01) clean.glow = g;
+    }
     out.push(clean);
   }
   return out;
@@ -278,6 +324,7 @@ const nextState = (d, bases, patch) => ({
   ribbons: [...(d.ribbons ?? [])],
   poses: Object.fromEntries(Object.entries(d.poses ?? {}).map(([k, v]) => [k, [...v]])),
   stageOffer: [...(d.stageOffer ?? [])],
+  moods: Object.fromEntries(Object.entries(d.moods ?? {}).map(([k, v]) => [k, { ...v }])),
   views: { ...(d.views ?? {}) },
   placed: clonePlaced(d.placed, bases),
   ...patch,
@@ -567,6 +614,21 @@ export function setSay(state, baseId, uid, emoji, bases = BASES) {
   if (emoji && (!emojiWord(emoji) || !canTalk(pieceIdOf(state, baseId, uid)))) return { ok: false, diorama: state, reason: "bad-emoji" };
   return editItem(state, baseId, uid, (x) => { const { say: _s, ...rest } = x; return emoji ? { ...rest, say: emoji } : rest; }, bases);
 }
+export function setGlow(state, baseId, uid, glow, bases = BASES) {
+  const item = (state.placed?.[baseId] ?? []).find((x) => x.uid === uid);
+  if (!item || !isLightPiece(item)) return { ok: false, diorama: state, reason: "not-light" };
+  const g = Math.round(clampNum(glow, 0, 2, 1) * 20) / 20;
+  return editItem(state, baseId, uid, (x) => { const { glow: _g, ...rest } = x; return Math.abs(g - 1) >= 0.01 ? { ...rest, glow: g } : rest; }, bases);
+}
+export function getWorldMood(state, baseId) {
+  return cleanMoodEntry(state?.moods?.[baseId], baseId);
+}
+export function setWorldMood(state, baseId, patch, bases = BASES) {
+  if (!baseById(baseId, bases)) return { ok: false, diorama: state, reason: "bad-base" };
+  const merged = cleanMoodEntry({ ...getWorldMood(state, baseId), ...(patch ?? {}) }, baseId);
+  const moods = { ...(state.moods ?? {}), [baseId]: merged };
+  return { ok: true, diorama: { ...state, moods } };
+}
 function editItem(state, baseId, uid, fn, bases) {
   if (!baseById(baseId, bases)) return { ok: false, diorama: state, reason: "bad-base" };
   if (!(state.placed?.[baseId] ?? []).some((x) => x.uid === uid)) return { ok: false, diorama: state, reason: "missing" };
@@ -657,6 +719,13 @@ export function demoDiorama(bases = BASES) {
       { uid: "d-is-4", id: "parish-dad", gx: 3, gz: 5, rot: 0 },
       { uid: "d-is-5", id: "parish-mom", gx: 4, gz: 5, rot: 0 },
       { uid: "d-is-6", id: "prop-flowers", gx: 6, gz: 6, rot: 0 },
+    ],
+    theater: [
+      { uid: "d-th-1", id: "priest-eastern", gx: 3, gz: 2, rot: 0 },
+      { uid: "d-th-2", id: "server-candle", gx: 2, gz: 3, rot: 0 },
+      { uid: "d-th-3", id: "prop-lantern-post", gx: 1, gz: 2, rot: 0 },
+      { uid: "d-th-4", id: "prop-campfire", gx: 5, gz: 4, rot: 0 },
+      { uid: "d-th-5", id: "parish-boy", gx: 4, gz: 4, rot: 3, say: "⭐" },
     ],
   };
   for (const [bid, items] of Object.entries(seeds)) {
