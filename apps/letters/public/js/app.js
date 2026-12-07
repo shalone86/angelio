@@ -10,7 +10,7 @@ import { addSoundVoiceSetting, voicePickerHtml, wireVoicePicker } from "./clips.
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
-import { showLesson } from "./kit/lesson.js";
+import { showLesson, AGAIN_BUTTON, wireAgain, lessonAgain } from "./kit/lesson.js";
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
 import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { GRADES, STAGES, stageById, PER_STAGE, makeStage, LETTERS, soundSay, starsFor, rebuildStages } from "./reading.js";
@@ -98,6 +98,7 @@ function viewPlay(id) {
       <div class="play-top">
         <a class="icon-btn" href="#/" aria-label="Exit">✕</a>
         <div class="dots">${Array.from({ length: PER_STAGE }, (_, k) => `<i data-dot="${k}"></i>`).join("")}</div>
+        ${AGAIN_BUTTON}
         <button class="icon-btn" data-read title="Say it again" aria-label="Say it again">💬</button>
         <button class="icon-btn" data-hint title="Hint" aria-label="Hint">💡</button>
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
@@ -119,9 +120,15 @@ function viewPlay(id) {
   app.querySelector("[data-read]").onclick = () => current && speak(current.say, { force: true });
   app.querySelector("[data-hint]").onclick = () => current && tell(`💡 ${hintFor(current)}`);
 
+  // 📖 opens the "How it works" card again over the question; back, the question is said again (kit/lesson.js).
+  const again = wireAgain(app.querySelector("[data-intro-again]"), LESSONS[stage.id] && lessonAgain(LESSONS[stage.id]), {
+    onBack: () => current && speak(current.say),
+  });
+
   (async () => {
     await showLesson(board, LESSONS[stage.id]);
     if (!alive) return;
+    again.on();
     const qs = makeStage(stage);
     for (let k = 0; k < qs.length && alive; k++) {
       app.querySelectorAll("[data-dot]").forEach((d) => d.classList.toggle("now", +d.dataset.dot === k));

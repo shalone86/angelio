@@ -21,6 +21,7 @@ import {
 import { renderExerciseBoard } from "./board.js";
 import { todayNext, todayAdvance, todayMarkDone, confirmLeave } from "./kit/today.js";
 import { whenQuiet } from "./kit/tts.js";
+import { wireAgain, BACK_LABEL } from "./kit/lesson.js";
 import { UPPER_KINDS } from "./upper.js";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -76,6 +77,9 @@ export class Game {
     this.mount.innerHTML = "";
 
     this.dots = this.questions.map(() => el("i"));
+    const againBtn = el("button", { type: "button", class: "btn small pill again-btn", html: "📖", title: "How it works" });
+    againBtn.setAttribute("aria-label", "How it works");
+    againBtn.setAttribute("data-intro-again", "");
     const topbar = el("div", { class: "play-top" }, [
       el("button", {
         class: "btn small pill",
@@ -97,6 +101,7 @@ export class Game {
           location.hash = `#/watch/${this.stage.id}`;
         },
       }),
+      againBtn,
       el("button", {
         class: "btn small pill",
         html: "🔊",
@@ -104,6 +109,10 @@ export class Game {
         onclick: () => this.readCurrent(),
       }),
     ]);
+    // 📖 opens "How it works" again over the question (kit/lesson.js); back, the question is said again.
+    this.again = wireAgain(againBtn, (box) => this.showOnboarding({ host: box, again: true }), {
+      onBack: () => this.readCurrent(),
+    });
 
     this.promptCard = el("div", { class: "prompt-banner" });
     this.feedbackBanner = el("div", { class: "feedback-banner hidden" });
@@ -118,20 +127,34 @@ export class Game {
     }
   }
 
-  showOnboarding() {
-    this.clearOnboardingTimers();
+  /**
+   * The "How it works" card before question 1. With { host, again: true } it's the card opened again from a question
+   * with 📖 (kit/lesson.js openAgain): drawn into host with no Skip, and "Back to my question ▶" instead of Start; the
+   * question underneath is left as it is, and the promise resolves when the kid taps back.
+   */
+  showOnboarding({ host = null, again = false } = {}) {
     const intro = lessonIntroFor(this.stage);
+    // The card's own timers: the first card's are the game's (cleared when a question loads), the again card's its own.
+    const mine = [];
+    const clearTimers = () => (again ? mine.splice(0).forEach((t) => clearTimeout(t)) : this.clearOnboardingTimers());
+    const keepTimer = (t) => (again ? mine.push(t) : this.onboardingTimers.push(t));
+    clearTimers();
 
-    // Hide the prompt banner during onboarding so the screen stays compact on mobile
-    this.promptCard.style.display = "none";
-    this.feedbackBanner.className = "feedback-banner hidden";
-    this.stageEl.innerHTML = "";
-    setDock([]);
+    if (!again) {
+      // Hide the prompt banner during onboarding so the screen stays compact on mobile
+      this.promptCard.style.display = "none";
+      this.feedbackBanner.className = "feedback-banner hidden";
+      this.stageEl.innerHTML = "";
+      setDock([]);
+    }
 
+    let backDone = null;
+    const backed = again ? new Promise((r) => { backDone = r; }) : null;
     const startNow = () => {
-      this.clearOnboardingTimers();
+      clearTimers();
       sfx.go();
       stopSpeak();
+      if (again) return backDone();
       this.onboardingShown = true;
       this.loadQuestion(0);
     };
@@ -146,7 +169,7 @@ export class Game {
 
     // Animate the .onboarding-focus elements inside the compact example box
     const animateExample = () => {
-      this.clearOnboardingTimers();
+      clearTimers();
       const focusEls = exBox.querySelectorAll(".onboarding-focus");
       const savedHtml = [];
       focusEls.forEach((f, i) => {
@@ -163,7 +186,7 @@ export class Game {
         });
         sfx.pop();
       }, 950);
-      this.onboardingTimers.push(t);
+      keepTimer(t);
     };
 
     const card = el("div", { class: "onboarding-card" }, [
@@ -175,7 +198,7 @@ export class Game {
             el("h2", { class: "onboarding-title-text", text: intro.title }),
           ]),
         ]),
-        el("button", {
+        again ? null : el("button", {
           class: "btn small ghosty",
           html: "Skip ⏭",
           onclick: startNow,
@@ -192,22 +215,25 @@ export class Game {
             speak(intro.voice);
           },
         }),
-        el("button", {
+        again ? null : el("button", {
           class: "btn pill ghosty",
           html: "Skip ⏭",
           onclick: startNow,
         }),
-        el("button", {
-          class: "btn primary big pulse",
-          html: "Start ▶",
-          onclick: startNow,
-        }),
+        again
+          ? el("button", { type: "button", class: "btn primary big", html: BACK_LABEL, "data-again-back": "", onclick: startNow })
+          : el("button", {
+            class: "btn primary big pulse",
+            html: "Start ▶",
+            onclick: startNow,
+          }),
       ]),
     ]);
 
-    this.stageEl.append(card);
+    (host ?? this.stageEl).append(card);
     animateExample();
     speak(intro.voice);
+    return backed;
   }
 
   getSpokenText(q, isRepeat = false) {
@@ -227,6 +253,7 @@ export class Game {
 
   loadQuestion(k) {
     this.clearOnboardingTimers();
+    this.again?.on(); // 📖 shows from the first question on
     this.promptCard.style.display = "";
     this.idx = k;
     this.qMistakes = 0;

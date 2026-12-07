@@ -1586,3 +1586,12 @@ button.u-dec-card { cursor: pointer; }
   .choice-tile-btn.choice-text .choice-num { font-size: 17px; }
   .equation-banner.u-long, .equation-banner.u-long * { font-size: 18px; }
 }
+
+/* 📖 "How it works" joins the top bar during the questions (kit/lesson.js adds .has-again): on phones the pills get a
+   little tighter, so ← Back, the dots, 🎬 Watch, 📖 and 🔊 stay on one line (hub/test/topbar-fit.test.js). */
+@media (max-width: 480px) {
+  .play-top.has-again .btn { padding: 5px 8px; font-size: .82rem; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .play-top.has-again .btn { padding: 4px 5px; font-size: .74rem; }
+}

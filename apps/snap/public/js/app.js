@@ -11,7 +11,7 @@ import { speak, stop, preload } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
-import { showLesson } from "./kit/lesson.js";
+import { showLesson, AGAIN_BUTTON, wireAgain, lessonAgain } from "./kit/lesson.js";
 import { vary, leadIn, praise } from "./kit/vary.js";
 import { esc, pick, starsHtml, starsFor, nextButton, say, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { LEVELS, PER_LEVEL, makeLevel, choicesFor, sentence } from "./problems.js";
@@ -135,6 +135,7 @@ function viewPlay(id) {
       <div class="play-top">
         <a class="icon-btn" href="#/" aria-label="Exit">✕</a>
         <div class="dots">${Array.from({ length: PER_LEVEL }, (_, k) => `<i data-dot="${k}"></i>`).join("")}</div>
+        ${AGAIN_BUTTON}
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
       </div>
       <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">🐻</span><p class="say"></p>
@@ -151,10 +152,17 @@ function viewPlay(id) {
   const problems = prek ? makePrekLevel(level, Date.now(), PER_LEVEL) : makeLevel(level, Date.now());
   const ctx = { bubble, dock, stage, max: level.max, alive: () => alive, miss: () => { mistakes++; } };
 
+  // 📖 opens the "How it works" card again over the question; back, the question is said again (kit/lesson.js).
+  const intro = prek ? prekLessonFor(level) : introFor(level);
+  const again = wireAgain(app.querySelector("[data-intro-again]"), intro && lessonAgain(intro), {
+    onBack: () => bubble.lastSaid && speak(bubble.lastSaid),
+  });
+
   (async () => {
     // "How it works" card first (Listen / Skip / Start), like Grammar and Doubles.
     bubble.querySelector(".say").textContent = "Here's how it works!";
-    await showLesson(stage, prek ? prekLessonFor(level) : introFor(level));
+    await showLesson(stage, intro);
+    if (alive) again.on();
     for (let k = 0; k < problems.length; k++) {
       if (!alive) return;
       app.querySelectorAll("[data-dot]").forEach((d) => d.classList.toggle("now", +d.dataset.dot === k));
