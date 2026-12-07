@@ -985,7 +985,7 @@ function lessonIntroRaw(s) {
             <span class="math-op">=</span>
             <div class="math-block onboarding-focus"><span>3 × 5 = 15</span></div>
           </div>
-          <div class="onboarding-caption">Tap the rows to count them up!</div>`,
+          <div class="onboarding-caption">Count by 5s, and tap each row as you go!</div>`,
       };
 
     case "double-double":

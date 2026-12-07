@@ -1534,6 +1534,21 @@
 .u-stack-row.counted { border-style: solid; border-color: var(--green); background: var(--green-soft); }
 .u-stack-note { font-size: 13px; font-weight: 800; color: var(--muted); white-space: nowrap; }
 
+/* Pick a box's value (area model and the stacked way): the kid does the multiplying */
+.u-pick { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; max-width: 420px; margin: 4px auto 0;
+  padding: 8px 10px; border: 3px solid var(--accent); border-radius: 16px; background: var(--yellow-soft); animation: u-pop .25s ease-out; }
+.u-pick-q { font-size: 22px; font-weight: 800; color: var(--text); }
+.u-pick-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.u-pick-btn { min-width: 72px; min-height: 52px; padding: 4px 14px; border-radius: 14px; border: 3px solid var(--purple); background: var(--surface);
+  color: var(--purple-ink); font: 900 22px var(--font-body); cursor: pointer; font-variant-numeric: tabular-nums; }
+.u-pick-btn.wrong { border-color: var(--border); color: var(--muted); opacity: .55; cursor: default; }
+.u-pick-hint:empty { display: none; }
+.u-pick-hint { font-size: 15px; font-weight: 700; color: var(--text); text-align: center; }
+.u-area-box.u-asking, .u-stack-row.u-asking { border-style: solid; border-color: var(--accent); box-shadow: 0 0 0 3px var(--yellow-soft); }
+
+/* A box marked as counted (How Many Groups?) */
+.pack-box.packed.counted { outline: 3px solid var(--green); outline-offset: 2px; }
+
 /* Dividing by 2-digit numbers */
 .u-chunks { display: flex; flex-direction: column; gap: 6px; width: 100%; max-width: 420px; }
 .u-chunk { display: flex; justify-content: space-between; align-items: center; gap: 8px; background: var(--surface-2); border-radius: 12px; padding: 6px 12px;
