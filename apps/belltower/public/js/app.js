@@ -225,6 +225,8 @@ function viewPlay(stageId) {
   ]));
   // A kid who waits in play: the hand shows the bell to ring next (play.js: the next bell to ring back, the next note
   // coming down, the board, the pad to hold), and nothing while the tower rings or the coach is pointing already.
+  // It's the only finger in play, and only for a kid who hasn't tapped for a while: "Your turn!" shows none (Dec 7:
+  // a finger in the middle of the bells confused kids). Any tap hides it until the next quiet spell.
   const grip = (dd) => { const b = app.querySelector(`.bells [data-d="${dd}"]`); return b?.querySelector(".sally") ?? b; };
   const handInPlay = () => {
     stopHand();
