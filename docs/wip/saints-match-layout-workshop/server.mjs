@@ -54,6 +54,6 @@ http.createServer(async (req, res) => {
     res.writeHead(404);
     res.end("Not found");
   }
-}).listen(PORT, "127.0.0.1", () => {
-  console.log(`Saints Match Layout & UX Workshop listening at http://127.0.0.1:${PORT}/`);
+}).listen(PORT, "0.0.0.0", () => {
+  console.log(`Saints Match Layout & UX Workshop listening on 0.0.0.0:${PORT}`);
 });

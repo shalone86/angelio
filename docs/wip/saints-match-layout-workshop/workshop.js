@@ -711,6 +711,7 @@ class WorkshopCardStage {
     const tanHalf = Math.tan((31 * Math.PI) / 360);
     const tick = (now) => {
       if (!this.ready) return;
+      if (window.innerWidth !== this.viewW || window.innerHeight !== this.viewH) this.resize();
       const dt = Math.min(0.05, (now - prev) / 1000);
       prev = now;
       const t = (now - t0) / 1000;
@@ -759,12 +760,15 @@ class WorkshopCardStage {
           const fitH = CARD_H / (2 * tanHalf);
           const fitW = (CARD_W / aspect) / (2 * tanHalf);
           this.cam.position.set(0, 0, Math.max(fitH, fitW) * 1.07);
+          this.cam.lookAt(0, 0, 0);
           this.cam.aspect = aspect;
           this.cam.updateProjectionMatrix();
           this.renderer.setViewport(vx, vy, vw, vh);
           this.renderer.setScissor(sx, sy, sw, sh);
           this.renderer.clearDepth();
+          this.scene.add(entry.group);
           this.renderer.render(this.scene, this.cam);
+          this.scene.remove(entry.group);
         }
       }
       this.raf = requestAnimationFrame(tick);
