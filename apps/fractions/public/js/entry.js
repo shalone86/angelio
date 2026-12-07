@@ -77,7 +77,7 @@ export function nextEmpty(ids, vals, id) {
 
 /**
  * One key in a "type it" question. Returns the new { vals, focus, fresh, check, moved }: fresh means the next digit
- * replaces what the box holds (after tapping or arrowing onto a filled box); check means Enter with every box filled;
+ * replaces what the box holds (after tapping or arrowing onto a filled box); check means Enter with every box filled, or with some typed and this box empty;
  * moved means the cursor jumped to another box by itself (so the screen can show it). check on an empty box lets
  * Check say "type a number in every box first".
  * Keys: "0"–"9", ".", "back", "next" (→ button, Tab, /, ↓, →), "prev" (↑, ←), "enter".
@@ -99,7 +99,9 @@ export function typeKey(q, ids, state, k) {
     if (ids.length > 1) step(k === "next" ? 1 : -1);
   } else if (k === "enter") {
     const empty = cur ? nextEmpty(ids, vals, focus) : null;
-    if (empty) { focus = empty; fresh = false; } else check = true; // all filled, or this box is empty: Check says what's missing
+    if (empty) { focus = empty; fresh = false; }
+    else if (ids.some((id) => vals[id])) check = true; // all filled, or this box is empty: Check says what's missing
+    // nothing typed yet: Enter does nothing (it was likely the Enter that pressed Next on the question before)
   } else if (k === ".") {
     const base = fresh ? "" : cur;
     if (dec && !base.includes(".")) { vals[focus] = base === "" ? "0." : `${base}.`; fresh = false; }
