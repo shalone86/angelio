@@ -149,50 +149,69 @@ const REPEAT_OK = new Set([
 const quote = (w) => `"${w}"`;
 
 /**
+ * The words of a sentence for the Real words check, each with where it sits in the typed text
+ * ({ core, letters, breakAfter, start, end }), so a wrong one can be highlighted (writing-marks.js).
+ */
+export function realWordTokens(rawInput) {
+  // Same length as the input (one quote for one quote), so start and end point into what the child typed.
+  const s = String(rawInput ?? "").replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
+  const toks = [];
+  for (const m of s.matchAll(/\S+/g)) {
+    // A part ends a phrase when it ends in punctuation ("Boom! Boom!" is not a typed-twice mistake).
+    const pieces = [];
+    let off = m.index;
+    for (const bit of m[0].split(/([-–—/]+)/)) {
+      if (bit && !/^[-–—/]+$/.test(bit)) pieces.push({ p: bit, at: off });
+      off += bit.length;
+    }
+    pieces.forEach(({ p, at }, i) => {
+      const core = p.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9']+$/g, "").replace(/'+$/, "");
+      if (!core) return;
+      const start = at + (/^[^A-Za-z0-9]*/.exec(p)[0].length);
+      toks.push({ core, letters: core.replace(/'/g, ""), breakAfter: i === pieces.length - 1 && /[,.;:!?"]$/.test(p), start, end: start + core.length });
+    });
+  }
+  return toks;
+}
+
+/**
  * The "Real words" check: no made-up or filler words, no word typed twice in a row, and not the same
  * few words over and over. Kind to young spellers: small typos count as real words (see writing-words.js),
  * capitalized names count, and one word it doesn't know (two in a long sentence) is let go.
+ * `bad` lists the words it turned down (their places in realWordTokens), so they can be highlighted.
  */
 export function checkRealWords(rawInput) {
-  const typed = normalizeSpaces(rawInput);
-  const parts = typed ? typed.split(" ") : [];
-  const toks = [];
-  for (const part of parts) {
-    // A part ends a phrase when it ends in punctuation ("Boom! Boom!" is not a typed-twice mistake).
-    const pieces = part.split(/[-–—/]+/).filter(Boolean);
-    pieces.forEach((p, i) => {
-      const core = p.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9']+$/g, "").replace(/'+$/, "");
-      if (!core) return;
-      toks.push({ core, letters: core.replace(/'/g, ""), breakAfter: i === pieces.length - 1 && /[,.;:!?"]$/.test(p) });
-    });
-  }
-  if (!toks.length) return { ok: false, failMsg: "Write a sentence with real words." };
+  const toks = realWordTokens(rawInput);
+  if (!toks.length) return { ok: false, failMsg: "Write a sentence with real words.", bad: [] };
 
   for (let i = 1; i < toks.length; i++) {
     const a = toks[i - 1].letters.toLowerCase();
     const b = toks[i].letters.toLowerCase();
     if (a === b && !toks[i - 1].breakAfter && !REPEAT_OK.has(a)) {
-      return { ok: false, failMsg: `You typed ${quote(toks[i].letters)} two times in a row. Take one out!` };
+      return { ok: false, why: "twice", bad: [i], failMsg: `You typed ${quote(toks[i].letters)} two times in a row. Take one out!` };
     }
   }
 
   const unknown = [];
+  const unknownAt = [];
   let names = 0;
-  for (const t of toks) {
+  for (const [i, t] of toks.entries()) {
     if (/\d/.test(t.letters)) continue; // numbers are fine
-    if (!/^[A-Za-z]+$/.test(t.letters)) { unknown.push(t.core); continue; }
+    if (!/^[A-Za-z]+$/.test(t.letters)) { unknown.push(t.core); unknownAt.push(i); continue; }
     const kind = wordKind(t.letters);
-    if (kind === "filler") return { ok: false, failMsg: `${quote(t.letters)} is a filler word. Use a word that tells something!` };
+    if (kind === "filler") return { ok: false, why: "filler", bad: [i], failMsg: `${quote(t.letters)} is a filler word. Use a word that tells something!` };
     if (kind === "known" || kind === "close") continue;
     // A capital letter can start a name (Leo, Rex, Grandma Rose). Two per sentence.
     if (/^[A-Z][a-z]+$/.test(t.letters) && /[aeiouy]/i.test(t.letters) && names < 2) { names++; continue; }
-    unknown.push(t.letters);
+    unknown.push(t.letters); unknownAt.push(i);
   }
   const allowed = toks.length >= 12 ? 2 : 1;
   if (unknown.length > allowed) {
     const two = unknown.slice(0, 2).map(quote);
     return {
       ok: false,
+      why: "unknown",
+      bad: unknownAt,
       failMsg: unknown.length === 1 || two[0] === two[1]
         ? `Hmm, I don't know the word ${two[0]}. Check the spelling, or use a word you know.`
         : `Hmm, I don't know the words ${two[0]} and ${two[1]}. Check the spelling, or use words you know.`,
@@ -202,9 +221,9 @@ export function checkRealWords(rawInput) {
   const lower = toks.map((t) => t.letters.toLowerCase());
   const unique = new Set(lower).size;
   if (unique < Math.min(4, lower.length) || (lower.length >= 8 && unique / lower.length < 0.5)) {
-    return { ok: false, failMsg: "Try not to use the same words over and over. Add a new idea!" };
+    return { ok: false, why: "repeat", bad: [], failMsg: "Try not to use the same words over and over. Add a new idea!" };
   }
-  return { ok: true, failMsg: "" };
+  return { ok: true, failMsg: "", bad: [] };
 }
 
 function normPlain(s) {

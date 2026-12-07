@@ -29,6 +29,10 @@ Each level begins with a short "How it works" card, then 6 questions across four
   words, no word typed twice, small typos forgiven, one unknown word let go) and stay on the prompt's topic.
   The word list (`writing-wordlist.js`, common words from [SCOWL](http://wordlist.aspell.net/) plus kid, sound and
   church words) is made by `node scripts/make-words.mjs <scowl>/final`; add missing words to its EXTRA list.
+- `public/js/writing-marks.js`: after a wrong Check on a typed answer, finds **what to fix** without showing the
+  answer: a misspelled word (red wavy line), a letter that needs a capital or should be small (yellow letter), a wrong
+  or extra mark or space (red box), or a dashed gap where something is missing. A mark goes away once the child edits
+  that spot. A sentence too different from every right answer gets no marks, just the spoken hint.
 - `public/js/writing.js`: level lookup, seeded shuffling, and question generator (no DOM; tested in `test/writing.test.js`).
 - `public/js/app.js`: screens and interactions. Shared kit in `public/js/kit/` (master copy: `kit/` at the top).
 

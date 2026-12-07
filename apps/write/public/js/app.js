@@ -12,6 +12,7 @@ import { keepDockVisible } from "./kit/dock.js";
 import { showLesson, AGAIN_BUTTON, wireAgain } from "./kit/lesson.js";
 import { pointTo } from "./kit/point.js";
 import { watchStuck, placeholderFor } from "./stuck.js";
+import { markTyped, markFreeWrite, editMarks, isSpot } from "./writing-marks.js";
 import { isIntro } from "./kit/today.js";
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
 import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
@@ -310,27 +311,43 @@ function bindWritingKeys(ctx, { sentence = false, onChar, onBackspace, onDelete,
   return unbind;
 }
 
-function renderWriteBox(box, { text, pos, ghostRest = "", placeholder = "Tap keys or type here…", disabled = false }) {
+// After a wrong Check, `marks` (writing-marks.js) light up what to fix: a misspelled word, a letter that needs
+// a capital, a wrong mark, or a dashed gap where something is missing. They never show the answer itself.
+function renderWriteBox(box, { text, pos, ghostRest = "", placeholder = "Tap keys or type here…", disabled = false, marks = [] }) {
   const caret = disabled ? "" : `<span class="caret" aria-hidden="true"></span>`;
   if (!text && !ghostRest) {
     box.innerHTML = `${caret}<span class="wb-placeholder">${esc(placeholder)}</span>`;
     return;
   }
+  const markOf = (i) => marks.find((m) => !isSpot(m) && i >= m.start && i < m.end);
+  const gapAt = (i) => {
+    const m = marks.find((x) => isSpot(x) && x.start === i);
+    return m ? `<span class="mk-gap" data-gap="${i}" role="img" aria-label="${esc(m.tip)}" title="${esc(m.tip)}"></span>` : "";
+  };
+  const chHtml = (i, cls, ch) => {
+    const m = markOf(i);
+    return m
+      ? `<span class="wb-ch${cls} mk mk-${m.kind}" data-pos="${i}" title="${esc(m.tip)}">${esc(ch)}</span>`
+      : `<span class="wb-ch${cls}" data-pos="${i}">${esc(ch)}</span>`;
+  };
   const parts = [];
   let inWord = false;
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
     if (ch === " ") {
       if (i === pos) { parts.push(caret); }
+      parts.push(gapAt(i)); // a missing mark hugs the word before it
       if (inWord) { parts.push("</span>"); inWord = false; }
-      parts.push(`<span class="wb-ch wb-sp" data-pos="${i}"> </span>`);
+      parts.push(chHtml(i, " wb-sp", " "));
     } else {
       if (!inWord) { parts.push(`<span class="wb-word">`); inWord = true; }
       if (i === pos) parts.push(caret);
-      parts.push(`<span class="wb-ch" data-pos="${i}">${esc(ch)}</span>`);
+      parts.push(gapAt(i));
+      parts.push(chHtml(i, "", ch));
     }
   }
   if (pos === text.length) parts.push(caret);
+  parts.push(gapAt(text.length));
   if (inWord) parts.push("</span>");
   if (ghostRest) parts.push(`<span class="ghost-rest" aria-hidden="true">${esc(ghostRest)}</span>`);
   box.innerHTML = parts.join("");
@@ -340,6 +357,8 @@ function renderWriteBox(box, { text, pos, ghostRest = "", placeholder = "Tap key
 function wireWriteBoxCaret(box, getLen, setPos, isDisabled) {
   box.onclick = (e) => {
     if (isDisabled()) return;
+    const gap = e.target.closest("[data-gap]");
+    if (gap) { setPos(Number(gap.dataset.gap)); return; }
     const ch = e.target.closest("[data-pos]");
     if (ch) {
       const idx = Number(ch.dataset.pos);
@@ -356,8 +375,8 @@ function wireWriteBoxCaret(box, getLen, setPos, isDisabled) {
 
 function wireSentenceSession(ctx, { writeBox, initial = "", onActivity, render, onSubmit }) {
   buildKeyboard(ctx.dock, { sentence: true });
-  let text = initial, pos = text.length, shift = false, done = false;
-  const paint = () => render({ text, pos, shift, done });
+  let text = initial, pos = text.length, shift = false, done = false, marks = [];
+  const paint = () => render({ text, pos, shift, done, marks });
 
   ctx.board.querySelector("[data-read-mine]").onclick = () => {
     const spokenText = normalizeSpaces(text);
@@ -366,7 +385,7 @@ function wireSentenceSession(ctx, { writeBox, initial = "", onActivity, render, 
   };
   ctx.board.querySelector("[data-reset-box]").onclick = () => {
     if (done) return;
-    text = initial; pos = text.length; shift = false; sfx.back?.(); onActivity?.(); paint();
+    text = initial; pos = text.length; shift = false; marks = []; sfx.back?.(); onActivity?.(); paint();
   };
   wireWriteBoxCaret(writeBox, () => text.length, (p) => { pos = p; paint(); }, () => done);
 
@@ -375,6 +394,7 @@ function wireSentenceSession(ctx, { writeBox, initial = "", onActivity, render, 
     let out = ch;
     if (/^[a-z]$/.test(ch) && !physical && shift) out = ch.toUpperCase();
     if (/^[a-zA-Z]$/.test(out)) shift = false;
+    marks = editMarks(marks, pos, 0, out.length); // a mark goes away once the child works on that spot
     text = text.slice(0, pos) + out + text.slice(pos);
     pos += out.length;
     sfx.key(Math.min(pos, 8));
@@ -382,11 +402,13 @@ function wireSentenceSession(ctx, { writeBox, initial = "", onActivity, render, 
   };
   const backspace = () => {
     if (done || !ctx.alive() || pos <= 0) return;
+    marks = editMarks(marks, pos - 1, 1, 0);
     text = text.slice(0, pos - 1) + text.slice(pos);
     pos--; sfx.back?.(); onActivity?.(); paint();
   };
   const delForward = () => {
     if (done || !ctx.alive() || pos >= text.length) return;
+    marks = editMarks(marks, pos, 1, 0);
     text = text.slice(0, pos) + text.slice(pos + 1);
     sfx.back?.(); onActivity?.(); paint();
   };
@@ -401,10 +423,11 @@ function wireSentenceSession(ctx, { writeBox, initial = "", onActivity, render, 
       text,
       lock: (finalText) => {
         done = true; unbind();
-        if (finalText != null) { text = finalText; pos = text.length; }
+        if (finalText != null) { text = finalText; pos = text.length; marks = []; }
         shift = false; paint();
       },
       clearShift: () => { shift = false; paint(); },
+      showMarks: (m) => { marks = m ?? []; paint(); },
     });
   };
 
@@ -701,6 +724,7 @@ const ASK = {
       buildKeyboard(ctx.dock, { sentence: false });
       const slots = [...ctx.board.querySelectorAll(".type-box")];
       const filled = Array(letters.length).fill(null);
+      const missed = new Set(); // boxes that held a wrong letter: tinted until a new letter goes in
       const keyHints = S.settings().keyHints ?? "auto";
       let tries = 0, done = false, manualGuide = false, idleGuide = false;
 
@@ -728,6 +752,7 @@ const ASK = {
         slots.forEach((s, i) => {
           const c = filled[i];
           s.classList.toggle("empty", c == null);
+          s.classList.toggle("missed", c == null && missed.has(i));
           if (c != null) {
             s.textContent = c;
           } else if (showGhost && prefixOk && i === nextEmpty) {
@@ -756,7 +781,7 @@ const ASK = {
           }
           ctx.miss(); tries++; sfx.oops(); FX.shake(ctx.board.querySelector(".type-boxes"));
           if (tries < 2) {
-            filled.forEach((c, i) => { if (c !== letters[i]) filled[i] = null; });
+            filled.forEach((c, i) => { if (c !== letters[i]) { filled[i] = null; missed.add(i); } });
             manualGuide = true; paint();
             const t = tryAgain(); ctx.tell(t, `${t} The right letters stay! ${q.hint}`);
             return;
@@ -770,7 +795,7 @@ const ASK = {
           if (done || !ctx.alive()) return;
           const i = filled.indexOf(null);
           if (i < 0) return;
-          filled[i] = ch; sfx.key(i + 1);
+          filled[i] = ch; missed.delete(i); sfx.key(i + 1);
           speak(ch.toUpperCase(), { force: true });
           armIdle(); paint(); check();
         };
@@ -865,22 +890,22 @@ const ASK = {
         ed = wireSentenceSession(ctx, {
           writeBox, initial: q.prefill ?? "",
           onActivity: () => { armIdle(false); stuck?.poke(); },
-          render: ({ text, pos, shift, done }) => {
+          render: ({ text, pos, shift, done, marks }) => {
             now.text = text; now.done = done;
             renderWriteBox(writeBox, {
               text, pos, ghostRest: ghostFor(text, pos, done),
-              placeholder, disabled: done,
+              placeholder, disabled: done, marks,
             });
             updateKeyboardState(ctx.dock, { shift, guideKey: guideFor(text, shift, done), disabled: done });
           },
-          onSubmit: ({ text, lock, clearShift }) => {
+          onSubmit: ({ text, lock, clearShift, showMarks }) => {
             const res = checkTypedSentence(text, q);
             if (res.empty) { sfx.select(); FX.shake(writeBox); ctx.tell(res.msg); return; }
             if (res.ok) {
-              clearTimeout(idleTimer); writeBox.classList.add("right"); lock(); resolve(true); return;
+              clearTimeout(idleTimer); writeBox.classList.add("right"); showMarks([]); lock(); resolve(true); return;
             }
             ctx.miss(); tries++; sfx.oops(); FX.shake(writeBox);
-            if (tries < 2) { clearShift(); ctx.tell(res.msg, res.msg); return; }
+            if (tries < 2) { clearShift(); showMarks(markTyped(text, q)); ctx.tell(res.msg, res.msg); return; }
             clearTimeout(idleTimer); writeBox.classList.add("right"); lock(q.answer); resolve(false);
           },
         });
@@ -927,23 +952,24 @@ const ASK = {
       const ok = await new Promise((resolve) => {
         const ed = wireSentenceSession(ctx, {
           writeBox, initial: q.starter ? `${q.starter} ` : "",
-          render: ({ text, pos, shift, done }) => {
+          render: ({ text, pos, shift, done, marks }) => {
             const checks = evaluateChecklist(text, q);
             checklistEl.innerHTML = checks.map((c) =>
               `<span class="chk-pill${c.ok ? " ok" : ""}" data-chk="${c.id}">${c.ok ? "✓" : "○"} ${esc(c.label)}</span>`
             ).join("");
             renderWriteBox(writeBox, {
-              text, pos, placeholder: "Tap keys or type your own sentence here…", disabled: done,
+              text, pos, placeholder: "Tap keys or type your own sentence here…", disabled: done, marks,
             });
             updateKeyboardState(ctx.dock, { shift, disabled: done });
           },
-          onSubmit: ({ text, lock, clearShift }) => {
+          onSubmit: ({ text, lock, clearShift, showMarks }) => {
             const res = checkFreeWrite(text, q);
             if (res.empty) { sfx.select(); FX.shake(writeBox); ctx.tell(res.msg); return; }
             if (res.ok) {
-              writeBox.classList.add("right"); showModel(); lock(); resolve(res.typed); return;
+              writeBox.classList.add("right"); showModel(); showMarks([]); lock(); resolve(res.typed); return;
             }
             ctx.miss(); tries++; sfx.oops(); FX.shake(writeBox);
+            showMarks(markFreeWrite(text, q)); // stays on their own words after the last try too
             const firstBad = checklistEl.querySelector(".chk-pill:not(.ok)");
             if (firstBad) FX.shake(firstBad);
             if (tries < 2) { clearShift(); ctx.tell(res.msg, res.msg); return; }
