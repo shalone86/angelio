@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saints Match: Card Designs &amp; 36 Voxel Signs Workshop</title>
+<link rel="stylesheet" href="./style.css">
+<script src="./vendor/three-r128.min.js"></script>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div>
+      <h1>Saints Match: Card Designs &amp; Voxel Signs</h1>
+      <p class="lead">All 4 card styles (hover or drag to tilt, click to flip) plus Convent-Kitchen-style 3D voxel sculptures for all 36 signs.</p>
+    </div>
+    <div class="hero-actions">
+      <div class="seg" role="group" aria-label="Sign art style">
+        <button type="button" class="seg-btn active" data-art="voxel">3D Voxel</button>
+        <button type="button" class="seg-btn" data-art="emoji">Emoji</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="panel controls-bar" aria-label="Showcase controls">
+    <div class="stage-pills" role="group" aria-label="Preview stage">
+      <span class="bar-label">Preview set:</span>
+      <button type="button" class="pill active" data-preview-stage="apostles">Apostles</button>
+      <button type="button" class="pill" data-preview-stage="early">Early Church</button>
+      <button type="button" class="pill" data-preview-stage="eastern">Eastern</button>
+      <button type="button" class="pill" data-preview-stage="western">Western</button>
+      <button type="button" class="pill" data-preview-stage="modern">Modern</button>
+      <button type="button" class="pill" data-preview-stage="patrons">Patrons</button>
+    </div>
+    <label class="sway-toggle">
+      <input type="checkbox" data-sway checked>
+      Gentle sway (tablet preview)
+    </label>
+  </section>
+
+  <section class="designs-grid" aria-label="Card designs showcase">
+    <div class="design-block">
+      <div class="design-head">
+        <h2>1. Classic <span class="badge-tag">Today</span></h2>
+        <span class="design-note">Today’s flat navy cross back &amp; warm cream front</span>
+      </div>
+      <div class="row design-classic" data-design-row="classic"></div>
+    </div>
+
+    <div class="design-block">
+      <div class="design-head">
+        <h2>2. Holographic <span class="badge-tag earn">3★ any stage</span></h2>
+        <span class="design-note">Rainbow prismatic shimmer &amp; glare with 10° 3D tilt</span>
+      </div>
+      <div class="row design-holo tiltable" data-design-row="holo"></div>
+    </div>
+
+    <div class="design-block">
+      <div class="design-head">
+        <h2>3. Silver Foil <span class="badge-tag earn">2★ all stages</span></h2>
+        <span class="design-note">Brushed pewter &amp; pearl foil with a bright sweeping specular band</span>
+      </div>
+      <div class="row design-silver tiltable" data-design-row="silver"></div>
+    </div>
+
+    <div class="design-block">
+      <div class="design-head">
+        <h2>4. Stained Glass <span class="badge-tag earn">3★ all stages</span></h2>
+        <span class="design-note">Leaded jewel-toned cathedral glass back &amp; framed parchment front</span>
+      </div>
+      <div class="row design-glass tiltable" data-design-row="glass"></div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section class="voxel-workshop" aria-label="36 Voxel Signs Workshop">
+    <div class="workshop-top">
+      <div>
+        <h2>36 Voxel Sign Designs</h2>
+        <p class="lead">Click any sign below to spin it in 3D, compare its Voxel vs Emoji card, or download its <code>.vox</code> file.</p>
+      </div>
+      <div class="stage-pills" id="catalog-filters" role="group" aria-label="Filter sign catalog">
+        <button type="button" class="pill active" data-filter="all">All (36)</button>
+        <button type="button" class="pill" data-filter="apostles">Apostles (6)</button>
+        <button type="button" class="pill" data-filter="early">Early (6)</button>
+        <button type="button" class="pill" data-filter="eastern">Eastern (6)</button>
+        <button type="button" class="pill" data-filter="western">Western (6)</button>
+        <button type="button" class="pill" data-filter="modern">Modern (6)</button>
+        <button type="button" class="pill" data-filter="patrons">Patrons (6)</button>
+      </div>
+    </div>
+
+    <div class="inspector panel">
+      <div class="inspector-stage-wrap">
+        <canvas id="inspector-canvas" width="420" height="360"></canvas>
+        <div class="canvas-toolbar">
+          <button type="button" class="mini-btn active" id="btn-spin">Spin: On</button>
+          <button type="button" class="mini-btn" id="btn-bg">Backdrop: Cream</button>
+          <button type="button" class="mini-btn" id="btn-reset">Reset View</button>
+        </div>
+      </div>
+
+      <div class="inspector-info">
+        <div class="insp-title-row">
+          <span class="insp-emoji" id="insp-emoji">🗝️</span>
+          <div>
+            <h3 id="insp-title">Keys</h3>
+            <p class="insp-sub" id="insp-sub">St. Peter · Keys of the Kingdom</p>
+          </div>
+        </div>
+        <p class="insp-note" id="insp-note"></p>
+        <div class="stats-row" id="insp-stats"></div>
+
+        <div class="compare-wrap">
+          <div class="compare-head">
+            <span>Side-by-side card check:</span>
+            <select id="compare-design" aria-label="Card style for side-by-side comparison">
+              <option value="classic">Classic</option>
+              <option value="holo">Holographic</option>
+              <option value="silver">Silver Foil</option>
+              <option value="glass" selected>Stained Glass</option>
+            </select>
+          </div>
+          <div class="compare-cards" id="compare-cards"></div>
+        </div>
+
+        <div class="insp-actions">
+          <button type="button" class="primary-btn" id="btn-download-vox">Download .vox</button>
+          <span class="hint-text" id="bake-status">Rendering 3D voxel previews…</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="catalog-grid" id="catalog-grid"></div>
+  </section>
+</main>
+
+<script type="module" src="./js/workshop.js"></script>
+</body>
+</html>
