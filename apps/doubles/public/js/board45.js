@@ -1,12 +1,14 @@
 // Grades 4 and 5: the tap-to-solve boards. Like the bead boards in board.js, each one is worked by tapping
-// (boxes to multiply, rounds to deal, digits to slide) and never shows the answer box's number by itself.
+// (rounds to deal, digits to slide, groups to mark) and never works the answer out for the kid: taps build
+// the model, and the kid does the multiplying and counting (an area box or a stacked row is opened by
+// picking its value). Only the Watch demo (animate) and the reveal after an answer show the totals.
 // Each sets stageEl.animateVisualStep (the Watch page's middle step) and stageEl.revealSolution (correct
 // answer or second mistake), then fills the answer box.
 
 import { el, sfx, speak, spoken } from "./kit/index.js";
 import {
   fmt, placeParts, tokens, showExpr, sayExpr, nextStep, solveSteps, shiftPoint,
-  describePieces, pieceName, tradeText,
+  describePieces, pieceName, tradeText, partChoices,
 } from "./upper.js";
 
 const say = (text) => speak(spoken(text));
@@ -41,10 +43,49 @@ function runner(parent, actions, doneLabel) {
 // ─── Pieces: tens bars, hundred squares, decimal and money pieces ───
 const icons = (n, cls, max = 40) => `<span class="u-icons">${`<span class="${cls}"></span>`.repeat(Math.min(n, max))}${n > max ? `<b>+${n - max}</b>` : ""}</span>`;
 const PIECE_CLS = { dec: ["u-whole", "u-tenth", "u-hundth"], money: ["u-dollar", "u-dime", "u-penny"] };
-function piecesHtml(c, isMoney = false) {
+/** bare: the pieces without their counts, for a pile that holds the answer (the kid counts it). */
+function piecesHtml(c, isMoney = false, bare = false) {
   const cls = PIECE_CLS[isMoney ? "money" : "dec"];
-  const rows = c.map((n, i) => (n ? `<div class="u-piece-row">${icons(n, cls[i], 20)}<span class="u-piece-count">${n} ${pieceName(i, n, isMoney)}</span></div>` : ""));
+  const rows = c.map((n, i) => (n ? `<div class="u-piece-row">${icons(n, cls[i], bare ? 40 : 20)}${bare ? "" : `<span class="u-piece-count">${n} ${pieceName(i, n, isMoney)}</span>`}</div>` : ""));
   return rows.join("") || `<div class="u-piece-row"><span class="u-piece-count">0</span></div>`;
+}
+
+/** Tap a box (or a row), then pick its value from three: the kid does the multiplying, with a nudge for a miss. */
+function partPicker(anchor) {
+  const panel = el("div", { class: "u-pick hidden-soft", role: "group" });
+  anchor.after(panel);
+  let asking = null;
+  const close = () => {
+    panel.classList.add("hidden-soft");
+    panel.innerHTML = "";
+    asking?.b.classList.remove("u-asking");
+    asking = null;
+  };
+  const ask = (part, onRight) => {
+    if (asking === part) return;
+    close();
+    asking = part;
+    part.b.classList.add("u-asking");
+    const { value, options, hint } = partChoices(part.r, part.c);
+    const nudge = el("div", { class: "u-pick-hint" });
+    const row = el("div", { class: "u-pick-row" });
+    options.forEach((o) => {
+      const b = el("button", { class: "u-pick-btn", text: o });
+      b.onclick = () => {
+        if (o === value) { close(); onRight(); return; }
+        sfx.bonk?.();
+        b.disabled = true;
+        b.classList.add("wrong");
+        nudge.textContent = hint;
+        say(hint);
+      };
+      row.append(b);
+    });
+    panel.append(el("div", { class: "u-pick-q", html: `<b>${fmt(part.r)} × ${fmt(part.c)}</b> = ?` }), row, nudge);
+    panel.classList.remove("hidden-soft");
+    say(`What is ${fmt(part.r)} × ${fmt(part.c)}?`);
+  };
+  return { ask, close };
 }
 
 /** Draws q's board into visualCard and its equation into eqBar. */
@@ -61,23 +102,16 @@ export function renderUpperBoard(q, { visualCard, eqBar, stageEl, fillEquationSl
       const word = q.unit === 100 ? "hundreds" : "tens", cls = q.unit === 100 ? "u-hundred" : "u-ten";
       title(`<b>${q.a}</b> groups of <b>${fmt(q.b)}</b>: each is ${q.digit} ${word}`);
       const grid = el("div", { class: "u-groups" });
-      let running = 0;
-      const cap = caption(`Tap each group to count the ${word}!`);
+      const cap = caption(`Count all the ${word}, and tap each group as you go!`);
+      // A tap only marks the group (so the kid keeps their place): the counting is theirs.
       const cards = Array.from({ length: q.a }, () => {
         const b = el("button", { class: "u-group", html: `<span class="u-group-top">${fmt(q.b)}</span>${icons(q.digit, cls)}` });
-        b.onclick = () => count(b, true);
+        b.onclick = () => { sfx.pop(); b.classList.toggle("counted"); };
         grid.append(b);
         return b;
       });
       card.insertBefore(grid, cap);
-      const count = (b, speakIt) => {
-        if (b.classList.contains("counted")) return;
-        b.classList.add("counted");
-        running += q.digit;
-        cap.innerHTML = `<b>${running} ${word}</b> so far`;
-        if (speakIt) { sfx.pop(); say(`${running} ${word}`); }
-      };
-      animate = () => cards.forEach((b) => count(b, false));
+      animate = () => { cards.forEach((b) => b.classList.add("counted")); cap.innerHTML = `<b>${q.fact} ${word}</b> in all`; };
       reveal = () => { animate(); cap.innerHTML = `<b>${q.fact} ${word}</b> is <b>${fmt(q.a * q.b)}</b>`; };
       eqBar.innerHTML = eqLine(tok(q.a), op("×"), tok(fmt(q.b)), op("="), box);
       break;
@@ -101,12 +135,13 @@ export function renderUpperBoard(q, { visualCard, eqBar, stageEl, fillEquationSl
           const b = el("button", { class: `u-area-box u-place-${String(c).length}`, html: `<span class="u-area-fact">${fmt(r)} × ${fmt(c)}</span><span class="u-area-val">?</span>` });
           b.style.minHeight = `${rows.length > 1 ? weight(r) * 26 : 70}px`;
           const cell = { b, v: r * c, r, c, open: false };
-          b.onclick = () => open(cell, true);
+          b.onclick = () => { if (!cell.open) { sfx.pop(); pick.ask(cell, () => open(cell, true)); } };
           cells.push(cell);
           grid.append(b);
         });
       });
       card.append(grid);
+      const pick = partPicker(grid);
       const sum = caption("Add the boxes: " + cells.map(() => "?").join(" + "));
       const open = (cell, speakIt) => {
         if (cell.open) return;
@@ -114,9 +149,9 @@ export function renderUpperBoard(q, { visualCard, eqBar, stageEl, fillEquationSl
         cell.b.classList.add("counted");
         cell.b.querySelector(".u-area-val").textContent = fmt(cell.v);
         sum.innerHTML = "Add the boxes: " + cells.map((x) => (x.open ? `<b>${fmt(x.v)}</b>` : "?")).join(" + ");
-        if (speakIt) { sfx.pop(); say(`${fmt(cell.r)} × ${fmt(cell.c)} = ${fmt(cell.v)}`); }
+        if (speakIt) { sfx.pop(); say(`Yes! ${fmt(cell.r)} × ${fmt(cell.c)} = ${fmt(cell.v)}`); }
       };
-      animate = () => cells.forEach((c) => open(c, false));
+      animate = () => { pick.close(); cells.forEach((c) => open(c, false)); };
       reveal = animate;
       eqBar.innerHTML = eqLine(tok(fmt(q.a)), op("×"), tok(fmt(q.b)), op("="), box);
       break;
@@ -134,7 +169,8 @@ export function renderUpperBoard(q, { visualCard, eqBar, stageEl, fillEquationSl
         return pl;
       });
       const bowl = el("div", { class: "u-bowl hidden-soft", html: `<div class="plate-title">Left over</div><div class="u-cookies"></div>` });
-      const paintPile = () => { pile.innerHTML = `<span class="u-cookies">${"🍪".repeat(left)}</span><span class="u-piece-count">${left} to deal</span>`; };
+      // Only the starting pile is numbered: after a deal, the kid counts the plates and the leftovers.
+      const paintPile = () => { pile.innerHTML = `<span class="u-cookies">${"🍪".repeat(left)}</span>${left === q.total ? `<span class="u-piece-count">${left} to deal</span>` : ""}`; };
       paintPile();
       card.append(pile, plates, bowl);
       const actions = Array.from({ length: q.quotient }, () => ({
@@ -144,7 +180,7 @@ export function renderUpperBoard(q, { visualCard, eqBar, stageEl, fillEquationSl
           left -= q.plates;
           plateEls.forEach((pl) => { pl.classList.add("dealt"); pl.querySelector(".u-cookies").textContent = "🍪".repeat(round); });
           paintPile();
-          if (speakIt) say(left >= q.plates ? `${round} each. Keep dealing!` : left ? `${round} each. Only ${left} left: not enough for every plate!` : `${round} each, and none left!`);
+          if (speakIt) say(left >= q.plates ? (round === 1 ? "One for each plate! Keep dealing!" : "Another round! Keep dealing!") : left ? "Not enough left for every plate!" : "All dealt, and none left!");
         },
       }));
       if (q.rem) actions.push({
@@ -176,7 +212,8 @@ export function renderUpperBoard(q, { visualCard, eqBar, stageEl, fillEquationSl
       const bowl = el("div", { class: "u-bowl hidden-soft", html: `<div class="plate-title">Left over</div><div class="u-slots"></div>` });
       const slots = (filled, size) => `${'<span class="u-dot on"></span>'.repeat(filled)}${'<span class="u-dot"></span>'.repeat(Math.max(0, size - filled))}`;
       const makeBox = (i) => {
-        const b = el("div", { class: "share-plate u-plate", html: `<div class="plate-title">${Box} ${i + 1}</div><div class="u-slots"></div><div class="plate-count"></div>` });
+        // No numbers on the boxes: how many there are can be the answer.
+        const b = el("div", { class: "share-plate u-plate", html: `<div class="plate-title">${Box}</div><div class="u-slots"></div><div class="plate-count"></div>` });
         grid.append(b);
         return b;
       };
@@ -191,12 +228,12 @@ export function renderUpperBoard(q, { visualCard, eqBar, stageEl, fillEquationSl
           const isLast = !share && i === n - 1 && q.rem;
           const k = share ? q.quotient : isLast ? q.rem : q.size;
           b.querySelector(".u-slots").innerHTML = slots(k, share ? q.quotient : q.size);
-          b.querySelector(".plate-count").textContent = isLast ? `only ${k}` : `${k}`;
+          b.querySelector(".plate-count").textContent = isLast ? "not full" : `${k}`;
           b.classList.add(isLast ? "u-partial" : "dealt");
         });
         if (share) { bowl.classList.remove("hidden-soft"); bowl.querySelector(".u-slots").innerHTML = slots(q.rem, q.rem); }
-        if (speakIt) say(share ? `${q.quotient} each, and ${q.rem} left over. Now read the question again!`
-          : `${q.quotient} full ${q.quotient === 1 ? q.box : plural(q.box)}${q.rem ? `, and ${q.rem} more` : ""}. Now read the question again!`);
+        if (speakIt) say(share ? "Shared out! Count them, then read the question again!"
+          : `Filled! Count the ${plural(q.box)}, then read the question again!`);
       };
       const run = runner(card, [{ label: share ? "Share them out ▶" : `Fill the ${plural(q.box)} ▶`, run: fill }], "✨ Now, what does the question ask?");
       animate = () => run.runTo(1);
@@ -220,11 +257,12 @@ export function renderUpperBoard(q, { visualCard, eqBar, stageEl, fillEquationSl
         plates.append(pl);
         return pl;
       });
-      const placeRows = (counts) => [2, 1, 0].filter((i) => i <= top).map((i) => counts[i]
-        ? `<div class="u-piece-row">${icons(counts[i], cls[i])}<span class="u-piece-count">${counts[i]} ${counts[i] === 1 ? names[i].slice(0, -1) : names[i]}</span></div>` : "").join("");
+      // The pile shows its counts (they say what to trade); a plate shows only its pieces, for the kid to count.
+      const placeRows = (counts, bare = false) => [2, 1, 0].filter((i) => i <= top).map((i) => counts[i]
+        ? `<div class="u-piece-row">${icons(counts[i], cls[i])}${bare ? "" : `<span class="u-piece-count">${counts[i]} ${counts[i] === 1 ? names[i].slice(0, -1) : names[i]}</span>`}</div>` : "").join("");
       const paint = () => {
         pileEl.innerHTML = `<div class="plate-title">To share</div>${placeRows(pile) || '<span class="u-piece-count">all shared!</span>'}`;
-        plateEls.forEach((pl) => { pl.querySelector(".u-place").innerHTML = placeRows(each); if (each.some(Boolean)) pl.classList.add("dealt"); });
+        plateEls.forEach((pl) => { pl.querySelector(".u-place").innerHTML = placeRows(each, true); if (each.some(Boolean)) pl.classList.add("dealt"); });
       };
       paint();
       card.append(pileEl, plates);
@@ -237,7 +275,7 @@ export function renderUpperBoard(q, { visualCard, eqBar, stageEl, fillEquationSl
             pile[s.place] = s.left;
             paint();
             const last = k === q.steps.length - 1;
-            if (speakIt) say(s.each ? `${s.have} ${s.name}: ${s.each} each${s.left ? `, and ${s.left} left${last ? " over" : ""}` : ""}!` : `${s.have} ${s.name} can't go around. Trade them!`);
+            if (speakIt) say(s.each ? `Shared the ${s.name}!${s.left ? (last ? " Some are left over." : " Trade the extra!") : ""}` : `${s.have} ${s.name} can't go around. Trade them!`);
           },
         });
         if (s.left && s.place > 0) actions.push({
@@ -453,13 +491,14 @@ export function renderUpperBoard(q, { visualCard, eqBar, stageEl, fillEquationSl
       grid.innerHTML = `<span></span><span class="u-num">${fmt(q.a)}</span><span class="eq-op">×</span><span class="u-num">${q.b}</span><span class="u-line"></span>`;
       const rows = [[q.ones, q.p1, ""], [q.tens, q.p2, "+"]].map(([m, v, sign]) => {
         const b = el("button", { class: "u-stack-row", html: `<span class="u-stack-note">${sign} ${fmt(q.a)} × ${m}</span><span class="u-num">?</span>` });
-        const row = { b, v, m, open: false };
-        b.onclick = () => openRow(row, true);
+        const row = { b, v, m, r: q.a, c: m, open: false };
+        b.onclick = () => { if (!row.open) { sfx.pop(); pick.ask(row, () => openRow(row, true)); } };
         return row;
       });
       rows.forEach((r) => grid.append(r.b));
       grid.append(el("span", { class: "u-line" }));
       card.append(grid);
+      const pick = partPicker(grid);
       const cap = caption(`Row 1: ${fmt(q.a)} × the ${q.ones} ones. Row 2: ${fmt(q.a)} × the ${q.tens / 10} ten${q.tens === 10 ? "" : "s"}, which is ${q.tens}.`);
       const openRow = (r, speakIt) => {
         if (r.open) return;
@@ -467,9 +506,9 @@ export function renderUpperBoard(q, { visualCard, eqBar, stageEl, fillEquationSl
         r.b.classList.add("counted");
         r.b.querySelector(".u-num").innerHTML = r.m >= 10 ? zeroLast(r.v) : fmt(r.v);
         if (rows.every((x) => x.open)) cap.innerHTML = `Now add the two rows: <b>${fmt(q.p1)} + ${fmt(q.p2)}</b>`;
-        if (speakIt) { sfx.pop(); say(`${fmt(q.a)} × ${r.m} = ${fmt(r.v)}${r.m >= 10 ? ". It ends in zero, because it's tens!" : ""}`); }
+        if (speakIt) { sfx.pop(); say(`Yes! ${fmt(q.a)} × ${r.m} = ${fmt(r.v)}${r.m >= 10 ? ". It ends in zero, because it's tens!" : ""}`); }
       };
-      animate = () => rows.forEach((r) => openRow(r, false));
+      animate = () => { pick.close(); rows.forEach((r) => openRow(r, false)); };
       reveal = animate;
       eqBar.innerHTML = eqLine(tok(fmt(q.a)), op("×"), tok(q.b), op("="), box);
       break;
@@ -503,7 +542,7 @@ export function renderUpperBoard(q, { visualCard, eqBar, stageEl, fillEquationSl
     case "dec-double": {
       const m = q.money;
       const tile = (label) => { const t = el("div", { class: "u-dec-card" }); t.innerHTML = `<div class="plate-title">${label}</div><div class="u-dec-pieces"></div>`; return t; };
-      const setPieces = (t, c) => { t.querySelector(".u-dec-pieces").innerHTML = piecesHtml(c, m); };
+      const setPieces = (t, c, bare = false) => { t.querySelector(".u-dec-pieces").innerHTML = piecesHtml(c, m, bare); };
       const actions = [];
       if (q.op === "double") {
         title(`🦋 Double <b>${q.value}</b>: ${q.value} + ${q.value}`);
@@ -519,8 +558,8 @@ export function renderUpperBoard(q, { visualCard, eqBar, stageEl, fillEquationSl
           run: (speakIt) => {
             if (s.type === "double") { right.querySelector(".plate-title").textContent = q.value; setPieces(right, q.pieces); }
             both.classList.remove("hidden-soft");
-            setPieces(both, s.counts);
-            if (speakIt) say(s.type === "double" ? `Together: ${describePieces(s.counts, m)}.` : `Traded! Now it's ${describePieces(s.counts, m)}.`);
+            setPieces(both, s.counts, true); // the pieces together are the answer: the kid counts them
+            if (speakIt) say(s.type === "double" ? "Put together! Count the pieces." : `Traded 10 ${pieceName(s.from, 10, m)} for 1 ${pieceName(s.from - 1, 1, m)}!`);
           },
         }));
         right.onclick = () => { if (run.at === 0) run.step(true); };
@@ -537,7 +576,7 @@ export function renderUpperBoard(q, { visualCard, eqBar, stageEl, fillEquationSl
           run: (speakIt) => {
             if (s.type === "half") {
               row.classList.remove("hidden-soft");
-              setPieces(h1, s.counts); setPieces(h2, s.counts);
+              setPieces(h1, s.counts, true); setPieces(h2, s.counts, true); // one half is the answer: the kid counts it
               pile.classList.add("u-spent");
               if (speakIt) say("Split into 2 equal halves! Count one half.");
             } else {
@@ -574,18 +613,18 @@ export function renderUpperBoard(q, { visualCard, eqBar, stageEl, fillEquationSl
           picked = null;
           counted++;
           tallyCard.classList.remove("hidden-soft");
-          tallyCard.querySelector(".u-dec-pieces").innerHTML = piecesHtml(sumOf(counted));
-          if (speakIt) say(describePieces(sumOf(counted)));
+          // All together is the answer: the pieces show without their counts, so the kid counts them.
+          tallyCard.querySelector(".u-dec-pieces").innerHTML = piecesHtml(sumOf(counted), false, true);
         },
       })).concat(q.steps.map((s) => ({
         label: `Trade 10 ${pieceName(s.from, 10)} for 1 ${pieceName(s.from - 1, 1)} ▶`,
         run: (speakIt) => {
-          tallyCard.querySelector(".u-dec-pieces").innerHTML = piecesHtml(s.counts);
-          if (speakIt) say(`Traded! ${describePieces(s.counts)}.`);
+          tallyCard.querySelector(".u-dec-pieces").innerHTML = piecesHtml(s.counts, false, true);
+          if (speakIt) say(`Traded 10 ${pieceName(s.from, 10)} for 1 ${pieceName(s.from - 1, 1)}!`);
         },
       })));
       groups.forEach((g) => (g.onclick = () => { if (!g.classList.contains("counted") && run.at < q.n) { picked = g; run.step(true); } }));
-      const run = runner(card, actions, "✨ Read the pieces: that's your answer!");
+      const run = runner(card, actions, "✨ Count the pieces: what number is that?");
       animate = () => run.runTo(actions.length);
       reveal = animate;
       eqBar.innerHTML = eqLine(tok(q.n), op("×"), tok(q.value), op("="), box);

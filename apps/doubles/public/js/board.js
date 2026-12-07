@@ -1,7 +1,8 @@
 // Interactive Montessori visual boards for Doubles, Halves, Multiplication & Division.
 // Every board is genuinely interactive (tapping the mirror reflects the twin beads,
-// tapping baskets/plates deals items, tapping array rows counts them) and NEVER leaks
-// the final answer before the child either interacts or answers.
+// tapping baskets/plates deals items, tapping a group or row marks it so kids keep their place)
+// and NEVER works out the final answer for them: taps build and mark, the child does the counting.
+// Only the Watch page's demo (animateVisualStep) and revealSolution show the running totals.
 // Every board also attaches `stageEl.revealSolution = () => ...` for correct answers & 2nd-mistake reveals.
 
 import { el, sfx, speak, warmUp, beadBarSvg, beadColorFor } from "./kit/index.js";
@@ -363,32 +364,28 @@ export function renderExerciseBoard(q, stageEl, onPick) {
   // ── 6. EQUAL GROUPS (Groups × Each) ──
   else if (q.kind === "equal-groups") {
     const groupsGrid = el("div", { class: "equal-groups-grid" });
-    let running = 0;
     for (let g = 0; g < q.groups; g++) {
-      running += q.each;
-      const stepTotal = running;
-      warmUp([String(stepTotal)]); // ready before it's tapped
+      // A tap only marks the group (so kids keep their place); they say the skip-count themselves.
       const nest = el("button", {
         class: "group-nest-card",
-        title: "Tap to count this group!",
+        title: "Tap each group as you count it!",
         html: `
           <div class="nest-header">${q.emoji || "🪺"} Group ${g + 1}</div>
           <div class="nest-beads">${beadBarSvg(q.each, 11)}</div>
-          <div class="nest-count" data-step-lbl>Tap to count (+${q.each})</div>
+          <div class="nest-count" data-step-lbl>+${q.each}</div>
         `,
         onclick: () => {
           sfx.pop();
-          nest.classList.add("counted");
+          nest.classList.toggle("counted");
           const lbl = nest.querySelector("[data-step-lbl]");
-          if (lbl) lbl.innerHTML = `+${q.each} → <b>${stepTotal}</b>`;
-          speak(`${stepTotal}`);
+          if (lbl) lbl.textContent = nest.classList.contains("counted") ? `✓ +${q.each}` : `+${q.each}`;
         },
       });
       groupsGrid.append(nest);
     }
     const helperNote = el("div", {
       class: "board-sub-caption",
-      text: `👆 Tap each group of ${q.each} to skip-count up!`,
+      text: `👆 Count by ${q.each}s out loud, and tap each group as you go!`,
     });
     visualCard.append(groupsGrid, helperNote);
 
@@ -465,8 +462,7 @@ export function renderExerciseBoard(q, stageEl, onPick) {
     const arrayStage = el("div", { class: "array-stage" });
     const rowsContainer = el("div", { class: "array-rows-container" });
     for (let r = 0; r < q.rows; r++) {
-      const cum = (r + 1) * q.cols;
-      warmUp([String(cum)]);
+      // A tap only lights the row (so kids keep their place); they count by the row themselves.
       const rowEl = el("button", {
         class: "array-row-btn",
         html: `
@@ -476,17 +472,16 @@ export function renderExerciseBoard(q, stageEl, onPick) {
         `,
         onclick: () => {
           sfx.pop();
-          rowEl.classList.add("row-lit");
+          rowEl.classList.toggle("row-lit");
           const sumTag = rowEl.querySelector("[data-row-sum]");
-          if (sumTag) sumTag.textContent = String(cum);
-          speak(`${cum}`);
+          if (sumTag) sumTag.textContent = rowEl.classList.contains("row-lit") ? `✓ +${q.cols}` : `+${q.cols}`;
         },
       });
       rowsContainer.append(rowEl);
     }
     const caption = el("div", {
       class: "board-sub-caption",
-      html: `👆 <b>${q.rows} rows</b> of <b>${q.cols}</b> — tap each row to count by ${q.cols}s!`,
+      html: `👆 <b>${q.rows} rows</b> of <b>${q.cols}</b>: count by ${q.cols}s out loud, and tap each row as you go!`,
     });
     arrayStage.append(rowsContainer, caption);
     visualCard.append(arrayStage);
@@ -710,23 +705,25 @@ export function renderExerciseBoard(q, stageEl, onPick) {
         packed = true;
         sfx.pop();
         boxesGrid.innerHTML = "";
+        // The boxes carry no numbers (how many there are is the answer): a tap marks a box as counted.
         for (let b = 0; b < q.answer; b++) {
           const box = el("button", {
             class: "pack-box packed",
             html: `
-              <div class="pack-box-head">📦 Box #${b + 1}</div>
+              <div class="pack-box-head">📦 Box</div>
               <div class="pack-box-beads">${beadBarSvg(q.size, 11)}</div>
               <div class="pack-box-sub">${q.size} inside</div>
             `,
             onclick: () => {
               sfx.tap();
-              speak(`Box ${b + 1}`);
+              box.classList.toggle("counted");
+              box.querySelector(".pack-box-head").textContent = box.classList.contains("counted") ? "✓ Box" : "📦 Box";
             },
           });
           boxesGrid.append(box);
         }
         packBtn.classList.remove("pulse");
-        packBtn.innerHTML = `✨ Packed! Count how many boxes of ${q.size} we filled!`;
+        packBtn.innerHTML = `✨ Packed! Count the boxes: tap each one as you count!`;
       }
       if (speakIt) {
         speak(`Packed into boxes of ${q.size}! Count how many boxes there are.`);
@@ -808,7 +805,7 @@ export function renderExerciseBoard(q, stageEl, onPick) {
   // ── 14. MISSING FACTOR MYSTERY (Known × □ = Product) ──
   else if (q.kind === "missing-factor") {
     const mfStage = el("div", { class: "missing-factor-stage" });
-    const barsRow = el("div", { class: "mf-bars-row" });
+    const barsRow = el("div", { class: "mf-bars-row" }); // bars carry no numbers: how many there are is the answer
     let countAdded = 1;
 
     const renderBars = (nBars) => {
@@ -817,7 +814,7 @@ export function renderExerciseBoard(q, stageEl, onPick) {
         barsRow.append(
           el("div", {
             class: "mf-bar-chip",
-            html: `${beadBarSvg(q.known, 10)}<span>Bar #${i + 1} → <b>${(i + 1) * q.known}</b></span>`,
+            html: `${beadBarSvg(q.known, 10)}<span>→ <b>${(i + 1) * q.known}</b></span>`,
           })
         );
       }
@@ -841,7 +838,7 @@ export function renderExerciseBoard(q, stageEl, onPick) {
           speak(`${curTotal}`);
         } else {
           sfx.tap();
-          speak(`${countAdded} bars make ${q.product}!`);
+          speak(`That's ${q.product}! Now count the bars.`);
         }
       },
     });
@@ -903,27 +900,24 @@ export function renderExerciseBoard(q, stageEl, onPick) {
 }
 
 /**
- * "Tap the beads to count them" works on every board: tapping a ten-bar (or a ones bar) counts on
- * by its beads ("10… 20… 30…"), and tapping any other bead bar lights its beads one at a time, with
- * a note for each, then says how many. Buttons on the board keep their own taps.
+ * "Tap the beads to count them" works on every board: tapping a ten-bar (or a ones bar) marks it with a
+ * check, so kids keep their place while they count on by 10s themselves (it never adds them up: that
+ * would give the answer away), and tapping any other bead bar lights its beads one at a time, with a
+ * note for each, then says how many are in that one bar. Buttons on the board keep their own taps.
  */
 function enableBeadCounting(root) {
-  let running = 0, busy = false;
+  let busy = false;
   warmUp(Array.from({ length: 20 }, (_, i) => String(i + 1))); // 1–20, so counting never waits
   root.addEventListener("click", (e) => {
     if (e.target.closest("button, .choice-tile-btn")) return;
     const group = e.target.closest(".gold-ten-col, .ten-bar-wrap, .unit-bar-wrap");
     if (group) {
-      const n = group.querySelectorAll("circle[stroke]").length;
-      if (!group.classList.contains("counted")) {
-        running += n;
-        group.classList.add("counted");
-        let badge = group.querySelector(".count-badge");
-        if (!badge) { badge = document.createElement("span"); badge.className = "count-badge"; group.append(badge); }
-        badge.textContent = String(running);
-        sfx.pop();
-      }
-      speak(String(running));
+      const on = group.classList.toggle("counted");
+      let badge = group.querySelector(".count-badge");
+      if (!badge) { badge = document.createElement("span"); badge.className = "count-badge"; group.append(badge); }
+      badge.textContent = on ? "✓" : "";
+      badge.hidden = !on;
+      sfx.pop();
       return;
     }
     const bar = e.target.closest(".bead-bar-svg");

@@ -296,6 +296,36 @@ const leftToRight = (toks) => {
 // Area model and long division helpers
 // ─────────────────────────────────────────────────────────────
 
+const PLACE_WORD = ["ones", "tens", "hundreds", "thousands", "ten thousands"];
+const zerosAtEnd = (n) => { let z = 0; while (n >= 10 && n % 10 === 0) { n /= 10; z++; } return z; };
+const isPlaceValue = (n) => String(n).replace(/0+$/, "").length === 1; // 300, 40, 7 (one digit, then zeros)
+
+/**
+ * The kid works out each box of an area model (and each row of the stacked way) by picking its value:
+ * the right one, and two that are really wrong (a place slip, or the next fact over), with a nudge for a miss.
+ */
+export function partChoices(r, c) {
+  const v = r * c, z = zerosAtEnd(r) + zerosAtEnd(c);
+  const step = (n) => 10 ** (String(n).length - 1);
+  const wrongs = z
+    ? [v % 10 === 0 ? v / 10 : null, v * 10, r * (c + step(c)), (r + step(r)) * c]
+    : [r * (c + 1), c > 1 ? r * (c - 1) : null, (r + 1) * c, v + 10];
+  const options = [v];
+  for (const w of wrongs) if (options.length < 3 && Number.isInteger(w) && w > 0 && !options.includes(w)) options.push(w);
+  let hint;
+  if (r === 1 || c === 1) hint = "Any number times 1 stays the same!";
+  else if (isPlaceValue(r) && isPlaceValue(c) && z) {
+    const rd = r / 10 ** zerosAtEnd(r), cd = c / 10 ** zerosAtEnd(c);
+    hint = `Think ${rd} × ${cd}, then make it ${PLACE_WORD[z]}!`;
+  } else if (isPlaceValue(c) && zerosAtEnd(c)) {
+    hint = `It's ${PLACE_WORD[zerosAtEnd(c)]}, so it ends in ${zerosAtEnd(c) === 1 ? "a zero" : `${zerosAtEnd(c)} zeros`}! Think ${fmt(r)} × ${c / 10 ** zerosAtEnd(c)} first.`;
+  } else if (!isPlaceValue(r)) {
+    const parts = placeParts(r);
+    hint = `Split ${fmt(r)} into ${parts.map(fmt).join(" + ")}: ${parts.map((p) => `${fmt(p)} × ${fmt(c)}`).join(" and ")}, then add!`;
+  } else hint = `Count by ${fmt(c)}s, ${r} times!`;
+  return { value: fmt(v), options: shuffle(options.map(fmt), r * 7 + c), hint };
+}
+
 /** 214 → [200, 10, 4]; 205 → [200, 5] (no empty box for a 0 digit). */
 export function placeParts(n) {
   const s = String(n);

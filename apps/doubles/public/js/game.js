@@ -264,7 +264,7 @@ export class Game {
           // Each board's own way to work it out (not every board has beads to tap).
           const hasBeads = !!this.stageEl.querySelector("circle[stroke]");
           const tapWhat = q.tapWhat || (q.kind === "missing-double" ? "Tap a twin to add beads to both, and count them!"
-            : q.kind === "ten-five" || q.kind === "big-double" ? "Tap each ten-bar to count by tens!"
+            : q.kind === "ten-five" || q.kind === "big-double" ? "Count by tens, and tap each ten-bar as you go!"
             : q.kind === "fact-family" ? `Use the triangle: ${q.product} is the total. Count by ${q.a}s: ${q.a}, ${q.a * 2}, ${q.a * 3}… How many ${q.a}s make ${q.product}?`
             : q.kind === "missing-factor" ? `Tap the plus button to add bars of ${q.known} until the total is ${q.product}. Then count the bars!`
             : hasBeads ? "Tap the beads to count them!"

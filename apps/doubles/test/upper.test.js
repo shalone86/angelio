@@ -166,3 +166,36 @@ test("number helpers", () => {
   assert.deepEqual(halfSteps([3, 5, 0]).map((x) => x.counts), [[2, 15, 0], [2, 14, 10], [1, 7, 5]]);
   assert.deepEqual(tradeUpSteps([0, 8, 20]).at(-1).counts, [1, 0, 0]);
 });
+
+test("an area box or a stacked row is opened by picking its value: three different choices, only one right", async () => {
+  const { partChoices } = await import("../public/js/upper.js");
+  const parts = [];
+  for (const s of real) {
+    for (const q of allUpperQuestions(s)) {
+      if (q.mode === "area") q.parts.forEach((p) => parts.push([q.a, p]));
+      if (q.mode === "area2") q.boxes.forEach((b) => parts.push([b.x, b.y]));
+      if (q.mode === "stacked") parts.push([q.a, q.ones], [q.a, q.tens]);
+    }
+  }
+  assert.ok(parts.length > 100, `${parts.length} boxes and rows`);
+  for (const [r, c] of parts) {
+    const { value, options, hint } = partChoices(r, c);
+    assert.equal(num(value), r * c, `${r} × ${c}`);
+    assert.equal(options.length, 3, `${r} × ${c}: ${options}`);
+    assert.equal(new Set(options).size, 3, `${r} × ${c}: ${options}`);
+    assert.deepEqual(options.filter((o) => num(o) === r * c), [value], `${r} × ${c}: ${options}`);
+    assert.ok(options.every((o) => num(o) > 0), `${r} × ${c}: ${options}`);
+    assert.ok(hint && !hint.includes(value), `${r} × ${c}: the nudge doesn't say the answer (${hint})`);
+  }
+});
+
+test("the boards build and mark, but never add up the answer for the kid", async () => {
+  const fs = await import("node:fs");
+  const read = (f) => fs.readFileSync(new URL(`../public/js/${f}`, import.meta.url), "utf8");
+  const board = read("board.js"), b45 = read("board45.js");
+  // Taps on groups, rows and ten-bars mark them: no running total is shown or spoken.
+  assert.doesNotMatch(board, /running \+=|speak\(String\(running\)\)|speak\(`\$\{stepTotal\}`\)|speak\(`\$\{cum\}`\)/);
+  assert.doesNotMatch(board, /Box #\$\{b \+ 1\}|Bar #\$\{i \+ 1\}|bars make \$\{q\.product\}/, "boxes and bars carry no count");
+  assert.doesNotMatch(b45, /so far|\$\{round\} each|full \$\{q\.quotient/, "grades 4 and 5: no running totals or quotients said");
+  assert.match(b45, /partChoices\(part\.r, part\.c\)/, "area boxes and stacked rows ask the kid for their value");
+});
