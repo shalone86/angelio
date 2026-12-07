@@ -21,8 +21,10 @@ import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wi
 import { saintById, saintsForStage, meetLine } from "./saints.js";
 import { STAGES, stageById, isOpen, meetTheSix } from "./stages.js";
 import { HELPERS, helperById, helperOpen } from "./helpers.js";
+import { CARD_DESIGNS, designById, designOpen } from "./designs.js";
 import { newGame, tick, flip, useHint, multOf, starsFor, timeLeft, cardById } from "./match.js";
 import { loadPortraits } from "./portraits.js";
+import { CardStage3D, attachSignThumbs } from "./card3d.js";
 import { togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherSummaryHtml } from "./kit/together.js";
 import { playRace } from "./race.js";
 import { renderBoardCards, syncBoardCards, cardSpeech } from "./board.js";
@@ -44,7 +46,9 @@ const progressId = (st) => st.progress ?? `match-${st.id}`;
 const bestKey = (st) => (st.id === "apostles" ? "best" : `best-${st.id}`);
 const starsOf = (st) => S.progress(progressId(st)).stars;
 const starsById = (id) => starsOf(stageById(id));
+const mainStageIds = STAGES.filter((st) => !st.endless).map((st) => st.id);
 const myHelper = () => { const h = helperById(S.settings().helper); return helperOpen(h, starsById) ? h : HELPERS[0]; };
+const myDesign = () => { const d = designById(S.settings().cardDesign); return designOpen(d, starsById, mainStageIds) ? d : CARD_DESIGNS[0]; };
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 
 // What the setup sheet picked for the next round (used once, with armTogether)
@@ -64,6 +68,7 @@ function viewHome(menu = false) {
   const first = menu ? null : firstVisit(S, STAGES);
   if (first) { location.replace(`#/play/${first.id}`); return; }
   const cur = myHelper();
+  const curDesign = myDesign();
   const dKey = todayKey(), dStage = dailyStage(STAGES, "match", dKey), dRec = S.dailyRecord(dKey);
   app.innerHTML = `
     <section class="home-head">
@@ -113,6 +118,17 @@ function viewHome(menu = false) {
       </div>
       <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(cur.blurb)}</p>
     </section>
+    <section class="design-dock" aria-label="Card Style">
+      <div class="char-pills">
+        ${CARD_DESIGNS.map((d) => {
+          const open = designOpen(d, starsById, mainStageIds), picked = curDesign.id === d.id;
+          return open
+            ? `<button type="button" class="char-pill${picked ? " picked" : ""}" data-design="${d.id}" aria-pressed="${picked}"><span>${d.icon}</span><span>${esc(d.short)}</span></button>`
+            : `<button type="button" class="char-pill locked" data-design-locked="1" data-locked-name="${esc(d.name)}" data-locked-req="${esc(d.req)}" title="${esc(d.req)}"><span>🔒</span><span>${esc(d.short)}</span></button>`;
+        }).join("")}
+      </div>
+      <p class="char-perk design-perk"><b>${curDesign.icon} ${esc(curDesign.name)}:</b> ${esc(curDesign.blurb)}</p>
+    </section>
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
@@ -141,6 +157,20 @@ function viewHome(menu = false) {
     if (perk) perk.innerHTML = `<b>🔒 ${esc(b.dataset.lockedName)}:</b> ${esc(b.dataset.lockedReq)}`;
     speak(b.dataset.lockedReq);
   }));
+  const dPerk = app.querySelector(".design-perk");
+  app.querySelectorAll("[data-design]").forEach((b) => b.addEventListener("click", () => {
+    const d = designById(b.dataset.design);
+    S.setSetting("cardDesign", d.id);
+    app.querySelectorAll("[data-design]").forEach((x) => { const on = x === b; x.classList.toggle("picked", on); x.setAttribute("aria-pressed", on); });
+    app.querySelectorAll("[data-design-locked].peek-locked").forEach((x) => x.classList.remove("peek-locked"));
+    if (dPerk) dPerk.innerHTML = `<b>${d.icon} ${esc(d.name)}:</b> ${esc(d.blurb)}`;
+    speak(d.say);
+  }));
+  app.querySelectorAll("[data-design-locked]").forEach((b) => b.addEventListener("click", () => {
+    app.querySelectorAll("[data-design-locked]").forEach((x) => x.classList.toggle("peek-locked", x === b));
+    if (dPerk) dPerk.innerHTML = `<b>🔒 ${esc(b.dataset.lockedName)}:</b> ${esc(b.dataset.lockedReq)}`;
+    speak(b.dataset.lockedReq);
+  }));
   speak("Pick a stage for Saints Match!");
 }
 
@@ -153,8 +183,10 @@ function viewPlay(stageId) {
   if (!daily) S.setSetting("lastStage", stage.id);
   document.body.classList.add("in-game", "match-game");
   const helper = myHelper();
-  if (race) return playRace({ app, stage, helper, route });
+  const design = myDesign();
+  if (race) return playRace({ app, stage, helper, design, route });
   const unlockedBefore = new Set(HELPERS.filter((h) => helperOpen(h, starsById)).map((h) => h.id));
+  const designsBefore = new Set(CARD_DESIGNS.filter((d) => designOpen(d, starsById, mainStageIds)).map((d) => d.id));
   const initSec = stage.endless ? (stage.startTime ?? 40) : (stage.length ?? 90);
   const clock0 = `${Math.floor(initSec / 60)}:${String(initSec % 60).padStart(2, "0")}`;
 
@@ -180,7 +212,7 @@ function viewPlay(stageId) {
   const $ = (s) => app.querySelector(s);
   const bubble = $(".match-bubble"), boardEl = $("[data-board]"), popsEl = $(".pops"), statusEl = $("[data-status]");
   const hintBtn = $("[data-hint]"), turnEl = $("[data-turn]");
-  let alive = true, ended = false, raf = 0, cardEls = new Map(), g = null, stopListeners = () => {}, endMeet = () => {};
+  let alive = true, ended = false, raf = 0, cardEls = new Map(), g = null, card3d = null, stopListeners = () => {}, endMeet = () => {};
   // teach by doing (kit/playfirst.js): on a kid's first rounds a hand shows the first card to turn and then to find its partner, once per kid; never with two players or in Today's Challenge
   const coach = two || daily ? null : coachFor(S, (line) => say(bubble, line));
   const cardSpot = (id) => () => { const r = cardEls.get(id)?.getBoundingClientRect(); return r?.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; };
@@ -192,6 +224,8 @@ function viewPlay(stageId) {
     coach?.stop();
     cancelAnimationFrame(raf);
     stopListeners();
+    card3d?.destroy();
+    card3d = null;
     const cl = $("[data-clock]");
     if (cl) cl.textContent = "0:00";
     document.body.classList.remove("match-game");
@@ -247,6 +281,29 @@ function viewPlay(stageId) {
         speak(h.say);
       }));
     }
+    const freshDesigns = CARD_DESIGNS.filter((d) => designOpen(d, starsById, mainStageIds) && !designsBefore.has(d.id));
+    if (freshDesigns.length) {
+      app.querySelector(".finish h1")?.insertAdjacentHTML("afterend",
+        `<p class="finish-unlock">🎉 ${freshDesigns.map((d) => `<b>${esc(d.name)}</b>`).join(" and ")} cards are yours!</p>`);
+    }
+    const openDesigns = CARD_DESIGNS.filter((d) => designOpen(d, starsById, mainStageIds));
+    if (openDesigns.length >= 2) {
+      const pickedDesign = myDesign().id;
+      app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", `
+        <div class="finish-pick">
+          <p class="finish-pick-label">Pick your Card Style for next time:</p>
+          <div class="finish-picks">
+            ${openDesigns.map((d) => `<button type="button" class="pick-chip${d.id === pickedDesign ? " picked" : ""}" data-pick-design="${d.id}" aria-pressed="${d.id === pickedDesign}"><span>${d.icon}</span><b>${esc(d.name)}</b>${!designsBefore.has(d.id) ? `<span class="pick-new">✨ New!</span>` : ""}</button>`).join("")}
+          </div>
+        </div>`);
+      app.querySelectorAll("[data-pick-design]").forEach((b) => b.addEventListener("click", () => {
+        const d = designById(b.dataset.pickDesign);
+        S.setSetting("cardDesign", d.id);
+        app.querySelectorAll("[data-pick-design]").forEach((x) => { const on = x === b; x.classList.toggle("picked", on); x.setAttribute("aria-pressed", String(on)); });
+        sfx.select();
+        speak(d.say);
+      }));
+    }
     if (two) {
       const sum = togetherSummaryHtml(g.by, { verb: "found", thing: "pair", cheer: vary("memory-cheer", MEMORY_CHEERS) });
       const line = `Blue found ${g.by.blue}, Red found ${g.by.red}. ${sum.cheer}`;
@@ -282,8 +339,19 @@ function viewPlay(stageId) {
   };
 
   let portraits = new Map();
-  const renderBoard = () => { cardEls = renderBoardCards(g, boardEl, portraits); if (hintBtn) hintBtn.disabled = false; };
-  const syncCards = () => syncBoardCards(g, cardEls);
+  const cardTilt = design.id === "classic" ? 0 : 12;
+  const renderBoard = () => {
+    cardEls = renderBoardCards(g, boardEl, portraits);
+    if (card3d?.ready) {
+      boardEl.classList.add("has-3d");
+      card3d.mountBoard(g, cardEls, portraits, { designKey: design.id, maxTilt: cardTilt });
+    }
+    if (hintBtn) hintBtn.disabled = false;
+  };
+  const syncCards = () => {
+    syncBoardCards(g, cardEls);
+    card3d?.syncBoard(g, cardEls, portraits, { designKey: design.id, maxTilt: cardTilt });
+  };
 
   let swapTimer = 0;
   function animateWindSwap(ids) {
@@ -357,6 +425,7 @@ function viewPlay(stageId) {
         ev.ids.forEach((id) => {
           const el = cardEls.get(id);
           if (el) { el.classList.remove("mismatch"); void el.offsetWidth; el.classList.add("mismatch"); }
+          card3d?.triggerMismatch(id);
         });
         const cardLine = lastFlip ? cardSpeech(lastFlip, saintById(lastFlip.saintId)) : "";
         if (ev.forgiven) {
@@ -400,8 +469,10 @@ function viewPlay(stageId) {
 
   (async () => {
     say(bubble, "Getting the saint cards ready…", { speakText: false });
-    portraits = await loadPortraits(saintsForStage(stage.id));
+    const stageSaints = saintsForStage(stage.id);
+    portraits = await loadPortraits(stageSaints);
     if (!alive) return;
+    attachSignThumbs(portraits, stageSaints);
 
     // "Meet the six" first, while this stage is new to the kid (under 2 stars; never Today's Challenge or Rush)
     if (meetTheSix(stage, { daily, stars: starsOf(stage) })) {
@@ -415,6 +486,7 @@ function viewPlay(stageId) {
 
     g = newGame({ seed: daily ? dailySeed("match", dateKey) : Math.floor(Math.random() * 1e9), stage, helper, players: two ? 2 : 1 });
     window.__match = { game: g };
+    card3d = new CardStage3D();
     renderBoard();
     showTurn("blue", "Blue goes first! Peek fast!");
     say(bubble, `Peek fast! ${esc(stage.name)} starts!`, { speakText: false });
@@ -453,6 +525,7 @@ function viewPlay(stageId) {
 
       if (!reduceMotion.matches) {
         const sec = now / 1000;
+        card3d?.animatePortraits(g, portraits, sec);
         for (const c of g.cards) {
           if ((!c.faceUp && !c.matched) || c.kind !== "saint") continue;
           const p = portraits.get(c.saintId);
@@ -481,7 +554,7 @@ function viewPlay(stageId) {
     raf = requestAnimationFrame(frame);
   })();
 
-  return () => { alive = false; endMeet(); coach?.stop(); cancelAnimationFrame(raf); stopListeners(); };
+  return () => { alive = false; endMeet(); coach?.stop(); cancelAnimationFrame(raf); stopListeners(); card3d?.destroy(); };
 }
 
 // "Meet the six": before a stage the kid hasn't learned yet, its six saints and their signs, each read aloud in turn
@@ -501,7 +574,7 @@ function meetSix({ playEl, boardEl, bubble, saints, portraits, isAlive, onPlay }
         return `<button type="button" class="meet-tile" data-meet="${i}" style="--card-bg:${esc(s.cardBg)}" aria-label="${esc(meetLine(s))}">
           ${pic ? `<img class="saint-vox" src="${pic}" alt="" draggable="false">` : `<span class="symbol-medallion" aria-hidden="true">${s.symbol}</span>`}
           <b class="meet-name">${esc(s.short)}</b>
-          <span class="meet-sign"><span aria-hidden="true">${s.symbol}</span> ${esc(s.symbolLabel)}</span>
+          <span class="meet-sign">${portraits.get(s.id)?.signUrl ? `<img class="meet-sign-vox" src="${portraits.get(s.id).signUrl}" alt="" draggable="false">` : `<span aria-hidden="true">${s.symbol}</span>`} ${esc(s.symbolLabel)}</span>
         </button>`;
       }).join("")}
     </div>

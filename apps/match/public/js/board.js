@@ -25,7 +25,9 @@ export function renderBoardCards(g, boardEl, portraits) {
       ? `<img class="saint-vox" src="${p?.frames?.[0] ?? ""}" data-saint="${s.id}" data-frame="0" alt="${esc(s.name)}" draggable="false">
          <span class="card-name">${esc(s.short)}</span>
          <span class="card-badge">${c.golden ? "✨" : ""}</span>`
-      : `<span class="symbol-medallion" aria-hidden="true">${s.symbol}</span>
+      : `${p?.signUrl
+          ? `<img class="sign-vox" src="${p.signUrl}" alt="${esc(s.symbolLabel)}" draggable="false">`
+          : `<span class="symbol-medallion" aria-hidden="true">${s.symbol}</span>`}
          <span class="card-name">${esc(s.symbolLabel)}</span>
          <span class="card-badge">${c.golden ? "✨" : "Sign"}</span>`;
 

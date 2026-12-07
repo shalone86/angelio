@@ -35,7 +35,7 @@
 a.stage:hover { filter: brightness(1.03); }
 a.stage:active { transform: translateY(2px); box-shadow: none; }
 .games-link { margin: 10px 0 6px; }
-.char-dock { margin: 2px 0 8px; display: grid; gap: 6px; }
+.char-dock, .design-dock { margin: 2px 0 8px; display: grid; gap: 6px; }
 .char-pills { display: flex; flex-wrap: wrap; gap: 6px; }
 .char-pill { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 99px;
   border: 1.5px solid var(--border); background: var(--surface); box-shadow: 0 2px 0 var(--border);
@@ -76,7 +76,7 @@ a.stage:active { transform: translateY(2px); box-shadow: none; }
   .stage-name { font-size: 1.18rem; }
   .stage-stars { font-size: .96rem; }
   .stage-req { font-size: .88rem; }
-  .char-dock { margin: 4px 0 18px; gap: 10px; }
+  .char-dock, .design-dock { margin: 4px 0 18px; gap: 10px; }
   .char-pills { gap: 10px; }
   .char-pill { padding: 9px 16px; font-size: 1rem; gap: 7px; border-width: 2px; }
   .char-perk { font-size: 1rem; }
@@ -148,7 +148,10 @@ body.match-game .topbar { display: none; }
 .mcard.hinted .mcard-back { box-shadow: 0 0 0 4px #ffd45c, 0 0 18px #ffb703; animation: pulseFast .65s ease-in-out infinite; }
 .mcard.mismatch .mcard-inner { animation: shake .35s ease-in-out; }
 
-.saint-vox { width: 66%; max-width: 78px; aspect-ratio: 1; object-fit: contain; pointer-events: none; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .2)); }
+.saint-vox, .sign-vox { width: 66%; max-width: 78px; aspect-ratio: 1; object-fit: contain; pointer-events: none; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .2)); }
+.board.has-3d .mcard-inner { opacity: 0; }
+.match-card3d-overlay { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 4; }
+.match-play .hud, .match-play .status-strip { position: relative; z-index: 6; }
 .symbol-medallion { font-size: clamp(2.1rem, 6.2vw, 3.1rem); line-height: 1; }
 .card-name { font: 800 clamp(.72rem, 2.3vw, .92rem)/1.05 var(--font-display); text-align: center; }
 .card-badge { position: absolute; top: 4px; right: 6px; font-size: .72rem; font-weight: 800; opacity: .75; }
@@ -251,7 +254,8 @@ body.match-game .topbar { display: none; }
 .meet-tile .saint-vox { width: 62%; max-width: 74px; }
 .meet-tile .symbol-medallion { font-size: clamp(2rem, 7vw, 2.8rem); }
 .meet-name { font: 800 clamp(.82rem, 2.6vw, 1rem)/1.1 var(--font-display); text-align: center; }
-.meet-sign { font-size: clamp(.74rem, 2.2vw, .88rem); font-weight: 800; color: #5b4a2c; text-align: center; line-height: 1.15; }
+.meet-sign { display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-size: clamp(.74rem, 2.2vw, .88rem); font-weight: 800; color: #5b4a2c; text-align: center; line-height: 1.15; }
+.meet-sign-vox { width: 22px; height: 22px; object-fit: contain; }
 .meet-go { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; }
 .meet-go .btn.big { min-width: 200px; }
 .meet-go .btn.ghosty { color: #5b4a2c; border-color: #b9a27a; }

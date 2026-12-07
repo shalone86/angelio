@@ -11,6 +11,7 @@ import { PLAYERS, togetherSummaryHtml } from "./kit/together.js";
 import { saintById, saintsForStage } from "./saints.js";
 import { newGame, tick, flip } from "./match.js";
 import { loadPortraits } from "./portraits.js";
+import { CardStage3D, attachSignThumbs } from "./card3d.js";
 import { renderBoardCards, syncBoardCards, cardSpeech, animatePortraits } from "./board.js";
 
 const GAMES = "https://angelio.org/games/";
@@ -20,7 +21,7 @@ const KEEP_GOING = ["{B}, you're almost there!", "Keep going, {B}, you can do it
 const CHEERS = ["Great racing, both of you!", "What a team of sharp eyes!", "Two fine memories!", "Well done, both of you!"];
 const START = ["Race! Blue plays one board, Red plays the other. Peek fast!", "Ready, set, match! Blue and Red each have their own board."];
 
-export function playRace({ app, stage, helper, route }) {
+export function playRace({ app, stage, helper, design = { id: "classic" }, route }) {
   document.body.classList.add("in-game", "match-game");
   const quiet = { ...helper, noSwap: true, hint: false, forgivePerWave: 0 }; // no wind swaps or hints: a calm, fair race
   app.innerHTML = `
@@ -43,7 +44,7 @@ export function playRace({ app, stage, helper, route }) {
   wireVoiceToggle(app.querySelector("[data-voice]"));
   const $ = (s) => app.querySelector(s);
   const bubble = $(".match-bubble"), popsEl = $(".pops"), statusEl = $("[data-status]");
-  let alive = true, ended = false, raf = 0, portraits = new Map();
+  let alive = true, ended = false, raf = 0, portraits = new Map(), card3d = null;
   const lanes = [];
   const unsubs = [];
 
@@ -64,6 +65,8 @@ export function playRace({ app, stage, helper, route }) {
     ended = true;
     cancelAnimationFrame(raf);
     unsubs.forEach((f) => f());
+    card3d?.destroy();
+    card3d = null;
     document.body.classList.remove("match-game");
     const [b, r] = lanes;
     const pairs = b.g.cards.length / 2;
@@ -94,34 +97,42 @@ export function playRace({ app, stage, helper, route }) {
     } else finish();
   }
 
+  const cardTilt = design.id === "classic" ? 0 : 8;
   function handle(lane, events) {
-    const { g, cardEls } = lane;
+    const { id, g, cardEls } = lane;
     for (const ev of events) {
-      if (ev.type === "peek-end") { sfx.tap(); syncBoardCards(g, cardEls); }
-      else if (ev.type === "flip") { sfx.tap(); syncBoardCards(g, cardEls); }
+      if (ev.type === "peek-end") { sfx.tap(); syncBoardCards(g, cardEls); card3d?.syncBoard(g, cardEls, portraits, { designKey: design.id, maxTilt: cardTilt, keyPrefix: id }); }
+      else if (ev.type === "flip") { sfx.tap(); syncBoardCards(g, cardEls); card3d?.syncBoard(g, cardEls, portraits, { designKey: design.id, maxTilt: cardTilt, keyPrefix: id }); }
       else if (ev.type === "match") {
-        sfx.win(); syncBoardCards(g, cardEls);
+        sfx.win(); syncBoardCards(g, cardEls); card3d?.syncBoard(g, cardEls, portraits, { designKey: design.id, maxTilt: cardTilt, keyPrefix: id });
         pop("+1", cardEls.get(ev.ids[1]), `good ${lane.id}`);
         lane.nEl.textContent = g.matches;
         if (!g.over) say(bubble, `<b>${esc(lane.name)}:</b> ${esc(saintById(ev.saintId).name)}!`, { speakText: false });
       } else if (ev.type === "mismatch") {
-        sfx.oops(); syncBoardCards(g, cardEls);
-        ev.ids.forEach((id) => { const el = cardEls.get(id); if (el) { el.classList.remove("mismatch"); void el.offsetWidth; el.classList.add("mismatch"); } });
-      } else if (ev.type === "close" || ev.type === "glow" || ev.type === "hint-end") syncBoardCards(g, cardEls); // glow: the friendly glow after misses
+        sfx.oops(); syncBoardCards(g, cardEls); card3d?.syncBoard(g, cardEls, portraits, { designKey: design.id, maxTilt: cardTilt, keyPrefix: id });
+        ev.ids.forEach((cid) => { const el = cardEls.get(cid); if (el) { el.classList.remove("mismatch"); void el.offsetWidth; el.classList.add("mismatch"); } card3d?.triggerMismatch(cid, id); });
+      } else if (ev.type === "close" || ev.type === "glow" || ev.type === "hint-end") { syncBoardCards(g, cardEls); card3d?.syncBoard(g, cardEls, portraits, { designKey: design.id, maxTilt: cardTilt, keyPrefix: id }); } // glow: the friendly glow after misses
       else if (ev.type === "board-done" && !lane.doneAt) laneDone(lane);
     }
   }
 
   (async () => {
     say(bubble, "Getting the saint cards ready…", { speakText: false });
-    portraits = await loadPortraits(saintsForStage(stage.id));
+    const stageSaints = saintsForStage(stage.id);
+    portraits = await loadPortraits(stageSaints);
     if (!alive) return;
+    attachSignThumbs(portraits, stageSaints);
+    card3d = new CardStage3D();
     const seed = Math.floor(Math.random() * 1e9);
     for (const id of ["blue", "red"]) {
       const el = $(`[data-lane="${id}"]`);
       const g = newGame({ seed, stage, helper: quiet, single: true, wave: RACE_WAVE }); // the same seed: the same cards
       const lane = { id, name: PLAYERS[id].name, el, g, boardEl: el.querySelector("[data-board]"), nEl: el.querySelector("[data-n]"), cardEls: new Map(), doneAt: 0 };
       lane.cardEls = renderBoardCards(g, lane.boardEl, portraits);
+      if (card3d?.ready) {
+        lane.boardEl.classList.add("has-3d");
+        card3d.mountBoard(g, lane.cardEls, portraits, { designKey: design.id, maxTilt: cardTilt, keyPrefix: id, reset: false });
+      }
       el.querySelector("[data-of]").textContent = `/ ${g.cards.length / 2}`;
       const onClick = (e) => {
         const btn = e.target.closest(".mcard");
@@ -146,7 +157,10 @@ export function playRace({ app, stage, helper, route }) {
         if (!lane.g.over) handle(lane, tick(lane.g, dt));
         if (ended) return;
         lane.boardEl.classList.toggle("peeking", lane.g.phase === "peek");
-        if (!reduce.matches) animatePortraits(lane.g, lane.cardEls, portraits, now / 1000);
+        if (!reduce.matches) {
+          animatePortraits(lane.g, lane.cardEls, portraits, now / 1000);
+          card3d?.animatePortraits(lane.g, portraits, now / 1000, lane.id);
+        }
       }
       const peek = lanes[0].g.phase === "peek";
       statusEl.className = `status-pill${peek ? " peek" : ""}`;
@@ -156,5 +170,5 @@ export function playRace({ app, stage, helper, route }) {
     raf = requestAnimationFrame(frame);
   })();
 
-  return () => { alive = false; cancelAnimationFrame(raf); unsubs.forEach((f) => f()); };
+  return () => { alive = false; cancelAnimationFrame(raf); unsubs.forEach((f) => f()); card3d?.destroy(); };
 }
