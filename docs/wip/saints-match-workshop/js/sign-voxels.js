@@ -1253,7 +1253,7 @@ export const SIGN_CATALOG = [
   { id: "clement", stage: "early", saint: "St. Clement", symbol: "⚓", label: "Anchor", clue: "Hope Anchor", cardBg: "#e3effa", defaultDivisor: 4.5, note: "Forged iron anchor with gold ring & rope" },
   { id: "ignatius", stage: "early", saint: "St. Ignatius", symbol: "🦁", label: "Lion", clue: "Brave Lion", cardBg: "#fdf3dc", defaultDivisor: 4.5, note: "Golden-maned lion on sandstone plinth" },
   { id: "perpetua", stage: "early", saint: "St. Perpetua", symbol: "🪜", label: "Ladder", clue: "Heavenly Ladder", cardBg: "#f9ebff", defaultDivisor: 4.5, note: "Golden ladder rising out of clouds" },
-  { id: "agnes", stage: "early", saint: "St. Agnes", symbol: "🐑", label: "Lamb", clue: "Little Lamb", cardBg: "#eaf7ee", defaultDivisor: 4.5, note: "Cute storybook baby lamb with rosy cheeks & fluffy wool" },
+  { id: "agnes", stage: "early", saint: "St. Agnes", symbol: "🐑", label: "Lamb", clue: "Little Lamb", cardBg: "#eaf7ee", defaultDivisor: 4.5, camYaw: 0.96, note: "Cute storybook baby lamb with rosy cheeks & fluffy wool" },
   { id: "helena", stage: "early", saint: "St. Helena", symbol: "✝️", label: "Cross", clue: "The True Cross", cardBg: "#f4eefc", defaultDivisor: 4.5, note: "Cedar True Cross with golden halo trim" },
 
   // Stage 3: Eastern Church
@@ -1281,7 +1281,7 @@ export const SIGN_CATALOG = [
   { id: "bakhita", stage: "modern", saint: "St. Josephine Bakhita", symbol: "⛓️", label: "Broken Chains", clue: "Free at Last", cardBg: "#f2effb", defaultDivisor: 4.5, note: "Snapped iron shackle chain & golden spark" },
 
   // Stage 6: Patron Saints
-  { id: "george", stage: "patrons", saint: "St. George", symbol: "🐉", label: "Dragon", clue: "Brave Knight", cardBg: "#e7f5eb", defaultDivisor: 4.5, note: "Fierce flying-snake emerald wyvern dragon with wings & fire" },
+  { id: "george", stage: "patrons", saint: "St. George", symbol: "🐉", label: "Dragon", clue: "Brave Knight", cardBg: "#e7f5eb", defaultDivisor: 4.5, camYaw: 1.05, note: "Fierce flying-snake emerald wyvern dragon with wings & fire" },
   { id: "lawrence", stage: "patrons", saint: "St. Lawrence", symbol: "🍳", label: "Griddle", clue: "Patron of Cooks", cardBg: "#fff1de", defaultDivisor: 4.5, note: "Cast-iron gridiron over warm glowing coals" },
   { id: "anthony", stage: "patrons", saint: "St. Anthony", symbol: "🔍", label: "Lost & Found", clue: "Helps Us Find", cardBg: "#f4ece2", defaultDivisor: 4.5, note: "Brass magnifying glass with sky-blue lens" },
   { id: "cecilia", stage: "patrons", saint: "St. Cecilia", symbol: "🎵", label: "Music", clue: "Patron of Music", cardBg: "#fbeaf6", defaultDivisor: 4.5, note: "Golden Celtic harp with strings & music note" },

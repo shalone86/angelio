@@ -105,7 +105,13 @@ function initThumbnailBaker(onEachBaked, onDone) {
       scene.add(group);
 
       const dist = span * 1.9 + 3.5;
-      cam.position.set(dist * 0.34, midY + dist * 0.3, dist * 0.9);
+      const itemYaw = item.camYaw ?? 0.36;
+      const elev = 0.28;
+      cam.position.set(
+        dist * Math.sin(itemYaw) * Math.cos(elev),
+        midY + dist * Math.sin(elev),
+        dist * Math.cos(itemYaw) * Math.cos(elev),
+      );
       cam.lookAt(0, midY, 0);
       renderer.render(scene, cam);
       const url = offCanvas.toDataURL("image/png");
@@ -163,6 +169,7 @@ function showInspectorSign(id) {
   inspScene.add(inspTarget.group);
   inspMidY = inspTarget.midY;
   inspDist = inspTarget.span * 1.9 + 5;
+  yaw = SIGN_BY_ID[id]?.camYaw ?? 0.38;
   updateInspectorCamera();
 }
 
