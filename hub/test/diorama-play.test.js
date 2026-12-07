@@ -21,7 +21,7 @@ const ALL = PIECES.map((p) => p.id);
 const everything = () => ({ ...defaultDiorama(), welcomeClaimed: true, unlocked: [...ALL], placed: Object.fromEntries(BASES.map((b) => [b.id, []])) });
 const on = (d) => d.placed.chapel;
 
-test("stacking rules: two levels, holy things stay on the floor, every no is a gentle line", () => {
+test("stacking rules: holy things stay on the floor, every no is a gentle line", () => {
   const ok = canStack("prop-pew", "parish-boy");
   assert.equal(ok.ok, true); assert.equal(ok.sit, true);
   assert.equal(canStack("prop-wagon", "prop-sheep").ok, true);
@@ -30,16 +30,15 @@ test("stacking rules: two levels, holy things stay on the floor, every no is a g
   const no = [
     canStack("prop-altar", "parish-boy"), // holy bottom
     canStack("prop-pew", "prop-monstrance"), // holy top
-    canStack("parish-boy", "prop-pew"), // nothing on a person
-    canStack("parish-boy", "prop-sheep"),
+    canStack("parish-boy", "prop-pew"), // a pew is no rider
+    canStack("parish-boy", "animal-horse-b"), // too heavy for a person
     canStack("prop-wagon", "prop-pine"), // too big
-    canStack("animal-cow-a", "animal-horse-b"), // a cow carries people and small animals
-    canStack("prop-pine", "parish-boy"), // not a carrier
-    canStack("prop-pew", "parish-boy", { bottomIsTop: true }), // only two
+    canStack("animal-cow-a", "animal-horse-b"), // a cow carries what is lighter
+    canStack("prop-lantern", "parish-boy"), // a lantern carries nothing
     canStack("prop-pew", "parish-boy", { bottomHasTop: true }),
   ];
   for (const r of no) { assert.equal(r.ok, false); assert.ok(r.say && r.say.length < 90, r.say); }
-  assert.match(canStack("parish-boy", "prop-pew").say, /person on the Oak Pew/);
+  assert.match(canStack("parish-boy", "prop-pew").say, /too big/);
   assert.equal(seatHeight("prop-pew", { h: 10 }), 4.2);
   assert.equal(seatHeight("prop-wagon"), 5);
   assert.equal(seatHeight("prop-pine"), 0);
@@ -72,19 +71,26 @@ test("stack, move, turn and remove: what rides along comes along, and nothing is
   const boy = r.item.uid;
   assert.equal(r.item.on, pew); assert.deepEqual([r.item.gx, r.item.gz], [2, 2]);
   assert.equal(stackPiece(d, "chapel", "parish-girl", pew).reason, "rule", "one on each");
-  assert.equal(stackPiece(d, "chapel", "parish-girl", boy).ok, false, "two levels only");
+  assert.equal(stackPiece(d, "chapel", "parish-girl", boy).ok, false, "a person is not lighter than a person");
+  r = stackPiece(d, "chapel", "animal-goose-a", boy); assert.equal(r.ok, true, "a goose may sit on a head"); assert.equal(r.item.on, boy);
+  d = r.diorama; const goose = r.item.uid;
   assert.equal(placePiece(d, "chapel", "parish-girl", 2, 2, 0).ok, false, "the square is taken");
 
   r = movePiece(d, "chapel", pew, 5, 5); assert.equal(r.ok, true); d = r.diorama;
   assert.deepEqual(on(d).find((x) => x.uid === boy), { uid: boy, id: "parish-boy", gx: 5, gz: 5, rot: 0, on: pew });
+  assert.deepEqual([on(d).find((x) => x.uid === goose).gx, on(d).find((x) => x.uid === goose).on], [5, boy], "the whole stack moves");
   r = rotatePiece(d, "chapel", pew, 1); d = r.diorama;
   assert.equal(on(d).find((x) => x.uid === boy).rot, 1, "the rider turns too");
+  assert.equal(on(d).find((x) => x.uid === goose).rot, 1, "and the one above");
   r = movePiece(d, "chapel", boy, 0, 0); d = r.diorama;
   assert.equal(on(d).find((x) => x.uid === boy).on, undefined, "stepping off onto the floor");
+  assert.deepEqual([on(d).find((x) => x.uid === goose).gx, on(d).find((x) => x.uid === goose).on], [0, boy], "the goose steps with him");
   r = moveOnto(d, "chapel", boy, pew); assert.equal(r.ok, true); d = r.diorama;
   assert.equal(on(d).find((x) => x.uid === boy).on, pew);
   r = removePiece(d, "chapel", pew); d = r.diorama;
-  assert.deepEqual(on(d).map((x) => [x.id, x.gx, x.gz, x.on]), [["parish-boy", 5, 5, undefined]]);
+  assert.deepEqual(on(d).map((x) => [x.id, x.gx, x.gz, x.on]).filter((x) => x[0] === "parish-boy"), [["parish-boy", 5, 5, undefined]]);
+  r = removePiece(d, "chapel", boy); d = r.diorama;
+  assert.deepEqual(on(d).map((x) => [x.id, x.gx, x.gz, x.on]), [["animal-goose-a", 5, 5, undefined]], "the goose lands on the floor");
 });
 
 test("holding: from the shelf or the stage, a new item swaps the old one down, let go sets it down", () => {

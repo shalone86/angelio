@@ -1,13 +1,10 @@
-// Play rules for the diorama (pure, no DOM): what may stand on what (two levels), who may hold what,
+// Play rules for the diorama (pure, no DOM): what may stand on what (by weight, several high), who may hold what,
 // and the emoji a figure can "say". Every "no" comes with a gentle line to read aloud.
-import { pieceById } from "./catalog.js";
+import { pieceById, weightOf, maxLoadOf, weightRank } from "./catalog.js";
 import { animalVariantById } from "./animals.js";
 
 /** Holy things: never under anyone and never on top of anything (his answer: these four). */
 export const HOLY = new Set(["prop-altar", "prop-monstrance", "prop-lamp", "prop-candle-rack"]);
-/** Too big to ever go on top. */
-const BIG = new Set(["prop-pine", "prop-apple-tree", "prop-bell-tower", "prop-well", "prop-wagon", "prop-altar", "prop-flowers", "prop-pew",
-  "prop-stone-spire", "prop-clock-tower", "prop-eastern-belfry", "prop-night-tower", "prop-church-bell", "prop-semantron", "prop-town-house"]);
 const SMALL_KINDS = new Set(["sheep", "dog", "cat", "rabbit", "chicken", "duck", "mouse"]);
 
 export const animalKind = (piece) => (piece?.animal ? animalVariantById(piece.animal)?.kind ?? null : null);
@@ -17,45 +14,43 @@ export const isAnimal = (piece) => !!animalKind(piece);
 export const isSmallAnimal = (piece) => SMALL_KINDS.has(animalKind(piece));
 const asPiece = (p) => (typeof p === "string" ? pieceById(p) : p);
 
-// What each kind of bottom carries, and how high its top sits (a share of its height, or a height when it has none).
-const CARRIERS = [
-  { test: (p) => p.id === "prop-pew", seat: 0.42, fallback: 3, sit: true, takes: (t) => isPerson(t) || isSmallAnimal(t) || isEveryday(t),
-    no: (t) => `The Oak Pew is for people and small animals. Try a person on the pew!` },
-  { test: (p) => animalKind(p) === "horse", seat: 0.62, fallback: 7.5, sit: true, takes: (t) => isPerson(t) || isSmallAnimal(t) || animalKind(t) === "horse",
-    no: () => "A horse can carry a person or a small animal. Try a person on the horse!" },
-  { test: (p) => animalKind(p) === "cow", seat: 0.62, fallback: 7.5, sit: true, takes: (t) => isPerson(t) || isSmallAnimal(t),
-    no: () => "A cow can carry a person or a small animal. Try a person on the cow!" },
-  { test: (p) => p.id === "prop-wagon", seat: 0.5, fallback: 5, sit: true, takes: (t) => isPerson(t) || isAnimal(t) || isEveryday(t),
-    no: () => "The wagon carries people and animals. Try a lamb in the wagon!" },
-  { test: (p) => p.id === "prop-bell-tower", seat: 1, fallback: 16, sit: false, takes: (t) => isPerson(t),
-    no: () => "Only people can stand on the Bell Arch. Try a person on top!" },
-  { test: (p) => p.id === "prop-well", seat: 1, fallback: 6, sit: false, takes: (t) => isPerson(t),
-    no: () => "Only people can stand on the Stone Well. Try a person on top!" },
+// How a rider sits on certain bottoms, and the old height guess when a piece's real shape isn't known: `seat` is a share of
+// the piece's height (or `fallback` units when it has none). The real standing height comes from the drawn model (stand.js).
+const SEATS = [
+  { test: (p) => p.id === "prop-pew", seat: 0.42, fallback: 3, sit: true },
+  { test: (p) => animalKind(p) === "horse", seat: 0.62, fallback: 7.5, sit: true },
+  { test: (p) => animalKind(p) === "cow", seat: 0.62, fallback: 7.5, sit: true },
+  { test: (p) => p.id === "prop-wagon", seat: 0.5, fallback: 5, sit: true },
 ];
-const carrierOf = (piece) => CARRIERS.find((c) => c.test(piece)) ?? null;
+const seatOf = (piece) => SEATS.find((c) => c.test(piece)) ?? null;
+const pick = (lines) => lines[Math.floor(Math.random() * lines.length)];
 
-/** Can `top` go on `bottom`? { ok, say?, sit?, seat?, fallback? }. `bottomHasTop`: something is already on it. */
-export function canStack(bottomIn, topIn, { bottomIsTop = false, bottomHasTop = false, topHasTop = false } = {}) {
+/** Can `top` go on `bottom`? { ok, say?, sit? }. `bottomHasTop`: something is already on it. `lenient` skips the
+ *  weight rule (an old save that is already stacked stays as it is). Stacks may go several high: each step is checked alone. */
+export function canStack(bottomIn, topIn, { bottomHasTop = false, lenient = false } = {}) {
   const bottom = asPiece(bottomIn), top = asPiece(topIn);
   if (!bottom || !top) return { ok: false, say: "Tap an empty square!" };
   if (HOLY.has(bottom.id)) return { ok: false, say: `Nothing goes on the ${bottom.name}. It's holy! Try the Oak Pew.` };
   if (HOLY.has(top.id)) return { ok: false, say: `The ${top.name} stays on the floor. It's holy!` };
-  if (isPerson(bottom)) {
-    return carrierOf(top) ? { ok: false, say: `The ${top.name} can't go on a person. Try a person on the ${top.name}!` }
-      : { ok: false, say: "Nothing goes on a person's head. Try the Oak Pew!" };
+  const topIsFigure = isPerson(top) || isAnimal(top);
+  if (!topIsFigure && !isEveryday(top)) return { ok: false, say: `The ${top.name} is too big to go on top. Try a person on the ${bottom.name}!` };
+  const bottomIsFigure = isPerson(bottom) || isAnimal(bottom);
+  if (bottomIsFigure && !topIsFigure) return { ok: false, say: `The ${top.name} can't go on a ${bottom.name}. Give it to a person!` };
+  const load = weightRank(maxLoadOf(bottom));
+  if (!bottomIsFigure && load === 0) return { ok: false, say: `Nothing can go on the ${bottom.name}. Try the Oak Pew or a tree!` };
+  if (!lenient && weightRank(weightOf(top)) > load) {
+    return { ok: false, say: bottomIsFigure
+      ? pick([`That's too heavy to stand on the ${bottom.name}!`, `Oh no, the ${bottom.name} would be squashed! Try something lighter.`, `The ${top.name} is too heavy for the ${bottom.name}!`])
+      : pick([`The ${bottom.name} can't hold something that heavy. Try a lighter friend!`, `That's too heavy for the ${bottom.name}! Try something smaller.`]) };
   }
-  if (bottomIsTop || topHasTop) return { ok: false, say: "Only two can stack. Try an empty square!" };
-  if (BIG.has(top.id)) return { ok: false, say: `The ${top.name} is too big to go on top. Try a person on the ${bottom.name}!` };
-  const c = carrierOf(bottom);
-  if (!c) return { ok: false, say: `Nothing can go on the ${bottom.name}. Try the Oak Pew or the wagon!` };
-  if (!c.takes(top)) return { ok: false, say: c.no(top) };
   if (bottomHasTop) return { ok: false, say: `Someone is already on the ${bottom.name}. Try an empty square!` };
-  return { ok: true, sit: c.sit && isPerson(top), seat: c.seat, fallback: c.fallback };
+  return { ok: true, sit: !!seatOf(bottom)?.sit && isPerson(top) };
 }
 
-/** How high a top sits on its bottom, in scene units. `bounds` is the bottom's drawn size, when known. */
+/** The old guess at how high a top sits on its bottom, in scene units (`bounds` is the bottom's drawn size, when known).
+ *  The scene measures the real surface instead; this is only the fallback. */
 export function seatHeight(bottomIn, bounds = null) {
-  const c = carrierOf(asPiece(bottomIn));
+  const c = seatOf(asPiece(bottomIn));
   if (!c) return 0;
   return bounds?.h ? bounds.h * c.seat : c.fallback;
 }
@@ -122,6 +117,6 @@ export function herdsOf(items = []) {
 export function dropOnto(bottomIn, topIn, ctx = {}) {
   const bottom = asPiece(bottomIn), top = asPiece(topIn);
   if (isPerson(bottom) && isHoldable(top)) return { ...canHold(bottom, top), action: "hold" };
-  if (isPerson(bottom) && !carrierOf(top)) return { ok: false, action: "hold", say: "That's too big to carry. Try the lantern!" };
+  if (isPerson(bottom) && !isPerson(top) && !isAnimal(top)) return { ok: false, action: "hold", say: "That's too big to carry. Try the lantern!" };
   return { ...canStack(bottom, top, ctx), action: "stack" };
 }

@@ -85,8 +85,9 @@ function cleanExtras(raw, bases) {
 const validTile = (gx, gz) => Number.isInteger(gx) && Number.isInteger(gz) && gx >= 0 && gx < GRID && gz >= 0 && gz < GRID;
 const cleanRot = (r) => (((Math.floor(Number(r) || 0)) % 4) + 4) % 4;
 
-/** One stage's saved figures, cleaned: one on the floor of each square and at most one on top of it (when the rules
- *  allow), held items and poses only when allowed, and emoji only from the bubble list. Anything odd is dropped. */
+/** One stage's saved figures, cleaned: one on the floor of each square, a stack on it (one figure on each, several high,
+ *  when the pieces may stack at all: an old save that now breaks the weight rule is left as it is), held items and poses
+ *  only when allowed, and emoji only from the bubble list. Anything odd is dropped. */
 function cleanPlaced(list, owns, seenUids, baseId) {
   const rows = [];
   for (const item of list) {
@@ -97,25 +98,37 @@ function cleanPlaced(list, owns, seenUids, baseId) {
   }
   const floorAt = new Map(); // square -> floor row
   for (const r of rows) if (!r.item.on && !floorAt.has(r.key)) floorAt.set(r.key, r);
-  const topAt = new Map();
-  for (const r of rows) {
-    const f = floorAt.get(r.key);
-    if (!r.item.on || !f || topAt.has(r.key) || r.item.on !== f.oldUid || !f.oldUid) continue;
-    if (canStack(f.item.id, r.item.id).ok) topAt.set(r.key, r);
-  }
+  const parentOf = new Map(); // row -> the row it stands on
+  const hasTop = new Set();
+  const settle = () => {
+    let again = true;
+    while (again) {
+      again = false;
+      const placedRows = new Set([...floorAt.values(), ...parentOf.keys()]);
+      for (const r of rows) {
+        if (!r.item.on || placedRows.has(r)) continue;
+        const p = rows.find((q) => q !== r && q.oldUid && q.oldUid === r.item.on && q.key === r.key && placedRows.has(q));
+        if (!p || hasTop.has(p) || !canStack(p.item.id, r.item.id, { lenient: true }).ok) continue;
+        parentOf.set(r, p); hasTop.add(p); again = true; break;
+      }
+    }
+  };
+  settle();
   for (const r of rows) {
     // What it stood on is gone: it stands on the floor of that square, if the square is free.
-    if (r.item.on && topAt.get(r.key) !== r && !floorAt.has(r.key)) floorAt.set(r.key, r);
+    if (r.item.on && !parentOf.has(r) && !floorAt.has(r.key)) { floorAt.set(r.key, r); settle(); }
   }
   const out = [];
   const newUid = new Map();
-  for (const r of [...floorAt.values(), ...topAt.values()]) {
+  const depth = (r) => (parentOf.has(r) ? 1 + depth(parentOf.get(r)) : 0);
+  const kept = [...floorAt.values(), ...parentOf.keys()].sort((x, y) => depth(x) - depth(y));
+  for (const r of kept) {
     let uid = r.oldUid;
     if (!uid || seenUids.has(uid)) uid = `p-${baseId[0]}-${r.gx}-${r.gz}-${seenUids.size + 1}`;
     seenUids.add(uid);
     newUid.set(r, uid);
     const clean = { uid, id: r.item.id, gx: r.gx, gz: r.gz, rot: cleanRot(r.item.rot) };
-    if (topAt.get(r.key) === r) clean.on = newUid.get(floorAt.get(r.key));
+    if (parentOf.has(r)) clean.on = newUid.get(parentOf.get(r));
     if (r.item.hold && owns(r.item.hold) && canHold(r.item.id, r.item.hold).ok) clean.hold = r.item.hold;
     if (isPoseName(r.item.pose)) clean.pose = r.item.pose;
     if (emojiWord(r.item.say) && canTalk(r.item.id)) clean.say = r.item.say;
@@ -372,6 +385,8 @@ const newUid = (state) => {
 const canUseBase = (state, baseId, bases) =>
   !baseById(baseId, bases) ? "bad-base" : !(state.unlockedBases ?? starterBases(bases)).includes(baseId) ? "locked-base" : null;
 const topOf = (list, uid) => list.find((x) => x.on === uid) ?? null;
+/** Everyone standing on `uid`, and on them, and so on (nearest first). */
+const ridersOf = (list, uid) => { const out = []; for (let t = topOf(list, uid); t && !out.includes(t); t = topOf(list, t.uid)) out.push(t); return out; };
 const pieceIdOf = (state, baseId, uid) => (state.placed?.[baseId] ?? []).find((x) => x.uid === uid)?.id ?? null;
 
 /** The nearest empty square to (gx, gz), or null when the stage is full. */
@@ -408,7 +423,7 @@ export function stackPiece(state, baseId, pieceId, bottomUid, bases = BASES) {
   const list = state.placed?.[baseId] ?? [];
   const bottom = list.find((x) => x.uid === bottomUid);
   if (!bottom) return { ok: false, diorama: state, reason: "missing" };
-  const rule = canStack(bottom.id, pieceId, { bottomIsTop: !!bottom.on, bottomHasTop: !!topOf(list, bottom.uid) });
+  const rule = canStack(bottom.id, pieceId, { bottomHasTop: !!topOf(list, bottom.uid) });
   if (!rule.ok) return { ok: false, diorama: state, reason: "rule", say: rule.say };
   const item = { uid: newUid(state), id: pieceId, gx: bottom.gx, gz: bottom.gz, rot: bottom.rot, on: bottom.uid };
   const placed = clonePlaced(state.placed, bases);
@@ -465,14 +480,14 @@ export function movePiece(state, baseId, uid, gx, gz, bases = BASES) {
   const list = state.placed?.[baseId] ?? [];
   const me = list.find((x) => x.uid === uid);
   if (!me) return { ok: false, diorama: state, reason: "missing" };
-  const rider = topOf(list, uid);
-  const mine = new Set([uid, rider?.uid].filter(Boolean));
+  const riders = ridersOf(list, uid);
+  const mine = new Set([uid, ...riders.map((x) => x.uid)]);
   if (list.some((x) => !mine.has(x.uid) && x.gx === gx && x.gz === gz)) return { ok: false, diorama: state, reason: "occupied" };
 
   const placed = clonePlaced(state.placed, bases);
   placed[baseId] = placed[baseId].map((x) => {
     if (x.uid === uid) { const { on: _on, ...rest } = x; return { ...rest, gx, gz }; }
-    if (rider && x.uid === rider.uid) return { ...x, gx, gz };
+    if (mine.has(x.uid)) return { ...x, gx, gz };
     return x;
   });
   return { ok: true, diorama: { ...state, placed }, item: placed[baseId].find((x) => x.uid === uid) };
@@ -483,11 +498,18 @@ export function moveOnto(state, baseId, uid, bottomUid, bases = BASES) {
   if (!baseById(baseId, bases)) return { ok: false, diorama: state, reason: "bad-base" };
   const list = state.placed?.[baseId] ?? [];
   const me = list.find((x) => x.uid === uid), bottom = list.find((x) => x.uid === bottomUid);
-  if (!me || !bottom || uid === bottomUid || bottom.on === uid) return { ok: false, diorama: state, reason: "missing" };
-  const rule = canStack(bottom.id, me.id, { bottomIsTop: !!bottom.on, bottomHasTop: !!topOf(list, bottomUid), topHasTop: !!topOf(list, uid) });
+  const riders = me ? ridersOf(list, uid) : [];
+  if (!me || !bottom || uid === bottomUid || riders.some((x) => x.uid === bottomUid)) return { ok: false, diorama: state, reason: "missing" };
+  // Moving off the thing it is already on frees that spot first.
+  const rule = canStack(bottom.id, me.id, { bottomHasTop: !!topOf(list, bottomUid) && topOf(list, bottomUid).uid !== uid });
   if (!rule.ok) return { ok: false, diorama: state, reason: "rule", say: rule.say };
   const placed = clonePlaced(state.placed, bases);
-  placed[baseId] = placed[baseId].map((x) => (x.uid === uid ? { ...x, gx: bottom.gx, gz: bottom.gz, rot: bottom.rot, on: bottomUid } : x));
+  const carried = new Set(riders.map((x) => x.uid));
+  placed[baseId] = placed[baseId].map((x) => {
+    if (x.uid === uid) return { ...x, gx: bottom.gx, gz: bottom.gz, rot: bottom.rot, on: bottomUid };
+    if (carried.has(x.uid)) return { ...x, gx: bottom.gx, gz: bottom.gz, rot: bottom.rot };
+    return x;
+  });
   return { ok: true, diorama: { ...state, placed }, item: placed[baseId].find((x) => x.uid === uid) };
 }
 
@@ -498,8 +520,9 @@ export function rotatePiece(state, baseId, uid, delta = 1, bases = BASES) {
   if (!me) return { ok: false, diorama: state, reason: "missing" };
   const rot = cleanRot(me.rot + Math.floor(Number(delta) || 0));
   const placed = clonePlaced(state.placed, bases);
-  // A rider turns with what it rides on.
-  placed[baseId] = placed[baseId].map((x) => (x.uid === uid || x.on === uid ? { ...x, rot } : x));
+  // Everyone riding turns with what they ride on.
+  const turn = new Set([uid, ...ridersOf(list, uid).map((x) => x.uid)]);
+  placed[baseId] = placed[baseId].map((x) => (turn.has(x.uid) ? { ...x, rot } : x));
   return { ok: true, diorama: { ...state, placed }, item: placed[baseId].find((x) => x.uid === uid) };
 }
 
@@ -511,11 +534,26 @@ export function removePiece(state, baseId, uid, bases = BASES) {
   if (!me) return { ok: false, diorama: state, reason: "missing" };
 
   const placed = clonePlaced(state.placed, bases);
-  placed[baseId] = placed[baseId].filter((x) => x.uid !== uid).map((x) => {
-    if (x.on !== uid) return x;
-    const { on: _on, ...rest } = x;
-    return { ...rest, ...(me.on ? { on: me.on } : {}) };
-  });
+  // Whoever rode on it drops down to what it stood on, when that may carry them; else onto the floor of that square
+  // (or the nearest empty one), and anyone on them comes along.
+  const rider = topOf(list, uid);
+  const under = me.on ? list.find((x) => x.uid === me.on) : null;
+  let rest = placed[baseId].filter((x) => x.uid !== uid);
+  if (rider) {
+    const fits = under && canStack(under.id, rider.id).ok;
+    if (fits) rest = rest.map((x) => (x.uid === rider.uid ? { ...x, on: under.uid } : x));
+    else {
+      const spot = under ? nearestEmpty(rest, me.gx, me.gz) : { gx: me.gx, gz: me.gz };
+      const moved = new Set([rider.uid, ...ridersOf(list, rider.uid).map((x) => x.uid)]);
+      rest = rest.map((x) => {
+        if (!moved.has(x.uid)) return x;
+        if (!spot) return under && x.uid === rider.uid ? { ...x, on: under.uid } : x; // no room: stays put
+        const { on: _on, ...r } = x;
+        return { ...r, gx: spot.gx, gz: spot.gz, ...(x.uid === rider.uid ? {} : { on: x.on }) };
+      });
+    }
+  }
+  placed[baseId] = rest;
   let d = { ...state, placed };
   if (me.hold) d = dropOnFloor(d, baseId, me.hold, me.gx, me.gz, bases);
   return { ok: true, diorama: d };

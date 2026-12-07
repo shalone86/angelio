@@ -174,16 +174,15 @@ function dropOn(targetUid) {
   const list = currentItems();
   const target = list.find((x) => x.uid === targetUid);
   if (!target) return;
-  if (movingUid && (target.uid === movingUid || target.on === movingUid)) {
+  const rides = (uid, base) => { for (let t = list.find((x) => x.uid === uid), n = 0; t && n < 20; t = list.find((x) => x.uid === t.on), n++) if (t.uid === base) return true; return false; };
+  if (movingUid && rides(target.uid, movingUid)) { // itself, or anyone riding on it
     setHint("Tap an empty square, or another figure!");
     return;
   }
   const topId = placingId ?? list.find((x) => x.uid === movingUid)?.id;
   if (!topId) return;
   const rule = dropOnto(target.id, topId, {
-    bottomIsTop: !!target.on,
-    bottomHasTop: list.some((x) => x.on === target.uid),
-    topHasTop: !!movingUid && list.some((x) => x.on === movingUid),
+    bottomHasTop: list.some((x) => x.on === target.uid && x.uid !== movingUid),
   });
   const no = (line) => { setHint(line); say(line); sfx.rotate(); };
   if (!rule.ok) return no(rule.say);

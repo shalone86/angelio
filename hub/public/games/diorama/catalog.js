@@ -480,3 +480,56 @@ export function mergeBases(builtIn = BASES, custom = []) {
   }
   return out;
 }
+
+// ── Weight: who may stand on whom (tweak the tables below; rules.js reads them) ──
+/** Weight classes, lightest first. A figure may stand on another figure only if it is strictly lighter,
+ *  and on a prop only if its class is no more than the prop's max load. */
+export const WEIGHT_CLASSES = ["tiny", "small", "medium", "large"];
+/** Weight of every animal (by its drawing id, like "goose-d"); one not listed counts as medium. */
+export const ANIMAL_WEIGHT = {
+  "goose-d": "tiny", "duck-b": "tiny",
+  "sheep-a": "small", "goat-a": "small", "pig-a": "small",
+  "dog-a": "small", "dog-b": "small", "dog-c": "small", "cat-a": "small", "cat-b": "small",
+  "chicken-a": "small", "chicken-b": "small", "chicken-c": "small", "duck-a": "small", "duck-c": "small",
+  "goose-a": "small", "goose-b": "small", "goose-c": "small", "rabbit-a": "small", "rabbit-b": "small", "rabbit-c": "small",
+  "sheep-b": "medium", "goat-b": "medium", "goat-c": "medium", "pig-b": "medium", "pig-c": "medium",
+  "cow-a": "large", "cow-b": "large", "horse-b": "large", "horse-c": "large",
+};
+/** Weight of the rest of what can go on top: people, and the things to carry and cook. */
+export const OTHER_WEIGHT = { people: "medium", clergy: "medium", items: "tiny", kitchen: "tiny" };
+/** Props, buildings and trees: their weight (they never go on top) and their max load (what they can carry;
+ *  "none" carries nothing). Trees carry up to medium (a dog in the branches); big props carry large. */
+export const PROP_WEIGHT_LOAD = {
+  "prop-pew": { weight: "large", load: "large" }, "prop-altar": { weight: "large", load: "large" }, // the altar is holy: rules.js keeps everything off it
+  "prop-candle-rack": { weight: "large", load: "large" }, "prop-bell-tower": { weight: "large", load: "large" },
+  "prop-well": { weight: "large", load: "large" }, "prop-wagon": { weight: "large", load: "large" },
+  "prop-stone-spire": { weight: "large", load: "large" }, "prop-clock-tower": { weight: "large", load: "large" },
+  "prop-eastern-belfry": { weight: "large", load: "large" }, "prop-night-tower": { weight: "large", load: "large" },
+  "prop-town-house": { weight: "large", load: "large" }, "prop-church-bell": { weight: "large", load: "large" },
+  "prop-semantron": { weight: "medium", load: "medium" },
+  "prop-pine": { weight: "large", load: "medium" }, "prop-apple-tree": { weight: "large", load: "medium" },
+  "prop-flowers": { weight: "medium", load: "small" },
+  "prop-monstrance": { weight: "small", load: "none" }, "prop-lamp": { weight: "small", load: "none" },
+  "prop-lantern": { weight: "tiny", load: "none" }, "prop-dove": { weight: "tiny", load: "none" },
+};
+/** How heavy a piece is. */
+export function weightOf(pieceIn) {
+  const p = typeof pieceIn === "string" ? pieceById(pieceIn) : pieceIn;
+  if (!p) return "tiny";
+  if (PROP_WEIGHT_LOAD[p.id]) return PROP_WEIGHT_LOAD[p.id].weight;
+  if (p.animal) return ANIMAL_WEIGHT[p.animal] ?? "medium";
+  return OTHER_WEIGHT[p.category] ?? "tiny";
+}
+/** The heaviest class a piece can carry ("none": nothing). A figure carries only what is lighter than itself. */
+export function maxLoadOf(pieceIn) {
+  const p = typeof pieceIn === "string" ? pieceById(pieceIn) : pieceIn;
+  if (!p) return "none";
+  if (PROP_WEIGHT_LOAD[p.id]) return PROP_WEIGHT_LOAD[p.id].load;
+  if (p.animal || p.category === "people" || p.category === "clergy") {
+    const i = WEIGHT_CLASSES.indexOf(weightOf(p));
+    return i > 0 ? WEIGHT_CLASSES[i - 1] : "none";
+  }
+  return "none";
+}
+/** 0 = none, 1 = tiny … 4 = large. */
+export const weightRank = (cls) => WEIGHT_CLASSES.indexOf(cls) + 1;

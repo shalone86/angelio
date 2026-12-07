@@ -9,7 +9,8 @@ import { animalVariantById, buildAnimalGroup } from "./animals.js";
 import { itemModel } from "./items.js";
 import { belfryModel } from "./belfry-props.js";
 import { HAND_MARKER, bodyOf, ownPoseOf, poseModel } from "./poses.js";
-import { seatHeight, holdSize, canStack } from "./rules.js";
+import { holdSize, canStack } from "./rules.js";
+import { collectBoxes, footprintHalf, standHeight } from "./stand.js";
 
 const CELL = 10;
 const BOARD_W = GRID * CELL;
@@ -918,8 +919,9 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
       }
     }
     const byUid = new Map(items.map((x) => [x.uid, x]));
-    // Floors first, so a figure on top knows how tall its pew, horse or wagon is.
-    const ordered = [...items.filter((x) => !x.on), ...items.filter((x) => x.on)];
+    // Floors first, then each level up, so a figure on top knows how tall what it stands on is.
+    const depthOf = (it) => { let n = 0; for (let t = it; t?.on && n < 20; t = byUid.get(t.on)) n++; return n; };
+    const ordered = items.map((it) => [depthOf(it), it]).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
     for (const item of ordered) {
       const piece = pieceById(item.id);
       if (!piece) continue;
@@ -940,17 +942,20 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
         const group = buildPieceObject(piece, models, mats, { pose });
         if (held) attachHeld(group, held, models, mats);
         if (item.say) attachBubble(group, item.say);
+        // The solid boxes of the drawing: a figure on top stands on what is really under its feet.
+        const boxes = collectBoxes(group, [group.userData.held].filter(Boolean));
         group.userData.uid = item.uid;
         group.traverse((o) => { o.userData.uid = item.uid; });
         piecesGroup.add(group);
-        rec = { group, id: item.id, sig, gx: item.gx, gz: item.gz, rot: item.rot, pop: item.uid === popUid ? 1 : prevPop, hop: prevHop, ring: 0, lift: 0 };
+        rec = { group, boxes, id: item.id, sig, gx: item.gx, gz: item.gz, rot: item.rot, pop: item.uid === popUid ? 1 : prevPop, hop: prevHop, ring: 0, lift: 0 };
         placedMap.set(item.uid, rec);
       }
       rec.gx = item.gx;
       rec.gz = item.gz;
       rec.rot = item.rot;
       rec.on = under ? under.uid : null;
-      rec.seat = under ? seatHeight(underPiece, placedMap.get(under.uid)?.group.userData.bounds) : 0;
+      const underRec = under ? placedMap.get(under.uid) : null;
+      rec.seat = underRec ? underRec.seat + standHeight(underRec.boxes, footprintHalf(rec.boxes)) : 0;
       if (rec.group.userData.disc) rec.group.userData.disc.visible = !under;
       rec.group.position.set(tileCoord(item.gx), rec.seat, tileCoord(item.gz));
       rec.group.rotation.y = (item.rot * Math.PI) / 2;
@@ -1143,7 +1148,9 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece } = {}) {
     }
     // A figure on a horse, pew or wagon rides along when it hops.
     for (const rec of placedMap.values()) {
-      rec.group.position.y = (rec.seat ?? 0) + rec.lift + (rec.on ? placedMap.get(rec.on)?.lift ?? 0 : 0);
+      let up = rec.lift;
+      for (let t = placedMap.get(rec.on), n = 0; t && n < 20; t = placedMap.get(t.on), n++) up += t.lift;
+      rec.group.position.y = (rec.seat ?? 0) + up;
     }
 
     for (let i = puffs.length - 1; i >= 0; i--) {
