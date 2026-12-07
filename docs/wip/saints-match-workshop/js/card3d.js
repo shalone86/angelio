@@ -463,8 +463,13 @@ function buildFrontMaps(item, { artMode, thumbImg, designKey, stateKey, showLabe
   // Harmonious contrast medallion behind artwork so light items (Shell, Lamb, Sword, Dove) never blend into cream/pastel
   const medCy = showLabels ? 248 : 304;
   const medR = showLabels ? 168 : 196;
-  const medColor = darkenColor(item.cardBg || "#e6dec8", 0.54, 0.36);
-  const medEdge = darkenColor(item.cardBg || "#e6dec8", 0.72, 0.24);
+  const isLightPaper = designKey === "classic" || designKey === "glass";
+  const medColor = isLightPaper
+    ? darkenColor(item.cardBg || "#e6dec8", 0.80, 0.14)
+    : darkenColor(item.cardBg || "#e6dec8", 0.54, 0.36);
+  const medEdge = isLightPaper
+    ? darkenColor(item.cardBg || "#e6dec8", 0.90, 0.08)
+    : darkenColor(item.cardBg || "#e6dec8", 0.72, 0.24);
   const mg = ctx.createRadialGradient(TW / 2, medCy, medR * 0.15, TW / 2, medCy, medR);
   mg.addColorStop(0, medColor);
   mg.addColorStop(0.66, medEdge);
@@ -474,7 +479,7 @@ function buildFrontMaps(item, { artMode, thumbImg, designKey, stateKey, showLabe
   ctx.arc(TW / 2, medCy, medR, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.strokeStyle = "rgba(38, 46, 70, 0.28)";
+  ctx.strokeStyle = isLightPaper ? "rgba(54, 52, 68, 0.14)" : "rgba(38, 46, 70, 0.28)";
   ctx.lineWidth = 4;
   ctx.beginPath();
   ctx.arc(TW / 2, medCy, medR * 0.78, 0, Math.PI * 2);
