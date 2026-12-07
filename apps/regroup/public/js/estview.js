@@ -8,7 +8,7 @@ import { speak, stop } from "./kit/tts.js";
 import { wireVoiceToggle } from "./kit/ui.js";
 import { sfx } from "./kit/sound.js";
 import * as S from "./kit/store.js";
-import { showLesson } from "./kit/lesson.js";
+import { showLesson, AGAIN_BUTTON, wireAgain, lessonAgain } from "./kit/lesson.js";
 import { leadIn } from "./kit/vary.js";
 
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -22,6 +22,7 @@ function shell(app, level, { watch = false, count = 0 } = {}) {
       <div class="play-top">
         <a class="icon-btn" href="#/" aria-label="Exit">✕</a>
         <div class="dots" aria-label="Progress">${watch ? `<span class="watch-tag">🎬 Watch how</span>` : Array.from({ length: count }, (_, j) => `<i data-dot="${j}"></i>`).join("")}</div>
+        ${watch ? "" : AGAIN_BUTTON}
         <button class="icon-btn toggle" data-voice aria-pressed="${S.settings().readAloud}" title="Read aloud">🔊</button>
       </div>
       <div class="bubble" aria-live="polite">
@@ -40,7 +41,7 @@ function shell(app, level, { watch = false, count = 0 } = {}) {
   const say = (text) => { $(".say").textContent = text; last = text; B.pop($(".bubble"), 1.03); return speak(text); };
   wireVoiceToggle($("[data-voice]"));
   $(".replay").onclick = () => speak(last, { force: true });
-  return { $, say };
+  return { $, say, sayAgain: () => last && speak(last) };
 }
 
 // ───────── a round ─────────
@@ -49,7 +50,7 @@ export function viewEstimate(app, id, { finish }) {
   const level = estLevel(id);
   if (!level) { location.hash = "#/"; return; }
   const round = makeEstLevel(level, Date.now());
-  const { $, say } = shell(app, level, { count: round.length });
+  const { $, say, sayAgain } = shell(app, level, { count: round.length });
   const dock = $(".dock");
   let k = 0, mistakes = 0, alive = true;
 
@@ -115,10 +116,14 @@ export function viewEstimate(app, id, { finish }) {
     };
   }
 
+  // 📖 opens the "How it works" card again over a question (kit/lesson.js).
+  const intro = estIntro(level);
+  const again = wireAgain($("[data-intro-again]"), intro && lessonAgain(intro), { onBack: sayAgain });
   $(".q-card").hidden = true;
   $(".say").textContent = "Here's how it works!";
-  showLesson($(".lesson-slot"), estIntro(level)).then(() => {
+  showLesson($(".lesson-slot"), intro).then(() => {
     if (!alive) return;
+    again.on();
     $(".q-card").hidden = false;
     show();
   });

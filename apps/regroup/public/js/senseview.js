@@ -11,7 +11,7 @@ import { speak } from "./kit/tts.js";
 import { wireVoiceToggle } from "./kit/ui.js";
 import { sfx } from "./kit/sound.js";
 import * as S from "./kit/store.js";
-import { showLesson } from "./kit/lesson.js";
+import { showLesson, AGAIN_BUTTON, wireAgain, lessonAgain } from "./kit/lesson.js";
 import { senseIntro } from "./lessons.js";
 import { leadIn } from "./kit/vary.js";
 
@@ -95,6 +95,7 @@ export function viewSense(app, id, { finish }) {
       <div class="play-top">
         <a class="icon-btn" href="#/" aria-label="Exit">✕</a>
         <div class="dots" aria-label="Progress">${round.map((_, j) => `<i data-dot="${j}"></i>`).join("")}</div>
+        ${AGAIN_BUTTON}
         <button class="icon-btn toggle" data-voice aria-pressed="${S.settings().readAloud}" title="Read aloud">🔊</button>
       </div>
       <div class="bubble" aria-live="polite">
@@ -193,11 +194,14 @@ export function viewSense(app, id, { finish }) {
     return "Try again!";
   }
 
-  // "How it works" card first, then the questions.
+  // "How it works" card first, then the questions. 📖 opens it again over a question (kit/lesson.js).
+  const intro = senseIntro(level);
+  const again = wireAgain($("[data-intro-again]"), intro && lessonAgain(intro), { onBack: () => lastSaid && speak(lastSaid) });
   $(".q-card").hidden = true;
   $(".say").textContent = "Here's how it works!";
-  showLesson($(".lesson-slot"), senseIntro(level)).then(() => {
+  showLesson($(".lesson-slot"), intro).then(() => {
     if (!alive) return;
+    again.on();
     $(".q-card").hidden = false;
     show();
   });

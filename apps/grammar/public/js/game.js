@@ -15,6 +15,7 @@ import * as FX from "./kit/fx.js";
 import { say, nextButton, starsFor, showFinish, pick, esc } from "./kit/ui.js";
 import { speak, stop as stopTts } from "./kit/tts.js";
 import { pointTo } from "./kit/point.js";
+import { BACK_LABEL } from "./kit/lesson.js";
 import { isIntro } from "./kit/today.js";
 import * as S from "./kit/store.js";
 import {
@@ -42,11 +43,12 @@ const FOLLOWUP_PROMPTS = [
 const capDay = (d) => d.charAt(0).toUpperCase() + d.slice(1);
 
 export class Game {
-  constructor(app, stage, { onFinish, onAgain } = {}) {
+  constructor(app, stage, { onFinish, onAgain, onQuestions } = {}) {
     this.app = app;
     this.stage = stage;
     this.onFinish = onFinish;
     this.onAgain = onAgain;
+    this.onQuestions = onQuestions; // the intro is done and the questions start (📖 shows then)
     this.bubble = app.querySelector(".bubble");
     this.dock = app.querySelector(".dock");
     this.stageEl = app.querySelector(".game-stage");
@@ -113,6 +115,7 @@ export class Game {
     // 1. Show Lesson Onboarding + 1 worked example before Question 1
     await this.showOnboarding();
     if (!this.alive) return;
+    this.onQuestions?.();
 
     // 2. Generate 5 rotating questions avoiding recently seen ones
     const seen = S.seenQuestions(this.stage.id);
@@ -173,20 +176,29 @@ export class Game {
     this.finish();
   }
 
+  /** Say the question on screen again (not forced: the 🔊 switch decides), as when the kid comes back from 📖. */
+  sayAgain() {
+    if (this.current) speak(this.readAloudText(this.current));
+  }
+
   /**
    * Lesson Onboarding Card: Explains the concept with voice + 1 visual example before Question 1.
    * Includes both "Skip ⏭" and "Start Lesson ▶" so kids who already know it can jump right in.
+   * With { host, again: true } it's the card opened again from a question with 📖 (kit/lesson.js openAgain): drawn
+   * into host, with no Skip and no pointing hand, and "Back to my question ▶" instead of Start.
    */
-  async showOnboarding() {
+  async showOnboarding({ host = this.stageEl, again = false } = {}) {
     const intro = lessonIntroFor(this.stage);
     if (!intro) return;
 
     // Hide the speech bubble during onboarding so it doesn't push the card off-screen on mobile
-    if (this.bubble) this.bubble.style.display = "none";
-    this.dock.innerHTML = "";
+    if (!again) {
+      if (this.bubble) this.bubble.style.display = "none";
+      this.dock.innerHTML = "";
+    }
     speak(intro.voice);
 
-    this.stageEl.innerHTML = `
+    host.innerHTML = `
       <div class="onboarding-card">
         <div class="onboarding-header">
           <span class="onboarding-badge">${intro.badgeHtml}</span>
@@ -194,7 +206,7 @@ export class Game {
             <div class="onboarding-kicker">How It Works</div>
             <h2 class="onboarding-title">${esc(intro.title)}</h2>
           </div>
-          <button type="button" class="btn small ghosty" data-skip-lesson aria-label="Skip intro">Skip ⏭</button>
+          ${again ? "" : `<button type="button" class="btn small ghosty" data-skip-lesson aria-label="Skip intro">Skip ⏭</button>`}
         </div>
         <p class="onboarding-rule">${intro.rule}</p>
         ${intro.exampleHtml ? `
@@ -205,21 +217,22 @@ export class Game {
         ` : ""}
         <div class="onboarding-actions">
           <button type="button" class="btn" data-hear-intro>🔊 Listen</button>
-          <button type="button" class="btn ghosty" data-skip-lesson>Skip ⏭</button>
-          <button type="button" class="btn big primary pulse" data-start-lesson>Start ▶</button>
+          ${again ? `<button type="button" class="btn big primary" data-start-lesson data-again-back>${BACK_LABEL}</button>`
+    : `<button type="button" class="btn ghosty" data-skip-lesson>Skip ⏭</button>
+          <button type="button" class="btn big primary pulse" data-start-lesson>Start ▶</button>`}
         </div>
       </div>`;
 
     let animTimer = null;
     const animateExample = () => {
       if (animTimer) clearTimeout(animTimer);
-      const focusEls = this.stageEl.querySelectorAll(".onboarding-focus");
+      const focusEls = host.querySelectorAll(".onboarding-focus");
       focusEls.forEach((f) => {
         f.classList.remove("onboarding-focus-active");
         f.style.opacity = "0.4";
       });
       animTimer = setTimeout(() => {
-        if (!this.alive) return;
+        if (!this.alive || !host.isConnected) return;
         focusEls.forEach((f) => {
           f.style.opacity = "1";
           f.classList.add("onboarding-focus-active");
@@ -229,22 +242,22 @@ export class Game {
     };
     animateExample();
 
-    this.stageEl.querySelectorAll("[data-verb-say]").forEach((card) => {
+    host.querySelectorAll("[data-verb-say]").forEach((card) => {
       card.onclick = () => {
         sfx.pop?.();
-        this.stageEl.querySelectorAll(".verb-card.on").forEach((c) => c.classList.remove("on"));
+        host.querySelectorAll(".verb-card.on").forEach((c) => c.classList.remove("on"));
         card.classList.add("on", "heard");
         speak(card.dataset.verbSay, { force: true });
       };
     });
 
     // The pointing hand, in a Meet lesson: each picture still to hear, then Start.
-    const introCard = this.stageEl.querySelector(".onboarding-card");
-    const hand = /^meet\b/i.test(intro.title) || isIntro(this.stage)
+    const introCard = host.querySelector(".onboarding-card");
+    const hand = !again && (/^meet\b/i.test(intro.title) || isIntro(this.stage))
       ? pointTo(() => introCard.querySelector(".verb-card:not(.heard)") ?? introCard.querySelector("[data-start-lesson]"), { host: introCard })
       : null;
 
-    const hearBtn = this.stageEl.querySelector("[data-hear-intro]");
+    const hearBtn = host.querySelector("[data-hear-intro]");
     if (hearBtn) {
       hearBtn.onclick = () => {
         sfx.click();
@@ -260,7 +273,7 @@ export class Game {
         done = true;
         hand?.stop();
         if (animTimer) clearTimeout(animTimer);
-        if (this.bubble) this.bubble.style.display = "";
+        if (!again && this.bubble) this.bubble.style.display = "";
         document.removeEventListener("keydown", onKey);
         stopTts();
         sfx.go?.();
@@ -272,8 +285,8 @@ export class Game {
           proceed();
         }
       };
-      document.addEventListener("keydown", onKey);
-      this.app.querySelectorAll("[data-start-lesson], [data-skip-lesson]").forEach((btn) => {
+      if (!again) document.addEventListener("keydown", onKey); // openAgain has the keys when it's opened again
+      host.querySelectorAll("[data-start-lesson], [data-skip-lesson]").forEach((btn) => {
         btn.onclick = proceed;
       });
     });
