@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saints Match: Card Designs &amp; 36 Voxel Signs Workshop</title>
+<title>Saints Match: 3D Cards &amp; 36 Voxel Signs Workshop</title>
 <link rel="stylesheet" href="./style.css">
 <script src="./vendor/three-r128.min.js"></script>
 </head>
@@ -11,8 +11,8 @@
 <main>
   <header class="hero">
     <div>
-      <h1>Saints Match: Card Designs &amp; Voxel Signs</h1>
-      <p class="lead">All 4 card styles (hover or drag to tilt, click to flip) plus Convent-Kitchen-style 3D voxel sculptures for all 36 signs.</p>
+      <h1>Saints Match: Three.js 3D Cards &amp; Voxel Signs</h1>
+      <p class="lead">Every card below is a real Three.js 3D beveled card with custom foil, diffraction, and backlit stained-glass shaders.</p>
     </div>
     <div class="hero-actions">
       <div class="seg" role="group" aria-label="Sign art style">
@@ -32,43 +32,76 @@
       <button type="button" class="pill" data-preview-stage="modern">Modern</button>
       <button type="button" class="pill" data-preview-stage="patrons">Patrons</button>
     </div>
-    <label class="sway-toggle">
-      <input type="checkbox" data-sway checked>
-      Gentle sway (tablet preview)
-    </label>
+    <div class="toggles-group">
+      <label class="sway-toggle">
+        <input type="checkbox" data-light checked>
+        Moving studio light
+      </label>
+      <label class="sway-toggle">
+        <input type="checkbox" data-sway checked>
+        Gentle sway
+      </label>
+    </div>
   </section>
 
+  <!-- Big Three.js Hero Card Lab -->
+  <section class="panel hero-lab" aria-label="Large Three.js Card Inspector">
+    <div class="hero-lab-head">
+      <div>
+        <h2>Live Three.js Card Lab <span class="badge-tag earn">Real WebGL Shaders</span></h2>
+        <p class="design-note" id="hero-design-desc">Leaded cathedral glass back with moving warm backlight + glossy wave reflections, framing a clean bright front window.</p>
+      </div>
+      <div class="stage-pills" role="group" aria-label="Pick hero card design">
+        <button type="button" class="pill" data-hero-design="classic">Classic</button>
+        <button type="button" class="pill" data-hero-design="holo">Holographic</button>
+        <button type="button" class="pill" data-hero-design="silver">Silver Foil</button>
+        <button type="button" class="pill active" data-hero-design="glass">Stained Glass</button>
+      </div>
+    </div>
+    <div class="hero-stage-pair">
+      <figure class="hero-figure">
+        <button type="button" class="card3d-slot hero-slot" id="hero-back-slot" aria-label="Hero card back"></button>
+        <figcaption>Back (hover/drag to tilt ±20°, click to flip)</figcaption>
+      </figure>
+      <figure class="hero-figure">
+        <button type="button" class="card3d-slot hero-slot" id="hero-front-slot" aria-label="Hero card front"></button>
+        <figcaption>Front (hover/drag to tilt ±20°, click to flip)</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4x4 Live Three.js Card Grid -->
   <section class="designs-grid" aria-label="Card designs showcase">
     <div class="design-block">
       <div class="design-head">
         <h2>1. Classic <span class="badge-tag">Today</span></h2>
-        <span class="design-note">Today’s flat navy cross back &amp; warm cream front</span>
+        <span class="design-note">Flat navy cross back &amp; warm cream front</span>
       </div>
-      <div class="row design-classic" data-design-row="classic"></div>
+      <div class="row" data-design-row="classic"></div>
     </div>
 
     <div class="design-block">
       <div class="design-head">
         <h2>2. Holographic <span class="badge-tag earn">3★ any stage</span></h2>
-        <span class="design-note">Rainbow prismatic shimmer &amp; glare with 10° 3D tilt</span>
+        <span class="design-note">Prismatic thin-film rainbow + holographic sparkle facets</span>
       </div>
-      <div class="row design-holo tiltable" data-design-row="holo"></div>
+      <div class="row" data-design-row="holo"></div>
     </div>
 
     <div class="design-block">
       <div class="design-head">
         <h2>3. Silver Foil <span class="badge-tag earn">2★ all stages</span></h2>
-        <span class="design-note">Brushed pewter &amp; pearl foil with a bright sweeping specular band</span>
+        <span class="design-note">Embossed 3D relief + anisotropic brushed chrome specular</span>
       </div>
-      <div class="row design-silver tiltable" data-design-row="silver"></div>
+      <div class="row" data-design-row="silver"></div>
     </div>
 
     <div class="design-block">
       <div class="design-head">
         <h2>4. Stained Glass <span class="badge-tag earn">3★ all stages</span></h2>
-        <span class="design-note">Leaded jewel-toned cathedral glass back &amp; framed parchment front</span>
+        <span class="design-note">Raised hammered lead cames + backlit translucent jewel panes</span>
       </div>
-      <div class="row design-glass tiltable" data-design-row="glass"></div>
+      <div class="row" data-design-row="glass"></div>
     </div>
   </section>
 
@@ -78,10 +111,11 @@
     <div class="workshop-top">
       <div>
         <h2>36 Voxel Sign Designs</h2>
-        <p class="lead">Click any sign below to spin it in 3D, compare its Voxel vs Emoji card, or download its <code>.vox</code> file.</p>
+        <p class="lead">Updated Keys, Lamb (your <code>sheep-a</code>), Songbird (no branch), Quill, and Dragon — click any item to spin in 3D or export <code>.vox</code>.</p>
       </div>
       <div class="stage-pills" id="catalog-filters" role="group" aria-label="Filter sign catalog">
         <button type="button" class="pill active" data-filter="all">All (36)</button>
+        <button type="button" class="pill highlight-pill" data-filter="updated">Updated (5)</button>
         <button type="button" class="pill" data-filter="apostles">Apostles (6)</button>
         <button type="button" class="pill" data-filter="early">Early (6)</button>
         <button type="button" class="pill" data-filter="eastern">Eastern (6)</button>
@@ -103,10 +137,10 @@
 
       <div class="inspector-info">
         <div class="insp-title-row">
-          <span class="insp-emoji" id="insp-emoji">🗝️</span>
+          <span class="insp-emoji" id="insp-emoji">🐉</span>
           <div>
-            <h3 id="insp-title">Keys</h3>
-            <p class="insp-sub" id="insp-sub">St. Peter · Keys of the Kingdom</p>
+            <h3 id="insp-title">Dragon</h3>
+            <p class="insp-sub" id="insp-sub">St. George · Brave Knight</p>
           </div>
         </div>
         <p class="insp-note" id="insp-note"></p>
@@ -114,7 +148,7 @@
 
         <div class="compare-wrap">
           <div class="compare-head">
-            <span>Side-by-side card check:</span>
+            <span>Side-by-side 3D card check:</span>
             <select id="compare-design" aria-label="Card style for side-by-side comparison">
               <option value="classic">Classic</option>
               <option value="holo">Holographic</option>

@@ -2,6 +2,8 @@
 // Integer MagicaVoxel coordinates: x = left->right, y = front(0)->back, z = up(0 on base).
 // Pure ES module (no DOM) so Node tests, the Saints Match Workshop, and Saints Match share one source.
 
+import { rasterBoxes } from "./voxwrite.js";
+
 const hash = (x, y, z) =>
   (((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 3, 83492791)) >>> 0) % 1000) / 1000;
 
@@ -197,33 +199,38 @@ export class VoxelGrid {
 const BUILDERS = {
   // ── Stage 1: Apostles ──
   peter(v) {
-    // Crossed gold & silver ornate keys of the Kingdom
-    const GOLD = tex("#ebc145", 0.08);
-    const GOLD_HI = "#fff0a6";
-    const SILV = tex("#b8c8d8", 0.07);
-    const SILV_HI = "#ebf3fc";
+    // High-contrast crossed keys: forged dark slate-silver & rich antique burnished gold
+    const GOLD = tex("#d48c16", 0.08);
+    const GOLD_EDGE = "#8a5208";
+    const GOLD_HI = "#ffd85e";
+    const IRON = tex("#4f6178", 0.07);
+    const IRON_EDGE = "#2c3849";
+    const IRON_HI = "#d6e4f2";
 
-    // Silver key (back layer, y = 2..3, bottom-right bow -> top-left bit)
+    // Dark forged iron-silver key (back layer, y = 2..3, bottom-right bow -> top-left bit)
     for (let y = 2; y <= 3; y++) {
-      v.frontDisc(5, y, 4, 3.3, SILV, 1.8);
-      v.set(5, y, 4, SILV_HI);
-      v.line([3, y, 6], [-6, y, 15], SILV, 2);
-      // decorative bit teeth top-left
-      v.box(-6, y, 12, -3, y, 13, SILV);
-      v.box(-4, y, 10, -2, y, 11, SILV_HI);
+      v.frontDisc(5, y, 4, 3.6, y === 3 ? IRON_EDGE : IRON, 1.8);
+      v.set(5, y, 7, IRON_HI);
+      v.set(7, y, 4, IRON_HI);
+      v.line([3, y, 6], [-6, y, 15], y === 3 ? IRON_EDGE : IRON, 2);
+      v.line([2, y, 7], [-5, y, 14], IRON_HI, 1);
+      // Ward teeth top-left
+      v.box(-6, y, 12, -3, y, 13, IRON);
+      v.box(-5, y, 10, -2, y, 11, IRON_EDGE);
     }
-    // Gold key (front layer, y = 0..1, bottom-left bow -> top-right bit)
+    // Burnished antique gold key (front layer, y = 0..1, bottom-left bow -> top-right bit)
     for (let y = 0; y <= 1; y++) {
-      v.frontDisc(-5, y, 4, 3.6, GOLD, 1.9);
-      // quatrefoil center cross inside gold bow
+      v.frontDisc(-5, y, 4, 3.9, y === 1 ? GOLD_EDGE : GOLD, 1.9);
+      // Ornate inner cross inside bow
       v.line([-5, y, 2], [-5, y, 6], GOLD_HI, 1);
       v.line([-7, y, 4], [-3, y, 4], GOLD_HI, 1);
-      v.line([-3, y, 6], [6, y, 15], GOLD, 2);
-      // collar ring
-      v.box(-1, y, 8, 1, y, 9, GOLD_HI);
-      // ward teeth top-right
+      // Diagonal shaft + collar ring
+      v.line([-3, y, 6], [6, y, 15], y === 1 ? GOLD_EDGE : GOLD, 2);
+      v.line([-2, y, 7], [5, y, 14], GOLD_HI, 1);
+      v.box(-1, y, 8, 1, y, 9, GOLD_EDGE);
+      // Ward teeth top-right
       v.box(3, y, 12, 6, y, 13, GOLD);
-      v.box(2, y, 10, 4, y, 11, GOLD_HI);
+      v.box(2, y, 10, 4, y, 11, GOLD_EDGE);
       v.set(7, y, 16, GOLD_HI);
     }
   },
@@ -494,32 +501,29 @@ const BUILDERS = {
     v.set(1, 3, 18, "#fff7c8");
   },
 
-  agnes(v) {
-    // Fluffy cream wool lamb standing on a spring meadow mound
-    const WOOL = tex("#f7f2e6", 0.05);
-    const SKIN = "#ecd1bc";
-    const GRASS = tex("#4aa046", 0.09);
-
-    v.ovalDisc(0, 2, 0, 6, 4, GRASS);
-    v.set(-3, 0, 1, "#ffd84d"); // tiny daisy
-    v.set(4, 1, 1, "#ffffff");
-
-    // 4 little hooves/legs
-    for (const [lx, ly] of [[-2, 0], [2, 0], [-2, 4], [2, 4]]) {
-      v.box(lx, ly, 1, lx, ly, 3, "#493e36");
+  agnes() {
+    // Matches Shalone's Woolly Lamb (`sheep-a`) from hub/public/games/diorama/animals.js (scale 3)
+    const boxes = [];
+    for (const x of [-1.15, 1.15]) {
+      for (const z of [-1.5, 1.4]) {
+        boxes.push([0.65, 1.25, 0.65, x, 0.45, z, "#363840"]);
+        boxes.push([0.71, 0.45, 0.71, x, 0, z, "#1e1f24"]);
+      }
     }
-    // Fluffy rounded wool body
-    v.ellipsoid(0, 2, 5, 3.6, 3.6, 2.6, WOOL);
-    v.ball(-2, 4, 5, 1.2, "#ffffff");
-    // Head facing front-left
-    v.ellipsoid(0, -1, 7, 2.0, 2.0, 2.0, SKIN);
-    v.ellipsoid(0, 0, 9, 2.1, 1.6, 1.3, WOOL); // wool topknot
-    // Droopy ears & eyes
-    v.box(-3, -1, 7, -2, 0, 8, SKIN);
-    v.box(2, -1, 7, 3, 0, 8, SKIN);
-    v.set(-1, -3, 7, "#1e1612");
-    v.set(1, -3, 7, "#1e1612");
-    v.set(0, -3, 6, "#df9096");
+    boxes.push(
+      [3.6, 2.9, 4.6, 0, 1.7, 0, "#f5f1e6"],
+      [3.9, 2.2, 3.8, 0, 2.0, 0, "#fffaf0"],
+      [2.2, 1.2, 2.2, 0, 4.3, 1.6, "#fffaf0"],
+      [2.1, 2.0, 1.9, 0, 2.9, 2.2, "#363840"],
+      [1.4, 1.1, 0.9, 0, 2.9, 3.1, "#4c4e59"],
+      [1.2, 1.2, 0.9, 0, 3.2, -2.5, "#fffaf0"],
+    );
+    for (const sx of [-1, 1]) {
+      boxes.push([1.0, 0.65, 0.55, sx * 1.45, 3.8, 2.0, "#363840"]);
+      boxes.push([0.64, 0.58, 0.18, sx * 0.62, 3.81, 3.11, "#fffaf2"]);
+      boxes.push([0.36, 0.44, 0.25, sx * 0.62, 3.85, 3.16, "#14151a"]);
+    }
+    return rasterBoxes(boxes, { scale: 3 });
   },
 
   helena(v) {
@@ -705,26 +709,29 @@ const BUILDERS = {
   },
 
   // ── Stage 4: Western Church ──
-  francis(v) {
-    // Blue-and-russet songbird perched on a mossy woodland twig
-    const BLUE = tex("#3b82d6", 0.08);
-    const CHEST = tex("#e88644", 0.07);
-    const BARK = tex("#78502e", 0.09);
-
-    // Mossy branch
-    v.line([-6, 1, 2], [6, 1, 3], BARK, 2);
-    v.box(-5, 0, 4, -4, 1, 4, "#4fa846");
-    // Plump bird body, russet breast & blue wings
-    v.ellipsoid(0, 1, 6, 3.2, 3.0, 2.8, BLUE);
-    v.ellipsoid(0, -1, 5, 2.1, 1.6, 2.0, CHEST);
-    v.box(-1, 3, 7, 1, 6, 8, "#295ea3"); // swept tail
-    // Cute head, bright eye, yellow beak
-    v.ball(0, -2, 9, 2.0, BLUE);
-    v.set(-2, -2, 9, "#1c1816");
-    v.set(2, -2, 9, "#1c1816");
-    v.set(0, -4, 9, "#f5be35");
-    v.box(-1, -1, 3, -1, 0, 3, "#df9c34");
-    v.box(1, -1, 3, 1, 0, 3, "#df9c34");
+  francis() {
+    // Standalone blue-and-russet songbird (no branch), styled to match Angelio critters (`bird-b` / `bird-c`)
+    const boxes = [];
+    for (const sx of [-1, 1]) {
+      boxes.push([0.24, 0.75, 0.24, sx * 0.4, 0.1, 0, "#3b3530"]);
+      boxes.push([0.55, 0.2, 0.68, sx * 0.4, 0, 0.15, "#e09a34"]);
+    }
+    boxes.push(
+      [1.6, 1.25, 2.15, 0, 0.88, 0, "#3678c4"],
+      [1.45, 0.95, 1.2, 0, 0.85, 0.65, "#e47838"],
+      [1.2, 0.45, 1.1, 0, 0.65, -0.35, "#f4eee2"],
+      [1.64, 0.62, 2.1, 0, 1.56, -0.05, "#2b62a8"],
+      [1.22, 1.05, 1.18, 0, 1.92, 0.92, "#3678c4"],
+      [0.65, 0.52, 0.68, 0, 2.86, 0.72, "#4f97eb"],
+      [0.48, 0.36, 0.82, 0, 2.22, 1.76, "#f2b82a"],
+      [0.92, 0.42, 1.45, 0, 1.55, -1.52, "#24528f"],
+    );
+    for (const sx of [-1, 1]) {
+      boxes.push([0.34, 0.88, 1.8, sx * 0.92, 1.2, -0.1, "#24528f"]);
+      boxes.push([0.36, 0.34, 0.16, sx * 0.52, 2.48, 1.12, "#ffffff"]);
+      boxes.push([0.22, 0.24, 0.22, sx * 0.54, 2.5, 1.18, "#16171c"]);
+    }
+    return rasterBoxes(boxes, { scale: 4 });
   },
 
   benedict(v) {
@@ -825,28 +832,45 @@ const BUILDERS = {
   },
 
   catherine(v) {
-    // Arched cream-and-gold feather quill resting in a faceted cobalt-glass inkwell
-    const GLASS = tex("#245ab8", 0.08);
-    const GLASS_HI = "#7fb6ff";
-    const FEATH = tex("#f6efe0", 0.05);
-    const QUILL = "#d9a944";
+    // Sweeping arched calligraphy feather quill poised in a faceted dark-cobalt glass inkwell
+    const GLASS = tex("#1c4496", 0.08);
+    const GLASS_EDGE = "#10285c";
+    const GLASS_HI = "#88c6ff";
+    const PLUME = tex("#fbf4e4", 0.04);
+    const PLUME_SHADE = "#d8c3a0";
+    const SPINE = "#7d5324";
+    const GOLD_NIB = "#f2be38";
 
-    // Faceted inkwell bottle
-    v.cylinder(0, 1, 0, 4, 3.2, GLASS);
-    v.box(-2, -2, 1, -2, -2, 3, GLASS_HI);
-    v.cylinder(0, 1, 5, 6, 1.8, "#c9ced8"); // pewter collar
+    // Faceted cobalt inkwell (bottom-left at x=-4)
+    v.cylinder(-4, 1, 0, 3, 3.0, GLASS);
+    v.cylinder(-4, 1, 0, 0, 3.2, GLASS_EDGE);
+    v.box(-6, -2, 1, -6, -1, 2, GLASS_HI);
+    v.cylinder(-4, 1, 4, 5, 1.9, "#bcc6d4");
+    v.disc(-4, 1, 5, 1.2, "#121726"); // dark ink well
 
-    // Sweeping arched feather shaft + vanes rising up-right
-    for (let i = 0; i <= 12; i++) {
-      const x = Math.round(i * 0.65);
-      const z = 5 + i;
-      v.set(x, 1, z, QUILL);
-      if (i >= 3) {
-        const span = i < 9 ? 2 : 1;
-        v.box(x - span, 1, z, x + span, 2, z, i % 2 ? FEATH : "#fffaf2");
-        if (i === 7) v.set(x - 2, 0, z, "#e8d8b8"); // delicate barb notch
+    // Gold writing nib dipping into inkwell mouth
+    v.line([-4, 1, 4], [-2, 1, 6], GOLD_NIB, 1);
+    v.line([-2, 1, 6], [6, 1, 18], SPINE, 1);
+
+    // Wide sweeping arched feather vane with crisp sepia rim & notches
+    for (let i = 2; i <= 14; i++) {
+      const t = (i - 2) / 12;
+      const cx = -2 + Math.round(t * 8.5);
+      const cz = 6 + i;
+      const wLeft = i < 4 ? 1 : i < 11 ? 3 : i < 13 ? 2 : 1;
+      const wRight = i < 4 ? 1 : i < 12 ? 2 : 1;
+      for (let dx = -wLeft; dx <= wRight; dx++) {
+        // Two crisp feather barb notches for instant silhouette recognition
+        if ((i === 7 && dx <= -2) || (i === 11 && dx >= 2)) continue;
+        const rim = dx === -wLeft || dx === wRight || i === 14;
+        const col = rim ? PLUME_SHADE : dx === 0 ? SPINE : PLUME;
+        v.set(cx + dx, 1, cz, col);
+        if (Math.abs(dx) < wLeft && i < 13) v.set(cx + dx, 2, cz, PLUME);
       }
     }
+    // Tiny warm parchment scroll edge behind inkwell
+    v.box(0, 3, 0, 6, 4, 2, tex("#f5ebd2", 0.05));
+    v.set(6, 3, 1, "#c8262f");
   },
 
   // ── Stage 5: Modern Saints ──
@@ -1001,33 +1025,67 @@ const BUILDERS = {
 
   // ── Stage 6: Patron Saints ──
   george(v) {
-    // Charmingly fierce emerald dragon with gold belly plates, wings, horns & fire puff
-    const SCALE = tex("#2a8c4a", 0.09);
-    const BELLY = "#ecc448";
-    const WING = "#d96b27";
+    // Heroic emerald heraldic dragon with golden belly plates, swept bat wings, horns & tapered flame jet
+    const SCALE = tex("#218844", 0.08);
+    const DARK = "#14592a";
+    const BELLY = "#f0be38";
+    const SPIKE = "#9ee056";
+    const MEMB = tex("#d94c24", 0.08);
 
-    // Body & arched tail
-    v.ellipsoid(0, 2, 3, 3.2, 4.2, 2.5, SCALE);
-    v.ellipsoid(0, -1, 3, 1.8, 1.5, 1.8, BELLY);
-    v.line([0, 6, 3], [3, 9, 6], SCALE, 2);
-    v.set(4, 9, 7, "#ff882e");
-    // Feet
-    v.box(-3, -1, 0, -2, 1, 2, SCALE);
-    v.box(2, -1, 0, 3, 1, 2, SCALE);
-    // Dragon wings
+    // Muscular green chest/torso & golden belly ribs
+    v.ellipsoid(0, 2, 4, 3.0, 3.8, 3.0, SCALE);
+    v.ellipsoid(0, -1, 4, 1.9, 1.4, 2.2, BELLY);
+    v.box(-1, -2, 3, 1, -2, 3, "#cf8f1a");
+    v.box(-1, -2, 5, 1, -2, 5, "#cf8f1a");
+
+    // Four clawed legs & sweeping spiked tail behind (+Y)
+    v.box(-3, -1, 0, -2, 1, 3, SCALE);
+    v.box(2, -1, 0, 3, 1, 3, SCALE);
+    v.box(-3, 4, 0, -2, 6, 3, DARK);
+    v.box(2, 4, 0, 3, 6, 3, DARK);
+    v.set(-3, -2, 0, "#efe4c2");
+    v.set(3, -2, 0, "#efe4c2");
+
+    // Curled sinuous dragon tail
+    v.line([0, 5, 3], [2, 9, 4], SCALE, 2);
+    v.line([2, 9, 4], [4, 10, 7], DARK, 2);
+    v.set(4, 10, 8, SPIKE);
+    v.set(1, 7, 5, SPIKE);
+
+    // Arched S-curved neck & fierce horned snouted head
+    v.line([0, 0, 6], [0, -1, 10], SCALE, 2);
+    v.set(0, 1, 8, SPIKE);
+    v.set(0, 1, 10, SPIKE);
+    // Snouted head facing -Y
+    v.box(-2, -4, 9, 2, 1, 12, SCALE);
+    v.box(-1, -6, 9, 1, -4, 11, DARK);
+    v.set(-1, -6, 11, "#1a1816"); // nostril
+    v.set(1, -6, 11, "#1a1816");
+    // Eyes & sweeping golden horns
+    v.set(-2, -3, 11, "#fff266");
+    v.set(2, -3, 11, "#fff266");
+    v.line([-2, 0, 12], [-3, 2, 15], BELLY, 1);
+    v.line([2, 0, 12], [3, 2, 15], BELLY, 1);
+
+    // Sculpted bat-like swept dragon wings (dark emerald bone frame + crimson-orange membrane)
     for (const s of [-1, 1]) {
-      v.box(s * 3, 2, 5, s * 6, 4, 9, WING);
-      v.box(s * 4, 1, 8, s * 6, 2, 10, SCALE);
+      v.line([s * 2, 2, 6], [s * 7, 4, 12], DARK, 1);
+      v.line([s * 7, 4, 12], [s * 9, 5, 9], DARK, 1);
+      for (let i = 3; i <= 8; i++) {
+        const zTop = 6 + Math.round((i - 2) * 0.9);
+        const zBot = 4 + Math.round((i - 3) * 0.45);
+        for (let z = zBot; z <= zTop; z++) {
+          v.set(s * i, 3 + Math.floor((i - 3) / 2), z, z === zTop ? DARK : MEMB);
+        }
+      }
     }
-    // Dragon head, golden horns & flame puff
-    v.box(-2, -4, 6, 2, 0, 9, SCALE);
-    v.set(-2, -1, 10, BELLY);
-    v.set(2, -1, 10, BELLY);
-    v.set(-2, -3, 8, "#fff266");
-    v.set(2, -3, 8, "#fff266");
-    // Fire puff in front (-Y)
-    v.ball(0, -6, 7, 1.2, "#f2641d");
-    v.set(0, -8, 8, "#ffe347");
+
+    // Tapered 3-tone flame jet (-Y)
+    v.ball(0, -7, 10, 1.1, "#ffdb58");
+    v.line([0, -7, 10], [0, -10, 10], "#f57c20", 2);
+    v.set(0, -11, 11, "#d9341a");
+    v.set(-1, -9, 11, "#ffae2b");
+    v.set(1, -9, 9, "#ffae2b");
   },
 
   lawrence(v) {
@@ -1209,8 +1267,8 @@ export function buildSign(id) {
   const fn = BUILDERS[id];
   if (!fn) throw new Error(`Unknown sign voxel id: ${id}`);
   const grid = new VoxelGrid();
-  fn(grid);
-  const model = grid.toModel();
+  const res = fn(grid);
+  const model = res?.voxels ? res : grid.toModel();
   cache.set(id, model);
   return model;
 }
