@@ -109,6 +109,7 @@
 .demo-caption { margin: 0; min-height: 3.9em; font: 700 1.05rem/1.35 var(--font-display); text-align: center; max-width: 560px; }
 .demo-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; width: 100%; }
 .demo-controls .btn { min-height: 44px; }
+.demo-controls .btn[hidden] { display: none; } /* Pause hides once the walkthrough has played to its end */
 .demo-dots { display: inline-flex; gap: 6px; }
 .demo-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
 .demo-dots i.on { background: var(--accent); transform: scale(1.3); }
