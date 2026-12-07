@@ -9,7 +9,7 @@ import { speak, stop, unmark, whenQuiet } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
-import { showLesson } from "./kit/lesson.js";
+import { showLesson, AGAIN_BUTTON, wireAgain } from "./kit/lesson.js";
 import { pointTo } from "./kit/point.js";
 import { watchStuck, placeholderFor } from "./stuck.js";
 import { markTyped, markFreeWrite, editMarks, isSpot } from "./writing-marks.js";
@@ -113,6 +113,7 @@ function viewPlay(id) {
       <div class="play-top">
         <a class="icon-btn" href="#/" aria-label="Exit">✕</a>
         <div class="dots">${Array.from({ length: PER_LEVEL }, (_, k) => `<i data-dot="${k}"></i>`).join("")}</div>
+        ${AGAIN_BUTTON}
         <button class="icon-btn" data-read title="Say it again" aria-label="Say it again">💬</button>
         <button class="icon-btn" data-hint title="Hint" aria-label="Hint">💡</button>
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
@@ -135,11 +136,20 @@ function viewPlay(id) {
   app.querySelector("[data-read]").onclick = () => current && speak(current.say, { force: true });
   app.querySelector("[data-hint]").onclick = () => { if (!current) return; ctx.onHint?.(); tell(`💡 ${current.hint}`); };
 
+  const intro = { emoji: level.emoji, title: level.title, rule: level.teach, exampleHtml: level.example, voice: level.say };
+  // 📖 opens the "How it works" card again over the question; back, the question is said again (kit/lesson.js).
+  const again = wireAgain(app.querySelector("[data-intro-again]"), (box) => {
+    const shown = showLesson(box, intro, { again: true });
+    wireSayRow(box);
+    return shown;
+  }, { onBack: () => current && speak(current.say) });
+
   (async () => {
-    const lesson = showLesson(board, { emoji: level.emoji, title: level.title, rule: level.teach, exampleHtml: level.example, voice: level.say });
+    const lesson = showLesson(board, intro);
     wireSayRow(board); // tappable parts on a lesson card (Meet the Essay)
     await lesson;
     if (!alive) return;
+    again.on();
     const qs = makeLevel(level);
     for (let k = 0; k < qs.length && alive; k++) {
       app.querySelectorAll("[data-dot]").forEach((d) => d.classList.toggle("now", +d.dataset.dot === k));

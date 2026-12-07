@@ -15,7 +15,7 @@ import { sfx } from "./kit/sound.js";
 import * as S from "./kit/store.js";
 S.init("regroup:v1", { blocks: true }); // the shared kit's storage, with Regroup's own setting (and its saved progress)
 import { viewSense } from "./senseview.js";
-import { showLesson } from "./kit/lesson.js";
+import { showLesson, AGAIN_BUTTON, wireAgain, lessonAgain } from "./kit/lesson.js";
 import { introFor } from "./lessons.js";
 import { keepDockVisible } from "./kit/dock.js";
 import { SENSE_LEVELS, SENSE_GRADES, words, placeClass, placeInfo } from "./sense.js";
@@ -240,6 +240,7 @@ function playShell(stage, { watch = false } = {}) {
       <div class="play-top">
         <a class="icon-btn" href="#/" aria-label="Exit">✕</a>
         <div class="dots" aria-label="Progress">${watch ? `<span class="watch-tag">🎬 Watch how</span>` : Array.from({ length: countOf(stage) }, (_, k) => `<i data-dot="${k}"></i>`).join("")}</div>
+        ${watch ? "" : AGAIN_BUTTON}
         <button class="icon-btn toggle" data-blocks aria-pressed="true" title="Show blocks">🧱</button>
         <button class="icon-btn toggle" data-voice aria-pressed="${S.settings().readAloud}" title="Read aloud">🔊</button>
       </div>
@@ -292,11 +293,18 @@ function viewPlay(id) {
   if (!meet) S.rememberQuestions(stage.id, problems.map(itemKey), 25);
   let mistakes = 0, hints = 0;
 
+  // 📖 opens the "How it works" card again over the problem; back, its line is said again (kit/lesson.js).
+  const intro = introFor(stage);
+  const again = wireAgain(app.querySelector("[data-intro-again]"), intro && lessonAgain(intro), {
+    onBack: () => game?.lastSaid && speak(game.lastSaid),
+  });
+
   (async () => {
     // "How it works" card first (Listen / Skip / Start), like Grammar and Doubles.
     shell.els.bubble.querySelector(".say").textContent = "Here's how it works!";
-    await showLesson(shell.els.board, introFor(stage));
+    await showLesson(shell.els.board, intro);
     if (!alive) return;
+    again.on();
     const mark = (k, assisted) => {
       app.querySelector(`[data-dot="${k}"]`)?.classList.add(assisted ? "assisted" : "done"); // yellow if it took a mistake
       app.querySelectorAll("[data-dot]").forEach((d) => d.classList.toggle("now", +d.dataset.dot === k + 1));
