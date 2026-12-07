@@ -501,29 +501,45 @@ const BUILDERS = {
     v.set(1, 3, 18, "#fff7c8");
   },
 
-  agnes() {
-    // Matches Shalone's Woolly Lamb (`sheep-a`) from hub/public/games/diorama/animals.js (scale 3)
-    const boxes = [];
-    for (const x of [-1.15, 1.15]) {
-      for (const z of [-1.5, 1.4]) {
-        boxes.push([0.65, 1.25, 0.65, x, 0.45, z, "#363840"]);
-        boxes.push([0.71, 0.45, 0.71, x, 0, z, "#1e1f24"]);
-      }
+  agnes(v) {
+    // Irresistibly cute storybook baby lamb: cloud-soft fluffy wool, warm peach face, rosy cheeks & floppy ears
+    const WOOL = tex("#fffcf4", 0.03);
+    const WOOL_HI = "#ffffff";
+    const WOOL_SHADE = "#efe4d0";
+    const FACE = "#f7dcc2";
+    const EAR = "#ecc8aa";
+    const HOOF = "#6e5240";
+
+    // Dainty cocoa hooves neatly tucked underneath
+    for (const [lx, ly] of [[-2, 0], [2, 0], [-2, 4], [2, 4]]) {
+      v.box(lx, ly, 0, lx, ly, 1, HOOF);
     }
-    boxes.push(
-      [3.6, 2.9, 4.6, 0, 1.7, 0, "#f5f1e6"],
-      [3.9, 2.2, 3.8, 0, 2.0, 0, "#fffaf0"],
-      [2.2, 1.2, 2.2, 0, 4.3, 1.6, "#fffaf0"],
-      [2.1, 2.0, 1.9, 0, 2.9, 2.2, "#363840"],
-      [1.4, 1.1, 0.9, 0, 2.9, 3.1, "#4c4e59"],
-      [1.2, 1.2, 0.9, 0, 3.2, -2.5, "#fffaf0"],
-    );
+
+    // Fluffy cloud-like scalloped wool body + cotton tail
+    v.ellipsoid(0, 2, 4, 3.6, 3.8, 2.7, WOOL);
+    v.ellipsoid(0, 0, 5, 3.1, 2.5, 2.2, WOOL_HI);
+    v.ball(-3, 2, 4, 1.3, WOOL_SHADE);
+    v.ball(3, 2, 4, 1.3, WOOL_SHADE);
+    v.ball(0, 6, 4, 1.4, WOOL_HI);
+
+    // Sweet rounded baby face (soft warm peach)
+    v.ellipsoid(0, -3, 6, 2.3, 2.0, 2.1, FACE);
+    // Fluffy wool bangs/topknot & cheek tufts
+    v.ellipsoid(0, -2, 8, 2.6, 2.1, 1.5, WOOL_HI);
+    v.ball(-1, -4, 8, 1.1, WOOL_HI);
+    v.ball(1, -4, 8, 1.1, WOOL_HI);
+
+    // Floppy outward-tilted ears with soft pink inner lining
     for (const sx of [-1, 1]) {
-      boxes.push([1.0, 0.65, 0.55, sx * 1.45, 3.8, 2.0, "#363840"]);
-      boxes.push([0.64, 0.58, 0.18, sx * 0.62, 3.81, 3.11, "#fffaf2"]);
-      boxes.push([0.36, 0.44, 0.25, sx * 0.62, 3.85, 3.16, "#14151a"]);
+      v.box(sx * 3, -3, 6, sx * 4, -2, 7, EAR);
+      v.set(sx * 4, -3, 6, "#f5b0bb");
+      // Big glossy dark eyes + crisp white catchlight dot + rosy cheeks
+      v.box(sx * 1, -5, 6, sx * 1, -5, 7, "#1b1614");
+      v.set(sx * 1, -5, 7, "#ffffff");
+      v.set(sx * 2, -5, 5, "#f39da8");
     }
-    return rasterBoxes(boxes, { scale: 3 });
+    // Cute tiny pink button nose
+    v.set(0, -5, 5, "#e67c8e");
   },
 
   helena(v) {
@@ -1025,67 +1041,82 @@ const BUILDERS = {
 
   // ── Stage 6: Patron Saints ──
   george(v) {
-    // Heroic emerald heraldic dragon with golden belly plates, swept bat wings, horns & tapered flame jet
-    const SCALE = tex("#218844", 0.08);
-    const DARK = "#14592a";
-    const BELLY = "#f0be38";
-    const SPIKE = "#9ee056";
-    const MEMB = tex("#d94c24", 0.08);
+    // Fierce sinuous winged serpent ("flying snake") dragon — sleek S-coil, wide wyvern wings & horned fangs
+    const SCALE = tex("#166b38", 0.08);
+    const DARK = "#0d3d20";
+    const BELLY = "#e6a828";
+    const SPINE = "#e8d684";
+    const BONE = "#10301c";
+    const MEMB = tex("#b82c1c", 0.08);
 
-    // Muscular green chest/torso & golden belly ribs
-    v.ellipsoid(0, 2, 4, 3.0, 3.8, 3.0, SCALE);
-    v.ellipsoid(0, -1, 4, 1.9, 1.4, 2.2, BELLY);
-    v.box(-1, -2, 3, 1, -2, 3, "#cf8f1a");
-    v.box(-1, -2, 5, 1, -2, 5, "#cf8f1a");
+    // Sinuous S-curved serpentine spine from barbed tail up to cobra-arched neck
+    const pts = [
+      [0, 10, 1],
+      [-3, 8, 2],
+      [-4, 5, 3],
+      [-2, 2, 4],
+      [1, 0, 6],
+      [2, -1, 9],
+      [0, -2, 12],
+      [0, -4, 14],
+    ];
+    for (let s = 0; s < pts.length - 1; s++) {
+      const a = pts[s];
+      const b = pts[s + 1];
+      for (let i = 0; i <= 8; i++) {
+        const u = i / 8;
+        const t = (s + u) / (pts.length - 1);
+        const px = Math.round(a[0] + (b[0] - a[0]) * u);
+        const py = Math.round(a[1] + (b[1] - a[1]) * u);
+        const pz = Math.round(a[2] + (b[2] - a[2]) * u);
+        const rad = t < 0.18 ? 0.9 : t < 0.7 ? 1.7 : 1.3;
+        v.ball(px, py, pz, rad, t < 0.2 ? DARK : SCALE);
+        if (t > 0.22 && t < 0.88) {
+          v.set(px, py - Math.round(rad), pz, BELLY);
+        }
+        if ((i + s) % 2 === 0 && t > 0.08 && t < 0.92) {
+          v.set(px, py + 1, pz + Math.ceil(rad), SPINE);
+        }
+      }
+    }
+    // Forked barbed dragon tail tip
+    v.line([0, 10, 1], [2, 12, 3], DARK, 1);
+    v.set(3, 12, 4, SPINE);
+    v.set(1, 12, 2, MEMB);
 
-    // Four clawed legs & sweeping spiked tail behind (+Y)
-    v.box(-3, -1, 0, -2, 1, 3, SCALE);
-    v.box(2, -1, 0, 3, 1, 3, SCALE);
-    v.box(-3, 4, 0, -2, 6, 3, DARK);
-    v.box(2, 4, 0, 3, 6, 3, DARK);
-    v.set(-3, -2, 0, "#efe4c2");
-    v.set(3, -2, 0, "#efe4c2");
-
-    // Curled sinuous dragon tail
-    v.line([0, 5, 3], [2, 9, 4], SCALE, 2);
-    v.line([2, 9, 4], [4, 10, 7], DARK, 2);
-    v.set(4, 10, 8, SPIKE);
-    v.set(1, 7, 5, SPIKE);
-
-    // Arched S-curved neck & fierce horned snouted head
-    v.line([0, 0, 6], [0, -1, 10], SCALE, 2);
-    v.set(0, 1, 8, SPIKE);
-    v.set(0, 1, 10, SPIKE);
-    // Snouted head facing -Y
-    v.box(-2, -4, 9, 2, 1, 12, SCALE);
-    v.box(-1, -6, 9, 1, -4, 11, DARK);
-    v.set(-1, -6, 11, "#1a1816"); // nostril
-    v.set(1, -6, 11, "#1a1816");
-    // Eyes & sweeping golden horns
-    v.set(-2, -3, 11, "#fff266");
-    v.set(2, -3, 11, "#fff266");
-    v.line([-2, 0, 12], [-3, 2, 15], BELLY, 1);
-    v.line([2, 0, 12], [3, 2, 15], BELLY, 1);
-
-    // Sculpted bat-like swept dragon wings (dark emerald bone frame + crimson-orange membrane)
-    for (const s of [-1, 1]) {
-      v.line([s * 2, 2, 6], [s * 7, 4, 12], DARK, 1);
-      v.line([s * 7, 4, 12], [s * 9, 5, 9], DARK, 1);
-      for (let i = 3; i <= 8; i++) {
-        const zTop = 6 + Math.round((i - 2) * 0.9);
-        const zBot = 4 + Math.round((i - 3) * 0.45);
+    // Wide sweeping jagged wyvern wings (dark bone arms + crimson webbed membranes)
+    for (const sx of [-1, 1]) {
+      v.line([sx * 1, 0, 7], [sx * 7, 2, 15], BONE, 1);
+      v.line([sx * 7, 2, 15], [sx * 10, 4, 11], BONE, 1);
+      v.line([sx * 1, 0, 7], [sx * 6, 3, 10], BONE, 1);
+      for (let i = 2; i <= 9; i++) {
+        const zTop = i <= 7 ? 7 + Math.round((i - 1) * 1.3) : 15 - Math.round((i - 7) * 1.4);
+        const zBot = 6 + Math.round((i - 2) * 0.4) + (i % 3 === 0 ? -1 : 0);
+        const yWing = 1 + Math.floor((i - 1) / 2);
         for (let z = zBot; z <= zTop; z++) {
-          v.set(s * i, 3 + Math.floor((i - 3) / 2), z, z === zTop ? DARK : MEMB);
+          v.set(sx * i, yWing, z, z === zTop ? BONE : MEMB);
         }
       }
     }
 
-    // Tapered 3-tone flame jet (-Y)
-    v.ball(0, -7, 10, 1.1, "#ffdb58");
-    v.line([0, -7, 10], [0, -10, 10], "#f57c20", 2);
-    v.set(0, -11, 11, "#d9341a");
-    v.set(-1, -9, 11, "#ffae2b");
-    v.set(1, -9, 9, "#ffae2b");
+    // Fierce narrow angular serpent-dragon head, swept bone horns, open fanged jaw & slit yellow eyes
+    v.box(-1, -8, 14, 1, -4, 15, SCALE);
+    v.box(-1, -9, 14, 1, -8, 15, DARK);
+    v.box(-1, -8, 12, 1, -5, 13, DARK); // lower jaw
+    // Sharp white fangs & bright slit yellow eyes
+    v.set(-1, -8, 13, "#f7f5ed");
+    v.set(1, -8, 13, "#f7f5ed");
+    v.set(-2, -6, 15, "#ffea38");
+    v.set(2, -6, 15, "#ffea38");
+    // Swept-back fierce bone horns
+    v.line([-1, -4, 16], [-3, 0, 19], "#ead89e", 1);
+    v.line([1, -4, 16], [3, 0, 19], "#ead89e", 1);
+
+    // Tapered jet of dragon fire (-Y)
+    v.line([0, -9, 13], [0, -13, 14], "#ff6e1c", 1);
+    v.set(0, -10, 14, "#ffea58");
+    v.set(-1, -12, 14, "#e63618");
+    v.set(0, -14, 15, "#ff3a14");
   },
 
   lawrence(v) {
@@ -1222,7 +1253,7 @@ export const SIGN_CATALOG = [
   { id: "clement", stage: "early", saint: "St. Clement", symbol: "⚓", label: "Anchor", clue: "Hope Anchor", cardBg: "#e3effa", defaultDivisor: 4.5, note: "Forged iron anchor with gold ring & rope" },
   { id: "ignatius", stage: "early", saint: "St. Ignatius", symbol: "🦁", label: "Lion", clue: "Brave Lion", cardBg: "#fdf3dc", defaultDivisor: 4.5, note: "Golden-maned lion on sandstone plinth" },
   { id: "perpetua", stage: "early", saint: "St. Perpetua", symbol: "🪜", label: "Ladder", clue: "Heavenly Ladder", cardBg: "#f9ebff", defaultDivisor: 4.5, note: "Golden ladder rising out of clouds" },
-  { id: "agnes", stage: "early", saint: "St. Agnes", symbol: "🐑", label: "Lamb", clue: "Little Lamb", cardBg: "#eaf7ee", defaultDivisor: 4.5, note: "Fluffy wool lamb on daisy meadow" },
+  { id: "agnes", stage: "early", saint: "St. Agnes", symbol: "🐑", label: "Lamb", clue: "Little Lamb", cardBg: "#eaf7ee", defaultDivisor: 4.5, note: "Cute storybook baby lamb with rosy cheeks & fluffy wool" },
   { id: "helena", stage: "early", saint: "St. Helena", symbol: "✝️", label: "Cross", clue: "The True Cross", cardBg: "#f4eefc", defaultDivisor: 4.5, note: "Cedar True Cross with golden halo trim" },
 
   // Stage 3: Eastern Church
@@ -1234,7 +1265,7 @@ export const SIGN_CATALOG = [
   { id: "paraskevi", stage: "eastern", saint: "St. Paraskevi", symbol: "🪔", label: "Lamp", clue: "Light of Faith", cardBg: "#fff1e4", defaultDivisor: 4.5, note: "Ornate brass oil lamp with bright flame" },
 
   // Stage 4: Western Church
-  { id: "francis", stage: "western", saint: "St. Francis", symbol: "🐦", label: "Songbird", clue: "Friend of Birds", cardBg: "#f3ede2", defaultDivisor: 4.5, note: "Blue-and-russet songbird on mossy twig" },
+  { id: "francis", stage: "western", saint: "St. Francis", symbol: "🐦", label: "Songbird", clue: "Friend of Birds", cardBg: "#f3ede2", defaultDivisor: 4.5, note: "Standalone blue-and-russet songbird (no branch)" },
   { id: "benedict", stage: "western", saint: "St. Benedict", symbol: "🔔", label: "Bell", clue: "Prayer and Work", cardBg: "#e9ecf2", defaultDivisor: 4.5, note: "Burnished bronze abbey bell on oak yoke" },
   { id: "patrick", stage: "western", saint: "St. Patrick", symbol: "☘️", label: "Shamrock", clue: "Three-Leaf Clover", cardBg: "#e5f6ea", defaultDivisor: 4.5, note: "Three-leaf emerald shamrock" },
   { id: "clare", stage: "western", saint: "St. Clare", symbol: "☀️", label: "Monstrance", clue: "Light in the Convent", cardBg: "#fff8df", defaultDivisor: 4.5, note: "Gold sunburst monstrance with white Host" },
@@ -1250,7 +1281,7 @@ export const SIGN_CATALOG = [
   { id: "bakhita", stage: "modern", saint: "St. Josephine Bakhita", symbol: "⛓️", label: "Broken Chains", clue: "Free at Last", cardBg: "#f2effb", defaultDivisor: 4.5, note: "Snapped iron shackle chain & golden spark" },
 
   // Stage 6: Patron Saints
-  { id: "george", stage: "patrons", saint: "St. George", symbol: "🐉", label: "Dragon", clue: "Brave Knight", cardBg: "#e7f5eb", defaultDivisor: 4.5, note: "Emerald dragon with gold belly & fire puff" },
+  { id: "george", stage: "patrons", saint: "St. George", symbol: "🐉", label: "Dragon", clue: "Brave Knight", cardBg: "#e7f5eb", defaultDivisor: 4.5, note: "Fierce flying-snake emerald wyvern dragon with wings & fire" },
   { id: "lawrence", stage: "patrons", saint: "St. Lawrence", symbol: "🍳", label: "Griddle", clue: "Patron of Cooks", cardBg: "#fff1de", defaultDivisor: 4.5, note: "Cast-iron gridiron over warm glowing coals" },
   { id: "anthony", stage: "patrons", saint: "St. Anthony", symbol: "🔍", label: "Lost & Found", clue: "Helps Us Find", cardBg: "#f4ece2", defaultDivisor: 4.5, note: "Brass magnifying glass with sky-blue lens" },
   { id: "cecilia", stage: "patrons", saint: "St. Cecilia", symbol: "🎵", label: "Music", clue: "Patron of Music", cardBg: "#fbeaf6", defaultDivisor: 4.5, note: "Golden Celtic harp with strings & music note" },

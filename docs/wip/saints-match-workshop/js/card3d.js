@@ -324,8 +324,17 @@ function getBackMaps(designKey) {
 
 const frontCache = new Map();
 
-function buildFrontMaps(item, { artMode, thumbImg, designKey, stateKey }) {
-  const key = `${item.id}:${artMode}:${designKey}:${stateKey}:${thumbImg ? 1 : 0}`;
+function darkenColor(hex, factor, slateBlend = 0.25) {
+  const clean = (hex || "#e8dec8").replace("#", "");
+  const n = parseInt(clean.length === 3 ? clean.replace(/(.)/g, "$1$1") : clean, 16) || 0xe8dec8;
+  const r = Math.round((((n >> 16) & 255) * factor) * (1 - slateBlend) + 46 * slateBlend);
+  const g = Math.round((((n >> 8) & 255) * factor) * (1 - slateBlend) + 60 * slateBlend);
+  const b = Math.round(((n & 255) * factor) * (1 - slateBlend) + 90 * slateBlend);
+  return `rgb(${r},${g},${b})`;
+}
+
+function buildFrontMaps(item, { artMode, thumbImg, designKey, stateKey, showLabels = true }) {
+  const key = `${item.id}:${artMode}:${designKey}:${stateKey}:${showLabels ? 1 : 0}:${thumbImg ? 1 : 0}`;
   if (frontCache.has(key)) return frontCache.get(key);
 
   const baseCan = document.createElement("canvas");
@@ -351,18 +360,18 @@ function buildFrontMaps(item, { artMode, thumbImg, designKey, stateKey }) {
   // Base card field
   if (designKey === "silver") {
     const bg = ctx.createLinearGradient(0, 0, TW, TH);
-    bg.addColorStop(0, "#eef3f8");
-    bg.addColorStop(0.5, item.cardBg || "#e7edf5");
-    bg.addColorStop(1, "#cfd9e6");
+    bg.addColorStop(0, "#cad4e0");
+    bg.addColorStop(0.5, "#aebbd0");
+    bg.addColorStop(1, "#8e9eb3");
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, TW, TH);
     for (let y = 0; y < TH; y += 2) {
-      ctx.fillStyle = y % 4 === 0 ? "rgba(255,255,255,0.08)" : "rgba(40,56,78,0.04)";
+      ctx.fillStyle = y % 4 === 0 ? "rgba(255,255,255,0.08)" : "rgba(28,40,58,0.06)";
       ctx.fillRect(0, y, TW, 1);
       rctx.fillStyle = `rgb(30,${96 + ((y * 31) % 60)},0)`;
       rctx.fillRect(0, y, TW, 1);
     }
-    ctx.strokeStyle = "#bcc9d8";
+    ctx.strokeStyle = "#e2ebf4";
     ctx.lineWidth = 22;
     roundRectPath(ctx, 11, 11, TW - 22, TH - 22, 24);
     ctx.stroke();
@@ -451,40 +460,86 @@ function buildFrontMaps(item, { artMode, thumbImg, designKey, stateKey }) {
     ctx.stroke();
   }
 
-  // Paint centered artwork (3D Voxel PNG or Emoji) & mark R channel in mask!
+  // Harmonious contrast medallion behind artwork so light items (Shell, Lamb, Sword, Dove) never blend into cream/pastel
+  const medCy = showLabels ? 248 : 304;
+  const medR = showLabels ? 168 : 196;
+  const medColor = darkenColor(item.cardBg || "#e6dec8", 0.72, 0.28);
+  const medEdge = darkenColor(item.cardBg || "#e6dec8", 0.88, 0.14);
+  const mg = ctx.createRadialGradient(TW / 2, medCy, medR * 0.15, TW / 2, medCy, medR);
+  mg.addColorStop(0, medColor);
+  mg.addColorStop(0.68, medEdge);
+  mg.addColorStop(1, "rgba(255,255,255,0)");
+  ctx.fillStyle = mg;
+  ctx.beginPath();
+  ctx.arc(TW / 2, medCy, medR, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = "rgba(44, 52, 74, 0.16)";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(TW / 2, medCy, medR * 0.78, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Render artwork + optional text onto a transparent temporary canvas so we can build a pixel-accurate silhouette mask
+  const artCan = document.createElement("canvas");
+  artCan.width = TW;
+  artCan.height = TH;
+  const actx = artCan.getContext("2d");
+
   if (artMode === "voxel" && thumbImg && thumbImg.complete && thumbImg.naturalWidth > 0) {
-    const s = 344;
+    const s = showLabels ? 338 : 408;
     const ax = (TW - s) / 2;
-    const ay = 58;
-    ctx.drawImage(thumbImg, ax, ay, s, s);
-    mctx.fillStyle = "rgb(255,0,0)";
-    mctx.fillRect(ax + 10, ay + 8, s - 20, s - 16);
+    const ay = showLabels ? 62 : 100;
+    actx.drawImage(thumbImg, ax, ay, s, s);
   } else {
-    ctx.font = '196px "Apple Color Emoji", "Segoe UI Emoji", system-ui, sans-serif';
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(item.symbol, TW / 2, 245);
-    mctx.fillStyle = "rgba(255,0,0,0.9)";
-    mctx.beginPath();
-    mctx.arc(TW / 2, 245, 112, 0, Math.PI * 2);
-    mctx.fill();
+    actx.font = `${showLabels ? 196 : 238}px "Apple Color Emoji", "Segoe UI Emoji", system-ui, sans-serif`;
+    actx.textAlign = "center";
+    actx.textBaseline = "middle";
+    actx.fillText(item.symbol, TW / 2, showLabels ? 248 : 308);
   }
 
-  // Bold label & top-right Sign/✨ badge
-  ctx.fillStyle = "#261f14";
-  ctx.font = '800 56px system-ui, -apple-system, "Segoe UI", sans-serif';
-  ctx.textAlign = "center";
-  ctx.textBaseline = "alphabetic";
-  ctx.fillText(item.label, TW / 2, TH - 68);
+  if (showLabels) {
+    actx.fillStyle = "#1f1810";
+    actx.font = '800 54px system-ui, -apple-system, "Segoe UI", sans-serif';
+    actx.textAlign = "center";
+    actx.textBaseline = "alphabetic";
+    actx.fillText(item.label, TW / 2, TH - 64);
+  }
 
-  mctx.fillStyle = "rgb(255,0,0)";
-  mctx.fillRect(90, TH - 126, TW - 180, 74);
+  const badge = stateKey === "golden" ? "✨" : showLabels ? "Sign" : "";
+  if (badge) {
+    actx.fillStyle = "rgba(30,24,18,0.78)";
+    actx.font = '800 32px system-ui, -apple-system, "Segoe UI", sans-serif';
+    actx.textAlign = "right";
+    actx.textBaseline = "alphabetic";
+    actx.fillText(badge, TW - (designKey === "glass" ? 54 : 36), designKey === "glass" ? 78 : 56);
+  }
 
-  const badge = stateKey === "golden" ? "✨" : "Sign";
-  ctx.fillStyle = "rgba(38,31,20,0.72)";
-  ctx.font = '800 32px system-ui, -apple-system, "Segoe UI", sans-serif';
-  ctx.textAlign = "right";
-  ctx.fillText(badge, TW - (designKey === "glass" ? 54 : 36), designKey === "glass" ? 78 : 56);
+  // Stamp artCan onto baseCan with crisp contact drop-shadow for readability
+  ctx.save();
+  ctx.shadowColor = "rgba(18, 14, 10, 0.36)";
+  ctx.shadowBlur = 16;
+  ctx.shadowOffsetX = 0;
+  ctx.shadowOffsetY = 6;
+  ctx.drawImage(artCan, 0, 0);
+  ctx.restore();
+
+  // Build exact silhouette mask in R channel (no boxy rectangular cutout on foil!)
+  const silCan = document.createElement("canvas");
+  silCan.width = TW;
+  silCan.height = TH;
+  const sctx = silCan.getContext("2d");
+  sctx.drawImage(artCan, 0, 0);
+  sctx.globalCompositeOperation = "source-in";
+  sctx.fillStyle = "#ff0000";
+  sctx.fillRect(0, 0, TW, TH);
+
+  mctx.save();
+  mctx.globalCompositeOperation = "lighter";
+  mctx.shadowColor = "#ff0000";
+  mctx.shadowBlur = 6;
+  mctx.drawImage(silCan, 0, 0);
+  mctx.restore();
 
   const baseTex = new THREE.CanvasTexture(baseCan);
   const relTex = new THREE.CanvasTexture(relCan);
@@ -558,12 +613,13 @@ const HOLO_FRAG = `
     float glint = pow(max(0.0, sin(rnd * 24.0 + tiltBias * 6.5 + uTime * 1.2)), 14.0) * step(0.62, rnd);
 
     float spec = pow(max(dot(N, H), 0.0), 28.0);
-    float artProtect = uIsFront > 0.5 ? (1.0 - mask.r * 0.72) : 1.0;
+    float sil = smoothstep(0.08, 0.45, mask.r);
+    float artProtect = uIsFront > 0.5 ? (1.0 - sil) : 1.0;
 
-    float holoAmt = (0.36 + 0.38 * fresnel + 0.35 * spec) * artProtect;
-    vec3 col = mix(base.rgb, base.rgb * (0.65 + prism * 1.25) + prism * 0.24, holoAmt);
-    col += prism * glint * 0.65 * artProtect;
-    col += vec3(1.0, 0.99, 0.96) * spec * (0.42 + 0.35 * (1.0 - mask.r * uIsFront));
+    float holoAmt = (uIsFront > 0.5 ? (0.18 + 0.24 * fresnel + 0.14 * spec) : (0.36 + 0.38 * fresnel + 0.35 * spec)) * artProtect;
+    vec3 col = mix(base.rgb, base.rgb * (0.68 + prism * 1.18) + prism * 0.22, holoAmt);
+    col += prism * glint * (uIsFront > 0.5 ? 0.44 : 0.65) * artProtect;
+    col += vec3(1.0, 0.99, 0.96) * spec * (uIsFront > 0.5 ? (0.04 + 0.22 * artProtect) : 0.62);
     gl_FragColor = vec4(col, 1.0);
   }
 `;
@@ -611,7 +667,7 @@ const SILVER_FRAG = `
     float band1 = smoothstep(0.05, 0.92, cos(envCoord * 3.14159));
     float band2 = pow(max(0.0, cos(envCoord * 5.2 + 0.9)), 8.0);
     vec3 envCol = mix(vec3(0.36, 0.42, 0.50), vec3(0.95, 0.97, 1.0), band1);
-    envCol += vec3(1.0) * band2 * 0.95;
+    envCol += vec3(1.0) * band2 * (uIsFront > 0.5 ? 0.48 : 0.95);
 
     // Sharp anisotropic key specular sweep
     vec3 H = normalize(L + V);
@@ -619,14 +675,15 @@ const SILVER_FRAG = `
     float razorSpec = pow(max(dot(N, H), 0.0), 48.0);
     float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.0);
 
-    float metalMask = uIsFront > 0.5 ? (1.0 - mask.r * 0.88) : 1.0;
-    vec3 foil = mix(base.rgb * 0.58 + envCol * 0.52, envCol, 0.38);
-    foil += vec3(0.92, 0.96, 1.0) * aniso * 0.65;
-    foil += vec3(1.0) * razorSpec * 0.9;
-    foil += vec3(0.88, 0.94, 1.0) * fresnel * 0.32;
+    float sil = smoothstep(0.08, 0.45, mask.r);
+    float metalMask = uIsFront > 0.5 ? (1.0 - sil) : 1.0;
+    vec3 foil = mix(base.rgb * 0.58 + envCol * 0.50, envCol, uIsFront > 0.5 ? 0.26 : 0.38);
+    foil += vec3(0.92, 0.96, 1.0) * aniso * (uIsFront > 0.5 ? 0.35 : 0.65);
+    foil += vec3(1.0) * razorSpec * (uIsFront > 0.5 ? 0.34 : 0.9);
+    foil += vec3(0.88, 0.94, 1.0) * fresnel * (uIsFront > 0.5 ? 0.22 : 0.32);
 
-    // Ink / artwork printed on metallic card keeps matte clarity with subtle sheen
-    vec3 inkCol = base.rgb * (0.94 + 0.08 * max(dot(N, L), 0.0)) + vec3(0.06) * razorSpec;
+    // Ink / artwork printed on metallic card keeps matte clarity without glaring washout
+    vec3 inkCol = base.rgb * (0.95 + 0.06 * max(dot(N, L), 0.0)) + vec3(0.025) * razorSpec;
     vec3 col = mix(inkCol, foil, metalMask);
     gl_FragColor = vec4(col, 1.0);
   }
@@ -804,8 +861,8 @@ export class CardStage3D {
     if (designKey === "classic") {
       return new THREE.MeshStandardMaterial({
         map: maps.baseTex,
-        roughness: 0.55,
-        metalness: 0.05,
+        roughness: isFront ? 0.84 : 0.58,
+        metalness: isFront ? 0.02 : 0.05,
       });
     }
     const frag = designKey === "holo" ? HOLO_FRAG : designKey === "silver" ? SILVER_FRAG : GLASS_FRAG;
@@ -825,7 +882,7 @@ export class CardStage3D {
   }
 
   /** Create or update a 3D card bound to DOM element `el`. */
-  mountCard(key, el, item, { designKey, artMode, faceUp = true, stateKey = "", maxTilt = 12, freeOrbit = false }) {
+  mountCard(key, el, item, { designKey, artMode, faceUp = true, stateKey = "", maxTilt = 12, freeOrbit = false, showLabels = true }) {
     const geos = getGeos();
     let entry = this.slots.get(key);
     if (!entry) {
@@ -875,10 +932,10 @@ export class CardStage3D {
     entry.lastFaceUpProp = faceUp;
 
     const thumbImg = this.images.get(item.id) || null;
-    const spec = `${item.id}:${designKey}:${artMode}:${stateKey}:${thumbImg ? 1 : 0}`;
+    const spec = `${item.id}:${designKey}:${artMode}:${stateKey}:${showLabels ? 1 : 0}:${thumbImg ? 1 : 0}`;
     if (entry.spec !== spec) {
       entry.spec = spec;
-      const frontMaps = buildFrontMaps(item, { artMode, thumbImg, designKey, stateKey });
+      const frontMaps = buildFrontMaps(item, { artMode, thumbImg, designKey, stateKey, showLabels });
       const backMaps = getBackMaps(designKey);
 
       entry.rimMesh.material.dispose();

@@ -56,6 +56,13 @@ h3 { margin: 0; font-size: 1.25rem; color: var(--navy); }
   box-shadow: 0 3px 0 rgb(0 0 0 / .08), 0 8px 22px rgb(38 31 20 / .07);
 }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
 /* Segmented Art Toggle */
 .seg {
   display: inline-flex;

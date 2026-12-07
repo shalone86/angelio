@@ -19,6 +19,10 @@
         <button type="button" class="seg-btn active" data-art="voxel">3D Voxel</button>
         <button type="button" class="seg-btn" data-art="emoji">Emoji</button>
       </div>
+      <div class="seg" role="group" aria-label="Card words">
+        <button type="button" class="seg-btn active" data-labels="on">Words: On</button>
+        <button type="button" class="seg-btn" data-labels="off">Symbol Only</button>
+      </div>
     </div>
   </header>
 
@@ -49,13 +53,13 @@
     <div class="hero-lab-head">
       <div>
         <h2>Live Three.js Card Lab <span class="badge-tag earn">Real WebGL Shaders</span></h2>
-        <p class="design-note" id="hero-design-desc">Leaded cathedral glass back with moving warm backlight + glossy wave reflections, framing a clean bright front window.</p>
+        <p class="design-note" id="hero-design-desc">Anisotropic brushed pewter/chrome foil with 3D embossed filigree border &amp; medallion.</p>
       </div>
       <div class="stage-pills" role="group" aria-label="Pick hero card design">
         <button type="button" class="pill" data-hero-design="classic">Classic</button>
         <button type="button" class="pill" data-hero-design="holo">Holographic</button>
-        <button type="button" class="pill" data-hero-design="silver">Silver Foil</button>
-        <button type="button" class="pill active" data-hero-design="glass">Stained Glass</button>
+        <button type="button" class="pill active" data-hero-design="silver">Silver Foil</button>
+        <button type="button" class="pill" data-hero-design="glass">Stained Glass</button>
       </div>
     </div>
     <div class="hero-stage-pair">
@@ -111,7 +115,7 @@
     <div class="workshop-top">
       <div>
         <h2>36 Voxel Sign Designs</h2>
-        <p class="lead">Updated Keys, Lamb (your <code>sheep-a</code>), Songbird (no branch), Quill, and Dragon — click any item to spin in 3D or export <code>.vox</code>.</p>
+        <p class="lead">Reworked Lamb (cute baby lamb), Dragon (flying snake wyvern), Keys, Songbird (no branch), and Quill — click any item to spin in 3D or export <code>.vox</code>.</p>
       </div>
       <div class="stage-pills" id="catalog-filters" role="group" aria-label="Filter sign catalog">
         <button type="button" class="pill active" data-filter="all">All (36)</button>
@@ -152,8 +156,8 @@
             <select id="compare-design" aria-label="Card style for side-by-side comparison">
               <option value="classic">Classic</option>
               <option value="holo">Holographic</option>
-              <option value="silver">Silver Foil</option>
-              <option value="glass" selected>Stained Glass</option>
+              <option value="silver" selected>Silver Foil</option>
+              <option value="glass">Stained Glass</option>
             </select>
           </div>
           <div class="compare-cards" id="compare-cards"></div>

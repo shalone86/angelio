@@ -14,11 +14,12 @@ const HERO_DESCS = {
 
 const state = {
   artMode: "voxel", // 'voxel' | 'emoji'
+  showLabels: true,
   previewStage: "apostles",
-  heroDesign: "glass",
+  heroDesign: "silver",
   catalogFilter: "all",
-  selectedId: "george",
-  compareDesign: "glass",
+  selectedId: "james",
+  compareDesign: "silver",
   autoSpin: true,
   darkBg: false,
 };
@@ -224,12 +225,14 @@ function syncHeroCards() {
   cardStage.mountCard("hero-back", backSlot, heroItem, {
     designKey: state.heroDesign,
     artMode: state.artMode,
+    showLabels: state.showLabels,
     faceUp: false,
     maxTilt: 22,
   });
   cardStage.mountCard("hero-front", frontSlot, heroItem, {
     designKey: state.heroDesign,
     artMode: state.artMode,
+    showLabels: state.showLabels,
     faceUp: true,
     maxTilt: 22,
   });
@@ -255,6 +258,7 @@ function renderDesignRows() {
       cardStage.mountCard(slotKey, el, picks[idx], {
         designKey,
         artMode: state.artMode,
+        showLabels: state.showLabels,
         faceUp: st.faceUp,
         stateKey: st.stateKey,
         maxTilt: designKey === "classic" ? 0 : 14,
@@ -281,12 +285,14 @@ function renderCompareCards() {
   cardStage.mountCard("cmp:voxel", document.getElementById("cmp-voxel-slot"), item, {
     designKey: state.compareDesign,
     artMode: "voxel",
+    showLabels: state.showLabels,
     faceUp: true,
     maxTilt: 15,
   });
   cardStage.mountCard("cmp:emoji", document.getElementById("cmp-emoji-slot"), item, {
     designKey: state.compareDesign,
     artMode: "emoji",
+    showLabels: state.showLabels,
     faceUp: true,
     maxTilt: 15,
   });
@@ -357,6 +363,16 @@ document.querySelectorAll("[data-art]").forEach((btn) => {
     document.querySelectorAll("[data-art]").forEach((b) => b.classList.toggle("active", b === btn));
     syncHeroCards();
     renderDesignRows();
+  });
+});
+
+document.querySelectorAll("[data-labels]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    state.showLabels = btn.dataset.labels === "on";
+    document.querySelectorAll("[data-labels]").forEach((b) => b.classList.toggle("active", b === btn));
+    syncHeroCards();
+    renderDesignRows();
+    renderCompareCards();
   });
 });
 
