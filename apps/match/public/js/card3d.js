@@ -717,7 +717,7 @@ export class CardStage3D {
 
     // Harmonious contrast medallion behind sign art (saint portraits already have their own 3D glow halo)
     if (card.kind !== "saint") {
-      const medCy = 246, medR = 166;
+      const medCy = 304, medR = 196;
       const isLightPaper = designKey === "classic" || designKey === "glass";
       const medColor = isLightPaper
         ? darkenColor(s.cardBg || "#e6dec8", 0.80, 0.14)
@@ -735,31 +735,33 @@ export class CardStage3D {
       ctx.beginPath(); ctx.arc(W / 2, medCy, medR * 0.78, 0, Math.PI * 2); ctx.stroke();
     }
 
-    // Draw art + label into transparent scratch canvas at scaled pixel space for exact silhouette mask
+    // Draw art (+ saint name on Saint cards; Sign cards are symbol-only) into transparent scratch canvas for exact silhouette mask
     const artCan = document.createElement("canvas");
     artCan.width = TW; artCan.height = TH;
     const actx = artCan.getContext("2d");
     actx.save(); actx.scale(sx, sx);
 
     if (artImg) {
-      const size = card.kind === "saint" ? 356 : 336;
+      const size = card.kind === "saint" ? 356 : 408;
       const ax = (W - size) / 2;
-      const ay = card.kind === "saint" ? 48 : 60;
+      const ay = card.kind === "saint" ? 48 : 100;
       actx.drawImage(artImg, ax, ay, size, size);
     } else {
-      actx.font = '196px "Apple Color Emoji", "Segoe UI Emoji", system-ui, sans-serif';
+      actx.font = `${card.kind === "saint" ? 196 : 238}px "Apple Color Emoji", "Segoe UI Emoji", system-ui, sans-serif`;
       actx.textAlign = "center";
       actx.textBaseline = "middle";
-      actx.fillText(s.symbol, W / 2, 246);
+      actx.fillText(s.symbol, W / 2, card.kind === "saint" ? 246 : 308);
     }
 
-    actx.fillStyle = "#1f1810";
-    actx.font = '800 52px system-ui, -apple-system, "Segoe UI", sans-serif';
-    actx.textAlign = "center";
-    actx.textBaseline = "alphabetic";
-    actx.fillText(card.kind === "saint" ? s.short : s.symbolLabel, W / 2, H - 62);
+    if (card.kind === "saint") {
+      actx.fillStyle = "#1f1810";
+      actx.font = '800 52px system-ui, -apple-system, "Segoe UI", sans-serif';
+      actx.textAlign = "center";
+      actx.textBaseline = "alphabetic";
+      actx.fillText(s.short, W / 2, H - 62);
+    }
 
-    const badge = card.golden ? "✨" : card.kind === "saint" ? "" : "Sign";
+    const badge = card.golden ? "✨" : "";
     if (badge) {
       actx.fillStyle = "rgba(30,24,18,0.78)";
       actx.font = '800 32px system-ui, -apple-system, "Segoe UI", sans-serif';

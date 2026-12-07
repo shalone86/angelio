@@ -56,3 +56,15 @@ test("sw.js precaches designs.js, sign-voxels.js, and card3d.js", () => {
     assert.ok(sw.includes(`"${file}"`), `sw.js missing ${file}`);
   }
 });
+
+test("sign cards are symbol-only (no word label or Sign badge) while saint cards keep their names and speech keeps clues", () => {
+  const board = fs.readFileSync(new URL("../public/js/board.js", import.meta.url), "utf8");
+  const card3d = fs.readFileSync(new URL("../public/js/card3d.js", import.meta.url), "utf8");
+  assert.match(board, /cardSpeech = \(card, s\) => \(card\.kind === "saint" \? s\.name : `\$\{s\.symbolLabel\}! \$\{s\.clue\}`\)/);
+  assert.match(board, /mcard-face mcard-front\$\{c\.kind !== "saint" \? " sign-only" : ""\}/);
+  assert.doesNotMatch(board, />\$\{esc\(s\.symbolLabel\)\}<\/span>/);
+  assert.doesNotMatch(board, /:\s*"Sign"\}/);
+  assert.match(card3d, /if \(card\.kind === "saint"\)\s*\{[^}]*fillText\(s\.short/s);
+  assert.doesNotMatch(card3d, /s\.symbolLabel/);
+  assert.doesNotMatch(card3d, /:\s*"Sign"/);
+});

@@ -149,10 +149,12 @@ body.match-game .topbar { display: none; }
 .mcard.mismatch .mcard-inner { animation: shake .35s ease-in-out; }
 
 .saint-vox, .sign-vox { width: 66%; max-width: 78px; aspect-ratio: 1; object-fit: contain; pointer-events: none; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .2)); }
+.mcard-front.sign-only .sign-vox { width: 80%; max-width: 96px; }
 .board.has-3d .mcard-inner { opacity: 0; }
 .match-card3d-overlay { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 4; }
 .match-play .hud, .match-play .status-strip { position: relative; z-index: 6; }
 .symbol-medallion { font-size: clamp(2.1rem, 6.2vw, 3.1rem); line-height: 1; }
+.mcard-front.sign-only .symbol-medallion { font-size: clamp(2.5rem, 7.5vw, 3.6rem); }
 .card-name { font: 800 clamp(.72rem, 2.3vw, .92rem)/1.05 var(--font-display); text-align: center; }
 .card-badge { position: absolute; top: 4px; right: 6px; font-size: .72rem; font-weight: 800; opacity: .75; }
 

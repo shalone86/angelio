@@ -12,6 +12,7 @@ import { GARDEN_CRITTERS } from "/js/critters.js";
 import { buildScene, SCENES, SCENE_PEOPLE } from "/js/course-scenes.js";
 import { buildJesse } from "/js/jesse-models.js";
 import { buildFood } from "/js/food-voxels.js";
+import { SIGN_BY_ID, buildSign } from "/js/sign-voxels.js";
 import { itemVox } from "/games/diorama/items.js";
 import { towerVox, propVox, TOWERS } from "/js/belfry.js";
 
@@ -71,6 +72,7 @@ let key = store.get("angelio:admin") || "";
 let art = { drawings: {}, voxels: {}, favorites: [], done: {} };
 let detail = null; // the item open in the detail view
 let viewer = null; // its turning preview
+let refViewer = null; // matching sign reference preview for Saints Match characters
 const voxCache = new Map(); // slug → {saved, vox, materials, matInfo, thumb}
 let tab = null; // the open editor
 let listId = store.get("draw:list") || CHECKLISTS[0].id;
@@ -156,7 +158,7 @@ async function closeEditor(fromBack) {
   detail ? renderDetail() : render();
 }
 $("go-home").onclick = () => closeEditor(false);
-function stopViewer() { viewer?.stop(); viewer = null; }
+function stopViewer() { viewer?.stop(); viewer = null; refViewer?.stop(); refViewer = null; }
 addEventListener("popstate", () => { if (tab) closeEditor(true); });
 // (the detail view's back is handled after renderDetail)
 addEventListener("beforeunload", (e) => { if (tab?.dirty()) { e.preventDefault(); e.returnValue = ""; } });
@@ -193,19 +195,83 @@ const tick = (it) => h("button", { class: "cl-check", type: "button", "aria-pres
   disabled: !made(it.slug) || null, title: made(it.slug) ? "Tick when it's finished" : "Make it first",
   onclick: async () => { try { await studio("/art/done", { slug: it.slug, on: !art.done[it.slug] }); detail ? renderDetail() : render(); } catch (e) { if (e.message !== "Wrong key") alert("Couldn't tick it: " + e.message); } } });
 
+const saintSignFor = (slug) => {
+  const id = /^saint-([a-z0-9-]+)-idle$/.exec(String(slug ?? ""))?.[1];
+  const item = id ? SIGN_BY_ID[id] : null;
+  return item ? { id, item } : null;
+};
+const signPalette = (model) => {
+  const counts = new Map();
+  for (const [, , , hex] of model.voxels) {
+    const c = String(hex).toLowerCase();
+    counts.set(c, (counts.get(c) ?? 0) + 1);
+  }
+  return [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([hex, count]) => ({ hex, count }));
+};
+function matchingSignRef(it) {
+  const sign = saintSignFor(it.slug);
+  if (!sign) return null;
+  const m = buildSign(sign.id);
+  const colors = signPalette(m);
+  const stageEl = h("div", { class: "dt-stage ref-sign-stage" });
+  const copyMsg = h("p", { class: "ref-copy-msg", text: "Click any color swatch to copy its #hex code." });
+  const copyHex = async (hex) => {
+    try { await navigator.clipboard?.writeText(hex); } catch { /* clipboard may be blocked in non-HTTPS contexts */ }
+    copyMsg.textContent = `Copied ${hex}`;
+  };
+  const swatches = h("div", { class: "ref-swatches" }, colors.map(({ hex, count }) =>
+    h("button", { class: "ref-swatch", type: "button", title: `${hex} (${count} voxels)`, onclick: () => copyHex(hex) }, [
+      h("i", { style: `background:${hex}` }),
+      hex,
+    ])
+  ));
+  const dlBtn = h("button", {
+    class: "btn",
+    type: "button",
+    text: `Download matching sign (${sign.item.label}) .vox`,
+    onclick: () => { try { download(writeVox(m.size, m.voxels), `sign-${sign.id}.vox`); } catch (e) { alert("Couldn't make it: " + e.message); } },
+  });
+  const section = h("section", { class: "ref-sign", "aria-label": `Matching sign reference: ${sign.item.label}` }, [
+    h("div", { class: "ref-sign-head" }, [
+      h("strong", { text: `Matching sign reference: ${sign.item.label}` }),
+      h("span", { class: "small muted", text: `${m.size.join(" × ")} voxels · ${colors.length} colors` }),
+    ]),
+    sign.item.note ? h("p", { class: "cl-note", text: sign.item.note }) : null,
+    h("div", { class: "ref-sign-body" }, [
+      stageEl,
+      h("div", { class: "ref-sign-meta" }, [swatches, copyMsg, dlBtn]),
+    ]),
+  ]);
+  const mount = () => {
+    try {
+      refViewer = voxViewer(stageEl, readVox(writeVox(m.size, m.voxels)), { fps: 1, angle: sign.item.camYaw ?? 0.5 });
+    } catch (e) {
+      stageEl.textContent = "Couldn't show sign: " + e.message;
+    }
+  };
+  return { section, mount };
+}
+
 function render() {
   stopViewer(); detail = null;
   const list = CHECKLISTS.find((l) => l.id === listId) ?? CHECKLISTS[0];
   const done = list.items.filter((i) => art.done[i.slug]).length;
   const tabs = h("div", { class: "cl-tabs", role: "group", "aria-label": "Checklists" }, CHECKLISTS.map((l) =>
     h("button", { type: "button", "aria-pressed": String(l.id === list.id), text: l.title.replace(/^Candle Rack: (.)/, (_, c) => c.toUpperCase()), onclick: () => { listId = l.id; store.set("draw:list", l.id); render(); } })));
-  const rows = list.items.map((it) => h("li", { class: "cl-item" + (art.done[it.slug] ? " done" : "") }, [
-    h("button", { class: "cl-open", type: "button", "aria-label": `Open ${it.label}`, onclick: () => { detail = it; history.pushState({ detail: true }, ""); renderDetail(); } }, [
-      picture(it),
-      h("span", { class: "cl-text" }, [h("strong", { text: it.label }), h("small", { text: status(it) + (it.note ? ". " + it.note : "") }), h("code", { text: it.slug + ".vox" })]),
-    ]),
-    tick(it),
-  ]));
+  const rows = list.items.map((it) => {
+    const sign = saintSignFor(it.slug);
+    return h("li", { class: "cl-item" + (art.done[it.slug] ? " done" : "") }, [
+      h("button", { class: "cl-open", type: "button", "aria-label": `Open ${it.label}`, onclick: () => { detail = it; history.pushState({ detail: true }, ""); renderDetail(); } }, [
+        picture(it),
+        h("span", { class: "cl-text" }, [
+          h("strong", { text: it.label }),
+          h("small", { text: status(it) + (it.note ? ". " + it.note : "") }),
+          h("span", {}, [h("code", { text: it.slug + ".vox" }), sign ? h("span", { class: "cl-sign-tag", text: `Sign: ${sign.item.label}` }) : null]),
+        ]),
+      ]),
+      tick(it),
+    ]);
+  });
   $("list").replaceChildren(
     h("h1", {}, [h("img", { src: "/icon.svg", alt: "" }), "Drawings"]),
     tabs,
@@ -265,6 +331,7 @@ function renderDetail() {
     stageEl.append(h("p", { class: "small muted center piece-note", text: pc.note ?? "The game's own pew, until you upload yours." }));
   }
   const back = () => { if (history.state?.detail) history.back(); else render(); };
+  const signRef = matchingSignRef(it);
   $("list").replaceChildren(...[ // (a missing piece is left out, not shown as "null")
     h("div", { class: "dt-top" }, [h("button", { class: "btn", type: "button", text: "← Checklist", onclick: back }), h("span", { style: "flex:1" }), tick(it)]),
     h("h1", { text: it.label }),
@@ -284,8 +351,10 @@ function renderDetail() {
       h("button", { class: "btn", type: "button", text: pc.label, onclick: () => { try { download(pc.make(), pc.file); } catch (e) { alert("Couldn't make it: " + e.message); } } }),
     ])),
     v && v.frames > 1 ? speedControl(it.slug, v, (n) => { currentFps = n; }) : null,
+    signRef?.section ?? null,
     h("code", { class: "small muted", text: `${it.slug}.vox` }),
   ].filter(Boolean));
+  signRef?.mount();
   if (v) model(it.slug).then((m) => {
     if (detail !== it || !m) return;
     loadedModel = m;
