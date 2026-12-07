@@ -138,12 +138,11 @@ const HOLO_FRAG = `
     float cellRand = fract(sin(dot(grid, vec2(127.1, 311.7))) * 43758.5453);
     float facet = pow(0.5 + 0.5 * sin(cellRand * 6.2831 + (N.x + N.y) * 9.0 + uTime * 1.8), 10.0);
 
-    float foilScale = uIsFront > 0.5 ? 0.52 : 1.0;
-    vec3 holo = mix(base.rgb * (0.88 + 0.2 * ndl), rain, (uIsFront > 0.5 ? 0.24 : 0.44) + fresnel * (uIsFront > 0.5 ? 0.18 : 0.34));
-    holo += rain * spec * (uIsFront > 0.5 ? 0.48 : 0.92);
-    holo += spectral(cellRand + phase * 0.5) * facet * (0.45 * foilScale);
-    holo += vec3(1.0) * pow(ndh, 76.0) * (0.36 * foilScale);
-    if (rel.r > 0.45 && uIsFront < 0.5) holo = mix(holo, vec3(1.0, 0.93, 0.62) * (0.72 + spec * 0.8), 0.48);
+    vec3 holo = mix(base.rgb * (0.90 + 0.16 * ndl), rain, (uIsFront > 0.5 ? 0.17 : 0.34) + fresnel * (uIsFront > 0.5 ? 0.13 : 0.24));
+    holo += rain * spec * (uIsFront > 0.5 ? 0.30 : 0.56);
+    holo += spectral(cellRand + phase * 0.5) * facet * (uIsFront > 0.5 ? 0.18 : 0.34);
+    holo += vec3(1.0) * pow(ndh, 76.0) * (uIsFront > 0.5 ? 0.12 : 0.18);
+    if (rel.r > 0.45 && uIsFront < 0.5) holo = mix(holo, vec3(1.0, 0.93, 0.62) * (0.76 + spec * 0.65), 0.42);
 
     vec3 inkCol = base.rgb * (0.95 + 0.06 * ndl) + vec3(0.03) * spec;
     gl_FragColor = vec4(mix(inkCol, holo, foilArea), 1.0);
@@ -542,9 +541,9 @@ class WorkshopCardStage {
     actx.save(); actx.scale(sx, sx);
 
     if (artImg) {
-      const size = card.kind === "saint" ? 364 : 416;
+      const size = card.kind === "saint" ? 528 : 416;
       const ax = (W - size) / 2;
-      const ay = card.kind === "saint" ? 44 : 96;
+      const ay = card.kind === "saint" ? -6 : 96;
       actx.drawImage(artImg, ax, ay, size, size);
     } else {
       actx.font = `${card.kind === "saint" ? 196 : 238}px "Apple Color Emoji", "Segoe UI Emoji", system-ui, sans-serif`;
@@ -554,9 +553,9 @@ class WorkshopCardStage {
 
     if (card.kind === "saint") {
       actx.fillStyle = "#1f1810";
-      actx.font = '800 52px system-ui, -apple-system, "Segoe UI", sans-serif';
+      actx.font = '800 50px system-ui, -apple-system, "Segoe UI", sans-serif';
       actx.textAlign = "center"; actx.textBaseline = "alphabetic";
-      actx.fillText(s.short, W / 2, H - 56);
+      actx.fillText(s.short, W / 2, H - 46);
     }
     if (card.golden) {
       actx.fillStyle = "rgba(30,24,18,0.78)";
@@ -823,7 +822,12 @@ const deckCache = new Map();
 
 function buildDeck(pairs) {
   if (deckCache.has(pairs)) return deckCache.get(pairs);
-  const pool = saintsForStage(pairs === 4 ? "apostles" : pairs === 6 ? "early" : "patrons").slice(0, pairs);
+  const basePool = pairs === 4
+    ? saintsForStage("apostles")
+    : pairs === 6
+      ? saintsForStage("early")
+      : saintsForStage("patrons").concat(saintsForStage("apostles"));
+  const pool = basePool.slice(0, pairs);
   const cards = [];
   pool.forEach((s, i) => {
     cards.push({ idx: i * 2, saintId: s.id, kind: "saint", golden: i === 1, matched: i === 0 });
@@ -1094,8 +1098,43 @@ function render() {
   }
 
   threeStage.setCards(slots, portraits, state.design);
+  fitBoards();
   scheduleIdleFinger();
 }
+
+function fitBoards() {
+  const aspect = CARD_W / CARD_H;
+  document.querySelectorAll(".mp-board").forEach((board) => {
+    const wrap = board.closest(".mp-board-wrap");
+    const vp = board.closest(".viewport");
+    if (!wrap || !vp) return;
+    const cs = getComputedStyle(wrap);
+    const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    const padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+    const availW = Math.max(80, wrap.clientWidth - padX);
+    const availH = Math.max(80, wrap.clientHeight - padY);
+    const pairs = Number(board.dataset.pairs) || 4;
+    const wide = vp.clientWidth >= 520;
+    const cols = wide ? 4 : pairs === 4 ? 2 : pairs === 6 ? 3 : 4;
+    const rows = wide ? (pairs === 4 ? 2 : pairs === 6 ? 3 : 4) : 4;
+    const compact = !!board.closest(".all4-pair");
+    const gap = wide
+      ? (compact ? 6 : pairs === 8 ? 10 : 14)
+      : (compact ? 4 : pairs === 8 ? 6 : 10);
+    const maxCardW = (availW - gap * (cols - 1)) / cols;
+    const maxCardH = (availH - gap * (rows - 1)) / rows;
+    const cardW = Math.max(24, Math.floor(Math.min(maxCardW, maxCardH * aspect)));
+    const cardH = Math.max(28, Math.floor(cardW / aspect));
+    board.style.gap = `${gap}px`;
+    board.style.width = `${cardW * cols + gap * (cols - 1)}px`;
+    board.style.height = `${cardH * rows + gap * (rows - 1)}px`;
+  });
+  document.querySelectorAll(".ws-finger").forEach((f) => {
+    if (!f.hidden) showFingers();
+  });
+}
+
+window.addEventListener("resize", fitBoards);
 
 (async () => {
   portraits = await loadPortraits(SAINTS);

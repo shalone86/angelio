@@ -404,36 +404,29 @@ body {
   gap: 8px;
   width: 100%;
   height: 100%;
+  max-width: 100%;
   max-height: 100%;
   margin: 0 auto;
-  align-items: center;
-  justify-items: center;
+  align-items: stretch;
+  justify-items: stretch;
 }
 
-/* Phone portrait fits 8, 12, or 16 cards with ZERO overflow */
-.mp-board[data-pairs="4"] { --cols: 2; --rows: 4; max-width: 320px; }
-.mp-board[data-pairs="6"] { --cols: 3; --rows: 4; max-width: 360px; }
-.mp-board[data-pairs="8"] { --cols: 4; --rows: 4; max-width: 380px; }
+/* Portrait defaults (sized snugly by fitBoards()) */
+.mp-board[data-pairs="4"] { --cols: 2; --rows: 4; }
+.mp-board[data-pairs="6"] { --cols: 3; --rows: 4; }
+.mp-board[data-pairs="8"] { --cols: 4; --rows: 4; }
 
 /* Wide screens (desktop) expand horizontally */
 @container (min-width: 520px) {
-  .mp-board[data-pairs="4"] { --cols: 4; --rows: 2; max-width: 780px; gap: 14px; }
-  .mp-board[data-pairs="6"] { --cols: 4; --rows: 3; max-width: 780px; gap: 12px; }
-  .mp-board[data-pairs="8"] { --cols: 4; --rows: 4; max-width: 760px; gap: 10px; }
-}
-.opt-4 .mp-board[data-pairs="4"] { max-width: 330px; }
-@container (min-width: 520px) {
-  .opt-4 .mp-board[data-pairs="4"] { max-width: 860px; gap: 16px; }
-  .opt-4 .mp-board[data-pairs="6"] { max-width: 860px; gap: 14px; }
-  .opt-4 .mp-board[data-pairs="8"] { max-width: 820px; gap: 12px; }
+  .mp-board[data-pairs="4"] { --cols: 4; --rows: 2; }
+  .mp-board[data-pairs="6"] { --cols: 4; --rows: 3; }
+  .mp-board[data-pairs="8"] { --cols: 4; --rows: 4; }
 }
 
 .mp-card {
   position: relative;
   width: 100%;
   height: 100%;
-  max-width: 210px;
-  max-height: 250px;
   border: 0;
   padding: 0;
   background: transparent;
