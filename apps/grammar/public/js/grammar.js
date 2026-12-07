@@ -1,5 +1,6 @@
 import { USAGE_BANKS, USAGE_INSTRUCTIONS, USAGE_INTROS } from "./usage.js";
 import { UPPER_BANKS, UPPER_INTROS, upperQuestion } from "./upper.js";
+import { marksFor } from "./marks.js";
 // Grammar! Curriculum data, Montessori parts of speech, question banks, and generators for Grades 1 to 5
 // (grades 4 and 5 keep their banks in upper.js).
 // Pure ES module with no external dependencies. Tested in test/grammar.test.js.
@@ -1714,7 +1715,13 @@ const POS_BANKS = {
 export function makeStage(stage, seed = 1, avoidKeys = []) {
   const s = typeof stage === "string" ? stageById(stage) : stage;
   if (!s) return [];
+  // Commas lessons: each question says which marks to color in its choices (marks.js)
+  const marks = marksFor(s);
+  const questions = buildStage(s, seed, avoidKeys);
+  return marks ? questions.map((q) => ({ ...q, marks })) : questions;
+}
 
+function buildStage(s, seed, avoidKeys) {
   switch (s.mode) {
     case "order": {
       const bank = s.world === 1 ? BANK_G1_ORDER : s.world === 2 ? BANK_G2_ORDER : BANK_G3_ORDER;
@@ -2463,7 +2470,7 @@ export function lessonIntroFor(stage) {
         voice: "When you write a city and a state, put a comma between them. Seattle, comma, Washington. If the sentence keeps going after the state, put a comma after the state too. Tap the sentence with the commas in the right place!",
         rule: "Put a <b>comma</b> between a <b>city</b> and its <b>state</b>.",
         exampleHtml: `<div class="onboarding-example-row">
-          <div class="word-tile onboarding-focus">We visited Austin<span class="punct-highlight">,</span> Texas<span class="punct-highlight">,</span> in spring. ✅</div>
+          <div class="word-tile onboarding-focus">We visited Austin<span class="pmark">,</span> Texas<span class="pmark">,</span> in spring. ✅</div>
         </div><div class="onboarding-caption">A comma after the city, and another after the state when the sentence goes on.</div>`,
       };
 
@@ -2474,7 +2481,7 @@ export function lessonIntroFor(stage) {
         voice: "Some sentences start with a beginning part, like When the bell rang, or After we ate, or Before the sun rose, or Although it was cold. The beginning part can't stand alone. Put a comma where the beginning part ends, and then the main part comes next. When the bell rang, comma, we went inside.",
         rule: "<b>When… After… Before… Although…</b> start a beginning part. Put a <b>comma</b> where it ends.",
         exampleHtml: `<div class="onboarding-example-row">
-          <div class="word-tile onboarding-focus">When the bell rang<span class="punct-highlight">,</span> we went inside. ✅</div>
+          <div class="word-tile onboarding-focus">When the bell rang<span class="pmark">,</span> we went inside. ✅</div>
         </div><div class="onboarding-caption">Beginning part, <b>comma</b>, then the main part.</div>`,
       };
 
@@ -2486,7 +2493,7 @@ export function lessonIntroFor(stage) {
         voice: "Commas help readers pause in the right spot! Use commas between items in a list of three, and between the day and year in a date. Tap the sentence that has the commas in the right place!",
         rule: "Use <b>commas (,)</b> to separate items in a list, and in dates and greetings.",
         exampleHtml: `<div class="onboarding-example-row">
-          <div class="word-tile onboarding-focus">I bought apples<span class="punct-highlight">,</span> bananas<span class="punct-highlight">,</span> and grapes. ✅</div>
+          <div class="word-tile onboarding-focus">I bought apples<span class="pmark">,</span> bananas<span class="pmark">,</span> and grapes. ✅</div>
         </div><div class="onboarding-caption">Tap the sentence option that puts commas in the right spots!</div>`,
       };
 

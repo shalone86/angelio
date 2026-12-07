@@ -129,6 +129,7 @@ const G2_ITEMS = [
       "I like apples pears, and plums.",
     ],
     hint: "Separate items with commas: apples, pears, and plums.",
+    marks: ",", // commas questions color every comma in the choices (marks.js)
   },
   {
     q: "What is the past tense of 'run'?",
@@ -154,6 +155,7 @@ const G2_ITEMS = [
     answer: "July 4, 1776",
     choices: ["July 4, 1776", "July, 4 1776", "July 4 1776,"],
     hint: "Put the comma between the day and the year!",
+    marks: ",",
   },
 ];
 
@@ -205,6 +207,7 @@ const G3_ITEMS = [
     answer: "Denver, Colorado",
     choices: ["Denver, Colorado", "Denver Colorado,", "Denver,Colorado"],
     hint: "Separate city from state with a comma!",
+    marks: ",",
   },
   {
     q: "Which sentence is COMPLETE (not a fragment)?",
@@ -416,7 +419,7 @@ const COMMA = {
   name: "Use commas to set off the name of the person you're talking to.",
   tag: 'Put a comma before a little question at the end, like "isn\'t it?"',
 };
-const comma = (right, w1, w2, kind) => pick("Which sentence has the commas in the right place?", right, [w1, w2], COMMA[kind]);
+const comma = (right, w1, w2, kind) => ({ ...pick("Which sentence has the commas in the right place?", right, [w1, w2], COMMA[kind]), marks: "," });
 const COMMAS = [
   comma("Yes, we can stay up late.", "Yes we, can stay up late.", "Yes we can stay, up late.", "start"),
   comma("Sarah, please pass the bread.", "Sarah please, pass the bread.", "Sarah please pass the bread.", "name"),
