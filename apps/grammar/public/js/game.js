@@ -24,6 +24,7 @@ import {
   initSpacingExercise,
   initCapitalExercise,
 } from "./board.js";
+import { markPunct } from "./marks.js";
 
 /** A choice sentence on screen: book titles written *like this* show slanted (grade 5 titles). */
 const titleHtml = (t) => esc(t).replace(/\*([^*]+)\*/g, '<i class="title-i">$1</i>');
@@ -554,13 +555,14 @@ export class Game {
         </div>`;
     } else if (q.subMode === "sentence-pick") {
       // Commas & Dialogue Quotations: ONLY show the 3 clickable sentence options!
+      // In the commas lessons every comma gets its own color, so kids see what changes between them.
       this.stageEl.innerHTML = `
         <div class="sentence-pick-stage">
           <div class="sentence-pick-list">
             ${choices.map((c, idx) => `
               <button type="button" class="choice-card sentence-option-card" data-choice-idx="${idx}">
                 <span class="option-letter">${String.fromCharCode(65 + idx)}</span>
-                <span class="option-sentence">${titleHtml(c)}</span>
+                <span class="option-sentence">${markPunct(titleHtml(c), q.marks)}</span>
               </button>
             `).join("")}
           </div>

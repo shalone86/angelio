@@ -7,6 +7,7 @@ import { speak, stop } from "./kit/tts.js";
 import * as FX from "./kit/fx.js";
 import { say, esc } from "./kit/ui.js";
 import { wordTileHtml } from "./board.js";
+import { markPunct } from "./marks.js";
 
 export function viewWatch(app, stageId, { onPlay } = {}) {
   const stage = typeof stageId === "string" ? { id: stageId, title: "Watch How" } : stageId;
@@ -181,7 +182,7 @@ export function viewWatch(app, stageId, { onPlay } = {}) {
         <div class="choice-watch-box">
           ${q.subMode !== "sentence-pick" ? `<p class="choice-prompt-text mb-4">${esc(q.prompt || q.lead)}</p>` : ""}
           <div class="choices">
-            ${(q.choices || [q.answer]).map((c) => `<div class="choice-card${c === q.answer ? " right" : ""}">${esc(c).replace(/\*([^*]+)\*/g, '<i class="title-i">$1</i>')}</div>`).join("")}
+            ${(q.choices || [q.answer]).map((c) => `<div class="choice-card${c === q.answer ? " right" : ""}">${markPunct(esc(c).replace(/\*([^*]+)\*/g, '<i class="title-i">$1</i>'), q.marks)}</div>`).join("")}
           </div>
         </div>`;
 
@@ -189,7 +190,8 @@ export function viewWatch(app, stageId, { onPlay } = {}) {
       if (!alive) return;
       sfx.right();
       FX.confetti(25);
-      say(bubble, `The correct answer is "${String(q.answer).replace(/\*/g, "")}"! ${q.hint}`);
+      const answer = String(q.answer).replace(/\*/g, "");
+      say(bubble, `The correct answer is "${markPunct(esc(answer), q.marks)}"! ${q.hint}`, { spokenOverride: `The correct answer is "${answer}"! ${q.hint}` });
     }
   })();
 
