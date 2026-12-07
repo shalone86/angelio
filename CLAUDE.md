@@ -7,6 +7,11 @@
   character). Stage select, characters and other choices are reachable from inside play or after a round, never a wall
   of choices first. Cool concepts with terrible UI lose kids. Judge it as a brand-new player: kids who've been shown the
   way are no longer good judges of the UI.
+- **Keep WIP and scratch work in the repo, never only in a chat scratchpad (owner's rule, Dec 2026):** write plans,
+  try-outs, notes, and in-progress work inside the repo (e.g. `docs/wip/<topic>.md` or on a named branch / draft PR)
+  and commit + push early and often — even incomplete `WIP:` commits — with a short `Status` / `Next step` note at the
+  top. Never leave work only in chat memory, a tool's private scratchpad, or `/tmp`, so another chat or model can pick
+  up cleanly from `git pull` if tokens run out.
 - **One repo:** all of Angelio is here: `hub/` (angelio.org), `apps/<name>/` (each app, still its own Worker
   with its own wrangler.jsonc), `template/` (the app template). The old per-app repos (snap-split, regroup,
   doubles, grammar, fractions, letterlane, readaloud, watch, articulation, app-template) are archives: work here.
