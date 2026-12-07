@@ -35,6 +35,58 @@ export function nextGuidedKey(typed, target, shiftOn = false) {
   return ch;
 }
 
+// ───────── The words on a card vs. the directions ─────────
+// A card's `text` holds only words to read or work on. A line may start with a label ("Short sentence: The cat
+// slept."), which shows as a small chip, never as part of the sentence. What to DO goes in the card's `todo`, which
+// shows in its own ✏️ box below; words the child should type go in [brackets] there and show as word chips.
+
+/** Labels that may start a line of a card's text. */
+export const PASSAGE_LABELS = [
+  "Plain sentence", "Short sentence", "Fix", "Run-on", "Telling sentence", "Opinion", "Reason", "Draft",
+  "Wordy", "Topic", "Earlier", "Step 1", "Question",
+];
+const LABEL_RE = new RegExp(`^(${PASSAGE_LABELS.map((l) => l.replace(/[-]/g, "\\$&")).join("|")}):\\s*(.*)$`);
+
+/** The lines of a card's text: [{ label, text }] (label null for a plain line). */
+export const passageLines = (text) => String(text ?? "").split("\n").map((line) => {
+  const m = LABEL_RE.exec(line);
+  return m ? { label: m[1], text: m[2] } : { label: null, text: line };
+});
+
+/** A todo split into direction words and [words to type]: [{ text, word }]. */
+export const todoParts = (todo) => String(todo ?? "").split(/(\[[^\]]*\])/).filter(Boolean)
+  .map((p) => (/^\[.*\]$/.test(p) ? { text: p.slice(1, -1), word: true } : { text: p, word: false }));
+
+/** The todo as one plain line, to read aloud. */
+export const todoVoice = (todo) => todoParts(todo).map((p) => p.text).join("");
+
+const plain = (s) => normalizeSpaces(String(s ?? "").toLowerCase().replace(/[^a-z0-9' ]+/g, " ").replace(/'/g, ""));
+
+/** Runs of 3+ direction words from the card's todo ("add at the end"), minus any the right answers use. */
+export function directionPhrases(item) {
+  if (!item?.todo) return [];
+  const own = [item.answer, item.sample, item.starter, ...(item.accept ?? [])].filter(Boolean).map(plain);
+  return todoParts(item.todo).filter((p) => !p.word)
+    .flatMap((p) => p.text.split(/[.!?:;,()/]+/)).map(plain)
+    .filter((s) => s.split(" ").length >= 3 && !own.some((o) => o.includes(s)));
+}
+
+/** Did the child type the directions (or a label) as part of the sentence? Returns what they typed, or null. */
+export function typedDirections(rawInput, item, { labels = true } = {}) {
+  const t = plain(rawInput);
+  if (!t) return null;
+  const phrase = directionPhrases(item).find((p) => ` ${t} `.includes(` ${p} `));
+  if (phrase) return { phrase };
+  if (!labels) return null;
+  const own = [item.answer, ...(item.accept ?? [])].filter(Boolean).map(plain);
+  const label = passageLines(item.text).map((l) => l.label).filter(Boolean)
+    .find((l) => (t === plain(l) || t.startsWith(`${plain(l)} `)) && !own.some((o) => o.startsWith(plain(l))));
+  return label ? { label } : null;
+}
+
+const DIRECTIONS_TYPE = "The ✏️ words tell you what to do. Don't type them, just the sentence!";
+const DIRECTIONS_FREE = "The ✏️ words tell you what to do. Write your own words instead!";
+
 const stripEnd = (s) => s.replace(/[.?!]+$/, "");
 const stripInnerPunct = (s) => normalizeSpaces(s.replace(/[,']/g, ""));
 
@@ -45,6 +97,10 @@ export function checkTypedSentence(rawInput, item) {
 
   const accepts = (item.accept?.length ? item.accept : [item.answer]).filter(Boolean).map(normalizeSpaces);
   if (accepts.includes(typed)) return { ok: true, matched: typed };
+
+  const dir = typedDirections(typed, item);
+  if (dir?.phrase) return { ok: false, kind: "directions", msg: DIRECTIONS_TYPE };
+  if (dir?.label) return { ok: false, kind: "label", msg: `Leave out "${dir.label}". It's a label, not part of the sentence!` };
 
   if (accepts.includes(normalizeSpaces(typed.replace(/\s+([.?!,])/g, "$1")))) {
     return { ok: false, kind: "space", msg: "Almost! Take out the extra space before the punctuation mark." };
@@ -188,6 +244,7 @@ function matchStem(text, stem) {
 }
 
 function checkSkillRule(typed, words, rules, item) {
+  if (typedDirections(typed, item, { labels: false })) return { ok: false, failMsg: DIRECTIONS_FREE };
   if (isCopiedFrom(typed, rules.notCopyOf)) {
     return { ok: false, failMsg: rules.copyMsg ?? "Write your own new sentence instead of copying the example!" };
   }

@@ -53,6 +53,15 @@
 .tag-label { display: inline-block; font: 800 .78rem var(--font-body); text-transform: uppercase; letter-spacing: .06em;
   color: var(--blue-ink); background: var(--blue-soft); padding: 2px 9px; border-radius: 999px; margin-bottom: 6px; }
 .passage-text { font: 700 clamp(1.08rem, 3.3vw, 1.35rem)/1.55 "Andika", var(--font-body); white-space: pre-line; }
+.passage-text + .tag-label { margin-top: 8px; }
+/* Directions (what to do), set apart from the words: own purple box, ✏️, plain font. [Words to type] are word chips. */
+.todo { display: flex; align-items: flex-start; gap: 8px; width: 100%; max-width: 640px; padding: 8px 14px; border-radius: 14px;
+  background: var(--purple-soft); border: 2px dashed var(--purple); color: var(--purple-ink);
+  font: 700 clamp(.98rem, 2.9vw, 1.12rem)/1.5 var(--font-body); text-align: left; }
+.todo-icon { flex: none; font-size: 1.15em; line-height: 1.3; }
+.todo-text { flex: 1; min-width: 0; }
+.todo-word { display: inline-block; margin: 2px 1px; padding: 0 9px; border-radius: 10px; background: var(--surface);
+  border: 2px solid var(--blue); color: var(--text); font: 700 1.06em/1.4 "Andika", var(--font-body); white-space: nowrap; }
 .blank { display: inline-block; min-width: 5.5em; height: 1.25em; vertical-align: -0.2em; margin: 0 4px; padding: 0 8px; border-radius: 8px;
   border: 2.5px dashed var(--accent-strong); background: var(--yellow-soft); color: var(--red-ink); text-align: center; }
 .blank.filled { border-style: solid; border-color: var(--green); background: var(--green-soft); color: var(--green-ink); min-width: 0; height: auto; vertical-align: baseline; }
@@ -192,6 +201,7 @@ body.has-qwerty .play { padding-bottom: 245px; }
   .write-box { min-height: 64px; padding: 10px 12px; font-size: 1.02rem; }
   .chk-pill { font-size: .76rem; padding: 3px 8px; }
   .scene-badge { font-size: 2.8rem; }
+  .todo { padding: 6px 10px; gap: 6px; font-size: .95rem; line-height: 1.4; }
   .word-slot { min-width: 58px; min-height: 48px; padding: 4px 10px; font-size: 1.18rem; }
   .word-tile { min-width: 56px; min-height: 50px; padding: 6px 12px; font-size: 1.15rem; }
   .order-slots { gap: 5px; }
@@ -215,6 +225,7 @@ body.has-qwerty .play { padding-bottom: 245px; }
   .scene-badge { font-size: 2.2rem; }
   .passage { padding: 8px 12px; font-size: .96rem; line-height: 1.4; }
   .passage-text { font-size: .96rem; line-height: 1.4; }
+  .todo { padding: 5px 10px; gap: 6px; font-size: .88rem; line-height: 1.35; }
   .letter-paper { padding: 8px 12px; font-size: .92rem; line-height: 1.4; }
   .envelope { padding: 16px 14px 12px; font-size: .95rem; }
   .word-slot { min-width: 54px; min-height: 44px; padding: 4px 10px; font-size: 1.12rem; }
