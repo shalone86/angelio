@@ -267,12 +267,12 @@ songs:
       - {text: 'December 25/January 7', cite: 'CoP 574', page: 191, source: 'cop', part: 'Christmas and Theophany', east_west: true}
       - {text: 'January 6/19', cite: 'CoP 574', page: 191, source: 'cop', part: 'Christmas and Theophany', east_west: true}
       - {text: 'the great feast of Epiphany celebrates the adoration of Jesus by the wise men (magi) from the East', cite: 'CCC 528', source: 'ccc-p1l', part: 'Christmas and Theophany', lessons: true, east_west: true}
-      - {text: 'On the feast of Theophany in Ukraine, an ice cross is erected as a sign and a memorial of baptism;', cite: 'CoP 202', page: 74, source: 'cop', part: 'Christmas and Theophany', east_west: true}
+      - {text: 'the feast of Theophany in Ukraine, an ice cross is erected as a sign and a memorial of baptism;', cite: 'CoP 202', page: 74, source: 'cop', part: 'Christmas and Theophany', east_west: true}
       - {text: 'Pascha, Pascha of the Lord, for from death to life, and from earth to heaven Christ God has led us.', cite: 'CoP 215', page: 78, source: 'cop', part: 'Pascha', east_west: true}
       - {text: 'The faithful leave the church with lit candles and process three times around the church.', cite: 'CoP 235', page: 84, source: 'cop', part: 'Pascha', east_west: true}
     east_west:
       - 'Advent: the East keeps a Nativity Fast: “During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ” (CoP 175) (in your lessons)'
-      - 'Christmas and Theophany: the CoP gives two dates for each, “December 25/January 7” and “January 6/19” (CoP 574, p. 191). The West''s January feast centers on the wise men: “the great feast of Epiphany celebrates the adoration of Jesus by the wise men (magi) from the East” (CCC 528) (in your lessons). The East''s centers on Jesus'' baptism: “On the feast of Theophany in Ukraine, an ice cross is erected as a sign and a memorial of baptism;” (CoP 202, p. 74)'
+      - 'Christmas and Theophany: the CoP gives two dates for each, “December 25/January 7” and “January 6/19” (CoP 574, p. 191). The West''s January feast centers on the wise men: “the great feast of Epiphany celebrates the adoration of Jesus by the wise men (magi) from the East” (CCC 528) (in your lessons). The East''s centers on Jesus'' baptism: on “the feast of Theophany in Ukraine, an ice cross is erected as a sign and a memorial of baptism;” (CoP 202, p. 74)'
       - 'Pascha: “Pascha, Pascha of the Lord, for from death to life, and from earth to heaven Christ God has led us.” (CoP 215, p. 78) and “The faithful leave the church with lit candles and process three times around the church.” (CoP 235, p. 84)'
 
   - n: 14
