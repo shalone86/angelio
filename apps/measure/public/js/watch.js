@@ -1,6 +1,8 @@
 // Animated worked examples (#/watch/:id, the card before practice, and the "Watch how" card before a new kind of
 // question). The scenes themselves live in scenes.js; this is the player: a small requestAnimationFrame timeline,
-// a pointing finger that glides and taps, captions that are read aloud, and a loop like a GIF.
+// a pointing finger that glides and taps, and captions that are read aloud. It plays each scene once, then stops on
+// the last picture and waits (Replay plays it again). It used to loop like a GIF, and a kid could sit through the
+// same walkthrough over and over without ever starting the lesson (Dec 2026).
 import { levelById, LEVELS } from "./measure.js";
 import { levelScenes, buildScene, sceneKey, SCENE_TITLES, evalStep, endOfStep, plainTarget, tapTimes, stepAnimMs } from "./scenes.js";
 import { speak as speakRaw, stop, isVoiceActive, whenQuiet } from "./kit/tts.js";
@@ -13,17 +15,18 @@ const speak = (text, opts) => speakRaw(forVoice(text), opts);
 
 const MIN_STEP_MS = 3000;   // every step lasts at least this long
 const AFTER_SPEECH_MS = 600; // and 0.6 s after the voice finishes
-const LOOP_GAP_MS = 1500;    // pause before the scene starts again
+const SCENE_GAP_MS = 1500;   // pause between one scene and the next
 
 const reducedMotion = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch { return false; } };
 
 /**
  * Mount the animated walkthrough of `level` into `container`: one scene for each kind of question the level asks
- * (chips "1 of 3: …" switch between them; they play one after another and loop).
- * `only` = a scene key: show just that one (the "Watch how" card). `onSceneDone(key)` fires when a scene has played to its end.
+ * (chips "1 of 3: …" switch between them; they play one after another, once, then the demo stops on the last one).
+ * `only` = a scene key: show just that one (the "Watch how" card). `onSceneDone(key)` fires when a scene has played to its end;
+ * `onDone()` when the last scene has, and the demo has stopped (each time, after a Replay too).
  * Returns a cleanup function.
  */
-export function mountAnimatedDemo(container, level, { autoplay = true, compact = false, only = null, onSceneDone = null } = {}) {
+export function mountAnimatedDemo(container, level, { autoplay = true, compact = false, only = null, onSceneDone = null, onDone = null } = {}) {
   if (!container || !level) return () => {};
   let list = levelScenes(level);
   if (only) {
@@ -57,7 +60,7 @@ export function mountAnimatedDemo(container, level, { autoplay = true, compact =
 
   let sceneIdx = 0, scene = null, stepIdx = 0, base = null;
   let stepT = 0, speechDoneAt = null, useVoice = false, gate = false;
-  let phase = "step";          // "step" | "gap"
+  let phase = "step";          // "step" | "gap" (between scenes) | "done" (played to the end: stopped, waiting)
   let gapT = 0;
   let paused = !autoplay;
   let raf = 0, last = 0, dead = false, lastTapT = -1, token = 0;
@@ -76,6 +79,7 @@ export function mountAnimatedDemo(container, level, { autoplay = true, compact =
 
   function startScene(i) {
     token++;
+    ppBtn.hidden = false;
     sceneIdx = (i + list.length) % list.length;
     const entry = list[sceneIdx];
     scene = buildScene(entry.key, entry.q, level);
@@ -124,7 +128,12 @@ export function mountAnimatedDemo(container, level, { autoplay = true, compact =
 
   function finishScene() {
     onSceneDone?.(list[sceneIdx].key);
-    phase = "gap"; gapT = 0;
+    if (sceneIdx + 1 < list.length) { phase = "gap"; gapT = 0; return; }
+    // The end: stop on the last picture and wait. Nothing to pause any more; Replay plays it all again.
+    phase = "done";
+    fingerEl.style.opacity = "0";
+    ppBtn.hidden = true;
+    onDone?.();
   }
 
   function resolvePx(desc, st) {
@@ -183,9 +192,9 @@ export function mountAnimatedDemo(container, level, { autoplay = true, compact =
     if (!container.isConnected) { cleanup(); return; }
     const dt = Math.min(100, now - (last || now));
     last = now;
-    if (!scene) return;
+    if (!scene || phase === "done") return;
     if (phase === "gap") {
-      if (!paused) { gapT += dt; if (gapT >= LOOP_GAP_MS) startScene(sceneIdx + 1); }
+      if (!paused) { gapT += dt; if (gapT >= SCENE_GAP_MS) startScene(sceneIdx + 1); }
       return;
     }
     const step = scene.steps[stepIdx];
@@ -211,7 +220,8 @@ export function mountAnimatedDemo(container, level, { autoplay = true, compact =
   }
 
   ppBtn.onclick = () => setPaused(!paused);
-  const replay = () => { stop({ count: false }); setPaused(false); startScene(sceneIdx); };
+  // Replay: this scene again, or once it has all played, the whole walkthrough from the start.
+  const replay = () => { stop({ count: false }); const from = phase === "done" ? 0 : sceneIdx; setPaused(false); startScene(from); };
   $("[data-replay]").onclick = replay;
 
   setPaused(!autoplay);

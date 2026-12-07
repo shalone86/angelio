@@ -205,11 +205,17 @@ function showAnimatedLesson(stage, dock, bubble, level, isAlive, seen) {
         <div class="anim-demo-slot" data-demo-slot></div>
       </div>`;
 
-    const cleanupDemo = mountAnimatedDemo(stage.querySelector("[data-demo-slot]"), level, { autoplay: true, compact: true, onSceneDone: (k) => seen.add(k) });
+    // The walkthrough plays once and stops; then the pointing hand shows Let's Practice (kit/point.js waits for quiet).
+    let hand = null;
+    const cleanupDemo = mountAnimatedDemo(stage.querySelector("[data-demo-slot]"), level, {
+      autoplay: true, compact: true, onSceneDone: (k) => seen.add(k),
+      onDone: () => { hand ??= pointTo(() => dock.querySelector("[data-go]"), { host: stage.querySelector(".anim-lesson") }); },
+    });
     stage.querySelector("[data-hear-lesson]").onclick = () => speak(level.say, { force: true });
 
     dock.innerHTML = `<button type="button" class="btn big primary pulse" data-go>▶ Let's Practice!</button>`;
     dock.querySelector("[data-go]").onclick = () => {
+      hand?.stop();
       cleanupDemo();
       if (!isAlive()) return;
       sfx.go();
@@ -227,9 +233,14 @@ function showWatchHow(stage, dock, bubble, level, key, isAlive) {
     const intro = [`<b>👀 Watch how:</b> ${esc(title)}`, "Here comes a new kind of question. Watch how to do it!"];
     showMsg(bubble, intro[0], intro[1], { doSpeak: isVoiceActive() });
     stage.innerHTML = `<div class="card watch-how"><div class="lesson-kicker">👀 Watch how</div><div data-slot></div></div>`;
-    let watched = false;
-    const stopDemo = mountAnimatedDemo(stage.querySelector("[data-slot]"), level, { autoplay: true, compact: true, only: key, onSceneDone: () => { watched = true; } });
+    let watched = false, hand = null;
+    // Plays once and stops; then the pointing hand shows "I've got it!".
+    const stopDemo = mountAnimatedDemo(stage.querySelector("[data-slot]"), level, {
+      autoplay: true, compact: true, only: key, onSceneDone: () => { watched = true; },
+      onDone: () => { hand ??= pointTo(() => dock.querySelector("[data-got]"), { host: stage.querySelector(".watch-how") }); },
+    });
     const leave = () => {
+      hand?.stop();
       stopDemo();
       stop({ count: false });
       if (!isAlive()) return;
