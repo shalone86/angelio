@@ -7,6 +7,7 @@ import * as FX from "./kit/fx.js";
 import { say, nextButton, starsFor, showFinish, pick, esc } from "./kit/ui.js";
 import { speak, stop } from "./kit/tts.js";
 import * as S from "./kit/store.js";
+import { markPunct } from "./marks.js";
 
 // *Book titles* show slanted; a _____ shows as an empty slot until it's solved.
 const titleHtml = (t) => esc(t).replace(/\*([^*]+)\*/g, '<i class="title-i">$1</i>');
@@ -94,7 +95,7 @@ export function viewSense(app, levelId) {
 
       dock.innerHTML = `
         <div class="choices${q.choices.some((c) => /\s/.test(c)) ? " phrase-choices" : ""}">
-          ${q.choices.map((c) => `<button class="choice-card" data-val="${esc(c)}" aria-label="${esc(plainTitle(c))}">${titleHtml(c)}</button>`).join("")}
+          ${q.choices.map((c) => `<button class="choice-card" data-val="${esc(c)}" aria-label="${esc(plainTitle(c))}">${markPunct(titleHtml(c), q.marks)}</button>`).join("")}
         </div>`;
 
       let missed = false, revealed = false;
@@ -133,7 +134,8 @@ export function viewSense(app, levelId) {
                 const sentenceEl = stage.querySelector("[data-sentence]");
                 if (sentenceEl && q.sentence.includes("_____")) sentenceEl.innerHTML = sentenceHtml(q, true);
                 // a whole sentence is shown as it is; a word or phrase in quotes
-                const shown = /[.?!]$/.test(plainTitle(q.answer)) ? titleHtml(q.answer) : `"${titleHtml(q.answer)}".`;
+                const answerHtml = markPunct(titleHtml(q.answer), q.marks); // commas lessons: the commas keep their color
+                const shown = /[.?!]$/.test(plainTitle(q.answer)) ? answerHtml : `"${answerHtml}".`;
                 say(bubble, `Here's the answer: ${shown} ${esc(q.hint ?? "")}`,
                   { spokenOverride: spokenLine(`Here's the answer: ${q.answer}. ${q.hint ?? ""}`) });
                 revealed = true;
@@ -154,7 +156,7 @@ export function viewSense(app, levelId) {
         if (blankLine) sentenceEl.innerHTML = sentenceHtml(q, true);
         const back = q.spoken ?? (blankLine ? filled(q) : "");
         const cheer = pick(["Yes!", "Super!", "Correct!"]);
-        say(bubble, back ? `${cheer} ${titleHtml(back)}` : cheer, back ? { spokenOverride: spokenLine(`${cheer} ${back}`) } : {});
+        say(bubble, back ? `${cheer} ${markPunct(titleHtml(back), q.marks)}` : cheer, back ? { spokenOverride: spokenLine(`${cheer} ${back}`) } : {});
       }
       await nextButton(dock, k < SENSE_QUESTIONS_PER_ROUND - 1 ? "Next ▶" : "Finish 🏁");
     }

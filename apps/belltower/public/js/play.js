@@ -167,7 +167,7 @@ export async function playRun(env) {
       view.cue("👂", "listen");
       await demo(phrase, part.bpm);
       if (!alive()) return;
-      view.cue("👆", "turn");
+      view.cue(""); // no finger here: the hand (app.js) points at the next bell only after a quiet spell with no tap
       say(vary("your-turn", YOUR_TURN), SOFT);
       addPar(st, phrase.length);
       await copy(phrase, part);

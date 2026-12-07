@@ -7,7 +7,9 @@ import { isIntro } from "../public/js/kit/today.js";
 import {
   GRADES, LEVELS, PER_LEVEL, levelById, makeLevel, starsFor,
   nextGuidedKey, checkTypedSentence, checkFreeWrite, isTypeable, evaluateChecklist,
+  passageLines, todoParts, todoVoice,
 } from "../public/js/writing.js";
+import { PASSAGE_LABELS, directionPhrases } from "../public/js/writing-check.js";
 
 test("levels: 39 unique levels across Grades 1–5, each with >= 8 complete items", () => {
   assert.equal(LEVELS.length, 39);
@@ -228,4 +230,74 @@ test("'Link & Type' edits the draft in place: comma after the linking word, next
   const trail = levelById("g5-link-type").items[0];
   assert.equal(checkTypedSentence("The trail was steep and rocky. However, We made it to the top.", trail).kind, "caps");
   assert.equal(checkTypedSentence("The trail was steep and rocky. However we made it to the top.", trail).kind, "punct");
+});
+
+// A son typed "Add at the end" into his sentence (Dec 7, 2026): the directions looked like the words.
+// The card's text holds only words (a line may start with a known label chip); what to do lives in `todo`.
+test("card text never holds directions: they go in todo, in their own box", () => {
+  const DIRECTION = /^(Add|Edit|Write|Finish|Pick|Swap|Contrast|Now|Tell|Type|Change|Use|Start|Choose|Show|Give|Fix the|Fix your|Remember|Stretch|Join|Circle|Make|Put|Rewrite)\b/;
+  let todos = 0;
+  for (const l of LEVELS) {
+    for (const it of l.items) {
+      if (typeof it.text === "string") {
+        for (const line of passageLines(it.text)) {
+          assert.ok(!DIRECTION.test(line.text), `${l.id}: directions in the card text: "${line.text}" (move them to todo)`);
+          if (!line.label) assert.ok(!/^[A-Z][A-Za-z0-9 '-]{0,20}: /.test(line.text), `${l.id}: unknown label "${line.text}" (add it to PASSAGE_LABELS)`);
+        }
+      }
+      if (it.todo == null) continue;
+      todos++;
+      assert.ok(it.text || it.base, `${l.id}: a todo needs words to go with`);
+      assert.ok(!/[[\]]/.test(todoParts(it.todo).map((p) => p.text).join("")), `${l.id}: unbalanced [ ] in todo: ${it.todo}`);
+      assert.ok(!/[[\]]/.test(todoVoice(it.todo)), `${l.id}: brackets read aloud`);
+    }
+  }
+  assert.ok(todos >= 31, `only ${todos} cards have directions`);
+  assert.ok(PASSAGE_LABELS.includes("Short sentence"));
+});
+
+test("Combine & Type: 'Add at the end' is a direction, and the words to add are chips", () => {
+  const cat = levelById("g2-combine-type").items.find((it) => it.answer === "The cat slept on the warm rug.");
+  assert.equal(cat.text, "Short sentence: The cat slept.");
+  assert.deepEqual(passageLines(cat.text), [{ label: "Short sentence", text: "The cat slept." }]);
+  assert.deepEqual(todoParts(cat.todo), [{ text: "Add at the end: ", word: false }, { text: "on the warm rug", word: true }]);
+  assert.equal(todoVoice(cat.todo), "Add at the end: on the warm rug");
+  assert.deepEqual(directionPhrases(cat), ["add at the end"]);
+});
+
+test("typing the directions or a label into the sentence gets a gentle 'leave those out', never a pass", () => {
+  const cat = levelById("g2-combine-type").items.find((it) => it.answer === "The cat slept on the warm rug.");
+  for (const typed of [
+    "The cat slept add at the end on the warm rug.",
+    "The cat slept. Add at the end on the warm rug.",
+    "Add at the end on the warm rug.",
+    "add at the end",
+  ]) {
+    const r = checkTypedSentence(typed, cat);
+    assert.equal(r.ok, false, typed);
+    assert.equal(r.kind, "directions", typed);
+    assert.match(r.msg, /what to do/);
+  }
+  const label = checkTypedSentence("Short sentence The cat slept on the warm rug.", cat);
+  assert.equal(label.kind, "label");
+  assert.match(label.msg, /Short sentence/);
+  assert.equal(checkTypedSentence("The cat slept on the warm rug.", cat).ok, true);
+
+  // Free writing: the directions don't count as the child's own words.
+  const winter = levelById("g3-write-because").items[0];
+  assert.equal(checkFreeWrite("I like winter because finish the sentence tell why.", winter).ok, false);
+  assert.match(checkFreeWrite("I like winter because finish the sentence tell why.", winter).msg, /what to do/);
+  assert.equal(checkFreeWrite("I like winter because we build snowmen.", winter).ok, true);
+  const bees = levelById("g3-write-sentence").items[0];
+  assert.equal(checkFreeWrite("Write a topic sentence for these facts about bees and honey.", bees).ok, false);
+
+  // Every right answer, sample and starter is still fine with every card's directions.
+  for (const l of LEVELS) {
+    for (const it of l.items) {
+      if (!it.todo) continue;
+      for (const a of [it.answer, ...(it.accept ?? [])].filter(Boolean)) assert.equal(checkTypedSentence(a, it).ok, true, `${l.id}: ${a}`);
+      if (it.sample) assert.equal(checkFreeWrite(it.sample, it).ok, true, `${l.id}: ${it.sample}`);
+      assert.ok(directionPhrases(it).every((p) => p.split(" ").length >= 3), l.id);
+    }
+  }
 });

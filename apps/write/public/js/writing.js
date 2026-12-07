@@ -2,7 +2,7 @@
 // Pure data & question generation (no DOM); tested in test/writing.test.js.
 
 import { GRADES, LEVELS } from "./writing-data.js";
-export { QWERTY_ROWS, normalizeSpaces, nextGuidedKey, checkTypedSentence, evaluateChecklist, checkFreeWrite, isTypeable } from "./writing-check.js";
+export { QWERTY_ROWS, normalizeSpaces, nextGuidedKey, checkTypedSentence, evaluateChecklist, checkFreeWrite, isTypeable, passageLines, todoParts, todoVoice } from "./writing-check.js";
 
 export { GRADES, LEVELS };
 export const PER_LEVEL = 6;

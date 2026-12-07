@@ -310,7 +310,8 @@ export const WRITE_LEVELS = [
         why: "The wind felt icy, so Nora put on her mittens.",
       },
       {
-        emoji: "🐈", text: "Short sentence: The cat slept.\nAdd at the end: on the warm rug",
+        emoji: "🐈", text: "Short sentence: The cat slept.",
+        todo: "Add at the end: [on the warm rug]",
         prompt: "Stretch the sentence by adding where the cat slept.",
         say: "Stretch The cat slept by adding on the warm rug at the end.",
         answer: "The cat slept on the warm rug.",
@@ -319,7 +320,8 @@ export const WRITE_LEVELS = [
         why: "The cat slept on the warm rug.",
       },
       {
-        emoji: "🦆", text: "Short sentence: Two ducks swam.\nAdd at the end: across the quiet pond",
+        emoji: "🦆", text: "Short sentence: Two ducks swam.",
+        todo: "Add at the end: [across the quiet pond]",
         prompt: "Stretch the sentence to tell where the ducks swam.",
         say: "Stretch Two ducks swam by adding across the quiet pond at the end.",
         answer: "Two ducks swam across the quiet pond.",
@@ -328,7 +330,8 @@ export const WRITE_LEVELS = [
         why: "Two ducks swam across the quiet pond.",
       },
       {
-        emoji: "🙏", text: "Short sentence: Our family prayed.\nAdd at the end: before dinner",
+        emoji: "🙏", text: "Short sentence: Our family prayed.",
+        todo: "Add at the end: [before dinner]",
         prompt: "Stretch the sentence to tell when the family prayed.",
         say: "Stretch Our family prayed by adding before dinner at the end.",
         answer: "Our family prayed before dinner.",
@@ -480,7 +483,8 @@ export const WRITE_LEVELS = [
     items: [
       {
         emoji: "❄️",
-        text: "Finish the sentence. Tell WHY!\nI like winter because…",
+        text: "I like winter because…",
+        todo: "Finish the sentence. Tell WHY!",
         prompt: "Finish the sentence using 'because' to tell why.",
         say: "I like winter because. Now finish it! Tell why you like winter. The word because tells why.",
         skillLabel: "Uses 'because'",
@@ -493,7 +497,8 @@ export const WRITE_LEVELS = [
       },
       {
         emoji: "🐶",
-        text: "Finish the sentence. Tell WHY!\nDogs are good pets because…",
+        text: "Dogs are good pets because…",
+        todo: "Finish the sentence. Tell WHY!",
         prompt: "Finish the sentence using 'because' to tell why.",
         say: "Dogs are good pets because. Now finish it! Tell why dogs are good pets. The word because tells why.",
         skillLabel: "Uses 'because'",
@@ -506,7 +511,8 @@ export const WRITE_LEVELS = [
       },
       {
         emoji: "🏫",
-        text: "Finish the sentence. Tell WHY!\nI like recess because…",
+        text: "I like recess because…",
+        todo: "Finish the sentence. Tell WHY!",
         prompt: "Finish the sentence using 'because' to tell why.",
         say: "I like recess because. Now finish it! Tell why you like recess. The word because tells why.",
         skillLabel: "Uses 'because'",
@@ -519,7 +525,8 @@ export const WRITE_LEVELS = [
       },
       {
         emoji: "🌧️",
-        text: "Finish the sentence. Tell WHY!\nI stayed inside because…",
+        text: "I stayed inside because…",
+        todo: "Finish the sentence. Tell WHY!",
         prompt: "Finish the sentence using 'because' to tell why.",
         say: "I stayed inside because. Now finish it! Tell why you stayed inside. The word because tells why.",
         skillLabel: "Uses 'because'",
@@ -532,7 +539,8 @@ export const WRITE_LEVELS = [
       },
       {
         emoji: "📖",
-        text: "Finish the sentence. Tell WHY!\nI love bedtime stories because…",
+        text: "I love bedtime stories because…",
+        todo: "Finish the sentence. Tell WHY!",
         prompt: "Finish the sentence using 'because' to tell why.",
         say: "I love bedtime stories because. Now finish it! Tell why you love bedtime stories. The word because tells why.",
         skillLabel: "Uses 'because'",
@@ -545,7 +553,8 @@ export const WRITE_LEVELS = [
       },
       {
         emoji: "🎂",
-        text: "Finish the sentence. Tell WHY!\nMy birthday is special because…",
+        text: "My birthday is special because…",
+        todo: "Finish the sentence. Tell WHY!",
         prompt: "Finish the sentence using 'because' to tell why.",
         say: "My birthday is special because. Now finish it! Tell why your birthday is special. The word because tells why.",
         skillLabel: "Uses 'because'",
@@ -558,7 +567,8 @@ export const WRITE_LEVELS = [
       },
       {
         emoji: "⛪",
-        text: "Finish the sentence. Tell WHY!\nI like Sunday Mass because…",
+        text: "I like Sunday Mass because…",
+        todo: "Finish the sentence. Tell WHY!",
         prompt: "Finish the sentence using 'because' to tell why.",
         say: "I like Sunday Mass because. Now finish it! Tell why you like Sunday Mass. The word because tells why.",
         skillLabel: "Uses 'because'",
@@ -571,7 +581,8 @@ export const WRITE_LEVELS = [
       },
       {
         emoji: "🍕",
-        text: "Finish the sentence. Tell WHY!\nPizza is my favorite food because…",
+        text: "Pizza is my favorite food because…",
+        todo: "Finish the sentence. Tell WHY!",
         prompt: "Finish the sentence using 'because' to tell why.",
         say: "Pizza is my favorite food because. Now finish it! Tell why pizza is your favorite. The word because tells why.",
         skillLabel: "Uses 'because'",
@@ -597,7 +608,8 @@ export const WRITE_LEVELS = [
     items: [
       {
         emoji: "🐝",
-        text: "Write a TOPIC sentence for these facts:\n• Worker bees gather sweet nectar from flowers.\n• Other bees fan the nectar with their wings.\n• Soon it thickens into golden honey.",
+        text: "• Worker bees gather sweet nectar from flowers.\n• Other bees fan the nectar with their wings.\n• Soon it thickens into golden honey.",
+        todo: "Write a TOPIC sentence for these facts.",
         prompt: "Write a topic sentence that introduces how bees make honey.",
         say: "Write your own topic sentence about how honeybees make honey. Do not copy one of the bullet facts.",
         skillLabel: "Topic idea",
@@ -621,7 +633,8 @@ export const WRITE_LEVELS = [
       },
       {
         emoji: "🐢",
-        text: "Write a TOPIC sentence for these facts:\n• Mother sea turtles bury eggs in warm sand.\n• Months later, tiny turtles dig out together.\n• Baby turtles hurry straight to the ocean waves.",
+        text: "• Mother sea turtles bury eggs in warm sand.\n• Months later, tiny turtles dig out together.\n• Baby turtles hurry straight to the ocean waves.",
+        todo: "Write a TOPIC sentence for these facts.",
         prompt: "Write a topic sentence for a paragraph about baby sea turtles.",
         say: "Write a topic sentence telling what these sea turtle facts are all about.",
         skillLabel: "Topic idea",
@@ -644,7 +657,8 @@ export const WRITE_LEVELS = [
       },
       {
         emoji: "📚",
-        text: "Write a TOPIC sentence for these facts:\n• Always use a flat bookmark instead of folding corners.\n• Keep food and leaky water bottles away from pages.\n• Return books to the library shelf on time.",
+        text: "• Always use a flat bookmark instead of folding corners.\n• Keep food and leaky water bottles away from pages.\n• Return books to the library shelf on time.",
+        todo: "Write a TOPIC sentence for these facts.",
         prompt: "Write a topic sentence about taking care of library books.",
         say: "Write a topic sentence that introduces caring for library books.",
         skillLabel: "Topic idea",
@@ -667,7 +681,8 @@ export const WRITE_LEVELS = [
       },
       {
         emoji: "🍂",
-        text: "Write an OPINION with a REASON:\nWhich season is the best? Tell why!",
+        text: "Question: Which season is the best?",
+        todo: "Write an OPINION with a REASON. Tell why!",
         prompt: "Write your opinion about the best season and explain why with 'because'.",
         say: "Which season do you think is best? Write your opinion in a complete sentence using because to give a reason.",
         skillLabel: "Season + because",
@@ -685,7 +700,8 @@ export const WRITE_LEVELS = [
       },
       {
         emoji: "🛝",
-        text: "Write an OPINION with a REASON:\nWhy is recess important for students?",
+        text: "Question: Why is recess important for students?",
+        todo: "Write an OPINION with a REASON.",
         prompt: "Write one sentence telling why recess matters, using 'because'.",
         say: "Write a sentence explaining why recess is important, using because to share your reason.",
         skillLabel: "Uses 'because'",
@@ -703,7 +719,8 @@ export const WRITE_LEVELS = [
       },
       {
         emoji: "📖",
-        text: "Write an OPINION with a REASON:\nWhy is reading every day a good habit?",
+        text: "Question: Why is reading every day a good habit?",
+        todo: "Write an OPINION with a REASON.",
         prompt: "Write your opinion with a reason using 'because' or 'since'.",
         say: "Write a sentence telling why reading every day is good, using because to tell why.",
         skillLabel: "Uses 'because'",
@@ -721,7 +738,8 @@ export const WRITE_LEVELS = [
       },
       {
         emoji: "🥪",
-        text: "Write a TRANSITION step:\nStep 1: Spread peanut butter on one slice of bread.\nStep 2: Now write the NEXT step to finish the sandwich!",
+        text: "Step 1: Spread peanut butter on one slice of bread.",
+        todo: "Write the NEXT step to finish the sandwich. Start with a TRANSITION word!",
         prompt: "Start with a transition word (Next, Then, or Finally) to tell the next step.",
         say: "Step 1 spreads peanut butter. Start your sentence with a transition word like Next, Then, or Finally to finish making the sandwich.",
         skillLabel: "Transition word",
@@ -739,7 +757,8 @@ export const WRITE_LEVELS = [
       },
       {
         emoji: "⛈️",
-        text: "Write a TRANSITION sentence:\nEarlier: Our soccer game looked sunny.\nContrast: Write a sentence starting with 'However,' or 'Suddenly,' about the weather!",
+        text: "Earlier: Our soccer game looked sunny.",
+        todo: "Write a TRANSITION sentence. Start with [However,] or [Suddenly,] and tell how the weather changed.",
         prompt: "Start with 'However,' or 'Suddenly,' to show what changed.",
         say: "Start a sentence with However or Suddenly to tell how the sunny soccer game changed.",
         skillLabel: "However / Suddenly",
@@ -903,7 +922,8 @@ export const WRITE_LEVELS = [
     items: [
       {
         type: "type-sentence", emoji: "🔎",
-        text: "Draft: The boys left there muddy boots by the porch door\nEdit: Fix the homophone (there/their/they're) and add the end mark.",
+        text: "Draft: The boys left there muddy boots by the porch door",
+        todo: "Fix the homophone ([there] / [their] / [they're]) and add the end mark.",
         prefill: "The boys left there muddy boots by the porch door",
         prompt: "Tap inside the draft to fix 'there' and finish the sentence.",
         say: "Edit this draft: The boys left there muddy boots by the porch door. Change there to the word that shows they own the boots, and add a period.",
@@ -914,7 +934,8 @@ export const WRITE_LEVELS = [
       },
       {
         type: "type-sentence", emoji: "🔎",
-        text: "Draft: your going to love grandmas homemade apple pie\nEdit: Fix your/you're, capital letters, apostrophe, and end mark.",
+        text: "Draft: your going to love grandmas homemade apple pie",
+        todo: "Fix [your] / [you're], capital letters, apostrophe, and end mark.",
         prefill: "your going to love grandmas homemade apple pie",
         prompt: "Edit the draft to fix capitalization and apostrophes.",
         say: "Edit this draft: your going to love grandmas homemade apple pie.",
@@ -930,7 +951,8 @@ export const WRITE_LEVELS = [
       },
       {
         type: "type-sentence", emoji: "🔎",
-        text: "Draft: We packed too warm blankets because it got to chilly at camp\nEdit: Swap the confused 'too' and 'to', and end cleanly.",
+        text: "Draft: We packed too warm blankets because it got to chilly at camp",
+        todo: "Swap the confused [too] and [to], and end cleanly.",
         prefill: "We packed too warm blankets because it got to chilly at camp",
         prompt: "Fix the number word (two/too) and 'too' before chilly, plus the period.",
         say: "Edit this draft: We packed too warm blankets because it got to chilly at camp.",
@@ -941,7 +963,8 @@ export const WRITE_LEVELS = [
       },
       {
         type: "type-sentence", emoji: "🔎",
-        text: "Draft: Aunt Clara planted tulip bulbs in october she watered them well\nEdit: Fix the month capital and separate the run-on.",
+        text: "Draft: Aunt Clara planted tulip bulbs in october she watered them well",
+        todo: "Fix the month capital and separate the run-on.",
         prefill: "Aunt Clara planted tulip bulbs in october she watered them well",
         prompt: "Edit the draft to capitalize October and fix the run-on.",
         say: "Edit this draft: Aunt Clara planted tulip bulbs in october she watered them well.",
@@ -1247,7 +1270,8 @@ export const WRITE_LEVELS = [
     items: [
       {
         emoji: "⛰️",
-        text: "Draft: The trail was steep and rocky. We made it to the top.\nEdit: Show a surprise. Pick However, Similarly, or Specifically.",
+        text: "Draft: The trail was steep and rocky. We made it to the top.",
+        todo: "Show a surprise. Pick [However], [Similarly], or [Specifically].",
         prefill: "The trail was steep and rocky. We made it to the top.",
         prompt: "Add the linking word and a comma to the second sentence.",
         say: "Edit this draft: The trail was steep and rocky. We made it to the top. Show a surprise. Pick However, Similarly, or Specifically.",
@@ -1262,7 +1286,8 @@ export const WRITE_LEVELS = [
       },
       {
         emoji: "🕯️",
-        text: "Draft: The power went out during the storm. We ate dinner by candlelight.\nEdit: Show a result. Pick Consequently, In contrast, or Similarly.",
+        text: "Draft: The power went out during the storm. We ate dinner by candlelight.",
+        todo: "Show a result. Pick [Consequently], [In contrast], or [Similarly].",
         prefill: "The power went out during the storm. We ate dinner by candlelight.",
         prompt: "Add the linking word and a comma to the second sentence.",
         say: "Edit this draft: The power went out during the storm. We ate dinner by candlelight. Show a result. Pick Consequently, In contrast, or Similarly.",
@@ -1276,7 +1301,8 @@ export const WRITE_LEVELS = [
       },
       {
         emoji: "📚",
-        text: "Draft: A library card lets you borrow books for free. Many libraries have quiet places to study.\nEdit: Add one more good thing. Pick In addition, In contrast, or Consequently.",
+        text: "Draft: A library card lets you borrow books for free. Many libraries have quiet places to study.",
+        todo: "Add one more good thing. Pick [In addition], [In contrast], or [Consequently].",
         prefill: "A library card lets you borrow books for free. Many libraries have quiet places to study.",
         prompt: "Add the linking word and a comma to the second sentence.",
         say: "Edit this draft: A library card lets you borrow books for free. Many libraries have quiet places to study. Add one more good thing. Pick In addition, In contrast, or Consequently.",
@@ -1290,7 +1316,8 @@ export const WRITE_LEVELS = [
       },
       {
         emoji: "🐢",
-        text: "Draft: Frogs lay their eggs in water. Turtles bury their eggs in sand.\nEdit: Show a difference. Pick In contrast, Similarly, or Specifically.",
+        text: "Draft: Frogs lay their eggs in water. Turtles bury their eggs in sand.",
+        todo: "Show a difference. Pick [In contrast], [Similarly], or [Specifically].",
         prefill: "Frogs lay their eggs in water. Turtles bury their eggs in sand.",
         prompt: "Add the linking word and a comma to the second sentence.",
         say: "Edit this draft: Frogs lay their eggs in water. Turtles bury their eggs in sand. Show a difference. Pick In contrast, Similarly, or Specifically.",
@@ -1304,7 +1331,8 @@ export const WRITE_LEVELS = [
       },
       {
         emoji: "🐻",
-        text: "Draft: Bears sleep through much of the winter. Some bats rest in caves until spring.\nEdit: Show that they are alike. Pick Similarly, Consequently, or In contrast.",
+        text: "Draft: Bears sleep through much of the winter. Some bats rest in caves until spring.",
+        todo: "Show that they are alike. Pick [Similarly], [Consequently], or [In contrast].",
         prefill: "Bears sleep through much of the winter. Some bats rest in caves until spring.",
         prompt: "Add the linking word and a comma to the second sentence.",
         say: "Edit this draft: Bears sleep through much of the winter. Some bats rest in caves until spring. Show that they are alike. Pick Similarly, Consequently, or In contrast.",
@@ -1318,7 +1346,8 @@ export const WRITE_LEVELS = [
       },
       {
         emoji: "🥫",
-        text: "Draft: Our class helped the food pantry. We sorted two hundred cans on Saturday.\nEdit: Give the exact details. Pick Specifically, In contrast, or Similarly.",
+        text: "Draft: Our class helped the food pantry. We sorted two hundred cans on Saturday.",
+        todo: "Give the exact details. Pick [Specifically], [In contrast], or [Similarly].",
         prefill: "Our class helped the food pantry. We sorted two hundred cans on Saturday.",
         prompt: "Add the linking word and a comma to the second sentence.",
         say: "Edit this draft: Our class helped the food pantry. We sorted two hundred cans on Saturday. Give the exact details. Pick Specifically, In contrast, or Similarly.",
@@ -1332,7 +1361,8 @@ export const WRITE_LEVELS = [
       },
       {
         emoji: "📝",
-        text: "Draft: Leo practiced his spelling words every night. He got every word right on the test.\nEdit: Show a result. Pick Consequently, Similarly, or Specifically.",
+        text: "Draft: Leo practiced his spelling words every night. He got every word right on the test.",
+        todo: "Show a result. Pick [Consequently], [Similarly], or [Specifically].",
         prefill: "Leo practiced his spelling words every night. He got every word right on the test.",
         prompt: "Add the linking word and a comma to the second sentence.",
         say: "Edit this draft: Leo practiced his spelling words every night. He got every word right on the test. Show a result. Pick Consequently, Similarly, or Specifically.",
@@ -1346,7 +1376,8 @@ export const WRITE_LEVELS = [
       },
       {
         emoji: "⚽",
-        text: "Draft: Our team lost the big game. We cheered for each other all the way home.\nEdit: Show a surprise. Pick However, In addition, or Specifically.",
+        text: "Draft: Our team lost the big game. We cheered for each other all the way home.",
+        todo: "Show a surprise. Pick [However], [In addition], or [Specifically].",
         prefill: "Our team lost the big game. We cheered for each other all the way home.",
         prompt: "Add the linking word and a comma to the second sentence.",
         say: "Edit this draft: Our team lost the big game. We cheered for each other all the way home. Show a surprise. Pick However, In addition, or Specifically.",
