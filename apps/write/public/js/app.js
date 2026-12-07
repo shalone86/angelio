@@ -15,7 +15,7 @@ import { watchStuck, placeholderFor } from "./stuck.js";
 import { isIntro } from "./kit/today.js";
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
 import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
-import { GRADES, LEVELS, PER_LEVEL, levelById, makeLevel, starsFor, QWERTY_ROWS, normalizeSpaces, nextGuidedKey, checkTypedSentence, evaluateChecklist, checkFreeWrite } from "./writing.js";
+import { GRADES, LEVELS, PER_LEVEL, levelById, makeLevel, starsFor, QWERTY_ROWS, normalizeSpaces, nextGuidedKey, checkTypedSentence, evaluateChecklist, checkFreeWrite, passageLines, todoParts, todoVoice } from "./writing.js";
 
 import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
 import * as todayMod from "./today.js";
@@ -167,10 +167,28 @@ function viewPlay(id) {
 
 const blankHtml = (s) => esc(s).replace(/___/g, `<span class="blank" aria-label="blank"></span>`);
 
+// The words on the card: each labeled line gets its chip ("Short sentence"), plain lines stay together.
 function formatPassage(text) {
-  const m = /^(Plain sentence|Short sentence|Fix|Run-on|Telling sentence|Opinion|Draft|Wordy|Topic):\s*(.+)$/s.exec(text);
-  if (!m) return `<div class="passage">${blankHtml(text)}</div>`;
-  return `<div class="passage"><span class="tag-label">${esc(m[1])}</span><div class="passage-text">${blankHtml(m[2])}</div></div>`;
+  const lines = passageLines(text);
+  if (!lines.some((l) => l.label)) return `<div class="passage">${blankHtml(text)}</div>`;
+  const out = [];
+  let run = [];
+  const flush = () => { if (run.length) out.push(`<div class="passage-text">${blankHtml(run.join("\n"))}</div>`); run = []; };
+  for (const l of lines) {
+    if (!l.label) { run.push(l.text); continue; }
+    flush();
+    out.push(`<span class="tag-label">${esc(l.label)}</span><div class="passage-text">${blankHtml(l.text)}</div>`);
+  }
+  flush();
+  return `<div class="passage">${out.join("")}</div>`;
+}
+
+// What to do with the words, in its own ✏️ box so it never looks like part of the sentence.
+// [Words to type] show as word chips.
+function todoHtml(todo) {
+  if (!todo) return "";
+  const html = todoParts(todo).map((p) => p.word ? `<span class="todo-word">${esc(p.text)}</span>` : esc(p.text)).join("");
+  return `<div class="todo"><span class="todo-icon" aria-hidden="true">✏️</span><span class="todo-text">${html}</span></div>`;
 }
 
 function paperHtml(p) {
@@ -187,7 +205,7 @@ function boardVoiceText(q) {
   if (q.base) return q.base.join(" ");
   if (q.paper) return [q.paper.date, q.paper.greeting, q.paper.body, q.paper.closing, q.paper.signature].filter(Boolean).join(". ").replace(/___/g, "blank");
   if (q.envelope) return [q.envelope.name, q.envelope.street, q.envelope.city].join(". ").replace(/___/g, "blank");
-  if (q.text) return q.text.replace(/___/g, "blank");
+  if (q.text) return [q.text.replace(/___/g, "blank"), q.todo && todoVoice(q.todo)].filter(Boolean).join("\n");
   return q.say;
 }
 
@@ -203,6 +221,7 @@ function boardContextHtml(q) {
   } else if (q.text) {
     parts.push(formatPassage(q.text));
   }
+  if (q.todo) parts.push(todoHtml(q.todo));
   if (q.base || q.paper || q.envelope || q.text) {
     parts.push(`<button type="button" class="btn small read-me" data-own-sound data-read-board>🔊 Read it to me</button>`);
   }
