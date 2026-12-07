@@ -463,19 +463,19 @@ function buildFrontMaps(item, { artMode, thumbImg, designKey, stateKey, showLabe
   // Harmonious contrast medallion behind artwork so light items (Shell, Lamb, Sword, Dove) never blend into cream/pastel
   const medCy = showLabels ? 248 : 304;
   const medR = showLabels ? 168 : 196;
-  const medColor = darkenColor(item.cardBg || "#e6dec8", 0.72, 0.28);
-  const medEdge = darkenColor(item.cardBg || "#e6dec8", 0.88, 0.14);
+  const medColor = darkenColor(item.cardBg || "#e6dec8", 0.54, 0.36);
+  const medEdge = darkenColor(item.cardBg || "#e6dec8", 0.72, 0.24);
   const mg = ctx.createRadialGradient(TW / 2, medCy, medR * 0.15, TW / 2, medCy, medR);
   mg.addColorStop(0, medColor);
-  mg.addColorStop(0.68, medEdge);
+  mg.addColorStop(0.66, medEdge);
   mg.addColorStop(1, "rgba(255,255,255,0)");
   ctx.fillStyle = mg;
   ctx.beginPath();
   ctx.arc(TW / 2, medCy, medR, 0, Math.PI * 2);
   ctx.fill();
 
-  ctx.strokeStyle = "rgba(44, 52, 74, 0.16)";
-  ctx.lineWidth = 3;
+  ctx.strokeStyle = "rgba(38, 46, 70, 0.28)";
+  ctx.lineWidth = 4;
   ctx.beginPath();
   ctx.arc(TW / 2, medCy, medR * 0.78, 0, Math.PI * 2);
   ctx.stroke();
@@ -616,10 +616,12 @@ const HOLO_FRAG = `
     float sil = smoothstep(0.08, 0.45, mask.r);
     float artProtect = uIsFront > 0.5 ? (1.0 - sil) : 1.0;
 
-    float holoAmt = (uIsFront > 0.5 ? (0.18 + 0.24 * fresnel + 0.14 * spec) : (0.36 + 0.38 * fresnel + 0.35 * spec)) * artProtect;
-    vec3 col = mix(base.rgb, base.rgb * (0.68 + prism * 1.18) + prism * 0.22, holoAmt);
-    col += prism * glint * (uIsFront > 0.5 ? 0.44 : 0.65) * artProtect;
-    col += vec3(1.0, 0.99, 0.96) * spec * (uIsFront > 0.5 ? (0.04 + 0.22 * artProtect) : 0.62);
+    float holoAmt = (uIsFront > 0.5 ? (0.24 + 0.26 * fresnel + 0.14 * spec) : (0.36 + 0.38 * fresnel + 0.35 * spec)) * artProtect;
+    vec3 frontTint = base.rgb * (0.76 + prism * 0.62) + prism * 0.14;
+    vec3 backTint = base.rgb * (0.68 + prism * 1.18) + prism * 0.22;
+    vec3 col = mix(base.rgb, uIsFront > 0.5 ? frontTint : backTint, holoAmt);
+    col += prism * glint * (uIsFront > 0.5 ? 0.38 : 0.65) * artProtect;
+    col += vec3(1.0, 0.99, 0.96) * spec * (uIsFront > 0.5 ? (0.03 + 0.18 * artProtect) : 0.58);
     gl_FragColor = vec4(col, 1.0);
   }
 `;
@@ -781,11 +783,11 @@ export class CardStage3D {
     this.renderer.setScissorTest(true);
 
     this.scene = new THREE.Scene();
-    this.scene.add(new THREE.HemisphereLight("#fff9ef", "#46526a", 0.95));
-    this.keyLight = new THREE.DirectionalLight("#fff5e2", 1.05);
+    this.scene.add(new THREE.HemisphereLight("#fff9ef", "#46526a", 0.56));
+    this.keyLight = new THREE.DirectionalLight("#fff5e2", 0.54);
     this.keyLight.position.set(2.8, 3.6, 5.5);
     this.scene.add(this.keyLight);
-    this.rimLight = new THREE.DirectionalLight("#c8dcff", 0.55);
+    this.rimLight = new THREE.DirectionalLight("#c8dcff", 0.26);
     this.rimLight.position.set(-3.2, -2.0, 3.5);
     this.scene.add(this.rimLight);
 
