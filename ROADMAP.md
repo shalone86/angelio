@@ -147,11 +147,15 @@ comics and seasons are a welcome "bonus shelf", not required.
 generated art, some robot voice): Pico Parish pixel style throughout, his face in each one (the kids love it), East and West
 together, up to date. The old scripts are a head start. The video set is finished when every pillar lesson (~45) and every
 church history stop (~25) has its new video and quiz: about 70 in all. Old videos stay up until their new one replaces them;
-saints, popes and seasonal extras beyond that are a bonus shelf. Music stays open-ended beyond the 24-song Catechism Music Series below.
+saints, popes and seasonal extras beyond that are a bonus shelf. Music stays open-ended beyond the 32-song Catechism Music Series below.
 - **Lesson Studio Procedural VFX (`workshop/video/`):** Reserve MagicaVoxel VFX marker hexes (e.g., flame tip, smoke/incense emitter) and render deterministic per-frame flickering radial candle glow, curling rising smoke puffs, and halo shimmer directly in `workshop/video/voxel-draw.js` and `Voxel.tsx` (zero external 3D software required).
 
-## Catechism Music Series (24 Songs)
-Companion songs paired with `workshop/plan/videos.yml` and procedural voxel music videos (`voxel-draw.js` / `Voxel.tsx`):
+## Catechism Music Series (32 Songs)
+Companion songs paired with `workshop/plan/videos.yml` and procedural voxel music videos (`voxel-draw.js` / `Voxel.tsx`).
+Fewer words and more repeats keep kids listening (owner, Dec 2, 2026), so each song keeps to a few core ideas; 11 and 13
+are list songs (a line or two per sacrament or season over a shared chorus). **Source quotes for every song**
+(Catechism and Christ – Our Pascha, East and West; no lyrics, the words are his): `workshop/plan/song-quotes.yml`,
+checked with `npm run check-songs` in `workshop/` (the CoP ones need his Mac).
 
 ### 1. The Creed — What We Believe (`believe`, 7 songs)
 Upbeat, storytelling-style tracks walking through salvation history:
@@ -161,12 +165,12 @@ Upbeat, storytelling-style tracks walking through salvation history:
 4. **From Adam to Jesus** (`the-story-of-salvation`)
 5. **God Became Man** (`why-did-god-become-man`, `the-life-of-jesus`, `who-is-mary`)
 6. **Cross, Tomb & Sky** (`why-did-jesus-die-on-the-cross`, `what-is-the-resurrection-of-christ`, `what-is-the-ascension`)
-7. **Fire, One Church & Heaven** (`who-is-the-holy-spirit`, `what-is-the-church`, `why-are-there-bad-people-in-the-church`, `what-is-heaven`, `what-is-infallibility`)
+7. **Fire & One Church** (working name; `who-is-the-holy-spirit`, `what-is-the-church`, `why-are-there-bad-people-in-the-church`, `what-is-infallibility`): heaven moved to 32
 
 ### 2. The Sacraments — How We Worship (`celebrate`, 6 songs)
 Concrete, visual voxel tracks (with East/West side-by-side and Schoolhouse Rock!-style list):
 8. **Water & Light** (`what-is-baptism`)
-9. **Bread & Wine** (`what-is-the-eucharist`, `what-happens-at-mass`)
+9. **Bread & Wine** (`what-is-the-eucharist`): only the Eucharist and the Real Presence; the Mass and the Divine Liturgy are 25 and 26
 10. **Clean Slate** (`what-is-confession`)
 11. **The Other Four** (`what-is-confirmation`, `what-is-anointing-of-the-sick`, `what-is-marriage`, `what-is-holy-orders`)
 12. **Inside God's House** (`why-are-there-statues-and-paintings-in-churches`, `what-is-the-byzantine-rite`, `what-does-byzantine-mean`, `inside-a-byzantine-church`)
@@ -187,7 +191,18 @@ Slower, melodic, lullaby-adjacent tracks for morning and bedtime routines:
 21. **Hail Mary** (`the-hail-mary`)
 22. **Glory Be** (`the-glory-be`)
 23. **Beads & Breath** (`the-jesus-prayer`, `the-rosary`)
-24. **Morning & Night** (`morning-and-night-prayers`, `what-are-the-stations-of-the-cross`)
+24. **Morning & Night** (`morning-and-night-prayers`): the Stations moved to 31
+
+### 5. Added Dec 2, 2026 (8 songs; working names)
+Which tradition leads each one:
+25. **The Mass** (`what-happens-at-mass`): West leads
+26. **The Divine Liturgy** (`what-happens-at-mass`): East leads
+27. **The Hours**: both
+28. **Vespers**: East leads
+29. **Adoration**: West leads
+30. **Lord, Have Mercy** (the litanies): both
+31. **Lent & Fasting** (`what-is-lent`, `what-are-the-stations-of-the-cross`): both; Ash Wednesday, Clean Monday, the Great Fast, both ways of fasting, the Stations
+32. **Heaven & the Saints** (`what-is-heaven`): both; heaven and the communion of saints
 
 **Church history, East and West, very short** (owner, Nov 18): one walk from Pentecost to today, joined to the salvation
 history timeline, so parents have it in one place. Fenced: about 25 stops, a couple per few centuries; each stop is one short

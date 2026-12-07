@@ -68,6 +68,7 @@ theme and publishing, Battles, Town, the PICO-8 game tools). His adult videos ar
 | `npm run new -- course <slug> "<Title>"` | scaffold a course |
 | `npm run new -- lesson <course> "<Title>"` | scaffold the next lesson |
 | `npm run check` | verify quotations against sources |
+| `npm run check-songs [-- <n>]` | verify the Catechism songs' source quotes (`plan/song-quotes.yml`) |
 | `npm run stills` | contact sheet of every scene (`dist/…/contact-sheet.jpg`) |
 | `npm run prepare-lesson` | timing + `recording-script.md` |
 | `npm run render` | `lesson.mp4` + `poster.jpg` (several minutes; run in background) |

@@ -1,4 +1,4 @@
-# The workshop (the Lesson Studio, on her Mac). Not part of the website.
+# The workshop (the Lesson Studio, on his Mac). Not part of the website.
 node_modules
 dist/
 video/public/*/
@@ -8,6 +8,7 @@ courses/*/*/sources/
 courses/*/*/audio/.take-full.wav
 courses/*/*/camera/
 sources-local/
+plan/sources/
 studio/player/player.js
 sprites/.deleted/
 sprites/.replaced/
