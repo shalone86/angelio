@@ -1,0 +1,148 @@
+# "Is it pagan?" video 3 of 3 (owner, Dec 4, 2026): a short video for any age, to send anyone who says Easter is pagan.
+# An OUTLINE, drafted by Claude: each point has its anchor quotation and the facts behind it (notes). Shalone writes
+# the explanations, the intro and the outro in his own words. Aim: 2–3 minutes, about 350–400 words.
+status: draft
+course: celebrate
+number: 5
+slug: is-easter-pagan
+title: Is Easter Pagan?
+excerpt: >-
+  Was Easter named for a goddess? What the name means, how early Christians kept the feast, and why it's about a real event.
+
+sources:
+  - id: ugcc
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church, 215, 559"
+    file: sources-local/ugcc-catechism.txt
+    url: https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf
+  - id: irenaeus-fragments
+    label: Saint Irenaeus, Fragments from the Lost Writings, 3 (his letter to Pope Victor)
+    url: https://www.newadvent.org/fathers/0134.htm
+  - id: ccc-p1s
+    label: Catechism of the Catholic Church, 639, 643
+    url: https://www.vatican.va/archive/ENG0015/__P1S.HTM
+  - id: ccc-p39
+    label: Catechism of the Catholic Church, 1170
+    url: https://www.vatican.va/archive/ENG0015/__P39.HTM
+  - id: ce-easter
+    label: Catholic Encyclopedia (1909), Easter
+    url: https://www.newadvent.org/cathen/05224d.htm
+  # Background only (never quoted).
+  - id: ca-not-pagan
+    label: "Jon Sorensen, No, Easter Is Not a Pagan Holiday, Catholic Answers Magazine"
+    url: https://www.catholic.com/magazine/online-edition/no-easter-is-not-a-pagan-holiday
+    reference: true
+  - id: ca-not-secretly-pagan
+    label: "Tom Nash, Easter Is Not a Secretly Pagan Holiday, Catholic Answers Magazine"
+    url: https://www.catholic.com/magazine/online-edition/easter-is-not-a-secretly-pagan-holiday
+    reference: true
+  - id: ca-ishtar
+    label: "Tom Nash, Is \"Easter\" an English Translation of \"Ishtar\"?, Catholic Answers"
+    url: https://www.catholic.com/qa/is-easter-an-english-translation-of-ishtar
+    reference: true
+
+intro:
+  # Shalone writes the start of the intro before this; it always ends with these words (his).
+  text: >-
+    I'm your host Shalone Cason, and let's begin in the name of the Father and of the Son and of the Holy Spirit.
+  notes:
+    - Aim for about 30–40 words in front of the fixed lines.
+    - "The question to open with: have you heard someone say Easter is named after a pagan goddess, or that it's really a spring festival? Let's see what history says."
+  scenes:
+    - type: title
+    - type: host
+      at: I'm your host
+    - type: trinity
+      at: in the name of the Father
+      cues: {son: the Son, spirit: the Holy Spirit}
+
+points:
+  - heading: Pascha means Passover
+    quote:
+      lead: Most Christians in the world don't even call it Easter. They call it Pascha, like this line from Christ – Our Pascha.
+      text: >-
+        Pascha, Pascha of the Lord, for from death to life, and from earth to heaven Christ God has led us.
+      source: ugcc
+      cite: Christ – Our Pascha 215
+      highlight: Pascha
+    text: ""   # Shalone's words, 60–100.
+    notes:
+      - "Pascha comes from the Hebrew Pesach, Passover. Most Christians name the feast from it (Catholic Answers), like Pascua in Spanish and Pâques in French. Jesus died and rose at Passover time: he is the new Passover Lamb."
+      - "Only English (and German) use a word like Easter. Saint Bede, writing about 725, said the month Eosturmonath was named for a goddess, Eostre. The Catholic Encyclopedia says this goddess is otherwise unknown, and Bede is the only source for her; Catholic Answers says he may have been mistaken. Another theory: the name came from a Latin phrase for Easter week, in albis, through Old High German."
+      - "Ishtar: Catholic Answers finds no link. The names only look alike in English."
+      - "A name doesn't change a feast: Saturday is named after Saturn, and nobody thinks we worship him on Saturdays."
+      - "Quiz idea: what does Pascha mean? (Passover / spring / sunrise)"
+
+  - heading: Kept from the beginning
+    quote:
+      lead: Christians kept this feast long before anyone spoke English. About the year 190, Saint Irenaeus wrote about a visit
+        from decades before.
+      text: >-
+        when the blessed Polycarp was sojourning in Rome in the time of Anicetus
+      source: irenaeus-fragments
+      cite: Saint Irenaeus, letter to Pope Victor
+      highlight: Polycarp
+    text: ""
+    notes:
+      - "Saint Polycarp, bishop of Smyrna, learned from the apostle John. He visited Pope Anicetus in Rome, about the year 155. They disagreed about which day to keep the feast, but they stayed friends: Irenaeus says they parted in peace (Irenaeus, fragment 3)."
+      - "Polycarp kept the day the way John had (Irenaeus: observed by John the disciple of our Lord). So the feast goes back to the apostles: centuries before Bede and his English month."
+      - "The disagreement was about the day: some kept it on 14 Nisan with the Jewish Passover (the Quartodecimans); Rome kept the Sunday after, the day of the Resurrection (Catholic Encyclopedia)."
+      - "At the Council of Nicaea in 325, all the Churches agreed on one way to set the date (CCC 1170, a checkable line if you want one). The feast was already being kept; only the day was argued about (Catholic Answers)."
+      - "Bunnies and eggs: nobody knows for sure where they came from; some say the Easter bunny came to America with German settlers in the 1700s (Catholic Answers, citing History.com). They're fun extras, not the feast."
+      - "Quiz idea (true or false): Christians kept Easter more than 100 years after Jesus rose, long before the name Easter. (true)"
+
+  - heading: A real event
+    quote:
+      lead: Easter isn't about spring. It's about something that really happened, as the Catechism says of Christ's Resurrection.
+      text: >-
+        a real event, with manifestations that were historically verified, as the New Testament bears witness
+      source: ccc-p1s
+      cite: Catechism 639
+      highlight: a real event
+    text: ""
+    notes:
+      - "The Catechism points to St. Paul in 1 Corinthians 15, who lists people who saw the risen Jesus, more than 500 of them at once (verse 6), most still alive when he wrote."
+      - "The women found the tomb empty first (CCC 640–641). The apostles didn't expect it and doubted at first (CCC 643–644), which is why the Catechism calls it impossible not to acknowledge it as an historical fact (CCC 643)."
+      - "The East's line, if you want a second one: Christ – Our Pascha says every Sunday is a commemoration of Pascha (CoP 559)."
+      - "The greeting to end on: Christ is risen! Indeed he is risen!"
+      - "Quiz idea: who found Jesus' tomb empty first? (the women / the soldiers / the emperor)"
+
+outro:
+  # Shalone writes the start of the outro before this; it always ends with these words (his).
+  text: >-
+    Thanks for learning with us. I've been your host Shalone, and until next time, stay holy, my friends.
+  notes:
+    - "Recap: Pascha means Passover · kept from the beginning · a real event."
+    - "If someone tells you Easter is pagan, send them this video."
+    - Aim for about 30–40 words, ending with your usual sign-off.
+  scenes:
+    - type: recap
+
+# Quotes: the Irenaeus and CCC lines were read on their pages (Dec 4, 2026). The CoP 215 line was read by eye from the
+# PDF (it's in workshop/plan/song-quotes.yml on PR #2 too): run npm run check on the Mac before recording.
+# Not in the sources read, so not in the notes: Melito of Sardis' homily On Pascha, and where egg customs came from.
+
+voxels:
+  note: "Characters are 8 × 8 × 8, facing front, one .vox per pose (same as Candle Rack)."
+  characters:
+    - slug: east-bishop-idle
+      label: Saint Polycarp (Eastern bishop)
+      note: "Point 2 — visiting Rome (shared)"
+    - slug: pope-idle
+      label: Pope Anicetus
+      note: "Point 2 — greeting Polycarp (shared)"
+    - slug: myrrh-bearers
+      label: The women at the tomb
+      note: "Point 3 — first to find the tomb empty"
+    - slug: st-paul-idle
+      label: Saint Paul
+      note: "Point 3 — writing 1 Corinthians (shared)"
+  props:
+    - slug: passover-lamb
+      label: Lamb
+      note: "Point 1 — Pascha means Passover"
+    - slug: empty-tomb
+      label: Empty tomb with the stone rolled away
+      note: "Point 3"
+    - slug: paschal-candle
+      label: Paschal candle
+      note: "Point 3 — Christ is risen"

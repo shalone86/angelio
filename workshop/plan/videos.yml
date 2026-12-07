@@ -236,6 +236,15 @@ videos:
         - {slug: easter-fire, label: Easter fire, note: "Holy Saturday new fire and Exodus pillar of fire (shared with What Is Holy Week?)"}
         - {slug: red-easter-egg, label: Red Easter egg, note: "Dyed red to symbolize Easter joy"}
         - {slug: full-moon, label: Full moon, note: "First Sunday after the first spring full moon"}
+  # "Is it pagan?" (his idea, Dec 4, 2026): three new 2–3 minute videos, any age, to send anyone who says a feast is
+  # pagan. New videos (they replace nothing). Christmas first, as soon as it's ready.
+  - {id: is-christmas-really-jesus-birthday, title: "Is Christmas Really Jesus' Birthday?", course: celebrate, status: todo,
+     lesson: celebrate/03-is-christmas-really-jesus-birthday,
+     note: "Starter script drafted; rework it in your words. Tom Schmidt's 2026 find (Inspiring Philosophy video). Run npm run check (CoP 574)"}
+  - {id: is-halloween-pagan, title: "Is Halloween Pagan?", course: celebrate, status: todo, lesson: celebrate/04-is-halloween-pagan,
+     note: "Outline: quotes and facts per point; All Hallows' Eve, Gregory III's November 1, saints' birthdays in heaven"}
+  - {id: is-easter-pagan, title: "Is Easter Pagan?", course: celebrate, status: todo, lesson: celebrate/05-is-easter-pagan,
+     note: "Outline: quotes and facts per point; Pascha means Passover, Polycarp and Anicetus, the Resurrection as a real event"}
 
   # ── Pillar 3: how we live ──
   - id: what-is-the-golden-rule-moral-lesson
