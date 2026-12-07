@@ -718,15 +718,20 @@ export class CardStage3D {
     // Harmonious contrast medallion behind sign art (saint portraits already have their own 3D glow halo)
     if (card.kind !== "saint") {
       const medCy = 246, medR = 166;
-      const medColor = darkenColor(s.cardBg || "#e6dec8", 0.54, 0.36);
-      const medEdge = darkenColor(s.cardBg || "#e6dec8", 0.72, 0.24);
+      const isLightPaper = designKey === "classic" || designKey === "glass";
+      const medColor = isLightPaper
+        ? darkenColor(s.cardBg || "#e6dec8", 0.80, 0.14)
+        : darkenColor(s.cardBg || "#e6dec8", 0.54, 0.36);
+      const medEdge = isLightPaper
+        ? darkenColor(s.cardBg || "#e6dec8", 0.90, 0.08)
+        : darkenColor(s.cardBg || "#e6dec8", 0.72, 0.24);
       const mg = ctx.createRadialGradient(W / 2, medCy, medR * 0.15, W / 2, medCy, medR);
       mg.addColorStop(0, medColor);
       mg.addColorStop(0.66, medEdge);
       mg.addColorStop(1, "rgba(255,255,255,0)");
       ctx.fillStyle = mg;
       ctx.beginPath(); ctx.arc(W / 2, medCy, medR, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = "rgba(38, 46, 70, 0.26)"; ctx.lineWidth = 4;
+      ctx.strokeStyle = isLightPaper ? "rgba(54, 52, 68, 0.14)" : "rgba(38, 46, 70, 0.26)"; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.arc(W / 2, medCy, medR * 0.78, 0, Math.PI * 2); ctx.stroke();
     }
 
