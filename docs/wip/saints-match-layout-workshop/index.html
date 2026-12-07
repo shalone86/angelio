@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saints Match: 4 Layout &amp; UX Options Workshop</title>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="workshop.css">
+</head>
+<body>
+  <header class="ws-head">
+    <div class="ws-title-row">
+      <h1>Saints Match — Mobile &amp; Desktop Layout Workshop</h1>
+      <span class="ws-pill" id="bake-status">Loading 3D cards &amp; saints…</span>
+    </div>
+    <p class="ws-sub">Diagnosed why live play turned pitch-black &amp; clipped Wave 1 on phones, plus tighter 3D card framing, Meet-the-Six auto-start, and a 3.5s idle pointer finger.</p>
+
+    <div class="ws-controls">
+      <div class="ws-group">
+        <span class="ws-label">Layout Option</span>
+        <div class="ws-tabs" id="opt-tabs">
+          <button type="button" data-opt="1" class="on">1. Sunlit Parchment</button>
+          <button type="button" data-opt="2">2. Cathedral Felt Table</button>
+          <button type="button" data-opt="3">3. Stained-Glass Split</button>
+          <button type="button" data-opt="4">4. Light &amp; Starlight</button>
+          <button type="button" data-opt="all">Compare All 4</button>
+        </div>
+      </div>
+
+      <div class="ws-group">
+        <span class="ws-label">Screen</span>
+        <div class="ws-tabs" id="view-tabs">
+          <button type="button" data-view="both" class="on">Phone + Desktop</button>
+          <button type="button" data-view="phone">Phone (390×720)</button>
+          <button type="button" data-view="desktop">Desktop (1160×680)</button>
+        </div>
+      </div>
+
+      <div class="ws-group">
+        <span class="ws-label">Card Style</span>
+        <div class="ws-tabs" id="design-tabs">
+          <button type="button" data-design="classic">Classic</button>
+          <button type="button" data-design="holo" class="on">Holographic</button>
+          <button type="button" data-design="silver">Silver Foil</button>
+          <button type="button" data-design="glass">Stained Glass</button>
+        </div>
+      </div>
+
+      <div class="ws-group">
+        <span class="ws-label">Wave / Grid</span>
+        <div class="ws-tabs" id="pairs-tabs">
+          <button type="button" data-pairs="4" class="on">Wave 1 (8 cards)</button>
+          <button type="button" data-pairs="6">Wave 2 (12 cards)</button>
+          <button type="button" data-pairs="8">Wave 3 (16 cards)</button>
+        </div>
+      </div>
+
+      <div class="ws-group">
+        <span class="ws-label">Device Theme</span>
+        <div class="ws-tabs" id="theme-tabs">
+          <button type="button" data-theme="dark" class="on">Dark OS</button>
+          <button type="button" data-theme="light">Light OS</button>
+        </div>
+      </div>
+
+      <div class="ws-group">
+        <span class="ws-label">Interactive UX Demos</span>
+        <div class="ws-tabs" id="ux-tabs">
+          <button type="button" id="btn-meet">▶ Demo Meet-the-Six Auto-Start</button>
+          <button type="button" id="btn-finger">👆 Trigger 3.5s Pointer Now</button>
+          <button type="button" id="btn-flip-all">👁 Peek All Cards</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="ws-stage" id="stage"></main>
+
+  <script src="/match/vendor/three-r128.min.js"></script>
+  <script type="module" src="workshop.js"></script>
+</body>
+</html>
