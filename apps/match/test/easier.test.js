@@ -6,7 +6,7 @@ import fs from "node:fs";
 import { STAGES, stageById, meetTheSix } from "../public/js/stages.js";
 import { saintById, saintsForStage, meetLine } from "../public/js/saints.js";
 import { helperById } from "../public/js/helpers.js";
-import { newGame, tick, flip, useHint, starsFor, FLASH_TIME, FIRST_LOOK, GLOW_AFTER, GLOW_TIME, MISMATCH_TIME, CLEAR_DELAY } from "../public/js/match.js";
+import { newGame, tick, flip, skipPeek, useHint, starsFor, FLASH_TIME, FIRST_LOOK, GLOW_AFTER, GLOW_TIME, MISMATCH_TIME, CLEAR_DELAY, CALM_WAVES } from "../public/js/match.js";
 
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} should be ${b}`);
 const settle = (g) => { for (let i = 0; i < 100 && g.phase === "peek"; i++) tick(g, 0.1); };
@@ -26,18 +26,42 @@ function match(g) {
   assert.ok(flip(g, mateOf(g, a).id).some((e) => e.type === "match"));
 }
 
-test("the first board of a game gets a 3-second look; later boards keep FLASH_TIME", () => {
-  assert.equal(FIRST_LOOK, 3.0);
-  assert.equal(FLASH_TIME, 2.0);
+test("the first board of a game gets a 4.5-second look; later boards use 3.0s FLASH_TIME; skipPeek ends peek early", () => {
+  assert.equal(FIRST_LOOK, 4.5);
+  assert.equal(FLASH_TIME, 3.0);
   const g = newGame({ seed: 7, stage: stageById("apostles") });
   near(g.peekLeft, FIRST_LOOK);
   tick(g, FLASH_TIME + 0.05);
-  assert.equal(g.phase, "peek", "still looking after two seconds");
-  assert.ok(tick(g, 1).some((e) => e.type === "peek-end"));
+  assert.equal(g.phase, "peek", "still looking after three seconds");
+  assert.ok(tick(g, 1.5).some((e) => e.type === "peek-end"));
   while (g.phase === "play") match(g);
   assert.equal(g.phase, "clear");
   assert.ok(tick(g, CLEAR_DELAY + 0.05).some((e) => e.type === "deal" && e.wave === 2));
   near(g.peekLeft, FLASH_TIME);
+
+  const fast = skipPeek(g);
+  assert.ok(fast.some((e) => e.type === "peek-end"));
+  assert.equal(g.phase, "play");
+  assert.ok(g.cards.every((c) => !c.faceUp));
+});
+
+test("Calm mode has no timer or wind swaps and finishes after 3 boards with generous stars", () => {
+  const g = newGame({ seed: 3, stage: stageById("patrons"), calm: true });
+  assert.equal(g.calm, true);
+  assert.equal(g.swapInterval, 0, "no wind swaps in Calm mode even on Patron Saints");
+  tick(g, 300); // long time passing does not end Calm mode
+  assert.equal(g.over, false);
+  settle(g);
+  for (let w = 1; w <= CALM_WAVES; w++) {
+    settle(g);
+    while (g.phase === "play") match(g);
+    if (w < CALM_WAVES) tick(g, CLEAR_DELAY + 0.05);
+  }
+  assert.equal(g.over, true);
+  assert.equal(g.wavesCleared, CALM_WAVES);
+  assert.equal(starsFor(g), 3, "0 misses awards 3 stars in Calm mode");
+  g.wrong = 8;
+  assert.equal(starsFor(g), 2, ">6 misses still awards 2 stars on completion");
 });
 
 test("a helper's peek bonus still adds on top of the first look", () => {
@@ -72,15 +96,15 @@ test("three misses in a row, then a first card: its partner glows for free (no p
   assert.ok(m && m.points > 0);
 });
 
-test("a match in between resets the run, and the next glow needs three new misses", () => {
+test("a match in between resets the run, and the next glow needs two new misses", () => {
   const g = newGame({ seed: 9, stage: stageById("apostles") });
   settle(g);
-  miss(g); miss(g);
+  miss(g);
   match(g);
   assert.equal(g.missRun, 0);
-  miss(g); miss(g);
+  miss(g);
   const a = g.cards.find((c) => !c.matched && !c.faceUp);
-  assert.ok(!flip(g, a.id).some((e) => e.type === "glow"), "only two misses since the match");
+  assert.ok(!flip(g, a.id).some((e) => e.type === "glow"), "only one miss since the match");
   assert.ok(g.cards.every((c) => !c.hinted));
 });
 

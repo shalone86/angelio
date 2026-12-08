@@ -4,13 +4,14 @@ import { saintsForStage } from "./saints.js";
 import { stageById, waveConfig } from "./stages.js";
 import { helperById } from "./helpers.js";
 
-export const FLASH_TIME = 2.0;
-export const FIRST_LOOK = 3.0; // the first board of a game gets one more second to look (later boards keep FLASH_TIME)
-export const GLOW_AFTER = 3; // misses in a row on one board before the friendly glow
-export const GLOW_TIME = 1.2; // how long the friendly glow shows the partner card
-export const MISMATCH_TIME = 0.72;
+export const FLASH_TIME = 3.0;
+export const FIRST_LOOK = 4.5; // the first board of a game gets extra time to look (later boards use FLASH_TIME)
+export const GLOW_AFTER = 2; // misses in a row on one board before the friendly glow
+export const GLOW_TIME = 2.0; // how long the friendly glow shows the partner card
+export const MISMATCH_TIME = 1.25;
 export const CLEAR_DELAY = 0.65;
-export const COMBO_WINDOW = 4.6;
+export const COMBO_WINDOW = 6.5;
+export const CALM_WAVES = 3; // untimed Calm mode finishes cleanly after 3 boards
 
 function rng(seed = 1) {
   let s = (seed >>> 0) || 1;
@@ -29,14 +30,15 @@ function shuffle(arr, r) {
 /** Deal a new board. `look` is how long the cards show face up (the helper's peekBonus adds on top). */
 function dealWave(g, look = FLASH_TIME) {
   const cfg = waveConfig(g.stage, g.wave);
+  const pairs = g.single ? Math.max(6, cfg.pairs) : cfg.pairs;
   const pool = saintsForStage(g.stage.id);
   const chosen = [];
   // Prefer cycling evenly across all saints in the pool before repeating.
-  while (chosen.length < cfg.pairs) {
+  while (chosen.length < pairs) {
     for (const s of shuffle(pool, g.r)) {
       if (!chosen.some((x) => x.id === s.id)) {
         chosen.push(s);
-        if (chosen.length >= cfg.pairs) break;
+        if (chosen.length >= pairs) break;
       }
     }
   }
@@ -55,6 +57,7 @@ function dealWave(g, look = FLASH_TIME) {
   g.open = [];
   g.phase = "peek";
   g.peekLeft = Math.max(0.7, look + (g.helper.peekBonus ?? 0));
+  g.peekTotal = g.peekLeft;
   g.mismatchLeft = 0;
   g.clearLeft = 0;
   g.hintLeft = 0;
@@ -63,7 +66,7 @@ function dealWave(g, look = FLASH_TIME) {
   g.waveForgives = 0;
   g.missRun = 0; // misses in a row on this board (for the friendly glow)
   const swapScale = g.helper.swapScale ?? 1;
-  g.swapInterval = (!cfg.swapEvery || g.helper.noSwap) ? 0 : Math.max(3.5, cfg.swapEvery * swapScale);
+  g.swapInterval = (g.calm || !cfg.swapEvery || g.helper.noSwap) ? 0 : Math.max(3.5, cfg.swapEvery * swapScale);
   g.swapLeft = g.swapInterval;
 }
 
@@ -73,13 +76,15 @@ export const TOGETHER = { time: 1.5, stars: 1.5 };
 export const otherPlayer = (p) => (p === "blue" ? "red" : "blue");
 
 /** `players: 2` is "Take turns" (one board, Blue then Red). `single: true` is one board, one wave, no clock: a Race lane
- * (the game's `over` goes true the moment the wave is cleared). */
-export function newGame({ seed = 1, stage = stageById("apostles"), helper = helperById("starter"), players = 1, single = false, wave = 1 } = {}) {
+ * (the game's `over` goes true the moment the wave is cleared). `calm: true` is untimed, wind-free play for CALM_WAVES boards. */
+export function newGame({ seed = 1, stage = stageById("apostles"), helper = helperById("starter"), players = 1, single = false, calm = false, wave = 1 } = {}) {
   if (players === 2) stage = { ...stage, ...(stage.length ? { length: Math.round(stage.length * TOGETHER.time) } : {}), star2: Math.round(stage.star2 * TOGETHER.stars), star3: Math.round(stage.star3 * TOGETHER.stars) };
   if (single) stage = { ...stage, endless: false, length: 3600 };
+  const isCalm = Boolean(calm && !stage.endless && !single);
   const g = {
     players,
     single,
+    calm: isCalm,
     turn: "blue",
     by: { blue: 0, red: 0 },
     seed,
@@ -108,6 +113,7 @@ export function newGame({ seed = 1, stage = stageById("apostles"), helper = help
     cards: [],
     open: [],
     peekLeft: FLASH_TIME,
+    peekTotal: FLASH_TIME,
     mismatchLeft: 0,
     clearLeft: 0,
     hintLeft: 0,
@@ -129,9 +135,22 @@ export const multOf = (g) => (g.streak <= 0 ? 1 : Math.min(g.maxMult, 1 + Math.f
 export const timeLeft = (g) => (g.stage.endless ? Math.max(0, g.clock) : Math.max(0, (g.stage.length ?? 90) - g.t));
 
 export function starsFor(g) {
+  if (g.calm) {
+    if (g.wavesCleared >= CALM_WAVES) return g.wrong <= 6 ? 3 : 2;
+    return g.matches > 0 ? 1 : 0;
+  }
   if (g.score >= g.stage.star3) return 3;
   if (g.score >= g.stage.star2) return 2;
   return g.matches > 0 ? 1 : 0;
+}
+
+/** End the current peek phase early so fast/older kids can jump straight into flipping cards. */
+export function skipPeek(g) {
+  if (g.over || g.phase !== "peek") return [];
+  g.peekLeft = 0;
+  g.phase = "play";
+  for (const c of g.cards) c.faceUp = false;
+  return [{ type: "peek-end" }];
 }
 
 function closeOpen(g, events) {
@@ -175,7 +194,7 @@ export function tick(g, dt) {
       events.push({ type: "end" });
       return events;
     }
-  } else if (g.t >= (g.stage.length ?? 90)) {
+  } else if (!g.calm && g.t >= (g.stage.length ?? 90)) {
     g.over = true;
     g.phase = "over";
     events.push({ type: "end" });
@@ -330,6 +349,7 @@ export function flip(g, cardId) {
       g.clearLeft = CLEAR_DELAY;
       events.push({ type: "wave-clear", wave: g.wave, bonus, flawless, timeAdded: waveTime });
       if (g.single) { g.over = true; g.phase = "over"; events.push({ type: "board-done" }); } // a Race lane stops at its one board
+      else if (g.calm && g.wavesCleared >= CALM_WAVES) { g.over = true; g.phase = "over"; events.push({ type: "end" }); }
     }
     return events;
   }

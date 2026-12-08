@@ -9,25 +9,12 @@ import { SIGN_CATALOG, SIGN_BY_ID, buildSign, signToScene, signStats } from "../
 const mainIds = STAGES.filter((s) => !s.endless).map((s) => s.id);
 const stars = (map) => (id) => map[id] ?? 0;
 
-test("card design unlock rules: classic always open, holo at one 3★, silver at 2★ all six, glass at 3★ all six", () => {
+test("all 4 card styles (Classic, Holo, Silver, Glass) are open immediately for kids to pick", () => {
   assert.equal(mainIds.length, 6);
   const none = stars({});
-  assert.equal(designOpen(designById("classic"), none, mainIds), true);
-  assert.equal(designOpen(designById("holo"), none, mainIds), false);
-  assert.equal(designOpen(designById("silver"), none, mainIds), false);
-  assert.equal(designOpen(designById("glass"), none, mainIds), false);
-
-  const one3 = stars({ apostles: 3, rush: 3 });
-  assert.equal(designOpen(designById("holo"), one3, mainIds), true);
-  assert.equal(designOpen(designById("silver"), one3, mainIds), false);
-  assert.equal(designOpen(designById("glass"), one3, mainIds), false);
-
-  const all2 = stars(Object.fromEntries(mainIds.map((id) => [id, 2])));
-  assert.equal(designOpen(designById("silver"), all2, mainIds), true);
-  assert.equal(designOpen(designById("glass"), all2, mainIds), false);
-
-  const all3 = stars(Object.fromEntries(mainIds.map((id) => [id, 3])));
-  assert.equal(designOpen(designById("glass"), all3, mainIds), true);
+  for (const d of CARD_DESIGNS) {
+    assert.equal(designOpen(d, none, mainIds), true, `${d.id} should be open at 0 stars`);
+  }
   assert.equal(CARD_DESIGNS.length, 4);
 });
 

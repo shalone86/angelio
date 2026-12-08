@@ -23,7 +23,7 @@ import { saintById, saintsForStage, meetLine } from "./saints.js";
 import { STAGES, stageById, isOpen, meetTheSix } from "./stages.js";
 import { HELPERS, helperById, helperOpen } from "./helpers.js";
 import { CARD_DESIGNS, designById, designOpen } from "./designs.js";
-import { newGame, tick, flip, useHint, multOf, starsFor, timeLeft, cardById } from "./match.js";
+import { newGame, tick, flip, skipPeek, useHint, multOf, starsFor, timeLeft, cardById, CALM_WAVES } from "./match.js";
 import { loadPortraits } from "./portraits.js";
 import { CardStage3D, attachSignThumbs } from "./card3d.js";
 import { togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherSummaryHtml } from "./kit/together.js";
@@ -50,6 +50,11 @@ const starsById = (id) => starsOf(stageById(id));
 const mainStageIds = STAGES.filter((st) => !st.endless).map((st) => st.id);
 const myHelper = () => { const h = helperById(S.settings().helper); return helperOpen(h, starsById) ? h : HELPERS[0]; };
 const myDesign = () => { const d = designById(S.settings().cardDesign); return designOpen(d, starsById, mainStageIds) ? d : CARD_DESIGNS[0]; };
+const myPace = () => (S.settings().playPace === "arcade" ? "arcade" : "calm");
+const PACE_BLURBS = {
+  calm: "No timer or wind swaps — match 3 boards at your own pace.",
+  arcade: "90-second timer, combos, Feast Rush, and Wind Swaps.",
+};
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 
 // What the setup sheet picked for the next round (used once, with armTogether)
@@ -70,12 +75,13 @@ function viewHome(menu = false) {
   if (first) { location.replace(`#/play/${first.id}`); return; }
   const cur = myHelper();
   const curDesign = myDesign();
+  const pace = myPace();
   const dKey = todayKey(), dStage = dailyStage(STAGES, "match", dKey), dRec = S.dailyRecord(dKey);
   app.innerHTML = `
     <section class="home-head">
       <div class="home-title-wrap">
         <h1 class="home-title">Saints Match</h1>
-        <p class="home-sub">Pair saints with their signs before the clock runs out</p>
+        <p class="home-sub">${pace === "calm" ? "Match saints with their signs at your own pace" : "Pair saints with their signs before the clock runs out"}</p>
       </div>
       <span class="demo-chip">🧪 Demo</span>
     </section>
@@ -90,13 +96,20 @@ function viewHome(menu = false) {
         <span class="daily-cta">${dRec.plays ? "Retry" : "Play"} →</span>
       </span>
     </a>
+    <section class="pace-dock" aria-label="Game pace">
+      <div class="char-pills">
+        <button type="button" class="char-pill${pace === "calm" ? " picked" : ""}" data-pace="calm" aria-pressed="${pace === "calm"}"><span>🕊️</span><span>Calm</span></button>
+        <button type="button" class="char-pill${pace === "arcade" ? " picked" : ""}" data-pace="arcade" aria-pressed="${pace === "arcade"}"><span>⚡</span><span>Arcade</span></button>
+      </div>
+      <p class="char-perk pace-perk"><b>${pace === "calm" ? "🕊️ Calm:" : "⚡ Arcade:"}</b> ${esc(PACE_BLURBS[pace])}</p>
+    </section>
     <section class="stages stages-7">
       ${STAGES.map((st, i) => {
         const open = isOpen(i, starsOf), p = S.progress(progressId(st)), best = S.settings()[bestKey(st)] || 0;
         const req = st.after ? stageById(st.after) : STAGES[i - 1];
-        const tag = st.endless ? "Endless" : "1:30";
+        const tag = st.endless ? "Endless" : pace === "calm" ? "Calm" : "1:30";
         return open
-          ? `<a class="stage card${st.endless ? " endless" : ""}" href="#/play/${st.id}">
+          ? `<a class="stage card${st.endless ? " endless" : ""}" data-stage-id="${st.id}" href="#/play/${st.id}">
               <div class="stage-top"><span class="stage-icon">${st.icon}</span><span class="stage-tag">${tag}</span></div>
               <b class="stage-name">${esc(st.name)}</b>
               <span class="stage-stars">${"★".repeat(p.stars)}${"☆".repeat(3 - p.stars)}${best ? ` · ${best}` : " · Ready"}</span></a>`
@@ -172,6 +185,21 @@ function viewHome(menu = false) {
     if (dPerk) dPerk.innerHTML = `<b>🔒 ${esc(b.dataset.lockedName)}:</b> ${esc(b.dataset.lockedReq)}`;
     speak(b.dataset.lockedReq);
   }));
+  const pPerk = app.querySelector(".pace-perk");
+  app.querySelectorAll("[data-pace]").forEach((b) => b.addEventListener("click", () => {
+    const nextPace = b.dataset.pace === "arcade" ? "arcade" : "calm";
+    S.setSetting("playPace", nextPace);
+    app.querySelectorAll("[data-pace]").forEach((x) => { const on = x === b; x.classList.toggle("picked", on); x.setAttribute("aria-pressed", on); });
+    if (pPerk) pPerk.innerHTML = `<b>${nextPace === "calm" ? "🕊️ Calm:" : "⚡ Arcade:"}</b> ${esc(PACE_BLURBS[nextPace])}`;
+    const sub = app.querySelector(".home-sub");
+    if (sub) sub.textContent = nextPace === "calm" ? "Match saints with their signs at your own pace" : "Pair saints with their signs before the clock runs out";
+    app.querySelectorAll(".stage[data-stage-id]").forEach((card) => {
+      if (card.dataset.stageId === "rush") return;
+      const t = card.querySelector(".stage-tag");
+      if (t) t.textContent = nextPace === "calm" ? "Calm" : "1:30";
+    });
+    speak(nextPace === "calm" ? "Calm mode! No timer or wind swaps." : "Arcade mode! Race the ninety-second clock.");
+  }));
   speak("Pick a stage for Saints Match!");
 }
 
@@ -185,17 +213,18 @@ function viewPlay(stageId) {
   document.body.classList.add("in-game", "match-game");
   const helper = myHelper();
   const design = myDesign();
+  const calm = !daily && !stage.endless && myPace() === "calm";
   if (race) return playRace({ app, stage, helper, design, route });
   const unlockedBefore = new Set(HELPERS.filter((h) => helperOpen(h, starsById)).map((h) => h.id));
   const designsBefore = new Set(CARD_DESIGNS.filter((d) => designOpen(d, starsById, mainStageIds)).map((d) => d.id));
   const initSec = stage.endless ? (stage.startTime ?? 40) : (stage.length ?? 90);
-  const clock0 = `${Math.floor(initSec / 60)}:${String(initSec % 60).padStart(2, "0")}`;
+  const clock0 = calm ? "🕊️ Calm" : `${Math.floor(initSec / 60)}:${String(initSec % 60).padStart(2, "0")}`;
 
   app.innerHTML = `
     <section class="match-play${stage.endless ? " endless-mode" : ""}">
       <div class="hud">
         <a class="icon-btn" href="#/" aria-label="Stop and go home">✕</a>
-        <div class="clock" aria-label="Time left"><span class="clock-label" data-wave>${daily ? "📅 " : ""}${stage.icon} Wave 1</span> <b data-clock>${clock0}</b></div>
+        <div class="clock" aria-label="${calm ? "Calm pace" : "Time left"}"><span class="clock-label" data-wave>${daily ? "📅 " : ""}${stage.icon} Wave 1${calm ? ` / ${CALM_WAVES}` : ""}</span> <b data-clock>${clock0}</b></div>
         <div class="score"><div class="score-row"><b data-score>0</b><span data-combo class="streak"></span></div><span class="combo-bar"><i data-combobar></i></span></div>
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
       </div>
@@ -307,15 +336,36 @@ function viewPlay(stageId) {
         speak(d.say);
       }));
     }
+    if (!daily && !stage.endless) {
+      const pickedPace = myPace();
+      app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", `
+        <div class="finish-pick">
+          <p class="finish-pick-label">Game pace:</p>
+          <div class="finish-picks">
+            <button type="button" class="pick-chip${pickedPace === "calm" ? " picked" : ""}" data-pick-pace="calm" aria-pressed="${pickedPace === "calm"}"><span>🕊️</span><b>Calm</b></button>
+            <button type="button" class="pick-chip${pickedPace === "arcade" ? " picked" : ""}" data-pick-pace="arcade" aria-pressed="${pickedPace === "arcade"}"><span>⚡</span><b>Arcade (90s)</b></button>
+          </div>
+        </div>`);
+      app.querySelectorAll("[data-pick-pace]").forEach((b) => b.addEventListener("click", () => {
+        const nextPace = b.dataset.pickPace === "arcade" ? "arcade" : "calm";
+        S.setSetting("playPace", nextPace);
+        app.querySelectorAll("[data-pick-pace]").forEach((x) => { const on = x === b; x.classList.toggle("picked", on); x.setAttribute("aria-pressed", String(on)); });
+        sfx.select();
+        speak(nextPace === "calm" ? "Calm mode for next time!" : "Arcade mode for next time!");
+      }));
+    }
     if (two) {
       const sum = togetherSummaryHtml(g.by, { verb: "found", thing: "pair", cheer: vary("memory-cheer", MEMORY_CHEERS) });
       const line = `Blue found ${g.by.blue}, Red found ${g.by.red}. ${sum.cheer}`;
       app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", sum.html);
       whenQuiet().then(() => { if (alive && app.querySelector(".tg-sum")) speak(line); }); // after the sticker line, not over it
     }
+    const statLine = g.calm
+      ? `${g.wavesCleared} boards cleared · ${g.wrong === 0 ? "0 misses!" : `${g.wrong} ${g.wrong === 1 ? "miss" : "misses"}`}${stars < 3 ? " · ≤6 misses for 3★" : ""}`
+      : `${g.wavesCleared} waves cleared · ${g.matches} matches · best streak ${g.bestStreak}${g.sharpEyes ? ` · ${g.sharpEyes} Sharp Eye` : ""}${stars < 3 ? ` · ${g.stage.star3} for three stars` : ""}`;
     app.querySelector(".finish h1")?.insertAdjacentHTML("afterend",
       `${bestLine}
-       <p class="muted">${g.wavesCleared} waves cleared · ${g.matches} matches · best streak ${g.bestStreak}${g.sharpEyes ? ` · ${g.sharpEyes} Sharp Eye` : ""}${stars < 3 ? ` · ${g.stage.star3} for three stars` : ""}</p>`);
+       <p class="muted">${statLine}</p>`);
     const all = app.querySelector('.finish .finish-links a[href="https://angelio.org/"]');
     if (all) all.href = GAMES;
   }
@@ -488,25 +538,32 @@ function viewPlay(stageId) {
       if (!alive) return;
     }
 
-    g = newGame({ seed: daily ? dailySeed("match", dateKey) : Math.floor(Math.random() * 1e9), stage, helper, players: two ? 2 : 1 });
+    g = newGame({ seed: daily ? dailySeed("match", dateKey) : Math.floor(Math.random() * 1e9), stage, helper, calm, players: two ? 2 : 1 });
     window.__match = { game: g };
     card3d = new CardStage3D();
     renderBoard();
     showTurn("blue", "Blue goes first! Peek fast!");
-    say(bubble, `Peek fast! ${esc(stage.name)} starts!`, { speakText: false });
+    say(bubble, g.calm ? `Take a good look! Tap when you're ready!` : `Peek fast! ${esc(stage.name)} starts!`, { speakText: false });
 
     const onBoardClick = (e) => {
       const btn = e.target.closest(".mcard");
       if (!btn || btn.disabled || g.over) return;
+      if (g.phase === "peek") {
+        if ((g.peekTotal - g.peekLeft) >= 0.5) handle(skipPeek(g));
+        return;
+      }
       handle(flip(g, btn.dataset.id));
     };
+    const onStatusClick = () => { if (!g.over && g.phase === "peek") handle(skipPeek(g)); };
     boardEl.addEventListener("click", onBoardClick);
+    statusEl.addEventListener("click", onStatusClick);
     const onHintClick = () => { if (!g.over) { handle(useHint(g)); if (hintBtn) hintBtn.disabled = g.hintUsedThisWave; } };
     hintBtn?.addEventListener("click", onHintClick);
     const onResize = () => fitBoard(boardEl);
     window.addEventListener("resize", onResize);
     stopListeners = () => {
       boardEl.removeEventListener("click", onBoardClick);
+      statusEl.removeEventListener("click", onStatusClick);
       hintBtn?.removeEventListener("click", onHintClick);
       window.removeEventListener("resize", onResize);
       clearTimeout(swapTimer);
@@ -533,9 +590,9 @@ function viewPlay(stageId) {
       if (ended || g.over) return;
 
       const secs = Math.ceil(timeLeft(g));
-      $("[data-wave]").textContent = `${daily ? "📅 " : ""}${stage.icon} Wave ${g.wave}`;
-      $("[data-clock]").textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
-      $("[data-clock]").closest(".clock")?.classList.toggle("urgent", secs <= 10);
+      $("[data-wave]").textContent = `${daily ? "📅 " : ""}${stage.icon} Wave ${g.wave}${g.calm ? ` / ${CALM_WAVES}` : ""}`;
+      $("[data-clock]").textContent = g.calm ? "🕊️ Calm" : `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
+      $("[data-clock]").closest(".clock")?.classList.toggle("urgent", !g.calm && secs <= 10);
       $("[data-score]").textContent = Math.round(g.score);
       const mult = multOf(g);
       $("[data-combo]").textContent = mult > 1 ? `×${mult}` : "";
@@ -561,9 +618,10 @@ function viewPlay(stageId) {
       boardEl.classList.toggle("feast-rush", g.rushLeft > 0);
       if (hintBtn) hintBtn.disabled = g.phase !== "play" || g.hintUsedThisWave;
 
-      if (g.phase === "peek") statusEl.textContent = `👀 Look closely! ${Math.max(0, g.peekLeft).toFixed(1)}s`;
+      if (g.phase === "peek") statusEl.textContent = `👀 Look! ${Math.max(0, g.peekLeft).toFixed(1)}s · Tap to start`;
       else if (g.rushLeft > 0) statusEl.textContent = `✨ FEAST RUSH 2× points! ${g.rushLeft.toFixed(1)}s`;
       else if (now < windBannerUntil) statusEl.textContent = "🌬️ Wind Swap! Spot the moved cards!";
+      else if (g.calm) statusEl.textContent = "Match every saint & sign — take your time!";
       else statusEl.textContent = g.swapInterval ? "Match saints & signs — watch for wind swaps!" : "Match the saints fast to keep your combo!";
       statusEl.className = `status-pill${g.phase === "peek" ? " peek" : g.rushLeft > 0 ? " rush" : now < windBannerUntil ? " wind" : ""}`;
 

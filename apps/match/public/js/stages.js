@@ -4,43 +4,43 @@
 export const STAGES = [
   {
     id: "apostles", name: "The Apostles", icon: "🔑", progress: "match-apostles",
-    length: 90, open: true, star2: 170, star3: 700,
+    length: 90, open: true, star2: 120, star3: 320,
     blurb: "Start with Peter, Paul, and the Apostles! Quick peek, then match faces and their signs.",
     rule: "Wave 1 matches faces, then their special signs join in!",
   },
   {
     id: "early", name: "Early Church", icon: "🕊️", progress: "match-early",
-    length: 90, after: "apostles", star2: 180, star3: 750,
-    blurb: "Brave bishops and women of the early Church. Watch for Wind Swaps!",
-    rule: "Match Early Church saints — and keep an eye out when the wind swirls two cards!",
+    length: 90, after: "apostles", star2: 130, star3: 350,
+    blurb: "Brave bishops and women of the early Church: faces first, then signs and Golden Halos!",
+    rule: "Match Early Church saints and their signs — steady boards with no wind swaps!",
   },
   {
     id: "eastern", name: "Eastern Church", icon: "☦️", progress: "match-eastern",
-    length: 90, after: "early", star2: 195, star3: 800,
+    length: 90, after: "early", star2: 140, star3: 380,
     blurb: "Saints of the Byzantine and Eastern Churches: Chrysostom, Nicholas, Olga, and friends.",
     rule: "Symbols mix in right from Wave 1, plus Golden Halo Feast Rush!",
   },
   {
     id: "western", name: "Western Church", icon: "🌿", progress: "match-western",
-    length: 90, after: "eastern", star2: 205, star3: 850,
+    length: 90, after: "eastern", star2: 150, star3: 410,
     blurb: "Francis, Clare, Benedict, Patrick, Joan, and Catherine. Build fast combos!",
-    rule: "Saints and symbols from Wave 1, with brisk wind swaps!",
+    rule: "Saints and symbols from Wave 1, with gentle wind swaps on later waves!",
   },
   {
     id: "modern", name: "Modern Saints", icon: "🌹", progress: "match-modern",
-    length: 90, after: "western", star2: 205, star3: 900,
+    length: 90, after: "western", star2: 155, star3: 440,
     blurb: "Carlo, Thérèse, John Paul, Mother Teresa, Kolbe, and Bakhita.",
     rule: "Modern heroes! Spot the swapped cards for Sharp Eye points!",
   },
   {
     id: "patrons", name: "Patron Saints", icon: "🌟", progress: "match-patrons",
-    length: 90, after: "modern", star2: 215, star3: 950,
+    length: 90, after: "modern", star2: 165, star3: 480,
     blurb: "Every pair matches a saint straight to their patron sign!",
     rule: "Every single pair is Saint to Sign — match fast for Feast Rush!",
   },
   {
     id: "rush", name: "All Saints Rush", icon: "🔥", progress: "match-rush",
-    endless: true, startTime: 40, maxTime: 45, after: "apostles", star2: 500, star3: 1600,
+    endless: true, startTime: 40, maxTime: 45, after: "apostles", star2: 350, star3: 1000,
     blurb: "Endless mode! Every match adds seconds as all 36 saints mix onto bigger boards.",
     rule: "Beat the clock! Every match adds seconds and boards grow to 8 pairs!",
   },
@@ -61,44 +61,44 @@ export function waveConfig(stage, wave) {
   if (stage.endless) {
     const pairs = wave === 1 ? 4 : wave <= 3 ? 6 : 8;
     const symbolPairs = wave === 1 ? 1 : wave <= 3 ? Math.min(6, wave * 2) : Math.min(8, 4 + (wave - 3));
-    const swapEvery = wave === 1 ? 0 : wave <= 3 ? 9.5 - wave : Math.max(4.8, 7 - (wave - 4) * 0.5);
+    const swapEvery = wave === 1 ? 0 : wave <= 3 ? 12 - wave : Math.max(6.0, 10 - (wave - 3) * 0.6);
     return { pairs, symbolPairs, golden: true, swapEvery };
   }
   switch (stage.id) {
     case "apostles":
       return {
-        pairs: wave === 1 ? 4 : 6,
-        symbolPairs: wave <= 2 ? 0 : Math.min(6, (wave - 2) * 2),
+        pairs: wave <= 2 ? 4 : 6,
+        symbolPairs: wave === 1 ? 0 : wave === 2 ? 2 : Math.min(6, (wave - 1) * 2),
         golden: wave >= 2,
-        swapEvery: wave <= 2 ? 0 : wave === 3 ? 11 : 9,
+        swapEvery: 0,
       };
     case "early":
       return {
-        pairs: 6,
-        symbolPairs: wave === 1 ? 0 : Math.min(6, wave * 3 - 3),
+        pairs: wave <= 2 ? 4 : 6,
+        symbolPairs: wave === 1 ? 0 : wave === 2 ? 2 : Math.min(6, (wave - 1) * 2),
         golden: true,
-        swapEvery: wave === 1 ? 0 : wave === 2 ? 10 : 8.5,
+        swapEvery: 0,
       };
     case "eastern":
       return {
-        pairs: 6,
+        pairs: wave === 1 ? 4 : 6,
         symbolPairs: Math.min(6, wave * 2),
         golden: true,
-        swapEvery: wave === 1 ? 10 : wave === 2 ? 8.5 : 7.5,
+        swapEvery: wave === 1 ? 0 : wave === 2 ? 16 : 14,
       };
     case "western":
       return {
-        pairs: 6,
-        symbolPairs: wave === 1 ? 3 : 6,
+        pairs: wave === 1 ? 4 : 6,
+        symbolPairs: wave === 1 ? 2 : 6,
         golden: true,
-        swapEvery: wave === 1 ? 9 : 7,
+        swapEvery: wave === 1 ? 0 : wave === 2 ? 14 : 12,
       };
     case "modern":
       return {
         pairs: 6,
         symbolPairs: wave === 1 ? 3 : 6,
         golden: true,
-        swapEvery: wave === 1 ? 8.5 : 6.5,
+        swapEvery: wave === 1 ? 0 : wave === 2 ? 12 : 10,
       };
     case "patrons":
     default:
@@ -106,7 +106,7 @@ export function waveConfig(stage, wave) {
         pairs: 6,
         symbolPairs: 6,
         golden: true,
-        swapEvery: wave === 1 ? 8 : 6,
+        swapEvery: wave === 1 ? 12 : 9.5,
       };
   }
 }
