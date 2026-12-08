@@ -68,3 +68,14 @@ test("sign cards are symbol-only (no word label or Sign badge) while saint cards
   assert.doesNotMatch(card3d, /s\.symbolLabel/);
   assert.doesNotMatch(card3d, /:\s*"Sign"/);
 });
+
+test("Sunlit Parchment gradient lives on .match-play, fitBoard sizes cards snugly, Meet auto-starts, and idle finger waits 3.5s", () => {
+  const css = fs.readFileSync(new URL("../public/css/app.css", import.meta.url), "utf8");
+  const app = fs.readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
+  const board = fs.readFileSync(new URL("../public/js/board.js", import.meta.url), "utf8");
+  assert.match(css, /\.match-play\s*\{[^}]*background:\s*radial-gradient\(/s);
+  assert.match(board, /export function fitBoard\(/);
+  assert.match(app, /fitBoard\(boardEl\)/);
+  assert.match(app, /startAutoPlay\(5000\)/);
+  assert.match(app, /pointTo\(nextIdleCard,\s*\{\s*host:\s*boardEl,\s*wait:\s*3500\s*\}\)/);
+});

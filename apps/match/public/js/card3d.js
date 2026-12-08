@@ -216,12 +216,12 @@ const HOLO_FRAG = `
     float sil = smoothstep(0.08, 0.45, mask.r);
     float artProtect = uIsFront > 0.5 ? (1.0 - sil) : 1.0;
 
-    float holoAmt = (uIsFront > 0.5 ? (0.24 + 0.26 * fresnel + 0.14 * spec) : (0.36 + 0.38 * fresnel + 0.35 * spec)) * artProtect;
-    vec3 frontTint = base.rgb * (0.76 + prism * 0.62) + prism * 0.14;
-    vec3 backTint = base.rgb * (0.68 + prism * 1.18) + prism * 0.22;
+    float holoAmt = (uIsFront > 0.5 ? (0.18 + 0.20 * fresnel + 0.10 * spec) : (0.28 + 0.30 * fresnel + 0.26 * spec)) * artProtect;
+    vec3 frontTint = base.rgb * (0.82 + prism * 0.50) + prism * 0.10;
+    vec3 backTint = base.rgb * (0.76 + prism * 0.96) + prism * 0.16;
     vec3 col = mix(base.rgb, uIsFront > 0.5 ? frontTint : backTint, holoAmt);
-    col += prism * glint * (uIsFront > 0.5 ? 0.38 : 0.65) * artProtect;
-    col += vec3(1.0, 0.99, 0.96) * spec * (uIsFront > 0.5 ? (0.03 + 0.18 * artProtect) : 0.58);
+    col += prism * glint * (uIsFront > 0.5 ? 0.26 : 0.44) * artProtect;
+    col += vec3(1.0, 0.99, 0.96) * spec * (uIsFront > 0.5 ? (0.02 + 0.12 * artProtect) : 0.38);
     gl_FragColor = vec4(col, 1.0);
   }
 `;
@@ -742,9 +742,9 @@ export class CardStage3D {
     actx.save(); actx.scale(sx, sx);
 
     if (artImg) {
-      const size = card.kind === "saint" ? 356 : 408;
+      const size = card.kind === "saint" ? 528 : 416;
       const ax = (W - size) / 2;
-      const ay = card.kind === "saint" ? 48 : 100;
+      const ay = card.kind === "saint" ? -6 : 96;
       actx.drawImage(artImg, ax, ay, size, size);
     } else {
       actx.font = `${card.kind === "saint" ? 196 : 238}px "Apple Color Emoji", "Segoe UI Emoji", system-ui, sans-serif`;
@@ -755,10 +755,10 @@ export class CardStage3D {
 
     if (card.kind === "saint") {
       actx.fillStyle = "#1f1810";
-      actx.font = '800 52px system-ui, -apple-system, "Segoe UI", sans-serif';
+      actx.font = '800 50px system-ui, -apple-system, "Segoe UI", sans-serif';
       actx.textAlign = "center";
       actx.textBaseline = "alphabetic";
-      actx.fillText(s.short, W / 2, H - 62);
+      actx.fillText(s.short, W / 2, H - 46);
     }
 
     const badge = card.golden ? "✨" : "";
@@ -1024,8 +1024,10 @@ export class CardStage3D {
   _startLoop() {
     let prev = performance.now();
     const t0 = prev;
+    const tanHalf = Math.tan((31 * Math.PI) / 360);
     const tick = (now) => {
       if (!this.ready) return;
+      if (window.innerWidth !== this.viewW || window.innerHeight !== this.viewH) this.resize();
       const dt = Math.min(0.05, (now - prev) / 1000);
       prev = now;
       const t = (now - t0) / 1000;
@@ -1090,7 +1092,12 @@ export class CardStage3D {
         const sh = Math.min(this.viewH, vy + vh) - sy;
 
         if (sw > 1 && sh > 1) {
-          this.cam.aspect = vw / vh;
+          const aspect = vw / vh;
+          const fitH = CARD_H / (2 * tanHalf);
+          const fitW = (CARD_W / aspect) / (2 * tanHalf);
+          this.cam.position.set(0, 0, Math.max(fitH, fitW) * 1.07);
+          this.cam.lookAt(0, 0, 0);
+          this.cam.aspect = aspect;
           this.cam.updateProjectionMatrix();
           this.renderer.setViewport(vx, vy, vw, vh);
           this.renderer.setScissor(sx, sy, sw, sh);

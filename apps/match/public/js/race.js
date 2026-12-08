@@ -12,7 +12,7 @@ import { saintById, saintsForStage } from "./saints.js";
 import { newGame, tick, flip } from "./match.js";
 import { loadPortraits } from "./portraits.js";
 import { CardStage3D, attachSignThumbs } from "./card3d.js";
-import { renderBoardCards, syncBoardCards, cardSpeech, animatePortraits } from "./board.js";
+import { renderBoardCards, syncBoardCards, cardSpeech, animatePortraits, fitBoard } from "./board.js";
 
 const GAMES = "https://angelio.org/games/";
 export const RACE_WAVE = 2; // six pairs on every stage
@@ -35,7 +35,7 @@ export function playRace({ app, stage, helper, design = { id: "classic" }, route
       <div class="race" data-race>
         ${["blue", "red"].map((id) => `<div class="lane ${id}" data-lane="${id}">
           <div class="lane-head ${id}"><span>${PLAYERS[id].dot} ${PLAYERS[id].name}</span><b data-n>0</b><span class="lane-of" data-of></span><span class="lane-done" data-done hidden>✅ Done!</span></div>
-          <div class="board" data-board></div>
+          <div class="board-wrap"><div class="board" data-board></div></div>
         </div>`).join("")}
       </div>
       <div class="bubble match-bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${helper.icon}</span><p class="say"></p></div>
@@ -129,6 +129,7 @@ export function playRace({ app, stage, helper, design = { id: "classic" }, route
       const g = newGame({ seed, stage, helper: quiet, single: true, wave: RACE_WAVE }); // the same seed: the same cards
       const lane = { id, name: PLAYERS[id].name, el, g, boardEl: el.querySelector("[data-board]"), nEl: el.querySelector("[data-n]"), cardEls: new Map(), doneAt: 0 };
       lane.cardEls = renderBoardCards(g, lane.boardEl, portraits);
+      fitBoard(lane.boardEl, { compact: true });
       if (card3d?.ready) {
         lane.boardEl.classList.add("has-3d");
         card3d.mountBoard(g, lane.cardEls, portraits, { designKey: design.id, maxTilt: cardTilt, keyPrefix: id, reset: false });
@@ -139,8 +140,10 @@ export function playRace({ app, stage, helper, design = { id: "classic" }, route
         if (!btn || btn.disabled || g.over) return; // only this player's own board answers their taps
         handle(lane, flip(g, btn.dataset.id));
       };
+      const onResize = () => fitBoard(lane.boardEl, { compact: true });
       lane.boardEl.addEventListener("click", onClick);
-      unsubs.push(() => lane.boardEl.removeEventListener("click", onClick));
+      window.addEventListener("resize", onResize);
+      unsubs.push(() => { lane.boardEl.removeEventListener("click", onClick); window.removeEventListener("resize", onResize); });
       lanes.push(lane);
     }
     window.__matchRace = { lanes };

@@ -16,6 +16,7 @@ import { speak, stop, whenQuiet } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
+import { pointTo } from "./kit/point.js";
 import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { saintById, saintsForStage, meetLine } from "./saints.js";
@@ -27,7 +28,7 @@ import { loadPortraits } from "./portraits.js";
 import { CardStage3D, attachSignThumbs } from "./card3d.js";
 import { togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherSummaryHtml } from "./kit/together.js";
 import { playRace } from "./race.js";
-import { renderBoardCards, syncBoardCards, cardSpeech } from "./board.js";
+import { renderBoardCards, syncBoardCards, cardSpeech, fitBoard } from "./board.js";
 
 const app = document.getElementById("app");
 const GAMES = "https://angelio.org/games/";
@@ -203,7 +204,7 @@ function viewPlay(stageId) {
         <div class="status-pill" data-status>Get ready…</div>
         ${helper.hint ? `<button type="button" class="btn hint-btn" data-hint>🔍 Find Pair</button>` : ""}
       </div>
-      <div class="board" data-board></div>
+      <div class="board-wrap"><div class="board" data-board></div></div>
       <div class="bubble match-bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${helper.icon}</span><p class="say"></p></div>
       <div class="pops" aria-hidden="true"></div>
     </section>`;
@@ -212,7 +213,7 @@ function viewPlay(stageId) {
   const $ = (s) => app.querySelector(s);
   const bubble = $(".match-bubble"), boardEl = $("[data-board]"), popsEl = $(".pops"), statusEl = $("[data-status]");
   const hintBtn = $("[data-hint]"), turnEl = $("[data-turn]");
-  let alive = true, ended = false, raf = 0, cardEls = new Map(), g = null, card3d = null, stopListeners = () => {}, endMeet = () => {};
+  let alive = true, ended = false, raf = 0, cardEls = new Map(), g = null, card3d = null, idleHand = null, stopListeners = () => {}, endMeet = () => {};
   // teach by doing (kit/playfirst.js): on a kid's first rounds a hand shows the first card to turn and then to find its partner, once per kid; never with two players or in Today's Challenge
   const coach = two || daily ? null : coachFor(S, (line) => say(bubble, line));
   const cardSpot = (id) => () => { const r = cardEls.get(id)?.getBoundingClientRect(); return r?.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; };
@@ -222,6 +223,8 @@ function viewPlay(stageId) {
     if (ended || !alive) return;
     ended = true;
     coach?.stop();
+    idleHand?.stop();
+    idleHand = null;
     cancelAnimationFrame(raf);
     stopListeners();
     card3d?.destroy();
@@ -342,6 +345,7 @@ function viewPlay(stageId) {
   const cardTilt = design.id === "classic" ? 0 : 12;
   const renderBoard = () => {
     cardEls = renderBoardCards(g, boardEl, portraits);
+    fitBoard(boardEl);
     if (card3d?.ready) {
       boardEl.classList.add("has-3d");
       card3d.mountBoard(g, cardEls, portraits, { designKey: design.id, maxTilt: cardTilt });
@@ -499,11 +503,25 @@ function viewPlay(stageId) {
     boardEl.addEventListener("click", onBoardClick);
     const onHintClick = () => { if (!g.over) { handle(useHint(g)); if (hintBtn) hintBtn.disabled = g.hintUsedThisWave; } };
     hintBtn?.addEventListener("click", onHintClick);
+    const onResize = () => fitBoard(boardEl);
+    window.addEventListener("resize", onResize);
     stopListeners = () => {
       boardEl.removeEventListener("click", onBoardClick);
       hintBtn?.removeEventListener("click", onHintClick);
+      window.removeEventListener("resize", onResize);
       clearTimeout(swapTimer);
     };
+
+    const nextIdleCard = () => {
+      if (ended || !alive || !g || g.over || g.phase !== "play" || coach?.active) return null;
+      const down = facedown();
+      if (!down.length) return null;
+      const firstOpen = g.open.length === 1 ? (typeof g.open[0] === "string" ? cardById(g, g.open[0]) : g.open[0]) : null;
+      const safe = firstOpen ? down.filter((c) => c.saintId !== firstOpen.saintId) : down;
+      const pool = safe.length ? safe : down;
+      return cardEls.get(pool[Math.floor(pool.length / 2)].id) ?? null;
+    };
+    idleHand = pointTo(nextIdleCard, { host: boardEl, wait: 3500 });
 
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
     let last = performance.now();
@@ -554,7 +572,7 @@ function viewPlay(stageId) {
     raf = requestAnimationFrame(frame);
   })();
 
-  return () => { alive = false; endMeet(); coach?.stop(); cancelAnimationFrame(raf); stopListeners(); card3d?.destroy(); };
+  return () => { alive = false; endMeet(); coach?.stop(); idleHand?.stop(); cancelAnimationFrame(raf); stopListeners(); card3d?.destroy(); };
 }
 
 // "Meet the six": before a stage the kid hasn't learned yet, its six saints and their signs, each read aloud in turn
@@ -579,27 +597,56 @@ function meetSix({ playEl, boardEl, bubble, saints, portraits, isAlive, onPlay }
       }).join("")}
     </div>
     <div class="meet-go">
-      <button type="button" class="btn big primary" data-meet-play>▶ Let's play!</button>
+      <button type="button" class="btn big primary" data-meet-play>▶ Let's play!<span class="meet-cd" data-meet-cd></span><span class="meet-fill" aria-hidden="true"></span></button>
       <button type="button" class="btn small ghosty" data-meet-skip>Skip</button>
     </div>`;
-  boardEl.before(el);
+  (boardEl.closest(".board-wrap") ?? boardEl).before(el);
   playEl.classList.add("meeting");
 
   const tiles = [...el.querySelectorAll("[data-meet]")];
-  let over = false, touched = false;
+  const cdEl = el.querySelector("[data-meet-cd]");
+  const fillEl = el.querySelector(".meet-fill");
+  let over = false, touched = false, autoTimer = 0;
   const lightTile = (i) => tiles.forEach((t, k) => t.classList.toggle("speaking", k === i));
   const tell = (text) => { say(bubble, esc(text), { speakText: false }); return speak(text); };
   const read = (i) => { lightTile(i); return tell(meetLine(saints[i])); };
+  const stopAuto = () => {
+    clearInterval(autoTimer);
+    autoTimer = 0;
+    if (cdEl) cdEl.textContent = "";
+    if (fillEl) fillEl.style.width = "0%";
+  };
   const end = () => {
     if (over) return;
     over = true;
+    stopAuto();
     stop({ count: false });
     el.remove();
     playEl.classList.remove("meeting");
     onPlay();
   };
-  // a tap is the kid choosing to hear a saint, so it isn't counted as a cut-off line (the voice pauses itself after a few)
-  tiles.forEach((t, i) => t.addEventListener("click", () => { touched = true; stop({ count: false }); read(i); }));
+  const startAutoPlay = (ms = 5000) => {
+    stopAuto();
+    if (over || !isAlive()) return;
+    const t0 = Date.now();
+    const step = () => {
+      if (over || !isAlive()) { stopAuto(); return; }
+      const left = ms - (Date.now() - t0);
+      if (left <= 0) { end(); return; }
+      const secs = Math.max(1, Math.ceil(left / 1000));
+      if (cdEl) cdEl.textContent = ` (${secs}s)`;
+      if (fillEl) fillEl.style.width = `${Math.min(100, ((ms - left) / ms) * 100).toFixed(1)}%`;
+    };
+    step();
+    autoTimer = setInterval(step, 200);
+  };
+  // a tap is the kid choosing to hear a saint, so it resets the auto-start countdown and reads that saint
+  tiles.forEach((t, i) => t.addEventListener("click", () => {
+    touched = true;
+    stopAuto();
+    stop({ count: false });
+    read(i).then(() => { if (!over && isAlive()) startAutoPlay(6000); });
+  }));
   el.querySelector("[data-meet-play]").addEventListener("click", end);
   el.querySelector("[data-meet-skip]").addEventListener("click", end);
 
@@ -611,7 +658,8 @@ function meetSix({ playEl, boardEl, bubble, saints, portraits, isAlive, onPlay }
     for (let i = 0; i < saints.length && still(); i++) await Promise.all([read(i), pause(900)]); // the pause paces it when the voice is off
     if (!still()) return;
     lightTile(-1);
-    tell(vary("meet-go", MEET_GO));
+    await tell(vary("meet-go", MEET_GO));
+    if (still()) startAutoPlay(5000);
   }
   readAll();
   return end;
