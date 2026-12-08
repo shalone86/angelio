@@ -233,7 +233,7 @@ body {
 
 /* Option 1: Sunlit Parchment (Fixed Original) */
 .mp-play.opt-1 {
-  background: radial-gradient(circle at 50% 24%, #faf0da, #ebd9b4);
+  background: radial-gradient(ellipse 78% 72% at 50% 44%, #fffaf0 0%, #f5e8cc 56%, #e3cd9f 100%);
 }
 
 /* Option 2: Cathedral Felt Table */
