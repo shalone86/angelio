@@ -12,6 +12,7 @@ import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
+import { registerGamepadHandler } from "./kit/gamepad.js";
 import { PLAYERS, sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml } from "./kit/together.js";
 import { newGame, taperOf, sideOfCandle, tick, tapCandle, tapLamp, tapBigCandle, chainBonus, lightFree, helperLight, blockedNeedy, blockerOf, COMBO_GAP, starsFor, needy, multFor, WALK_IN, outLimit } from "./game.js";
 import { seasonOf, byzantineSeasonOf, COLORS } from "./season.js";
@@ -151,7 +152,7 @@ function viewPlay(stageId) {
   const coach = two ? null : coachFor(S, (line) => talk(line, { urgent: true }));
   const tip = (id, at) => !!coach?.tip(id, vary(`tip-${id}`, TIP_LINES[id]), at);
   const tipDone = (id) => coach?.done(id);
-  let alive = true, church = null, raf = 0;
+  let alive = true, church = null, raf = 0, stopGp = () => {};
 
   (async () => {
     say(bubble, "Getting the church ready…", { speakText: false });
@@ -276,6 +277,21 @@ function viewPlay(stageId) {
       swipes.delete(e.pointerId);
     };
     canvas.addEventListener("pointerup", endSwipe); canvas.addEventListener("pointercancel", endSwipe);
+    stopGp = registerGamepadHandler((cur, prev, _dt, padIdx) => {
+      if (!church || ended || g.over) return false;
+      const player = two ? (padIdx === 1 ? "red" : "blue") : undefined;
+      if (cur.a && !prev.a) {
+        const list = needy(g).filter((id) => !blockerOf(g, id) && (!two || sideOfCandle(g, id) === player));
+        if (list.length) lightAt(list[0], innerWidth * (two && player === "red" ? 0.72 : 0.35), innerHeight * 0.45, player);
+        else { const r = tapLamp(g); if (r.type === "filled" || r.type === "relit") sfx.pop(); else sfx.tap(); }
+      }
+      if (cur.x && !prev.x) {
+        const r = tapBigCandle(g);
+        if (r.type === "taper") { tipDone("taper"); sfx.pop(); showTaper(); } else sfx.tap();
+      }
+      if (cur.y && !prev.y && stage.helpers !== false) sendHelp("priest", innerWidth / 2, innerHeight / 2);
+      return true;
+    });
 
     // the altar server helps now and then (more often at the start, for little ones): walks over and lights one
     let helpAt = 25, helping = false;
@@ -358,7 +374,7 @@ function viewPlay(stageId) {
         S.setSetting(bk, best);
         bestLine = `<p class="final-score">You scored <b>${g.score}</b>${newBest ? " · a new best!" : ` · your best: ${best}`}</p>`;
       }
-      cancelAnimationFrame(raf); church.dispose(); church = null;
+      cancelAnimationFrame(raf); stopGp(); church.dispose(); church = null;
       document.body.classList.remove("candle-game"); // the finish screen scrolls like any page
       showFinish(app, {
         id: daily ? `daily-${dateKey}` : progressId(stage), stars, mistakes: 0, byStars: true, newBest: beatBest,
@@ -379,7 +395,7 @@ function viewPlay(stageId) {
     }
   })();
 
-  return () => { alive = false; coach?.stop(); cancelAnimationFrame(raf); church?.dispose(); church = null; };
+  return () => { alive = false; stopGp(); coach?.stop(); cancelAnimationFrame(raf); church?.dispose(); church = null; };
 }
 
 // church bells: a few soft rings, made with Web Audio (no files)

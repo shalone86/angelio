@@ -14,7 +14,7 @@ const ASSETS = [
   "css/base.css", "css/app.css",
   "js/app.js", "js/grammar.js", "js/usage.js", "js/upper.js", "js/board.js", "js/game.js", "js/watch.js", "js/mat.js", "js/sense.js", "js/senseview.js", "js/copy.js", "js/marks.js",
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
-  "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js", "js/kit/point.js", "js/kit/lesson.js",
+  "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/gamepad.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js", "js/kit/point.js", "js/kit/lesson.js",
   "js/today.js", "js/kit/sw-offline.js",
 ];
 

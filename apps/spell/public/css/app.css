@@ -229,6 +229,12 @@ button.chunk.blending { background: var(--yellow); transform: translateY(-6px); 
 .letter-boxes { gap: 6px; width: 100%; container-type: inline-size; }
 .letter-boxes .sound-box { flex: 1 1 0; max-width: 72px; min-width: 0; width: auto; height: auto; aspect-ratio: 5 / 6; padding: 0; }
 .letter-boxes .sound-box .abc { font-size: min(3rem, calc(100cqi / var(--n) * .56)); }
+.sound-box.next, .abc-slot.next { border-color: var(--accent, #f59e0b); box-shadow: 0 0 0 3px rgb(245 158 11 / .22); }
+.sound-box.need, .abc-slot.need { border-color: #d97706; background: #fef3c7; animation: box-need .9s ease-in-out 2; }
+@keyframes box-need { 50% { transform: scale(1.06); } }
+.box-plus { align-self: center; font: 900 1.4rem var(--font-body); color: var(--muted); padding: 0 2px; }
+.check-row { display: flex; justify-content: center; width: 100%; margin-top: 6px; }
+.check-btn { min-width: 120px; border-radius: 999px; font-weight: 800; }
 .sound-box.right, .abc-slot.right { border-color: var(--green); background: var(--green-soft); }
 /* ABC order */
 .abc-slots { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 420px; }

@@ -318,17 +318,58 @@ function choose(ctx, q, kind, html, { onRight } = {}) {
  * Tap things into numbered boxes, in order (letters into a word, words into ABC order). Tapping a filled box sends it
  * back. When every box is full it checks: the right ones stay after a first miss; a second miss shows the answer.
  */
-function fillBoxes(ctx, { slots, tiles, want, value, onPlace, render, onFail }) {
+function fillBoxes(ctx, { slots, tiles, want, value, onPlace, render, onFail, checkBtn, kind = "spell" }) {
   const filled = Array(slots.length).fill(null);
-  let tries = 0, done = false;
-  const paint = () => slots.forEach((s, i) => { const t = filled[i]; s.classList.toggle("empty", t == null); s.innerHTML = t == null ? "" : render(t); });
+  let tries = 0, done = false, idleTimer = 0, idleNudged = false;
+  const clearIdle = () => { clearTimeout(idleTimer); idleTimer = 0; };
+  ctx.onCleanup?.(clearIdle);
+  const paint = () => {
+    const nextIdx = filled.indexOf(null);
+    slots.forEach((s, i) => {
+      const t = filled[i];
+      s.classList.toggle("empty", t == null);
+      s.classList.toggle("next", !done && i === nextIdx);
+      if (t != null) s.classList.remove("need");
+      s.innerHTML = t == null ? "" : render(t);
+    });
+    if (checkBtn) checkBtn.disabled = done || !filled.some((t) => t != null);
+  };
+  const nudgeEmpty = () => {
+    const left = filled.filter((t) => t == null).length;
+    if (!left) return;
+    slots.forEach((s, i) => s.classList.toggle("need", filled[i] == null));
+    sfx.oops();
+    FX.shake(slots[0].parentElement);
+    const msg = kind === "abc"
+      ? `Put every word in a box! ${left} left.`
+      : `Fill every box! ${left} ${left === 1 ? "box is" : "boxes are"} still empty.`;
+    ctx.tell(msg);
+  };
+  const armIdle = () => {
+    clearIdle();
+    if (done || idleNudged || !filled.some((t) => t != null) || !filled.some((t) => t == null)) return;
+    idleTimer = setTimeout(() => {
+      if (done || !ctx.alive() || !filled.some((t) => t == null) || !filled.some((t) => t != null)) return;
+      idleNudged = true;
+      slots.forEach((s, i) => s.classList.toggle("need", filled[i] == null));
+      ctx.tell("Keep going! Fill all the boxes.");
+    }, 5000);
+  };
+  paint();
   return new Promise((resolve) => {
-    const check = () => {
-      if (filled.some((t) => t == null)) return;
-      if (filled.every((t, i) => value(t) === want[i])) { done = true; slots.forEach((s) => s.classList.add("right")); resolve(true); return; }
+    const check = (manual = false) => {
+      if (filled.some((t) => t == null)) {
+        if (manual) nudgeEmpty();
+        return;
+      }
+      clearIdle();
+      if (filled.every((t, i) => value(t) === want[i])) {
+        done = true; paint(); slots.forEach((s) => s.classList.add("right")); resolve(true); return;
+      }
       ctx.miss(); tries++; sfx.oops(); FX.shake(slots[0].parentElement);
       if (tries < 2) {
         filled.forEach((t, i) => { if (value(t) !== want[i]) { tiles[t].disabled = false; filled[i] = null; } }); // keep the right ones
+        idleNudged = false;
         paint(); const t = tryAgain(); ctx.tell(t, `${t} The right ones stay. ${onFail()}`); return;
       }
       done = true;
@@ -337,23 +378,29 @@ function fillBoxes(ctx, { slots, tiles, want, value, onPlace, render, onFail }) 
       want.forEach((w, i) => { const j = tiles.findIndex((_, k) => value(k) === w && !used.has(k)); used.add(j); filled[i] = j; });
       paint(); resolve(false);
     };
+    if (checkBtn) checkBtn.onclick = () => { if (!done && ctx.alive()) check(true); };
     tiles.forEach((t, ti) => t.onclick = () => {
       if (done || t.disabled || !ctx.alive()) return;
       const i = filled.indexOf(null);
       if (i < 0) return;
       filled[i] = ti; t.disabled = true; sfx.key(i + 1); onPlace?.(ti);
-      paint(); check();
+      paint(); armIdle(); check(false);
     });
-    slots.forEach((s, i) => s.onclick = () => { if (done || filled[i] == null) return; tiles[filled[i]].disabled = false; filled[i] = null; sfx.back?.(); paint(); });
+    slots.forEach((s, i) => s.onclick = () => {
+      if (done || filled[i] == null) return;
+      tiles[filled[i]].disabled = false; filled[i] = null; sfx.back?.(); paint(); armIdle();
+    });
+    ctx.checkBoxes = () => check(true);
   });
 }
 
-/** Physical keyboard typing (a–z and Backspace) for Spell It questions, auto-cleaned on question exit. */
-function bindKeys(ctx, { onLetter, onBackspace }) {
+/** Physical keyboard typing (a–z, Backspace, Enter) for Spell It questions, auto-cleaned on question exit. */
+function bindKeys(ctx, { onLetter, onBackspace, onEnter }) {
   const onKey = (e) => {
     if (!ctx.alive() || e.metaKey || e.ctrlKey || e.altKey || e.target?.matches?.("input, textarea, select")) return;
     if (/^[a-z]$/i.test(e.key)) { e.preventDefault(); onLetter(e.key.toLowerCase()); }
     else if (e.key === "Backspace") { e.preventDefault(); onBackspace(); }
+    else if (e.key === "Enter" && onEnter) { e.preventDefault(); onEnter(); }
   };
   document.addEventListener("keydown", onKey);
   const unbind = () => document.removeEventListener("keydown", onKey);
@@ -392,8 +439,10 @@ const ASK = {
   },
   // Spell it from letter tiles (1st/2nd grade) or a full 26-letter QWERTY keyboard (3rd grade or toggle), plus physical keyboard typing.
   async spell(q, ctx) {
+    const split = q.splitAt > 0 && q.splitAt < q.letters.length;
     ctx.board.innerHTML = `${pictureHtml(q)}${ruleSum(q)}
-      <div class="sound-boxes letter-boxes" style="--n:${q.letters.length}">${q.letters.map((_, i) => `<button class="sound-box empty" data-own-sound aria-label="box ${i + 1}"></button>`).join("")}</div>`;
+      <div class="sound-boxes letter-boxes" style="--n:${q.letters.length}">${q.letters.map((_, i) =>
+        `${split && i === q.splitAt ? `<span class="box-plus" aria-hidden="true">+</span>` : ""}<button class="sound-box empty" data-own-sound aria-label="box ${i + 1}"></button>`).join("")}</div>`;
     wireHear(ctx, q);
     const slots = [...ctx.board.querySelectorAll(".sound-box")];
     const qwerty = usesQwerty(ctx.level, S.settings());
@@ -405,28 +454,62 @@ const ASK = {
         if (g1) preloadSounds(Object.keys(LETTER_SOUNDS).flatMap((l) => soundIdsFor(l)));
         ctx.dock.innerHTML = `<div class="qwerty">${QWERTY_ROWS.map((row, r) => `<div class="qwerty-row">${row.map((l) =>
           `<button type="button" class="qkey" data-own-sound data-key="${l}" aria-label="letter ${l}"><span class="abc">${l}</span></button>`).join("")}${r === 2
-          ? `<button type="button" class="qkey qkey-back" data-own-sound data-back aria-label="Backspace">⌫</button>` : ""}</div>`).join("")}</div>`;
+          ? `<button type="button" class="qkey qkey-back" data-own-sound data-back aria-label="Backspace">⌫</button>` : ""}</div>`).join("")}</div>
+          <div class="check-row"><button type="button" class="btn small check-btn" data-check disabled>Check ✓</button></div>`;
         const keys = [...ctx.dock.querySelectorAll(".qkey")];
-        const disableKeys = () => keys.forEach((k) => { k.disabled = true; });
+        const checkBtn = ctx.dock.querySelector("[data-check]");
+        const disableKeys = () => { keys.forEach((k) => { k.disabled = true; }); if (checkBtn) checkBtn.disabled = true; };
         const filled = Array(q.letters.length).fill(null);
-        let tries = 0, done = false;
-        const paint = () => slots.forEach((s, i) => {
-          const c = filled[i];
-          s.classList.toggle("empty", c == null);
-          s.innerHTML = c == null ? "" : `<span class="abc">${c}</span>`;
-        });
+        let tries = 0, done = false, idleTimer = 0, idleNudged = false;
+        const clearIdle = () => { clearTimeout(idleTimer); idleTimer = 0; };
+        ctx.onCleanup?.(clearIdle);
+        const paint = () => {
+          const nextIdx = filled.indexOf(null);
+          slots.forEach((s, i) => {
+            const c = filled[i];
+            s.classList.toggle("empty", c == null);
+            s.classList.toggle("next", !done && i === nextIdx);
+            if (c != null) s.classList.remove("need");
+            s.innerHTML = c == null ? "" : `<span class="abc">${c}</span>`;
+          });
+          if (checkBtn) checkBtn.disabled = done || !filled.some((c) => c != null);
+        };
+        const nudgeEmpty = () => {
+          const left = filled.filter((c) => c == null).length;
+          if (!left) return;
+          slots.forEach((s, i) => s.classList.toggle("need", filled[i] == null));
+          sfx.oops();
+          FX.shake(slots[0].parentElement);
+          ctx.tell(`Fill every box! ${left} ${left === 1 ? "box is" : "boxes are"} still empty.`);
+        };
+        const armIdle = () => {
+          clearIdle();
+          if (done || idleNudged || !filled.some((c) => c != null) || !filled.some((c) => c == null)) return;
+          idleTimer = setTimeout(() => {
+            if (done || !ctx.alive() || !filled.some((c) => c == null) || !filled.some((c) => c != null)) return;
+            idleNudged = true;
+            slots.forEach((s, i) => s.classList.toggle("need", filled[i] == null));
+            ctx.tell("Keep going! Fill all the boxes.");
+          }, 5000);
+        };
+        paint();
         let unbind = () => {};
         const ok = await new Promise((resolve) => {
-          const check = () => {
-            if (filled.some((c) => c == null)) return;
+          const check = (manual = false) => {
+            if (filled.some((c) => c == null)) {
+              if (manual) nudgeEmpty();
+              return;
+            }
+            clearIdle();
             if (filled.every((c, i) => c === q.letters[i])) {
-              done = true; unbind(); disableKeys();
+              done = true; unbind(); disableKeys(); paint();
               slots.forEach((s) => s.classList.add("right"));
               resolve(true); return;
             }
             ctx.miss(); tries++; sfx.oops(); FX.shake(slots[0].parentElement);
             if (tries < 2) {
               filled.forEach((c, i) => { if (c !== q.letters[i]) filled[i] = null; });
+              idleNudged = false;
               paint();
               const t = tryAgain(); ctx.tell(t, `${t} The right ones stay. Listen again: ${q.word}.`);
               return;
@@ -441,20 +524,22 @@ const ASK = {
             if (i < 0) return;
             filled[i] = ch; sfx.key(i + 1);
             speak(g1 ? soundSpeak(ch) : ch.toUpperCase(), { force: true });
-            paint(); check();
+            paint(); armIdle(); check(false);
           };
           const backspace = () => {
             if (done || !ctx.alive()) return;
             for (let i = filled.length - 1; i >= 0; i--) {
-              if (filled[i] != null) { filled[i] = null; sfx.back?.(); paint(); break; }
+              if (filled[i] != null) { filled[i] = null; sfx.back?.(); paint(); armIdle(); break; }
             }
           };
+          if (checkBtn) checkBtn.onclick = () => { if (!done && ctx.alive()) check(true); };
           ctx.dock.querySelectorAll("[data-key]").forEach((k) => k.onclick = () => place(k.dataset.key));
           ctx.dock.querySelector("[data-back]").onclick = backspace;
-          slots.forEach((s, i) => s.onclick = () => { if (done || filled[i] == null) return; filled[i] = null; sfx.back?.(); paint(); });
+          slots.forEach((s, i) => s.onclick = () => { if (done || filled[i] == null) return; filled[i] = null; sfx.back?.(); paint(); armIdle(); });
           unbind = bindKeys(ctx, {
             onLetter: (ch) => { const k = ctx.dock.querySelector(`[data-key="${ch}"]`); if (k) FX.pop(k, 1.08); place(ch); },
             onBackspace: () => { const b = ctx.dock.querySelector("[data-back]"); if (b) FX.pop(b, 1.08); backspace(); },
+            onEnter: () => check(true),
           });
         });
         fillGap(ctx, q);
@@ -473,12 +558,13 @@ const ASK = {
       if (!g1) return btn;
       return `<div class="tile-wrap">${btn}<button type="button" class="hear-mini" data-own-sound data-say-sound="${esc(soundSpeak(l))}" aria-label="Hear sound for ${l}">🔊</button></div>`;
     };
-    ctx.dock.innerHTML = `<div class="tiles">${q.tiles.map(tileBtn).join("")}</div>`;
+    ctx.dock.innerHTML = `<div class="tiles">${q.tiles.map(tileBtn).join("")}</div><div class="check-row"><button type="button" class="btn small check-btn" data-check disabled>Check ✓</button></div>`;
     ctx.dock.querySelectorAll("[data-say-sound]").forEach((b) => b.onclick = () => {
       FX.pop(b, 1.12);
       speak(b.dataset.saySound, { force: true });
     });
     const tileEls = [...ctx.dock.querySelectorAll(".tile")];
+    const checkBtn = ctx.dock.querySelector("[data-check]");
     const unbind = bindKeys(ctx, {
       onLetter: (ch) => {
         const t = tileEls.find((el, i) => !el.disabled && q.tiles[i] === ch);
@@ -489,9 +575,10 @@ const ASK = {
           if (!slots[i].classList.contains("empty")) { slots[i].click(); break; }
         }
       },
+      onEnter: () => ctx.checkBoxes?.(),
     });
     const ok = await fillBoxes(ctx, {
-      slots, tiles: tileEls, want: q.letters,
+      slots, tiles: tileEls, want: q.letters, checkBtn, kind: "spell",
       value: (t) => q.tiles[t], render: (t) => `<span class="abc">${q.tiles[t]}</span>`,
       onPlace: (t) => speak(g1 ? soundSpeak(q.tiles[t]) : q.tiles[t].toUpperCase(), { force: true }),
       onFail: () => `Listen again: ${q.word}.`,
@@ -506,9 +593,10 @@ const ASK = {
   async abc(q, ctx) {
     const want = q.answer.split(" ");
     ctx.board.innerHTML = `<div class="abc-slots">${q.words.map((_, i) => `<div class="abc-row"><span class="abc-n">${i + 1}</span><button class="abc-slot empty" data-own-sound aria-label="place ${i + 1}"></button></div>`).join("")}</div>`;
-    ctx.dock.innerHTML = `<div class="tiles abc-tiles">${q.words.map((w, i) => `<button class="choice-card word-pick tile" data-own-sound data-t="${i}"><span class="spelled">${q.second ? `${w[0]}<b class="hl">${w[1]}</b>${esc(w.slice(2))}` : `<b class="hl">${w[0]}</b>${esc(w.slice(1))}`}</span></button>`).join("")}</div>`;
+    ctx.dock.innerHTML = `<div class="tiles abc-tiles">${q.words.map((w, i) => `<button class="choice-card word-pick tile" data-own-sound data-t="${i}"><span class="spelled">${q.second ? `${w[0]}<b class="hl">${w[1]}</b>${esc(w.slice(2))}` : `<b class="hl">${w[0]}</b>${esc(w.slice(1))}`}</span></button>`).join("")}</div><div class="check-row"><button type="button" class="btn small check-btn" data-check disabled>Check ✓</button></div>`;
     const ok = await fillBoxes(ctx, {
       slots: [...ctx.board.querySelectorAll(".abc-slot")], tiles: [...ctx.dock.querySelectorAll(".tile")], want,
+      checkBtn: ctx.dock.querySelector("[data-check]"), kind: "abc",
       value: (t) => q.words[t], render: (t) => `<span class="spelled">${esc(q.words[t])}</span>`,
       onPlace: (t) => speak(q.words[t], { force: true }),
       onFail: () => hintFor(q, ctx.level),

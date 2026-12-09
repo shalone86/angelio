@@ -18,6 +18,18 @@ import { herdOf, countLine, groupTapLine, staggerDelays } from "./herd.js";
 const syncSoon = () => import("/js/sync.js").then((m) => m.noteChange()).catch(() => {});
 if (!new URLSearchParams(location.search).has("demo")) import("/js/sync.js").then((m) => m.startAutoSync()).catch(() => {});
 import { loadModels, createDioramaScene, renderThumbnails, createSpotlight, createBaseSpotlight } from "./scene.js";
+import { initGamepad, registerGamepadHandler } from "/js/gamepad.js";
+
+initGamepad();
+registerGamepadHandler((cur, prev) => {
+  if (cur.b && !prev.b) {
+    if (!$("#prize-modal").hidden) { closePrizeModal(); return true; }
+    if (!$("#worlds-modal").hidden) { closeWorldsModal(); return true; }
+    if (!$("#atmos-panel").hidden) { toggleAtmosPanel(false); return true; }
+    if (document.body.classList.contains("sheet-open")) { closeSheets(); return true; }
+  }
+  return false;
+});
 
 const $ = (s, el = document) => el.querySelector(s);
 const DEMO = new URLSearchParams(location.search).has("demo") || location.hash === "#demo";

@@ -2,7 +2,7 @@
 // Navigations: network first, falling back to the saved page. Everything else: show what is saved,
 // refresh it in the background. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v28";
+const VERSION = "v29";
 const CACHE = `games-shell-${VERSION}`;
 const RUNTIME = "games-runtime-v1";
 importScripts("/js/sw-offline.js"); // trip downloads and the offline fallback, shared by every app (kit/sw-offline.js)
@@ -10,7 +10,7 @@ importScripts("/js/sw-offline.js"); // trip downloads and the offline fallback, 
 const ASSETS = [
   "/games/", "/games/index.html", "/games/games.js", "/games/manifest.webmanifest", "/games/icon.svg",
   "/games/icons/icon-192.png", "/games/icons/icon-512.png", "/games/icons/maskable-192.png", "/games/icons/maskable-512.png",
-  "/games/icons/apple-touch-icon.png", "/icon.svg", "/css/hub.css", "/fonts/fonts.css", "/js/apps.js", "/js/jingle.js",
+  "/games/icons/apple-touch-icon.png", "/icon.svg", "/css/hub.css", "/fonts/fonts.css", "/js/apps.js", "/js/jingle.js", "/js/gamepad.js",
   "/games/diorama/", "/games/diorama/index.html", "/games/diorama/diorama.css",
   "/games/diorama/animals.js", "/games/diorama/catalog.js", "/games/diorama/store.js", "/games/diorama/scene.js", "/games/diorama/app.js", "/games/diorama/tour.js", "/games/diorama/herd.js",
   "/games/diorama/rules.js", "/games/diorama/poses.js", "/games/diorama/items.js", "/games/diorama/swipe.js", "/games/diorama/belfry-props.js", "/games/diorama/stand.js", "/games/diorama/stages.js", "/games/diorama/atmosphere.js", "/js/belfry.js", "/js/stickers.js",

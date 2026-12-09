@@ -6,6 +6,9 @@ import { jingleOnce } from "/js/jingle.js";
 import { DEFAULT_BASES, PIECES, mergeBases } from "/games/diorama/catalog.js";
 import { loadBells, loadDiorama } from "/games/diorama/store.js";
 import { prizeBoxStatus } from "/js/stickers.js";
+import { initGamepad } from "/js/gamepad.js";
+
+initGamepad();
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);

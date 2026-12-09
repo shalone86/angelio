@@ -528,6 +528,7 @@ export function renderExerciseBoard(q, stageEl, onPick) {
           <div class="dtree-bars">${beadBarSvg(q.n, 11)} ${beadBarSvg(q.n, 11)}</div>
           <div class="dtree-val empty-box">?</div>
         </div>
+        <div class="board-sub-caption">👆 Tap each bead to count 1 by 1!</div>
       `;
     } else {
       tree.innerHTML = `
@@ -546,9 +547,14 @@ export function renderExerciseBoard(q, stageEl, onPick) {
           <div class="dtree-arrow-right">➡️ <span>Double Again (×4)</span></div>
           <div class="dtree-step highlight">
             <div class="dtree-label">3. Double ${q.d1}</div>
+            <div class="dtree-bars dtree-quad">
+              <div class="dtree-pair">${beadBarSvg(q.n, 10)} ${beadBarSvg(q.n, 10)}</div>
+              <div class="dtree-pair">${beadBarSvg(q.n, 10)} ${beadBarSvg(q.n, 10)}</div>
+            </div>
             <div class="dtree-val empty-box">?</div>
           </div>
         </div>
+        <div class="board-sub-caption">👆 Tap each bead to count 1 by 1!</div>
       `;
     }
     visualCard.append(tree);
@@ -900,15 +906,39 @@ export function renderExerciseBoard(q, stageEl, onPick) {
 }
 
 /**
- * "Tap the beads to count them" works on every board: tapping a ten-bar (or a ones bar) marks it with a
- * check, so kids keep their place while they count on by 10s themselves (it never adds them up: that
- * would give the answer away), and tapping any other bead bar lights its beads one at a time, with a
- * note for each, then says how many are in that one bar. Buttons on the board keep their own taps.
+ * Every bead on a Montessori bar can be tapped 1-by-1 so kids can keep their place while counting out
+ * loud (it never speaks or adds the total for them — just like a physical abacus). Tapping a ten-bar or
+ * ones group wrapper marks that group with ✓. Double Detective twin cards keep their own add-bead click.
  */
 function enableBeadCounting(root) {
-  let busy = false;
-  warmUp(Array.from({ length: 20 }, (_, i) => String(i + 1))); // 1–20, so counting never waits
+  let resetBtn = root.querySelector(".bead-reset-btn");
+  if (!resetBtn) {
+    resetBtn = el("button", { type: "button", class: "bead-reset-btn", text: "↺ Clear beads", hidden: true });
+    resetBtn.onclick = () => {
+      root.querySelectorAll(".bead-item.bead-tapped").forEach((b) => {
+        b.classList.remove("bead-tapped");
+        b.setAttribute("aria-pressed", "false");
+      });
+      resetBtn.hidden = true;
+      sfx.pop();
+    };
+    root.append(resetBtn);
+  }
+  const syncReset = () => { resetBtn.hidden = !root.querySelector(".bead-item.bead-tapped"); };
+  const toggleBead = (bead) => {
+    const on = bead.classList.toggle("bead-tapped");
+    bead.setAttribute("aria-pressed", String(on));
+    sfx.pop();
+    syncReset();
+  };
   root.addEventListener("click", (e) => {
+    const bead = e.target.closest(".bead-item");
+    if (bead && !bead.closest(".mystery-twin-card")) {
+      e.stopPropagation();
+      e.preventDefault();
+      toggleBead(bead);
+      return;
+    }
     if (e.target.closest("button, .choice-tile-btn")) return;
     const group = e.target.closest(".gold-ten-col, .ten-bar-wrap, .unit-bar-wrap");
     if (group) {
@@ -918,18 +948,14 @@ function enableBeadCounting(root) {
       badge.textContent = on ? "✓" : "";
       badge.hidden = !on;
       sfx.pop();
-      return;
     }
-    const bar = e.target.closest(".bead-bar-svg");
-    if (!bar || busy) return;
-    const beads = [...bar.querySelectorAll("circle[stroke]")];
-    if (!beads.length) return;
-    busy = true;
-    beads.forEach((b) => b.classList.remove("lit"));
-    beads.forEach((b, i) => setTimeout(() => {
-      b.classList.add("lit");
-      sfx.key ? sfx.key(i + 1) : sfx.pop();
-      if (i === beads.length - 1) { speak(String(beads.length)); busy = false; }
-    }, i * 260));
+  });
+  root.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const bead = e.target.closest?.(".bead-item");
+    if (!bead || bead.closest(".mystery-twin-card")) return;
+    e.preventDefault();
+    e.stopPropagation();
+    toggleBead(bead);
   });
 }

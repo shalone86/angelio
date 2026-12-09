@@ -165,5 +165,14 @@ test("the page: Get your sticker works when a step was finished in the app itsel
   assert.match(cardOf(await page(store), "language"), /data-sticker="language"/);
   const html = await page(store, "?done=1&track=language");
   assert.match(html, /You did today's lesson!/);
+  assert.match(html, /href="\/today\/\?go=math"/, "Do Math too goes straight into Math");
   assert.deepEqual(doneToday(store), ["language"], "the Language sticker, not some other track");
+});
+
+test("the page: ?go=math jumps straight into the first Math stage instead of showing the Today overview", async () => {
+  const store = mem();
+  store.setItem("today:v1", JSON.stringify({ grade: "1" }));
+  await page(store, "?go=math");
+  assert.match(globalThis.location.href, /^\/[a-z]+\/#\/play\//, "navigates straight into a Math stage");
+  assert.ok(readSaved("math", store), "Math plan was started and saved");
 });

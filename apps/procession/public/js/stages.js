@@ -57,3 +57,12 @@ export function isOpen(index, starsOf) {
   const req = st.after ? stageById(st.after) : STAGES[index - 1];
   return (starsOf(req) ?? 0) >= 2;
 }
+
+/** 2-player stage choices and default pick: label endless clearly and never default to endless. */
+export function togetherSetupFor(open, lastStage) {
+  const last = open.find((st) => st.id === lastStage && !st.endless) ?? open.find((st) => !st.endless) ?? open[0];
+  return {
+    choices: open.map((st) => ({ id: st.id, label: `${st.icon} ${st.endless ? "Endless" : st.name}` })),
+    chosen: last?.id ?? STAGES[0].id,
+  };
+}

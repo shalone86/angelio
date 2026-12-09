@@ -8,6 +8,7 @@ import { colorOf, nameOf, staffPos, ledgers } from "./notes.js";
 import { BOARD } from "./floors.js";
 import * as B from "./belfry.js";
 import { loadProps } from "./props.js";
+import { registerGamepadHandler } from "./kit/gamepad.js";
 
 const BRONZE = "#b9863a", INK = "#1f1a2e";
 /** Two hex colors mixed (t of the first), as a plain hex color: older tablets don't know color-mix() in SVG or canvas. */
@@ -404,6 +405,23 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
     else { down.delete(i); onRelease?.(bells[i], e); }
   };
   addEventListener("keydown", onKey); addEventListener("keyup", onKey);
+  const GP_BTNS = ["left", "down", "up", "right", "x", "a", "b", "y"];
+  const stopGp = registerGamepadHandler((cur, prev) => {
+    if (!bells.length) return false;
+    if (bells.length === 1) {
+      const hitNow = cur.a || cur.b || cur.x || cur.y;
+      const hitPrev = prev.a || prev.b || prev.x || prev.y;
+      if (hitNow && !hitPrev) onTap(bells[0]);
+      else if (!hitNow && hitPrev) onRelease?.(bells[0]);
+      return true;
+    }
+    for (let i = 0; i < Math.min(bells.length, GP_BTNS.length); i++) {
+      const k = GP_BTNS[i];
+      if (cur[k] && !prev[k]) onTap(bells[i]);
+      else if (!cur[k] && prev[k]) onRelease?.(bells[i]);
+    }
+    return true;
+  });
   bubble.addEventListener("click", () => onSkip?.());
   ringerEl.addEventListener("click", () => onSkip?.());
 
@@ -579,6 +597,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
 
   function destroy() {
     cancelAnimationFrame(raf); clearTimeout(rt); ro.disconnect(); lro.disconnect();
+    stopGp();
     removeEventListener("keydown", onKey); removeEventListener("keyup", onKey);
     if (R) {
       for (const [, c] of cache) disposeGroup(c.grp);

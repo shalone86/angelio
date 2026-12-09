@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v10";
+const VERSION = "v12";
 const APP = "belltower";
 const SHELL = `${APP}-shell-${VERSION}`;
 const RUNTIME = `${APP}-runtime-v1`;
@@ -10,10 +10,10 @@ importScripts("js/kit/sw-offline.js"); // trip downloads and the offline fallbac
 const ASSETS = [
   "./", "index.html", "manifest.webmanifest", "icon.svg", "icons/icon-192.png", "icons/apple-touch-icon.png",
   "css/base.css", "css/app.css", "js/app.js", "js/notes.js", "js/hymns.js", "js/floors.js", "js/ring.js", "js/ringers.js",
-  "js/book.js", "js/audio.js", "js/tower.js", "js/play.js", "js/voice.js", "js/church.js", "js/season.js",
+  "js/book.js", "js/songbook.js", "js/audio.js", "js/tower.js", "js/play.js", "js/voice.js", "js/church.js", "js/season.js",
   "js/portraits.js", "js/vox.js", "js/looks.js", "js/belfry.js", "js/props.js", "vendor/three-r128.min.js",
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
-  "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/lesson.js", "js/kit/point.js", "js/kit/playfirst.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js", "js/kit/together.js",
+  "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/point.js", "js/kit/playfirst.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js", "js/kit/together.js",
   "js/kit/sw-offline.js",
 ];
 

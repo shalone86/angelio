@@ -11,8 +11,9 @@ import { todayKey, todayLabel, dailySeed, dailyStage, vary } from "./kit/vary.js
 import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
 import { honk } from "./honk.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
+import { registerGamepadHandler } from "./kit/gamepad.js";
 import { sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml } from "./kit/together.js";
-import { STAGES, stageById, isOpen } from "./stages.js";
+import { STAGES, stageById, isOpen, togetherSetupFor } from "./stages.js";
 import { CREW, crewById, crewOpen } from "./crew.js";
 import {
   newGame, tick, steerProcession, setTarget, setStick, runnerOf, sideOfOb, canFix,
@@ -101,8 +102,8 @@ function viewHome(menu = false) {
   // "Play together": a small chip, a short setup, then one procession for two (the next one starts solo again)
   wireTogetherChip(app, () => {
     const open = STAGES.filter((st, i) => isOpen(i, starsOf));
-    const last = open.find((st) => st.id === S.settings().lastStage) ?? open[0];
-    openTogetherSetup({ choices: open.map((st) => ({ id: st.id, label: `${st.icon} ${st.name}` })), chosen: last.id,
+    const { choices, chosen } = togetherSetupFor(open, S.settings().lastStage);
+    openTogetherSetup({ choices, chosen,
       onPlay: (id) => { armTogether(); location.hash = `#/play/${id}`; } });
   });
 
@@ -287,6 +288,21 @@ function viewPlay(stageId) {
   };
   addEventListener("keydown", onKeyDown);
   addEventListener("keyup", onKeyUp);
+  const stopGp = registerGamepadHandler((cur, prev, _dt, padIdx) => {
+    if (!alive || !road || g.over || g.arriving) return false;
+    const runner = two ? runnerOf(g, padIdx === 1 ? "red" : "blue") : g.crew;
+    const dx = cur.lx || (cur.right ? 1 : cur.left ? -1 : 0);
+    const dz = cur.ly || (cur.down ? 1 : cur.up ? -1 : 0);
+    setStick(g, dx, dz, runner);
+    if (cur.lb && !prev.lb) doSteer(-1, true);
+    if (cur.rb && !prev.rb) doSteer(1, true);
+    if ((cur.a && !prev.a) || (cur.x && !prev.x)) {
+      const ob = g.obs.filter((o) => !o.done && o.z < FRONT_Z && canFix(runner, o))
+        .sort((a, b) => Math.hypot(a.x - runner.x, a.z - runner.z) - Math.hypot(b.x - runner.x, b.z - runner.z))[0];
+      if (ob) { sfx.tap(); setTarget(g, ob.x, ob.z, MOVING_KINDS.has(ob.kind) ? null : ob.id, runner); }
+    }
+    return true;
+  });
   const onResize = () => road?.resize();
   addEventListener("resize", onResize);
 
@@ -409,6 +425,7 @@ function viewPlay(stageId) {
   function cleanup() {
     alive = false;
     cancelAnimationFrame(raf);
+    stopGp();
     removeEventListener("keydown", onKeyDown);
     removeEventListener("keyup", onKeyUp);
     removeEventListener("resize", onResize);

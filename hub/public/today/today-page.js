@@ -7,6 +7,9 @@ import {
   readSaved, savePlan, progressOf, stepKey,
 } from "/js/today.js";
 import { trackView, readSaves } from "./track-view.js";
+import { initGamepad } from "/js/gamepad.js";
+
+initGamepad();
 
 const app = document.getElementById("app");
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -53,6 +56,30 @@ const gname = (g) => { const n = gradeName(g); return n.charAt(0).toUpperCase() 
 const whyText = (w) => (!w ? "" : w.kind === "next" ? `Next grade: ${gname(w.grade)}` : w.kind === "again" ? `Practice again ${star(Math.max(0, Math.min(3, w.stars | 0)))}${w.grade ? ` · ${gname(w.grade)}` : ""}` : "New");
 const join = (names) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`);
 
+async function beginTrack(t, v) {
+  const p = v?.plan;
+  if (!p || v.state === "done" || v.state === "sticker") return false;
+  let at = 0;
+  if (!v.fresh) { // resume: the same stages, at the first one not finished (steps finished outside the plan are kept as done too)
+    const sv = readSaved(t, store);
+    savePlan(store, p, { now: sv?.t ?? Date.now(), done: p.steps.filter((_, k) => v.flags[k]).map(stepKey) });
+    at = Math.max(0, v.first);
+  } else savePlan(store, p); // a new plan for the day: remembered per kid, so leaving doesn't lose it
+  startPlan(p, undefined, at);
+  location.href = stageHref(p.steps[at]);
+  return true;
+}
+
+async function launchTrack(track) {
+  const kid = store ? activeKid(store) : null;
+  const grade = gradeOf(kid, store);
+  if (!grade) return false;
+  await loadApps(grade);
+  const v = trackView(track, grade, { store, saves, modules, done: doneToday(store) });
+  if (v.state === "sticker") { location.replace(`/today/?done=1&track=${track}`); return true; }
+  return beginTrack(track, v);
+}
+
 // ───────── screens ─────────
 async function home() {
   const kid = store ? activeKid(store) : null;
@@ -98,18 +125,7 @@ async function home() {
     <div class="cards">${card("language")}${card("math")}</div>
     <p class="note"><button class="grade-pill" data-grade-change>${esc(grade === "PreK" || grade === "K" ? grade : `Grade ${grade}`)} · change</button></p>`;
   said = sayAll;
-  app.querySelectorAll("[data-start]").forEach((b) => b.onclick = () => {
-    const t = b.dataset.start, v = info[t], p = v.plan;
-    if (!p || v.state === "done" || v.state === "sticker") return;
-    let at = 0;
-    if (!v.fresh) { // resume: the same stages, at the first one not finished (steps finished outside the plan are kept as done too)
-      const sv = readSaved(t, store);
-      savePlan(store, p, { now: sv?.t ?? Date.now(), done: p.steps.filter((_, k) => v.flags[k]).map(stepKey) });
-      at = Math.max(0, v.first);
-    } else savePlan(store, p); // a new plan for the day: remembered per kid, so leaving doesn't lose it
-    startPlan(p, undefined, at);
-    location.href = stageHref(p.steps[at]);
-  });
+  app.querySelectorAll("[data-start]").forEach((b) => b.onclick = () => beginTrack(b.dataset.start, info[b.dataset.start]));
   app.querySelectorAll("[data-hear]").forEach((b) => b.onclick = () => { said = `${sayCard(b.dataset.hear)}`; say(said); });
   app.querySelector("[data-grade-change]").onclick = () => askGrade(kid, true);
   say(sayAll); // may be held back by the browser until the first tap: the 🔊 button always works
@@ -157,14 +173,18 @@ function finished() {
       <p>${esc(TRACKS[track].emoji + " " + TRACKS[track].title)} · ${got.isNew ? "A new sticker for Sticker World!" : "Your sticker is in Sticker World."}</p>
       ${otherDone ? `<p class="day-note">✔ Language and Math are both done. See you tomorrow!</p>` : ""}
       <div class="actions">
-        ${otherDone ? "" : `<a class="go" href="/today/">${TRACKS[other].emoji} Do ${TRACKS[other].title} too</a>`}
+        ${otherDone ? "" : `<a class="go" data-go-other="${other}" href="/today/?go=${other}">${TRACKS[other].emoji} Do ${TRACKS[other].title} too</a>`}
         <a class="go plain" href="/stickers/">🌍 Sticker World</a>
         <a class="go plain" href="/">🏠 Home</a>
       </div></section>
     <div class="rain" aria-hidden="true">${Array.from({ length: 26 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-duration:${2.4 + (i % 6) * 0.5}s;animation-delay:${(i % 9) * 0.18}s">${["🎉", "⭐", "🌟", "🎈", "✨"][i % 5]}</i>`).join("")}</div>`;
+  const goOther = app.querySelector(`[data-go-other="${other}"]`);
+  if (goOther) goOther.onclick = async (e) => { e?.preventDefault?.(); if (!(await launchTrack(other))) location.href = "/today/"; };
   said = `${line} ${got.isNew ? "You earned a new sticker!" : ""} ${otherDone ? "That's all of today's lesson. See you tomorrow!" : ""}`.replace(/\s+/g, " ").trim();
   say(said);
 }
 
+const goTrack = params.get("go");
 if (params.get("done")) finished();
+else if (goTrack === "math" || goTrack === "language") launchTrack(goTrack).then((ok) => { if (!ok) home(); });
 else home();

@@ -11,6 +11,7 @@ import * as FX from "./kit/fx.js";
 import { pickPlay, firstVisit } from "./kit/playfirst.js";
 import { todayKey, todayLabel, dailySeed, dailyStage, vary } from "./kit/vary.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
+import { registerGamepadHandler } from "./kit/gamepad.js";
 import { cropById, pestById } from "./crops.js";
 import { createHand, createHints, hintLine, tutorialStepsFor, TUTORIAL_DONE } from "./guide.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
@@ -422,8 +423,21 @@ function viewPlay(stageId) {
       else if (b.dataset.spot) handle(tapSpot(g, b.dataset.spot, who));
     };
     pinsEl.addEventListener("click", onPinClick);
+    const stopGp = registerGamepadHandler((cur, prev, _dt, padIdx) => {
+      if (ended || g.over) return false;
+      const who = two ? (padIdx === 1 ? "red" : "blue") : undefined;
+      if (cur.x && !prev.x) {
+        const p = g.pests.find((x) => !who || sideOfPest(g, x) === who);
+        if (p) { handle(tapPest(g, p.id, who)); return true; }
+        const sp = g.spots.find((x) => x.ripe && (!who || x.side === who) && !g.pests.some((z) => z.spotId === x.id));
+        if (sp) handle(tapSpot(g, sp.id, who));
+        return true;
+      }
+      return false;
+    });
 
     stopListeners = () => {
+      stopGp();
       removeEventListener("resize", fitView);
       canvas.removeEventListener("pointerdown", onCanvasTap);
       pinsEl.removeEventListener("click", onPinClick);

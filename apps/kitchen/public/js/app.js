@@ -10,6 +10,7 @@ import { pickPlay, firstVisit, coachFor, spotEl } from "./kit/playfirst.js";
 import { pointTo } from "./kit/point.js";
 import { todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
 import { esc, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
+import { registerGamepadHandler } from "./kit/gamepad.js";
 import { INGREDIENTS, ING_MAP, STATIONS, formatMeasure, stepToEmoji } from "./recipes.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
 import { CHEFS, chefById, chefOpen, houseOf, introFor } from "./chefs.js";
@@ -881,6 +882,7 @@ function viewPlay(stageId) {
   let onResize = null;
   let onTap = null;
   let onKey = null;
+  let stopGp = () => {};
 
   (async () => {
     const models = await loadModels(MODELS);
@@ -918,6 +920,33 @@ function viewPlay(stageId) {
       if (!ended) renderUI();
     };
     canvas.addEventListener("pointerdown", onTap);
+    stopGp = registerGamepadHandler((cur, prev) => {
+      if (!alive || ended || !scene) return false;
+      markActive();
+      if (!handsClean) {
+        if (cur.a && !prev.a) { washBtn?.click?.(); return true; }
+        return true;
+      }
+      if (cur.y && !prev.y) { rpToggle?.click?.(); return true; }
+      if (cur.a && !prev.a) {
+        if (g.measuring) {
+          const btn = g.measuring.current < g.measuring.target ? $("[data-m-add]")
+            : g.measuring.current === g.measuring.target ? $("[data-m-pour]") : $("[data-m-dump]");
+          btn?.click?.();
+          return true;
+        }
+        if (g.burntStation) { handleEvents(tapStation(g, "trash").events); renderUI(); return true; }
+        if (g.cooking?.done && g.expertTimers && !g.cooking.isProcessor) { handleEvents(tapStation(g, "plate").events); renderUI(); return true; }
+        if (g.sideDrink) { handleEvents(tapStation(g, "kettle").events); renderUI(); return true; }
+        const st = currentStep(g);
+        if (st?.type === "gather" || st?.type === "measure") {
+          const need = neededIngredients(g);
+          if (need.length) { handleEvents(tapIngredient(g, need[0]).events); renderUI(); return true; }
+        }
+        if (st?.station) { handleEvents(tapStation(g, st.station).events); renderUI(); return true; }
+      }
+      return false;
+    });
 
     let last = performance.now();
     const frame = (now) => {
@@ -954,6 +983,7 @@ function viewPlay(stageId) {
   return () => {
     alive = false;
     cancelAnimationFrame(raf);
+    stopGp();
     clearTimeout(toastTimer);
     clearTimeout(washTimer);
     coach.stop();

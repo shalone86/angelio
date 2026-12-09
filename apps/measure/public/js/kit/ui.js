@@ -10,6 +10,9 @@ import { spoken } from "./speech.js";
 import { vary } from "./vary.js";
 import { todayNext, todayAdvance, todayMarkDone } from "./today.js";
 import { STICKER_WORLD, DIORAMA_WORLD, bellsForRound, bonusBells, loadBells, awardBells, prizeBoxStatus } from "./stickers.js";
+import { initGamepad } from "./gamepad.js";
+
+if (typeof window !== "undefined") initGamepad();
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);

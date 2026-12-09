@@ -4,6 +4,9 @@ import { SUBJECTS, APP_LIST } from "./apps.js";
 import { jingleOnce } from "./jingle.js";
 import { ofTheDay } from "./day-picks.js";
 import { inProgress, doneToday, TRACKS } from "./today.js";
+import { initGamepad } from "./gamepad.js";
+
+initGamepad();
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);

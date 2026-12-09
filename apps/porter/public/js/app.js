@@ -17,6 +17,7 @@ import * as FX from "./kit/fx.js";
 import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
 import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
+import { registerGamepadHandler } from "./kit/gamepad.js";
 import { newGame, tick, welcome, sendAway, ringBell, waiting, brotherInGate, speedOf, starsFor, multOf } from "./porter.js";
 import { PORTERS, porterById, porterOpen } from "./porters.js";
 import { WELCOMES, BUMP_LINES } from "./visitors.js";
@@ -266,6 +267,14 @@ function viewPlay(stageId) {
       else if (k === "b") act("bell");
     };
     addEventListener("keydown", keys);
+    const stopGp = registerGamepadHandler((cur, prev) => {
+      if (ended || g.over) return false;
+      if ((cur.a && !prev.a) || (cur.up && !prev.up)) act("welcome");
+      else if ((cur.b && !prev.b) || (cur.left && !prev.left)) act("away", -1);
+      else if (cur.right && !prev.right) act("away", 1);
+      else if ((cur.x && !prev.x) || (cur.y && !prev.y)) act("bell");
+      return true;
+    });
     let down = null;
     canvas.addEventListener("pointerdown", (e) => { if (!ended && !g.over) down = { x: e.clientX, y: e.clientY }; });
     canvas.addEventListener("pointercancel", () => { down = null; });
@@ -287,7 +296,7 @@ function viewPlay(stageId) {
       if (dy <= -28 && Math.abs(dy) > Math.abs(dx)) { act("welcome"); return; }
       if (dy >= 28 && Math.abs(dy) > Math.abs(dx) && (gate.isGate(down0.x, down0.y) || gate.isGate(e.clientX, e.clientY))) act("welcome");
     });
-    stopListeners = () => { removeEventListener("keydown", keys); removeEventListener("resize", fitView); };
+    stopListeners = () => { stopGp(); removeEventListener("keydown", keys); removeEventListener("resize", fitView); };
 
     // ── the clock and what's on screen ──
     let last = performance.now(), ended = false;

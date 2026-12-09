@@ -1419,10 +1419,19 @@
 @keyframes twin-wiggle { 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
 @media (prefers-reduced-motion: reduce) { .twin-less.wiggle { animation: none; } }
 
-/* Tap the beads to count them */
+/* Tap the beads to count them 1 by 1 */
+.visual-stage-card { position: relative; }
 .visual-stage-card .bead-bar-svg, .gold-ten-col, .ten-bar-wrap, .unit-bar-wrap { cursor: pointer; }
-.bead-bar-svg circle[stroke] { transition: transform .2s, filter .2s; transform-box: fill-box; transform-origin: center; }
+.bead-bar-svg circle[stroke], .bead-item { transition: transform .16s ease, filter .16s ease; transform-box: fill-box; transform-origin: center; }
+.bead-item { cursor: pointer; outline: none; }
+.bead-item:focus-visible .bead-body { stroke: #2563eb; stroke-width: 3; }
+.bead-item.bead-tapped { transform: translateY(-4px) scale(1.16); filter: brightness(1.22) drop-shadow(0 0 3px #f59e0b); }
+.bead-item.bead-tapped .bead-body { stroke: #f59e0b; stroke-width: 2.5; }
 .bead-bar-svg circle.lit { filter: brightness(1.35) drop-shadow(0 0 2px #ffd54a); transform: scale(1.18); }
+.dtree-quad { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 2px 0; }
+.dtree-pair { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.bead-reset-btn { margin-top: 8px; padding: 4px 12px; border: 2px solid var(--border); border-radius: 999px; background: var(--surface-2); color: var(--text); font: 800 13px var(--font-body); cursor: pointer; }
+.bead-reset-btn[hidden] { display: none; }
 .gold-ten-col, .ten-bar-wrap, .unit-bar-wrap { position: relative; }
 .gold-ten-col.counted, .ten-bar-wrap.counted, .unit-bar-wrap.counted { outline: 3px solid var(--yellow, #ffc93c); outline-offset: 2px; border-radius: 8px; }
 .count-badge { position: absolute; top: -10px; right: -8px; background: var(--accent, #ff8a00); color: #fff; font: 800 13px var(--font-body);
