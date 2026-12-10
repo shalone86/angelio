@@ -78,3 +78,16 @@ test("Short a sentences use only words a child can sound out, plus the and a", (
   for (const [text] of p.sentences) for (const w of text.toLowerCase().replace(/[^a-z ]/g, "").split(" ")) assert.ok(known.has(w) || ok.has(w), `"${text}": ${w} is not decodable yet`);
   for (let seed = 1; seed < 100; seed++) for (const q of makePhonics(p, seeded(seed))) assert.ok(q.choices || q.tiles || q.text);
 });
+
+test("picture-word choice questions read all 3 choices aloud in display order", () => {
+  for (const id of ["p-letters-1", "p-rhymes"]) {
+    const s = STAGES.find((x) => x.id === id);
+    for (let seed = 1; seed < 40; seed++) {
+      for (const q of makeStage(s, seed)) {
+        if (q.type !== "letters-picture" && q.type !== "rhyme") continue;
+        const [a, b, c] = q.choices.map((x) => x.word);
+        assert.ok(q.say.includes(`${a}, ${b}, or ${c}?`), `${q.type}: "${q.say}" should include "${a}, ${b}, or ${c}?"`);
+      }
+    }
+  }
+});
