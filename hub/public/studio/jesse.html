@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jesse Tree Scenes · Angelio Studio</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2f4a7a">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/nunito-400-800.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="studio.css">
+  <style>
+    .j-cols { display: grid; grid-template-columns: 300px 1fr; height: calc(100% - 56px); }
+    @media (max-width: 900px) { .j-cols { grid-template-columns: 1fr; height: auto; } }
+    #listCol { display: flex; flex-direction: column; gap: 8px; }
+    #list { overflow: auto; flex: 1; }
+    .j-item { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: none; border-radius: 12px; padding: 7px 9px; min-height: 0; font-weight: 700; }
+    .j-item.on { background: #e8efff; }
+    .j-day { width: 26px; height: 26px; border-radius: 99px; background: #eef1f7; color: var(--ink); font: 800 .8rem Nunito; display: grid; place-items: center; flex: none; }
+    .j-item.on .j-day { background: var(--blue); color: #fff; }
+    .j-main { flex: 1; min-width: 0; }
+    .j-main b { display: block; font-size: .95rem; line-height: 1.2; }
+    .j-main small { display: block; color: var(--muted); font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #stageCol { padding: 14px 18px 40px; overflow: auto; display: flex; flex-direction: column; gap: 12px; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: var(--card); border-radius: 16px; padding: 10px 12px; box-shadow: 0 2px 0 var(--line); }
+    .toolbar input[type=range] { flex: 1 1 160px; accent-color: var(--blue); }
+    .stage-wrap { background: var(--card); border-radius: 18px; padding: 12px; box-shadow: 0 2px 0 var(--line); }
+    #stage { position: relative; width: 100%; height: min(56vh, 460px); border-radius: 14px; overflow: hidden; background: #141c30; margin: 0 auto; touch-action: none; }
+    #stage.phone { width: min(100%, 340px); height: 500px; }
+    #stage canvas { display: block; width: 100%; height: 100%; }
+    .stage-cap { position: absolute; left: 12px; bottom: 10px; padding: 4px 12px; border-radius: 999px; background: rgb(255 255 255 / .88); color: #1d2433; font: 800 .85rem Nunito; pointer-events: none; }
+    .meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .kv { margin: 4px 0; font-size: .92rem; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .pill { display: inline-flex; align-items: center; gap: 5px; font: 800 .8rem Nunito; padding: 3px 10px; border-radius: 999px; background: #eef1f7; color: var(--ink); }
+    .pill.ok { background: #e6f6ec; color: var(--good); }
+    .pill.miss { background: #fff1d6; color: var(--warn); }
+    .toggle-btn.on { background: var(--blue); color: #fff; }
+  </style>
+</head>
+<body>
+<header>
+  <h1><img src="/icon.svg" alt="">Angelio Studio</h1>
+  <nav class="switch"><a href="./">🎬 Watch &amp; Sing</a><a href="reading.html">🔤 Reading lessons</a><a href="fluency.html">📖 Read Together</a><a href="jesse.html" class="on">🌿 Jesse Tree</a><a href="draw/">🎨 Drawings</a><a href="candles/">🕯️ Candle Rack</a><a href="diorama/">🧱 Diorama</a></nav>
+  <span class="space"></span>
+  <span id="state">28 scenes</span>
+  <a class="btn" href="/?jesse=2026-12-24" target="_blank">🌲 Preview Full Tree ↗</a>
+</header>
+<div class="j-cols">
+  <section id="listCol">
+    <input id="search" type="search" placeholder="Find day or scene…">
+    <label class="row muted" style="font-size:.82rem;cursor:pointer"><input id="spotsChk" type="checkbox" checked style="width:18px;height:18px"> Show missing cast spots (rings)</label>
+    <div id="list"></div>
+  </section>
+  <section id="stageCol">
+    <div class="toolbar">
+      <button type="button" class="small" id="prevBtn">◀ Prev</button>
+      <button type="button" class="small" id="nextBtn">Next ▶</button>
+      <button type="button" class="blue small" id="playBtn">⏸ Pause</button>
+      <button type="button" class="small" id="replayBtn">↺ Replay</button>
+      <input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Scene timeline">
+      <span id="timeLbl" class="muted" style="min-width:44px;text-align:right">0%</span>
+      <button type="button" class="small toggle-btn" id="camBtn">🔄 Free Camera</button>
+      <button type="button" class="small toggle-btn" id="phoneBtn">📱 Phone</button>
+      <button type="button" class="small" id="sayBtn">🔊 Read</button>
+      <a class="btn" href="/studio/draw/" target="_blank">🎨 Drawings ↗</a>
+    </div>
+    <div class="stage-wrap">
+      <div id="stage"><span class="stage-cap" id="stageCap"></span></div>
+    </div>
+    <div class="meta-grid" id="details"></div>
+  </section>
+</div>
+<script src="/vendor/three-r128.min.js"></script>
+<script type="module" src="jesse.js"></script>
+</body>
+</html>

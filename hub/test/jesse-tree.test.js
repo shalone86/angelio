@@ -168,3 +168,14 @@ test("the home page has the Jesse Tree panel, hidden until Advent, and loads thr
   const home = fs.readFileSync(new URL("../public/js/jesse-home.js", import.meta.url), "utf8");
   assert.match(home, /import\("\/vendor\/three-r128\.min\.js"\)/);
 });
+
+test("Studio Jesse Tree scene viewer exposes all 28 scenes and is linked in Studio nav", () => {
+  const html = fs.readFileSync(new URL("../public/studio/jesse.html", import.meta.url), "utf8");
+  assert.match(html, /three-r128\.min\.js/);
+  assert.match(html, /src="jesse\.js"/);
+  const js = fs.readFileSync(new URL("../public/studio/jesse.js", import.meta.url), "utf8");
+  assert.match(js, /storyScene/);
+  assert.match(js, /jesse-tree\.js/);
+  const studio = fs.readFileSync(new URL("../public/studio/index.html", import.meta.url), "utf8");
+  assert.match(studio, /href="jesse\.html"/);
+});
