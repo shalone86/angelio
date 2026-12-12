@@ -1,6 +1,6 @@
 // The games page (angelio.org/games/): every game in the app list's "games" group (hub/public/js/apps.js), each with
 // your best score and stars on this device (each game keeps them in its own saved progress, on the same site), and
-// the coming-soon games. Later this page can become a map of a little parish, each game a building (ROADMAP.md).
+// (games that can't be played yet aren't shown). Later this page can become a map of a little parish, each game a building (ROADMAP.md).
 import { APP_LIST } from "/js/apps.js";
 import { jingleOnce } from "/js/jingle.js";
 import { DEFAULT_BASES, PIECES, mergeBases } from "/games/diorama/catalog.js";
@@ -47,8 +47,6 @@ const tile = (a) => {
   </article>`;
 };
 document.getElementById("games").innerHTML = games.filter((a) => a.path).map(tile).join("");
-document.getElementById("soon").innerHTML = games.filter((a) => !a.path).map(tile).join("");
-document.getElementById("soon").addEventListener("click", (e) => { if (e.target.closest('a[aria-disabled="true"]')) e.preventDefault(); });
 
 // ▶ Play goes straight into the game's next stage (/<game>/#/play: a new kid's first, then the next one not finished yet);
 // the rest of the tile opens the game's own menu (/<game>/#/menu).

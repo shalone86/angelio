@@ -12,7 +12,7 @@ test("home Games is a tinted panel like the other sections, with the Games app c
   assert.match(m[1], /<img src="\/games\/icon\.svg"/);
   assert.match(m[1], /class="tile-say" data-say=/);
   assert.ok(!html.includes("games-banner"));
-  assert.match(html, /<\/section>\s*<p class="sticker-world-action"><a class="sticker-world-button" href="\/stickers\/">🌍 Play in Sticker World<\/a><\/p>/, "Sticker World pill under the panel");
+  assert.match(html, /<\/section>\s*<p class="sticker-world-action"><a class="sticker-world-button" href="\/stickers\/">🌍 Play in Sticker World<\/a><a class="sticker-world-button" href="\/games\/diorama\/">🧱 Build a Diorama<\/a><\/p>/, "Sticker World and Diorama pills under the panel");
 });
 test("hub.js adds game of the day and two more games as tiles, no Sticker World or Diorama tile", () => {
   assert.match(hub, /#games \.tiles/);
