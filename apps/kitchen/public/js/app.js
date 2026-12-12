@@ -20,6 +20,8 @@ import {
 } from "./kitchen.js";
 import { createKitchenScene, loadModels, MODELS } from "./scene.js";
 import { playSfx } from "./sfx.js";
+import { togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, stageChoices } from "./kit/together.js";
+import { viewPlayTogether } from "./coop-view.js";
 
 const app = document.getElementById("app");
 const GAMES = "https://angelio.org/games/";
@@ -86,6 +88,7 @@ const route = createRouter(
   }
 );
 
+let lastPair = null; // the two chefs picked in the Play-together setup (kept for "Play together again")
 const progressId = (st) => st.progress ?? `kitchen-${st.id}`;
 const bestKey = (st) => (st.id === "cold" ? "best" : `best-${st.id}`);
 const starsOf = (st) => S.progress(progressId(st)).stars;
@@ -149,6 +152,7 @@ function viewHome(menu = false, silent = false) {
               <span class="stage-req">2★ ${esc(req.name)}</span></div>`;
       }).join("")}
     </section>
+    ${togetherChip()}
     <section class="char-dock" aria-label="Your Chef">
       <div class="char-pills">
         ${CHEFS.map((ch) => {
@@ -199,11 +203,35 @@ function viewHome(menu = false, silent = false) {
     })
   );
 
+  // "Play together": a small chip, a short setup (a stage and a chef for each), then a round for two (the next one starts solo again)
+  wireTogetherChip(app, () => {
+    const last = STAGES.find((x, i) => x.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
+    const open = CHEFS.filter((c) => chefOpen(c, starsById));
+    const second = open.find((c) => c.id !== cur.id) ?? cur;
+    openTogetherSetup({
+      choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (x, i) => `Get two stars in ${(x.after ? stageById(x.after) : STAGES[i - 1]).name} to open ${x.name}.`),
+      chosen: last.id,
+      characters: {
+        label: "Chef", perPlayer: true, chosen: { blue: cur.id, red: second.id },
+        choices: CHEFS.map((c) => ({ id: c.id, label: `${c.icon} ${c.short}`, ...(chefOpen(c, starsById) ? {} : { locked: `Get 2 stars in ${stageById(c.opens.stage).name} to unlock ${c.name}.` }) })),
+      },
+      onPlay: (id, _2, chars) => {
+        lastPair = { blue: chefById(chars?.blue), red: chefById(chars?.red) };
+        armTogether();
+        const to = `#/play/${id}`, same = location.hash === to;
+        location.hash = to;
+        if (same) route();
+      },
+    });
+  });
+
   if (!silent) sayQueued("Pick a stage in Convent Kitchen!");
 }
 
 function viewPlay(stageId) {
   const daily = stageId === "daily";
+  const armed = takeTogether(); // set up on the home page; every new round starts solo again
+  const two = armed && !daily;
   const dateKey = todayKey();
   const stage = daily ? dailyStage(STAGES, "kitchen", dateKey) : stageId ? stageById(stageId) : playStage();
   const si = STAGES.indexOf(stage);
@@ -212,6 +240,10 @@ function viewPlay(stageId) {
     return;
   }
   if (!daily) S.setSetting("lastStage", stage.id);
+  if (two) {
+    const pair = lastPair ?? { blue: myChef(), red: CHEFS.find((c) => c.id !== myChef().id && chefOpen(c, starsById)) ?? CHEFS[0] };
+    return viewPlayTogether({ app, stage, chefs: pair, sayQueued, route, starsOf, starsById, progressId, GAMES });
+  }
   document.body.classList.add("in-game", "kitchen-game");
 
   const who = myChef();

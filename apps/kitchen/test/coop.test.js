@@ -104,3 +104,22 @@ test("stars for a pair: kids with teamwork 3-star every timed stage, slower kids
     assert.ok(best({ gap: 2, kids: ["blue"] }) <= 2, `${st.id}: one cook alone is not enough for 3`);
   }
 });
+
+import fs from "node:fs";
+const app = fs.readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
+const view = fs.readFileSync(new URL("../public/js/coop-view.js", import.meta.url), "utf8");
+const sw = fs.readFileSync(new URL("../public/sw.js", import.meta.url), "utf8");
+
+test("Play together is wired like the other arcade games: chip, setup with a chef per player, one-shot, solo Today's Challenge", () => {
+  assert.match(app, /\$\{togetherChip\(\)\}/);
+  assert.match(app, /openTogetherSetup\(\{[\s\S]*?perPlayer: true[\s\S]*?armTogether\(\)/);
+  assert.match(app, /const two = armed && !daily;/);
+  assert.match(app, /viewPlayTogether\(/);
+  assert.match(view, /addPlayTogetherAgain\(app/);
+  assert.match(view, /togetherSummaryHtml\(/);
+  assert.match(sw, /js\/coop\.js/); assert.match(sw, /js\/coop-view\.js/);
+});
+
+test("a finger belongs to its own half: a card's left half is Blue's, the right half Red's", () => {
+  assert.match(view, /sideOfX\(e\.clientX - r\.left, r\.width\)/);
+});
