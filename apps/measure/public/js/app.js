@@ -1,7 +1,7 @@
 // Measurement, Time & Money (Grades K–5) — screens, Montessori explorers, animated lessons, and 7 interactive play modes.
 import * as S from "./kit/store.js";
 import { createRouter } from "./kit/router.js";
-import { speak as speakRaw, stop, isVoiceActive } from "./kit/tts.js";
+import { speak as speakRaw, stop, isVoiceActive, setVoiceGrade } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import {
   esc, starsHtml, nextButton, markDot, showFinish, stickerBook,
@@ -921,6 +921,7 @@ async function play(id, { skipIntro = false, replay = false } = {}) {
   const token = ++activeRun;
   const isAlive = () => token === activeRun;
   const level = levelById(id) || LEVELS[0];
+  setVoiceGrade(level.grade <= 1 ? "K" : String(level.grade)); // Grades K-1: the voice is never auto-muted
 
   document.body.classList.add("in-game");
   app.innerHTML = `

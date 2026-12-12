@@ -6,7 +6,7 @@ import { jingleOnce } from "./kit/jingle.js";
 S.init("maps:v1", {});
 
 import { createRouter } from "./kit/router.js";
-import { speak, stop, unmark } from "./kit/tts.js";
+import { speak, stop, unmark, setVoiceGrade } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
@@ -304,6 +304,7 @@ function viewPlay(id, { skipIntro = false } = {}) {
   const level = levelById(id);
   if (!level) { location.hash = "#/"; return; }
   S.setSetting("lastGrade", level.grade);
+  setVoiceGrade(level.grade <= 1 ? "K" : String(level.grade)); // Grades K-1: the voice is never auto-muted
   document.body.classList.add("in-game");
   app.innerHTML = `
     <section class="play">

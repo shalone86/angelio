@@ -55,4 +55,10 @@ html.sk-lock, html.sk-lock body { overflow: hidden; }
 }
 @media (prefers-reduced-motion: no-preference) { .sk-overlay:not([hidden]) { animation: sk-in .15s ease-out; } @keyframes sk-in { from { opacity: 0; } } }
 .section-header .sk-open { margin-left: auto; }
-@media (min-width: 561px) { .home-header nav { order: 1; } .home-header .sk-open { order: 2; margin-left: 0; } .home-header .gu { order: 3; } }
+/* Wide screens: brand on the left, search, kid and settings buttons on the right, the menu on its own row (it no longer pushes the buttons down). */
+@media (min-width: 561px) { .home-header nav { order: 4; width: 100%; margin-left: 0; justify-content: center; } .home-header .sk-open { order: 1; margin-left: auto; } .home-header .kid-btn { order: 2; } .home-header .gu { order: 3; margin-left: 0; } }
+
+/* "Who's playing?": the active kid's face (or 🙂) beside the search button. */
+.kid-btn { flex: none; display: inline-grid; place-items: center; width: 48px; height: 48px; min-width: 48px; border-radius: 50%; background: var(--kc, rgb(255 255 255 / .3)); border: 3px solid #fff; box-sizing: border-box; box-shadow: 0 2px 0 rgb(0 0 0 / .2); font-size: 1.5rem; line-height: 1; text-decoration: none; cursor: pointer; }
+.kid-btn:active { transform: translateY(2px); box-shadow: none; }
+.kid-btn:focus-visible { outline: 4px solid #ffc83d; outline-offset: 2px; }
