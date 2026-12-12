@@ -4,7 +4,7 @@ import { DISH_POOL, ING_MAP, STATIONS, SIDE_DRINKS, formatMeasure } from "./reci
 import { STAGES, stageById } from "./stages.js";
 import { CHEFS, chefById } from "./chefs.js";
 
-function mulberry32(seed) {
+export function mulberry32(seed) {
   let a = (seed >>> 0) || 1;
   return () => {
     a |= 0;
@@ -83,7 +83,7 @@ export function starsFor(g) {
   return 0;
 }
 
-function pickNextDish(g, avoidId) {
+export function pickNextDish(g, avoidId) {
   const stg = g.stage;
   if (!stg.endless && g.dishesDone < stg.featured.length) {
     return DISH_POOL[stg.featured[g.dishesDone]];
@@ -118,6 +118,15 @@ function resetDishState(g, dishObj) {
   scheduleChefAuto(g);
 }
 
+/** A two-player cook takes an order from the rail: `patience` is what's left of the guest's patience. */
+export function assignDish(g, dish, patience, maxPatience) {
+  resetDishState(g, dish);
+  g.orderMaxPatience = maxPatience;
+  g.orderPatience = patience;
+}
+/** A two-player cook with nothing on the counter (after serving, or when the guest left). */
+export function idleCook(g) { resetDishState(g, null); }
+
 function scheduleChefAuto(g) {
   g.autoAction = null;
   g.autoDelay = 0;
@@ -139,10 +148,10 @@ function scheduleChefAuto(g) {
   }
 }
 
-export function newGame({ stage = STAGES[0], chef = CHEFS[0], expertTimers = false, seed = null } = {}) {
+export function newGame({ stage = STAGES[0], chef = CHEFS[0], expertTimers = false, seed = null, rng: rngIn = null, co = null } = {}) {
   const stg = typeof stage === "string" ? stageById(stage) : stage;
   const ch = typeof chef === "string" ? chefById(chef) : chef;
-  const rng = seed != null ? mulberry32(seed) : Math.random;
+  const rng = rngIn ?? (seed != null ? mulberry32(seed) : Math.random);
   const g = {
     stage: stg,
     chef: ch,
@@ -178,8 +187,10 @@ export function newGame({ stage = STAGES[0], chef = CHEFS[0], expertTimers = fal
     autoAction: null,
     autoDelay: 0,
     over: false,
+    co,
   };
-  resetDishState(g, pickNextDish(g, null));
+  // a cook in a two-player kitchen starts with no dish: the order rail hands them one (coop.js)
+  resetDishState(g, co ? null : pickNextDish(g, null));
   return g;
 }
 
@@ -193,6 +204,12 @@ function advanceStep(g, events) {
     const ratio = g.orderMaxPatience > 0 ? Math.max(0, g.orderPatience / g.orderMaxPatience) : 0;
     const speedBonus = Math.round(ratio * 40);
     const pts = dish.points + speedBonus;
+    if (g.co) {
+      // two cooks share one rail of orders (coop.js): the dish is served for both, then this cook waits for the next order
+      g.co.served(g, dish, pts, speedBonus, events);
+      resetDishState(g, null);
+      return;
+    }
     g.score += pts;
     g.dishesDone += 1;
     g.streak += 1;
@@ -637,7 +654,8 @@ export function tick(g, dt) {
     }
   }
 
-  // Order patience timer
+  // Order patience timer (in a two-player kitchen the shared rail keeps it: coop.js)
+  if (g.co) return { events };
   g.orderPatience -= dt;
   if (g.orderPatience <= 0) {
     g.streak = 0;

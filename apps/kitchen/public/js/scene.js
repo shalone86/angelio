@@ -71,7 +71,8 @@ export async function loadModels(names = MODELS) {
   return out;
 }
 
-export function createKitchenScene(canvas, { models = {}, onContextLost } = {}) {
+// `narrow`: one of two counters side by side (Play together), so a tall thin canvas still fits the whole kitchen across.
+export function createKitchenScene(canvas, { models = {}, onContextLost, narrow = false } = {}) {
   const THREE = window.THREE;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -820,7 +821,7 @@ export function createKitchenScene(canvas, { models = {}, onContextLost } = {}) 
       const tanHalfH = Math.tan((56 * Math.PI) / 360);
       const target = { x: 0, y: 0.85, z: 0.45 };
       const pitch = (52 * Math.PI) / 180;
-      const dist = Math.max(11.4, Math.min(18.5, (10.8 / 2) / (tanHalfH * Math.max(0.45, aspect))));
+      const dist = narrow ? Math.max(11.4, Math.min(36, (11.2 / 2) / (tanHalfH * Math.max(0.2, aspect)))) : Math.max(11.4, Math.min(18.5, (10.8 / 2) / (tanHalfH * Math.max(0.45, aspect))));
       camera.fov = 56;
       camera.position.set(0, target.y + dist * Math.sin(pitch), target.z + dist * Math.cos(pitch));
       camera.lookAt(target.x, target.y, target.z);

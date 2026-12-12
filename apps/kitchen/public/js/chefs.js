@@ -126,3 +126,10 @@ export const houseOf = (chef) => (chef?.brothers ? "brothers" : "sisters");
 
 /** What you're doing and why (home page, wash card, said aloud before the first round), in the words of the kid's chef. */
 export const introFor = (chef) => `The ${houseOf(chef)} are cooking the parish dinner tonight! Make each dish before the guests get hungry.`;
+
+/** Two cooks: "sisters" if both are, "brothers" if both are monks, else just "cooks". */
+export const houseOfTwo = (a, b) => (a?.brothers && b?.brothers ? "brothers" : !a?.brothers && !b?.brothers ? "sisters" : "cooks");
+export const introForTwo = (a, b) => {
+  const house = houseOfTwo(a, b);
+  return `The ${house} are ${house === "cooks" ? "making" : "cooking"} the parish dinner tonight! Work together and make each dish before the guests get hungry.`;
+};

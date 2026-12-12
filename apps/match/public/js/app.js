@@ -58,8 +58,8 @@ const PACE_BLURBS = {
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 
 // What the setup sheet picked for the next round (used once, with armTogether)
-let pendingMode = "turns", pendingHelper = null, pendingDesign = null;
-export const TOGETHER_MODES = [{ id: "turns", label: "🔁 Take turns" }, { id: "race", label: "🏁 Race" }];
+let pendingMode = "race", pendingHelper = null, pendingDesign = null;
+export const TOGETHER_MODES = [{ id: "race", label: "🏁 Race" }, { id: "turns", label: "🔁 Take turns" }];
 const TURN_LINES = { blue: ["Blue's turn!", "Your turn, Blue!", "Go ahead, Blue!", "Blue, find a pair!"], red: ["Red's turn!", "Your turn, Red!", "Go ahead, Red!", "Red, find a pair!"] };
 const AGAIN_LINES = { blue: ["Blue again!", "Blue goes again!"], red: ["Red again!", "Red goes again!"] };
 const MEMORY_CHEERS = ["Great memories!", "What good memories!", "You two remember so well!", "Wonderful matching, both of you!", "Sharp eyes, both of you!"];
@@ -152,14 +152,14 @@ function viewHome(menu = false) {
     // every stage (the locked ones with what opens them), how to play, and the Patron Helper and the card style (both players share them)
     openTogetherSetup({
       choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.after ? stageById(st.after) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id,
-      intro: "Blue and Red take turns, or race on two boards.", split: false, ask: "Ready?",
-      second: { label: "How to play", choices: TOGETHER_MODES, chosen: "turns" },
+      intro: "Blue and Red race on two boards, or take turns.", split: false, ask: "Ready?",
+      second: { label: "How to play", choices: TOGETHER_MODES, chosen: "race" },
       characters: [
         { label: "Patron Helper", chosen: pendingHelper ?? myHelper().id,
           choices: HELPERS.map((h) => ({ id: h.id, label: `${h.icon} ${HELPER_SHORT[h.id] ?? h.name}`, ...(helperOpen(h, starsById) ? {} : { locked: `Get 2 stars in ${stageById(h.opens.stage).name} to meet ${h.name}.` }) })) },
         { label: "Card style", chosen: pendingDesign ?? myDesign().id, choices: CARD_DESIGNS.map((d) => ({ id: d.id, label: `${d.icon} ${d.short}` })) },
       ],
-      onPlay: (id, mode, [helperId, designId]) => { pendingMode = mode ?? "turns"; pendingHelper = helperId; pendingDesign = designId; armTogether(); location.hash = `#/play/${id}`; },
+      onPlay: (id, mode, [helperId, designId]) => { pendingMode = mode ?? "race"; pendingHelper = helperId; pendingDesign = designId; armTogether(); location.hash = `#/play/${id}`; },
     });
   });
   const perk = app.querySelector(".char-perk");
