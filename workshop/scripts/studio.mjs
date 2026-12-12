@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
 import {lessonDir, loadLesson, outDir} from './lib.mjs';
+import {isThree, threeSegments} from './three-lines.mjs';
 
 /** The studio's id for a lesson: "<course>~<NN>" (db path segments can't contain "/"). */
 export const studioKey = (dir, course) => `${course.slug}~${path.basename(dir).slice(0, 2)}`;
@@ -72,7 +73,37 @@ export function applyEdits(dir, edits) {
     src = src.slice(0, node.range[0]) + rendered + (old.endsWith('\n') ? '\n' : '') + rest;
     changes.push(label);
   };
+  // A choice of a 3D lesson's question, always written as "double-quoted" text (it may sit in a [flow, list]).
+  const applyQuoted = (keyPath, value, label) => {
+    const doc = YAML.parseDocument(src);
+    let node = doc.getIn(keyPath, true);
+    if (YAML.isMap(node)) node = node.get('text', true);
+    if (!node || !node.range || !YAML.isScalar(node)) throw new Error(`${keyPath.join('.')} isn't in ${file}`);
+    if (clean(node.value) === clean(value)) return;
+    if (!clean(value)) throw new Error('A choice can\'t be empty');
+    const old = src.slice(node.range[0], node.range[1]);
+    src = src.slice(0, node.range[0]) + JSON.stringify(clean(value)) + (old.endsWith('\n') ? '\n' : '') + src.slice(node.range[1]);
+    changes.push(label);
+  };
+  const parsed = YAML.parse(src);
+  const three = isThree(parsed) ? threeSegments(parsed) : null;
   for (const e of [].concat(edits)) {
+    if (three) {
+      // A 3D lesson: a line's words (a quotation stays as written) and its question's choices.
+      const seg = three.find((x) => x.name === e.section);
+      if (!seg) throw new Error(`Unknown section "${e.section}"`);
+      const what = seg.kind === 'line' ? `"${seg.heading}"` : seg.kind;
+      if ('text' in e && clean(e.text) !== seg.text) {
+        if (seg.isQuote) throw new Error(`${what} is a quotation: it stays exactly as the source says it`);
+        if (!clean(e.text)) throw new Error(`${what} can't be empty`);
+        apply(seg.path, e.text, `${what} line`);
+      }
+      if (Array.isArray(e.choices) && seg.choicePath) {
+        if (e.choices.length !== seg.choices.length) throw new Error(`${what} has ${seg.choices.length} choices`);
+        e.choices.forEach((c, k) => applyQuoted([...seg.choicePath, k], c, `${what} choice ${k + 1}`));
+      }
+      continue;
+    }
     const m = /^point-(\d+)$/.exec(e.section);
     if (e.section === 'intro' || e.section === 'outro') apply([e.section, 'text'], e.text, e.section);
     else if (m) {

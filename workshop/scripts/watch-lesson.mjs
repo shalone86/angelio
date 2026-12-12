@@ -1,6 +1,8 @@
 // A workshop lesson (lesson.yml, read by loadLesson) as a Watch & Sing lesson: its quiz in Watch & Sing's kinds and
 // its words with their sources. Pure (tested): scripts/send-to-angelio.mjs sends the result.
 //   choice → choice · truefalse → choice (True / False) · blank → word tiles (the right word and the `wrong:` ones)
+import {isThree, watchThree} from './three-lines.mjs';
+
 const clean = (t) => String(t ?? '').trim().replace(/\s+/g, ' ');
 const slug = (t) => clean(t).toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
 
@@ -29,6 +31,7 @@ export function watchQuiz(q, where) {
 
 /** {lesson, course, segments, points} from loadLesson → a Watch & Sing lesson (id, title, quiz, transcript, sources). */
 export function watchLesson(info, {video, poster} = {}) {
+  if (info.three || isThree(info.lesson)) return watchThree(info, {video, poster}); // a 3D lesson (three/README.md)
   const {lesson, segments, points} = info;
   const id = lesson.watch_id || lesson.replaces || slug(lesson.title);
   const sources = Object.fromEntries((lesson.sources ?? []).map((s) => [s.id, s]));

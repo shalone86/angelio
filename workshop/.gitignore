@@ -20,3 +20,6 @@ songs/*/song.m4a
 songs/*/song.aif
 songs/*/song.aiff
 songs/*/song.mid
+# the computer voice's model files (three/README.md), about 115 MB
+three/models/
+__pycache__/

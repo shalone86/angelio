@@ -95,10 +95,10 @@ export function transcribe(src, trimmed, hint = '') {
 const norm = (t) => t.normalize('NFKD').toLowerCase().replace(/[‘’]/g, "'").replace(/[^a-z0-9']+/g, '').replace(/^'+|'+$/g, '');
 // Same word, different spelling: numbers as digits or words, common abbreviations.
 const NUM = {one: '1', two: '2', three: '3', four: '4', five: '5', six: '6', seven: '7', eight: '8', nine: '9', ten: '10', twelve: '12', st: 'saint', sts: 'saints', mt: 'mount'};
-const key = (t) => { const n = norm(t); return NUM[n] ?? n; };
+export const key = (t) => { const n = norm(t); return NUM[n] ?? n; };
 
 /** Longest common subsequence of two token lists (by key), as index pairs. */
-function lcs(a, b) {
+export function lcs(a, b) {
   const n = a.length, m = b.length;
   const L = Array.from({length: n + 1}, () => new Int16Array(m + 1));
   for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = a[i].k === b[j].k ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);

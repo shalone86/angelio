@@ -1,0 +1,161 @@
+"""The computer voice for a 3D lesson (three/README.md): tts/<line>.m4a and tts/voice.json, for every spoken line he
+hasn't recorded. Run by scripts/three-voice.mjs (the studio's "Make the computer voice"):
+
+  python3 three/voice.py courses/celebrate-3d/02-philips-fast three/models
+
+A line with his recording (audio/<line>.wav) is skipped: his voice wins. A line whose words haven't changed since its
+computer voice was made is kept as it is. Word timings are estimated: each sentence is made on its own (so its start and
+end are exact), pauses for commas are found in the sound, and the words in between share the time by their sounds.
+`voice: {speaker, speed, say_as}` in lesson.yml picks the voice and fixes words it says wrong (say_as: word -> IPA).
+Ported from the Advent sample's make_data.py."""
+import json, os, re, subprocess, sys, tempfile, wave
+
+import numpy as np
+import yaml
+
+GAP, LEAD, RATE = 0.32, 0.15, 24000       # silence between sentences, before the first one; Kokoro's sample rate
+
+
+def clean(t):
+    return " ".join(str(t or "").split())
+
+
+def lines_of(lesson):
+    """(name, text, speed factor) for each spoken line, as the studio counts them (scripts/three-lines.mjs)."""
+    out = []
+    for s in lesson["sections"]:
+        if clean(s.get("say")):
+            out.append((str(s["id"]), clean(s["say"]), 0.9 if s.get("quote") else 1.0))
+        r = (s.get("ask") or {}).get("recap")
+        if r and clean(r.get("say")):
+            out.append((f"{s['id']}-recap", clean(r["say"]), 1.0))
+    return out
+
+
+def sentences(text):
+    return [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
+
+
+def envelope(x, sr):
+    n = int(sr * 0.01)
+    return np.convolve(np.abs(x), np.ones(n) / n, mode="same")
+
+
+def speech_span(x, sr, thr=0.012):
+    loud = np.nonzero(envelope(x, sr) > thr)[0]
+    return (loud[0], loud[-1]) if len(loud) else (0, len(x) - 1)
+
+
+def pauses(x, sr, a, b, thr=0.01, min_len=0.09):
+    """Quiet stretches inside the speech, as (start, end) samples, longest first."""
+    quiet, out, i = envelope(x, sr) < thr, [], a
+    while i < b:
+        if quiet[i]:
+            j = i
+            while j < b and quiet[j]:
+                j += 1
+            if j - i >= min_len * sr:
+                out.append((i, j))
+            i = j
+        else:
+            i += 1
+    return sorted(out, key=lambda p: p[0] - p[1])
+
+
+def time_words(words, x, sr, weight):
+    """[start, end, word] in seconds within one sentence's sound."""
+    a, b = speech_span(x, sr)
+    breaks = [i for i, w in enumerate(words[:-1]) if w.endswith((",", ";", ":"))]
+    gaps = sorted(pauses(x, sr, a, b)[: len(breaks)]) if breaks else []
+    if len(gaps) != len(breaks):
+        breaks, gaps = [], []
+    starts = [0] + [i + 1 for i in breaks]
+    edges = [a] + [p for g in gaps for p in g] + [b]
+    out = []
+    for k, s in enumerate(starts):
+        e = starts[k + 1] if k + 1 < len(starts) else len(words)
+        s0, s1 = edges[2 * k], edges[2 * k + 1]
+        ws = [weight(words[i]) for i in range(s, e)]
+        total, t = sum(ws), s0
+        for i, wt in zip(range(s, e), ws):
+            d = (s1 - s0) * wt / total
+            out.append([t / sr, (t + d * 0.94) / sr, words[i]])
+            t += d
+    return out
+
+
+def main():
+    here, models = sys.argv[1], sys.argv[2]
+    lesson = yaml.safe_load(open(os.path.join(here, "lesson.yml"), encoding="utf-8"))
+    v = lesson.get("voice") or {}
+    speaker, speed = v.get("speaker", "am_michael"), float(v.get("speed", 1.0))
+    say_as = {w.lower(): ipa for w, ipa in (v.get("say_as") or {}).items()}
+    tts = os.path.join(here, "tts")
+    os.makedirs(tts, exist_ok=True)
+    book_path = os.path.join(tts, "voice.json")
+    book = json.load(open(book_path, encoding="utf-8")) if os.path.exists(book_path) else {}
+    old = book.get("lines") or {}
+
+    def used(text):
+        return {w: ipa for w, ipa in say_as.items() if re.search(rf"\b{re.escape(w)}\b", text, re.I)}
+
+    def key(text, rate):
+        return f"{speaker}|{speed * rate}|{text}" + (f"|{json.dumps(used(text), sort_keys=True)}" if used(text) else "")
+
+    lines = lines_of(lesson)
+    mine = lambda name: any(os.path.exists(os.path.join(here, "audio", f"{name}.{ext}")) for ext in ("wav", "m4a", "webm", "mp4"))
+    todo = [(n, t, r) for n, t, r in lines if not mine(n)
+            and not ((old.get(n) or {}).get("key") == key(t, r) and os.path.exists(os.path.join(tts, f"{n}.m4a")))]
+    keep = {n: old[n] for n, t, r in lines if n in old and (n, t, r) not in todo}   # his recording still wins over these
+    print(f"{len(lines)} lines: {sum(1 for n, _, _ in lines if mine(n))} in your voice, {len(keep)} already made, {len(todo)} to make")
+
+    k = None
+    if todo:
+        from kokoro_onnx import Kokoro
+        k = Kokoro(os.path.join(models, "kokoro-v1.0.int8.onnx"), os.path.join(models, "voices-v1.0.bin"))
+
+    def speak(sent, sp):
+        if not used(sent):
+            return k.create(sent, voice=speaker, speed=sp, lang="en-us")
+        ph = k.tokenizer.phonemize(sent, "en-us")
+        for w, ipa in used(sent).items():
+            ph = ph.replace(k.tokenizer.phonemize(w, "en-us"), ipa)
+        return k.create(ph, voice=speaker, speed=sp, lang="en-us", is_phonemes=True)
+
+    def weight(w):
+        core = re.sub(r"[^\w']", "", w)
+        ph = say_as.get(core.lower()) or (k.tokenizer.phonemize(core, "en-us") if core else "")
+        return max(len(re.sub(r"[ˈˌː\s]", "", ph)), 1) + 0.6
+
+    for i, (name, text, rate) in enumerate(todo, 1):
+        print(f"STEP {i}/{len(todo)} Computer voice: {name}", flush=True)
+        parts, words, t = [np.zeros(int(RATE * LEAD), np.float32)], [], LEAD
+        for sent in sentences(text):
+            x, sr = speak(sent, speed * rate)
+            for a, b, w in time_words(sent.split(), x, sr, weight):
+                words.append([round(t + a, 3), round(t + b, 3), w])
+            parts += [x.astype(np.float32), np.zeros(int(sr * GAP), np.float32)]
+            t += len(x) / sr + GAP
+        audio = np.concatenate(parts[:-1])
+        fd, wav = tempfile.mkstemp(suffix=".wav")
+        os.close(fd)
+        with wave.open(wav, "wb") as w:
+            w.setnchannels(1); w.setsampwidth(2); w.setframerate(RATE)
+            w.writeframes((np.clip(audio * 1.6, -1, 1) * 32767).astype(np.int16).tobytes())
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", wav, "-c:a", "aac", "-b:a", "48k", os.path.join(tts, f"{name}.m4a")], check=True)
+        os.unlink(wav)
+        keep[name] = {"text": text, "key": key(text, rate), "words": words, "dur": round(len(audio) / RATE, 3)}
+        # saved after each line, so a stop halfway keeps what was made
+        json.dump({"speaker": speaker, "lines": {**old, **keep}}, open(book_path, "w", encoding="utf-8"), indent=1)
+
+    # lines that are gone from the lesson lose their computer voice
+    for f in os.listdir(tts):
+        n, ext = os.path.splitext(f)
+        if ext == ".m4a" and n not in keep:
+            os.remove(os.path.join(tts, f))
+    json.dump({"speaker": speaker, "lines": keep}, open(book_path, "w", encoding="utf-8"), indent=1)
+    print("Computer voice ready.")
+
+
+if __name__ == "__main__":
+    main()

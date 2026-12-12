@@ -11,10 +11,11 @@
 import path from 'node:path';
 import {lessonDir, loadLesson} from './lib.mjs';
 import {norm, fetchSource} from './quote-sources.mjs';
+import {isThree, threeQuotes} from './three-lines.mjs';
 
 const MIN_WORDS = 4;
 
-function collectQuotes(segments) {
+function collectQuotes(segments, lesson) {
   const quotes = [];
   const add = (q, where, source) => {
     for (const part of q.split(/\s*(?:…|\.\.\.)\s*/)) {
@@ -24,6 +25,8 @@ function collectQuotes(segments) {
     }
   };
   const inline = (text, where) => { for (const m of (text ?? '').matchAll(/"([^"]+)"/g)) add(m[1], where); };
+  // A 3D lesson (three/README.md): its quotation lines and the exact words in its claims or cites.
+  if (isThree(lesson)) { for (const q of threeQuotes(lesson)) add(q.text, q.where, q.source); return quotes; }
   for (const s of segments) {
     const where = s.heading ?? s.name;
     if (s.kind === 'point') {
@@ -59,7 +62,7 @@ for (const src of lesson.sources) {
 // fetch: that's "unchecked", not wrong. Both block publishing.
 let bad = 0;
 let unchecked = 0;
-for (const {quote, where, source} of collectQuotes(segments)) {
+for (const {quote, where, source} of collectQuotes(segments, lesson)) {
   if (source && !ids.has(source)) { bad++; console.log(`  ✗ ${where}: source "${source}" isn't in the sources list`); continue; }
   const pool = source ? texts.filter((t) => t.src.id === source) : texts;
   const hit = pool.find((t) => t.text.includes(norm(quote)));
