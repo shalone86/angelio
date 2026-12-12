@@ -160,8 +160,30 @@ export function close() {
   try { opener?.focus(); } catch { /* the opener is gone */ }
 }
 
+// "Who's playing?": a round face in the same top bar, always there (🙂 until a kid is added), so switching kids is never hidden.
+async function addKidButton() {
+  if (document.querySelector(".kid-btn") || location.pathname.startsWith("/kids")) return;
+  const after = document.querySelector(".sk-open");
+  if (!after) return;
+  let kid = null;
+  try { kid = (await import("/js/kids.js")).activeKid(); } catch { /* no kids module or storage: show 🙂 */ }
+  if (document.querySelector(".kid-btn")) return;
+  const a = document.createElement("a");
+  a.className = "kid-btn";
+  a.setAttribute("aria-label", "Who's playing? Switch or add a kid");
+  a.title = kid?.name ? `Who's playing? Now: ${kid.name}` : "Who's playing?";
+  a.textContent = kid?.face || "🙂";
+  if (kid?.color) a.style.setProperty("--kc", kid.color);
+  const setHref = () => { a.href = `/kids/?back=${encodeURIComponent(location.pathname + location.search + location.hash)}`; };
+  setHref();
+  addEventListener("hashchange", setHref);
+  addEventListener("pageshow", (e) => { if (e.persisted) location.reload(); });
+  after.after(a);
+}
+
 addCss();
 addButton();
+addKidButton();
 document.addEventListener("click", (ev) => {
   const b = ev.target.closest("[data-skill-open]");
   if (b) { ev.preventDefault(); openSearch(b); }

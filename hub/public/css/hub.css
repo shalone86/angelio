@@ -227,10 +227,10 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 }
 .section-feather img { display: block; border-radius: 9px; }
 
-.sticker-world-action { margin: 28px 0 0; text-align: center; }
+.sticker-world-action { margin: 28px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 .sticker-world-button {
   display: inline-flex; align-items: center; justify-content: center; min-height: 76px;
-  width: min(100%, 520px); box-sizing: border-box;
+  flex: 1 1 340px; max-width: 520px; box-sizing: border-box;
   padding: 14px 32px; border: 2px solid #eedec2; border-radius: 999px;
   color: var(--ink); background: linear-gradient(#e3f0ff, var(--card));
   box-shadow: 0 4px 0 #eedec2; font: 800 1.7rem/1.2 "Baloo 2", Nunito, sans-serif;
