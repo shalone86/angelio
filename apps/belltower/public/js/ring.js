@@ -65,7 +65,7 @@ export function grace(st) { const p = Math.round(GRACE * (st.r.graceScale ?? 1))
 export function amen(st) { const p = Math.round(AMEN * (st.r.amenScale ?? 1)); st.score += p; st.amen = true; return p; }
 
 /** Stars for a finished run: 1 for finishing, 2 and 3 by how well the bells were rung. */
-export const starsFor = (st) => (st.par <= 0 ? 1 : st.rung >= STAR3 * st.par ? 3 : st.rung >= STAR2 * st.par ? 2 : 1);
+export const starsFor = (st) => (st.par <= 0 ? 1 : st.rung >= (st.r.star3 ?? STAR3) * st.par ? 3 : st.rung >= (st.r.star2 ?? STAR2) * st.par ? 2 : 1); // (a round for two asks a little less: pair.js)
 
 // ── Timed charts (ropes, staff, the board, held notes) ──
 

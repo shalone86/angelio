@@ -132,7 +132,7 @@ export function planRun(floor, ctx = {}) {
       parts.push({ kind: "timed", style: "ropes", bells, notes: quarterNotes(2), bpm: w.bpm, speed: speedOf(ctx, 1), label: "Quarter to", ropesStart: true });
       parts.push({ kind: "timed", style: "ropes", bells, notes: quarterNotes(3), bpm: w.bpm, speed: speedOf(ctx, 1), label: "The hour" });
       const hour = ctx.hour ?? 12;
-      parts.push({ kind: "timed", style: "ropes", bells, notes: Array.from({ length: hour }, () => ({ d: 0, beats: 2 })), bpm: 100, speed: speedOf(ctx, 1), label: `${hour} o'clock`, strike: hour });
+      if (!ctx.two) parts.push({ kind: "timed", style: "ropes", bells, notes: Array.from({ length: hour }, () => ({ d: 0, beats: 2 })), bpm: 100, speed: speedOf(ctx, 1), label: `${hour} o'clock`, strike: hour }); // (the strikes are one big bell: a pair skips them)
       parts.push(timed("ropes", bells, "holy", null, 0.7));
       sing = "holy";
       break;

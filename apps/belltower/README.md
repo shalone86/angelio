@@ -11,6 +11,15 @@ offers "Try again without the metronome"); each bell's rope grip in that bell's 
 **Doesn't:** show words while ringing, buy upgrades between verses, or play any recording:
 every sound is made in code.
 
+## Play together (`public/js/pair.js`)
+
+A co-op **handbell choir** for two on one device (the "👥 Play together" chip on Home): each part's bells are split by pitch, **Blue rings
+the lower bells (left), Red the higher ones (right)**, so the hymn needs both. The cut sits where the notes are shared out most evenly
+(`splitBells`); each side's ropes, notes and counters are tinted blue / red. One score, streak and set of stars, plus Blue / Red bell
+counts and a "Play together again" button. A tap belongs to the bell it lands on (its side of the screen). All floors but the Eastern
+Belfry (one bell, the board, the pads); the Angelus and the one-bell hour strikes are skipped. For a pair: timing windows ×1.2, a
+8% slower pace and star goals 55% / 78% (`PAIR`, tuned with pretend pairs in `test/pair.test.js`). Today's Challenge stays solo.
+
 ## Floors (`public/js/floors.js`)
 
 | Floor | What you do |

@@ -8,6 +8,7 @@ import { BOARD, EIGHT, ENDLESS, callChange, rounds, medleyHymns, medleyPart } fr
 import { hymnById, wordsOf } from "./hymns.js";
 import { nameOf } from "./notes.js";
 import { vary } from "./kit/vary.js";
+import { splitBells, partNotes } from "./pair.js";
 
 const LISTEN = ["Listen!", "Listen to the bells!", "The tower rings first.", "Listen closely!"];
 const YOUR_TURN = ["Your turn!", "Now you ring it!", "Ring it back!", "Your turn to ring!"];
@@ -61,7 +62,9 @@ export function runLines(run, { learned = [], pageLine = () => null, medley = []
  * the voice is busy), quiet() → resolves when the
  * voice is done, learn(id) → the page's line the first time (else null), alive(), coach, onAmen(), metro() → is the
  * metronome on right now (it can be switched mid-round) }.
- * Returns { st, rows, hymns, endless, metro } once the run ends (or the kid leaves); metro: the metronome ticked in it.
+ * Returns { st, rows, hymns, endless, metro, by } once the run ends (or the kid leaves); metro: the metronome ticked in it.
+ * env.two (a round for two, pair.js): { onHit(side, by) }: each part's bells are split, the lower ones Blue's and the higher ones
+ * Red's; `by` counts the bells each one rang right.
  */
 export async function playRun(env) {
   const { view, run, ringer, say, quiet, learn, alive } = env;
@@ -70,7 +73,13 @@ export async function playRun(env) {
   let tap = () => {}, release = () => {}, skip = () => {};
   let want = () => null; // the bell to ring next, for the pointing hand when the kid waits (null: nothing to ring now)
   env.handlers({ tap: (d, e) => tap(d, e), release: (d, e) => release(d, e), skip: () => skip(), want: () => want() });
-  const out = { st, rows: 0, hymns: 0, endless: null, rang: [], metro: false };
+  const out = { st, rows: 0, hymns: 0, endless: null, rang: [], metro: false, by: { blue: 0, red: 0 } };
+  // two players: the part's bells are shared out (lower: Blue, higher: Red); the view tints each side's ropes and notes
+  const two = !!env.two;
+  let own = null;
+  const split = (part) => { if (two) own = splitBells(part.bells ?? EIGHT, partNotes(part)); return own; };
+  const hangFor = (part, opts = {}) => { split(part); return two ? { ...opts, owners: own.map } : opts; };
+  const credit = (d) => { if (!two || !own) return; const side = own.owner(d); out.by[side]++; env.two.onHit?.(side, out.by); };
 
   const wait = (sec) => new Promise((r) => setTimeout(r, sec * 1000));
   const ringIt = (d, opts = {}) => {
@@ -143,6 +152,7 @@ export async function playRun(env) {
       const now = A.now();
       if (r.ok) {
         ringIt(d, { chord: feasting(st, now) });
+        credit(d);
         scored(hit(st, "perfect", now, d), d);
         if (part?.names === "reveal" && view.reveal(d)) view.pop(nameOf(d), d, "name");
       } else {
@@ -157,7 +167,7 @@ export async function playRun(env) {
     };
   });
   async function followPart(part) {
-    view.hang(part.bells, { names: part.names });
+    view.hang(part.bells, hangFor(part, { names: part.names }));
     view.draw(null);
     await intro(part);
     for (let p = 0; p < part.phrases.length && alive(); p++) {
@@ -184,7 +194,7 @@ export async function playRun(env) {
   async function timedPart(part, { missLimit = 0 } = {}) {
     const hold = part.kind === "hold";
     const style = hold ? "hold" : part.style;
-    view.hang(part.bells, { names: part.names, color: style !== "ink", soft: ringer.softInk && style === "ink", pads: hold });
+    view.hang(part.bells, hangFor(part, { names: part.names, color: style !== "ink", soft: ringer.softInk && style === "ink", pads: hold }));
     view.storm(!!part.storm);
     view.draw(null);
     await intro(part);
@@ -235,6 +245,7 @@ export async function playRun(env) {
       if (r?.note && !r.grace) {
         r.note.state = "hit";
         ringIt(d, { chord: feasting(st, now) });
+        credit(d);
         const h = hit(st, r.quality, now, d);
         view.pop(`${QUALITY[r.quality]}${h.points ? ` +${h.points}` : ""}`, d, r.quality === "perfect" ? "good" : "");
         if (part.names === "reveal" && view.reveal(d)) view.pop(nameOf(d), d, "name");
@@ -268,7 +279,7 @@ export async function playRun(env) {
           ringIt(n.d, { vol: 0.28 });
           if (n.hidden) view.pop(`It was ${nameOf(n.d)}`, n.d);
         }
-        view.draw({ style, notes: chart.notes, time: now, look, beat: chart.beat, staff: part.staff, showHidden: !!ringer.showHidden, soft: !!(ringer.softInk && style === "ink"), glowAhead: !!ringer.glowAhead });
+        view.draw({ style, notes: chart.notes, time: now, look, beat: chart.beat, staff: part.staff, showHidden: !!ringer.showHidden, soft: !!(ringer.softInk && style === "ink"), glowAhead: !!ringer.glowAhead, owners: own?.map });
         if (feasting(st, A.now()) !== view.el.classList.contains("feast")) hud();
         if (missLimit && st.misses >= missLimit) return resolve();
         if (now > chart.end + 0.4 && chart.notes.every((n) => n.state && !n.holding)) return resolve();
@@ -282,7 +293,7 @@ export async function playRun(env) {
   }
 
   async function demoPart(part) {
-    view.hang(part.bells, { names: true });
+    view.hang(part.bells, hangFor(part, { names: true }));
     view.draw(null);
     view.setPart(part.label ?? "");
     const fact = part.fact ? learn(part.fact) : null;
@@ -293,7 +304,7 @@ export async function playRun(env) {
 
   // ── Endless: Change Ringing (rows) and the Hymn Medley ──
   async function changePart(part) {
-    view.hang(EIGHT, { names: true });
+    view.hang(EIGHT, hangFor({ bells: EIGHT }, { names: true }));
     view.draw(null);
     await intro(part);
     let row = rounds(), slips = 0, swap = -1, i = 0;

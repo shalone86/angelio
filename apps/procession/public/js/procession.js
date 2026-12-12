@@ -16,6 +16,7 @@ export const CREW_R = 2.2;
 export const PROC_HALF_W = 8.2;
 export const CREW_BOUNDS = { minX: -35, maxX: 35, minZ: -86, maxZ: 22 };
 export const MAX_CANDLES = 7;
+const SIDES_ = ["blue", "red"];
 export const MOVING_KINDS = new Set(["dog", "cat", "wanderer"]);
 
 export const KINDS = {
@@ -64,6 +65,17 @@ export function sideOfOb(o) {
   if (o.kind !== "goose" && (o.halfW >= TOGETHER.wide || Math.abs(o.x) < TOGETHER.mid)) return "both";
   return o.x < 0 ? "blue" : "red";
 }
+/** Each player has their own advance crew; its perk works for that player's runner and that side of the road (the hazards on it).
+ * Solo, and a game made without per-side picks, use the one crew. */
+export const crewOfSide = (g, side) => (g.players === 2 && side && g.crews?.[side]) || g.crewInfo;
+/** How fast hazards come down the road at this hazard: Choir Director's hymn slows the hazards on her own side (those in the middle
+ * or spanning the road get the average of the two sides' hymns). Solo it slows the whole road, as before. */
+export function hymnOf(g, o) {
+  const f = (c) => (c.perk === "slowHymn" ? 0.85 : 1);
+  if (g.players !== 2 || !g.crews) return f(g.crewInfo);
+  const side = sideOfOb(o);
+  return side === "both" ? (f(g.crews.blue) + f(g.crews.red)) / 2 : f(g.crews[side]);
+}
 /** May this runner fix this hazard? A solo runner (no side) may fix anything. */
 export const canFix = (runner, o) => !runner.side || sideOfOb(o) === "both" || sideOfOb(o) === runner.side;
 /** The one player a fix counts for when the hazard was "both": the side its middle is on. */
@@ -100,12 +112,15 @@ export function starsFor(stage, score, survived) {
   return (survived && !stage.endless) || score >= 120 ? 1 : 0;
 }
 
-export function newGame(stage, { crewId = "sacristan", rng = Math.random, players = 1 } = {}) {
-  const who = crewById(crewId);
+export function newGame(stage, { crewId = "sacristan", crewIds, rng = Math.random, players = 1 } = {}) {
   const two = players === 2;
+  // two players: each picks their own crew (`crewIds: {blue, red}`, else both use `crewId`); blue's is also g.crewInfo
+  const crews = two ? { blue: crewById(crewIds?.blue ?? crewId), red: crewById(crewIds?.red ?? crewId) } : null;
+  const who = crews ? crews.blue : crewById(crewId);
+  const sacristans = crews ? SIDES_.filter((x) => crews[x].perk === "candle").length : 0;
   let candles = who.perk === "candle" ? 6 : 5;
-  if (two) { // a busier road for two: more candles to share, and the stars asked for are a bit higher
-    candles = Math.min(MAX_CANDLES, candles + TOGETHER.extraCandles);
+  if (two) { // a busier road for two: more candles to share (each Sacristan adds one), and the stars asked for are a bit higher
+    candles = Math.min(MAX_CANDLES, 5 + TOGETHER.extraCandles) + sacristans; // the row is already full for two, so each Sacristan adds a candle on top
     const [s2, s3] = TOGETHER_STARS[stage.id] ?? [Math.round(stage.star2 * TOGETHER.stars), Math.round(stage.star3 * TOGETHER.stars)];
     stage = { ...stage, star2: s2, star3: s3 };
   }
@@ -116,6 +131,7 @@ export function newGame(stage, { crewId = "sacristan", rng = Math.random, player
     players: two ? 2 : 1,
     by: { blue: 0, red: 0 },
     crewInfo: who,
+    crews,
     rng,
     t: 0,
     elapsed: 0,
@@ -126,7 +142,7 @@ export function newGame(stage, { crewId = "sacristan", rng = Math.random, player
     dodges: 0,
     streak: 0,
     candles,
-    maxCandles: MAX_CANDLES,
+    maxCandles: MAX_CANDLES + sacristans,
 
     // Procession column (lane 0..2; lane-steering!)
     procLane: 1,
@@ -154,6 +170,7 @@ export function newGame(stage, { crewId = "sacristan", rng = Math.random, player
     firedBossAt: new Set(),
 
     bellTimer: who.perk === "bell" ? 7.0 : Infinity,
+    bellTimers: crews ? { blue: crews.blue.perk === "bell" ? 7.0 : Infinity, red: crews.red.perk === "bell" ? 7.0 : Infinity } : null, // each Monsignor rings for their own side
     stormTimer: 0,
     stormTick: 0,
     churchZ: null,
@@ -491,7 +508,7 @@ export function tick(g, dt) {
   g.wobble = Math.max(0, g.wobble - step);
 
   // Active road speed (Choir Director slows procession 15%)
-  const slowHymn = g.crewInfo.perk === "slowHymn" ? 0.85 : 1.0;
+  const slowHymn = g.players === 2 ? 1.0 : g.crewInfo.perk === "slowHymn" ? 0.85 : 1.0; // two players: the hymn slows each side's own hazards (hymnOf)
   const targetRoadSpeed = g.speed * slowHymn;
   g.speedNow = targetRoadSpeed;
   g.dist += targetRoadSpeed * step;
@@ -504,23 +521,29 @@ export function tick(g, dt) {
   const maxProcStep = 56 * step;
   g.procX = Math.abs(pdx) <= maxProcStep ? destProcX : g.procX + Math.sign(pdx) * maxProcStep;
 
-  // Monsignor passive perk: rings Church Bell every 7s to clear closest regular hazard
-  if (g.crewInfo.perk === "bell") {
-    g.bellTimer -= step;
-    if (g.bellTimer <= 0) {
-      g.bellTimer = 7.0;
-      const target = g.obs.filter((o) => !o.done && !o.boss && o.z > SPAWN_Z + 4 && o.z < FRONT_Z - 2)
-        .sort((a, b) => b.z - a.z)[0];
-      if (target) {
-        awardFix(g, target, events, g.players === 2 ? tallySide(target) : undefined);
-        events.push({ type: "bell", o: target });
-      }
+  // Monsignor passive perk: rings Church Bell every 7s to clear closest regular hazard. Two players: each Monsignor rings for their
+  // own side of the road (their hazards, and the middle ones) and the fix counts for them.
+  const ringBell = (side) => {
+    const target = g.obs.filter((o) => !o.done && !o.boss && o.z > SPAWN_Z + 4 && o.z < FRONT_Z - 2 && (!side || sideOfOb(o) === "both" || sideOfOb(o) === side))
+      .sort((a, b) => b.z - a.z)[0];
+    if (target) {
+      awardFix(g, target, events, side ?? undefined);
+      events.push({ type: "bell", o: target });
     }
+  };
+  if (g.bellTimers) {
+    for (const side of ["blue", "red"]) {
+      g.bellTimers[side] -= step;
+      if (g.bellTimers[side] <= 0) { g.bellTimers[side] = 7.0; ringBell(side); }
+    }
+  } else if (g.crewInfo.perk === "bell") {
+    g.bellTimer -= step;
+    if (g.bellTimer <= 0) { g.bellTimer = 7.0; ringBell(null); }
   }
 
   // Advance obstacles, puddles, and moving/patrolling hazards first so tracked targets land cleanly on (x, z)
   for (const o of g.obs) {
-    o.z += targetRoadSpeed * o.slow * step;
+    o.z += targetRoadSpeed * (g.players === 2 ? hymnOf(g, o) : 1) * o.slow * step;
 
     if (!o.done) {
       if (o.targetX != null) {
@@ -565,11 +588,10 @@ export function tick(g, dt) {
   }
 
   // Crew movement & facing: faces away up road (Math.PI) when idle, fixing, or running forward; faces camera (0) only when walking back toward procession!
-  const crewSpeed = g.crewInfo.perk === "speed" ? 45 : 36;
-  for (const crew of g.runners) moveRunner(g, crew, step, targetRoadSpeed, crewSpeed);
+  for (const crew of g.runners) moveRunner(g, crew, step, targetRoadSpeed, crewOfSide(g, crew.side).perk === "speed" ? 45 : 36);
 
   // Check obstacle fixing progress & procession collisions
-  const fixRate = g.crewInfo.perk === "fastFix" ? 1.5 : 1.0;
+  const fixRateOf = (crew) => (crewOfSide(g, crew.side).perk === "fastFix" ? 1.5 : 1.0);
   const reachPad = 5.8;
   const inReach = (crew, o) => Math.abs(crew.x - o.x) <= o.halfW + reachPad && Math.abs(crew.z - o.z) <= o.halfZ + reachPad;
   // Geese are shooed one at a time: only the goose nearest each runner (of those in reach, on its side) fills its meter.
@@ -584,7 +606,7 @@ export function tick(g, dt) {
         const nearCrew = inReach(crew, o) && canFix(crew, o) && (o.kind !== "goose" || o === nearestGoose.get(crew));
         if (nearCrew) {
           crew.fixingId = o.id;
-          o.pr += fixRate * step;
+          o.pr += fixRateOf(crew) * step;
           if (o.pr >= o.need) awardFix(g, o, events, crew.side);
         }
       }

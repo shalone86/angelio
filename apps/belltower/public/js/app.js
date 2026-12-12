@@ -21,6 +21,8 @@ import { PAGES, pageById } from "./book.js";
 import { sayNotes } from "./notes.js";
 import { mountSongbook } from "./songbook.js";
 import { starsFor } from "./ring.js";
+import { togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, stageChoices, addPlayTogetherAgain } from "./kit/together.js";
+import { pairRinger, pairFloors, pairOpen, pairNeeds, PAIR_SKIP } from "./pair.js";
 import { mountTower } from "./tower.js";
 import { towerFor } from "./belfry.js";
 import { playRun, runLines } from "./play.js";
@@ -53,7 +55,7 @@ const route = createRouter([
 ], { before() { voice.clear(); stopHand(); stop(); FX.clearFx(); document.body.classList.remove("in-game", "bell-game"); } });
 
 const progressId = (f) => `belltower-${f.id}`;
-const bestKey = (f) => `best-${f.id}`;
+const bestKey = (f, two = false) => (two ? `best2-${f.id}` : `best-${f.id}`); // two players keep their own best
 const starsOf = (f) => S.progress(progressId(f)).stars;
 const starsById = (id) => starsOf(floorById(id));
 const myRinger = () => { const r = ringerById(S.settings().ringer); return ringerOpen(r, starsById) ? r : RINGERS[0]; };
@@ -160,12 +162,20 @@ function viewHome(menu = false) {
       </div>
       <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(cur.blurb)}</p>
     </section>
+    ${togetherChip()}
     <div class="book-row">
       <a class="book-link card" href="#/book"><span class="book-icon">📖</span><span><b>The Bell Ringer's Book</b><br><span class="muted small">${pages} of ${PAGES.length} pages found</span></span><span class="daily-cta">Read →</span></a>
       <a class="book-link songs-link card" href="#/songs"><span class="book-icon">🎵</span><span><b>Songbook</b><br><span class="muted small">Sing along — notes &amp; words</span></span><span class="daily-cta">Sing →</span></a>
     </div>
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
+  // "Play together": a small chip, a short setup, then one round for two (the next round starts solo again)
+  wireTogetherChip(app, () => {
+    const list = pairFloors(), last = list.find((f) => f.id === S.settings().lastStage && pairOpen(f, starsOf)) ?? list[0];
+    openTogetherSetup({ choices: stageChoices(list, (i) => pairOpen(list[i], starsOf), (f) => pairNeeds(f)), chosen: last.id,
+      intro: "Blue rings the low bells on the left. Red rings the high bells on the right. The hymn needs you both!", ask: "Ready?",
+      onPlay: (id) => { armTogether(); location.hash = `#/play/${id}`; } });
+  });
   const perk = app.querySelector(".char-perk");
   app.querySelectorAll("[data-ringer]").forEach((b) => b.addEventListener("click", () => {
     const r = ringerById(b.dataset.ringer);
@@ -188,20 +198,22 @@ function viewHome(menu = false) {
 
 function viewPlay(stageId) {
   const daily = stageId === "daily", dateKey = todayKey();
+  const wantTwo = !daily && takeTogether(); // set up on the home page; every new round starts solo again (Today's Challenge is always solo)
   const floor = daily ? dailyStage(FLOORS, "belltower", dateKey) : (stageId ? stageById(stageId) : playStage());
+  const two = wantTwo && !PAIR_SKIP.includes(floor.id); // (a floor of one big bell stays solo)
   const fi = FLOORS.indexOf(floor);
   if (!daily && !isOpen(fi, starsOf)) { location.hash = "#/"; return; }
   if (!daily) S.setSetting("lastStage", floor.id);
   document.body.classList.add("in-game", "bell-game");
-  const ringer = myRinger(), cy = season(), tags = seasonTags(cy);
+  const ringer = two ? pairRinger(myRinger()) : myRinger(), cy = season(), tags = seasonTags(cy);
   const openBefore = new Set(RINGERS.filter((r) => ringerOpen(r, starsById)).map((r) => r.id));
   const again = replay?.stage === (daily ? "daily" : floor.id) ? replay : null;
   replay = null;
   const seed = again ? again.seed : daily ? dailySeed("belltower", dateKey) : Math.floor(Math.random() * 1e9);
   const d = new Date(), hour = d.getHours() % 12 || 12, mins = d.getHours() * 60 + d.getMinutes();
-  const angelus = !daily && !floor.endless && mins >= 11 * 60 + 40 && mins <= 12 * 60 + 20 && S.settings().angelusDay !== dateKey;
+  const angelus = !daily && !two && !floor.endless && mins >= 11 * 60 + 40 && mins <= 12 * 60 + 20 && S.settings().angelusDay !== dateKey;
   if (angelus) S.setSetting("angelusDay", dateKey);
-  const ctx = { tags, rand: seeded(seed), plays: again ? again.plays : S.progress(progressId(floor)).plays, hour, angelus, ringer, speed: daily ? 1 + (seed % 3) * 0.05 : 1 };
+  const ctx = { tags, rand: seeded(seed), plays: again ? again.plays : S.progress(progressId(floor)).plays, hour, angelus, ringer, two, speed: daily ? 1 + (seed % 3) * 0.05 : 1 };
   const run = planRun(floor, ctx);
   // the metronome ticks the beat: on for a hymn they haven't rung yet; their choice for each hymn is remembered
   const mKey = metroKey(run, floor);
@@ -216,13 +228,16 @@ function viewPlay(stageId) {
   });
   wireVoiceToggle(app.querySelector("[data-voice]"));
   const bubbleSay = (line) => view.speakLine(line);
+  // two players: a small blue and a small red counter (the bells each has rung right) under the top bar
+  const counters = two ? togetherCounters(view.el, { top: `${(app.querySelector(".hud")?.offsetHeight ?? 56) + 2}px` }) : null;
+  const TWO_INTRO = "Blue rings the low bells on the left. Red rings the high bells on the right. Ring the hymn together!";
   view.metroBtn?.addEventListener("click", () => {
     metro = !metro;
     setMetroFor(mKey, metro);
     view.setMetro(metro);
     speakIn(bubbleSay, metro ? vary("metro-on", METRO_ON) : vary("metro-off", METRO_OFF), { key: "metro" });
   });
-  const coach = daily ? null : coachFor(S, (line) => speakIn(bubbleSay, line));
+  const coach = daily || two ? null : coachFor(S, (line) => speakIn(bubbleSay, line));
   loadPortraits([ringer]).then((m) => {
     const p = m.get(ringer.id);
     if (!alive || !p?.frames?.length) return;
@@ -233,7 +248,7 @@ function viewPlay(stageId) {
   // Make the round's lines now, so each one starts straight away when it's time to say it.
   preload(sentences([
     ...runLines(run, { learned: S.settings().book ?? [], pageLine: (id) => pageById(id)?.line, medley: run.parts.some((p) => p.kind === "medley") ? medleyHymns(tags) : [] }),
-    ...(hasBeat(run) ? [...METRO_ON, ...METRO_OFF, NO_METRO] : []), ...(coach ? TIPS : []),
+    ...(hasBeat(run) ? [...METRO_ON, ...METRO_OFF, NO_METRO] : []), ...(coach ? TIPS : []), ...(two ? [TWO_INTRO] : []),
   ]));
   // A kid who waits in play: the hand shows the bell to ring next (play.js: the next bell to ring back, the next note
   // coming down, the board, the pad to hold), and nothing while the tower rings or the coach is pointing already.
@@ -246,8 +261,10 @@ function viewPlay(stageId) {
   };
   const begin = async () => {
     handInPlay();
+    if (two) speakIn(bubbleSay, TWO_INTRO);
     const out = await playRun({
       view, run, ringer, ctx, alive: () => alive, coach, metro: () => !!metro,
+      two: two ? { onHit: (side, by) => counters.set(side, by[side]) } : null,
       handlers: (h) => { handlers = h; },
       say: (line, opts) => speakIn(bubbleSay, line, opts),
       quiet: quietAll,
@@ -267,7 +284,7 @@ function viewPlay(stageId) {
     view.cue("", "");
     app.querySelector("[data-lanes]").insertAdjacentHTML("beforeend", `<button type="button" class="btn big primary start-btn" data-start>🔔 Ring the bells!</button>`);
     app.querySelector("[data-start]").addEventListener("click", (e) => { e.currentTarget.remove(); A.ctx()?.resume?.(); begin(); });
-    speakIn(bubbleSay, `${floor.name}! Tap the big button to start.`);
+    speakIn(bubbleSay, two ? `${floor.name}! Blue rings the low bells, Red the high bells. Tap the big button to start.` : `${floor.name}! Tap the big button to start.`);
     hand = pointTo(() => app.querySelector("[data-start]"), { host: app.querySelector("[data-start]"), quiet: quietAll });
   } else begin();
 
@@ -284,17 +301,18 @@ function viewPlay(stageId) {
       newBest = dr.newBest;
       bestLine = `<p class="final-score">📅 Today (${esc(todayLabel())}) · <b>${score}</b>${dr.newBest ? " · new daily best!" : ` · today's best: ${dr.best}`}</p>`;
     } else {
-      const old = S.settings()[bestKey(floor)] || 0;
+      const old = S.settings()[bestKey(floor, two)] || 0;
       newBest = score > old;
       beatBest = newBest && old > 0; // bonus bells only for beating a best you already had
-      S.setSetting(bestKey(floor), Math.max(old, score));
-      bestLine = `<p class="final-score">You scored <b>${score}</b>${newBest ? " · a new best!" : ` · best: ${old}`}</p>`;
+      S.setSetting(bestKey(floor, two), Math.max(old, score));
+      bestLine = two ? `<p class="final-score">${newBest ? "A new best together!" : `Your best together: ${old}`}</p>` // (the big score is in the card below)
+        : `<p class="final-score">You scored <b>${score}</b>${newBest ? " · a new best!" : ` · best: ${old}`}</p>`;
     }
     const opens = !daily && next && Math.max(stars, starsOf(floor)) >= 2;
     showFinish(app, {
       id: daily ? `daily-${dateKey}` : progressId(floor), stars, mistakes: st.misses, byStars: true, newBest: beatBest,
       title: daily ? (newBest ? "New daily best!" : "Today's Challenge!") : newBest ? "A new best!" : vary("rang", ["Well rung!", "What a peal!", "Ding-dong!"]),
-      done: `You scored ${score}.`,
+      done: `${two ? "Together you scored" : "You scored"} ${score}.`,
       again: daily ? "#/play/daily" : `#/play/${floor.id}`, onAgain: route,
       next: opens ? { href: `#/play/${next.id}`, label: `${next.icon} ${next.name}` } : null,
     });
@@ -304,6 +322,12 @@ function viewPlay(stageId) {
       : out.endless?.kind === "medley" ? (out.hymns ? `You rang ${out.hymns} ${out.hymns === 1 ? "hymn" : "hymns"} in a row!` : "Ring a whole hymn, and it counts!")
       : h ? `You rang ${h.title}!` : "You rang the bells!";
     const fin = app.querySelector(".finish h1");
+    if (two) {
+      const sum = togetherSummaryHtml({ blue: out.by.blue, red: out.by.red }, { verb: "rang", thing: "bell", things: "bells", score, stars, need: stars < 3 ? "Ring right on the beat for three stars" : "" });
+      fin?.insertAdjacentHTML("afterend", sum.html);
+      addPlayTogetherAgain(app, { onAgain: route });
+      whenQuiet().then(() => { if (alive) speak(sum.spoken); }); // after the sticker line, not over it
+    }
     fin?.insertAdjacentHTML("afterend", `
       <p class="rang-line"><b>${esc(what)}</b> ${st.people} ${st.people === 1 ? "person" : "people"} came to church.</p>
       ${bestLine}
@@ -319,6 +343,7 @@ function viewPlay(stageId) {
       b?.addEventListener("click", () => {
         const target = daily ? "#/play/daily" : `#/play/${floor.id}`;
         replay = { stage: daily ? "daily" : floor.id, seed, plays: ctx.plays, metro: false };
+        if (two) armTogether(); // the same round, for the same two
         if (location.hash === target) route(); else location.hash = target;
       });
       if (stars >= 2) whenQuiet().then(() => { if (b?.isConnected) speak(NO_METRO); });

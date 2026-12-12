@@ -38,7 +38,7 @@ const progressId = (st) => st.progress ?? `procession-${st.id}`;
 const bestKey = (st) => (st.id === "town" ? "best" : `best-${st.id}`);
 const starsOf = (st) => S.progress(progressId(st)).stars;
 const starsById = (id) => starsOf(stageById(id));
-let pairCrew = null; // the crew picked on the "Play together" sheet (kept for "Play together again")
+let pairCrews = null; // {blue, red}: each player's crew picked on the "Play together" sheet (kept for "Play together again")
 const myCrew = () => { const c = crewById(S.settings().crew); return crewOpen(c, starsById) ? c : CREW[0]; };
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 
@@ -104,13 +104,13 @@ function viewHome(menu = false) {
   wireTogetherChip(app, () => {
     const open = STAGES.filter((st, i) => isOpen(i, starsOf));
     const { choices: openChoices, chosen } = togetherSetupFor(open, S.settings().lastStage);
-    // every stage, Endless too (the locked ones show what opens them), and the advance crew (both runners share the pick: its perk helps the whole procession)
+    // every stage, Endless too (the locked ones show what opens them), and the advance crew (each runner has their own: a perk helps that runner's side of the road)
     const choices = STAGES.map((st, i) => openChoices.find((c) => c.id === st.id)
       ?? { id: st.id, label: `${st.icon} ${st.endless ? "Endless" : st.name}`, locked: `Get two stars in ${(st.after ? stageById(st.after) : STAGES[i - 1]).name} to open ${st.name}.` });
     openTogetherSetup({ choices, chosen,
-      characters: { label: "advance crew", chosen: pairCrew ?? myCrew().id,
+      characters: { label: "advance crew", perPlayer: true, chosen: pairCrews ?? { blue: myCrew().id, red: (CREW.find((c) => c.id !== myCrew().id && crewOpen(c, starsById)) ?? myCrew()).id },
         choices: CREW.map((c) => ({ id: c.id, label: `${c.icon} ${c.short}`, ...(crewOpen(c, starsById) ? {} : { locked: `Get 2 stars in ${stageById(c.opens.stage).name} to meet ${c.name}.` }) })) },
-      onPlay: (id, _2, crew) => { pairCrew = crew; armTogether(); location.hash = `#/play/${id}`; } });
+      onPlay: (id, _2, crew) => { pairCrews = crew; armTogether(); location.hash = `#/play/${id}`; } });
   });
 
   const perk = app.querySelector(".char-perk");
@@ -137,7 +137,9 @@ function viewPlay(stageId) {
   if (!daily && !isOpen(si, starsOf)) { location.hash = "#/"; return; }
   if (!daily) S.setSetting("lastStage", stage.id);
   document.body.classList.add("proc-game");
-  const who = two && pairCrew && crewOpen(crewById(pairCrew), starsById) ? crewById(pairCrew) : myCrew();
+  const pickCrew = (side) => { const c = crewById(pairCrews?.[side]); return pairCrews && crewOpen(c, starsById) ? c : myCrew(); };
+  const crews = two ? { blue: pickCrew("blue"), red: pickCrew("red") } : undefined; // each player's own crew
+  const who = two ? crews.blue : myCrew();
   const unlockedBefore = new Set(CREW.filter((c) => crewOpen(c, starsById)).map((c) => c.id));
   const initSec = stage.endless ? 0 : stage.length;
   const clock0 = `${Math.floor(initSec / 60)}:${String(initSec % 60).padStart(2, "0")}`;
@@ -181,7 +183,7 @@ function viewPlay(stageId) {
   const candlesEl = app.querySelector("[data-candles]");
 
   const rng = daily ? dailySeed("procession", dateKey) : Math.random;
-  const g = newGame(stage, { crewId: who.id, rng, players: two ? 2 : 1 });
+  const g = newGame(stage, { crewId: who.id, crewIds: crews && { blue: crews.blue.id, red: crews.red.id }, rng, players: two ? 2 : 1 });
   const counters = two ? togetherCounters(app.querySelector(".proc-play"), { top: `${(app.querySelector(".hud")?.offsetHeight ?? 50) + 40}px` }) : null;
   const syncCounters = () => { if (counters) { counters.set("blue", g.by.blue); counters.set("red", g.by.red); } };
   let road = null;
@@ -539,7 +541,7 @@ function viewPlay(stageId) {
   // Wait for decoded .vox models BEFORE building the 3D scene so stand-in characters never flash.
   modelsPromise.then((models) => {
     if (!alive || !canvas.isConnected) return;
-    road = createRoad(canvas, { models, crewInfo: who, together: two });
+    road = createRoad(canvas, { models, crewInfo: who, crews, together: two });
     road.sync(g);
     syncHud();
     renderPins();

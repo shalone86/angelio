@@ -37,7 +37,7 @@ const progressId = (st) => st.progress ?? `garden-${st.id}`;
 const bestKey = (st) => (st.id === "garden" ? "best" : `best-${st.id}`);
 const starsOf = (st) => S.progress(progressId(st)).stars;
 const starsById = (id) => starsOf(stageById(id));
-let pairGardener = null; // the gardener picked on the "Play together" sheet (kept for "Play together again")
+let pairGardeners = null; // {blue, red}: each player's gardener picked on the "Play together" sheet (kept for "Play together again")
 const myGardener = () => { const g = gardenerById(S.settings().gardener); return gardenerOpen(g, starsById) ? g : GARDENERS[0]; };
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 
@@ -106,11 +106,12 @@ function viewHome(menu = false) {
   // "Play together": a small chip, a short setup, then one round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
-    // every stage (the locked ones with what opens them), and the gardener (both gardens share the pick: its perk helps the whole round)
+    // every stage (the locked ones with what opens them), and a gardener for each player (a perk only helps that player's garden)
+    const mine = myGardener(), other = GARDENERS.find((gd) => gd.id !== mine.id && gardenerOpen(gd, starsById) && gd.nun !== mine.nun) ?? GARDENERS[1];
     openTogetherSetup({ choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.after ? stageById(st.after) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id, vertical: innerHeight > innerWidth,
-      characters: { label: "gardener", chosen: pairGardener ?? myGardener().id,
+      characters: { label: "gardener", perPlayer: true, chosen: pairGardeners ?? { blue: mine.id, red: other.id },
         choices: GARDENERS.map((gd) => ({ id: gd.id, label: `${gd.icon} ${gd.name}`, ...(gardenerOpen(gd, starsById) ? {} : { locked: `Get 2 stars in ${stageById(gd.opens.stage).name} to meet ${gd.name}.` }) })) },
-      onPlay: (id, _2, gd) => { pairGardener = gd; armTogether(); location.hash = `#/play/${id}`; } });
+      onPlay: (id, _2, gd) => { pairGardeners = gd; armTogether(); location.hash = `#/play/${id}`; } });
   });
   const perk = app.querySelector(".char-perk");
   app.querySelectorAll("[data-gd]").forEach((b) => b.addEventListener("click", () => {
@@ -136,7 +137,9 @@ function viewPlay(stageId) {
   if (!daily && !isOpen(si, starsOf)) { location.hash = "#/"; return; }
   if (!daily) S.setSetting("lastStage", stage.id);
   document.body.classList.add("in-game", "garden-game");
-  const who = two && pairGardener && gardenerOpen(gardenerById(pairGardener), starsById) ? gardenerById(pairGardener) : myGardener();
+  const pick = (side) => { const gd = gardenerById(pairGardeners?.[side]); return pairGardeners && gardenerOpen(gd, starsById) ? gd : myGardener(); };
+  const pair = two ? { blue: pick("blue"), red: pick("red") } : undefined; // each player's own gardener
+  const who = two ? pair.blue : myGardener();
   const unlockedBefore = new Set(GARDENERS.filter((gd) => gardenerOpen(gd, starsById)).map((gd) => gd.id));
   const initSec = stage.endless ? 0 : (stage.length ?? 45);
   const clock0 = `${Math.floor(initSec / 60)}:${String(initSec % 60).padStart(2, "0")}`;
@@ -154,7 +157,7 @@ function viewPlay(stageId) {
       </div>
       ${stage.endless ? `<div class="eaten-meter" data-eaten aria-label="Produce eaten (when the row fills, the stage is over)"></div>` : ""}
       <div class="orders-bar" data-orders></div>
-      <div class="bubble garden-bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${who.icon}</span><p class="say"></p></div>
+      <div class="bubble garden-bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${pair ? `${pair.blue.icon}${pair.red.icon}` : who.icon}</span><p class="say"></p></div>
       <div class="pops" aria-hidden="true"></div>
     </section>`;
   wireVoiceToggle(app.querySelector("[data-voice]"));
@@ -323,8 +326,8 @@ function viewPlay(stageId) {
     const models = await loadModels(MODELS);
     if (!alive) return;
 
-    const g0 = newGame({ seed: daily ? dailySeed("garden", dateKey) : Math.floor(Math.random() * 1e9), stage, gardener: who, players: two ? 2 : 1 });
-    plot = createPlot(canvas, { models, stage: g0.stage, gardener: who });
+    const g0 = newGame({ seed: daily ? dailySeed("garden", dateKey) : Math.floor(Math.random() * 1e9), stage, gardener: who, gardeners: pair, players: two ? 2 : 1 });
+    plot = createPlot(canvas, { models, stage: g0.stage, gardener: who, gardeners: pair });
     const side = matchMedia("(orientation: landscape) and (max-height: 520px)");
     const root = $(".garden-play");
     if (two) root.classList.add("two");
@@ -404,7 +407,7 @@ function viewPlay(stageId) {
     addEventListener("resize", fitView);
     syncCounters();
     // two players: say where each one plays (read aloud at the start, unless the first-game tour is about to talk)
-    const introTwo = () => `${PLAYERS.blue.name} plays the ${plot.vertical ? "top" : "left"} garden, ${PLAYERS.red.name} plays the ${plot.vertical ? "bottom" : "right"} garden. ${stage.vigil ? "Guard your crops together!" : "Fill the Food Bank orders together!"}`;
+    const introTwo = () => `${PLAYERS.blue.name} plays the ${plot.vertical ? "top" : "left"} garden with ${pair.blue.name}, ${PLAYERS.red.name} plays the ${plot.vertical ? "bottom" : "right"} garden with ${pair.red.name}. ${stage.vigil ? "Guard your crops together!" : "Fill the Food Bank orders together!"}`;
     if (two) say(bubble, introTwo(), { speakText: !paused });
     else say(bubble, stage.rule, { speakText: false });
 

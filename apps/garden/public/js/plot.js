@@ -92,7 +92,7 @@ export async function loadModels(names = MODELS) {
   return out;
 }
 
-export function createPlot(canvas, { models = {}, stage, gardener }) {
+export function createPlot(canvas, { models = {}, stage, gardener, gardeners: picks }) {
   const THREE = window.THREE;
   const R = new THREE.WebGLRenderer({ canvas, antialias: true });
   R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -250,7 +250,7 @@ export function createPlot(canvas, { models = {}, stage, gardener }) {
   // Two players: one gardener in each garden, in that player's color
   const gardeners = (two ? ["blue", "red"] : ["solo"]).map((side) => {
     const home = two ? { x: GARDEN_X[side], z: 1.4 } : { x: -3, z: -0.5 };
-    const actor = makePerson(two ? { ...gardener, robe: SIDE_HEX[side] } : gardener, 1.08);
+    const actor = makePerson(two ? { ...(picks?.[side] ?? gardener), robe: SIDE_HEX[side] } : gardener, 1.08);
     actor.g.position.set(home.x, 0, home.z);
     return { side, home, actor, target: null, returnAt: 0 };
   });

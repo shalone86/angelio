@@ -6,3 +6,8 @@ Clear the road ahead of the parish procession — tap hazards to fix them, or st
 - **5 unlockable advance crew:** Sacristan (+1 candle), Hospitality (+25% sprint speed), Groundskeeper (+50% faster fixes), Choir Director (slower road), and Monsignor (Church Bell auto-clears hazards).
 - **Controls:** Tap hazards/road or drag/WASD to run; `◀ ▶` / tap procession lane / `Q E` to steer.
 - **Rewards:** Voxel stickers (`2★` mini, `3★` giant) + Parish Bells (`🔔`) + `+25 🔔` Today's Challenge bonus.
+
+**Play together, crew per player:** each player picks their own advance crew on the setup sheet (a row for Blue, one for Red; each drawn with
+its own model). A perk works for that runner and that side of the road: Hospitality's speed and Groundskeeper's quick hands for their own
+runner, Monsignor's bell clears hazards on his own side (and counts for him), Choir Director's hymn slows the hazards on her own side (those in
+the middle get the average of the two), and each Sacristan adds one candle on top of the full row (`crewOfSide`, `hymnOf` in procession.js).

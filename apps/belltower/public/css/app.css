@@ -211,6 +211,9 @@ body.bell-game .topbar { display: none; }
   100% { transform: none; }
 }
 @keyframes pull-soft { 0% { transform: none; animation-timing-function: ease-out; } 25% { transform: translateY(calc(var(--dip, 12px) * .45)); } 100% { transform: none; } }
+.bell.own::after { content: ""; position: absolute; left: 14%; right: 14%; bottom: 0; height: 5px; border-radius: 3px; background: var(--own); }
+.bell.own-blue { --own: #2f7de1; } .bell.own-red { --own: #e0453f; }
+.bell.own .sally { outline: 3px solid var(--own); outline-offset: 1px; }
 .bell.lit .sally { box-shadow: 0 0 10px 3px var(--c), 0 0 3px #fff; }
 .bell.ahead .sally { box-shadow: 0 0 8px 3px #fff4b8; }
 .bell.held .sally, .pad.held i { transform: translateY(4px); }

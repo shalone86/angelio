@@ -11,6 +11,7 @@ import { loadProps } from "./props.js";
 import { registerGamepadHandler } from "./kit/gamepad.js";
 
 const BRONZE = "#b9863a", INK = "#1f1a2e";
+const SIDE = { blue: "#2f7de1", red: "#e0453f" }, SIDE_TINT = { blue: "rgb(47 125 225 / .16)", red: "rgb(224 69 63 / .16)" }; // Play together: Blue rings the lower bells, Red the higher ones
 /** Two hex colors mixed (t of the first), as a plain hex color: older tablets don't know color-mix() in SVG or canvas. */
 export function mix(a, b, t) {
   const n = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -51,7 +52,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
   const bellsEl = $("[data-bells]"), popsEl = $(".pops"), say = $(".say"), ringerEl = $("[data-ringer]"), bubble = $(".bt-bubble");
   const glCanvas = $(".bt-gl"), win = $(".bt-window"), probe = $(".safe-probe");
   const topsC = $(".rope-tops"), gt = topsC.getContext("2d");
-  let bells = [], els = new Map(), look = { names: false, color: true, pads: false }, revealed = new Set();
+  let bells = [], els = new Map(), look = { names: false, color: true, pads: false }, revealed = new Set(), owners = null; // owners: Map(bell → "blue" | "red") for two players
   let W = 0, H = 0, W0 = 0, H0 = 0, dpr = 1; // the screen's size, and the lanes'
   let O = null, tops = [], reach = 0; // where the overlays sit; how far each rope runs above the lanes to meet its rope up in the tower
   let cur = null, dirty = true; // what the lanes show now (null: just the ropes), and whether they need painting again
@@ -275,7 +276,8 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
       topsC.width = Math.round(O.lanes.w * dpr); topsC.height = Math.round(reach * dpr);
       gt.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
-    $("[data-turn]").hidden = !(bells.length > 8 && W < H && W < 600);
+    const turn = $("[data-turn]");
+    if (turn) turn.hidden = !(bells.length > 8 && W < H && W < 600); // (gone once the finish screen has taken the page)
     dirty = true;
   };
   const ropesShow = () => bells.length > 0 && bells[0] !== BOARD && !look.pads;
@@ -326,6 +328,8 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
   function hang(list, opts = {}) {
     bells = list.slice().sort((a, b) => a - b);
     pulled.clear();
+    owners = opts.owners ?? null;
+    root.classList.toggle("two", !!owners);
     look = { names: !!opts.names, reveal: opts.names === "reveal", color: opts.color !== false, soft: !!opts.soft, pads: !!opts.pads };
     if (!look.reveal) revealed = new Set();
     root.dataset.n = bells.length;
@@ -335,7 +339,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
       const color = look.color ? colorOf(d) : look.soft ? mix(colorOf(d), BRONZE, 0.4) : BRONZE;
       const name = !look.names ? "" : look.reveal && !revealed.has(d) ? "?" : nameOf(d);
       if (look.pads) return `<button type="button" class="pad" data-d="${d}" style="--c:${colorOf(d)}" aria-label="${nameOf(d)}"><i></i><span class="bell-name">${nameOf(d)}</span><kbd>${KEYS[i] ?? ""}</kbd></button>`;
-      return `<button type="button" class="bell" data-d="${d}" style="--c:${color}" aria-label="${nameOf(d)} bell"><span class="rope"></span><span class="sally"></span><span class="bell-name${name ? "" : " blank"}">${name}</span><kbd>${KEYS[i] ?? ""}</kbd></button>`;
+      return `<button type="button" class="bell${owners ? ` own own-${owners.get(d)}` : ""}" data-d="${d}" style="--c:${color}" aria-label="${nameOf(d)} bell${owners ? `, ${owners.get(d) === "blue" ? "Blue's" : "Red's"}` : ""}"><span class="rope"></span><span class="sally"></span><span class="bell-name${name ? "" : " blank"}">${name}</span><kbd>${KEYS[i] ?? ""}</kbd></button>`;
     }).join("");
     els = new Map([...bellsEl.querySelectorAll("[data-d]")].map((b) => [Number(b.dataset.d), b]));
     for (const [d, b] of els) {
@@ -441,7 +445,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
   const pop = (text, d = null, cls = "") => {
     const anchor = d !== null && els.get(d) ? els.get(d) : lanes;
     const r = anchor.getBoundingClientRect(), el = document.createElement("div");
-    el.className = `pop ${cls}`; el.textContent = text;
+    el.className = `pop ${cls}${d !== null && owners?.get(d) ? ` ${owners.get(d)}` : ""}`; el.textContent = text;
     el.style.left = `${r.left + r.width / 2}px`; el.style.top = `${r.top + (d !== null ? 0 : r.height * 0.45)}px`;
     popsEl.append(el); setTimeout(() => el.remove(), 1100);
   };
@@ -479,6 +483,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
     // the board's lane, or the pads' lanes; the ropes' grips, each in its bell's color, hang just below, on the window's sill
     for (let i = 0; i < n; i++) {
       const x = cw * (i + 0.5);
+      if (owners && f.style !== "board") { g.fillStyle = SIDE_TINT[owners.get(bells[i])] ?? "transparent"; g.fillRect(i * cw, 0, cw, H); }
       if (f.style === "board") { g.fillStyle = "rgb(255 230 190 / .1)"; g.fillRect(x - cw * 0.3, 0, cw * 0.6, H); continue; }
       if (f.style === "hold") { g.fillStyle = "rgb(255 255 255 / .07)"; g.fillRect(i * cw + 3, 0, cw - 6, H); continue; }
     }
@@ -499,7 +504,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
       }
       g.globalAlpha = nt.state === "miss" ? 0.25 : nt.hidden ? (f.showHidden ? 0.28 : 0) : 1;
       if (nt.hidden && !f.showHidden && dt < look) { g.globalAlpha = 0.9; g.fillStyle = "#fff"; g.font = "800 20px system-ui"; g.textAlign = "center"; g.fillText("?", W / 2, Math.min(y, hitY - 20)); g.globalAlpha = 1; continue; }
-      if (nt.grace) drawStar(x, y, 13); else if (f.style === "board") drawKnock(x, y, cw); else drawBall(x, y, colorOf(nt.d), Math.min(nt.beats >= 2 ? 17 : 14, cw * 0.42));
+      if (nt.grace) drawStar(x, y, 13); else if (f.style === "board") drawKnock(x, y, cw); else { const br = Math.min(nt.beats >= 2 ? 17 : 14, cw * 0.42); drawBall(x, y, colorOf(nt.d), br); ringOf(x, y, br + 3, nt.d); }
       g.globalAlpha = 1;
     }
     if (f.glowAhead) clearGlow("ahead");
@@ -535,6 +540,11 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
     g.fillStyle = grd; g.beginPath(); g.arc(x, y, r * 1.6, 0, 7); g.fill();
     g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
   }
+  // two players: a ring in the ringer's color around a note, so each one sees which notes are theirs
+  function ringOf(x, y, r, d) {
+    const side = owners?.get(d); if (!side) return;
+    g.strokeStyle = SIDE[side]; g.lineWidth = 3.5; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke();
+  }
   function drawStar(x, y, r) {
     g.fillStyle = "#ffd24c"; g.strokeStyle = "#b88200"; g.lineWidth = 2; g.beginPath();
     for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k * Math.PI) / 5, rr = k % 2 ? r * 0.45 : r; g.lineTo(x + rr * Math.cos(a), y + rr * Math.sin(a)); }
@@ -563,6 +573,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
       g.strokeStyle = "rgb(226 204 160 / .5)"; g.lineWidth = 4; g.beginPath();
       for (let i = 0; i < bells.length; i++) { g.moveTo(cw * (i + 0.5), 2); g.lineTo(cw * (i + 0.5), 2 + tall); }
       g.stroke();
+      if (owners) for (let i = 0; i < bells.length; i++) { g.fillStyle = SIDE_TINT[owners.get(bells[i])] ?? "transparent"; g.fillRect(cw * i, 2, cw, tall); }
     }
     g.strokeStyle = INK; g.lineWidth = 1.4;
     for (let k = 0; k < 5; k++) { const y = bottom - k * s; g.beginPath(); g.moveTo(14, y); g.lineTo(W - 14, y); g.stroke(); }
@@ -586,6 +597,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
       g.save(); g.translate(x, y); g.rotate(-0.35); g.beginPath(); g.ellipse(0, 0, s * 0.62, s * 0.44, 0, 0, 7);
       if (open) { g.lineWidth = s * 0.22; g.strokeStyle = c; g.stroke(); } else { g.fillStyle = c; g.fill(); }
       g.restore();
+      if (owners?.get(nt.d)) { g.strokeStyle = SIDE[owners.get(nt.d)]; g.lineWidth = 3; g.beginPath(); g.arc(x, y, s * 0.82, 0, 7); g.stroke(); }
       if (nt.beats < 4) { // a stem: up for low notes, down for high ones
         const up = staffPos(nt.d) < 4; g.strokeStyle = c; g.lineWidth = 1.6; g.beginPath();
         g.moveTo(x + (up ? s * 0.56 : -s * 0.56), y); g.lineTo(x + (up ? s * 0.56 : -s * 0.56), y + (up ? -3.2 * s : 3.2 * s)); g.stroke();

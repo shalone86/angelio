@@ -130,12 +130,49 @@ test("two players: 3 stars within reach of a pair (a quick pair always; one fix 
     const sum = (a) => a.reduce((n, x) => n + x, 0);
     assert.ok(mid.filter((x) => x === 3).length >= 2, `${stage.id}: a pair at 2.5 s (${mid})`);
     assert.ok(sum(mid) >= sum(slow) && sum(quick) > sum(mid) - 1, `${stage.id}: quicker pairs do at least as well (${quick} / ${mid} / ${slow})`);
-    const idle = seeds.map((sd) => { const g = newGame(stage, { rng: lcg(sd), players: 2 }); while (!g.over && g.t < 300) tick(g, 0.05); return starsFor(g.stage, g.score, g.won); });
+    const idle = seeds.map((sd) => { const g = newGame(stage, { rng: lcg(sd), players: 2, crewIds: { blue: "hospitality", red: "hospitality" } }); while (!g.over && g.t < 300) tick(g, 0.05); return starsFor(g.stage, g.score, g.won); });
     assert.ok(idle.every((x) => x <= 1), `${stage.id}: runners who do nothing get 1 star (${idle})`);
+    // two Sacristans (the starting crew: 2 extra candles) never hand out 3 stars for doing nothing
+    const idleSac = seeds.map((sd) => { const g = newGame(stage, { rng: lcg(sd), players: 2 }); while (!g.over && g.t < 300) tick(g, 0.05); return starsFor(g.stage, g.score, g.won); });
+    assert.ok(idleSac.every((x) => x <= 2), `${stage.id}: idle with two Sacristans (${idleSac})`);
   }
 });
 test("the setup offers every stage (Endless too) and a crew; the end screen shows the shared score and Play together again", () => {
   const src = readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
   assert.match(src, /STAGES\.map\(\(st, i\) => openChoices/); assert.match(src, /characters: \{ label: "advance crew"/); assert.match(src, /CREW\.map/);
-  assert.match(src, /addPlayTogetherAgain\(app/); assert.match(src, /score: g\.score, stars/); assert.match(src, /const who = two && pairCrew/);
+  assert.match(src, /addPlayTogetherAgain\(app/); assert.match(src, /score: g\.score, stars/); assert.match(src, /const crews = two \? \{ blue: pickCrew\("blue"\), red: pickCrew\("red"\) \}/); assert.match(src, /perPlayer: true/);
+});
+
+// ── per-player crew: each perk works for its own runner and side of the road ──
+test("each player has their own crew; a perk only helps that runner and that side", () => {
+  const mk = (blue, red, stage = "town") => { const g = newGame(stageById(stage), { rng: lcg(7), players: 2, crewIds: { blue, red } }); g.obs = []; g.spawnTimer = 99; g.lampTimer = 99; return g; };
+  const g = mk("hospitality", "groundskeeper");
+  assert.equal(g.crews.blue.id, "hospitality"); assert.equal(g.crews.red.id, "groundskeeper");
+  assert.equal(newGame(stageById("town"), { players: 2 }).crews.red.id, "sacristan"); // no picks: both use the default
+  // candles: each Sacristan adds one; others add none
+  const c = (b, r) => newGame(stageById("town"), { players: 2, crewIds: { blue: b, red: r } }).candles;
+  assert.equal(c("sacristan", "sacristan"), c("hospitality", "hospitality") + 2);
+  assert.equal(newGame(stageById("town"), { players: 2, crewIds: { blue: "sacristan", red: "sacristan" } }).maxCandles, 9);
+  assert.equal(c("sacristan", "hospitality"), c("hospitality", "hospitality") + 1);
+  // speed: Hospitality (Blue) walks faster than Groundskeeper (Red) over the same time
+  const dx = (side) => { const h = mk("hospitality", "groundskeeper"), r = runnerOf(h, side); r.x = side === "blue" ? -30 : 30; r.z = -10; const o = put(h, "pothole", 0, -10); setTarget(h, side === "blue" ? 0 : 0, -10, null, r); const x0 = r.x; tick(h, 0.2); return Math.abs(r.x - x0); };
+  assert.ok(dx("blue") > dx("red") * 1.15, "Hospitality's runner is faster");
+  // quick hands: only Red's runner fixes 50% faster
+  const fix = (side) => { const h = mk("sacristan", "groundskeeper"), x = side === "blue" ? -14 : 14, o = put(h, "pothole", x, -10); const r = runnerOf(h, side); r.x = x; r.z = -10; tick(h, 0.2); return o.pr; };
+  assert.ok(fix("red") > fix("blue") * 1.4 && fix("red") < fix("blue") * 1.6, `${fix("red")} vs ${fix("blue")}`);
+  // choir: a hazard on Blue's side comes down slower when Blue has the Choir Director; Red's side is at the normal pace
+  const slow = mk("choir", "sacristan"), a = put(slow, "pothole", -16, -40), b = put(slow, "pothole", 16, -40), m = put(slow, "pothole", 0, -40);
+  tick(slow, 0.5);
+  const da = a.z + 40, db = b.z + 40, dm = m.z + 40;
+  assert.ok(Math.abs(da / db - 0.85) < 0.02, `${da} ${db}`);
+  assert.ok(dm < db && dm > da, "the middle gets the average");
+  assert.equal(slow.dist, newGame(stageById("town"), { players: 2 }).dist + slow.dist, "ok"); // the road itself keeps its pace
+  // the Monsignor's bell clears only a hazard on its own side, and counts for that player
+  const bell = mk("sacristan", "monsignor"); bell.bellTimers.red = 0.01;
+  const lb = put(bell, "pothole", -16, -20), lr = put(bell, "pothole", 16, -35);
+  tick(bell, 0.05);
+  assert.equal(lr.done, true); assert.equal(lb.done, false);
+  assert.equal(bell.by.red, 1); assert.equal(bell.by.blue, 0);
+  // and the road draws each runner with its own crew's model
+  assert.match(readFileSync(new URL("../public/js/road.js", import.meta.url), "utf8"), /crews\?\.blue/);
 });

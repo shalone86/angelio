@@ -131,5 +131,46 @@ test("the setup offers every stage and a gardener; the end screen shows the shar
   const src = readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
   assert.match(src, /stageChoices\(STAGES/); assert.match(src, /characters: \{ label: "gardener"/); assert.match(src, /GARDENERS\.map/);
   assert.match(src, /addPlayTogetherAgain\(app/); assert.match(src, /cheer, score, stars, need/);
-  assert.match(src, /const who = two && pairGardener/, "the pick is used for the round for two");
+  assert.match(src, /const pair = two \? \{ blue: pick\("blue"\), red: pick\("red"\) \}/, "each player's pick is used for the round for two");
+});
+
+test("each player has their own gardener: a perk works only in that player's garden", async () => {
+  const { gardenerById } = await import("../public/js/gardeners.js");
+  const { gardenerOfSide } = await import("../public/js/garden.js");
+  const mk = (blue, red, id = "garden", seed = 3) => newGame({ seed, stage: stage(id), players: 2, gardeners: { blue: gardenerById(blue), red: gardenerById(red) } });
+  // green thumb (grows 1.6x faster) on Blue only: Blue's plants regrow faster, Red's don't
+  const g = mk("green", "brother");
+  assert.equal(gardenerOfSide(g, "blue").id, "green"); assert.equal(gardenerOfSide(g, "red").id, "brother");
+  assert.ok(mine(g, "blue").every((s) => s.growTime < mine(g, "red")[0].growTime));
+  assert.ok(Math.abs(mine(g, "blue")[0].growTime * 1.6 - mine(g, "red").find((s) => s.crop === mine(g, "blue")[0].crop).growTime) < 1e-9);
+  // bug-shooer on Red only: a beetle in Red's garden is shooed by itself, one in Blue's is not
+  const h = mk("brother", "bugs"); h.orders = []; h.nextOrderIn = 99; h.nextPestIn = 99; h.pests = [];
+  const bug = (sp, id) => ({ id, type: "bug", name: "Beetle", emoji: "🐛", isBug: true, points: 5, hp: 1, maxHp: 1, spotId: sp.id, x: sp.x, z: sp.z, age: 0, left: 99, max: 99 });
+  h.pests.push(bug(mine(h, "blue")[0], 1), bug(mine(h, "red")[0], 2));
+  const ev = tick(h, 1);
+  assert.deepEqual(ev.filter((e) => e.type === "auto-shoo").map((e) => e.pest.id), [2]);
+  assert.deepEqual(h.pests.map((p) => p.id), [1]);
+  assert.equal(h.score, Math.round(3 * 0.9)); // and only Red's gardener's scale applies
+  // double harvest on Blue only: one tap fills two slots of an order in Blue's garden; Red takes one
+  const d = mk("double", "sister"); d.pests = []; d.nextPestIn = 99; d.nextOrderIn = 99;
+  const crop = mine(d, "blue")[0].crop;
+  d.orders = [{ id: 1, items: [{ crop, done: false }, { crop, done: false }], age: 0, fresh: 18, basePoints: 20, penalized: 0 }];
+  tapSpot(d, mine(d, "red").find((s) => s.crop === crop).id, "red");
+  assert.equal(d.orders[0].items.filter((i) => i.done).length, 1);
+  d.orders[0].items.forEach((i) => { i.done = false; });
+  tapSpot(d, mine(d, "blue")[0].id, "blue");
+  assert.equal(d.orders.length === 0 || d.orders[0].items.filter((i) => i.done).length === 2, true);
+  // a critter that comes to a Green Thumb garden stays longer there than in the other garden
+  const { pestById } = await import("../public/js/crops.js");
+  const z = mk("green", "brother", "herbs", 5), stays = { blue: [], red: [] };
+  for (let i = 0; i < 300 && !z.over; i++) for (const e of tick(z, 0.1)) if (e.type === "pest-spawn") stays[e.spot.side].push(e.pest.max / pestById(e.pest.type).eatTime);
+  const avg = (a) => a.reduce((t, x) => t + x, 0) / a.length;
+  assert.ok(stays.blue.length > 5 && stays.red.length > 5 && avg(stays.blue) > avg(stays.red) * 1.1, JSON.stringify([avg(stays.blue), avg(stays.red)]));
+  // the shared orders use the average of both perks; solo and a plain pair are unchanged
+  const o1 = mk("patient", "brother"), o2 = mk("brother", "brother");
+  assert.ok(o1.orders[0].fresh > o2.orders[0].fresh && o1.orders[0].fresh < o2.orders[0].fresh * 1.65);
+  assert.equal(newGame({ seed: 3, stage: stage("garden"), players: 2 }).gardeners.red.id, "brother"); // no picks: both use the default
+  // the app and the world draw each side with its own pick
+  assert.match(readFileSync(new URL("../public/js/plot.js", import.meta.url), "utf8"), /picks\?\.\[side\]/);
+  assert.match(readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8"), /perPlayer: true/);
 });

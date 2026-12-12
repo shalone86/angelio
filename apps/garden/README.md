@@ -26,6 +26,9 @@ Each garden has half the plants and its own critters; the orders are shared. A f
 (`plot.sideAt`, `sideOfPoint` in garden.js); taps on the other garden do nothing, quietly. One score and combo, busier
 (`twoStage`), its own best (`best-<stage>-2p`), end screen "Together you filled N baskets! Blue x · Red y". Every round starts
 solo again; Today's Challenge is solo. Shared part: `kit/together.js`.
+**Each player picks their own gardener** (setup sheet, a row for Blue and one for Red; drawn with its own model): a perk works only in that
+player's garden (growth, critters' stay, bug-shooing, double harvest, points). The shared orders use the average of the two
+gardeners' patience and size (`gardenerOfSide`, `orderPerk` in garden.js).
 
 More details: [Games & Apps Handbook](../../docs/games-guide.md).
 

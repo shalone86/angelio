@@ -59,6 +59,14 @@ export function twoStage(stage) {
 export const sideOfPoint = (pt, { vertical = false, split }) => ((vertical ? pt.y : pt.x) < split ? "blue" : "red");
 export const sideOfSpot = (g, spotId) => g.spots.find((s) => s.id === spotId)?.side;
 export const sideOfPest = (g, pest) => sideOfSpot(g, pest.spotId);
+/** Each player has their own gardener: a perk only works in that player's garden (its plants, its critters, its taps).
+ * Solo (and a game made without per-side picks) uses the one gardener. */
+export const gardenerOfSide = (g, side) => (g.players === 2 && side && g.gardeners?.[side]) || g.gardener;
+/** The orders are shared, so their perks (patience, size) use the average of the two gardeners; the same for solo. */
+export const orderPerk = (g, key) => {
+  const list = g.players === 2 && g.gardeners ? SIDES2.map((s) => g.gardeners[s]) : [g.gardener];
+  return list.reduce((t, x) => t + (x[key] ?? 1), 0) / list.length;
+};
 
 function rng(seed = 1) {
   let s = (seed >>> 0) || 1;
@@ -81,23 +89,26 @@ function makeOrder(g) {
     const pick = i < bag.length && g.r() < 0.8 ? bag[i] : crops[Math.floor(g.r() * crops.length)];
     items.push({ crop: pick, done: false });
   }
-  const fresh = g.stage.orderFresh * (g.gardener.orderPatience ?? 1);
-  const basePoints = Math.round((10 + size * 5) * (g.gardener.orderScale ?? 1));
+  const fresh = g.stage.orderFresh * orderPerk(g, "orderPatience");
+  const basePoints = Math.round((10 + size * 5) * orderPerk(g, "orderScale"));
   return { id: ++g.orderIds, items, age: 0, fresh, basePoints, penalized: 0 };
 }
 
-export function newGame({ seed = 1, stage: soloStage = stageById("garden"), gardener = gardenerById("brother"), players = 1 } = {}) {
+export function newGame({ seed = 1, stage: soloStage = stageById("garden"), gardener = gardenerById("brother"), gardeners, players = 1 } = {}) {
   const two = players === 2, stage = two ? twoStage(soloStage) : soloStage;
+  // two players: each has their own gardener (`gardeners: {blue, red}`, else both use `gardener`)
+  const pair = two ? { blue: gardeners?.blue ?? gardener, red: gardeners?.red ?? gardener } : null;
   const spots = (two ? twoLayout(stage.kinds) : LAYOUT.filter((s) => stage.kinds.includes(s.kind))).map((s) => ({
     ...s,
     ripe: true,
     grow: 1,
-    growTime: cropById(s.crop).growTime / (gardener.growScale ?? 1),
+    growTime: cropById(s.crop).growTime / ((pair?.[s.side] ?? gardener).growScale ?? 1),
   }));
   const g = {
     seed,
     stage,
     gardener,
+    gardeners: pair,
     players: two ? 2 : 1,
     by: { blue: { shooed: 0, picked: 0, delivered: 0 }, red: { shooed: 0, picked: 0, delivered: 0 } }, // what each side did (two players)
     r: rng(seed),
@@ -165,7 +176,7 @@ function spawnPest(g, events) {
     : g.stage.vigil
     ? Math.max(0.76, 1 - (g.t / g.length) * 0.24)
     : 1;
-  const stay = kind.eatTime * eatScale * (g.gardener.pestStay ?? 1);
+  const stay = kind.eatTime * eatScale * (gardenerOfSide(g, targetSpot.side).pestStay ?? 1);
   const taps = kind.taps ?? 1;
   const pest = {
     id: ++g.pestIds,
@@ -216,10 +227,11 @@ export function tick(g, dt) {
   for (let i = g.pests.length - 1; i >= 0; i--) {
     const p = g.pests[i];
     p.age += dt;
-    if (g.gardener.autoBugs && p.isBug && p.age >= 0.7) {
+    const pg = gardenerOfSide(g, sideOfPest(g, p));
+    if (pg.autoBugs && p.isBug && p.age >= 0.7) {
       g.pests.splice(i, 1);
       g.autoShooed += 1;
-      const pts = Math.round(3 * (g.gardener.pointsScale ?? 1));
+      const pts = Math.round(3 * (pg.pointsScale ?? 1));
       g.score += pts;
       events.push({ type: "auto-shoo", pest: p, spot: g.spots.find((s) => s.id === p.spotId), points: pts });
       continue;
@@ -296,7 +308,12 @@ export function tick(g, dt) {
   // Night Vigil: periodic protection waves award bonus points for intact crops.
   if (g.stage.vigil && g.t >= g.nextGuardAt && g.nextGuardAt <= g.length) {
     const intact = g.spots.filter((s) => s.ripe).length;
-    const points = Math.round((intact + Math.round((intact / g.spots.length) * 6)) * (g.gardener.pointsScale ?? 1));
+    // two players: each garden's intact crops count with that garden's gardener's scale
+    const base = intact + Math.round((intact / g.spots.length) * 6);
+    const ripeOf = (side) => g.spots.filter((s) => s.ripe && s.side === side).length;
+    const points = g.players === 2 && intact > 0
+      ? Math.round(SIDES2.reduce((t, side) => t + base * (ripeOf(side) / intact) * (gardenerOfSide(g, side).pointsScale ?? 1), 0))
+      : Math.round(base * (g.gardener.pointsScale ?? 1));
     g.score += points;
     g.guardWaves += 1;
     events.push({ type: "guard-bonus", intact, total: g.spots.length, points });
@@ -333,7 +350,7 @@ export function tapPest(g, pestId, player) {
   g.bestStreak = Math.max(g.bestStreak, g.streak);
   const quick = p.left >= p.max * 0.55;
   const mult = multOf(g);
-  const points = Math.max(1, Math.round((p.points + (quick ? 2 : 0)) * mult * (g.gardener.pointsScale ?? 1)));
+  const points = Math.max(1, Math.round((p.points + (quick ? 2 : 0)) * mult * (gardenerOfSide(g, player).pointsScale ?? 1)));
   g.score += points;
   events.push({ type: "shoo", pest: p, spot: sp, points, mult, quick, player });
   return events;
@@ -351,7 +368,7 @@ export function tapSpot(g, spotId, player) {
   if (!sp.ripe) return [{ type: "growing", spot: sp }];
 
   const events = [];
-  const maxTake = g.gardener.doubleHarvest ? 2 : 1;
+  const maxTake = gardenerOfSide(g, sp.side).doubleHarvest ? 2 : 1;
   // Prioritize most urgent open order needing this crop.
   const rankedOrders = [...g.orders].sort((a, b) => (b.age / b.fresh) - (a.age / a.fresh));
   const touched = [];
