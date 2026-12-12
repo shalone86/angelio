@@ -10,6 +10,7 @@
 import { settings, setSetting } from "./store.js";
 import { numberToWords } from "./speech.js";
 import { health, serverTts } from "./api.js";
+import { activeKid } from "./kids.js";
 
 const cache = new Map(); // `${voice}|${text}` → Promise<object URL>
 const player = typeof Audio !== "undefined" ? new Audio() : null;
@@ -19,7 +20,7 @@ let utterance; // Chrome drops events for garbage-collected utterances
 export const CUTOFF_MUTE_LIMIT = 5;
 
 /** Tracks consecutive interrupted lines so fast readers auto-mute instead of stacking cut-off voice clips. */
-export function createCutoffTracker({ limit = CUTOFF_MUTE_LIMIT, minElapsedMs = 150, windowMs = 45000 } = {}) {
+export function createCutoffTracker({ limit = CUTOFF_MUTE_LIMIT, minElapsedMs = 150, windowMs = 45000, young = false } = {}) {
   let active = false;
   let startedAt = 0;
   let streak = 0;
@@ -35,9 +36,11 @@ export function createCutoffTracker({ limit = CUTOFF_MUTE_LIMIT, minElapsedMs = 
       streak = 0;
       lastCutAt = 0;
     },
-    onStop({ count = true, now = Date.now() } = {}) {
+    // PreK and Kindergarten (young) are never auto-muted: a fast tap just replaces the line.
+    onStop({ count = true, now = Date.now(), young: y = young } = {}) {
       if (!active) return { cutoff: false, streak, muted: false };
       active = false;
+      if (y) { streak = 0; lastCutAt = 0; return { cutoff: true, streak: 0, muted: false }; }
       if (!count) return { cutoff: false, streak, muted: false };
       if (now - startedAt < minElapsedMs) return { cutoff: false, streak, muted: false };
       if (lastCutAt && now - lastCutAt > windowMs) streak = 0;
@@ -63,11 +66,26 @@ export function createCutoffTracker({ limit = CUTOFF_MUTE_LIMIT, minElapsedMs = 
 
 const cutoffs = createCutoffTracker();
 let autoMuted = false;
+
+// PreK and Kindergarten kids tap fast and must never lose the voice. Young = the kid's grade (kit/kids.js), or the
+// stage being played (setVoiceGrade, called when a stage starts and cleared when the page changes), or an app that is
+// PreK/K all the way through (Letter Lane, Snap: setVoiceGrade("PreK", { app: true })).
+const YOUNG_GRADE = /^\s*(pre-?k|k|kindergarten)\s*$/i;
+export const isYoungGrade = (g) => YOUNG_GRADE.test(String(g ?? ""));
+let stageGrade = "", appYoung = false;
+export function setVoiceGrade(label, { app = false } = {}) {
+  if (app) appYoung = isYoungGrade(label); else stageGrade = String(label ?? "");
+  if (voiceIsYoung()) clearAutoMute();
+}
+export function voiceIsYoung() {
+  if (appYoung || isYoungGrade(stageGrade)) return true;
+  try { return isYoungGrade(activeKid()?.grade); } catch { return false; }
+}
 // A kid who turns the voice back on after it paused itself wants it: no more auto-pauses until they leave
 // this game (a page reload or another app starts fresh). Moving between levels keeps it.
 let keptOn = false;
 
-export const isAutoMuted = () => autoMuted;
+export const isAutoMuted = () => autoMuted && !voiceIsYoung();
 export const isVoiceKeptOn = () => keptOn;
 
 /** Call when the kid taps the voice button on. If the voice had paused itself, it now stays on for the rest of the game. */
@@ -80,7 +98,7 @@ export function voiceTurnedOnByKid() {
 export function forgetVoiceKeptOn() {
   keptOn = false;
 }
-export const isVoiceActive = () => Boolean(settings().readAloud && !autoMuted);
+export const isVoiceActive = () => Boolean(settings().readAloud && !isAutoMuted());
 
 function syncVoiceButtons() {
   if (typeof document === "undefined") return;
@@ -107,10 +125,11 @@ export function clearAutoMute() {
 }
 
 if (typeof window !== "undefined") {
-  window.addEventListener("hashchange", () => clearAutoMute());
+  window.addEventListener("hashchange", () => { stageGrade = ""; clearAutoMute(); });
 }
 
 function autoMuteVoice() {
+  if (voiceIsYoung()) return;
   autoMuted = true;
   syncVoiceButtons();
   if (typeof window !== "undefined" && typeof CustomEvent !== "undefined") {
@@ -163,7 +182,10 @@ export function stop({ count = true } = {}) {
   playId++;
   if (player && !player.paused) player.pause();
   if (typeof speechSynthesis !== "undefined" && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
-  if (count && isVoiceActive() && !keptOn) {
+  if (voiceIsYoung()) {
+    autoMuted = false;
+    cutoffs.onStop({ young: true });
+  } else if (count && isVoiceActive() && !keptOn) {
     const res = cutoffs.onStop({ count: true });
     if (res.muted) autoMuteVoice();
   } else {

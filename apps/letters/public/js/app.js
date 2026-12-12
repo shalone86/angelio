@@ -5,7 +5,7 @@ import { jingleOnce } from "./kit/jingle.js";
 S.init("letters:v1", {});
 
 import { createRouter } from "./kit/router.js";
-import { speak, stop, unmark, preloadSounds } from "./kit/tts.js";
+import { speak, stop, unmark, preloadSounds, setVoiceGrade } from "./kit/tts.js";
 import { addSoundVoiceSetting, voicePickerHtml, wireVoicePicker } from "./clips.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
@@ -21,6 +21,7 @@ import { snd } from "./letter-sounds.js";
 
 import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
 import * as todayMod from "./today.js";
+setVoiceGrade("PreK", { app: true }); // Letter Lane is PreK and K: the voice is never auto-muted
 const app = document.getElementById("app");
 
 const route = createRouter([

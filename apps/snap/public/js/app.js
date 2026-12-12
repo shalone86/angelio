@@ -7,7 +7,7 @@ import { jingleOnce } from "./kit/jingle.js";
 S.init("snapsplit:v1", { sentences: true });
 
 import { createRouter } from "./kit/router.js";
-import { speak, stop, preload } from "./kit/tts.js";
+import { speak, stop, preload, setVoiceGrade } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
@@ -24,6 +24,7 @@ const levelById = (id) => ALL.find((l) => l.id === id);
 
 import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
 import * as todayMod from "./today.js";
+setVoiceGrade("PreK", { app: true }); // PreK Math: the voice is never auto-muted
 const app = document.getElementById("app");
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
