@@ -1,0 +1,183 @@
+// 3D lessons in the Lesson Studio (three/README.md). The first checks need no packages; the ones that read lesson.yml
+// need the workshop's own packages (yaml), so the repo-wide npm test skips them and they run on the Mac.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import vm from "node:vm";
+import { threeLines, threeSegments, threeQuotes, watchThree } from "../scripts/three-lines.mjs";
+
+const ROOT = path.join(path.dirname(new URL(import.meta.url).pathname), "..");
+const THREE = path.join(ROOT, "three");
+const KITS = fs.readdirSync(path.join(THREE, "kits")).filter((f) => f.endsWith(".js")).map((f) => f.slice(0, -3));
+const hasYaml = await import("yaml").then(() => true, () => false);
+const needsYaml = { skip: !hasYaml && "needs the workshop's packages (runs on the Mac)" };
+
+/** core.js and the named kits in a fresh page-like context; its LessonCore. */
+function loadCore(kits = []) {
+  const ctx = { console, Math, JSON, Object, Array, Map, Set, Number, String, Error, Symbol };
+  ctx.globalThis = ctx;
+  vm.createContext(ctx);
+  for (const f of ["core.js", ...kits.map((k) => `kits/${k}.js`)]) vm.runInContext(fs.readFileSync(path.join(THREE, f), "utf8"), ctx, { filename: f });
+  return ctx.LessonCore;
+}
+
+/** A stand-in for three.js that accepts anything (no drawing): enough to build a set and its props and read their names. */
+function fakeThree() {
+  const own = new Map();
+  return new Proxy(function () {}, {
+    get: (t, k) => (k === Symbol.iterator ? function* () {} : k === Symbol.toPrimitive ? () => 0 : own.has(k) ? own.get(k) : (own.set(k, fakeThree()), own.get(k))),
+    set: (t, k, v) => (own.set(k, v), true),
+    apply: () => fakeThree(),
+    construct: () => fakeThree(),
+  });
+}
+
+const sample = {
+  title: "What Is Advent?", slug: "what-is-advent", watch_id: "what-is-advent-3d", stage: { set: "prayer-corner", cast: {} },
+  sources: [{ id: "ccc", label: "Catechism", url: "https://www.vatican.va/archive/ENG0015/__P1L.HTM" }],
+  sections: [
+    { id: "title", hold: 3 },
+    { id: "intro", say: "Hi friends. I'm your host." },
+    { id: "quote", say: "by sharing in the long preparation", quote: { cite: "Catechism 524" } },
+    { id: "comings", say: "How many comings? One, two, or three?", ask: { choose: ["One", { text: "Two", icon: "two" }, "Three"], answer: 2, recap: { say: "How many comings again?" } } },
+    { id: "pick", say: "Which one?", ask: { choose: ["A", "B"], answer: 1, recap: { say: "Pick again.", choose: ["X", "Y", "Z"], answer: 3 } } },
+    { id: "remember", say: "Let's remember.", recap: "all" },
+    { id: "outro", say: "Stay holy, my friends." },
+  ],
+  claims: [{ says: "Advent gets us ready for two comings.", in: ["comings"], quotes: [{ from: "ccc", cite: "CCC 524", text: "the faithful renew their ardent desire" }] }],
+};
+
+test("3D lines: each say and recap line, with its choices and its right answer (counted from 1)", () => {
+  const lines = threeLines(sample);
+  assert.deepEqual(lines.map((l) => l.name), ["intro", "quote", "comings", "comings-recap", "pick", "pick-recap", "remember", "outro"]);
+  const by = Object.fromEntries(lines.map((l) => [l.name, l]));
+  assert.equal(by.quote.quote, true);
+  assert.equal(by.quote.cite, "Catechism 524");
+  assert.deepEqual(by.comings.choices, ["One", "Two", "Three"]);
+  assert.equal(by.comings.answer, 2);
+  assert.equal(by["comings-recap"].choices, null); // its recap asks the same cards
+  assert.equal(by["pick-recap"].answer, 3); // its own cards and answer
+  assert.deepEqual(by["pick-recap"].choicePath, ["sections", 4, "ask", "recap", "choose"]);
+  const segs = threeSegments(sample);
+  assert.deepEqual(segs.map((s) => s.kind), ["intro", "line", "line", "line", "line", "line", "line", "outro"]);
+  assert.equal(segs[1].index, 1);
+  assert.throws(() => threeLines({ ...sample, sections: [...sample.sections, { id: "intro", say: "Again" }] }), /Two sections/);
+});
+
+test("3D lessons: quotes for the quote check, and the Watch & Sing quiz from the questions", () => {
+  assert.deepEqual(threeQuotes(sample).map((q) => q.source), [null, "ccc"]);
+  const w = watchThree({ lesson: sample, course: { slug: "celebrate-3d", watch: "celebrate" } });
+  assert.equal(w.id, "what-is-advent-3d");
+  assert.deepEqual(w.sources, [{ label: "Catechism", url: "https://www.vatican.va/archive/ENG0015/__P1L.HTM" }]);
+  const quiz = w.quiz;
+  assert.equal(quiz[0].answer, 1); // Watch & Sing counts from 0
+  assert.equal(quiz[0].why, "Advent gets us ready for two comings.");
+  assert.deepEqual(quiz[1].choices, ["X", "Y", "Z"]);
+  assert.equal(quiz[1].answer, 2);
+});
+
+test("the 3D kits don't take each other's rooms or props", () => {
+  const core = loadCore();
+  const base = new Set([...Object.keys(core.SETS), ...Object.keys(core.PROPS)]);
+  const owner = {};
+  for (const k of KITS) {
+    const C = loadCore([k]);
+    for (const name of [...Object.keys(C.SETS), ...Object.keys(C.PROPS)].filter((n) => !base.has(n))) {
+      assert.ok(!owner[name], `"${name}" is in both kits/${owner[name]}.js and kits/${k}.js`);
+      owner[name] = k;
+    }
+  }
+  // all of them on one page still works (a lesson may name more than one kit)
+  assert.ok(loadCore(KITS).compile);
+});
+
+test("every 3D lesson opens and plays: its words, cues, rooms, marks and props", needsYaml, async () => {
+  const { loadLesson } = await import("../scripts/lib.mjs");
+  const { playerLesson, readTts, kitNames } = await import("../scripts/three.mjs");
+  const dirs = fs.readdirSync(path.join(ROOT, "courses")).flatMap((c) => {
+    const d = path.join(ROOT, "courses", c);
+    return fs.statSync(d).isDirectory() ? fs.readdirSync(d).map((l) => path.join(d, l)).filter((l) => fs.existsSync(path.join(l, "lesson.yml"))) : [];
+  });
+  let n = 0;
+  for (const dir of dirs) {
+    const info = loadLesson(dir);
+    if (!info.three) continue;
+    n++;
+    const where = path.relative(ROOT, dir);
+    for (const k of kitNames(info.lesson)) assert.ok(KITS.includes(k), `${where}: no kit "${k}"`);
+    const deps = { recording: () => null, ttsUrl: (name) => (fs.existsSync(path.join(dir, "tts", `${name}.m4a`)) ? `tts/${name}.m4a` : null), fileUrl: () => null };
+    const { lesson, notes } = playerLesson(info.lesson, readTts(dir), deps, { preview: false });
+    assert.deepEqual(notes, [], `${where}: a cue's words aren't in its line`);
+    const C = loadCore(kitNames(info.lesson));
+    const tl = C.compile(lesson); // throws on a cue word that isn't in the line, a wrong pose, a question with no right answer
+    const set = C.SETS[lesson.stage.set]?.(fakeThree(), fakeThree());
+    assert.ok(set, `${where}: no room "${lesson.stage.set}"`);
+    const props = {};
+    for (const [name, p] of Object.entries(lesson.stage.props ?? {})) {
+      assert.ok(C.PROPS[p.kit], `${where}: prop ${name} has no kit "${p.kit}"`);
+      assert.ok(set.marks[p.mark], `${where}: prop ${name} stands on no mark "${p.mark}"`);
+      props[name] = C.PROPS[p.kit](fakeThree(), { glow: fakeThree(), Vox: C.Vox, tint: fakeThree(), makeCanvas: fakeThree(), spec: p });
+    }
+    const cast = Object.keys(lesson.stage.cast ?? {});
+    for (const [name, c] of Object.entries(lesson.stage.cast ?? {})) assert.ok(set.marks[c.mark], `${where}: ${name} stands on no mark "${c.mark}"`);
+    const parts = new Set([...Object.keys(set.parts ?? {}), ...Object.entries(props).flatMap(([n, p]) => Object.keys(p?.parts ?? {}).map((k) => `${n}.${k}`))]);
+    for (const c of tl.cues) {
+      if (c.camera) assert.ok(set.shots[c.camera], `${where} ${c.from}: no camera shot "${c.camera}"`);
+      for (const a of cast) if (c[a]?.walk) assert.ok(set.marks[c[a].walk], `${where} ${c.from}: ${a} walks to no mark "${c[a].walk}"`);
+      for (const v of [].concat(c.show ?? [], c.hide ?? [])) assert.ok(v in (lesson.stage.props ?? {}) || cast.includes(v), `${where} ${c.from}: "${v}" isn't on the stage`);
+      for (const v of [].concat(c.light ?? [], c.on ?? [], c.off ?? [])) if (typeof v === "string") assert.ok(parts.has(v), `${where} ${c.from}: no part "${v}"`);
+    }
+    // his intro and outro end the way he always ends them
+    const say = Object.fromEntries(info.lesson.sections.map((s) => [s.id, String(s.say ?? "").trim()]));
+    assert.match(say.intro, /I'm your host Shalone Cason, and let's begin in the name of the Father and of the Son and of the Holy Spirit\.$/, `${where}: intro`);
+    assert.match(say.outro, /Thanks for learning with us\. I've been your host Shalone, and until next time, stay holy, my friends\.$/, `${where}: outro`);
+    // the computer voice it has is for the words it has now
+    const tts = readTts(dir);
+    for (const [name, t] of Object.entries(tts.lines ?? {})) {
+      const line = threeLines(info.lesson).find((l) => l.name === name);
+      assert.ok(line, `${where}: tts/${name}.m4a is for a line that's gone`);
+      assert.ok(fs.existsSync(path.join(dir, "tts", `${name}.m4a`)), `${where}: tts/${name}.m4a is missing`);
+    }
+  }
+  assert.ok(n >= 6, `only ${n} 3D lessons`);
+});
+
+test("his recording's words line up with the script; a cue whose words are gone moves to the line's start", needsYaml, async () => {
+  const { alignWords, fixCues } = await import("../scripts/three.mjs");
+  const w = alignWords("So, Advent gets us ready!", [{ w: "so", start: 0.2, end: 0.4 }, { w: "Advent", start: 0.5, end: 1.0 }, { w: "ready", start: 1.6, end: 2.0 }]);
+  assert.deepEqual(w.map((x) => x[2]), ["So,", "Advent", "gets", "us", "ready!"]);
+  assert.deepEqual(w[1].slice(0, 2), [0.5, 1]);
+  assert.ok(w[2][0] >= 1 && w[3][1] <= 1.6, "the words he skipped share the time between");
+  const cues = [{ at: "Advent" }, { at: "second coming" }, { at: "end" }, { at: 2 }];
+  const notes = fixCues(cues, w, "Explain");
+  assert.equal(notes.length, 1);
+  assert.deepEqual(cues.map((c) => c.at), ["Advent", 0, "end", 2]);
+});
+
+test("the Script tab's edits change a 3D lesson's line and choices, and never a quotation", needsYaml, async () => {
+  const { applyEdits } = await import("../scripts/studio.mjs");
+  const YAML = (await import("yaml")).default;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "three-edit-"));
+  const src = path.join(ROOT, "courses", "celebrate-3d", "04-christmas", "lesson.yml");
+  fs.copyFileSync(src, path.join(dir, "lesson.yml"));
+  const before = fs.readFileSync(src, "utf8");
+  const intro = "Hi friends! Christmas is here. I'm your host Shalone Cason, and let's begin in the name of the Father and of the Son and of the Holy Spirit.";
+  const L0 = YAML.parse(before);
+  const asked = L0.sections.find((s) => Array.isArray(s.ask?.choose));
+  const choices = asked.ask.choose.map((c, i) => (i === 0 ? "A brand new choice" : typeof c === "string" ? c : c.text));
+  assert.deepEqual(applyEdits(dir, [{ section: "intro", text: intro }, { section: asked.id, choices }]).length, 2);
+  const after = fs.readFileSync(path.join(dir, "lesson.yml"), "utf8");
+  const L = YAML.parse(after);
+  assert.equal(L.sections.find((s) => s.id === "intro").say, intro);
+  const first = L.sections.find((s) => s.id === asked.id).ask.choose[0];
+  assert.equal(typeof first === "string" ? first : first.text, "A brand new choice");
+  if (typeof asked.ask.choose[0] === "object") assert.equal(first.icon, asked.ask.choose[0].icon, "a choice keeps its picture");
+  // everything else stays as it was, comments too
+  const comments = (t) => t.match(/^\s*#.*$/gm);
+  assert.deepEqual(comments(after), comments(before));
+  const quote = threeLines(L).find((l) => l.quote);
+  assert.throws(() => applyEdits(dir, [{ section: quote.name, text: "Something else" }]), /quotation/);
+  fs.rmSync(dir, { recursive: true, force: true });
+});

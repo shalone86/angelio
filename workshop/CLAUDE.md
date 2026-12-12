@@ -296,6 +296,12 @@ If it's already running, `npm start` just opens the page.
   gives a frame and flip; dashed lines mark the home page's crop. Saved as
   `thumb.pics: [{sprite, x, y, size, frame, flip}]` (1280×720 pixels, x/y the middle,
   size the height); "Back to automatic" removes them. Title and shapes stay automatic.
+- **3D lessons** (Dec 2026, `three/README.md`): a lesson.yml with `stage:` and `sections:` (the three.js samples'
+  format, `courses/celebrate-3d/`). Its lines are the sections (`scripts/three-lines.mjs`); the Timing tab becomes
+  **3D preview** (the page from `three/page.html`, served by `studio/three.mjs`); the Video tab makes the computer voice
+  (`three/voice.py`, Kokoro, needs its models on the Mac) and the video (the page draws the frames, ffmpeg here joins
+  them), and saves the click-along page as one file. His recording > computer voice (`tts/`) > beeps. No Remotion
+  render for these. Engine changes go in `three/` (core, player, kits); `test/three.test.js` plays every 3D lesson.
 
 ## Audio
 

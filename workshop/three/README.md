@@ -1,0 +1,37 @@
+# 3D lessons in the Lesson Studio
+
+The three.js lessons (Advent, Philip's Fast, Jesse Tree, Christmas, Epiphany, Theophany) are studio lessons now:
+`courses/celebrate-3d/`. Open one in the studio like any other lesson.
+
+| Tab | What you do there |
+|---|---|
+| **Script & recording** | Change any line's words and a question's answers, and record each line. Quotations are locked (they stay exactly as the source says). Write your intro and outro before their last sentence. Your recording always wins over the computer voice. |
+| **3D preview** | Click along like a kid would. Add your pictures. **Save the click-along page**: the lesson as one file, for the apps or a website. |
+| **Video & approval** | **Make the computer voice** for lines you haven't recorded. **Make the video** (the page draws it, ffmpeg makes `lesson.mp4`). Then **Approve and send to Angelio**, as always. |
+
+**Does:** your voice, words, answers, pictures, intro and outro; preview; the video and its poster; Watch & Sing with
+its quiz, words and sources; the quote check.
+**Doesn't (yet):** music under the voice, your camera bubble, moving things around the room (that's still lesson.yml),
+your own characters (grey stand-ins until your `<body>-poses.vox` files).
+
+## The voice, line by line
+
+1. Your recording (`audio/<line>.wav`), timed by Whisper, so a cue on a word still lands on that word.
+2. Else the computer voice (`tts/<line>.m4a`, made by **Make the computer voice**).
+3. Else a beep, so you can still preview.
+
+A cue pinned to words you took out of a line moves to the line's start, and the 3D preview tab says so.
+
+**Setting up the computer voice on the Mac** (once): `python3 -m pip install kokoro-onnx==0.4.9 pyyaml numpy`, then
+put its two model files from the kokoro-onnx releases (`kokoro-v1.0.int8.onnx`, `voices-v1.0.bin`, about 115 MB)
+in `three/models/` (or point `KOKORO_MODELS` at them). Advent, Christmas, Epiphany and Theophany already have theirs.
+
+## Where things are
+
+- `core.js`, `player.js`, `page.html`: the 3D lesson engine and its page (from the samples). `export.js`: makes the video.
+- `kits/<name>.js`: each lesson's own rooms and props. A lesson names its kits: `kits: [christmas]`.
+- `voice.py`: the computer voice. `../studio/three.mjs`: the studio's side. `../scripts/three*.mjs`: shared helpers.
+- A lesson.yml is the samples' format (`stage:`, `sections:` with `say`, `cues`, `ask`), plus `status`, `course`,
+  `number` and `watch_id`. `watch_id: what-is-advent-3d` gives it its own place in Watch & Sing; `replaces:
+  what-is-advent` would put it over the old video instead.
+- Tests: `test/three.test.js` (every 3D lesson opens and plays, edits, voice timing).
