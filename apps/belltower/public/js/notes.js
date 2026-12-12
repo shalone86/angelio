@@ -39,6 +39,18 @@ export function parseLine(text) {
   });
 }
 
+// How the voice says a note's name (Dec 7, Shalone: "it should say: ray, me, fah, sol, la, tee, doe"). The screen
+// keeps the written names; only what's spoken changes. sol, la and ut are already said right.
+const SAY = { do: "doe", re: "ray", mi: "me", fa: "fah", ti: "tee" };
+// A whole word only: "re" in "you're", "do" in "adore" or a hyphenated "re- ceive" stays as it is.
+const NOTE_WORD = /(?<![\p{L}'’-])(do|re|mi|fa|ti)(?![\p{L}'’-])/giu;
+/** The line as the voice should say it: "Ti wants to go up to do." → "Tee wants to go up to doe." */
+export const sayNotes = (text) => String(text ?? "").replace(NOTE_WORD, (w) => {
+  const s = SAY[w.toLowerCase()];
+  if (w === w.toUpperCase()) return s.toUpperCase(); // "DO"
+  return w[0] === w[0].toUpperCase() ? s[0].toUpperCase() + s.slice(1) : s; // "Do" → "Doe", "do" → "doe"
+});
+
 // Each name keeps one color in every octave, like a set of kids' handbells (red do … purple ti).
 export const COLORS = ["#e5484d", "#f08a24", "#f2c230", "#3fae5a", "#2a9fd6", "#4b5fd1", "#9b4fd1"];
 export const colorOf = (d) => COLORS[mod(d, 7)];

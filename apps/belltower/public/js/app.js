@@ -5,7 +5,7 @@ import * as S from "./kit/store.js";
 S.init("belltower:v1", { best: 0, ringer: "brother", book: [], amens: 0, season: "" });
 
 import { createRouter } from "./kit/router.js";
-import { speak, stop, whenQuiet, preload } from "./kit/tts.js";
+import { speak as kitSpeak, stop, whenQuiet, preload as kitPreload } from "./kit/tts.js";
 import { pointTo } from "./kit/point.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
@@ -18,6 +18,7 @@ import { RINGERS, ringerById, ringerOpen } from "./ringers.js";
 import { hymnById, notesOf, wordsOf, WAITING } from "./hymns.js";
 import { churchYear, seasonTags, SEASON_CHOICES } from "./church.js";
 import { PAGES, pageById } from "./book.js";
+import { sayNotes } from "./notes.js";
 import { mountSongbook } from "./songbook.js";
 import { starsFor } from "./ring.js";
 import { mountTower } from "./tower.js";
@@ -28,6 +29,11 @@ import * as A from "./audio.js";
 
 const app = document.getElementById("app");
 // The voice in play: one line at a time (voice.js). Leaving a screen drops what's still waiting to be said.
+// Every line Bell Tower says goes through these two, so note names are said "doe, ray, me, fah, sol, la, tee"
+// (notes.js sayNotes) while the bubble and the book keep the written "do, re, mi". New words make new voice clips,
+// so clips saved with the old sounds aren't used again.
+const speak = (line, opts) => kitSpeak(sayNotes(line), opts);
+const preload = (lines) => kitPreload(lines.map(sayNotes));
 const voice = voiceLine(speak);
 const quietAll = () => voice.quiet().then(() => whenQuiet());
 // The pointing hand of the screen showing now (kit/point.js): stopped when the screen changes. In play it comes after
