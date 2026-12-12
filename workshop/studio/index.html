@@ -827,6 +827,10 @@ function threeView() {
     el('div', {class: 'small', text: 'Voice: ' + threeVoiceLine(t.voice)}),
     standins.length ? el('div', {class: 'small muted', text: 'Grey stand-ins until you make them: ' + standins.map((c) => c.name).join(', ') + '.'}) : null,
     t.notes.length ? el('details', {class: 'notes', open: true}, [el('summary', {text: 'To look at (' + t.notes.length + ')'}), el('ul', {}, t.notes.map((n) => el('li', {text: n})))]) : null,
+    el('div', {class: 'row'}, [
+      el('span', {class: 'small muted', text: 'The click-along lesson as one page, for the apps or a website: kids play along, no studio buttons.'}),
+      el('a', {class: 'btn', href: '/three?id=' + enc(S.id) + '&download=1', download: '', text: 'Save the click-along page'}),
+    ]),
   ])];
   if (t.images.length) kids.push(el('section', {class: 'card'}, [
     el('h2', {text: 'Your pictures'}),

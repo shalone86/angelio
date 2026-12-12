@@ -718,7 +718,7 @@ async function handle(req, res) {
     if (p === '/timing.js') return sendFile(req, res, path.join(ROOT, 'studio/timing.js'));
     if (p === '/thumb.js') return sendFile(req, res, path.join(ROOT, 'studio/thumb.js'));
     if (p === '/colors.js') return sendFile(req, res, path.join(ROOT, 'studio/colors.js'));
-    if (three().get(req, res, url)) return;
+    if (await three().get(req, res, url)) return;
     if (p === '/audio') {
       const section = url.searchParams.get('section');
       // (a 3D lesson's lines are named after its sections: small letters, numbers and dashes)

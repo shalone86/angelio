@@ -90,6 +90,51 @@ export function makeThree({lessonPath, audioFile, sendFile, json, readBody, http
       .replace('{{V_CORE}}', v('core.js')).replace('{{V_PLAYER}}', v('player.js')).replace('{{V_EXPORT}}', v('export.js'));
   }
 
+  /** A file a /three-file address points at (or null). */
+  function fileOf(id, rel) {
+    const dir = lessonPath(id);
+    if (/^(audio|tts|images)\/[\w.-]+$/.test(rel)) return path.join(dir, rel);
+    if (/^trim\/[a-z0-9-]+\.wav$/.test(rel)) return trimmed(id, path.basename(rel, '.wav'));
+    return null;
+  }
+
+  /**
+   * The click-along page as one file to keep or put on a website: the child plays along, with no studio buttons and no
+   * stand-in labels. Its scripts, voice and pictures are inside it; three.js and the fonts still come from the internet.
+   */
+  async function standalone(id) {
+    const {lesson} = build(id, {preview: false});
+    const MIME = {'.m4a': 'audio/mp4', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp'};
+    const tmp = path.join(distDir(id), `.click-along-${process.pid}.m4a`);
+    fs.mkdirSync(path.dirname(tmp), {recursive: true});
+    const inline = async (url) => {
+      const file = url && fileOf(id, new URL(url, 'http://x').searchParams.get('f') ?? '');
+      if (!file || !fs.existsSync(file)) return null;
+      let f = file;
+      // his recordings are WAVs: a small m4a instead
+      if (!MIME[path.extname(f).toLowerCase()]) { await run('ffmpeg', ['-y', '-v', 'error', '-i', file, '-c:a', 'aac', '-b:a', '96k', tmp]); f = tmp; }
+      return `data:${MIME[path.extname(f).toLowerCase()]};base64,${fs.readFileSync(f).toString('base64')}`;
+    };
+    try {
+      for (const s of lesson.sections) {
+        for (const t of [s, s.ask?.recap].filter(Boolean)) if (t.audio) { const d = await inline(t.audio); if (d) t.audio = d; else delete t.audio; }
+      }
+      for (const im of Object.values(lesson.images ?? {})) if (im?.file) { const d = await inline(im.file); if (d) im.file = d; else delete im.file; }
+    } finally { fs.rmSync(tmp, {force: true}); }
+    const js = (f) => `<script>\n${fs.readFileSync(path.join(THREE_DIR, f), 'utf8').replace(/<\/script/gi, '<\\/script')}\n</script>`;
+    const kits = kitNames(lesson).filter((k) => fs.existsSync(path.join(THREE_DIR, 'kits', `${k}.js`))).map((k) => js(`kits/${k}.js`)).join('\n');
+    const html = fs.readFileSync(path.join(THREE_DIR, 'page.html'), 'utf8')
+      .replace('{{TITLE}}', esc(lesson.title ?? ''))
+      .replace('{{MODE}}', 'app')
+      .replace('{{LESSON_JSON}}', () => JSON.stringify(lesson).replace(/</g, '\\u003c'))
+      .replace(/<script src="\/three\/core\.js[^"]*"><\/script>/, () => js('core.js'))
+      .replace('{{KITS}}', () => kits)
+      .replace(/<script src="\/three\/player\.js[^"]*"><\/script>/, () => js('player.js'))
+      .replace(/<script src="\/three\/export\.js[^"]*"><\/script>\n?/, '');
+    const name = String(lesson.slug || path.basename(lessonPath(id))).replace(/[^a-z0-9-]/gi, '') || 'lesson';
+    return {html, name: `${name}.html`};
+  }
+
   // ---------- the video: frames from the page, the sound as a WAV, made into lesson.mp4 by ffmpeg ----------
   let exp = null; // {id, ff, out, wav, frames, total, log, closed}
   const stop = () => { if (exp && exp.ff.exitCode === null) exp.ff.kill('SIGKILL'); exp = null; };
@@ -162,9 +207,15 @@ export function makeThree({lessonPath, audioFile, sendFile, json, readBody, http
   }
 
   /** GET routes for 3D lessons; true when handled. */
-  function get(req, res, url) {
+  async function get(req, res, url) {
     const p = url.pathname;
     const id = url.searchParams.get('id') ?? '';
+    if (p === '/three' && url.searchParams.get('download') === '1') {
+      const {html, name} = await standalone(id);
+      res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Disposition': `attachment; filename="${name}"`});
+      res.end(html);
+      return true;
+    }
     if (p === '/three') {
       const html = page(id, {exporting: url.searchParams.get('export') === '1'});
       res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'});
@@ -174,11 +225,7 @@ export function makeThree({lessonPath, audioFile, sendFile, json, readBody, http
     const m = /^\/three\/(core\.js|player\.js|export\.js|kits\/[a-z0-9-]+\.js)$/.exec(p);
     if (m) { sendFile(req, res, path.join(THREE_DIR, m[1])); return true; }
     if (p === '/three-file') {
-      const rel = url.searchParams.get('f') ?? '';
-      const dir = lessonPath(id);
-      let file = null;
-      if (/^(audio|tts|images)\/[\w.-]+$/.test(rel)) file = path.join(dir, rel);
-      else if (/^trim\/[a-z0-9-]+\.wav$/.test(rel)) file = trimmed(id, path.basename(rel, '.wav'));
+      const file = fileOf(id, url.searchParams.get('f') ?? '');
       if (!file) throw httpError(400, 'Bad file');
       sendFile(req, res, file);
       return true;

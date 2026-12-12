@@ -496,7 +496,7 @@
   const voiceReady = makeVoice().catch(() => null);
 
   // ───────── the clock ─────────
-  let t = 0, playing = false, waiting = null, waitStart = 0, mode = "play", cc = true, tags = true;
+  let t = 0, playing = false, waiting = null, waitStart = 0, mode = "play", cc = true, tags = !document.body.classList.contains("app");
   let answered = new Set(), wrongs = new Map(), firstTry = new Map(), note = null, hover = null, lastHits = [];
   let actx = null, src = null, at0 = 0, t0 = 0, perf0 = 0;
   const misses = [];
