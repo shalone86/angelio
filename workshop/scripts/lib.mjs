@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import YAML from 'yaml';
+import {isThree, threeSegments} from './three-lines.mjs';
 
 export const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 
@@ -22,6 +23,11 @@ export function loadLesson(dir) {
   const lesson = YAML.parse(fs.readFileSync(path.join(dir, 'lesson.yml'), 'utf8'));
   const course = YAML.parse(fs.readFileSync(path.join(dir, '..', 'course.yml'), 'utf8'));
   const clean = (t) => (t ?? '').trim().replace(/\s+/g, ' ');
+  // A 3D lesson (three/README.md): its lines are the sections; the poster from its own video is the thumbnail.
+  if (isThree(lesson)) {
+    lesson.sources ??= [];
+    return {lesson, course, segments: threeSegments(lesson), points: [], kids: false, pixelArt: false, three: true, id: `${course.slug}/${path.basename(dir)}`};
+  }
   // A slide he's still writing (made in the studio) may not have its quotation yet; the
   // quotation scene appears once it has one.
   // Slides he writes in the studio name their source in the slide itself (`quote.cite`, and

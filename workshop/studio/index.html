@@ -360,6 +360,7 @@ textarea.quote-edit{font-style:italic;border-left:4px solid var(--gold)}
 .quiz-edit{margin-top:14px;padding:10px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--paper)}
 .quiz-edit summary{cursor:pointer;font-weight:600;color:var(--muted)}
 .quiz-q{display:flex;flex-direction:column;gap:6px;padding:12px 0;border-bottom:1px dashed var(--rule)}
+.three-frame{display:block;width:100%;height:560px;border:0;border-radius:12px;background:#1b1229}
 .slide-tools{gap:8px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed var(--rule)}
 #new-lesson{margin-left:8px;padding:6px 12px;font-size:14px}
 .px-canvas.sk-canvas{image-rendering:auto;cursor:crosshair;background-color:#F8F5EE;background-image:linear-gradient(45deg,#EEE9DF 25%,transparent 25%,transparent 75%,#EEE9DF 75%),linear-gradient(45deg,#EEE9DF 25%,transparent 25%,transparent 75%,#EEE9DF 75%);background-size:24px 24px;background-position:0 0,12px 12px;aspect-ratio:auto;max-width:640px;height:auto}
@@ -483,7 +484,7 @@ const post = (path, data) => api(path, {method: 'POST', headers: {'Content-Type'
 
 const fmt = (s) => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 const wordCount = (t) => (t || '').trim().split(/\s+/).filter(Boolean).length;
-const sectionName = (s) => s.kind === 'intro' ? 'Intro' : s.kind === 'outro' ? 'Outro' : 'Point ' + s.index;
+const sectionName = (s) => s.kind === 'intro' ? 'Intro' : s.kind === 'outro' ? 'Outro' : s.kind === 'line' ? (s.heading || 'Line ' + s.index) : 'Point ' + s.index;
 const sections = () => (S.L ? S.L.sections : []);
 const sec = () => sections()[S.slide];
 const value = (s, field) => (S.drafts[s.key] && typeof S.drafts[s.key][field] === 'string') ? S.drafts[s.key][field] : (s[field] || '');
@@ -554,6 +555,8 @@ function renderHeader() {
   pick.replaceChildren(...active.map((l) => el('option', {value: l.id, selected: S.tab !== 'archive' && l.id === S.id, text: l.course + ' ' + l.number + ': ' + l.title + (isDone(l) ? ' (done)' : '')})),
     archived.length ? el('option', {value: '__archive', selected: S.tab === 'archive', text: 'Archive (' + archived.length + ' finished)…'}) : null);
   pick.disabled = !!(S.rec || S.busy);
+  // A 3D lesson has no Timing tab (its scenes are timed in lesson.yml): that tab plays it instead.
+  document.getElementById('tab-timing').textContent = S.L && S.L.three ? '3D preview' : 'Timing';
   for (const t of ['script', 'timing', 'pixels', 'songs', 'video']) {
     const b = document.getElementById('tab-' + t);
     b.setAttribute('aria-selected', S.tab === t);
@@ -640,7 +643,7 @@ function render() {
   else if (S.tab === 'new') kids.push(newLessonView());
   else if (S.tab === 'archive') kids.push(archiveView());
   else if (S.tab === 'songs') kids.push(songsView());
-  else if (S.L) kids.push(S.tab === 'script' ? scriptView() : S.tab === 'timing' ? timingView() : S.tab === 'pixels' ? pixelsView() : videoView());
+  else if (S.L) kids.push(S.tab === 'script' ? scriptView() : S.tab === 'timing' ? (S.L.three ? threeView() : timingView()) : S.tab === 'pixels' ? pixelsView() : videoView());
   view.replaceChildren(...kids);
   for (const t of view.querySelectorAll('textarea.read')) grow(t);
   watchListening();
@@ -771,6 +774,7 @@ function archiveView() {
 
 async function switchTab(tab) {
   if (S.tab === tab) return;
+  if (S.exporting) return;
   if (tab === 'home') S.plan = null; // the checklist, fresh each visit
   await saveAll();
   if (S.timing && S.timing.dirty() && !(await ask('You have timing changes that aren’t saved. Leave them?'))) return;
@@ -779,11 +783,11 @@ async function switchTab(tab) {
   if (S.songs) S.songs.pause();
   S.tab = tab; S.notice = null; store.set('tab', tab);
   stopPlayback();
-  if (tab === 'timing') { releaseMic(); S.timingRoot = null; }
+  if (tab === 'timing') { releaseMic(); S.timingRoot = null; S.threeFrame = null; }
   if (tab === 'pixels') { releaseMic(); S.pixelsRoot = null; }
   if (tab === 'home') releaseMic();
   if (tab === 'pico' || tab === 'songs') releaseMic();
-  if (tab === 'video') { releaseMic(); await refresh(); }
+  if (tab === 'video') { releaseMic(); S.exportOpen = false; await refresh(); }
   render();
 }
 
@@ -798,6 +802,81 @@ function timingView() {
   }
   return S.timingRoot;
 }
+
+// ---------- 3D preview (a 3D lesson's second tab; three/README.md) ----------
+
+// The lesson as kids see it, from what's saved. A redraw reloads the frame, so this tab redraws only when he asks.
+const threeVoiceLine = (v) => {
+  const beeps = v.old.length + v.none.length;
+  return v.yours === v.total ? 'Every line is in your voice.'
+    : [v.yours ? v.yours + ' in your voice' : '', v.computer ? v.computer + ' in the computer voice' : '', beeps ? beeps + ' with no voice yet (beeps)' : ''].filter(Boolean).join(' · ') + ', of ' + v.total + ' lines.';
+};
+function threeView() {
+  const L = S.L, t = L.three;
+  if (!S.threeFrame || S.threeFor !== S.id) {
+    S.threeFor = S.id;
+    S.threeFrame = el('iframe', {class: 'three-frame', src: '/three?id=' + enc(S.id) + '&v=' + Date.now(), title: '3D preview: ' + L.title, allow: 'autoplay; fullscreen'});
+  }
+  const standins = t.cast.filter((c) => c.standin);
+  const kids = [el('section', {class: 'card'}, [
+    S.threeFrame,
+    el('div', {class: 'row'}, [
+      el('span', {class: 'small muted', text: 'Click along like a kid would. It plays what’s saved: your recordings, the computer voice and your pictures.'}),
+      el('button', {class: 'btn', text: 'Start over', onclick: () => { S.threeFrame = null; render(); }}),
+    ]),
+    el('div', {class: 'small', text: 'Voice: ' + threeVoiceLine(t.voice)}),
+    standins.length ? el('div', {class: 'small muted', text: 'Grey stand-ins until you make them: ' + standins.map((c) => c.name).join(', ') + '.'}) : null,
+    t.notes.length ? el('details', {class: 'notes', open: true}, [el('summary', {text: 'To look at (' + t.notes.length + ')'}), el('ul', {}, t.notes.map((n) => el('li', {text: n})))]) : null,
+  ])];
+  if (t.images.length) kids.push(el('section', {class: 'card'}, [
+    el('h2', {text: 'Your pictures'}),
+    el('div', {class: 'muted', text: 'Until you add a picture, the lesson shows a “your picture” card in its place.'}),
+    el('ul', {class: 'list'}, t.images.map((im) => el('li', {}, [
+      el('span', {}, [el('span', {class: 'name', text: im.name}), im.credit ? el('div', {class: 'small muted', text: im.credit}) : null]),
+      el('span', {class: 'row'}, [el('span', {class: 'state', text: im.have ? 'Added' : 'Not yet'}), pictureButton(im)]),
+    ]))),
+  ]));
+  return el('div', {class: 'stack'}, kids);
+}
+
+function pictureButton(im) {
+  const input = el('input', {type: 'file', accept: 'image/*', hidden: true, onchange: async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    S.busy = 'Adding your picture…'; render();
+    try {
+      await api('/api/three/picture?id=' + enc(S.id) + '&name=' + enc(im.name), {method: 'POST', headers: {'Content-Type': 'application/octet-stream'}, body: f});
+      await refresh(); S.threeFrame = null;
+    } catch (err) { S.notice = {error: true, text: 'Couldn’t add the picture: ' + err.message}; }
+    S.busy = null; render();
+  }});
+  return el('span', {}, [input, el('button', {class: 'btn', text: im.have ? 'Change' : 'Add a picture', disabled: !!(S.rec || S.busy), onclick: () => input.click()})]);
+}
+
+// Messages from the 3D page: its height (so the frame fits) and, on the Video tab, how the video is coming along.
+window.addEventListener('message', async (e) => {
+  if (e.origin !== location.origin || !e.data || typeof e.data.three !== 'string') return;
+  const d = e.data;
+  const frame = [...document.querySelectorAll('iframe.three-frame')].find((f) => f.contentWindow === e.source);
+  if (!frame) return;
+  if (d.three === 'size' && Number.isFinite(d.h)) { frame.style.height = Math.min(2000, Math.max(300, Math.ceil(d.h))) + 'px'; return; }
+  if (frame !== S.exportFrame) return;
+  const msg = document.getElementById('exportmsg');
+  if (d.three === 'progress') {
+    if (!S.exporting) { S.exporting = true; S.busy = 'Making the video…'; renderHeader(); }
+    if (msg) msg.textContent = d.text || '';
+    const close = document.getElementById('exportclose');
+    if (close) close.disabled = true;
+  } else if (d.three === 'done' || d.three === 'error' || d.three === 'stopped') {
+    const was = S.exporting;
+    S.exporting = false; S.busy = null;
+    if (d.three === 'done') { S.exportOpen = false; S.exportFrame = null; await refresh(); render(); return; }
+    renderHeader();
+    const close = document.getElementById('exportclose');
+    if (close) close.disabled = false;
+    if (msg) msg.textContent = d.three === 'stopped' ? 'Stopped. Your old video is still there.' : (was ? 'The video couldn’t be made: ' : 'This lesson can’t play: ') + (d.message || '') + '. Tell Claude; this message helps.';
+  }
+});
 
 // ---------- a new lesson ----------
 
@@ -932,7 +1011,7 @@ function strip() {
     'aria-current': i === S.slide ? 'true' : 'false', disabled: !!(S.rec || S.busy),
     title: sectionName(s) + (s.audio ? ' · recorded ' + fmt(s.audio.seconds) : ' · not recorded'),
     onclick: () => goTo(i),
-  }, [s.kind === 'point' ? String(s.index) : sectionName(s), el('span', {class: 'mic' + (s.audio ? ' has' : ''), 'aria-label': s.audio ? 'recorded' : 'not recorded'}), S.drafts[s.key] ? el('span', {class: 'unsaved', text: '•', 'aria-label': 'unsaved changes'}) : null])));
+  }, [s.kind === 'point' || s.kind === 'line' ? String(s.index) : sectionName(s), el('span', {class: 'mic' + (s.audio ? ' has' : ''), 'aria-label': s.audio ? 'recorded' : 'not recorded'}), S.drafts[s.key] ? el('span', {class: 'unsaved', text: '•', 'aria-label': 'unsaved changes'}) : null])));
 }
 
 function modeSwitch() {
@@ -949,7 +1028,7 @@ function micPanel() {
       el('div', {class: 'row'}, [select, S.stream ? el('button', {class: 'btn', text: 'Turn off', disabled: !!S.rec, onclick: () => { releaseMic(); render(); }}) : el('button', {class: 'btn', text: 'Check microphone', onclick: () => ensureMic().then(render, micFailed)})]),
       S.stream ? el('div', {class: 'row'}, [el('div', {class: 'meter', 'data-meter': ''}, el('i')), el('span', {class: 'small muted', 'data-meterhint': '', text: 'Say a few words. The bar should move.'})]) : null,
       S.micError ? el('div', {class: 'small bad', text: S.micError}) : null,
-      camControls(),
+      S.L && S.L.three ? null : camControls(),
       el('div', {class: 'small muted', text: 'Tip: sit close to the microphone, in a quiet room with soft things around (curtains, a sofa). Read naturally; small slips are fine to keep.'}),
     ]),
   ]);
@@ -982,7 +1061,7 @@ function camPreview() {
 
 function slideEl(s) {
   const locked = !!(S.rec || S.busy);
-  const yours = s.kind !== 'point';
+  const yours = s.kind === 'intro' || s.kind === 'outro';
   const est = spokenWords(s) / 2.4;
   const kids = [el('div', {class: 'where'}, [
     el('span', {text: sectionName(s) + (yours ? ' · your words' : '')}),
@@ -1003,7 +1082,9 @@ function slideEl(s) {
     t.addEventListener('input', () => setDraft(s, field, t.value));
     kids.push(el('label', {for: id, text: label}), t);
   };
-  if (s.kind === 'point' && s.own) {
+  if (s.three) {
+    threeParts(s, kids, area, locked);
+  } else if (s.kind === 'point' && s.own) {
     // A slide he wrote here: each part in its own box, so the video and the post know what it is.
     line('heading', 'Section title (shown big when the slide starts)', 'e.g. It started in Antioch');
     area('lead', 'lead', 'What you say first');
@@ -1027,8 +1108,37 @@ function slideEl(s) {
   if (c) kids.push(checkEl(c));
   if (s.audio && s.heard && !S.rec && !S.busy) kids.push(heardEl(s));
   if (s.kind === 'point' && s.own) kids.push(quizEditor(s));
-  kids.push(slideTools(s));
+  if (!s.three) kids.push(slideTools(s));
   return el('article', {class: 'slide' + (yours ? ' yours' : '')}, kids);
+}
+
+// A 3D lesson's line: what the narrator says while the scene plays. Quotations stay word for word; a question's
+// answers can be reworded (the right one keeps its place). The last line says which voice the preview and video use.
+const VOICE_TEXT = {
+  yours: 'Your voice.',
+  'yours-listening': 'Your voice. Still listening back to it to time the words.',
+  computer: 'Computer voice for now. Record this line to use your voice.',
+  'computer-old': 'The computer voice was made for older words, so the preview beeps here. Record this line, or make the computer voice again (Video tab).',
+  none: 'No voice yet, so the preview beeps here. Record this line, or make the computer voice (Video tab).',
+};
+function threeParts(s, kids, area, locked) {
+  if (s.isQuote) {
+    kids.push(el('blockquote', {class: 'quote', text: s.text}), el('div', {class: 'cite'}, [s.cite ? s.cite + ' · ' : '', el('b', {text: 'read exactly'})]));
+  } else {
+    area('text', '', s.kind === 'intro' ? 'Your intro' : s.kind === 'outro' ? 'Your outro' : s.recap ? 'What you say in the recap at the end' : 'What you say');
+  }
+  if (s.choices && s.choices.length) {
+    const now = () => (S.drafts[s.key] && S.drafts[s.key].choices) || s.choices;
+    kids.push(el('label', {text: 'The answers kids pick from'}));
+    kids.push(el('div', {class: 'stack', style: 'gap:6px'}, now().map((c, k) => {
+      const t = el('input', {type: 'text', class: 'read-line', readonly: locked, 'aria-label': 'Answer ' + (k + 1), spellcheck: 'true'});
+      t.value = c;
+      t.addEventListener('input', () => { const list = [...now()]; list[k] = t.value; setDraft(s, 'choices', list); });
+      return el('div', {class: 'row', style: 'gap:8px;justify-content:flex-start'}, [t, k + 1 === s.answer ? el('span', {class: 'small ok', text: '✓ right answer'}) : null]);
+    })));
+  }
+  if (s.kind === 'intro' && !s.isQuote) kids.push(el('div', {class: 'small muted', text: 'Write the start of your intro before the last sentence.'}));
+  kids.push(el('div', {class: 'small ' + (s.voice === 'none' || s.voice === 'computer-old' ? 'bad' : 'muted'), text: VOICE_TEXT[s.voice] || ''}));
 }
 
 /**
@@ -1180,7 +1290,8 @@ function watchListening() {
   if (!S.L || !S.L.sections.some((x) => x.heard && x.heard.pending)) return;
   S.listenT = setTimeout(async () => {
     const typing = document.activeElement && document.activeElement.tagName === 'TEXTAREA';
-    if (!S.rec && !S.busy && !typing && !hasDrafts()) { await refresh(); render(); } else watchListening();
+    const preview = S.tab === 'timing' && S.L && S.L.three; // a redraw would start the 3D preview over
+    if (!S.rec && !S.busy && !typing && !hasDrafts() && !preview) { await refresh(); render(); } else watchListening();
   }, 3000);
 }
 
@@ -1188,7 +1299,7 @@ function setDraft(s, field, v) {
   const d = S.drafts[s.key] || (S.drafts[s.key] = {});
   d[field] = v;
   // Back to the saved text: nothing to save.
-  if (Object.keys(d).every((f) => d[f] === (s[f] || ''))) delete S.drafts[s.key];
+  if (Object.keys(d).every((f) => Array.isArray(d[f]) ? JSON.stringify(d[f]) === JSON.stringify(s[f] || []) : d[f] === (s[f] || ''))) delete S.drafts[s.key];
   delete S.checks[s.key];
   const bar = document.getElementById('savebar');
   if (bar) bar.hidden = !S.drafts[s.key];
@@ -1541,13 +1652,29 @@ function videoView() {
   const recCard = el('section', {class: 'card'}, [
     backupLine,
     el('h2', {text: 'Recordings'}),
-    el('div', {class: 'muted', text: recorded.length === secs.length ? 'All ' + secs.length + ' sections recorded · ' + fmt(voice) + ' of your voice.' : recorded.length + ' of ' + secs.length + ' sections recorded. The video is silent where there’s no recording.'}),
+    el('div', {class: 'muted', text: L.three ? threeVoiceLine(L.three.voice) : recorded.length === secs.length ? 'All ' + secs.length + ' sections recorded · ' + fmt(voice) + ' of your voice.' : recorded.length + ' of ' + secs.length + ' sections recorded. The video is silent where there’s no recording.'}),
     el('ul', {class: 'list'}, secs.map((s) => el('li', {}, [
       el('span', {class: 'name', text: sectionName(s) + (s.heading ? ': ' + s.heading : '')}),
       s.audio ? el('span', {class: 'row'}, [el('span', {class: 'state', text: fmt(s.audio.seconds)}), el('button', {class: 'btn', onclick: () => togglePlay(s)}, S.playing === s.key ? '❚❚' : '▶')])
-        : el('button', {class: 'btn', text: 'Record', onclick: () => { S.slide = secs.indexOf(s); switchTab('script'); }}),
+        : el('span', {class: 'row'}, [
+          L.three ? el('span', {class: 'state', text: s.voice === 'computer' ? 'computer voice' : 'beeps'}) : null,
+          el('button', {class: 'btn', text: 'Record', onclick: () => { S.slide = secs.indexOf(s); switchTab('script'); }}),
+        ]),
     ]))),
   ]);
+
+  // 3D lessons: the free computer voice for lines he hasn't recorded (scripts/three-voice.mjs).
+  const voicing = j && j.kind === 'voice' && j.running;
+  const needVoice = L.three ? L.three.voice.old.length + L.three.voice.none.length : 0;
+  const voiceCard = L.three ? el('section', {class: 'card'}, [
+    el('h2', {text: 'Computer voice'}),
+    el('div', {text: 'Lines you haven’t recorded can use a free computer voice, made on this Mac. Your recordings always win.'}),
+    el('div', {id: 'voicepanel'}, jobPanel('voice')),
+    voicing ? null : el('div', {class: 'row'}, [
+      el('span', {class: 'small muted', text: needVoice ? needVoice + (needVoice === 1 ? ' line needs it.' : ' lines need it.') : 'Every line has a voice.'}),
+      el('button', {class: 'btn' + (needVoice ? ' primary' : ''), text: 'Make the computer voice', disabled: !!(S.job && S.job.running) || !!S.exporting, onclick: makeVoice}),
+    ]),
+  ]) : null;
 
   const rendering = j && j.kind === 'render' && j.running;
   const vidKids = [el('h2', {text: 'Video'})];
@@ -1560,11 +1687,28 @@ function videoView() {
   } else if (!rendering) {
     vidKids.push(el('div', {class: 'muted', text: 'No video yet.'}));
   }
-  vidKids.push(el('div', {id: 'jobpanel'}, jobPanel('render')));
-  if (!rendering) vidKids.push(el('div', {class: 'row'}, [
-    el('span', {class: 'small muted', text: 'Takes about 3–5 minutes.'}),
-    el('button', {class: 'btn big' + (!L.video || L.video.stale ? ' primary' : ''), text: L.video ? 'Make the video again' : 'Make the video', disabled: !!(S.job && S.job.running), onclick: makeVideo}),
-  ]));
+  if (L.three && S.exportOpen) {
+    // The 3D page in its video mode draws the lesson frame by frame and sends it to the studio (three/export.js).
+    if (!S.exportFrame || S.exportFor !== S.id) {
+      S.exportFor = S.id;
+      S.exportFrame = el('iframe', {class: 'three-frame', src: '/three?id=' + enc(S.id) + '&export=1&v=' + Date.now(), title: 'Make the video: ' + L.title});
+    }
+    vidKids.push(S.exportFrame, el('div', {class: 'small', id: 'exportmsg', role: 'status'}), el('div', {class: 'row'}, [
+      el('span', {class: 'small muted', text: 'Press Make the video under the picture, then keep this tab open until it’s done.'}),
+      el('button', {class: 'btn', id: 'exportclose', text: 'Close', disabled: !!S.exporting, onclick: () => { S.exportOpen = false; S.exportFrame = null; render(); }}),
+    ]));
+  } else if (L.three) {
+    vidKids.push(el('div', {class: 'row'}, [
+      el('span', {class: 'small muted', text: 'It plays the lesson straight through once and records it.'}),
+      el('button', {class: 'btn big' + (!L.video || L.video.stale ? ' primary' : ''), text: L.video ? 'Make the video again' : 'Make the video', disabled: !!(S.job && S.job.running), onclick: () => { S.exportOpen = true; render(); }}),
+    ]));
+  } else {
+    vidKids.push(el('div', {id: 'jobpanel'}, jobPanel('render')));
+    if (!rendering) vidKids.push(el('div', {class: 'row'}, [
+      el('span', {class: 'small muted', text: 'Takes about 3–5 minutes.'}),
+      el('button', {class: 'btn big' + (!L.video || L.video.stale ? ' primary' : ''), text: L.video ? 'Make the video again' : 'Make the video', disabled: !!(S.job && S.job.running), onclick: makeVideo}),
+    ]));
+  }
 
   const publishing = j && j.kind === 'publish' && j.running;
   const ghostCard = el('section', {class: 'card'}, [
@@ -1574,11 +1718,11 @@ function videoView() {
     el('div', {id: 'ghostpanel'}, jobPanel('publish')),
     publishing ? null : el('div', {class: 'row'}, [
       el('span', {}),
-      el('button', {class: 'btn big primary', text: L.status === 'reviewed' ? 'Send to Angelio again' : 'Approve and send to Angelio', disabled: !L.video || !!(S.job && S.job.running), onclick: approve}),
+      el('button', {class: 'btn big primary', text: L.status === 'reviewed' ? 'Send to Angelio again' : 'Approve and send to Angelio', disabled: !L.video || !!(S.job && S.job.running) || !!S.exporting, onclick: approve}),
     ]),
     !L.video ? el('div', {class: 'small muted', text: 'Make the video first.'}) : null,
   ]);
-  return el('div', {class: 'stack'}, [recCard, el('section', {class: 'card'}, vidKids), L.kids ? thumbCard() : null, ghostCard].filter(Boolean));
+  return el('div', {class: 'stack'}, [recCard, voiceCard, el('section', {class: 'card'}, vidKids), L.kids ? thumbCard() : null, ghostCard].filter(Boolean));
 }
 
 // The kids thumbnail maker (studio/thumb.js), kept between redraws like the Timing tab.
@@ -1609,7 +1753,7 @@ function jobPanel(kind) {
       j.link ? el('a', {href: j.link, target: '_blank', rel: 'noopener', text: 'Watch it there'}) : null,
     ])];
   }
-  if (j.ok) return [el('div', {class: 'small ok', text: 'Video made in ' + mins + '.'})];
+  if (j.ok) return [el('div', {class: 'small ok', text: (kind === 'voice' ? 'Computer voice made in ' : 'Video made in ') + mins + '.'})];
   return [el('div', {class: 'notice error', role: 'alert'}, [friendlyError(j), el('details', {}, [el('summary', {class: 'small', text: 'Details for Claude'}), el('pre', {text: j.error || j.log})])])];
 }
 
@@ -1619,6 +1763,7 @@ function friendlyError(j) {
   if (/Quotation check failed/.test(e)) return 'A quotation doesn’t match its source, so nothing was sent. Ask Claude to fix it.';
   if (/Not publishing yet/.test(e)) return 'Not sent yet: ' + e.replace(/^Not publishing yet:\s*/, '').replace(/\n\s*- /g, '; ').replace(/^- /, '');
   if (j.kind === 'render') return 'The video couldn’t be made. Tell Claude; the details below help.';
+  if (j.kind === 'voice') return /kokoro/i.test(e) ? 'The computer voice isn’t set up on this Mac yet. Ask Claude to set it up.' : 'The computer voice couldn’t be made. Tell Claude; the details below help.';
   return 'Couldn’t send it to Angelio. Tell Claude; the details below help.';
 }
 
@@ -1628,10 +1773,16 @@ async function makeVideo() {
   render(); poll();
 }
 
+async function makeVoice() {
+  try { S.job = await post('/api/three/voice?id=' + enc(S.id)); }
+  catch (e) { S.notice = {error: true, text: e.message}; }
+  render(); poll();
+}
+
 async function approve() {
   const L = S.L;
   const warn = [];
-  if (L.sections.some((s) => !s.audio)) warn.push('Some sections have no recording, so the video is silent there.');
+  if (L.three ? L.sections.some((s) => s.voice === 'none' || s.voice === 'computer-old') : L.sections.some((s) => !s.audio)) warn.push(L.three ? 'Some lines have no voice yet, so the video beeps there.' : 'Some sections have no recording, so the video is silent there.');
   if (L.video && L.video.stale) warn.push('The video is older than your latest changes.');
   // Kids lessons: a reminder to pick the drawing for the kids-site thumbnail.
   if (L.kids && !L.kids.thumb) {
@@ -1655,14 +1806,14 @@ async function poll() {
   const wasRunning = S.job && S.job.running;
   S.job = j;
   if (j && j.running) S.pollT = setTimeout(poll, 1000);
-  if (S.tab !== 'video') return;
+  if (S.tab !== 'video' || S.exporting) return;
   if (wasRunning && j && !j.running) { await refresh(); render(); return; }
   // While a job runs, update only its panel so the video player isn't interrupted.
-  const panel = document.getElementById(j && j.kind === 'publish' ? 'ghostpanel' : 'jobpanel');
+  const panel = document.getElementById(j && j.kind === 'publish' ? 'ghostpanel' : j && j.kind === 'voice' ? 'voicepanel' : 'jobpanel');
   if (panel && j) panel.replaceChildren(...jobPanel(j.kind));
 }
 
-window.addEventListener('beforeunload', (e) => { if (hasDrafts() || S.rec || S.busy || (S.timing && S.timing.dirty()) || (S.pixels && S.pixels.dirty()) || (S.songs && S.songs.dirty())) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', (e) => { if (hasDrafts() || S.rec || S.busy || S.exporting || (S.timing && S.timing.dirty()) || (S.pixels && S.pixels.dirty()) || (S.songs && S.songs.dirty())) { e.preventDefault(); e.returnValue = ''; } });
 
 S.mode = store.get('mode') === 'take' ? 'take' : 'each';
 S.keepScript = store.get('keep') || {};

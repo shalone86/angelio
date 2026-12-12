@@ -26,6 +26,8 @@ import {colorVersion, copyPose, deleteSprite, listSprites, puppetBases, puppetCa
 import {addClosing, addSlide, newLesson, removeSlide} from '../scripts/slides.mjs';
 import {syncVoxels, listVoxels, voxelArt} from '../scripts/voxels.mjs';
 import {syncArt} from '../scripts/art-sync.mjs';
+import {isThree} from '../scripts/three-lines.mjs';
+import {makeThree} from './three.mjs';
 
 const PORT = Number(process.env.STUDIO_PORT) || 5178; // (the env settings are only for trying a second copy)
 const URL_BASE = `http://localhost:${PORT}`;
@@ -123,6 +125,8 @@ function voxelPlan(lesson, have = new Set(listVoxels().filter((v) => !v.removed)
 function detail(id) {
   const dir = lessonPath(id);
   const {lesson, course, segments, kids} = loadLesson(dir);
+  // A 3D lesson (three/README.md): its lines, their voices and the Preview tab's facts.
+  if (isThree(lesson)) return three().detail(id, {backup: backup.last, requests: openRequests(dir)});
   const sections = segments.map((s) => {
     const file = audioFile(dir, s.name);
     const audio = file ? {seconds: ffprobeDuration(file), at: mtime(file), ext: path.extname(file)} : null;
@@ -175,9 +179,11 @@ function listen(id, section, src, hint) {
 function heard(id, s, src) {
   if (!src || !WHISPER) return null;
   const words = cachedWords(src);
-  const parts = s.kind === 'point' ? {lead: s.quote.lead, quote: s.quote.text, text: s.explanation} : {text: s.text};
+  const parts = s.kind === 'point' ? {lead: s.quote.lead, quote: s.quote.text, text: s.explanation} : s.isQuote ? {quote: s.text} : {text: s.text};
   if (!words) { listen(id, s.name, src, s.text); return {pending: true}; }
-  return compare(parts, words);
+  const h = compare(parts, words);
+  // A 3D lesson's quotation line: only "read exactly" counts (there are no words of his to use instead).
+  return s.isQuote ? {...h, changed: false} : h;
 }
 
 // ---------- timing editor ----------
@@ -451,7 +457,7 @@ let job = null;
 const songVideo = (name) => { const f = path.join('dist', 'songs', name, `${name}.mp4`); const full = path.join(ROOT, f); return fs.existsSync(full) ? {file: f, at: Math.round(fs.statSync(full).mtimeMs), mb: Math.round(fs.statSync(full).size / 1e5) / 10} : null; };
 
 function startJob(kind, id, script) {
-  if (job?.running) throw httpError(409, `Still busy: ${job.kind === 'publish' ? 'sending to Angelio' : 'making a video'}`);
+  if (job?.running) throw httpError(409, `Still busy: ${job.kind === 'publish' ? 'sending to Angelio' : job.kind === 'voice' ? 'making the computer voice' : 'making a video'}`);
   job = {kind, id, running: true, ok: null, startedAt: Date.now(), endedAt: null, step: 'Starting…', progress: null, log: '', error: null, link: null};
   const current = job;
   const child = spawn(process.execPath, [path.join(ROOT, script), id], {cwd: ROOT, env: {...process.env, STUDIO: '1', FORCE_COLOR: '0'}});
@@ -470,6 +476,7 @@ function startJob(kind, id, script) {
     else current.step = kind === 'publish' ? 'Sent to Angelio: it\'s in Watch & Sing' : 'Done';
     // Sent to Angelio: back the lesson up right away.
     if (code === 0 && kind === 'publish') backupSoon(id, lessonPaths(id), `${id} (sent to Angelio)`, true);
+    if (code === 0 && kind === 'voice') backupSoon(id, lessonPaths(id), `${id} (computer voice)`);
   });
   return current;
 }
@@ -553,7 +560,11 @@ function errorMessage(log) {
 
 function httpError(status, message) { return Object.assign(new Error(message), {status}); }
 
-const TYPES = {'.js': 'text/javascript', '.mp3': 'audio/mpeg', '.png': 'image/png', '.html': 'text/html; charset=utf-8', '.wav': 'audio/wav', '.mp4': 'video/mp4', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.gif': 'image/gif'};
+// 3D lessons' page, files, video and pictures (studio/three.mjs), made on first use (its helpers are defined above and below).
+let threeApi = null;
+const three = () => (threeApi ??= makeThree({lessonPath, audioFile, sendFile, json, readBody, httpError, distDir, heard}));
+
+const TYPES = {'.m4a': 'audio/mp4', '.json': 'application/json', '.js': 'text/javascript', '.mp3': 'audio/mpeg', '.png': 'image/png', '.html': 'text/html; charset=utf-8', '.wav': 'audio/wav', '.mp4': 'video/mp4', '.jpg': 'image/jpeg', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.gif': 'image/gif'};
 
 /** Serve a file with Range support (Safari needs it to play audio and video). */
 function sendFile(req, res, file) {
@@ -707,9 +718,11 @@ async function handle(req, res) {
     if (p === '/timing.js') return sendFile(req, res, path.join(ROOT, 'studio/timing.js'));
     if (p === '/thumb.js') return sendFile(req, res, path.join(ROOT, 'studio/thumb.js'));
     if (p === '/colors.js') return sendFile(req, res, path.join(ROOT, 'studio/colors.js'));
+    if (three().get(req, res, url)) return;
     if (p === '/audio') {
       const section = url.searchParams.get('section');
-      if (!/^(intro|outro|point-\d+)$/.test(section ?? '')) throw httpError(400, 'Bad section');
+      // (a 3D lesson's lines are named after its sections: small letters, numbers and dashes)
+      if (!/^(intro|outro|point-\d+|[a-z0-9][a-z0-9-]*)$/.test(section ?? '')) throw httpError(400, 'Bad section');
       return sendFile(req, res, audioFile(lessonPath(id), section) ?? '');
     }
     if (p === '/video') {
@@ -721,7 +734,13 @@ async function handle(req, res) {
 
   if (req.method === 'POST') {
     // Anything that changes a lesson or a drawing: back it up a few minutes after the last change.
-    if (id && /^\/api\/(save|use-spoken|quiz|slide|timing|scene|audio|take|ask|images\/import)$/.test(p)) backupSoon(id, lessonPaths(id), id);
+    if (id && /^\/api\/(save|use-spoken|quiz|slide|timing|scene|audio|take|ask|images\/import|three\/picture)$/.test(p)) backupSoon(id, lessonPaths(id), id);
+    if (await three().post(req, res, url)) return;
+    if (p === '/api/three/voice') {
+      // The computer voice for a 3D lesson's lines that have no recording (three/voice.py, Kokoro on this Mac).
+      lessonPath(id);
+      return json(res, 200, startJob('voice', id, 'scripts/three-voice.mjs'));
+    }
     if (/^\/api\/sprite(\/delete|\/favorite)?$/.test(p)) backupSoon('sprites', ['sprites'], 'drawings');
     // Music videos: the song file, its slides, the sound and MIDI he picks, and making the video.
     if (/^\/api\/song(\/new|\/file)?$/.test(p)) backupSoon('songs', ['songs'], 'songs');
@@ -757,6 +776,7 @@ async function handle(req, res) {
       const edit = {section: body.section};
       if (typeof body.text === 'string') edit.text = body.text;
       if (typeof body.lead === 'string') edit.lead = body.lead;
+      if (Array.isArray(body.choices)) edit.choices = body.choices.map(String); // a 3D lesson's question
       // His own slides: the title, quotation and source too (a lesson's checked quotations stay locked).
       const own = loadLesson(dir).segments.find((x) => x.name === body.section)?.own;
       if (own) for (const k of ['heading', 'quote', 'cite', 'link', 'highlight']) if (typeof body[k] === 'string') edit[k] = body[k];
@@ -837,6 +857,7 @@ async function handle(req, res) {
       // Add a blank slide after this one, add the closing slide, or remove a slide.
       const dir = lessonPath(id);
       const {op, section} = await readJson(req);
+      if (loadLesson(dir).three) throw httpError(400, 'A 3D lesson\'s sections are changed in lesson.yml (ask Claude).');
       let slide;
       try {
         if (op === 'add') slide = addSlide(dir, section);
@@ -993,7 +1014,7 @@ async function handle(req, res) {
       return json(res, 200, {lesson: detail(id)});
     }
     if (p === '/api/render') {
-      lessonPath(id);
+      if (loadLesson(lessonPath(id)).three) throw httpError(400, 'A 3D lesson makes its video on the Video & approval tab.');
       return json(res, 200, startJob('render', id, 'scripts/render.mjs'));
     }
     if (p === '/api/publish') {

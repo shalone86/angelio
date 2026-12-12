@@ -1,0 +1,161 @@
+// 3D lessons in the Lesson Studio (three/README.md): the lesson the 3D player plays, made from lesson.yml and the
+// voice for each line. His recording wins; then the computer voice (tts/, made by three/voice.py on his Mac) while
+// its words still match the line; else the player beeps where the voice goes. Pure where it can be (tested).
+import fs from 'node:fs';
+import path from 'node:path';
+import YAML from 'yaml';
+import {clean, threeLines} from './three-lines.mjs';
+import {key, lcs} from './voice.mjs';
+
+const r3 = (x) => Math.round(x * 1000) / 1000;
+
+/** Made-up word timings for a line with no voice yet (the same rule as the 3D samples' make_data.py). */
+export function fakeWords(text, rate = 1) {
+  let t = 0.35;
+  const words = [];
+  for (const w of String(text).split(/\s+/).filter(Boolean)) {
+    const dur = (0.16 + 0.045 * w.replace(/[^\w']/g, '').length) / rate;
+    words.push([r3(t), r3(t + dur * 0.92), w]);
+    t += dur + (/[,;]$/.test(w) ? 0.28 : /[.!?]$/.test(w) ? 0.5 : 0);
+  }
+  return words;
+}
+
+/** Made-up timings spread over a recording's length (while Whisper is still listening to it). */
+export function stretchWords(words, seconds) {
+  const end = words.length ? words[words.length - 1][1] : 0;
+  if (!end || !(seconds > 0.5)) return words;
+  const k = (seconds - 0.15) / end;
+  return words.map(([a, b, w]) => [r3(a * k), r3(b * k), w]);
+}
+
+/**
+ * The script's words with the times he said them (Whisper's words, [{w, start, end}]): words he said differently or
+ * skipped share the time around them. Cues pinned to a word of the script keep working after any take.
+ */
+export function alignWords(text, said) {
+  const script = String(text).split(/\s+/).filter(Boolean);
+  if (!script.length) return [];
+  if (!said?.length) return fakeWords(text);
+  const a = script.map((t, i) => ({k: key(t) || `\u0000${i}`}));
+  const b = said.map((x, j) => ({k: key(x.w) || `\u0001${j}`}));
+  const times = new Array(script.length).fill(null);
+  for (const [i, j] of lcs(a, b)) times[i] = [said[j].start, said[j].end];
+  for (let i = 0; i < script.length;) {
+    if (times[i]) { i++; continue; }
+    let j = i;
+    while (j < script.length && !times[j]) j++;
+    const from = i ? times[i - 1][1] : Math.min(said[0].start, j < script.length ? times[j][0] : Infinity);
+    const to = j < script.length ? times[j][0] : Math.max(said[said.length - 1].end, from);
+    const weights = script.slice(i, j).map((w) => w.replace(/[^\w']/g, '').length + 1);
+    const total = weights.reduce((x, y) => x + y, 0);
+    const span = Math.max(to - from, 0);
+    let t = from;
+    for (let k = i; k < j; k++) {
+      const d = span * weights[k - i] / total;
+      times[k] = [t, t + d * 0.92];
+      t += d;
+    }
+    i = j;
+  }
+  return script.map((w, i) => [r3(times[i][0]), r3(Math.max(times[i][1], times[i][0])), w]);
+}
+
+// The 3D player's own rule for "at: <words>" (three/core.js findAt), so a cue whose words left the line is caught here.
+const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim();
+export function findAt(phrase, words) {
+  const want = norm(phrase).split(' ').filter(Boolean);
+  const got = words.map((w) => norm(w[2]));
+  for (let i = 0; want.length && i + want.length <= got.length; i++) if (want.every((w, j) => got[i + j] === w)) return words[i][0];
+  return null;
+}
+
+/** A cue pinned to words the line no longer has moves to the line's start (and says so), instead of stopping the lesson. */
+export function fixCues(cues, words, where) {
+  const notes = [];
+  for (const cue of [].concat(cues ?? [])) {
+    const at = cue?.at;
+    if (typeof at !== 'string' || at === 'start' || at === 'end') continue;
+    if (findAt(at, words) == null) { notes.push(`${where}: the picture change at “${at}” now happens when the line starts, because the line doesn't have those words any more.`); cue.at = 0; }
+  }
+  return notes;
+}
+
+/** The computer voice (tts/voice.json, written by three/voice.py): {speaker, lines: {<name>: {text, words, dur}}}. */
+export function readTts(dir) {
+  const f = path.join(dir, 'tts', 'voice.json');
+  try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return {lines: {}}; }
+}
+
+/** Quotes matched word for word by the 3D samples' check (sources-checked.json), keyed like check_sources.py. */
+const quoteKey = (from, text) => `${from}: ${String(text).normalize('NFKD').toLowerCase().replace(/[‘’]/g, "'").replace(/[^a-z0-9']+/g, ' ').replace(/\s+/g, ' ').trim()}`;
+
+/**
+ * The lesson the 3D player plays (its `words` and `audio` filled in), what voice each line has, and notes for him.
+ * deps (the server's, or a test's):
+ *   recording(name) → null | {url, words|null (Whisper's, relative to url's sound), seconds}
+ *   ttsUrl(name) → the computer voice's file for a line, or null
+ *   fileUrl(rel) → a lesson file's address (images/…), or null if it isn't there
+ */
+export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} = {}) {
+  const L = structuredClone(lesson);
+  const lines = threeLines(L);
+  const voices = [];
+  const notes = [];
+  for (const line of lines) {
+    const sec = L.sections[line.sec];
+    const tgt = line.recap ? sec.ask.recap : sec;
+    const rate = line.quote ? 0.9 : 1;
+    const mine = deps.recording(line.name);
+    const t = tts?.lines?.[line.name];
+    const ttsFile = t ? deps.ttsUrl(line.name) : null;
+    let words, audio = null, voice;
+    if (mine) {
+      audio = mine.url;
+      words = mine.words ? alignWords(line.text, mine.words) : stretchWords(fakeWords(line.text, rate), mine.seconds);
+      voice = mine.words ? 'yours' : 'yours-listening';
+    } else if (t && ttsFile && clean(t.text) === line.text && Array.isArray(t.words)) {
+      audio = ttsFile; words = t.words; voice = 'computer';
+    } else {
+      words = fakeWords(line.text, rate); voice = t ? 'computer-old' : 'none';
+    }
+    tgt.words = words;
+    if (audio) tgt.audio = audio; else delete tgt.audio;
+    delete tgt.dur;
+    voices.push({name: line.name, voice});
+    notes.push(...fixCues(tgt.cues, words, line.title));
+  }
+  // A section with no voice ("hold:" only) keeps its cues at 0 or numbers; nothing to fix there.
+  for (const im of Object.values(L.images ?? {})) {
+    const url = im?.file ? deps.fileUrl(im.file) : null;
+    if (url) im.file = url; else if (im) delete im.file;
+  }
+  for (const c of [].concat(L.claims ?? [])) for (const q of [].concat(c?.quotes ?? [])) q.checked = checked[quoteKey(q.from, q.text)]?.checked ?? null;
+  // The little mark on the preview says what's still a stand-in; the video he makes has none.
+  const standins = Object.values(L.stage?.cast ?? {}).some((p) => p?.standin);
+  const n = (v) => voices.filter((x) => x.voice === v).length;
+  const left = [n('computer') ? 'computer voice' : '', n('none') + n('computer-old') ? 'beeps for the voice' : '', standins ? 'stand-in people' : ''].filter(Boolean);
+  L.badge = preview && left.length ? left.join(' · ').replace(/^./, (c) => c.toUpperCase()) : '';
+  L.badgeInVideo = false;
+  delete L.sample;
+  return {lesson: L, voices, notes};
+}
+
+/** The voice each line has, for the studio page (counts and the lines that need something). */
+export function voiceSummary(voices, lines) {
+  const by = (v) => voices.filter((x) => x.voice === v).map((x) => lines.find((l) => l.name === x.name)?.title ?? x.name);
+  return {yours: by('yours').length + by('yours-listening').length, computer: by('computer').length, old: by('computer-old'), none: by('none'), total: voices.length};
+}
+
+/** sources-checked.json next to lesson.yml (the 3D samples' record of quotes matched word for word), or {}. */
+export function readChecked(dir) {
+  try { return JSON.parse(fs.readFileSync(path.join(dir, 'sources-checked.json'), 'utf8')); } catch { return {}; }
+}
+
+/** The kit scripts a lesson needs (three/kits/<name>.js): `kits:` in lesson.yml. */
+export function kitNames(lesson) {
+  return [].concat(lesson.kits ?? []).map(String).filter((k) => /^[a-z0-9-]+$/.test(k));
+}
+
+/** Parse lesson.yml (for the 3D page and tests). */
+export const readLessonYml = (dir) => YAML.parse(fs.readFileSync(path.join(dir, 'lesson.yml'), 'utf8'));

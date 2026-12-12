@@ -1,4 +1,4 @@
-# The workshop (the Lesson Studio, on her Mac). Not part of the website.
+# The workshop (the Lesson Studio, on his Mac). Not part of the website.
 node_modules
 dist/
 video/public/*/
@@ -19,3 +19,6 @@ songs/*/song.m4a
 songs/*/song.aif
 songs/*/song.aiff
 songs/*/song.mid
+# the computer voice's model files (three/README.md), about 115 MB
+three/models/
+__pycache__/
