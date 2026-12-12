@@ -115,7 +115,7 @@
     ring(c, x, y, 70 - 36 * smooth(k), Math.sin(Math.min(k, 0.999) * Math.PI) ** 0.5);
   }
   // small drawn icons for cards: a candle in the wreath's colours
-  const ICONS = { ...(globalThis.LessonIcons || {}), ...(LessonCore.icons || {}),
+  const ICONS = { ...(globalThis.LessonIcons || {}), ...(globalThis.LessonKitIcons || {}), ...(LessonCore.icons || {}),
     "candle-violet": (c, x, y, s) => candle(c, x, y, s, "#7b4fc9", "#5a3596"),
     "candle-rose": (c, x, y, s) => candle(c, x, y, s, "#e58fb5", "#c0668f"),
   };
@@ -207,6 +207,18 @@
     if (recapOn) {                                                     // a soft dim behind the recap
       c.fillStyle = `rgba(18,10,30,${0.32 * smooth((t - TL.recapAt) / 0.6) * (1 - smooth((t - TL.duration + 1.2) / 0.8))})`; c.fillRect(0, 0, W, H);
     }
+    // stand-in tags above the stand-ins' heads (on screen only)
+    if (o.tags && !recapOn) for (const [name, a] of Object.entries(stage.cast)) {
+      if (!a.standIn || !o.stageRef.cast[name].group.visible) continue;
+      const p = project(cam, o.stageRef.anchor(name), W, H);
+      if (!p.ok) continue;
+      const label = `Stand-in for ${LESSON.stage.cast[name].body}-poses.vox`;
+      c.font = `800 15px ${FONT_T}`;
+      const tw = c.measureText(label).width + 22, x = clamp(p.x - tw / 2, 8, W - tw - 8), y = clamp(p.y - 42, 8, H - 40);
+      c.fillStyle = "rgba(30,20,48,0.78)"; rr(c, x, y, tw, 28, 14); c.fill();
+      c.fillStyle = "#e9dcff"; c.fillText(label, x + 11, y + 19);
+    }
+
     // title card
     const kt = cardK(st, t, "title");
     if (kt > 0) {
@@ -234,7 +246,7 @@
     }
     // quote card: the words light up as they are read
     const kq = cardK(st, t, "quote");
-    const qs = TL.sections.find((s) => s.quote);
+    const qc = st.card && (st.card.kind ? st.card : st.card.was), qs = (qc && TL.sections.find((s) => s.quote && s.id === qc.from)) || TL.sections.find((s) => s.quote);
     if (kq > 0 && qs) {
       c.globalAlpha = kq;
       c.font = `700 30px ${FONT_T}`;
@@ -260,18 +272,6 @@
       c.fillText(qs.quote.cite, px + pw - 30, py + ph - 24); c.textAlign = "left";
       c.globalAlpha = 1;
     }
-    // stand-in tags above the stand-ins' heads (on screen only)
-    if (o.tags && !recapOn) for (const [name, a] of Object.entries(stage.cast)) {
-      if (!a.standIn || !o.stageRef.cast[name].group.visible) continue;
-      const p = project(cam, o.stageRef.anchor(name), W, H);
-      if (!p.ok) continue;
-      const label = `Stand-in for ${LESSON.stage.cast[name].body}-poses.vox`;
-      c.font = `800 15px ${FONT_T}`;
-      const tw = c.measureText(label).width + 22, x = clamp(p.x - tw / 2, 8, W - tw - 8), y = clamp(p.y - 42, 8, H - 40);
-      c.fillStyle = "rgba(30,20,48,0.78)"; rr(c, x, y, tw, 28, 14); c.fill();
-      c.fillStyle = "#e9dcff"; c.fillText(label, x + 11, y + 19);
-    }
-
     const a = st.ask;
     // ── tap: a ring where to tap, the tap itself, sparkles after
     if (a && a.kind === "tap") {
