@@ -196,3 +196,40 @@ export function ringBell(g) {
 
 /** Stars: two for steady good answers, three for quick, right and in a row. Tuned in the tests. */
 export const starsFor = (g) => (g.score >= g.stage.star3 ? 3 : g.score >= g.stage.star2 ? 2 : 1);
+
+// ── TOGETHER (two players on one device, kit/together.js) ──
+// Two gates side by side: Blue keeps the left gate, Red the right one. Each gate is a whole game of its own (its own line of visitors
+// and animals, its own brothers walking out, its own combo and its own porter), run by the same clock. One shared score. The round ends
+// at the bell for both; the endless feast day ends when either gate's line gets too long. Tuned with pretend porters in test/together.test.js:
+//  every / patience: each gate is a little calmer than a solo round (two kids, each with their own half of the screen)
+//  stars: the two gates' scores added up; 3 stars needs `stars` times what ONE solo porter needs (so each of the pair needs about half of a
+//  solo score: a careful pair that slips now and then gets 3, a sloppy one 2). The endless day asks `endlessStar3` for 3 stars.
+export const TOGETHER = { every: 1.1, patience: 1.15, stars: 0.8, endlessStar3: 2600 };
+export const SIDES = ["blue", "red"];
+
+/** A round for two: {blue, red} are each a whole `newGame` (porters: {blue, red}, each their own porter's rules). */
+export function newDuo({ seed = 1, stage = STAGES[0], length, porters = {} } = {}) {
+  const lane = { ...stage, every: stage.every.map((x) => x * TOGETHER.every), patience: stage.patience * TOGETHER.patience, ...(stage.floor ? { floor: stage.floor * TOGETHER.every } : {}) };
+  const two = { ...stage, star2: Math.round(stage.star2 * TOGETHER.stars), star3: stage.endless ? TOGETHER.endlessStar3 : Math.round(stage.star3 * TOGETHER.stars) };
+  return { duo: true, t: 0, length: length ?? stage.length, stage: two, over: false, endReason: null,
+    lanes: { blue: newGame({ seed, stage: lane, length, porter: porters.blue ?? {} }), red: newGame({ seed: (seed ^ 0x5bd1e995) >>> 0, stage: lane, length, porter: porters.red ?? {} }) } };
+}
+/** Move both gates on. Events are the gates' own, each with its `side`; one `end` for the round. */
+export function tickDuo(d, dt) {
+  const ev = [];
+  if (d.over) return ev;
+  for (const side of SIDES) for (const e of tick(d.lanes[side], dt)) if (e.type !== "end") ev.push({ ...e, side });
+  d.t = d.lanes.blue.t;
+  const done = SIDES.find((s) => d.lanes[s].over);
+  if (done) {
+    d.over = true; d.endReason = d.lanes[done].endReason;
+    for (const s of SIDES) d.lanes[s].over = true;
+    ev.push({ type: "end", reason: d.endReason, side: d.endReason === "line" ? done : undefined });
+  }
+  return ev;
+}
+/** The shared score. */
+export const duoScore = (d) => Math.round(d.lanes.blue.score + d.lanes.red.score);
+/** What each side did: the visitors they answered right. */
+export const duoTally = (d) => ({ blue: d.lanes.blue.right, red: d.lanes.red.right });
+export const starsForDuo = (d) => { const s = duoScore(d); return s >= d.stage.star3 ? 3 : s >= d.stage.star2 ? 2 : 1; };

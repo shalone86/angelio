@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { STAGES } from "../public/js/stages.js";
-import { newGame, tick, tapCandle, tapBigCandle, tapLamp, swipe, starsFor, taperOf, sideOfRack, sideOfCandle, chainBonus } from "../public/js/game.js";
+import { newGame, tick, tapCandle, tapBigCandle, tapLamp, swipe, starsFor, taperOf, sideOfRack, sideOfCandle, chainBonus, TOGETHER } from "../public/js/game.js";
 import { PLAYERS, sideOfX, newTally, addTally, tallyTotal, togetherSummary, armTogether, takeTogether } from "../public/js/kit/together.js";
 
 const stageById = (id) => STAGES.find((s) => s.id === id);
@@ -63,7 +63,8 @@ test("each player has a taper; the big candle lights both", () => {
 
 test("with two players it is a bit busier, and the stars scale with it", () => {
   const solo = newGame({ seed: 5, stage: stageById("sunday") }), two = newGame({ seed: 5, stage: stageById("sunday"), players: 2 });
-  assert.ok(two.stage.burn > solo.stage.burn && two.stage.maxPeople > solo.stage.maxPeople && two.stage.star2 > solo.stage.star2);
+  assert.ok(two.stage.burn > solo.stage.burn && two.stage.maxPeople > solo.stage.maxPeople);
+  assert.equal(two.stage.star3, Math.round(solo.stage.star3 * TOGETHER.stars), "3 stars for two: a fraction of solo's (it was 1.7 times)");
   for (let i = 0; i < 100; i++) { tick(solo, 0.1); tick(two, 0.1); }
   assert.ok(two.candles.filter((c) => c.active).length >= solo.candles.filter((c) => c.active).length);
   // never tapping still gets one star; two kids tapping a lot get 3 stars, one kid alone doesn't coast through
@@ -115,4 +116,45 @@ test("the other side's taps do nothing, quietly: no 'your friend's' message in t
   const app = readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
   assert.ok(!/friend/i.test(app));
   assert.ok(/r\.type === "other-side"\) return false/.test(app));
+});
+
+// ── his playtest (Dec 2026): 3 stars was too hard for two; the end screen shows the score; Play together again; every stage in the setup ──
+import { readFileSync } from "node:fs";
+function pair(every, stage, seed = 7) { // two pretend kids: each taps every `every` s (lamp and taper when they need it, else a candle on their own side)
+  const g = newGame({ seed, stage, players: 2 }); let wait = 0;
+  while (!g.over && g.t < 2000) {
+    tick(g, 0.1); wait -= 0.1;
+    if (wait > 0) continue;
+    wait = every;
+    for (const p of ["blue", "red"]) {
+      if (g.stage.taper && taperOf(g, p) <= 0) { tapBigCandle(g); continue; }
+      if (g.lampOut || g.lamp < 0.3) { tapLamp(g); continue; }
+      const c = g.candles.find((c) => c.active && (!c.lit || c.life < 0.25) && sideOfRack(c.rack) === p && !g.people.some((q) => g.t >= q.at && q.rack === c.rack && (c.slot === q.slot || c.slot === q.slot + 1)));
+      if (c) tapCandle(g, c.id, p);
+    }
+  }
+  return g;
+}
+test("two players: 3 stars within reach of a pair (about one tap every 1.6 s each); a slower pair still gets 2; never tapping 1", () => {
+  const seeds = [1, 2, 3, 7, 42, 11, 13];
+  for (const stage of STAGES) {
+    const solo = newGame({ seed: 1, stage }), duo = newGame({ seed: 1, stage, players: 2 });
+    assert.ok(duo.stage.star3 < solo.stage.star3 + 1 && duo.stage.star3 === Math.round(solo.stage.star3 * TOGETHER.stars), `${stage.id}: ${duo.stage.star3} vs solo ${solo.stage.star3}`);
+    const three = seeds.filter((sd) => starsFor(pair(1.6, stage, sd)) === 3).length, slow = seeds.filter((sd) => starsFor(pair(2.5, stage, sd)) >= 2).length;
+    assert.ok(three >= 6, `${stage.id}: a pair tapping every 1.6 s gets 3 stars on ${three} of 7`);
+    assert.equal(slow, 7, `${stage.id}: a pair at 2.5 s gets at least 2 stars`);
+    assert.equal(starsFor(pair(1e9, stage)), 1, `${stage.id}: idle`);
+  }
+});
+test("the setup offers every church and the night chapel; the end screen shows the shared score and Play together again", () => {
+  const src = readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
+  assert.match(src, /stageChoices\(STAGES/); assert.match(src, /addPlayTogetherAgain\(app/); assert.match(src, /score: g\.score, stars/);
+});
+test("the opening is lively: each side has candles to light from the first seconds", () => {
+  for (const stage of STAGES) {
+    const g = newGame({ seed: 3, stage, players: 2 });
+    for (let i = 0; i < 20; i++) tick(g, 0.1);
+    const side = (s) => g.candles.filter((c) => c.active && sideOfRack(c.rack) === s).length;
+    assert.ok(side("blue") >= 3 && side("red") >= 3, `${stage.id}: blue ${side("blue")}, red ${side("red")} candles to light after 2 s`);
+  }
 });

@@ -53,7 +53,11 @@ export const GEESE_LINES = ["Geese on the road! Shoo every one!", "Here come the
 export const GEESE_DONE = ["All the geese are shooed! Well done!", "The whole flock is gone! Hooray!", "Not one goose left on the road!", "Honk honk, goodbye geese!"];
 
 // ── Two players (Play together): Blue works the left half of the road, Red the right half ──
-export const TOGETHER = { gap: 0.72, extraCandles: 2, stars: 1.6, mid: 2.5, wide: 12, overlap: 3 };
+// Stars for two (2 stars, 3 stars) by stage, tuned with pretend pairs in test/together.test.js (it was solo's x1.6: too hard): a pair where each
+// runner sends the crew to a hazard about every 2.5 s gets 3 stars on most roads, and every 5 s gets 2. (The two runners standing still already
+// fix what is close to them and score a few hundred to 1800 on the longer roads, so 2 stars start just above that: an idle pair gets 1.)
+export const TOGETHER_STARS = { town: [700, 1300], market: [1250, 1700], river: [1900, 2100], night: [400, 900], endless: [1350, 2200] };
+export const TOGETHER = { gap: 0.72, extraCandles: 2, stars: 0.7, mid: 2.5, wide: 12, overlap: 3 };
 /** Whose hazard is this? By its x on the road: left of the middle is Blue's, right of it Red's. A hazard in the middle of the road
  * (or a big one that spans it: the river, the band, a wide puddle) is for both. A goose belongs to whichever side it is on right now. */
 export function sideOfOb(o) {
@@ -102,7 +106,8 @@ export function newGame(stage, { crewId = "sacristan", rng = Math.random, player
   let candles = who.perk === "candle" ? 6 : 5;
   if (two) { // a busier road for two: more candles to share, and the stars asked for are a bit higher
     candles = Math.min(MAX_CANDLES, candles + TOGETHER.extraCandles);
-    stage = { ...stage, star2: Math.round(stage.star2 * TOGETHER.stars), star3: Math.round(stage.star3 * TOGETHER.stars) };
+    const [s2, s3] = TOGETHER_STARS[stage.id] ?? [Math.round(stage.star2 * TOGETHER.stars), Math.round(stage.star3 * TOGETHER.stars)];
+    stage = { ...stage, star2: s2, star3: s3 };
   }
   const runners = two ? [newRunner(-14, "blue"), newRunner(14, "red")] : [newRunner(0)];
 

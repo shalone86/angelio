@@ -12,7 +12,7 @@ import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
 import { honk } from "./honk.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { registerGamepadHandler } from "./kit/gamepad.js";
-import { sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml } from "./kit/together.js";
+import { sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, addPlayTogetherAgain } from "./kit/together.js";
 import { STAGES, stageById, isOpen, togetherSetupFor } from "./stages.js";
 import { CREW, crewById, crewOpen } from "./crew.js";
 import {
@@ -38,6 +38,7 @@ const progressId = (st) => st.progress ?? `procession-${st.id}`;
 const bestKey = (st) => (st.id === "town" ? "best" : `best-${st.id}`);
 const starsOf = (st) => S.progress(progressId(st)).stars;
 const starsById = (id) => starsOf(stageById(id));
+let pairCrew = null; // the crew picked on the "Play together" sheet (kept for "Play together again")
 const myCrew = () => { const c = crewById(S.settings().crew); return crewOpen(c, starsById) ? c : CREW[0]; };
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 
@@ -102,9 +103,14 @@ function viewHome(menu = false) {
   // "Play together": a small chip, a short setup, then one procession for two (the next one starts solo again)
   wireTogetherChip(app, () => {
     const open = STAGES.filter((st, i) => isOpen(i, starsOf));
-    const { choices, chosen } = togetherSetupFor(open, S.settings().lastStage);
+    const { choices: openChoices, chosen } = togetherSetupFor(open, S.settings().lastStage);
+    // every stage, Endless too (the locked ones show what opens them), and the advance crew (both runners share the pick: its perk helps the whole procession)
+    const choices = STAGES.map((st, i) => openChoices.find((c) => c.id === st.id)
+      ?? { id: st.id, label: `${st.icon} ${st.endless ? "Endless" : st.name}`, locked: `Get two stars in ${(st.after ? stageById(st.after) : STAGES[i - 1]).name} to open ${st.name}.` });
     openTogetherSetup({ choices, chosen,
-      onPlay: (id) => { armTogether(); location.hash = `#/play/${id}`; } });
+      characters: { label: "advance crew", chosen: pairCrew ?? myCrew().id,
+        choices: CREW.map((c) => ({ id: c.id, label: `${c.icon} ${c.short}`, ...(crewOpen(c, starsById) ? {} : { locked: `Get 2 stars in ${stageById(c.opens.stage).name} to meet ${c.name}.` }) })) },
+      onPlay: (id, _2, crew) => { pairCrew = crew; armTogether(); location.hash = `#/play/${id}`; } });
   });
 
   const perk = app.querySelector(".char-perk");
@@ -131,7 +137,7 @@ function viewPlay(stageId) {
   if (!daily && !isOpen(si, starsOf)) { location.hash = "#/"; return; }
   if (!daily) S.setSetting("lastStage", stage.id);
   document.body.classList.add("proc-game");
-  const who = myCrew();
+  const who = two && pairCrew && crewOpen(crewById(pairCrew), starsById) ? crewById(pairCrew) : myCrew();
   const unlockedBefore = new Set(CREW.filter((c) => crewOpen(c, starsById)).map((c) => c.id));
   const initSec = stage.endless ? 0 : stage.length;
   const clock0 = `${Math.floor(initSec / 60)}:${String(initSec % 60).padStart(2, "0")}`;
@@ -462,8 +468,9 @@ function viewPlay(stageId) {
       next: nextStage ? { label: `Play ${nextStage.name} →`, href: `#/play/${nextStage.id}` } : null,
     });
     if (two) {
-      const sum = togetherSummaryHtml(g.by, { verb: "cleared", thing: "hazard" });
+      const sum = togetherSummaryHtml(g.by, { verb: "cleared", thing: "hazard", score: g.score, stars, need: stars < 3 ? `${g.stage.star3} for three stars${stage.endless ? "" : " and the way cleared"}` : "" });
       app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", sum.html);
+      addPlayTogetherAgain(app, { onAgain: () => viewPlay(daily ? "daily" : stage.id) });
       whenQuiet().then(() => { if (!app.querySelector(".tg-sum")) return; speak(sum.spoken); }); // after the sticker line, not over it
     }
     const newlyOpen = CREW.filter((c) => !unlockedBefore.has(c.id) && crewOpen(c, starsById));
@@ -471,7 +478,7 @@ function viewPlay(stageId) {
     if (newlyOpen.length) app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", `<p class="finish-unlock">${newlyOpen.map((c) => `${c.icon} ${esc(c.name)} joined!`).join(" · ")}</p>`);
 
     const openCrew = CREW.filter((c) => crewOpen(c, starsById));
-    if (openCrew.length > 1) {
+    if (openCrew.length > 1 && !two) {
       const picked = myCrew();
       const pickHtml = `<div class="finish-pick">
         <p class="finish-pick-label">Advance crew for next run</p>

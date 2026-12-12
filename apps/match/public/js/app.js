@@ -23,10 +23,10 @@ import { saintById, saintsForStage, meetLine } from "./saints.js";
 import { STAGES, stageById, isOpen, meetTheSix } from "./stages.js";
 import { HELPERS, helperById, helperOpen } from "./helpers.js";
 import { CARD_DESIGNS, designById, designOpen } from "./designs.js";
-import { newGame, tick, flip, skipPeek, useHint, multOf, starsFor, timeLeft, cardById, CALM_WAVES } from "./match.js";
+import { newGame, tick, flip, skipPeek, useHint, multOf, starsFor, timeLeft, cardById, CALM_WAVES, TOGETHER } from "./match.js";
 import { loadPortraits } from "./portraits.js";
 import { CardStage3D, attachSignThumbs } from "./card3d.js";
-import { togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherSummaryHtml } from "./kit/together.js";
+import { togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherSummaryHtml, stageChoices, addPlayTogetherAgain } from "./kit/together.js";
 import { playRace } from "./race.js";
 import { renderBoardCards, syncBoardCards, cardSpeech, fitBoard } from "./board.js";
 
@@ -58,7 +58,7 @@ const PACE_BLURBS = {
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 
 // What the setup sheet picked for the next round (used once, with armTogether)
-let pendingMode = "turns";
+let pendingMode = "turns", pendingHelper = null, pendingDesign = null;
 export const TOGETHER_MODES = [{ id: "turns", label: "🔁 Take turns" }, { id: "race", label: "🏁 Race" }];
 const TURN_LINES = { blue: ["Blue's turn!", "Your turn, Blue!", "Go ahead, Blue!", "Blue, find a pair!"], red: ["Red's turn!", "Your turn, Red!", "Go ahead, Red!", "Red, find a pair!"] };
 const AGAIN_LINES = { blue: ["Blue again!", "Blue goes again!"], red: ["Red again!", "Red goes again!"] };
@@ -148,13 +148,18 @@ function viewHome(menu = false) {
     ${gamesLink}`;
   // "Play together": a small chip, a short setup (which stage, take turns or race), then one round for two (the next starts solo again)
   wireTogetherChip(app, () => {
-    const open = STAGES.filter((st, i) => isOpen(i, starsOf));
-    const last = open.find((st) => st.id === S.settings().lastStage) ?? open[0];
+    const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
+    // every stage (the locked ones with what opens them), how to play, and the Patron Helper and the card style (both players share them)
     openTogetherSetup({
-      choices: open.map((st) => ({ id: st.id, label: `${st.icon} ${st.name}` })), chosen: last.id,
+      choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.after ? stageById(st.after) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id,
       intro: "Blue and Red take turns, or race on two boards.", split: false, ask: "Ready?",
       second: { label: "How to play", choices: TOGETHER_MODES, chosen: "turns" },
-      onPlay: (id, mode) => { pendingMode = mode ?? "turns"; armTogether(); location.hash = `#/play/${id}`; },
+      characters: [
+        { label: "Patron Helper", chosen: pendingHelper ?? myHelper().id,
+          choices: HELPERS.map((h) => ({ id: h.id, label: `${h.icon} ${HELPER_SHORT[h.id] ?? h.name}`, ...(helperOpen(h, starsById) ? {} : { locked: `Get 2 stars in ${stageById(h.opens.stage).name} to meet ${h.name}.` }) })) },
+        { label: "Card style", chosen: pendingDesign ?? myDesign().id, choices: CARD_DESIGNS.map((d) => ({ id: d.id, label: `${d.icon} ${d.short}` })) },
+      ],
+      onPlay: (id, mode, [helperId, designId]) => { pendingMode = mode ?? "turns"; pendingHelper = helperId; pendingDesign = designId; armTogether(); location.hash = `#/play/${id}`; },
     });
   });
   const perk = app.querySelector(".char-perk");
@@ -211,8 +216,9 @@ function viewPlay(stageId) {
   if (!daily && !isOpen(si, starsOf)) { location.hash = "#/"; return; }
   if (!daily) S.setSetting("lastStage", stage.id);
   document.body.classList.add("in-game", "match-game");
-  const helper = myHelper();
-  const design = myDesign();
+  const pairHelper = mode && pendingHelper && helperOpen(helperById(pendingHelper), starsById) ? helperById(pendingHelper) : null;
+  const helper = pairHelper ?? myHelper();
+  const design = mode ? designById(pendingDesign ?? myDesign().id) : myDesign();
   const calm = !daily && !stage.endless && myPace() === "calm";
   if (race) return playRace({ app, stage, helper, design, route });
   const unlockedBefore = new Set(HELPERS.filter((h) => helperOpen(h, starsById)).map((h) => h.id));
@@ -296,7 +302,7 @@ function viewPlay(stageId) {
         `<p class="finish-unlock">🎉 ${fresh.map((h) => `<b>${esc(h.name)}</b>`).join(" and ")} can help you play now!</p>`);
     }
     const openHelpers = HELPERS.filter((h) => helperOpen(h, starsById));
-    if (openHelpers.length >= 2) {
+    if (openHelpers.length >= 2 && !two) {
       const pickedId = myHelper().id;
       app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", `
         <div class="finish-pick">
@@ -319,7 +325,7 @@ function viewPlay(stageId) {
         `<p class="finish-unlock">🎉 ${freshDesigns.map((d) => `<b>${esc(d.name)}</b>`).join(" and ")} cards are yours!</p>`);
     }
     const openDesigns = CARD_DESIGNS.filter((d) => designOpen(d, starsById, mainStageIds));
-    if (openDesigns.length >= 2) {
+    if (openDesigns.length >= 2 && !two) {
       const pickedDesign = myDesign().id;
       app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", `
         <div class="finish-pick">
@@ -355,13 +361,14 @@ function viewPlay(stageId) {
       }));
     }
     if (two) {
-      const sum = togetherSummaryHtml(g.by, { verb: "found", thing: "pair", cheer: vary("memory-cheer", MEMORY_CHEERS) });
+      const sum = togetherSummaryHtml(g.by, { verb: "found", thing: "pair", cheer: vary("memory-cheer", MEMORY_CHEERS), score: Math.round(g.score), stars, need: stars < 3 ? (g.calm ? `${TOGETHER.calmMisses} misses or fewer for 3★` : `${g.stage.star3} for three stars`) : "" });
       const line = `Blue found ${g.by.blue}, Red found ${g.by.red}. ${sum.cheer}`;
       app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", sum.html);
+      addPlayTogetherAgain(app, { onAgain: route });
       whenQuiet().then(() => { if (alive && app.querySelector(".tg-sum")) speak(line); }); // after the sticker line, not over it
     }
     const statLine = g.calm
-      ? `${g.wavesCleared} boards cleared · ${g.wrong === 0 ? "0 misses!" : `${g.wrong} ${g.wrong === 1 ? "miss" : "misses"}`}${stars < 3 ? " · ≤6 misses for 3★" : ""}`
+      ? `${g.wavesCleared} boards cleared · ${g.wrong === 0 ? "0 misses!" : `${g.wrong} ${g.wrong === 1 ? "miss" : "misses"}`}${stars < 3 ? ` · ≤${g.players === 2 ? TOGETHER.calmMisses : 6} misses for 3★` : ""}`
       : `${g.wavesCleared} waves cleared · ${g.matches} matches · best streak ${g.bestStreak}${g.sharpEyes ? ` · ${g.sharpEyes} Sharp Eye` : ""}${stars < 3 ? ` · ${g.stage.star3} for three stars` : ""}`;
     app.querySelector(".finish h1")?.insertAdjacentHTML("afterend",
       `${bestLine}

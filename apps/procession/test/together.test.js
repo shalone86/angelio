@@ -2,7 +2,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { stageById, STAGES, togetherSetupFor } from "../public/js/stages.js";
-import { newGame, tick, spawnFlock, setTarget, runnerOf, sideOfOb, canFix, KINDS, SPAWN_Z } from "../public/js/procession.js";
+import { readFileSync } from "node:fs";
+import { newGame, tick, spawnFlock, setTarget, runnerOf, sideOfOb, canFix, starsFor, TOGETHER_STARS, KINDS, SPAWN_Z } from "../public/js/procession.js";
 import { togetherSummary, armTogether, takeTogether } from "../public/js/kit/together.js";
 
 const lcg = (seed) => { let s = seed >>> 0 || 1; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; };
@@ -76,7 +77,7 @@ test("one shared score and candles, a busier road and higher stars for two, a ta
   assert.equal(solo.players, 1); assert.equal(duo.players, 2);
   assert.ok(duo.candles > solo.candles && duo.candles <= duo.maxCandles);
   assert.ok(duo.pace < 1 && solo.pace === 1);
-  assert.ok(duo.stage.star2 > solo.stage.star2 && duo.stage.star3 > solo.stage.star3);
+  assert.ok(duo.stage.star3 > duo.stage.star2);
   assert.equal(solo.runners.length, 1); assert.equal(duo.runners.length, 2);
   const g = bare(); put(g, "pothole", -20); put(g, "pothole", 20); put(g, "pothole", 20, -45);
   const [b, r] = g.runners; setTarget(g, -20, -30, g.obs[0].id, b); setTarget(g, 20, -30, g.obs[1].id, r);
@@ -102,4 +103,39 @@ test("2-player setup names endless 'Endless' and never defaults to endless", () 
   const { choices, chosen } = togetherSetupFor(open, "endless");
   assert.equal(chosen, "town");
   assert.equal(choices.find((c) => c.id === "endless").label, "🚩 Endless");
+});
+
+// ── his playtest (Dec 2026): 3 stars was too hard for two; the end screen shows the score; Play together again; every stage in the setup ──
+function pair(stage, every, seed) { // two pretend runners: each sends the crew to the nearest hazard on its own half every `every` s
+  const g = newGame(stage, { rng: lcg(seed), players: 2 }); let wait = 0;
+  while (!g.over && g.t < 300) {
+    tick(g, 0.05); wait -= 0.05;
+    if (wait > 0) continue;
+    wait = every;
+    for (const r of g.runners) {
+      const o = g.obs.filter((x) => !x.done && !x.miss && !x.dodged && x.z > -70 && x.z < 30 && canFix(r, x) && (x.need ?? 0) > 0).sort((a, b) => b.z - a.z)[0];
+      if (o) setTarget(g, o.x, o.z, o.id, r);
+    }
+  }
+  return g;
+}
+test("two players: 3 stars within reach of a pair (a quick pair always; one fix about every 2.5 s each, on most roads), 1 for runners who do nothing", () => {
+  const seeds = [1, 2, 3, 7, 42, 11, 13];
+  for (const stage of STAGES) {
+    const duo = newGame(stage, { players: 2 }), [s2, s3] = TOGETHER_STARS[stage.id];
+    assert.deepEqual([duo.stage.star2, duo.stage.star3], [s2, s3]);
+    const stars = (every) => seeds.map((sd) => { const g = pair(stage, every, sd); return starsFor(g.stage, g.score, g.won); });
+    const quick = stars(1.5), mid = stars(2.5), slow = stars(5);
+    assert.ok(quick.every((x) => x === 3), `${stage.id}: a quick pair gets 3 stars (${quick})`);
+    const sum = (a) => a.reduce((n, x) => n + x, 0);
+    assert.ok(mid.filter((x) => x === 3).length >= 2, `${stage.id}: a pair at 2.5 s (${mid})`);
+    assert.ok(sum(mid) >= sum(slow) && sum(quick) > sum(mid) - 1, `${stage.id}: quicker pairs do at least as well (${quick} / ${mid} / ${slow})`);
+    const idle = seeds.map((sd) => { const g = newGame(stage, { rng: lcg(sd), players: 2 }); while (!g.over && g.t < 300) tick(g, 0.05); return starsFor(g.stage, g.score, g.won); });
+    assert.ok(idle.every((x) => x <= 1), `${stage.id}: runners who do nothing get 1 star (${idle})`);
+  }
+});
+test("the setup offers every stage (Endless too) and a crew; the end screen shows the shared score and Play together again", () => {
+  const src = readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
+  assert.match(src, /STAGES\.map\(\(st, i\) => openChoices/); assert.match(src, /characters: \{ label: "advance crew"/); assert.match(src, /CREW\.map/);
+  assert.match(src, /addPlayTogetherAgain\(app/); assert.match(src, /score: g\.score, stars/); assert.match(src, /const who = two && pairCrew/);
 });

@@ -52,8 +52,16 @@ export const pewOf = (id) => ({ row: Math.floor(id / 2), side: id % 2 });
 
 // TOGETHER (two players on one device, kit/together.js): split down the aisle. Blue seats the left pews, Red the right
 // pews, each with their own usher at the front and their own stream of families at the doors. One shared score.
-// Each side has half the room, so each side's families come about 1.7 times as slowly (together a little busier than solo).
-export const TOGETHER = { every: 1.7, regulars: 0.75, stars: 1.15 };
+// Each side has half the room, so each side's families come more slowly than solo's, but not at first: the second family
+// is at the doors a couple of seconds in and the pace starts lively (`everyStart` times the stage's gap), then eases to
+// `every` times the gap by `rampBy` of the way to Mass (his playtest, Dec 2026: it was too slow at the beginning).
+// Stars: 2 players need `stars` times solo's score (it was 1.15: too hard; tuned with pretend pairs in test/together.test.js:
+// a careful pair, one tap every 5 s each, gets 3 stars on every church, a casual one every 6 s on most). The endless night
+// (no clock: a longer night scores more) asks `endlessStar3` for 3 stars (a pair tapping every 4 s each gets there). Its pace
+// doesn't start lively: the line at the doors is what ends the night.
+export const TOGETHER = { every: 1.7, everyStart: 0.7, rampBy: 0.35, firstGap: 2.4, regulars: 0.75, stars: 0.8, endlessStar3: 800 };
+/** Two players: how much longer than solo's gap a side waits for its next family, `p` (0 → 1) of the way to Mass. */
+export const togetherPace = (p, endless = false) => endless ? TOGETHER.every : TOGETHER.everyStart + (TOGETHER.every - TOGETHER.everyStart) * Math.max(0, Math.min(1, p / TOGETHER.rampBy));
 export const SIDES = ["blue", "red"];
 /** Which player a pew belongs to: the left pews (even ids) are Blue's, the right pews Red's. */
 export const sideOfPew = (id) => (pewOf(id).side === 0 ? "blue" : "red");
@@ -62,10 +70,10 @@ export const lanesOf = (g) => (g.players === 2 ? SIDES.map((s) => g.lanes[s]) : 
 /** The line a pew's family comes from (`side`: "blue" | "red"; ignored when solo). */
 const laneOf = (g, side) => (g.players === 2 ? g.lanes[side] : g);
 
-export function newGame({ seed = 1, length = ROUND, stage = SUNDAY, regulars, usher = {}, players = 1 } = {}) {
+export function newGame({ seed = 1, length = ROUND, stage = SUNDAY, regulars, usher = {}, players = 1, ushers = {} } = {}) {
   const r = rng(seed), two = players === 2;
   stage = { ...SUNDAY, ...stage };
-  if (two) stage = { ...stage, star2: Math.round(stage.star2 * TOGETHER.stars), star3: Math.round(stage.star3 * TOGETHER.stars) };
+  if (two) stage = { ...stage, star2: Math.round(stage.star2 * TOGETHER.stars), star3: stage.endless ? TOGETHER.endlessStar3 : Math.round(stage.star3 * TOGETHER.stars) };
   regulars ??= stage.regulars * (two ? TOGETHER.regulars : 1);
   if (stage.endless) length = Infinity;
   // the pews, with some regulars already sitting here and there (some of them won't scoot: "stay")
@@ -76,7 +84,7 @@ export function newGame({ seed = 1, length = ROUND, stage = SUNDAY, regulars, us
     score: 0, together: 0, split: 0, seatedPeople: 0, over: false, players: two ? 2 : 1 };
   if (two) {
     // each side: its own line at the doors, its own pew it's at, and its own tally of the people it seated
-    g.lanes = Object.fromEntries(SIDES.map((side) => [side, { side, queue: [], at: null, nextArrival: 0 }]));
+    g.lanes = Object.fromEntries(SIDES.map((side) => [side, { side, queue: [], at: null, nextArrival: 0, usher: ushers[side] ?? usher }])); // (each side can have its own usher)
     g.by = { blue: { people: 0, families: 0 }, red: { people: 0, families: 0 } };
   }
   if (stage.endless) for (const p of pews) for (const who of p.seats) if (who) who.until = stayTime(g) * (0.3 + r() * 0.7); // already praying a while
@@ -92,7 +100,7 @@ function arrive(g, lane = g) {
   if (lane.side) fam.side = lane.side;
   g.families[id] = fam; lane.queue.push(id);
   if (lane.queue.length === 1) fam.front = g.t; // first in line: the clock for "quick!" starts
-  lane.nextArrival = g.t + d.every * (g.players === 2 ? TOGETHER.every : 1) * (0.8 + g.r() * 0.4);
+  lane.nextArrival = g.t + (g.players === 2 && g.t === 0 ? TOGETHER.firstGap : d.every * (g.players === 2 ? togetherPace(progress(g), g.stage.endless) : 1)) * (0.8 + g.r() * 0.4);
   return fam;
 }
 
@@ -126,6 +134,8 @@ export function tick(g, dt) {
 }
 
 const waitingPeople = (g) => lanesOf(g).reduce((n, l) => n + l.queue.reduce((m, id) => m + g.families[id].size - g.families[id].seated, 0), 0);
+/** The usher whose pew this is: the game's one usher, or (two players) the one on that pew's side. */
+export const usherAt = (g, pewId) => (g.players === 2 ? g.lanes[sideOfPew(pewId)].usher : g.usher);
 /** The family being seated now (the first in line; `side` is Blue's or Red's line when two play), or null. */
 export const current = (g, side) => { const l = laneOf(g, side); return l.queue.length ? g.families[l.queue[0]] : null; };
 const empties = (p) => p.seats.filter((s) => !s).length;
@@ -200,8 +210,9 @@ export function familyPoints(fam) {
 export function scoot(g, id, dir) {
   const p = g.pews[id];
   if (g.over || !p || laneOf(g, sideOfPew(id)).at !== id) return { type: "none" };
-  if (g.usher.noScoot) return { type: "shy", pew: id }; // the young usher doesn't ask anyone to scoot
-  const firm = (who) => who.stay && !g.usher.moveStayers; // the respected usher moves even people who like their spot
+  const u = usherAt(g, id);
+  if (u.noScoot) return { type: "shy", pew: id }; // the young usher doesn't ask anyone to scoot
+  const firm = (who) => who.stay && !u.moveStayers; // the respected usher moves even people who like their spot
   const before = JSON.stringify(p.seats);
   const order = dir > 0 ? [...Array(SEATS).keys()].reverse() : [...Array(SEATS).keys()];
   const out = Array(SEATS).fill(null);
@@ -224,7 +235,7 @@ export const longestRun = (p) => { let best = 0, n = 0; for (const s of p.seats)
  * needs, toward the wall if both do). */
 export function autoScoot(g, id) {
   const p = g.pews[id], fam = current(g, sideOfPew(id));
-  if (!g.usher.autoScoot || g.over || !p || laneOf(g, sideOfPew(id)).at !== id || !fam) return { type: "none" };
+  if (!usherAt(g, id).autoScoot || g.over || !p || laneOf(g, sideOfPew(id)).at !== id || !fam) return { type: "none" };
   const need = fam.size - fam.seated, before = p.seats;
   const tryDir = (dir) => { p.seats = before; scoot(g, id, dir); const run = longestRun(p), seats = p.seats; p.seats = before; return { dir, run, seats }; };
   const [wall, aisle] = [tryDir(+1), tryDir(-1)];

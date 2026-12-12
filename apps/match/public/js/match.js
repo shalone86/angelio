@@ -72,13 +72,15 @@ function dealWave(g, look = FLASH_TIME) {
 
 // Two players, taking turns on one board: Blue first; a match keeps the turn, a miss passes it. The round runs longer and asks
 // for more points to match, since two share it.
-export const TOGETHER = { time: 1.5, stars: 1.5 };
+// Stars: 3 stars asks `stars` times solo's score in the 1.5 times longer round (it was 1.5 times: too hard; tuned with pretend pairs in
+// test/together.test.js: a pair like the "kid" bot, a card every 1.4 s, gets 3 stars on most stages, a slower one 2). Endless Rush has its own numbers.
+export const TOGETHER = { time: 1.5, stars: 0.8, stars2: 0.6, rush: [80, 300], calmMisses: 9 };
 export const otherPlayer = (p) => (p === "blue" ? "red" : "blue");
 
 /** `players: 2` is "Take turns" (one board, Blue then Red). `single: true` is one board, one wave, no clock: a Race lane
  * (the game's `over` goes true the moment the wave is cleared). `calm: true` is untimed, wind-free play for CALM_WAVES boards. */
 export function newGame({ seed = 1, stage = stageById("apostles"), helper = helperById("starter"), players = 1, single = false, calm = false, wave = 1 } = {}) {
-  if (players === 2) stage = { ...stage, ...(stage.length ? { length: Math.round(stage.length * TOGETHER.time) } : {}), star2: Math.round(stage.star2 * TOGETHER.stars), star3: Math.round(stage.star3 * TOGETHER.stars) };
+  if (players === 2) stage = { ...stage, ...(stage.length ? { length: Math.round(stage.length * TOGETHER.time) } : {}), star2: stage.endless ? TOGETHER.rush[0] : Math.round(stage.star2 * TOGETHER.stars2), star3: stage.endless ? TOGETHER.rush[1] : Math.round(stage.star3 * TOGETHER.stars) };
   if (single) stage = { ...stage, endless: false, length: 3600 };
   const isCalm = Boolean(calm && !stage.endless && !single);
   const g = {
@@ -136,7 +138,7 @@ export const timeLeft = (g) => (g.stage.endless ? Math.max(0, g.clock) : Math.ma
 
 export function starsFor(g) {
   if (g.calm) {
-    if (g.wavesCleared >= CALM_WAVES) return g.wrong <= 6 ? 3 : 2;
+    if (g.wavesCleared >= CALM_WAVES) return g.wrong <= (g.players === 2 ? TOGETHER.calmMisses : 6) ? 3 : 2; // two share the board: a few more misses are fine
     return g.matches > 0 ? 1 : 0;
   }
   if (g.score >= g.stage.star3) return 3;

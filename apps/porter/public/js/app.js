@@ -24,6 +24,8 @@ import { WELCOMES, BUMP_LINES } from "./visitors.js";
 import { houseWords } from "./house.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
 import { createGate, loadModels, MODELS } from "./gate.js";
+import { togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, stageChoices } from "./kit/together.js";
+import { playTwo } from "./duo-view.js";
 
 const app = document.getElementById("app");
 const GAMES = "https://angelio.org/games/"; // all the Angelio games (angelio.org/games/)
@@ -41,7 +43,7 @@ const route = createRouter([
 
 // each stage's stars and best score
 const progressId = (st) => st.progress ?? `porter-${st.id}`;
-const bestKey = (st) => (st.id === "sunday" ? "best" : `best-${st.id}`);
+const bestKey = (st, two = false) => (two ? `best2-${st.id}` : st.id === "sunday" ? "best" : `best-${st.id}`); // two players keep their own best
 const starsOf = (st) => S.progress(progressId(st)).stars;
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 
@@ -105,8 +107,21 @@ function viewHome(menu = false) {
       </div>
       <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(hw(cur.blurb))}</p>
     </section>
+    ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
+  // "Play together": a small chip, a short setup (a day, and a porter each), then a round for two: two gates side by side (the next round starts solo again)
+  wireTogetherChip(app, () => {
+    const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
+    const mine = myPorter().id;
+    openTogetherSetup({
+      choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.opensAfter ? stageById(st.opensAfter) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id,
+      intro: "Blue keeps the left gate, Red keeps the right gate.",
+      characters: { label: "porter", perPlayer: true, chosen: { blue: pair.blue ?? mine, red: pair.red ?? mine },
+        choices: PORTERS.map((p) => ({ id: p.id, label: `${p.icon} ${PORTER_SHORT[p.id] ?? p.name}`, ...(porterOpen(p, starsFor2) ? {} : { locked: `Get ${p.opens.stars === 3 ? "3" : "2"} stars in ${stageById(p.opens.stage).name} to meet ${p.name}.` }) })) },
+      ask: "Each of you has your own gate and your own porter. Ready?",
+      onPlay: (id, _2, chars) => { pair = { ...chars }; armTogether(); location.hash = `#/play/${id}`; } });
+  });
   const perk = app.querySelector(".char-perk");
   app.querySelectorAll("[data-porter]").forEach((b) => b.addEventListener("click", () => {
     const p = porterById(b.dataset.porter);
@@ -123,6 +138,8 @@ function viewHome(menu = false) {
   }));
   speak(hw("Someone is knocking at the monastery gate! Can you keep the gate? Pick a day."));
 }
+/** The porters Blue and Red picked on the setup sheet (kept for "Play together again"). */
+let pair = {};
 /** The stars on a stage, by its id (for who is open). */
 const starsFor2 = (id) => starsOf(stageById(id));
 /** The porter you picked (if open; else the first). */
@@ -150,6 +167,11 @@ function viewPlay(stageId) {
   const stage = daily ? dailyStage(STAGES, "porter", dateKey) : (stageId ? stageById(stageId) : playStage()), si = STAGES.indexOf(stage);
   if (!daily && !isOpen(si, starsOf)) { location.hash = "#/"; return; }
   if (!daily) S.setSetting("lastStage", stage.id);
+  if (!daily && takeTogether()) { // set up on the home page; every new round starts solo again (Today's Challenge is always solo)
+    const pick = (id) => { const p = porterById(id); return porterOpen(p, starsFor2) ? p : myPorter(); };
+    return playTwo({ app, stage, si, STAGES, porters: { blue: pick(pair.blue), red: pick(pair.red) }, starsOf, progressId, bestKey, route, GAMES, PORTERS, porterOpen, starsFor2,
+      porterIsNew: PORTERS.filter((p) => porterOpen(p, starsFor2)).map((p) => p.id) });
+  }
   document.body.classList.add("in-game", "porter-game");
   const who = myPorter(), hw = (t) => houseWords(t, who.nun), unlockedBefore = new Set(PORTERS.filter((p) => porterOpen(p, starsFor2)).map((p) => p.id));
   const clock0 = stage.endless ? "0:00" : `${Math.floor(stage.length / 60)}:${String(stage.length % 60).padStart(2, "0")}`;

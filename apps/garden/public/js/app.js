@@ -17,7 +17,7 @@ import { createHand, createHints, hintLine, tutorialStepsFor, TUTORIAL_DONE } fr
 import { STAGES, stageById, isOpen } from "./stages.js";
 import { GARDENERS, gardenerById, gardenerOpen } from "./gardeners.js";
 import { newGame, tick, tapSpot, tapPest, orderReward, multOf, starsFor, timeLeft, sideOfSpot, sideOfPest } from "./garden.js";
-import { PLAYERS, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml } from "./kit/together.js";
+import { PLAYERS, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, stageChoices, addPlayTogetherAgain } from "./kit/together.js";
 import { createPlot, loadModels, MODELS } from "./plot.js";
 
 const app = document.getElementById("app");
@@ -37,6 +37,7 @@ const progressId = (st) => st.progress ?? `garden-${st.id}`;
 const bestKey = (st) => (st.id === "garden" ? "best" : `best-${st.id}`);
 const starsOf = (st) => S.progress(progressId(st)).stars;
 const starsById = (id) => starsOf(stageById(id));
+let pairGardener = null; // the gardener picked on the "Play together" sheet (kept for "Play together again")
 const myGardener = () => { const g = gardenerById(S.settings().gardener); return gardenerOpen(g, starsById) ? g : GARDENERS[0]; };
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 
@@ -104,10 +105,12 @@ function viewHome(menu = false) {
     ${gamesLink}`;
   // "Play together": a small chip, a short setup, then one round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
-    const open = STAGES.filter((st, i) => isOpen(i, starsOf));
-    const last = open.find((st) => st.id === S.settings().lastStage) ?? open[0];
-    openTogetherSetup({ choices: open.map((st) => ({ id: st.id, label: `${st.icon} ${st.name}` })), chosen: last.id, vertical: innerHeight > innerWidth,
-      onPlay: (id) => { armTogether(); location.hash = `#/play/${id}`; } });
+    const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
+    // every stage (the locked ones with what opens them), and the gardener (both gardens share the pick: its perk helps the whole round)
+    openTogetherSetup({ choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.after ? stageById(st.after) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id, vertical: innerHeight > innerWidth,
+      characters: { label: "gardener", chosen: pairGardener ?? myGardener().id,
+        choices: GARDENERS.map((gd) => ({ id: gd.id, label: `${gd.icon} ${gd.name}`, ...(gardenerOpen(gd, starsById) ? {} : { locked: `Get 2 stars in ${stageById(gd.opens.stage).name} to meet ${gd.name}.` }) })) },
+      onPlay: (id, _2, gd) => { pairGardener = gd; armTogether(); location.hash = `#/play/${id}`; } });
   });
   const perk = app.querySelector(".char-perk");
   app.querySelectorAll("[data-gd]").forEach((b) => b.addEventListener("click", () => {
@@ -133,7 +136,7 @@ function viewPlay(stageId) {
   if (!daily && !isOpen(si, starsOf)) { location.hash = "#/"; return; }
   if (!daily) S.setSetting("lastStage", stage.id);
   document.body.classList.add("in-game", "garden-game");
-  const who = myGardener();
+  const who = two && pairGardener && gardenerOpen(gardenerById(pairGardener), starsById) ? gardenerById(pairGardener) : myGardener();
   const unlockedBefore = new Set(GARDENERS.filter((gd) => gardenerOpen(gd, starsById)).map((gd) => gd.id));
   const initSec = stage.endless ? 0 : (stage.length ?? 45);
   const clock0 = `${Math.floor(initSec / 60)}:${String(initSec % 60).padStart(2, "0")}`;
@@ -215,11 +218,13 @@ function viewPlay(stageId) {
       next: opens ? { href: `#/play/${next.id}`, label: `${next.icon} ${next.name}` } : null,
     });
     if (two) {
+      const need = stars < 3 ? `${g.stage.star3} for three stars` : "";
       const cheer = vary("tg-cheer", ["What a team!", "Hooray for teamwork!", "Two gardeners, one Food Bank!", "Well done, both of you!", "You two make a great team!", "Fantastic, together!"]);
       const sum = stage.vigil
-        ? togetherSummaryHtml({ blue: g.by.blue.shooed, red: g.by.red.shooed }, { verb: "shooed", thing: "critter", cheer })
-        : togetherSummaryHtml({ blue: g.by.blue.delivered, red: g.by.red.delivered }, { verb: "filled", thing: "basket", cheer });
+        ? togetherSummaryHtml({ blue: g.by.blue.shooed, red: g.by.red.shooed }, { verb: "shooed", thing: "critter", cheer, score, stars, need })
+        : togetherSummaryHtml({ blue: g.by.blue.delivered, red: g.by.red.delivered }, { verb: "filled", thing: "basket", cheer, score, stars, need });
       app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", sum.html);
+      addPlayTogetherAgain(app, { onAgain: route });
       whenQuiet().then(() => { if (alive) speak(sum.spoken); }); // after the sticker line, not over it
     }
     const fresh = GARDENERS.filter((gd) => gardenerOpen(gd, starsById) && !unlockedBefore.has(gd.id));
@@ -228,7 +233,7 @@ function viewPlay(stageId) {
         `<p class="finish-unlock">🎉 ${fresh.map((gd) => `<b>${esc(gd.name)}</b>`).join(" and ")} can garden with you now!</p>`);
     }
     const openGardeners = GARDENERS.filter((gd) => gardenerOpen(gd, starsById)), pickedId = myGardener().id;
-    app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", `
+    if (!two) app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", `
       <div class="finish-pick">
         <p class="finish-pick-label">Pick your gardener for next time:</p>
         <div class="finish-picks">

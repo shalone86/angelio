@@ -203,3 +203,42 @@ a.stage:active { transform: translateY(2px); box-shadow: none; }
 .finish .finish-links { margin: 14px 0 0 !important; padding-top: 10px; border-top: 1px solid var(--border); gap: 8px !important; }
 .finish .finish-links .btn.world-link { flex: 1 1 140px; justify-content: center; padding: 8px 12px; font-size: .88rem; border-radius: 14px; background: transparent; border: 1.5px solid var(--border); box-shadow: none; color: var(--muted); }
 .finish .finish-links .btn.world-link:hover { color: var(--text); border-color: var(--text); }
+
+/* ── two players (kit/together.js; js/duo-view.js): two gates side by side, each half of the screen has its own bubble and big buttons ── */
+.porter-play.two .half { position: absolute; bottom: calc(10px + env(safe-area-inset-bottom)); width: 50%; display: grid; gap: 8px; padding: 0 10px; z-index: 5; box-sizing: border-box; }
+.porter-play.two .half.blue { left: 0; padding-left: max(10px, env(safe-area-inset-left)); }
+.porter-play.two .half.red { right: 0; padding-right: max(10px, env(safe-area-inset-right)); }
+.porter-play.two .porter-bubble { position: static; width: auto; max-width: none; margin: 0; min-height: 0; padding: 6px 8px 6px 10px; font-size: .88rem; border: 3px solid var(--p); }
+.porter-play.two .porter-bubble.blue, .porter-play.two .half.blue { --p: #2f7de1; }
+.porter-play.two .porter-bubble.red, .porter-play.two .half.red { --p: #e0453f; }
+.porter-play.two .porter-bubble .mascot { font-size: 1.4rem; }
+.porter-play.two .answers { position: static; transform: none; width: auto; left: auto; bottom: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.porter-play.two .answer { min-height: 76px; font-size: 1rem; border-color: var(--p); border-width: 4px; }
+.porter-play.two .answer.bell { grid-column: 1 / -1; min-height: 52px; flex-direction: row; gap: 8px; }
+.porter-play.two .brother-chip { top: calc(100px + env(safe-area-inset-top)); font-size: .85rem; padding: 4px 10px; max-width: 46vw; white-space: normal; text-align: center; }
+.porter-play.two .brother-chip.blue, .porter-play.two .line-meter.blue { left: 25%; }
+.porter-play.two .brother-chip.red, .porter-play.two .line-meter.red { left: 75%; }
+.porter-play.two .line-meter { top: calc(100px + env(safe-area-inset-top)); padding: 3px 8px; }
+.porter-play.two.feast .brother-chip { top: calc(134px + env(safe-area-inset-top)); }
+.porter-play.two .line-meter i { width: 9px; height: 13px; }
+.porter-play.two .tg-counts { top: calc(58px + env(safe-area-inset-top)) !important; }
+.porter-play.two .tg-count small { font-size: .8rem; margin-left: 2px; color: #ffe9a8; }
+.finish .tg-again-row { margin: 10px 0 4px; }
+@media (max-width: 520px) and (orientation: portrait) {
+  .porter-play.two .answers { grid-template-columns: 1fr; gap: 6px; }
+  .porter-play.two .answer { min-height: 58px; flex-direction: row; gap: 6px; font-size: .95rem; }
+  .porter-play.two .answer span { font-size: 1.3rem; }
+  .porter-play.two .porter-bubble { font-size: .8rem; padding: 4px 6px; }
+  .porter-play.two .porter-bubble .mascot { display: none; }
+  .porter-play.two .half { padding: 0 6px; gap: 6px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .porter-play.two canvas.gate { width: 100%; right: 0; }
+  .porter-play.two .half { width: 50%; }
+  .porter-play.two .porter-bubble { position: static; width: auto; }
+  .porter-play.two .answers { position: static; width: auto; flex-direction: initial; grid-template-columns: 1fr 1fr; }
+  .porter-play.two .answer { min-height: 54px; flex-direction: row; font-size: .9rem; }
+  .porter-play.two .brother-chip, .porter-play.two .line-meter.blue, .porter-play.two .line-meter.red { left: auto; }
+  .porter-play.two .brother-chip.blue, .porter-play.two .line-meter.blue { left: 25%; }
+  .porter-play.two .brother-chip.red, .porter-play.two .line-meter.red { left: 75%; }
+}

@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { STAGES } from "../public/js/stages.js";
-import { newGame, tick, tapSpot, tapPest, starsFor, sideOfPoint, sideOfSpot, sideOfPest, twoStage, GARDEN_X, CART_POS } from "../public/js/garden.js";
+import { newGame, tick, tapSpot, tapPest, starsFor, sideOfPoint, sideOfSpot, sideOfPest, twoStage, TOGETHER_STARS, GARDEN_X, CART_POS } from "../public/js/garden.js";
+import { readFileSync } from "node:fs";
 import { PLAYERS, sideOfX, newTally, addTally, tallyTotal, togetherSummary, armTogether, takeTogether } from "../public/js/kit/together.js";
 
 const stage = (id) => STAGES.find((s) => s.id === id);
@@ -68,7 +69,7 @@ test("one shared cart: orders are filled from either garden, one shared score an
 
 test("a round for two is busier, the stars scale with it, and a quiet round still earns 1 star", () => {
   const solo = stage("herbs"), t = twoStage(solo);
-  assert.ok(t.pestEvery[0] < solo.pestEvery[0] && t.maxOrders === solo.maxOrders + 1 && t.star2 > solo.star2 && t.star3 > t.star2);
+  assert.ok(t.pestEvery[0] < solo.pestEvery[0] && t.maxOrders === solo.maxOrders + 1 && t.star3 > t.star2);
   assert.equal(twoStage(stage("vigil")).maxOrders, 0); // Night Vigil stays order-free
   assert.equal(twoStage(stage("endless")).maxEaten, 15);
   const g = two("garden");
@@ -94,4 +95,41 @@ test("tallies and the summary: never ranks, solo again next round", () => {
   assert.equal(togetherSummary({ blue: 1, red: 0 }, { verb: "filled", thing: "basket" }).line, "Together you filled 1 basket!");
   assert.equal(PLAYERS.blue.side, "left");
   assert.equal(takeTogether(), false); armTogether(); assert.equal(takeTogether(), true); assert.equal(takeTogether(), false);
+});
+
+// ── his playtest (Dec 2026): 3 stars was too hard for two; the end screen shows the score; Play together again; every stage in the setup ──
+function pair(stage, pause, seed, pestFirst = false) { // two pretend gardeners, each in their own garden, tapping every `pause` s
+  const g = newGame({ seed, stage, players: 2 }), wait = { blue: 0.5, red: 0.7 };
+  while (!g.over && g.t < 600) {
+    tick(g, 0.1);
+    for (const side of ["blue", "red"]) {
+      wait[side] -= 0.1; if (wait[side] > 0) continue; wait[side] = pause;
+      const mySpot = (id) => g.spots.find((sp) => sp.id === id)?.side === side, pests = g.pests.filter((p) => mySpot(p.spotId));
+      if (pests.length && (pestFirst || pests.some((p) => p.left < 2.2))) { tapPest(g, [...pests].sort((a, b) => a.left - b.left)[0].id, side); continue; }
+      if (!stage.vigil && g.orders.length) {
+        const ord = [...g.orders].sort((a, b) => b.age / b.fresh - a.age / a.fresh)[0], need = new Set(ord.items.filter((x) => !x.done).map((x) => x.crop));
+        const ripe = g.spots.find((sp) => mySpot(sp.id) && sp.ripe && need.has(sp.crop));
+        if (ripe) { tapSpot(g, ripe.id, side); continue; }
+      }
+      if (pests.length) tapPest(g, pests[0].id, side);
+    }
+  }
+  return g;
+}
+test("two players: 3 stars within reach of a pair (each taps about every 1.8 s), 2 for a slower pair, 1 for an idle one", () => {
+  for (const solo of STAGES) {
+    const t = twoStage(solo), [s2, s3] = TOGETHER_STARS[solo.id];
+    assert.deepEqual([t.star2, t.star3], [s2, s3]);
+    assert.ok(s3 <= solo.star3 * 1.1 || solo.endless, `${solo.id}: 3 stars for two ${s3}, solo ${solo.star3}`);
+    const seeds = [1, 2, 3, 7, 42], three = seeds.filter((sd) => starsFor(pair(solo, 1.8, sd)) === 3).length, slow = seeds.filter((sd) => starsFor(pair(solo, 2.5, sd)) >= 2).length;
+    assert.ok(three >= 4, `${solo.id}: a pair at 1.8 s gets 3 stars on ${three} of 5`);
+    assert.ok(slow >= 4, `${solo.id}: a pair at 2.5 s gets 2+ stars on ${slow} of 5`);
+    assert.equal(starsFor(pair(solo, 999, 1)), 1, `${solo.id}: idle`);
+  }
+});
+test("the setup offers every stage and a gardener; the end screen shows the shared score and Play together again", () => {
+  const src = readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
+  assert.match(src, /stageChoices\(STAGES/); assert.match(src, /characters: \{ label: "gardener"/); assert.match(src, /GARDENERS\.map/);
+  assert.match(src, /addPlayTogetherAgain\(app/); assert.match(src, /cheer, score, stars, need/);
+  assert.match(src, /const who = two && pairGardener/, "the pick is used for the round for two");
 });

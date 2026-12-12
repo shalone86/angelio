@@ -7,7 +7,7 @@ import { speak, stop, whenQuiet } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import { vary } from "./kit/vary.js";
 import { esc, say, showFinish, wireVoiceToggle } from "./kit/ui.js";
-import { PLAYERS, togetherSummaryHtml } from "./kit/together.js";
+import { PLAYERS, togetherSummaryHtml, addPlayTogetherAgain } from "./kit/together.js";
 import { saintById, saintsForStage } from "./saints.js";
 import { newGame, tick, flip } from "./match.js";
 import { loadPortraits } from "./portraits.js";
@@ -16,6 +16,7 @@ import { renderBoardCards, syncBoardCards, cardSpeech, animatePortraits, fitBoar
 
 const GAMES = "https://angelio.org/games/";
 export const RACE_WAVE = 2; // six pairs on every stage
+export const RACE_MISSES = 9;
 const FIRST = ["{A} finished first! Hooray for {A}!", "{A} did it first! Well done, {A}!", "All of {A}'s pairs are found! Great job, {A}!"];
 const KEEP_GOING = ["{B}, you're almost there!", "Keep going, {B}, you can do it!", "{B}, take your time. You've got this!"];
 const CHEERS = ["Great racing, both of you!", "What a team of sharp eyes!", "Two fine memories!", "Well done, both of you!"];
@@ -71,16 +72,17 @@ export function playRace({ app, stage, helper, design = { id: "classic" }, route
     const [b, r] = lanes;
     const pairs = b.g.cards.length / 2;
     const misses = b.g.wrong + r.g.wrong;
-    const stars = misses <= 6 ? 3 : 2;
+    const stars = misses <= RACE_MISSES ? 3 : 2; // (two boards of six pairs: both together may miss this many and still earn 3 stars; it was 6)
     showFinish(app, {
       id: `race-${stage.id}`, stars, mistakes: misses, byStars: true,
       title: "You both did it!", done: `Blue and Red each found all ${pairs} pairs.`,
       again: `#/play/${stage.id}`, onAgain: route, next: null,
     });
     const first = lanes.find((l) => l.doneAt === 1);
-    const sum = togetherSummaryHtml({ blue: pairs, red: pairs }, { verb: "found", thing: "pair", cheer: vary("race-cheer", CHEERS) });
+    const sum = togetherSummaryHtml({ blue: pairs, red: pairs }, { verb: "found", thing: "pair", cheer: vary("race-cheer", CHEERS), score: Math.round(b.g.score + r.g.score), stars, need: stars < 3 ? `${RACE_MISSES} misses or fewer for 3★ (you had ${misses})` : "" });
     $(".finish h1")?.insertAdjacentHTML("afterend", `${sum.html}<p class="muted">🏁 ${first ? `${first.name} finished first, and ` : ""}${first ? lanes.find((l) => l !== first).name : "Both"} was right behind!</p>`);
-    whenQuiet().then(() => { if (alive && $(".tg-sum")) speak(`Blue and Red both found every pair! ${sum.cheer}`); });
+    addPlayTogetherAgain(app, { onAgain: route });
+    whenQuiet().then(() => { if (alive && $(".tg-sum")) speak(`Blue and Red both found every pair! ${sum.spoken}`); });
     const all = $('.finish .finish-links a[href="https://angelio.org/"]'); if (all) all.href = GAMES;
   }
 

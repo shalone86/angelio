@@ -41,7 +41,13 @@ export async function loadModels(names = MODELS) {
   return out;
 }
 
-export function createGate(canvas, { models = {}, night = false, porter: who = { id: "porter", robe: "#2b2830", model: "porter" } }) {
+// Two players (Dec 2026): two gates side by side, Blue's at the left (his porter at its left, a chapel in the middle), Red's at the right (a mirror image),
+// each a complete little scene of its own (a "unit": its own people, door, and brothers) shown by one camera. Everything in a unit is placed
+// in its own coordinates, exactly as when one player has the screen.
+export const GATE_GAP = 16;   // each gate's middle is this far from the screen's middle
+export const GATE_KEEP = 33;  // how far from the middle the camera must still show (the outer edge of each side's scenery)
+
+export function createGate(canvas, { models = {}, night = false, porter: who = { id: "porter", robe: "#2b2830", model: "porter" }, two = false, porters = {}, tints = {} } = {}) {
   const THREE = window.THREE;
   const R = new THREE.WebGLRenderer({ canvas, antialias: true });
   R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -51,7 +57,8 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   const mats = new Map();
   const mat = (hex) => { if (!mats.has(hex)) mats.set(hex, new THREE.MeshLambertMaterial({ color: hex })); return mats.get(hex); };
   const basicMat = (hex) => { const k = "basic:" + hex; if (!mats.has(k)) mats.set(k, new THREE.MeshBasicMaterial({ color: hex })); return mats.get(k); };
-  const block = (w, h, d, x, y, z, m, parent = scene) => { const o = new THREE.Mesh(box, m); o.scale.set(w, h, d); o.position.set(x, y + h / 2, z); parent.add(o); return o; };
+  let cur = scene; // (the unit being built: where a block goes unless it is given a parent)
+  const block = (w, h, d, x, y, z, m, parent = cur) => { const o = new THREE.Mesh(box, m); o.scale.set(w, h, d); o.position.set(x, y + h / 2, z); parent.add(o); return o; };
   let time = 0, disposed = false;
 
   // a soft warm glow (a sprite that always faces the camera), for the lanterns
@@ -78,6 +85,30 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   // ── light and the world (stand-ins until his own pieces) ──
   scene.add(new THREE.HemisphereLight(night ? "#8fa0d0" : "#fff4e0", night ? "#1a1a2a" : "#6a5a3a", night ? 0.85 : 0.95));
   const sun = new THREE.DirectionalLight(night ? "#9fb0e0" : "#ffe6c0", night ? 0.4 : 0.5); sun.position.set(-30, 60, 30); scene.add(sun);
+  // ── camera: the gate, the path and the chapel fit between the top bar and the bubble ──
+  const KEEP = two ? [[-GATE_KEEP, 0, 26], [GATE_KEEP, 0, 26], [-GATE_KEEP, 0, -52], [GATE_KEEP, 0, -52], [0, 17, -4]] : [[-24, 0, 26], [24, 0, 26], [-24, 0, -52], [24, 0, -52], [0, 17, -4]];
+  let pad = { top: 60, bottom: 80 };
+  function resize(newPad) {
+    if (newPad) pad = newPad;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    R.setSize(w, h, false); cam.aspect = w / h; cam.clearViewOffset();
+    const top = 1 - (2 * pad.top) / h, bottom = -1 + (2 * pad.bottom) / h, look = new THREE.Vector3(0, 0, -8), v = new THREE.Vector3();
+    for (let d = 20; d < 300; d += 1) {
+      cam.position.set(0, d * 0.95, 12 + d * 0.32); cam.lookAt(look); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+      let ok = true, lo = Infinity, hi = -Infinity;
+      for (const p of KEEP) {
+        if (v.set(...p).applyMatrix4(cam.matrixWorldInverse).z > -1) { ok = false; break; } // behind the camera: can't be the one
+        v.set(...p).project(cam); if (Math.abs(v.x) > 0.97) ok = false; lo = Math.min(lo, v.y); hi = Math.max(hi, v.y);
+      }
+      const shift = (top + bottom) / 2 - (hi + lo) / 2;
+      if (ok && hi - lo <= top - bottom) { cam.setViewOffset(w, h, 0, (shift * h) / 2, w, h); cam.updateProjectionMatrix(); return; }
+    }
+  }
+  resize();
+
+  function makeUnit(who, ox, mirror, tint) {
+    const prev = cur, scene = new THREE.Group(); // (this unit's own world; a mirror image on the right-hand side)
+    scene.position.x = ox; if (mirror) scene.scale.x = -1; outer.add(scene); scene.updateMatrixWorld(true); cur = scene;
   block(900, 0.5, 400, 0, -0.5, -200, mat(night ? "#34503a" : "#7fa860"));         // grass outside (far past the edges of the screen)
   block(11, 0.1, 300, 0, 0, -150, mat(night ? "#6b5a45" : "#c8a878"));              // the path
   block(900, 0.5, 400, 0, -0.5, 200, mat(night ? "#5a5a60" : "#c9bda0"));          // the courtyard (flagstones)
@@ -97,8 +128,8 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   });
   const alarmGlow = new THREE.Sprite(redHaloMat()); alarmGlow.position.set(0, 5, 2); alarmGlow.scale.set(26, 20, 1); alarmGlow.renderOrder = 5; scene.add(alarmGlow);
   // invisible hit-box over the gatehouse & doorstep so tapping the gate welcomes the visitor
-  const gateHit = new THREE.Mesh(box, new THREE.MeshBasicMaterial({ visible: false }));
-  gateHit.scale.set(22, 16, 18); gateHit.position.set(0, 7, -3); scene.add(gateHit); gateHit.updateMatrixWorld(true);
+  const gateHit = new THREE.Mesh(box, new THREE.MeshBasicMaterial({ visible: false, side: THREE.DoubleSide }));
+  gateHit.scale.set(22, 16, 18); gateHit.position.set(0, 7, -3); scene.add(gateHit); scene.updateMatrixWorld(true);
   const raycaster = new THREE.Raycaster(), ndc = new THREE.Vector2();
   const isGate = (clientX, clientY) => {
     const rect = canvas.getBoundingClientRect();
@@ -200,6 +231,13 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   const nun = !!who.nun;
   const porter = actor(peoplePoses(nun ? "woman" : who.id === "old" ? "grandfather" : "man", [who.model ?? "porter", nun ? "nun" : "monk"]), { ...robed(who.robe), hair: nun ? who.robe : who.id === "old" ? "#d8d4cc" : "#2e1d12" }, 1.2, who.robe);
   porter.place(PORTER_AT.x, PORTER_AT.z, "idle", Math.PI);
+  if (tint) { // two players: a colored ring on the ground under the porter and a gem over their head, and a banner on each gatepost: whose gate this is
+    const ring = new THREE.Mesh(new THREE.RingGeometry(3, 4.2, 28), new THREE.MeshBasicMaterial({ color: tint, side: THREE.DoubleSide, transparent: true, opacity: 0.95 }));
+    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.2; porter.g.add(ring);
+    const gem = block(1.8, 1.8, 1.8, 0, 11.2, 0, new THREE.MeshBasicMaterial({ color: tint }), porter.g); gem.rotation.set(0.6, 0.8, 0);
+    for (const sx of [-1, 1]) { block(0.5, 8, 0.5, sx * 8, 4, 2.6, mat("#4a3018")); block(3.4, 6, 0.4, sx * 8, 0.5, 3, basicMat(tint)); }
+    block(21, 1.4, 5.2, 0, 10.6, 0, basicMat(tint)); // a band of the player's color across the lintel
+  }
   // Brother with the Dog: his big dog sits beside him, and runs to the gate when an animal comes
   const dogHome = { x: PORTER_AT.x + 5, z: PORTER_AT.z + 3 };
   const companionDog = pickAnimalVariant("dog");
@@ -215,27 +253,6 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
     await dog.goTo(dogHome.x, dogHome.z, 20, "walk", "idle"); if (disposed) return;
     dog.g.rotation.y = Math.PI;
   }
-
-  // ── camera: the gate, the path and the chapel fit between the top bar and the bubble ──
-  const KEEP = [[-24, 0, 26], [24, 0, 26], [-24, 0, -52], [24, 0, -52], [0, 17, -4]];
-  let pad = { top: 60, bottom: 80 };
-  function resize(newPad) {
-    if (newPad) pad = newPad;
-    const w = canvas.clientWidth, h = canvas.clientHeight;
-    R.setSize(w, h, false); cam.aspect = w / h; cam.clearViewOffset();
-    const top = 1 - (2 * pad.top) / h, bottom = -1 + (2 * pad.bottom) / h, look = new THREE.Vector3(0, 0, -8), v = new THREE.Vector3();
-    for (let d = 20; d < 300; d += 1) {
-      cam.position.set(0, d * 0.95, 12 + d * 0.32); cam.lookAt(look); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
-      let ok = true, lo = Infinity, hi = -Infinity;
-      for (const p of KEEP) {
-        if (v.set(...p).applyMatrix4(cam.matrixWorldInverse).z > -1) { ok = false; break; } // behind the camera: can't be the one
-        v.set(...p).project(cam); if (Math.abs(v.x) > 0.97) ok = false; lo = Math.min(lo, v.y); hi = Math.max(hi, v.y);
-      }
-      const shift = (top + bottom) / 2 - (hi + lo) / 2;
-      if (ok && hi - lo <= top - bottom) { cam.setViewOffset(w, h, 0, (shift * h) / 2, w, h); cam.updateProjectionMatrix(); return; }
-    }
-  }
-  resize();
 
   // ── the visitors and outgoing brothers: each walks where the rules say ──
   const folk = new Map();     // visitor id → {a, at (where they were last sent), mode}
@@ -374,11 +391,20 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
     doorWood.color.copy(WOOD).lerp(ALARM_RED, alarmLevel * (0.55 + 0.45 * pulse));
     alarmGlow.material.opacity = alarmLevel * (0.5 + 0.35 * pulse);
     for (const l of lanterns) l.flame.material.color.set(alarmLevel > 0.5 ? "#ff5a4f" : "#ffd27a");
-    R.render(scene, cam);
   }
-  const screenOf = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(cam), rect = canvas.getBoundingClientRect(); return { x: rect.left + ((v.x + 1) / 2) * rect.width, y: rect.top + ((1 - v.y) / 2) * rect.height }; };
+  cur = prev;
+  const worldOf = (x, y, z) => { scene.updateMatrixWorld(true); return scene.localToWorld(new THREE.Vector3(x, y, z)); };
+  const screenOf = (x, y, z) => { const v = worldOf(x, y, z).project(cam), rect = canvas.getBoundingClientRect(); return { x: rect.left + ((v.x + 1) / 2) * rect.width, y: rect.top + ((1 - v.y) / 2) * rect.height }; };
   /** Where a visitor's or brother's head is on screen (for the picture over it and its patience bar), or null. */
   const headOf = (id) => { const f = folk.get(id) ?? brothers.get(id); if (!f) return null; const p = f.a.g.position; return screenOf(p.x, 10.5 * f.a.g.scale.y, p.z); };
-  return { update, resize, sync, enter, brotherOut, bump, flash, alarm, sendOn, giveUp, dogChase, isGate, headOf, positions: () => actors.map((a) => ({ x: a.agent.x, z: a.agent.z, r: a.agent.r, moving: !!a.agent.goal })), screenOf, hasModels: () => Object.keys(models),
+  return { update, sync, enter, brotherOut, bump, flash, alarm, sendOn, giveUp, dogChase, isGate, headOf, screenOf, mirror, positions: () => actors.map((a) => ({ x: a.agent.x, z: a.agent.z, r: a.agent.r, moving: !!a.agent.goal })) };
+  }
+
+  const outer = scene; // (the real scene: each unit hangs in it as a group)
+  const units = two ? { blue: makeUnit(porters.blue ?? who, -GATE_GAP, false, tints.blue ?? "#2f7de1"), red: makeUnit(porters.red ?? who, GATE_GAP, true, tints.red ?? "#e0453f") } : { solo: makeUnit(who, 0, false, null) };
+  const list = Object.values(units);
+  const update = (dt) => { for (const u of list) u.update(dt); R.render(outer, cam); };
+  const first = list[0], rest = two ? {} : first; // (one player: the gate's own calls are the game's, as before)
+  return { update, resize, lanes: units, ...rest, hasModels: () => Object.keys(models), positions: () => list.flatMap((u) => u.positions()),
     dispose: () => { disposed = true; R.dispose(); R.forceContextLoss?.(); } };
 }

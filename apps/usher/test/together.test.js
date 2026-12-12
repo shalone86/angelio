@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { newGame, tick, tapPew, scoot, current, lanesOf, sideOfPew, pewOf, ROWS, TOGETHER, starsFor } from "../public/js/usher.js";
+import { newGame, tick, tapPew, scoot, current, lanesOf, sideOfPew, pewOf, ROWS, TOGETHER, starsFor, usherAt } from "../public/js/usher.js";
 import { STAGES } from "../public/js/stages.js";
 import { sideOfX, togetherSummary, armTogether, takeTogether, newTally } from "../public/js/kit/together.js";
 import { TWO, pewEnd, SEAT_W, AISLE } from "../public/js/nave.js";
@@ -110,4 +110,114 @@ test("the app has the chip, no 'friend's side' message, a color on each usher", 
   assert.ok(!/friend/i.test(app), "taps on the other side do nothing, quietly");
   const nave = readFileSync(new URL("../public/js/nave.js", import.meta.url), "utf8");
   assert.ok(/RingGeometry/.test(nave) && /TWO\[id\]\.color/.test(nave));
+});
+
+// ── two pretend ushers (his playtest, Dec 2026): a lively opening, and 3 stars within reach of a pair ──
+const sideOfPewId = (id) => (id % 2 === 0 ? "blue" : "red");
+/** Both sides play: each taps every `every` s (smart: picks the pew with the most room and asks people to scoot). */
+function playTwo(every, { seed = 7, smart = true, stage, cap = 1500, upTo = Infinity } = {}) {
+  const g = newGame({ seed, stage, players: 2 });
+  const run = (p) => { let best = 0, n = 0; for (const s of p.seats) { n = s ? 0 : n + 1; best = Math.max(best, n); } return best; };
+  const wait = { blue: 0, red: 0 };
+  while (!g.over && g.t < cap && g.t < upTo) {
+    tick(g, 0.1);
+    for (const side of ["blue", "red"]) {
+      wait[side] -= 0.1; if (wait[side] > 0) continue; wait[side] = every;
+      const fam = current(g, side); if (!fam) continue;
+      const need = fam.size - fam.seated, at = g.lanes[side].at, mine = g.pews.filter((p) => sideOfPewId(p.id) === side);
+      if (at === null || g.pews[at].seats.every(Boolean)) {
+        const room = (p) => (smart ? Math.max(run(p), p.seats.filter((s) => !s || !s.stay).length - p.seats.filter((s) => s && !s.stay).length) : run(p));
+        const pews = mine.filter((p) => p.seats.some((s) => !s)).sort((a, b) => Math.min(room(b), need) - Math.min(room(a), need) || a.id - b.id);
+        if (pews.length) tapPew(g, pews[0].id, side);
+      } else if (smart && run(g.pews[at]) < need && g.pews[at].seats.filter((s) => !s).length > run(g.pews[at]) && scoot(g, at, +1).type === "scooted") { /* made room */ }
+      else tapPew(g, at, side);
+    }
+  }
+  return g;
+}
+
+test("a lively opening: the second family is at the doors within seconds, and the first minute is busy on both sides", () => {
+  for (const stage of STAGES) for (const seed of [1, 2, 3]) {
+    const g = newGame({ seed, stage, players: 2 }), first = {};
+    for (let i = 0; i < 100 && !g.over; i++) for (const ev of tick(g, 0.1)) if (ev.type === "arrive" && first[ev.side] === undefined) first[ev.side] = g.t;
+    assert.ok(first.blue <= 3.2 && first.red <= 3.2, `${stage.id}: both sides get a second family quickly (${JSON.stringify(first)})`);
+  }
+  // not slower than before at the start: in the first 30 s each side gets at least 3 more families on the church stages
+  for (const stage of STAGES.filter((s) => !s.endless)) {
+    const g = newGame({ seed: 4, stage, players: 2 }); const n = { blue: 0, red: 0 };
+    for (let i = 0; i < 300; i++) for (const ev of tick(g, 0.1)) if (ev.type === "arrive") n[ev.side]++;
+    assert.ok(n.blue >= 3 && n.red >= 3, `${stage.id}: ${JSON.stringify(n)}`);
+  }
+});
+
+test("two players: 3 stars within reach of a pair (a careful pair every church; a casual pair most)", () => {
+  for (const stage of STAGES) {
+    const solo = newGame({ seed: 1, stage }), duo = newGame({ seed: 1, stage, players: 2 });
+    assert.ok(duo.stage.star3 <= (stage.endless ? 800 : solo.stage.star3 * 0.85), `${stage.id}: two-player 3 stars ${duo.stage.star3} vs solo ${solo.stage.star3}`);
+    let careful = 0, casual = 0, idle = 0;
+    for (const seed of [1, 2, 3, 7, 42, 11, 13]) {
+      if (stage.endless) { if (starsFor(playTwo(4, { seed, stage })) === 3) careful++; if (starsFor(playTwo(5, { seed, stage, smart: false })) >= 2) casual++; }
+      else { if (starsFor(playTwo(5, { seed, stage })) === 3) careful++; if (starsFor(playTwo(6, { seed, stage, smart: false })) === 3) casual++; }
+      if (starsFor(playTwo(1e9, { seed, stage })) === 1) idle++;
+    }
+    assert.equal(idle, 7, `${stage.id}: nobody playing is 1 star`);
+    assert.ok(careful >= (stage.endless ? 5 : 7), `${stage.id}: a careful pair gets 3 stars on ${careful} of 7`);
+    assert.ok(casual >= 5, `${stage.id}: a casual pair gets ${stage.endless ? "2+" : "3"} stars on ${casual} of 7`);
+  }
+});
+
+test("each side can have its own usher: its rules apply to its own pews only", () => {
+  const g = newGame({ seed: 5, regulars: 0, players: 2, ushers: { blue: { noScoot: true }, red: { moveStayers: true } } });
+  assert.equal(usherAt(g, 0).noScoot, true); assert.equal(usherAt(g, 1).noScoot, undefined); assert.equal(usherAt(g, 1).moveStayers, true);
+  tapPew(g, 0, "blue"); assert.equal(scoot(g, 0, 1).type, "shy", "blue's shy usher"); 
+  tapPew(g, 1, "red"); assert.notEqual(scoot(g, 1, 1).type, "shy", "red's usher scoots");
+});
+
+test("the app: all stages and an usher for each player in the setup, Play together again, the shared score on the end screen", () => {
+  const app = readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
+  assert.ok(/stageChoices\(STAGES/.test(app) && /perPlayer: true/.test(app) && /choices: USHERS\.map/.test(app), "every stage, an usher each");
+  assert.ok(/addPlayTogetherAgain\(app/.test(app) && /score: g\.score, stars/.test(app), "play together again + score and stars");
+  assert.ok(/ushers: whoBy/.test(app) && /usherIds:/.test(app));
+});
+
+// ── "Play together again": a big button on every two-player end screen that keeps the round for two ──
+test("Play together again: arms the one-shot again (same stage), the solo choices stay but smaller; other entries stay solo", async () => {
+  const { addPlayTogetherAgain } = await import("../public/js/kit/together.js");
+  const handlers = [];
+  const classes = ["btn", "big"];
+  const solo = { classList: { replace: (a, b) => { classes[classes.indexOf(a)] = b; } }, getAttribute: () => "#/play/sunday" };
+  const row = { querySelector: () => solo, querySelectorAll: () => [solo], insertAdjacentHTML: (where, html) => { assert.equal(where, "beforebegin"); assert.match(html, /Play together again/); assert.match(html, /tg-again/); } };
+  const btn = { addEventListener: (_t, fn) => handlers.push(fn) };
+  const root = { querySelector: (sel) => (sel === ".finish .row.center" ? row : sel === "[data-tg-again]" ? btn : null) };
+  let reran = 0;
+  assert.equal(takeTogether(), false, "solo until asked");
+  assert.ok(addPlayTogetherAgain(root, { onAgain: () => { reran++; } }));
+  assert.deepEqual(classes, ["btn", "small"], "the ordinary Play again becomes smaller");
+  let prevented = false;
+  handlers[0]({ preventDefault: () => { prevented = true; } });
+  assert.ok(prevented && reran === 1, "the round is re-run");
+  assert.equal(takeTogether(), true, "and it is a round for two");
+  assert.equal(takeTogether(), false, "the one after that (any other entry) is solo again");
+  assert.equal(addPlayTogetherAgain({ querySelector: () => null }), null, "no finish screen, no button");
+});
+
+test("the end screen shows the shared score, its stars, and Blue and Red's counts", async () => {
+  const { togetherSummaryHtml } = await import("../public/js/kit/together.js");
+  const s = togetherSummaryHtml({ blue: 11, red: 11 }, { verb: "seated", thing: "person", things: "people", score: 312, stars: 2, need: "333 for three stars" });
+  assert.match(s.html, /tg-score-num">312</); assert.match(s.html, /★★☆/); assert.match(s.html, /333 for three stars/);
+  assert.match(s.html, /Blue 11/); assert.match(s.html, /Red 11/);
+  assert.match(s.spoken, /scored 312 and earned 2 stars/); assert.match(s.spoken, /Blue 11\. Red 11\./);
+  assert.ok(!/win|lose|beat/i.test(s.spoken), "even or not, nobody wins or loses");
+  assert.ok(!/tg-score/.test(togetherSummaryHtml({ blue: 1, red: 0 }, {}).html), "without a score there is no score card (as before)");
+});
+
+test("the setup sheet offers every stage (locked ones marked) and a character for each player", async () => {
+  const { stageChoices } = await import("../public/js/kit/together.js");
+  const open = [true, false, false, false, false];
+  const all = stageChoices(STAGES, (i) => open[i], () => "locked");
+  assert.equal(all.length, STAGES.length); assert.ok(all.some((c) => c.id === "adoration"), "the endless night is offered");
+  assert.equal(all.filter((c) => c.locked).length, STAGES.length - 1);
+  const src = readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
+  assert.match(src, /characters: \{ label: "usher", perPlayer: true/); assert.match(src, /USHERS\.map/);
+  assert.match(src, /onPlay: \(id, _2, chars\) => \{ pair = \{ \.\.\.chars \}/);
 });

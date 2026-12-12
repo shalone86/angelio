@@ -18,7 +18,7 @@ import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { registerGamepadHandler } from "./kit/gamepad.js";
 import { newGame, tick, tapPew, scoot, autoScoot, current, starsFor, sideOfPew } from "./usher.js";
-import { sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml } from "./kit/together.js";
+import { sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, stageChoices, addPlayTogetherAgain } from "./kit/together.js";
 import { USHERS, usherById, usherOpen } from "./ushers.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
 import { createNave, loadModels, MODELS } from "./nave.js";
@@ -106,11 +106,15 @@ function viewHome(menu = false) {
     ${gamesLink}`;
   // "Play together": a small chip, a short setup, then a round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
-    const open = STAGES.filter((st, i) => isOpen(i, starsOf));
-    const last = open.find((st) => st.id === S.settings().lastStage) ?? open[0];
-    openTogetherSetup({ choices: open.map((st) => ({ id: st.id, label: `${st.icon} ${st.name}` })), chosen: last.id,
-      ask: "Each of you has an usher and your own families. Ready?",
-      onPlay: (id) => { armTogether(); location.hash = `#/play/${id}`; } });
+    const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
+    const starsId = (id) => starsOf(stageById(id));
+    const mine = myUsher().id, pair0 = { blue: pair.blue ?? mine, red: pair.red ?? mine };
+    openTogetherSetup({
+      choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.opensAfter ? stageById(st.opensAfter) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id,
+      characters: { label: "usher", perPlayer: true, chosen: pair0,
+        choices: USHERS.map((u) => ({ id: u.id, label: `${u.icon} ${u.name.replace(/ Usher$/, "")}`, ...(usherOpen(u, starsId) ? {} : { locked: `Get 2 stars in ${stageById(u.opensAfter).name} to meet ${u.name}.` }) })) },
+      ask: "Each of you picks an usher and has your own families. Ready?",
+      onPlay: (id, _2, chars) => { pair = { ...chars }; armTogether(); location.hash = `#/play/${id}`; } });
   });
   const perk = app.querySelector(".char-perk");
   app.querySelectorAll("[data-usher]").forEach((b) => b.addEventListener("click", () => {
@@ -128,6 +132,8 @@ function viewHome(menu = false) {
   }));
   speak("Families are coming to Mass! Can you find everyone a seat? Pick a church.");
 }
+/** The ushers Blue and Red picked on the setup sheet (kept for "Play together again"). */
+let pair = {};
 /** The usher you picked (if it's open; else the first). */
 function myUsher() { const u = usherById(S.settings().usher); return usherOpen(u, (id) => starsOf(stageById(id))) ? u : USHERS[0]; }
 
@@ -194,11 +200,14 @@ function viewPlay(stageId) {
     say(bubble, "Opening the church doors…", { speakText: false });
     const models = await loadModels(MODELS);
     if (!alive) return;
-    const who = myUsher();
-    nave = createNave(canvas, { models, rite: stage.rite, night: !!stage.endless, usherId: who.id, speed: who.speed, two });
+    const openUsher = (id) => { const u = usherById(id); return usherOpen(u, starsById) ? u : myUsher(); };
+    const whoBy = two ? { blue: openUsher(pair.blue), red: openUsher(pair.red) } : null;
+    const who = whoBy?.blue ?? myUsher();
+    nave = createNave(canvas, { models, rite: stage.rite, night: !!stage.endless, usherId: who.id, speed: who.speed, two,
+      usherIds: two ? { blue: whoBy.blue.id, red: whoBy.red.id } : {}, speeds: two ? { blue: whoBy.blue.speed, red: whoBy.red.speed } : {} });
     const fitView = () => nave?.resize({ top: ($(".hud")?.offsetHeight ?? 56) + 6, bottom: (bubble.offsetHeight || 60) + ($(".line-up")?.offsetHeight ?? 40) + 20 });
     fitView(); addEventListener("resize", fitView);
-    const g = newGame({ seed: daily ? dailySeed("usher", dateKey) : Math.floor(Math.random() * 1e9), stage, usher: who, players: two ? 2 : 1 });
+    const g = newGame({ seed: daily ? dailySeed("usher", dateKey) : Math.floor(Math.random() * 1e9), stage, usher: who, players: two ? 2 : 1, ushers: whoBy ?? {} });
     window.__usher = { game: g, nave }; // (for the browser tests)
     const laneAt = (side) => (two ? g.lanes[side].at : g.at);
     for (const side of sides) { nave.family(current(g, side), side); lane.get(side).lastFront = current(g, side)?.id ?? null; }
@@ -385,6 +394,7 @@ function viewPlay(stageId) {
         beatBest = newBest && old > 0; // bonus bells only for beating a best you had
         S.setSetting(bestKey(stage, two), best);
         bestLine = `<p class="final-score">${two ? "Together you scored" : "You scored"} <b>${g.score}</b>${newBest ? " · a new best!" : ` · ${two ? "your best together" : "your best"}: ${best}`}</p>`;
+        if (two) bestLine = `<p class="final-score">${newBest ? "A new best together!" : `Your best together: ${best}`}</p>`; // (the big score is in the card below)
       }
       cancelAnimationFrame(raf); stopGp(); nave.dispose(); nave = null;
       document.body.classList.remove("usher-game");
@@ -394,7 +404,7 @@ function viewPlay(stageId) {
       const fresh = USHERS.filter((u) => usherOpen(u, starsById) && !unlockedBefore.has(u.id));
       if (fresh.length) app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", `<p class="finish-unlock">🎉 You can play as ${fresh.map((u) => `<b>${esc(u.name)}</b>`).join(" and ")} now!</p>`);
       const openUshers = USHERS.filter((u) => usherOpen(u, starsById)), pickedId = myUsher().id;
-      if (openUshers.length >= 2) {
+      if (openUshers.length >= 2 && !two) {
         app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", `
           <div class="finish-pick">
             <p class="finish-pick-label">Pick your usher for next time:</p>
@@ -409,8 +419,9 @@ function viewPlay(stageId) {
         }));
       }
       if (two) {
-        const sum = togetherSummaryHtml({ blue: g.by.blue.people, red: g.by.red.people }, { verb: "seated", thing: "person", things: "people" });
+        const sum = togetherSummaryHtml({ blue: g.by.blue.people, red: g.by.red.people }, { verb: "seated", thing: "person", things: "people", score: g.score, stars, need: stars < 3 ? `${g.stage.star3} for three stars` : "" });
         app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", sum.html);
+        addPlayTogetherAgain(app, { onAgain: route });
         whenQuiet().then(() => { if (alive) speak(sum.spoken); }); // after the sticker line, not over it
       }
       app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", `${bestLine}

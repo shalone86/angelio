@@ -37,10 +37,13 @@ export function togetherSummary(tally, { verb = "did", thing = "thing", things =
   const split = `Blue ${tally.blue} · Red ${tally.red}`;
   return { line, split, cheer, spoken: `${line} Blue ${tally.blue}. Red ${tally.red}. ${cheer}` };
 }
-/** The summary as HTML for the finish screen. */
-export function togetherSummaryHtml(tally, opts) {
-  const s = togetherSummary(tally, opts);
-  return { ...s, html: `<div class="tg-sum" role="status"><b class="tg-sum-line">${esc(s.line)}</b>
+/** The summary as HTML for the finish screen. `score` (a number) adds a big shared score with its stars (`stars`, and
+ * `need`, e.g. "370 for three stars") above the Blue / Red counts, so a tie or an even game still shows how well the pair did. */
+export function togetherSummaryHtml(tally, opts = {}) {
+  const s = togetherSummary(tally, opts), { score, stars, need } = opts;
+  const card = score == null ? "" : `<div class="tg-score" aria-label="Your score together"><span class="tg-score-label">Your score together</span><b class="tg-score-num">${score}</b>${stars == null ? "" : `<span class="tg-score-stars" aria-label="${stars} of 3 stars">${"★".repeat(stars)}${"☆".repeat(3 - stars)}</span>`}${need ? `<span class="tg-score-need">${esc(need)}</span>` : ""}</div>`;
+  const spoken = score == null ? s.spoken : `Together you scored ${score}${stars == null ? "" : ` and earned ${stars} ${stars === 1 ? "star" : "stars"}`}! Blue ${tally.blue}. Red ${tally.red}. ${s.cheer}`;
+  return { ...s, spoken, html: `${card}<div class="tg-sum" role="status"><b class="tg-sum-line">${esc(s.line)}</b>
     <span class="tg-sum-split"><span class="tg-pill blue">${PLAYERS.blue.dot} Blue ${tally.blue}</span><span class="tg-pill red">${PLAYERS.red.dot} Red ${tally.red}</span></span>
     <span class="tg-sum-cheer">${esc(s.cheer)}</span></div>` };
 }
@@ -49,6 +52,25 @@ export function togetherSummaryHtml(tally, opts) {
 let armed = false;
 export const armTogether = () => { armed = true; };
 export const takeTogether = () => { const a = armed; armed = false; return a; };
+
+/** On a two-player finish screen: a big "👥 Play together again" (same stage, both players: it re-arms the one-shot first)
+ * above the normal solo choices, which become smaller. `onAgain` re-runs the round (else the Play-again link's address is
+ * opened). Call right after `showFinish`. */
+export function addPlayTogetherAgain(root, { onAgain } = {}) {
+  style();
+  const row = root.querySelector(".finish .row.center");
+  if (!row) return null;
+  const again = row.querySelector("[data-again]");
+  const href = again?.getAttribute("href") ?? "#/";
+  row.querySelectorAll(".btn.big").forEach((b) => b.classList.replace("big", "small"));
+  row.insertAdjacentHTML("beforebegin", `<div class="tg-again-row"><a class="btn big primary tg-again" href="${esc(href)}" data-tg-again>👥 Play together again</a></div>`);
+  const b = root.querySelector("[data-tg-again]");
+  b.addEventListener("click", (e) => {
+    armTogether();
+    if (onAgain) { e.preventDefault(); onAgain(); }
+  });
+  return b;
+}
 
 let styled = false;
 function style() {
@@ -75,7 +97,8 @@ function style() {
 .tg-stages { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 10px 0 4px; }
 .tg-stages button { min-height: 44px; padding: 6px 12px; border-radius: 14px; border: 2px solid #cfd6e4; background: #fff; font: inherit; font-weight: 800; font-size: .88rem; color: inherit; cursor: pointer; }
 .tg-stages button[aria-pressed="true"] { border-color: #3b2a12; background: #ffe9a8; }
-.tg-go { display: block; width: 100%; min-height: 56px; margin-top: 12px; border-radius: 18px; border: 0; font: inherit; font-weight: 900; font-size: 1.2rem; background: #2e9d4a; color: #fff; cursor: pointer; box-shadow: 0 3px 0 rgb(0 0 0 / .2); }
+.tg-go { position: sticky; bottom: 0; box-shadow: 0 -12px 0 6px #fffaf0, 0 3px 0 rgb(0 0 0 / .2); display: block; width: 100%; min-height: 56px; margin-top: 12px; border-radius: 18px; border: 0; font: inherit; font-weight: 900; font-size: 1.2rem; background: #2e9d4a; color: #fff; cursor: pointer; box-shadow: 0 3px 0 rgb(0 0 0 / .2); }
+.tg-sheet::after { content: none; }
 .tg-no { display: inline-block; min-height: 44px; margin-top: 6px; padding: 8px 14px; background: none; border: 0; font: inherit; font-weight: 700; color: #6b5d48; cursor: pointer; text-decoration: underline; }
 .tg-counts { position: absolute; left: 0; right: 0; z-index: 4; display: flex; justify-content: center; gap: 10px; pointer-events: none; }
 .tg-count { display: flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 16px; font-weight: 900; font-size: 1.05rem; color: #fff; box-shadow: 0 2px 0 rgb(0 0 0 / .3); }
@@ -89,6 +112,19 @@ function style() {
 .tg-sum-split { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 .tg-pill { padding: 6px 14px; border-radius: 999px; font-weight: 900; color: #fff; }
 .tg-pill.blue { background: ${PLAYERS.blue.hex}; } .tg-pill.red { background: ${PLAYERS.red.hex}; }
+.tg-score { margin: 8px auto 4px; display: grid; gap: 2px; justify-items: center; padding: 10px 22px; border-radius: 22px; background: #fff7dc; border: 3px solid #f0b429; color: #3b2a12; }
+.tg-score-label { font-weight: 800; font-size: .95rem; }
+.tg-score-num { font-size: 3rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.tg-score-stars { font-size: 2rem; letter-spacing: .1em; color: #f0b429; }
+.tg-score-need { font-size: .9rem; font-weight: 700; color: #6b5d48; }
+.tg-again-row { margin: 12px 0 4px; display: flex; justify-content: center; }
+.btn.big.tg-again { width: min(100%, 440px); box-sizing: border-box; min-height: 68px; font-size: 1.35rem; padding: 12px 20px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.tg-who { margin: 8px 0 2px; display: grid; gap: 4px; }
+.tg-who-label { font-weight: 900; font-size: .9rem; }
+.tg-who-label.blue { color: ${PLAYERS.blue.hex}; } .tg-who-label.red { color: ${PLAYERS.red.hex}; }
+.tg-stages button[data-lock] { opacity: .6; border-style: dashed; }
+.tg-stages button.blue[aria-pressed="true"] { border-color: ${PLAYERS.blue.hex}; background: ${PLAYERS.blue.soft}; }
+.tg-stages button.red[aria-pressed="true"] { border-color: ${PLAYERS.red.hex}; background: ${PLAYERS.red.soft}; }
 .tg-sum-cheer { font-weight: 800; color: #8a5a00; }
 .pop.blue { color: #d6e8ff; text-shadow: 0 2px 0 #12408a, 0 0 8px ${PLAYERS.blue.hex}; }
 .pop.red { color: #ffe0dd; text-shadow: 0 2px 0 #8a1812, 0 0 8px ${PLAYERS.red.hex}; }
@@ -103,38 +139,57 @@ export function togetherChip() {
 }
 export function wireTogetherChip(root, onTap) { root.querySelector("[data-together]")?.addEventListener("click", onTap); }
 
-/** The setup sheet: the split picture, one line read aloud, an optional row of choices (`choices: [{id, label}]`, `chosen`),
- * optionally a second row (`second: {label, choices, chosen}`, e.g. take turns or race), `intro`/`split: false` for a game that
- * isn't played by sides, and Play. Calls `onPlay(choiceId, secondChoiceId)`; "Not now" just closes. Returns a close function. */
-export function openTogetherSetup({ choices = [], chosen, onPlay, ask = "Ready?", second, intro, split = true, vertical = false } = {}) {
+/** The setup sheet: the split picture, one line read aloud, an optional row of choices (`choices: [{id, label, locked?}]`, `chosen`;
+ * a `locked` one shows 🔒 and says why when tapped, like solo), optionally a second row (`second: {label, choices, chosen}`, e.g. take
+ * turns or race), optionally the game's characters (`characters: {label, choices, chosen, perPlayer}`: with `perPlayer` a row for
+ * Blue and one for Red, `chosen` is `{blue, red}`; else one shared row; an array of such sets gives several, e.g. a helper and a card design), `intro`/`split: false` for a game that isn't played
+ * by sides, and Play. Calls `onPlay(choiceId, secondChoiceId, chars)` (`chars`: `{blue, red}` or the shared id, or an array of those for an array of sets); "Not now" just
+ * closes. Returns a close function. */
+export function openTogetherSetup({ choices = [], chosen, onPlay, ask = "Ready?", second, characters, intro, split = true, vertical = false } = {}) {
   style();
   const back = document.createElement("div");
   back.className = "tg-back";
   const [a, b] = vertical ? ["top", "bottom"] : ["left", "right"]; // an upright screen is split top / bottom
   const text = `${intro ?? `Blue plays the ${a} side, Red plays the ${b} side.`} ${ask}`;
-  let pick = chosen ?? choices[0]?.id, pick2 = second?.chosen ?? second?.choices?.[0]?.id;
+  const firstOpen = (list) => list?.find((c) => !c.locked)?.id;
+  let pick = chosen ?? firstOpen(choices), pick2 = second?.chosen ?? firstOpen(second?.choices);
+  // the game's characters: one set (a row for each player when `perPlayer`, else one shared row), or an array of sets (e.g. a helper and a card design)
+  const sets = [].concat(characters ?? []).filter((c) => c.choices?.length > 1);
+  const state = sets.map((c) => (c.perPlayer ? { blue: c.chosen?.blue ?? firstOpen(c.choices), red: c.chosen?.red ?? firstOpen(c.choices) } : { shared: c.chosen ?? firstOpen(c.choices) }));
+  const btn = (c, attr, on, cls = "") => `<button type="button" class="${cls}" ${attr}="${esc(c.id)}"${c.locked ? ` data-lock="${esc(c.locked)}"` : ""} aria-pressed="${on}">${c.locked ? "🔒 " : ""}${esc(c.label)}</button>`;
+  const charRow = (set, k, who) => `<div class="tg-who"><span class="tg-who-label ${who === "shared" ? "" : who}">${who === "shared" ? esc(set.label ?? "Who plays?") : `${PLAYERS[who].dot} ${PLAYERS[who].name}${set.label ? `: ${esc(set.label)}` : ""}`}</span>
+      <div class="tg-stages" role="group" aria-label="${esc(set.label ?? "Pick a helper")}${who === "shared" ? "" : ` for ${PLAYERS[who].name}`}">${set.choices.map((c) => btn(c, `data-ch-${k}-${who}`, c.id === state[k][who], who === "shared" ? "" : who)).join("")}</div></div>`;
+  const charHtml = sets.map((set, k) => (set.perPlayer ? SIDES.map((w) => charRow(set, k, w)).join("") : charRow(set, k, "shared"))).join("");
   back.innerHTML = `<div class="tg-sheet" role="dialog" aria-modal="true" aria-label="Play together">
       <h2>👥 Play together</h2>
       ${split ? `<div class="tg-split${vertical ? " v" : ""}" aria-hidden="true"><div class="blue"><span><span class="big">🔵</span>Blue${vertical ? " " : "<br>"}${a} side</span></div><div class="red"><span><span class="big">🔴</span>Red${vertical ? " " : "<br>"}${b} side</span></div></div>` : ""}
       <p>${intro ? `${esc(intro)}<br>` : `Blue plays the <b>${a}</b> side.<br>Red plays the <b>${b}</b> side.<br>`}${esc(ask)}</p>
-      ${choices.length > 1 ? `<div class="tg-stages" role="group" aria-label="Pick a place">${choices.map((c) => `<button type="button" data-c="${esc(c.id)}" aria-pressed="${c.id === pick}">${esc(c.label)}</button>`).join("")}</div>` : ""}
-      ${second?.choices?.length > 1 ? `<div class="tg-stages" role="group" aria-label="${esc(second.label ?? "How to play")}">${second.choices.map((c) => `<button type="button" data-c2="${esc(c.id)}" aria-pressed="${c.id === pick2}">${esc(c.label)}</button>`).join("")}</div>` : ""}
+      ${choices.length > 1 ? `<div class="tg-stages" role="group" aria-label="Pick a place">${choices.map((c) => btn(c, "data-c", c.id === pick)).join("")}</div>` : ""}
+      ${second?.choices?.length > 1 ? `<div class="tg-stages" role="group" aria-label="${esc(second.label ?? "How to play")}">${second.choices.map((c) => btn(c, "data-c2", c.id === pick2)).join("")}</div>` : ""}
+      ${charHtml}
       <button type="button" class="tg-go" data-go>▶ Play</button>
       <button type="button" class="tg-no" data-no>Not now</button>
     </div>`;
   document.body.append(back);
   const close = () => back.remove();
   back.addEventListener("click", (e) => { if (e.target === back) close(); });
-  back.querySelectorAll("[data-c]").forEach((b) => b.addEventListener("click", () => {
-    pick = b.dataset.c; back.querySelectorAll("[data-c]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+  // a locked choice only says what opens it (like the lock on the solo screen); the rest select
+  const wire = (attr, set) => back.querySelectorAll(`[${attr}]`).forEach((el) => el.addEventListener("click", () => {
+    if (el.dataset.lock) { speak(el.dataset.lock); return; }
+    set(el.getAttribute(attr)); back.querySelectorAll(`[${attr}]`).forEach((x) => x.setAttribute("aria-pressed", String(x === el)));
   }));
-  back.querySelectorAll("[data-c2]").forEach((b) => b.addEventListener("click", () => {
-    pick2 = b.dataset.c2; back.querySelectorAll("[data-c2]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
-  }));
+  wire("data-c", (v) => { pick = v; });
+  wire("data-c2", (v) => { pick2 = v; });
+  sets.forEach((set, k) => { for (const who of set.perPlayer ? SIDES : ["shared"]) wire(`data-ch-${k}-${who}`, (v) => { state[k][who] = v; }); });
   back.querySelector("[data-no]").addEventListener("click", close);
-  back.querySelector("[data-go]").addEventListener("click", () => { close(); onPlay?.(pick, pick2); });
+  back.querySelector("[data-go]").addEventListener("click", () => { close(); const out = sets.map((set, k) => (set.perPlayer ? { blue: state[k].blue, red: state[k].red } : state[k].shared)); onPlay?.(pick, pick2, Array.isArray(characters) ? out : out[0]); });
   speak(text);
   return close;
+}
+
+/** Stage choices for the setup: every stage, the ones not open yet marked locked (`req(stage, i)` says what opens it). */
+export function stageChoices(stages, isOpen, req) {
+  return stages.map((st, i) => ({ id: st.id, label: `${st.icon ?? ""} ${st.name}`.trim(), ...(isOpen(i) ? {} : { locked: req ? req(st, i) : `Get two stars on the stage before to open ${st.name}.` }) }));
 }
 
 /** The two small counters (blue, then red, centered under the top bar) added to `host` (position: relative/absolute, `top` in px/css).

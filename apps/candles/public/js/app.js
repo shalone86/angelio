@@ -13,7 +13,7 @@ import * as FX from "./kit/fx.js";
 import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { registerGamepadHandler } from "./kit/gamepad.js";
-import { PLAYERS, sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml } from "./kit/together.js";
+import { PLAYERS, sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, stageChoices, addPlayTogetherAgain } from "./kit/together.js";
 import { newGame, taperOf, sideOfCandle, tick, tapCandle, tapLamp, tapBigCandle, chainBonus, lightFree, helperLight, blockedNeedy, blockerOf, COMBO_GAP, starsFor, needy, multFor, WALK_IN, outLimit } from "./game.js";
 import { seasonOf, byzantineSeasonOf, COLORS } from "./season.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
@@ -94,9 +94,9 @@ function viewHome(menu = false) {
     ${gamesLink}`;
   // "Play together": a small chip, a short setup, then a round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
-    const open = STAGES.filter((st, i) => isOpen(i, starsOf));
-    const last = open.find((st) => st.id === S.settings().lastStage) ?? open[0];
-    openTogetherSetup({ choices: open.map((st) => ({ id: st.id, label: `${st.icon} ${st.name}` })), chosen: last.id,
+    const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
+    // (every church and Adoration at Night, the locked ones with what opens them; Candle Rack has no characters to pick)
+    openTogetherSetup({ choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.opensAfter ? stageById(st.opensAfter) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id,
       onPlay: (id) => { armTogether(); location.hash = `#/play/${id}`; } });
   });
   speak(`${season.say} Mass starts soon. Can you get the church ready? Pick a church.`);
@@ -384,8 +384,9 @@ function viewPlay(stageId) {
       });
       const fin = app.querySelector(".finish h1");
       if (two) {
-        const sum = togetherSummaryHtml({ blue: g.by.blue.lit, red: g.by.red.lit }, { verb: "lit", thing: "candle" });
+        const sum = togetherSummaryHtml({ blue: g.by.blue.lit, red: g.by.red.lit }, { verb: "lit", thing: "candle", score: g.score, stars, need: stars < 3 ? `${g.stage.star3} for three stars` : "" });
         fin?.insertAdjacentHTML("afterend", sum.html);
+        addPlayTogetherAgain(app, { onAgain: route });
         whenQuiet().then(() => { if (alive) speak(sum.spoken); }); // after the sticker line, not over it
       }
       fin?.insertAdjacentHTML("afterend", `${bestLine}

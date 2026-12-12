@@ -52,8 +52,9 @@ const progress = (g) => (g.stage.endless ? Math.min(1, g.t / RAMP) : g.t / g.len
 
 // TOGETHER (two players on one device, kit/together.js): the church is split down the aisle, Blue plays the left racks
 // (0, 2), Red the right (1, 3). One shared score, combo and lamp; each side has its own taper and tally. A bit busier so
-// two kids have enough to do, and the star goals grow with it.
-export const TOGETHER = { burn: 1.25, people: 1.35, extraPeople: 1, more: 1.3, stars: 1.7 };
+// two kids have enough to do. Stars: 3 stars asks `stars` times solo's score (it was 1.7: too hard; tuned with pretend pairs in
+// test/together.test.js: a pair that taps about once every 1.6 s each gets 3 stars on most nights, a pair at 2.5 s gets 2).
+export const TOGETHER = { burn: 1.25, people: 1.35, extraPeople: 1, more: 1.3, stars: 0.65 };
 /** Which side a rack is on: the even racks stand left of the aisle (Blue), the odd ones right (Red). Same in every church. */
 export const sideOfRack = (rack) => (rack % 2 ? "red" : "blue");
 /** Which player's candle this is. */

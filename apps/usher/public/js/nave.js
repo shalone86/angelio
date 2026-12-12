@@ -59,7 +59,7 @@ export const pewEnd = (pew, two = false) => { const { row, side } = pewOf(pew); 
 export const TWO = { blue: { color: "#2f7de1", home: -7, axis: -2.2 }, red: { color: "#e0453f", home: 7, axis: 2.2 } };
 export const doorOffsets2 = (n) => doorOffsets(n).map(([x, z]) => [x * 0.55, z]);
 
-export function createNave(canvas, { models = {}, rite = "roman", night = false, usherId = "usher", speed = 1, two = false }) {
+export function createNave(canvas, { models = {}, rite = "roman", night = false, usherId = "usher", speed = 1, two = false, usherIds = {}, speeds = {} }) {
   const BYZ = rite === "byzantine";
   const THREE = window.THREE;
   const R = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -234,13 +234,14 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
 
   // you: the usher (his server stands in until the usher's poses are made)
   // which usher you picked (ushers.js): his models when he makes them, stand-ins until then
-  const U = { usher: ["usher", "server", 1.06], young: ["usher-young", "child", 0.89], experienced: ["usher-old", "grandfather", 1.02], respected: ["usher-respected", "man", 1.06] }[usherId] ?? ["usher", "server", 1.06];
-  const mkUsher = () => actor({ idle: [`${U[0]}-idle`, `${U[1]}-idle`, `${U[1]}-walk`, "server-idle"], walk: [`${U[0]}-walk`, `${U[1]}-walk`, "server-walk"],
-    point: [`${U[0]}-point`, `${U[0]}-idle`, `${U[1]}-idle`, `${U[1]}-walk`, "server-idle"] }, randomLook(), U[2], "#2a3a5a");
+  // (two players: each can pick their own usher, `usherIds: {blue, red}`, each with its own walking speed in `speeds`)
+  const UL = { usher: ["usher", "server", 1.06], young: ["usher-young", "child", 0.89], experienced: ["usher-old", "grandfather", 1.02], respected: ["usher-respected", "man", 1.06] };
+  const mkUsher = (id = usherId) => { const U = UL[id] ?? UL.usher; return actor({ idle: [`${U[0]}-idle`, `${U[1]}-idle`, `${U[1]}-walk`, "server-idle"], walk: [`${U[0]}-walk`, `${U[1]}-walk`, "server-walk"],
+    point: [`${U[0]}-point`, `${U[0]}-idle`, `${U[1]}-idle`, `${U[1]}-walk`, "server-idle"] }, randomLook(), U[2], "#2a3a5a"); };
   // the doors' lines: one (solo), or one for Blue and one for Red, each with its own usher, its own spot at the doors and its own column up the aisle
   const lanes = {};
   for (const id of two ? ["blue", "red"] : ["solo"]) {
-    const lane = { id, usher: mkUsher(), home: { x: two ? TWO[id].home : 0, z: DOORS_Z - 4 }, axis: two ? TWO[id].axis : 0, walking: [], dir: id === "red" ? 5 : -5 };
+    const lane = { id, speed: two ? (speeds[id] ?? speed) : speed, usher: mkUsher(two ? (usherIds[id] ?? usherId) : usherId), home: { x: two ? TWO[id].home : 0, z: DOORS_Z - 4 }, axis: two ? TWO[id].axis : 0, walking: [], dir: id === "red" ? 5 : -5 };
     lane.usher.place(lane.home.x, lane.home.z, "idle");
     if (two) { // a colored ring on the floor under the usher and a colored gem over their head: who is Blue's and who is Red's
       const c = TWO[id].color, ring = new THREE.Mesh(new THREE.RingGeometry(3, 4.2, 28), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide, transparent: true, opacity: 0.95 }));
@@ -338,16 +339,16 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
     const { side: pewSide } = pewOf(pew), end = pewEnd(pew, two), famX = two ? ax : (pewSide === 0 ? -2.2 : 2.2);
     const active = lane.walking.filter(Boolean);
     await Promise.all([
-      usher.goTo(ax, usher.g.position.z, 20 * speed),
-      ...active.map((a, i) => a.goTo(ax, usher.g.position.z + 5.2 + i * WALK_GAP, 20 * speed)),
+      usher.goTo(ax, usher.g.position.z, 20 * lane.speed),
+      ...active.map((a, i) => a.goTo(ax, usher.g.position.z + 5.2 + i * WALK_GAP, 20 * lane.speed)),
     ]);
     await Promise.all([
-      usher.goTo(ax, end.z + 2.5, 20 * speed),
-      ...active.map((a, i) => a.goTo(ax, end.z + 2.5 + 5.2 + i * WALK_GAP, 20 * speed)),
+      usher.goTo(ax, end.z + 2.5, 20 * lane.speed),
+      ...active.map((a, i) => a.goTo(ax, end.z + 2.5 + 5.2 + i * WALK_GAP, 20 * lane.speed)),
     ]);
     await Promise.all([
-      usher.goTo(end.x, end.z, 20 * speed),
-      ...active.map((a, i) => a.goTo(famX, end.z + 2.5 + i * WALK_GAP, 20 * speed)),
+      usher.goTo(end.x, end.z, 20 * lane.speed),
+      ...active.map((a, i) => a.goTo(famX, end.z + 2.5 + i * WALK_GAP, 20 * lane.speed)),
     ]);
     usher.pose("point"); usher.g.rotation.y = pewSide === 0 ? -Math.PI / 2 : Math.PI / 2;
     active.forEach((a) => { a.pose("idle"); a.g.rotation.y = Math.PI; });
@@ -383,7 +384,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
     }
     for (const a of [priest, ...servers]) a.g.rotation.y = 0;
   }
-  async function walkHome(side) { const { usher, axis, home } = laneFor(side); await usher.goTo(axis, usher.g.position.z, 20 * speed); await usher.goTo(home.x, home.z, 20 * speed); usher.pose("idle"); usher.g.rotation.y = Math.PI; }
+  async function walkHome(side) { const lane = laneFor(side), { usher, axis, home } = lane; await usher.goTo(axis, usher.g.position.z, 20 * lane.speed); await usher.goTo(home.x, home.z, 20 * lane.speed); usher.pose("idle"); usher.g.rotation.y = Math.PI; }
 
   // ── each frame ──
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();

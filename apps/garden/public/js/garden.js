@@ -41,15 +41,18 @@ const LOCAL = [ // one garden, local x/z (Red's is mirrored left to right)
 export const twoLayout = (kinds) => SIDES2.flatMap((side) => LOCAL.filter((s) => kinds.includes(s.kind)).map((s) => ({
   ...s, id: `${side}-${s.id}`, side, x: GARDEN_X[side] + (side === "blue" ? s.x : -s.x), z: s.z,
 })));
-/** A round for two is a bit busier (critters come more often, one more order) and the star scores scale with it. */
+/** Stars for two (2 stars, 3 stars) by stage, tuned with pretend pairs in test/together.test.js (it was solo's x1.7: too hard): a pair
+ * where each player taps about every 1.8 s gets 3 stars on most rounds; every 2.5 s, 2. (The round is only 45 s; the endless one adds up until the eaten meter fills.) */
+export const TOGETHER_STARS = { garden: [225, 450], orchard: [140, 450], herbs: [110, 300], vigil: [135, 270], endless: [100, 400] };
+/** A round for two is a bit busier (critters come more often, one more order) and the star scores are its own (see above). */
 export function twoStage(stage) {
-  const five = (n) => Math.round((n * 1.7) / 5) * 5;
+  const five = (n) => Math.round((n * 1.7) / 5) * 5, [s2, s3] = TOGETHER_STARS[stage.id] ?? [five(stage.star2 * 0.45), five(stage.star3 * 0.45)];
   return {
     ...stage, together: true,
     pestEvery: stage.pestEvery.map((v) => Math.round(v * 0.62 * 100) / 100),
     maxOrders: stage.maxOrders > 0 ? stage.maxOrders + 1 : 0,
     maxEaten: stage.maxEaten ? Math.round(stage.maxEaten * 1.5) : stage.maxEaten,
-    star2: five(stage.star2), star3: five(stage.star3),
+    star2: s2, star3: s3,
   };
 }
 /** Which player a tap belongs to, by the layout: left of the cart (landscape) or above it (an upright screen) is Blue. */
