@@ -23,6 +23,7 @@ export async function startJesse() {
     stage: $("jesse-stage"), status: $("jesse-status"), card: $("jesse-card"), cardName: $("jesse-name"), cardRef: $("jesse-ref"),
     cardLine: $("jesse-line"), cardJesus: $("jesse-jesus"), cardSay: $("jesse-say"), watchBtn: $("jesse-watch"), skipBtn: $("jesse-skip"),
     hint: $("jesse-hint"), caption: $("jesse-caption"), soundHint: $("jesse-nosound"), openBtn: $("jesse-open"), hangBtn: $("jesse-hang"),
+    tray: $("jesse-tray"),
   };
   // read aloud in the family's recorded voices (the same pick as the games), the computer voice only for the rest
   // (and a note on the tree when this device can't play sound at all)

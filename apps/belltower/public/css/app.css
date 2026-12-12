@@ -127,7 +127,10 @@ a.stage:active { transform: translateY(2px); box-shadow: none; }
 /* Home extras: the season chip wears the season's color; the Bell Ringer's Book link */
 .season-chip { gap: 5px; color: var(--text); border-color: var(--season); box-shadow: inset 4px 0 0 var(--season); }
 .stage.side { background: linear-gradient(155deg, var(--surface), color-mix(in srgb, #c9a44a 16%, var(--surface))); }
+.book-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px; margin: 4px 0 8px; }
+.book-row .book-link { margin: 0; }
 .book-link { display: flex; align-items: center; gap: 12px; margin: 4px 0 8px; padding: 10px 14px; text-decoration: none; color: var(--text); border-radius: 16px; border-width: 1.5px; box-shadow: 0 2px 0 var(--border); }
+.songs-link { border-color: color-mix(in srgb, #f2c230 55%, var(--border)); background: linear-gradient(155deg, var(--surface), color-mix(in srgb, #f2c230 10%, var(--surface))); }
 .book-link .book-icon { font-size: 1.8rem; line-height: 1; }
 .book-link .daily-cta { margin-left: auto; }
 
@@ -282,3 +285,52 @@ body.bell-game .topbar { display: none; }
 .page span { font-size: .92rem; line-height: 1.35; }
 .page .page-say { position: absolute; top: 10px; right: 12px; font-size: .9rem; }
 .page.locked { cursor: default; opacity: .6; border-style: dashed; box-shadow: none; }
+
+/* The Songbook & Sing-Along view */
+.songbook { max-width: 880px; margin: 0 auto; }
+.songbook h1 { margin: 8px 0 2px; }
+.songbook-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; margin: 12px 0 18px; }
+.song-card { display: flex; flex-direction: column; gap: 5px; text-decoration: none; color: var(--text); padding: 12px 14px; }
+.song-tag { font-size: .78rem; font-weight: 800; color: var(--muted); }
+.song-preview { flex: 1; }
+
+.sing-stage { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.sing-head { display: flex; align-items: center; gap: 10px; }
+.sing-title-box { flex: 1; text-align: center; }
+.sing-title-box h1 { margin: 0; font-size: clamp(1.25rem, 4vw, 1.75rem); }
+.sing-title-box p { margin: 2px 0 0; }
+
+.sing-ribbon { position: relative; height: 158px; overflow: hidden; border-radius: 20px; border: 2px solid var(--border);
+  background: linear-gradient(180deg, #fbf7ee 0%, #fff 68%, #f7edd4 100%); box-shadow: inset 0 2px 8px rgb(0 0 0 / .05); }
+.sing-staff { position: absolute; inset: 14px 0 42px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.sing-staff i { display: block; height: 1.5px; background: rgb(120 100 70 / .22); }
+.sing-playhead { position: absolute; top: 8px; bottom: 8px; left: 24%; width: 4px; margin-left: -2px; border-radius: 99px;
+  background: linear-gradient(180deg, #f59e0b, #fbbf24); box-shadow: 0 0 12px rgb(245 158 11 / .55); z-index: 3; pointer-events: none; }
+.sing-lane { position: absolute; inset: 0; will-change: transform; }
+.sing-note { position: absolute; height: 30px; margin-top: -15px; border-radius: 999px; background: var(--nc, #3fae5a); color: #fff;
+  display: flex; align-items: center; justify-content: center; font: 800 .86rem var(--font-display); box-shadow: 0 3px 0 rgb(0 0 0 / .18);
+  transition: transform .12s, filter .12s; }
+.sing-note.past { opacity: .48; }
+.sing-note.on { transform: scale(1.16); filter: brightness(1.15); box-shadow: 0 0 0 3px #fbbf24, 0 4px 10px rgb(0 0 0 / .22); z-index: 2; }
+.sing-rword { position: absolute; bottom: 8px; transform: translateX(-8px); font: 800 1.02rem var(--font-display); color: #4b391e;
+  padding: 2px 7px; border-radius: 999px; white-space: nowrap; transition: background .12s, color .12s, transform .12s; }
+.sing-rword.on { background: #fde68a; color: #2b1d07; transform: translateX(-8px) scale(1.12); }
+
+.sing-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+.sing-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.sing-pill { border: 2px solid var(--border); background: var(--surface); color: var(--text); border-radius: 999px; padding: 6px 12px;
+  font: 800 .88rem var(--font-body); cursor: pointer; }
+.sing-pill.on { border-color: #d97706; background: #fef3c7; color: #78350f; }
+
+.sing-lyrics { padding: 14px 16px; text-align: center; }
+.sing-lyrics p { margin: 4px 0; font: 700 clamp(1.05rem, 3.6vw, 1.32rem)/1.65 var(--font-display); }
+.sing-lyrics span { padding: 2px 5px; border-radius: 8px; transition: background .12s, color .12s; }
+.sing-lyrics span.on { background: #fde047; color: #1f1606; }
+.sing-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 12px; }
+@media (prefers-color-scheme: dark) {
+  .sing-ribbon { background: linear-gradient(180deg, #1b2236 0%, #222b44 68%, #2a2417 100%); }
+  .sing-staff i { background: rgb(255 255 255 / .14); }
+  .sing-rword { color: #f6e7c8; }
+  .sing-rword.on { background: #f59e0b; color: #1c1204; }
+  .sing-lyrics span.on { background: #f59e0b; color: #1c1204; }
+}

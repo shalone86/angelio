@@ -134,8 +134,10 @@ export function makeQuestion(stage, k, rand) {
       }
       const right = pick(rand, LETTERS[l].words), ends = !!LETTERS[l].ends;
       const wrong = others(group.filter((x) => !sameSound(x, l) && !LETTERS[x].ends), [l], 2, rand).map((x) => pick(rand, LETTERS[x].words));
-      return { type: "letters-picture", letter: l, ends, prompt: `Which one ${ends ? "ends" : "starts"} with ${l}?`, say: `Which one ${ends ? "ends" : "starts"} with ${l}? ${soundSay(l)}.`,
-        answer: right[0], choices: shuffle([right, ...wrong], rand).map(([w, e]) => ({ word: w, emoji: e })) };
+      const choices = shuffle([right, ...wrong], rand).map(([w, e]) => ({ word: w, emoji: e }));
+      const list = `${choices[0].word}, ${choices[1].word}, or ${choices[2].word}`;
+      return { type: "letters-picture", letter: l, ends, prompt: `Which one ${ends ? "ends" : "starts"} with ${l}?`, say: `Which one ${ends ? "ends" : "starts"} with ${l}? ${soundSay(l)}. ${list}?`,
+        answer: right[0], choices };
     }
     case "first": {
       const l = pick(rand, ALL_LETTERS.filter((x) => !LETTERS[x].ends));
@@ -146,8 +148,10 @@ export function makeQuestion(stage, k, rand) {
       const [a, b] = pick(rand, RHYMES);
       const pool = RHYMES.flat().filter(([w]) => w !== a[0] && w !== b[0] && !rhymes(w, a[0]));
       const wrong = shuffle(pool, rand).slice(0, 2);
-      return { type: "rhyme", word: a[0], emoji: a[1], prompt: `What rhymes with ${a[0]}?`, say: `What rhymes with ${a[0]}? ${[b, ...wrong].map(([w]) => w).sort().join(", ")}?`,
-        answer: b[0], choices: shuffle([b, ...wrong], rand).map(([w, e]) => ({ word: w, emoji: e })) };
+      const choices = shuffle([b, ...wrong], rand).map(([w, e]) => ({ word: w, emoji: e }));
+      const list = `${choices[0].word}, ${choices[1].word}, or ${choices[2].word}`;
+      return { type: "rhyme", word: a[0], emoji: a[1], prompt: `What rhymes with ${a[0]}?`, say: `What rhymes with ${a[0]}? ${list}?`,
+        answer: b[0], choices };
     }
     case "beats": {
       const [w, e, parts] = pick(rand, BEATS);

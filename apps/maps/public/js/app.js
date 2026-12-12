@@ -11,6 +11,7 @@ import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
 import { pointTo } from "./kit/point.js";
+import { AGAIN_BUTTON, BACK_LABEL, wireAgain } from "./kit/lesson.js";
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
 import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { GRADES, LEVELS, PER_LEVEL, levelById, makeLevel, starsFor, stepPos, checkMirrorGrid } from "./maps.js";
@@ -125,10 +126,15 @@ function cardVisualHtml(spec, size = 148) {
 }
 
 // ───────── pre-game onboarding (Explorer or Animated Demo) ─────────
+// With { again: true } the intro is opened again from a question with 📖 (kit/lesson.js openAgain): it's drawn into
+// the box over the question, with no Skip, no Watch link (leaving would lose the kid's place), no pointing hand and
+// no keys of its own, and "Back to my question ▶" (data-again-back) instead of Start. The question is left alone.
 
-function showAnimatedLesson(board, dock, bubble, level, ctx) {
-  if (bubble) bubble.style.display = "none";
-  dock.innerHTML = "";
+function showAnimatedLesson(board, dock, bubble, level, ctx, { again = false, onClose } = {}) {
+  if (!again) {
+    if (bubble) bubble.style.display = "none";
+    dock.innerHTML = "";
+  }
   board.innerHTML = `
     <div class="lesson-card anim-lesson" role="dialog" aria-label="How it works">
       <div class="lesson-head">
@@ -137,18 +143,19 @@ function showAnimatedLesson(board, dock, bubble, level, ctx) {
           <div class="lesson-kicker">Watch How It Works</div>
           <h2 class="lesson-title">${esc(level.title)}</h2>
         </div>
-        <button type="button" class="btn small ghosty" data-lesson-skip>Skip ⏭</button>
+        ${again ? "" : `<button type="button" class="btn small ghosty" data-lesson-skip>Skip ⏭</button>`}
       </div>
       <p class="lesson-rule">${level.teach}</p>
       <div class="lesson-demo-host" data-demo-host></div>
       <div class="lesson-actions">
         <button type="button" class="btn" data-own-sound data-lesson-replay>🔄 Replay</button>
-        <button type="button" class="btn big primary pulse" data-lesson-start>Start ▶</button>
+        ${again ? `<button type="button" class="btn big primary" data-lesson-start data-again-back>${BACK_LABEL}</button>`
+    : `<button type="button" class="btn big primary pulse" data-lesson-start>Start ▶</button>`}
       </div>
     </div>`;
 
   const demo = mountAnimatedDemo(board.querySelector("[data-demo-host]"), level, { compact: true, speakSteps: true });
-  ctx.onCleanup(demo.stop);
+  (again ? onClose : ctx.onCleanup)?.(demo.stop);
 
   return new Promise((resolve) => {
     let finished = false;
@@ -156,41 +163,44 @@ function showAnimatedLesson(board, dock, bubble, level, ctx) {
       if (finished) return;
       finished = true;
       demo.stop();
-      if (bubble) bubble.style.display = "";
+      if (!again && bubble) bubble.style.display = "";
       document.removeEventListener("keydown", onKey);
       board.innerHTML = "";
       resolve();
     };
     const onKey = (e) => { if (e.key === "Enter") done(); };
-    document.addEventListener("keydown", onKey);
+    if (!again) document.addEventListener("keydown", onKey); // openAgain has the keys when it's opened again
     board.querySelector("[data-lesson-start]").onclick = done;
-    board.querySelector("[data-lesson-skip]").onclick = done;
+    const skip = board.querySelector("[data-lesson-skip]");
+    if (skip) skip.onclick = done;
     board.querySelector("[data-lesson-replay]").onclick = () => { sfx.click(); demo.replay(); };
   });
 }
 
-function showMontessoriExplorer(board, dock, bubble, level, ctx) {
+function showMontessoriExplorer(board, dock, bubble, level, ctx, { again = false, onClose } = {}) {
   const cards = level.introCards;
-  if (bubble) bubble.style.display = "none";
-  dock.innerHTML = "";
+  if (!again) {
+    if (bubble) bubble.style.display = "none";
+    dock.innerHTML = "";
+  }
 
   let activeIdx = 0;
   let touring = false;
   let alive = true;
   const visited = new Set([0]);
-  ctx.onCleanup(() => { alive = false; touring = false; });
+  (again ? onClose : ctx.onCleanup)?.(() => { alive = false; touring = false; });
 
   const render = () => {
     const cur = cards[activeIdx];
     board.innerHTML = `
-      <div class="explorer-card" role="dialog" aria-label="Explore ${esc(level.title)}">
+      <div class="explorer-card${again ? " card" : ""}" role="dialog" aria-label="Explore ${esc(level.title)}">
         <div class="lesson-head">
           <span class="lesson-emoji" aria-hidden="true">${level.emoji}</span>
           <div class="lesson-titles">
             <div class="lesson-kicker">Explore First · Tap Every Card</div>
             <h2 class="lesson-title">${esc(level.title)}</h2>
           </div>
-          <button type="button" class="btn small ghosty" data-exp-skip>Skip ⏭</button>
+          ${again ? "" : `<button type="button" class="btn small ghosty" data-exp-skip>Skip ⏭</button>`}
         </div>
         <p class="lesson-rule">${level.teach}</p>
         <div class="explorer-spotlight">
@@ -214,8 +224,9 @@ function showMontessoriExplorer(board, dock, bubble, level, ctx) {
         </div>
         <div class="lesson-actions">
           <button type="button" class="btn" data-own-sound data-hear-all>${touring ? "⏹ Stop tour" : "🔊 Hear all"}</button>
-          <a class="btn" href="#/watch/${level.id}">🎬 Watch how</a>
-          <button type="button" class="btn big primary pulse" data-exp-start>▶ Let's Practice!</button>
+          ${again ? `<button type="button" class="btn big primary" data-exp-start data-again-back>${BACK_LABEL}</button>`
+    : `<a class="btn" href="#/watch/${level.id}">🎬 Watch how</a>
+          <button type="button" class="btn big primary pulse" data-exp-start>▶ Let's Practice!</button>`}
         </div>
       </div>`;
 
@@ -257,31 +268,32 @@ function showMontessoriExplorer(board, dock, bubble, level, ctx) {
       };
     }
     board.querySelector("[data-exp-start]").onclick = finishExplorer;
-    board.querySelector("[data-exp-skip]").onclick = finishExplorer;
+    const skip = board.querySelector("[data-exp-skip]");
+    if (skip) skip.onclick = finishExplorer;
   };
 
   render();
   speak(level.say);
   // The pointing hand (a Meet lesson): the next card still to explore, then Let's Practice. Not during Hear all.
-  const hand = pointTo(() => (touring ? null : board.querySelector(".explorer-chip:not(.seen)") ?? board.querySelector("[data-exp-start]")), { host: board });
-  ctx.onCleanup(() => hand.stop());
+  const hand = again ? null : pointTo(() => (touring ? null : board.querySelector(".explorer-chip:not(.seen)") ?? board.querySelector("[data-exp-start]")), { host: board });
+  if (hand) ctx.onCleanup(() => hand.stop());
 
   return new Promise((resolve) => {
     let finished = false;
     finishExplorer = () => {
       if (finished) return;
       finished = true;
-      hand.stop();
+      hand?.stop();
       alive = false;
       touring = false;
       stop({ count: false });
-      if (bubble) bubble.style.display = "";
+      if (!again && bubble) bubble.style.display = "";
       document.removeEventListener("keydown", onKey);
       board.innerHTML = "";
       resolve();
     };
     const onKey = (e) => { if (e.key === "Enter") finishExplorer(); };
-    document.addEventListener("keydown", onKey);
+    if (!again) document.addEventListener("keydown", onKey); // openAgain has the keys when it's opened again
     wireEvents();
   });
 }
@@ -298,7 +310,7 @@ function viewPlay(id, { skipIntro = false } = {}) {
       <div class="play-top">
         <a class="icon-btn" href="#/" aria-label="Exit">✕</a>
         <div class="dots">${Array.from({ length: PER_LEVEL }, (_, k) => `<i data-dot="${k}"></i>`).join("")}</div>
-        <a class="icon-btn" href="#/watch/${level.id}" title="Watch how" aria-label="Watch how">🎬</a>
+        ${AGAIN_BUTTON}
         <button class="icon-btn" data-read title="Say it again" aria-label="Say it again">💬</button>
         <button class="icon-btn" data-hint title="Hint" aria-label="Hint">💡</button>
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
@@ -320,6 +332,12 @@ function viewPlay(id, { skipIntro = false } = {}) {
   const ctx = { level, bubble, dock, board, tell, alive: () => alive, miss: () => mistakes++, onCleanup: (fn) => cleanups.push(fn) };
   app.querySelector("[data-read]").onclick = () => current && speak(current.say, { force: true });
   app.querySelector("[data-hint]").onclick = () => current && tell(`💡 ${current.hint}`);
+  // 📖 opens the level's intro again over the question (kit/lesson.js); back, the question is said again.
+  const again = wireAgain(app.querySelector("[data-intro-again]"), (box, onClose) => (level.introCards
+    ? showMontessoriExplorer(box, null, null, level, ctx, { again: true, onClose })
+    : showAnimatedLesson(box, null, null, level, ctx, { again: true, onClose })), {
+    onBack: () => { if (alive && current) speak(current.say); },
+  });
 
   (async () => {
     if (!skipIntro) {
@@ -330,6 +348,7 @@ function viewPlay(id, { skipIntro = false } = {}) {
       }
       if (!alive) return;
     }
+    again.on(); // from the first question on (and on "Play again", which skips the intro)
     const qs = makeLevel(level);
     for (let k = 0; k < qs.length && alive; k++) {
       app.querySelectorAll("[data-dot]").forEach((d) => d.classList.toggle("now", +d.dataset.dot === k));

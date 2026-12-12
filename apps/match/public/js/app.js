@@ -16,16 +16,19 @@ import { speak, stop, whenQuiet } from "./kit/tts.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
+import { pointTo } from "./kit/point.js";
 import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { saintById, saintsForStage, meetLine } from "./saints.js";
 import { STAGES, stageById, isOpen, meetTheSix } from "./stages.js";
 import { HELPERS, helperById, helperOpen } from "./helpers.js";
-import { newGame, tick, flip, useHint, multOf, starsFor, timeLeft, cardById } from "./match.js";
+import { CARD_DESIGNS, designById, designOpen } from "./designs.js";
+import { newGame, tick, flip, skipPeek, useHint, multOf, starsFor, timeLeft, cardById, CALM_WAVES } from "./match.js";
 import { loadPortraits } from "./portraits.js";
+import { CardStage3D, attachSignThumbs } from "./card3d.js";
 import { togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherSummaryHtml } from "./kit/together.js";
 import { playRace } from "./race.js";
-import { renderBoardCards, syncBoardCards, cardSpeech } from "./board.js";
+import { renderBoardCards, syncBoardCards, cardSpeech, fitBoard } from "./board.js";
 
 const app = document.getElementById("app");
 const GAMES = "https://angelio.org/games/";
@@ -44,7 +47,14 @@ const progressId = (st) => st.progress ?? `match-${st.id}`;
 const bestKey = (st) => (st.id === "apostles" ? "best" : `best-${st.id}`);
 const starsOf = (st) => S.progress(progressId(st)).stars;
 const starsById = (id) => starsOf(stageById(id));
+const mainStageIds = STAGES.filter((st) => !st.endless).map((st) => st.id);
 const myHelper = () => { const h = helperById(S.settings().helper); return helperOpen(h, starsById) ? h : HELPERS[0]; };
+const myDesign = () => { const d = designById(S.settings().cardDesign); return designOpen(d, starsById, mainStageIds) ? d : CARD_DESIGNS[0]; };
+const myPace = () => (S.settings().playPace === "arcade" ? "arcade" : "calm");
+const PACE_BLURBS = {
+  calm: "No timer or wind swaps — match 3 boards at your own pace.",
+  arcade: "90-second timer, combos, Feast Rush, and Wind Swaps.",
+};
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 
 // What the setup sheet picked for the next round (used once, with armTogether)
@@ -64,12 +74,14 @@ function viewHome(menu = false) {
   const first = menu ? null : firstVisit(S, STAGES);
   if (first) { location.replace(`#/play/${first.id}`); return; }
   const cur = myHelper();
+  const curDesign = myDesign();
+  const pace = myPace();
   const dKey = todayKey(), dStage = dailyStage(STAGES, "match", dKey), dRec = S.dailyRecord(dKey);
   app.innerHTML = `
     <section class="home-head">
       <div class="home-title-wrap">
         <h1 class="home-title">Saints Match</h1>
-        <p class="home-sub">Pair saints with their signs before the clock runs out</p>
+        <p class="home-sub">${pace === "calm" ? "Match saints with their signs at your own pace" : "Pair saints with their signs before the clock runs out"}</p>
       </div>
       <span class="demo-chip">🧪 Demo</span>
     </section>
@@ -84,13 +96,20 @@ function viewHome(menu = false) {
         <span class="daily-cta">${dRec.plays ? "Retry" : "Play"} →</span>
       </span>
     </a>
+    <section class="pace-dock" aria-label="Game pace">
+      <div class="char-pills">
+        <button type="button" class="char-pill${pace === "calm" ? " picked" : ""}" data-pace="calm" aria-pressed="${pace === "calm"}"><span>🕊️</span><span>Calm</span></button>
+        <button type="button" class="char-pill${pace === "arcade" ? " picked" : ""}" data-pace="arcade" aria-pressed="${pace === "arcade"}"><span>⚡</span><span>Arcade</span></button>
+      </div>
+      <p class="char-perk pace-perk"><b>${pace === "calm" ? "🕊️ Calm:" : "⚡ Arcade:"}</b> ${esc(PACE_BLURBS[pace])}</p>
+    </section>
     <section class="stages stages-7">
       ${STAGES.map((st, i) => {
         const open = isOpen(i, starsOf), p = S.progress(progressId(st)), best = S.settings()[bestKey(st)] || 0;
         const req = st.after ? stageById(st.after) : STAGES[i - 1];
-        const tag = st.endless ? "Endless" : "1:30";
+        const tag = st.endless ? "Endless" : pace === "calm" ? "Calm" : "1:30";
         return open
-          ? `<a class="stage card${st.endless ? " endless" : ""}" href="#/play/${st.id}">
+          ? `<a class="stage card${st.endless ? " endless" : ""}" data-stage-id="${st.id}" href="#/play/${st.id}">
               <div class="stage-top"><span class="stage-icon">${st.icon}</span><span class="stage-tag">${tag}</span></div>
               <b class="stage-name">${esc(st.name)}</b>
               <span class="stage-stars">${"★".repeat(p.stars)}${"☆".repeat(3 - p.stars)}${best ? ` · ${best}` : " · Ready"}</span></a>`
@@ -112,6 +131,17 @@ function viewHome(menu = false) {
         }).join("")}
       </div>
       <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(cur.blurb)}</p>
+    </section>
+    <section class="design-dock" aria-label="Card Style">
+      <div class="char-pills">
+        ${CARD_DESIGNS.map((d) => {
+          const open = designOpen(d, starsById, mainStageIds), picked = curDesign.id === d.id;
+          return open
+            ? `<button type="button" class="char-pill${picked ? " picked" : ""}" data-design="${d.id}" aria-pressed="${picked}"><span>${d.icon}</span><span>${esc(d.short)}</span></button>`
+            : `<button type="button" class="char-pill locked" data-design-locked="1" data-locked-name="${esc(d.name)}" data-locked-req="${esc(d.req)}" title="${esc(d.req)}"><span>🔒</span><span>${esc(d.short)}</span></button>`;
+        }).join("")}
+      </div>
+      <p class="char-perk design-perk"><b>${curDesign.icon} ${esc(curDesign.name)}:</b> ${esc(curDesign.blurb)}</p>
     </section>
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
@@ -141,6 +171,35 @@ function viewHome(menu = false) {
     if (perk) perk.innerHTML = `<b>🔒 ${esc(b.dataset.lockedName)}:</b> ${esc(b.dataset.lockedReq)}`;
     speak(b.dataset.lockedReq);
   }));
+  const dPerk = app.querySelector(".design-perk");
+  app.querySelectorAll("[data-design]").forEach((b) => b.addEventListener("click", () => {
+    const d = designById(b.dataset.design);
+    S.setSetting("cardDesign", d.id);
+    app.querySelectorAll("[data-design]").forEach((x) => { const on = x === b; x.classList.toggle("picked", on); x.setAttribute("aria-pressed", on); });
+    app.querySelectorAll("[data-design-locked].peek-locked").forEach((x) => x.classList.remove("peek-locked"));
+    if (dPerk) dPerk.innerHTML = `<b>${d.icon} ${esc(d.name)}:</b> ${esc(d.blurb)}`;
+    speak(d.say);
+  }));
+  app.querySelectorAll("[data-design-locked]").forEach((b) => b.addEventListener("click", () => {
+    app.querySelectorAll("[data-design-locked]").forEach((x) => x.classList.toggle("peek-locked", x === b));
+    if (dPerk) dPerk.innerHTML = `<b>🔒 ${esc(b.dataset.lockedName)}:</b> ${esc(b.dataset.lockedReq)}`;
+    speak(b.dataset.lockedReq);
+  }));
+  const pPerk = app.querySelector(".pace-perk");
+  app.querySelectorAll("[data-pace]").forEach((b) => b.addEventListener("click", () => {
+    const nextPace = b.dataset.pace === "arcade" ? "arcade" : "calm";
+    S.setSetting("playPace", nextPace);
+    app.querySelectorAll("[data-pace]").forEach((x) => { const on = x === b; x.classList.toggle("picked", on); x.setAttribute("aria-pressed", on); });
+    if (pPerk) pPerk.innerHTML = `<b>${nextPace === "calm" ? "🕊️ Calm:" : "⚡ Arcade:"}</b> ${esc(PACE_BLURBS[nextPace])}`;
+    const sub = app.querySelector(".home-sub");
+    if (sub) sub.textContent = nextPace === "calm" ? "Match saints with their signs at your own pace" : "Pair saints with their signs before the clock runs out";
+    app.querySelectorAll(".stage[data-stage-id]").forEach((card) => {
+      if (card.dataset.stageId === "rush") return;
+      const t = card.querySelector(".stage-tag");
+      if (t) t.textContent = nextPace === "calm" ? "Calm" : "1:30";
+    });
+    speak(nextPace === "calm" ? "Calm mode! No timer or wind swaps." : "Arcade mode! Race the ninety-second clock.");
+  }));
   speak("Pick a stage for Saints Match!");
 }
 
@@ -153,16 +212,19 @@ function viewPlay(stageId) {
   if (!daily) S.setSetting("lastStage", stage.id);
   document.body.classList.add("in-game", "match-game");
   const helper = myHelper();
-  if (race) return playRace({ app, stage, helper, route });
+  const design = myDesign();
+  const calm = !daily && !stage.endless && myPace() === "calm";
+  if (race) return playRace({ app, stage, helper, design, route });
   const unlockedBefore = new Set(HELPERS.filter((h) => helperOpen(h, starsById)).map((h) => h.id));
+  const designsBefore = new Set(CARD_DESIGNS.filter((d) => designOpen(d, starsById, mainStageIds)).map((d) => d.id));
   const initSec = stage.endless ? (stage.startTime ?? 40) : (stage.length ?? 90);
-  const clock0 = `${Math.floor(initSec / 60)}:${String(initSec % 60).padStart(2, "0")}`;
+  const clock0 = calm ? "🕊️ Calm" : `${Math.floor(initSec / 60)}:${String(initSec % 60).padStart(2, "0")}`;
 
   app.innerHTML = `
     <section class="match-play${stage.endless ? " endless-mode" : ""}">
       <div class="hud">
         <a class="icon-btn" href="#/" aria-label="Stop and go home">✕</a>
-        <div class="clock" aria-label="Time left"><span class="clock-label" data-wave>${daily ? "📅 " : ""}${stage.icon} Wave 1</span> <b data-clock>${clock0}</b></div>
+        <div class="clock" aria-label="${calm ? "Calm pace" : "Time left"}"><span class="clock-label" data-wave>${daily ? "📅 " : ""}${stage.icon} Wave 1${calm ? ` / ${CALM_WAVES}` : ""}</span> <b data-clock>${clock0}</b></div>
         <div class="score"><div class="score-row"><b data-score>0</b><span data-combo class="streak"></span></div><span class="combo-bar"><i data-combobar></i></span></div>
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
       </div>
@@ -171,7 +233,7 @@ function viewPlay(stageId) {
         <div class="status-pill" data-status>Get ready…</div>
         ${helper.hint ? `<button type="button" class="btn hint-btn" data-hint>🔍 Find Pair</button>` : ""}
       </div>
-      <div class="board" data-board></div>
+      <div class="board-wrap"><div class="board" data-board></div></div>
       <div class="bubble match-bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${helper.icon}</span><p class="say"></p></div>
       <div class="pops" aria-hidden="true"></div>
     </section>`;
@@ -180,7 +242,7 @@ function viewPlay(stageId) {
   const $ = (s) => app.querySelector(s);
   const bubble = $(".match-bubble"), boardEl = $("[data-board]"), popsEl = $(".pops"), statusEl = $("[data-status]");
   const hintBtn = $("[data-hint]"), turnEl = $("[data-turn]");
-  let alive = true, ended = false, raf = 0, cardEls = new Map(), g = null, stopListeners = () => {}, endMeet = () => {};
+  let alive = true, ended = false, raf = 0, cardEls = new Map(), g = null, card3d = null, idleHand = null, stopListeners = () => {}, endMeet = () => {};
   // teach by doing (kit/playfirst.js): on a kid's first rounds a hand shows the first card to turn and then to find its partner, once per kid; never with two players or in Today's Challenge
   const coach = two || daily ? null : coachFor(S, (line) => say(bubble, line));
   const cardSpot = (id) => () => { const r = cardEls.get(id)?.getBoundingClientRect(); return r?.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; };
@@ -190,8 +252,12 @@ function viewPlay(stageId) {
     if (ended || !alive) return;
     ended = true;
     coach?.stop();
+    idleHand?.stop();
+    idleHand = null;
     cancelAnimationFrame(raf);
     stopListeners();
+    card3d?.destroy();
+    card3d = null;
     const cl = $("[data-clock]");
     if (cl) cl.textContent = "0:00";
     document.body.classList.remove("match-game");
@@ -247,15 +313,59 @@ function viewPlay(stageId) {
         speak(h.say);
       }));
     }
+    const freshDesigns = CARD_DESIGNS.filter((d) => designOpen(d, starsById, mainStageIds) && !designsBefore.has(d.id));
+    if (freshDesigns.length) {
+      app.querySelector(".finish h1")?.insertAdjacentHTML("afterend",
+        `<p class="finish-unlock">🎉 ${freshDesigns.map((d) => `<b>${esc(d.name)}</b>`).join(" and ")} cards are yours!</p>`);
+    }
+    const openDesigns = CARD_DESIGNS.filter((d) => designOpen(d, starsById, mainStageIds));
+    if (openDesigns.length >= 2) {
+      const pickedDesign = myDesign().id;
+      app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", `
+        <div class="finish-pick">
+          <p class="finish-pick-label">Pick your Card Style for next time:</p>
+          <div class="finish-picks">
+            ${openDesigns.map((d) => `<button type="button" class="pick-chip${d.id === pickedDesign ? " picked" : ""}" data-pick-design="${d.id}" aria-pressed="${d.id === pickedDesign}"><span>${d.icon}</span><b>${esc(d.name)}</b>${!designsBefore.has(d.id) ? `<span class="pick-new">✨ New!</span>` : ""}</button>`).join("")}
+          </div>
+        </div>`);
+      app.querySelectorAll("[data-pick-design]").forEach((b) => b.addEventListener("click", () => {
+        const d = designById(b.dataset.pickDesign);
+        S.setSetting("cardDesign", d.id);
+        app.querySelectorAll("[data-pick-design]").forEach((x) => { const on = x === b; x.classList.toggle("picked", on); x.setAttribute("aria-pressed", String(on)); });
+        sfx.select();
+        speak(d.say);
+      }));
+    }
+    if (!daily && !stage.endless) {
+      const pickedPace = myPace();
+      app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", `
+        <div class="finish-pick">
+          <p class="finish-pick-label">Game pace:</p>
+          <div class="finish-picks">
+            <button type="button" class="pick-chip${pickedPace === "calm" ? " picked" : ""}" data-pick-pace="calm" aria-pressed="${pickedPace === "calm"}"><span>🕊️</span><b>Calm</b></button>
+            <button type="button" class="pick-chip${pickedPace === "arcade" ? " picked" : ""}" data-pick-pace="arcade" aria-pressed="${pickedPace === "arcade"}"><span>⚡</span><b>Arcade (90s)</b></button>
+          </div>
+        </div>`);
+      app.querySelectorAll("[data-pick-pace]").forEach((b) => b.addEventListener("click", () => {
+        const nextPace = b.dataset.pickPace === "arcade" ? "arcade" : "calm";
+        S.setSetting("playPace", nextPace);
+        app.querySelectorAll("[data-pick-pace]").forEach((x) => { const on = x === b; x.classList.toggle("picked", on); x.setAttribute("aria-pressed", String(on)); });
+        sfx.select();
+        speak(nextPace === "calm" ? "Calm mode for next time!" : "Arcade mode for next time!");
+      }));
+    }
     if (two) {
       const sum = togetherSummaryHtml(g.by, { verb: "found", thing: "pair", cheer: vary("memory-cheer", MEMORY_CHEERS) });
       const line = `Blue found ${g.by.blue}, Red found ${g.by.red}. ${sum.cheer}`;
       app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", sum.html);
       whenQuiet().then(() => { if (alive && app.querySelector(".tg-sum")) speak(line); }); // after the sticker line, not over it
     }
+    const statLine = g.calm
+      ? `${g.wavesCleared} boards cleared · ${g.wrong === 0 ? "0 misses!" : `${g.wrong} ${g.wrong === 1 ? "miss" : "misses"}`}${stars < 3 ? " · ≤6 misses for 3★" : ""}`
+      : `${g.wavesCleared} waves cleared · ${g.matches} matches · best streak ${g.bestStreak}${g.sharpEyes ? ` · ${g.sharpEyes} Sharp Eye` : ""}${stars < 3 ? ` · ${g.stage.star3} for three stars` : ""}`;
     app.querySelector(".finish h1")?.insertAdjacentHTML("afterend",
       `${bestLine}
-       <p class="muted">${g.wavesCleared} waves cleared · ${g.matches} matches · best streak ${g.bestStreak}${g.sharpEyes ? ` · ${g.sharpEyes} Sharp Eye` : ""}${stars < 3 ? ` · ${g.stage.star3} for three stars` : ""}</p>`);
+       <p class="muted">${statLine}</p>`);
     const all = app.querySelector('.finish .finish-links a[href="https://angelio.org/"]');
     if (all) all.href = GAMES;
   }
@@ -282,8 +392,20 @@ function viewPlay(stageId) {
   };
 
   let portraits = new Map();
-  const renderBoard = () => { cardEls = renderBoardCards(g, boardEl, portraits); if (hintBtn) hintBtn.disabled = false; };
-  const syncCards = () => syncBoardCards(g, cardEls);
+  const cardTilt = design.id === "classic" ? 0 : 12;
+  const renderBoard = () => {
+    cardEls = renderBoardCards(g, boardEl, portraits);
+    fitBoard(boardEl);
+    if (card3d?.ready) {
+      boardEl.classList.add("has-3d");
+      card3d.mountBoard(g, cardEls, portraits, { designKey: design.id, maxTilt: cardTilt });
+    }
+    if (hintBtn) hintBtn.disabled = false;
+  };
+  const syncCards = () => {
+    syncBoardCards(g, cardEls);
+    card3d?.syncBoard(g, cardEls, portraits, { designKey: design.id, maxTilt: cardTilt });
+  };
 
   let swapTimer = 0;
   function animateWindSwap(ids) {
@@ -357,6 +479,7 @@ function viewPlay(stageId) {
         ev.ids.forEach((id) => {
           const el = cardEls.get(id);
           if (el) { el.classList.remove("mismatch"); void el.offsetWidth; el.classList.add("mismatch"); }
+          card3d?.triggerMismatch(id);
         });
         const cardLine = lastFlip ? cardSpeech(lastFlip, saintById(lastFlip.saintId)) : "";
         if (ev.forgiven) {
@@ -400,8 +523,10 @@ function viewPlay(stageId) {
 
   (async () => {
     say(bubble, "Getting the saint cards ready…", { speakText: false });
-    portraits = await loadPortraits(saintsForStage(stage.id));
+    const stageSaints = saintsForStage(stage.id);
+    portraits = await loadPortraits(stageSaints);
     if (!alive) return;
+    attachSignThumbs(portraits, stageSaints);
 
     // "Meet the six" first, while this stage is new to the kid (under 2 stars; never Today's Challenge or Rush)
     if (meetTheSix(stage, { daily, stars: starsOf(stage) })) {
@@ -413,25 +538,47 @@ function viewPlay(stageId) {
       if (!alive) return;
     }
 
-    g = newGame({ seed: daily ? dailySeed("match", dateKey) : Math.floor(Math.random() * 1e9), stage, helper, players: two ? 2 : 1 });
+    g = newGame({ seed: daily ? dailySeed("match", dateKey) : Math.floor(Math.random() * 1e9), stage, helper, calm, players: two ? 2 : 1 });
     window.__match = { game: g };
+    card3d = new CardStage3D();
     renderBoard();
     showTurn("blue", "Blue goes first! Peek fast!");
-    say(bubble, `Peek fast! ${esc(stage.name)} starts!`, { speakText: false });
+    say(bubble, g.calm ? `Take a good look! Tap when you're ready!` : `Peek fast! ${esc(stage.name)} starts!`, { speakText: false });
 
     const onBoardClick = (e) => {
       const btn = e.target.closest(".mcard");
       if (!btn || btn.disabled || g.over) return;
+      if (g.phase === "peek") {
+        if ((g.peekTotal - g.peekLeft) >= 0.5) handle(skipPeek(g));
+        return;
+      }
       handle(flip(g, btn.dataset.id));
     };
+    const onStatusClick = () => { if (!g.over && g.phase === "peek") handle(skipPeek(g)); };
     boardEl.addEventListener("click", onBoardClick);
+    statusEl.addEventListener("click", onStatusClick);
     const onHintClick = () => { if (!g.over) { handle(useHint(g)); if (hintBtn) hintBtn.disabled = g.hintUsedThisWave; } };
     hintBtn?.addEventListener("click", onHintClick);
+    const onResize = () => fitBoard(boardEl);
+    window.addEventListener("resize", onResize);
     stopListeners = () => {
       boardEl.removeEventListener("click", onBoardClick);
+      statusEl.removeEventListener("click", onStatusClick);
       hintBtn?.removeEventListener("click", onHintClick);
+      window.removeEventListener("resize", onResize);
       clearTimeout(swapTimer);
     };
+
+    const nextIdleCard = () => {
+      if (ended || !alive || !g || g.over || g.phase !== "play" || coach?.active) return null;
+      const down = facedown();
+      if (!down.length) return null;
+      const firstOpen = g.open.length === 1 ? (typeof g.open[0] === "string" ? cardById(g, g.open[0]) : g.open[0]) : null;
+      const safe = firstOpen ? down.filter((c) => c.saintId !== firstOpen.saintId) : down;
+      const pool = safe.length ? safe : down;
+      return cardEls.get(pool[Math.floor(pool.length / 2)].id) ?? null;
+    };
+    idleHand = pointTo(nextIdleCard, { host: boardEl, wait: 3500 });
 
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
     let last = performance.now();
@@ -443,9 +590,9 @@ function viewPlay(stageId) {
       if (ended || g.over) return;
 
       const secs = Math.ceil(timeLeft(g));
-      $("[data-wave]").textContent = `${daily ? "📅 " : ""}${stage.icon} Wave ${g.wave}`;
-      $("[data-clock]").textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
-      $("[data-clock]").closest(".clock")?.classList.toggle("urgent", secs <= 10);
+      $("[data-wave]").textContent = `${daily ? "📅 " : ""}${stage.icon} Wave ${g.wave}${g.calm ? ` / ${CALM_WAVES}` : ""}`;
+      $("[data-clock]").textContent = g.calm ? "🕊️ Calm" : `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
+      $("[data-clock]").closest(".clock")?.classList.toggle("urgent", !g.calm && secs <= 10);
       $("[data-score]").textContent = Math.round(g.score);
       const mult = multOf(g);
       $("[data-combo]").textContent = mult > 1 ? `×${mult}` : "";
@@ -453,6 +600,7 @@ function viewPlay(stageId) {
 
       if (!reduceMotion.matches) {
         const sec = now / 1000;
+        card3d?.animatePortraits(g, portraits, sec);
         for (const c of g.cards) {
           if ((!c.faceUp && !c.matched) || c.kind !== "saint") continue;
           const p = portraits.get(c.saintId);
@@ -470,9 +618,10 @@ function viewPlay(stageId) {
       boardEl.classList.toggle("feast-rush", g.rushLeft > 0);
       if (hintBtn) hintBtn.disabled = g.phase !== "play" || g.hintUsedThisWave;
 
-      if (g.phase === "peek") statusEl.textContent = `👀 Look closely! ${Math.max(0, g.peekLeft).toFixed(1)}s`;
+      if (g.phase === "peek") statusEl.textContent = `👀 Look! ${Math.max(0, g.peekLeft).toFixed(1)}s · Tap to start`;
       else if (g.rushLeft > 0) statusEl.textContent = `✨ FEAST RUSH 2× points! ${g.rushLeft.toFixed(1)}s`;
       else if (now < windBannerUntil) statusEl.textContent = "🌬️ Wind Swap! Spot the moved cards!";
+      else if (g.calm) statusEl.textContent = "Match every saint & sign — take your time!";
       else statusEl.textContent = g.swapInterval ? "Match saints & signs — watch for wind swaps!" : "Match the saints fast to keep your combo!";
       statusEl.className = `status-pill${g.phase === "peek" ? " peek" : g.rushLeft > 0 ? " rush" : now < windBannerUntil ? " wind" : ""}`;
 
@@ -481,7 +630,7 @@ function viewPlay(stageId) {
     raf = requestAnimationFrame(frame);
   })();
 
-  return () => { alive = false; endMeet(); coach?.stop(); cancelAnimationFrame(raf); stopListeners(); };
+  return () => { alive = false; endMeet(); coach?.stop(); idleHand?.stop(); cancelAnimationFrame(raf); stopListeners(); card3d?.destroy(); };
 }
 
 // "Meet the six": before a stage the kid hasn't learned yet, its six saints and their signs, each read aloud in turn
@@ -501,32 +650,61 @@ function meetSix({ playEl, boardEl, bubble, saints, portraits, isAlive, onPlay }
         return `<button type="button" class="meet-tile" data-meet="${i}" style="--card-bg:${esc(s.cardBg)}" aria-label="${esc(meetLine(s))}">
           ${pic ? `<img class="saint-vox" src="${pic}" alt="" draggable="false">` : `<span class="symbol-medallion" aria-hidden="true">${s.symbol}</span>`}
           <b class="meet-name">${esc(s.short)}</b>
-          <span class="meet-sign"><span aria-hidden="true">${s.symbol}</span> ${esc(s.symbolLabel)}</span>
+          <span class="meet-sign">${portraits.get(s.id)?.signUrl ? `<img class="meet-sign-vox" src="${portraits.get(s.id).signUrl}" alt="" draggable="false">` : `<span aria-hidden="true">${s.symbol}</span>`} ${esc(s.symbolLabel)}</span>
         </button>`;
       }).join("")}
     </div>
     <div class="meet-go">
-      <button type="button" class="btn big primary" data-meet-play>▶ Let's play!</button>
+      <button type="button" class="btn big primary" data-meet-play>▶ Let's play!<span class="meet-cd" data-meet-cd></span><span class="meet-fill" aria-hidden="true"></span></button>
       <button type="button" class="btn small ghosty" data-meet-skip>Skip</button>
     </div>`;
-  boardEl.before(el);
+  (boardEl.closest(".board-wrap") ?? boardEl).before(el);
   playEl.classList.add("meeting");
 
   const tiles = [...el.querySelectorAll("[data-meet]")];
-  let over = false, touched = false;
+  const cdEl = el.querySelector("[data-meet-cd]");
+  const fillEl = el.querySelector(".meet-fill");
+  let over = false, touched = false, autoTimer = 0;
   const lightTile = (i) => tiles.forEach((t, k) => t.classList.toggle("speaking", k === i));
   const tell = (text) => { say(bubble, esc(text), { speakText: false }); return speak(text); };
   const read = (i) => { lightTile(i); return tell(meetLine(saints[i])); };
+  const stopAuto = () => {
+    clearInterval(autoTimer);
+    autoTimer = 0;
+    if (cdEl) cdEl.textContent = "";
+    if (fillEl) fillEl.style.width = "0%";
+  };
   const end = () => {
     if (over) return;
     over = true;
+    stopAuto();
     stop({ count: false });
     el.remove();
     playEl.classList.remove("meeting");
     onPlay();
   };
-  // a tap is the kid choosing to hear a saint, so it isn't counted as a cut-off line (the voice pauses itself after a few)
-  tiles.forEach((t, i) => t.addEventListener("click", () => { touched = true; stop({ count: false }); read(i); }));
+  const startAutoPlay = (ms = 5000) => {
+    stopAuto();
+    if (over || !isAlive()) return;
+    const t0 = Date.now();
+    const step = () => {
+      if (over || !isAlive()) { stopAuto(); return; }
+      const left = ms - (Date.now() - t0);
+      if (left <= 0) { end(); return; }
+      const secs = Math.max(1, Math.ceil(left / 1000));
+      if (cdEl) cdEl.textContent = ` (${secs}s)`;
+      if (fillEl) fillEl.style.width = `${Math.min(100, ((ms - left) / ms) * 100).toFixed(1)}%`;
+    };
+    step();
+    autoTimer = setInterval(step, 200);
+  };
+  // a tap is the kid choosing to hear a saint, so it resets the auto-start countdown and reads that saint
+  tiles.forEach((t, i) => t.addEventListener("click", () => {
+    touched = true;
+    stopAuto();
+    stop({ count: false });
+    read(i).then(() => { if (!over && isAlive()) startAutoPlay(6000); });
+  }));
   el.querySelector("[data-meet-play]").addEventListener("click", end);
   el.querySelector("[data-meet-skip]").addEventListener("click", end);
 
@@ -538,7 +716,8 @@ function meetSix({ playEl, boardEl, bubble, saints, portraits, isAlive, onPlay }
     for (let i = 0; i < saints.length && still(); i++) await Promise.all([read(i), pause(900)]); // the pause paces it when the voice is off
     if (!still()) return;
     lightTile(-1);
-    tell(vary("meet-go", MEET_GO));
+    await tell(vary("meet-go", MEET_GO));
+    if (still()) startAutoPlay(5000);
   }
   readAll();
   return end;

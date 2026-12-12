@@ -2,6 +2,16 @@
 
 - **The owner is Shalone Cason, a man (he/him).** In the recordings he is Dad; his wife is Mom. Never call him "she".
 - **Keep docs short and visual:** Human time is valuable — never write walls of text or thousands of words. Make what a feature **does and doesn't** do clear in as few words as possible, and add real screenshots (`docs/img/`) wherever an image explains it faster than prose.
+- **UI and UX come first (owner's rule, Dec 2026):** it is of the utmost importance not to burden players with a bunch of
+  menus before they even get to play. Tapping a game should drop you straight into play (last or easiest stage, current
+  character). Stage select, characters and other choices are reachable from inside play or after a round, never a wall
+  of choices first. Cool concepts with terrible UI lose kids. Judge it as a brand-new player: kids who've been shown the
+  way are no longer good judges of the UI.
+- **Keep WIP and scratch work in the repo, never only in a chat scratchpad (owner's rule, Dec 2026):** write plans,
+  try-outs, notes, and in-progress work inside the repo (e.g. `docs/wip/<topic>.md` or on a named branch / draft PR)
+  and commit + push early and often — even incomplete `WIP:` commits — with a short `Status` / `Next step` note at the
+  top. Never leave work only in chat memory, a tool's private scratchpad, or `/tmp`, so another chat or model can pick
+  up cleanly from `git pull` if tokens run out.
 - **One repo:** all of Angelio is here: `hub/` (angelio.org), `apps/<name>/` (each app, still its own Worker
   with its own wrangler.jsonc), `template/` (the app template). The old per-app repos (snap-split, regroup,
   doubles, grammar, fractions, letterlane, readaloud, watch, articulation, app-template) are archives: work here.

@@ -1,7 +1,7 @@
 // Play together: Blue fixes hazards on the left half of the road, Red on the right; two helpers, one procession.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { stageById } from "../public/js/stages.js";
+import { stageById, STAGES, togetherSetupFor } from "../public/js/stages.js";
 import { newGame, tick, spawnFlock, setTarget, runnerOf, sideOfOb, canFix, KINDS, SPAWN_Z } from "../public/js/procession.js";
 import { togetherSummary, armTogether, takeTogether } from "../public/js/kit/together.js";
 
@@ -95,4 +95,11 @@ test("solo is unchanged: one runner, no sides, nothing tallied", () => {
 
 test("a round for two is one-shot: the next round starts solo", () => {
   armTogether(); assert.equal(takeTogether(), true); assert.equal(takeTogether(), false);
+});
+
+test("2-player setup names endless 'Endless' and never defaults to endless", () => {
+  const open = [STAGES[0], STAGES[4]]; // town + endless
+  const { choices, chosen } = togetherSetupFor(open, "endless");
+  assert.equal(chosen, "town");
+  assert.equal(choices.find((c) => c.id === "endless").label, "🚩 Endless");
 });

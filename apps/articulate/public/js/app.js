@@ -16,6 +16,9 @@ import { sentenceFor } from "./data/word-sentences.js";
 import * as store from "./store.js";
 import { jingleOnce } from "./jingle.js";
 import { sfx, installClickSounds } from "./sound.js";
+import { initGamepad } from "./gamepad.js";
+
+initGamepad();
 
 const $app = document.getElementById("app");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

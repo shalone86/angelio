@@ -217,6 +217,21 @@ test("a save that lands while another studio saves is refused, never written ove
   assert.deepEqual(JSON.parse(e.WATCH_MEDIA.files.get("content/art/drawings.json").body).voxels, voxels);
 });
 
+test("every Saints Match character checklist item has a matching voxel sign reference in hub", async () => {
+  const { SIGN_BY_ID, buildSign, signStats } = await import("../public/js/sign-voxels.js");
+  const matchCharacters = CHECKLISTS.filter((c) => c.game === "Saints Match")
+    .flatMap((c) => c.items)
+    .filter((i) => i.slug !== "saint-halo");
+  assert.equal(matchCharacters.length, 36);
+  for (const it of matchCharacters) {
+    const id = /^saint-([a-z0-9-]+)-idle$/.exec(it.slug)?.[1];
+    assert.ok(id && SIGN_BY_ID[id], `missing matching sign reference for ${it.slug}`);
+    const model = buildSign(id);
+    const stats = signStats(model);
+    assert.ok(stats.colors >= 1 && stats.colors <= 255, `${it.slug} sign color count ${stats.colors}`);
+  }
+});
+
 test("Monastery Porter's animals: every kind the game has is on the list, standing and walking, with the game's sculpts to download", async () => {
   const { ANIMAL_VARIANTS } = await import("../public/games/diorama/animals.js");
   const items = CHECKLISTS.find((l) => l.id === "monastery-porter-animals").items;

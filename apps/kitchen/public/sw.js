@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v15";
+const VERSION = "v17";
 const APP = "kitchen";
 const SHELL = `${APP}-shell-${VERSION}`;
 const RUNTIME = `${APP}-runtime-v1`;
@@ -12,7 +12,7 @@ const ASSETS = [
   "css/base.css", "css/app.css", "js/app.js", "js/recipes.js", "js/stages.js", "js/chefs.js", "js/kitchen.js",
   "js/scene.js", "js/sfx.js", "js/food-voxels.js", "js/vox.js", "js/looks.js", "vendor/three-r128.min.js",
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
-  "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/lesson.js", "js/kit/point.js", "js/kit/playfirst.js",
+  "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/point.js", "js/kit/playfirst.js",
   "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js",
   "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js", "js/kit/together.js",
   "js/kit/sw-offline.js",

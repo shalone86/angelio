@@ -18,6 +18,7 @@ import { RINGERS, ringerById, ringerOpen } from "./ringers.js";
 import { hymnById, notesOf, wordsOf, WAITING } from "./hymns.js";
 import { churchYear, seasonTags, SEASON_CHOICES } from "./church.js";
 import { PAGES, pageById } from "./book.js";
+import { mountSongbook } from "./songbook.js";
 import { starsFor } from "./ring.js";
 import { mountTower } from "./tower.js";
 import { towerFor } from "./belfry.js";
@@ -39,6 +40,8 @@ const route = createRouter([
   [/^$/, () => viewHome()],
   [/^menu$/, () => viewHome(true)],
   [/^play(?:\/([a-z-]+))?$/, viewPlay],
+  [/^songs$/, () => mountSongbook(app)],
+  [/^songs\/([a-z0-9-]+)$/, (id) => mountSongbook(app, id)],
   [/^book$/, viewBook],
   [/^grownups$/, viewGrown],
 ], { before() { voice.clear(); stopHand(); stop(); FX.clearFx(); document.body.classList.remove("in-game", "bell-game"); } });
@@ -151,7 +154,10 @@ function viewHome(menu = false) {
       </div>
       <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(cur.blurb)}</p>
     </section>
-    <a class="book-link card" href="#/book"><span class="book-icon">📖</span><span><b>The Bell Ringer's Book</b><br><span class="muted small">${pages} of ${PAGES.length} pages found</span></span><span class="daily-cta">Read →</span></a>
+    <div class="book-row">
+      <a class="book-link card" href="#/book"><span class="book-icon">📖</span><span><b>The Bell Ringer's Book</b><br><span class="muted small">${pages} of ${PAGES.length} pages found</span></span><span class="daily-cta">Read →</span></a>
+      <a class="book-link songs-link card" href="#/songs"><span class="book-icon">🎵</span><span><b>Songbook</b><br><span class="muted small">Sing along — notes &amp; words</span></span><span class="daily-cta">Sing →</span></a>
+    </div>
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
   const perk = app.querySelector(".char-perk");

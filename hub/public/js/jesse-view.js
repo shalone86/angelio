@@ -11,6 +11,7 @@ import { sceneOf, meshOf, piece, storyScene } from "./jesse-play.js";
 import { narration } from "./jesse-voice.js";
 import { readVox, toScene } from "./vox.js";
 import { jesseGuide } from "./jesse-guide.js";
+import { registerGamepadHandler } from "./gamepad.js";
 
 const T = () => globalThis.THREE;
 const ORN = 4.8, BOX = 7.2; // an ornament's and a box's height, in tree voxels
@@ -75,18 +76,45 @@ export async function mountJesseTree(ui, info, save, store) {
   const filled = new Set(treeCells.map(([x, y, z]) => `${Math.round(x * 2)},${Math.round(y * 2)},${Math.round(z * 2)}`));
   const isFilled = (x, y, z) => filled.has(`${Math.round(x * 2)},${Math.round(y * 2)},${Math.round(z * 2)}`);
   const ground = Math.max(4, Math.min(...treeCells.map((c) => c[1])) + 8);
-  // a spot: under a leaf or branch with room below, or on the outside of the leaves (the ornament hangs just outside)
+  // Exterior-only spots: placed outside the outer canopy tips with clear volume & outward sightline so leaves never hide ornaments.
   const mid = treeCells.filter((c) => c[1] > ground).reduce((a, [x, , z]) => a.add(new THREE.Vector3(x, 0, z)), new THREE.Vector3());
   mid.multiplyScalar(1 / Math.max(1, treeCells.filter((c) => c[1] > ground).length));
+  const isNear = (x, y, z) => {
+    for (let dx = -0.5; dx <= 0.5; dx += 0.5)
+      for (let dy = -0.5; dy <= 0.5; dy += 0.5)
+        for (let dz = -0.5; dz <= 0.5; dz += 0.5)
+          if (isFilled(x + dx, y + dy, z + dz)) return true;
+    return false;
+  };
   const spots = [];
   for (const [x, y, z] of treeCells) {
-    if (y <= ground) continue;
-    if (!isFilled(x, y - 1, z) && !isFilled(x, y - 2, z) && !isFilled(x, y - 3, z)) { spots.push(new THREE.Vector3(x, y - 0.5, z)); continue; }
+    if (y <= ground + 2) continue;
     const n = new THREE.Vector3(x - mid.x, 0, z - mid.z);
-    if (n.lengthSq() < 4) continue;
+    if (n.lengthSq() < 9) continue;
     n.normalize();
-    const ox = Math.round(n.x), oz = Math.round(n.z);
-    if ((x + y + z) % 2 && !isFilled(x + ox, y, z + oz) && !isFilled(x + 2 * ox, y, z + 2 * oz) && !isFilled(x + ox, y - 1, z + oz)) spots.push(new THREE.Vector3(x + n.x * 1.2, y, z + n.z * 1.2));
+    const p = new THREE.Vector3(x + n.x * 2.5, y, z + n.z * 2.5);
+    let blocked = false;
+    for (let dy = 0; dy >= -4 && !blocked; dy -= 1)
+      for (let dx = -1; dx <= 1 && !blocked; dx += 1)
+        for (let dz = -1; dz <= 1 && !blocked; dz += 1)
+          if (isNear(p.x + dx, p.y + dy, p.z + dz)) blocked = true;
+    for (let s = 0.5; s <= 20 && !blocked; s += 1)
+      for (let dy = 0; dy >= -3; dy -= 1.5)
+        if (isNear(p.x + n.x * s, p.y + dy, p.z + n.z * s)) blocked = true;
+    if (blocked || spots.some((q) => q.distanceTo(p) < 2.2)) continue;
+    spots.push(p);
+  }
+  if (spots.length < 30) {
+    const ys = treeCells.filter((c) => c[1] > ground + 3).map((c) => c[1]);
+    const yMin = ys.length ? Math.min(...ys) + 3 : ground + 4, yMax = ys.length ? Math.max(...ys) : ground + 18;
+    const rMax = treeCells.filter((c) => c[1] > ground).reduce((m, [x, , z]) => Math.max(m, Math.hypot(x - mid.x, z - mid.z)), 10) + 2.8;
+    for (let ring = 0; ring < 3; ring++) {
+      const yy = yMin + ((yMax - yMin) * (ring + 0.5)) / 3;
+      for (let a = 0; a < 12; a++) {
+        const th = (a / 12) * Math.PI * 2 + ring * 0.25;
+        spots.push(new THREE.Vector3(mid.x + Math.sin(th) * rMax, yy, mid.z + Math.cos(th) * rMax));
+      }
+    }
   }
   const centre = spots.reduce((a, p) => a.clone().add(p), new THREE.Vector3()).multiplyScalar(1 / Math.max(1, spots.length));
 
@@ -115,14 +143,16 @@ export async function mountJesseTree(ui, info, save, store) {
   const taken = (except) => [...hung].filter(([id]) => id !== except).map(([, g]) => g.position);
   const free = (p, except) => taken(except).every((q) => q.distanceTo(p) >= SPACING);
   const nearestSpot = (p, except) => spots.filter((s) => free(s, except)).sort((a, b) => a.distanceTo(p) - b.distanceTo(p))[0];
+  let rescued = false;
   for (const id of save.opened) {
     const at = save.placed[id];
     if (!at) continue;
     const want = new THREE.Vector3(...at), s = spots.some((q) => q.distanceTo(want) < 0.8) && free(want, id) ? want : nearestSpot(want, id);
     if (!s) continue;
     const g = ornament(id); g.position.copy(s); scene.add(g); hung.set(id, g);
-    if (!want.equals(s)) save = hang(save, id, [s.x, s.y, s.z]);
+    if (!want.equals(s)) { save = hang(save, id, [s.x, s.y, s.z]); rescued = true; }
   }
+  if (rescued) store(save);
   let hand = save.opened.filter((id) => !hung.has(id)); // opened, not hung yet (the first is held up)
 
   // the boxes at the foot of the tree (as many as are waiting, up to five)
@@ -210,6 +240,7 @@ export async function mountJesseTree(ui, info, save, store) {
     if (!ui.speak) ui.cardSay.dataset.say = narration(o);
     ui.watchBtn.hidden = !SCENES[id] || !!story;
     ui.card.hidden = false;
+    renderTray();
     return say ? speak(narration(o, { story: say === "story" })) : null; // inside the tap, so the browser lets it speak
   }
   ui.cardSay.addEventListener("click", (e) => {
@@ -253,11 +284,41 @@ export async function mountJesseTree(ui, info, save, store) {
     playStory(id, showCard(id, "story"));
   });
 
+  function focusOrnament(id) {
+    const g = hung.get(id);
+    if (!g || story || busy) return;
+    const dx = g.position.x - target.x, dz = g.position.z - target.z;
+    const goalTheta = Math.atan2(dx, dz);
+    const diff = Math.atan2(Math.sin(goalTheta - orbit.theta), Math.cos(goalTheta - orbit.theta));
+    const startTheta = orbit.theta, startPhi = orbit.phi, goalPhi = Math.max(PHI_MIN, Math.min(1.28, 1.15 - (g.position.y - target.y) * 0.015));
+    tween(380, (k) => {
+      const e = ease(k);
+      orbit.theta = startTheta + diff * e;
+      orbit.phi = startPhi + (goalPhi - startPhi) * e;
+      placeCamera();
+    });
+    tween(420, (k) => { const s = 1 + Math.sin(k * Math.PI) * 0.35; g.scale.setScalar(s); }, () => g.scale.setScalar(1));
+    showCard(id, true);
+  }
+
+  function renderTray() {
+    if (!ui.tray) return;
+    const ids = save.opened.filter((id) => hung.has(id));
+    ui.tray.hidden = !ids.length;
+    if (!ids.length) { ui.tray.innerHTML = ""; return; }
+    ui.tray.innerHTML = `<span class="jesse-tray-lbl">On the tree:</span>` + ids.map((id) => {
+      const o = ORNAMENTS.find((x) => x.id === id);
+      return `<button type="button" class="jesse-chip${cardId === id ? " picked" : ""}" data-find-orn="${id}">${o?.name ?? id}</button>`;
+    }).join("");
+    ui.tray.querySelectorAll?.("[data-find-orn]")?.forEach?.((b) => b.addEventListener("click", () => focusOrnament(b.dataset.findOrn)));
+  }
+
   function refresh() {
     ui.status.textContent = statusLine(info, save);
     ui.openBtn.hidden = !!held || !boxes.length || !!story;
     ui.hangBtn.hidden = !held || !!story;
     ui.stage.dataset.mode = story ? "story" : held ? "hang" : boxes.length ? "open" : "done";
+    renderTray();
     kick();
   }
 
@@ -444,9 +505,29 @@ export async function mountJesseTree(ui, info, save, store) {
     return null;
   });
 
+  let gpIdx = -1;
+  const stopGp = registerGamepadHandler((cur, prev, dt) => {
+    const panel = ui.stage.closest?.("#jesse");
+    if ((panel && panel.hidden) || story || busy) return false;
+    if (Math.abs(cur.lx) > 0.1 || Math.abs(cur.ly) > 0.1) {
+      orbit.theta -= cur.lx * dt * 2.1;
+      orbit.phi -= cur.ly * dt * 1.2;
+      placeCamera(); kick(); turnedOnce();
+    }
+    if (cur.lb) { orbit.r *= 1 + dt * 0.9; placeCamera(); kick(); }
+    if (cur.rb) { orbit.r *= 1 - dt * 0.9; placeCamera(); kick(); }
+    if (cur.x && !prev.x) {
+      const ids = save.opened.filter((id) => hung.has(id));
+      if (ids.length) { gpIdx = (gpIdx + 1) % ids.length; focusOrnament(ids[gpIdx]); return true; }
+    }
+    if (cur.y && !prev.y && !ui.hangBtn.hidden) { ui.hangBtn.click(); return true; }
+    return false;
+  });
+
   return {
-    get save() { return save; }, spots, camera, orbit, get story() { return story; }, get guide() { return guide; },
+    get save() { return save; }, spots, camera, orbit, focusOrnament, get story() { return story; }, get guide() { return guide; },
     /** The panel is closing: stop reading, end a story that's playing. */
     pause() { hush(); if (story) story.done(); },
+    destroy() { stopGp(); },
   };
 }

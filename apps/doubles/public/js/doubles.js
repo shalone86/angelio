@@ -44,12 +44,15 @@ export function beadBarSvg(count, beadRadius = 10) {
   const circles = Array.from({ length: n }, (_, i) => {
     const cx = 3 + beadRadius + i * step;
     return `
-      <circle cx="${cx}" cy="${cy}" r="${beadRadius}" fill="${meta.color}" stroke="#1c1917" stroke-width="1.5"/>
-      <circle cx="${cx - beadRadius * 0.3}" cy="${cy - beadRadius * 0.3}" r="${beadRadius * 0.28}" fill="rgba(255,255,255,0.45)"/>
+      <g class="bead-item" data-bead="${i}" role="button" tabindex="0" aria-label="Bead ${i + 1} of ${n}" aria-pressed="false">
+        <circle class="bead-hit" cx="${cx}" cy="${cy}" r="${beadRadius + 2}" fill="transparent"/>
+        <circle class="bead-body" cx="${cx}" cy="${cy}" r="${beadRadius}" fill="${meta.color}" stroke="#1c1917" stroke-width="1.5"/>
+        <circle class="bead-shine" cx="${cx - beadRadius * 0.3}" cy="${cy - beadRadius * 0.3}" r="${beadRadius * 0.28}" fill="rgba(255,255,255,0.45)"/>
+      </g>
     `;
   }).join("");
 
-  return `<svg class="bead-bar-svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-label="${n} bead bar">
+  return `<svg class="bead-bar-svg" overflow="visible" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-label="${n} bead bar">
     <line x1="2" y1="${cy}" x2="${width - 2}" y2="${cy}" stroke="#78716c" stroke-width="2.5" stroke-linecap="round"/>
     ${circles}
   </svg>`;

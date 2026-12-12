@@ -16,6 +16,7 @@ import {
 } from "./measure.js";
 import { mountScratchpad } from "./kit/scratch.js";
 import { pointTo } from "./kit/point.js";
+import { AGAIN_BUTTON, BACK_LABEL, wireAgain } from "./kit/lesson.js";
 import { levelScenes, sceneKey } from "./scenes.js";
 import {
   MONEY_META, fracLabel, compareLengthSvg, rulerSvg, clockSvg, coinSvg,
@@ -121,11 +122,15 @@ function viewGrownupsPage() {
 
 // ───────── pre-quiz intros ─────────
 
-function showMontessoriExplorer(stage, dock, bubble, level, isAlive) {
+// With { again: true } an intro is opened again from a question with 📖 (kit/lesson.js openAgain): it's drawn into
+// the box over the question, with no Watch link (leaving would lose the kid's place), no pointing hand, and one way
+// back, "Back to my question ▶" (data-again-back). The question's bubble and buttons underneath are left alone.
+function showMontessoriExplorer(stage, dock, bubble, level, isAlive, { again = false } = {}) {
   return new Promise((resolve) => {
     const cards = level.introCards;
     const seen = new Set();
-    showMsg(bubble, `<b>${esc(level.emoji)} ${esc(level.title)}</b> — tap every card to explore!`, level.say, { doSpeak: isVoiceActive() });
+    if (again) speak(level.say);
+    else showMsg(bubble, `<b>${esc(level.emoji)} ${esc(level.title)}</b> — tap every card to explore!`, level.say, { doSpeak: isVoiceActive() });
 
     stage.innerHTML = `
       <div class="card explorer-card">
@@ -134,7 +139,7 @@ function showMontessoriExplorer(stage, dock, bubble, level, isAlive) {
             <div class="lesson-kicker">✨ Hands-on Intro</div>
             <h2 class="explorer-title">${esc(level.emoji)} ${esc(level.title)}</h2>
           </div>
-          <a class="btn small" href="#/watch/${esc(level.id)}">🎬 Watch how</a>
+          ${again ? "" : `<a class="btn small" href="#/watch/${esc(level.id)}">🎬 Watch how</a>`}
         </div>
         <div class="explore-grid">
           ${cards.map((c, idx) => `
@@ -145,9 +150,14 @@ function showMontessoriExplorer(stage, dock, bubble, level, isAlive) {
             </button>`).join("")}
         </div>
         <div class="explore-detail" data-detail>Tap any card above to inspect it closely and hear how it works!</div>
+        ${again ? `<div class="row center" data-again-dock><button type="button" class="btn big primary" data-again-back>${BACK_LABEL}</button></div>` : ""}
       </div>`;
 
+    if (again) {
+      stage.querySelector("[data-again-back]").onclick = () => { sfx.go(); resolve(); };
+    }
     const drawDock = () => {
+      if (again) return;
       const doneCount = seen.size;
       const ready = doneCount >= cards.length;
       dock.innerHTML = `
@@ -155,7 +165,7 @@ function showMontessoriExplorer(stage, dock, bubble, level, isAlive) {
           ▶ ${ready ? "Start the Quiz!" : `Start Quiz (${doneCount}/${cards.length} explored)`}
         </button>`;
       dock.querySelector("[data-start-quiz]").onclick = () => {
-        hand.stop();
+        hand?.stop();
         if (!isAlive()) return;
         sfx.go();
         resolve();
@@ -179,14 +189,14 @@ function showMontessoriExplorer(stage, dock, bubble, level, isAlive) {
 
     // The pointing hand (a Meet lesson): the next card still to explore, then Start the Quiz.
     const explorer = stage.querySelector(".explorer-card");
-    const hand = pointTo(() => explorer.querySelector(".explore-item:not(.seen)") ?? dock.querySelector("[data-start-quiz]"), { host: explorer });
+    const hand = again ? null : pointTo(() => explorer.querySelector(".explore-item:not(.seen)") ?? dock.querySelector("[data-start-quiz]"), { host: explorer });
     drawDock();
   });
 }
 
-function showAnimatedLesson(stage, dock, bubble, level, isAlive, seen) {
+function showAnimatedLesson(stage, dock, bubble, level, isAlive, seen, { again = false, onClose } = {}) {
   return new Promise((resolve) => {
-    showMsg(bubble, `<b>${esc(level.emoji)} ${esc(level.title)}</b> — watch how it works first!`, level.say, { doSpeak: false });
+    if (!again) showMsg(bubble, `<b>${esc(level.emoji)} ${esc(level.title)}</b> — watch how it works first!`, level.say, { doSpeak: false });
 
     stage.innerHTML = `
       <div class="card anim-lesson">
@@ -199,20 +209,26 @@ function showAnimatedLesson(stage, dock, bubble, level, isAlive, seen) {
           ${level.example || ""}
           <div class="row anim-tools">
             <button type="button" class="btn small" data-hear-lesson aria-label="Hear rule">🔊<span class="lbl"> Hear rule</span></button>
-            <a class="btn small" href="#/watch/${esc(level.id)}" aria-label="Full-screen demo">🎬<span class="lbl"> Full-screen demo</span></a>
+            ${again ? "" : `<a class="btn small" href="#/watch/${esc(level.id)}" aria-label="Full-screen demo">🎬<span class="lbl"> Full-screen demo</span></a>`}
           </div>
+          ${again ? `<div class="row" data-again-dock><button type="button" class="btn big primary" data-again-back>${BACK_LABEL}</button></div>` : ""}
         </div>
         <div class="anim-demo-slot" data-demo-slot></div>
       </div>`;
 
     // The walkthrough plays once and stops; then the pointing hand shows Let's Practice (kit/point.js waits for quiet).
-    let hand = null;
+    let hand = again ? { stop() {} } : null; // opened again: no hand
     const cleanupDemo = mountAnimatedDemo(stage.querySelector("[data-demo-slot]"), level, {
       autoplay: true, compact: true, onSceneDone: (k) => seen.add(k),
       onDone: () => { hand ??= pointTo(() => dock.querySelector("[data-go]"), { host: stage.querySelector(".anim-lesson") }); },
     });
     stage.querySelector("[data-hear-lesson]").onclick = () => speak(level.say, { force: true });
 
+    if (again) {
+      onClose?.(cleanupDemo); // closed another way (the page changed): the walkthrough stops too
+      stage.querySelector("[data-again-back]").onclick = () => { cleanupDemo(); sfx.go(); resolve(); };
+      return;
+    }
     dock.innerHTML = `<button type="button" class="btn big primary pulse" data-go>▶ Let's Practice!</button>`;
     dock.querySelector("[data-go]").onclick = () => {
       hand?.stop();
@@ -912,6 +928,7 @@ async function play(id, { skipIntro = false, replay = false } = {}) {
       <div class="play-top">
         <a class="icon-btn" href="#/" aria-label="Home">✕</a>
         <div class="dots">${Array.from({ length: PER_LEVEL }, (_, i) => `<i data-dot="${i}"></i>`).join("")}</div>
+        ${AGAIN_BUTTON}
         <button type="button" class="icon-btn" data-repeat aria-label="Say again">💬</button>
         <button type="button" class="icon-btn" data-hint aria-label="Hint">💡</button>
         <button type="button" class="icon-btn" data-scratch aria-label="Scratchpad" hidden>✏️</button>
@@ -950,11 +967,19 @@ async function play(id, { skipIntro = false, replay = false } = {}) {
     showMsg(bubble, `💡 ${esc(h)}`, h, { doSpeak: true, force: true });
   };
 
+  // 📖 opens the level's intro again over the question (kit/lesson.js); back, the question is said again.
+  const again = wireAgain(app.querySelector("[data-intro-again]"), (box, onClose) => (level.introCards
+    ? showMontessoriExplorer(box, null, null, level, isAlive, { again: true })
+    : showAnimatedLesson(box, null, null, level, isAlive, seenModes, { again: true, onClose })), {
+    onBack: () => { if (currentQ && isAlive()) speak(currentQ.say || currentQ.prompt); },
+  });
+
   if (!skipIntro) {
     if (level.introCards) await showMontessoriExplorer(stage, dock, bubble, level, isAlive);
     else await showAnimatedLesson(stage, dock, bubble, level, isAlive, seenModes);
     if (!isAlive()) return;
   }
+  again.on(); // from the first question on (and on "Play again", which skips the intro)
 
   const questions = makeLevel(level);
   let totalMistakes = 0;
@@ -969,8 +994,10 @@ async function play(id, { skipIntro = false, replay = false } = {}) {
     const key = sceneKey(currentQ);
     if (!seenModes.has(key) && levelScenes(level).some((s) => s.key === key)) {
       seenModes.add(key);
+      again.off(); // a "Watch how" card is showing, not a question
       await showWatchHow(stage, dock, bubble, level, key, isAlive);
       if (!isAlive()) return;
+      again.on();
     }
     topEl.querySelectorAll("[data-dot]").forEach((d, idx) => d.classList.toggle("now", idx === i));
 

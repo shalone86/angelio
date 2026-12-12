@@ -510,8 +510,9 @@ export function makeLevel(level, seed = Date.now(), myWords = []) {
     }
     return out;
   }
-  // a spelling pattern: 2 pick, 2 missing (or 2 more pick), 4 spell; easy to hard. A "Meet" level: 3 pick, 3 missing, 2 spell.
-  const ws = shuffle(level.words, rand), nPick = intro ? 3 : 2, nMissing = intro ? 3 : 2;
+  // a spelling pattern: 2 pick, 2 missing (or 2 more pick), 4 spell; easy to hard. A "Meet" level or 1st-grade endings: 3 pick, 3 missing, 2 spell.
+  const isG1Ending = level.grade === 3 && (level.id === "g1-ing-ed" || level.id === "g1-s-es");
+  const ws = shuffle(level.words, rand), nPick = intro || isG1Ending ? 3 : 2, nMissing = intro || isG1Ending ? 3 : 2;
   const out = [];
   ws.slice(0, nPick).forEach(([spec, emoji, sentence = ""]) => out.push(pickQ(wordOf(spec), emoji, wrongSpellings(level, spec, rand), rand, { spec, ...(sentence ? { sentence } : {}) })));
   ws.slice(nPick, nPick + nMissing).forEach(([spec, emoji, sentence = ""]) => {
@@ -519,8 +520,14 @@ export function makeLevel(level, seed = Date.now(), myWords = []) {
     out.push(m && m.choices.length >= 2 ? m : pickQ(wordOf(spec), emoji, wrongSpellings(level, spec, rand), rand, { spec, ...(sentence ? { sentence } : {}) }));
   });
   ws.slice(nPick + nMissing, PER_LEVEL).forEach(([spec, emoji, sentence = ""]) => {
-    const tempt = (level.alt?.[parse(spec).focus] ?? []).join("");
-    out.push(spellQ(wordOf(spec), emoji, rand, { extra, tempt, spec, sentence }));
+    const { pre, focus, post } = parse(spec);
+    const tempt = (level.alt?.[focus] ?? []).join("");
+    const sq = spellQ(wordOf(spec), emoji, rand, { extra, tempt, spec, sentence });
+    if (isG1Ending && pre && focus && !post) {
+      sq.splitAt = pre.length;
+      sq.say = `Spell ${sq.word}. First spell ${pre}, then add the ending. ${sq.word}.`;
+    }
+    out.push(sq);
   });
   return out;
 }

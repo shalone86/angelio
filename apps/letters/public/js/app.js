@@ -10,7 +10,7 @@ import { addSoundVoiceSetting, voicePickerHtml, wireVoicePicker } from "./clips.
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
 import { keepDockVisible } from "./kit/dock.js";
-import { showLesson } from "./kit/lesson.js";
+import { showLesson, AGAIN_BUTTON, wireAgain, lessonAgain } from "./kit/lesson.js";
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
 import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { GRADES, STAGES, stageById, PER_STAGE, makeStage, LETTERS, soundSay, starsFor, rebuildStages } from "./reading.js";
@@ -98,6 +98,7 @@ function viewPlay(id) {
       <div class="play-top">
         <a class="icon-btn" href="#/" aria-label="Exit">✕</a>
         <div class="dots">${Array.from({ length: PER_STAGE }, (_, k) => `<i data-dot="${k}"></i>`).join("")}</div>
+        ${AGAIN_BUTTON}
         <button class="icon-btn" data-read title="Say it again" aria-label="Say it again">💬</button>
         <button class="icon-btn" data-hint title="Hint" aria-label="Hint">💡</button>
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
@@ -119,9 +120,15 @@ function viewPlay(id) {
   app.querySelector("[data-read]").onclick = () => current && speak(current.say, { force: true });
   app.querySelector("[data-hint]").onclick = () => current && tell(`💡 ${hintFor(current)}`);
 
+  // 📖 opens the "How it works" card again over the question; back, the question is said again (kit/lesson.js).
+  const again = wireAgain(app.querySelector("[data-intro-again]"), LESSONS[stage.id] && lessonAgain(LESSONS[stage.id]), {
+    onBack: () => current && speak(current.say),
+  });
+
   (async () => {
     await showLesson(board, LESSONS[stage.id]);
     if (!alive) return;
+    again.on();
     const qs = makeStage(stage);
     for (let k = 0; k < qs.length && alive; k++) {
       app.querySelectorAll("[data-dot]").forEach((d) => d.classList.toggle("now", +d.dataset.dot === k));
@@ -169,13 +176,13 @@ function hintFor(q) {
 const letterBtn = (l, extra = "") => `<button class="choice-card letter-card${extra}" data-v="${l}" aria-label="letter ${l}"><span class="abc">${l}</span></button>`;
 // Just the picture, no word under it: the child reads the word, the picture checks it.
 const pictureOnly = (c) => `<button class="choice-card picture-card emoji-only" data-v="${esc(c.word)}" aria-label="${esc(c.word)}"><span class="pic" aria-hidden="true">${c.emoji}</span></button>`;
-const pictureBtn = (c) => `<button class="choice-card picture-card" data-v="${esc(c.word)}"><span class="pic" aria-hidden="true">${c.emoji}</span><span class="pic-word">${esc(c.word)}</span></button>`;
+const pictureBtn = (c) => `<div class="picture-choice"><button class="choice-card picture-card" data-v="${esc(c.word)}"><span class="pic" aria-hidden="true">${c.emoji}</span><span class="pic-word">${esc(c.word)}</span></button><button type="button" class="hear-mini" data-own-sound data-say-row="${esc(c.word)}" aria-label="Hear ${esc(c.word)}">🔊</button></div>`;
 
 /** Choices in the dock; resolves on the right one (or after two misses, with the answer shown). */
 function choose(ctx, q, html, { onWrong } = {}) {
   const kind = q.type === "pick-sentence" ? "sentence-choices" : q.choices && typeof q.choices[0] === "string" ? "letter-choices" : "picture-choices";
   ctx.dock.innerHTML = `<div class="choices ${kind}">${html}</div>`;
-  ctx.dock.querySelectorAll("[data-say-row]").forEach((b) => b.onclick = () => speak(b.dataset.sayRow, { force: true }));
+  ctx.dock.querySelectorAll("[data-say-row]").forEach((b) => b.onclick = () => { FX.pop(b, 1.12); speak(b.dataset.sayRow, { force: true }); });
   let tries = 0;
   return new Promise((resolve) => {
     ctx.dock.querySelectorAll("[data-v]").forEach((b) => b.onclick = () => {
@@ -362,7 +369,8 @@ const ASK = {
   },
   // PreK: rhymes.
   async rhyme(q, ctx) {
-    ctx.board.innerHTML = `<div class="sound-card"><span class="pic big" aria-hidden="true">${q.emoji}</span><span class="pic-word">${esc(q.word)}</span></div>`;
+    ctx.board.innerHTML = `<div class="sound-card"><button class="hear-sound" data-own-sound aria-label="Hear ${esc(q.word)}">🔊</button><span class="pic big" aria-hidden="true">${q.emoji}</span><span class="pic-word">${esc(q.word)}</span></div>`;
+    ctx.board.querySelector(".hear-sound").onclick = () => speak(q.word, { force: true });
     await choose(ctx, q, q.choices.map(pictureBtn).join(""), { onWrong: (v) => `${q.word}… ${v}. Those don't sound the same at the end.` });
   },
   // PreK: tap the drum once for each beat.

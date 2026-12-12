@@ -108,3 +108,20 @@ test("the device voice starts inside the tap, and a device that can't speak says
   await jesseVoice({ online: false, onSilent: () => silent++ }).say("Noah.");
   assert.equal(silent, 3);
 });
+
+test("every spot sits outside the canopy foliage, and a save with a buried ornament is rescued on load", async () => {
+  stop = false;
+  const ui = Object.fromEntries(["stage", "status", "card", "cardName", "cardRef", "cardLine", "cardSay", "openBtn", "hangBtn"].map((k) => [k, new El()]));
+  ui.speak = () => wait(20);
+  let stored = null;
+  const buriedSave = { year: 2026, opened: ["creation"], placed: { creation: [0, 18, 0] } };
+  const view = await mountJesseTree(ui, jesseDay("2026-12-03"), buriedSave, (s) => { stored = s; });
+  assert.ok(view.spots.length >= 40, `plenty of exterior spots (${view.spots.length})`);
+  const rescued = view.save.placed.creation;
+  assert.ok(rescued, "creation ornament is placed");
+  const movedDist = Math.hypot(rescued[0], rescued[1] - 18, rescued[2]);
+  assert.ok(movedDist > 2.5, `buried ornament was rescued out of interior foliage (moved ${movedDist.toFixed(1)})`);
+  assert.ok(view.spots.some((s) => Math.hypot(s.x - rescued[0], s.y - rescued[1], s.z - rescued[2]) < 0.05), "rescued position is a clear exterior spot");
+  assert.deepEqual(stored?.placed?.creation, rescued, "rescued coordinates are persisted via store()");
+  stop = true;
+});

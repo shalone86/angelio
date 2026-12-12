@@ -167,7 +167,7 @@ export function voxThumb(vox, px = 128, materials = null) {
 }
 
 /** A turning preview in `el` (a sized box). Returns `{ setFps, stop }`. */
-export function voxViewer(el, vox, { fps = 4, materials = null, dark = false } = {}) {
+export function voxViewer(el, vox, { fps = 4, materials = null, dark = false, angle = 0.5 } = {}) {
   const Three = T();
   if (!Three) { el.textContent = "The 3D preview couldn't start on this device."; return { setFps() {}, stop() {} }; }
   const canvas = document.createElement("canvas");
@@ -188,7 +188,7 @@ export function voxViewer(el, vox, { fps = 4, materials = null, dark = false } =
     scene.add(m);
     return m;
   });
-  let clock = 0, ang = 0.5, drag = null, spin = !matchMedia("(prefers-reduced-motion: reduce)").matches, raf = 0, last = 0, alive = true;
+  let clock = 0, ang = angle, drag = null, spin = !matchMedia("(prefers-reduced-motion: reduce)").matches, raf = 0, last = 0, alive = true;
   canvas.addEventListener("pointerdown", (e) => { drag = e.clientX; spin = false; canvas.setPointerCapture(e.pointerId); });
   canvas.addEventListener("pointermove", (e) => { if (drag != null) { ang += (e.clientX - drag) * 0.012; drag = e.clientX; } });
   canvas.addEventListener("pointerup", () => { drag = null; });

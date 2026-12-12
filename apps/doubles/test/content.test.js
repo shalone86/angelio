@@ -2,7 +2,7 @@
 // choices, no broken text, and (Doubles) every equation written in a hint or instruction adds up.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { STAGES, makeStage } from "../public/js/doubles.js";
+import { STAGES, makeStage, beadBarSvg } from "../public/js/doubles.js";
 
 const all = () => STAGES.flatMap((s) => Array.from({ length: 120 }, (_, i) => makeStage(s, i + 1, []).map((q) => [s, q])).flat());
 
@@ -40,4 +40,13 @@ test("equations in the text add up", () => {
     }
   }
   assert.ok(checked > 1000, `only ${checked} equations found`);
+});
+
+test("beadBarSvg renders individually tappable bead groups", () => {
+  const svg = beadBarSvg(6, 10);
+  const items = svg.match(/class="bead-item"/g) ?? [];
+  assert.equal(items.length, 6);
+  assert.match(svg, /overflow="visible"/);
+  assert.match(svg, /data-bead="0"/);
+  assert.match(svg, /data-bead="5"/);
 });

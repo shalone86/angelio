@@ -334,3 +334,7 @@
 
 /* "You haven't learned this yet. Are you sure you want to skip?" under a new-question walkthrough (showWatchHow). */
 .skip-ask { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; }
+
+/* 📖 the intro again, over a question (kit/lesson.js): "Back to my question ▶" under the lesson, the whole width. */
+[data-again-dock] { margin-top: 10px; }
+.anim-info > [data-again-dock] { grid-column: 1 / -1; }

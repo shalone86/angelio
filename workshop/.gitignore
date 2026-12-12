@@ -8,6 +8,7 @@ courses/*/*/sources/
 courses/*/*/audio/.take-full.wav
 courses/*/*/camera/
 sources-local/
+plan/sources/
 studio/player/player.js
 sprites/.deleted/
 sprites/.replaced/

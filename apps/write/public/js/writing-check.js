@@ -35,6 +35,58 @@ export function nextGuidedKey(typed, target, shiftOn = false) {
   return ch;
 }
 
+// ───────── The words on a card vs. the directions ─────────
+// A card's `text` holds only words to read or work on. A line may start with a label ("Short sentence: The cat
+// slept."), which shows as a small chip, never as part of the sentence. What to DO goes in the card's `todo`, which
+// shows in its own ✏️ box below; words the child should type go in [brackets] there and show as word chips.
+
+/** Labels that may start a line of a card's text. */
+export const PASSAGE_LABELS = [
+  "Plain sentence", "Short sentence", "Fix", "Run-on", "Telling sentence", "Opinion", "Reason", "Draft",
+  "Wordy", "Topic", "Earlier", "Step 1", "Question",
+];
+const LABEL_RE = new RegExp(`^(${PASSAGE_LABELS.map((l) => l.replace(/[-]/g, "\\$&")).join("|")}):\\s*(.*)$`);
+
+/** The lines of a card's text: [{ label, text }] (label null for a plain line). */
+export const passageLines = (text) => String(text ?? "").split("\n").map((line) => {
+  const m = LABEL_RE.exec(line);
+  return m ? { label: m[1], text: m[2] } : { label: null, text: line };
+});
+
+/** A todo split into direction words and [words to type]: [{ text, word }]. */
+export const todoParts = (todo) => String(todo ?? "").split(/(\[[^\]]*\])/).filter(Boolean)
+  .map((p) => (/^\[.*\]$/.test(p) ? { text: p.slice(1, -1), word: true } : { text: p, word: false }));
+
+/** The todo as one plain line, to read aloud. */
+export const todoVoice = (todo) => todoParts(todo).map((p) => p.text).join("");
+
+const plain = (s) => normalizeSpaces(String(s ?? "").toLowerCase().replace(/[^a-z0-9' ]+/g, " ").replace(/'/g, ""));
+
+/** Runs of 3+ direction words from the card's todo ("add at the end"), minus any the right answers use. */
+export function directionPhrases(item) {
+  if (!item?.todo) return [];
+  const own = [item.answer, item.sample, item.starter, ...(item.accept ?? [])].filter(Boolean).map(plain);
+  return todoParts(item.todo).filter((p) => !p.word)
+    .flatMap((p) => p.text.split(/[.!?:;,()/]+/)).map(plain)
+    .filter((s) => s.split(" ").length >= 3 && !own.some((o) => o.includes(s)));
+}
+
+/** Did the child type the directions (or a label) as part of the sentence? Returns what they typed, or null. */
+export function typedDirections(rawInput, item, { labels = true } = {}) {
+  const t = plain(rawInput);
+  if (!t) return null;
+  const phrase = directionPhrases(item).find((p) => ` ${t} `.includes(` ${p} `));
+  if (phrase) return { phrase };
+  if (!labels) return null;
+  const own = [item.answer, ...(item.accept ?? [])].filter(Boolean).map(plain);
+  const label = passageLines(item.text).map((l) => l.label).filter(Boolean)
+    .find((l) => (t === plain(l) || t.startsWith(`${plain(l)} `)) && !own.some((o) => o.startsWith(plain(l))));
+  return label ? { label } : null;
+}
+
+const DIRECTIONS_TYPE = "The ✏️ words tell you what to do. Don't type them, just the sentence!";
+const DIRECTIONS_FREE = "The ✏️ words tell you what to do. Write your own words instead!";
+
 const stripEnd = (s) => s.replace(/[.?!]+$/, "");
 const stripInnerPunct = (s) => normalizeSpaces(s.replace(/[,']/g, ""));
 
@@ -45,6 +97,10 @@ export function checkTypedSentence(rawInput, item) {
 
   const accepts = (item.accept?.length ? item.accept : [item.answer]).filter(Boolean).map(normalizeSpaces);
   if (accepts.includes(typed)) return { ok: true, matched: typed };
+
+  const dir = typedDirections(typed, item);
+  if (dir?.phrase) return { ok: false, kind: "directions", msg: DIRECTIONS_TYPE };
+  if (dir?.label) return { ok: false, kind: "label", msg: `Leave out "${dir.label}". It's a label, not part of the sentence!` };
 
   if (accepts.includes(normalizeSpaces(typed.replace(/\s+([.?!,])/g, "$1")))) {
     return { ok: false, kind: "space", msg: "Almost! Take out the extra space before the punctuation mark." };
@@ -93,50 +149,69 @@ const REPEAT_OK = new Set([
 const quote = (w) => `"${w}"`;
 
 /**
+ * The words of a sentence for the Real words check, each with where it sits in the typed text
+ * ({ core, letters, breakAfter, start, end }), so a wrong one can be highlighted (writing-marks.js).
+ */
+export function realWordTokens(rawInput) {
+  // Same length as the input (one quote for one quote), so start and end point into what the child typed.
+  const s = String(rawInput ?? "").replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
+  const toks = [];
+  for (const m of s.matchAll(/\S+/g)) {
+    // A part ends a phrase when it ends in punctuation ("Boom! Boom!" is not a typed-twice mistake).
+    const pieces = [];
+    let off = m.index;
+    for (const bit of m[0].split(/([-–—/]+)/)) {
+      if (bit && !/^[-–—/]+$/.test(bit)) pieces.push({ p: bit, at: off });
+      off += bit.length;
+    }
+    pieces.forEach(({ p, at }, i) => {
+      const core = p.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9']+$/g, "").replace(/'+$/, "");
+      if (!core) return;
+      const start = at + (/^[^A-Za-z0-9]*/.exec(p)[0].length);
+      toks.push({ core, letters: core.replace(/'/g, ""), breakAfter: i === pieces.length - 1 && /[,.;:!?"]$/.test(p), start, end: start + core.length });
+    });
+  }
+  return toks;
+}
+
+/**
  * The "Real words" check: no made-up or filler words, no word typed twice in a row, and not the same
  * few words over and over. Kind to young spellers: small typos count as real words (see writing-words.js),
  * capitalized names count, and one word it doesn't know (two in a long sentence) is let go.
+ * `bad` lists the words it turned down (their places in realWordTokens), so they can be highlighted.
  */
 export function checkRealWords(rawInput) {
-  const typed = normalizeSpaces(rawInput);
-  const parts = typed ? typed.split(" ") : [];
-  const toks = [];
-  for (const part of parts) {
-    // A part ends a phrase when it ends in punctuation ("Boom! Boom!" is not a typed-twice mistake).
-    const pieces = part.split(/[-–—/]+/).filter(Boolean);
-    pieces.forEach((p, i) => {
-      const core = p.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9']+$/g, "").replace(/'+$/, "");
-      if (!core) return;
-      toks.push({ core, letters: core.replace(/'/g, ""), breakAfter: i === pieces.length - 1 && /[,.;:!?"]$/.test(p) });
-    });
-  }
-  if (!toks.length) return { ok: false, failMsg: "Write a sentence with real words." };
+  const toks = realWordTokens(rawInput);
+  if (!toks.length) return { ok: false, failMsg: "Write a sentence with real words.", bad: [] };
 
   for (let i = 1; i < toks.length; i++) {
     const a = toks[i - 1].letters.toLowerCase();
     const b = toks[i].letters.toLowerCase();
     if (a === b && !toks[i - 1].breakAfter && !REPEAT_OK.has(a)) {
-      return { ok: false, failMsg: `You typed ${quote(toks[i].letters)} two times in a row. Take one out!` };
+      return { ok: false, why: "twice", bad: [i], failMsg: `You typed ${quote(toks[i].letters)} two times in a row. Take one out!` };
     }
   }
 
   const unknown = [];
+  const unknownAt = [];
   let names = 0;
-  for (const t of toks) {
+  for (const [i, t] of toks.entries()) {
     if (/\d/.test(t.letters)) continue; // numbers are fine
-    if (!/^[A-Za-z]+$/.test(t.letters)) { unknown.push(t.core); continue; }
+    if (!/^[A-Za-z]+$/.test(t.letters)) { unknown.push(t.core); unknownAt.push(i); continue; }
     const kind = wordKind(t.letters);
-    if (kind === "filler") return { ok: false, failMsg: `${quote(t.letters)} is a filler word. Use a word that tells something!` };
+    if (kind === "filler") return { ok: false, why: "filler", bad: [i], failMsg: `${quote(t.letters)} is a filler word. Use a word that tells something!` };
     if (kind === "known" || kind === "close") continue;
     // A capital letter can start a name (Leo, Rex, Grandma Rose). Two per sentence.
     if (/^[A-Z][a-z]+$/.test(t.letters) && /[aeiouy]/i.test(t.letters) && names < 2) { names++; continue; }
-    unknown.push(t.letters);
+    unknown.push(t.letters); unknownAt.push(i);
   }
   const allowed = toks.length >= 12 ? 2 : 1;
   if (unknown.length > allowed) {
     const two = unknown.slice(0, 2).map(quote);
     return {
       ok: false,
+      why: "unknown",
+      bad: unknownAt,
       failMsg: unknown.length === 1 || two[0] === two[1]
         ? `Hmm, I don't know the word ${two[0]}. Check the spelling, or use a word you know.`
         : `Hmm, I don't know the words ${two[0]} and ${two[1]}. Check the spelling, or use words you know.`,
@@ -146,9 +221,9 @@ export function checkRealWords(rawInput) {
   const lower = toks.map((t) => t.letters.toLowerCase());
   const unique = new Set(lower).size;
   if (unique < Math.min(4, lower.length) || (lower.length >= 8 && unique / lower.length < 0.5)) {
-    return { ok: false, failMsg: "Try not to use the same words over and over. Add a new idea!" };
+    return { ok: false, why: "repeat", bad: [], failMsg: "Try not to use the same words over and over. Add a new idea!" };
   }
-  return { ok: true, failMsg: "" };
+  return { ok: true, failMsg: "", bad: [] };
 }
 
 function normPlain(s) {
@@ -188,6 +263,7 @@ function matchStem(text, stem) {
 }
 
 function checkSkillRule(typed, words, rules, item) {
+  if (typedDirections(typed, item, { labels: false })) return { ok: false, failMsg: DIRECTIONS_FREE };
   if (isCopiedFrom(typed, rules.notCopyOf)) {
     return { ok: false, failMsg: rules.copyMsg ?? "Write your own new sentence instead of copying the example!" };
   }

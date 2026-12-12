@@ -317,3 +317,17 @@ test("4th and 5th grade use the full keyboard; Today's Lesson offers them for gr
   }
   assert.ok(stagesFor("3").every((s) => /^g3-/.test(s.id)));
 });
+
+test("1st-grade -ing/-ed and -s/-es scaffold base + ending cleanly", () => {
+  for (const id of ["g1-ing-ed", "g1-s-es"]) {
+    const lv = LEVELS.find((l) => l.id === id);
+    const qs = makeLevel(lv, 42);
+    assert.equal(qs.length, PER_LEVEL);
+    const spells = qs.filter((q) => q.type === "spell");
+    assert.equal(spells.length, 2, `${id}: 2 spell questions`);
+    for (const q of spells) {
+      assert.ok(q.splitAt > 0 && q.splitAt < q.letters.length, `${q.word}: splitAt=${q.splitAt}`);
+      assert.match(q.say, /First spell [a-z]+, then add the ending\./, q.say);
+    }
+  }
+});

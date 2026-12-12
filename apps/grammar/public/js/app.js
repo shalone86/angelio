@@ -21,7 +21,8 @@ import {
   wireVoiceToggle,
 } from "./kit/ui.js";
 
-import { WORLDS, STAGES, PARTS_OF_SPEECH, stageById, montessoriSvg } from "./grammar.js";
+import { WORLDS, STAGES, PARTS_OF_SPEECH, stageById, montessoriSvg, lessonIntroFor } from "./grammar.js";
+import { AGAIN_BUTTON, wireAgain } from "./kit/lesson.js";
 import { Game } from "./game.js";
 import { viewWatch } from "./watch.js";
 import { viewMat } from "./mat.js";
@@ -156,6 +157,7 @@ function viewPlay(id) {
       <div class="play-top">
         <a class="icon-btn" href="#/" aria-label="Exit">✕</a>
         <div class="dots">${Array.from({ length: 5 }, (_, k) => `<i data-dot="${k}"></i>`).join("")}</div>
+        ${AGAIN_BUTTON}
         <button class="icon-btn" data-read title="Read it to me" aria-label="Read it to me">💬</button>
         <button class="icon-btn" data-hint title="Hint" aria-label="Hint">💡</button>
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
@@ -170,8 +172,13 @@ function viewPlay(id) {
 
   wireVoiceToggle(app.querySelector("[data-voice]"));
 
+  // 📖 opens the "How it works" card again over the question; back, the question is said again (kit/lesson.js).
+  const again = wireAgain(app.querySelector("[data-intro-again]"), lessonIntroFor(stage) && ((box) => game.showOnboarding({ host: box, again: true })), {
+    onBack: () => game.sayAgain(),
+  });
   const game = new Game(app, stage, {
     onAgain: () => viewPlay(id),
+    onQuestions: () => again.on(),
   });
 
   app.querySelector("[data-read]").onclick = () => game.readCurrent();

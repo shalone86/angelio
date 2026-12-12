@@ -16,6 +16,7 @@ import * as FX from "./kit/fx.js";
 import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
 import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
+import { registerGamepadHandler } from "./kit/gamepad.js";
 import { newGame, tick, tapPew, scoot, autoScoot, current, starsFor, sideOfPew } from "./usher.js";
 import { sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml } from "./kit/together.js";
 import { USHERS, usherById, usherOpen } from "./ushers.js";
@@ -258,6 +259,25 @@ function viewPlay(stageId) {
       const id = +b.dataset.pew;
       choose(id, two ? (e.detail === 0 ? sideOfPew(id) : sideOfX(e.clientX, innerWidth)) : undefined);
     });
+    const gpSide = new Map();
+    const stopGp = registerGamepadHandler((cur, prev, _dt, padIdx) => {
+      if (ended || g.over) return false;
+      const side = two ? (padIdx === 1 ? "red" : "blue") : undefined;
+      const sidePews = g.pews.filter((p) => !two || sideOfPew(p.id) === side);
+      if (!sidePews.length) return false;
+      let sel = gpSide.get(padIdx) ?? sidePews[0].id;
+      if (cur.up && !prev.up) { const i = sidePews.findIndex((p) => p.id === sel); sel = sidePews[(i - 1 + sidePews.length) % sidePews.length].id; gpSide.set(padIdx, sel); btnOf(sel)?.focus?.(); sfx.tap(); }
+      if (cur.down && !prev.down) { const i = sidePews.findIndex((p) => p.id === sel); sel = sidePews[(i + 1) % sidePews.length].id; gpSide.set(padIdx, sel); btnOf(sel)?.focus?.(); sfx.tap(); }
+      if (cur.a && !prev.a) choose(sel, side);
+      if ((cur.left && !prev.left) || (cur.right && !prev.right)) {
+        const at = laneAt(side);
+        if (at != null && !lane.get(side).walking) {
+          const r = scoot(g, at, cur.left ? -1 : 1);
+          if (r.type === "scooted") { sfx.whoosh(); nave.sync(g); } else sfx.tap();
+        }
+      }
+      return true;
+    });
 
     // ── a tap on a pew picks it; a swipe anywhere scoots the pew you're at (it never picks a different pew) ──
     const downs = new Map(); // one per finger (two kids can tap and swipe at once); in two players each finger keeps the half of the screen it first touched
@@ -366,7 +386,7 @@ function viewPlay(stageId) {
         S.setSetting(bestKey(stage, two), best);
         bestLine = `<p class="final-score">${two ? "Together you scored" : "You scored"} <b>${g.score}</b>${newBest ? " · a new best!" : ` · ${two ? "your best together" : "your best"}: ${best}`}</p>`;
       }
-      cancelAnimationFrame(raf); nave.dispose(); nave = null;
+      cancelAnimationFrame(raf); stopGp(); nave.dispose(); nave = null;
       document.body.classList.remove("usher-game");
       showFinish(app, { id: daily ? `daily-${dateKey}` : progressId(stage), stars, mistakes: 0, byStars: true, newBest: beatBest,
         title: daily ? (newBest ? "New daily best!" : "Today's Challenge!") : newBest ? "A new best!" : stage.endless ? "What a night!" : `Everyone's ready for ${service === "Liturgy" ? "the Liturgy" : "Mass"}!`,

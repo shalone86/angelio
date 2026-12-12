@@ -5,7 +5,7 @@
 export const HELPERS = [
   {
     id: "starter", name: "Altar Server", icon: "🕯️", saintId: null, sex: "m",
-    blurb: "Balanced and steady: 2-second peek, standard combos up to ×5.",
+    blurb: "Balanced and steady: 3-second peek, standard combos up to ×5.",
     say: "Altar Server keeps the table neat and steady!",
   },
   {
