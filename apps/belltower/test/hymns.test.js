@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { HYMNS, WAITING, hymnById, inSeason, syllables, wordsOf, notesOf } from "../public/js/hymns.js";
+import { HYMNS, WAITING, hymnById, inSeason, syllables, wordsOf, notesOf, versesOf, languagesOf, LANG_NAMES } from "../public/js/hymns.js";
 import { parseLine, parseNote, tokenOf, LOW, HIGH, staffPos, ledgers, bellsOf } from "../public/js/notes.js";
 
 test("notes read and write the same way", () => {
@@ -80,4 +80,25 @@ test("seasons: Silent Night only at Christmas, Christ Is Risen only at Pascha, t
 test("the tunes still waiting for a check are listed for the grown-ups", () => {
   assert.ok(WAITING.length > 0);
   for (const w of WAITING) assert.ok(!HYMNS.some((h) => h.title === w), `${w} is both waiting and ringing`);
+});
+
+test("every verse, in every language, fits the tune: one entry per line, one syllable (or _) per note", () => {
+  for (const h of HYMNS) {
+    const own = [h.verses ?? [], ...Object.values(h.langs ?? {}).map((l) => l.verses)];
+    for (const verses of own) for (const v of verses) assert.equal(v.length, h.lines.length, `${h.id}: a verse needs a line for each line of the tune`);
+    for (const lang of languagesOf(h)) {
+      assert.ok(LANG_NAMES[lang], `${h.id}: name the language ${lang}`);
+      for (const [vi, verse] of versesOf(h, lang).entries()) {
+        for (const [i, line] of verse.entries()) {
+          const where = `${h.id} ${lang} verse ${vi + 1} line ${i + 1}`;
+          assert.ok(line.w || line.t, `${where} has no words`);
+          if (line.w) assert.equal(syllables(line).length, parseLine(line.n).length, `${where}: one syllable (or _) per note`);
+        }
+      }
+    }
+  }
+  assert.equal(versesOf(hymnById("holy-full")).length, 4);
+  assert.equal(versesOf(hymnById("joyful")).length, 1);
+  const cu = { lines: [{ n: "do re", w: "a b" }], langs: { cu: { verses: [["c d"], [{ t: "(ah)" }]] } } };
+  assert.deepEqual(versesOf(cu, "cu"), [[{ n: "do re", w: "c d" }], [{ n: "do re", t: "(ah)" }]]);
 });
