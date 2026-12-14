@@ -3,7 +3,7 @@ import { CATEGORIES, DEFAULT_BASES, PIECES, pieceById, baseById, mergeBases, isL
 import {
   loadBells, saveBells, loadDiorama, saveDiorama, demoDiorama, topWorldTabs, lockedRewards, nextBoxCost, DIORAMA_KEY,
   canOpenBox, openPrizeBox, canOpenStageBox, stageChoices, openStageBox, checkRibbon,
-  placePiece, stackPiece, giveItem, letGo, movePiece, moveOnto, rotatePiece, removePiece, setPose, setSay, setGlow,
+  placePiece, placeOnSpot, stackPiece, giveItem, letGo, movePiece, moveOnto, rotatePiece, removePiece, setPose, setSay, setGlow,
   getWorldMood, setWorldMood, clearBase, setBase, WORLD_DEFAULT_MOODS,
 } from "./store.js";
 import { MOOD_PRESETS, WEATHER_MODES, RENDER_STYLES, formatClock } from "./atmosphere.js";
@@ -11,6 +11,7 @@ import { dropOnto, EMOJI, emojiWord, canTalk, RIBBON_COUNT } from "./rules.js";
 import { poseRewards, posesFor, poseLine, ownPoseOf, POSE_WORDS, POSE_EMOJI, BODIES, SHEET_POSES, PIECE_POSE } from "./poses.js";
 import { createTour } from "./tour.js";
 import { attachSwipeClose } from "./swipe.js";
+import { openSpots, SPOT_KIND } from "./spots.js";
 import { herdOf, countLine, groupTapLine, staggerDelays } from "./herd.js";
 
 // Optional kid sync (js/sync.js): the diorama holds its bells and pieces in memory, so it only PUSHES; what other devices
@@ -147,6 +148,23 @@ const scene = createDioramaScene(stageCanvas, {
     if (item?.say) say(emojiWord(item.say));
     syncSelectionUi();
   },
+  onTapSpot: (spot) => {
+    const id = placingId ?? currentItems().find((x) => x.uid === movingUid)?.id;
+    const r = placeOnSpot(diorama, diorama.base, id, spot, { fromUid: movingUid }, bases);
+    if (!r.ok) { syncSelectionUi(); return; }
+    diorama = save(r.diorama);
+    syncSoon();
+    const p = pieceById(id);
+    (sfx[p?.sound] ?? sfx.pop)();
+    selectedUid = r.item.uid;
+    movingUid = null;
+    renderTopBar();
+    renderBoard(r.item.uid);
+    renderShelf();
+    scene.hop(r.item.uid);
+    say(spotLine(p.name, spot));
+    checkRibbonNow();
+  },
   onTapTile: (gx, gz) => {
     if (movingUid) {
       const r = movePiece(diorama, diorama.base, movingUid, gx, gz, bases);
@@ -187,6 +205,20 @@ const scene = createDioramaScene(stageCanvas, {
 
 const currentItems = () => diorama.placed[diorama.base] ?? [];
 
+// The glowing spots on the backdrop: lit while she is placing or moving something that fits one.
+let spotsTold = false;
+const pickLine = (lines) => lines[Math.floor(Math.random() * lines.length)];
+const spotLine = (name, spot) => pickLine(SPOT_KIND[spot] === "roof"
+  ? [`The ${name} is way up high!`, `Look, the ${name} is on top!`, `Up, up, up goes the ${name}!`]
+  : [`The ${name} looks lovely there!`, `You hung up the ${name}!`, `So pretty! The ${name} is up!`]);
+/** Light the spots for what she holds; true when any are lit. */
+function syncSpots() {
+  const id = placingId ?? currentItems().find((x) => x.uid === movingUid)?.id;
+  const lit = scene.showSpots(id ? openSpots(currentItems(), id) : []) > 0;
+  if (lit && !spotsTold) { spotsTold = true; say("Tap a glowing spot to decorate!"); }
+  return lit;
+}
+
 /** While placing or moving, tapping a figure: a person takes something small into their hands, and anything else
  *  tries to go on top of it (a person on the pew, a lamb in the wagon). A "no" is read aloud, gently. */
 function dropOn(targetUid) {
@@ -200,6 +232,11 @@ function dropOn(targetUid) {
   }
   const topId = placingId ?? list.find((x) => x.uid === movingUid)?.id;
   if (!topId) return;
+  if (target.spot) {
+    const line = `The ${pieceById(target.id)?.name ?? "decoration"} is already there. Try another spot!`;
+    setHint(line); say(line); sfx.rotate();
+    return;
+  }
   const rule = dropOnto(target.id, topId, {
     bottomHasTop: list.some((x) => x.on === target.uid && x.uid !== movingUid),
   });
@@ -275,15 +312,16 @@ function setHint(custom = null) {
   const pill = $("#hint");
   const txt = $("#hint-text");
   const cancelBtn = $("#hint-cancel");
+  const spotsLit = syncSpots(); // short enough for one line on a phone
   if (movingUid) {
     const item = currentItems().find((x) => x.uid === movingUid);
     const p = pieceById(item?.id);
-    txt.textContent = custom || `Tap an empty tile to move ${p?.name ?? "figurine"}`;
+    txt.textContent = custom || (spotsLit ? "Tap a tile or a glowing spot" : `Tap an empty tile to move ${p?.name ?? "figurine"}`);
     pill.classList.add("active-mode");
     cancelBtn.hidden = false;
   } else if (placingId) {
     const p = pieceById(placingId);
-    txt.textContent = custom || `Tap any empty tile to place ${p?.name ?? "figurine"}`;
+    txt.textContent = custom || (spotsLit ? "Tap a tile or a glowing spot" : `Tap any empty tile to place ${p?.name ?? "figurine"}`);
     pill.classList.add("active-mode");
     cancelBtn.hidden = false;
   } else {
@@ -314,8 +352,9 @@ function syncSelectionUi() {
   else syncGlowTray(item);
   $('[data-act="pose"]').hidden = posesFor(item.id, diorama, models).length < 2;
   $('[data-act="letgo"]').hidden = !item.hold;
+  $('[data-act="rotate"]').hidden = !!item.spot && SPOT_KIND[item.spot] !== "roof"; // what hangs always faces out
   bar.hidden = false;
-  scene.setSelection(item.gx, item.gz, movingUid ? "move" : "select");
+  scene.setSelection(item.gx, item.gz, movingUid ? "move" : "select", item.uid);
   setHint();
 }
 
@@ -1106,7 +1145,7 @@ const tour = createTour({
       return { x: sr.left + p.x, y: sr.top + p.y };
     }
     if (id === "hop") {
-      const it = currentItems()[currentItems().length - 1];
+      const it = currentItems().filter((x) => !x.spot).pop();
       if (!it) return null;
       const p = scene.tileToScreen(it.gx, it.gz, 4);
       return { x: sr.left + p.x, y: sr.top + p.y };
@@ -1198,6 +1237,7 @@ window.__diorama = {
     tabs: topWorldTabs(diorama, bases, 3).map((b) => b.id),
     models: Object.keys(models).length,
   }),
+  spotAt: (id) => scene.spotToScreen(id),
   openBox: () => openPrizeModal(),
   startTour: () => tour.start(),
   openWorlds: () => openWorldsModal(),

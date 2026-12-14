@@ -11,6 +11,7 @@ import { belfryModel } from "./belfry-props.js";
 import { HAND_MARKER, bodyOf, ownPoseOf, poseModel } from "./poses.js";
 import { holdSize, canStack } from "./rules.js";
 import { collectBoxes, footprintHalf, standHeight } from "./stand.js";
+import { SPOT_KIND, LAYOUTS, autoLayout } from "./spots.js";
 import { populateToyboxBoard, CELL, BOARD_W, tileCoord } from "./stages.js";
 import { createAtmosphereSystem, applyRenderStyle } from "./atmosphere.js";
 
@@ -600,6 +601,89 @@ function buildBackdropVox(model) {
 
 // Procedural 15 Toybox worlds live in ./stages.js (populateToyboxBoard).
 
+// ── Spots to decorate (spots.js): the real place of each one on the backdrop that is up ──
+const BACK = -BOARD_W / 2 - 2.2, FRONT = -BOARD_W / 2 + 7; // the backdrop stands behind FRONT
+/** Where each spot is: { id: { kind, x, y, z, s } }. y is the hanging point (hang, wall: the middle) or the surface (roof).
+ *  `style` is our own backdrop's layout; without one (his upload) the spots are found from the backdrop's shape. */
+export function findSpots(boardGroup, style = null) {
+  boardGroup.updateMatrixWorld(true);
+  const solid = [];
+  boardGroup.traverse((o) => { if (o.isMesh && !o.userData.isFloorTile && !o.material?.transparent) solid.push(o); });
+  const ray = new THREE.Raycaster();
+  const dir = new THREE.Vector3(), from = new THREE.Vector3();
+  const cast = (x, y, z, dy, dz) => {
+    ray.set(from.set(x, y, z), dir.set(0, dy, dz));
+    return ray.intersectObjects(solid, false)[0]?.point ?? null;
+  };
+  const top = (x, under = 90) => { // the highest ground at x (below `under`), and the middle of it from front to back
+    const hits = [];
+    for (let z = FRONT - 0.5; z > BACK - 24; z -= 0.8) { const p = cast(x, under, z, -1, 0); if (p) hits.push([p.y, z]); }
+    if (!hits.length) return null;
+    const y = Math.max(...hits.map((h) => h[0])), flat = hits.filter((h) => h[0] > y - 0.2);
+    return { y, z: flat.reduce((n, h) => n + h[1], 0) / flat.length };
+  };
+  let layout = LAYOUTS[style] ?? null;
+  if (!layout) {
+    const tops = [];
+    for (let x = -BOARD_W / 2 + 2; x <= BOARD_W / 2 - 2; x += 2) { const t = top(x); if (t) tops.push([x, t.y]); }
+    layout = autoLayout(tops);
+  }
+  const out = {};
+  for (const [id, at] of Object.entries(layout ?? {})) {
+    const kind = SPOT_KIND[id];
+    if (at.hang) { out[id] = { kind, x: at.hang[0], y: at.hang[1], z: BACK + at.hang[2], s: at.s }; continue; }
+    if (kind === "roof") { const t = top(at.x, at.under); if (t) out[id] = { kind, x: at.x, y: t.y, z: t.z, s: at.s }; continue; }
+    // On a wall: in front of whatever sticks out most behind the decoration, so no corner of it sinks in.
+    const r = at.s * 0.32, fronts = [];
+    let y = at.y;
+    if (!cast(at.x, y, FRONT, 0, -1)) { // a gap there (an arch, a fence): the first solid place down from the top
+      for (y = (top(at.x)?.y ?? 0) - 0.5; y > 0.5 && !cast(at.x, y, FRONT, 0, -1);) y -= 0.5;
+    }
+    for (const dx of [-r, 0, r]) for (const dy of [-r, 0, r]) { const p = cast(at.x + dx, y + dy, FRONT, 0, -1); if (p) fronts.push(p.z); }
+    if (fronts.length) out[id] = { kind: "wall", x: at.x, y, z: Math.max(...fronts), s: at.s };
+  }
+  return out;
+}
+
+/** Fit a drawn piece to a spot: no bigger than its room, hung from its top (hang, wall) or standing (roof). Returns its
+ *  height, and where its origin goes: the top for what hangs, its feet on a roof. */
+function fitToSpot(group, spot) {
+  const bs = collectBoxes(group, [group.userData.bubble].filter(Boolean));
+  if (!bs.length) return { h: 0, y: spot.y, z: spot.z };
+  const lo = (k) => Math.min(...bs.map((b) => b[k])), hi = (k) => Math.max(...bs.map((b) => b[k]));
+  const x0 = lo("x0"), x1 = hi("x1"), y0 = lo("y0"), y1 = hi("y1"), z0 = lo("z0"), z1 = hi("z1");
+  const k = Math.min(1, spot.s / (x1 - x0), (spot.s * (spot.kind === "roof" ? 1.25 : 1)) / (y1 - y0));
+  const inner = group.userData.inner, h = (y1 - y0) * k, roof = spot.kind === "roof";
+  inner.scale.multiplyScalar(k);
+  inner.position.multiplyScalar(k);
+  inner.position.x -= ((x0 + x1) / 2) * k;
+  inner.position.z -= ((z0 + z1) / 2) * k;
+  inner.position.y -= (roof ? y0 : y1) * k;
+  if (group.userData.bubble) group.userData.bubbleY = (roof ? h : 0) + 4;
+  return { h, y: spot.kind === "wall" ? spot.y + h / 2 : spot.y, z: spot.kind === "wall" ? spot.z + ((z1 - z0) * k) / 2 + 0.05 : spot.z };
+}
+
+let spotTex = null;
+function getSpotTex() {
+  if (spotTex) return spotTex;
+  const c = document.createElement("canvas");
+  c.width = c.height = 128;
+  const x = c.getContext("2d");
+  const g = x.createRadialGradient(64, 64, 8, 64, 64, 62);
+  g.addColorStop(0, "rgba(255,255,255,0.95)");
+  g.addColorStop(0.3, "rgba(255,226,110,0.85)");
+  g.addColorStop(1, "rgba(255,201,60,0)");
+  x.fillStyle = g;
+  x.fillRect(0, 0, 128, 128);
+  x.strokeStyle = "#16c79a";
+  x.lineWidth = 9;
+  x.beginPath();
+  x.arc(64, 64, 42, 0, Math.PI * 2);
+  x.stroke();
+  spotTex = new THREE.CanvasTexture(c);
+  return spotTex;
+}
+
 /** Put a carried item in a figure's hands: at his hand marker when the pose has one, else held in front. */
 function attachHeld(wrap, itemPiece, models, mats) {
   const hb = wrap.userData.bounds;
@@ -660,7 +744,7 @@ function attachBubble(wrap, e) {
   wrap.userData.bubbleY = y;
 }
 
-export function createDioramaScene(canvas, { onTapTile, onTapPiece, onTimeTick } = {}) {
+export function createDioramaScene(canvas, { onTapTile, onTapPiece, onTapSpot, onTimeTick } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
@@ -732,6 +816,30 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece, onTimeTick }
   bar(0.65, 8.6, 4.3, 0);
   scene.add(ringGroup);
 
+  // The glowing spots on the backdrop: shown only while she holds something that fits there.
+  let spots = {};
+  const spotGroup = new THREE.Group();
+  scene.add(spotGroup);
+  function showSpots(ids = []) {
+    const want = ids.filter((id) => spots[id]);
+    if (want.join() === spotGroup.children.map((m) => m.userData.spot).join()) return want.length;
+    spotGroup.clear();
+    for (const id of want) {
+      const sp = spots[id];
+      const mark = new THREE.Group();
+      mark.userData.spot = id;
+      mark.position.set(sp.x, sp.kind === "wall" ? sp.y : sp.kind === "roof" ? sp.y + 2.4 : sp.y - sp.s / 2, sp.z + (sp.kind === "roof" ? 0 : 1.6));
+      const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: getSpotTex(), transparent: true, depthTest: false, depthWrite: false }));
+      glow.renderOrder = 18;
+      glow.raycast = () => {};
+      const hit = new THREE.Mesh(new THREE.SphereGeometry(4, 8, 6), new THREE.MeshBasicMaterial({ visible: false }));
+      hit.userData.spot = id;
+      mark.add(glow, hit);
+      spotGroup.add(mark);
+    }
+    return want.length;
+  }
+
   const placedMap = new Map();
   const puffs = [];
   let currentSig = null;
@@ -746,15 +854,17 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece, onTimeTick }
   const THEATER_CAM = { theta: 0.0, phi: 1.24, dist: 128 };
   const target = { ...DEFAULT_CAM };
   const camState = { ...DEFAULT_CAM };
+  let lookUp = 0; // 0…1: lean back and up while the spots on the backdrop glow, so the roofs are in view
   const updateCamera = () => {
-    const r = camState.dist;
+    const narrow = camera.aspect < 0.8 ? 1 : 0; // a phone held upright: look further toward the backdrop, so both roof ends fit
+    const r = camState.dist * (1 + (0.2 + 0.12 * narrow) * lookUp);
     const sinPhi = Math.sin(camState.phi);
     camera.position.set(
       Math.sin(camState.theta) * sinPhi * r,
       Math.cos(camState.phi) * r,
       Math.cos(camState.theta) * sinPhi * r
     );
-    camera.lookAt(0, 6, -3);
+    camera.lookAt(0, 6 + 9 * lookUp, -3 - (5 + 17 * narrow) * lookUp);
   };
 
   function refreshStyle() {
@@ -788,6 +898,8 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece, onTimeTick }
     if (currentBaseId === "theater" && prevBaseId !== "theater") Object.assign(target, THEATER_CAM);
     else if (prevBaseId === "theater" && currentBaseId !== "theater") Object.assign(target, DEFAULT_CAM);
     boardMeta = populateToyboxBoard(boardGroup, baseObj, models, mats, { buildBackdropVox });
+    spots = findSpots(boardGroup, hasCustom ? null : baseObj.style);
+    showSpots([]);
     const cfg = atmosphere.getConfig();
     atmosphere.setConfig(cfg, currentBaseId);
     if (boardMeta.theaterRig) {
@@ -813,6 +925,12 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece, onTimeTick }
     for (const item of ordered) {
       const piece = pieceById(item.id);
       if (!piece) continue;
+      const spot = item.spot ? spots[item.spot] : null;
+      if (item.spot && !spot) { // this backdrop has nowhere for it (a plain tabletop): kept in the save, not shown
+        const gone = placedMap.get(item.uid);
+        if (gone) { piecesGroup.remove(gone.group); placedMap.delete(item.uid); }
+        continue;
+      }
       const under = item.on ? byUid.get(item.on) : null;
       const underPiece = under ? pieceById(under.id) : null;
       let pose = item.pose ?? null;
@@ -822,7 +940,7 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece, onTimeTick }
         if (body && canStack(underPiece, piece).sit && poseModel(body, "sit", models)) pose = "sit";
       }
       const held = item.hold ? pieceById(item.hold) : null;
-      const sig = [modelSig(piece, models, pose), pose ?? "", item.hold ?? "", held ? modelSig(held, models) : "", item.say ?? ""].join("|");
+      const sig = [modelSig(piece, models, pose), pose ?? "", item.hold ?? "", held ? modelSig(held, models) : "", item.say ?? "", spot ? `${item.spot}:${spot.s}:${spot.y}:${spot.z}` : ""].join("|");
       let rec = placedMap.get(item.uid);
       if (!rec || rec.id !== item.id || rec.sig !== sig) {
         builtNew = true;
@@ -832,14 +950,24 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece, onTimeTick }
         if (held) attachHeld(group, held, models, mats);
         if (item.say) attachBubble(group, item.say);
         // The solid boxes of the drawing: a figure on top stands on what is really under its feet.
+        const hung = spot ? fitToSpot(group, spot) : null;
         const boxes = collectBoxes(group, [group.userData.held].filter(Boolean));
         group.userData.uid = item.uid;
         group.traverse((o) => { o.userData.uid = item.uid; });
         piecesGroup.add(group);
-        rec = { group, boxes, id: item.id, sig, item, gx: item.gx, gz: item.gz, rot: item.rot, pop: item.uid === popUid ? 1 : prevPop, hop: prevHop, ring: 0, lift: 0 };
+        rec = { group, boxes, id: item.id, sig, item, gx: item.gx, gz: item.gz, rot: item.rot, pop: item.uid === popUid ? 1 : prevPop, hop: prevHop, ring: 0, lift: 0, hung };
         placedMap.set(item.uid, rec);
       }
       rec.item = item;
+      rec.spot = spot;
+      if (spot) {
+        Object.assign(rec, { gx: 0, gz: 0, rot: item.rot, on: null, seat: rec.hung.y, wDepth: 0 });
+        rec.group.userData.disc.visible = false;
+        rec.group.userData.ripple.visible = false;
+        rec.group.position.set(spot.x, rec.hung.y, rec.hung.z);
+        rec.group.rotation.set(0, (item.rot * Math.PI) / 2, 0);
+        continue;
+      }
       rec.gx = item.gx;
       rec.gz = item.gz;
       rec.rot = item.rot;
@@ -860,7 +988,17 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece, onTimeTick }
     if (builtNew && atmosphere.getConfig().style !== "studio") refreshStyle();
   }
 
-  function setSelection(gx, gz, mode = "select") {
+  function setSelection(gx, gz, mode = "select", uid = null) {
+    const up = placedMap.get(uid);
+    if (up?.spot) { // up on the backdrop: a small ring at its feet
+      const roof = up.spot.kind === "roof";
+      ringGroup.visible = true;
+      ringGroup.userData.size = 0.75;
+      ringGroup.position.set(up.spot.x, roof ? up.hung.y + 0.06 : up.hung.y - up.hung.h - 0.6, up.hung.z);
+      ringMat.color.set(mode === "select" ? "#ffc93c" : "#16c79a");
+      return;
+    }
+    ringGroup.userData.size = 1;
     if (gx == null || gz == null) {
       ringGroup.visible = false;
       return;
@@ -873,6 +1011,7 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece, onTimeTick }
   function hop(uid) {
     const rec = placedMap.get(uid);
     if (!rec) return;
+    if (rec.spot && rec.spot.kind !== "roof") { rec.ring = 1; return; } // what hangs swings
     rec.hop = 1;
     if (rec.group.userData.bell) rec.ring = 1;
   }
@@ -938,6 +1077,8 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece, onTimeTick }
     ray.setFromCamera(ndc, camera);
 
     const pieceHits = ray.intersectObjects(piecesGroup.children, true);
+    const spotHit = ray.intersectObjects(spotGroup.children, true)[0];
+    if (spotHit && !(pieceHits[0]?.distance < spotHit.distance)) { onTapSpot?.(spotHit.object.userData.spot); return; }
     if (pieceHits.length) {
       const uid = pieceHits[0].object.userData.uid;
       const rec = placedMap.get(uid);
@@ -1032,12 +1173,15 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece, onTimeTick }
     camState.theta += (target.theta - camState.theta) * Math.min(1, dt * 14);
     camState.phi += (target.phi - camState.phi) * Math.min(1, dt * 14);
     camState.dist += (target.dist - camState.dist) * Math.min(1, dt * 14);
+    lookUp += ((spotGroup.children.length && currentBaseId !== "theater" ? 1 : 0) - lookUp) * Math.min(1, dt * 6);
     updateCamera();
 
     if (ringGroup.visible) {
       const pulse = 1 + 0.03 * Math.sin(time * 6);
-      ringGroup.scale.set(pulse, 1, pulse);
+      const size = pulse * (ringGroup.userData.size ?? 1);
+      ringGroup.scale.set(size, 1, size);
     }
+    spotGroup.children.forEach((m, i) => { m.children[0].scale.setScalar(7.4 + Math.sin(time * 5 + i) * 1.1); });
 
     const bgFrames = boardGroup.userData.backdropFrames;
     if (bgFrames?.length > 1) {
@@ -1087,7 +1231,7 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece, onTimeTick }
           intensity: lSpec.intensity * glow * (0.38 + dusk * 1.15) * boost * flick,
           distance: lSpec.distance,
           x: rec.group.position.x,
-          y: rec.group.position.y + lSpec.y,
+          y: rec.group.position.y + (rec.spot && rec.spot.kind !== "roof" ? -rec.hung.h / 2 : lSpec.y),
           z: rec.group.position.z,
         });
       }
@@ -1100,6 +1244,10 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece, onTimeTick }
         } else {
           ud.bell.rotation.z *= Math.max(0, 1 - dt * 6);
         }
+      }
+      if (rec.spot && rec.spot.kind !== "roof") {
+        rec.ring = Math.max(0, rec.ring - dt * 0.55);
+        rec.group.rotation.z = Math.sin(time * 9) * 0.38 * rec.ring * rec.ring;
       }
       for (const em of ud.emitters ?? []) {
         if (em.fr.visible && time >= (rec.nextPuff ?? 0) && puffs.length < 24) {
@@ -1188,6 +1336,14 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece, onTimeTick }
     getAtmosphere: () => atmosphere.getConfig(),
     syncPlaced,
     setSelection,
+    showSpots,
+    /** Screen position (px inside the canvas) of a spot's middle, or null. */
+    spotToScreen: (id) => {
+      const sp = spots[id];
+      if (!sp) return null;
+      const v = new THREE.Vector3(sp.x, sp.kind === "wall" ? sp.y : sp.kind === "roof" ? sp.y + 2.4 : sp.y - sp.s / 2, sp.z).project(camera);
+      return { x: (v.x * 0.5 + 0.5) * canvas.clientWidth, y: (-v.y * 0.5 + 0.5) * canvas.clientHeight };
+    },
     hop,
     zoomBy: (delta) => { target.dist = Math.max(76, Math.min(186, target.dist + delta)); },
     resetCamera: () => { Object.assign(target, currentBaseId === "theater" ? THEATER_CAM : DEFAULT_CAM); },

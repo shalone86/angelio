@@ -1,7 +1,7 @@
 // Where a figure's feet touch what it stands on. The scene lists the solid boxes of every drawn piece (collectBoxes);
 // a rider stands at the highest level that at least half of its footprint rests on (so it stands on an arch's beam or a pew's
 // seat, not on the thin cross above it, and in a tree's branches, not at the very tip).
-// Boxes are { x0, x1, y1, z0, z1 } in the piece's own space: x and z centered on the square, y = 0 at its feet.
+// Boxes are { x0, x1, y0, y1, z0, z1 } in the piece's own space: x and z centered on the square, y = 0 at its feet.
 
 /** Every visible solid box of a drawn piece, in the piece's own space. `skip`: objects to leave out (a held item, a bubble). */
 export function collectBoxes(root, skip = []) {
@@ -12,15 +12,15 @@ export function collectBoxes(root, skip = []) {
   const add = (geo, m) => {
     if (!geo.boundingBox) geo.computeBoundingBox();
     const b = geo.boundingBox;
-    let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity, y1 = -Infinity;
+    let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity, y0 = Infinity, y1 = -Infinity;
     for (const x of [b.min.x, b.max.x]) for (const y of [b.min.y, b.max.y]) for (const z of [b.min.z, b.max.z]) {
       const e = m.elements;
       const px = e[0] * x + e[4] * y + e[8] * z + e[12];
       const py = e[1] * x + e[5] * y + e[9] * z + e[13];
       const pz = e[2] * x + e[6] * y + e[10] * z + e[14];
-      x0 = Math.min(x0, px); x1 = Math.max(x1, px); z0 = Math.min(z0, pz); z1 = Math.max(z1, pz); y1 = Math.max(y1, py);
+      x0 = Math.min(x0, px); x1 = Math.max(x1, px); z0 = Math.min(z0, pz); z1 = Math.max(z1, pz); y0 = Math.min(y0, py); y1 = Math.max(y1, py);
     }
-    boxes.push({ x0, x1, y1, z0, z1 });
+    boxes.push({ x0, x1, y0, y1, z0, z1 });
   };
   const walk = (o) => {
     if (!o.visible || leave.has(o)) return;

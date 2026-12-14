@@ -265,7 +265,7 @@ test("poses come from her figures, or from the Mystery Box once he has drawn the
 });
 
 test("the carried props: each fits inside its own size and has a model the diorama can draw", () => {
-  assert.deepEqual(ITEM_KINDS.sort(), ["basket", "bouquet", "bread", "censer", "cross", "ripidion", "taper", "votive"]);
+  assert.deepEqual(ITEM_KINDS.sort(), ["banner", "basket", "bouquet", "bread", "censer", "cross", "flower-box", "hanging-lantern", "ripidion", "taper", "votive", "weathervane", "wreath"]);
   for (const kind of ITEM_KINDS) {
     const v = itemVox(kind);
     assert.ok(v.voxels.length > 4, kind);

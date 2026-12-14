@@ -75,6 +75,55 @@ const SCULPTS = {
     put(2, 0, 15, "#f6d7b8");
     put(1, 0, 15, "#c8262f"); put(3, 0, 15, "#c8262f"); put(2, 0, 14, "#c8262f"); put(2, 0, 16, "#c8262f");
   }),
+  // ── Decorations for the backdrops (spots.js) ──
+  // A round evergreen wreath with berries and a red bow
+  wreath: () => build([9, 2, 10], (put) => {
+    for (let x = 0; x < 9; x++) for (let z = 0; z < 9; z++) {
+      const r = Math.hypot(x - 4, z - 4);
+      if (r > 4.4 || r < 2.1) continue;
+      const berry = (x * 5 + z * 3) % 11 === 0;
+      put(x, 0, z + 1, berry ? "#d8323c" : (x + z) % 2 ? "#2f7a3d" : "#3c9150");
+      put(x, 1, z + 1, "#26642f");
+    }
+    for (const [x, z] of [[2, 2], [3, 2], [5, 2], [6, 2], [2, 1], [6, 1], [3, 0], [5, 0], [4, 1]]) put(x, 0, z, "#c8262f");
+    put(4, 0, 2, "#ff5a65");
+  }),
+  // A feast-day banner on a gold rod: white and gold with a red cross
+  banner: () => build([7, 1, 11], (put) => {
+    for (let x = 0; x < 7; x++) put(x, 0, 10, GOLD);
+    for (let x = 1; x < 6; x++) for (let z = 0; z < 10; z++) {
+      if (z < 2 && (z === 0 ? x % 2 === 0 : false)) continue; // a notched hem
+      put(x, 0, z, x === 1 || x === 5 || z === 1 ? "#f0cf6a" : "#fbf4e4");
+    }
+    for (let z = 3; z < 9; z++) put(3, 0, z, "#c8262f");
+    put(2, 0, 7, "#c8262f"); put(4, 0, 7, "#c8262f");
+  }),
+  // A lantern hanging from an iron hook
+  "hanging-lantern": () => build([5, 5, 9], (put) => {
+    const IRON = "#3a3f4b";
+    for (let x = 0; x < 5; x++) for (let y = 0; y < 5; y++) { put(x, y, 0, IRON); if (x && x < 4 && y && y < 4) put(x, y, 6, IRON); put(x, y, 5, IRON); }
+    for (let z = 1; z < 5; z++) for (let x = 1; x < 4; x++) for (let y = 1; y < 4; y++) put(x, y, z, z === 2 || z === 3 ? "#ffe074" : "#ffc04a");
+    for (const [x, y] of [[0, 0], [4, 0], [0, 4], [4, 4]]) for (let z = 1; z < 5; z++) put(x, y, z, IRON);
+    put(2, 2, 7, IRON); put(2, 2, 8, IRON);
+  }),
+  // A window box full of flowers
+  "flower-box": () => build([9, 3, 6], (put) => {
+    for (let x = 0; x < 9; x++) for (let y = 0; y < 3; y++) for (let z = 0; z < 3; z++) put(x, y, z, z === 2 ? "#a8693a" : "#8a5230");
+    const blooms = ["#e0569a", "#ffd23c", "#f4f4f4", "#e8484f", "#8a5cc8"];
+    for (let x = 0; x < 9; x++) for (let y = 0; y < 3; y++) {
+      put(x, y, 3, "#3f8a3a");
+      if ((x + y) % 2 === 0) put(x, y, 4, blooms[(x + y * 2) % 5]); else if (y === 1) { put(x, y, 4, "#4c9f45"); put(x, y, 5, blooms[(x + 3) % 5]); }
+    }
+  }),
+  // A golden rooster that turns in the wind
+  weathervane: () => build([9, 3, 14], (put) => {
+    for (let x = 3; x < 6; x++) for (let y = 0; y < 3; y++) put(x, y, 0, "#4a505c");
+    for (let z = 1; z < 8; z++) put(4, 1, z, "#4a505c");
+    for (let x = 0; x < 9; x++) put(x, 1, 5, "#6a7180");
+    put(0, 1, 6, "#6a7180"); put(0, 1, 4, "#6a7180"); put(8, 1, 6, "#6a7180"); put(8, 1, 4, "#6a7180"); put(7, 1, 6, "#6a7180"); put(7, 1, 4, "#6a7180");
+    const bird = ["..ggg....", ".ggggg.g.", ".gggggggg", ".ggg..ggg", "ogg....gg", ".rr......"]; // from the feet up
+    bird.forEach((row, i) => [...row].forEach((c, x) => { if (c !== ".") put(x, 1, 8 + i, c === "g" ? ((x + i) % 2 ? GOLD : "#f0cf6a") : c === "r" ? "#d8323c" : "#f08a24"); }));
+  }),
 };
 
 export const ITEM_KINDS = Object.keys(SCULPTS);

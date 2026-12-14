@@ -375,6 +375,11 @@ export const CHECKLISTS = [
       { slug: "diorama-cross", label: "Processional cross", size: [8, 24], download: "item:cross", note: "Only servers and priests carry it. Tall, on a pole. I made one; yours replaces it." },
       { slug: "diorama-censer", label: "Censer", size: [8, 16], download: "item:censer", note: "Only servers and priests carry it. One #CCFFFF voxel is where the smoke comes out. I made one; yours replaces it." },
       { slug: "diorama-ripidion", label: "Ripidion (liturgical fan)", size: [8, 24], download: "item:ripidion", note: "Only servers and priests carry it. A round golden fan on a pole. I made one; yours replaces it." },
+      { slug: "diorama-wreath", label: "Wreath", size: [16, 16], download: "item:wreath", note: "Hangs on doors and walls of every backdrop. I made one; yours replaces it." },
+      { slug: "diorama-flower-box", label: "Flower box", size: [16, 8], download: "item:flower-box", note: "Hangs on walls, or stands on a roof or the floor. I made one; yours replaces it." },
+      { slug: "diorama-banner", label: "Feast banner", size: [8, 16], download: "item:banner", note: "Hangs on walls and in the bell spot. I made one; yours replaces it." },
+      { slug: "diorama-hanging-lantern", label: "Hanging lantern", size: [8, 16], download: "item:hanging-lantern", note: "Hangs from its hook (the top middle) and glows at night. I made one; yours replaces it." },
+      { slug: "diorama-weathervane", label: "Weathervane", size: [16, 16], download: "item:weathervane", note: "Stands on the roofs. A golden rooster on a pole. I made one; yours replaces it." },
     ],
   },
   {
