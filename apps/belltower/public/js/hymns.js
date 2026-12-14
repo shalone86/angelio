@@ -188,6 +188,28 @@ export const HYMNS = [
     },
   },
   {
+    // "Lord, have mercy" for the Songbook: the answers of the Great Litany at the start of the Divine Liturgy, read note
+    // for note from Bokšay & Malinič, Cerkovnoje Prostopinije (Uzhhorod, 1906), page 156 (G major, so do is G):
+    // "Amen", "Lord, have mercy" twice (two melodies), "To thee, O Lord". English: Hapgood's Service Book (1906).
+    id: "lord-have-mercy", title: "Lord, Have Mercy", tune: "Great Litany (Prostopinije)",
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
+    bpm: 84, seasons: null, eastern: true, songbook: true,
+    lines: [
+      { n: "do:2 re:2 do:2", t: "Amen." },
+      { n: "re:2 re re mi re:2 do:2", t: "Lord, have mercy." },
+      { n: "mi:2 fa sol:2 mi fa mi re:2 do:2", t: "Lord, have mercy." },
+      { n: "do mi:2 re:2 re do:2", t: "To thee, O Lord." },
+    ],
+    langs: {
+      cu: { verses: [[
+        "A- _ miň.",
+        "Ho- spo- di po- mi- luj.",
+        "Ho- spo- di po- mi- _ _ luj.",
+        "Te- bi Ho- spo- di.",
+      ]] },
+    },
+  },
+  {
     // VENI EMMANUEL read note for note from the public-domain score on hymnary.org (G major, so do is G).
     // Words: the four verses as printed in Hymns Ancient and Modern (1874 edition, archive.org), each with its refrain,
     // set to the notes the way the score sets its verses ("victory" and "heavenly" sung in two syllables).
