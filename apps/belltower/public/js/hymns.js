@@ -2,11 +2,13 @@
 // see "Where each tune comes from" in the README before adding one. test/hymns.test.js checks every line.
 //
 // A line: n is the melody (notes.js: "do re mi:2", ":" beats, "-" a rest). w is the words, one syllable per note:
-// a syllable ending in "-" joins the next into one word, "_" holds the syllable before over one more note.
+// a syllable ending in "-" joins the next into one word, "_" holds the syllable before over one more note,
+// and "~" keeps two short words on one note ("v~oň" shows as "v oň").
 // A line with t (plain text) lights up as a whole on the sing-along, for lines whose words don't sit one per note.
 // No words show while ringing; they come on the finish screen ("Sing it").
 // seasons: when the hymn is rung (null = all year). Church year names come from season.js.
 // verses: the later verses (lines is verse 1), one entry per line of lines: the words as w, or { t } for plain text.
+// A verse line can bring its own notes ({ n, w } or { n, t }) when a chanted verse has more or fewer words.
 // langs: the hymn in another language, { cu: { verses: [...] } } with every verse written out the same way.
 // The bells ring verse 1 only; the Songbook sings every verse, in the language picked.
 // songbook: true means the Songbook sings it but the tower's rounds don't ring it (yet).
@@ -143,25 +145,70 @@ export const HYMNS = [
     ],
   },
   {
-    // The Paschal troparion for the Songbook, whole: the chant read note for note from Bokšay & Malinič, Cerkovnoje
-    // Prostopinije (Uzhhorod, 1906), page 74 (G major, so do is G), with its Church Slavonic words one per note.
-    // English: Isabel F. Hapgood's Service Book (1906), which lights up a line at a time (the chant is set to the Slavonic).
+    // The Paschal troparion for the Songbook, whole, with the four Easter psalm verses ("Let God arise…") that come
+    // before it each time. Both read from Bokšay & Malinič, Cerkovnoje Prostopinije (Uzhhorod, 1906), page 74 (G major,
+    // so do is G), with the Church Slavonic words one per note. The book prints verse 1 note for note (pages 74-75) and
+    // says the other verses are sung the same way, each followed by the troparion: verses 2-4 keep verse 1's chant
+    // (start on ti, do; say the words on re; its turn and its ending), with their words as that book prints them on
+    // pages 84-85. English: Isabel F. Hapgood's Service Book (1906), which lights up a line at a time.
     id: "christ-risen-1906", title: "Christ Is Risen", tune: "Paschal troparion (Prostopinije)",
     credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
     bpm: 92, seasons: ["pascha"], eastern: true, songbook: true,
     lines: [
+      { n: "ti, do re re re re re mi fa mi re re re re", t: "Let God arise, and let his enemies be scattered," },
+      { n: "ti, do re re re re re re re re re re re do mi re do:2", t: "and let them also that hate him flee before him." },
       { n: "sol, do re mi:2 re:2 sol:2 fa:2 fa:2 mi fa mi re", t: "Christ is risen from the dead," },
       { n: "mi:2 sol sol fa mi re:2", t: "trampling down Death by death," },
       { n: "mi fa:2 sol sol:.5 fa:.5 mi re:2", t: "and upon those in the tomb" },
       { n: "sol:2 fa:2 mi mi re:2", t: "bestowing life." },
     ],
+    verses: [
+      [
+        { n: "ti, do re mi fa mi re re re re re", t: "Like as the smoke vanisheth, so shall they vanish," },
+        { n: "ti, do re re re re do mi re do:2", t: "and like as wax melteth at the fire." },
+        { t: "Christ is risen from the dead," }, { t: "trampling down Death by death," },
+        { t: "and upon those in the tomb" }, { t: "bestowing life." },
+      ],
+      [
+        { n: "ti, do re re re re re re re re mi fa mi re re", t: "So let the ungodly perish at the presence of God," },
+        { n: "ti, do re re re re re do mi re do:2", t: "but let the righteous rejoice." },
+        { t: "Christ is risen from the dead," }, { t: "trampling down Death by death," },
+        { t: "and upon those in the tomb" }, { t: "bestowing life." },
+      ],
+      [
+        { n: "ti, do re re re re mi fa mi re", t: "This is the day which the Lord hath made:" },
+        { n: "ti, do re re re re re re do mi re do:2", t: "we will rejoice and be glad in it." },
+        { t: "Christ is risen from the dead," }, { t: "trampling down Death by death," },
+        { t: "and upon those in the tomb" }, { t: "bestowing life." },
+      ],
+    ],
     langs: {
-      cu: { verses: [[
-        "Chri- stos _ vo- skre- se iz mer- tvych, _ _ _",
-        "smer- ti- ju smerť po- prav,",
-        "i su- ščim vo _ hro- bich",
-        "ži- vot da- ro- vav.",
-      ]] },
+      cu: { verses: [
+        [
+          "Da vo- skri- snit Boh, i ras- to- čat- sja vra- zi je- ho,",
+          "i da bi- žat ot li- ca je- ho ne- na- vi- dja- šči- ji je- ho.",
+          "Chri- stos _ vo- skre- se iz mer- tvych, _ _ _", "smer- ti- ju smerť po- prav,",
+          "i su- ščim vo _ hro- bich", "ži- vot da- ro- vav.",
+        ],
+        [
+          { n: "ti, do re mi fa mi re re re re re", w: "Ja- ko iz- či- za- jet dym, da is- čiz- nut," },
+          { n: "ti, do re re re re do mi re do:2", w: "ja- ko ta- jet vosk ot li- ca oh- nja." },
+          "Chri- stos _ vo- skre- se iz mer- tvych, _ _ _", "smer- ti- ju smerť po- prav,",
+          "i su- ščim vo _ hro- bich", "ži- vot da- ro- vav.",
+        ],
+        [
+          { n: "ti, do re re re re re re re re mi fa mi re re", w: "Ta- ko da po- hib- nut hriš- ni- cy ot li- ca Bo- ži- ja," },
+          { n: "ti, do re re re re re do mi re do:2", w: "a pra- ved- ni- cy da voz- ve- se- ljat- sja." },
+          "Chri- stos _ vo- skre- se iz mer- tvych, _ _ _", "smer- ti- ju smerť po- prav,",
+          "i su- ščim vo _ hro- bich", "ži- vot da- ro- vav.",
+        ],
+        [
+          { n: "ti, do re re re re mi fa mi re", w: "Sej deň je- ho- že so- tvo- ri Ho- spoď," },
+          { n: "ti, do re re re re re re do mi re do:2", w: "voz- ra- du- jem- sja i voz- ve- se- lim- sja v~oň." },
+          "Chri- stos _ vo- skre- se iz mer- tvych, _ _ _", "smer- ti- ju smerť po- prav,",
+          "i su- ščim vo _ hro- bich", "ži- vot da- ro- vav.",
+        ],
+      ] },
     },
   },
   {
@@ -556,7 +603,8 @@ export const languagesOf = (h) => ["en", ...Object.keys(h?.langs ?? {})];
 /** Every verse of a hymn in one language, each a list of lines { n, w } or { n, t } with the tune's notes. */
 export function versesOf(h, lang = "en") {
   const fill = (verse) => verse.map((v, i) => {
-    const n = h.lines[i]?.n ?? "";
+    // A verse line sings its tune line's notes, unless it brings its own (a chanted verse with more or fewer words).
+    const n = v?.n ?? h.lines[i]?.n ?? "";
     if (typeof v === "string") return { n, w: v };
     return v?.w ? { n, w: v.w } : { n, t: v?.t ?? "" };
   });
@@ -575,7 +623,8 @@ export function syllables(line) {
     const start = !joining;
     if (start) word++;
     joining = tok.endsWith("-");
-    return { syl: joining ? tok.slice(0, -1) : tok, word, start };
+    // "~" keeps two words on one note ("v~oň" is sung as one syllable and shown as "v oň").
+    return { syl: (joining ? tok.slice(0, -1) : tok).replaceAll("~", " "), word, start };
   });
 }
 

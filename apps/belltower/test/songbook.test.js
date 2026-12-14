@@ -41,12 +41,25 @@ test("a hymn with no other language sings English, and an unknown language falls
   assert.equal(buildTrack(h, 0.78, "cu").events.length, buildTrack(h, 0.78).events.length);
 });
 
-test("Christ Is Risen: the Songbook sings the whole 1906 troparion in English and Slavonic, the bells keep theirs", () => {
+test("Christ Is Risen: the Songbook sings the 1906 troparion after each of its 4 psalm verses, in English and Slavonic, the bells keep theirs", () => {
   const ids = singableHymns().map((h) => h.id);
   assert.ok(ids.includes("christ-risen-1906") && !ids.includes("christ-risen"));
   const h = singableHymns().find((x) => x.id === "christ-risen-1906");
-  const en = buildTrack(h, 0.78).events.filter((e) => e.isWordStart).map((e) => e.text);
-  assert.deepEqual(en, ["Christ is risen from the dead,", "trampling down Death by death,", "and upon those in the tomb", "bestowing life."]);
-  const cu = buildTrack(h, 0.78, "cu").events.filter((e) => e.isWordStart).map((e) => e.text).join(" ");
-  assert.ok(cu.startsWith("Christos voskrese iz mertvych,"), cu);
+  const troparion = ["Christ is risen from the dead,", "trampling down Death by death,", "and upon those in the tomb", "bestowing life."];
+  const en = buildTrack(h, 0.78);
+  assert.equal(en.verses, 4);
+  const lines = en.events.filter((e) => e.isWordStart).map((e) => e.text);
+  assert.deepEqual(lines.slice(0, 6), ["Let God arise, and let his enemies be scattered,", "and let them also that hate him flee before him.", ...troparion]);
+  assert.equal(lines.filter((l) => l === "Christ is risen from the dead,").length, 4);
+  const cu = buildTrack(h, 0.78, "cu");
+  assert.equal(cu.verses, 4);
+  const words = cu.events.filter((e) => e.isWordStart).map((e) => e.text).join(" ");
+  assert.ok(words.startsWith("Da voskrisnit Boh, i rastočatsja vrazi jeho,"), words);
+  assert.equal(words.split("Christos voskrese iz mertvych,").length - 1, 4);
+  assert.ok(words.endsWith("voskrese iz mertvych, smertiju smerť poprav, i suščim vo hrobich život darovav."), words);
+  assert.ok(cu.words.flat().some((w) => w.text === "v oň."), "two words on one note show with their space");
+  // Both languages sing the same notes, the troparion the same each time.
+  assert.deepEqual(cu.events.map((e) => e.d), en.events.map((e) => e.d));
+  const trop = (v) => en.events.filter((e) => e.verse === v && e.line % en.perVerse >= 2).map((e) => e.d);
+  for (const v of [1, 2, 3]) assert.deepEqual(trop(v), trop(0));
 });
