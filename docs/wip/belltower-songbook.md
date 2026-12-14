@@ -1,13 +1,16 @@
 # Bell Tower Songbook: 24 songs (WIP)
 
-**Status (Dec 14, 3:25 PM):** part 1 merged as PR 48 (live 11:29 AM). Part 2 is draft PR 49 (branch `claude/project-thread-027w2w`),
-done and waiting for his word to merge. On it: `christ-risen-1906` (4 verses: 1906 Easter psalm verses), `trisagion`,
-`lord-have-mercy`, `emmanuel`, `creator-stars`, `long-expected`, `adeste`, `angels-heard`, `boh-predvicnyj`, `sacred-head`,
-`stabat-mater`, `forty-days` (St. Flavian), `blessed-are-you` (tone 8), `heavenly-king` (tone 6), `come-holy-ghost`.
-Songbook: 21 songs + Westminster = 22 of 24. Two spots stay empty on his word (Jesus Christ Is Risen Today, All You Who Have Been Baptized).
-**Boh predvičnyj:** tune and 10 verses as printed in Kacan, Kolady (Bridgeport, 1958), pages 10-11; his pick, the one song not
-from before 1931, so the 1958 notes and words may not be free to use. Line 1 once, lines 2-4 twice (repeat signs). Sung in its own
-language only (`lang: "cu"`, no pills). One fitted line: verse 5 "V Viflejem mista" (5 syllables for 6 notes). About 7 min at Easy.
+**Status (Dec 14, 3:45 PM):** parts 1 and 2 merged (PRs 48, 49; live). Songbook: 21 songs + Westminster = 22 of 24; two spots stay
+empty on his word (Jesus Christ Is Risen Today, All You Who Have Been Baptized). Now a draft PR on `claude/project-thread-027w2w`:
+- **Two verses at most (his rule, Dec 14: "only 2 verses max, since this is for kids"):** every hymn keeps its first and last verse
+  as printed. Holy, Holy, Holy: 1 and 4. Christ Is Risen: psalm verses "Let God arise" and "This is the day". Boh predvičnyj: 1 and 10
+  (about 1.4 min at Easy, was 7). `test/hymns.test.js` fails if any hymn, in any language, has more than 2.
+- **The Carillon follows the church year:** it rings the season's hymns first (Songbook ones too), then Old Hundredth and Joyful,
+  Joyful. Left out: Silent Night's first line (Ding-Dong's) and the Songbook's chanted Christ Is Risen (the bells ring their own).
+  `carillonHymns(tags)` in floors.js.
+**Boh predvičnyj:** tune and words as printed in Kacan, Kolady (Bridgeport, 1958), pages 10-11; his pick, the one song not from
+before 1931, so the 1958 notes and words may not be free to use. Line 1 once, lines 2-4 twice (repeat signs). Own language only.
+**Next step:** he says merge (check main and running deploys first), then restart the branch from main.
 **His swap picks (Dec 14, 1:55 PM):** On Jordan's Bank -> Come, Thou Long-Expected Jesus; Christ Is Born -> Creator of the Stars
 of Night; Your Nativity -> Angels We Have Heard on High; Boh predvičnyj: tune as printed in 1958; We Bow Before Your Cross -> Forty
 Days and Forty Nights (now Lord, Who Throughout These Forty Days); Jesus Christ Is Risen Today and All You Who Have Been Baptized:

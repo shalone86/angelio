@@ -182,8 +182,8 @@ export function planRun(floor, ctx = {}) {
       break;
     }
     case "carillon": {
-      const pool = ["old-hundredth", "joyful", ...(christmas ? ["silent-night"] : []), ...(pascha ? ["christ-risen"] : [])];
-      const h = hymnById(christmas && plays === 0 ? "silent-night" : pool[plays % pool.length]);
+      const pool = carillonHymns(tags);
+      const h = hymnById(pool[plays % pool.length]);
       const all = notesOf(h), bells = rangeOf(all);
       angelus(bells);
       if (all.length < 40) {
@@ -218,6 +218,16 @@ export function boardKnocks() {
   out.push({ d: BOARD, beats: 1 }, { d: BOARD, beats: 1 }, { d: BOARD, beats: 2 });
   return out.map((n) => ({ ...n, beats: Math.round(n.beats * 100) / 100 }));
 }
+
+/** The Carillon's hymns, in the order it rings them: the season's own first (so the floor follows the church year),
+ *  then the all-year ones. Left out: Silent Night's first line (Ding-Dong's) and the Songbook's Christ Is Risen
+ *  (the bells ring their own). */
+const CARILLON_ALL_YEAR = ["old-hundredth", "joyful"];
+const NOT_IN_CARILLON = ["silent-night-start", "christ-risen-1906"];
+export const carillonHymns = (tags = []) => [
+  ...HYMNS.filter((h) => h.seasons && h.lines.length && inSeason(h, tags) && !NOT_IN_CARILLON.includes(h.id)).map((h) => h.id),
+  ...CARILLON_ALL_YEAR,
+];
 
 /** The hymns a medley can ring: in season, with every bell inside the Carillon. */
 const NOT_IN_MEDLEY = ["guido", "joyful-short", "silent-night-start", "westminster", "holy-full"]; // holy-full: the Songbook's whole hymn

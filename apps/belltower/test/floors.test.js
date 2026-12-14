@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   FLOORS, floorById, isOpen, EIGHT, BOARD, ENDLESS, seeded, rangeOf, randomPhrase, QUARTERS, quarterNotes, rounds,
-  callChange, angelusNotes, planRun, boardKnocks, medleyHymns, medleyPart, hasBeat, metroKey, metroOn,
+  callChange, angelusNotes, planRun, boardKnocks, medleyHymns, medleyPart, hasBeat, metroKey, metroOn, carillonHymns,
 } from "../public/js/floors.js";
 import { hymnById, notesOf, inSeason } from "../public/js/hymns.js";
 import { pageById } from "../public/js/book.js";
@@ -166,6 +166,18 @@ test("the Carillon rings whole hymns, every bell from the tune's lowest to its h
     assert.equal(rung.length, all < 40 ? all * 2 : all, `${h.id}: whole hymn`);
   }
   assert.equal(planRun(car, { tags: ["christmas"], plays: 0 }).sing, "silent-night");
+});
+
+test("the Carillon follows the church year: the season's hymns first, then the all-year ones", () => {
+  const car = floorById("carillon");
+  const rung = (tags) => [0, 1, 2, 3, 4, 5, 6].map((plays) => planRun(car, { tags, plays, rand: seeded(1) }).sing);
+  assert.deepEqual(carillonHymns(["advent"]), ["emmanuel", "creator-stars", "long-expected", "old-hundredth", "joyful"]);
+  assert.equal(rung(["advent"])[0], "emmanuel");
+  assert.ok(carillonHymns(["christmas"]).includes("boh-predvicnyj"));
+  assert.ok(rung(["lent"]).includes("sacred-head") && rung(["lent"]).includes("old-hundredth"));
+  assert.deepEqual(carillonHymns(["ordinary"]), ["old-hundredth", "joyful"]);
+  assert.equal(carillonHymns(["easter", "pascha"])[0], "christ-risen", "the bells' own Christ Is Risen");
+  assert.ok(!carillonHymns(["easter", "pascha"]).includes("christ-risen-1906"));
 });
 
 test("a ringer's speed and Today's twist speed the hymns up", () => {
