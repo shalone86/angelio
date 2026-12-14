@@ -12,7 +12,7 @@ import { leadIn, praise, tryAgain } from "./kit/vary.js";
 import { jingleOnce } from "./kit/jingle.js";
 import {
   PER_LEVEL, GRADES, LEVELS, levelById, makeLevel, starsFor,
-  formatTime, formatMoney, checkMoney, plural, wantsScratch, SKIP_WARN, warnBeforeSkip, pickHand, turnHand, snapClock,
+  formatTime, formatMoney, checkMoney, plural, wantsScratch, SKIP_WARN, warnBeforeSkip, pickHand, turnHand, snapClock, lockClock, clockButtons,
 } from "./measure.js";
 import { mountScratchpad } from "./kit/scratch.js";
 import { pointTo } from "./kit/point.js";
@@ -594,9 +594,12 @@ async function askSetClock(stage, dock, bubble, q, ctx) {
     return { hour: Math.floor(m / 60) || 12, minute: m % 60 };
   };
 
-  const btns = step >= 30
-    ? [-60, -30, 30, 60]
-    : [-60, -step, step, 60];
+  // One-hand questions (grades K–2): only that hand moves; the other stays where it started.
+  const only = q.onlyHand || null;
+  const fixed = totalMin;
+  const lock = (t) => lockClock(t, only, fixed);
+  const fade = only === "hour" ? "minute" : only === "minute" ? "hour" : null;
+  const btns = clockButtons(step, only);
   const label = (d) => (Math.abs(d) === 60 ? `${d < 0 ? "−" : "+"}1 hr` : `${d < 0 ? "−" : "+"}${Math.abs(d)}m`);
 
   stage.innerHTML = `
@@ -611,7 +614,7 @@ async function askSetClock(stage, dock, bubble, q, ctx) {
   // Only the face is redrawn (cheap), so a hand can be dragged without the page jumping.
   const drawClock = () => {
     const hm = curHM();
-    face.innerHTML = clockSvg({ hour: hm.hour, minute: hm.minute, showMinuteRing: !!q.showMinuteRing || step < 30, size: 224 });
+    face.innerHTML = clockSvg({ hour: hm.hour, minute: hm.minute, showMinuteRing: !!q.showMinuteRing || step < 30, size: 224, fade });
     face.classList.toggle("done", solved);
     stage.querySelectorAll("[data-delta]").forEach((b) => { b.disabled = solved; });
   };
@@ -619,7 +622,7 @@ async function askSetClock(stage, dock, bubble, q, ctx) {
   stage.querySelectorAll("[data-delta]").forEach((b) => {
     b.onclick = () => {
       if (!ctx.isAlive() || solved) return;
-      totalMin = (totalMin + Number(b.dataset.delta) + 720) % 720;
+      totalMin = lock(totalMin + Number(b.dataset.delta));
       sfx.tap();
       drawClock();
     };
@@ -640,7 +643,7 @@ async function askSetClock(stage, dock, bubble, q, ctx) {
     face.addEventListener("pointerdown", (e) => {
       if (!ctx.isAlive() || solved || drag) return;
       const p = where(e);
-      const hand = p && pickHand(totalMin, p.deg, p.dist, CLOCK.r);
+      const hand = p && (only ? (p.dist <= CLOCK.r * 1.25 ? only : null) : pickHand(totalMin, p.deg, p.dist, CLOCK.r));
       if (!hand) return;
       e.preventDefault();
       try { face.setPointerCapture(e.pointerId); } catch { /* older browsers */ }
@@ -654,7 +657,7 @@ async function askSetClock(stage, dock, bubble, q, ctx) {
       e.preventDefault();
       drag.raw = turnHand(drag.raw, drag.hand, drag.deg, p.deg);
       drag.deg = p.deg;
-      const next = snapClock(drag.raw, drag.hand, step, drag.keep);
+      const next = lock(snapClock(drag.raw, drag.hand, step, drag.keep));
       if (next !== totalMin) {
         totalMin = next;
         const now = Date.now();
@@ -676,7 +679,7 @@ async function askSetClock(stage, dock, bubble, q, ctx) {
   await new Promise((resolve) => {
     dock.innerHTML = `
       <button type="button" class="btn big primary" data-check-clock>✓ Check Clock</button>
-      <p class="hint">Red short hand = hour · Blue long hand = minutes · Drag a hand to turn it</p>`;
+      <p class="hint">${only === "hour" ? "Drag the short red hand to turn it" : only === "minute" ? "Drag the long blue hand to turn it" : "Red short hand = hour · Blue long hand = minutes · Drag a hand to turn it"}</p>`;
 
     dock.querySelector("[data-check-clock]").onclick = () => {
       if (!ctx.isAlive() || solved) return;
@@ -692,7 +695,10 @@ async function askSetClock(stage, dock, bubble, q, ctx) {
         sfx.oops();
         mistakesHere++;
         helped = true;
-        const msg = `Right now the clock shows ${got}. ${q.hint}`;
+        const now = only === "hour" ? `Right now the short red hand is on ${hm.hour}.`
+          : only === "minute" ? `Right now the long blue hand shows ${step >= 30 ? (hm.minute === 0 ? "o'clock" : "half past") : `${hm.minute} minutes`}.`
+          : `Right now the clock shows ${got}.`;
+        const msg = `${now} ${q.hint}`;
         showMsg(bubble, esc(msg), msg, { doSpeak: isVoiceActive() });
       }
     };
