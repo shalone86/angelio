@@ -221,7 +221,7 @@ export function boardKnocks() {
 
 /** The hymns a medley can ring: in season, with every bell inside the Carillon. */
 const NOT_IN_MEDLEY = ["guido", "joyful-short", "silent-night-start", "westminster", "holy-full"]; // holy-full: the Songbook's whole hymn
-export const medleyHymns = (tags) => HYMNS.filter((h) => h.lines.length && !NOT_IN_MEDLEY.includes(h.id) && inSeason(h, tags));
+export const medleyHymns = (tags) => HYMNS.filter((h) => h.lines.length && !h.songbook && !NOT_IN_MEDLEY.includes(h.id) && inSeason(h, tags));
 
 /** One hymn of the medley, rung in ink a little faster each time (+6%). */
 export function medleyPart(h, i, ctx = {}) {

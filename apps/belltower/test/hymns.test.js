@@ -101,4 +101,7 @@ test("every verse, in every language, fits the tune: one entry per line, one syl
   assert.equal(versesOf(hymnById("joyful")).length, 1);
   const cu = { lines: [{ n: "do re", w: "a b" }], langs: { cu: { verses: [["c d"], [{ t: "(ah)" }]] } } };
   assert.deepEqual(versesOf(cu, "cu"), [[{ n: "do re", w: "c d" }], [{ n: "do re", t: "(ah)" }]]);
+  const own = { lines: [{ n: "do re", t: "a" }], verses: [[{ n: "do re re mi", t: "b" }], [{ n: "do", w: "v~oň" }]] };
+  assert.deepEqual(versesOf(own), [[{ n: "do re", t: "a" }], [{ n: "do re re mi", t: "b" }], [{ n: "do", w: "v~oň" }]]);
+  assert.deepEqual(wordsOf({ n: "do", w: "v~oň" }), [{ text: "v oň", from: 0, to: 0 }]);
 });

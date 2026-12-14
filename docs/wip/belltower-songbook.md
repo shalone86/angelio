@@ -1,11 +1,18 @@
 # Bell Tower Songbook: 24 songs (WIP)
 
-**Status (Dec 14):** he picked all 24 (Eastern ones in Slavonic + 1906 English, no church book photos). Part 1 on a draft PR:
-Songbook sings the words (do-re-mi hidden unless "do re mi" is on), every verse (`verses`), a language switch (`langs`),
-and the whole Holy, Holy, Holy (`holy-full`, NICAEA from hymnary.org's public-domain MusicXML, 4 Heber verses, slurs per verse).
-**Christ Is Risen verses:** its English verses (MCI, Msgr. Ruker + unknown) and the Slavonic verses (Papp 1969) are not public
-domain; the 1926 Basilian *Tserkovni Pisni* has them but isn't online. Asked him. The true troparion (Bokšay p. 74) is PD.
-**Next step:** the 16 new songs, note for note from scans (Bokšay 1906, PD hymnals), each with its verses. Merge only on his yes.
+**Status (Dec 14, 3:25 PM):** part 1 merged as PR 48 (live 11:29 AM). Part 2 is draft PR 49 (branch `claude/project-thread-027w2w`),
+done and waiting for his word to merge. On it: `christ-risen-1906` (4 verses: 1906 Easter psalm verses), `trisagion`,
+`lord-have-mercy`, `emmanuel`, `creator-stars`, `long-expected`, `adeste`, `angels-heard`, `boh-predvicnyj`, `sacred-head`,
+`stabat-mater`, `forty-days` (St. Flavian), `blessed-are-you` (tone 8), `heavenly-king` (tone 6), `come-holy-ghost`.
+Songbook: 21 songs + Westminster = 22 of 24. Two spots stay empty on his word (Jesus Christ Is Risen Today, All You Who Have Been Baptized).
+**Boh predvičnyj:** tune and 10 verses as printed in Kacan, Kolady (Bridgeport, 1958), pages 10-11; his pick, the one song not
+from before 1931, so the 1958 notes and words may not be free to use. Line 1 once, lines 2-4 twice (repeat signs). Sung in its own
+language only (`lang: "cu"`, no pills). One fitted line: verse 5 "V Viflejem mista" (5 syllables for 6 notes). About 7 min at Easy.
+**His swap picks (Dec 14, 1:55 PM):** On Jordan's Bank -> Come, Thou Long-Expected Jesus; Christ Is Born -> Creator of the Stars
+of Night; Your Nativity -> Angels We Have Heard on High; Boh predvičnyj: tune as printed in 1958; We Bow Before Your Cross -> Forty
+Days and Forty Nights (now Lord, Who Throughout These Forty Days); Jesus Christ Is Risen Today and All You Who Have Been Baptized:
+leave the spots empty; O Heavenly King and Blessed Are You: fit the 1906 words to tones 6 and 8 (he heard them, "Put it in", 3:06 PM).
+**Next step:** he says merge (check main and running deploys first), then restart the branch from main.
 
 His picks (Dec 14): All year: Holy Holy Holy; Joyful Joyful; Praise God from Whom; Joy to the World; Westminster; Ut queant laxis;
 Lord Have Mercy [en, cu]; Holy God (Trisagion) [en, cu]. Advent: O Come O Come Emmanuel; On Jordan's Bank; Christ Is Born [en, cu].
