@@ -531,6 +531,7 @@ async function pick(id) {
   busy = true;
   const k = kidsState(store)?.list.find((x) => x.id === id);
   if (!k) { busy = false; return; }
+  const changed = kidsState(store).active !== id;
   let ok = false;
   try { ok = switchKid(store, id); } catch { /* undone below */ }
   if (!ok) {
@@ -542,7 +543,7 @@ async function pick(id) {
   render();
   await Promise.race([say(g.text), new Promise((r) => setTimeout(r, 3200))]);
   await new Promise((r) => setTimeout(r, 250));
-  location.href = back;
+  location.href = changed ? "/" : back; // a different kid starts at the home page, not in the other kid's game
 }
 
 document.getElementById("hear").onclick = () => {
