@@ -256,7 +256,8 @@ export function clockPoint(deg, rr) {
 }
 
 /** Analog clock SVG (`1–12`), proportional red hour hand & blue minute hand, optional outer 05..60 helper ring. */
-export function clockSvg({ hour = 3, minute = 0, showMinuteRing = false, showHands = true, size = 195 } = {}) {
+/** `fade: "hour" | "minute"` dims the hand a one-hand question isn't about (it still shows where it is). */
+export function clockSvg({ hour = 3, minute = 0, showMinuteRing = false, showHands = true, size = 195, fade = null } = {}) {
   const cx = 110, cy = 110, r = 86;
   const rad = (deg) => ((deg - 90) * Math.PI) / 180;
   const pt = (deg, rr) => [cx + rr * Math.cos(rad(deg)), cy + rr * Math.sin(rad(deg))];
@@ -284,8 +285,8 @@ export function clockSvg({ hour = 3, minute = 0, showMinuteRing = false, showHan
     const hrDeg = ((hour % 12) + minute / 60) * 30;
     const [hx, hy] = pt(hrDeg, r - 38);
     const [mx, my] = pt(minDeg, r - 18);
-    hands = `<line x1="${cx}" y1="${cy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#1d7fe0" stroke-width="5" stroke-linecap="round" class="hand-min"/>
-      <line x1="${cx}" y1="${cy}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#e5484d" stroke-width="7.5" stroke-linecap="round" class="hand-hr"/>
+    hands = `<line x1="${cx}" y1="${cy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#1d7fe0" stroke-width="5" stroke-linecap="round" class="hand-min"${fade === "minute" ? ' opacity="0.3"' : ""}/>
+      <line x1="${cx}" y1="${cy}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#e5484d" stroke-width="7.5" stroke-linecap="round" class="hand-hr"${fade === "hour" ? ' opacity="0.3"' : ""}/>
       <circle cx="${cx}" cy="${cy}" r="6.5" fill="#2b2340"/>`;
   }
 

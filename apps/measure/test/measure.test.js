@@ -454,3 +454,36 @@ test("dragging the clock hands: geared like a real clock, snapped to the questio
   raw = turnHand(t(1, 30), "hour", 45, 5); // back past 12
   assert.equal(snapClock(raw, "hour", 5, 30), t(12, 30));
 });
+
+// Shalone, Dec 2026: "Clocks for 1st and 2nd grade are too hard. They should only ask about hours or minutes, not both."
+test("K–2 clocks ask about one hand at a time: the hour or the minutes, never both", async () => {
+  const { lockClock, clockButtons } = await import("../public/js/measure.js");
+  const t = (h, m) => ((h % 12) * 60 + m) % 720;
+  for (const id of ["k1-clock-intro", "k1-clock-half", "g2-clock-5min"]) {
+    const lvl = levelById(id);
+    for (let seed = 1; seed <= 200; seed++) {
+      for (const q of makeLevel(lvl, seed)) {
+        if (q.type === "set-clock") {
+          assert.ok(q.onlyHand === "hour" || q.onlyHand === "minute", `${id} set-clock moves one hand`);
+          if (q.onlyHand === "hour") assert.equal(q.startMinute, q.targetMinute, `${id} hour question keeps the minutes`);
+          else assert.equal(q.startHour, q.targetHour, `${id} minute question keeps the hour`);
+          assert.notEqual(formatTime(q.startHour, q.startMinute), formatTime(q.targetHour, q.targetMinute));
+        } else if (q.clock && !/a\.m\.|p\.m\./.test(q.prompt)) {
+          assert.ok(q.ask === "hour" || q.ask === "minute", `${id} clock question asks about one hand`);
+          if (q.ask === "hour") assert.ok(q.choices.every((c) => !/:|minute|half/.test(c)), `${id} hour choices name only hours`);
+          else assert.ok(q.choices.every((c) => !/:|\d+ o'clock/.test(c)), `${id} minute choices name only minutes`);
+        }
+      }
+    }
+  }
+  // The other hand stays put, whichever way the kid turns or taps.
+  assert.equal(lockClock(t(3, 55) + 10, "minute", t(3, 0)), t(3, 5), "the long hand wraps inside the hour");
+  assert.equal(lockClock(t(3, 0) - 30, "minute", t(3, 0)), t(3, 30));
+  assert.equal(lockClock(t(5, 40), "hour", t(2, 15)), t(5, 15), "the short hand keeps the minutes");
+  assert.equal(lockClock(t(5, 40), null, t(2, 15)), t(5, 40));
+  assert.deepEqual(clockButtons(5, "hour"), [-60, 60]);
+  assert.deepEqual(clockButtons(30, "minute"), [-30, 30]);
+  assert.deepEqual(clockButtons(5, null), [-60, -5, 5, 60]);
+  // 3rd grade and up still read whole times.
+  assert.ok(makeLevel(levelById("g3-elapsed-time"), 1).some((q) => q.type === "set-clock" && !q.onlyHand));
+});

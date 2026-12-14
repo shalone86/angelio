@@ -98,6 +98,25 @@ export function snapClock(total, hand, step, keepMinute = 0) {
   return ((t % 720) + 720) % 720;
 }
 
+/**
+ * Grades K–2 ask about one hand at a time (Shalone, Dec 2026: "only ask about hours or minutes, not both"). A set-clock
+ * question with `onlyHand` keeps the other hand where it started: "minute" keeps the hour (the long hand wraps round
+ * inside the same hour), "hour" keeps the minutes. `fixed` is the starting time in minutes past 12:00.
+ */
+export function lockClock(total, onlyHand, fixed) {
+  const t = ((Math.round(total) % 720) + 720) % 720, f = ((fixed % 720) + 720) % 720;
+  if (onlyHand === "minute") return Math.floor(f / 60) * 60 + (t % 60);
+  if (onlyHand === "hour") return Math.floor(t / 60) * 60 + (f % 60);
+  return t;
+}
+
+/** The step buttons under a set-clock face (minutes each button adds). One-hand questions get just that hand's two. */
+export function clockButtons(step, onlyHand) {
+  if (onlyHand === "hour") return [-60, 60];
+  if (onlyHand === "minute") return [-step, step];
+  return step >= 30 ? [-60, -30, 30, 60] : [-60, -step, step, 60];
+}
+
 /** Add `delta` minutes on a 12-hour analog clock. */
 export function addMinutes(hour, minute, delta) {
   const start = (((hour % 12) + 12) % 12) * 60 + minute;
@@ -402,52 +421,100 @@ function genK1CoinsCount(rand) {
   return shuffle([...countItems, ...buildItems], rand);
 }
 
+// K–1 clocks ask about one hand at a time: the hour (short red hand) or o'clock / half past (long blue hand).
+const HALF_WORD = (m) => (m === 0 ? "o'clock" : "half past");
+function k1HourRead(h, rand, i) {
+  const ans = `${h} o'clock`;
+  const foils = [(h % 12) + 1, ((h + 10) % 12) + 1, h === 12 ? 6 : 12].map((x) => `${x} o'clock`);
+  const say = [
+    "Look at the short red hour hand. What hour is it?",
+    "The short red hand tells the hour. Which number does it point to?",
+    "Find the short red hand. What hour does it show?",
+  ];
+  return {
+    type: "choose", hearChoices: true, ask: "hour",
+    clock: { hour: h, minute: 0, fade: "minute" },
+    prompt: "What hour is it?",
+    say: say[i % say.length],
+    choices: uniqueChoices(ans, foils, rand, 3),
+    answer: ans,
+    hint: "Only look at the short red hand. The number it points to is the hour.",
+    why: `The short red hand points right at ${h}, so it is ${ans}!`,
+  };
+}
+function k1MinuteRead(h, m, rand, i) {
+  const ans = HALF_WORD(m);
+  const say = [
+    "Look at the long blue minute hand. Is it o'clock or half past?",
+    "The long blue hand tells the minutes. Up at 12 or down at 6?",
+  ];
+  return {
+    type: "choose", hearChoices: true, ask: "minute",
+    clock: { hour: h, minute: m, fade: "hour" },
+    prompt: "Look at the long blue hand. O'clock or half past?",
+    say: say[i % say.length],
+    choices: shuffle(["o'clock", "half past"], rand),
+    answer: ans,
+    hint: "Only look at the long blue hand. Straight up at 12 means o'clock. Straight down at 6 means half past.",
+    why: m === 0 ? "The long blue hand points straight up at 12, so it is o'clock!" : "The long blue hand points straight down at 6, so it is half past!",
+  };
+}
+function k1HourSet(h, i) {
+  const startH = ((h + 2) % 12) || 12;
+  const say = [
+    `Move the short red hand to ${h}.`,
+    `Drag the short red hand, or tap the buttons, until it points at ${h}.`,
+  ];
+  return {
+    type: "set-clock", onlyHand: "hour", startHour: startH, startMinute: 0, targetHour: h, targetMinute: 0,
+    stepMinutes: 30, showMinuteRing: false,
+    prompt: `Move the short red hand to ${h}!`,
+    say: say[i % say.length],
+    hint: `The short red hand needs to point right at ${h}.`,
+    why: `Great job! The short red hand is on ${h}: ${h} o'clock.`,
+  };
+}
+function k1MinuteSet(h, toHalf, i) {
+  const word = toHalf ? "half past" : "o'clock";
+  const say = [
+    `Move the long blue hand to ${word}.`,
+    `Drag the long blue hand, or tap the buttons, to show ${word}.`,
+  ];
+  return {
+    type: "set-clock", onlyHand: "minute", startHour: h, startMinute: toHalf ? 0 : 30, targetHour: h, targetMinute: toHalf ? 30 : 0,
+    stepMinutes: 30, showMinuteRing: false,
+    prompt: `Move the long blue hand to ${word}!`,
+    say: say[i % say.length],
+    hint: toHalf ? "Half past means the long blue hand points straight down at 6." : "O'clock means the long blue hand points straight up at 12.",
+    why: `Great job! The long blue hand shows ${word}.`,
+  };
+}
+
 function genK1ClockHalf(rand) {
   const HOURS = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], rand);
-  const readItems = [0, 1, 2].map((i) => {
-    const h = HOURS[i], m = i % 2 === 0 ? 0 : 30;
-    const ans = formatTime(h, m);
-    const otherH = (h % 12) + 1;
-    const foils = m === 0
-      ? [`${h}:30`, `${otherH}:00`, `${otherH}:30`]
-      : [`${h}:00`, `${otherH}:30`, `${otherH}:00`];
-    const readSay = [
-      "Look at where the red hour hand and blue minute hand point. What time is it?",
-      "Check the short red hour hand first! Pointing up at 12 means o'clock; down at 6 means 30.",
-      "Read this clock face carefully. Which digital time matches?",
-    ];
-    return {
-      type: "choose", hearChoices: true,
-      clock: { hour: h, minute: m },
-      prompt: "What time does this clock show?",
-      say: readSay[i % readSay.length],
-      choices: uniqueChoices(ans, foils, rand, 3),
-      answer: ans,
-      hint: m === 0 ? "Long blue hand on 12 means :00 (o'clock)!" : "Long blue hand on 6 means :30 (half past)!",
-      why: `The short hand points past ${h} and the long hand is on ${m === 0 ? "12" : "6"}: ${ans}!`,
-    };
-  });
+  return shuffle([
+    k1HourRead(HOURS[0], rand, 0),
+    k1MinuteRead(HOURS[1], 30, rand, 0),
+    k1MinuteRead(HOURS[2], 0, rand, 1),
+    k1HourSet(HOURS[3], 0),
+    k1MinuteSet(HOURS[4], true, 0),
+    k1HourSet(HOURS[5], 1),
+  ], rand);
+}
 
-  const setSay = [
-    (ans) => `Spin the clock hands until it shows ${ans.replace(":00", " o'clock")}.`,
-    (ans) => `Drag the hands, or use the buttons, to set this clock to ${ans}!`,
-    (ans) => `Move the hands forward or back to show ${ans}.`,
-  ];
-  const setItems = [3, 4, 5].map((i) => {
-    const targetH = HOURS[i], targetM = i % 2 === 1 ? 30 : 0;
-    const startH = ((targetH + 2) % 12) || 12;
-    const ans = formatTime(targetH, targetM);
-    return {
-      type: "set-clock", startHour: startH, startMinute: 0, targetHour: targetH, targetMinute: targetM,
-      stepMinutes: 30, showMinuteRing: false,
-      prompt: `Set the clock to ${ans}!`,
-      say: setSay[i % setSay.length](ans),
-      hint: targetM === 0 ? `Put the red hour hand right on ${targetH} and the blue hand on 12.` : `Move half an hour past ${targetH} so the blue hand points to 6 (:30).`,
-      why: `Great job! That clock shows ${ans}.`,
-    };
-  });
-
-  return shuffle([...readItems, ...setItems], rand);
+// "Meet the Clock" practice: one hand at a time, on the cards' own clocks (o'clock and half past only for K–1).
+function genK1ClockIntro(rand) {
+  const hours = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], rand);
+  const cards = shuffle(INTRO_CLOCK.filter((c) => c.clock.minute === 0 || c.clock.minute === 30), rand);
+  const onHour = cards.filter((c) => c.clock.minute === 0);
+  return shuffle([
+    k1HourRead(onHour[0].clock.hour, rand, 0),
+    k1HourRead(onHour[1].clock.hour, rand, 1),
+    k1HourRead(hours.find((h) => !onHour.some((c) => c.clock.hour === h)), rand, 2),
+    k1MinuteRead(cards[0].clock.hour, cards[0].clock.minute, rand, 0),
+    k1MinuteRead(cards[1].clock.hour, cards[1].clock.minute, rand, 1),
+    k1MinuteRead(cards[2].clock.hour, cards[2].clock.minute, rand, 0),
+  ], rand);
 }
 
 function genK1CalendarTally(rand) {
@@ -611,34 +678,63 @@ function genG2CoinsDollar(rand) {
 }
 
 function genG2Clock5Min(rand) {
+  // One hand at a time (Dec 2026): the hour, or the minutes by 5s, never both in one question.
   const MINS = [5, 10, 15, 20, 25, 35, 40, 45, 50, 55];
+  const EARLY = [5, 10, 15, 20, 25]; // hour questions: the short hand sits just past its number
   const hrs = shuffle([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], rand);
-  const readItems = [0, 1].map((i) => {
-    const h = hrs[i], m = pick(MINS, rand);
-    const ans = formatTime(h, m);
-    const numClock = m / 5;
-    return {
-      type: "choose", clock: { hour: h, minute: m },
-      prompt: "What time does this clock show?",
-      say: i === 0 ? "Count by 5s for the blue minute hand to tell the time!" : "Check the red hour hand first, then count by fives to the blue minute hand!",
-      choices: uniqueChoices(ans, [formatTime(h, (m + 10) % 60), formatTime(h, numClock), formatTime((h % 12) + 1, m)], rand, 3),
-      answer: ans,
-      hint: `Minute hand on ${numClock} means ${numClock} × 5 = ${m} minutes!`,
-      why: `The hour is ${h} and ${numClock} × 5 = ${m} minutes: ${ans}!`,
-    };
-  });
+  const minWords = (n) => plural(n, "minutes");
 
-  const setItems = [2, 3].map((i) => {
-    const h = hrs[i], m = pick(MINS, rand);
-    const ans = formatTime(h, m);
+  const hourRead = (() => {
+    const h = hrs[0], m = pick(EARLY, rand);
+    const ans = String(h);
     return {
-      type: "set-clock", startHour: h, startMinute: 0, targetHour: h, targetMinute: m, stepMinutes: 5,
-      prompt: `Set the clock to ${ans}!`,
-      say: i === 2 ? `Spin the hands forward by 5-minute steps to show ${ans}.` : `Set the analog clock to read ${ans}!`,
-      hint: `Count by 5s from 12 until the blue minute hand reaches :${String(m).padStart(2, "0")}.`,
-      why: `Spot on! That clock reads ${ans}.`,
+      type: "choose", ask: "hour", clock: { hour: h, minute: m, fade: "minute" },
+      prompt: "What hour is it?",
+      say: "Look only at the short red hour hand. Which number did it just pass?",
+      choices: uniqueChoices(ans, [String((h % 12) + 1), String(((h + 10) % 12) + 1), String(m / 5)], rand, 3),
+      answer: ans,
+      hint: "The short red hand tells the hour. Look at the number it just went past.",
+      why: `The short red hand is just past ${h}, so the hour is ${h}!`,
     };
-  });
+  })();
+
+  const minuteRead = (() => {
+    const h = hrs[1], m = pick(MINS, rand);
+    const numClock = m / 5;
+    const ans = minWords(m);
+    return {
+      type: "choose", ask: "minute", clock: { hour: h, minute: m, fade: "hour" },
+      prompt: "How many minutes?",
+      say: "Look only at the long blue minute hand. Count by 5s to find the minutes!",
+      choices: uniqueChoices(ans, [minWords(numClock), minWords(m < 55 ? m + 5 : m - 10), minWords(m > 5 ? m - 5 : m + 10)], rand, 3),
+      answer: ans,
+      hint: `The long blue hand is on ${numClock}. Count by 5s ${numClock} times.`,
+      why: `The long blue hand is on ${numClock}, and ${numClock} fives make ${m}: ${ans}!`,
+    };
+  })();
+
+  const minuteSet = (() => {
+    const h = hrs[2], m = pick(MINS, rand);
+    return {
+      type: "set-clock", onlyHand: "minute", startHour: h, startMinute: 0, targetHour: h, targetMinute: m, stepMinutes: 5,
+      prompt: `Move the long blue hand to ${m} minutes!`,
+      say: `Count by 5s and move the long blue hand to ${m} minutes.`,
+      hint: `Count by 5s from 12 until the long blue hand reaches ${m} minutes, on the ${m / 5}.`,
+      why: `Spot on! The long blue hand shows ${m} minutes.`,
+    };
+  })();
+
+  const hourSet = (() => {
+    const h = hrs[3], m = pick(EARLY, rand);
+    const startH = ((h + 3) % 12) || 12;
+    return {
+      type: "set-clock", onlyHand: "hour", startHour: startH, startMinute: m, targetHour: h, targetMinute: m, stepMinutes: 5,
+      prompt: `Move the short red hand to ${h}!`,
+      say: `Move the short red hour hand so it is just past ${h}.`,
+      hint: `The short red hand needs to sit just past ${h}.`,
+      why: `Spot on! The short red hand is just past ${h}, so the hour is ${h}.`,
+    };
+  })();
 
   const AMPM = [
     { h: 7, m: 30, text: "Eating breakfast before school", ans: "7:30 a.m.", other: "7:30 p.m.", say: "We eat morning breakfast before school. Is 7:30 in the morning a.m. or p.m.?" },
@@ -656,7 +752,7 @@ function genG2Clock5Min(rand) {
     why: `${sp.text} happens at ${sp.ans}!`,
   }));
 
-  return shuffle([...readItems, ...setItems, ...ampmItems], rand);
+  return shuffle([hourRead, minuteRead, minuteSet, hourSet, ...ampmItems], rand);
 }
 
 function genG2Graphs(rand) {
@@ -1322,7 +1418,7 @@ export const LEVELS = [
     teach: "The <b>short red hand</b> points to the hour; the <b>long blue hand</b> counts minutes (up at 12 = <b>:00</b>, down at 6 = <b>:30</b>)!",
     say: "Let's meet the analog clock! Tap each clock card to see how the short red hour hand and long blue minute hand work.",
     example: `<div class="ex-line">Up to 12 = :00 · Down to 6 = :30</div>`,
-    gen: (rand) => genIntroMatch(INTRO_CLOCK, rand),
+    gen: genK1ClockIntro,
   },
   {
     id: "k1-clock-half", grade: 1, level: 2, title: "Hours & Half-Hours", emoji: "🕰️",
