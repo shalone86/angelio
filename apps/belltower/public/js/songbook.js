@@ -1,5 +1,7 @@
 // Bell Tower's Songbook: pure sing-along mode (notes and words scroll across together with no score or misses).
-import { HYMNS, notesOf, wordsOf } from "./hymns.js";
+// The words are what kids sing: the note pills are plain colors, with do-re-mi only when "do re mi" is switched on.
+// It sings every verse (hymns.js versesOf), in English or another language the hymn comes in.
+import { HYMNS, notesOf, wordsOf, versesOf, languagesOf, LANG_NAMES } from "./hymns.js";
 import { colorOf, nameOf, staffPos } from "./notes.js";
 import * as A from "./audio.js";
 
@@ -12,20 +14,28 @@ export const SPEEDS = [
   { id: "normal", label: "🐇 Normal", k: 0.95 },
 ];
 
-/** Every hymn that has words kids can sing along with. */
-export const singableHymns = () => HYMNS.filter((h) => h.lines?.some((l) => l.w));
+/** Every hymn that has words kids can sing along with (a short part is left out when the whole hymn is here too). */
+export const singableHymns = () => HYMNS.filter((h) => h.lines?.some((l) => l.w)
+  && !(h.part && HYMNS.some((o) => o !== h && !o.part && o.title === h.title && o.lines?.some((l) => l.w))));
 
-/** Flatten a hymn into a monotonic timeline of notes aligned with their lyric words. */
-export function buildTrack(hymn, speed = 0.78) {
+/** Beats of quiet between two verses. */
+export const VERSE_GAP = 2;
+
+/** Flatten a hymn (every verse, in one language) into a monotonic timeline of notes aligned with their lyric words. */
+export function buildTrack(hymn, speed = 0.78, lang = "en") {
   const bpm = Math.max(30, Number(hymn?.bpm) || 80);
   const beatSec = 60 / (bpm * speed);
-  const notes = notesOf(hymn);
-  const words = hymn.lines.map((l) => wordsOf(l));
+  const verses = versesOf(hymn, lang);
+  const perVerse = hymn.lines.length || 1;
+  const lines = verses.flat();
+  const notes = notesOf({ ...hymn, lines });
+  const words = lines.map((l) => wordsOf(l));
   const events = [];
   let t = 0;
   let lastWordKey = "";
   for (let i = 0; i < notes.length; i++) {
     const n = notes[i];
+    if (i > 0 && n.line !== notes[i - 1].line && n.line % perVerse === 0) t += VERSE_GAP * beatSec;
     const dur = n.beats * beatSec;
     const lineWords = words[n.line] ?? [];
     const wordIdx = n.d == null ? -1 : lineWords.findIndex((w) => n.at >= w.from && n.at <= w.to);
@@ -39,6 +49,7 @@ export function buildTrack(hymn, speed = 0.78) {
       t0: t,
       t1: t + dur,
       line: n.line,
+      verse: Math.floor(n.line / perVerse),
       wordIdx,
       text: wordIdx >= 0 ? lineWords[wordIdx].text : "",
       isWordStart,
@@ -48,7 +59,7 @@ export function buildTrack(hymn, speed = 0.78) {
     });
     t += dur;
   }
-  return { events, words, totalSec: t, beatSec };
+  return { events, words, verses: verses.length, perVerse, totalSec: t, beatSec };
 }
 
 const SEASON_TAG = {
@@ -87,7 +98,11 @@ export function mountSongbook(app, hymnId = "") {
 
   let speedId = "easy";
   let voice = hymn.eastern ? "choir" : "bells";
-  let track = buildTrack(hymn, SPEEDS[1].k);
+  const langs = languagesOf(hymn);
+  let lang = langs[0];
+  let names = false; // do-re-mi on the note pills: off, so the words are what gets sung
+  const speedK = () => (SPEEDS.find((s) => s.id === speedId) ?? SPEEDS[1]).k;
+  let track = buildTrack(hymn, speedK(), lang);
   let curTime = 0;
   let playing = false;
   let audioZero = 0;
@@ -112,7 +127,7 @@ export function mountSongbook(app, hymnId = "") {
         <a class="icon-btn" href="#/menu" aria-label="Tower menu">🏠</a>
       </div>
 
-      <div class="sing-ribbon" aria-label="Scrolling notes and words">
+      <div class="sing-ribbon" aria-label="Scrolling words and notes">
         <div class="sing-staff" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <div class="sing-playhead" aria-hidden="true"></div>
         <div class="sing-lane" data-lane></div>
@@ -125,11 +140,13 @@ export function mountSongbook(app, hymnId = "") {
           ${SPEEDS.map((s) => `<button type="button" class="sing-pill${s.id === speedId ? " on" : ""}" data-speed="${s.id}">${s.label}</button>`).join("")}
         </div>
         <button type="button" class="sing-pill" data-voice-mode>${voice === "choir" ? "🎶 Choir" : "🔔 Bells"}</button>
+        <button type="button" class="sing-pill" data-names aria-pressed="false">do re mi</button>
+        ${langs.length > 1 ? `<div class="sing-pills" role="group" aria-label="Language">
+          ${langs.map((l) => `<button type="button" class="sing-pill${l === lang ? " on" : ""}" data-lang="${l}">${esc(LANG_NAMES[l] ?? l)}</button>`).join("")}
+        </div>` : ""}
       </div>
 
-      <div class="sing-lyrics card">
-        ${track.words.map((line, li) => `<p>${line.map((w, wi) => `<span data-lw="${li}-${wi}">${esc(w.text)}</span>`).join(" ")}</p>`).join("")}
-      </div>
+      <div class="sing-lyrics card" data-lyrics></div>
 
       <div class="sing-nav">
         <a class="btn small" href="#/songs/${prev.id}">◀ ${esc(prev.title)}</a>
@@ -143,7 +160,26 @@ export function mountSongbook(app, hymnId = "") {
   const toggleBtn = app.querySelector("[data-toggle]");
   const restartBtn = app.querySelector("[data-restart]");
   const voiceBtn = app.querySelector("[data-voice-mode]");
-  const lyricSpans = [...app.querySelectorAll("[data-lw]")];
+  const namesBtn = app.querySelector("[data-names]");
+  const lyricsEl = app.querySelector("[data-lyrics]");
+  let lyricSpans = [];
+  let lyricVerses = [];
+  let shownVerse = -1;
+
+  // The words, verse by verse; the verse being sung stays in view.
+  const buildLyrics = () => {
+    const many = track.verses > 1;
+    lyricsEl.innerHTML = Array.from({ length: track.verses }, (_, v) => `<div class="sing-verse" data-verse="${v}">
+      ${many ? `<p class="sing-vnum">Verse ${v + 1}</p>` : ""}
+      ${track.words.slice(v * track.perVerse, (v + 1) * track.perVerse).map((line, i) => {
+        const li = v * track.perVerse + i;
+        return `<p>${line.map((w, wi) => `<span data-lw="${li}-${wi}">${esc(w.text)}</span>`).join(" ")}</p>`;
+      }).join("")}
+    </div>`).join("");
+    lyricSpans = [...lyricsEl.querySelectorAll("[data-lw]")];
+    lyricVerses = [...lyricsEl.querySelectorAll("[data-verse]")];
+    shownVerse = -1;
+  };
   let noteEls = [];
   let ribbonWordEls = [];
 
@@ -161,7 +197,7 @@ export function mountSongbook(app, hymnId = "") {
         dot.style.top = `${noteY(ev.pitchPos)}%`;
         dot.style.width = `${w}px`;
         dot.style.setProperty("--nc", ev.color);
-        dot.innerHTML = `<span>${esc(ev.name)}</span>`;
+        dot.innerHTML = `<span>${esc(ev.name)}</span>`; // shown only with "do re mi" on (CSS)
         laneEl.append(dot);
         noteEls.push({ idx: ev.idx, el: dot, t0: ev.t0, t1: ev.t1 });
       }
@@ -181,6 +217,13 @@ export function mountSongbook(app, hymnId = "") {
     const playX = (ribbonEl.clientWidth || 360) * 0.24;
     laneEl.style.transform = `translate3d(${playX - curTime * PX_PER_SEC}px, 0, 0)`;
     let activeKey = "";
+    let verse = 0;
+    for (const ev of track.events) { if (ev.t0 > curTime) break; verse = ev.verse; }
+    if (verse !== shownVerse) {
+      shownVerse = verse;
+      lyricVerses.forEach((el, v) => el.classList.toggle("now", v === verse));
+      if (track.verses > 1 && curTime > 0) lyricsEl.scrollTo?.({ top: Math.max(0, (lyricVerses[verse]?.offsetTop ?? 0) - 8), behavior: "smooth" });
+    }
     for (const n of noteEls) {
       const on = curTime >= n.t0 - 0.04 && curTime < n.t1;
       const past = curTime >= n.t1;
@@ -255,8 +298,7 @@ export function mountSongbook(app, hymnId = "") {
     setPlaying(false);
     speedId = b.dataset.speed;
     app.querySelectorAll("[data-speed]").forEach((x) => x.classList.toggle("on", x === b));
-    const sp = SPEEDS.find((s) => s.id === speedId) ?? SPEEDS[1];
-    track = buildTrack(hymn, sp.k);
+    track = buildTrack(hymn, speedK(), lang);
     curTime = ratio * track.totalSec;
     buildLane();
     paintFrame();
@@ -266,7 +308,26 @@ export function mountSongbook(app, hymnId = "") {
     voice = voice === "choir" ? "bells" : "choir";
     voiceBtn.textContent = voice === "choir" ? "🎶 Choir" : "🔔 Bells";
   });
+  namesBtn.addEventListener("click", () => {
+    names = !names;
+    namesBtn.classList.toggle("on", names);
+    namesBtn.setAttribute("aria-pressed", String(names));
+    ribbonEl.classList.toggle("names", names);
+  });
+  app.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
+    if (b.dataset.lang === lang) return;
+    setPlaying(false);
+    lang = b.dataset.lang;
+    app.querySelectorAll("[data-lang]").forEach((x) => x.classList.toggle("on", x === b));
+    track = buildTrack(hymn, speedK(), lang);
+    curTime = 0;
+    schedIdx = 0;
+    buildLyrics();
+    buildLane();
+    paintFrame();
+  }));
 
+  buildLyrics();
   buildLane();
   paintFrame();
 

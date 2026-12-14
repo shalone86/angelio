@@ -6,6 +6,9 @@
 // A line with t (plain text) lights up as a whole on the sing-along, for lines whose words don't sit one per note.
 // No words show while ringing; they come on the finish screen ("Sing it").
 // seasons: when the hymn is rung (null = all year). Church year names come from season.js.
+// verses: the later verses (lines is verse 1), one entry per line of lines: the words as w, or { t } for plain text.
+// langs: the hymn in another language, { cu: { verses: [...] } } with every verse written out the same way.
+// The bells ring verse 1 only; the Songbook sings every verse, in the language picked.
 import { parseLine } from "./notes.js";
 
 export const HYMNS = [
@@ -13,6 +16,38 @@ export const HYMNS = [
     id: "holy", title: "Holy, Holy, Holy", tune: "NICAEA", credit: "Words: Reginald Heber, 1826. Tune: John B. Dykes, 1861.",
     bpm: 84, seasons: null, part: "The first line",
     lines: [{ n: "do do mi mi sol:2 sol:2", w: "Ho- ly, ho- ly, ho- ly!" }],
+  },
+  {
+    // The whole hymn for the Songbook: NICAEA read note for note from the public-domain score on hymnary.org
+    // (D major, so do is D), with Heber's four verses; each verse holds a note in its own places.
+    id: "holy-full", title: "Holy, Holy, Holy", tune: "NICAEA", credit: "Words: Reginald Heber, 1826. Tune: John B. Dykes, 1861.",
+    bpm: 84, seasons: null,
+    lines: [
+      { n: "do do mi mi sol:2 sol:2 la:1.5 la:.5 la la sol:2 mi:2", w: "Ho- ly, ho- ly, ho- ly! Lord _ God Al- might- y!" },
+      { n: "sol:1.5 sol:.5 sol sol do' do' ti sol re sol la:1.5 sol:.5 sol:4", w: "Ear- ly in the morn- _ ing our song shall rise to Thee;" },
+      { n: "do do mi mi sol sol sol:2 la:1.5 la:.5 la la sol:2 sol:2", w: "Ho- ly, ho- ly, ho- _ ly! mer- ci- ful and might- y!" },
+      { n: "do':2 sol sol la:2 mi:2 fa re re:1.5 do:.5 do:4", w: "God in three Per- sons, bless- ed Trin- i- ty!" },
+    ],
+    verses: [
+      [
+        "Ho- ly, ho- ly, ho- ly! all the saints a- dore Thee,",
+        "Cast- ing down their gold- en crowns a- round the glass- y sea;",
+        "Cher- u- bim and ser- a- phim fall- ing down be- fore Thee,",
+        "Which wert, and art, and ev- er- more shalt be.",
+      ],
+      [
+        "Ho- ly, ho- ly, ho- ly! though the dark- ness hide Thee,",
+        "Though the eye of sin- ful man Thy glo- ry may not see;",
+        "On- ly Thou art ho- _ ly; there is none be- side Thee,",
+        "Per- fect in pow'r, in love, and pu- ri- ty.",
+      ],
+      [
+        "Ho- ly, ho- ly, ho- ly! Lord _ God Al- might- y!",
+        "All Thy works shall praise Thy Name, in earth, and sky, and sea;",
+        "Ho- ly, ho- ly, ho- _ ly! mer- ci- ful and might- y!",
+        "God in three Per- sons, bless- ed Trin- i- ty!",
+      ],
+    ],
   },
   {
     id: "silent-night-start", title: "Silent Night", tune: "STILLE NACHT", credit: "Words: Joseph Mohr, 1818, tr. John F. Young, 1859. Tune: Franz X. Gruber, 1818.",
@@ -110,11 +145,27 @@ export const HYMNS = [
 
 // Tunes from the plan that wait for a note-for-note check against a printed source before they ring here.
 export const WAITING = [
-  "Holy, Holy, Holy (the rest of NICAEA)", "Immaculate Mary (LOURDES HYMN)", "Holy God, We Praise Thy Name (GROSSER GOTT)",
+  "Immaculate Mary (LOURDES HYMN)", "Holy God, We Praise Thy Name (GROSSER GOTT)",
   "O Come, All Ye Faithful (ADESTE FIDELES)", "O Come, O Come, Emmanuel (VENI EMMANUEL)", "Ut queant laxis (the whole chant)",
 ];
 
 export const hymnById = (id) => HYMNS.find((h) => h.id === id) ?? null;
+
+/** Names of the languages a hymn can be sung in, as the Songbook shows them. */
+export const LANG_NAMES = { en: "English", cu: "Slavonic" };
+/** The languages a hymn comes in: English (its lines) first, then any in `langs`. */
+export const languagesOf = (h) => ["en", ...Object.keys(h?.langs ?? {})];
+
+/** Every verse of a hymn in one language, each a list of lines { n, w } or { n, t } with the tune's notes. */
+export function versesOf(h, lang = "en") {
+  const fill = (verse) => verse.map((v, i) => {
+    const n = h.lines[i]?.n ?? "";
+    if (typeof v === "string") return { n, w: v };
+    return v?.w ? { n, w: v.w } : { n, t: v?.t ?? "" };
+  });
+  if (lang !== "en" && h?.langs?.[lang]) return h.langs[lang].verses.map(fill);
+  return [h.lines.map((l) => ({ ...l })), ...(h.verses ?? []).map(fill)];
+}
 /** In season: a hymn with no `seasons` rings all year; `tags` is one season name or a list (church.js seasonTags). */
 export const inSeason = (h, tags) => !h.seasons || [tags].flat().some((t) => h.seasons.includes(t));
 

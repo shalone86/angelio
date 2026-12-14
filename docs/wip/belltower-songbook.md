@@ -1,7 +1,18 @@
 # Bell Tower Songbook: 24 songs (WIP)
 
-**Status:** proposal sent to Shalone as a tick-and-swap page (Dec 14). Nothing built yet.
-**Next step:** when his picks come back, add the songs to `apps/belltower/public/js/hymns.js` on a draft PR. Merge only on his yes.
+**Status (Dec 14):** he picked all 24 (Eastern ones in Slavonic + 1906 English, no church book photos). Part 1 on a draft PR:
+Songbook sings the words (do-re-mi hidden unless "do re mi" is on), every verse (`verses`), a language switch (`langs`),
+and the whole Holy, Holy, Holy (`holy-full`, NICAEA from hymnary.org's public-domain MusicXML, 4 Heber verses, slurs per verse).
+**Christ Is Risen verses:** its English verses (MCI, Msgr. Ruker + unknown) and the Slavonic verses (Papp 1969) are not public
+domain; the 1926 Basilian *Tserkovni Pisni* has them but isn't online. Asked him. The true troparion (Bokšay p. 74) is PD.
+**Next step:** the 16 new songs, note for note from scans (Bokšay 1906, PD hymnals), each with its verses. Merge only on his yes.
+
+His picks (Dec 14): All year: Holy Holy Holy; Joyful Joyful; Praise God from Whom; Joy to the World; Westminster; Ut queant laxis;
+Lord Have Mercy [en, cu]; Holy God (Trisagion) [en, cu]. Advent: O Come O Come Emmanuel; On Jordan's Bank; Christ Is Born [en, cu].
+Christmas: Silent Night; O Come All Ye Faithful; Your Nativity [en, cu]; Boh predvičnyj [cu]. Lent: O Sacred Head; At the Cross Her
+Station Keeping; We Bow Before Your Cross [en, cu]. Pascha: Christ Is Risen [en, cu]; Jesus Christ Is Risen Today; All You Who Have
+Been Baptized [en, cu]. Pentecost: Come, Holy Ghost; O Heavenly King [en, cu]; Blessed Are You, O Christ Our God [en, cu].
+English for Eastern songs: Hapgood 1906. He also asked: his daughter sang "la do re" instead of the words (fixed in part 1).
 
 He asked (Dec 14): "Let's go for 24. We need specific Eastern ones as well. Like Lord have mercy, Trisagion, in English and slovak."
 
