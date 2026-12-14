@@ -299,6 +299,40 @@ export const HYMNS = [
     ],
   },
   {
+    // STUTTGART read note for note from The Church Hymnal (Episcopal, 1915 edition, hymn 48, archive.org) and checked
+    // against The English Hymnal (1906, hymn 40): both in G major, so do is G, with no sharps or flats outside the key.
+    // Words: Charles Wesley's four verses as printed in that 1915 book.
+    id: "long-expected", title: "Come, Thou Long-Expected Jesus", tune: "STUTTGART",
+    credit: "Words: Charles Wesley, 1744, as in The Church Hymnal, 1915. Tune: adapted from Psalmodia Sacra, Gotha, 1715.",
+    bpm: 84, seasons: ["advent"], songbook: true,
+    lines: [
+      { n: "sol, sol, do do re re mi do", w: "Come, Thou long ex- pect- ed Je- sus," },
+      { n: "sol sol la fa re sol mi:2", w: "Born to set Thy peo- ple free;" },
+      { n: "mi mi re mi do re do ti,", w: "From our fears and sins re- lease us;" },
+      { n: "do la, sol, do do ti, do:2", w: "Let us find our rest in Thee." },
+    ],
+    verses: [
+      [
+        "Is- rael's strength and con- so- la- tion,",
+        "Hope of all the earth Thou art;",
+        "Dear de- sire of ev- ery na- tion,",
+        "Joy of ev- ery long- ing heart.",
+      ],
+      [
+        "Born Thy peo- ple to de- liv- er,",
+        "Born a child, and yet a King,",
+        "Born to reign in us for ev- er,",
+        "Now Thy gra- cious king- dom bring.",
+      ],
+      [
+        "By Thine own e- ter- nal Spi- rit,",
+        "Rule in all our hearts a- lone:",
+        "By Thine all-- suf- fi- cient mer- it,",
+        "Raise us to Thy glo- rious throne.",
+      ],
+    ],
+  },
+  {
     // ADESTE FIDELES read note for note from the public-domain score on hymnary.org (G major, so do is G), verse 1 set
     // syllable for syllable as the score sets it. Words: Hymns Ancient and Modern (1874 edition, hymn 42, archive.org).
     // Verses 2 to 4 don't have verse 1's syllables, so their lines light up whole; every refrain is sung note for note.
