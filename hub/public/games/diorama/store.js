@@ -5,6 +5,7 @@ import { bellsSpend, deviceId } from "../../js/sync-merge.js";
 import { GRID, STAGE_BOX_COST, boxCostFor, BASES, PIECES, STARTER_IDS, pieceById, baseById, isLightPiece } from "./catalog.js";
 import { canStack, canHold, emojiWord, canTalk, herdsOf } from "./rules.js";
 import { BODIES, isPoseName } from "./poses.js";
+import { fitsSpot } from "./spots.js";
 
 export const BELLS_KEY = "angelio:bells";
 export const DIORAMA_KEY = "angelio:diorama";
@@ -131,9 +132,13 @@ const cleanRot = (r) => (((Math.floor(Number(r) || 0)) % 4) + 4) % 4;
  *  when the pieces may stack at all: an old save that now breaks the weight rule is left as it is), held items and poses
  *  only when allowed, and emoji only from the bubble list. Anything odd is dropped. */
 function cleanPlaced(list, owns, seenUids, baseId) {
-  const rows = [];
+  const rows = [], spotRows = new Map(); // spot id -> its one decoration (spots.js), which has no square
   for (const item of list) {
     if (!item || typeof item !== "object" || !owns(item.id)) continue;
+    if (item.spot) {
+      if (fitsSpot(item.id, item.spot) && !spotRows.has(item.spot)) spotRows.set(item.spot, item);
+      continue;
+    }
     const gx = Number(item.gx), gz = Number(item.gz);
     if (!validTile(gx, gz)) continue;
     rows.push({ item, gx, gz, key: `${gx},${gz}`, oldUid: String(item.uid || "").trim() });
@@ -176,6 +181,18 @@ function cleanPlaced(list, owns, seenUids, baseId) {
     if (emojiWord(r.item.say) && canTalk(r.item.id)) clean.say = r.item.say;
     if (r.item.glow !== undefined && Number.isFinite(Number(r.item.glow)) && isLightPiece(clean)) {
       const g = Math.round(Math.max(0, Math.min(2, Number(r.item.glow))) * 20) / 20;
+      if (Math.abs(g - 1) >= 0.01) clean.glow = g;
+    }
+    out.push(clean);
+  }
+  for (const [spot, item] of spotRows) {
+    let uid = String(item.uid || "").trim();
+    if (!uid || seenUids.has(uid)) uid = `p-${baseId[0]}-${spot}-${seenUids.size + 1}`;
+    seenUids.add(uid);
+    const clean = { uid, id: item.id, spot, rot: cleanRot(item.rot) };
+    if (emojiWord(item.say) && canTalk(item.id)) clean.say = item.say;
+    if (item.glow !== undefined && isLightPiece(clean)) {
+      const g = Math.round(clampNum(item.glow, 0, 2, 1) * 20) / 20;
       if (Math.abs(g - 1) >= 0.01) clean.glow = g;
     }
     out.push(clean);
@@ -462,6 +479,24 @@ export function placePiece(state, baseId, pieceId, gx, gz, rot = 0, bases = BASE
   return { ok: true, diorama: { ...state, placed }, item };
 }
 
+/** Put a piece on one of the backdrop's spots (spots.js): a new one from the shelf, or (with `fromUid`) one already here.
+ *  Whoever stood on a moved piece stays behind, as when it is taken away. */
+export function placeOnSpot(state, baseId, pieceId, spot, { fromUid = null } = {}, bases = BASES) {
+  const bad = canUseBase(state, baseId, bases);
+  if (bad) return { ok: false, diorama: state, reason: bad };
+  if (!pieceById(pieceId) || !state.unlocked.includes(pieceId)) return { ok: false, diorama: state, reason: "locked" };
+  if (!fitsSpot(pieceId, spot)) return { ok: false, diorama: state, reason: "rule" };
+  const list = state.placed?.[baseId] ?? [];
+  if (list.some((x) => x.spot === spot && x.uid !== fromUid)) return { ok: false, diorama: state, reason: "occupied" };
+  const me = fromUid ? list.find((x) => x.uid === fromUid) : null;
+  if (fromUid && me?.id !== pieceId) return { ok: false, diorama: state, reason: "missing" };
+  const from = me ? removePiece(state, baseId, fromUid, bases).diorama : state;
+  const item = { uid: me?.uid ?? newUid(state), id: pieceId, spot, rot: 0, ...(me?.say ? { say: me.say } : {}), ...(me?.glow !== undefined ? { glow: me.glow } : {}) };
+  const placed = clonePlaced(from.placed, bases);
+  placed[baseId].push(item);
+  return { ok: true, diorama: { ...from, placed }, item };
+}
+
 /** Put a new figure from the shelf on top of a placed one (a person on a pew, a lamb in the wagon). */
 export function stackPiece(state, baseId, pieceId, bottomUid, bases = BASES) {
   const bad = canUseBase(state, baseId, bases);
@@ -469,7 +504,7 @@ export function stackPiece(state, baseId, pieceId, bottomUid, bases = BASES) {
   if (!pieceById(pieceId) || !state.unlocked.includes(pieceId)) return { ok: false, diorama: state, reason: "locked" };
   const list = state.placed?.[baseId] ?? [];
   const bottom = list.find((x) => x.uid === bottomUid);
-  if (!bottom) return { ok: false, diorama: state, reason: "missing" };
+  if (!bottom || bottom.spot) return { ok: false, diorama: state, reason: "missing" };
   const rule = canStack(bottom.id, pieceId, { bottomHasTop: !!topOf(list, bottom.uid) });
   if (!rule.ok) return { ok: false, diorama: state, reason: "rule", say: rule.say };
   const item = { uid: newUid(state), id: pieceId, gx: bottom.gx, gz: bottom.gz, rot: bottom.rot, on: bottom.uid };
@@ -533,7 +568,7 @@ export function movePiece(state, baseId, uid, gx, gz, bases = BASES) {
 
   const placed = clonePlaced(state.placed, bases);
   placed[baseId] = placed[baseId].map((x) => {
-    if (x.uid === uid) { const { on: _on, ...rest } = x; return { ...rest, gx, gz }; }
+    if (x.uid === uid) { const { on: _on, spot: _spot, ...rest } = x; return { ...rest, gx, gz }; }
     if (mine.has(x.uid)) return { ...x, gx, gz };
     return x;
   });
@@ -546,14 +581,14 @@ export function moveOnto(state, baseId, uid, bottomUid, bases = BASES) {
   const list = state.placed?.[baseId] ?? [];
   const me = list.find((x) => x.uid === uid), bottom = list.find((x) => x.uid === bottomUid);
   const riders = me ? ridersOf(list, uid) : [];
-  if (!me || !bottom || uid === bottomUid || riders.some((x) => x.uid === bottomUid)) return { ok: false, diorama: state, reason: "missing" };
+  if (!me || !bottom || bottom.spot || uid === bottomUid || riders.some((x) => x.uid === bottomUid)) return { ok: false, diorama: state, reason: "missing" };
   // Moving off the thing it is already on frees that spot first.
   const rule = canStack(bottom.id, me.id, { bottomHasTop: !!topOf(list, bottomUid) && topOf(list, bottomUid).uid !== uid });
   if (!rule.ok) return { ok: false, diorama: state, reason: "rule", say: rule.say };
   const placed = clonePlaced(state.placed, bases);
   const carried = new Set(riders.map((x) => x.uid));
   placed[baseId] = placed[baseId].map((x) => {
-    if (x.uid === uid) return { ...x, gx: bottom.gx, gz: bottom.gz, rot: bottom.rot, on: bottomUid };
+    if (x.uid === uid) { const { spot: _spot, ...rest } = x; return { ...rest, gx: bottom.gx, gz: bottom.gz, rot: bottom.rot, on: bottomUid }; }
     if (carried.has(x.uid)) return { ...x, gx: bottom.gx, gz: bottom.gz, rot: bottom.rot };
     return x;
   });

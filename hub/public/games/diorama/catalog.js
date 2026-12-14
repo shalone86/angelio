@@ -447,6 +447,28 @@ export const PIECES = [
     id: "item-ripidion", name: "Ripidion", category: "items", rarity: "rare", item: "ripidion",
     vox: ["diorama-ripidion"], blurb: "A shining golden fan with a seraph.", sound: "chime",
   },
+
+  // ── Decorations (5) for the glowing spots on every backdrop (spots.js); they go on the floor too. Made in items.js. ──
+  {
+    id: "decor-wreath", name: "Wreath", category: "props", rarity: "common", item: "wreath", plural: "wreaths", fit: [7, 8],
+    vox: ["diorama-wreath"], blurb: "A green wreath with a red bow. Hang it on a door!", sound: "pop",
+  },
+  {
+    id: "decor-flower-box", name: "Flower Box", category: "props", rarity: "common", item: "flower-box", plural: "flower boxes", fit: [7, 6],
+    vox: ["diorama-flower-box"], blurb: "A window box full of flowers. Hang it on a wall!", sound: "pop",
+  },
+  {
+    id: "decor-banner", name: "Feast Banner", category: "props", rarity: "special", item: "banner", fit: [7, 10],
+    vox: ["diorama-banner"], blurb: "A white and gold banner for a feast day. Hang it up high!", sound: "pop",
+  },
+  {
+    id: "decor-lantern", name: "Hanging Lantern", category: "props", rarity: "special", item: "hanging-lantern", fit: [5, 8],
+    vox: ["diorama-hanging-lantern"], blurb: "A glowing lantern on a hook. Hang it by a door!", sound: "chime",
+  },
+  {
+    id: "decor-weathervane", name: "Weathervane", category: "props", rarity: "rare", item: "weathervane", fit: [7, 11],
+    vox: ["diorama-weathervane"], blurb: "A golden rooster for the very top of a roof!", sound: "bird",
+  },
 ];
 
 export const STARTER_IDS = PIECES.filter((p) => p.starter).map((p) => p.id);
@@ -558,6 +580,7 @@ export const LIGHT_SPECS = {
   "prop-campfire": { color: "#ff7e29", intensity: 2.0, distance: 34, y: 2.8, flicker: true },
   "prop-lantern-post": { color: "#ffbe55", intensity: 1.75, distance: 34, y: 8.6, flicker: false },
   "prop-lantern": { color: "#ffcc66", intensity: 1.45, distance: 26, y: 5.4, flicker: false },
+  "decor-lantern": { color: "#ffcc66", intensity: 1.3, distance: 24, y: 3.4, flicker: false },
   "prop-lamp": { color: "#ff4252", intensity: 1.35, distance: 24, y: 5.4, flicker: true },
   "prop-candle-rack": { color: "#ffd074", intensity: 1.5, distance: 26, y: 5.2, flicker: true },
   "prop-altar": { color: "#ffd480", intensity: 1.35, distance: 26, y: 6.4, flicker: true },

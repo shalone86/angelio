@@ -50,6 +50,15 @@ function pitchedRoof(vox, parent, cx, y, cz, w, d, steps, color, eaveColor, ridg
   vox(parent, topW, 0.9, topD, cx, y + steps * stepH, cz, eaveColor);
 }
 
+/** The top of a bell tower, open at the front: a floor, two piers, a beam to hang a bell from, and a shadowy back. */
+function openBelfry(vox, parent, cz, { y, w, d, h, base, beam, wall, dark }) {
+  const pier = 1.9;
+  vox(parent, w, base, d, 0, y, cz, wall);
+  for (const sx of [-1, 1]) vox(parent, pier, h - base - beam, d, sx * (w / 2 - pier / 2), y + base, cz, wall);
+  vox(parent, w - pier * 2, h - base - beam, 1.2, 0, y + base, cz - d / 2 + 0.6, dark);
+  vox(parent, w, beam, d, 0, y + h - beam, cz, wall);
+}
+
 function house3D(vox, trackGlow, parent, cx, y, cz, w, h, d, cfg) {
   const { wall, roof, eave = roof, trim = "#ffffff", door = "#6b4226", win = "#ffe074", chimney = true, porch = true } = cfg;
   // Foundation plinth
@@ -426,11 +435,9 @@ export function populateToyboxBoard(boardGroup, baseObj, models, mats, { buildBa
       vox(boardGroup, 2.6, 2.4, 6.8, bx, 17.1, BZ - 0.8, "#c2b398");
     }
     // Pitched terracotta gable roof
-    pitchedRoof(vox, boardGroup, 0, 16.5, BZ - 1.0, 68, 8.4, 4, "#9e4435", "#7d3226", "x");
+    for (const sx of [-1, 1]) pitchedRoof(vox, boardGroup, sx * 20.4, 16.5, BZ - 1.0, 27.2, 8.4, 4, "#9e4435", "#7d3226", "x"); // a gap for the tower
     // Central Stone Bell Steeple & Cross
-    vox(boardGroup, 13.5, 10.5, 8.4, 0, 17.5, BZ - 1.0, "#dfd2ba");
-    vox(boardGroup, 8.4, 6.2, 4.4, 0, 18.8, BZ - 0.4, "#4b3828");
-    vox(boardGroup, 3.2, 3.4, 3.2, 0, 20.6, BZ + 0.6, "#eab833"); // golden bell inside belfry
+    openBelfry(vox, boardGroup, BZ - 1.0, { y: 16.5, w: 13.5, d: 8.4, h: 11.5, base: 2.2, beam: 1.8, wall: "#dfd2ba", dark: "#4b3828" }); // kids hang a bell here (spots.js)
     pitchedRoof(vox, boardGroup, 0, 28.0, BZ - 1.0, 14.5, 9.4, 4, "#8c3a2d", "#6e2a20", "x");
     vox(boardGroup, 1.0, 5.2, 1.0, 0, 34.0, BZ - 1.0, "#ffd85e");
     vox(boardGroup, 3.4, 1.0, 1.0, 0, 36.8, BZ - 1.0, "#ffd85e");
@@ -529,6 +536,10 @@ export function populateToyboxBoard(boardGroup, baseObj, models, mats, { buildBa
     for (let x = -36; x <= 36; x += 12) vox(boardGroup, 1.5, 5.0, 1.5, x, -0.2, BZ + 1.2, "#8c5c2e");
     vox(boardGroup, BOARD_W, 0.95, 0.85, 0, 3.4, BZ + 1.2, "#a6703b");
     vox(boardGroup, BOARD_W, 0.95, 0.85, 0, 1.7, BZ + 1.2, "#a6703b");
+    // A little roofed bell gate behind the fence: kids hang a bell here (spots.js)
+    for (const px of [-5.6, 5.6]) vox(boardGroup, 1.5, 13.8, 1.5, px, -0.2, BZ - 1.6, "#8c5c2e");
+    vox(boardGroup, 13.4, 1.2, 1.8, 0, 13.6, BZ - 1.6, "#a6703b");
+    pitchedRoof(vox, boardGroup, 0, 14.8, BZ - 1.6, 14.5, 5.4, 2, "#b8543f", "#8f3f2f", "x");
     for (const [fx, col] of [[-28, "#ffd93c"], [-10, "#ff7aa2"], [12, "#ffffff"], [28, "#ffcb3c"]]) {
       vox(boardGroup, 1.6, 1.1, 1.6, fx, 0, BZ - 0.6, "#5aa347");
       vox(boardGroup, 1.0, 0.9, 1.0, fx, 1.1, BZ - 0.6, col);
@@ -563,8 +574,8 @@ export function populateToyboxBoard(boardGroup, baseObj, models, mats, { buildBa
   } else if (style === "snow") {
     // Authentic 3D snow-covered village church + two cozy snow cottages + pines + glowing Bethlehem star
     vox(boardGroup, 30, 11.5, 9.0, 0, -0.2, BZ - 1.5, "#d8e3f0");
-    pitchedRoof(vox, boardGroup, 0, 11.3, BZ - 1.5, 32, 10.6, 4, "#eef5fc", "#ffffff", "x");
-    vox(boardGroup, 11, 9.5, 7.6, 0, 15.5, BZ - 1.5, "#e2ecf7");
+    for (const sx of [-1, 1]) pitchedRoof(vox, boardGroup, sx * 10.7, 11.3, BZ - 1.5, 10.6, 10.6, 4, "#eef5fc", "#ffffff", "x"); // a gap for the tower
+    openBelfry(vox, boardGroup, BZ - 1.5, { y: 11.3, w: 11, d: 9.6, h: 13.7, base: 5.4, beam: 1.6, wall: "#e2ecf7", dark: "#50607a" }); // kids hang a bell here (spots.js)
     pitchedRoof(vox, boardGroup, 0, 25.0, BZ - 1.5, 12, 8.6, 4, "#ffffff", "#dbe8f5", "x");
     vox(boardGroup, 0.8, 3.6, 0.8, 0, 30.8, BZ - 1.5, "#ffd84d");
     vox(boardGroup, 2.6, 0.8, 0.8, 0, 32.8, BZ - 1.5, "#ffd84d");
@@ -738,6 +749,12 @@ export function populateToyboxBoard(boardGroup, baseObj, models, mats, { buildBa
     bdMesh.position.set(0, (wallH - 1) / 2, -BOARD_W / 2 - 0.5);
     bdMesh.userData.skipStyle = true;
     boardGroup.add(bdMesh);
+
+    // Two small gilded shelves on the back wall, to stand things on (spots.js)
+    for (const sx of [-20, 20]) {
+      vox(boardGroup, 9, 0.9, 4.4, sx, 16, -BOARD_W / 2 + 1.7, "#d8a84e", { roughness: 0.35, metalness: 0.55 });
+      vox(boardGroup, 3, 1.4, 2.2, sx, 14.6, -BOARD_W / 2 + 0.6, "#a87c34", { roughness: 0.35, metalness: 0.55 });
+    }
 
     // Animated Pleated Crimson Velvet Curtains at front proscenium arch
     const curtainL = new THREE.Group();
