@@ -1,7 +1,7 @@
 # Bell Tower Songbook: 24 songs (WIP)
 
-**Status (Dec 14, 3:45 PM):** parts 1 and 2 merged (PRs 48, 49; live). Songbook: 21 songs + Westminster = 22 of 24; two spots stay
-empty on his word (Jesus Christ Is Risen Today, All You Who Have Been Baptized). Now a draft PR on `claude/project-thread-027w2w`:
+**Status (Dec 14, 5:51 PM):** parts 1 and 2 merged (PRs 48, 49), and the two-verse cut and Carillon by season (PR 50); all live. Songbook: 21 songs + Westminster = 22 of 24; two spots stay
+empty on his word (Jesus Christ Is Risen Today, All You Who Have Been Baptized). PR 50:
 - **Two verses at most (his rule, Dec 14: "only 2 verses max, since this is for kids"):** every hymn keeps its first and last verse
   as printed. Holy, Holy, Holy: 1 and 4. Christ Is Risen: psalm verses "Let God arise" and "This is the day". Boh predvičnyj: 1 and 10
   (about 1.4 min at Easy, was 7). `test/hymns.test.js` fails if any hymn, in any language, has more than 2.
@@ -10,12 +10,12 @@ empty on his word (Jesus Christ Is Risen Today, All You Who Have Been Baptized).
   `carillonHymns(tags)` in floors.js.
 **Boh predvičnyj:** tune and words as printed in Kacan, Kolady (Bridgeport, 1958), pages 10-11; his pick, the one song not from
 before 1931, so the 1958 notes and words may not be free to use. Line 1 once, lines 2-4 twice (repeat signs). Own language only.
-**Next step:** he says merge (check main and running deploys first), then restart the branch from main.
+**Next step:** none; wait for his next ask.
 **His swap picks (Dec 14, 1:55 PM):** On Jordan's Bank -> Come, Thou Long-Expected Jesus; Christ Is Born -> Creator of the Stars
 of Night; Your Nativity -> Angels We Have Heard on High; Boh predvičnyj: tune as printed in 1958; We Bow Before Your Cross -> Forty
 Days and Forty Nights (now Lord, Who Throughout These Forty Days); Jesus Christ Is Risen Today and All You Who Have Been Baptized:
 leave the spots empty; O Heavenly King and Blessed Are You: fit the 1906 words to tones 6 and 8 (he heard them, "Put it in", 3:06 PM).
-**Next step:** he says merge (check main and running deploys first), then restart the branch from main.
+**Next step:** none; wait for his next ask.
 
 His picks (Dec 14): All year: Holy Holy Holy; Joyful Joyful; Praise God from Whom; Joy to the World; Westminster; Ut queant laxis;
 Lord Have Mercy [en, cu]; Holy God (Trisagion) [en, cu]. Advent: O Come O Come Emmanuel; On Jordan's Bank; Christ Is Born [en, cu].
