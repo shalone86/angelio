@@ -166,7 +166,8 @@ export const HYMNS = [
   },
   {
     // VENI EMMANUEL read note for note from the public-domain score on hymnary.org (G major, so do is G).
-    // Words: the four verses as printed in Hymns Ancient and Modern (1874 edition, archive.org), each with its refrain.
+    // Words: the four verses as printed in Hymns Ancient and Modern (1874 edition, archive.org), each with its refrain,
+    // set to the notes the way the score sets its verses ("victory" and "heavenly" sung in two syllables).
     id: "emmanuel", title: "O Come, O Come, Emmanuel", tune: "VENI EMMANUEL",
     credit: "Words: John M. Neale, 1851, as in Hymns Ancient and Modern. Tune: French processional, arr. Thomas Helmore, 1856.",
     bpm: 84, seasons: ["advent"], songbook: true,
@@ -183,7 +184,7 @@ export const HYMNS = [
         "O come, Thou Rod of Jes- _ _ se, free",
         "Thine own from Sa- tan's ty- _ _ ran- ny;",
         "From depths of hell Thy peo- _ ple save,",
-        "And give them vic- to- ry _ o'er the grave.",
+        "And give them vic- tory o'er _ _ the grave.",
         "Re- joice! Re- joice! Em- man- _ _ u- el",
         "Shall come to Thee, O Is- _ _ ra- el!",
       ],
@@ -197,11 +198,46 @@ export const HYMNS = [
       ],
       [
         "O come, Thou Key of Da- _ _ vid, come",
-        "And o- pen wide our hea- _ ven- ly home;",
+        "And o- pen wide our heaven- _ _ ly home;",
         "Make safe the way that leads _ on high,",
         "And close the path to mis- _ _ e- ry.",
         "Re- joice! Re- joice! Em- man- _ _ u- el",
         "Shall come to Thee, O Is- _ _ ra- el!",
+      ],
+    ],
+  },
+  {
+    // ADESTE FIDELES read note for note from the public-domain score on hymnary.org (G major, so do is G), verse 1 set
+    // syllable for syllable as the score sets it. Words: Hymns Ancient and Modern (1874 edition, hymn 42, archive.org).
+    // Verses 2 to 4 don't have verse 1's syllables, so their lines light up whole; every refrain is sung note for note.
+    id: "adeste", title: "O Come, All Ye Faithful", tune: "ADESTE FIDELES",
+    credit: "Words: Latin, 18th century, tr. Frederick Oakeley, 1841. Tune: John F. Wade, about 1751.",
+    bpm: 96, seasons: ["christmas"], songbook: true,
+    lines: [
+      { n: "do do:2 sol, do re:2 sol,:2", w: "O come, all ye faith- ful," },
+      { n: "mi re mi fa mi:2 re", w: "Joy- ful and tri- um- phant;" },
+      { n: "do do:2 ti, la, ti, do re mi ti,:2 la,:1.5 sol,:.5 sol,:4", w: "O come ye, O come _ ye, to Beth- _ le- hem," },
+      { n: "sol:2 fa mi fa:2 mi:2", w: "Come and be- hold Him" },
+      { n: "re mi do re ti,:1.5 la,:.5 sol,", w: "Born, the King of An- _ gels;" },
+      { n: "do do ti, do re do:2 sol,", w: "O come, let us a- dore Him," },
+      { n: "mi mi re mi fa mi:2 re", w: "O come, let us a- dore Him," },
+      { n: "mi fa mi re do ti,:2 do fa mi:2 re:1.5 do:.5 do:4", w: "O come, let us a- dore Him, _ Christ _ the Lord." },
+    ],
+    verses: [
+      [
+        { t: "God of God," }, { t: "Light of Light," }, { t: "Lo! He abhors not the Virgin's womb;" }, { t: "Very God," },
+        { t: "Begotten, not created;" },
+        "O come, let us a- dore Him,", "O come, let us a- dore Him,", "O come, let us a- dore Him, _ Christ _ the Lord.",
+      ],
+      [
+        { t: "Sing, choirs of angels," }, { t: "Sing in exultation," }, { t: "Sing, all ye citizens of heaven above," },
+        { t: "Glory to God" }, { t: "In the highest;" },
+        "O come, let us a- dore Him,", "O come, let us a- dore Him,", "O come, let us a- dore Him, _ Christ _ the Lord.",
+      ],
+      [
+        { t: "Yea, Lord, we greet Thee," }, { t: "Born this happy morning;" }, { t: "Jesu, to Thee be glory given;" },
+        { t: "Word of the Father," }, { t: "Now in flesh appearing;" },
+        "O come, let us a- dore Him,", "O come, let us a- dore Him,", "O come, let us a- dore Him, _ Christ _ the Lord.",
       ],
     ],
   },
@@ -238,7 +274,7 @@ export const HYMNS = [
 // Tunes from the plan that wait for a note-for-note check against a printed source before they ring here.
 export const WAITING = [
   "Immaculate Mary (LOURDES HYMN)", "Holy God, We Praise Thy Name (GROSSER GOTT)",
-  "O Come, All Ye Faithful (ADESTE FIDELES)", "Ut queant laxis (the whole chant)",
+  "Ut queant laxis (the whole chant)",
 ];
 
 export const hymnById = (id) => HYMNS.find((h) => h.id === id) ?? null;
