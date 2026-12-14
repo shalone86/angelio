@@ -314,6 +314,56 @@ export const HYMNS = [
       ],
     ],
   },
+  {
+    // STABAT MATER (Mainz Gesangbuch, 1661) read note for note from Hymns Ancient and Modern (1874 edition, hymn 98, second
+    // tune, archive.org), checked against the public-domain score on hymnary.org (F major, so do is F; the only natural
+    // sign is in the alto). The tune is sung twice for each six-line verse. Words: the five verses as printed there.
+    id: "stabat-mater", title: "At the Cross Her Station Keeping", tune: "STABAT MATER (Mainz)",
+    credit: "Words: Latin, 13th century, English as in Hymns Ancient and Modern, 1874. Tune: Mainz Gesangbuch, 1661.",
+    bpm: 84, seasons: ["lent", "holy-week"], songbook: true,
+    lines: [
+      { n: "do re mi re mi sol fa mi", w: "At the Cross her sta- tion keep- ing" },
+      { n: "mi re do ti, la, ti, la, sol,", w: "Stood the mourn- ful Mo- ther weep- ing," },
+      { n: "re do re mi re:1.5 do:.5 do:2", w: "Where He hung, the dy- ing Lord;" },
+      { n: "do re mi re mi sol fa mi", w: "For her soul of joy be- reav- èd," },
+      { n: "mi re do ti, la, ti, la, sol,", w: "Bowed with an- guish, deep- ly griev- èd," },
+      { n: "re do re mi re:1.5 do:.5 do:2", w: "Felt the sharp and pierc- ing sword." },
+    ],
+    verses: [
+      [
+        "Oh, how sad and sore dis- tress- èd,",
+        "Now was she, that Mo- ther bless- èd",
+        "Of the sole- be- got- ten One;",
+        "Deep the woe of her af- flic- tion",
+        "When she saw the Cru- ci- fix- ion",
+        "Of her ev- er- glo- rious Son.",
+      ],
+      [
+        "Who, on Christ's dear Mo- ther gaz- ing",
+        "Pierced by an- guish so a- maz- ing,",
+        "Born of wo- man, would not weep?",
+        "Who, on Christ's dear Mo- ther think- ing",
+        "Such a cup of sor- row drink- ing,",
+        "Would not share her sor- rows deep",
+      ],
+      [
+        "For His peo- ple's sins chas- tis- èd",
+        "She be- held her Son de- spis- èd,",
+        "Scourged, and crowned with thorns en- twined.",
+        "Saw Him then from judg- ment tak- en,",
+        "And in death by all for- sak- en,",
+        "Till His Spi- rit He re- signed.",
+      ],
+      [
+        "Je- su, may such deep de- vo- tion",
+        "Stir in me the same e- mo- tion,",
+        "Fount of love, Re- deem- er kind.",
+        "That my heart fresh ar- dour gain- ing",
+        "And a pur- er love at- tain- ing,",
+        "May with Thee ac- cept- ance find.",
+      ],
+    ],
+  },
 ];
 
 // Tunes from the plan that wait for a note-for-note check against a printed source before they ring here.
