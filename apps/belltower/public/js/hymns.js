@@ -1,5 +1,5 @@
-// The hymns Bell Tower rings. Every tune and every word here is public domain (all before 1931), copied note for note:
-// see "Where each tune comes from" in the README before adding one. test/hymns.test.js checks every line.
+// The hymns Bell Tower rings. Every tune and every word here is public domain (all before 1931), copied note for note,
+// with one exception he chose: Boh predvičnyj, as printed in 1958 (see its entry). test/hymns.test.js checks every line.
 //
 // A line: n is the melody (notes.js: "do re mi:2", ":" beats, "-" a rest). w is the words, one syllable per note:
 // a syllable ending in "-" joins the next into one word, "_" holds the syllable before over one more note,
@@ -10,6 +10,8 @@
 // verses: the later verses (lines is verse 1), one entry per line of lines: the words as w, or { t } for plain text.
 // A verse line can bring its own notes ({ n, w } or { n, t }) when a chanted verse has more or fewer words.
 // langs: the hymn in another language, { cu: { verses: [...] } } with every verse written out the same way.
+// lang: the language of lines and verses when it isn't English ("cu" for a song sung only in its own language).
+// carol: a Christmas carol (an Eastern one shows as a carol in the Songbook, not as chant).
 // The bells ring verse 1 only; the Songbook sings every verse, in the language picked.
 // songbook: true means the Songbook sings it but the tower's rounds don't ring it (yet).
 import { parseLine } from "./notes.js";
@@ -464,6 +466,110 @@ export const HYMNS = [
     ],
   },
   {
+    // Boh predvičnyj, the Carpatho-Rusyn Christmas carol, the one song here that is not from before 1931: he chose it
+    // ("Use the tune as printed in 1958", Dec 14, 2026), so the 1958 notes and words may not be free to use. Read note
+    // for note from the soprano of Kacan, Kolady (Bridgeport, 1958), page 10 (G major, 2/4, so do is G), which matches
+    // the melody on the Metropolitan Cantor Institute's page. Each verse sings the first line once, then lines 2 to 4
+    // twice (the book's repeat signs). Words: the book's ten verses on page 11, copied as printed, spelling and all.
+    // One line has a syllable fewer than the tune ("V Viflejem mista", verse 5), so two of its syllables hold over.
+    // The English versions are newer, so it is sung in its own language only.
+    id: "boh-predvicnyj", title: "God Eternal Is Born (Boh predvičnyj)", tune: "BOH PREDVIČNYJ",
+    credit: "Carpatho-Rusyn carol, as printed in Kacan, Kolady, Bridgeport, 1958.",
+    bpm: 104, seasons: ["christmas"], eastern: true, carol: true, songbook: true, lang: "cu",
+    lines: [
+      { n: "do:2 ti, la, sol,:2 mi:2 re fa mi:2", w: "Boh pred- vič- ny na- ro- dil- sja," },
+      { n: "do re:.5 mi:.5 fa:2 mi re mi:2", w: "Prij- sol _ dnes so ne- bes," },
+      { n: "mi sol re:1.5 do:.5 ti, la, sol,:2", w: "A- by spas _ lud svoj ves," },
+      { n: "mi mi re re do:2", w: "I u- ti- šil- sja." },
+      { n: "do re:.5 mi:.5 fa:2 mi re mi:2", w: "Prij- sol _ dnes so ne- bes," },
+      { n: "mi sol re:1.5 do:.5 ti, la, sol,:2", w: "A- by spas _ lud svoj ves," },
+      { n: "mi mi re re do:2", w: "I u- ti- šil- sja." },
+    ],
+    verses: [
+      [
+        "V~Vif- le- je- mi na- ro- dil- sja,",
+        "Mes- si- _ ja, Chris- tos naš,",
+        "Hos- pod naš _ dla vsich naš",
+        "Nam na- ro- dil- sja.",
+        "Mes- si- _ ja, Chris- tos naš,",
+        "Hos- pod naš _ dla vsich naš",
+        "Nam na- ro- dil- sja.",
+      ],
+      [
+        "Voz- vis- til to An- hel Bo- žij:",
+        "Na pe- _ red pas- ty- ram",
+        "A po- tom _ zviz- dar- jam",
+        "I zem- nym zvir- jam.",
+        "Na pe- _ red pas- ty- ram",
+        "A po- tom _ zviz- dar- jam",
+        "I zem- nym zvir- jam.",
+      ],
+      [
+        "V~Vif- le- je- mi nad ver- te- pom",
+        "Zviz- da _ sta, hdi Chris- ta",
+        "Ne- vis- ta, _ pre- čis- ta",
+        "Sy- na ro- di- la.",
+        "Zviz- da _ sta, hdi Chris- ta",
+        "Ne- vis- ta, _ pre- čis- ta",
+        "Sy- na ro- di- la.",
+      ],
+      [
+        "Tri- je Ca- ry i- dut s~da- ry",
+        "V~Vif- le- _ jem mi- _ sta",
+        "Hde di- va, _ Pre- čis- ta,",
+        "Sy- na po- vi- la.",
+        "V~Vif- le- _ jem mi- _ sta",
+        "Hde di- va, _ Pre- čis- ta,",
+        "Sy- na po- vi- la.",
+      ],
+      [
+        "Zviz- da jim to oz- naj- mi- la:",
+        "V~ber- lo- _ zi, u- bo- zi,",
+        "Pri vo- li, _ pri os- li,",
+        "Jim iz- ja- vi- la.",
+        "V~ber- lo- _ zi, u- bo- zi,",
+        "Pri vo- li, _ pri os- li,",
+        "Jim iz- ja- vi- la.",
+      ],
+      [
+        "Tri- je Ca- ry! Hde i- de- te",
+        "My i- _ dem v~Vif- le- jem—",
+        "S~po- klo- nom _ spo- ko- jem,",
+        "I po- ver- nem- sja.",
+        "My i- _ dem v~Vif- le- jem—",
+        "S~po- klo- nom _ spo- ko- jem,",
+        "I po- ver- nem- sja.",
+      ],
+      [
+        "I- nym pu- tem po- ver- nu- li,",
+        "Po- ha- _ nu bes- tyd- nu,",
+        "Bez- bož- nu _ I- ro- du,",
+        "Ne- po- vi- da- li.",
+        "Po- ha- _ nu bes- tyd- nu,",
+        "Bez- bož- nu _ I- ro- du,",
+        "Ne- po- vi- da- li.",
+      ],
+      [
+        "Io- si- fu v~sni An- hel vis- til:",
+        "S~dit- jat- _ kom, iz s~mat- kom,",
+        "S~Byd- lat- kom _ s~os- lat- kom",
+        "Naj sja cho- ro- nat.",
+        "S~dit- jat- _ kom, iz s~mat- kom,",
+        "S~Byd- lat- kom _ s~os- lat- kom",
+        "Naj sja cho- ro- nat.",
+      ],
+      [
+        "Sla- va Bo- hu za- spi- vaj- me;",
+        "Cest Sy- _ nu Bo- že- mu,",
+        "I Spa- su _ na- še- mu",
+        "Po- klon ot- daj- mo.",
+        "Cest Sy- _ nu Bo- že- mu,",
+        "I Spa- su _ na- še- mu",
+        "Po- klon ot- daj- mo.",
+      ],
+    ],
+  },
+  {
     // PASSION CHORALE read note for note from the public-domain score on hymnary.org (no sharps or flats, so do is C;
     // the tune sits on la). Words: Henry W. Baker's three verses as printed in Hymns Ancient and Modern (1874 edition,
     // hymn 97, archive.org). Each line of the tune is two lines of the hymn; one syllable in each holds two notes.
@@ -702,8 +808,8 @@ export const hymnById = (id) => HYMNS.find((h) => h.id === id) ?? null;
 
 /** Names of the languages a hymn can be sung in, as the Songbook shows them. */
 export const LANG_NAMES = { en: "English", cu: "Slavonic" };
-/** The languages a hymn comes in: English (its lines) first, then any in `langs`. */
-export const languagesOf = (h) => ["en", ...Object.keys(h?.langs ?? {})];
+/** The languages a hymn comes in: its lines' language (English unless `lang` says) first, then any in `langs`. */
+export const languagesOf = (h) => [h?.lang ?? "en", ...Object.keys(h?.langs ?? {})];
 
 /** Every verse of a hymn in one language, each a list of lines { n, w } or { n, t } with the tune's notes. */
 export function versesOf(h, lang = "en") {

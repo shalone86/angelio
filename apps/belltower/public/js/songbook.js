@@ -79,7 +79,7 @@ export function mountSongbook(app, hymnId = "") {
         <div class="songbook-grid">
           ${list.map((h) => {
             const firstLine = wordsOf(h.lines.find((l) => l.w) ?? {}).map((w) => w.text).join(" ");
-            const tag = h.eastern ? "🎶 Eastern Chant" : (SEASON_TAG[h.seasons?.[0]] ?? "⛪ Hymn");
+            const tag = h.carol ? "⭐ Christmas Carol" : h.eastern ? "🎶 Eastern Chant" : (SEASON_TAG[h.seasons?.[0]] ?? "⛪ Hymn");
             return `<a class="song-card card" href="#/songs/${h.id}">
               <span class="song-tag">${tag}</span>
               <b>${esc(h.title)}</b>
