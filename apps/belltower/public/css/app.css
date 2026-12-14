@@ -303,9 +303,9 @@ body.bell-game .topbar { display: none; }
 .sing-title-box h1 { margin: 0; font-size: clamp(1.25rem, 4vw, 1.75rem); }
 .sing-title-box p { margin: 2px 0 0; }
 
-.sing-ribbon { position: relative; height: 158px; overflow: hidden; border-radius: 20px; border: 2px solid var(--border);
+.sing-ribbon { position: relative; height: 178px; overflow: hidden; border-radius: 20px; border: 2px solid var(--border);
   background: linear-gradient(180deg, #fbf7ee 0%, #fff 68%, #f7edd4 100%); box-shadow: inset 0 2px 8px rgb(0 0 0 / .05); }
-.sing-staff { position: absolute; inset: 14px 0 42px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.sing-staff { position: absolute; inset: 14px 0 58px; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
 .sing-staff i { display: block; height: 1.5px; background: rgb(120 100 70 / .22); }
 .sing-playhead { position: absolute; top: 8px; bottom: 8px; left: 24%; width: 4px; margin-left: -2px; border-radius: 99px;
   background: linear-gradient(180deg, #f59e0b, #fbbf24); box-shadow: 0 0 12px rgb(245 158 11 / .55); z-index: 3; pointer-events: none; }
@@ -313,9 +313,10 @@ body.bell-game .topbar { display: none; }
 .sing-note { position: absolute; height: 30px; margin-top: -15px; border-radius: 999px; background: var(--nc, #3fae5a); color: #fff;
   display: flex; align-items: center; justify-content: center; font: 800 .86rem var(--font-display); box-shadow: 0 3px 0 rgb(0 0 0 / .18);
   transition: transform .12s, filter .12s; }
+.sing-ribbon:not(.names) .sing-note span { display: none; } /* the words are what kids sing; do-re-mi only on request */
 .sing-note.past { opacity: .48; }
 .sing-note.on { transform: scale(1.16); filter: brightness(1.15); box-shadow: 0 0 0 3px #fbbf24, 0 4px 10px rgb(0 0 0 / .22); z-index: 2; }
-.sing-rword { position: absolute; bottom: 8px; transform: translateX(-8px); font: 800 1.02rem var(--font-display); color: #4b391e;
+.sing-rword { position: absolute; bottom: 8px; transform: translateX(-8px); font: 800 clamp(1.3rem, 4.6vw, 1.6rem) var(--font-display); color: #4b391e;
   padding: 2px 7px; border-radius: 999px; white-space: nowrap; transition: background .12s, color .12s, transform .12s; }
 .sing-rword.on { background: #fde68a; color: #2b1d07; transform: translateX(-8px) scale(1.12); }
 
@@ -325,7 +326,11 @@ body.bell-game .topbar { display: none; }
   font: 800 .88rem var(--font-body); cursor: pointer; }
 .sing-pill.on { border-color: #d97706; background: #fef3c7; color: #78350f; }
 
-.sing-lyrics { padding: 14px 16px; text-align: center; }
+.sing-lyrics { position: relative; padding: 14px 16px; text-align: center; max-height: 46vh; overflow-y: auto; }
+.sing-vnum { font: 800 .8rem var(--font-body) !important; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 10px 0 2px !important; }
+.sing-verse { transition: opacity .2s; }
+.sing-verse:not(.now) { opacity: .6; }
+.sing-verse:only-child { opacity: 1; }
 .sing-lyrics p { margin: 4px 0; font: 700 clamp(1.05rem, 3.6vw, 1.32rem)/1.65 var(--font-display); }
 .sing-lyrics span { padding: 2px 5px; border-radius: 8px; transition: background .12s, color .12s; }
 .sing-lyrics span.on { background: #fde047; color: #1f1606; }
