@@ -9,6 +9,7 @@
 // verses: the later verses (lines is verse 1), one entry per line of lines: the words as w, or { t } for plain text.
 // langs: the hymn in another language, { cu: { verses: [...] } } with every verse written out the same way.
 // The bells ring verse 1 only; the Songbook sings every verse, in the language picked.
+// songbook: true means the Songbook sings it but the tower's rounds don't ring it (yet).
 import { parseLine } from "./notes.js";
 
 export const HYMNS = [
@@ -128,7 +129,7 @@ export const HYMNS = [
     // Christ Is Risen, the Paschal troparion as sung from the family's church book (read note for note from its page).
     // Words: only "Christ is risen!" where they sit one per note; the choir sings "ah" on the rest.
     id: "christ-risen", title: "Christ Is Risen", tune: "Paschal troparion", credit: "Eastern Catholic chant, as sung from your church's book.",
-    bpm: 96, seasons: ["pascha"], eastern: true,
+    bpm: 96, seasons: ["pascha"], eastern: true, part: "The bells' Christ Is Risen",
     lines: [
       { n: "sol, do mi sol:2", w: "Christ is ri- sen!" },
       { n: "sol mi fa re:2 do:2", w: "Christ _ is ri- sen!" },
@@ -141,12 +142,103 @@ export const HYMNS = [
       { n: "sol:2 sol:2 sol:2 mi:4", w: "Christ is ri- sen!" },
     ],
   },
+  {
+    // The Paschal troparion for the Songbook, whole: the chant read note for note from Bokšay & Malinič, Cerkovnoje
+    // Prostopinije (Uzhhorod, 1906), page 74 (G major, so do is G), with its Church Slavonic words one per note.
+    // English: Isabel F. Hapgood's Service Book (1906), which lights up a line at a time (the chant is set to the Slavonic).
+    id: "christ-risen-1906", title: "Christ Is Risen", tune: "Paschal troparion (Prostopinije)",
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
+    bpm: 92, seasons: ["pascha"], eastern: true, songbook: true,
+    lines: [
+      { n: "sol, do re mi:2 re:2 sol:2 fa:2 fa:2 mi fa mi re", t: "Christ is risen from the dead," },
+      { n: "mi:2 sol sol fa mi re:2", t: "trampling down Death by death," },
+      { n: "mi fa:2 sol sol:.5 fa:.5 mi re:2", t: "and upon those in the tomb" },
+      { n: "sol:2 fa:2 mi mi re:2", t: "bestowing life." },
+    ],
+    langs: {
+      cu: { verses: [[
+        "Chri- stos _ vo- skre- se iz mer- tvych, _ _ _",
+        "smer- ti- ju smerť po- prav,",
+        "i su- ščim vo _ hro- bich",
+        "ži- vot da- ro- vav.",
+      ]] },
+    },
+  },
+  {
+    // VENI EMMANUEL read note for note from the public-domain score on hymnary.org (G major, so do is G).
+    // Words: the four verses as printed in Hymns Ancient and Modern (1874 edition, archive.org), each with its refrain.
+    id: "emmanuel", title: "O Come, O Come, Emmanuel", tune: "VENI EMMANUEL",
+    credit: "Words: John M. Neale, 1851, as in Hymns Ancient and Modern. Tune: French processional, arr. Thomas Helmore, 1856.",
+    bpm: 84, seasons: ["advent"], songbook: true,
+    lines: [
+      { n: "la, do mi mi mi re fa mi re do", w: "O come, O come, Em- man- _ _ u- el," },
+      { n: "re fa do la, do re ti, la, sol, la,:3", w: "And ran- som cap- tive Is- _ _ ra- el;" },
+      { n: "re re la, la, ti, do:2 ti, la, sol,:3", w: "That mourns in lone- ly ex- _ ile here," },
+      { n: "do re mi mi mi re fa mi re do:3", w: "Un- til the Son of God _ _ ap- pear." },
+      { n: "sol sol:3 mi mi:3 mi re fa mi re do", w: "Re- joice! Re- joice! Em- man- _ _ u- el" },
+      { n: "re mi do la, do re ti, la, sol, la,:3", w: "Shall come to Thee, O Is- _ _ ra- el!" },
+    ],
+    verses: [
+      [
+        "O come, Thou Rod of Jes- _ _ se, free",
+        "Thine own from Sa- tan's ty- _ _ ran- ny;",
+        "From depths of hell Thy peo- _ ple save,",
+        "And give them vic- to- ry _ o'er the grave.",
+        "Re- joice! Re- joice! Em- man- _ _ u- el",
+        "Shall come to Thee, O Is- _ _ ra- el!",
+      ],
+      [
+        "O come, Thou Day-- Spring, come _ _ and cheer",
+        "Our spi- rits by Thine Ad- _ _ vent here;",
+        "Dis- perse the gloom- y clouds _ of night,",
+        "And death's dark sha- dows put _ _ to flight.",
+        "Re- joice! Re- joice! Em- man- _ _ u- el",
+        "Shall come to Thee, O Is- _ _ ra- el!",
+      ],
+      [
+        "O come, Thou Key of Da- _ _ vid, come",
+        "And o- pen wide our hea- _ ven- ly home;",
+        "Make safe the way that leads _ on high,",
+        "And close the path to mis- _ _ e- ry.",
+        "Re- joice! Re- joice! Em- man- _ _ u- el",
+        "Shall come to Thee, O Is- _ _ ra- el!",
+      ],
+    ],
+  },
+  {
+    // PASSION CHORALE read note for note from the public-domain score on hymnary.org (no sharps or flats, so do is C;
+    // the tune sits on la). Words: Henry W. Baker's three verses as printed in Hymns Ancient and Modern (1874 edition,
+    // hymn 97, archive.org). Each line of the tune is two lines of the hymn; one syllable in each holds two notes.
+    id: "sacred-head", title: "O Sacred Head Surrounded", tune: "PASSION CHORALE",
+    credit: "Words: Henry W. Baker, 1861. Tune: Hans Leo Hassler, 1601, as harmonized by J. S. Bach.",
+    bpm: 76, seasons: ["lent", "holy-week"], songbook: true,
+    lines: [
+      { n: "mi la sol fa mi re:2 mi ti do' do' ti:.5 la:.5 ti la:3", w: "O sa- cred Head, sur- round- ed By crown of pier- _ cing thorn!" },
+      { n: "mi la sol fa mi re:2 mi ti do' do' ti:.5 la:.5 ti la:3", w: "O bleed- ing Head, so wound- ed, Re- viled, and put _ to scorn!" },
+      { n: "do' ti:.5 la:.5 sol la ti do':2 do' sol la sol fa fa mi:3", w: "Death's pal- _ lid hue comes o'er Thee, The glow of life de- cays," },
+      { n: "do' ti:.5 do':.5 re' do' ti la:2 ti mi fa mi re sol mi:3", w: "Yet an- _ gel-- hosts a- dore Thee, And trem- ble as they gaze." },
+    ],
+    verses: [
+      [
+        "I see Thy strength and vig- our All fad- ing in _ the strife,",
+        "And death with cru- el rig- our Be- reav- ing Thee _ of life;",
+        "O ag- _ o- ny and dy- ing! O love to sin- ners free!",
+        "Je- su, _ all grace sup- ply- ing, O turn Thy Face on me.",
+      ],
+      [
+        "In this Thy bit- ter pas- sion, Good Shep- herd, think _ of me,",
+        "With Thy most sweet com- pas- sion, Un- wor- thy though _ I be;",
+        "Be- neath _ Thy Cross a- bid- ing, For ev- er would I rest;",
+        "In Thy _ dear love con- fid- ing, And with Thy pres- ence blest.",
+      ],
+    ],
+  },
 ];
 
 // Tunes from the plan that wait for a note-for-note check against a printed source before they ring here.
 export const WAITING = [
   "Immaculate Mary (LOURDES HYMN)", "Holy God, We Praise Thy Name (GROSSER GOTT)",
-  "O Come, All Ye Faithful (ADESTE FIDELES)", "O Come, O Come, Emmanuel (VENI EMMANUEL)", "Ut queant laxis (the whole chant)",
+  "O Come, All Ye Faithful (ADESTE FIDELES)", "Ut queant laxis (the whole chant)",
 ];
 
 export const hymnById = (id) => HYMNS.find((h) => h.id === id) ?? null;

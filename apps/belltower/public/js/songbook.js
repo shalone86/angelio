@@ -14,9 +14,11 @@ export const SPEEDS = [
   { id: "normal", label: "🐇 Normal", k: 0.95 },
 ];
 
+/** Words to sing along with: some lines sung one syllable a note, or every line lit up whole (a chant set to its Slavonic). */
+const hasWords = (h) => !!h.lines?.length && (h.lines.some((l) => l.w) || h.lines.every((l) => l.t));
 /** Every hymn that has words kids can sing along with (a short part is left out when the whole hymn is here too). */
-export const singableHymns = () => HYMNS.filter((h) => h.lines?.some((l) => l.w)
-  && !(h.part && HYMNS.some((o) => o !== h && !o.part && o.title === h.title && o.lines?.some((l) => l.w))));
+export const singableHymns = () => HYMNS.filter((h) => hasWords(h)
+  && !(h.part && HYMNS.some((o) => o !== h && !o.part && o.title === h.title && hasWords(o))));
 
 /** Beats of quiet between two verses. */
 export const VERSE_GAP = 2;

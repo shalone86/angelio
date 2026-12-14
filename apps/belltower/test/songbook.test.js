@@ -7,7 +7,7 @@ test("singableHymns includes lyrical hymns and excludes wordless chimes", () => 
   const list = singableHymns();
   assert.ok(list.length >= 6);
   assert.ok(!list.some((h) => h.id === "westminster"), "wordless chime is omitted from Songbook");
-  for (const h of list) assert.ok(h.lines.some((l) => l.w), h.id);
+  for (const h of list) assert.ok(h.lines.some((l) => l.w || l.t), h.id);
 });
 
 test("buildTrack produces monotonic timestamps aligned to words for every hymn", () => {
@@ -39,4 +39,14 @@ test("the Songbook shows the whole hymn, not its short part, and sings every ver
 test("a hymn with no other language sings English, and an unknown language falls back to it", () => {
   const h = singableHymns().find((x) => x.id === "joyful");
   assert.equal(buildTrack(h, 0.78, "cu").events.length, buildTrack(h, 0.78).events.length);
+});
+
+test("Christ Is Risen: the Songbook sings the whole 1906 troparion in English and Slavonic, the bells keep theirs", () => {
+  const ids = singableHymns().map((h) => h.id);
+  assert.ok(ids.includes("christ-risen-1906") && !ids.includes("christ-risen"));
+  const h = singableHymns().find((x) => x.id === "christ-risen-1906");
+  const en = buildTrack(h, 0.78).events.filter((e) => e.isWordStart).map((e) => e.text);
+  assert.deepEqual(en, ["Christ is risen from the dead,", "trampling down Death by death,", "and upon those in the tomb", "bestowing life."]);
+  const cu = buildTrack(h, 0.78, "cu").events.filter((e) => e.isWordStart).map((e) => e.text).join(" ");
+  assert.ok(cu.startsWith("Christos voskrese iz mertvych,"), cu);
 });

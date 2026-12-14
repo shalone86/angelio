@@ -1,11 +1,14 @@
 # Bell Tower Songbook: 24 songs (WIP)
 
-**Status (Dec 14):** he picked all 24 (Eastern ones in Slavonic + 1906 English, no church book photos). Part 1 on a draft PR:
-Songbook sings the words (do-re-mi hidden unless "do re mi" is on), every verse (`verses`), a language switch (`langs`),
-and the whole Holy, Holy, Holy (`holy-full`, NICAEA from hymnary.org's public-domain MusicXML, 4 Heber verses, slurs per verse).
-**Christ Is Risen verses:** its English verses (MCI, Msgr. Ruker + unknown) and the Slavonic verses (Papp 1969) are not public
-domain; the 1926 Basilian *Tserkovni Pisni* has them but isn't online. Asked him. The true troparion (Bokšay p. 74) is PD.
-**Next step:** the 16 new songs, note for note from scans (Bokšay 1906, PD hymnals), each with its verses. Merge only on his yes.
+**Status (Dec 14, 11:45 AM):** part 1 (words first, verses, languages, whole Holy Holy Holy) merged as PR 48, live 11:29 AM.
+Part 2 on a second draft PR, so far: the 1906 Paschal troparion `christ-risen-1906` (Bokšay p. 74 chant, Slavonic one per note,
+Hapgood 1906 English lit a line at a time; the bells keep `christ-risen` as a `part`), `emmanuel` (4 verses), `sacred-head`
+(Baker, 3 verses). Words read from Hymns Ancient and Modern (1874 ed., archive.org `ancienthym00chur`: Emmanuel p. 37,
+Adeste hymn 42 leaf 41, Sacred Head hymn 97 leaf 76). New songs carry `songbook: true` (the Songbook sings them, the rounds don't).
+**Christ Is Risen verses:** the church's English verses (MCI) and Slavonic verses (Papp 1969) aren't public domain; asked him.
+**Won't fit the 7 bells:** Jesus Christ Is Risen Today (EASTER HYMN has F#), At the Cross (Dykes' tune has Eb; Mainz 1661 to check).
+**Next step:** Adeste (underlay from hymnary MusicXML), then Eastern songs from Bokšay (pp. 87, 105, 116, 155–162) with Hapgood
+English (found: Trisagion, Cross, Baptized), then On Jordan's Bank, Come Holy Ghost. Merge only on his yes.
 
 His picks (Dec 14): All year: Holy Holy Holy; Joyful Joyful; Praise God from Whom; Joy to the World; Westminster; Ut queant laxis;
 Lord Have Mercy [en, cu]; Holy God (Trisagion) [en, cu]. Advent: O Come O Come Emmanuel; On Jordan's Bank; Christ Is Born [en, cu].
