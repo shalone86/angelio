@@ -274,6 +274,12 @@ if (typeof fetch !== "undefined" && typeof location !== "undefined" && location.
 }
 /** The people who can read (Mom and Dad, then family and friends who recorded at least one line): [{ id, name, emoji, lines }]. */
 export const familyVoices = () => voicesReady.then(() => voiceList.filter((v) => v.lines > 0 || v.id === "f" || v.id === "m"));
+/** Has someone recorded this exact line (in the chosen voice, else Mom's or Dad's)? */
+export const hasLine = (text) => Boolean(lineClip(text));
+/** A word sounded out part by part: ["ba", "na", "na"] → "ba · na · na". Said with a clear pause between the parts, or
+ * as Mom's or Dad's recording of the whole sound-out when there is one (angelio.org/admin/sounds, "Sound-outs"). */
+export const soundOutLine = (parts) => parts.join(" · ");
+export const SOUND_OUT_GAP = 450;
 /** fn(sound) → URL of a recording of that sound, or null. */
 export function setClips(fn) { clipFor = fn; }
 const MARK = /\{\{([^}]+)\}\}/g;
@@ -297,9 +303,26 @@ function pieces(text) {
     const rec = lineClip(sentence) || lineClip(sentence.replace(/\.$/, "")); // the voice may have added the full stop
     if (rec) out.push({ clip: rec, text: unmark(sentence) }); else out.push(...piecesOf(sentence));
   }
+  while (out.at(-1)?.pause) out.pop(); // no wait after the last word
   return out;
 }
+// A sound-out inside a sentence: lowercase parts (or {{sounds}}) joined by " · ", like "ba · na · na".
+const SOUND_OUT = /(?:\{\{[^}]+\}\}|\p{Ll}[\p{L}']*)(?: · (?:\{\{[^}]+\}\}|\p{Ll}[\p{L}']*))+/gu;
 function piecesOf(text) {
+  const out = [];
+  let last = 0;
+  for (const m of text.matchAll(SOUND_OUT)) {
+    out.push(...markedPieces(text.slice(last, m.index)));
+    last = m.index + m[0].length;
+    const rec = lineClip(unmark(m[0]));
+    if (rec) out.push({ clip: rec, text: unmark(m[0]) });
+    else m[0].split(" · ").forEach((part, i) => { if (i) out.push({ pause: SOUND_OUT_GAP }); out.push(...markedPieces(part)); });
+    out.push({ pause: SOUND_OUT_GAP }); // a breath before the rest of the sentence
+  }
+  out.push(...markedPieces(text.slice(last)));
+  return out;
+}
+function markedPieces(text) {
   const out = [];
   let buf = "", last = 0;
   const flush = () => {
@@ -325,11 +348,12 @@ async function playPieces(text, rate, id, server) {
   const whole = player && (lineClip(text) || lineClip(text.replace(/\.$/, ""))); // the whole thing, recorded in one go
   if (whole) { try { await playThrough(whole, rate); return; } catch { /* fall back to the pieces */ } }
   const voice = settings().voice;
-  const urls = list.map((p) => (p.clip || !server ? null : serverUrl(p.text, voice)));
+  const urls = list.map((p) => (p.clip || p.pause || !server ? null : serverUrl(p.text, voice)));
   urls.forEach((u) => u?.catch(() => {}));
   for (let i = 0; i < list.length; i++) {
     if (id !== playId) return;
     const p = list[i];
+    if (p.pause) { await sleep(p.pause); continue; }
     if (p.clip && player) {
       try { await playThrough(p.clip, rate); continue; } catch { if (server) urls[i] = serverUrl(p.text, voice); }
     }
@@ -433,3 +457,5 @@ async function speakNow(raw, { force = false, rate: speed = 1 } = {}) {
 }
 
 if (typeof speechSynthesis !== "undefined") speechSynthesis.getVoices();
+/** How a line is split for the voice: [{ text } | { clip } | { pause }]. For tests. */
+export const speechPieces = (text) => pieces(text);

@@ -5,7 +5,7 @@ import { jingleOnce } from "./kit/jingle.js";
 S.init("letters:v1", {});
 
 import { createRouter } from "./kit/router.js";
-import { speak, stop, unmark, preloadSounds, setVoiceGrade } from "./kit/tts.js";
+import { speak, stop, unmark, preloadSounds, hasLine, soundOutLine, SOUND_OUT_GAP, setVoiceGrade } from "./kit/tts.js";
 import { addSoundVoiceSetting, voicePickerHtml, wireVoicePicker } from "./clips.js";
 import { sfx } from "./kit/sound.js";
 import * as FX from "./kit/fx.js";
@@ -16,7 +16,7 @@ import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrown
 import { GRADES, STAGES, stageById, PER_STAGE, makeStage, LETTERS, soundSay, starsFor, rebuildStages } from "./reading.js";
 import { LESSONS, buildPatternLessons } from "./lessons.js";
 import { applyPatterns, onFresh } from "./content.js";
-import { patternById, chunks, focusIndexes, patternWord } from "./phonics.js";
+import { patternById, chunks, focusIndexes, patternWord, writtenParts } from "./phonics.js";
 import { snd } from "./letter-sounds.js";
 
 import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
@@ -158,13 +158,13 @@ function hintFor(q) {
     case "letters-picture": return `Say each picture slowly. Which one ${q.ends ? "ends" : "starts"} with ${snd(LETTERS[q.letter].sound)}?`;
     case "first": return `Say it slowly: ${q.word}. What's the very first sound?`;
     case "rhyme": return `Rhyming words sound the same at the end. ${q.word}… listen to the end of each one.`;
-    case "beats": return `Say it slowly and clap: ${q.parts.join("… ")}.`;
+    case "beats": return `Say it slowly and clap: ${q.parts.join(" · ")}.`;
     case "case": return `Little ${q.letter} is the small shape of big ${q.big}. Trace them in the air!`;
-    case "build-chunks": return `Say it slowly: ${q.chunks.filter((c) => !c.silent).map((c) => snd(c.s)).join("… ")}. Find each chunk in order.`;
+    case "build-chunks": return `Say it slowly: ${q.chunks.filter((c) => !c.silent).map((c) => snd(c.s)).join(patternById(q.pattern)?.syllables ? " · " : "… ")}. Find each chunk in order.`;
     case "pick-sentence": return "Read each sentence, then look at the picture. Which one tells about it?";
     case "blend": return "Tap each letter to hear its sound, then press Blend and listen.";
     case "build": return `Say it slowly: ${q.letters.map((l) => snd(LETTERS[l].sound)).join("… ")}. One letter for each sound.`;
-    case "sound-out": return `Tap each chunk and say its sound: ${q.chunks.filter((c) => !c.silent).map((c) => snd(c.s)).join("… ")}. Now say them faster!`;
+    case "sound-out": return `Tap each chunk and say its sound: ${q.chunks.filter((c) => !c.silent).map((c) => snd(c.s)).join(patternById(q.pattern)?.syllables ? " · " : "… ")}. Now say them faster!`;
     case "sight": return `This word is “${q.word}”, like in ${q.phrase}. Hear it again, then find it.`;
     case "find-word": return `Listen again: ${q.word}. Look at each word and sound it out, chunk by chunk.`;
     case "read-sentence": return "Tap any word you're not sure about to hear it. Then read the whole sentence again.";
@@ -237,14 +237,18 @@ async function sayInOrder(tiles, sounds, gap = 450) {
     if (run === sayRun) await sleep(gap);
   }
 }
-/** Big words: say it at normal speed, then slowly while the chunks light up. */
-async function wholeThenSlow(tiles, word) {
+/** Big words: the whole word, then chunk by chunk with a clear pause, each chunk lighting up (a chunk's recorded
+ * sound when there is one). Mom's or Dad's recording of the whole sound-out (angelio.org/admin/sounds, Sound-outs) wins. */
+async function wholeThenSlow(tiles, q) {
   const run = ++sayRun;
-  await speak(word, { force: true });
+  await speak(q.word, { force: true });
   if (run !== sayRun) return;
-  await sleep(400);
+  await sleep(500);
+  if (run !== sayRun) return;
+  const line = soundOutLine(writtenParts(q.chunks));
+  if (!hasLine(line)) return sayInOrder(tiles, q.chunks.map((c) => c.s), SOUND_OUT_GAP);
   tiles.forEach((t) => t.classList.add("blending"));
-  await speak(word, { force: true, rate: 0.6 });
+  await speak(line, { force: true });
   tiles.forEach((t) => t.classList.remove("blending"));
 }
 
@@ -274,7 +278,7 @@ const ASK = {
     });
     const pat = patternById(q.pattern);
     ctx.board.querySelector(".blend-btn").onclick = () => pat.syllables
-      ? wholeThenSlow(tiles, q.word) // big words: the whole word, then slowly, chunks lighting up
+      ? wholeThenSlow(tiles, q) // big words: the whole word, then slowly, chunks lighting up
       : sayInOrder(tiles, q.chunks.map((c) => c.s)); // the sounds, not the word: blending is the child's job
     await choose(ctx, q, q.choices.map(pictureOnly).join(""), { onWrong: (v) => `That's ${v}. Tap the chunks and sound it out again.` });
   },
@@ -390,11 +394,11 @@ const ASK = {
     await new Promise((resolve) => {
       ctx.dock.querySelector("[data-check]").onclick = () => {
         if (!ctx.alive()) return;
-        if (taps === q.answer) { sfx.right(); FX.confetti(18); const p = praise(); ctx.tell(p, `${p} ${q.word} has ${q.answer} beat${q.answer > 1 ? "s" : ""}: ${q.parts.join("… ")}.`); resolve(); return; }
+        if (taps === q.answer) { sfx.right(); FX.confetti(18); const p = praise(); ctx.tell(p, `${p} ${q.word} has ${q.answer} beat${q.answer > 1 ? "s" : ""}: ${q.parts.join(" · ")}.`); resolve(); return; }
         ctx.miss(); tries++; sfx.oops(); FX.shake(row);
-        if (tries < 2) { const t = tryAgain(); ctx.tell(t, `${t} Say it slowly and clap: ${q.parts.join("… ")}.`); taps = 0; paint(); return; }
+        if (tries < 2) { const t = tryAgain(); ctx.tell(t, `${t} Say it slowly and clap: ${q.parts.join(" · ")}.`); taps = 0; paint(); return; }
         taps = q.answer; paint();
-        ctx.tell("Here's the answer.", `${q.word} has ${q.answer} beat${q.answer > 1 ? "s" : ""}: ${q.parts.join("… ")}.`);
+        ctx.tell("Here's the answer.", `${q.word} has ${q.answer} beat${q.answer > 1 ? "s" : ""}: ${q.parts.join(" · ")}.`);
         setTimeout(resolve, 1300);
       };
     });

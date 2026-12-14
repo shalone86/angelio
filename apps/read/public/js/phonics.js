@@ -31,6 +31,19 @@ export function chunks(spec, syllables = false) {
     return { t, s };
   });
 }
+/** A word's parts as written, for its sound-out line (rab · bit): a quiet letter joins the next part, or the last one
+ * at the end (mus · cle, au · tumn). Takes chunks(spec, …) or a spec. */
+export function writtenParts(ch) {
+  if (typeof ch === "string") ch = chunks(ch, true);
+  const out = [];
+  let quiet = "";
+  for (const c of ch) {
+    if (c.silent) { quiet += c.t; continue; }
+    out.push(quiet + c.t); quiet = "";
+  }
+  if (quiet) { if (out.length) out[out.length - 1] += quiet; else out.push(quiet); }
+  return out;
+}
 export const wordOf = (spec) => spec.split("|").map((p) => p.split(":")[0]).join("");
 
 // Each pattern: grade (2 = K, 3 = 1st, 4 = 2nd, 5 = 3rd, 6 = 4th, 7 = 5th) and level (1 or 2), the chunks it teaches,

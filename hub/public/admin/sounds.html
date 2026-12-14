@@ -64,17 +64,23 @@
       </div>
       <p class="muted">Each of you records the whole list. In the apps, grown-ups pick Mom's or Dad's voice (⚙️); a sound
         only one of you recorded uses that one, and the robot says the rest.</p>
-      <p class="tip"><b>Say only the big sound</b> (for <b>sss</b>, just “sssss”), not the example words under it: those only show which sound is meant, and the games add “like sun” themselves.<br>Tips: a quiet room, phone about a hand away. Press <b>⏺</b>, say just the sound, short and clear
+      <p class="tip" id="soundsTip"><b>Say only the big sound</b> (for <b>sss</b>, just “sssss”), not the example words under it: those only show which sound is meant, and the games add “like sun” themselves.<br>Tips: a quiet room, phone about a hand away. Press <b>⏺</b>, say just the sound, short and clear
         (for <b>t</b> a quick "t" with only a whisper of air, not "tuh-uh"), then it stops by itself. Silence before and after
         is trimmed for you, and the volume is evened out. Not happy? Record it again.</p>
       <div class="who" id="kinds">
         <button data-kind="sounds">🔤 Sounds <span class="muted">(Letter Lane, Read Aloud)</span></button>
         <button data-kind="lines">💬 Lines <span class="muted">(every game)</span></button>
+        <button data-kind="soundouts">🐢 Sound-outs <span class="muted">(syllables)</span></button>
       </div>
       <p class="tip" id="linesTip" hidden><b>Lines</b> are the sentences the games say: the "How it works" cards, "Great job!", "Try again!" and the
         finish screen. Read each one like you're talking to your child, at an easy pace. Where a word is <b class="mk">in color</b>, say that
         <b>sound</b> (just the sound, like in the Sounds list). Press <b>⏺ Record</b>, read it, then <b>⏹ Stop</b>. A little each day adds up:
         every line you record plays in your voice right away, and the rest stay with the robot.</p>
+      <p class="tip" id="soundoutsTip" hidden><b>Sound-outs</b> are big words said one part at a time: Clap the Beats
+        (ba · na · na) and <b>🐢 Hear it slowly</b> in Letter Lane and Read Aloud. Say the word <b>slowly, one part at a time, with a clear
+        break at each dot</b>, like you're clapping it: “ba … na … na”. Where a part is said differently than it's spelled, the gray
+        <i>sounds like</i> shows how (ti · ger sounds like tie · gur). It stops by itself after 6 seconds, or press <b>⏹ Stop</b>. A word
+        nobody recorded is said part by part by the robot, with a pause between the parts. Each tab is one short sitting.</p>
       <p class="muted" id="count"></p>
       <div class="tabs" id="tabs"></div>
       <p class="err" id="err" hidden></p>
@@ -89,8 +95,14 @@
   let clips = { f: {}, m: {} };
   let who = (() => { try { return localStorage.getItem("angelio:recorder-who") === "m" ? "m" : "f"; } catch { return "f"; } })();
   let soundGroups = [], lineGroups = [];
-  let kind = (() => { try { return localStorage.getItem("angelio:recorder-kind") === "lines" ? "lines" : "sounds"; } catch { return "sounds"; } })();
-  const tabOf = { sounds: 0, lines: 0 };
+  const KINDS = ["sounds", "lines", "soundouts"];
+  let kind = (() => {
+    const asked = new URLSearchParams(location.search).get("kind"); // the Studio's "Record voices" link opens Sound-outs
+    if (KINDS.includes(asked)) return asked;
+    try { const k = localStorage.getItem("angelio:recorder-kind"); return KINDS.includes(k) ? k : "sounds"; } catch { return "sounds"; }
+  })();
+  let soundOutGroups = [];
+  const tabOf = { sounds: 0, lines: 0, soundouts: 0 };
   const keyOf = (x) => x.id ?? x.sound;
   const player = new Audio();
 
@@ -134,6 +146,36 @@
     const { lineId } = await import("/letters/js/kit/tts.js"); // the same id the games look up
     const j = await (await fetch("/admin/lines.json", { cache: "no-cache" })).json();
     return j.groups.map((g) => ({ name: g.name, items: g.lines.map((l) => ({ id: lineId(l.text), text: l.text, where: l.where })) }));
+  }
+
+  // ── words sounded out part by part (ba · na · na): Clap the Beats and "Hear it slowly" on big words ──
+  // A recording is a line (its id is lineId of the sound-out), so the games find it the way they find any line (kit/tts.js).
+  async function soundOutList() {
+    const { lineId, soundOutLine } = await import("/letters/js/kit/tts.js");
+    await import("/letters/js/content.js"); // the lessons saved in the Studio
+    const { PATTERNS, chunks, wordOf, writtenParts } = await import("/letters/js/phonics.js");
+    const { BEATS } = await import("/letters/js/reading.js");
+    const seen = new Set(), groups = [];
+    const item = (word, parts, says, where) => {
+      const text = soundOutLine(parts);
+      if (parts.length < 2 || seen.has(text)) return null;
+      seen.add(text);
+      return { id: lineId(text), text, word, says: says && soundOutLine(says) !== text ? soundOutLine(says) : "", where };
+    };
+    groups.push({ name: "Clap the Beats", items: BEATS.map(([w, , parts]) => item(w, parts, null, "Letter Lane, PreK: Clap the Beats")).filter(Boolean) });
+    const gradeName = { 1: "PreK", 2: "Kindergarten", 3: "1st grade", 4: "2nd grade", 5: "3rd grade", 6: "4th grade", 7: "5th grade" };
+    for (const g of [...new Set(PATTERNS.filter((p) => p.syllables && !p.hidden).map((p) => p.grade))].sort((a, b) => a - b)) {
+      const items = [];
+      for (const p of PATTERNS.filter((x) => x.syllables && !x.hidden && x.grade === g)) {
+        for (const [spec] of p.pictures) { // "Hear it slowly" is on the sound-it-out pictures
+          const ch = chunks(spec, true);
+          const it = item(wordOf(spec), writtenParts(ch), ch.filter((c) => !c.silent).map((c) => c.s), `${gradeName[g]}: ${p.title}`);
+          if (it) items.push(it);
+        }
+      }
+      if (items.length) groups.push({ name: `Big words, ${gradeName[g]}`, items });
+    }
+    return groups;
   }
 
   // ── recording → trimmed, evened-out 24 kHz WAV ──
@@ -197,18 +239,29 @@
 
   const lineHtml = (t) => esc(t).replace(/\{\{([^}]+)\}\}/g, '<b class="mk">$1</b>');
   function render() {
-    const groups = kind === "lines" ? lineGroups : soundGroups, tab = Math.min(tabOf[kind], Math.max(0, groups.length - 1));
+    const groups = kind === "lines" ? lineGroups : kind === "soundouts" ? soundOutGroups : soundGroups, tab = Math.min(tabOf[kind], Math.max(0, groups.length - 1));
     const all = groups.flatMap((g) => g.items);
     const has = (x) => mine()[keyOf(x)] != null;
-    const what = kind === "lines" ? "lines" : "sounds";
+    const what = kind === "lines" ? "lines" : kind === "soundouts" ? "sound-outs" : "sounds";
     document.querySelectorAll("[data-who]").forEach((b) => b.classList.toggle("on", b.dataset.who === who));
     document.querySelectorAll("[data-kind]").forEach((b) => b.classList.toggle("on", b.dataset.kind === kind));
     $("#linesTip").hidden = kind !== "lines";
-    document.querySelector(".tip:not(#linesTip)").hidden = kind === "lines";
+    $("#soundoutsTip").hidden = kind !== "soundouts";
+    $("#soundsTip").hidden = kind !== "sounds";
     document.querySelectorAll("[data-n]").forEach((n) => { n.textContent = `${all.filter((x) => clips[n.dataset.n]?.[keyOf(x)] != null).length}/${all.length}`; });
     $("#count").textContent = `${who === "m" ? "Dad" : "Mom"}: ${all.filter(has).length} of ${all.length} ${what} recorded.`;
     $("#tabs").innerHTML = groups.map((g, i) => `<button class="${i === tab ? "on" : ""}" data-tab="${i}">${esc(g.name)} (${g.items.filter(has).length}/${g.items.length})</button>`).join("");
-    $("#list").innerHTML = (groups[tab]?.items ?? []).map((x) => kind === "lines" ? `
+    $("#list").innerHTML = (groups[tab]?.items ?? []).map((x) => kind === "soundouts" ? `
+      <div class="snd">
+        <div><div class="name">${esc(x.text)} ${has(x) ? '<span class="ok">✓ done</span>' : ""}</div>
+          <div class="muted"><b>${esc(x.word)}</b>${x.says ? ` · <i>sounds like</i> ${esc(x.says)}` : ""} · ${esc(x.where)}</div></div>
+        <div class="btns">
+          <button class="ghost" data-robot="${esc(x.word)}" title="The word, said by the robot">🤖</button>
+          <button class="rec" data-rec="${esc(x.id)}" data-ms="6000">⏺ Record</button>
+          <button class="ghost" data-mine="${esc(x.id)}" ${has(x) ? "" : "disabled"}>▶ Yours</button>
+          <button class="ghost" data-del="${esc(x.id)}" ${has(x) ? "" : "disabled"} title="Delete (go back to the robot)">🗑</button>
+        </div>
+      </div>` : kind === "lines" ? `
       <div class="snd">
         <div><div class="line">${lineHtml(x.text)} ${has(x) ? '<span class="ok">✓</span>' : ""}</div><div class="muted">${esc(x.where)}</div></div>
         <div class="btns">
@@ -240,7 +293,7 @@
       if (b.classList.contains("on")) return b._stop?.();
       $("#err").hidden = true;
       try {
-        const r = await record(b.dataset.long ? 30000 : 2200); // a line: up to 30 seconds, press Stop
+        const r = await record(b.dataset.long ? 30000 : +b.dataset.ms || 2200); // a line: up to 30 seconds, press Stop
         b.classList.add("on"); b.textContent = "⏹ Stop"; b._stop = r.stop;
         const wav = await toWav(await r.done);
         b.textContent = "Saving…";
@@ -268,7 +321,7 @@
   async function open() {
     await call("/api/admin/codes"); // checks the key
     $("#login").hidden = true; $("#panel").hidden = false;
-    [soundGroups, lineGroups] = await Promise.all([soundList(), lineList(), loadClips()]);
+    [soundGroups, lineGroups, soundOutGroups] = await Promise.all([soundList(), lineList(), soundOutList(), loadClips()]);
     render();
   }
   $("#login-form").onsubmit = async (e) => {
