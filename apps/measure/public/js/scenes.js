@@ -9,7 +9,7 @@
 //          | { pct: [fx, fy] }        a fraction of the demo stage
 //          | { fn: (state) => target } follows something that moves
 // Order inside an act: the finger glides, taps, `set` happens (at the tap), `to` tweens, then `then`.
-import { LEVELS, makeLevel, formatTime, formatMoney, plural, unitWord, sayAmount } from "./measure.js";
+import { LEVELS, makeLevel, formatTime, formatMoney, plural, unitWord, sayAmount, clockButtons } from "./measure.js";
 import {
   numberLineSvg, numberLineGeom, unitPicSvg, fracLabel, compareLengthSvg, COMPARE_GEOM, rulerSvg, rulerGeom, clockSvg, clockPoint, CLOCK, coinSvg, moneyTraySvg,
   trayGeom, trayItems, drawCurrencyShape, MONEY_META, scaleSvg, pitcherSvg, pitcherY, PITCHER, chartSvg, lineplotGeom,
@@ -89,6 +89,8 @@ export const plainTarget = (t, st) => (t && typeof t.fn === "function" ? t.fn(st
 export const SCENE_TITLES = {
   "align-ruler": "Measuring with a ruler",
   "set-clock": "Setting a clock",
+  "set-clock-hour": "Moving the hour hand",
+  "set-clock-minute": "Moving the minute hand",
   "build-money": "Making money amounts",
   "pour-jug": "Pouring a pitcher",
   "plot-x": "Plotting on a line plot",
@@ -100,6 +102,8 @@ export const SCENE_TITLES = {
   scale: "Which is heavier?",
   "scale-balance": "A level scale",
   clock: "Reading a clock",
+  "clock-hour": "What hour is it?",
+  "clock-minute": "How many minutes?",
   "clock-ampm": "a.m. or p.m.?",
   "clock-elapsed": "How much time goes by?",
   "money-count": "Counting coins",
@@ -119,7 +123,7 @@ export const SCENE_TITLES = {
 
 /** One short word for each scene, for the small pills on a phone ("1 · Heavier"). */
 export const SCENE_SHORT = {
-  "align-ruler": "Ruler", "set-clock": "Set clock", "build-money": "Money", "pour-jug": "Pour", "plot-x": "Plot",
+  "align-ruler": "Ruler", "set-clock": "Set clock", "set-clock-hour": "Hour hand", "set-clock-minute": "Minute hand", "clock-hour": "Hour", "clock-minute": "Minutes", "build-money": "Money", "pour-jug": "Pour", "plot-x": "Plot",
   "intro-find": "Find", "intro-name": "Name", compare: "Longer", "compare-diff": "How much", towers: "Taller",
   scale: "Heavier", "scale-balance": "Balance", clock: "Clock", "clock-ampm": "a.m./p.m.", "clock-elapsed": "Elapsed",
   "money-count": "Coins", calendar: "Calendar", "calendar-count": "Days", tally: "Tally", picture: "Picture",
@@ -129,13 +133,15 @@ export const SCENE_SHORT = {
 /** The kind of animated example a question needs (one per question MODE, split by what the art shows). */
 export function sceneKey(q) {
   switch (q.type) {
-    case "align-ruler": case "set-clock": case "build-money": case "pour-jug": case "plot-x": return q.type;
+    case "set-clock": return q.onlyHand ? `set-clock-${q.onlyHand}` : "set-clock";
+    case "align-ruler": case "build-money": case "pour-jug": case "plot-x": return q.type;
     case "intro-match": return q.askType === "visual" ? "intro-find" : "intro-name";
     default: break;
   }
   if (q.comparePair) return q.comparePair.vertical ? "towers" : (/^\d/.test(q.answer) ? "compare-diff" : "compare");
   if (q.scale) return q.scale.tilt === 0 ? "scale-balance" : "scale";
   if (q.elapsed) return "clock-elapsed";
+  if (q.clock && q.ask) return `clock-${q.ask}`;
   if (q.clock && !q.text) return /a\.m\.|p\.m\./.test(q.prompt) ? "clock-ampm" : "clock";
   if (q.clock) return "clock-elapsed";
   if (q.moneyTray) return "money-count";
@@ -251,7 +257,12 @@ function setClock(q, level) {
   const start = totalOf(q.startHour, q.startMinute), target = totalOf(q.targetHour, q.targetMinute);
   let d = (((target - start) % 720) + 720) % 720;
   if (d > 360) d -= 720;
-  const btns = step >= 30 ? [-60, -30, 30, 60] : [-60, -step, step, 60];
+  const only = q.onlyHand || null;
+  if (only === "minute") { // the long hand stays inside the hour, so go the short way round within it
+    d = (q.targetMinute - q.startMinute);
+  }
+  const btns = clockButtons(step, only);
+  const fade = only === "hour" ? "minute" : only === "minute" ? "hour" : null;
   const label = (b) => (Math.abs(b) === 60 ? `${b < 0 ? "−" : "+"}1 hr` : `${b < 0 ? "−" : "+"}${Math.abs(b)}m`);
   // plan the taps: whole hours first, then the small steps
   const plan = [];
@@ -266,13 +277,19 @@ function setClock(q, level) {
     cum += b;
     return { finger: { el: `[data-delta="${b}"]` }, tap: true, to: { m: cum }, ms: list.length > 6 ? 500 : 800, travel: 600 };
   });
-  const steps = [{
+  const steps = [only === "hour" ? {
+    caption: `We only move the short red hour hand. It points to ${q.startHour}. We need it on ${q.targetHour}.`,
+    acts: [{ finger: { fn: (st) => hourTip(st.m) } }],
+  } : only === "minute" ? {
+    caption: `We only move the long blue minute hand. The short red hand stays where it is.`,
+    acts: [{ finger: { fn: (st) => minuteTip(st.m) } }],
+  } : {
     caption: `The clock shows ${startStr}. We need ${targetStr}. The short red hand is the hour. The long blue hand is the minutes.`,
     acts: [{ finger: { fn: (st) => hourTip(st.m) } }, { finger: { fn: (st) => minuteTip(st.m) }, travel: 1500 }],
   }];
   if (hours.length) {
     steps.push({
-      caption: `First the hours. Tap ${label(hours[0])} ${hours.length > 1 ? `${hours.length} times` : "once"} to move the red hour hand to ${q.targetHour}.`,
+      caption: `${only ? "" : "First the hours. "}Tap ${label(hours[0])} ${hours.length > 1 ? `${hours.length} times` : "once"} to move the red hour hand to ${q.targetHour}.`,
       acts: tapActs(hours),
     });
   }
@@ -285,7 +302,9 @@ function setClock(q, level) {
     });
   }
   steps.push({
-    caption: `Now the clock shows ${targetStr}. Tap Check Clock!`,
+    caption: only === "hour" ? `Now the short red hand is on ${q.targetHour}. Tap Check Clock!`
+      : only === "minute" ? `Now the long blue hand is in the right spot. Tap Check Clock!`
+      : `Now the clock shows ${targetStr}. Tap Check Clock!`,
     acts: [{ finger: { el: "[data-check]" }, tap: true, set: { chk: 1 } }],
   });
   return {
@@ -293,7 +312,7 @@ function setClock(q, level) {
     state0: { m: start, chk: 0 },
     render: (st) => {
       const { hour, minute } = clockParts(st.m);
-      return clockSvg({ hour, minute, showMinuteRing: ring, size: 270 });
+      return clockSvg({ hour, minute, showMinuteRing: ring, size: 270, fade });
     },
     hud: (st) => {
       const { hour, minute } = clockParts(Math.round(st.m));
@@ -596,6 +615,56 @@ function clockRead(q, level) {
         acts: [{ finger: { fn: (st) => minuteTip(st.m) }, travel: 700, to: { m: base + m }, ms: 700 + (m / 5) * 330 }],
       },
       pickStep(q, `So the time is ${q.answer}. ${q.why}`),
+    ],
+  };
+}
+// One-hand reading (grades K–2): look at just the hand the question asks about.
+function clockHour(q, level) {
+  const { hour: h, minute: m } = q.clock;
+  const t = totalOf(h, m);
+  const ring = level.grade >= 2;
+  return {
+    key: "clock-hour", prompt: q.prompt,
+    state0: { m: t, pick: 0 },
+    render: () => clockSvg({ hour: h, minute: m, showMinuteRing: ring, size: 280, fade: "minute" }),
+    hud: (st) => chips(q, st),
+    steps: [
+      { caption: "The hour is the short red hand. Look only at that hand.", acts: [{ finger: { fn: (st) => hourTip(st.m) } }, { wait: 800 }] },
+      { caption: `It points ${m === 0 ? "right at" : "just past"} ${h}, so the hour is ${h}.`, acts: [{ finger: { fn: (st) => hourTip(st.m) } }, { wait: 900 }] },
+      pickStep(q, `Tap ${q.answer}. ${q.why}`),
+    ],
+  };
+}
+function clockMinute(q, level) {
+  const { hour: h, minute: m } = q.clock;
+  const base = h * 60;
+  const ring = level.grade >= 2;
+  const render = (st) => { const p = clockParts(st.m); return clockSvg({ hour: p.hour, minute: p.minute, showMinuteRing: ring, size: 280, fade: "hour" }); };
+  if (level.grade < 2) {
+    return {
+      key: "clock-minute", prompt: q.prompt,
+      state0: { m: base + m, pick: 0 },
+      render,
+      hud: (st) => chips(q, st),
+      steps: [
+        { caption: "The minutes are the long blue hand. Look only at that hand.", acts: [{ finger: { fn: (st) => minuteTip(st.m) } }, { wait: 800 }] },
+        { caption: m === 0 ? "It points straight up at 12. That means o'clock." : "It points straight down at 6. That means half past.", acts: [{ finger: { fn: (st) => minuteTip(st.m) } }, { wait: 900 }] },
+        pickStep(q, `Tap ${q.answer}. ${q.why}`),
+      ],
+    };
+  }
+  return {
+    key: "clock-minute", prompt: q.prompt,
+    state0: { m: base, pick: 0 },
+    render,
+    hud: (st) => `<div class="demo-row"><span class="demo-readout">Minutes: <b>${Math.floor(((st.m - base) % 60) / 5 + 1e-6) * 5}</b></span></div>${chips(q, st)}`,
+    steps: [
+      { caption: "The minutes are the long blue hand. Look only at that hand.", acts: [{ finger: { fn: (st) => minuteTip(st.m) } }, { wait: 800 }] },
+      {
+        caption: `Count by fives around the clock. ${q.hint}`,
+        acts: [{ finger: { fn: (st) => minuteTip(st.m) }, travel: 700, to: { m: base + m }, ms: 700 + (m / 5) * 330 }],
+      },
+      pickStep(q, `Tap ${q.answer}. ${q.why}`),
     ],
   };
 }
@@ -935,7 +1004,9 @@ function numLineScene(q) {
 export function buildScene(key, q, level) {
   switch (key) {
     case "align-ruler": return alignRuler(q);
-    case "set-clock": return setClock(q, level);
+    case "set-clock": case "set-clock-hour": case "set-clock-minute": return setClock(q, level);
+    case "clock-hour": return clockHour(q, level);
+    case "clock-minute": return clockMinute(q, level);
     case "build-money": return buildMoney(q);
     case "pour-jug": return pourJug(q);
     case "plot-x": return plotX(q);
