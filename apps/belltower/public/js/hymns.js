@@ -252,6 +252,53 @@ export const HYMNS = [
     ],
   },
   {
+    // CONDITOR ALME (plainsong, Mode iv) read note for note from The English Hymnal (1906, hymn 1, archive.org): the
+    // square notes run from C to A with no B, so do is C and the chant ends on mi. Plainsong has no beat, so each note
+    // gets one beat here and each line's last note two, for a breath. Words: the six verses as printed there
+    // ("medicine" sung in two syllables); the Amen is left out.
+    id: "creator-stars", title: "Creator of the Stars of Night", tune: "CONDITOR ALME",
+    credit: "Words: Latin, 7th century, tr. John M. Neale, as in The English Hymnal, 1906. Tune: plainsong, Mode 4.",
+    bpm: 88, seasons: ["advent"], songbook: true,
+    lines: [
+      { n: "mi do mi sol la la fa sol:2", w: "Cre- a- tor of the stars of night," },
+      { n: "sol la fa sol fa mi re mi:2", w: "Thy peo- ple's ev- er- last- ing light," },
+      { n: "sol fa re mi fa mi re do:2", w: "Je- su, Re- deem- er, save us all," },
+      { n: "do mi fa sol fa mi re mi:2", w: "And hear thy ser- vants when they call." },
+    ],
+    verses: [
+      [
+        "Thou, griev- ing that the an- cient curse",
+        "Should doom to death a u- ni- verse,",
+        "Hast found the med- icine, full of grace,",
+        "To save and heal a ru- ined race.",
+      ],
+      [
+        "Thou cam'st, the Bride- groom of the bride,",
+        "As drew the world to eve- ning-- tide;",
+        "Pro- ceed- ing from a vir- gin shrine,",
+        "The spot- less Vic- tim all di- vine:",
+      ],
+      [
+        "At whose dread name, ma- jes- tic now,",
+        "All knees must bend, all hearts must bow;",
+        "And things ce- les- tial thee shall own,",
+        "And things ter- res- trial, Lord a- lone.",
+      ],
+      [
+        "O thou whose com- ing is with dread",
+        "To judge and doom the quick and dead,",
+        "Pre- serve us, while we dwell be- low,",
+        "From ev- ery in- sult of the foe.",
+      ],
+      [
+        "To God the Fa- ther, God the Son,",
+        "And God the Spi- rit, Three in One,",
+        "Laud, hon- our, might, and glo- ry be",
+        "From age to age e- ter- nal- ly.",
+      ],
+    ],
+  },
+  {
     // ADESTE FIDELES read note for note from the public-domain score on hymnary.org (G major, so do is G), verse 1 set
     // syllable for syllable as the score sets it. Words: Hymns Ancient and Modern (1874 edition, hymn 42, archive.org).
     // Verses 2 to 4 don't have verse 1's syllables, so their lines light up whole; every refrain is sung note for note.
@@ -283,6 +330,55 @@ export const HYMNS = [
         { t: "Yea, Lord, we greet Thee," }, { t: "Born this happy morning;" }, { t: "Jesu, to Thee be glory given;" },
         { t: "Word of the Father," }, { t: "Now in flesh appearing;" },
         "O come, let us a- dore Him,", "O come, let us a- dore Him,", "O come, let us a- dore Him, _ Christ _ the Lord.",
+      ],
+    ],
+  },
+  {
+    // GLORIA ("Old French Melody") read note for note from St. Basil's Hymnal (1918 edition, hymn 154, page 180,
+    // archive.org), F major, so do is F, with no sharps or flats outside the key. The Gloria is sung twice, the second
+    // time ending on do. Words: the four verses as printed there; verses 3 and 4 are printed as words only, so they go
+    // to the notes the way verses 1 and 2 do ("Bethlehem" and "The Infant Christ" take the tune's two extra notes).
+    id: "angels-heard", title: "Angels We Have Heard on High", tune: "GLORIA",
+    credit: "Words: French carol, tr. Bishop James Chadwick, as in St. Basil's Hymnal, 1918. Tune: old French melody.",
+    bpm: 92, seasons: ["christmas"], songbook: true,
+    lines: [
+      { n: "mi mi mi mi:.5 sol:.5 sol fa mi do:.5 -:.5", w: "An- gels we have _ heard on high, _ _" },
+      { n: "mi mi:.5 re:.5 mi mi:.5 sol:.5 sol:1.5 fa:.5 mi -", w: "Sweet- ly _ sing- ing _ o'er the plains, _" },
+      { n: "mi mi mi mi:.5 sol:.5 sol:1.5 fa:.5 mi do:.5 -:.5", w: "And the moun- tains _ in re- ply _ _" },
+      { n: "mi mi:.5 re:.5 mi mi:.5 sol:.5 sol:1.5 fa:.5 mi -", w: "Ech- o _ back their _ joy- ous strains. _" },
+      {
+        n: "sol:2 la:.5 sol:.5 fa:.5 mi:.5 fa:2 sol:.5 fa:.5 mi:.5 re:.5 mi:2 fa:.5 mi:.5 re:.5 do:.5 re:1.5 sol,:.5 sol,:2 do re mi fa mi:2 re -",
+        w: "Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a in ex- cel- sis De- o _",
+      },
+      {
+        n: "sol:2 la:.5 sol:.5 fa:.5 mi:.5 fa:2 sol:.5 fa:.5 mi:.5 re:.5 mi:2 fa:.5 mi:.5 re:.5 do:.5 re:1.5 sol,:.5 sol,:2 do re mi fa mi:2 re:2 do:2 -:2",
+        w: "Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a in ex- cel- sis De- _ o. _",
+      },
+    ],
+    verses: [
+      [
+        "Shep- herds, why this _ ju- bi- lee? _ _",
+        "Why your _ joy- ous _ strains pro- long? _",
+        "Say what may the _ ti- dings be, _ _",
+        "Which in- _ spire your _ heav'n- ly song. _",
+        "Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a in ex- cel- sis De- o _",
+        "Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a in ex- cel- sis De- _ o. _",
+      ],
+      [
+        "Come to Beth- le- hem, come and see, _ _",
+        "Him whose _ birth the _ an- gels sing; _",
+        "Come a- dore on _ bend- ed knee, _ _",
+        "The In- fant Christ, the _ new-- born King. _",
+        "Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a in ex- cel- sis De- o _",
+        "Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a in ex- cel- sis De- _ o. _",
+      ],
+      [
+        "See with- in a _ man- ger laid, _ _",
+        "Je- sus, _ Lord of _ heaven and earth! _",
+        "Ma- ry, Jo- seph, _ lend your aid, _ _",
+        "With us _ sing our _ Sav- iour's birth. _",
+        "Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a in ex- cel- sis De- o _",
+        "Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a in ex- cel- sis De- _ o. _",
       ],
     ],
   },
