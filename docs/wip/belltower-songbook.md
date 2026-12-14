@@ -1,6 +1,6 @@
 # Bell Tower Songbook: 24 songs (WIP)
 
-**Status (Dec 14, 2 PM):** part 1 merged as PR 48 (live 11:29 AM). Part 2 is draft PR 49 (branch `claude/project-thread-027w2w`).
+**Status (Dec 14, 3:15 PM):** part 1 merged as PR 48 (live 11:29 AM). Part 2 is draft PR 49 (branch `claude/project-thread-027w2w`).
 On it so far: `christ-risen-1906` (now 4 verses: verse 1 note for note from Bokšay p. 74, verses 2-4 are the 1906 Easter psalm
 verses set to verse 1's chant), `trisagion`, `lord-have-mercy`, `emmanuel`, `creator-stars`, `long-expected`, `adeste`,
 `angels-heard`, `sacred-head`, `stabat-mater`, `forty-days` (St. Flavian, in place of Forty Days and Forty Nights, whose tunes
@@ -9,9 +9,10 @@ need B and B flat), `come-holy-ghost`.
 of Night; Your Nativity -> Angels We Have Heard on High; Boh predvičnyj: tune as printed in 1958; We Bow Before Your Cross -> Forty
 Days and Forty Nights; Jesus Christ Is Risen Today and All You Who Have Been Baptized: leave the spots empty; O Heavenly King and
 Blessed Are You: fit the 1906 words to tones 6 and 8, show him first; Christ Is Risen: add the Easter psalm verses.
-**Tone fits:** `docs/wip/belltower-tone-fits.mjs` (not in the game yet). He's listening to them on a preview page.
-**Next step:** on his yes, move both fits into hymns.js before `come-holy-ghost`, run tests, push. Then Boh predvičnyj (1958 tune,
-flag that the 1958 notes may not be free to use). Merge only on his yes.
+**Tone fits:** he heard them and said put all four in (Dec 14, 3:06 PM): `blessed-are-you` (tone 8) and `heavenly-king`
+(tone 6) are in hymns.js now; `forty-days` and Christ Is Risen's verses 2-4 stay. Songbook: 20 songs + Westminster = 21 of 24.
+**Next step:** Boh predvičnyj (Christmas): 1958 Kacan tune + 1913 words; say plainly the 1958 notes may not be free to use.
+Then he says merge. Two spots stay empty (Jesus Christ Is Risen Today, All You Who Have Been Baptized).
 
 His picks (Dec 14): All year: Holy Holy Holy; Joyful Joyful; Praise God from Whom; Joy to the World; Westminster; Ut queant laxis;
 Lord Have Mercy [en, cu]; Holy God (Trisagion) [en, cu]. Advent: O Come O Come Emmanuel; On Jordan's Bank; Christ Is Born [en, cu].
