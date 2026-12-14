@@ -165,6 +165,29 @@ export const HYMNS = [
     },
   },
   {
+    // The Trisagion ("Thrice-Holy") for the Songbook: chant No. 1 read note for note from Bokšay & Malinič, Cerkovnoje
+    // Prostopinije (Uzhhorod, 1906), page 160 (D major, so do is D), with its Church Slavonic words one per note.
+    // The book sings it three times; its "Glory… now and ever…" part is left out for now.
+    // English: Isabel F. Hapgood's Service Book (1906), a line at a time.
+    id: "trisagion", title: "Holy God (Trisagion)", tune: "Trisagion No. 1 (Prostopinije)",
+    credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
+    bpm: 84, seasons: null, eastern: true, songbook: true,
+    lines: [
+      { n: "sol:2 mi fa:2 mi:2", t: "O Holy God," },
+      { n: "re mi fa:2 mi:2", t: "Holy Mighty," },
+      { n: "re mi fa sol la:2", t: "Holy Immortal One," },
+      { n: "sol:2 fa fa mi:2", t: "have mercy upon us." },
+    ],
+    langs: {
+      cu: { verses: [[
+        "Svja- tyj Bo- že,",
+        "svja- tyj krip- kij,",
+        "svja- tyj bez- smert- nyj,",
+        "po- mi- luj nas.",
+      ]] },
+    },
+  },
+  {
     // VENI EMMANUEL read note for note from the public-domain score on hymnary.org (G major, so do is G).
     // Words: the four verses as printed in Hymns Ancient and Modern (1874 edition, archive.org), each with its refrain,
     // set to the notes the way the score sets its verses ("victory" and "heavenly" sung in two syllables).
