@@ -8,12 +8,13 @@
 // No words show while ringing; they come on the finish screen ("Sing it").
 // seasons: when the hymn is rung (null = all year). Church year names come from season.js.
 // verses: the later verses (lines is verse 1), one entry per line of lines: the words as w, or { t } for plain text.
+// Two verses at most, for kids (his rule, Dec 14, 2026): the first and the last as printed. The tests check it.
 // A verse line can bring its own notes ({ n, w } or { n, t }) when a chanted verse has more or fewer words.
 // langs: the hymn in another language, { cu: { verses: [...] } } with every verse written out the same way.
 // lang: the language of lines and verses when it isn't English ("cu" for a song sung only in its own language).
 // carol: a Christmas carol (an Eastern one shows as a carol in the Songbook, not as chant).
 // The bells ring verse 1 only; the Songbook sings every verse, in the language picked.
-// songbook: true means the Songbook sings it but the tower's rounds don't ring it (yet).
+// songbook: true means the Songbook sings it; of the tower's rounds, only The Carillon rings it, in season.
 import { parseLine } from "./notes.js";
 
 export const HYMNS = [
@@ -34,18 +35,6 @@ export const HYMNS = [
       { n: "do':2 sol sol la:2 mi:2 fa re re:1.5 do:.5 do:4", w: "God in three Per- sons, bless- ed Trin- i- ty!" },
     ],
     verses: [
-      [
-        "Ho- ly, ho- ly, ho- ly! all the saints a- dore Thee,",
-        "Cast- ing down their gold- en crowns a- round the glass- y sea;",
-        "Cher- u- bim and ser- a- phim fall- ing down be- fore Thee,",
-        "Which wert, and art, and ev- er- more shalt be.",
-      ],
-      [
-        "Ho- ly, ho- ly, ho- ly! though the dark- ness hide Thee,",
-        "Though the eye of sin- ful man Thy glo- ry may not see;",
-        "On- ly Thou art ho- _ ly; there is none be- side Thee,",
-        "Per- fect in pow'r, in love, and pu- ri- ty.",
-      ],
       [
         "Ho- ly, ho- ly, ho- ly! Lord _ God Al- might- y!",
         "All Thy works shall praise Thy Name, in earth, and sky, and sea;",
@@ -147,7 +136,8 @@ export const HYMNS = [
     ],
   },
   {
-    // The Paschal troparion for the Songbook, whole, with the four Easter psalm verses ("Let God arise…") that come
+    // The Paschal troparion for the Songbook, whole, with the first and last of its four Easter psalm verses
+    // ("Let God arise…", "This is the day…"; two verses at most, for kids) that come
     // before it each time. Both read from Bokšay & Malinič, Cerkovnoje Prostopinije (Uzhhorod, 1906), page 74 (G major,
     // so do is G), with the Church Slavonic words one per note. The book prints verse 1 note for note (pages 74-75) and
     // says the other verses are sung the same way, each followed by the troparion: verses 2-4 keep verse 1's chant
@@ -166,18 +156,6 @@ export const HYMNS = [
     ],
     verses: [
       [
-        { n: "ti, do re mi fa mi re re re re re", t: "Like as the smoke vanisheth, so shall they vanish," },
-        { n: "ti, do re re re re do mi re do:2", t: "and like as wax melteth at the fire." },
-        { t: "Christ is risen from the dead," }, { t: "trampling down Death by death," },
-        { t: "and upon those in the tomb" }, { t: "bestowing life." },
-      ],
-      [
-        { n: "ti, do re re re re re re re re mi fa mi re re", t: "So let the ungodly perish at the presence of God," },
-        { n: "ti, do re re re re re do mi re do:2", t: "but let the righteous rejoice." },
-        { t: "Christ is risen from the dead," }, { t: "trampling down Death by death," },
-        { t: "and upon those in the tomb" }, { t: "bestowing life." },
-      ],
-      [
         { n: "ti, do re re re re mi fa mi re", t: "This is the day which the Lord hath made:" },
         { n: "ti, do re re re re re re do mi re do:2", t: "we will rejoice and be glad in it." },
         { t: "Christ is risen from the dead," }, { t: "trampling down Death by death," },
@@ -189,18 +167,6 @@ export const HYMNS = [
         [
           "Da vo- skri- snit Boh, i ras- to- čat- sja vra- zi je- ho,",
           "i da bi- žat ot li- ca je- ho ne- na- vi- dja- šči- ji je- ho.",
-          "Chri- stos _ vo- skre- se iz mer- tvych, _ _ _", "smer- ti- ju smerť po- prav,",
-          "i su- ščim vo _ hro- bich", "ži- vot da- ro- vav.",
-        ],
-        [
-          { n: "ti, do re mi fa mi re re re re re", w: "Ja- ko iz- či- za- jet dym, da is- čiz- nut," },
-          { n: "ti, do re re re re do mi re do:2", w: "ja- ko ta- jet vosk ot li- ca oh- nja." },
-          "Chri- stos _ vo- skre- se iz mer- tvych, _ _ _", "smer- ti- ju smerť po- prav,",
-          "i su- ščim vo _ hro- bich", "ži- vot da- ro- vav.",
-        ],
-        [
-          { n: "ti, do re re re re re re re re mi fa mi re re", w: "Ta- ko da po- hib- nut hriš- ni- cy ot li- ca Bo- ži- ja," },
-          { n: "ti, do re re re re re do mi re do:2", w: "a pra- ved- ni- cy da voz- ve- se- ljat- sja." },
           "Chri- stos _ vo- skre- se iz mer- tvych, _ _ _", "smer- ti- ju smerť po- prav,",
           "i su- ščim vo _ hro- bich", "ži- vot da- ro- vav.",
         ],
@@ -275,22 +241,6 @@ export const HYMNS = [
     ],
     verses: [
       [
-        "O come, Thou Rod of Jes- _ _ se, free",
-        "Thine own from Sa- tan's ty- _ _ ran- ny;",
-        "From depths of hell Thy peo- _ ple save,",
-        "And give them vic- tory o'er _ _ the grave.",
-        "Re- joice! Re- joice! Em- man- _ _ u- el",
-        "Shall come to Thee, O Is- _ _ ra- el!",
-      ],
-      [
-        "O come, Thou Day-- Spring, come _ _ and cheer",
-        "Our spi- rits by Thine Ad- _ _ vent here;",
-        "Dis- perse the gloom- y clouds _ of night,",
-        "And death's dark sha- dows put _ _ to flight.",
-        "Re- joice! Re- joice! Em- man- _ _ u- el",
-        "Shall come to Thee, O Is- _ _ ra- el!",
-      ],
-      [
         "O come, Thou Key of Da- _ _ vid, come",
         "And o- pen wide our heaven- _ _ ly home;",
         "Make safe the way that leads _ on high,",
@@ -316,30 +266,6 @@ export const HYMNS = [
     ],
     verses: [
       [
-        "Thou, griev- ing that the an- cient curse",
-        "Should doom to death a u- ni- verse,",
-        "Hast found the med- icine, full of grace,",
-        "To save and heal a ru- ined race.",
-      ],
-      [
-        "Thou cam'st, the Bride- groom of the bride,",
-        "As drew the world to eve- ning-- tide;",
-        "Pro- ceed- ing from a vir- gin shrine,",
-        "The spot- less Vic- tim all di- vine:",
-      ],
-      [
-        "At whose dread name, ma- jes- tic now,",
-        "All knees must bend, all hearts must bow;",
-        "And things ce- les- tial thee shall own,",
-        "And things ter- res- trial, Lord a- lone.",
-      ],
-      [
-        "O thou whose com- ing is with dread",
-        "To judge and doom the quick and dead,",
-        "Pre- serve us, while we dwell be- low,",
-        "From ev- ery in- sult of the foe.",
-      ],
-      [
         "To God the Fa- ther, God the Son,",
         "And God the Spi- rit, Three in One,",
         "Laud, hon- our, might, and glo- ry be",
@@ -361,18 +287,6 @@ export const HYMNS = [
       { n: "do la, sol, do do ti, do:2", w: "Let us find our rest in Thee." },
     ],
     verses: [
-      [
-        "Is- rael's strength and con- so- la- tion,",
-        "Hope of all the earth Thou art;",
-        "Dear de- sire of ev- ery na- tion,",
-        "Joy of ev- ery long- ing heart.",
-      ],
-      [
-        "Born Thy peo- ple to de- liv- er,",
-        "Born a child, and yet a King,",
-        "Born to reign in us for ev- er,",
-        "Now Thy gra- cious king- dom bring.",
-      ],
       [
         "By Thine own e- ter- nal Spi- rit,",
         "Rule in all our hearts a- lone:",
@@ -399,16 +313,6 @@ export const HYMNS = [
       { n: "mi fa mi re do ti,:2 do fa mi:2 re:1.5 do:.5 do:4", w: "O come, let us a- dore Him, _ Christ _ the Lord." },
     ],
     verses: [
-      [
-        { t: "God of God," }, { t: "Light of Light," }, { t: "Lo! He abhors not the Virgin's womb;" }, { t: "Very God," },
-        { t: "Begotten, not created;" },
-        "O come, let us a- dore Him,", "O come, let us a- dore Him,", "O come, let us a- dore Him, _ Christ _ the Lord.",
-      ],
-      [
-        { t: "Sing, choirs of angels," }, { t: "Sing in exultation," }, { t: "Sing, all ye citizens of heaven above," },
-        { t: "Glory to God" }, { t: "In the highest;" },
-        "O come, let us a- dore Him,", "O come, let us a- dore Him,", "O come, let us a- dore Him, _ Christ _ the Lord.",
-      ],
       [
         { t: "Yea, Lord, we greet Thee," }, { t: "Born this happy morning;" }, { t: "Jesu, to Thee be glory given;" },
         { t: "Word of the Father," }, { t: "Now in flesh appearing;" },
@@ -440,22 +344,6 @@ export const HYMNS = [
     ],
     verses: [
       [
-        "Shep- herds, why this _ ju- bi- lee? _ _",
-        "Why your _ joy- ous _ strains pro- long? _",
-        "Say what may the _ ti- dings be, _ _",
-        "Which in- _ spire your _ heav'n- ly song. _",
-        "Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a in ex- cel- sis De- o _",
-        "Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a in ex- cel- sis De- _ o. _",
-      ],
-      [
-        "Come to Beth- le- hem, come and see, _ _",
-        "Him whose _ birth the _ an- gels sing; _",
-        "Come a- dore on _ bend- ed knee, _ _",
-        "The In- fant Christ, the _ new-- born King. _",
-        "Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a in ex- cel- sis De- o _",
-        "Glo- _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ ri- a in ex- cel- sis De- _ o. _",
-      ],
-      [
         "See with- in a _ man- ger laid, _ _",
         "Je- sus, _ Lord of _ heaven and earth! _",
         "Ma- ry, Jo- seph, _ lend your aid, _ _",
@@ -470,8 +358,8 @@ export const HYMNS = [
     // ("Use the tune as printed in 1958", Dec 14, 2026), so the 1958 notes and words may not be free to use. Read note
     // for note from the soprano of Kacan, Kolady (Bridgeport, 1958), page 10 (G major, 2/4, so do is G), which matches
     // the melody on the Metropolitan Cantor Institute's page. Each verse sings the first line once, then lines 2 to 4
-    // twice (the book's repeat signs). Words: the book's ten verses on page 11, copied as printed, spelling and all.
-    // One line has a syllable fewer than the tune ("V Viflejem mista", verse 5), so two of its syllables hold over.
+    // twice (the book's repeat signs). Words: verses 1 and 10 of the book's ten on page 11 (two verses at most, for
+    // kids), copied as printed, spelling and all.
     // The English versions are newer, so it is sung in its own language only.
     id: "boh-predvicnyj", title: "God Eternal Is Born (Boh predvičnyj)", tune: "BOH PREDVIČNYJ",
     credit: "Carpatho-Rusyn carol, as printed in Kacan, Kolady, Bridgeport, 1958.",
@@ -486,78 +374,6 @@ export const HYMNS = [
       { n: "mi mi re re do:2", w: "I u- ti- šil- sja." },
     ],
     verses: [
-      [
-        "V~Vif- le- je- mi na- ro- dil- sja,",
-        "Mes- si- _ ja, Chris- tos naš,",
-        "Hos- pod naš _ dla vsich naš",
-        "Nam na- ro- dil- sja.",
-        "Mes- si- _ ja, Chris- tos naš,",
-        "Hos- pod naš _ dla vsich naš",
-        "Nam na- ro- dil- sja.",
-      ],
-      [
-        "Voz- vis- til to An- hel Bo- žij:",
-        "Na pe- _ red pas- ty- ram",
-        "A po- tom _ zviz- dar- jam",
-        "I zem- nym zvir- jam.",
-        "Na pe- _ red pas- ty- ram",
-        "A po- tom _ zviz- dar- jam",
-        "I zem- nym zvir- jam.",
-      ],
-      [
-        "V~Vif- le- je- mi nad ver- te- pom",
-        "Zviz- da _ sta, hdi Chris- ta",
-        "Ne- vis- ta, _ pre- čis- ta",
-        "Sy- na ro- di- la.",
-        "Zviz- da _ sta, hdi Chris- ta",
-        "Ne- vis- ta, _ pre- čis- ta",
-        "Sy- na ro- di- la.",
-      ],
-      [
-        "Tri- je Ca- ry i- dut s~da- ry",
-        "V~Vif- le- _ jem mi- _ sta",
-        "Hde di- va, _ Pre- čis- ta,",
-        "Sy- na po- vi- la.",
-        "V~Vif- le- _ jem mi- _ sta",
-        "Hde di- va, _ Pre- čis- ta,",
-        "Sy- na po- vi- la.",
-      ],
-      [
-        "Zviz- da jim to oz- naj- mi- la:",
-        "V~ber- lo- _ zi, u- bo- zi,",
-        "Pri vo- li, _ pri os- li,",
-        "Jim iz- ja- vi- la.",
-        "V~ber- lo- _ zi, u- bo- zi,",
-        "Pri vo- li, _ pri os- li,",
-        "Jim iz- ja- vi- la.",
-      ],
-      [
-        "Tri- je Ca- ry! Hde i- de- te",
-        "My i- _ dem v~Vif- le- jem—",
-        "S~po- klo- nom _ spo- ko- jem,",
-        "I po- ver- nem- sja.",
-        "My i- _ dem v~Vif- le- jem—",
-        "S~po- klo- nom _ spo- ko- jem,",
-        "I po- ver- nem- sja.",
-      ],
-      [
-        "I- nym pu- tem po- ver- nu- li,",
-        "Po- ha- _ nu bes- tyd- nu,",
-        "Bez- bož- nu _ I- ro- du,",
-        "Ne- po- vi- da- li.",
-        "Po- ha- _ nu bes- tyd- nu,",
-        "Bez- bož- nu _ I- ro- du,",
-        "Ne- po- vi- da- li.",
-      ],
-      [
-        "Io- si- fu v~sni An- hel vis- til:",
-        "S~dit- jat- _ kom, iz s~mat- kom,",
-        "S~Byd- lat- kom _ s~os- lat- kom",
-        "Naj sja cho- ro- nat.",
-        "S~dit- jat- _ kom, iz s~mat- kom,",
-        "S~Byd- lat- kom _ s~os- lat- kom",
-        "Naj sja cho- ro- nat.",
-      ],
       [
         "Sla- va Bo- hu za- spi- vaj- me;",
         "Cest Sy- _ nu Bo- že- mu,",
@@ -584,12 +400,6 @@ export const HYMNS = [
     ],
     verses: [
       [
-        "I see Thy strength and vig- our All fad- ing in _ the strife,",
-        "And death with cru- el rig- our Be- reav- ing Thee _ of life;",
-        "O ag- _ o- ny and dy- ing! O love to sin- ners free!",
-        "Je- su, _ all grace sup- ply- ing, O turn Thy Face on me.",
-      ],
-      [
         "In this Thy bit- ter pas- sion, Good Shep- herd, think _ of me,",
         "With Thy most sweet com- pas- sion, Un- wor- thy though _ I be;",
         "Be- neath _ Thy Cross a- bid- ing, For ev- er would I rest;",
@@ -614,30 +424,6 @@ export const HYMNS = [
     ],
     verses: [
       [
-        "Oh, how sad and sore dis- tress- èd,",
-        "Now was she, that Mo- ther bless- èd",
-        "Of the sole- be- got- ten One;",
-        "Deep the woe of her af- flic- tion",
-        "When she saw the Cru- ci- fix- ion",
-        "Of her ev- er- glo- rious Son.",
-      ],
-      [
-        "Who, on Christ's dear Mo- ther gaz- ing",
-        "Pierced by an- guish so a- maz- ing,",
-        "Born of wo- man, would not weep?",
-        "Who, on Christ's dear Mo- ther think- ing",
-        "Such a cup of sor- row drink- ing,",
-        "Would not share her sor- rows deep",
-      ],
-      [
-        "For His peo- ple's sins chas- tis- èd",
-        "She be- held her Son de- spis- èd,",
-        "Scourged, and crowned with thorns en- twined.",
-        "Saw Him then from judg- ment tak- en,",
-        "And in death by all for- sak- en,",
-        "Till His Spi- rit He re- signed.",
-      ],
-      [
         "Je- su, may such deep de- vo- tion",
         "Stir in me the same e- mo- tion,",
         "Fount of love, Re- deem- er kind.",
@@ -661,24 +447,6 @@ export const HYMNS = [
       { n: "mi re do do ti, do:3", w: "And close by Thee to stay." },
     ],
     verses: [
-      [
-        "As Thou with Sa- tan didst con- tend,",
-        "And didst the vic- tory win,",
-        "O give us strength in Thee to fight,",
-        "In Thee to con- quer sin.",
-      ],
-      [
-        "As Thou didst hun- ger bear and thirst,",
-        "So teach us, gra- cious Lord,",
-        "To die to self, and chief- ly live",
-        "By Thy most ho- ly Word.",
-      ],
-      [
-        "And through these days of pen- i- tence,",
-        "And through Thy Pas- sion-- tide,",
-        "Yea, ev- er- more, in life and death,",
-        "Je- su! with us a- bide.",
-      ],
       [
         "A- bide with us, that so, this life",
         "Of suf- fering o- ver- past,",
@@ -772,17 +540,6 @@ export const HYMNS = [
       { n: "fa mi re do ti, do mi:2 re do:3", w: "And sweet a- noint- _ ing from a- bove." },
     ],
     verses: [
-      [
-        "Come, Ho- ly Ghost, Cre- a- tor blest,",
-        "And in our hearts _ take up _ Thy rest;",
-        "Come with Thy grace and heav'n- ly aid,",
-        "To fill the hearts which _ Thou hast made,",
-        "To fill the hearts which _ Thou hast made.",
-        "O Ho- ly Ghost, through Thee a- lone,",
-        "Know we the Fath- _ er and _ the Son,",
-        "Be this our nev- er- chang- _ ing creed,",
-        "That Thou dost from _ them both pro- ceed.",
-      ],
       [
         "Come, Ho- ly Ghost, Cre- a- tor blest,",
         "And in our hearts _ take up _ Thy rest;",

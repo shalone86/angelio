@@ -77,6 +77,10 @@ test("seasons: Silent Night only at Christmas, Christ Is Risen only at Pascha, t
   assert.ok(hymnById("christ-risen").eastern);
 });
 
+test("two verses at most, in every language, since the songs are for kids", () => {
+  for (const h of HYMNS) for (const lang of languagesOf(h)) assert.ok(versesOf(h, lang).length <= 2, `${h.id} ${lang}`);
+});
+
 test("the tunes still waiting for a check are listed for the grown-ups", () => {
   assert.ok(WAITING.length > 0);
   for (const w of WAITING) assert.ok(!HYMNS.some((h) => h.title === w), `${w} is both waiting and ringing`);
@@ -97,7 +101,7 @@ test("every verse, in every language, fits the tune: one entry per line, one syl
       }
     }
   }
-  assert.equal(versesOf(hymnById("holy-full")).length, 4);
+  assert.equal(versesOf(hymnById("holy-full")).length, 2);
   assert.equal(versesOf(hymnById("joyful")).length, 1);
   const cu = { lines: [{ n: "do re", w: "a b" }], langs: { cu: { verses: [["c d"], [{ t: "(ah)" }]] } } };
   assert.deepEqual(versesOf(cu, "cu"), [[{ n: "do re", w: "c d" }], [{ n: "do re", t: "(ah)" }]]);

@@ -28,13 +28,13 @@ test("the Songbook shows the whole hymn, not its short part, and sings every ver
   assert.ok(ids.includes("silent-night") && !ids.includes("silent-night-start"));
   const h = singableHymns().find((x) => x.id === "holy-full");
   const tr = buildTrack(h, 0.78);
-  assert.equal(tr.verses, 4);
-  assert.equal(tr.words.length, 16, "4 verses of 4 lines");
+  assert.equal(tr.verses, 2, "two verses at most, for kids: the first and the last");
+  assert.equal(tr.words.length, 8, "2 verses of 4 lines");
   const v2 = tr.events.find((e) => e.verse === 1);
   const end1 = tr.events.filter((e) => e.verse === 0).at(-1);
   assert.ok(v2.t0 - end1.t1 >= VERSE_GAP * tr.beatSec - 1e-9, "a breath between verses");
   const said = tr.events.filter((e) => e.isWordStart && e.verse === 1).map((e) => e.text).join(" ");
-  assert.ok(said.startsWith("Holy, holy, holy! all the saints adore Thee,"), said);
+  assert.ok(said.startsWith("Holy, holy, holy! Lord God Almighty! All Thy works shall praise Thy Name,"), said);
 });
 
 test("a hymn with no other language sings English, and an unknown language falls back to it", () => {
@@ -42,41 +42,42 @@ test("a hymn with no other language sings English, and an unknown language falls
   assert.equal(buildTrack(h, 0.78, "cu").events.length, buildTrack(h, 0.78).events.length);
 });
 
-test("Christ Is Risen: the Songbook sings the 1906 troparion after each of its 4 psalm verses, in English and Slavonic, the bells keep theirs", () => {
+test("Christ Is Risen: the Songbook sings the 1906 troparion after its first and last psalm verses, in English and Slavonic, the bells keep theirs", () => {
   const ids = singableHymns().map((h) => h.id);
   assert.ok(ids.includes("christ-risen-1906") && !ids.includes("christ-risen"));
   const h = singableHymns().find((x) => x.id === "christ-risen-1906");
   const troparion = ["Christ is risen from the dead,", "trampling down Death by death,", "and upon those in the tomb", "bestowing life."];
   const en = buildTrack(h, 0.78);
-  assert.equal(en.verses, 4);
+  assert.equal(en.verses, 2);
   const lines = en.events.filter((e) => e.isWordStart).map((e) => e.text);
   assert.deepEqual(lines.slice(0, 6), ["Let God arise, and let his enemies be scattered,", "and let them also that hate him flee before him.", ...troparion]);
-  assert.equal(lines.filter((l) => l === "Christ is risen from the dead,").length, 4);
+  assert.equal(lines.filter((l) => l === "Christ is risen from the dead,").length, 2);
+  assert.equal(lines[6], "This is the day which the Lord hath made:");
   const cu = buildTrack(h, 0.78, "cu");
-  assert.equal(cu.verses, 4);
+  assert.equal(cu.verses, 2);
   const words = cu.events.filter((e) => e.isWordStart).map((e) => e.text).join(" ");
   assert.ok(words.startsWith("Da voskrisnit Boh, i rastočatsja vrazi jeho,"), words);
-  assert.equal(words.split("Christos voskrese iz mertvych,").length - 1, 4);
+  assert.equal(words.split("Christos voskrese iz mertvych,").length - 1, 2);
   assert.ok(words.endsWith("voskrese iz mertvych, smertiju smerť poprav, i suščim vo hrobich život darovav."), words);
   assert.ok(cu.words.flat().some((w) => w.text === "v oň."), "two words on one note show with their space");
   // Both languages sing the same notes, the troparion the same each time.
   assert.deepEqual(cu.events.map((e) => e.d), en.events.map((e) => e.d));
   const trop = (v) => en.events.filter((e) => e.verse === v && e.line % en.perVerse >= 2).map((e) => e.d);
-  for (const v of [1, 2, 3]) assert.deepEqual(trop(v), trop(0));
+  assert.deepEqual(trop(1), trop(0));
 });
 
-test("Boh predvičnyj: the 1958 carol at Christmas, line 1 then lines 2 to 4 twice, all 10 verses, in its own language only", () => {
+test("Boh predvičnyj: the 1958 carol at Christmas, line 1 then lines 2 to 4 twice, verses 1 and 10, in its own language only", () => {
   const h = singableHymns().find((x) => x.id === "boh-predvicnyj");
   assert.ok(h && h.seasons.includes("christmas") && h.carol);
   assert.deepEqual(languagesOf(h), ["cu"], "one language, so no language pills");
   const tr = buildTrack(h, 0.78, "cu");
-  assert.equal(tr.verses, 10);
-  assert.equal(tr.words.length, 70, "10 verses of 7 lines");
+  assert.equal(tr.verses, 2);
+  assert.equal(tr.words.length, 14, "2 verses of 7 lines");
   const lines = tr.words.map((ws) => ws.map((w) => w.text).join(" "));
   assert.deepEqual(lines.slice(0, 7), [
     "Boh predvičny narodilsja,", "Prijsol dnes so nebes,", "Aby spas lud svoj ves,", "I utišilsja.",
     "Prijsol dnes so nebes,", "Aby spas lud svoj ves,", "I utišilsja.",
   ]);
-  assert.equal(lines[63], "Slava Bohu zaspivajme;");
+  assert.equal(lines[7], "Slava Bohu zaspivajme;");
   assert.equal(lines.at(-1), "Poklon otdajmo.");
 });
