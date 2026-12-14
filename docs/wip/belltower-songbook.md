@@ -1,20 +1,21 @@
 # Bell Tower Songbook: 24 songs (WIP)
 
-**Status (Dec 14, afternoon):** part 1 merged as PR 48 (live 11:29 AM). Part 2 is draft PR 49 (branch `claude/project-thread-027w2w`),
-merged with main and sw.js at v18. In it so far: `christ-risen-1906` (Bokšay p. 74, Hapgood English, Slavonic one per note),
-`emmanuel` (4 verses), `adeste`, `sacred-head` (3 verses), `trisagion` (Bokšay p. 160 No. 1, sung once; the "Glory… now and
-ever" part left out), `lord-have-mercy` (Bokšay p. 156: Amen, Lord have mercy x2, To thee O Lord). Words from Hymns Ancient and
-Modern 1874 (archive.org `ancienthym00chur`) and Hapgood 1906 (archive.org `cu31924029363128`, full-text search). All tests pass.
-**Won't fit the 7 bells (sharps or flats in the only public-domain tune):** We Bow Before Your Cross (Bokšay p. 105–106, G sharp),
+**Status (Dec 14, 12 PM):** part 1 merged as PR 48 (live 11:29 AM). Part 2 is draft PR 49 (branch `claude/project-thread-027w2w`),
+merged with main, sw.js at v18, all tests pass. In it: `christ-risen-1906` (Bokšay p. 74, Hapgood English, Slavonic one per note),
+`emmanuel` (4 verses), `adeste`, `sacred-head` (3 verses), `trisagion` (Bokšay p. 160 No. 1), `lord-have-mercy` (Bokšay p. 156),
+`stabat-mater` (Mainz 1661 as in Hymns A&M 1874 hymn 98, 5 verses), `come-holy-ghost` (LAMBILLOTTE, St. Basil's Hymnal 1918
+hymn 186, archive.org `stbasilshymnal00unknuoft` leaves 0222-0223: chorus + verse x3; the chorus after verse 3 is left out).
+That's 7 of the 16 new songs.
+**Won't fit the 7 bells (sharps or flats in the only public-domain tune):** We Bow Before Your Cross (Bokšay p. 105-106, G sharp),
 Christ Is Born, Glorify Him! (p. 116, B and B flat), All You Who Have Been Baptized (p. 87), Jesus Christ Is Risen Today (EASTER
-HYMN, F sharp). At the Cross: Dykes' tune has E flat; Mainz 1661 being checked.
+HYMN, F sharp), On Jordan's Bank (WINCHESTER NEW and Havergal's tune both raise the 4th).
 **Not written out in Bokšay 1906:** O Heavenly King, Your Nativity, Blessed Are You (troparia sung to the tone melodies). Fitting
 words to a tone melody would be our own fitting: his call.
 **Boh predvičnyj:** words 1913 (PD); the oldest printed tune found is Kacan, *Kolady* (1958); MCI's 2007 copy is in G, D4 to D5,
 no sharps or flats beyond the key (fits). Needs his OK to copy the folk tune from 1958.
 **Christ Is Risen verses:** the church's English verses (MCI) and Slavonic verses (Papp 1969) aren't public domain; asked him.
-**Next step:** On Jordan's Bank (WINCHESTER NEW), Come Holy Ghost (LAMBILLOTTE), Mainz Stabat Mater: notes from hymnary
-MusicXML, words from Hymns A&M 1874 or another pre-1931 book. Then one question page for him about swaps. Merge only on his yes.
+**Next step:** one question page for him (swaps for the 5 that don't fit, the 3 tone-melody troparia, Boh predvičnyj, Christ Is
+Risen verses). Then add what he picks. Merge only on his yes.
 
 His picks (Dec 14): All year: Holy Holy Holy; Joyful Joyful; Praise God from Whom; Joy to the World; Westminster; Ut queant laxis;
 Lord Have Mercy [en, cu]; Holy God (Trisagion) [en, cu]. Advent: O Come O Come Emmanuel; On Jordan's Bank; Christ Is Born [en, cu].

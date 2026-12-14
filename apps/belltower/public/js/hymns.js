@@ -364,6 +364,50 @@ export const HYMNS = [
       ],
     ],
   },
+  {
+    // LAMBILLOTTE (Louis Lambillotte, d. 1855) read note for note from St. Basil's Hymnal (1918 edition, hymn 186, pages
+    // 218-219, archive.org), G major, so do is G (the only sharp outside the key is in the alto). The book sings the chorus
+    // first and again after each verse (D.S. al Fine); here each verse is the chorus then that verse, so the chorus after
+    // verse 3 is left out. Verse 3 is printed as words only, so it goes to the notes the way verses 1 and 2 do.
+    id: "come-holy-ghost", title: "Come, Holy Ghost", tune: "LAMBILLOTTE",
+    credit: "Words: Veni Creator Spiritus, 9th century, English as in St. Basil's Hymnal, 1918. Tune: Louis Lambillotte (d. 1855).",
+    bpm: 96, seasons: ["pentecost"], songbook: true,
+    lines: [
+      { n: "sol, sol, sol, do:3 re re re mi:3", w: "Come, Ho- ly Ghost, Cre- a- tor blest," },
+      { n: "mi re mi sol fa mi mi fa mi re:3", w: "And in our hearts _ take up _ Thy rest;" },
+      { n: "sol, sol, sol, do:3 re re re mi:3", w: "Come with Thy grace and heav'n- ly aid," },
+      { n: "sol sol sol la:2 sol:.5 fa:.5 mi:2 re sol:3", w: "To fill the hearts which _ Thou hast made," },
+      { n: "sol sol sol la:2 sol:.5 fa:.5 mi:2 re do:3", w: "To fill the hearts which _ Thou hast made." },
+      { n: "mi re do sol,:3 sol, do re mi:3", w: "O Com- fort- er, to Thee we cry," },
+      { n: "mi re mi sol fa mi mi fa mi re:3", w: "Thou heav'n- ly Gift _ of God _ Most High;" },
+      { n: "fa mi re la,:2 la, la, ti, do re:3", w: "Thou Fount of life and fire _ of love," },
+      { n: "fa mi re do ti, do mi:2 re do:3", w: "And sweet a- noint- _ ing from a- bove." },
+    ],
+    verses: [
+      [
+        "Come, Ho- ly Ghost, Cre- a- tor blest,",
+        "And in our hearts _ take up _ Thy rest;",
+        "Come with Thy grace and heav'n- ly aid,",
+        "To fill the hearts which _ Thou hast made,",
+        "To fill the hearts which _ Thou hast made.",
+        "O Ho- ly Ghost, through Thee a- lone,",
+        "Know we the Fath- _ er and _ the Son,",
+        "Be this our nev- er- chang- _ ing creed,",
+        "That Thou dost from _ them both pro- ceed.",
+      ],
+      [
+        "Come, Ho- ly Ghost, Cre- a- tor blest,",
+        "And in our hearts _ take up _ Thy rest;",
+        "Come with Thy grace and heav'n- ly aid,",
+        "To fill the hearts which _ Thou hast made,",
+        "To fill the hearts which _ Thou hast made.",
+        "Praise we the Fa- ther and the Son,",
+        "And Ho- ly Spi- _ rit with _ them One;",
+        "And may the Son on us _ be- stow",
+        "The gifts that from _ the Spi- rit flow.",
+      ],
+    ],
+  },
 ];
 
 // Tunes from the plan that wait for a note-for-note check against a printed source before they ring here.
