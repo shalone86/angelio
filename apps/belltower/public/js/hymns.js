@@ -542,6 +542,46 @@ export const HYMNS = [
     ],
   },
   {
+    // ST. FLAVIAN read note for note from The Church Hymnal (Episcopal, 1915 edition, hymn 78, page 103, archive.org):
+    // F major, so do is F, with no sharps or flats outside the key. Here in place of Forty Days and Forty Nights, whose
+    // tune (HEINLEIN, hymn 79 on the same page) needs a B and a B flat. Words: the five verses as printed there.
+    id: "forty-days", title: "Lord, Who Throughout These Forty Days", tune: "ST. FLAVIAN",
+    credit: "Words: Claudia F. Hernaman, 1873, as in The Church Hymnal, 1915. Tune: Day's Psalter, 1562.",
+    bpm: 78, seasons: ["lent", "holy-week"], songbook: true,
+    lines: [
+      { n: "do do ti, do mi re re do", w: "Lord, Who through- out these for- ty days," },
+      { n: "do fa mi do re mi:3", w: "For us didst fast and pray," },
+      { n: "mi mi fa sol mi do re mi", w: "Teach us with Thee to mourn our sins," },
+      { n: "mi re do do ti, do:3", w: "And close by Thee to stay." },
+    ],
+    verses: [
+      [
+        "As Thou with Sa- tan didst con- tend,",
+        "And didst the vic- tory win,",
+        "O give us strength in Thee to fight,",
+        "In Thee to con- quer sin.",
+      ],
+      [
+        "As Thou didst hun- ger bear and thirst,",
+        "So teach us, gra- cious Lord,",
+        "To die to self, and chief- ly live",
+        "By Thy most ho- ly Word.",
+      ],
+      [
+        "And through these days of pen- i- tence,",
+        "And through Thy Pas- sion-- tide,",
+        "Yea, ev- er- more, in life and death,",
+        "Je- su! with us a- bide.",
+      ],
+      [
+        "A- bide with us, that so, this life",
+        "Of suf- fering o- ver- past,",
+        "An Eas- ter of un- end- ing joy",
+        "We may at- tain at last!",
+      ],
+    ],
+  },
+  {
     // LAMBILLOTTE (Louis Lambillotte, d. 1855) read note for note from St. Basil's Hymnal (1918 edition, hymn 186, pages
     // 218-219, archive.org), G major, so do is G (the only sharp outside the key is in the alto). The book sings the chorus
     // first and again after each verse (D.S. al Fine); here each verse is the chorus then that verse, so the chorus after
