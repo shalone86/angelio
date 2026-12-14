@@ -49,7 +49,8 @@ export const RHYMES = [
   [["nose", "👃"], ["rose", "🌹"]], [["light", "💡"], ["kite", "🪁"]], [["train", "🚂"], ["rain", "🌧️"]],
 ];
 
-/** Words and their beats (syllables), said with a pause between beats. */
+/** Words and their beats (syllables), said with a clear pause between beats ("ba · na · na": kit/tts.js), or Mom's or
+ * Dad's recording of the sound-out (angelio.org/admin/sounds, Sound-outs). */
 export const BEATS = [
   ["cat", "🐱", ["cat"]], ["sun", "☀️", ["sun"]], ["dog", "🐶", ["dog"]], ["fish", "🐟", ["fish"]], ["bus", "🚌", ["bus"]],
   ["apple", "🍎", ["ap", "ple"]], ["tiger", "🐯", ["ti", "ger"]], ["rabbit", "🐰", ["rab", "bit"]], ["pizza", "🍕", ["piz", "za"]],
@@ -155,7 +156,7 @@ export function makeQuestion(stage, k, rand) {
     }
     case "beats": {
       const [w, e, parts] = pick(rand, BEATS);
-      return { type: "beats", word: w, emoji: e, parts, prompt: `How many beats in ${w}?`, say: `${w}. ${parts.join("... ")}. Tap the drum for each beat!`, answer: parts.length };
+      return { type: "beats", word: w, emoji: e, parts, prompt: `How many beats in ${w}?`, say: `${w}. ${parts.join(" · ")}. Tap the drum for each beat!`, answer: parts.length };
     }
     case "case": {
       // Every other question goes the other way: little letter shown, find the big one.
