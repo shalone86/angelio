@@ -70,19 +70,34 @@ File: `docs/wip/characters/old-man-idle.vox`.
 
 ![The man, the grandfather, and the new old man, front, side, back and top](img/old-man-idle.png)
 
-## Second variation: a nun (idle)
+## Nuns (idle): 4 color sets of his woman
 
-His woman, recolored only (his idea): the hair right around the face becomes a white coif, the rest a black veil, the dress
-a black habit. Skin and eyes stay his markers. File: `docs/wip/characters/nun-idle.vox`.
+The hair right around the face becomes the coif, the rest of the hair the veil, the dress the habit, the belt the cord.
+Skin and eyes stay his markers. Files in `docs/wip/characters/`:
 
-![His woman, and the nun in both frames](img/nun-idle.png)
+| File | Coif | Veil | Habit | Like |
+|---|---|---|---|---|
+| `nun-idle` | white | black | black | Benedictine |
+| `nun-orthodox-idle` | black | black | black | Orthodox |
+| `nun-brown-idle` | white | black | brown, rope cord | Franciscan, Poor Clare |
+| `nun-white-idle` | white | black | white | Dominican |
 
-## Third variation: a monk (idle)
+![His woman, and the first nun in both frames](img/nun-idle.png)
 
-His man's head on his woman's dress body (a robe, no gap between the legs), recolored brown with a tan cord. Two
-versions: with a hood folded down behind the neck (the same shape as the tip of the woman's hair at the back) and
-without. Files: `docs/wip/characters/monk-idle.vox`, `monk-nohood-idle.vox`. Note: his files don't keep their two
-frames in the same order, so frames are matched by the head drop, not by position.
+## Monks (idle): 4 color sets
+
+His man's head on his woman's dress body (a robe, no gap between the legs). The hood lies folded down behind the neck,
+the same shape as the tip of the woman's hair at the back (he likes it, even if it looks a bit like a backpack).
+
+| File | Robe | Hood |
+|---|---|---|
+| `monk-brown-idle` | brown, rope cord | brown |
+| `monk-black-idle` | black | black |
+| `monk-white-idle` | white, black belt | black |
+| `monk-orthodox-idle` | black | none (his klobuk comes with the hats) |
+
+`python3 tools/char-variation.py` remakes them all. Note: his files don't keep their two frames in the same order, so
+frames are matched by the head drop, not by position.
 
 ## What's coming (his list)
 

@@ -3,6 +3,7 @@
 animation) and swap only the voxels. Rules: docs/character-rules.md.
 
   python3 tools/char-variation.py old-man-idle    → docs/wip/characters/old-man-idle.vox
+  python3 tools/char-variation.py                 → all of them
 """
 import struct, sys, os
 
@@ -68,29 +69,43 @@ def old_man_idle():
 HAIR, DRESS, BELT, SHOES = "#255359", "#ff9966", "#ff9999", "#ffcccc"
 
 
-def nun_idle():
-    """His woman standing idle, recolored: the hair right around the face (on the face's own layer) becomes a white coif,
-    the rest of the hair a black veil, the dress a black habit. Skin and eyes stay his markers, so each
+NUNS = {  # coif (around the face), veil, habit, cord
+    "nun-idle": ("#eeeeee", "#111111", "#1c1c22", "#111111"),            # black and white (Benedictine)
+    "nun-orthodox-idle": ("#111111", "#111111", "#1c1c22", "#111111"),   # all black
+    "nun-brown-idle": ("#eeeeee", "#111111", "#5a3b26", "#d8c7a0"),      # brown habit, rope cord (Franciscan, Poor Clare)
+    "nun-white-idle": ("#eeeeee", "#111111", "#efefea", "#111111"),      # white habit, black veil (Dominican)
+}
+
+
+def nun(COIF, VEIL, HABIT, CORD):
+    """His woman standing idle, recolored: the hair right around the face (on the face's own layer) becomes the coif,
+    the rest of the hair the veil, the dress the habit. Skin and eyes stay his markers, so each
     game still picks her skin. Fixed colors (not markers), so the games don't repaint her habit."""
     head_b, kids, pal, woman = read("woman-idle")
-    VEIL, COIF, HABIT, CORD = "#111111", "#eeeeee", "#1c1c22", "#111111"
     out = []
     for f in woman:
         face_y = min(y for x, y, z, c in f if c == "#0066ff")  # the eyes are on the face's layer
         face = {(x, z) for x, y, z, c in f if y == face_y and c in ("#cccc99", "#0066ff")}
-        # the coif: hair on the face's layer right beside or above the face (a white band around it); the rest is veil
+        # the coif: hair on the face's layer right beside or above the face (a band around it); the rest is veil
         coif = lambda x, y, z: y == face_y and any((x + dx, z + dz) in face for dx, dz in ((1, 0), (-1, 0), (0, -1), (1, -1), (-1, -1)))
         recolor = lambda x, y, z, c: (COIF if coif(x, y, z) else VEIL) if c == HAIR else HABIT if c == DRESS else CORD if c == BELT else HABIT if c == SHOES else c
         out.append([(x, y, z, recolor(x, y, z, c)) for x, y, z, c in f if c != INSIDE])
     return head_b, kids, pal, out
 
 
-def monk(hood):
+MONKS = {  # robe, hood (None: no hood), cord
+    "monk-brown-idle": ("#4a3122", "#4a3122", "#d8c7a0"),   # brown, rope cord (Franciscan)
+    "monk-black-idle": ("#1c1c22", "#1c1c22", "#111111"),   # black (Benedictine)
+    "monk-white-idle": ("#efefea", "#1c1c22", "#111111"),   # white robe, black hood (Dominican)
+    "monk-orthodox-idle": ("#1c1c22", None, "#111111"),     # black, no hood: his klobuk comes with the hats
+}
+
+
+def monk(ROBE, HOOD, CORD):
     """His man's head on his woman's dress body (a robe: no gap between the legs). With hood: the hood lies folded down
     behind the neck, shaped like the tip of the woman's hair at the back, in robe color. Robe and cord are fixed colors."""
     head_b, kids, pal, woman = read("woman-idle")
     _, _, _, man = read("man-idle")
-    ROBE, CORD = "#4a3122", "#d8c7a0"
     out = []
     drop = lambda f: 7 - max(z for _, _, z, _ in f)  # frame 2: everything above the waist is one lower
     for w in woman:
@@ -101,20 +116,21 @@ def monk(hood):
                 for x, y, z, c in w if z < top and c not in (HAIR, INSIDE)]
         head = [v for v in m if v[2] >= top and v[3] != INSIDE]
         extra = []
-        if hood:
-            tip = [(x, y, z, ROBE) for x, y, z, c in w if c == HAIR and z < top and y >= 5]  # the woman's back tip
-            rim = [(x, 5, top, ROBE) for x in range(2, 5)]  # joins it to the back of the head
+        if HOOD:
+            tip = [(x, y, z, HOOD) for x, y, z, c in w if c == HAIR and z < top and y >= 5]  # the woman's back tip
+            rim = [(x, 5, top, HOOD) for x in range(2, 5)]  # joins it to the back of the head
             have = {(x, y, z) for x, y, z, _ in head + body}
             extra = [v for v in tip + rim if v[:3] not in have]
         out.append(body + head + extra)
     return head_b, kids, pal, out
 
 
-MAKERS = {"old-man-idle": old_man_idle, "nun-idle": nun_idle,
-          "monk-idle": lambda: monk(True), "monk-nohood-idle": lambda: monk(False)}
+MAKERS = {"old-man-idle": old_man_idle,
+          **{k: (lambda v=v: nun(*v)) for k, v in NUNS.items()},
+          **{k: (lambda v=v: monk(*v)) for k, v in MONKS.items()}}
 
 if __name__ == "__main__":
-    name = sys.argv[1] if len(sys.argv) > 1 else "old-man-idle"
-    path = os.path.join(ROOT, "docs", "wip", "characters", name + ".vox")
-    write(path, *MAKERS[name]())
-    print(path)
+    for name in (sys.argv[1:] or MAKERS):  # no names: make them all
+        path = os.path.join(ROOT, "docs", "wip", "characters", name + ".vox")
+        write(path, *MAKERS[name]())
+        print(path)
