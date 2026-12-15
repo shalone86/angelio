@@ -35,6 +35,17 @@ A parents-section page (`/read-together/`, not a game): a parent sits with a chi
 - **Fill every app up to 5th grade** where it stops short. Grammar!, Spelling and Writing reached 5th grade on Dec 6, 2026, then Doubles, and Read Aloud (draft PR, live once merged: syllable types, ph/gh, prefixes, Greek and Latin roots, word cousins). One app at a time, with "Meet …" intros where a new idea starts.
 - Then **blind-spot batch 2** (~30 smaller lesson-card fixes from the Nov 30 audit, plus short-i/short-o sentences in Letter Lane that use untaught words).
 
+## Characters and catechism lessons (Dec 15, 2026)
+
+- **Character variations** (live): his characters, varied by his rules (`docs/character-rules.md`, `tools/char-variation.py`):
+  nuns, monks, clergy, hats, Nativity and Advent people. On the Drawings page; uploaded to the Jesse Tree, Diorama,
+  Monastery Porter and Watch & Sing slots. Next: the characters `workshop/plan/videos.yml` lists, and his
+  `<body>-poses.vox` animations, copied onto every variation.
+- **Catechism lessons, all of them, now** (his goal): every lesson a 3D click-along with the computer voice, no intro or
+  outro for now, a fresh set (not the old prayer-corner house; keep the chalkboard). He approves each lesson, and each
+  Jesse Tree scene (angelio.org/studio/jesse.html).
+- **Later idea:** a Christmas-to-Epiphany (12 Days of Christmas) daily thing kids check each day, like the Jesse Tree.
+
 ## Family voices (Nov 21, 2026)
 
 Family and friends record the lines every game says most (the 48 shared ones first; more per game if they like), and
