@@ -473,4 +473,60 @@
     };
   }
   LC.jesse = { buildOrnament, buildTree, ORNAMENT_IDS: Object.keys(BUILD) };
+
+  // ───────── away scene: the hills by Bethlehem, where Samuel anoints young David (1 Samuel 16). Part hills.oil: the
+  // oil from Samuel's horn, and a soft light over David. The flock is the Christmas kit's (load christmas too). ─────────
+  SETS.hills = function (THREE, scene) {
+    const { Vox } = LC;
+    const hash = (x, y, z) => (((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 3, 83492791)) >>> 0) % 1000) / 1000;
+    const box = (w, h, d, color, x, y, z, o = {}) => {
+      const { cast, ...mo } = o;
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color, ...mo }));
+      m.position.set(x, y, z); m.castShadow = cast ?? true; m.receiveShadow = true; scene.add(m); return m;
+    };
+    scene.background = new THREE.Color("#a8d4f0");
+    scene.fog = new THREE.Fog("#cfe4f0", 10, 34);
+    const G = 0.25, ground = new Vox();
+    for (let x = -40; x <= 40; x++) for (let z = -60; z <= 20; z++) {
+      const h = Math.max(0, Math.round(Math.sin(x * 0.11) * 1.5 + Math.sin(z * 0.09 + 1) * 1.5 + (z < -16 ? (-16 - z) * 0.18 : 0)));
+      const near = Math.hypot(x * G, z * G + 1.2) < 3.2;
+      const top = near ? 0 : h, c = hash(x, top, z) < 0.5 ? "#7aa84a" : "#6e9a42";
+      ground.set(x, top, z, (hash(x, 1, z) < 0.06 ? "#b8a070" : c));
+      if (top > 0) ground.set(x, top - 1, z, "#8a7a50");
+    }
+    const gm = ground.mesh(THREE, G, { shadow: false }); gm.position.y = -G; gm.receiveShadow = true; scene.add(gm);
+    // little Bethlehem on a far hill: white houses with flat roofs
+    for (let i = 0; i < 14; i++) box(0.5 + hash(i, 1, 1) * 0.5, 0.4 + hash(i, 2, 2) * 0.5, 0.5 + hash(i, 3, 3) * 0.4, hash(i, 4, 4) < 0.5 ? "#efe4cc" : "#e2d4b4", -3.5 + (i % 7) * 0.75, 2.4 + Math.floor(i / 7) * 0.3, -13 - Math.floor(i / 7) * 0.8);
+    // olive trees
+    for (const [x, z] of [[-2.6, -1.6], [2.8, -2.4], [-3.4, -4.2], [3.8, 0.4]]) {
+      box(0.16, 0.9, 0.16, "#7a5a3a", x, 0.45, z);
+      for (let k = 0; k < 5; k++) box(0.55, 0.35, 0.55, k % 2 ? "#7a9a5a" : "#6a8a50", x + Math.sin(k * 2.1) * 0.25, 1.0 + (k % 3) * 0.15, z + Math.cos(k * 2.1) * 0.25);
+    }
+    // the oil: drops from the horn, and a soft light on David
+    const drops = []; for (let i = 0; i < 8; i++) { const d = box(0.03, 0.05, 0.03, "#e8c860", 0, 0, 0, { cast: false, emissive: new THREE.Color("#a07820") }); d.visible = false; drops.push(d); }
+    const glowL = new THREE.PointLight("#ffe8a0", 0, 2.5); glowL.position.set(-0.35, 1.3, -0.9); scene.add(glowL);
+    scene.add(new THREE.HemisphereLight("#ffffff", "#7a8a50", 0.8));
+    const sun = new THREE.DirectionalLight("#fff4dc", 0.75); sun.position.set(4, 8, 5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+    Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6 }); scene.add(sun);
+    let oil = 0;
+    return {
+      marks: {
+        david: { pos: [-0.35, 0, -1.0], face: 0.9 },
+        samuel: { pos: [0.35, 0, -1.25], face: -1.0 },
+        jesse: { pos: [1.25, 0, -1.9], face: -0.7 },
+        "brother-a": { pos: [1.95, 0, -1.2], face: -1.1 },
+        "brother-b": { pos: [-1.35, 0, -2.0], face: 0.6 },
+        flock: { pos: [-2.2, 0, -0.6], face: 0.8 },
+      },
+      shots: {
+        wide: { pos: [0.3, 1.7, 4.4], look: [0, 0.8, -1.4] },
+        close: { pos: [-0.1, 1.3, 1.9], look: [0.0, 0.8, -1.2] },
+      },
+      parts: { "hills.oil": { fade: 2.5, set(v) { oil = v; } } },
+      tick(t, idle) {
+        drops.forEach((d, i) => { const k = (idle * 1.1 + i / drops.length) % 1; d.visible = oil > 0 && oil < 1; d.position.set(-0.35 + Math.sin(i * 3) * 0.03, 1.28 - k * 0.3, -1.0 + Math.cos(i * 5) * 0.03); });
+        glowL.intensity = oil * 1.2;
+      },
+    };
+  };
 })(typeof window !== "undefined" ? window : globalThis);
