@@ -95,11 +95,11 @@ NUNS = {  # coif (around the face), veil, habit, cord
 }
 
 
-def nun(COIF, VEIL, HABIT, CORD):
+def nun(COIF, VEIL, HABIT, CORD, pose="idle"):
     """His woman standing idle, recolored: the hair right around the face (on the face's own layer) becomes the coif,
     the rest of the hair the veil, the dress the habit. Skin and eyes stay his markers, so each
-    game still picks her skin. Fixed colors (not markers), so the games don't repaint her habit."""
-    head_b, kids, pal, woman = read("woman-idle")
+    game still picks her skin. Fixed colors (not markers), so the games don't repaint her habit. pose: idle or walk."""
+    head_b, kids, pal, woman = read(f"woman-{pose}")
     out = []
     for f in woman:
         face_y = min(y for x, y, z, c in f if c == "#0066ff")  # the eyes are on the face's layer
@@ -119,11 +119,12 @@ MONKS = {  # robe, hood (None: no hood), cord
 }
 
 
-def monk(ROBE, HOOD, CORD, BEARD=False):
+def monk(ROBE, HOOD, CORD, BEARD=False, pose="idle"):
     """His man's head on his woman's dress body (a robe: no gap between the legs). With hood: the hood lies folded down
-    behind the neck, shaped like the tip of the woman's hair at the back, in robe color. Robe and cord are fixed colors."""
-    head_b, kids, pal, woman = read("woman-idle")
-    _, _, _, man = read("man-beard-idle" if BEARD else "man-idle")  # his bearded man: the beard hangs below the chin
+    behind the neck, shaped like the tip of the woman's hair at the back, in robe color. Robe and cord are fixed colors.
+    pose: idle or walk (his woman-walk body under his man-walk head, matched the same way by the head drop)."""
+    head_b, kids, pal, woman = read(f"woman-{pose}")
+    _, _, _, man = read(f"man-beard-{pose}" if BEARD else f"man-{pose}")  # his bearded man: the beard hangs below the chin
     out = []
     drop = lambda f: 7 - max(z for _, _, z, _ in f)  # frame 2: everything above the waist is one lower
     for w in woman:
@@ -205,6 +206,11 @@ def turban():  # a priest of the Temple: a white linen turban, 2 high, with a bl
     return box(1, 5, 2, 5, 7, 8, "#f4f1e8") + [(x, 2, 7, "#2f5fae") for x in range(1, 6)]
 
 
+def top_hat():  # the mayor's: a black top hat with a wide brim and a red band, 3 high
+    return box(0, 6, 1, 6, 7, 7, BLACK) + box(1, 5, 2, 5, 8, 9, BLACK) + [(x, 2, 8, "#8a1c24") for x in range(1, 6)] + \
+        [(x, 5, 8, "#8a1c24") for x in range(1, 6)] + [(x, y, 8, "#8a1c24") for x in (1, 5) for y in (3, 4)]
+
+
 HATS = {  # name: (voxels, replaces the crown of hair)
     "skufia": (skullcap("#000011"), True),  # his own cap color
     "klobuk": (klobuk(), True),
@@ -223,6 +229,7 @@ HATS = {  # name: (voxels, replaces the crown of hair)
     "crown-red": (crown("#a3121c"), True),
     "crown-blue": (crown("#1f4a9a"), True),
     "crown-green": (crown("#1d7a3e"), True),
+    "top-hat": (top_hat(), True),
 }
 
 
@@ -527,6 +534,11 @@ MAKERS = {"old-man-idle": old_man_idle,
           # for games that recolor habits themselves (Monastery Porter): his marker colors kept, only the coif fixed white
           "nun-marker-idle": lambda: nun("#eeeeee", HAIR, DRESS, BELT),
           "monk-marker-idle": lambda: monk(DRESS, DRESS, BELT),
+          "nun-marker-walk": lambda: nun("#eeeeee", HAIR, DRESS, BELT, pose="walk"),
+          "monk-marker-walk": lambda: monk(DRESS, DRESS, BELT, pose="walk"),
+          # the mayor visiting Monastery Porter: his man (markers kept, the game dresses him) in a top hat
+          "mayor-idle": lambda: with_hat(lambda: read("man-idle"), "top-hat"),
+          "mayor-walk": lambda: with_hat(lambda: read("man-walk"), "top-hat"),
           "joseph-idle": joseph_idle, "isaiah-idle": isaiah_idle, "zechariah-idle": zechariah_idle,
           "elizabeth-idle": elizabeth_idle, "john-baptist-idle": john_baptist_idle, "gabriel-idle": gabriel_idle,
           "angel-halo-idle": lambda: with_hat(angel_idle, "halo"), "baby-idle": baby_idle, "baby-lying-idle": baby_lying_idle, "angel-idle": angel_idle,

@@ -191,9 +191,9 @@ export const CHECKLISTS = [
     note: "You're the porter, keeping the monastery gate. Visitors come up the path and knock. Monk, Nun and Bishop cover almost everyone: paint Monk and Nun in marker colors (shirt/dress = habit, belt = rope, and for Nun hair = veil) and the game recolors them for every brother, sister, Mother Abbess, the visiting abbot, and all eight porters (including base Brother Porter & Sister Porter starters — and the same base monk/nun models will work across other games like Garden Givers too!). Regular visitors are your usual people (man, man-beard for bearded men, woman, grandfather, grandmother, child, child-girl).",
     items: [
       { ...p("monk-idle", "Monk, standing", "Hooded habit in marker colors (shirt/dress = habit, belt = rope): covers Brother Francis, Brother Thomas, outgoing brothers, the visiting abbot, base Brother Porter, and monk characters across games. My variation (your woman's robe, your man's head, the hood folded down) is ready, in marker colors."), download: "variation:monk-marker-idle" },
-      p("monk-walk", "Monk, walking"),
+      { ...p("monk-walk", "Monk, walking", "My variation is ready: your woman-walk robe under your man-walk head, in marker colors like the standing monk."), download: "variation:monk-marker-walk" },
       { ...p("nun-idle", "Nun, standing", "Habit, wimple and veil in marker colors (shirt/dress = habit, hair = veil): covers Mother Abbess, Sister Porter, and nun characters across games. My variation of your woman is ready, in marker colors (only the wimple is fixed white)."), download: "variation:nun-marker-idle" },
-      p("nun-walk", "Nun, walking"),
+      { ...p("nun-walk", "Nun, walking", "My variation of your woman-walk is ready, in marker colors (only the wimple is fixed white)."), download: "variation:nun-marker-walk" },
       { ...p("bishop-idle", "The bishop, standing", "Purple robe/cassock, pectoral cross, and mitre (hat). My variation is ready: black cassock with purple buttons and sash, gold cross, purple skullcap (the mitre goes only with vestments: see Characters: variations)."), download: "variation:bishop-idle" },
       p("bishop-walk", "The bishop, walking"),
       p("porter-idle", "Porter, standing", "Optional once Monk is made: watching the gate from inside."),
@@ -233,7 +233,8 @@ export const CHECKLISTS = [
     note: "Optional extras: any visitor can have a character of their own (name the files after them, like mayor-idle / mayor-walk). Abbot and Mother Abbess already use Monk and Nun until you make custom ones.",
     items: [
       p("abbot-idle", "The visiting abbot, standing"), p("abbot-walk", "The visiting abbot, walking"),
-      p("mayor-idle", "The mayor, standing", "A sash across the chest."), p("mayor-walk", "The mayor, walking"),
+      { ...p("mayor-idle", "The mayor, standing", "My variation is ready: your man in a black top hat with a red band (his clothes stay marker colors)."), download: "variation:mayor-idle" },
+      { ...p("mayor-walk", "The mayor, walking", "Your man-walk in the same top hat."), download: "variation:mayor-walk" },
       p("mother-idle", "Mother Abbess, standing", "A habit and a veil."), p("mother-walk", "Mother Abbess, walking"),
       p("peddler-idle", "The peddler, standing", "Pots hanging all over him."), p("peddler-walk", "The peddler, walking"),
       p("clown-idle", "The clown, standing"), p("clown-walk", "The clown, walking"),
