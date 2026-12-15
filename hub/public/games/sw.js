@@ -14,7 +14,7 @@ const ASSETS = [
   "/games/diorama/", "/games/diorama/index.html", "/games/diorama/diorama.css",
   "/games/diorama/animals.js", "/games/diorama/catalog.js", "/games/diorama/store.js", "/games/diorama/scene.js", "/games/diorama/app.js", "/games/diorama/tour.js", "/games/diorama/herd.js",
   "/games/diorama/rules.js", "/games/diorama/spots.js", "/games/diorama/seasons.js", "/games/diorama/poses.js", "/games/diorama/items.js", "/games/diorama/swipe.js", "/games/diorama/belfry-props.js", "/games/diorama/stand.js", "/games/diorama/stages.js", "/games/diorama/atmosphere.js", "/js/belfry.js", "/js/stickers.js",
-  "/js/vox.js", "/js/food-voxels.js", "/js/sync-merge.js", "/js/sync.js", "/js/kids.js", "/js/emoji-fallback.js", "/vendor/three-r128.min.js", "/js/sw-offline.js",
+  "/js/vox.js", "/js/food-voxels.js", "/js/season.js", "/js/sync-merge.js", "/js/sync.js", "/js/kids.js", "/js/emoji-fallback.js", "/vendor/three-r128.min.js", "/js/sw-offline.js",
 ];
 
 self.addEventListener("install", (e) => {

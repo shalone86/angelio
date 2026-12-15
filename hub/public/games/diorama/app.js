@@ -1260,6 +1260,8 @@ window.__diorama = {
   startTour: () => tour.start(),
   openWorlds: () => openWorldsModal(),
   switchWorld: (id) => switchWorld(id),
+  // For checks only: show a prepared save (demo mode keeps it in memory)
+  setDiorama: (d) => { diorama = save(d); renderTopBar(); renderBoard(); renderShelf(); },
 };
 
 if ("serviceWorker" in navigator && location.protocol === "https:") {
