@@ -59,7 +59,7 @@ z=4 chin    ..HHH...   y=4      back of the head narrows
 
 ![Orthodox monk hats, and Christmas (Mary, shepherd, 3 Magi)](img/character-hats.png)
 
-Each hat is drawn once on his man's head and snaps onto any of his characters: it follows the head (kids are 1 lower,
+Each hat is drawn once on his man's head and snaps onto any of his characters: it follows the head, found by the eyes (kids are 1 lower,
 the head drops on idle frame 2, his priests sit 1 to the side). A "cap" hat replaces the crown of hair, the way his
 Eastern priest's cap does (the skufia IS his cap: putting it on his priest changes nothing). Tall hats make the file
 taller than 8. Each hat is also saved alone in `docs/wip/hats/` (for his checklist).
@@ -72,7 +72,7 @@ taller than 8. Each hat is also saved alone in `docs/wip/hats/` (for his checkli
 | `biretta-black` / `-purple` / `-red` | priest / bishop / cardinal (2 high: cap and a cross on top) |
 | `halo` / `halo-ring` | saints: a gold disc behind the head (icons) / a ring floating above it |
 | `triregnum` | the Pope in the past (the 3-crown tiara) |
-| `crown-red` / `-blue` / `-green` | the 3 Magi (across the whole head like the biretta: one layer of gold, 4 corner points, a jewel in front). On the old Magi it replaces his crown of hair; on the bearded and young Magi it sits 1 higher, on the hair (`put_hat(..., lift=1)`) |
+| `crown-red` / `-blue` / `-green` | the 3 Magi (across the whole head like the biretta: one layer of gold, 4 corner points, a jewel in front). It replaces the crown of hair on all three |
 
 Also new: `mary-idle` (his woman: deep red veil with 3 gold stars, blue dress) and `shepherd-idle` (his man: head cloth
 with a brown cord, over the shoulders and down the back), plus the Orthodox monk with skufia and with klobuk.
@@ -124,6 +124,7 @@ frames are matched by the head drop, not by position.
 | `baby-idle` | his boy's head on a 2-high swaddled bundle (to be held) |
 | `baby-lying-idle` | the same baby turned to lie face up (the manger) |
 | `angel-idle` | his woman in white with a gold sash and two wings behind the shoulders (shifted 1 right) |
+| `mary-holding-baby-idle`, `joseph-holding-baby-idle` | double size (16³: every voxel 2 × 2 × 2, his style unchanged) holding the normal-size baby across both arms |
 | `magi-old/bearded/young-idle`, `mary-idle`, `shepherd-idle` | see Hats above |
 
 ## Clergy clothes

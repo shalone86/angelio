@@ -206,10 +206,16 @@ HATS = {  # name: (voxels, replaces the crown of hair)
 }
 
 
+def head_at(f):
+    """Where the head is, found from the eyes (wings or a tall hat can't fool it): his eyes sit 2 below the crown of hair,
+    the left eye at x2 on his man (x3 on his priests). Returns (crown layer, sideways shift)."""
+    eyes = [(x, z) for x, _, z, c in f if c == "#0066ff"]
+    return max(z for _, z in eyes) + 2, min(x for x, _ in eyes) - 2
+
+
 def hat_on(f, hat, lift=0):
     """The hat's voxels placed on this frame's head (lift: that many voxels higher, sitting on the hair)."""
-    top = max(z for _, _, z, _ in f)  # adults 7 (6 on idle frame 2), kids 1 lower
-    dx = min(x for x, _, z, _ in f if z == top) - 2  # his crown starts at x2 (x3 on his priests)
+    top, dx = head_at(f)
     return {(x + dx, y, z + top - 7 + lift): c for x, y, z, c in HATS[hat][0]}
 
 
@@ -217,8 +223,8 @@ def put_hat(frames, hat, lift=0):
     """A cap hat replaces the whole top layer (his crown of hair, gray or not); a lifted hat sits on top of it."""
     cap, out = HATS[hat][1] and not lift, []
     for f in frames:
-        top, hv = max(z for _, _, z, _ in f), hat_on(f, hat, lift)
-        keep = [v for v in f if v[:3] not in hv and not (cap and v[2] == top)]
+        (top, dx), hv = head_at(f), hat_on(f, hat, lift)
+        keep = [v for v in f if v[:3] not in hv and not (cap and v[2] == top and dx + 1 <= v[0] <= dx + 5)]
         out.append(keep + [(*k, c) for k, c in hv.items()])
     return out
 
@@ -357,6 +363,30 @@ def baby_lying_idle():
     return head_b, kids, pal, [lying for _ in frames]
 
 
+def double(frames):
+    """Twice the size (16 × 16 × 16): every voxel becomes 2 × 2 × 2, so his style stays exactly the same."""
+    return [[(2 * x + i, 2 * y + j, 2 * z + k, c) for x, y, z, c in f for i in (0, 1) for j in (0, 1) for k in (0, 1)] for f in frames]
+
+
+def holding_baby(maker, sleeve):
+    """A grown-up at double size holding the baby (normal size) in front, across both arms: the arms (sleeves, then
+    hands) reach forward from where his hands are; the baby lies sideways in them, face to the front."""
+    head_b, kids, pal, frames = maker()
+    _, _, _, baby = baby_idle()
+    b = baby[0]
+    cradle = [(4 + z, y - 2, 2 + (5 - x), c) for x, y, z, c in b]  # turned on his side: head to one side, face front
+    out = []
+    for f in double(frames):
+        v = {(x, y, z): (sleeve if c == "#cccc99" and z <= 3 else c) for x, y, z, c in f}  # his hands become sleeves
+        for x in (2, 3, 10, 11):
+            for z in (2, 3):
+                for y in (4, 5): v[(x, y, z)] = sleeve
+                for y in (2, 3): v[(x, y, z)] = "#cccc99"  # hands (his skin marker)
+        v.update({(x, y, z): c for x, y, z, c in cradle})
+        out.append([(*k, c) for k, c in v.items()])
+    return head_b, kids, pal, out
+
+
 WING, WING_EDGE = "#fbf8ee", "#e6d39a"
 
 
@@ -385,8 +415,10 @@ MAKERS = {"old-man-idle": old_man_idle,
           "magi-old-idle": lambda: with_hat(old_man_idle, "crown-red"),
           "joseph-idle": joseph_idle, "baby-idle": baby_idle, "baby-lying-idle": baby_lying_idle, "angel-idle": angel_idle,
           "pope-triregnum-idle": lambda: with_hat(lambda: recolor_top("priest-mass-idle", pallium), "triregnum"),
-          "magi-bearded-idle": lambda: (lambda h, k, p, f: (h, k, p, put_hat(f, "crown-blue", lift=1)))(*monk_free("man-beard-idle")),
-          "magi-young-idle": lambda: (lambda h, k, p, f: (h, k, p, put_hat(f, "crown-green", lift=1)))(*monk_free("man-idle")),
+          "magi-bearded-idle": lambda: with_hat(lambda: monk_free("man-beard-idle"), "crown-blue"),
+          "magi-young-idle": lambda: with_hat(lambda: monk_free("man-idle"), "crown-green"),
+          "mary-holding-baby-idle": lambda: holding_baby(mary_idle, "#2a4f8f"),
+          "joseph-holding-baby-idle": lambda: holding_baby(joseph_idle, "#3f6b4a"),
           "priest-cassock-idle": lambda: with_hat(lambda: clergy([CASSOCK] * 4, CASSOCK, chest=COLLAR), "biretta-black"),
           "priest-choir-idle": lambda: with_hat(lambda: clergy([CASSOCK, SURPLICE, SURPLICE, SURPLICE], SURPLICE), "biretta-black"),
           "bishop-idle": lambda: with_hat(lambda: clothes("everyday", PURPLE), "zucchetto-purple"),
