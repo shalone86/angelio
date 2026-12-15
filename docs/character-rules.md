@@ -66,12 +66,12 @@ taller than 8. Each hat is also saved alone in `docs/wip/hats/` (for his checkli
 
 | Hat | For |
 |---|---|
-| `skufia` (his priest's cap), `klobuk` | Orthodox monks and priests: the skufia every day, the klobuk in church |
-| `mitre-west`, `mitre-east` | bishops |
+| `skufia` (his priest's cap), `klobuk` (3 high) | Orthodox monks and priests: the skufia every day, the klobuk in church |
+| `mitre-west`, `mitre-east` | bishops, only with vestments (his priest-mass and east-priest-phelonion) |
 | `zucchetto-white` / `-red` / `-purple` | Pope / cardinal / bishop |
-| `biretta-black` / `-purple` / `-red` | priest / bishop / cardinal |
+| `biretta-black` / `-purple` / `-red` | priest / bishop / cardinal (2 high: cap and a cross on top) |
 | `halo` | saints (on top of any other hat) |
-| `crown-red` / `-blue` / `-green` | the 3 Magi (each sits on his off-center crown of hair) |
+| `crown-red` / `-blue` / `-green` | the 3 Magi (centered like the skullcaps: one layer of gold, 4 corner points, a jewel in front) |
 
 Also new: `mary-idle` (his woman: deep red veil with 3 gold stars, blue dress) and `shepherd-idle` (his man: head cloth
 with a brown cord, over the shoulders and down the back), plus the Orthodox monk with skufia and with klobuk.

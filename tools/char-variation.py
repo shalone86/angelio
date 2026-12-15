@@ -143,13 +143,13 @@ def skullcap(c):  # his Eastern priest's cap: 3 × 3 where the crown of hair was
     return box(2, 4, 2, 4, 7, 7, c)
 
 
-def biretta(c):  # a square cap with 3 fins (left, right, back) and a tuft in the middle
-    return box(1, 5, 2, 5, 7, 8, c) + box(1, 1, 3, 4, 9, 9, c) + box(5, 5, 3, 4, 9, 9, c) + box(2, 4, 5, 5, 9, 9, c) + [(3, 3, 9, c)]
+def biretta(c):  # 2 high: a square cap where the crown of hair was, and a cross on top (his simpler shape)
+    return box(1, 5, 2, 5, 7, 7, c) + box(1, 5, 3, 4, 8, 8, c) + box(3, 3, 2, 5, 8, 8, c)
 
 
 def klobuk():  # the kamilavka (a black cylinder, flat top a little wider) and its veil down the back
     cyl, veil = "#24242a", "#0e0e10"
-    return box(1, 5, 2, 5, 7, 9, cyl) + box(1, 5, 1, 6, 10, 10, veil) + box(1, 5, 6, 6, 4, 9, veil)
+    return box(1, 5, 2, 5, 7, 8, cyl) + box(1, 5, 1, 6, 9, 9, veil) + box(1, 5, 6, 6, 4, 8, veil)  # 3 high
 
 
 def mitre_west():  # white, two peaks seen from the side as one; gold band and stripe; two lappets at the back
@@ -169,13 +169,11 @@ def halo():  # a gold disc behind the head
     return [(x, 6, z, "#ffd75e") for x in range(0, 7) for z in range(2, 11) if (x - 3) ** 2 + (z - 6) ** 2 <= 10.5]
 
 
-def crown(gem, points):  # a Magi crown sitting on his crown of hair (so it is off-center the same way)
-    ring = [(x, y) for x in range(2, 6) for y in range(2, 5) if x in (2, 5) or y in (2, 4)]
-    v = [(x, y, 8, gem if (y == 2 and x in (3, 4)) else GOLD) for x, y in ring]
-    return v + [(x, y, 9, GOLD) for x, y in ring if (x, y) in points]
+def crown(gem):  # a Magi crown, centered like the skullcaps: one layer of gold, a point up on each corner, a jewel in front
+    return [(x, y, 7, gem if (x, y) == (3, 2) else GOLD) for x in range(2, 5) for y in range(2, 5)] + \
+        [(x, y, 8, GOLD) for x in (2, 4) for y in (2, 4)]
 
 
-CORNERS = {(2, 2), (5, 2), (2, 4), (5, 4)}
 HATS = {  # name: (voxels, replaces the crown of hair)
     "skufia": (skullcap("#000011"), True),  # his own cap color
     "klobuk": (klobuk(), True),
@@ -188,9 +186,9 @@ HATS = {  # name: (voxels, replaces the crown of hair)
     "biretta-purple": (biretta(PURPLE), True),
     "biretta-red": (biretta(RED), True),
     "halo": (halo(), False),
-    "crown-red": (crown(RED, CORNERS), False),
-    "crown-blue": (crown("#2f5fae", {(x, y) for x in range(2, 6) for y in range(2, 5) if (x + y) % 2 == 0}), False),
-    "crown-green": (crown("#2f8f4e", CORNERS | {(3, 2), (4, 2)}), False),
+    "crown-red": (crown("#a3121c"), True),
+    "crown-blue": (crown("#1f4a9a"), True),
+    "crown-green": (crown("#1d7a3e"), True),
 }
 
 
