@@ -1,52 +1,64 @@
-# Brought into the Lesson Studio on Dec 12, 2026 (three/README.md). The notes below are from the sample, when it
-# lived in claude-experiments/projects/threejs-lessons.
-# A three.js lesson for Theophany (January 6), in the same format as the Advent sample (../lesson.yml).
-# SAMPLE: the wording is a placeholder (Claude's), for Shalone to rewrite; the voice is a computer voice until he records
-# his own; the people are grey stand-ins for his <body>-poses.vox files; the picture is a "your picture" card.
-# The set and the props (icon board, dove, water blessing, sprinkling) come from kit.js in this folder.
+# What Is Theophany? A 3D click-along (three/README.md). Brought into the studio Dec 12, 2026; upgraded Dec 15 to the
+# series' way (his rule): his own characters, the prayer corner as home base, and three cut-aways: the river Jordan,
+# the water blessing in a Byzantine church, and a Western church for the one line about the West. No intro or outro;
+# computer voice until he records.
 title: What Is Theophany?
 slug: what-is-theophany
 status: draft
 course: celebrate-3d
 number: 6
 watch_id: what-is-theophany-3d             # its own place in Watch & Sing; `replaces: what-is-theophany` would put it over the old video
-kits: [theophany]
-kicker: A Catechism lesson for Theophany   # the line over the title (build.py puts it in; the shared player still says Advent)
+kits: [theophany, believe, east, advent]   # the room and the icon (theophany), the Jordan (believe), the churches (east, advent)
+kicker: How We Celebrate · Theophany
 voice:
   tts: kokoro
   speaker: am_michael
   say_as: { Theophany: θiˈɑːfəni }          # thee-AH-fuh-nee
 
 images:
-  theophany: { file: images/theophany.jpg, credit: Your picture }   # a Theophany icon of his choosing
+  theophany: { file: images/theophany.jpg, credit: "The Baptism of Christ, icon (late 19th century), Vetka Museum. Wikimedia Commons" }
 
 stage:
-  set: prayer-corner-theophany   # the Advent prayer corner with a white and gold runner, a blessing stand and light from heaven
-  cast:
-    dad:    { body: man-beard, mark: lectern-side, standin: true }
-    kid:    { body: child, mark: rug, standin: true }
-    s1:     { body: child-girl, mark: class-a, pose: sit, hidden: true, standin: true }
-    s2:     { body: child, mark: class-b, pose: sit, hidden: true, standin: true }
-    priest: { body: east-priest, mark: priest-door, hidden: true, standin: true }
+  set: prayer-corner-theophany   # the prayer corner with a white and gold runner, a blessing stand and light from heaven
+  cast:                          # his characters (`figure:`), dressed with `look`
+    dad:    { body: man-beard, figure: man-beard-idle, mark: lectern-side, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    kid:    { body: child, figure: child-idle, mark: rug, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#ffffff", shoes: "#3a2a20" } }
+    s1:     { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
+    s2:     { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+    priest: { body: man-beard, figure: east-priest-phelonion-idle, mark: priest-door, hidden: true, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
   props:
     icon:     { kit: theophany-icon, mark: table, start: empty }     # built piece by piece in the build question
+    picture:  { kit: picture-frame, mark: icon, image: theophany }
     dove:     { kit: dove, mark: window, hidden: true }
-    blessing: { kit: water-blessing, mark: blessing-stand }          # bowl, hand cross, three-branched candle
+    blessing: { kit: water-blessing, mark: blessing-stand }          # the holy water brought home
     sprinkle: { kit: sprinkle, mark: sprinkle }
     board:    { kit: chalkboard, mark: board, title: Theophany }
+  away:                          # whole scenes the lesson cuts to (`go:`), and back (`go: home`)
+    jordan:
+      set: jordan
+      cast:
+        jesus: { body: man-beard, figure: jesus-idle, mark: jesus, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        john:  { body: man-beard, figure: john-baptist-idle, mark: john, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a" } }
+    church:
+      set: byzantine-church
+      cast:
+        priest-ch: { body: man-beard, figure: east-priest-phelonion-idle, mark: priest-blessing, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        kid-ch:    { body: child, figure: child-idle, mark: kid-pray, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#ffffff", shoes: "#3a2a20" } }
+        mom-ch:    { body: woman, figure: woman-idle, mark: mom-pray, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-ch:    { body: man-beard, figure: man-beard-idle, mark: dad-pray, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+      props:
+        stand:          { kit: blessing-table, mark: blessing-table }
+        church-water:   { kit: water-blessing, mark: blessing-top }
+    west:
+      set: church
+      cast:
+        priest-west: { body: man, figure: priest-mass-idle, mark: priest, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
 
 sections:
   - id: title
     hold: 3.2
     cues:
       - { at: 0, camera: wide, card: title }
-
-  # His intro: he writes the start (before this last sentence) on the Script tab and records it.
-  - id: intro
-    say: I'm your host Shalone Cason, and let's begin in the name of the Father and of the Son and of the Holy Spirit.
-    cues:
-      - { at: 0, camera: dad, card: none, dad: wave }
-      - { at: end, dad: stand }
 
   - id: lead
     say: On January sixth, Byzantine Catholics keep the feast of Theophany. The Catechism tells us what happened.
@@ -58,7 +70,7 @@ sections:
     say: 'the Holy Spirit, in the form of a dove, comes upon Jesus and a voice from heaven proclaims, "This is my beloved Son."'
     quote: { cite: Catechism 535, highlight: "This is my beloved Son" }
     cues:
-      - { at: 0, camera: lectern, card: quote, dad: stand }
+      - { at: 0, go: jordan, camera: wide, card: quote, dad: stand }
       - { at: end, card: none }
 
   - id: explain
@@ -66,15 +78,16 @@ sections:
       Jesus came to John at the river Jordan to be baptized. When Jesus came up out of the water, the heavens were
       opened. The Holy Spirit came down like a dove, and the Father's voice said, This is my beloved Son!
     cues:
-      - { at: 0, camera: wide, card: { image: theophany, caption: The Theophany } }
-      - { at: heavens, camera: heaven, card: none, show: dove, light: window.dawn, kid: peek }
-      - { at: came down, light: dove.descend }
-      - { at: "Father's voice", light: window.rays }
+      - { at: 0, camera: close }
+      - { at: heavens, camera: sky, light: jordan.open }
+      - { at: came down, light: jordan.dove }
+      - { at: "Father's voice", camera: wide }
 
   - id: name
     say: Theophany is a Greek word. It means God appears! At the river Jordan, God shows us who he is.
     cues:
-      - { at: 0, camera: dad, dad: point, kid: stand }
+      - { at: 0, go: home, camera: dad, dad: point }
+      - { at: At the river Jordan, camera: heaven, show: dove, light: window.dawn, kid: peek }
 
   # 1. quiz
   - id: persons
@@ -86,7 +99,7 @@ sections:
       answer: 3
       recap: { say: "How many Persons of the Holy Trinity showed themselves at the Jordan?" }
     cues:
-      - { at: 0, camera: wide, dad: stand }
+      - { at: 0, camera: wide, dad: stand, kid: stand }
 
   # 2. build: the icon gets heaven's voice, the dove and the Son, one at a time
   - id: build
@@ -115,45 +128,45 @@ sections:
       - { at: 0, camera: icon-board }
       - { at: 1.2, kid: stand }
 
-  # the one line about the West (the Magi are the Three Kings lesson's)
+  # the one line about the West (the Magi are the Epiphany lesson's)
   - id: west
     say: In the West, January sixth is the feast of Epiphany, and the Baptism of the Lord comes soon after.
     cues:
-      - { at: 0, camera: dad, dad: point, unlight: window.rays }
+      - { at: 0, go: west, camera: wide, unlight: window.rays }
 
   - id: water
     say: >-
       On Theophany, the priest blesses water at church. He sings, At your baptism in the Jordan, O Lord, worship of the
       Trinity was revealed. Then he dips the cross into the water three times.
     cues:
-      - { at: 0, camera: blessing-wide, show: priest, priest: { walk: priest-spot }, dad: stand, light: blessing.candles }
-      - { at: sings, priest: hold, kid: { walk: blessing-mid } }
+      - { at: 0, go: church, camera: blessing-wide, light: [church.candles, church-water.candles] }
+      - { at: sings, priest-ch: hold }
       - { at: dips the cross, camera: blessing }
 
-  # 3. tap: touch the thing in the room
+  # 3. tap: touch the thing in the scene
   - id: dip
     say: Now you try! Tap the cross to dip it in the water.
     ask:
-      tap: blessing.cross
+      tap: church-water.cross
       q: Tap the cross to dip it in the water.
       hint: 4
       auto: 1.6
       hold: 5.4
-      then: { light: blessing.dip, kid: reach }
+      then: { light: church-water.dip }
       recap:
         say: How many times is the cross dipped in the water? One time, three times, or ten times?
         choose: [{ text: One time, say: one time }, { text: Three times, say: three times }, { text: Ten times, say: ten times }]
         answer: 2
     cues:
-      - { at: 0, camera: blessing, priest: stand }
+      - { at: 0, camera: blessing, priest-ch: stand }
 
   - id: home
     say: >-
       The water is blessed! Families take the holy water home. And after Theophany, the priest comes to bless each home,
       sprinkling it with holy water.
     cues:
-      - { at: 0, camera: blessing, kid: stand }
-      - { at: Families, camera: wide, kid: { walk: rug }, priest: { walk: priest-bless } }
+      - { at: 0, camera: blessing }
+      - { at: Families, go: home, camera: wide, show: priest, priest: { walk: priest-bless } }
       - { at: sprinkling, camera: home, priest: wave, light: sprinkle.spray, dad: wave }
 
   # 4. teach: the child is the teacher
@@ -192,12 +205,6 @@ sections:
       you next time!
     cues:
       - { at: 0, camera: end, dad: wave }
-
-  # His outro: he writes the start (before this last sentence) on the Script tab and records it.
-  - id: outro
-    say: Thanks for learning with us. I've been your host Shalone, and until next time, stay holy, my friends.
-    cues:
-      - { at: 0, camera: end }
 
 # Where each thing the lesson teaches comes from (the parents' Sources view). Every `text` is the source's exact words;
 # `note:` lines are ours. Quotes from Christ – Our Pascha show "not checked yet" until check_sources.py finds them in the

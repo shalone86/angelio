@@ -71,11 +71,16 @@
         "kid-pray": { pos: [0.75, 0, 0.1], face: 2.7 },
         "mom-pray": { pos: [-1.2, 0, 0.3], face: -2.7 },
         "dad-pray": { pos: [1.5, 0, 0.6], face: 2.6 },
+        // Theophany: the water blessing before the icon screen
+        "blessing-table": { pos: [-0.95, 0, -1.2] }, "blessing-top": { pos: [-0.95, 0.726, -1.2], face: 0.3 },
+        "priest-blessing": { pos: [-1.05, 0, -1.75], face: 0.2 },
       },
       shots: {
         wide: { pos: [0.4, 1.7, 4.4], look: [0, 1.4, -2.6] },
         icons: { pos: [0.2, 1.5, 0.9], look: [0, 1.6, -2.9] },
         stand: { pos: [0.6, 1.3, -0.4], look: [1.6, 0.95, -2.0] },
+        blessing: { pos: [-0.5, 1.6, -0.1], look: [-0.98, 0.9, -1.35] },
+        "blessing-wide": { pos: [0.9, 1.75, 1.7], look: [-0.85, 0.9, -1.45] },
       },
       parts: { "church.candles": { fade: 2.5, set(v) { lit = v; } } },
       tick(t, idle) {

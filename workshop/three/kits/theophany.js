@@ -70,7 +70,7 @@
       "blessing-wide": { pos: [0.9, 1.6, 0.3], look: [-1.0, 0.95, -1.75] },
       heaven: { pos: [1.15, 1.55, -0.75], look: [1.55, 1.85, -2.7] },
       blessing: { pos: [-0.55, 1.55, -0.75], look: [-0.8, 0.85, -1.75] },
-      home: { pos: [1.3, 1.6, 2.2], look: [-0.1, 1.0, -0.4] },
+      home: { pos: [1.7, 1.85, 3.1], look: [-0.3, 0.95, -0.6] },
     });
     base.parts["window.rays"] = {
       fade: 1.6,
@@ -231,6 +231,16 @@
   // ───────── the water blessing ─────────
   // On the stand: a brass bowl of water, a hand cross standing in a holder, a three-branched candle behind.
   // Parts: `candles` (lit), `dip` (the cross goes over the bowl, dips three times, comes back; the water shines).
+  // A round stand with a white cloth, for the water blessing in church (the water-blessing prop goes on its top: the
+  // set's `blessing-top` mark, 0.726 up).
+  PROPS["blessing-table"] = function (THREE) {
+    const group = new THREE.Group();
+    const cyl = (rt, rb, h, color, y) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, 32), new THREE.MeshLambertMaterial({ color })); m.position.y = y; m.castShadow = true; m.receiveShadow = true; group.add(m); };
+    cyl(0.2, 0.22, 0.03, "#6e4526", 0.015); cyl(0.045, 0.055, 0.66, "#7a4b28", 0.36); cyl(0.27, 0.27, 0.035, "#8a5a32", 0.70);
+    cyl(0.285, 0.285, 0.01, "#f6f2e8", 0.721); cyl(0.287, 0.287, 0.004, "#d8b04a", 0.715);
+    return { group };
+  };
+
   PROPS["water-blessing"] = function (THREE, { glow, tint }) {
     const group = new THREE.Group();
     const brass = new THREE.MeshLambertMaterial({ color: "#c9a44e", side: THREE.DoubleSide });
