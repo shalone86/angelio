@@ -240,7 +240,7 @@ videos:
   # pagan. New videos (they replace nothing). Christmas first, as soon as it's ready.
   - {id: is-christmas-really-jesus-birthday, title: "Is Christmas Really Jesus' Birthday?", course: celebrate, status: todo,
      lesson: celebrate/03-is-christmas-really-jesus-birthday,
-     note: "Starter script drafted; rework it in your words. Tom Schmidt's 2026 find (Inspiring Philosophy video). Run npm run check (CoP 574)"}
+     note: "Made as a 3D click-along Dec 15, 2026 (celebrate-3d/07-is-christmas-really-jesus-birthday), waiting for your OK. The starter script (celebrate/03) keeps the background notes"}
   - {id: is-halloween-pagan, title: "Is Halloween Pagan?", course: celebrate, status: todo, lesson: celebrate/04-is-halloween-pagan,
      note: "Outline: quotes and facts per point; All Hallows' Eve, Gregory III's November 1, saints' birthdays in heaven"}
   - {id: is-easter-pagan, title: "Is Easter Pagan?", course: celebrate, status: todo, lesson: celebrate/05-is-easter-pagan,
