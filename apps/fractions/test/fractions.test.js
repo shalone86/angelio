@@ -200,3 +200,14 @@ test("Today's Lesson lists every stage of every grade, in order, with a title", 
   assert.equal(isDone({ levels: { "g4-equiv": { done: 1 } } }, "g4-equiv"), true);
   assert.equal(isDone({ levels: { "g4-equiv": { done: 0, stars: 0 } } }, "g4-equiv"), false);
 });
+
+test("cutting a bar: few notches in grades 1–2, twelve from grade 3", () => {
+  for (const st of STAGES.filter((x) => x.grade <= 3)) {
+    for (let seed = 1; seed <= 40; seed++) {
+      for (const q of makeStage(st, seed).filter((x) => x.type === "split")) {
+        if (st.grade <= 2) assert.equal(q.grid, q.n * 2, `${st.id}: ${q.n} parts`);
+        else assert.ok(q.grid >= 12, st.id);
+      }
+    }
+  }
+});

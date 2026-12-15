@@ -139,7 +139,8 @@ function qFair(stage, index, rand) {
 function qSplit(stage, index, rand, dens = stage.dens) {
   const thing = thingFor("bar", rand);
   const n = pick(rand, dens.filter((d) => d >= 2 && d <= 6));
-  const grid = n * Math.ceil(12 / n);
+  // Grades 1–2: one wrong notch between each right one (halves: 3 notches). Grade 3+: 12 slots, so the cuts must be spaced by eye.
+  const grid = stage.grade <= 2 ? n * 2 : n * Math.ceil(12 / n);
   return {
     type: "split", shape: "bar", thing, n, grid,
     prompt: `Cut the ${thing.name} into ${numWord(n)} equal parts. Tap the bar where each cut goes.`,
