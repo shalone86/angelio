@@ -149,7 +149,7 @@ def biretta(c):  # 2 high: a square cap where the crown of hair was, and a cross
 
 def klobuk():  # the kamilavka (a black cylinder, flat top a little wider) and its veil down the back
     cyl, veil = "#24242a", "#0e0e10"
-    return box(1, 5, 2, 5, 7, 8, cyl) + box(1, 5, 1, 6, 9, 9, veil) + box(1, 5, 6, 6, 4, 8, veil)  # 3 high
+    return box(1, 5, 2, 5, 7, 7, cyl) + box(1, 5, 1, 6, 8, 8, veil) + box(1, 5, 6, 6, 4, 7, veil)  # 2 high
 
 
 def mitre_west():  # white, two peaks seen from the side as one; gold band and stripe; two lappets at the back
@@ -192,18 +192,19 @@ HATS = {  # name: (voxels, replaces the crown of hair)
 }
 
 
-def hat_on(f, hat):
-    """The hat's voxels placed on this frame's head."""
+def hat_on(f, hat, lift=0):
+    """The hat's voxels placed on this frame's head (lift: that many voxels higher, sitting on the hair)."""
     top = max(z for _, _, z, _ in f)  # adults 7 (6 on idle frame 2), kids 1 lower
     dx = min(x for x, _, z, _ in f if z == top) - 2  # his crown starts at x2 (x3 on his priests)
-    return {(x + dx, y, z + top - 7): c for x, y, z, c in HATS[hat][0]}
+    return {(x + dx, y, z + top - 7 + lift): c for x, y, z, c in HATS[hat][0]}
 
 
-def put_hat(frames, hat):
-    cap, out = HATS[hat][1], []
+def put_hat(frames, hat, lift=0):
+    """A cap hat replaces the whole top layer (his crown of hair, gray or not); a lifted hat sits on top of it."""
+    cap, out = HATS[hat][1] and not lift, []
     for f in frames:
-        top, hv = max(z for _, _, z, _ in f), hat_on(f, hat)
-        keep = [v for v in f if v[:3] not in hv and not (cap and v[2] == top and v[3] == HAIR)]
+        top, hv = max(z for _, _, z, _ in f), hat_on(f, hat, lift)
+        keep = [v for v in f if v[:3] not in hv and not (cap and v[2] == top)]
         out.append(keep + [(*k, c) for k, c in hv.items()])
     return out
 
@@ -217,6 +218,12 @@ def hat_alone(hat):
     """The hat by itself, moving like his man's head on idle, for his Drawings checklist."""
     head_b, kids, pal, man = read("man-idle")
     return head_b, kids, pal, [[(*k, c) for k, c in hat_on(f, hat).items()] for f in man]
+
+
+def monk_free(name):
+    """His man (or bearded man) as he is, without the inside color."""
+    head_b, kids, pal, frames = read(name)
+    return head_b, kids, pal, [[v for v in f if v[3] != INSIDE] for f in frames]
 
 
 def mary_idle():
@@ -250,12 +257,84 @@ def shepherd_idle():
     return head_b, kids, pal, out
 
 
+# ---- Clergy clothes: the monk's robe body (his woman's dress, his man's head), colored row by row from the hem up
+# (z0 hem, z1 the belt row with the hands, z2, z3 the shoulders). The body stays still on idle; the head drops onto z3
+# on frame 2, as in his priest (whose collar on z3 shows on frame 1 only). Chest pieces: {(x, y, z): color}.
+CASSOCK, SURPLICE, CARDINAL, POPE, POPE_CAPE = "#151518", "#f4f1e8", "#b3141f", "#f7f5ee", "#e9e3d2"
+
+
+def clergy(rows, belt, trim=None, chest={}, beard=False):
+    head_b, kids, pal, frames = monk(DRESS, None, BELT, beard)
+    out = []
+    for f in frames:
+        top = 4 - (7 - max(z for _, _, z, _ in f))  # the head's lowest layer
+        v, chest_now = {}, {k: c for k, c in chest.items() if k[2] < top}
+        for x, y, z, c in f:
+            if c == DRESS: c = trim if trim and (x, y) == (3, 3) else rows[z]
+            elif c == BELT: c = belt
+            v[(x, y, z)] = c
+        v.update(chest_now)
+        out.append([(*k, c) for k, c in v.items()])
+    return head_b, kids, pal, out
+
+
+def recolor_top(name, fn):
+    """One of his vestment priests, with fn(x, y, z, c, top) changing colors (top: the head's lowest layer)."""
+    head_b, kids, pal, frames = read(name)
+    out = []
+    for f in frames:
+        top = 4 - (7 - max(z for _, _, z, _ in f))
+        out.append([(x, y, z, fn(x, y, z, c, top)) for x, y, z, c in f if c != INSIDE])
+    return head_b, kids, pal, out
+
+
+STOLE = ("#ffff00", "#ffff33")  # his stole is one or the other on different frames
+
+
+# Shoulder pieces follow the shoulders: on idle frame 2 the head covers z3, so the shoulders showing are one lower.
+def pallium(x, y, z, c, top):  # the Pope's: a white band on the shoulders (over his stole) and down the front, black cross
+    if c in STOLE and (z == top - 1 or (x, y, z) == (4, 3, top - 2)): return SURPLICE
+    if (x, y, z) == (4, 3, top - 3) and z >= 1: return CASSOCK
+    return c
+
+
+def omophorion(x, y, z, c, top):  # the Eastern bishop's: white over the shoulders and across the chest under the beard,
+    vest = ("#ffcc66", "#ffff33", "#000011")  # with red crosses on the shoulders and the front
+    if c in vest and z == top - 1: return "#a3121c" if (x, y) in ((2, 3), (6, 3)) else SURPLICE
+    if c in vest and y == 2 and z == top - 2: return "#a3121c" if x == 4 else SURPLICE
+    return c
+
+
+def clothes(kind, color):
+    """Everyday: black cassock with colored buttons and sash, gold cross. Choir: colored cassock, white rochet, colored cape."""
+    if kind == "everyday": return clergy([CASSOCK] * 4, color, trim=color, chest=CROSS)
+    return clergy([color, SURPLICE, color, color], SURPLICE, chest=CROSS)
+
+
+CROSS = {(3, 3, 2): GOLD}  # pectoral cross, mid-chest (shows on both frames)
+COLLAR = {(3, 3, 3): "#ffffff"}  # his priest's collar spot
+
+
 MAKERS = {"old-man-idle": old_man_idle,
           **{k: (lambda v=v: nun(*v)) for k, v in NUNS.items()},
           **{k: (lambda v=v: monk(*v)) for k, v in MONKS.items()},
           "monk-orthodox-skufia-idle": lambda: with_hat(lambda: monk(*MONKS["monk-orthodox-idle"]), "skufia"),
           "monk-orthodox-klobuk-idle": lambda: with_hat(lambda: monk(*MONKS["monk-orthodox-idle"]), "klobuk"),
-          "mary-idle": mary_idle, "shepherd-idle": shepherd_idle}
+          "mary-idle": mary_idle, "shepherd-idle": shepherd_idle,
+          "magi-old-idle": lambda: with_hat(old_man_idle, "crown-red"),
+          "magi-bearded-idle": lambda: (lambda h, k, p, f: (h, k, p, put_hat(f, "crown-blue", lift=1)))(*monk_free("man-beard-idle")),
+          "magi-young-idle": lambda: (lambda h, k, p, f: (h, k, p, put_hat(f, "crown-green", lift=1)))(*monk_free("man-idle")),
+          "priest-cassock-idle": lambda: with_hat(lambda: clergy([CASSOCK] * 4, CASSOCK, chest=COLLAR), "biretta-black"),
+          "priest-choir-idle": lambda: with_hat(lambda: clergy([CASSOCK, SURPLICE, SURPLICE, SURPLICE], SURPLICE), "biretta-black"),
+          "bishop-idle": lambda: with_hat(lambda: clothes("everyday", PURPLE), "zucchetto-purple"),
+          "bishop-choir-idle": lambda: with_hat(lambda: clothes("choir", PURPLE), "biretta-purple"),
+          "bishop-mass-idle": lambda: with_hat(lambda: recolor_top("priest-mass-idle", lambda *a: a[3]), "mitre-west"),
+          "cardinal-idle": lambda: with_hat(lambda: clothes("everyday", CARDINAL), "zucchetto-red"),
+          "cardinal-choir-idle": lambda: with_hat(lambda: clothes("choir", CARDINAL), "biretta-red"),
+          "pope-idle": lambda: with_hat(lambda: clergy([POPE, POPE, POPE_CAPE, POPE_CAPE], POPE_CAPE, chest=CROSS), "zucchetto-white"),
+          "pope-mass-idle": lambda: with_hat(lambda: recolor_top("priest-mass-idle", pallium), "mitre-west"),
+          "east-bishop-idle": lambda: with_hat(lambda: clergy([CASSOCK] * 4, CASSOCK, chest={(3, 3, 1): GOLD}, beard=True), "klobuk"),
+          "east-bishop-liturgy-idle": lambda: with_hat(lambda: recolor_top("east-priest-phelonion-idle", omophorion), "mitre-east")}
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all

@@ -57,7 +57,7 @@ z=4 chin    ..HHH...   y=4      back of the head narrows
 
 ## Hats
 
-![Orthodox monk, bishops and Pope, birettas, Christmas](img/character-hats.png)
+![Orthodox monk hats, and Christmas (Mary, shepherd, 3 Magi)](img/character-hats.png)
 
 Each hat is drawn once on his man's head and snaps onto any of his characters: it follows the head (kids are 1 lower,
 the head drops on idle frame 2, his priests sit 1 to the side). A "cap" hat replaces the crown of hair, the way his
@@ -66,12 +66,12 @@ taller than 8. Each hat is also saved alone in `docs/wip/hats/` (for his checkli
 
 | Hat | For |
 |---|---|
-| `skufia` (his priest's cap), `klobuk` (3 high) | Orthodox monks and priests: the skufia every day, the klobuk in church |
+| `skufia` (his priest's cap), `klobuk` (2 high) | Orthodox monks and priests: the skufia every day, the klobuk in church |
 | `mitre-west`, `mitre-east` | bishops, only with vestments (his priest-mass and east-priest-phelonion) |
 | `zucchetto-white` / `-red` / `-purple` | Pope / cardinal / bishop |
 | `biretta-black` / `-purple` / `-red` | priest / bishop / cardinal (2 high: cap and a cross on top) |
 | `halo` | saints (on top of any other hat) |
-| `crown-red` / `-blue` / `-green` | the 3 Magi (centered like the skullcaps: one layer of gold, 4 corner points, a jewel in front) |
+| `crown-red` / `-blue` / `-green` | the 3 Magi (centered like the skullcaps: one layer of gold, 4 corner points, a jewel in front). On the old Magi it replaces his crown of hair; on the bearded and young Magi it sits 1 higher, on the hair (`put_hat(..., lift=1)`) |
 
 Also new: `mary-idle` (his woman: deep red veil with 3 gold stars, blue dress) and `shepherd-idle` (his man: head cloth
 with a brown cord, over the shoulders and down the back), plus the Orthodox monk with skufia and with klobuk.
@@ -114,6 +114,28 @@ the same shape as the tip of the woman's hair at the back (he likes it, even if 
 
 `python3 tools/char-variation.py` remakes them all. Note: his files don't keep their two frames in the same order, so
 frames are matched by the head drop, not by position.
+
+## Clergy clothes
+
+![Priest, bishop, cardinal, Pope, Eastern bishop](img/character-clergy.png)
+
+Robes use the monk's body (his woman's dress, his man's head), colored row by row. Mass/Liturgy outfits are his own
+vestment priests with one change each. Mitres go only on vestments.
+
+| File | Clothes | Hat |
+|---|---|---|
+| `priest-cassock-idle` | black cassock, his white collar | black biretta |
+| `priest-choir-idle` | cassock + white surplice | black biretta |
+| `bishop-idle` / `cardinal-idle` | black cassock, purple / red buttons and sash, gold cross | purple / red skullcap |
+| `bishop-choir-idle` / `cardinal-choir-idle` | purple / red cassock, white rochet, short cape, gold cross | purple / red biretta |
+| `bishop-mass-idle` | his priest-mass | Western mitre |
+| `pope-idle` | white cassock, short white cape and sash, gold cross | white skullcap |
+| `pope-mass-idle` | his priest-mass + pallium (white band, black cross) | Western mitre |
+| `east-bishop-idle` | black riassa, his beard, gold panagia | klobuk |
+| `east-bishop-liturgy-idle` | his phelonion priest + omophorion (white, red crosses) | Eastern mitre |
+
+A cardinal at Mass looks like a bishop at Mass (the red skullcap is under the mitre). Shoulder pieces (cape, pallium,
+omophorion) drop with the shoulders on idle frame 2; chest crosses stay put.
 
 ## What's coming (his list)
 
