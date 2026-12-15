@@ -102,7 +102,8 @@ export function makeThree({lessonPath, audioFile, sendFile, json, readBody, http
    * The click-along page as one file to keep or put on a website: the child plays along, with no studio buttons and no
    * stand-in labels. Its scripts, voice and pictures are inside it; three.js and the fonts still come from the internet.
    */
-  async function standalone(id) {
+  /** The lesson as the click-along plays it outside the studio: its voice and pictures inside it (data: addresses). */
+  async function inlined(id) {
     const {lesson} = build(id, {preview: false});
     const MIME = {'.m4a': 'audio/mp4', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp'};
     const tmp = path.join(distDir(id), `.click-along-${process.pid}.m4a`);
@@ -121,6 +122,25 @@ export function makeThree({lessonPath, audioFile, sendFile, json, readBody, http
       }
       for (const im of Object.values(lesson.images ?? {})) if (im?.file) { const d = await inline(im.file); if (d) im.file = d; else delete im.file; }
     } finally { fs.rmSync(tmp, {force: true}); }
+    return lesson;
+  }
+
+  /**
+   * The click-along for Watch & Sing (one JSON file, its voice and pictures inside): what "Approve and send" uploads for
+   * a 3D lesson instead of a video. Watch & Sing has the engine (apps/watch/public/js/lesson3d/, from tools/lesson3d-sync.mjs).
+   * Written to dist/…/click-along.json.
+   */
+  async function bundle(id) {
+    const lesson = await inlined(id);
+    const kits = kitNames(lesson).filter((k) => fs.existsSync(path.join(THREE_DIR, 'kits', `${k}.js`)));
+    const file = path.join(distDir(id), 'click-along.json');
+    fs.mkdirSync(path.dirname(file), {recursive: true});
+    fs.writeFileSync(file, JSON.stringify({v: 1, lesson, kits}));
+    return file;
+  }
+
+  async function standalone(id) {
+    const lesson = await inlined(id);
     const js = (f) => `<script>\n${fs.readFileSync(path.join(THREE_DIR, f), 'utf8').replace(/<\/script/gi, '<\\/script')}\n</script>`;
     const kits = kitNames(lesson).filter((k) => fs.existsSync(path.join(THREE_DIR, 'kits', `${k}.js`))).map((k) => js(`kits/${k}.js`)).join('\n');
     const html = fs.readFileSync(path.join(THREE_DIR, 'page.html'), 'utf8')
@@ -245,5 +265,5 @@ export function makeThree({lessonPath, audioFile, sendFile, json, readBody, http
     return false;
   }
 
-  return {detail, get, post};
+  return {detail, get, post, bundle};
 }

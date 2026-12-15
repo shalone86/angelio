@@ -16,7 +16,7 @@ import { checkDrawing, artSlug, emptyArt } from "../public/js/art-content.js";
 import { cleanScene } from "../public/games/diorama/catalog.js";
 import { readVox, MAX_VOX_BYTES } from "../public/js/vox.js";
 
-const TYPES = { "video/mp4": "mp4", "video/quicktime": "mov", "video/webm": "webm", "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif", "audio/mpeg": "mp3", "audio/mp4": "m4a", "audio/wav": "wav", "application/pdf": "pdf" };
+const TYPES = { "video/mp4": "mp4", "video/quicktime": "mov", "video/webm": "webm", "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif", "audio/mpeg": "mp3", "audio/mp4": "m4a", "audio/wav": "wav", "application/pdf": "pdf", "application/json": "json" }; // json: a 3D lesson's click-along (Watch & Sing)
 const REPO = "shalone86/angelio";
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });

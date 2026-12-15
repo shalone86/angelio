@@ -1020,8 +1020,11 @@ async function handle(req, res) {
     if (p === '/api/publish') {
       // This request comes only from him "Approve" click: that click is his approval.
       const dir = lessonPath(id);
-      if (!fs.existsSync(path.join(distDir(id), 'lesson.mp4'))) throw httpError(400, 'Make the video first.');
+      // a 3D lesson goes to Watch & Sing as its click-along (no video needed); any other needs its video
+      const isThree = loadLesson(dir).three;
+      if (!isThree && !fs.existsSync(path.join(distDir(id), 'lesson.mp4'))) throw httpError(400, 'Make the video first.');
       if (job?.running) throw httpError(409, 'Still busy; try again in a moment.');
+      if (isThree) await three().bundle(id);
       setStatus(dir, 'reviewed');
       return json(res, 200, startJob('publish', id, 'scripts/send-to-angelio.mjs'));
     }

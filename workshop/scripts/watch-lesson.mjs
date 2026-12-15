@@ -30,8 +30,8 @@ export function watchQuiz(q, where) {
 }
 
 /** {lesson, course, segments, points} from loadLesson → a Watch & Sing lesson (id, title, quiz, transcript, sources). */
-export function watchLesson(info, {video, poster} = {}) {
-  if (info.three || isThree(info.lesson)) return watchThree(info, {video, poster}); // a 3D lesson (three/README.md)
+export function watchLesson(info, {video, poster, lesson3d} = {}) {
+  if (info.three || isThree(info.lesson)) return watchThree(info, {video, poster, lesson3d}); // a 3D lesson (three/README.md)
   const {lesson, segments, points} = info;
   const id = lesson.watch_id || lesson.replaces || slug(lesson.title);
   const sources = Object.fromEntries((lesson.sources ?? []).map((s) => [s.id, s]));

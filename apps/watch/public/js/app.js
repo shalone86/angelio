@@ -286,6 +286,7 @@ function viewLesson(id, courseId) {
   const nextId = list ? list[list.indexOf(l.id) + 1] : null;
   const next = nextId && lessonById(nextId);
   const back = backTarget({ course, from: prevHash });
+  if (l.lesson3d) return viewClickAlong(l, course, list, next, back);
   app.innerHTML = `
     <section class="watch">
       ${pageHead(back, esc(l.title), esc(course ? `Lesson ${list.indexOf(l.id) + 1} of ${list.length} · ${course.title}` : "Lesson"))}
@@ -316,6 +317,44 @@ function viewLesson(id, courseId) {
     timer = setInterval(() => { n--; if (n <= 0) { clearInterval(timer); location.hash = `#/course/${course.id}/${next.id}`; } else paint(); }, 1000);
   };
   return () => { clearInterval(timer); video.pause(); };
+}
+
+// ───────── a 3D click-along lesson (`lesson3d`, made in the workshop): the child plays it, its questions inside it ─────────
+// lesson3d.html (from tools/lesson3d-sync.mjs) plays the lesson file in a frame; at the end it says how many questions
+// were right the first time, and that gives the stars, like the quiz does.
+function viewClickAlong(l, course, list, next, back) {
+  app.innerHTML = `
+    <section class="watch">
+      ${pageHead(back, esc(l.title), esc(course ? `Lesson ${list.indexOf(l.id) + 1} of ${list.length} · ${course.title}` : "Lesson"))}
+      <div class="click-along"><iframe src="lesson3d.html?src=${encodeURIComponent(l.lesson3d)}" title="${esc(l.title)}" allow="autoplay; fullscreen"></iframe></div>
+      <div class="watch-actions">
+        ${next ? `<a class="btn" href="#/course/${course.id}/${next.id}" data-next-lesson>Next lesson ▶</a>` : ""}
+        ${l.transcript ? `<button class="btn" data-words aria-expanded="false">📖 Read the words</button>` : ""}
+      </div>
+      ${l.transcript ? `<div class="card words" hidden>${l.transcript.map((p) => `<p>${esc(p)}</p>`).join("")}</div>` : ""}
+    </section>`;
+  const frame = app.querySelector(".click-along iframe");
+  const words = app.querySelector(".words"), wbtn = app.querySelector("[data-words]");
+  if (wbtn) wbtn.onclick = () => { words.hidden = !words.hidden; wbtn.setAttribute("aria-expanded", String(!words.hidden)); };
+  const onMsg = (e) => {
+    if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data || typeof e.data.three !== "string") return;
+    const d = e.data;
+    if (d.three === "size" && Number.isFinite(d.h)) frame.style.height = `${Math.min(2000, Math.max(200, Math.ceil(d.h)))}px`;
+    if (d.three === "end") {
+      markWatched(l.id);
+      const total = Math.max(0, d.total | 0), mistakes = Math.max(0, total - (d.right | 0));
+      const nx = next;
+      showFinish(app, {
+        id: l.id, stars: starsFor(mistakes), mistakes, title: "Lesson done!", done: total ? `${total - mistakes} of ${total} right the first time.` : "",
+        again: course ? `#/course/${course.id}/${l.id}` : `#/lesson/${l.id}`, onAgain: route,
+        next: nx ? { href: `#/course/${course.id}/${nx.id}`, label: `Next lesson: ${nx.title} ▶` }
+          : course ? { href: `#/course/${course.id}`, label: `${course.emoji} Course done! Back to ${course.title} ▶` }
+          : { href: "#/", label: "More videos ▶" },
+      });
+    }
+  };
+  addEventListener("message", onMsg);
+  return () => removeEventListener("message", onMsg);
 }
 
 // ───────── the quiz ─────────

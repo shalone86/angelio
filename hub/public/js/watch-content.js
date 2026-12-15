@@ -76,7 +76,8 @@ export function validateLibrary(lib) {
   for (const x of [...lib.lessons, ...lib.songs]) {
     if (x.video != null && x.video !== "" && !isMedia(x.video)) errors.push(`“${x.title}”: the video address doesn't look right.`);
     if (x.poster != null && x.poster !== "" && !isMedia(x.poster)) errors.push(`“${x.title}”: the picture address doesn't look right.`);
-    if (!x.video && !x.hidden) warnings.push(`“${x.title}” has no video yet.`);
+    if (x.lesson3d != null && !/^media\/[\w./-]+\.json$/.test(x.lesson3d)) errors.push(`“${x.title}”: the click-along address doesn't look right.`);
+    if (!x.video && !x.lesson3d && !x.hidden) warnings.push(`“${x.title}” has no video yet.`);
     if (x.date && !/^\d{4}-\d{2}-\d{2}$/.test(x.date)) errors.push(`“${x.title}”: the date should look like 2026-11-17.`);
   }
   for (const s of lib.songs) {

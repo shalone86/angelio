@@ -72,8 +72,11 @@ export function threeQuotes(lesson) {
   return out;
 }
 
-/** A Watch & Sing lesson from a 3D lesson: its questions as a quiz, its lines as the words, its sources as links. */
-export function watchThree(info, {video, poster} = {}) {
+/**
+ * A Watch & Sing lesson from a 3D lesson: its questions as a quiz, its lines as the words, its sources as links, and
+ * `lesson3d`, its click-along file (Watch & Sing plays that instead of a video; the quiz is then inside it).
+ */
+export function watchThree(info, {video, poster, lesson3d} = {}) {
   const {lesson} = info;
   const slug = (t) => clean(t).toLowerCase().replace(/['’]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
   const id = lesson.watch_id || lesson.replaces || slug(lesson.title);
@@ -100,6 +103,6 @@ export function watchThree(info, {video, poster} = {}) {
     ...[].concat(lesson.claims ?? []).flatMap((c) => [].concat(c?.quotes ?? []).map((q) => q?.from)),
   ].filter(Boolean))];
   const links = used.map((sid) => sources[sid]).filter((s) => s && /^https:\/\//.test(s.url ?? '')).map((s) => ({label: s.label, url: s.url}));
-  return {id, title: clean(lesson.title), ...(video ? {video} : {}), ...(poster ? {poster} : {}),
+  return {id, title: clean(lesson.title), ...(video ? {video} : {}), ...(lesson3d ? {lesson3d} : {}), ...(poster ? {poster} : {}),
     ...(lesson.summary ? {about: clean(lesson.summary)} : {}), quiz, transcript, ...(links.length ? {sources: links} : {}), date: new Date().toISOString().slice(0, 10)};
 }

@@ -7,13 +7,19 @@ The three.js lessons (Advent, Philip's Fast, Jesse Tree, Christmas, Epiphany, Th
 |---|---|
 | **Script & recording** | Change any line's words and a question's answers, and record each line. Quotations are locked (they stay exactly as the source says). Write your intro and outro before their last sentence. Your recording always wins over the computer voice. |
 | **3D preview** | Click along like a kid would. Add your pictures. **Save the click-along page**: the lesson as one file, for the apps or a website. |
-| **Video & approval** | **Make the computer voice** for lines you haven't recorded. **Make the video** (the page draws it, ffmpeg makes `lesson.mp4`). Then **Approve and send to Angelio**, as always. |
+| **Video & approval** | **Make the computer voice** for lines you haven't recorded. **Approve and send to Angelio** puts the click-along itself in Watch & Sing (no video needed). **Make the video** is optional (`lesson.mp4`, to keep or share). |
 
 **Does:** your voice, words, answers, pictures, intro and outro; preview; the video and its poster; Watch & Sing with
 its quiz, words and sources; the quote check.
 **Doesn't (yet):** music under the voice, your camera bubble, moving things around the room (that's still lesson.yml),
 your own poses (until your `<body>-poses.vox` files, a cast member with `figure: <slug>` is your idle model in a `look`,
 from `voxels/` or Angelio's variations; without one, a grey stand-in).
+
+**In Watch & Sing** (Dec 2026): kids play the click-along there, not a video. Sending uploads one file
+(`click-along.json`: the lesson with its voice and pictures, about 1–2 MB) as the lesson's `lesson3d`; Watch & Sing's
+`lesson3d.html` plays it with its copy of this engine, and trip mode saves that file instead of a video. Answers sit in a
+new random order every play. **After changing anything in `three/`**, run `node tools/lesson3d-sync.mjs` at the repo root
+and bump `apps/watch/public/sw.js` VERSION (`npm test` fails while the copies differ).
 
 **Cutting away** (Dec 2026): `stage.away: { creation: { set: creation } }` adds a whole other place; a cue `go: creation`
 cuts there (its own shots and parts, e.g. `light: creation.bang`), and `go: home` cuts back to the room. The classroom

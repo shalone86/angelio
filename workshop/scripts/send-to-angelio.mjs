@@ -47,8 +47,10 @@ const dir = lessonDir(arg);
 const info = loadLesson(dir);
 if (info.lesson.status !== 'reviewed') throw new Error('Not approved yet (status: reviewed).');
 const dist = outDir(info.id);
-const video = path.join(dist, 'lesson.mp4');
-if (!fs.existsSync(video)) throw new Error('Make the video first.');
+// A 3D lesson goes as its click-along (the studio writes click-along.json when he approves); others as their video.
+const video = path.join(dist, 'lesson.mp4'), clickAlong = path.join(dist, 'click-along.json');
+if (info.three) { if (!fs.existsSync(clickAlong)) throw new Error('No click-along file yet: press Approve and send in the studio.'); }
+else if (!fs.existsSync(video)) throw new Error('Make the video first.');
 
 console.log('STEP 1/4 Checking the quotations…');
 try { execFileSync(process.execPath, [path.join(ROOT, 'scripts/check-quotes.mjs'), arg], {cwd: ROOT, stdio: 'pipe'}); }
@@ -57,20 +59,22 @@ catch (e) { throw new Error('Quotation check failed: ' + String(e.stdout || e.st
 console.log('STEP 2/4 Making the thumbnail…');
 const thumb = info.kids ? renderKidsThumb(arg) : path.join(dist, 'poster.jpg');
 
-console.log('STEP 3/4 Uploading the video…');
-const videoUrl = await upload(video, 'video/mp4');
+console.log(info.three ? 'STEP 3/4 Uploading the click-along…' : 'STEP 3/4 Uploading the video…');
+const videoUrl = info.three ? null : await upload(video, 'video/mp4');
+const lesson3d = info.three ? await upload(clickAlong, 'application/json') : null;
 const posterUrl = await upload(thumb, thumb.endsWith('.png') ? 'image/png' : 'image/jpeg');
 
 console.log('STEP 4/4 Putting it in Watch & Sing…');
 const cur = await studio('/watch');
 const lib = cur.library;
-const made = watchLesson(info, {video: videoUrl, poster: posterUrl});
+const made = watchLesson(info, {video: videoUrl, poster: posterUrl, lesson3d});
+if (info.three) delete lib.lessons.find((l) => l.id === made.id)?.video; // its click-along takes the old video's place
 const at = lib.lessons.findIndex((l) => l.id === made.id);
 if (at >= 0) lib.lessons[at] = {...lib.lessons[at], ...made}; else lib.lessons.push(made);
 // its course in Watch & Sing: the course's `watch:` id (else its slug), made if it isn't there yet
 const courseId = info.course.watch || info.course.slug;
 let course = lib.courses.find((c) => c.id === courseId);
-if (!course) { course = {id: courseId, title: info.course.watchTitle || info.course.series || info.course.title, items: []}; lib.courses.push(course); }
+if (!course) { course = {id: courseId, title: info.course.watchTitle || info.course.series || info.course.title, emoji: info.course.emoji || '📘', items: []}; lib.courses.push(course); }
 if (!course.items.includes(made.id)) course.items.push(made.id);
 const note = `Workshop: ${made.title}`.slice(0, 60);
 await studio(`/watch?base=${encodeURIComponent(cur.version)}&note=${encodeURIComponent(note)}`, {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(lib)});

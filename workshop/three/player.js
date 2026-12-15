@@ -287,13 +287,15 @@
     // ── choose / teach (and each recap question): cards that light up as they are read; the right one turns gold
     if (a && (a.kind === "choose" || a.kind === "teach")) {
       const s = a.steps[0], done = t >= s.autoAt, since = t - s.autoAt;
-      const rects = layoutCards(c, a.choices, W, H, a.recapOf ? "right" : a.write ? "low" : "auto");
+      const ord = (o.order && o.order(a, a.choices.length)) || a.choices.map((_, i) => i);   // shuffled when a child plays
+      const placed = layoutCards(c, ord.map((i) => a.choices[i]), W, H, a.recapOf ? "right" : a.write ? "low" : "auto");
+      const rects = a.choices.map((_, i) => placed[ord.indexOf(i)]), spot = (i) => ord.indexOf(i) + 1;
       const base = a.recapOf ? a.t0 + 0.35 : s.waitAt - 0.6;
       const end = a.kind === "teach" ? s.autoAt + 0.5 : a.t1 - 0.45;
       const out = 1 - smooth((t - end) / 0.45);
       const wrongs = (o.wrongs && o.wrongs.get(s.id)) || new Map();
       if (a.recapOf) {                                                  // the question, over its cards
-        const r0 = rects[0];
+        const r0 = placed[0];
         c.globalAlpha = smooth((t - a.t0) / 0.4) * out; c.fillStyle = "#fff4e0"; c.font = `800 28px ${FONT_D}`;
         wrapText(c, a.q, r0.w).forEach((l, i, arr) => c.fillText(l, r0.x, r0.y - 18 - (arr.length - 1 - i) * 32));
         c.globalAlpha = 1;
@@ -311,8 +313,8 @@
           if (b.ok) rect = { x: r.x + (b.x - r.w / 2 - r.x) * f, y: r.y + (b.y - r.h / 2 - r.y) * f, w: r.w, h: r.h };
           alpha = 1 - smooth((since - 0.3) / 0.3);
         }
-        drawCard(c, rect, { lines: r.lines, font: r.font, lh: r.lh, num: i + 1, icon: ch.icon, look, alpha, dx: shake, pop: 0.85 + 0.15 * k });
-        if (live && !done && k > 0.6) hits.push({ kind: "choice", step: s, ask: a, i, num: i + 1, right: ch.right, x: r.x, y: r.y, w: r.w, h: r.h });
+        drawCard(c, rect, { lines: r.lines, font: r.font, lh: r.lh, num: spot(i), icon: ch.icon, look, alpha, dx: shake, pop: 0.85 + 0.15 * k });
+        if (live && !done && k > 0.6) hits.push({ kind: "choice", step: s, ask: a, i, num: spot(i), right: ch.right, x: r.x, y: r.y, w: r.w, h: r.h });
       });
       const ri = a.choices.findIndex((ch) => ch.right), rc = rects[ri];
       if (!live) pretend(c, rc.x + rc.w / 2, rc.y + rc.h / 2, t, Math.max(s.waitAt - 0.2, s.autoAt - 1.1), s.autoAt);
@@ -340,15 +342,17 @@
       if (kin > 0) {
         const left = (id) => a.steps.filter((s) => t < s.autoAt && a.build[s.i].takes === id).length;
         const items = a.tray.map((tr) => ({ text: tr.text, icon: tr.icon, count: left(tr.id) }));
-        const rects = layoutCards(c, items, W, H, "tray");
+        const ord = (o.order && o.order(a, items.length)) || items.map((_, i) => i);
+        const placed = layoutCards(c, ord.map((i) => items[i]), W, H, "tray");
+        const rects = items.map((_, i) => placed[ord.indexOf(i)]), spot = (i) => ord.indexOf(i) + 1;
         const wrongs = (o.wrongs && cur && o.wrongs.get(cur.id)) || new Map();
         a.tray.forEach((tr, i) => {
           const r = rects[i], wt = wrongs.get(tr.id);
           const shake = wt != null && o.now - wt < 0.5 ? Math.sin((o.now - wt) * 40) * 9 * (1 - (o.now - wt) / 0.5) : 0;
           const hov = live && o.hover && o.hover.x >= r.x && o.hover.x <= r.x + r.w && o.hover.y >= r.y && o.hover.y <= r.y + r.h;
           const hint = live && cur && o.waiting && o.waiting.id === cur.id && o.waitedFor > (a.hint ?? 6) && spec.takes === tr.id;
-          drawCard(c, r, { lines: r.lines, font: r.font, lh: r.lh, num: i + 1, icon: tr.icon, count: items[i].count, look: hint ? "read" : hov && cur ? "hover" : "idle", alpha: kin, dx: shake });
-          if (live && cur && kin > 0.6) hits.push({ kind: "tray", step: cur, ask: a, id: tr.id, num: i + 1, x: r.x, y: r.y, w: r.w, h: r.h });
+          drawCard(c, r, { lines: r.lines, font: r.font, lh: r.lh, num: spot(i), icon: tr.icon, count: items[i].count, look: hint ? "read" : hov && cur ? "hover" : "idle", alpha: kin, dx: shake });
+          if (live && cur && kin > 0.6) hits.push({ kind: "tray", step: cur, ask: a, id: tr.id, num: spot(i), x: r.x, y: r.y, w: r.w, h: r.h });
         });
         if (!live && cur) { const r = rects[a.tray.findIndex((tr) => tr.id === spec.takes)]; pretend(c, r.x + r.w / 2, r.y + r.h / 2, t, Math.max(cur.waitAt - 0.2, cur.autoAt - 0.9), cur.autoAt); }
       }
@@ -498,6 +502,13 @@
   // ───────── the clock ─────────
   let t = 0, playing = false, waiting = null, waitStart = 0, mode = "play", cc = true, tags = !document.body.classList.contains("app");
   let answered = new Set(), wrongs = new Map(), firstTry = new Map(), note = null, hover = null, lastHits = [];
+  // Where each question's cards sit, shuffled for every play-through, so a child who plays again has to know the answer
+  // and not just where it was. The MP4 keeps the script's order.
+  let orders = new Map();
+  const order = (a, n) => {
+    if (!orders.has(a)) { const p = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } orders.set(a, p); }
+    return orders.get(a);
+  };
   let actx = null, src = null, at0 = 0, t0 = 0, perf0 = 0;
   const misses = [];
   function startAudio(from) {
@@ -514,7 +525,7 @@
     if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
     if (actx && actx.state === "suspended") actx.resume().catch(() => {});
     await voiceReady;
-    if (t >= TL.duration - 0.05) { t = 0; answered.clear(); wrongs.clear(); firstTry.clear(); }
+    if (t >= TL.duration - 0.05) { t = 0; answered.clear(); wrongs.clear(); firstTry.clear(); orders = new Map(); }
     playing = true; if (!waiting) startAudio(t);
     ui();
   }
@@ -663,13 +674,20 @@
       if (mode === "play") for (const s of STEPS) {
         if (!answered.has(s.id) && t < s.waitAt && nt >= s.waitAt) { nt = s.waitAt; waiting = s; waitStart = now; stopAudio(); ui(); break; }
       }
-      if (nt >= TL.duration) { nt = TL.duration; playing = false; stopAudio(); ui(); }
+      if (nt >= TL.duration) {
+        nt = TL.duration; playing = false; stopAudio(); ui();
+        // the end: tell the page around it (Watch & Sing) how many questions the child got right the first time
+        if (mode === "play" && parent !== window) try {
+          const right = STEPS.filter((s) => firstTry.get(s.id)).length;
+          parent.postMessage({ three: "end", total: STEPS.length, right }, location.origin);
+        } catch (e) {}
+      }
       t = nt;
     }
     const st = stage.update(t, now);
     renderer.render(stage.scene, stage.camera);
     lastHits = drawOverlay(octx, st, t, { VW, scale, camera: stage.camera, stageRef: stage, cc, tags, live: mode === "play",
-      waiting, waitedFor: waiting ? now - waitStart : -1, misses, now: performance.now() / 1000, wrongs, firstTry, note, hover, hits: [] });
+      waiting, waitedFor: waiting ? now - waitStart : -1, misses, now: performance.now() / 1000, wrongs, firstTry, note, hover, hits: [], order: mode === "play" ? order : null });
     if (document.activeElement !== scrub) scrub.value = t.toFixed(2);
     timeEl.textContent = `${fmt(t)} / ${fmt(TL.duration)}`;
     if (st.section.id !== lastSec) {

@@ -1722,9 +1722,10 @@ function videoView() {
     el('div', {id: 'ghostpanel'}, jobPanel('publish')),
     publishing ? null : el('div', {class: 'row'}, [
       el('span', {}),
-      el('button', {class: 'btn big primary', text: L.status === 'reviewed' ? 'Send to Angelio again' : 'Approve and send to Angelio', disabled: !L.video || !!(S.job && S.job.running) || !!S.exporting, onclick: approve}),
+      el('button', {class: 'btn big primary', text: L.status === 'reviewed' ? 'Send to Angelio again' : 'Approve and send to Angelio', disabled: (!L.video && !L.three) || !!(S.job && S.job.running) || !!S.exporting, onclick: approve}),
     ]),
-    !L.video ? el('div', {class: 'small muted', text: 'Make the video first.'}) : null,
+    L.three ? el('div', {class: 'small muted', text: 'A 3D lesson goes to Watch & Sing as its click-along: kids play it there, and it saves offline as one small file. No video needed.'})
+      : !L.video ? el('div', {class: 'small muted', text: 'Make the video first.'}) : null,
   ]);
   return el('div', {class: 'stack'}, [recCard, voiceCard, el('section', {class: 'card'}, vidKids), L.kids ? thumbCard() : null, ghostCard].filter(Boolean));
 }

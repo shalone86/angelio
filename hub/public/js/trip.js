@@ -44,9 +44,11 @@ export function mediaKey(p) {
 /**
  * The files one video or song needs for a trip. A song with an animated player (angelio.org/watch, js/song3d/) saves its
  * audio, about 2 MB, instead of its 20–60 MB video: the dancers are drawn on the device from his saved models, and the
- * beat and words are in the library. (Its video is still there online, as "Watch the video".)
+ * beat and words are in the library. (Its video is still there online, as "Watch the video".) A 3D lesson (`lesson3d`)
+ * saves its click-along file (its voice and pictures inside, about 1–2 MB) instead of a video.
  */
 export function itemFiles(x) {
+  if (x.lesson3d) return [x.lesson3d, x.poster]; // a 3D click-along lesson: one small file, played on the device
   const p = x.player ? cleanPlayer(x.player)?.player : null;
   if (p && playable(p)) {
     const audio = p.audio ?? (x.downloads ?? []).find((d) => /Song \(audio\)/.test(d?.kind ?? "") && /\.(mp3|m4a|wav)$/i.test(d?.url ?? ""))?.url;

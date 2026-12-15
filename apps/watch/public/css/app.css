@@ -29,6 +29,10 @@
    no black bars (before, a short window squeezed the video's height inside a full-width box: bars at the sides).
    A video of another shape is letterboxed evenly inside it. */
 .video-wrap { position: relative; width: min(100%, calc(70vh * 16 / 9)); aspect-ratio: 16 / 9; margin-inline: auto; border-radius: 18px; overflow: hidden; background: #000; box-shadow: var(--shadow); }
+/* a 3D click-along lesson: its page in a frame, as tall as it says it is (lesson3d.html) */
+.click-along { width: min(100%, calc(70vh * 16 / 9 + 24px)); margin-inline: auto; border-radius: 18px; overflow: hidden; background: #1b1229; box-shadow: var(--shadow); }
+.click-along iframe { display: block; width: 100%; aspect-ratio: 16 / 10.4; border: 0; }
+.click-along iframe[style*="height"] { aspect-ratio: auto; }
 .video-wrap video { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
 @supports (height: 1dvh) { .video-wrap { width: min(100%, calc(70dvh * 16 / 9)); } }
 .big-play { position: absolute; inset: 0; margin: auto; width: 110px; height: 110px; border-radius: 50%; border: 0; font-size: 3rem;
