@@ -2,7 +2,7 @@
 // carried props (hub/public/games/diorama/rules.js, store.js, poses.js, items.js).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { PIECES, BASES, STAGE_BOX_COST } from "../public/games/diorama/catalog.js";
+import { PIECES, BASES, STAGE_BOX_COST, SEASON_PIECES } from "../public/games/diorama/catalog.js";
 import {
   defaultDiorama, loadDiorama, saveDiorama, canOpenBox, openPrizeBox, boxesOpened, canOpenStageBox, stageChoices,
   openStageBox, checkRibbon, placePiece, stackPiece, giveItem, letGo, movePiece, moveOnto, rotatePiece, removePiece,
@@ -264,8 +264,9 @@ test("poses come from her figures, or from the Mystery Box once he has drawn the
   assert.equal(boxesOpened(r.diorama), boxesOpened(d) + 1);
 });
 
+const SEASONAL_KINDS = new Set(SEASON_PIECES.map((p) => p.item).filter(Boolean));
 test("the carried props: each fits inside its own size and has a model the diorama can draw", () => {
-  assert.deepEqual(ITEM_KINDS.sort(), ["banner", "basket", "bouquet", "bread", "censer", "cross", "flower-box", "hanging-lantern", "ripidion", "taper", "votive", "weathervane", "wreath"]);
+  assert.deepEqual(ITEM_KINDS.filter((k) => !SEASONAL_KINDS.has(k)).sort(), ["banner", "basket", "bouquet", "bread", "censer", "cross", "flower-box", "hanging-lantern", "ripidion", "taper", "votive", "weathervane", "wreath"]);
   for (const kind of ITEM_KINDS) {
     const v = itemVox(kind);
     assert.ok(v.voxels.length > 4, kind);
@@ -277,7 +278,7 @@ test("the carried props: each fits inside its own size and has a model the diora
     const m = itemModel(kind);
     assert.equal(m.vox.frames[0].voxels.length, v.voxels.length);
     for (const [, , , i] of m.vox.frames[0].voxels) assert.ok(m.vox.palette[i], `${kind} palette ${i}`);
-    assert.ok(PIECES.some((p) => p.item === kind), `${kind} is on the shelf`);
+    assert.ok([...PIECES, ...SEASON_PIECES].some((p) => p.item === kind), `${kind} is on the shelf`);
   }
   assert.ok(itemVox("censer").voxels.some((v) => v[3] === "#ccffff"), "the censer smokes");
   assert.equal(itemVox("dragon"), null);

@@ -2,7 +2,8 @@
 // Pure ES module with injectable `store` (localStorage-compatible) so unit tests run cleanly in Node.
 
 import { bellsSpend, deviceId } from "../../js/sync-merge.js";
-import { GRID, STAGE_BOX_COST, boxCostFor, BASES, PIECES, STARTER_IDS, pieceById, baseById, isLightPiece } from "./catalog.js";
+import { GRID, STAGE_BOX_COST, boxCostFor, BASES, PIECES, STARTER_IDS, pieceById, baseById, isLightPiece, isSeasonPiece } from "./catalog.js";
+import { dioramaSeason } from "./seasons.js";
 import { canStack, canHold, emojiWord, canTalk, herdsOf } from "./rules.js";
 import { BODIES, isPoseName } from "./poses.js";
 import { fitsSpot } from "./spots.js";
@@ -200,7 +201,7 @@ function cleanPlaced(list, owns, seenUids, baseId) {
   return out;
 }
 
-export function loadDiorama(store = null, bases = BASES) {
+export function loadDiorama(store = null, bases = BASES, { season = dioramaSeason() } = {}) {
   const s = getStore(store);
   let raw = null;
   try {
@@ -208,7 +209,7 @@ export function loadDiorama(store = null, bases = BASES) {
   } catch {
     raw = null;
   }
-  if (!raw || typeof raw !== "object") return defaultDiorama(bases);
+  if (!raw || typeof raw !== "object") return { ...defaultDiorama(bases), season };
 
   const unlockedSet = new Set(STARTER_IDS);
   if (Array.isArray(raw.unlocked)) {
@@ -228,7 +229,7 @@ export function loadDiorama(store = null, bases = BASES) {
 
   const placed = {};
   const seenUids = new Set();
-  const owns = (id) => unlockedSet.has(id) && !!pieceById(id);
+  const owns = (id) => !!pieceById(id) && (unlockedSet.has(id) || isSeasonPiece(id)); // seasonal ones are kept, packed or not
 
   for (const b of bases) {
     const list = Array.isArray(raw.placed?.[b.id]) ? raw.placed[b.id] : [];
@@ -240,6 +241,18 @@ export function loadDiorama(store = null, bases = BASES) {
       if (!(k in placed) && Array.isArray(list)) placed[k] = list.map((x) => ({ ...x }));
     }
   }
+
+  // Seasonal pieces out of season are packed away; this season's packed ones come back where they were (packSeason)
+  const packed = {};
+  if (raw.packed && typeof raw.packed === "object") {
+    for (const [bid, list] of Object.entries(raw.packed)) {
+      if (!Array.isArray(list)) continue;
+      const rows = list.filter((x) => x && typeof x === "object" && isSeasonPiece(x.id) && (x.spot ? fitsSpot(x.id, x.spot) : validTile(Number(x.gx), Number(x.gz))))
+        .map((x) => (x.spot ? { uid: String(x.uid ?? ""), id: x.id, spot: x.spot, rot: cleanRot(x.rot) } : { uid: String(x.uid ?? ""), id: x.id, gx: Number(x.gx), gz: Number(x.gz), rot: cleanRot(x.rot) }));
+      if (rows.length) packed[bid] = rows;
+    }
+  }
+  const packedOut = packSeason(placed, packed, season);
 
   const base = unlockedBaseSet.has(raw.base) ? raw.base : starters[0];
   const views = {};
@@ -261,8 +274,44 @@ export function loadDiorama(store = null, bases = BASES) {
     tourSeen: raw.tourSeen === undefined ? !!raw.welcomeClaimed : !!raw.tourSeen,
     base,
     views,
-    placed,
+    placed: packedOut.placed,
+    packed: packedOut.packed,
+    season,
+    seasonSaid: typeof raw.seasonSaid === "string" ? raw.seasonSaid.slice(0, 20) : "",
   };
+}
+
+/**
+ * Pack away the seasonal pieces whose season is over, and bring back this season's: each goes back to its own square or
+ * spot when that is free, else it waits in the box. Whoever stood on a packed piece steps down onto its square, and a
+ * seasonal thing in someone's hands is put away. Pure: returns new { placed, packed }.
+ */
+export function packSeason(placedIn, packedIn = {}, season = "") {
+  const placed = {}, packed = {};
+  const outOfSeason = (x) => isSeasonPiece(x.id) && pieceById(x.id).season !== season;
+  for (const [bid, list] of Object.entries(placedIn ?? {})) {
+    const going = list.filter(outOfSeason), gone = new Set(going.map((x) => x.uid));
+    placed[bid] = list.filter((x) => !gone.has(x.uid)).map((x) => {
+      const y = { ...x };
+      if (gone.has(y.on)) delete y.on;
+      if (y.hold && outOfSeason({ id: y.hold })) delete y.hold;
+      return y;
+    });
+    if (going.length) packed[bid] = going.map(({ uid, id, spot, gx, gz, rot }) => (spot ? { uid, id, spot, rot } : { uid, id, gx, gz, rot }));
+  }
+  const uids = new Set(Object.values(placed).flat().map((x) => x.uid));
+  for (const [bid, list] of Object.entries(packedIn ?? {})) {
+    for (const x of list) {
+      const here = placed[bid];
+      const free = here && !outOfSeason(x) && (x.spot ? !here.some((y) => y.spot === x.spot) : !here.some((y) => y.gx === x.gx && y.gz === x.gz));
+      if (!free) { (packed[bid] ??= []).push({ ...x }); continue; }
+      let uid = x.uid || `p-${bid[0]}-back`;
+      while (uids.has(uid)) uid += "x";
+      uids.add(uid);
+      here.push({ ...x, uid });
+    }
+  }
+  return { placed, packed };
 }
 
 /** Save, with `boxCost` (the next Mystery Box's price, or 0 once every prize is out) so every game's finish screen
@@ -329,6 +378,9 @@ const clonePlaced = (placed, bases = BASES) => {
   }
   return out;
 };
+
+/** May this kid use this piece now? Their own, or a seasonal one while its season is on (state.season, set on load). */
+export const hasPiece = (state, id) => !!pieceById(id) && ((state?.unlocked ?? []).includes(id) || (isSeasonPiece(id) && pieceById(id).season === state?.season));
 
 const keepBells = (b) => ({ bells: clampInt(b?.bells), earned: clampInt(b?.earned), spent: clampInt(b?.spent), ...(b?.l ? { l: b.l } : {}) });
 const nextState = (d, bases, patch) => ({
@@ -467,7 +519,7 @@ export function nearestEmpty(list, gx, gz, skip = new Set()) {
 export function placePiece(state, baseId, pieceId, gx, gz, rot = 0, bases = BASES) {
   const bad = canUseBase(state, baseId, bases);
   if (bad) return { ok: false, diorama: state, reason: bad };
-  if (!pieceById(pieceId) || !state.unlocked.includes(pieceId)) return { ok: false, diorama: state, reason: "locked" };
+  if (!hasPiece(state, pieceId)) return { ok: false, diorama: state, reason: "locked" };
   if (!validTile(gx, gz)) return { ok: false, diorama: state, reason: "out-of-bounds" };
 
   const list = state.placed?.[baseId] ?? [];
@@ -484,7 +536,7 @@ export function placePiece(state, baseId, pieceId, gx, gz, rot = 0, bases = BASE
 export function placeOnSpot(state, baseId, pieceId, spot, { fromUid = null } = {}, bases = BASES) {
   const bad = canUseBase(state, baseId, bases);
   if (bad) return { ok: false, diorama: state, reason: bad };
-  if (!pieceById(pieceId) || !state.unlocked.includes(pieceId)) return { ok: false, diorama: state, reason: "locked" };
+  if (!hasPiece(state, pieceId)) return { ok: false, diorama: state, reason: "locked" };
   if (!fitsSpot(pieceId, spot)) return { ok: false, diorama: state, reason: "rule" };
   const list = state.placed?.[baseId] ?? [];
   if (list.some((x) => x.spot === spot && x.uid !== fromUid)) return { ok: false, diorama: state, reason: "occupied" };
@@ -501,7 +553,7 @@ export function placeOnSpot(state, baseId, pieceId, spot, { fromUid = null } = {
 export function stackPiece(state, baseId, pieceId, bottomUid, bases = BASES) {
   const bad = canUseBase(state, baseId, bases);
   if (bad) return { ok: false, diorama: state, reason: bad };
-  if (!pieceById(pieceId) || !state.unlocked.includes(pieceId)) return { ok: false, diorama: state, reason: "locked" };
+  if (!hasPiece(state, pieceId)) return { ok: false, diorama: state, reason: "locked" };
   const list = state.placed?.[baseId] ?? [];
   const bottom = list.find((x) => x.uid === bottomUid);
   if (!bottom || bottom.spot) return { ok: false, diorama: state, reason: "missing" };
@@ -517,7 +569,7 @@ export function stackPiece(state, baseId, pieceId, bottomUid, bases = BASES) {
 export function giveItem(state, baseId, holderUid, itemId, { fromUid = null } = {}, bases = BASES) {
   const bad = canUseBase(state, baseId, bases);
   if (bad) return { ok: false, diorama: state, reason: bad };
-  if (!pieceById(itemId) || !state.unlocked.includes(itemId)) return { ok: false, diorama: state, reason: "locked" };
+  if (!hasPiece(state, itemId)) return { ok: false, diorama: state, reason: "locked" };
   const list = state.placed?.[baseId] ?? [];
   const holder = list.find((x) => x.uid === holderUid);
   if (!holder || holderUid === fromUid) return { ok: false, diorama: state, reason: "missing" };

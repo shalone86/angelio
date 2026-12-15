@@ -59,7 +59,8 @@ test("what fits where: the bell in every kind of spot; people, big things and ho
   for (const id of SPOT_IDS) assert.ok(fitsSpot("prop-church-bell", id), id);
   assert.ok(fitsSpot("decor-wreath", "door") && !fitsSpot("decor-wreath", "roof-left"));
   assert.ok(fitsSpot("decor-weathervane", "roof-left") && !fitsSpot("decor-weathervane", "door"));
-  for (const p of PIECES) if (isPerson(p) || HOLY.has(p.id) || p.animal?.startsWith("cow")) for (const id of SPOT_IDS) assert.equal(fitsSpot(p, id), false, p.id);
+  const OWNER_PICKS = new Set(["prop-lamp"]); // his call (Dec 15, 2026): the sanctuary lamp may stand on a roof
+  for (const p of PIECES) if ((isPerson(p) || HOLY.has(p.id) || p.animal?.startsWith("cow")) && !OWNER_PICKS.has(p.id)) for (const id of SPOT_IDS) assert.equal(fitsSpot(p, id), false, p.id);
   for (const p of PIECES.filter((x) => x.id.startsWith("decor-"))) assert.ok(SPOT_IDS.some((s) => fitsSpot(p, s)), p.id);
   assert.deepEqual([...new Set(Object.values(SPOT_KIND))].sort(), ["hang", "roof", "wall"]);
 });

@@ -335,6 +335,10 @@ collection while giving every game "one more run" depth without heavy downloads:
     animal and the spots it fits glow on the church. Six spots on every backdrop (`spots.js`); his own uploaded ones get theirs from their shape. No new
     mode. Doesn't: free placement on walls, or houses (his designs come later). **Next step:** his son tries it; fix what comes up.
     ![Glowing spots, then decorated](docs/img/diorama-decorate.png)
+  - **Seasonal decorations** (Dec 2026): free on a season tab during Advent, Christmas, All Hallows' Eve and All Saints (Oct 15 to Nov 2),
+    Lent and Easter; packed away after, back in the same spot next year. Props made in code (`catalog.js` SEASON_PIECES); the nativity
+    people appear once he draws them (Drawings: "Voxel Diorama: seasons"). Preview any season: `/games/diorama/?demo&season=easter`.
+    ![Each season's props on the Chapel](docs/img/diorama-seasons.png)
 - **Collectible Tiers & Watch & Sing Rewards (Nov 24, 2026):** Learning games award 2D stickers (`art:` / emoji); the 5 arcade games now award 3D voxel stickers (`vox:`, 18 isometric SVGs baked from `art/vox/` via `tools/vox-stickers.mjs` as the genesis of the Voxel Desk). For **Watch & Sing** songs and videos (planned):
   - **Stained-glass medallions (`glass:`):** glowing stained-glass stickers tied to songs and videos.
   - **Video desk icons / figurines:** topic-based collectibles for each video — either designed in MagicaVoxel (`.vox`, serving double duty as both baked 2D Sticker World stickers and real 3D figurines that sit on the **3D Voxel Desk**) or generated as topic SVGs.

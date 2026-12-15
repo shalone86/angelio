@@ -10,11 +10,18 @@ export const SPOT_KIND = { bell: "hang", "roof-left": "roof", "roof-right": "roo
 export const SPOT_IDS = Object.keys(SPOT_KIND);
 
 const ANY = ["hang", "wall", "roof"];
-const FITS = {
-  "prop-church-bell": ANY, "prop-lantern": ANY, "prop-dove": ["hang", "roof"],
+const FITS = { // the owner's picks (Dec 15, 2026, from the decoration picker), then the seasonal decorations
+  "prop-bell-tower": ["hang", "roof"], "prop-lamp": ["roof"], "prop-lantern": ["roof", "wall"], "prop-lantern-post": ["roof", "wall"],
+  "prop-stone-spire": ["roof"], "prop-clock-tower": ["roof"], "prop-eastern-belfry": ["roof"], "prop-night-tower": ["roof"],
+  "prop-church-bell": ANY, "prop-dove": ["hang", "roof"],
   "decor-wreath": ["hang", "wall"], "decor-banner": ["hang", "wall"], "decor-lantern": ["hang", "wall"],
   "decor-flower-box": ["wall", "roof"], "decor-weathervane": ["roof"],
-  "item-bouquet": ["wall", "roof"], "item-basket": ["roof"], "item-votive": ["roof"], "item-taper": ["roof"],
+  "item-bouquet": ["wall", "roof"], "item-basket": ["roof"], "item-votive": ["roof"], "item-taper": ["roof"], "item-cross": ["hang", "roof"],
+  "season-advent-wreath": ["roof"], "season-advent-door-wreath": ["hang", "wall"], "season-jesse-tree": ["roof"],
+  "season-bethlehem-star": ["hang", "roof"], "season-christmas-tree": ["roof"],
+  "season-jack-o-lantern": ["roof"], "season-pumpkins": ["roof"], "season-saints-banner": ["hang", "wall"],
+  "season-veiled-cross": ["hang", "roof"], "season-crown-thorns": ["hang", "wall"], "season-palms": ["wall", "roof"],
+  "season-lilies": ["roof"], "season-paschal-candle": ["roof"], "season-pascha-basket": ["roof"], "season-easter-banner": ["hang", "wall"],
 };
 const ROOF_ANIMALS = new Set(["cat", "chicken", "duck", "goose", "mouse", "rabbit"]);
 
