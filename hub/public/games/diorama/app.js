@@ -1,5 +1,6 @@
 // 3D Voxel Diorama & Prize Box controller (angelio.org/games/diorama/).
-import { CATEGORIES, DEFAULT_BASES, PIECES, pieceById, baseById, mergeBases, isLightPiece } from "./catalog.js";
+import { CATEGORIES, DEFAULT_BASES, PIECES, SEASON_PIECES, pieceById, baseById, mergeBases, isLightPiece } from "./catalog.js";
+import { DIORAMA_SEASONS, dioramaSeason } from "./seasons.js";
 import {
   loadBells, saveBells, loadDiorama, saveDiorama, demoDiorama, topWorldTabs, lockedRewards, nextBoxCost, DIORAMA_KEY,
   canOpenBox, openPrizeBox, canOpenStageBox, stageChoices, openStageBox, checkRibbon,
@@ -118,7 +119,12 @@ let bases = mergeBases(DEFAULT_BASES, []);
 const posePrizes = (d = diorama) => poseRewards(d, models);
 const save = (d) => saveDiorama(d, activeStore, { bases, poseRewards: posePrizes(d) });
 let bells = DEMO ? saveBells({ bells: 999, earned: 999, spent: 0 }, activeStore) : loadBells();
-let diorama = DEMO ? save(demoDiorama(bases)) : loadDiorama(null, bases);
+// Demo mode can preview any season: ?demo&season=easter (a kid's real save always follows today's date)
+const DEMO_SEASON = new URLSearchParams(location.search).get("season");
+const SEASON = DEMO && DIORAMA_SEASONS[DEMO_SEASON] ? DEMO_SEASON : dioramaSeason();
+let diorama = DEMO ? save({ ...demoDiorama(bases), season: SEASON }) : loadDiorama(null, bases, { season: SEASON });
+/** This season's pieces on the shelf: the props, and his people once he has drawn them. */
+const seasonPieces = () => SEASON_PIECES.filter((p) => p.season === diorama.season && (!p.needsDrawing || p.vox.some((v) => models[v])));
 let category = "all";
 let placingId = null;     // unlocked piece ID armed for tapping tiles
 let selectedUid = null;   // placed item UID currently selected on the board
@@ -414,7 +420,10 @@ function renderBoard(popUid = null) {
 
 function renderShelf() {
   $("#count-pill").textContent = `${diorama.unlocked.length} / ${PIECES.length}`;
-  $("#cats").innerHTML = CATEGORIES.map((c) =>
+  const seasonal = seasonPieces(), sInfo = DIORAMA_SEASONS[diorama.season];
+  if (category === "season" && !seasonal.length) category = "all";
+  const cats = seasonal.length && sInfo ? [CATEGORIES[0], { id: "season", label: sInfo.label, emoji: sInfo.emoji }, ...CATEGORIES.slice(1)] : CATEGORIES;
+  $("#cats").innerHTML = cats.map((c) =>
     `<button type="button" class="cat-tab" role="tab" data-cat="${c.id}" aria-selected="${category === c.id}">${c.emoji} ${c.label}</button>`
   ).join("");
 
@@ -422,8 +431,10 @@ function renderShelf() {
   for (const item of currentItems()) counts[item.id] = (counts[item.id] ?? 0) + 1;
 
   const unlockedSet = new Set(diorama.unlocked);
-  const shown = PIECES.filter((p) => category === "all" || p.category === category);
+  for (const p of seasonal) unlockedSet.add(p.id);
+  const shown = category === "season" ? [...seasonal] : PIECES.filter((p) => category === "all" || p.category === category);
   shown.sort((a, b) => Number(unlockedSet.has(b.id)) - Number(unlockedSet.has(a.id)));
+  if (category === "all") shown.unshift(...seasonal); // this season's things first
 
   $("#shelf").innerHTML = shown.map((p) => {
     const owned = unlockedSet.has(p.id);
@@ -439,7 +450,7 @@ function renderShelf() {
     const img = thumbs[p.id]
       ? `<img class="piece-thumb" src="${thumbs[p.id]}" alt="" width="64" height="64">`
       : `<div class="piece-mystery">🧱</div>`;
-    return `<button type="button" class="piece-card${armed ? " armed" : ""}" data-piece="${p.id}" aria-pressed="${armed}">
+    return `<button type="button" class="piece-card${armed ? " armed" : ""}${p.season ? " seasonal" : ""}" data-piece="${p.id}" aria-pressed="${armed}">
       <span class="rarity-dot ${p.rarity}"></span>
       ${qty ? `<span class="piece-qty">×${qty}</span>` : ""}
       ${img}
@@ -1170,10 +1181,17 @@ $("#help-btn").onclick = toggleHelp;
 // ───────── Boot ─────────
 renderTopBar();
 renderBoard();
-thumbs = renderThumbnails(PIECES, models);
+thumbs = renderThumbnails([...PIECES, ...SEASON_PIECES.filter((p) => !p.needsDrawing)], models);
 renderShelf();
 
 if (!DEMO && !diorama.tourSeen && !location.hash) setTimeout(() => tour.start(), 900);
+// A new season: say so once, and open the shelf on its tab (Advent, Christmas, All Saints, Lent, Easter)
+else if (DIORAMA_SEASONS[diorama.season] && diorama.seasonSaid !== diorama.season && !location.hash) {
+  category = "season";
+  renderShelf();
+  setTimeout(() => say(DIORAMA_SEASONS[diorama.season].hello), 700);
+  if (!DEMO) diorama = save({ ...diorama, seasonSaid: diorama.season });
+}
 if (location.hash === "#box") openPrizeModal();
 else if (location.hash === "#worlds") openWorldsModal();
 
@@ -1207,13 +1225,13 @@ loadStudioScenes().then(async (custom) => {
       for (const b of bases) placed[b.id] ??= [];
       diorama = save({ ...diorama, unlockedBases: bases.map((b) => b.id), placed });
     } else {
-      diorama = loadDiorama(null, bases);
+      diorama = loadDiorama(null, bases, { season: SEASON });
     }
     renderTopBar();
     renderBoard();
   }
   const allSlugs = [
-    ...PIECES.flatMap((p) => p.vox ?? []),
+    ...[...PIECES, ...SEASON_PIECES].flatMap((p) => p.vox ?? []),
     ...bases.map((b) => b.backdropSlug).filter(Boolean),
     // His poses: one "<body>-poses" file each, the body's own drawings, or one file per pose (docs/diorama-poses.md)
     ...Object.entries(BODIES).flatMap(([body, b]) => [
@@ -1223,7 +1241,7 @@ loadStudioScenes().then(async (custom) => {
   const loaded = await loadModels(allSlugs);
   if (Object.keys(loaded).length) {
     models = loaded;
-    thumbs = renderThumbnails(PIECES, models);
+    thumbs = renderThumbnails([...PIECES, ...SEASON_PIECES.filter((p) => !p.needsDrawing || p.vox.some((v) => loaded[v]))], models);
     renderBoard();
     renderShelf();
   }

@@ -215,6 +215,8 @@ button, a { font: inherit; color: inherit; }
 .piece-card.armed {
   border-color: var(--teal); background: #e8fbf4; box-shadow: 0 0 0 3px rgb(22 163 116 / .25);
 }
+.piece-card.seasonal { background: #f4edff; border-color: #c9b3ef; }
+.piece-card.seasonal.armed { border-color: var(--teal); background: #e8fbf4; }
 .piece-card.locked {
   background: #f5f8fc; border-style: dashed; box-shadow: none; color: var(--muted);
 }
@@ -390,6 +392,7 @@ button, a { font: inherit; color: inherit; }
   .count-pill { background: #1e3a63; color: #a8d4ff; }
   .clear-btn { background: #223556; color: #cfe0f5; }
   .piece-card.armed { background: #133b2e; }
+  .piece-card.seasonal { background: #2e2447; border-color: #5d4a8a; }
   .piece-card.locked { background: #16243b; }
   .piece-mystery { color: #a8c7eb; }
   .sel-btns button { background: #253a5c; color: #eaf3ff; }

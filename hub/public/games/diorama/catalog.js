@@ -471,8 +471,44 @@ export const PIECES = [
   },
 ];
 
+// ── Seasonal pieces: free while their season of the Church's year is on (seasons.js), never in a Prize Box. When the
+// season ends, the ones set out are packed away and come back next year (store.js). Props are made in items.js; the
+// people are his drawings only (never made in code): they show up on the shelf once he uploads them. ──
+const S = (season, id, name, item, fit, blurb, extra = {}) => ({
+  id: `season-${id}`, name, category: "props", rarity: "special", season, item, fit, vox: [`diorama-${item}`], blurb, sound: "chime", ...extra,
+});
+const who = (season, id, name, blurb) => ({
+  id: `season-${id}`, name, category: "people", rarity: "special", season, vox: [`diorama-${id}`], needsDrawing: true, blurb, sound: "pop",
+});
+export const SEASON_PIECES = [
+  S("advent", "advent-wreath", "Advent Wreath", "advent-wreath", [8, 7], "Three purple candles and one rose. Light one more each week of Advent!"),
+  S("advent", "advent-door-wreath", "Advent Door Wreath", "advent-door-wreath", [7, 8], "A green wreath with a purple bow. We're waiting for Jesus!"),
+  S("advent", "jesse-tree", "Jesse Tree", "jesse-tree", [8, 14], "Each little sign tells a story from the Bible, all the way to Jesus."),
+  S("christmas", "manger", "Manger", "manger", [8, 6], "A wooden manger full of straw, a bed for baby Jesus."),
+  S("christmas", "bethlehem-star", "Star of Bethlehem", "bethlehem-star", [7, 10], "The bright star that led the Wise Men to Jesus."),
+  S("christmas", "christmas-tree", "Christmas Tree", "christmas-tree", [8, 13], "A little tree with a gold star on top. Merry Christmas!"),
+  who("christmas", "nativity-mary", "Mary", "Mary, the mother of Jesus."),
+  who("christmas", "nativity-joseph", "Saint Joseph", "Joseph, who took care of Mary and Jesus."),
+  who("christmas", "nativity-baby-jesus", "Baby Jesus", "Jesus is born! Put Him in the manger."),
+  who("christmas", "nativity-shepherd", "Shepherd", "A shepherd who came to see the baby."),
+  who("christmas", "nativity-angel", "Angel", "Glory to God in the highest!"),
+  who("christmas", "nativity-wise-man", "Wise Man", "A king from the East, bringing a gift."),
+  S("hallowtide", "jack-o-lantern", "Jack-o'-Lantern", "jack-o-lantern", [6, 6], "A glowing pumpkin for All Hallows' Eve, the night before All Saints' Day."),
+  S("hallowtide", "pumpkins", "Pumpkins", "pumpkins", [8, 5], "Three pumpkins from the autumn harvest."),
+  S("hallowtide", "saints-banner", "All Saints Banner", "saints-banner", [7, 10], "A banner for all the saints in heaven. They pray for us!"),
+  S("lent", "veiled-cross", "Veiled Cross", "veiled-cross", [6, 13], "Near the end of Lent, the cross is covered in purple until Easter."),
+  S("lent", "crown-thorns", "Crown of Thorns", "crown-thorns", [7, 3], "Jesus wore a crown of thorns because He loves us so much."),
+  S("lent", "palms", "Palm Branches", "palms", [6, 10], "Hosanna! Wave palms like the people did on Palm Sunday."),
+  S("easter", "lilies", "Easter Lilies", "lilies", [6, 10], "White lilies for Easter. Jesus is risen!"),
+  S("easter", "empty-tomb", "Empty Tomb", "empty-tomb", [9.6, 7], "The stone is rolled away. The tomb is empty! Alleluia!"),
+  S("easter", "paschal-candle", "Paschal Candle", "paschal-candle", [4, 14], "The big Easter candle. Christ is our light!"),
+  S("easter", "pascha-basket", "Pascha Basket", "pascha-basket", [7, 6], "Paska bread and pysanky eggs, ready to be blessed."),
+  S("easter", "easter-banner", "Alleluia Banner", "easter-banner", [7, 10], "A white and gold banner. Alleluia! Christ is risen!"),
+];
+export const isSeasonPiece = (id) => SEASON_PIECES.some((p) => p.id === id);
+
 export const STARTER_IDS = PIECES.filter((p) => p.starter).map((p) => p.id);
-export const pieceById = (id) => PIECES.find((p) => p.id === id) ?? null;
+export const pieceById = (id) => PIECES.find((p) => p.id === id) ?? SEASON_PIECES.find((p) => p.id === id) ?? null;
 export const baseById = (id, bases = BASES) => bases.find((b) => b.id === id) ?? null;
 
 const slugify = (v) => String(v ?? "").toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40);
@@ -552,6 +588,10 @@ export const PROP_WEIGHT_LOAD = {
   "prop-monstrance": { weight: "small", load: "none" }, "prop-lamp": { weight: "small", load: "none" },
   "prop-lantern": { weight: "tiny", load: "none" }, "prop-dove": { weight: "tiny", load: "none" },
   "prop-campfire": { weight: "medium", load: "none" }, "prop-lantern-post": { weight: "medium", load: "none" },
+  "season-christmas-tree": { weight: "large", load: "medium" }, "season-jesse-tree": { weight: "large", load: "small" },
+  "season-empty-tomb": { weight: "large", load: "large" }, "season-manger": { weight: "medium", load: "medium" },
+  "season-advent-wreath": { weight: "small", load: "none" }, "season-paschal-candle": { weight: "small", load: "none" },
+  "season-jack-o-lantern": { weight: "small", load: "none" }, "season-veiled-cross": { weight: "small", load: "none" },
 };
 /** How heavy a piece is. */
 export function weightOf(pieceIn) {
@@ -590,6 +630,10 @@ export const LIGHT_SPECS = {
   "server-taper": { color: "#ffd074", intensity: 1.15, distance: 22, y: 4.5, flicker: true },
   "item-taper": { color: "#ffd074", intensity: 1.0, distance: 18, y: 3.2, flicker: true },
   "item-votive": { color: "#ff9a52", intensity: 0.95, distance: 18, y: 2.4, flicker: true },
+  "season-advent-wreath": { color: "#ffd074", intensity: 1.1, distance: 20, y: 3.4, flicker: true },
+  "season-jack-o-lantern": { color: "#ffa040", intensity: 1.2, distance: 20, y: 2.6, flicker: true },
+  "season-paschal-candle": { color: "#ffd074", intensity: 1.3, distance: 24, y: 8.4, flicker: true },
+  "season-bethlehem-star": { color: "#fff0a0", intensity: 1.1, distance: 26, y: 4.0, flicker: false },
 };
 
 /** Light emitter spec for a piece ID (or piece object), or null. */

@@ -467,7 +467,7 @@ function buildFoodPiece(foodId) {
   return g;
 }
 
-const LIT_ITEMS = new Set(["taper", "votive"]);
+const LIT_ITEMS = new Set(["taper", "votive", "advent-wreath", "jack-o-lantern", "paschal-candle"]);
 
 /** The figure itself (no shadow): his drawing (in a pose, when asked and drawn), else a sculpted animal, a made prop or
  *  a simple stand-in. */
