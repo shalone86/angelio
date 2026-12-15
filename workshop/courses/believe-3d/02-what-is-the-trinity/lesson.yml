@@ -1,0 +1,258 @@
+# The second "What We Believe" lesson, a 3D click-along (Dec 15, 2026). Home base is the classroom; it cuts away to three
+# scenes (his rule: about three a lesson): Jesus' baptism in the Jordan, a child's baptism in church, a family at supper.
+# No intro or outro for now. Computer voice until he or his wife records it. Jesus (jesus-idle) is a new variation from
+# his bearded man, waiting for his OK.
+title: What Is the Trinity?
+slug: what-is-the-trinity
+status: draft
+course: believe-3d
+number: 2
+excerpt: >-
+  One God in three Persons: the Father, the Son, and the Holy Spirit, shown at Jesus' baptism and at ours. For kids.
+kits: [believe]
+kicker: What We Believe · Lesson 2
+voice:
+  tts: kokoro
+  speaker: am_michael
+
+stage:
+  set: classroom
+  cast:
+    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
+    s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
+    s2:  { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+  props:
+    board:   { kit: chalkboard, mark: board, title: "The Trinity" }
+    trinity: { kit: trinity, mark: picture, start: empty }
+    globe:   { kit: globe, mark: table }
+  away:
+    jordan:
+      set: jordan
+      cast:
+        jesus: { body: man-beard, figure: jesus-idle, mark: jesus, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        john:  { body: man-beard, figure: john-baptist-idle, mark: john, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a" } }
+    font:
+      set: font
+      cast:
+        priest:   { body: man, figure: priest-idle, mark: priest, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        kid-font: { body: child, figure: child-idle, mark: kid, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#ffffff", shoes: "#3a2a20" } }
+        mom-font: { body: woman, figure: woman-idle, mark: mom, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a5ac2", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-font: { body: man, figure: man-idle, mark: dad, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#2f5fae", shoes: "#2a1a10" } }
+    family:
+      set: family
+      cast:
+        dad-home: { body: man-beard, figure: man-beard-idle, mark: dad, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#4f9a48", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+        mom-home: { body: woman, figure: woman-idle, mark: mom, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c0262d", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        kid-home: { body: child, figure: child-idle, mark: kid, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
+        sis-home: { body: child-girl, figure: child-girl-idle, mark: sis, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0b632", shoes: "#3a2a20" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. One God, three Persons
+  - id: lead-1
+    say: Last time we learned that God made everything. But who is God on the inside? The Catechism tells us something amazing.
+    cues:
+      - { at: 0, camera: host, card: none, dad: wave }
+      - { at: The Catechism, dad: point }
+
+  - id: quote-1
+    say: We do not confess three Gods, but one God in three persons
+    quote: { cite: Catechism 253, highlight: one God in three persons }
+    cues:
+      - { at: 0, camera: wide, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      There is only one God. But in God there are three Persons: the Father, the Son, and the Holy Spirit. We call this the
+      Holy Trinity. Each Person is fully God, and still there is only one God. It's a mystery, which means it's bigger than
+      our minds can hold, and that's okay!
+    cues:
+      - { at: 0, camera: picture }
+      - { at: We call this, camera: host }
+      - { at: a mystery, camera: window }
+
+  - id: build
+    say: Let's make a picture of the Trinity. Put the Father at the top, then the Son, then the Holy Spirit.
+    ask:
+      build:
+        - { slot: trinity.father, takes: father, label: The top, wrong: The Father goes at the top! }
+        - { slot: trinity.son, takes: son, label: Next, wrong: The Son goes here! }
+        - { slot: trinity.spirit, takes: spirit, label: The last, wrong: The Holy Spirit goes here! }
+      tray:
+        father: { text: The Father }
+        son: { text: The Son }
+        spirit: { text: The Holy Spirit }
+      recap:
+        say: How many Gods are there? One, two, or three?
+        choose: [One, Two, Three]
+        answer: 1
+    cues:
+      - { at: 0, camera: picture }
+
+  # 2. Jesus' baptism: the Trinity made known
+  - id: lead-2
+    say: When did God show us the Trinity? At the river Jordan, when Jesus was baptized. A Byzantine catechism tells us.
+    cues:
+      - { at: 0, camera: host, dad: point }
+
+  - id: quote-2
+    say: Worship of the Trinity was revealed; the voice of the Father bore witness to You, naming you the beloved Son, and the Spirit in the form of a dove confirmed the word’s certainty.
+    quote: { cite: Christ – Our Pascha 197, highlight: the Spirit in the form of a dove }
+    cues:
+      - { at: 0, go: jordan, camera: wide, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Jesus, the Son, stood in the water. The Father's voice spoke from heaven and called Jesus his beloved Son. And the
+      Holy Spirit came down like a dove. All three Persons were there at once!
+    cues:
+      - { at: 0, camera: close }
+      - { at: The Father's voice, camera: sky, light: jordan.open }
+      - { at: came down like a dove, camera: close, light: jordan.dove }
+      - { at: All three, camera: wide }
+
+  - id: dove
+    say: At Jesus' baptism, the Holy Spirit came down like a what? A dove, a lion, or an eagle?
+    ask:
+      choose:
+        - { text: A dove, say: a dove }
+        - { text: A lion, say: a lion }
+        - { text: An eagle, say: an eagle }
+      answer: 1
+      recap: { say: "At Jesus' baptism, the Holy Spirit came down like a what?" }
+    cues:
+      - { at: 0, go: home, camera: picture }
+
+  # 3. Our baptism
+  - id: lead-3
+    say: A dove! And when you were baptized, the Trinity was there too. The Catechism says
+    cues:
+      - { at: 0, camera: host, dad: point }
+
+  - id: quote-3
+    say: Christians are baptized in the name of the Father and of the Son and of the Holy Spirit
+    quote: { cite: Catechism 233, highlight: in the name of the Father }
+    cues:
+      - { at: 0, go: font, camera: wide, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      At your baptism, the priest poured water over you and said those very words. Now every time we make the Sign of the
+      Cross, we say them again. In the name of the Father, and of the Son, and of the Holy Spirit. Amen!
+    cues:
+      - { at: 0, camera: close, light: font.water }
+      - { at: Now every time, go: home, camera: host, dad: wave }
+      - { at: In the name of the Father, camera: picture }
+
+  - id: tap-son
+    say: Jesus is the Son. Tap the Son on our picture!
+    ask:
+      tap: trinity.son
+      q: Tap the Son.
+      hint: 4
+      auto: 1.6
+      hold: 3
+      recap:
+        say: Who is Jesus? The Father, the Son, or the Holy Spirit?
+        choose:
+          - { text: The Father, say: the Father }
+          - { text: The Son, say: the Son, or }
+          - { text: The Holy Spirit, say: the Holy Spirit }
+        answer: 2
+    cues:
+      - { at: 0, camera: picture, kid: reach }
+
+  # 4. God is love
+  - id: lead-4
+    say: Why does God want us to know he is a Trinity? Because God is love. The Catechism says
+    cues:
+      - { at: 0, camera: host, kid: stand, dad: point }
+
+  - id: quote-4
+    say: God himself is an eternal exchange of love, Father, Son and Holy Spirit, and he has destined us to share in that exchange.
+    quote: { cite: Catechism 221, highlight: an eternal exchange of love }
+    cues:
+      - { at: 0, camera: wide, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      The Father, the Son, and the Holy Spirit love each other forever, and God made us to share in that love. When your
+      family shares a meal, helps each other, and forgives, you are living a little bit like the Trinity!
+    cues:
+      - { at: 0, camera: picture }
+      - { at: When your family, go: family, camera: wide }
+      - { at: helps each other, camera: close, light: family.love }
+
+  - id: teach
+    say: >-
+      Now you're the teacher! Your class wants to know about the Trinity. Which sentence goes on the board? God is one God
+      in three Persons, there are three Gods, or God is only the Father?
+    ask:
+      choose:
+        - { text: God is one God in three Persons., say: one God in three }
+        - { text: There are three Gods., say: there are three Gods }
+        - { text: God is only the Father., say: only the Father }
+      answer: 1
+      write: board
+      hold: 4.4
+      then: { kid: reach, s1: wave, s2: wave }
+      recap:
+        say: True or false? There are three Gods.
+        choose: ["True", "False"]
+        answer: 2
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], dad: { walk: host-aside } }
+      - { at: Your class, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board }
+
+  - id: taught
+    say: Your class learned it! One God in three Persons. You're a great teacher.
+    cues:
+      - { at: 0, camera: class }
+
+  - id: remember
+    say: Let's remember! Four quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: stand }
+
+  - id: goodbye
+    say: Great remembering! One God, three Persons, the Father, the Son, and the Holy Spirit. Next time, we learn about the angels!
+    cues:
+      - { at: 0, camera: end, dad: wave }
+
+sources:
+  - { id: ccc, label: Catechism of the Catholic Church, url: "https://www.vatican.va/archive/ENG0015/__P17.HTM" }
+  - { id: ccc-love, label: Catechism of the Catholic Church, url: "https://www.vatican.va/archive/ENG0015/__P16.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: There is one God in three Persons, the Father, the Son and the Holy Spirit.
+    in: [lead-1, quote-1, explain-1, build, teach, taught]
+    quotes:
+      - { from: ccc, cite: CCC 253, text: "The Trinity is One. We do not confess three Gods, but one God in three persons" }
+      - { from: ccc, cite: CCC 234, text: "The mystery of the Most Holy Trinity is the central mystery of Christian faith and life." }
+  - says: At Jesus' baptism the Father's voice spoke and the Holy Spirit came as a dove.
+    in: [lead-2, quote-2, explain-2, dove]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 197, text: "During the baptism of Jesus, the Most Holy Trinity is made known" }
+  - says: We are baptized in the name of the Father, the Son and the Holy Spirit.
+    in: [lead-3, quote-3, explain-3, tap-son]
+    quotes:
+      - { from: ccc, cite: CCC 233, text: "Christians are baptized in the name of the Father and of the Son and of the Holy Spirit" }
+  - says: God is an eternal exchange of love, and he made us to share in it.
+    in: [lead-4, quote-4, explain-4]
+    quotes:
+      - { from: ccc-love, cite: CCC 221, text: "God himself is an eternal exchange of love, Father, Son and Holy Spirit, and he has destined us to share in that exchange." }

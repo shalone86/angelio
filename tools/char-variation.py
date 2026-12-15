@@ -363,6 +363,13 @@ COLLAR = {(3, 3, 3): "#ffffff"}  # his priest's collar spot
 
 
 # ---- Nativity
+def jesus_idle():
+    """Jesus as the icons show him: his bearded man in a long robe, a red tunic under a blue mantle, a gold belt, and the
+    halo behind his head. Skin and hair stay his markers (each lesson picks them)."""
+    h, k, p, f = clergy(["#9a2a2a", "#9a2a2a", "#2f5fae", "#2f5fae"], "#c9a640", beard=True)
+    return h, k, p, put_hat(f, "halo")
+
+
 def joseph_idle():
     """His bearded man in a long robe (the monk's body): green tunic, ochre mantle over the shoulders, brown belt."""
     return clergy(["#3f6b4a", "#3f6b4a", "#b8863b", "#b8863b"], "#5a3b26", beard=True)
@@ -537,6 +544,7 @@ MAKERS = {"old-man-idle": old_man_idle,
           "nun-marker-walk": lambda: nun("#eeeeee", HAIR, DRESS, BELT, pose="walk"),
           "monk-marker-walk": lambda: monk(DRESS, DRESS, BELT, pose="walk"),
           # the mayor visiting Monastery Porter: his man (markers kept, the game dresses him) in a top hat
+          "jesus-idle": jesus_idle,
           "mayor-idle": lambda: with_hat(lambda: read("man-idle"), "top-hat"),
           "mayor-walk": lambda: with_hat(lambda: read("man-walk"), "top-hat"),
           "joseph-idle": joseph_idle, "isaiah-idle": isaiah_idle, "zechariah-idle": zechariah_idle,

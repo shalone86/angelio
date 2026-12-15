@@ -407,4 +407,178 @@
       },
     };
   };
+
+  // ───────── a wooden triangle for the Holy Trinity: three round places (father at the top, son and spirit below) ─────────
+  // For a build question: slots trinity.father, trinity.son, trinity.spirit. Each medallion drops in; `hits` lets a tap find one.
+  const disc = (r, fill) => { const v = new Vox(); for (let x = -r; x <= r; x++) for (let y = -r; y <= r; y++) if (x * x + y * y <= r * r + 1) v.set(x, y, 0, fill(x, y)); return v; };
+  const DOVE = (x, y) => (Math.abs(y) <= 1 && x >= -3 && x <= 3) || (y >= 1 && y <= 3 && Math.abs(x) <= 3 - y + 1 && x <= 0) || (y === -2 && x >= 2 && x <= 4);
+  PROPS.trinity = function (THREE) {
+    const V = 0.022, group = new THREE.Group(), frame = new Vox(), h = 26;
+    for (let y = 0; y <= h; y++) { const w = Math.round((h - y) * 0.62); for (const x of [-w, -w + 1, w - 1, w]) frame.set(x, y, 0, "#a8743f"); }
+    for (let x = -16; x <= 16; x++) for (const y of [0, 1]) frame.set(x, y, 0, "#a8743f");
+    const fm = frame.mesh(THREE, V); fm.position.set(-0.5 * V, 0, -0.5 * V); group.add(fm);
+    const R = 6, at = { father: [0, h - 6], son: [-10, 5], spirit: [10, 5] };
+    const looks = {
+      father: disc(R, (x, y) => (x * x + y * y <= 4 ? "#fff6d0" : (Math.atan2(y, x) * 8 / Math.PI + 16) % 2 < 1 ? "#f0c040" : "#e0a830")),
+      son: disc(R, (x, y) => ((Math.abs(x) <= 1 && y >= -4 && y <= 4) || (Math.abs(y - 1) <= 1 && Math.abs(x) <= 3) ? "#ffffff" : "#c0262d")),
+      spirit: disc(R, (x, y) => (DOVE(x, y) ? "#ffffff" : "#3a78c2")),
+    };
+    const places = {}, spots = {}, hits = {};
+    for (const [k, [x, y]] of Object.entries(at)) {
+      const g = new THREE.Group(), m = looks[k].mesh(THREE, V); m.position.set(-0.5 * V, -0.5 * V, 0.5 * V); g.add(m);
+      g.position.set(x * V, y * V, 0.02); group.add(g);
+      const ring = disc(R + 1, () => "#6e4526"), rm = ring.mesh(THREE, V, { shadow: false }); rm.position.set(x * V - 0.5 * V, y * V - 0.5 * V, -0.5 * V); group.add(rm);
+      const spot = new THREE.Object3D(); spot.position.set(x * V, y * V, 0.05); group.add(spot); spots[k] = spot;
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.34, 0.1), new THREE.MeshBasicMaterial({ visible: false })); hit.position.copy(spot.position); group.add(hit); hits[k] = hit;
+      places[k] = { set(v) { g.visible = v > 0.001; const e = Math.min(1, v * 1.2); g.scale.setScalar(Math.max(0.001, e + Math.sin(Math.min(1, v) * Math.PI) * 0.15)); } };
+    }
+    return { group, places, spots, hits };
+  };
+
+  // ───────── away scene: the river Jordan. Part jordan.open (heaven opens, light pours down), jordan.dove (the dove comes) ─────────
+  SETS.jordan = function (THREE, scene) {
+    scene.background = new THREE.Color("#9fd0f0");
+    const box = boxer(THREE, scene);
+    const sand = new Vox(), water = new Vox();
+    for (let x = -40; x <= 40; x++) for (let z = -40; z <= 20; z++) {
+      const bank = Math.abs(z + 2 + Math.sin(x * 0.12) * 2);
+      if (bank < 6) water.set(x, 0, z, hash(x, 0, z) > 0.8 ? "#5aa8e0" : "#3f8fd0");
+      else sand.set(x, bank < 8 ? 0 : Math.round(hash(x, 1, z) * 0.6), z, bank < 9 ? tint("#8aa84a", 0.1)(x, 0, z) : tint("#d8bc8a", 0.08)(x, 0, z));
+    }
+    const sandM = sand.mesh(THREE, 0.25), waterM = water.mesh(THREE, 0.25, { shadow: false, mat: { transparent: true, opacity: 0.85 } });
+    sandM.position.y = -0.25; waterM.position.y = -0.42; scene.add(sandM, waterM);
+    for (let i = 0; i < 14; i++) { const x = -6 + hash(i, 2, 3) * 12, z = (i % 2 ? -4.2 : 0.6) + hash(i, 4, 5) * 0.6; box(0.05, 0.6 + hash(i, 1, 1) * 0.5, 0.05, "#6a8a3a", x, 0.3, z); }
+    const palm = (x, z) => { for (let i = 0; i < 8; i++) box(0.2, 0.32, 0.2, "#8a6a3a", x + i * 0.04, 0.16 + i * 0.32, z);
+      for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [-0.7, -0.7]]) { const l = box(1.1, 0.08, 0.3, "#3f8a36", x + 0.3 + dx * 0.5, 2.6 - 0.1, z + dz * 0.5); l.rotation.y = Math.atan2(-dz, dx); l.rotation.z = -0.25; } };
+    palm(-5.5, -6); palm(6, -7);
+    const hills = new Vox(); for (let x = -60; x <= 60; x++) { const hh = Math.round(4 + Math.sin(x * 0.09) * 3 + Math.sin(x * 0.23) * 1.5); for (let y = 0; y < hh; y++) hills.set(x, y, 0, "#c8a878"); }
+    const hm = hills.mesh(THREE, 0.5, { shadow: false }); hm.position.set(0, -0.3, -18); scene.add(hm);
+    // heaven opening: a bright gap in the clouds and rays of light
+    const clouds = new THREE.Group(); scene.add(clouds);
+    const cl = [];
+    for (let i = 0; i < 8; i++) { const c = new Vox(), r = 5 + (i % 3); for (let x = -r; x <= r; x++) for (let y = -2; y <= 2; y++) for (let z = -2; z <= 2; z++) if (x * x / (r * r) + (y * y + z * z) / 5 <= 1) c.set(x, y, z, "#ffffff");
+      const m = c.mesh(THREE, 0.3, { shadow: false, mat: { emissive: new THREE.Color("#9a9a9a") } }); const a = (i / 8) * Math.PI * 2; m.userData.home = [Math.cos(a) * 2.5, 8, -0.5 + Math.sin(a) * 2]; m.position.set(...m.userData.home); clouds.add(m); cl.push(m); }
+    const rayMat = new THREE.MeshBasicMaterial({ color: "#fff4c0", transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+    const ray = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 1.6, 8, 24, 1, true), rayMat); ray.position.set(0, 4, -0.5); scene.add(ray);
+    // the dove: white, wings that flap
+    const dove = new THREE.Group(), body = new Vox(), wing = new Vox();
+    body.box(-1, 0, -3, 1, 1, 2, "#ffffff"); body.box(-1, 1, 2, 1, 2, 3, "#ffffff"); body.set(0, 1, 4, "#f0b040"); body.box(-1, 0, -5, 1, 0, -4, "#f4f4f4");
+    wing.box(0, 0, -2, 5, 0, 1, "#ffffff");
+    const bm = body.mesh(THREE, 0.06); bm.position.set(-0.03, 0, 0); dove.add(bm);
+    const wl = new THREE.Group(), wr = new THREE.Group(), wlm = wing.mesh(THREE, 0.06), wrm = wing.mesh(THREE, 0.06);
+    wlm.position.set(0.06, 0.06, 0); wrm.position.set(0.06, 0.06, 0); wl.add(wlm); wr.add(wrm); wr.scale.x = -1; wl.position.x = 0.06; wr.position.x = -0.06; dove.add(wl, wr);
+    const doveGlow = new THREE.PointLight("#fff4c0", 0, 3); dove.add(doveGlow); scene.add(dove);
+    scene.add(new THREE.HemisphereLight("#ffffff", "#c9a67a", 0.75));
+    const sun = new THREE.DirectionalLight("#fff1d6", 0.7); sun.position.set(4, 8, 5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+    Object.assign(sun.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8 }); scene.add(sun);
+    let open = 0, come = 0;
+    return {
+      marks: {
+        jesus: { pos: [0, -0.28, -0.5], face: 0 },          // waist-deep in the river (the water's middle is z -0.5)
+        john: { pos: [0.95, -0.26, -0.75], face: -1.2 },
+      },
+      shots: {
+        wide: { pos: [0.5, 1.5, 5.5], look: [0, 0.7, -0.5] },
+        sky: { pos: [0.6, 1.0, 3.5], look: [0, 6, -0.5] },
+        close: { pos: [0.35, 0.95, 2.1], look: [0.2, 0.6, -0.5] },
+      },
+      parts: { "jordan.open": { fade: 2, set(v) { open = v; } }, "jordan.dove": { fade: 3, set(v) { come = v; } } },
+      tick(t, idle) {
+        waterM.position.y = -0.42 + Math.sin(idle * 1.5) * 0.02;
+        cl.forEach((m, i) => { const [x, y, z] = m.userData.home, k = 1 + open * 1.6; m.position.set(x * k + Math.sin(idle * 0.2 + i) * 0.2, y, -0.5 + (z + 0.5) * k); });
+        rayMat.opacity = open * (0.28 + Math.sin(idle * 2) * 0.05);
+        const e = 1 - Math.pow(1 - come, 2);
+        dove.visible = come > 0;
+        dove.position.set(Math.sin(e * 2) * 0.4 * (1 - e), 8 - e * 6.6, -0.5);
+        dove.rotation.y = Math.PI / 2; dove.rotation.z = -0.3 * (1 - e);
+        const f = Math.sin(idle * (come < 1 ? 14 : 6)) * 0.6; wl.rotation.z = f; wr.rotation.z = f;
+        doveGlow.intensity = come * 1.2;
+      },
+    };
+  };
+
+  // ───────── away scene: a baptism in church. Part font.water (water poured over the child's head) ─────────
+  SETS.font = function (THREE, scene) {
+    scene.background = new THREE.Color("#2a2030");
+    const box = boxer(THREE, scene);
+    for (let x = -6; x < 6; x++) for (let z = -6; z < 4; z++) box(0.5, 0.04, 0.5, (x + z) & 1 ? "#d8cfc0" : "#b8ad9c", x * 0.5 + 0.25, -0.02, z * 0.5 + 0.25, { cast: false });
+    box(6, 4, 0.2, "#e8dcc8", 0, 2, -3.1); box(0.2, 4, 7, "#ddd0ba", -3, 2, 0); box(0.2, 4, 7, "#ddd0ba", 3, 2, 0, { cast: false });
+    // a stained-glass window, glowing
+    const glass = new Vox(), gc = ["#c0262d", "#3a78c2", "#f0b632", "#4f9a48", "#8a5ac2"];
+    for (let x = -6; x <= 6; x++) for (let y = 0; y <= 22; y++) if (y < 16 || x * x + (y - 16) ** 2 <= 36) glass.set(x, y, 0, (Math.abs(x) <= 1 && y >= 6 && y <= 18) || (Math.abs(y - 14) <= 1 && Math.abs(x) <= 4) ? "#fff4c0" : gc[(Math.floor((x + 6) / 3) + Math.floor(y / 4)) % 5]);
+    const gm = glass.mesh(THREE, 0.07, { shadow: false, mat: { emissive: new THREE.Color("#777777") } }); gm.position.set(0, 1.1, -2.98); scene.add(gm);
+    // the font: an eight-sided stone basin on a pillar, with water
+    const stone = new THREE.MeshLambertMaterial({ color: "#cfc6b6" });
+    const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 0.7, 8), stone); ped.position.set(0, 0.35, -0.6); ped.castShadow = true; scene.add(ped);
+    const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.28, 0.25, 8), stone); bowl.position.set(0, 0.8, -0.6); bowl.castShadow = true; scene.add(bowl);
+    const pool = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.37, 0.02, 8), new THREE.MeshLambertMaterial({ color: "#6ab4e8", emissive: new THREE.Color("#204060") })); pool.position.set(0, 0.92, -0.6); scene.add(pool);
+    // the tall Easter candle, lit
+    box(0.1, 1.3, 0.1, "#fbf6ea", -1.0, 0.85, -1.2); box(0.3, 0.2, 0.3, "#c9a640", -1.0, 0.1, -1.2);
+    const flame = box(0.05, 0.1, 0.05, "#ffb347", -1.0, 1.56, -1.2, { cast: false, emissive: new THREE.Color("#ff9a2a") });
+    const candle = new THREE.PointLight("#ffb060", 0.8, 4); candle.position.set(-1.0, 1.7, -1.2); scene.add(candle);
+    // water drops
+    const drops = []; for (let i = 0; i < 10; i++) { const d = box(0.035, 0.06, 0.035, "#8ad0ff", 0, 0, 0, { cast: false, emissive: new THREE.Color("#3a7ab0") }); d.visible = false; drops.push(d); }
+    scene.add(new THREE.HemisphereLight("#fff2dc", "#6a5a4a", 0.7));
+    const key = new THREE.DirectionalLight("#fff1d6", 0.5); key.position.set(1, 4, 3); key.castShadow = true; scene.add(key);
+    let pour = 0;
+    return {
+      marks: {
+        priest: { pos: [0.75, 0, -0.75], face: -1.4 },
+        kid: { pos: [-0.05, 0, 0.0], face: 2.9 },
+        mom: { pos: [-0.75, 0, 0.75], face: 2.6 },
+        dad: { pos: [0.4, 0, 0.9], face: 3.3 },
+      },
+      shots: {
+        wide: { pos: [-0.3, 1.6, 3.6], look: [0, 0.9, -0.8] },
+        close: { pos: [-0.75, 1.55, -2.1], look: [-0.05, 0.85, 0.1] },
+      },
+      parts: { "font.water": { fade: 3, set(v) { pour = v; } } },
+      tick(t, idle) {
+        flame.scale.y = 1 + Math.sin(idle * 11) * 0.15;
+        drops.forEach((d, i) => { const k = ((idle * 1.2 + i / drops.length) % 1); d.visible = pour > 0 && pour < 1; d.position.set(-0.05 + Math.sin(i * 3) * 0.04, 1.45 - k * 0.45, 0.02 + Math.cos(i * 5) * 0.04); });
+      },
+    };
+  };
+
+  // ───────── away scene: a family at supper. Part family.love (little hearts float up from the table) ─────────
+  SETS.family = function (THREE, scene) {
+    scene.background = new THREE.Color("#3a2a3a");
+    const box = boxer(THREE, scene);
+    for (let i = 0; i < 18; i++) box(0.3, 0.04, 5, ["#a8743f", "#b07c46", "#9a6a38"][i % 3], -2.6 + i * 0.31, -0.02, 0, { cast: false });
+    box(5.6, 3, 0.12, "#f0d8b0", 0, 1.5, -2.2); box(0.12, 3, 4.6, "#e8cfa4", -2.75, 1.5, 0);
+    box(0.9, 0.9, 0.04, "#1a2250", 1.3, 1.7, -2.13, { cast: false, emissive: new THREE.Color("#101830") });
+    box(1.0, 0.06, 0.1, "#ffffff", 1.3, 1.25, -2.1); box(1.0, 0.06, 0.1, "#ffffff", 1.3, 2.15, -2.1); box(0.05, 0.9, 0.08, "#ffffff", 1.3, 1.7, -2.1);
+    box(0.07, 0.45, 0.04, "#7a4b28", -1.0, 2.0, -2.12); box(0.28, 0.07, 0.04, "#7a4b28", -1.0, 2.1, -2.12);
+    // the table, a cloth, bread, a bowl, cups, and a hanging lamp
+    box(1.6, 0.06, 0.9, "#8a5a32", 0, 0.62, -0.7); for (const [x, z] of [[-0.72, -1.08], [0.72, -1.08], [-0.72, -0.32], [0.72, -0.32]]) box(0.06, 0.6, 0.06, "#6e4526", x, 0.3, z);
+    box(1.0, 0.01, 0.92, "#f4efe2", 0, 0.655, -0.7, { cast: false });
+    box(0.26, 0.1, 0.14, "#c8925a", 0, 0.71, -0.7); box(0.3, 0.06, 0.3, "#3a78c2", -0.45, 0.69, -0.75); box(0.22, 0.03, 0.22, "#e8574a", -0.45, 0.72, -0.75);
+    for (const x of [0.4, 0.55]) box(0.07, 0.1, 0.07, "#f2eadc", x, 0.71, -0.6);
+    box(0.02, 0.9, 0.02, "#333", 0, 2.55, -0.7); const shade = box(0.4, 0.18, 0.4, "#ffe0a0", 0, 2.05, -0.7, { emissive: new THREE.Color("#c08a30") });
+    const lamp = new THREE.PointLight("#ffc87a", 1.3, 6, 1.4); lamp.position.set(0, 1.9, -0.7); scene.add(lamp);
+    scene.add(new THREE.HemisphereLight("#ffe8c8", "#3a2a2a", 0.55));
+    // hearts
+    const heartV = new Vox();
+    for (let x = -4; x <= 4; x++) for (let y = -4; y <= 4; y++) { const X = x / 3.6, Y = (y + 0.5) / 3.6; if ((X * X + Y * Y - 1) ** 3 - X * X * Y ** 3 <= 0) heartV.set(x, y, 0, "#e8574a"); }
+    const hearts = []; for (let i = 0; i < 9; i++) { const m = heartV.mesh(THREE, 0.025, { shadow: false, mat: { emissive: new THREE.Color("#802020") } }); m.visible = false; scene.add(m); hearts.push(m); }
+    let love = 0;
+    return {
+      marks: {
+        dad: { pos: [-0.55, 0, -1.4], face: 0.2 },
+        mom: { pos: [0.55, 0, -1.4], face: -0.2 },
+        kid: { pos: [-1.1, 0, -0.55], face: 1.4 },
+        sis: { pos: [1.1, 0, -0.55], face: -1.4 },
+      },
+      shots: {
+        wide: { pos: [0.2, 1.6, 2.8], look: [0, 0.8, -0.8] },
+        close: { pos: [0.9, 1.5, 1.9], look: [0, 0.8, -0.9] },
+      },
+      parts: { "family.love": { fade: 1.5, set(v) { love = v; } } },
+      tick(t, idle) {
+        hearts.forEach((m, i) => { const k = (idle * 0.25 + i / hearts.length) % 1; m.visible = love > 0; m.scale.setScalar(Math.max(0.001, love * Math.sin(k * Math.PI)));
+          m.position.set(Math.sin(i * 2.1) * 0.6, 0.8 + k * 1.4, -0.7 + Math.cos(i * 1.7) * 0.3); m.rotation.y = idle + i; });
+        shade.material.emissiveIntensity = 1;
+      },
+    };
+  };
 })(typeof window !== "undefined" ? window : globalThis);
