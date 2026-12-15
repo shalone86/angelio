@@ -4,7 +4,7 @@
 # his bearded man, waiting for his OK.
 title: What Is the Trinity?
 slug: what-is-the-trinity
-status: draft
+status: reviewed
 course: believe-3d
 number: 2
 excerpt: >-
@@ -256,3 +256,4 @@ claims:
     in: [lead-4, quote-4, explain-4]
     quotes:
       - { from: ccc-love, cite: CCC 221, text: "God himself is an eternal exchange of love, Father, Son and Holy Spirit, and he has destined us to share in that exchange." }
+watch_id: what-is-the-trinity
