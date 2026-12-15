@@ -65,7 +65,27 @@ def old_man_idle():
     return head_b, kids, pal, out
 
 
-MAKERS = {"old-man-idle": old_man_idle}
+HAIR, DRESS, BELT, SHOES = "#255359", "#ff9966", "#ff9999", "#ffcccc"
+
+
+def nun_idle():
+    """His woman standing idle, recolored: the hair right around the face (on the face's own layer) becomes a white coif,
+    the rest of the hair a black veil, the dress a black habit. Skin and eyes stay his markers, so each
+    game still picks her skin. Fixed colors (not markers), so the games don't repaint her habit."""
+    head_b, kids, pal, woman = read("woman-idle")
+    VEIL, COIF, HABIT, CORD = "#111111", "#eeeeee", "#1c1c22", "#111111"
+    out = []
+    for f in woman:
+        face_y = min(y for x, y, z, c in f if c == "#0066ff")  # the eyes are on the face's layer
+        face = {(x, z) for x, y, z, c in f if y == face_y and c in ("#cccc99", "#0066ff")}
+        # the coif: hair on the face's layer right beside or above the face (a white band around it); the rest is veil
+        coif = lambda x, y, z: y == face_y and any((x + dx, z + dz) in face for dx, dz in ((1, 0), (-1, 0), (0, -1), (1, -1), (-1, -1)))
+        recolor = lambda x, y, z, c: (COIF if coif(x, y, z) else VEIL) if c == HAIR else HABIT if c == DRESS else CORD if c == BELT else HABIT if c == SHOES else c
+        out.append([(x, y, z, recolor(x, y, z, c)) for x, y, z, c in f if c != INSIDE])
+    return head_b, kids, pal, out
+
+
+MAKERS = {"old-man-idle": old_man_idle, "nun-idle": nun_idle}
 
 if __name__ == "__main__":
     name = sys.argv[1] if len(sys.argv) > 1 else "old-man-idle"

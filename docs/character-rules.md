@@ -70,6 +70,13 @@ File: `docs/wip/characters/old-man-idle.vox`.
 
 ![The man, the grandfather, and the new old man, front, side, back and top](img/old-man-idle.png)
 
+## Second variation: a nun (idle)
+
+His woman, recolored only (his idea): the hair right around the face becomes a white coif, the rest a black veil, the dress
+a black habit. Skin and eyes stay his markers. File: `docs/wip/characters/nun-idle.vox`.
+
+![His woman, and the nun in both frames](img/nun-idle.png)
+
 ## What's coming (his list)
 
 1. **Hats and veils:** bishop's mitre, Pope's white zucchetto and mitre, cardinal's red zucchetto, biretta, Eastern bishop's
