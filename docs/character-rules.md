@@ -70,8 +70,9 @@ taller than 8. Each hat is also saved alone in `docs/wip/hats/` (for his checkli
 | `mitre-west`, `mitre-east` | bishops, only with vestments (his priest-mass and east-priest-phelonion) |
 | `zucchetto-white` / `-red` / `-purple` | Pope / cardinal / bishop |
 | `biretta-black` / `-purple` / `-red` | priest / bishop / cardinal (2 high: cap and a cross on top) |
-| `halo` | saints (on top of any other hat) |
-| `crown-red` / `-blue` / `-green` | the 3 Magi (centered like the skullcaps: one layer of gold, 4 corner points, a jewel in front). On the old Magi it replaces his crown of hair; on the bearded and young Magi it sits 1 higher, on the hair (`put_hat(..., lift=1)`) |
+| `halo` / `halo-ring` | saints: a gold disc behind the head (icons) / a ring floating above it |
+| `triregnum` | the Pope in the past (the 3-crown tiara) |
+| `crown-red` / `-blue` / `-green` | the 3 Magi (across the whole head like the biretta: one layer of gold, 4 corner points, a jewel in front). On the old Magi it replaces his crown of hair; on the bearded and young Magi it sits 1 higher, on the hair (`put_hat(..., lift=1)`) |
 
 Also new: `mary-idle` (his woman: deep red veil with 3 gold stars, blue dress) and `shepherd-idle` (his man: head cloth
 with a brown cord, over the shoulders and down the back), plus the Orthodox monk with skufia and with klobuk.
@@ -114,6 +115,16 @@ the same shape as the tip of the woman's hair at the back (he likes it, even if 
 
 `python3 tools/char-variation.py` remakes them all. Note: his files don't keep their two frames in the same order, so
 frames are matched by the head drop, not by position.
+
+## Nativity
+
+| File | What |
+|---|---|
+| `joseph-idle` | his bearded man in a long robe: green tunic, ochre mantle, brown belt |
+| `baby-idle` | his boy's head on a 2-high swaddled bundle (to be held) |
+| `baby-lying-idle` | the same baby turned to lie face up (the manger) |
+| `angel-idle` | his woman in white with a gold sash and two wings behind the shoulders (shifted 1 right) |
+| `magi-old/bearded/young-idle`, `mary-idle`, `shepherd-idle` | see Hats above |
 
 ## Clergy clothes
 

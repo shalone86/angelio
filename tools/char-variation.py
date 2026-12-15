@@ -169,9 +169,21 @@ def halo():  # a gold disc behind the head
     return [(x, 6, z, "#ffd75e") for x in range(0, 7) for z in range(2, 11) if (x - 3) ** 2 + (z - 6) ** 2 <= 10.5]
 
 
-def crown(gem):  # a Magi crown, centered like the skullcaps: one layer of gold, a point up on each corner, a jewel in front
-    return [(x, y, 7, gem if (x, y) == (3, 2) else GOLD) for x in range(2, 5) for y in range(2, 5)] + \
-        [(x, y, 8, GOLD) for x in (2, 4) for y in (2, 4)]
+def crown(gem):  # a Magi crown across the whole head like the biretta: one layer of gold, a point on each corner, a jewel
+    return [(x, y, 7, gem if (x, y) == (3, 2) else GOLD) for x in range(1, 6) for y in range(2, 6)] + \
+        [(x, y, 8, GOLD) for x in (1, 5) for y in (2, 5)]
+
+
+def triregnum():  # the old papal tiara: white, three gold crowns (with a jewel in front), narrowing; a cross on top
+    v = box(1, 5, 2, 5, 7, 7, GOLD) + box(1, 5, 2, 5, 8, 8, WHITE) + box(1, 5, 2, 5, 9, 9, GOLD) + \
+        box(2, 4, 3, 4, 10, 10, WHITE) + box(2, 4, 3, 4, 11, 11, GOLD)
+    v = [(x, y, z, RED if (x, y, z) in ((3, 2, 7), (3, 2, 9), (3, 3, 11)) else c) for x, y, z, c in v]
+    cross = [(3, 3, 12, GOLD), (3, 3, 13, GOLD), (3, 3, 14, GOLD), (2, 3, 13, GOLD), (4, 3, 13, GOLD)]
+    return v + cross + box(2, 2, 6, 6, 4, 6, WHITE) + box(4, 4, 6, 6, 4, 6, WHITE) + [(2, 6, 4, GOLD), (4, 6, 4, GOLD)]
+
+
+def halo_ring():  # the other kind: a flat gold ring floating just above the head
+    return [(x, y, 9, "#ffd75e") for x in range(1, 6) for y in range(2, 6) if x in (1, 5) or y in (2, 5)]
 
 
 HATS = {  # name: (voxels, replaces the crown of hair)
@@ -186,6 +198,8 @@ HATS = {  # name: (voxels, replaces the crown of hair)
     "biretta-purple": (biretta(PURPLE), True),
     "biretta-red": (biretta(RED), True),
     "halo": (halo(), False),
+    "halo-ring": (halo_ring(), False),
+    "triregnum": (triregnum(), True),
     "crown-red": (crown("#a3121c"), True),
     "crown-blue": (crown("#1f4a9a"), True),
     "crown-green": (crown("#1d7a3e"), True),
@@ -315,6 +329,53 @@ CROSS = {(3, 3, 2): GOLD}  # pectoral cross, mid-chest (shows on both frames)
 COLLAR = {(3, 3, 3): "#ffffff"}  # his priest's collar spot
 
 
+# ---- Nativity
+def joseph_idle():
+    """His bearded man in a long robe (the monk's body): green tunic, ochre mantle over the shoulders, brown belt."""
+    return clergy(["#3f6b4a", "#3f6b4a", "#b8863b", "#b8863b"], "#5a3b26", beard=True)
+
+
+SWADDLE, BAND = "#f4f1e8", "#c9b37e"
+
+
+def baby_idle():
+    """His boy's head (frame 1, as it is) on a small swaddled bundle: the head is 1 lower than a child's, the bundle 2 high.
+    Both frames the same (a baby holds still)."""
+    head_b, kids, pal, boy = read("child-idle")
+    f = max(boy, key=lambda f: max(z for _, _, z, _ in f))
+    head = [(x, y, z - 1, c) for x, y, z, c in f if z >= 3 and c != INSIDE]
+    bundle = box(2, 4, 3, 4, 0, 0, SWADDLE) + box(2, 4, 3, 4, 1, 1, BAND)
+    return head_b, kids, pal, [head + bundle for _ in boy]
+
+
+def baby_lying_idle():
+    """The baby lying on his back (for the manger): turned so his face looks up, nothing else changed."""
+    head_b, kids, pal, frames = baby_idle()
+    f = frames[0]
+    ymax = max(y for _, y, _, _ in f)
+    lying = [(x, z + 1, ymax - y, c) for x, y, z, c in f]  # front (low y) becomes the top; head toward the back
+    return head_b, kids, pal, [lying for _ in frames]
+
+
+WING, WING_EDGE = "#fbf8ee", "#e6d39a"
+
+
+def angel_idle():
+    """His woman in a white robe with a gold sash, and two wings behind the shoulders (shifted 1 to the right to make
+    room for the left wing)."""
+    head_b, kids, pal, woman = read("woman-idle")
+    out = []
+    for f in woman:
+        v = {(x + 1, y, z): (SURPLICE if c in (DRESS, SHOES) else GOLD if c == BELT else c) for x, y, z, c in f if c != INSIDE}
+        shape = {6: (0, 1), 5: (0, 1, 2), 4: (0, 1, 2), 3: (1, 2), 2: (1,)}
+        for z, xs in shape.items():
+            for x in xs:
+                for wx in (x, 8 - x):
+                    v[(wx, 6, z)] = WING_EDGE if x == 0 or z == 2 else WING
+        out.append([(*k, c) for k, c in v.items()])
+    return head_b, kids, pal, out
+
+
 MAKERS = {"old-man-idle": old_man_idle,
           **{k: (lambda v=v: nun(*v)) for k, v in NUNS.items()},
           **{k: (lambda v=v: monk(*v)) for k, v in MONKS.items()},
@@ -322,6 +383,8 @@ MAKERS = {"old-man-idle": old_man_idle,
           "monk-orthodox-klobuk-idle": lambda: with_hat(lambda: monk(*MONKS["monk-orthodox-idle"]), "klobuk"),
           "mary-idle": mary_idle, "shepherd-idle": shepherd_idle,
           "magi-old-idle": lambda: with_hat(old_man_idle, "crown-red"),
+          "joseph-idle": joseph_idle, "baby-idle": baby_idle, "baby-lying-idle": baby_lying_idle, "angel-idle": angel_idle,
+          "pope-triregnum-idle": lambda: with_hat(lambda: recolor_top("priest-mass-idle", pallium), "triregnum"),
           "magi-bearded-idle": lambda: (lambda h, k, p, f: (h, k, p, put_hat(f, "crown-blue", lift=1)))(*monk_free("man-beard-idle")),
           "magi-young-idle": lambda: (lambda h, k, p, f: (h, k, p, put_hat(f, "crown-green", lift=1)))(*monk_free("man-idle")),
           "priest-cassock-idle": lambda: with_hat(lambda: clergy([CASSOCK] * 4, CASSOCK, chest=COLLAR), "biretta-black"),
