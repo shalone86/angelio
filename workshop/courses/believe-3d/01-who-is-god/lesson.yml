@@ -28,6 +28,18 @@ stage:
     art:   { kit: picture-frame, mark: picture, image: creation }
   away:                       # whole other places the lesson cuts to (`go: creation`), then back (`go: home`)
     creation: { set: creation }
+    artist:
+      set: artist
+      cast:
+        painter: { body: man, figure: man-idle, mark: painter, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#f2eadc", belt: "#3a78c2", shoes: "#4a2c1a" } }
+    day:
+      set: day
+      cast:
+        kid-am: { body: child, figure: child-idle, mark: bedside, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
+        kid-pm: { body: child, figure: child-idle, mark: bed, lie: true, hidden: true, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
+        kid-school: { body: child, figure: child-idle, mark: school-a, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
+        pal-1: { body: child-girl, figure: child-girl-idle, mark: school-b, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
+        pal-2: { body: child, figure: child-idle, mark: school-c, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
 
 images:
   creation: { file: images/creation.jpg, credit: "Jacopo Torriti, Creation of the World (13th century), Wikimedia Commons" }
@@ -85,8 +97,9 @@ sections:
   - id: lead-2
     say: When you draw something you love, you look at it and smile. A Byzantine catechism says God is like that.
     cues:
-      - { at: 0, camera: picture, kid: { walk: kid } }
-      - { at: A Byzantine, camera: host, dad: point }
+      - { at: 0, go: artist, camera: wide, light: artist.paint, kid: { walk: kid } }
+      - { at: you look at it, camera: canvas }
+      - { at: A Byzantine, go: home, camera: host, dad: point }
 
   - id: quote-2
     say: Like an artist, God creates a masterpiece; he examines his creation with attention, and he delights in it.
@@ -166,7 +179,10 @@ sections:
       can talk to him anytime. That's called prayer!
     cues:
       - { at: 0, camera: window }
-      - { at: You can talk, camera: host, dad: wave }
+      - { at: when you wake up, go: day, camera: morning }
+      - { at: at school, camera: school, ease: 0.01 }
+      - { at: when you sleep, camera: night, ease: 0.01, light: day.night, hide: kid-am, show: kid-pm }
+      - { at: You can talk, go: home, camera: host, dad: wave }
 
   - id: teach
     say: >-

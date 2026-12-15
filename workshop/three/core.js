@@ -44,7 +44,8 @@
 
   function compile(lesson) {
     const sections = [], cues = [], asks = [];
-    const castNames = Object.keys((lesson.stage && lesson.stage.cast) || {});
+    const castNames = [...Object.keys((lesson.stage && lesson.stage.cast) || {}),
+      ...Object.values((lesson.stage && lesson.stage.away) || {}).flatMap((a) => Object.keys(a.cast || {}))];
     let t = 0, recapAt = null;
     for (const s of expand(lesson)) {
       const words = (s.words || []).map(([a, b, w]) => [t + a, t + b, w]);
@@ -153,7 +154,7 @@
     const away = {};
     for (const [name, a] of Object.entries(lesson.stage.away || {})) {
       const sc = new THREE.Scene(); sc.background = new THREE.Color("#000000");
-      away[name] = { scene: sc, set: SETS[a.set](THREE, sc) };
+      away[name] = { scene: sc, set: SETS[a.set](THREE, sc), spec: a };
     }
     let active = scene;
     const glowMats = [];
@@ -188,7 +189,13 @@
       fig.group.position.set(...mark.pos);
       fig.group.rotation.y = mark.face ?? 0;
       scene.add(fig.group);
-      cast[name] = { ...fig, spec: c, home: c.mark };
+      cast[name] = { ...fig, spec: c, home: c.mark, marks: set.marks };
+    }
+    // people in an away scene (`stage.away.<name>.cast`): his characters there, on that scene's marks (`lie: true` lies down)
+    for (const a of Object.values(away)) for (const [name, c] of Object.entries(a.spec.cast || {})) {
+      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
+      a.scene.add(fig.group);
+      cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks };
     }
 
     // the parts a cue can turn on: "wreath.candle1", "window.dawn"
@@ -206,14 +213,15 @@
     /** Where each actor is at time t, and its pose: walks are worked out from their cues, in order. */
     function actorAt(name, t) {
       const a = cast[name];
-      let pos = set.marks[a.home].pos.slice(), face = set.marks[a.home].face ?? 0, pose = a.spec.pose || "stand", prev = pose, poseAt = -9, walk = null;
+      const M = a.marks;
+      let pos = M[a.home].pos.slice(), face = M[a.home].face ?? 0, pose = a.spec.pose || "stand", prev = pose, poseAt = -9, walk = null;
       for (const c of tl.cues) {
         if (c.t > t) break;
         const v = c[name];
         if (v == null) continue;
         if (typeof v === "string") { prev = pose; pose = v; poseAt = c.t; continue; }
         if (v.walk) {
-          const to = set.marks[v.walk], from = pos;
+          const to = M[v.walk], from = pos;
           const dist = Math.hypot(to.pos[0] - from[0], to.pos[2] - from[2]);
           const dur = dist / (v.speed ?? 0.85);
           const k = clamp((t - c.t) / dur);
@@ -292,7 +300,7 @@
         else if (at != null && at < 0) vis = 0;
         a.group.visible = vis > 0;
         const s = actorAt(name, t);
-        a.group.position.set(s.pos[0], 0, s.pos[2]);
+        a.group.position.set(s.pos[0], s.pos[1] ?? 0, s.pos[2]);
         a.group.rotation.y = s.face;
         a.group.scale.setScalar(vis < 1 ? 0.5 + 0.5 * smooth(vis) : 1);
         a.pose(s.pose, clamp((t - s.poseAt) / 0.35), s.walk, idle, s.prev);
@@ -385,7 +393,7 @@
   // `cells`: his idle's frames, each [[x, y, z, "#color"]] (y up, centered, standing on y = 0, facing +z), already in
   // the lesson's look. It plays its two idle frames; walking bobs it along. His other poses come with his poses file.
   const FIG_V = 0.15;                                                   // one of his voxels: a grown-up (8 tall) is 1.2 high
-  function voxFigure(THREE, cells, name, size = 1) {
+  function voxFigure(THREE, cells, name, size = 1, lie = false) {
     const frames = (Array.isArray(cells[0]?.[0]) ? cells : [cells]).filter((f) => f.length);
     const group = new THREE.Group(), body = new THREE.Group(); group.add(body);
     const V = FIG_V * size, geo = new THREE.BoxGeometry(V, V, V), m4 = new THREE.Matrix4(), col = new THREE.Color();
@@ -395,12 +403,16 @@
       mesh.castShadow = true; mesh.receiveShadow = true; mesh.visible = i === 0; body.add(mesh);
       return mesh;
     });
+    if (lie) {                                                          // lying on his back, head toward -z (his rule: just turn him)
+      const zs = frames[0].map((c) => c[2]);
+      body.rotation.x = -Math.PI / 2; body.position.y = (-Math.min(...zs) + 0.5) * V;
+    }
     const top = Math.max(...frames[0].map((c) => c[1])) + 0.5;
     const head = new THREE.Object3D(); head.position.y = top * V; group.add(head);
     function pose(poseName, k, walk, idle) {
       const f = walk ? 0 : Math.floor(idle / 0.6) % meshes.length;     // his idle: frame 1, then frame 2, in turn
       meshes.forEach((m, i) => { m.visible = i === f; });
-      body.position.y = walk ? Math.abs(Math.sin(walk.phase)) * V * 0.8 : 0;
+      if (!lie) body.position.y = walk ? Math.abs(Math.sin(walk.phase)) * V * 0.8 : 0;
     }
     return { group, pose, head, standIn: false, label: name };
   }

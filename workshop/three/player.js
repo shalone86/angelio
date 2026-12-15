@@ -212,7 +212,7 @@
       if (!a.standIn || !o.stageRef.cast[name].group.visible) continue;
       const p = project(cam, o.stageRef.anchor(name), W, H);
       if (!p.ok) continue;
-      const label = `Stand-in for ${LESSON.stage.cast[name].body}-poses.vox`;
+      const label = `Stand-in for ${a.spec?.body ?? name}-poses.vox`;
       c.font = `800 15px ${FONT_T}`;
       const tw = c.measureText(label).width + 22, x = clamp(p.x - tw / 2, 8, W - tw - 8), y = clamp(p.y - 42, 8, H - 40);
       c.fillStyle = "rgba(30,20,48,0.78)"; rr(c, x, y, tw, 28, 14); c.fill();

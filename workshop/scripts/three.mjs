@@ -140,7 +140,7 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
     notes.push(...fixCues(tgt.cues, words, line.title));
   }
   // his characters, where the lesson names one (`figure:`): no stand-in for them
-  for (const c of Object.values(L.stage?.cast ?? {})) {
+  for (const c of [...Object.values(L.stage?.cast ?? {}), ...Object.values(L.stage?.away ?? {}).flatMap((a) => Object.values(a?.cast ?? {}))]) {
     if (!c?.figure) continue;
     const cells = (deps.figure ?? figureCells)(c.figure, c.look);
     if (cells) { c.cells = cells; c.standin = false; } else notes.push(`I can't find his character "${c.figure}": a grey stand-in for now.`);

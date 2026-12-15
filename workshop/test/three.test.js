@@ -120,7 +120,7 @@ test("every 3D lesson opens and plays: its words, cues, rooms, marks and props",
       assert.ok(set.marks[p.mark], `${where}: prop ${name} stands on no mark "${p.mark}"`);
       props[name] = C.PROPS[p.kit](fakeThree(), { glow: fakeThree(), Vox: C.Vox, tint: fakeThree(), makeCanvas: fakeThree(), spec: p });
     }
-    const cast = Object.keys(lesson.stage.cast ?? {});
+    const cast = [...Object.keys(lesson.stage.cast ?? {}), ...Object.values(lesson.stage.away ?? {}).flatMap((a) => Object.keys(a.cast ?? {}))];
     for (const [name, c] of Object.entries(lesson.stage.cast ?? {})) assert.ok(set.marks[c.mark], `${where}: ${name} stands on no mark "${c.mark}"`);
     // away scenes (`stage.away`, cut to with `go:`): their own rooms, shots and parts
     const away = {};
