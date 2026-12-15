@@ -33,13 +33,15 @@ export function walkFrame(dist, stepLen, count) {
   return k < 0 ? k + count : k;
 }
 
-/** Remembers where a character was and adds up how far it walked: advance(x, z, scale) each frame. `scale` is how many world
- * units one model unit is (the group's scale times the pose's), so distance is in model units like stepLength. */
+/** Remembers where a character was and adds up how far it walked: advance(x, z, scale, groundDx, groundDz) each frame.
+ * `scale` is how many world units one model unit is (the group's scale times the pose's), so distance is in model units like
+ * stepLength. When the ground itself moves under a character (a scrolling road), pass how far it moved this frame as
+ * groundDx/groundDz: only the walk ON the ground counts. */
 export function createWalker() {
   return {
     x: null, z: null, dist: 0,
-    advance(x, z, scale = 1) {
-      if (this.x !== null) this.dist += Math.hypot(x - this.x, z - this.z) / (scale || 1);
+    advance(x, z, scale = 1, groundDx = 0, groundDz = 0) {
+      if (this.x !== null) this.dist += Math.hypot(x - this.x - groundDx, z - this.z - groundDz) / (scale || 1);
       this.x = x; this.z = z;
       return this.dist;
     },

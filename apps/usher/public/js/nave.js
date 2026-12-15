@@ -6,6 +6,7 @@
 // family wears the family's color.
 import { readVox, toScene } from "./vox.js";
 import { randomLook, recolor } from "./looks.js";
+import { createWalker, tagWalk, showWalk } from "./kit/walk.js";
 import { ROWS, SEATS, pewOf, lanesOf } from "./usher.js";
 
 const ART = typeof location !== "undefined" && /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
@@ -158,6 +159,8 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
       fr.visible = f === 0; g.add(fr); return fr;
     });
     g.userData.fps = m.fps;
+    g.userData.slug = name;
+    tagWalk(g, name, all); // its stride, so it can step by the distance walked (kit/walk.js) instead of its own fps
     return g;
   };
   // a soft warm glow (a sprite that always faces the camera), shared by every glowing candle tip
@@ -189,12 +192,12 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   // An actor: a person with a few poses (each the first of his models that exists), who walks, sits and scoots.
   const actors = [];
   function actor(poses, look, scale = 1, hex = "#5f7f9e") {
-    const a = { g: new THREE.Group(), poses: {}, move: null, look };
-    for (const [k, names] of Object.entries(poses)) { const m = names.map((n) => meshFor(n, look)).find(Boolean); if (m) { m.visible = false; a.poses[k] = m; a.g.add(m); } }
+    const a = { g: new THREE.Group(), poses: {}, move: null, look, walker: createWalker() };
+    for (const [k, names] of Object.entries(poses)) { const m = names.map((n) => meshFor(n, look)).find(Boolean); if (m) { m.userData.walkModel = k === "walk" || /-walk/.test(m.userData.slug); m.visible = false; a.poses[k] = m; a.g.add(m); } }
     for (const k of Object.keys(poses)) if (!a.poses[k]) { const st = standIn(hex, k === "sit"); st.visible = false; a.poses[k] = st; a.g.add(st); }
     a.g.scale.setScalar(scale);
     a.pose = (k) => { for (const [n, m] of Object.entries(a.poses)) m.visible = n === k; a.now = k; };
-    a.place = (x, z, pose, turn = Math.PI) => { a.g.position.set(x, pose === "sit" ? 1.2 : 0, z); a.g.rotation.y = turn; a.pose(pose === "stand" ? "idle" : pose); a.move = null; };
+    a.place = (x, z, pose, turn = Math.PI) => { a.walker.x = null; a.g.position.set(x, pose === "sit" ? 1.2 : 0, z); a.g.rotation.y = turn; a.pose(pose === "stand" ? "idle" : pose); a.move = null; };
     /** Walk (or slide, when seated) to x, z after an optional staggered delay; resolves on arrival. */
     a.goTo = (x, z, speed = 16, pose = "walk", end = pose, delay = 0) => new Promise((done) => {
       const to = new THREE.Vector3(x, end === "sit" ? 1.2 : 0, z);
@@ -407,7 +410,9 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
           if (m.t >= 1) { a.move = null; a.pose(m.end === "stand" ? "idle" : m.end); if (m.end === "sit" || m.end === "stand") a.g.rotation.y = Math.PI; m.done(); }
         }
       }
-      const pm = a.poses[a.now]; if (pm) animate(pm, time);
+      const pm = a.poses[a.now];
+      const dist = a.walker.advance(a.g.position.x, a.g.position.z, a.g.scale.x * (pm?.scale.x ?? 1)); // how far this one has walked, in its model's own units
+      if (pm) { if (pm.userData.walkModel) showWalk(pm, a.now === "walk" ? dist : 0, () => animate(pm, time)); else animate(pm, time); } // feet follow the ground, not a clock
       if (pm && a.g.visible) {
         const fr = pm.userData.frames?.find((f) => f.visible);
         if (fr?.userData.censer && time >= (a.nextPuff ?? 0)) { a.nextPuff = time + 0.13; puff(fr.localToWorld(fr.userData.censer.clone())); }

@@ -3,6 +3,7 @@
 // and the courier monk carrying baskets to the food bank!
 import { readVox, toScene } from "./vox.js";
 import { randomLook, recolor } from "./looks.js";
+import { createWalker, tagWalk, showWalk } from "./kit/walk.js";
 import { cropById } from "./crops.js";
 import { variantsOf, buildCritterGroup, VOX_SCALE } from "./critters.js";
 import { GARDEN_X, CART_POS, sideOfPoint } from "./garden.js";
@@ -199,6 +200,7 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
       return im;
     });
     g.userData.fps = m.fps;
+    tagWalk(g, name, all); // its stride: the walk steps by ground covered (kit/walk.js), not by its own fps
     return g;
   };
   const animate = (g, t) => {
@@ -235,11 +237,13 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
     g.scale.setScalar(scale);
     scene.add(g);
     let walking = false;
+    const walker = createWalker();
     return {
       g,
       setWalk(w) { walking = !!w; idleMesh.visible = !walking; walkMesh.visible = walking; },
       tick(dt) {
-        if (walking) animate(walkMesh, time);
+        const d = walker.advance(g.position.x, g.position.z, g.scale.x * walkMesh.scale.x);
+        if (walking) showWalk(walkMesh, d, () => animate(walkMesh, time)); // feet follow the ground, not a clock
         else if (idleHasAnim) animate(idleMesh, time);
         void dt;
       },

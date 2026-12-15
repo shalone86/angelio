@@ -12,6 +12,7 @@ import { readVox, toScene } from "./vox.js";
 import { blockedNeedy } from "./game.js";
 import { randomLook, recolor, isPriest } from "./looks.js";
 import { stepAgents } from "./steer.js";
+import { createWalker, tagWalk, showWalk } from "./kit/walk.js";
 
 const T = () => window.THREE;
 const ART = /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
@@ -302,6 +303,9 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
       fr.visible = f === 0; g.add(fr); return fr;
     });
     g.userData.fps = m.fps;
+    g.userData.slug = name;
+    g.userData.walkModel = /-walk/.test(name); // walks step by the ground covered (kit/walk.js), not by the model's own fps
+    tagWalk(g, name, all);
     return g;
   };
   // incense smoke: soft gray-white puffs from a censer
@@ -341,7 +345,7 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
   };
   function actor(poses, standInHex, home, look = randomLook(), { staff = false } = {}) {
     // (the priest and servers walk straight to what they're doing, and people walk around them: `staff` ignores the others)
-    const a = { g: new THREE.Group(), poses: {}, walk: null, token: 0, home, look, agent: { id: ++agentIds, x: 0, z: 0, r: 1.1, goal: null, speed: 8, tol: 0.3, ignore: staff } };
+    const a = { g: new THREE.Group(), poses: {}, walker: createWalker(), walk: null, token: 0, home, look, agent: { id: ++agentIds, x: 0, z: 0, r: 1.1, goal: null, speed: 8, tol: 0.3, ignore: staff } };
     for (const [k, names] of Object.entries(poses)) { const m = [].concat(names).map((n) => meshFor(n, look)).find(Boolean); if (m) { a.poses[k] = m; m.visible = false; a.g.add(m); } }
     if (!a.poses.idle) { const st = standIn(standInHex, false); a.poses.idle = st; a.g.add(st); }
     a.pose = (k) => { const show = a.poses[k] ? k : a.poses.walk && /walk|hurry|slow/.test(k) ? "walk" : "idle"; for (const [n, m] of Object.entries(a.poses)) m.visible = n === show; a.now = show; a.t0 = time; };
@@ -357,7 +361,7 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
       return true;
     };
     a.timeTo = (x, z, speed = 8) => pathLength(a.g.position.x, a.g.position.z, route(a.g.position.x, a.g.position.z, x, z)) / speed;
-    a.place = (x, z, turn = 0, pose = "idle") => { a.g.position.set(x, groundY(x, z), z); a.g.rotation.y = turn; a.pose(pose); a.agent.x = x; a.agent.z = z; a.agent.goal = null; a.walk = null; };
+    a.place = (x, z, turn = 0, pose = "idle") => { a.walker.x = null; a.g.position.set(x, groundY(x, z), z); a.g.rotation.y = turn; a.pose(pose); a.agent.x = x; a.agent.z = z; a.agent.goal = null; a.walk = null; };
     a.goHome = () => a.go(a.home.x, a.home.z, "walk").then((ok) => { if (ok) { a.pose("idle"); a.g.rotation.y = a.home.turn; } });
     a.place(home.x, home.z, home.turn);
     scene.add(a.g); actors.push(a);
@@ -515,7 +519,8 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
         if (arrived.includes(ag)) { const done = a.walk.done; a.walk = null; done(); }
       }
       const m = a.poses[a.now];
-      if (m) animate(m, time - (a.t0 ?? 0));
+      const dist = a.walker.advance(a.g.position.x, a.g.position.z, a.g.scale.x * (m?.scale.x ?? 1)); // how far this one has walked, in its model's own units
+      if (m) { if (m.userData.walkModel) showWalk(m, /idle|kneel|sit|stand/i.test(a.now) ? 0 : dist, () => animate(m, time - (a.t0 ?? 0))); else animate(m, time - (a.t0 ?? 0)); } // feet follow the ground, not a clock
       if (m?.visible && a.g.visible) { const fr = m.userData.frames?.find((f) => f.visible); if (fr?.userData.censer && time >= (a.nextPuff ?? 0)) { a.nextPuff = time + 0.13; puff(fr.localToWorld(fr.userData.censer.clone())); } }
       if (m?.visible) m.traverse((o) => { if (o.userData.halo) { const k = 2.4 + 0.5 * Math.sin(time * 11 + o.id); o.scale.set(k, k, 1); } });
     }

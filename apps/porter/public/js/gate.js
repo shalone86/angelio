@@ -177,8 +177,8 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
       im.visible = f === 0; g.add(im); return im;
     });
     g.userData.fps = m.fps;
-    g.userData.walkModel = /-walk/.test(name); // walks by the distance travelled (kit/walk.js), not by its fps
-    tagWalk(g, name, all);
+    g.userData.slug = name;
+    tagWalk(g, name, all); // its stride, so it can step by the distance walked (kit/walk.js) instead of its own fps
     return g;
   };
   const standIn = (hex) => { const g = new THREE.Group(); block(3, 5, 2, 0, 0, 0, mat(hex), g); block(2.4, 2.4, 2.2, 0, 5, 0, mat("#e9c4a0"), g); g.userData.frames = []; return g; };
@@ -205,7 +205,7 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   function actor(poses, look, scale = 1, hex = "#5f7f9e", fallback = null) {
     const a = { g: new THREE.Group(), poses: {}, nav: null, look, agent: { id: ++agentIds, x: 0, z: 0, r: 1.3 * scale, goal: null, speed: 14 } };
     a.agent.actor = a;
-    for (const [k, names] of Object.entries(poses)) { const m = names.map((n) => meshFor(n, look)).find(Boolean); if (m) { m.visible = false; a.poses[k] = m; a.g.add(m); } }
+    for (const [k, names] of Object.entries(poses)) { const m = names.map((n) => meshFor(n, look)).find(Boolean); if (m) { m.userData.walkModel = k === "walk" || /-walk/.test(m.userData.slug); m.visible = false; a.poses[k] = m; a.g.add(m); } }
     for (const k of Object.keys(poses)) if (!a.poses[k]) { const st = fallback ? fallback() : standIn(hex); st.visible = false; a.poses[k] = st; a.g.add(st); }
     a.g.scale.setScalar(scale); a.agent.r = 1.3 * scale;
     a.pose = (k) => { for (const [n, m] of Object.entries(a.poses)) m.visible = n === k; a.now = k; };

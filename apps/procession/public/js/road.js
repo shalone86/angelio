@@ -4,6 +4,7 @@ import { readVox, toScene } from "./vox.js";
 import { randomLook, recolor } from "./looks.js";
 import { buildAnimalGroup, animalVariantById, VOX_SCALE } from "./animals.js";
 import { pickVariant, roadScale } from "./critters.js";
+import { createWalker, tagWalk, showWalk } from "./kit/walk.js";
 import { LANE_X, FRONT_Z, SPAWN_Z, ROAD_HALF, CHURCH_STOP_Z, stretchOf, isNight } from "./procession.js";
 
 const ART = typeof location !== "undefined" && /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
@@ -245,6 +246,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       return fr;
     });
     g.userData.fps = m.fps;
+    tagWalk(g, name, all); // its stride: walks step by the ground covered (kit/walk.js), not by its own fps
     return g;
   };
   const animFrames = (g, t) => {
@@ -303,11 +305,18 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     idleMesh.visible = false;
     g.add(walkMesh, idleMesh);
     g.scale.setScalar(scale);
+    const walker = createWalker();
     return {
       g,
       walkMesh,
       idleMesh,
       setWalk(w) { walkMesh.visible = !!w; idleMesh.visible = !w; },
+      /** Step the walk by the ground covered since last frame: (x, z) is where it stands in the world, `ground` how far the road itself
+       * scrolled meanwhile (the procession marches in place on a moving road), so only what it walks ON the road counts. */
+      step(x, z, ground = 0) {
+        const d = walker.advance(x, z, g.scale.x * walkMesh.scale.x, 0, ground);
+        showWalk(walkMesh, d, () => animFrames(walkMesh, time));
+      },
     };
   };
 
@@ -539,7 +548,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     return g;
   }
 
-  let time = 0, disposed = false;
+  let time = 0, disposed = false, lastDist = 0;
 
   function resize() {
     const w = canvas.clientWidth || innerWidth;
@@ -586,6 +595,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     const dt = Math.min(0.08, (now - lastDt) / 1000);
     lastDt = now;
     time += dt;
+    const ground = Math.max(0, Math.min(3, g.dist - lastDist)); lastDist = g.dist; // how far the road scrolled this frame
 
     // Sky & lighting shift by stretch / night
     const night = isNight(g);
@@ -635,7 +645,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     for (const pm of procMembers) {
       pm.g.visible = !g.arriving || procZ + pm.baseZ >= CHURCH_STOP_Z - 1.5;
       pm.setWalk(walkingProc);
-      if (walkingProc) animFrames(pm.walkMesh, time);
+      if (walkingProc) pm.step(procGroup.position.x, procGroup.position.z, ground);
     }
     const litProc = g.candles > 0;
     for (const ch of candleHalos) {
@@ -655,7 +665,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       const diff = Math.atan2(Math.sin(c.dir - actor.g.rotation.y), Math.cos(c.dir - actor.g.rotation.y));
       actor.g.rotation.y += diff * Math.min(1, dt * 18);
       actor.setWalk(c.moving);
-      animFrames(c.moving ? actor.walkMesh : actor.idleMesh, time);
+      if (c.moving) actor.step(c.x, c.z, ground); else animFrames(actor.idleMesh, time);
       ring.position.set(c.x, 0.25, c.z);
       ring.material.opacity = c.fixingId ? 0.6 : together ? 0.4 : 0.24;
     });
@@ -704,7 +714,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
         if (a) {
           a.g.rotation.y = facing;
           a.setWalk(!o.done || Math.abs(o.vx) > 0);
-          animFrames(a.walkMesh, time);
+          a.step(o.x, o.z, ground);
         } else if (pup) {
           pup.rotation.y = o.vx < 0 ? Math.PI : 0;
           pup.position.y = Math.abs(Math.sin(time * 14)) * 0.45;
@@ -725,7 +735,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
         const a = mesh.userData.actor;
         a.g.rotation.y = (o.vx !== 0 ? o.vx : o.dashDir ?? 1) < 0 ? -Math.PI / 2 : Math.PI / 2;
         a.setWalk(Math.abs(o.vx) > 1);
-        animFrames(a.walkMesh, time);
+        a.step(o.x, o.z, ground);
       } else if (o.kind === "cat") {
         const { cat, tail } = mesh.userData;
         cat.rotation.y = (o.vx !== 0 ? o.vx : o.dashDir ?? 1) < 0 ? Math.PI : 0;

@@ -1,6 +1,7 @@
 // 3D Voxel Kitchen Scene for Parish Kitchen (three.js r128, global THREE from vendor/three-r128.min.js).
 // Loads Shalone's canonical .vox characters and optional custom food .vox uploads from /api/art,
 // and renders all 27 approved high-resolution food voxels shrunk cleanly for the counter.
+import { createWalker, stepLength, boundsOf, walkFrame } from "./kit/walk.js";
 import { readVox, toScene as voxToScene } from "./vox.js";
 import { recolor, isPriest } from "./looks.js";
 import { buildFood, foodToScene, FOOD_CATALOG, VoxelGrid, tex } from "./food-voxels.js";
@@ -306,7 +307,9 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
       return mesh;
     });
     g.scale.setScalar(CHAR_SCALE);
-    return { group: g, frames, fps: rec.fps ?? 4, hasModel: true };
+    // a walking model steps by the ground covered (kit/walk.js: walkStep, walker), not by its own fps
+    const walkStep = /-walk/.test(slug) ? stepLength(slug, boundsOf(all), frames.length) : 0;
+    return { group: g, frames, fps: rec.fps ?? 4, hasModel: true, walkStep, walker: createWalker() };
   }
 
   // ── 1. KITCHEN ARCHITECTURE ──
@@ -850,6 +853,13 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
       });
     };
     stepAnim(chefActor);
+    // a walker (the server) shows the frame for the ground its group covered since last frame
+    const stepWalk = (actor, root) => {
+      if (!actor?.walkStep) return stepAnim(actor);
+      const d = actor.walker.advance(root.position.x, root.position.z, root.scale.x * actor.group.scale.x);
+      const k = walkFrame(d, actor.walkStep, actor.frames.length);
+      actor.frames.forEach((f, i) => { f.visible = i === k; });
+    };
 
     // Chef hop
     if (chefHop > 0) {
@@ -865,7 +875,7 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
       if (serverAnim.phase === "in") {
         serverIdle.group.visible = false;
         serverWalk.group.visible = true;
-        stepAnim(serverWalk);
+        stepWalk(serverWalk, serverGroup);
         const p = Math.min(1, serverAnim.t / 0.45);
         const ease = 1 - (1 - p) * (1 - p);
         serverGroup.position.x = serverAnim.offX + (5.35 - serverAnim.offX) * ease;
@@ -885,7 +895,7 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
       } else if (serverAnim.phase === "out") {
         serverIdle.group.visible = false;
         serverWalk.group.visible = true;
-        stepAnim(serverWalk);
+        stepWalk(serverWalk, serverGroup);
         const p = Math.min(1, serverAnim.t / 0.58);
         const ease = p * p;
         serverGroup.position.x = 5.35 + (serverAnim.offX - 5.35) * ease;
