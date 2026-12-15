@@ -46,6 +46,8 @@ const EXPECT = {
   measure: { K: /^k1-/, 1: /^k1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g[45]-/, 5: /^g[45]-/ },
   maps: { K: /^k1-/, 1: /^k1-/, 2: /^g2-/, 3: /^g3-/, 4: /^g[45]-/, 5: /^g[45]-/ },
 };
+// Stages moved to another grade keep their old id, so stars already earned carry over (owner's call, Dec 15, 2026).
+const MOVED = { "g2-commas-series": "grammar/3", "g2-commas-dates": "grammar/3" };
 test("grade table: each grade label gives that app's own matching stages, and apps with none give none", () => {
   for (const a of APPS) for (const g of GRADE_LABELS) {
     const list = mods[a].stagesFor(g);
@@ -53,7 +55,7 @@ test("grade table: each grade label gives that app's own matching stages, and ap
     if (!want) { assert.deepEqual(list, [], `${a} has nothing for ${g}`); assert.equal(appGrade(a, g), null); continue; }
     assert.ok(list.length > 0, `${a} has stages for ${g}`);
     for (const s of list) {
-      assert.match(s.id, want, `${a}/${g}: ${s.id}`);
+      if (!MOVED[s.id] || MOVED[s.id] !== `${a}/${g}`) assert.match(s.id, want, `${a}/${g}: ${s.id}`);
       assert.ok(typeof s.title === "string" && s.title, `${a}/${s.id} has a title`);
     }
     assert.equal(new Set(list.map((s) => s.id)).size, list.length, `${a}/${g} has no repeated ids`);
