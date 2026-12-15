@@ -26,6 +26,8 @@ stage:
     globe: { kit: globe, mark: table }
     heart: { kit: heart, mark: table-b, hidden: true }
     art:   { kit: picture-frame, mark: picture, image: creation }
+  away:                       # whole other places the lesson cuts to (`go: creation`), then back (`go: home`)
+    creation: { set: creation }
 
 images:
   creation: { file: images/creation.jpg, credit: "Jacopo Torriti, Creation of the World (13th century), Wikimedia Commons" }
@@ -55,9 +57,13 @@ sections:
       Before anything else existed, there was God. He made the sky, the sea, the animals, the plants, and people too.
       Nothing made itself. Everything we can see, and even things we can't see, like angels, comes from God.
     cues:
-      - { at: 0, camera: window }
-      - { at: the animals, camera: table, light: globe.spin }
-      - { at: Nothing made itself, camera: host }
+      - { at: 0, go: creation, camera: wide }
+      - { at: there was God, light: creation.light }
+      - { at: He made the sky, light: creation.bang }
+      - { at: the sea, camera: earth, light: creation.earth }
+      - { at: the animals, camera: close, light: creation.life }
+      - { at: Nothing made itself, go: home, camera: table, light: globe.spin }
+      - { at: like angels, camera: host }
 
   - id: tap-world
     say: God made the whole world! Tap the world.
@@ -126,7 +132,8 @@ sections:
     cues:
       - { at: 0, camera: table, show: heart }
       - { at: because he loves, light: heart.glow }
-      - { at: You are here, camera: wide }
+      - { at: and out came, go: creation, camera: earth }
+      - { at: You are here, go: home, camera: wide }
 
   - id: why-world
     say: Why did God make the world? Because he loves, because he was bored, or because he needed help?
@@ -179,7 +186,8 @@ sections:
         choose: ["True", "False"]
         answer: 2
     cues:
-      - { at: 0, camera: class, show: [s1, s2], kid: { walk: board-side }, dad: stand }
+      - { at: 0, camera: class, show: [s1, s2], dad: { walk: host-aside } }
+      - { at: Your class, kid: { walk: board-side } }
       - { at: Which sentence, camera: board }
 
   - id: taught

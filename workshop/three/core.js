@@ -148,6 +148,14 @@
     scene.fog = new THREE.Fog("#120c1e", 7, 14);
     const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.05, 40);
     const set = SETS[lesson.stage.set](THREE, scene);
+    // Away scenes (`stage.away: { creation: { set: creation } }`): whole other places the lesson cuts to with a cue
+    // `go: creation`, and back with `go: home`. Each is its own scene with its own camera shots and parts.
+    const away = {};
+    for (const [name, a] of Object.entries(lesson.stage.away || {})) {
+      const sc = new THREE.Scene(); sc.background = new THREE.Color("#000000");
+      away[name] = { scene: sc, set: SETS[a.set](THREE, sc) };
+    }
+    let active = scene;
     const glowMats = [];
     const glow = (color, size) => {
       const mat = new THREE.ShaderMaterial({
@@ -187,8 +195,10 @@
     const parts = {};
     for (const [name, p] of Object.entries(props)) for (const [k, v] of Object.entries(p.parts || {})) parts[`${name}.${k}`] = v;
     for (const [k, v] of Object.entries(set.parts || {})) parts[k] = v;
+    for (const a of Object.values(away)) for (const [k, v] of Object.entries(a.set.parts || {})) parts[k] = v;
 
-    function shot(name) {
+    function shot(name, where = set) {
+      if (where !== set) return where.shots[name] || Object.values(where.shots)[0];
       if (set.shots[name]) return set.shots[name];
       throw new Error(`No camera shot "${name}" in this set.`);
     }
@@ -222,6 +232,7 @@
       for (const c of tl.cues) {
         if (c.t > t) break;
         if (c.camera) { camPrev = camCur; camCur = c; }
+        if (c.go) { st.place = c.go === "home" ? null : c.go; st.placeAt = c.t; }
         if (c.show) for (const n of [].concat(c.show)) st.shown[n] = c.t;
         if (c.hide) for (const n of [].concat(c.hide)) st.shown[n] = -c.t;
         if (c.light) st.on[c.light] = c.t;
@@ -235,6 +246,9 @@
       st.camTo = camCur ? camCur.camera : "wide";
       st.camFrom = camPrev ? camPrev.camera : st.camTo;
       st.camK = camCur ? smooth((t - camCur.t) / (camCur.ease ?? (camPrev ? 1.4 : 0.01))) : 1;
+      // a cut to another place: no easing from a shot that was somewhere else
+      if (st.placeAt != null && camCur && camCur.t < st.placeAt) { st.camTo = st.place ? "" : st.camTo; st.camFrom = st.camTo; st.camK = 1; }
+      else if (st.placeAt != null && camPrev && camPrev.t < st.placeAt) { st.camFrom = st.camTo; st.camK = 1; }
       st.section = tl.sections.find((s) => t >= s.t0 && t < s.t1) || tl.sections[tl.sections.length - 1];
       st.ask = st.section.ask || null;
       return st;
@@ -244,7 +258,9 @@
     function update(t, idle = t) {
       const st = state(t);
       // camera: ease from the last shot to this one
-      const A = shot(st.camFrom), B = shot(st.camTo), k = st.camK;
+      const here = st.place ? away[st.place] : null;
+      active = here ? here.scene : scene;
+      const A = shot(st.camFrom, here ? here.set : set), B = shot(st.camTo, here ? here.set : set), k = st.camK;
       camera.position.copy(tmpA.fromArray(A.pos).lerp(tmpB.fromArray(B.pos), k));
       const look = tmpA.fromArray(A.look).lerp(tmpB.fromArray(B.look), k);
       // a slow drift so held shots breathe (a pure function of t)
@@ -284,6 +300,10 @@
       // glows always face the camera
       scene.traverse((o) => { if (o.userData.billboard) o.quaternion.copy(camera.quaternion); });
       if (set.tick) set.tick(t, idle);
+      if (here) {
+        here.scene.traverse((o) => { if (o.userData.billboard) o.quaternion.copy(camera.quaternion); });
+        if (here.set.tick) here.set.tick(t, idle, t - st.placeAt);
+      }
       return st;
     }
 
@@ -303,7 +323,7 @@
       return null;
     }
 
-    return { THREE, scene, camera, timeline: tl, update, state, target, anchor, cast, props, glowMats, images };
+    return { THREE, get scene() { return active; }, home: scene, away, camera, timeline: tl, update, state, target, anchor, cast, props, glowMats, images };
   }
 
   // ───────── 4. a stand-in person (until his <body>-poses.vox is loaded) ─────────

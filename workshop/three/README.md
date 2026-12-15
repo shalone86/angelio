@@ -12,7 +12,12 @@ The three.js lessons (Advent, Philip's Fast, Jesse Tree, Christmas, Epiphany, Th
 **Does:** your voice, words, answers, pictures, intro and outro; preview; the video and its poster; Watch & Sing with
 its quiz, words and sources; the quote check.
 **Doesn't (yet):** music under the voice, your camera bubble, moving things around the room (that's still lesson.yml),
-your own characters (grey stand-ins until your `<body>-poses.vox` files).
+your own poses (until your `<body>-poses.vox` files, a cast member with `figure: <slug>` is your idle model in a `look`,
+from `voxels/` or Angelio's variations; without one, a grey stand-in).
+
+**Cutting away** (Dec 2026): `stage.away: { creation: { set: creation } }` adds a whole other place; a cue `go: creation`
+cuts there (its own shots and parts, e.g. `light: creation.bang`), and `go: home` cuts back to the room. The classroom
+(`kits/believe.js`) is home base; cut away whenever something can be shown as a whole scene.
 
 ## The voice, line by line
 

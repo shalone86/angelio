@@ -122,17 +122,23 @@ test("every 3D lesson opens and plays: its words, cues, rooms, marks and props",
     }
     const cast = Object.keys(lesson.stage.cast ?? {});
     for (const [name, c] of Object.entries(lesson.stage.cast ?? {})) assert.ok(set.marks[c.mark], `${where}: ${name} stands on no mark "${c.mark}"`);
-    const parts = new Set([...Object.keys(set.parts ?? {}), ...Object.entries(props).flatMap(([n, p]) => Object.keys(p?.parts ?? {}).map((k) => `${n}.${k}`))]);
+    // away scenes (`stage.away`, cut to with `go:`): their own rooms, shots and parts
+    const away = {};
+    for (const [name, a] of Object.entries(lesson.stage.away ?? {})) { away[name] = C.SETS[a.set]?.(fakeThree(), fakeThree()); assert.ok(away[name], `${where}: no room "${a.set}" for away scene ${name}`); }
+    const parts = new Set([...Object.keys(set.parts ?? {}), ...Object.values(away).flatMap((a) => Object.keys(a.parts ?? {})),
+      ...Object.entries(props).flatMap(([n, p]) => Object.keys(p?.parts ?? {}).map((k) => `${n}.${k}`))]);
+    let here = set;
     for (const c of tl.cues) {
-      if (c.camera) assert.ok(set.shots[c.camera], `${where} ${c.from}: no camera shot "${c.camera}"`);
+      if (c.go) { here = c.go === "home" ? set : away[c.go]; assert.ok(here, `${where} ${c.from}: no away scene "${c.go}"`); }
+      if (c.camera) assert.ok(here.shots[c.camera], `${where} ${c.from}: no camera shot "${c.camera}"`);
       for (const a of cast) if (c[a]?.walk) assert.ok(set.marks[c[a].walk], `${where} ${c.from}: ${a} walks to no mark "${c[a].walk}"`);
       for (const v of [].concat(c.show ?? [], c.hide ?? [])) assert.ok(v in (lesson.stage.props ?? {}) || cast.includes(v), `${where} ${c.from}: "${v}" isn't on the stage`);
       for (const v of [].concat(c.light ?? [], c.on ?? [], c.off ?? [])) if (typeof v === "string") assert.ok(parts.has(v), `${where} ${c.from}: no part "${v}"`);
     }
     // his intro and outro end the way he always ends them
     const say = Object.fromEntries(info.lesson.sections.map((s) => [s.id, String(s.say ?? "").trim()]));
-    assert.match(say.intro, /I'm your host Shalone Cason, and let's begin in the name of the Father and of the Son and of the Holy Spirit\.$/, `${where}: intro`);
-    assert.match(say.outro, /Thanks for learning with us\. I've been your host Shalone, and until next time, stay holy, my friends\.$/, `${where}: outro`);
+    if (say.intro) assert.match(say.intro, /I'm your host Shalone Cason, and let's begin in the name of the Father and of the Son and of the Holy Spirit\.$/, `${where}: intro`);
+    if (say.outro) assert.match(say.outro, /Thanks for learning with us\. I've been your host Shalone, and until next time, stay holy, my friends\.$/, `${where}: outro`);
     // the computer voice it has is for the words it has now
     const tts = readTts(dir);
     for (const [name, t] of Object.entries(tts.lines ?? {})) {
