@@ -181,3 +181,27 @@ test("Studio Jesse Tree scene viewer exposes all 28 scenes and is linked in Stud
   const studio = fs.readFileSync(new URL("../public/studio/index.html", import.meta.url), "utf8");
   assert.match(studio, /href="jesse\.html"/);
 });
+
+test("story-scene people: marker colors become a look, one size per voxel (double-size files at half)", async () => {
+  const { dressed, personScale } = await import("../public/js/jesse-play.js");
+  assert.deepEqual(dressed([[0, 0, 0, "#0066FF"], [0, 1, 0, "#123456"]]).map((c) => c[3]), ["#2a1a10", "#123456"]);
+  const eyes = (n) => Array.from({ length: n }, (_, i) => [i, 0, 0, "#0066ff"]);
+  assert.equal(personScale(eyes(4)), 1.5);
+  assert.equal(personScale(eyes(16)), 0.75);
+});
+
+test("story-scene people step clear of props and of each other", async () => {
+  const { clearSpot, footprint } = await import("../public/js/jesse-play.js");
+  const cube = [[0, 0, 0, "#fff"]], taken = [footprint(cube, 4, 0, 0)];
+  const [x] = clearSpot(cube, 2, 0.5, 0, 0, taken);
+  assert.ok(x >= 2.5, `moved clear (x ${x})`);
+  const [x2] = clearSpot(cube, 2, x, 0, 0, taken);
+  assert.ok(Math.abs(x2 - x) >= 1.5, "the next one steps clear of the first");
+});
+
+test("story-scene materials: gold shines as metal, halos glow, angels are known by role", async () => {
+  const { materialsOf, isAngel } = await import("../public/js/jesse-play.js");
+  const m = materialsOf([[0, 0, 0, "#E8B84A"], [1, 0, 0, "#ffd75e"], [2, 0, 0, "#123456"]]);
+  assert.deepEqual([m.gold.length, m.halo.length, m.plain.length], [1, 1, 1]);
+  assert.ok(isAngel("angel") && isAngel("seraph") && isAngel("gabriel") && !isAngel("mary"));
+});

@@ -11,14 +11,80 @@ export const sceneOf = (m) => m.voxels.map(([x, y, z, c]) => [x - m.size[0] / 2 
 
 let cube;
 /** Voxels as one instanced mesh. */
-export function meshOf(cells, lit = true) {
+export function meshOf(cells, lit = true, mat = null) {
   const THREE = T();
   cube ??= new THREE.BoxGeometry(1, 1, 1);
-  const mat = lit ? new THREE.MeshLambertMaterial() : new THREE.MeshBasicMaterial();
+  mat ??= lit ? new THREE.MeshLambertMaterial() : new THREE.MeshBasicMaterial();
   const im = new THREE.InstancedMesh(cube, mat, Math.max(1, cells.length));
   const d = new THREE.Object3D(), col = new THREE.Color();
   cells.forEach(([x, y, z, c], i) => { d.position.set(x, y, z); d.updateMatrix(); im.setMatrixAt(i, d.matrix); im.setColorAt(i, col.set(c)); });
   return im;
+}
+
+// His people are painted in marker colors (docs/character-rules.md); in the story scenes they wear one set look.
+const MARKER_LOOK = {
+  "#255359": "#2e1d12", "#0066ff": "#2a1a10", "#0b346e": "#2a1a10", "#cccc99": "#e2b085", "#fad689": "#e2b085",
+  "#ffcc99": "#7a5a3a", "#ff9966": "#2e5fa8", "#ff9999": "#4a2c1a", "#ffcccc": "#4a2c1a",
+};
+/** Someone's colors with the markers swapped for the scene's look. */
+export const dressed = (cells) => cells.map(([x, y, z, c]) => [x, y, z, MARKER_LOOK[String(c).toLowerCase()] ?? c]);
+/** Every person is drawn at the same size per voxel (a grown-up, 8 tall, is 12 high), so a child is shorter and someone
+ * lying down is low. A double-size file (16 per side, every voxel 2 × 2 × 2: his eyes come in blocks) is drawn at half. */
+export const personScale = (cells) => (cells.filter(([, , , c]) => ["#0066ff", "#0b346e"].includes(String(c).toLowerCase())).length > 8 ? 0.75 : 1.5);
+/** The floor a model covers, [minX, maxX, minZ, maxZ], at a scale, place and turn. */
+export function footprint(cells, s, x, z, turn = 0) {
+  const xs = cells.map((c) => c[0]), zs = cells.map((c) => c[2]);
+  const pts = [[Math.min(...xs) - 0.5, Math.min(...zs) - 0.5], [Math.max(...xs) + 0.5, Math.max(...zs) + 0.5]];
+  const corners = [[pts[0][0], pts[0][1]], [pts[0][0], pts[1][1]], [pts[1][0], pts[0][1]], [pts[1][0], pts[1][1]]]
+    .map(([a, b]) => [x + s * (a * Math.cos(turn) + b * Math.sin(turn)), z + s * (-a * Math.sin(turn) + b * Math.cos(turn))]);
+  return [Math.min(...corners.map((c) => c[0])), Math.max(...corners.map((c) => c[0])), Math.min(...corners.map((c) => c[1])), Math.max(...corners.map((c) => c[1]))];
+}
+/** Where someone can stand near their spot without being inside a prop or someone else: the nearest clear spot, trying
+ * sideways first, then on a slant, then forward or back. The spot they get is added to `taken` (with room in front and
+ * behind, so the next one isn't hidden behind them). */
+export function clearSpot(cells, s, x, z, turn, taken) {
+  const hits = (b, o) => b[0] < o[1] - 0.3 && b[1] > o[0] + 0.3 && b[2] < o[3] - 0.3 && b[3] > o[2] + 0.3;
+  const free = (b) => !taken.some((t) => hits(b, t));
+  const dirs = [[1, 0], [-1, 0], [0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7], [0, 1], [0, -1]];
+  let at = [x, z];
+  search: for (let r = 0; r <= 24; r += 0.75) {
+    for (const [dx, dz] of r ? dirs : [[0, 0]]) {
+      if (free(footprint(cells, s, x + dx * r, z + dz * r, turn))) { at = [x + dx * r, z + dz * r]; break search; }
+    }
+  }
+  const b = footprint(cells, s, at[0], at[1], turn);
+  taken.push([b[0], b[1], b[2] - 4, b[3] + 4]);
+  return at;
+}
+// What things are made of: gold shines like metal; a halo is see-through and gives off light; an angel is half
+// see-through and glows a little.
+const GOLDS = new Set(["#e8b84a", "#e0b84a"]), HALO = "#ffd75e";
+export const isAngel = (role) => /angel|seraph|gabriel|michael|raphael/.test(role);
+/** Cells sorted by what they're made of: { plain, gold, halo }. */
+export function materialsOf(cells) {
+  const parts = { plain: [], gold: [], halo: [] };
+  for (const c of cells) { const h = String(c[3]).toLowerCase(); parts[h === HALO ? "halo" : GOLDS.has(h) ? "gold" : "plain"].push(c); }
+  return parts;
+}
+/** A model with its materials: gold metal, glowing halos, and (for an angel) a soft see-through glow. */
+export function finishOf(cells, angel = false) {
+  const THREE = T(), g = new THREE.Group(), { plain, gold, halo } = materialsOf(cells);
+  const ghost = angel ? { transparent: true, opacity: 0.85, emissive: new THREE.Color("#fff1c8"), emissiveIntensity: 0.4 } : {};
+  if (plain.length) g.add(meshOf(plain, true, new THREE.MeshLambertMaterial(ghost)));
+  if (gold.length) g.add(meshOf(gold, true, new THREE.MeshPhongMaterial({ specular: new THREE.Color("#fff0b0"), shininess: 90,
+    emissive: new THREE.Color("#3a2600"), ...(angel ? { transparent: true, opacity: 0.9 } : {}) })));
+  if (halo.length) {
+    g.add(meshOf(halo, false, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending })));
+    const n = halo.length, mid = [0, 1, 2].map((k) => halo.reduce((a, c) => a + c[k], 0) / n);
+    const lamp = new THREE.PointLight("#ffe28a", 0.9, 30); lamp.position.set(...mid); g.add(lamp);
+  }
+  return g;
+}
+/** One of his people, standing on the ground (origin at the bottom center). */
+export function castModel(cells, angel = false) {
+  const THREE = T(), g = new THREE.Group(), s = personScale(cells), bot = Math.min(...cells.map((c) => c[1])) - 0.5;
+  const m = finishOf(dressed(cells), angel); m.scale.setScalar(s); m.position.y = -bot * s; g.add(m);
+  return g;
 }
 
 /** A model scaled to a height, hanging from its top (origin at the top center) or standing (origin at the bottom). */
@@ -153,19 +219,23 @@ export function storyScene(id, his = {}) {
   const sun = new THREE.DirectionalLight(night ? 0x9fb0ff : 0xffffff, inside ? 0.3 : night ? 0.35 : 0.6); sun.position.set(30, 60, 40); scene.add(sun);
 
   const ground = new THREE.Group(); ground.add(meshOf(sceneOf(buildGround(S.ground)))); ground.position.y = -1; scene.add(ground);
+  const taken = []; // the floor each prop stands on, so people can step clear of it
   for (const p of sceneProps(id)) {
     const cells = cellsOf(p.name);
     if (!cells) continue;
     const g = new THREE.Group(), lo = Math.min(...cells.map((c) => c[1])) - 0.5;
-    const m = meshOf(cells); m.position.y = -lo; g.add(m);
+    const m = finishOf(cells); m.position.y = -lo; g.add(m);
     g.scale.setScalar(p.scale); g.position.set(p.x, 0, p.z); g.rotation.y = p.turn;
     scene.add(g);
+    const box = footprint(cells, p.scale, p.x, p.z, p.turn);
+    if (box[1] - box[0] < 24 && box[3] - box[2] < 24) taken.push(box); // not a stable or a backdrop people stand inside
   }
   // his people, where he made them
   for (const c of S.cast) {
     const cells = his[castSlug(id, c.role)];
     if (!cells?.length) continue;
-    const g = piece(cells, 12); g.position.set(c.at[0], 0, c.at[1]); g.rotation.y = c.turn ?? 0;
+    const [x, z] = c.lies ? c.at : clearSpot(cells, personScale(cells), c.at[0], c.at[1], c.turn ?? 0, taken);
+    const g = castModel(cells, isAngel(c.role)); g.position.set(x, 0, z); g.rotation.y = c.turn ?? 0;
     scene.add(g);
   }
   const fx = S.fx.map(effect);

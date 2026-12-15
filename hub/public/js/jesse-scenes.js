@@ -5,7 +5,8 @@
 // Until then the scene plays without them. Pure: no DOM (jesse-view.js draws it).
 //
 //   SCENES[id] = { sky: [top, bottom], ground, props: [[model, x, z, scale?, turn?]], fx: [{ kind, at, color? }],
-//                  cam: "push" | "orbit" | "rise" | "pan", cast: [{ role, label, at: [x, z], turn? }] }
+//                  cam: "push" | "orbit" | "rise" | "pan", cast: [{ role, label, at: [x, z], turn?, lies? }] }
+//                  (lies: lying on a prop such as a mat, so it stays put; everyone else steps clear of props)
 //   model: an ornament id (its prop, without the loop) or a setting piece below (SETTING).
 //   Scene units are voxels; the ground is 48 across, centered on 0, and props stand on it (y = 0).
 import { ORNAMENTS } from "./jesse-tree.js";
@@ -57,7 +58,7 @@ export const SCENES = {
   zechariah: { sky: INSIDE, ground: "stone", props: [["zechariah", 0, -6, 1.6], ["pillar", -14, -10], ["pillar", 14, -10]], fx: [{ kind: "smoke", at: [0, 14, -6] }, { kind: "glow", at: [0, 18, -6], color: "#fff3c0" }], cam: "push",
     cast: [{ role: "zechariah", label: "Zechariah", at: [-6, 6] }, { role: "angel", label: "The angel Gabriel", at: [8, 0] }] },
   gabriel: { sky: DAWN, ground: "stone", props: [["house", 0, -12, 1.3], ["gabriel", 10, 2, 1.1], ["palm", -16, -6]], fx: [{ kind: "glow", at: [10, 14, 2], color: "#ffffff" }, { kind: "sparkle", at: [10, 16, 2], color: GOLD }], cam: "push",
-    cast: [{ role: "gabriel", label: "The angel Gabriel", at: [10, 8] }, { role: "mary", label: "Mary", at: [-4, 6] }] },
+    cast: [{ role: "gabriel", label: "The angel Gabriel", at: [4, 8] }, { role: "mary", label: "Mary", at: [-4, 6] }] },
   mary: { sky: DAWN, ground: "grass", props: [["mary", 0, -4, 1.8], ["house", -14, -16], ["flowers", 10, 8]], fx: [{ kind: "glow", at: [0, 16, -4], color: "#ffffff" }], cam: "orbit",
     cast: [{ role: "mary", label: "Mary", at: [-6, 8] }] },
   elizabeth: { sky: DAY, ground: "grass", props: [["elizabeth", 0, -10, 1.6], ["hill", -16, -22, 1.4], ["olive", 16, -14, 0.35]], fx: [{ kind: "sparkle", at: [0, 8, 2], color: "#fff3a0" }], cam: "pan",
@@ -65,7 +66,7 @@ export const SCENES = {
   "john-baptist": { sky: DAY, ground: "grass", props: [["john-baptist", 0, -6, 1.4], ["brook", 0, 8, 1.2], ["palm", 16, -8]], fx: [{ kind: "sparkle", at: [0, 4, 8], color: "#bfe6ff" }], cam: "pan",
     cast: [{ role: "zechariah", label: "Zechariah", at: [-10, 2] }, { role: "elizabeth", label: "Elizabeth, holding baby John", at: [8, 2] }] },
   joseph: { sky: NIGHT, ground: "floor", props: [["joseph", 8, -8, 1.4], ["bench", -6, -6], ["mat", -4, 8]], fx: [{ kind: "stars" }, { kind: "glow", at: [-8, 16, 0], color: "#ffffff" }], cam: "push",
-    cast: [{ role: "joseph", label: "Joseph, asleep", at: [-4, 8], turn: 1.57 }, { role: "angel", label: "An angel in his dream", at: [-8, 0] }] },
+    cast: [{ role: "joseph", label: "Joseph, asleep", at: [-4, 8], lies: true }, { role: "angel", label: "An angel in his dream", at: [-8, 0] }] },
   magi: { sky: NIGHT, ground: "sand", props: [["magi", 0, 4, 1.2], ["camel", -14, -6], ["camel", 14, -8, 0.9], ["palm", 18, 8]], fx: [{ kind: "stars" }, { kind: "light", at: [0, 30, -14], color: "#fff3a0" }], cam: "pan",
     cast: [{ role: "magi", label: "The three wise men", at: [-4, 10] }] },
   nativity: { sky: NIGHT, ground: "floor", props: [["stable", 0, -10, 1.4], ["nativity", 0, -2, 1], ["sheep", -14, 6], ["sheep", 14, 4, 0.8]], fx: [{ kind: "stars" }, { kind: "light", at: [0, 32, -10], color: "#fff3a0" }, { kind: "glow", at: [0, 8, -2], color: "#ffe6a0" }], cam: "push",
