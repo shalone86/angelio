@@ -1,6 +1,6 @@
 {
  "priest-idle": {
-  "saved": "2026-11-19T20:31:57.064Z",
+  "saved": "2026-11-22T03:03:36.198Z",
   "fps": 2,
   "frames": 2,
   "size": [
@@ -10,7 +10,7 @@
   ]
  },
  "priest-walk-fast": {
-  "saved": "2026-11-19T20:32:18.432Z",
+  "saved": "2026-11-22T03:04:19.895Z",
   "fps": 4,
   "frames": 2,
   "size": [
@@ -20,7 +20,7 @@
   ]
  },
  "priest-mass-walk": {
-  "saved": "2026-11-19T21:11:38.865Z",
+  "saved": "2026-11-22T03:08:47.693Z",
   "fps": 4,
   "frames": 8,
   "size": [
@@ -30,7 +30,7 @@
   ]
  },
  "priest-mass-idle": {
-  "saved": "2026-11-19T21:11:52.000Z",
+  "saved": "2026-11-22T03:08:33.862Z",
   "fps": 2,
   "frames": 2,
   "size": [
@@ -40,7 +40,7 @@
   ]
  },
  "priest-walk-slow": {
-  "saved": "2026-11-19T21:22:53.791Z",
+  "saved": "2026-11-22T03:04:37.035Z",
   "fps": 4,
   "frames": 8,
   "size": [
@@ -50,9 +50,669 @@
   ]
  },
  "priest-bless": {
-  "saved": "2026-11-19T21:48:13.291Z",
+  "saved": "2026-11-22T03:04:48.864Z",
   "fps": 3,
   "frames": 6,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "server-light": {
+  "saved": "2026-11-22T03:12:58.379Z",
+  "fps": 4,
+  "frames": 13,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "server-idle": {
+  "saved": "2026-11-22T03:09:05.949Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "server-candle-walk": {
+  "saved": "2026-11-22T03:16:45.136Z",
+  "fps": 4,
+  "frames": 8,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "server-candle-idle": {
+  "saved": "2026-11-22T03:14:20.305Z",
+  "fps": 2,
+  "frames": 4,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "server-walk": {
+  "saved": "2026-11-22T03:11:11.735Z",
+  "fps": 4,
+  "frames": 4,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "server-cross-idle": {
+  "saved": "2026-11-22T03:17:45.209Z",
+  "fps": 2,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "server-cross-walk": {
+  "saved": "2026-11-22T03:18:13.052Z",
+  "fps": 4,
+  "frames": 8,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "east-server-ripidion-idle": {
+  "saved": "2026-11-22T03:44:28.389Z",
+  "fps": 2,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "east-server-ripidion-walk": {
+  "saved": "2026-11-22T03:44:38.599Z",
+  "fps": 2,
+  "frames": 4,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "east-server-cross-idle": {
+  "saved": "2026-11-22T03:44:01.380Z",
+  "fps": 2,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "east-server-cross-walk": {
+  "saved": "2026-11-22T03:44:14.294Z",
+  "fps": 2,
+  "frames": 4,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "east-server-light": {
+  "saved": "2026-11-22T03:43:44.714Z",
+  "fps": 4,
+  "frames": 13,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "east-server-idle": {
+  "saved": "2026-11-22T03:43:22.494Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "east-server-walk": {
+  "saved": "2026-11-22T03:43:33.916Z",
+  "fps": 4,
+  "frames": 4,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "east-priest-idle": {
+  "saved": "2026-11-22T03:19:48.532Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "east-priest-phelonion-idle": {
+  "saved": "2026-11-22T03:37:43.182Z",
+  "fps": 2,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "east-priest-phelonion-walk": {
+  "saved": "2026-11-22T03:38:19.644Z",
+  "fps": 2,
+  "frames": 4,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "east-priest-cense": {
+  "saved": "2026-11-22T03:36:38.428Z",
+  "fps": 2,
+  "frames": 4,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "east-priest-walk": {
+  "saved": "2026-11-22T03:42:42.373Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "child-girl-kneel": {
+  "saved": "2026-11-23T16:49:15.426Z",
+  "fps": 1,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "child-kneel": {
+  "saved": "2026-11-22T05:23:11.568Z",
+  "fps": 1,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "child-girl-walk": {
+  "saved": "2026-11-23T16:49:06.428Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "child-walk": {
+  "saved": "2026-11-22T05:40:02.775Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "man-kneel": {
+  "saved": "2026-11-22T23:31:15.441Z",
+  "fps": 1,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "woman-kneel": {
+  "saved": "2026-11-23T16:43:31.631Z",
+  "fps": 1,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "woman-walk": {
+  "saved": "2026-11-23T16:42:58.595Z",
+  "fps": 2,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "man-walk": {
+  "saved": "2026-11-23T15:58:01.682Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "grandmother-walk": {
+  "saved": "2026-11-23T17:46:23.376Z",
+  "fps": 2,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "grandmother-idle": {
+  "saved": "2026-11-23T17:46:47.182Z",
+  "fps": 2,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "grandfather-walk": {
+  "saved": "2026-11-23T17:54:48.225Z",
+  "fps": 2,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "grandfather-idle": {
+  "saved": "2026-11-23T17:55:03.587Z",
+  "fps": 1,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "child-girl-idle": {
+  "saved": "2026-11-24T19:30:36.725Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "child-idle": {
+  "saved": "2026-11-24T19:33:36.704Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "woman-idle": {
+  "saved": "2026-11-24T19:33:52.828Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "man-idle": {
+  "saved": "2026-11-24T19:34:13.771Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "man-beard-idle": {
+  "saved": "2026-11-24T19:38:38.178Z",
+  "fps": 2,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "man-beard-walk": {
+  "saved": "2026-11-24T19:46:24.853Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "man-beard-kneel": {
+  "saved": "2026-11-24T19:46:35.987Z",
+  "fps": 2,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "jesse-cast-17-isaiah": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "jesse-cast-17-seraph": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   9,
+   8,
+   10
+  ]
+ },
+ "jesse-cast-21-zechariah": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   9
+  ]
+ },
+ "jesse-cast-21-angel": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   9,
+   8,
+   10
+  ]
+ },
+ "jesse-cast-22-gabriel": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   9,
+   8,
+   10
+  ]
+ },
+ "jesse-cast-22-mary": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "jesse-cast-23-mary": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "jesse-cast-24-mary": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "jesse-cast-24-elizabeth": {
+  "saved": "2026-12-15T20:19:39.610989Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "jesse-cast-25-zechariah": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   9
+  ]
+ },
+ "jesse-cast-25-elizabeth": {
+  "saved": "2026-12-15T20:19:39.610989Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   14,
+   14,
+   16
+  ]
+ },
+ "jesse-cast-26-joseph": {
+  "saved": "2026-12-15T20:17:15.044149Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "jesse-cast-26-angel": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   9,
+   8,
+   10
+  ]
+ },
+ "jesse-cast-27-magi": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   9
+  ]
+ },
+ "jesse-cast-28-mary": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "jesse-cast-28-joseph": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "jesse-cast-28-jesus": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "jesse-cast-28-shepherds": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "monk-idle": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "nun-idle": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "bishop-idle": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "diorama-nativity-mary": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "diorama-nativity-joseph": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "diorama-nativity-baby-jesus": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "diorama-nativity-shepherd": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   8
+  ]
+ },
+ "diorama-nativity-angel": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   9,
+   8,
+   10
+  ]
+ },
+ "diorama-nativity-wise-man": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
+  "size": [
+   8,
+   8,
+   9
+  ]
+ },
+ "pope-idle": {
+  "saved": "2026-12-15T18:49:05.806334Z",
+  "fps": 4,
+  "frames": 2,
   "size": [
    8,
    8,
