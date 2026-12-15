@@ -1,6 +1,7 @@
 # His voxel characters: the rules
 
-**Status:** draft from reading his 44 characters (Dec 15, 2026). **Next step:** he corrects it, then variations (hats, veils) follow these rules.
+**Status:** his answers are in (Dec 15, 2026). First variation: the old man standing idle (below), waiting for his OK.
+**Next step:** he animates every frame on one man, woman, boy and girl; variations copy those frames. Idle only until then.
 
 Variations keep his head, face and hair exactly; only hats, veils, beards and clothes change. Each is shown to him beside the original first.
 
@@ -9,7 +10,7 @@ Variations keep his head, face and hair exactly; only hats, veils, beards and cl
 ## The grid
 
 - Every character is **8 × 8 × 8**, facing front (y = 0 is the front, z = 0 the feet).
-- Feet at z = 0–2, body z = 2–4, **head z = 4–7**: the head always reaches the top of the grid.
+- Feet at z = 0–2, body z = 2–4, **head z = 4–7**: an adult's head reaches the top of the grid. **Kids are one voxel shorter** (head z = 3–6).
 - Marker colors (the games repaint them per person): hair `#255359`, eyes `#0066ff`, skin `#cccc99`, shirt `#ffcc99`,
   dress `#ff9966`, belt `#ff9999`, shoes `#ffcccc`; chasuble `#ff77a8`, phelonion `#ffcc66`. Grandparents' hair is painted
   gray directly (`#aaaaaa`, grandmother's darker `#777777`).
@@ -35,7 +36,8 @@ z=4 chin    ..HHH...   y=4      back of the head narrows
             .HsssH..   y=2  ← no mouth: a plain skin row
 ```
 
-- The face is one voxel deep, on the front of the head; behind it is `#3399cc`.
+- The face is one voxel deep, on the front of the head. The `#3399cc` behind it is a mistake (his note): variations leave it out.
+- **The crown sits half a voxel off-center from the head. That is what makes his characters his: keep it exactly.**
 - A beard is hair color on the chin row (`man-beard-*`).
 
 ## The 3 hair styles
@@ -59,11 +61,24 @@ z=4 chin    ..HHH...   y=4      back of the head narrows
 - So a hat replaces the crown (and hair above the brow), never the face rows. A tall hat (mitre, tiara) needs a taller grid:
   8 × 8 × 11, with the head where it is now.
 
-## Questions for him
+## First variation: the old man standing (idle)
 
-1. `#3399cc` inside the head, behind the face: what is it for? (Variations will keep it.)
-2. Priests' heads sit one voxel to the right (x 2–6) of everyone else's (x 1–5). On purpose?
-3. The crown (x 2–5) is off-center from the head (x 1–5) by half a voxel. On purpose?
-4. OK to make tall-hat figures 8 × 8 × 11?
-5. Which hats first? Ideas: bishop's mitre, Pope's white zucchetto and mitre, cardinal's red zucchetto, biretta, Eastern
-   bishop's klobuk with veil, nun's veil, Mary's blue veil, shepherd's head cloth, Wise Men's crowns, a saint's halo.
+`grandfather-idle` is him praying, so the standing old man is new: the man's body (`man-idle`, arms down) with the
+grandfather's balding gray head, the head dropping one voxel in frame 2 like the man's. Made by `tools/char-variation.py`,
+which copies his own file (palette, materials, camera, animation) and swaps only the voxels.
+File: `docs/wip/characters/old-man-idle.vox`.
+
+![The man, the grandfather, and the new old man, front, side, back and top](img/old-man-idle.png)
+
+## What's coming (his list)
+
+1. **Hats and veils:** bishop's mitre, Pope's white zucchetto and mitre, cardinal's red zucchetto, biretta, Eastern bishop's
+   klobuk with veil, nun's veil, Mary's blue veil, shepherd's head cloth, Wise Men's crowns, a saint's halo. Tall hats may
+   go above 8.
+2. **Ancient clothes (0–1000):** for the apostles' stories.
+3. **Middle Ages clothes (1000–1800).**
+4. **Hats of 1700–1900** (modern clothes we have).
+5. **Soldiers of each period, with weapons.** If the detail needs it, characters may go to double size (16 × 16 × 16).
+
+Small open question: priests' heads sit one voxel to the side (x 2–6) of everyone else's (x 1–5) in their files. The games
+center each figure, so it doesn't show; variations keep each file's own position.
