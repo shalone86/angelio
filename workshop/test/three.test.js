@@ -121,6 +121,7 @@ test("every 3D lesson opens and plays: its words, cues, rooms, marks and props",
       props[name] = C.PROPS[p.kit](fakeThree(), { glow: fakeThree(), Vox: C.Vox, tint: fakeThree(), makeCanvas: fakeThree(), spec: p });
     }
     const cast = [...Object.keys(lesson.stage.cast ?? {}), ...Object.values(lesson.stage.away ?? {}).flatMap((a) => Object.keys(a.cast ?? {}))];
+    const marksOf = {};                                   // each person walks on the marks of the scene they're in
     for (const [name, c] of Object.entries(lesson.stage.cast ?? {})) assert.ok(set.marks[c.mark], `${where}: ${name} stands on no mark "${c.mark}"`);
     // away scenes (`stage.away`, cut to with `go:`): their own rooms, shots and parts
     const away = {};
@@ -132,15 +133,17 @@ test("every 3D lesson opens and plays: its words, cues, rooms, marks and props",
         props[pn] = C.PROPS[p.kit](fakeThree(), { glow: fakeThree(), Vox: C.Vox, tint: fakeThree(), makeCanvas: fakeThree(), spec: p });
       }
       for (const [cn, c] of Object.entries(a.cast ?? {})) assert.ok(away[name].marks[c.mark], `${where}: ${cn} stands on no mark "${c.mark}" in ${a.set}`);
+      for (const cn of Object.keys(a.cast ?? {})) marksOf[cn] = away[name].marks;
     }
     const allProps = { ...(lesson.stage.props ?? {}), ...Object.fromEntries(Object.values(lesson.stage.away ?? {}).flatMap((a) => Object.entries(a.props ?? {}))) };
     const parts = new Set([...Object.keys(set.parts ?? {}), ...Object.values(away).flatMap((a) => Object.keys(a.parts ?? {})),
       ...Object.entries(props).flatMap(([n, p]) => Object.keys(p?.parts ?? {}).map((k) => `${n}.${k}`))]);
+    for (const cn of Object.keys(lesson.stage.cast ?? {})) marksOf[cn] = set.marks;
     let here = set;
     for (const c of tl.cues) {
       if (c.go) { here = c.go === "home" ? set : away[c.go]; assert.ok(here, `${where} ${c.from}: no away scene "${c.go}"`); }
       if (c.camera) assert.ok(here.shots[c.camera], `${where} ${c.from}: no camera shot "${c.camera}"`);
-      for (const a of cast) if (c[a]?.walk) assert.ok(set.marks[c[a].walk], `${where} ${c.from}: ${a} walks to no mark "${c[a].walk}"`);
+      for (const a of cast) if (c[a]?.walk) assert.ok(marksOf[a][c[a].walk], `${where} ${c.from}: ${a} walks to no mark "${c[a].walk}"`);
       for (const v of [].concat(c.show ?? [], c.hide ?? [])) assert.ok(v in allProps || cast.includes(v), `${where} ${c.from}: "${v}" isn't on the stage`);
       for (const v of [].concat(c.light ?? [], c.on ?? [], c.off ?? [])) if (typeof v === "string") assert.ok(parts.has(v), `${where} ${c.from}: no part "${v}"`);
     }
@@ -178,14 +181,14 @@ test("the Script tab's edits change a 3D lesson's line and choices, and never a 
   const src = path.join(ROOT, "courses", "celebrate-3d", "04-christmas", "lesson.yml");
   fs.copyFileSync(src, path.join(dir, "lesson.yml"));
   const before = fs.readFileSync(src, "utf8");
-  const intro = "Hi friends! Christmas is here. I'm your host Shalone Cason, and let's begin in the name of the Father and of the Son and of the Holy Spirit.";
+  const line = "Merry Christmas, friends! The Catechism tells us where the King of the world was born.";
   const L0 = YAML.parse(before);
   const asked = L0.sections.find((s) => Array.isArray(s.ask?.choose));
   const choices = asked.ask.choose.map((c, i) => (i === 0 ? "A brand new choice" : typeof c === "string" ? c : c.text));
-  assert.deepEqual(applyEdits(dir, [{ section: "intro", text: intro }, { section: asked.id, choices }]).length, 2);
+  assert.deepEqual(applyEdits(dir, [{ section: "lead", text: line }, { section: asked.id, choices }]).length, 2);
   const after = fs.readFileSync(path.join(dir, "lesson.yml"), "utf8");
   const L = YAML.parse(after);
-  assert.equal(L.sections.find((s) => s.id === "intro").say, intro);
+  assert.equal(L.sections.find((s) => s.id === "lead").say, line);
   const first = L.sections.find((s) => s.id === asked.id).ask.choose[0];
   assert.equal(typeof first === "string" ? first : first.text, "A brand new choice");
   if (typeof asked.ask.choose[0] === "object") assert.equal(first.icon, asked.ask.choose[0].icon, "a choice keeps its picture");

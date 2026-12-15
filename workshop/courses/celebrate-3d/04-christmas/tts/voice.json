@@ -1,73 +1,6 @@
 {
  "speaker": "am_michael",
  "lines": {
-  "lead": {
-   "text": "The Catechism tells us where the King of the world was born.",
-   "key": "am_michael|1.0|The Catechism tells us where the King of the world was born.",
-   "words": [
-    [
-     0.186,
-     0.364,
-     "The"
-    ],
-    [
-     0.376,
-     1.103,
-     "Catechism"
-    ],
-    [
-     1.15,
-     1.466,
-     "tells"
-    ],
-    [
-     1.486,
-     1.664,
-     "us"
-    ],
-    [
-     1.676,
-     1.923,
-     "where"
-    ],
-    [
-     1.939,
-     2.117,
-     "the"
-    ],
-    [
-     2.129,
-     2.376,
-     "King"
-    ],
-    [
-     2.391,
-     2.57,
-     "of"
-    ],
-    [
-     2.581,
-     2.76,
-     "the"
-    ],
-    [
-     2.771,
-     3.087,
-     "world"
-    ],
-    [
-     3.107,
-     3.354,
-     "was"
-    ],
-    [
-     3.37,
-     3.686,
-     "born."
-    ]
-   ],
-   "dur": 3.947
-  },
   "quote": {
    "text": "Jesus was born in a humble stable, into a poor family. Simple shepherds were the first witnesses to this event.",
    "key": "am_michael|0.9|Jesus was born in a humble stable, into a poor family. Simple shepherds were the first witnesses to this event.",
@@ -1332,68 +1265,6 @@
    ],
    "dur": 15.083
   },
-  "light-candle": {
-   "text": "Let's light the Holy Eve candle, like the star. Tap it!",
-   "key": "am_michael|1.0|Let's light the Holy Eve candle, like the star. Tap it!",
-   "words": [
-    [
-     0.264,
-     0.557,
-     "Let's"
-    ],
-    [
-     0.576,
-     0.869,
-     "light"
-    ],
-    [
-     0.888,
-     1.054,
-     "the"
-    ],
-    [
-     1.064,
-     1.421,
-     "Holy"
-    ],
-    [
-     1.444,
-     1.61,
-     "Eve"
-    ],
-    [
-     1.621,
-     2.041,
-     "candle,"
-    ],
-    [
-     2.325,
-     2.574,
-     "like"
-    ],
-    [
-     2.59,
-     2.731,
-     "the"
-    ],
-    [
-     2.74,
-     2.988,
-     "star."
-    ],
-    [
-     3.659,
-     3.97,
-     "Tap"
-    ],
-    [
-     3.99,
-     4.214,
-     "it!"
-    ]
-   ],
-   "dur": 4.502
-  },
   "light-candle-recap": {
    "text": "True or false? On Holy Eve, Byzantine families put straw under the tablecloth, like the manger.",
    "key": "am_michael|1.0|True or false? On Holy Eve, Byzantine families put straw under the tablecloth, like the manger.",
@@ -1917,6 +1788,195 @@
     ]
    ],
    "dur": 8.15
+  },
+  "lead": {
+   "text": "Merry Christmas! Today we celebrate the day Jesus was born. The Catechism tells us where the King of the world was born.",
+   "key": "am_michael|1.0|Merry Christmas! Today we celebrate the day Jesus was born. The Catechism tells us where the King of the world was born.",
+   "words": [
+    [
+     0.211,
+     0.53,
+     "Merry"
+    ],
+    [
+     0.55,
+     1.077,
+     "Christmas!"
+    ],
+    [
+     1.711,
+     2.079,
+     "Today"
+    ],
+    [
+     2.102,
+     2.273,
+     "we"
+    ],
+    [
+     2.284,
+     2.914,
+     "celebrate"
+    ],
+    [
+     2.955,
+     3.125,
+     "the"
+    ],
+    [
+     3.136,
+     3.373,
+     "day"
+    ],
+    [
+     3.388,
+     3.821,
+     "Jesus"
+    ],
+    [
+     3.849,
+     4.085,
+     "was"
+    ],
+    [
+     4.101,
+     4.403,
+     "born."
+    ],
+    [
+     5.007,
+     5.186,
+     "The"
+    ],
+    [
+     5.198,
+     5.931,
+     "Catechism"
+    ],
+    [
+     5.977,
+     6.296,
+     "tells"
+    ],
+    [
+     6.316,
+     6.496,
+     "us"
+    ],
+    [
+     6.507,
+     6.756,
+     "where"
+    ],
+    [
+     6.772,
+     6.952,
+     "the"
+    ],
+    [
+     6.963,
+     7.212,
+     "King"
+    ],
+    [
+     7.228,
+     7.408,
+     "of"
+    ],
+    [
+     7.419,
+     7.599,
+     "the"
+    ],
+    [
+     7.61,
+     7.928,
+     "world"
+    ],
+    [
+     7.949,
+     8.197,
+     "was"
+    ],
+    [
+     8.213,
+     8.531,
+     "born."
+    ]
+   ],
+   "dur": 8.79
+  },
+  "light-candle": {
+   "text": "Back home, let's light the Holy Eve candle, like the star. Tap it!",
+   "key": "am_michael|1.0|Back home, let's light the Holy Eve candle, like the star. Tap it!",
+   "words": [
+    [
+     0.207,
+     0.454,
+     "Back"
+    ],
+    [
+     0.47,
+     0.785,
+     "home,"
+    ],
+    [
+     0.805,
+     1.121,
+     "let's"
+    ],
+    [
+     1.141,
+     1.457,
+     "light"
+    ],
+    [
+     1.477,
+     1.655,
+     "the"
+    ],
+    [
+     1.667,
+     2.051,
+     "Holy"
+    ],
+    [
+     2.075,
+     2.254,
+     "Eve"
+    ],
+    [
+     2.265,
+     2.718,
+     "candle,"
+    ],
+    [
+     2.747,
+     3.062,
+     "like"
+    ],
+    [
+     3.083,
+     3.261,
+     "the"
+    ],
+    [
+     3.272,
+     3.588,
+     "star."
+    ],
+    [
+     4.277,
+     4.588,
+     "Tap"
+    ],
+    [
+     4.608,
+     4.832,
+     "it!"
+    ]
+   ],
+   "dur": 5.121
   }
  }
 }

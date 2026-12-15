@@ -173,11 +173,11 @@
         mary: { pos: [-0.6, 0, -0.95], face: 1.5 },
         joseph: { pos: [0.9, 0, -1.25], face: -1.2 },
         shepherd: { pos: [3.45, 0, -0.3], face: 0.35 },
-        "shepherd-visit": { pos: [1.1, 0, -0.4], face: -2.05 },
+        "shepherd-visit": { pos: [1.5, 0, -0.05], face: -2.2 },
         angel: { pos: [4.45, 0, -2.0], face: -0.55 },
         glory: { pos: [4.45, 0, -2.15] },
         wiseman: { pos: [-2.3, 0, 1.4], face: 2.4 },
-        "wiseman-visit": { pos: [-1.1, 0, -0.45], face: 2.1 },
+        "wiseman-visit": { pos: [-1.5, 0, -0.05], face: 2.2 },
         fire: { pos: [3.1, 0, 0.75] },
         flock: { pos: [4.2, 0, -0.5], face: -0.4 },
         kid: { pos: [2.0, 0, 2.45], face: -2.6 },
@@ -193,7 +193,8 @@
         wide: { pos: [1.2, 2.6, 8.0], look: [0.7, 1.15, -0.9] },
         cave: { pos: [0.1, 1.7, 5.1], look: [0.0, 1.0, -0.9] },
         manger: { pos: [0.0, 1.55, 0.75], look: [0.0, 0.42, -0.9] },
-        "holy-family": { pos: [0.05, 1.45, 2.7], look: [0.0, 0.6, -0.85] },     // Mary, Joseph and the baby, from in front
+        "holy-family": { pos: [0.05, 1.45, 2.7], look: [0.0, 0.6, -0.85] },
+        nativity: { pos: [0.05, 1.7, 3.9], look: [0.0, 0.7, -0.7] },               // the holy family with room for visitors     // Mary, Joseph and the baby, from in front
         "manger-close": { pos: [0.05, 1.0, 0.1], look: [0.0, 0.5, -0.9] },
         animals: { pos: [0.0, 1.45, 0.6], look: [0.0, 0.45, -1.75] },
         field: { pos: [2.6, 1.5, 3.6], look: [3.9, 1.0, -0.8] },
@@ -349,6 +350,56 @@
     };
   };
 
+
+  // ───────── the set: a family's room on Holy Eve (Christmas Eve) ─────────
+  // A warm room at night: wooden floor, two walls, a window with the first star, an icon shelf with a lamp. The Holy
+  // Eve table (the holy-eve-table prop) goes on the `table` mark; the family stands round it.
+  SETS["holy-eve"] = function (THREE, scene) {
+    scene.background = new THREE.Color("#2a2030");
+    const box = (w, h, d, color, x, y, z, o = {}) => {
+      const { cast, ...mo } = o;
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color, ...mo }));
+      m.position.set(x, y, z); m.castShadow = cast ?? true; m.receiveShadow = true; scene.add(m); return m;
+    };
+    for (let i = 0; i < 18; i++) box(0.3, 0.04, 5, ["#a8743f", "#b07c46", "#9a6a38"][i % 3], -2.6 + i * 0.31, -0.02, 0, { cast: false });
+    box(5.6, 3, 0.12, "#e8cfa0", 0, 1.5, -2.2); box(0.12, 3, 4.6, "#dcc294", -2.75, 1.5, 0);
+    box(5.6, 0.12, 0.14, "#8a5a32", 0, 0.12, -2.13, { cast: false });
+    // the window: night sky and the first star
+    box(0.95, 0.95, 0.04, "#141c46", 1.3, 1.7, -2.13, { cast: false, emissive: new THREE.Color("#0c1234") });
+    box(1.05, 0.06, 0.1, "#ffffff", 1.3, 1.2, -2.1); box(1.05, 0.06, 0.1, "#ffffff", 1.3, 2.2, -2.1);
+    box(0.06, 1.0, 0.1, "#ffffff", 0.8, 1.7, -2.1); box(0.06, 1.0, 0.1, "#ffffff", 1.8, 1.7, -2.1); box(0.04, 0.95, 0.08, "#ffffff", 1.3, 1.7, -2.1);
+    const star = box(0.1, 0.1, 0.02, "#fff6c8", 1.5, 1.95, -2.1, { cast: false, emissive: new THREE.Color("#fff0a0") });
+    const starGlow = glowPlane(THREE, "#fff0b0", 0.6); starGlow.position.set(1.5, 1.95, -2.08); starGlow.userData.billboard = false; scene.add(starGlow);
+    // an icon shelf with a red lamp, and an embroidered towel over the icon
+    box(0.5, 0.62, 0.04, "#c9a24a", -1.2, 1.9, -2.13, { cast: false }); box(0.42, 0.54, 0.02, "#7a3020", -1.2, 1.9, -2.11, { cast: false });
+    box(0.3, 0.36, 0.01, "#e8b878", -1.2, 1.92, -2.1, { cast: false });
+    box(0.8, 0.05, 0.22, "#7a4b28", -1.2, 1.5, -2.05); box(0.08, 0.1, 0.08, "#c0262d", -1.2, 1.58, -2.0, { emissive: new THREE.Color("#801010") });
+    const lampGlow = glowPlane(THREE, "#ff8a6a", 0.3); lampGlow.position.set(-1.2, 1.66, -1.95); scene.add(lampGlow);
+    for (const x of [-1.62, -0.78]) { box(0.06, 0.7, 0.02, "#f4efe2", x, 1.75, -2.1, { cast: false }); box(0.06, 0.04, 0.025, "#c0262d", x, 1.5, -2.1, { cast: false }); }
+    // a little wheat sheaf (the didukh) in the corner
+    for (let i = 0; i < 14; i++) { const st = box(0.015, 0.8, 0.015, "#d9b45a", -2.35 + Math.sin(i) * 0.06, 0.5, -1.75 + Math.cos(i * 1.3) * 0.06); st.rotation.z = (i - 7) * 0.03; }
+    box(0.16, 0.18, 0.16, "#d9b45a", -2.35, 0.95, -1.75); box(0.12, 0.05, 0.12, "#c0262d", -2.35, 0.6, -1.75);
+    scene.add(new THREE.HemisphereLight("#ffe0c0", "#2a2030", 0.5));
+    const key = new THREE.PointLight("#ffc87a", 0.9, 7, 1.3); key.position.set(0.2, 2.4, 0.6); key.castShadow = true; scene.add(key);
+    scene.add(new THREE.AmbientLight("#4a3a50", 0.3));
+    return {
+      marks: {
+        table: { pos: [0, 0, -0.75] },
+        dad: { pos: [-0.5, 0, -1.65], face: 0.25 },
+        mom: { pos: [0.5, 0, -1.65], face: -0.25 },
+        kid: { pos: [-1.0, 0, -1.2], face: 0.8 },
+        sis: { pos: [1.0, 0, -1.2], face: -0.8 },
+      },
+      shots: {
+        wide: { pos: [0.2, 1.55, 2.7], look: [0, 0.7, -0.8] },
+        "table-close": { pos: [0.3, 1.3, 1.1], look: [0.1, 0.5, -0.8] },
+        "table-straw": { pos: [0.1, 0.62, 0.45], look: [0, 0.42, -0.4] },
+        window: { pos: [0.95, 1.6, -0.3], look: [1.3, 1.75, -2.1] },
+      },
+      parts: {},
+      tick(t, idle) { const f = 1 + Math.sin(idle * 2.1) * 0.15; starGlow.material.uniforms.amt.value = 0.8 * f; lampGlow.material.uniforms.amt.value = 0.7 + Math.sin(idle * 5.3) * 0.08; star.material.emissiveIntensity = f; },
+    };
+  };
 
   // The Holy Eve table (his draft's holy-eve-table): a white linen cloth with straw peeking out under it, a candle
   // (a tap lights it), bread and bowls for the meatless supper.
