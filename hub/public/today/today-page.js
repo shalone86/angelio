@@ -43,8 +43,9 @@ document.getElementById("hear").onclick = () => say(said);
 // ───────── what each app offers today ─────────
 const saves = {};
 const modules = {};
-async function loadApps(grade) {
-  const wanted = [...new Set(Object.keys(TRACKS).flatMap((t) => appsFor(t, grade)))];
+/** grades = { language, math } (each track can have its own grade). */
+async function loadApps(grades) {
+  const wanted = [...new Set(Object.keys(TRACKS).flatMap((t) => appsFor(t, grades[t])))];
   await Promise.all(wanted.map(async (a) => {
     try { modules[a] = await import(`/${a}/js/today.js`); } catch { /* that app isn't reachable: leave it out */ }
     try { saves[a] = JSON.parse(store?.getItem(TODAY_APPS[a].save) ?? "null"); } catch { saves[a] = null; }
@@ -72,9 +73,9 @@ async function beginTrack(t, v) {
 
 async function launchTrack(track) {
   const kid = store ? activeKid(store) : null;
-  const grade = gradeOf(kid, store);
+  const grade = gradeOf(kid, store, track);
   if (!grade) return false;
-  await loadApps(grade);
+  await loadApps({ [track]: grade });
   const v = trackView(track, grade, { store, saves, modules, done: doneToday(store) });
   if (v.state === "sticker") { location.replace(`/today/?done=1&track=${track}`); return true; }
   return beginTrack(track, v);
@@ -83,12 +84,12 @@ async function launchTrack(track) {
 // ───────── screens ─────────
 async function home() {
   const kid = store ? activeKid(store) : null;
-  const grade = gradeOf(kid, store);
+  const grade = gradeOf(kid, store), grades = { language: grade, math: gradeOf(kid, store, "math") };
   if (!grade) return askGrade(kid);
-  await loadApps(grade);
+  await loadApps(grades);
   const done = doneToday(store);
   // Each track: today's set (picked once, then kept for the day), and whether it is started, finished or done (see track-view.js).
-  const info = Object.fromEntries(Object.keys(TRACKS).map((t) => [t, trackView(t, grade, { store, saves, modules, done })]));
+  const info = Object.fromEntries(Object.keys(TRACKS).map((t) => [t, trackView(t, grades[t], { store, saves, modules, done })]));
   const shown = Object.values(info).filter((v) => v.state !== "empty");
   const allDone = shown.length > 0 && shown.every((v) => v.state === "done");
   const who = kid ? `<a class="who" href="/kids/?back=${encodeURIComponent("/today/")}" aria-label="Who's playing? Now playing: ${esc(kid.name || "a kid")}">
@@ -96,7 +97,7 @@ async function home() {
       <span class="hi">${kid.name ? `Hi, ${esc(kid.name)}!` : "Hi there!"}</span></a>` : `<p class="who"><span class="face" aria-hidden="true">${FACES[0]}</span><span class="hi">Hi there!</span></p>`;
   const card = (t) => {
     const v = info[t], p = v.plan, T = TRACKS[t];
-    if (v.state === "empty") return `<section class="lesson ${t}"><div class="lesson-head"><span class="em" aria-hidden="true">${T.emoji}</span><h2>${T.title}</h2></div><p class="empty">Nothing here for ${esc(gradeName(grade))} yet.</p></section>`;
+    if (v.state === "empty") return `<section class="lesson ${t}"><div class="lesson-head"><span class="em" aria-hidden="true">${T.emoji}</span><h2>${T.title}</h2></div><p class="empty">Nothing here for ${esc(gradeName(grades[t]))} yet.</p></section>`;
     const steps = p ? `<ol class="steps">${p.steps.map((s, k) => `<li${v.flags[k] ? ` class="done" data-done` : ""}><span class="ic" aria-hidden="true">${v.flags[k] ? "✓" : TODAY_APPS[s.app].emoji}</span><span><b>${esc(TODAY_APPS[s.app].name)}</b><small>${esc(s.title)}</small>${s.why && v.fresh ? `<small class="why" data-why="${esc(s.why.kind)}">${esc(whyText(s.why))}</small>` : ""}</span></li>`).join("")}</ol>` : "";
     const foot = v.state === "done" ? `<div class="all-done" data-all-done="${t}" role="status"><span class="party-em" aria-hidden="true">🎉</span><span><b>All done for today!</b><small>Come back tomorrow for a new ${T.title.toLowerCase()} lesson.</small></span></div>`
       : v.state === "sticker" ? `<a class="go" data-sticker="${t}" href="/today/?done=1&track=${t}">🎉 Get your sticker</a>`
@@ -116,14 +117,14 @@ async function home() {
     return `${T.title}: ${join(v.plan.steps.map((s) => TODAY_APPS[s.app].say))}.`;
   };
   const intro = allDone ? `${kid?.name ? `Wow, ${kid.name}! ` : "Wow! "}You did all of today's lesson! Come back tomorrow for a new one.`
-    : `${kid?.name ? `Hi, ${kid.name}! ` : "Hi! "}Here is today's lesson for ${gradeName(grade)}.`;
+    : `${kid?.name ? `Hi, ${kid.name}! ` : "Hi! "}Here is today's lesson for ${gradeName(grade)}${grades.math !== grade ? `, and ${gradeName(grades.math)} math` : ""}.`;
   const anyStart = shown.some((v) => v.state === "ready" || v.state === "going");
   const sayAll = allDone ? intro : [intro, sayCard("language"), sayCard("math"), anyStart ? "Tap Start to begin!" : ""].filter(Boolean).join(" ");
   app.innerHTML = `${who}
     ${allDone ? `<div class="day-done" role="status"><span class="party-em" aria-hidden="true">🌟</span><span><b>All done for today!</b><small>You did ${esc(join(Object.keys(TRACKS).filter((t) => info[t].state === "done").map((t) => TRACKS[t].title)))}. See you tomorrow!</small></span></div>`
       : `<p class="lead">Pick one to start. Each one is a few short stages.</p>`}
     <div class="cards">${card("language")}${card("math")}</div>
-    <p class="note"><button class="grade-pill" data-grade-change>${esc(grade === "PreK" || grade === "K" ? grade : `Grade ${grade}`)} · change</button></p>`;
+    <p class="note"><button class="grade-pill" data-grade-change>${esc(short(grade))}${grades.math !== grade ? ` · Math ${esc(grades.math)}` : ""} · change</button></p>`;
   said = sayAll;
   app.querySelectorAll("[data-start]").forEach((b) => b.onclick = () => beginTrack(b.dataset.start, info[b.dataset.start]));
   app.querySelectorAll("[data-hear]").forEach((b) => b.onclick = () => { said = `${sayCard(b.dataset.hear)}`; say(said); });
@@ -131,21 +132,45 @@ async function home() {
   say(sayAll); // may be held back by the browser until the first tap: the 🔊 button always works
 }
 
+const short = (g) => (g === "PreK" || g === "K" ? g : `Grade ${g}`);
+const chipRow = (attr, cur, label) => `<div class="chips" role="group" aria-label="${esc(label)}">${GRADES.map((g) => `<button class="chip" ${attr}="${g}" aria-pressed="${g === cur}" aria-label="${esc(gradeName(g))}">${g}</button>`).join("")}</div>`;
+
+/** First time: one question, one row (math follows it). Changing (a grown-up's "change"): reading and math, each its own row. */
 function askGrade(kid, changing = false) {
   const lead = changing ? "What grade are you in?" : `${kid?.name ? `Hi, ${kid.name}! ` : "Hi! "}What grade are you in?`;
   const cur = gradeOf(kid, store);
-  app.innerHTML = `<section class="panel"><h2>${esc(lead)}</h2>
+  const kidNow = () => (kid && store ? activeKid(store) : null);
+  const mathNow = () => gradeOf(kidNow(), store, "math");
+  app.innerHTML = changing
+    ? `<section class="panel"><h2>${esc(lead)}</h2>
+      <p class="note">A grown-up can pick a different grade for math.</p>
+      <h3 class="row-title">📖 Language</h3>${chipRow("data-g", cur, "Language grade")}
+      <h3 class="row-title">🔢 Math</h3>${chipRow("data-m", mathNow(), "Math grade")}
+      <p><button class="grade-pill" data-done>✓ Done</button></p></section>`
+    : `<section class="panel"><h2>${esc(lead)}</h2>
       <p class="note">Today's Lesson picks games for your grade. A grown-up can change it any time.</p>
-      <div class="chips" role="group" aria-label="Grade">${GRADES.map((g) => `<button class="chip" data-g="${g}" aria-pressed="${g === cur}" aria-label="${esc(gradeName(g))}">${g}</button>`).join("")}</div></section>`;
+      ${chipRow("data-g", cur, "Grade")}</section>`;
   said = lead;
+  const press = () => {
+    app.querySelectorAll("[data-g]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.g === gradeOf(kidNow(), store))));
+    app.querySelectorAll("[data-m]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.m === mathNow())));
+  };
   app.querySelectorAll("[data-g]").forEach((b) => b.onclick = () => {
     const g = b.dataset.g;
     if (kid && store) updateKid(store, kid.id, { grade: g });
     else saveGrade(store, g); // no kid profile on this device: keep it with the kid's other saves ("today:v1")
     if (kid && store) saveGrade(store, g); // and here too, so a kid removed and re-added keeps it
     say(`${gradeName(g)}. Great!`);
-    home();
+    if (changing) press(); else home();
   });
+  app.querySelectorAll("[data-m]").forEach((b) => b.onclick = () => {
+    const g = b.dataset.m;
+    if (kid && store) updateKid(store, kid.id, { mathGrade: g });
+    saveGrade(store, g, "math");
+    say(`Math: ${gradeName(g)}. Great!`);
+    press();
+  });
+  app.querySelector("[data-done]")?.addEventListener("click", () => home());
   say(lead);
 }
 

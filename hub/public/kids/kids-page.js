@@ -58,10 +58,10 @@ function render() {
   const kids = st?.list ?? [];
   const lead = kids.length ? "Tap your face to play!" : "Give everyone their own stickers and progress. Add a kid to start.";
   const cards = kids.map((k) => `<div class="card">
-      <button class="kid${st.active === k.id ? " on" : ""}" style="--kc:${esc(k.color)}" data-pick="${esc(k.id)}" aria-label="${esc(kidName(k))}${k.grade ? `, ${esc(gradeName(k.grade))}` : ""}${st.active === k.id ? ", playing now" : ""}">
+      <button class="kid${st.active === k.id ? " on" : ""}" style="--kc:${esc(k.color)}" data-pick="${esc(k.id)}" aria-label="${esc(kidName(k))}${k.grade ? `, ${esc(gradeName(k.grade))}${k.mathGrade && k.mathGrade !== k.grade ? `, math ${esc(gradeName(k.mathGrade))}` : ""}` : ""}${st.active === k.id ? ", playing now" : ""}">
         <span class="f" aria-hidden="true">${esc(k.face)}</span>
         <span class="n">${esc(k.name)}</span>
-        ${k.grade ? `<small>${k.grade === "PreK" || k.grade === "K" ? esc(k.grade) : `Grade ${esc(k.grade)}`}</small>` : ""}
+        ${k.grade ? `<small>${esc(gradeShort(k.grade))}${k.mathGrade && k.mathGrade !== k.grade ? ` · Math ${esc(k.mathGrade)}` : ""}</small>` : ""}
       </button>
       ${grown ? `<div class="tools"><button data-edit="${esc(k.id)}">Change</button><button class="danger" data-remove="${esc(k.id)}">Remove</button></div>
         <div class="tools"><button data-move="${esc(k.id)}">📲 Move to another device</button></div>
@@ -84,6 +84,8 @@ function render() {
   wire();
 }
 
+const gradeShort = (g) => (g === "PreK" || g === "K" ? g : `Grade ${g}`);
+
 function renderForm() {
   const f = view;
   app.innerHTML = `<div class="panel">
@@ -93,8 +95,10 @@ function renderForm() {
       <div class="faces" role="group" aria-label="Faces">${FACES.map((e) => `<button class="face-pick" data-face="${e}" aria-pressed="${f.face === e}" aria-label="${e}">${e}</button>`).join("")}</div>
       <label for="nm">First name (you can leave it empty)</label>
       <input id="nm" type="text" maxlength="20" autocomplete="off" autocapitalize="words" value="${esc(f.name)}">
-      <label>Grade</label>
-      <div class="chips" role="group" aria-label="Grade">${GRADES.map((g) => `<button class="chip" data-grade="${g}" aria-pressed="${f.grade === g}">${g}</button>`).join("")}</div>
+      <label>📖 Language grade</label>
+      <div class="chips" role="group" aria-label="Language grade">${GRADES.map((g) => `<button class="chip" data-grade="${g}" aria-pressed="${f.grade === g}">${g}</button>`).join("")}</div>
+      <label>🔢 Math grade</label>
+      <div class="chips" role="group" aria-label="Math grade">${GRADES.map((g) => `<button class="chip" data-math="${g}" aria-pressed="${(f.mathGrade || f.grade) === g}">${g}</button>`).join("")}</div>
       ${!f.id && !kidsState(store) ? `<p class="note">Stickers and progress already on this device will belong to this kid.</p>` : ""}
       <div class="row"><button class="big plain" data-cancel>${f.synced ? "Skip" : "Cancel"}</button><button class="big" data-save>Save</button></div>
     </div>`;
@@ -104,13 +108,19 @@ function renderForm() {
   app.querySelectorAll("[data-face]").forEach((b) => b.onclick = () => { f.face = b.dataset.face; app.querySelectorAll("[data-face]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); });
   app.querySelectorAll("[data-grade]").forEach((b) => b.onclick = () => {
     f.grade = f.grade === b.dataset.grade ? "" : b.dataset.grade;
-    app.querySelectorAll("[data-grade]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.grade === f.grade)));
+    showGrades();
   });
+  // Math follows the reading grade until a grown-up picks one; once picked it stays its own (it syncs, so it never goes back to blank)
+  app.querySelectorAll("[data-math]").forEach((b) => b.onclick = () => { f.mathGrade = b.dataset.math; showGrades(); });
+  function showGrades() {
+    app.querySelectorAll("[data-grade]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.grade === f.grade)));
+    app.querySelectorAll("[data-math]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.math === (f.mathGrade || f.grade))));
+  }
   app.querySelector("[data-cancel]").onclick = () => { view = { mode: "pick" }; render(); };
   app.querySelector("[data-save]").onclick = () => {
     try {
-      if (f.id) updateKid(store, f.id, { name: nm.value, face: f.face, grade: f.grade });
-      else addKid(store, { name: nm.value, face: f.face, grade: f.grade });
+      if (f.id) updateKid(store, f.id, { name: nm.value, face: f.face, grade: f.grade, mathGrade: f.mathGrade || "" });
+      else addKid(store, { name: nm.value, face: f.face, grade: f.grade, mathGrade: f.mathGrade || "" });
       message = "";
       if (f.synced) notice = `${nm.value.trim() || "Your kid"} is synced here! Tap the face to play.`;
     } catch { message = "Could not save. Is this browser blocking storage?"; }
@@ -483,7 +493,7 @@ function renderLink() {
       if (!kidsState(store) && hasKidSaves(store)) addKid(store, {}); // saves already here become kid 1 first, so nothing is lost
       // Start from the face, color and grade already online, so this device's defaults don't win the merge over them.
       const prof = (await r.json().catch(() => ({})))?.doc?.profile ?? {};
-      kid = addKid(store, { face: prof.face?.v, grade: prof.grade?.v });
+      kid = addKid(store, { face: prof.face?.v, grade: prof.grade?.v, mathGrade: prof.mathGrade?.v });
       if (prof.color?.v) updateKid(store, kid.id, { color: prof.color.v });
       res = await linkKid(kid.id, code, { apply: true });
     } catch (e) { res = { ok: false, error: e?.kind }; }
@@ -492,7 +502,7 @@ function renderLink() {
       return fail(failWords(res?.offline ? { kind: "offline" } : { kind: res?.error === "slow-down" ? "slow-down" : "failed" }));
     }
     const k = syncOf(kid.id) ?? kid;
-    view = { mode: "form", id: kid.id, face: k.face, name: "", grade: k.grade || "", synced: true }; message = ""; render();
+    view = { mode: "form", id: kid.id, face: k.face, name: "", grade: k.grade || "", mathGrade: k.mathGrade || "", synced: true }; message = ""; render();
   }
 }
 
@@ -500,11 +510,11 @@ function wire() {
   app.querySelectorAll("[data-pick]").forEach((b) => b.onclick = () => pick(b.dataset.pick));
   app.querySelector("[data-add]")?.addEventListener("click", () => {
     const n = kidsState(store)?.list.length ?? 0;
-    view = { mode: "form", face: FACES[n % FACES.length], name: "", grade: "" }; render();
+    view = { mode: "form", face: FACES[n % FACES.length], name: "", grade: "", mathGrade: "" }; render();
   });
   app.querySelectorAll("[data-edit]").forEach((b) => b.onclick = () => {
     const k = kidsState(store).list.find((x) => x.id === b.dataset.edit);
-    view = { mode: "form", id: k.id, face: k.face, name: k.name, grade: k.grade }; render();
+    view = { mode: "form", id: k.id, face: k.face, name: k.name, grade: k.grade, mathGrade: k.mathGrade || "" }; render();
   });
   app.querySelectorAll("[data-move]").forEach((b) => b.onclick = () => startMove(b.dataset.move));
   app.querySelector("[data-move-device]")?.addEventListener("click", () => startMove(null));

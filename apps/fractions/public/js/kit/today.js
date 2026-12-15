@@ -278,16 +278,19 @@ const parse = (raw) => { try { return JSON.parse(raw); } catch { return null; } 
 const readRecord = (store) => { const r = parse(store?.getItem(SAVE_KEY) ?? "null"); return r && typeof r === "object" ? r : {}; };
 const writeRecord = (store, r) => { try { store.setItem(SAVE_KEY, JSON.stringify(r)); } catch { /* storage blocked */ } };
 
-/** The grade to plan for: the playing kid's grade, else the one saved here for a device with no kid profiles, else "". */
-export function gradeOf(kid, store = defaultStore()) {
-  if (kid?.grade && GRADE_LABELS.includes(kid.grade)) return kid.grade;
-  const g = readRecord(store).grade;
-  return GRADE_LABELS.includes(g) ? g : "";
+/** The grade to plan for: the playing kid's grade, else the one saved here for a device with no kid profiles, else "".
+ *  Math has its own grade when a grown-up set one (kid.mathGrade, or the record's mathGrade); until then it's the same. */
+export function gradeOf(kid, store = defaultStore(), track = "language") {
+  const ok = (g) => GRADE_LABELS.includes(g);
+  const rec = readRecord(store);
+  if (track === "math") { const m = kid ? kid.mathGrade : rec.mathGrade; if (ok(m)) return m; }
+  if (ok(kid?.grade)) return kid.grade;
+  return ok(rec.grade) ? rec.grade : "";
 }
 /** The record's grade for a device with no kid profile ("today:v1" is a kid key, so it follows the kid once there is one). */
-export function saveGrade(store, grade) {
+export function saveGrade(store, grade, track = "language") {
   if (!store || !GRADE_LABELS.includes(grade)) return false;
-  writeRecord(store, { ...readRecord(store), grade });
+  writeRecord(store, { ...readRecord(store), [track === "math" ? "mathGrade" : "grade"]: grade });
   return true;
 }
 export const doneToday = (store = defaultStore(), date = dateKey()) => (readRecord(store).done?.[date] ?? []).filter((t) => TRACKS[t]);
@@ -369,7 +372,8 @@ export const labelOfAppGrade = (app, id) => GRADE_LABELS.find((g) => String(appG
  */
 export function keepGoingPick(appId, mod, { kid = activeKid(), store = defaultStore(), remembered, saved } = {}) {
   const save = saved !== undefined ? saved : parse(store?.getItem(TODAY_APPS[appId]?.save ?? "") ?? "null");
-  const tries = [kid?.grade, gradeOf(null, store), remembered != null && remembered !== "" ? labelOfAppGrade(appId, remembered) : "", GRADE_LABELS.find((g) => (mod.stagesFor(g) ?? []).length)];
+  const track = TODAY_APPS[appId]?.track ?? "language";
+  const tries = [kid ? gradeOf(kid, store, track) : "", gradeOf(null, store, track), remembered != null && remembered !== "" ? labelOfAppGrade(appId, remembered) : "", GRADE_LABELS.find((g) => (mod.stagesFor(g) ?? []).length)];
   for (const g of tries) {
     if (!g || !GRADE_LABELS.includes(g) || !(mod.stagesFor(g) ?? []).length) continue;
     const [stage] = pickStages(mod, save, g, 1);

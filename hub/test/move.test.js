@@ -10,7 +10,7 @@ const fakeKV = () => {
 const call = (env, path, body, ip = "1.1.1.1") => worker.fetch(new Request(`https://angelio.org${path}`, {
   method: body ? "POST" : "GET", headers: { "content-type": "application/json", "cf-connecting-ip": ip }, body: body ? JSON.stringify(body) : undefined,
 }), env).then(async (r) => ({ status: r.status, cache: r.headers.get("cache-control"), body: await r.json() }));
-const good = { kid: { name: "Mia", face: "🦄", color: "#ffd166", grade: "2" }, data: { "grammar:v1": '{"a":1}', "angelio:stickers": "{}" } };
+const good = { kid: { name: "Mia", face: "🦄", color: "#ffd166", grade: "2", mathGrade: "3" }, data: { "grammar:v1": '{"a":1}', "angelio:stickers": "{}" } };
 
 test("create → get returns it and deletes it; the second get is a kind 404", async () => {
   const env = { CODES: fakeKV() };

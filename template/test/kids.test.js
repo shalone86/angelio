@@ -143,7 +143,7 @@ test("exportKid: the playing kid is read live, another kid from their stash; not
   const before = s.dump();
   const a = exportKid(s, leo.id), b = exportKid(s, mia.id);
   assert.deepEqual(a.data, { "grammar:v1": '{"leo":1}' });
-  assert.deepEqual(a.kid, { name: "Leo", face: leo.face, color: leo.color, grade: "" });
+  assert.deepEqual(a.kid, { name: "Leo", face: leo.face, color: leo.color, grade: "", mathGrade: "" });
   assert.deepEqual(b.data, A);
   assert.equal(b.kid.name, "Mia"); assert.equal(b.kid.face, "🦄"); assert.equal(b.kid.grade, "2");
   assert.deepEqual(s.dump(), before);
