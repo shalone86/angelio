@@ -175,7 +175,7 @@
     // the cast: his characters. Stand-ins are built here only until his <body>-poses.vox files are loaded instead.
     const cast = {};
     for (const [name, c] of Object.entries(lesson.stage.cast || {})) {
-      const fig = (opts.figures && opts.figures[name]) || standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
+      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1)) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
       const mark = set.marks[c.mark];
       fig.group.position.set(...mark.pos);
       fig.group.rotation.y = mark.face ?? 0;
@@ -359,6 +359,30 @@
       }
     }
     return { group, pose, head: headTop, standIn: true, label: name };
+  }
+
+  // ───────── 4b. his own character, from one of his idle .vox files (until his <body>-poses.vox has every pose) ─────────
+  // `cells`: his idle's frames, each [[x, y, z, "#color"]] (y up, centered, standing on y = 0, facing +z), already in
+  // the lesson's look. It plays its two idle frames; walking bobs it along. His other poses come with his poses file.
+  const FIG_V = 0.15;                                                   // one of his voxels: a grown-up (8 tall) is 1.2 high
+  function voxFigure(THREE, cells, name, size = 1) {
+    const frames = (Array.isArray(cells[0]?.[0]) ? cells : [cells]).filter((f) => f.length);
+    const group = new THREE.Group(), body = new THREE.Group(); group.add(body);
+    const V = FIG_V * size, geo = new THREE.BoxGeometry(V, V, V), m4 = new THREE.Matrix4(), col = new THREE.Color();
+    const meshes = frames.map((f, i) => {
+      const mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0xffffff }), f.length);
+      f.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, y * V, z * V); mesh.setMatrixAt(j, m4); mesh.setColorAt(j, col.set(c)); });
+      mesh.castShadow = true; mesh.receiveShadow = true; mesh.visible = i === 0; body.add(mesh);
+      return mesh;
+    });
+    const top = Math.max(...frames[0].map((c) => c[1])) + 0.5;
+    const head = new THREE.Object3D(); head.position.y = top * V; group.add(head);
+    function pose(poseName, k, walk, idle) {
+      const f = walk ? 0 : Math.floor(idle / 0.6) % meshes.length;     // his idle: frame 1, then frame 2, in turn
+      meshes.forEach((m, i) => { m.visible = i === f; });
+      body.position.y = walk ? Math.abs(Math.sin(walk.phase)) * V * 0.8 : 0;
+    }
+    return { group, pose, head, standIn: false, label: name };
   }
 
   // ───────── 5. sets ─────────

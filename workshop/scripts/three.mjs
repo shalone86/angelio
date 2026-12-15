@@ -6,8 +6,22 @@ import path from 'node:path';
 import YAML from 'yaml';
 import {clean, threeLines} from './three-lines.mjs';
 import {key, lcs} from './voice.mjs';
+import {readVox, toScene} from './vox.mjs';
+import {withLook} from '../video/voxel-draw.js';
 
 const r3 = (x) => Math.round(x * 1000) / 1000;
+
+// His characters for 3D lessons (a cast member's `figure: <slug>`): his own uploads (voxels/, `npm run voxels`), then
+// the variations made from them (Angelio's hub/public/studio/variations/), each with the lesson's `look` on his markers.
+const VOX_DIRS = [path.join(import.meta.dirname, '..', 'voxels'), path.join(import.meta.dirname, '..', '..', 'hub', 'public', 'studio', 'variations')];
+/** His character's idle frames for the 3D player, in a look, or null if there is no such model here. */
+export function figureCells(slug, look, dirs = VOX_DIRS) {
+  if (!/^[\w-]+$/.test(slug ?? '')) return null;
+  const file = dirs.map((d) => path.join(d, `${slug}.vox`)).find((f) => fs.existsSync(f));
+  if (!file) return null;
+  const v = withLook(readVox(fs.readFileSync(file)), look);
+  return v.frames.map((_, i) => toScene(v, i).map(([x, y, z, c]) => [r3(x), r3(y), r3(z), c]));
+}
 
 /** Made-up word timings for a line with no voice yet (the same rule as the 3D samples' make_data.py). */
 export function fakeWords(text, rate = 1) {
@@ -124,6 +138,12 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
     delete tgt.dur;
     voices.push({name: line.name, voice});
     notes.push(...fixCues(tgt.cues, words, line.title));
+  }
+  // his characters, where the lesson names one (`figure:`): no stand-in for them
+  for (const c of Object.values(L.stage?.cast ?? {})) {
+    if (!c?.figure) continue;
+    const cells = (deps.figure ?? figureCells)(c.figure, c.look);
+    if (cells) { c.cells = cells; c.standin = false; } else notes.push(`I can't find his character "${c.figure}": a grey stand-in for now.`);
   }
   // A section with no voice ("hold:" only) keeps its cues at 0 or numbers; nothing to fix there.
   for (const im of Object.values(L.images ?? {})) {

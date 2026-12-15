@@ -1,0 +1,224 @@
+# The first "What We Believe" lesson as a 3D click-along (Dec 15, 2026), from courses/believe/01-who-is-god (its quotes,
+# explanations and quiz). No intro or outro for now (his call): he can add them later. Computer voice until he or his
+# wife records it. People are his own characters (`figure:`), in a look; his poses come later.
+title: Who Is God?
+slug: who-is-god
+status: draft
+course: believe-3d
+number: 1
+excerpt: >-
+  God made everything, like an artist making a masterpiece, out of love, and he is always with us. For kids.
+kits: [believe]
+kicker: What We Believe · Lesson 1
+voice:
+  tts: kokoro
+  speaker: am_michael
+
+stage:
+  set: classroom
+  cast:
+    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
+    s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
+    s2:  { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, title: "Who Is God?" }
+    globe: { kit: globe, mark: table }
+    heart: { kit: heart, mark: table-b, hidden: true }
+    art:   { kit: picture-frame, mark: picture, image: creation }
+
+images:
+  creation: { file: images/creation.jpg, credit: "Jacopo Torriti, Creation of the World (13th century), Wikimedia Commons" }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. God made everything
+  - id: lead-1
+    say: Who made the sun, the stars, the puppies, and you? The Bible begins with the answer, and the Catechism starts there too.
+    cues:
+      - { at: 0, camera: host, card: none, dad: wave }
+      - { at: the Bible, dad: point }
+
+  - id: quote-1
+    say: In the beginning God created the heavens and the earth.
+    quote: { cite: Catechism 279 (Genesis 1:1), highlight: God created }
+    cues:
+      - { at: 0, camera: wide, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Before anything else existed, there was God. He made the sky, the sea, the animals, the plants, and people too.
+      Nothing made itself. Everything we can see, and even things we can't see, like angels, comes from God.
+    cues:
+      - { at: 0, camera: window }
+      - { at: the animals, camera: table, light: globe.spin }
+      - { at: Nothing made itself, camera: host }
+
+  - id: tap-world
+    say: God made the whole world! Tap the world.
+    ask:
+      tap: globe.globe
+      q: Tap the world God made.
+      hint: 4
+      auto: 1.6
+      hold: 3
+      then: { kid: { walk: table-front } }
+      recap:
+        say: True or false? God made the heavens and the earth.
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: table-close }
+
+  # 2. Like an artist
+  - id: lead-2
+    say: When you draw something you love, you look at it and smile. A Byzantine catechism says God is like that.
+    cues:
+      - { at: 0, camera: picture, kid: { walk: kid } }
+      - { at: A Byzantine, camera: host, dad: point }
+
+  - id: quote-2
+    say: Like an artist, God creates a masterpiece; he examines his creation with attention, and he delights in it.
+    quote: { cite: Christ – Our Pascha 107, highlight: Like an artist }
+    cues:
+      - { at: 0, camera: wide, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      In the Bible, after each day of creation, God saw that it was good. He's happy with what he made, and that
+      includes you!
+    cues:
+      - { at: 0, camera: picture, card: { image: creation, caption: God made the world } }
+      - { at: includes you, camera: wide, card: none }
+
+  - id: masterpiece
+    say: Like an artist, God creates a what? A masterpiece, a mess, or a mistake?
+    ask:
+      choose: [A masterpiece, A mess, A mistake]
+      answer: 1
+      recap: { say: "Like an artist, God creates a what?" }
+    cues:
+      - { at: 0, camera: host }
+
+  # 3. Made out of love
+  - id: lead-3
+    say: A masterpiece! So why did God make the world? The Catechism gives a beautiful answer.
+    cues:
+      - { at: 0, camera: host, dad: point }
+
+  - id: quote-3
+    say: Creatures came into existence when the key of love opened his hand.
+    quote: { cite: Catechism 293, highlight: the key of love }
+    cues:
+      - { at: 0, camera: wide, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      God didn't need anything. He made the world because he loves! Love is like a key that opened God's hand, and out
+      came the stars, the animals, and you. You are here because God loves you.
+    cues:
+      - { at: 0, camera: table, show: heart }
+      - { at: because he loves, light: heart.glow }
+      - { at: You are here, camera: wide }
+
+  - id: why-world
+    say: Why did God make the world? Because he loves, because he was bored, or because he needed help?
+    ask:
+      choose:
+        - { text: Because he loves, say: because he loves }
+        - { text: Because he was bored, say: because he was bored }
+        - { text: Because he needed help, say: because he needed help }
+      answer: 1
+      recap: { say: "Why did God make the world?" }
+    cues:
+      - { at: 0, camera: table-close }
+
+  # 4. God is always with us
+  - id: lead-4
+    say: Because he loves! And God didn't make the world and then leave. The same Byzantine catechism tells us.
+    cues:
+      - { at: 0, camera: host, dad: point }
+
+  - id: quote-4
+    say: God is the Creator. This means that God not only created the world, but that he is always present in his creation
+    quote: { cite: Christ – Our Pascha 106, highlight: always present }
+    cues:
+      - { at: 0, camera: wide, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      God is like a parent who never leaves the room. He's with you when you wake up, at school, and when you sleep. You
+      can talk to him anytime. That's called prayer!
+    cues:
+      - { at: 0, camera: window }
+      - { at: You can talk, camera: host, dad: wave }
+
+  - id: teach
+    say: >-
+      Now you're the teacher! Your class wants to know about God. Which sentence goes on the board? God is always with
+      us, God made the world and then went away, or God only made the stars?
+    ask:
+      choose:
+        - { text: God is always with us., say: always with us }
+        - { text: God made the world and then went away., say: then went away }
+        - { text: God only made the stars., say: only made the stars }
+      answer: 1
+      write: board
+      hold: 4.4
+      then: { kid: reach, s1: wave, s2: wave }
+      recap:
+        say: True or false? God made the world and then went away.
+        choose: ["True", "False"]
+        answer: 2
+    cues:
+      - { at: 0, camera: class, show: [s1, s2], kid: { walk: board-side }, dad: stand }
+      - { at: Which sentence, camera: board }
+
+  - id: taught
+    say: Your class learned it! God is always with us. You're a great teacher.
+    cues:
+      - { at: 0, camera: class }
+
+  - id: remember
+    say: Let's remember! Four quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: stand }
+
+  - id: goodbye
+    say: Great remembering! God made you out of love, and he is always with you. Next time, we learn about the Trinity!
+    cues:
+      - { at: 0, camera: end, dad: wave }
+
+sources:
+  - { id: ccc, label: Catechism of the Catholic Church, url: "https://www.vatican.va/archive/ENG0015/__P19.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: God made the heavens and the earth, and everything comes from him.
+    in: [lead-1, quote-1, explain-1, tap-world]
+    quotes:
+      - { from: ccc, cite: CCC 279, text: "In the beginning God created the heavens and the earth." }
+  - says: Like an artist, God makes a masterpiece and delights in it.
+    in: [lead-2, quote-2, explain-2, masterpiece]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 107, text: "Like an artist, God creates a masterpiece; he examines his creation with attention, and he delights in it." }
+  - says: God made the world out of love.
+    in: [lead-3, quote-3, explain-3, why-world]
+    quotes:
+      - { from: ccc, cite: CCC 293, text: "Creatures came into existence when the key of love opened his hand." }
+  - says: God is always with us.
+    in: [lead-4, quote-4, explain-4, teach, taught]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 106, text: "God is the Creator. This means that God not only created the world, but that he is always present in his creation" }
