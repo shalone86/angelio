@@ -41,8 +41,11 @@ def write(path, head, kids, pal, frames):
     for c in sorted(used - set(pal)):  # a color his file lacks goes into a palette slot no voxel uses
         slot = next(k for k in range(254, 0, -1) if k not in taken)
         pal[slot] = c; taken.add(slot)
+    fit = [max(v[i] for f in frames for v in f) + 1 for i in range(3)]  # hats may stand above the 8 × 8 × 8 box
     fi = 0
     for c in kids:
+        if c[0] == "SIZE":
+            c[1] = struct.pack("<III", *(max(a, b) for a, b in zip(struct.unpack("<III", c[1]), fit)))
         if c[0] == "XYZI":
             vs = frames[fi]; fi += 1
             c[1] = struct.pack("<I", len(vs)) + b"".join(bytes([x, y, z, pal.index(col) + 1]) for x, y, z, col in vs)
@@ -125,12 +128,144 @@ def monk(ROBE, HOOD, CORD, BEARD=False):
     return head_b, kids, pal, out
 
 
+# ---- Hats: drawn once on his man's head (frame 1: crown on z7 at x2–5, head x1–5, face on y2) and put on any of his
+# characters by put_hat, which follows the head (kids are 1 lower, the head drops on idle frame 2, priests sit 1 to
+# the side). A hat voxel replaces whatever is in its place. A "cap" hat replaces the crown of hair (his Eastern priest's
+# cap does that), so no hair pokes out beside it. Each hat is also written alone to docs/wip/hats/ for his checklist.
+BLACK, GOLD, WHITE, RED, PURPLE = "#151518", "#e0b84a", "#f2efe4", "#c0262d", "#6b2a7a"
+
+
+def box(x0, x1, y0, y1, z0, z1, c):
+    return [(x, y, z, c) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1) for z in range(z0, z1 + 1)]
+
+
+def skullcap(c):  # his Eastern priest's cap: 3 × 3 where the crown of hair was
+    return box(2, 4, 2, 4, 7, 7, c)
+
+
+def biretta(c):  # a square cap with 3 fins (left, right, back) and a tuft in the middle
+    return box(1, 5, 2, 5, 7, 8, c) + box(1, 1, 3, 4, 9, 9, c) + box(5, 5, 3, 4, 9, 9, c) + box(2, 4, 5, 5, 9, 9, c) + [(3, 3, 9, c)]
+
+
+def klobuk():  # the kamilavka (a black cylinder, flat top a little wider) and its veil down the back
+    cyl, veil = "#24242a", "#0e0e10"
+    return box(1, 5, 2, 5, 7, 9, cyl) + box(1, 5, 1, 6, 10, 10, veil) + box(1, 5, 6, 6, 4, 9, veil)
+
+
+def mitre_west():  # white, two peaks seen from the side as one; gold band and stripe; two lappets at the back
+    v = box(1, 5, 2, 5, 7, 7, GOLD) + box(1, 5, 3, 4, 8, 9, WHITE) + box(2, 4, 3, 4, 10, 10, WHITE) + box(3, 3, 3, 4, 11, 11, WHITE)
+    v = [(x, y, z, GOLD if x == 3 else c) for x, y, z, c in v]
+    return v + box(2, 2, 6, 6, 4, 6, WHITE) + box(4, 4, 6, 6, 4, 6, WHITE) + [(2, 6, 4, GOLD), (4, 6, 4, GOLD)]
+
+
+def mitre_east():  # a gold crown, rounded, with icons (one on the front) and a cross on top
+    v = box(1, 5, 2, 5, 7, 9, GOLD) + box(2, 4, 3, 4, 10, 10, GOLD)
+    icons = {(3, 2, 8): RED, (1, 3, 8): "#2f5fae", (5, 3, 8): "#2f5fae", (3, 5, 8): RED}
+    v = [(x, y, z, icons.get((x, y, z), c)) for x, y, z, c in v]
+    return v + [(3, 3, 11, WHITE), (3, 3, 12, WHITE), (3, 3, 13, WHITE), (2, 3, 12, WHITE), (4, 3, 12, WHITE)]
+
+
+def halo():  # a gold disc behind the head
+    return [(x, 6, z, "#ffd75e") for x in range(0, 7) for z in range(2, 11) if (x - 3) ** 2 + (z - 6) ** 2 <= 10.5]
+
+
+def crown(gem, points):  # a Magi crown sitting on his crown of hair (so it is off-center the same way)
+    ring = [(x, y) for x in range(2, 6) for y in range(2, 5) if x in (2, 5) or y in (2, 4)]
+    v = [(x, y, 8, gem if (y == 2 and x in (3, 4)) else GOLD) for x, y in ring]
+    return v + [(x, y, 9, GOLD) for x, y in ring if (x, y) in points]
+
+
+CORNERS = {(2, 2), (5, 2), (2, 4), (5, 4)}
+HATS = {  # name: (voxels, replaces the crown of hair)
+    "skufia": (skullcap("#000011"), True),  # his own cap color
+    "klobuk": (klobuk(), True),
+    "mitre-west": (mitre_west(), True),
+    "mitre-east": (mitre_east(), True),
+    "zucchetto-white": (skullcap("#f7f5ee"), True),   # the Pope
+    "zucchetto-red": (skullcap(RED), True),           # a cardinal
+    "zucchetto-purple": (skullcap(PURPLE), True),     # a bishop
+    "biretta-black": (biretta(BLACK), True),          # a priest
+    "biretta-purple": (biretta(PURPLE), True),
+    "biretta-red": (biretta(RED), True),
+    "halo": (halo(), False),
+    "crown-red": (crown(RED, CORNERS), False),
+    "crown-blue": (crown("#2f5fae", {(x, y) for x in range(2, 6) for y in range(2, 5) if (x + y) % 2 == 0}), False),
+    "crown-green": (crown("#2f8f4e", CORNERS | {(3, 2), (4, 2)}), False),
+}
+
+
+def hat_on(f, hat):
+    """The hat's voxels placed on this frame's head."""
+    top = max(z for _, _, z, _ in f)  # adults 7 (6 on idle frame 2), kids 1 lower
+    dx = min(x for x, _, z, _ in f if z == top) - 2  # his crown starts at x2 (x3 on his priests)
+    return {(x + dx, y, z + top - 7): c for x, y, z, c in HATS[hat][0]}
+
+
+def put_hat(frames, hat):
+    cap, out = HATS[hat][1], []
+    for f in frames:
+        top, hv = max(z for _, _, z, _ in f), hat_on(f, hat)
+        keep = [v for v in f if v[:3] not in hv and not (cap and v[2] == top and v[3] == HAIR)]
+        out.append(keep + [(*k, c) for k, c in hv.items()])
+    return out
+
+
+def with_hat(maker, hat):
+    head_b, kids, pal, frames = maker()
+    return head_b, kids, pal, put_hat(frames, hat)
+
+
+def hat_alone(hat):
+    """The hat by itself, moving like his man's head on idle, for his Drawings checklist."""
+    head_b, kids, pal, man = read("man-idle")
+    return head_b, kids, pal, [[(*k, c) for k, c in hat_on(f, hat).items()] for f in man]
+
+
+def mary_idle():
+    """His woman as the Theotokos: the hair becomes a deep red veil with gold stars on the forehead and both shoulders,
+    the dress blue."""
+    head_b, kids, pal, woman = read("woman-idle")
+    VEIL, STAR, DRESS_B, BELT_B = "#7b2333", "#ffd75e", "#2a4f8f", "#203d70"
+    out = []
+    for f in woman:
+        top = max(z for _, _, z, _ in f)
+        stars = {(3, 2, top), (1, 2, top - 4), (5, 2, top - 4)}
+        out.append([(x, y, z, (STAR if (x, y, z) in stars else VEIL) if c == HAIR else DRESS_B if c in (DRESS, SHOES) else BELT_B if c == BELT else c)
+                    for x, y, z, c in f if c != INSIDE])
+    return head_b, kids, pal, out
+
+
+def shepherd_idle():
+    """His man with a head cloth: the hair becomes cloth, with a brown cord around the head, falling over the shoulders
+    and down the back."""
+    head_b, kids, pal, man = read("man-idle")
+    CLOTH, BAND = "#e6d8b5", "#6b4a2b"
+    out = []
+    for f in man:
+        top = max(z for _, _, z, _ in f)
+        v = {(x, y, z): (BAND if z == top - 1 else CLOTH) if c == HAIR else c for x, y, z, c in f if c != INSIDE}
+        for x in (1, 5):
+            for y in (2, 3, 4): v[(x, y, top - 4)] = CLOTH  # over the shoulders
+        for x in range(1, 6):
+            for z in (top - 4, top - 3): v[(x, 5, z)] = CLOTH  # down the back
+        out.append([(*k, c) for k, c in v.items()])
+    return head_b, kids, pal, out
+
+
 MAKERS = {"old-man-idle": old_man_idle,
           **{k: (lambda v=v: nun(*v)) for k, v in NUNS.items()},
-          **{k: (lambda v=v: monk(*v)) for k, v in MONKS.items()}}
+          **{k: (lambda v=v: monk(*v)) for k, v in MONKS.items()},
+          "monk-orthodox-skufia-idle": lambda: with_hat(lambda: monk(*MONKS["monk-orthodox-idle"]), "skufia"),
+          "monk-orthodox-klobuk-idle": lambda: with_hat(lambda: monk(*MONKS["monk-orthodox-idle"]), "klobuk"),
+          "mary-idle": mary_idle, "shepherd-idle": shepherd_idle}
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "docs", "wip", "characters", name + ".vox")
         write(path, *MAKERS[name]())
         print(path)
+    if not sys.argv[1:]:
+        for hat in HATS:
+            path = os.path.join(ROOT, "docs", "wip", "hats", hat + ".vox")
+            write(path, *hat_alone(hat))
+            print(path)

@@ -55,11 +55,27 @@ z=4 chin    ..HHH...   y=4      back of the head narrows
 - **`grandfather-idle` is really him praying, and its hands are wrong** (his note, Dec 15, 2026): don't copy them. In it,
   frame 2 drops the head one voxel but the hands two, so they slide down from the chin to the belly.
 
-## Hats and veils (so far)
+## Hats
 
-- The Eastern priest's hat replaces the crown layer (z 7) with a 3 × 3 black cap; the face is untouched.
-- So a hat replaces the crown (and hair above the brow), never the face rows. A tall hat (mitre, tiara) needs a taller grid:
-  8 × 8 × 11, with the head where it is now.
+![Orthodox monk, bishops and Pope, birettas, Christmas](img/character-hats.png)
+
+Each hat is drawn once on his man's head and snaps onto any of his characters: it follows the head (kids are 1 lower,
+the head drops on idle frame 2, his priests sit 1 to the side). A "cap" hat replaces the crown of hair, the way his
+Eastern priest's cap does (the skufia IS his cap: putting it on his priest changes nothing). Tall hats make the file
+taller than 8. Each hat is also saved alone in `docs/wip/hats/` (for his checklist).
+
+| Hat | For |
+|---|---|
+| `skufia` (his priest's cap), `klobuk` | Orthodox monks and priests: the skufia every day, the klobuk in church |
+| `mitre-west`, `mitre-east` | bishops |
+| `zucchetto-white` / `-red` / `-purple` | Pope / cardinal / bishop |
+| `biretta-black` / `-purple` / `-red` | priest / bishop / cardinal |
+| `halo` | saints (on top of any other hat) |
+| `crown-red` / `-blue` / `-green` | the 3 Magi (each sits on his off-center crown of hair) |
+
+Also new: `mary-idle` (his woman: deep red veil with 3 gold stars, blue dress) and `shepherd-idle` (his man: head cloth
+with a brown cord, over the shoulders and down the back), plus the Orthodox monk with skufia and with klobuk.
+In code: `put_hat(frames, "skufia")` in `tools/char-variation.py`; `python3 tools/char-variation.py` remakes every file.
 
 ## First variation: the old man standing (idle)
 
