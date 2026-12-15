@@ -696,6 +696,8 @@
       for (const b of chips.children) b.setAttribute("aria-current", b.dataset.id === id);
     }
   }
+  // the thumbnail (page with class "poster", studio /three?poster=1): the title card, a moment in, nothing else on top
+  if (document.body.classList.contains("poster")) t = Math.min(1.5, TL.duration);
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(frame));
   ui();
   window.LessonPlayer = { get t() { return t; }, get waiting() { return waiting; }, get hits() { return lastHits; }, stage, steps: STEPS, sections: TL.sections,

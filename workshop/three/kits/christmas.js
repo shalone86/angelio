@@ -163,6 +163,9 @@
     return {
       marks: {
         manger: { pos: [0, 0, -0.85] },
+        baby: { pos: [-0.04, 0.5, -0.85], face: Math.PI / 2 },
+        "mary-side": { pos: [-0.78, 0, -0.5], face: 1.0 },                  // Mary and Joseph turned half to the front
+        "joseph-side": { pos: [0.8, 0, -0.55], face: -1.0 },               // his baby (lying) in the manger's straw
         gifts: { pos: [0, 0, -0.85] },
         star: { pos: [0.15, 3.1, 1.15] },
         ox: { pos: [-0.62, 0, -1.78], face: -0.98 },
@@ -190,6 +193,7 @@
         wide: { pos: [1.2, 2.6, 8.0], look: [0.7, 1.15, -0.9] },
         cave: { pos: [0.1, 1.7, 5.1], look: [0.0, 1.0, -0.9] },
         manger: { pos: [0.0, 1.55, 0.75], look: [0.0, 0.42, -0.9] },
+        "holy-family": { pos: [0.05, 1.45, 2.7], look: [0.0, 0.6, -0.85] },     // Mary, Joseph and the baby, from in front
         "manger-close": { pos: [0.05, 1.0, 0.1], look: [0.0, 0.5, -0.9] },
         animals: { pos: [0.0, 1.45, 0.6], look: [0.0, 0.45, -1.75] },
         field: { pos: [2.6, 1.5, 3.6], look: [3.9, 1.0, -0.8] },
@@ -218,7 +222,7 @@
   // ───────── props ─────────
   // The manger: a wooden trough on crossed legs, full of straw, with a soft light. Baby Jesus is a plain grey stand-in
   // bundle (a person: his to draw), shown from the start.
-  PROPS.manger = function (THREE, { glow, Vox, tint }) {
+  PROPS.manger = function (THREE, { glow, Vox, tint, spec = {} }) {
     const V = 0.035, group = new THREE.Group(), m = new Vox();
     const wood = (x, y, z) => pick(["#8a6038", "#7e5632", "#966a40"], x, y, z);
     for (const sx of [-9, 8]) for (let y = 0; y <= 9; y++) { m.set(sx + Math.round((y - 4.5) * 0.45), y, -3, wood); m.set(sx - Math.round((y - 4.5) * 0.45), y, -3, wood); m.set(sx + Math.round((y - 4.5) * 0.45), y, 3, wood); m.set(sx - Math.round((y - 4.5) * 0.45), y, 3, wood); }
@@ -237,7 +241,7 @@
     // the stand-in bundle: swaddled body and head, plain grey (his drawing replaces it)
     const baby = new Vox(), grey = tint("#aab3bd", 0.05), light = tint("#c5ccd4", 0.04);
     baby.box(-4, 15, -1, 2, 16, 1, grey); baby.box(3, 15, -1, 5, 17, 1, light);
-    const babyM = baby.mesh(THREE, V); group.add(babyM);
+    const babyM = baby.mesh(THREE, V); if (spec.baby !== false) group.add(babyM);   // baby: false when his baby lies here (mark `baby`)
     group.children.forEach((c) => c.position.set(-0.5 * V, 0, -0.5 * V));
     const halo = glow("#ffe7a8", 0.9); halo.position.set(0.05, 0.66, 0); group.add(halo);
     const light2 = new THREE.PointLight("#ffd79a", 1.1, 3.0, 1.4); light2.position.set(0, 0.95, 0.15); group.add(light2);

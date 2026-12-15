@@ -181,6 +181,16 @@
       scene.add(built.group);
       props[name] = { ...built, spec: p };
     }
+    // props in an away scene (`stage.away.<name>.props`): built there, on that scene's marks
+    for (const a of Object.values(away)) for (const [name, p] of Object.entries(a.spec.props || {})) {
+      const built = PROPS[p.kit](THREE, { glow, Vox, tint, makeCanvas, spec: p });
+      const mark = a.set.marks[p.mark];
+      if (!mark) throw new Error(`No mark "${p.mark}" in the ${a.spec.set} scene (for ${name}).`);
+      built.group.position.set(...mark.pos);
+      built.group.rotation.y = mark.face ?? 0;
+      a.scene.add(built.group);
+      props[name] = { ...built, spec: p };
+    }
     // the cast: his characters. Stand-ins are built here only until his <body>-poses.vox files are loaded instead.
     const cast = {};
     for (const [name, c] of Object.entries(lesson.stage.cast || {})) {

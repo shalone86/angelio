@@ -76,15 +76,16 @@ export function makeThree({lessonPath, audioFile, sendFile, json, readBody, http
   }
 
   /** The 3D player page: the studio's Preview tab, and (with export=1) the page that makes the video. */
-  function page(id, {exporting}) {
-    const {lesson} = build(id, {preview: !exporting});
+  function page(id, {exporting, poster = false}) {
+    const {lesson} = build(id, {preview: !exporting && !poster});
+    if (poster) lesson.badge = '';
     const json = JSON.stringify(lesson).replace(/</g, '\\u003c');
     const kits = kitNames(lesson).filter((k) => fs.existsSync(path.join(THREE_DIR, 'kits', `${k}.js`)))
       .map((k) => `<script src="/three/kits/${k}.js?v=${mtime(path.join(THREE_DIR, 'kits', `${k}.js`))}"></script>`).join('\n');
     const v = (f) => mtime(path.join(THREE_DIR, f));
     return fs.readFileSync(path.join(THREE_DIR, 'page.html'), 'utf8')
       .replace('{{TITLE}}', esc(lesson.title ?? ''))
-      .replace('{{MODE}}', exporting ? 'export' : 'preview')
+      .replace('{{MODE}}', poster ? 'app poster' : exporting ? 'export' : 'preview')
       .replace('{{LESSON_JSON}}', () => json)
       .replace('{{KITS}}', () => kits)
       .replace('{{V_CORE}}', v('core.js')).replace('{{V_PLAYER}}', v('player.js')).replace('{{V_EXPORT}}', v('export.js'));
@@ -237,7 +238,7 @@ export function makeThree({lessonPath, audioFile, sendFile, json, readBody, http
       return true;
     }
     if (p === '/three') {
-      const html = page(id, {exporting: url.searchParams.get('export') === '1'});
+      const html = page(id, {exporting: url.searchParams.get('export') === '1', poster: url.searchParams.get('poster') === '1'});
       res.writeHead(200, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'});
       res.end(html);
       return true;

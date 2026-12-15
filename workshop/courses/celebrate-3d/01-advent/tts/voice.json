@@ -1,68 +1,6 @@
 {
  "speaker": "am_michael",
  "lines": {
-  "lead": {
-   "text": "The Catechism tells us what the Church is doing in Advent.",
-   "key": "am_michael|1.0|The Catechism tells us what the Church is doing in Advent.",
-   "words": [
-    [
-     0.21,
-     0.386,
-     "The"
-    ],
-    [
-     0.397,
-     1.115,
-     "Catechism"
-    ],
-    [
-     1.16,
-     1.472,
-     "tells"
-    ],
-    [
-     1.492,
-     1.668,
-     "us"
-    ],
-    [
-     1.679,
-     1.923,
-     "what"
-    ],
-    [
-     1.938,
-     2.114,
-     "the"
-    ],
-    [
-     2.125,
-     2.505,
-     "Church"
-    ],
-    [
-     2.529,
-     2.705,
-     "is"
-    ],
-    [
-     2.716,
-     3.027,
-     "doing"
-    ],
-    [
-     3.047,
-     3.223,
-     "in"
-    ],
-    [
-     3.235,
-     3.681,
-     "Advent."
-    ]
-   ],
-   "dur": 3.99
-  },
   "quote": {
    "text": "by sharing in the long preparation for the Saviour's first coming, the faithful renew their ardent desire for his second coming.",
    "key": "am_michael|0.9|by sharing in the long preparation for the Saviour's first coming, the faithful renew their ardent desire for his second coming.",
@@ -1477,6 +1415,118 @@
     ]
    ],
    "dur": 6.017
+  },
+  "lead": {
+   "text": "Christmas is coming! The weeks before it are called Advent. The Catechism tells us what the Church is doing in Advent.",
+   "key": "am_michael|1.0|Christmas is coming! The weeks before it are called Advent. The Catechism tells us what the Church is doing in Advent.",
+   "words": [
+    [
+     0.192,
+     0.674,
+     "Christmas"
+    ],
+    [
+     0.704,
+     0.869,
+     "is"
+    ],
+    [
+     0.88,
+     1.235,
+     "coming!"
+    ],
+    [
+     1.916,
+     2.069,
+     "The"
+    ],
+    [
+     2.079,
+     2.35,
+     "weeks"
+    ],
+    [
+     2.367,
+     2.697,
+     "before"
+    ],
+    [
+     2.718,
+     2.871,
+     "it"
+    ],
+    [
+     2.881,
+     3.034,
+     "are"
+    ],
+    [
+     3.044,
+     3.315,
+     "called"
+    ],
+    [
+     3.332,
+     3.721,
+     "Advent."
+    ],
+    [
+     4.585,
+     4.761,
+     "The"
+    ],
+    [
+     4.772,
+     5.489,
+     "Catechism"
+    ],
+    [
+     5.535,
+     5.846,
+     "tells"
+    ],
+    [
+     5.866,
+     6.042,
+     "us"
+    ],
+    [
+     6.053,
+     6.297,
+     "what"
+    ],
+    [
+     6.312,
+     6.488,
+     "the"
+    ],
+    [
+     6.499,
+     6.878,
+     "Church"
+    ],
+    [
+     6.902,
+     7.078,
+     "is"
+    ],
+    [
+     7.089,
+     7.4,
+     "doing"
+    ],
+    [
+     7.42,
+     7.596,
+     "in"
+    ],
+    [
+     7.607,
+     8.054,
+     "Advent."
+    ]
+   ],
+   "dur": 8.363
   }
  }
 }

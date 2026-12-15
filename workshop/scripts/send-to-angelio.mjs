@@ -57,7 +57,24 @@ try { execFileSync(process.execPath, [path.join(ROOT, 'scripts/check-quotes.mjs'
 catch (e) { throw new Error('Quotation check failed: ' + String(e.stdout || e.stderr || e.message).trim().split('\n').slice(-3).join(' ')); }
 
 console.log('STEP 2/4 Making the thumbnail…');
-const thumb = info.kids ? renderKidsThumb(arg) : path.join(dist, 'poster.jpg');
+const thumb = info.three ? threePoster(arg, dist) : info.kids ? renderKidsThumb(arg) : path.join(dist, 'poster.jpg');
+
+/**
+ * A 3D lesson's thumbnail: its title card, drawn by the studio's own page (/three?poster=1) in Chrome with no window.
+ * The studio must be running (it is: this runs from its Approve button).
+ */
+function threePoster(id, dir) {
+  const chrome = ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium'].find((f) => fs.existsSync(f));
+  if (!chrome) throw new Error('The thumbnail needs Google Chrome on this Mac.');
+  const png = path.join(dir, '.poster.png'), jpg = path.join(dir, 'poster.jpg');
+  fs.mkdirSync(dir, {recursive: true});
+  const port = process.env.STUDIO_PORT || 5178;
+  execFileSync(chrome, ['--headless=new', '--hide-scrollbars', '--window-size=1280,720', '--virtual-time-budget=15000', `--screenshot=${png}`,
+    `http://localhost:${port}/three?id=${encodeURIComponent(id)}&poster=1`], {stdio: 'pipe', timeout: 120000});
+  execFileSync('ffmpeg', ['-y', '-v', 'error', '-i', png, '-q:v', '3', jpg]);
+  fs.rmSync(png, {force: true});
+  return jpg;
+}
 
 console.log(info.three ? 'STEP 3/4 Uploading the click-along…' : 'STEP 3/4 Uploading the video…');
 const videoUrl = info.three ? null : await upload(video, 'video/mp4');

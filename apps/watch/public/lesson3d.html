@@ -46,6 +46,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,'Segoe 
 #make-box p{margin:0 0 8px;color:var(--muted)}
 progress{width:100%;height:10px;accent-color:var(--gold);margin:8px 0 4px}
 #make-msg{font-weight:700;min-height:1.5em;margin:0}
+body.poster{padding:0;overflow:hidden}body.poster #stage{border-radius:0;box-shadow:none}body.poster .bar,body.poster #chips,body.poster #bigplay,body.poster #waitbar{display:none!important}
 body.export .preview-only,body.preview .export-only,body.app .preview-only,body.app .export-only,[hidden]{display:none!important}
 </style>
 </head>
@@ -94,7 +95,7 @@ if (window.ResizeObserver && parent !== window) new ResizeObserver(() => {
 // Made by tools/lesson3d-sync.mjs from workshop/three/page.html: don't edit here. Loads the lesson file (?src=), then
 // three.js, the engine, the lesson's kits and the player, all from this app (so a saved trip plays it offline).
 (async () => {
-  const KITS = ["believe","christmas","epiphany","jesse-tree","philips-fast","theophany"];
+  const KITS = ["advent","believe","christmas","epiphany","jesse-tree","philips-fast","theophany"];
   const src = new URLSearchParams(location.search).get("src") || "";
   const fail = (m) => { const d = document.getElementById("err"); d.hidden = false; d.textContent = m; try { parent.postMessage({ three: "error", message: m }, location.origin); } catch (e) {} };
   if (!/^media\/[\w./-]+\.json$/.test(src) || src.includes("..")) return fail("This lesson can't be found.");

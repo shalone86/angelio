@@ -124,7 +124,16 @@ test("every 3D lesson opens and plays: its words, cues, rooms, marks and props",
     for (const [name, c] of Object.entries(lesson.stage.cast ?? {})) assert.ok(set.marks[c.mark], `${where}: ${name} stands on no mark "${c.mark}"`);
     // away scenes (`stage.away`, cut to with `go:`): their own rooms, shots and parts
     const away = {};
-    for (const [name, a] of Object.entries(lesson.stage.away ?? {})) { away[name] = C.SETS[a.set]?.(fakeThree(), fakeThree()); assert.ok(away[name], `${where}: no room "${a.set}" for away scene ${name}`); }
+    for (const [name, a] of Object.entries(lesson.stage.away ?? {})) {
+      away[name] = C.SETS[a.set]?.(fakeThree(), fakeThree()); assert.ok(away[name], `${where}: no room "${a.set}" for away scene ${name}`);
+      for (const [pn, p] of Object.entries(a.props ?? {})) {                     // props there, on that scene's marks
+        assert.ok(C.PROPS[p.kit], `${where}: prop ${pn} has no kit "${p.kit}"`);
+        assert.ok(away[name].marks[p.mark], `${where}: prop ${pn} stands on no mark "${p.mark}" in ${a.set}`);
+        props[pn] = C.PROPS[p.kit](fakeThree(), { glow: fakeThree(), Vox: C.Vox, tint: fakeThree(), makeCanvas: fakeThree(), spec: p });
+      }
+      for (const [cn, c] of Object.entries(a.cast ?? {})) assert.ok(away[name].marks[c.mark], `${where}: ${cn} stands on no mark "${c.mark}" in ${a.set}`);
+    }
+    const allProps = { ...(lesson.stage.props ?? {}), ...Object.fromEntries(Object.values(lesson.stage.away ?? {}).flatMap((a) => Object.entries(a.props ?? {}))) };
     const parts = new Set([...Object.keys(set.parts ?? {}), ...Object.values(away).flatMap((a) => Object.keys(a.parts ?? {})),
       ...Object.entries(props).flatMap(([n, p]) => Object.keys(p?.parts ?? {}).map((k) => `${n}.${k}`))]);
     let here = set;
@@ -132,7 +141,7 @@ test("every 3D lesson opens and plays: its words, cues, rooms, marks and props",
       if (c.go) { here = c.go === "home" ? set : away[c.go]; assert.ok(here, `${where} ${c.from}: no away scene "${c.go}"`); }
       if (c.camera) assert.ok(here.shots[c.camera], `${where} ${c.from}: no camera shot "${c.camera}"`);
       for (const a of cast) if (c[a]?.walk) assert.ok(set.marks[c[a].walk], `${where} ${c.from}: ${a} walks to no mark "${c[a].walk}"`);
-      for (const v of [].concat(c.show ?? [], c.hide ?? [])) assert.ok(v in (lesson.stage.props ?? {}) || cast.includes(v), `${where} ${c.from}: "${v}" isn't on the stage`);
+      for (const v of [].concat(c.show ?? [], c.hide ?? [])) assert.ok(v in allProps || cast.includes(v), `${where} ${c.from}: "${v}" isn't on the stage`);
       for (const v of [].concat(c.light ?? [], c.on ?? [], c.off ?? [])) if (typeof v === "string") assert.ok(parts.has(v), `${where} ${c.from}: no part "${v}"`);
     }
     // his intro and outro end the way he always ends them
