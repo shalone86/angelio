@@ -23,7 +23,7 @@
 - **Watch & Sing course scenes** (Nov 2026): each course page's hero is a procedural voxel scene of props (`hub/public/js/course-scenes.js` is
   the master; `apps/watch/public/js/` has a tested copy, drawn by `scene-draw.js`/`scene-hero.js`). Each is on his Drawings checklist (group
   "Watch & Sing course scenes", slug `course-<id>`) with a .vox download; his upload with that slug wins. His own characters may stand in
-  (`SCENE_PEOPLE`: wanted slug + stand-ins he already has). Never generate characters. No scene for a course: blurred first-lesson poster.
+  (`SCENE_PEOPLE`: wanted slug + stand-ins he already has). No new characters (variations: see Voxel art below). No scene for a course: blurred first-lesson poster.
 - **Trip mode** (Dec 2026, angelio.org/trip/): one button saves every app offline. Each app's `sw.js` ASSETS must list every file
   its pages load (`hub/test/trip-assets.test.js` fails until it does); the hub's own list is generated: run `node tools/offline-assets.mjs`
   after changing a hub page. Shared offline part: `kit/sw-offline.js` (videos with seeking, recorded voices, shared data).
@@ -45,8 +45,10 @@
   them doesn't change what people see once he has saved in the Studio. To change content, change it in the Studio (or ask
   him to), or update R2 and say so. Backup commits ("Studio backup: …") land on main: pull before working.
 
-- **Voxel art (owner's rule, Nov 30, 2026):** characters (people, priests, monks, nuns, players) are always made by him, never
-  generated. Props, animals and buildings may be procedural, but each must be on his Drawings checklist with a downloadable
+- **Voxel art (owner's rule, Nov 30, 2026; updated Dec 15, 2026):** characters (people, priests, monks, nuns, players) are made
+  by him. Never invent a new character from scratch. Variations ARE allowed when built from his originals by his rules
+  (`docs/character-rules.md`): his heads, faces and 3 hair styles kept exactly, with new hats, veils, beards and clothes. Each one
+  goes on his Drawings checklist with a .vox and is shown to him beside the original before any game uses it. Props, animals and buildings may be procedural, but each must be on his Drawings checklist with a downloadable
   .vox so he can tweak or replace it (his upload wins).
   Once he approves a procedural prop, building or animal, also add it to the Voxel Diorama (same checklist slug, his upload wins).
 - **Animated songs** (Dec 2026, prototype: `8th-commandment-do-not-lie`): a song with `player` data in the library plays as a
