@@ -468,6 +468,16 @@ def gabriel_idle():
     return h, k, p, holding(put_hat(f, "halo"), LILY)
 
 
+def lying(maker):
+    """Any of his characters lying on his back, face up (asleep): turned 90 degrees, nothing else changed (his idea).
+    Frame 1 only, on both frames (someone asleep holds still)."""
+    head_b, kids, pal, frames = maker()
+    f = max(frames, key=lambda f: max(z for _, _, z, _ in f))
+    ymax = max(y for _, y, _, _ in f)
+    down = [(x, z, ymax - y, c) for x, y, z, c in f]  # front (low y) becomes the top; feet toward the front
+    return head_b, kids, pal, [down for _ in frames]
+
+
 WING, WING_EDGE = "#fbf8ee", "#e6d39a"
 
 
@@ -504,6 +514,8 @@ MAKERS = {"old-man-idle": old_man_idle,
           "magi-bearded-idle": lambda: with_hat(lambda: monk_free("man-beard-idle"), "crown-blue"),
           "magi-young-idle": lambda: with_hat(lambda: monk_free("man-idle"), "crown-green"),
           "mary-holding-baby-idle": lambda: holding_baby(mary_idle, "#2a4f8f"),
+          "elizabeth-holding-baby-idle": lambda: holding_baby(elizabeth_idle, "#6e3f63"),
+          "joseph-asleep": lambda: lying(joseph_idle),
           "joseph-holding-baby-idle": lambda: holding_baby(joseph_idle, "#3f6b4a"),
           "priest-cassock-idle": lambda: with_hat(lambda: clergy([CASSOCK] * 4, CASSOCK, chest=COLLAR), "biretta-black"),
           "priest-choir-idle": lambda: with_hat(lambda: clergy([CASSOCK, SURPLICE, SURPLICE, SURPLICE], SURPLICE), "biretta-black"),

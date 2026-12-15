@@ -124,7 +124,8 @@ frames are matched by the head drop, not by position.
 | `baby-idle` | his boy's head on a 2-high swaddled bundle (to be held) |
 | `baby-lying-idle` | the same baby turned to lie face up (the manger) |
 | `angel-idle` | his woman in white with a gold sash and two wings behind the shoulders (shifted 1 right) |
-| `mary-holding-baby-idle`, `joseph-holding-baby-idle` | double size (16³: every voxel 2 × 2 × 2, his style unchanged) holding the normal-size baby across both arms |
+| `joseph-asleep` | his Joseph turned 90 degrees, lying on his back (his idea: any character lies down this way, `lying()`) |
+| `mary-holding-baby-idle`, `joseph-holding-baby-idle`, `elizabeth-holding-baby-idle` | double size (16³: every voxel 2 × 2 × 2, his style unchanged) holding the normal-size baby across both arms |
 | `magi-old/bearded/young-idle`, `mary-idle`, `shepherd-idle` | see Hats above |
 
 ## Advent

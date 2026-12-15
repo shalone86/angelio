@@ -67,7 +67,7 @@ const an = (game, slug, label, note) => ({ ...p(slug, label, note), download: `$
 const CAST_VARIATIONS = {
   "17-isaiah": "isaiah-idle", "17-seraph": "angel-halo-idle", "21-zechariah": "zechariah-idle", "21-angel": "gabriel-idle",
   "22-gabriel": "gabriel-idle", "22-mary": "mary-idle", "23-mary": "mary-idle", "24-mary": "mary-idle", "24-elizabeth": "elizabeth-idle",
-  "25-zechariah": "zechariah-idle", "25-elizabeth": "elizabeth-idle", "26-joseph": "joseph-idle", "26-angel": "angel-halo-idle",
+  "25-zechariah": "zechariah-idle", "25-elizabeth": "elizabeth-holding-baby-idle", "26-joseph": "joseph-asleep", "26-angel": "angel-halo-idle",
   "27-magi": "magi-bearded-idle", "28-mary": "mary-idle", "28-joseph": "joseph-idle", "28-jesus": "baby-lying-idle", "28-shepherds": "shepherd-idle",
 };
 
@@ -547,6 +547,8 @@ export const CHECKLISTS = [
       { slug: "magi-young-idle", label: "Magi: young", size: [16, 24], download: "variation:magi-young-idle" },
       { slug: "mary-holding-baby-idle", label: "Mary holding the baby (double size)", size: [16, 24], download: "variation:mary-holding-baby-idle" },
       { slug: "joseph-holding-baby-idle", label: "Joseph holding the baby (double size)", size: [16, 24], download: "variation:joseph-holding-baby-idle" },
+      { slug: "elizabeth-holding-baby-idle", label: "Elizabeth holding baby John (double size)", size: [16, 24], download: "variation:elizabeth-holding-baby-idle" },
+      { slug: "joseph-asleep", label: "Joseph asleep (lying down)", size: [16, 24], download: "variation:joseph-asleep" },
     ],
   },
   {
