@@ -77,6 +77,13 @@ a black habit. Skin and eyes stay his markers. File: `docs/wip/characters/nun-id
 
 ![His woman, and the nun in both frames](img/nun-idle.png)
 
+## Third variation: a monk (idle)
+
+His man's head on his woman's dress body (a robe, no gap between the legs), recolored brown with a tan cord. Two
+versions: with a hood folded down behind the neck (the same shape as the tip of the woman's hair at the back) and
+without. Files: `docs/wip/characters/monk-idle.vox`, `monk-nohood-idle.vox`. Note: his files don't keep their two
+frames in the same order, so frames are matched by the head drop, not by position.
+
 ## What's coming (his list)
 
 1. **Hats and veils:** bishop's mitre, Pope's white zucchetto and mitre, cardinal's red zucchetto, biretta, Eastern bishop's

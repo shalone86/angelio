@@ -85,7 +85,33 @@ def nun_idle():
     return head_b, kids, pal, out
 
 
-MAKERS = {"old-man-idle": old_man_idle, "nun-idle": nun_idle}
+def monk(hood):
+    """His man's head on his woman's dress body (a robe: no gap between the legs). With hood: the hood lies folded down
+    behind the neck, shaped like the tip of the woman's hair at the back, in robe color. Robe and cord are fixed colors."""
+    head_b, kids, pal, woman = read("woman-idle")
+    _, _, _, man = read("man-idle")
+    ROBE, CORD = "#4a3122", "#d8c7a0"
+    out = []
+    drop = lambda f: 7 - max(z for _, _, z, _ in f)  # frame 2: everything above the waist is one lower
+    for w in woman:
+        dz = drop(w)
+        m = next(f for f in man if drop(f) == dz)  # his files don't keep their frames in the same order
+        top = 4 - dz
+        body = [(x, y, z, ROBE if c in (DRESS, SHOES) else CORD if c == BELT else c)
+                for x, y, z, c in w if z < top and c not in (HAIR, INSIDE)]
+        head = [v for v in m if v[2] >= top and v[3] != INSIDE]
+        extra = []
+        if hood:
+            tip = [(x, y, z, ROBE) for x, y, z, c in w if c == HAIR and z < top and y >= 5]  # the woman's back tip
+            rim = [(x, 5, top, ROBE) for x in range(2, 5)]  # joins it to the back of the head
+            have = {(x, y, z) for x, y, z, _ in head + body}
+            extra = [v for v in tip + rim if v[:3] not in have]
+        out.append(body + head + extra)
+    return head_b, kids, pal, out
+
+
+MAKERS = {"old-man-idle": old_man_idle, "nun-idle": nun_idle,
+          "monk-idle": lambda: monk(True), "monk-nohood-idle": lambda: monk(False)}
 
 if __name__ == "__main__":
     name = sys.argv[1] if len(sys.argv) > 1 else "old-man-idle"
