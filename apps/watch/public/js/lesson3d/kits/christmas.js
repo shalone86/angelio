@@ -188,13 +188,21 @@
         "kid-watch": { pos: [1.15, 0, 0.9], face: -2.6 },
         table: { pos: [-1.75, 0, 1.85], face: 0.25 },
         "table-side": { pos: [-1.6, 0, 1.22], face: 0.1 },
+        // Epiphany: Mary with the Child, and the three magi coming in from the left
+        "magi-gifts": { pos: [-0.2, 0, -0.05] },
+        "mary-magi": { pos: [0.8, 0, -0.75], face: -1.25 },
+        "magi-1": { pos: [-3.4, 0, 2.0], face: 2.4 }, "magi-2": { pos: [-3.0, 0, 2.7], face: 2.4 }, "magi-3": { pos: [-2.5, 0, 3.3], face: 2.4 },
+        "magi-1-visit": { pos: [-0.75, 0, -0.55], face: 1.75 }, "magi-2-visit": { pos: [-1.3, 0, 0.0], face: 2.0 }, "magi-3-visit": { pos: [-1.65, 0, 0.6], face: 2.2 },
       },
       shots: {
         wide: { pos: [1.2, 2.6, 8.0], look: [0.7, 1.15, -0.9] },
         cave: { pos: [0.1, 1.7, 5.1], look: [0.0, 1.0, -0.9] },
         manger: { pos: [0.0, 1.55, 0.75], look: [0.0, 0.42, -0.9] },
         "holy-family": { pos: [0.05, 1.45, 2.7], look: [0.0, 0.6, -0.85] },
-        nativity: { pos: [0.05, 1.7, 3.9], look: [0.0, 0.7, -0.7] },               // the holy family with room for visitors     // Mary, Joseph and the baby, from in front
+        nativity: { pos: [0.05, 1.7, 3.9], look: [0.0, 0.7, -0.7] },
+        magi: { pos: [0.5, 1.95, 4.8], look: [-0.35, 0.6, -0.35] },                 // the magi on the left, Mary and the Child
+        "gifts-close": { pos: [-0.15, 1.4, 1.55], look: [-0.15, 0.15, -0.1] },     // the magi's gifts before the manger
+        "magi-road": { pos: [1.0, 2.0, 7.8], look: [-1.8, 0.8, 1.2] },          // the magi on their way in, under the star               // the holy family with room for visitors     // Mary, Joseph and the baby, from in front
         "manger-close": { pos: [0.05, 1.0, 0.1], look: [0.0, 0.5, -0.9] },
         animals: { pos: [0.0, 1.45, 0.6], look: [0.0, 0.45, -1.75] },
         field: { pos: [2.6, 1.5, 3.6], look: [3.9, 1.0, -0.8] },

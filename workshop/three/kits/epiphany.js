@@ -229,6 +229,38 @@
     };
   };
 
+  // ───────── the magi's three gifts, laid before the Child (a build: gift1 gold, gift2 frankincense, gift3 myrrh) ─────────
+  // Stands on the cave's `magi-gifts` mark (in front of the manger); each gift pops in when placed.
+  PROPS["magi-gifts"] = function (THREE, { glow, tint }) {
+    const group = new THREE.Group(), places = {}, spots = {}, hits = {}, S = 1.6;
+    function piece(key, x, z, make) {
+      const g = new THREE.Group(); make(g); g.position.set(x, 0, z); group.add(g);
+      const spot = new THREE.Object3D(); spot.position.set(x, 0.18, z); group.add(spot); spots[key] = spot;
+      places[key] = { set(k) { g.visible = k > 0.001; const e = smooth(k); g.scale.setScalar(S * (0.4 + 0.6 * e + Math.sin(clamp((k - 0.5) / 0.5) * Math.PI) * 0.12)); g.position.y = (1 - e) * 0.25; } };
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.35, 0.3), new THREE.MeshBasicMaterial({ visible: false }));
+      hit.position.set(x, 0.15, z); group.add(hit); hits[key] = hit;
+    }
+    const V = 0.022;
+    piece("gift1", -0.32, 0, (g) => {                                   // gold: a little chest, heaped with coins
+      const c = new Vox(), wood = tint("#6a3f22", 0.05), gold = (x, y, z) => (hash(x, y, z) < 0.5 ? "#e8b923" : "#ffd35c");
+      c.box(-4, 0, -3, 4, 4, 3, wood); c.box(-4, 2, -3, 4, 2, 3, "#c9a24a"); c.box(-3, 5, -2, 3, 6, 2, gold); c.set(0, 7, 0, "#fff1a8");
+      g.add(c.mesh(THREE, V)); const h = glow("#ffd35c", 0.35); h.position.y = 0.16; g.add(h);
+    });
+    piece("gift2", 0.0, 0.12, (g) => {                                    // frankincense: a golden censer, a curl of smoke
+      const c = new Vox();
+      c.box(-3, 0, -3, 3, 0, 3, "#9a7a2c"); c.box(-4, 1, -4, 4, 4, 4, "#c9a24a"); c.box(-3, 5, -3, 3, 5, 3, "#9a7a2c"); c.box(-1, 6, -1, 1, 7, 1, "#c9a24a");
+      c.set(0, 9, 0, "#d8d2c8"); c.set(1, 10, 0, "#e4dfd6"); c.set(0, 11, 0, "#eeeae4");
+      g.add(c.mesh(THREE, V));
+    });
+    piece("gift3", 0.32, 0, (g) => {                                    // myrrh: a dark jar with a stopper
+      const c = new Vox();
+      c.box(-3, 0, -3, 3, 5, 3, "#6b2f2a"); c.box(-2, 6, -2, 2, 7, 2, "#6b2f2a"); c.box(-2, 8, -2, 2, 9, 2, "#c79a6a");
+      c.box(-3, 3, -3, 3, 3, 3, "#c9a24a");
+      g.add(c.mesh(THREE, V));
+    });
+    return { group, places, spots, hits };
+  };
+
   // ───────── small card icons for the gifts (used by the tray and the recap) ─────────
   root.LessonIcons = {
     "gift-gold"(c, x, y, s) {
