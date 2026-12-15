@@ -146,20 +146,19 @@ function viewHome(menu = false) {
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  // "Play together": a small chip, a short setup (which stage, take turns or race), then one round for two (the next starts solo again)
+  // "Play together": a small chip, a short setup (which stage), then a race for two on two boards (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
     // every stage (the locked ones with what opens them), how to play, and the Patron Helper and the card style (both players share them)
     openTogetherSetup({
       choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.after ? stageById(st.after) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id,
-      intro: "Blue and Red race on two boards, or take turns.", split: false, ask: "Ready?",
-      second: { label: "How to play", choices: TOGETHER_MODES, chosen: "race" },
+      intro: "Blue and Red race on two boards!", split: false, ask: "Ready?",
       characters: [
         { label: "Patron Helper", chosen: pendingHelper ?? myHelper().id,
           choices: HELPERS.map((h) => ({ id: h.id, label: `${h.icon} ${HELPER_SHORT[h.id] ?? h.name}`, ...(helperOpen(h, starsById) ? {} : { locked: `Get 2 stars in ${stageById(h.opens.stage).name} to meet ${h.name}.` }) })) },
         { label: "Card style", chosen: pendingDesign ?? myDesign().id, choices: CARD_DESIGNS.map((d) => ({ id: d.id, label: `${d.icon} ${d.short}` })) },
       ],
-      onPlay: (id, mode, [helperId, designId]) => { pendingMode = mode ?? "race"; pendingHelper = helperId; pendingDesign = designId; armTogether(); location.hash = `#/play/${id}`; },
+      onPlay: (id, _mode, [helperId, designId]) => { pendingMode = "race"; pendingHelper = helperId; pendingDesign = designId; armTogether(); location.hash = `#/play/${id}`; },
     });
   });
   const perk = app.querySelector(".char-perk");
