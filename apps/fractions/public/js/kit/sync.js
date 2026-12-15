@@ -1,6 +1,6 @@
 // Optional kid sync, the browser side (no UI yet). A kid linked to a sync code (kids list entry `sync: {code}`) merges its saves
 // with every other device linked to the same code, through the hub's /api/sync (hub/worker/sync.js). No accounts, no passwords,
-// and the kid's NAME never leaves the device: only the kid keys (kit/kids.js isKidKey), face, color and grade.
+// and the kid's NAME never leaves the device: only the kid keys (kit/kids.js isKidKey), face, color and grades.
 //
 // How it works: syncNow() builds this device's document from its saves (kit/sync-merge.js), POSTs it; the server merges it into
 // the stored one with the same merge and answers with the result; we merge again and keep it as the new "base". Because the
@@ -47,7 +47,7 @@ function changesFor(store, kid, doc, now = Date.now()) {
   const mine = docFromLocal({ data: local, profile: kid, base: syncState(store, kid.id).base, now, dev });
   const final = mergeDocs(mine, doc), writes = {}, profile = {};
   for (const [k, e] of Object.entries(final.keys)) if (mine.keys[k]?.v !== e.v) writes[k] = e.v;
-  for (const f of ["face", "color", "grade"]) if (final.profile[f] && final.profile[f].v !== (kid[f] ?? "")) profile[f] = final.profile[f].v;
+  for (const f of ["face", "color", "grade", "mathGrade"]) if (final.profile[f] && final.profile[f].v !== (kid[f] ?? "")) profile[f] = final.profile[f].v;
   return { writes, profile };
 }
 function writeChanges(store, kid, { writes, profile }) {

@@ -42,6 +42,7 @@ export function checkPayload(p) {
     face: String(k.face ?? "").slice(0, 8),
     color: /^#[0-9a-f]{6}$/i.test(k.color) ? k.color : "",
     grade: ["PreK", "K", "1", "2", "3", "4", "5"].includes(k.grade) ? k.grade : "",
+    mathGrade: ["PreK", "K", "1", "2", "3", "4", "5"].includes(k.mathGrade) ? k.mathGrade : "",
   };
   return { ok: true, value: { kid, data } };
 }

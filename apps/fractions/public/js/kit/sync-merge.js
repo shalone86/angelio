@@ -4,7 +4,7 @@
 //
 // The synced document (one per sync code), never holding the kid's name:
 //   { v: 1,
-//     profile: { face?: {v, t}, color?: {v, t}, grade?: {v, t} },
+//     profile: { face?: {v, t}, color?: {v, t}, grade?: {v, t}, mathGrade?: {v, t} },
 //     keys: { "<kid key>": { v: "<the key's localStorage string>", t: <ms the kid last changed it on any device> } } }
 //
 // mergeDocs(a, b) is a join: commutative, associative and idempotent, so devices can sync in any order, twice, offline, and
@@ -208,7 +208,7 @@ export function normalizeValue(key, v, dev) {
 
 // ───────── the document ─────────
 export const emptyDoc = () => ({ v: DOC_VERSION, profile: {}, keys: {} });
-const PROFILE = ["face", "color", "grade"];
+const PROFILE = ["face", "color", "grade", "mathGrade"];
 /** Join two documents (see the top of this file). Neither is changed. */
 export function mergeDocs(a, b) {
   const out = emptyDoc();
@@ -224,7 +224,7 @@ export function mergeDocs(a, b) {
 }
 export const docsEqual = (a, b) => canon(mergeDocs(a, emptyDoc())) === canon(mergeDocs(b, emptyDoc()));
 
-/** Build this device's document from its saves: `data` = { <kid key>: <string> }, `profile` = { face, color, grade }.
+/** Build this device's document from its saves: `data` = { <kid key>: <string> }, `profile` = { face, color, grade, mathGrade }.
  *  `base` (what the last sync agreed on) keeps the old time on anything that didn't change; changed or new things get `now`. */
 export function docFromLocal({ data, profile = {}, base = null, now, dev }) {
   const doc = emptyDoc();
@@ -258,7 +258,7 @@ export function cleanDoc(d, now = Date.now()) {
     out.keys[k] = { v: e.v, t: Math.min(tOf(e.t), cap) };
   }
   if (bytes > MAX_DOC_BYTES) return bad("That's too much to sync at once.");
-  const allowed = { face: FACES, color: COLORS, grade: GRADES };
+  const allowed = { face: FACES, color: COLORS, grade: GRADES, mathGrade: GRADES };
   for (const f of PROFILE) {
     const r = d.profile?.[f];
     if (r === undefined) continue;

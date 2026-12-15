@@ -42,13 +42,14 @@ function keysOf(s) {
 }
 const liveKidKeys = (s) => keysOf(s).filter(isKidKey);
 
-/** { active, list: [{ id, name, face, color, grade }] }, or null when this device has no kids set up. */
+/** { active, list: [{ id, name, face, color, grade, mathGrade }] } (grade: language; mathGrade: "" = same as grade), or null when this device has no kids set up. */
 export function kidsState(store = defaultStore()) {
   if (!store) return null;
   const st = parse(get(store, KIDS_KEY));
   if (!st || !Array.isArray(st.list) || !st.list.length) return null;
   const list = st.list.filter((k) => k && typeof k.id === "string").map((k) => ({
     id: k.id, name: String(k.name ?? "").slice(0, 20), face: k.face || FACES[0], color: k.color || COLORS[0], grade: GRADES.includes(k.grade) ? k.grade : "",
+    mathGrade: GRADES.includes(k.mathGrade) ? k.mathGrade : "",
     ...(typeof k.sync?.code === "string" && k.sync.code ? { sync: { code: k.sync.code.slice(0, 40) } } : {}), // linked for sync (kit/sync.js)
   }));
   if (!list.length) return null;
@@ -70,17 +71,17 @@ export const syncKeysOf = (id) => [`angelio:sync:${id}`, `angelio:syncpending:${
 const forgetSync = (store, id) => { for (const k of syncKeysOf(id)) { try { store.removeItem(k); } catch { /* nothing more to do */ } } };
 
 /** Add a kid. The first kid adopts whatever is already saved on this device, so nobody loses progress. */
-export function addKid(store, { name = "", face, grade = "" } = {}) {
+export function addKid(store, { name = "", face, grade = "", mathGrade = "" } = {}) {
   const st = kidsState(store);
   const list = st?.list ?? [];
-  const kid = { id: newId(), name: cleanName(name), face: FACES.includes(face) ? face : FACES[list.length % FACES.length], color: COLORS[list.length % COLORS.length], grade: GRADES.includes(grade) ? grade : "" };
+  const kid = { id: newId(), name: cleanName(name), face: FACES.includes(face) ? face : FACES[list.length % FACES.length], color: COLORS[list.length % COLORS.length], grade: GRADES.includes(grade) ? grade : "", mathGrade: GRADES.includes(mathGrade) ? mathGrade : "" };
   if (!st) { writeState(store, { active: kid.id, list: [kid] }); return kid; } // first kid: the saves already in the normal keys are theirs
   store.setItem(stashKey(kid.id), JSON.stringify({ v: 1, data: {} })); // a fresh kid starts with nothing
   writeState(store, { active: st.active, list: [...list, kid] });
   return kid;
 }
 
-/** Rename or change the face or grade. */
+/** Rename or change the face or grades (grade: language; mathGrade: math, "" = same as grade). */
 export function updateKid(store, id, patch = {}) {
   const st = kidsState(store);
   if (!st?.list.some((k) => k.id === id)) return null;
@@ -90,6 +91,7 @@ export function updateKid(store, id, patch = {}) {
     ...(FACES.includes(patch.face) ? { face: patch.face } : {}),
     ...(COLORS.includes(patch.color) ? { color: patch.color } : {}),
     ...("grade" in patch ? { grade: GRADES.includes(patch.grade) ? patch.grade : "" } : {}),
+    ...("mathGrade" in patch ? { mathGrade: GRADES.includes(patch.mathGrade) ? patch.mathGrade : "" } : {}),
   }));
   writeState(store, { active: st.active, list });
   return list.find((k) => k.id === id);
@@ -161,7 +163,7 @@ export function removeKid(store, id) {
 
 // ───────── moving a kid to another device (hub/worker/move.js holds the data for up to 10 minutes) ─────────
 
-/** What to send for one kid: { kid: {name, face, color, grade}, data: { <kid key>: <string> } }. The playing kid's saves are
+/** What to send for one kid: { kid: {name, face, color, grade, mathGrade}, data: { <kid key>: <string> } }. The playing kid's saves are
  *  read live; any other kid's from their stash. Nothing is changed here. Returns null when this kid isn't on the device. */
 export function exportKid(store, id) {
   const st = kidsState(store);
@@ -170,7 +172,7 @@ export function exportKid(store, id) {
   const data = {};
   if (st.active === id) for (const key of liveKidKeys(store)) { const v = get(store, key); if (typeof v === "string") data[key] = v; }
   else for (const [key, v] of Object.entries(parse(get(store, stashKey(id)))?.data ?? {})) if (isKidKey(key) && typeof v === "string") data[key] = v;
-  return { kid: { name: k.name, face: k.face, color: k.color, grade: k.grade }, data };
+  return { kid: { name: k.name, face: k.face, color: k.color, grade: k.grade, mathGrade: k.mathGrade }, data };
 }
 
 /** Add a moved kid as a NEW kid (new id). Anything that isn't a kid key is ignored. On a device with no kids yet, the saves
@@ -190,6 +192,7 @@ export function importKid(store, payload) {
     const kid = {
       id: newId(), name: cleanName(p.name), face: FACES.includes(p.face) ? p.face : FACES[list.length % FACES.length],
       color: COLORS.includes(p.color) ? p.color : COLORS[list.length % COLORS.length], grade: GRADES.includes(p.grade) ? p.grade : "",
+      mathGrade: GRADES.includes(p.mathGrade) ? p.mathGrade : "",
     };
     if (wasEmptyDevice) { // 2a. nothing here to protect: the new kid plays right away
       for (const [key, v] of Object.entries(data)) store.setItem(key, v);
