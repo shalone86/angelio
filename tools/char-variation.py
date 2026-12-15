@@ -97,15 +97,15 @@ MONKS = {  # robe, hood (None: no hood), cord
     "monk-brown-idle": ("#4a3122", "#4a3122", "#d8c7a0"),   # brown, rope cord (Franciscan)
     "monk-black-idle": ("#1c1c22", "#1c1c22", "#111111"),   # black (Benedictine)
     "monk-white-idle": ("#efefea", "#1c1c22", "#111111"),   # white robe, black hood (Dominican)
-    "monk-orthodox-idle": ("#1c1c22", None, "#111111"),     # black, no hood: his klobuk comes with the hats
+    "monk-orthodox-idle": ("#1c1c22", None, "#111111", True),  # black, his beard, no hood: his klobuk comes with the hats
 }
 
 
-def monk(ROBE, HOOD, CORD):
+def monk(ROBE, HOOD, CORD, BEARD=False):
     """His man's head on his woman's dress body (a robe: no gap between the legs). With hood: the hood lies folded down
     behind the neck, shaped like the tip of the woman's hair at the back, in robe color. Robe and cord are fixed colors."""
     head_b, kids, pal, woman = read("woman-idle")
-    _, _, _, man = read("man-idle")
+    _, _, _, man = read("man-beard-idle" if BEARD else "man-idle")  # his bearded man: the beard hangs below the chin
     out = []
     drop = lambda f: 7 - max(z for _, _, z, _ in f)  # frame 2: everything above the waist is one lower
     for w in woman:
@@ -114,7 +114,7 @@ def monk(ROBE, HOOD, CORD):
         top = 4 - dz
         body = [(x, y, z, ROBE if c in (DRESS, SHOES) else CORD if c == BELT else c)
                 for x, y, z, c in w if z < top and c not in (HAIR, INSIDE)]
-        head = [v for v in m if v[2] >= top and v[3] != INSIDE]
+        head = [v for v in m if (v[2] >= top or (BEARD and v[3] == HAIR and v[1] == 2)) and v[3] != INSIDE]
         extra = []
         if HOOD:
             tip = [(x, y, z, HOOD) for x, y, z, c in w if c == HAIR and z < top and y >= 5]  # the woman's back tip

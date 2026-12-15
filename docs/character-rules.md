@@ -94,7 +94,7 @@ the same shape as the tip of the woman's hair at the back (he likes it, even if 
 | `monk-brown-idle` | brown, rope cord | brown |
 | `monk-black-idle` | black | black |
 | `monk-white-idle` | white, black belt | black |
-| `monk-orthodox-idle` | black | none (his klobuk comes with the hats) |
+| `monk-orthodox-idle` | black, with the beard from his bearded man | none (his klobuk comes with the hats) |
 
 `python3 tools/char-variation.py` remakes them all. Note: his files don't keep their two frames in the same order, so
 frames are matched by the head drop, not by position.
