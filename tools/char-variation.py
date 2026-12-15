@@ -72,6 +72,21 @@ def old_man_idle():
 HAIR, DRESS, BELT, SHOES = "#255359", "#ff9966", "#ff9999", "#ffcccc"
 
 
+def old_woman_idle():
+    """His woman standing idle (plain hands), with his grandmother's gray head and hair (her file is her praying: its
+    hands are in front, so only her head and hair are taken). Each frame's head drops the way the woman's does."""
+    head_b, kids, pal, woman = read("woman-idle")
+    _, _, _, gm = read("grandmother-idle")
+    g1 = max(gm, key=lambda f: max(z for _, _, z, _ in f))
+    head = [(x, y, z, c) for x, y, z, c in g1 if y >= 2 and (z >= 4 or c in ("#aaaaaa", "#777777")) and c != INSIDE]
+    out = []
+    for f in woman:
+        dz = 7 - max(z for _, _, z, _ in f)
+        body = [v for v in f if v[2] < 4 - dz and v[3] not in (HAIR, INSIDE)]
+        out.append(body + [(x, y, z - dz, c) for x, y, z, c in head])
+    return head_b, kids, pal, out
+
+
 NUNS = {  # coif (around the face), veil, habit, cord
     "nun-idle": ("#eeeeee", "#111111", "#1c1c22", "#111111"),            # black and white (Benedictine)
     "nun-orthodox-idle": ("#111111", "#111111", "#1c1c22", "#111111"),   # all black
@@ -437,8 +452,8 @@ def zechariah_idle():
 
 
 def elizabeth_idle():
-    """His grandmother: her gray hair under a cream veil, a plum dress."""
-    head_b, kids, pal, gm = read("grandmother-idle")
+    """His old woman (the grandmother's head on his plain standing woman): her gray hair under a cream veil, a plum dress."""
+    head_b, kids, pal, gm = old_woman_idle()
     recolor = lambda c: "#e6d8b5" if c in GRAY or c == HAIR else "#6e3f63" if c in (DRESS, SHOES) else "#4a2a42" if c == BELT else c
     return head_b, kids, pal, [[(x, y, z, recolor(c)) for x, y, z, c in f if c != INSIDE] for f in gm]
 
@@ -474,7 +489,12 @@ def lying(maker):
     head_b, kids, pal, frames = maker()
     f = max(frames, key=lambda f: max(z for _, _, z, _ in f))
     ymax = max(y for _, y, _, _ in f)
-    down = [(x, z, ymax - y, c) for x, y, z, c in f]  # front (low y) becomes the top; feet toward the front
+    # front (low y) becomes the top; feet toward the front. Hair hanging behind the head (the woman's back tip) is
+    # squished flat against the pillow: anything behind the back of the head (y 5) moves up to it.
+    v = {}
+    for x, y, z, c in sorted(f, key=lambda t: t[1]):
+        v.setdefault((x, z, ymax - min(y, 5)), c)
+    down = [(*k, c) for k, c in v.items()]
     return head_b, kids, pal, [down for _ in frames]
 
 
@@ -516,6 +536,7 @@ MAKERS = {"old-man-idle": old_man_idle,
           "mary-holding-baby-idle": lambda: holding_baby(mary_idle, "#2a4f8f"),
           "elizabeth-holding-baby-idle": lambda: holding_baby(elizabeth_idle, "#6e3f63"),
           "joseph-asleep": lambda: lying(joseph_idle),
+          "old-woman-idle": old_woman_idle,
           "joseph-holding-baby-idle": lambda: holding_baby(joseph_idle, "#3f6b4a"),
           "priest-cassock-idle": lambda: with_hat(lambda: clergy([CASSOCK] * 4, CASSOCK, chest=COLLAR), "biretta-black"),
           "priest-choir-idle": lambda: with_hat(lambda: clergy([CASSOCK, SURPLICE, SURPLICE, SURPLICE], SURPLICE), "biretta-black"),

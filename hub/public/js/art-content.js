@@ -511,6 +511,7 @@ export const CHECKLISTS = [
     note: "Made from your own characters by your rules (docs/character-rules.md). None is in a game until you say so (the nun, monk, bishop and Pope are also offered on the game lists that want them). Download one, change anything, and upload it: once uploaded, it's yours.",
     items: [
       { slug: "old-man-idle", label: "Old man (standing)", size: [16, 24], download: "variation:old-man-idle" },
+      { slug: "old-woman-idle", label: "Old woman (standing)", size: [16, 24], download: "variation:old-woman-idle" },
       { slug: "nun-orthodox-idle", label: "Nun: Orthodox", size: [16, 24], download: "variation:nun-orthodox-idle" },
       { slug: "nun-brown-idle", label: "Nun: brown", size: [16, 24], download: "variation:nun-brown-idle" },
       { slug: "nun-white-idle", label: "Nun: white", size: [16, 24], download: "variation:nun-white-idle" },

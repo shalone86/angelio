@@ -87,6 +87,11 @@ File: `hub/public/studio/variations/old-man-idle.vox`.
 
 ![The man, the grandfather, and the new old man, front, side, back and top](img/old-man-idle.png)
 
+## The old woman standing (idle)
+
+His woman's plain idle body with his grandmother's gray head and hair. His grandmother-idle is her praying (hands in
+front), like grandfather-idle, so only the head is taken. `old-woman-idle`; Elizabeth is built on her.
+
 ## Nuns (idle): 4 color sets of his woman
 
 The hair right around the face becomes the coif, the rest of the hair the veil, the dress the habit, the belt the cord.
@@ -124,7 +129,7 @@ frames are matched by the head drop, not by position.
 | `baby-idle` | his boy's head on a 2-high swaddled bundle (to be held) |
 | `baby-lying-idle` | the same baby turned to lie face up (the manger) |
 | `angel-idle` | his woman in white with a gold sash and two wings behind the shoulders (shifted 1 right) |
-| `joseph-asleep` | his Joseph turned 90 degrees, lying on his back (his idea: any character lies down this way, `lying()`) |
+| `joseph-asleep` | his Joseph turned 90 degrees, lying on his back (his idea: any character lies down this way, `lying()`; hair hanging behind the head is squished flat against the pillow) |
 | `mary-holding-baby-idle`, `joseph-holding-baby-idle`, `elizabeth-holding-baby-idle` | double size (16³: every voxel 2 × 2 × 2, his style unchanged) holding the normal-size baby across both arms |
 | `magi-old/bearded/young-idle`, `mary-idle`, `shepherd-idle` | see Hats above |
 
@@ -135,7 +140,7 @@ frames are matched by the head drop, not by position.
 | `gabriel-idle` | the angel with the halo behind, holding a white lily |
 | `isaiah-idle` | his old man, gray beard, blue tunic and red mantle, holding a scroll |
 | `zechariah-idle` | his old man, gray beard, white linen robe, blue/purple/red sash, white turban (a cap hat) |
-| `elizabeth-idle` | his grandmother: cream veil over her gray hair, plum dress |
+| `elizabeth-idle` | his old woman: cream veil over her gray hair, plum dress |
 | `john-baptist-idle` | his bearded man in camel hair (his shirt), leather belt, sandals, a reed cross |
 
 ## On his Drawings checklist
