@@ -46,6 +46,13 @@ z=4 chin    ..HHH...   y=4      back of the head narrows
 | **Woman / girl** | Same head, plus hair out to x 0 and x 6 beside the face (z 4–5), down the back (z 3), and a lock on each shoulder in front (z 3). |
 | **Old man (balding)** | Gray; the crown keeps only its back row, so skin shows on top of the head (z 6). |
 
+## Praying hands
+
+- Praying = sleeves reach forward and the hands (one skin voxel, x 3) meet in front of the chest, one voxel out from the
+  body (y 1): `grandmother-idle`, `man-kneel`, `woman-kneel`.
+- **`grandfather-idle` is really him praying, and its hands are wrong** (his note, Dec 15, 2026): don't copy them. In it,
+  frame 2 drops the head one voxel but the hands two, so they slide down from the chin to the belly.
+
 ## Hats and veils (so far)
 
 - The Eastern priest's hat replaces the crown layer (z 7) with a 3 × 3 black cap; the face is untouched.
