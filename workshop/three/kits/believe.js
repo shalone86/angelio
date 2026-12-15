@@ -323,10 +323,10 @@
     Object.assign(sun.shadow.camera, { left: -3.5, right: 3.5, top: 3.5, bottom: -3.5 }); scene.add(sun);
     let k = 0;
     return {
-      marks: { painter: { pos: [0.65, 0, -1.35], face: -1.25 } },
+      marks: { painter: { pos: [0.85, 0, -1.75], face: -1.35 } },
       shots: {
         wide: { pos: [0.3, 1.45, 3.0], look: [-0.15, 1.0, -0.9] },
-        canvas: { pos: [-0.05, 1.15, 0.55], look: [-0.35, 1.1, -1.0] },
+        canvas: { pos: [-0.55, 1.15, 0.6], look: [-0.38, 1.1, -1.0] },
       },
       parts: { "artist.paint": { fade: 3.4, set(v) { k = v; } } },
       tick(t, idle) {
