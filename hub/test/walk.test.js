@@ -87,3 +87,22 @@ test("tagWalk + showWalk show exactly one frame, by distance; no stride falls ba
   let called = 0; const h = mk(3); showWalk(h, 9, () => called++);
   assert.equal(called, 1);
 });
+
+test("every game that walks his 3D people steps them by distance (kit/walk.js) and keeps its own identical copy", async () => {
+  const fs = await import("node:fs");
+  const kit = fs.readFileSync(new URL("../../kit/walk.js", import.meta.url), "utf8");
+  const games = { porter: "gate.js", usher: "nave.js", procession: "road.js", garden: "plot.js", kitchen: "scene.js", candles: "church.js" };
+  for (const [app, file] of Object.entries(games)) {
+    const src = fs.readFileSync(new URL(`../../apps/${app}/public/js/${file}`, import.meta.url), "utf8");
+    assert.match(src, /from "\.\/kit\/walk\.js"/, `${app} imports kit/walk.js`);
+    assert.match(src, /createWalker\(\)/, `${app} tracks the ground walked`);
+    assert.equal(fs.readFileSync(new URL(`../../apps/${app}/public/js/kit/walk.js`, import.meta.url), "utf8"), kit, `${app}'s copy matches kit/walk.js`);
+    assert.match(fs.readFileSync(new URL(`../../apps/${app}/public/sw.js`, import.meta.url), "utf8"), /js\/kit\/walk\.js/, `${app} sw.js lists kit/walk.js`);
+  }
+});
+
+test("Porter's gate: its own update (which draws) wins over the unit's, or one player sees a black screen", async () => {
+  const fs = await import("node:fs");
+  const src = fs.readFileSync(new URL("../../apps/porter/public/js/gate.js", import.meta.url), "utf8");
+  assert.match(src, /return \{ \.\.\.rest, update, resize/);
+});

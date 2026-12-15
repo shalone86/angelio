@@ -5,7 +5,7 @@
 // Pure math (no THREE), tested in hub/test/walk.test.js.
 
 /** One full walk cycle covers this many "body sizes" of ground (a person's stride is about their height). */
-export const STRIDE = 0.9;
+export const STRIDE = 0.75; // (his characters are 8 voxels tall: a step is about 3 voxels, the swing of the feet in their 2-frame walks)
 /** Per-model tweaks: slug -> stride factor replacing STRIDE (bigger = longer steps). Add a line when a model still skates. */
 export const STRIDE_OVERRIDES = {};
 

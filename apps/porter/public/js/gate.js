@@ -411,6 +411,6 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   const list = Object.values(units);
   const update = (dt) => { for (const u of list) u.update(dt); R.render(outer, cam); };
   const first = list[0], rest = two ? {} : first; // (one player: the gate's own calls are the game's, as before)
-  return { update, resize, lanes: units, ...rest, hasModels: () => Object.keys(models), positions: () => list.flatMap((u) => u.positions()),
+  return { ...rest, update, resize, lanes: units, hasModels: () => Object.keys(models), positions: () => list.flatMap((u) => u.positions()),
     dispose: () => { disposed = true; R.dispose(); R.forceContextLoss?.(); } };
 }
