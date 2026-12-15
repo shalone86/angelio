@@ -2,7 +2,7 @@
 // Load after core.js. If this prop proves useful, it can move into core.js's PROPS as it is.
 (function (root) {
   "use strict";
-  const { PROPS } = root.LessonCore;
+  const { PROPS, SETS, Vox } = root.LessonCore;
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
   const hash = (x, y, z) => (((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 3, 83492791)) >>> 0) % 1000) / 1000;
@@ -76,5 +76,60 @@
       };
     });
     return { group, parts, hits, places, spots };
+  };
+
+  // ───────── away scene: giving. A snowy street at dusk: a man in need on a bench; part give.bread: the kid's loaf
+  // goes into his hands, and the window lights warm up. ─────────
+  SETS.giving = function (THREE, scene) {
+    scene.background = new THREE.Color("#2a3050");
+    scene.fog = new THREE.Fog("#2a3050", 6, 16);
+    const box = (w, h, d, color, x, y, z, o = {}) => {
+      const { cast, ...mo } = o;
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color, ...mo }));
+      m.position.set(x, y, z); m.castShadow = cast ?? true; m.receiveShadow = true; scene.add(m); return m;
+    };
+    const snow = new Vox();
+    for (let x = -30; x <= 30; x++) for (let z = -20; z <= 16; z++) snow.set(x, 0, z, hash(x, 0, z) < 0.5 ? "#eef2f8" : "#e2e8f2");
+    const sm = snow.mesh(THREE, 0.25, { shadow: false }); sm.position.y = -0.25; sm.receiveShadow = true; scene.add(sm);
+    // a row of houses behind, with lit windows
+    const wins = [];
+    [["#8a4a3a", -3.2], ["#5a6a8a", -1.0], ["#7a6a4a", 1.2], ["#6a3a4a", 3.4]].forEach(([c, x], i) => {
+      box(2.0, 2.4 + (i % 2) * 0.5, 1.2, c, x, 1.2 + (i % 2) * 0.25, -3.6);
+      box(2.2, 0.15, 1.4, "#f2f4f8", x, 2.45 + (i % 2) * 0.5, -3.6, { cast: false });
+      for (const dx of [-0.5, 0.5]) wins.push(box(0.4, 0.45, 0.04, "#ffd890", x + dx, 1.5, -2.98, { cast: false, emissive: new THREE.Color("#a07020") }));
+    });
+    // a lamp post and a bench
+    box(0.08, 2.2, 0.08, "#2a2a30", 1.6, 1.1, -1.2); const lamp = box(0.22, 0.25, 0.22, "#ffe6a0", 1.6, 2.3, -1.2, { emissive: new THREE.Color("#c09040") });
+    const lampL = new THREE.PointLight("#ffd890", 1.2, 5, 1.4); lampL.position.set(1.6, 2.1, -1.0); scene.add(lampL);
+    box(1.4, 0.06, 0.4, "#6e4526", 0.4, 0.42, -1.5); box(1.4, 0.4, 0.06, "#6e4526", 0.4, 0.68, -1.7);
+    for (const x of [-0.2, 1.0]) box(0.06, 0.42, 0.35, "#2a2a30", x, 0.21, -1.5);
+    // falling snow
+    const flakes = [];
+    for (let i = 0; i < 120; i++) { const f = box(0.025, 0.025, 0.025, "#ffffff", 0, 0, 0, { cast: false, emissive: new THREE.Color("#808890") }); flakes.push(f); }
+    // the loaf
+    const bread = box(0.18, 0.09, 0.11, "#c8925a", 0, 0, 0, { emissive: new THREE.Color("#201008") });
+    scene.add(new THREE.HemisphereLight("#b8c8f0", "#4a4a60", 0.55));
+    const moon = new THREE.DirectionalLight("#c8d4ff", 0.35); moon.position.set(-3, 6, 4); moon.castShadow = true; scene.add(moon);
+    let give = 0;
+    const from = [-0.55, 0.55, -0.6], to = [0.15, 0.6, -1.2];
+    return {
+      marks: {
+        man: { pos: [0.4, 0.06, -1.45], face: -0.5 },
+        kid: { pos: [-0.75, 0, -0.55], face: 1.1 },
+        mom: { pos: [-1.55, 0, -0.35], face: 1.0 },
+      },
+      shots: {
+        wide: { pos: [0.2, 1.6, 4.0], look: [0, 0.8, -1.2] },
+        close: { pos: [1.0, 1.05, 0.5], look: [-0.35, 0.6, -1.0] },
+      },
+      parts: { "give.bread": { fade: 2, set(v) { give = v; } } },
+      tick(t, idle) {
+        const e = smooth(give);
+        bread.position.set(from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e + Math.sin(e * Math.PI) * 0.15, from[2] + (to[2] - from[2]) * e);
+        wins.forEach((w) => w.material.emissive.set("#a07020").lerp(new THREE.Color("#ffb040"), e * 0.6));
+        flakes.forEach((f, i) => { const k = (idle * 0.12 + hash(i, 1, 2)) % 1; f.position.set(-4 + hash(i, 3, 4) * 8 + Math.sin(idle + i) * 0.1, 3.5 - k * 3.6, -3 + hash(i, 5, 6) * 6); });
+        lamp.material.emissiveIntensity = 1;
+      },
+    };
   };
 })(typeof window !== "undefined" ? window : globalThis);

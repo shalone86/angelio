@@ -1,22 +1,20 @@
-# Brought into the Lesson Studio on Dec 12, 2026 (three/README.md). The notes below are from the sample, when it
-# lived in claude-experiments/projects/threejs-lessons.
-# A three.js lesson in the Advent sample's format (../lesson.yml), plus `sources:` and per-section `cites:` for the
-# parents' Sources view. SAMPLE: the script and question wording are placeholders (Claude's), the voice is beeps until
-# the computer voice is made, the people are grey stand-ins for his <body>-poses.vox files, and the pictures are
-# "your picture" cards.
+# What Is Philip's Fast? A 3D click-along (three/README.md) for the Nativity Fast. Brought into the studio Dec 12, 2026;
+# upgraded Dec 15 to the series' way: his own characters, the prayer corner as home base, and three cut-aways: a
+# Byzantine church, a family's simple supper, and giving bread to a man in need. No intro or outro; computer voice
+# until he records. In Watch & Sing kids play it there (`lesson3d`).
 title: What Is Philip's Fast?
 slug: what-is-philips-fast
 status: draft
 course: celebrate-3d
 number: 2
 watch_id: what-is-philips-fast-3d             # its own place in Watch & Sing; `replaces: what-is-philips-fast` would put it over the old video
-kits: [philips-fast]
-kicker: A Catechism lesson for the Nativity Fast
+kits: [philips-fast, east, believe]   # the wreath and the giving street; the Byzantine church; the family's supper
+kicker: How We Celebrate · Philip's Fast
 voice: { tts: kokoro, speaker: am_michael }
 
 images:
-  nativity: { file: images/nativity.jpg, credit: Your picture }
-  philip: { file: images/philip.jpg, credit: Your picture }
+  nativity: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
+  philip: { file: images/philip.jpg, credit: "Apostle Philip, icon (10th century), Saint Catherine's Monastery, Sinai. Wikimedia Commons" }
 
 # Where every quotation comes from. kind: catechism, church (an official Church page), article (a Catholic or Orthodox
 # writer, for customs only). file: a copy kept on his Mac (Christ – Our Pascha, made with pdftotext).
@@ -45,15 +43,36 @@ sources:
 stage:
   set: prayer-corner
   cast:
-    dad: { body: man-beard, mark: lectern-side, standin: true }
-    kid: { body: child, mark: rug, standin: true }
-    s1:  { body: child-girl, mark: class-a, pose: sit, hidden: true, standin: true }
-    s2:  { body: child, mark: class-b, pose: sit, hidden: true, standin: true }
+    dad: { body: man-beard, figure: man-beard-idle, mark: lectern-side, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    kid: { body: child, figure: child-idle, mark: rug, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c0262d", shoes: "#3a2a20" } }
+    s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
+    s2:  { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
   props:
     wreath: { kit: fast-wreath, mark: table, start: empty, candles: 6 }   # candles: 7 if the family uses seven
     star:   { kit: night-star, mark: window, hidden: true }
     icon:   { kit: picture-frame, mark: icon, image: nativity }
     board:  { kit: chalkboard, mark: board, title: "Philip's Fast" }
+  away:
+    church:
+      set: byzantine-church
+      cast:
+        priest:   { body: man-beard, figure: east-priest-phelonion-idle, mark: priest, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        kid-ch:   { body: child, figure: child-idle, mark: kid-pray, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c0262d", shoes: "#3a2a20" } }
+        mom-ch:   { body: woman, figure: woman-idle, mark: mom-pray, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-ch:   { body: man-beard, figure: man-beard-idle, mark: dad-pray, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    supper:
+      set: family
+      cast:
+        dad-home: { body: man-beard, figure: man-beard-idle, mark: dad, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+        mom-home: { body: woman, figure: woman-idle, mark: mom, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        kid-home: { body: child, figure: child-idle, mark: kid, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c0262d", shoes: "#3a2a20" } }
+        sis-home: { body: child-girl, figure: child-girl-idle, mark: sis, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0b632", shoes: "#3a2a20" } }
+    street:
+      set: giving
+      cast:
+        man:      { body: man, figure: old-man-idle, mark: man, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#c89060" } }
+        kid-out:  { body: child, figure: child-idle, mark: kid, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c0262d", shoes: "#3a2a20" } }
+        mom-out:  { body: woman, figure: woman-idle, mark: mom, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
 
 sections:
   - id: title
@@ -62,12 +81,6 @@ sections:
       - { at: 0, camera: wide, card: title }
 
   # His intro: he writes the start (before this last sentence) on the Script tab and records it.
-  - id: intro
-    say: I'm your host Shalone Cason, and let's begin in the name of the Father and of the Son and of the Holy Spirit.
-    cues:
-      - { at: 0, camera: dad, card: none, dad: wave }
-      - { at: end, dad: stand }
-
   - id: lead
     say: Christmas is coming! In the East, Byzantine Catholics get ready with a fast. Their catechism says why.
     cites:
@@ -75,7 +88,8 @@ sections:
       - { source: ccc-1203, cite: "CCC 1203", text: "and the Byzantine, Alexandrian or Coptic, Syriac, Armenian, Maronite and Chaldean rites", checked: "vatican.va, Dec 7" }
     cues:
       - { at: 0, camera: dad, card: none }
-      - { at: catechism, dad: point }
+      - { at: In the East, go: church, camera: wide, light: church.candles }
+      - { at: catechism, camera: icons }
 
   - id: quote
     say: During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ.
@@ -83,7 +97,7 @@ sections:
     cites:
       - { source: cop, cite: "Christ – Our Pascha 175", text: "During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ", checked: "no: needs the Mac check" }
     cues:
-      - { at: 0, camera: lectern, card: quote, dad: stand }
+      - { at: 0, camera: stand, card: quote }
       - { at: end, card: none }
 
   - id: name
@@ -94,7 +108,7 @@ sections:
       - { source: osv, cite: "Our Sunday Visitor", text: "the feast of St. Philip on the Byzantine calendar, Nov. 14", checked: "web reader, Dec 7" }
       - { source: ugcc-fast, cite: "UGCC", text: "The Nativity Fast is a period that begins on November 15 and lasts until December 24.", checked: "web reader, Dec 7" }
     cues:
-      - { at: 0, camera: wide }
+      - { at: 0, go: home, camera: wide }
       - { at: Saint Philip, card: { image: philip, caption: Saint Philip the Apostle } }
       - { at: very next day, card: none }
 
@@ -193,10 +207,10 @@ sections:
       - { source: ugcc-fast, cite: "UGCC", text: "Children under 14 and adults over 60", checked: "web reader, Dec 7", note: "are among those excused from the fasting rules" }
     cues:
       - { at: 0, camera: wide, kid: stand }
-      - { at: pray more, kid: kneel }
-      - { at: simpler food, kid: stand }
-      - { at: give to people, kid: reach }
-      - { at: The Catechism, dad: point, kid: stand }
+      - { at: pray more, camera: icon, kid: kneel }
+      - { at: simpler food, go: supper, camera: wide }
+      - { at: give to people, go: street, camera: wide }
+      - { at: The Catechism, camera: close, light: give.bread }
 
   # 4. teach: the child is the teacher
   - id: teach
@@ -216,7 +230,7 @@ sections:
     cites:
       - { source: ccc-1434, cite: "CCC 1434", text: "Scripture and the Fathers insist above all on three forms, fasting, prayer, and almsgiving,", checked: "vatican.va, Dec 7" }
     cues:
-      - { at: 0, camera: class, show: [s1, s2], kid: { walk: board-side }, dad: stand }
+      - { at: 0, go: home, camera: class, show: [s1, s2], kid: { walk: board-side }, dad: stand }
       - { at: Which sentence, camera: board }
 
   - id: taught
@@ -234,12 +248,6 @@ sections:
     say: Great remembering! Keep praying, fasting and giving, and get ready for Christmas. See you next week!
     cues:
       - { at: 0, camera: end, dad: wave }
-
-  # His outro: he writes the start (before this last sentence) on the Script tab and records it.
-  - id: outro
-    say: Thanks for learning with us. I've been your host Shalone, and until next time, stay holy, my friends.
-    cues:
-      - { at: 0, camera: end }
 
 # For parents, beside the quotes: what isn't in either catechism, and where families differ.
 notes:

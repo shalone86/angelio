@@ -19,7 +19,7 @@ const ASSETS = [
   "js/song3d/data.js", "js/song3d/player.js", "js/song3d/stage.js", "js/song3d/vox-mesh.js", "vendor/three-r128.min.js",
   // 3D click-along lessons (lesson3d.html; the engine is the workshop's, copied by tools/lesson3d-sync.mjs)
   "lesson3d.html", "js/lesson3d/core.js", "js/lesson3d/player.js",
-  "js/lesson3d/kits/advent.js", "js/lesson3d/kits/believe.js", "js/lesson3d/kits/christmas.js", "js/lesson3d/kits/epiphany.js", "js/lesson3d/kits/jesse-tree.js",
+  "js/lesson3d/kits/advent.js", "js/lesson3d/kits/believe.js", "js/lesson3d/kits/christmas.js", "js/lesson3d/kits/east.js", "js/lesson3d/kits/epiphany.js", "js/lesson3d/kits/jesse-tree.js",
   "js/lesson3d/kits/philips-fast.js", "js/lesson3d/kits/theophany.js",
   "js/kit/sw-offline.js",
 ];
