@@ -8,6 +8,7 @@ import { randomLook, recolor } from "./looks.js";
 import { ANIMALS, VISITORS } from "./visitors.js";
 import { variantsOf, buildAnimalGroup, VOX_SCALE } from "./animals.js";
 import { stepAgents } from "./steer.js";
+import { createWalker, tagWalk, showWalk } from "./kit/walk.js";
 
 const ART = /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
 
@@ -176,6 +177,8 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
       im.visible = f === 0; g.add(im); return im;
     });
     g.userData.fps = m.fps;
+    g.userData.walkModel = /-walk/.test(name); // walks by the distance travelled (kit/walk.js), not by its fps
+    tagWalk(g, name, all);
     return g;
   };
   const standIn = (hex) => { const g = new THREE.Group(); block(3, 5, 2, 0, 0, 0, mat(hex), g); block(2.4, 2.4, 2.2, 0, 5, 0, mat("#e9c4a0"), g); g.userData.frames = []; return g; };
@@ -206,7 +209,8 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
     for (const k of Object.keys(poses)) if (!a.poses[k]) { const st = fallback ? fallback() : standIn(hex); st.visible = false; a.poses[k] = st; a.g.add(st); }
     a.g.scale.setScalar(scale); a.agent.r = 1.3 * scale;
     a.pose = (k) => { for (const [n, m] of Object.entries(a.poses)) m.visible = n === k; a.now = k; };
-    a.place = (x, z, pose, turn = 0) => { a.g.position.set(x, 0, z); a.g.rotation.y = turn; a.pose(pose); a.agent.x = x; a.agent.z = z; a.agent.goal = null; a.nav = null; };
+    a.walker = createWalker();
+    a.place = (x, z, pose, turn = 0) => { a.walker.x = null; a.g.position.set(x, 0, z); a.g.rotation.y = turn; a.pose(pose); a.agent.x = x; a.agent.z = z; a.agent.goal = null; a.nav = null; };
     /** Walk to x, z (around whoever is in the way: steer.js); resolves on arrival. */
     a.goTo = (x, z, speed = 14, pose = "walk", end = "idle") => new Promise((done) => {
       a.pose(pose); a.nav = { end, done }; Object.assign(a.agent, { goal: { x, z }, speed, bestDist: null, stuckT: 0, ghost: 0 });
@@ -364,7 +368,9 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
         a.g.rotation.z = -a.nudge.dir * Math.sin(u * Math.PI) * 0.28;
         if (u >= 1) { a.g.position.y = 0; a.g.rotation.z = 0; a.nudge = null; }
       }
-      const pm = a.poses[a.now]; if (pm) animate(pm, time);
+      const pm = a.poses[a.now];
+      const dist = a.walker.advance(a.g.position.x, a.g.position.z, a.g.scale.x * (pm?.scale.x ?? 1)); // how far this one has walked, in its model's own units
+      if (pm) { if (pm.userData.walkModel) showWalk(pm, a.now === "walk" ? dist : 0, () => animate(pm, time)); else animate(pm, time); } // feet follow the ground, not a clock
       for (const c of a.g.children) if (c.userData.glow) { const k = 8 + 2 * Math.sin(time * 6); c.scale.set(k, k, 1); }
     }
     // automatic door: opens by itself whenever someone is walking through the gate
