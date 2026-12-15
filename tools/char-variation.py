@@ -2,7 +2,7 @@
 """Make a character variation from his originals: copy one of his .vox files (keeping his palette, materials, camera and
 animation) and swap only the voxels. Rules: docs/character-rules.md.
 
-  python3 tools/char-variation.py old-man-idle    → docs/wip/characters/old-man-idle.vox
+  python3 tools/char-variation.py old-man-idle    → hub/public/studio/variations/old-man-idle.vox (his Drawings checklist offers them)
   python3 tools/char-variation.py                 → all of them
 """
 import struct, sys, os
@@ -131,7 +131,7 @@ def monk(ROBE, HOOD, CORD, BEARD=False):
 # ---- Hats: drawn once on his man's head (frame 1: crown on z7 at x2–5, head x1–5, face on y2) and put on any of his
 # characters by put_hat, which follows the head (kids are 1 lower, the head drops on idle frame 2, priests sit 1 to
 # the side). A hat voxel replaces whatever is in its place. A "cap" hat replaces the crown of hair (his Eastern priest's
-# cap does that), so no hair pokes out beside it. Each hat is also written alone to docs/wip/hats/ for his checklist.
+# cap does that), so no hair pokes out beside it. Each hat is also written alone to hub/public/studio/variations/hats/ for his checklist.
 BLACK, GOLD, WHITE, RED, PURPLE = "#151518", "#e0b84a", "#f2efe4", "#c0262d", "#6b2a7a"
 
 
@@ -186,6 +186,10 @@ def halo_ring():  # the other kind: a flat gold ring floating just above the hea
     return [(x, y, 9, "#ffd75e") for x in range(1, 6) for y in range(2, 6) if x in (1, 5) or y in (2, 5)]
 
 
+def turban():  # a priest of the Temple: a white linen turban, 2 high, with a blue cord
+    return box(1, 5, 2, 5, 7, 8, "#f4f1e8") + [(x, 2, 7, "#2f5fae") for x in range(1, 6)]
+
+
 HATS = {  # name: (voxels, replaces the crown of hair)
     "skufia": (skullcap("#000011"), True),  # his own cap color
     "klobuk": (klobuk(), True),
@@ -200,6 +204,7 @@ HATS = {  # name: (voxels, replaces the crown of hair)
     "halo": (halo(), False),
     "halo-ring": (halo_ring(), False),
     "triregnum": (triregnum(), True),
+    "turban": (turban(), True),
     "crown-red": (crown("#a3121c"), True),
     "crown-blue": (crown("#1f4a9a"), True),
     "crown-green": (crown("#1d7a3e"), True),
@@ -387,6 +392,82 @@ def holding_baby(maker, sleeve):
     return head_b, kids, pal, out
 
 
+# ---- Advent
+GRAY = ("#aaaaaa", "#777777")  # his grandparents' painted gray hair
+
+
+def robe_with(heads, rows, belt, beard=None, chest={}):
+    """The robe body (his woman's dress) under any of his heads (frames of a character, matched by the head drop).
+    beard: a color for his bearded man's 3 beard voxels under the chin."""
+    head_b, kids, pal, woman = read("woman-idle")
+    drop = lambda f: 7 - max(z for _, _, z, _ in f)
+    out = []
+    for w in woman:
+        dz = drop(w)
+        top = 4 - dz
+        h = next(f for f in heads if drop(f) == dz)
+        v = {(x, y, z): (rows[z] if c in (DRESS, SHOES) else belt if c == BELT else c)
+             for x, y, z, c in w if z < top and c not in (HAIR, INSIDE)}
+        v.update({(x, y, z): c for x, y, z, c in h if z >= top and c != INSIDE})
+        if beard: v.update({(x, 2, top - 1): beard for x in (2, 3, 4)})
+        v.update({k: c for k, c in chest.items() if k[2] < top})
+        out.append([(*k, c) for k, c in v.items()])
+    return head_b, kids, pal, out
+
+
+def holding(frames, things):
+    """Add a held thing (voxels that stay put: the body doesn't move on idle)."""
+    return [f + [t for t in things if t[:3] not in {v[:3] for v in f}] for f in frames]
+
+
+SCROLL = [(x, 2, 1, "#efe3c2") for x in (2, 3, 4)] + [(1, 2, 1, "#7a5230"), (5, 2, 1, "#7a5230")]  # held in both hands
+
+
+def isaiah_idle():
+    """The prophet: his old man with a gray beard, a long robe (deep blue tunic, red mantle), holding a scroll."""
+    h, k, p, f = robe_with(old_man_idle()[3], ["#2a3f7a", "#2a3f7a", "#9a2a2a", "#9a2a2a"], "#5a3b26", beard="#aaaaaa")
+    return h, k, p, holding(f, SCROLL)
+
+
+def zechariah_idle():
+    """The priest of the Temple: his old man with a gray beard, white linen robe, a blue, purple and red sash, turban."""
+    h, k, p, f = robe_with(old_man_idle()[3], ["#f4f1e8"] * 4, "#6b2a7a", beard="#aaaaaa")
+    f = [[(x, y, z, "#2f5fae" if (c == "#6b2a7a" and x == 2) else RED if (c == "#6b2a7a" and x == 4) else c) for x, y, z, c in fr] for fr in f]
+    return h, k, p, put_hat(f, "turban")
+
+
+def elizabeth_idle():
+    """His grandmother: her gray hair under a cream veil, a plum dress."""
+    head_b, kids, pal, gm = read("grandmother-idle")
+    recolor = lambda c: "#e6d8b5" if c in GRAY or c == HAIR else "#6e3f63" if c in (DRESS, SHOES) else "#4a2a42" if c == BELT else c
+    return head_b, kids, pal, [[(x, y, z, recolor(c)) for x, y, z, c in f if c != INSIDE] for f in gm]
+
+
+def john_baptist_idle():
+    """His bearded man in camel hair (his shirt), a leather belt, sandals, and a reed cross by his right hand."""
+    head_b, kids, pal, man = read("man-beard-idle")
+    out = []
+    for f in man:
+        v = []
+        for x, y, z, c in f:
+            if c == INSIDE: continue
+            if c == "#ffcc99": c = "#5a3b26" if z == 1 and y == 3 and 2 <= x <= 4 else "#a07a48"
+            if c == "#ffcccc": c = "#6b4a2b"
+            v.append((x, y, z, c))
+        out.append(v)
+    reed = [(6, 3, z, "#8a6a3a") for z in range(0, 8)] + [(6, 2, 6, "#8a6a3a"), (6, 4, 6, "#8a6a3a")]
+    return head_b, kids, pal, holding(out, reed)
+
+
+LILY = [(7, 3, z, "#3f7a3a") for z in range(1, 5)] + [(7, 3, 5, "#fbf8ee"), (7, 2, 5, "#fbf8ee"), (8, 3, 5, "#fbf8ee"), (7, 3, 6, "#fbf8ee"), (7, 2, 6, GOLD)]
+
+
+def gabriel_idle():
+    """The archangel: the angel with the halo behind, holding a white lily."""
+    h, k, p, f = angel_idle()
+    return h, k, p, holding(put_hat(f, "halo"), LILY)
+
+
 WING, WING_EDGE = "#fbf8ee", "#e6d39a"
 
 
@@ -413,7 +494,12 @@ MAKERS = {"old-man-idle": old_man_idle,
           "monk-orthodox-klobuk-idle": lambda: with_hat(lambda: monk(*MONKS["monk-orthodox-idle"]), "klobuk"),
           "mary-idle": mary_idle, "shepherd-idle": shepherd_idle,
           "magi-old-idle": lambda: with_hat(old_man_idle, "crown-red"),
-          "joseph-idle": joseph_idle, "baby-idle": baby_idle, "baby-lying-idle": baby_lying_idle, "angel-idle": angel_idle,
+          # for games that recolor habits themselves (Monastery Porter): his marker colors kept, only the coif fixed white
+          "nun-marker-idle": lambda: nun("#eeeeee", HAIR, DRESS, BELT),
+          "monk-marker-idle": lambda: monk(DRESS, DRESS, BELT),
+          "joseph-idle": joseph_idle, "isaiah-idle": isaiah_idle, "zechariah-idle": zechariah_idle,
+          "elizabeth-idle": elizabeth_idle, "john-baptist-idle": john_baptist_idle, "gabriel-idle": gabriel_idle,
+          "angel-halo-idle": lambda: with_hat(angel_idle, "halo"), "baby-idle": baby_idle, "baby-lying-idle": baby_lying_idle, "angel-idle": angel_idle,
           "pope-triregnum-idle": lambda: with_hat(lambda: recolor_top("priest-mass-idle", pallium), "triregnum"),
           "magi-bearded-idle": lambda: with_hat(lambda: monk_free("man-beard-idle"), "crown-blue"),
           "magi-young-idle": lambda: with_hat(lambda: monk_free("man-idle"), "crown-green"),
@@ -433,11 +519,11 @@ MAKERS = {"old-man-idle": old_man_idle,
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
-        path = os.path.join(ROOT, "docs", "wip", "characters", name + ".vox")
+        path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")
         write(path, *MAKERS[name]())
         print(path)
     if not sys.argv[1:]:
         for hat in HATS:
-            path = os.path.join(ROOT, "docs", "wip", "hats", hat + ".vox")
+            path = os.path.join(ROOT, "hub", "public", "studio", "variations", "hats", hat + ".vox")
             write(path, *hat_alone(hat))
             print(path)

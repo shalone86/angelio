@@ -50,6 +50,11 @@ function gamePieces(it) {
       note: TOWERS[kind] ? `The game builds this tower to fit each screen; this one is ${m.size.join(" × ")}, as on a phone, with three bells' arches. No people or bells in it.`
         : `The game makes this ${m.size.join(" × ")} prop until you upload yours.` }];
   }
+  if (what === "variation" && kind) { // a variation of his own characters (tools/char-variation.py, docs/character-rules.md)
+    return [{ make: async () => { const r = await fetch(`/studio/variations/${kind}.vox`); if (!r.ok) throw new Error("it isn't there"); return new Uint8Array(await r.arrayBuffer()); },
+      file: `${it.slug}.vox`, label: "Download my variation (.vox)",
+      note: "Made from your own characters by your rules. Change anything in MagicaVoxel, then upload it here: once uploaded, it's yours." }];
+  }
   if (!kind) return GAME_PIECES[it.download] ? [GAME_PIECES[it.download]] : [];
   let list = what === "animal" ? ANIMAL_VARIANTS.filter((a) => a.kind === kind) : what === "critter" ? GARDEN_CRITTERS.filter((c) => c.species === kind) : [];
   const one = /^[a-z]+-([a-z])$/.exec(it.slug)?.[1]; // an item named for one look (goose-b) hands out only that look
@@ -348,7 +353,7 @@ function renderDetail() {
     ]),
     ...pieces.map((pc) => h("div", { class: "cl-more" }, [
       pieces.length > 1 && !v && !art.drawings[it.slug] ? h("button", { class: "btn small", type: "button", text: `👁 ${pc.letter}`, "aria-label": `Preview ${pc.name}`, onclick: () => showPiece(pc) }) : null,
-      h("button", { class: "btn", type: "button", text: pc.label, onclick: () => { try { download(pc.make(), pc.file); } catch (e) { alert("Couldn't make it: " + e.message); } } }),
+      h("button", { class: "btn", type: "button", text: pc.label, onclick: async () => { try { download(await pc.make(), pc.file); } catch (e) { alert("Couldn't make it: " + e.message); } } }),
     ])),
     v && v.frames > 1 ? speedControl(it.slug, v, (n) => { currentFps = n; }) : null,
     signRef?.section ?? null,

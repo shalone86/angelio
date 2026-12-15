@@ -62,7 +62,7 @@ z=4 chin    ..HHH...   y=4      back of the head narrows
 Each hat is drawn once on his man's head and snaps onto any of his characters: it follows the head, found by the eyes (kids are 1 lower,
 the head drops on idle frame 2, his priests sit 1 to the side). A "cap" hat replaces the crown of hair, the way his
 Eastern priest's cap does (the skufia IS his cap: putting it on his priest changes nothing). Tall hats make the file
-taller than 8. Each hat is also saved alone in `docs/wip/hats/` (for his checklist).
+taller than 8. Each hat is also saved alone in `hub/public/studio/variations/hats/` (for his checklist).
 
 | Hat | For |
 |---|---|
@@ -83,14 +83,14 @@ In code: `put_hat(frames, "skufia")` in `tools/char-variation.py`; `python3 tool
 `grandfather-idle` is him praying, so the standing old man is new: the man's body (`man-idle`, arms down) with the
 grandfather's balding gray head, the head dropping one voxel in frame 2 like the man's. Made by `tools/char-variation.py`,
 which copies his own file (palette, materials, camera, animation) and swaps only the voxels.
-File: `docs/wip/characters/old-man-idle.vox`.
+File: `hub/public/studio/variations/old-man-idle.vox`.
 
 ![The man, the grandfather, and the new old man, front, side, back and top](img/old-man-idle.png)
 
 ## Nuns (idle): 4 color sets of his woman
 
 The hair right around the face becomes the coif, the rest of the hair the veil, the dress the habit, the belt the cord.
-Skin and eyes stay his markers. Files in `docs/wip/characters/`:
+Skin and eyes stay his markers. Files in `hub/public/studio/variations/`:
 
 | File | Coif | Veil | Habit | Like |
 |---|---|---|---|---|
@@ -126,6 +126,26 @@ frames are matched by the head drop, not by position.
 | `angel-idle` | his woman in white with a gold sash and two wings behind the shoulders (shifted 1 right) |
 | `mary-holding-baby-idle`, `joseph-holding-baby-idle` | double size (16³: every voxel 2 × 2 × 2, his style unchanged) holding the normal-size baby across both arms |
 | `magi-old/bearded/young-idle`, `mary-idle`, `shepherd-idle` | see Hats above |
+
+## Advent
+
+| File | What |
+|---|---|
+| `gabriel-idle` | the angel with the halo behind, holding a white lily |
+| `isaiah-idle` | his old man, gray beard, blue tunic and red mantle, holding a scroll |
+| `zechariah-idle` | his old man, gray beard, white linen robe, blue/purple/red sash, white turban (a cap hat) |
+| `elizabeth-idle` | his grandmother: cream veil over her gray hair, plum dress |
+| `john-baptist-idle` | his bearded man in camel hair (his shirt), leather belt, sandals, a reed cross |
+
+## On his Drawings checklist
+
+Every file is in `hub/public/studio/variations/` and on the Drawings page: the tabs "Characters: variations (to
+approve)" and "Characters: hats", each with "Download my variation (.vox)". They're also offered on the slots games
+already want (never used until he uploads one there):
+- Jesse Tree story people (18 slots: Isaiah, Zechariah, Gabriel, Mary, Elizabeth, Joseph, Magi, Nativity).
+- Voxel Diorama Christmas people (Mary, Joseph, Baby Jesus, shepherd, angel, wise man).
+- Monastery Porter's monk and nun (marker-color versions: `monk-marker-idle`, `nun-marker-idle`, so the game recolors
+  the habits) and bishop; Watch & Sing's Pope.
 
 ## Clergy clothes
 

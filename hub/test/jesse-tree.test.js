@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ORNAMENTS, ORNAMENT_IDS, STORY, jesseDay, cleanSave, waiting, openNext, hang, statusLine } from "../public/js/jesse-tree.js";
@@ -131,7 +132,8 @@ test("a story scene for every day: its pieces are good models, people only as sp
   assert.equal(castSlug("creation", "x"), "jesse-cast-01-x");
   assert.equal(castSlug("nativity", "mary"), "jesse-cast-28-mary");
   const group = CHECKLISTS.find((l) => l.id === "jesse-cast");
-  assert.equal(group.items, CAST_ITEMS);
+  assert.deepEqual(group.items.map((i) => i.slug), CAST_ITEMS.map((i) => i.slug)); // same people (some offer his variations)
+  for (const i of group.items.filter((x) => x.download)) assert.ok(existsSync(new URL(`../public/studio/variations/${i.download.slice(10)}.vox`, import.meta.url)), i.download);
   assert.equal(CAST_ITEMS.length, ORNAMENT_IDS.reduce((n, id) => n + SCENES[id].cast.length, 0));
   assert.equal(new Set(CAST_ITEMS.map((i) => i.slug)).size, CAST_ITEMS.length);
 });

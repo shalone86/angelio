@@ -244,3 +244,10 @@ test("Monastery Porter's animals: every kind the game has is on the list, standi
   const crit = CHECKLISTS.find((l) => l.id === "garden-givers-critters").items;
   assert.ok(crit.every((i) => /^critter:/.test(i.download)));
 });
+
+test("every checklist download of a character variation has its file (tools/char-variation.py makes them)", async () => {
+  const { existsSync } = await import("node:fs");
+  const vars = CHECKLISTS.flatMap((l) => l.items).filter((i) => String(i.download ?? "").startsWith("variation:"));
+  assert.ok(vars.length > 40);
+  for (const i of vars) assert.ok(existsSync(new URL(`../public/studio/variations/${i.download.slice(10)}.vox`, import.meta.url)), i.download);
+});
