@@ -75,6 +75,8 @@
         "blessing-table": { pos: [-0.95, 0, -1.2] }, "blessing-top": { pos: [-0.95, 0.726, -1.2], face: 0.3 },
         "priest-blessing": { pos: [-1.05, 0, -1.75], face: 0.2 },
       },
+      solids: [[1.65, -1.9, 0.7, 0.45, 0.85], [0, -2.9, 7.6, 0.25, 3.0]],
+      solidNames: ["the candle stand", "the icon screen"],
       shots: {
         wide: { pos: [0.4, 1.7, 4.4], look: [0, 1.4, -2.6] },
         icons: { pos: [0.2, 1.5, 0.9], look: [0, 1.6, -2.9] },

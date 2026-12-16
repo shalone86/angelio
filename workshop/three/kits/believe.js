@@ -564,11 +564,13 @@
     let love = 0;
     return {
       marks: {
-        dad: { pos: [-0.55, 0, -1.4], face: 0.2 },
-        mom: { pos: [0.55, 0, -1.4], face: -0.2 },
-        kid: { pos: [-1.1, 0, -0.55], face: 1.4 },
-        sis: { pos: [1.1, 0, -0.55], face: -1.4 },
+        dad: { pos: [-0.55, 0, -1.55], face: 0.2 },
+        mom: { pos: [0.55, 0, -1.72], face: -0.2 },
+        kid: { pos: [-1.2, 0, -0.6], face: 1.4 },
+        sis: { pos: [1.38, 0, -0.6], face: -1.4 },
       },
+      solids: [[0, -0.7, 1.6, 0.9, 0.68]],
+      solidNames: ["the table"],
       shots: {
         wide: { pos: [0.2, 1.6, 2.8], look: [0, 0.8, -0.8] },
         close: { pos: [0.9, 1.5, 1.9], look: [0, 0.8, -0.9] },
