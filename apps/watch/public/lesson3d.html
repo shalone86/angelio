@@ -95,7 +95,7 @@ if (window.ResizeObserver && parent !== window) new ResizeObserver(() => {
 // Made by tools/lesson3d-sync.mjs from workshop/three/page.html: don't edit here. Loads the lesson file (?src=), then
 // three.js, the engine, the lesson's kits and the player, all from this app (so a saved trip plays it offline).
 (async () => {
-  const KITS = ["advent","believe","christmas-date","christmas","east","epiphany","jesse-tree","philips-fast","theophany"];
+  const KITS = ["advent","believe","christmas-date","christmas","east","epiphany","jesse-tree","latin","philips-fast","theophany"];
   const src = new URLSearchParams(location.search).get("src") || "";
   const fail = (m) => { const d = document.getElementById("err"); d.hidden = false; d.textContent = m; try { parent.postMessage({ three: "error", message: m }, location.origin); } catch (e) {} };
   if (!/^media\/[\w./-]+\.json$/.test(src) || src.includes("..")) return fail("This lesson can't be found.");
@@ -107,6 +107,7 @@ if (window.ResizeObserver && parent !== window) new ResizeObserver(() => {
   try {
     await load("vendor/three-r128.min.js");
     await load("js/lesson3d/core.js");
+    await load("js/lesson3d/music.js");                   // the lesson's music (LessonMusic), under the voice
     for (const k of (b.kits || []).filter((k) => KITS.includes(k))) await load(`js/lesson3d/kits/${k}.js`);
     await load("js/lesson3d/player.js");
   } catch (e) { fail("This lesson couldn't load. Try again in a minute."); }

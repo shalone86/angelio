@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Watch & Sing's copy of the 3D lesson engine (Dec 2026). The workshop (workshop/three/) is the master: its core.js,
-// player.js and kits/*.js, and its page.html made into apps/watch/public/lesson3d.html, the page that plays a
+// music.js, player.js and kits/*.js, and its page.html made into apps/watch/public/lesson3d.html, the page that plays a
 // click-along lesson there (?src=media/….json, the file "Approve and send" uploads). Run after changing workshop/three/:
 //   node tools/lesson3d-sync.mjs        (then bump apps/watch/public/sw.js VERSION; npm test fails while they differ)
 import fs from "node:fs";
@@ -15,7 +15,7 @@ const OUT = path.join(ROOT, "apps/watch/public");
 export function lesson3dFiles() {
   const read = (f) => fs.readFileSync(path.join(SRC, f), "utf8");
   const kits = fs.readdirSync(path.join(SRC, "kits")).filter((f) => f.endsWith(".js")).sort();
-  const files = { "js/lesson3d/core.js": read("core.js"), "js/lesson3d/player.js": read("player.js") };
+  const files = { "js/lesson3d/core.js": read("core.js"), "js/lesson3d/music.js": read("music.js"), "js/lesson3d/player.js": read("player.js") };
   for (const k of kits) files[`js/lesson3d/kits/${k}`] = read(`kits/${k}`);
   files["lesson3d.html"] = page(read("page.html"), kits.map((k) => k.replace(/\.js$/, "")));
   return files;
@@ -39,6 +39,7 @@ function page(html, kits) {
   try {
     await load("vendor/three-r128.min.js");
     await load("js/lesson3d/core.js");
+    await load("js/lesson3d/music.js");                   // the lesson's music (LessonMusic), under the voice
     for (const k of (b.kits || []).filter((k) => KITS.includes(k))) await load(\`js/lesson3d/kits/\${k}.js\`);
     await load("js/lesson3d/player.js");
   } catch (e) { fail("This lesson couldn't load. Try again in a minute."); }

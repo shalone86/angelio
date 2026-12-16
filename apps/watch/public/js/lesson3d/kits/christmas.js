@@ -80,6 +80,10 @@
     };
     shell(solid, -33, 31, 0, 28, -37, 10, rockC, rock);
     const rockM = rock.mesh(THREE, V); rockM.scale.setScalar(1.2); scene.add(rockM);          // a roomier cave
+    // the rock's footprint up to head height, for the bump check: the edge columns only (inside is rock too, or hollow)
+    const rockFoot = [], R = V * 1.2, low = (x, z) => { for (let y = 0; y < 12; y++) if (solid(x, y, z)) return true; return false; };
+    for (let x = -33; x <= 31; x++) for (let z = -37; z <= 10; z++)
+      if (low(x, z) && (!low(x + 1, z) || !low(x - 1, z) || !low(x, z + 1) || !low(x, z - 1))) rockFoot.push([x * R, z * R, R, R, 1.4]);
     // a few boulders by the mouth
     for (const [x, z, s] of [[-2.35, 0.6, 0.28], [2.15, 0.7, 0.22], [-2.8, -0.15, 0.2], [2.65, 0.15, 0.3]]) {
       const b = new Vox(), n = Math.round(s / 0.05);
@@ -163,7 +167,7 @@
     return {
       marks: {
         manger: { pos: [0, 0, -0.85] },
-        baby: { pos: [-0.04, 0.5, -0.85], face: Math.PI / 2 },
+        baby: { pos: [-0.04, 0.4, -0.85], face: Math.PI / 2 },        // lying in the straw (his baby at size 0.55 fits the manger)
         "mary-side": { pos: [-0.98, 0, -0.55], face: 1.15 },                  // Mary and Joseph turned half to the front
         "joseph-side": { pos: [1.0, 0, -0.6], face: -1.15 },               // his baby (lying) in the manger's straw
         gifts: { pos: [0, 0, -0.85] },
@@ -172,13 +176,14 @@
         donkey: { pos: [0.6, 0, -1.85], face: -2.08 },
         mary: { pos: [-0.6, 0, -0.95], face: 1.5 },
         joseph: { pos: [0.9, 0, -1.25], face: -1.2 },
-        shepherd: { pos: [3.45, 0, -0.3], face: 0.35 },
-        "shepherd-visit": { pos: [1.5, 0, -0.05], face: -2.2 },
-        angel: { pos: [4.45, 0, -2.0], face: -0.55 },
-        glory: { pos: [4.45, 0, -2.15] },
+        shepherd: { pos: [3.75, 0, 0.25], face: 0.35 },          // out in the field, clear of the cave rock
+        "shepherd-path": { pos: [2.9, 0, 1.35], face: -2.0 },          // around the fire and the front of the rock, not through them
+        "shepherd-visit": { pos: [1.65, 0, 1.25], face: -2.4 },
+        angel: { pos: [4.6, 0, -2.6], face: -0.55 },
+        glory: { pos: [4.6, 0, -2.75] },
         wiseman: { pos: [-2.3, 0, 1.4], face: 2.4 },
-        "wiseman-visit": { pos: [-1.5, 0, -0.05], face: 2.2 },
-        fire: { pos: [3.1, 0, 0.75] },
+        "wiseman-visit": { pos: [-1.6, 0, 0.85], face: 2.5 },
+        fire: { pos: [4.15, 0, 1.2] },
         flock: { pos: [4.2, 0, -0.5], face: -0.4 },
         kid: { pos: [2.0, 0, 2.45], face: -2.6 },
         board: { pos: [4.3, 0, 1.2], face: -0.75 },
@@ -194,6 +199,8 @@
         "magi-1": { pos: [-3.4, 0, 2.0], face: 2.4 }, "magi-2": { pos: [-3.0, 0, 2.7], face: 2.4 }, "magi-3": { pos: [-2.5, 0, 3.3], face: 2.4 },
         "magi-1-visit": { pos: [-0.75, 0, -0.55], face: 1.75 }, "magi-2-visit": { pos: [-1.3, 0, 0.0], face: 2.0 }, "magi-3-visit": { pos: [-1.65, 0, 0.6], face: 2.2 },
       },
+      solids: rockFoot,
+      solidNames: rockFoot.map(() => "the cave rock"),
       shots: {
         wide: { pos: [1.2, 2.6, 8.0], look: [0.7, 1.15, -0.9] },
         cave: { pos: [0.1, 1.7, 5.1], look: [0.0, 1.0, -0.9] },
@@ -204,9 +211,10 @@
         "gifts-close": { pos: [-0.15, 1.4, 1.55], look: [-0.15, 0.15, -0.1] },     // the magi's gifts before the manger
         "magi-road": { pos: [1.0, 2.0, 7.8], look: [-1.8, 0.8, 1.2] },          // the magi on their way in, under the star               // the holy family with room for visitors     // Mary, Joseph and the baby, from in front
         "manger-close": { pos: [0.05, 1.0, 0.1], look: [0.0, 0.5, -0.9] },
+        baby: { pos: [0.0, 1.6, -0.05], look: [-0.04, 0.42, -0.85] },        // looking down at the Child in the straw
         animals: { pos: [0.0, 1.45, 0.6], look: [0.0, 0.45, -1.75] },
         field: { pos: [2.6, 1.5, 3.6], look: [3.9, 1.0, -0.8] },
-        angel: { pos: [3.7, 1.35, 2.7], look: [4.45, 1.4, -2.0] },
+        angel: { pos: [3.2, 2.0, 3.4], look: [4.6, 1.3, -2.6] },
         gifts: { pos: [0.1, 1.9, 5.6], look: [0.05, 1.75, -0.5] },
         star: { pos: [0.1, 1.7, 5.6], look: [0.1, 2.4, 0.9] },
         class: { pos: [0.3, 2.1, 5.7], look: [3.7, 0.95, 1.8] },
@@ -265,9 +273,9 @@
   // men's treasure (gold in a chest, frankincense, myrrh), the shepherds' wonder (a glowing heart). Each is placed by
   // the build question (`start: empty`); the star is its own prop.
   PROPS["nativity-gifts"] = function (THREE, { glow, Vox, tint }) {
-    const group = new THREE.Group(), places = {}, spots = {}, hits = {}, bobs = [];
+    const group = new THREE.Group(), places = {}, spots = {}, hits = {}, bobs = [], pieces = [];
     function piece(key, x, y, z, make, float) {
-      const g = new THREE.Group(); make(g); g.position.set(x, y, z); group.add(g);
+      const g = new THREE.Group(); make(g); g.position.set(x, y, z); group.add(g); pieces.push(g);
       const spot = new THREE.Object3D(); spot.position.set(x, y + (float ? 0 : 0.2), z); group.add(spot); spots[key] = spot;
       const S = 1.7;
       places[key] = { set(k) { g.visible = k > 0.001; const e = smooth(k); g.scale.setScalar(S * (0.4 + 0.6 * e + Math.sin(clamp((k - 0.5) / 0.5) * Math.PI) * 0.12)); if (!float) g.position.y = y + (1 - e) * 0.25; } };
@@ -284,7 +292,7 @@
       const h = glow("#ffe08a", 0.55); g.add(h);
     }, true);
     // the treasure: a small chest of gold, a censer of frankincense, a jar of myrrh
-    piece("treasure", -0.45, 0, 0.55, (g) => {
+    piece("treasure", -0.15, 0, 0.95, (g) => {
       const c = new Vox(), wood = tint("#6a3f22", 0.05), gold = (x, y, z) => (hash(x, y, z) < 0.5 ? "#e8b923" : "#ffd35c");
       c.box(-4, 0, -3, 4, 4, 3, wood); c.box(-4, 2, -3, 4, 2, 3, "#c9a24a");
       c.box(-3, 5, -2, 3, 6, 2, gold); c.set(-1, 7, 0, "#fff1a8"); c.set(1, 7, -1, "#ffd35c");    // gold heaped up
@@ -294,7 +302,7 @@
       const h = glow("#ffd35c", 0.4); h.position.y = 0.18; g.add(h);
     }, false);
     // the wonder: a glowing heart
-    piece("wonder", 0.5, 1.12, 0.45, (g) => {
+    piece("wonder", 0.3, 1.12, 0.7, (g) => {
       const hv = new Vox();
       const H = ["..XX.XX..", ".XXXXXXX.", "XXXXXXXXX", "XXXXXXXXX", ".XXXXXXX.", "..XXXXX..", "...XXX...", "....X...."];
       H.forEach((row, j) => [...row].forEach((ch, i) => { if (ch === "X") hv.set(i - 4, 7 - j, 0, j < 2 && i > 1 && i < 4 ? "#ffb3c7" : "#e8456b"); }));
@@ -306,7 +314,7 @@
       hit.position.copy(spots[k].position); group.add(hit); hits[k] = hit;
     }
     return {
-      group, places, spots, hits,
+      group, places, spots, hits, pieces,                 // each gift is checked for bumping on its own
       tick(t, idle) { for (const b of bobs) { b.g.position.y = b.y + Math.sin(idle * 1.6 + b.ph) * 0.03; b.g.rotation.y = Math.sin(idle * 0.7 + b.ph) * 0.35; } },
     };
   };
@@ -370,17 +378,20 @@
       m.position.set(x, y, z); m.castShadow = cast ?? true; m.receiveShadow = true; scene.add(m); return m;
     };
     for (let i = 0; i < 18; i++) box(0.3, 0.04, 5, ["#a8743f", "#b07c46", "#9a6a38"][i % 3], -2.6 + i * 0.31, -0.02, 0, { cast: false });
-    box(5.6, 3, 0.12, "#e8cfa0", 0, 1.5, -2.2); box(0.12, 3, 4.6, "#dcc294", -2.75, 1.5, 0);
+    // the back wall, with an opening for the window (x 0.825 to 1.775, y 1.225 to 2.175)
+    const wall = "#e8cfa0";
+    box(3.625, 3, 0.12, wall, -0.9875, 1.5, -2.2); box(1.025, 3, 0.12, wall, 2.2875, 1.5, -2.2);
+    box(0.95, 1.225, 0.12, wall, 1.3, 0.6125, -2.2); box(0.95, 0.825, 0.12, wall, 1.3, 2.5875, -2.2);
+    box(0.12, 3, 4.6, "#dcc294", -2.75, 1.5, 0);
     box(5.6, 0.12, 0.14, "#8a5a32", 0, 0.12, -2.13, { cast: false });
-    // the window: night sky and the first star
-    box(0.95, 0.95, 0.04, "#141c46", 1.3, 1.7, -2.13, { cast: false, emissive: new THREE.Color("#0c1234") });
+    // the window: the same world outside as every room's (core outside(): hills, trees, night sky), and the first star
+    root.LessonCore.outside(THREE, scene, { x: 1.3, z: -2.3, day: 0 });
     box(1.05, 0.06, 0.1, "#ffffff", 1.3, 1.2, -2.1); box(1.05, 0.06, 0.1, "#ffffff", 1.3, 2.2, -2.1);
     box(0.06, 1.0, 0.1, "#ffffff", 0.8, 1.7, -2.1); box(0.06, 1.0, 0.1, "#ffffff", 1.8, 1.7, -2.1); box(0.04, 0.95, 0.08, "#ffffff", 1.3, 1.7, -2.1);
-    const star = box(0.1, 0.1, 0.02, "#fff6c8", 1.5, 1.95, -2.1, { cast: false, emissive: new THREE.Color("#fff0a0") });
-    const starGlow = glowPlane(THREE, "#fff0b0", 0.6); starGlow.position.set(1.5, 1.95, -2.08); starGlow.userData.billboard = false; scene.add(starGlow);
-    // an icon shelf with a red lamp, and an embroidered towel over the icon
-    box(0.5, 0.62, 0.04, "#c9a24a", -1.2, 1.9, -2.13, { cast: false }); box(0.42, 0.54, 0.02, "#7a3020", -1.2, 1.9, -2.11, { cast: false });
-    box(0.3, 0.36, 0.01, "#e8b878", -1.2, 1.92, -2.1, { cast: false });
+    const star = box(0.1, 0.1, 0.02, "#fff6c8", 1.5, 1.95, -2.4, { cast: false, emissive: new THREE.Color("#fff0a0") });
+    const starGlow = glowPlane(THREE, "#fff0b0", 0.6); starGlow.position.set(1.5, 1.95, -2.38); starGlow.userData.billboard = false; scene.add(starGlow);
+    // an icon shelf with a red lamp, and an embroidered towel over the icon (the icon itself: a picture-frame prop on
+    // the `icon` mark, with the lesson's real icon)
     box(0.8, 0.05, 0.22, "#7a4b28", -1.2, 1.5, -2.05); box(0.08, 0.1, 0.08, "#c0262d", -1.2, 1.58, -2.0, { emissive: new THREE.Color("#801010") });
     const lampGlow = glowPlane(THREE, "#ff8a6a", 0.3); lampGlow.position.set(-1.2, 1.66, -1.95); scene.add(lampGlow);
     for (const x of [-1.62, -0.78]) { box(0.06, 0.7, 0.02, "#f4efe2", x, 1.75, -2.1, { cast: false }); box(0.06, 0.04, 0.025, "#c0262d", x, 1.5, -2.1, { cast: false }); }
@@ -393,10 +404,11 @@
     return {
       marks: {
         table: { pos: [0, 0, -0.75] },
-        dad: { pos: [-0.5, 0, -1.65], face: 0.25 },
-        mom: { pos: [0.5, 0, -1.65], face: -0.25 },
-        kid: { pos: [-1.0, 0, -1.2], face: 0.8 },
-        sis: { pos: [1.0, 0, -1.2], face: -0.8 },
+        icon: { pos: [-1.2, 1.92, -2.13] },
+        dad: { pos: [-0.5, 0, -1.8], face: 0.25 },
+        mom: { pos: [0.5, 0, -1.8], face: -0.25 },
+        kid: { pos: [-1.05, 0, -0.75], face: 1.25 },     // at the ends of the table, not in front of Mom and Dad (his note)
+        sis: { pos: [1.15, 0, -0.75], face: -1.25 },
       },
       shots: {
         wide: { pos: [0.2, 1.55, 2.7], look: [0, 0.7, -0.8] },
@@ -504,9 +516,10 @@
   PROPS.flock = function (THREE, { Vox }) {
     const group = new THREE.Group(), list = [];
     [[0, 0, 0.3], [0.55, -0.35, -0.5], [-0.45, -0.6, 2.6], [0.9, 0.3, 1.9], [0.2, -1.0, 0.9]].forEach(([x, z, r], i) => {
-      const s = sheep(THREE, Vox, i * 7); const g = new THREE.Group(); g.add(s); g.position.set(x, 0, z); g.rotation.y = r; group.add(g); list.push(g);
+      const s = sheep(THREE, Vox, i * 7); s.scale.setScalar(2);           // twice the old size: about as tall as his people's waist
+      const g = new THREE.Group(); g.add(s); g.position.set(x * 1.6, 0, z * 1.6); g.rotation.y = r; group.add(g); list.push(g);
     });
-    return { group, tick(t, idle) { list.forEach((g, i) => { g.children[0].position.y = Math.max(0, Math.sin(idle * 0.8 + i * 1.7)) * 0.01; g.children[0].rotation.z = Math.sin(idle * 0.6 + i) * 0.02; }); } };
+    return { group, pieces: list, tick(t, idle) { list.forEach((g, i) => { g.children[0].position.y = Math.max(0, Math.sin(idle * 0.8 + i * 1.7)) * 0.01; g.children[0].rotation.z = Math.sin(idle * 0.6 + i) * 0.02; }); } };
   };
 
   // The ox and the donkey, by the manger (a tradition from Isaiah 1:3; Luke names only the manger).
