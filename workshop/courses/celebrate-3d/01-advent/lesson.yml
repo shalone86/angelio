@@ -10,8 +10,8 @@ number: 1
 watch_id: what-is-advent-3d             # its own place in Watch & Sing; `replaces: what-is-advent` would put it over the old video
 kits: [christmas, believe, advent, latin]      # Bethlehem (christmas), the sky and the church (advent)
 kicker: How We Celebrate · Advent
-voice:                        # Cloudflare's Aura-2 voice, as on the website (his pick, Dec 16: Apollo for a man teacher)
-  speaker: apollo
+voice:                        # Cloudflare's Aura-2 voice, as on the website (his pick, Dec 16: Arcas for a man teacher; Apollo was not good)
+  speaker: arcas
 music: { song: veni-emmanuel, volume: 0.08 }   # O Come, O Come, Emmanuel (three/music.js), under the voice at his 8%
 
 images:                       # real pictures (icons, paintings, photos), saved with the lesson

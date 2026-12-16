@@ -132,7 +132,11 @@ def main():
             with urllib.request.urlopen(req, timeout=60) as r, wave.open(io.BytesIO(r.read())) as w:
                 sr, ch, x = w.getframerate(), w.getnchannels(), np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
             x = x[::ch] if ch > 1 else x
-            return x / max(np.abs(x).max(), 1e-6) * 0.55, sr          # a steady level (×1.6 below)
+            x = x / max(np.abs(x).max(), 1e-6) * 0.55                 # a steady level (×1.6 below)…
+            r = float(np.sqrt(np.mean(x ** 2)))
+            if r < 0.099:                                             # …and as loud as Helena on average (Arcas is peaky):
+                x = np.tanh(x * min(0.099 / max(r, 1e-6), 2.0) * 1.6 / 0.95) * 0.95 / 1.6   # lift it, rounding off the peaks
+            return x, sr
         if not used(sent):
             return k.create(sent, voice=speaker, speed=sp, lang="en-us")
         ph = k.tokenizer.phonemize(sent, "en-us")

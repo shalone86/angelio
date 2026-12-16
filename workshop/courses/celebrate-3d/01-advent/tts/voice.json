@@ -1,1532 +1,1532 @@
 {
- "speaker": "apollo",
+ "speaker": "arcas",
  "lines": {
   "lead": {
    "text": "Christmas is coming! The weeks before it are called Advent. The Catechism tells us what the Church is doing in Advent.",
-   "key": "apollo|1.0|Christmas is coming! The weeks before it are called Advent. The Catechism tells us what the Church is doing in Advent.",
+   "key": "arcas|1.0|Christmas is coming! The weeks before it are called Advent. The Catechism tells us what the Church is doing in Advent.",
    "words": [
     [
-     0.416,
-     1.188,
+     0.519,
+     0.866,
      "Christmas"
     ],
     [
-     1.237,
-     1.501,
+     0.888,
+     1.007,
      "is"
     ],
     [
-     1.518,
-     2.086,
+     1.015,
+     1.271,
      "coming!"
     ],
     [
-     2.553,
-     2.785,
+     1.795,
+     2.012,
      "The"
     ],
     [
-     2.8,
-     3.211,
+     2.026,
+     2.41,
      "weeks"
     ],
     [
-     3.237,
-     3.737,
+     2.434,
+     2.902,
      "before"
     ],
     [
-     3.769,
-     4.002,
+     2.932,
+     3.149,
      "it"
     ],
     [
-     4.016,
-     4.249,
+     3.163,
+     3.38,
      "are"
     ],
     [
-     4.264,
-     4.674,
+     3.393,
+     3.778,
      "called"
     ],
     [
-     4.701,
-     5.29,
+     3.802,
+     4.353,
      "Advent."
     ],
     [
-     5.876,
-     6.027,
+     5.245,
+     5.368,
      "The"
     ],
     [
-     6.036,
-     6.65,
+     5.376,
+     5.877,
      "Catechism"
     ],
     [
-     6.689,
-     6.955,
+     5.909,
+     6.127,
      "tells"
     ],
     [
-     6.972,
-     7.123,
+     6.141,
+     6.264,
      "us"
     ],
     [
-     7.132,
-     7.341,
+     6.272,
+     6.442,
      "what"
     ],
     [
-     7.354,
-     7.505,
+     6.453,
+     6.576,
      "the"
     ],
     [
-     7.514,
-     7.838,
+     6.584,
+     6.849,
      "Church"
     ],
     [
-     7.859,
-     8.01,
+     6.866,
+     6.989,
      "is"
     ],
     [
-     8.019,
-     8.285,
+     6.997,
+     7.214,
      "doing"
     ],
     [
-     8.302,
-     8.453,
+     7.228,
+     7.351,
      "in"
     ],
     [
-     8.463,
-     8.845,
+     7.359,
+     7.672,
      "Advent."
     ]
    ],
-   "dur": 8.91
+   "dur": 7.95
   },
   "quote": {
    "text": "by sharing in the long preparation for the Saviour's first coming, the faithful renew their ardent desire for his second coming.",
-   "key": "apollo|0.9|by sharing in the long preparation for the Saviour's first coming, the faithful renew their ardent desire for his second coming.",
+   "key": "arcas|0.9|by sharing in the long preparation for the Saviour's first coming, the faithful renew their ardent desire for his second coming.",
    "words": [
     [
-     0.228,
-     0.457,
+     0.484,
+     0.661,
      "by"
     ],
     [
-     0.472,
-     0.828,
+     0.672,
+     0.947,
      "sharing"
     ],
     [
-     0.851,
-     1.016,
+     0.965,
+     1.092,
      "in"
     ],
     [
-     1.027,
-     1.192,
+     1.101,
+     1.228,
      "the"
     ],
     [
-     1.203,
-     1.432,
+     1.236,
+     1.413,
      "long"
     ],
     [
-     1.446,
-     2.184,
+     1.424,
+     1.994,
      "preparation"
     ],
     [
-     2.232,
-     2.461,
+     2.03,
+     2.207,
      "for"
     ],
     [
-     2.475,
-     2.641,
+     2.218,
+     2.346,
      "the"
     ],
     [
-     2.651,
-     3.135,
+     2.354,
+     2.727,
      "Saviour's"
     ],
     [
-     3.166,
-     3.458,
+     2.751,
+     2.977,
      "first"
     ],
     [
-     3.477,
-     3.833,
+     2.991,
+     3.266,
      "coming,"
     ],
     [
-     4.36,
-     4.529,
+     3.678,
+     3.802,
      "the"
     ],
     [
-     4.539,
-     5.032,
+     3.81,
+     4.17,
      "faithful"
     ],
     [
-     5.064,
-     5.362,
+     4.193,
+     4.411,
      "renew"
     ],
     [
-     5.381,
-     5.615,
+     4.425,
+     4.596,
      "their"
     ],
     [
-     5.629,
-     6.058,
+     4.607,
+     4.919,
      "ardent"
     ],
     [
-     6.085,
-     6.513,
+     4.939,
+     5.252,
      "desire"
     ],
     [
-     6.54,
-     6.774,
+     5.272,
+     5.443,
      "for"
     ],
     [
-     6.789,
-     7.022,
+     5.454,
+     5.625,
      "his"
     ],
     [
-     7.037,
-     7.465,
+     5.635,
+     5.948,
      "second"
     ],
     [
-     7.492,
-     7.856,
+     5.968,
+     6.234,
      "coming."
     ]
    ],
-   "dur": 7.91
+   "dur": 6.47
   },
   "explain": {
    "text": "Jesus came the first time as a baby in Bethlehem. He promised to come again at the end of time. In Advent we remember how long God's people waited for him, and we get our hearts ready for both comings!",
-   "key": "apollo|1.0|Jesus came the first time as a baby in Bethlehem. He promised to come again at the end of time. In Advent we remember how long God's people waited for him, and we get our hearts ready for both comings!",
+   "key": "arcas|1.0|Jesus came the first time as a baby in Bethlehem. He promised to come again at the end of time. In Advent we remember how long God's people waited for him, and we get our hearts ready for both comings!",
    "words": [
     [
-     0.244,
-     0.68,
+     0.413,
+     0.742,
      "Jesus"
     ],
     [
-     0.708,
-     1.013,
+     0.763,
+     0.992,
      "came"
     ],
     [
-     1.032,
-     1.204,
+     1.007,
+     1.136,
      "the"
     ],
     [
-     1.215,
-     1.519,
+     1.144,
+     1.374,
      "first"
     ],
     [
-     1.539,
-     1.843,
+     1.388,
+     1.617,
      "time"
     ],
     [
-     1.863,
-     2.035,
+     1.632,
+     1.761,
      "as"
     ],
     [
-     2.046,
-     2.218,
+     1.77,
+     1.899,
      "a"
     ],
     [
-     2.229,
-     2.599,
+     1.907,
+     2.186,
      "baby"
     ],
     [
-     2.623,
-     2.795,
+     2.204,
+     2.334,
      "in"
     ],
     [
-     2.806,
-     3.375,
+     2.342,
+     2.77,
      "Bethlehem."
     ],
     [
-     3.788,
-     3.975,
+     3.721,
+     3.826,
      "He"
     ],
     [
-     3.987,
-     4.535,
+     3.833,
+     4.138,
      "promised"
     ],
     [
-     4.57,
-     4.758,
+     4.157,
+     4.262,
      "to"
     ],
     [
-     4.77,
-     5.029,
+     4.268,
+     4.413,
      "come"
     ],
     [
-     5.046,
-     5.377,
+     4.422,
+     4.607,
      "again"
     ],
     [
-     5.399,
-     5.586,
+     4.619,
+     4.723,
      "at"
     ],
     [
-     5.598,
-     5.786,
+     4.73,
+     4.834,
      "the"
     ],
     [
-     5.798,
-     6.057,
+     4.841,
+     4.985,
      "end"
     ],
     [
-     6.074,
-     6.261,
+     4.995,
+     5.099,
      "of"
     ],
     [
-     6.273,
-     6.605,
+     5.106,
+     5.29,
      "time."
     ],
     [
-     7.1,
-     7.286,
+     6.22,
+     6.353,
      "In"
     ],
     [
-     7.298,
-     7.77,
+     6.361,
+     6.698,
      "Advent"
     ],
     [
-     7.801,
-     7.987,
+     6.719,
+     6.852,
      "we"
     ],
     [
-     7.998,
-     8.542,
+     6.86,
+     7.248,
      "remember"
     ],
     [
-     8.577,
-     8.834,
+     7.273,
+     7.456,
      "how"
     ],
     [
-     8.851,
-     9.108,
+     7.468,
+     7.651,
      "long"
     ],
     [
-     9.125,
-     9.454,
+     7.663,
+     7.898,
      "God's"
     ],
     [
-     9.475,
-     9.875,
+     7.913,
+     8.198,
      "people"
     ],
     [
-     9.901,
-     10.373,
+     8.216,
+     8.553,
      "waited"
     ],
     [
-     10.403,
-     10.66,
+     8.574,
+     8.758,
      "for"
     ],
     [
-     10.677,
-     10.934,
+     8.769,
+     8.953,
      "him,"
     ],
     [
-     11.554,
-     11.751,
+     9.66,
+     9.806,
      "and"
     ],
     [
-     11.764,
-     11.906,
+     9.815,
+     9.921,
      "we"
     ],
     [
-     11.915,
-     12.113,
+     9.928,
+     10.074,
      "get"
-    ],
-    [
-     12.125,
-     12.323,
-     "our"
-    ],
-    [
-     12.335,
-     12.642,
-     "hearts"
-    ],
-    [
-     12.662,
-     12.914,
-     "ready"
-    ],
-    [
-     12.93,
-     13.127,
-     "for"
-    ],
-    [
-     13.14,
-     13.392,
-     "both"
-    ],
-    [
-     13.408,
-     13.77,
-     "comings!"
-    ]
-   ],
-   "dur": 14.11
-  },
-  "comings": {
-   "text": "So, Advent gets us ready for how many comings of Jesus? One, two, or three?",
-   "key": "apollo|1.0|So, Advent gets us ready for how many comings of Jesus? One, two, or three?",
-   "words": [
-    [
-     0.255,
-     2.044,
-     "So,"
-    ],
-    [
-     2.262,
-     2.529,
-     "Advent"
-    ],
-    [
-     2.546,
-     2.732,
-     "gets"
-    ],
-    [
-     2.744,
-     2.849,
-     "us"
-    ],
-    [
-     2.856,
-     3.042,
-     "ready"
-    ],
-    [
-     3.053,
-     3.199,
-     "for"
-    ],
-    [
-     3.208,
-     3.354,
-     "how"
-    ],
-    [
-     3.363,
-     3.549,
-     "many"
-    ],
-    [
-     3.561,
-     3.828,
-     "comings"
-    ],
-    [
-     3.845,
-     3.95,
-     "of"
-    ],
-    [
-     3.957,
-     4.224,
-     "Jesus?"
-    ],
-    [
-     4.671,
-     5.216,
-     "One,"
-    ],
-    [
-     5.251,
-     5.645,
-     "two,"
-    ],
-    [
-     5.67,
-     6.064,
-     "or"
-    ],
-    [
-     6.089,
-     6.634,
-     "three?"
-    ]
-   ],
-   "dur": 6.71
-  },
-  "comings-recap": {
-   "text": "How many comings of Jesus does Advent get us ready for?",
-   "key": "apollo|1.0|How many comings of Jesus does Advent get us ready for?",
-   "words": [
-    [
-     0.282,
-     0.511,
-     "How"
-    ],
-    [
-     0.526,
-     0.818,
-     "many"
-    ],
-    [
-     0.837,
-     1.257,
-     "comings"
-    ],
-    [
-     1.284,
-     1.449,
-     "of"
-    ],
-    [
-     1.459,
-     1.879,
-     "Jesus"
-    ],
-    [
-     1.906,
-     2.135,
-     "does"
-    ],
-    [
-     2.149,
-     2.569,
-     "Advent"
-    ],
-    [
-     2.596,
-     2.825,
-     "get"
-    ],
-    [
-     2.839,
-     3.005,
-     "us"
-    ],
-    [
-     3.015,
-     3.308,
-     "ready"
-    ],
-    [
-     3.326,
-     3.555,
-     "for?"
-    ]
-   ],
-   "dur": 3.63
-  },
-  "build": {
-   "text": "Two comings! Now let's build our wreath. It gets three purple candles, and one pink candle for the third week, when we rejoice. Put them on, week by week.",
-   "key": "apollo|1.0|Two comings! Now let's build our wreath. It gets three purple candles, and one pink candle for the third week, when we rejoice. Put them on, week by week.",
-   "words": [
-    [
-     0.244,
-     0.517,
-     "Two"
-    ],
-    [
-     0.534,
-     1.226,
-     "comings!"
-    ],
-    [
-     1.655,
-     2.075,
-     "Now"
-    ],
-    [
-     2.102,
-     2.64,
-     "let's"
-    ],
-    [
-     2.674,
-     3.212,
-     "build"
-    ],
-    [
-     3.246,
-     3.667,
-     "our"
-    ],
-    [
-     3.694,
-     4.115,
-     "wreath."
-    ],
-    [
-     4.72,
-     4.92,
-     "It"
-    ],
-    [
-     4.933,
-     5.287,
-     "gets"
-    ],
-    [
-     5.31,
-     5.588,
-     "three"
-    ],
-    [
-     5.605,
-     6.037,
-     "purple"
-    ],
-    [
-     6.065,
-     6.651,
-     "candles,"
-    ],
-    [
-     6.958,
-     7.21,
-     "and"
-    ],
-    [
-     7.226,
-     7.477,
-     "one"
-    ],
-    [
-     7.493,
-     7.815,
-     "pink"
-    ],
-    [
-     7.835,
-     8.296,
-     "candle"
-    ],
-    [
-     8.326,
-     8.577,
-     "for"
-    ],
-    [
-     8.593,
-     8.775,
-     "the"
-    ],
-    [
-     8.787,
-     9.038,
-     "third"
-    ],
-    [
-     9.054,
-     9.306,
-     "week,"
-    ],
-    [
-     9.813,
-     10.066,
-     "when"
     ],
     [
      10.083,
-     10.265,
-     "we"
-    ],
-    [
-     10.277,
-     10.811,
-     "rejoice."
-    ],
-    [
-     11.324,
-     11.65,
-     "Put"
-    ],
-    [
-     11.671,
-     11.998,
-     "them"
-    ],
-    [
-     12.019,
-     12.255,
-     "on,"
-    ],
-    [
-     12.403,
-     12.531,
-     "week"
-    ],
-    [
-     12.54,
-     12.668,
-     "by"
-    ],
-    [
-     12.677,
-     12.805,
-     "week."
-    ]
-   ],
-   "dur": 12.99
-  },
-  "build-recap": {
-   "text": "Which week gets the pink candle? Week one, week three, or week four?",
-   "key": "apollo|1.0|Which week gets the pink candle? Week one, week three, or week four?",
-   "words": [
-    [
-     0.269,
-     0.569,
-     "Which"
-    ],
-    [
-     0.588,
-     0.823,
-     "week"
-    ],
-    [
-     0.838,
-     1.138,
-     "gets"
-    ],
-    [
-     1.157,
-     1.326,
-     "the"
-    ],
-    [
-     1.337,
-     1.637,
-     "pink"
-    ],
-    [
-     1.656,
-     2.087,
-     "candle?"
-    ],
-    [
-     2.56,
-     2.895,
-     "Week"
-    ],
-    [
-     2.917,
-     3.253,
-     "one,"
-    ],
-    [
-     3.573,
-     3.921,
-     "week"
-    ],
-    [
-     3.943,
-     4.291,
-     "three,"
-    ],
-    [
-     4.664,
-     4.878,
-     "or"
-    ],
-    [
-     4.892,
-     5.189,
-     "week"
-    ],
-    [
-     5.208,
-     5.505,
-     "four?"
-    ]
-   ],
-   "dur": 5.55
-  },
-  "why-pink": {
-   "text": "Why is one candle pink? The third Sunday of Advent is called Gaudete Sunday, and gaudete means rejoice! We're halfway through Advent, so we light a happy pink candle. The priest can wear pink that day too.",
-   "key": "apollo|1.0|Why is one candle pink? The third Sunday of Advent is called Gaudete Sunday, and gaudete means rejoice! We're halfway through Advent, so we light a happy pink candle. The priest can wear pink that day too.",
-   "words": [
-    [
-     0.289,
-     0.594,
-     "Why"
-    ],
-    [
-     0.613,
-     0.833,
-     "is"
-    ],
-    [
-     0.847,
-     1.152,
-     "one"
-    ],
-    [
-     1.172,
-     1.731,
-     "candle"
-    ],
-    [
-     1.766,
-     2.156,
-     "pink?"
-    ],
-    [
-     2.788,
-     3.01,
-     "The"
-    ],
-    [
-     3.024,
-     3.33,
-     "third"
-    ],
-    [
-     3.35,
-     3.912,
-     "Sunday"
-    ],
-    [
-     3.948,
-     4.169,
-     "of"
-    ],
-    [
-     4.183,
-     4.745,
-     "Advent"
-    ],
-    [
-     4.781,
-     5.002,
-     "is"
-    ],
-    [
-     5.016,
-     5.408,
-     "called"
-    ],
-    [
-     5.433,
-     5.91,
-     "Gaudete"
-    ],
-    [
-     5.94,
-     6.502,
-     "Sunday,"
-    ],
-    [
-     6.929,
-     7.356,
-     "and"
-    ],
-    [
-     7.384,
-     8.048,
-     "gaudete"
-    ],
-    [
-     8.09,
-     8.636,
-     "means"
-    ],
-    [
-     8.671,
-     9.572,
-     "rejoice!"
-    ],
-    [
-     10.066,
-     10.569,
-     "We're"
-    ],
-    [
-     10.601,
-     11.523,
-     "halfway"
-    ],
-    [
-     11.582,
-     12.085,
-     "through"
-    ],
-    [
-     12.117,
-     13.039,
-     "Advent,"
-    ],
-    [
-     13.353,
-     13.379,
-     "so"
-    ],
-    [
-     13.381,
-     13.4,
-     "we"
-    ],
-    [
-     13.401,
-     13.434,
-     "light"
-    ],
-    [
-     13.436,
-     13.455,
-     "a"
-    ],
-    [
-     13.456,
-     13.489,
-     "happy"
-    ],
-    [
-     13.491,
-     13.525,
-     "pink"
-    ],
-    [
-     13.527,
-     13.574,
-     "candle."
-    ],
-    [
-     14.196,
-     14.394,
-     "The"
-    ],
-    [
-     14.407,
-     14.834,
-     "priest"
-    ],
-    [
-     14.862,
-     15.136,
-     "can"
-    ],
-    [
-     15.154,
-     15.429,
-     "wear"
-    ],
-    [
-     15.446,
-     15.797,
-     "pink"
-    ],
-    [
-     15.82,
-     16.095,
-     "that"
-    ],
-    [
-     16.112,
-     16.387,
-     "day"
-    ],
-    [
-     16.404,
-     16.603,
-     "too."
-    ]
-   ],
-   "dur": 16.63
-  },
-  "light-candle": {
-   "text": "Now light the first purple candle. Tap it!",
-   "key": "apollo|1.0|Now light the first purple candle. Tap it!",
-   "words": [
-    [
-     0.255,
-     0.591,
-     "Now"
-    ],
-    [
-     0.613,
-     1.043,
-     "light"
-    ],
-    [
-     1.07,
-     1.313,
-     "the"
-    ],
-    [
-     1.329,
-     1.759,
-     "first"
-    ],
-    [
-     1.786,
-     2.309,
-     "purple"
-    ],
-    [
-     2.343,
-     2.96,
-     "candle."
-    ],
-    [
-     3.394,
-     3.687,
-     "Tap"
-    ],
-    [
-     3.706,
-     3.918,
-     "it!"
-    ]
-   ],
-   "dur": 3.99
-  },
-  "light-candle-recap": {
-   "text": "Which candle do we light first? Purple, or pink?",
-   "key": "apollo|1.0|Which candle do we light first? Purple, or pink?",
-   "words": [
-    [
-     0.23,
-     0.518,
-     "Which"
-    ],
-    [
-     0.536,
-     0.95,
-     "candle"
-    ],
-    [
-     0.976,
-     1.139,
-     "do"
-    ],
-    [
-     1.149,
-     1.312,
-     "we"
-    ],
-    [
-     1.322,
-     1.61,
-     "light"
-    ],
-    [
-     1.629,
-     1.917,
-     "first?"
-    ],
-    [
-     2.511,
-     2.974,
-     "Purple,"
-    ],
-    [
-     3.116,
-     3.349,
-     "or"
-    ],
-    [
-     3.364,
-     3.776,
-     "pink?"
-    ]
-   ],
-   "dur": 3.83
-  },
-  "lit": {
-   "text": "You lit it! One purple candle for the first week of Advent.",
-   "key": "apollo|1.0|You lit it! One purple candle for the first week of Advent.",
-   "words": [
-    [
-     0.223,
-     0.531,
-     "You"
-    ],
-    [
-     0.551,
-     0.979,
-     "lit"
-    ],
-    [
-     1.006,
-     1.315,
-     "it!"
-    ],
-    [
-     1.789,
-     2.046,
-     "One"
-    ],
-    [
-     2.062,
-     2.461,
-     "purple"
-    ],
-    [
-     2.487,
-     2.957,
-     "candle"
-    ],
-    [
-     2.987,
-     3.244,
-     "for"
-    ],
-    [
-     3.26,
-     3.445,
-     "the"
-    ],
-    [
-     3.457,
-     3.785,
-     "first"
-    ],
-    [
-     3.806,
-     4.063,
-     "week"
-    ],
-    [
-     4.079,
-     4.264,
-     "of"
-    ],
-    [
-     4.276,
-     4.747,
-     "Advent."
-    ]
-   ],
-   "dur": 4.79
-  },
-  "teach": {
-   "text": "Now you're the teacher! Your class wants to know what Advent is. Which sentence goes on the board? Four weeks of getting ready for Jesus, the week we open our presents, or the end of the Christmas season?",
-   "key": "apollo|1.0|Now you're the teacher! Your class wants to know what Advent is. Which sentence goes on the board? Four weeks of getting ready for Jesus, the week we open our presents, or the end of the Christmas season?",
-   "words": [
-    [
-     0.458,
-     0.653,
-     "Now"
-    ],
-    [
-     0.666,
-     0.86,
-     "you're"
-    ],
-    [
-     0.873,
-     1.013,
-     "the"
-    ],
-    [
-     1.022,
-     1.325,
-     "teacher!"
-    ],
-    [
-     1.798,
-     2.082,
-     "Your"
-    ],
-    [
-     2.1,
-     2.463,
-     "class"
-    ],
-    [
-     2.486,
-     2.928,
-     "wants"
-    ],
-    [
-     2.956,
-     3.161,
-     "to"
-    ],
-    [
-     3.174,
-     3.458,
-     "know"
-    ],
-    [
-     3.476,
-     3.76,
-     "what"
-    ],
-    [
-     3.778,
-     4.299,
-     "Advent"
-    ],
-    [
-     4.332,
-     4.537,
-     "is."
-    ],
-    [
-     4.973,
-     5.373,
-     "Which"
-    ],
-    [
-     5.399,
-     6.061,
-     "sentence"
-    ],
-    [
-     6.103,
-     6.504,
-     "goes"
-    ],
-    [
-     6.53,
-     6.756,
-     "on"
-    ],
-    [
-     6.77,
-     6.997,
-     "the"
-    ],
-    [
-     7.011,
-     7.412,
-     "board?"
-    ],
-    [
-     7.898,
-     8.165,
-     "Four"
-    ],
-    [
-     8.182,
-     8.523,
-     "weeks"
-    ],
-    [
-     8.545,
-     8.738,
-     "of"
-    ],
-    [
-     8.75,
-     9.166,
-     "getting"
-    ],
-    [
-     9.192,
-     9.534,
-     "ready"
-    ],
-    [
-     9.556,
-     9.823,
-     "for"
-    ],
-    [
-     9.84,
-     10.33,
-     "Jesus,"
-    ],
-    [
-     10.951,
-     11.109,
-     "the"
-    ],
-    [
-     11.119,
-     11.338,
-     "week"
-    ],
-    [
-     11.352,
-     11.51,
-     "we"
-    ],
-    [
-     11.521,
-     11.862,
-     "open"
-    ],
-    [
-     11.883,
-     12.102,
+     10.23,
      "our"
     ],
     [
-     12.116,
-     12.64,
-     "presents,"
+     10.239,
+     10.466,
+     "hearts"
     ],
     [
-     13.108,
-     13.269,
-     "or"
+     10.481,
+     10.668,
+     "ready"
     ],
     [
-     13.28,
-     13.441,
-     "the"
+     10.68,
+     10.826,
+     "for"
     ],
     [
-     13.451,
-     13.675,
-     "end"
+     10.835,
+     11.022,
+     "both"
     ],
     [
-     13.689,
-     13.851,
+     11.034,
+     11.302,
+     "comings!"
+    ]
+   ],
+   "dur": 11.51
+  },
+  "comings": {
+   "text": "So, Advent gets us ready for how many comings of Jesus? One, two, or three?",
+   "key": "arcas|1.0|So, Advent gets us ready for how many comings of Jesus? One, two, or three?",
+   "words": [
+    [
+     0.444,
+     0.629,
+     "So,"
+    ],
+    [
+     0.641,
+     0.98,
+     "Advent"
+    ],
+    [
+     1.002,
+     1.238,
+     "gets"
+    ],
+    [
+     1.253,
+     1.387,
+     "us"
+    ],
+    [
+     1.396,
+     1.632,
+     "ready"
+    ],
+    [
+     1.647,
+     1.832,
+     "for"
+    ],
+    [
+     1.844,
+     2.029,
+     "how"
+    ],
+    [
+     2.041,
+     2.278,
+     "many"
+    ],
+    [
+     2.293,
+     2.632,
+     "comings"
+    ],
+    [
+     2.654,
+     2.788,
      "of"
     ],
     [
-     13.861,
-     14.023,
-     "the"
+     2.796,
+     3.135,
+     "Jesus?"
     ],
     [
-     14.033,
-     14.505,
-     "Christmas"
+     3.816,
+     4.1,
+     "One,"
     ],
     [
-     14.535,
-     14.883,
-     "season?"
+     4.119,
+     4.324,
+     "two,"
+    ],
+    [
+     4.337,
+     4.542,
+     "or"
+    ],
+    [
+     4.555,
+     4.839,
+     "three?"
     ]
    ],
-   "dur": 14.95
+   "dur": 4.99
   },
-  "teach-recap": {
-   "text": "What is Advent?",
-   "key": "apollo|1.0|What is Advent?",
+  "comings-recap": {
+   "text": "How many comings of Jesus does Advent get us ready for?",
+   "key": "arcas|1.0|How many comings of Jesus does Advent get us ready for?",
    "words": [
     [
-     0.271,
-     0.768,
-     "What"
+     0.475,
+     0.654,
+     "How"
     ],
     [
-     0.799,
-     1.158,
-     "is"
+     0.665,
+     0.893,
+     "many"
     ],
     [
-     1.181,
-     2.092,
-     "Advent?"
+     0.908,
+     1.235,
+     "comings"
+    ],
+    [
+     1.256,
+     1.385,
+     "of"
+    ],
+    [
+     1.394,
+     1.721,
+     "Jesus"
+    ],
+    [
+     1.742,
+     1.921,
+     "does"
+    ],
+    [
+     1.932,
+     2.26,
+     "Advent"
+    ],
+    [
+     2.281,
+     2.459,
+     "get"
+    ],
+    [
+     2.471,
+     2.6,
+     "us"
+    ],
+    [
+     2.608,
+     2.836,
+     "ready"
+    ],
+    [
+     2.851,
+     3.03,
+     "for?"
     ]
    ],
-   "dur": 2.15
+   "dur": 3.27
   },
-  "taught": {
-   "text": "Your class learned it! You're a great teacher.",
-   "key": "apollo|1.0|Your class learned it! You're a great teacher.",
+  "build": {
+   "text": "Two comings! Now let's build our wreath. It gets three purple candles, and one pink candle for the third week, when we rejoice. Put them on, week by week.",
+   "key": "arcas|1.0|Two comings! Now let's build our wreath. It gets three purple candles, and one pink candle for the third week, when we rejoice. Put them on, week by week.",
    "words": [
     [
-     0.22,
-     0.592,
-     "Your"
+     0.377,
+     0.565,
+     "Two"
     ],
     [
-     0.616,
-     1.091,
-     "class"
+     0.577,
+     1.054,
+     "comings!"
     ],
     [
-     1.121,
-     1.596,
-     "learned"
-    ],
-    [
-     1.627,
-     1.895,
-     "it!"
-    ],
-    [
-     2.396,
-     2.618,
-     "You're"
-    ],
-    [
-     2.632,
-     2.793,
-     "a"
-    ],
-    [
-     2.803,
-     3.149,
-     "great"
-    ],
-    [
-     3.171,
-     3.517,
-     "teacher."
-    ]
-   ],
-   "dur": 3.63
-  },
-  "remember": {
-   "text": "Let's remember! Four quick questions.",
-   "key": "apollo|1.0|Let's remember! Four quick questions.",
-   "words": [
-    [
-     0.426,
-     0.696,
-     "Let's"
-    ],
-    [
-     0.714,
-     1.161,
-     "remember!"
-    ],
-    [
-     1.638,
-     1.978,
-     "Four"
+     1.827,
+     1.99,
+     "Now"
     ],
     [
      2.0,
-     2.434,
-     "quick"
+     2.209,
+     "let's"
     ],
     [
-     2.462,
-     3.368,
-     "questions."
+     2.222,
+     2.43,
+     "build"
+    ],
+    [
+     2.444,
+     2.607,
+     "our"
+    ],
+    [
+     2.617,
+     2.78,
+     "wreath."
+    ],
+    [
+     3.35,
+     3.529,
+     "It"
+    ],
+    [
+     3.54,
+     3.856,
+     "gets"
+    ],
+    [
+     3.876,
+     4.123,
+     "three"
+    ],
+    [
+     4.139,
+     4.524,
+     "purple"
+    ],
+    [
+     4.548,
+     5.071,
+     "candles,"
+    ],
+    [
+     5.6,
+     5.783,
+     "and"
+    ],
+    [
+     5.795,
+     5.977,
+     "one"
+    ],
+    [
+     5.989,
+     6.222,
+     "pink"
+    ],
+    [
+     6.237,
+     6.572,
+     "candle"
+    ],
+    [
+     6.594,
+     6.776,
+     "for"
+    ],
+    [
+     6.788,
+     6.92,
+     "the"
+    ],
+    [
+     6.928,
+     7.111,
+     "third"
+    ],
+    [
+     7.123,
+     7.305,
+     "week,"
+    ],
+    [
+     7.723,
+     7.921,
+     "when"
+    ],
+    [
+     7.934,
+     8.077,
+     "we"
+    ],
+    [
+     8.087,
+     8.506,
+     "rejoice."
+    ],
+    [
+     9.278,
+     9.508,
+     "Put"
+    ],
+    [
+     9.523,
+     9.753,
+     "them"
+    ],
+    [
+     9.768,
+     9.934,
+     "on,"
+    ],
+    [
+     10.066,
+     10.198,
+     "week"
+    ],
+    [
+     10.207,
+     10.34,
+     "by"
+    ],
+    [
+     10.348,
+     10.481,
+     "week."
+    ]
+   ],
+   "dur": 10.63
+  },
+  "build-recap": {
+   "text": "Which week gets the pink candle? Week one, week three, or week four?",
+   "key": "arcas|1.0|Which week gets the pink candle? Week one, week three, or week four?",
+   "words": [
+    [
+     0.531,
+     0.734,
+     "Which"
+    ],
+    [
+     0.747,
+     0.906,
+     "week"
+    ],
+    [
+     0.916,
+     1.118,
+     "gets"
+    ],
+    [
+     1.131,
+     1.246,
+     "the"
+    ],
+    [
+     1.253,
+     1.456,
+     "pink"
+    ],
+    [
+     1.469,
+     1.76,
+     "candle?"
+    ],
+    [
+     2.621,
+     2.868,
+     "Week"
+    ],
+    [
+     2.883,
+     3.13,
+     "one,"
+    ],
+    [
+     3.591,
+     3.895,
+     "week"
+    ],
+    [
+     3.914,
+     4.218,
+     "three,"
+    ],
+    [
+     4.7,
+     4.862,
+     "or"
+    ],
+    [
+     4.873,
+     5.097,
+     "week"
+    ],
+    [
+     5.111,
+     5.335,
+     "four?"
+    ]
+   ],
+   "dur": 5.47
+  },
+  "why-pink": {
+   "text": "Why is one candle pink? The third Sunday of Advent is called Gaudete Sunday, and gaudete means rejoice! We're halfway through Advent, so we light a happy pink candle. The priest can wear pink that day too.",
+   "key": "arcas|1.0|Why is one candle pink? The third Sunday of Advent is called Gaudete Sunday, and gaudete means rejoice! We're halfway through Advent, so we light a happy pink candle. The priest can wear pink that day too.",
+   "words": [
+    [
+     0.472,
+     0.649,
+     "Why"
+    ],
+    [
+     0.66,
+     0.788,
+     "is"
+    ],
+    [
+     0.796,
+     0.973,
+     "one"
+    ],
+    [
+     0.985,
+     1.31,
+     "candle"
+    ],
+    [
+     1.33,
+     1.557,
+     "pink?"
+    ],
+    [
+     2.396,
+     2.539,
+     "The"
+    ],
+    [
+     2.549,
+     2.748,
+     "third"
+    ],
+    [
+     2.76,
+     3.125,
+     "Sunday"
+    ],
+    [
+     3.148,
+     3.292,
+     "of"
+    ],
+    [
+     3.301,
+     3.666,
+     "Advent"
+    ],
+    [
+     3.69,
+     3.833,
+     "is"
+    ],
+    [
+     3.843,
+     4.097,
+     "called"
+    ],
+    [
+     4.113,
+     4.423,
+     "Gaudete"
+    ],
+    [
+     4.442,
+     4.807,
+     "Sunday,"
+    ],
+    [
+     5.315,
+     5.686,
+     "and"
+    ],
+    [
+     5.71,
+     6.287,
+     "gaudete"
+    ],
+    [
+     6.324,
+     6.799,
+     "means"
+    ],
+    [
+     6.829,
+     7.613,
+     "rejoice!"
+    ],
+    [
+     8.501,
+     8.66,
+     "We're"
+    ],
+    [
+     8.671,
+     8.964,
+     "halfway"
+    ],
+    [
+     8.983,
+     9.143,
+     "through"
+    ],
+    [
+     9.153,
+     9.446,
+     "Advent,"
+    ],
+    [
+     9.943,
+     10.112,
+     "so"
+    ],
+    [
+     10.122,
+     10.244,
+     "we"
+    ],
+    [
+     10.252,
+     10.468,
+     "light"
+    ],
+    [
+     10.482,
+     10.604,
+     "a"
+    ],
+    [
+     10.611,
+     10.827,
+     "happy"
+    ],
+    [
+     10.841,
+     11.057,
+     "pink"
+    ],
+    [
+     11.07,
+     11.38,
+     "candle."
+    ],
+    [
+     12.292,
+     12.425,
+     "The"
+    ],
+    [
+     12.434,
+     12.72,
+     "priest"
+    ],
+    [
+     12.738,
+     12.922,
+     "can"
+    ],
+    [
+     12.934,
+     13.118,
+     "wear"
+    ],
+    [
+     13.13,
+     13.365,
+     "pink"
+    ],
+    [
+     13.38,
+     13.564,
+     "that"
+    ],
+    [
+     13.576,
+     13.76,
+     "day"
+    ],
+    [
+     13.772,
+     13.905,
+     "too."
+    ]
+   ],
+   "dur": 14.03
+  },
+  "light-candle": {
+   "text": "Now light the first purple candle. Tap it!",
+   "key": "arcas|1.0|Now light the first purple candle. Tap it!",
+   "words": [
+    [
+     0.417,
+     0.589,
+     "Now"
+    ],
+    [
+     0.6,
+     0.82,
+     "light"
+    ],
+    [
+     0.834,
+     0.958,
+     "the"
+    ],
+    [
+     0.966,
+     1.186,
+     "first"
+    ],
+    [
+     1.2,
+     1.468,
+     "purple"
+    ],
+    [
+     1.485,
+     1.8,
+     "candle."
+    ],
+    [
+     2.62,
+     2.781,
+     "Tap"
+    ],
+    [
+     2.792,
+     2.909,
+     "it!"
+    ]
+   ],
+   "dur": 3.19
+  },
+  "light-candle-recap": {
+   "text": "Which candle do we light first? Purple, or pink?",
+   "key": "arcas|1.0|Which candle do we light first? Purple, or pink?",
+   "words": [
+    [
+     0.511,
+     0.728,
+     "Which"
+    ],
+    [
+     0.742,
+     1.052,
+     "candle"
+    ],
+    [
+     1.072,
+     1.194,
+     "do"
+    ],
+    [
+     1.202,
+     1.324,
+     "we"
+    ],
+    [
+     1.332,
+     1.548,
+     "light"
+    ],
+    [
+     1.562,
+     1.779,
+     "first?"
+    ],
+    [
+     2.581,
+     2.824,
+     "Purple,"
+    ],
+    [
+     2.839,
+     2.952,
+     "or"
+    ],
+    [
+     2.959,
+     3.159,
+     "pink?"
     ]
    ],
    "dur": 3.43
   },
-  "goodbye": {
-   "text": "Great remembering! Next week, we light the second purple candle. See you then!",
-   "key": "apollo|1.0|Great remembering! Next week, we light the second purple candle. See you then!",
+  "lit": {
+   "text": "You lit it! One purple candle for the first week of Advent.",
+   "key": "arcas|1.0|You lit it! One purple candle for the first week of Advent.",
    "words": [
     [
-     0.333,
-     0.669,
-     "Great"
+     0.41,
+     0.523,
+     "You"
     ],
     [
-     0.69,
-     1.326,
-     "remembering!"
+     0.53,
+     0.687,
+     "lit"
     ],
     [
-     1.904,
-     2.514,
-     "Next"
+     0.697,
+     0.811,
+     "it!"
     ],
     [
-     2.553,
-     2.946,
-     "week,"
+     1.668,
+     1.848,
+     "One"
     ],
     [
-     3.11,
-     3.233,
-     "we"
-    ],
-    [
-     3.241,
-     3.458,
-     "light"
-    ],
-    [
-     3.472,
-     3.594,
-     "the"
-    ],
-    [
-     3.602,
-     3.914,
-     "second"
-    ],
-    [
-     3.934,
-     4.198,
+     1.859,
+     2.139,
      "purple"
     ],
     [
-     4.215,
-     4.526,
+     2.157,
+     2.487,
+     "candle"
+    ],
+    [
+     2.508,
+     2.689,
+     "for"
+    ],
+    [
+     2.7,
+     2.83,
+     "the"
+    ],
+    [
+     2.838,
+     3.068,
+     "first"
+    ],
+    [
+     3.083,
+     3.263,
+     "week"
+    ],
+    [
+     3.275,
+     3.405,
+     "of"
+    ],
+    [
+     3.413,
+     3.743,
+     "Advent."
+    ]
+   ],
+   "dur": 3.99
+  },
+  "teach": {
+   "text": "Now you're the teacher! Your class wants to know what Advent is. Which sentence goes on the board? Four weeks of getting ready for Jesus, the week we open our presents, or the end of the Christmas season?",
+   "key": "arcas|1.0|Now you're the teacher! Your class wants to know what Advent is. Which sentence goes on the board? Four weeks of getting ready for Jesus, the week we open our presents, or the end of the Christmas season?",
+   "words": [
+    [
+     0.493,
+     0.647,
+     "Now"
+    ],
+    [
+     0.657,
+     0.811,
+     "you're"
+    ],
+    [
+     0.821,
+     0.932,
+     "the"
+    ],
+    [
+     0.939,
+     1.179,
+     "teacher!"
+    ],
+    [
+     2.191,
+     2.355,
+     "Your"
+    ],
+    [
+     2.365,
+     2.574,
+     "class"
+    ],
+    [
+     2.588,
+     2.842,
+     "wants"
+    ],
+    [
+     2.858,
+     2.976,
+     "to"
+    ],
+    [
+     2.984,
+     3.147,
+     "know"
+    ],
+    [
+     3.158,
+     3.321,
+     "what"
+    ],
+    [
+     3.331,
+     3.631,
+     "Advent"
+    ],
+    [
+     3.65,
+     3.768,
+     "is."
+    ],
+    [
+     4.589,
+     4.794,
+     "Which"
+    ],
+    [
+     4.807,
+     5.147,
+     "sentence"
+    ],
+    [
+     5.168,
+     5.374,
+     "goes"
+    ],
+    [
+     5.387,
+     5.503,
+     "on"
+    ],
+    [
+     5.51,
+     5.626,
+     "the"
+    ],
+    [
+     5.634,
+     5.839,
+     "board?"
+    ],
+    [
+     6.753,
+     6.934,
+     "Four"
+    ],
+    [
+     6.945,
+     7.176,
+     "weeks"
+    ],
+    [
+     7.19,
+     7.321,
+     "of"
+    ],
+    [
+     7.329,
+     7.61,
+     "getting"
+    ],
+    [
+     7.628,
+     7.858,
+     "ready"
+    ],
+    [
+     7.873,
+     8.054,
+     "for"
+    ],
+    [
+     8.065,
+     8.396,
+     "Jesus,"
+    ],
+    [
+     8.755,
+     8.879,
+     "the"
+    ],
+    [
+     8.887,
+     9.059,
+     "week"
+    ],
+    [
+     9.07,
+     9.195,
+     "we"
+    ],
+    [
+     9.203,
+     9.47,
+     "open"
+    ],
+    [
+     9.487,
+     9.66,
+     "our"
+    ],
+    [
+     9.671,
+     10.082,
+     "presents,"
+    ],
+    [
+     10.607,
+     10.725,
+     "or"
+    ],
+    [
+     10.732,
+     10.85,
+     "the"
+    ],
+    [
+     10.857,
+     11.02,
+     "end"
+    ],
+    [
+     11.03,
+     11.148,
+     "of"
+    ],
+    [
+     11.155,
+     11.273,
+     "the"
+    ],
+    [
+     11.28,
+     11.624,
+     "Christmas"
+    ],
+    [
+     11.646,
+     11.899,
+     "season?"
+    ]
+   ],
+   "dur": 12.11
+  },
+  "teach-recap": {
+   "text": "What is Advent?",
+   "key": "arcas|1.0|What is Advent?",
+   "words": [
+    [
+     0.492,
+     0.64,
+     "What"
+    ],
+    [
+     0.65,
+     0.757,
+     "is"
+    ],
+    [
+     0.764,
+     1.036,
+     "Advent?"
+    ]
+   ],
+   "dur": 1.31
+  },
+  "taught": {
+   "text": "Your class learned it! You're a great teacher.",
+   "key": "arcas|1.0|Your class learned it! You're a great teacher.",
+   "words": [
+    [
+     0.524,
+     0.696,
+     "Your"
+    ],
+    [
+     0.707,
+     0.928,
+     "class"
+    ],
+    [
+     0.942,
+     1.162,
+     "learned"
+    ],
+    [
+     1.176,
+     1.301,
+     "it!"
+    ],
+    [
+     2.299,
+     2.439,
+     "You're"
+    ],
+    [
+     2.448,
+     2.549,
+     "a"
+    ],
+    [
+     2.555,
+     2.773,
+     "great"
+    ],
+    [
+     2.787,
+     3.004,
+     "teacher."
+    ]
+   ],
+   "dur": 3.23
+  },
+  "remember": {
+   "text": "Let's remember! Four quick questions.",
+   "key": "arcas|1.0|Let's remember! Four quick questions.",
+   "words": [
+    [
+     0.574,
+     0.758,
+     "Let's"
+    ],
+    [
+     0.77,
+     1.074,
+     "remember!"
+    ],
+    [
+     2.076,
+     2.245,
+     "Four"
+    ],
+    [
+     2.256,
+     2.473,
+     "quick"
+    ],
+    [
+     2.486,
+     2.938,
+     "questions."
+    ]
+   ],
+   "dur": 3.07
+  },
+  "goodbye": {
+   "text": "Great remembering! Next week, we light the second purple candle. See you then!",
+   "key": "arcas|1.0|Great remembering! Next week, we light the second purple candle. See you then!",
+   "words": [
+    [
+     0.423,
+     0.641,
+     "Great"
+    ],
+    [
+     0.655,
+     1.069,
+     "remembering!"
+    ],
+    [
+     1.917,
+     2.22,
+     "Next"
+    ],
+    [
+     2.24,
+     2.435,
+     "week,"
+    ],
+    [
+     2.448,
+     2.589,
+     "we"
+    ],
+    [
+     2.598,
+     2.847,
+     "light"
+    ],
+    [
+     2.863,
+     3.004,
+     "the"
+    ],
+    [
+     3.013,
+     3.371,
+     "second"
+    ],
+    [
+     3.394,
+     3.698,
+     "purple"
+    ],
+    [
+     3.718,
+     4.076,
      "candle."
     ],
     [
-     4.974,
-     5.179,
+     4.97,
+     5.089,
      "See"
     ],
     [
-     5.192,
-     5.396,
+     5.097,
+     5.215,
      "you"
     ],
     [
-     5.409,
-     5.692,
+     5.223,
+     5.387,
      "then!"
     ]
    ],
-   "dur": 5.71
+   "dur": 5.55
   }
  }
 }
