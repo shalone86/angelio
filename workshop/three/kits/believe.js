@@ -358,10 +358,9 @@
     box(0.05, wh, 0.08, "#ffffff", wx, wy + wh / 2, -2.18);
     box(ww, 0.05, 0.08, "#ffffff", wx, wy + wh / 2, -2.18);
     const out = outside(THREE, scene, { x: wx, z: -2.28, day: 1 });
-    // the bed: frame, mattress, pillow, a blue blanket (the kid sleeps under it at night)
+    // the bed: frame, mattress, pillow (the kid lies on top at night)
     box(1.1, 0.3, 2.0, "#8a5a32", -1.6, 0.15, -1.1); box(1.1, 0.7, 0.08, "#8a5a32", -1.6, 0.35, -2.1);
     box(1.0, 0.14, 1.9, "#ffffff", -1.6, 0.37, -1.1); box(0.6, 0.1, 0.32, "#f8f2ff", -1.6, 0.49, -1.85);
-    const blanket = box(1.04, 0.16, 1.2, "#3a78c2", -1.6, 0.52, -0.68); const blanketAm = blanket.position.y;
     box(0.4, 0.45, 0.4, "#a8743f", -0.75, 0.225, -1.9);
     const lampShade = box(0.22, 0.18, 0.22, "#ffe8a8", -0.75, 0.62, -1.9, { emissive: new THREE.Color("#000000") });
     box(0.04, 0.15, 0.04, "#666", -0.75, 0.5, -1.9);
@@ -407,7 +406,6 @@
         out.setDay(1 - night);
         hemi.intensity = 0.8 - night * 0.5; sun.intensity = 0.6 * (1 - night);
         lamp.intensity = night * 1.4; lampShade.material.emissive.set("#000000").lerp(new THREE.Color("#c08a30"), night);
-        blanket.scale.y = 1 + night * 2; blanket.position.y = blanketAm + night * 0.16;   // tucked in: a puffy blanket over the kid
       },
     };
   };
