@@ -20,6 +20,70 @@ export const normalizeSpaces = (s) => String(s ?? "")
   .replace(/\s+/g, " ")
   .trim();
 
+const normPrefix = (s) => String(s ?? "").replace(/[’‘]/g, "'").replace(/^\s+/, "").replace(/ {2,}/g, " ");
+
+/**
+ * Catch a missed capital letter, comma, or apostrophe right as the child types, before they go way past it.
+ * Never blocks any valid accepted prefix (including optional commas or capitals).
+ */
+export function detectMissedMark(prev, ch, item) {
+  const rawCh = ch === "’" || ch === "‘" ? "'" : ch;
+  if (!rawCh || rawCh.length !== 1 || !item) return null;
+  const accepts = (item.accept?.length ? item.accept : [item.answer]).filter(Boolean).map(normalizeSpaces);
+  const p = normPrefix(prev);
+  const next = p + rawCh;
+  if (accepts.some((a) => a.startsWith(next))) return null;
+  const matching = accepts.filter((a) => a.startsWith(p) && a.length > p.length);
+  if (!matching.length) return null;
+
+  if (/^[a-z]$/.test(rawCh) && matching.every((a) => a[p.length] === rawCh.toUpperCase())) {
+    return {
+      kind: "caps", key: "shift", expected: rawCh.toUpperCase(),
+      tip: "This letter needs a capital.",
+      msg: "You forgot a capital letter! Tap ⇧ Shift first.",
+      voice: "You forgot a capital letter! Tap Shift first.",
+    };
+  }
+  if (matching.every((a) => /[,!]/.test(a[p.length])) && matching.some((a) => a[p.length] === ",")) {
+    const skipsComma = matching.some((a) => {
+      const rest = a.slice(p.length + 1);
+      return (rawCh === " " && rest.startsWith(" ")) || (rest.trimStart() && rawCh.toLowerCase() === rest.trimStart()[0].toLowerCase());
+    });
+    if (skipsComma) {
+      return {
+        kind: "comma", key: ",", expected: ",",
+        tip: "A comma goes here.",
+        msg: "You forgot a comma! Tap , here.",
+        voice: "You forgot a comma! Tap the comma key here.",
+      };
+    }
+  }
+  if (matching.every((a) => a[p.length] === "'")) {
+    const skipsApos = matching.some((a) => a[p.length + 1] && rawCh.toLowerCase() === a[p.length + 1].toLowerCase());
+    if (skipsApos) {
+      return {
+        kind: "apostrophe", key: "'", expected: "'",
+        tip: "An apostrophe goes here.",
+        msg: "You forgot an apostrophe! Tap ' here.",
+        voice: "You forgot an apostrophe! Tap the apostrophe key here.",
+      };
+    }
+  }
+  return null;
+}
+
+/** Catch a lowercase first letter right away on open-ended writing when a capital is required. */
+export function detectMissedFreeMark(prev, ch, item) {
+  if (item?.checklist && !item.checklist.includes("caps")) return null;
+  if (String(prev ?? "").trim() !== "" || !/^[a-z]$/.test(ch)) return null;
+  return {
+    kind: "caps", key: "shift", expected: ch.toUpperCase(),
+    tip: "Start with a capital letter.",
+    msg: "You forgot a capital letter! Tap ⇧ Shift first.",
+    voice: "You forgot a capital letter! Tap Shift first.",
+  };
+}
+
 /**
  * Given the live `typed` string, exact `target`, and current `shiftOn` state, return which
  * keyboard key should gently glow for beginners: `"shift"`, `"back"`, `"check"`, `" "`,

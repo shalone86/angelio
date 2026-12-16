@@ -6,7 +6,7 @@ import { stagesFor } from "../public/js/today.js";
 import { isIntro } from "../public/js/kit/today.js";
 import {
   GRADES, LEVELS, PER_LEVEL, EARLY_WRITE_PER_LEVEL, itemsPerLevel, levelById, makeLevel, starsFor,
-  nextGuidedKey, checkTypedSentence, checkFreeWrite, isTypeable, evaluateChecklist,
+  nextGuidedKey, detectMissedMark, detectMissedFreeMark, checkTypedSentence, checkFreeWrite, isTypeable, evaluateChecklist,
   passageLines, todoParts, todoVoice,
 } from "../public/js/writing.js";
 import { PASSAGE_LABELS, directionPhrases } from "../public/js/writing-check.js";
@@ -315,4 +315,59 @@ test("1st and 2nd grade typing levels ask 3 items while non-typing and Grades 3â
       assert.equal(itemsPerLevel(l), PER_LEVEL, l.id);
     }
   }
+});
+
+test("live missed-mark guard catches missed capitals, commas, and apostrophes immediately without blocking valid paths", () => {
+  // Missed opening capital & mid-sentence proper noun capital
+  const dog = { answer: "The dog ran." };
+  assert.equal(detectMissedMark("", "t", dog).kind, "caps");
+  assert.equal(detectMissedMark("", "T", dog), null);
+
+  const sunday = levelById("g2-fix-type").items.find((it) => it.answer === "We sing hymns on Sunday.");
+  assert.equal(detectMissedMark("We sing hymns on ", "s", sunday).kind, "caps");
+  assert.equal(detectMissedMark("We sing hymns on ", "S", sunday), null);
+
+  // Optional capital ("Dad" or "dad") is NOT blocked
+  const dad = levelById("g2-fix-type").items.find((it) => it.answer === "Where did Dad put his keys?");
+  assert.equal(detectMissedMark("Where did ", "d", dad), null);
+
+  // Required apostrophe
+  const cant = levelById("g2-fix-type").items.find((it) => it.answer === "We can't play outside in the storm.");
+  assert.equal(detectMissedMark("We can", "t", cant).kind, "apostrophe");
+  assert.equal(detectMissedMark("We can", "'", cant), null);
+
+  const dont = levelById("g2-fix-type").items.find((it) => it.answer === "Don't forget your helmet today.");
+  assert.equal(detectMissedMark("Don", "t", dont).kind, "apostrophe");
+
+  // Required comma vs optional comma
+  const pack = levelById("g2-fix-type").items.find((it) => it.answer === "Sam packed apples, cheese, and bread.");
+  assert.equal(detectMissedMark("Sam packed apples", " ", pack).kind, "comma");
+  assert.equal(detectMissedMark("Sam packed apples", "c", pack).kind, "comma");
+  assert.equal(detectMissedMark("Sam packed apples", ",", pack), null);
+  // Oxford comma is optional in accept list, so skipping it is NOT blocked
+  assert.equal(detectMissedMark("Sam packed apples, cheese", " ", pack), null);
+
+  // Alternates (, or !) on Wow
+  const wow = levelById("g2-fix-type").items.find((it) => it.answer === "Wow, that red kite flew high!");
+  assert.equal(detectMissedMark("Wow", " ", wow).kind, "comma");
+  assert.equal(detectMissedMark("Wow", "!", wow), null);
+
+  // Optional comma in g2-combine-type is allowed
+  const rain = levelById("g2-combine-type").items[0];
+  assert.equal(detectMissedMark("The rain stopped", " ", rain), null);
+
+  // Free writing opening capital check
+  const free = { checklist: ["caps", "end", "words"] };
+  assert.equal(detectMissedFreeMark("", "t", free).kind, "caps");
+  assert.equal(detectMissedFreeMark("", "T", free), null);
+  assert.equal(detectMissedFreeMark("The", "d", free), null);
+  assert.equal(detectMissedFreeMark("", "t", { checklist: ["words", "skill"] }), null);
+
+  // app.js wires alert banner, screen shake, and Stage-2 highlight
+  const src = fs.readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
+  assert.match(src, /detectMissedMark/);
+  assert.match(src, /detectMissedFreeMark/);
+  assert.match(src, /forgot-alert/);
+  assert.match(src, /FX\.shake\(ctx\.board\.closest\("\.play"\)/);
+  assert.match(src, /Oops! You forgot something!/);
 });
