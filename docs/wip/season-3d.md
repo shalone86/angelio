@@ -5,8 +5,9 @@ first). Approved by him: Advent, Philip's Fast, Jesse Tree, Christmas (all but m
 Birthday. Church icons are voxel icons in gold foil (he liked those better than photo icons); the feast's real icon stays
 on the tetrapod. Incense smoke from his censer voxel (#ccffff, ported from Candle Rack) is in core.js.
 **Next step:**
-1. Music (in progress): MIDI-style notes + WebAudio instruments, a public-domain Christmas hymn as a lofi-beat chiptune,
-   8 or 16 bar loop. Show him a sample page first. Then the 3D player plays it under the voice and the video export
+1. Music (in progress): `workshop/three/music.js` (hymn notes → WebAudio chiptune lead + lofi beat, works offline for
+   the video); sample page `three/music-test/make.mjs` sent to him Dec 16: Adeste Fideles (8 bars), Silent Night (16).
+   Waiting for his pick and notes. Then the 3D player plays it under the voice and the video export
    includes it. No 3D lesson has music yet; he'll pick music for all of them (believe-3d 01, 02; celebrate-3d 01–07).
 2. Then one lesson at a time: Epiphany (7 collisions to fix), Theophany (4), Birthday (0). Show each before the next.
 3. Later: bring his game effects into the lessons so they match (Match: foil/holographic cards `apps/match/public/js/card3d.js`;
