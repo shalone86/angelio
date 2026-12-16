@@ -59,10 +59,21 @@ stage:
     church:
       set: byzantine-church
       cast:
-        priest:   { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair }, mark: priest, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
-        kid-ch:   { body: child, figure: child-idle, mark: kid-pray, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c0262d", shoes: "#3a2a20" } }
-        mom-ch:   { body: woman, figure: woman-idle, mark: mom-pray, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        dad-ch:   { body: man-beard, figure: man-beard-idle, mark: dad-pray, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+        # his priest censing; purple phelonion for the fast, the censer's coals glowing
+        priest:   { body: man-beard, figure: east-priest-cense, mark: priest-cense, recolor: { "#3399cc": "#6e2a6a", "#ffff33": "#e0b84c", "#ccffff": "#ff8a2a" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#6e2a6a" } }
+        kid-ch:   { body: child, figure: child-idle, mark: row2-c, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c0262d", shoes: "#3a2a20" } }
+        mom-ch:   { body: woman, figure: woman-idle, mark: row1-d, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-ch:   { body: man-beard, figure: man-beard-idle, mark: row1-c, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+        # the Divine Liturgy: altar boys with ripidia, and the parish standing in neat rows
+        server-l: { body: east-server, figure: east-server-ripidion-idle, mark: server-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
+        server-r: { body: east-server, figure: east-server-ripidion-idle, mark: server-r, look: { hair: "#c08a4a", eyes: "#2a1a10", skin: "#e8b890" } }
+        gma-ch:   { body: grandmother, figure: grandmother-idle, mark: row1-b, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
+        gpa-ch:   { body: grandfather, figure: grandfather-idle, mark: row1-a, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
+        man-ch:   { body: man, figure: man-idle, mark: row2-d, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#4a4a5a", belt: "#2a2020", shoes: "#2a2020" } }
+        woman-ch: { body: woman, figure: woman-idle, mark: row2-a, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
+        girl-ch:  { body: child-girl, figure: child-girl-idle, mark: row2-b, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#c04a7a", shoes: "#2a2020" } }
+      props:
+        tetrapod: { kit: tetrapod, mark: tetrapod, image: nativity }   # the feast's icon on the tetrapod
     supper:
       set: family
       cast:
@@ -91,7 +102,7 @@ sections:
       - { source: ccc-1203, cite: "CCC 1203", text: "and the Byzantine, Alexandrian or Coptic, Syriac, Armenian, Maronite and Chaldean rites", checked: "vatican.va, Dec 7" }
     cues:
       - { at: 0, camera: dad, card: none }
-      - { at: In the East, go: church, camera: wide, light: church.candles }
+      - { at: In the East, go: church, camera: liturgy, light: church.candles }
       - { at: catechism, camera: icons }
 
   - id: quote

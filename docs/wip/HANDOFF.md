@@ -9,7 +9,7 @@ running notes) and `docs/wip/game-notes.md` (game notes, nothing started). Every
 - **Christmas:** approved ("Christmas is good!").
 - **Advent:** he said "otherwise this one is good" once the church wreath had three lit candles (2 purple, 1 pink).
   That fix is made and republished. Before setting `status: reviewed` or sending it, ask him plainly to approve it.
-- **Philip's Fast:** updated with Helena voice, `veni-emmanuel` at 8%, and real `outside()` night window in `SETS.family` (`three/kits/believe.js`); `0` collisions. Waiting for his notes/approval before moving on.
+- **Philip's Fast:** updated with Helena voice, `veni-emmanuel` at 8%, real `outside()` night window in `SETS.family`, and the updated Byzantine church (neat rows, tetrapod with Nativity icon, purple-vested priest censing, altar boys); `0` collisions. Waiting for his notes/approval before moving on.
 - **Next:** Jesse Tree (Arcas), then Epiphany, Theophany and Birthday, one at a time.
 
 **His pose files are in the Studio (Dec 16):** man-poses, woman-poses, east-priest-poses, child-poses and
