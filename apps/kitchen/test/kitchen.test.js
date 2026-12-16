@@ -10,6 +10,7 @@ import {
 import { FOOD_CATALOG, buildFood, foodToScene } from "../public/js/food-voxels.js";
 import { writeVox } from "../../../hub/public/js/voxwrite.js";
 import { readVox } from "../public/js/vox.js";
+import { recolor } from "../public/js/looks.js";
 
 function completeCurrentDish(g, { fastDt = 0.2 } = {}) {
   let guard = 0;
@@ -291,4 +292,14 @@ test("the words follow the chef: sisters, or brothers when a kid picks a monk", 
   // the men use men's models and the women women's (until his chef-idle is drawn)
   const women = new Set(["sister", "automeasure", "autobake", "autoplate"]);
   for (const c of CHEFS) assert.equal(c.models.at(-1), women.has(c.id) ? "woman-idle" : "man-idle", c.id);
+});
+
+test("every chef recolors the dress marker so monk habits never stay pink", () => {
+  for (const chef of CHEFS) {
+    assert.ok(chef.look.dress, `${chef.id} defines look.dress`);
+    assert.notEqual(recolor("#ff9966", chef.look, null), "#ff9966", `${chef.id} recolors #ff9966`);
+  }
+  const lawrence = chefById("novice");
+  assert.equal(recolor("#ff9966", lawrence.look, null), "#5a4030");
+  assert.equal(recolor("#ff9999", lawrence.look, null), "#e8dcc0");
 });

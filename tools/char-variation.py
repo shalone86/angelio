@@ -215,6 +215,22 @@ def top_hat():  # the mayor's: a black top hat with a wide brim and a red band, 
         [(x, 5, 8, "#8a1c24") for x in range(1, 6)] + [(x, y, 8, "#8a1c24") for x in (1, 5) for y in (3, 4)]
 
 
+def straw_hat():  # wide straw sun hat with dark band (Brother Bug-Shooer in Garden Givers)
+    straw, band = "#e2c26b", "#4a3122"
+    return box(0, 6, 1, 6, 7, 7, straw) + box(1, 5, 2, 5, 8, 8, straw) + \
+        [(x, y, 8, band) for x in range(1, 6) for y in range(2, 6) if x in (1, 5) or y in (2, 5)]
+
+
+def work_cap(col, badge="#f4f1e8"):  # baseball / delivery / repair cap with front visor
+    v = box(1, 5, 2, 5, 7, 7, col) + box(1, 5, 1, 1, 7, 7, col) + box(2, 4, 2, 4, 8, 8, col)
+    return [(x, y, z, badge if (x, y, z) == (3, 2, 7) else c) for x, y, z, c in v]
+
+
+def clown_hat():  # striped cone party hat with a bright yellow pom-pom
+    return box(1, 5, 2, 5, 7, 7, "#2e5fa8") + box(2, 4, 2, 5, 8, 8, "#f2c94c") + \
+        box(2, 4, 3, 4, 9, 9, "#c8262f") + [(3, 3, 10, "#ffe169")]
+
+
 HATS = {  # name: (voxels, replaces the crown of hair)
     "skufia": (skullcap("#000011"), True),  # his own cap color
     "klobuk": (klobuk(), True),
@@ -234,6 +250,10 @@ HATS = {  # name: (voxels, replaces the crown of hair)
     "crown-blue": (crown("#1f4a9a"), True),
     "crown-green": (crown("#1d7a3e"), True),
     "top-hat": (top_hat(), True),
+    "straw-hat": (straw_hat(), True),
+    "cap-red": (work_cap("#c8262f", "#f4f1e8"), True),
+    "cap-blue": (work_cap("#2e5fa8", "#ffd75e"), True),
+    "clown-hat": (clown_hat(), True),
 }
 
 
@@ -581,6 +601,30 @@ def east_priest_sprinkle():
     return head_b, kids, pal, out
 
 
+def gardener_double(pose="idle"):
+    """Sister Double Harvest: Marian blue nun carrying a woven harvest basket in front."""
+    head_b, kids, pal, frames = nun("#eeeeee", "#111111", "#2e5fa8", "#d8c7a0", pose=pose)
+    out = []
+    for f in frames:
+        v = {}
+        for x, y, z, c in f:
+            if z == 1 and x in (1, 5) and c == "#cccc99":
+                if y == 3: v[(x, y, z)] = "#2e5fa8"
+                continue
+            v[(x, y, z)] = c
+        for x in (1, 5):
+            v[(x, 3, 2)] = "#2e5fa8"
+            v[(x, 2, 1)] = "#cccc99"
+        for x in (2, 3, 4):
+            for y in (0, 1):
+                v[(x, y, 1)] = "#c99449"
+        v[(2, 1, 2)] = "#df2935"
+        v[(3, 0, 2)] = "#f59e0b"
+        v[(4, 1, 2)] = "#50b058"
+        out.append([(*k, c) for k, c in v.items()])
+    return head_b, kids, pal, out
+
+
 def with_beard(frames):
     """His bearded man's beard (hair color on the 3 voxels under the face, from eye to eye: what man-beard-idle adds to
     man-idle) on any of his man's frames, found by the eyes. A frame with the eyes hidden (peek) uses the last one seen,
@@ -623,11 +667,130 @@ def man_beard_poses():
     return h, k, p, with_beard(f)
 
 
+def gardener_patient(pose="idle"):
+    """Brother Patient: older monk with grandfather's balding gray head on a warm brown monk habit."""
+    head_b, kids, pal, frames = monk("#6b4a2a", "#6b4a2a", "#d8c7a0", pose=pose)
+    _, _, _, gp = read("grandfather-idle")
+    head = [(x, y, z, c) for x, y, z, c in gp[0] if z >= 4 and y >= 2 and c != INSIDE]
+    out = []
+    for f in frames:
+        dz = 7 - max(z for _, _, z, _ in f)
+        body = [v for v in f if (v[2] < 4 - dz or v[1] < 2)]
+        out.append(body + [(x, y, z - dz, c) for x, y, z, c in head])
+    return head_b, kids, pal, out
+
+
+def gardener_green(pose="idle"):
+    """Sister Green Thumb: plum habit, white coif, black veil, green apron, and a sprout on her coif."""
+    head_b, kids, pal, frames = nun("#eeeeee", "#111111", "#6b3fa0", "#d8c7a0", pose=pose)
+    out = []
+    for f in frames:
+        top_z = max(z for _, _, z, _ in f)
+        v = {(x, y, z): ("#3d8c4a" if (y == 3 and 2 <= x <= 4 and z in (0, 1, 2)) else c) for x, y, z, c in f}
+        v[(5, 1, top_z)] = "#50b058"
+        v[(6, 2, top_z)] = "#73cf58"
+        out.append([(*k, c) for k, c in v.items()])
+    return head_b, kids, pal, out
+
+
+def porter_pizza(pose="idle"):
+    """Pizza delivery guy in red uniform, white apron, red visor cap, holding a wide tan pizza box."""
+    head_b, kids, pal, frames = read(f"man-{pose}")
+    out = []
+    for f in frames:
+        v = {}
+        for x, y, z, c in f:
+            if c == INSIDE: continue
+            if z == 1 and x in (1, 5) and c == "#cccc99":
+                if y == 3: v[(x, y, z)] = "#c8262f"
+                continue
+            if c == "#ffcc99":
+                c = "#f4f1e8" if (2 <= x <= 4 and y == 3 and z in (1, 2)) else "#c8262f"
+            elif c == "#ffcccc":
+                c = "#1b1410"
+            v[(x, y, z)] = c
+        for x in (1, 5):
+            v[(x, 2, 1)] = "#cccc99"
+        for x in range(1, 6):
+            for y in range(0, 3):
+                v[(x, y, 2)] = "#f0dcb3" if y == 0 else "#e5c998"
+        v[(3, 1, 2)] = "#c8262f"
+        out.append([(*k, c) for k, c in v.items()])
+    return head_b, kids, pal, put_hat(out, "cap-red")
+
+
+def porter_repair(pose="idle"):
+    """Handyman in blue work cap, tan shirt, blue overalls, holding a red toolbox."""
+    head_b, kids, pal, frames = read(f"man-{pose}")
+    out = []
+    for f in frames:
+        v = {}
+        for x, y, z, c in f:
+            if c == INSIDE: continue
+            if z == 1 and x in (1, 5) and c == "#cccc99":
+                if y == 3: v[(x, y, z)] = "#d6a360"
+                continue
+            if c == "#ffcc99":
+                c = "#2e5fa8" if (2 <= x <= 4 and z in (1, 2)) else "#d6a360"
+            elif c == "#ffcccc":
+                c = "#4a3122"
+            v[(x, y, z)] = c
+        for x in (1, 5):
+            v[(x, 2, 1)] = "#cccc99"
+        for x in (2, 3, 4):
+            for y in (0, 1, 2):
+                for z in (1, 2):
+                    v[(x, y, z)] = "#c8262f"
+            v[(x, 1, 3)] = "#9ea6b2"
+        v[(3, 0, 2)] = "#d8dce2"
+        out.append([(*k, c) for k, c in v.items()])
+    return head_b, kids, pal, put_hat(out, "cap-blue")
+
+
+def porter_clown(pose="idle"):
+    """Birthday clown: curly orange-red hair, party cone hat, cherry red nose, ruffled collar, colorful suit, red shoes."""
+    head_b, kids, pal, frames = read(f"man-{pose}")
+    out = []
+    for f in frames:
+        top = max(z for _, _, z, _ in f)
+        v = {}
+        shoes = []
+        for x, y, z, c in f:
+            if c == INSIDE: continue
+            if c == HAIR: c = "#e85a24"
+            elif c == "#ffcc99": c = "#2e5fa8" if x in (1, 5) else "#f2c94c"
+            elif c == "#ffcccc":
+                c = "#d92626"
+                shoes.append((x, y))
+            v[(x, y, z)] = c
+        for x, y in shoes:
+            v[(x, y - 1, 0)] = "#d92626"
+        for sx in (0, 6):
+            for sy in (3, 4):
+                v[(sx, sy, top - 2)] = "#e85a24"
+        v[(3, 1, top - 2)] = "#e01e26"
+        collar_z = top - 4
+        for x in (2, 3, 4):
+            v[(x, 2, collar_z)] = "#f7f5ee"
+        for z in (1, 2):
+            if z < collar_z:
+                v[(3, 2, z)] = "#c8262f"
+        out.append([(*k, c) for k, c in v.items()])
+    return head_b, kids, pal, put_hat(out, "clown-hat")
+
+
 MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old-man-poses": old_man_poses,
           **{k: (lambda v=v: nun(*v)) for k, v in NUNS.items()},
           **{k: (lambda v=v: monk(*v)) for k, v in MONKS.items()},
           "monk-orthodox-skufia-idle": lambda: with_hat(lambda: monk(*MONKS["monk-orthodox-idle"]), "skufia"),
           "monk-orthodox-klobuk-idle": lambda: with_hat(lambda: monk(*MONKS["monk-orthodox-idle"]), "klobuk"),
+          **{f"gardener-bugs-{pose}": (lambda pose=pose: with_hat(lambda: monk("#2f6b3f", "#2f6b3f", "#d8c7a0", pose=pose), "straw-hat")) for pose in ("idle", "walk")},
+          **{f"gardener-double-{pose}": (lambda pose=pose: gardener_double(pose)) for pose in ("idle", "walk")},
+          **{f"gardener-patient-{pose}": (lambda pose=pose: gardener_patient(pose)) for pose in ("idle", "walk")},
+          **{f"gardener-green-{pose}": (lambda pose=pose: gardener_green(pose)) for pose in ("idle", "walk")},
+          **{f"pizza-{pose}": (lambda pose=pose: porter_pizza(pose)) for pose in ("idle", "walk")},
+          **{f"repair-{pose}": (lambda pose=pose: porter_repair(pose)) for pose in ("idle", "walk")},
+          **{f"clown-{pose}": (lambda pose=pose: porter_clown(pose)) for pose in ("idle", "walk")},
           "mary-idle": mary_idle, "shepherd-idle": shepherd_idle,
           "magi-old-idle": lambda: with_hat(old_man_idle, "crown-red"),
           # for games that recolor habits themselves (Monastery Porter): his marker colors kept, only the coif fixed white

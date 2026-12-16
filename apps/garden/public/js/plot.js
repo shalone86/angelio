@@ -12,11 +12,19 @@ const SIDE_HEX = { blue: "#2f7de1", red: "#e0453f" }; // the Play together color
 
 const ART = typeof location !== "undefined" && /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
 
+export const SPECIALIST_IDS = ["bugs", "double", "patient", "green"];
+
 export const MODELS = [
   "monk-idle", "monk-walk", "nun-idle", "nun-walk",
+  ...SPECIALIST_IDS.flatMap((id) => [`gardener-${id}-idle`, `gardener-${id}-walk`]),
   "man-walk", "man-idle", "woman-walk", "woman-idle",
   "bug-idle", "bug-walk", "bird-idle", "bird-walk", "squirrel-idle", "squirrel-walk", "raccoon-idle", "raccoon-walk",
 ];
+
+/** Default look colors for a Garden Givers monk or nun (white coif is baked in, dark veil on nuns). */
+export function gardenerLook({ nun = false, robe = "#5a4030", veil = "#1c1c22" } = {}, r = Math.random) {
+  return { ...randomLook(r), shirt: robe, dress: robe, belt: "#e8dcc0", shoes: "#2a1a10", hair: nun ? veil : "#3b2818" };
+}
 
 export const TREE_COLLIDER_R = 4.4;
 
@@ -219,10 +227,21 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
     g.userData.frames = [];
     return g;
   };
-  const makePerson = ({ nun = false, robe = "#5a4030" }, scale = 1.0) => {
-    const look = { ...randomLook(), shirt: robe, dress: robe, belt: "#e8dcc0", shoes: "#2a1a10", hair: nun ? robe : "#3b2818" };
-    const order = nun ? ["nun-walk", "woman-walk", "nun-idle", "woman-idle"] : ["monk-walk", "man-walk", "monk-idle", "man-idle"];
-    const idleOrder = nun ? ["nun-idle", "woman-idle", "nun-walk", "woman-walk"] : ["monk-idle", "man-idle", "monk-walk", "man-walk"];
+  const makePerson = ({ id, nun = false, robe = "#5a4030", veil = "#1c1c22" }, scale = 1.0) => {
+    const look = gardenerLook({ nun, robe, veil });
+    const spec = id && SPECIALIST_IDS.includes(id) ? [`gardener-${id}`] : [];
+    const order = [
+      ...spec.map((s) => `${s}-walk`),
+      ...(nun ? ["nun-walk", "woman-walk"] : ["monk-walk", "man-walk"]),
+      ...spec.map((s) => `${s}-idle`),
+      ...(nun ? ["nun-idle", "woman-idle"] : ["monk-idle", "man-idle"]),
+    ];
+    const idleOrder = [
+      ...spec.map((s) => `${s}-idle`),
+      ...(nun ? ["nun-idle", "woman-idle"] : ["monk-idle", "man-idle"]),
+      ...spec.map((s) => `${s}-walk`),
+      ...(nun ? ["nun-walk", "woman-walk"] : ["monk-walk", "man-walk"]),
+    ];
     const g = new THREE.Group();
     const walkMesh = order.map((n) => meshFor(n, look)).find(Boolean) ?? standPerson(robe, look.hair);
     let idleName = null, idleMesh = null;
@@ -296,7 +315,8 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
   }
   if (!stage.vigil) {
     HELPER_POSTS.slice(0, MAX_COURIERS).forEach((post) => {
-      const actor = makePerson({ nun: false, robe: "#5a4030" }, 1.0);
+      const sidePick = two ? (picks?.[post.side] ?? gardener) : gardener;
+      const actor = makePerson({ nun: !!sidePick?.nun, robe: "#5a4030" }, 1.0);
       const basket = makeBasket();
       basket.position.set(0, 2.7, 1.5);
       actor.g.add(basket);

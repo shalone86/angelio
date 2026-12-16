@@ -30,11 +30,50 @@ const DOOR_ARC = [
 /** Semicircle offsets (relative to the usher at the doors) so waiting families never clump on top of each other. */
 export const doorOffsets = (n) => Array.from({ length: n }, (_, i) => DOOR_ARC[i] ?? [((i % 4) - 1.5) * 6.8, 16.4 + Math.floor((i - 7) / 4) * 5.6]);
 
+export const SIT_FRAME = 5;
+
+const shapeKeys = new WeakMap();
+const shapeKey = (fr) => {
+  if (!fr || typeof fr !== "object") return "";
+  if (!shapeKeys.has(fr)) shapeKeys.set(fr, (fr.voxels ?? []).map((v) => v.join(",")).sort().join(";"));
+  return shapeKeys.get(fr);
+};
+/** True when frame `i` of a `<body>-poses` file has its own drawing (not empty, and not an undrawn MagicaVoxel copy). */
+export function frameDrawn(frames = [], i) {
+  const fr = frames[i];
+  if (!fr?.voxels?.length) return false;
+  if (i === 0) return true;
+  const k = shapeKey(fr);
+  return k !== shapeKey(frames[i - 1]) && k !== shapeKey(frames[0]);
+}
+
+/** Ordered model candidates for a seated parishioner (standalone `-sit`, frame 5 of `<body>-poses`, then kneel/idle fallbacks). */
+export function sitCandidates(kind, bearded = false) {
+  const kid = GIRLISH.has(kind) ? "child-girl" : "child";
+  const k = bearded ? "man-beard" : kind;
+  const fb = bearded ? ["man"] : [];
+  const oldPoses = kind === "grandfather" ? [{ slug: "old-man-poses", frames: [SIT_FRAME], sit: true }] : [];
+  return [
+    { slug: `${k}-sit`, sit: true },
+    { slug: `${k}-poses`, frames: [SIT_FRAME], sit: true },
+    ...fb.flatMap((f) => [{ slug: `${f}-sit`, sit: true }, { slug: `${f}-poses`, frames: [SIT_FRAME], sit: true }]),
+    ...oldPoses,
+    `${k}-kneel`,
+    ...fb.map((f) => `${f}-kneel`),
+    `${k}-idle`,
+    ...fb.map((f) => `${f}-idle`),
+    { slug: `${kid}-sit`, sit: true },
+    { slug: `${kid}-poses`, frames: [SIT_FRAME], sit: true },
+    `${kid}-kneel`,
+  ];
+}
+
 /** Every model the game asks for (whichever exist are used; his boy and girl stand in for the rest). */
 export const MODELS = ["usher-idle", "usher-walk", "usher-point", ...["usher-young", "usher-old", "usher-respected"].flatMap((u) => [`${u}-idle`, `${u}-walk`, `${u}-point`]), "server-idle", "server-walk", "priest-idle", "priest-mass-idle", "priest-mass-walk", "priest-kneel",
   "server-cross-walk", "server-cross-idle", "server-candle-walk", "server-candle-idle",
   "east-priest-cense", "east-priest-phelonion-idle", "east-priest-phelonion-walk", "east-server-ripidion-walk", "east-server-ripidion-idle", "east-server-candle-walk", "east-server-candle-idle", "east-server-idle",
-  ...["man-beard", ...KINDS].flatMap((k) => [`${k}-walk`, `${k}-sit`, `${k}-kneel`, `${k}-idle`])];
+  "old-man-poses",
+  ...["man-beard", ...KINDS].flatMap((k) => [`${k}-walk`, `${k}-sit`, `${k}-poses`, `${k}-kneel`, `${k}-idle`])];
 
 export async function loadModels(names = MODELS) {
   const out = {};
@@ -129,17 +168,22 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   }
 
   // ── his models, each person in their own colors ──
-  const meshFor = (name, look) => {
+  const meshFor = (spec, look) => {
+    const name = typeof spec === "string" ? spec : spec.slug;
     const m = models[name];
     if (!m) return null;
+    const frameIdx = typeof spec === "object" && spec.frames
+      ? spec.frames.filter((i) => frameDrawn(m.vox?.frames, i))
+      : m.vox.frames.map((_, i) => i);
+    if (!frameIdx.length) return null;
     const g = new THREE.Group();
-    const all = m.vox.frames.flatMap((_, f) => toScene(m.vox, f));
+    const all = frameIdx.flatMap((f) => toScene(m.vox, f));
     const mid = (k) => (Math.min(...all.map((c) => c[k])) + Math.max(...all.map((c) => c[k]))) / 2;
     const cx = all.length ? mid(0) : 0, cz = all.length ? mid(2) : 0;
     // a candle in his hands (a server's): its tip glows, like Candle Rack (the top of whatever isn't in the plain idle pose)
     const base = /-candle/.test(name) && models[name.replace(/-candle(-walk|-idle)?$/, "-idle")];
     const plain = base ? new Set(base.vox.frames.flatMap((_, f) => toScene(base.vox, f).map((c) => c[3]))) : null;
-    g.userData.frames = m.vox.frames.map((_, f) => {
+    g.userData.frames = frameIdx.map((f, idx) => {
       const cells = toScene(m.vox, f).map(([x, y, z, c]) => [x - cx, y, z - cz, c]);
       const held = plain ? cells.filter((c) => !plain.has(c[3])) : [];
       const top = held.length ? Math.max(...held.map((c) => c[1])) : Infinity;
@@ -156,10 +200,11 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
         const t = new THREE.Mesh(box, new THREE.MeshBasicMaterial({ color: new THREE.Color(c).lerp(new THREE.Color("#ffc94a"), 0.75) })); t.position.set(x, y, z); fr.add(t);
         const halo = new THREE.Sprite(haloMat()); halo.position.set(x, y + 0.4, z); halo.scale.set(2.6, 2.6, 1); halo.userData.halo = true; fr.add(halo);
       }
-      fr.visible = f === 0; g.add(fr); return fr;
+      fr.visible = idx === 0; g.add(fr); return fr;
     });
     g.userData.fps = m.fps;
     g.userData.slug = name;
+    g.userData.isSit = Boolean(typeof spec === "object" && spec.sit);
     tagWalk(g, name, all); // its stride, so it can step by the distance walked (kit/walk.js) instead of its own fps
     return g;
   };
@@ -197,10 +242,11 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
     for (const k of Object.keys(poses)) if (!a.poses[k]) { const st = standIn(hex, k === "sit"); st.visible = false; a.poses[k] = st; a.g.add(st); }
     a.g.scale.setScalar(scale);
     a.pose = (k) => { for (const [n, m] of Object.entries(a.poses)) m.visible = n === k; a.now = k; };
-    a.place = (x, z, pose, turn = Math.PI) => { a.walker.x = null; a.g.position.set(x, pose === "sit" ? 1.2 : 0, z); a.g.rotation.y = turn; a.pose(pose === "stand" ? "idle" : pose); a.move = null; };
+    const sitY = () => (a.poses.sit?.userData?.isSit ? 1.45 : 1.2);
+    a.place = (x, z, pose, turn = Math.PI) => { a.walker.x = null; a.g.position.set(x, pose === "sit" ? sitY() : 0, z); a.g.rotation.y = turn; a.pose(pose === "stand" ? "idle" : pose); a.move = null; };
     /** Walk (or slide, when seated) to x, z after an optional staggered delay; resolves on arrival. */
     a.goTo = (x, z, speed = 16, pose = "walk", end = pose, delay = 0) => new Promise((done) => {
-      const to = new THREE.Vector3(x, end === "sit" ? 1.2 : 0, z);
+      const to = new THREE.Vector3(x, end === "sit" ? sitY() : 0, z);
       a.move = { from: null, to, speed, t: 0, dur: 0.12, delay, pose, end, done };
       if (delay <= 0) {
         a.move.from = a.g.position.clone();
@@ -216,11 +262,11 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   }
   const personPoses = (kind) => {
     const kid = GIRLISH.has(kind) ? "child-girl" : "child";
-    const bearded = kind === "man" && (models["man-beard-walk"] || models["man-beard-kneel"] || models["man-beard-sit"]) && Math.random() < 0.5;
+    const bearded = kind === "man" && (models["man-beard-walk"] || models["man-beard-kneel"] || models["man-beard-sit"] || models["man-beard-poses"]) && Math.random() < 0.5;
     const k = bearded ? "man-beard" : kind, fb = bearded ? ["man"] : [];
     return {
       walk: [`${k}-walk`, ...fb.map((f) => `${f}-walk`), `${kid}-walk`],
-      sit: [`${k}-sit`, ...fb.map((f) => `${f}-sit`), `${k}-kneel`, ...fb.map((f) => `${f}-kneel`), `${k}-idle`, ...fb.map((f) => `${f}-idle`), `${kid}-sit`, `${kid}-kneel`],
+      sit: sitCandidates(kind, bearded),
       idle: [`${k}-idle`, `${k}-walk`, ...fb.map((f) => `${f}-idle`), ...fb.map((f) => `${f}-walk`), `${kid}-idle`, `${kid}-walk`],
     };
   };

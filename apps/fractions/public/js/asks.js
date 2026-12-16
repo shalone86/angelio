@@ -7,6 +7,7 @@ import { visualHtml } from "./visuals.js";
 import { fieldIds, checkEntry, typeKey } from "./entry.js";
 import { inTolerance, snapTo } from "./place.js";
 import { fractionWords } from "./words.js";
+import { nearestSplitSlot } from "./fractions.js";
 
 const SYM_WORD = { "<": "is less than", "=": "equals", ">": "is more than" };
 
@@ -72,11 +73,12 @@ export function makeAsks(h) {
     const W = 292, X0 = 4;
     ctx.board.innerHTML = `${thingLine(q)}<div class="shape-wrap split-wrap tappable"><svg class="shape bar splitbar" viewBox="0 0 300 80" role="img" aria-label="a bar to cut into ${q.n} equal parts"></svg></div><p class="shade-count" aria-live="polite"></p>`;
     const svg = ctx.board.querySelector("svg"), count = ctx.board.querySelector(".shade-count");
+    const allowed = q.slots ?? Array.from({ length: q.grid - 1 }, (_, i) => i + 1);
     const x = (s) => X0 + (s / q.grid) * W;
     const draw = () => {
       const cuts = [...slots].sort((a, b) => a - b), edges = [0, ...cuts, q.grid];
       let out = edges.slice(0, -1).map((s, i) => `<path class="part${i % 2 ? " alt" : ""}" d="M ${x(s)} 8 H ${x(edges[i + 1])} V 56 H ${x(s)} Z"/>`).join("");
-      for (let s = 1; s < q.grid; s++) out += `<line class="notch" x1="${x(s)}" y1="60" x2="${x(s)}" y2="68"/>`;
+      for (const s of allowed) out += `<line class="notch" x1="${x(s)}" y1="58" x2="${x(s)}" y2="70"/>`;
       for (const s of cuts) out += `<line class="cutline" x1="${x(s)}" y1="2" x2="${x(s)}" y2="62"/>`;
       svg.innerHTML = out;
       count.textContent = cuts.length ? `${cuts.length} cut${cuts.length === 1 ? "" : "s"} → ${cuts.length + 1} part${cuts.length ? "s" : ""}` : "Tap the bar to make a cut.";
@@ -88,8 +90,8 @@ export function makeAsks(h) {
       if (done || !ctx.alive()) return;
       const r = svg.getBoundingClientRect();
       const vx = ((e.clientX - r.left) / r.width) * 300;
-      const s = Math.round(((vx - X0) / W) * q.grid);
-      if (s < 1 || s >= q.grid) return;
+      const pos = ((vx - X0) / W) * q.grid;
+      const s = nearestSplitSlot(allowed, pos);
       slots.has(s) ? slots.delete(s) : slots.add(s);
       slots.has(s) ? sfx.key(slots.size) : sfx.back();
       draw();

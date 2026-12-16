@@ -388,7 +388,7 @@ export const COURSE_SCENE_ITEMS = Object.entries(SCENES).map(([id, s]) => ({
 
 // Which course gets which scene: by its id, else by words in its id and title.
 const BY_ID = { advent: "advent", lent: "lent", easter: "easter", prayer: "prayer", angels: "angels", "intro-to-byzantine-rite": "byzantine", "all-about-popes": "popes",
-  "catholic-saints-for-boys": "saints-boys", "catholic-saints-for-girls": "saints-girls", "catholic-comics": "comics" };
+  "catholic-saints-for-boys": "saints-boys", "catholic-saints-for-girls": "saints-girls", "catholic-comics": "comics", believe: "sacraments" };
 const WORDS = [[/advent/, "advent"], [/christmas|nativity/, "christmas"], [/lent\b|ash wednesday/, "lent"], [/easter|holy week|resurrection|tomb/, "easter"],
   [/pray|rosary|mary|marian/, "prayer"], [/angel/, "angels"], [/byzantine|eastern|iconostasis|liturgy/, "byzantine"], [/pope|papacy|peter/, "popes"],
   [/saint.*(girl|women|sister)|(girl|women|sister).*saint/, "saints-girls"], [/saint.*(boy|men|brother)|(boy|men|brother).*saint/, "saints-boys"], [/saint/, "saints"],

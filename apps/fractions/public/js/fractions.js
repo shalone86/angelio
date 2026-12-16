@@ -136,13 +136,23 @@ function qFair(stage, index, rand) {
   };
 }
 
+export function nearestSplitSlot(allowed, pos) {
+  return allowed.reduce((best, cur) => (Math.abs(cur - pos) < Math.abs(best - pos) ? cur : best), allowed[0]);
+}
+
 function qSplit(stage, index, rand, dens = stage.dens) {
   const thing = thingFor("bar", rand);
   const n = pick(rand, dens.filter((d) => d >= 2 && d <= 6));
-  // Grades 1–2: one wrong notch between each right one (halves: 3 notches). Grade 3+: 12 slots, so the cuts must be spaced by eye.
+  // Grades 1–2: only n total tick options (n - 1 right cuts + 1 wrong decoy); Grade 3+: every slot on a >=12 grid.
   const grid = stage.grade <= 2 ? n * 2 : n * Math.ceil(12 / n);
+  let slots;
+  if (stage.grade <= 2) {
+    const want = Array.from({ length: n - 1 }, (_, i) => (i + 1) * 2);
+    const decoy = n === 3 ? 3 : rand() < 0.5 ? 1 : grid - 1;
+    slots = [...want, decoy].sort((a, b) => a - b);
+  }
   return {
-    type: "split", shape: "bar", thing, n, grid,
+    type: "split", shape: "bar", thing, n, grid, ...(slots ? { slots } : {}),
     prompt: `Cut the ${thing.name} into ${numWord(n)} equal parts. Tap the bar where each cut goes.`,
     answer: n,
     hint: `Cut the bar so every part is the same size. ${cap(numWord(n))} parts need ${n - 1} cut${n === 2 ? "" : "s"}.`,

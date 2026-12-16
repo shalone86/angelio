@@ -6,6 +6,8 @@ export { QWERTY_ROWS, normalizeSpaces, nextGuidedKey, checkTypedSentence, evalua
 
 export { GRADES, LEVELS };
 export const PER_LEVEL = 6;
+export const EARLY_WRITE_PER_LEVEL = 3;
+export const itemsPerLevel = (level) => (level?.writeLevel && level.grade <= 2 ? EARLY_WRITE_PER_LEVEL : PER_LEVEL);
 export const levelById = (id) => LEVELS.find((l) => l.id === id);
 
 // ───────── random ─────────
@@ -42,7 +44,7 @@ function shuffleNotSorted(arr, rand, sep = "\n") {
 
 export function makeLevel(level, seed = Date.now()) {
   const rand = seeded(seed);
-  const picked = shuffle(level.items, rand).slice(0, PER_LEVEL);
+  const picked = shuffle(level.items, rand).slice(0, itemsPerLevel(level));
   return picked.map((item) => {
     const type = item.type ?? level.kind;
     if (type === "choose") {

@@ -9,7 +9,7 @@ export const GARDENERS = [
     say: "Brother Gardener is ready with boots and trowel!",
   },
   {
-    id: "sister", name: "Sister Gardener", icon: "👩‍🌾", model: "nun", nun: true, robe: "#5a4030",
+    id: "sister", name: "Sister Gardener", icon: "👩‍🌾", model: "nun", nun: true, robe: "#5a4030", veil: "#1c1c22",
     blurb: "Tends the beds and trees alongside the food bank courier.",
     say: "Sister Gardener is ready to guard the harvest!",
   },
@@ -21,7 +21,7 @@ export const GARDENERS = [
     say: "Brother Bug-Shooer sweeps away every beetle by himself! You watch for birds and fill baskets.",
   },
   {
-    id: "double", name: "Sister Double Harvest", icon: "🧺", model: "nun", nun: true, robe: "#2e5fa8",
+    id: "double", name: "Sister Double Harvest", icon: "🧺", model: "nun", nun: true, robe: "#2e5fa8", veil: "#1c1c22",
     opens: { stage: "orchard", stars: 2 },
     doubleHarvest: true, growScale: 0.88,
     blurb: "One tap harvests two matching items into food bank baskets! Crops regrow a little slower.",
@@ -35,7 +35,7 @@ export const GARDENERS = [
     say: "Brother Patient gives you extra time on every basket, though orders start slightly smaller.",
   },
   {
-    id: "green", name: "Sister Green Thumb", icon: "🌱", model: "nun", nun: true, robe: "#6b3fa0",
+    id: "green", name: "Sister Green Thumb", icon: "🌱", model: "nun", nun: true, robe: "#6b3fa0", veil: "#1c1c22",
     opens: { stage: "vigil", stars: 2 },
     growScale: 1.6, pestStay: 1.25,
     blurb: "Crops ripen and regrow fast and critters take longer to nibble!",

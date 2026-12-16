@@ -10,7 +10,7 @@ import { variantsOf, buildAnimalGroup, VOX_SCALE } from "./animals.js";
 import { stepAgents } from "./steer.js";
 import { createWalker, tagWalk, showWalk } from "./kit/walk.js";
 
-const ART = /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
+const ART = typeof location !== "undefined" && /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
 
 // Where things stand (1 unit = one voxel; his people are 8 tall). The gate is at z = 0, outside is -z, you look toward -z.
 export const DOOR = { x: 0, z: -10 };       // where the visitor at the door stands (just outside)
@@ -28,6 +28,13 @@ const ROBES = { monk: "#5a4030" };
 export const MODELS = ["porter-idle", "porter-walk", "monk-idle", "monk-walk", "nun-idle", "nun-walk", ...ANIMALS.flatMap((a) => [`${a}-idle`, `${a}-walk`]),
   ...["man-beard", ...KINDS].flatMap((k) => [`${k}-walk`, `${k}-idle`]),
   ...VISITORS.filter((v) => !ANIMALS.includes(v.kind)).flatMap((v) => [`${v.id}-idle`, `${v.id}-walk`])]; // (any visitor can have a character of their own: bishop-walk…)
+
+/** Slugs and prop category for special visitors (`pizza`, `clown`, `repair`, `heater`). */
+export function specialVisitorSpec(def) {
+  if (def === "heater" || def === "repair") return { extra: def === "heater" ? ["heater", "repair"] : ["repair"], prop: "repair" };
+  if (def === "pizza" || def === "clown") return { extra: [def], prop: def };
+  return { extra: [def], prop: null };
+}
 
 export async function loadModels(names = MODELS) {
   const out = {};
@@ -262,21 +269,46 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   const folk = new Map();     // visitor id → {a, at (where they were last sent), mode}
   const brothers = new Map(); // outgoing brother id → {a, b}
   const OUT_EXIT = { garden: { x: -28, z: -38 }, bakery: { x: 14, z: -72 }, tower: { x: 28, z: -30 } };
+  function attachVisitorProp(g, prop) {
+    if (prop === "pizza") {
+      block(3.2, 0.7, 1.4, 0, 6.7, 2.2, mat("#c8262f"), g); // delivery cap brim
+      block(4.4, 0.8, 4.4, 0, 2.5, 3.2, mat("#e5c998"), g); // pizza box
+      block(1.6, 0.2, 1.6, 0, 3.3, 3.2, mat("#c8262f"), g); // red shop stamp
+    } else if (prop === "repair") {
+      block(3.2, 0.7, 1.4, 0, 6.7, 2.2, mat("#2e5fa8"), g); // work cap brim
+      block(3.4, 2.0, 2.2, 0, 1.8, 2.9, mat("#c8262f"), g); // red toolbox
+      block(1.8, 0.6, 0.5, 0, 3.8, 2.9, mat("#9ea6b2"), g); // steel handle
+      block(0.8, 0.6, 0.25, 0, 2.5, 4.05, mat("#d8dce2"), g); // latch
+    } else if (prop === "clown") {
+      block(3.2, 0.9, 3.2, 0, 7.6, 0.2, mat("#2e5fa8"), g); // party hat base
+      block(2.2, 0.9, 2.2, 0, 8.5, 0.2, mat("#f2c94c"), g);
+      block(1.2, 0.9, 1.2, 0, 9.4, 0.2, mat("#c8262f"), g);
+      block(0.9, 0.9, 0.9, 0, 10.3, 0.2, mat("#ffe169"), g); // pom-pom
+      block(0.9, 0.9, 0.9, 0, 4.6, 2.2, mat("#e02424"), g); // red nose
+      block(4.6, 0.6, 4.0, 0, 3.3, 0, mat("#f7f5ee"), g); // ruffled collar
+    }
+  }
   function makeVisitor(v) {
     const animal = ANIMALS.includes(v.kind);
     // a sister's house is a convent (house.js): its robed brothers are nuns, and the visitor from the other house is an abbot
     const asNun = v.habit || (v.def === "mother" && v.kind === "grandmother"), asAbbot = v.def === "abbot" || (v.def === "mother" && !asNun);
+    const spec = specialVisitorSpec(v.def);
     const extra = asNun ? [v.def, "nun"]
       : asAbbot ? [v.def, "monk"]
-      : [v.def, ...(v.robe ? ["monk"] : []), ...(v.kind === "man" && hasBeard() && Math.random() < 0.5 ? ["man-beard"] : [])];
+      : [...spec.extra, ...(v.robe ? ["monk"] : []), ...(v.kind === "man" && hasBeard() && Math.random() < 0.5 ? ["man-beard"] : [])];
+    const baseLook = randomLook(Math.random, { older: /grand/.test(v.kind), clothes: true });
     const look = v.def === "mother" && asNun ? { ...robed("#2b2830"), hair: "#2b2830" }
       : asAbbot ? { ...robed("#2b2830"), hair: "#d8d4cc" }
       : v.habit ? { ...robed(v.robe), hair: v.robe }
       : v.robe ? robed(v.robe)
-      : randomLook(Math.random, { older: /grand/.test(v.kind), clothes: true });
+      : v.def === "pizza" ? { ...baseLook, shirt: "#c8262f", belt: "#2a2a2e", shoes: "#1b1410" }
+      : v.def === "repair" || v.def === "heater" ? { ...baseLook, shirt: "#2e5fa8", belt: "#4a3122", shoes: "#4a3122" }
+      : v.def === "clown" ? { ...baseLook, hair: "#d92626", shirt: "#f2c94c", belt: "#2e5fa8", shoes: "#d92626" }
+      : baseLook;
     const animalVariant = animal ? pickAnimalVariant(v.kind) : null;
     const a = animal ? actor({ walk: [`${v.kind}-walk`], idle: [`${v.kind}-idle`, `${v.kind}-walk`] }, randomLook(), 1.05, "#f1ece0", () => critter(v.kind, animalVariant))
       : actor(peoplePoses(v.kind, extra), look, SIZE[v.kind] ?? 1, "#7d8a96");
+    if (!animal && spec.prop && !extra.some((s) => models[`${s}-idle`] || models[`${s}-walk`])) attachVisitorProp(a.g, spec.prop);
     if (animal) shrinkDrawn(a, v.kind);
     if (animal) a.g.scale.setScalar(1.05 * (a.poses.walk.userData.scale ?? 1));
     if (who.glow && (v.answer === "in" || v.answer === "greet")) { const halo = new THREE.Sprite(haloMat()); halo.position.set(0, 6, 0); halo.scale.set(9, 9, 1); halo.userData.glow = true; a.g.add(halo); } // Sister Portress sees who belongs
