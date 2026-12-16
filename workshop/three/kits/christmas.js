@@ -163,7 +163,7 @@
     return {
       marks: {
         manger: { pos: [0, 0, -0.85] },
-        baby: { pos: [-0.04, 0.5, -0.85], face: Math.PI / 2 },
+        baby: { pos: [-0.04, 0.4, -0.85], face: Math.PI / 2 },        // lying in the straw (his baby at size 0.55 fits the manger)
         "mary-side": { pos: [-0.98, 0, -0.55], face: 1.15 },                  // Mary and Joseph turned half to the front
         "joseph-side": { pos: [1.0, 0, -0.6], face: -1.15 },               // his baby (lying) in the manger's straw
         gifts: { pos: [0, 0, -0.85] },
@@ -204,6 +204,7 @@
         "gifts-close": { pos: [-0.15, 1.4, 1.55], look: [-0.15, 0.15, -0.1] },     // the magi's gifts before the manger
         "magi-road": { pos: [1.0, 2.0, 7.8], look: [-1.8, 0.8, 1.2] },          // the magi on their way in, under the star               // the holy family with room for visitors     // Mary, Joseph and the baby, from in front
         "manger-close": { pos: [0.05, 1.0, 0.1], look: [0.0, 0.5, -0.9] },
+        baby: { pos: [0.0, 1.6, -0.05], look: [-0.04, 0.42, -0.85] },        // looking down at the Child in the straw
         animals: { pos: [0.0, 1.45, 0.6], look: [0.0, 0.45, -1.75] },
         field: { pos: [2.6, 1.5, 3.6], look: [3.9, 1.0, -0.8] },
         angel: { pos: [3.7, 1.35, 2.7], look: [4.45, 1.4, -2.0] },
@@ -504,9 +505,10 @@
   PROPS.flock = function (THREE, { Vox }) {
     const group = new THREE.Group(), list = [];
     [[0, 0, 0.3], [0.55, -0.35, -0.5], [-0.45, -0.6, 2.6], [0.9, 0.3, 1.9], [0.2, -1.0, 0.9]].forEach(([x, z, r], i) => {
-      const s = sheep(THREE, Vox, i * 7); const g = new THREE.Group(); g.add(s); g.position.set(x, 0, z); g.rotation.y = r; group.add(g); list.push(g);
+      const s = sheep(THREE, Vox, i * 7); s.scale.setScalar(2);           // twice the old size: about as tall as his people's waist
+      const g = new THREE.Group(); g.add(s); g.position.set(x * 1.6, 0, z * 1.6); g.rotation.y = r; group.add(g); list.push(g);
     });
-    return { group, tick(t, idle) { list.forEach((g, i) => { g.children[0].position.y = Math.max(0, Math.sin(idle * 0.8 + i * 1.7)) * 0.01; g.children[0].rotation.z = Math.sin(idle * 0.6 + i) * 0.02; }); } };
+    return { group, pieces: list, tick(t, idle) { list.forEach((g, i) => { g.children[0].position.y = Math.max(0, Math.sin(idle * 0.8 + i * 1.7)) * 0.01; g.children[0].rotation.z = Math.sin(idle * 0.6 + i) * 0.02; }); } };
   };
 
   // The ox and the donkey, by the manger (a tradition from Isaiah 1:3; Luke names only the manger).

@@ -50,7 +50,7 @@ stage:
       cast:
         mary:   { body: woman, figure: mary-idle, mark: mary-side, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
         joseph: { body: man-beard, figure: joseph-idle, mark: joseph-side, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
-        baby:   { body: child, figure: baby-lying-idle, mark: baby, size: 1, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
+        baby:   { body: child, figure: baby-lying-idle, mark: baby, size: 0.55, glow: "#ffe7a8", look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
       props:
         manger: { kit: manger, mark: manger, baby: false }
         ox:     { kit: ox, mark: ox }
@@ -180,10 +180,15 @@ sections:
       - { at: 0, camera: tree-top, kid: reach }
 
   - id: hung
-    say: There he is! Jesus, born in Bethlehem. The whole story leads to him.
+    say: >-
+      There he is! Jesus, born in Bethlehem. Mary and Joseph kneel beside the manger, and the star shines over him.
+      He is the new branch from Jesse's stump. The whole story leads to him.
     cues:
       - { at: 0, camera: tree, dad: wave, kid: stand }
-      - { at: born in Bethlehem, go: bethlehem, camera: holy-family, light: sky.glory }
+      - { at: born in Bethlehem, go: bethlehem, camera: nativity, light: sky.glory }
+      - { at: Mary and Joseph, camera: holy-family, mary: kneel, joseph: kneel }
+      - { at: the star, camera: star }
+      - { at: new branch, camera: nativity }
       - { at: whole story, go: home, camera: tree }
 
   - id: east

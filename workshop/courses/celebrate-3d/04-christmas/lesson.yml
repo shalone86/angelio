@@ -37,7 +37,7 @@ stage:
       cast:
         mary:     { body: woman, figure: mary-idle, mark: mary-side, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
         joseph:   { body: man-beard, figure: joseph-idle, mark: joseph-side, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
-        baby:     { body: child, figure: baby-lying-idle, mark: baby, size: 1, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
+        baby:     { body: child, figure: baby-lying-idle, mark: baby, size: 0.55, glow: "#ffe7a8", look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
         shepherd: { body: man-beard, figure: shepherd-idle, mark: shepherd, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
         angel:    { body: man, figure: angel-halo-idle, mark: angel, hidden: true, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         wiseman:  { body: man-beard, figure: magi-bearded-idle, mark: wiseman, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#a8744a" } }

@@ -202,13 +202,13 @@
       const mark = set.marks[c.mark];
       fig.group.position.set(...mark.pos);
       fig.group.rotation.y = mark.face ?? 0;
-      scene.add(fig.group);
+      scene.add(fig.group); glowFigure(THREE, fig, c.glow);
       cast[name] = { ...fig, spec: c, home: c.mark, marks: set.marks };
     }
     // people in an away scene (`stage.away.<name>.cast`): his characters there, on that scene's marks (`lie: true` lies down)
     for (const a of Object.values(away)) for (const [name, c] of Object.entries(a.spec.cast || {})) {
       const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
-      a.scene.add(fig.group);
+      a.scene.add(fig.group); glowFigure(THREE, fig, c.glow);
       cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks };
     }
 
@@ -385,7 +385,8 @@
               a.r = lb ? Math.max(lb.max.x - lb.min.x, lb.max.z - lb.min.z) / 2 * 0.95 + 0.03 : 0.3; }
             const b = B(a.group); if (b) things.push({ n, b, person: true, x: a.group.position.x, z: a.group.position.z, r: a.r });
           }
-          for (const [n, p] of Object.entries(props)) if (p.group.parent === sc && p.group.visible) { const b = B(p.group); if (b) things.push({ n, b }); }
+          // a prop made of things standing apart (a flock) lists them as `pieces`: each is checked on its own
+          for (const [n, p] of Object.entries(props)) if (p.group.parent === sc && p.group.visible) for (const o of (p.group.updateMatrixWorld(true), p.pieces || [p.group])) { const b = B(o); if (b) things.push({ n, b }); }
           (st.solids || []).forEach(([x, z, w, d, h], i) => things.push({ n: (st.solidNames || [])[i] || `furniture ${i + 1}`,
             b: new THREE.Box3(new THREE.Vector3(x - w / 2, 0, z - d / 2), new THREE.Vector3(x + w / 2, h, z + d / 2)).expandByScalar(-margin) }));
           for (let i = 0; i < things.length; i++) for (let j = i + 1; j < things.length; j++) {
@@ -472,6 +473,13 @@
   // His models are 8 blocks tall; one made at double detail (16 tall, like Mary holding Jesus) is drawn at half the
   // block size, so everyone stands the same height. `poses` ({ walk, kneel }: his walk and kneel models' frames) are
   // shown while walking and for the kneel/pray pose.
+  // `glow: "#ffe7a8"` on a cast member: their whole body gives off that light (the Child in the manger)
+  function glowFigure(THREE, fig, color) {
+    if (!color) return;
+    fig.group.traverse((o) => { if (o.isMesh && o.material?.emissive) { o.material.emissive = new THREE.Color(color); o.material.emissiveIntensity = 0.3; } });
+    const l = new THREE.PointLight(color, 0.9, 1.6, 2); l.position.y = 0.25; fig.group.add(l);
+  }
+
   function voxFigure(THREE, cells, name, size = 1, lie = false, poses = {}) {
     const frames = (Array.isArray(cells[0]?.[0]) ? cells : [cells]).filter((f) => f.length);
     const group = new THREE.Group(), body = new THREE.Group(); group.add(body);

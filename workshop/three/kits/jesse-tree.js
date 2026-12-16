@@ -515,8 +515,8 @@
         samuel: { pos: [0.35, 0, -1.25], face: -1.0 },
         jesse: { pos: [1.25, 0, -1.9], face: -0.7 },
         "brother-a": { pos: [1.95, 0, -1.2], face: -1.1 },
-        "brother-b": { pos: [-1.35, 0, -2.0], face: 0.6 },
-        flock: { pos: [-2.2, 0, -0.6], face: 0.8 },
+        "brother-b": { pos: [-0.85, 0, -2.25], face: 0.5 },
+        flock: { pos: [-2.75, 0, -0.75], face: 0.8 },
       },
       shots: {
         wide: { pos: [0.3, 1.7, 4.4], look: [0, 0.8, -1.4] },

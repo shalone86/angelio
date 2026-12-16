@@ -36,7 +36,7 @@ stage:
       cast:
         mary:   { body: woman, figure: mary-idle, mark: mary-side, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
         joseph: { body: man-beard, figure: joseph-idle, mark: joseph-side, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
-        baby:   { body: child, figure: baby-lying-idle, mark: baby, size: 1, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
+        baby:   { body: child, figure: baby-lying-idle, mark: baby, size: 0.55, glow: "#ffe7a8", look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
       props:
         manger: { kit: manger, mark: manger, baby: false }
         ox:     { kit: ox, mark: ox }
