@@ -519,8 +519,11 @@ export const CHECKLISTS = [
       { slug: "lesson-latin-priest-chair", label: "Latin church: priest's chair", size: [10, 19], download: "lesson3d:lesson-latin-priest-chair", note: "Beside the bishop's chair." },
       { slug: "lesson-latin-ambo", label: "Latin church: ambo", size: [12, 25], download: "lesson3d:lesson-latin-ambo", note: "The cloth takes the season's color in the lesson." },
       { slug: "lesson-latin-credence", label: "Latin church: credence table", size: [20, 28], download: "lesson3d:lesson-latin-credence", note: "With the cruets, the chalice and the paten (finer voxels)." },
-      { slug: "lesson-latin-window-chalice", label: "Latin church: window (chalice)", size: [12, 30], download: "lesson3d:lesson-latin-window-chalice", note: "Stained glass; the lesson makes it glow and sinks it one voxel into the wall." },
-      { slug: "lesson-latin-window-dove", label: "Latin church: window (dove)", size: [12, 30], download: "lesson3d:lesson-latin-window-dove", note: "Stained glass; the lesson makes it glow and sinks it one voxel into the wall." },
+      { slug: "lesson-latin-window-chalice", label: "Latin church: window (chalice)", size: [24, 30], download: "lesson3d:lesson-latin-window-chalice", note: "Stained glass; the lesson makes it glow and sinks it one voxel into the wall." },
+      { slug: "lesson-latin-window-dove", label: "Latin church: window (dove)", size: [24, 30], download: "lesson3d:lesson-latin-window-dove", note: "Stained glass; the lesson makes it glow and sinks it one voxel into the wall." },
+      { slug: "lesson-latin-window-cross", label: "Latin church: side window (cross)", size: [12, 30], download: "lesson3d:lesson-latin-window-cross", note: "On the side walls; glows in the lesson." },
+      { slug: "lesson-latin-window-side-dove", label: "Latin church: side window (dove)", size: [12, 30], download: "lesson3d:lesson-latin-window-side-dove", note: "On the side wall and above the doors; glows in the lesson." },
+      { slug: "lesson-latin-window-side-chalice", label: "Latin church: side window (chalice)", size: [12, 30], download: "lesson3d:lesson-latin-window-side-chalice", note: "On the side wall; glows in the lesson." },
     ],
   },
   {

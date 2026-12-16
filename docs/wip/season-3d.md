@@ -8,7 +8,10 @@ on the tetrapod. Incense smoke from his censer voxel (#ccffff, ported from Candl
 `church` wraps it: season colors, wreath). Platform 3 steps up, altar, tabernacle centered against the wall with the red
 lamp, bishop's + priest's chairs left, ambo right, credence with cruets/chalice/paten, pews, 2 glowing stained-glass
 windows sunk 1 voxel with colored light. Pieces on his Drawings checklist (lesson-latin-*). Test page:
-`node three/church-test/make.mjs latin out.html`. Collisions: Advent 0, Birthday 0. Waiting on his review. Not wired yet:
+`node three/church-test/make.mjs latin out.html` (drag to look around). His notes (Dec 16) done: back windows twice as
+wide, one voxel for Christ's head, side windows, the whole building (4 walls, doors, window over them, ceiling, gabled
+roof, path), Mary and Jesus statues (his mary-idle / jesus-idle, passed in by scripts/three.mjs) by the doors with the
+Diorama candle rack in front of each. Collisions: Advent 0, Birthday 0. Waiting on his review. Not wired yet:
 his uploads replacing the set pieces (only props read uploads).
 **Next step:**
 1. Music (in progress): `workshop/three/music.js` (hymn notes → WebAudio chiptune lead + lofi beat, works offline for

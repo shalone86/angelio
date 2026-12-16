@@ -19,6 +19,9 @@ export const LESSON3D_PROPS = {
   "latin-credence": { slug: "lesson-latin-credence", file: "latin.js" },
   "latin-window-chalice": { slug: "lesson-latin-window-chalice", file: "latin.js" },
   "latin-window-dove": { slug: "lesson-latin-window-dove", file: "latin.js" },
+  "latin-window-cross": { slug: "lesson-latin-window-cross", file: "latin.js" },
+  "latin-window-side-dove": { slug: "lesson-latin-window-side-dove", file: "latin.js" },
+  "latin-window-side-chalice": { slug: "lesson-latin-window-side-chalice", file: "latin.js" },
 };
 
 const ctx = { console };

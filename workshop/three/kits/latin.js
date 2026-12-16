@@ -92,10 +92,11 @@
   // ───────── a stained-glass window: a pointed lancet of colored glass between lead lines, a medallion in the middle
   // (`motif`: chalice or dove). Glass cells shine on their own (unlit, so they glow); lead is dark. ─────────
   const GW = 12, GH = 30, GV = 0.075;                    // cells across and up; one cell (its depth in the wall too)
-  function windowCells(motif) {
+  function windowCells(motif, GW = 12, GH = 30) {
     const glass = [], lead = [], fill = [];
+    const sc = GW >= 20 ? 1.4 : 1, cy = Math.round(GH * 0.43), mr = 4.6 * sc;     // a wide window: a bigger medallion
     const archY = GH - GW / 2 - 1, inArch = (x, y) => y <= archY || ((x - 0) ** 2 + (y - archY) ** 2 <= (GW / 2 + 0.5) ** 2 * 1.0 && (x + GW / 2) ** 2 + (y - archY) ** 2 <= (GW + 0.5) ** 2 && (x - GW / 2) ** 2 + (y - archY) ** 2 <= (GW + 0.5) ** 2);
-    const blues = ["#2a5fb8", "#3a78c2", "#2650a0"], cy = 13, mr = 4.6;
+    const blues = ["#2a5fb8", "#3a78c2", "#2650a0"];
     for (let y = 0; y < GH; y++) for (let x = -GW / 2; x < GW / 2; x++) {
       const cx = x + 0.5;
       if (!inArch(cx, y)) { fill.push([x, y]); continue; }
@@ -106,24 +107,28 @@
       else if (Math.abs(cx) >= GW / 2 - 1.5 || y <= 1) c = (y + Math.floor(cx)) % 3 ? "#b81c2c" : "#e0a82a";     // the border: ruby and gold
       else if (Math.abs(d - mr) < 0.6) c = "lead";
       else if (d < mr) {                                              // the medallion
-        c = motif === "dove" ? "#c8202e" : "#1f3a8a";
-        if (motif === "chalice") {
-          const k = y - cy;                                           // a gold chalice and a white host above it
+        c = motif === "dove" ? "#c8202e" : motif === "cross" ? "#7a1830" : "#1f3a8a";
+        const cx0 = cx; { const cx = Math.sign(cx0) * Math.round(Math.abs(cx0) / sc - 0.5) + Math.sign(cx0) * 0.5;
+        if (motif === "cross") {
+          const k = Math.round((y - cy) / sc);                        // a gold cross
+          if ((Math.abs(cx) <= 0.5 && k >= -3 && k <= 3) || (k === 1 && Math.abs(cx) <= 2.5)) c = "#f0c040";
+        } else if (motif === "chalice") {
+          const k = Math.round((y - cy) / sc);                                           // a gold chalice and a white host above it
           if ((k >= -3 && k <= -3 && Math.abs(cx) <= 1.5) || (k === -2 && Math.abs(cx) <= 0.5) || (k >= -1 && k <= 1 && Math.abs(cx) <= 1.5 - (k + 1) * 0) ) c = "#f0c040";
           if (k >= 2 && Math.hypot(cx, k - 3) <= 1.2) c = "#fffaf0";
         } else {
-          const k = y - cy;                                           // a white dove with wings out, gold rays
+          const k = Math.round((y - cy) / sc);                        // a white dove with wings out, gold rays
           if ((Math.abs(k) <= 0 && Math.abs(cx) <= 3.5) || (k === 1 && Math.abs(cx) <= 1.5) || (k === -1 && Math.abs(cx) <= 0.5) || (k === 2 && Math.abs(cx) <= 0.5)) c = "#fbfbff";
           else if (Math.abs(Math.abs(cx) - Math.abs(k)) < 0.6 && Math.abs(k) >= 2) c = "#f0c040";
-        }
+        } }
       } else if ((Math.floor(cx) + y) % 4 === 0 || (Math.floor(cx) - y + 64) % 4 === 0) c = "lead";   // diamond quarries
       else c = blues[Math.floor(hash(Math.floor(cx / 2), Math.floor(y / 2), 3) * 3)];
       (c === "lead" ? lead : glass).push([x, y, c]);
     }
     return { glass, lead, fill };
   }
-  function windowVox(motif) {                             // for his checklist: the glass and lead as one model
-    const v = new Vox(), { glass, lead } = windowCells(motif);
+  function windowVox(motif, gw, gh) {                     // for his checklist: the glass and lead as one model
+    const v = new Vox(), { glass, lead } = windowCells(motif, gw, gh);
     for (const [x, y, c] of glass) v.set(x, y, 0, c);
     for (const [x, y] of lead) v.set(x, y, 0, "#2a2420");
     return v;
@@ -146,36 +151,90 @@
     scene.background = new THREE.Color("#1e1828");
     const box = boxer(THREE, scene), season = SEASON[opts.season] ?? SEASON.white;
     const add = (vox, x, y, z, ry = 0, size = V, mat) => { const m = vox.mesh(THREE, size, { mat: { emissive: new THREE.Color("#141008"), ...mat } }); const g = new THREE.Group(); g.add(m); g.position.set(x, y, z); g.rotation.y = ry; scene.add(g); return g; };
-    // the floor and the walls; the back wall has two lancet openings behind the altar
-    for (let x = -8; x < 8; x++) for (let z = -8; z < 6; z++) box(0.5, 0.04, 0.5, (x + z) & 1 ? "#cfc4b0" : "#b2a690", x * 0.5 + 0.25, -0.02, z * 0.5 + 0.25, { cast: false });
-    box(0.2, 5, 9, "#e2d6c0", -4, 2.5, -0.4); box(0.2, 5, 9, "#e2d6c0", 4, 2.5, -0.4, { cast: false });
-    const WALL = "#e9dfcc", wz = -4.1, front = wz + 0.1, ww = GW * GV, wh = GH * GV, sill = 1.15, wx = [-1.55, 1.55];
-    // the back wall in pieces around the two openings
-    box(8, sill, 0.2, WALL, 0, sill / 2, wz);
-    box(8, 5 - sill - wh, 0.2, WALL, 0, sill + wh + (5 - sill - wh) / 2, wz);
-    const edges = [-4, wx[0] - ww / 2, wx[0] + ww / 2, wx[1] - ww / 2, wx[1] + ww / 2, 4];
-    for (let i = 0; i < edges.length; i += 2) box(edges[i + 1] - edges[i], wh, 0.2, WALL, (edges[i] + edges[i + 1]) / 2, sill + wh / 2, wz);
+    // ── the building: four walls 5 m high (the back wall behind the altar at z -4.1, the doors in the front wall at z 5.1),
+    // a wooden ceiling and a gabled roof, so it can be seen from all round. Inside: x -3.9…3.9, z -4…5.
+    const WALL = "#e9dfcc", H = 5, wz = -4.1, front = wz + 0.1, dz = 5.1, sill = 1.15;
+    for (let x = -8; x < 8; x++) for (let z = -8; z < 10; z++) box(0.5, 0.04, 0.5, (x + z) & 1 ? "#cfc4b0" : "#b2a690", x * 0.5 + 0.25, -0.02, z * 0.5 + 0.25, { cast: false });
+    // a wall along its own x (len long, 0.2 thick, its inside face toward +z), with openings [{x, w, y, h}] left in it
+    const wall = (len, openings, cx, cz, ry, cast = true) => {
+      const g = new THREE.Group(), wb = boxer(THREE, g);
+      const xs = [...new Set([-len / 2, len / 2, ...openings.flatMap((o) => [o.x - o.w / 2, o.x + o.w / 2])])].sort((p, q) => p - q);
+      for (let i = 0; i + 1 < xs.length; i++) {
+        const x0 = xs[i], x1 = xs[i + 1], mid = (x0 + x1) / 2;
+        const holes = openings.filter((o) => Math.abs(o.x - mid) < o.w / 2).sort((p, q) => p.y - q.y);
+        let y = 0;
+        for (const o of [...holes, { y: H, h: 0 }]) { if (o.y - y > 0.001) wb(x1 - x0, o.y - y, 0.2, WALL, mid, (y + o.y) / 2, -0.1, { cast }); y = o.y + o.h; }
+      }
+      g.position.set(cx, 0, cz); g.rotation.y = ry; scene.add(g); return g;
+    };
+    // ── stained glass: a window set one voxel into a wall (in the wall's own group), its colored light and soft beam
     const glassMat = new THREE.MeshBasicMaterial({ color: "#ffffff" });             // the glass shines with its own light
     const windows = [];
-    wx.forEach((x, i) => {
-      const { glass, lead, fill } = windowCells(i ? "dove" : "chalice");
+    const glassIn = (wg, motif, x, y, gw, gh, tint, target, beamIt = true) => {
+      const { glass, lead, fill } = windowCells(motif, gw, gh);
       const g = new Vox(), l = new Vox(), f = new Vox();
       for (const [cx, cy, c] of glass) g.set(cx, cy, 0, c);
       for (const [cx, cy] of lead) l.set(cx, cy, 0, "#2a2420");
       for (const [cx, cy] of fill) for (let k = 0; k < 2; k++) f.set(cx, cy, k, WALL);   // the wall above the arch
-      const gz = front - GV - GV;                                    // set one voxel into the wall
-      const gm = g.mesh(THREE, GV, { shadow: false, material: glassMat }); gm.position.set(x, sill, gz); scene.add(gm);
-      const lm = l.mesh(THREE, GV, { shadow: false, mat: { color: "#ffffff" } }); lm.position.set(x, sill, gz); scene.add(lm);
-      const fm = f.mesh(THREE, GV, { mat: { color: "#ffffff" } }); fm.position.set(x, sill, front - 2 * GV); scene.add(fm);
-      // its light: a colored glow onto the sanctuary, and a soft beam through the air
-      const light = new THREE.SpotLight(i ? "#ffd6c8" : "#c8d8ff", 1.1, 7, 0.55, 0.7, 1.2);
-      light.position.set(x, sill + wh * 0.6, front - 0.05); light.target.position.set(x * 0.4, 0.3, -2.4); scene.add(light, light.target);
-      const b = beam(THREE, i ? "#ffc8b0" : "#b8ccff"); b.position.set(x * 0.75, sill + 0.6, -3.25); b.rotation.x = -0.62; b.rotation.z = -x * 0.08; scene.add(b);
-      windows.push({ light, b });
+      const gz = -2 * GV;                                            // set one voxel into the wall
+      const gm = g.mesh(THREE, GV, { shadow: false, material: glassMat }); gm.position.set(x, y, gz); wg.add(gm);
+      const lm = l.mesh(THREE, GV, { shadow: false, mat: { color: "#ffffff" } }); lm.position.set(x, y, gz); wg.add(lm);
+      const fm = f.mesh(THREE, GV, { mat: { color: "#ffffff" } }); fm.position.set(x, y, -1.5 * GV); fm.receiveShadow = false; wg.add(fm);   // flush with the wall face
+      wg.updateMatrixWorld(true);
+      const at = new THREE.Vector3(x, y + gh * GV * 0.6, 0.05).applyMatrix4(wg.matrixWorld);
+      const light = new THREE.SpotLight(tint, 1.1, 7, 0.55, 0.7, 1.2);
+      light.position.copy(at); light.target.position.set(...target); scene.add(light, light.target);
+      let b = null;
+      if (beamIt) {                                                  // a soft beam from the window to where its light falls
+        b = beam(THREE, tint); const to = new THREE.Vector3(...target), dir = to.clone().sub(at);
+        b.position.copy(at).addScaledVector(dir, 0.5); b.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), dir.clone().normalize()); scene.add(b);
+      }
+      windows.push({ light, b, base: 1.1 });
+    };
+    // the back wall: two wide lancets behind the altar (his: twice as wide)
+    const BW = 24, ww = BW * GV, wh = GH * GV, wx = [-1.7, 1.7];
+    const back = wall(8, wx.map((x) => ({ x, w: ww, y: sill, h: wh })), 0, wz + 0.1, 0);
+    glassIn(back, "chalice", wx[0], sill, BW, GH, "#c8d8ff", [-0.7, 0.3, -2.4]);
+    glassIn(back, "dove", wx[1], sill, BW, GH, "#ffd6c8", [0.7, 0.3, -2.4]);
+    // the side walls: two lancets each, over the pews
+    const sw = 12 * GV, ss = 1.35, sz = [0.3, 2.7];
+    const left = wall(9.4, sz.map((z) => ({ x: -z + 0.5, w: sw, y: ss, h: wh })), -3.9, 0.5, Math.PI / 2);
+    const right = wall(9.4, sz.map((z) => ({ x: z - 0.5, w: sw, y: ss, h: wh })), 3.9, 0.5, -Math.PI / 2, false);
+    sz.forEach((z, i) => {
+      glassIn(left, i ? "chalice" : "cross", -z + 0.5, ss, 12, GH, i ? "#c8d8ff" : "#ffd2d8", [-1.6, 0, z], false);
+      glassIn(right, i ? "cross" : "dove", z - 0.5, ss, 12, GH, i ? "#ffd2d8" : "#ffe2b8", [1.6, 0, z], false);
     });
+    // the front wall: the doors, a round-topped window above them
+    const DW = 1.5, DH = 2.6, fwh = 22 * GV, fs = 2.95;
+    const fw = wall(8, [{ x: 0, w: DW, y: 0, h: DH }, { x: 0, w: sw, y: fs, h: fwh }], 0, dz - 0.1, Math.PI, false);
+    glassIn(fw, "dove", 0, fs, 12, 22, "#ffe8c0", [0, 0, 3.4], false);
+    // the two doors, shut: wooden leaves with raised panels and iron rings, under a stone frame
+    for (const sx of [-1, 1]) {
+      const cx = sx * DW / 4;
+      box(DW / 2 - 0.02, DH, 0.08, "#6a3e20", cx, DH / 2, dz - 0.1, { cast: false });
+      for (const py of [0.7, 1.85]) for (const s2 of [-1, 1]) box(0.24, py < 1 ? 0.8 : 1.1, 0.03, "#7e4c28", cx + s2 * 0.17, py, dz - 0.155, { cast: false });
+      box(0.06, 0.06, 0.04, "#2a2420", cx - sx * 0.27, 1.25, dz - 0.18, { cast: false });
+    }
+    box(DW + 0.3, 0.2, 0.3, "#d2c4a8", 0, DH + 0.1, dz - 0.1, { cast: false });
+    for (const sx of [-1, 1]) box(0.15, DH, 0.3, "#d2c4a8", sx * (DW / 2 + 0.075), DH / 2, dz - 0.1, { cast: false });
+    // outside: the step up to the doors, a stone path, grass all round
+    box(DW + 1.2, 0.12, 0.8, "#c8bca4", 0, 0.06, dz + 0.4, { cast: false });
+    box(DW + 0.4, 0.03, 4, "#b8ab92", 0, -0.035, dz + 2.8, { cast: false });
+    box(22, 0.02, 22, "#6f8f4a", 0, -0.06, 0.5, { cast: false });
+    // the ceiling (dark beams across) and the roof
+    box(8.4, 0.12, 9.6, "#8a6a48", 0, H + 0.06, 0.5, { cast: false });
+    for (let z = -3.6; z <= 4.8; z += 1.2) box(8, 0.16, 0.16, "#5e3a1e", 0, H - 0.08, z, { cast: false });
+    const rise = 2.2, half = 4.4, slope = Math.atan2(rise, half), rl = Math.hypot(rise, half);
+    for (const sx of [-1, 1]) { const r = box(rl + 0.3, 0.18, 10, "#8c3a2c", sx * half / 2, H + 0.12 + rise / 2, 0.5, { cast: false }); r.rotation.z = -sx * slope; }
+    for (const z of [wz, dz]) for (let k = 0; k < 11; k++) {           // the gables, in steps
+      const y = H + 0.1 + k * 0.2, w = 2 * half * (1 - (k + 0.5) / 11);
+      box(w, 0.2, 0.2, WALL, 0, y + 0.1, z, { cast: false });
+    }
+    box(0.12, 0.8, 0.12, GOLD, 0, H + rise + 0.6, dz, { cast: false }); box(0.45, 0.12, 0.12, GOLD, 0, H + rise + 0.75, dz, { cast: false });   // a cross on the front gable
     // the crucifix between the windows, above the tabernacle
     box(0.1, 1.2, 0.06, "#7a4b28", 0, 2.9, front + 0.04); box(0.6, 0.1, 0.06, "#7a4b28", 0, 3.15, front + 0.04);
     box(0.08, 0.36, 0.05, "#e2b085", 0, 2.98, front + 0.08); box(0.42, 0.06, 0.05, "#e2b085", 0, 3.15, front + 0.08);
+    box(0.08, 0.08, 0.06, "#e2b085", 0, 3.25, front + 0.085);                       // His head (his note: one voxel)
     // the sanctuary: three steps up to a platform
     const P = 0.3, pz0 = front, pz1 = -2.0;
     box(8 - 0.2, P, pz1 - pz0, "#c8b898", 0, P / 2, (pz0 + pz1) / 2);
@@ -200,6 +259,37 @@
     add(credenceVox(), 1.35, P, -3.1, -0.3, 0.032);
     // pews in the nave, an aisle down the middle
     for (const z of [0.2, 1.3, 2.4]) for (const sx of [-1, 1]) { box(1.9, 0.08, 0.45, "#8a5a32", sx * 1.35, 0.45, z); box(1.9, 0.5, 0.07, "#7a4e2c", sx * 1.35, 0.72, z + 0.22); box(0.07, 0.45, 0.45, "#6a4024", sx * 1.35 + sx * 0.92, 0.22, z); }
+    // ── by the doors: Mary (left as you face the altar) and Jesus (right), statues on stone pedestals, each with the
+    // Diorama's candle rack in front. The figures are his (opts.statues: { mary, jesus }, his idle .vox cells from
+    // three.mjs); without them the pedestals stand empty.
+    const racks = [];
+    const statue = (cells, x, z) => {
+      box(0.55, 0.55, 0.45, MARBLE2, x, 0.275, z); box(0.65, 0.06, 0.55, MARBLE, x, 0.58, z);
+      if (!cells) return;
+      const f = Array.isArray(cells[0]?.[0]) ? cells[0] : cells, tall = Math.max(...f.map((c) => c[1])) + 0.5;
+      const S = 0.15 * (tall > 12 ? 8 / Math.round(tall / 8) / 8 : 1), m4 = new THREE.Matrix4(), col = new THREE.Color();
+      const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(S, S, S), new THREE.MeshLambertMaterial({ color: 0xffffff }), f.length);
+      f.forEach(([cx, cy, cz, c], j) => { m4.makeTranslation(cx * S, cy * S, cz * S); mesh.setMatrixAt(j, m4); mesh.setColorAt(j, col.set(/^#00ff00$/i.test(c) ? "#e2b085" : c)); });
+      mesh.castShadow = true; mesh.receiveShadow = true; mesh.position.set(x, 0.61 + S / 2, z); mesh.rotation.y = Math.PI; scene.add(mesh);
+    };
+    const rack = (x, z) => {                                         // the Diorama's candle rack (its sizes × 0.17)
+      const g = new THREE.Group(), rb = boxer(THREE, g), k = 0.17;
+      const vx = (w, h, d, px, py, pz, c, o) => rb(w * k, h * k, d * k, c, px * k, (py + h / 2) * k, pz * k, o);
+      vx(6.8, 0.5, 4.4, 0, 0, 0, "#414854"); vx(0.6, 3.0, 0.6, -2.5, 0.5, 0, "#343a44"); vx(0.6, 3.0, 0.6, 2.5, 0.5, 0, "#343a44");
+      vx(7.2, 0.45, 3.8, 0, 3.2, 0, "#4b5362");
+      const cups = ["#d63c48", "#2d6ec8", "#f3f1ea", "#e4ae30", "#d63c48", "#2d6ec8"], fl = [];
+      [-2.2, 0, 2.2].forEach((cx, i) => {
+        for (const [y, cz, c] of [[3.65, -0.9, cups[i]], [3.2, 1.0, cups[i + 3]]]) {
+          vx(0.9, 1.0, 0.9, cx, y, cz, c); vx(0.55, 0.6, 0.55, cx, y + 1.0, cz, "#fff7df");
+          fl.push(vx(0.45, 0.7, 0.45, cx, y + 1.6, cz, "#ffe26a", { emissive: "#ff9d00", emissiveIntensity: 0.75, cast: false }));
+        }
+      });
+      const light = new THREE.PointLight("#ffd074", 0.7, 2.6, 2); light.position.set(0, 6 * k, 0); g.add(light);
+      g.position.set(x, 0, z); g.rotation.y = Math.PI; scene.add(g); racks.push({ fl, light });
+    };
+    const st = opts.statues ?? {};
+    statue(st.mary, -2.6, 4.6); rack(-2.6, 3.9);
+    statue(st.jesus, 2.6, 4.6); rack(2.6, 3.9);
     scene.add(new THREE.HemisphereLight("#fff2dc", "#5a4a40", 0.7));
     const key = new THREE.DirectionalLight("#fff1d6", 0.45); key.position.set(1, 5, 4); key.castShadow = true; scene.add(key);
     return {
@@ -210,12 +300,17 @@
         "bishop-chair": { pos: [-2.35, P, -3.2], face: 0.35 },
         ambo: { pos: [1.95, P, -2.75], face: -0.15 },                     // behind the ambo, reading
         "server-l": { pos: [-0.95, P, -3.55], face: 0.3 }, "server-r": { pos: [1.2, P, -3.7], face: -0.3 },
-        steps: { pos: [0, 0, -1.2], face: Math.PI },                       // at the foot of the steps, facing the altar
+        steps: { pos: [0, 0, -1.2], face: Math.PI },
+        "mary-rack": { pos: [-2.6, 0, 3.25], face: 0 }, "jesus-rack": { pos: [2.6, 0, 3.25], face: 0 },   // praying at a rack, facing the statue
+        door: { pos: [0, 0, 4.4], face: Math.PI }, outside: { pos: [0, 0, 6.6], face: Math.PI },                       // at the foot of the steps, facing the altar
         "kid-pew": { pos: [-0.9, 0, 0.75], face: Math.PI }, "mom-pew": { pos: [-1.6, 0, 0.75], face: Math.PI },
         "dad-pew": { pos: [0.9, 0, 0.75], face: Math.PI }, aisle: { pos: [0, 0, 1.6], face: Math.PI },
       },
       shots: {
-        wide: { pos: [0.4, 2.0, 5.2], look: [0, 1.1, -2.4] },
+        wide: { pos: [0.4, 2.1, 4.6], look: [0, 1.1, -2.4] },
+        entrance: { pos: [0.3, 2.2, -1.6], look: [0, 1.9, 5.0] },
+        statues: { pos: [0.2, 1.7, 1.2], look: [-2.2, 1.1, 4.4] },
+        outside: { pos: [6.5, 3.2, 13], look: [0, 2.6, 2.5] },
         sanctuary: { pos: [0, 1.5, 1.4], look: [0, 1.0, -3.0] },
         priest: { pos: [0.4, 1.3, 0.4], look: [1.05, 0.9, -2.3] },
         altar: { pos: [0, 1.2, -0.6], look: [0, 0.8, -3.0] },
@@ -226,14 +321,16 @@
       },
       solids: [[0, -2.75, 1.7, 0.75, 0.95], [0, -3.85, 0.5, 0.45, 1.5], [-2.35, -3.35, 0.65, 0.65, 1.3], [-1.65, -3.45, 0.55, 0.55, 1.0],
         [1.95, -2.35, 0.6, 0.45, 1.25], [1.35, -3.1, 0.65, 0.4, 0.9], [0.55, -3.85, 0.3, 0.3, 1.3],
-        ...[0.2, 1.3, 2.4].flatMap((z) => [-1, 1].map((sx) => [sx * 1.35, z + 0.05, 1.9, 0.5, 0.95]))],
-      solidNames: ["the altar", "the tabernacle", "the bishop's chair", "the priest's chair", "the ambo", "the credence table", "the sanctuary lamp", "a pew", "a pew", "a pew", "a pew", "a pew", "a pew"],
+        ...[0.2, 1.3, 2.4].flatMap((z) => [-1, 1].map((sx) => [sx * 1.35, z + 0.05, 1.9, 0.5, 0.95])),
+        [-2.6, 4.6, 0.65, 0.55, 1.9], [2.6, 4.6, 0.65, 0.55, 1.9], [-2.6, 3.9, 1.2, 0.75, 1.0], [2.6, 3.9, 1.2, 0.75, 1.0]],
+      solidNames: ["the altar", "the tabernacle", "the bishop's chair", "the priest's chair", "the ambo", "the credence table", "the sanctuary lamp", "a pew", "a pew", "a pew", "a pew", "a pew", "a pew", "Mary's statue", "Jesus' statue", "a candle rack", "a candle rack"],
       tick(t, idle) {
         flames.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 11 + i) * 0.15; });
         lampLight.intensity = 0.45 + Math.sin(idle * 9.3) * 0.05 + Math.sin(idle * 3.1) * 0.04;
-        windows.forEach((w, i) => { const k = 1 + Math.sin(idle * 0.4 + i * 2) * 0.06; w.light.intensity = 1.1 * k; w.b.material.opacity = 0.11 * k; });
+        windows.forEach((w, i) => { const k = 1 + Math.sin(idle * 0.4 + i * 2) * 0.06; w.light.intensity = w.base * k; if (w.b) w.b.material.opacity = 0.06 * k; });
+        racks.forEach((r, j) => { r.light.intensity = 0.65 + Math.sin(idle * 8.1 + j) * 0.06; r.fl.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 10 + i * 1.7 + j) * 0.12; }); });
       },
-      windowLights: windows.map((w) => w.light), glass: glassMat, beams: windows.map((w) => w.b),
+      windowLights: windows.map((w) => w.light), glass: glassMat, beams: windows.map((w) => w.b).filter(Boolean),
     };
   };
 
@@ -250,6 +347,9 @@
   PROPS["latin-priest-chair"] = piece(() => chairVox(false));
   PROPS["latin-ambo"] = piece(amboVox);
   PROPS["latin-credence"] = piece(credenceVox, 0.032);
-  PROPS["latin-window-chalice"] = piece(() => windowVox("chalice"), GV);
-  PROPS["latin-window-dove"] = piece(() => windowVox("dove"), GV);
+  PROPS["latin-window-chalice"] = piece(() => windowVox("chalice", 24), GV);
+  PROPS["latin-window-dove"] = piece(() => windowVox("dove", 24), GV);
+  PROPS["latin-window-cross"] = piece(() => windowVox("cross"), GV);
+  PROPS["latin-window-side-dove"] = piece(() => windowVox("dove"), GV);
+  PROPS["latin-window-side-chalice"] = piece(() => windowVox("chalice"), GV);
 })(typeof window !== "undefined" ? window : globalThis);
