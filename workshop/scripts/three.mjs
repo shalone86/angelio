@@ -143,6 +143,8 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
   for (const c of [...Object.values(L.stage?.cast ?? {}), ...Object.values(L.stage?.away ?? {}).flatMap((a) => Object.values(a?.cast ?? {}))]) {
     if (!c?.figure) continue;
     const cells = (deps.figure ?? figureCells)(c.figure, c.look);
+    // `frames: [1, 2]`: only those of his idle frames (his Eastern priest's third frame puts a cap on him)
+    if (cells && Array.isArray(c.frames)) cells.splice(0, cells.length, ...c.frames.map((k) => cells[k - 1]).filter(Boolean));
     if (cells) { c.cells = cells; c.standin = false; } else notes.push(`I can't find his character "${c.figure}": a grey stand-in for now.`);
     // his walk and kneel models for the same character (<name>-walk, <name>-kneel), or the ones the lesson names
     const base = c.figure.replace(/-idle$/, '');

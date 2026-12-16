@@ -25,7 +25,7 @@ stage:
     kid:    { body: child, figure: child-idle, mark: rug, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#ffffff", shoes: "#3a2a20" } }
     s1:     { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
     s2:     { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
-    priest: { body: man-beard, figure: east-priest-phelonion-idle, mark: priest-door, hidden: true, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+    priest: { body: man-beard, figure: east-priest-phelonion-idle, frames: [1, 2], mark: priest-door, hidden: true, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
   props:
     icon:     { kit: theophany-icon, mark: table, start: empty }     # built piece by piece in the build question
     picture:  { kit: picture-frame, mark: icon, image: theophany }
@@ -42,7 +42,7 @@ stage:
     church:
       set: byzantine-church
       cast:
-        priest-ch: { body: man-beard, figure: east-priest-phelonion-idle, mark: priest-blessing, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        priest-ch: { body: man-beard, figure: east-priest-phelonion-idle, frames: [1, 2], mark: priest-blessing, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
         kid-ch:    { body: child, figure: child-idle, mark: kid-pray, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#ffffff", shoes: "#3a2a20" } }
         mom-ch:    { body: woman, figure: woman-idle, mark: mom-pray, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
         dad-ch:    { body: man-beard, figure: man-beard-idle, mark: dad-pray, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
