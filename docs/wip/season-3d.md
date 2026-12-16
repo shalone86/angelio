@@ -15,6 +15,13 @@ on the tetrapod. Incense smoke from his censer voxel (#ccffff, ported from Candl
    too). His volume page: three/music-test/knob.mjs (artifact "Christmas: music volume", slug 32a4f4fb-…, db doc
    mix/04-christmas: {volume, picks}); he picked 8% (volume: 0.08) for Christmas, Dec 16. Likely a good default for all. Before live: Watch's
    lesson3d.html must load js/lesson3d/music.js (lesson3d-sync + sw.js ASSETS). Then: play it in three/player.js under the voice (and in the video export).
+1a. Speed fix (Dec 16): building a whole lesson's music at once took 93 s (a browser works on every waiting note), so
+   Christmas wouldn't play on his phone. Now LessonMusic.render() builds one loop a bar at a time (5 s) and mix() loops it.
+   NEXT (his wish): use Boba Beats' sounds for the lesson music: his own CC0 repo shalone86/bubble-apps, `boba/web/js/`
+   (instruments.js: E-Piano, Piano, Kalimba, Music Box, Choir, Strings…; drums.js + popkits.js: kits incl. a Brush and an
+   Upright bass; graph.js: Room/Hall/Plate/Cathedral reverbs, Ping-pong/Tape/Slap echoes, masters). All synthesized, built
+   to run live and offline. Port only the sound engine (not the app) into workshop/three/, and play music.js's notes
+   through it. Credit: CC0 (lamejs/Fredoka not needed).
 1b. Voices (his pick, Dec 16): Cloudflare Aura-2 for every 3D lesson, `apollo` for men, `helena` for women (three/voice.py
    speaker without "_" = Aura, fetched from angelio.org/watch/api/tts; `respell:` fixes words: Catechism → Katakism, checked
    with Whisper). Done: believe-3d 01 and 02, Christmas (helena; Whisper can't hear "ch",
