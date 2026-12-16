@@ -10,9 +10,9 @@ excerpt: >-
   God made everything, like an artist making a masterpiece, out of love, and he is always with us. For kids.
 kits: [believe]
 kicker: What We Believe · Lesson 1
-voice:
-  tts: kokoro
-  speaker: am_michael
+voice:                        # Cloudflare's Aura-2 voice, as on the website (his pick, Dec 16: Apollo for men, Helena for women)
+  speaker: apollo
+  respell: { Catechism: Katakism }   # what the voice is sent, so it says KAT-uh-kism (the words on screen don't change)
 
 stage:
   set: classroom

@@ -1,179 +1,179 @@
 {
- "speaker": "am_michael",
+ "speaker": "apollo",
  "lines": {
   "lead-1": {
    "text": "Who made the sun, the stars, the puppies, and you? The Bible begins with the answer, and the Catechism starts there too.",
-   "key": "am_michael|1.0|Who made the sun, the stars, the puppies, and you? The Bible begins with the answer, and the Catechism starts there too.",
+   "key": "apollo|1.0|Who made the sun, the stars, the puppies, and you? The Bible begins with the answer, and the Catechism starts there too.|{\"Catechism\": \"Katakism\"}",
    "words": [
     [
-     0.321,
-     0.493,
+     0.288,
+     0.514,
      "Who"
     ],
     [
-     0.504,
-     0.807,
+     0.528,
+     0.928,
      "made"
     ],
     [
-     0.827,
-     0.998,
+     0.954,
+     1.18,
      "the"
     ],
     [
-     1.009,
-     1.247,
+     1.195,
+     1.508,
      "sun,"
     ],
     [
-     1.262,
-     1.433,
+     1.528,
+     1.754,
      "the"
     ],
     [
-     1.444,
-     1.814,
+     1.768,
+     2.255,
      "stars,"
     ],
     [
-     1.837,
-     2.009,
+     2.286,
+     2.512,
      "the"
     ],
     [
-     2.02,
-     2.389,
+     2.527,
+     3.014,
      "puppies,"
     ],
     [
-     2.413,
-     2.65,
+     3.045,
+     3.358,
      "and"
     ],
     [
-     2.665,
-     2.837,
+     3.378,
+     3.604,
      "you?"
     ],
     [
-     3.582,
-     3.743,
+     4.04,
+     4.205,
      "The"
     ],
     [
-     3.753,
-     4.161,
+     4.216,
+     4.636,
      "Bible"
     ],
     [
-     4.187,
-     4.595,
+     4.662,
+     5.082,
      "begins"
     ],
     [
-     4.621,
-     4.844,
+     5.109,
+     5.338,
      "with"
     ],
     [
-     4.858,
-     5.019,
+     5.353,
+     5.518,
      "the"
     ],
     [
-     5.029,
-     5.314,
+     5.529,
+     5.822,
      "answer,"
     ],
     [
-     5.78,
-     5.98,
+     6.007,
+     6.265,
      "and"
     ],
     [
-     5.993,
-     6.137,
+     6.281,
+     6.467,
      "the"
     ],
     [
-     6.146,
-     6.733,
+     6.479,
+     7.237,
      "Catechism"
     ],
     [
-     6.77,
-     7.136,
+     7.286,
+     7.758,
      "starts"
     ],
     [
-     7.159,
-     7.359,
+     7.788,
+     8.045,
      "there"
     ],
     [
-     7.372,
-     7.516,
+     8.062,
+     8.248,
      "too."
     ]
    ],
-   "dur": 7.723
+   "dur": 8.27
   },
   "quote-1": {
    "text": "In the beginning God created the heavens and the earth.",
-   "key": "am_michael|0.9|In the beginning God created the heavens and the earth.",
+   "key": "apollo|0.9|In the beginning God created the heavens and the earth.",
    "words": [
     [
-     0.29,
-     0.472,
+     0.267,
+     0.446,
      "In"
     ],
     [
-     0.484,
-     0.667,
+     0.458,
+     0.637,
      "the"
     ],
     [
-     0.678,
-     1.212,
+     0.649,
+     1.173,
      "beginning"
     ],
     [
-     1.246,
-     1.499,
+     1.207,
+     1.456,
      "God"
     ],
     [
-     1.515,
-     2.12,
+     1.471,
+     2.065,
      "created"
     ],
     [
-     2.158,
-     2.341,
+     2.103,
+     2.283,
      "the"
     ],
     [
-     2.352,
-     2.816,
+     2.294,
+     2.75,
      "heavens"
     ],
     [
-     2.846,
-     3.099,
+     2.779,
+     3.028,
      "and"
     ],
     [
-     3.115,
-     3.298,
+     3.043,
+     3.223,
      "the"
     ],
     [
-     3.309,
-     3.492,
+     3.234,
+     3.414,
      "earth."
     ]
    ],
-   "dur": 3.649
+   "dur": 3.55
   },
   "explain-1": {
    "text": "Before anything else existed, there was God. He made the sky, the sea, the animals, the plants, and people too. Nothing made itself. Everything we can see, and even things we can't see, like angels, comes from God.",
