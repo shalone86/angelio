@@ -210,8 +210,8 @@ sections:
       - { at: simpler food, go: supper, camera: wide }
       - { at: give to people, go: street, camera: wide, kid-out: hold-one, holds: { bread: kid-out } }
       - { at: in need, man: reach }
-      - { at: The Catechism, camera: close, light: give.bread, holds: { bread: none }, kid-out: reach, man: reach }
-      - { at: Almsgiving means, kid-out: stand, man: hold-one, holds: { bread: man } }
+      - { at: The Catechism, camera: close, light: give.bread, man: hold-one, holds: { bread: man } }
+      - { at: Almsgiving means, kid-out: stand }
 
   # 4. teach: the child is the teacher
   - id: teach

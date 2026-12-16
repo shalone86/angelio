@@ -549,11 +549,11 @@
     box(0.9, 0.9, 0.04, "#1a2250", 1.3, 1.7, -2.13, { cast: false, emissive: new THREE.Color("#101830") });
     box(1.0, 0.06, 0.1, "#ffffff", 1.3, 1.25, -2.1); box(1.0, 0.06, 0.1, "#ffffff", 1.3, 2.15, -2.1); box(0.05, 0.9, 0.08, "#ffffff", 1.3, 1.7, -2.1);
     box(0.07, 0.45, 0.04, "#7a4b28", -1.0, 2.0, -2.12); box(0.28, 0.07, 0.04, "#7a4b28", -1.0, 2.1, -2.12);
-    // the table, a cloth, bread, a bowl, cups, and a hanging lamp
-    box(1.6, 0.06, 0.9, "#8a5a32", 0, 0.62, -0.7); for (const [x, z] of [[-0.72, -1.08], [0.72, -1.08], [-0.72, -0.32], [0.72, -0.32]]) box(0.06, 0.6, 0.06, "#6e4526", x, 0.3, z);
-    box(1.0, 0.01, 0.92, "#f4efe2", 0, 0.655, -0.7, { cast: false });
-    box(0.26, 0.1, 0.14, "#c8925a", 0, 0.71, -0.7); box(0.3, 0.06, 0.3, "#3a78c2", -0.45, 0.69, -0.75); box(0.22, 0.03, 0.22, "#e8574a", -0.45, 0.72, -0.75);
-    for (const x of [0.4, 0.55]) box(0.07, 0.1, 0.07, "#f2eadc", x, 0.71, -0.6);
+    // the table (one of his voxels lower than before, his note), a cloth, bread, a bowl, cups, and a hanging lamp
+    box(1.6, 0.06, 0.9, "#8a5a32", 0, 0.47, -0.7); for (const [x, z] of [[-0.72, -1.08], [0.72, -1.08], [-0.72, -0.32], [0.72, -0.32]]) box(0.06, 0.45, 0.06, "#6e4526", x, 0.225, z);
+    box(1.0, 0.01, 0.92, "#f4efe2", 0, 0.505, -0.7, { cast: false });
+    box(0.26, 0.1, 0.14, "#c8925a", 0, 0.56, -0.7); box(0.3, 0.06, 0.3, "#3a78c2", -0.45, 0.54, -0.75); box(0.22, 0.03, 0.22, "#e8574a", -0.45, 0.57, -0.75);
+    for (const x of [0.4, 0.55]) box(0.07, 0.1, 0.07, "#f2eadc", x, 0.56, -0.6);
     box(0.02, 0.9, 0.02, "#333", 0, 2.55, -0.7); const shade = box(0.4, 0.18, 0.4, "#ffe0a0", 0, 2.05, -0.7, { emissive: new THREE.Color("#c08a30") });
     const lamp = new THREE.PointLight("#ffc87a", 1.3, 6, 1.4); lamp.position.set(0, 1.9, -0.7); scene.add(lamp);
     scene.add(new THREE.HemisphereLight("#ffe8c8", "#3a2a2a", 0.55));
@@ -569,7 +569,7 @@
         kid: { pos: [-1.2, 0, -0.6], face: 1.4 },
         sis: { pos: [1.38, 0, -0.6], face: -1.4 },
       },
-      solids: [[0, -0.7, 1.6, 0.9, 0.68]],
+      solids: [[0, -0.7, 1.6, 0.9, 0.53]],
       solidNames: ["the table"],
       shots: {
         wide: { pos: [0.2, 1.6, 2.8], look: [0, 0.8, -0.8] },

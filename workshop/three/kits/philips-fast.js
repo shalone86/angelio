@@ -111,7 +111,6 @@
     scene.add(new THREE.HemisphereLight("#b8c8f0", "#4a4a60", 0.55));
     const moon = new THREE.DirectionalLight("#c8d4ff", 0.35); moon.position.set(-3, 6, 4); moon.castShadow = true; scene.add(moon);
     let give = 0;
-    const from = [-0.68, 0.2, -0.08], to = [-0.18, 0.43, -0.86];  // from the kid's hand (his hold-one voxel) to the man's reaching hand
     return {
       marks: {
         man: { pos: [0.35, 0, -0.85], face: -0.85 },     // standing up from the bench to meet them
@@ -124,11 +123,10 @@
         wide: { pos: [0.2, 1.6, 4.0], look: [0, 0.8, -1.2] },
         close: { pos: [-0.25, 1.3, 2.1], look: [-0.2, 0.6, -0.7] },
       },
-      held: { bread },                                    // the kid holds it (holds: { bread: kid-out }) until he gives it
+      held: { bread },                                    // the kid holds it (holds: { bread: kid-out }), then hands it to the man (holds: { bread: man })
       parts: { "give.bread": { fade: 2, set(v) { give = v; } } },
       tick(t, idle) {
         const e = smooth(give);
-        if (give > 0) bread.position.set(from[0] + (to[0] - from[0]) * e, from[1] + (to[1] - from[1]) * e + Math.sin(e * Math.PI) * 0.15, from[2] + (to[2] - from[2]) * e);
         wins.forEach((w) => w.material.emissive.set("#a07020").lerp(new THREE.Color("#ffb040"), e * 0.6));
         flakes.forEach((f, i) => { const k = (idle * 0.12 + hash(i, 1, 2)) % 1; f.position.set(-4 + hash(i, 3, 4) * 8 + Math.sin(idle + i) * 0.1, 3.5 - k * 3.6, -3 + hash(i, 5, 6) * 6); });
         lamp.material.emissiveIntensity = 1;

@@ -21,7 +21,7 @@
   const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, "hold-wide": 9, "hold-close": 9, "hold-one": 9, "hold-left": 9 };
   /** His <body>-poses.vox (Dec 15, 2026): 12 frames, counted from 0 here. stand plays 0 and 1 (his idle); hold is two hands close. */
   const SHEET = { stand: [0, 1], walk: [2, 3], kneel: [4], pray: [4], sit: [5], wave: [6], reach: [7], peek: [8], "hold-wide": [9], "hold-close": [10], hold: [10], "hold-one": [11], point: [0, 1] };
-  const HAND = "#00ff00";                                         // where the hand holds things (never drawn)
+  const HAND = "#00ff00";                                         // his hand voxel in a hold pose: held things sit on it
   // From his poses file: the left-hand hold (his right-hand hold with the arm mirrored), and each arm gesture done over
   // his idle too (what the arm changes from frame 0, put on frame 1), so a figure holding or reaching still bobs.
   const GESTURES = [6, 7, 9, 10, 11, 12];
@@ -283,7 +283,8 @@
         if (c.light) st.on[c.light] = c.t;
         // `holds: { bread: kid }`: the thing (a prop, or one a set offers as `held`) stays in that person's hand (his
         // #00FF00 voxel in a hold pose) until `holds: { bread: none }`
-        if (c.holds) for (const [thing, who] of Object.entries(c.holds)) st.holds[thing] = who === "none" ? null : who;
+        // #00FF00 voxel in a hold pose) until `holds: { bread: none }`; handed to someone else, it goes over hand to hand
+        if (c.holds) for (const [thing, who] of Object.entries(c.holds)) st.holds[thing] = { who: who === "none" ? null : who, from: st.holds[thing]?.who ?? null, at: c.t };
         if (c.unlight) delete st.on[c.unlight];
         if (c.place) st.placed[c.place] = c.t;
         if (c.write) st.written[c.write] = { t: c.t, text: c.text };
@@ -352,13 +353,24 @@
         here.scene.traverse((o) => { if (o.userData.billboard) o.quaternion.copy(camera.quaternion); });
         if (here.set.tick) here.set.tick(t, idle, t - st.placeAt);
       }
-      for (const [thing, who] of Object.entries(st.holds)) {
-        const obj = props[thing]?.group ?? (here ? here.set.held?.[thing] : null) ?? set.held?.[thing], a = who && cast[who];
-        if (!obj || !a?.hand || !obj.parent) continue;
-        a.group.updateMatrixWorld(true);
-        obj.position.copy(obj.parent.worldToLocal(a.hand.getWorldPosition(tmpA)));
+      for (const [thing, h] of Object.entries(st.holds)) {
+        const obj = props[thing]?.group ?? (here ? here.set.held?.[thing] : null) ?? set.held?.[thing];
+        if (!obj?.parent || !h.who || !cast[h.who]?.hand) continue;
+        const on = onHand(obj, cast[h.who], tmpA), k = smooth((t - h.at) / 0.8);
+        if (h.from && cast[h.from]?.hand && k < 1) on.lerp(onHand(obj, cast[h.from], tmpB), 1 - k).y += Math.sin(k * Math.PI) * 0.12;
+        obj.position.copy(obj.parent.worldToLocal(on));
       }
       return st;
+    }
+
+    /** Where a held thing goes: on top of that person's hand voxel, its back at the hand's middle (so it rests on the hand
+     *  in front of the body, not through it), turned the way the person faces. */
+    function onHand(obj, a, out) {
+      if (!obj.userData.box) { const q = obj.quaternion.clone(); obj.quaternion.identity(); obj.updateMatrixWorld(true); obj.userData.box = new THREE.Box3().setFromObject(obj).getSize(new THREE.Vector3()); obj.quaternion.copy(q); }
+      const b = obj.userData.box, V = a.hand.userData.V ?? 0.15;
+      a.group.updateMatrixWorld(true);
+      obj.quaternion.copy(a.group.getWorldQuaternion(new THREE.Quaternion()));
+      return a.hand.localToWorld(out.set(0, V / 2 + b.y / 2, b.z / 2));
     }
 
     /** What a tap can hit: "wreath.candle1" → its (generous) hit box. */
@@ -518,7 +530,10 @@
     const tall = Math.max(...frames[0].map((c) => c[1])) + 0.5;
     const V = FIG_V * size * (tall > 12 ? 8 / Math.round(tall / 8) / 8 : 1), geo = new THREE.BoxGeometry(V, V, V), m4 = new THREE.Matrix4(), col = new THREE.Color();
     const build = (f0, i) => {
-      const f = f0.filter((c) => String(c[3]).toLowerCase() !== HAND), hand = f0.filter((c) => String(c[3]).toLowerCase() === HAND);
+      // his #00FF00 voxel is the hand: drawn in the color of the arm it ends (the nearest other voxel), and remembered
+      const isHand = (c) => String(c[3]).toLowerCase() === HAND, hand = f0.filter(isHand), rest = f0.filter((c) => !isHand(c));
+      const d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
+      const f = hand.length ? [...rest, ...hand.map((h) => [h[0], h[1], h[2], rest.reduce((a, c) => (d2(c, h) < d2(a, h) ? c : a))[3]])] : rest;
       const mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0xffffff }), f.length);
       if (hand.length) mesh.userData.hand = [0, 1, 2].map((k) => hand.reduce((a, c) => a + c[k], 0) / hand.length * V);
       f.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, y * V, z * V); mesh.setMatrixAt(j, m4); mesh.setColorAt(j, col.set(c)); });
@@ -540,7 +555,7 @@
     }
     const top = Math.max(...frames[0].map((c) => c[1])) + 0.5;
     const head = new THREE.Object3D(); head.position.y = top * V; group.add(head);
-    const handSpot = new THREE.Object3D(); body.add(handSpot);          // his #00FF00 voxel in a hold pose: held things go here
+    const handSpot = new THREE.Object3D(); handSpot.userData.V = V; body.add(handSpot);          // his #00FF00 voxel in a hold pose: held things go here
     function pose(poseName, k, walk, idle) {
       // walking: his walk frames in step (else the idle, bobbing); kneel or pray: his kneel model; else his idle
       // his poses file has them all: each pose its frames (SHEET), the hand where he painted it
