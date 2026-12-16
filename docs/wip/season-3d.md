@@ -3,7 +3,12 @@
 **Status:** 7 celebrate-3d lessons drafted on branch `wip/season-3d` (not live). His review notes below.
 **Next step:** shared fixes done (45a9bc4); Advent approved (Dec 15). New poses approved by him (Dec 15)
 (f7d28de: Mary, Joseph, shepherd, Magi walk/kneel; Isaiah's scroll; early bishop `augustine-idle`; `east-priest-sprinkle`).
-Now ONE lesson at a time, shown to him before the next: Philip's Fast, Jesse Tree, Christmas, Epiphany, Theophany, Birthday.
+Now ONE lesson at a time, shown to him before the next. Approved: Advent, Philip's Fast (Dec 16), Jesse Tree (priest cap fixed
+by recolor). Next: Christmas, Epiphany, Theophany, Birthday.
+His poses files (Dec 16): 12 frames per body (three/README.md, docs/diorama-poses.md); the #00FF00 hand voxel is drawn in skin
+and held things sit on it (`holds:` cues, hand to hand); left-hand hold and arm-over-idle are made from his frames.
+Waiting on him: point pose drafts (A = his reach arm only, my pick; B = hand up one), page
+https://claude.ai/artifact/8yd7xj53WJDCK9bVRoN4qa. Until then `point` shows stand. Also to look at: man-beard-poses, old-man-poses.
 Preview voices (local only; live uses the Cloudflare voice): woman af_bella, man bm_lewis.
 
 ## Shared (engine, every lesson)
