@@ -226,5 +226,30 @@
     return total;
   }
 
-  root.LessonMusic = { SONGS, schedule, loopLength, improvise };
+  // The music under a lesson's voice (the player's sound and its video, and his volume page use this one mix): in
+  // gently at the start; while words are spoken it sits at `volume` (his knob); in pauses of more than a second it comes
+  // up a little (`lift`); out at the end. `spans`: [start, end] seconds of speech. Returns the knob (a GainNode).
+  function mix(ctx, out, id, { when = 0, duration, volume = 0.3, spans = [], lift = 1.5, take = 0 } = {}) {
+    const knob = ctx.createGain(), duck = ctx.createGain(); knob.gain.value = volume; duck.connect(knob); knob.connect(out);
+    schedule(ctx, duck, id, when, { loops: Math.ceil(duration / loopLength(id)), take });
+    const merged = [];
+    for (const [a, b] of [...spans].sort((x, y) => x[0] - y[0])) {
+      const last = merged[merged.length - 1];
+      if (last && a - last[1] < 1.2) last[1] = Math.max(last[1], b); else merged.push([a, b]);
+    }
+    const g = duck.gain, fadeOut = Math.max(2, duration - 3);
+    g.setValueAtTime(0, when); g.linearRampToValueAtTime(merged.length && merged[0][0] < 1.5 ? 1 : lift, when + 1.5);
+    let at = when + 1.5;
+    for (const [a, b] of merged) {
+      if (b < 1.5 || a > fadeOut) continue;
+      const down = when + Math.max(a - 0.4, 1.5);
+      if (down > at) { g.setValueAtTime(lift, Math.max(at, down)); g.linearRampToValueAtTime(1, Math.max(down + 0.01, when + a)); }
+      const up = when + Math.min(b, fadeOut - 0.7);
+      if (up > at) { g.setValueAtTime(1, up); g.linearRampToValueAtTime(lift, up + 0.6); at = up + 0.6; }
+    }
+    g.setValueAtTime(lift, Math.max(at, when + fadeOut)); g.linearRampToValueAtTime(0, when + duration);
+    return knob;
+  }
+
+  root.LessonMusic = { SONGS, schedule, loopLength, improvise, mix };
 })(typeof window !== "undefined" ? window : globalThis);

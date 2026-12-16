@@ -10,10 +10,15 @@ on the tetrapod. Incense smoke from his censer voxel (#ccffff, ported from Candl
    His notes (Dec 16): make it lofi JAZZ: brushes with lots of swing, the hymn as a jazz solo (recognizable, with pushes,
    lay-backs, turns, gentle accidentals), e-piano/bell sounds, warm reverb, 1/8 echo 10–30%. Done (v2, `improvise()`),
    sample republished. His notes (2): fewer accidentals and notes (room to breathe), Silent Night 86 bpm, no crackle/clicks,
-   a double bass, 16 bars is the sweet spot: done (v3). Then: play it in three/player.js under the voice (and in the video export).
+   a double bass, 16 bars is the sweet spot: done (v3). Christmas uses `music: { song: adeste, volume }` (he picked it);
+   three/player.js mixes it under the voice with LessonMusic.mix (ducks under speech, up a little in pauses; in the video
+   too). His volume page: three/music-test/knob.mjs (artifact "Christmas: music volume", slug 32a4f4fb-…, db doc
+   mix/04-christmas: {volume, picks}); read it with db_get, put the volume in lesson.yml. Before live: Watch's
+   lesson3d.html must load js/lesson3d/music.js (lesson3d-sync + sw.js ASSETS). Then: play it in three/player.js under the voice (and in the video export).
 1b. Voices (his pick, Dec 16): Cloudflare Aura-2 for every 3D lesson, `apollo` for men, `helena` for women (three/voice.py
    speaker without "_" = Aura, fetched from angelio.org/watch/api/tts; `respell:` fixes words: Catechism → Katakism, checked
-   with Whisper). Done: believe-3d 01 and 02. Still Kokoro: celebrate-3d 01–07 (switch each; its say_as words need a
+   with Whisper). Done: believe-3d 01 and 02, Christmas (helena; magi sent as May-jye; Whisper can't hear "ch",
+   so his ear decides Catechism/Katakism on the volume page). Still Kokoro: celebrate-3d 01–03, 05–07 (switch each; its say_as words need a
    `respell` that Aura says right: Gaudete, magi, Theophany, Victorinus). The voice is baked into the lesson file (works
    offline); the live Trinity and Who Is God change only when re-sent (ask him).
 1c. His notes on the LIVE "What Is the Trinity?" (Dec 16), for when we come back to it after music (some may already be

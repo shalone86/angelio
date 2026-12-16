@@ -12,10 +12,10 @@ number: 4
 watch_id: what-is-christmas-3d             # its own place in Watch & Sing; `replaces: what-is-christmas` would put it over the old video
 kits: [christmas, east]                    # Bethlehem and the Holy Eve room (christmas), the church (east)
 kicker: How We Celebrate · Christmas
-voice:
-  tts: kokoro
-  speaker: af_bella                     # preview only (live uses the Cloudflare voice); this lesson's teacher is a woman
-  say_as: { magi: ˈmeɪdʒaɪ }           # MAY-jye
+voice:                        # Cloudflare's Aura-2 voice, as on the website (his pick, Dec 16: Helena for a woman teacher)
+  speaker: helena
+  respell: { magi: May-jye }      # what the voice is sent (the words on screen don't change); Helena says Catechism right
+music: { song: adeste, volume: 0.2 }   # O Come, All Ye Faithful (three/music.js), under the voice; volume: his knob
 
 images:
   nativity: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }

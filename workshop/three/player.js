@@ -482,6 +482,12 @@
       }
     });
     voiceKind = got && !missing ? "voice" : got ? "some" : "beeps";
+    // the lesson's music (`music: {song, volume}`, three/music.js), quietly under the voice, ducking while words are spoken
+    const M = LESSON.music, LM = window.LessonMusic;
+    if (M && LM?.SONGS[M.song]) {
+      const spans = TL.sections.filter((s) => s.words.length).map((s) => [s.words[0][0], s.words[s.words.length - 1][1]]);
+      LM.mix(off, off.destination, M.song, { duration: TL.duration + 0.5, volume: M.volume ?? 0.3, spans });
+    }
     for (const cue of TL.cues) {
       if (cue.chime) [[1046.5, 0], [1568, 0.06], [2093, 0.12]].forEach(([f, d]) => {   // a little bell when an answer lands
         const o = off.createOscillator(), g = off.createGain(), t0 = cue.t + d;
