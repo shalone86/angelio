@@ -60,12 +60,13 @@ async function play() {
   catch (e) { $("play").textContent = "▶ Play"; $("line").textContent = "Couldn't open the voice here: " + (e?.message || e); return; }
   out = ctx.createGain(); out.connect(ctx.destination);
   const voice = ctx.createGain(); voice.gain.value = 0.95; voice.connect(out);
+  const loop = await LessonMusic.render(D.music.song, { sampleRate: ctx.sampleRate });
   const t0 = ctx.currentTime + 0.2, spans = [], starts = [];
   let t = 2;                                          // a moment of music first, as at a lesson's start
   D.lines.forEach((l, i) => { const s = ctx.createBufferSource(); s.buffer = bufs[i]; s.connect(voice); s.start(t0 + t);
     starts.push(t); spans.push([t + l.words[0][0], t + l.words[l.words.length - 1][1]]); t += bufs[i].duration + GAP; });
   const duration = t + 2;
-  knob = LessonMusic.mix(ctx, out, D.music.song, { when: t0, duration, volume: vol / 100, spans });
+  knob = LessonMusic.mix(ctx, out, loop, { when: t0, duration, volume: vol / 100, spans });
   $("play").textContent = "■ Stop";
   timer = setInterval(() => { const now = ctx.currentTime - t0; let k = -1; starts.forEach((s, i) => { if (now >= s) k = i; });
     $("line").textContent = k >= 0 ? D.lines[k].text : "…"; if (now > duration + 0.5) stop(); }, 250);

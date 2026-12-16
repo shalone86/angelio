@@ -490,7 +490,8 @@
     const M = LESSON.music, LM = window.LessonMusic;
     if (M && LM?.SONGS[M.song]) {
       const spans = TL.sections.filter((s) => s.words.length).map((s) => [s.words[0][0], s.words[s.words.length - 1][1]]);
-      LM.mix(off, off.destination, M.song, { duration: TL.duration + 0.5, volume: M.volume ?? 0.3, spans });
+      const loop = await LM.render(M.song, { sampleRate: SR });
+      LM.mix(off, off.destination, loop, { duration: TL.duration + 0.5, volume: M.volume ?? 0.3, spans });
     }
     for (const cue of TL.cues) {
       if (cue.chime) [[1046.5, 0], [1568, 0.06], [2093, 0.12]].forEach(([f, d]) => {   // a little bell when an answer lands
@@ -540,6 +541,7 @@
   async function play() {
     if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
     if (actx && actx.state === "suspended") actx.resume().catch(() => {});
+    if (!voiceBuf) { const pb = document.getElementById("play"), was = pb && pb.textContent; if (pb) pb.textContent = "Getting the sound ready…"; await voiceReady; if (pb) pb.textContent = was; }   // (a slow phone: say so)
     await voiceReady;
     if (t >= TL.duration - 0.05) { t = 0; answered.clear(); wrongs.clear(); firstTry.clear(); orders = new Map(); }
     playing = true; if (!waiting) startAudio(t);

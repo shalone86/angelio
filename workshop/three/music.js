@@ -112,6 +112,8 @@
   function schedule(ctx, out, id, when = ctx.currentTime, opts = {}) {
     const song = SONGS[id], spb = 60 / song.bpm, loops = opts.loops ?? 1, beat = opts.beat !== false, len = loopLength(id);
     const total = loops * len, R = rnd(7 + (opts.take ?? 0));
+    // opts.range [from, to): only what starts in those beats of the loop (render() builds a loop a bar at a time)
+    const [r0, r1] = opts.range ?? [-Infinity, Infinity], inR = (b) => b >= r0 && b < r1;
     // ── the room: a warm plate-like reverb, a 1/8 echo, gentle squash, the lofi wobble ──
     const master = ctx.createGain(); master.gain.value = opts.volume ?? 0.6;
     const squash = ctx.createDynamicsCompressor(); squash.threshold.value = -20; squash.ratio.value = 2.5;
@@ -129,7 +131,7 @@
     echo.delayTime.value = spb / 2; fb.gain.value = 0.28; echoIn.gain.value = 1; echoOut.gain.value = 0.22;   // 1/8 echo, about 20%
     echoIn.connect(echo); echo.connect(fb); fb.connect(echo); echo.connect(echoOut); echoOut.connect(dry); echoOut.connect(verbIn);
     const wob = ctx.createOscillator(), wobAmt = ctx.createGain(); wob.frequency.value = 0.5; wobAmt.gain.value = 6;   // ±6 cents
-    wob.connect(wobAmt); wob.start(when); wob.stop(when + total + 3);
+    wob.connect(wobAmt); wob.start(Math.max(0, when)); wob.stop(Math.max(0, when) + total + 3);
     const send = (node, { rv = 0.5, ec = 0 } = {}) => { node.connect(dry); if (rv) { const g = ctx.createGain(); g.gain.value = rv; node.connect(g); g.connect(verbIn); } if (ec) { const g = ctx.createGain(); g.gain.value = ec; node.connect(g); g.connect(echoIn); } };
 
     // ── instruments ──
@@ -192,7 +194,7 @@
       // the solo
       for (const n of improvise(song, take)) {
         const t = t0 + swing(n.at) * spb + (CR() - 0.5) * 0.012;
-        if (t < when) continue;
+        if (!inR(n.at) || t < 0 || (!opts.range && t < when)) continue;
         epiano(n.m, t, n.d * spb * 0.95, 0.2 * n.vel, lead);
         if (n.d >= 1.5) bell(n.m + 12, t, 0.035, lead);
       }
@@ -204,17 +206,18 @@
         const voicing = VOICE[ch.kind].map((v) => 48 + ch.root + v).map((m) => (m > 67 ? m - 12 : m));
         // comping: a soft chord on the downbeat and a pushed one on a swung off-beat, now and then a third
         const hits = song.beats === 4 ? [0, ch.d >= 2 ? 1.5 : null, ch.d >= 4 && CR() < 0.5 ? 3.5 : null] : [1, 2];
-        for (const h of hits) if (h != null && h < ch.d) for (const m of voicing) epiano(m, t0 + swing(ch.at + h) * spb, (h === 0 ? 1.2 : 0.5) * spb, 0.055, keys);
+        for (const h of hits) if (h != null && h < ch.d && inR(ch.at + h)) for (const m of voicing) epiano(m, t0 + swing(ch.at + h) * spb, (h === 0 ? 1.2 : 0.5) * spb, 0.055, keys);
         // walking bass (4/4): root, chord tones, then a half step into the next root; 3/4: root, then the fifth
         const nb = 36 + nx.root + (nx.root > 6 ? -12 : 0) + 12;
         const third = ch.kind === "m" ? 3 : 4;
         const walk = song.beats === 4 ? [base, base + (CR() < 0.5 ? third : 7), base + 7, nb + (nb > base + 7 ? -1 : 1)] : [base, base + 7, base + third];
         const steps = song.beats === 4 ? ch.d : ch.d;
-        for (let s = 0; s < steps; s++) bass(s === steps - 1 && song.beats === 4 ? walk[3] : walk[s % walk.length], t0 + (ch.at + s) * spb, spb * 0.95, 0.24, low);
+        for (let s = 0; s < steps; s++) if (inR(ch.at + s)) bass(s === steps - 1 && song.beats === 4 ? walk[3] : walk[s % walk.length], t0 + (ch.at + s) * spb, spb * 0.95, 0.24, low);
       });
       if (!beat) continue;
       // brushed drums: a slow swish on every beat, a tap on 2 and 4 (3/4: 2 and 3), the ride-brush "spang-a-lang", a feathered kick
       for (let bt = 0; bt < barsOf(song).length * song.beats; bt++) {
+        if (!inR(bt)) continue;
         const t = t0 + bt * spb, inBar = bt % song.beats;
         brush(t, { dur: spb * 0.9, vol: 0.045, freq: 2600, q: 0.5, attack: spb * 0.4, bus: kit });               // the swish
         if (song.beats === 4 ? inBar % 2 === 1 : inBar > 0) brush(t, { dur: 0.16, vol: 0.12, freq: 3200, q: 0.6, bus: kit });
@@ -226,12 +229,40 @@
     return total;
   }
 
-  // The music under a lesson's voice (the player's sound and its video, and his volume page use this one mix): in
-  // gently at the start; while words are spoken it sits at `volume` (his knob); in pauses of more than a second it comes
-  // up a little (`lift`); out at the end. `spans`: [start, end] seconds of speech. Returns the knob (a GainNode).
-  function mix(ctx, out, id, { when = 0, duration, volume = 0.3, spans = [], lift = 1.5, take = 0 } = {}) {
+  // One loop of a song, built once and quickly: bar by bar, each bar (with its echo and reverb tail) in its own small
+  // offline render, added into the loop (a tail past the end wraps to the start, a note pushed before the start wraps to
+  // the end), so it repeats with no seam. All at once would be slow: a browser works on every waiting note at every
+  // moment (93 s for Christmas on a Mac). → { sampleRate, channels: [L, R], duration }. Kept, per song and take.
+  const made = {};
+  function render(id, { take = 0, sampleRate = 48000, beat = true } = {}) {
+    const k = [id, take, sampleRate, beat].join("|");
+    return (made[k] ??= (async () => {
+      const song = SONGS[id], spb = 60 / song.bpm, beats = barsOf(song).length * song.beats, len = beats * spb;
+      const N = Math.ceil(len * sampleRate), out = [new Float32Array(N), new Float32Array(N)], PRE = 0.6, TAIL = 3.2;
+      const Off = root.OfflineAudioContext || root.webkitOfflineAudioContext;
+      for (let b = 0; b < beats; b += song.beats) {
+        const c = new Off(2, Math.ceil((song.beats * spb + PRE + TAIL) * sampleRate), sampleRate);
+        schedule(c, c.destination, id, PRE - b * spb, { take, beat, range: [b, b + song.beats] });
+        const buf = await c.startRendering(), at = Math.round((b * spb - PRE) * sampleRate);
+        for (let ch = 0; ch < 2; ch++) {
+          const d = buf.getChannelData(Math.min(ch, buf.numberOfChannels - 1)), o = out[ch];
+          for (let i = 0; i < d.length; i++) o[(((at + i) % N) + N) % N] += d[i];
+        }
+      }
+      return { sampleRate, channels: out, duration: len };
+    })());
+  }
+
+  // The music under a lesson's voice (the player's sound and its video, and his volume page use this one mix): the
+  // song's loop (from render()) repeated; in gently at the start; while words are spoken it sits at `volume` (his knob);
+  // in pauses of more than a second it comes up a little (`lift`); out at the end. `spans`: [start, end] seconds of
+  // speech. Returns the knob (a GainNode).
+  function mix(ctx, out, loop, { when = 0, duration, volume = 0.3, spans = [], lift = 1.5 } = {}) {
     const knob = ctx.createGain(), duck = ctx.createGain(); knob.gain.value = volume; duck.connect(knob); knob.connect(out);
-    schedule(ctx, duck, id, when, { loops: Math.ceil(duration / loopLength(id)), take });
+    const buf = ctx.createBuffer(2, loop.channels[0].length, loop.sampleRate);
+    loop.channels.forEach((d, ch) => buf.getChannelData(ch).set(d));
+    const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(duck);
+    src.start(when); src.stop(when + duration);
     const merged = [];
     for (const [a, b] of [...spans].sort((x, y) => x[0] - y[0])) {
       const last = merged[merged.length - 1];
@@ -251,5 +282,5 @@
     return knob;
   }
 
-  root.LessonMusic = { SONGS, schedule, loopLength, improvise, mix };
+  root.LessonMusic = { SONGS, schedule, loopLength, improvise, render, mix };
 })(typeof window !== "undefined" ? window : globalThis);
