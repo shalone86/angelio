@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { newGame, tick, tapPew, scoot, autoScoot, longestRun, current, familyPoints, starsFor, ROWS, SEATS, ROUND } from "../public/js/usher.js";
-import { SEAT_W, AISLE, ROW_GAP, LANE, WALK_GAP, ENTRY_STAGGER, ENTRY_SPEED, entryDelay, doorOffsets, seatSpot, pewEnd } from "../public/js/nave.js";
+import { SEAT_W, AISLE, ROW_GAP, LANE, WALK_GAP, ENTRY_STAGGER, ENTRY_SPEED, entryDelay, doorOffsets, seatSpot, pewEnd, SIT_FRAME, frameDrawn, sitCandidates, MODELS } from "../public/js/nave.js";
 import { STAGES, isOpen } from "../public/js/stages.js";
 
 const P = (spec) => spec.split("").map((c) => (c === "." ? null : { family: 0, stay: c === "S" })); // "x" sits, "S" stays
@@ -193,4 +193,38 @@ test("single-file pew entry retains head clearance at the aisle turn and while s
         assert.ok(Math.hypot(ps[i][0] - ps[j][0], ps[i][1] - ps[j][1]) >= WALK_GAP - 0.01, `pew ${pew}, ${i}/${j}, t=${t}`);
     }
   }
+});
+
+test("sit poses: loads <body>-poses frame 5 when drawn, skips undrawn copies, and keeps standalone -sit first", () => {
+  assert.equal(SIT_FRAME, 5);
+  assert.ok(MODELS.includes("man-poses") && MODELS.includes("woman-poses") && MODELS.includes("child-poses") && MODELS.includes("child-girl-poses"));
+  assert.ok(MODELS.includes("man-beard-poses") && MODELS.includes("old-man-poses"));
+
+  const f0 = { voxels: [[2, 3, 0, 1], [3, 3, 7, 1]] };
+  const f1 = { voxels: [[2, 3, 0, 1], [3, 3, 6, 1]] };
+  const fSit = { voxels: [[2, 2, 0, 1], [3, 3, 6, 1]] };
+  assert.equal(frameDrawn([f0, f1, f1, f1, f1, fSit], SIT_FRAME), true);
+  assert.equal(frameDrawn([f0, f1, f1, f1, f1, f1], SIT_FRAME), false, "copied MagicaVoxel frame is not treated as drawn");
+  assert.equal(frameDrawn([f0, f1, f1, f1, f1, { voxels: [] }], SIT_FRAME), false);
+
+  const pick = (cands, drawn) => cands.find((c) => {
+    const slug = typeof c === "string" ? c : c.slug;
+    const frames = typeof c === "string" ? null : c.frames;
+    return drawn[slug] && (!frames || frames.some((i) => frameDrawn(drawn[slug], i)));
+  });
+
+  const womanModels = { "woman-poses": [f0, f1, f1, f1, f1, fSit], "woman-kneel": [f0] };
+  assert.deepEqual(pick(sitCandidates("woman"), womanModels), { slug: "woman-poses", frames: [SIT_FRAME], sit: true });
+
+  const undrawnSit = { "woman-poses": [f0, f1, f1, f1, f1, f1], "woman-kneel": [f0] };
+  assert.equal(pick(sitCandidates("woman"), undrawnSit), "woman-kneel");
+
+  const customSit = { ...womanModels, "woman-sit": [fSit] };
+  assert.deepEqual(pick(sitCandidates("woman"), customSit), { slug: "woman-sit", sit: true });
+
+  const grandpa = { "old-man-poses": [f0, f1, f1, f1, f1, fSit], "grandfather-idle": [f0] };
+  assert.deepEqual(pick(sitCandidates("grandfather"), grandpa), { slug: "old-man-poses", frames: [SIT_FRAME], sit: true });
+
+  const beard = { "man-beard-poses": [f0, f1, f1, f1, f1, fSit] };
+  assert.deepEqual(pick(sitCandidates("man", true), beard), { slug: "man-beard-poses", frames: [SIT_FRAME], sit: true });
 });

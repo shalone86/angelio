@@ -337,3 +337,18 @@ test("sculpted animal variants match Shalone's approved designs: 26 for the 10 g
   }
   assert.deepEqual(variantsOf("goose").map((v) => v.variant), ["A", "B", "C", "D"]); // not gate animals; they walk Procession and the Diorama
 });
+
+test("pizza delivery, clown, and handyman visitors load custom variations when present and show distinct props meanwhile", async () => {
+  const fs = await import("node:fs");
+  const { MODELS, specialVisitorSpec } = await import("../public/js/gate.js");
+  for (const s of ["pizza-idle", "pizza-walk", "clown-idle", "clown-walk", "repair-idle", "repair-walk", "heater-idle", "heater-walk"]) {
+    assert.ok(MODELS.includes(s), `MODELS includes ${s}`);
+  }
+  assert.deepEqual(specialVisitorSpec("pizza"), { extra: ["pizza"], prop: "pizza" });
+  assert.deepEqual(specialVisitorSpec("clown"), { extra: ["clown"], prop: "clown" });
+  assert.deepEqual(specialVisitorSpec("repair"), { extra: ["repair"], prop: "repair" });
+  assert.deepEqual(specialVisitorSpec("heater"), { extra: ["heater", "repair"], prop: "repair" });
+
+  const gateSrc = fs.readFileSync(new URL("../public/js/gate.js", import.meta.url), "utf8");
+  assert.match(gateSrc, /attachVisitorProp/);
+});

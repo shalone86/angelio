@@ -455,3 +455,16 @@ test("Garden Givers sculpted critters catalog matches Shalone's 10 picks and is 
   assert.match(swSrc, /"js\/critters\.js"/);
   assert.match(plotSrc, /from\s+"\.\/critters\.js"/);
 });
+
+test("Garden Givers loads specialist monk/nun models and gives nuns a dark veil instead of monochrome robe", async () => {
+  const { MODELS, SPECIALIST_IDS, gardenerLook } = await import("../public/js/plot.js");
+  for (const id of SPECIALIST_IDS) {
+    assert.ok(MODELS.includes(`gardener-${id}-idle`) && MODELS.includes(`gardener-${id}-walk`), `MODELS includes gardener-${id}`);
+  }
+  const sis = gardenerLook({ nun: true, robe: "#2e5fa8", veil: "#1c1c22" }, () => 0);
+  assert.equal(sis.dress, "#2e5fa8");
+  assert.equal(sis.hair, "#1c1c22");
+  const bro = gardenerLook({ nun: false, robe: "#2f6b3f" }, () => 0);
+  assert.equal(bro.dress, "#2f6b3f");
+  assert.equal(bro.hair, "#3b2818");
+});

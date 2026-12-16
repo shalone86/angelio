@@ -239,3 +239,31 @@ test("the runner bumps into the church instead of walking through it, and ends o
   g.churchZ = 0; g.crew.x = 17; g.crew.z = -10; outOfChurch(g); assert.equal(g.crew.x, CHURCH.halfW + CREW_R);
   g.crew.x = 2; g.crew.z = -1; outOfChurch(g); assert.equal(g.crew.z, CHURCH.front + CREW_R);
 });
+
+test("road obstacles idle when stopped, procession ignores sideways lane shift, and sacristan walk rate is capped", async () => {
+  const fs = await import("node:fs");
+  const { MODELS, isObstacleWalking, idleSlugFor, capStepDelta } = await import("../public/js/road.js");
+  assert.equal(isObstacleWalking({ kind: "person", targetX: 0, vx: 0 }), true);
+  assert.equal(isObstacleWalking({ kind: "person", targetX: null, vx: 0, done: false }), false, "person stopped in road idles");
+  assert.equal(isObstacleWalking({ kind: "person", targetX: null, vx: 18, done: true }), true, "person walking off road walks");
+  assert.equal(isObstacleWalking({ kind: "wanderer", vx: 10.5 }), true);
+  assert.equal(isObstacleWalking({ kind: "wanderer", vx: 0 }), false);
+  assert.equal(isObstacleWalking({ kind: "cat", vx: 0 }), false);
+  assert.equal(isObstacleWalking({ kind: "cat", vx: 24 }), true);
+
+  assert.equal(idleSlugFor("woman-walk"), "woman-idle");
+  assert.equal(idleSlugFor("child-girl-walk"), "child-girl-idle");
+  for (const s of ["server-cross-idle", "child-idle", "child-girl-idle", "grandfather-idle", "grandmother-idle"]) {
+    assert.ok(MODELS.includes(s), `MODELS includes ${s}`);
+  }
+
+  // Sacristan (server-walk: cycleLen = 5.25) running 36 u/s at dt=1/60 without cap would step ~0.27/cycle/frame -> capped at 2.5 cycles/sec
+  const cycleLen = 5.25;
+  const capped = capStepDelta(36 * (1 / 60) / (1.12 * 2.8), 1 / 60, cycleLen, 2.5);
+  assert.ok(capped <= cycleLen * 2.5 * (1 / 60) + 1e-9);
+  assert.equal(capStepDelta(0.01, 1 / 60, cycleLen, 2.5), 0.01);
+
+  const src = fs.readFileSync(new URL("../public/js/road.js", import.meta.url), "utf8");
+  assert.doesNotMatch(src, /pm\.step\(procGroup\.position\.x/);
+  assert.match(src, /pm\.step\(0,\s*procGroup\.position\.z/);
+});

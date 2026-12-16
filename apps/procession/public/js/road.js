@@ -10,19 +10,37 @@ import { LANE_X, FRONT_Z, SPAWN_Z, ROAD_HALF, CHURCH_STOP_Z, stretchOf, isNight 
 const ART = typeof location !== "undefined" && /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
 
 export const MODELS = [
-  "server-cross-walk", "server-candle-walk", "server-candle-idle",
+  "server-cross-walk", "server-cross-idle", "server-candle-walk", "server-candle-idle",
   "priest-mass-walk", "priest-idle", "priest-walk-fast",
   "east-priest-phelonion-walk",
   "server-idle", "server-walk",
   "man-walk", "man-idle", "man-beard-walk", "man-beard-idle",
-  "woman-walk", "woman-idle", "child-walk", "child-girl-walk",
-  "grandfather-walk", "grandmother-walk",
+  "woman-walk", "woman-idle", "child-walk", "child-idle", "child-girl-walk", "child-girl-idle",
+  "grandfather-walk", "grandfather-idle", "grandmother-walk", "grandmother-idle",
   "dog-idle", "dog-walk", "cat-idle", "cat-walk",
   "goose-a", "goose-b", "goose-c", "goose-d", // his geese (Drawings → Procession!: geese); until he draws one, the sculpted goose below
 
   "procession-pothole", "procession-lamp", "procession-car", "procession-truck",
   "procession-bridge", "procession-band", "procession-angel",
 ];
+
+/** True when a road obstacle is actually moving (stops idling once a road walker reaches targetX). */
+export function isObstacleWalking(o) {
+  if (!o) return false;
+  if (o.kind === "cat") return Math.abs(o.vx ?? 0) > 1;
+  if (o.kind === "person" || o.kind === "wanderer" || o.kind === "dog") {
+    return o.targetX != null || Math.abs(o.vx ?? 0) > 0.1;
+  }
+  return false;
+}
+
+export const idleSlugFor = (walkSlug) => walkSlug.replace(/-walk$/, "-idle");
+
+/** Cap distance-based walk progression per frame so high road/crew speeds never turn 2–4 frame walks into a blur. */
+export function capStepDelta(rawDelta, dt, cycleLen, maxCyclesPerSec = 2.6) {
+  if (!(rawDelta > 0) || !(dt > 0) || !(cycleLen > 0)) return 0;
+  return Math.min(rawDelta, cycleLen * maxCyclesPerSec * dt);
+}
 
 export async function loadModels(names = MODELS) {
   const out = {};
@@ -295,7 +313,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     roll.add(body);
     return { face, roll, parts, own: body === own };
   };
-  const makePerson = (slugs, look, scale = 1.0, vestment = null) => {
+  const makePerson = (slugs, look, scale = 1.0, vestment = null, { strideScale = 1, maxCyclesPerSec = 2.6 } = {}) => {
     const g = new THREE.Group();
     const walkSlug = slugs.find((n) => models[n]) ?? null;
     const idleSlug = slugs.slice().reverse().find((n) => models[n]) ?? walkSlug;
@@ -306,16 +324,22 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     g.add(walkMesh, idleMesh);
     g.scale.setScalar(scale);
     const walker = createWalker();
+    let lastRaw = 0, animDist = 0;
     return {
       g,
       walkMesh,
       idleMesh,
       setWalk(w) { walkMesh.visible = !!w; idleMesh.visible = !w; },
+      resetWalk() { walker.x = null; walker.z = null; },
       /** Step the walk by the ground covered since last frame: (x, z) is where it stands in the world, `ground` how far the road itself
        * scrolled meanwhile (the procession marches in place on a moving road), so only what it walks ON the road counts. */
-      step(x, z, ground = 0) {
-        const d = walker.advance(x, z, g.scale.x * walkMesh.scale.x, 0, ground);
-        showWalk(walkMesh, d, () => animFrames(walkMesh, time));
+      step(x, z, ground = 0, dt = 1 / 60) {
+        const raw = walker.advance(x, z, g.scale.x * walkMesh.scale.x * strideScale, 0, ground);
+        const delta = Math.max(0, raw - lastRaw);
+        lastRaw = raw;
+        const cycleLen = (walkMesh.userData.walkStep || 0) * (walkMesh.userData.frames?.length || 1);
+        animDist += cycleLen > 0 ? capStepDelta(delta, dt, cycleLen, maxCyclesPerSec) : delta;
+        showWalk(walkMesh, animDist, () => animFrames(walkMesh, time));
       },
     };
   };
@@ -341,7 +365,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
 
   const procMembers = [];
   const addProc = (slugs, ox, oz, look, vestment = null) => {
-    const p = makePerson(slugs, look, 0.96, vestment);
+    const p = makePerson(slugs, look, 0.96, vestment, { strideScale: 1.6, maxCyclesPerSec: 1.8 });
     p.baseZ = oz;
     p.g.position.set(ox, 0, oz);
     p.g.rotation.y = Math.PI; // face forward (-Z) up the road
@@ -349,7 +373,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     procMembers.push(p);
   };
   const procLook0 = randomLook();
-  addProc(["server-cross-walk", "server-idle"], 0, 0, { ...procLook0, shirt: "#c8262f" });
+  addProc(["server-cross-walk", "server-cross-idle", "server-idle"], 0, 0, { ...procLook0, shirt: "#c8262f" });
   addProc(["server-candle-walk", "server-candle-idle"], -5.2, 2.2, { ...randomLook(), shirt: "#c8262f" });
   addProc(["server-candle-walk", "server-candle-idle"], 5.2, 2.2, { ...randomLook(), shirt: "#c8262f" });
   addProc(["priest-mass-walk", "priest-idle"], 0, 7.0, randomLook(), SEASON_VESTMENT);
@@ -357,13 +381,13 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
   addProc(["woman-walk", "woman-idle"], 5.5, 7.6, randomLook(Math.random, { clothes: true }));
   addProc(["child-walk", "child-idle"], -4.5, 13.0, randomLook(Math.random, { clothes: true }));
   addProc(["child-girl-walk", "child-girl-idle"], 0, 13.2, randomLook(Math.random, { clothes: true }));
-  addProc(["grandfather-walk", "man-beard-walk"], 4.5, 13.0, randomLook(Math.random, { older: true, clothes: true }));
+  addProc(["grandfather-walk", "grandfather-idle", "man-beard-idle"], 4.5, 13.0, randomLook(Math.random, { older: true, clothes: true }));
 
   // Player Advance Crew actor(s) — start facing away (-Z, Math.PI) up the road. Two players: his same helper model twice, one in
   // Blue (a blue shirt and a blue ring on the ground) and one in Red.
   const crewActors = [];
   const addCrew = (look, ringHex, info = crewInfo) => {
-    const actor = makePerson([info.voxWalk, info.voxIdle], look, 1.12, SEASON_VESTMENT);
+    const actor = makePerson([info.voxWalk, info.voxIdle], look, 1.12, SEASON_VESTMENT, { strideScale: 2.8, maxCyclesPerSec: 2.5 });
     actor.g.rotation.y = Math.PI;
     scene.add(actor.g);
     // Subtle reach ring around advance crew
@@ -421,7 +445,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       g.userData = { bulb, halo };
     } else if (o.kind === "person" || o.kind === "wanderer") {
       const slug = FOLK_SLUGS[o.tintIdx % FOLK_SLUGS.length];
-      const p = makePerson([slug, "man-idle"], randomLook(Math.random, { clothes: true }), 1.0);
+      const p = makePerson([slug, idleSlugFor(slug), "man-idle"], randomLook(Math.random, { clothes: true }), 1.0, null, { strideScale: 1.4, maxCyclesPerSec: 2.3 });
       g.add(p.g);
       g.userData = { actor: p };
     } else if (o.kind === "car") {
@@ -645,7 +669,8 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     for (const pm of procMembers) {
       pm.g.visible = !g.arriving || procZ + pm.baseZ >= CHURCH_STOP_Z - 1.5;
       pm.setWalk(walkingProc);
-      if (walkingProc) pm.step(procGroup.position.x, procGroup.position.z, ground);
+      if (walkingProc) pm.step(0, procGroup.position.z, ground, dt);
+      else { pm.resetWalk(); animFrames(pm.idleMesh, time); }
     }
     const litProc = g.candles > 0;
     for (const ch of candleHalos) {
@@ -665,7 +690,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       const diff = Math.atan2(Math.sin(c.dir - actor.g.rotation.y), Math.cos(c.dir - actor.g.rotation.y));
       actor.g.rotation.y += diff * Math.min(1, dt * 18);
       actor.setWalk(c.moving);
-      if (c.moving) actor.step(c.x, c.z, ground); else animFrames(actor.idleMesh, time);
+      if (c.moving) actor.step(c.x, c.z, 0, dt); else { actor.resetWalk(); animFrames(actor.idleMesh, time); }
       ring.position.set(c.x, 0.25, c.z);
       ring.material.opacity = c.fixingId ? 0.6 : together ? 0.4 : 0.24;
     });
@@ -712,9 +737,11 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
         const pup = mesh.userData.pup;
         const facing = o.vx !== 0 ? (o.vx > 0 ? Math.PI / 2 : -Math.PI / 2) : o.targetX != null ? Math.sign(o.targetX - o.x) * (Math.PI / 2) : 0;
         if (a) {
+          const walking = isObstacleWalking(o);
           a.g.rotation.y = facing;
-          a.setWalk(!o.done || Math.abs(o.vx) > 0);
-          a.step(o.x, o.z, ground);
+          a.setWalk(walking);
+          if (walking) a.step(o.x, o.z, ground, dt);
+          else { a.resetWalk(); animFrames(a.idleMesh, time); }
         } else if (pup) {
           pup.rotation.y = o.vx < 0 ? Math.PI : 0;
           pup.position.y = Math.abs(Math.sin(time * 14)) * 0.45;
@@ -733,9 +760,11 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
         if (head) head.rotation.x = run ? -0.45 : Math.sin(time * 5.2 + ph + 1.2) * 0.13 + frac * 0.2; // neck bob (beak up when shooed)
       } else if (o.kind === "cat" && mesh.userData.actor) {
         const a = mesh.userData.actor;
+        const walking = isObstacleWalking(o);
         a.g.rotation.y = (o.vx !== 0 ? o.vx : o.dashDir ?? 1) < 0 ? -Math.PI / 2 : Math.PI / 2;
-        a.setWalk(Math.abs(o.vx) > 1);
-        a.step(o.x, o.z, ground);
+        a.setWalk(walking);
+        if (walking) a.step(o.x, o.z, ground, dt);
+        else { a.resetWalk(); animFrames(a.idleMesh, time); }
       } else if (o.kind === "cat") {
         const { cat, tail } = mesh.userData;
         cat.rotation.y = (o.vx !== 0 ? o.vx : o.dashDir ?? 1) < 0 ? Math.PI : 0;
