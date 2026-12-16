@@ -27,7 +27,7 @@ export function coopStage(stage) {
 
 const basePatience = (co) => {
   let base = co.stage.orderPatience; // already scaled for two by coopStage
-  if (co.stage.endless) base = Math.max(12 * COOP.patience, base - Math.floor(co.t / 60) * 3.5 * COOP.patience);
+  if (co.stage.endless) base = Math.max(10 * COOP.patience, base - Math.floor(co.t / 30) * 5 * COOP.patience);   // faster every 30 s
   return base;
 };
 

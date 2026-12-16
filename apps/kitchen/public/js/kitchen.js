@@ -18,8 +18,8 @@ export function mulberry32(seed) {
 export function computeOrderPatience(g) {
   let base = g.stage.orderPatience;
   if (g.stage.endless) {
-    const mins = Math.floor(g.t / 60);
-    base = Math.max(12, 34 - mins * 3.5);
+    const steps = Math.floor(g.t / 30);           // his note (Dec 16): every 30 seconds the orders come faster
+    base = Math.max(10, g.stage.orderPatience - steps * 5);
   }
   return g.chef.id === "patient" ? Math.round(base * 1.5) : base;
 }
