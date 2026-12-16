@@ -194,7 +194,8 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
   for (const sp of [L.stage, ...Object.values(L.stage?.away ?? {})]) {
     if (!sp || !['latin-church', 'church'].includes(sp.set) || sp.statues) continue;
     const one = (slug, look) => { const c = (deps.figure ?? figureCells)(slug, look); return c?.length ? (Array.isArray(c[0]?.[0]) ? c[0] : c) : null; };
-    sp.statues = { mary: one('mary-idle', { hair: '#3a2414', eyes: '#2a1a10', skin: '#d8a878' }), jesus: one('jesus-idle', { hair: '#3a2414', eyes: '#2a1a10', skin: '#c89060' }) };
+    // his posed statue (Drawings checklist, lesson-latin-statue-*) wins over the standing figure
+    sp.statues = { mary: one('lesson-latin-statue-mary', null) ?? one('mary-idle', { hair: '#3a2414', eyes: '#2a1a10', skin: '#d8a878' }), jesus: one('lesson-latin-statue-jesus', null) ?? one('jesus-idle', { hair: '#3a2414', eyes: '#2a1a10', skin: '#c89060' }) };
   }
   // A section with no voice ("hold:" only) keeps its cues at 0 or numbers; nothing to fix there.
   for (const im of Object.values(L.images ?? {})) {

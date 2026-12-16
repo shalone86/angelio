@@ -14,8 +14,8 @@ const C = { byzantine: { title: "Byzantine church test", kit: "east", set: "byza
   latin: { title: "Latin church test", kit: "latin", set: "latin-church", season: "green" } }[which];
 // the Latin church's statues by the doors: his Mary and Jesus (the looks Advent gives them)
 const statues = which === "latin" ? {
-  mary: figureCells("mary-idle", { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" })?.[0],
-  jesus: figureCells("jesus-idle", { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" })?.[0],
+  mary: figureCells("lesson-latin-statue-mary", null)?.[0] ?? figureCells("mary-idle", { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" })?.[0],
+  jesus: figureCells("lesson-latin-statue-jesus", null)?.[0] ?? figureCells("jesus-idle", { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" })?.[0],
 } : null;
 const src = process.argv.includes("--cdn") ? "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" : "three.min.js";
 
