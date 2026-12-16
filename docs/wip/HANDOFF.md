@@ -4,16 +4,14 @@
 running notes) and `docs/wip/game-notes.md` (game notes, nothing started). Everything is on branch **`wip/season-3d`**
 (pull it). Nothing in this work is live yet.
 
-**Status right now:** Christmas and Advent are LIVE in Watch & Sing (sent Dec 16 with his approval; the player
-update with music went to main, Watch sw v70).
+**Status right now:** Christmas, Advent, and Philip's Fast are LIVE in Watch & Sing (`what-is-christmas-3d`, `what-is-advent-3d`, `what-is-philips-fast-3d`, sent Dec 16 with his approval; the player update with music went to `main`, Watch sw v70).
 
 **Earlier status:**
 - **Latin church:** done (his words: "we're golden now"). He said the exterior can wait.
-- **Christmas:** approved ("Christmas is good!").
-- **Advent:** he said "otherwise this one is good" once the church wreath had three lit candles (2 purple, 1 pink).
-  That fix is made and republished. Before setting `status: reviewed` or sending it, ask him plainly to approve it.
-- **Philip's Fast:** updated with Helena voice, `veni-emmanuel` at 8%, real `outside()` night window in `SETS.family`, and the updated Byzantine church (neat rows, tetrapod with Nativity icon, purple-vested priest censing, altar boys); `0` collisions. Waiting for his notes/approval before moving on.
-- **Next:** Jesse Tree (Arcas), then Epiphany, Theophany and Birthday, one at a time.
+- **Christmas:** approved ("Christmas is good!") and live.
+- **Advent:** approved and live.
+- **Philip's Fast:** approved and live (Helena voice, `veni-emmanuel` at 8%, `SETS.family` night window, Divine Liturgy `byzantine-church`).
+- **Next / Priority (ask him which one first, one at a time):** **What Is the Trinity?** (`believe-3d/02-what-is-the-trinity`) and **Who Is God?** (`believe-3d/01-who-is-god`) need redoing in the new style because both are already live on the site; remaining seasonal lessons are **Jesse Tree** (Arcas), then **Epiphany**, **Theophany**, and **Birthday**.
 
 **His pose files are in the Studio (Dec 16):** man-poses, woman-poses, east-priest-poses, child-poses and
 child-girl-poses (12 frames each) were uploaded to angelio.org's Drawings library, so they're his originals there now.
@@ -62,6 +60,7 @@ for his OK; the Latin `priest-poses` isn't drawn yet.
   - Jesus' halo stays gold; Mary has a crown of 12 gold stars
   He rejected both flat white and dark "carving" spots.
 - **Icons in the Byzantine church:** voxel icons in gold foil, which he preferred to photos.
+- **Byzantine church rule (Dec 16):** whenever `byzantine-church` is used, always use the Divine Liturgy layout — parishioners in neat rows with a center aisle (`row1-a..d`, `row2-a..d`), the `tetrapod` with the season/feast's icon (`image: ...`), the censing priest (`east-priest-cense`), both altar boys with ripidia (`east-server-ripidion-idle` on `server-l`/`server-r`), and `camera: liturgy`.
 - **Wording:** "immersed" (the theological term) for baptism. Plain spellings "Catechism" and "magi" (no respelling).
 
 ## Voices
