@@ -1,19 +1,27 @@
 # Season 3D lessons: his notes (Dec 15, 2026)
 
-**Status:** 7 celebrate-3d lessons drafted on branch `wip/season-3d` (not live). His review notes below.
-**Next step:** shared fixes done (45a9bc4); Advent approved (Dec 15). New poses approved by him (Dec 15)
-(f7d28de: Mary, Joseph, shepherd, Magi walk/kneel; Isaiah's scroll; early bishop `augustine-idle`; `east-priest-sprinkle`).
-Now ONE lesson at a time, shown to him before the next. Approved: Advent, Philip's Fast (Dec 16), Jesse Tree (priest cap fixed
-by recolor), Christmas (Dec 16, all but music). Next: music (see below), then Epiphany, Theophany, Birthday.
-Church (Dec 16): real photo icons tried; he likes the voxel icons better, now in gold foil (east.js iconPanel; test page
-workshop/three/church-test/make.mjs). Keep the feast's real icon on the tetrapod.
-Music (Dec 16, his idea): MIDI notes + browser instruments, a Christmas hymn as a lofi-beat chiptune, 8 or 16 bar loop.
-The 3D player has no music yet; no 3D lesson has any. He'll add music to the older ones too (believe-3d 01, 02; celebrate-3d).
+**Status (Dec 16):** 7 celebrate-3d lessons drafted on branch `wip/season-3d` (NOT live; a push to main deploys: ask him
+first). Approved by him: Advent, Philip's Fast, Jesse Tree, Christmas (all but music). Not reviewed: Epiphany, Theophany,
+Birthday. Church icons are voxel icons in gold foil (he liked those better than photo icons); the feast's real icon stays
+on the tetrapod. Incense smoke from his censer voxel (#ccffff, ported from Candle Rack) is in core.js.
+**Next step:**
+1. Music (in progress): MIDI-style notes + WebAudio instruments, a public-domain Christmas hymn as a lofi-beat chiptune,
+   8 or 16 bar loop. Show him a sample page first. Then the 3D player plays it under the voice and the video export
+   includes it. No 3D lesson has music yet; he'll pick music for all of them (believe-3d 01, 02; celebrate-3d 01–07).
+2. Then one lesson at a time: Epiphany (7 collisions to fix), Theophany (4), Birthday (0). Show each before the next.
+3. Later: bring his game effects into the lessons so they match (Match: foil/holographic cards `apps/match/public/js/card3d.js`;
+   Porter/Procession lighting; Candle Rack flames and smoke `apps/candles/public/js/church.js`). Update Candle Rack's
+   Byzantine church to this one (east.js `byzantine-church`), when he asks.
+4. Before live: `node tools/lesson3d-sync.mjs`, bump Watch sw.js, `npm test`, ask him, push main, send each to Watch & Sing
+   only after he approves it. Checklist .vox still missing: holy-eve room/table, blessing-table, magi-gifts, desk-calendar.
+5. Still to show him: old-man-poses and man-beard-poses variations (beside the originals).
+Check tools: `workshop/three/dev/` (collisions, screenshots, cue times). Phone pages: claude.ai artifacts (see below).
 His poses files (Dec 16): 12 frames per body (three/README.md, docs/diorama-poses.md); the #00FF00 hand voxel is drawn in skin
 and held things sit on it (`holds:` cues, hand to hand); left-hand hold and arm-over-idle are made from his frames.
 Point: he picked A (Dec 16): his reach with only the reaching arm, made in three/core.js `sheetFrames` until he draws frame 12.
-Still to look at: man-beard-poses, old-man-poses.
-Preview voices (local only; live uses the Cloudflare voice): woman af_bella, man bm_lewis.
+Preview voices (local only; live uses the Cloudflare voice): woman af_bella, man bm_lewis. Vary man/woman teacher.
+Phone review pages: `curl "http://localhost:5178/three?download=1&id=celebrate-3d/<lesson>"`, point its three.js script at
+a `three.min.js` beside it, publish both as an artifact.
 
 ## Shared (engine, every lesson)
 - [ ] Narrator's first shot: head too low in camera; the lectern beside him is too tall (and he clips into it in Jesse Tree).

@@ -354,6 +354,7 @@
         a.group.rotation.y = s.face;
         a.group.scale.setScalar(vis < 1 ? 0.5 + 0.5 * smooth(vis) : 1);
         a.pose(s.pose, clamp((t - s.poseAt) / 0.35), s.walk, idle, s.prev);
+        if (a.censer) (a.smoke ??= smoke(THREE, a)).tick(t);          // incense from his censer
       }
       // glows always face the camera
       scene.traverse((o) => { if (o.userData.billboard) o.quaternion.copy(camera.quaternion); });
@@ -545,6 +546,8 @@
       const f = hand.length ? [...rest, ...hand.map((h) => [h[0], h[1], h[2], h[4] ?? rest.reduce((a, c) => (d2(c, h) < d2(a, h) ? c : a))[3]])] : rest;
       const mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0xffffff }), f.length);
       if (hand.length) mesh.userData.hand = [0, 1, 2].map((k) => hand.reduce((a, c) => a + c[k], 0) / hand.length * V);
+      const cen = f0.find((c) => c[5] === 1);                         // his censer voxel (three.mjs marks it): the smoke's source
+      if (cen) mesh.userData.censer = [cen[0] * V, (cen[1] + 0.6) * V, cen[2] * V];
       f.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, y * V, z * V); mesh.setMatrixAt(j, m4); mesh.setColorAt(j, col.set(c)); });
       mesh.castShadow = true; mesh.receiveShadow = true; mesh.visible = i === 0; body.add(mesh);
       return mesh;
@@ -582,7 +585,39 @@
       all.forEach((m) => { m.visible = false; }); set[f].visible = true;
       if (!lie) body.position.y = walk && set !== extra.walk ? Math.abs(Math.sin(walk.phase)) * V * 0.8 : 0;
     }
-    return { group, pose, head, hand: handSpot, standIn: false, label: name };
+    // incense: the middle of where his censer swings, in the body's own space (one steady column, not one per swing)
+    const cens = meshes.map((m) => m.userData.censer).filter(Boolean);
+    const censer = cens.length ? new THREE.Vector3(...[0, 1, 2].map((k) => cens.reduce((a, c) => a + c[k], 0) / cens.length)) : null;
+    return { group, pose, head, hand: handSpot, standIn: false, label: name, censer, V };
+  }
+
+  // Incense smoke (like the Candle Rack game's): soft gray-white puffs rise from a censer, spread and fade. Worked out from
+  // the clock alone (puff i is born every 0.13 s and lives 2.6 s), so a video frame at any time is always the same.
+  let smokeTex = null;
+  function smoke(THREE, a) {
+    if (!smokeTex) {
+      const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d");
+      const gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, "rgba(245,245,250,.9)"); gr.addColorStop(0.5, "rgba(225,225,235,.45)"); gr.addColorStop(1, "rgba(220,220,230,0)");
+      x.fillStyle = gr; x.fillRect(0, 0, 64, 64); smokeTex = new THREE.CanvasTexture(c);
+    }
+    const N = 20, EVERY = 0.13, LIFE = N * EVERY, u = a.V;   // u: one voxel of this figure, in meters
+    const puffs = Array.from({ length: N }, () => new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex, transparent: true, depthWrite: false, opacity: 0 })));
+    const at = new THREE.Vector3();
+    return {
+      tick(t) {
+        const parent = a.group.parent;
+        for (const s of puffs) if (s.parent !== parent) parent?.add(s);
+        a.group.updateMatrixWorld(true); at.copy(a.censer); a.group.children[0].localToWorld(at);
+        for (let i = 0; i < N; i++) {
+          const born = Math.floor((t - i * EVERY) / LIFE) * LIFE + i * EVERY, life = t - born, seed = (Math.floor(born / LIFE) * 7 + i * 13) % 6;
+          const s = puffs[i];
+          s.visible = a.group.visible && life >= 0;
+          s.position.set(at.x + Math.sin(life * 2 + seed) * 0.3 * u * Math.min(1, life), at.y + life * 2.3 * u, at.z);
+          const k = (0.55 + life * 0.8) * u; s.scale.set(k, k, 1);
+          s.material.opacity = 0.85 * Math.max(0, 1 - life / LIFE);
+        }
+      },
+    };
   }
 
   // ───────── the world outside a window (every room's window shows the same one) ─────────

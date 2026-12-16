@@ -155,6 +155,9 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
       const to = Object.fromEntries(Object.entries(c.recolor).map(([k, v]) => [k.toLowerCase(), c.look?.[v] ?? v]));
       for (const f of Array.isArray(cl[0]?.[0]) ? cl : [cl]) for (const cell of f) { const n = to[String(cell[3]).toLowerCase()]; if (n) cell[3] = n; }
     };
+    // a censer (his #ccffff voxel in a censing pose): marked before any recolor, so smoke rises from it (core.js)
+    const censer = (cl) => { if (cl && /cense/.test(c.figure)) for (const f of Array.isArray(cl[0]?.[0]) ? cl : [cl]) for (const cell of f) if (String(cell[3]).toLowerCase() === '#ccffff') cell[5] = 1; };
+    censer(cells);
     recolor(cells);
     if (cells) { c.cells = cells; c.standin = false; } else notes.push(`I can't find his character "${c.figure}": a grey stand-in for now.`);
     // his walk and kneel models for the same character (<name>-walk, <name>-kneel), or the ones the lesson names
