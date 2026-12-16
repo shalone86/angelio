@@ -180,6 +180,55 @@ export const SCENES = {
       gift(v, 14, 5, 4, 4, 7, "#f2b925", "#cf2f2f");
     },
   },
+  celebrate: {
+    label: "How We Celebrate",
+    note: "A celebration of the Church year: a festive archway with liturgical banners, an evergreen with a golden star, an Advent wreath with lit candles, gifts, and a warm lantern.",
+    sky: ["#1b2560", "#4f6ec4"], props: ["arch", "banners", "wreath", "tree", "star", "gifts"],
+    build(v) {
+      plate(v, "#d8c3a0", { edge: "#8a6d48" });
+      // festive celebration arch with liturgical-color bunting (purple, gold, white, green, red)
+      v.box(6, 18, 2, 7, 19, 18, tex("#7a4b28", 0.06));
+      v.box(25, 18, 2, 26, 19, 18, tex("#7a4b28", 0.06));
+      const cols = ["#7a4fc0", "#f2c230", "#f7f4ec", "#2f8a48", "#d8363a"];
+      for (let x = 6; x <= 26; x++) {
+        const az = Math.round(22 - ((x - 16) ** 2) / 36);
+        v.box(x, 18, az, x, 19, az + 1, "#d8a840");
+        if (x >= 9 && x <= 24 && (x - 9) % 3 === 0) {
+          const c = cols[((x - 9) / 3) % cols.length];
+          v.box(x - 1, 18, az - 1, x + 1, 18, az - 1, c);
+          v.set(x, 18, az - 2, c);
+        }
+      }
+      // evergreen tree at the back-center with golden star
+      v.box(15, 22, 2, 17, 23, 5, tex("#6b4423", 0.08));
+      const orn = (x, y, z) => { const h = hash(x, y, z); return h < 0.06 ? "#e23b3b" : h < 0.11 ? "#f2c230" : null; };
+      const tier = (z0, z1, r0, r1) => {
+        for (let z = z0; z <= z1; z++) {
+          const r = r0 + ((r1 - r0) * (z - z0)) / (z1 - z0);
+          for (let x = 9; x <= 23; x++) for (let y = 16; y <= 29; y++) {
+            const d = Math.hypot(x - 16, y - 22.5);
+            if (d <= r) v.set(x, y, z, (d > r - 1.1 && orn(x, y, z)) || tex(z % 2 ? "#1f7a3a" : "#278a45", 0.1)(x, y, z));
+          }
+        }
+      };
+      tier(5, 10, 6.2, 2.8); tier(10, 15, 4.8, 1.8); tier(15, 19, 3.0, 0.8);
+      v.bitmap(13, 22, 25, ["...X...", ".XXXXX.", "XXXXXXX", ".XXXXX.", "..XXX..", ".XX.XX."], { "*": "#ffd23a" }, 1);
+      // front-left festive wreath with three lit candles
+      for (let x = 5; x <= 13; x++) for (let y = 7; y <= 15; y++) {
+        const d = Math.hypot(x - 9, y - 11);
+        if (d <= 3.6 && d >= 1.7) v.box(x, y, 2, x, y, 3, tex("#1f7a3a", 0.09));
+      }
+      for (const [cx, cy, col] of [[7, 10, "#7a4fc0"], [11, 10, "#ff8fb8"], [9, 13, "#f2c230"]]) {
+        v.box(cx, cy, 4, cx, cy, 7, col); v.set(cx, cy, 8, "#ffe27a"); v.set(cx, cy, 9, "#ff9a2a");
+      }
+      // front-right gifts and a warm lantern stand
+      gift(v, 20, 9, 5, 5, 4, "#d8363a", "#ffd23a");
+      gift(v, 18, 14, 4, 4, 5, "#7a4fc0", "#f5f5f5");
+      v.box(24, 15, 2, 24, 15, 7, "#c9a24a");
+      v.box(23, 14, 8, 25, 16, 10, "#ffe27a");
+      v.box(23, 14, 11, 25, 16, 11, "#c9a24a");
+    },
+  },
   lent: {
     label: "Lent", note: "A wooden cross on a hill, draped in purple cloth, as it is kept in Lent.",
     sky: ["#34244f", "#8664ad"], props: ["cross", "cloth", "hill", "stones"],
@@ -388,9 +437,9 @@ export const COURSE_SCENE_ITEMS = Object.entries(SCENES).map(([id, s]) => ({
 }));
 
 // Which course gets which scene: by its id, else by words in its id and title.
-const BY_ID = { advent: "advent", lent: "lent", easter: "easter", prayer: "prayer", angels: "angels", "intro-to-byzantine-rite": "byzantine", "all-about-popes": "popes",
+const BY_ID = { advent: "advent", celebrate: "celebrate", lent: "lent", easter: "easter", prayer: "prayer", angels: "angels", "intro-to-byzantine-rite": "byzantine", "all-about-popes": "popes",
   "catholic-saints-for-boys": "saints-boys", "catholic-saints-for-girls": "saints-girls", "catholic-comics": "comics", believe: "sacraments" };
-const WORDS = [[/advent/, "advent"], [/christmas|nativity/, "christmas"], [/lent\b|ash wednesday/, "lent"], [/easter|holy week|resurrection|tomb/, "easter"],
+const WORDS = [[/celebrate|feast|liturgical year/, "celebrate"], [/advent/, "advent"], [/christmas|nativity/, "christmas"], [/lent\b|ash wednesday/, "lent"], [/easter|holy week|resurrection|tomb/, "easter"],
   [/pray|rosary|mary|marian/, "prayer"], [/angel/, "angels"], [/byzantine|eastern|iconostasis|liturgy/, "byzantine"], [/pope|papacy|peter/, "popes"],
   [/saint.*(girl|women|sister)|(girl|women|sister).*saint/, "saints-girls"], [/saint.*(boy|men|brother)|(boy|men|brother).*saint/, "saints-boys"], [/saint/, "saints"],
   [/comic/, "comics"], [/sacrament|baptism|eucharist|confession|mass\b/, "sacraments"]];
@@ -432,6 +481,7 @@ export function modelFromVox(vox) {
 // when he makes the wanted one it simply takes over. Placed where `at` says (x, y of the feet), standing on the table-top.
 // If he uploads a whole scene, his scene wins as it is (no characters are added to it).
 export const SCENE_PEOPLE = {
+  celebrate: [{ want: "child-idle", fallback: [], at: [13, 6], note: "A child celebrating the feasts of the Church year." }, { want: "child-girl-idle", fallback: [], at: [20, 6] }],
   christmas: [{ want: "child-idle", fallback: [], at: [9, 9], note: "A child by the gifts." }, { want: "child-girl-idle", fallback: [], at: [22, 10] }],
   lent: [{ want: "penitent-kneel", fallback: ["man-kneel"], at: [10, 11], note: "Someone kneeling at the foot of the cross." }],
   easter: [{ want: "mary-magdalene-idle", fallback: ["woman-idle"], at: [11, 6], note: "Mary Magdalene, early on Easter morning, near the tomb." }],
