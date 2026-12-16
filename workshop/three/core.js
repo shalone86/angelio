@@ -22,23 +22,32 @@
   /** His <body>-poses.vox (Dec 15, 2026): 12 frames, counted from 0 here. stand plays 0 and 1 (his idle); hold is two hands close. */
   const SHEET = { stand: [0, 1], walk: [2, 3], kneel: [4], pray: [4], sit: [5], wave: [6], reach: [7], peek: [8], "hold-wide": [9], "hold-close": [10], hold: [10], "hold-one": [11], point: [0, 1] };
   const HAND = "#00ff00";                                         // his hand voxel in a hold pose: held things sit on it
-  // From his poses file: the left-hand hold (his right-hand hold with the arm mirrored), and each arm gesture done over
-  // his idle too (what the arm changes from frame 0, put on frame 1), so a figure holding or reaching still bobs.
-  const GESTURES = [6, 7, 9, 10, 11, 12];
+  // From his poses file: the left-hand hold (his right-hand hold with the arm mirrored); point, until he draws frame 12
+  // (his reach with only the reaching arm: the feet and the other arm stay as in stand; his pick, Dec 16); and each arm
+  // gesture done over his idle too (what the arm changes from frame 0, put on frame 1), so a figure holding or pointing still bobs.
+  const GESTURES = ["wave", "reach", "hold-wide", "hold-close", "hold-one", "hold-left", "point"];
   function sheetFrames(list) {
     const L = list.slice(), ids = { ...SHEET }, key = (c) => `${c[0]},${c[1]},${c[2]}`;
     const map = (f) => new Map(f.map((c) => [key(c), c]));
     const diff = (a, b) => { const A = map(a), B = map(b); return { add: [...B.values()].filter((c) => A.get(key(c))?.[3] !== c[3]), del: [...A.values()].filter((c) => !B.has(key(c))) }; };
     const apply = (f, d, fx = (c) => c) => { const M = map(f); for (const c of d.del) M.delete(key(fx(c))); for (const c of d.add) { const m = fx(c); M.set(key(m), m); } return [...M.values()]; };
     const has = (i) => L[i]?.length;
-    if (has(0) && has(11) && !has(12)) {
-      const xs = L[0].map((c) => c[0]), mid = Math.min(...xs) + Math.max(...xs);
-      L[12] = apply(L[0], diff(L[0], L[11]), (c) => [mid - c[0], ...c.slice(1)]); ids["hold-left"] = [12];
+    if (!has(0)) return { L, ids };
+    const xs = L[0].map((c) => c[0]), mid = (Math.min(...xs) + Math.max(...xs)) / 2, floor = Math.min(...L[0].map((c) => c[1]));
+    if (has(11)) ids["hold-left"] = [L.push(apply(L[0], diff(L[0], L[11]), (c) => [2 * mid - c[0], ...c.slice(1)])) - 1];
+    if (has(12)) ids.point = [12];
+    else if (has(7)) {
+      const d = diff(L[0], L[7]), up = d.add.filter((c) => c[1] > floor);
+      if (up.length) {
+        const top = up.reduce((a, c) => (c[1] > a[1] ? c : a)), side = (c) => Math.sign(c[0] - mid) === Math.sign(top[0] - mid);
+        const arm = (c) => c[1] > floor && side(c);
+        ids.point = [L.push(apply(L[0], { add: d.add.filter(arm), del: d.del.filter(arm) })) - 1];
+      }
     }
-    if (has(0) && has(1)) for (const g of GESTURES) {
-      if (!has(g)) continue;
-      const n = L.push(apply(L[1], diff(L[0], L[g]))) - 1;
-      for (const [name, v] of Object.entries(ids)) if (v.length === 1 && v[0] === g) ids[name] = [g, n];
+    if (has(1)) for (const name of GESTURES) {
+      const v = ids[name];
+      if (v?.length !== 1 || !has(v[0])) continue;
+      ids[name] = [v[0], L.push(apply(L[1], diff(L[0], L[v[0]]))) - 1];
     }
     return { L, ids };
   }
