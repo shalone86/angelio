@@ -303,3 +303,13 @@ test("every chef recolors the dress marker so monk habits never stay pink", () =
   assert.equal(recolor("#ff9966", lawrence.look, null), "#5a4030");
   assert.equal(recolor("#ff9999", lawrence.look, null), "#e8dcc0");
 });
+
+test("unlockable saint chefs try bespoke saint-*-idle slugs listed in scene MODELS", async () => {
+  const { MODELS } = await import("../public/js/scene.js");
+  const unlockable = CHEFS.filter((c) => c.opens);
+  assert.equal(unlockable.length, 7);
+  for (const chef of unlockable) {
+    assert.match(chef.models[0], /^saint-[a-z-]+-idle$/, `${chef.id} first model is bespoke saint slug`);
+    assert.ok(MODELS.includes(chef.models[0]), `scene MODELS includes ${chef.models[0]}`);
+  }
+});

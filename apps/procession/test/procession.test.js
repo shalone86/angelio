@@ -267,3 +267,15 @@ test("road obstacles idle when stopped, procession ignores sideways lane shift, 
   assert.doesNotMatch(src, /pm\.step\(procGroup\.position\.x/);
   assert.match(src, /pm\.step\(0,\s*procGroup\.position\.z/);
 });
+
+test("every unlockable advance crew has bespoke idle and walk slugs in road MODELS", async () => {
+  const { CREW } = await import("../public/js/crew.js");
+  const { MODELS } = await import("../public/js/road.js");
+  const fs = await import("node:fs");
+  for (const c of CREW) {
+    assert.ok(MODELS.includes(`crew-${c.id}-walk`), `MODELS includes crew-${c.id}-walk`);
+    assert.ok(MODELS.includes(`crew-${c.id}-idle`), `MODELS includes crew-${c.id}-idle`);
+  }
+  const src = fs.readFileSync(new URL("../public/js/road.js", import.meta.url), "utf8");
+  assert.match(src, /\[`crew-\$\{info\.id\}-walk`,\s*info\.voxWalk,\s*info\.voxIdle,\s*`crew-\$\{info\.id\}-idle`\]/);
+});
