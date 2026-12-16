@@ -251,3 +251,46 @@ test("every checklist download of a character variation has its file (tools/char
   assert.ok(vars.length > 40);
   for (const i of vars) assert.ok(existsSync(new URL(`../public/studio/variations/${i.download.slice(10)}.vox`, import.meta.url)), i.download);
 });
+
+test("published character variations & pose sheets serve via /api/art and /api/art/vox while R2 uploads always win", async () => {
+  const { PUBLISHED_VARIATIONS, PUBLISHED_VERSION } = await import("../public/js/published-variations.js");
+  assert.ok(Object.keys(PUBLISHED_VARIATIONS).length >= 100);
+  for (const [slug, file] of Object.entries(PUBLISHED_VARIATIONS)) {
+    const p = new URL(`../public/studio/variations/${file}.vox`, import.meta.url);
+    assert.ok(fs.existsSync(p), `missing published variation file for ${slug}: ${file}.vox`);
+  }
+
+  // Test worker fallback & R2 priority
+  const e = env();
+  e.ASSETS = {
+    fetch: async (req) => {
+      const m = new URL(req.url).pathname.match(/^\/studio\/variations\/(.+)\.vox$/);
+      if (!m) return new Response("not found", { status: 404 });
+      const bytes = fs.readFileSync(new URL(`../public/studio/variations/${m[1]}.vox`, import.meta.url));
+      return new Response(bytes, { status: 200 });
+    },
+  };
+  await call(e, "/art/save", altar);
+  const pub1 = await (await worker.fetch(new Request("https://angelio.org/api/art"), e)).json();
+  assert.equal(pub1.voxels["saint-peter-idle"]?.saved, PUBLISHED_VERSION);
+  assert.equal(pub1.voxels["man-beard-poses"]?.variation, true);
+
+  const voxRes = await worker.fetch(new Request("https://angelio.org/api/art/vox?slug=saint-peter-idle"), e);
+  assert.equal(voxRes.status, 200);
+  assert.equal(readVox(new Uint8Array(await voxRes.arrayBuffer())).frames.length, 2);
+
+  // R2 upload wins over published variation
+  const up = await worker.fetch(new Request("https://angelio.org/api/admin/studio/art/vox?slug=saint-peter-idle", {
+    method: "POST", headers: { "x-admin-key": "secret" }, body: fixture("priest-walk-fast"),
+  }), e);
+  assert.equal(up.status, 200);
+  const pub2 = await (await worker.fetch(new Request("https://angelio.org/api/art"), e)).json();
+  assert.notEqual(pub2.voxels["saint-peter-idle"]?.saved, PUBLISHED_VERSION);
+  assert.equal(pub2.voxels["saint-peter-idle"]?.variation, undefined);
+
+  const voxR2 = await worker.fetch(new Request("https://angelio.org/api/art/vox?slug=saint-peter-idle"), e);
+  assert.equal(voxR2.status, 200);
+  const r2Bytes = new Uint8Array(await voxR2.arrayBuffer());
+  assert.equal(readVox(r2Bytes).frames.length, 2);
+  assert.deepEqual(r2Bytes, fixture("priest-walk-fast"));
+});

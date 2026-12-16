@@ -17,10 +17,21 @@ export const LANE = 4.2, WALK_GAP = 5.0, ENTRY_STAGGER = 0.24; // pew walking co
 export const ENTRY_SPEED = 14;
 // A follower must gain enough path distance at the 90° turn to retain WALK_GAP in straight-line distance.
 export const entryDelay = (i) => i * Math.max(ENTRY_STAGGER, (Math.SQRT2 - 1) * WALK_GAP / ENTRY_SPEED);
-const KINDS = ["man", "woman", "grandfather", "grandmother", "child", "child-girl"];
+const KINDS = ["man", "woman", "grandfather", "grandmother", "child", "child-girl", "monk", "nun", "priest", "east-priest"];
 const QUIET = ["#6b6b6b", "#7a6a58", "#5a5a66", "#8a8478", "#4f5a52", "#6a5a5a"];
-const GIRLISH = new Set(["woman", "grandmother", "child-girl"]);
-const SIZE = { man: 0.95, woman: 0.94, grandfather: 0.92, grandmother: 0.90, child: 0.81, "child-girl": 0.81 };
+const GIRLISH = new Set(["woman", "grandmother", "child-girl", "nun", "woman-veil", "woman-hat", "grandmother-veil"]);
+const SIZE = { man: 0.95, woman: 0.94, grandfather: 0.92, grandmother: 0.90, child: 0.81, "child-girl": 0.81, monk: 0.95, nun: 0.94, priest: 0.97, "east-priest": 0.97 };
+
+/** Optional church hat or chapel veil for women/grandmothers at Mass (never men), and rite-appropriate priest. */
+export function churchVariant(kind, { byzantine = false, rng = Math.random } = {}) {
+  if (kind === "priest") return byzantine ? "east-priest" : "priest";
+  if (kind === "woman") {
+    const t = rng();
+    return t < 0.35 ? "woman-veil" : t < 0.60 ? "woman-hat" : "woman";
+  }
+  if (kind === "grandmother") return rng() < 0.45 ? "grandmother-veil" : "grandmother";
+  return kind;
+}
 
 const DOOR_ARC = [
   [-6.8, 5.2], [0, 5.8], [6.8, 5.2],
@@ -51,13 +62,20 @@ export function frameDrawn(frames = [], i) {
 export function sitCandidates(kind, bearded = false) {
   const kid = GIRLISH.has(kind) ? "child-girl" : "child";
   const k = bearded ? "man-beard" : kind;
-  const fb = bearded ? ["man"] : [];
-  const oldPoses = kind === "grandfather" ? [{ slug: "old-man-poses", frames: [SIT_FRAME], sit: true }] : [];
+  const fb = bearded ? ["man"]
+    : /^woman-(veil|hat)$/.test(kind) ? ["woman"]
+    : kind === "grandmother-veil" ? ["grandmother", "woman"]
+    : kind === "grandfather" ? ["old-man", "man"]
+    : kind === "grandmother" ? ["woman"]
+    : kind === "monk" ? ["man"]
+    : kind === "nun" ? ["woman"]
+    : kind === "priest" || kind === "east-priest" ? ["man"]
+    : [];
+  const posesSlugs = [k, ...fb];
   return [
     { slug: `${k}-sit`, sit: true },
-    { slug: `${k}-poses`, frames: [SIT_FRAME], sit: true },
-    ...fb.flatMap((f) => [{ slug: `${f}-sit`, sit: true }, { slug: `${f}-poses`, frames: [SIT_FRAME], sit: true }]),
-    ...oldPoses,
+    ...posesSlugs.map((s) => ({ slug: `${s}-poses`, frames: [SIT_FRAME], sit: true })),
+    ...fb.map((f) => ({ slug: `${f}-sit`, sit: true })),
     `${k}-kneel`,
     ...fb.map((f) => `${f}-kneel`),
     `${k}-idle`,
@@ -69,10 +87,11 @@ export function sitCandidates(kind, bearded = false) {
 }
 
 /** Every model the game asks for (whichever exist are used; his boy and girl stand in for the rest). */
-export const MODELS = ["usher-idle", "usher-walk", "usher-point", ...["usher-young", "usher-old", "usher-respected"].flatMap((u) => [`${u}-idle`, `${u}-walk`, `${u}-point`]), "server-idle", "server-walk", "priest-idle", "priest-mass-idle", "priest-mass-walk", "priest-kneel",
+export const MODELS = ["usher-idle", "usher-walk", "usher-point", ...["usher-young", "usher-old", "usher-respected"].flatMap((u) => [`${u}-idle`, `${u}-walk`, `${u}-point`]), "server-idle", "server-walk", "priest-idle", "priest-walk-fast", "priest-mass-idle", "priest-mass-walk", "priest-kneel", "priest-poses",
   "server-cross-walk", "server-cross-idle", "server-candle-walk", "server-candle-idle",
-  "east-priest-cense", "east-priest-phelonion-idle", "east-priest-phelonion-walk", "east-server-ripidion-walk", "east-server-ripidion-idle", "east-server-candle-walk", "east-server-candle-idle", "east-server-idle",
+  "east-priest-cense", "east-priest-idle", "east-priest-walk", "east-priest-poses", "east-priest-phelonion-idle", "east-priest-phelonion-walk", "east-server-ripidion-walk", "east-server-ripidion-idle", "east-server-candle-walk", "east-server-candle-idle", "east-server-idle",
   "old-man-poses",
+  ...["woman-veil", "woman-hat", "grandmother-veil"].flatMap((k) => [`${k}-idle`, `${k}-walk`, `${k}-poses`]),
   ...["man-beard", ...KINDS].flatMap((k) => [`${k}-walk`, `${k}-sit`, `${k}-poses`, `${k}-kneel`, `${k}-idle`])];
 
 export async function loadModels(names = MODELS) {
@@ -194,7 +213,10 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
       if (censer) fr.userData.censer = new THREE.Vector3(censer[0], censer[1] + 0.6, censer[2]);
       const im = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial(), body.length);
       const o = new THREE.Object3D(), col = new THREE.Color();
-      body.forEach(([x, y, z, c], i) => { o.position.set(x, y, z); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, col.set(recolor(c, look, null))); });
+      body.forEach(([x, y, z, c], i) => {
+        const colHex = c.toLowerCase() === "#00ff00" ? (look.skin ?? "#cccc99") : recolor(c, look, null);
+        o.position.set(x, y, z); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, col.set(colHex));
+      });
       fr.add(im);
       for (const [x, y, z, c] of tips) {
         const t = new THREE.Mesh(box, new THREE.MeshBasicMaterial({ color: new THREE.Color(c).lerp(new THREE.Color("#ffc94a"), 0.75) })); t.position.set(x, y, z); fr.add(t);
@@ -261,23 +283,45 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
     return a;
   }
   const personPoses = (kind) => {
-    const kid = GIRLISH.has(kind) ? "child-girl" : "child";
-    const bearded = kind === "man" && (models["man-beard-walk"] || models["man-beard-kneel"] || models["man-beard-sit"] || models["man-beard-poses"]) && Math.random() < 0.5;
-    const k = bearded ? "man-beard" : kind, fb = bearded ? ["man"] : [];
+    const resolved = churchVariant(kind, { byzantine: BYZ });
+    const kid = GIRLISH.has(resolved) ? "child-girl" : "child";
+    const bearded = resolved === "man" && (models["man-beard-walk"] || models["man-beard-kneel"] || models["man-beard-sit"] || models["man-beard-poses"]) && Math.random() < 0.5;
+    const k = bearded ? "man-beard" : resolved;
+    const fb = bearded ? ["man"]
+      : /^woman-(veil|hat)$/.test(resolved) ? ["woman"]
+      : resolved === "grandmother-veil" ? ["grandmother", "woman"]
+      : resolved === "priest" ? ["man"]
+      : resolved === "east-priest" ? ["priest", "man"]
+      : [];
+    const walkList = resolved === "priest"
+      ? ["priest-walk-fast", "priest-walk", "priest-mass-walk", "man-walk", `${kid}-walk`]
+      : resolved === "east-priest"
+      ? ["east-priest-walk", "east-priest-phelonion-walk", "priest-walk-fast", "man-walk", `${kid}-walk`]
+      : [`${k}-walk`, ...fb.map((f) => `${f}-walk`), `${kid}-walk`];
     return {
-      walk: [`${k}-walk`, ...fb.map((f) => `${f}-walk`), `${kid}-walk`],
-      sit: sitCandidates(kind, bearded),
-      idle: [`${k}-idle`, `${k}-walk`, ...fb.map((f) => `${f}-idle`), ...fb.map((f) => `${f}-walk`), `${kid}-idle`, `${kid}-walk`],
+      walk: walkList,
+      sit: sitCandidates(resolved, bearded),
+      idle: [`${k}-idle`, ...walkList, ...fb.map((f) => `${f}-idle`), `${kid}-idle`, `${kid}-walk`],
     };
   };
   const person = (kind, color, older) => {
     const look = randomLook(Math.random, { older, clothes: true });
-    // a family wears its bright color; everyone else, quiet Sunday colors, so families stand out
-    const quiet = QUIET[Math.floor(Math.random() * QUIET.length)];
-    look.shirt = color ?? quiet; look.dress = color ?? quiet;
+    if (kind === "monk") {
+      const habit = Math.random() < 0.5 ? "#5a3b26" : "#24242b";
+      look.shirt = habit; look.dress = habit; look.belt = "#d8c7a0";
+    } else if (kind === "nun") {
+      const habit = Math.random() < 0.5 ? "#24242b" : "#5a3b26";
+      look.hair = "#1c1c22"; look.shirt = habit; look.dress = habit; look.belt = "#d8c7a0";
+    } else if (kind === "priest") {
+      look.shirt = "#151518"; look.dress = "#151518"; look.belt = "#151518";
+    } else {
+      // a family wears its bright color; everyone else, quiet Sunday colors, so families stand out
+      const quiet = QUIET[Math.floor(Math.random() * QUIET.length)];
+      look.shirt = color ?? quiet; look.dress = color ?? quiet;
+    }
     const a = actor(personPoses(kind), look, SIZE[kind] ?? 1, color ?? "#7d8a96");
-    // a family's color on their backs, so you can see who's together from behind (until his sitting poses show it)
-    if (color) block(2.6, 1.8, 0.4, 0, 2.4, -1.6, mat(color), a.g);
+    // a family's color on their backs, so you can see who's together from behind (except clergy/monastics)
+    if (color && kind !== "monk" && kind !== "nun" && kind !== "priest") block(2.6, 1.8, 0.4, 0, 2.4, -1.6, mat(color), a.g);
     return a;
   };
 

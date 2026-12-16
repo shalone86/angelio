@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { newGame, tick, tapPew, scoot, autoScoot, longestRun, current, familyPoints, starsFor, ROWS, SEATS, ROUND } from "../public/js/usher.js";
-import { SEAT_W, AISLE, ROW_GAP, LANE, WALK_GAP, ENTRY_STAGGER, ENTRY_SPEED, entryDelay, doorOffsets, seatSpot, pewEnd, SIT_FRAME, frameDrawn, sitCandidates, MODELS } from "../public/js/nave.js";
+import { newGame, tick, tapPew, scoot, autoScoot, longestRun, current, familyPoints, starsFor, ROWS, SEATS, ROUND, KINDS_ALONE, familyKinds } from "../public/js/usher.js";
+import { SEAT_W, AISLE, ROW_GAP, LANE, WALK_GAP, ENTRY_STAGGER, ENTRY_SPEED, entryDelay, doorOffsets, seatSpot, pewEnd, SIT_FRAME, frameDrawn, sitCandidates, churchVariant, MODELS } from "../public/js/nave.js";
 import { STAGES, isOpen } from "../public/js/stages.js";
 
 const P = (spec) => spec.split("").map((c) => (c === "." ? null : { family: 0, stay: c === "S" })); // "x" sits, "S" stays
@@ -227,4 +227,38 @@ test("sit poses: loads <body>-poses frame 5 when drawn, skips undrawn copies, an
 
   const beard = { "man-beard-poses": [f0, f1, f1, f1, f1, fSit] };
   assert.deepEqual(pick(sitCandidates("man", true), beard), { slug: "man-beard-poses", frames: [SIT_FRAME], sit: true });
+});
+
+test("monks, nuns, priests, and women with chapel veils or hats attend Mass; men never get hats or veils", () => {
+  for (const k of ["monk", "nun", "priest"]) assert.ok(KINDS_ALONE.includes(k), `KINDS_ALONE includes ${k}`);
+  const monkPair = familyKinds(2, () => 0.02);
+  assert.deepEqual(monkPair, ["monk", "monk"]);
+  const nunTrio = familyKinds(3, () => 0.10);
+  assert.deepEqual(nunTrio, ["nun", "nun", "nun"]);
+
+  // Women get hats/veils; grandmothers get veils; men and boys NEVER get hats or veils
+  assert.equal(churchVariant("woman", { rng: () => 0.10 }), "woman-veil");
+  assert.equal(churchVariant("woman", { rng: () => 0.45 }), "woman-hat");
+  assert.equal(churchVariant("woman", { rng: () => 0.85 }), "woman");
+  assert.equal(churchVariant("grandmother", { rng: () => 0.10 }), "grandmother-veil");
+  assert.equal(churchVariant("grandmother", { rng: () => 0.80 }), "grandmother");
+  assert.equal(churchVariant("priest", { byzantine: false }), "priest");
+  assert.equal(churchVariant("priest", { byzantine: true }), "east-priest");
+  for (const maleOrMono of ["man", "grandfather", "child", "child-girl", "monk", "nun"]) {
+    for (const r of [0.0, 0.25, 0.5, 0.99]) {
+      assert.equal(churchVariant(maleOrMono, { rng: () => r }), maleOrMono, `${maleOrMono} never changes`);
+    }
+  }
+
+  for (const s of ["monk-poses", "nun-poses", "priest-poses", "east-priest-poses", "woman-veil-poses", "woman-hat-poses", "grandmother-veil-poses"]) {
+    assert.ok(MODELS.includes(s), `MODELS includes ${s}`);
+  }
+  const f0 = { voxels: [[2, 3, 0, 1], [3, 3, 7, 1]] };
+  const fSit = { voxels: [[2, 2, 0, 1], [3, 3, 6, 1]] };
+  for (const k of ["monk", "nun", "priest", "east-priest", "woman-veil", "woman-hat", "grandmother-veil"]) {
+    const cands = sitCandidates(k);
+    const hit = cands.find((c) => typeof c === "object" && c.slug === `${k}-poses` && c.frames?.[0] === SIT_FRAME);
+    assert.ok(hit, `${k} sitCandidates includes ${k}-poses frame ${SIT_FRAME}`);
+    assert.equal(frameDrawn([f0, f0, f0, f0, f0, fSit], SIT_FRAME), true);
+  }
 });

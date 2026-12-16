@@ -239,6 +239,23 @@ def candle_wreath():  # St. Lucy's evergreen wreath crown with 4 lit candles at 
     return ring + candles
 
 
+def church_hat():  # Sunday church hat for women: wide cream brim, soft crown, rose ribbon band
+    brim, crown_c, band = "#efe5cc", "#e6d8b5", "#c85a72"
+    return box(0, 6, 1, 6, 7, 7, brim) + box(1, 5, 2, 5, 8, 8, crown_c) + \
+        [(x, y, 8, band) for x in range(1, 6) for y in range(2, 6) if x in (1, 5) or y in (2, 5)]
+
+
+def pilgrim_hat():  # St. James's wide brown pilgrim hat with a white scallop shell pinned on the front
+    brim = box(0, 6, 1, 6, 7, 7, "#5a3b26") + box(1, 5, 2, 5, 8, 8, "#4a2f1d")
+    return [(x, y, z, "#f4f1e8" if (x, y, z) in ((3, 2, 8), (3, 1, 7)) else c) for x, y, z, c in brim]
+
+
+def princely_cap():  # St. Vladimir's Eastern fur-trimmed royal cap
+    fur, dome = "#5a3820", "#b8222a"
+    return box(1, 5, 2, 5, 7, 7, fur) + box(1, 5, 2, 5, 8, 8, dome) + \
+        [(x, y, 8, GOLD) for x in (2, 3, 4) for y in (2, 5)] + [(3, 3, 9, GOLD), (3, 4, 9, GOLD)]
+
+
 HATS = {  # name: (voxels, replaces the crown of hair)
     "skufia": (skullcap("#000011"), True),  # his own cap color
     "klobuk": (klobuk(), True),
@@ -264,6 +281,9 @@ HATS = {  # name: (voxels, replaces the crown of hair)
     "cap-green": (work_cap("#3b6e3f", "#f2c94c"), True),
     "clown-hat": (clown_hat(), True),
     "candle-wreath": (candle_wreath(), False),
+    "church-hat": (church_hat(), True),
+    "pilgrim-hat": (pilgrim_hat(), True),
+    "princely-cap": (princely_cap(), True),
 }
 
 
@@ -1044,7 +1064,298 @@ def saint_variant(kind):
     return h, k, p, _add_prop(_apron(fs, max_z=2), lambda f: {(0, 2, 1): "#d8dce2", (0, 1, 1): "#d8dce2"})
 
 
+def grandmother_poses():
+    """His woman's 12 poses with grandmother's gray hair, preserving #00ff00 hand marker and dress markers."""
+    h, k, p, fs = read("woman-poses")
+    out = []
+    for f in fs:
+        top = head_at(f)[0]
+        out.append([(x, y, z, ("#777777" if (z <= top - 3 or y >= 5) else "#aaaaaa") if c == HAIR else c)
+                    for x, y, z, c in f if c != INSIDE])
+    return h, k, p, out
+
+
+def priest_poses():
+    """His man's 12 poses in black Roman cassock and white collar, preserving #00ff00 hand marker."""
+    h, k, p, fs = read("man-poses")
+    out = []
+    for f in fs:
+        top = head_at(f)[0] - 3
+        v = {}
+        for x, y, z, c in f:
+            if c == INSIDE:
+                continue
+            if c in ("#ffcc99", "#ffcccc"):
+                c = "#151518"
+            v[(x, y, z)] = c
+        if top - 1 >= 2 and (3, 3, top - 1) in v:
+            v[(3, 3, top - 1)] = "#ffffff"
+        out.append([(*k2, c2) for k2, c2 in v.items()])
+    return h, k, p, out
+
+
+def server_poses(east=False):
+    """His child-poses (already server cassock/surplice) as Latin or Eastern altar server across all 12 poses."""
+    h, k, p, fs = read("child-poses")
+    if not east:
+        return h, k, p, [[v for v in f if v[3] != INSIDE] for f in fs]
+    out = []
+    for f in fs:
+        out.append([(x, y, z, ("#4a2c1a" if z == 0 else "#b8222a") if c == "#111111"
+                     else "#e0b84a" if c == "#dddddd" else c) for x, y, z, c in f if c != INSIDE])
+    return h, k, p, out
+
+
+def monk_poses():
+    """Woman-poses robe body (all 12 poses, marker colors + #00ff00 kept) under man-poses head + folded hood."""
+    h, k, p, wf = read("woman-poses")
+    _, _, _, mf = read("man-poses")
+    out = []
+    for w, m in zip(wf, mf):
+        top = head_at(w)[0] - 3
+        body = [(x, y, z, c) for x, y, z, c in w
+                if c != INSIDE and not (c == HAIR and (z >= top or y < 5))
+                and not (1 <= x <= 5 and z >= top and y >= 2)]
+        body = [(x, y, z, DRESS if c == HAIR else c) for x, y, z, c in body]
+        head = [(x, y, z, c) for x, y, z, c in m if c != INSIDE and 1 <= x <= 5 and z >= top and y >= 2]
+        have = {(x, y, z) for x, y, z, _ in body + head}
+        rim = [(x, 5, top, DRESS) for x in range(2, 5) if (x, 5, top) not in have]
+        out.append(body + head + rim)
+    return h, k, p, out
+
+
+def nun_poses():
+    """Woman-poses (all 12 poses) as a marker-colored nun: white coif around face, HAIR=veil, DRESS=habit, BELT=cord."""
+    h, k, p, fs = read("woman-poses")
+    out = []
+    for f in fs:
+        face_y = min(y for x, y, z, c in f if c == "#0066ff")
+        face = {(x, z) for x, y, z, c in f if y == face_y and c in ("#cccc99", "#0066ff")}
+        coif = lambda x, y, z: y == face_y and any((x + dx, z + dz) in face for dx, dz in ((1, 0), (-1, 0), (0, -1), (1, -1), (-1, -1)))
+        out.append([(x, y, z, ("#eeeeee" if coif(x, y, z) else HAIR) if c == HAIR else c)
+                    for x, y, z, c in f if c != INSIDE])
+    return h, k, p, out
+
+
+def woman_veil(pose="idle", gray=False):
+    """Regular woman (or grandmother) with a delicate cream chapel veil/mantilla over crown & back hair."""
+    h, k, p, fs = read(f"woman-{pose}")
+    VEIL = "#f4efe6"
+    out = []
+    for f in fs:
+        top = head_at(f)[0]
+        v = []
+        for x, y, z, c in f:
+            if c == INSIDE:
+                continue
+            if c == HAIR:
+                if z >= top - 1 or (y >= 5 and z >= top - 4):
+                    c = VEIL
+                elif gray:
+                    c = "#777777" if z <= top - 3 else "#aaaaaa"
+            v.append((x, y, z, c))
+        out.append(v)
+    return h, k, p, out
+
+
+def woman_hat(pose="idle"):
+    """Regular woman wearing a tasteful Sunday church hat (markers kept for hair, skin, eyes, dress, belt)."""
+    h, k, p, fs = read(f"woman-{pose}")
+    fs = [[v for v in f if v[3] != INSIDE] for f in fs]
+    return h, k, p, put_hat(fs, "church-hat")
+
+
+def saints_match_extra(kind):
+    """The 28 remaining Saints Match card saints (idle only, no baked halos — Saints Match floats its own)."""
+    if kind == "peter":
+        h, k, p, fs = clergy(["#2a4f8f", "#2a4f8f", "#e3b341", "#e3b341"], "#6b4226")
+        return h, k, p, _add_prop(_with_old_head(fs, beard_col="#e8e5de"),
+                                  lambda f: {(0, 2, 1): "#f2c94c", (0, 2, 2): "#f2c94c", (0, 1, 2): "#e0b84a"})
+    if kind == "paul":
+        h, k, p, fs = clergy(["#2a3a5a", "#2a3a5a", "#b8222a", "#b8222a"], "#4a2c1a", beard=True)
+        fs = [[(x, y, z, "#2b1d14" if c == HAIR else c) for x, y, z, c in f] for f in fs]
+        return h, k, p, _add_prop(fs, lambda f: {(0, 2, 1): "#e0b84a", (0, 2, 2): "#d8dce2", (0, 2, 3): "#d8dce2", (6, 2, 1): "#6b3a24"})
+    if kind == "andrew":
+        h, k, p, fs = monk("#2e5fa8", None, "#6b4226")
+        return h, k, p, _add_prop(_with_old_head(fs, beard_col="#d8d5ce"),
+                                  lambda f: {(0, 2, 1): "#8a5a30", (0, 2, 3): "#8a5a30", (0, 1, 2): "#8a5a30", (0, 2, 2): "#6b4226"})
+    if kind == "john":
+        h, k, p, fs = clergy(["#2f8a4c", "#2f8a4c", "#c8262f", "#c8262f"], "#6b4226")
+        return h, k, p, _add_prop(fs, lambda f: {(0, 2, 1): "#f5ebd0", (0, 2, 2): "#f5ebd0", (0, 1, 1): "#e0c9a0"})
+    if kind == "james":
+        h, k, p, fs = monk("#6b4423", None, "#4a2c1a", BEARD=True)
+        return h, k, p, put_hat(_add_prop(fs, lambda f: {(0, 2, z): "#8a5a30" for z in range(5)}), "pilgrim-hat")
+    if kind == "thomas":
+        h, k, p, fs = monk("#6b3fa0", None, "#3a245a", BEARD=True)
+        return h, k, p, _add_prop(fs, lambda f: {(0, 2, 1): "#aeb6c2", (0, 2, 2): "#aeb6c2", (0, 2, 3): "#aeb6c2", (0, 1, 3): "#aeb6c2"})
+    if kind == "augustine":
+        h, k, p, fs = read("priest-mass-idle")
+        fs = [[(x, y, z, "#6b3fa0" if c == "#ff77a8" else "#e3b341" if c in STOLE else c)
+               for x, y, z, c in f if c != INSIDE] for f in fs]
+        return h, k, p, put_hat(_add_prop(fs, lambda f: {(1, 2, 1): "#d92b3a", (1, 1, 1): "#d92b3a", (1, 1, 2): "#ff9e2c"}), "mitre-west")
+    if kind == "clement":
+        h, k, p, fs = recolor_top("priest-mass-idle", pallium)
+        fs = [[(x, y, z, "#f4f1e8" if c == "#ff77a8" else "#e3b341" if c in STOLE else c) for x, y, z, c in f] for f in fs]
+        return h, k, p, put_hat(_add_prop(fs, lambda f: {(1, 2, 0): "#5c6370", (1, 2, 1): "#5c6370", (1, 2, 2): "#707885", (1, 1, 0): "#5c6370"}), "mitre-west")
+    if kind == "ignatius":
+        h, k, p, fs = recolor_top("east-priest-phelonion-idle", omophorion)
+        return h, k, p, [[(x, y, z, "#b8222a" if c in ("#ffcc66", "#ffff33") else c) for x, y, z, c in f] for f in fs]
+    if kind == "perpetua":
+        h, k, p, fs = read("woman-idle")
+        out = []
+        for f in fs:
+            top = head_at(f)[0]
+            out.append([(x, y, z, ("#e3b341" if z == top - 1 and y == 2 else "#e6d2a2" if (z >= top - 1 or y >= 5) else "#2b1d14")
+                         if c == HAIR else "#6b3fa0" if c in (DRESS, SHOES) else "#e3b341" if c == BELT else c)
+                        for x, y, z, c in f if c != INSIDE])
+        return h, k, p, out
+    if kind == "agnes":
+        h, k, p, fs = read("child-girl-idle")
+        fs = [[(x, y, z, "#f4f1e8" if c in (DRESS, SHOES, "#ffcc99") else "#e3b341" if c == BELT else c)
+               for x, y, z, c in f if c != INSIDE] for f in fs]
+        return h, k, p, _add_prop(fs, lambda f: {(0, 2, 1): "#ffffff", (0, 1, 1): "#f0ede4", (0, 1, 2): "#ffffff"})
+    if kind == "helena":
+        h, k, p, fs = read("woman-idle")
+        fs = [[(x, y, z, "#6b2a7a" if c in (DRESS, SHOES) else "#e3b341" if c == BELT else c)
+               for x, y, z, c in f if c != INSIDE] for f in fs]
+        cross_prop = lambda f: {(0, 2, z): "#8a5a30" for z in range(6)} | {(0, 1, 4): "#8a5a30", (0, 3, 4): "#8a5a30"}
+        return h, k, p, put_hat(_add_prop(fs, cross_prop), "crown-red")
+    if kind == "nicholas":
+        h, k, p, fs = recolor_top("east-priest-phelonion-idle", omophorion)
+        out = []
+        for f in fs:
+            top = head_at(f)[0] - 3
+            v = []
+            for x, y, z, c in f:
+                if c == HAIR:
+                    c = "#e8e5de"
+                elif c in ("#ffcc66", "#ffff33") or (c == SURPLICE and x in (2, 6) and z < top):
+                    c = "#c8262f"
+                v.append((x, y, z, c))
+            out.append(v)
+        return h, k, p, _add_prop(out, lambda f: {(1, 2, 1): "#f2c94c", (1, 1, 1): "#e0b84a", (6, 2, 1): "#f2c94c"})
+    if kind == "vladimir":
+        h, k, p, fs = clergy(["#2a4f8f", "#2a4f8f", "#2a4f8f", "#1e3a6e"], "#e3b341", beard=True)
+        return h, k, p, put_hat(fs, "princely-cap")
+    if kind == "olga":
+        h, k, p, fs = read("woman-idle")
+        out = []
+        for f in fs:
+            top = head_at(f)[0]
+            out.append([(x, y, z, ("#e3b341" if z == top else "#f4efe2") if c == HAIR else "#2a4f8f" if c in (DRESS, SHOES) else "#e3b341" if c == BELT else c)
+                        for x, y, z, c in f if c != INSIDE])
+        return h, k, p, out
+    if kind == "macrina":
+        h, k, p, fs = nun("#1c1c22", "#1c1c22", "#1c1c22", "#111111")
+        return h, k, p, _add_prop(fs, lambda f: {(0, 2, 1): "#e3b341", (0, 2, 2): "#e3b341", (0, 1, 1): "#c8262f"})
+    if kind == "paraskevi":
+        h, k, p, fs = read("woman-idle")
+        out = []
+        for f in fs:
+            top = head_at(f)[0]
+            out.append([(x, y, z, ("#c8262f" if (z >= top - 1 or y >= 5 or z <= 3) else "#2b1d14")
+                         if c == HAIR else "#f4f1e8" if c in (DRESS, SHOES) else "#c8262f" if c == BELT else c)
+                        for x, y, z, c in f if c != INSIDE])
+        return h, k, p, _add_prop(out, lambda f: {(0, 2, 1): "#b87a3d", (0, 1, 1): "#ffb838"})
+    if kind == "francis":
+        h, k, p, fs = monk("#5a3b26", "#5a3b26", "#f4f1e8")
+        return h, k, p, _add_prop(fs, lambda f: {(0, 2, 1): "#3b82f6", (0, 1, 1): "#60a5fa"})
+    if kind == "patrick":
+        h, k, p, fs = read("priest-mass-idle")
+        fs = [[(x, y, z, "#237a3b" if c == "#ff77a8" else "#e3b341" if c in STOLE else c)
+               for x, y, z, c in f if c != INSIDE] for f in fs]
+        return h, k, p, put_hat(_add_prop(fs, lambda f: {(1, 2, 1): "#2f9e44", (1, 1, 2): "#40c057", (1, 2, 2): "#40c057"}), "mitre-west")
+    if kind == "joan":
+        h, k, p, fs = read("woman-idle")
+        out = []
+        for f in fs:
+            top = head_at(f)[0]
+            v = []
+            for x, y, z, c in f:
+                if c == INSIDE:
+                    continue
+                if c == HAIR:
+                    if z < top - 3 or y >= 6:
+                        continue  # trim to short brown bob
+                    c = "#5a3b26"
+                elif c in (DRESS, SHOES):
+                    c = "#b8c0cc" if z >= 2 else "#8f98a6"
+                elif c == BELT:
+                    c = "#2e5fa8" if x != 3 else "#e3b341"
+                v.append((x, y, z, c))
+            out.append(v)
+        return h, k, p, _add_prop(out, lambda f: {(0, 2, 1): "#e0b84a", (0, 2, 2): "#d8dce2", (0, 2, 3): "#d8dce2"})
+    if kind == "catherine":
+        h, k, p, fs = nun("#eeeeee", "#111111", "#f4f1e8", "#111111")
+        def cloak(f):
+            top = head_at(f)[0] - 3
+            ex = {(x, 3, z): "#1c1c22" for x in (1, 5) for z in range(2, min(4, top))}
+            ex[(0, 2, 1)] = "#3f8a3a"; ex[(0, 2, 2)] = "#fbf8ee"
+            return ex
+        return h, k, p, _add_prop(fs, cloak)
+    if kind == "john-paul-ii":
+        h, k, p, fs = clergy([POPE, POPE, POPE_CAPE, POPE_CAPE], POPE_CAPE, chest=CROSS)
+        return h, k, p, put_hat(_with_old_head(fs), "zucchetto-white")
+    if kind == "kolbe":
+        h, k, p, fs = monk("#1c1c22", "#1c1c22", "#f4f1e8")
+        return h, k, p, _add_prop(fs, lambda f: {(3, 2, 1): "#74b9ff", (3, 3, 2): "#74b9ff"})
+    if kind == "therese":
+        h, k, p, fs = nun("#eeeeee", "#111111", "#5a3b26", "#4a2c1a")
+        def carmel(f):
+            top = head_at(f)[0] - 3
+            ex = {(x, 3, z): "#f4f1e8" for x in (1, 5) for z in range(2, min(4, top))}
+            ex.update({(0, 2, 1): "#3f8a3a", (0, 2, 2): "#f06a8a", (0, 1, 2): "#ff9eb5"})
+            return ex
+        return h, k, p, _add_prop(fs, carmel)
+    if kind == "teresa-calcutta":
+        h, k, p, fs = old_woman_idle()
+        out = []
+        for f in fs:
+            top = head_at(f)[0]
+            out.append([(x, y, z, ("#2563eb" if (y == 2 and z >= top - 1) else "#f7f5ee") if c in GRAY or c == HAIR
+                         else ("#2563eb" if z == 0 else "#f7f5ee") if c in (DRESS, SHOES)
+                         else "#2563eb" if c == BELT else c)
+                        for x, y, z, c in f if c != INSIDE])
+        return h, k, p, out
+    if kind == "bakhita":
+        h, k, p, fs = nun("#eeeeee", "#1c1c22", "#26232a", "#111111")
+        fs = [[(x, y, z, "#6f4329" if c == "#cccc99" else c) for x, y, z, c in f] for f in fs]
+        return h, k, p, _add_prop(fs, lambda f: {(3, 2, 1): "#f2c94c"})
+    if kind == "george":
+        h, k, p, fs = read("man-idle")
+        out = []
+        for f in fs:
+            top = head_at(f)[0] - 3
+            v = {}
+            for x, y, z, c in f:
+                if c == INSIDE:
+                    continue
+                if c == "#ffcc99":
+                    c = "#f4f1e8"
+                elif c == "#ffcccc":
+                    c = "#9ea6b2"
+                v[(x, y, z)] = c
+            for z in range(1, top):
+                v[(3, 3, z)] = "#c8262f"
+            if 2 < top:
+                v[(2, 3, 2)] = "#c8262f"; v[(4, 3, 2)] = "#c8262f"
+            v[(0, 2, 1)] = "#c8262f"; v[(0, 2, 2)] = "#f4f1e8"; v[(0, 1, 2)] = "#c8262f"
+            out.append([(*k2, c2) for k2, c2 in v.items()])
+        return h, k, p, out
+    # kateri
+    h, k, p, fs = read("woman-idle")
+    fs = [[(x, y, z, "#1a171c" if c == HAIR else "#c99a60" if c in (DRESS, SHOES) else "#2f8a4c" if c == BELT else c)
+           for x, y, z, c in f if c != INSIDE] for f in fs]
+    return h, k, p, _add_prop(fs, lambda f: {(0, 2, 1): "#6b4423", (0, 2, 2): "#6b4423", (0, 2, 3): "#6b4423", (0, 1, 2): "#6b4423"})
+
+
 MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old-man-poses": old_man_poses,
+          "grandmother-poses": grandmother_poses, "priest-poses": priest_poses,
+          "server-poses": lambda: server_poses(False), "east-server-poses": lambda: server_poses(True),
+          "monk-poses": monk_poses, "nun-poses": nun_poses,
+          **{f"woman-veil-{pose}": (lambda pose=pose: woman_veil(pose, False)) for pose in ("idle", "walk", "poses")},
+          **{f"woman-hat-{pose}": (lambda pose=pose: woman_hat(pose)) for pose in ("idle", "walk", "poses")},
+          **{f"grandmother-veil-{pose}": (lambda pose=pose: woman_veil(pose, True)) for pose in ("idle", "walk", "poses")},
           **{k: (lambda v=v: nun(*v)) for k, v in NUNS.items()},
           **{k: (lambda v=v: monk(*v)) for k, v in MONKS.items()},
           "monk-orthodox-skufia-idle": lambda: with_hat(lambda: monk(*MONKS["monk-orthodox-idle"]), "skufia"),
@@ -1068,6 +1379,13 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           **{f"saint-{k}-idle": (lambda k=k: saint_variant(k)) for k in (
               "dunstan", "hildegard", "chrysostom", "benedict", "clare", "carlo", "lawrence",
               "anthony", "cecilia", "lucy", "euphrosynos", "paschal", "zita", "martha")},
+          **{f"saint-{k}-idle": (lambda k=k: saints_match_extra(k)) for k in (
+              "peter", "paul", "andrew", "john", "james", "thomas",
+              "augustine", "clement", "ignatius", "perpetua", "agnes", "helena",
+              "nicholas", "vladimir", "olga", "macrina", "paraskevi",
+              "francis", "patrick", "joan", "catherine",
+              "john-paul-ii", "kolbe", "therese", "teresa-calcutta", "bakhita",
+              "george", "kateri")},
           "mary-idle": mary_idle, "shepherd-idle": shepherd_idle,
           "magi-old-idle": lambda: with_hat(old_man_idle, "crown-red"),
           # for games that recolor habits themselves (Monastery Porter): his marker colors kept, only the coif fixed white
