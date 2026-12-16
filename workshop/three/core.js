@@ -33,7 +33,7 @@
     const has = (i) => L[i]?.length;
     if (has(0) && has(11) && !has(12)) {
       const xs = L[0].map((c) => c[0]), mid = Math.min(...xs) + Math.max(...xs);
-      L[12] = apply(L[0], diff(L[0], L[11]), (c) => [mid - c[0], c[1], c[2], c[3]]); ids["hold-left"] = [12];
+      L[12] = apply(L[0], diff(L[0], L[11]), (c) => [mid - c[0], ...c.slice(1)]); ids["hold-left"] = [12];
     }
     if (has(0) && has(1)) for (const g of GESTURES) {
       if (!has(g)) continue;
@@ -530,10 +530,10 @@
     const tall = Math.max(...frames[0].map((c) => c[1])) + 0.5;
     const V = FIG_V * size * (tall > 12 ? 8 / Math.round(tall / 8) / 8 : 1), geo = new THREE.BoxGeometry(V, V, V), m4 = new THREE.Matrix4(), col = new THREE.Color();
     const build = (f0, i) => {
-      // his #00FF00 voxel is the hand: drawn in the color of the arm it ends (the nearest other voxel), and remembered
+      // his #00FF00 voxel is the hand: drawn in the skin color three.mjs gives it (c[4]), else the nearest other voxel's
       const isHand = (c) => String(c[3]).toLowerCase() === HAND, hand = f0.filter(isHand), rest = f0.filter((c) => !isHand(c));
       const d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
-      const f = hand.length ? [...rest, ...hand.map((h) => [h[0], h[1], h[2], rest.reduce((a, c) => (d2(c, h) < d2(a, h) ? c : a))[3]])] : rest;
+      const f = hand.length ? [...rest, ...hand.map((h) => [h[0], h[1], h[2], h[4] ?? rest.reduce((a, c) => (d2(c, h) < d2(a, h) ? c : a))[3]])] : rest;
       const mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0xffffff }), f.length);
       if (hand.length) mesh.userData.hand = [0, 1, 2].map((k) => hand.reduce((a, c) => a + c[k], 0) / hand.length * V);
       f.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, y * V, z * V); mesh.setMatrixAt(j, m4); mesh.setColorAt(j, col.set(c)); });

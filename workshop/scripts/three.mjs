@@ -169,7 +169,15 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
     const SHEET = { 'east-priest-phelonion': 'east-priest' };
     const sheet = c.poses?.sheet ?? `${SHEET[base] ?? base}-poses`;
     const sc = sheet !== c.figure ? (deps.figure ?? figureCells)(sheet, c.look) : null;
-    if (sc && sc.length >= 12) { recolor(sc); poseCells.sheet = sc; }
+    if (sc && sc.length >= 12) {
+      recolor(sc);
+      // his #00FF00 hand voxel is drawn in the skin color (the look's skin, else whichever of his skin markers the frame has)
+      for (const f of sc) {
+        const skin = c.look?.skin ?? f.find((x) => /^#(cccc99|fad689)$/i.test(String(x[3])))?.[3];
+        if (skin) for (const x of f) if (String(x[3]).toLowerCase() === '#00ff00') x[4] = skin;
+      }
+      poseCells.sheet = sc;
+    }
     if (Object.keys(poseCells).length) c.poseCells = poseCells;
   }
   // A section with no voice ("hold:" only) keeps its cues at 0 or numbers; nothing to fix there.

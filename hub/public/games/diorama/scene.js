@@ -130,7 +130,7 @@ function createInstancedBuilder(mats) {
 }
 
 /** One model as a group of frames. opts.frames: which frames to show (a pose in a "<body>-poses" file); opts.lit: give the
- *  flame tips a glow. A voxel in the hand marker color (#00ff00) is his hand: drawn in the arm's color, and held items go there. */
+ *  flame tips a glow. A voxel in the hand marker color (#00ff00) is his hand: drawn in skin color, and held items go there. */
 function meshFromVox(slug, model, piece, mats, opts = {}) {
   const use = (opts.frames ?? model.vox.frames.map((_, i) => i)).filter((i) => model.vox.frames[i]);
   const isHand = (c) => String(c[3]).toLowerCase() === HAND_MARKER;
@@ -165,9 +165,10 @@ function meshFromVox(slug, model, piece, mats, opts = {}) {
     const withHand = toScene(model.vox, f).map(([x, y, z, c]) => [x - cx, y - baseY, z - cz, c]);
     const handCell = withHand.find(isHand);
     if (handCell && !hand) hand = new THREE.Vector3(handCell[0] * fit, handCell[1] * fit, handCell[2] * fit);
-    // the marker is his hand voxel: drawn in the color of the arm it ends (the nearest other voxel)
+    // the marker is his hand voxel: drawn in his skin marker color (so each person's skin), else the nearest voxel's
     const rest = withHand.filter((c) => !isHand(c)), d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
-    const cells = rest.length ? withHand.map((c) => (isHand(c) ? [c[0], c[1], c[2], rest.reduce((a, o) => (d2(o, c) < d2(a, c) ? o : a))[3]] : c)) : rest;
+    const skin = rest.find((c) => /^#(cccc99|fad689)$/i.test(String(c[3])))?.[3];
+    const cells = rest.length ? withHand.map((c) => (isHand(c) ? [c[0], c[1], c[2], skin ?? rest.reduce((a, o) => (d2(o, c) < d2(a, c) ? o : a))[3]] : c)) : rest;
     // Highlight bright flame tips on candle/light models and censer emitter marker (#ccffff).
     const isLightModel = opts.lit || /-candle|-light$/.test(slug);
     const topY = isLightModel && cells.length ? Math.max(...cells.map((c) => c[1])) : Infinity;
