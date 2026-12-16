@@ -13,6 +13,8 @@ wide, one voxel for Christ's head, side windows, the whole building (4 walls, do
 roof, path), Mary and Jesus statues (his mary-idle / jesus-idle, passed in by scripts/three.mjs) by the doors with the
 Diorama candle rack in front of each; his posed statues (voxels/lesson-latin-statue-*.vox, Dec 16). Interior DONE (his word, Dec 16); exterior later, not needed now. Not wired yet:
 his uploads replacing the set pieces (only props read uploads).
+**Advent redo (Dec 16, in review):** Apollo voice, music veni-emmanuel (new in music.js) at 8%; new Latin church; 0
+collisions; page "What Is Advent? (3D lesson draft)" (slug 4a8ffda2-32c1-…) republished. Then Philip's Fast (Helena), Jesse Tree (Apollo).
 **Next step:**
 1. Music (in progress): `workshop/three/music.js` (hymn notes → WebAudio chiptune lead + lofi beat, works offline for
    the video); sample page `three/music-test/make.mjs` sent to him Dec 16: Adeste Fideles (8 bars), Silent Night (16).

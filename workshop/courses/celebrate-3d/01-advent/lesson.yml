@@ -10,10 +10,9 @@ number: 1
 watch_id: what-is-advent-3d             # its own place in Watch & Sing; `replaces: what-is-advent` would put it over the old video
 kits: [christmas, believe, advent, latin]      # Bethlehem (christmas), the sky and the church (advent)
 kicker: How We Celebrate · Advent
-voice:                        # used for every section without a recording; a recording always wins
-  tts: kokoro
-  speaker: am_michael
-  say_as: { Gaudete: ɡaʊdˈeɪteɪ }   # words it says wrong, as sounds (IPA): gow-DAY-tay
+voice:                        # Cloudflare's Aura-2 voice, as on the website (his pick, Dec 16: Apollo for a man teacher)
+  speaker: apollo
+music: { song: veni-emmanuel, volume: 0.08 }   # O Come, O Come, Emmanuel (three/music.js), under the voice at his 8%
 
 images:                       # real pictures (icons, paintings, photos), saved with the lesson
   nativity: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }

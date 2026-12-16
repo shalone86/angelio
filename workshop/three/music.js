@@ -26,6 +26,27 @@
       ],
       twice: true,                                   // 16 bars: the tune twice, the second time freer (his sweet spot)
     },
+    "veni-emmanuel": {                               // O Come, O Come, Emmanuel (Veni Emmanuel), in E minor: verse, refrain, verse
+      title: "O Come, O Come, Emmanuel", bpm: 72, beats: 4, key: "G",
+      bars: [
+        { m: "G4 1, B4 1, B4 1, B4 1", c: "Em 4" },   // (O) come, O come, Em-
+        { m: "A4 1, C5 1, B4 1, A4 1", c: "Am 4" },   // man-u-el,
+        { m: "G4 3, A4 1", c: "Em 2, D 2" },          // (el) and
+        { m: "B4 1, G4 1, E4 1, G4 1", c: "Em 2, C 2" },   // ran-som cap-tive
+        { m: "A4 1, F#4 1, E4 1, D4 1", c: "Am 2, D 2" },  // Is-ra-el
+        { m: "E4 3, D5 1", c: "Em 3, G 1" },          // … Re-
+        { m: "D5 2, B4 2", c: "G 2, Em 2" },          // joice! Re-
+        { m: "B4 3, B4 1", c: "Em 2, D 2" },          // joice! Em-
+        { m: "A4 1, C5 1, B4 1, A4 1", c: "Am 2, Em 2" },  // man-u-el
+        { m: "G4 3, A4 1", c: "Em 2, D 2" },          // shall
+        { m: "B4 1, G4 1, E4 1, G4 1", c: "Em 2, C 2" },   // come to thee, O
+        { m: "A4 1, F#4 1, E4 1, D4 1", c: "Am 2, D 2" },  // Is-ra-el
+        { m: "E4 3, E4 1", c: "Em 4" },               // … O
+        { m: "G4 1, B4 1, B4 1, B4 1", c: "Em 4" },   // come, O come, Em-
+        { m: "A4 1, C5 1, B4 1, A4 1", c: "Am 2, B7 2" },  // man-u-el
+        { m: "G4 2, F#4 1, E4 1", c: "Em 2, B7 1, Em 1" }, // (its last beat is the "O" of the next time round)
+      ],
+    },
     "silent-night": {
       title: "Silent Night", bpm: 86, beats: 3, key: "C",
       bars: [
