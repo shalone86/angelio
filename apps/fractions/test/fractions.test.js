@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { STAGES, GRADES, nextStage, makeStage, fractionWords, mixedWords, parseFrac, sameValue, seeded, unequalCuts, PER_STAGE, starsFor } from "../public/js/fractions.js";
+import { STAGES, GRADES, nextStage, makeStage, fractionWords, mixedWords, parseFrac, sameValue, seeded, unequalCuts, PER_STAGE, starsFor, nearestSplitSlot } from "../public/js/fractions.js";
 import { LESSONS } from "../public/js/lessons.js";
 import { shapeSvg, barSvg } from "../public/js/draw.js";
 import { visualHtml } from "../public/js/visuals.js";
@@ -201,12 +201,27 @@ test("Today's Lesson lists every stage of every grade, in order, with a title", 
   assert.equal(isDone({ levels: { "g4-equiv": { done: 0, stars: 0 } } }, "g4-equiv"), false);
 });
 
-test("cutting a bar: few notches in grades 1–2, twelve from grade 3", () => {
+test("cutting a bar: n tick options (1 decoy) in grades 1–2, full grid from grade 3", () => {
   for (const st of STAGES.filter((x) => x.grade <= 3)) {
     for (let seed = 1; seed <= 40; seed++) {
       for (const q of makeStage(st, seed).filter((x) => x.type === "split")) {
-        if (st.grade <= 2) assert.equal(q.grid, q.n * 2, `${st.id}: ${q.n} parts`);
-        else assert.ok(q.grid >= 12, st.id);
+        if (st.grade <= 2) {
+          assert.equal(q.grid, q.n * 2, `${st.id}: ${q.n} parts`);
+          assert.ok(Array.isArray(q.slots), `${st.id}: explicit slots`);
+          assert.equal(q.slots.length, q.n, `${st.id}: n total tick options (halves 2, thirds 3, fourths 4)`);
+          assert.equal(new Set(q.slots).size, q.slots.length, `${st.id}: no duplicate slots`);
+          for (let i = 1; i < q.slots.length; i++) assert.ok(q.slots[i] > q.slots[i - 1], `${st.id}: strictly increasing`);
+          for (const s of q.slots) assert.ok(s >= 1 && s <= q.grid - 1, `${st.id}: in range`);
+          for (let i = 1; i < q.n; i++) {
+            const want = (i * q.grid) / q.n;
+            assert.ok(q.slots.includes(want), `${st.id}: includes right cut ${want}`);
+          }
+          assert.equal(nearestSplitSlot(q.slots, q.slots[0] - 0.8), q.slots[0]);
+          assert.equal(nearestSplitSlot(q.slots, q.slots.at(-1) + 0.8), q.slots.at(-1));
+        } else {
+          assert.ok(q.grid >= 12, st.id);
+          assert.equal(q.slots, undefined, `${st.id}: grade 3+ omits constrained slots`);
+        }
       }
     }
   }

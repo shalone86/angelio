@@ -182,7 +182,7 @@ b.top { color: var(--frac-top); } b.bottom { color: var(--frac-bottom); }
 .split-wrap { width: min(100%, 420px); }
 .splitbar { max-height: 120px; }
 .splitbar .part { fill: var(--part); } .splitbar .part.alt { fill: #ffe3b8; }
-.splitbar .notch { stroke: var(--edge); stroke-width: 1.5; opacity: .5; }
+.splitbar .notch { stroke: var(--edge); stroke-width: 2.5; stroke-linecap: round; opacity: .7; }
 .splitbar .cutline { stroke: var(--frac-bottom); stroke-width: 4; stroke-linecap: round; }
 .qmark { font: 800 1.6rem var(--font-display); color: var(--muted); }
 .bar-slot.tappable .part { cursor: pointer; }
