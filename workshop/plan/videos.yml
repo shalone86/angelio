@@ -24,6 +24,11 @@ courses:
   live: {title: "How We Live", pillar: 3}
   pray: {title: "How We Pray", pillar: 4}
   history: {title: "The Church Through the Ages", pillar: history}
+  # Side series (owner, Dec 16, 2026): beyond the main "whole Catechism" set (about 30 core videos, which stays the
+  # heart of it). Made in code (3D lessons), so they cost little to add. East and West each get their own walk-through.
+  feasts: {title: "Feasts and Fasts, East and West", pillar: side}
+  liturgy-walk: {title: "A Walk Through the Divine Liturgy", pillar: side}
+  mass-walk: {title: "A Walk Through the Mass", pillar: side}
 
 videos:
   # ── Pillar 1: what we believe (the Creed) ──
@@ -449,6 +454,15 @@ videos:
   - {id: history-vatican-ii, title: "The Second Vatican Council", course: history, status: todo}
   - {id: history-john-paul-and-teresa, title: "Saint John Paul II and Saint Teresa of Calcutta", course: history, status: todo}
   - {id: history-today, title: "Today: One Church in Every Country", course: history, status: todo}
+
+  # ── Side series: feasts and fasts, East and West (owner, Dec 16, 2026) ──
+  - {id: what-is-midnight-mass, title: "What Is Midnight Mass at Christmas?", course: feasts, status: todo, note: "Latin: the Mass during the Night (Christmas). Pair with the Byzantine Christmas vigil (Royal Hours, Vespers, Compline/Matins)."}
+  - {id: what-is-the-easter-vigil, title: "What Is the Easter Vigil?", course: feasts, status: todo, note: "Latin: the Easter Vigil in the night (fire, Paschal candle, Exsultet, readings, baptisms). East: the Paschal procession and Matins at midnight."}
+  - {id: what-is-ash-wednesday, title: "What Is Ash Wednesday?", course: feasts, status: todo, note: "Specific to the Latin Church: say so. The Byzantine Lent starts on Clean Monday (its own video)."}
+  - {id: what-is-clean-monday-and-great-lent, title: "Clean Monday and Great Lent", course: feasts, status: todo, note: "Byzantine: Forgiveness Vespers, Clean Monday, the Great Fast; on Lenten weekdays the services have prostrations and bows (the Prayer of St. Ephrem). Uses the byzantine-church set."}
+  # ── Side series: walk-throughs (owner, Dec 16, 2026): one service, step by step, in its church ──
+  - {id: walk-through-divine-liturgy, title: "A Walk Through the Divine Liturgy", course: liturgy-walk, status: todo, note: "Byzantine church set (east.js): may split into several short videos."}
+  - {id: walk-through-the-mass, title: "A Walk Through the Mass", course: mass-walk, status: todo, note: "The Latin church set, updated first (sanctuary three steps up: altar, tabernacle with the red lamp, chairs, ambo, credence table): may split into several short videos."}
 
 # The bonus shelf: old videos that stay up as they are (saints, popes, comics). Not part of the stopping point; redo any
 # of them only if he wants to.

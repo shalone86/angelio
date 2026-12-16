@@ -1,7 +1,7 @@
 # Season 3D lessons: his notes (Dec 15, 2026)
 
 **Status (Dec 16):** 7 celebrate-3d lessons drafted on branch `wip/season-3d` (NOT live; a push to main deploys: ask him
-first). Approved by him: Advent, Philip's Fast, Jesse Tree, Christmas (all but music). Not reviewed: Epiphany, Theophany,
+first). Approved by him: Advent, Philip's Fast, Jesse Tree, Christmas (Dec 16, with music: "Christmas is good!"). Not reviewed: Epiphany, Theophany,
 Birthday. Church icons are voxel icons in gold foil (he liked those better than photo icons); the feast's real icon stays
 on the tetrapod. Incense smoke from his censer voxel (#ccffff, ported from Candle Rack) is in core.js.
 **Next step:**
@@ -39,6 +39,11 @@ on the tetrapod. Incense smoke from his censer voxel (#ccffff, ported from Candl
    Cloudflare each time (less reliance on Cloudflare). Then the 3D player plays it under the voice and the video export
    includes it. No 3D lesson has music yet; he'll pick music for all of them (believe-3d 01, 02; celebrate-3d 01–07).
 2. Then one lesson at a time: Epiphany (7 collisions to fix), Theophany (4), Birthday (0). Show each before the next.
+2b. The Latin church (advent.js `church`, Gaudete), his notes Dec 16: sanctuary on a platform three steps up holding:
+   the altar; the tabernacle centered behind it against the wall, the red sanctuary lamp beside it (the Diorama's
+   procedural "lamp" in hub/public/games/diorama/scene.js); the bishop's and priest's chairs to the left of the altar;
+   the ambo (right or left); a small credence table by the altar with the cruets and the chalice with its paten. New
+   procedural props each get a Drawings checklist .vox. Reuse the Diorama/game models where they exist (pew, altar, lamp).
 3. Later: bring his game effects into the lessons so they match (Match: foil/holographic cards `apps/match/public/js/card3d.js`;
    Porter/Procession lighting; Candle Rack flames and smoke `apps/candles/public/js/church.js`). Update Candle Rack's
    Byzantine church to this one (east.js `byzantine-church`), when he asks.

@@ -160,6 +160,10 @@ together, up to date. The old scripts are a head start. The video set is finishe
 church history stop (~25) has its new video and quiz: about 70 in all. Old videos stay up until their new one replaces them;
 saints, popes and seasonal extras beyond that are a bonus shelf. Music stays open-ended beyond the 32-song Catechism Music Series below.
 - **Lesson Studio Procedural VFX (`workshop/video/`):** Reserve MagicaVoxel VFX marker hexes (e.g., flame tip, smoke/incense emitter) and render deterministic per-frame flickering radial candle glow, curling rising smoke puffs, and halo shimmer directly in `workshop/video/voxel-draw.js` and `Voxel.tsx` (zero external 3D software required).
+- **Side series (owner, Dec 16, 2026):** the main "whole Catechism" set (about 30 core videos) stays the heart of it, but
+  since the 3D lessons are made in code, side series are cheap: Feasts and Fasts, East and West (Midnight Mass, the Easter
+  Vigil, Ash Wednesday (Latin), Clean Monday and Great Lent with the Lenten bows), A Walk Through the Divine Liturgy, and
+  A Walk Through the Mass. In `workshop/plan/videos.yml` (courses feasts, liturgy-walk, mass-walk).
 - **"Is it pagan?" videos (owner, Dec 4, 2026):** three new 2–3 minute videos, any age, to send anyone who says a feast is
   pagan: Christmas (first, as soon as it's ready: Tom Schmidt's 2026 find that Victorinus had December 25 from a bishop
   who died about 251, before Rome's sun temple), Halloween (All Hallows' Eve, the vigil of All Saints) and Easter (Pascha
