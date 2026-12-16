@@ -16,7 +16,7 @@ import { markTyped, markFreeWrite, editMarks, isSpot } from "./writing-marks.js"
 import { isIntro } from "./kit/today.js";
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
 import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
-import { GRADES, LEVELS, PER_LEVEL, itemsPerLevel, levelById, makeLevel, starsFor, QWERTY_ROWS, normalizeSpaces, nextGuidedKey, checkTypedSentence, evaluateChecklist, checkFreeWrite, passageLines, todoParts, todoVoice } from "./writing.js";
+import { GRADES, LEVELS, PER_LEVEL, itemsPerLevel, levelById, makeLevel, starsFor, QWERTY_ROWS, normalizeSpaces, nextGuidedKey, detectMissedMark, detectMissedFreeMark, checkTypedSentence, evaluateChecklist, checkFreeWrite, passageLines, todoParts, todoVoice } from "./writing.js";
 
 import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
 import * as todayMod from "./today.js";
@@ -374,7 +374,7 @@ function wireWriteBoxCaret(box, getLen, setPos, isDisabled) {
   };
 }
 
-function wireSentenceSession(ctx, { writeBox, initial = "", onActivity, render, onSubmit }) {
+function wireSentenceSession(ctx, { writeBox, initial = "", onActivity, onBeforeInsert, render, onSubmit }) {
   buildKeyboard(ctx.dock, { sentence: true });
   let text = initial, pos = text.length, shift = false, done = false, marks = [];
   const paint = () => render({ text, pos, shift, done, marks });
@@ -394,6 +394,7 @@ function wireSentenceSession(ctx, { writeBox, initial = "", onActivity, render, 
     if (done || !ctx.alive()) return;
     let out = ch;
     if (/^[a-z]$/.test(ch) && !physical && shift) out = ch.toUpperCase();
+    if (onBeforeInsert && onBeforeInsert({ text, pos, ch: out, shift, showMarks: (m) => { marks = m ?? []; paint(); } }) === false) return;
     if (/^[a-zA-Z]$/.test(out)) shift = false;
     marks = editMarks(marks, pos, 0, out.length); // a mark goes away once the child works on that spot
     text = text.slice(0, pos) + out + text.slice(pos);
@@ -450,7 +451,75 @@ function wireSentenceSession(ctx, { writeBox, initial = "", onActivity, render, 
     onDelete: delForward, onMove: move, onCheck: submit,
   });
   paint();
-  return { paint, unbind };
+  return { paint, unbind, setMarks: (m) => { marks = m ?? []; paint(); } };
+}
+
+/**
+ * Two-stage missed-mark guard (caps, comma, apostrophe):
+ * 1) Shakes the screen & box and announces "Oops! You forgot something!" without giving it away yet.
+ * 2) If they still miss it (or press the key again / tap 💡 Hint / wait 4.5s), highlights the exact gap & key.
+ */
+function createForgotGuard({ ctx, writeBox, alertEl, getEd }) {
+  let state = null, timer = 0;
+  const shakeAll = () => {
+    FX.shake(ctx.board.closest(".play") ?? ctx.board);
+    FX.shake(writeBox);
+  };
+  const clear = () => {
+    clearTimeout(timer);
+    timer = 0;
+    state = null;
+    writeBox?.classList.remove("alert");
+    if (alertEl) {
+      alertEl.hidden = true;
+      alertEl.textContent = "";
+      alertEl.classList.remove("detail");
+    }
+  };
+  const escalate = () => {
+    if (!state || state.highlight || !ctx.alive()) return;
+    clearTimeout(timer);
+    timer = 0;
+    state.highlight = true;
+    sfx.oops();
+    shakeAll();
+    if (alertEl) {
+      alertEl.textContent = `💡 ${state.msg}`;
+      alertEl.classList.add("detail");
+      alertEl.hidden = false;
+    }
+    ctx.tell(state.msg, state.voice);
+    getEd()?.setMarks([{ kind: "missing", start: state.pos, end: state.pos, tip: state.tip }]);
+  };
+  const trigger = (miss, pos) => {
+    if (state && state.pos === pos && state.kind === miss.kind) {
+      state.count++;
+      escalate();
+      return;
+    }
+    clearTimeout(timer);
+    state = { ...miss, pos, count: 1, highlight: false };
+    sfx.oops();
+    shakeAll();
+    writeBox?.classList.add("alert");
+    if (alertEl) {
+      alertEl.classList.remove("detail");
+      alertEl.textContent = "⚠️ Oops! You forgot something!";
+      alertEl.hidden = false;
+    }
+    ctx.tell("Oops! You forgot something!", "Oops! You forgot something!");
+    timer = setTimeout(escalate, 4500);
+  };
+  return {
+    clear,
+    escalate,
+    trigger,
+    guideKey: (shift) => {
+      if (!state?.highlight) return null;
+      return state.kind === "caps" ? (shift ? state.expected.toLowerCase() : "shift") : state.key;
+    },
+    get active() { return !!state; },
+  };
 }
 
 // ───────── question modes ─────────
@@ -836,6 +905,7 @@ const ASK = {
            <button type="button" class="btn small read-me" data-own-sound data-read-board>🔊 Read it to me</button>`
         : boardContextHtml(q);
       ctx.board.innerHTML = `${promptCard}
+        <div class="forgot-alert" role="alert" aria-live="assertive" hidden></div>
         <div class="write-box" role="textbox" aria-multiline="true" aria-label="Type your sentence here"></div>
         <div class="write-tools">
           <button type="button" class="btn small ghosty" data-own-sound data-read-mine>🔊 Read my writing</button>
@@ -846,11 +916,17 @@ const ASK = {
       if (rb) rb.onclick = () => speak(q.model ?? boardVoiceText(q), { force: true });
 
       const writeBox = ctx.board.querySelector(".write-box");
+      const alertEl = ctx.board.querySelector(".forgot-alert");
       const keyHints = S.settings().keyHints ?? "auto";
       let tries = 0, manualGuide = false, idleGuide = false, ed = null;
       const now = { text: q.prefill ?? "", done: false };
+      const forgot = createForgotGuard({ ctx, writeBox, alertEl, getEd: () => ed });
 
       const guideFor = (text, shift, done) => {
+        if (!done) {
+          const fk = forgot.guideKey(shift);
+          if (fk) return fk;
+        }
         if (done || !q.answer || keyHints === "off") return null;
         const cand = nextGuidedKey(text, q.answer, shift);
         if (!cand) return null;
@@ -873,8 +949,8 @@ const ASK = {
         idleTimer = setTimeout(() => { if (ctx.alive()) { idleGuide = true; ed?.paint(); } }, 4500);
       };
 
-      ctx.onHint = () => { manualGuide = true; ed?.paint(); };
-      ctx.onCleanup?.(() => clearTimeout(idleTimer));
+      ctx.onHint = () => { if (forgot.active) forgot.escalate(); else { manualGuide = true; ed?.paint(); } };
+      ctx.onCleanup?.(() => { clearTimeout(idleTimer); forgot.clear(); });
       // Fix, combine or edit a sentence (no model to copy): if the kid sits still a long while, the pointing hand
       // shows where to start on the keyboard and the voice says what to do, once (stuck.js).
       if (!q.model) {
@@ -890,7 +966,14 @@ const ASK = {
       const ok = await new Promise((resolve) => {
         ed = wireSentenceSession(ctx, {
           writeBox, initial: q.prefill ?? "",
-          onActivity: () => { armIdle(false); stuck?.poke(); },
+          onBeforeInsert: ({ text, pos, ch }) => {
+            if (q.prefill || pos !== text.length) { forgot.clear(); return true; }
+            const miss = detectMissedMark(text, ch, q);
+            if (!miss) { forgot.clear(); return true; }
+            forgot.trigger(miss, pos);
+            return false;
+          },
+          onActivity: () => { forgot.clear(); armIdle(false); stuck?.poke(); },
           render: ({ text, pos, shift, done, marks }) => {
             now.text = text; now.done = done;
             renderWriteBox(writeBox, {
@@ -900,6 +983,7 @@ const ASK = {
             updateKeyboardState(ctx.dock, { shift, guideKey: guideFor(text, shift, done), disabled: done });
           },
           onSubmit: ({ text, lock, clearShift, showMarks }) => {
+            forgot.clear();
             const res = checkTypedSentence(text, q);
             if (res.empty) { sfx.select(); FX.shake(writeBox); ctx.tell(res.msg); return; }
             if (res.ok) {
@@ -918,7 +1002,7 @@ const ASK = {
       ctx.tell("Here's one great way to write it.", `Here's one great way to write it. ${q.answer}`);
       await new Promise((r) => setTimeout(r, 1800));
     } finally {
-      clearTimeout(idleTimer); unbind(); stuck?.stop();
+      clearTimeout(idleTimer); forgot.clear(); unbind(); stuck?.stop();
       document.body.classList.remove("has-qwerty");
     }
   },
@@ -930,6 +1014,7 @@ const ASK = {
     try {
       ctx.board.innerHTML = `${boardContextHtml(q)}
         <div class="checklist" aria-live="polite"></div>
+        <div class="forgot-alert" role="alert" aria-live="assertive" hidden></div>
         <div class="write-box" role="textbox" aria-multiline="true" aria-label="Write your sentence here"></div>
         <div class="write-tools">
           <button type="button" class="btn small ghosty" data-own-sound data-read-mine>🔊 Read my writing</button>
@@ -942,8 +1027,12 @@ const ASK = {
 
       const checklistEl = ctx.board.querySelector(".checklist");
       const writeBox = ctx.board.querySelector(".write-box");
+      const alertEl = ctx.board.querySelector(".forgot-alert");
       const modelSlot = ctx.board.querySelector(".model-slot");
-      let tries = 0;
+      let tries = 0, ed = null;
+      const forgot = createForgotGuard({ ctx, writeBox, alertEl, getEd: () => ed });
+      ctx.onHint = () => { if (forgot.active) forgot.escalate(); };
+      ctx.onCleanup?.(() => forgot.clear());
 
       const showModel = () => {
         modelSlot.hidden = false;
@@ -951,8 +1040,16 @@ const ASK = {
       };
 
       const ok = await new Promise((resolve) => {
-        const ed = wireSentenceSession(ctx, {
+        ed = wireSentenceSession(ctx, {
           writeBox, initial: q.starter ? `${q.starter} ` : "",
+          onBeforeInsert: ({ text, pos, ch }) => {
+            if (q.starter || pos !== text.length) { forgot.clear(); return true; }
+            const miss = detectMissedFreeMark(text, ch, q);
+            if (!miss) { forgot.clear(); return true; }
+            forgot.trigger(miss, pos);
+            return false;
+          },
+          onActivity: () => forgot.clear(),
           render: ({ text, pos, shift, done, marks }) => {
             const checks = evaluateChecklist(text, q);
             checklistEl.innerHTML = checks.map((c) =>
@@ -961,9 +1058,10 @@ const ASK = {
             renderWriteBox(writeBox, {
               text, pos, placeholder: "Tap keys or type your own sentence here…", disabled: done, marks,
             });
-            updateKeyboardState(ctx.dock, { shift, disabled: done });
+            updateKeyboardState(ctx.dock, { shift, guideKey: done ? null : forgot.guideKey(shift), disabled: done });
           },
           onSubmit: ({ text, lock, clearShift, showMarks }) => {
+            forgot.clear();
             const res = checkFreeWrite(text, q);
             if (res.empty) { sfx.select(); FX.shake(writeBox); ctx.tell(res.msg); return; }
             if (res.ok) {
@@ -989,6 +1087,7 @@ const ASK = {
       ctx.tell("Here's a sample sentence you can study.", `Here's a sample sentence: ${q.sample}`);
       await new Promise((r) => setTimeout(r, 2000));
     } finally {
+      forgot?.clear?.();
       unbind();
       document.body.classList.remove("has-qwerty");
     }
