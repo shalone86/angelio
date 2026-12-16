@@ -442,8 +442,8 @@
 
   // The prayer corner from the shared kit, with camera spots for the Jesse Tree on the table, and a higher spot on
   // the wall for the picture so the tree doesn't cover it.
-  SETS["jesse-corner"] = function (THREE, scene) {
-    const base = SETS["prayer-corner"](THREE, scene);
+  SETS["jesse-corner"] = function (THREE, scene, opts) {
+    const base = SETS["prayer-corner"](THREE, scene, opts);
     return {
       ...base,
       marks: { ...base.marks, "icon-high": { pos: [0.22, 1.86, -2.49] } },

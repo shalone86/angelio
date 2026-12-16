@@ -294,10 +294,14 @@
       const end = a.kind === "teach" ? s.autoAt + 0.5 : a.t1 - 0.45;
       const out = 1 - smooth((t - end) / 0.45);
       const wrongs = (o.wrongs && o.wrongs.get(s.id)) || new Map();
-      if (a.recapOf) {                                                  // the question, over its cards
-        const r0 = placed[0];
+      const tf = a.choices.length === 2 && a.choices.every((ch) => /^(true|false)$/i.test(String(ch.text ?? ch).trim()));
+      if (a.recapOf || tf) {                                            // the question, over its cards (true/false: always)
+        const r0 = placed[0], x0 = Math.min(...placed.map((r) => r.x)), x1 = Math.max(...placed.map((r) => r.x + r.w));
+        const top = Math.min(...placed.map((r) => r.y)), qw = a.recapOf ? r0.w : x1 - x0, qx = a.recapOf ? r0.x : x0, qy = a.recapOf ? r0.y : top;
         c.globalAlpha = smooth((t - a.t0) / 0.4) * out; c.fillStyle = "#fff4e0"; c.font = `800 28px ${FONT_D}`;
-        wrapText(c, a.q, r0.w).forEach((l, i, arr) => c.fillText(l, r0.x, r0.y - 18 - (arr.length - 1 - i) * 32));
+        c.save(); c.shadowColor = "rgba(0,0,0,0.75)"; c.shadowBlur = 8;
+        wrapText(c, a.q, qw).forEach((l, i, arr) => c.fillText(l, qx, qy - 18 - (arr.length - 1 - i) * 32));
+        c.restore();
         c.globalAlpha = 1;
       }
       a.choices.forEach((ch, i) => {

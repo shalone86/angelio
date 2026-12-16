@@ -20,8 +20,8 @@
   }
   const glowPlane = (THREE, color, size) => {                          // a soft round glow (like core's glow), for set pieces
     const mat = new THREE.ShaderMaterial({
-      uniforms: { color: { value: new THREE.Color(color) }, amt: { value: 1 } },
-      vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+      uniforms: { color: { value: new THREE.Color(color) }, amt: { value: 1 }, push: { value: size * 0.5 } },
+      vertexShader: "uniform float push; varying vec2 vUv; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position,1.0); mv.xyz += normalize(-mv.xyz) * min(push, max(0.0, length(mv.xyz) - 0.3)); gl_Position = projectionMatrix * mv; }",
       fragmentShader: "uniform vec3 color; uniform float amt; varying vec2 vUv; void main(){ float d = length(vUv-0.5)*2.0; float a = pow(max(0.0,1.0-d),2.2)*amt; gl_FragColor = vec4(color*a, a); }",
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     });
@@ -164,8 +164,8 @@
       marks: {
         manger: { pos: [0, 0, -0.85] },
         baby: { pos: [-0.04, 0.5, -0.85], face: Math.PI / 2 },
-        "mary-side": { pos: [-0.78, 0, -0.5], face: 1.0 },                  // Mary and Joseph turned half to the front
-        "joseph-side": { pos: [0.8, 0, -0.55], face: -1.0 },               // his baby (lying) in the manger's straw
+        "mary-side": { pos: [-0.98, 0, -0.55], face: 1.15 },                  // Mary and Joseph turned half to the front
+        "joseph-side": { pos: [1.0, 0, -0.6], face: -1.15 },               // his baby (lying) in the manger's straw
         gifts: { pos: [0, 0, -0.85] },
         star: { pos: [0.15, 3.1, 1.15] },
         ox: { pos: [-0.62, 0, -1.78], face: -0.98 },

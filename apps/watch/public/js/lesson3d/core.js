@@ -22,7 +22,10 @@
   // The line shown with a question: its own `q:`, else the first sentence that asks something, else the last sentence.
   const askLine = (say) => {
     const ss = String(say || "").match(/[^.!?]+[.!?]+/g) || [String(say || "")];
-    return (ss.find((x) => x.includes("?")) || ss[ss.length - 1]).trim();
+    const i = ss.findIndex((x) => x.includes("?")), line = (i >= 0 ? ss[i] : ss[ss.length - 1]).trim();
+    // "True or false?" alone says nothing: show it with the sentence it's about
+    if (/^true or false\??$/i.test(line)) { const about = ss[i + 1] || ss[i - 1]; if (about) return `True or false? ${about.trim()}`; }
+    return line;
   };
 
   /** A section with `recap: all` is followed by every earlier question again (each ask's `recap:` block). */
@@ -148,20 +151,21 @@
     scene.background = new THREE.Color("#120c1e");
     scene.fog = new THREE.Fog("#120c1e", 7, 14);
     const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.05, 40);
-    const set = SETS[lesson.stage.set](THREE, scene);
+    const set = SETS[lesson.stage.set](THREE, scene, lesson.stage);
     // Away scenes (`stage.away: { creation: { set: creation } }`): whole other places the lesson cuts to with a cue
     // `go: creation`, and back with `go: home`. Each is its own scene with its own camera shots and parts.
     const away = {};
     for (const [name, a] of Object.entries(lesson.stage.away || {})) {
       const sc = new THREE.Scene(); sc.background = new THREE.Color("#000000");
-      away[name] = { scene: sc, set: SETS[a.set](THREE, sc), spec: a };
+      away[name] = { scene: sc, set: SETS[a.set](THREE, sc, a), spec: a };
     }
     let active = scene;
     const glowMats = [];
     const glow = (color, size) => {
       const mat = new THREE.ShaderMaterial({
-        uniforms: { color: { value: new THREE.Color(color) }, amt: { value: 1 } },
-        vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+        // pulled toward the camera by half its size, so it never cuts through the thing it shines on (no hard edges)
+        uniforms: { color: { value: new THREE.Color(color) }, amt: { value: 1 }, push: { value: size * 0.5 } },
+        vertexShader: "uniform float push; varying vec2 vUv; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position,1.0); mv.xyz += normalize(-mv.xyz) * min(push, max(0.0, length(mv.xyz) - 0.3)); gl_Position = projectionMatrix * mv; }",
         fragmentShader: "uniform vec3 color; uniform float amt; varying vec2 vUv; void main(){ float d = length(vUv-0.5)*2.0; float a = pow(max(0.0,1.0-d),2.2)*amt; gl_FragColor = vec4(color*a, a); }",
         transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
       });
@@ -194,7 +198,7 @@
     // the cast: his characters. Stand-ins are built here only until his <body>-poses.vox files are loaded instead.
     const cast = {};
     for (const [name, c] of Object.entries(lesson.stage.cast || {})) {
-      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1)) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
+      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
       const mark = set.marks[c.mark];
       fig.group.position.set(...mark.pos);
       fig.group.rotation.y = mark.face ?? 0;
@@ -203,7 +207,7 @@
     }
     // people in an away scene (`stage.away.<name>.cast`): his characters there, on that scene's marks (`lie: true` lies down)
     for (const a of Object.values(away)) for (const [name, c] of Object.entries(a.spec.cast || {})) {
-      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
+      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
       a.scene.add(fig.group);
       cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks };
     }
@@ -341,7 +345,69 @@
       return null;
     }
 
-    return { THREE, get scene() { return active; }, home: scene, away, camera, timeline: tl, update, state, target, anchor, cast, props, glowMats, images };
+    /**
+     * Who walks or stands inside someone or something (his rule, as in his games: nobody overlaps). Steps through the
+     * whole lesson and returns [{ t, a, b, place }]: each pair once, with the first time it happens. People are their
+     * visible blocks; props too (lights and glows don't count); furniture drawn by a set is its `solids`
+     * ([x, z, width, depth, height], named by `solidNames`). A lying figure (the Child in the manger) and pairs in
+     * `stage.touch` ([["mary", "baby"]]) may touch.
+     */
+    function collisions(step = 0.25, margin = 0.01) {
+      const B = (o) => {
+        const box = new THREE.Box3(), b = new THREE.Box3();
+        o.updateMatrixWorld(true);
+        o.traverse((m) => {
+          if (!m.isMesh || !m.visible || !m.material || m.material.visible === false || m.material.transparent || m.material.isShaderMaterial) return;
+          let p = m; while (p) { if (!p.visible) return; p = p.parent; }
+          if (m.isInstancedMesh) {                                   // every block, not just the first
+            if (!m.userData.localBox) {
+              const lb = new THREE.Box3(), one = new THREE.Box3(), mm = new THREE.Matrix4();
+              if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+              for (let k = 0; k < m.count; k++) { m.getMatrixAt(k, mm); one.copy(m.geometry.boundingBox).applyMatrix4(mm); lb.union(one); }
+              m.userData.localBox = lb;
+            }
+            b.copy(m.userData.localBox).applyMatrix4(m.matrixWorld);
+          } else b.setFromObject(m);
+          box.union(b);
+        });
+        return box.isEmpty() ? null : box.expandByScalar(-margin);
+      };
+      const touch = new Set((lesson.stage.touch || []).map((p) => [...p].sort().join("|")));
+      const places = [[null, scene, set], ...Object.entries(away).map(([n, a]) => [n, a.scene, a.set])];
+      const found = new Map(), end = tl.sections.length ? tl.sections[tl.sections.length - 1].t1 : 0;
+      for (let t = 0; t <= end; t += step) {
+        update(t, t);
+        for (const [place, sc, st] of places) {
+          const things = [];
+          for (const [n, a] of Object.entries(cast)) if (a.group.parent === sc && a.group.visible && !a.spec.lie && !/lying/.test(a.spec.figure || "")) {
+            // a person is a circle on the floor (his blocks' width, not the box around them when turned)
+            if (a.r == null) { const rot = a.group.rotation.y; a.group.rotation.y = 0; const lb = B(a.group); a.group.rotation.y = rot;
+              a.r = lb ? Math.max(lb.max.x - lb.min.x, lb.max.z - lb.min.z) / 2 * 0.95 + 0.03 : 0.3; }
+            const b = B(a.group); if (b) things.push({ n, b, person: true, x: a.group.position.x, z: a.group.position.z, r: a.r });
+          }
+          for (const [n, p] of Object.entries(props)) if (p.group.parent === sc && p.group.visible) { const b = B(p.group); if (b) things.push({ n, b }); }
+          (st.solids || []).forEach(([x, z, w, d, h], i) => things.push({ n: (st.solidNames || [])[i] || `furniture ${i + 1}`,
+            b: new THREE.Box3(new THREE.Vector3(x - w / 2, 0, z - d / 2), new THREE.Vector3(x + w / 2, h, z + d / 2)).expandByScalar(-margin) }));
+          for (let i = 0; i < things.length; i++) for (let j = i + 1; j < things.length; j++) {
+            const A = things[i], C = things[j];
+            if (!A.person && !C.person) continue;
+            const key = [A.n, C.n].sort().join("|");
+            if (touch.has(key) || found.has(key)) continue;
+            const hitCircle = (P, Q) => {                                  // a person against a person, or against a box
+              if (Q.person) return Math.hypot(P.x - Q.x, P.z - Q.z) < P.r + Q.r;
+              if (P.b.min.y > Q.b.max.y || P.b.max.y < Q.b.min.y) return false;
+              const cx = Math.max(Q.b.min.x, Math.min(P.x, Q.b.max.x)), cz = Math.max(Q.b.min.z, Math.min(P.z, Q.b.max.z));
+              return Math.hypot(P.x - cx, P.z - cz) < P.r;
+            };
+            if (!(A.person ? hitCircle(A, C) : hitCircle(C, A))) continue;
+            found.set(key, { t: Math.round(t * 10) / 10, a: A.n, b: C.n, place: place || "home" });
+          }
+        }
+      }
+      return [...found.values()];
+    }
+
+    return { THREE, get scene() { return active; }, home: scene, away, camera, timeline: tl, update, state, target, anchor, cast, props, glowMats, images, collisions };
   }
 
   // ───────── 4. a stand-in person (until his <body>-poses.vox is loaded) ─────────
@@ -403,16 +469,27 @@
   // `cells`: his idle's frames, each [[x, y, z, "#color"]] (y up, centered, standing on y = 0, facing +z), already in
   // the lesson's look. It plays its two idle frames; walking bobs it along. His other poses come with his poses file.
   const FIG_V = 0.15;                                                   // one of his voxels: a grown-up (8 tall) is 1.2 high
-  function voxFigure(THREE, cells, name, size = 1, lie = false) {
+  // His models are 8 blocks tall; one made at double detail (16 tall, like Mary holding Jesus) is drawn at half the
+  // block size, so everyone stands the same height. `poses` ({ walk, kneel }: his walk and kneel models' frames) are
+  // shown while walking and for the kneel/pray pose.
+  function voxFigure(THREE, cells, name, size = 1, lie = false, poses = {}) {
     const frames = (Array.isArray(cells[0]?.[0]) ? cells : [cells]).filter((f) => f.length);
     const group = new THREE.Group(), body = new THREE.Group(); group.add(body);
-    const V = FIG_V * size, geo = new THREE.BoxGeometry(V, V, V), m4 = new THREE.Matrix4(), col = new THREE.Color();
-    const meshes = frames.map((f, i) => {
+    const tall = Math.max(...frames[0].map((c) => c[1])) + 0.5;
+    const V = FIG_V * size * (tall > 12 ? 8 / Math.round(tall / 8) / 8 : 1), geo = new THREE.BoxGeometry(V, V, V), m4 = new THREE.Matrix4(), col = new THREE.Color();
+    const build = (f, i) => {
       const mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0xffffff }), f.length);
       f.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, y * V, z * V); mesh.setMatrixAt(j, m4); mesh.setColorAt(j, col.set(c)); });
       mesh.castShadow = true; mesh.receiveShadow = true; mesh.visible = i === 0; body.add(mesh);
       return mesh;
-    });
+    };
+    const meshes = frames.map(build);
+    const extra = {};
+    for (const [k, list] of Object.entries(poses || {})) {
+      const fr = (Array.isArray(list?.[0]?.[0]) ? list : [list]).filter((f) => f?.length);
+      if (fr.length) extra[k] = fr.map((f) => build(f, 1));
+    }
+    const all = [...meshes, ...Object.values(extra).flat()];
     if (lie) {                                                          // lying on his back, head toward -z (his rule: just turn him)
       const zs = frames[0].map((c) => c[2]);
       body.rotation.x = -Math.PI / 2; body.position.y = (-Math.min(...zs) + 0.5) * V;
@@ -420,17 +497,87 @@
     const top = Math.max(...frames[0].map((c) => c[1])) + 0.5;
     const head = new THREE.Object3D(); head.position.y = top * V; group.add(head);
     function pose(poseName, k, walk, idle) {
-      const f = walk ? 0 : Math.floor(idle / 0.6) % meshes.length;     // his idle: frame 1, then frame 2, in turn
-      meshes.forEach((m, i) => { m.visible = i === f; });
-      if (!lie) body.position.y = walk ? Math.abs(Math.sin(walk.phase)) * V * 0.8 : 0;
+      // walking: his walk frames in step (else the idle, bobbing); kneel or pray: his kneel model; else his idle
+      const set = walk && extra.walk ? extra.walk : !walk && (poseName === "kneel" || poseName === "pray") && extra.kneel ? extra.kneel : meshes;
+      const f = walk && set === extra.walk ? Math.floor(walk.phase / Math.PI) % set.length : walk ? 0 : Math.floor(idle / 0.6) % set.length;
+      all.forEach((m) => { m.visible = false; }); set[f].visible = true;
+      if (!lie) body.position.y = walk && set !== extra.walk ? Math.abs(Math.sin(walk.phase)) * V * 0.8 : 0;
     }
     return { group, pose, head, standIn: false, label: name };
+  }
+
+  // ───────── the world outside a window (every room's window shows the same one) ─────────
+  // outside(THREE, scene, { x, z, day }): behind a back wall at depth z (the window around x), rolling grass, hills, a
+  // few trees, clouds and the sky; at night stars and a moon. Everything out there is unlit by the room (it only gets
+  // brighter or darker with the time of day). Returns setDay(k): 0 night … 1 day (dawn on the way).
+  function outside(THREE, scene, { x = 0, z = -2.6, day = 0 } = {}) {
+    const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
+    const tinted = [];                                                  // materials that go dark at night
+    const vox = (V, size, nightCol) => { const m = V.mesh(THREE, size, { shadow: false }); m.castShadow = false; m.receiveShadow = false;
+      m.material = new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false }); tinted.push({ mat: m.material, night: new THREE.Color(nightCol) }); g.add(m); return m; };
+    // the sky: a big dome-like backdrop
+    const skyMat = new THREE.ShaderMaterial({
+      uniforms: { day: { value: day } }, depthWrite: false,
+      vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+      fragmentShader: `uniform float day; varying vec2 vUv;
+        void main(){ float y = clamp((vUv.y - 0.25) / 0.75, 0.0, 1.0);
+          vec3 nTop = vec3(0.03,0.04,0.14), nLow = vec3(0.10,0.11,0.30);
+          vec3 aTop = vec3(0.32,0.36,0.66), aLow = vec3(1.0,0.66,0.45);
+          vec3 dTop = vec3(0.30,0.56,0.92), dLow = vec3(0.70,0.86,0.98);
+          vec3 night = mix(nLow, nTop, y), dawn = mix(aLow, aTop, pow(y, 0.8)), noon = mix(dLow, dTop, y);
+          vec3 c = day < 0.5 ? mix(night, dawn, day * 2.0) : mix(dawn, noon, day * 2.0 - 1.0);
+          gl_FragColor = vec4(c, 1.0); }`,
+    });
+    const sky = new THREE.Mesh(new THREE.PlaneGeometry(60, 26), skyMat); sky.position.set(0, 8, -18); g.add(sky);
+    // stars and the moon
+    const starMat = new THREE.MeshBasicMaterial({ color: "#fff6d8", transparent: true, fog: false });
+    const starGeo = new THREE.BoxGeometry(0.09, 0.09, 0.09);
+    for (let i = 0; i < 90; i++) { const st = new THREE.Mesh(starGeo, starMat); st.position.set((hash(i, 3, 1) - 0.5) * 34, 2.6 + hash(i, 8, 2) * 10, -17.5); st.scale.setScalar(0.6 + hash(i, 1, 9) * 0.9); g.add(st); }
+    const moonMat = new THREE.MeshBasicMaterial({ color: "#f4f0d8", transparent: true, fog: false });
+    const moon = new THREE.Mesh(new THREE.CircleGeometry(0.75, 24), moonMat); moon.position.set(-2.2, 6.4, -17.4); g.add(moon);
+    const bite = new THREE.Mesh(new THREE.CircleGeometry(0.66, 24), skyMat); bite.position.set(-1.9, 6.6, -17.38); g.add(bite);   // a crescent
+    const moonGlow = (() => { const mat = new THREE.ShaderMaterial({ uniforms: { amt: { value: 1 } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+      fragmentShader: "uniform float amt; varying vec2 vUv; void main(){ float d = length(vUv-0.5)*2.0; float a = pow(max(0.0,1.0-d),2.0)*0.35*amt; gl_FragColor = vec4(vec3(0.8,0.85,1.0)*a, a); }" });
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(5, 5), mat); m.position.set(-2.2, 6.4, -17.45); g.add(m); return mat; })();
+    // clouds: soft white voxel puffs
+    const clouds = new Vox();
+    [[-9, 34, -2], [4, 40, 3], [16, 30, -1], [-20, 42, 1], [28, 38, 0]].forEach(([cx, cy], n) => {
+      for (let i = -7; i <= 7; i++) for (let j = 0; j <= 3; j++) for (let k = -2; k <= 2; k++) {
+        const r = (i * i) / 49 + ((j - 1) * (j - 1)) / 6 + (k * k) / 6;
+        if (r <= 1 + (hash(i + n, j, k) - 0.5) * 0.4) clouds.set(cx + i, cy + j, k + n * 3, hash(i, j, k + n) < 0.5 ? "#ffffff" : "#eef2f8");
+      }
+    });
+    const cm = vox(clouds, 0.25, "#3a4266"); cm.position.set(0, -4, -15);
+    // the land: grass near, rolling hills behind, and a few trees
+    const land = new Vox();
+    for (let i = -40; i <= 40; i++) for (let k = -48; k <= -1; k++) {
+      const hill = Math.max(0, Math.round(1.3 * Math.sin(i * 0.12 + 1.3) + 1.0 * Math.sin(i * 0.05 - 0.6) + (k < -40 ? (-40 - k) * 0.3 : 0) - 0.5));
+      for (let y = 0; y <= hill; y++) land.set(i, y, k, y === hill ? (hash(i, y, k) < 0.5 ? "#5fa83e" : "#55993a") : "#4a8a34");
+    }
+    const lm = vox(land, 0.35, "#1e3050"); lm.position.set(0, -0.36, 0);
+    const trees = new Vox();
+    const tree = (tx, tz, h, r) => {
+      for (let y = 0; y < h; y++) trees.set(tx, y, tz, "#6b4528");
+      for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) for (let k = -r; k <= r; k++)
+        if (i * i + j * j * 1.2 + k * k <= r * r + 0.5) trees.set(tx + i, h + j, tz + k, hash(tx + i, j, tz + k) < 0.5 ? "#2f7a34" : "#3a8f3e");
+    };
+    [[-15, -38, 4, 2], [-6, -44, 5, 3], [4, -40, 4, 2], [12, -46, 5, 3], [19, -39, 4, 2], [-24, -45, 5, 3], [27, -44, 5, 3]].forEach((t) => tree(...t));
+    const tm = vox(trees, 0.35, "#162640"); tm.position.set(0, -0.36, 0);
+    function setDay(k) {
+      skyMat.uniforms.day.value = k;
+      const n = clamp(1 - k * 1.6);                                    // stars and moon fade out by morning
+      starMat.opacity = n; moonMat.opacity = n; moonGlow.uniforms.amt.value = n;
+      for (const t of tinted) t.mat.color.set("#ffffff").lerp(t.night, clamp(1 - k * 1.25));
+    }
+    setDay(day);
+    return { setDay, group: g };
   }
 
   // ───────── 5. sets ─────────
   const SETS = {
     // A family prayer corner at night: plank floor, a window on the back wall, a table for the wreath, a lectern.
-    "prayer-corner"(THREE, scene) {
+    "prayer-corner"(THREE, scene, opts = {}) {
       const box = (w, h, d, color, x, y, z, o = {}) => {
         const { cast, ...mo } = o;
         const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color, ...mo }));
@@ -458,33 +605,21 @@
       box(0.06, wh, 0.16, "#efe6d4", wx + ww / 2, wy + wh / 2, -2.5);
       box(0.04, wh, 0.08, "#efe6d4", wx, wy + wh / 2, -2.52);
       box(ww, 0.04, 0.08, "#efe6d4", wx, wy + wh * 0.55, -2.52);
-      const skyMat = new THREE.ShaderMaterial({
-        uniforms: { dawn: { value: 0 } },
-        vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
-        fragmentShader: `uniform float dawn; varying vec2 vUv;
-          void main(){ vec3 nTop = vec3(0.04,0.05,0.16), nLow = vec3(0.13,0.12,0.33);
-            vec3 dTop = vec3(0.30,0.34,0.62), dLow = vec3(1.0,0.62,0.42);
-            vec3 c = mix(mix(nLow,nTop,vUv.y), mix(dLow,dTop,pow(vUv.y,0.8)), dawn); gl_FragColor = vec4(c,1.0); }`,
-      });
-      const sky = new THREE.Mesh(new THREE.PlaneGeometry(4, 3), skyMat);
-      sky.position.set(wx, wy + wh / 2, -3.4); scene.add(sky);
-      // little stars outside
-      const stars = new Vox();
-      for (let i = 0; i < 26; i++) stars.set(Math.floor(hash(i, 1, 2) * 40) - 20, Math.floor(hash(i, 5, 9) * 30), 0, "#fff6d8");
-      const starMesh = stars.mesh(THREE, 0.018, { mat: { emissive: new THREE.Color("#fff6d8") }, shadow: false });
-      starMesh.position.set(wx, wy + 0.25, -3.3); scene.add(starMesh);
+      const world = outside(THREE, scene, { x: wx, z: -2.62, day: opts.sky === "day" ? 1 : 0 });   // the same world in every window
       // table with an Advent-purple runner
       box(1.3, 0.06, 0.75, "#8a5a32", 0.2, 0.74, -1.45);
       for (const [x, z] of [[-0.38, -1.75], [0.78, -1.75], [-0.38, -1.15], [0.78, -1.15]]) box(0.06, 0.72, 0.06, "#6e4526", x, 0.36, z);
       box(0.42, 0.012, 0.8, "#5b2d86", 0.2, 0.776, -1.45, { cast: false });
       box(0.42, 0.25, 0.012, "#5b2d86", 0.2, 0.66, -1.06, { cast: false });
       // lectern with an open book
-      box(0.1, 1.0, 0.1, "#6e4526", -1.55, 0.5, -0.85);
-      box(0.5, 0.05, 0.4, "#6e4526", -1.55, 0.03, -0.85);
-      const top = box(0.56, 0.05, 0.42, "#8a5a32", -1.55, 1.05, -0.85); top.rotation.x = 0.35;
-      const page = (x) => { const p = box(0.22, 0.02, 0.3, "#f4ecd8", -1.55 + x, 1.09, -0.84); p.rotation.x = 0.35; p.rotation.z = x > 0 ? -0.05 : 0.05; };
-      page(-0.115); page(0.115);
-      const ribbon = box(0.015, 0.005, 0.22, "#b8262f", -1.53, 1.1, -0.7, { cast: false }); ribbon.rotation.x = 0.6;
+      // (lectern-high: about his chest, never his face; it stands clear of his shoulder)
+      const LX = -1.35, LZ = -0.7, LH = 0.66;
+      box(0.1, LH, 0.1, "#6e4526", LX, LH / 2, LZ);
+      box(0.44, 0.05, 0.36, "#6e4526", LX, 0.03, LZ);
+      const top = box(0.5, 0.05, 0.38, "#8a5a32", LX, LH + 0.04, LZ); top.rotation.x = 0.35;
+      const page = (x) => { const p = box(0.2, 0.02, 0.27, "#f4ecd8", LX + x, LH + 0.08, LZ + 0.01); p.rotation.x = 0.35; p.rotation.z = x > 0 ? -0.05 : 0.05; };
+      page(-0.105); page(0.105);
+      const ribbon = box(0.015, 0.005, 0.2, "#b8262f", LX + 0.02, LH + 0.09, LZ + 0.13, { cast: false }); ribbon.rotation.x = 0.6;
       // a bookshelf on the left wall
       box(0.32, 1.5, 1.0, "#5c3a21", -2.96, 0.75, 0.9);
       const bookC = ["#2f5d8a", "#8c2f2f", "#d0a24a", "#3f6b3a", "#6a3d8a", "#c9c2b0"];
@@ -523,19 +658,19 @@
         marks: {
           "lectern-side": { pos: [-2.1, 0, -0.9], face: 0.6 },
           rug: { pos: [1.15, 0, 0.75], face: -0.3 },
-          "table-front": { pos: [0.95, 0, -0.95], face: -2.75 },
+          "table-front": { pos: [1.1, 0, -0.6], face: -2.4 },
           table: { pos: [0.2, 0.78, -1.45] },
           window: { pos: [wx, wy + 0.82, -2.85] },
           icon: { pos: [0.22, 1.66, -2.49] },
           board: { pos: [2.62, 0, 0.35], face: -Math.PI / 2 },
-          "board-side": { pos: [2.2, 0, 1.12], face: -2.2 },
-          "class-a": { pos: [1.15, 0, 0.85], face: 1.9 },
-          "class-b": { pos: [1.1, 0, 0.05], face: 1.38 },
+          "board-side": { pos: [2.15, 0, -0.5], face: -0.75 },
+          "class-a": { pos: [1.05, 0, 1.05], face: 1.9 },
+          "class-b": { pos: [1.05, 0, 0.2], face: 1.38 },
         },
         shots: {
           wide: { pos: [0.7, 1.85, 3.7], look: [-0.3, 0.95, -1.1] },
-          dad: { pos: [-1.0, 1.6, 0.95], look: [-1.85, 1.35, -0.85] },
-          lectern: { pos: [-0.75, 1.8, 0.95], look: [-1.8, 1.25, -0.9] },
+          dad: { pos: [-0.95, 1.2, 1.55], look: [-1.8, 0.78, -0.8] },
+          lectern: { pos: [-0.7, 1.3, 1.0], look: [-1.65, 0.72, -0.8] },
           window: { pos: [0.75, 1.35, 0.55], look: [1.5, 1.65, -2.6] },
           wreath: { pos: [-0.6, 1.5, 0.15], look: [0.2, 0.84, -1.45] },
           "wreath-close": { pos: [-0.2, 1.36, -0.3], look: [0.18, 0.93, -1.45] },
@@ -547,9 +682,11 @@
         parts: {
           "window.dawn": {
             fade: 2.5,
-            set(k) { skyMat.uniforms.dawn.value = k * 0.85; moon.color.set("#8fa2ff").lerp(new THREE.Color("#ffb38a"), k); moon.intensity = 0.18 + k * 0.35; },
+            set(k) { world.setDay(opts.sky === "day" ? 1 : k * 0.85); moon.color.set("#8fa2ff").lerp(new THREE.Color("#ffb38a"), k); moon.intensity = 0.18 + k * 0.35; },
           },
         },
+        solids: [[0.2, -1.45, 1.3, 0.75, 0.78], [-1.35, -0.7, 0.44, 0.4, 0.75], [-2.96, 0.9, 0.32, 1.0, 1.5], [2.55, -1.9, 0.42, 0.42, 1.7]],
+        solidNames: ["the table", "the lectern", "the bookshelf", "the lamp"],
         tick(t, idle) { lamp.intensity = 1.0 + Math.sin(idle * 2.3) * 0.02; },
       };
     },
@@ -732,5 +869,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture };
+  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -144,6 +144,15 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
     if (!c?.figure) continue;
     const cells = (deps.figure ?? figureCells)(c.figure, c.look);
     if (cells) { c.cells = cells; c.standin = false; } else notes.push(`I can't find his character "${c.figure}": a grey stand-in for now.`);
+    // his walk and kneel models for the same character (<name>-walk, <name>-kneel), or the ones the lesson names
+    const base = c.figure.replace(/-idle$/, '');
+    const poseCells = {};
+    for (const k of ['walk', 'kneel']) {
+      const slug = c.poses?.[k] ?? `${base}-${k}`;
+      const pc = slug && slug !== c.figure ? (deps.figure ?? figureCells)(slug, c.look) : null;
+      if (pc) poseCells[k] = pc;
+    }
+    if (Object.keys(poseCells).length) c.poseCells = poseCells;
   }
   // A section with no voice ("hold:" only) keeps its cues at 0 or numbers; nothing to fix there.
   for (const im of Object.values(L.images ?? {})) {
