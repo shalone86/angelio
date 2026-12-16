@@ -11,7 +11,7 @@ windows sunk 1 voxel with colored light. Pieces on his Drawings checklist (lesso
 `node three/church-test/make.mjs latin out.html` (drag to look around). His notes (Dec 16) done: back windows twice as
 wide, one voxel for Christ's head, side windows, the whole building (4 walls, doors, window over them, ceiling, gabled
 roof, path), Mary and Jesus statues (his mary-idle / jesus-idle, passed in by scripts/three.mjs) by the doors with the
-Diorama candle rack in front of each. Collisions: Advent 0, Birthday 0. Waiting on his review. Not wired yet:
+Diorama candle rack in front of each; his posed statues (voxels/lesson-latin-statue-*.vox, Dec 16). Interior DONE (his word, Dec 16); exterior later, not needed now. Not wired yet:
 his uploads replacing the set pieces (only props read uploads).
 **Next step:**
 1. Music (in progress): `workshop/three/music.js` (hymn notes → WebAudio chiptune lead + lofi beat, works offline for
