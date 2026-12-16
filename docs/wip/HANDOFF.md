@@ -11,6 +11,11 @@ running notes) and `docs/wip/game-notes.md` (game notes, nothing started). Every
   That fix is made and republished. Before setting `status: reviewed` or sending it, ask him plainly to approve it.
 - **Next:** Philip's Fast (Helena), then Jesse Tree (Arcas), then Epiphany, Theophany and Birthday, one at a time.
 
+**His pose files are in the Studio (Dec 16):** man-poses, woman-poses, east-priest-poses, child-poses and
+child-girl-poses (12 frames each) were uploaded to angelio.org's Drawings library, so they're his originals there now.
+The Diorama reads boy, girl, mom and Eastern priest from them. Its dad is `man-beard-poses`, a variation still waiting
+for his OK; the Latin `priest-poses` isn't drawn yet.
+
 ## Who he is and how he works
 
 - Shalone Cason, he/him. He reviews on his **phone**, so every lesson is shown to him as a claude.ai artifact page
