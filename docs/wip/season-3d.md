@@ -1,5 +1,7 @@
 # Season 3D lessons: his notes (Dec 15, 2026)
 
+**New model? Start with `docs/wip/HANDOFF.md`** (Dec 16 handoff: status, his rules, voices, music, scenes).
+
 **Status (Dec 16):** 7 celebrate-3d lessons drafted on branch `wip/season-3d` (NOT live; a push to main deploys: ask him
 first). Approved by him: Advent, Philip's Fast, Jesse Tree, Christmas (Dec 16, with music: "Christmas is good!"). Not reviewed: Epiphany, Theophany,
 Birthday. Church icons are voxel icons in gold foil (he liked those better than photo icons); the feast's real icon stays
@@ -13,8 +15,8 @@ wide, one voxel for Christ's head, side windows, the whole building (4 walls, do
 roof, path), Mary and Jesus statues (his mary-idle / jesus-idle, passed in by scripts/three.mjs) by the doors with the
 Diorama candle rack in front of each; his posed statues (voxels/lesson-latin-statue-*.vox, Dec 16). Interior DONE (his word, Dec 16); exterior later, not needed now. Not wired yet:
 his uploads replacing the set pieces (only props read uploads).
-**Advent redo (Dec 16, in review):** Apollo voice, music veni-emmanuel (new in music.js) at 8%; new Latin church; 0
-collisions; page "What Is Advent? (3D lesson draft)" (slug 4a8ffda2-32c1-…) republished. Then Philip's Fast (Helena), Jesse Tree (Apollo).
+**Advent redo (Dec 16):** he said "otherwise this one is good" after asking for 3 lit candles in the church wreath (done); ask for a plain approval before sending. Arcas voice (he rejected Apollo), music veni-emmanuel (new in music.js) at 8%; new Latin church; 0
+collisions; page "What Is Advent? (3D lesson draft)" (slug 4a8ffda2-32c1-…) republished. Then Philip's Fast (Helena), Jesse Tree (Arcas).
 **Next step:**
 1. Music (in progress): `workshop/three/music.js` (hymn notes → WebAudio chiptune lead + lofi beat, works offline for
    the video); sample page `three/music-test/make.mjs` sent to him Dec 16: Adeste Fideles (8 bars), Silent Night (16).
@@ -33,7 +35,7 @@ collisions; page "What Is Advent? (3D lesson draft)" (slug 4a8ffda2-32c1-…) re
    Upright bass; graph.js: Room/Hall/Plate/Cathedral reverbs, Ping-pong/Tape/Slap echoes, masters). All synthesized, built
    to run live and offline. Port only the sound engine (not the app) into workshop/three/, and play music.js's notes
    through it. Credit: CC0 (lamejs/Fredoka not needed).
-1b. Voices (his pick, Dec 16): Cloudflare Aura-2 for every 3D lesson, `apollo` for men, `helena` for women (three/voice.py
+1b. Voices (his pick, Dec 16): Cloudflare Aura-2 for every 3D lesson, `arcas` for men (Apollo rejected later that day), `helena` for women (three/voice.py
    speaker without "_" = Aura, fetched from angelio.org/watch/api/tts; `respell:` fixes words: Catechism → Katakism, checked
    with Whisper). Done: believe-3d 01 and 02, Christmas (helena; Whisper can't hear "ch",
    he listened: plain "Catechism" and "magi" are right in both Apollo and Helena, so no respell). Still Kokoro: celebrate-3d 01–03, 05–07 (switch each; its say_as words need a
