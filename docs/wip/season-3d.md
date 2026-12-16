@@ -15,6 +15,7 @@ wide, one voxel for Christ's head, side windows, the whole building (4 walls, do
 roof, path), Mary and Jesus statues (his mary-idle / jesus-idle, passed in by scripts/three.mjs) by the doors with the
 Diorama candle rack in front of each; his posed statues (voxels/lesson-latin-statue-*.vox, Dec 16). Interior DONE (his word, Dec 16); exterior later, not needed now. Not wired yet:
 his uploads replacing the set pieces (only props read uploads).
+**LIVE (Dec 16): Christmas and Advent sent to Watch & Sing with his approval (what-is-christmas-3d, what-is-advent-3d); Watch's player has music (sw v70).**
 **Advent redo (Dec 16):** he said "otherwise this one is good" after asking for 3 lit candles in the church wreath (done); ask for a plain approval before sending. Arcas voice (he rejected Apollo), music veni-emmanuel (new in music.js) at 8%; new Latin church; 0
 collisions; page "What Is Advent? (3D lesson draft)" (slug 4a8ffda2-32c1-…) republished.
 **Philip's Fast redo (Dec 16):** switched to Helena voice (`whisper-cli` checked), added `veni-emmanuel` at 8%, replaced the flat dark-blue window in `SETS.family` (`three/kits/believe.js`) with a wall cutout + `outside({ day: 0 })` night view, and updated `byzantine-church` to neat rows, tetrapod, purple-vested priest censing, and altar boys; 0 collisions, `heldclip2` clean, `three.test.js` 6/6 pass. Waiting for his review/approval before Jesse Tree (Arcas).

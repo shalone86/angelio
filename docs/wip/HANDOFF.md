@@ -4,7 +4,10 @@
 running notes) and `docs/wip/game-notes.md` (game notes, nothing started). Everything is on branch **`wip/season-3d`**
 (pull it). Nothing in this work is live yet.
 
-**Status right now:**
+**Status right now:** Christmas and Advent are LIVE in Watch & Sing (sent Dec 16 with his approval; the player
+update with music went to main, Watch sw v70).
+
+**Earlier status:**
 - **Latin church:** done (his words: "we're golden now"). He said the exterior can wait.
 - **Christmas:** approved ("Christmas is good!").
 - **Advent:** he said "otherwise this one is good" once the church wreath had three lit candles (2 purple, 1 pink).
