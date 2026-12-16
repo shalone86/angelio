@@ -24,9 +24,10 @@
         { m: "F#4 2, E4 1.5, D4 0.5", c: "D 2, A7 2" },
         { m: "D4 3, G4 1", c: "D 2, D7 2" },          // its last beat is the pickup ("O") of the next time round
       ],
+      twice: true,                                   // 16 bars: the tune twice, the second time freer (his sweet spot)
     },
     "silent-night": {
-      title: "Silent Night", bpm: 92, beats: 3, key: "C",
+      title: "Silent Night", bpm: 86, beats: 3, key: "C",
       bars: [
         { m: "G4 1.5, A4 0.5, G4 1", c: "C 3" }, { m: "E4 3", c: "C 3" },
         { m: "G4 1.5, A4 0.5, G4 1", c: "C 3" }, { m: "E4 3", c: "C 3" },
@@ -52,7 +53,8 @@
   // jazz voicings without the root (the bass has it): maj → 3 5 7 9, m → b3 5 b7 9, 7 → 3 13 b7 9
   const VOICE = { maj: [4, 7, 11, 14], m: [3, 7, 10, 14], 7: [4, 9, 10, 14] };
   const parse = (s) => s.split(",").map((x) => x.trim().split(/\s+/)).map(([a, b]) => [a, +b]);
-  const loopLength = (id) => { const s = SONGS[id]; return s.bars.length * s.beats * 60 / s.bpm; };
+  const barsOf = (s) => (s.twice ? [...s.bars, ...s.bars] : s.bars);
+  const loopLength = (id) => { const s = SONGS[id]; return barsOf(s).length * s.beats * 60 / s.bpm; };
   const rnd = (seed) => () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
   const SW = 1 / 6;                                 // triplet swing: an off-beat 8th comes a third of a beat late
   const swing = (b) => (Math.abs((b % 1) - 0.5) < 1e-6 ? b + SW : b);
@@ -65,32 +67,38 @@
     const R = rnd(101 + take * 7919), scale = MAJOR.map((s) => (s + NOTE[song.key]) % 12);
     const inKey = (m) => scale.includes(((m % 12) + 12) % 12);
     const step = (m, dir) => { let n = m + dir; while (!inKey(n)) n += dir; return n; };
-    const free = Math.min(1, 0.35 + take * 0.25);   // how much it changes: a little the first time
+    const free = Math.min(0.8, 0.3 + take * 0.15);   // how much it changes: a little the first time
     const flat = [];
-    song.bars.forEach((bar, bi) => { let b = 0; for (const [n, d] of parse(bar.m)) { if (n !== "r") flat.push({ m: midi(n), at: bi * song.beats + b, d, bar: bi }); b += d; } });
+    const bars = barsOf(song);
+    bars.forEach((bar, bi) => { let b = 0; for (const [n, d] of parse(bar.m)) { if (n !== "r") flat.push({ m: midi(n), at: bi * song.beats + b, d, bar: bi, more: bi >= bars.length / 2 && song.twice ? 1.5 : 1 }); b += d; } });
     const out = [];
-    const lift = new Set(song.bars.map((_, i) => i).filter((i) => i % 2 === 0 && R() < 0.18 * free));
+    const lift = new Set(bars.map((_, i) => i).filter((i) => i % 2 === 0 && R() < 0.12 * free));
     flat.forEach((n, i) => {
       const next = flat[i + 1], oct = lift.has(n.bar - (n.bar % 2)) ? 12 : 0, vel = 0.8 + R() * 0.2;
       let at = n.at, d = n.d;
+      const f = free * n.more;                        // the second time through the tune: freer
       // lay back at a phrase's end (the last note of an odd bar): a little late, like a sigh
-      if (n.bar % 2 === 1 && (!next || next.bar !== n.bar)) at += 0.06 * free;
+      const end = n.bar % 2 === 1 && (!next || next.bar !== n.bar);
+      if (end) at += 0.06 * f;
+      // and breathe: a phrase's last long note is let go early, a little silence before the next phrase
+      if (end && d >= 2) { out.push({ m: n.m + oct, at, d: d - 0.75, vel }); return; }
       // push: a note on a beat comes a triplet early (the note before gets shorter)
-      if (d >= 1 && i > 0 && R() < 0.22 * free && out.length) { at -= 1 / 3; const p = out[out.length - 1]; p.d = Math.max(0.2, at - p.at - 0.02); d += 1 / 3; }
+      if (d >= 1 && i > 0 && R() < 0.18 * f && out.length) { at -= 1 / 3; const p = out[out.length - 1]; p.d = Math.max(0.2, at - p.at - 0.02); d += 1 / 3; }
       // a half-step approach from below (or a scale step above) just before the note
-      if (R() < 0.25 * free) out.push({ m: n.m + oct + (R() < 0.7 ? -1 : 0) + (R() < 0.3 ? 2 : 0), at: at - 1 / 6, d: 1 / 6, vel: vel * 0.7 });
-      if (d >= 2 && next && R() < 0.75 * free) {
+      // (a gentle accidental now and then: mostly a note from the key)
+      if (d >= 1 && R() < 0.1 * f) out.push({ m: R() < 0.4 ? n.m + oct - 1 : step(n.m, 1) + oct, at: at - 1 / 6, d: 1 / 6, vel: vel * 0.7 });
+      if (d >= 2 && next && R() < 0.4 * f) {
         // a long note: hold it, then a triplet turn or a run to the next note
         const hold = d - 1;
         out.push({ m: n.m + oct, at, d: hold, vel });
         const to = next.m + oct, dir = to >= n.m ? 1 : -1, run = [];
         if (Math.abs(to - n.m - oct) <= 2 && R() < 0.5) run.push(step(n.m, 1), n.m, step(n.m, -1));   // a turn (when the next note is close)
         else { let x = n.m; for (let k = 0; k < 3; k++) { x = step(x, dir); run.push(x); } }   // a run toward the next note
-        if (R() < 0.35) run[2] = to - dir;                                               // land a half step away
+        if (R() < 0.15) run[2] = to - dir;                                               // land a half step away
         run.forEach((m, k) => out.push({ m: m + oct, at: at + hold + k / 3, d: 1 / 3, vel: vel * 0.85 }));
         return;
       }
-      if (d >= 1 && R() < 0.3 * free) {
+      if (d >= 1 && R() < 0.12 * f) {
         // a dotted swing: the note, then a quick neighbor
         out.push({ m: n.m + oct, at, d: d - 1 / 3, vel });
         out.push({ m: step(n.m, R() < 0.5 ? 1 : -1) + oct, at: at + d - 1 / 3, d: 1 / 3, vel: vel * 0.8 });
@@ -131,9 +139,9 @@
       c.frequency.value = f; mo.frequency.value = f; wobAmt.connect(c.detune);
       mg.gain.setValueAtTime(f * 1.6, t); mg.gain.exponentialRampToValueAtTime(f * 0.12, t + 0.5);
       mo.connect(mg); mg.connect(c.frequency);
-      const end = t + dur + 0.35;
+      const end = t + dur + 0.9;                     // (stop only once it has faded: a cut-off note clicks)
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.004);
-      g.gain.exponentialRampToValueAtTime(vol * 0.35, t + Math.min(1.4, dur + 0.2)); g.gain.setTargetAtTime(0, t + dur, 0.12);
+      g.gain.exponentialRampToValueAtTime(vol * 0.35, t + Math.min(1.4, dur + 0.2)); g.gain.setTargetAtTime(0, t + dur, 0.1);
       c.connect(g); g.connect(bus); c.start(t); mo.start(t); c.stop(end); mo.stop(end);
     };
     // bell: a glassy FM tone (inharmonic), very soft, over the melody's long notes
@@ -144,12 +152,19 @@
       g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0005, t + 2.2);
       c.connect(g); g.connect(bus); c.start(t); mo.start(t); c.stop(t + 2.3); mo.stop(t + 2.3);
     };
-    // upright bass: a round pluck
+    // double bass: a deep, woody pluck: a round fundamental with a soft second harmonic, a slight sag in pitch as the
+    // string is pulled, the thump of the finger, and a note that blooms then dies away (not a bass guitar's bright tone)
     const bass = (m, t, dur, vol, bus) => {
-      const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-      o.type = "triangle"; o.frequency.value = hz(m); f.type = "lowpass"; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(260, t + 0.25);
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(vol * 0.4, t + 0.3); g.gain.setTargetAtTime(0, t + dur * 0.92, 0.05);
-      o.connect(f); f.connect(g); g.connect(bus); o.start(t); o.stop(t + dur + 0.3);
+      const f0 = hz(m), g = ctx.createGain(), lp = ctx.createBiquadFilter();
+      lp.type = "lowpass"; lp.Q.value = 0.5; lp.frequency.setValueAtTime(700, t); lp.frequency.exponentialRampToValueAtTime(320, t + 0.35);
+      for (const [mul, v] of [[1, 1], [2, 0.35], [3, 0.08]]) {
+        const o = ctx.createOscillator(), og = ctx.createGain(); o.frequency.setValueAtTime(f0 * mul * 1.012, t); o.frequency.exponentialRampToValueAtTime(f0 * mul, t + 0.06);
+        og.gain.value = v; o.connect(og); og.connect(lp); o.start(t); o.stop(t + dur + 0.6);
+      }
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(vol * 0.45, t + 0.18);
+      g.gain.exponentialRampToValueAtTime(vol * 0.2, t + dur * 0.9); g.gain.setTargetAtTime(0, t + dur * 0.9, 0.06);
+      lp.connect(g); g.connect(bus);
+      brush(t, { dur: 0.05, vol: vol * 0.35, freq: 180, q: 1.2, bus });       // the finger's thump
     };
     // brushes: from one seeded noise buffer
     const noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), nd = noise.getChannelData(0);
@@ -163,8 +178,8 @@
     const kick = (t, vol, bus) => {
       const o = ctx.createOscillator(), g = ctx.createGain();
       o.frequency.setValueAtTime(95, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.2);
-      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
-      o.connect(g); g.connect(bus); o.start(t); o.stop(t + 0.32);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.3);
+      o.connect(g); g.connect(bus); o.start(t); o.stop(t + 0.34);
     };
 
     const lead = ctx.createGain(); send(lead, { rv: 0.55, ec: 1 });
@@ -183,7 +198,7 @@
       }
       // chords and bass, bar by bar
       const chords = [];
-      song.bars.forEach((bar, bi) => { let b = 0; for (const [name, d] of parse(bar.c)) { chords.push({ ...chordOf(name), at: bi * song.beats + b, d }); b += d; } });
+      barsOf(song).forEach((bar, bi) => { let b = 0; for (const [name, d] of parse(bar.c)) { chords.push({ ...chordOf(name), at: bi * song.beats + b, d }); b += d; } });
       chords.forEach((ch, ci) => {
         const nx = chords[(ci + 1) % chords.length], base = 36 + ch.root + (ch.root > 6 ? -12 : 0) + 12;   // bass root around E2–F#3
         const voicing = VOICE[ch.kind].map((v) => 48 + ch.root + v).map((m) => (m > 67 ? m - 12 : m));
@@ -195,11 +210,11 @@
         const third = ch.kind === "m" ? 3 : 4;
         const walk = song.beats === 4 ? [base, base + (CR() < 0.5 ? third : 7), base + 7, nb + (nb > base + 7 ? -1 : 1)] : [base, base + 7, base + third];
         const steps = song.beats === 4 ? ch.d : ch.d;
-        for (let s = 0; s < steps; s++) bass(s === steps - 1 && song.beats === 4 ? walk[3] : walk[s % walk.length], t0 + (ch.at + s) * spb, spb * 0.95, 0.28, low);
+        for (let s = 0; s < steps; s++) bass(s === steps - 1 && song.beats === 4 ? walk[3] : walk[s % walk.length], t0 + (ch.at + s) * spb, spb * 0.95, 0.24, low);
       });
       if (!beat) continue;
       // brushed drums: a slow swish on every beat, a tap on 2 and 4 (3/4: 2 and 3), the ride-brush "spang-a-lang", a feathered kick
-      for (let bt = 0; bt < song.bars.length * song.beats; bt++) {
+      for (let bt = 0; bt < barsOf(song).length * song.beats; bt++) {
         const t = t0 + bt * spb, inBar = bt % song.beats;
         brush(t, { dur: spb * 0.9, vol: 0.045, freq: 2600, q: 0.5, attack: spb * 0.4, bus: kit });               // the swish
         if (song.beats === 4 ? inBar % 2 === 1 : inBar > 0) brush(t, { dur: 0.16, vol: 0.12, freq: 3200, q: 0.6, bus: kit });
@@ -208,8 +223,6 @@
         kick(t, inBar === 0 ? 0.22 : 0.1, kit);
       }
     }
-    // vinyl crackle, very light
-    if (beat) for (let t = 0; t < total; t += 0.08 + R() * 0.3) brush(when + t, { dur: 0.008, vol: 0.012 + R() * 0.02, freq: 2500, type: "highpass", bus: warm });
     return total;
   }
 

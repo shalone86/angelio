@@ -9,7 +9,8 @@ on the tetrapod. Incense smoke from his censer voxel (#ccffff, ported from Candl
    the video); sample page `three/music-test/make.mjs` sent to him Dec 16: Adeste Fideles (8 bars), Silent Night (16).
    His notes (Dec 16): make it lofi JAZZ: brushes with lots of swing, the hymn as a jazz solo (recognizable, with pushes,
    lay-backs, turns, gentle accidentals), e-piano/bell sounds, warm reverb, 1/8 echo 10–30%. Done (v2, `improvise()`),
-   sample republished; waiting for his notes. Then: play it in three/player.js under the voice (and in the video export).
+   sample republished. His notes (2): fewer accidentals and notes (room to breathe), Silent Night 86 bpm, no crackle/clicks,
+   a double bass, 16 bars is the sweet spot: done (v3). Then: play it in three/player.js under the voice (and in the video export).
 1b. Voices (his pick, Dec 16): Cloudflare Aura-2 for every 3D lesson, `apollo` for men, `helena` for women (three/voice.py
    speaker without "_" = Aura, fetched from angelio.org/watch/api/tts; `respell:` fixes words: Catechism → Katakism, checked
    with Whisper). Done: believe-3d 01 and 02. Still Kokoro: celebrate-3d 01–07 (switch each; its say_as words need a
@@ -19,7 +20,8 @@ on the tetrapod. Incense smoke from his censer voxel (#ccffff, ported from Candl
    fixed in the engine): the window shows the old outside; the waiting/skip text gets in the way of tapping on small
    screens; the Catechism text box is too big; the water needs water fx (he has them in the Voxel Diorama); the dove
    doesn't look like a dove; Jesus' halo should be see-through and give off light; the script should say the priest
-   dipped you in the water or poured water over you three times (he asked if "dunk" is the right word: "immersed"/"dipped");
+   immersed you in the water or poured water over you three times (his word choice, Dec 16: "immersed", the
+   theological term);
    the family meal needs the Christmas fix (table one voxel lower, bread on hands).
 1d. Later, his wish: games that say the same lines over and over should play saved recordings of them, not ask
    Cloudflare each time (less reliance on Cloudflare). Then the 3D player plays it under the voice and the video export
