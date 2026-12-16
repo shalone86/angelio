@@ -11,7 +11,9 @@ running notes) and `docs/wip/game-notes.md` (game notes, nothing started). Every
 - **Christmas:** approved ("Christmas is good!") and live.
 - **Advent:** approved and live.
 - **Philip's Fast:** approved and live (Helena voice, `veni-emmanuel` at 8%, `SETS.family` night window, Divine Liturgy `byzantine-church`).
-- **Next / Priority (ask him which one first, one at a time):** **What Is the Trinity?** (`believe-3d/02-what-is-the-trinity`) and **Who Is God?** (`believe-3d/01-who-is-god`) need redoing in the new style because both are already live on the site; remaining seasonal lessons are **Jesse Tree** (Arcas), then **Epiphany**, **Theophany**, and **Birthday**.
+- **Jesse Tree:** done (his note, Dec 16).
+- **Who Is God? (`believe-3d/01-who-is-god`):** visuals, music, and fixes updated (`status: draft`, `holy-god` — *Holy God, We Praise Thy Name* — added to `music.js` at 8%, `SETS.classroom`/`SETS.artist`/`SETS.day` upgraded with real `outside()` windows + bedroom day→night transition, school shot framed for the bell tower cross, `board-side` moved + `solids` added for `0` collisions on both `01-who-is-god` and `02-what-is-the-trinity`, `q:` on both true/false recaps, `dad: pray` at prayer; `speaker: arcas` configured in `lesson.yml`, TTS clip regeneration pending midnight UTC / 7:00 PM EST Aura-2 daily cap reset after `503: "voice is resting for today"`). Waiting on his notes/approval.
+- **Next:** regenerate Arcas TTS for **Who Is God?** after 7:00 PM EST reset (and update `apps/watch` via `lesson3d-sync` before pushing `main`), then redo **What Is the Trinity?** (`believe-3d/02-what-is-the-trinity`) in the new style, followed by **Epiphany**, **Theophany**, and **Birthday**, one at a time.
 
 **His pose files are in the Studio (Dec 16):** man-poses, woman-poses, east-priest-poses, child-poses and
 child-girl-poses (12 frames each) were uploaded to angelio.org's Drawings library, so they're his originals there now.

@@ -3,15 +3,17 @@
 # wife records it. People are his own characters (`figure:`), in a look; his poses come later.
 title: Who Is God?
 slug: who-is-god
-status: reviewed
+status: draft
 course: believe-3d
 number: 1
 excerpt: >-
   God made everything, like an artist making a masterpiece, out of love, and he is always with us. For kids.
 kits: [believe]
 kicker: What We Believe · Lesson 1
-voice:                        # Cloudflare's Aura-2 voice, as on the website (his pick, Dec 16: Apollo for men, Helena for women)
-  speaker: apollo
+voice: { speaker: arcas }
+music:
+  song: holy-god
+  volume: 0.08
 
 stage:
   set: classroom
@@ -87,6 +89,7 @@ sections:
       then: { kid: { walk: table-front } }
       recap:
         say: True or false? God made the heavens and the earth.
+        q: "True or false? God made the heavens and the earth."
         choose: ["True", "False"]
         answer: 1
     cues:
@@ -182,6 +185,7 @@ sections:
       - { at: at school, camera: school, ease: 0.01 }
       - { at: when you sleep, camera: night, ease: 0.01, light: day.night, hide: kid-am, show: kid-pm }
       - { at: You can talk, go: home, camera: host, dad: wave }
+      - { at: That's called prayer, dad: pray }
 
   - id: teach
     say: >-
@@ -198,11 +202,12 @@ sections:
       then: { kid: reach, s1: wave, s2: wave }
       recap:
         say: True or false? God made the world and then went away.
+        q: "True or false? God made the world and then went away."
         choose: ["True", "False"]
         answer: 2
     cues:
       - { at: 0, camera: class, show: [s1, s2], dad: { walk: host-aside } }
-      - { at: Your class, kid: { walk: board-side } }
+      - { at: Your class, dad: stand, kid: { walk: board-side } }
       - { at: Which sentence, camera: board }
 
   - id: taught

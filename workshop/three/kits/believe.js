@@ -39,26 +39,8 @@
     box(0.06, wh, 0.16, "#ffffff", wx - ww / 2, wy + wh / 2, -2.5);
     box(0.06, wh, 0.16, "#ffffff", wx + ww / 2, wy + wh / 2, -2.5);
     box(0.04, wh, 0.08, "#ffffff", wx, wy + wh / 2, -2.52);
-    const sky = new THREE.Mesh(new THREE.PlaneGeometry(4, 3), new THREE.MeshBasicMaterial({ color: "#8cc8f2" }));
-    sky.position.set(wx, wy + wh / 2, -3.4); scene.add(sky);
-    // outside: a sun that glows and slowly turns, and clouds that drift by (they wrap around behind the wall)
-    const sunV = new Vox();
-    for (let x = -4; x <= 4; x++) for (let y = -4; y <= 4; y++) if (x * x + y * y <= 17) sunV.set(x, y, 0, x * x + y * y <= 6 ? "#fff3a8" : "#ffd84a");
-    for (const [x, y] of [[0, 6], [0, -6], [6, 0], [-6, 0], [4, 4], [-4, 4], [4, -4], [-4, -4]]) sunV.set(x, y, 0, "#ffd84a");
-    const sunM = sunV.mesh(THREE, 0.035, { mat: { emissive: new THREE.Color("#c8a020") }, shadow: false });
-    const sunG = new THREE.Group(); sunM.position.set(-0.0175, -0.0175, 0); sunG.add(sunM);
-    sunG.position.set(wx + 0.3, wy + wh * 0.78, -3.3); scene.add(sunG);
-    const clouds = [[-0.4, 0.95, 5, 0.06], [0.5, 0.55, 4, 0.045], [1.4, 0.8, 6, 0.035]].map(([x0, y, r, speed], i) => {
-      const c = new Vox();
-      for (let x = -r; x <= r; x++) for (let yy = -2; yy <= 2; yy++) if ((x * x) / (r * r) + (yy * yy) / 4 <= 1 || (Math.abs(x + 1) <= 2 && yy === 3)) c.set(x, yy, 0, "#ffffff");
-      const m = c.mesh(THREE, 0.035, { mat: { emissive: new THREE.Color("#c8c8c8") }, shadow: false });
-      m.position.set(wx + x0, wy + wh * y, -3.25 + i * 0.01); scene.add(m);
-      return { m, x0, speed };
-    });
-    const drift = (idle) => {
-      sunG.rotation.z = idle * 0.15;
-      for (const c of clouds) c.m.position.x = wx - 1.6 + (((c.x0 + 1.6 + idle * c.speed) % 3.2) + 3.2) % 3.2;
-    };
+    box(ww, 0.04, 0.08, "#ffffff", wx, wy + wh / 2, -2.52);
+    outside(THREE, scene, { x: wx, z: -2.62, day: 1 });
     // a table (for the globe and what we look at)
     box(1.1, 0.06, 0.66, "#a8743f", 1.0, 0.71, -1.75);
     for (const [x, z] of [[0.5, -2.02], [1.5, -2.02], [0.5, -1.48], [1.5, -1.48]]) box(0.06, 0.7, 0.06, "#8a5a32", x, 0.35, z);
@@ -96,7 +78,7 @@
       marks: {
         board: { pos: [-1.55, 0, -1.55], face: 0.35 },
         host: { pos: [-0.2, 0, -1.1], face: -0.15 },
-        "board-side": { pos: [-0.85, 0, -1.3], face: -0.4 },
+        "board-side": { pos: [-0.6, 0, -1.05], face: -0.45 },
         table: { pos: [1.25, 0.74, -1.75] },
         "table-b": { pos: [0.7, 0.74, -1.75], face: 0.3 },
         "table-front": { pos: [0.95, 0, -0.95], face: Math.PI },
@@ -118,8 +100,10 @@
         class: { pos: [2.4, 1.6, 2.5], look: [-0.7, 0.75, -0.9] },
         end: { pos: [0.2, 2.2, 4.4], look: [-0.1, 0.85, -1.2] },
       },
+      solids: [[1.0, -1.75, 1.1, 0.66, 0.74], [-2.96, 0.7, 0.32, 1.1, 1.3]],
+      solidNames: ["the table", "the bookshelf"],
       parts: {},
-      tick(t, idle) { drift(idle); },
+      tick() {},
     };
   };
 
@@ -279,10 +263,20 @@
     scene.background = new THREE.Color("#f3e6cf");
     const box = boxer(THREE, scene);
     for (let i = 0; i < 20; i++) box(0.3, 0.04, 6, ["#b98a5a", "#c29462", "#ad7e50"][i % 3], -3 + i * 0.31, -0.02, 0, { cast: false });
-    box(6.4, 3.2, 0.12, "#f6ead2", 0, 1.6, -2.4); box(0.12, 3.2, 5, "#efe0c2", -3.1, 1.6, 0);
-    // a tall window letting in sunlight
-    box(1.0, 1.6, 0.04, "#bfe3fb", 1.9, 1.7, -2.33, { cast: false, emissive: new THREE.Color("#6a8aa0") });
-    box(1.1, 0.06, 0.1, "#ffffff", 1.9, 0.88, -2.3); box(1.1, 0.06, 0.1, "#ffffff", 1.9, 2.52, -2.3); box(0.05, 1.6, 0.08, "#ffffff", 1.9, 1.7, -2.3);
+    const wx = 1.9, wy = 0.88, ww = 1.0, wh = 1.64, wall = "#f6ead2";
+    box(wx - ww / 2 + 3.2, 3.2, 0.12, wall, (-3.2 + wx - ww / 2) / 2, 1.6, -2.4);
+    box(3.2 - (wx + ww / 2), 3.2, 0.12, wall, (wx + ww / 2 + 3.2) / 2, 1.6, -2.4);
+    box(ww, wy, 0.12, wall, wx, wy / 2, -2.4);
+    box(ww, 3.2 - wy - wh, 0.12, wall, wx, wy + wh + (3.2 - wy - wh) / 2, -2.4);
+    box(0.12, 3.2, 5, "#efe0c2", -3.1, 1.6, 0);
+    // tall window with the shared outside world
+    box(ww + 0.1, 0.06, 0.16, "#ffffff", wx, wy, -2.36);
+    box(ww + 0.1, 0.06, 0.14, "#ffffff", wx, wy + wh, -2.36);
+    box(0.06, wh, 0.14, "#ffffff", wx - ww / 2, wy + wh / 2, -2.36);
+    box(0.06, wh, 0.14, "#ffffff", wx + ww / 2, wy + wh / 2, -2.36);
+    box(0.05, wh, 0.08, "#ffffff", wx, wy + wh / 2, -2.38);
+    box(ww, 0.05, 0.08, "#ffffff", wx, wy + wh / 2, -2.38);
+    outside(THREE, scene, { x: wx, z: -2.48, day: 1 });
     // the easel and its big canvas, turned a little toward us
     const easel = new THREE.Group(); easel.position.set(-0.35, 0, -1.0); easel.rotation.y = 0.3; scene.add(easel);
     const wood = new THREE.MeshLambertMaterial({ color: "#8a5a32" });
@@ -328,6 +322,8 @@
         wide: { pos: [0.3, 1.45, 3.0], look: [-0.15, 1.0, -0.9] },
         canvas: { pos: [-0.55, 1.15, 0.6], look: [-0.38, 1.1, -1.0] },
       },
+      solids: [[-0.35, -1.0, 1.3, 0.5, 2.0], [1.15, -0.7, 0.5, 0.5, 0.54]],
+      solidNames: ["the easel", "the stool"],
       parts: { "artist.paint": { fade: 3.4, set(v) { k = v; } } },
       tick(t, idle) {
         const n = Math.floor(k * pic.length);
@@ -346,13 +342,22 @@
     const box = boxer(THREE, scene);
     // the bedroom, around x = 0
     for (let i = 0; i < 18; i++) box(0.3, 0.04, 5, ["#d8b07a", "#cfa56e", "#e0ba86"][i % 3], -2.6 + i * 0.31, -0.02, 0, { cast: false });
-    const wallM = box(5.6, 3, 0.12, "#f2d9e6", 0, 1.5, -2.2); box(0.12, 3, 4.6, "#ecd0de", -2.75, 1.5, 0);
-    const skyM = box(1.0, 1.0, 0.03, "#ffd7a8", 1.2, 1.75, -2.13, { cast: false, emissive: new THREE.Color("#8a6040") });
-    box(1.1, 0.06, 0.1, "#ffffff", 1.2, 1.22, -2.1); box(1.1, 0.06, 0.1, "#ffffff", 1.2, 2.28, -2.1); box(0.05, 1.0, 0.08, "#ffffff", 1.2, 1.75, -2.1);
-    const sunV = new Vox(); for (let x = -3; x <= 3; x++) for (let y = -3; y <= 3; y++) if (x * x + y * y <= 9) sunV.set(x, y, 0, "#ffe27a");
-    const sunM = sunV.mesh(THREE, 0.04, { mat: { emissive: new THREE.Color("#c8a020") }, shadow: false }); sunM.position.set(1.35, 1.45, -2.11); scene.add(sunM);
-    const moonV = new Vox(); for (let x = -3; x <= 3; x++) for (let y = -3; y <= 3; y++) if (x * x + y * y <= 9 && (x - 1.5) ** 2 + (y - 1) ** 2 > 6) moonV.set(x, y, 0, "#fff6d0");
-    const moonM = moonV.mesh(THREE, 0.04, { mat: { emissive: new THREE.Color("#d8d0a0") }, shadow: false }); moonM.position.set(0.95, 1.9, -2.11); scene.add(moonM);
+    const wx = 1.2, wy = 1.22, ww = 1.0, wh = 1.06;
+    const wallMat = new THREE.MeshLambertMaterial({ color: "#f2d9e6" });
+    const wallPart = (w, h, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.12), wallMat); m.position.set(x, y, -2.2); m.castShadow = m.receiveShadow = true; scene.add(m); };
+    wallPart(wx - ww / 2 + 2.8, 3, (-2.8 + wx - ww / 2) / 2, 1.5);
+    wallPart(2.8 - (wx + ww / 2), 3, (wx + ww / 2 + 2.8) / 2, 1.5);
+    wallPart(ww, wy, wx, wy / 2);
+    wallPart(ww, 3 - wy - wh, wx, wy + wh + (3 - wy - wh) / 2);
+    box(0.12, 3, 4.6, "#ecd0de", -2.75, 1.5, 0);
+    // real window cutout + outside world (turns day -> night with `day.night`)
+    box(ww + 0.1, 0.06, 0.16, "#ffffff", wx, wy, -2.16);
+    box(ww + 0.1, 0.06, 0.14, "#ffffff", wx, wy + wh, -2.16);
+    box(0.06, wh, 0.14, "#ffffff", wx - ww / 2, wy + wh / 2, -2.16);
+    box(0.06, wh, 0.14, "#ffffff", wx + ww / 2, wy + wh / 2, -2.16);
+    box(0.05, wh, 0.08, "#ffffff", wx, wy + wh / 2, -2.18);
+    box(ww, 0.05, 0.08, "#ffffff", wx, wy + wh / 2, -2.18);
+    const out = outside(THREE, scene, { x: wx, z: -2.28, day: 1 });
     // the bed: frame, mattress, pillow, a blue blanket (the kid sleeps under it at night)
     box(1.1, 0.3, 2.0, "#8a5a32", -1.6, 0.15, -1.1); box(1.1, 0.7, 0.08, "#8a5a32", -1.6, 0.35, -2.1);
     box(1.0, 0.14, 1.9, "#ffffff", -1.6, 0.37, -1.1); box(0.6, 0.1, 0.32, "#f8f2ff", -1.6, 0.49, -1.85);
@@ -365,7 +370,7 @@
     const rugM = rug.mesh(THREE, 0.06, { shadow: false }); rugM.scale.y = 0.15; rugM.position.set(0.3, 0, 0.2); scene.add(rugM);
     box(0.5, 0.06, 0.25, "#ffffff", 2.0, 1.3, -2.05); [["#e8574a", 1.85], ["#3a78c2", 2.0], ["#f0b632", 2.15]].forEach(([c, x]) => box(0.1, 0.14, 0.1, c, x, 1.4, -2.05));
     // the schoolyard, around x = 40: grass, a brick school with a bell tower and a cross, a tree, a fence
-    const S = 40;
+    const S = 85;
     box(14, 0.06, 12, "#7cc35a", S, -0.03, -1, { cast: false });
     box(5.5, 2.4, 1.6, "#c0563f", S, 1.2, -4.2); box(5.7, 0.2, 1.8, "#8a3a2a", S, 2.45, -4.2);
     box(1.0, 1.2, 1.0, "#c0563f", S, 3.1, -4.2); box(1.2, 0.15, 1.2, "#8a3a2a", S, 3.75, -4.2);
@@ -381,7 +386,7 @@
     const hemi = new THREE.HemisphereLight("#ffffff", "#c9a67a", 0.8); scene.add(hemi);
     const sun = new THREE.DirectionalLight("#fff1d6", 0.6); sun.position.set(3, 5, 3); scene.add(sun);
     let night = 0;
-    const amSky = new THREE.Color("#ffd7a8"), pmSky = new THREE.Color("#1a2250"), wallAm = new THREE.Color("#f2d9e6"), wallPm = new THREE.Color("#5a5a8a");
+    const wallAm = new THREE.Color("#f2d9e6"), wallPm = new THREE.Color("#5a5a8a");
     return {
       marks: {
         bedside: { pos: [-0.6, 0, -0.3], face: 0.35 },
@@ -392,15 +397,14 @@
       },
       shots: {
         morning: { pos: [0.6, 1.35, 2.3], look: [-0.8, 0.75, -1.2] },
-        school: { pos: [S + 0.3, 1.5, 3.6], look: [S, 1.2, -2.6] },
+        school: { pos: [S + 0.3, 1.75, 4.7], look: [S, 1.65, -2.6] },
         night: { pos: [0.9, 2.2, 0.6], look: [-1.5, 0.55, -1.35] },
       },
       parts: { "day.night": { fade: 1.2, set(v) { night = v; } } },
       tick(t, idle) {
-        scene.background.set("#bfe0f7").lerp(pmSky, night);
-        skyM.material.color.copy(amSky).lerp(pmSky, night); skyM.material.emissive.set("#8a6040").lerp(new THREE.Color("#101830"), night);
-        wallM.material.color.copy(wallAm).lerp(wallPm, night);
-        sunM.visible = night < 0.5; moonM.visible = night >= 0.5;
+        scene.background.set("#bfe0f7").lerp(new THREE.Color("#1a2250"), night);
+        wallMat.color.copy(wallAm).lerp(wallPm, night);
+        out.setDay(1 - night);
         hemi.intensity = 0.8 - night * 0.5; sun.intensity = 0.6 * (1 - night);
         lamp.intensity = night * 1.4; lampShade.material.emissive.set("#000000").lerp(new THREE.Color("#c08a30"), night);
         blanket.scale.y = 1 + night * 2; blanket.position.y = blanketAm + night * 0.16;   // tucked in: a puffy blanket over the kid

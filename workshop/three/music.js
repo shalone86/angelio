@@ -60,6 +60,27 @@
         { m: "G4 1.5, A4 0.5, G4 1", c: "C 3" }, { m: "E4 3", c: "G7 3" },
       ],
     },
+    "holy-god": {                                    // Holy God, We Praise Thy Name (Grosser Gott), 16 bars in 3/4
+      title: "Holy God, We Praise Thy Name", bpm: 84, beats: 3, key: "G",
+      bars: [
+        { m: "G4 2, G4 1", c: "G 3" },
+        { m: "G4 1, F#4 1, G4 1", c: "G 2, D7 1" },
+        { m: "A4 2, A4 1", c: "D7 3" },
+        { m: "G4 3", c: "G 3" },
+        { m: "B4 2, B4 1", c: "G 3" },
+        { m: "B4 1, A4 1, G4 1", c: "G 2, Em 1" },
+        { m: "C5 2, B4 1", c: "C 2, G 1" },
+        { m: "A4 3", c: "D 3" },
+        { m: "A4 2, B4 1", c: "D7 3" },
+        { m: "C5 2, A4 1", c: "D7 3" },
+        { m: "B4 2, C5 1", c: "G 2, C 1" },
+        { m: "D5 3", c: "G 3" },
+        { m: "B4 2, C5 1", c: "G 2, C 1" },
+        { m: "D5 1, C5 1, B4 1", c: "G 3" },
+        { m: "A4 2, A4 1", c: "D7 3" },
+        { m: "G4 3", c: "G 3" },
+      ],
+    },
   };
 
   const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
