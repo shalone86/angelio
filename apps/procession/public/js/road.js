@@ -9,6 +9,8 @@ import { LANE_X, FRONT_Z, SPAWN_Z, ROAD_HALF, CHURCH_STOP_Z, stretchOf, isNight 
 
 const ART = typeof location !== "undefined" && /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
 
+export const CREW_IDS = ["sacristan", "hospitality", "groundskeeper", "choir", "monsignor"];
+
 export const MODELS = [
   "server-cross-walk", "server-cross-idle", "server-candle-walk", "server-candle-idle",
   "priest-mass-walk", "priest-idle", "priest-walk-fast",
@@ -17,6 +19,7 @@ export const MODELS = [
   "man-walk", "man-idle", "man-beard-walk", "man-beard-idle",
   "woman-walk", "woman-idle", "child-walk", "child-idle", "child-girl-walk", "child-girl-idle",
   "grandfather-walk", "grandfather-idle", "grandmother-walk", "grandmother-idle",
+  ...CREW_IDS.flatMap((id) => [`crew-${id}-walk`, `crew-${id}-idle`]),
   "dog-idle", "dog-walk", "cat-idle", "cat-walk",
   "goose-a", "goose-b", "goose-c", "goose-d", // his geese (Drawings → Procession!: geese); until he draws one, the sculpted goose below
 
@@ -387,7 +390,8 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
   // Blue (a blue shirt and a blue ring on the ground) and one in Red.
   const crewActors = [];
   const addCrew = (look, ringHex, info = crewInfo) => {
-    const actor = makePerson([info.voxWalk, info.voxIdle], look, 1.12, SEASON_VESTMENT, { strideScale: 2.8, maxCyclesPerSec: 2.5 });
+    const slugs = info?.id ? [`crew-${info.id}-walk`, info.voxWalk, info.voxIdle, `crew-${info.id}-idle`] : [info.voxWalk, info.voxIdle];
+    const actor = makePerson(slugs, look, 1.12, SEASON_VESTMENT, { strideScale: 2.8, maxCyclesPerSec: 2.5 });
     actor.g.rotation.y = Math.PI;
     scene.add(actor.g);
     // Subtle reach ring around advance crew
