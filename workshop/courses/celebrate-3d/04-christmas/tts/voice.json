@@ -1,6 +1,123 @@
 {
  "speaker": "helena",
  "lines": {
+  "lead": {
+   "text": "Merry Christmas! Today we celebrate the day Jesus was born. The Catechism tells us where the King of the world was born.",
+   "key": "helena|1.0|Merry Christmas! Today we celebrate the day Jesus was born. The Catechism tells us where the King of the world was born.",
+   "words": [
+    [
+     0.267,
+     0.684,
+     "Merry"
+    ],
+    [
+     0.711,
+     1.399,
+     "Christmas!"
+    ],
+    [
+     1.871,
+     2.215,
+     "Today"
+    ],
+    [
+     2.237,
+     2.397,
+     "we"
+    ],
+    [
+     2.407,
+     2.997,
+     "celebrate"
+    ],
+    [
+     3.035,
+     3.194,
+     "the"
+    ],
+    [
+     3.205,
+     3.426,
+     "day"
+    ],
+    [
+     3.44,
+     3.846,
+     "Jesus"
+    ],
+    [
+     3.872,
+     4.093,
+     "was"
+    ],
+    [
+     4.107,
+     4.39,
+     "born."
+    ],
+    [
+     4.824,
+     4.982,
+     "The"
+    ],
+    [
+     4.992,
+     5.635,
+     "Catechism"
+    ],
+    [
+     5.676,
+     5.955,
+     "tells"
+    ],
+    [
+     5.973,
+     6.131,
+     "us"
+    ],
+    [
+     6.141,
+     6.359,
+     "where"
+    ],
+    [
+     6.373,
+     6.531,
+     "the"
+    ],
+    [
+     6.541,
+     6.76,
+     "King"
+    ],
+    [
+     6.774,
+     6.932,
+     "of"
+    ],
+    [
+     6.942,
+     7.099,
+     "the"
+    ],
+    [
+     7.109,
+     7.389,
+     "world"
+    ],
+    [
+     7.407,
+     7.625,
+     "was"
+    ],
+    [
+     7.639,
+     7.918,
+     "born."
+    ]
+   ],
+   "dur": 8.03
+  },
   "quote": {
    "text": "Jesus was born in a humble stable, into a poor family. Simple shepherds were the first witnesses to this event.",
    "key": "helena|0.9|Jesus was born in a humble stable, into a poor family. Simple shepherds were the first witnesses to this event.",
@@ -444,117 +561,72 @@
    ],
    "dur": 2.47
   },
-  "gifts-quote": {
-   "text": "angels \u2014 their song; the heavens \u2014 a star; the magi \u2014 gold, frankincense, and myrrh; the shepherds \u2014 their wonder",
-   "key": "helena|0.9|angels \u2014 their song; the heavens \u2014 a star; the magi \u2014 gold, frankincense, and myrrh; the shepherds \u2014 their wonder|{\"magi\": \"May-jye\"}",
+  "gifts-lead": {
+   "text": "A Byzantine catechism tells us how all of creation welcomed baby Jesus.",
+   "key": "helena|1.0|A Byzantine catechism tells us how all of creation welcomed baby Jesus.",
    "words": [
     [
-     0.171,
-     1.352,
-     "angels"
+     0.16,
+     0.318,
+     "A"
     ],
     [
-     1.427,
-     1.647,
-     "\u2014"
+     0.328,
+     0.852,
+     "Byzantine"
     ],
     [
-     1.661,
-     2.155,
-     "their"
+     0.885,
+     1.531,
+     "catechism"
     ],
     [
-     2.186,
-     2.681,
-     "song;"
+     1.572,
+     1.852,
+     "tells"
     ],
     [
-     3.138,
-     3.225,
-     "the"
+     1.87,
+     2.028,
+     "us"
     ],
     [
-     3.23,
-     3.45,
-     "heavens"
+     2.038,
+     2.258,
+     "how"
     ],
     [
-     3.464,
-     3.517,
-     "\u2014"
+     2.272,
+     2.43,
+     "all"
     ],
     [
-     3.52,
-     3.607,
-     "a"
+     2.44,
+     2.598,
+     "of"
     ],
     [
-     3.612,
-     3.765,
-     "star;"
+     2.608,
+     3.132,
+     "creation"
     ],
     [
-     4.131,
-     4.366,
-     "the"
+     3.166,
+     3.628,
+     "welcomed"
     ],
     [
-     4.381,
-     5.067,
-     "magi"
+     3.658,
+     3.999,
+     "baby"
     ],
     [
-     5.111,
-     5.255,
-     "\u2014"
-    ],
-    [
-     5.264,
-     5.769,
-     "gold,"
-    ],
-    [
-     6.279,
-     6.938,
-     "frankincense,"
-    ],
-    [
-     7.382,
-     7.651,
-     "and"
-    ],
-    [
-     7.668,
-     7.863,
-     "myrrh;"
-    ],
-    [
-     8.33,
-     8.539,
-     "the"
-    ],
-    [
-     8.552,
-     9.083,
-     "shepherds"
-    ],
-    [
-     9.117,
-     9.246,
-     "\u2014"
-    ],
-    [
-     9.254,
-     9.543,
-     "their"
-    ],
-    [
-     9.562,
-     10.012,
-     "wonder"
+     4.021,
+     4.423,
+     "Jesus."
     ]
    ],
-   "dur": 10.15
+   "dur": 4.55
   },
   "build": {
    "text": "Everyone gave baby Jesus what they had. Let's bring their gifts! Put each one by the manger.",
@@ -886,6 +958,78 @@
     ]
    ],
    "dur": 12.07
+  },
+  "holy-eve-lead": {
+   "text": "In Byzantine families, Christmas Eve is a very special night. Their catechism explains.",
+   "key": "helena|1.0|In Byzantine families, Christmas Eve is a very special night. Their catechism explains.",
+   "words": [
+    [
+     0.332,
+     0.533,
+     "In"
+    ],
+    [
+     0.546,
+     1.213,
+     "Byzantine"
+    ],
+    [
+     1.255,
+     1.844,
+     "families,"
+    ],
+    [
+     2.221,
+     2.721,
+     "Christmas"
+    ],
+    [
+     2.753,
+     2.924,
+     "Eve"
+    ],
+    [
+     2.935,
+     3.106,
+     "is"
+    ],
+    [
+     3.117,
+     3.288,
+     "a"
+    ],
+    [
+     3.299,
+     3.602,
+     "very"
+    ],
+    [
+     3.622,
+     4.056,
+     "special"
+    ],
+    [
+     4.084,
+     4.387,
+     "night."
+    ],
+    [
+     5.046,
+     5.271,
+     "Their"
+    ],
+    [
+     5.286,
+     5.949,
+     "catechism"
+    ],
+    [
+     5.991,
+     6.592,
+     "explains."
+    ]
+   ],
+   "dur": 6.67
   },
   "home": {
    "text": "Every home becomes a Bethlehem of the family",
@@ -1722,261 +1866,117 @@
    ],
    "dur": 8.79
   },
-  "lead": {
-   "text": "Merry Christmas! Today we celebrate the day Jesus was born. The Catechism tells us where the King of the world was born.",
-   "key": "helena|1.0|Merry Christmas! Today we celebrate the day Jesus was born. The Catechism tells us where the King of the world was born.",
+  "gifts-quote": {
+   "text": "angels \u2014 their song; the heavens \u2014 a star; the magi \u2014 gold, frankincense, and myrrh; the shepherds \u2014 their wonder",
+   "key": "helena|0.9|angels \u2014 their song; the heavens \u2014 a star; the magi \u2014 gold, frankincense, and myrrh; the shepherds \u2014 their wonder",
    "words": [
     [
-     0.267,
-     0.684,
-     "Merry"
+     0.169,
+     0.175,
+     "angels"
     ],
     [
-     0.711,
-     1.399,
-     "Christmas!"
+     0.175,
+     0.176,
+     "\u2014"
     ],
     [
-     1.871,
-     2.215,
-     "Today"
+     0.176,
+     0.179,
+     "their"
     ],
     [
-     2.237,
-     2.397,
-     "we"
+     0.179,
+     0.181,
+     "song;"
     ],
     [
-     2.407,
-     2.997,
-     "celebrate"
-    ],
-    [
-     3.035,
-     3.194,
+     0.42,
+     0.741,
      "the"
     ],
     [
-     3.205,
-     3.426,
-     "day"
+     0.762,
+     1.578,
+     "heavens"
     ],
     [
-     3.44,
-     3.846,
-     "Jesus"
+     1.63,
+     1.828,
+     "\u2014"
     ],
     [
-     3.872,
-     4.093,
-     "was"
-    ],
-    [
-     4.107,
-     4.39,
-     "born."
-    ],
-    [
-     4.824,
-     4.982,
-     "The"
-    ],
-    [
-     4.992,
-     5.635,
-     "Catechism"
-    ],
-    [
-     5.676,
-     5.955,
-     "tells"
-    ],
-    [
-     5.973,
-     6.131,
-     "us"
-    ],
-    [
-     6.141,
-     6.359,
-     "where"
-    ],
-    [
-     6.373,
-     6.531,
-     "the"
-    ],
-    [
-     6.541,
-     6.76,
-     "King"
-    ],
-    [
-     6.774,
-     6.932,
-     "of"
-    ],
-    [
-     6.942,
-     7.099,
-     "the"
-    ],
-    [
-     7.109,
-     7.389,
-     "world"
-    ],
-    [
-     7.407,
-     7.625,
-     "was"
-    ],
-    [
-     7.639,
-     7.918,
-     "born."
-    ]
-   ],
-   "dur": 8.03
-  },
-  "gifts-lead": {
-   "text": "A Byzantine catechism tells us how all of creation welcomed baby Jesus.",
-   "key": "helena|1.0|A Byzantine catechism tells us how all of creation welcomed baby Jesus.",
-   "words": [
-    [
-     0.16,
-     0.318,
-     "A"
-    ],
-    [
-     0.328,
-     0.852,
-     "Byzantine"
-    ],
-    [
-     0.885,
-     1.531,
-     "catechism"
-    ],
-    [
-     1.572,
-     1.852,
-     "tells"
-    ],
-    [
-     1.87,
-     2.028,
-     "us"
-    ],
-    [
-     2.038,
-     2.258,
-     "how"
-    ],
-    [
-     2.272,
-     2.43,
-     "all"
-    ],
-    [
-     2.44,
-     2.598,
-     "of"
-    ],
-    [
-     2.608,
-     3.132,
-     "creation"
-    ],
-    [
-     3.166,
-     3.628,
-     "welcomed"
-    ],
-    [
-     3.658,
-     3.999,
-     "baby"
-    ],
-    [
-     4.021,
-     4.423,
-     "Jesus."
-    ]
-   ],
-   "dur": 4.55
-  },
-  "holy-eve-lead": {
-   "text": "In Byzantine families, Christmas Eve is a very special night. Their catechism explains.",
-   "key": "helena|1.0|In Byzantine families, Christmas Eve is a very special night. Their catechism explains.",
-   "words": [
-    [
-     0.332,
-     0.533,
-     "In"
-    ],
-    [
-     0.546,
-     1.213,
-     "Byzantine"
-    ],
-    [
-     1.255,
-     1.844,
-     "families,"
-    ],
-    [
-     2.221,
-     2.721,
-     "Christmas"
-    ],
-    [
-     2.753,
-     2.924,
-     "Eve"
-    ],
-    [
-     2.935,
-     3.106,
-     "is"
-    ],
-    [
-     3.117,
-     3.288,
+     1.84,
+     2.162,
      "a"
     ],
     [
-     3.299,
-     3.602,
-     "very"
+     2.182,
+     2.751,
+     "star;"
     ],
     [
-     3.622,
-     4.056,
-     "special"
+     3.092,
+     3.174,
+     "the"
     ],
     [
-     4.084,
-     4.387,
-     "night."
+     3.179,
+     3.418,
+     "magi"
     ],
     [
-     5.046,
-     5.271,
-     "Their"
+     3.433,
+     3.483,
+     "\u2014"
     ],
     [
-     5.286,
-     5.949,
-     "catechism"
+     3.486,
+     3.662,
+     "gold,"
     ],
     [
-     5.991,
-     6.592,
-     "explains."
+     4.187,
+     6.433,
+     "frankincense,"
+    ],
+    [
+     7.134,
+     7.491,
+     "and"
+    ],
+    [
+     7.514,
+     7.772,
+     "myrrh;"
+    ],
+    [
+     8.292,
+     8.365,
+     "the"
+    ],
+    [
+     8.37,
+     8.557,
+     "shepherds"
+    ],
+    [
+     8.569,
+     8.614,
+     "\u2014"
+    ],
+    [
+     8.617,
+     8.719,
+     "their"
+    ],
+    [
+     8.726,
+     8.885,
+     "wonder"
     ]
    ],
-   "dur": 6.67
+   "dur": 9.03
   }
  }
 }

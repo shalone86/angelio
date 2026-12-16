@@ -52,7 +52,12 @@ function stop() { if (out) { out.disconnect(); out = null; } clearInterval(timer
 async function play() {
   ctx ??= new AudioContext(); await ctx.resume(); stop();
   $("play").textContent = "Loading…";
-  const bufs = await Promise.all(D.lines.map(async (l) => ctx.decodeAudioData(await (await fetch(l.audio)).arrayBuffer())));
+  // (no fetch of a data: address: the artifact page doesn't allow it, so the clips are unpacked here)
+  const raw = (u) => { const b = atob(u.slice(u.indexOf(",") + 1)), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; };
+  const decode = (buf) => new Promise((ok, no) => ctx.decodeAudioData(buf, ok, no));   // (the callback form: older Safari)
+  let bufs;
+  try { bufs = await Promise.all(D.lines.map((l) => decode(raw(l.audio)))); }
+  catch (e) { $("play").textContent = "▶ Play"; $("line").textContent = "Couldn't open the voice here: " + (e?.message || e); return; }
   out = ctx.createGain(); out.connect(ctx.destination);
   const voice = ctx.createGain(); voice.gain.value = 0.95; voice.connect(out);
   const t0 = ctx.currentTime + 0.2, spans = [], starts = [];

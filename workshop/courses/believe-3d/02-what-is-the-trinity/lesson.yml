@@ -13,7 +13,6 @@ kits: [believe]
 kicker: What We Believe · Lesson 2
 voice:                        # Cloudflare's Aura-2 voice, as on the website (his pick, Dec 16: Apollo for men, Helena for women)
   speaker: apollo
-  respell: { Catechism: Katakism }   # what the voice is sent, so it says KAT-uh-kism (the words on screen don't change)
 
 stage:
   set: classroom

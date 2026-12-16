@@ -17,8 +17,8 @@ on the tetrapod. Incense smoke from his censer voxel (#ccffff, ported from Candl
    lesson3d.html must load js/lesson3d/music.js (lesson3d-sync + sw.js ASSETS). Then: play it in three/player.js under the voice (and in the video export).
 1b. Voices (his pick, Dec 16): Cloudflare Aura-2 for every 3D lesson, `apollo` for men, `helena` for women (three/voice.py
    speaker without "_" = Aura, fetched from angelio.org/watch/api/tts; `respell:` fixes words: Catechism → Katakism, checked
-   with Whisper). Done: believe-3d 01 and 02, Christmas (helena; magi sent as May-jye; Whisper can't hear "ch",
-   so his ear decides Catechism/Katakism on the volume page). Still Kokoro: celebrate-3d 01–03, 05–07 (switch each; its say_as words need a
+   with Whisper). Done: believe-3d 01 and 02, Christmas (helena; Whisper can't hear "ch",
+   he listened: plain "Catechism" and "magi" are right in both Apollo and Helena, so no respell). Still Kokoro: celebrate-3d 01–03, 05–07 (switch each; its say_as words need a
    `respell` that Aura says right: Gaudete, magi, Theophany, Victorinus). The voice is baked into the lesson file (works
    offline); the live Trinity and Who Is God change only when re-sent (ask him).
 1c. His notes on the LIVE "What Is the Trinity?" (Dec 16), for when we come back to it after music (some may already be
