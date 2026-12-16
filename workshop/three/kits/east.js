@@ -2,9 +2,11 @@
 // after core.js. Code-made scenery (his rule allows that); the people are his own characters (`figure:`).
 //   byzantine-church: inside a Byzantine church: the iconostasis with its royal doors, a candle stand, a hanging
 //   chandelier (horos), warm gold light. Part church.candles: the candle stand fills with lit candles.
+//   PROPS.tetrapod: the little table before the icon screen, with the feast's icon (the lesson's `image:`) and two
+//   candles. On his Drawings checklist as lesson-tetrapod; his upload (voxels/lesson-tetrapod.vox) wins.
 (function (root) {
   "use strict";
-  const { SETS, Vox } = root.LessonCore;
+  const { SETS, PROPS, Vox } = root.LessonCore;
   const hash = (x, y, z) => (((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 3, 83492791)) >>> 0) % 1000) / 1000;
   const boxer = (THREE, scene) => (w, h, d, color, x, y, z, o = {}) => {
     const { cast, ...mo } = o;
@@ -71,6 +73,13 @@
         "kid-pray": { pos: [0.75, 0, 0.1], face: 2.7 },
         "mom-pray": { pos: [-1.2, 0, 0.3], face: -2.7 },
         "dad-pray": { pos: [1.5, 0, 0.6], face: 2.6 },
+        // the Divine Liturgy: the tetrapod in the middle, two servers with candles by the priest, and more of the parish
+        // standing in rows facing the icon screen (an aisle down the middle)
+        tetrapod: { pos: [0, 0, -1.3] },
+        "server-l": { pos: [-1.3, 0, -1.95], face: 0.15 }, "server-r": { pos: [0.7, 0, -1.95], face: -0.15 },
+        "pray-a": { pos: [-2.35, 0, 0.2], face: 3.1 }, "pray-b": { pos: [-1.6, 0, 1.55], face: 3.0 },
+        "pray-c": { pos: [-0.45, 0, 1.3], face: 3.1 }, "pray-d": { pos: [0.65, 0, 1.25], face: -3.1 },
+        "pray-e": { pos: [1.6, 0, 1.6], face: -3.0 }, "pray-f": { pos: [-2.3, 0, 0.6], face: 2.9 },
         // Theophany: the water blessing before the icon screen
         "blessing-table": { pos: [-0.95, 0, -1.2] }, "blessing-top": { pos: [-0.95, 0.726, -1.2], face: 0.3 },
         "priest-blessing": { pos: [-1.05, 0, -1.75], face: 0.2 },
@@ -79,6 +88,7 @@
       solidNames: ["the candle stand", "the icon screen"],
       shots: {
         wide: { pos: [0.4, 1.7, 4.4], look: [0, 1.4, -2.6] },
+        liturgy: { pos: [0.3, 3.5, 5.2], look: [-0.05, 0.9, -1.3] },        // from up high at the back, over the people's heads
         icons: { pos: [0.2, 1.5, 0.9], look: [0, 1.6, -2.9] },
         stand: { pos: [0.6, 1.3, -0.4], look: [1.6, 0.95, -2.0] },
         blessing: { pos: [-0.5, 1.6, -0.1], look: [-0.98, 0.9, -1.35] },
@@ -92,4 +102,49 @@
       },
     };
   };
+
+  // The tetrapod: a small four-legged table in the middle of the church, covered with a red cloth, with the icon of the
+  // day's feast on a slanted stand and a candle at each front corner. Voxels are 0.04 (his can be any size: they are
+  // fitted to 1.1 m high, the top of the stand). spec.cells (his own drawing, from three.mjs) takes the place of these voxels.
+  const tetrapodVox = () => {
+    const t = new Vox(), wood = (x, y, z) => (hash(x, y, z) < 0.5 ? "#5a3820" : "#6a4428");
+    const cloth = (x, y, z) => (hash(x, y, z) < 0.5 ? "#9a1c28" : "#8a1822"), gold = "#d8a840";
+    for (const [x, z] of [[-5, -5], [5, -5], [-5, 5], [5, 5]]) t.box(x, 0, z, x, 16, z, wood);
+    t.box(-6, 17, -6, 6, 22, 6, cloth);                                   // the cloth over the top, hanging down
+    for (let i = -6; i <= 6; i++) { t.set(i, 17, -6, gold); t.set(i, 17, 6, gold); t.set(-6, 17, i, gold); t.set(6, 17, i, gold); }  // gold hem
+    t.box(-1, 18, 6, 1, 20, 6, gold); t.set(0, 21, 6, gold); t.set(0, 19, 6, "#9a1c28");                       // a gold cross on the front
+    t.box(-4, 23, -3, 4, 23, 2, wood);                                    // the icon stand's foot
+    for (const x of [-5, 5]) { t.box(x, 23, 3, x, 23, 4, gold); t.box(x, 24, 4, x, 27, 4, "#f2e2b0"); }   // two beeswax candles
+    return t;
+  };
+  PROPS.tetrapod = function (THREE, { makeCanvas, spec, glow }) {
+    const V = 0.04, group = new THREE.Group();
+    const own = spec.cells?.length ? spec.cells : null;
+    let base = 23 * V + 0.04;                                           // where the icon stands: on the stand's foot
+    if (own) {                                                           // his drawing: his voxels, fitted to 1.1 m high,
+      const v = new Vox(), lo = Math.min(...own.map((c) => c[1])), top = Math.max(...own.map((c) => c[1])) - lo + 1, k = 1.1 / top;
+      own.forEach(([x, y, z, c]) => v.set(x - 0.5, y - lo, z - 0.5, c));
+      group.add(v.mesh(THREE, k));
+      const mid = own.filter(([x, , z]) => Math.abs(x) <= 1.5 && Math.abs(z) <= 1.5);   // the icon goes on its top, in the middle
+      base = ((mid.length ? Math.max(...mid.map((c) => c[1])) : top - 1) - lo + 1) * k;
+    } else {
+      group.add(tetrapodVox().mesh(THREE, V, { mat: { emissive: new THREE.Color("#1a0806") } }));
+      for (const x of [-5, 5]) {                                          // the two candle flames
+        const f = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.05, 0.025), new THREE.MeshBasicMaterial({ color: "#ffc860" }));
+        f.position.set((x + 0.5) * V, 28 * V + 0.025, 4.5 * V); group.add(f);
+        const g = glow("#ffcf7a", 0.25); g.position.copy(f.position); group.add(g);
+      }
+    }
+    // the feast's icon on a stand leaning back, a real picture in a gold frame (also on his own drawing)
+    const w = 0.3, h = 0.38, stand = new THREE.Group(); stand.position.set(0.02, base + h / 2 * Math.cos(0.3), 0); stand.rotation.x = -0.3; group.add(stand);
+    const goldM = new THREE.MeshLambertMaterial({ color: "#d8a840", emissive: new THREE.Color("#3a2808") });
+    const back = new THREE.Mesh(new THREE.BoxGeometry(w + 0.05, h + 0.05, 0.03), goldM); back.castShadow = true; stand.add(back);
+    const cv = makeCanvas(300, Math.round(300 * h / w)), tex = new THREE.CanvasTexture(cv); tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
+    const surf = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: tex, emissive: new THREE.Color("#555555"), emissiveMap: tex }));
+    surf.position.z = 0.017; stand.add(surf);
+    const l = new THREE.PointLight("#ffc27a", 0.5, 2.2, 1.6); l.position.set(0, 1.25, 0.3); group.add(l);
+    let last;
+    return { group, picture(img, name) { if (img === last) return; last = img; root.LessonCore.drawPicture(cv.getContext("2d"), cv.width, cv.height, img, name); tex.needsUpdate = true; }, hits: { picture: surf } };
+  };
+  PROPS.tetrapod.vox = tetrapodVox;                                       // for tools/lesson3d-props.mjs (the .vox on his checklist)
 })(typeof window !== "undefined" ? window : globalThis);

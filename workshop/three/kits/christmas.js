@@ -80,6 +80,10 @@
     };
     shell(solid, -33, 31, 0, 28, -37, 10, rockC, rock);
     const rockM = rock.mesh(THREE, V); rockM.scale.setScalar(1.2); scene.add(rockM);          // a roomier cave
+    // the rock's footprint up to head height, for the bump check: the edge columns only (inside is rock too, or hollow)
+    const rockFoot = [], R = V * 1.2, low = (x, z) => { for (let y = 0; y < 12; y++) if (solid(x, y, z)) return true; return false; };
+    for (let x = -33; x <= 31; x++) for (let z = -37; z <= 10; z++)
+      if (low(x, z) && (!low(x + 1, z) || !low(x - 1, z) || !low(x, z + 1) || !low(x, z - 1))) rockFoot.push([x * R, z * R, R, R, 1.4]);
     // a few boulders by the mouth
     for (const [x, z, s] of [[-2.35, 0.6, 0.28], [2.15, 0.7, 0.22], [-2.8, -0.15, 0.2], [2.65, 0.15, 0.3]]) {
       const b = new Vox(), n = Math.round(s / 0.05);
@@ -172,14 +176,14 @@
         donkey: { pos: [0.6, 0, -1.85], face: -2.08 },
         mary: { pos: [-0.6, 0, -0.95], face: 1.5 },
         joseph: { pos: [0.9, 0, -1.25], face: -1.2 },
-        shepherd: { pos: [3.45, 0, -0.3], face: 0.35 },
+        shepherd: { pos: [3.75, 0, 0.25], face: 0.35 },          // out in the field, clear of the cave rock
         "shepherd-path": { pos: [2.9, 0, 1.35], face: -2.0 },          // around the fire and the front of the rock, not through them
-        "shepherd-visit": { pos: [1.85, 0, 0.95], face: -2.3 },
+        "shepherd-visit": { pos: [1.65, 0, 1.25], face: -2.4 },
         angel: { pos: [4.6, 0, -2.6], face: -0.55 },
         glory: { pos: [4.6, 0, -2.75] },
         wiseman: { pos: [-2.3, 0, 1.4], face: 2.4 },
-        "wiseman-visit": { pos: [-1.75, 0, 0.3], face: 2.2 },
-        fire: { pos: [3.9, 0, 0.6] },
+        "wiseman-visit": { pos: [-1.6, 0, 0.85], face: 2.5 },
+        fire: { pos: [4.15, 0, 1.2] },
         flock: { pos: [4.2, 0, -0.5], face: -0.4 },
         kid: { pos: [2.0, 0, 2.45], face: -2.6 },
         board: { pos: [4.3, 0, 1.2], face: -0.75 },
@@ -195,9 +199,8 @@
         "magi-1": { pos: [-3.4, 0, 2.0], face: 2.4 }, "magi-2": { pos: [-3.0, 0, 2.7], face: 2.4 }, "magi-3": { pos: [-2.5, 0, 3.3], face: 2.4 },
         "magi-1-visit": { pos: [-0.75, 0, -0.55], face: 1.75 }, "magi-2-visit": { pos: [-1.3, 0, 0.0], face: 2.0 }, "magi-3-visit": { pos: [-1.65, 0, 0.6], face: 2.2 },
       },
-      // the cave's two rock walls, for the bump check (the rock is a mound: inside it is hollow, open at the front)
-      solids: [[2.45, -0.8, 0.6, 2.4, 2], [-2.69, -0.8, 0.6, 2.4, 2]],
-      solidNames: ["the cave's right wall", "the cave's left wall"],
+      solids: rockFoot,
+      solidNames: rockFoot.map(() => "the cave rock"),
       shots: {
         wide: { pos: [1.2, 2.6, 8.0], look: [0.7, 1.15, -0.9] },
         cave: { pos: [0.1, 1.7, 5.1], look: [0.0, 1.0, -0.9] },
@@ -375,17 +378,20 @@
       m.position.set(x, y, z); m.castShadow = cast ?? true; m.receiveShadow = true; scene.add(m); return m;
     };
     for (let i = 0; i < 18; i++) box(0.3, 0.04, 5, ["#a8743f", "#b07c46", "#9a6a38"][i % 3], -2.6 + i * 0.31, -0.02, 0, { cast: false });
-    box(5.6, 3, 0.12, "#e8cfa0", 0, 1.5, -2.2); box(0.12, 3, 4.6, "#dcc294", -2.75, 1.5, 0);
+    // the back wall, with an opening for the window (x 0.825 to 1.775, y 1.225 to 2.175)
+    const wall = "#e8cfa0";
+    box(3.625, 3, 0.12, wall, -0.9875, 1.5, -2.2); box(1.025, 3, 0.12, wall, 2.2875, 1.5, -2.2);
+    box(0.95, 1.225, 0.12, wall, 1.3, 0.6125, -2.2); box(0.95, 0.825, 0.12, wall, 1.3, 2.5875, -2.2);
+    box(0.12, 3, 4.6, "#dcc294", -2.75, 1.5, 0);
     box(5.6, 0.12, 0.14, "#8a5a32", 0, 0.12, -2.13, { cast: false });
-    // the window: night sky and the first star
-    box(0.95, 0.95, 0.04, "#141c46", 1.3, 1.7, -2.13, { cast: false, emissive: new THREE.Color("#0c1234") });
+    // the window: the same world outside as every room's (core outside(): hills, trees, night sky), and the first star
+    root.LessonCore.outside(THREE, scene, { x: 1.3, z: -2.3, day: 0 });
     box(1.05, 0.06, 0.1, "#ffffff", 1.3, 1.2, -2.1); box(1.05, 0.06, 0.1, "#ffffff", 1.3, 2.2, -2.1);
     box(0.06, 1.0, 0.1, "#ffffff", 0.8, 1.7, -2.1); box(0.06, 1.0, 0.1, "#ffffff", 1.8, 1.7, -2.1); box(0.04, 0.95, 0.08, "#ffffff", 1.3, 1.7, -2.1);
-    const star = box(0.1, 0.1, 0.02, "#fff6c8", 1.5, 1.95, -2.1, { cast: false, emissive: new THREE.Color("#fff0a0") });
-    const starGlow = glowPlane(THREE, "#fff0b0", 0.6); starGlow.position.set(1.5, 1.95, -2.08); starGlow.userData.billboard = false; scene.add(starGlow);
-    // an icon shelf with a red lamp, and an embroidered towel over the icon
-    box(0.5, 0.62, 0.04, "#c9a24a", -1.2, 1.9, -2.13, { cast: false }); box(0.42, 0.54, 0.02, "#7a3020", -1.2, 1.9, -2.11, { cast: false });
-    box(0.3, 0.36, 0.01, "#e8b878", -1.2, 1.92, -2.1, { cast: false });
+    const star = box(0.1, 0.1, 0.02, "#fff6c8", 1.5, 1.95, -2.4, { cast: false, emissive: new THREE.Color("#fff0a0") });
+    const starGlow = glowPlane(THREE, "#fff0b0", 0.6); starGlow.position.set(1.5, 1.95, -2.38); starGlow.userData.billboard = false; scene.add(starGlow);
+    // an icon shelf with a red lamp, and an embroidered towel over the icon (the icon itself: a picture-frame prop on
+    // the `icon` mark, with the lesson's real icon)
     box(0.8, 0.05, 0.22, "#7a4b28", -1.2, 1.5, -2.05); box(0.08, 0.1, 0.08, "#c0262d", -1.2, 1.58, -2.0, { emissive: new THREE.Color("#801010") });
     const lampGlow = glowPlane(THREE, "#ff8a6a", 0.3); lampGlow.position.set(-1.2, 1.66, -1.95); scene.add(lampGlow);
     for (const x of [-1.62, -0.78]) { box(0.06, 0.7, 0.02, "#f4efe2", x, 1.75, -2.1, { cast: false }); box(0.06, 0.04, 0.025, "#c0262d", x, 1.5, -2.1, { cast: false }); }
@@ -398,6 +404,7 @@
     return {
       marks: {
         table: { pos: [0, 0, -0.75] },
+        icon: { pos: [-1.2, 1.92, -2.13] },
         dad: { pos: [-0.5, 0, -1.8], face: 0.25 },
         mom: { pos: [0.5, 0, -1.8], face: -0.25 },
         kid: { pos: [-1.05, 0, -0.75], face: 1.25 },     // at the ends of the table, not in front of Mom and Dad (his note)

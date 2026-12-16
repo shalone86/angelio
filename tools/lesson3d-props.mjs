@@ -1,0 +1,31 @@
+// The 3D lessons' code-made props as MagicaVoxel files, for his Drawings checklist (group "3D lessons: props"):
+// each prop whose kit has a `.vox()` builder (PROPS.tetrapod.vox in workshop/three/kits/east.js) is written to
+// hub/public/studio/lesson3d/<checklist slug>.vox. His upload with that slug (voxels/<slug>.vox) is used instead.
+// Run: node tools/lesson3d-props.mjs
+import fs from "node:fs";
+import path from "node:path";
+import vm from "node:vm";
+import { writeVox } from "../hub/public/js/voxwrite.js";
+
+const root = path.join(import.meta.dirname, "..");
+export const LESSON3D_PROPS = { tetrapod: { slug: "lesson-tetrapod", file: "east.js" } };
+
+const ctx = { console };
+ctx.globalThis = ctx;
+vm.createContext(ctx);
+for (const f of ["core.js", ...new Set(Object.values(LESSON3D_PROPS).map((p) => `kits/${p.file}`))])
+  vm.runInContext(fs.readFileSync(path.join(root, "workshop", "three", f), "utf8"), ctx, { filename: f });
+
+const out = path.join(root, "hub", "public", "studio", "lesson3d");
+fs.mkdirSync(out, { recursive: true });
+for (const [kit, { slug }] of Object.entries(LESSON3D_PROPS)) {
+  const v = ctx.LessonCore.PROPS[kit].vox();
+  const cells = [...v.m.values()];
+  const min = [0, 1, 2].map((k) => Math.min(...cells.map((c) => c[k])));
+  // three.js (x right, y up, z toward you) → MagicaVoxel (x right, y away from you, z up)
+  const depth = Math.max(...cells.map((c) => c[2])) - min[2];
+  const vox = cells.map(([x, y, z, c]) => [x - min[0], depth - (z - min[2]), y - min[1], c]);
+  const size = [0, 1, 2].map((k) => Math.max(...vox.map((c) => c[k])) + 1);
+  fs.writeFileSync(path.join(out, `${slug}.vox`), writeVox(size, vox));
+  console.log(`${slug}.vox  ${size.join(" × ")}, ${vox.length} voxels`);
+}

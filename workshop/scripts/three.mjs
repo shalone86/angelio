@@ -180,6 +180,13 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
     }
     if (Object.keys(poseCells).length) c.poseCells = poseCells;
   }
+  // a code-made prop he has drawn himself (his Drawings checklist, "3D lessons: props"; tools/lesson3d-props.mjs): his voxels
+  const OWN_PROPS = { tetrapod: 'lesson-tetrapod' };
+  for (const p of [...Object.values(L.stage?.props ?? {}), ...Object.values(L.stage?.away ?? {}).flatMap((a) => Object.values(a?.props ?? {}))]) {
+    const slug = OWN_PROPS[p?.kit];
+    const cells = slug ? (deps.figure ?? figureCells)(slug, null) : null;
+    if (cells?.length) p.cells = Array.isArray(cells[0]?.[0]) ? cells[0] : cells;
+  }
   // A section with no voice ("hold:" only) keeps its cues at 0 or numbers; nothing to fix there.
   for (const im of Object.values(L.images ?? {})) {
     const url = im?.file ? deps.fileUrl(im.file) : null;

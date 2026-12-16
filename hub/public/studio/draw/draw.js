@@ -50,6 +50,11 @@ function gamePieces(it) {
       note: TOWERS[kind] ? `The game builds this tower to fit each screen; this one is ${m.size.join(" × ")}, as on a phone, with three bells' arches. No people or bells in it.`
         : `The game makes this ${m.size.join(" × ")} prop until you upload yours.` }];
   }
+  if (what === "lesson3d" && kind) { // a 3D lesson's code-made prop (tools/lesson3d-props.mjs): the lesson uses his upload instead
+    return [{ make: async () => { const r = await fetch(`/studio/lesson3d/${kind}.vox`); if (!r.ok) throw new Error("it isn't there"); return new Uint8Array(await r.arrayBuffer()); },
+      file: `${it.slug}.vox`, label: "Download the lesson's version (.vox)",
+      note: "The 3D lessons build this from code until you upload yours. No people in it." }];
+  }
   if (what === "variation" && kind) { // a variation of his own characters (tools/char-variation.py, docs/character-rules.md)
     return [{ make: async () => { const r = await fetch(`/studio/variations/${kind}.vox`); if (!r.ok) throw new Error("it isn't there"); return new Uint8Array(await r.arrayBuffer()); },
       file: `${it.slug}.vox`, label: "Download my variation (.vox)",

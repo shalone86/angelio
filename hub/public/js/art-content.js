@@ -508,6 +508,13 @@ export const CHECKLISTS = [
     ],
   },
   {
+    id: "lesson3d-props", title: "3D lessons: props", game: "Watch & Sing 3D lessons",
+    note: "Props the 3D lessons build from code. Download one, change anything in MagicaVoxel, then upload it here with the same name: the lessons use yours.",
+    items: [
+      { slug: "lesson-tetrapod", label: "Tetrapod (the little table before the icon screen)", size: [16, 32], download: "lesson3d:lesson-tetrapod", note: "A red cloth with a gold hem and cross, a stand for the feast's icon (the lesson puts the real icon on it), and two candles. Leave the icon off: the lesson adds it." },
+    ],
+  },
+  {
     id: "character-variations", title: "Characters: variations (to approve)", game: "None yet",
     note: "Made from your own characters by your rules (docs/character-rules.md). None is in a game until you say so (the nun, monk, bishop and Pope are also offered on the game lists that want them). Download one, change anything, and upload it: once uploaded, it's yours.",
     items: [

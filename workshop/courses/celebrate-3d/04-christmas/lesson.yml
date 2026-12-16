@@ -59,6 +59,7 @@ stage:
         sis-eve: { body: child-girl, figure: child-girl-idle, mark: sis, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0b632", shoes: "#3a2a20" } }
       props:
         table: { kit: holy-eve-table, mark: table }
+        icon:  { kit: picture-frame, mark: icon, image: nativity, w: 0.42, h: 0.54 }   # a real icon in the icon corner (his note)
     church:
       set: byzantine-church
       cast:
@@ -66,6 +67,16 @@ stage:
         kid-ch: { body: child, figure: child-idle, mark: kid-pray, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#2f8a4a", shoes: "#3a2a20" } }
         mom-ch: { body: woman, figure: woman-idle, mark: mom-pray, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a2a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
         dad-ch: { body: man-beard, figure: man-beard-idle, mark: dad-pray, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+        # the Divine Liturgy (his note): servers with candles, and more of the parish
+        server-l: { body: east-server, figure: east-server-light, mark: server-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
+        server-r: { body: east-server, figure: east-server-light, mark: server-r, look: { hair: "#c08a4a", eyes: "#2a1a10", skin: "#e8b890" } }
+        gma-ch:   { body: grandmother, figure: grandmother-idle, mark: pray-a, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
+        gpa-ch:   { body: grandfather, figure: grandfather-idle, mark: pray-d, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
+        man-ch:   { body: man, figure: man-idle, mark: pray-e, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#4a4a5a", belt: "#2a2020", shoes: "#2a2020" } }
+        woman-ch: { body: woman, figure: woman-idle, mark: pray-b, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
+        girl-ch:  { body: child-girl, figure: child-girl-idle, mark: pray-c, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#c04a7a", shoes: "#2a2020" } }
+      props:
+        tetrapod: { kit: tetrapod, mark: tetrapod, image: nativity }   # the feast's icon on the tetrapod
 
 sections:
   - id: title
@@ -95,8 +106,8 @@ sections:
     cues:
       - { at: 0, camera: nativity }
       - { at: where animals lived, camera: animals }
-      - { at: shepherds from the fields, camera: angel, show: [angel, glory], light: sky.glory }
-      - { at: That shows us, camera: wide, shepherd: { walk: shepherd-path } }
+      - { at: shepherds from the fields, camera: wide, show: [angel, glory], light: sky.glory }
+      - { at: That shows us, shepherd: { walk: shepherd-path } }
       - { at: and the poor, shepherd: { walk: shepherd-visit } }
       - { at: came for everyone, shepherd: kneel }
 
@@ -176,8 +187,7 @@ sections:
       - { at: straw goes under, camera: table-straw }
       - { at: a candle shines, camera: window }
       - { at: the family shares, camera: wide }
-      - { at: Then everyone goes, go: church, camera: wide, light: church.candles }
-      - { at: celebrate, camera: icons }
+      - { at: Then everyone goes, go: church, camera: liturgy, light: church.candles }   # one still shot (his note)
 
   # tap: touch the thing in the scene
   - id: light-candle

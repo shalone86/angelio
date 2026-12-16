@@ -249,20 +249,22 @@
     const qc = st.card && (st.card.kind ? st.card : st.card.was), qs = (qc && TL.sections.find((s) => s.quote && s.id === qc.from)) || TL.sections.find((s) => s.quote);
     if (kq > 0 && qs) {
       c.globalAlpha = kq;
-      c.font = `700 30px ${FONT_T}`;
       const words = qs.words.map((w) => w[2]);
       words[0] = "“…" + words[0]; words[words.length - 1] += "”";
+      // a long quote gets smaller words, so the card stays about three lines tall and leaves the scene in view (his note)
       const pw = Math.min(W * 0.46, 560), px = W - pw - 36, py = 34 + (1 - kq) * 12;
-      const { lines, sp } = wrap(c, words, pw - 64), lh = 40, ph = 62 + lines.length * lh + 46;
+      let fs = 30, lines, sp;
+      for (fs of [30, 26, 23, 21]) { c.font = `700 ${fs}px ${FONT_T}`; ({ lines, sp } = wrap(c, words, pw - 64)); if (lines.length <= 3) break; }
+      const lh = Math.round(fs * 1.33), ph = 62 + lines.length * lh + 46 - (30 - fs);
       c.fillStyle = "rgba(255,246,228,0.95)"; rr(c, px, py, pw, ph, 20); c.fill();
       c.fillStyle = "#e58fb5"; c.fillRect(px, py + 22, 6, ph - 44);
       lines.forEach((line, li) => {
-        let x = px + 32; const y = py + 64 + li * lh;
+        let x = px + 32; const y = py + 64 - (30 - fs) + li * lh;
         for (const { word, i, ww } of line) {
           const said = t >= qs.words[i][0] - 0.05, hl = qs.hl && qs.hl.has(i);
           c.globalAlpha = kq * (said ? 1 : 0.32);
           c.fillStyle = hl ? VIOLET : INK;
-          c.font = `${hl ? 900 : 700} 30px ${FONT_T}`;
+          c.font = `${hl ? 900 : 700} ${fs}px ${FONT_T}`;
           c.fillText(word, x, y);
           if (hl && said) c.fillRect(x, y + 6, ww + (line[line.length - 1].i === i ? 0 : sp), 3);
           x += ww + sp;
