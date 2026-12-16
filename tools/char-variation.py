@@ -603,13 +603,27 @@ def with_beard(frames):
     return out
 
 
+def old_man_poses():
+    """His man's 12 poses (man-poses) with the grandfather head, the same swap as old-man-idle: the old man of the
+    lessons can reach, hold and kneel. Only the head's columns (x 1-5) are swapped, so a raised arm stays."""
+    h, k, p, man = read("man-poses")
+    _, _, _, gp = read("grandfather-idle")
+    head = [(x, y, z, c) for x, y, z, c in gp[0] if z >= 4 and y >= 2 and c != INSIDE]
+    out = []
+    for f in man:
+        dz = 7 - max(z for _, _, z, _ in f)
+        body = [v for v in f if (v[2] < 4 - dz or v[1] < 2 or not 1 <= v[0] <= 5) and v[3] != INSIDE]
+        out.append(body + [(x, y, z - dz, c) for x, y, z, c in head])
+    return h, k, p, out
+
+
 def man_beard_poses():
     """His man's 12 poses (man-poses) with his bearded man's beard: the dad of the lessons and the diorama."""
     h, k, p, f = read("man-poses")
     return h, k, p, with_beard(f)
 
 
-MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses,
+MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old-man-poses": old_man_poses,
           **{k: (lambda v=v: nun(*v)) for k, v in NUNS.items()},
           **{k: (lambda v=v: monk(*v)) for k, v in MONKS.items()},
           "monk-orthodox-skufia-idle": lambda: with_hat(lambda: monk(*MONKS["monk-orthodox-idle"]), "skufia"),

@@ -565,6 +565,7 @@ export const CHECKLISTS = [
       { slug: "magi-young-kneel", label: "Magi: young, praying", size: [16, 24], download: "variation:magi-young-kneel" },
       { slug: "augustine-idle", label: "Early bishop (Saint Augustine): no mitre yet, halo", size: [16, 24], download: "variation:augustine-idle" },
       { slug: "east-priest-sprinkle", label: "Eastern priest sprinkling holy water", size: [16, 24], download: "variation:east-priest-sprinkle" },
+      { slug: "old-man-poses", label: "Old man: all 12 poses (your man poses + the old-man-idle head)", size: [8, 8], download: "variation:old-man-poses" },
     ],
   },
   {

@@ -141,9 +141,8 @@ sections:
       - { source: legacy, cite: "Legacy Icons", text: "red for the Nativity Fast, and one blue candle for the Entry of the Theotokos", checked: "web reader, Dec 7", custom: true }
       - { source: obregon, cite: "Fr Ernesto Obregon", text: "There should be space enough for seven candles (one for each week of Advent).", checked: "web reader, Dec 7", custom: true }
     cues:
-      - { at: 0, camera: wreath }
+      - { at: 0, camera: wide }
       - { at: Christmas Eve, show: star }
-      - { at: four Sundays, camera: wide }
       - { at: Some families, camera: wreath, kid: { walk: table-front } }
 
   # 2. build: one candle for each week
@@ -210,7 +209,9 @@ sections:
       - { at: pray more, camera: icon, kid: kneel }
       - { at: simpler food, go: supper, camera: wide }
       - { at: give to people, go: street, camera: wide, kid-out: hold-one, holds: { bread: kid-out } }
+      - { at: in need, man: reach }
       - { at: The Catechism, camera: close, light: give.bread, holds: { bread: none }, kid-out: reach, man: reach }
+      - { at: Almsgiving means, kid-out: stand, man: hold-one, holds: { bread: man } }
 
   # 4. teach: the child is the teacher
   - id: teach

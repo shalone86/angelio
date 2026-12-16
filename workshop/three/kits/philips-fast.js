@@ -111,7 +111,7 @@
     scene.add(new THREE.HemisphereLight("#b8c8f0", "#4a4a60", 0.55));
     const moon = new THREE.DirectionalLight("#c8d4ff", 0.35); moon.position.set(-3, 6, 4); moon.castShadow = true; scene.add(moon);
     let give = 0;
-    const from = [-0.68, 0.2, -0.08], to = [0.08, 0.34, -0.6];  // from the kid's hand (his hold-one voxel) to the man's hands
+    const from = [-0.68, 0.2, -0.08], to = [-0.18, 0.43, -0.86];  // from the kid's hand (his hold-one voxel) to the man's reaching hand
     return {
       marks: {
         man: { pos: [0.35, 0, -0.85], face: -0.85 },     // standing up from the bench to meet them
