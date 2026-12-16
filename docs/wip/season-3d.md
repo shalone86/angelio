@@ -4,7 +4,11 @@
 **Next step:** shared fixes done (45a9bc4); Advent approved (Dec 15). New poses approved by him (Dec 15)
 (f7d28de: Mary, Joseph, shepherd, Magi walk/kneel; Isaiah's scroll; early bishop `augustine-idle`; `east-priest-sprinkle`).
 Now ONE lesson at a time, shown to him before the next. Approved: Advent, Philip's Fast (Dec 16), Jesse Tree (priest cap fixed
-by recolor). Next: Christmas, Epiphany, Theophany, Birthday.
+by recolor), Christmas (Dec 16, all but music). Next: music (see below), then Epiphany, Theophany, Birthday.
+Church (Dec 16): real photo icons tried; he likes the voxel icons better, now in gold foil (east.js iconPanel; test page
+workshop/three/church-test/make.mjs). Keep the feast's real icon on the tetrapod.
+Music (Dec 16, his idea): MIDI notes + browser instruments, a Christmas hymn as a lofi-beat chiptune, 8 or 16 bar loop.
+The 3D player has no music yet; no 3D lesson has any. He'll add music to the older ones too (believe-3d 01, 02; celebrate-3d).
 His poses files (Dec 16): 12 frames per body (three/README.md, docs/diorama-poses.md); the #00FF00 hand voxel is drawn in skin
 and held things sit on it (`holds:` cues, hand to hand); left-hand hold and arm-over-idle are made from his frames.
 Point: he picked A (Dec 16): his reach with only the reaching arm, made in three/core.js `sheetFrames` until he draws frame 12.

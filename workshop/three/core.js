@@ -152,7 +152,7 @@
     mesh(THREE, size, opts = {}) {
       const list = [...this.m.values()];
       const geo = new THREE.BoxGeometry(size, size, size);
-      const mat = new THREE.MeshLambertMaterial({ color: 0xffffff, ...opts.mat });
+      const mat = opts.material ?? new THREE.MeshLambertMaterial({ color: 0xffffff, ...opts.mat });   // opts.material: its own (e.g. gold foil)
       const mesh = new THREE.InstancedMesh(geo, mat, list.length);
       const m4 = new THREE.Matrix4(), col = new THREE.Color();
       list.forEach(([x, y, z, c], i) => {

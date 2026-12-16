@@ -14,18 +14,47 @@
     m.position.set(x, y, z); m.castShadow = cast ?? true; m.receiveShadow = true; scene.add(m); return m;
   };
 
-  // An icon panel, drawn as voxels: gold ground, a halo, a robed figure (colors vary by `k`).
+  // An icon panel, drawn as voxels: gold ground, a halo, a robed figure (colors vary by `k`). Its gold is real gold foil
+  // (his wish, Dec 16): shiny metal that catches the candlelight, and the painted parts under a high-gloss varnish.
+  const GOLDS = new Set(["#d8a840", "#c99a38", "#f2d070"]);
   const iconPanel = (THREE, k, w = 9, h = 13) => {
-    const v = new Vox(), robes = [["#8a1c24", "#2f4f9a"], ["#2f4f9a", "#8a1c24"], ["#3a6a3a", "#c9a640"], ["#6a2a6a", "#2f4f9a"]][k % 4];
+    const foil = new Vox(), paint = new Vox(), robes = [["#8a1c24", "#2f4f9a"], ["#2f4f9a", "#8a1c24"], ["#3a6a3a", "#c9a640"], ["#6a2a6a", "#2f4f9a"]][k % 4];
     for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) {
       const cx = x - (w - 1) / 2, top = h - 4;
       let c = hash(x, y, k) < 0.5 ? "#d8a840" : "#c99a38";                       // gold leaf
       if (x === 0 || y === 0 || x === w - 1 || y === h - 1) c = "#7a4b28";          // the frame
       else if (Math.hypot(cx, y - top) <= 2.4) c = Math.hypot(cx, y - top) <= 1.3 ? "#e8b890" : "#f2d070";  // face, halo
       else if (y >= 1 && y <= top - 2 && Math.abs(cx) <= 1 + (top - 2 - y) * 0.35) c = y < 4 ? robes[1] : robes[0];
-      v.set(x - Math.floor(w / 2), y, 0, c);
+      (GOLDS.has(c) ? foil : paint).set(x - Math.floor(w / 2), y, 0, c);
     }
-    return v.mesh(THREE, 0.05, { mat: { emissive: new THREE.Color("#2a1a08") } });
+    const g = new THREE.Group(), env = candleEnv(THREE);
+    const gold = foil.mesh(THREE, 0.05, { material: new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 1, roughness: 0.18, envMap: env, envMapIntensity: 1.25, emissive: new THREE.Color("#1a1004") }) });
+    // gold leaf is laid in little sheets that never lie quite flat: tilt each one a little, so they glint one by one
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1);
+    for (let i = 0; i < gold.count; i++) {
+      gold.getMatrixAt(i, m4); p.setFromMatrixPosition(m4);
+      e.set((hash(i, 1, k) - 0.5) * 0.14, (hash(i, 2, k) - 0.5) * 0.14, 0); q.setFromEuler(e);
+      gold.setMatrixAt(i, m4.compose(p, q, one));
+    }
+    const varnish = paint.mesh(THREE, 0.05, { material: new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.55, clearcoat: 1, clearcoatRoughness: 0.06, envMap: env, envMapIntensity: 0.35, emissive: new THREE.Color("#1a1006") }) });
+    gold.userData.foil = varnish.userData.foil = true;
+    g.add(gold, varnish); return g;
+  };
+  // What the gold reflects: a warm church lit by candles (a small picture all around, so no renderer is needed; three.js
+  // blurs it for rough metal). Made once.
+  let envTex = null;
+  const candleEnv = (THREE) => {
+    if (envTex || typeof document === "undefined") return envTex;          // (no page: the tests)
+    const cv = document.createElement("canvas"); cv.width = 256; cv.height = 128;
+    const c = cv.getContext("2d"), gr = c.createLinearGradient(0, 0, 0, 128);
+    gr.addColorStop(0, "#5a4430"); gr.addColorStop(0.3, "#8a6e50"); gr.addColorStop(0.47, "#fff0d0"); gr.addColorStop(0.53, "#e0ccaa"); gr.addColorStop(0.7, "#7a6048"); gr.addColorStop(1, "#6a5240");
+    c.fillStyle = gr; c.fillRect(0, 0, 256, 128);
+    for (let i = 0; i < 24; i++) {                                          // candle flames and windows: bright spots to glint
+      const x = (i * 53) % 256, y = 40 + ((i * 29) % 30), r = 3 + (i % 4) * 2, sp = c.createRadialGradient(x, y, 0, x, y, r * 2);
+      sp.addColorStop(0, "#fff6d8"); sp.addColorStop(1, "rgba(255,200,120,0)"); c.fillStyle = sp; c.fillRect(x - r * 2, y - r * 2, r * 4, r * 4);
+    }
+    envTex = new THREE.CanvasTexture(cv); envTex.mapping = THREE.EquirectangularReflectionMapping; envTex.encoding = THREE.sRGBEncoding;
+    return envTex;
   };
 
   SETS["byzantine-church"] = function (THREE, scene) {
@@ -38,8 +67,12 @@
     box(7.6, 0.12, 0.25, "#6e4526", 0, 0.06, -2.9);
     box(7.6, 0.14, 0.25, "#c9a640", 0, 2.02, -2.9); box(7.6, 0.14, 0.25, "#c9a640", 0, 2.98, -2.9);
     for (const x of [-3.7, -2.35, -1.0, 1.0, 2.35, 3.7]) box(0.14, 3.0, 0.25, "#c9a640", x, 1.5, -2.9);
-    [-3.0, -1.65, 1.65, 3.0].forEach((x, i) => { const m = iconPanel(THREE, i); m.scale.setScalar(2.2); m.position.set(x, 0.28, ix); scene.add(m); });
-    for (let i = 0; i < 7; i++) { const m = iconPanel(THREE, i + 1, 7, 9); m.scale.setScalar(1.7); m.position.set(-3.15 + i * 1.05, 2.13, ix); scene.add(m); }
+    [-3.0, -1.65, 1.65, 3.0].forEach((x, i) => {
+      const m = iconPanel(THREE, i); m.scale.setScalar(2.2); m.position.set(x, 0.28, ix); scene.add(m);
+    });
+    for (let i = 0; i < 7; i++) {
+      const m = iconPanel(THREE, i + 1, 7, 9); m.scale.setScalar(1.7); m.position.set(-3.15 + i * 1.05, 2.13, ix); scene.add(m);
+    }
     // the royal doors: gold, with an arch, slightly open in the middle
     // (open, his note: each swings back on its hinge at the side, toward the altar)
     for (const sx of [-1, 1]) {
