@@ -182,8 +182,8 @@ sections:
     cues:
       - { at: 0, camera: window }
       - { at: when you wake up, go: day, camera: morning }
-      - { at: at school, camera: school, ease: 0.01 }
-      - { at: when you sleep, camera: night, ease: 0.01, light: day.night, hide: kid-am, show: kid-pm }
+      - { at: at school, camera: school, ease: 0.01, hide: kid-am, show: kid-pm }
+      - { at: when you sleep, camera: night, ease: 0.01, light: day.night }
       - { at: You can talk, go: home, camera: host, dad: wave }
       - { at: That's called prayer, dad: pray }
 
