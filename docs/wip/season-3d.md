@@ -1,7 +1,7 @@
 # Season 3D lessons: his notes (Dec 15, 2026)
 
 **Status:** 7 celebrate-3d lessons drafted on branch `wip/season-3d` (not live). His review notes below.
-**Next step:** shared fixes done (45a9bc4); Advent approved (Dec 15). New poses made, waiting for his OK
+**Next step:** shared fixes done (45a9bc4); Advent approved (Dec 15). New poses approved by him (Dec 15)
 (f7d28de: Mary, Joseph, shepherd, Magi walk/kneel; Isaiah's scroll; early bishop `augustine-idle`; `east-priest-sprinkle`).
 Now ONE lesson at a time, shown to him before the next: Philip's Fast, Jesse Tree, Christmas, Epiphany, Theophany, Birthday.
 Preview voices (local only; live uses the Cloudflare voice): woman af_bella, man bm_lewis.
