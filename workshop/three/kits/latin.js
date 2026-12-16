@@ -263,7 +263,7 @@
     // Diorama's candle rack in front. The figures are his (opts.statues: { mary, jesus }, his idle .vox cells from
     // three.mjs); without them the pedestals stand empty.
     const racks = [];
-    const statue = (cells, x, z) => {
+    const statue = (cells, x, z, halo = false) => {
       box(0.55, 0.55, 0.45, MARBLE2, x, 0.275, z); box(0.65, 0.06, 0.55, MARBLE, x, 0.58, z);
       if (!cells) return;
       const f = Array.isArray(cells[0]?.[0]) ? cells[0] : cells, tall = Math.max(...f.map((c) => c[1])) + 0.5;
@@ -271,10 +271,13 @@
       const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(S, S, S), new THREE.MeshPhongMaterial({ color: 0xffffff, shininess: 28, specular: new THREE.Color("#4a4640") }), f.length);
       // all one marble (his note): a warm white, each block a touch lighter or darker, now and then a grey vein
       const hsl = { h: 0, s: 0, l: 0 };
+      // the carving, read from his marker colors (the statue comes in without a look): eyes cut deep, hair a little, skin smooth
+      const CARVE = { "#0066ff": -0.26, "#0b346e": -0.26, "#255359": -0.1, "#cccc99": 0.03, "#fad689": 0.03 };
       f.forEach(([cx, cy, cz, c], j) => {
         m4.makeTranslation(cx * S, cy * S, cz * S); mesh.setMatrixAt(j, m4);
         const h = hash(Math.round(cx * 2), Math.round(cy * 2), Math.round(cz * 2) + j % 3);
-        mesh.setColorAt(j, h > 0.93 ? col.set("#b9b3aa") : col.set("#ebe5da").offsetHSL(0, 0, (h - 0.5) * 0.07 + (new THREE.Color(c).getHSL(hsl).l - 0.55) * 0.32));   // a faint carving: his darker parts (eyes, hair) a little deeper
+        mesh.setColorAt(j, halo && String(c).toLowerCase() === "#ffd75e" ? col.set("#e0b040") : h > 0.93 ? col.set("#b9b3aa") :   // his halo gold stays gold
+           col.set("#ebe5da").offsetHSL(0, 0, (h - 0.5) * 0.05 + (CARVE[String(c).toLowerCase()] ?? (new THREE.Color(c).getHSL(hsl).l - 0.55) * 0.12)));
       });
       mesh.castShadow = true; mesh.receiveShadow = true; mesh.position.set(x, 0.61 + S / 2, z); mesh.rotation.y = Math.PI; scene.add(mesh);
       const spot = new THREE.SpotLight("#fff4e4", 0.9, 4, 0.5, 0.6, 1.5);              // a soft light from in front, so the marble shows
@@ -297,7 +300,7 @@
     };
     const st = opts.statues ?? {};
     statue(st.mary, -2.6, 4.6); rack(-2.6, 3.9);
-    statue(st.jesus, 2.6, 4.6); rack(2.6, 3.9);
+    statue(st.jesus, 2.6, 4.6, true); rack(2.6, 3.9);
     scene.add(new THREE.HemisphereLight("#fff2dc", "#5a4a40", 0.7));
     const key = new THREE.DirectionalLight("#fff1d6", 0.45); key.position.set(1, 5, 4); key.castShadow = true; scene.add(key);
     return {
@@ -317,7 +320,8 @@
       shots: {
         wide: { pos: [0.4, 2.1, 4.6], look: [0, 1.1, -2.4] },
         entrance: { pos: [0.3, 2.2, -1.6], look: [0, 1.9, 5.0] },
-        statues: { pos: [0.2, 1.7, 1.2], look: [-2.2, 1.1, 4.4] },
+        mary: { pos: [-2.3, 1.45, 2.3], look: [-2.6, 1.25, 4.6] },
+        jesus: { pos: [2.3, 1.45, 2.3], look: [2.6, 1.25, 4.6] },
         outside: { pos: [6.5, 3.2, 13], look: [0, 2.6, 2.5] },
         sanctuary: { pos: [0, 1.5, 1.4], look: [0, 1.0, -3.0] },
         priest: { pos: [0.4, 1.3, 0.4], look: [1.05, 0.9, -2.3] },
