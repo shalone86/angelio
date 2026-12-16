@@ -7,13 +7,17 @@ A line with his recording (audio/<line>.wav) is skipped: his voice wins. A line 
 computer voice was made is kept as it is. Word timings are estimated: each sentence is made on its own (so its start and
 end are exact), pauses for commas are found in the sound, and the words in between share the time by their sounds.
 `voice: {speaker, speed, say_as}` in lesson.yml picks the voice and fixes words it says wrong (say_as: word -> IPA).
+A speaker with no underscore (apollo, helena: his picks, Dec 16) is Cloudflare's Aura-2 voice, the one the website uses,
+fetched from Watch & Sing's own /api/tts; `respell: {Catechism: Kat-uh-kiz-um}` changes only what it is sent, the
+lesson's words stay as written. (Kokoro voices look like am_michael, af_bella.)
 Ported from the Advent sample's make_data.py."""
-import json, os, re, subprocess, sys, tempfile, wave
+import io, json, os, re, subprocess, sys, tempfile, urllib.parse, urllib.request, wave
 
 import numpy as np
 import yaml
 
-GAP, LEAD, RATE = 0.32, 0.15, 24000       # silence between sentences, before the first one; Kokoro's sample rate
+GAP, LEAD, RATE = 0.32, 0.15, 24000       # silence between sentences, before the first one; Kokoro's (and Aura's) sample rate
+AURA = os.environ.get("AURA_TTS", "https://angelio.org/watch/api/tts")
 
 
 def clean(t):
@@ -90,6 +94,8 @@ def main():
     v = lesson.get("voice") or {}
     speaker, speed = v.get("speaker", "am_michael"), float(v.get("speed", 1.0))
     say_as = {w.lower(): ipa for w, ipa in (v.get("say_as") or {}).items()}
+    aura = "_" not in speaker
+    respell = v.get("respell") or {}
     tts = os.path.join(here, "tts")
     os.makedirs(tts, exist_ok=True)
     book_path = os.path.join(tts, "voice.json")
@@ -97,6 +103,8 @@ def main():
     old = book.get("lines") or {}
 
     def used(text):
+        if aura:
+            return {w: r for w, r in respell.items() if re.search(rf"\b{re.escape(w)}\b", text, re.I)}
         return {w: ipa for w, ipa in say_as.items() if re.search(rf"\b{re.escape(w)}\b", text, re.I)}
 
     def key(text, rate):
@@ -110,11 +118,21 @@ def main():
     print(f"{len(lines)} lines: {sum(1 for n, _, _ in lines if mine(n))} in your voice, {len(keep)} already made, {len(todo)} to make")
 
     k = None
-    if todo:
+    if todo and (not aura or os.path.exists(os.path.join(models, "kokoro-v1.0.int8.onnx"))):   # Aura: Kokoro only to weigh words
         from kokoro_onnx import Kokoro
         k = Kokoro(os.path.join(models, "kokoro-v1.0.int8.onnx"), os.path.join(models, "voices-v1.0.bin"))
 
     def speak(sent, sp):
+        if aura:
+            said = sent
+            for w, r in used(sent).items():
+                said = re.sub(rf"\b{re.escape(w)}\b", r, said, flags=re.I)
+            q = urllib.parse.urlencode({"text": said, "voice": speaker, "v": "4"})
+            req = urllib.request.Request(f"{AURA}?{q}", headers={"User-Agent": "angelio-lesson-studio/1.0"})
+            with urllib.request.urlopen(req, timeout=60) as r, wave.open(io.BytesIO(r.read())) as w:
+                sr, ch, x = w.getframerate(), w.getnchannels(), np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+            x = x[::ch] if ch > 1 else x
+            return x / max(np.abs(x).max(), 1e-6) * 0.55, sr          # a steady level (×1.6 below)
         if not used(sent):
             return k.create(sent, voice=speaker, speed=sp, lang="en-us")
         ph = k.tokenizer.phonemize(sent, "en-us")
@@ -124,6 +142,8 @@ def main():
 
     def weight(w):
         core = re.sub(r"[^\w']", "", w)
+        if k is None:                                                   # no Kokoro here: count letters' sounds roughly
+            return max(len(re.findall(r"[aeiouy]+", core.lower())) * 3, 1) + 0.6
         ph = say_as.get(core.lower()) or (k.tokenizer.phonemize(core, "en-us") if core else "")
         return max(len(re.sub(r"[ˈˌː\s]", "", ph)), 1) + 0.6
 

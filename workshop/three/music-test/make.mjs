@@ -11,13 +11,13 @@ button{font:600 18px system-ui;padding:16px 20px;border-radius:14px;border:0;bac
 button.on{background:#e8b84a}.row{display:flex;gap:10px;width:100%;max-width:420px}.row button{font-size:15px;padding:12px}
 #bar{font-variant-numeric:tabular-nums;opacity:.8}</style></head><body>
 <h1>Lesson music sample</h1>
-<p>Chiptune lead over a lofi beat, a loop that repeats. Tap a hymn to play it, tap again to stop.</p>
+<p>Lofi jazz: the hymn as an e-piano solo (a little different each time round), brushes, walking bass, warm reverb and a 1/8 echo. Tap a hymn to play it, tap again to stop.</p>
 <div id="songs"></div>
 <div class="row"><button id="beat" class="on">Beat on</button><button id="vol">Loud: under a voice</button></div>
 <div id="bar"></div>
 <script>${fs.readFileSync(path.join(here, "..", "music.js"), "utf8")}</script>
 <script>
-let ctx = null, playing = null, timer = null, out = null, beat = true, quiet = false, next = 0;
+let take = 0, ctx = null, playing = null, timer = null, out = null, beat = true, quiet = false, next = 0;
 const box = document.getElementById("songs");
 for (const [id, s] of Object.entries(LessonMusic.SONGS)) {
   const b = document.createElement("button"); b.textContent = s.title + " · " + s.bars.length + " bars"; b.dataset.id = id;
@@ -28,7 +28,7 @@ function play(id) {
   stop(); ctx ??= new AudioContext(); ctx.resume(); playing = id; mark();
   out = ctx.createGain(); out.gain.value = quiet ? 0.35 : 1; out.connect(ctx.destination);
   next = ctx.currentTime + 0.1; const len = LessonMusic.loopLength(id), t0 = next;
-  const ahead = () => { while (next < ctx.currentTime + 2) { LessonMusic.schedule(ctx, out, id, next, { beat }); next += len; } };
+  const ahead = () => { while (next < ctx.currentTime + 2) { LessonMusic.schedule(ctx, out, id, next, { beat, take: take++ }); next += len; } };
   ahead(); timer = setInterval(() => { ahead(); const s = LessonMusic.SONGS[id], b = Math.floor((ctx.currentTime - t0) / (s.beats * 60 / s.bpm)) % s.bars.length + 1;
     document.getElementById("bar").textContent = "bar " + b + " of " + s.bars.length; }, 200);
 }

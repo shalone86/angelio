@@ -7,7 +7,22 @@ on the tetrapod. Incense smoke from his censer voxel (#ccffff, ported from Candl
 **Next step:**
 1. Music (in progress): `workshop/three/music.js` (hymn notes → WebAudio chiptune lead + lofi beat, works offline for
    the video); sample page `three/music-test/make.mjs` sent to him Dec 16: Adeste Fideles (8 bars), Silent Night (16).
-   Waiting for his pick and notes. Then the 3D player plays it under the voice and the video export
+   His notes (Dec 16): make it lofi JAZZ: brushes with lots of swing, the hymn as a jazz solo (recognizable, with pushes,
+   lay-backs, turns, gentle accidentals), e-piano/bell sounds, warm reverb, 1/8 echo 10–30%. Done (v2, `improvise()`),
+   sample republished; waiting for his notes. Then: play it in three/player.js under the voice (and in the video export).
+1b. Voices (his pick, Dec 16): Cloudflare Aura-2 for every 3D lesson, `apollo` for men, `helena` for women (three/voice.py
+   speaker without "_" = Aura, fetched from angelio.org/watch/api/tts; `respell:` fixes words: Catechism → Katakism, checked
+   with Whisper). Done: believe-3d 01 and 02. Still Kokoro: celebrate-3d 01–07 (switch each; its say_as words need a
+   `respell` that Aura says right: Gaudete, magi, Theophany, Victorinus). The voice is baked into the lesson file (works
+   offline); the live Trinity and Who Is God change only when re-sent (ask him).
+1c. His notes on the LIVE "What Is the Trinity?" (Dec 16), for when we come back to it after music (some may already be
+   fixed in the engine): the window shows the old outside; the waiting/skip text gets in the way of tapping on small
+   screens; the Catechism text box is too big; the water needs water fx (he has them in the Voxel Diorama); the dove
+   doesn't look like a dove; Jesus' halo should be see-through and give off light; the script should say the priest
+   dipped you in the water or poured water over you three times (he asked if "dunk" is the right word: "immersed"/"dipped");
+   the family meal needs the Christmas fix (table one voxel lower, bread on hands).
+1d. Later, his wish: games that say the same lines over and over should play saved recordings of them, not ask
+   Cloudflare each time (less reliance on Cloudflare). Then the 3D player plays it under the voice and the video export
    includes it. No 3D lesson has music yet; he'll pick music for all of them (believe-3d 01, 02; celebrate-3d 01–07).
 2. Then one lesson at a time: Epiphany (7 collisions to fix), Theophany (4), Birthday (0). Show each before the next.
 3. Later: bring his game effects into the lessons so they match (Match: foil/holographic cards `apps/match/public/js/card3d.js`;

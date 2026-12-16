@@ -1,8 +1,11 @@
-// Lesson music (his idea, Dec 16, 2026): a hymn's notes played by browser instruments, a chiptune lead over a lofi beat,
-// as a loop of 8 or 16 bars. Notes, not recordings: tiny, and the same in the player and in the video (schedule() works
-// on a live AudioContext and on an OfflineAudioContext). Hymn melodies are public domain.
-//   LessonMusic.SONGS[id]            { title, bpm, beats (per bar), key, bars: [{ m: "G4 2, D4 1", c: "G 4" }], pickup }
-//   LessonMusic.schedule(ctx, out, id, when, { loops, from, beat, volume }) → seconds scheduled
+// Lesson music (his idea, Dec 16, 2026; his notes the same day): a hymn's notes played by browser instruments as a lofi
+// jazz loop: brushed drums with a lot of swing, the hymn as a jazz solo (you can tell what it is, but each time round it
+// pushes and lays back, adds turns, passing notes and gentle accidentals), on an e-piano with a little bell over it,
+// soft e-piano chords and a walking bass, in a warm room with a 1/8 echo. Notes, not recordings: tiny, and the same in
+// the player and in the video (schedule() works on a live AudioContext and on an OfflineAudioContext; every "random"
+// choice comes from a seed, so the same take always plays the same). Hymn melodies are public domain.
+//   LessonMusic.SONGS[id]            { title, bpm, beats (per bar), key, bars: [{ m: "G4 2, D4 1", c: "G 4" }] }
+//   LessonMusic.schedule(ctx, out, id, when, { loops, take, beat, volume }) → seconds scheduled
 //   LessonMusic.loopLength(id)       seconds in one loop
 (function (root) {
   "use strict";
@@ -10,117 +13,205 @@
   // melody "G4 2, D4 1" (note and beats, "r" a rest); chords "G 2, C 2" (name and beats)
   const SONGS = {
     "adeste": {
-      title: "O Come, All Ye Faithful (Adeste Fideles)", bpm: 84, beats: 4,
+      title: "O Come, All Ye Faithful (Adeste Fideles)", bpm: 76, beats: 4, key: "G",
       bars: [
         { m: "G4 2, D4 1, G4 1", c: "G 4" },
         { m: "A4 2, D4 2", c: "D 4" },
         { m: "B4 1, A4 1, B4 1, C5 1", c: "G 2, C 2" },
         { m: "B4 2, A4 1, G4 1", c: "G 2, D 2" },
-        { m: "G4 2, F#4 1, E4 1", c: "Em 3, A 1" },
+        { m: "G4 2, F#4 1, E4 1", c: "Em 3, A7 1" },
         { m: "F#4 1, G4 1, A4 1, B4 1", c: "D 2, G 2" },
-        { m: "F#4 2, E4 1.5, D4 0.5", c: "D 2, A 2" },
+        { m: "F#4 2, E4 1.5, D4 0.5", c: "D 2, A7 2" },
         { m: "D4 3, G4 1", c: "D 2, D7 2" },          // its last beat is the pickup ("O") of the next time round
       ],
     },
     "silent-night": {
-      title: "Silent Night", bpm: 84, beats: 3,
+      title: "Silent Night", bpm: 92, beats: 3, key: "C",
       bars: [
         { m: "G4 1.5, A4 0.5, G4 1", c: "C 3" }, { m: "E4 3", c: "C 3" },
         { m: "G4 1.5, A4 0.5, G4 1", c: "C 3" }, { m: "E4 3", c: "C 3" },
-        { m: "D5 2, D5 1", c: "G7 3" }, { m: "B4 3", c: "G 3" },
+        { m: "D5 2, D5 1", c: "G7 3" }, { m: "B4 3", c: "G7 3" },
         { m: "C5 2, C5 1", c: "C 3" }, { m: "G4 3", c: "C 3" },
         { m: "A4 2, A4 1", c: "F 3" }, { m: "C5 1.5, B4 0.5, A4 1", c: "F 3" },
-        { m: "G4 1.5, A4 0.5, G4 1", c: "C 3" }, { m: "E4 3", c: "C 3" },
-        { m: "A4 2, A4 1", c: "F 3" }, { m: "C5 1.5, B4 0.5, A4 1", c: "F 3" },
+        { m: "G4 1.5, A4 0.5, G4 1", c: "C 3" }, { m: "E4 3", c: "A7 3" },
+        { m: "A4 2, A4 1", c: "Dm 3" }, { m: "C5 1.5, B4 0.5, A4 1", c: "G7 3" },
         { m: "G4 1.5, A4 0.5, G4 1", c: "C 3" }, { m: "E4 3", c: "G7 3" },
       ],
     },
   };
 
   const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
-  const midi = (n) => { const m = /^([A-G])(#|b)?(-?\d)$/.exec(n); return 12 * (+m[3] + 1) + NOTE[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0); };
+  const pc = (l, acc) => (NOTE[l] + (acc === "#" ? 1 : acc === "b" ? -1 : 0) + 12) % 12;
+  const midi = (n) => { const m = /^([A-G])(#|b)?(-?\d)$/.exec(n); return 12 * (+m[3] + 1) + pc(m[1], m[2]); };
   const hz = (m) => 440 * 2 ** ((m - 69) / 12);
-  const chordNotes = (name) => {                   // "Em", "D7", "G": the root's pitch class and the chord tones (semitones)
-    const m = /^([A-G])(#|b)?(m)?(7)?$/.exec(name), root = (NOTE[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0) + 12) % 12;
-    return { root, tones: [0, m[3] ? 3 : 4, 7, ...(m[4] ? [10] : [])] };
+  const MAJOR = [0, 2, 4, 5, 7, 9, 11];
+  const chordOf = (name) => {                      // "Em", "D7", "G": root pitch class, its kind
+    const m = /^([A-G])(#|b)?(m)?(7)?$/.exec(name);
+    return { root: pc(m[1], m[2]), kind: m[3] ? "m" : m[4] ? "7" : "maj" };
   };
+  // jazz voicings without the root (the bass has it): maj → 3 5 7 9, m → b3 5 b7 9, 7 → 3 13 b7 9
+  const VOICE = { maj: [4, 7, 11, 14], m: [3, 7, 10, 14], 7: [4, 9, 10, 14] };
   const parse = (s) => s.split(",").map((x) => x.trim().split(/\s+/)).map(([a, b]) => [a, +b]);
   const loopLength = (id) => { const s = SONGS[id]; return s.bars.length * s.beats * 60 / s.bpm; };
+  const rnd = (seed) => () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+  const SW = 1 / 6;                                 // triplet swing: an off-beat 8th comes a third of a beat late
+  const swing = (b) => (Math.abs((b % 1) - 0.5) < 1e-6 ? b + SW : b);
 
-  // a seeded random, so every render is the same
-  const rnd = (seed) => () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+  // ───────── the solo: the hymn, played the way a jazz player would ─────────
+  // Keeps every strong-beat note of the tune; around them, by take (the more times round, the freer): pushes a note a
+  // triplet early, lays back at phrase ends, fills long notes with a turn or a run to the next note, slips in a
+  // half-step approach (the gentle accidental), now and then lifts a phrase an octave.
+  function improvise(song, take) {
+    const R = rnd(101 + take * 7919), scale = MAJOR.map((s) => (s + NOTE[song.key]) % 12);
+    const inKey = (m) => scale.includes(((m % 12) + 12) % 12);
+    const step = (m, dir) => { let n = m + dir; while (!inKey(n)) n += dir; return n; };
+    const free = Math.min(1, 0.35 + take * 0.25);   // how much it changes: a little the first time
+    const flat = [];
+    song.bars.forEach((bar, bi) => { let b = 0; for (const [n, d] of parse(bar.m)) { if (n !== "r") flat.push({ m: midi(n), at: bi * song.beats + b, d, bar: bi }); b += d; } });
+    const out = [];
+    const lift = new Set(song.bars.map((_, i) => i).filter((i) => i % 2 === 0 && R() < 0.18 * free));
+    flat.forEach((n, i) => {
+      const next = flat[i + 1], oct = lift.has(n.bar - (n.bar % 2)) ? 12 : 0, vel = 0.8 + R() * 0.2;
+      let at = n.at, d = n.d;
+      // lay back at a phrase's end (the last note of an odd bar): a little late, like a sigh
+      if (n.bar % 2 === 1 && (!next || next.bar !== n.bar)) at += 0.06 * free;
+      // push: a note on a beat comes a triplet early (the note before gets shorter)
+      if (d >= 1 && i > 0 && R() < 0.22 * free && out.length) { at -= 1 / 3; const p = out[out.length - 1]; p.d = Math.max(0.2, at - p.at - 0.02); d += 1 / 3; }
+      // a half-step approach from below (or a scale step above) just before the note
+      if (R() < 0.25 * free) out.push({ m: n.m + oct + (R() < 0.7 ? -1 : 0) + (R() < 0.3 ? 2 : 0), at: at - 1 / 6, d: 1 / 6, vel: vel * 0.7 });
+      if (d >= 2 && next && R() < 0.75 * free) {
+        // a long note: hold it, then a triplet turn or a run to the next note
+        const hold = d - 1;
+        out.push({ m: n.m + oct, at, d: hold, vel });
+        const to = next.m + oct, dir = to >= n.m ? 1 : -1, run = [];
+        if (Math.abs(to - n.m - oct) <= 2 && R() < 0.5) run.push(step(n.m, 1), n.m, step(n.m, -1));   // a turn (when the next note is close)
+        else { let x = n.m; for (let k = 0; k < 3; k++) { x = step(x, dir); run.push(x); } }   // a run toward the next note
+        if (R() < 0.35) run[2] = to - dir;                                               // land a half step away
+        run.forEach((m, k) => out.push({ m: m + oct, at: at + hold + k / 3, d: 1 / 3, vel: vel * 0.85 }));
+        return;
+      }
+      if (d >= 1 && R() < 0.3 * free) {
+        // a dotted swing: the note, then a quick neighbor
+        out.push({ m: n.m + oct, at, d: d - 1 / 3, vel });
+        out.push({ m: step(n.m, R() < 0.5 ? 1 : -1) + oct, at: at + d - 1 / 3, d: 1 / 3, vel: vel * 0.8 });
+        return;
+      }
+      out.push({ m: n.m + oct, at, d, vel });
+    });
+    return out;
+  }
 
   function schedule(ctx, out, id, when = ctx.currentTime, opts = {}) {
-    const song = SONGS[id], spb = 60 / song.bpm, loops = opts.loops ?? 1, beat = opts.beat !== false;
-    // the lofi sound: everything through a warm low-pass and gentle squash; a slow tape wobble on every voice
-    const master = ctx.createGain(); master.gain.value = opts.volume ?? 0.5;
-    const warm = ctx.createBiquadFilter(); warm.type = "lowpass"; warm.frequency.value = 3800; warm.Q.value = 0.3;
-    const squash = ctx.createDynamicsCompressor(); squash.threshold.value = -18; squash.ratio.value = 3;
+    const song = SONGS[id], spb = 60 / song.bpm, loops = opts.loops ?? 1, beat = opts.beat !== false, len = loopLength(id);
+    const total = loops * len, R = rnd(7 + (opts.take ?? 0));
+    // ── the room: a warm plate-like reverb, a 1/8 echo, gentle squash, the lofi wobble ──
+    const master = ctx.createGain(); master.gain.value = opts.volume ?? 0.6;
+    const squash = ctx.createDynamicsCompressor(); squash.threshold.value = -20; squash.ratio.value = 2.5;
+    const warm = ctx.createBiquadFilter(); warm.type = "lowpass"; warm.frequency.value = 6000; warm.Q.value = 0.2;
     warm.connect(squash); squash.connect(master); master.connect(out);
-    const wob = ctx.createOscillator(), wobAmt = ctx.createGain(); wob.frequency.value = 0.55; wobAmt.gain.value = 9;   // ±9 cents
-    wob.connect(wobAmt); const total = loops * loopLength(id); wob.start(when); wob.stop(when + total + 1);
-    const pulse = (duty) => {                       // a chiptune pulse wave (duty 0.125, 0.25, 0.5)
-      const n = 32, re = new Float32Array(n), im = new Float32Array(n);
-      for (let k = 1; k < n; k++) im[k] = (2 / (k * Math.PI)) * Math.sin(k * Math.PI * duty);
-      return ctx.createPeriodicWave(re, im);
-    };
-    const P25 = pulse(0.25), P12 = pulse(0.125);
-    const tone = (wave, f, t, dur, vol, { attack = 0.005, release = 0.06, vib = 0 } = {}) => {
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      if (typeof wave === "string") o.type = wave; else o.setPeriodicWave(wave);
-      o.frequency.value = f; wobAmt.connect(o.detune);
-      if (vib) { const v = ctx.createOscillator(), va = ctx.createGain(); v.frequency.value = 5.5; va.gain.value = vib; v.connect(va); va.connect(o.detune); v.start(t + 0.15); v.stop(t + dur + release); }
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + attack);
-      g.gain.setValueAtTime(vol, Math.max(t + attack, t + dur - 0.02)); g.gain.linearRampToValueAtTime(0, t + dur + release);
-      o.connect(g); g.connect(warm); o.start(t); o.stop(t + dur + release + 0.02);
-    };
-    // drums: a soft kick, a dusty snare, swung hats (noise from one seeded buffer)
-    const R = rnd(7), noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), nd = noise.getChannelData(0);
-    for (let i = 0; i < nd.length; i++) nd[i] = R() * 2 - 1;
-    const hit = (t, { f0, f1, dur, vol, type, freq, q = 1 }) => {
-      const g = ctx.createGain(); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur); g.connect(warm);
-      if (f0) { const o = ctx.createOscillator(); o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur); o.connect(g); o.start(t); o.stop(t + dur + 0.02); return; }
-      const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(); s.buffer = noise; f.type = type; f.frequency.value = freq; f.Q.value = q;
-      s.connect(f); f.connect(g); s.start(t, R() * 0.5, dur + 0.02);
-    };
-    const swing = (b) => (b % 1 === 0.5 ? b + 0.08 : b);   // late off-beats: the lazy lofi feel
-    for (let L = 0; L < loops; L++) {
-      const t0 = when + L * loopLength(id);
-      song.bars.forEach((bar, bi) => {
-        const tb = t0 + bi * song.beats * spb;
-        // melody: the chiptune lead (with a little vibrato on long notes), and a quiet echo an octave down
-        let b = 0;
-        for (const [n, d] of parse(bar.m)) {
-          if (n !== "r") {
-            const t = tb + swing(b) * spb, f = hz(midi(n));
-            tone(P25, f, t, d * spb * 0.92, 0.16, { vib: d >= 1.5 ? 12 : 0, release: 0.12 });
-            tone("triangle", f / 2, t, d * spb * 0.9, 0.07);
-          }
-          b += d;
-        }
-        // chords: a soft arpeggio in 8ths (thin pulse), the bass on the beat (triangle)
-        b = 0;
-        for (const [name, d] of parse(bar.c)) {
-          const { root, tones } = chordNotes(name), base = 48 + root + (root > 7 ? -12 : 0);   // around C3
-          for (let s = 0; s < d * 2; s++) {
-            const tt = tb + swing(b + s / 2) * spb, n = base + 12 + tones[[0, 1, 2, 1, 2, tones.length > 3 ? 3 : 1][s % 6] % tones.length];
-            tone(P12, hz(n), tt, spb * 0.42, 0.045);
-          }
-          for (let s = 0; s < d; s += song.beats === 3 ? 3 : 2) tone("triangle", hz(base - 12), tb + (b + s) * spb, Math.min(d - s, 2) * spb * 0.9, 0.13, { release: 0.1 });
-          b += d;
-        }
-        if (!beat) return;
-        // the beat: 4/4 boom-bap (kick 1 and 3-and, snare 2 and 4); 3/4 a slow sway (kick 1, snare 3)
-        const kicks = song.beats === 4 ? [0, 2.5] : [0], snares = song.beats === 4 ? [1, 3] : [2];
-        for (const k of kicks) hit(tb + k * spb, { f0: 120, f1: 42, dur: 0.28, vol: 0.42 });
-        for (const k of snares) hit(tb + k * spb, { dur: 0.18, vol: 0.22, type: "bandpass", freq: 1800, q: 0.7 });
-        for (let h = 0; h < song.beats * 2; h++) hit(tb + swing(h / 2) * spb, { dur: 0.04, vol: h % 2 ? 0.05 : 0.08, type: "highpass", freq: 7000 });
-      });
+    const dry = ctx.createGain(); dry.connect(warm);
+    const verb = ctx.createConvolver(), verbIn = ctx.createGain(); verbIn.gain.value = 0.32;
+    const ir = ctx.createBuffer(2, Math.floor(ctx.sampleRate * 2.4), ctx.sampleRate), IR = rnd(31);
+    for (let c = 0; c < 2; c++) {                   // noise fading out, softened (a warm plate)
+      const d = ir.getChannelData(c); let lp = 0;
+      for (let i = 0; i < d.length; i++) { lp += 0.25 * ((IR() * 2 - 1) - lp); d[i] = lp * Math.exp(-i / (ctx.sampleRate * 0.55)) * 2.2; }
     }
-    // vinyl crackle: a few soft pops all the way through
-    if (beat) for (let t = 0; t < total; t += 0.05 + R() * 0.25) hit(when + t, { dur: 0.008, vol: 0.02 + R() * 0.03, type: "highpass", freq: 2500 });
+    verb.buffer = ir; verbIn.connect(verb); verb.connect(warm);
+    const echo = ctx.createDelay(1), fb = ctx.createGain(), echoIn = ctx.createGain(), echoOut = ctx.createGain();
+    echo.delayTime.value = spb / 2; fb.gain.value = 0.28; echoIn.gain.value = 1; echoOut.gain.value = 0.22;   // 1/8 echo, about 20%
+    echoIn.connect(echo); echo.connect(fb); fb.connect(echo); echo.connect(echoOut); echoOut.connect(dry); echoOut.connect(verbIn);
+    const wob = ctx.createOscillator(), wobAmt = ctx.createGain(); wob.frequency.value = 0.5; wobAmt.gain.value = 6;   // ±6 cents
+    wob.connect(wobAmt); wob.start(when); wob.stop(when + total + 3);
+    const send = (node, { rv = 0.5, ec = 0 } = {}) => { node.connect(dry); if (rv) { const g = ctx.createGain(); g.gain.value = rv; node.connect(g); g.connect(verbIn); } if (ec) { const g = ctx.createGain(); g.gain.value = ec; node.connect(g); g.connect(echoIn); } };
+
+    // ── instruments ──
+    // e-piano: a sine bell-tone (FM, the modulator at the same pitch) whose bark fades fast, the tone slowly
+    const epiano = (m, t, dur, vol, bus) => {
+      const f = hz(m), c = ctx.createOscillator(), mo = ctx.createOscillator(), mg = ctx.createGain(), g = ctx.createGain();
+      c.frequency.value = f; mo.frequency.value = f; wobAmt.connect(c.detune);
+      mg.gain.setValueAtTime(f * 1.6, t); mg.gain.exponentialRampToValueAtTime(f * 0.12, t + 0.5);
+      mo.connect(mg); mg.connect(c.frequency);
+      const end = t + dur + 0.35;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.004);
+      g.gain.exponentialRampToValueAtTime(vol * 0.35, t + Math.min(1.4, dur + 0.2)); g.gain.setTargetAtTime(0, t + dur, 0.12);
+      c.connect(g); g.connect(bus); c.start(t); mo.start(t); c.stop(end); mo.stop(end);
+    };
+    // bell: a glassy FM tone (inharmonic), very soft, over the melody's long notes
+    const bell = (m, t, vol, bus) => {
+      const f = hz(m), c = ctx.createOscillator(), mo = ctx.createOscillator(), mg = ctx.createGain(), g = ctx.createGain();
+      c.frequency.value = f; mo.frequency.value = f * 3.5; mg.gain.setValueAtTime(f * 2, t); mg.gain.exponentialRampToValueAtTime(f * 0.05, t + 1.2);
+      mo.connect(mg); mg.connect(c.frequency);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.002); g.gain.exponentialRampToValueAtTime(0.0005, t + 2.2);
+      c.connect(g); g.connect(bus); c.start(t); mo.start(t); c.stop(t + 2.3); mo.stop(t + 2.3);
+    };
+    // upright bass: a round pluck
+    const bass = (m, t, dur, vol, bus) => {
+      const o = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      o.type = "triangle"; o.frequency.value = hz(m); f.type = "lowpass"; f.frequency.setValueAtTime(900, t); f.frequency.exponentialRampToValueAtTime(260, t + 0.25);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(vol * 0.4, t + 0.3); g.gain.setTargetAtTime(0, t + dur * 0.92, 0.05);
+      o.connect(f); f.connect(g); g.connect(bus); o.start(t); o.stop(t + dur + 0.3);
+    };
+    // brushes: from one seeded noise buffer
+    const noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), nd = noise.getChannelData(0);
+    for (let i = 0; i < nd.length; i++) nd[i] = R() * 2 - 1;
+    const brush = (t, { dur, vol, freq, q = 0.7, type = "bandpass", attack = 0.003, bus }) => {
+      const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      s.buffer = noise; f.type = type; f.frequency.value = freq; f.Q.value = q;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + attack); g.gain.exponentialRampToValueAtTime(0.0005, t + dur);
+      s.connect(f); f.connect(g); g.connect(bus); s.start(t, R() * 1.5, dur + 0.05);
+    };
+    const kick = (t, vol, bus) => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.setValueAtTime(95, t); o.frequency.exponentialRampToValueAtTime(48, t + 0.2);
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+      o.connect(g); g.connect(bus); o.start(t); o.stop(t + 0.32);
+    };
+
+    const lead = ctx.createGain(); send(lead, { rv: 0.55, ec: 1 });
+    const keys = ctx.createGain(); send(keys, { rv: 0.6 });
+    const low = ctx.createGain(); send(low, { rv: 0.15 });
+    const kit = ctx.createGain(); send(kit, { rv: 0.35 });
+
+    for (let L = 0; L < loops; L++) {
+      const t0 = when + L * len, take = (opts.take ?? 0) + L, CR = rnd(55 + take * 131);
+      // the solo
+      for (const n of improvise(song, take)) {
+        const t = t0 + swing(n.at) * spb + (CR() - 0.5) * 0.012;
+        if (t < when) continue;
+        epiano(n.m, t, n.d * spb * 0.95, 0.2 * n.vel, lead);
+        if (n.d >= 1.5) bell(n.m + 12, t, 0.035, lead);
+      }
+      // chords and bass, bar by bar
+      const chords = [];
+      song.bars.forEach((bar, bi) => { let b = 0; for (const [name, d] of parse(bar.c)) { chords.push({ ...chordOf(name), at: bi * song.beats + b, d }); b += d; } });
+      chords.forEach((ch, ci) => {
+        const nx = chords[(ci + 1) % chords.length], base = 36 + ch.root + (ch.root > 6 ? -12 : 0) + 12;   // bass root around E2–F#3
+        const voicing = VOICE[ch.kind].map((v) => 48 + ch.root + v).map((m) => (m > 67 ? m - 12 : m));
+        // comping: a soft chord on the downbeat and a pushed one on a swung off-beat, now and then a third
+        const hits = song.beats === 4 ? [0, ch.d >= 2 ? 1.5 : null, ch.d >= 4 && CR() < 0.5 ? 3.5 : null] : [1, 2];
+        for (const h of hits) if (h != null && h < ch.d) for (const m of voicing) epiano(m, t0 + swing(ch.at + h) * spb, (h === 0 ? 1.2 : 0.5) * spb, 0.055, keys);
+        // walking bass (4/4): root, chord tones, then a half step into the next root; 3/4: root, then the fifth
+        const nb = 36 + nx.root + (nx.root > 6 ? -12 : 0) + 12;
+        const third = ch.kind === "m" ? 3 : 4;
+        const walk = song.beats === 4 ? [base, base + (CR() < 0.5 ? third : 7), base + 7, nb + (nb > base + 7 ? -1 : 1)] : [base, base + 7, base + third];
+        const steps = song.beats === 4 ? ch.d : ch.d;
+        for (let s = 0; s < steps; s++) bass(s === steps - 1 && song.beats === 4 ? walk[3] : walk[s % walk.length], t0 + (ch.at + s) * spb, spb * 0.95, 0.28, low);
+      });
+      if (!beat) continue;
+      // brushed drums: a slow swish on every beat, a tap on 2 and 4 (3/4: 2 and 3), the ride-brush "spang-a-lang", a feathered kick
+      for (let bt = 0; bt < song.bars.length * song.beats; bt++) {
+        const t = t0 + bt * spb, inBar = bt % song.beats;
+        brush(t, { dur: spb * 0.9, vol: 0.045, freq: 2600, q: 0.5, attack: spb * 0.4, bus: kit });               // the swish
+        if (song.beats === 4 ? inBar % 2 === 1 : inBar > 0) brush(t, { dur: 0.16, vol: 0.12, freq: 3200, q: 0.6, bus: kit });
+        brush(t, { dur: 0.09, vol: 0.05, freq: 6500, type: "highpass", bus: kit });                              // ride brush on the beat
+        if (song.beats === 4 ? inBar % 2 === 1 : inBar === 2) brush(t + (0.5 + SW) * spb, { dur: 0.07, vol: 0.035, freq: 6500, type: "highpass", bus: kit });   // ...and its swung skip
+        kick(t, inBar === 0 ? 0.22 : 0.1, kit);
+      }
+    }
+    // vinyl crackle, very light
+    if (beat) for (let t = 0; t < total; t += 0.08 + R() * 0.3) brush(when + t, { dur: 0.008, vol: 0.012 + R() * 0.02, freq: 2500, type: "highpass", bus: warm });
     return total;
   }
 
-  root.LessonMusic = { SONGS, schedule, loopLength };
+  root.LessonMusic = { SONGS, schedule, loopLength, improvise };
 })(typeof window !== "undefined" ? window : globalThis);
