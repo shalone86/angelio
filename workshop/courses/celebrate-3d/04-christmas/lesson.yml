@@ -14,7 +14,7 @@ kits: [christmas, east]                    # Bethlehem and the Holy Eve room (ch
 kicker: How We Celebrate · Christmas
 voice:                        # Cloudflare's Aura-2 voice, as on the website (his pick, Dec 16: Helena for a woman teacher)
   speaker: helena
-music: { song: adeste, volume: 0.2 }   # O Come, All Ye Faithful (three/music.js), under the voice; volume: his knob
+music: { song: adeste, volume: 0.08 }   # O Come, All Ye Faithful (three/music.js), under the voice; volume: his knob (he picked 8%, Dec 16)
 
 images:
   nativity: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }

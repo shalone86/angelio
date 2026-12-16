@@ -13,7 +13,7 @@ on the tetrapod. Incense smoke from his censer voxel (#ccffff, ported from Candl
    a double bass, 16 bars is the sweet spot: done (v3). Christmas uses `music: { song: adeste, volume }` (he picked it);
    three/player.js mixes it under the voice with LessonMusic.mix (ducks under speech, up a little in pauses; in the video
    too). His volume page: three/music-test/knob.mjs (artifact "Christmas: music volume", slug 32a4f4fb-…, db doc
-   mix/04-christmas: {volume, picks}); read it with db_get, put the volume in lesson.yml. Before live: Watch's
+   mix/04-christmas: {volume, picks}); he picked 8% (volume: 0.08) for Christmas, Dec 16. Likely a good default for all. Before live: Watch's
    lesson3d.html must load js/lesson3d/music.js (lesson3d-sync + sw.js ASSETS). Then: play it in three/player.js under the voice (and in the video export).
 1b. Voices (his pick, Dec 16): Cloudflare Aura-2 for every 3D lesson, `apollo` for men, `helena` for women (three/voice.py
    speaker without "_" = Aura, fetched from angelio.org/watch/api/tts; `respell:` fixes words: Catechism → Katakism, checked

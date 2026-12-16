@@ -463,7 +463,11 @@
     const lp = off.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; lp.connect(out);
     const files = await Promise.all(TL.sections.map(async (s) => {
       if (!s.audio || !s.words.length) return null;
-      try { const r = await fetch(s.audio); if (!r.ok) return null; return await off.decodeAudioData(await r.arrayBuffer()); } catch (e) { return null; }
+      try {
+        // a voice saved inside the page (data:) is unpacked here: some pages (claude.ai previews) refuse fetch() of it
+        if (s.audio.startsWith("data:")) { const b = atob(s.audio.slice(s.audio.indexOf(",") + 1)), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return await off.decodeAudioData(a.buffer); }
+        const r = await fetch(s.audio); if (!r.ok) return null; return await off.decodeAudioData(await r.arrayBuffer());
+      } catch (e) { return null; }
     }));
     let got = 0, missing = 0;
     TL.sections.forEach((s, si) => {
