@@ -55,16 +55,20 @@ def write(path, head, kids, pal, frames):
     open(path, "wb").write(head + b"MAIN" + struct.pack("<II", 0, len(body)) + body)
 
 
-def old_man_idle():
+def old_man_idle(pose="idle"):
     """His man standing idle, with his grandfather's balding gray head (from frame 1 of grandfather-idle, without the
-    praying hands in front). Each frame's head drops the way the man's does."""
-    head_b, kids, pal, man = read("man-idle")
+    praying hands in front). Each frame's head drops the way the man's does. pose kneel: his man-kneel body (his praying
+    hands in front kept); pose walk: his own grandfather-walk, without the cane."""
+    if pose == "walk":
+        head_b, kids, pal, gw = read("grandfather-walk")
+        return head_b, kids, pal, [[v for v in f if v[3] not in (INSIDE, "#663300")] for f in gw]
+    head_b, kids, pal, man = read(f"man-{pose}")
     _, _, _, gp = read("grandfather-idle")
     head = [(x, y, z, c) for x, y, z, c in gp[0] if z >= 4 and y >= 2 and c != INSIDE]
     out = []
     for f in man:
         dz = 7 - max(z for _, _, z, _ in f)  # frame 2: the head is one lower
-        body = [v for v in f if v[2] < 4 - dz]
+        body = [v for v in f if (v[2] < 4 - dz or v[1] < 2) and v[3] != INSIDE]
         out.append(body + [(x, y, z - dz, c) for x, y, z, c in head])
     return head_b, kids, pal, out
 
@@ -273,10 +277,10 @@ def monk_free(name):
     return head_b, kids, pal, [[v for v in f if v[3] != INSIDE] for f in frames]
 
 
-def mary_idle():
+def mary_idle(pose="idle"):
     """His woman as the Theotokos: the hair becomes a deep red veil with gold stars on the forehead and both shoulders,
-    the dress blue."""
-    head_b, kids, pal, woman = read("woman-idle")
+    the dress blue. pose: idle, walk or kneel (his woman's own frames)."""
+    head_b, kids, pal, woman = read(f"woman-{pose}")
     VEIL, STAR, DRESS_B, BELT_B = "#7b2333", "#ffd75e", "#2a4f8f", "#203d70"
     out = []
     for f in woman:
@@ -287,15 +291,16 @@ def mary_idle():
     return head_b, kids, pal, out
 
 
-def shepherd_idle():
+def shepherd_idle(pose="idle"):
     """His man with a head cloth: the hair becomes cloth, with a brown cord around the head, falling over the shoulders
-    and down the back."""
-    head_b, kids, pal, man = read("man-idle")
+    and down the back. pose: idle, walk or kneel (his man's own frames)."""
+    head_b, kids, pal, man = read(f"man-{pose}")
     CLOTH, BAND = "#e6d8b5", "#6b4a2b"
     out = []
     for f in man:
         top = max(z for _, _, z, _ in f)
         v = {(x, y, z): (BAND if z == top - 1 else CLOTH) if c == HAIR else c for x, y, z, c in f if c != INSIDE}
+        if pose == "kneel": v = {k: c for k, c in v.items() if k[1] >= 2 or c == "#cccc99" or k[2] < top - 4}
         for x in (1, 5):
             for y in (2, 3, 4): v[(x, y, top - 4)] = CLOTH  # over the shoulders
         for x in range(1, 6):
@@ -310,14 +315,15 @@ def shepherd_idle():
 CASSOCK, SURPLICE, CARDINAL, POPE, POPE_CAPE = "#151518", "#f4f1e8", "#b3141f", "#f7f5ee", "#e9e3d2"
 
 
-def clergy(rows, belt, trim=None, chest={}, beard=False):
-    head_b, kids, pal, frames = monk(DRESS, None, BELT, beard)
+def clergy(rows, belt, trim=None, chest={}, beard=False, pose="idle"):
+    head_b, kids, pal, frames = monk(DRESS, None, BELT, beard, pose)
     out = []
     for f in frames:
         top = 4 - (7 - max(z for _, _, z, _ in f))  # the head's lowest layer
         v, chest_now = {}, {k: c for k, c in chest.items() if k[2] < top}
         for x, y, z, c in f:
-            if c == DRESS: c = trim if trim and (x, y) == (3, 3) else rows[z]
+            # walking and kneeling bodies are shorter: color them from the shoulders down (the hem stays the hem)
+            if c == DRESS: c = trim if trim and (x, y) == (3, 3) else rows[z if pose == "idle" or z == 0 else min(3, z + 4 - top)]
             elif c == BELT: c = belt
             v[(x, y, z)] = c
         v.update(chest_now)
@@ -370,9 +376,9 @@ def jesus_idle():
     return h, k, p, put_hat(f, "halo")
 
 
-def joseph_idle():
+def joseph_idle(pose="idle"):
     """His bearded man in a long robe (the monk's body): green tunic, ochre mantle over the shoulders, brown belt."""
-    return clergy(["#3f6b4a", "#3f6b4a", "#b8863b", "#b8863b"], "#5a3b26", beard=True)
+    return clergy(["#3f6b4a", "#3f6b4a", "#b8863b", "#b8863b"], "#5a3b26", beard=True, pose=pose)
 
 
 SWADDLE, BAND = "#f4f1e8", "#c9b37e"
@@ -449,13 +455,26 @@ def holding(frames, things):
     return [f + [t for t in things if t[:3] not in {v[:3] for v in f}] for f in frames]
 
 
-SCROLL = [(x, 2, 1, "#efe3c2") for x in (2, 3, 4)] + [(1, 2, 1, "#7a5230"), (5, 2, 1, "#7a5230")]  # held in both hands
+PARCHMENT, ROD = "#efe3c2", "#7a5230"
+SCROLL = [(x, 2, 1, PARCHMENT) for x in (2, 3, 4)] + [(1, 2, 1, ROD), (5, 2, 1, ROD)]  # held in both hands (Zechariah's old one)
 
 
 def isaiah_idle():
-    """The prophet: his old man with a gray beard, a long robe (deep blue tunic, red mantle), holding a scroll."""
+    """The prophet: his old man with a gray beard, a long robe (deep blue tunic, red mantle), holding an open scroll out
+    in front with both hands, the way his altar server holds the cross: the hands come up from his sides to one voxel
+    out in front of him (y 1), and the scroll stands open just in front of them (y 0), its two rods in his hands."""
     h, k, p, f = robe_with(old_man_idle()[3], ["#2a3f7a", "#2a3f7a", "#9a2a2a", "#9a2a2a"], "#5a3b26", beard="#aaaaaa")
-    return h, k, p, holding(f, SCROLL)
+    out = []
+    for fr in f:
+        v = {(x, y, z): c for x, y, z, c in fr if not (x in (1, 5) and z == 1)}  # his hands come up from his sides
+        for x in (1, 5):
+            v[(x, 1, 2)] = "#cccc99"   # hands (his skin marker), holding the rods
+            for z in (1, 2, 3): v[(x, 0, z)] = ROD
+        for x in (2, 3, 4):
+            for z in (1, 2): v[(x, 0, z)] = PARCHMENT  # below his beard
+        v[(2, 0, 2)] = v[(4, 0, 1)] = "#3a2a20"  # writing
+        out.append([(*k, c) for k, c in v.items()])
+    return h, k, p, out
 
 
 def zechariah_idle():
@@ -531,6 +550,33 @@ def angel_idle():
     return head_b, kids, pal, out
 
 
+def augustine_idle():
+    """A bishop of the first centuries, as the icons show the early Fathers (Augustine, Nicholas, Basil): his Eastern
+    priest's phelonion (the old bell-shaped vestment both East and West wore), the bishop's white omophorion with red
+    crosses, no mitre (it came centuries later), bare head with the halo of a saint."""
+    return with_hat(lambda: recolor_top("east-priest-phelonion-idle", omophorion), "halo")
+
+
+BRUSH, TUFT = "#7a5230", "#d9c68a"
+
+
+def east_priest_sprinkle():
+    """His Eastern priest (phelonion) blessing with holy water: his right hand raised with the sprinkler (a wooden handle
+    and a straw tuft) up when his head is up, flicked forward and down when it drops (his own idle frames)."""
+    head_b, kids, pal, frames = read("east-priest-phelonion-idle")
+    out = []
+    for f in frames:
+        top = 4 - (7 - max(z for _, _, z, _ in f))  # the head's lowest layer
+        v = {(x, y, z): c for x, y, z, c in f if c != INSIDE and not (x == 2 and c == "#cccc99" and z < top)}  # his right hand leaves his side
+        up = max(z for _, _, z, _ in f) == 7  # his idle frame where the head is up: the hand is up too
+        if up:
+            v.update({(1, 3, top - 1): "#ffcc66", (1, 3, top): "#cccc99", (1, 3, top + 1): BRUSH, (1, 3, top + 2): BRUSH, (1, 3, top + 3): TUFT, (1, 2, top + 3): TUFT})
+        else:
+            v.update({(1, 3, top - 1): "#ffcc66", (1, 2, top - 1): "#ffcc66", (1, 1, top - 1): "#cccc99", (1, 0, top - 1): BRUSH, (1, 0, top - 2): TUFT})
+        out.append([(*k, c) for k, c in v.items()])
+    return head_b, kids, pal, out
+
+
 MAKERS = {"old-man-idle": old_man_idle,
           **{k: (lambda v=v: nun(*v)) for k, v in NUNS.items()},
           **{k: (lambda v=v: monk(*v)) for k, v in MONKS.items()},
@@ -547,7 +593,13 @@ MAKERS = {"old-man-idle": old_man_idle,
           "jesus-idle": jesus_idle,
           "mayor-idle": lambda: with_hat(lambda: read("man-idle"), "top-hat"),
           "mayor-walk": lambda: with_hat(lambda: read("man-walk"), "top-hat"),
-          "joseph-idle": joseph_idle, "isaiah-idle": isaiah_idle, "zechariah-idle": zechariah_idle,
+          "joseph-idle": joseph_idle,
+          # walking and praying (his own walk and kneel frames, dressed the same way)
+          **{f"{n}-{pose}": (lambda m=m, pose=pose: m(pose)) for n, m in (("mary", mary_idle), ("joseph", joseph_idle), ("shepherd", shepherd_idle)) for pose in ("walk", "kneel")},
+          **{f"magi-old-{pose}": (lambda pose=pose: with_hat(lambda: old_man_idle(pose), "crown-red")) for pose in ("walk", "kneel")},
+          **{f"magi-bearded-{pose}": (lambda pose=pose: with_hat(lambda: monk_free(f"man-beard-{pose}"), "crown-blue")) for pose in ("walk", "kneel")},
+          **{f"magi-young-{pose}": (lambda pose=pose: with_hat(lambda: monk_free(f"man-{pose}"), "crown-green")) for pose in ("walk", "kneel")},
+          "augustine-idle": augustine_idle, "east-priest-sprinkle": east_priest_sprinkle, "isaiah-idle": isaiah_idle, "zechariah-idle": zechariah_idle,
           "elizabeth-idle": elizabeth_idle, "john-baptist-idle": john_baptist_idle, "gabriel-idle": gabriel_idle,
           "angel-halo-idle": lambda: with_hat(angel_idle, "halo"), "baby-idle": baby_idle, "baby-lying-idle": baby_lying_idle, "angel-idle": angel_idle,
           "pope-triregnum-idle": lambda: with_hat(lambda: recolor_top("priest-mass-idle", pallium), "triregnum"),
