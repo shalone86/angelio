@@ -18,10 +18,30 @@
   // the outcome happens. A build question has one step per piece, each with its own wait. Played straight through
   // (or exported), the clock just runs past every wait, so the video shows the outcomes with no one there.
   /** His pose frames: one <body>-poses.vox per body (Angelio's docs/diorama-poses.md). point (10) is new, for hosts. */
-  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, "hold-wide": 9, "hold-close": 9, "hold-one": 9 };
+  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, "hold-wide": 9, "hold-close": 9, "hold-one": 9, "hold-left": 9 };
   /** His <body>-poses.vox (Dec 15, 2026): 12 frames, counted from 0 here. stand plays 0 and 1 (his idle); hold is two hands close. */
   const SHEET = { stand: [0, 1], walk: [2, 3], kneel: [4], pray: [4], sit: [5], wave: [6], reach: [7], peek: [8], "hold-wide": [9], "hold-close": [10], hold: [10], "hold-one": [11], point: [0, 1] };
   const HAND = "#00ff00";                                         // where the hand holds things (never drawn)
+  // From his poses file: the left-hand hold (his right-hand hold with the arm mirrored), and each arm gesture done over
+  // his idle too (what the arm changes from frame 0, put on frame 1), so a figure holding or reaching still bobs.
+  const GESTURES = [6, 7, 9, 10, 11, 12];
+  function sheetFrames(list) {
+    const L = list.slice(), ids = { ...SHEET }, key = (c) => `${c[0]},${c[1]},${c[2]}`;
+    const map = (f) => new Map(f.map((c) => [key(c), c]));
+    const diff = (a, b) => { const A = map(a), B = map(b); return { add: [...B.values()].filter((c) => A.get(key(c))?.[3] !== c[3]), del: [...A.values()].filter((c) => !B.has(key(c))) }; };
+    const apply = (f, d, fx = (c) => c) => { const M = map(f); for (const c of d.del) M.delete(key(fx(c))); for (const c of d.add) { const m = fx(c); M.set(key(m), m); } return [...M.values()]; };
+    const has = (i) => L[i]?.length;
+    if (has(0) && has(11) && !has(12)) {
+      const xs = L[0].map((c) => c[0]), mid = Math.min(...xs) + Math.max(...xs);
+      L[12] = apply(L[0], diff(L[0], L[11]), (c) => [mid - c[0], c[1], c[2], c[3]]); ids["hold-left"] = [12];
+    }
+    if (has(0) && has(1)) for (const g of GESTURES) {
+      if (!has(g)) continue;
+      const n = L.push(apply(L[1], diff(L[0], L[g]))) - 1;
+      for (const [name, v] of Object.entries(ids)) if (v.length === 1 && v[0] === g) ids[name] = [g, n];
+    }
+    return { L, ids };
+  }
   // The line shown with a question: its own `q:`, else the first sentence that asks something, else the last sentence.
   const askLine = (say) => {
     const ss = String(say || "").match(/[^.!?]+[.!?]+/g) || [String(say || "")];
@@ -507,9 +527,10 @@
     };
     const meshes = frames.map(build);
     const extra = {};
+    let sheetIds = SHEET;
     for (const [k, list] of Object.entries(poses || {})) {
       const fr = (Array.isArray(list?.[0]?.[0]) ? list : [list]).filter((f) => f?.length);
-      if (k === "sheet") { extra.sheet = list.map((f) => (f?.length ? build(f, 1) : null)); continue; }   // frame numbers matter here
+      if (k === "sheet") { const { L, ids } = sheetFrames(list); extra.sheet = L.map((f) => (f?.length ? build(f, 1) : null)); sheetIds = ids; continue; }   // frame numbers matter here
       if (fr.length) extra[k] = fr.map((f) => build(f, 1));
     }
     const all = [...meshes, ...Object.values(extra).flat().filter(Boolean)];
@@ -524,7 +545,7 @@
       // walking: his walk frames in step (else the idle, bobbing); kneel or pray: his kneel model; else his idle
       // his poses file has them all: each pose its frames (SHEET), the hand where he painted it
       if (extra.sheet) {
-        const ids = (walk ? SHEET.walk : SHEET[poseName] || SHEET.stand).filter((k) => extra.sheet[k]);
+        const S = sheetIds, ids = (walk ? S.walk : S[poseName] || S.stand).filter((k) => extra.sheet[k]);
         const k = walk ? Math.floor(walk.phase / Math.PI) % ids.length : Math.floor(idle / 0.6) % ids.length;
         const m = extra.sheet[ids[k]] ?? extra.sheet[0] ?? meshes[0];
         all.forEach((x) => { x.visible = false; }); m.visible = true;
