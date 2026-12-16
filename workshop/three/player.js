@@ -456,7 +456,10 @@
 
   // ───────── sound: the voice files at their sections (beeps where a file is missing), chimes, chalk ─────────
   const SR = 48000;
-  let voiceBuf = null, voiceKind = "none";
+  // voiceBuf: the voice, chimes and chalk, played live (it stops at a question and starts again after it); the music
+  // plays live on its own (musicLoop), straight through the questions, so it never stutters. soundBuf: both mixed, for
+  // the video (which never waits).
+  let voiceBuf = null, soundBuf = null, musicLoop = null, voiceKind = "none";
   async function makeVoice() {
     const off = new OfflineAudioContext(1, Math.ceil((TL.duration + 0.5) * SR), SR);
     const out = off.createGain(); out.gain.value = 0.95; out.connect(off.destination);
@@ -486,13 +489,7 @@
       }
     });
     voiceKind = got && !missing ? "voice" : got ? "some" : "beeps";
-    // the lesson's music (`music: {song, volume}`, three/music.js), quietly under the voice, ducking while words are spoken
-    const M = LESSON.music, LM = window.LessonMusic;
-    if (M && LM?.SONGS[M.song]) {
-      const spans = TL.sections.filter((s) => s.words.length).map((s) => [s.words[0][0], s.words[s.words.length - 1][1]]);
-      const loop = await LM.render(M.song, { sampleRate: SR });
-      LM.mix(off, off.destination, loop, { duration: TL.duration + 0.5, volume: M.volume ?? 0.3, spans });
-    }
+
     for (const cue of TL.cues) {
       if (cue.chime) [[1046.5, 0], [1568, 0.06], [2093, 0.12]].forEach(([f, d]) => {   // a little bell when an answer lands
         const o = off.createOscillator(), g = off.createGain(), t0 = cue.t + d;
@@ -513,7 +510,19 @@
       }
     }
     voiceBuf = await off.startRendering();
+    // the lesson's music (`music: {song, volume}`, three/music.js): one loop, built once
+    if (MUSIC) musicLoop = await window.LessonMusic.render(MUSIC.song, { sampleRate: SR });
+    soundBuf = voiceBuf;
+    if (musicLoop) {                                                    // the video's sound: the voice with the music under it
+      const off2 = new OfflineAudioContext(1, voiceBuf.length, SR), v = off2.createBufferSource();
+      v.buffer = voiceBuf; v.connect(off2.destination); v.start(0);
+      window.LessonMusic.mix(off2, off2.destination, musicLoop, { duration: voiceBuf.duration, volume: MUSIC.volume ?? 0.3, spans: SPEECH });
+      soundBuf = await off2.startRendering();
+    }
   }
+  const MUSIC = LESSON.music && window.LessonMusic?.SONGS[LESSON.music.song] ? LESSON.music : null;
+  const SPEECH = TL.sections.filter((s) => s.words.length).map((s) => [s.words[0][0], s.words[s.words.length - 1][1]]);
+  const speaking = (x) => SPEECH.some(([a, b]) => x >= a - 0.4 && x <= b + 0.6);
   const voiceReady = makeVoice().catch(() => null);
 
   // ───────── the clock ─────────
@@ -537,17 +546,34 @@
     }
   }
   function stopAudio() { if (src) { try { src.stop(); } catch (e) {} src.disconnect(); src = null; } }
+  // the music, live: its own loop that keeps going through questions; only pause (or the end) stops it
+  let mus = null, musGain = null;
+  function startMusic() {
+    if (mus || !actx || !musicLoop) return;
+    const buf = actx.createBuffer(2, musicLoop.channels[0].length, musicLoop.sampleRate);
+    musicLoop.channels.forEach((d, ch) => buf.getChannelData(ch).set(d));
+    musGain = actx.createGain(); musGain.gain.setValueAtTime(0, actx.currentTime); musGain.connect(actx.destination);
+    mus = actx.createBufferSource(); mus.buffer = buf; mus.loop = true; mus.connect(musGain);
+    mus.start(0, (t % musicLoop.duration));
+  }
+  function stopMusic() { if (mus) { try { mus.stop(); } catch (e) {} mus.disconnect(); mus = null; musGain = null; } }
+  function duckMusic() {                                                // under the voice while words are spoken, up a little between
+    if (!musGain) return;
+    const v = (MUSIC.volume ?? 0.3) * (speaking(t) && !waiting ? 1 : 1.5);
+    musGain.gain.setTargetAtTime(v, actx.currentTime, 0.25);
+  }
   const clockNow = () => src ? t0 + (actx.currentTime - at0) : t0 + (performance.now() / 1000 - perf0);
   async function play() {
     if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
     if (actx && actx.state === "suspended") actx.resume().catch(() => {});
-    if (!voiceBuf) { const pb = document.getElementById("play"), was = pb && pb.textContent; if (pb) pb.textContent = "Getting the sound ready…"; await voiceReady; if (pb) pb.textContent = was; }   // (a slow phone: say so)
+    if (!soundBuf) { const pb = document.getElementById("play"), was = pb && pb.textContent; if (pb) pb.textContent = "Getting the sound ready…"; await voiceReady; if (pb) pb.textContent = was; }   // (a slow phone: say so)
     await voiceReady;
     if (t >= TL.duration - 0.05) { t = 0; answered.clear(); wrongs.clear(); firstTry.clear(); orders = new Map(); }
     playing = true; if (!waiting) startAudio(t);
+    startMusic();
     ui();
   }
-  function pause() { playing = false; stopAudio(); ui(); }
+  function pause() { playing = false; stopAudio(); stopMusic(); ui(); }
   function seek(nt) {
     t = clamp(nt, 0, TL.duration); waiting = null;
     for (const s of STEPS) if (s.autoAt > t) { answered.delete(s.id); wrongs.delete(s.id); firstTry.delete(s.id); }
@@ -687,13 +713,14 @@
   function frame(nowMs) {
     requestAnimationFrame(frame);
     const now = nowMs / 1000;
+    if (MUSIC && mus) duckMusic();
     if (playing && !waiting) {
       let nt = clockNow();
       if (mode === "play") for (const s of STEPS) {
         if (!answered.has(s.id) && t < s.waitAt && nt >= s.waitAt) { nt = s.waitAt; waiting = s; waitStart = now; stopAudio(); ui(); break; }
       }
       if (nt >= TL.duration) {
-        nt = TL.duration; playing = false; stopAudio(); ui();
+        nt = TL.duration; playing = false; stopAudio(); if (musGain) musGain.gain.setTargetAtTime(0, actx.currentTime, 0.8); setTimeout(stopMusic, 4000); ui();
         // the end: tell the page around it (Watch & Sing) how many questions the child got right the first time
         if (mode === "play" && parent !== window) try {
           const right = STEPS.filter((s) => firstTry.get(s.id)).length;
@@ -721,7 +748,7 @@
   window.LessonPlayer = { get t() { return t; }, get waiting() { return waiting; }, get hits() { return lastHits; }, stage, steps: STEPS, sections: TL.sections,
     // for the studio's video export (three/export.js): the same overlay and sound, drawn frame by frame
     lesson: LESSON, timeline: TL, images: IMAGES, drawOverlay, newCanvas, sampleRate: SR, pause: () => pause(),
-    voice: () => voiceReady.then(() => voiceBuf) };
+    voice: () => voiceReady.then(() => soundBuf) };
 
   // ───────── sizes ─────────
   const spoken = TL.sections.reduce((s, x) => s + x.spoken, 0);
@@ -757,7 +784,7 @@
       }
       if (!vcfg) throw new Error("This browser can't make H.264 video.");
       let acfg = null;
-      if ("AudioEncoder" in window && voiceBuf) for (const cfg of [{ codec: "mp4a.40.2", sampleRate: SR, numberOfChannels: 1, bitrate: 96000 }, { codec: "opus", sampleRate: SR, numberOfChannels: 1, bitrate: 64000 }]) {
+      if ("AudioEncoder" in window && soundBuf) for (const cfg of [{ codec: "mp4a.40.2", sampleRate: SR, numberOfChannels: 1, bitrate: 96000 }, { codec: "opus", sampleRate: SR, numberOfChannels: 1, bitrate: 64000 }]) {
         if ((await AudioEncoder.isConfigSupported(cfg).catch(() => ({}))).supported) { acfg = cfg; break; }
       }
       const muxer = new Mp4Muxer.Muxer({
@@ -792,7 +819,7 @@
         say("Adding the sound…");
         const aenc = new AudioEncoder({ output: (ch, meta) => muxer.addAudioChunk(ch, meta), error: (e) => { fail = e; } });
         aenc.configure(acfg);
-        const data = voiceBuf.getChannelData(0), step = 4800, end = Math.min(data.length, Math.ceil(TL.duration * SR));
+        const data = soundBuf.getChannelData(0), step = 4800, end = Math.min(data.length, Math.ceil(TL.duration * SR));
         for (let i = 0; i < end; i += step) {
           const n = Math.min(step, end - i);
           const ad = new AudioData({ format: "f32-planar", sampleRate: SR, numberOfFrames: n, numberOfChannels: 1, timestamp: Math.round(i / SR * 1e6), data: data.slice(i, i + n) });
