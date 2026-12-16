@@ -461,19 +461,16 @@ SCROLL = [(x, 2, 1, PARCHMENT) for x in (2, 3, 4)] + [(1, 2, 1, ROD), (5, 2, 1, 
 
 def isaiah_idle():
     """The prophet: his old man with a gray beard, a long robe (deep blue tunic, red mantle), holding an open scroll out
-    in front with both hands, the way his altar server holds the cross: the hands come up from his sides to one voxel
-    out in front of him (y 1), and the scroll stands open just in front of them (y 0), its two rods in his hands."""
+    in front of him: his hands, at his sides, come forward one voxel to hold it (his old scroll, rods at the ends)."""
     h, k, p, f = robe_with(old_man_idle()[3], ["#2a3f7a", "#2a3f7a", "#9a2a2a", "#9a2a2a"], "#5a3b26", beard="#aaaaaa")
     out = []
     for fr in f:
-        v = {(x, y, z): c for x, y, z, c in fr if not (x in (1, 5) and z == 1)}  # his hands come up from his sides
-        for x in (1, 5):
-            v[(x, 1, 2)] = "#cccc99"   # hands (his skin marker), holding the rods
-            for z in (1, 2, 3): v[(x, 0, z)] = ROD
-        for x in (2, 3, 4):
-            for z in (1, 2): v[(x, 0, z)] = PARCHMENT  # below his beard
-        v[(2, 0, 2)] = v[(4, 0, 1)] = "#3a2a20"  # writing
-        out.append([(*k, c) for k, c in v.items()])
+        v = {(x, y, z): c for x, y, z, c in fr}
+        hands = [(x, y, z) for (x, y, z), c in v.items() if c == "#cccc99" and z == 1 and x in (1, 5)]
+        for x, y, z in hands: v[(x, y - 1, z)] = "#cccc99"  # each hand reaches one forward, still joined to the arm
+        y0 = min(y for x, y, z in hands) - 2
+        v.update({(x, y0, 1): c for x, _, _, c in SCROLL})  # the scroll just in front of the hands
+        out.append([(x, y - y0, z, c) for (x, y, z), c in v.items()] if y0 < 0 else [(*k2, c) for k2, c in v.items()])
     return h, k, p, out
 
 
@@ -554,7 +551,14 @@ def augustine_idle():
     """A bishop of the first centuries, as the icons show the early Fathers (Augustine, Nicholas, Basil): his Eastern
     priest's phelonion (the old bell-shaped vestment both East and West wore), the bishop's white omophorion with red
     crosses, no mitre (it came centuries later), bare head with the halo of a saint."""
-    return with_hat(lambda: recolor_top("east-priest-phelonion-idle", omophorion), "halo")
+    def omo(x, y, z, c, top):  # the omophorion all white on the shoulders (his idle frames show them at different
+        if c in ("#ffcc66", "#ffff33", "#000011") and z == top - 1: return SURPLICE  # depths), a red cross on the chest
+        c = omophorion(x, y, z, c, top)
+        return "#ffcc66" if c == "#ffff33" else c  # stole the same color as the vestment, so his idle doesn't flash yellow
+    def made():
+        h, k, p, f = recolor_top("east-priest-phelonion-idle", omo)
+        return h, k, p, [f[0], f[1], f[0]]  # his third idle frame puts a black cap on: the bishop keeps his bare head
+    return with_hat(made, "halo")
 
 
 BRUSH, TUFT = "#7a5230", "#d9c68a"
