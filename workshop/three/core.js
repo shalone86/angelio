@@ -289,12 +289,12 @@
         if (c.go) { st.place = c.go === "home" ? null : c.go; st.placeAt = c.t; }
         if (c.show) for (const n of [].concat(c.show)) st.shown[n] = c.t;
         if (c.hide) for (const n of [].concat(c.hide)) st.shown[n] = -c.t;
-        if (c.light) st.on[c.light] = c.t;
+        if (c.light) for (const n of [].concat(c.light)) st.on[n] = c.t;          // one part, or a list of them
         // `holds: { bread: kid }`: the thing (a prop, or one a set offers as `held`) stays in that person's hand (his
         // #00FF00 voxel in a hold pose) until `holds: { bread: none }`
         // #00FF00 voxel in a hold pose) until `holds: { bread: none }`; handed to someone else, it goes over hand to hand
         if (c.holds) for (const [thing, who] of Object.entries(c.holds)) st.holds[thing] = { who: who === "none" ? null : who, from: st.holds[thing]?.who ?? null, at: c.t };
-        if (c.unlight) delete st.on[c.unlight];
+        if (c.unlight) for (const n of [].concat(c.unlight)) delete st.on[n];
         if (c.place) st.placed[c.place] = c.t;
         if (c.write) st.written[c.write] = { t: c.t, text: c.text };
         if (c.picture) st.pictures[c.picture] = { image: c.image, t: c.t };

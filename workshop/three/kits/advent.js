@@ -84,7 +84,7 @@
     let r = 0;
     return {
       ...base,
-      marks: { ...base.marks, wreath: { pos: [-2.3, 0.95, -1.25], face: 0.4 } },
+      marks: { ...base.marks, wreath: { pos: [-2.3, 0.95, -1.25], face: -1.35 /* turned so the rose candle faces the wreath shot */ } },
       shots: { ...base.shots, wreath: { pos: [-1.5, 1.5, 0.4], look: [-2.3, 1.05, -1.25] } },
       solids: [...base.solids, [-2.3, -1.25, 0.5, 0.5, 1.0]], solidNames: [...base.solidNames, "the wreath stand"],
       parts: { ...(base.parts || {}), "church.rose": { fade: 2, set(v) { r = v; } } },
