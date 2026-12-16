@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · Thumbnail</title>
+<link rel="icon" href="data:,">
+<style>
+@font-face { font-family: 'Fredoka'; src: url('/fonts/Fredoka.woff2') format('woff2'); font-weight: 300 700; font-display: block; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; background: #1e2740; }
+#thumb {
+  position: relative; width: 1280px; height: 720px; overflow: hidden;
+  background: linear-gradient(150deg, #1b4d96 0%, #2c78c8 52%, #23a2c4 100%);
+  user-select: none;
+}
+#halo {
+  position: absolute; left: 50%; top: 256px; transform: translate(-50%, -50%);
+  width: 920px; height: 580px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(255,244,205,.42) 0%, rgba(255,228,160,.14) 34%, rgba(255,228,160,0) 68%);
+}
+.star {
+  position: absolute; pointer-events: none; color: rgba(255,243,190,.78);
+  font-size: 40px; line-height: 1; font-family: system-ui, sans-serif;
+}
+#hero {
+  position: absolute; left: 0; top: 18px; width: 1280px; height: 472px; display: block;
+  filter: drop-shadow(0 14px 18px rgba(10,14,26,.34));
+}
+#titles {
+  position: absolute; left: 165px; right: 165px; bottom: 30px;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.tline {
+  font-family: 'Fredoka', sans-serif; font-weight: 700; text-transform: uppercase;
+  color: #FFE58A; letter-spacing: .03em; line-height: .96; white-space: nowrap;
+  text-shadow: 0 7px 0 #5E3809, 0 13px 16px rgba(0,0,0,.36);
+}
+#lead { font-size: 42px; margin-bottom: 4px; text-shadow: 0 5px 0 #5E3809, 0 9px 12px rgba(0,0,0,.34); }
+#title { font-size: 112px; }
+</style>
+</head>
+<body>
+<div id="thumb">
+  <span class="star" style="left:154px;top:120px">✦</span>
+  <span class="star" style="right:178px;top:110px">✦</span>
+  <span class="star" style="left:282px;top:52px;font-size:26px">✦</span>
+  <span class="star" style="right:288px;bottom:168px;font-size:28px">✦</span>
+  <div id="halo"></div>
+  <canvas id="hero" width="1280" height="472"></canvas>
+  <div id="titles">
+    <div id="lead" class="tline"></div>
+    <div id="title" class="tline"></div>
+  </div>
+</div>
+<script type="application/json" id="lesson-data">{{LESSON_JSON}}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/three/core.js?v={{V_CORE}}"></script>
+{{KITS}}
+<script>
+(function () {
+  "use strict";
+  const LESSON = JSON.parse(document.getElementById("lesson-data").textContent || "{}");
+  const T = LESSON.thumb || {};
+  const { PROPS, Vox } = window.LessonCore;
+
+  // 1. Background gradient (locked Option 1 Celestial Glow, no bubbles)
+  const bg = Array.isArray(T.bg) && T.bg.length >= 3 ? T.bg : ["#1b4d96", "#2c78c8", "#23a2c4"];
+  document.getElementById("thumb").style.background = `linear-gradient(150deg, ${bg[0]} 0%, ${bg[1]} 52%, ${bg[2]} 100%)`;
+
+  // 2. Title + lead split matching KidsThumb.tsx
+  const LEAD_RE = /^(what|who|why|how|when|where)\s+(is|was|are|were|does|do|did)\b/i;
+  let lead = T.lead, title = T.title;
+  if (lead == null && title == null) {
+    const raw = String(LESSON.title || "");
+    const m = LEAD_RE.exec(raw);
+    lead = m ? raw.slice(0, m[0].length) : "";
+    title = (m ? raw.slice(m[0].length) : raw).trim();
+  }
+  const leadEl = document.getElementById("lead");
+  const titleEl = document.getElementById("title");
+  leadEl.textContent = lead || "";
+  leadEl.style.display = lead ? "" : "none";
+  titleEl.textContent = title || "";
+
+  function fitTitle() {
+    let fs = 112;
+    titleEl.style.fontSize = fs + "px";
+    while (fs > 56 && titleEl.scrollWidth > 950) {
+      fs -= 3;
+      titleEl.style.fontSize = fs + "px";
+    }
+    leadEl.style.fontSize = Math.round(Math.max(28, fs * 0.4)) + "px";
+  }
+  fitTitle();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
+
+  // 3. Render 3D hero using strict solid-bounds sizing rule
+  const hash = (x, y, z) => (((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 3, 83492791)) >>> 0) % 1000) / 1000;
+  const tint = (hex, amt) => (x, y, z) => {
+    const n = parseInt(hex.slice(1), 16), k = 1 + (hash(x, y, z) - 0.5) * 2 * amt;
+    const ch = (v) => Math.max(0, Math.min(255, Math.round(v * k))).toString(16).padStart(2, "0");
+    return "#" + ch((n >> 16) & 255) + ch((n >> 8) & 255) + ch(n & 255);
+  };
+  const glow = (color, size) => {
+    const mat = new THREE.ShaderMaterial({
+      uniforms: { color: { value: new THREE.Color(color) }, amt: { value: 1 }, push: { value: size * 0.4 } },
+      vertexShader: "uniform float push; varying vec2 vUv; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position,1.0); mv.xyz += normalize(-mv.xyz) * min(push, max(0.0, length(mv.xyz) - 0.25)); gl_Position = projectionMatrix * mv; }",
+      fragmentShader: "uniform vec3 color; uniform float amt; varying vec2 vUv; void main(){ float d = length(vUv-0.5)*2.0; float a = pow(max(0.0,1.0-d),2.4)*amt; gl_FragColor = vec4(color*a, a*0.55); }",
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    });
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), mat);
+    m.userData.billboard = true;
+    return m;
+  };
+  function makeChar(cells, targetHeight) {
+    const v = new Vox();
+    let minY = Infinity, maxY = -Infinity;
+    for (const [x, y, z, c] of cells) { v.set(x, y, z, c); if (y < minY) minY = y; if (y > maxY) maxY = y; }
+    const V = targetHeight / Math.max(1, maxY - minY + 1);
+    const mesh = v.mesh(THREE, V, { shadow: false });
+    mesh.position.y = -minY * V;
+    const g = new THREE.Group(); g.add(mesh);
+    return g;
+  }
+
+  const canvas = document.getElementById("hero");
+  const W = canvas.width, H = canvas.height;
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, preserveDrawingBuffer: true });
+  renderer.setSize(W, H, false);
+  renderer.setClearColor(0x000000, 0);
+
+  const scene = new THREE.Scene();
+  const fov = 32;
+  const cam = new THREE.PerspectiveCamera(fov, W / H, 0.05, 50);
+  scene.add(new THREE.HemisphereLight("#ffffff", "#5a6c7a", 0.78));
+  const key = new THREE.DirectionalLight("#fff5df", 0.72); key.position.set(2.5, 4.2, 3.5); scene.add(key);
+  const rim = new THREE.DirectionalLight("#d8f4ff", 0.22); rim.position.set(-2.5, 2.5, -2.5); scene.add(rim);
+
+  const root = new THREE.Group();
+  scene.add(root);
+
+  for (const h of [].concat(T.hero || [])) {
+    let obj = null;
+    if (h.kit && PROPS[h.kit]) {
+      const built = PROPS[h.kit](THREE, { glow, Vox, tint, spec: h });
+      for (const pl of [].concat(h.place || [])) built.places?.[pl]?.set(1);
+      for (const p of Object.values(built.parts || {})) p.set?.(0, 0);
+      for (const li of [].concat(h.light || [])) built.parts?.[li]?.set(1, 0);
+      obj = built.group;
+    } else if (h.cells?.length) {
+      obj = makeChar(h.cells, h.size ?? 1.05);
+    }
+    if (!obj) continue;
+    if (h.pos) obj.position.set(...h.pos);
+    if (h.face != null) obj.rotation.y = h.face;
+    if (h.scale != null) obj.scale.setScalar(h.scale);
+    root.add(obj);
+  }
+
+  // Exact solid-only bounding box (handles InstancedMesh properly and ignores billboards & invisible hitboxes)
+  root.updateMatrixWorld(true);
+  const solidBox = new THREE.Box3(), tmpB = new THREE.Box3(), oneB = new THREE.Box3(), mm = new THREE.Matrix4();
+  root.traverse((m) => {
+    if (!m.isMesh || !m.visible || m.userData.billboard) return;
+    if (!m.material || m.material.visible === false || m.material.isShaderMaterial) return;
+    let p = m; while (p) { if (!p.visible) return; p = p.parent; }
+    if (m.isInstancedMesh) {
+      if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+      const lb = new THREE.Box3();
+      for (let k = 0; k < m.count; k++) { m.getMatrixAt(k, mm); oneB.copy(m.geometry.boundingBox).applyMatrix4(mm); lb.union(oneB); }
+      tmpB.copy(lb).applyMatrix4(m.matrixWorld);
+    } else {
+      tmpB.setFromObject(m);
+    }
+    if (!tmpB.isEmpty()) solidBox.union(tmpB);
+  });
+
+  if (!solidBox.isEmpty()) {
+    const center = solidBox.getCenter(new THREE.Vector3());
+    const dir = new THREE.Vector3(...(Array.isArray(T.cam) && T.cam.length === 3 ? T.cam : [0.14, 0.28, 1.0])).normalize();
+    const right = new THREE.Vector3(0, 1, 0).cross(dir).normalize();
+    const up = new THREE.Vector3().crossVectors(dir, right).normalize();
+
+    const corners = [
+      [solidBox.min.x, solidBox.min.y, solidBox.min.z], [solidBox.min.x, solidBox.min.y, solidBox.max.z],
+      [solidBox.min.x, solidBox.max.y, solidBox.min.z], [solidBox.min.x, solidBox.max.y, solidBox.max.z],
+      [solidBox.max.x, solidBox.min.y, solidBox.min.z], [solidBox.max.x, solidBox.min.y, solidBox.max.z],
+      [solidBox.max.x, solidBox.max.y, solidBox.min.z], [solidBox.max.x, solidBox.max.y, solidBox.max.z],
+    ];
+    let minR = Infinity, maxR = -Infinity, minU = Infinity, maxU = -Infinity, maxF = -Infinity;
+    const rel = new THREE.Vector3();
+    for (const [x, y, z] of corners) {
+      rel.set(x - center.x, y - center.y, z - center.z);
+      const r = rel.dot(right), u = rel.dot(up), f = rel.dot(dir);
+      if (r < minR) minR = r; if (r > maxR) maxR = r;
+      if (u < minU) minU = u; if (u > maxU) maxU = u;
+      if (f > maxF) maxF = f;
+    }
+    const spanW = maxR - minR, spanH = maxU - minU;
+    const tanHalf = Math.tan(THREE.MathUtils.degToRad(fov / 2));
+    // Fill ~88% of the 472px hero band (~58% of total 720px thumbnail height) and cap width at 62% of 1280px
+    const d = Math.max(
+      (spanH / 2) / (0.88 * tanHalf) + maxF,
+      (spanW / 2) / (0.62 * tanHalf * cam.aspect) + maxF
+    );
+    const target = center.clone().addScaledVector(right, (minR + maxR) / 2).addScaledVector(up, (minU + maxU) / 2);
+    cam.position.copy(target).addScaledVector(dir, d);
+    cam.lookAt(target);
+    scene.traverse((o) => { if (o.userData.billboard) o.quaternion.copy(cam.quaternion); });
+    renderer.render(scene, cam);
+  }
+})();
+</script>
+</body>
+</html>

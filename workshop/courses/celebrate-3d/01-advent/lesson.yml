@@ -13,6 +13,11 @@ kicker: How We Celebrate · Advent
 voice:                        # Cloudflare's Aura-2 voice, as on the website (his pick, Dec 16: Arcas for a man teacher; Apollo was not good)
   speaker: arcas
 music: { song: veni-emmanuel, volume: 0.08 }   # O Come, O Come, Emmanuel (three/music.js), under the voice at his 8%
+thumb:
+  bg: ["#331d6b", "#5c33a8", "#8e48b8"]
+  cam: [0.16, 0.50, 1.0]
+  hero:
+    - { kit: advent-wreath, place: [candle1, candle2, candle3, candle4], light: [candle1, candle2, candle3] }
 
 images:                       # real pictures (icons, paintings, photos), saved with the lesson
   nativity: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }

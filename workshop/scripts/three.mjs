@@ -197,6 +197,17 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
     // his posed statue (Drawings checklist, lesson-latin-statue-*) wins over the standing figure
     sp.statues = { mary: one('lesson-latin-statue-mary', null) ?? one('mary-idle', { hair: '#3a2414', eyes: '#2a1a10', skin: '#d8a878' }), jesus: one('lesson-latin-statue-jesus', null) ?? one('jesus-idle', { hair: '#3a2414', eyes: '#2a1a10', skin: '#c89060' }) };
   }
+  // Thumbnail hero figures (`thumb.hero`): load his voxel characters with their look and recolor rules.
+  for (const h of [].concat(L.thumb?.hero ?? [])) {
+    if (!h?.figure) continue;
+    let cells = (deps.figure ?? figureCells)(h.figure, h.look);
+    if (cells?.length && Array.isArray(cells[0]?.[0])) cells = cells[0];
+    if (cells?.length && h.recolor) {
+      const to = Object.fromEntries(Object.entries(h.recolor).map(([k, v]) => [k.toLowerCase(), h.look?.[v] ?? v]));
+      cells = cells.map(([x, y, z, col]) => [x, y, z, to[String(col).toLowerCase()] ?? col]);
+    }
+    if (cells?.length) h.cells = cells;
+  }
   // A section with no voice ("hold:" only) keeps its cues at 0 or numbers; nothing to fix there.
   for (const im of Object.values(L.images ?? {})) {
     const url = im?.file ? deps.fileUrl(im.file) : null;

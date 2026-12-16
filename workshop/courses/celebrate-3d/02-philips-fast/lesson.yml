@@ -14,6 +14,11 @@ voice: { speaker: helena }
 music:
   song: veni-emmanuel
   volume: 0.08
+thumb:
+  bg: ["#4b1852", "#7d2c7d", "#b0467c"]
+  cam: [0.16, 0.50, 1.0]
+  hero:
+    - { kit: fast-wreath, candles: 6, place: [candle1, candle2, candle3, candle4, candle5, candle6], light: [candle1] }
 
 images:
   nativity: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }

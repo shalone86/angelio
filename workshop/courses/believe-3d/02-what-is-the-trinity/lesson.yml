@@ -13,6 +13,11 @@ kits: [believe]
 kicker: What We Believe · Lesson 2
 voice:                        # Cloudflare's Aura-2 voice, as on the website (his pick, Dec 16: Apollo for men, Helena for women)
   speaker: apollo
+thumb:
+  bg: ["#1d3f88", "#3d63c4", "#6e59c9"]
+  cam: [0.10, 0.20, 1.0]
+  hero:
+    - { kit: trinity, place: [father, son, spirit] }
 
 stage:
   set: classroom

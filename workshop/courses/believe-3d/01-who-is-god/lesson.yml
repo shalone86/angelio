@@ -14,6 +14,12 @@ voice: { speaker: arcas }
 music:
   song: holy-god
   volume: 0.08
+thumb:
+  bg: ["#1b4d96", "#2c78c8", "#23a2c4"]
+  cam: [0.14, 0.28, 1.0]
+  hero:
+    - { kit: globe, pos: [-0.26, 0, 0.04], face: -0.35, scale: 1.38 }
+    - { kit: heart, pos: [0.26, 0.03, 0.08], face: -0.22, scale: 1.25, light: [glow] }
 
 stage:
   set: classroom

@@ -63,6 +63,11 @@ for his OK; the Latin `priest-poses` isn't drawn yet.
   He rejected both flat white and dark "carving" spots.
 - **Icons in the Byzantine church:** voxel icons in gold foil, which he preferred to photos.
 - **Byzantine church rule (Dec 16):** whenever `byzantine-church` is used, always use the Divine Liturgy layout — parishioners in neat rows with a center aisle (`row1-a..d`, `row2-a..d`), the `tetrapod` with the season/feast's icon (`image: ...`), the censing priest (`east-priest-cense`), both altar boys with ripidia (`east-server-ripidion-idle` on `server-l`/`server-r`), and `camera: liturgy`.
+- **3D thumbnails & course scene (Dec 16):**
+  - Locked thumbnail style: **Option 1 Celestial Glow (no bubbles)** in `workshop/three/thumb.html` (jewel 3-stop `thumb.bg` gradient, seamless warm radial halo, 4 stars, **Fredoka 700** uppercase `#FFE58A` title with `#5E3809` shadow). `studio/three.mjs` (`?poster=1`, used by `send-to-angelio.mjs`) serves `thumb.html` whenever `lesson.yml` defines `thumb:`.
+  - **Strict hero sizing rule:** compute `solidBox` over visible solid meshes ONLY (`InstancedMesh` handled via instance matrices, strictly ignoring `userData.billboard` glows and invisible hitboxes), project all 8 corners onto camera right/up, and auto-fit to **~58% of total thumbnail height** (`88%` of the `472px` top hero band, max `62%` of `1280px` width) centered above the title.
+  - Configured `thumb:` on `01-who-is-god` (globe + heart), `02-what-is-the-trinity` (Trinity triangle), `01-advent` (Advent wreath), `02-philips-fast` (Philip's Fast wreath), and `04-christmas` (Nativity characters + manger).
+  - **How We Celebrate course scene (`course-celebrate`):** approved and added to `course-scenes.js` (festive arch + liturgical bunting, evergreen & star, wreath, gifts, lantern).
 - **Wording:** "immersed" (the theological term) for baptism. Plain spellings "Catechism" and "magi" (no respelling).
 
 ## Voices

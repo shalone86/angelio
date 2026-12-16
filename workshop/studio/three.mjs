@@ -83,7 +83,7 @@ export function makeThree({lessonPath, audioFile, sendFile, json, readBody, http
     const kits = kitNames(lesson).filter((k) => fs.existsSync(path.join(THREE_DIR, 'kits', `${k}.js`)))
       .map((k) => `<script src="/three/kits/${k}.js?v=${mtime(path.join(THREE_DIR, 'kits', `${k}.js`))}"></script>`).join('\n');
     const v = (f) => mtime(path.join(THREE_DIR, f));
-    return fs.readFileSync(path.join(THREE_DIR, 'page.html'), 'utf8')
+    return fs.readFileSync(path.join(THREE_DIR, poster && lesson.thumb ? 'thumb.html' : 'page.html'), 'utf8')
       .replace('{{TITLE}}', esc(lesson.title ?? ''))
       .replace('{{MODE}}', poster ? 'app poster' : exporting ? 'export' : 'preview')
       .replace('{{LESSON_JSON}}', () => json)
