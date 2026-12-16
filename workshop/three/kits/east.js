@@ -41,7 +41,16 @@
     [-3.0, -1.65, 1.65, 3.0].forEach((x, i) => { const m = iconPanel(THREE, i); m.scale.setScalar(2.2); m.position.set(x, 0.28, ix); scene.add(m); });
     for (let i = 0; i < 7; i++) { const m = iconPanel(THREE, i + 1, 7, 9); m.scale.setScalar(1.7); m.position.set(-3.15 + i * 1.05, 2.13, ix); scene.add(m); }
     // the royal doors: gold, with an arch, slightly open in the middle
-    for (const sx of [-1, 1]) { const d = box(0.92, 1.7, 0.06, "#d8a840", sx * 0.5, 0.95, -2.86, { emissive: new THREE.Color("#3a2a08") }); d.rotation.y = sx * 0.12; }
+    // (open, his note: each swings back on its hinge at the side, toward the altar)
+    for (const sx of [-1, 1]) {
+      const hinge = new THREE.Group(); hinge.position.set(sx * 0.96, 0.95, -2.86); hinge.rotation.y = -sx * 1.3; scene.add(hinge);
+      const d = box(0.92, 1.7, 0.06, "#d8a840", 0, 0, 0, { emissive: new THREE.Color("#3a2a08") }); hinge.add(d); d.position.x = -sx * 0.46;
+    }
+    // the holy table (altar) seen through the open doors: a white and gold cloth, the Gospel book, a cross, two candles
+    box(0.9, 0.8, 0.7, "#f2ead6", 0, 0.4, -3.7); box(0.94, 0.06, 0.74, "#d8a840", 0, 0.82, -3.7);
+    box(0.24, 0.06, 0.32, "#d8a840", 0, 0.88, -3.65, { emissive: new THREE.Color("#3a2a08") });
+    box(0.04, 0.5, 0.04, "#d8a840", 0, 1.3, -3.95); box(0.24, 0.04, 0.04, "#d8a840", 0, 1.42, -3.95);
+    for (const x of [-0.32, 0.32]) { box(0.04, 0.22, 0.04, "#f2e2b0", x, 0.96, -3.9); box(0.03, 0.05, 0.03, "#ffb347", x, 1.1, -3.9, { cast: false, emissive: new THREE.Color("#ff9a2a") }); }
     box(2.0, 0.35, 0.1, "#d8a840", 0, 1.95, -2.84, { emissive: new THREE.Color("#3a2a08") });
     box(0.08, 0.7, 0.08, "#d8a840", 0, 3.55, -2.9); box(0.42, 0.08, 0.08, "#d8a840", 0, 3.68, -2.9);
     // behind the doors: the altar's warm glow
@@ -76,10 +85,13 @@
         // the Divine Liturgy: the tetrapod in the middle, two servers with candles by the priest, and more of the parish
         // standing in rows facing the icon screen (an aisle down the middle)
         tetrapod: { pos: [0, 0, -1.3] },
-        "server-l": { pos: [-1.3, 0, -1.95], face: 0.15 }, "server-r": { pos: [0.7, 0, -1.95], face: -0.15 },
-        "pray-a": { pos: [-2.35, 0, 0.2], face: 3.1 }, "pray-b": { pos: [-1.6, 0, 1.55], face: 3.0 },
-        "pray-c": { pos: [-0.45, 0, 1.3], face: 3.1 }, "pray-d": { pos: [0.65, 0, 1.25], face: -3.1 },
-        "pray-e": { pos: [1.6, 0, 1.6], face: -3.0 }, "pray-f": { pos: [-2.3, 0, 0.6], face: 2.9 },
+        "priest-cense": { pos: [-0.75, 0, -1.45], face: 1.2 },             // beside the tetrapod, censing its icon
+        "server-l": { pos: [-1.5, 0, -2.1], face: 0.4 }, "server-r": { pos: [0.85, 0, -2.25], face: -0.4 },
+        // the parish in neat rows (his note), all facing the icon screen, an aisle down the middle: row 1 nearest the front
+        "row1-a": { pos: [-2.6, 0, 0.2], face: Math.PI }, "row1-b": { pos: [-1.4, 0, 0.2], face: Math.PI },
+        "row1-c": { pos: [1.4, 0, 0.2], face: Math.PI }, "row1-d": { pos: [2.6, 0, 0.2], face: Math.PI },
+        "row2-a": { pos: [-2.6, 0, 1.4], face: Math.PI }, "row2-b": { pos: [-1.4, 0, 1.4], face: Math.PI },
+        "row2-c": { pos: [1.4, 0, 1.4], face: Math.PI }, "row2-d": { pos: [2.6, 0, 1.4], face: Math.PI },
         // Theophany: the water blessing before the icon screen
         "blessing-table": { pos: [-0.95, 0, -1.2] }, "blessing-top": { pos: [-0.95, 0.726, -1.2], face: 0.3 },
         "priest-blessing": { pos: [-1.05, 0, -1.75], face: 0.2 },
@@ -105,24 +117,24 @@
 
   // The tetrapod: a small four-legged table in the middle of the church, covered with a red cloth, with the icon of the
   // day's feast on a slanted stand and a candle at each front corner. Voxels are 0.04 (his can be any size: they are
-  // fitted to 1.1 m high, the top of the stand). spec.cells (his own drawing, from three.mjs) takes the place of these voxels.
+  // fitted to 0.78 m high, the top of the stand). spec.cells (his own drawing, from three.mjs) takes the place of these voxels.
   const tetrapodVox = () => {
     const t = new Vox(), wood = (x, y, z) => (hash(x, y, z) < 0.5 ? "#5a3820" : "#6a4428");
     const cloth = (x, y, z) => (hash(x, y, z) < 0.5 ? "#9a1c28" : "#8a1822"), gold = "#d8a840";
-    for (const [x, z] of [[-5, -5], [5, -5], [-5, 5], [5, 5]]) t.box(x, 0, z, x, 16, z, wood);
-    t.box(-6, 17, -6, 6, 22, 6, cloth);                                   // the cloth over the top, hanging down
-    for (let i = -6; i <= 6; i++) { t.set(i, 17, -6, gold); t.set(i, 17, 6, gold); t.set(-6, 17, i, gold); t.set(6, 17, i, gold); }  // gold hem
-    t.box(-1, 18, 6, 1, 20, 6, gold); t.set(0, 21, 6, gold); t.set(0, 19, 6, "#9a1c28");                       // a gold cross on the front
-    t.box(-4, 23, -3, 4, 23, 2, wood);                                    // the icon stand's foot
-    for (const x of [-5, 5]) { t.box(x, 23, 3, x, 23, 4, gold); t.box(x, 24, 4, x, 27, 4, "#f2e2b0"); }   // two beeswax candles
+    for (const [x, z] of [[-5, -5], [5, -5], [-5, 5], [5, 5]]) t.box(x, 0, z, x, 8, z, wood);   // (2 of his voxels lower, his note)
+    t.box(-6, 9, -6, 6, 14, 6, cloth);                                   // the cloth over the top, hanging down
+    for (let i = -6; i <= 6; i++) { t.set(i, 9, -6, gold); t.set(i, 9, 6, gold); t.set(-6, 9, i, gold); t.set(6, 9, i, gold); }  // gold hem
+    t.box(-1, 10, 6, 1, 12, 6, gold); t.set(0, 13, 6, gold); t.set(0, 11, 6, "#9a1c28");                       // a gold cross on the front
+    t.box(-4, 15, -3, 4, 15, 2, wood);                                    // the icon stand's foot
+    for (const x of [-5, 5]) { t.box(x, 15, 3, x, 15, 4, gold); t.box(x, 16, 4, x, 19, 4, "#f2e2b0"); }   // two beeswax candles
     return t;
   };
   PROPS.tetrapod = function (THREE, { makeCanvas, spec, glow }) {
     const V = 0.04, group = new THREE.Group();
     const own = spec.cells?.length ? spec.cells : null;
-    let base = 23 * V + 0.04;                                           // where the icon stands: on the stand's foot
-    if (own) {                                                           // his drawing: his voxels, fitted to 1.1 m high,
-      const v = new Vox(), lo = Math.min(...own.map((c) => c[1])), top = Math.max(...own.map((c) => c[1])) - lo + 1, k = 1.1 / top;
+    let base = 15 * V + 0.04;                                           // where the icon stands: on the stand's foot
+    if (own) {                                                           // his drawing: his voxels, fitted to 0.78 m high,
+      const v = new Vox(), lo = Math.min(...own.map((c) => c[1])), top = Math.max(...own.map((c) => c[1])) - lo + 1, k = 0.78 / top;
       own.forEach(([x, y, z, c]) => v.set(x - 0.5, y - lo, z - 0.5, c));
       group.add(v.mesh(THREE, k));
       const mid = own.filter(([x, , z]) => Math.abs(x) <= 1.5 && Math.abs(z) <= 1.5);   // the icon goes on its top, in the middle
@@ -131,7 +143,7 @@
       group.add(tetrapodVox().mesh(THREE, V, { mat: { emissive: new THREE.Color("#1a0806") } }));
       for (const x of [-5, 5]) {                                          // the two candle flames
         const f = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.05, 0.025), new THREE.MeshBasicMaterial({ color: "#ffc860" }));
-        f.position.set((x + 0.5) * V, 28 * V + 0.025, 4.5 * V); group.add(f);
+        f.position.set((x + 0.5) * V, 20 * V + 0.025, 4.5 * V); group.add(f);
         const g = glow("#ffcf7a", 0.25); g.position.copy(f.position); group.add(g);
       }
     }
