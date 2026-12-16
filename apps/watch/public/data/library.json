@@ -1,6 +1,6 @@
 {
  "source": "Angelio Studio",
- "built": "2026-12-02",
+ "built": "2026-12-15",
  "courses": [
   {
    "id": "intro-to-byzantine-rite",
@@ -126,6 +126,15 @@
     "the-brothers-of-the-sacred-heart",
     "a-legend-for-easter",
     "saint-gabriel-of-our-lady-of-sorrows"
+   ]
+  },
+  {
+   "id": "believe",
+   "title": "What We Believe",
+   "emoji": "✝️",
+   "items": [
+    "who-is-god",
+    "what-is-the-trinity"
    ]
   }
  ],
@@ -4018,6 +4027,175 @@
     "The Pope is a person like us. He can make mistakes, and he goes to confession too. Only his rare, solemn teaching for the whole Church is infallible.",
     "So can the Pope ever be wrong? Yes, if he’s predicting the weather or answering a math problem. But he can’t be wrong if he teaches on Faith or Morals. Thanks for learning with us. I’ve been your host, Shalone, and until next time, stay holy, my friends."
    ]
+  },
+  {
+   "id": "who-is-god",
+   "title": "Who Is God?",
+   "lesson3d": "media/studio/2026/12/click-along-902b6e.json",
+   "poster": "media/studio/2026/12/poster-94fd28.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "True or false? God made the heavens and the earth.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "God made the heavens and the earth, and everything comes from him."
+    },
+    {
+     "type": "choice",
+     "q": "Like an artist, God creates a what?",
+     "choices": [
+      "A masterpiece",
+      "A mess",
+      "A mistake"
+     ],
+     "answer": 0,
+     "why": "Like an artist, God makes a masterpiece and delights in it."
+    },
+    {
+     "type": "choice",
+     "q": "Why did God make the world?",
+     "choices": [
+      "Because he loves",
+      "Because he was bored",
+      "Because he needed help"
+     ],
+     "answer": 0,
+     "why": "God made the world out of love."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? God made the world and then went away.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "God is always with us."
+    }
+   ],
+   "transcript": [
+    "Who made the sun, the stars, the puppies, and you? The Bible begins with the answer, and the Catechism starts there too.",
+    "“In the beginning God created the heavens and the earth.” (Catechism 279 (Genesis 1:1))",
+    "Before anything else existed, there was God. He made the sky, the sea, the animals, the plants, and people too. Nothing made itself. Everything we can see, and even things we can't see, like angels, comes from God.",
+    "God made the whole world! Tap the world.",
+    "When you draw something you love, you look at it and smile. A Byzantine catechism says God is like that.",
+    "“Like an artist, God creates a masterpiece; he examines his creation with attention, and he delights in it.” (Christ – Our Pascha 107)",
+    "In the Bible, after each day of creation, God saw that it was good. He's happy with what he made, and that includes you!",
+    "Like an artist, God creates a what? A masterpiece, a mess, or a mistake?",
+    "A masterpiece! So why did God make the world? The Catechism gives a beautiful answer.",
+    "“Creatures came into existence when the key of love opened his hand.” (Catechism 293)",
+    "God didn't need anything. He made the world because he loves! Love is like a key that opened God's hand, and out came the stars, the animals, and you. You are here because God loves you.",
+    "Why did God make the world? Because he loves, because he was bored, or because he needed help?",
+    "Because he loves! And God didn't make the world and then leave. The same Byzantine catechism tells us.",
+    "“God is the Creator. This means that God not only created the world, but that he is always present in his creation” (Christ – Our Pascha 106)",
+    "God is like a parent who never leaves the room. He's with you when you wake up, at school, and when you sleep. You can talk to him anytime. That's called prayer!",
+    "Now you're the teacher! Your class wants to know about God. Which sentence goes on the board? God is always with us, God made the world and then went away, or God only made the stars?",
+    "Your class learned it! God is always with us. You're a great teacher.",
+    "Let's remember! Four quick questions.",
+    "Great remembering! God made you out of love, and he is always with you. Next time, we learn about the Trinity!"
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church",
+     "url": "https://www.vatican.va/archive/ENG0015/__P19.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    }
+   ],
+   "date": "2026-12-15"
+  },
+  {
+   "id": "what-is-the-trinity",
+   "title": "What Is the Trinity?",
+   "lesson3d": "media/studio/2026/12/click-along-bafd49.json",
+   "poster": "media/studio/2026/12/poster-77d5c7.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "How many Gods are there? One, two, or three?",
+     "choices": [
+      "One",
+      "Two",
+      "Three"
+     ],
+     "answer": 0,
+     "why": "There is one God in three Persons, the Father, the Son and the Holy Spirit."
+    },
+    {
+     "type": "choice",
+     "q": "At Jesus' baptism, the Holy Spirit came down like a what?",
+     "choices": [
+      "A dove",
+      "A lion",
+      "An eagle"
+     ],
+     "answer": 0,
+     "why": "At Jesus' baptism the Father's voice spoke and the Holy Spirit came as a dove."
+    },
+    {
+     "type": "choice",
+     "q": "Who is Jesus? The Father, the Son, or the Holy Spirit?",
+     "choices": [
+      "The Father",
+      "The Son",
+      "The Holy Spirit"
+     ],
+     "answer": 1,
+     "why": "We are baptized in the name of the Father, the Son and the Holy Spirit."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? There are three Gods.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "There is one God in three Persons, the Father, the Son and the Holy Spirit."
+    }
+   ],
+   "transcript": [
+    "Last time we learned that God made everything. But who is God on the inside? The Catechism tells us something amazing.",
+    "“We do not confess three Gods, but one God in three persons” (Catechism 253)",
+    "There is only one God. But in God there are three Persons: the Father, the Son, and the Holy Spirit. We call this the Holy Trinity. Each Person is fully God, and still there is only one God. It's a mystery, which means it's bigger than our minds can hold, and that's okay!",
+    "Let's make a picture of the Trinity. Put the Father at the top, then the Son, then the Holy Spirit.",
+    "When did God show us the Trinity? At the river Jordan, when Jesus was baptized. A Byzantine catechism tells us.",
+    "“Worship of the Trinity was revealed; the voice of the Father bore witness to You, naming you the beloved Son, and the Spirit in the form of a dove confirmed the word’s certainty.” (Christ – Our Pascha 197)",
+    "Jesus, the Son, stood in the water. The Father's voice spoke from heaven and called Jesus his beloved Son. And the Holy Spirit came down like a dove. All three Persons were there at once!",
+    "At Jesus' baptism, the Holy Spirit came down like a what? A dove, a lion, or an eagle?",
+    "A dove! And when you were baptized, the Trinity was there too. The Catechism says",
+    "“Christians are baptized in the name of the Father and of the Son and of the Holy Spirit” (Catechism 233)",
+    "At your baptism, the priest poured water over you and said those very words. Now every time we make the Sign of the Cross, we say them again. In the name of the Father, and of the Son, and of the Holy Spirit. Amen!",
+    "Jesus is the Son. Tap the Son on our picture!",
+    "Why does God want us to know he is a Trinity? Because God is love. The Catechism says",
+    "“God himself is an eternal exchange of love, Father, Son and Holy Spirit, and he has destined us to share in that exchange.” (Catechism 221)",
+    "The Father, the Son, and the Holy Spirit love each other forever, and God made us to share in that love. When your family shares a meal, helps each other, and forgives, you are living a little bit like the Trinity!",
+    "Now you're the teacher! Your class wants to know about the Trinity. Which sentence goes on the board? God is one God in three Persons, there are three Gods, or God is only the Father?",
+    "Your class learned it! One God in three Persons. You're a great teacher.",
+    "Let's remember! Four quick questions.",
+    "Great remembering! One God, three Persons, the Father, the Son, and the Holy Spirit. Next time, we learn about the angels!"
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church",
+     "url": "https://www.vatican.va/archive/ENG0015/__P17.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church",
+     "url": "https://www.vatican.va/archive/ENG0015/__P16.HTM"
+    }
+   ],
+   "date": "2026-12-15"
   }
  ],
  "songs": [
