@@ -269,11 +269,15 @@
       const f = Array.isArray(cells[0]?.[0]) ? cells[0] : cells, tall = Math.max(...f.map((c) => c[1])) + 0.5;
       const S = 0.15 * (tall > 12 ? 8 / Math.round(tall / 8) / 8 : 1), m4 = new THREE.Matrix4(), col = new THREE.Color();
       const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(S, S, S), new THREE.MeshPhongMaterial({ color: 0xffffff, shininess: 28, specular: new THREE.Color("#4a4640") }), f.length);
-      // all one marble, the same white everywhere (his note: spots and shades confused the faces); only the light shapes it.
-      // Jesus' halo (his #ffd75e) stays gold.
+      // marble in three tones, read from his marker colors (his note): the skin its own light tone that nothing else uses,
+      // never varied; the clothes a middle tone; the eyes and hair the darkest. A few blocks of the hair and clothes a
+      // shade lighter or darker. Jesus' halo (his #ffd75e) stays gold.
+      const SKIN = ["#cccc99", "#fad689", "#00ff00"], DARK = ["#0066ff", "#0b346e", "#255359"];
       f.forEach(([cx, cy, cz, c], j) => {
         m4.makeTranslation(cx * S, cy * S, cz * S); mesh.setMatrixAt(j, m4);
-        mesh.setColorAt(j, col.set(halo && String(c).toLowerCase() === "#ffd75e" ? "#e0b040" : "#ebe5da"));
+        const k = String(c).toLowerCase(), h = hash(Math.round(cx * 2), Math.round(cy * 2), Math.round(cz * 2));
+        const tone = (base) => col.set(base).offsetHSL(0, 0, h > 0.85 ? 0.025 : h < 0.15 ? -0.03 : 0);
+        mesh.setColorAt(j, halo && k === "#ffd75e" ? col.set("#e0b040") : SKIN.includes(k) ? col.set("#f1ebe0") : DARK.includes(k) ? tone("#a59d90") : tone("#d0c8bb"));
       });
       mesh.castShadow = true; mesh.receiveShadow = true; mesh.position.set(x, 0.61 + S / 2, z); mesh.rotation.y = Math.PI; scene.add(mesh);
       if (stars) {                                                   // Mary: a crown of twelve gold stars behind her head (Rev 12:1)
