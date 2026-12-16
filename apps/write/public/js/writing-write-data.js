@@ -83,7 +83,7 @@ export const WRITE_LEVELS = [
   // GRADE 1 · LEVEL 2 — Type a Sentence (Shift, Space, . ? !)
   // ════════════════════════════════════════════════════════════════
   {
-    id: "g1-type-sentence", grade: 1, level: 2, kind: "type-sentence", writeLevel: true, ghostCount: 3,
+    id: "g1-type-sentence", grade: 1, level: 2, kind: "type-sentence", writeLevel: true, ghostCount: 2,
     title: "Type a Sentence", emoji: "✍️",
     teach: "Tap <b>⇧ Shift</b> to start with a capital letter, use <b>Space</b> between words, and end with <b>.</b>, <b>?</b>, or <b>!</b>.",
     say: "Now type a whole little sentence! Tap Shift for the capital letter at the start, tap Space between words, and add the mark at the end, then tap Check.",

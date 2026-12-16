@@ -5,7 +5,7 @@ import path from "node:path";
 import { stagesFor } from "../public/js/today.js";
 import { isIntro } from "../public/js/kit/today.js";
 import {
-  GRADES, LEVELS, PER_LEVEL, levelById, makeLevel, starsFor,
+  GRADES, LEVELS, PER_LEVEL, EARLY_WRITE_PER_LEVEL, itemsPerLevel, levelById, makeLevel, starsFor,
   nextGuidedKey, checkTypedSentence, checkFreeWrite, isTypeable, evaluateChecklist,
   passageLines, todoParts, todoVoice,
 } from "../public/js/writing.js";
@@ -29,10 +29,11 @@ test("levels: 39 unique levels across Grades 1–5, each with >= 8 complete item
 
 test("hundreds of generated rounds: exact item count, reachable answers, never pre-sorted", () => {
   for (const l of LEVELS) {
+    const expectedLen = itemsPerLevel(l);
     for (let seed = 1; seed <= 200; seed++) {
       const qs = makeLevel(l, seed);
-      assert.equal(qs.length, PER_LEVEL, l.id);
-      assert.equal(new Set(qs.map((q) => q.say + "|" + (q.answer ?? q.sample ?? ""))).size, PER_LEVEL, `${l.id}: unique round items`);
+      assert.equal(qs.length, expectedLen, l.id);
+      assert.equal(new Set(qs.map((q) => q.say + "|" + (q.answer ?? q.sample ?? ""))).size, expectedLen, `${l.id}: unique round items`);
       for (const q of qs) {
         assert.ok(["choose", "build", "order", "tap-sentence", "type-word", "type-sentence", "write-free"].includes(q.type), `${l.id}: unknown type ${q.type}`);
         if (q.type === "choose") {
@@ -298,6 +299,20 @@ test("typing the directions or a label into the sentence gets a gentle 'leave th
       for (const a of [it.answer, ...(it.accept ?? [])].filter(Boolean)) assert.equal(checkTypedSentence(a, it).ok, true, `${l.id}: ${a}`);
       if (it.sample) assert.equal(checkFreeWrite(it.sample, it).ok, true, `${l.id}: ${it.sample}`);
       assert.ok(directionPhrases(it).every((p) => p.split(" ").length >= 3), l.id);
+    }
+  }
+});
+
+test("1st and 2nd grade typing levels ask 3 items while non-typing and Grades 3–5 keep 6", () => {
+  assert.equal(EARLY_WRITE_PER_LEVEL, 3);
+  for (const id of ["g1-type-words", "g1-type-sentence", "g2-fix-type", "g2-combine-type"]) {
+    const l = levelById(id);
+    assert.equal(itemsPerLevel(l), 3, id);
+    assert.equal(makeLevel(l, 1).length, 3, id);
+  }
+  for (const l of LEVELS) {
+    if (!(l.writeLevel && l.grade <= 2)) {
+      assert.equal(itemsPerLevel(l), PER_LEVEL, l.id);
     }
   }
 });

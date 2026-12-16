@@ -16,7 +16,7 @@ import { markTyped, markFreeWrite, editMarks, isSpot } from "./writing-marks.js"
 import { isIntro } from "./kit/today.js";
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
 import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
-import { GRADES, LEVELS, PER_LEVEL, levelById, makeLevel, starsFor, QWERTY_ROWS, normalizeSpaces, nextGuidedKey, checkTypedSentence, evaluateChecklist, checkFreeWrite, passageLines, todoParts, todoVoice } from "./writing.js";
+import { GRADES, LEVELS, PER_LEVEL, itemsPerLevel, levelById, makeLevel, starsFor, QWERTY_ROWS, normalizeSpaces, nextGuidedKey, checkTypedSentence, evaluateChecklist, checkFreeWrite, passageLines, todoParts, todoVoice } from "./writing.js";
 
 import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
 import * as todayMod from "./today.js";
@@ -106,13 +106,14 @@ function viewHome() {
 function viewPlay(id) {
   const level = levelById(id);
   if (!level) { location.hash = "#/"; return; }
+  const count = itemsPerLevel(level);
   S.setSetting("lastGrade", level.grade);
   document.body.classList.add("in-game");
   app.innerHTML = `
     <section class="play">
       <div class="play-top">
         <a class="icon-btn" href="#/" aria-label="Exit">✕</a>
-        <div class="dots">${Array.from({ length: PER_LEVEL }, (_, k) => `<i data-dot="${k}"></i>`).join("")}</div>
+        <div class="dots">${Array.from({ length: count }, (_, k) => `<i data-dot="${k}"></i>`).join("")}</div>
         ${AGAIN_BUTTON}
         <button class="icon-btn" data-read title="Say it again" aria-label="Say it again">💬</button>
         <button class="icon-btn" data-hint title="Hint" aria-label="Hint">💡</button>
@@ -167,7 +168,7 @@ function viewPlay(id) {
     showFinish(app, {
       id: level.id, stars: starsFor(mistakes), mistakes,
       title: vary("finish", ["Great writing!", "Super job!", "Well written!", "Way to go!"]),
-      done: `${PER_LEVEL} done.`, again: `#/play/${level.id}`, onAgain: route,
+      done: `${qs.length} done.`, again: `#/play/${level.id}`, onAgain: route,
       next: nx ? { href: `#/play/${nx.id}`, label: `Next: ${nx.emoji} ${nx.title} ▶` } : null,
     });
   })();
