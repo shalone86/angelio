@@ -73,47 +73,25 @@
     };
   };
 
-  // ───────── a church on Gaudete Sunday: altar on a step, the Advent wreath on a stand, pews; part church.rose ─────────
-  SETS.church = function (THREE, scene) {
-    scene.background = new THREE.Color("#1e1828");
+  // ───────── a church on Gaudete Sunday: the Latin church (kits/latin.js, violet for Advent), the Advent wreath on a
+  // stand by the steps; part church.rose: the windows and the light turn rose ─────────
+  SETS.church = function (THREE, scene, opts = {}) {
+    const base = SETS["latin-church"](THREE, scene, { season: "violet", ...opts });
     const box = boxer(THREE, scene);
-    for (let x = -8; x < 8; x++) for (let z = -8; z < 6; z++) box(0.5, 0.04, 0.5, (x + z) & 1 ? "#cfc4b0" : "#b2a690", x * 0.5 + 0.25, -0.02, z * 0.5 + 0.25, { cast: false });
-    box(8, 5, 0.2, "#e9dfcc", 0, 2.5, -3.6); box(0.2, 5, 9, "#e2d6c0", -4, 2.5, 0); box(0.2, 5, 9, "#e2d6c0", 4, 2.5, 0, { cast: false });
-    // the sanctuary: a step, the altar with its white cloth, two candles, a crucifix on the wall
-    box(4.2, 0.18, 2.0, "#b8a888", 0, 0.09, -2.5);
-    box(1.6, 0.3, 0.7, "#efe8da", 0, 0.33, -2.6); box(1.7, 0.03, 0.78, "#ffffff", 0, 0.5, -2.6, { cast: false });
-    box(1.72, 0.15, 0.8, "#ffffff", 0, 0.42, -2.6, { cast: false });
-    for (const x of [-0.6, 0.6]) { box(0.05, 0.22, 0.05, "#fbf6ea", x, 0.64, -2.75); box(0.1, 0.04, 0.1, "#c9a640", x, 0.53, -2.75); }
-    const flames = [-0.6, 0.6].map((x) => box(0.03, 0.06, 0.03, "#ffb347", x, 0.78, -2.75, { cast: false, emissive: new THREE.Color("#ff9a2a") }));
-    box(0.1, 1.2, 0.06, "#7a4b28", 0, 2.8, -3.48); box(0.6, 0.1, 0.06, "#7a4b28", 0, 3.05, -3.48);
-    box(0.08, 0.36, 0.05, "#e2b085", 0, 2.88, -3.44); box(0.42, 0.06, 0.05, "#e2b085", 0, 3.05, -3.44);
-    // two tall windows; their glass glows rose on Gaudete Sunday
-    const glassMat = new THREE.MeshLambertMaterial({ color: "#d8d0f0", emissive: new THREE.Color("#6a6080") });
-    for (const x of [-2.2, 2.2]) { const g = new THREE.Mesh(new THREE.BoxGeometry(0.8, 2.0, 0.05), glassMat); g.position.set(x, 2.6, -3.48); scene.add(g); box(0.9, 0.08, 0.08, "#8a7a68", x, 1.58, -3.45); }
-    // the wreath's stand, beside the altar
-    box(0.08, 0.9, 0.08, "#6e4526", -1.6, 0.45, -1.9); box(0.5, 0.05, 0.5, "#6e4526", -1.6, 0.92, -1.9);
-    // pews
-    for (const z of [0.2, 1.3, 2.4]) for (const sx of [-1, 1]) { box(1.9, 0.08, 0.45, "#8a5a32", sx * 1.35, 0.45, z); box(1.9, 0.5, 0.07, "#7a4e2c", sx * 1.35, 0.72, z + 0.22); }
+    box(0.08, 0.9, 0.08, "#6e4526", -2.3, 0.45, -1.25); box(0.5, 0.05, 0.5, "#6e4526", -2.3, 0.92, -1.25);
     const rose = new THREE.PointLight("#ff9ac0", 0, 7); rose.position.set(0, 2.6, -2.4); scene.add(rose);
-    scene.add(new THREE.HemisphereLight("#fff2dc", "#5a4a40", 0.75));
-    const key = new THREE.DirectionalLight("#fff1d6", 0.5); key.position.set(1, 5, 4); key.castShadow = true; scene.add(key);
+    const white = new THREE.Color("#ffffff"), pink = new THREE.Color("#ffb0d0"), cols = base.windowLights.map((l) => l.color.clone());
     let r = 0;
     return {
-      marks: {
-        priest: { pos: [0.95, 0.18, -2.0], face: -0.35 },                  // beside the altar, so his rose vestment shows
-        wreath: { pos: [-1.6, 0.95, -1.9], face: 0.4 },
-        "kid-pew": { pos: [-0.9, 0, 0.75], face: Math.PI },
-        "mom-pew": { pos: [-1.6, 0, 0.75], face: Math.PI },
-      },
-      shots: {
-        wide: { pos: [0.4, 1.9, 5.2], look: [0, 1.0, -2.2] },
-        priest: { pos: [0.2, 1.2, 0.4], look: [0.75, 0.75, -2.0] },
-        wreath: { pos: [-0.9, 1.5, -0.4], look: [-1.6, 1.05, -1.9] },
-      },
-      parts: { "church.rose": { fade: 2, set(v) { r = v; } } },
+      ...base,
+      marks: { ...base.marks, wreath: { pos: [-2.3, 0.95, -1.25], face: 0.4 } },
+      shots: { ...base.shots, wreath: { pos: [-1.5, 1.5, 0.4], look: [-2.3, 1.05, -1.25] } },
+      solids: [...base.solids, [-2.3, -1.25, 0.5, 0.5, 1.0]], solidNames: [...base.solidNames, "the wreath stand"],
+      parts: { ...(base.parts || {}), "church.rose": { fade: 2, set(v) { r = v; } } },
       tick(t, idle) {
-        flames.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 11 + i) * 0.15; });
-        glassMat.emissive.set("#6a6080").lerp(new THREE.Color("#d0608c"), r); rose.intensity = r * 1.2;
+        base.tick(t, idle);
+        base.glass.color.copy(white).lerp(pink, r); rose.intensity = r * 1.2;
+        base.windowLights.forEach((l, i) => l.color.copy(cols[i]).lerp(pink, r));
       },
     };
   };

@@ -8,7 +8,7 @@ status: draft
 course: celebrate-3d
 number: 1
 watch_id: what-is-advent-3d             # its own place in Watch & Sing; `replaces: what-is-advent` would put it over the old video
-kits: [christmas, believe, advent]      # Bethlehem (christmas), the sky and the church (advent)
+kits: [christmas, believe, advent, latin]      # Bethlehem (christmas), the sky and the church (advent)
 kicker: How We Celebrate · Advent
 voice:                        # used for every section without a recording; a recording always wins
   tts: kokoro

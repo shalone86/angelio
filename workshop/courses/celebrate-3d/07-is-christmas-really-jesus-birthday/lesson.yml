@@ -10,7 +10,7 @@ status: draft
 course: celebrate-3d
 number: 7
 watch_id: is-christmas-really-jesus-birthday-3d
-kits: [christmas, advent, east, christmas-date]   # Bethlehem (christmas), the church (advent), the Byzantine church (east), the calendar
+kits: [christmas, advent, latin, east, christmas-date]   # Bethlehem (christmas), the church (advent), the Byzantine church (east), the calendar
 kicker: How We Celebrate · Is Christmas Pagan?
 voice:
   tts: kokoro

@@ -8,7 +8,18 @@ import vm from "node:vm";
 import { writeVox } from "../hub/public/js/voxwrite.js";
 
 const root = path.join(import.meta.dirname, "..");
-export const LESSON3D_PROPS = { tetrapod: { slug: "lesson-tetrapod", file: "east.js" } };
+export const LESSON3D_PROPS = {
+  tetrapod: { slug: "lesson-tetrapod", file: "east.js" },
+  "latin-altar": { slug: "lesson-latin-altar", file: "latin.js" },
+  "latin-tabernacle": { slug: "lesson-latin-tabernacle", file: "latin.js" },
+  "latin-sanctuary-lamp": { slug: "lesson-latin-sanctuary-lamp", file: "latin.js" },
+  "latin-bishop-chair": { slug: "lesson-latin-bishop-chair", file: "latin.js" },
+  "latin-priest-chair": { slug: "lesson-latin-priest-chair", file: "latin.js" },
+  "latin-ambo": { slug: "lesson-latin-ambo", file: "latin.js" },
+  "latin-credence": { slug: "lesson-latin-credence", file: "latin.js" },
+  "latin-window-chalice": { slug: "lesson-latin-window-chalice", file: "latin.js" },
+  "latin-window-dove": { slug: "lesson-latin-window-dove", file: "latin.js" },
+};
 
 const ctx = { console };
 ctx.globalThis = ctx;

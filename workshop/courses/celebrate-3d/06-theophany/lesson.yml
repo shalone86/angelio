@@ -8,7 +8,7 @@ status: draft
 course: celebrate-3d
 number: 6
 watch_id: what-is-theophany-3d             # its own place in Watch & Sing; `replaces: what-is-theophany` would put it over the old video
-kits: [theophany, believe, east, advent]   # the room and the icon (theophany), the Jordan (believe), the churches (east, advent)
+kits: [theophany, believe, east, advent, latin]   # the room and the icon (theophany), the Jordan (believe), the churches (east, advent)
 kicker: How We Celebrate · Theophany
 voice:
   tts: kokoro

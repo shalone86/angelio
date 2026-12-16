@@ -512,6 +512,15 @@ export const CHECKLISTS = [
     note: "Props the 3D lessons build from code. Download one, change anything in MagicaVoxel, then upload it here with the same name: the lessons use yours.",
     items: [
       { slug: "lesson-tetrapod", label: "Tetrapod (the little table before the icon screen)", size: [16, 32], download: "lesson3d:lesson-tetrapod", note: "A red cloth with a gold hem and cross, a stand for the feast's icon (the lesson puts the real icon on it), and two candles. Leave the icon off: the lesson adds it." },
+      { slug: "lesson-latin-altar", label: "Latin church: altar", size: [34, 13], download: "lesson3d:lesson-latin-altar", note: "Marble, with a gold cross on the front and a white cloth." },
+      { slug: "lesson-latin-tabernacle", label: "Latin church: tabernacle", size: [10, 30], download: "lesson3d:lesson-latin-tabernacle", note: "Gold, on a marble pillar; the lesson colors the veil for the season." },
+      { slug: "lesson-latin-sanctuary-lamp", label: "Latin church: sanctuary lamp", size: [9, 26], download: "lesson3d:lesson-latin-sanctuary-lamp", note: "The red candle by the tabernacle; the lesson makes the glass glow." },
+      { slug: "lesson-latin-bishop-chair", label: "Latin church: bishop's chair", size: [12, 30], download: "lesson3d:lesson-latin-bishop-chair", note: "Left of the altar." },
+      { slug: "lesson-latin-priest-chair", label: "Latin church: priest's chair", size: [10, 19], download: "lesson3d:lesson-latin-priest-chair", note: "Beside the bishop's chair." },
+      { slug: "lesson-latin-ambo", label: "Latin church: ambo", size: [12, 25], download: "lesson3d:lesson-latin-ambo", note: "The cloth takes the season's color in the lesson." },
+      { slug: "lesson-latin-credence", label: "Latin church: credence table", size: [20, 28], download: "lesson3d:lesson-latin-credence", note: "With the cruets, the chalice and the paten (finer voxels)." },
+      { slug: "lesson-latin-window-chalice", label: "Latin church: window (chalice)", size: [12, 30], download: "lesson3d:lesson-latin-window-chalice", note: "Stained glass; the lesson makes it glow and sinks it one voxel into the wall." },
+      { slug: "lesson-latin-window-dove", label: "Latin church: window (dove)", size: [12, 30], download: "lesson3d:lesson-latin-window-dove", note: "Stained glass; the lesson makes it glow and sinks it one voxel into the wall." },
     ],
   },
   {

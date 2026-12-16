@@ -4,6 +4,12 @@
 first). Approved by him: Advent, Philip's Fast, Jesse Tree, Christmas (Dec 16, with music: "Christmas is good!"). Not reviewed: Epiphany, Theophany,
 Birthday. Church icons are voxel icons in gold foil (he liked those better than photo icons); the feast's real icon stays
 on the tetrapod. Incense smoke from his censer voxel (#ccffff, ported from Candle Rack) is in core.js.
+**Latin church (Dec 16, his priority, "only that for now"):** `three/kits/latin.js` set `latin-church` (advent.js's
+`church` wraps it: season colors, wreath). Platform 3 steps up, altar, tabernacle centered against the wall with the red
+lamp, bishop's + priest's chairs left, ambo right, credence with cruets/chalice/paten, pews, 2 glowing stained-glass
+windows sunk 1 voxel with colored light. Pieces on his Drawings checklist (lesson-latin-*). Test page:
+`node three/church-test/make.mjs latin out.html`. Collisions: Advent 0, Birthday 0. Waiting on his review. Not wired yet:
+his uploads replacing the set pieces (only props read uploads).
 **Next step:**
 1. Music (in progress): `workshop/three/music.js` (hymn notes → WebAudio chiptune lead + lofi beat, works offline for
    the video); sample page `three/music-test/make.mjs` sent to him Dec 16: Adeste Fideles (8 bars), Silent Night (16).
