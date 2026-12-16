@@ -10,7 +10,10 @@ number: 2
 watch_id: what-is-philips-fast-3d             # its own place in Watch & Sing; `replaces: what-is-philips-fast` would put it over the old video
 kits: [philips-fast, east, believe]   # the wreath and the giving street; the Byzantine church; the family's supper
 kicker: How We Celebrate · Philip's Fast
-voice: { tts: kokoro, speaker: af_bella }   # preview only: live uses the Cloudflare voice
+voice: { speaker: helena }
+music:
+  song: veni-emmanuel
+  volume: 0.08
 
 images:
   nativity: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
