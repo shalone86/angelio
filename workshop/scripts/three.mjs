@@ -143,8 +143,12 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
   for (const c of [...Object.values(L.stage?.cast ?? {}), ...Object.values(L.stage?.away ?? {}).flatMap((a) => Object.values(a?.cast ?? {}))]) {
     if (!c?.figure) continue;
     const cells = (deps.figure ?? figureCells)(c.figure, c.look);
-    // `frames: [1, 2]`: only those of his idle frames (his Eastern priest's third frame puts a cap on him)
-    if (cells && Array.isArray(c.frames)) cells.splice(0, cells.length, ...c.frames.map((k) => cells[k - 1]).filter(Boolean));
+    // `recolor: { "#000011": hair }`: a color of his file painted as another (a look key or a color). His Eastern
+    // priest's head-down idle frame has a black cap where the other frame has hair: `recolor: { "#000011": hair }` keeps his hair.
+    if (cells && c.recolor) {
+      const to = Object.fromEntries(Object.entries(c.recolor).map(([k, v]) => [k.toLowerCase(), c.look?.[v] ?? v]));
+      for (const f of Array.isArray(cells[0]?.[0]) ? cells : [cells]) for (const cell of f) { const n = to[String(cell[3]).toLowerCase()]; if (n) cell[3] = n; }
+    }
     if (cells) { c.cells = cells; c.standin = false; } else notes.push(`I can't find his character "${c.figure}": a grey stand-in for now.`);
     // his walk and kneel models for the same character (<name>-walk, <name>-kneel), or the ones the lesson names
     const base = c.figure.replace(/-idle$/, '');

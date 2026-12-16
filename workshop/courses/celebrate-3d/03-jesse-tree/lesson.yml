@@ -59,7 +59,7 @@ stage:
     church:
       set: byzantine-church
       cast:
-        priest: { body: man-beard, figure: east-priest-phelonion-idle, frames: [1, 2], mark: priest, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        priest: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair }, mark: priest, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
         kid-ch: { body: child, figure: child-idle, mark: kid-pray, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#3a2a20" } }
         mom-ch: { body: woman, figure: woman-idle, mark: mom-pray, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
         dad-ch: { body: man-beard, figure: man-beard-idle, mark: dad-pray, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
