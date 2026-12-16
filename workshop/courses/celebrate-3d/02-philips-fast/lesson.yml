@@ -4,7 +4,7 @@
 # until he records. In Watch & Sing kids play it there (`lesson3d`).
 title: What Is Philip's Fast?
 slug: what-is-philips-fast
-status: draft
+status: reviewed
 course: celebrate-3d
 number: 2
 watch_id: what-is-philips-fast-3d             # its own place in Watch & Sing; `replaces: what-is-philips-fast` would put it over the old video
@@ -39,7 +39,7 @@ sources:
     kind: article
     label: "Our Sunday Visitor: How Byzantine Catholics prepare for the Nativity (Dec 17, 2018)"
     url: https://www.oursundayvisitor.com/how-byzantine-catholics-prepare-for-the-nativity-and-theophany/
-  - { id: legacy, kind: article, label: "Legacy Icons: The Orthodox Advent wreath (Oct 2024)", url: "https://legacyicons.com/blog/the-orthodox-advent-wreath" }
+  - { id: legacy, kind: article, reference: true, label: "Legacy Icons: The Orthodox Advent wreath (Oct 2024)", url: "https://legacyicons.com/blog/the-orthodox-advent-wreath" }
   - { id: obregon, kind: article, label: "Fr Ernesto Obregon (Orthodox), via silouanthompson.net (2010)", url: "https://silouanthompson.net/2010/11/248/" }
   - { id: wiki, kind: article, label: "Wikipedia: Nativity Fast", url: "https://en.wikipedia.org/wiki/Nativity_Fast" }
 
@@ -152,7 +152,6 @@ sections:
       - { source: ugcc-fast, cite: "UGCC", text: "The Nativity Fast is a period that begins on November 15 and lasts until December 24.", checked: "web reader, Dec 7" }
       - { source: usccb-advent, cite: "USCCB", text: "the season encompassing the four Sundays (and weekdays) leading up to the celebration of Christmas.", checked: "web reader, Dec 7" }
       - { source: osv, cite: "Our Sunday Visitor", text: "In another crossover of traditions, he and his family keep an Advent wreath in their home, but with six candles.", checked: "web reader, Dec 7", custom: true }
-      - { source: legacy, cite: "Legacy Icons", text: "red for the Nativity Fast, and one blue candle for the Entry of the Theotokos", checked: "web reader, Dec 7", custom: true }
       - { source: obregon, cite: "Fr Ernesto Obregon", text: "There should be space enough for seven candles (one for each week of Advent).", checked: "web reader, Dec 7", custom: true }
     cues:
       - { at: 0, camera: wide }
