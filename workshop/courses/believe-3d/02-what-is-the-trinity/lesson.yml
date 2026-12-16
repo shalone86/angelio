@@ -4,15 +4,18 @@
 # his bearded man, waiting for his OK.
 title: What Is the Trinity?
 slug: what-is-the-trinity
-status: reviewed
+status: draft
 course: believe-3d
 number: 2
 excerpt: >-
   One God in three Persons: the Father, the Son, and the Holy Spirit, shown at Jesus' baptism and at ours. For kids.
 kits: [believe]
 kicker: What We Believe · Lesson 2
-voice:                        # Cloudflare's Aura-2 voice, as on the website (his pick, Dec 16: Apollo for men, Helena for women)
-  speaker: apollo
+voice:                        # Cloudflare's Aura-2 voice, as on the website (his pick, Dec 16: Arcas for men, Helena for women)
+  speaker: arcas
+music:
+  song: holy-god
+  volume: 0.08
 thumb:
   bg: ["#1d3f88", "#3d63c4", "#6e59c9"]
   cam: [0.10, 0.20, 1.0]
@@ -34,7 +37,7 @@ stage:
     jordan:
       set: jordan
       cast:
-        jesus: { body: man-beard, figure: jesus-idle, mark: jesus, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        jesus: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         john:  { body: man-beard, figure: john-baptist-idle, mark: john, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a" } }
     font:
       set: font
@@ -149,7 +152,7 @@ sections:
 
   - id: explain-3
     say: >-
-      At your baptism, the priest poured water over you and said those very words. Now every time we make the Sign of the
+      At your baptism, the priest immersed you in the water or poured water over you three times and said those very words. Now every time we make the Sign of the
       Cross, we say them again. In the name of the Father, and of the Son, and of the Holy Spirit. Amen!
     cues:
       - { at: 0, camera: close, light: font.water }
@@ -211,6 +214,7 @@ sections:
       then: { kid: reach, s1: wave, s2: wave }
       recap:
         say: True or false? There are three Gods.
+        q: "True or false? There are three Gods."
         choose: ["True", "False"]
         answer: 2
     cues:

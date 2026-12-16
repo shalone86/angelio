@@ -18,8 +18,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,'Segoe 
 #stage .ov{cursor:pointer}
 #bigplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;border:0;background:var(--gold);color:#2a1a10;cursor:pointer;box-shadow:0 0 0 8px rgba(242,184,75,.25)}
 #bigplay svg{width:32px;height:32px;margin-left:6px}
-#waitbar{position:absolute;left:50%;top:12px;transform:translateX(-50%);white-space:nowrap;display:flex;gap:10px;align-items:center;background:rgba(20,12,32,.82);border-radius:99px;padding:6px 6px 6px 14px;font-weight:800;font-size:14px}
-#waitbar button{font:800 13px Nunito,sans-serif;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:5px 11px;cursor:pointer}
+#waitbar{position:absolute;left:10px;top:10px;transform:none;pointer-events:none;white-space:nowrap;display:flex;gap:8px;align-items:center;background:rgba(20,12,32,.82);border-radius:99px;padding:5px 5px 5px 12px;font-weight:800;font-size:13px}
+#waitbar button{pointer-events:auto;font:800 13px Nunito,sans-serif;background:transparent;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:5px 11px;cursor:pointer}
+@media (max-width:640px){#waitbar{left:4px;top:4px;gap:4px;padding:2px 3px 2px 7px;font-size:9px}#waitbar button{font-size:9px;padding:2px 6px}}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:10px}
 .btn{font:800 15px Nunito,sans-serif;border-radius:10px;border:0;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--gold);color:#2a1a10}
 .btn:disabled{opacity:.5;cursor:default}

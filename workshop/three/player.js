@@ -252,26 +252,27 @@
       const words = qs.words.map((w) => w[2]);
       words[0] = "“…" + words[0]; words[words.length - 1] += "”";
       // a long quote gets smaller words, so the card stays about three lines tall and leaves the scene in view (his note)
-      const pw = Math.min(W * 0.46, 560), px = W - pw - 36, py = 34 + (1 - kq) * 12;
-      let fs = 30, lines, sp;
-      for (fs of [30, 26, 23, 21]) { c.font = `700 ${fs}px ${FONT_T}`; ({ lines, sp } = wrap(c, words, pw - 64)); if (lines.length <= 3) break; }
-      const lh = Math.round(fs * 1.33), ph = 62 + lines.length * lh + 46 - (30 - fs);
-      c.fillStyle = "rgba(255,246,228,0.95)"; rr(c, px, py, pw, ph, 20); c.fill();
-      c.fillStyle = "#e58fb5"; c.fillRect(px, py + 22, 6, ph - 44);
+      const pw = Math.min(W * 0.42, 500), px = W - pw - 28, py = 26 + (1 - kq) * 10;
+      let fs = 26, lines, sp;
+      for (fs of [26, 23, 20, 18]) { c.font = `700 ${fs}px ${FONT_T}`; ({ lines, sp } = wrap(c, words, pw - 56)); if (lines.length <= 3) break; }
+      const lh = Math.round(fs * 1.28), ph = 44 + lines.length * lh + 32;
+      c.fillStyle = "rgba(255,246,228,0.95)"; rr(c, px, py, pw, ph, 18); c.fill();
+      c.fillStyle = "#e58fb5"; c.fillRect(px, py + 18, 6, ph - 36);
       lines.forEach((line, li) => {
-        let x = px + 32; const y = py + 64 - (30 - fs) + li * lh;
+        let x = px + 28; const y = py + 48 - Math.round((26 - fs) * 0.5) + li * lh;
         for (const { word, i, ww } of line) {
           const said = t >= qs.words[i][0] - 0.05, hl = qs.hl && qs.hl.has(i);
           c.globalAlpha = kq * (said ? 1 : 0.32);
           c.fillStyle = hl ? VIOLET : INK;
           c.font = `${hl ? 900 : 700} ${fs}px ${FONT_T}`;
+          const drawW = hl ? c.measureText(word).width : ww;
           c.fillText(word, x, y);
-          if (hl && said) c.fillRect(x, y + 6, ww + (line[line.length - 1].i === i ? 0 : sp), 3);
-          x += ww + sp;
+          if (hl && said) c.fillRect(x, y + 6, drawW + (line[line.length - 1].i === i ? 0 : sp), 3);
+          x += drawW + sp;
         }
       });
-      c.globalAlpha = kq; c.fillStyle = VIOLET; c.font = `800 22px ${FONT_T}`; c.textAlign = "right";
-      c.fillText(qs.quote.cite, px + pw - 30, py + ph - 24); c.textAlign = "left";
+      c.globalAlpha = kq; c.fillStyle = VIOLET; c.font = `800 18px ${FONT_T}`; c.textAlign = "right";
+      c.fillText(qs.quote.cite, px + pw - 24, py + ph - 16); c.textAlign = "left";
       c.globalAlpha = 1;
     }
     const a = st.ask;

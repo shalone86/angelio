@@ -230,7 +230,7 @@
     // the cast: his characters. Stand-ins are built here only until his <body>-poses.vox files are loaded instead.
     const cast = {};
     for (const [name, c] of Object.entries(lesson.stage.cast || {})) {
-      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
+      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { halo: c.halo, glow }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
       const mark = set.marks[c.mark];
       fig.group.position.set(...mark.pos);
       fig.group.rotation.y = mark.face ?? 0;
@@ -239,7 +239,7 @@
     }
     // people in an away scene (`stage.away.<name>.cast`): his characters there, on that scene's marks (`lie: true` lies down)
     for (const a of Object.values(away)) for (const [name, c] of Object.entries(a.spec.cast || {})) {
-      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
+      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { halo: c.halo, glow }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
       a.scene.add(fig.group); glowFigure(THREE, fig, c.glow);
       cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks };
     }
@@ -312,7 +312,11 @@
       return st;
     }
 
-    const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3();
+    const tmpA = new THREE.Vector3(), tmpB = new THREE.Vector3(), tmpQ = new THREE.Quaternion();
+    const faceCam = (o, rootScene) => {
+      o.quaternion.copy(camera.quaternion);
+      if (o.parent && o.parent !== rootScene) { o.parent.getWorldQuaternion(tmpQ); o.quaternion.premultiply(tmpQ.invert()); }
+    };
     function update(t, idle = t) {
       const st = state(t);
       // camera: ease from the last shot to this one
@@ -357,10 +361,10 @@
         if (a.censer) (a.smoke ??= smoke(THREE, a)).tick(t);          // incense from his censer
       }
       // glows always face the camera
-      scene.traverse((o) => { if (o.userData.billboard) o.quaternion.copy(camera.quaternion); });
+      scene.traverse((o) => { if (o.userData.billboard) faceCam(o, scene); });
       if (set.tick) set.tick(t, idle);
       if (here) {
-        here.scene.traverse((o) => { if (o.userData.billboard) o.quaternion.copy(camera.quaternion); });
+        here.scene.traverse((o) => { if (o.userData.billboard) faceCam(o, here.scene); });
         if (here.set.tick) here.set.tick(t, idle, t - st.placeAt);
       }
       for (const [thing, h] of Object.entries(st.holds)) {
@@ -411,7 +415,7 @@
         const box = new THREE.Box3(), b = new THREE.Box3();
         o.updateMatrixWorld(true);
         o.traverse((m) => {
-          if (!m.isMesh || !m.visible || !m.material || m.material.visible === false || m.material.transparent || m.material.isShaderMaterial) return;
+          if (!m.isMesh || !m.visible || m.userData.billboard || m.userData.ignoreBounds || !m.material || m.material.visible === false || m.material.transparent || m.material.isShaderMaterial) return;
           let p = m; while (p) { if (!p.visible) return; p = p.parent; }
           if (m.isInstancedMesh) {                                   // every block, not just the first
             if (!m.userData.localBox) {
@@ -534,22 +538,49 @@
     const l = new THREE.PointLight(color, 0.9, 1.6, 2); l.position.y = 0.25; fig.group.add(l);
   }
 
-  function voxFigure(THREE, cells, name, size = 1, lie = false, poses = {}) {
+  function voxFigure(THREE, cells, name, size = 1, lie = false, poses = {}, opts = {}) {
     const frames = (Array.isArray(cells[0]?.[0]) ? cells : [cells]).filter((f) => f.length);
     const group = new THREE.Group(), body = new THREE.Group(); group.add(body);
     const tall = Math.max(...frames[0].map((c) => c[1])) + 0.5;
     const V = FIG_V * size * (tall > 12 ? 8 / Math.round(tall / 8) / 8 : 1), geo = new THREE.BoxGeometry(V, V, V), m4 = new THREE.Matrix4(), col = new THREE.Color();
+    const haloCol = opts.halo === true ? "#ffd75e" : typeof opts.halo === "string" ? opts.halo.toLowerCase() : null;
+    let haloGlowAdded = false;
     const build = (f0, i) => {
       // his #00FF00 voxel is the hand: drawn in the skin color three.mjs gives it (c[4]), else the nearest other voxel's
       const isHand = (c) => String(c[3]).toLowerCase() === HAND, hand = f0.filter(isHand), rest = f0.filter((c) => !isHand(c));
       const d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
       const f = hand.length ? [...rest, ...hand.map((h) => [h[0], h[1], h[2], h[4] ?? rest.reduce((a, c) => (d2(c, h) < d2(a, h) ? c : a))[3]])] : rest;
-      const mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0xffffff }), f.length);
+      const haloCells = haloCol ? f.filter((c) => String(c[3]).toLowerCase() === haloCol) : [];
+      const bodyCells = haloCells.length ? f.filter((c) => String(c[3]).toLowerCase() !== haloCol) : f;
+      const drawCells = bodyCells.length ? bodyCells : f;
+      const mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0xffffff }), drawCells.length);
       if (hand.length) mesh.userData.hand = [0, 1, 2].map((k) => hand.reduce((a, c) => a + c[k], 0) / hand.length * V);
       const cen = f0.find((c) => c[5] === 1);                         // his censer voxel (three.mjs marks it): the smoke's source
       if (cen) mesh.userData.censer = [cen[0] * V, (cen[1] + 0.6) * V, cen[2] * V];
-      f.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, y * V, z * V); mesh.setMatrixAt(j, m4); mesh.setColorAt(j, col.set(c)); });
+      drawCells.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, y * V, z * V); mesh.setMatrixAt(j, m4); mesh.setColorAt(j, col.set(c)); });
       mesh.castShadow = true; mesh.receiveShadow = true; mesh.visible = i === 0; body.add(mesh);
+      if (haloCells.length && bodyCells.length) {
+        const hMesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({
+          color: 0xffffff, transparent: true, opacity: 0.44, emissive: new THREE.Color(haloCol), emissiveIntensity: 0.95, depthWrite: false,
+        }), haloCells.length);
+        haloCells.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, y * V, z * V); hMesh.setMatrixAt(j, m4); hMesh.setColorAt(j, col.set(c)); });
+        hMesh.instanceMatrix.needsUpdate = true;
+        if (hMesh.instanceColor) hMesh.instanceColor.needsUpdate = true;
+        hMesh.castShadow = false; hMesh.receiveShadow = false; hMesh.renderOrder = 2; hMesh.userData.ignoreBounds = true;
+        mesh.add(hMesh);
+        if (!haloGlowAdded) {
+          haloGlowAdded = true;
+          const center = [0, 1, 2].map((k) => haloCells.reduce((s, c) => s + c[k], 0) / haloCells.length * V);
+          const hl = new THREE.PointLight(haloCol, 1.0, 2.8, 1.6); hl.position.set(...center); body.add(hl);
+          if (opts.glow) {
+            const hg = opts.glow(haloCol, 1.15);
+            hg.material.uniforms.amt.value = 0.52;
+            hg.position.set(...center);
+            hg.renderOrder = 1;
+            body.add(hg);
+          }
+        }
+      }
       return mesh;
     };
     const meshes = frames.map(build);
