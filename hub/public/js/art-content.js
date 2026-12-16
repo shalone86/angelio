@@ -12,7 +12,7 @@ import { COURSE_SCENE_ITEMS } from "./course-scenes.js";
 import { JESSE_ITEMS } from "./jesse-models.js";
 import { CAST_ITEMS } from "./jesse-scenes.js";
 import { FOOD_CATALOG } from "./food-voxels.js";
-import { BODIES, POSE_FRAMES } from "../games/diorama/poses.js";
+import { BODIES } from "../games/diorama/poses.js";
 
 export const CODES = "0123456789abcdefghijklmnopqrstuvwxyz";
 export const artSlug = (name) => String(name ?? "").toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
@@ -422,8 +422,8 @@ export const CHECKLISTS = [
   },
   {
     id: "diorama-poses", title: "Voxel Diorama: poses", game: "Voxel Diorama",
-    note: `One .vox file for each body, with every pose as a frame, always in this order: ${Object.entries(POSE_FRAMES).map(([pose, f]) => `${pose} ${f.map((i) => i + 1).join(" and ")}`).join(", ")}. Draw them over time: a frame that is empty or looks just like the frame before it counts as not drawn yet, and the game keeps today's look for it. In the hold frame, paint one voxel #00FF00 where the hand holds things (the game doesn't draw it). A pose works for every outfit on that body. Start with wave, reach and peek. Guide: docs/diorama-poses.md.`,
-    items: Object.entries(BODIES).map(([body, b]) => ({ slug: `${body}-poses`, label: `Poses: the ${b.name}`, size: [8, 8], note: `All of the ${b.name}'s poses as frames, in the order above.` })),
+    note: `One .vox file for each body, with every pose as a frame, always in this order (frames counted from 0, as MagicaVoxel shows them): 0 stand, 1 idle, 2 and 3 walk, 4 kneel, 5 sit, 6 wave, 7 reach, 8 peek, 9 hold wide, 10 hold close, 11 hold one hand. Draw them over time: a frame that is empty or looks just like the frame before it counts as not drawn yet, and the game keeps today's look for it. In the hold frames, paint one voxel #00FF00 where the hand holds things (the game doesn't draw it). A pose works for every outfit on that body. Start with wave, reach and peek. Guide: docs/diorama-poses.md.`,
+    items: Object.entries(BODIES).map(([body, b]) => ({ slug: `${body}-poses`, label: `Poses: the ${b.name}`, size: [8, 8], note: `All of the ${b.name}'s poses as frames, in the order above.`, ...(body === "man-beard" ? { download: "variation:man-beard-poses", note: "A variation to check: your man poses with the beard from man-beard-idle. Upload it (or your own) here." } : {}) })),
   },
   {
     id: "watch-course-scenes", title: "Watch & Sing course scenes", game: "Watch & Sing",

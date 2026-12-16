@@ -10,7 +10,7 @@
 // Until one exists, the figure keeps the look it has today.
 
 /** Frame numbers in a "<body>-poses" file (frame 1 in MagicaVoxel is 0 here). Walk takes two frames. */
-export const POSE_FRAMES = { stand: [0], walk: [1, 2], kneel: [3], sit: [4], wave: [5], reach: [6], peek: [7], hold: [8] };
+export const POSE_FRAMES = { stand: [0], walk: [2, 3], kneel: [4], sit: [5], wave: [6], reach: [7], peek: [8], hold: [11] }; // his order (frame 1 = idle; 9, 10 = two-hand holds)
 export const SHEET_POSES = Object.keys(POSE_FRAMES);
 
 /** The voxel color he paints where a held item goes, in the hold pose (one voxel, not drawn in the game). */

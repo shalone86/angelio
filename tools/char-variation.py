@@ -581,7 +581,35 @@ def east_priest_sprinkle():
     return head_b, kids, pal, out
 
 
-MAKERS = {"old-man-idle": old_man_idle,
+def with_beard(frames):
+    """His bearded man's beard (hair color on the 3 voxels under the face, from eye to eye: what man-beard-idle adds to
+    man-idle) on any of his man's frames, found by the eyes. A frame with the eyes hidden (peek) uses the last one seen,
+    moved with the top of the head."""
+    out, last = [], None
+    for f in frames:
+        eyes = [(x, y, z) for x, y, z, c in f if c == "#0066ff"]
+        top = max(z for _, _, z, _ in f)
+        if eyes:
+            xs, ys, ez = [e[0] for e in eyes], [e[1] for e in eyes], max(e[2] for e in eyes)
+            spot = (range(min(xs), max(xs) + 1), min(ys), ez - 2); last = (spot, top)
+        elif last:
+            (rx, y, z), t = last; spot = (rx, y, z + top - t)
+        else:
+            out.append(f); continue
+        rx, y, z = spot
+        v = {(a, b, c): col for a, b, c, col in f}
+        for x in rx: v[(x, y, z)] = HAIR
+        out.append([(*k, c) for k, c in v.items()])
+    return out
+
+
+def man_beard_poses():
+    """His man's 12 poses (man-poses) with his bearded man's beard: the dad of the lessons and the diorama."""
+    h, k, p, f = read("man-poses")
+    return h, k, p, with_beard(f)
+
+
+MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses,
           **{k: (lambda v=v: nun(*v)) for k, v in NUNS.items()},
           **{k: (lambda v=v: monk(*v)) for k, v in MONKS.items()},
           "monk-orthodox-skufia-idle": lambda: with_hat(lambda: monk(*MONKS["monk-orthodox-idle"]), "skufia"),

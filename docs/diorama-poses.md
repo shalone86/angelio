@@ -2,14 +2,14 @@
 
 Draw every pose of one body in **one .vox file**, as animation frames. The game picks each pose by its frame number.
 
-| Frame | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
-|---|---|---|---|---|---|---|---|---|---|
-| **Pose** | stand | walk | walk | kneel | sit | wave | reach | peek | hold |
+| Frame (as MagicaVoxel counts, from 0) | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Pose** | stand | idle | walk | walk | kneel | sit | wave | reach | peek | hold wide | hold close | hold one hand |
 
 - **File name:** `<body>-poses`, for example `child-poses`. Upload it on the Studio's Drawings page (group **Voxel Diorama: poses**).
 - **Not drawn yet:** leave the frame empty, or let it repeat the frame before it (MagicaVoxel does that when a frame has no keyframe). The game keeps today's look for that pose.
-- **Walk** takes two frames and plays them in turn. Every other pose is one frame.
-- **Hold:** paint **one voxel #00FF00** where the hand is. Held items go there. The game never draws that voxel.
+- **Walk** takes two frames and plays them in turn. **Stand + idle** (0, 1) alternate in the 3D lessons. Every other pose is one frame.
+- **Hold (9, 10, 11):** paint **one voxel #00FF00** where the hand is. The Diorama uses hold one hand (11). Held items go there. The game never draws that voxel.
 - **One drawing, every outfit:** Parish Boy and Praying Boy are both the boy body, so one `child-poses` file poses both.
 
 ## Which files

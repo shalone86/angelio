@@ -18,7 +18,10 @@
   // the outcome happens. A build question has one step per piece, each with its own wait. Played straight through
   // (or exported), the clock just runs past every wait, so the video shows the outcomes with no one there.
   /** His pose frames: one <body>-poses.vox per body (Angelio's docs/diorama-poses.md). point (10) is new, for hosts. */
-  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10 };
+  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, "hold-wide": 9, "hold-close": 9, "hold-one": 9 };
+  /** His <body>-poses.vox (Dec 15, 2026): 12 frames, counted from 0 here. stand plays 0 and 1 (his idle); hold is two hands close. */
+  const SHEET = { stand: [0, 1], walk: [2, 3], kneel: [4], pray: [4], sit: [5], wave: [6], reach: [7], peek: [8], "hold-wide": [9], "hold-close": [10], hold: [10], "hold-one": [11], point: [0, 1] };
+  const HAND = "#00ff00";                                         // where the hand holds things (never drawn)
   // The line shown with a question: its own `q:`, else the first sentence that asks something, else the last sentence.
   const askLine = (say) => {
     const ss = String(say || "").match(/[^.!?]+[.!?]+/g) || [String(say || "")];
@@ -249,7 +252,7 @@
 
     /** Everything that depends on t (and only on t). */
     function state(t) {
-      const st = { t, camFrom: null, camTo: null, camK: 1, shown: {}, on: {}, placed: {}, written: {}, pictures: {}, card: null, section: null, ask: null };
+      const st = { t, camFrom: null, camTo: null, camK: 1, shown: {}, on: {}, placed: {}, written: {}, pictures: {}, holds: {}, card: null, section: null, ask: null };
       let camPrev = null, camCur = null;
       for (const c of tl.cues) {
         if (c.t > t) break;
@@ -258,6 +261,9 @@
         if (c.show) for (const n of [].concat(c.show)) st.shown[n] = c.t;
         if (c.hide) for (const n of [].concat(c.hide)) st.shown[n] = -c.t;
         if (c.light) st.on[c.light] = c.t;
+        // `holds: { bread: kid }`: the thing (a prop, or one a set offers as `held`) stays in that person's hand (his
+        // #00FF00 voxel in a hold pose) until `holds: { bread: none }`
+        if (c.holds) for (const [thing, who] of Object.entries(c.holds)) st.holds[thing] = who === "none" ? null : who;
         if (c.unlight) delete st.on[c.unlight];
         if (c.place) st.placed[c.place] = c.t;
         if (c.write) st.written[c.write] = { t: c.t, text: c.text };
@@ -325,6 +331,12 @@
       if (here) {
         here.scene.traverse((o) => { if (o.userData.billboard) o.quaternion.copy(camera.quaternion); });
         if (here.set.tick) here.set.tick(t, idle, t - st.placeAt);
+      }
+      for (const [thing, who] of Object.entries(st.holds)) {
+        const obj = props[thing]?.group ?? (here ? here.set.held?.[thing] : null) ?? set.held?.[thing], a = who && cast[who];
+        if (!obj || !a?.hand || !obj.parent) continue;
+        a.group.updateMatrixWorld(true);
+        obj.position.copy(obj.parent.worldToLocal(a.hand.getWorldPosition(tmpA)));
       }
       return st;
     }
@@ -485,8 +497,10 @@
     const group = new THREE.Group(), body = new THREE.Group(); group.add(body);
     const tall = Math.max(...frames[0].map((c) => c[1])) + 0.5;
     const V = FIG_V * size * (tall > 12 ? 8 / Math.round(tall / 8) / 8 : 1), geo = new THREE.BoxGeometry(V, V, V), m4 = new THREE.Matrix4(), col = new THREE.Color();
-    const build = (f, i) => {
+    const build = (f0, i) => {
+      const f = f0.filter((c) => String(c[3]).toLowerCase() !== HAND), hand = f0.filter((c) => String(c[3]).toLowerCase() === HAND);
       const mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0xffffff }), f.length);
+      if (hand.length) mesh.userData.hand = [0, 1, 2].map((k) => hand.reduce((a, c) => a + c[k], 0) / hand.length * V);
       f.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, y * V, z * V); mesh.setMatrixAt(j, m4); mesh.setColorAt(j, col.set(c)); });
       mesh.castShadow = true; mesh.receiveShadow = true; mesh.visible = i === 0; body.add(mesh);
       return mesh;
@@ -495,23 +509,35 @@
     const extra = {};
     for (const [k, list] of Object.entries(poses || {})) {
       const fr = (Array.isArray(list?.[0]?.[0]) ? list : [list]).filter((f) => f?.length);
+      if (k === "sheet") { extra.sheet = list.map((f) => (f?.length ? build(f, 1) : null)); continue; }   // frame numbers matter here
       if (fr.length) extra[k] = fr.map((f) => build(f, 1));
     }
-    const all = [...meshes, ...Object.values(extra).flat()];
+    const all = [...meshes, ...Object.values(extra).flat().filter(Boolean)];
     if (lie) {                                                          // lying on his back, head toward -z (his rule: just turn him)
       const zs = frames[0].map((c) => c[2]);
       body.rotation.x = -Math.PI / 2; body.position.y = (-Math.min(...zs) + 0.5) * V;
     }
     const top = Math.max(...frames[0].map((c) => c[1])) + 0.5;
     const head = new THREE.Object3D(); head.position.y = top * V; group.add(head);
+    const handSpot = new THREE.Object3D(); body.add(handSpot);          // his #00FF00 voxel in a hold pose: held things go here
     function pose(poseName, k, walk, idle) {
       // walking: his walk frames in step (else the idle, bobbing); kneel or pray: his kneel model; else his idle
+      // his poses file has them all: each pose its frames (SHEET), the hand where he painted it
+      if (extra.sheet) {
+        const ids = (walk ? SHEET.walk : SHEET[poseName] || SHEET.stand).filter((k) => extra.sheet[k]);
+        const k = walk ? Math.floor(walk.phase / Math.PI) % ids.length : Math.floor(idle / 0.6) % ids.length;
+        const m = extra.sheet[ids[k]] ?? extra.sheet[0] ?? meshes[0];
+        all.forEach((x) => { x.visible = false; }); m.visible = true;
+        if (m.userData.hand) handSpot.position.set(...m.userData.hand);
+        if (!lie) body.position.y = 0;
+        return;
+      }
       const set = walk && extra.walk ? extra.walk : !walk && (poseName === "kneel" || poseName === "pray") && extra.kneel ? extra.kneel : meshes;
       const f = walk && set === extra.walk ? Math.floor(walk.phase / Math.PI) % set.length : walk ? 0 : Math.floor(idle / 0.6) % set.length;
       all.forEach((m) => { m.visible = false; }); set[f].visible = true;
       if (!lie) body.position.y = walk && set !== extra.walk ? Math.abs(Math.sin(walk.phase)) * V * 0.8 : 0;
     }
-    return { group, pose, head, standIn: false, label: name };
+    return { group, pose, head, hand: handSpot, standIn: false, label: name };
   }
 
   // ───────── the world outside a window (every room's window shows the same one) ─────────

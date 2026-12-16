@@ -221,15 +221,15 @@ test("every finish screen reads the price the diorama saved", () => {
 });
 
 // A fake .vox model with some frames drawn (a "<body>-poses" file); `drawn` lists the frames that have their own shape.
-const sheet = (drawn, n = 9) => ({ vox: { frames: Array.from({ length: n }, (_, i) => ({ size: [4, 4, 8], voxels: drawn.includes(i) ? [[1, 1, 1, 3], [0, 0, i, 2]] : [] })) } });
+const sheet = (drawn, n = 12) => ({ vox: { frames: Array.from({ length: n }, (_, i) => ({ size: [4, 4, 8], voxels: drawn.includes(i) ? [[1, 1, 1, 3], [0, 0, i, 2]] : [] })) } });
 
 test("poses: one file per body with frames in a fixed order; walk takes two; empty frames aren't drawn yet", () => {
-  assert.deepEqual(POSE_FRAMES.walk, [1, 2]);
+  assert.deepEqual(POSE_FRAMES.walk, [2, 3]);
   assert.equal(Object.keys(BODIES).length, 10);
   for (const [id, [body]] of Object.entries(PIECE_POSE)) { assert.ok(BODIES[body], id); assert.ok(PIECES.some((p) => p.id === id), id); }
-  const models = { "child-poses": sheet([0, 1, 5]), "child-kneel": {}, "child-girl-sit": {} };
-  assert.deepEqual(poseModel("child", "wave", models), { slug: "child-poses", frames: [5] });
-  assert.deepEqual(poseModel("child", "walk", models), { slug: "child-poses", frames: [1] }, "only the drawn walk frame");
+  const models = { "child-poses": sheet([0, 2, 6]), "child-kneel": {}, "child-girl-sit": {} };
+  assert.deepEqual(poseModel("child", "wave", models), { slug: "child-poses", frames: [6] });
+  assert.deepEqual(poseModel("child", "walk", models), { slug: "child-poses", frames: [2] }, "only the drawn walk frame");
   assert.deepEqual(poseModel("child", "kneel", models), { slug: "child-kneel", frames: null }, "his older single drawing");
   assert.deepEqual(poseModel("child-girl", "sit", models), { slug: "child-girl-sit", frames: null }, "one file per pose works too");
   assert.equal(poseModel("child", "peek", models), null);
@@ -246,7 +246,7 @@ test("poses come from her figures, or from the Mystery Box once he has drawn the
   assert.deepEqual(broughtPoses("server", ["server-candle", "server-cross", "server-taper"]).sort(), ["candle", "cross", "taper"]);
   assert.deepEqual(broughtPoses("child", ["parish-boy", "praying-boy"]).sort(), ["kneel", "stand"]);
 
-  const models = { "child-poses": sheet([0, 3, 5, 7]), "server-candle-idle": {} };
+  const models = { "child-poses": sheet([0, 4, 6, 8]), "server-candle-idle": {} };
   const state = { unlocked: ["parish-boy", "praying-boy", "server-candle"], poses: { child: ["peek"] } };
   assert.deepEqual(posesFor("parish-boy", state, models), ["stand", "kneel", "peek"]);
   assert.deepEqual(poseRewards(state, models), [{ body: "child", pose: "wave" }], "drawn and not hers yet");

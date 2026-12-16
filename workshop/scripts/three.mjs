@@ -15,11 +15,16 @@ const r3 = (x) => Math.round(x * 1000) / 1000;
 // the variations made from them (Angelio's hub/public/studio/variations/), each with the lesson's `look` on his markers.
 const VOX_DIRS = [path.join(import.meta.dirname, '..', 'voxels'), path.join(import.meta.dirname, '..', '..', 'hub', 'public', 'studio', 'variations')];
 /** His character's idle frames for the 3D player, in a look, or null if there is no such model here. */
+// His files that paint a part in a plain color instead of its marker (his boy's poses: a white shirt, black shoes),
+// read as the markers so each lesson's look still dresses them.
+const AS_MARKERS = { 'child-poses': { '#dddddd': '#ffcc99', '#111111': '#ffcccc' } };
 export function figureCells(slug, look, dirs = VOX_DIRS) {
   if (!/^[\w-]+$/.test(slug ?? '')) return null;
   const file = dirs.map((d) => path.join(d, `${slug}.vox`)).find((f) => fs.existsSync(f));
   if (!file) return null;
-  const v = withLook(readVox(fs.readFileSync(file)), look);
+  const raw = readVox(fs.readFileSync(file));
+  if (AS_MARKERS[slug]) raw.palette = raw.palette.map((c) => AS_MARKERS[slug][String(c).toLowerCase()] ?? c);
+  const v = withLook(raw, look);
   return v.frames.map((_, i) => toScene(v, i).map(([x, y, z, c]) => [r3(x), r3(y), r3(z), c]));
 }
 
@@ -145,10 +150,12 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
     const cells = (deps.figure ?? figureCells)(c.figure, c.look);
     // `recolor: { "#000011": hair }`: a color of his file painted as another (a look key or a color). His Eastern
     // priest's head-down idle frame has a black cap where the other frame has hair: `recolor: { "#000011": hair }` keeps his hair.
-    if (cells && c.recolor) {
+    const recolor = (cl) => {
+      if (!cl || !c.recolor) return;
       const to = Object.fromEntries(Object.entries(c.recolor).map(([k, v]) => [k.toLowerCase(), c.look?.[v] ?? v]));
-      for (const f of Array.isArray(cells[0]?.[0]) ? cells : [cells]) for (const cell of f) { const n = to[String(cell[3]).toLowerCase()]; if (n) cell[3] = n; }
-    }
+      for (const f of Array.isArray(cl[0]?.[0]) ? cl : [cl]) for (const cell of f) { const n = to[String(cell[3]).toLowerCase()]; if (n) cell[3] = n; }
+    };
+    recolor(cells);
     if (cells) { c.cells = cells; c.standin = false; } else notes.push(`I can't find his character "${c.figure}": a grey stand-in for now.`);
     // his walk and kneel models for the same character (<name>-walk, <name>-kneel), or the ones the lesson names
     const base = c.figure.replace(/-idle$/, '');
@@ -158,6 +165,11 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
       const pc = slug && slug !== c.figure ? (deps.figure ?? figureCells)(slug, c.look) : null;
       if (pc) poseCells[k] = pc;
     }
+    // his poses file for the body (<body>-poses: 12 frames, three/README.md), else the walk and kneel models above
+    const SHEET = { 'east-priest-phelonion': 'east-priest' };
+    const sheet = c.poses?.sheet ?? `${SHEET[base] ?? base}-poses`;
+    const sc = sheet !== c.figure ? (deps.figure ?? figureCells)(sheet, c.look) : null;
+    if (sc && sc.length >= 12) { recolor(sc); poseCells.sheet = sc; }
     if (Object.keys(poseCells).length) c.poseCells = poseCells;
   }
   // A section with no voice ("hold:" only) keeps its cues at 0 or numbers; nothing to fix there.

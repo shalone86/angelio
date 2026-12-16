@@ -209,8 +209,8 @@ sections:
       - { at: 0, camera: wide, kid: stand }
       - { at: pray more, camera: icon, kid: kneel }
       - { at: simpler food, go: supper, camera: wide }
-      - { at: give to people, go: street, camera: wide }
-      - { at: The Catechism, camera: close, light: give.bread }
+      - { at: give to people, go: street, camera: wide, kid-out: hold-one, holds: { bread: kid-out } }
+      - { at: The Catechism, camera: close, light: give.bread, holds: { bread: none }, kid-out: reach, man: reach }
 
   # 4. teach: the child is the teacher
   - id: teach
