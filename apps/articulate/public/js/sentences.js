@@ -1,10 +1,9 @@
-// Sentence mode: many practice sentences for each section (consonants, vowels, r-controlled…).
-// Each card gives its own sentence, one sentence per practice word, and (for sounds) the extra
-// everyday sentences in data/more-sentences.js. Pure functions, so tests can count them.
+// Sentence mode: practice sentences for each section (consonants, vowels, r-controlled…).
+// Every sentence packs 2 or more words with its card's sound or spelling (data/dense-sentences.js),
+// so each read gives several tries at it. Pure functions, so tests can count them.
 
 import { deckById } from "./decks.js";
-import { sentenceFor } from "./data/word-sentences.js";
-import { MORE_SENTENCES } from "./data/more-sentences.js";
+import { DENSE_SENTENCES, parseDense } from "./data/dense-sentences.js";
 
 export const SENTENCE_SECTIONS = [
   { id: "consonants", name: "Consonants" },
@@ -18,23 +17,20 @@ export const SENTENCE_SECTIONS = [
   { id: "silent", name: "Silent letters" },
 ];
 
-/** Every practice sentence for one card, grown-up sentences first, no repeats. */
-export function sentencesForCard(card) {
-  const all = [...(card.p ? MORE_SENTENCES[card.p.id] ?? [] : []), card.sentence, ...card.words.map((w) => sentenceFor(card, w))];
-  return [...new Set(all.filter(Boolean))];
-}
+/** A card's practice sentences: [{ text, targets }], targets being the words with its sound or spelling. */
+export const sentencesForCard = (card) => (DENSE_SENTENCES[card.id] ?? []).map(parseDense);
 
-/** Every sentence in a section: [{ text, cardId, label, cat }], each sentence once. */
+/** Every sentence in a section: [{ text, targets, cardId, label, cat }], each sentence once. */
 export function sectionSentences(sectionId) {
   const deck = deckById[sectionId];
   if (!deck) return [];
   const seen = new Set();
   const out = [];
   for (const c of deck.cards()) {
-    for (const text of sentencesForCard(c)) {
-      if (seen.has(text)) continue;
-      seen.add(text);
-      out.push({ text, cardId: c.id, label: c.big, cat: c.cat });
+    for (const s of sentencesForCard(c)) {
+      if (seen.has(s.text)) continue;
+      seen.add(s.text);
+      out.push({ ...s, cardId: c.id, label: c.big, cat: c.cat });
     }
   }
   return out;

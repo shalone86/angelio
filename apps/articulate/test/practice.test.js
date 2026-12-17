@@ -1,26 +1,45 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { SENTENCE_SECTIONS, sectionSentences } from "../public/js/sentences.js";
-import { MORE_SENTENCES } from "../public/js/data/more-sentences.js";
+import { DENSE_SENTENCES, parseDense } from "../public/js/data/dense-sentences.js";
 import { phonemeById } from "../public/js/data/phonemes.js";
-import { deckById } from "../public/js/decks.js";
+import { deckById, cardById } from "../public/js/decks.js";
 import { CONVERSATIONS, options, halfHidden } from "../public/js/data/conversations.js";
 import { HARD_HOMOPHONES, HOMOPHONES, homophonesOf, spokenClue } from "../public/js/data/homophones.js";
 import { scoreSentence } from "../public/js/score.js";
 
-test("sentence mode: every section is a real deck with many sentences", () => {
+test("sentence mode: every section is a real deck with plenty of sentences", () => {
   for (const s of SENTENCE_SECTIONS) {
     assert.ok(deckById[s.id], s.id);
-    assert.ok(sectionSentences(s.id).length >= 12, `${s.id} has ${sectionSentences(s.id).length}`);
+    const n = sectionSentences(s.id).length;
+    assert.ok(n >= 20, `${s.id} has ${n}`);
+    // Every card in the section has its own sentences.
+    for (const c of deckById[s.id].cards()) assert.ok((DENSE_SENTENCES[c.id] ?? []).length >= 5, `${c.id} needs sentences`);
   }
-  assert.ok(sectionSentences("consonants").length >= 200);
+  assert.ok(sectionSentences("consonants").length >= 100);
 });
 
-test("extra sentences are keyed by real sounds and read cleanly", () => {
-  for (const [id, list] of Object.entries(MORE_SENTENCES)) {
-    assert.ok(phonemeById[id], id);
-    assert.ok(list.length >= 4, id);
-    for (const t of list) assert.match(t, /^[A-Z].*[.!?]$/, `${id}: ${t}`);
+const escRe = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** Letters a card's sound or spelling can be written with, as one regex (a_e → a.e). */
+function spellingRe(card) {
+  const raw = card.p ? card.p.spellings.map(([sp]) => sp.split(/[ (]/)[0]) : card.g.g.split(/\s*\/\s*|\s+/).filter((x) => /^[a-z_]+$/.test(x));
+  if (card.id === "g-silent-h") return /h/;
+  return new RegExp(raw.map((x) => escRe(x).replace(/_/g, "[a-z]")).join("|"));
+}
+
+test("every practice sentence has 2+ words with its sound or spelling, and reads cleanly", () => {
+  for (const [id, list] of Object.entries(DENSE_SENTENCES)) {
+    const card = cardById[id];
+    assert.ok(card, id);
+    const re = spellingRe(card);
+    for (const raw of list) {
+      const { text, targets } = parseDense(raw);
+      assert.match(text, /^[A-Z].*[.!?]$/, `${id}: ${text}`);
+      assert.doesNotMatch(text, /\d|[{}]/, `${id}: ${text}`);
+      assert.ok(new Set(targets.map((t) => t.toLowerCase())).size >= 2, `${id}: only ${targets.length} practice word(s) in “${text}”`);
+      for (const t of targets) assert.match(t.toLowerCase(), re, `${id}: “${t}” doesn’t have the spelling (${text})`);
+      assert.equal(scoreSentence(text, text).score, 1, `${id}: ${text}`);
+    }
   }
 });
 

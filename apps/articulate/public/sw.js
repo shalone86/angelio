@@ -5,7 +5,7 @@
 // Strategy: network first for the app (so updates show up right away),
 // falling back to the cache when offline; cache first for fonts and voice clips.
 
-const VERSION = "v30";
+const VERSION = "v31";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "articulate";
@@ -21,7 +21,7 @@ const ASSETS = [
   "js/sound.js", "js/store.js", "js/jingle.js", "js/gamepad.js", "js/tts.js", "js/wav.js", "js/sentences.js",
   "js/data/phonemes.js", "js/data/graphemes.js", "js/data/lessons.js",
   "js/data/homophones.js", "js/data/word-sentences.js", "js/data/languages.js", "js/data/l1-focus.js",
-  "js/data/more-sentences.js", "js/data/conversations.js",
+  "js/data/dense-sentences.js", "js/data/conversations.js",
   "js/sw-offline.js",
 ];
 
