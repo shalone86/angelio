@@ -8,6 +8,7 @@ import {
 } from "/js/today.js";
 import { trackView, readSaves } from "./track-view.js";
 import { initGamepad } from "/js/gamepad.js";
+import { takeTip, tipHtml, wireTips } from "/js/tips.js";
 
 initGamepad();
 
@@ -95,6 +96,10 @@ async function home() {
   const who = kid ? `<a class="who" href="/kids/?back=${encodeURIComponent("/today/")}" aria-label="Who's playing? Now playing: ${esc(kid.name || "a kid")}">
       <span class="face" style="--kc:${esc(kid.color)}" aria-hidden="true">${esc(kid.face)}</span>
       <span class="hi">${kid.name ? `Hi, ${esc(kid.name)}!` : "Hi there!"}</span></a>` : `<p class="who"><span class="face" aria-hidden="true">${FACES[0]}</span><span class="hi">Hi there!</span></p>`;
+  // A tip for grown-ups, a few times only: an app moved a kid up a grade, and they may want to pick the lessons instead.
+  const upTrack = Object.keys(TRACKS).find((t) => info[t].fresh && info[t].plan?.steps.some((s) => s.why?.kind === "next"));
+  const upTip = upTrack && takeTip(store, "today-moved-up")
+    ? tipHtml("today-moved-up", `Moved up a grade in ${esc(TRACKS[upTrack].title)}. Not ready? <a href="/today/build/">Pick their lessons yourself</a>.`) : "";
   const card = (t) => {
     const v = info[t], p = v.plan, T = TRACKS[t];
     if (v.state === "empty") return `<section class="lesson ${t}"><div class="lesson-head"><span class="em" aria-hidden="true">${T.emoji}</span><h2>${T.title}</h2></div><p class="empty">Nothing here for ${esc(gradeName(grades[t]))} yet.</p></section>`;
@@ -106,7 +111,7 @@ async function home() {
     return `<section class="lesson ${t}${v.state === "done" ? " finished" : ""}" aria-label="${T.title} lesson">
       <div class="lesson-head"><span class="em" aria-hidden="true">${T.emoji}</span><h2>${T.title}</h2>${v.state === "done" ? `<span class="done-badge">✔ Done today</span>` : ""}
         <button class="hear-card" data-hear="${t}" aria-label="Read the ${T.title} lesson to me">🔊</button></div>
-      ${steps}${foot}</section>`;
+      ${steps}${t === upTrack ? upTip : ""}${foot}</section>`;
   };
   const sayCard = (t) => {
     const v = info[t], T = TRACKS[t];
@@ -129,6 +134,7 @@ async function home() {
   app.querySelectorAll("[data-start]").forEach((b) => b.onclick = () => beginTrack(b.dataset.start, info[b.dataset.start]));
   app.querySelectorAll("[data-hear]").forEach((b) => b.onclick = () => { said = `${sayCard(b.dataset.hear)}`; say(said); });
   app.querySelector("[data-grade-change]").onclick = () => askGrade(kid, true);
+  wireTips(app, store);
   say(sayAll); // may be held back by the browser until the first tap: the 🔊 button always works
 }
 
@@ -147,7 +153,8 @@ function askGrade(kid, changing = false) {
       <h3 class="row-title">📖 Language</h3>${chipRow("data-g", cur, "Language grade")}
       <h3 class="row-title">🔢 Math</h3>${chipRow("data-m", mathNow(), "Math grade")}
       <p><button class="grade-pill" data-done>✓ Done</button></p>
-      <p class="note"><a href="/today/build/">📅 Pick the lessons yourself (lesson builder)</a></p></section>`
+      ${takeTip(store, "today-builder") ? tipHtml("today-builder", `Want to pick the lessons yourself? <a href="/today/build/">Lesson builder</a>`)
+        : `<p class="note"><a href="/today/build/">📅 Pick the lessons yourself (lesson builder)</a></p>`}</section>`
     : `<section class="panel"><h2>${esc(lead)}</h2>
       <p class="note">Today's Lesson picks games for your grade. A grown-up can change it any time.</p>
       ${chipRow("data-g", cur, "Grade")}</section>`;
@@ -172,6 +179,7 @@ function askGrade(kid, changing = false) {
     press();
   });
   app.querySelector("[data-done]")?.addEventListener("click", () => home());
+  wireTips(app, store);
   say(lead);
 }
 
