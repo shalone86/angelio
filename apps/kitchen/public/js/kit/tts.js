@@ -412,14 +412,17 @@ export function preload(texts) {
 }
 
 // What's being said now, so a game can wait until the voice is quiet (see whenQuiet).
-let lastSpeech = Promise.resolve();
+let lastSpeech = Promise.resolve(), talking = 0;
 /** Say text aloud (if read-aloud is on, or force). rate: 0.65 for slowly. Resolves when done. Never throws. */
 export function speak(text, opts) {
   if (typeof window !== "undefined") window.__angelioSaid?.(text); // tools/voice-lines.mjs lists the lines to record
   const p = speakNow(text, opts);
   lastSpeech = p;
+  talking++; p.finally(() => talking--);
   return p;
 }
+/** Is a line being said right now? (The game music goes quieter under it.) */
+export const isTalking = () => talking > 0;
 /** Resolves when the voice has finished, including anything said while waiting. */
 export async function whenQuiet() {
   let p;

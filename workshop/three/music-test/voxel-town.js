@@ -492,7 +492,7 @@
   const titleOf = (it) => (it.kind === "lesson" ? LessonMusic.SONGS[it.id].title : ArcadeMusic.SONGS[it.id].title).replace(/ \(.*\)$/, "").replace(/ · new tune$/, "");
   const subOf = (it) => (it.kind === "lesson" ? "Acoustic jazz · " + LessonMusic.SONGS[it.id].style : isChant(it) ? (it.id.startsWith("tone-") ? "Eastern chant · Chip Bell" : "Chant · Chip Bell") : "Arcade · Chip Bell");
   const iconOf = (it) => (it.kind === "lesson" ? "🎹" : isChant(it) ? "☦️" : "👾");
-  let shelf = "season", queue = [], qi = 0, playingItem = null, history = [], token = 0, out = null, endTimer = null, shuffle = true;
+  let lastSolo = null, shelf = "season", queue = [], qi = 0, playingItem = null, history = [], token = 0, out = null, endTimer = null, shuffle = true;
 
   function stopNow() { token++; clearInterval(endTimer); if (out) { const o = out; o.gain.setTargetAtTime(0, ctx.currentTime, 0.08); setTimeout(() => o.disconnect(), 400); out = null; } cur = null; }
   async function playItem(it) {
@@ -503,7 +503,7 @@
     if (it.kind === "arcade") {
       const pack = await ArcadeMusic.preparePack(ctx); if (my !== token) return;
       const id = isChant(it) ? "town-" + it.id : it.id, s = ArcadeMusic.SONGS[id], len = ArcadeMusic.loopLength(id), t0 = ctx.currentTime + 0.12;
-      const secs = Array.from({ length: TAKES }, (_, k) => ArcadeMusic.sectionFor(k, true, seed));
+      const secs = ["melody", ...ArcadeMusic.soloOrder(TAKES - 2, lastSolo), "melody"]; lastSolo = secs[TAKES - 2]; // random solos, never back to back
       secs.forEach((sec, k) => ArcadeMusic.schedule(ctx, g, id, t0 + k * len, { style: "chipBell", band: "chip", space: s.space || "wide", beat: true, section: sec, seed, pack, take: k }));
       cur = { t0, spb: 60 / s.bpm, bpb: s.beats, len, secs, end: t0 + TAKES * len + 1.5 };
     } else {

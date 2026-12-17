@@ -52,3 +52,13 @@ season picker, Watch Town. Reuse his voxel models first; anything new shows in t
 - **Solos page:** `music-test/make-tone-solos.mjs` (Tone 8, styles 5-7, Play through or one part at a time). Style 6 has no drums except in its drum and percussion solos.
 - **Music Town:** `make-voxel-town.mjs` builds `music-test/voxel-town.html` from `voxel-town.js` + `voxel-town.css` (his voxel people, Bell Tower house, tower and bell, Diorama props). Node smoke test passed (all 6 seasons, sections change, pause, Watch Town); not seen in a browser yet.
 - **Next step:** his look at the town; then put Chip Bell + chip band on the tones in the games.
+
+## Dec 17, 4:50 PM ET: tones in the arcade games
+- **Status:** the 7 arcade games (not Bell Tower) play the 13 chant tones in his 3 styles, Chip Bell + chip band, from
+  `kit/game-music.js` + `kit/arcade-music.js` (master copy now in kit/, the workshop copy is synced by kit-sync).
+  Shuffle never repeats a chant back to back; each song is theme, two random solos (never the same one twice in a row,
+  also across songs), theme. 🎵/🔇 in each game's top bar (one switch for every game). Quieter under the voice
+  (`isTalking()` in kit/tts.js). Tests: template/test/game-music.test.js. On the branch only, not merged.
+- **Next step:** a preview of one game for him; then Music Town round 2 (his Dec 17 4:44 PM list: rotate in chill mode,
+  almost no buttons, collisions, real walk/fly animations, more animals and pets, people in and out of houses and
+  handing things over with emoji chat, beach + pier + fishing + rowing, priests, nuns, monks, town twice as big).

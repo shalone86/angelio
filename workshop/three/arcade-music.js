@@ -289,7 +289,7 @@
 
   const packCache = new Map();
   const packByCtx = new WeakMap();
-  const noiseByCtx = new WeakMap();
+  const noiseByCtx = new WeakMap(), irByCtx = new WeakMap();
   function noiseFor(ctx) { // 1 s of white noise for the chip drums, made once per audio context
     if (!noiseByCtx.has(ctx)) {
       const b = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), d = b.getChannelData(0);
@@ -371,6 +371,14 @@
     return w;
   }
 
+  // His rule (Dec 17): "Make sure the solos are random but don't repeat back to back." n solos in random order,
+  // never the same one twice in a row, and the first isn't `last` (the solo that just played in the song before).
+  const SOLOS = ["breakdown", "leadSolo", "bass", "drums", "perc"];
+  function soloOrder(n, last = null, rand = Math.random) {
+    const out = []; let prev = last;
+    for (let i = 0; i < n; i++) { const pool = SOLOS.filter((x) => x !== prev); prev = pool[Math.floor(rand() * pool.length)]; out.push(prev); }
+    return out;
+  }
   function sectionFor(take = 0, beat = true, seed = 0) {
     if (take <= 0) return "melody";
     const pool = beat
@@ -441,6 +449,9 @@
     const dry = ctx.createGain(); dry.connect(toneCap);
 
     // Uncorrelated 2.0s Stereo Hall Reverb IR
+    const ir = irByCtx.get(ctx) || makeIr(ctx);
+    irByCtx.set(ctx, ir);
+    function makeIr(ctx) { // made once per audio context (games schedule a new take every few seconds)
     const irLen = Math.floor(ctx.sampleRate * 2.0), ir = ctx.createBuffer(2, irLen, ctx.sampleRate);
     for (let c = 0; c < 2; c++) {
       const IR = rnd(89 + c * 97), d = ir.getChannelData(c); let lp = 0;
@@ -448,6 +459,8 @@
         lp += 0.20 * ((IR() * 2 - 1) - lp);
         d[i] = lp * Math.exp(-i / (ctx.sampleRate * 0.48)) * 1.45;
       }
+    }
+    return ir;
     }
     const verb = ctx.createConvolver(), verbIn = ctx.createGain();
     verb.buffer = ir; verbIn.gain.value = spCfg.verbIn;
@@ -1059,5 +1072,38 @@
     })());
   }
 
-  root.ArcadeMusic = { STYLES, SPACES, SECTIONS, SONGS, preparePack, sectionFor, improvise, loopLength, schedule, render };
+
+  // ── Chant tones in his three picked styles (Dec 17, 2026: he liked 5, 6 and 7 of the Tone 8 styles, "All the tones can
+  // be done this way"), with his sound: Chip Bell lead over the all-chiptune band. Each style uses plain chords: one chord
+  // a bar, but a bar that comes home (ends on the song's last chord) keeps its cadence. Tempos are Tone 8's, scaled
+  // to each tone's own speed.
+  const GAME_SOUND = { style: "chipBell", band: "chip" };
+  const CHANT_STYLES = {
+    lofi:   { label: "Lofi",   blurb: "Plain held chords, lazy swing, slow", song: { comp: "pad", swing: 0.18, kitVol: 0.7 }, bpmOf8: 78, space: "wide", beat: true },
+    warm:   { label: "Warm",   blurb: "Warm held chords, no drums (they join in the drum solos)", song: { comp: "pad", swing: 0 }, bpmOf8: 100, space: "lush", beat: false },
+    bright: { label: "Bright", blurb: "Open fifths, light swing, quicker", song: { comp: "open", swing: 0.1, kitVol: 0.8 }, bpmOf8: 116, space: "cozy", beat: true },
+  };
+  function simpleBars(song) {
+    const bars = barsOf(song), names = (c) => c.split(",").map((x) => x.trim().split(/\s+/)[0]);
+    const lastBar = names(bars[bars.length - 1].c), home = lastBar[lastBar.length - 1];
+    const plain = (n) => n.replace(/7$/, "");
+    return bars.map((b) => {
+      const ns = names(b.c);
+      if (ns.length > 1 && ns[ns.length - 1] === home) return b; // a cadence home stays as it is
+      return { ...b, c: plain(ns[0]) + " " + song.beats };
+    });
+  }
+  /** The id of a chant tone in one of the CHANT_STYLES (made on first use), e.g. chantVersion("tone-8", "lofi"). */
+  function chantVersion(id, styleKey) {
+    const vid = id + "~" + styleKey;
+    if (!SONGS[vid]) {
+      const base = SONGS[id], st = CHANT_STYLES[styleKey];
+      const bpm = Math.max(70, Math.min(124, Math.round(base.bpm * st.bpmOf8 / 112)));
+      SONGS[vid] = { ...base, ...st.song, bpm, twice: false, bars: simpleBars(base), chantStyle: styleKey, title: base.title + " · " + st.label };
+    }
+    return vid;
+  }
+  const CHANTS = Object.keys(CHANT_SONGS);
+
+  root.ArcadeMusic = { STYLES, SPACES, SECTIONS, SONGS, CHANTS, CHANT_STYLES, GAME_SOUND, preparePack, sectionFor, improvise, loopLength, schedule, render, chantVersion, simpleBars, SOLOS, soloOrder };
 })(typeof window !== "undefined" ? window : globalThis);
