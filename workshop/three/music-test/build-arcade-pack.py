@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build a warm, velvety CC0 arcade fusion sample pack from sgossner/VCSL + sgossner/VSCO-2-CE.
-Uses Soft Mallets Vibraphone, Soft Marimba, Ocarina, Soft TX81Z FM Piano (vl1), Kalimba, Folk Harp,
-6-zone Solo Contrabass Pizzicato, and warm acoustic kit. Trims silence, verifies pitched MIDI
-fundamentals cleanly, high-passes cymbals/shaker/hats cleanly, encodes mono 24kHz AAC (.m4a),
-and writes workshop/three/vcsl-arcade-pack.js.
+"""Build a Pop / Jazz / Hip-Hop Studio Band sample pack (~37 tiny mono 24kHz AAC files):
+- Drums: FreePats MuldjordKit (dry studio kick, snare, ghost snare, cross-stick, hats, ride, 3 toms) [CC-BY 4.0]
+- Band: FreePats Jazz Electric Guitar, Spanish Nylon Guitar, Yamaha RBX Electric Bass [CC0 1.0]
+- Keys/Horns/Perc: VCSL Knight Upright Piano, Contrabass Pizz, Harmon Trumpet, Jazz Flute, Shakers/Wood/Bongos [CC0 1.0]
+Writes workshop/three/samples-arcade/*.m4a and workshop/three/vcsl-arcade-pack.js.
 """
 import base64
 import glob
@@ -27,62 +27,71 @@ os.makedirs(OUT_M4A, exist_ok=True)
 
 VCSL = "https://raw.githubusercontent.com/sgossner/VCSL/master/"
 VSCO = "https://raw.githubusercontent.com/sgossner/VSCO-2-CE/master/"
+MULD = "https://raw.githubusercontent.com/freepats/muldjordkit/main/"
+JGTR = "https://raw.githubusercontent.com/freepats/electric-guitar-FSBS-jazz/main/"
+NGTR = "https://raw.githubusercontent.com/freepats/spanish-classical-guitar/main/"
+EBAS = "https://raw.githubusercontent.com/freepats/electric-bass-YR/main/"
 
-# (out_id, repo_base, repo_path, max_dur_sec, kind, lo_hz, hi_hz)
+# (out_id, repo_base, repo_path, max_dur_sec, kind, lo_hz, hi_hz, cache_alias)
 SPECS = [
-    # Vibraphone — Soft Mallets (v1, 5 zones: dreamy Mario Kart / Casiopea velvet)
-    ("vibes_c3",   VCSL, "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_C3_v1_rr2_Main.wav", 1.35, "pitched", 110.0, 290.0),
-    ("vibes_e3",   VCSL, "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_E3_v1_rr2_Main.wav", 1.30, "pitched", 140.0, 360.0),
-    ("vibes_b3",   VCSL, "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_B3_v1_rr1_Main.wav", 1.25, "pitched", 210.0, 540.0),
-    ("vibes_f4",   VCSL, "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_F4_v1_rr1_Main.wav", 1.20, "pitched", 310.0, 780.0),
-    ("vibes_c5",   VCSL, "Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_C5_v1_rr1_Main.wav", 1.15, "pitched", 460.0, 1150.0),
+    # FreePats MuldjordKit (Real Dry Studio Drum Kit) — 10 pieces
+    ("kick",      MULD, "samples/KdrumL/23-KdrumL.flac",        0.36, "drum", 0, 0, None),
+    ("snare",     MULD, "samples/Snare1/53-Snare.flac",         0.32, "drum", 0, 0, None),
+    ("snareSoft", MULD, "samples/Snare1/39-Snare.flac",         0.26, "drum", 0, 0, None),
+    ("rim",       MULD, "samples/SnareRest1/10-SnareRest.flac", 0.22, "drum", 0, 0, None),
+    ("hat",       MULD, "samples/HihatClosed/18-HihatClosed.flac", 0.20, "drum", 0, 0, None),
+    ("hatOpen",   MULD, "samples/HihatOpen/18-HihatOpen.flac",  0.40, "drum", 0, 0, None),
+    ("ride",      MULD, "samples/RideR/5-RideR.flac",           0.50, "drum", 0, 0, None),
+    ("tomHi",     MULD, "samples/Tom1/6-Tom1.flac",             0.30, "drum", 0, 0, None),
+    ("tomMid",    MULD, "samples/Tom2/8-Tom2.flac",             0.32, "drum", 0, 0, None),
+    ("tomFloor",  MULD, "samples/Tom4/13-Tom4.flac",            0.38, "drum", 0, 0, None),
 
-    # Marimba — Soft Mallets (soft_01, 4 zones: warm woody Animal Crossing / Yoshi bounce)
-    ("marimba_g2", VCSL, "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_G2_soft_01.wav", 0.90, "pitched", 140.0, 260.0),
-    ("marimba_f3", VCSL, "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_F3_soft_01.wav", 0.85, "pitched", 260.0, 440.0),
-    ("marimba_c4", VCSL, "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_C4_soft_01.wav", 0.80, "pitched", 400.0, 660.0),
-    ("marimba_g4", VCSL, "Idiophones/Struck Idiophones/Marimba/Marimba_hit_Outrigger_G4_soft_01.wav", 0.75, "pitched", 600.0, 960.0),
+    # VCSL Hand Percussion (for Percussion Break, cached)
+    ("shaker",  VCSL, "Idiophones/Struck Idiophones/Shaker, Small/Mid_ShakerDouble_Down_rr1.wav", 0.22, "drum", 0, 0, "shaker.wav"),
+    ("wood",    VCSL, "Idiophones/Struck Idiophones/Woodblock/wood_click_mp.wav",                0.16, "drum", 0, 0, "wood.wav"),
+    ("bongoHi", VCSL, "Membranophones/Struck Membranophones/Bongos/BongoH_Hit1_v2_rr1_Mid.wav",  0.22, "drum", 0, 0, "tomHi.wav"),
+    ("bongoLo", VCSL, "Membranophones/Struck Membranophones/Bongos/BongoL_Hit1_v2_rr1_Mid.wav",  0.25, "drum", 0, 0, "tomLo.wav"),
 
-    # TX81Z FM Piano — Soft vl1 layer (4 zones covering MIDI 48..72: warm 90s Rhodes electric piano cushion)
-    ("fmp_c3",     VCSL, "Electrophones/TX81Z/FM Piano/FMPiano_C3_vl1.wav",  1.30, "pitched", 100.0, 170.0),
-    ("fmp_gs3",    VCSL, "Electrophones/TX81Z/FM Piano/FMPiano_G#3_vl1.wav", 1.25, "pitched", 160.0, 260.0),
-    ("fmp_e4",     VCSL, "Electrophones/TX81Z/FM Piano/FMPiano_E4_vl1.wav",  1.20, "pitched", 250.0, 420.0),
-    ("fmp_c5",     VCSL, "Electrophones/TX81Z/FM Piano/FMPiano_C5_vl1.wav",  1.10, "pitched", 400.0, 680.0),
+    # FreePats Clean Jazz Electric Guitar (4 zones)
+    ("jguitar_c3", JGTR, "samples/bridge/C3_s2_soft_01.flac", 1.15, "pitched", 105.0,  290.0, None),
+    ("jguitar_g3", JGTR, "samples/bridge/G3_s4_soft_01.flac", 1.10, "pitched", 160.0,  430.0, None),
+    ("jguitar_e4", JGTR, "samples/bridge/E4_s6_01.flac",      1.05, "pitched", 260.0,  700.0, None),
+    ("jguitar_b4", JGTR, "samples/bridge/B4_s6_01.flac",      1.00, "pitched", 390.0, 1020.0, None),
 
-    # Ocarina, Typical — Sustains (3 zones: warm breathy Zelda / Pilotwings lead)
-    ("ocarina_a3",  VCSL, "Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/Sus/StdOcarina_Sus_A3.wav",  1.25, "pitched", 360.0, 520.0),
-    ("ocarina_d4",  VCSL, "Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/Sus/StdOcarina_Sus_D4.wav",  1.20, "pitched", 480.0, 720.0),
-    ("ocarina_gs4", VCSL, "Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/Sus/StdOcarina_Sus_G#4.wav", 1.15, "pitched", 680.0, 1020.0),
+    # FreePats Spanish Classical Nylon Guitar (4 zones)
+    ("nguitar_c3", NGTR, "samples/C3.flac", 1.15, "pitched", 105.0, 290.0, None),
+    ("nguitar_g3", NGTR, "samples/G3.flac", 1.10, "pitched", 160.0, 430.0, None),
+    ("nguitar_d4", NGTR, "samples/D4.flac", 1.05, "pitched", 230.0, 620.0, None),
+    ("nguitar_a4", NGTR, "samples/A4.flac", 1.00, "pitched", 350.0, 920.0, None),
 
-    # Kenyan Kalimba (3 zones: warm organic pluck)
-    ("kalimba_fs3", VCSL, "Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_F#3_k10_vl3_rr2.wav", 1.05, "pitched", 300.0, 440.0),
-    ("kalimba_cs4", VCSL, "Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_C#4_k2_vl3_rr2.wav",  1.00, "pitched", 460.0, 660.0),
-    ("kalimba_a4",  VCSL, "Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_A4_k1_vl3_rr2.wav",   0.95, "pitched", 700.0, 1020.0),
+    # FreePats Yamaha RBX Fingered Electric Bass (4 zones)
+    ("ebass_e", EBAS, "samples/finger/E.flac", 1.10, "pitched", 34.0,  90.0, None),
+    ("ebass_a", EBAS, "samples/finger/A.flac", 1.05, "pitched", 46.0, 125.0, None),
+    ("ebass_d", EBAS, "samples/finger/D.flac", 1.00, "pitched", 62.0, 165.0, None),
+    ("ebass_g", EBAS, "samples/finger/G.flac", 0.95, "pitched", 82.0, 220.0, None),
 
-    # Folk Harp (2 zones: gentle breakdown sparkle)
-    ("harp_c4",  VCSL, "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C4_v2_RR1.wav",  1.20, "pitched", 450.0, 600.0),
-    ("harp_as4", VCSL, "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#4_v2_RR1.wav", 1.15, "pitched", 800.0, 1080.0),
+    # VCSL Knight Upright Piano (vl1, 5 zones, cached — MIDI 49..73)
+    ("piano_cs2", VCSL, "Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_C#2.wav", 1.35, "pitched", 110.0, 280.0, "piano_cs2.wav"),
+    ("piano_g2",  VCSL, "Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_G2.wav",  1.35, "pitched", 160.0, 400.0, "piano_g2.wav"),
+    ("piano_cs3", VCSL, "Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_C#3.wav", 1.30, "pitched", 220.0, 560.0, "piano_cs3.wav"),
+    ("piano_g3",  VCSL, "Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_G3.wav",  1.25, "pitched", 320.0, 800.0, "piano_g3.wav"),
+    ("piano_cs4", VCSL, "Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_C#4.wav", 1.20, "pitched", 440.0, 1120.0, "piano_cs4.wav"),
 
-    # VSCO-2-CE Solo Contrabass Pizzicato (6 zones: smooth & buttery low end)
-    ("bass_fs1", VSCO, "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#0_v1_rr1.wav", 1.15, "pitched", 38.0,  62.0),
-    ("bass_c2",  VSCO, "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v1_rr1.wav",  1.10, "pitched", 52.0,  82.0),
-    ("bass_e2",  VSCO, "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E1_v1_rr1.wav",  1.05, "pitched", 68.0, 105.0),
-    ("bass_a2",  VSCO, "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav",  1.00, "pitched", 92.0, 145.0),
-    ("bass_e3",  VSCO, "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E2_v1_rr1.wav",  0.95, "pitched", 135.0, 210.0),
-    ("bass_b3",  VSCO, "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_B2_v1_rr1.wav",  0.90, "pitched", 200.0, 310.0),
+    # VSCO-2-CE Solo Contrabass Pizzicato (4 zones, cached)
+    ("ubass_c2", VSCO, "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v1_rr1.wav", 1.10, "pitched",  52.0,  82.0, "bass_c2.wav"),
+    ("ubass_e2", VSCO, "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E1_v1_rr1.wav", 1.05, "pitched",  68.0, 105.0, "bass_e2.wav"),
+    ("ubass_a2", VSCO, "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav", 1.00, "pitched",  92.0, 145.0, "bass_a2.wav"),
+    ("ubass_e3", VSCO, "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E2_v1_rr1.wav", 0.95, "pitched", 135.0, 210.0, "bass_e3.wav"),
 
-    # Warm Velvet 11-piece Kit (VCSL) — zero harsh clap/cowbell/crack-snare
-    ("kick",    VCSL, "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v2_rr1_Sum.wav",        0.36, "drum", 0, 0),
-    ("snare",   VCSL, "Membranophones/Struck Membranophones/Snare Drum, Modern 2/Snare3M_HitSN_v2_rr1_Mid.wav", 0.30, "drum", 0, 0),
-    ("rim",     VCSL, "Membranophones/Struck Membranophones/Snare Drum, Modern 2/Snare3M_Xstick_v2_rr1_Mid.wav", 0.20, "drum", 0, 0),
-    ("shaker",  VCSL, "Idiophones/Struck Idiophones/Shaker, Small/Mid_ShakerDouble_Down_rr1.wav",            0.22, "drum", 0, 0),
-    ("hat",     VCSL, "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitC_v1_rr1_Mid.wav",                0.20, "drum", 0, 0),
-    ("hatOpen", VCSL, "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitO_rr1_Mid.wav",                   0.38, "drum", 0, 0),
-    ("ride",    VCSL, "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_hit_stick_pp1.wav",          0.48, "drum", 0, 0),
-    ("tomHi",   VCSL, "Membranophones/Struck Membranophones/Bongos/BongoH_Hit1_v2_rr1_Mid.wav",              0.24, "drum", 0, 0),
-    ("tomLo",   VCSL, "Membranophones/Struck Membranophones/Bongos/BongoL_Hit1_v2_rr1_Mid.wav",              0.26, "drum", 0, 0),
-    ("floor",   VCSL, "Membranophones/Struck Membranophones/Frame Drum/HDrumL_Hit_v2_rr1_Sum.wav",           0.34, "drum", 0, 0),
-    ("wood",    VCSL, "Idiophones/Struck Idiophones/Woodblock/wood_click_mp.wav",                            0.16, "drum", 0, 0),
+    # VSCO-2-CE Harmon-Muted Jazz Trumpet (3 zones)
+    ("trumpet_ds3", VSCO, "Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_D#3_v1_rr1.wav", 1.20, "pitched", 250.0,  640.0, None),
+    ("trumpet_as3", VSCO, "Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_A#3_v1_rr1.wav", 1.15, "pitched", 380.0,  960.0, None),
+    ("trumpet_f4",  VSCO, "Brass/Trumpet/harmonM-sus/Sum_SHTrumpet_harmonM-sus_F4_v1_rr1.wav",  1.10, "pitched", 560.0, 1420.0, None),
+
+    # VSCO-2-CE Warm Jazz Flute (3 zones)
+    ("flute_c4", VSCO, "Woodwinds/Flute/susvib/LDFlute_susvib_C4_v1_1.wav", 1.20, "pitched", 220.0,  560.0, None),
+    ("flute_a4", VSCO, "Woodwinds/Flute/susvib/LDFlute_susvib_A4_v1_1.wav", 1.15, "pitched", 360.0,  920.0, None),
+    ("flute_e5", VSCO, "Woodwinds/Flute/susvib/LDFlute_susvib_E5_v1_1.wav", 1.10, "pitched", 540.0, 1380.0, None),
 ]
 
 
@@ -90,7 +99,7 @@ def download(base, rel, dest):
     if os.path.exists(dest) and os.path.getsize(dest) > 500:
         return dest
     url = base + urllib.parse.quote(rel)
-    req = urllib.request.Request(url, headers={"User-Agent": "angelio-vcsl-warm-arcade/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "angelio-studio-band-pack/1.0"})
     with urllib.request.urlopen(req, timeout=45) as r:
         data = r.read()
     with open(dest, "wb") as f:
@@ -98,9 +107,9 @@ def download(base, rel, dest):
     return dest
 
 
-def load_mono_24k(wav_path):
+def load_mono_24k(audio_path):
     raw = subprocess.check_output([
-        "ffmpeg", "-v", "error", "-i", wav_path,
+        "ffmpeg", "-v", "error", "-i", audio_path,
         "-ac", "1", "-ar", "24000", "-f", "wav", "-acodec", "pcm_s16le", "pipe:1"
     ])
     with wave.open(io.BytesIO(raw)) as w:
@@ -141,12 +150,12 @@ def detect_pitch_midi(x, sr, min_hz, max_hz):
 
 def process_sample(x, sr, max_dur, kind, sid=""):
     if sid in ("ride", "hat", "hatOpen", "shaker"):
-        fc = 1800.0 if sid == "ride" else 1200.0
+        fc = 1400.0 if sid == "ride" else 1100.0
         freqs = np.fft.rfftfreq(len(x), 1.0 / sr)
         hp = np.where(freqs < fc, (freqs / fc) ** 3, 1.0).astype(np.float32)
         x = np.fft.irfft(np.fft.rfft(x) * hp, n=len(x)).astype(np.float32)
-    elif sid in ("snare", "rim", "wood"):
-        fc = 300.0 if sid == "wood" else 160.0
+    elif sid in ("snare", "snareSoft", "rim", "wood"):
+        fc = 280.0 if sid == "wood" else 120.0
         freqs = np.fft.rfftfreq(len(x), 1.0 / sr)
         hp = np.where(freqs < fc, (freqs / fc) ** 2, 1.0).astype(np.float32)
         x = np.fft.irfft(np.fft.rfft(x) * hp, n=len(x)).astype(np.float32)
@@ -193,11 +202,10 @@ def main():
 
     samples = {}
     total_bytes = 0
-    for sid, base, rel, max_dur, kind, lo_hz, hi_hz in SPECS:
-        # Reuse already-cached vcsl-raw/{sid}.wav when exact basename matches, else arc2_{sid}.wav
-        reuse_p = os.path.join(RAW_DIR, f"{sid}.wav")
-        arc_p = os.path.join(RAW_DIR, f"arc2_{sid}.wav")
-        raw_path = reuse_p if os.path.exists(reuse_p) and os.path.getsize(reuse_p) > 500 else arc_p
+    for sid, base, rel, max_dur, kind, lo_hz, hi_hz, alias in SPECS:
+        ext = rel.rsplit(".", 1)[-1]
+        raw_name = alias if alias else f"band_{sid}.{ext}"
+        raw_path = os.path.join(RAW_DIR, raw_name)
         download(base, rel, raw_path)
         x, sr = load_mono_24k(raw_path)
         y = process_sample(x, sr, max_dur, kind, sid)
@@ -215,15 +223,15 @@ def main():
             entry["hz"] = round(hz, 2)
         samples[sid] = entry
         pitch_str = f"midi={midi:.2f} ({hz:.1f} Hz)" if midi else "unpitched"
-        print(f"  {sid:12s}  dur={len(y)/sr:.2f}s  {sz:5d} B  {pitch_str}  <- {rel.split('/')[-1]}")
+        print(f"  {sid:14s}  dur={len(y)/sr:.2f}s  {sz:5d} B  {pitch_str}  <- {rel.split('/')[-1]}")
 
     pack = {
-        "license": "CC0 1.0 Universal (Versilian Studios VCSL & VSCO-2-CE)",
+        "license": "CC0 1.0 Universal (VCSL, VSCO-2-CE, FreePats Guitars/Bass); Drums: MuldjordKit (CC-BY 4.0, Lars Muldjord / FreePats)",
         "totalBytes": total_bytes,
         "samples": samples,
     }
     js = (
-        "// Warm velvety CC0 arcade sample pack built from Versilian Studios VCSL & VSCO-2-CE.\n"
+        "// Pop / Jazz / Hip-Hop Studio Band sample pack (FreePats Guitars/Bass/MuldjordKit + VSCO-2-CE/VCSL).\n"
         "// Generated by workshop/three/music-test/build-arcade-pack.py\n"
         "(function (root) {\n"
         f"  root.VcslArcadePack = {json.dumps(pack)};\n"

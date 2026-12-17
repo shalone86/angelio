@@ -30,13 +30,13 @@ const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewp
   .meta{font-size:12.5px;opacity:.78}
   #bar{font-variant-numeric:tabular-nums;opacity:.88;font-size:13px;min-height:1.25em;text-align:center}
 </style></head><body>
-<h1>Arcade Music Audition · Warm Retro Fusion</h1>
-<p class="lead">Warm VCSL Pack (<strong>${packSizeKB} KB CC0</strong>: Soft Mallets Vibraphone, Soft Marimba, Ocarina, Soft FM Rhodes, Folk Harp, Contrabass Pizz, Velvet Kit) in natural warm registers with Breakdown &amp; Solo sections.</p>
+<h1>Arcade Music Audition · Pop / Jazz / Hip-Hop Studio Band</h1>
+<p class="lead">Studio Band Pack (<strong>${packSizeKB} KB</strong>: MuldjordKit dry studio drums, FreePats Jazz Electric Guitar, Nylon Guitar, Yamaha Electric Bass, Upright Piano, Contrabass Pizz, Jazz Flute &amp; Harmon-Muted Trumpet) with Breakdown &amp; Solo sections.</p>
 <div class="controls">
   <div class="row" id="styles">
-    <button class="style on" data-style="velvet">90s Fusion Lounge</button>
-    <button class="style" data-style="cozy">Cozy SNES / Crossing</button>
-    <button class="style" data-style="warmchip">Warm Cozy Chiptune</button>
+    <button class="style on" data-style="lofiPop">Lo-Fi Pop / Hip-Hop</button>
+    <button class="style" data-style="sunnyPop">Sunny Acoustic Pop-Jazz</button>
+    <button class="style" data-style="fusionBand">Smooth Jazz-Fusion</button>
   </div>
   <div class="row">
     <button id="sec" class="opt on">Section: Auto Rotate</button>
@@ -51,7 +51,7 @@ const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewp
 <script>${fs.readFileSync(path.join(here, "..", "arcade-music.js"), "utf8")}</script>
 <script>
 const SECS = ["auto", "melody", "breakdown", "leadSolo", "bass", "drums", "perc"];
-let take = 0, ctx = null, playing = null, timer = null, out = null, beat = true, quiet = false, style = "velvet", secIdx = 0, curSec = "melody", next = 0, chorusStart = 0, playSeed = 0;
+let take = 0, ctx = null, playing = null, timer = null, out = null, beat = true, quiet = false, style = "lofiPop", secIdx = 0, curSec = "melody", next = 0, chorusStart = 0, playSeed = 0;
 const box = document.getElementById("songs");
 for (const [id, s] of Object.entries(ArcadeMusic.SONGS)) {
   const b = document.createElement("button");
