@@ -7,7 +7,7 @@ const out = process.argv[2] ?? path.join(here, "arcade.html");
 const packSizeKB = Math.round(JSON.parse(fs.readFileSync(path.join(here, "..", "vcsl-arcade-pack.js"), "utf8").match(/root\.VcslArcadePack\s*=\s*(\{.*\});/)[1]).totalBytes / 1024);
 
 const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arcade Chiptune Audition · 5 Leads + Reverb/Delay</title>
+<title>Chant tones and lead delay audition</title><meta name="claude:search" content="angelio chant tones audition">
 <link rel="icon" href="data:,">
 <style>
   *{box-sizing:border-box}
@@ -31,8 +31,8 @@ const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewp
   .meta{font-size:12.5px;opacity:.78}
   #bar{font-variant-numeric:tabular-nums;opacity:.88;font-size:13px;min-height:1.25em;text-align:center}
 </style></head><body>
-<h1>Arcade Chiptune Audition · 5 Leads + Space FX</h1>
-<p class="lead">Same studio rhythm section (<strong>${packSizeKB} KB</strong>: MuldjordKit dry drums + Electric/Upright Bass + soft E-Piano chords) with <strong>5 Silky Chiptune Leads</strong> and live <strong>Hall Reverb + Stereo Ping-Pong Delay</strong>.</p>
+<h1>Chant tones + more lead delay</h1>
+<p class="lead">Try <strong>Bouncy Chip-Pluck</strong> with <strong>Wide Echo</strong> for the extra delay. Tap Space to compare. Same studio rhythm section (<strong>${packSizeKB} KB</strong>: MuldjordKit dry drums + Electric/Upright Bass + soft E-Piano chords) with <strong>5 Silky Chiptune Leads</strong> and live <strong>Hall Reverb + Stereo Ping-Pong Delay</strong>.</p>
 <div class="controls">
   <div class="row" id="styles">
     <button class="style" data-style="chipFlute">Cozy Flute-Chip</button>
@@ -42,7 +42,7 @@ const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewp
     <button class="style on" data-style="chipChorus">Dreamy Stereo Chip</button>
   </div>
   <div class="row">
-    <button id="space" class="opt on">Space: Cozy Room</button>
+    <button id="space" class="opt on">Space: Wide Echo (more delay)</button>
     <button id="sec" class="opt on">Section: Auto Rotate</button>
     <button id="beat" class="opt on">Beat on</button>
     <button id="vol" class="opt">Full volume</button>
@@ -55,11 +55,13 @@ const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewp
 <script>${fs.readFileSync(path.join(here, "..", "arcade-music.js"), "utf8")}</script>
 <script>
 const SECS = ["auto", "melody", "breakdown", "leadSolo", "bass", "drums", "perc"];
-const SPACES = ["lush", "cozy", "dry"];
-let take = 0, ctx = null, playing = null, timer = null, out = null, beat = true, quiet = false, style = "chipChorus", spaceIdx = 1, secIdx = 0, curSec = "melody", next = 0, chorusStart = 0, playSeed = 0;
+const SPACES = ["wide", "lush", "cozy", "dry"];
+let take = 0, ctx = null, playing = null, timer = null, out = null, beat = true, quiet = false, style = "chipChorus", spaceIdx = 0, secIdx = 0, curSec = "melody", next = 0, chorusStart = 0, playSeed = 0;
 const box = document.getElementById("songs");
 const groups = [
-  ["chant", "Eastern Tones & Chant (Spacious Game Grooves)"],
+  ["chant", "The 8 Eastern tones (prostopinije)"],
+  ["latin", "Latin psalm tones"],
+  ["tune", "Chant-style tunes (new melodies, not traditional)"],
   ["hymn", "Classic Hymns"],
 ];
 for (const [grp, heading] of groups) {
@@ -72,7 +74,8 @@ for (const [grp, heading] of groups) {
     b.className = "song";
     b.dataset.id = id;
     b.innerHTML = '<div class="top"><span class="title">' + s.title + '</span><span class="pill">' + s.arcadeStyle + '</span></div>'
-      + '<div class="meta">' + s.bpm + ' BPM · ' + s.beats + '/4 · ' + (s.twice ? s.bars.length * 2 : s.bars.length) + ' bars</div>';
+      + '<div class="meta">' + s.bpm + ' BPM · ' + s.beats + '/4 · ' + (s.twice ? s.bars.length * 2 : s.bars.length) + ' bars</div>'
+      + (s.check ? '<div class="meta">Source: ' + s.src + '<br>' + s.check + '</div>' : '');
     b.onclick = () => (playing === id ? stop() : play(id));
     box.appendChild(b);
   }

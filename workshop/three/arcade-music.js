@@ -25,6 +25,8 @@
   const SPACES = {
     lush: { label: "Lush Reverb + Delay", verbIn: 0.42, leadRv: 0.52, soloRv: 0.54, sparkRv: 0.62, keysRv: 0.34, kitRv: 0.16, fb: 0.34, echoOut: 0.26, leadEc: 0.44, soloEc: 0.46, sparkEc: 0.48 },
     cozy: { label: "Cozy Room",           verbIn: 0.26, leadRv: 0.34, soloRv: 0.36, sparkRv: 0.42, keysRv: 0.26, kitRv: 0.14, fb: 0.20, echoOut: 0.14, leadEc: 0.26, soloEc: 0.26, sparkEc: 0.24 },
+    // More delay on the lead (Dec 17 test): longer ping-pong (dotted 1/8 left, 1/4 right), more repeats.
+    wide: { label: "Wide Echo (more delay)", verbIn: 0.40, leadRv: 0.48, soloRv: 0.50, sparkRv: 0.58, keysRv: 0.30, kitRv: 0.14, fb: 0.52, echoOut: 0.48, leadEc: 0.75, soloEc: 0.56, sparkEc: 0.52, dl: [0.75, 1.0] },
     dry:  { label: "Dry / Tight",         verbIn: 0.08, leadRv: 0.10, soloRv: 0.10, sparkRv: 0.14, keysRv: 0.08, kitRv: 0.06, fb: 0.00, echoOut: 0.00, leadEc: 0.00, soloEc: 0.00, sparkEc: 0.00 },
   };
 
@@ -51,10 +53,170 @@
     "amazing-grace-lofi":   100,
   };
 
+  // Chant loops. Sources (so anyone can check them):
+  // - Eastern tones 1-8: shaped from the phrase descriptions of the Carpatho-Rusyn prostopinije
+  //   troparion tones at mci.archpitt.org/prostopinije/melodies/Tone_N_troparion.html. That page
+  //   describes each tone's phrases (where they start, reciting notes, cadences, final note);
+  //   the note-for-note lines below follow those descriptions but are NOT copied from notation,
+  //   so they need a check against the real book. `check` says which parts are guesses.
+  // - Latin psalm tones: written from memory (Liber Usualis style). Only the tonus peregrinus
+  //   shape (tenor A, then G, ending a fifth below on D) is confirmed, by en.wikipedia.org/wiki/Tonus_peregrinus.
+  // - kyrie-simple, trisagion, alleluia-chant: new tunes, NOT the traditional chants.
+  const SRC_MCI = (n) => `mci.archpitt.org/prostopinije/melodies/Tone_${n}_troparion.html`;
   const CHANT_SONGS = {
+    "tone-1": {
+      title: "Tone 1 (Eastern)", style: "Chant Fusion", arcadeStyle: "Eastern Tone · Steady",
+      bpm: 100, beats: 4, key: "F", group: "chant", sparse: true, swing: 0.06, twice: true,
+      src: SRC_MCI(1), check: "Phrase shapes from the description; exact notes are my fill-in.",
+      bars: [
+        { m: "D4 1, E4 1, F4 1, G4 1", c: "Dm 4" },          // A: la-ti-do, up step by step
+        { m: "A4 1, A4 1, A4 1, A4 1", c: "F 4" },           // reciting on mi
+        { m: "G4 1, F#4 1, G4 2", c: "Gm 1, D7 1, Gm 2" },   // ends re-di-re
+        { m: "A4 1, A4 1, G4 1, F4 1", c: "F 4" },           // B: starts on mi
+        { m: "E4 2, r 2", c: "C 4" },                        // ...ends on ti
+        { m: "F4 1, G4 1, F4 1, E4 1", c: "Bb 2, C 2" },     // E: starts on do
+        { m: "G4 1, G4 1, F4 1, F4 1", c: "Gm 2, Dm 2" },    // F: two reciting notes
+        { m: "E4 1, D4 3", c: "A 1, Dm 3" },                 // down to low la
+      ],
+    },
+    "tone-2": {
+      title: "Tone 2 (Eastern)", style: "Chant Fusion", arcadeStyle: "Eastern Tone · Calm",
+      bpm: 88, beats: 4, key: "C", group: "chant", sparse: true, swing: 0.06, twice: true,
+      src: SRC_MCI(2), check: "One narrow phrase re to fa from the description; exact notes are my fill-in.",
+      bars: [
+        { m: "E4 1, E4 1, E4 1, F4 1", c: "C 4" },           // starts on mi
+        { m: "E4 1, D4 1, E4 1, F4 1", c: "Dm 2, C 2" },     // stays re-fa, never down to do
+        { m: "E4 2, E4 1, E4 1", c: "Am 4" },
+        { m: "F4 1, E4 1, D4 1, E4 1", c: "Dm 2, G 2" },     // 4-note cadence
+        { m: "E4 1, E4 1, F4 1, E4 1", c: "C 4" },
+        { m: "D4 1, E4 1, F4 1, E4 1", c: "F 2, C 2" },
+        { m: "F4 1, E4 1, D4 2", c: "Dm 2, G 2" },           // 3-note cadence
+        { m: "E4 2, r 2", c: "C 4" },
+      ],
+    },
+    "tone-3": {
+      title: "Tone 3 (Eastern)", style: "Chant Fusion", arcadeStyle: "Eastern Tone · Minor",
+      bpm: 94, beats: 4, key: "C", group: "chant", sparse: true, swing: 0.06, twice: true,
+      src: SRC_MCI(3), check: "Opening la-si-la-mi and the spacer are from the description; the rest is my fill-in.",
+      bars: [
+        { m: "A4 1, G#4 1, A4 1, E4 1", c: "Am 2, E 2" },    // opening la-si-la-mi
+        { m: "A4 1, B4 1, C5 1, B4 1", c: "Am 4" },          // spacer la-ti-do-ti...
+        { m: "A4 2, B4 1, C5 1", c: "Am 2, F 2" },           // ...la, then ti-do-ti
+        { m: "B4 2, A4 2", c: "E 2, Am 2" },                 // ends on ti, steps down to la
+        { m: "A4 1, B4 1, C5 1, B4 1", c: "Am 2, Dm 2" },
+        { m: "B4 2, A4 2", c: "E 2, Am 2" },
+        { m: "C5 1, B4 1, A4 1, B4 1", c: "F 2, Dm 2" },     // F: starts on do
+        { m: "A4 1, G#4 3", c: "Am 1, E 3" },                // ends a half step below la (si)
+      ],
+    },
+    "tone-4": {
+      title: "Tone 4 (Eastern)", style: "Chant Fusion", arcadeStyle: "Eastern Tone · Bright",
+      bpm: 108, beats: 4, key: "F", group: "chant", sparse: true, swing: 0.06, twice: true,
+      src: SRC_MCI(4), check: "do-re-mi-fa-sol opening and endings from the description; the rest is my fill-in.",
+      bars: [
+        { m: "F4 1, G4 1, A4 1, Bb4 1", c: "F 2, Bb 2" },    // A: do-re-mi-fa...
+        { m: "C5 2, C5 1, Bb4 1", c: "F 2, Bb 2" },          // ...sol, reciting, prep note
+        { m: "Bb4 2, G4 2", c: "Bb 2, Gm 2" },               // 3 half notes...
+        { m: "A4 2, r 2", c: "F 4" },                        // ...ending on mi
+        { m: "G4 1, Bb4 1, A4 1, A4 1", c: "Gm 2, F 2" },    // B: re and fa around mi
+        { m: "Bb4 1, G4 1, A4 2", c: "C 2, F 2" },           // ends on mi
+        { m: "C5 1, Bb4 1, A4 1, G4 1", c: "F 2, C 2" },     // F: from sol, 4 quarters
+        { m: "A4 1, G4 1, F4 2", c: "C 2, F 2" },            // home on do
+      ],
+    },
+    "tone-5": {
+      title: "Tone 5 (Eastern)", style: "Chant Fusion", arcadeStyle: "Eastern Tone · Gentle",
+      bpm: 84, beats: 4, key: "F", group: "chant", sparse: true, swing: 0, twice: true,
+      src: SRC_MCI(5), check: "Rhythm plan from the description (3 half notes, do-re, reciting, quick cadence, long end); pitches are my guess.",
+      bars: [
+        { m: "D4 2, E4 2", c: "Dm 2, C 2" },                 // intonation: 3 half notes...
+        { m: "F4 2, F4 1, G4 1", c: "F 2, Gm 2" },           // ...then do-re
+        { m: "G4 1, G4 1, G4 1, G4 1", c: "Gm 4" },          // reciting tone
+        { m: "A4 0.5, G4 0.5, F4 0.5, E4 0.5, F4 1, G4 1", c: "F 2, C 2" }, // quick cadence
+        { m: "G4 4", c: "Gm 4" },                            // long final
+        { m: "F4 1, G4 1, G4 1, G4 1", c: "F 2, Gm 2" },
+        { m: "A4 0.5, G4 0.5, F4 0.5, E4 0.5, F4 1, G4 1", c: "Bb 2, C 2" },
+        { m: "G4 2, r 2", c: "Gm 4" },
+      ],
+    },
+    "tone-6": {
+      title: "Tone 6 (Eastern)", style: "Chant Fusion", arcadeStyle: "Eastern Tone · Deep",
+      bpm: 90, beats: 4, key: "F", group: "chant", sparse: true, swing: 0.06, twice: true,
+      src: SRC_MCI(6), check: "Ending (raised do, then re-mi-ti) from the description; A and B are my fill-in.",
+      bars: [
+        { m: "A4 1, A4 1, Bb4 1, A4 1", c: "F 4" },          // A
+        { m: "G4 1, A4 1, F4 2", c: "C 2, F 2" },
+        { m: "F4 1, G4 1, A4 1, A4 1", c: "F 2, Dm 2" },     // B
+        { m: "G4 1, F4 1, G4 2", c: "C 4" },
+        { m: "A4 1, Bb4 1, A4 1, G4 1", c: "F 2, C 2" },
+        { m: "F4 1, G4 1, F4 1, G4 1", c: "Dm 2, C 2" },     // B's last notes again
+        { m: "A4 1, F#4 1, G4 1, A4 1", c: "D 2, Gm 2" },    // do raised to di, re-mi...
+        { m: "E4 2, r 2", c: "C 4" },                        // ...ti (open ending)
+      ],
+    },
+    "tone-7": {
+      title: "Tone 7 (Eastern)", style: "Chant Fusion", arcadeStyle: "Eastern Tone · Stately",
+      bpm: 96, beats: 4, key: "F", group: "chant", sparse: true, swing: 0.06, twice: true,
+      src: SRC_MCI(7), check: "The page names the phrases (I, A, B, F, with a scale-like F) but gives no pitches. This one is mostly my guess.",
+      bars: [
+        { m: "F4 1, A4 1, C5 2", c: "F 4" },                 // I: intonation
+        { m: "C5 1, C5 1, D5 1, C5 1", c: "F 2, Bb 2" },     // A
+        { m: "Bb4 1, A4 1, G4 2", c: "Gm 2, C 2" },
+        { m: "A4 1, Bb4 1, C5 1, C5 1", c: "F 2, C 2" },     // B
+        { m: "Bb4 1, A4 1, A4 2", c: "Bb 2, F 2" },
+        { m: "C5 1, Bb4 1, A4 1, G4 1", c: "F 2, C 2" },     // F: walks down the scale
+        { m: "F4 1, G4 1, A4 1, G4 1", c: "Dm 2, C 2" },
+        { m: "F4 2, r 2", c: "F 4" },
+      ],
+    },
+    "tone-8": {
+      title: "Tone 8 (Eastern)", style: "Chant Fusion", arcadeStyle: "Eastern Tone · Joyful",
+      bpm: 112, beats: 4, key: "F", group: "chant", sparse: true, swing: 0.06, twice: true,
+      src: SRC_MCI(8), check: "Two reciting notes, half notes on fa and sol, B cadence at the end are from the description; pitches are my fill-in.",
+      bars: [
+        { m: "F4 1, G4 1, A4 1, A4 1", c: "F 4" },           // A
+        { m: "A4 1, A4 1, G4 1, A4 1", c: "F 2, C 2" },      // first reciting note
+        { m: "Bb4 2, C5 2", c: "Bb 2, C 2" },                // half notes on fa and sol
+        { m: "C5 1, C5 1, Bb4 1, A4 1", c: "F 4" },          // second reciting note
+        { m: "A4 1, G4 1, A4 1, Bb4 1", c: "F 2, Bb 2" },    // B
+        { m: "A4 1, G4 1, F4 2", c: "C 2, F 2" },            // B cadence
+        { m: "Bb4 2, C5 2", c: "Bb 2, C 2" },
+        { m: "A4 1, G4 1, F4 2", c: "C 2, F 2" },            // always ends with B's cadence
+      ],
+    },
+    "latin-tone-8g": {
+      title: "Psalm Tone 8 (Latin)", style: "Chant Fusion", arcadeStyle: "Latin Chant · Open",
+      bpm: 92, beats: 4, key: "C", group: "latin", sparse: true, swing: 0, twice: true,
+      src: "Liber Usualis psalm tone 8G", check: "Written from memory: intonation G-A-C, tenor C, mediant D-C, ending B-C-A-G. Please check against a Liber.",
+      bars: [
+        { m: "G4 1, A4 1, C5 2", c: "G 2, C 2" },            // intonation
+        { m: "C5 1, C5 1, C5 1, C5 1", c: "C 4" },           // tenor
+        { m: "D5 1, C5 1, C5 2", c: "F 2, C 2" },            // mediant
+        { m: "C5 2, r 2", c: "C 4" },
+        { m: "C5 1, C5 1, C5 1, C5 1", c: "Am 4" },          // tenor
+        { m: "B4 1, C5 1, A4 1, G4 1", c: "G 2, Am 1, G 1" },// termination
+        { m: "G4 2, r 2", c: "G 4" },
+        { m: "r 4", c: "C 2, G 2" },
+      ],
+    },
+    "latin-peregrinus": {
+      title: "Tonus Peregrinus (Latin)", style: "Chant Fusion", arcadeStyle: "Latin Chant · Pilgrim",
+      bpm: 86, beats: 4, key: "F", group: "latin", sparse: true, swing: 0, twice: true,
+      src: "en.wikipedia.org/wiki/Tonus_peregrinus (shape only)", check: "Tenor A, then G, ending on D is confirmed; the exact intonation and cadence notes are from memory.",
+      bars: [
+        { m: "A4 1, Bb4 1, A4 2", c: "Dm 2, F 2" },          // intonation
+        { m: "A4 1, A4 1, A4 1, A4 1", c: "F 4" },           // first tenor A
+        { m: "G4 1, A4 1, A4 2", c: "C 2, F 2" },            // mediant
+        { m: "A4 2, r 2", c: "Dm 4" },
+        { m: "G4 1, G4 1, G4 1, G4 1", c: "Gm 4" },          // second tenor G
+        { m: "F4 1, G4 1, E4 1, D4 1", c: "Bb 2, A 2" },     // termination
+        { m: "D4 2, r 2", c: "Dm 4" },                       // a fifth below the first tenor
+        { m: "r 4", c: "Dm 2, A 2" },
+      ],
+    },
     "kyrie-simple": {
-      title: "Lord, Have Mercy (Byzantine Litany)", style: "Chant Fusion", arcadeStyle: "Eastern Chant · Spacious",
-      bpm: 96, beats: 4, key: "G", group: "chant", sparse: true, swing: 0.06, twice: true,
+      title: "Lord, Have Mercy (Byzantine Litany) · new tune", style: "Chant Fusion", arcadeStyle: "Eastern Chant · Spacious",
+      bpm: 96, beats: 4, key: "G", group: "tune", src: "new tune", check: "Not the traditional chant melody.", sparse: true, swing: 0.06, twice: true,
       bars: [
         { m: "B4 1, C5 1, B4 1, A4 1", c: "G 4" },
         { m: "G4 2, r 2", c: "Em 4" },
@@ -67,8 +229,8 @@
       ],
     },
     "trisagion": {
-      title: "Holy God (Byzantine Trisagion)", style: "Chant Fusion", arcadeStyle: "Eastern Chant · Spacious",
-      bpm: 100, beats: 4, key: "G", group: "chant", sparse: true, swing: 0.06, twice: true,
+      title: "Holy God (Byzantine Trisagion) · new tune", style: "Chant Fusion", arcadeStyle: "Eastern Chant · Spacious",
+      bpm: 100, beats: 4, key: "G", group: "tune", src: "new tune", check: "Not the traditional chant melody.", sparse: true, swing: 0.06, twice: true,
       bars: [
         { m: "E4 1, G4 1, A4 1, G4 1", c: "Em 4" },
         { m: "F#4 2, r 2", c: "D 4" },
@@ -80,79 +242,9 @@
         { m: "E4 2, r 2", c: "Em 4" },
       ],
     },
-    "tone-1": {
-      title: "Tone 1 · Samohlasen Joyful Chant", style: "Chant Fusion", arcadeStyle: "Eastern Tone · Spacious",
-      bpm: 106, beats: 4, key: "D", group: "chant", sparse: true, swing: 0.06, twice: true,
-      bars: [
-        { m: "F#4 1, G4 1, A4 2", c: "D 4" },
-        { m: "r 1, A4 1, G4 1, F#4 1", c: "G 4" },
-        { m: "E4 2, r 2", c: "A7 4" },
-        { m: "F#4 1, A4 1, G4 1, F#4 1", c: "D 2, Bm 2" },
-        { m: "G4 1, A4 1, B4 2", c: "G 4" },
-        { m: "r 1, A4 1, G4 1, F#4 1", c: "Bm 2, A7 2" },
-        { m: "E4 1, F#4 1, E4 2", c: "G 2, A7 2" },
-        { m: "D4 2, r 2", c: "D 4" },
-      ],
-    },
-    "tone-2": {
-      title: "Tone 2 · Peaceful Evening Tone", style: "Chant Fusion", arcadeStyle: "Eastern Tone · Chill",
-      bpm: 98, beats: 4, key: "C", group: "chant", sparse: true, swing: 0.06, twice: true,
-      bars: [
-        { m: "E4 1, G4 1, F4 1, E4 1", c: "C 4" },
-        { m: "D4 2, r 2", c: "Dm 2, G7 2" },
-        { m: "F4 1, G4 1, A4 1, G4 1", c: "F 4" },
-        { m: "E4 2, r 2", c: "C 2, Am 2" },
-        { m: "G4 1, F4 1, E4 1, D4 1", c: "Dm 4" },
-        { m: "C4 2, r 2", c: "C 2, F 2" },
-        { m: "E4 1, D4 1, C4 2", c: "G7 4" },
-        { m: "C4 2, r 2", c: "C 4" },
-      ],
-    },
-    "tone-4": {
-      title: "Tone 4 · Festive Bright Tone", style: "Chant Fusion", arcadeStyle: "Eastern Tone · Sunny",
-      bpm: 110, beats: 4, key: "G", group: "chant", sparse: true, swing: 0.06, twice: true,
-      bars: [
-        { m: "G4 1, B4 1, A4 1, G4 1", c: "G 4" },
-        { m: "r 1, A4 1, B4 2", c: "Em 4" },
-        { m: "D5 1, C5 1, B4 1, A4 1", c: "C 2, D7 2" },
-        { m: "G4 2, r 2", c: "G 4" },
-        { m: "B4 1, A4 1, G4 1, E4 1", c: "C 4" },
-        { m: "G4 2, r 2", c: "Em 4" },
-        { m: "A4 1, B4 1, A4 1, G4 1", c: "D7 4" },
-        { m: "G4 2, r 2", c: "G 4" },
-      ],
-    },
-    "tone-6": {
-      title: "Tone 6 · Contemplative Minor Tone", style: "Chant Fusion", arcadeStyle: "Eastern Tone · Deep",
-      bpm: 94, beats: 4, key: "G", group: "chant", sparse: true, swing: 0.06, twice: true,
-      bars: [
-        { m: "E4 2, G4 1, A4 1", c: "Em 4" },
-        { m: "G4 2, r 2", c: "C 4" },
-        { m: "A4 1, B4 1, A4 1, G4 1", c: "Am 2, D 2" },
-        { m: "F#4 2, r 2", c: "B7 4" },
-        { m: "G4 2, F#4 1, E4 1", c: "Em 4" },
-        { m: "D4 2, r 2", c: "Am 2, D 2" },
-        { m: "E4 1, G4 1, F#4 1, E4 1", c: "Am 2, B7 2" },
-        { m: "E4 2, r 2", c: "Em 4" },
-      ],
-    },
-    "tone-8": {
-      title: "Tone 8 · Sunday Resurrection Tone", style: "Chant Fusion", arcadeStyle: "Eastern Tone · Bright",
-      bpm: 108, beats: 4, key: "F", group: "chant", sparse: true, swing: 0.06, twice: true,
-      bars: [
-        { m: "F4 1, A4 1, G4 1, F4 1", c: "F 4" },
-        { m: "r 1, G4 1, A4 2", c: "Dm 4" },
-        { m: "C5 1, A4 1, G4 1, F4 1", c: "Bb 2, C7 2" },
-        { m: "G4 2, r 2", c: "C7 4" },
-        { m: "A4 1, Bb4 1, A4 1, G4 1", c: "Bb 4" },
-        { m: "F4 2, r 2", c: "Dm 4" },
-        { m: "G4 1, A4 1, G4 1, F4 1", c: "C7 4" },
-        { m: "F4 2, r 2", c: "F 4" },
-      ],
-    },
     "alleluia-chant": {
-      title: "Triple Alleluia (Gospel Chant)", style: "Chant Waltz", arcadeStyle: "Eastern Chant · 3/4",
-      bpm: 104, beats: 3, key: "C", group: "chant", sparse: true, swing: 0, twice: true,
+      title: "Triple Alleluia (Gospel Chant) · new tune", style: "Chant Waltz", arcadeStyle: "Eastern Chant · 3/4",
+      bpm: 104, beats: 3, key: "C", group: "tune", src: "new tune", check: "Not the traditional chant melody.", sparse: true, swing: 0, twice: true,
       bars: [
         { m: "G4 1, A4 1, G4 1", c: "C 3" },
         { m: "E4 2, r 1", c: "Am 3" },
@@ -357,8 +449,9 @@
     echoOut.gain.value = spCfg.echoOut;
     if (spCfg.echoOut > 0) {
       const dL = ctx.createDelay(2), dR = ctx.createDelay(2);
-      dL.delayTime.value = spb * 0.5;
-      dR.delayTime.value = spb * 0.75;
+      const [dlL, dlR] = spCfg.dl || [0.5, 0.75];
+      dL.delayTime.value = spb * dlL;
+      dR.delayTime.value = spb * dlR;
       const lpL = ctx.createBiquadFilter(), lpR = ctx.createBiquadFilter();
       lpL.type = lpR.type = "lowpass"; lpL.frequency.value = lpR.frequency.value = 2500;
       const fbL = ctx.createGain(), fbR = ctx.createGain();
@@ -381,7 +474,9 @@
       if (ec > 0 && spCfg.echoOut > 0) { const eg = ctx.createGain(); eg.gain.value = ec; g.connect(eg); eg.connect(echoIn); }
       return g;
     };
-    const leadBus  = bus(spCfg.leadRv, spCfg.leadEc);
+    // The chip-pluck lead is short and dry, so it gets extra echo (Dec 17 test).
+    const pluckEc = style === "chipPluck" && spCfg.leadEc > 0 ? 0.16 : 0;
+    const leadBus  = bus(spCfg.leadRv, Math.min(0.85, spCfg.leadEc + pluckEc));
     const soloBus  = bus(spCfg.soloRv, spCfg.soloEc);
     const sparkBus = bus(spCfg.sparkRv, spCfg.sparkEc);
     const keysBus  = bus(spCfg.keysRv, 0);
