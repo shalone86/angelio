@@ -2,7 +2,7 @@
 
 **Branch:** `claude/project-thread-nsjgfk` (branched off `wip/season-3d`). Not on main. Merging deploys every app: ask him first.
 
-**Status:** step 1 done. Step 2a (delay + tones) and step 3 (Music Town prototype) sent for his review. Step 2b waits on his listen.
+**Status:** step 1 done. He said the tone chords are too aggressive: Tone 8 in 7 styles sent (make-tone-styles.mjs, song.comp ison/open/pad, song.kitVol). Music Town house page was NOT what he meant: rebuilding as a living voxel town (see below). Tones stay out of games until he picks a style.
 **Next step:** once he OKs the tones: find the arcade games, add a shared shuffled-music module (no back-to-back repeats) with a music toggle. Then build Music Town into Watch as he wants it.
 
 His order (Dec 17):
@@ -28,3 +28,12 @@ Step 3 (prototype, sent for review, not in the app):
 - His recorded songs (Christ Was Born, Palm Sunday, 2 Resurrection songs) come from angelio.org/watch (can't play in the
   review page); hymns use LessonMusic (acoustic pack), chant uses ArcadeMusic (chip flute, wide echo).
 - Which song goes in which house is my pick: ask him.
+
+Dec 17, 21:11: his real Music Town idea (pasted from his other chat): a living 3D voxel town synced to the music's beat and
+sections. Kids stroll, hop on downbeats, wave, carry bread, tend flowers, ring a bell, sit on benches, pet the lamb/birds.
+Breakdowns: town calms (sit, sway, watch clouds). Solos: a town-square musician (St. Cecilia / drummer / bassist) jams by
+the fountain while kids gather. Optional taps (wave/hop); "Hide Player" = full-screen chill mode. Seasonal looks + playlists:
+Advent (indigo twilight, lanterns, wreath), Christmas (snow, gold windows, Nativity, star), Lent (purple dusk, candles,
+olive trees), Easter (golden morning, flowers, banners), Fall (amber trees, leaves), All Saints (halo sky, saints with
+symbols). Player bar: 3 shelves (This Season · Eastern Tones & Arcade · Lesson Songs), play/pause, next/prev, shuffle,
+season picker, Watch Town. Reuse his voxel models first; anything new shows in the Lesson Studio list.

@@ -621,6 +621,7 @@
     };
 
     const hitDrum = (kind, t, vol = 0.6) => {
+      vol *= song.kitVol ?? 1; // a softer kit for the calmer chant versions
       const ts = Math.max(0.005, t), buf = pack?.drums?.[kind];
       if (!buf) return;
       const src = ctx.createBufferSource(); src.buffer = buf;
@@ -733,7 +734,48 @@
       for (let ci = 0, prevB = -1; ci < chords.length; ci++) { prevB = pickNoRepeat(5, prevB, BR); bassMotifs.push(prevB); }
       const bassRoot = (r) => 24 + r + (r > 6 ? 0 : 12);
 
+      // Gentler chords for chant (Dec 17: "the chords are too aggressive"). song.comp picks one:
+      //   "ison" = a soft held drone on the tonic and its fifth, like the Byzantine ison (chords ignored)
+      //   "open" = open fifths on piano, once a bar, no thirds or sevenths
+      //   "pad"  = plain triads (no 6ths or 7ths), held, with a soft upright bass under them
+      //   unset  = the bouncy e-piano stabs used by the hymns
+      const comp = song.comp || "stabs";
+      const hum = (m, ts, dur, vel) => {
+        const o = ctx.createOscillator(), o2 = ctx.createOscillator();
+        o.type = "triangle"; o2.type = "sine";
+        o.frequency.value = o2.frequency.value = 440 * 2 ** ((m - 69) / 12); o2.detune.value = 7;
+        const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 820;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0, ts); g.gain.linearRampToValueAtTime(vel, ts + Math.min(0.9, dur * 0.3));
+        g.gain.setValueAtTime(vel, ts + Math.max(1.0, dur - 0.5)); g.gain.linearRampToValueAtTime(0, ts + dur + 0.45);
+        o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(keysBus);
+        o.start(ts); o2.start(ts); o.stop(ts + dur + 0.5); o2.stop(ts + dur + 0.5);
+      };
+      const gentle = (ch) => {
+        const at = (o) => Math.max(0.005, t0 + (ch.at + o) * spb), bar = Math.floor(ch.at / song.beats);
+        const barStart = ch.at === bar * song.beats, low = (r, lo) => { let m = lo + ((r - lo) % 12 + 12) % 12; return m; };
+        if (comp === "ison") {
+          if (!barStart || bar % 2 || !inR(ch.at)) return;
+          const tonic = chordOf(song.ison || song.key).root, m = low(tonic, 45), dur = 2 * song.beats * spb;
+          hum(m, at(0), dur, 0.16); hum(m + 7, at(0), dur, 0.08); hum(m - 12, at(0), dur, 0.10);
+          playZone("ubass", m - 12, at(0), dur * 0.9, 0.5, bassBus, 900, 0.5, 0.8, 0.03);
+        } else if (comp === "open") {
+          if (!barStart || !inR(ch.at)) return;
+          const r = low(ch.root, 46), dur = song.beats * spb;
+          for (const m of [r, r + 7, r + 12]) playZone("piano", m, at(0), dur, 0.3, keysBus, 1800, 0.7, 0.5, 0.02);
+          if (song.beats >= 4) for (const m of [r + 7, r + 12]) playZone("piano", m, at(2), dur / 2, 0.18, keysBus, 1600, 0.6, 0.5, 0.02);
+          playZone("ubass", low(ch.root, 34), at(0), dur * 0.9, 0.6, bassBus, 1000, 0.4, 0.85, 0.01);
+        } else {
+          if (!inR(ch.at)) return;
+          const r = low(ch.root, 52), tri = [r, r + (ch.kind === "m" ? 3 : 4), r + 7].map((m) => (m > 64 ? m - 12 : m));
+          for (const m of tri) playZone("epiano", m, at(0), ch.d * spb, 0.26, keysBus, 1500, 0.5, 0.48, 0.04);
+          if (ch.d >= 4) for (const m of tri) playZone("epiano", m, at(2), 2 * spb, 0.16, keysBus, 1400, 0.5, 0.48, 0.04);
+          playZone("ubass", low(ch.root, 34), at(0), ch.d * spb * 0.9, 0.62, bassBus, 1000, 0.3, 0.85, 0.01);
+        }
+      };
+
       chords.forEach((ch, ci) => {
+        if (comp !== "stabs") { gentle(ch); return; }
         const nx = chords[(ci + 1) % chords.length], base = bassRoot(ch.root);
         const voicing = VOICE[ch.kind].map((v) => 48 + ch.root + v).map((m) => (m > 62 ? m - 12 : m));
 
