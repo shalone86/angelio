@@ -289,6 +289,15 @@
 
   const packCache = new Map();
   const packByCtx = new WeakMap();
+  const noiseByCtx = new WeakMap();
+  function noiseFor(ctx) { // 1 s of white noise for the chip drums, made once per audio context
+    if (!noiseByCtx.has(ctx)) {
+      const b = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      noiseByCtx.set(ctx, b);
+    }
+    return noiseByCtx.get(ctx);
+  }
   const wavesByCtx = new WeakMap();
 
   function cloneToCtx(ctx, raw) {
@@ -483,7 +492,56 @@
     const bassBus  = bus(0.04, 0);
     const kitBus   = bus(spCfg.kitRv, 0);
 
+    // All-chip band (Dec 17: "versions with all chiptune samples"): opts.band = "chip" swaps the sampled e-piano,
+    // piano, basses and drum kit for code-made chip sounds (soft square chords, a triangle bass, noise drums).
+    const chipBand = opts.band === "chip";
+    const noise = chipBand ? noiseFor(ctx) : null;
+    const chipZone = (bankName, m, ts, dur, vel, dest, gainScale, att) => {
+      const freq = 440 * 2 ** ((m - 69) / 12), amp = Math.min(1.0, Math.max(0.04, vel)) * gainScale;
+      const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+      lp.type = "lowpass";
+      if (bankName === "ubass" || bankName === "ebass") {
+        // NES-style triangle bass, a touch of square on top so it shows on phone speakers
+        o.type = "triangle"; lp.frequency.value = 1400;
+        const o2 = ctx.createOscillator(), g2 = ctx.createGain();
+        o2.setPeriodicWave(waves.pulse25); o2.frequency.value = freq; g2.gain.value = 0.07;
+        o2.connect(g2); g2.connect(lp); o2.start(ts); o2.stop(ts + dur + 0.3);
+        g.gain.setValueAtTime(0, ts); g.gain.linearRampToValueAtTime(amp * 0.42, ts + 0.006);
+        g.gain.setTargetAtTime(amp * 0.27, ts + 0.02, 0.12); g.gain.setTargetAtTime(0.0001, ts + Math.max(0.05, dur), 0.05);
+      } else {
+        // chords: a hollow 50% square, soft attack, warm filter (quieter than the lead)
+        o.setPeriodicWave(waves.hollow50); lp.frequency.value = 1250; lp.Q.value = 0.5;
+        g.gain.setValueAtTime(0, ts); g.gain.linearRampToValueAtTime(amp * 0.12, ts + Math.max(0.012, att));
+        g.gain.setTargetAtTime(amp * 0.075, ts + 0.05, 0.25); g.gain.setTargetAtTime(0.0001, ts + Math.max(0.05, dur), 0.12);
+      }
+      o.frequency.value = freq;
+      o.connect(lp); lp.connect(g); g.connect(dest);
+      o.start(ts); o.stop(ts + dur + 0.6);
+    };
+    const chipDrum = (kind, ts, vol) => {
+      const g = ctx.createGain(), env = (a, d) => { g.gain.setValueAtTime(a, ts); g.gain.exponentialRampToValueAtTime(0.0001, ts + d); };
+      const blip = (type, f0, f1, d, a) => {
+        const o = ctx.createOscillator(); o.type = type;
+        o.frequency.setValueAtTime(f0, ts); o.frequency.exponentialRampToValueAtTime(f1, ts + d);
+        env(a, d); o.connect(g); o.start(ts); o.stop(ts + d + 0.02);
+      };
+      const hiss = (type, hz, d, a) => {
+        const src = ctx.createBufferSource(), f = ctx.createBiquadFilter();
+        src.buffer = noise; f.type = type; f.frequency.value = hz;
+        env(a, d); src.connect(f); f.connect(g); src.start(ts, Math.random() * 0.5); src.stop(ts + d + 0.02);
+      };
+      if (kind === "kick") blip("sine", 150, 42, 0.2, vol * 1.5);
+      else if (kind === "snare" || kind === "snareSoft") { hiss("bandpass", 1900, 0.13, vol * 1.2); blip("triangle", 260, 160, 0.06, vol * 0.5); }
+      else if (kind === "hat" || kind === "shaker") hiss("highpass", 7200, kind === "hat" ? 0.04 : 0.06, vol * 0.7);
+      else if (kind === "hatOpen" || kind === "ride") hiss("highpass", 6200, 0.18, vol * 0.5);
+      else if (kind.startsWith("tom")) blip("triangle", { tomHi: 330, tomMid: 240, tomFloor: 170 }[kind], 90, 0.16, vol * 1.1);
+      else if (kind.startsWith("bongo")) blip("triangle", kind === "bongoHi" ? 520 : 380, 260, 0.07, vol);
+      else blip("square", 900, 700, 0.03, vol * 0.35); // rim, wood: a short square tick
+      g.connect(kitBus);
+    };
+
     const playZone = (bankName, m, ts, dur, vel, dest, lpHz, rel = 0.16, gainScale = 1.0, att = 0.01, tremolo = false) => {
+      if (chipBand) return chipZone(bankName, m, ts, dur, vel, dest, gainScale, att);
       const list = pack?.zones?.[bankName];
       if (!list?.length) return;
       let best = list[0];
@@ -623,6 +681,7 @@
     const hitDrum = (kind, t, vol = 0.6) => {
       vol *= song.kitVol ?? 1; // a softer kit for the calmer chant versions
       const ts = Math.max(0.005, t), buf = pack?.drums?.[kind];
+      if (chipBand) return chipDrum(kind, ts, vol * 0.6);
       if (!buf) return;
       const src = ctx.createBufferSource(); src.buffer = buf;
       const lp = ctx.createBiquadFilter(); lp.type = "lowpass";
@@ -973,8 +1032,8 @@
   }
 
   const made = {};
-  function render(id, { take = 0, sampleRate = 48000, beat = true, style = "chipChorus", space = "cozy", section = "auto", seed = 0 } = {}) {
-    const k = [id, take, sampleRate, beat, style, space, section, seed].join("|");
+  function render(id, { take = 0, sampleRate = 48000, beat = true, style = "chipChorus", space = "cozy", section = "auto", seed = 0, band = "studio" } = {}) {
+    const k = [id, take, sampleRate, beat, style, space, section, seed, band].join("|");
     return (made[k] ??= (async () => {
       const pack = await preparePack(sampleRate);
       const song = SONGS[id], spb = 60 / song.bpm, beats = barsOf(song).length * song.beats, len = beats * spb;
@@ -985,7 +1044,7 @@
       for (let i = 0; i < starts.length; i += 4) {
         const chunk = await Promise.all(starts.slice(i, i + 4).map(async (b) => {
           const c = new Off(2, Math.ceil((song.beats * spb + PRE + TAIL) * sampleRate), sampleRate);
-          schedule(c, c.destination, id, PRE - b * spb, { take, beat, style, space, section, seed, pack, range: [b, b + song.beats] });
+          schedule(c, c.destination, id, PRE - b * spb, { take, beat, style, space, section, seed, band, pack, range: [b, b + song.beats] });
           return { b, buf: await c.startRendering() };
         }));
         for (const { b, buf } of chunk) {

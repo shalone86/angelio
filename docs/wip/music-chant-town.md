@@ -37,3 +37,10 @@ Advent (indigo twilight, lanterns, wreath), Christmas (snow, gold windows, Nativ
 olive trees), Easter (golden morning, flowers, banners), Fall (amber trees, leaves), All Saints (halo sky, saints with
 symbols). Player bar: 3 shelves (This Season · Eastern Tones & Arcade · Lesson Songs), play/pause, next/prev, shuffle,
 season picker, Watch Town. Reuse his voxel models first; anything new shows in the Lesson Studio list.
+
+
+## Dec 17, later: all-chiptune band
+- He liked Tone 8 styles 5, 6, 7 (favorites 5 and 7) and asked to hear them with all chiptune sounds. Idea: each song in several styles, kids pick.
+- `ArcadeMusic.schedule(..., { band: "chip" })` (and `render(..., { band })`): chords become a soft hollow square, bass a triangle, drums noise/blip. Default stays the studio band.
+- Audition: `workshop/three/music-test/make-tone-chip.mjs` (styles 5-7 x studio/chip x 5 leads).
+- Next: his pick on band + lead, then the voxel Music Town.
