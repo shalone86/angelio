@@ -446,11 +446,12 @@
       const ts = Math.max(0.005, t);
       if (usePack) {
         if (role === "bass") { playSample("bass", m, ts, dur, vel, bus, 700 + vel * 950, 0.09, 0.92); return; }
+        if (role === "bassSolo") { playSample("bass", m, ts, dur, vel, bus, 1200 + vel * 1500, 0.12, 1.0); return; }
         if (role === "keys") { playSample("piano", m, ts, dur, vel, bus, 1050 + vel * 1800, 0.18, 0.62); return; }
         if (role === "pad") { playSample("piano", m, ts, dur, vel, bus, 900, 0.25, 0.45); return; }
-        if (role === "acc") {
-          const bank = accId === "musicBox" || accId === "choir" ? "harp" : "kalimba";
-          playSample(bank, m, ts, dur, vel, bus, 5200, 0.22, 0.48);
+        if (role === "acc" || role === "accSolo") {
+          const bank = (song.drums === "bossa" || song.drums === "bossa3" || song.drums === "rootbeer" || song.drums === "blues") ? "kalimba" : "harp";
+          playSample(bank, m, ts, dur, vel, bus, role === "accSolo" ? 6400 : 5200, 0.22, role === "accSolo" ? 0.85 : 0.48);
           return;
         }
         const bank = leadId === "kalimba" ? "kalimba" : "piano";
@@ -510,36 +511,81 @@
       hitDrum(padIdx === 0 ? "kick1" : padIdx === 2 ? "snare2" : "hat1", ts, vol, bus);
     };
 
+    const scalePCs = MAJOR.map((s) => (s + NOTE[song.key]) % 12);
+    const inKey = (m) => scalePCs.includes(((m % 12) + 12) % 12);
+
     for (let L = 0; L < loops; L++) {
       const t0 = when + L * len, take = (opts.take ?? 0) + L, CR = rnd(55 + take * 131);
-      // 1. Melody & Accent
-      for (const n of improvise(song, take)) {
-        const t = t0 + swing(n.at) * spb + (CR() - 0.5) * 0.01;
-        if (!inR(n.at) || t < 0 || (!opts.range && t < when)) continue;
-        playNote(instLead, n.m, t, n.d * spb * 0.92, 0.56 * n.vel, leadBus, "lead");
-        if (instAcc && accBus && n.d >= 1.5) playNote(instAcc, n.m + (accId === "musicBox" ? 12 : 0), t, Math.min(1.2, n.d * spb), 0.24 * n.vel, accBus, "acc");
+      const solo = opts.solo && opts.solo !== "auto" ? opts.solo : soloFor(take, beat);
+
+      // 1. Melody or Accent Solo (drops out during bass & drum solos!)
+      if (solo === "melody" || solo === "accent") {
+        for (const n of improvise(song, take)) {
+          const t = t0 + swing(n.at) * spb + (CR() - 0.5) * 0.01;
+          if (!inR(n.at) || t < 0 || (!opts.range && t < when)) continue;
+          if (solo === "accent") {
+            const soloInst = instAcc || instLead;
+            playNote(soloInst, n.m, t, Math.min(1.4, n.d * spb * 0.92), 0.72 * n.vel, accBus || leadBus, "accSolo");
+          } else {
+            playNote(instLead, n.m, t, n.d * spb * 0.92, 0.56 * n.vel, leadBus, "lead");
+            if (instAcc && accBus && n.d >= 1.5) playNote(instAcc, n.m + (accId === "musicBox" ? 12 : 0), t, Math.min(1.2, n.d * spb), 0.22 * n.vel, accBus, "acc");
+          }
+        }
       }
 
-      // 2. Chords, Pads & Style-aware Bass (octave lower: G1..F#2)
+      // 2. Chords, Pads & Bass (comps softly in bass solo, hits cleanly in drum solo)
       const bassRoot = (r) => 24 + r + (r > 6 ? 0 : 12);
       const chords = [];
       barsOf(song).forEach((bar, bi) => { let b = 0; for (const [name, d] of parse(bar.c)) { chords.push({ ...chordOf(name), at: bi * song.beats + b, d }); b += d; } });
       chords.forEach((ch, ci) => {
         const nx = chords[(ci + 1) % chords.length], base = bassRoot(ch.root);
         const voicing = VOICE[ch.kind].map((v) => 48 + ch.root + v).map((m) => (m > 62 ? m - 12 : m));
-        if (instPad && padBus && inR(ch.at)) {
+        if (instPad && padBus && inR(ch.at) && (solo === "melody" || solo === "accent")) {
           for (const m of voicing.slice(0, 3)) playNote(instPad, m, t0 + ch.at * spb, ch.d * spb * 0.92, 0.16, padBus, "pad");
         }
         let hits;
-        if (song.drums === "bossa") hits = [0, ch.d >= 2 ? 1.5 : null, ch.d >= 4 ? 3 : null];
+        if (solo === "bass") hits = [0, ch.d >= 4 && CR() < 0.45 ? 2.5 : null];
+        else if (solo === "drums") hits = [0];
+        else if (song.drums === "bossa") hits = [0, ch.d >= 2 ? 1.5 : null, ch.d >= 4 ? 3 : null];
         else if (song.drums === "rootbeer" || song.drums === "grape") hits = [0, ch.d >= 4 ? 2.5 : null];
         else hits = song.beats === 4 ? [0, ch.d >= 2 ? 1.5 : null, ch.d >= 4 && CR() < 0.5 ? 3.5 : null] : [0, 1.5];
+        const kVel = solo === "bass" ? 0.15 : solo === "drums" ? 0.18 : 0.22;
         for (const h of hits) if (h != null && h < ch.d && inR(ch.at + h)) {
-          for (const m of voicing) playNote(instKeys, m, t0 + swing(ch.at + h) * spb, (h === 0 ? 1.1 : 0.45) * spb, 0.22, keysBus, "keys");
+          const kDur = solo === "drums" ? 0.42 * spb : (h === 0 ? 1.1 : 0.45) * spb;
+          for (const m of voicing) playNote(instKeys, m, t0 + swing(ch.at + h) * spb, kDur, kVel, keysBus, "keys");
         }
         const nb = bassRoot(nx.root), third = ch.kind === "m" ? 3 : 4;
         const bd = (o, d) => Math.max(0.08, Math.min(d, ch.d - o - 0.05)) * spb;
-        if (song.drums === "bossa" && song.beats === 4) {
+
+        if (solo === "bass") {
+          // Melodic jazz Upright Bass solo in expressive range (G2..F#3 + chord tones/passing steps)
+          const hi = base + 12, tone = [hi, hi + third, hi + 7, hi + (ch.kind === "maj" ? 9 : 10), hi + 12];
+          let pos = 0, lastM = hi;
+          const stepPool = [-2, -1, 1, 2, 3, 5];
+          while (pos < ch.d - 0.15) {
+            const stepLen = pos === 0 ? (CR() < 0.65 ? 1 : 0.5) : [0.5, 0.5, 1, 1.5][Math.floor(CR() * 4)];
+            const dUse = Math.min(stepLen, ch.d - pos - 0.05);
+            if (dUse < 0.2) break;
+            let note = hi;
+            if (pos > 0) {
+              if (CR() < 0.55) {
+                note = tone[Math.floor(CR() * tone.length)];
+              } else {
+                const dir = stepPool[Math.floor(CR() * stepPool.length)];
+                let cand = lastM + dir;
+                while (!inKey(cand)) cand += dir > 0 ? 1 : -1;
+                note = Math.max(36, Math.min(55, cand));
+              }
+            }
+            lastM = note;
+            if (inR(ch.at + pos)) playNote(instBass, note, t0 + swing(ch.at + pos) * spb, bd(pos, dUse * 0.9), 0.86, bassBus, "bassSolo");
+            pos += stepLen + (CR() < 0.15 ? 0.5 : 0);
+          }
+        } else if (solo === "drums") {
+          // Sparse grounded bass stabs leaving space for the drum solo
+          const stabs = ch.d >= 4 ? [[0, base, 0.65], [2, base + 7, 0.45]] : [[0, base, 0.55]];
+          for (const [o, m, d] of stabs) if (o < ch.d && inR(ch.at + o)) playNote(instBass, m, t0 + (ch.at + o) * spb, bd(o, d), 0.68, bassBus, "bass");
+        } else if (song.drums === "bossa" && song.beats === 4) {
           const pat = [[0, base, 1.4], [1.5, base + 7, 0.45], [2, base, 1.4], [3.5, nb, 0.45]];
           for (const [o, m, d] of pat) if (o < ch.d && inR(ch.at + o)) playNote(instBass, m, t0 + (ch.at + o) * spb, bd(o, d), 0.72, bassBus, "bass");
         } else if (song.drums === "rootbeer" || song.drums === "grape") {
@@ -557,9 +603,40 @@
       });
 
       if (!beat) continue;
-      // 3. Groove-specific Boba Beats Drums & Percussion
+      // 3. Groove-specific Acoustic / Boba Drums (relaxed during Bass Solo, spotlighted during Drum Solo!)
       const nBars = barsOf(song).length;
-      if (song.drums === "bossa") {
+      if (solo === "bass") {
+        // Light ride feathering + whisper hat/shaker so the upright bass solo breathes
+        for (let bt = 0; bt < nBars * song.beats; bt++) if (inR(bt)) {
+          const t = t0 + bt * spb, inBar = bt % song.beats;
+          hitDrum("ride", t, inBar === 0 ? 0.24 : 0.16);
+          if (inBar === 1 || inBar === 3) hitDrum("hat2", t, 0.15);
+          if (song.drums === "bossa" || song.drums === "bossa3") hitDrum("shake1", t, 0.18);
+        }
+      } else if (solo === "drums") {
+        // Musical Drum Solo: crisp syncopated snare/rim phrases + kick accents + 4-bar fill turnarounds
+        for (let bt = 0; bt < nBars * song.beats; bt++) if (inR(bt)) {
+          const bar = Math.floor(bt / song.beats), inBar = bt % song.beats, t = t0 + bt * spb;
+          const isTurnaround = bar % 4 === 3 && inBar === song.beats - 1;
+          hitDrum("ride", t, inBar === 0 ? 0.44 : 0.28);
+          if (inBar === 0) hitDrum("kick1", t, 0.65);
+          if (isTurnaround) {
+            // Energetic 16th-note turnaround fill
+            hitDrum("snare2", t, 0.68);
+            hitDrum("rim", t + 0.25 * spb, 0.56);
+            hitDrum("snare2", t + 0.5 * spb, 0.66);
+            hitDrum("kick1", t + 0.75 * spb, 0.62);
+          } else {
+            if (inBar === 1 || inBar === 3) {
+              hitDrum("hat3", t, 0.34);
+              hitDrum(bar % 2 === 0 ? "snare2" : "rim", t, 0.58);
+            }
+            if (CR() < 0.65) hitDrum(CR() < 0.55 ? "snare2" : "rim", t + (0.5 + swAmt * 0.5) * spb, 0.44 + CR() * 0.18);
+            if (inBar === 2 && CR() < 0.7) hitDrum("kick1", t + 0.5 * spb, 0.55);
+            if (CR() < 0.45) hitDrum("shake1", t + 0.5 * spb, 0.28);
+          }
+        }
+      } else if (song.drums === "bossa") {
         // 4/4 Bossa Nova: warm bass-drum surdo heartbeat + authentic clave rim pattern + crisp continuous shakers
         for (let b = 0; b < nBars * 4; b++) if (inR(b)) {
           const bar = Math.floor(b / 4), inBar = b % 4, t = t0 + b * spb;
@@ -628,9 +705,20 @@
     return total;
   }
 
+  function soloFor(take = 0, beat = true) {
+    if (take <= 0) return "melody";
+    const pool = beat ? ["melody", "bass", "drums", "accent"] : ["melody", "bass", "accent"];
+    let prev = "melody";
+    for (let t = 1; t <= take; t++) {
+      const avail = pool.filter((x) => x !== prev);
+      prev = avail[Math.floor(rnd(991 + t * 3571)() * avail.length)];
+    }
+    return prev;
+  }
+
   const made = {};
-  function render(id, { take = 0, sampleRate = 48000, beat = true, engine = "boba" } = {}) {
-    const k = [id, take, sampleRate, beat, engine].join("|");
+  function render(id, { take = 0, sampleRate = 48000, beat = true, engine = "boba", solo = "auto" } = {}) {
+    const k = [id, take, sampleRate, beat, engine, solo].join("|");
     return (made[k] ??= (async () => {
       const [kits, pack] = await Promise.all([
         engine === "vcsl" ? Promise.resolve(null) : prepare(sampleRate),
@@ -644,7 +732,7 @@
       for (let i = 0; i < starts.length; i += 4) {
         const chunk = await Promise.all(starts.slice(i, i + 4).map(async (b) => {
           const c = new Off(2, Math.ceil((song.beats * spb + PRE + TAIL) * sampleRate), sampleRate);
-          schedule(c, c.destination, id, PRE - b * spb, { take, beat, engine, kits, pack, range: [b, b + song.beats] });
+          schedule(c, c.destination, id, PRE - b * spb, { take, beat, engine, solo, kits, pack, range: [b, b + song.beats] });
           return { b, buf: await c.startRendering() };
         }));
         for (const { b, buf } of chunk) {
@@ -684,5 +772,5 @@
     return knob;
   }
 
-  root.LessonMusic = { SONGS, prepare, preparePack, schedule, loopLength, improvise, render, mix };
+  root.LessonMusic = { SONGS, prepare, preparePack, soloFor, schedule, loopLength, improvise, render, mix };
 })(typeof window !== "undefined" ? window : globalThis);

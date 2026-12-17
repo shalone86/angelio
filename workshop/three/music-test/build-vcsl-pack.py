@@ -59,7 +59,7 @@ SPECS = [
     ("rim",    VCSL, "Membranophones/Struck Membranophones/Snare Drum, Modern 2/Snare3M_Xstick_v2_rr1_Mid.wav", 0.22, "drum"),
     ("shaker", VCSL, "Idiophones/Struck Idiophones/Shaker, Small/Mid_ShakerDouble_Down_rr1.wav",         0.26, "drum"),
     ("hat",    VCSL, "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitC_v1_rr1_Mid.wav",             0.24, "drum"),
-    ("ride",   VCSL, "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_hit_pp1.wav",             0.90, "drum"),
+    ("ride",   VCSL, "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_hit_stick_pp1.wav",       0.55, "drum"),
 ]
 
 
@@ -120,7 +120,21 @@ def detect_pitch_midi(x, sr, min_hz=38.0, max_hz=1200.0):
     return hz, midi
 
 
-def process_sample(x, sr, max_dur, kind):
+def process_sample(x, sr, max_dur, kind, sid=""):
+    if sid in ("ride", "hat", "shaker"):
+        # Clean sub-bass / handling thumps with a clean 1st/2nd-order high-pass in time domain before normalization
+        fc = 1800.0 if sid == "ride" else 1200.0
+        # Apply gentle DC / low-cut via FFT (exact zero-phase brickwall-smooth rolloff so cymbals sparkle with 0 rumble)
+        freqs = np.fft.rfftfreq(len(x), 1.0 / sr)
+        spec = np.fft.rfft(x)
+        hp = np.where(freqs < fc, (freqs / fc) ** 3, 1.0).astype(np.float32)
+        x = np.fft.irfft(spec * hp, n=len(x)).astype(np.float32)
+    elif sid in ("snare", "rim"):
+        freqs = np.fft.rfftfreq(len(x), 1.0 / sr)
+        spec = np.fft.rfft(x)
+        hp = np.where(freqs < 160.0, (freqs / 160.0) ** 2, 1.0).astype(np.float32)
+        x = np.fft.irfft(spec * hp, n=len(x)).astype(np.float32)
+
     peak = float(np.max(np.abs(x)))
     if peak < 1e-6:
         return x
@@ -166,7 +180,7 @@ def main():
         raw_path = os.path.join(RAW_DIR, f"{sid}.wav")
         download(base, rel, raw_path)
         x, sr = load_mono_24k(raw_path)
-        y = process_sample(x, sr, max_dur, kind)
+        y = process_sample(x, sr, max_dur, kind, sid)
         hz, midi = (None, None)
         if kind == "pitched":
             hz, midi = detect_pitch_midi(y, sr)
