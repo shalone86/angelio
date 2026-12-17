@@ -23,6 +23,7 @@ import { seasonOn, matchesSeason } from "./season.js";
 import { vary } from "./kit/vary.js";
 import { cleanPlayer, playable, timedLines } from "./song3d/data.js";
 import { backTarget, lengthLabel } from "./nav.js";
+import { search, resultLine } from "./search.js";
 
 const app = document.getElementById("app");
 let LIB = { courses: [], albums: [], lessons: [], songs: [] };
@@ -197,6 +198,48 @@ function seasonShelf() {
   </section>`;
 }
 
+// ───────── the search bar on home: courses, albums, lessons and songs by title (search.js) ─────────
+
+const SEARCH_KEY = "watch:search"; // the words typed, kept for this visit so Back from a video lands on the results
+const searchBar = () => `
+    <form class="watch-search" role="search" action="#" onsubmit="return false">
+      <label class="watch-search-box"><span aria-hidden="true">🔎</span>
+        <input type="search" placeholder="Find a lesson or song" aria-label="Find a lesson or song" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="button" class="watch-search-clear" aria-label="Clear" hidden>✕</button>
+      </label>
+    </form>
+    <section class="watch-search-results" aria-live="polite" hidden></section>`;
+function wireSearch() {
+  const input = app.querySelector(".watch-search input"), out = app.querySelector(".watch-search-results");
+  const clear = app.querySelector(".watch-search-clear");
+  let stopThumbs = () => {}, sayTimer = 0, lastSaid = "";
+  const cardFor = ({ kind, item }) => kind === "course" ? groupCard(`#/course/${item.id}`, item, LIB.lessons, "lessons")
+    : kind === "album" ? groupCard(`#/album/${item.id}`, item, LIB.songs, "songs")
+    : kind === "lesson" ? card(`#/lesson/${item.id}`, item, item.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(item.id).stars)}</span>` : "")
+    : card(`#/song/${item.id}`, item);
+  const show = (q, { quiet = false } = {}) => {
+    stopThumbs(); clearTimeout(sayTimer);
+    try { q ? sessionStorage.setItem(SEARCH_KEY, q) : sessionStorage.removeItem(SEARCH_KEY); } catch { /* ignore */ }
+    const on = !!q.trim();
+    app.classList.toggle("searching", on);
+    clear.hidden = !q;
+    out.hidden = !on;
+    if (!on) { out.innerHTML = ""; lastSaid = ""; stopThumbs = () => {}; return; }
+    const found = search(LIB, q), line = resultLine(found.length);
+    out.innerHTML = `<p class="watch-search-line">${esc(line)}</p>${found.length ? `<div class="video-grid">${found.map(cardFor).join("")}</div>` : ""}`;
+    stopThumbs = mountCourseThumbs(out);
+    // Read the result aloud once the typing stops (not on every letter, and not the same line twice).
+    if (!quiet) sayTimer = setTimeout(() => { if (line !== lastSaid) { lastSaid = line; speak(line); } }, 900);
+  };
+  input.addEventListener("input", () => show(input.value));
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter") input.blur(); }); // closes the phone keyboard
+  clear.addEventListener("click", () => { input.value = ""; show(""); input.focus(); });
+  let saved = "";
+  try { saved = sessionStorage.getItem(SEARCH_KEY) ?? ""; } catch { /* none */ }
+  if (saved) { input.value = saved; show(saved, { quiet: true }); }
+  return () => { stopThumbs(); clearTimeout(sayTimer); app.classList.remove("searching"); };
+}
+
 // Home remembers where you scrolled, so coming back from a video lands where you were.
 const HOME_SCROLL = "watch:homeScroll";
 function viewHome() {
@@ -210,6 +253,7 @@ function viewHome() {
       <h1 class="title">Watch &amp; Sing</h1>
       <p class="lede">Lessons about the Faith, and songs to sing!</p>
     </section>
+    ${searchBar()}
     <section class="today">
       ${lesson ? today(`#/lesson/${lesson.id}`, "📚 Lesson of the day", lesson, lesson.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(lesson.id).stars)}</span>` : "") : ""}
       ${song ? today(`#/song/${song.id}`, "🎵 Song of the day", song) : ""}
@@ -226,9 +270,9 @@ function viewHome() {
     app.querySelectorAll(".shelf-row").forEach((r, i) => { r.scrollLeft = saved.rows?.[i] ?? 0; });
     window.scrollTo(0, saved.y ?? 0);
   });
-  const stopThumbs = mountCourseThumbs(app);
+  const stopThumbs = mountCourseThumbs(app), stopSearch = wireSearch();
   return () => {
-    stopThumbs();
+    stopThumbs(); stopSearch();
     try { sessionStorage.setItem(HOME_SCROLL, JSON.stringify({ y: window.scrollY, rows: [...app.querySelectorAll(".shelf-row")].map((r) => r.scrollLeft) })); } catch { /* ignore */ }
   };
 }
