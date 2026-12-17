@@ -65,8 +65,63 @@ export const HOMOPHONES = [
   [["weather", "rain or sun"], ["whether", "if"]],
 ];
 
+// Harder homophones for teens and grown-up English learners (the quiz's "Harder" level).
+export const HARD_HOMOPHONES = [
+  [["principal", "the head of a school"], ["principle", "a rule you believe in"]],
+  [["stationary", "not moving"], ["stationery", "writing paper and envelopes"]],
+  [["compliment", "something nice you say"], ["complement", "something that completes or goes well with"]],
+  [["capital", "the main city of a state"], ["capitol", "the building where lawmakers meet"]],
+  [["council", "a group that makes decisions"], ["counsel", "advice, or a lawyer"]],
+  [["discreet", "careful, keeping things private"], ["discrete", "separate"]],
+  [["cite", "to quote a source"], ["site", "a place, or a website"], ["sight", "the ability to see"]],
+  [["aisle", "a path between rows of seats or shelves"], ["isle", "a small island"]],
+  [["altar", "the table in a church for Mass"], ["alter", "to change"]],
+  [["brake", "it stops a car"], ["break", "to crack, or a short rest"]],
+  [["ceiling", "the top of a room"], ["sealing", "closing tightly"]],
+  [["cereal", "breakfast food in a bowl"], ["serial", "one after another, in a series"]],
+  [["coarse", "rough"], ["course", "a class, or a path"]],
+  [["colonel", "an army officer"], ["kernel", "a seed of corn"]],
+  [["dual", "having two parts"], ["duel", "a fight between two people"]],
+  [["hoarse", "a rough voice from a sore throat"], ["horse", "an animal you can ride"]],
+  [["idle", "not busy"], ["idol", "someone people admire too much"]],
+  [["lessen", "to make smaller"], ["lesson", "something you learn"]],
+  [["loan", "money you borrow"], ["lone", "alone, the only one"]],
+  [["muscle", "it helps your body move"], ["mussel", "a shellfish"]],
+  [["naval", "about the navy"], ["navel", "your belly button"]],
+  [["patience", "staying calm while you wait"], ["patients", "people a doctor takes care of"]],
+  [["pedal", "you push it with your foot on a bike"], ["peddle", "to sell things"]],
+  [["pray", "to talk to God"], ["prey", "an animal that is hunted"]],
+  [["presence", "being here"], ["presents", "gifts"]],
+  [["profit", "money you earn"], ["prophet", "someone who speaks for God"]],
+  [["residence", "the place where you live"], ["residents", "people who live in a place"]],
+  [["sole", "the bottom of a shoe, or only one"], ["soul", "the spirit of a person"]],
+  [["suite", "a set of rooms in a hotel"], ["sweet", "tasting like sugar"]],
+  [["symbol", "a sign that stands for something"], ["cymbal", "a loud metal drum plate"]],
+  [["threw", "past of throw"], ["through", "from one side to the other"]],
+  [["vain", "too proud of how you look"], ["vein", "it carries blood"], ["vane", "it shows where the wind blows"]],
+  [["waist", "the middle of your body"], ["waste", "trash, or to use badly"]],
+  [["whale", "a huge sea animal"], ["wail", "a long, loud cry"]],
+  [["yolk", "the yellow part of an egg"], ["yoke", "a wooden bar for oxen"]],
+  [["board", "a flat piece of wood"], ["bored", "not interested"]],
+  [["boulder", "a very big rock"], ["bolder", "braver"]],
+  [["chord", "notes played together"], ["cord", "a thick string or a cable"]],
+  [["peak", "the top of a mountain"], ["peek", "a quick look"]],
+  [["tide", "the sea going in and out"], ["tied", "past of tie"]],
+  [["war", "a long fight between countries"], ["wore", "past of wear"]],
+  [["herd", "a group of cows"], ["heard", "past of hear"]],
+  [["guessed", "past of guess"], ["guest", "a visitor"]],
+  [["morning", "the start of the day"], ["mourning", "being sad after someone dies"]],
+  [["overdo", "to do too much"], ["overdue", "late"]],
+  [["bridal", "about a bride"], ["bridle", "straps on a horse's head"]],
+  [["band", "a music group"], ["banned", "not allowed"]],
+  [["billed", "sent a bill"], ["build", "to make something"]],
+  [["manner", "a way of doing something"], ["manor", "a big old house"]],
+  [["minor", "small, or a child"], ["miner", "a worker who digs underground"]],
+  [["wrapped", "covered in paper"], ["rapped", "knocked, or said a rap"]],
+];
+
 const index = new Map();
-for (const group of HOMOPHONES) {
+for (const group of [...HOMOPHONES, ...HARD_HOMOPHONES]) {
   const words = group.map(([w]) => w.toLowerCase().replace(/[’']/g, ""));
   for (const w of words) {
     const set = index.get(w) ?? new Set();
@@ -93,3 +148,6 @@ export const HETERONYMS = [
   { word: "present", a: ["PREZ-ent", "I got a present."], b: ["pre-ZENT", "Present your project."] },
   { word: "desert", a: ["DEZ-ert", "The desert is hot."], b: ["de-ZERT", "Don’t desert your friends."] },
 ];
+
+/** A clue as the voice should read it: "a gift ___ you" → "a gift, blank, you"; "correct / not left" → "correct, or not left". */
+export const spokenClue = (m) => m.replace(/\s*_{2,}\s*/g, ", blank, ").replace(/\s*\/\s*/g, ", or ").replace(/[“”]/g, "");

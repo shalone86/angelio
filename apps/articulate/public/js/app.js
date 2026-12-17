@@ -4,7 +4,9 @@ import { PHONEMES, phonemeById, MANNERS } from "./data/phonemes.js";
 import { LANGUAGES, languageName } from "./data/languages.js";
 import { l1Focus } from "./data/l1-focus.js";
 import { LESSONS, lessonById } from "./data/lessons.js";
-import { HOMOPHONES, HETERONYMS } from "./data/homophones.js";
+import { HOMOPHONES, HARD_HOMOPHONES, HETERONYMS, spokenClue } from "./data/homophones.js";
+import { CONVERSATIONS, conversationById, options as lineOptions, halfHidden } from "./data/conversations.js";
+import { SENTENCE_SECTIONS, sectionSentences } from "./sentences.js";
 import { DECKS, deckById, cardById, ALL_CARDS, GRAPHEME_TYPES } from "./decks.js";
 import { Recorder, micSupported } from "./audio.js";
 import { scoreWord, scoreSentence, isSuccess, candidatesFor, refineWithScores, normalize } from "./score.js";
@@ -83,6 +85,8 @@ const routes = [
   [/^learn\/([\w-]+)$/, viewLesson],
   [/^pairs$/, viewPairs],
   [/^homophones$/, viewHomophones],
+  [/^sentences$/, viewSentences],
+  [/^talk$/, viewTalk],
   [/^chart$/, viewChart],
   [/^progress$/, viewProgress],
   [/^settings$/, viewSettings],
@@ -229,6 +233,8 @@ async function viewHome() {
       <a class="tile" data-cat="vowel" href="#/deck/vowels"><span class="tile-icon">a</span><b>Vowels</b><small>16 sounds</small></a>
       <a class="tile" data-cat="spelling" href="#/deck/digraphs"><span class="tile-icon">sh</span><b>Spellings</b><small>digraphs & more</small></a>
       <a class="tile" data-cat="liquid" href="#/pairs"><span class="tile-icon">⇄</span><b>Minimal pairs</b><small>ship · sheep</small></a>
+      <a class="tile" data-cat="nasal" href="#/sentences"><span class="tile-icon">💬</span><b>Sentences</b><small>many per section</small></a>
+      <a class="tile" data-cat="affricate" href="#/talk"><span class="tile-icon">🗣️</span><b>Conversations</b><small>restaurant · store · church</small></a>
     </section>
     <section class="tiles small-tiles">
       <a class="tile" data-cat="nasal" href="#/learn"><span>📚</span><b>Learn</b></a>
@@ -825,7 +831,7 @@ function viewPairs() {
     </div>
     <div class="game" id="game"></div>
     <div class="bottom-bar"><button class="btn flip-btn" id="next-pair">Skip →</button></div>`);
-  document.getElementById("next-pair").onclick = nextPair;
+  document.getElementById("next-pair").onclick = () => nextPair();
   document.querySelectorAll("[data-mode]").forEach((b) => (b.onclick = () => { ps.mode = b.dataset.mode; viewPairs(); }));
   document.getElementById("pair-filter").onchange = (e) => { ps.filter = e.target.value; nextPair(); };
   nextPair();
@@ -849,7 +855,7 @@ function pairAnswered() {
   b.classList.add("nudge");
 }
 
-function nextPair() {
+function nextPair(forced) {
   const nb = document.getElementById("next-pair");
   if (nb) { nb.textContent = "Skip →"; nb.classList.remove("nudge"); }
   const pool = pairPool();
@@ -858,9 +864,9 @@ function nextPair() {
   // Look three pairs ahead and fetch their audio now, so the next word plays the moment it appears.
   if (ps.queueKey !== ps.filter || !ps.queue) { ps.queue = []; ps.queueKey = ps.filter; }
   while (ps.queue.length < 4) ps.queue.push(pick(pool));
-  const pair = ps.queue.shift();
+  const pair = forced?.pair ?? ps.queue.shift();
   prefetch(ps.queue.flatMap((q) => [q.a, q.b]));
-  const target = Math.random() < 0.5 ? pair.a : pair.b;
+  const target = forced?.target ?? (Math.random() < 0.5 ? pair.a : pair.b);
   const other = target === pair.a ? pair.b : pair.a;
   const p = phonemeById[pair.sound];
   ps.round = { pair, target, other, answered: false };
@@ -917,12 +923,15 @@ function nextPair() {
           html = `<div class="feedback ${ok ? "good" : "warn"}"><p><b>${
             ok ? `✅ That sounded like “${esc(target)}”.` : s.result === "swap" ? `🤔 That sounded like “${esc(other)}”.` : s.result === "nothing" ? "🙉 I didn’t catch that." : `🤔 I heard “${esc(s.word ?? s.heard)}”.`
           }</b></p>${!ok ? `<p class="tip">💡 ${esc(p.how)}</p>` : ""}</div>
-          <button class="btn" id="mine">▶ My try</button>`;
+          <div class="actions"><button class="btn" id="mine">▶ My try</button>
+          ${forced ? "" : `<button class="btn primary" id="say-other">🎤 Now say “${esc(other)}”</button>`}</div>`;
         }
         if (!fb.isConnected) return;
         fb.innerHTML = html;
         pairAnswered();
         document.getElementById("mine")?.addEventListener("click", () => playUrl(take.url).catch((e) => toast(`🔇 ${e.message}`)));
+        // Saying both words of the pair, one after the other, is how the contrast sticks.
+        document.getElementById("say-other")?.addEventListener("click", () => nextPair({ pair, target: other }));
         if (ok) celebrate(document.getElementById("game"));
       } catch (e) {
         if (!fb.isConnected) return;
@@ -947,22 +956,35 @@ function nextPair() {
 }
 
 // ───────────────────────── homophones ─────────────────────────
+const HOM_LEVELS = { easy: ["Everyday", HOMOPHONES], hard: ["Harder", HARD_HOMOPHONES], all: ["All", [...HOMOPHONES, ...HARD_HOMOPHONES]] };
+const homLevel = () => (HOM_LEVELS[store.settings().homLevel] ? store.settings().homLevel : "all");
+const homGroupHtml = (g) => `<div class="hgroup">${say(g[0][0], "hear")}${g.map(([w, m]) => `<span><b>${esc(w)}</b> <small>${esc(m)}</small></span>`).join("")}</div>`;
+
 function viewHomophones() {
   render(`
     <nav class="crumbs"><a href="#/">Home</a> › Homophones</nav>
     <h1>👯 Homophones</h1>
     <p>Homophones <b>sound the same</b> but are different words. You can only tell them apart by spelling and meaning. <a href="#/learn/homophones">Learn more</a>.</p>
-    <div class="game" id="hquiz"></div>
-    <h2>All homophones</h2>
-    <div class="homophone-list">
-      ${HOMOPHONES.map((g) => `<div class="hgroup">${say(g[0][0], "hear")}${g.map(([w, m]) => `<span><b>${esc(w)}</b> <small>${esc(m)}</small></span>`).join("")}</div>`).join("")}
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Level">${Object.entries(HOM_LEVELS).map(([id, [name]]) =>
+        `<button class="${homLevel() === id ? "on" : ""}" data-hlevel="${id}">${name}</button>`).join("")}</div>
     </div>
+    <div class="game" id="hquiz"></div>
+    <h2>Everyday homophones</h2>
+    <div class="homophone-list">${HOMOPHONES.map(homGroupHtml).join("")}</div>
+    <h2>Harder homophones</h2>
+    <div class="homophone-list">${HARD_HOMOPHONES.map(homGroupHtml).join("")}</div>
     <h2>Heteronyms: same spelling, different sound</h2>
     <div class="homophone-list">
       ${HETERONYMS.map((h) => `<div class="hgroup"><b class="het">${esc(h.word)}</b>
         <span>${say(h.a[1], "hear")} <small>${esc(h.a[0])} — “${esc(h.a[1])}”</small></span>
         <span>${say(h.b[1], "hear")} <small>${esc(h.b[0])} — “${esc(h.b[1])}”</small></span></div>`).join("")}
     </div>`);
+  document.querySelectorAll("[data-hlevel]").forEach((b) => (b.onclick = () => {
+    store.setSetting("homLevel", b.dataset.hlevel);
+    document.querySelectorAll("[data-hlevel]").forEach((x) => x.classList.toggle("on", x === b));
+    homophoneQuiz();
+  }));
   homophoneQuiz();
 }
 
@@ -971,27 +993,403 @@ function autoSay(word) {
   if (store.settings().autoSay) speak(word).catch(() => { /* autoplay blocked: the 🔊 button still works */ });
 }
 
+let homRun = 0;
+const HOM_NEXT_RIGHT_MS = 1300;
+const HOM_NEXT_WRONG_MS = 2600;
+
 function homophoneQuiz() {
-  const group = pick(HOMOPHONES);
+  const group = pick(HOM_LEVELS[homLevel()][1]);
   const [word, meaning] = pick(group);
+  // The voice reads the whole question, so the learner hears what to look for (the word alone sounds like every choice).
+  const question = `Which spelling means ${spokenClue(meaning)}?`;
   const el = document.getElementById("hquiz");
   el.innerHTML = `
-    <p class="prompt">Which spelling means <b>“${esc(meaning)}”</b>? ${say(word, "hear it")}</p>
+    <p class="prompt">Which spelling means <b>“${esc(meaning)}”</b>? ${say(question, "hear it")}</p>
     <div class="choices">${shuffle(group).map(([w]) => `<button class="choice" data-h="${esc(w)}">${esc(w)}</button>`).join("")}</div>
     <div id="h-fb"></div>`;
-  autoSay(word);
+  autoSay(question);
+  const run = ++homRun;
   el.querySelectorAll("[data-h]").forEach((b) => (b.onclick = () => {
+    if (el.dataset.answered === String(run)) return;
+    el.dataset.answered = String(run);
+    el.querySelectorAll("[data-h]").forEach((x) => (x.disabled = true));
     const ok = b.dataset.h === word;
     b.classList.add(ok ? "right" : "wrong");
     if (!ok) sfx.oops();
     if (ok) celebrate(b);
     else el.querySelector(`[data-h="${CSS.escape(word)}"]`)?.classList.add("right");
-    document.getElementById("h-fb").innerHTML = `<p>${ok ? "✅ Yes!" : `❌ It’s “${esc(word)}”.`}</p><button class="btn primary" id="h-next">Next →</button>`;
-    const next = document.getElementById("h-next");
-    next.onclick = homophoneQuiz;
-    next.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    document.getElementById("h-fb").innerHTML = `<p>${ok ? "✅ Yes!" : `❌ It’s “${esc(word)}”.`} <span class="muted small">Next question coming…</span></p>`;
+    // Move on by itself: a short pause after a right answer, a longer one to see the right spelling after a miss.
+    setTimeout(() => { if (homRun === run && el.isConnected) homophoneQuiz(); }, ok ? HOM_NEXT_RIGHT_MS : HOM_NEXT_WRONG_MS);
   }));
 }
+
+// ───────────────────────── shared: record a sentence and check it ─────────────────────────
+/** Turns a button into a 🎤 that records, stops by itself (or on a second tap), then hands over the take. */
+function micButton(btn, { maxMs = 15000, onStart, onTake }) {
+  async function finish() {
+    if (recorder.state !== "recording") return;
+    btn.classList.remove("recording");
+    btn.textContent = "⏳";
+    try { await onTake(await recorder.stop()); }
+    catch (e) { await onTake(null, e); }
+    finally { if (btn.isConnected) btn.textContent = "🎤"; }
+  }
+  btn.onclick = async () => {
+    if (recorder.state === "recording") return finish();
+    if (recorder.state !== "idle") return;
+    stopAudio();
+    try {
+      await recorder.start({ maxMs, onLevel: (l) => btn.style.setProperty("--level", l.toFixed(2)), onAutoStop: finish });
+      btn.classList.add("recording");
+      btn.textContent = "⏹";
+      onStart?.();
+    } catch (e) { onTake(null, e); }
+  };
+}
+
+/** Check a take against one or more sentences (any one counts). → { text, score, words, target } or { nothing } / { error }. */
+async function checkSentenceTake(take, targets) {
+  if (!take.speech) return { nothing: true };
+  if (!(await health()).stt) return { error: "The speech checker isn’t connected right now. Listen to your try and compare it by ear." };
+  const { text } = await transcribe(take.wav, []);
+  const best = targets.map((t) => ({ target: t, ...scoreSentence(t, text) })).sort((a, b) => b.score - a.score)[0];
+  return { text, ...best };
+}
+
+/** Lowercase letters only, so “Pepper,” matches the practice word pepper. */
+const bareWord = (w) => w.toLowerCase().replace(/[^a-z']/g, "");
+
+/** Underline the practice words (the ones with the sound or spelling) in a sentence. */
+function practiceWordsHtml(text, targets = []) {
+  const want = new Set(targets.map(bareWord));
+  return text.split(/(\s+)/).map((tok) => (want.has(bareWord(tok)) && bareWord(tok) ? `<span class="target">${esc(tok)}</span>` : esc(tok))).join("");
+}
+
+const checkedWordsHtml = (words, targets = []) => {
+  const want = new Set(targets.map(bareWord));
+  const t = (w) => (want.has(bareWord(w.word)) ? " target" : "");
+  return `<span class="sentence-check">${words.map((w) =>
+    w.status === "ok" ? `<span class="ok${t(w)}">${esc(w.word)}</span>`
+    : w.status === "missed" ? `<span class="missed${t(w)}" title="not heard">${esc(w.word)}</span>`
+    : `<span class="changed${t(w)}" title="heard “${esc(w.heard)}”">${esc(w.word)} <small>(${esc(w.heard)})</small></span>`).join(" ")}</span>`;
+};
+
+// ───────────────────────── sentence mode ─────────────────────────
+// Many sentences for each section; straight into play (last section, or consonants), section and sound pickers inside.
+let ss; // sentence mode state
+const SENTENCE_PASS = 0.9;
+
+function viewSentences() {
+  const asked = query.get("s");
+  ss ??= { section: store.settings().sentenceSection, card: "all", history: [] };
+  if (asked && SENTENCE_SECTIONS.some((x) => x.id === asked)) ss.section = asked;
+  if (!SENTENCE_SECTIONS.some((x) => x.id === ss.section)) ss.section = "consonants";
+  const pool = sectionSentences(ss.section);
+  const sounds = [...new Map(pool.map((x) => [x.cardId, x.label])).entries()];
+  if (ss.card !== "all" && !sounds.some(([id]) => id === ss.card)) ss.card = "all";
+  render(`
+    <nav class="crumbs"><a href="#/">Home</a> › Sentences</nav>
+    <h1>💬 Sentences</h1>
+    <div class="controls">
+      <select id="sen-section" aria-label="Section">${SENTENCE_SECTIONS.map((x) =>
+        `<option value="${x.id}" ${x.id === ss.section ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select>
+      <select id="sen-card" aria-label="Sound">
+        <option value="all">All sounds</option>
+        ${sounds.map(([id, label]) => `<option value="${id}" ${id === ss.card ? "selected" : ""}>${esc(label)}</option>`).join("")}
+      </select>
+      <span class="muted small" id="sen-count"></span>
+    </div>
+    <div class="game sentence-game" id="sen"></div>
+    <div class="bottom-bar">
+      <button class="btn bar-nav" id="sen-prev" aria-label="Previous sentence">◀</button>
+      <button class="btn flip-btn" id="sen-next">Next →</button>
+    </div>`);
+  document.getElementById("sen-section").onchange = (e) => {
+    ss.section = e.target.value; ss.card = "all"; ss.queue = null; ss.history = [];
+    store.setSetting("sentenceSection", ss.section);
+    viewSentences();
+  };
+  document.getElementById("sen-card").onchange = (e) => { ss.card = e.target.value; ss.queue = null; nextSentence(); };
+  document.getElementById("sen-next").onclick = () => nextSentence();
+  document.getElementById("sen-prev").onclick = () => {
+    if (ss.history.length < 2) return;
+    ss.history.pop();
+    showSentence(ss.history[ss.history.length - 1]);
+  };
+  ss.queue = null;
+  nextSentence();
+}
+
+function sentencePool() {
+  const all = sectionSentences(ss.section);
+  return ss.card === "all" ? all : all.filter((x) => x.cardId === ss.card);
+}
+
+function updateSentenceCount() {
+  const pool = sentencePool();
+  const el = document.getElementById("sen-count");
+  if (el) el.textContent = `${pool.filter((x) => store.sentenceWon(x.text)).length} of ${pool.length} said well`;
+}
+
+/** New sentences first (shuffled), then the ones already said well, so practice keeps moving. */
+function nextSentence() {
+  const pool = sentencePool();
+  if (!pool.length) return (document.getElementById("sen").innerHTML = `<p class="muted">No sentences here yet.</p>`);
+  if (!ss.queue?.length) ss.queue = [...shuffle(pool.filter((x) => !store.sentenceWon(x.text))), ...shuffle(pool.filter((x) => store.sentenceWon(x.text)))];
+  const item = ss.queue.shift();
+  ss.history.push(item);
+  if (ss.history.length > 50) ss.history.shift();
+  showSentence(item);
+  prefetch(ss.queue.slice(0, 2).map((x) => x.text));
+}
+
+function showSentence(item) {
+  ss.item = item;
+  updateSentenceCount();
+  const nb = document.getElementById("sen-next");
+  if (nb) { nb.textContent = "Next →"; nb.classList.remove("nudge"); }
+  const prev = document.getElementById("sen-prev");
+  if (prev) prev.disabled = ss.history.length < 2;
+  const game = document.getElementById("sen");
+  game.dataset.cat = item.cat;
+  game.innerHTML = `
+    <p class="muted small sen-sound">Sound: <a data-cat="${item.cat}" href="#/c/${item.cardId}">${esc(item.label)}</a>${store.sentenceWon(item.text) ? " · ✅ said well before" : ""}</p>
+    <p class="say-sentence" id="sen-text">${practiceWordsHtml(item.text, item.targets)}</p>
+    <p class="muted small sen-hint">${item.targets.length} underlined words have this ${item.cardId.startsWith("g-") ? "spelling" : "sound"}.</p>
+    <div class="listen">
+      <button class="btn" data-say="${esc(item.text)}">🔊 Hear it</button>
+      <button class="btn" data-say="${esc(item.text)}" data-slow="1">🐢 Slowly</button>
+    </div>
+    <button class="rec" id="sen-rec" aria-label="Record">🎤</button>
+    <div class="status" id="sen-status">${micSupported() ? "Tap the microphone and read the sentence." : "This browser can’t record audio. You can still listen."}</div>
+    <div id="sen-fb" aria-live="polite"></div>`;
+  const mine = item;
+  micButton(document.getElementById("sen-rec"), {
+    onStart: () => { document.getElementById("sen-status").textContent = "Listening… (it stops by itself when you finish)"; },
+    onTake: async (take, err) => {
+      if (ss.item !== mine) return;
+      const fb = document.getElementById("sen-fb");
+      const status = document.getElementById("sen-status");
+      if (err || !take) { status.textContent = err?.message ?? "Something went wrong. Try again."; return; }
+      status.textContent = "Checking…";
+      let r;
+      try { r = await checkSentenceTake(take, [mine.text]); } catch (e) { r = { error: e.message }; }
+      if (ss.item !== mine || !fb.isConnected) return;
+      const actions = `<div class="actions"><button class="btn" data-mine>▶ My try</button><button class="btn" data-vs>🔁 Mine vs. model</button></div>`;
+      status.textContent = "Tap the microphone to try again.";
+      if (r.nothing) fb.innerHTML = `<div class="feedback warn"><p><b>🙉 I didn’t hear anything.</b> Try again a little louder.</p></div>`;
+      else if (r.error) fb.innerHTML = `<div class="feedback warn"><p>${esc(r.error)}</p></div>${actions}`;
+      else {
+        const pct = Math.round(r.score * 100), ok = r.score >= SENTENCE_PASS;
+        store.recordSentence(mine.text, ok);
+        document.getElementById("sen-text").innerHTML = checkedWordsHtml(r.words, mine.targets);
+        fb.innerHTML = `<div class="feedback ${ok ? "good" : "warn"}">
+          <p><b>${ok ? pick(["🎉 Great reading!", "✅ Clear as a bell!", "🌟 That came through!"]) : pct >= 60 ? "👍 Nice — a few words to work on." : "💪 Keep going!"}</b> ${pct}% of words matched.</p>
+          ${ok ? "" : `<p class="small">Orange words sounded different, crossed-out words weren’t heard. Tap 🐢 Slowly, then try again.</p>`}
+          <p class="muted small">I heard: “${esc(r.text)}”</p></div>${actions}`;
+        updateSentenceCount();
+        if (ok) {
+          celebrate(document.getElementById("sen"));
+          const nb2 = document.getElementById("sen-next");
+          nb2.classList.add("nudge");
+        }
+      }
+      fb.querySelector("[data-mine]")?.addEventListener("click", () => playUrl(take.url).catch((e) => toast(`🔇 ${e.message}`)));
+      fb.querySelector("[data-vs]")?.addEventListener("click", async () => {
+        try { await playUrl(take.url); await new Promise((res) => setTimeout(res, 400)); await speak(mine.text); }
+        catch (e) { toast(`🔇 ${e.message}`); }
+      });
+    },
+  });
+}
+
+// ───────────────────────── conversations ─────────────────────────
+// Like Skit Spanish: the app voices the other person and the learner says their lines out loud,
+// each checked word by word. Round 1 shows every word; round 2 hides half of them (👀 peeks).
+let ts; // talk state
+let talkRun = 0;
+const TALK_PASS = 0.7;
+const ROUNDS = { 1: "📖 All words", 2: "🙈 Half hidden" };
+
+/** Never-played scenes first, then the one with the fewest rounds done. */
+function nextScene(after) {
+  const ranked = CONVERSATIONS.filter((c) => c.id !== after)
+    .map((c, i) => [store.conversationRounds(c.id), i, c]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  return ranked[0]?.[2] ?? CONVERSATIONS[0];
+}
+
+function viewTalk() {
+  const asked = conversationById[query.get("s")];
+  const scene = asked ?? (ts && conversationById[ts.id]) ?? nextScene();
+  const done = store.conversationRounds(scene.id);
+  const round = Number(query.get("r")) || (ts?.id === scene.id ? ts.round : done >= 1 ? 2 : 1);
+  ts = { id: scene.id, round: ROUNDS[round] ? round : 1, i: 0, peek: false };
+  const run = ++talkRun;
+  render(`
+    <nav class="crumbs"><a href="#/">Home</a> › Conversations</nav>
+    <h1>🗣️ Conversations</h1>
+    <div class="controls">
+      <select id="talk-scene" aria-label="Conversation">${CONVERSATIONS.map((c) => {
+        const r = store.conversationRounds(c.id);
+        return `<option value="${c.id}" ${c.id === scene.id ? "selected" : ""}>${c.emoji} ${esc(c.title)}${r ? ` ${"✓".repeat(r)}` : ""}</option>`;
+      }).join("")}</select>
+      <div class="seg" role="group" aria-label="Round">${Object.entries(ROUNDS).map(([n, name]) =>
+        `<button class="${Number(n) === ts.round ? "on" : ""}" data-round="${n}">${name}</button>`).join("")}</div>
+    </div>
+    <p class="scene-note">${scene.emoji} ${esc(scene.scene)} <span class="muted">You’re Ana. I’ll be the ${esc(scene.them.toLowerCase())}.</span></p>
+    <div class="convo" id="convo" data-cat="affricate" aria-live="polite"></div>
+    <div class="bottom-bar">
+      <button class="btn bar-nav" id="talk-restart" aria-label="Start over">↺</button>
+      <button class="btn flip-btn" id="talk-skip">Skip line →</button>
+    </div>`);
+  document.getElementById("talk-scene").onchange = (e) => { ts = null; location.hash = `#/talk?s=${e.target.value}`; };
+  document.querySelectorAll("[data-round]").forEach((b) => (b.onclick = () => { location.hash = `#/talk?s=${scene.id}&r=${b.dataset.round}&t=${Date.now()}`; }));
+  document.getElementById("talk-restart").onclick = () => { location.hash = `#/talk?s=${scene.id}&r=${ts.round}&t=${Date.now()}`; };
+  document.getElementById("talk-skip").onclick = () => { if (ts.waiting) talkNext(run, true); };
+  talkPlay(run);
+}
+
+const talkAlive = (run) => run === talkRun && document.getElementById("convo");
+
+/** Play the other person's lines until it's the learner's turn (or the end). */
+async function talkPlay(run) {
+  const scene = conversationById[ts.id];
+  const convo = document.getElementById("convo");
+  while (talkAlive(run) && ts.i < scene.lines.length && scene.lines[ts.i][0] === "them") {
+    const text = scene.lines[ts.i][1];
+    convo.insertAdjacentHTML("beforeend", `<div class="bubble them"><small>${esc(scene.them)}</small><span>${esc(text)}</span> ${say(text, "hear")}</div>`);
+    convo.lastElementChild.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "nearest" });
+    ts.i++;
+    try { await speak(text); } catch { await new Promise((r) => setTimeout(r, 900)); }
+    await new Promise((r) => setTimeout(r, 250));
+  }
+  if (!talkAlive(run)) return;
+  if (ts.i >= scene.lines.length) return talkFinish();
+  talkMyTurn(run);
+}
+
+function talkMyTurn(run) {
+  const scene = conversationById[ts.id];
+  const opts = lineOptions(scene.lines[ts.i]);
+  const hide = ts.round === 2;
+  ts.waiting = true;
+  const convo = document.getElementById("convo");
+  const shown = (t) => (hide ? halfHidden(t) : t);
+  convo.insertAdjacentHTML("beforeend", `
+    <div class="bubble me current" id="my-line">
+      <small>You</small>
+      <div class="my-opts">${opts.map((t, k) => (k === 1 ? `<p class="or-say">or you could say</p>` : "") +
+        `<p class="my-opt${k ? " alt" : ""}" data-opt="${k}"><span class="opt-text">${esc(shown(t))}</span> ${say(t, "hear it")}</p>`).join("")}</div>
+      <div class="talk-dock">
+        <button class="rec" id="talk-rec" aria-label="Record">🎤</button>
+        ${hide ? `<button class="btn" id="talk-peek">👀 Peek</button>` : ""}
+      </div>
+      <div class="status" id="talk-status">${micSupported() ? "Tap the microphone and say your line." : "This browser can’t record audio. Say it out loud, then tap Skip line."}</div>
+      <div id="talk-fb"></div>
+    </div>`);
+  const me = document.getElementById("my-line");
+  me.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "nearest" });
+  document.getElementById("talk-peek")?.addEventListener("click", () => {
+    me.querySelectorAll(".opt-text").forEach((el, k) => (el.textContent = opts[k]));
+  });
+  const skip = document.getElementById("talk-skip");
+  skip.textContent = "Skip line →";
+  skip.classList.remove("nudge");
+  micButton(document.getElementById("talk-rec"), {
+    maxMs: 15000,
+    onStart: () => { document.getElementById("talk-status").textContent = "Listening…"; },
+    onTake: async (take, err) => {
+      if (!talkAlive(run) || !ts.waiting) return;
+      const status = document.getElementById("talk-status");
+      const fb = document.getElementById("talk-fb");
+      if (err || !take) { status.textContent = err?.message ?? "Something went wrong. Try again."; return; }
+      status.textContent = "Checking…";
+      let r;
+      try { r = await checkSentenceTake(take, opts); } catch (e) { r = { error: e.message }; }
+      if (!talkAlive(run) || !ts.waiting) return;
+      if (r.nothing) { status.textContent = "🙉 I didn’t hear anything. Try again a little louder."; return; }
+      if (r.error) {
+        status.textContent = "";
+        fb.innerHTML = `<p class="small">${esc(r.error)}</p><div class="actions"><button class="btn" data-mine>▶ My try</button></div>`;
+        fb.querySelector("[data-mine]").onclick = () => playUrl(take.url).catch((e) => toast(`🔇 ${e.message}`));
+        skip.textContent = "Next →";
+        skip.classList.add("nudge");
+        return;
+      }
+      store.recordSentence(r.target, r.score >= SENTENCE_PASS);
+      const k = opts.indexOf(r.target);
+      const optEl = me.querySelector(`[data-opt="${k}"] .opt-text`);
+      if (optEl) optEl.innerHTML = checkedWordsHtml(r.words);
+      me.querySelectorAll(".my-opt").forEach((el) => el.classList.toggle("said", el.dataset.opt === String(k)));
+      if (r.score >= TALK_PASS) {
+        me.classList.add("ok");
+        status.textContent = pick(["✅ Got it!", "✅ That came through!", "✅ Nice and clear!", "✅ Perfect!"]);
+        sfx.win();
+        ts.waiting = false;
+        const idx = ts.i;
+        return setTimeout(() => talkAdvance(run, idx), 900);
+      }
+      status.innerHTML = `🤔 ${Math.round(r.score * 100)}% of words came through. Orange words sounded different. Try again, or tap 🔊 to hear it.`;
+      fb.innerHTML = `<p class="muted small">I heard: “${esc(r.text)}”</p><div class="actions"><button class="btn" data-mine>▶ My try</button></div>`;
+      fb.querySelector("[data-mine]").onclick = () => playUrl(take.url).catch((e) => toast(`🔇 ${e.message}`));
+    },
+  });
+}
+
+function talkNext(run, skipped = false) {
+  if (!talkAlive(run) || !ts.waiting) return;
+  ts.waiting = false;
+  talkAdvance(run, ts.i, skipped);
+}
+
+/** Close the learner's line (full words shown) and go on, once per line. */
+function talkAdvance(run, idx, skipped = false) {
+  if (!talkAlive(run) || ts.i !== idx) return;
+  recorder.cancel();
+  const me = document.getElementById("my-line");
+  if (me) {
+    me.removeAttribute("id");
+    me.classList.remove("current");
+    if (skipped) me.classList.add("skipped");
+    me.querySelector(".talk-dock")?.remove();
+    me.querySelector("#talk-status")?.remove();
+    me.querySelector("#talk-fb")?.remove();
+    // Show the full line once it's done, so the learner sees what they said.
+    const opts = lineOptions(conversationById[ts.id].lines[ts.i]);
+    me.querySelectorAll(".opt-text").forEach((el, k) => { if (!el.querySelector(".sentence-check")) el.textContent = opts[k]; });
+  }
+  ts.i++;
+  talkPlay(run);
+}
+
+function talkFinish() {
+  const scene = conversationById[ts.id];
+  store.recordConversation(scene.id, ts.round);
+  const next = nextScene(scene.id);
+  document.getElementById("talk-skip").textContent = "Next conversation →";
+  document.getElementById("talk-skip").onclick = () => { ts = null; location.hash = `#/talk?s=${next.id}`; };
+  document.getElementById("convo").insertAdjacentHTML("beforeend", `
+    <div class="feedback good talk-end">
+      <p><b>🎉 You finished “${esc(scene.title)}”!</b></p>
+      <div class="actions">
+        ${ts.round === 1 ? `<a class="btn primary" href="#/talk?s=${scene.id}&r=2">🙈 Again, half hidden</a>` : `<a class="btn" href="#/talk?s=${scene.id}&r=2&t=${Date.now()}">↺ Again</a>`}
+        <a class="btn ${ts.round === 1 ? "" : "primary"}" href="#/talk?s=${next.id}" data-next-scene>${next.emoji} Next: ${esc(next.title)}</a>
+      </div>
+    </div>`);
+  document.querySelector("[data-next-scene]").onclick = () => { ts = null; };
+  celebrate(document.querySelector(".talk-end"));
+  document.querySelector(".talk-end").scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth", block: "nearest" });
+}
+
+// Keys for Sentences and Conversations: space records, → next.
+document.addEventListener("keydown", (e) => {
+  if (e.target.closest("input, select, textarea, button") || e.metaKey || e.ctrlKey || e.altKey) return;
+  const rec = document.getElementById("sen-rec") ?? document.getElementById("talk-rec");
+  if (!rec) return;
+  if (e.code === "Space") { e.preventDefault(); rec.click(); }
+  else if (e.key === "ArrowRight") document.getElementById("sen-next")?.click();
+});
 
 // ───────────────────────── spelling chart ─────────────────────────
 function viewChart() {
