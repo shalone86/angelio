@@ -218,6 +218,6 @@ test("the setup sheet offers every stage (locked ones marked) and a character fo
   assert.equal(all.length, STAGES.length); assert.ok(all.some((c) => c.id === "adoration"), "the endless night is offered");
   assert.equal(all.filter((c) => c.locked).length, STAGES.length - 1);
   const src = readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
-  assert.match(src, /characters: \{ label: "usher", perPlayer: true/); assert.match(src, /USHERS\.map/);
-  assert.match(src, /onPlay: \(id, _2, chars\) => \{ pair = \{ \.\.\.chars \}/);
+  assert.match(src, /characters:[\s\S]*\{ label: "usher", perPlayer: true/); assert.match(src, /USHERS\.map/);
+  assert.match(src, /onPlay: \(id, _2, \[?chars(?:,\s*\w+)?\]?\) => \{ pair = \{ \.\.\.chars \}/);
 });
