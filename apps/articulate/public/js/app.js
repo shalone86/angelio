@@ -993,6 +993,10 @@ function autoSay(word) {
   if (store.settings().autoSay) speak(word).catch(() => { /* autoplay blocked: the 🔊 button still works */ });
 }
 
+let homRun = 0;
+const HOM_NEXT_RIGHT_MS = 1300;
+const HOM_NEXT_WRONG_MS = 2600;
+
 function homophoneQuiz() {
   const group = pick(HOM_LEVELS[homLevel()][1]);
   const [word, meaning] = pick(group);
@@ -1004,16 +1008,19 @@ function homophoneQuiz() {
     <div class="choices">${shuffle(group).map(([w]) => `<button class="choice" data-h="${esc(w)}">${esc(w)}</button>`).join("")}</div>
     <div id="h-fb"></div>`;
   autoSay(question);
+  const run = ++homRun;
   el.querySelectorAll("[data-h]").forEach((b) => (b.onclick = () => {
+    if (el.dataset.answered === String(run)) return;
+    el.dataset.answered = String(run);
+    el.querySelectorAll("[data-h]").forEach((x) => (x.disabled = true));
     const ok = b.dataset.h === word;
     b.classList.add(ok ? "right" : "wrong");
     if (!ok) sfx.oops();
     if (ok) celebrate(b);
     else el.querySelector(`[data-h="${CSS.escape(word)}"]`)?.classList.add("right");
-    document.getElementById("h-fb").innerHTML = `<p>${ok ? "✅ Yes!" : `❌ It’s “${esc(word)}”.`}</p><button class="btn primary" id="h-next">Next →</button>`;
-    const next = document.getElementById("h-next");
-    next.onclick = homophoneQuiz;
-    next.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    document.getElementById("h-fb").innerHTML = `<p>${ok ? "✅ Yes!" : `❌ It’s “${esc(word)}”.`} <span class="muted small">Next question coming…</span></p>`;
+    // Move on by itself: a short pause after a right answer, a longer one to see the right spelling after a miss.
+    setTimeout(() => { if (homRun === run && el.isConnected) homophoneQuiz(); }, ok ? HOM_NEXT_RIGHT_MS : HOM_NEXT_WRONG_MS);
   }));
 }
 
@@ -1050,10 +1057,23 @@ async function checkSentenceTake(take, targets) {
   return { text, ...best };
 }
 
-const checkedWordsHtml = (words) => `<span class="sentence-check">${words.map((w) =>
-  w.status === "ok" ? `<span class="ok">${esc(w.word)}</span>`
-  : w.status === "missed" ? `<span class="missed" title="not heard">${esc(w.word)}</span>`
-  : `<span class="changed" title="heard “${esc(w.heard)}”">${esc(w.word)} <small>(${esc(w.heard)})</small></span>`).join(" ")}</span>`;
+/** Lowercase letters only, so “Pepper,” matches the practice word pepper. */
+const bareWord = (w) => w.toLowerCase().replace(/[^a-z']/g, "");
+
+/** Underline the practice words (the ones with the sound or spelling) in a sentence. */
+function practiceWordsHtml(text, targets = []) {
+  const want = new Set(targets.map(bareWord));
+  return text.split(/(\s+)/).map((tok) => (want.has(bareWord(tok)) && bareWord(tok) ? `<span class="target">${esc(tok)}</span>` : esc(tok))).join("");
+}
+
+const checkedWordsHtml = (words, targets = []) => {
+  const want = new Set(targets.map(bareWord));
+  const t = (w) => (want.has(bareWord(w.word)) ? " target" : "");
+  return `<span class="sentence-check">${words.map((w) =>
+    w.status === "ok" ? `<span class="ok${t(w)}">${esc(w.word)}</span>`
+    : w.status === "missed" ? `<span class="missed${t(w)}" title="not heard">${esc(w.word)}</span>`
+    : `<span class="changed${t(w)}" title="heard “${esc(w.heard)}”">${esc(w.word)} <small>(${esc(w.heard)})</small></span>`).join(" ")}</span>`;
+};
 
 // ───────────────────────── sentence mode ─────────────────────────
 // Many sentences for each section; straight into play (last section, or consonants), section and sound pickers inside.
@@ -1135,7 +1155,8 @@ function showSentence(item) {
   game.dataset.cat = item.cat;
   game.innerHTML = `
     <p class="muted small sen-sound">Sound: <a data-cat="${item.cat}" href="#/c/${item.cardId}">${esc(item.label)}</a>${store.sentenceWon(item.text) ? " · ✅ said well before" : ""}</p>
-    <p class="say-sentence" id="sen-text">${esc(item.text)}</p>
+    <p class="say-sentence" id="sen-text">${practiceWordsHtml(item.text, item.targets)}</p>
+    <p class="muted small sen-hint">${item.targets.length} underlined words have this ${item.cardId.startsWith("g-") ? "spelling" : "sound"}.</p>
     <div class="listen">
       <button class="btn" data-say="${esc(item.text)}">🔊 Hear it</button>
       <button class="btn" data-say="${esc(item.text)}" data-slow="1">🐢 Slowly</button>
@@ -1162,7 +1183,7 @@ function showSentence(item) {
       else {
         const pct = Math.round(r.score * 100), ok = r.score >= SENTENCE_PASS;
         store.recordSentence(mine.text, ok);
-        document.getElementById("sen-text").innerHTML = checkedWordsHtml(r.words);
+        document.getElementById("sen-text").innerHTML = checkedWordsHtml(r.words, mine.targets);
         fb.innerHTML = `<div class="feedback ${ok ? "good" : "warn"}">
           <p><b>${ok ? pick(["🎉 Great reading!", "✅ Clear as a bell!", "🌟 That came through!"]) : pct >= 60 ? "👍 Nice — a few words to work on." : "💪 Keep going!"}</b> ${pct}% of words matched.</p>
           ${ok ? "" : `<p class="small">Orange words sounded different, crossed-out words weren’t heard. Tap 🐢 Slowly, then try again.</p>`}
@@ -1257,8 +1278,9 @@ function talkMyTurn(run) {
   const shown = (t) => (hide ? halfHidden(t) : t);
   convo.insertAdjacentHTML("beforeend", `
     <div class="bubble me current" id="my-line">
-      <small>You${opts.length > 1 ? " · say any one" : ""}</small>
-      <div class="my-opts">${opts.map((t, k) => `<p class="my-opt" data-opt="${k}"><span class="opt-text">${esc(shown(t))}</span> ${say(t, "hear it")}</p>`).join("")}</div>
+      <small>You</small>
+      <div class="my-opts">${opts.map((t, k) => (k === 1 ? `<p class="or-say">or you could say</p>` : "") +
+        `<p class="my-opt${k ? " alt" : ""}" data-opt="${k}"><span class="opt-text">${esc(shown(t))}</span> ${say(t, "hear it")}</p>`).join("")}</div>
       <div class="talk-dock">
         <button class="rec" id="talk-rec" aria-label="Record">🎤</button>
         ${hide ? `<button class="btn" id="talk-peek">👀 Peek</button>` : ""}
@@ -1299,6 +1321,7 @@ function talkMyTurn(run) {
       const k = opts.indexOf(r.target);
       const optEl = me.querySelector(`[data-opt="${k}"] .opt-text`);
       if (optEl) optEl.innerHTML = checkedWordsHtml(r.words);
+      me.querySelectorAll(".my-opt").forEach((el) => el.classList.toggle("said", el.dataset.opt === String(k)));
       if (r.score >= TALK_PASS) {
         me.classList.add("ok");
         status.textContent = pick(["✅ Got it!", "✅ That came through!", "✅ Nice and clear!", "✅ Perfect!"]);
