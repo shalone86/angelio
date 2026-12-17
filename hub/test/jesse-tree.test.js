@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ORNAMENTS, ORNAMENT_IDS, STORY, jesseDay, cleanSave, waiting, openNext, hang, statusLine } from "../public/js/jesse-tree.js";
+import { ORNAMENTS, ORNAMENT_IDS, STORY, WEEKS, jesseDay, cleanSave, waiting, openNext, hang, statusLine } from "../public/js/jesse-tree.js";
 import { buildOrnament, buildBox, buildTree, buildJesse, JESSE_ITEMS, jesseSlug } from "../public/js/jesse-models.js";
 import { CHECKLISTS } from "../public/js/art-content.js";
 import { writeVox } from "../public/js/voxwrite.js";
@@ -11,7 +11,7 @@ import { lineId, narration, sentences, clipUrl, jesseLines } from "../public/js/
 import { lineId as kitLineId } from "../../kit/tts.js";
 import fs from "node:fs";
 
-test("the sheet's 28 ornaments, in order, each with a reading and a line to read aloud", () => {
+test("his 28-day plan's ornaments, in order, each with a reading and a line to read aloud", () => {
   assert.equal(ORNAMENTS.length, 28);
   assert.equal(new Set(ORNAMENT_IDS).size, 28);
   assert.equal(ORNAMENT_IDS[0], "creation");
@@ -24,11 +24,47 @@ test("the sheet's 28 ornaments, in order, each with a reading and a line to read
   assert.match(STORY, /one big story, from Creation to the birth of Jesus/);
 });
 
+test("his 28-day plan (Dec 17, 2026): Jesse on day 13, no Nehemiah, four weeks, a reading and a link to Jesus each day", () => {
+  assert.deepEqual(ORNAMENT_IDS, ["creation", "adam-eve", "noah", "abraham", "isaac", "jacob", "joseph-egypt",
+    "moses", "israelites", "joshua", "ruth", "samuel", "jesse", "young-david",
+    "king-david", "solomon", "elijah", "isaiah", "esther", "prophecy", "zechariah",
+    "gabriel", "mary", "elizabeth", "john-baptist", "joseph", "magi", "nativity"]);
+  const day = (id) => ORNAMENT_IDS.indexOf(id) + 1;
+  assert.equal(ORNAMENTS[day("israelites") - 1].name, "Manna in the Desert", "the id stays, so kids' trees keep the ornament");
+  assert.equal(ORNAMENTS[day("elizabeth") - 1].name, "The Visitation");
+  assert.deepEqual(WEEKS.map((w) => w.from), [1, 8, 15, 22]);
+  assert.equal(WEEKS[2].title, "From King David to Zechariah");
+  assert.equal(day("king-david"), 15, "King David starts week 3");
+  for (const [id, ref] of [["adam-eve", "Genesis 3:15"], ["joseph-egypt", "Genesis 37:28; 50:20"], ["mary", "Luke 1:38"], ["jesse", "Isaiah 11:1-2; Ruth 4:22"]])
+    assert.equal(ORNAMENTS[day(id) - 1].ref, ref, id);
+  // the USCCB Bible's numbering (Angelio's lessons cite bible.usccb.org), with the other numbering in the note
+  const prophecy = ORNAMENTS[day("prophecy") - 1], elijah = ORNAMENTS[day("elijah") - 1];
+  assert.equal(prophecy.ref, "Isaiah 9:5-6; Micah 5:1"); assert.match(prophecy.note, /Isaiah 9:6-7 and Micah 5:2/);
+  assert.match(elijah.ref, /Malachi 3:23/); assert.match(elijah.note, /Malachi 4:5/);
+  for (const o of ORNAMENTS) {
+    for (const r of [o.ref, o.to].filter(Boolean)) assert.match(r, /^(\d )?[A-Z][a-z]+( [A-Z][a-z]+)? \d+:\d+/, `${o.id}: ${r}`);
+  }
+});
+
+test("story people keep the slug they were first filed under, so his uploads stay with their day", () => {
+  assert.equal(castSlug("isaiah", "isaiah"), "jesse-cast-17-isaiah", "Isaiah is day 18 now, his upload is 17");
+  assert.equal(castSlug("isaiah", "seraph"), "jesse-cast-17-seraph");
+  assert.equal(castSlug("jesse", "jesse"), "jesse-cast-13-jesse");
+  assert.equal(castSlug("young-david", "david"), "jesse-cast-13-david");
+  assert.equal(castSlug("zechariah", "angel"), "jesse-cast-21-angel");
+  assert.equal(castSlug("nativity", "jesus"), "jesse-cast-28-jesus");
+  const slugs = CAST_ITEMS.map((i) => i.slug);
+  assert.equal(new Set(slugs).size, slugs.length, "no two people share a slug");
+  for (const f of fs.readdirSync(new URL("../../art/vox/", import.meta.url)).filter((f) => f.startsWith("jesse-cast-")))
+    assert.ok(slugs.includes(f.replace(/\.vox$/, "")), `his upload ${f} still has its spot`);
+  assert.match(CAST_ITEMS.find((i) => i.slug === "jesse-cast-17-isaiah").label, /^Jesse Tree 18, Isaiah/);
+});
+
 test("Advent 2026: day 1 is Sunday Nov 29, one box a day, every box left opens on Dec 24", () => {
   assert.deepEqual(jesseDay("2026-11-28"), { show: false, season: "off", year: null, day: null, due: 0 });
   assert.deepEqual(jesseDay("2026-11-29"), { show: true, season: "advent", year: 2026, day: 1, due: 1 });
   assert.deepEqual(jesseDay("2026-12-03"), { show: true, season: "advent", year: 2026, day: 5, due: 5 });
-  assert.equal(jesseDay("2026-12-06").due, 8); // Moses on the second Sunday, as on the sheet
+  assert.equal(jesseDay("2026-12-06").due, 8); // Moses on the second Sunday, as in his plan
   assert.equal(ORNAMENTS[7].id, "moses");
   assert.equal(jesseDay("2026-12-23").due, 25);
   assert.deepEqual(jesseDay("2026-12-24"), { show: true, season: "advent", year: 2026, day: 26, due: 28 });

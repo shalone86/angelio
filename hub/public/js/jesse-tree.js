@@ -1,46 +1,63 @@
-// The Jesse Tree on the home page (Advent): one prize box a day, Creation to the Nativity, following his family's
-// "Jesse Tree Adventure" sheet (28 ornaments in four weeks). On the last day of Advent (Dec 24) every ornament left
-// opens, as the sheet says: "If you have reached the end of Advent, simply hang all the ornaments up to the Nativity."
+// The Jesse Tree on the home page (Advent): one prize box a day, Creation to the Nativity, following his 28-day plan
+// (Dec 17, 2026, reworked from his family's "Jesse Tree Adventure" sheet so every day points to Jesus): 28 ornaments in
+// four weeks (WEEKS). On the last day of Advent (Dec 24) every ornament left opens: "If you have reached the end of
+// Advent, simply hang all the ornaments up to the Nativity."
 // Pure: no DOM. The page is jesse-home.js (when to show it) and jesse-view.js (the three.js tree).
 //
 //   jesseDay("2026-12-03") → { show: true, season: "advent", year: 2026, day: 5, due: 5 }
-//   ORNAMENTS[i]: { id, name, ref, line, jesus } — `line` is the day's story and `jesus` how it points to Jesus, both
-//   read aloud (after STORY) when the box opens and its scene plays. Readings marked in `note`
-//   were filled in where the sheet gives only a book or was smudged.
+//   ORNAMENTS[i]: { id, name, ref, to?, line, jesus, note?, castDay? } — `ref` is the day's reading and `to` where the
+//   New Testament (or, for the Gospel days, the Old) says how it points to Jesus; both show on the card. `line` is
+//   the day's story and `jesus` how it points to Jesus, both read aloud (after STORY) when the box opens.
+//   References use the numbering of the USCCB Bible (NABRE, bible.usccb.org), which Angelio's lessons cite; `note`
+//   gives the other numbering where Bibles differ. Ids stay as first saved, so kids' trees keep their ornaments:
+//   "israelites" is now Manna in the Desert and "elizabeth" the Visitation. `castDay`: the day number a story's
+//   people were first filed under (jesse-scenes.js castSlug), kept so his uploads still fit after Jesse moved in.
 import { adventStart, baptismOfTheLord } from "./season.js";
 
 /** Said at the start of every day's scene: the Jesse Tree is one story, and it leads to Jesus. */
 export const STORY = "The Jesse Tree is one big story, from Creation to the birth of Jesus.";
 
+/** The four weeks of Advent, by the day each one starts on. */
+export const WEEKS = [
+  { from: 1, title: "From Creation to Joseph" },
+  { from: 8, title: "From Moses to David" },
+  { from: 15, title: "From King David to Zechariah" },
+  { from: 22, title: "From the Annunciation to the Nativity" },
+];
+
 export const ORNAMENTS = [
-  { id: "creation", name: "Creation", ref: "Genesis 1:1-2", line: "In the beginning, God made the heavens and the earth.", jesus: "Jesus was with God in the beginning, and everything was made through him." },
-  { id: "adam-eve", name: "Adam and Eve", ref: "Genesis 2:21-22", line: "God made Adam and Eve, the first man and woman, and gave them a beautiful garden.", jesus: "When Adam and Eve disobeyed, God promised to send a Savior. Jesus is that Savior." },
-  { id: "noah", name: "Noah", ref: "Genesis 6:18-19", line: "God told Noah to build an ark and bring two of every animal.", jesus: "The ark carried Noah's family safely through the water. In Baptism, Jesus carries us safely through the water too." },
-  { id: "abraham", name: "Abraham", ref: "Genesis 12:1-2", line: "God called Abraham to a new land and promised him a great family, more than the stars.", jesus: "God promised to bless the whole world through Abraham's family. That blessing is Jesus." },
-  { id: "isaac", name: "Isaac", ref: "Genesis 22:13", line: "God gave Abraham a ram caught in a bush, and Isaac was safe.", jesus: "Isaac carried the wood up the hill, like Jesus carried the wood of the cross. God the Father gave us his own Son, Jesus." },
-  { id: "jacob", name: "Jacob", ref: "Genesis 28:12", line: "Jacob dreamed of a ladder to heaven, with angels going up and down.", jesus: "Jesus said the angels would go up and down on him, because Jesus joins heaven and earth." },
-  { id: "joseph-egypt", name: "Joseph", ref: "Genesis 39:2-3", line: "Joseph had a coat of many colors, and the Lord was with him in Egypt.", jesus: "Joseph forgave his brothers and saved them from hunger. Jesus forgives us and saves us too." },
-  { id: "moses", name: "Moses", ref: "Exodus 3:2", note: "The sheet says Exodus.", line: "God spoke to Moses from a bush that burned but did not burn up.", jesus: "Moses led God's people out of slavery. Jesus leads us out of sin and into God's freedom." },
-  { id: "israelites", name: "The Israelites", ref: "Exodus 40:34", note: "The sheet says Exodus.", line: "God's people lived in tents in the desert, and God's glory filled the holy tent.", jesus: "God came to live with his people in a tent. In Jesus, God came to live with us." },
-  { id: "joshua", name: "Joshua", ref: "Joshua 6:20", note: "The sheet says Joshua.", line: "The trumpets blew, the people shouted, and the walls of Jericho fell down.", jesus: "Joshua's name means God saves, and so does the name Jesus. Joshua led God's people home, and Jesus leads us home to heaven." },
-  { id: "ruth", name: "Ruth", ref: "Ruth 1:16", note: "The sheet says Ruth.", line: "Ruth said: your people will be my people, and your God my God.", jesus: "Ruth was King David's great-grandmother, and Jesus was born into her family." },
-  { id: "samuel", name: "Samuel", ref: "1 Samuel 3:10", note: "The sheet says 1 Samuel.", line: "God called Samuel in the night, and Samuel said: speak, Lord, your servant is listening.", jesus: "Samuel listened to God and anointed David as king. Jesus always listened to his Father, and he is the King God promised." },
-  { id: "young-david", name: "Young David", ref: "1 Samuel 17:40", note: "The sheet says 1 Samuel.", line: "Young David, the shepherd boy, trusted God with just a sling and five smooth stones.", jesus: "David was a shepherd from Bethlehem. Jesus was born in Bethlehem, and he is the Good Shepherd." },
-  { id: "king-david", name: "King David", ref: "2 Samuel 7:16", note: "The sheet says 2 Samuel.", line: "God promised King David that his family would rule forever. Jesus is from David's family.", jesus: "God promised David a king who would rule forever. Jesus is that King, the Son of David." },
-  { id: "solomon", name: "Solomon", ref: "1 Kings 5-6", line: "Wise King Solomon built a beautiful Temple for God.", jesus: "Solomon built a house for God. Jesus said his own body is God's Temple, where God lives with us." },
-  { id: "elijah", name: "Elijah", ref: "1 Kings 17", line: "God sent ravens to bring bread to the prophet Elijah.", jesus: "God fed Elijah with bread from heaven. Jesus is the Bread of Life, who feeds us himself." },
-  { id: "isaiah", name: "Isaiah", ref: "Isaiah 6:6-8", note: "The sheet says Isaiah.", line: "An angel touched Isaiah's lips with a burning coal, and Isaiah said: here I am, send me!", jesus: "Isaiah said: here I am, send me! God the Father sent his own Son, Jesus, to us." },
-  { id: "esther", name: "Esther", ref: "Esther 4:14", note: "The sheet says Esther.", line: "Brave Queen Esther saved her people.", jesus: "Esther was brave enough to risk her life to save her people. Jesus gave his life to save all people." },
-  { id: "nehemiah", name: "Nehemiah", ref: "Nehemiah 2:18", note: "The sheet says Nehemiah.", line: "Nehemiah and the people rebuilt the walls of Jerusalem.", jesus: "Nehemiah rebuilt the walls of God's city. Jesus builds us into God's family, his Church." },
-  { id: "prophecy", name: "The Prophecy", ref: "Isaiah 9", line: "The people who walked in darkness have seen a great light. A child is born for us!", jesus: "The child Isaiah promised is Jesus, the light of the world." },
-  { id: "zechariah", name: "Zechariah", ref: "Luke 1:5-25", line: "An angel told Zechariah, at the altar of incense, that he would have a son named John.", jesus: "Zechariah's son John would get everyone ready for Jesus." },
-  { id: "gabriel", name: "Gabriel", ref: "Luke 1:26-38", note: "Smudged on the sheet.", line: "The angel Gabriel brought Mary the good news.", jesus: "Gabriel told Mary that she would be the mother of Jesus, the Son of God." },
-  { id: "mary", name: "The Virgin Mary", ref: "Luke 1:26-38", note: "Smudged on the sheet.", line: "Mary said yes to God: let it be done to me according to your word.", jesus: "Because Mary said yes, Jesus came into the world." },
-  { id: "elizabeth", name: "Elizabeth", ref: "Luke 1:39-56", note: "Smudged on the sheet.", line: "Mary went to visit her cousin Elizabeth, and baby John leaped for joy.", jesus: "Baby John leaped for joy because Jesus was near, still hidden inside Mary." },
-  { id: "john-baptist", name: "John the Baptist", ref: "Luke 1:57-80", note: "Smudged on the sheet.", line: "John was born. He would prepare the way for Jesus.", jesus: "John grew up to point to Jesus and say: look, the Lamb of God!" },
-  { id: "joseph", name: "Joseph", ref: "Matthew 1:18-25", note: "Smudged on the sheet.", line: "An angel told Joseph in a dream: do not be afraid to take Mary as your wife.", jesus: "Joseph cared for Mary and Jesus, and he gave the baby his name, Jesus, which means God saves." },
-  { id: "magi", name: "The Magi", ref: "Matthew 2:1-12", line: "Wise men followed a star and brought gifts to the newborn King.", jesus: "The wise men came from far away to worship Jesus, the King of all people." },
-  { id: "nativity", name: "The Nativity", ref: "Luke 2:1-20", note: "Smudged on the sheet.", line: "Jesus is born in Bethlehem and laid in a manger. Glory to God in the highest!", jesus: "This is where the whole story was going: Jesus, the Savior God promised, is born!" },
+  // ───── Week 1: From Creation to Joseph ─────
+  { id: "creation", name: "Creation", ref: "Genesis 1:1-3", to: "John 1:1-3, 14", line: "In the beginning, God made the heavens and the earth.", jesus: "Jesus was with God in the beginning, and everything was made through him. At Christmas, the one who made everything became a little baby." },
+  { id: "adam-eve", name: "Adam and Eve", ref: "Genesis 3:15", to: "Romans 5:19", line: "God made Adam and Eve, the first man and woman. They disobeyed God, but right away God promised a child who would strike the snake's head.", jesus: "Jesus is that promised Savior. He obeyed God where Adam disobeyed, and Mary said yes where Eve said no." },
+  { id: "noah", name: "Noah", ref: "Genesis 6:18-19; 9:13", to: "1 Peter 3:20-21", line: "God told Noah to build an ark and bring two of every animal. After the flood, God put a rainbow in the sky as a sign of his promise.", jesus: "The ark carried Noah's family safely through the water. In Baptism, Jesus carries us safely through the water too." },
+  { id: "abraham", name: "Abraham", ref: "Genesis 12:1-3; 15:5", to: "Matthew 1:1; Galatians 3:16", line: "God called Abraham to a new land and promised him a great family, more than the stars.", jesus: "God promised to bless the whole world through Abraham's family. That blessing is Jesus." },
+  { id: "isaac", name: "Isaac", ref: "Genesis 22:6-8, 13", to: "John 1:29", line: "Isaac carried the wood up the mountain, and Abraham said God would provide. God gave Abraham a ram caught in a bush, and Isaac was safe.", jesus: "Isaac carried the wood up the hill, like Jesus carried the wood of the cross. Jesus is the Lamb that God gives us." },
+  { id: "jacob", name: "Jacob", ref: "Genesis 28:12", to: "John 1:51", line: "Jacob dreamed of a ladder to heaven, with angels going up and down. His twelve sons became the twelve tribes of Israel.", jesus: "Jesus said the angels would go up and down on him, because Jesus joins heaven and earth." },
+  { id: "joseph-egypt", name: "Joseph", ref: "Genesis 37:28; 50:20", line: "Joseph's brothers sold him for silver, but God was with him in Egypt. Joseph saved his family from hunger, and he forgave his brothers.", jesus: "Jesus was betrayed for silver too, and God brought great good out of it. Jesus forgives us and saves us, and he feeds us with himself, the Bread of Life." },
+  // ───── Week 2: From Moses to David ─────
+  { id: "moses", name: "Moses", ref: "Exodus 3:14; 12:13", to: "John 8:58; 1 Corinthians 5:7", line: "God spoke to Moses from a bush that burned but did not burn up. He told Moses his name: I AM.", jesus: "Jesus said: before Abraham came to be, I AM. Jesus is our Passover Lamb, who leads us out of sin and into God's freedom." },
+  { id: "israelites", name: "Manna in the Desert", ref: "Exodus 16:4, 14-15", to: "John 6:31-35, 48-51", line: "God's people were hungry in the desert, so every morning God sent them bread from heaven, called manna.", jesus: "Jesus said: I am the bread of life. He feeds us with himself in the Eucharist. And baby Jesus was born in Bethlehem, which means house of bread." },
+  { id: "joshua", name: "Joshua", ref: "Joshua 1:9; 3:17; 6:20", to: "Matthew 1:21", line: "Joshua led God's people across the Jordan River into the Promised Land. The trumpets blew, the people shouted, and the walls of Jericho fell down.", jesus: "Joshua's name means God saves, and so does the name Jesus. Jesus was baptized in the same Jordan River, and he leads us home to heaven." },
+  { id: "ruth", name: "Ruth", ref: "Ruth 1:16; 4:13-17", to: "Matthew 1:5", line: "Ruth said: your people will be my people, and your God my God.", jesus: "Ruth was King David's great-grandmother, and Jesus was born into her family. Ruth came from another nation, so God's family is open to everyone." },
+  { id: "samuel", name: "Samuel", ref: "1 Samuel 3:10; 16:13", to: "Luke 1:38, 46-55", line: "God called Samuel in the night, and Samuel said: speak, Lord, your servant is listening.", jesus: "Samuel listened to God, and so did Mary. Samuel anointed David as king, and Christ means the Anointed One: Jesus is the King God promised." },
+  { id: "jesse", name: "Jesse", ref: "Isaiah 11:1-2; Ruth 4:22", to: "Romans 15:12", line: "Jesse was a farmer and shepherd in Bethlehem. He was Ruth's grandson and King David's father.", jesus: "God promised that a new shoot would grow from the stump of Jesse. That shoot is Jesus, and that's why this is called the Jesse Tree!" },
+  { id: "young-david", name: "Young David", ref: "1 Samuel 16:11-13; 17:45", to: "Luke 2:4, 11; John 10:11", castDay: 13, line: "God chose David, the youngest son, while he was out with the sheep. Young David, the shepherd boy, trusted God with just a sling and five smooth stones.", jesus: "David was a shepherd from Bethlehem. Jesus was born in Bethlehem, and he is the Good Shepherd." },
+  // ───── Week 3: From King David to Zechariah ─────
+  { id: "king-david", name: "King David", ref: "2 Samuel 7:12-16", to: "Luke 1:32-33", castDay: 14, line: "God promised King David that his family would rule forever. Jesus is from David's family.", jesus: "God promised David a king who would rule forever. Jesus is that King, the Son of David." },
+  { id: "solomon", name: "Solomon", ref: "1 Kings 3:9-12; 8:10-11", to: "Matthew 12:42; John 2:19-21", castDay: 15, line: "King Solomon asked God for a wise heart, not for riches. Wise King Solomon built a beautiful Temple for God.", jesus: "Jesus is even greater than Solomon. Solomon built a house for God. Jesus said his own body is God's Temple, where God lives with us." },
+  { id: "elijah", name: "Elijah", ref: "1 Kings 17:4-6, 14-16; Malachi 3:23", to: "Luke 1:17; Matthew 17:3", note: "Malachi 3:23 is Malachi 4:5 in some Bibles.", castDay: 16, line: "God sent ravens to bring bread to the prophet Elijah. God kept a poor widow's flour and oil from running out.", jesus: "God promised to send Elijah before the Savior came. John the Baptist came in the spirit of Elijah to get people ready for Jesus, and Elijah stood beside Jesus on the mountain." },
+  { id: "isaiah", name: "Isaiah", ref: "Isaiah 6:8; 7:14", to: "Matthew 1:22-23", castDay: 17, line: "An angel touched Isaiah's lips with a burning coal, and Isaiah said: here I am, send me!", jesus: "Isaiah promised a son called Emmanuel, which means God is with us. Jesus is Emmanuel!" },
+  { id: "esther", name: "Esther", ref: "Esther 4:14-16; 5:2-3", to: "Romans 5:8", castDay: 18, line: "Brave Queen Esther saved her people.", jesus: "Esther was brave enough to risk her life to save her people. Jesus gave his life to save all people." },
+  { id: "prophecy", name: "The Prophecy", ref: "Isaiah 9:5-6; Micah 5:1", to: "Matthew 2:5-6", note: "Isaiah 9:6-7 and Micah 5:2 in some Bibles.", line: "Isaiah promised a child called the Prince of Peace, who would sit on David's throne forever. Micah even named the town where he would be born: Bethlehem.", jesus: "The child the prophets promised is Jesus, born in Bethlehem, the light of the world." },
+  { id: "zechariah", name: "Zechariah", ref: "Luke 1:13, 68-79", line: "An angel told Zechariah, at the altar of incense, that he would have a son named John.", jesus: "Zechariah's son John would get everyone ready for Jesus. Zechariah sang that God was sending a Savior from King David's family." },
+  // ───── Week 4: From the Annunciation to the Nativity ─────
+  { id: "gabriel", name: "Gabriel", ref: "Luke 1:26-33", line: "The angel Gabriel brought Mary the good news.", jesus: "Gabriel told Mary that she would be the mother of Jesus, the Son of God, who would sit on King David's throne forever." },
+  { id: "mary", name: "The Virgin Mary", ref: "Luke 1:38", line: "Mary said yes to God: may it be done to me according to your word.", jesus: "Because Mary said yes, Jesus came into the world. Eve said no to God, but Mary said yes." },
+  { id: "elizabeth", name: "The Visitation", ref: "Luke 1:39-45", to: "2 Samuel 6:9-11", line: "Mary went to visit her cousin Elizabeth, and baby John leaped for joy.", jesus: "Baby John leaped for joy because Jesus was near, still hidden inside Mary. Mary is like the Ark of the Covenant, because she carried God himself." },
+  { id: "john-baptist", name: "John the Baptist", ref: "John 1:29; Luke 3:16", to: "Isaiah 40:3", line: "John, the son of Zechariah and Elizabeth, grew up in the wilderness. He told everyone to get ready for the Lord.", jesus: "John pointed to Jesus and said: Behold, the Lamb of God, who takes away the sin of the world!" },
+  { id: "joseph", name: "Saint Joseph", ref: "Matthew 1:20-21", line: "An angel told Joseph in a dream: do not be afraid to take Mary as your wife.", jesus: "Joseph cared for Mary and Jesus, and he gave the baby his name, Jesus, which means God saves. Like Joseph long ago, he was a dreamer who kept God's family safe in Egypt." },
+  { id: "magi", name: "The Magi", ref: "Matthew 2:1-2, 10-11", to: "Numbers 24:17", line: "Wise men followed a star and brought gifts to the newborn King.", jesus: "The wise men came from far away to worship Jesus, the King of all people. God's promise of a star from Jacob, and a blessing for every nation, came true." },
+  { id: "nativity", name: "The Nativity", ref: "Luke 2:7, 10-11", to: "John 1:14", line: "Jesus is born in Bethlehem and laid in a manger. An angel tells the shepherds: a Savior has been born for you!", jesus: "This is where the whole story was going: Jesus, the Savior God promised, is born! The Word who made the world became a baby." },
 ];
 export const ORNAMENT_IDS = ORNAMENTS.map((o) => o.id);
 
