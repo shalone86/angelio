@@ -19,7 +19,7 @@
       marks: {
         ...base.marks,
         door: { pos: [-3.14, 0, -1.5], face: Math.PI / 2 },          // on the left wall, facing into the room
-        "door-front": { pos: [-2.72, 0, -2.15], face: -1.15 },       // where the dad stands to chalk it, beside the door
+        "door-front": { pos: [-2.4, 0, -2.1], face: -1.15 },       // where the dad stands to chalk it, beside the door
         "door-kid": { pos: [-2.0, 0, 0.05], face: -2.52 },         // where the child watches from
       },
       shots: {
