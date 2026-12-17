@@ -37,8 +37,7 @@ for his OK; the Latin `priest-poses` isn't drawn yet.
   from him.
 - No PRs unless he asks. Commit and push to `wip/season-3d` often, with `WIP:` messages.
 - **Never ask him to paste the Studio admin key** (`ANGELIO_ADMIN_KEY`). He types it into `workshop/.env` himself.
-- **Characters are his.** Never invent one. Variations are built only from his originals, by `docs/character-rules.md`.
-  Each goes on his Drawings checklist with a .vox and is shown to him beside the original before any use.
+- **Characters (his rule, Dec 17):** AI may make characters and props; each new one goes on his Drawings checklist with a .vox for his review. Search `docs/characters-and-props.md` first. Variations of his follow `docs/character-rules.md`.
 - **Props, buildings and animals may be code-made,** but each goes on his Drawings checklist (art-content.js) with a
   downloadable .vox. His upload with the same slug wins.
 - **Quotes are exact.** `npm run check` must pass.
