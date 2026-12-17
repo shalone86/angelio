@@ -13,10 +13,13 @@ body.town-page .watch-clouds { display: none; }
 .back-btn[hidden], .look-btn[hidden] { display: none; }
 .look-hint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 6; margin: 0; padding: 8px 14px; border-radius: 999px; background: rgba(20, 16, 40, .62); color: #fff; font: 700 13px var(--font-body); white-space: nowrap; pointer-events: none; transition: opacity 1s; }
 .look-hint[hidden] { display: none; }
-.turn-btns { position: fixed; top: 12px; right: 12px; z-index: 6; display: flex; gap: 8px; }
-.turn-btns[hidden] { display: none; }
-.turn-btns button { width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255,255,255,.88); color: #2b2340; font: 800 24px var(--font-body); box-shadow: 0 3px 0 rgba(0,0,0,.2); cursor: pointer; }
 .look-hint.fade { opacity: 0; }
+/* the arrow pad: faint, only while you're turning the town, gone 2 s after the last touch */
+.dpad { position: fixed; right: 14px; bottom: 60px; z-index: 6; width: 150px; height: 150px; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); opacity: 0; pointer-events: none; transition: opacity .5s; }
+.dpad.show { opacity: 1; pointer-events: auto; }
+.dpad button { border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.16); color: rgba(255,255,255,.85); font: 800 18px var(--font-body); border-radius: 14px; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; }
+.dpad button:active, .dpad button.held { background: rgba(255,255,255,.34); }
+.dpad .u { grid-area: 1 / 2; } .dpad .l { grid-area: 2 / 1; } .dpad .r { grid-area: 2 / 3; } .dpad .d { grid-area: 3 / 2; }
 /* the little player */
 .mini { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 5; width: min(520px, calc(100% - 16px)); display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 22px; background: color-mix(in srgb, var(--surface) 90%, transparent); backdrop-filter: blur(8px); box-shadow: 0 8px 22px rgba(0,0,0,.25); }
 .mini .art { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; font-size: 20px; background: var(--surface-2); flex: none; }

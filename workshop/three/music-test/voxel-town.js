@@ -360,8 +360,8 @@
   const bubbleLayer = $("bubbles"), bubbles = [];
   function say(obj, text, secs = 2.2, y = 11, must = false) {
     if (!obj || !bubbleLayer || !text) return;
-    if (!must && Math.random() < 0.5) return; // his ask (Dec 17): half as many bubbles
-    if (!must && bubbles.filter((b) => b.obj).length >= 10) return;
+    if (!must && Math.random() < 0.75) return; // his ask (Dec 17), twice: a quarter of the bubbles there were
+    if (!must && bubbles.filter((b) => b.obj).length >= 5) return;
     let b = bubbles.find((x) => x.obj === obj) || bubbles.find((x) => !x.obj);
     if (!b) { if (bubbles.length >= 24) b = bubbles.reduce((p, q) => (p.until < q.until ? p : q)); else { const el = document.createElement("div"); el.className = "bubble out"; bubbleLayer.appendChild(el); b = { el }; bubbles.push(b); } }
     b.obj = obj; b.y = y; b.until = performance.now() / 1000 + secs; b.el.textContent = text; b.el.className = "bubble";
@@ -508,6 +508,23 @@
       for (const ch of o.children) walk(ch);
     })(scene);
     for (const o of OB) for (let x = -o.r; x <= o.r; x += 0.5) for (let z = -o.r; z <= o.r; z += 0.5) if (x * x + z * z <= o.r * o.r) mark(o.x + x, o.z + z);
+    makeField();
+    // the doors: the first open spot in front of each house and the church
+    for (const H of houses) { H.door = null; let best = null, bf = 0; for (const turn of [0, 0.5, -0.5, 1]) { for (let d = 6; d < 30 && !H.door; d += 0.5) { const t = H.ry + turn * Math.PI, x = H.x + Math.sin(t) * d, z = H.z + Math.cos(t) * d, f = fieldAt(x, z); if (f >= 4.2) H.door = { x, z }; else if (f > bf) { bf = f; best = { x, z }; } } if (H.door) break; } H.shut = !H.door && bf < 3.6; H.door ||= best || { x: H.x + Math.sin(H.ry) * 13, z: H.z + Math.cos(H.ry) * 13 }; } // front first; a side if the front is blocked; else the roomiest spot
+    for (let z = CHURCH_DOOR0.z; z < CHURCH_DOOR0.z + 30; z += 0.5) if (fieldAt(0, z) >= 4.2) { CHURCH_DOOR.z = z; break; }
+    if (!solidReady) { // the ones who stand at a job start just outside their prop
+      solidReady = true;
+      for (const a of actors) if (WORKERS.includes(a.role)) pushOut(a);
+      // a house with no room in front of its door stands empty; whoever lived there moves out of town (the outskirts have room)
+      let k = 0; const open = houses.filter((h) => !h.shut && h.i >= 8);
+      for (const a of actors) if (a.role === "resident" && houses[a.home].shut) { const h = open[k++ % open.length]; a.home = h.i; a.x = h.door.x; a.z = h.door.z; }
+    }
+    // ...and then they stand there all day, so walkers go round them like a prop, not bump into them
+    for (const a of actors) if (WORKERS.includes(a.role)) { const r = a.r * 0.7; for (let x = -r; x <= r; x += 0.5) for (let z = -r; z <= r; z += 0.5) if (x * x + z * z <= r * r) mark(a.x + x, a.z + z); }
+    makeField();
+  }
+  const WORKERS = ["baker", "seller", "gardener", "ringer", "feeder", "greeter", "builder"];
+  function makeField() {
     // distance to the nearest prop (two passes), then which cells each size can walk on
     for (let c = 0; c < NC; c++) FIELD[c] = SOLID[c] ? 0 : 1e6;
     const D2 = Math.SQRT2;
@@ -529,13 +546,6 @@
     }
     // the pier is narrow: anyone may walk along its middle
     for (let x = SHORE - 2; x <= PIER_END; x += 0.5) { const c = cellOf(x, 0); if (c >= 0 && SOLID[c] === 0) WALK[c] = 2; }
-    // the doors: the first open spot in front of each house and the church
-    for (const H of houses) { for (let d = 6; d < 30; d += 0.5) { const x = H.x + Math.sin(H.ry) * d, z = H.z + Math.cos(H.ry) * d; if (fieldAt(x, z) >= 4.2) { H.door = { x, z }; break; } } }
-    for (let z = CHURCH_DOOR0.z; z < CHURCH_DOOR0.z + 30; z += 0.5) if (fieldAt(0, z) >= 4.2) { CHURCH_DOOR.z = z; break; }
-    if (!solidReady) { // the ones who stand at a job start just outside their prop
-      solidReady = true;
-      for (const a of actors) if (["baker", "seller", "gardener", "ringer", "feeder", "greeter", "builder"].includes(a.role)) pushOut(a);
-    }
   }
   function fieldAt(x, z) {
     const fx = x - GX0 - 0.5, fz = z - GZ0 - 0.5, i = Math.floor(fx), j = Math.floor(fz);
@@ -560,9 +570,11 @@
     return null;
   }
   /** Can something of this level walk straight from one spot to another? */
+  // Walkers just passing by go round the square, not through it (his ask, Dec 17: the square was too crowded).
+  let avoidSq = false;
   function clearLine(ax, az, bx, bz, lvl) {
-    const n = Math.ceil(Math.hypot(bx - ax, bz - az) / 0.5);
-    for (let k = 1; k <= n; k++) if (!walkable(ax + (bx - ax) * k / n, az + (bz - az) * k / n, lvl)) return false;
+    const n = Math.ceil(Math.hypot(bx - ax, bz - az) / 0.5), keepOut = avoidSq && !inSquare(ax, az);
+    for (let k = 1; k <= n; k++) { const x = ax + (bx - ax) * k / n, z = az + (bz - az) * k / n; if (!walkable(x, z, lvl) || (keepOut && inSquare(x, z))) return false; }
     return true;
   }
   // A* on the grid (8 ways, no cutting corners), then the path pulled tight into a few turns
@@ -591,7 +603,7 @@
         const i = ci + di, j = cj + dj; if (i < 0 || j < 0 || i >= GW || j >= GH) continue;
         const nc = j * GW + i; if (WALK[nc] < lvl || ADONE[nc] === aRun) continue;
         if (di && dj && (WALK[cj * GW + i] < lvl || WALK[j * GW + ci] < lvl)) continue;
-        const g = AG[c] + (di && dj ? Math.SQRT2 : 1);
+        const g = AG[c] + (di && dj ? Math.SQRT2 : 1) * (avoidSq && inSquare(cellX(nc), cellZ(nc)) ? 4 : 1);
         if (ASEEN[nc] === aRun && AG[nc] <= g) continue;
         ASEEN[nc] = aRun; AG[nc] = g; AFROM[nc] = c; push(nc, g + hOf(nc));
       }
@@ -632,7 +644,11 @@
   const meet = (a, b) => (a.r ?? 2) + (b.r ?? 2) + 1.2; // how close two can stand to talk or hand something over
   let planBudget = 8;
   /** Walk toward (tx, tz), round props and people. Returns true while still on the way. */
-  function walkTo(a, tx, tz, dt, speed = a.speed, near = 0.6) {
+  function walkTo(a, tx, tz, dt, speed, near) {
+    avoidSq = !!a.role && !a.gather && !inSquare(tx, tz); // people only; animals keep their own patches
+    try { return walkOn(a, tx, tz, dt, speed, near); } finally { avoidSq = false; }
+  }
+  function walkOn(a, tx, tz, dt, speed = a.speed, near = 0.6) {
     const lvl = a.lvl || 1;
     if (solidReady && !walkable(tx, tz, lvl)) { const f = nearestFree(tx, tz, lvl); if (f) { tx = f.x; tz = f.z; } } // a spot inside a prop means "next to it"
     const left = Math.hypot(tx - a.x, tz - a.z);
@@ -709,6 +725,24 @@
   ];
   const HELLO = ["👋", "😊", "🙂", "☀️", "🎵", "😄", "👍"], THANKS = ["🙏", "❤️", "😊", "Thank you!"], CHAT = ["😄", "☀️", "🎵", "🐟", "🌸", "😂", "👍", "⛪", "🍞", "🐶", "🙏", "🤗"];
   const GIFT = { bread: "🍞", bouquet: "💐", basket: "🧺" };
+  // The square has room for a few walkers at once (plus the people who work there). His ask (Dec 17): it was too
+  // crowded, people kept bumping; the outskirts stay as they are. A walker whose next errand is in a full square picks
+  // another one.
+  const SQUARE = { x0: -40, x1: 40, z0: -32, z1: 30 }, SQUARE_ROOM = 2;
+  const inSquare = (x, z) => x > SQUARE.x0 && x < SQUARE.x1 && z > SQUARE.z0 && z < SQUARE.z1;
+  const aimOf = (t) => !t ? null : t.do === "go" || t.do === "buy" ? t : t.do === "give" ? t.to : t.do === "chat" ? t.with : t.do === "sit" ? t.seat : null;
+  function squareFull(me) {
+    let n = 0;
+    for (const b of actors) {
+      if (b === me || b.pinned || b.hidden || b.role === "musician" || b.inBoat) continue;
+      const t = aimOf(b.task); if (inSquare(b.x, b.z) || (t && inSquare(t.x, t.z))) n++;
+    }
+    return n >= SQUARE_ROOM;
+  }
+  function roomy(a, choose) {
+    for (let i = 0; i < 6; i++) { const t = choose(), p = aimOf(t); if (!p || !inSquare(p.x, p.z) || !squareFull(a)) return t; }
+    const p = pick(POIS.slice(1))(); return { do: "go", x: p.x, z: p.z, then: { do: "wait", t: rnd(2, 6), pose: "stand" } };
+  }
   function nextResidentTask(a, calm) {
     const r = Math.random(), home = houses[a.home];
     if (a.item) return { do: "inside", house: a.home, t: rnd(12, 26) };
@@ -813,8 +847,10 @@
 
   // ── who lives here and what they do ──
   let homeN = 0;
-  const resident = (key, o = {}) => { const h = houses[homeN++ % houses.length]; return person(key, "resident", { x: h.door.x, z: h.door.z, home: h.i, ...o }); };
-  ["man", "woman", "grandpa", "womanHat", "oldMan", "beardP", "womanVeil", "man", "girl", "child", "grandmaVeil", "woman", "oldWoman", "beard", "womanHat", "child", "girl", "man"].forEach((k) => resident(k));
+  // Half the houses round the square stand empty (his ask, Dec 17: the square was too crowded); the outskirts keep everyone.
+  const HOMES = houses.filter((h, i) => i >= 8 || i % 2 === 0);
+  const resident = (key, o = {}) => { const h = HOMES[homeN++ % HOMES.length]; return person(key, "resident", { x: h.door.x, z: h.door.z, home: h.i, ...o }); };
+  ["man", "grandpa", "oldMan", "womanVeil", "girl", "child", "grandmaVeil", "woman", "oldWoman", "beard", "womanHat", "child", "girl", "man"].forEach((k) => resident(k));
   // workers
   const baker = person("hosp", "baker", { x: BAKERY.x - Math.sin(bakeryRy) * 4, z: BAKERY.z - Math.cos(bakeryRy) * 4, pinned: true });
   hold(baker, "bread");
@@ -832,8 +868,8 @@
   person("keeper", "stroll", { x: -12, z: -36 });
   person("usherOld", "greeter", { x: CHURCH_DOOR.x - 6, z: CHURCH_DOOR.z + 1, pinned: true });
   const monks = [person("monkP", "monk", { x: -86, z: -6 }), person("monkBrown", "monk", { x: -78, z: 8 }), person("monkOrth", "monk", { x: -92, z: 4 })];
-  const nun = person("nunP", "nun", { x: -20, z: -30 });
-  const line = [person("child", "follower", { lead: nun, gap: 7.5, x: -20, z: -27 }), person("girl", "follower", { x: -20, z: -24, gap: 6.5 }), person("child", "follower", { x: -20, z: -21, gap: 6.5 })];
+  const nun = person("nunP", "nun", { x: 70, z: -14, stop: 3 }); // starts on her round, east of the square
+  const line = [person("child", "follower", { lead: nun, gap: 7.5, x: 77, z: -14 }), person("girl", "follower", { x: 84, z: -14, gap: 6.5 }), person("child", "follower", { x: 91, z: -14, gap: 6.5 })];
   line[1].lead = line[0]; line[2].lead = line[1];
   const tag = [person("child", "tag", { x: -10, z: 44 }), person("girl", "tag", { x: 8, z: 50 }), person("child", "tag", { x: 0, z: 56 })];
   let itKid = tag[0];
@@ -933,7 +969,7 @@
     }
     a.gather = false;
     if (r === "resident" || r === "mailbox") {
-      if (!a.task || a.task.done) { a.busy = false; a.task = a.todo.shift() || nextResidentTask(a, M.calm); }
+      if (!a.task || a.task.done) { a.busy = false; a.task = a.todo.shift() || roomy(a, () => nextResidentTask(a, M.calm)); }
       const o = run(a, a.task, dt, now, M); if (a.task.done && a.task.then) a.todo.unshift(a.task.then);
       return { pose: o.pose || "stand", moving: !!o.moving, y: o.y || 0 };
     }
@@ -954,10 +990,10 @@
     if (r === "priest") { // church → square → bless someone → back → inside the church a while
       if (!a.task || a.task.done) {
         const st = a.state = ((a.state ?? -1) + 1) % 4;
-        if (st === 0) a.task = { do: "go", x: rnd(-14, 14), z: rnd(16, 26) };
-        else if (st === 1) { const w = actors.filter((b) => b.role === "resident" && !b.hidden && !b.busy && dist(a, b) < 60)[0]; a.task = w ? { do: "bless", w } : { do: "wait", t: 3, pose: "wave" }; }
+        if (st === 0) a.task = { do: "go", x: pick([-1, 1]) * rnd(8, 16), z: rnd(-44, -38) }; // the church steps, not the square (his ask: fewer people there)
+        else if (st === 1) { const w = actors.filter((b) => b.role === "resident" && !b.hidden && !b.busy && !inSquare(b.x, b.z) && dist(a, b) < 60)[0]; a.task = w ? { do: "bless", w } : { do: "wait", t: 3, pose: "wave" }; }
         else if (st === 2) a.task = { do: "go", x: CHURCH_DOOR.x, z: CHURCH_DOOR.z };
-        else a.task = { do: "wait", t: 14, pose: "stand", hide: true };
+        else a.task = { do: "wait", t: rnd(26, 40), pose: "stand", hide: true };
       }
       if (a.task.do === "bless") {
         const w = a.task.w; a.task.age = (a.task.age || 0) + dt;
@@ -973,7 +1009,7 @@
     }
     if (r === "greeter") { a.face = 0; const near = actors.some((b) => !b.hidden && b !== a && dist(a, b) < 9); if (near && Math.random() < dt * 0.3) say(a.h, pick(["👋", "Welcome!", "🙂"])); return { pose: "stand" }; }
     if (r === "rpriest" || r === "stroll" || r === "mail" || r === "nun" || r === "monk" || r === "shepherd") {
-      if (!a.task || a.task.done) a.task = a.todo.shift() || plan(a);
+      if (!a.task || a.task.done) a.task = a.todo.shift() || (r === "stroll" || r === "rpriest" || r === "nun" ? roomy(a, () => plan(a)) : plan(a));
       if (a.task.do === "knock") return knock(a, a.task, dt);
       if (a.task.do === "tend") { a.task.left ??= a.task.t; a.task.left -= dt; if (a.task.left <= 0) a.task.done = true; a.face = angTo(a.x, a.z, a.task.x, a.task.z); return { pose: "kneel", lean: posed(a.key) ? 0 : 0.2 + Math.sin(M.b * Math.PI) * 0.08 }; }
       const o = run(a, a.task, dt, now, M); if (a.task.done && a.task.then) a.todo.unshift(a.task.then);
@@ -983,7 +1019,7 @@
       const L = a.lead; if (!L) return {};
       if (L.hidden) { a.hidden = true; a.x = L.x; a.z = L.z; return {}; }
       a.hidden = false;
-      const back = { x: L.x - Math.sin(L.ry) * a.gap, z: L.z - Math.cos(L.ry) * a.gap };
+      const back = { x: L.x - Math.sin(L.ry) * Math.max(a.gap, meet(a, L)), z: L.z - Math.cos(L.ry) * Math.max(a.gap, meet(a, L)) };
       if (dist(a, back) > 0.9) moving = walkTo(a, back.x, back.z, dt, Math.max(a.speed, L.speed) * (dist(a, back) > 6 ? 1.4 : 1));
       if (!moving) a.face = L.ry;
       return { pose: L === nun && !moving && Math.random() < dt * 0.2 ? "wave" : "stand", moving, y: a.kid && moving && M.down && M.frac < 0.4 ? 1.2 * Math.sin(Math.PI * M.frac / 0.4) : 0 };
@@ -1019,17 +1055,17 @@
       if (Math.random() < 0.3) return { do: "go", x: SHORE + rnd(20, 50), z: 0, then: { do: "wait", t: 5, pose: "wave", face: { x: 200, z: 0 } } };
       const w = actors.filter((b) => isFree(b) && dist(a, b) < 80)[0];
       if (w && Math.random() < 0.6) return { do: "chat", with: w };
-      const p = pick(POIS)(); return { do: "go", x: p.x, z: p.z };
+      const p = pick(POIS.slice(1))(); return { do: "go", x: p.x, z: p.z }; // the square has enough walkers
     }
     if (r === "stroll") { // the mayor, the clown and the groundskeeper walk about and say hello
       const w = actors.filter((b) => isFree(b) && dist(a, b) < 60)[0];
       if (w && Math.random() < 0.45) return { do: "chat", with: w };
       if (a.park) return { do: "go", x: rnd(PARK.x0, PARK.x1), z: rnd(PARK.z0, PARK.z1), then: { do: "wait", t: rnd(2, 5), pose: "wave" } };
-      const p = pick(POIS)(); return { do: "go", x: p.x, z: p.z, then: { do: "wait", t: rnd(2, 6), pose: "stand" } };
+      const p = pick(POIS.slice(1))(); return { do: "go", x: p.x, z: p.z, then: { do: "wait", t: rnd(2, 6), pose: "stand" } };
     }
-    if (r === "mail") { a.round = ((a.round ?? -1) + 1) % houses.length; return { do: "knock", house: houses[(a.round * 7) % houses.length] }; }
+    if (r === "mail") { const open = houses.filter((h) => !h.shut); a.round = ((a.round ?? -1) + 1) % open.length; return { do: "knock", house: open[(a.round * 7) % open.length] }; }
     if (r === "nun") { // a walk round town with the kids, stopping to teach
-      const STOPS = [[0, 26], [0, 48], [40, 6], [96, -10], [70, -14], [-40, 8], [-66, -4], [0, -40]];
+      const STOPS = [[0, 48], [52, 20], [96, -10], [70, -14], [52, 20], [0, 48], [-60, 20], [-66, -4], [-60, 20]]; // out and back along the east and west sides: never across the square
       a.stop = ((a.stop ?? -1) + 1) % STOPS.length; const [x, z] = STOPS[a.stop];
       return { do: "go", x, z, then: { do: "wait", t: 5, pose: "stand", say: true } };
     }
@@ -1077,7 +1113,7 @@
       if (!moving && (b === "graze" || b === "peck")) peck = b === "peck" ? (Math.sin(now * 9 + n.step) > 0.3 ? 0.45 : 0) : 0.28 + Math.sin(now * 1.3 + n.step) * 0.05;
       if (b === "hop" && moving) hop = 1.6 * Math.abs(Math.sin(n.step * 1.2));
     } else if (b === "follow") {
-      const L = n.lead; if (L) { const back = { x: L.x - Math.sin(L.ry ?? L.face) * n.gap, z: L.z - Math.cos(L.ry ?? L.face) * n.gap }; if (Math.hypot(back.x - n.x, back.z - n.z) > 1) moving = go(back.x, back.z, sp * (Math.hypot(back.x - n.x, back.z - n.z) > 6 ? 1.5 : 1)); if (!moving && L.x !== undefined) n.face = angTo(n.x, n.z, L.x, L.z); n.hidden = !!L.hidden; }
+      const L = n.lead; if (L) { const back = { x: L.x - Math.sin(L.ry ?? L.face) * Math.max(n.gap, meet(n, L)), z: L.z - Math.cos(L.ry ?? L.face) * Math.max(n.gap, meet(n, L)) }; if (Math.hypot(back.x - n.x, back.z - n.z) > 1) moving = go(back.x, back.z, sp * (Math.hypot(back.x - n.x, back.z - n.z) > 6 ? 1.5 : 1)); if (!moving && L.x !== undefined) n.face = angTo(n.x, n.z, L.x, L.z); n.hidden = !!L.hidden; }
     } else if (b === "fetch") {
       const f = fetcher.fetch;
       if (f && f.st === 2) { moving = go(ball.position.x, ball.position.z, sp); if (!moving) { f.st = 3; say(n.holder, "🐶"); } }
@@ -1285,6 +1321,7 @@
     // Look around: wherever the drag, pinch and taps put it.
     const w = canvas.clientWidth, h = canvas.clientHeight, aspect = w / Math.max(1, h), far = aspect < 1 ? 1.45 : 1;
     if (look) {
+      padStep(dt);
       if (orbit.goal) orbit.t.lerp(orbit.goal, Math.min(1, dt * 2.5));
       const sp = orbit.spin * Math.min(1, dt * 6); orbit.yaw += sp; orbit.spin -= sp;
       camNow.t.copy(orbit.t); camNow.d = orbit.d; camNow.yaw = orbit.yaw; camNow.pitch = orbit.pitch;
@@ -1316,10 +1353,11 @@
 
   // ── touch: tap a person or animal to say hi; drag to look around (turn), pinch or scroll to zoom, tap the ground to go there ──
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-  // One finger (or the mouse) drags the town to move about; two fingers pinch to zoom, twist to turn and slide up or
-  // down to tilt. With a mouse: right-drag (or Shift-drag) turns, the wheel zooms. The ⟲ ⟳ buttons turn too.
+  // One finger (or the mouse) turns round the town (his pick, Dec 17: "finger to orbit was most natural"); two fingers
+  // pinch to zoom, twist to turn and slide to move. Mouse: right-drag (or Shift-drag) moves, the wheel zooms. While you
+  // turn, a faint arrow pad shows (hold an arrow to move); it fades 2 s after the last touch.
   const ptrs = new Map(); let dragged = false, two = null, turnDrag = false;
-  const twoOf = () => { const [p, q] = [...ptrs.values()]; return { d: Math.hypot(p.x - q.x, p.y - q.y), a: Math.atan2(q.y - p.y, q.x - p.x), my: (p.y + q.y) / 2 }; };
+  const twoOf = () => { const [p, q] = [...ptrs.values()]; return { d: Math.hypot(p.x - q.x, p.y - q.y), a: Math.atan2(q.y - p.y, q.x - p.x), mx: (p.x + q.x) / 2, my: (p.y + q.y) / 2 }; };
   function pan(dx, dy) {
     const k = orbit.d * 0.0021, fx = -Math.sin(orbit.yaw), fz = -Math.cos(orbit.yaw), rx = Math.cos(orbit.yaw), rz = -Math.sin(orbit.yaw);
     orbit.goal = null;
@@ -1340,23 +1378,38 @@
       const t = twoOf();
       orbit.d = clamp(two.d0 * two.d / Math.max(20, t.d), 25, 420);
       let da = t.a - two.a; da = Math.atan2(Math.sin(da), Math.cos(da)); orbit.yaw -= da; two.a = t.a;
-      orbit.pitch = clamp(orbit.pitch + (t.my - two.my) * 0.004, 0.08, 1.35); two.my = t.my;
-      return;
+      const mx = (t.mx - two.mx) || 0; pan(mx, t.my - two.my); two.mx = t.mx; two.my = t.my;
+      padPoke(); return;
     }
     if (Math.hypot(p.x - p.x0, p.y - p.y0) > 8) { if (!dragged && !look) setLook(true); dragged = true; }
     if (!dragged) return;
-    if (turnDrag) { orbit.yaw -= dx * 0.006; orbit.pitch = clamp(orbit.pitch + dy * 0.004, 0.08, 1.35); }
-    else pan(dx, dy);
+    if (turnDrag) pan(dx, dy);
+    else { orbit.yaw -= dx * 0.006; orbit.pitch = clamp(orbit.pitch + dy * 0.004, 0.08, 1.35); }
+    padPoke();
   });
   const up = (e) => { if (ptrs.has(e.pointerId) && !dragged && ptrs.size === 1) tapAt(e); ptrs.delete(e.pointerId); if (ptrs.size < 2) two = null; if (ptrs.size === 1) { const [q] = ptrs.values(); q.x0 = q.x; q.y0 = q.y; } };
   canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) two = null; });
-  canvas.addEventListener("wheel", (e) => { if (!look) setLook(true); orbit.d = clamp(orbit.d * (1 + Math.sign(e.deltaY) * 0.1), 25, 420); e.preventDefault?.(); }, { passive: false });
-  $("turnL").onclick = () => (orbit.spin += 0.55);
-  $("turnR").onclick = () => (orbit.spin -= 0.55);
+  canvas.addEventListener("wheel", (e) => { if (!look) setLook(true); padPoke(); orbit.d = clamp(orbit.d * (1 + Math.sign(e.deltaY) * 0.1), 25, 420); e.preventDefault?.(); }, { passive: false });
+  // the arrow pad
+  const dpad = $("dpad"), held = { x: 0, z: 0, el: null }; let padTimer = 0;
+  function padPoke() {
+    if (!look) return;
+    dpad.classList.add("show"); clearTimeout(padTimer);
+    padTimer = setTimeout(() => { if (!held.el) dpad.classList.remove("show"); }, 2000);
+  }
+  function padHide() { clearTimeout(padTimer); dpad.classList.remove("show"); padLet(); }
+  function padLet() { if (held.el) held.el.classList.remove("held"); held.el = null; held.x = held.z = 0; }
+  for (const b of dpad.querySelectorAll ? dpad.querySelectorAll("button") : []) {
+    b.addEventListener("pointerdown", (e) => { e.preventDefault?.(); const [x, z] = b.dataset.d.split(",").map(Number); padLet(); held.x = x; held.z = z; held.el = b; b.classList.add("held"); b.setPointerCapture?.(e.pointerId); padPoke(); });
+    for (const t of ["pointerup", "pointercancel", "lostpointercapture"]) b.addEventListener(t, () => { padLet(); padPoke(); });
+    b.addEventListener("contextmenu", (e) => e.preventDefault());
+  }
+  /** Moves while an arrow is held, faster when zoomed out. */
+  function padStep(dt) { if (held.el) pan(-held.x * 110 * dt, held.z * 110 * dt); }
   let hintTimer = 0;
   function setLook(on) {
     look = on; document.body.classList.toggle("look", on);
-    $("back").hidden = !on; $("look").hidden = on; $("turns").hidden = !on; $("sheet").hidden = true;
+    $("back").hidden = !on; $("look").hidden = on; $("sheet").hidden = true; if (!on) padHide();
     if (on) {
       orbit.t.copy(camNow.t); orbit.d = camNow.d; orbit.yaw = camNow.yaw; orbit.pitch = camNow.pitch; orbit.goal = null;
       const hint = $("hint"); hint.hidden = false; hint.classList.remove("fade"); clearTimeout(hintTimer); hintTimer = setTimeout(() => hint.classList.add("fade"), 3500);
@@ -1485,7 +1538,7 @@
     return "easter";
   }
   const autoSeason = seasonToday();
-  $("notes").innerHTML = "<ul><li>Tap a person or an animal to say hi. Drag (or 🔄 Look around) to move about the town; two fingers pinch to zoom and twist to turn (or ⟲ ⟳); tap the ground to go there. Mouse: right-drag turns, the wheel zooms.</li><li>Songs go Main Theme, then two solos in random order (never the same one twice in a row), then the theme.</li><li>Everyone gets their own hair, skin, eye and clothes colors (his marker colors, as in the arcade games).</li><li>Yours: the people and your character variations (hats, veils, the mayor, the pizza and repair people, the groundskeeper, the clown, the usher, the gardener, the bell ringer, monks and nuns, the saints), the Bell Tower house, tower and bell, the Diorama's props and animals, the garden birds and squirrels.</li><li>New, made in code (would go on the Drawings checklist): " + Object.values(D.newPieces).join(", ") + ".</li><li>All Saints: your saints (George, Francis, Peter, Lucy, Nicholas, Thérèse, Patrick, Olga) by the church; St. Cecilia plays the solos.</li></ul>";
+  $("notes").innerHTML = "<ul><li>Tap a person or an animal to say hi. Drag (or 🔄 Look around) to turn round the town; pinch to zoom, two fingers slide to move; while you turn, a faint arrow pad shows (hold an arrow to move) and fades 2 seconds after your last touch. Tap the ground to go there. Mouse: right-drag moves, the wheel zooms.</li><li>Songs go Main Theme, then two solos in random order (never the same one twice in a row), then the theme.</li><li>Everyone gets their own hair, skin, eye and clothes colors (his marker colors, as in the arcade games).</li><li>Yours: the people and your character variations (hats, veils, the mayor, the pizza and repair people, the groundskeeper, the clown, the usher, the gardener, the bell ringer, monks and nuns, the saints), the Bell Tower house, tower and bell, the Diorama's props and animals, the garden birds and squirrels.</li><li>New, made in code (would go on the Drawings checklist): " + Object.values(D.newPieces).join(", ") + ".</li><li>All Saints: your saints (George, Francis, Peter, Lucy, Nicholas, Thérèse, Patrick, Olga) by the church; St. Cecilia plays the solos.</li></ul>";
   setSeason(autoSeason);
   paintBar();
   resize();

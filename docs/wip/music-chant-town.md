@@ -2,8 +2,15 @@
 
 **Branch:** `claude/project-thread-nsjgfk` (branched off `wip/season-3d`). Not on main. Merging deploys every app: ask him first.
 
-**Status (Dec 17, 23:xx):** acoustic pack merged and live. Games play every tone in Chip Bell (kit/game-music.js, volume 0.15), on this branch, not merged (waiting on his yes). Music Town round 3: collisions rebuilt on the real voxels (see "Town collisions"). Checked in Node against each body's real voxels: about 3 brief touches and no prop clipping in 2 minutes.
-**Next step:** his list from 22:27: games music 10% lower (0.135) and a 🎵 menu (off / next song); half the town emoji again; one-finger orbit back, with a faint d-pad that shows while turning and fades 2 s after the last touch.
+**Status (Dec 17, 23:00):** acoustic pack merged and live. Games: every tone in Chip Bell (kit/game-music.js, volume 0.135, 🎵 menu with the song, Next song, Music off), on this branch, not merged (waiting on his yes). Music Town round 4: the square about half as busy (16 people to about 9 per look, touching pairs 10 to about 3; outskirts the same), emoji halved again, one finger orbits, faint d-pad while orbiting (fades 2 s after the last touch).
+**Next step:** whatever he asks after trying the preview.
+
+Town square (round 4):
+- `SQUARE` box and `SQUARE_ROOM = 2`: `roomy()` re-picks a resident's, stroller's or nun's next task when 2 others are already in or headed to the square.
+- `walkTo` sets `avoidSq` for people heading outside the square: A* costs 4x in square cells, so they go round.
+- Half the houses round the square stand empty (`HOMES`); a house with no room at its door (`H.shut`, house 4) is empty too, and the mail skips it.
+- Priest blesses from the church steps, not the square. The nun's walk goes out and back along the east and west sides.
+- Pinned workers are stamped into SOLID after their first pushOut, so walkers path round them.
 
 Town collisions (round 3, voxel-town.js "walking" section):
 - `buildSolid()` (end of setSeason) rasterizes every static mesh at body height (y 0.6 to 7.5) into a 1-unit grid, then a distance field. Meshes with `userData.noBlock` (sea, pier deck, ball, lanterns, sky…) don't block.

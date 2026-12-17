@@ -235,8 +235,8 @@ const html = `<!doctype html>
 <span class="sec-pill" id="sec"></span>
 <button class="look-btn" id="look" aria-label="Look around the town">🔄 Look around</button>
 <button class="back-btn" id="back" aria-label="Back to the player" hidden>✕ Back</button>
-<div class="turn-btns" id="turns" hidden><button id="turnL" aria-label="Turn left">⟲</button><button id="turnR" aria-label="Turn right">⟳</button></div>
-<p class="look-hint" id="hint" hidden>Drag to move · two fingers to turn and zoom · tap someone to say hi</p>
+<div class="dpad" id="dpad"><button data-d="0,1" class="u" aria-label="Move forward">▲</button><button data-d="-1,0" class="l" aria-label="Move left">◀</button><button data-d="1,0" class="r" aria-label="Move right">▶</button><button data-d="0,-1" class="d" aria-label="Move back">▼</button></div>
+<p class="look-hint" id="hint" hidden>Drag to turn · pinch to zoom · tap someone to say hi</p>
 <div class="bubbles" id="bubbles" aria-hidden="true"></div>
 <div class="mini" id="mini">
   <span class="art" id="barArt">🎵</span>
