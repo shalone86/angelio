@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { newGame, tick, tapPew, scoot, autoScoot, longestRun, current, familyPoints, starsFor, ROWS, SEATS, ROUND, KINDS_ALONE, familyKinds } from "../public/js/usher.js";
-import { SEAT_W, AISLE, ROW_GAP, LANE, WALK_GAP, ENTRY_STAGGER, ENTRY_SPEED, entryDelay, doorOffsets, seatSpot, pewEnd, SIT_FRAME, frameDrawn, sitCandidates, churchVariant, MODELS } from "../public/js/nave.js";
+import { SEAT_W, AISLE, ROW_GAP, LANE, WALK_GAP, ENTRY_STAGGER, ENTRY_SPEED, entryDelay, doorOffsets, seatSpot, pewEnd, SIT_FRAME, sitMotion, frameDrawn, sitCandidates, churchVariant, MODELS } from "../public/js/nave.js";
 import { STAGES, isOpen } from "../public/js/stages.js";
 
 const P = (spec) => spec.split("").map((c) => (c === "." ? null : { family: 0, stay: c === "S" })); // "x" sits, "S" stays
@@ -261,4 +261,15 @@ test("monks, nuns, priests, and women with chapel veils or hats attend Mass; men
     assert.ok(hit, `${k} sitCandidates includes ${k}-poses frame ${SIT_FRAME}`);
     assert.equal(frameDrawn([f0, f0, f0, f0, f0, fSit], SIT_FRAME), true);
   }
+});
+
+test("sitMotion produces gentle bounded breathing bounce & sway across time", () => {
+  const samples = [0, 0.4, 0.9, 1.5, 2.2].map((t) => sitMotion(t, 0.7));
+  for (const m of samples) {
+    assert.ok(m.y >= 0 && m.y <= 0.25, `bounce y in range: ${m.y}`);
+    assert.ok(m.sy >= 0.95 && m.sy <= 1.05, `scale y in range: ${m.sy}`);
+    assert.ok(Math.abs(m.rz) <= 0.08, `sway rz gentle: ${m.rz}`);
+  }
+  assert.notEqual(samples[0].rz, samples[1].rz, "sway varies over time");
+  assert.notEqual(sitMotion(1, 0).y, sitMotion(1, 1.8).y, "actors desynchronize via phase");
 });

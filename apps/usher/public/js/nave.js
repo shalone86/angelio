@@ -49,6 +49,21 @@ export const doorOffsets = (n) => Array.from({ length: n }, (_, i) => DOOR_ARC[i
 
 export const SIT_FRAME = 5;
 
+/** Gentle breathing bounce & sway for single-frame seated voxel characters so they don't look frozen. */
+export function sitMotion(time, phase = 0, tempo = 2.6) {
+  const s = Math.sin(time * tempo + phase);
+  const w = Math.sin(time * (tempo * 0.62) + phase * 1.7);
+  const nod = Math.sin(time * (tempo * 0.45) + phase);
+  return {
+    y: Math.max(0, s) * 0.22,
+    sx: 1 - s * 0.02,
+    sy: 1 + s * 0.035,
+    sz: 1 - s * 0.02,
+    rz: w * 0.055,
+    rx: nod * 0.025,
+  };
+}
+
 const shapeKeys = new WeakMap();
 const shapeKey = (fr) => {
   if (!fr || typeof fr !== "object") return "";
@@ -359,7 +374,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   // An actor: a person with a few poses (each the first of his models that exists), who walks, sits and scoots.
   const actors = [];
   function actor(poses, look, scale = 1, hex = "#5f7f9e") {
-    const a = { g: new THREE.Group(), poses: {}, move: null, look, walker: createWalker() };
+    const a = { g: new THREE.Group(), poses: {}, move: null, look, walker: createWalker(), phase: Math.random() * Math.PI * 2, tempo: 2.3 + Math.random() * 0.7 };
     for (const [k, names] of Object.entries(poses)) { const m = names.map((n) => meshFor(n, look)).find(Boolean); if (m) { m.userData.walkModel = k === "walk" || /-walk/.test(m.userData.slug); m.visible = false; a.poses[k] = m; a.g.add(m); } }
     for (const k of Object.keys(poses)) if (!a.poses[k]) { const st = standIn(hex, k === "sit"); st.visible = false; a.poses[k] = st; a.g.add(st); }
     a.g.scale.setScalar(scale);
@@ -602,7 +617,20 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
       }
       const pm = a.poses[a.now];
       const dist = a.walker.advance(a.g.position.x, a.g.position.z, a.g.scale.x * (pm?.scale.x ?? 1)); // how far this one has walked, in its model's own units
-      if (pm) { if (pm.userData.walkModel) showWalk(pm, a.now === "walk" ? dist : 0, () => animate(pm, time)); else animate(pm, time); } // feet follow the ground, not a clock
+      if (pm) {
+        if (pm.userData.walkModel) showWalk(pm, a.now === "walk" ? dist : 0, () => animate(pm, time));
+        else animate(pm, time);
+        if (a.now === "sit" && !a.move && (pm.userData.frames?.length ?? 0) <= 1) {
+          const sm = sitMotion(time, a.phase, a.tempo);
+          pm.position.y = sm.y;
+          pm.scale.set(sm.sx, sm.sy, sm.sz);
+          pm.rotation.set(sm.rx, 0, sm.rz);
+        } else {
+          pm.position.y = 0;
+          pm.scale.set(1, 1, 1);
+          pm.rotation.set(0, 0, 0);
+        }
+      } // feet follow the ground, not a clock
       if (pm && a.g.visible) {
         const fr = pm.userData.frames?.find((f) => f.visible);
         if (fr?.userData.censer && time >= (a.nextPuff ?? 0)) { a.nextPuff = time + 0.13; puff(fr.localToWorld(fr.userData.censer.clone())); }

@@ -958,10 +958,11 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece, onTapSpot, o
         group.userData.uid = item.uid;
         group.traverse((o) => { o.userData.uid = item.uid; });
         piecesGroup.add(group);
-        rec = { group, boxes, id: item.id, sig, item, gx: item.gx, gz: item.gz, rot: item.rot, pop: item.uid === popUid ? 1 : prevPop, hop: prevHop, ring: 0, lift: 0, hung };
+        rec = { group, boxes, id: item.id, sig, item, pose, gx: item.gx, gz: item.gz, rot: item.rot, pop: item.uid === popUid ? 1 : prevPop, hop: prevHop, ring: 0, lift: 0, hung };
         placedMap.set(item.uid, rec);
       }
       rec.item = item;
+      rec.pose = pose;
       rec.spot = spot;
       if (spot) {
         Object.assign(rec, { gx: 0, gz: 0, rot: item.rot, on: null, seat: rec.hung.y, wDepth: 0 });
@@ -1211,6 +1212,20 @@ export function createDioramaScene(canvas, { onTapTile, onTapPiece, onTapSpot, o
       if (frames?.length > 1) {
         const k = Math.floor(time * (ud.fps ?? 4)) % frames.length;
         frames.forEach((f, i) => { f.visible = i === k; });
+      }
+      if (ud.inner) {
+        ud.baseInnerY ??= ud.inner.position.y;
+        if (frames?.length === 1 && rec.pose === "sit") {
+          const ph = rec.gx * 1.7 + rec.gz * 2.3;
+          const s = Math.sin(time * 2.5 + ph), w = Math.sin(time * 1.55 + ph * 1.7);
+          ud.inner.position.y = ud.baseInnerY + Math.max(0, s) * 0.14;
+          ud.inner.scale.set(1 - s * 0.02, 1 + s * 0.035, 1 - s * 0.02);
+          ud.inner.rotation.set(Math.sin(time * 1.15 + ph) * 0.025, 0, w * 0.05);
+        } else {
+          ud.inner.position.y = ud.baseInnerY;
+          ud.inner.scale.set(1, 1, 1);
+          ud.inner.rotation.set(0, 0, 0);
+        }
       }
       if (ud.heldFrames?.length > 1) {
         const k = Math.floor(time * 4) % ud.heldFrames.length;
