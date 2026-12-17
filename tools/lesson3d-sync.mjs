@@ -15,7 +15,7 @@ const OUT = path.join(ROOT, "apps/watch/public");
 export function lesson3dFiles() {
   const read = (f) => fs.readFileSync(path.join(SRC, f), "utf8");
   const kits = fs.readdirSync(path.join(SRC, "kits")).filter((f) => f.endsWith(".js")).sort();
-  const files = { "js/lesson3d/core.js": read("core.js"), "js/lesson3d/boba-synth.js": read("boba-synth.js"), "js/lesson3d/music.js": read("music.js"), "js/lesson3d/player.js": read("player.js") };
+  const files = { "js/lesson3d/core.js": read("core.js"), "js/lesson3d/boba-synth.js": read("boba-synth.js"), "js/lesson3d/vcsl-pack.js": read("vcsl-pack.js"), "js/lesson3d/music.js": read("music.js"), "js/lesson3d/player.js": read("player.js") };
   for (const k of kits) files[`js/lesson3d/kits/${k}`] = read(`kits/${k}`);
   files["lesson3d.html"] = page(read("page.html"), kits.map((k) => k.replace(/\.js$/, "")));
   return files;
@@ -40,6 +40,7 @@ function page(html, kits) {
     await load("vendor/three-r128.min.js");
     await load("js/lesson3d/core.js");
     await load("js/lesson3d/boba-synth.js");             // Boba Beats synth & drum engine
+    await load("js/lesson3d/vcsl-pack.js");              // the acoustic sample pack (VCSL, CC0) the lesson music plays
     await load("js/lesson3d/music.js");                   // the lesson's music (LessonMusic), under the voice
     for (const k of (b.kits || []).filter((k) => KITS.includes(k))) await load(\`js/lesson3d/kits/\${k}.js\`);
     await load("js/lesson3d/player.js");

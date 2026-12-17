@@ -892,6 +892,8 @@
           }
         }
       }
+      // the acoustic pack plays about 3 dB softer than the Boba synth: lift it so his 8% lesson volume sounds the same
+      if (engine === "vcsl") for (const o of out) for (let j = 0; j < o.length; j++) o[j] *= 1.4;
       return { sampleRate, channels: out, duration: len };
     })());
   }

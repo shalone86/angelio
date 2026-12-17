@@ -517,7 +517,8 @@
   const speaking = (x) => SPEECH.some(([a, b]) => x >= a - 0.4 && x <= b + 0.6);
   const voiceReady = makeVoice().catch(() => null);
   const musicReady = MUSIC
-    ? window.LessonMusic.render(MUSIC.song, { sampleRate: 24000 })
+    // the acoustic sample pack (vcsl-pack.js) when it loaded, else the Boba synth; a lesson may pick one with music.engine
+    ? window.LessonMusic.render(MUSIC.song, { sampleRate: 24000, engine: MUSIC.engine ?? (window.VcslPack ? "vcsl" : "boba") })
         .then((loop) => { musicLoop = loop; if (playing && !mus) { startMusic(); duckMusic(); } return loop; })
         .catch(() => null)
     : Promise.resolve(null);
