@@ -19,6 +19,8 @@ import { GARDENERS, gardenerById, gardenerOpen } from "./gardeners.js";
 import { newGame, tick, tapSpot, tapPest, orderReward, multOf, starsFor, timeLeft, sideOfSpot, sideOfPest } from "./garden.js";
 import { PLAYERS, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, stageChoices, addPlayTogetherAgain } from "./kit/together.js";
 import { createPlot, loadModels, MODELS } from "./plot.js";
+import { STYLES, styleById } from "./styles.js";
+import { createRunTracker, equippedItem, isItemOpen, getUnlockState, renderUnlockDock, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts } from "./kit/unlocks.js";
 
 const app = document.getElementById("app");
 const GAMES = "https://angelio.org/games/";
@@ -31,14 +33,16 @@ const route = createRouter([
     before they nibble crops, pick ripe produce matching the Food Bank orders before points decay below zero, and watch the courier
     monk carry baskets to the Food Bank wagon. In Endless Harvest, more critters arrive every 30 seconds until the eaten-produce meter fills up. Start as Brother or Sister Gardener and unlock four specialist helpers! Nothing is
     collected; best scores stay on this device.</p>` })],
-], { before() { stop(); FX.clearFx(); document.body.classList.remove("in-game", "garden-game"); } });
+], { before() { stop(); clearToasts(); FX.clearFx(); document.body.classList.remove("in-game", "garden-game"); } });
 
 const progressId = (st) => st.progress ?? `garden-${st.id}`;
 const bestKey = (st) => (st.id === "garden" ? "best" : `best-${st.id}`);
 const starsOf = (st) => S.progress(progressId(st)).stars;
 const starsById = (id) => starsOf(stageById(id));
 let pairGardeners = null; // {blue, red}: each player's gardener picked on the "Play together" sheet (kept for "Play together again")
+let pendingStyle = null;
 const myGardener = () => { const g = gardenerById(S.settings().gardener); return gardenerOpen(g, starsById) ? g : GARDENERS[0]; };
+const myStyle = () => equippedItem(S, STYLES, "gardenStyle", { starsById }) ?? STYLES[0];
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 
 const GARDENER_SHORT = { brother: "Brother", sister: "Sister", bugs: "Bug-Shooer", double: "Double", patient: "Patient", green: "Green Thumb" };
@@ -99,18 +103,25 @@ function viewHome(menu = false) {
       </div>
       <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(cur.blurb)}</p>
     </section>
+    ${renderUnlockDock({ items: STYLES, category: "gardenStyle", label: "Garden Style & Outfit", S, starsById })}
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
+  wireUnlockDock(app, { items: STYLES, category: "gardenStyle", S, starsById });
   // "Play together": a small chip, a short setup, then one round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
     // every stage (the locked ones with what opens them), and a gardener for each player (a perk only helps that player's garden)
     const mine = myGardener(), other = GARDENERS.find((gd) => gd.id !== mine.id && gardenerOpen(gd, starsById) && gd.nun !== mine.nun) ?? GARDENERS[1];
+    const stUnlock = getUnlockState(S);
     openTogetherSetup({ choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.after ? stageById(st.after) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id, vertical: innerHeight > innerWidth,
-      characters: { label: "gardener", perPlayer: true, chosen: pairGardeners ?? { blue: mine.id, red: other.id },
-        choices: GARDENERS.map((gd) => ({ id: gd.id, label: `${gd.icon} ${gd.name}`, ...(gardenerOpen(gd, starsById) ? {} : { locked: `Get 2 stars in ${stageById(gd.opens.stage).name} to meet ${gd.name}.` }) })) },
-      onPlay: (id, _2, gd) => { pairGardeners = gd; armTogether(); location.hash = `#/play/${id}`; } });
+      characters: [
+        { label: "gardener", perPlayer: true, chosen: pairGardeners ?? { blue: mine.id, red: other.id },
+          choices: GARDENERS.map((gd) => ({ id: gd.id, label: `${gd.icon} ${gd.name}`, ...(gardenerOpen(gd, starsById) ? {} : { locked: `Get 2 stars in ${stageById(gd.opens.stage).name} to meet ${gd.name}.` }) })) },
+        { label: "Garden Style", chosen: pendingStyle ?? myStyle().id,
+          choices: STYLES.map((st) => ({ id: st.id, label: `${st.icon} ${st.short}`, ...(isItemOpen(st, { state: stUnlock, starsById }) ? {} : { locked: `${st.goal?.text ?? "Play more to unlock"}` }) })) },
+      ],
+      onPlay: (id, _2, [gd, styleId]) => { pairGardeners = gd; pendingStyle = styleId; armTogether(); location.hash = `#/play/${id}`; } });
   });
   const perk = app.querySelector(".char-perk");
   app.querySelectorAll("[data-gd]").forEach((b) => b.addEventListener("click", () => {
@@ -139,6 +150,8 @@ function viewPlay(stageId) {
   const pick = (side) => { const gd = gardenerById(pairGardeners?.[side]); return pairGardeners && gardenerOpen(gd, starsById) ? gd : myGardener(); };
   const pair = two ? { blue: pick("blue"), red: pick("red") } : undefined; // each player's own gardener
   const who = two ? pair.blue : myGardener();
+  const activeStyle = two && pendingStyle && isItemOpen(styleById(pendingStyle), { state: getUnlockState(S), starsById }) ? styleById(pendingStyle) : myStyle();
+  const tracker = createRunTracker({ S, items: STYLES, starsById });
   const unlockedBefore = new Set(GARDENERS.filter((gd) => gardenerOpen(gd, starsById)).map((gd) => gd.id));
   const initSec = stage.endless ? 0 : (stage.length ?? 45);
   const clock0 = `${Math.floor(initSec / 60)}:${String(initSec % 60).padStart(2, "0")}`;
@@ -252,6 +265,22 @@ function viewPlay(stageId) {
     app.querySelector(".finish h1")?.insertAdjacentHTML("afterend",
       `${bestLine}
        <p class="muted">${stage.endless ? `kept the garden ${Math.floor(g.t / 60)}:${String(Math.floor(g.t % 60)).padStart(2, "0")} · Wave ${g.wave} · ` : ""}${stage.vigil ? `${g.shooed} critters shooed · ${g.eaten} nibbled · best combo ${g.bestStreak}` : `${g.delivered} baskets delivered · ${g.shooed + g.autoShooed} critters shooed · ${g.eaten} nibbled`}${stars < 3 ? ` · ${g.stage.star3} for three stars` : ""}</p>`);
+    tracker.checkNow({ starsById });
+    const freshStyles = tracker.takeFresh();
+    const freshStyleIds = new Set(freshStyles.map((x) => x.id));
+    let stylePickCtl = null;
+    if (!two) {
+      const stylePickHtml = renderFinishUnlockPick({ items: STYLES, category: "gardenStyle", label: "Pick your Garden Style for next time", S, starsById, freshIds: freshStyleIds });
+      if (stylePickHtml) {
+        const finishPicks = app.querySelectorAll(".finish .finish-pick");
+        const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
+        anchor?.insertAdjacentHTML("afterend", stylePickHtml);
+        stylePickCtl = wireFinishUnlockPick(app, { items: STYLES, category: "gardenStyle", S });
+      }
+    }
+    if (freshStyles.length) {
+      mountUnlockReveal(app, { items: freshStyles, S, category: "gardenStyle", onEquip: (item) => stylePickCtl?.sync?.(item.id) });
+    }
     const all = app.querySelector('.finish .finish-links a[href="https://angelio.org/"]');
     if (all) all.href = GAMES;
   }
@@ -273,6 +302,8 @@ function viewPlay(stageId) {
       if (ev.type === "shoo" || ev.type === "shoo-hit") { hintsOf(mine)?.noted("bug"); if (hand?.visible && !touring && ownHint) hideHint(); }
       if (ev.type === "pick") { hintsOf(mine)?.noted("fruit"); if (hand?.visible && !touring && ownHint) hideHint(); }
       if (ev.type === "shoo") {
+        tracker.bump("shooed", 1);
+        if (ev.quick) tracker.bump("quick", 1);
         sfx.tap();
         plot.shoo(ev.pest.id);
         if (ev.spot) plot.focusSpot(ev.spot.id);
@@ -283,6 +314,7 @@ function viewPlay(stageId) {
         if (ev.spot) plot.focusSpot(ev.spot.id);
         pop("Tap again! 👆", plot.spotTop(ev.spot?.id), `quick ${tint}`);
       } else if (ev.type === "auto-shoo") {
+        tracker.bump("shooed", 1);
         sfx.chime();
         plot.shoo(ev.pest.id);
         pop(`+${ev.points} 🪲`, plot.spotTop(ev.spot?.id), "quick");
@@ -291,11 +323,13 @@ function viewPlay(stageId) {
         pop(`${ev.pest.emoji} Nibbled!`, plot.spotTop(ev.spot?.id), "oops");
         say(bubble, `Oh! The ${esc(ev.pest.name.toLowerCase())} got the ${esc(cropById(ev.spot?.crop).name.toLowerCase())}!`, { speakText: false });
       } else if (ev.type === "pick") {
+        tracker.bump("picked", ev.count ?? 1);
         sfx.pop();
         plot.focusSpot(ev.spot.id);
         const c = cropById(ev.spot.crop);
         pop(`${ev.count > 1 ? `${ev.count}× ` : ""}${c.emoji}`, plot.spotTop(ev.spot.id), tint);
       } else if (ev.type === "deliver") {
+        tracker.bump("delivered", 1);
         sfx.win();
         plot.deliver(ev.order.items.map((x) => x.crop), ev.player);
         pop(`🧺 Delivered! +${ev.reward}`, two ? plot.cartTop() : plot.screenOf(20, 7, -2.5), "good");
@@ -326,7 +360,7 @@ function viewPlay(stageId) {
     if (!alive) return;
 
     const g0 = newGame({ seed: daily ? dailySeed("garden", dateKey) : Math.floor(Math.random() * 1e9), stage, gardener: who, gardeners: pair, players: two ? 2 : 1 });
-    plot = createPlot(canvas, { models, stage: g0.stage, gardener: who, gardeners: pair });
+    plot = createPlot(canvas, { models, stage: g0.stage, gardener: who, gardeners: pair, styleId: activeStyle.id });
     const side = matchMedia("(orientation: landscape) and (max-height: 520px)");
     const root = $(".garden-play");
     if (two) root.classList.add("two");

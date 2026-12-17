@@ -284,6 +284,7 @@ function render() {
   });
   $("list").replaceChildren(
     h("h1", {}, [h("img", { src: "/icon.svg", alt: "" }), "Drawings"]),
+    h("p", { class: "small" }, [h("a", { href: "/studio/assets/", text: "🔎 Every character and prop on Angelio, and where each is used" })]),
     tabs,
     h("div", { class: "cl-head" }, [h("b", { text: list.title }), h("span", { class: "small muted", text: `${done} of ${list.items.length} done` })]),
     h("div", { class: "cl-bar", "aria-hidden": "true" }, [h("i", { style: `width:${(100 * done / list.items.length).toFixed(1)}%` })]),

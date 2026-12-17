@@ -1,0 +1,23 @@
+/* The search bar on Watch & Sing's home page (js/search.js; drawn in app.js). While words are typed,
+   the results take the place of the shelves; clearing them brings the shelves back. */
+.watch-search { margin: 2px 0 12px; }
+.watch-search-box {
+  display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 8px 0 16px;
+  border-radius: 999px; background: var(--watch-paper, #fff); color: var(--watch-ink, #183153);
+  box-shadow: 0 4px 0 var(--watch-edge, #cfe6fb); font-size: 1.2rem;
+}
+.watch-search-box:focus-within { outline: 3px solid var(--accent, #2568ad); outline-offset: 2px; }
+.watch-search-box input {
+  flex: 1; min-width: 0; height: 48px; border: 0; outline: 0; background: transparent; color: inherit;
+  font: 700 1.15rem var(--font-body); /* 16px or more, so phones don't zoom in */
+  -webkit-appearance: none; appearance: none;
+}
+.watch-search-box input::placeholder { color: var(--watch-muted, #4b6584); opacity: 1; font-weight: 600; }
+.watch-search-box input::-webkit-search-cancel-button { display: none; } /* our own ✕ is bigger */
+.watch-search-clear {
+  flex: none; width: 40px; height: 40px; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--watch-pill, #e3f0ff); color: var(--watch-ink, #183153); font: 800 1rem var(--font-body);
+}
+.watch-search-line { margin: 0 0 10px; font: 800 1.1rem var(--font-body); color: var(--watch-ink, #183153); }
+.watch-search-results { margin-bottom: 18px; }
+#app.searching > :is(.today, .shelf, .sticker-book, .center) { display: none; }

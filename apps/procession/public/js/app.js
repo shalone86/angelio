@@ -15,6 +15,8 @@ import { registerGamepadHandler } from "./kit/gamepad.js";
 import { sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, addPlayTogetherAgain } from "./kit/together.js";
 import { STAGES, stageById, isOpen, togetherSetupFor } from "./stages.js";
 import { CREW, crewById, crewOpen } from "./crew.js";
+import { FLAIR, flairById } from "./flair.js";
+import { getUnlockState, isItemOpen, equippedItem, createRunTracker, renderUnlockDock, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts } from "./kit/unlocks.js";
 import {
   newGame, tick, steerProcession, setTarget, setStick, runnerOf, sideOfOb, canFix,
   starsFor, multiplierOf, KINDS, MOVING_KINDS, isNight, FRONT_Z, SPAWN_Z, ROAD_HALF, LANE_X, spawnFlock, GEESE_INTRO, GEESE_LINES, GEESE_DONE,
@@ -32,14 +34,16 @@ const route = createRouter([
   [/^play(?:\/([a-z]+))?$/, viewPlay],
   [/^grownups$/, () => viewGrownups(app, { about: `<p><b>Procession!</b> is a fast, gentle touch arcade game built from the
     Pico Parish PICO-8 game. Walk ahead of the procession to patch potholes, light street lamps, repair broken bridges, and wave cars &amp; pups off the road — or tap <b>◀ / ▶</b> to steer the procession cleanly around single-lane hazards! Unlock five helpers with special skills. Nothing is collected; best scores and Parish Bells stay on this device.</p>` })],
-], { before() { stop(); FX.clearFx(); document.body.classList.remove("proc-game"); } });
+], { before() { stop(); FX.clearFx(); clearToasts(); document.body.classList.remove("proc-game"); } });
 
 const progressId = (st) => st.progress ?? `procession-${st.id}`;
 const bestKey = (st) => (st.id === "town" ? "best" : `best-${st.id}`);
 const starsOf = (st) => S.progress(progressId(st)).stars;
 const starsById = (id) => starsOf(stageById(id));
 let pairCrews = null; // {blue, red}: each player's crew picked on the "Play together" sheet (kept for "Play together again")
+let pendingFlair = null; // banner & outfit picked on the "Play together" sheet
 const myCrew = () => { const c = crewById(S.settings().crew); return crewOpen(c, starsById) ? c : CREW[0]; };
+const myFlair = () => equippedItem(S, FLAIR, "flair", { starsById }) ?? FLAIR[0];
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 
 // the stage "Play" with no stage (#/play, the Games page's ▶ Play) starts: a new kid the first, then the next one not finished yet
@@ -97,9 +101,11 @@ function viewHome(menu = false) {
       </div>
       <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(cur.blurb)}</p>
     </section>
+    ${renderUnlockDock({ items: FLAIR, category: "flair", label: "Outfits & Banner Flair", S, starsById })}
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
+  wireUnlockDock(app, { items: FLAIR, category: "flair", S, starsById });
   // "Play together": a small chip, a short setup, then one procession for two (the next one starts solo again)
   wireTogetherChip(app, () => {
     const open = STAGES.filter((st, i) => isOpen(i, starsOf));
@@ -107,10 +113,15 @@ function viewHome(menu = false) {
     // every stage, Endless too (the locked ones show what opens them), and the advance crew (each runner has their own: a perk helps that runner's side of the road)
     const choices = STAGES.map((st, i) => openChoices.find((c) => c.id === st.id)
       ?? { id: st.id, label: `${st.icon} ${st.endless ? "Endless" : st.name}`, locked: `Get two stars in ${(st.after ? stageById(st.after) : STAGES[i - 1]).name} to open ${st.name}.` });
+    const flUnlock = getUnlockState(S);
     openTogetherSetup({ choices, chosen,
-      characters: { label: "advance crew", perPlayer: true, chosen: pairCrews ?? { blue: myCrew().id, red: (CREW.find((c) => c.id !== myCrew().id && crewOpen(c, starsById)) ?? myCrew()).id },
-        choices: CREW.map((c) => ({ id: c.id, label: `${c.icon} ${c.short}`, ...(crewOpen(c, starsById) ? {} : { locked: `Get 2 stars in ${stageById(c.opens.stage).name} to meet ${c.name}.` }) })) },
-      onPlay: (id, _2, crew) => { pairCrews = crew; armTogether(); location.hash = `#/play/${id}`; } });
+      characters: [
+        { label: "advance crew", perPlayer: true, chosen: pairCrews ?? { blue: myCrew().id, red: (CREW.find((c) => c.id !== myCrew().id && crewOpen(c, starsById)) ?? myCrew()).id },
+          choices: CREW.map((c) => ({ id: c.id, label: `${c.icon} ${c.short}`, ...(crewOpen(c, starsById) ? {} : { locked: `Get 2 stars in ${stageById(c.opens.stage).name} to meet ${c.name}.` }) })) },
+        { label: "Banner & Outfit", chosen: pendingFlair ?? myFlair().id,
+          choices: FLAIR.map((fl) => ({ id: fl.id, label: `${fl.icon} ${fl.short}`, ...(isItemOpen(fl, { state: flUnlock, starsById }) ? {} : { locked: fl.goal?.text ?? "Play more to unlock" }) })) },
+      ],
+      onPlay: (id, _2, [crew, flairId]) => { pairCrews = crew; pendingFlair = flairId; armTogether(); location.hash = `#/play/${id}`; } });
   });
 
   const perk = app.querySelector(".char-perk");
@@ -140,6 +151,8 @@ function viewPlay(stageId) {
   const pickCrew = (side) => { const c = crewById(pairCrews?.[side]); return pairCrews && crewOpen(c, starsById) ? c : myCrew(); };
   const crews = two ? { blue: pickCrew("blue"), red: pickCrew("red") } : undefined; // each player's own crew
   const who = two ? crews.blue : myCrew();
+  const activeFlair = two && pendingFlair && isItemOpen(flairById(pendingFlair), { state: getUnlockState(S), starsById }) ? flairById(pendingFlair) : myFlair();
+  const tracker = createRunTracker({ S, items: FLAIR, starsById });
   const unlockedBefore = new Set(CREW.filter((c) => crewOpen(c, starsById)).map((c) => c.id));
   const initSec = stage.endless ? 0 : stage.length;
   const clock0 = `${Math.floor(initSec / 60)}:${String(initSec % 60).padStart(2, "0")}`;
@@ -388,6 +401,8 @@ function viewPlay(stageId) {
   function handleEvents(events) {
     for (const ev of events) {
       if (ev.type === "fixed") {
+        tracker.bump("fixes", 1);
+        tracker.maxStat("bestStreak", g.streak);
         sfx.pop(); coach?.done("fix");
         const pt = road.project(ev.o.x, 6, ev.o.z);
         if (ev.o.kind === "goose") honk(ev.o.gosling ? 1.6 : 1);
@@ -398,15 +413,18 @@ function viewPlay(stageId) {
         if (first) S.setSetting("geeseSeen", true);
         say(bubble, first ? GEESE_INTRO : vary("geese", GEESE_LINES));
       } else if (ev.type === "flockClear") {
+        tracker.bump("flocks", 1);
         sfx.win();
         const pt = road.project(g.crew.x, 9, g.crew.z);
         popAt(pt.x, pt.y, `Flock cleared! +${ev.pts}`, "good");
         say(bubble, vary("geese-done", GEESE_DONE));
       } else if (ev.type === "dodged") {
+        tracker.bump("dodges", 1);
         sfx.chime?.();
         const pt = road.project(ev.o.x, 6, FRONT_Z - 4);
         popAt(pt.x, pt.y, "Dodged! 💨", "good");
       } else if (ev.type === "milestone") {
+        tracker.maxStat("bestStreak", ev.streak);
         sfx.win();
         say(bubble, `${ev.streak} fixes in a row! Score ×${ev.mult}!`, { speakText: false });
       } else if (ev.type === "stumble") {
@@ -419,6 +437,8 @@ function viewPlay(stageId) {
         if (ev.type === "boss") sfx.oops();
         else if (ev.type === "stretch") sfx.win();
       } else if (ev.type === "bell") {
+        tracker.bump("fixes", 1);
+        tracker.maxStat("bestStreak", g.streak);
         sfx.chime?.();
         road.flashBellAt(ev.o.x, ev.o.z);
       } else if (ev.type === "church") {
@@ -493,6 +513,22 @@ function viewPlay(stageId) {
         sfx.pop();
       });
     }
+    tracker.checkNow({ starsById });
+    const freshFlair = tracker.takeFresh();
+    const freshFlairIds = new Set(freshFlair.map((x) => x.id));
+    let flairPickCtl = null;
+    if (!two) {
+      const flairPickHtml = renderFinishUnlockPick({ items: FLAIR, category: "flair", label: "Banner & outfit for next run", S, starsById, freshIds: freshFlairIds });
+      if (flairPickHtml) {
+        const finishPicks = app.querySelectorAll(".finish .finish-pick");
+        const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
+        anchor?.insertAdjacentHTML("afterend", flairPickHtml);
+        flairPickCtl = wireFinishUnlockPick(app, { items: FLAIR, category: "flair", S });
+      }
+    }
+    if (freshFlair.length) {
+      mountUnlockReveal(app, { items: freshFlair, S, category: "flair", onEquip: (item) => flairPickCtl?.sync?.(item.id) });
+    }
   }
 
   function frame(now) {
@@ -511,7 +547,7 @@ function viewPlay(stageId) {
 
   window.__procession = {
     getState: () => ({
-      ready: !!road, score: g.score, procLane: g.procLane, candles: g.candles,
+      ready: !!road, flair: activeFlair.id, score: g.score, procLane: g.procLane, candles: g.candles,
       fixes: g.fixes, players: g.players, by: { ...g.by }, runners: g.runners.map((r) => ({ side: r.side, x: r.x, z: r.z, target: r.target?.obId ?? null })),
       dir: g.crew.dir, x: g.crew.x, z: g.crew.z, obs: g.obs.length,
       arriving: g.arriving, churchZ: g.churchZ,
@@ -541,7 +577,7 @@ function viewPlay(stageId) {
   // Wait for decoded .vox models BEFORE building the 3D scene so stand-in characters never flash.
   modelsPromise.then((models) => {
     if (!alive || !canvas.isConnected) return;
-    road = createRoad(canvas, { models, crewInfo: who, crews, together: two });
+    road = createRoad(canvas, { models, crewInfo: who, crews, together: two, flairId: activeFlair.id });
     road.sync(g);
     syncHud();
     renderPins();

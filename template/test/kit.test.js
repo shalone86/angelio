@@ -46,3 +46,21 @@ test("finishLevel with null sticker (0–1★ in games) earns no new sticker, ke
   assert.equal(S.stickers().length, 1);
   delete globalThis.localStorage;
 });
+
+test("finishLevel counts 3-star finishes (Today's Lesson moves up at 3 stars twice); an older save's best of 3 counts once", async () => {
+  const mem = { "demo:v1": JSON.stringify({ levels: { old: { plays: 1, done: 1, stars: 3 } } }) };
+  globalThis.localStorage = { getItem: (k) => mem[k] ?? null, setItem: (k, v) => { mem[k] = String(v); } };
+  const S = await import("../public/js/kit/store.js?threes");
+  S.init("demo:v1");
+  const lv = () => JSON.parse(mem["demo:v1"]).levels;
+  S.finishLevel("n", 2, null);
+  assert.equal(lv().n.threes, undefined);
+  S.finishLevel("n", 3, null);
+  assert.equal(lv().n.threes, 1);
+  S.finishLevel("n", 2, null);
+  S.finishLevel("n", 3, null);
+  assert.equal(lv().n.threes, 2);
+  S.finishLevel("old", 3, null);
+  assert.equal(lv().old.threes, 2);
+  delete globalThis.localStorage;
+});

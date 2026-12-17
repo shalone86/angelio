@@ -22,6 +22,8 @@ import { sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether
 import { USHERS, usherById, usherOpen } from "./ushers.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
 import { createNave, loadModels, MODELS } from "./nave.js";
+import { OUTFITS, outfitById } from "./outfits.js";
+import { createRunTracker, equippedItem, isItemOpen, getUnlockState, renderUnlockDock, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts } from "./kit/unlocks.js";
 
 const app = document.getElementById("app");
 const GAMES = "https://angelio.org/games/"; // all the Angelio games (angelio.org/games/)
@@ -36,13 +38,16 @@ const route = createRouter([
     endless, people come and go, and it ends when the line at the doors gets too long. It practices counting, planning and
     making room for others. An early demo: some people and parts of the church are stand-ins until they're drawn.
     Nothing is collected; the best scores stay on this device.</p>` })],
-], { before() { stop(); FX.clearFx(); document.body.classList.remove("in-game", "usher-game"); } });
+], { before() { stop(); clearToasts(); FX.clearFx(); document.body.classList.remove("in-game", "usher-game"); } });
 
 // each stage's stars and best score (Sunday Mass keeps the ones from before there were stages)
 const progressId = (st) => st.progress ?? `usher-${st.id}`;
 const bestKey = (st, two = false) => (two ? `best2-${st.id}` : st.id === "sunday" ? "best" : `best-${st.id}`); // two players keep their own best
 const starsOf = (st) => S.progress(progressId(st)).stars;
+const starsById = (id) => starsOf(stageById(id));
+const myOutfit = () => equippedItem(S, OUTFITS, "outfit", { starsById }) ?? OUTFITS[0];
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
+let pendingOutfit = null;
 
 // the stage "Play" with no stage (#/play, the Games page's ▶ Play) starts: a new kid the first, then the next one not finished yet
 const playStage = () => pickPlay({ stages: STAGES, isOpen, starsOf, last: S.settings().lastStage });
@@ -53,7 +58,7 @@ function viewHome(menu = false) {
   if (first) { location.replace(`#/play/${first.id}`); return; }
   const cur = myUsher();
   const dKey = todayKey(), dStage = dailyStage(STAGES, "usher", dKey), dRec = S.dailyRecord(dKey);
-  const shortName = (u) => (u.name === "Usher" ? "Usher" : u.name.replace(/ Usher$/, ""));
+  const shortName = (u) => u.short ?? (u.name === "Usher" ? "Usher" : u.name.replace(/ Usher$/, ""));
   app.innerHTML = `
     <section class="home-head">
       <div class="home-title-wrap">
@@ -100,20 +105,27 @@ function viewHome(menu = false) {
       </div>
       <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(cur.blurb)}</p>
     </section>
+    ${renderUnlockDock({ items: OUTFITS, category: "outfit", label: "Usher Outfit", S, starsById })}
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
+  wireUnlockDock(app, { items: OUTFITS, category: "outfit", S, starsById });
   // "Play together": a small chip, a short setup, then a round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
     const starsId = (id) => starsOf(stageById(id));
     const mine = myUsher().id, pair0 = { blue: pair.blue ?? mine, red: pair.red ?? mine };
+    const stUnlock = getUnlockState(S);
     openTogetherSetup({
       choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.opensAfter ? stageById(st.opensAfter) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id,
-      characters: { label: "usher", perPlayer: true, chosen: pair0,
-        choices: USHERS.map((u) => ({ id: u.id, label: `${u.icon} ${u.name.replace(/ Usher$/, "")}`, ...(usherOpen(u, starsId) ? {} : { locked: `Get 2 stars in ${stageById(u.opensAfter).name} to meet ${u.name}.` }) })) },
+      characters: [
+        { label: "usher", perPlayer: true, chosen: pair0,
+          choices: USHERS.map((u) => ({ id: u.id, label: `${u.icon} ${u.short ?? u.name.replace(/ Usher$/, "")}`, ...(usherOpen(u, starsId) ? {} : { locked: `Get 2 stars in ${stageById(u.opensAfter).name} to meet ${u.name}.` }) })) },
+        { label: "Usher Outfit", chosen: pendingOutfit ?? myOutfit().id,
+          choices: OUTFITS.map((o) => ({ id: o.id, label: `${o.icon} ${o.short}`, ...(isItemOpen(o, { state: stUnlock, starsById }) ? {} : { locked: `${o.goal?.text ?? "Play more to unlock"}` }) })) },
+      ],
       ask: "Each of you picks an usher and has your own families. Ready?",
-      onPlay: (id, _2, chars) => { pair = { ...chars }; armTogether(); location.hash = `#/play/${id}`; } });
+      onPlay: (id, _2, [chars, outfitId]) => { pair = { ...chars }; pendingOutfit = outfitId; armTogether(); location.hash = `#/play/${id}`; } });
   });
   const perk = app.querySelector(".char-perk");
   app.querySelectorAll("[data-usher]").forEach((b) => b.addEventListener("click", () => {
@@ -162,8 +174,9 @@ function viewPlay(stageId) {
   if (!daily && !isOpen(si, starsOf)) { location.hash = "#/"; return; }
   if (!daily) S.setSetting("lastStage", stage.id);
   const service = stage.rite === "byzantine" ? "Liturgy" : "Mass"; // a Byzantine church: the Divine Liturgy, not Mass
-  const starsById = (id) => starsOf(stageById(id));
   const unlockedBefore = new Set(USHERS.filter((u) => usherOpen(u, starsById)).map((u) => u.id));
+  const outfit = two && pendingOutfit && isItemOpen(outfitById(pendingOutfit), { state: getUnlockState(S), starsById }) ? outfitById(pendingOutfit) : myOutfit();
+  const tracker = createRunTracker({ S, items: OUTFITS, starsById });
   document.body.classList.add("in-game", "usher-game");
   app.innerHTML = `
     <section class="ush-play${stage.endless ? " night" : ""}">
@@ -203,7 +216,7 @@ function viewPlay(stageId) {
     const whoBy = two ? { blue: openUsher(pair.blue), red: openUsher(pair.red) } : null;
     const who = whoBy?.blue ?? myUsher();
     nave = createNave(canvas, { models, rite: stage.rite, night: !!stage.endless, usherId: who.id, speed: who.speed, two,
-      usherIds: two ? { blue: whoBy.blue.id, red: whoBy.red.id } : {}, speeds: two ? { blue: whoBy.blue.speed, red: whoBy.red.speed } : {} });
+      usherIds: two ? { blue: whoBy.blue.id, red: whoBy.red.id } : {}, speeds: two ? { blue: whoBy.blue.speed, red: whoBy.red.speed } : {}, outfitId: outfit.id });
     const fitView = () => nave?.resize({ top: ($(".hud")?.offsetHeight ?? 56) + 6, bottom: (bubble.offsetHeight || 60) + ($(".line-up")?.offsetHeight ?? 40) + 20 });
     fitView(); addEventListener("resize", fitView);
     const g = newGame({ seed: daily ? dailySeed("usher", dateKey) : Math.floor(Math.random() * 1e9), stage, usher: who, players: two ? 2 : 1, ushers: whoBy ?? {} });
@@ -235,7 +248,7 @@ function viewPlay(stageId) {
         L.walking = true; sfx.tap(); nave.sync(g); tipDone("walk");
         await nave.walkTo(id, side); L.walking = false;
         // the experienced usher: people scoot as soon as you get there
-        if (autoScoot(g, id).type === "scooted") { sfx.whoosh(); nave.sync(g); talk.once("auto", "Scoot over, please! People make room right away for the experienced usher."); }
+        if (autoScoot(g, id).type === "scooted") { tracker.bump("scoots", 1); sfx.whoosh(); nave.sync(g); talk.once("auto", "Scoot over, please! People make room right away for the experienced usher."); }
         const empty = g.pews[id].seats.filter((s) => !s).length;
         if (current(g, side) && empty === 0) talk("This pew is full. Tap a different pew!");
         else if (!tip("sit", ["Now tap the button again to seat them!", "Tap the button to sit the family down!"], spotOf(id))) talk.once("at-pew", who.noScoot ? "Tap the pew again to seat them!" : "Swipe to make room, then tap the button again to seat them!");
@@ -243,11 +256,15 @@ function viewPlay(stageId) {
       }
       if (r.type === "full") { sfx.tap(); talk("This pew is full. Tap a different pew!", { urgent: true }); return; }
       if (r.type === "some") {
+        tracker.bump("people", r.placed.length);
         tipDone("sit"); L.walking = true; sfx.chime(); await nave.sync(g); L.walking = false;
         if (two) counters.set(side, g.by[side].people);
         if (!g.over) talk(`${NUM[r.left] ?? r.left} more to seat. Tap another pew!`, { urgent: true }); return;
       }
       if (r.type === "seated") {
+        tracker.bump("people", r.placed.length);
+        if (r.together) tracker.bump("together", 1);
+        if (r.quick) tracker.bump("quick", 1);
         tipDone("sit"); L.walking = true; const entered = nave.sync(g);
         if (two) counters.set(side, g.by[side].people);
         if (g.pews[id].standing) talk.once("stand", "They can stand at the back. A seat is better, but standing works when the pews are full!", { urgent: true });
@@ -281,7 +298,7 @@ function viewPlay(stageId) {
         const at = laneAt(side);
         if (at != null && !lane.get(side).walking) {
           const r = scoot(g, at, cur.left ? -1 : 1);
-          if (r.type === "scooted") { sfx.whoosh(); nave.sync(g); } else sfx.tap();
+          if (r.type === "scooted") { tracker.bump("scoots", 1); sfx.whoosh(); nave.sync(g); } else sfx.tap();
         }
       }
       return true;
@@ -302,7 +319,7 @@ function viewPlay(stageId) {
       const dir = (at % 2 === 0 ? -dx : dx) > 0 ? 1 : -1;
       const r = scoot(g, at, dir);
       if (r.type === "shy") { sfx.tap(); talk.once("shy", "The young usher is too shy to ask people to scoot. Find a pew with room!", { urgent: true }); return; }
-      if (r.type === "scooted") { sfx.whoosh(); nave.sync(g); talk.once("scooted", "Scoot over, please! Now tap the button to seat the family."); }
+      if (r.type === "scooted") { tracker.bump("scoots", 1); sfx.whoosh(); nave.sync(g); talk.once("scooted", "Scoot over, please! Now tap the button to seat the family."); }
       else sfx.tap();
     });
 
@@ -425,6 +442,22 @@ function viewPlay(stageId) {
       }
       app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", `${bestLine}
         <p class="muted">${stage.endless ? `ushered ${Math.floor(g.t / 60)}:${String(Math.floor(g.t % 60)).padStart(2, "0")} · ${g.left} went home · ` : ""}${g.together} families together · ${g.split} split up · ${g.seatedPeople} people seated${stars < 3 ? ` · ${g.stage.star3} for three stars` : ""}</p>`);
+      tracker.checkNow({ starsById });
+      const freshOutfits = tracker.takeFresh();
+      const freshOutfitIds = new Set(freshOutfits.map((x) => x.id));
+      let outfitPickCtl = null;
+      if (!two) {
+        const outfitPickHtml = renderFinishUnlockPick({ items: OUTFITS, category: "outfit", label: "Pick your Usher Outfit for next time", S, starsById, freshIds: freshOutfitIds });
+        if (outfitPickHtml) {
+          const finishPicks = app.querySelectorAll(".finish .finish-pick");
+          const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
+          anchor?.insertAdjacentHTML("afterend", outfitPickHtml);
+          outfitPickCtl = wireFinishUnlockPick(app, { items: OUTFITS, category: "outfit", S });
+        }
+      }
+      if (freshOutfits.length) {
+        mountUnlockReveal(app, { items: freshOutfits, S, category: "outfit", onEquip: (item) => outfitPickCtl?.sync?.(item.id) });
+      }
       // the finish screen's "All Angelio games" goes to the games page here, not the home page
       const all = app.querySelector(".finish .finish-links a[href=\"https://angelio.org/\"]"); if (all) all.href = "https://angelio.org/games/";
     }

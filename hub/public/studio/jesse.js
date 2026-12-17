@@ -1,5 +1,5 @@
 // Studio Jesse Tree Scene Viewer: browse, play, scrub, orbit, and inspect all 28 verse scenes any day of the year.
-import { ORNAMENTS } from "/js/jesse-tree.js";
+import { ORNAMENTS, WEEKS } from "/js/jesse-tree.js";
 import { SCENES, sceneProps, castSlug } from "/js/jesse-scenes.js";
 import { storyScene } from "/js/jesse-play.js";
 import { jesseVoice, narration } from "/js/jesse-voice.js";
@@ -88,9 +88,10 @@ function renderList() {
     const sc = SCENES[o.id];
     const cast = sc?.cast ?? [];
     const haveCast = cast.filter((c) => his[castSlug(o.id, c.role)]?.length).length;
-    const text = `${i + 1} ${o.name} ${o.ref} ${o.id} ${sc?.cam ?? ""} ${sc?.ground ?? ""}`.toLowerCase();
+    const text = `${i + 1} ${o.name} ${o.ref} ${o.to ?? ""} ${o.id} ${sc?.cam ?? ""} ${sc?.ground ?? ""}`.toLowerCase();
     if (q && !text.includes(q)) return "";
-    return `<button type="button" class="j-item${o.id === selectedId ? " on" : ""}" data-id="${o.id}">
+    const week = WEEKS.findIndex((w) => w.from === i + 1);
+    return `${week >= 0 && !q ? `<p class="j-week">Week ${week + 1}: ${esc(WEEKS[week].title)}</p>` : ""}<button type="button" class="j-item${o.id === selectedId ? " on" : ""}" data-id="${o.id}">
       <span class="j-day">${i + 1}</span>
       <span class="j-main"><b>${esc(o.name)}</b><small>${esc(o.ref)} · ${sc.cam}${cast.length ? ` · ${haveCast}/${cast.length} cast` : ""}</small></span>
     </button>`;
@@ -108,7 +109,8 @@ function renderDetails(id) {
     <div class="card">
       <h3>Day ${idx + 1}: ${esc(o.name)} <span class="space"></span><span class="chip">${esc(o.ref)}</span></h3>
       <p class="kv"><b>Story:</b> ${esc(o.line)}</p>
-      <p class="kv"><b>Jesus tie-in:</b> ${esc(o.jesus)}</p>
+      <p class="kv"><b>Jesus tie-in:</b> ${esc(o.jesus)}${o.to ? ` <span class="chip">${esc(o.to)}</span>` : ""}</p>
+      ${o.note ? `<p class="kv muted"><b>Note:</b> ${esc(o.note)}</p>` : ""}
       <p class="kv muted"><b>Scene config:</b> camera <code>${esc(sc.cam)}</code> · ground <code>${esc(sc.ground)}</code> · fx: ${sc.fx.length ? sc.fx.map((f) => `<code>${esc(f.kind)}</code>`).join(", ") : "none"}</p>
     </div>
     <div class="card">

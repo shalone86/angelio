@@ -23,7 +23,7 @@
 - **Watch & Sing course scenes** (Nov 2026): each course page's hero is a procedural voxel scene of props (`hub/public/js/course-scenes.js` is
   the master; `apps/watch/public/js/` has a tested copy, drawn by `scene-draw.js`/`scene-hero.js`). Each is on his Drawings checklist (group
   "Watch & Sing course scenes", slug `course-<id>`) with a .vox download; his upload with that slug wins. His own characters may stand in
-  (`SCENE_PEOPLE`: wanted slug + stand-ins he already has). No new characters (variations: see Voxel art below). No scene for a course: blurred first-lesson poster.
+  (`SCENE_PEOPLE`: wanted slug + stand-ins he already has). New characters follow Voxel art below. No scene for a course: blurred first-lesson poster.
 - **Trip mode** (Dec 2026, angelio.org/trip/): one button saves every app offline. Each app's `sw.js` ASSETS must list every file
   its pages load (`hub/test/trip-assets.test.js` fails until it does); the hub's own list is generated: run `node tools/offline-assets.mjs`
   after changing a hub page. Shared offline part: `kit/sw-offline.js` (videos with seeking, recorded voices, shared data).
@@ -37,6 +37,10 @@
 - **Read Together** (Dec 2026, angelio.org/read-together/, parents section): fluency practice, parent + child. Words and levels: `hub/public/js/fluency-words.js`
   (hearts, rules, overrides; chunk sounds come from `apps/letters/public/js/phonics.js`), rules: `fluency-content.js` (every passage word must be decodable at its
   level or a heart word; `npm test` checks), state `readtogether:v1`. Master content: Studio → Read Together (`content/reading/fluency.json`); `hub/public/data/fluency.json` is the fallback.
+- **Parent tips** (Dec 2026, owner's wish: the front stays simple, parents find features where the need shows up): `hub/public/js/tips.js`
+  shows one small line a few times, then it's gone (✕ closes it). Used on Today's Lesson (lesson builder on "change"; "Moved up a grade").
+  Watch & Sing's quiz has its own (`apps/watch/public/js/quiz-tip.js`, 🎬 on quizzes 2 to 4). For grown-ups opens with one rotating
+  "Did you know?" card: add a feature as one line in `FACTS` (`hub/public/js/did-you-know.js`).
 - **Newer emoji on old browsers** (Dec 2026): emoji from 2019 on (🪁 🪙 🫏, joined ones like 🧑‍🌾) show as empty boxes on old browsers, so
   `kit/emoji-fallback.js` (loaded by kids.js) swaps them for Twemoji pictures in `hub/public/emoji/` there; elsewhere it does nothing.
   `npm test` fails if a page uses one with no picture: `node tools/emoji-check.mjs --add` downloads it (then bump the hub sw.js VERSION).
@@ -47,12 +51,14 @@
   them doesn't change what people see once he has saved in the Studio. To change content, change it in the Studio (or ask
   him to), or update R2 and say so. Backup commits ("Studio backup: …") land on main: pull before working.
 
-- **Voxel art (owner's rule, Nov 30, 2026; updated Dec 15, 2026):** characters (people, priests, monks, nuns, players) are made
-  by him. Never invent a new character from scratch. Variations ARE allowed when built from his originals by his rules
-  (`docs/character-rules.md`): his heads, faces and 3 hair styles kept exactly, with new hats, veils, beards and clothes. Each one
-  goes on his Drawings checklist with a .vox and is shown to him beside the original before any game uses it. Props, animals and buildings may be procedural, but each must be on his Drawings checklist with a downloadable
-  .vox so he can tweak or replace it (his upload wins).
-  Once he approves a procedural prop, building or animal, also add it to the Voxel Diorama (same checklist slug, his upload wins).
+- **Characters and props (owner's rule, Dec 17, 2026, his words: "I'm fine with AI making anything, I just need to see in the
+  studio when new stuff is made"):** AI may make characters, props, animals and places. Every new one must show up for his review:
+  put it on his Drawings checklist (`hub/public/js/art-content.js`) with a downloadable .vox (his upload with that slug wins).
+  Character variations follow `docs/character-rules.md` (his heads, faces and hair kept). Once he approves a prop, building or
+  animal, also add it to the Voxel Diorama (same slug).
+- **Search before you make one:** every character and prop and where it's used is in `docs/characters-and-props.md`
+  (also the Studio's 🔎 Characters & props page, angelio.org/studio/assets/, and a Lesson Studio tab). Reuse what's there
+  instead of making a second copy. After adding or changing one, run `node tools/asset-list.mjs` (`npm test` fails until you do).
 - **Animated songs** (Dec 2026, prototype: `8th-commandment-do-not-lie`): a song with `player` data in the library plays as a
   three.js stage (`apps/watch/public/js/song3d/`; his voxel characters from `/api/art` dance on the beat; words optional) instead of
   its MP4: the song is just its audio (about 2 MB), and trip mode saves that instead of the video. Rules and helpers:

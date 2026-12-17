@@ -6,6 +6,7 @@ import { buildAnimalGroup, animalVariantById, VOX_SCALE } from "./animals.js";
 import { pickVariant, roadScale } from "./critters.js";
 import { createWalker, tagWalk, showWalk } from "./kit/walk.js";
 import { LANE_X, FRONT_Z, SPAWN_Z, ROAD_HALF, CHURCH_STOP_Z, stretchOf, isNight } from "./procession.js";
+import { flairById } from "./flair.js";
 
 const ART = typeof location !== "undefined" && /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
 
@@ -64,8 +65,9 @@ const CAT_COLORS = ["#e08a38", "#32353d", "#b8afa4", "#d9c2a3", "#4c433b"];
 const BAND_ROBES = ["#c8262f", "#e3b341", "#2e5fa8", "#e3b341", "#c8262f"];
 const FOLK_SLUGS = ["child-walk", "child-girl-walk", "man-walk", "woman-walk", "grandfather-walk", "grandmother-walk"];
 
-export function createRoad(canvas, { models = {}, crewInfo, crews, together = false }) {
+export function createRoad(canvas, { models = {}, crewInfo, crews, together = false, flairId = "classic" }) {
   const THREE = window.THREE;
+  const fl = flairById(flairId).scene;
   const R = new THREE.WebGLRenderer({ canvas, antialias: true });
   R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
 
@@ -245,7 +247,8 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
         o.position.set(x, y, z);
         o.updateMatrix();
         im.setMatrixAt(i, o.matrix);
-        im.setColorAt(i, col.set(recolor(c, look, vestment)));
+        const mapped = look?.voxelMap?.[String(c).toLowerCase()];
+        im.setColorAt(i, col.set(mapped ?? recolor(c, look, vestment)));
       });
       fr.add(im);
       for (const [x, y, z, c] of tips) {
@@ -353,18 +356,165 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
   scene.add(procGroup);
 
   // Warm golden candlelight cast ahead of the candle bearers
-  const procLight = new THREE.PointLight("#ffbe5c", 0.75, 42, 1.4);
+  const procLight = new THREE.PointLight(fl.lightColor || "#ffbe5c", 0.75, 42, 1.4);
   procLight.position.set(0, 7.5, 2.2);
   procGroup.add(procLight);
 
   // Subtle glowing lane guide directly under the procession front (above road y=0.18)
   const laneGuide = new THREE.Mesh(
     new THREE.PlaneGeometry(17.5, 18),
-    new THREE.MeshBasicMaterial({ color: "#ffd85c", transparent: true, opacity: 0.28, depthWrite: false })
+    new THREE.MeshBasicMaterial({ color: fl.laneColor || "#ffd85c", transparent: true, opacity: 0.28, depthWrite: false })
   );
   laneGuide.rotation.x = -Math.PI / 2;
   laneGuide.position.set(0, 0.22, 6.0);
   procGroup.add(laneGuide);
+  if (fl.laneTrim) {
+    const trimMat = new THREE.MeshBasicMaterial({ color: fl.laneTrim, transparent: true, opacity: 0.48, depthWrite: false });
+    for (const sx of [-8.55, 8.55]) {
+      const strip = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 18), trimMat);
+      strip.rotation.x = -Math.PI / 2;
+      strip.position.set(sx, 0.23, 6.0);
+      procGroup.add(strip);
+    }
+  }
+
+  // Ceremonial twin parish banners flanking the priest & servers inside the procession column
+  const bannerGroup = new THREE.Group();
+  const bannerFlaps = [];
+  const bannerHalos = [];
+  const bCfg = fl.banner;
+  const addBannerFinial = (parent, x, y, z) => {
+    const trimM = mat(bCfg.trim);
+    if (bCfg.finial === "cross3") {
+      block(0.42, 2.5, 0.42, x, y, z, trimM, parent);
+      block(1.05, 0.36, 0.42, x, y + 1.95, z, trimM, parent);
+      block(1.8, 0.38, 0.42, x, y + 1.32, z, trimM, parent);
+      const foot = block(1.25, 0.34, 0.42, x, y + 0.58, z, trimM, parent);
+      foot.rotation.z = 0.28;
+    } else if (bCfg.finial === "star") {
+      block(0.45, 0.6, 0.45, x, y, z, trimM, parent);
+      const d1 = block(1.35, 1.35, 0.38, x, y + 0.6, z, trimM, parent);
+      d1.rotation.z = Math.PI / 4;
+      block(0.55, 0.55, 0.52, x, y + 1.0, z, mat(bCfg.accent), parent);
+    } else if (bCfg.finial === "spear") {
+      block(0.65, 0.5, 0.65, x, y, z, trimM, parent);
+      block(0.45, 1.4, 0.45, x, y + 0.5, z, mat(bCfg.accent), parent);
+      block(0.25, 0.6, 0.25, x, y + 1.9, z, trimM, parent);
+    } else {
+      block(0.42, 2.1, 0.42, x, y, z, trimM, parent);
+      block(1.5, 0.4, 0.42, x, y + 1.25, z, trimM, parent);
+    }
+  };
+  const addBannerEmblem = (parent, x, y, z) => {
+    const em = mat(bCfg.accent);
+    if (bCfg.emblem === "cross3") {
+      block(0.38, 2.3, 0.52, x, y + 0.2, z, em, parent);
+      block(1.1, 0.34, 0.54, x, y + 1.95, z, em, parent);
+      block(1.85, 0.38, 0.54, x, y + 1.38, z, em, parent);
+      const foot = block(1.15, 0.32, 0.54, x, y + 0.62, z, em, parent);
+      foot.rotation.z = 0.28;
+    } else if (bCfg.emblem === "star") {
+      const s = block(1.3, 1.3, 0.52, x, y + 0.7, z, em, parent);
+      s.rotation.z = Math.PI / 4;
+      block(0.4, 2.2, 0.54, x, y + 0.25, z, em, parent);
+      block(2.2, 0.4, 0.54, x, y + 1.15, z, em, parent);
+    } else if (bCfg.emblem === "diamond") {
+      const d = block(1.55, 1.55, 0.52, x, y + 0.6, z, em, parent);
+      d.rotation.z = Math.PI / 4;
+    } else if (bCfg.emblem === "chevron") {
+      block(1.9, 0.55, 0.52, x, y + 1.5, z, em, parent);
+      block(1.5, 0.55, 0.52, x, y + 0.7, z, em, parent);
+    } else {
+      block(0.42, 2.4, 0.52, x, y + 0.2, z, em, parent);
+      block(1.7, 0.42, 0.52, x, y + 1.5, z, em, parent);
+    }
+  };
+  for (const side of [-1, 1]) {
+    const px = side * 7.8;
+    const pz = 4.6;
+    // Upright wooden/gilded banner staff + crossbar
+    block(0.48, 13.4, 0.48, px, 0.6, pz, mat(bCfg.pole), bannerGroup);
+    block(0.66, 0.85, 0.66, px, 4.0, pz, mat(bCfg.trim), bannerGroup);
+    block(4.5, 0.38, 0.44, px, 12.6, pz, mat(bCfg.pole), bannerGroup);
+    for (const tip of [-2.25, 2.25]) block(0.55, 0.55, 0.55, px + tip, 12.52, pz, mat(bCfg.trim), bannerGroup);
+    addBannerFinial(bannerGroup, px, 14.0, pz);
+
+    const panel = new THREE.Group();
+    panel.position.set(px, 7.6, pz);
+    bannerGroup.add(panel);
+    if (bCfg.style === "pennant") {
+      block(3.8, 1.3, 0.32, 0, 3.5, 0, mat(bCfg.cloth), panel);
+      block(3.0, 1.3, 0.32, side * 0.4, 2.2, 0, mat(bCfg.cloth), panel);
+      block(2.1, 1.3, 0.32, side * 0.85, 0.9, 0, mat(bCfg.cloth), panel);
+      block(4.0, 0.36, 0.38, 0, 4.6, 0, mat(bCfg.trim), panel);
+      addBannerEmblem(panel, 0, 2.0, 0);
+    } else if (bCfg.style === "swallowtail") {
+      block(3.8, 3.6, 0.32, 0, 1.2, 0, mat(bCfg.cloth), panel);
+      for (const tx of [-1.25, 1.25]) {
+        block(1.3, 1.4, 0.32, tx, -0.2, 0, mat(bCfg.cloth), panel);
+        block(1.3, 0.38, 0.38, tx, -0.58, 0, mat(bCfg.fringe), panel);
+      }
+      block(4.05, 0.4, 0.38, 0, 4.5, 0, mat(bCfg.trim), panel);
+      block(0.32, 3.6, 0.38, -1.85, 1.2, 0, mat(bCfg.trim), panel);
+      block(0.32, 3.6, 0.38, 1.85, 1.2, 0, mat(bCfg.trim), panel);
+      addBannerEmblem(panel, 0, 1.4, 0);
+    } else {
+      // Gonfalon / Labarum full ceremonial drop panel
+      block(3.8, 4.8, 0.32, 0, 0.1, 0, mat(bCfg.cloth), panel);
+      block(4.05, 0.42, 0.38, 0, 4.58, 0, mat(bCfg.trim), panel);
+      block(0.32, 4.8, 0.38, -1.85, 0.1, 0, mat(bCfg.trim), panel);
+      block(0.32, 4.8, 0.38, 1.85, 0.1, 0, mat(bCfg.trim), panel);
+      for (let t = -1.35; t <= 1.36; t += 0.9) {
+        block(0.45, 0.75, 0.34, t, -0.65, 0, mat(bCfg.fringe), panel);
+      }
+      if (bCfg.style === "labarum") {
+        block(3.1, 0.65, 0.36, 0, 3.65, 0, mat(bCfg.accent), panel);
+        block(3.1, 0.65, 0.36, 0, 0.25, 0, mat(bCfg.accent), panel);
+      }
+      addBannerEmblem(panel, 0, 0.95, 0);
+    }
+
+    // Fluttering cloth ribbons hanging off crossbar ends
+    for (const rSide of [-1, 1]) {
+      const rp = new THREE.Group();
+      rp.position.set(px + rSide * 2.15, 12.5, pz);
+      block(0.32, 2.7, 0.22, 0, -2.7, 0, mat(bCfg.ribbon), rp);
+      bannerGroup.add(rp);
+      bannerFlaps.push({ mesh: rp, axis: "x", base: 0.12, amp: 0.14, phase: side * 0.9 + rSide * 1.4 });
+    }
+
+    // Optional hanging glowing glass lanterns beneath outer crossbar tips
+    if (bCfg.lantern) {
+      const lx = px + side * 2.2;
+      block(0.18, 0.9, 0.18, lx, 11.7, pz, mat(bCfg.trim), bannerGroup);
+      block(0.85, 1.1, 0.85, lx, 10.6, pz, new THREE.MeshBasicMaterial({ color: "#ffe27a" }), bannerGroup);
+      block(0.95, 0.25, 0.95, lx, 10.45, pz, mat(bCfg.trim), bannerGroup);
+      block(0.95, 0.25, 0.95, lx, 11.65, pz, mat(bCfg.trim), bannerGroup);
+      const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: getHaloTex(), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.9,
+      }));
+      halo.position.set(lx, 11.15, pz);
+      halo.scale.set(5.2, 5.2, 1);
+      bannerGroup.add(halo);
+      bannerHalos.push({ sprite: halo, phase: side * 1.3 });
+    }
+  }
+  if (bCfg.bunting) {
+    // Festive market bunting cord spanning above the procession between the two poles
+    const bCols = bCfg.buntingColors || ["#e03c45", "#ffd166", "#2ba6a4"];
+    block(15.6, 0.16, 0.16, 0, 12.2, 4.6, mat("#fff5db"), bannerGroup);
+    for (let i = 0; i < 7; i++) {
+      const bx = -6.0 + i * 2.0;
+      const dip = (1 - Math.pow(bx / 7.8, 2)) * 0.65;
+      const pv = new THREE.Group();
+      pv.position.set(bx, 12.25 - dip, 4.6);
+      block(1.3, 1.35, 0.24, 0, -1.35, 0, mat(bCols[i % bCols.length]), pv);
+      block(0.75, 0.65, 0.24, 0, -2.0, 0, mat(bCols[(i + 1) % bCols.length]), pv);
+      bannerGroup.add(pv);
+      bannerFlaps.push({ mesh: pv, axis: "x", base: 0.1, amp: 0.18, phase: i * 0.85 });
+    }
+  }
+  procGroup.add(bannerGroup);
 
   const procMembers = [];
   const addProc = (slugs, ox, oz, look, vestment = null) => {
@@ -376,10 +526,10 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
     procMembers.push(p);
   };
   const procLook0 = randomLook();
-  addProc(["server-cross-walk", "server-cross-idle", "server-idle"], 0, 0, { ...procLook0, shirt: "#c8262f" });
-  addProc(["server-candle-walk", "server-candle-idle"], -5.2, 2.2, { ...randomLook(), shirt: "#c8262f" });
-  addProc(["server-candle-walk", "server-candle-idle"], 5.2, 2.2, { ...randomLook(), shirt: "#c8262f" });
-  addProc(["priest-mass-walk", "priest-idle"], 0, 7.0, randomLook(), SEASON_VESTMENT);
+  addProc(["server-cross-walk", "server-cross-idle", "server-idle"], 0, 0, { ...procLook0, shirt: fl.serverShirt || "#c8262f" });
+  addProc(["server-candle-walk", "server-candle-idle"], -5.2, 2.2, { ...randomLook(), shirt: fl.serverShirt || "#c8262f" });
+  addProc(["server-candle-walk", "server-candle-idle"], 5.2, 2.2, { ...randomLook(), shirt: fl.serverShirt || "#c8262f" });
+  addProc(["priest-mass-walk", "priest-idle"], 0, 7.0, randomLook(), fl.vestment || SEASON_VESTMENT);
   addProc(["man-walk", "man-idle"], -5.5, 7.6, randomLook(Math.random, { clothes: true }));
   addProc(["woman-walk", "woman-idle"], 5.5, 7.6, randomLook(Math.random, { clothes: true }));
   addProc(["child-walk", "child-idle"], -4.5, 13.0, randomLook(Math.random, { clothes: true }));
@@ -389,10 +539,52 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
   // Player Advance Crew actor(s) — start facing away (-Z, Math.PI) up the road. Two players: his same helper model twice, one in
   // Blue (a blue shirt and a blue ring on the ground) and one in Red.
   const crewActors = [];
-  const addCrew = (look, ringHex, info = crewInfo) => {
+  const crewFlaps = [];
+  const attachCrewAccessory = (targetGroup, cfg) => {
+    if (!cfg?.accessory) return;
+    if (cfg.accessory === "cape") {
+      block(3.4, 0.52, 0.9, 0, 3.85, -1.55, mat(cfg.accTrim), targetGroup);
+      const pv = new THREE.Group();
+      pv.position.set(0, 4.05, -1.75);
+      block(3.15, 3.1, 0.34, 0, -3.1, 0, mat(cfg.accColor), pv);
+      block(3.2, 0.45, 0.38, 0, -3.18, 0, mat(cfg.accTrim), pv);
+      targetGroup.add(pv);
+      crewFlaps.push({ mesh: pv, base: 0.16, amp: 0.18, phase: crewActors.length * 1.3 });
+    } else if (cfg.accessory === "sash") {
+      block(4.0, 0.55, 3.3, 0, 2.35, -0.05, mat(cfg.accColor), targetGroup);
+      const diag = block(0.75, 2.8, 3.35, 0, 2.55, -0.08, mat(cfg.accTrim), targetGroup);
+      diag.rotation.z = 0.55;
+      const pv = new THREE.Group();
+      pv.position.set(-1.75, 2.6, -1.75);
+      block(0.55, 2.0, 0.28, 0, -2.0, 0, mat(cfg.accColor), pv);
+      targetGroup.add(pv);
+      crewFlaps.push({ mesh: pv, base: 0.18, amp: 0.2, phase: crewActors.length * 1.1 });
+    } else if (cfg.accessory === "pennant") {
+      block(0.28, 6.2, 0.28, -2.15, 2.5, -1.35, mat("#5c3d22"), targetGroup);
+      const pv = new THREE.Group();
+      pv.position.set(-2.15, 7.6, -1.4);
+      block(2.1, 1.0, 0.22, -1.05, 0, 0, mat(cfg.accColor), pv);
+      block(1.2, 0.42, 0.24, -1.5, -0.1, 0, mat(cfg.accTrim), pv);
+      targetGroup.add(pv);
+      crewFlaps.push({ mesh: pv, axis: "y", base: 0.25, amp: 0.22, phase: crewActors.length * 1.2 });
+    } else if (cfg.accessory === "lantern") {
+      block(3.9, 0.42, 3.25, 0, 2.35, -0.05, mat(cfg.accTrim), targetGroup);
+      block(0.75, 0.95, 0.75, 2.25, 2.05, -0.5, new THREE.MeshBasicMaterial({ color: cfg.accColor }), targetGroup);
+      block(0.85, 0.22, 0.85, 2.25, 1.9, -0.5, mat("#3a3e4d"), targetGroup);
+      block(0.85, 0.22, 0.85, 2.25, 2.95, -0.5, mat("#3a3e4d"), targetGroup);
+      const halo = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: getHaloTex(), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.85,
+      }));
+      halo.position.set(2.25, 2.5, -0.5);
+      halo.scale.set(4.5, 4.5, 1);
+      targetGroup.add(halo);
+    }
+  };
+  const addCrew = (look, ringHex, info = crewInfo, vestment = fl.vestment || SEASON_VESTMENT, accCfg = null) => {
     const slugs = info?.id ? [`crew-${info.id}-walk`, info.voxWalk, info.voxIdle, `crew-${info.id}-idle`] : [info.voxWalk, info.voxIdle];
-    const actor = makePerson(slugs, look, 1.12, SEASON_VESTMENT, { strideScale: 2.8, maxCyclesPerSec: 2.5 });
+    const actor = makePerson(slugs, look, 1.12, vestment, { strideScale: 2.8, maxCyclesPerSec: 2.5 });
     actor.g.rotation.y = Math.PI;
+    attachCrewAccessory(actor.g, accCfg);
     scene.add(actor.g);
     // Subtle reach ring around advance crew
     const ring = new THREE.Mesh(
@@ -411,9 +603,17 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
   };
   const baseLook = randomLook();
   if (together) {
-    addCrew({ ...baseLook, shirt: "#2f7de1", dress: "#2f7de1", belt: "#f4efe2" }, "#2f7de1", crews?.blue);
-    addCrew({ ...baseLook, shirt: "#e0453f", dress: "#e0453f", belt: "#f4efe2" }, "#e0453f", crews?.red);
-  } else addCrew({ ...baseLook, shirt: "#2e5fa8", dress: "#c8262f", belt: "#f4efe2" }, "#fff1a8");
+    addCrew({ ...baseLook, shirt: "#2f7de1", dress: "#2f7de1", belt: bCfg.trim || "#f4efe2" }, "#2f7de1", crews?.blue, fl.crew.vestment || SEASON_VESTMENT, { accessory: "cape", accColor: "#2f7de1", accTrim: bCfg.trim || "#f4efe2" });
+    addCrew({ ...baseLook, shirt: "#e0453f", dress: "#e0453f", belt: bCfg.trim || "#f4efe2" }, "#e0453f", crews?.red, fl.crew.vestment || SEASON_VESTMENT, { accessory: "cape", accColor: "#e0453f", accTrim: bCfg.trim || "#f4efe2" });
+  } else {
+    addCrew(
+      { ...baseLook, shirt: fl.crew.shirt || "#2e5fa8", dress: fl.crew.dress || "#c8262f", belt: fl.crew.belt || "#f4efe2", voxelMap: fl.crew.voxelMap },
+      fl.crew.ring || "#fff1a8",
+      crewInfo,
+      fl.crew.vestment || fl.vestment || SEASON_VESTMENT,
+      fl.crew
+    );
+  }
 
   const obMeshes = new Map();
   let bellFxTimer = 0;
@@ -676,6 +876,14 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       if (walkingProc) pm.step(0, procGroup.position.z, ground, dt);
       else { pm.resetWalk(); animFrames(pm.idleMesh, time); }
     }
+    bannerGroup.visible = !g.arriving || procZ + 4.6 >= CHURCH_STOP_Z - 1.5;
+    for (const f of bannerFlaps) {
+      f.mesh.rotation[f.axis || "x"] = f.base + Math.sin(time * (walkingProc ? 4.8 : 2.2) + f.phase) * f.amp;
+    }
+    for (const bh of bannerHalos) {
+      const s = (night ? 6.4 : 4.6) + Math.sin(time * 7 + bh.phase) * 0.4;
+      bh.sprite.scale.set(s, s, 1);
+    }
     const litProc = g.candles > 0;
     for (const ch of candleHalos) {
       ch.sprite.visible = litProc;
@@ -695,6 +903,8 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       actor.g.rotation.y += diff * Math.min(1, dt * 18);
       actor.setWalk(c.moving);
       if (c.moving) actor.step(c.x, c.z, 0, dt); else { actor.resetWalk(); animFrames(actor.idleMesh, time); }
+      const flp = crewFlaps[i];
+      if (flp) flp.mesh.rotation[flp.axis || "x"] = flp.base + Math.sin(time * (c.moving ? 9.5 : 3.0) + flp.phase) * (c.moving ? flp.amp : flp.amp * 0.35);
       ring.position.set(c.x, 0.25, c.z);
       ring.material.opacity = c.fixingId ? 0.6 : together ? 0.4 : 0.24;
     });

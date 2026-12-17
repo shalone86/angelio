@@ -74,7 +74,7 @@ const CAST_VARIATIONS = {
 export const CHECKLISTS = [
   {
     id: "jesse-tree", title: "Jesse Tree: tree, box and ornaments", game: "Jesse Tree (home page, Advent)",
-    note: "The Jesse Tree on the home page in Advent: one prize box a day, Creation to the Nativity, from your family's Jesse Tree Adventure sheet. Every piece here is a prop, never a person: Mary is a lily, Gabriel a herald's trumpet, the Nativity an empty manger under the star (until you make the people). Each one is built in for now. Download mine, change it in MagicaVoxel and upload it with the same name, and yours is used instead.",
+    note: "The Jesse Tree on the home page in Advent: one prize box a day, Creation to the Nativity, following your 28-day plan (Dec 2026). Jesse (day 13, a stump with one green shoot) and Manna in the Desert (day 9, the golden jar of manna) are new stand-ins of mine for you to replace. Every piece here is a prop, never a person: Mary is a lily, Gabriel a herald's trumpet, the Nativity an empty manger under the star (until you make the people). Each one is built in for now. Download mine, change it in MagicaVoxel and upload it with the same name, and yours is used instead.",
     items: JESSE_ITEMS,
   },
   {

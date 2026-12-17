@@ -1,6 +1,6 @@
 {
  "source": "Angelio Studio",
- "built": "2026-12-15",
+ "built": "2026-12-17",
  "courses": [
   {
    "id": "intro-to-byzantine-rite",
@@ -135,6 +135,17 @@
    "items": [
     "who-is-god",
     "what-is-the-trinity"
+   ]
+  },
+  {
+   "id": "celebrate",
+   "title": "How We Celebrate",
+   "emoji": "📘",
+   "items": [
+    "what-is-christmas-3d",
+    "what-is-advent-3d",
+    "what-is-philips-fast-3d",
+    "what-is-epiphany-3d"
    ]
   }
  ],
@@ -4031,8 +4042,8 @@
   {
    "id": "who-is-god",
    "title": "Who Is God?",
-   "lesson3d": "media/studio/2026/12/click-along-902b6e.json",
-   "poster": "media/studio/2026/12/poster-94fd28.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-4a86e4.json",
+   "poster": "media/studio/2026/12/poster-b4656c.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4108,13 +4119,13 @@
      "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
     }
    ],
-   "date": "2026-12-15"
+   "date": "2026-12-17"
   },
   {
    "id": "what-is-the-trinity",
    "title": "What Is the Trinity?",
-   "lesson3d": "media/studio/2026/12/click-along-bafd49.json",
-   "poster": "media/studio/2026/12/poster-77d5c7.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-4a0c75.json",
+   "poster": "media/studio/2026/12/poster-eb2241.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4171,7 +4182,7 @@
     "At Jesus' baptism, the Holy Spirit came down like a what? A dove, a lion, or an eagle?",
     "A dove! And when you were baptized, the Trinity was there too. The Catechism says",
     "“Christians are baptized in the name of the Father and of the Son and of the Holy Spirit” (Catechism 233)",
-    "At your baptism, the priest poured water over you and said those very words. Now every time we make the Sign of the Cross, we say them again. In the name of the Father, and of the Son, and of the Holy Spirit. Amen!",
+    "At your baptism, the priest immersed you in the water or poured water over you three times and said those very words. Now every time we make the Sign of the Cross, we say them again. In the name of the Father, and of the Son, and of the Holy Spirit. Amen!",
     "Jesus is the Son. Tap the Son on our picture!",
     "Why does God want us to know he is a Trinity? Because God is love. The Catechism says",
     "“God himself is an eternal exchange of love, Father, Son and Holy Spirit, and he has destined us to share in that exchange.” (Catechism 221)",
@@ -4195,7 +4206,407 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P16.HTM"
     }
    ],
-   "date": "2026-12-15"
+   "date": "2026-12-17"
+  },
+  {
+   "id": "what-is-christmas-3d",
+   "title": "What Is Christmas?",
+   "lesson3d": "media/studio/2026/12/click-along-34d3a4.json",
+   "poster": "media/studio/2026/12/poster-5f7e87.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Who were the first to see baby Jesus?",
+     "choices": [
+      "Shepherds",
+      "Kings and queens",
+      "Soldiers"
+     ],
+     "answer": 0,
+     "why": "Jesus was born in a humble stable, and simple shepherds were the first to see him."
+    },
+    {
+     "type": "choice",
+     "q": "What did the angels bring baby Jesus? A song, gold, or a star?",
+     "choices": [
+      "A song",
+      "Gold",
+      "A star"
+     ],
+     "answer": 0,
+     "why": "An angel told the shepherds the good news, and the angels praised God."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? On Holy Eve, Byzantine families put straw under the tablecloth, like the manger.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "On Holy Eve, Byzantine families make the table like Bethlehem: straw under the tablecloth, a candle like the star, a meatless supper, then church."
+    },
+    {
+     "type": "choice",
+     "q": "What is Christmas?",
+     "choices": [
+      "At Christmas, God's Son was born as a baby for us.",
+      "At Christmas, Jesus comes back at the end of time.",
+      "Christmas is only about getting presents."
+     ],
+     "answer": 0,
+     "why": "At Christmas, God's Son was born as a baby for us."
+    }
+   ],
+   "transcript": [
+    "Merry Christmas! Today we celebrate the day Jesus was born. The Catechism tells us where the King of the world was born.",
+    "“Jesus was born in a humble stable, into a poor family. Simple shepherds were the first witnesses to this event.” (Catechism 525)",
+    "God's Son could have been born in a palace. Instead he was born where animals lived, and the first visitors were shepherds from the fields. That shows us God loves the little and the poor, and he came for everyone.",
+    "So, who were the first to see baby Jesus? Shepherds, kings and queens, or soldiers?",
+    "A Byzantine catechism tells us how all of creation welcomed baby Jesus.",
+    "“angels — their song; the heavens — a star; the magi — gold, frankincense, and myrrh; the shepherds — their wonder” (Christ – Our Pascha 195)",
+    "Everyone gave baby Jesus what they had. Let's bring their gifts! Put each one by the manger.",
+    "The angels sang, the sky gave a star, the wise men brought treasure, and the shepherds gave their wonder. That's what a nativity scene shows. What can you give Jesus this Christmas?",
+    "In Byzantine families, Christmas Eve is a very special night. Their catechism explains.",
+    "“Every home becomes a Bethlehem of the family” (Christ – Our Pascha 196)",
+    "On Holy Eve, the table becomes Bethlehem: straw goes under the tablecloth like the manger, a candle shines like the star, and the family shares a meatless supper. Then everyone goes to church to celebrate Jesus' birth!",
+    "Back home, let's light the Holy Eve candle, like the star. Tap it!",
+    "It's shining, just like the star over Bethlehem!",
+    "Now you're the teacher! Your class wants to know what Christmas is. Which sentence goes on the board? God's Son was born as a baby for us, Jesus comes back at the end of time, or Christmas is only about presents?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Four quick questions.",
+    "Great remembering! Merry Christmas! And as Byzantine Christians say, Christ is born! Glorify him!"
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1L.HTM"
+    },
+    {
+     "label": "The Bible",
+     "url": "https://bible.usccb.org/bible/luke/2"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "The Bible",
+     "url": "https://bible.usccb.org/bible/matthew/2"
+    },
+    {
+     "label": "Byzantine Catholic Archeparchy of Pittsburgh: The Traditional Byzantine Celebration of the Feast of the Nativity",
+     "url": "https://archpitt.org/?p=7357"
+    }
+   ],
+   "date": "2026-12-16"
+  },
+  {
+   "id": "what-is-advent-3d",
+   "title": "What Is Advent?",
+   "lesson3d": "media/studio/2026/12/click-along-8b212f.json",
+   "poster": "media/studio/2026/12/poster-b50d2e.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "How many comings of Jesus does Advent get us ready for?",
+     "choices": [
+      "One",
+      "Two",
+      "Three"
+     ],
+     "answer": 1,
+     "why": "In Advent the Church gets us ready for Jesus' two comings."
+    },
+    {
+     "type": "choice",
+     "q": "Which week gets the pink candle? Week one, week three, or week four?",
+     "choices": [
+      "Week 1",
+      "Week 3",
+      "Week 4"
+     ],
+     "answer": 1,
+     "why": "The wreath has three purple candles and one pink one, and we light a new one each week."
+    },
+    {
+     "type": "choice",
+     "q": "Which candle do we light first? Purple, or pink?",
+     "choices": [
+      "Purple",
+      "Pink"
+     ],
+     "answer": 0,
+     "why": "The wreath has three purple candles and one pink one, and we light a new one each week."
+    },
+    {
+     "type": "choice",
+     "q": "What is Advent?",
+     "choices": [
+      "Advent is four weeks of getting ready for Jesus.",
+      "Advent is the week we open our presents.",
+      "Advent is the end of the Christmas season."
+     ],
+     "answer": 0,
+     "why": "Advent is four weeks of getting ready for Jesus."
+    }
+   ],
+   "transcript": [
+    "Christmas is coming! The weeks before it are called Advent. The Catechism tells us what the Church is doing in Advent.",
+    "“by sharing in the long preparation for the Saviour's first coming, the faithful renew their ardent desire for his second coming.” (Catechism 524)",
+    "Jesus came the first time as a baby in Bethlehem. He promised to come again at the end of time. In Advent we remember how long God's people waited for him, and we get our hearts ready for both comings!",
+    "So, Advent gets us ready for how many comings of Jesus? One, two, or three?",
+    "Two comings! Now let's build our wreath. It gets three purple candles, and one pink candle for the third week, when we rejoice. Put them on, week by week.",
+    "Why is one candle pink? The third Sunday of Advent is called Gaudete Sunday, and gaudete means rejoice! We're halfway through Advent, so we light a happy pink candle. The priest can wear pink that day too.",
+    "Now light the first purple candle. Tap it!",
+    "You lit it! One purple candle for the first week of Advent.",
+    "Now you're the teacher! Your class wants to know what Advent is. Which sentence goes on the board? Four weeks of getting ready for Jesus, the week we open our presents, or the end of the Christmas season?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Four quick questions.",
+    "Great remembering! Next week, we light the second purple candle. See you then!"
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1L.HTM"
+    },
+    {
+     "label": "Universal Norms on the Liturgical Year and the Calendar",
+     "url": "https://www.catholicculture.org/culture/library/view.cfm?id=10842"
+    },
+    {
+     "label": "The Bible",
+     "url": "https://bible.usccb.org/bible/matthew/2"
+    },
+    {
+     "label": "The Bible",
+     "url": "https://bible.usccb.org/bible/john/14"
+    },
+    {
+     "label": "United States Conference of Catholic Bishops",
+     "url": "https://www.usccb.org/prayer-worship/liturgical-year/advent"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "General Instruction of the Roman Missal",
+     "url": "https://www.usccb.org/prayer-and-worship/the-mass/general-instruction-of-the-roman-missal/girm-chapter-6"
+    }
+   ],
+   "date": "2026-12-16"
+  },
+  {
+   "id": "what-is-philips-fast-3d",
+   "title": "What Is Philip's Fast?",
+   "lesson3d": "media/studio/2026/12/click-along-0b1dda.json",
+   "poster": "media/studio/2026/12/poster-0b56f7.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Why is it called Philip's Fast?",
+     "choices": [
+      "Saint Philip made the first wreath.",
+      "It starts right after Saint Philip's feast.",
+      "Saint Philip was born at Christmas."
+     ],
+     "answer": 1,
+     "why": "It starts right after Saint Philip's feast."
+    },
+    {
+     "type": "choice",
+     "q": "About how many weeks does Philip's Fast last? Four, six, or ten?",
+     "choices": [
+      "About 4 weeks",
+      "About 6 weeks",
+      "About 10 weeks"
+     ],
+     "answer": 1,
+     "why": "About 6 weeks."
+    },
+    {
+     "type": "choice",
+     "q": "How many days is Philip's Fast? Four, forty, or a hundred?",
+     "choices": [
+      "4 days",
+      "40 days",
+      "100 days"
+     ],
+     "answer": 1,
+     "why": "40 days."
+    },
+    {
+     "type": "choice",
+     "q": "What do we do in Philip's Fast?",
+     "choices": [
+      "We pray, fast and give, to get ready for Jesus.",
+      "We eat lots of sweets.",
+      "We wait for Saint Philip to visit."
+     ],
+     "answer": 0,
+     "why": "We pray, fast and give, to get ready for Jesus."
+    }
+   ],
+   "transcript": [
+    "Christmas is coming! In the East, Byzantine Catholics get ready with a fast. Their catechism says why.",
+    "“During the course of this Fast, the Church prepares us for the luminous feast of the Nativity of Christ.” (Christ – Our Pascha 175)",
+    "It's called Philip's Fast. The feast of Saint Philip the Apostle is on November fourteenth, and the fast starts the very next day.",
+    "So, why is it called Philip's Fast? Saint Philip made the first wreath. It starts right after Saint Philip's feast. Or, Saint Philip was born at Christmas?",
+    "Philip's Fast lasts forty days, from November fifteenth all the way to Christmas Eve. That's longer than Advent in the West, which has four Sundays. Some families keep a wreath at home, with six candles, one for each week.",
+    "Let's build our wreath! Put on one candle for each week of the fast.",
+    "Now light the first candle, for the first week. Tap it!",
+    "You lit it! One candle for the first week. Each week, families light one more.",
+    "What do we do in a fast? We pray more. Our family eats simpler food. And we give to people in need. The Catechism names all three: fasting, prayer, and almsgiving. Almsgiving means giving to the poor.",
+    "Now you're the teacher! Your class wants to know what we do in Philip's Fast. Which sentence goes on the board? We pray, fast and give. We eat lots of sweets. Or, we wait for Saint Philip to visit.",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Four quick questions.",
+    "Great remembering! Keep praying, fasting and giving, and get ready for Christmas. See you next week!"
+   ],
+   "sources": [
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church, 1203",
+     "url": "https://www.vatican.va/archive/ENG0015/__P3C.HTM"
+    },
+    {
+     "label": "Our Sunday Visitor: How Byzantine Catholics prepare for the Nativity (Dec 17, 2018)",
+     "url": "https://www.oursundayvisitor.com/how-byzantine-catholics-prepare-for-the-nativity-and-theophany/"
+    },
+    {
+     "label": "Ukrainian Greek Catholic Church: Nativity Fast has begun (Nov 16, 2024)",
+     "url": "https://ugcc.ua/en/data/nativity-fast-has-begun-what-are-the-rules-and-teachings-of-the-church-1286/"
+    },
+    {
+     "label": "Wikipedia: Nativity Fast",
+     "url": "https://en.wikipedia.org/wiki/Nativity_Fast"
+    },
+    {
+     "label": "USCCB: What is Advent?",
+     "url": "https://www.usccb.org/prayer-worship/liturgical-year/advent"
+    },
+    {
+     "label": "Fr Ernesto Obregon (Orthodox), via silouanthompson.net (2010)",
+     "url": "https://silouanthompson.net/2010/11/248/"
+    },
+    {
+     "label": "Catechism of the Catholic Church, 1434",
+     "url": "https://www.vatican.va/archive/ENG0015/__P4B.HTM"
+    },
+    {
+     "label": "Catechism of the Catholic Church, 2043",
+     "url": "https://www.vatican.va/archive/ENG0015/__P75.HTM"
+    }
+   ],
+   "date": "2026-12-16"
+  },
+  {
+   "id": "what-is-epiphany-3d",
+   "title": "What Is Epiphany?",
+   "lesson3d": "media/studio/2026/12/click-along-9bf490.json",
+   "poster": "media/studio/2026/12/poster-3a1d8b.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What led the wise men to Jesus?",
+     "choices": [
+      "A star",
+      "A map",
+      "An angel"
+     ],
+     "answer": 0,
+     "why": "Wise men from the east followed his star to Jesus, worshiped him and gave him gifts."
+    },
+    {
+     "type": "choice",
+     "q": "Which gift is for a king? Gold, frankincense, or myrrh?",
+     "choices": [
+      "Gold",
+      "Frankincense",
+      "Myrrh"
+     ],
+     "answer": 0,
+     "why": "Gold is for a king, frankincense for God, and myrrh for the one who would die and be buried for us."
+    },
+    {
+     "type": "choice",
+     "q": "What do the letters C, M, B ask for? May Christ bless this house, count my blessings, or cookies, milk and bread?",
+     "choices": [
+      "May Christ bless this house",
+      "Count my blessings",
+      "Cookies, milk and bread"
+     ],
+     "answer": 0,
+     "why": "Many families bless their home at Epiphany, chalking the year and C+M+B over the door, for \"May Christ bless this house\"."
+    },
+    {
+     "type": "choice",
+     "q": "What is the Epiphany?",
+     "choices": [
+      "Epiphany is when the wise men came to worship Jesus.",
+      "Epiphany is the night Jesus was born.",
+      "Epiphany is the day Jesus went back to heaven."
+     ],
+     "answer": 0,
+     "why": "Wise men from the east followed his star to Jesus, worshiped him and gave him gifts."
+    }
+   ],
+   "transcript": [
+    "After Christmas comes a great feast, the Epiphany! The Catechism tells us what it means.",
+    "“The Epiphany is the manifestation of Jesus as Messiah of Israel, Son of God and Saviour of the world.” (Catechism 528)",
+    "Manifestation means showing. On the Epiphany, God shows the whole world who Jesus is!",
+    "When Jesus was born in Bethlehem, wise men called magi came from the east. They said, we saw his star rise, and we have come to worship him! The star went ahead of them, until it stopped over the place where the child was.",
+    "They went inside and saw the child with Mary his mother. They bowed down low and worshiped him. Then they opened their treasures and gave him gifts.",
+    "So, what led the wise men to Jesus? A star, a map, or an angel?",
+    "A star! The Bible doesn't say how many wise men there were. They brought three gifts, so we usually show three, and old stories call them Caspar, Melchior, and Balthasar. Long before, the prophet Isaiah said that kings would come to God's light, and people would come bringing gold and frankincense. That's why we call them the three kings!",
+    "The wise men weren't from Israel. They came from the east, from other nations. So the Epiphany shows that Jesus came to save everyone in the whole world!",
+    "Now let's bring the gifts! Long ago, Saint Irenaeus saw a meaning in each one. Gold is for a king. Frankincense is for God. And myrrh is for the one who would die and be buried for us. Put each gift in front of baby Jesus.",
+    "You gave all three gifts! On the Epiphany, many families bless their home. With blessed chalk, they write the year and the letters C, M, B over the door. Those are the wise men's first letters. They also stand for Christus mansionem benedicat. That means, may Christ bless this house!",
+    "Let's write it over our door. Tap the top of the door!",
+    "Now you're the teacher! Your class wants to know what the Epiphany is. Which sentence goes on the board? The wise men came to worship Jesus, the night Jesus was born, or the day Jesus went back to heaven?",
+    "Your class learned it! You're a great teacher.",
+    "The Epiphany is on January sixth. In some places, it moves to the Sunday between January second and eighth. In the Eastern Churches, this feast is called Theophany, and it's about Jesus' baptism. That's a lesson of its own!",
+    "Let's remember! Four quick questions.",
+    "Great remembering! Happy Epiphany! See you next time."
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1L.HTM"
+    },
+    {
+     "label": "The Bible (NABRE)",
+     "url": "https://bible.usccb.org/bible/matthew/2"
+    },
+    {
+     "label": "Catholic Encyclopedia (1910): Magi",
+     "url": "https://www.newadvent.org/cathen/09527a.htm"
+    },
+    {
+     "label": "The Bible (NABRE)",
+     "url": "https://bible.usccb.org/bible/isaiah/60"
+    },
+    {
+     "label": "Directory on Popular Piety and the Liturgy",
+     "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html"
+    },
+    {
+     "label": "St. Irenaeus, Against Heresies, Book III",
+     "url": "https://www.newadvent.org/fathers/0103309.htm"
+    },
+    {
+     "label": "Universal Norms on the Liturgical Year and the Calendar",
+     "url": "https://www.catholicculture.org/culture/library/view.cfm?id=10842"
+    },
+    {
+     "label": "Catholic Encyclopedia (1909): Epiphany",
+     "url": "https://www.newadvent.org/cathen/05504c.htm"
+    }
+   ],
+   "date": "2026-12-17"
   }
  ],
  "songs": [

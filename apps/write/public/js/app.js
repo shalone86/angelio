@@ -897,7 +897,7 @@ const ASK = {
   // Type a full sentence (exact/multi-variant match with smart capital, punctuation & word diagnostics).
   async "type-sentence"(q, ctx) {
     document.body.classList.add("has-qwerty");
-    let unbind = () => {}, idleTimer = 0, stuck = null;
+    let unbind = () => {}, idleTimer = 0, stuck = null, forgot = null;
     try {
       const promptCard = q.model
         ? `<div class="scene-badge" aria-hidden="true">${q.emoji ?? "✍️"}</div>
@@ -920,7 +920,7 @@ const ASK = {
       const keyHints = S.settings().keyHints ?? "auto";
       let tries = 0, manualGuide = false, idleGuide = false, ed = null;
       const now = { text: q.prefill ?? "", done: false };
-      const forgot = createForgotGuard({ ctx, writeBox, alertEl, getEd: () => ed });
+      forgot = createForgotGuard({ ctx, writeBox, alertEl, getEd: () => ed });
 
       const guideFor = (text, shift, done) => {
         if (!done) {
@@ -1002,7 +1002,7 @@ const ASK = {
       ctx.tell("Here's one great way to write it.", `Here's one great way to write it. ${q.answer}`);
       await new Promise((r) => setTimeout(r, 1800));
     } finally {
-      clearTimeout(idleTimer); forgot.clear(); unbind(); stuck?.stop();
+      clearTimeout(idleTimer); forgot?.clear(); unbind(); stuck?.stop();
       document.body.classList.remove("has-qwerty");
     }
   },
@@ -1010,7 +1010,7 @@ const ASK = {
   // Open-ended Grades 3–4 original sentence writing checked live by the 4-part Writer's Checklist.
   async "write-free"(q, ctx) {
     document.body.classList.add("has-qwerty");
-    let unbind = () => {};
+    let unbind = () => {}, forgot = null;
     try {
       ctx.board.innerHTML = `${boardContextHtml(q)}
         <div class="checklist" aria-live="polite"></div>
@@ -1030,7 +1030,7 @@ const ASK = {
       const alertEl = ctx.board.querySelector(".forgot-alert");
       const modelSlot = ctx.board.querySelector(".model-slot");
       let tries = 0, ed = null;
-      const forgot = createForgotGuard({ ctx, writeBox, alertEl, getEd: () => ed });
+      forgot = createForgotGuard({ ctx, writeBox, alertEl, getEd: () => ed });
       ctx.onHint = () => { if (forgot.active) forgot.escalate(); };
       ctx.onCleanup?.(() => forgot.clear());
 

@@ -16,12 +16,14 @@ import { leadIn, praise, tryAgain } from "./kit/vary.js";
 import { esc, starsHtml, starsFor, nextButton, say, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { ASK, spoken, answerText } from "./quiz.js";
 import { afterVoice, beforeWhy } from "./quiz-voice.js";
+import { quizTip, QUIZ_TIP } from "./quiz-tip.js";
 import { SCENES, sceneIdForCourse } from "./course-scenes.js";
 import { mountScene } from "./scene-hero.js";
 import { seasonOn, matchesSeason } from "./season.js";
 import { vary } from "./kit/vary.js";
 import { cleanPlayer, playable, timedLines } from "./song3d/data.js";
 import { backTarget, lengthLabel } from "./nav.js";
+import { search, resultLine } from "./search.js";
 
 const app = document.getElementById("app");
 let LIB = { courses: [], albums: [], lessons: [], songs: [] };
@@ -196,6 +198,48 @@ function seasonShelf() {
   </section>`;
 }
 
+// ───────── the search bar on home: courses, albums, lessons and songs by title (search.js) ─────────
+
+const SEARCH_KEY = "watch:search"; // the words typed, kept for this visit so Back from a video lands on the results
+const searchBar = () => `
+    <form class="watch-search" role="search" action="#" onsubmit="return false">
+      <label class="watch-search-box"><span aria-hidden="true">🔎</span>
+        <input type="search" placeholder="Find a lesson or song" aria-label="Find a lesson or song" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false">
+        <button type="button" class="watch-search-clear" aria-label="Clear" hidden>✕</button>
+      </label>
+    </form>
+    <section class="watch-search-results" aria-live="polite" hidden></section>`;
+function wireSearch() {
+  const input = app.querySelector(".watch-search input"), out = app.querySelector(".watch-search-results");
+  const clear = app.querySelector(".watch-search-clear");
+  let stopThumbs = () => {}, sayTimer = 0, lastSaid = "";
+  const cardFor = ({ kind, item }) => kind === "course" ? groupCard(`#/course/${item.id}`, item, LIB.lessons, "lessons")
+    : kind === "album" ? groupCard(`#/album/${item.id}`, item, LIB.songs, "songs")
+    : kind === "lesson" ? card(`#/lesson/${item.id}`, item, item.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(item.id).stars)}</span>` : "")
+    : card(`#/song/${item.id}`, item);
+  const show = (q, { quiet = false } = {}) => {
+    stopThumbs(); clearTimeout(sayTimer);
+    try { q ? sessionStorage.setItem(SEARCH_KEY, q) : sessionStorage.removeItem(SEARCH_KEY); } catch { /* ignore */ }
+    const on = !!q.trim();
+    app.classList.toggle("searching", on);
+    clear.hidden = !q;
+    out.hidden = !on;
+    if (!on) { out.innerHTML = ""; lastSaid = ""; stopThumbs = () => {}; return; }
+    const found = search(LIB, q), line = resultLine(found.length);
+    out.innerHTML = `<p class="watch-search-line">${esc(line)}</p>${found.length ? `<div class="video-grid">${found.map(cardFor).join("")}</div>` : ""}`;
+    stopThumbs = mountCourseThumbs(out);
+    // Read the result aloud once the typing stops (not on every letter, and not the same line twice).
+    if (!quiet) sayTimer = setTimeout(() => { if (line !== lastSaid) { lastSaid = line; speak(line); } }, 900);
+  };
+  input.addEventListener("input", () => show(input.value));
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter") input.blur(); }); // closes the phone keyboard
+  clear.addEventListener("click", () => { input.value = ""; show(""); input.focus(); });
+  let saved = "";
+  try { saved = sessionStorage.getItem(SEARCH_KEY) ?? ""; } catch { /* none */ }
+  if (saved) { input.value = saved; show(saved, { quiet: true }); }
+  return () => { stopThumbs(); clearTimeout(sayTimer); app.classList.remove("searching"); };
+}
+
 // Home remembers where you scrolled, so coming back from a video lands where you were.
 const HOME_SCROLL = "watch:homeScroll";
 function viewHome() {
@@ -209,6 +253,7 @@ function viewHome() {
       <h1 class="title">Watch &amp; Sing</h1>
       <p class="lede">Lessons about the Faith, and songs to sing!</p>
     </section>
+    ${searchBar()}
     <section class="today">
       ${lesson ? today(`#/lesson/${lesson.id}`, "📚 Lesson of the day", lesson, lesson.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(lesson.id).stars)}</span>` : "") : ""}
       ${song ? today(`#/song/${song.id}`, "🎵 Song of the day", song) : ""}
@@ -225,9 +270,9 @@ function viewHome() {
     app.querySelectorAll(".shelf-row").forEach((r, i) => { r.scrollLeft = saved.rows?.[i] ?? 0; });
     window.scrollTo(0, saved.y ?? 0);
   });
-  const stopThumbs = mountCourseThumbs(app);
+  const stopThumbs = mountCourseThumbs(app), stopSearch = wireSearch();
   return () => {
-    stopThumbs();
+    stopThumbs(); stopSearch();
     try { sessionStorage.setItem(HOME_SCROLL, JSON.stringify({ y: window.scrollY, rows: [...app.querySelectorAll(".shelf-row")].map((r) => r.scrollLeft) })); } catch { /* ignore */ }
   };
 }
@@ -377,14 +422,22 @@ function viewQuiz(id, courseId) {
   const qs = l.quiz;
   const back = course ? `#/course/${course.id}/${l.id}` : `#/lesson/${l.id}`;
   document.body.classList.add("in-game");
+  const tip = quizTip(S.settings(), !!l.video);
+  S.setSetting("quizOpens", tip.opens);
   app.innerHTML = `
     <section class="play quiz">
       <div class="play-top">
         <a class="icon-btn" href="${back}" aria-label="Back to the video">✕</a>
         <div class="dots">${qs.map((_, k) => `<i data-dot="${k}"></i>`).join("")}</div>
+        ${l.video ? `<button class="icon-btn" data-review title="Watch the video again" aria-label="Watch the video again" aria-pressed="false">🎬</button>` : ""}
         <button class="icon-btn" data-read title="Read it again" aria-label="Read it again">💬</button>
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
       </div>
+      ${tip.show ? `<p class="quiz-tip" data-quiz-tip role="note"><span>${esc(QUIZ_TIP)}</span><button class="icon-btn small" data-quiz-tip-close aria-label="Hide this tip">✕</button></p>` : ""}
+      ${l.video ? `<div class="review-box card" hidden>
+        <div class="review-head"><span>🎬 Watch again</span><button class="icon-btn small" data-review-close aria-label="Close the video">✕</button></div>
+        <video controls playsinline preload="none" poster="${esc(l.poster ?? "")}"></video>
+      </div>` : ""}
       <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">📝</span><p class="say"></p></div>
       <div class="answers"></div>
       <div class="card why" hidden></div>
@@ -394,6 +447,25 @@ function viewQuiz(id, courseId) {
   const bubble = app.querySelector(".bubble"), dock = app.querySelector(".dock"), answers = app.querySelector(".answers"), why = app.querySelector(".why");
   let alive = true, mistakes = 0, current = "", shownMatch = false;
   app.querySelector("[data-read]").onclick = () => current && speak(current, { force: true });
+  // A small box to watch the video again during the quiz (some kids learn by looking back). It stays open on the next
+  // quiz if they left it open, and keeps its place while the quiz goes on.
+  const reviewBtn = app.querySelector("[data-review]"), reviewBox = app.querySelector(".review-box"), reviewVid = reviewBox?.querySelector("video");
+  const showReview = (on) => {
+    if (!reviewBox) return;
+    reviewBox.hidden = !on; reviewBtn.setAttribute("aria-pressed", String(on));
+    if (on && !reviewVid.getAttribute("src")) reviewVid.src = l.video;
+    if (!on) reviewVid.pause();
+    S.setSetting("quizVideo", on);
+  };
+  const tipEl = app.querySelector("[data-quiz-tip]");
+  const tipOff = () => { tipEl?.remove(); S.setSetting("quizTipOff", true); }; // found 🎬, or closed: no more tip
+  if (tipEl) tipEl.querySelector("[data-quiz-tip-close]").onclick = tipOff;
+  if (reviewBox) {
+    reviewBtn.onclick = () => { if (reviewBox.hidden) tipOff(); showReview(reviewBox.hidden); };
+    reviewBox.querySelector("[data-review-close]").onclick = () => showReview(false);
+    reviewVid.onplay = () => stop(); // the video's sound, not the quiz voice over it
+    if (S.settings().quizVideo) showReview(true);
+  }
 
   (async () => {
     for (let k = 0; k < qs.length && alive; k++) {
@@ -439,7 +511,7 @@ function viewQuiz(id, courseId) {
         : { href: "#/", label: "More videos ▶" },
     });
   })();
-  return () => { alive = false; };
+  return () => { alive = false; reviewVid?.pause(); };
 }
 
 // ───────── grown-ups: every quiz on one page, answers shown, for checking ─────────

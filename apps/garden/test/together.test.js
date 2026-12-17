@@ -129,7 +129,7 @@ test("two players: 3 stars within reach of a pair (each taps about every 1.8 s),
 });
 test("the setup offers every stage and a gardener; the end screen shows the shared score and Play together again", () => {
   const src = readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
-  assert.match(src, /stageChoices\(STAGES/); assert.match(src, /characters: \{ label: "gardener"/); assert.match(src, /GARDENERS\.map/);
+  assert.match(src, /stageChoices\(STAGES/); assert.match(src, /characters:[\s\S]*\{ label: "gardener"/); assert.match(src, /GARDENERS\.map/);
   assert.match(src, /addPlayTogetherAgain\(app/); assert.match(src, /cheer, score, stars, need/);
   assert.match(src, /const pair = two \? \{ blue: pick\("blue"\), red: pick\("red"\) \}/, "each player's pick is used for the round for two");
 });

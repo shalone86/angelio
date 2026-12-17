@@ -8,6 +8,7 @@ import { readVox, toScene } from "./vox.js";
 import { randomLook, recolor } from "./looks.js";
 import { createWalker, tagWalk, showWalk } from "./kit/walk.js";
 import { ROWS, SEATS, pewOf, lanesOf } from "./usher.js";
+import { outfitById } from "./outfits.js";
 import {
   SEASON, altarVox, tabernacleVox, lampVox, amboVox, chairVox, credenceVox,
   buildSegmentedWall, addStainedGlassToWall, buildCrucifix,
@@ -108,7 +109,9 @@ export function sitCandidates(kind, bearded = false) {
 }
 
 /** Every model the game asks for (whichever exist are used; his boy and girl stand in for the rest). */
-export const MODELS = ["usher-idle", "usher-walk", "usher-point", ...["usher-young", "usher-old", "usher-respected"].flatMap((u) => [`${u}-idle`, `${u}-walk`, `${u}-point`]), "server-idle", "server-walk", "priest-idle", "priest-walk-fast", "priest-mass-idle", "priest-mass-walk", "priest-kneel", "priest-poses",
+export const MODELS = ["usher-idle", "usher-walk", "usher-point",
+  ...["usher-woman", "usher-young", "usher-young-girl", "usher-old", "usher-old-woman", "usher-respected", "usher-respected-woman"].flatMap((u) => [`${u}-idle`, `${u}-walk`, `${u}-point`]),
+  "server-idle", "server-walk", "priest-idle", "priest-walk-fast", "priest-mass-idle", "priest-mass-walk", "priest-kneel", "priest-poses",
   "server-cross-walk", "server-cross-idle", "server-candle-walk", "server-candle-idle",
   "east-priest-cense", "east-priest-idle", "east-priest-walk", "east-priest-poses", "east-priest-phelonion-idle", "east-priest-phelonion-walk", "east-server-ripidion-walk", "east-server-ripidion-idle", "east-server-candle-walk", "east-server-candle-idle", "east-server-idle",
   "old-man-poses",
@@ -139,7 +142,8 @@ export const pewEnd = (pew, two = false) => { const { row, side } = pewOf(pew); 
 export const TWO = { blue: { color: "#2f7de1", home: -7, axis: -2.2 }, red: { color: "#e0453f", home: 7, axis: 2.2 } };
 export const doorOffsets2 = (n) => doorOffsets(n).map(([x, z]) => [x * 0.55, z]);
 
-export function createNave(canvas, { models = {}, rite = "roman", night = false, usherId = "usher", speed = 1, two = false, usherIds = {}, speeds = {} }) {
+export function createNave(canvas, { models = {}, rite = "roman", night = false, usherId = "usher", speed = 1, two = false, usherIds = {}, speeds = {}, outfitId = "classic" }) {
+  const outfit = outfitById(outfitId);
   const BYZ = rite === "byzantine";
   const THREE = window.THREE;
   const R = new THREE.WebGLRenderer({ canvas, antialias: true });
@@ -329,7 +333,8 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
       const im = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial(), body.length);
       const o = new THREE.Object3D(), col = new THREE.Color();
       body.forEach(([x, y, z, c], i) => {
-        const colHex = c.toLowerCase() === "#00ff00" ? (look.skin ?? "#cccc99") : recolor(c, look, null);
+        const low = c.toLowerCase();
+        const colHex = low === "#00ff00" ? (look.skin ?? "#cccc99") : (look.voxelMap?.[low] ?? recolor(c, look, null));
         o.position.set(x, y, z); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, col.set(colHex));
       });
       fr.add(im);
@@ -443,9 +448,113 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   // you: the usher (his server stands in until the usher's poses are made)
   // which usher you picked (ushers.js): his models when he makes them, stand-ins until then
   // (two players: each can pick their own usher, `usherIds: {blue, red}`, each with its own walking speed in `speeds`)
-  const UL = { usher: ["usher", "server", 1.06], young: ["usher-young", "child", 0.89], experienced: ["usher-old", "grandfather", 1.02], respected: ["usher-respected", "man", 1.06] };
-  const mkUsher = (id = usherId) => { const U = UL[id] ?? UL.usher; return actor({ idle: [`${U[0]}-idle`, `${U[1]}-idle`, `${U[1]}-walk`, "server-idle"], walk: [`${U[0]}-walk`, `${U[1]}-walk`, "server-walk"],
-    point: [`${U[0]}-point`, `${U[0]}-idle`, `${U[1]}-idle`, `${U[1]}-walk`, "server-idle"] }, randomLook(), U[2], "#2a3a5a"); };
+  const UL = {
+    usher: ["usher", "server", 1.06, false],
+    "usher-woman": ["usher-woman", "woman", 1.05, true],
+    young: ["usher-young", "child", 0.89, false],
+    "young-girl": ["usher-young-girl", "child-girl", 0.89, true],
+    experienced: ["usher-old", "grandfather", 1.02, false],
+    "experienced-woman": ["usher-old-woman", "grandmother", 1.01, true],
+    respected: ["usher-respected", "man", 1.06, false],
+    "respected-woman": ["usher-respected-woman", "woman", 1.05, true],
+  };
+  function attachUsherOutfit(g, fit, { woman = false, headTop = 8.0 } = {}) {
+    const id = fit.id;
+    const basicMat = (hex) => { const k = "basic:" + hex; if (!mats.has(k)) mats.set(k, new THREE.MeshBasicMaterial({ color: hex })); return mats.get(k); };
+    if (id === "classic") {
+      block(0.55, 0.55, 0.3, 0.85, 4.2, 1.18, mat(fit.trim), g); // brass lapel badge
+    } else if (id === "navy") {
+      for (const sx of [-1, 1]) block(1.1, 0.42, 2.2, sx * 1.55, 5.15, 0, mat(fit.trim), g); // gold epaulets
+      block(0.65, 0.65, 0.3, 0.85, 4.2, 1.2, mat(fit.trim), g);
+      block(0.45, 1.9, 1.4, -2.0, 2.3, 0.35, mat(fit.vest), g); // parish welcome folder
+      block(0.5, 0.35, 1.45, -2.0, 3.1, 0.35, mat(fit.trim), g);
+    } else if (id === "crimson") {
+      block(1.0, 2.2, 0.35, 0.9, 3.3, 1.18, mat(fit.accent), g); // ceremonial front stole
+      block(1.15, 0.45, 2.55, 1.0, 5.15, 0, mat(fit.trim), g); // gold shoulder trim
+      block(1.0, 2.4, 0.35, 0.9, 3.2, -1.2, mat(fit.accent), g); // back ribbon
+      block(0.7, 0.7, 0.35, 0.9, 4.2, 1.26, mat(fit.trim), g); // gold rosette
+    } else if (id === "emerald") {
+      block(3.8, 0.65, 2.65, 0, 5.05, 0, mat(fit.accent), g); // emerald collar mantle
+      block(4.0, 0.25, 2.8, 0, 4.95, 0, mat(fit.trim), g); // gold piping
+      block(0.65, 0.65, 0.3, 0.85, 4.2, 1.22, mat(fit.trim), g);
+    } else if (id === "swift") {
+      block(3.8, 0.45, 2.65, 0, 5.05, 0, mat(fit.vest), g); // crisp white collar trim
+      for (const sx of [-1, 1]) block(1.15, 0.42, 2.25, sx * 1.55, 5.15, 0, mat(fit.trim), g); // silver shoulder stripes
+      block(0.85, 3.0, 0.35, 0, 2.0, -1.32, mat(fit.vest), g); // vertical white runner stripe on back
+      block(0.45, 3.0, 0.4, 0, 2.0, -1.36, mat(fit.trim), g); // silver center accent
+    } else if (id === "knights") {
+      block(3.8, 4.0, 0.4, 0, 1.35, -1.52, mat(fit.coat), g); // outer dark cape
+      block(3.2, 3.6, 0.3, 0, 1.5, -1.7, mat(fit.accent), g); // crimson back panel
+      block(3.9, 0.32, 0.48, 0, 1.3, -1.54, mat(fit.trim), g); // gold cape hem trim
+      block(4.0, 0.38, 2.7, 0, 5.15, 0, mat(fit.trim), g); // gold collar-of-office chain
+      for (const sx of [-1, 1]) block(0.8, 0.55, 0.65, sx * 1.35, 5.05, -0.75, mat(fit.trim), g); // gold clasps
+    } else if (id === "byzantine") {
+      block(4.0, 1.1, 2.8, 0, 4.75, 0, mat(fit.vest), g); // burgundy shoulder mantle
+      block(4.15, 0.32, 2.95, 0, 4.7, 0, mat(fit.trim), g); // gold brocade hem
+      block(0.65, 2.5, 0.35, 0, 2.4, -1.48, mat(fit.trim), g); // woven gold cross on back
+      block(1.85, 0.55, 0.35, 0, 3.85, -1.48, mat(fit.trim), g);
+    } else if (id === "christmas") {
+      block(4.0, 2.0, 2.75, 0, 3.55, -0.15, mat(fit.vest), g); // crimson velvet capelet
+      block(4.2, 0.42, 2.9, 0, 5.2, -0.05, mat(fit.trim), g); // white fur collar
+      block(4.2, 0.36, 2.9, 0, 3.35, -0.15, mat(fit.trim), g); // white fur hem
+      block(0.75, 0.55, 0.3, 0.85, 4.2, 1.25, mat("#2e8540"), g); // holly sprig
+      block(0.35, 0.35, 0.32, 0.85, 4.3, 1.32, mat("#e02424"), g);
+    } else if (id === "pascha") {
+      block(3.8, 4.1, 0.4, 0, 1.25, -1.52, mat(fit.coat), g); // white Paschal cape
+      block(4.0, 0.48, 0.5, 0, 5.0, -1.5, mat(fit.vest), g); // gold yoke
+      block(0.65, 2.6, 0.35, 0, 2.1, -1.74, mat(fit.trim), g); // crimson cross on back
+      block(1.9, 0.55, 0.35, 0, 3.6, -1.74, mat(fit.trim), g);
+      for (const sx of [-1, 1]) block(1.05, 0.4, 2.1, sx * 1.55, 5.15, 0, mat(fit.vest), g);
+    } else if (id === "vigil") {
+      block(3.7, 3.9, 0.4, 0, 1.35, -1.52, mat(fit.coat), g); // indigo night cloak
+      block(3.9, 0.4, 2.75, 0, 5.05, -0.05, mat(fit.vest), g); // silver collar trim
+      block(0.85, 0.3, 0.85, 2.15, 3.5, 0.85, mat("#2a2e3b"), g); // lantern cap
+      block(0.72, 0.9, 0.72, 2.15, 2.6, 0.85, basicMat("#ffd27a"), g); // glowing lantern core
+      block(0.85, 0.25, 0.85, 2.15, 2.35, 0.85, mat("#2a2e3b"), g); // lantern base
+      const halo = new THREE.Sprite(haloMat()); halo.position.set(2.15, 3.05, 0.85); halo.scale.set(4.5, 4.5, 1); halo.userData.usherHalo = true; g.add(halo);
+    }
+    // Women & girls can wear Sunday hats or chapel veils in church (men & boys stay bare-headed)
+    if (woman) {
+      const top = headTop;
+      const brimHat = (hatHex, bandHex, pinHex) => {
+        block(4.1, 0.3, 4.1, 0, top - 0.15, 0, mat(hatHex), g);
+        block(2.6, 0.78, 2.6, 0, top + 0.15, 0, mat(hatHex), g);
+        block(2.75, 0.28, 2.75, 0, top + 0.18, 0, mat(bandHex), g);
+        if (pinHex) block(0.72, 0.65, 0.72, 1.32, top + 0.28, -0.5, mat(pinHex), g);
+      };
+      const chapelVeil = (veilHex, trimHex) => {
+        block(3.4, 0.32, 3.2, 0, top - 0.12, -0.2, mat(veilHex), g);
+        block(3.2, 2.6, 0.35, 0, top - 2.6, -1.45, mat(veilHex), g);
+        block(3.45, 0.26, 0.4, 0, top - 2.7, -1.46, mat(trimHex), g);
+      };
+      if (id === "classic") chapelVeil("#f7f3ea", fit.trim);
+      else if (id === "byzantine") chapelVeil(fit.vest, fit.trim);
+      else if (id === "vigil") chapelVeil(fit.coat, fit.vest);
+      else if (id === "christmas") brimHat(fit.vest, fit.trim, "#2e8540");
+      else if (id === "pascha") brimHat(fit.coat, fit.vest, fit.trim);
+      else if (id === "knights") brimHat(fit.coat, fit.trim, fit.accent);
+      else if (id === "swift") brimHat(fit.coat, fit.trim, fit.vest);
+      else brimHat(fit.coat, fit.trim, fit.accent);
+    }
+  }
+  const mkUsher = (id = usherId) => {
+    const U = UL[id] ?? UL.usher;
+    const woman = !!U[3];
+    const headTop = id === "young-girl" ? 7.0 : 8.0;
+    const look = { ...randomLook(), shirt: outfit.coat, dress: outfit.coat, belt: outfit.trim, shoes: outfit.shoes };
+    if (woman) look.dress = outfit.coat;
+    if (outfit.id !== "classic") {
+      look.voxelMap = {
+        "#111111": outfit.coat, "#dddddd": outfit.vest, "#3399cc": outfit.pants,
+        "#ffcc99": outfit.coat, "#ff9966": outfit.coat, "#777777": outfit.vest,
+        "#ff9999": outfit.trim, "#ffcccc": outfit.shoes,
+      };
+    }
+    const u = actor({ idle: [`${U[0]}-idle`, `${U[1]}-idle`, `${U[1]}-walk`, woman ? "woman-idle" : "server-idle"], walk: [`${U[0]}-walk`, `${U[1]}-walk`, woman ? "woman-walk" : "server-walk"],
+      point: [`${U[0]}-point`, `${U[0]}-idle`, `${U[1]}-idle`, `${U[1]}-walk`, woman ? "woman-idle" : "server-idle"] }, look, U[2], outfit.coat);
+    attachUsherOutfit(u.g, outfit, { woman, headTop });
+    return u;
+  };
   // the doors' lines: one (solo), or one for Blue and one for Red, each with its own usher, its own spot at the doors and its own column up the aisle
   const lanes = {};
   for (const id of two ? ["blue", "red"] : ["solo"]) {
@@ -636,6 +745,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
         if (fr?.userData.censer && time >= (a.nextPuff ?? 0)) { a.nextPuff = time + 0.13; puff(fr.localToWorld(fr.userData.censer.clone())); }
         fr?.children.forEach((o) => { if (o.userData.halo) { const k = 2.4 + 0.5 * Math.sin(time * 11 + o.id); o.scale.set(k, k, 1); } });
       }
+      a.g.children.forEach((o) => { if (o.userData?.usherHalo) { const k = 4.2 + 0.7 * Math.sin(time * 9 + a.phase); o.scale.set(k, k, 1); } });
     }
     // incense smoke rises, spreads and fades
     for (const sp of [...smoke]) {

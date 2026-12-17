@@ -15,11 +15,13 @@ import { newDuo, tickDuo, welcome, sendAway, ringBell, waiting, brotherInGate, s
 import { WELCOMES, BUMP_LINES } from "./visitors.js";
 import { houseWords } from "./house.js";
 import { createGate, loadModels, MODELS } from "./gate.js";
+import { GATES } from "./gates.js";
+import { createRunTracker, mountUnlockReveal } from "./kit/unlocks.js";
 
 const OUT = -1; // people sent away walk off to the OUTSIDE of their own gate (Blue's to the left, Red's to the right)
 
 /** Play one round for two. Returns the function that stops it. `ctx`: the app's pieces (stage, porters {blue, red}, stars, etc.). */
-export function playTwo({ app, stage, si, STAGES, porters, starsOf, progressId, bestKey, route, GAMES, porterIsNew = [], PORTERS, porterOpen, starsFor2 }) {
+export function playTwo({ app, stage, si, STAGES, porters, gateStyle, starsOf, progressId, bestKey, route, GAMES, porterIsNew = [], PORTERS, porterOpen, starsFor2 }) {
   const clock0 = stage.endless ? "0:00" : `${Math.floor(stage.length / 60)}:${String(stage.length % 60).padStart(2, "0")}`;
   const half = (side) => `
       <div class="half ${side}" data-half="${side}">
@@ -52,6 +54,7 @@ export function playTwo({ app, stage, si, STAGES, porters, starsOf, progressId, 
   const answers = Object.fromEntries(SIDES.map((s) => [s, $(`[data-answers="${s}"]`)]));
   const btn = (s, a) => $(`[data-side="${s}"][data-act="${a}"]`);
   const hw = Object.fromEntries(SIDES.map((s) => [s, (t) => houseWords(t, porters[s].nun)]));
+  const tracker = createRunTracker({ S, items: GATES, starsById: starsFor2 });
   let alive = true, raf = 0, gate = null, stopListeners = () => {}, ended = false;
 
   // what to say: each side has its own bubble. Only one voice can talk at a time, so a line is read aloud when nobody else is being
@@ -76,7 +79,7 @@ export function playTwo({ app, stage, si, STAGES, porters, starsOf, progressId, 
     for (const s of SIDES) say(bubble[s], "Opening the gates…", { speakText: false });
     const models = await loadModels(MODELS);
     if (!alive) return;
-    gate = createGate(canvas, { models, night: stage.night, two: true, porters, tints: { blue: PLAYERS.blue.hex, red: PLAYERS.red.hex } });
+    gate = createGate(canvas, { models, night: stage.night, two: true, porters, tints: { blue: PLAYERS.blue.hex, red: PLAYERS.red.hex }, gateStyle: gateStyle?.id ?? "classic" });
     const fitView = () => {
       const h = Math.max(...SIDES.map((s) => (bubble[s].offsetHeight || 0) + (answers[s].offsetHeight || 0)));
       gate?.resize({ top: ($(".hud")?.offsetHeight ?? 56) + (stage.endless ? 88 : 64), bottom: h + 22 });
@@ -108,10 +111,21 @@ export function playTwo({ app, stage, si, STAGES, porters, starsOf, progressId, 
         else if (ev.type === "brother-cross") lane.flash(ev.b.crossDur);
         else if (ev.type === "decided") {
           const v = ev.v, crowded = !!(g.front || g.queue.length);
-          if (ev.dog) { lane.dogChase(); sfx.chime(); popAt(s, v.id, `+${ev.points} 🐕`, "quick"); lane.sendOn(v.id, OUT); say(bubble[s], "Good dog! Woof!", { speakText: false }); continue; }
+          if (ev.dog) { tracker.bump("sent", 1); lane.dogChase(); sfx.chime(); popAt(s, v.id, `+${ev.points} 🐕`, "quick"); lane.sendOn(v.id, OUT); say(bubble[s], "Good dog! Woof!", { speakText: false }); continue; }
           if (ev.how === "away") { sfx.whoosh(); lane.sendOn(v.id, OUT); } else lane.enter(v.id, speedOf(g));
           if (ev.bumped && ev.brother) lane.bump(v.id, ev.brother.id);
           if (ev.forgiven) { popAt(s, v.id, "Forgiven! 💛", "good"); talk(`That's all right! ${v.why}`, { urgent: true, mascot: "💛" }); continue; }
+          if (ev.correct) {
+            if (ev.how === "away") tracker.bump("sent", 1);
+            else {
+              tracker.bump("welcomed", 1);
+              if (ev.special) tracker.bump("specials", 1);
+            }
+            if (!ev.bumped) {
+              if (ev.quick) tracker.bump("quick", 1);
+              if (ev.streak) tracker.maxStat("streak", ev.streak);
+            }
+          }
           if (ev.correct && ev.bumped) { sfx.bonk(); popDoor(s, "Oops! Bump! 💫", "bump"); talk(hw[s](vary("bump", BUMP_LINES)), { urgent: true, mascot: "💫" }); }
           else if (ev.correct) {
             ev.how === "away" ? sfx.chime() : sfx.win();
@@ -265,6 +279,9 @@ export function playTwo({ app, stage, si, STAGES, porters, starsOf, progressId, 
       h1?.insertAdjacentHTML("afterend", sum.html);
       if (fresh.length) h1?.insertAdjacentHTML("afterend", `<p class="finish-unlock">🎉 You can play as ${fresh.map((p) => `<b>${esc(p.name)}</b>`).join(" and ")} now!</p>`);
       addPlayTogetherAgain(app, { onAgain: route });
+      tracker.checkNow({ starsById: starsFor2 });
+      const freshGates = tracker.takeFresh();
+      if (freshGates.length) mountUnlockReveal(app, { items: freshGates, S, category: "gate" });
       whenQuiet().then(() => { if (alive) speak(sum.spoken); });
       const all = app.querySelector(".finish .finish-links a[href=\"https://angelio.org/\"]"); if (all) all.href = GAMES;
     }

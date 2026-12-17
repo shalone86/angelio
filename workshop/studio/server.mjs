@@ -660,6 +660,9 @@ async function handle(req, res) {
     }
     if (p === '/api/voxel') { try { return json(res, 200, voxelArt(String(url.searchParams.get('slug') ?? ''))); } catch (e) { throw httpError(404, e.message); } }
     if (p === '/voxel-draw.js') return sendFile(req, res, path.join(ROOT, 'video/voxel-draw.js'));
+    // Characters & props: the Angelio Studio's page and its list, from this repo (tools/asset-list.mjs makes the list).
+    if (p === '/assets' || p === '/assets/') return sendFile(req, res, path.join(ROOT, '..', 'hub', 'public', 'studio', 'assets', 'index.html'));
+    if (p === '/assets/assets.json') return sendFile(req, res, path.join(ROOT, '..', 'hub', 'public', 'studio', 'assets', 'assets.json'));
     if (p === '/api/icons') {
       // Lucide icons whose name matches, with a small drawing of each, for the Icons picker.
       const q = (url.searchParams.get('q') ?? '').trim().toLowerCase().replace(/\s+/g, '-');
