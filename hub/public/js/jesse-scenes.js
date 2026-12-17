@@ -32,14 +32,16 @@ export const SCENES = {
     cast: [{ role: "joseph", label: "Joseph", at: [-8, 6] }] },
   moses: { sky: DESERT, ground: "rock", props: [["moses", 0, -4, 1.4], ["hill", -12, -20, 1.4], ["rocks", 12, 6], ["sheep", -14, 10]], fx: [{ kind: "fire", at: [0, 10, -4] }], cam: "push",
     cast: [{ role: "moses", label: "Moses, his sandals off", at: [-4, 10] }] },
-  israelites: { sky: DESERT, ground: "sand", props: [["israelites", 0, -4, 1.5], ["tent", -18, 8, 0.7], ["tent", 16, 10, 0.7]], fx: [{ kind: "glow", at: [0, 18, -4], color: "#fff8e0" }], cam: "orbit",
-    cast: [{ role: "people", label: "God's people", at: [8, 10] }] },
+  israelites: { sky: DESERT, ground: "sand", props: [["israelites", 0, -4, 1.5], ["tent", -18, 8, 0.7], ["tent", 16, 10, 0.7]], fx: [{ kind: "glow", at: [0, 18, -4], color: "#fff8e0" }, { kind: "sparkle", at: [0, 6, 6], color: "#ffffff" }], cam: "orbit",
+    cast: [{ role: "people", label: "God's people, gathering manna", at: [8, 10] }] },
   joshua: { sky: DESERT, ground: "sand", props: [["joshua", 0, -10, 1.8], ["trumpet", 6, 8], ["rocks", -16, 8]], fx: [{ kind: "dust", at: [0, 2, -10] }], cam: "pan",
     cast: [{ role: "joshua", label: "Joshua", at: [-8, 8] }, { role: "priests", label: "Priests with trumpets", at: [10, 10] }] },
   ruth: { sky: DUSK, ground: "field", props: [["ruth", -8, -6, 1.2], ["ruth", 8, -10, 1], ["ruth", 14, 4, 0.9], ["hill", -10, -22]], fx: [{ kind: "sparkle", at: [0, 6, 0], color: "#ffe6a0" }], cam: "pan",
     cast: [{ role: "ruth", label: "Ruth", at: [0, 6] }, { role: "naomi", label: "Naomi", at: [-8, 8] }] },
   samuel: { sky: INSIDE, ground: "floor", props: [["samuel", 6, -6, 1.6], ["mat", -8, 4]], fx: [{ kind: "glow", at: [10, 8, -6], color: "#ffcf70" }], cam: "push",
     cast: [{ role: "samuel", label: "Samuel, listening", at: [-6, 6] }] },
+  jesse: { sky: DUSK, ground: "field", props: [["jesse", 0, -6, 1.6], ["sheep", -14, 6], ["sheep", 12, 8, 0.8], ["olive", 16, -14, 0.35], ["hill", -10, -22]], fx: [{ kind: "sparkle", at: [0, 10, -6], color: "#d8ffb0" }], cam: "push",
+    cast: [{ role: "jesse", label: "Jesse, the shepherd of Bethlehem", at: [-8, 8] }] },
   "young-david": { sky: DAY, ground: "grass", props: [["young-david", 0, 0, 1.2], ["sheep", -12, -6], ["sheep", 12, -8], ["sheep", 8, 10, 0.8], ["hill", -6, -22, 1.4]], fx: [], cam: "orbit",
     cast: [{ role: "david", label: "David, the shepherd boy", at: [-4, 8] }] },
   "king-david": { sky: DUSK, ground: "stone", props: [["king-david", 0, -4, 1.6], ["pillar", -14, -10], ["pillar", 14, -10]], fx: [{ kind: "notes", at: [0, 12, -4] }], cam: "push",
@@ -52,8 +54,6 @@ export const SCENES = {
     cast: [{ role: "isaiah", label: "Isaiah", at: [6, 8] }, { role: "seraph", label: "An angel (seraph)", at: [-4, 2] }] },
   esther: { sky: DUSK, ground: "stone", props: [["esther", 4, -6, 1.6], ["pillar", -14, -10], ["pillar", 14, -10], ["throne", -2, -14]], fx: [{ kind: "sparkle", at: [4, 12, -6], color: GOLD }], cam: "push",
     cast: [{ role: "esther", label: "Queen Esther", at: [-6, 8] }, { role: "king", label: "The king", at: [-2, -10] }] },
-  nehemiah: { sky: DAY, ground: "stone", props: [["nehemiah", 0, -8, 2], ["rocks", 14, 6], ["rocks", -12, 8]], fx: [{ kind: "dust", at: [0, 10, -8] }], cam: "pan",
-    cast: [{ role: "nehemiah", label: "Nehemiah", at: [-6, 6] }, { role: "builders", label: "The builders", at: [8, 4] }] },
   prophecy: { sky: NIGHT, ground: "rock", props: [["prophecy", 0, -2, 1.6], ["hill", -14, -18], ["hill", 14, -20]], fx: [{ kind: "light", at: [0, 26, -16], color: "#fff3a0" }, { kind: "stars" }], cam: "rise", cast: [] },
   zechariah: { sky: INSIDE, ground: "stone", props: [["zechariah", 0, -6, 1.6], ["pillar", -14, -10], ["pillar", 14, -10]], fx: [{ kind: "smoke", at: [0, 14, -6] }, { kind: "glow", at: [0, 18, -6], color: "#fff3c0" }], cam: "push",
     cast: [{ role: "zechariah", label: "Zechariah", at: [-6, 6] }, { role: "angel", label: "The angel Gabriel", at: [8, 0] }] },
@@ -74,8 +74,12 @@ export const SCENES = {
       { role: "shepherds", label: "The shepherds", at: [12, 10] }] },
 };
 
-/** The slug for a person he makes for a scene: jesse-cast-<day number>-<role> (so the list sorts by day). */
-export const castSlug = (id, role) => `jesse-cast-${String(ORNAMENTS.findIndex((o) => o.id === id) + 1).padStart(2, "0")}-${role}`;
+/** The slug for a person he makes for a scene: jesse-cast-<day number>-<role> (so the list sorts by day). A day that
+ *  moved keeps the number its people were first filed under (castDay), so his uploads stay with their story. */
+export const castSlug = (id, role) => {
+  const i = ORNAMENTS.findIndex((o) => o.id === id);
+  return `jesse-cast-${String(ORNAMENTS[i]?.castDay ?? i + 1).padStart(2, "0")}-${role}`;
+};
 
 /** The Drawings checklist items for the people in the scenes (his to make; each scene plays without them until then). */
 export const CAST_ITEMS = ORNAMENTS.flatMap((o, i) => (SCENES[o.id]?.cast ?? []).map((c) => ({

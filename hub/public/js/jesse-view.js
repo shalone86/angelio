@@ -236,6 +236,7 @@ export async function mountJesseTree(ui, info, save, store) {
     cardId = id;
     ui.cardName.textContent = o.name; ui.cardRef.textContent = o.ref; ui.cardLine.textContent = o.line;
     ui.cardJesus.textContent = o.jesus;
+    if (o.to) { const t = document.createElement("span"); t.className = "jesse-ref jesse-to"; t.textContent = ` (${o.to})`; ui.cardJesus.append(t); }
     ui.caption.textContent = `${o.name} · ${o.ref}`;
     if (!ui.speak) ui.cardSay.dataset.say = narration(o);
     ui.watchBtn.hidden = !SCENES[id] || !!story;

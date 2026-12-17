@@ -116,12 +116,11 @@ const BUILD = {
     for (let i = 0; i < 26; i++) { const x = 4 + hash(i, 9, 1) * 8, y = 5 + hash(3, i, 1) * 6, z = 7 + hash(i, 4, i) * (6 - Math.abs(x - 8) * 0.6); v.set(x, y, z, z > 11 ? "#ffe27a" : z > 9 ? "#ffb43a" : "#ff7a1f"); }
     v.set(8, 7, 13, "#fff3a0"); v.set(8, 7, 14, "#ffe27a");
   },
-  israelites(v) {
-    for (let z = 1; z <= 7; z++) { const half = 6 - (z - 1) * 0.85; v.box(Math.round(8 - half), 5, z, Math.round(8 + half), 11, z, tex(z % 2 ? "#b08a5a" : "#9a7448", 0.05)); }
-    v.box(7, 5, 1, 8, 5, 4, "#3a2a1e"); // the door
-    v.line([2, 5, 1], [8, 5, 8], "#5a3a1e"); v.line([14, 5, 1], [8, 5, 8], "#5a3a1e");
-    v.ball(6, 8, 12, 2, "#f4f8ff"); v.ball(9, 8, 13, 2.3, "#ffffff"); v.ball(12, 8, 12, 1.7, "#eef3fb"); // the cloud of glory
-    v.set(9, 6, 13, "#ffe27a");
+  israelites(v) { // Manna in the Desert (the id is kept for kids' saved trees): the golden jar of manna (Exodus 16:33)
+    for (let z = 1; z <= 9; z++) { const r = z < 2 ? 3 : z < 7 ? 3.6 + Math.sin((z - 1) / 2) * 0.6 : 2.6 - (z - 7) * 0.4; v.disc(8, 8, z, r, tex(GOLD, 0.06)); }
+    v.disc(8, 8, 10, 2.8, shade(GOLD, 1.12)); v.disc(8, 8, 10, 1.8, "#fffdf2"); // the rim, full to the top
+    for (let i = 0; i < 9; i++) v.set(6 + hash(i, 2, 5) * 4, 7 + hash(5, i, 2) * 2, 11, i % 2 ? "#fffdf2" : "#f2ead0"); // a heap of manna
+    for (const [x, z] of [[3, 13], [12, 12], [6, 14], [10, 15], [13, 15]]) v.set(x, 7, z, "#ffffff"); // flakes falling from heaven
   },
   joshua(v) {
     for (let x = 1; x <= 14; x++) { const h = x < 6 ? 9 : x < 9 ? 3 + (x % 2) : 6 + (x % 3); v.box(x, 10, 1, x, 12, h, tex("#d8c49a", 0.1)); } // the fallen wall
@@ -141,6 +140,13 @@ const BUILD = {
     v.box(12, 7, 3, 14, 9, 4, "#b05e32"); v.set(7, 8, 5, "#3a2418"); v.set(8, 8, 5, "#3a2418");
     v.line([3, 8, 3], [2, 8, 5], "#a85a30"); v.line([2, 8, 5], [3, 8, 6], "#a85a30");
     v.set(14, 8, 5, "#ff8a1f"); v.set(14, 8, 6, "#ffb43a"); v.set(14, 8, 7, "#ffe27a"); v.set(14, 8, 8, "#fff3a0");
+  },
+  jesse(v) { // a stump with one green shoot (Isaiah 11:1)
+    for (let z = 1; z <= 6; z++) v.disc(8, 8, z, 4.6 - z * 0.15, tex("#6a5440", 0.1));
+    v.disc(8, 8, 7, 4, (x, y) => (Math.round(Math.hypot(x - 8, y - 8)) % 2 ? "#c8a878" : "#b08a5a")); // the cut top, with its rings
+    for (const [x, y] of [[2, 8], [14, 9], [8, 2]]) v.line([8, 8, 2], [x, y, 1], tex("#6a5440", 0.1)); // roots
+    v.line([9, 8, 8], [9, 8, 12], "#3f9a4a"); v.line([9, 8, 12], [8, 8, 14], "#4fae4f"); // the new shoot
+    for (const [x, z] of [[11, 11], [7, 12], [10, 14]]) v.ellipsoid(x, 8, z, 1.4, 0.6, 0.7, "#5fc35a"); // its first leaves
   },
   "young-david"(v) {
     v.box(7, 6, 6, 9, 8, 7, "#7a4a28"); // the pouch
@@ -182,12 +188,6 @@ const BUILD = {
     v.line([2, 7, 1], [12, 7, 11], GOLD); v.ball(13, 7, 12, 1.4, "#ffd84a");
     v.disc(8, 9, 6, 3.6, GOLD, 2.6); v.disc(8, 9, 7, 3.6, GOLD, 2.6);
     for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; v.set(8 + Math.cos(a) * 3.2, 9 + Math.sin(a) * 3.2, 8, GOLD); v.set(8 + Math.cos(a) * 3.2, 9 + Math.sin(a) * 3.2, 9, i % 2 ? "#d0283a" : "#3a6ad0"); }
-  },
-  nehemiah(v) {
-    v.box(1, 8, 1, 14, 10, 8, (x, y, z) => ((z % 3 === 0) || ((x + (Math.floor(z / 3) % 2) * 2) % 4 === 0) ? "#a89878" : shade("#d8c49a", 0.92 + hash(x, y, z) * 0.16)));
-    for (let x = 1; x <= 14; x += 3) v.box(x, 8, 9, x + 1, 10, 10, tex("#d8c49a", 0.08));
-    v.box(10, 5, 9, 13, 6, 9, "#b8bcc4"); v.box(11, 5, 10, 12, 6, 10, "#b8bcc4"); v.set(12, 5, 11, "#c8ccd4"); // the trowel
-    v.line([9, 6, 9], [7, 6, 11], WOOD);
   },
   prophecy(v) {
     v.box(4, 8, 3, 12, 8, 10, tex("#f2e2b8", 0.05));
