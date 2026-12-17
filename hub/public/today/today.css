@@ -93,3 +93,10 @@ a.go { text-decoration: none; }
   .lesson.finished { border-color: #2e9e5b; box-shadow: 0 7px 0 #1f7a43; }
   .party .day-note { color: #bff0d6; }
 }
+/* a tip for grown-ups (js/tips.js): shown a few times where it helps, then gone */
+.tip { display: flex; align-items: center; gap: 8px; margin: 10px 0; padding: 8px 6px 8px 12px; border-radius: 16px; background: #fff7d6; border: 2px solid #ffe08a; color: #4a3a10; font-size: .92rem; font-weight: 700; }
+.tip-em { flex: none; }
+.tip-text { flex: 1; min-width: 0; }
+.tip a { color: #7a4a00; text-decoration: underline; text-underline-offset: 2px; }
+.tip-x { flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: #7a6a3a; font-size: 1rem; }
+@media (prefers-color-scheme: dark) { .tip { background: #3a3110; border-color: #6a5820; color: #ffe8a8; } .tip a { color: #ffd36a; } .tip-x { color: #e8d49a; } }

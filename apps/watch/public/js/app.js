@@ -16,6 +16,7 @@ import { leadIn, praise, tryAgain } from "./kit/vary.js";
 import { esc, starsHtml, starsFor, nextButton, say, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { ASK, spoken, answerText } from "./quiz.js";
 import { afterVoice, beforeWhy } from "./quiz-voice.js";
+import { quizTip, QUIZ_TIP } from "./quiz-tip.js";
 import { SCENES, sceneIdForCourse } from "./course-scenes.js";
 import { mountScene } from "./scene-hero.js";
 import { seasonOn, matchesSeason } from "./season.js";
@@ -377,6 +378,8 @@ function viewQuiz(id, courseId) {
   const qs = l.quiz;
   const back = course ? `#/course/${course.id}/${l.id}` : `#/lesson/${l.id}`;
   document.body.classList.add("in-game");
+  const tip = quizTip(S.settings(), !!l.video);
+  S.setSetting("quizOpens", tip.opens);
   app.innerHTML = `
     <section class="play quiz">
       <div class="play-top">
@@ -386,6 +389,7 @@ function viewQuiz(id, courseId) {
         <button class="icon-btn" data-read title="Read it again" aria-label="Read it again">💬</button>
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
       </div>
+      ${tip.show ? `<p class="quiz-tip" data-quiz-tip role="note"><span>${esc(QUIZ_TIP)}</span><button class="icon-btn small" data-quiz-tip-close aria-label="Hide this tip">✕</button></p>` : ""}
       ${l.video ? `<div class="review-box card" hidden>
         <div class="review-head"><span>🎬 Watch again</span><button class="icon-btn small" data-review-close aria-label="Close the video">✕</button></div>
         <video controls playsinline preload="none" poster="${esc(l.poster ?? "")}"></video>
@@ -409,8 +413,11 @@ function viewQuiz(id, courseId) {
     if (!on) reviewVid.pause();
     S.setSetting("quizVideo", on);
   };
+  const tipEl = app.querySelector("[data-quiz-tip]");
+  const tipOff = () => { tipEl?.remove(); S.setSetting("quizTipOff", true); }; // found 🎬, or closed: no more tip
+  if (tipEl) tipEl.querySelector("[data-quiz-tip-close]").onclick = tipOff;
   if (reviewBox) {
-    reviewBtn.onclick = () => showReview(reviewBox.hidden);
+    reviewBtn.onclick = () => { if (reviewBox.hidden) tipOff(); showReview(reviewBox.hidden); };
     reviewBox.querySelector("[data-review-close]").onclick = () => showReview(false);
     reviewVid.onplay = () => stop(); // the video's sound, not the quiz voice over it
     if (S.settings().quizVideo) showReview(true);
