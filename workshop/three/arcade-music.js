@@ -51,11 +51,127 @@
     "amazing-grace-lofi":   100,
   };
 
-  const SONGS = {};
+  const CHANT_SONGS = {
+    "kyrie-simple": {
+      title: "Lord, Have Mercy (Byzantine Litany)", style: "Chant Fusion", arcadeStyle: "Eastern Chant · Spacious",
+      bpm: 96, beats: 4, key: "G", group: "chant", sparse: true, swing: 0.06, twice: true,
+      bars: [
+        { m: "B4 1, C5 1, B4 1, A4 1", c: "G 4" },
+        { m: "G4 2, r 2", c: "Em 4" },
+        { m: "A4 1, B4 1, A4 1, G4 1", c: "C 4" },
+        { m: "G4 2, r 2", c: "D7 2, G 2" },
+        { m: "B4 1, D5 1, C5 1, B4 1", c: "G 4" },
+        { m: "A4 2, r 2", c: "C 2, D7 2" },
+        { m: "B4 1, A4 1, G4 2", c: "Em 2, D7 2" },
+        { m: "G4 2, r 2", c: "G 4" },
+      ],
+    },
+    "trisagion": {
+      title: "Holy God (Byzantine Trisagion)", style: "Chant Fusion", arcadeStyle: "Eastern Chant · Spacious",
+      bpm: 100, beats: 4, key: "G", group: "chant", sparse: true, swing: 0.06, twice: true,
+      bars: [
+        { m: "E4 1, G4 1, A4 1, G4 1", c: "Em 4" },
+        { m: "F#4 2, r 2", c: "D 4" },
+        { m: "G4 1, A4 1, B4 1, A4 1", c: "G 2, Am 2" },
+        { m: "G4 2, r 2", c: "Em 4" },
+        { m: "B4 1, A4 1, G4 1, F#4 1", c: "Am 2, B7 2" },
+        { m: "E4 2, r 2", c: "Em 4" },
+        { m: "G4 1, F#4 1, E4 2", c: "Am 2, B7 2" },
+        { m: "E4 2, r 2", c: "Em 4" },
+      ],
+    },
+    "tone-1": {
+      title: "Tone 1 · Samohlasen Joyful Chant", style: "Chant Fusion", arcadeStyle: "Eastern Tone · Spacious",
+      bpm: 106, beats: 4, key: "D", group: "chant", sparse: true, swing: 0.06, twice: true,
+      bars: [
+        { m: "F#4 1, G4 1, A4 2", c: "D 4" },
+        { m: "r 1, A4 1, G4 1, F#4 1", c: "G 4" },
+        { m: "E4 2, r 2", c: "A7 4" },
+        { m: "F#4 1, A4 1, G4 1, F#4 1", c: "D 2, Bm 2" },
+        { m: "G4 1, A4 1, B4 2", c: "G 4" },
+        { m: "r 1, A4 1, G4 1, F#4 1", c: "Bm 2, A7 2" },
+        { m: "E4 1, F#4 1, E4 2", c: "G 2, A7 2" },
+        { m: "D4 2, r 2", c: "D 4" },
+      ],
+    },
+    "tone-2": {
+      title: "Tone 2 · Peaceful Evening Tone", style: "Chant Fusion", arcadeStyle: "Eastern Tone · Chill",
+      bpm: 98, beats: 4, key: "C", group: "chant", sparse: true, swing: 0.06, twice: true,
+      bars: [
+        { m: "E4 1, G4 1, F4 1, E4 1", c: "C 4" },
+        { m: "D4 2, r 2", c: "Dm 2, G7 2" },
+        { m: "F4 1, G4 1, A4 1, G4 1", c: "F 4" },
+        { m: "E4 2, r 2", c: "C 2, Am 2" },
+        { m: "G4 1, F4 1, E4 1, D4 1", c: "Dm 4" },
+        { m: "C4 2, r 2", c: "C 2, F 2" },
+        { m: "E4 1, D4 1, C4 2", c: "G7 4" },
+        { m: "C4 2, r 2", c: "C 4" },
+      ],
+    },
+    "tone-4": {
+      title: "Tone 4 · Festive Bright Tone", style: "Chant Fusion", arcadeStyle: "Eastern Tone · Sunny",
+      bpm: 110, beats: 4, key: "G", group: "chant", sparse: true, swing: 0.06, twice: true,
+      bars: [
+        { m: "G4 1, B4 1, A4 1, G4 1", c: "G 4" },
+        { m: "r 1, A4 1, B4 2", c: "Em 4" },
+        { m: "D5 1, C5 1, B4 1, A4 1", c: "C 2, D7 2" },
+        { m: "G4 2, r 2", c: "G 4" },
+        { m: "B4 1, A4 1, G4 1, E4 1", c: "C 4" },
+        { m: "G4 2, r 2", c: "Em 4" },
+        { m: "A4 1, B4 1, A4 1, G4 1", c: "D7 4" },
+        { m: "G4 2, r 2", c: "G 4" },
+      ],
+    },
+    "tone-6": {
+      title: "Tone 6 · Contemplative Minor Tone", style: "Chant Fusion", arcadeStyle: "Eastern Tone · Deep",
+      bpm: 94, beats: 4, key: "G", group: "chant", sparse: true, swing: 0.06, twice: true,
+      bars: [
+        { m: "E4 2, G4 1, A4 1", c: "Em 4" },
+        { m: "G4 2, r 2", c: "C 4" },
+        { m: "A4 1, B4 1, A4 1, G4 1", c: "Am 2, D 2" },
+        { m: "F#4 2, r 2", c: "B7 4" },
+        { m: "G4 2, F#4 1, E4 1", c: "Em 4" },
+        { m: "D4 2, r 2", c: "Am 2, D 2" },
+        { m: "E4 1, G4 1, F#4 1, E4 1", c: "Am 2, B7 2" },
+        { m: "E4 2, r 2", c: "Em 4" },
+      ],
+    },
+    "tone-8": {
+      title: "Tone 8 · Sunday Resurrection Tone", style: "Chant Fusion", arcadeStyle: "Eastern Tone · Bright",
+      bpm: 108, beats: 4, key: "F", group: "chant", sparse: true, swing: 0.06, twice: true,
+      bars: [
+        { m: "F4 1, A4 1, G4 1, F4 1", c: "F 4" },
+        { m: "r 1, G4 1, A4 2", c: "Dm 4" },
+        { m: "C5 1, A4 1, G4 1, F4 1", c: "Bb 2, C7 2" },
+        { m: "G4 2, r 2", c: "C7 4" },
+        { m: "A4 1, Bb4 1, A4 1, G4 1", c: "Bb 4" },
+        { m: "F4 2, r 2", c: "Dm 4" },
+        { m: "G4 1, A4 1, G4 1, F4 1", c: "C7 4" },
+        { m: "F4 2, r 2", c: "F 4" },
+      ],
+    },
+    "alleluia-chant": {
+      title: "Triple Alleluia (Gospel Chant)", style: "Chant Waltz", arcadeStyle: "Eastern Chant · 3/4",
+      bpm: 104, beats: 3, key: "C", group: "chant", sparse: true, swing: 0, twice: true,
+      bars: [
+        { m: "G4 1, A4 1, G4 1", c: "C 3" },
+        { m: "E4 2, r 1", c: "Am 3" },
+        { m: "A4 1, C5 1, B4 1", c: "F 3" },
+        { m: "G4 2, r 1", c: "G7 3" },
+        { m: "C5 1, B4 1, A4 1", c: "F 3" },
+        { m: "G4 2, r 1", c: "C 3" },
+        { m: "E4 1, D4 1, C4 1", c: "Dm 2, G7 1" },
+        { m: "C4 2, r 1", c: "C 3" },
+      ],
+    },
+  };
+
+  const SONGS = { ...CHANT_SONGS };
   const baseSongs = root.LessonMusic?.SONGS || {};
   for (const [id, s] of Object.entries(baseSongs)) {
     SONGS[id] = {
       ...s,
+      group: "hymn",
       bpm: ARCADE_BPM[id] || Math.min(128, Math.round(s.bpm * 1.28)),
       swing: s.beats === 4 && s.drums !== "bossa" ? 0.06 : 0,
       arcadeStyle: s.drums === "rootbeer" || s.drums === "grape" ? "Pop / Hip-Hop Fusion"
@@ -180,6 +296,10 @@
     });
     const out = [];
     flat.forEach((n, i) => {
+      if (song.sparse) {
+        out.push({ m: n.m, at: n.at, d: Math.max(0.24, n.d * 0.88), vel: 0.78 + R() * 0.16 });
+        return;
+      }
       const next = flat[i + 1], vel = 0.82 + R() * 0.16;
       if (n.d >= 2 && next && R() < 0.34) {
         const hold = n.d - 1;
@@ -196,8 +316,8 @@
   function schedule(ctx, out, id, when = ctx.currentTime, opts = {}) {
     const song = SONGS[id] || SONGS[Object.keys(SONGS)[0]];
     const spb = 60 / song.bpm, loops = opts.loops ?? 1, beat = opts.beat !== false, len = loopLength(id);
-    const total = loops * len, style = STYLES[opts.style] ? opts.style : "chipFlute";
-    const spCfg = SPACES[opts.space] ? SPACES[opts.space] : SPACES.lush;
+    const total = loops * len, style = STYLES[opts.style] ? opts.style : "chipChorus";
+    const spCfg = SPACES[opts.space] ? SPACES[opts.space] : SPACES.cozy;
     const swAmt = song.swing ?? 0;
     const swing = (b) => (swAmt && Math.abs((b % 0.5) - 0.25) < 1e-6 ? b + swAmt : b);
     const [r0, r1] = opts.range ?? [-Infinity, Infinity], inR = (b) => b >= r0 && b < r1;
@@ -478,7 +598,13 @@
           const root = 60 + ch.root + (ch.root > 5 ? 0 : 12), third = root + (ch.kind === "m" ? 3 : 4), fifth = root + 7, sev = root + (ch.kind === "maj" ? 9 : 10), oct = Math.min(76, root + 12);
           const dia = (m, dir) => { let c = m + dir; while (!inKey(c)) c += dir > 0 ? 1 : -1; return Math.min(77, c); };
           let seq;
-          if (pat === 0) {
+          if (song.sparse) {
+            // Spacious uncluttered solo phrases with singing holds and rests
+            if (pat === 0) seq = b2 ? [[0, fifth, 0.9], [1, oct, 1.4]] : [[0, root, 0.9], [1, third, 0.9], [2, fifth, 1.2]];
+            else if (pat === 1) seq = b2 ? [[0, oct, 1.4], [2, fifth, 1.2]] : [[0, third, 0.9], [1, fifth, 0.9], [2, sev, 1.3]];
+            else if (pat === 2) seq = b2 ? [[0, dia(oct, -1), 0.9], [1, fifth, 1.6]] : [[0, oct, 1.4], [1.5, fifth, 1.4]];
+            else seq = b2 ? [[0, fifth, 0.9], [1, third, 1.6]] : [[0, root, 1.2], [1.5, fifth, 0.9], [2.5, third, 1.1]];
+          } else if (pat === 0) {
             seq = b2
               ? [[0, oct, 0.48], [0.5, fifth, 0.48], [1, dia(fifth, -1), 0.48], [1.5, third, 0.75], [2.5, fifth, 0.48], [3, oct, 0.7]]
               : [[0, root, 0.48], [0.5, third, 0.48], [1, fifth, 0.48], [1.5, sev, 0.75], [2.5, oct, 0.5], [3, fifth, 0.75]];
@@ -710,7 +836,7 @@
   }
 
   const made = {};
-  function render(id, { take = 0, sampleRate = 48000, beat = true, style = "chipFlute", space = "lush", section = "auto", seed = 0 } = {}) {
+  function render(id, { take = 0, sampleRate = 48000, beat = true, style = "chipChorus", space = "cozy", section = "auto", seed = 0 } = {}) {
     const k = [id, take, sampleRate, beat, style, space, section, seed].join("|");
     return (made[k] ??= (async () => {
       const pack = await preparePack(sampleRate);

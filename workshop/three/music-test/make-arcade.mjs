@@ -20,6 +20,7 @@ const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewp
   .row button{flex:1;min-width:102px}
   button.style.on{background:#66dfb5;color:#0b261c;border-color:#66dfb5}
   button.opt.on{background:#f2c14e;color:#271908;border-color:#f2c14e}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;opacity:.7;margin:10px 0 2px;width:100%}
   #songs{display:flex;flex-direction:column;gap:10px;width:100%;max-width:580px}
   .song{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:#18203c;color:#f5ead6;cursor:pointer;width:100%}
   .song.on{background:#f5c85c;color:#241608;border-color:#ffe38f}
@@ -34,14 +35,14 @@ const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewp
 <p class="lead">Same studio rhythm section (<strong>${packSizeKB} KB</strong>: MuldjordKit dry drums + Electric/Upright Bass + soft E-Piano chords) with <strong>5 Silky Chiptune Leads</strong> and live <strong>Hall Reverb + Stereo Ping-Pong Delay</strong>.</p>
 <div class="controls">
   <div class="row" id="styles">
-    <button class="style on" data-style="chipFlute">Cozy Flute-Chip</button>
+    <button class="style" data-style="chipFlute">Cozy Flute-Chip</button>
     <button class="style" data-style="chipGameBoy">Warm Game Boy 25%</button>
     <button class="style" data-style="chipBell">Crystal Chip-Bell</button>
     <button class="style" data-style="chipPluck">Bouncy Chip-Pluck</button>
-    <button class="style" data-style="chipChorus">Dreamy Stereo Chip</button>
+    <button class="style on" data-style="chipChorus">Dreamy Stereo Chip</button>
   </div>
   <div class="row">
-    <button id="space" class="opt on">Space: Lush Reverb + Delay</button>
+    <button id="space" class="opt on">Space: Cozy Room</button>
     <button id="sec" class="opt on">Section: Auto Rotate</button>
     <button id="beat" class="opt on">Beat on</button>
     <button id="vol" class="opt">Full volume</button>
@@ -55,16 +56,26 @@ const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewp
 <script>
 const SECS = ["auto", "melody", "breakdown", "leadSolo", "bass", "drums", "perc"];
 const SPACES = ["lush", "cozy", "dry"];
-let take = 0, ctx = null, playing = null, timer = null, out = null, beat = true, quiet = false, style = "chipFlute", spaceIdx = 0, secIdx = 0, curSec = "melody", next = 0, chorusStart = 0, playSeed = 0;
+let take = 0, ctx = null, playing = null, timer = null, out = null, beat = true, quiet = false, style = "chipChorus", spaceIdx = 1, secIdx = 0, curSec = "melody", next = 0, chorusStart = 0, playSeed = 0;
 const box = document.getElementById("songs");
-for (const [id, s] of Object.entries(ArcadeMusic.SONGS)) {
-  const b = document.createElement("button");
-  b.className = "song";
-  b.dataset.id = id;
-  b.innerHTML = '<div class="top"><span class="title">' + s.title + '</span><span class="pill">' + s.arcadeStyle + '</span></div>'
-    + '<div class="meta">' + s.bpm + ' BPM · ' + s.beats + '/4 · ' + (s.twice ? s.bars.length * 2 : s.bars.length) + ' bars</div>';
-  b.onclick = () => (playing === id ? stop() : play(id));
-  box.appendChild(b);
+const groups = [
+  ["chant", "Eastern Tones & Chant (Spacious Game Grooves)"],
+  ["hymn", "Classic Hymns"],
+];
+for (const [grp, heading] of groups) {
+  const h = document.createElement("h2");
+  h.textContent = heading;
+  box.appendChild(h);
+  for (const [id, s] of Object.entries(ArcadeMusic.SONGS)) {
+    if ((s.group || "hymn") !== grp) continue;
+    const b = document.createElement("button");
+    b.className = "song";
+    b.dataset.id = id;
+    b.innerHTML = '<div class="top"><span class="title">' + s.title + '</span><span class="pill">' + s.arcadeStyle + '</span></div>'
+      + '<div class="meta">' + s.bpm + ' BPM · ' + s.beats + '/4 · ' + (s.twice ? s.bars.length * 2 : s.bars.length) + ' bars</div>';
+    b.onclick = () => (playing === id ? stop() : play(id));
+    box.appendChild(b);
+  }
 }
 function stop() { if (out) { out.disconnect(); out = null; } clearInterval(timer); playing = null; mark(); }
 async function play(id, resetTake = true) {
