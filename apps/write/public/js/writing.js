@@ -7,7 +7,7 @@ export { QWERTY_ROWS, normalizeSpaces, nextGuidedKey, detectMissedMark, detectMi
 export { GRADES, LEVELS };
 export const PER_LEVEL = 6;
 export const EARLY_WRITE_PER_LEVEL = 3;
-export const itemsPerLevel = (level) => (level?.writeLevel && level.grade <= 2 ? EARLY_WRITE_PER_LEVEL : PER_LEVEL);
+export const itemsPerLevel = (level) => level?.perRound ?? (level?.writeLevel && level.grade <= 2 ? EARLY_WRITE_PER_LEVEL : PER_LEVEL);
 export const levelById = (id) => LEVELS.find((l) => l.id === id);
 
 // ───────── random ─────────

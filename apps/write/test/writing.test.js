@@ -305,13 +305,13 @@ test("typing the directions or a label into the sentence gets a gentle 'leave th
 
 test("1st and 2nd grade typing levels ask 3 items while non-typing and Grades 3–5 keep 6", () => {
   assert.equal(EARLY_WRITE_PER_LEVEL, 3);
-  for (const id of ["g1-type-words", "g1-type-sentence", "g2-fix-type", "g2-combine-type"]) {
+  for (const id of ["g1-type-words", "g1-type-sentence", "g2-fix-type", "g2-combine-type", "g2-bme"]) {
     const l = levelById(id);
     assert.equal(itemsPerLevel(l), 3, id);
     assert.equal(makeLevel(l, 1).length, 3, id);
   }
   for (const l of LEVELS) {
-    if (!(l.writeLevel && l.grade <= 2)) {
+    if (!(l.writeLevel && l.grade <= 2) && !l.perRound) {
       assert.equal(itemsPerLevel(l), PER_LEVEL, l.id);
     }
   }
