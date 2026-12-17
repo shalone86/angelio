@@ -543,13 +543,25 @@
     const group = new THREE.Group(), body = new THREE.Group(); group.add(body);
     const tall = Math.max(...frames[0].map((c) => c[1])) + 0.5;
     const V = FIG_V * size * (tall > 12 ? 8 / Math.round(tall / 8) / 8 : 1), geo = new THREE.BoxGeometry(V, V, V), m4 = new THREE.Matrix4(), col = new THREE.Color();
+    const torsoZs = lie ? frames[0].filter((c) => c[1] <= 3.0).map((c) => c[2]) : [];
+    const lieMinZ = lie ? (torsoZs.length ? Math.min(...torsoZs) : Math.min(...frames[0].map((c) => c[2]))) : -Infinity;
     const haloCol = opts.halo === true ? "#ffd75e" : typeof opts.halo === "string" ? opts.halo.toLowerCase() : null;
     let haloGlowAdded = false;
     const build = (f0, i) => {
       // his #00FF00 voxel is the hand: drawn in the skin color three.mjs gives it (c[4]), else the nearest other voxel's
       const isHand = (c) => String(c[3]).toLowerCase() === HAND, hand = f0.filter(isHand), rest = f0.filter((c) => !isHand(c));
       const d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
-      const f = hand.length ? [...rest, ...hand.map((h) => [h[0], h[1], h[2], h[4] ?? rest.reduce((a, c) => (d2(c, h) < d2(a, h) ? c : a))[3]])] : rest;
+      let f = hand.length ? [...rest, ...hand.map((h) => [h[0], h[1], h[2], h[4] ?? rest.reduce((a, c) => (d2(c, h) < d2(a, h) ? c : a))[3]])] : rest;
+      if (lie) {
+        const occ = new Set(f.filter((c) => c[2] >= lieMinZ).map((c) => `${c[0]}|${c[1]}|${c[2]}`));
+        const flat = [];
+        for (const c of f) {
+          if (c[2] >= lieMinZ) { flat.push(c); continue; }
+          const k = `${c[0]}|${c[1]}|${lieMinZ}`;
+          if (!occ.has(k)) { occ.add(k); flat.push([c[0], c[1], lieMinZ, c[3], c[4], c[5]]); }
+        }
+        f = flat;
+      }
       const haloCells = haloCol ? f.filter((c) => String(c[3]).toLowerCase() === haloCol) : [];
       const bodyCells = haloCells.length ? f.filter((c) => String(c[3]).toLowerCase() !== haloCol) : f;
       const drawCells = bodyCells.length ? bodyCells : f;
@@ -592,9 +604,8 @@
       if (fr.length) extra[k] = fr.map((f) => build(f, 1));
     }
     const all = [...meshes, ...Object.values(extra).flat().filter(Boolean)];
-    if (lie) {                                                          // lying on his back, head toward -z (his rule: just turn him)
-      const zs = frames[0].map((c) => c[2]);
-      body.rotation.x = -Math.PI / 2; body.position.y = (-Math.min(...zs) + 0.5) * V;
+    if (lie) {                                                          // lying on his back, head toward -z (back hair squished flush with torso)
+      body.rotation.x = -Math.PI / 2; body.position.y = (-lieMinZ + 0.5) * V;
     }
     const top = Math.max(...frames[0].map((c) => c[1])) + 0.5;
     const head = new THREE.Object3D(); head.position.y = top * V; group.add(head);

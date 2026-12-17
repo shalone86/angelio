@@ -112,22 +112,22 @@
     },
     "holy-hiphop": {
       title: "Holy, Holy, Holy", style: "Boom-Bap Hip-Hop", vibe: "Head-nodding 92 BPM · piano + Root Beer soda kit",
-      bpm: 92, beats: 4, key: "D", lead: "piano", accent: "dreamPad", keys: "epiano", bass: "bassGuitar", drums: "rootbeer", reverb: "room", swing: 0.08,
+      bpm: 92, beats: 4, key: "D", lead: "piano", accent: null, keys: "epiano", bass: "bassGuitar", drums: "rootbeer", reverb: "room", swing: 0.08,
       bars: [
         { m: "D4 1, D4 1, F#4 1, F#4 1", c: "D 4" },
         { m: "A4 2, A4 2", c: "Bm 2, A 2" },
-        { m: "B4 1, B4 1, B4 1, B4 1", c: "G 4" },
+        { m: "B4 1.5, B4 0.5, B4 1, B4 1", c: "G 4" },
         { m: "A4 2, F#4 2", c: "D 4" },
         { m: "A4 1.5, A4 0.5, A4 1, A4 1", c: "D 2, Bm 2" },
-        { m: "D5 2, C#5 1, A4 1", c: "Em 2, A7 2" },
-        { m: "E4 1, A4 1, B4 1.5, A4 0.5", c: "E7 2, A7 2" },
-        { m: "A4 4", c: "A7 4" },
+        { m: "D5 2, C#5 1, A4 1", c: "D 2, A 2" },
+        { m: "E4 1, A4 1, B4 1.5, A4 0.5", c: "A 2, G 2" },
+        { m: "A4 4", c: "A 4" },
         { m: "D4 1, D4 1, F#4 1, F#4 1", c: "D 4" },
-        { m: "A4 2, A4 2", c: "G 2, D 2" },
+        { m: "A4 2, A4 2", c: "D 2, A 2" },
         { m: "B4 1.5, B4 0.5, B4 1, B4 1", c: "G 4" },
         { m: "A4 2, F#4 2", c: "D 2, Bm 2" },
-        { m: "D5 2, A4 1, A4 1", c: "D 2, G 2" },
-        { m: "B4 2, G4 2", c: "Em 2, G 2" },
+        { m: "D5 2, A4 1, A4 1", c: "D 2, Bm 2" },
+        { m: "B4 2, G4 2", c: "G 2, Em 2" },
         { m: "E4 2, E4 1.5, D4 0.5", c: "A7 4" },
         { m: "D4 4", c: "D 4" },
       ],
@@ -226,8 +226,8 @@
     const m = /^([A-G])(#|b)?(m)?(7)?$/.exec(name);
     return { root: pc(m[1], m[2]), kind: m[3] ? "m" : m[4] ? "7" : "maj" };
   };
-  // jazz voicings without the root (the bass has it): maj → 3 5 7 9, m → b3 5 b7 9, 7 → 3 13 b7 9
-  const VOICE = { maj: [4, 7, 11, 14], m: [3, 7, 10, 14], 7: [4, 9, 10, 14] };
+  // Clean jazz/pop chord voicings (no major-7th clash against tonic melody, no 13th/b7 semitone rub):
+  const VOICE = { maj: [0, 4, 7, 9], m: [0, 3, 7, 10], 7: [0, 4, 7, 10] };
   const parse = (s) => s.split(",").map((x) => x.trim().split(/\s+/)).map(([a, b]) => [a, +b]);
   const barsOf = (s) => (s.twice ? [...s.bars, ...s.bars] : s.bars);
   const loopLength = (id) => { const s = SONGS[id]; return barsOf(s).length * s.beats * 60 / s.bpm; };
@@ -257,12 +257,14 @@
     const R = rnd(101 + take * 7919), scale = MAJOR.map((s) => (s + NOTE[song.key]) % 12);
     const inKey = (m) => scale.includes(((m % 12) + 12) % 12);
     const step = (m, dir) => { let n = m + dir; while (!inKey(n)) n += dir; return n; };
-    const free = Math.min(0.8, 0.3 + take * 0.15);
+    const tight = song.drums === "rootbeer" || song.drums === "grape" || song.drums === "bossa" || song.drums === "bossa3";
+    const free = tight ? Math.min(0.35, 0.18 + take * 0.08) : Math.min(0.8, 0.3 + take * 0.15);
     const flat = [];
     const bars = barsOf(song);
     bars.forEach((bar, bi) => { let b = 0; for (const [n, d] of parse(bar.m)) { if (n !== "r") flat.push({ m: midi(n), at: bi * song.beats + b, d, bar: bi, more: bi >= bars.length / 2 && song.twice ? 1.5 : 1 }); b += d; } });
     const out = [];
-    const lift = new Set(bars.map((_, i) => i).filter((i) => i % 2 === 0 && R() < 0.12 * free));
+    const noLift = song.drums === "rootbeer" || song.drums === "grape";
+    const lift = noLift ? new Set() : new Set(bars.map((_, i) => i).filter((i) => i % 2 === 0 && R() < 0.12 * free));
     flat.forEach((n, i) => {
       const next = flat[i + 1], oct = lift.has(n.bar - (n.bar % 2)) ? 12 : 0, vel = 0.8 + R() * 0.2;
       let at = n.at, d = n.d;
@@ -270,15 +272,15 @@
       const end = n.bar % 2 === 1 && (!next || next.bar !== n.bar);
       if (end) at += 0.05 * f;
       if (end && d >= 2) { out.push({ m: n.m + oct, at, d: d - 0.75, vel }); return; }
-      if (d >= 1 && i > 0 && R() < 0.18 * f && out.length) { at -= 1 / 3; const p = out[out.length - 1]; p.d = Math.max(0.2, at - p.at - 0.02); d += 1 / 3; }
-      if (d >= 1 && R() < 0.1 * f) out.push({ m: R() < 0.4 ? n.m + oct - 1 : step(n.m, 1) + oct, at: at - 1 / 6, d: 1 / 6, vel: vel * 0.7 });
+      if (!tight && d >= 1 && i > 0 && R() < 0.18 * f && out.length) { at -= 1 / 3; const p = out[out.length - 1]; p.d = Math.max(0.2, at - p.at - 0.02); d += 1 / 3; }
+      if (d >= 1 && R() < 0.1 * f) out.push({ m: (!tight && R() < 0.4 ? n.m - 1 : step(n.m, tight ? -1 : 1)) + oct, at: at - 1 / 6, d: 1 / 6, vel: vel * 0.7 });
       if (d >= 2 && next && R() < 0.4 * f) {
         const hold = d - 1;
         out.push({ m: n.m + oct, at, d: hold, vel });
         const to = next.m + oct, dir = to >= n.m ? 1 : -1, run = [];
         if (Math.abs(to - n.m - oct) <= 2 && R() < 0.5) run.push(step(n.m, 1), n.m, step(n.m, -1));
         else { let x = n.m; for (let k = 0; k < 3; k++) { x = step(x, dir); run.push(x); } }
-        if (R() < 0.15) run[2] = to - dir;
+        if (!tight && R() < 0.15) run[2] = to - dir;
         run.forEach((m, k) => out.push({ m: m + oct, at: at + hold + k / 3, d: 1 / 3, vel: vel * 0.85 }));
         return;
       }
@@ -339,16 +341,16 @@
       if (ins) { g.connect(ins.input); send(ins.output, sendOpts); } else send(g, sendOpts);
       return g;
     };
-    const leadId = song.lead || "epiano", accId = song.accent || "musicBox", keysId = song.keys || "epiano", bassId = song.bass || "bassGuitar";
+    const leadId = song.lead || "epiano", accId = song.accent === undefined ? "musicBox" : song.accent, keysId = song.keys || "epiano", bassId = song.bass || "bassGuitar";
     const leadBus = busFor(leadId, { rv: 0.48, ec: 0.7 });
-    const accBus = busFor(accId, { rv: 0.6, ec: 0.4 });
+    const accBus = accId ? busFor(accId, { rv: 0.6, ec: 0.4 }) : null;
     const keysBus = busFor(keysId, { rv: 0.52 });
     const padBus = song.pad ? busFor(song.pad, { rv: 0.65 }) : null;
-    const bassBus = busFor(bassId, { rv: 0.12 });
+    const bassBus = busFor(bassId, { rv: 0.06 });
     const kitBus = ctx.createGain(); send(kitBus, { rv: 0.28 });
 
     const instLead = BS?.instrumentById(leadId);
-    const instAcc = BS?.instrumentById(accId);
+    const instAcc = accId ? BS?.instrumentById(accId) : null;
     const instKeys = BS?.instrumentById(keysId);
     const instPad = song.pad ? BS?.instrumentById(song.pad) : null;
     const instBass = BS?.instrumentById(bassId);
@@ -391,15 +393,16 @@
         const t = t0 + swing(n.at) * spb + (CR() - 0.5) * 0.01;
         if (!inR(n.at) || t < 0 || (!opts.range && t < when)) continue;
         playNote(instLead, n.m, t, n.d * spb * 0.92, 0.56 * n.vel, leadBus);
-        if (n.d >= 1.5) playNote(instAcc, n.m + (accId === "musicBox" ? 12 : 0), t, Math.min(1.2, n.d * spb), 0.24 * n.vel, accBus);
+        if (instAcc && accBus && n.d >= 1.5) playNote(instAcc, n.m + (accId === "musicBox" ? 12 : 0), t, Math.min(1.2, n.d * spb), 0.24 * n.vel, accBus);
       }
 
-      // 2. Chords, Pads & Style-aware Bass
+      // 2. Chords, Pads & Style-aware Bass (octave lower: G1..F#2)
+      const bassRoot = (r) => 24 + r + (r > 6 ? 0 : 12);
       const chords = [];
       barsOf(song).forEach((bar, bi) => { let b = 0; for (const [name, d] of parse(bar.c)) { chords.push({ ...chordOf(name), at: bi * song.beats + b, d }); b += d; } });
       chords.forEach((ch, ci) => {
-        const nx = chords[(ci + 1) % chords.length], base = 36 + ch.root + (ch.root > 6 ? -12 : 0) + 12;
-        const voicing = VOICE[ch.kind].map((v) => 48 + ch.root + v).map((m) => (m > 67 ? m - 12 : m));
+        const nx = chords[(ci + 1) % chords.length], base = bassRoot(ch.root);
+        const voicing = VOICE[ch.kind].map((v) => 48 + ch.root + v).map((m) => (m > 62 ? m - 12 : m));
         if (instPad && padBus && inR(ch.at)) {
           for (const m of voicing.slice(0, 3)) playNote(instPad, m, t0 + ch.at * spb, ch.d * spb * 0.92, 0.16, padBus);
         }
@@ -410,16 +413,22 @@
         for (const h of hits) if (h != null && h < ch.d && inR(ch.at + h)) {
           for (const m of voicing) playNote(instKeys, m, t0 + swing(ch.at + h) * spb, (h === 0 ? 1.1 : 0.45) * spb, 0.22, keysBus);
         }
-        const nb = 36 + nx.root + (nx.root > 6 ? -12 : 0) + 12, third = ch.kind === "m" ? 3 : 4;
+        const nb = bassRoot(nx.root), third = ch.kind === "m" ? 3 : 4;
+        const bd = (o, d) => Math.max(0.08, Math.min(d, ch.d - o - 0.05)) * spb;
         if (song.drums === "bossa" && song.beats === 4) {
           const pat = [[0, base, 1.4], [1.5, base + 7, 0.45], [2, base, 1.4], [3.5, nb, 0.45]];
-          for (const [o, m, d] of pat) if (o < ch.d && inR(ch.at + o)) playNote(instBass, m, t0 + (ch.at + o) * spb, d * spb, 0.65, bassBus);
+          for (const [o, m, d] of pat) if (o < ch.d && inR(ch.at + o)) playNote(instBass, m, t0 + (ch.at + o) * spb, bd(o, d), 0.72, bassBus);
         } else if (song.drums === "rootbeer" || song.drums === "grape") {
-          const pat = [[0, base, 1.4], [1.75, base + 7, 0.7], [2.5, base + third, 1.1]];
-          for (const [o, m, d] of pat) if (o < ch.d && inR(ch.at + o)) playNote(instBass, m, t0 + (ch.at + o) * spb, d * spb, 0.7, bassBus);
+          const pat = ch.d >= 4
+            ? [[0, base, 1.35], [1.75, base, 0.55], [2.5, base + 7, 1.1]]
+            : [[0, base, 1.35], [1.75, base, 0.22]];
+          for (const [o, m, d] of pat) if (o < ch.d && inR(ch.at + o)) playNote(instBass, m, t0 + (ch.at + o) * spb, bd(o, d), 0.78, bassBus);
         } else {
           const walk = song.beats === 4 ? [base, base + (CR() < 0.5 ? third : 7), base + 7, nb + (nb > base + 7 ? -1 : 1)] : [base, base + 7, base + third];
-          for (let s = 0; s < ch.d; s++) if (inR(ch.at + s)) playNote(instBass, s === ch.d - 1 && song.beats === 4 ? walk[3] : walk[s % walk.length], t0 + (ch.at + s) * spb, spb * 0.9, 0.62, bassBus);
+          for (let s = 0; s < ch.d; s++) if (inR(ch.at + s)) {
+            const note = ch.d >= 3 && s === ch.d - 1 && song.beats === 4 ? walk[3] : ch.d <= 2 ? [base, base + 7][s % 2] : walk[s % walk.length];
+            playNote(instBass, note, t0 + (ch.at + s) * spb, bd(s, 0.9), 0.7, bassBus);
+          }
         }
       });
 
