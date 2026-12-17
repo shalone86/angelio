@@ -55,11 +55,56 @@ export async function loadModels(names = MODELS) {
 export const GATE_GAP = 16;   // each gate's middle is this far from the screen's middle
 export const GATE_KEEP = 33;  // how far from the middle the camera must still show (the outer edge of each side's scenery)
 
-export function createGate(canvas, { models = {}, night = false, porter: who = { id: "porter", robe: "#2b2830", model: "porter" }, two = false, porters = {}, tints = {} } = {}) {
+const GATE_THEMES = {
+  classic: {
+    day: { grass: "#7fa860", path: "#c8a878", courtyard: "#c9bda0", stone: "#b8ad94", stoneDk: "#a09578", door: "#7a4c24", iron: "#4a3018", accent: "#c9971f", roof: "#9a5a3a", chapel: "#e6dcc4", bush: "#4a8a48", bushTop: "#5a9a58" },
+    night: { grass: "#34503a", path: "#6b5a45", courtyard: "#5a5a60", stone: "#7a766c", stoneDk: "#625e56", door: "#7a4c24", iron: "#4a3018", accent: "#c9971f", roof: "#9a5a3a", chapel: "#8a8070", bush: "#2a4a30", bushTop: "#2a4a30" },
+  },
+  cobble: {
+    day: { grass: "#6d9d57", path: "#969188", courtyard: "#b9b4a8", stone: "#a8a39a", stoneDk: "#7e7970", door: "#694222", iron: "#3b3e45", accent: "#8c939e", roof: "#786e66", chapel: "#dfd9ce", bush: "#357039", bushTop: "#49874c" },
+    night: { grass: "#2b4732", path: "#585652", courtyard: "#52545c", stone: "#6e6c68", stoneDk: "#51504c", door: "#5c3b1f", iron: "#34373e", accent: "#7b8491", roof: "#5b5550", chapel: "#848078", bush: "#214228", bushTop: "#2b5233" },
+  },
+  rose: {
+    day: { grass: "#79aa5e", path: "#d2b58e", courtyard: "#d4c3aa", stone: "#c8bca6", stoneDk: "#a89882", door: "#6e3f28", iron: "#403128", accent: "#d83b5c", roof: "#9e4d46", chapel: "#efe3d0", bush: "#3c7d47", bushTop: "#4d9158" },
+    night: { grass: "#314e38", path: "#6e5c4c", courtyard: "#5f5954", stone: "#7f796f", stoneDk: "#635c54", door: "#5e3622", iron: "#352822", accent: "#b8324f", roof: "#6e3c38", chapel: "#8c8276", bush: "#274a30", bushTop: "#2e5938" },
+  },
+  lanterns: {
+    day: { grass: "#6a9558", path: "#5f646e", courtyard: "#9da2ab", stone: "#999a9e", stoneDk: "#6f727a", door: "#422a1b", iron: "#242730", accent: "#e8a838", roof: "#5c4d48", chapel: "#d6d1c9", bush: "#3b6e44", bushTop: "#4a8053" },
+    night: { grass: "#284032", path: "#3f444d", courtyard: "#4b4f58", stone: "#676a72", stoneDk: "#4a4d54", door: "#3c2618", iron: "#1d2028", accent: "#e0a235", roof: "#483d3a", chapel: "#7e7c78", bush: "#213f29", bushTop: "#284a31" },
+  },
+  sunflower: {
+    day: { grass: "#8ab155", path: "#d4a862", courtyard: "#d4be8a", stone: "#d6a45c", stoneDk: "#b37c3b", door: "#9a3326", iron: "#522518", accent: "#f2b729", roof: "#b84e2b", chapel: "#f1dfc0", bush: "#578c3d", bushTop: "#6ca14e" },
+    night: { grass: "#3a4f2d", path: "#6e5a3b", courtyard: "#625845", stone: "#876b44", stoneDk: "#6c5231", door: "#6e261d", iron: "#3b1c14", accent: "#c99622", roof: "#753622", chapel: "#90826c", bush: "#2c4926", bushTop: "#34562d" },
+  },
+  belfry: {
+    day: { grass: "#78a35d", path: "#c4b292", courtyard: "#c8bfaa", stone: "#d4cbb8", stoneDk: "#9c563c", door: "#6e4220", iron: "#3e2a18", accent: "#d8a238", roof: "#9c4b34", chapel: "#ece2ce", bush: "#478544", bushTop: "#599855" },
+    night: { grass: "#314d36", path: "#685c4b", courtyard: "#5b5852", stone: "#827c70", stoneDk: "#653b2c", door: "#5c371c", iron: "#302014", accent: "#c6922e", roof: "#6c392b", chapel: "#8b8376", bush: "#27472c", bushTop: "#305436" },
+  },
+  roman: {
+    day: { grass: "#75a15a", path: "#e3dccb", courtyard: "#dfd8c6", stone: "#efe9dc", stoneDk: "#c9bea6", door: "#9c6d2c", iron: "#5c4119", accent: "#c89d3c", roof: "#b5593b", chapel: "#f4efe3", bush: "#345d31", bushTop: "#3f6d3b" },
+    night: { grass: "#2f4933", path: "#787368", courtyard: "#6b685f", stone: "#8c877c", stoneDk: "#706a5f", door: "#6e4d20", iron: "#3d2b12", accent: "#b68b32", roof: "#783f2d", chapel: "#918c82", bush: "#223b23", bushTop: "#284529" },
+  },
+  byzantine: {
+    day: { grass: "#84a357", path: "#d9b679", courtyard: "#d4be96", stone: "#d9a76a", stoneDk: "#98432f", door: "#7d2129", iron: "#4b161b", accent: "#ebb938", roof: "#a83c32", chapel: "#ebd5ad", bush: "#4b8344", bushTop: "#5b9352" },
+    night: { grass: "#354b2f", path: "#6f5d42", courtyard: "#625849", stone: "#866a48", stoneDk: "#622e23", door: "#5c1a20", iron: "#351115", accent: "#d1a32e", roof: "#702c26", chapel: "#8d7e66", bush: "#2a472b", bushTop: "#325433" },
+  },
+  winter: {
+    day: { grass: "#dde6f0", path: "#9ea8b6", courtyard: "#d5dfe9", stone: "#aeb7c4", stoneDk: "#e8eff7", door: "#694122", iron: "#382a20", accent: "#c8262f", roof: "#edf3fa", chapel: "#cfd7e2", bush: "#26573b", bushTop: "#f1f6fc" },
+    night: { grass: "#5a6f8a", path: "#606a78", courtyard: "#5f6e82", stone: "#6f7885", stoneDk: "#98a6b8", door: "#56351c", iron: "#2b2019", accent: "#b0242c", roof: "#8d9cb0", chapel: "#768294", bush: "#1c3e2c", bushTop: "#9aa8ba" },
+  },
+  feast: {
+    day: { grass: "#82b058", path: "#d4b37f", courtyard: "#d4c39e", stone: "#c9bba0", stoneDk: "#a89674", door: "#7a4921", iron: "#4a2c12", accent: "#ebb938", roof: "#b83c32", chapel: "#f2e5cb", bush: "#488f46", bushTop: "#5da65b" },
+    night: { grass: "#334f34", path: "#6d5c45", courtyard: "#605a4d", stone: "#7f7768", stoneDk: "#665c4a", door: "#613a1b", iron: "#3a2210", accent: "#d4a62e", roof: "#7d2d27", chapel: "#8c8374", bush: "#284b2c", bushTop: "#315936" },
+  },
+};
+
+export function createGate(canvas, { models = {}, night = false, porter: who = { id: "porter", robe: "#2b2830", model: "porter" }, two = false, porters = {}, tints = {}, gateStyle = "classic" } = {}) {
+  const theme = GATE_THEMES[gateStyle] ?? GATE_THEMES.classic;
+  const pal0 = night ? theme.night : theme.day;
   const THREE = window.THREE;
   const R = new THREE.WebGLRenderer({ canvas, antialias: true });
   R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(night ? "#34503a" : "#7fa860");
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(pal0.grass);
   const cam = new THREE.PerspectiveCamera(40, 1, 0.5, 900);
   const box = new THREE.BoxGeometry(1, 1, 1);
   const mats = new Map();
@@ -117,21 +162,24 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   function makeUnit(who, ox, mirror, tint) {
     const prev = cur, scene = new THREE.Group(); // (this unit's own world; a mirror image on the right-hand side)
     scene.position.x = ox; if (mirror) scene.scale.x = -1; outer.add(scene); scene.updateMatrixWorld(true); cur = scene;
-  block(900, 0.5, 400, 0, -0.5, -200, mat(night ? "#34503a" : "#7fa860"));         // grass outside (far past the edges of the screen)
-  block(11, 0.1, 300, 0, 0, -150, mat(night ? "#6b5a45" : "#c8a878"));              // the path
-  block(900, 0.5, 400, 0, -0.5, 200, mat(night ? "#5a5a60" : "#c9bda0"));          // the courtyard (flagstones)
-  const STONE = night ? "#7a766c" : "#b8ad94", STONE_DK = night ? "#625e56" : "#a09578";
+  const pal = pal0;
+  block(900, 0.5, 400, 0, -0.5, -200, mat(pal.grass));                             // grass outside (far past the edges of the screen)
+  block(11, 0.1, 300, 0, 0, -150, mat(pal.path));                                   // the path
+  block(900, 0.5, 400, 0, -0.5, 200, mat(pal.courtyard));                           // the courtyard (flagstones)
+  const STONE = pal.stone, STONE_DK = pal.stoneDk;
   for (const sx of [-1, 1]) { block(390, 6, 3, sx * 205, 0, 0, mat(STONE)); block(390, 1, 3.6, sx * 205, 6, 0, mat(STONE_DK)); } // the wall, both sides of the gate (from the gateposts to x = ±400: far past any screen edge)
   for (const sx of [-1, 1]) block(4.4, 12, 4.4, sx * 8, 0, 0, mat(STONE));            // the two gateposts
   block(21, 2.6, 4.4, 0, 9.4, 0, mat(STONE)); block(21, 1, 5, 0, 12, 0, mat(STONE_DK)); // the lintel over the door
-  block(1, 5, 1, 0, 13, 0, mat("#c9971f")); block(4, 1, 1, 0, 16, 0, mat("#c9971f")); // a cross on top
+  if (gateStyle !== "belfry" && gateStyle !== "byzantine") {
+    block(1, 5, 1, 0, 13, 0, mat(pal.accent)); block(4, 1, 1, 0, 16, 0, mat(pal.accent)); // a cross on top
+  }
   // the door: two leaves hinged on the gateposts, swinging inward (toward you) when it opens
-  const doorWood = new THREE.MeshLambertMaterial({ color: "#7a4c24" }), WOOD = new THREE.Color("#7a4c24"), ALARM_RED = new THREE.Color("#e0453f");
+  const doorWood = new THREE.MeshLambertMaterial({ color: pal.door }), WOOD = new THREE.Color(pal.door), ALARM_RED = new THREE.Color("#e0453f");
   const leaves = [-1, 1].map((s) => {
     const pivot = new THREE.Group(); pivot.position.set(s * 6, 0, 0); scene.add(pivot);
     block(6, 9.4, 0.9, -s * 3, 0, 0, doorWood, pivot);
-    block(5, 0.6, 1.1, -s * 3, 2, 0, mat("#4a3018"), pivot); block(5, 0.6, 1.1, -s * 3, 6.6, 0, mat("#4a3018"), pivot); // iron bands
-    block(0.7, 1.4, 1.2, -s * 0.8, 4.2, 0, mat("#c9971f"), pivot);                                                    // a handle
+    block(5, 0.6, 1.1, -s * 3, 2, 0, mat(pal.iron), pivot); block(5, 0.6, 1.1, -s * 3, 6.6, 0, mat(pal.iron), pivot); // iron bands
+    block(0.7, 1.4, 1.2, -s * 0.8, 4.2, 0, mat(pal.accent), pivot);                                                    // a handle
     return { pivot, s };
   });
   const alarmGlow = new THREE.Sprite(redHaloMat()); alarmGlow.position.set(0, 5, 2); alarmGlow.scale.set(26, 20, 1); alarmGlow.renderOrder = 5; scene.add(alarmGlow);
@@ -157,16 +205,168 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
     lanterns.push({ flame, halo });
   }
   // inside: a well, some bushes, and the chapel (where welcomed visitors go)
-  for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; block(1.8, 3, 1.8, -12 + Math.cos(a) * 3.5, 0, 14 + Math.sin(a) * 3.5, mat("#8d8678")); }
-  block(2, 2, 2, -12, 3, 14, mat("#6a5030")); block(7, 0.5, 7, -12, 0, 14, mat("#3a5a7a"));
-  for (const [x, z] of [[-20, 6], [-20, 22], [-4, 22], [5, 24]]) { block(5, 4, 5, x, 0, z, mat(night ? "#2a4a30" : "#4a8a48")); block(3, 3, 3, x + 0.5, 4, z, mat(night ? "#2a4a30" : "#5a9a58")); }
-  block(12, 12, 16, 17, 0, 17, mat(night ? "#8a8070" : "#e6dcc4"));               // the chapel
-  block(13, 3, 17, 17, 12, 17, mat("#9a5a3a"));                                    // its roof
-  block(1, 8, 1, 17, 15, 17, mat("#c9971f")); block(4, 1, 1, 17, 20, 17, mat("#c9971f"));
+  for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; block(1.8, 3, 1.8, -12 + Math.cos(a) * 3.5, 0, 14 + Math.sin(a) * 3.5, mat(STONE_DK)); }
+  block(2, 2, 2, -12, 3, 14, mat(pal.iron)); block(7, 0.5, 7, -12, 0, 14, mat("#3a5a7a"));
+  if (gateStyle === "winter") block(8, 0.45, 8, -12, 5, 14, mat(pal.roof)); // snowy well cap
+  for (const [x, z] of [[-20, 6], [-20, 22], [-4, 22], [5, 24]]) { block(5, 4, 5, x, 0, z, mat(pal.bush)); block(3, 3, 3, x + 0.5, 4, z, mat(pal.bushTop)); }
+  block(12, 12, 16, 17, 0, 17, mat(pal.chapel));                                   // the chapel
+  block(13, 3, 17, 17, 12, 17, mat(pal.roof));                                     // its roof
+  block(1, 8, 1, 17, 15, 17, mat(pal.accent)); block(4, 1, 1, 17, 20, 17, mat(pal.accent));
   block(0.4, 8, 5, 10.9, 0, CHAPEL_DOOR.z, mat("#3a2a1e"));                       // its doorway, on the side facing the gate
   const chapelLight = block(0.3, 7, 4, 10.7, 0.5, CHAPEL_DOOR.z, new THREE.MeshBasicMaterial({ color: night ? "#ffcf86" : "#6a4a30" }));
-  // stars in a night sky are out of the camera's reach; a few stand-in lamps on the wall instead
   void chapelLight;
+
+  // ── Earnable Gatehouse & Path 3D decorations ──
+  const extraHalos = [];
+  let bellPivot = null;
+  const pine = (x, z, snowy = false) => {
+    block(1.3, 3.2, 1.3, x, 0, z, mat("#5a3b22"));
+    block(4.8, 3.2, 4.8, x, 3, z, mat(pal.bush));
+    block(3.4, 3.0, 3.4, x, 6, z, mat(pal.bush));
+    block(1.9, 2.5, 1.9, x, 8.8, z, mat(pal.bush));
+    if (snowy) {
+      block(4.9, 0.65, 4.9, x, 5.7, z, mat(pal.bushTop));
+      block(3.5, 0.65, 3.5, x, 8.5, z, mat(pal.bushTop));
+      block(2.0, 0.65, 2.0, x, 11.0, z, mat(pal.bushTop));
+    }
+  };
+  if (gateStyle === "cobble") {
+    for (let z = -5; z >= -68; z -= 4) {
+      const alt = Math.abs(z / 4) % 2;
+      block(3.4, 0.16, 2.8, alt ? -2.4 : 2.4, 0.08, z, mat("#78736a"));
+      block(3.2, 0.16, 2.8, alt ? 2.2 : -2.2, 0.08, z - 1.5, mat("#aba59a"));
+    }
+    for (const sx of [-1, 1]) {
+      block(2.0, 2.6, 56, sx * 6.8, 0, -35, mat(pal.bush));
+      block(1.6, 0.7, 56, sx * 6.8, 2.6, -35, mat(pal.bushTop));
+      for (const z of [-8, -22, -36, -50, -63]) {
+        block(2.6, 3.4, 2.6, sx * 6.8, 0, z, mat(STONE));
+        block(3.0, 0.7, 3.0, sx * 6.8, 3.4, z, mat(STONE_DK));
+      }
+      block(5.4, 0.9, 5.4, sx * 8, 12, 0, mat(STONE_DK));
+    }
+  } else if (gateStyle === "rose") {
+    for (const sx of [-1, 1]) {
+      block(1.2, 10, 4.9, sx * 5.9, 0.5, 0, mat(pal.bush)); // climbing ivy on inner gateposts
+      for (const ry of [2.5, 5.2, 8.0, 10.6]) {
+        block(1.0, 1.0, 1.0, sx * 6.1, ry, -2.5, mat("#d83b5c"));
+        block(0.8, 0.8, 0.8, sx * 7.6, ry + 0.6, -2.5, mat("#f08da2"));
+      }
+      for (const z of [-12, -26, -40, -54]) {
+        block(2.8, 1.3, 4.6, sx * 7.2, 0, z, mat(STONE_DK));
+        block(2.4, 1.6, 4.0, sx * 7.2, 1.3, z, mat(pal.bushTop));
+        block(0.8, 0.8, 0.8, sx * 6.7, 2.8, z - 0.9, mat("#d83b5c"));
+        block(0.8, 0.8, 0.8, sx * 7.5, 2.8, z + 0.9, mat("#f4c6cf"));
+      }
+      block(1.0, 0.2, 66, sx * 5.5, 0.08, -34, mat("#9e4d46")); // brick path border
+    }
+    for (let x = -6; x <= 6; x += 2.4) {
+      block(1.8, 1.1, 5.2, x, 11.4, 0, mat(pal.bushTop));
+      block(0.9, 0.9, 0.9, x, 11.8, -2.7, mat(Math.abs(x) < 1 ? "#f4c6cf" : "#d83b5c"));
+    }
+    block(0.5, 2.6, 2.6, 10.8, 8.8, 17, mat("#d83b5c")); // chapel rose medallion
+  } else if (gateStyle === "lanterns") {
+    for (const sx of [-1, 1]) {
+      for (const z of [-12, -26, -40, -54]) {
+        block(1.3, 0.8, 1.3, sx * 7.2, 0, z, mat(STONE_DK));
+        block(0.65, 6.4, 0.65, sx * 7.2, 0.8, z, mat(pal.iron));
+        block(1.5, 1.8, 1.5, sx * 7.2, 7.2, z, mat(pal.iron));
+        block(1.0, 1.2, 1.0, sx * 7.2, 7.45, z, basicMat("#ffd27a"));
+        block(1.9, 0.5, 1.9, sx * 7.2, 9.0, z, mat(pal.iron));
+        const h = new THREE.Sprite(haloMat()); h.position.set(sx * 7.2, 8.0, z); h.scale.set(night ? 7 : 4.2, night ? 7 : 4.2, 1); scene.add(h);
+        extraHalos.push(h);
+      }
+      block(0.8, 0.16, 66, sx * 5.2, 0.08, -34, mat(pal.iron));
+    }
+    for (let z = -6; z >= -64; z -= 5) block(6.8, 0.15, 3.0, 0, 0.08, z, mat("#414650"));
+    block(0.8, 1.5, 0.8, 0, 8.2, -2.1, mat(pal.iron)); // arch lantern over gate
+    block(1.1, 1.0, 1.1, 0, 8.4, -2.1, basicMat("#ffd27a"));
+  } else if (gateStyle === "sunflower") {
+    block(15, 2.2, 4.8, 0, 13, 0, mat(pal.roof)); // warm pitched gable over lintel
+    block(9, 1.6, 4.4, 0, 15.2, 0, mat(pal.roof));
+    for (const sx of [-1, 1]) {
+      for (const z of [-11, -23, -35, -47, -59]) {
+        block(0.55, 4.8, 0.55, sx * 7.4, 0, z, mat("#4e7c33")); // tall sunflower stalk
+        block(2.0, 2.0, 0.65, sx * 7.4, 4.4, z, mat("#f2b729")); // golden petals
+        block(1.0, 1.0, 0.85, sx * 7.4, 4.9, z, mat("#4e2c14")); // dark center
+      }
+      for (const z of [-17, -41]) {
+        block(1.8, 3.0, 1.8, sx * 7.8, 0, z, mat("#d8a848")); // golden wheat sheaf
+        block(2.1, 0.45, 2.1, sx * 7.8, 1.4, z, mat(pal.roof));
+      }
+      block(2.2, 2.6, 2.2, sx * 13, 0, 3.2, mat("#87532a")); // harvest barrel by courtyard wall
+      block(2.35, 0.35, 2.35, sx * 13, 1.8, 3.2, mat("#3f4148"));
+    }
+  } else if (gateStyle === "belfry") {
+    for (const sx of [-1, 1]) {
+      for (const qy of [1, 4, 7, 10]) block(4.7, 1.6, 4.7, sx * 8, qy, 0, mat(STONE_DK)); // brick quoins on gateposts
+      block(1.6, 5.2, 2.6, sx * 3.1, 13, 0, mat(STONE));
+      block(2.0, 0.7, 3.0, sx * 3.1, 18.2, 0, mat(STONE_DK));
+    }
+    block(9.2, 1.4, 3.0, 0, 18.9, 0, mat(STONE_DK)); // belfry cap
+    block(0.8, 3.0, 0.8, 0, 20.3, 0, mat(pal.accent)); block(2.6, 0.7, 0.7, 0, 22.0, 0, mat(pal.accent));
+    bellPivot = new THREE.Group(); bellPivot.position.set(0, 18.4, 0); scene.add(bellPivot);
+    block(0.45, 1.2, 0.45, 0, -1.2, 0, mat("#5a3b22"), bellPivot);
+    block(2.1, 2.0, 2.1, 0, -3.1, 0, mat(pal.accent), bellPivot);
+    block(2.7, 0.7, 2.7, 0, -3.5, 0, mat(pal.accent), bellPivot);
+    block(0.6, 0.6, 0.6, 0, -3.9, 0, mat(pal.iron), bellPivot);
+    for (let z = -6; z >= -64; z -= 6) block(5.0, 0.14, 2.4, 0, 0.08, z, mat("#dfd6c3"));
+  } else if (gateStyle === "roman") {
+    block(22.4, 1.5, 5.6, 0, 13, 0, mat(pal.roof)); // terracotta barrel-tile cornice
+    for (const sx of [-1, 1]) {
+      block(3.2, 1.0, 3.2, sx * 5.6, 0, -2.5, mat(STONE_DK)); // marble column base
+      block(2.1, 9.2, 2.1, sx * 5.6, 1.0, -2.5, mat(STONE)); // fluted cream marble shaft
+      block(3.2, 1.1, 3.2, sx * 5.6, 10.2, -2.5, mat(STONE_DK)); // capital
+      block(1.3, 0.16, 66, sx * 4.8, 0.08, -34, mat(STONE_DK)); // travertine trim
+      for (const z of [-14, -28, -42, -56]) pine(sx * 8.4, z, false); // Mediterranean cypresses
+    }
+    for (let z = -5; z >= -66; z -= 5) block(6.4, 0.16, 2.2, 0, 0.08, z, mat(STONE));
+  } else if (gateStyle === "byzantine") {
+    for (const sx of [-1, 1]) {
+      for (const by of [2, 5.5, 9]) block(4.65, 1.1, 4.65, sx * 8, by, 0, mat(STONE_DK)); // terracotta bands
+      for (const bx of [14, 22, 30]) {
+        block(6, 1.0, 3.2, sx * bx, 2.0, 0, mat(STONE_DK));
+        block(6, 1.0, 3.2, sx * bx, 4.2, 0, mat(STONE_DK));
+      }
+      block(1.3, 0.16, 66, sx * 5.2, 0.08, -34, mat(STONE_DK)); // crimson mosaic edge
+      block(0.6, 0.18, 66, sx * 4.3, 0.09, -34, mat(pal.accent)); // gold mosaic strip
+    }
+    block(11, 2.0, 4.8, 0, 13, 0, mat(STONE_DK)); // drum
+    block(8.4, 2.4, 4.4, 0, 15, 0, mat(pal.accent)); // golden Byzantine dome
+    block(5.2, 1.8, 3.6, 0, 17.4, 0, mat(pal.accent));
+    block(0.8, 4.0, 0.8, 0, 19.2, 0, mat(pal.accent));
+    block(2.6, 0.65, 0.65, 0, 21.8, 0, mat(pal.accent));
+    block(1.8, 0.55, 0.55, 0, 20.6, 0, mat(pal.accent));
+  } else if (gateStyle === "winter") {
+    block(390, 0.55, 3.9, -205, 6.9, 0, mat(STONE_DK)); // snow atop left/right walls
+    block(390, 0.55, 3.9, 205, 6.9, 0, mat(STONE_DK));
+    block(21.6, 0.65, 5.4, 0, 13, 0, mat(STONE_DK)); // snow cap on lintel
+    block(13.6, 0.65, 17.6, 17, 15, 17, mat(STONE_DK)); // snow cap on chapel roof
+    for (const sx of [-1, 1]) {
+      for (const z of [-13, -27, -41, -55]) pine(sx * 8.3, z, true);
+      block(1.1, 0.14, 66, sx * 5.3, 0.07, -34, mat(STONE_DK)); // snow bank along cleared path
+    }
+    // Evergreen holly wreath & red bow centered above gate
+    block(3.4, 3.4, 0.9, 0, 9.6, -2.5, mat("#215734"));
+    block(1.5, 1.5, 1.0, 0, 10.6, -2.5, mat(STONE));
+    block(1.5, 0.8, 1.0, 0, 8.7, -2.6, mat(pal.accent));
+  } else if (gateStyle === "feast") {
+    block(4.8, 0.16, 68, 0, 0.09, -35, mat("#c8262f")); // ceremonial crimson carpet runner
+    for (const sx of [-1, 1]) block(0.55, 0.18, 68, sx * 2.5, 0.1, -35, mat(pal.accent)); // gold carpet trim
+    for (const sx of [-1, 1]) {
+      block(2.2, 6.6, 0.5, sx * 8, 4.0, -2.5, mat(sx < 0 ? "#c8262f" : "#2e5fa8")); // front gate banners (safe in 2p!)
+      block(2.2, 1.2, 0.6, sx * 8, 9.6, -2.5, mat(pal.accent));
+      block(2.6, 1.6, 2.6, sx * 7.2, 0, -4.5, mat(pal.accent)); // golden flower urns
+      block(2.0, 1.4, 2.0, sx * 7.2, 1.6, -4.5, mat("#d83b5c"));
+      for (const z of [-15, -30, -45, -60]) {
+        block(0.55, 7.2, 0.55, sx * 7.6, 0, z, mat("#6b4622")); // festival pole
+        block(1.4, 2.6, 0.4, sx * 7.0, 4.6, z, mat(Math.abs(z) % 30 === 0 ? "#2e5fa8" : "#c8262f")); // pennant
+        block(0.9, 1.0, 0.9, sx * 7.6, 7.2, z, mat(pal.accent)); // finial
+      }
+    }
+    block(16, 1.1, 0.5, 0, 11.4, -2.6, mat("#c8262f")); // festival swag over lintel
+    for (let x = -6; x <= 6; x += 3) block(1.2, 1.3, 0.6, x, 10.2, -2.6, mat(Math.abs(x) % 2 === 0 ? pal.accent : "#2e5fa8"));
+  }
 
   // ── his models, each person in their own colors ──
   const meshFor = (name, look) => {
@@ -422,6 +622,8 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
     doorOpen += (doorTarget - doorOpen) * Math.min(1, dt * 8);
     for (const l of leaves) l.pivot.rotation.y = -l.s * doorOpen * 1.45;
     lanterns.forEach((l, i) => { const k = 1 + 0.12 * Math.sin(time * 9 + i * 2); l.halo.scale.setScalar((night ? 9 : 5) * k); });
+    extraHalos.forEach((h, i) => { const k = 1 + 0.12 * Math.sin(time * 8 + i * 1.4); h.scale.setScalar((night ? 7 : 4.2) * k); });
+    if (bellPivot) bellPivot.rotation.z = Math.sin(time * (doorOpen > 0.08 ? 10 : 1.6)) * (doorOpen > 0.08 ? 0.32 : 0.03);
     // the alarm: the door pulses red (alarm())
     const alarmOn = time < alarmUntil;
     alarmLevel += ((alarmOn ? 1 : 0) - alarmLevel) * Math.min(1, dt * 10);

@@ -24,6 +24,8 @@ import { WELCOMES, BUMP_LINES } from "./visitors.js";
 import { houseWords } from "./house.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
 import { createGate, loadModels, MODELS } from "./gate.js";
+import { GATES, gateById } from "./gates.js";
+import { createRunTracker, equippedItem, isItemOpen, getUnlockState, renderUnlockDock, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts } from "./kit/unlocks.js";
 import { togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, stageChoices } from "./kit/together.js";
 import { playTwo } from "./duo-view.js";
 
@@ -39,13 +41,14 @@ const route = createRouter([
     itself, and brothers sometimes walk out through the gate, so you have to wait a moment before sending the next visitor in. Each stage has its own rule, and
     someone in trouble always comes in. It practices listening, thinking about rules, timing, and being kind even when the answer is "not now". An early demo:
     the people and the gate are partly stand-ins until they're drawn. Nothing is collected; the best scores stay on this device.</p>` })],
-], { before() { stop(); FX.clearFx(); document.body.classList.remove("in-game", "porter-game"); } });
+], { before() { stop(); clearToasts(); FX.clearFx(); document.body.classList.remove("in-game", "porter-game"); } });
 
 // each stage's stars and best score
 const progressId = (st) => st.progress ?? `porter-${st.id}`;
 const bestKey = (st, two = false) => (two ? `best2-${st.id}` : st.id === "sunday" ? "best" : `best-${st.id}`); // two players keep their own best
 const starsOf = (st) => S.progress(progressId(st)).stars;
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
+let pendingGate = null;
 
 const PORTER_SHORT = { porter: "Br. Porter", "sister-porter": "Sr. Porter", andre: "Br. André", old: "Old Br.", dog: "Dog", sister: "Portress", bell: "Bell", respected: "Respected" };
 
@@ -106,20 +109,26 @@ function viewHome(menu = false) {
       </div>
       <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(hw(cur.blurb))}</p>
     </section>
+    ${renderUnlockDock({ items: GATES, category: "gate", label: "Gatehouse & Path", S, starsById: starsFor2 })}
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
+  wireUnlockDock(app, { items: GATES, category: "gate", S, starsById: starsFor2 });
   // "Play together": a small chip, a short setup (a day, and a porter each), then a round for two: two gates side by side (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
-    const mine = myPorter().id;
+    const mine = myPorter().id, stUnlock = getUnlockState(S);
     openTogetherSetup({
       choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.opensAfter ? stageById(st.opensAfter) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id,
       intro: "Blue keeps the left gate, Red keeps the right gate.",
-      characters: { label: "porter", perPlayer: true, chosen: { blue: pair.blue ?? mine, red: pair.red ?? mine },
-        choices: PORTERS.map((p) => ({ id: p.id, label: `${p.icon} ${PORTER_SHORT[p.id] ?? p.name}`, ...(porterOpen(p, starsFor2) ? {} : { locked: `Get ${p.opens.stars === 3 ? "3" : "2"} stars in ${stageById(p.opens.stage).name} to meet ${p.name}.` }) })) },
+      characters: [
+        { label: "porter", perPlayer: true, chosen: { blue: pair.blue ?? mine, red: pair.red ?? mine },
+          choices: PORTERS.map((p) => ({ id: p.id, label: `${p.icon} ${PORTER_SHORT[p.id] ?? p.name}`, ...(porterOpen(p, starsFor2) ? {} : { locked: `Get ${p.opens.stars === 3 ? "3" : "2"} stars in ${stageById(p.opens.stage).name} to meet ${p.name}.` }) })) },
+        { label: "Gate Style", chosen: pendingGate ?? myGate().id,
+          choices: GATES.map((g) => ({ id: g.id, label: `${g.icon} ${g.short}`, ...(isItemOpen(g, { state: stUnlock, starsById: starsFor2 }) ? {} : { locked: `${g.goal?.text ?? "Play more to unlock"}` }) })) },
+      ],
       ask: "Each of you has your own gate and your own porter. Ready?",
-      onPlay: (id, _2, chars) => { pair = { ...chars }; armTogether(); location.hash = `#/play/${id}`; } });
+      onPlay: (id, _2, [chars, gateId]) => { pair = { ...chars }; pendingGate = gateId; armTogether(); location.hash = `#/play/${id}`; } });
   });
   const perk = app.querySelector(".char-perk");
   app.querySelectorAll("[data-porter]").forEach((b) => b.addEventListener("click", () => {
@@ -143,6 +152,8 @@ let pair = {};
 const starsFor2 = (id) => starsOf(stageById(id));
 /** The porter you picked (if open; else the first). */
 function myPorter() { const p = porterById(S.settings().porter); return porterOpen(p, starsFor2) ? p : PORTERS[0]; }
+/** The gatehouse decoration you picked (if open; else the starter). */
+const myGate = () => equippedItem(S, GATES, "gate", { starsById: starsFor2 }) ?? GATES[0];
 
 // what to say: most lines once a round, never too close together
 function talker(bubble) {
@@ -168,11 +179,13 @@ function viewPlay(stageId) {
   if (!daily) S.setSetting("lastStage", stage.id);
   if (!daily && takeTogether()) { // set up on the home page; every new round starts solo again (Today's Challenge is always solo)
     const pick = (id) => { const p = porterById(id); return porterOpen(p, starsFor2) ? p : myPorter(); };
-    return playTwo({ app, stage, si, STAGES, porters: { blue: pick(pair.blue), red: pick(pair.red) }, starsOf, progressId, bestKey, route, GAMES, PORTERS, porterOpen, starsFor2,
+    const pairGate = pendingGate && isItemOpen(gateById(pendingGate), { state: getUnlockState(S), starsById: starsFor2 }) ? gateById(pendingGate) : myGate();
+    return playTwo({ app, stage, si, STAGES, porters: { blue: pick(pair.blue), red: pick(pair.red) }, gateStyle: pairGate, starsOf, progressId, bestKey, route, GAMES, PORTERS, porterOpen, starsFor2,
       porterIsNew: PORTERS.filter((p) => porterOpen(p, starsFor2)).map((p) => p.id) });
   }
   document.body.classList.add("in-game", "porter-game");
-  const who = myPorter(), hw = (t) => houseWords(t, who.nun), unlockedBefore = new Set(PORTERS.filter((p) => porterOpen(p, starsFor2)).map((p) => p.id));
+  const who = myPorter(), gateStyle = myGate(), tracker = createRunTracker({ S, items: GATES, starsById: starsFor2 });
+  const hw = (t) => houseWords(t, who.nun), unlockedBefore = new Set(PORTERS.filter((p) => porterOpen(p, starsFor2)).map((p) => p.id));
   const clock0 = stage.endless ? "0:00" : `${Math.floor(stage.length / 60)}:${String(stage.length % 60).padStart(2, "0")}`;
   app.innerHTML = `
     <section class="porter-play${stage.night ? " night" : ""}">
@@ -208,7 +221,7 @@ function viewPlay(stageId) {
     say(bubble, "Opening the gate…", { speakText: false });
     const models = await loadModels(MODELS);
     if (!alive) return;
-    gate = createGate(canvas, { models, night: stage.night, porter: who });
+    gate = createGate(canvas, { models, night: stage.night, porter: who, gateStyle: gateStyle.id });
     const side = matchMedia("(orientation: landscape) and (max-height: 520px)"); // sideways: the bubble and answers are in the right column
     const fitView = () => gate?.resize({ top: ($(".hud")?.offsetHeight ?? 56) + 6, bottom: side.matches ? 10 : (bubble.offsetHeight || 60) + (answers.offsetHeight || 70) + 26 });
     fitView(); addEventListener("resize", fitView);
@@ -242,10 +255,21 @@ function viewPlay(stageId) {
           gate.flash(ev.b.crossDur);
         } else if (ev.type === "decided") {
           const v = ev.v, crowded = !!(g.front || g.queue.length);
-          if (ev.dog) { gate.dogChase(); sfx.chime(); popAt(v.id, `+${ev.points} 🐕`, "quick"); gate.sendOn(v.id, 1); say(bubble, "Good dog! Woof!", { speakText: false }); continue; }
+          if (ev.dog) { tracker.bump("sent", 1); gate.dogChase(); sfx.chime(); popAt(v.id, `+${ev.points} 🐕`, "quick"); gate.sendOn(v.id, 1); say(bubble, "Good dog! Woof!", { speakText: false }); continue; }
           if (ev.how === "away") { sfx.whoosh(); gate.sendOn(v.id, dir); } else gate.enter(v.id, speedOf(g));
           if (ev.bumped && ev.brother) gate.bump(v.id, ev.brother.id);
           if (ev.forgiven) { popAt(v.id, "Forgiven! 💛", "good"); stop(); talk(`That's all right! ${v.why}`, { urgent: true, mascot: "💛" }); continue; }
+          if (ev.correct) {
+            if (ev.how === "away") tracker.bump("sent", 1);
+            else {
+              tracker.bump("welcomed", 1);
+              if (ev.special) tracker.bump("specials", 1);
+            }
+            if (!ev.bumped) {
+              if (ev.quick) tracker.bump("quick", 1);
+              if (ev.streak) tracker.maxStat("streak", ev.streak);
+            }
+          }
           if (ev.correct && ev.bumped) {
             sfx.bonk(); popDoor("Oops! Bump! 💫", "bump"); stop();
             talk(hw(vary("bump", BUMP_LINES)), { urgent: true, mascot: "💫" });
@@ -434,6 +458,20 @@ function viewPlay(stageId) {
       }));
       app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", `${bestLine}
         <p class="muted">${stage.endless ? `kept the gate ${Math.floor(g.t / 60)}:${String(Math.floor(g.t % 60)).padStart(2, "0")} · ` : ""}${g.welcomed + g.greeted} welcomed · ${g.sentOn} sent on their way · best combo ${g.bestStreak} · ${g.wrong} not quite right${g.bumps ? ` · ${g.bumps} ${g.bumps === 1 ? "bump" : "bumps"}` : ""}${g.missed ? ` · ${g.missed} gave up waiting` : ""}${stars < 3 ? ` · ${stage.star3} for three stars` : ""}</p>`);
+      tracker.checkNow({ starsById: starsFor2 });
+      const freshGates = tracker.takeFresh();
+      const freshGateIds = new Set(freshGates.map((x) => x.id));
+      const gatePickHtml = renderFinishUnlockPick({ items: GATES, category: "gate", label: "Pick your Gatehouse Style for next time", S, starsById: starsFor2, freshIds: freshGateIds });
+      let gatePickCtl = null;
+      if (gatePickHtml) {
+        const finishPicks = app.querySelectorAll(".finish .finish-pick");
+        const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
+        anchor?.insertAdjacentHTML("afterend", gatePickHtml);
+        gatePickCtl = wireFinishUnlockPick(app, { items: GATES, category: "gate", S });
+      }
+      if (freshGates.length) {
+        mountUnlockReveal(app, { items: freshGates, S, category: "gate", onEquip: (item) => gatePickCtl?.sync?.(item.id) });
+      }
       // the finish screen's "All Angelio games" goes to the games page here, not the home page
       const all = app.querySelector(".finish .finish-links a[href=\"https://angelio.org/\"]"); if (all) all.href = GAMES;
     }
