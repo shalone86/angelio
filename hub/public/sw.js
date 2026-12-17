@@ -44,7 +44,8 @@ const ASSETS = [
   "/stickers/vox/grandfather-idle.svg", "/stickers/vox/grandmother-idle.svg", "/stickers/vox/man-walk.svg", "/stickers/vox/priest-bless.svg",
   "/stickers/vox/priest-idle.svg", "/stickers/vox/priest-mass-idle.svg", "/stickers/vox/server-candle-idle.svg", "/stickers/vox/server-cross-idle.svg",
   "/stickers/vox/server-light.svg", "/stickers/vox/woman-kneel.svg", "/stickers/world.css", "/stickers/world.js",
-  "/terms", "/today/", "/today/today-page.js", "/today/today.css",
+  "/terms", "/today/", "/today/build/", "/today/build/build-page.js",
+  "/today/build/build.css", "/today/custom.js", "/today/today-page.js", "/today/today.css",
   "/today/track-view.js", "/trip/", "/trip/trip-page.js", "/trip/trip.css",
   "/vendor/three-r128.min.js",
 ];

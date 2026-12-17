@@ -54,7 +54,7 @@ async function loadApps(grades) {
 const star = (n) => "★".repeat(n) + "☆".repeat(3 - n);
 /** A small, kind line for parents on why this stage is here: "New", "Practice again ★☆☆", "Next grade: Grade 4". */
 const gname = (g) => { const n = gradeName(g); return n.charAt(0).toUpperCase() + n.slice(1); };
-const whyText = (w) => (!w ? "" : w.kind === "next" ? `Next grade: ${gname(w.grade)}` : w.kind === "again" ? `Practice again ${star(Math.max(0, Math.min(3, w.stars | 0)))}${w.threes === 1 ? " · once more" : ""}${w.grade ? ` · ${gname(w.grade)}` : ""}` : "New");
+const whyText = (w) => (!w ? "" : w.kind === "picked" ? "Picked by a grown-up" : w.kind === "next" ? `Next grade: ${gname(w.grade)}` : w.kind === "again" ? `Practice again ${star(Math.max(0, Math.min(3, w.stars | 0)))}${w.threes === 1 ? " · once more" : ""}${w.grade ? ` · ${gname(w.grade)}` : ""}` : "New");
 const join = (names) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`);
 
 async function beginTrack(t, v) {
@@ -146,7 +146,8 @@ function askGrade(kid, changing = false) {
       <p class="note">A grown-up can pick a different grade for math.</p>
       <h3 class="row-title">📖 Language</h3>${chipRow("data-g", cur, "Language grade")}
       <h3 class="row-title">🔢 Math</h3>${chipRow("data-m", mathNow(), "Math grade")}
-      <p><button class="grade-pill" data-done>✓ Done</button></p></section>`
+      <p><button class="grade-pill" data-done>✓ Done</button></p>
+      <p class="note"><a href="/today/build/">📅 Pick the lessons yourself (lesson builder)</a></p></section>`
     : `<section class="panel"><h2>${esc(lead)}</h2>
       <p class="note">Today's Lesson picks games for your grade. A grown-up can change it any time.</p>
       ${chipRow("data-g", cur, "Grade")}</section>`;

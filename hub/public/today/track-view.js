@@ -13,6 +13,7 @@
 //          "empty"   nothing for this grade
 //   plan:  { track, grade, steps } (null when there is nothing to show), fresh: true when the steps were just picked (not saved yet)
 import { readSaved, progressOf, pickPlan, dateKey, TODAY_APPS } from "../js/today.js";
+import { readCustom } from "./custom.js";
 
 export function trackView(track, grade, { store, saves = {}, modules = {}, done = [], date = dateKey() } = {}) {
   const saved = readSaved(track, store, date);
@@ -30,6 +31,9 @@ export function trackView(track, grade, { store, saves = {}, modules = {}, done 
     const plan = { track, grade, steps: saved.steps };
     return out(prog.first < 0 ? "sticker" : prog.count > 0 ? "going" : "ready", plan, prog.flags);
   }
+  // a grown-up's own plan (the lesson builder) takes the place of the picking while it is on
+  const custom = readCustom(track, store, date);
+  if (custom) return out("ready", { track, grade, steps: custom.steps.map((s) => ({ ...s, why: { kind: "picked" } })) }, custom.steps.map(() => false), true);
   const plan = pickPlan({ track, grade, date, modules, saved: saves });
   return plan ? out("ready", plan, plan.steps.map(() => false), true) : out("empty", null, []);
 }

@@ -1,0 +1,37 @@
+/* The lesson builder (For grown-ups): today.css plus these. */
+.top a.round { display: grid; place-items: center; text-decoration: none; color: var(--ink); }
+.who .hi small { display: block; font: 700 .9rem Nunito, sans-serif; color: var(--muted); }
+.grade-tag { font-weight: 800; font-size: .85rem; padding: 2px 10px; border-radius: 999px; background: color-mix(in srgb, var(--c) 14%, #fff); }
+.status { margin: 10px 2px; font-weight: 700; }
+.status.mine { color: #136b45; }
+.status.auto { color: var(--muted); }
+.steps.chosen li { padding-right: 6px; }
+.steps .what { flex: 1; min-width: 0; }
+.steps .tools { display: flex; gap: 4px; flex: none; }
+.mini { width: 40px; height: 40px; border: 0; border-radius: 12px; background: #fff; font-weight: 900; box-shadow: 0 2px 0 color-mix(in srgb, var(--c) 30%, #fff); }
+.mini:disabled { opacity: .3; cursor: default; }
+.mini.x { color: #b3261e; }
+.go.add { font-size: 1.2rem; min-height: 56px; margin-top: 10px; }
+.go:disabled { opacity: .5; cursor: default; }
+.picker { margin-top: 10px; padding: 12px; border-radius: 22px; background: color-mix(in srgb, var(--c) 8%, #fff); border: 3px dashed color-mix(in srgb, var(--c) 45%, #fff); }
+.pick-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.pill { min-height: 44px; padding: 0 14px; border: 3px solid transparent; border-radius: 999px; background: #fff; font: 800 1rem "Baloo 2", sans-serif; box-shadow: 0 3px 0 var(--line); }
+.pill.small { min-height: 40px; padding: 0 12px; font-size: .95rem; }
+.pill[aria-pressed=true] { border-color: var(--c); background: color-mix(in srgb, var(--c) 16%, #fff); }
+.pick-list { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 6px; max-height: 52vh; overflow-y: auto; }
+.pick { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 6px 12px; border: 3px solid transparent; border-radius: 16px; background: #fff; text-align: left; }
+.pick b { display: block; font: 800 1rem "Baloo 2", sans-serif; line-height: 1.15; }
+.pick small { display: block; color: var(--muted); font-weight: 700; font-size: .82rem; }
+.pick .tick { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 10px; background: color-mix(in srgb, var(--c) 16%, #fff); font-weight: 900; }
+.pick.on { border-color: var(--c); }
+.pick.on .tick { background: var(--c); color: #fff; }
+.pick:disabled { opacity: .45; cursor: default; }
+.done-pick { min-height: 52px; font-size: 1.15rem; }
+.days { margin-top: 8px; }
+.auto-btn { margin-top: 12px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-weight: 800; text-decoration: underline; }
+@media (prefers-color-scheme: dark) {
+  .mini, .pill, .pick { background: #253a5c; }
+  .picker { background: color-mix(in srgb, var(--c) 10%, #1c2b45); }
+  .status.mine { color: #bff0d6; }
+  .grade-tag { background: #253a5c; }
+}
