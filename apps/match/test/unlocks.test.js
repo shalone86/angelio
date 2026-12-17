@@ -28,8 +28,8 @@ function withMemStorage(fn) {
   }
 }
 
-test("TABLES defines Sunlit Parchment starter plus 6 earnable table themes", () => {
-  assert.equal(TABLES.length, 7);
+test("TABLES defines Sunlit Parchment starter plus 11 earnable table themes", () => {
+  assert.equal(TABLES.length, 12);
   assert.equal(TABLES[0].id, "parchment");
   assert.equal(TABLES[0].starter, true);
   assert.equal(tableById("missing-id").id, "parchment");

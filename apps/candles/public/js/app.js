@@ -17,6 +17,8 @@ import { PLAYERS, sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, ar
 import { newGame, taperOf, sideOfCandle, tick, tapCandle, tapLamp, tapBigCandle, chainBonus, lightFree, helperLight, blockedNeedy, blockerOf, COMBO_GAP, starsFor, needy, multFor, WALK_IN, outLimit } from "./game.js";
 import { seasonOf, byzantineSeasonOf, COLORS } from "./season.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
+import { RACKS, rackById } from "./racks.js";
+import { createRunTracker, equippedItem, isItemOpen, getUnlockState, renderUnlockDock, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal } from "./kit/unlocks.js";
 import { createChurch, loadModels, loadLayout, MODELS } from "./church.js";
 import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
 import { TIP_LINES, darkenForTutorial } from "./start.js";
@@ -43,7 +45,10 @@ const route = createRouter([
 const progressId = (st) => st.progress ?? `rack-${st.id}`;
 const bestKey = (st) => (st.id === "sunday" ? "best" : `best-${st.id}`);
 const starsOf = (st) => S.progress(progressId(st)).stars;
+const starsById = (id) => starsOf(stageById(id));
+const myRack = () => equippedItem(S, RACKS, "rack", { starsById }) ?? RACKS[0];
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="https://angelio.org/games/">🎮 All the Angelio games</a></p>`;
+let pendingRack = null;
 
 // the stage "Play" with no stage (#/play, the Games page's ▶ Play) starts: a new kid the first, then the next one not finished yet
 const playStage = () => pickPlay({ stages: STAGES, isOpen, starsOf, last: S.settings().lastStage });
@@ -89,15 +94,21 @@ function viewHome(menu = false) {
               <span class="stage-req">2★ ${esc(req.name)}</span></div>`;
       }).join("")}
     </section>
+    ${renderUnlockDock({ items: RACKS, category: "rack", label: "Candle Rack Style", S, starsById })}
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
+  wireUnlockDock(app, { items: RACKS, category: "rack", S, starsById });
   // "Play together": a small chip, a short setup, then a round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
-    // (every church and Adoration at Night, the locked ones with what opens them; Candle Rack has no characters to pick)
-    openTogetherSetup({ choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.opensAfter ? stageById(st.opensAfter) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id,
-      onPlay: (id) => { armTogether(); location.hash = `#/play/${id}`; } });
+    const stUnlock = getUnlockState(S);
+    openTogetherSetup({
+      choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.opensAfter ? stageById(st.opensAfter) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id,
+      characters: { label: "Rack Style", chosen: pendingRack ?? myRack().id,
+        choices: RACKS.map((r) => ({ id: r.id, label: `${r.icon} ${r.short}`, ...(isItemOpen(r, { state: stUnlock, starsById }) ? {} : { locked: `${r.goal?.text ?? "Play more to unlock"}` }) })) },
+      onPlay: (id, _mode, rackId) => { pendingRack = rackId; armTogether(); location.hash = `#/play/${id}`; },
+    });
   });
   speak(`${season.say} Mass starts soon. Can you get the church ready? Pick a church.`);
 }
@@ -127,6 +138,9 @@ function viewPlay(stageId) {
   const service = stage.rite === "byzantine" ? "Liturgy" : "Mass"; // a Byzantine church: the Divine Liturgy, not Mass
   // the feasts have their own color; otherwise the Church year's (a Byzantine church keeps its own calendar's colors)
   const hex = stage.color ? COLORS[stage.color] : stage.rite === "byzantine" ? byzantineSeasonOf(new Date()).hex : season.hex;
+  const pairRack = two && pendingRack && isItemOpen(rackById(pendingRack), { state: getUnlockState(S), starsById }) ? rackById(pendingRack) : null;
+  const rack = pairRack ?? myRack();
+  const tracker = createRunTracker({ S, items: RACKS, starsById });
   document.body.classList.add("in-game", "candle-game");
   app.innerHTML = `
     <section class="candle-play">
@@ -159,7 +173,7 @@ function viewPlay(stageId) {
     const [models, layout] = await Promise.all([loadModels(MODELS), loadLayout()]);
     if (!alive) return;
     church = createChurch(canvas, { season, models, rite: stage.rite, hex, dark: stage.dark, taper: !!stage.taper, layout, together: two,
-      chapel: stage.layout === "chapel", withHelpers: stage.helpers !== false });
+      chapel: stage.layout === "chapel", withHelpers: stage.helpers !== false, rackStyle: rack.id });
     // keep the racks clear of the clock (top) and the speech bubble (bottom)
     const fitView = () => church?.resize({ top: ($(".hud")?.offsetHeight ?? 60) + 6, bottom: (bubble.offsetHeight || 60) + 16 });
     fitView(); addEventListener("resize", fitView);
@@ -167,7 +181,7 @@ function viewPlay(stageId) {
     const tutId = coach && !daily && !coach.seen("light") ? darkenForTutorial(g) : null; // the first round: one candle starts out
     const counters = two ? togetherCounters($(".candle-play"), { top: `${($(".hud")?.offsetHeight ?? 60) + 2 + (stage.endless ? 30 : 0)}px` }) : null;
     const prayers = new Map(); // person id → 🙏 above their head
-    window.__candleRack = { game: g, church }; // (for the browser tests; nothing reads it in the game)
+    window.__candleRack = { game: g, church, tracker, finish }; // (for the browser tests; nothing reads it in the game)
     const lightSpot = () => { const id = tutId != null && needsLight(tutId) ? tutId : needy(g)[0]; return id == null ? null : church.candleScreen(id); };
     if (tutId == null || !tip("light", lightSpot)) talk(stage.color ? stage.say : `${season.say} ${stage.say}`, { urgent: true });
     // the taper: one flame per candle it can still light
@@ -192,6 +206,8 @@ function viewPlay(stageId) {
       if (r.type === "other-side") return false; // the other player's side: nothing happens, quietly (no message)
       if (r.type === "lit" || r.type === "just-in-time") {
         sfx.chime(); tipDone("light");
+        tracker.bump("lit", 1);
+        if (r.type === "just-in-time") tracker.bump("jit", 1);
         pop(`+${r.points}`, x, y, `${r.type === "just-in-time" ? "jit" : ""} ${two ? player : ""}`);
         if (two) counters.set(player, g.by[player].lit);
         if (r.type === "just-in-time") talk.once("jit", vary("jit", ["Just in time!", "Phew, just in time!", "Saved it!"]));
@@ -252,7 +268,7 @@ function viewPlay(stageId) {
       if (hit.kind === "big") { const r = tapBigCandle(g); if (r.type === "taper") { tipDone("taper"); sfx.pop(); pop("🔥", e.clientX, e.clientY, "lamp"); showTaper(); } else sfx.tap(); return; }
       if (hit.kind === "lamp") {
         const r = tapLamp(g);
-        if (r.type === "filled" || r.type === "relit") { tipDone("lamp"); sfx.pop(); pop(r.points ? `+${r.points}` : "🔥", e.clientX, e.clientY, "lamp"); if (r.type === "relit") talk.once("relit", "The lamp is burning again. Keep it lit!"); }
+        if (r.type === "filled" || r.type === "relit") { tracker.bump("lampTends", 1); tipDone("lamp"); sfx.pop(); pop(r.points ? `+${r.points}` : "🔥", e.clientX, e.clientY, "lamp"); if (r.type === "relit") talk.once("relit", "The lamp is burning again. Keep it lit!"); }
         else sfx.tap();
         return;
       }
@@ -273,7 +289,7 @@ function viewPlay(stageId) {
       const swiping = swipes.get(e.pointerId);
       if (!swiping) return;
       const b = chainBonus(g, swiping.good, swiping.player);
-      if (b) { sfx.fanfare(); pop(`Chain of ${swiping.good}! +${b}`, e.clientX, e.clientY - 30, `chain ${two ? swiping.player : ""}`); if (two) counters.set(swiping.player, g.by[swiping.player].lit); }
+      if (b) { tracker.bump("chains", 1); sfx.fanfare(); pop(`Chain of ${swiping.good}! +${b}`, e.clientX, e.clientY - 30, `chain ${two ? swiping.player : ""}`); if (two) counters.set(swiping.player, g.by[swiping.player].lit); }
       swipes.delete(e.pointerId);
     };
     canvas.addEventListener("pointerup", endSwipe); canvas.addEventListener("pointercancel", endSwipe);
@@ -283,7 +299,7 @@ function viewPlay(stageId) {
       if (cur.a && !prev.a) {
         const list = needy(g).filter((id) => !blockerOf(g, id) && (!two || sideOfCandle(g, id) === player));
         if (list.length) lightAt(list[0], innerWidth * (two && player === "red" ? 0.72 : 0.35), innerHeight * 0.45, player);
-        else { const r = tapLamp(g); if (r.type === "filled" || r.type === "relit") sfx.pop(); else sfx.tap(); }
+        else { const r = tapLamp(g); if (r.type === "filled" || r.type === "relit") { tracker.bump("lampTends", 1); sfx.pop(); } else sfx.tap(); }
       }
       if (cur.x && !prev.x) {
         const r = tapBigCandle(g);
@@ -391,6 +407,20 @@ function viewPlay(stageId) {
       }
       fin?.insertAdjacentHTML("afterend", `${bestLine}
         <p class="muted">${stage.endless ? `kept watch ${Math.floor(g.t / 60)}:${String(Math.floor(g.t % 60)).padStart(2, "0")} · ` : ""}${g.lit + g.justInTime} candles lit · ${g.justInTime} just in time · best combo ${g.bestCombo}${stage.endless ? "" : ` · ${g.ready} burning when Mass began`}${g.helperLit ? ` · ${g.helperLit} lit by the priest and server` : ""}${stars < 3 ? ` · ${g.stage.star3} for three stars` : ""}${g.tapers ? ` · taper lit ${g.tapers} times` : ""}</p>`);
+      tracker.checkNow({ starsById });
+      const freshRacks = tracker.takeFresh();
+      const freshRackIds = new Set(freshRacks.map((r) => r.id));
+      let rackPickCtl = null;
+      if (!two) {
+        const rackPickHtml = renderFinishUnlockPick({ items: RACKS, category: "rack", label: "Pick your Candle Rack Style for next time", S, starsById, freshIds: freshRackIds });
+        if (rackPickHtml) {
+          app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", rackPickHtml);
+          rackPickCtl = wireFinishUnlockPick(app, { items: RACKS, category: "rack", S });
+        }
+      }
+      if (freshRacks.length) {
+        mountUnlockReveal(app, { items: freshRacks, S, category: "rack", onEquip: (item) => rackPickCtl?.sync?.(item.id) });
+      }
       // the finish screen's "All Angelio games" goes to the games page here, not the home page
       const all = app.querySelector(".finish .finish-links a[href=\"https://angelio.org/\"]"); if (all) all.href = "https://angelio.org/games/";
     }

@@ -110,7 +110,7 @@ export async function loadLayout() {
 }
 
 /** The church, drawn into `canvas`. */
-export function createChurch(canvas, { season, models = {}, rite = "roman", hex = season.hex, dark = false, taper = false, layout = {}, chapel = false, withHelpers = true, together = false }) {
+export function createChurch(canvas, { season, models = {}, rite = "roman", hex = season.hex, dark = false, taper = false, layout = {}, chapel = false, withHelpers = true, together = false, rackStyle = "classic" }) {
   const THREE = T();
   const BYZ = rite === "byzantine";
   const SP = spotsFor(BYZ ? "byzantine" : "roman", layout);
@@ -276,25 +276,187 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
   const D = LAYOUT.door, doorPivot = new THREE.Group(); doorPivot.position.set(D.x + 0.6, 0, D.z - 3); scene.add(doorPivot);
   block(0.6, 10, 6, 0, 0, 3, mat("#6b4428"), doorPivot);
 
-  // ── the racks and candles (stand-in) ──
+  // ── the racks and candles (10 unlockable 3D stand styles) ──
   const hits = [lampHit], candles = [];
-  const GLASS_HEX = ["#e0453f", "#3d7fe0", "#f2f2f2"]; // red, blue and clear glass, just for looks
-  // Roman: votive candles in colored glass on wooden racks. Byzantine: thin beeswax tapers standing in sand trays.
+  const GLASS_PALETTES = {
+    classic: ["#e0453f", "#3d7fe0", "#f2f2f2"],
+    wrought: ["#f2a63b", "#f4eedc", "#e88b2a"],
+    brass: ["#f5cf6b", "#faf4e2", "#e3b341"],
+    ruby: ["#d92638", "#b81d2c", "#ee3e4c"],
+    marble: ["#3a72d4", "#f6f5f0", "#558be6"],
+    byzantine: ["#d94a38", "#e8b948", "#f2e7c9"],
+    emerald: ["#289652", "#e6ba45", "#34ad62"],
+    christmas: ["#d62828", "#e8ba42", "#f7f3e8"],
+    pascha: ["#c8262f", "#f2c64d", "#fffaf0"],
+    vigil: ["#3a6fd4", "#e3ebf8", "#598ef0"],
+  };
+  const RACK_WAX = {
+    classic: BYZ ? "#e6c065" : "#f6f0e2",
+    wrought: "#f7ecd2",
+    brass: "#f8efd4",
+    ruby: "#faf2e4",
+    marble: "#fcfbf7",
+    byzantine: "#edd06e",
+    emerald: "#f6efe0",
+    christmas: "#fbf6eb",
+    pascha: "#fff5dc",
+    vigil: "#eef4ff",
+  };
+  const glassHexes = GLASS_PALETTES[rackStyle] ?? GLASS_PALETTES.classic;
+  const waxHex = RACK_WAX[rackStyle] ?? RACK_WAX.classic;
+
+  function buildRackBase(rg, styleId) {
+    const W = LAYOUT.rackW, y0 = LAYOUT.rowY[0], y1 = LAYOUT.rowY[1], z0 = LAYOUT.rowZ[0], z1 = LAYOUT.rowZ[1];
+    const sandHex = styleId === "byzantine" ? "#e6d4a4" : "#d9c79a";
+    const addSand = (borderHex) => {
+      if (!BYZ && styleId !== "byzantine") return;
+      for (let row = 0; row < 2; row++) {
+        const y = LAYOUT.rowY[row], z = LAYOUT.rowZ[row];
+        if (borderHex) block(W + 0.15, 0.28, 2.35, 0, y - 0.05, z, mat(borderHex), rg);
+        block(W - 0.4, 0.25, 2.0, 0, y, z, mat(sandHex), rg);
+      }
+    };
+
+    if (styleId === "wrought") {
+      const iron = mat("#2b2f38"), ironHi = mat("#3d4350"), brass = mat("#c99a3c");
+      for (const sx of [-W / 2 + 0.65, W / 2 - 0.65]) {
+        block(0.55, y1 + 0.4, 0.55, sx, 0, z0, iron, rg);
+        block(0.55, y1 + 0.4, 0.55, sx, 0, z1, iron, rg);
+        block(0.75, 0.35, 4.8, sx, 0.6, (z0 + z1) / 2, ironHi, rg);
+        block(0.62, 0.42, 0.62, sx, y1 + 0.4, z1, brass, rg);
+      }
+      block(W, 0.32, 2.4, 0, y0 - 0.32, z0, iron, rg);
+      block(W, 0.32, 2.4, 0, y1 - 0.32, z1, iron, rg);
+      block(W - 1.2, 0.36, 0.45, 0, 0.65, 0, ironHi, rg);
+      block(W - 0.6, 0.25, 0.25, 0, y0 - 0.1, z0 + 1.15, brass, rg);
+      addSand("#c99a3c");
+      return;
+    }
+
+    if (styleId === "brass") {
+      const br = mat("#c49532"), brDark = mat("#8d6718"), brLight = mat("#f0cd68");
+      block(W, y0, 2.4, 0, 0, z0, brDark, rg);
+      block(W, y1, 2.4, 0, 0, z1, br, rg);
+      block(W + 0.3, 0.3, 2.55, 0, y0 - 0.28, z0, brLight, rg);
+      block(W + 0.3, 0.3, 2.55, 0, y1 - 0.28, z1, brLight, rg);
+      for (const sx of [-3.4, 3.4]) block(0.55, 2.3, 0.45, sx, y1, z1 - 1.0, br, rg);
+      block(7.4, 0.55, 0.45, 0, y1 + 2.3, z1 - 1.0, brLight, rg);
+      block(0.45, 1.5, 0.4, 0, y1 + 2.85, z1 - 1.0, brLight, rg);
+      block(1.3, 0.35, 0.4, 0, y1 + 3.55, z1 - 1.0, brLight, rg);
+      addSand("#f0cd68");
+      return;
+    }
+
+    if (styleId === "ruby") {
+      const mahog = mat("#4e171d"), mahogDk = mat("#3b1015"), gold = mat("#e3b341");
+      block(W, y0, 2.4, 0, 0, z0, mahog, rg);
+      block(W, y1, 2.4, 0, 0, z1, mahogDk, rg);
+      block(W + 0.25, 0.24, 2.5, 0, y0 - 0.24, z0, gold, rg);
+      block(W + 0.25, 0.24, 2.5, 0, y1 - 0.24, z1, gold, rg);
+      block(W + 0.2, 0.35, 0.3, 0, 0.15, z0 + 1.12, gold, rg);
+      addSand("#e3b341");
+      return;
+    }
+
+    if (styleId === "marble") {
+      const m1 = mat("#f3efe6"), m2 = mat("#dfd9cc"), gold = mat("#d4a63a");
+      block(W, y0, 2.4, 0, 0, z0, m1, rg);
+      block(W, y1, 2.4, 0, 0, z1, m2, rg);
+      for (const sx of [-W / 2 + 0.5, W / 2 - 0.5]) {
+        block(0.9, y1 + 0.4, 2.6, sx, 0, (z0 + z1) / 2, m1, rg);
+        block(1.05, 0.3, 2.75, sx, y1 + 0.4, (z0 + z1) / 2, gold, rg);
+      }
+      block(W + 0.2, 0.24, 2.5, 0, y0 - 0.24, z0, gold, rg);
+      addSand("#d4a63a");
+      return;
+    }
+
+    if (styleId === "byzantine") {
+      const bronze = mat("#9e7222"), gold = mat("#e3b546"), crim = mat("#8c1d28");
+      block(W, y0, 2.4, 0, 0, z0, bronze, rg);
+      block(W, y1, 2.4, 0, 0, z1, bronze, rg);
+      block(W - 1.2, y0 - 0.4, 0.25, 0, 0.2, z0 + 1.15, crim, rg);
+      block(W + 0.25, 0.28, 2.5, 0, y0 - 0.28, z0, gold, rg);
+      block(W + 0.25, 0.28, 2.5, 0, y1 - 0.28, z1, gold, rg);
+      for (const sx of [-W / 2 + 0.45, W / 2 - 0.45]) {
+        block(0.7, y1 + 0.65, 0.7, sx, 0, z1 - 0.85, gold, rg);
+        block(0.45, 0.35, 0.45, sx, y1 + 0.65, z1 - 0.85, crim, rg);
+      }
+      addSand("#e3b546");
+      return;
+    }
+
+    if (styleId === "emerald") {
+      const oak = mat("#6d4522"), oakDk = mat("#543318"), em = mat("#237a45"), brass = mat("#d4a63a");
+      block(W, y0, 2.4, 0, 0, z0, oak, rg);
+      block(W, y1, 2.4, 0, 0, z1, oakDk, rg);
+      for (let i = -2; i <= 2; i += 2) block(2.2, y0 - 0.5, 0.24, i * 2.2, 0.25, z0 + 1.15, em, rg);
+      for (const sx of [-W / 2 + 0.4, W / 2 - 0.4]) block(0.8, 0.4, 2.6, sx, y1, z1, brass, rg);
+      block(W + 0.2, 0.2, 2.45, 0, y0 - 0.2, z0, brass, rg);
+      addSand("#d4a63a");
+      return;
+    }
+
+    if (styleId === "christmas") {
+      const cedar = mat("#5e2c1c"), pine = mat("#1f5e2c"), holly = mat("#d62828"), gold = mat("#e8ba42");
+      block(W, y0, 2.4, 0, 0, z0, cedar, rg);
+      block(W, y1, 2.4, 0, 0, z1, mat("#492114"), rg);
+      block(W + 0.25, 0.22, 2.5, 0, y0 - 0.22, z0, gold, rg);
+      for (let i = -5; i <= 5; i++) {
+        const px = i * 1.15, sag = Math.abs(i % 2) * 0.22;
+        block(1.0, 0.55, 0.5, px, y0 - 0.65 - sag, z0 + 1.18, pine, rg);
+        if (i % 2 === 0) block(0.32, 0.32, 0.35, px, y0 - 0.45 - sag, z0 + 1.35, holly, rg);
+      }
+      addSand("#e8ba42");
+      return;
+    }
+
+    if (styleId === "pascha") {
+      const gold = mat("#d9a934"), goldHi = mat("#f4d062"), crim = mat("#b81d2a"), white = mat("#faf6ec");
+      block(W, y0, 2.4, 0, 0, z0, gold, rg);
+      block(W, y1, 2.4, 0, 0, z1, mat("#ba8d26"), rg);
+      block(W + 0.25, 0.24, 2.5, 0, y0 - 0.24, z0, goldHi, rg);
+      block(W + 0.25, 0.24, 2.5, 0, y1 - 0.24, z1, goldHi, rg);
+      for (const sx of [-3.6, 0, 3.6]) {
+        block(1.4, 1.3, 0.25, sx, 0.25, z0 + 1.16, crim, rg);
+        block(0.36, 1.05, 0.32, sx, 0.38, z0 + 1.22, white, rg);
+        block(1.05, 0.34, 0.32, sx, 0.72, z0 + 1.22, white, rg);
+      }
+      addSand("#f4d062");
+      return;
+    }
+
+    if (styleId === "vigil") {
+      const navy = mat("#18254d"), navyDk = mat("#101936"), silver = mat("#ccd6eb"), star = mat("#ffd45c");
+      block(W, y0, 2.4, 0, 0, z0, navy, rg);
+      block(W, y1, 2.4, 0, 0, z1, navyDk, rg);
+      block(W + 0.25, 0.24, 2.5, 0, y0 - 0.24, z0, silver, rg);
+      block(W + 0.25, 0.24, 2.5, 0, y1 - 0.24, z1, silver, rg);
+      for (const sx of [-4.5, -1.5, 1.5, 4.5]) block(0.42, 0.42, 0.3, sx, 0.7, z0 + 1.18, star, rg);
+      addSand("#ccd6eb");
+      return;
+    }
+
+    // "classic"
+    block(W, y0, 2.4, 0, 0, z0, mat(BYZ ? "#8a6a2e" : "#5a3a24"), rg);
+    block(W, y1, 2.4, 0, 0, z1, mat(BYZ ? "#7a5c26" : "#4d311f"), rg);
+    addSand(null);
+  }
+
+  // Roman: votive candles in colored glass on the chosen stand. Byzantine: thin beeswax tapers standing in sand trays.
   // Each rack is a group at its place, turned by `rot` (the chapel's side racks face the middle): its candles, wind and
   // the people kneeling in front of it are placed in the rack's own frame.
   const rackGroups = RACKSET.map((r) => { const rg = new THREE.Group(); rg.position.set(r.x, 0, r.z); rg.rotation.y = r.rot ?? 0; scene.add(rg); return rg; });
   RACKSET.forEach((r, ri) => {
     const rg = rackGroups[ri];
-    block(LAYOUT.rackW, LAYOUT.rowY[0], 2.4, 0, 0, LAYOUT.rowZ[0], mat(BYZ ? "#8a6a2e" : "#5a3a24"), rg);
-    block(LAYOUT.rackW, LAYOUT.rowY[1], 2.4, 0, 0, LAYOUT.rowZ[1], mat(BYZ ? "#7a5c26" : "#4d311f"), rg);
-    if (BYZ) for (let row = 0; row < 2; row++) block(LAYOUT.rackW - 0.4, 0.25, 2.1, 0, LAYOUT.rowY[row], LAYOUT.rowZ[row], mat("#d9c79a"), rg); // sand
+    buildRackBase(rg, rackStyle);
     for (let row = 0; row < 2; row++) for (let s = 0; s < 4; s++) {
       const id = ri * 8 + row * 4 + s;
       const x = (s - 1.5) * LAYOUT.slotGap, y = LAYOUT.rowY[row], z = LAYOUT.rowZ[row];
       const g = new THREE.Group(); g.position.set(x, y, z); rg.add(g);
-      const glass = new THREE.Mesh(box, new THREE.MeshLambertMaterial({ color: GLASS_HEX[(id + row) % 3], transparent: true, opacity: 0.55 }));
+      const glass = new THREE.Mesh(box, new THREE.MeshLambertMaterial({ color: glassHexes[(id + row) % glassHexes.length], transparent: true, opacity: 0.58 }));
       glass.scale.set(1.9, 2.2, 1.9); glass.position.y = 1.1; g.add(glass); glass.visible = !BYZ;
-      const wax = new THREE.Mesh(box, mat(BYZ ? "#e6c065" : "#f6f0e2")); wax.scale.set(BYZ ? 0.45 : 1.2, 1.6, BYZ ? 0.45 : 1.2); wax.position.y = 0.8; g.add(wax);
+      const wax = new THREE.Mesh(box, mat(waxHex)); wax.scale.set(BYZ ? 0.45 : 1.2, 1.6, BYZ ? 0.45 : 1.2); wax.position.y = 0.8; g.add(wax);
       const flame = new THREE.Mesh(box, glow("#ffb02e")); flame.scale.set(0.5, 0.95, 0.5); flame.position.y = 2.2; g.add(flame);
       const core = new THREE.Mesh(box, glow("#fff3b0")); core.scale.set(0.25, 0.5, 0.25); core.position.y = 2; g.add(core);
       // "tap me": a soft glow around a candle that's out (steady) or flickering (fast, orange); none when it's fine
