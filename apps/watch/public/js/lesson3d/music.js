@@ -60,6 +60,27 @@
         { m: "G4 1.5, A4 0.5, G4 1", c: "C 3" }, { m: "E4 3", c: "G7 3" },
       ],
     },
+    "holy-god": {                                    // Holy God, We Praise Thy Name (Grosser Gott), 16 bars in 3/4
+      title: "Holy God, We Praise Thy Name", bpm: 84, beats: 3, key: "G",
+      bars: [
+        { m: "G4 2, G4 1", c: "G 3" },
+        { m: "G4 1, F#4 1, G4 1", c: "G 2, D7 1" },
+        { m: "A4 2, A4 1", c: "D7 3" },
+        { m: "G4 3", c: "G 3" },
+        { m: "B4 2, B4 1", c: "G 3" },
+        { m: "B4 1, A4 1, G4 1", c: "G 2, Em 1" },
+        { m: "C5 2, B4 1", c: "C 2, G 1" },
+        { m: "A4 3", c: "D 3" },
+        { m: "A4 2, B4 1", c: "D7 3" },
+        { m: "C5 2, A4 1", c: "D7 3" },
+        { m: "B4 2, C5 1", c: "G 2, C 1" },
+        { m: "D5 3", c: "G 3" },
+        { m: "B4 2, C5 1", c: "G 2, C 1" },
+        { m: "D5 1, C5 1, B4 1", c: "G 3" },
+        { m: "A4 2, A4 1", c: "D7 3" },
+        { m: "G4 3", c: "G 3" },
+      ],
+    },
   };
 
   const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
@@ -261,13 +282,20 @@
       const song = SONGS[id], spb = 60 / song.bpm, beats = barsOf(song).length * song.beats, len = beats * spb;
       const N = Math.ceil(len * sampleRate), out = [new Float32Array(N), new Float32Array(N)], PRE = 0.6, TAIL = 3.2;
       const Off = root.OfflineAudioContext || root.webkitOfflineAudioContext;
-      for (let b = 0; b < beats; b += song.beats) {
-        const c = new Off(2, Math.ceil((song.beats * spb + PRE + TAIL) * sampleRate), sampleRate);
-        schedule(c, c.destination, id, PRE - b * spb, { take, beat, range: [b, b + song.beats] });
-        const buf = await c.startRendering(), at = Math.round((b * spb - PRE) * sampleRate);
-        for (let ch = 0; ch < 2; ch++) {
-          const d = buf.getChannelData(Math.min(ch, buf.numberOfChannels - 1)), o = out[ch];
-          for (let i = 0; i < d.length; i++) o[(((at + i) % N) + N) % N] += d[i];
+      const starts = [];
+      for (let b = 0; b < beats; b += song.beats) starts.push(b);
+      for (let i = 0; i < starts.length; i += 4) {
+        const chunk = await Promise.all(starts.slice(i, i + 4).map(async (b) => {
+          const c = new Off(2, Math.ceil((song.beats * spb + PRE + TAIL) * sampleRate), sampleRate);
+          schedule(c, c.destination, id, PRE - b * spb, { take, beat, range: [b, b + song.beats] });
+          return { b, buf: await c.startRendering() };
+        }));
+        for (const { b, buf } of chunk) {
+          const at = Math.round((b * spb - PRE) * sampleRate);
+          for (let ch = 0; ch < 2; ch++) {
+            const d = buf.getChannelData(Math.min(ch, buf.numberOfChannels - 1)), o = out[ch];
+            for (let j = 0; j < d.length; j++) o[(((at + j) % N) + N) % N] += d[j];
+          }
         }
       }
       return { sampleRate, channels: out, duration: len };

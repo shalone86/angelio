@@ -4,18 +4,19 @@
 running notes) and `docs/wip/game-notes.md` (game notes, nothing started). Everything is on branch **`wip/season-3d`**
 (pull it). Nothing in this work is live yet.
 
-**Status right now:** Christmas, Advent, and Philip's Fast are LIVE in Watch & Sing (`what-is-christmas-3d`, `what-is-advent-3d`, `what-is-philips-fast-3d`, sent Dec 16 with his approval and re-uploaded Dec 16 with their locked Celestial Glow `1280×720` thumbnails; the player update with music went to `main`, Watch sw v70).
+**Status right now:** Christmas, Advent, Philip's Fast, and What Is the Trinity? are LIVE in Watch & Sing (`what-is-christmas-3d`, `what-is-advent-3d`, `what-is-philips-fast-3d`, `what-is-the-trinity`, sent Dec 16 with his approval and Celestial Glow thumbnails; the updated player with fast Play audio startup went to `main`).
 
 **Earlier status:**
 - **Latin church:** done (his words: "we're golden now"). He said the exterior can wait.
 - **Christmas:** approved ("Christmas is good!") and live (locked thumbnail uploaded Dec 16).
 - **Advent:** approved and live (locked thumbnail uploaded Dec 16).
 - **Philip's Fast:** approved and live (Helena voice, `veni-emmanuel` at 8%, `SETS.family` night window, Divine Liturgy `byzantine-church`, locked thumbnail uploaded Dec 16).
+- **What Is the Trinity? (`believe-3d/02-what-is-the-trinity`):** approved and live (`status: reviewed`, Option 2 Royal Violet 3/4 thumbnail, ALL 23 `arcas` TTS clips, `holy-god` at 8%, Latin church `SETS.font` with `priest: bless` hand motion & `0` collisions).
 - **Jesse Tree:** done (his note, Dec 16; still `status: draft` with Kokoro voice and no `thumb:` yet).
-- **Who Is God? (`believe-3d/01-who-is-god`):** approved by him once the `SETS.day` blanket was removed (done: kid lies on top of the bed). Ready for Arcas TTS regeneration after 7:00 PM EST (midnight UTC) daily cap reset, then `lesson3d-sync` / `main` push / send to Watch & Sing (`holy-god` at 8%, `SETS.classroom`/`SETS.artist`/`SETS.day` `outside()` windows, `0` collisions, `q:` on true/false recaps, `dad: pray`).
-- **What Is the Trinity? (`believe-3d/02-what-is-the-trinity`):** WIP redo ready for his review (`status: draft`, ALL 23 `arcas` TTS clips regenerated & Whisper-verified, `holy-god` at 8%, `q:` on `teach` true/false recap, compact top-left `#waitbar` + compact quote card with fixed highlight spacing, `PROPS.trinity` z-fighting fix, Jesus translucent glowing halo, belltower flapping dove + Diorama riverbed/shimmering strips/ripples in `SETS.jordan`, `SETS.font` wrapping `latin-church` with `priest: bless` hand animation, pew-clear framing, font water/ripple/drops, & `0` collisions, `SETS.family` braided loaf & soup bowls; 4 thumbnail options prepared for him to pick).
+- **Who Is God? (`believe-3d/01-who-is-god`):** approved by him once the `SETS.day` blanket was removed (done: kid lies on top of the bed). Ready for Arcas TTS regeneration (Aura-2 is awake now!), then send to Watch & Sing (`holy-god` at 8%, `SETS.classroom`/`SETS.artist`/`SETS.day` `outside()` windows, `0` collisions, `q:` on true/false recaps, `dad: pray`).
+- **Next:** regenerate Arcas TTS for **Who Is God?** and send to Watch & Sing (with thumbnail options + fast audio), check if he wants Boba Beats synth ported + upbeat song options on `songs.html`, then **Epiphany**, **Theophany**, and **Birthday**, one at a time.
 - **Standing rule (Dec 16): always show 3–4 thumbnail options** (Celestial Glow, Fredoka 700, solid-bounds framing) alongside every finished 3D video for him to choose from before locking it into `lesson.yml`.
-- **Next:** regenerate Arcas TTS for **Who Is God?** and **What Is the Trinity?** after 7:00 PM EST reset (and check if he wants Boba Beats synth ported before publishing), then `lesson3d-sync` before asking to push `main`, followed by **Epiphany**, **Theophany**, and **Birthday**, one at a time.
+- **Standing rule (Dec 16): always let him audition songs before putting them into a lesson** — vary tempos and styles (bright/upbeat/joyful options too; not every lesson needs a slow methodical song).
 
 **His pose files are in the Studio (Dec 16):** man-poses, woman-poses, east-priest-poses, child-poses and
 child-girl-poses (12 frames each) were uploaded to angelio.org's Drawings library, so they're his originals there now.

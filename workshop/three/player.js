@@ -511,20 +511,29 @@
       }
     }
     voiceBuf = await off.startRendering();
-    // the lesson's music (`music: {song, volume}`, three/music.js): one loop, built once
-    if (MUSIC) musicLoop = await window.LessonMusic.render(MUSIC.song, { sampleRate: SR });
-    soundBuf = voiceBuf;
-    if (musicLoop) {                                                    // the video's sound: the voice with the music under it
-      const off2 = new OfflineAudioContext(1, voiceBuf.length, SR), v = off2.createBufferSource();
-      v.buffer = voiceBuf; v.connect(off2.destination); v.start(0);
-      window.LessonMusic.mix(off2, off2.destination, musicLoop, { duration: voiceBuf.duration, volume: MUSIC.volume ?? 0.3, spans: SPEECH });
-      soundBuf = await off2.startRendering();
-    }
   }
   const MUSIC = LESSON.music && window.LessonMusic?.SONGS[LESSON.music.song] ? LESSON.music : null;
   const SPEECH = TL.sections.filter((s) => s.words.length).map((s) => [s.words[0][0], s.words[s.words.length - 1][1]]);
   const speaking = (x) => SPEECH.some(([a, b]) => x >= a - 0.4 && x <= b + 0.6);
   const voiceReady = makeVoice().catch(() => null);
+  const musicReady = MUSIC
+    ? window.LessonMusic.render(MUSIC.song, { sampleRate: 24000 })
+        .then((loop) => { musicLoop = loop; if (playing && !mus) { startMusic(); duckMusic(); } return loop; })
+        .catch(() => null)
+    : Promise.resolve(null);
+  let exportSoundPromise = null;
+  function makeExportSound() {
+    return (exportSoundPromise ??= (async () => {
+      await voiceReady;
+      const loop = await musicReady;
+      if (!voiceBuf) return null;
+      if (!loop) return (soundBuf = voiceBuf);
+      const off2 = new OfflineAudioContext(1, voiceBuf.length, SR), v = off2.createBufferSource();
+      v.buffer = voiceBuf; v.connect(off2.destination); v.start(0);
+      window.LessonMusic.mix(off2, off2.destination, loop, { duration: voiceBuf.duration, volume: MUSIC.volume ?? 0.3, spans: SPEECH });
+      return (soundBuf = await off2.startRendering());
+    })());
+  }
 
   // ───────── the clock ─────────
   let t = 0, playing = false, waiting = null, waitStart = 0, mode = "play", cc = true, tags = !document.body.classList.contains("app");
@@ -567,7 +576,7 @@
   async function play() {
     if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
     if (actx && actx.state === "suspended") actx.resume().catch(() => {});
-    if (!soundBuf) { const pb = document.getElementById("play"), was = pb && pb.textContent; if (pb) pb.textContent = "Getting the sound ready…"; await voiceReady; if (pb) pb.textContent = was; }   // (a slow phone: say so)
+    if (!voiceBuf) { const pb = document.getElementById("play"), was = pb && pb.textContent; if (pb) pb.textContent = "Getting the sound ready…"; await voiceReady; if (pb) pb.textContent = was; }   // (a slow phone: say so)
     await voiceReady;
     if (t >= TL.duration - 0.05) { t = 0; answered.clear(); wrongs.clear(); firstTry.clear(); orders = new Map(); }
     playing = true; if (!waiting) startAudio(t);
@@ -749,7 +758,7 @@
   window.LessonPlayer = { get t() { return t; }, get waiting() { return waiting; }, get hits() { return lastHits; }, stage, steps: STEPS, sections: TL.sections,
     // for the studio's video export (three/export.js): the same overlay and sound, drawn frame by frame
     lesson: LESSON, timeline: TL, images: IMAGES, drawOverlay, newCanvas, sampleRate: SR, pause: () => pause(),
-    voice: () => voiceReady.then(() => soundBuf) };
+    voice: () => makeExportSound() };
 
   // ───────── sizes ─────────
   const spoken = TL.sections.reduce((s, x) => s + x.spoken, 0);
@@ -777,7 +786,7 @@
     try {
       say("Getting ready…");
       await loadScript("https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.js");
-      await voiceReady;
+      await makeExportSound();
       let vcfg = null;
       for (const codec of ["avc1.42001f", "avc1.4d401f", "avc1.640028"]) {
         const cfg = { codec, width: W, height: H, bitrate: 3_000_000, framerate: FPS, avc: { format: "avc" } };

@@ -282,13 +282,20 @@
       const song = SONGS[id], spb = 60 / song.bpm, beats = barsOf(song).length * song.beats, len = beats * spb;
       const N = Math.ceil(len * sampleRate), out = [new Float32Array(N), new Float32Array(N)], PRE = 0.6, TAIL = 3.2;
       const Off = root.OfflineAudioContext || root.webkitOfflineAudioContext;
-      for (let b = 0; b < beats; b += song.beats) {
-        const c = new Off(2, Math.ceil((song.beats * spb + PRE + TAIL) * sampleRate), sampleRate);
-        schedule(c, c.destination, id, PRE - b * spb, { take, beat, range: [b, b + song.beats] });
-        const buf = await c.startRendering(), at = Math.round((b * spb - PRE) * sampleRate);
-        for (let ch = 0; ch < 2; ch++) {
-          const d = buf.getChannelData(Math.min(ch, buf.numberOfChannels - 1)), o = out[ch];
-          for (let i = 0; i < d.length; i++) o[(((at + i) % N) + N) % N] += d[i];
+      const starts = [];
+      for (let b = 0; b < beats; b += song.beats) starts.push(b);
+      for (let i = 0; i < starts.length; i += 4) {
+        const chunk = await Promise.all(starts.slice(i, i + 4).map(async (b) => {
+          const c = new Off(2, Math.ceil((song.beats * spb + PRE + TAIL) * sampleRate), sampleRate);
+          schedule(c, c.destination, id, PRE - b * spb, { take, beat, range: [b, b + song.beats] });
+          return { b, buf: await c.startRendering() };
+        }));
+        for (const { b, buf } of chunk) {
+          const at = Math.round((b * spb - PRE) * sampleRate);
+          for (let ch = 0; ch < 2; ch++) {
+            const d = buf.getChannelData(Math.min(ch, buf.numberOfChannels - 1)), o = out[ch];
+            for (let j = 0; j < d.length; j++) o[(((at + j) % N) + N) % N] += d[j];
+          }
         }
       }
       return { sampleRate, channels: out, duration: len };

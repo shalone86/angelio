@@ -39,26 +39,8 @@
     box(0.06, wh, 0.16, "#ffffff", wx - ww / 2, wy + wh / 2, -2.5);
     box(0.06, wh, 0.16, "#ffffff", wx + ww / 2, wy + wh / 2, -2.5);
     box(0.04, wh, 0.08, "#ffffff", wx, wy + wh / 2, -2.52);
-    const sky = new THREE.Mesh(new THREE.PlaneGeometry(4, 3), new THREE.MeshBasicMaterial({ color: "#8cc8f2" }));
-    sky.position.set(wx, wy + wh / 2, -3.4); scene.add(sky);
-    // outside: a sun that glows and slowly turns, and clouds that drift by (they wrap around behind the wall)
-    const sunV = new Vox();
-    for (let x = -4; x <= 4; x++) for (let y = -4; y <= 4; y++) if (x * x + y * y <= 17) sunV.set(x, y, 0, x * x + y * y <= 6 ? "#fff3a8" : "#ffd84a");
-    for (const [x, y] of [[0, 6], [0, -6], [6, 0], [-6, 0], [4, 4], [-4, 4], [4, -4], [-4, -4]]) sunV.set(x, y, 0, "#ffd84a");
-    const sunM = sunV.mesh(THREE, 0.035, { mat: { emissive: new THREE.Color("#c8a020") }, shadow: false });
-    const sunG = new THREE.Group(); sunM.position.set(-0.0175, -0.0175, 0); sunG.add(sunM);
-    sunG.position.set(wx + 0.3, wy + wh * 0.78, -3.3); scene.add(sunG);
-    const clouds = [[-0.4, 0.95, 5, 0.06], [0.5, 0.55, 4, 0.045], [1.4, 0.8, 6, 0.035]].map(([x0, y, r, speed], i) => {
-      const c = new Vox();
-      for (let x = -r; x <= r; x++) for (let yy = -2; yy <= 2; yy++) if ((x * x) / (r * r) + (yy * yy) / 4 <= 1 || (Math.abs(x + 1) <= 2 && yy === 3)) c.set(x, yy, 0, "#ffffff");
-      const m = c.mesh(THREE, 0.035, { mat: { emissive: new THREE.Color("#c8c8c8") }, shadow: false });
-      m.position.set(wx + x0, wy + wh * y, -3.25 + i * 0.01); scene.add(m);
-      return { m, x0, speed };
-    });
-    const drift = (idle) => {
-      sunG.rotation.z = idle * 0.15;
-      for (const c of clouds) c.m.position.x = wx - 1.6 + (((c.x0 + 1.6 + idle * c.speed) % 3.2) + 3.2) % 3.2;
-    };
+    box(ww, 0.04, 0.08, "#ffffff", wx, wy + wh / 2, -2.52);
+    outside(THREE, scene, { x: wx, z: -2.62, day: 1 });
     // a table (for the globe and what we look at)
     box(1.1, 0.06, 0.66, "#a8743f", 1.0, 0.71, -1.75);
     for (const [x, z] of [[0.5, -2.02], [1.5, -2.02], [0.5, -1.48], [1.5, -1.48]]) box(0.06, 0.7, 0.06, "#8a5a32", x, 0.35, z);
@@ -96,7 +78,7 @@
       marks: {
         board: { pos: [-1.55, 0, -1.55], face: 0.35 },
         host: { pos: [-0.2, 0, -1.1], face: -0.15 },
-        "board-side": { pos: [-0.85, 0, -1.3], face: -0.4 },
+        "board-side": { pos: [-0.6, 0, -1.05], face: -0.45 },
         table: { pos: [1.25, 0.74, -1.75] },
         "table-b": { pos: [0.7, 0.74, -1.75], face: 0.3 },
         "table-front": { pos: [0.95, 0, -0.95], face: Math.PI },
@@ -118,8 +100,10 @@
         class: { pos: [2.4, 1.6, 2.5], look: [-0.7, 0.75, -0.9] },
         end: { pos: [0.2, 2.2, 4.4], look: [-0.1, 0.85, -1.2] },
       },
+      solids: [[1.0, -1.75, 1.1, 0.66, 0.74], [-2.96, 0.7, 0.32, 1.1, 1.3]],
+      solidNames: ["the table", "the bookshelf"],
       parts: {},
-      tick(t, idle) { drift(idle); },
+      tick() {},
     };
   };
 
@@ -279,10 +263,20 @@
     scene.background = new THREE.Color("#f3e6cf");
     const box = boxer(THREE, scene);
     for (let i = 0; i < 20; i++) box(0.3, 0.04, 6, ["#b98a5a", "#c29462", "#ad7e50"][i % 3], -3 + i * 0.31, -0.02, 0, { cast: false });
-    box(6.4, 3.2, 0.12, "#f6ead2", 0, 1.6, -2.4); box(0.12, 3.2, 5, "#efe0c2", -3.1, 1.6, 0);
-    // a tall window letting in sunlight
-    box(1.0, 1.6, 0.04, "#bfe3fb", 1.9, 1.7, -2.33, { cast: false, emissive: new THREE.Color("#6a8aa0") });
-    box(1.1, 0.06, 0.1, "#ffffff", 1.9, 0.88, -2.3); box(1.1, 0.06, 0.1, "#ffffff", 1.9, 2.52, -2.3); box(0.05, 1.6, 0.08, "#ffffff", 1.9, 1.7, -2.3);
+    const wx = 1.9, wy = 0.88, ww = 1.0, wh = 1.64, wall = "#f6ead2";
+    box(wx - ww / 2 + 3.2, 3.2, 0.12, wall, (-3.2 + wx - ww / 2) / 2, 1.6, -2.4);
+    box(3.2 - (wx + ww / 2), 3.2, 0.12, wall, (wx + ww / 2 + 3.2) / 2, 1.6, -2.4);
+    box(ww, wy, 0.12, wall, wx, wy / 2, -2.4);
+    box(ww, 3.2 - wy - wh, 0.12, wall, wx, wy + wh + (3.2 - wy - wh) / 2, -2.4);
+    box(0.12, 3.2, 5, "#efe0c2", -3.1, 1.6, 0);
+    // tall window with the shared outside world
+    box(ww + 0.1, 0.06, 0.16, "#ffffff", wx, wy, -2.36);
+    box(ww + 0.1, 0.06, 0.14, "#ffffff", wx, wy + wh, -2.36);
+    box(0.06, wh, 0.14, "#ffffff", wx - ww / 2, wy + wh / 2, -2.36);
+    box(0.06, wh, 0.14, "#ffffff", wx + ww / 2, wy + wh / 2, -2.36);
+    box(0.05, wh, 0.08, "#ffffff", wx, wy + wh / 2, -2.38);
+    box(ww, 0.05, 0.08, "#ffffff", wx, wy + wh / 2, -2.38);
+    outside(THREE, scene, { x: wx, z: -2.48, day: 1 });
     // the easel and its big canvas, turned a little toward us
     const easel = new THREE.Group(); easel.position.set(-0.35, 0, -1.0); easel.rotation.y = 0.3; scene.add(easel);
     const wood = new THREE.MeshLambertMaterial({ color: "#8a5a32" });
@@ -328,6 +322,8 @@
         wide: { pos: [0.3, 1.45, 3.0], look: [-0.15, 1.0, -0.9] },
         canvas: { pos: [-0.55, 1.15, 0.6], look: [-0.38, 1.1, -1.0] },
       },
+      solids: [[-0.35, -1.0, 1.3, 0.5, 2.0], [1.15, -0.7, 0.5, 0.5, 0.54]],
+      solidNames: ["the easel", "the stool"],
       parts: { "artist.paint": { fade: 3.4, set(v) { k = v; } } },
       tick(t, idle) {
         const n = Math.floor(k * pic.length);
@@ -346,17 +342,25 @@
     const box = boxer(THREE, scene);
     // the bedroom, around x = 0
     for (let i = 0; i < 18; i++) box(0.3, 0.04, 5, ["#d8b07a", "#cfa56e", "#e0ba86"][i % 3], -2.6 + i * 0.31, -0.02, 0, { cast: false });
-    const wallM = box(5.6, 3, 0.12, "#f2d9e6", 0, 1.5, -2.2); box(0.12, 3, 4.6, "#ecd0de", -2.75, 1.5, 0);
-    const skyM = box(1.0, 1.0, 0.03, "#ffd7a8", 1.2, 1.75, -2.13, { cast: false, emissive: new THREE.Color("#8a6040") });
-    box(1.1, 0.06, 0.1, "#ffffff", 1.2, 1.22, -2.1); box(1.1, 0.06, 0.1, "#ffffff", 1.2, 2.28, -2.1); box(0.05, 1.0, 0.08, "#ffffff", 1.2, 1.75, -2.1);
-    const sunV = new Vox(); for (let x = -3; x <= 3; x++) for (let y = -3; y <= 3; y++) if (x * x + y * y <= 9) sunV.set(x, y, 0, "#ffe27a");
-    const sunM = sunV.mesh(THREE, 0.04, { mat: { emissive: new THREE.Color("#c8a020") }, shadow: false }); sunM.position.set(1.35, 1.45, -2.11); scene.add(sunM);
-    const moonV = new Vox(); for (let x = -3; x <= 3; x++) for (let y = -3; y <= 3; y++) if (x * x + y * y <= 9 && (x - 1.5) ** 2 + (y - 1) ** 2 > 6) moonV.set(x, y, 0, "#fff6d0");
-    const moonM = moonV.mesh(THREE, 0.04, { mat: { emissive: new THREE.Color("#d8d0a0") }, shadow: false }); moonM.position.set(0.95, 1.9, -2.11); scene.add(moonM);
-    // the bed: frame, mattress, pillow, a blue blanket (the kid sleeps under it at night)
+    const wx = 1.2, wy = 1.22, ww = 1.0, wh = 1.06;
+    const wallMat = new THREE.MeshLambertMaterial({ color: "#f2d9e6" });
+    const wallPart = (w, h, x, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.12), wallMat); m.position.set(x, y, -2.2); m.castShadow = m.receiveShadow = true; scene.add(m); };
+    wallPart(wx - ww / 2 + 2.8, 3, (-2.8 + wx - ww / 2) / 2, 1.5);
+    wallPart(2.8 - (wx + ww / 2), 3, (wx + ww / 2 + 2.8) / 2, 1.5);
+    wallPart(ww, wy, wx, wy / 2);
+    wallPart(ww, 3 - wy - wh, wx, wy + wh + (3 - wy - wh) / 2);
+    box(0.12, 3, 4.6, "#ecd0de", -2.75, 1.5, 0);
+    // real window cutout + outside world (turns day -> night with `day.night`)
+    box(ww + 0.1, 0.06, 0.16, "#ffffff", wx, wy, -2.16);
+    box(ww + 0.1, 0.06, 0.14, "#ffffff", wx, wy + wh, -2.16);
+    box(0.06, wh, 0.14, "#ffffff", wx - ww / 2, wy + wh / 2, -2.16);
+    box(0.06, wh, 0.14, "#ffffff", wx + ww / 2, wy + wh / 2, -2.16);
+    box(0.05, wh, 0.08, "#ffffff", wx, wy + wh / 2, -2.18);
+    box(ww, 0.05, 0.08, "#ffffff", wx, wy + wh / 2, -2.18);
+    const out = outside(THREE, scene, { x: wx, z: -2.28, day: 1 });
+    // the bed: frame, mattress, pillow (the kid lies on top at night)
     box(1.1, 0.3, 2.0, "#8a5a32", -1.6, 0.15, -1.1); box(1.1, 0.7, 0.08, "#8a5a32", -1.6, 0.35, -2.1);
     box(1.0, 0.14, 1.9, "#ffffff", -1.6, 0.37, -1.1); box(0.6, 0.1, 0.32, "#f8f2ff", -1.6, 0.49, -1.85);
-    const blanket = box(1.04, 0.16, 1.2, "#3a78c2", -1.6, 0.52, -0.68); const blanketAm = blanket.position.y;
     box(0.4, 0.45, 0.4, "#a8743f", -0.75, 0.225, -1.9);
     const lampShade = box(0.22, 0.18, 0.22, "#ffe8a8", -0.75, 0.62, -1.9, { emissive: new THREE.Color("#000000") });
     box(0.04, 0.15, 0.04, "#666", -0.75, 0.5, -1.9);
@@ -365,7 +369,7 @@
     const rugM = rug.mesh(THREE, 0.06, { shadow: false }); rugM.scale.y = 0.15; rugM.position.set(0.3, 0, 0.2); scene.add(rugM);
     box(0.5, 0.06, 0.25, "#ffffff", 2.0, 1.3, -2.05); [["#e8574a", 1.85], ["#3a78c2", 2.0], ["#f0b632", 2.15]].forEach(([c, x]) => box(0.1, 0.14, 0.1, c, x, 1.4, -2.05));
     // the schoolyard, around x = 40: grass, a brick school with a bell tower and a cross, a tree, a fence
-    const S = 40;
+    const S = 85;
     box(14, 0.06, 12, "#7cc35a", S, -0.03, -1, { cast: false });
     box(5.5, 2.4, 1.6, "#c0563f", S, 1.2, -4.2); box(5.7, 0.2, 1.8, "#8a3a2a", S, 2.45, -4.2);
     box(1.0, 1.2, 1.0, "#c0563f", S, 3.1, -4.2); box(1.2, 0.15, 1.2, "#8a3a2a", S, 3.75, -4.2);
@@ -381,7 +385,7 @@
     const hemi = new THREE.HemisphereLight("#ffffff", "#c9a67a", 0.8); scene.add(hemi);
     const sun = new THREE.DirectionalLight("#fff1d6", 0.6); sun.position.set(3, 5, 3); scene.add(sun);
     let night = 0;
-    const amSky = new THREE.Color("#ffd7a8"), pmSky = new THREE.Color("#1a2250"), wallAm = new THREE.Color("#f2d9e6"), wallPm = new THREE.Color("#5a5a8a");
+    const wallAm = new THREE.Color("#f2d9e6"), wallPm = new THREE.Color("#5a5a8a");
     return {
       marks: {
         bedside: { pos: [-0.6, 0, -0.3], face: 0.35 },
@@ -392,18 +396,16 @@
       },
       shots: {
         morning: { pos: [0.6, 1.35, 2.3], look: [-0.8, 0.75, -1.2] },
-        school: { pos: [S + 0.3, 1.5, 3.6], look: [S, 1.2, -2.6] },
+        school: { pos: [S + 0.3, 1.75, 4.7], look: [S, 1.65, -2.6] },
         night: { pos: [0.9, 2.2, 0.6], look: [-1.5, 0.55, -1.35] },
       },
       parts: { "day.night": { fade: 1.2, set(v) { night = v; } } },
       tick(t, idle) {
-        scene.background.set("#bfe0f7").lerp(pmSky, night);
-        skyM.material.color.copy(amSky).lerp(pmSky, night); skyM.material.emissive.set("#8a6040").lerp(new THREE.Color("#101830"), night);
-        wallM.material.color.copy(wallAm).lerp(wallPm, night);
-        sunM.visible = night < 0.5; moonM.visible = night >= 0.5;
+        scene.background.set("#bfe0f7").lerp(new THREE.Color("#1a2250"), night);
+        wallMat.color.copy(wallAm).lerp(wallPm, night);
+        out.setDay(1 - night);
         hemi.intensity = 0.8 - night * 0.5; sun.intensity = 0.6 * (1 - night);
         lamp.intensity = night * 1.4; lampShade.material.emissive.set("#000000").lerp(new THREE.Color("#c08a30"), night);
-        blanket.scale.y = 1 + night * 2; blanket.position.y = blanketAm + night * 0.16;   // tucked in: a puffy blanket over the kid
       },
     };
   };
@@ -416,7 +418,7 @@
     const V = 0.022, group = new THREE.Group(), frame = new Vox(), h = 26;
     for (let y = 0; y <= h; y++) { const w = Math.round((h - y) * 0.62); for (const x of [-w, -w + 1, w - 1, w]) frame.set(x, y, 0, "#a8743f"); }
     for (let x = -16; x <= 16; x++) for (const y of [0, 1]) frame.set(x, y, 0, "#a8743f");
-    const fm = frame.mesh(THREE, V); fm.position.set(-0.5 * V, 0, -0.5 * V); group.add(fm);
+    const fm = frame.mesh(THREE, V); fm.position.set(-0.5 * V, 0, -0.82 * V); group.add(fm);
     const R = 6, at = { father: [0, h - 6], son: [-10, 5], spirit: [10, 5] };
     const looks = {
       father: disc(R, (x, y) => (x * x + y * y <= 4 ? "#fff6d0" : (Math.atan2(y, x) * 8 / Math.PI + 16) % 2 < 1 ? "#f0c040" : "#e0a830")),
@@ -427,7 +429,7 @@
     for (const [k, [x, y]] of Object.entries(at)) {
       const g = new THREE.Group(), m = looks[k].mesh(THREE, V); m.position.set(-0.5 * V, -0.5 * V, 0.5 * V); g.add(m);
       g.position.set(x * V, y * V, 0.02); group.add(g);
-      const ring = disc(R + 1, () => "#6e4526"), rm = ring.mesh(THREE, V, { shadow: false }); rm.position.set(x * V - 0.5 * V, y * V - 0.5 * V, -0.5 * V); group.add(rm);
+      const ring = disc(R + 1, () => "#6e4526"), rm = ring.mesh(THREE, V, { shadow: false }); rm.position.set(x * V - 0.5 * V, y * V - 0.5 * V, -0.32 * V); group.add(rm);
       const spot = new THREE.Object3D(); spot.position.set(x * V, y * V, 0.05); group.add(spot); spots[k] = spot;
       const hit = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.34, 0.1), new THREE.MeshBasicMaterial({ visible: false })); hit.position.copy(spot.position); group.add(hit); hits[k] = hit;
       places[k] = { set(v) { g.visible = v > 0.001; const e = Math.min(1, v * 1.2); g.scale.setScalar(Math.max(0.001, e + Math.sin(Math.min(1, v) * Math.PI) * 0.15)); } };
@@ -435,38 +437,83 @@
     return { group, places, spots, hits };
   };
 
+  // ───────── the belltower dove (`belfry.js` doveGrids): shared by Jordan scene & thumbnails ─────────
+  function buildBelltowerDove(THREE) {
+    const DV = 0.055;
+    const group = new THREE.Group(), dBody = new Vox(), dWingL = new Vox(), dWingR = new Vox();
+    dBody.box(-3, 0, -1, 2, 2, 0, "#f3f3ed");
+    dBody.box(2, 2, -1, 3, 3, 0, "#f3f3ed");
+    dBody.box(4, 2, -1, 4, 2, 0, "#f0a030");
+    dBody.set(3, 3, 0, "#222222"); dBody.set(3, 3, -1, "#222222");
+    dBody.box(-5, 1, -1, -4, 2, 0, "#d9d9d1");
+    dWingL.box(-2, 0, 0, 1, 0, 3, "#e8e8e0"); dWingL.box(-2, 0, 4, -1, 0, 4, "#cfcfc7");
+    dWingR.box(-2, 0, -4, 1, 0, -1, "#e8e8e0"); dWingR.box(-2, 0, -5, -1, 0, -5, "#cfcfc7");
+    group.add(dBody.mesh(THREE, DV));
+    const wl = new THREE.Group(), wr = new THREE.Group();
+    wl.add(dWingL.mesh(THREE, DV)); wr.add(dWingR.mesh(THREE, DV));
+    wl.position.set(0, 2 * DV, 1.0 * DV); wr.position.set(0, 2 * DV, -1.0 * DV);
+    wl.rotation.x = 0.25; wr.rotation.x = -0.25;
+    group.add(wl, wr);
+    return { group, wl, wr };
+  }
+  PROPS["jordan-dove"] = function (THREE) {
+    const { group } = buildBelltowerDove(THREE);
+    return { group };
+  };
+
   // ───────── away scene: the river Jordan. Part jordan.open (heaven opens, light pours down), jordan.dove (the dove comes) ─────────
   SETS.jordan = function (THREE, scene) {
     scene.background = new THREE.Color("#9fd0f0");
     const box = boxer(THREE, scene);
-    const sand = new Vox(), water = new Vox();
+    // sandy/pebbled riverbed below the river + green grass and golden desert banks
+    const sand = new Vox(), bed = new Vox();
+    const waterStrips = Array.from({ length: 6 }, () => new Vox());
     for (let x = -40; x <= 40; x++) for (let z = -40; z <= 20; z++) {
       const bank = Math.abs(z + 2 + Math.sin(x * 0.12) * 2);
-      if (bank < 6) water.set(x, 0, z, hash(x, 0, z) > 0.8 ? "#5aa8e0" : "#3f8fd0");
-      else sand.set(x, bank < 8 ? 0 : Math.round(hash(x, 1, z) * 0.6), z, bank < 9 ? tint("#8aa84a", 0.1)(x, 0, z) : tint("#d8bc8a", 0.08)(x, 0, z));
+      if (bank < 6) {
+        bed.set(x, 0, z, hash(x, 2, z) > 0.72 ? "#9c8052" : "#b69866");
+        const row = Math.min(5, Math.max(0, Math.floor(bank)));
+        waterStrips[row].set(x, 0, z, hash(x, 0, z) > 0.78 ? "#5aa8e0" : "#3f8fd0");
+      } else {
+        sand.set(x, bank < 8 ? 0 : Math.round(hash(x, 1, z) * 0.6), z, bank < 9 ? tint("#8aa84a", 0.1)(x, 0, z) : tint("#d8bc8a", 0.08)(x, 0, z));
+      }
     }
-    const sandM = sand.mesh(THREE, 0.25), waterM = water.mesh(THREE, 0.25, { shadow: false, mat: { transparent: true, opacity: 0.85 } });
-    sandM.position.y = -0.25; waterM.position.y = -0.42; scene.add(sandM, waterM);
+    const sandM = sand.mesh(THREE, 0.25), bedM = bed.mesh(THREE, 0.25);
+    sandM.position.y = -0.25; bedM.position.y = -0.60; scene.add(sandM, bedM);
+    const stripMeshes = waterStrips.map((v) => {
+      const m = v.mesh(THREE, 0.25, { shadow: false, mat: { transparent: true, opacity: 0.70, depthWrite: false } });
+      m.position.y = -0.42; m.renderOrder = 2; scene.add(m); return m;
+    });
+    // drifting pale-cyan water glints & Diorama-style white surface ripple rings around Jesus and John
+    const glints = Array.from({ length: 10 }, (_, i) => {
+      const m = box(0.32 + hash(i, 1, 2) * 0.25, 0.02, 0.08, "#bce8ff", 0, -0.17, -1.6 + hash(i, 3, 4) * 2.2, { cast: false });
+      m.material = new THREE.MeshBasicMaterial({ color: "#dcf4ff", transparent: true, opacity: 0.55, depthWrite: false });
+      m.renderOrder = 3; return { m, x0: -5 + i * 1.1, spd: 0.35 + hash(i, 5, 6) * 0.2 };
+    });
+    const ripMat = new THREE.MeshBasicMaterial({ color: "#eefbff", transparent: true, opacity: 0.68, side: THREE.DoubleSide, depthWrite: false });
+    const makeRipple = (x, z, phase) => {
+      const r1 = new THREE.Mesh(new THREE.RingGeometry(0.28, 0.36, 20), ripMat.clone());
+      r1.rotation.x = -Math.PI / 2; r1.position.set(x, -0.165, z); r1.renderOrder = 3; scene.add(r1);
+      const r2 = new THREE.Mesh(new THREE.RingGeometry(0.42, 0.48, 20), ripMat.clone());
+      r2.rotation.x = -Math.PI / 2; r2.position.set(x, -0.166, z); r2.renderOrder = 3; scene.add(r2);
+      return { r1, r2, phase };
+    };
+    const ripples = [makeRipple(0, -0.5, 0), makeRipple(0.95, -0.75, 1.4)];
     for (let i = 0; i < 14; i++) { const x = -6 + hash(i, 2, 3) * 12, z = (i % 2 ? -4.2 : 0.6) + hash(i, 4, 5) * 0.6; box(0.05, 0.6 + hash(i, 1, 1) * 0.5, 0.05, "#6a8a3a", x, 0.3, z); }
     const palm = (x, z) => { for (let i = 0; i < 8; i++) box(0.2, 0.32, 0.2, "#8a6a3a", x + i * 0.04, 0.16 + i * 0.32, z);
       for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [-0.7, -0.7]]) { const l = box(1.1, 0.08, 0.3, "#3f8a36", x + 0.3 + dx * 0.5, 2.6 - 0.1, z + dz * 0.5); l.rotation.y = Math.atan2(-dz, dx); l.rotation.z = -0.25; } };
     palm(-5.5, -6); palm(6, -7);
     const hills = new Vox(); for (let x = -60; x <= 60; x++) { const hh = Math.round(4 + Math.sin(x * 0.09) * 3 + Math.sin(x * 0.23) * 1.5); for (let y = 0; y < hh; y++) hills.set(x, y, 0, "#c8a878"); }
     const hm = hills.mesh(THREE, 0.5, { shadow: false }); hm.position.set(0, -0.3, -18); scene.add(hm);
-    // heaven opening: a bright gap in the clouds and rays of light
+    // heaven opening: a bright gap in the clouds and warm, softer rays of light
     const clouds = new THREE.Group(); scene.add(clouds);
     const cl = [];
     for (let i = 0; i < 8; i++) { const c = new Vox(), r = 5 + (i % 3); for (let x = -r; x <= r; x++) for (let y = -2; y <= 2; y++) for (let z = -2; z <= 2; z++) if (x * x / (r * r) + (y * y + z * z) / 5 <= 1) c.set(x, y, z, "#ffffff");
       const m = c.mesh(THREE, 0.3, { shadow: false, mat: { emissive: new THREE.Color("#9a9a9a") } }); const a = (i / 8) * Math.PI * 2; m.userData.home = [Math.cos(a) * 2.5, 8, -0.5 + Math.sin(a) * 2]; m.position.set(...m.userData.home); clouds.add(m); cl.push(m); }
-    const rayMat = new THREE.MeshBasicMaterial({ color: "#fff4c0", transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
-    const ray = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 1.6, 8, 24, 1, true), rayMat); ray.position.set(0, 4, -0.5); scene.add(ray);
-    // the dove: white, wings that flap
-    const dove = new THREE.Group(), body = new Vox(), wing = new Vox();
-    body.box(-1, 0, -3, 1, 1, 2, "#ffffff"); body.box(-1, 1, 2, 1, 2, 3, "#ffffff"); body.set(0, 1, 4, "#f0b040"); body.box(-1, 0, -5, 1, 0, -4, "#f4f4f4");
-    wing.box(0, 0, -2, 5, 0, 1, "#ffffff");
-    const bm = body.mesh(THREE, 0.06); bm.position.set(-0.03, 0, 0); dove.add(bm);
-    const wl = new THREE.Group(), wr = new THREE.Group(), wlm = wing.mesh(THREE, 0.06), wrm = wing.mesh(THREE, 0.06);
-    wlm.position.set(0.06, 0.06, 0); wrm.position.set(0.06, 0.06, 0); wl.add(wlm); wr.add(wrm); wr.scale.x = -1; wl.position.x = 0.06; wr.position.x = -0.06; dove.add(wl, wr);
+    const rayMat = new THREE.MeshBasicMaterial({ color: "#ffe9a8", transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+    const ray = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 1.6, 8, 24, 1, true), rayMat); ray.position.set(0, 4, -0.5); ray.renderOrder = 1; scene.add(ray);
+    // the belltower dove (`belfry.js` doveGrids): sculpted white body, orange beak, dark eyes, tail, flapping wings
+    const { group: dove, wl, wr } = buildBelltowerDove(THREE);
     const doveGlow = new THREE.PointLight("#fff4c0", 0, 3); dove.add(doveGlow); scene.add(dove);
     scene.add(new THREE.HemisphereLight("#ffffff", "#c9a67a", 0.75));
     const sun = new THREE.DirectionalLight("#fff1d6", 0.7); sun.position.set(4, 8, 5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
@@ -484,58 +531,96 @@
       },
       parts: { "jordan.open": { fade: 2, set(v) { open = v; } }, "jordan.dove": { fade: 3, set(v) { come = v; } } },
       tick(t, idle) {
-        waterM.position.y = -0.42 + Math.sin(idle * 1.5) * 0.02;
+        stripMeshes.forEach((m, i) => { m.position.y = -0.42 + Math.sin(idle * 2.4 + i * 0.9) * 0.018; });
+        glints.forEach((g) => { g.m.position.x = ((g.x0 + idle * g.spd + 6) % 12) - 6; g.m.position.y = -0.168 + Math.sin(idle * 2.2 + g.x0) * 0.008; });
+        ripples.forEach((r) => {
+          const rs = 0.92 + 0.12 * Math.sin(idle * 3.0 + r.phase);
+          r.r1.scale.set(rs, rs, 1);
+          const p2 = (idle * 0.55 + r.phase * 0.3) % 1;
+          r.r2.scale.set(0.85 + p2 * 0.55, 0.85 + p2 * 0.55, 1);
+          r.r2.material.opacity = 0.52 * (1 - p2);
+        });
         cl.forEach((m, i) => { const [x, y, z] = m.userData.home, k = 1 + open * 1.6; m.position.set(x * k + Math.sin(idle * 0.2 + i) * 0.2, y, -0.5 + (z + 0.5) * k); });
-        rayMat.opacity = open * (0.28 + Math.sin(idle * 2) * 0.05);
+        rayMat.opacity = open * (0.14 + Math.sin(idle * 2) * 0.03);
         const e = 1 - Math.pow(1 - come, 2);
         dove.visible = come > 0;
-        dove.position.set(Math.sin(e * 2) * 0.4 * (1 - e), 8 - e * 6.6, -0.5);
-        dove.rotation.y = Math.PI / 2; dove.rotation.z = -0.3 * (1 - e);
-        const f = Math.sin(idle * (come < 1 ? 14 : 6)) * 0.6; wl.rotation.z = f; wr.rotation.z = f;
-        doveGlow.intensity = come * 1.2;
+        dove.position.set(-0.04 + Math.sin(e * 2.2) * 0.35 * (1 - e), 8 - e * 6.38, -0.35);
+        dove.rotation.y = -0.35; dove.rotation.z = -0.25 * (1 - e);
+        const flap = Math.sin(idle * (come < 1 ? 15 : 8)) * 0.62;
+        wl.rotation.x = flap; wr.rotation.x = -flap;
+        doveGlow.intensity = come * 1.0;
       },
     };
   };
 
-  // ───────── away scene: a baptism in church. Part font.water (water poured over the child's head) ─────────
-  SETS.font = function (THREE, scene) {
-    scene.background = new THREE.Color("#2a2030");
+  // ───────── away scene: a baptism in the Latin church (wraps latin.js `latin-church`). Part font.water ─────────
+  SETS.font = function (THREE, scene, opts = {}) {
+    const base = SETS["latin-church"](THREE, scene, { season: "white", ...opts });
     const box = boxer(THREE, scene);
-    for (let x = -6; x < 6; x++) for (let z = -6; z < 4; z++) box(0.5, 0.04, 0.5, (x + z) & 1 ? "#d8cfc0" : "#b8ad9c", x * 0.5 + 0.25, -0.02, z * 0.5 + 0.25, { cast: false });
-    box(6, 4, 0.2, "#e8dcc8", 0, 2, -3.1); box(0.2, 4, 7, "#ddd0ba", -3, 2, 0); box(0.2, 4, 7, "#ddd0ba", 3, 2, 0, { cast: false });
-    // a stained-glass window, glowing
-    const glass = new Vox(), gc = ["#c0262d", "#3a78c2", "#f0b632", "#4f9a48", "#8a5ac2"];
-    for (let x = -6; x <= 6; x++) for (let y = 0; y <= 22; y++) if (y < 16 || x * x + (y - 16) ** 2 <= 36) glass.set(x, y, 0, (Math.abs(x) <= 1 && y >= 6 && y <= 18) || (Math.abs(y - 14) <= 1 && Math.abs(x) <= 4) ? "#fff4c0" : gc[(Math.floor((x + 6) / 3) + Math.floor(y / 4)) % 5]);
-    const gm = glass.mesh(THREE, 0.07, { shadow: false, mat: { emissive: new THREE.Color("#777777") } }); gm.position.set(0, 1.1, -2.98); scene.add(gm);
-    // the font: an eight-sided stone basin on a pillar, with water
-    const stone = new THREE.MeshLambertMaterial({ color: "#cfc6b6" });
-    const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 0.7, 8), stone); ped.position.set(0, 0.35, -0.6); ped.castShadow = true; scene.add(ped);
-    const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.28, 0.25, 8), stone); bowl.position.set(0, 0.8, -0.6); bowl.castShadow = true; scene.add(bowl);
-    const pool = new THREE.Mesh(new THREE.CylinderGeometry(0.37, 0.37, 0.02, 8), new THREE.MeshLambertMaterial({ color: "#6ab4e8", emissive: new THREE.Color("#204060") })); pool.position.set(0, 0.92, -0.6); scene.add(pool);
-    // the tall Easter candle, lit
-    box(0.1, 1.3, 0.1, "#fbf6ea", -1.0, 0.85, -1.2); box(0.3, 0.2, 0.3, "#c9a640", -1.0, 0.1, -1.2);
-    const flame = box(0.05, 0.1, 0.05, "#ffb347", -1.0, 1.56, -1.2, { cast: false, emissive: new THREE.Color("#ff9a2a") });
-    const candle = new THREE.PointLight("#ffb060", 0.8, 4); candle.position.set(-1.0, 1.7, -1.2); scene.add(candle);
-    // water drops
-    const drops = []; for (let i = 0; i < 10; i++) { const d = box(0.035, 0.06, 0.035, "#8ad0ff", 0, 0, 0, { cast: false, emissive: new THREE.Color("#3a7ab0") }); d.visible = false; drops.push(d); }
-    scene.add(new THREE.HemisphereLight("#fff2dc", "#6a5a4a", 0.7));
-    const key = new THREE.DirectionalLight("#fff1d6", 0.5); key.position.set(1, 4, 3); key.castShadow = true; scene.add(key);
+    // the baptismal font on the nave floor in front of the sanctuary steps: eight-sided stone basin + translucent shimmering water + ripple
+    const fx = -0.25, fz = -1.05;
+    const stone = new THREE.MeshLambertMaterial({ color: "#e8e0d0" });
+    const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 0.7, 8), stone); ped.position.set(fx, 0.35, fz); ped.castShadow = true; ped.receiveShadow = true; scene.add(ped);
+    const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.28, 0.25, 8), stone); bowl.position.set(fx, 0.8, fz); bowl.castShadow = true; bowl.receiveShadow = true; scene.add(bowl);
+    const rim = new THREE.Mesh(new THREE.RingGeometry(0.35, 0.42, 8), stone); rim.rotation.x = -Math.PI / 2; rim.rotation.z = Math.PI / 8; rim.position.set(fx, 0.927, fz); scene.add(rim);
+    const bed = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.01, 8), new THREE.MeshLambertMaterial({ color: "#2d608a" })); bed.position.set(fx, 0.912, fz); scene.add(bed);
+    const pool = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.02, 8), new THREE.MeshLambertMaterial({ color: "#58ace8", emissive: new THREE.Color("#204868"), transparent: true, opacity: 0.74, depthWrite: false }));
+    pool.position.set(fx, 0.926, fz); pool.renderOrder = 2; scene.add(pool);
+    const fontRip = new THREE.Mesh(new THREE.RingGeometry(0.12, 0.16, 16), new THREE.MeshBasicMaterial({ color: "#eefbff", transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
+    fontRip.rotation.x = -Math.PI / 2; fontRip.position.set(fx, 0.938, fz); fontRip.renderOrder = 3; scene.add(fontRip);
+    // the tall Easter candle beside the font
+    const cx = -1.15, cz = -1.25;
+    box(0.1, 1.3, 0.1, "#fbf6ea", cx, 0.85, cz); box(0.3, 0.2, 0.3, "#c9a640", cx, 0.1, cz);
+    const flame = box(0.05, 0.1, 0.05, "#ffb347", cx, 1.56, cz, { cast: false, emissive: new THREE.Color("#ff9a2a") });
+    const candle = new THREE.PointLight("#ffb060", 0.8, 4); candle.position.set(cx, 1.7, cz); scene.add(candle);
+    // curved pouring arc of water drops from the priest's lifted hand onto the child's head + splash droplets
+    const dropMat = new THREE.MeshLambertMaterial({ color: "#9ee2ff", emissive: new THREE.Color("#4ba4dc"), transparent: true, opacity: 0.82, depthWrite: false });
+    const drops = Array.from({ length: 12 }, () => {
+      const d = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.05, 0.032), dropMat); d.visible = false; d.renderOrder = 3; scene.add(d); return d;
+    });
+    const splash = Array.from({ length: 4 }, () => {
+      const s = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.026, 0.026), dropMat); s.visible = false; s.renderOrder = 3; scene.add(s); return s;
+    });
     let pour = 0;
     return {
+      ...base,
       marks: {
-        priest: { pos: [0.75, 0, -0.75], face: -1.4 },
-        kid: { pos: [-0.05, 0, 0.0], face: 2.9 },
-        mom: { pos: [-0.75, 0, 0.75], face: 2.6 },
-        dad: { pos: [0.4, 0, 0.9], face: 3.3 },
+        ...base.marks,
+        priest: { pos: [0.75, 0, -0.82], face: -0.95 },
+        kid: { pos: [0.12, 0, -0.22], face: 0.35 },
+        mom: { pos: [-1.28, 0, -0.56], face: 0.85 },
+        dad: { pos: [1.55, 0, -0.58], face: -0.85 },
       },
+      solids: [...base.solids, [fx, fz, 0.88, 0.88, 0.95], [cx, cz, 0.32, 0.32, 1.6]],
+      solidNames: [...base.solidNames, "the font", "the Easter candle"],
       shots: {
-        wide: { pos: [-0.3, 1.6, 3.6], look: [0, 0.9, -0.8] },
-        close: { pos: [-0.75, 1.55, -2.1], look: [-0.05, 0.85, 0.1] },
+        ...base.shots,
+        wide: { pos: [0.0, 1.98, 1.55], look: [0, 0.88, -1.35] },
+        close: { pos: [-0.08, 1.62, 0.62], look: [0.22, 0.82, -0.62] },
       },
-      parts: { "font.water": { fade: 3, set(v) { pour = v; } } },
+      parts: { ...(base.parts || {}), "font.water": { fade: 3, set(v) { pour = v; } } },
       tick(t, idle) {
+        base.tick(t, idle);
         flame.scale.y = 1 + Math.sin(idle * 11) * 0.15;
-        drops.forEach((d, i) => { const k = ((idle * 1.2 + i / drops.length) % 1); d.visible = pour > 0 && pour < 1; d.position.set(-0.05 + Math.sin(i * 3) * 0.04, 1.45 - k * 0.45, 0.02 + Math.cos(i * 5) * 0.04); });
+        pool.position.y = 0.926 + Math.sin(idle * 2.2) * 0.004;
+        const pouring = pour > 0 && pour < 1;
+        const fr = (idle * 1.1) % 1;
+        fontRip.visible = pouring || pour > 0;
+        fontRip.scale.setScalar(pouring ? 0.6 + fr * 1.4 : 0.8 + 0.12 * Math.sin(idle * 2.6));
+        fontRip.material.opacity = pouring ? 0.72 * (1 - fr) : 0.35 * pour;
+        drops.forEach((d, i) => {
+          const k = (idle * 1.35 + i / drops.length) % 1;
+          d.visible = pouring;
+          const x = 0.44 - k * 0.32 + Math.sin(i * 2.7) * 0.02;
+          const y = 0.96 - k * k * 0.14 + Math.sin(k * Math.PI) * 0.12;
+          const z = -0.58 + k * 0.36 + Math.cos(i * 4.1) * 0.02;
+          d.position.set(x, y, z);
+        });
+        splash.forEach((s, i) => {
+          const k = (idle * 1.8 + i * 0.25) % 1, a = i * Math.PI * 0.5 + 0.4;
+          s.visible = pouring;
+          s.position.set(0.12 + Math.cos(a) * k * 0.11, 0.97 + Math.sin(k * Math.PI) * 0.07, -0.22 + Math.sin(a) * k * 0.11);
+        });
       },
     };
   };
@@ -560,11 +645,21 @@
     box(ww, 0.05, 0.08, "#ffffff", wx, wy + wh / 2, -2.18);
     outside(THREE, scene, { x: wx, z: -2.28, day: 0 });
     box(0.07, 0.45, 0.04, "#7a4b28", -1.0, 2.0, -2.12); box(0.28, 0.07, 0.04, "#7a4b28", -1.0, 2.1, -2.12);
-    // the table (one of his voxels lower than before, his note), a cloth, bread, a bowl, cups, and a hanging lamp
+    // the table (one of his voxels lower than before, his note), a cloth, a braided voxel loaf, soup bowls, cups, and a hanging lamp
     box(1.6, 0.06, 0.9, "#8a5a32", 0, 0.47, -0.7); for (const [x, z] of [[-0.72, -1.08], [0.72, -1.08], [-0.72, -0.32], [0.72, -0.32]]) box(0.06, 0.45, 0.06, "#6e4526", x, 0.225, z);
     box(1.0, 0.01, 0.92, "#f4efe2", 0, 0.505, -0.7, { cast: false });
-    box(0.26, 0.1, 0.14, "#c8925a", 0, 0.56, -0.7); box(0.3, 0.06, 0.3, "#3a78c2", -0.45, 0.54, -0.75); box(0.22, 0.03, 0.22, "#e8574a", -0.45, 0.57, -0.75);
-    for (const x of [0.4, 0.55]) box(0.07, 0.1, 0.07, "#f2eadc", x, 0.56, -0.6);
+    const supper = new Vox();
+    // round braided loaf in the middle
+    supper.box(-3, 0, -3, 2, 1, 2, "#c98a3e"); supper.box(-2, 2, -2, 1, 2, 1, "#d99a4c"); supper.set(-1, 3, 0, "#e2b268"); supper.set(0, 3, -1, "#e2b268");
+    // two wooden soup bowls with warm stew
+    for (const [bx, bz, soup] of [[-12, -2, "#d86b3a"], [9, 2, "#c88636"]]) {
+      supper.box(bx - 2, 0, bz - 2, bx + 2, 0, bz + 2, "#8a5a32");
+      for (const sx of [bx - 2, bx + 2]) supper.box(sx, 1, bz - 2, sx, 1, bz + 2, "#9a6a3f");
+      for (const sz of [bz - 2, bz + 2]) supper.box(bx - 2, 1, sz, bx + 2, 1, sz, "#9a6a3f");
+      supper.box(bx - 1, 1, bz - 1, bx + 1, 1, bz + 1, soup);
+    }
+    const supperM = supper.mesh(THREE, 0.032); supperM.position.set(0.02, 0.51, -0.7); scene.add(supperM);
+    for (const x of [0.38, 0.54]) box(0.07, 0.1, 0.07, "#f2eadc", x, 0.56, -0.52);
     box(0.02, 0.9, 0.02, "#333", 0, 2.55, -0.7); const shade = box(0.4, 0.18, 0.4, "#ffe0a0", 0, 2.05, -0.7, { emissive: new THREE.Color("#c08a30") });
     const lamp = new THREE.PointLight("#ffc87a", 1.3, 6, 1.4); lamp.position.set(0, 1.9, -0.7); scene.add(lamp);
     scene.add(new THREE.HemisphereLight("#ffe8c8", "#3a2a2a", 0.55));

@@ -4,7 +4,7 @@
 # his bearded man, waiting for his OK.
 title: What Is the Trinity?
 slug: what-is-the-trinity
-status: draft
+status: reviewed
 course: believe-3d
 number: 2
 excerpt: >-
@@ -17,8 +17,8 @@ music:
   song: holy-god
   volume: 0.08
 thumb:
-  bg: ["#1d3f88", "#3d63c4", "#6e59c9"]
-  cam: [0.10, 0.20, 1.0]
+  bg: ["#2a1868", "#5632a8", "#8b52cf"]
+  cam: [0.34, 0.24, 1.0]
   hero:
     - { kit: trinity, place: [father, son, spirit] }
 
