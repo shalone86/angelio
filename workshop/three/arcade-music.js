@@ -1,21 +1,31 @@
-// Pop / Jazz / Hip-Hop Studio Band engine with 5 silky Melody Lead Timbres (Dec 17, 2026):
-// Rhythm section: FreePats MuldjordKit (dry studio kick/snare/hats/toms) + Yamaha Electric Bass / Upright Pizz
-//   + Soft Knight Upright / Soft E-Piano chords + Breakdown + Solos.
-// Switchable Lead Melodies:
-//   "epiano"       - Warm E-Piano (FreePats FM-Piano1 v60 + gentle Rhodes tremolo)
-//   "upright"      - Silky Upright (VCSL Knight Upright vl1, warm 2800Hz LP + soft E-Piano chords)
-//   "analogSynth"  - Warm Analog Synth (dual detuned 10-harmonic Juno wave + 2200->880Hz filter env)
-//   "softChiptune" - Silky Chiptune (rounded 5-harmonic flute-pulse + sine weight, 1750->980Hz LP)
-//   "fluteKeys"    - Jazz Flute + Keys (VSCO-2-CE breathy flute in G4–G5 + warm E-Piano chords)
+// Pop / Jazz / Hip-Hop Studio Band with 5 Silky Chiptune Lead Variations & Stereo Hall/Ping-Pong FX (Dec 17, 2026):
+// Rhythm section: FreePats MuldjordKit (dry studio kick/snare/hats/toms) + Yamaha Electric Bass / Contrabass Pizz
+//   + Soft E-Piano/Upright chords + Breakdown + Solos.
+// Switchable Chiptune Leads:
+//   "chipFlute"   - Cozy Flute-Chip (5-harmonic rounded flute-pulse + sine weight, 1750->980Hz LP)
+//   "chipGameBoy" - Warm Game Boy 25% (bandlimited 25% duty pulse, 2100->1050Hz LP + vibrato)
+//   "chipBell"    - Crystal Chip-Bell (2-op FM 3:1 bell-chip + 2600Hz LP, magical Celeste vibe)
+//   "chipPluck"   - Bouncy Chip-Pluck (12.5% bandlimited pulse + sine body, snappy 2400->760Hz LP)
+//   "chipChorus"  - Dreamy Stereo Chip (dual -7/+7c detuned hollow 50% waves panned L/R, 1950->950Hz LP)
+// Space FX Presets:
+//   "lush" - Lush 2.0s Hall Reverb + Stereo Ping-Pong Delay (1/8 L, dotted-1/8 R)
+//   "cozy" - Cozy Room + Gentle Echo
+//   "dry"  - Dry / Tight Studio
 (function (root) {
   "use strict";
 
   const STYLES = {
-    epiano:       { label: "Warm E-Piano",       short: "Warm E-Piano",   blur: "Soft Rhodes E-Piano + MuldjordKit + Electric Bass" },
-    upright:      { label: "Silky Upright",      short: "Silky Upright",  blur: "Knight Upright Piano + MuldjordKit + Electric Bass" },
-    analogSynth:  { label: "Warm Analog Synth",  short: "Analog Synth",   blur: "Detuned Warm Analog Lead + MuldjordKit + Electric Bass" },
-    softChiptune: { label: "Silky Chiptune",     short: "Silky Chiptune", blur: "Warm Rounded Chiptune Lead + MuldjordKit + Electric Bass" },
-    fluteKeys:    { label: "Jazz Flute + Keys",  short: "Flute + Keys",   blur: "Breathy Jazz Flute + E-Piano + MuldjordKit + Bass" },
+    chipFlute:   { label: "Cozy Flute-Chip",    short: "Flute-Chip",    blur: "5-harmonic rounded flute-chip + sine body" },
+    chipGameBoy: { label: "Warm Game Boy 25%",  short: "Game Boy 25%",  blur: "Bandlimited 25% pulse + warm filter & vibrato" },
+    chipBell:    { label: "Crystal Chip-Bell",  short: "Chip-Bell",     blur: "Soft 2-op FM bell-chip + warm glow" },
+    chipPluck:   { label: "Bouncy Chip-Pluck",  short: "Chip-Pluck",    blur: "Snappy 12.5% pulse pluck + sine sustain" },
+    chipChorus:  { label: "Dreamy Stereo Chip", short: "Stereo Chip",   blur: "Dual detuned hollow-square chorus panned L/R" },
+  };
+
+  const SPACES = {
+    lush: { label: "Lush Reverb + Delay", verbIn: 0.42, leadRv: 0.52, soloRv: 0.54, sparkRv: 0.62, keysRv: 0.34, kitRv: 0.16, fb: 0.34, echoOut: 0.26, leadEc: 0.44, soloEc: 0.46, sparkEc: 0.48 },
+    cozy: { label: "Cozy Room",           verbIn: 0.26, leadRv: 0.34, soloRv: 0.36, sparkRv: 0.42, keysRv: 0.26, kitRv: 0.14, fb: 0.20, echoOut: 0.14, leadEc: 0.26, soloEc: 0.26, sparkEc: 0.24 },
+    dry:  { label: "Dry / Tight",         verbIn: 0.08, leadRv: 0.10, soloRv: 0.10, sparkRv: 0.14, keysRv: 0.08, kitRv: 0.06, fb: 0.00, echoOut: 0.00, leadEc: 0.00, soloEc: 0.00, sparkEc: 0.00 },
   };
 
   const SECTIONS = {
@@ -128,16 +138,18 @@
     return p;
   }
 
-  function getLeadWaves(ctx) {
+  function getChipWaves(ctx) {
     if (wavesByCtx.has(ctx)) return wavesByCtx.get(ctx);
-    // Warm Analog Synth: 10 rolled-off harmonics (1/n^1.35) — silky Juno/Moog warmth, zero aliasing
-    const aRe = new Float32Array(11), aIm = new Float32Array(11);
-    for (let n = 1; n <= 10; n++) aIm[n] = 1 / (n ** 1.35);
-    const analogWave = ctx.createPeriodicWave(aRe, aIm, { disableNormalization: false });
-    // Silky Chiptune: rounded 5-harmonic flute-pulse
-    const cRe = new Float32Array(6), cIm = new Float32Array([0, 1.0, 0.18, 0.28, 0.06, 0.08]);
-    const chipWave = ctx.createPeriodicWave(cRe, cIm, { disableNormalization: false });
-    const w = { analogWave, chipWave };
+    const makeDuty = (duty, maxH = 10, roll = 1.15) => {
+      const re = new Float32Array(maxH + 1), im = new Float32Array(maxH + 1);
+      for (let n = 1; n <= maxH; n++) im[n] = ((2 / (n * Math.PI)) * Math.sin(n * Math.PI * duty)) / (n ** (roll - 1));
+      return ctx.createPeriodicWave(re, im, { disableNormalization: false });
+    };
+    const flute = ctx.createPeriodicWave(new Float32Array(6), new Float32Array([0, 1.0, 0.18, 0.28, 0.06, 0.08]), { disableNormalization: false });
+    const pulse25 = makeDuty(0.25, 10, 1.18);
+    const pulse12 = makeDuty(0.125, 10, 1.15);
+    const hollow50 = makeDuty(0.5, 8, 1.25);
+    const w = { flute, pulse25, pulse12, hollow50 };
     wavesByCtx.set(ctx, w);
     return w;
   }
@@ -184,7 +196,8 @@
   function schedule(ctx, out, id, when = ctx.currentTime, opts = {}) {
     const song = SONGS[id] || SONGS[Object.keys(SONGS)[0]];
     const spb = 60 / song.bpm, loops = opts.loops ?? 1, beat = opts.beat !== false, len = loopLength(id);
-    const total = loops * len, style = STYLES[opts.style] ? opts.style : "epiano";
+    const total = loops * len, style = STYLES[opts.style] ? opts.style : "chipFlute";
+    const spCfg = SPACES[opts.space] ? SPACES[opts.space] : SPACES.lush;
     const swAmt = song.swing ?? 0;
     const swing = (b) => (swAmt && Math.abs((b % 0.5) - 0.25) < 1e-6 ? b + swAmt : b);
     const [r0, r1] = opts.range ?? [-Infinity, Infinity], inR = (b) => b >= r0 && b < r1;
@@ -195,43 +208,65 @@
       pack = packByCtx.get(ctx) || cloneToCtx(ctx, rawPack);
       packByCtx.set(ctx, pack);
     }
-    const waves = getLeadWaves(ctx);
+    const waves = getChipWaves(ctx);
 
-    // Master studio bus: warm 6200Hz studio ceiling, silky room verb, warm 2400Hz damped 1/8 echo
+    // Master rack: warm studio ceiling + true 2.0s stereo hall verb + stereo ping-pong 1/8 <-> dotted-1/8 delay
     const master = ctx.createGain(); master.gain.value = opts.volume ?? 0.58;
     const comp = ctx.createDynamicsCompressor();
     comp.threshold.value = -14; comp.knee.value = 6; comp.ratio.value = 3.4; comp.attack.value = 0.005; comp.release.value = 0.15;
-    const toneCap = ctx.createBiquadFilter(); toneCap.type = "lowpass";
-    toneCap.frequency.value = style === "softChiptune" ? 5600 : style === "analogSynth" ? 5800 : 6400;
-    toneCap.Q.value = 0.22;
+    const toneCap = ctx.createBiquadFilter(); toneCap.type = "lowpass"; toneCap.frequency.value = 6000; toneCap.Q.value = 0.22;
     toneCap.connect(comp); comp.connect(master); master.connect(out);
 
     const dry = ctx.createGain(); dry.connect(toneCap);
-    const ir = ctx.createBuffer(2, Math.floor(ctx.sampleRate * 1.25), ctx.sampleRate), IR = rnd(73);
+
+    // Uncorrelated 2.0s Stereo Hall Reverb IR
+    const irLen = Math.floor(ctx.sampleRate * 2.0), ir = ctx.createBuffer(2, irLen, ctx.sampleRate);
     for (let c = 0; c < 2; c++) {
-      const d = ir.getChannelData(c); let lp = 0;
-      for (let i = 0; i < d.length; i++) { lp += 0.24 * ((IR() * 2 - 1) - lp); d[i] = lp * Math.exp(-i / (ctx.sampleRate * 0.3)) * 1.55; }
+      const IR = rnd(89 + c * 97), d = ir.getChannelData(c); let lp = 0;
+      for (let i = 0; i < irLen; i++) {
+        lp += 0.20 * ((IR() * 2 - 1) - lp);
+        d[i] = lp * Math.exp(-i / (ctx.sampleRate * 0.48)) * 1.45;
+      }
     }
     const verb = ctx.createConvolver(), verbIn = ctx.createGain();
-    verb.buffer = ir; verbIn.gain.value = 0.28;
+    verb.buffer = ir; verbIn.gain.value = spCfg.verbIn;
     verbIn.connect(verb); verb.connect(toneCap);
 
-    const echo = ctx.createDelay(1), fb = ctx.createGain(), echoLp = ctx.createBiquadFilter(), echoIn = ctx.createGain(), echoOut = ctx.createGain();
-    echo.delayTime.value = spb / 2; fb.gain.value = 0.2; echoLp.type = "lowpass"; echoLp.frequency.value = 2400; echoIn.gain.value = 1; echoOut.gain.value = 0.14;
-    echoIn.connect(echo); echo.connect(echoLp); echoLp.connect(fb); fb.connect(echo); echoLp.connect(echoOut); echoOut.connect(dry); echoOut.connect(verbIn);
+    // Stereo Ping-Pong Delay (1/8 note Left -> dotted 1/8 Right cross-fed through warm 2500 Hz LP)
+    const echoIn = ctx.createGain(), echoOut = ctx.createGain();
+    echoOut.gain.value = spCfg.echoOut;
+    if (spCfg.echoOut > 0) {
+      const dL = ctx.createDelay(2), dR = ctx.createDelay(2);
+      dL.delayTime.value = spb * 0.5;
+      dR.delayTime.value = spb * 0.75;
+      const lpL = ctx.createBiquadFilter(), lpR = ctx.createBiquadFilter();
+      lpL.type = lpR.type = "lowpass"; lpL.frequency.value = lpR.frequency.value = 2500;
+      const fbL = ctx.createGain(), fbR = ctx.createGain();
+      fbL.gain.value = fbR.gain.value = spCfg.fb;
+      const merger = ctx.createChannelMerger(2);
 
-    const bus = (rv = 0.28, ec = 0) => {
+      echoIn.connect(dL);
+      dL.connect(lpL); lpL.connect(fbL); fbL.connect(dR);
+      dR.connect(lpR); lpR.connect(fbR); fbR.connect(dL);
+      lpL.connect(merger, 0, 0);
+      lpR.connect(merger, 0, 1);
+      merger.connect(echoOut);
+      echoOut.connect(dry);
+      echoOut.connect(verbIn);
+    }
+
+    const bus = (rv, ec = 0) => {
       const g = ctx.createGain(); g.connect(dry);
-      if (rv) { const vg = ctx.createGain(); vg.gain.value = rv; g.connect(vg); vg.connect(verbIn); }
-      if (ec) { const eg = ctx.createGain(); eg.gain.value = ec; g.connect(eg); eg.connect(echoIn); }
+      if (rv > 0) { const vg = ctx.createGain(); vg.gain.value = rv; g.connect(vg); vg.connect(verbIn); }
+      if (ec > 0 && spCfg.echoOut > 0) { const eg = ctx.createGain(); eg.gain.value = ec; g.connect(eg); eg.connect(echoIn); }
       return g;
     };
-    const leadBus = bus(0.36, 0.26);
-    const soloBus = bus(0.38, 0.26);
-    const sparkBus = bus(0.42, 0.22);
-    const keysBus = bus(0.28, 0.08);
-    const bassBus = bus(0.04, 0);
-    const kitBus = bus(0.16, 0);
+    const leadBus  = bus(spCfg.leadRv, spCfg.leadEc);
+    const soloBus  = bus(spCfg.soloRv, spCfg.soloEc);
+    const sparkBus = bus(spCfg.sparkRv, spCfg.sparkEc);
+    const keysBus  = bus(spCfg.keysRv, 0);
+    const bassBus  = bus(0.04, 0);
+    const kitBus   = bus(spCfg.kitRv, 0);
 
     const playZone = (bankName, m, ts, dur, vel, dest, lpHz, rel = 0.16, gainScale = 1.0, att = 0.01, tremolo = false) => {
       const list = pack?.zones?.[bankName];
@@ -248,12 +283,9 @@
       g.gain.setTargetAtTime(0.0001, ts + Math.max(0.05, dur), rel);
       let outNode = g;
       if (tremolo && dur >= 0.28) {
-        // Gentle ±12% 4.2 Hz classic Rhodes amplitude tremolo
         const tg = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
-        tg.gain.value = 0.92;
-        lfo.frequency.value = 4.2; lg.gain.value = 0.11;
-        lfo.connect(lg); lg.connect(tg.gain);
-        lfo.start(ts); lfo.stop(ts + dur + rel * 5 + 0.14);
+        tg.gain.value = 0.92; lfo.frequency.value = 4.2; lg.gain.value = 0.11;
+        lfo.connect(lg); lg.connect(tg.gain); lfo.start(ts); lfo.stop(ts + dur + rel * 5 + 0.14);
         g.connect(tg); outNode = tg;
       }
       src.connect(lp); lp.connect(g); outNode.connect(dest);
@@ -261,71 +293,116 @@
       src.stop(ts + dur + rel * 5 + 0.14);
     };
 
-    const playSynthLead = (kind, m, ts, dur, vel, dest, gainScale = 1.0) => {
+    const addVib = (osc, freq, ts, dur, depth = 0.004) => {
+      if (dur < 0.34) return;
+      const lfo = ctx.createOscillator(), lg = ctx.createGain();
+      lfo.frequency.value = 5.4;
+      lg.gain.setValueAtTime(0, ts);
+      lg.gain.linearRampToValueAtTime(freq * depth, ts + 0.16);
+      lfo.connect(lg); lg.connect(osc.frequency);
+      lfo.start(ts); lfo.stop(ts + dur + 0.45);
+    };
+
+    const playChip = (leadStyle, m, ts, dur, vel, dest) => {
       const freq = 440 * 2 ** ((m - 69) / 12);
+      const amp = Math.min(1.0, Math.max(0.04, vel));
       const lp = ctx.createBiquadFilter(), g = ctx.createGain();
       lp.type = "lowpass";
-      const amp = Math.min(1.0, Math.max(0.04, vel)) * gainScale;
-      if (kind === "analogSynth") {
-        // Dual gently detuned (-5/+5c) 10-harmonic Juno analog voices + silky resonant LP envelope
-        lp.Q.value = 1.3;
-        lp.frequency.setValueAtTime(2200, ts);
-        lp.frequency.exponentialRampToValueAtTime(880, ts + Math.min(0.28, dur + 0.05));
+
+      if (leadStyle === "chipBell") {
+        // Pure 2-op FM Bell-Chip (3:1 harmonic ratio, gentle decaying mod index)
+        lp.frequency.value = 2600;
         g.gain.setValueAtTime(0, ts);
-        g.gain.linearRampToValueAtTime(amp * 0.22, ts + 0.016);
-        g.gain.setTargetAtTime(0.0001, ts + Math.max(0.06, dur), 0.1);
-        for (const cents of [-5, 5]) {
+        g.gain.linearRampToValueAtTime(amp * 0.24, ts + 0.008);
+        g.gain.setTargetAtTime(0.0001, ts + Math.max(0.06, dur), 0.14);
+        const car = ctx.createOscillator(), mod = ctx.createOscillator(), mg = ctx.createGain();
+        car.frequency.setValueAtTime(freq, ts);
+        mod.frequency.setValueAtTime(freq * 3, ts);
+        mg.gain.setValueAtTime(freq * 1.15, ts);
+        mg.gain.exponentialRampToValueAtTime(0.5, ts + 0.22);
+        mod.connect(mg); mg.connect(car.frequency);
+        car.connect(lp); lp.connect(g); g.connect(dest);
+        car.start(ts); car.stop(ts + dur + 0.55);
+        mod.start(ts); mod.stop(ts + dur + 0.55);
+        return;
+      }
+
+      if (leadStyle === "chipChorus") {
+        // Dual detuned (-7/+7c) hollow 50% square panned L/R for wide indie-game space
+        lp.Q.value = 0.8;
+        lp.frequency.setValueAtTime(1950, ts);
+        lp.frequency.exponentialRampToValueAtTime(950, ts + Math.min(0.28, dur + 0.05));
+        g.gain.setValueAtTime(0, ts);
+        g.gain.linearRampToValueAtTime(amp * 0.17, ts + 0.018);
+        g.gain.setTargetAtTime(0.0001, ts + Math.max(0.06, dur), 0.11);
+        for (const [cents, pan] of [[-7, -0.38], [7, 0.38]]) {
           const osc = ctx.createOscillator();
-          osc.setPeriodicWave(waves.analogWave);
+          osc.setPeriodicWave(waves.hollow50);
           osc.frequency.setValueAtTime(freq, ts);
           osc.detune.setValueAtTime(cents, ts);
-          if (dur >= 0.34) {
-            const lfo = ctx.createOscillator(), lg = ctx.createGain();
-            lfo.frequency.value = 5.2; lg.gain.setValueAtTime(0, ts); lg.gain.linearRampToValueAtTime(freq * 0.004, ts + 0.18);
-            lfo.connect(lg); lg.connect(osc.frequency); lfo.start(ts); lfo.stop(ts + dur + 0.45);
-          }
-          osc.connect(lp); osc.start(ts); osc.stop(ts + dur + 0.45);
+          addVib(osc, freq, ts, dur, 0.0042);
+          const p = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+          if (p) { p.pan.value = pan; osc.connect(p); p.connect(lp); } else osc.connect(lp);
+          osc.start(ts); osc.stop(ts + dur + 0.45);
         }
         lp.connect(g); g.connect(dest);
         return;
       }
-      // Silky Cozy Chiptune: rounded 5-harmonic flute-pulse + pure sine warmth layer
+
+      if (leadStyle === "chipPluck") {
+        // Bouncy 12.5% bandlimited pluck + warm sine body
+        lp.Q.value = 1.35;
+        lp.frequency.setValueAtTime(2400, ts);
+        lp.frequency.exponentialRampToValueAtTime(760, ts + Math.min(0.20, dur + 0.03));
+        g.gain.setValueAtTime(0, ts);
+        g.gain.linearRampToValueAtTime(amp * 0.22, ts + 0.01);
+        g.gain.setTargetAtTime(0.0001, ts + Math.max(0.05, dur * 0.85), 0.085);
+        const osc = ctx.createOscillator();
+        osc.setPeriodicWave(waves.pulse12);
+        osc.frequency.setValueAtTime(freq, ts);
+        const sub = ctx.createOscillator(), subG = ctx.createGain();
+        sub.type = "sine"; sub.frequency.setValueAtTime(freq, ts); subG.gain.value = 0.32;
+        osc.connect(lp); sub.connect(subG); subG.connect(lp);
+        lp.connect(g); g.connect(dest);
+        osc.start(ts); osc.stop(ts + dur + 0.4);
+        sub.start(ts); sub.stop(ts + dur + 0.4);
+        return;
+      }
+
+      if (leadStyle === "chipGameBoy") {
+        // Warm Game Boy 25% bandlimited pulse
+        lp.Q.value = 1.05;
+        lp.frequency.setValueAtTime(2100, ts);
+        lp.frequency.exponentialRampToValueAtTime(1050, ts + Math.min(0.26, dur + 0.04));
+        g.gain.setValueAtTime(0, ts);
+        g.gain.linearRampToValueAtTime(amp * 0.20, ts + 0.012);
+        g.gain.setTargetAtTime(0.0001, ts + Math.max(0.06, dur), 0.095);
+        const osc = ctx.createOscillator();
+        osc.setPeriodicWave(waves.pulse25);
+        osc.frequency.setValueAtTime(freq, ts);
+        addVib(osc, freq, ts, dur, 0.0042);
+        osc.connect(lp); lp.connect(g); g.connect(dest);
+        osc.start(ts); osc.stop(ts + dur + 0.42);
+        return;
+      }
+
+      // Default: Cozy Flute-Chip (5-harmonic flute pulse + sine weight)
       lp.Q.value = 0.7;
       lp.frequency.setValueAtTime(1750, ts);
       lp.frequency.exponentialRampToValueAtTime(980, ts + Math.min(0.24, dur + 0.04));
       g.gain.setValueAtTime(0, ts);
-      g.gain.linearRampToValueAtTime(amp * 0.24, ts + 0.014);
-      g.gain.setTargetAtTime(0.0001, ts + Math.max(0.06, dur), 0.09);
-
+      g.gain.linearRampToValueAtTime(amp * 0.22, ts + 0.014);
+      g.gain.setTargetAtTime(0.0001, ts + Math.max(0.06, dur), 0.095);
       const pulse = ctx.createOscillator();
-      pulse.setPeriodicWave(waves.chipWave);
+      pulse.setPeriodicWave(waves.flute);
       pulse.frequency.setValueAtTime(freq, ts);
-      if (dur >= 0.34) {
-        const lfo = ctx.createOscillator(), lg = ctx.createGain();
-        lfo.frequency.value = 5.4; lg.gain.setValueAtTime(0, ts); lg.gain.linearRampToValueAtTime(freq * 0.004, ts + 0.16);
-        lfo.connect(lg); lg.connect(pulse.frequency); lfo.start(ts); lfo.stop(ts + dur + 0.4);
-      }
+      addVib(pulse, freq, ts, dur, 0.004);
       const sub = ctx.createOscillator(), subG = ctx.createGain();
       sub.type = "sine"; sub.frequency.setValueAtTime(freq, ts); subG.gain.value = 0.26;
       pulse.connect(lp); sub.connect(subG); subG.connect(lp);
       lp.connect(g); g.connect(dest);
-      pulse.start(ts); pulse.stop(ts + dur + 0.4);
-      sub.start(ts); sub.stop(ts + dur + 0.4);
-    };
-
-    const playLeadVoice = (leadStyle, m, ts, dur, vel, dest) => {
-      if (leadStyle === "epiano") {
-        playZone("epiano", m, ts, dur, vel * 0.72, dest, 2500, 0.18, 0.54, 0.01, true);
-      } else if (leadStyle === "upright") {
-        playZone("piano", m, ts, dur, vel * 0.66, dest, 2800, 0.18, 0.68, 0.01);
-      } else if (leadStyle === "analogSynth") {
-        playSynthLead("analogSynth", m, ts, dur, vel * 0.78, dest, 0.54);
-      } else if (leadStyle === "softChiptune") {
-        playSynthLead("softChiptune", m, ts, dur, vel * 0.78, dest, 0.56);
-      } else {
-        const note = Math.max(67, Math.min(79, m));
-        playZone("flute", note, ts, dur, vel * 0.74, dest, 3400, 0.16, 0.58, 0.022);
-      }
+      pulse.start(ts); pulse.stop(ts + dur + 0.42);
+      sub.start(ts); sub.stop(ts + dur + 0.42);
     };
 
     const hitDrum = (kind, t, vol = 0.6) => {
@@ -372,12 +449,12 @@
       const chords = [];
       bars.forEach((bar, bi) => { let b = 0; for (const [name, d] of parse(bar.c)) { chords.push({ ...chordOf(name), at: bi * song.beats + b, d }); b += d; } });
 
-      // 1. Tucked-in Silky Main Melody, Breakdown Sparkles & Band Lead Solos
+      // 1. Silky Chiptune Leads, Breakdown Sparkles & Band Lead Solos
       if (sec === "melody") {
         for (const n of improvise(song, take)) {
           const ts = Math.max(0.005, t0 + swing(n.at) * spb);
           if (!inR(n.at) || ts < 0 || (!opts.range && ts < when)) continue;
-          playLeadVoice(style, n.m, ts, n.d * spb, n.vel, leadBus);
+          playChip(style, n.m, ts, n.d * spb, n.vel * 0.78, leadBus);
         }
       } else if (sec === "breakdown") {
         chords.forEach((ch, ci) => {
@@ -387,7 +464,7 @@
             if (off < ch.d && inR(ch.at + off)) {
               const ts = Math.max(0.005, t0 + (ch.at + off) * spb);
               const note = v[(ci + idx) % v.length];
-              playLeadVoice(style, note, ts, 0.55 * spb, 0.5, sparkBus);
+              playChip(style, note, ts, 0.52 * spb, 0.44, sparkBus);
             }
           });
         });
@@ -418,18 +495,18 @@
               ? [[0, fifth, 0.48], [0.75, oct, 0.48], [1.5, sev, 0.65], [2.5, fifth, 0.48], [3, third, 0.75]]
               : [[0, oct, 0.48], [0.5, fifth, 0.48], [1, third, 0.48], [1.5, root, 0.48], [2, third, 0.48], [2.5, fifth, 0.95]];
           }
-          const tradePartner = Math.floor(bar / 2) % 2 === 1;
-          const soloTimbre = tradePartner ? (style === "epiano" ? "fluteKeys" : "epiano") : style;
+          const tradeEpiano = Math.floor(bar / 2) % 2 === 1;
           for (const [o, m, d] of seq) if (o < ch.d - 0.1 && inR(ch.at + o)) {
             const ts = Math.max(0.005, t0 + swing(ch.at + o) * spb);
             const dur = Math.min(d, ch.d - o - 0.05) * spb;
             const note = Math.max(60, Math.min(76, m));
-            playLeadVoice(soloTimbre, note, ts, dur, 0.86, soloBus);
+            if (tradeEpiano) playZone("epiano", note, ts, dur, 0.68, soloBus, 2400, 0.18, 0.56, 0.01, true);
+            else playChip(style, note, ts, dur, 0.74, soloBus);
           }
         });
       }
 
-      // 2. Warm Band Chords & Bass (Upright or Soft E-Piano chords; Fingered E-Bass or Upright Bass)
+      // 2. Soft E-Piano Chords & Studio Bass (Fingered E-Bass or Upright Contrabass Pizz)
       const BR = rnd(317 + take * 991 + (seedBase % 99991));
       const bassMotifs = [];
       for (let ci = 0, prevB = -1; ci < chords.length; ci++) { prevB = pickNoRepeat(5, prevB, BR); bassMotifs.push(prevB); }
@@ -445,12 +522,11 @@
         else hits = waltz ? [0, ch.d >= 2 ? 1.5 : null, ch.d >= 3 ? 2.5 : null] : [0, ch.d >= 2 ? 0.75 : null, ch.d >= 2 ? 1.5 : null, ch.d >= 4 ? 2.5 : null, ch.d >= 4 ? 3.25 : null];
 
         const kVel = sec === "breakdown" ? 0.34 : (sec === "drums" || sec === "perc" || sec === "bass") ? 0.28 : 0.36;
-        const chordBank = style === "epiano" ? "piano" : "epiano";
-        const chordLp = chordBank === "piano" ? 2100 : (sec === "breakdown" ? 1750 : 1950);
+        const chordLp = sec === "breakdown" ? 1750 : 1950;
         for (const h of hits) if (h != null && h < ch.d && inR(ch.at + h)) {
           const ts = Math.max(0.005, t0 + swing(ch.at + h) * spb);
           const dur = (sec === "breakdown" ? Math.min(2.0, ch.d - h) : (h === 0 ? 0.55 : 0.32)) * spb;
-          for (const m of voicing) playZone(chordBank, m, ts, dur, kVel, keysBus, chordLp, 0.22, chordBank === "piano" ? 0.54 : 0.48, 0.01);
+          for (const m of voicing) playZone("epiano", m, ts, dur, kVel, keysBus, chordLp, 0.22, 0.48, 0.01);
         }
 
         const nb = bassRoot(nx.root), third = ch.kind === "m" ? 3 : 4;
@@ -634,19 +710,19 @@
   }
 
   const made = {};
-  function render(id, { take = 0, sampleRate = 48000, beat = true, style = "epiano", section = "auto", seed = 0 } = {}) {
-    const k = [id, take, sampleRate, beat, style, section, seed].join("|");
+  function render(id, { take = 0, sampleRate = 48000, beat = true, style = "chipFlute", space = "lush", section = "auto", seed = 0 } = {}) {
+    const k = [id, take, sampleRate, beat, style, space, section, seed].join("|");
     return (made[k] ??= (async () => {
       const pack = await preparePack(sampleRate);
       const song = SONGS[id], spb = 60 / song.bpm, beats = barsOf(song).length * song.beats, len = beats * spb;
-      const N = Math.ceil(len * sampleRate), out = [new Float32Array(N), new Float32Array(N)], PRE = 0.5, TAIL = 1.8;
+      const N = Math.ceil(len * sampleRate), out = [new Float32Array(N), new Float32Array(N)], PRE = 0.5, TAIL = 2.4;
       const Off = root.OfflineAudioContext || root.webkitOfflineAudioContext;
       const starts = [];
       for (let b = 0; b < beats; b += song.beats) starts.push(b);
       for (let i = 0; i < starts.length; i += 4) {
         const chunk = await Promise.all(starts.slice(i, i + 4).map(async (b) => {
           const c = new Off(2, Math.ceil((song.beats * spb + PRE + TAIL) * sampleRate), sampleRate);
-          schedule(c, c.destination, id, PRE - b * spb, { take, beat, style, section, seed, pack, range: [b, b + song.beats] });
+          schedule(c, c.destination, id, PRE - b * spb, { take, beat, style, space, section, seed, pack, range: [b, b + song.beats] });
           return { b, buf: await c.startRendering() };
         }));
         for (const { b, buf } of chunk) {
@@ -661,5 +737,5 @@
     })());
   }
 
-  root.ArcadeMusic = { STYLES, SECTIONS, SONGS, preparePack, sectionFor, improvise, loopLength, schedule, render };
+  root.ArcadeMusic = { STYLES, SPACES, SECTIONS, SONGS, preparePack, sectionFor, improvise, loopLength, schedule, render };
 })(typeof window !== "undefined" ? window : globalThis);
