@@ -105,15 +105,17 @@ export function startGameMusic({ sounds = () => true, volume = 0.135, button = t
   document.addEventListener("visibilitychange", () => { if (!ctx || !out) return; if (document.hidden) ctx.suspend(); else ctx.resume(); });
 
   // the 🎵 button, next to ⚙️ in the top bar: opens a small menu (song name, Next song, Music off/on)
-  let btn = null, menu = null;
+  const btns = new Set(); let btn = null, menu = null; // btn = the one whose menu is open
   const BIG = "display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 14px;border:0;border-radius:14px;font:inherit;font-size:18px;cursor:pointer;text-align:left";
   function paint() {
-    if (!btn) return;
     const on = musicOn() && sounds();
-    btn.textContent = on ? "🎵" : "🔇";
-    btn.setAttribute("aria-expanded", String(!!menu));
-    btn.setAttribute("aria-label", on ? "Music is on. Tap for music choices." : "Music is off. Tap for music choices.");
-    btn.title = "Music";
+    for (const x of btns) {
+      if (!x.isConnected) { btns.delete(x); continue; }
+      const t = on ? "🎵" : "🔇"; if (x.textContent !== t) x.textContent = t; // only on a change: the in-game watcher sees text changes
+      x.setAttribute("aria-expanded", String(!!menu && x === btn));
+      x.setAttribute("aria-label", on ? "Music is on. Tap for music choices." : "Music is off. Tap for music choices.");
+      x.title = "Music";
+    }
     if (menu) fill();
   }
   function fill() {
@@ -131,27 +133,43 @@ export function startGameMusic({ sounds = () => true, volume = 0.135, button = t
     }
   }
   function close() { if (!menu) return; menu.remove(); menu = null; removeEventListener("pointerdown", outside, true); paint(); }
-  function outside(e) { if (menu && !menu.contains(e.target) && e.target !== btn) close(); }
+  function outside(e) { if (menu && !menu.contains(e.target) && !btns.has(e.target)) close(); }
   function open() {
     menu = document.createElement("div");
     menu.setAttribute("role", "menu");
-    const r = btn.getBoundingClientRect();
+    const r = btn.getBoundingClientRect(), up = r.top > innerHeight / 2;
     menu.style.cssText = "position:fixed;z-index:9999;width:230px;padding:10px;border-radius:18px;background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.25);" +
-      "top:" + Math.round(r.bottom + 6) + "px;right:" + Math.max(8, Math.round(innerWidth - r.right)) + "px";
+      (up ? "bottom:" + Math.round(innerHeight - r.top + 6) : "top:" + Math.round(r.bottom + 6)) + "px;" +
+      (r.left + r.width / 2 < innerWidth / 2 ? "left:" + Math.max(8, Math.round(r.left)) : "right:" + Math.max(8, Math.round(innerWidth - r.right))) + "px";
     document.body.append(menu);
     addEventListener("pointerdown", outside, true);
     paint();
   }
-  const nav = button && document.querySelector(".topbar .nav");
-  if (nav) {
-    btn = document.createElement("button");
-    btn.type = "button"; btn.className = "music-toggle";
-    btn.setAttribute("aria-haspopup", "menu");
-    btn.style.cssText = "font-size:20px;line-height:1;min-width:44px;min-height:44px;border:0;background:none;cursor:pointer;padding:0 4px";
-    btn.addEventListener("click", (e) => { e.stopPropagation(); if (menu) close(); else open(); });
+  function makeBtn(cls, css) {
+    const x = document.createElement("button");
+    x.type = "button"; x.className = cls;
+    x.setAttribute("aria-haspopup", "menu");
+    if (css) x.style.cssText = css;
+    x.addEventListener("click", (e) => { e.stopPropagation(); const again = menu && btn === x; close(); if (!again) { btn = x; open(); } });
+    btns.add(x);
+    return x;
+  }
+  if (button) {
     addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
-    nav.insertBefore(btn, nav.querySelector('[data-nav="grownups"]'));
-    paint();
+    // in the top bar, next to ⚙️
+    const nav = document.querySelector(".topbar .nav");
+    if (nav) nav.insertBefore(makeBtn("music-toggle", "font-size:20px;line-height:1;min-width:44px;min-height:44px;border:0;background:none;cursor:pointer;padding:0 4px"), nav.querySelector('[data-nav="grownups"]'));
+    // and in every game's own bar while playing (the top bar is hidden then): right after its 🔊
+    const addInGame = () => {
+      let added = false;
+      for (const v of document.querySelectorAll("button[data-voice]")) {
+        if (v.nextElementSibling?.classList.contains("music-in-game")) continue;
+        v.after(makeBtn(v.className.replace(/\btoggle\b/, "").trim() + " music-in-game")); added = true;
+      }
+      if (added) paint();
+    };
+    new MutationObserver(() => addInGame()).observe(document.body, { childList: true, subtree: true });
+    addInGame();
   }
 
   started = { stop, toggle, next, playing: () => !!out, song: () => song && songName(song.id) };

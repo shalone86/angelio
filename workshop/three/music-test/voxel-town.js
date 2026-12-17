@@ -603,7 +603,7 @@
         const i = ci + di, j = cj + dj; if (i < 0 || j < 0 || i >= GW || j >= GH) continue;
         const nc = j * GW + i; if (WALK[nc] < lvl || ADONE[nc] === aRun) continue;
         if (di && dj && (WALK[cj * GW + i] < lvl || WALK[j * GW + ci] < lvl)) continue;
-        const g = AG[c] + (di && dj ? Math.SQRT2 : 1) * (avoidSq && inSquare(cellX(nc), cellZ(nc)) ? 4 : 1);
+        const g = AG[c] + (di && dj ? Math.SQRT2 : 1) * (avoidSq && inSquare(cellX(nc), cellZ(nc)) ? 12 : 1);
         if (ASEEN[nc] === aRun && AG[nc] <= g) continue;
         ASEEN[nc] = aRun; AG[nc] = g; AFROM[nc] = c; push(nc, g + hOf(nc));
       }
@@ -728,7 +728,7 @@
   // The square has room for a few walkers at once (plus the people who work there). His ask (Dec 17): it was too
   // crowded, people kept bumping; the outskirts stay as they are. A walker whose next errand is in a full square picks
   // another one.
-  const SQUARE = { x0: -40, x1: 40, z0: -32, z1: 30 }, SQUARE_ROOM = 2;
+  const SQUARE = { x0: -40, x1: 40, z0: -32, z1: 30 }, SQUARE_ROOM = 1;
   const inSquare = (x, z) => x > SQUARE.x0 && x < SQUARE.x1 && z > SQUARE.z0 && z < SQUARE.z1;
   const aimOf = (t) => !t ? null : t.do === "go" || t.do === "buy" ? t : t.do === "give" ? t.to : t.do === "chat" ? t.with : t.do === "sit" ? t.seat : null;
   function squareFull(me) {
@@ -847,10 +847,10 @@
 
   // ── who lives here and what they do ──
   let homeN = 0;
-  // Half the houses round the square stand empty (his ask, Dec 17: the square was too crowded); the outskirts keep everyone.
-  const HOMES = houses.filter((h, i) => i >= 8 || i % 2 === 0);
+  // The houses round the square stand empty (his ask, Dec 17: about 6 people in the square); everyone lives on the outskirts.
+  const HOMES = houses.filter((h, i) => i >= 8);
   const resident = (key, o = {}) => { const h = HOMES[homeN++ % HOMES.length]; return person(key, "resident", { x: h.door.x, z: h.door.z, home: h.i, ...o }); };
-  ["man", "grandpa", "oldMan", "womanVeil", "girl", "child", "grandmaVeil", "woman", "oldWoman", "beard", "womanHat", "child", "girl", "man"].forEach((k) => resident(k));
+  ["man", "grandpa", "oldMan", "womanVeil", "girl", "child", "grandmaVeil", "woman", "oldWoman", "beard", "womanHat", "child"].forEach((k) => resident(k));
   // workers
   const baker = person("hosp", "baker", { x: BAKERY.x - Math.sin(bakeryRy) * 4, z: BAKERY.z - Math.cos(bakeryRy) * 4, pinned: true });
   hold(baker, "bread");
@@ -863,12 +863,12 @@
   const rpriest = person("rpriestP", "rpriest", { x: 40, z: 6 });
   const mail = person("pizza", "mail", { x: 60, z: 4, knockSay: ["🍕", "📦"] }); hold(mail, "basket");
   person("repair", "mail", { x: -60, z: 8, knockSay: ["🔧", "🛠️"], round: 4 });
-  person("mayor", "stroll", { x: 10, z: 22 });
+  person("mayor", "stroll", { x: 60, z: 30 });
   person("clown", "stroll", { x: 0, z: 46, park: true });
   person("keeper", "stroll", { x: -12, z: -36 });
   person("usherOld", "greeter", { x: CHURCH_DOOR.x - 6, z: CHURCH_DOOR.z + 1, pinned: true });
   const monks = [person("monkP", "monk", { x: -86, z: -6 }), person("monkBrown", "monk", { x: -78, z: 8 }), person("monkOrth", "monk", { x: -92, z: 4 })];
-  const nun = person("nunP", "nun", { x: 70, z: -14, stop: 3 }); // starts on her round, east of the square
+  const nun = person("nunP", "nun", { x: 70, z: -14, stop: 2 }); // starts on her round, east of the square
   const line = [person("child", "follower", { lead: nun, gap: 7.5, x: 77, z: -14 }), person("girl", "follower", { x: 84, z: -14, gap: 6.5 }), person("child", "follower", { x: 91, z: -14, gap: 6.5 })];
   line[1].lead = line[0]; line[2].lead = line[1];
   const tag = [person("child", "tag", { x: -10, z: 44 }), person("girl", "tag", { x: 8, z: 50 }), person("child", "tag", { x: 0, z: 56 })];
@@ -1063,9 +1063,9 @@
       if (a.park) return { do: "go", x: rnd(PARK.x0, PARK.x1), z: rnd(PARK.z0, PARK.z1), then: { do: "wait", t: rnd(2, 5), pose: "wave" } };
       const p = pick(POIS.slice(1))(); return { do: "go", x: p.x, z: p.z, then: { do: "wait", t: rnd(2, 6), pose: "stand" } };
     }
-    if (r === "mail") { const open = houses.filter((h) => !h.shut); a.round = ((a.round ?? -1) + 1) % open.length; return { do: "knock", house: open[(a.round * 7) % open.length] }; }
+    if (r === "mail") { const open = houses.filter((h) => !h.shut && h.i >= 8); /* only where people live */ a.round = ((a.round ?? -1) + 1) % open.length; return { do: "knock", house: open[(a.round * 7) % open.length] }; }
     if (r === "nun") { // a walk round town with the kids, stopping to teach
-      const STOPS = [[0, 48], [52, 20], [96, -10], [70, -14], [52, 20], [0, 48], [-60, 20], [-66, -4], [-60, 20]]; // out and back along the east and west sides: never across the square
+      const STOPS = [[52, 20], [96, -10], [70, -14], [92, 40], [60, 44]]; // a loop on the east side: never across the square or through the park
       a.stop = ((a.stop ?? -1) + 1) % STOPS.length; const [x, z] = STOPS[a.stop];
       return { do: "go", x, z, then: { do: "wait", t: 5, pose: "stand", say: true } };
     }

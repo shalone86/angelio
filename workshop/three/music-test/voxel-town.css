@@ -15,7 +15,7 @@ body.town-page .watch-clouds { display: none; }
 .look-hint[hidden] { display: none; }
 .look-hint.fade { opacity: 0; }
 /* the arrow pad: faint, only while you're turning the town, gone 2 s after the last touch */
-.dpad { position: fixed; right: 14px; bottom: 60px; z-index: 6; width: 150px; height: 150px; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); opacity: 0; pointer-events: none; transition: opacity .5s; }
+.dpad { position: fixed; left: 14px; bottom: 60px; z-index: 6; width: 150px; height: 150px; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); opacity: 0; pointer-events: none; transition: opacity .5s; }
 .dpad.show { opacity: 1; pointer-events: auto; }
 .dpad button { border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.16); color: rgba(255,255,255,.85); font: 800 18px var(--font-body); border-radius: 14px; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; }
 .dpad button:active, .dpad button.held { background: rgba(255,255,255,.34); }

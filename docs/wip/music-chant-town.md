@@ -2,14 +2,15 @@
 
 **Branch:** `claude/project-thread-nsjgfk` (branched off `wip/season-3d`). Not on main. Merging deploys every app: ask him first.
 
-**Status (Dec 17, 23:00):** acoustic pack merged and live. Games: every tone in Chip Bell (kit/game-music.js, volume 0.135, 🎵 menu with the song, Next song, Music off), on this branch, not merged (waiting on his yes). Music Town round 4: the square about half as busy (16 people to about 9 per look, touching pairs 10 to about 3; outskirts the same), emoji halved again, one finger orbits, faint d-pad while orbiting (fades 2 s after the last touch).
+**Status (Dec 17, 23:00):** acoustic pack merged and live. Games: every tone in Chip Bell (kit/game-music.js, volume 0.135, 🎵 in the top bar and in every game's own bar next to 🔊, opening a menu with the song, Next song, Music off), on this branch, not merged (waiting on his yes). Music Town round 5: about 5 to 6 people in the square per look (4 of them at their jobs), down from 16; touching pairs 10 to under 1; outskirts the same, emoji halved again, one finger orbits, faint d-pad on the left while orbiting (fades 2 s after the last touch).
 **Next step:** whatever he asks after trying the preview.
 
 Town square (round 4):
-- `SQUARE` box and `SQUARE_ROOM = 2`: `roomy()` re-picks a resident's, stroller's or nun's next task when 2 others are already in or headed to the square.
+- `SQUARE` box and `SQUARE_ROOM = 1`: `roomy()` re-picks a resident's, stroller's or nun's next task when 2 others are already in or headed to the square.
 - `walkTo` sets `avoidSq` for people heading outside the square: A* costs 4x in square cells, so they go round.
-- Half the houses round the square stand empty (`HOMES`); a house with no room at its door (`H.shut`, house 4) is empty too, and the mail skips it.
-- Priest blesses from the church steps, not the square. The nun's walk goes out and back along the east and west sides.
+- Nobody lives round the square (`HOMES` = houses 8 and up, 12 residents); the mail only calls where people live. A house with no room at its door gets `H.shut`.
+- A* costs 12x in square cells for people headed elsewhere. The mayor starts on the east side.
+- Priest blesses from the church steps, not the square. The nun's walk is a loop on the east side.
 - Pinned workers are stamped into SOLID after their first pushOut, so walkers path round them.
 
 Town collisions (round 3, voxel-town.js "walking" section):
