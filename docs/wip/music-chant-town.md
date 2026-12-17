@@ -44,3 +44,11 @@ season picker, Watch Town. Reuse his voxel models first; anything new shows in t
 - `ArcadeMusic.schedule(..., { band: "chip" })` (and `render(..., { band })`): chords become a soft hollow square, bass a triangle, drums noise/blip. Default stays the studio band.
 - Audition: `workshop/three/music-test/make-tone-chip.mjs` (styles 5-7 x studio/chip x 5 leads).
 - Next: his pick on band + lead, then the voxel Music Town.
+
+## Dec 17, 4:30 PM ET: his picks, and the acoustic pack is live
+
+- **Status:** the acoustic pack (lessons only) is on main and live (Watch sw v81, deploy 21:32Z). Tones and Music Town stay on this branch.
+- **His pick for the tones:** Chip Bell lead + all-chiptune band, for every tone. He likes styles 5, 6 and 7 (5 and 7 most), and wants each song in several styles kids can pick.
+- **Solos page:** `music-test/make-tone-solos.mjs` (Tone 8, styles 5-7, Play through or one part at a time). Style 6 has no drums except in its drum and percussion solos.
+- **Music Town:** `make-voxel-town.mjs` + `voxel-town.js` + `voxel-town.css` (WIP, not run yet).
+- **Next step:** build and check the voxel town page; then put Chip Bell + chip band on the tones in the games.
