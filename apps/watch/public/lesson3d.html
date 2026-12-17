@@ -109,6 +109,7 @@ if (window.ResizeObserver && parent !== window) new ResizeObserver(() => {
     await load("vendor/three-r128.min.js");
     await load("js/lesson3d/core.js");
     await load("js/lesson3d/boba-synth.js");             // Boba Beats synth & drum engine
+    await load("js/lesson3d/vcsl-pack.js");              // the acoustic sample pack (VCSL, CC0) the lesson music plays
     await load("js/lesson3d/music.js");                   // the lesson's music (LessonMusic), under the voice
     for (const k of (b.kits || []).filter((k) => KITS.includes(k))) await load(`js/lesson3d/kits/${k}.js`);
     await load("js/lesson3d/player.js");

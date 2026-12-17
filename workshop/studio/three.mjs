@@ -88,7 +88,7 @@ export function makeThree({lessonPath, audioFile, sendFile, json, readBody, http
       .replace('{{MODE}}', poster ? 'app poster' : exporting ? 'export' : 'preview')
       .replace('{{LESSON_JSON}}', () => json)
       .replace('{{KITS}}', () => kits)
-      .replace('{{V_CORE}}', v('core.js')).replace('{{V_BOBA}}', v('boba-synth.js')).replace('{{V_PLAYER}}', v('player.js')).replace('{{V_EXPORT}}', v('export.js')).replace('{{V_MUSIC}}', v('music.js'));
+      .replace('{{V_CORE}}', v('core.js')).replace('{{V_BOBA}}', v('boba-synth.js')).replace('{{V_VCSL}}', v('vcsl-pack.js')).replace('{{V_PLAYER}}', v('player.js')).replace('{{V_EXPORT}}', v('export.js')).replace('{{V_MUSIC}}', v('music.js'));
   }
 
   /** A file a /three-file address points at (or null). */
@@ -150,6 +150,7 @@ export function makeThree({lessonPath, audioFile, sendFile, json, readBody, http
       .replace('{{LESSON_JSON}}', () => JSON.stringify(lesson).replace(/</g, '\\u003c'))
       .replace(/<script src="\/three\/core\.js[^"]*"><\/script>/, () => js('core.js'))
       .replace(/<script src="\/three\/boba-synth\.js[^"]*"><\/script>/, () => js('boba-synth.js'))
+      .replace(/<script src="\/three\/vcsl-pack\.js[^"]*"><\/script>/, () => js('vcsl-pack.js'))
       .replace(/<script src="\/three\/music\.js[^"]*"><\/script>/, () => js('music.js'))
       .replace('{{KITS}}', () => kits)
       .replace(/<script src="\/three\/player\.js[^"]*"><\/script>/, () => js('player.js'))
@@ -245,7 +246,7 @@ export function makeThree({lessonPath, audioFile, sendFile, json, readBody, http
       res.end(html);
       return true;
     }
-    const m = /^\/three\/(core\.js|player\.js|export\.js|kits\/[a-z0-9-]+\.js)$/.exec(p);
+    const m = /^\/three\/(core\.js|player\.js|export\.js|music\.js|boba-synth\.js|vcsl-pack\.js|kits\/[a-z0-9-]+\.js)$/.exec(p);
     if (m) { sendFile(req, res, path.join(THREE_DIR, m[1])); return true; }
     if (p === '/three-file') {
       const file = fileOf(id, url.searchParams.get('f') ?? '');
