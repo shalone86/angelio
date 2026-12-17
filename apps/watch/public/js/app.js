@@ -382,9 +382,14 @@ function viewQuiz(id, courseId) {
       <div class="play-top">
         <a class="icon-btn" href="${back}" aria-label="Back to the video">✕</a>
         <div class="dots">${qs.map((_, k) => `<i data-dot="${k}"></i>`).join("")}</div>
+        ${l.video ? `<button class="icon-btn" data-review title="Watch the video again" aria-label="Watch the video again" aria-pressed="false">🎬</button>` : ""}
         <button class="icon-btn" data-read title="Read it again" aria-label="Read it again">💬</button>
         <button class="icon-btn toggle" data-voice title="Read aloud">🔊</button>
       </div>
+      ${l.video ? `<div class="review-box card" hidden>
+        <div class="review-head"><span>🎬 Watch again</span><button class="icon-btn small" data-review-close aria-label="Close the video">✕</button></div>
+        <video controls playsinline preload="none" poster="${esc(l.poster ?? "")}"></video>
+      </div>` : ""}
       <div class="bubble" aria-live="polite"><span class="mascot" aria-hidden="true">📝</span><p class="say"></p></div>
       <div class="answers"></div>
       <div class="card why" hidden></div>
@@ -394,6 +399,22 @@ function viewQuiz(id, courseId) {
   const bubble = app.querySelector(".bubble"), dock = app.querySelector(".dock"), answers = app.querySelector(".answers"), why = app.querySelector(".why");
   let alive = true, mistakes = 0, current = "", shownMatch = false;
   app.querySelector("[data-read]").onclick = () => current && speak(current, { force: true });
+  // A small box to watch the video again during the quiz (some kids learn by looking back). It stays open on the next
+  // quiz if they left it open, and keeps its place while the quiz goes on.
+  const reviewBtn = app.querySelector("[data-review]"), reviewBox = app.querySelector(".review-box"), reviewVid = reviewBox?.querySelector("video");
+  const showReview = (on) => {
+    if (!reviewBox) return;
+    reviewBox.hidden = !on; reviewBtn.setAttribute("aria-pressed", String(on));
+    if (on && !reviewVid.getAttribute("src")) reviewVid.src = l.video;
+    if (!on) reviewVid.pause();
+    S.setSetting("quizVideo", on);
+  };
+  if (reviewBox) {
+    reviewBtn.onclick = () => showReview(reviewBox.hidden);
+    reviewBox.querySelector("[data-review-close]").onclick = () => showReview(false);
+    reviewVid.onplay = () => stop(); // the video's sound, not the quiz voice over it
+    if (S.settings().quizVideo) showReview(true);
+  }
 
   (async () => {
     for (let k = 0; k < qs.length && alive; k++) {
@@ -439,7 +460,7 @@ function viewQuiz(id, courseId) {
         : { href: "#/", label: "More videos ▶" },
     });
   })();
-  return () => { alive = false; };
+  return () => { alive = false; reviewVid?.pause(); };
 }
 
 // ───────── grown-ups: every quiz on one page, answers shown, for checking ─────────
