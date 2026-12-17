@@ -41,6 +41,7 @@ button.go{background:#e8b84a}#vol{width:100%;max-width:440px;height:44px;accent-
 <button id="send">Send to Claude</button>
 <div id="sent"></div>
 <script type="application/json" id="data">${JSON.stringify({ lines, music, say }).replace(/</g, "\\u003c")}</script>
+<script>${fs.readFileSync(path.join(here, "..", "boba-synth.js"), "utf8")}</script>
 <script>${fs.readFileSync(path.join(here, "..", "music.js"), "utf8")}</script>
 <script>
 const D = JSON.parse(document.getElementById("data").textContent), GAP = 1.6;

@@ -308,6 +308,9 @@
 .course-stage { position: relative; z-index: 0; width: 100%; height: 250px; order: -1; }
 .course-stage canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .5s; }
 .course-stage canvas[data-ready] { opacity: 1; }
+.thumb.course-scene-thumb { aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: linear-gradient(var(--sky1, #2568ad), var(--sky2, #1d4f86)); }
+.thumb.course-scene-thumb canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .35s; }
+.thumb.course-scene-thumb canvas[data-ready] { opacity: 1; }
 .course-hero.has-scene { padding-top: 56px; justify-content: center; gap: 0; }
 .course-hero.has-scene .course-emoji { font-size: 2.4rem; }
 @media (min-width: 640px) { /* wide: the words on the left, the scene on the right */
