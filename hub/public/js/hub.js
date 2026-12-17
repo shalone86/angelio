@@ -5,6 +5,7 @@ import { jingleOnce } from "./jingle.js";
 import { ofTheDay } from "./day-picks.js";
 import { inProgress, doneToday, TRACKS } from "./today.js";
 import { initGamepad } from "./gamepad.js";
+import { nextFact, factHtml } from "./did-you-know.js";
 
 initGamepad();
 
@@ -200,3 +201,9 @@ try {
     line.textContent = `✔ ${TRACKS[done[0]].title} done today · ${TRACKS[other].title} is waiting`;
   }
 } catch { /* no storage: the usual words stay */ }
+
+// "Did you know?" at the top of For grown-ups: a different feature each visit (did-you-know.js).
+try {
+  const dyk = document.getElementById("dyk");
+  if (dyk) { dyk.innerHTML = factHtml(nextFact(localStorage)); dyk.hidden = false; }
+} catch { /* storage blocked: no card */ }
