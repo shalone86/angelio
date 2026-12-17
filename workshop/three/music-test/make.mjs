@@ -26,8 +26,8 @@ const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewp
   #bar{font-variant-numeric:tabular-nums;opacity:.85;font-size:13px;min-height:1.2em}
 </style></head><body>
 <h1>Lesson Song Audition · A/B Compare</h1>
-<p class="lead">VCSL Acoustic Pack (<strong>189 KB CC0</strong>: Knight Upright, Contrabass Pizzicato, Kalimba, Folk Harp &amp; clean acoustic drums) + rotating jazz solos (Melody → Bass Solo → Drum Solo → Kalimba/Harp).</p>
-<div class="controls"><button id="engine" class="on">Acoustic (VCSL · 189 KB)</button><button id="solo" class="on">Solo: Auto Rotate</button><button id="beat" class="on">Beat on</button><button id="vol">Full volume</button></div>
+<p class="lead">VCSL Acoustic Pack (<strong>231 KB CC0</strong>: 6 Knight Upright + 6 Contrabass Pizz + 3 Kalimba + 3 Folk Harp + 12-piece acoustic drums) + non-repeating random jazz solos.</p>
+<div class="controls"><button id="engine" class="on">Acoustic (VCSL · 231 KB)</button><button id="solo" class="on">Solo: Auto Rotate</button><button id="beat" class="on">Beat on</button><button id="vol">Full volume</button></div>
 <div id="bar"></div>
 <div id="songs"></div>
 <script>${fs.readFileSync(path.join(here, "..", "boba-synth.js"), "utf8")}</script>
@@ -36,7 +36,7 @@ const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewp
 <script>
 const SOLOS = ["auto", "melody", "bass", "drums", "accent"];
 const SOLO_LABEL = { auto: "Auto Rotate", melody: "Melody", bass: "Bass Solo", drums: "Drum Solo", accent: "Kalimba/Harp" };
-let take = 0, ctx = null, playing = null, timer = null, out = null, beat = true, quiet = false, engine = "vcsl", soloIdx = 0, curSolo = "melody", next = 0, chorusStart = 0;
+let take = 0, ctx = null, playing = null, timer = null, out = null, beat = true, quiet = false, engine = "vcsl", soloIdx = 0, curSolo = "melody", next = 0, chorusStart = 0, playSeed = 0;
 const box = document.getElementById("songs");
 for (const [id, s] of Object.entries(LessonMusic.SONGS)) {
   const b = document.createElement("button");
@@ -50,7 +50,7 @@ for (const [id, s] of Object.entries(LessonMusic.SONGS)) {
 function stop() { if (out) { out.disconnect(); out = null; } clearInterval(timer); playing = null; mark(); }
 async function play(id, resetTake = true) {
   stop(); ctx ??= new AudioContext(); await ctx.resume(); playing = id; mark();
-  if (resetTake) take = 0;
+  if (resetTake) { take = 0; playSeed = Math.floor(Math.random() * 1e9); }
   document.getElementById("bar").textContent = engine === "vcsl" ? "Loading VCSL acoustic pack…" : "Loading Boba Beats drums…";
   const [kits, pack] = await Promise.all([
     engine === "vcsl" ? Promise.resolve(null) : LessonMusic.prepare(ctx.sampleRate),
@@ -64,9 +64,9 @@ async function play(id, resetTake = true) {
     const mode = SOLOS[soloIdx];
     while (next < ctx.currentTime + 2.2) {
       const k = take++;
-      const sName = mode === "auto" ? LessonMusic.soloFor(k, beat) : mode;
+      const sName = mode === "auto" ? LessonMusic.soloFor(k, beat, playSeed) : mode;
       scheduled.push({ t: next, s: sName });
-      LessonMusic.schedule(ctx, out, id, next, { beat, engine, solo: mode, kits, pack, take: k });
+      LessonMusic.schedule(ctx, out, id, next, { beat, engine, solo: mode, seed: playSeed, kits, pack, take: k });
       next += len;
     }
   };
@@ -81,7 +81,7 @@ async function play(id, resetTake = true) {
   }, 150);
 }
 function mark() { for (const b of box.children) b.classList.toggle("on", b.dataset.id === playing); if (!playing) document.getElementById("bar").textContent = ""; }
-document.getElementById("engine").onclick = (e) => { engine = engine === "vcsl" ? "boba" : "vcsl"; e.target.textContent = engine === "vcsl" ? "Acoustic (VCSL · 189 KB)" : "Boba Synth"; e.target.classList.toggle("on", engine === "vcsl"); if (playing) play(playing, false); };
+document.getElementById("engine").onclick = (e) => { engine = engine === "vcsl" ? "boba" : "vcsl"; e.target.textContent = engine === "vcsl" ? "Acoustic (VCSL · 231 KB)" : "Boba Synth"; e.target.classList.toggle("on", engine === "vcsl"); if (playing) play(playing, false); };
 document.getElementById("solo").onclick = (e) => { soloIdx = (soloIdx + 1) % SOLOS.length; const m = SOLOS[soloIdx]; e.target.textContent = "Solo: " + SOLO_LABEL[m]; e.target.classList.toggle("on", true); if (playing) play(playing, false); };
 document.getElementById("beat").onclick = (e) => { beat = !beat; e.target.textContent = beat ? "Beat on" : "Beat off"; e.target.classList.toggle("on", beat); if (playing) play(playing, false); };
 document.getElementById("vol").onclick = (e) => { quiet = !quiet; e.target.textContent = quiet ? "Under voice (35%)" : "Full volume"; if (out) out.gain.value = quiet ? 0.35 : 1; };

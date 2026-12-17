@@ -38,10 +38,13 @@ SPECS = [
     ("piano_cs4", VCSL, "Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_C#4.wav", 1.9, "pitched"),
     ("piano_g4",  VCSL, "Chordophones/Zithers/Upright Piano, Knight/Sustains/Player_vl1_rr1_G4.wav",  1.8, "pitched"),
 
-    # Solo Upright Contrabass Pizzicato (VSCO-2-CE)
-    ("bass_fs1", VSCO, "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#0_v1_rr1.wav", 1.4, "pitched"),
-    ("bass_c2",  VSCO, "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v1_rr1.wav",  1.4, "pitched"),
-    ("bass_a2",  VSCO, "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav",  1.3, "pitched"),
+    # Solo Upright Contrabass Pizzicato (VSCO-2-CE, 6 zones covering MIDI 30..59 at max ±3st shift)
+    ("bass_fs1", VSCO, "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#0_v1_rr1.wav", 1.4,  "pitched"),
+    ("bass_c2",  VSCO, "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v1_rr1.wav",  1.35, "pitched"),
+    ("bass_e2",  VSCO, "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E1_v1_rr1.wav",  1.25, "pitched"),
+    ("bass_a2",  VSCO, "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav",  1.2,  "pitched"),
+    ("bass_e3",  VSCO, "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E2_v1_rr1.wav",  1.15, "pitched"),
+    ("bass_b3",  VSCO, "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_B2_v1_rr1.wav",  1.05, "pitched"),
 
     # Kenyan Kalimba (VCSL)
     ("kalimba_fs3", VCSL, "Idiophones/Plucked Idiophones/Kalimba, Kenya/Mbira6_Normal_MainSpirit_F#3_k10_vl3_rr2.wav", 1.4, "pitched"),
@@ -53,13 +56,19 @@ SPECS = [
     ("harp_c4",  VCSL, "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_C4_v2_RR1.wav",  1.7, "pitched"),
     ("harp_as4", VCSL, "Chordophones/Composite Chordophones/Folk Harp/EWHarp_Normal_A#4_v2_RR1.wav", 1.6, "pitched"),
 
-    # Acoustic Percussion One-Shots (VCSL)
-    ("kick",   VCSL, "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v2_rr1_Sum.wav",     0.42, "drum"),
-    ("snare",  VCSL, "Membranophones/Struck Membranophones/Snare Drum, Modern 2/Snare3M_HitSN_v2_rr1_Mid.wav", 0.36, "drum"),
-    ("rim",    VCSL, "Membranophones/Struck Membranophones/Snare Drum, Modern 2/Snare3M_Xstick_v2_rr1_Mid.wav", 0.22, "drum"),
-    ("shaker", VCSL, "Idiophones/Struck Idiophones/Shaker, Small/Mid_ShakerDouble_Down_rr1.wav",         0.26, "drum"),
-    ("hat",    VCSL, "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitC_v1_rr1_Mid.wav",             0.24, "drum"),
-    ("ride",   VCSL, "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_hit_stick_pp1.wav",       0.55, "drum"),
+    # Acoustic Percussion One-Shots (VCSL, 12-piece kit for rich drum solos)
+    ("kick",    VCSL, "Membranophones/Struck Membranophones/Bass Drum 1/BDrumNew_hit_v2_rr1_Sum.wav",       0.42, "drum"),
+    ("snare",   VCSL, "Membranophones/Struck Membranophones/Snare Drum, Modern 2/Snare3M_HitSN_v2_rr1_Mid.wav", 0.36, "drum"),
+    ("rim",     VCSL, "Membranophones/Struck Membranophones/Snare Drum, Modern 2/Snare3M_Xstick_v2_rr1_Mid.wav", 0.22, "drum"),
+    ("shaker",  VCSL, "Idiophones/Struck Idiophones/Shaker, Small/Mid_ShakerDouble_Down_rr1.wav",           0.26, "drum"),
+    ("hat",     VCSL, "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitC_v1_rr1_Mid.wav",               0.24, "drum"),
+    ("hatOpen", VCSL, "Idiophones/Struck Idiophones/Hi-Hat Cymbal/HiHat_HitO_rr1_Mid.wav",                  0.42, "drum"),
+    ("ride",    VCSL, "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_hit_stick_pp1.wav",         0.55, "drum"),
+    ("bell",    VCSL, "Idiophones/Struck Idiophones/Suspended Cymbal 1/susCymb1_hit_bell_pp1.wav",          0.50, "drum"),
+    ("tomHi",   VCSL, "Membranophones/Struck Membranophones/Bongos/BongoH_Hit1_v2_rr1_Mid.wav",             0.25, "drum"),
+    ("tomLo",   VCSL, "Membranophones/Struck Membranophones/Bongos/BongoL_Hit1_v2_rr1_Mid.wav",             0.28, "drum"),
+    ("floor",   VCSL, "Membranophones/Struck Membranophones/Frame Drum/HDrumL_Hit_v2_rr1_Sum.wav",          0.36, "drum"),
+    ("wood",    VCSL, "Idiophones/Struck Idiophones/Woodblock/wood_click_mp.wav",                           0.18, "drum"),
 ]
 
 
@@ -121,18 +130,18 @@ def detect_pitch_midi(x, sr, min_hz=38.0, max_hz=1200.0):
 
 
 def process_sample(x, sr, max_dur, kind, sid=""):
-    if sid in ("ride", "hat", "shaker"):
-        # Clean sub-bass / handling thumps with a clean 1st/2nd-order high-pass in time domain before normalization
-        fc = 1800.0 if sid == "ride" else 1200.0
-        # Apply gentle DC / low-cut via FFT (exact zero-phase brickwall-smooth rolloff so cymbals sparkle with 0 rumble)
+    if sid in ("ride", "bell", "hat", "hatOpen", "shaker"):
+        # Clean sub-bass / handling thumps so cymbals sparkle with 0 rumble
+        fc = 1800.0 if sid in ("ride", "bell") else 1200.0
         freqs = np.fft.rfftfreq(len(x), 1.0 / sr)
         spec = np.fft.rfft(x)
         hp = np.where(freqs < fc, (freqs / fc) ** 3, 1.0).astype(np.float32)
         x = np.fft.irfft(spec * hp, n=len(x)).astype(np.float32)
-    elif sid in ("snare", "rim"):
+    elif sid in ("snare", "rim", "wood"):
+        fc = 300.0 if sid == "wood" else 160.0
         freqs = np.fft.rfftfreq(len(x), 1.0 / sr)
         spec = np.fft.rfft(x)
-        hp = np.where(freqs < 160.0, (freqs / 160.0) ** 2, 1.0).astype(np.float32)
+        hp = np.where(freqs < fc, (freqs / fc) ** 2, 1.0).astype(np.float32)
         x = np.fft.irfft(spec * hp, n=len(x)).astype(np.float32)
 
     peak = float(np.max(np.abs(x)))
