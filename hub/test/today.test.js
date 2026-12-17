@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import {
   GRADE_IDS, GRADE_LABELS, TODAY_APPS, TRACKS, appGrade, appsFor, doneIn, pickStages, pickPlan, seeded, dateKey, readPlan, startPlan, endToday,
-  todayStep, todayNext, todayAdvance, watchPlan, stageHref, gradeOf, saveGrade, recordDone, doneToday, PLAN_KEY, SAVE_KEY, DONE_URL,
+  todayStep, todayNext, todayAdvance, watchPlan, stageHref, gradeOf, saveGrade, recordDone, doneToday, PLAN_KEY, SAVE_KEY, DONE_URL, threesIn, MASTERED,
 } from "../public/js/today.js";
 import { isKidKey } from "../public/js/kids.js";
 
@@ -115,7 +115,7 @@ test("today:v1 is a kid key (it travels with the kid)", () => { assert.equal(isK
 // ───────── picking ─────────
 const fake = (ids) => ({ stagesFor: (g) => (ids[g] ?? []).map((id) => ({ id, title: id.toUpperCase() })), isDone: doneIn });
 const stagesMod = fake({ 1: ["a1", "a2", "a3"], 2: ["b1", "b2"] });
-const at = (n, extra = {}) => ({ levels: Object.fromEntries(n.map((id, i) => [id, { plays: 1, done: 1, stars: 3, at: 100 + i, ...extra }])) });
+const at = (n, extra = {}) => ({ levels: Object.fromEntries(n.map((id, i) => [id, { plays: 2, done: 2, stars: 3, threes: 2, at: 100 + i, ...extra }])) });
 
 test("pickStages: first unfinished at the grade, in order", () => {
   assert.deepEqual(pickStages(stagesMod, null, "1", 1).map((s) => s.id), ["a1"]);
@@ -132,10 +132,10 @@ test("pickStages: all done at the grade rolls to the next grade up; all done eve
 });
 test("pickStages with the real apps: Grammar 2nd grade done → 3rd grade; Letter Lane PreK done stays PreK", () => {
   const g2 = mods.grammar.stagesFor("2");
-  const done = { levels: Object.fromEntries(g2.map((s) => [s.id, { done: 1, stars: 3 }])) };
+  const done = { levels: Object.fromEntries(g2.map((s) => [s.id, { done: 2, stars: 3, threes: 2 }])) };
   assert.match(pickStages(mods.grammar, done, "2", 1)[0].id, /^g3-/);
   const p = mods.letters.stagesFor("PreK");
-  const doneP = { levels: Object.fromEntries(p.map((s) => [s.id, { done: 1, stars: 3 }])) };
+  const doneP = { levels: Object.fromEntries(p.map((s) => [s.id, { done: 2, stars: 3, threes: 2 }])) };
   assert.ok(p.some((s) => s.id === pickStages(mods.letters, doneP, "PreK", 1)[0].id), "PreK never moves up to K on its own");
 });
 
@@ -338,7 +338,8 @@ test("Meet first: a fresh kid's Language (2nd grade) and Math (4th grade) plans 
 });
 
 // ───────── the stars rule, per app (data-driven over every app and grade) ─────────
-const rec = (list, stars, t0 = 1000) => ({ levels: Object.fromEntries(list.map((s, i) => [s.id, { plays: 1, done: 1, stars: typeof stars === "function" ? stars(s, i) : stars, at: t0 + i }])) });
+// a stage's record; 3 stars here means learned (3 stars twice: threes 2), anything less is one finish at those stars
+const rec = (list, stars, t0 = 1000) => ({ levels: Object.fromEntries(list.map((s, i) => { const st = typeof stars === "function" ? stars(s, i) : stars; return [s.id, { plays: 1, done: 1, stars: st, ...(st >= 3 ? { threes: 2 } : {}), at: t0 + i }]; })) });
 const ids = (arr) => arr.map((s) => s.id);
 const higher = (a, g) => GRADE_LABELS.slice(GRADE_LABELS.indexOf(g) + 1).find((x) => mods[a].stagesFor(x).length);
 // the first undone stage in list order (a "Meet" stage that sits earlier in the list is undone too, so it is the first)
@@ -409,12 +410,12 @@ test("the rule, for every app and grade: all done, some with 1 star → those, l
   }
 });
 
-test("the rule, for every app and grade: every stage at the grade 2+ stars → the next grade up (Meet first), the kid's grade never changes", () => {
+test("the rule, for every app and grade: every stage at the grade learned (3 stars twice) → the next grade up (Meet first), the kid's grade never changes", () => {
   let moved = 0;
   for (const a of APPS) for (const g of GRADE_LABELS.filter((x) => x !== "PreK")) { // PreK stays PreK (own test)
     const list = mods[a].stagesFor(g);
     if (!list.length) continue;
-    const saved = rec(list, (s, i) => (i % 2 ? 2 : 3)); // PreK needs 3 stars everywhere to move up
+    const saved = rec(list, 3);
     // (some apps share stage ids between grades, e.g. Read Aloud's Magic e, so skip any higher grade the saves already finished)
     const up = GRADE_LABELS.slice(GRADE_LABELS.indexOf(g) + 1).find((x) => mods[a].stagesFor(x).some((s) => !mods[a].isDone(saved, s.id)));
     const got = pickStages(mods[a], saved, g, 1);
@@ -450,9 +451,9 @@ test("the rule: stages that record no stars count as satisfied, so they don't bl
   assert.equal(pickStages(mods.grammar, saved, "1", 1)[0].id, firstOpen(up, saved, "grammar").id);
 });
 
-test("the rule: everything at every grade 2+ stars → the fewest stars, then oldest, at the kid's own grade", () => {
+test("the rule: at the top grade, a stage not yet learned comes back, fewest stars first", () => {
   const list = mods.grammar.stagesFor("5"); // the top grade of Grammar
-  const saved = { levels: Object.fromEntries(list.map((s, i) => [s.id, { done: 1, stars: i === 3 ? 2 : 3, at: 100 + i }])) };
+  const saved = { levels: Object.fromEntries(list.map((s, i) => [s.id, { done: 1, stars: i === 3 ? 2 : 3, threes: i === 3 ? 0 : 2, at: 100 + i }])) };
   assert.equal(pickStages(mods.grammar, saved, "5", 1)[0].id, list[3].id);
   assert.deepEqual(pickStages(mods.grammar, saved, "5", 1)[0].why, { kind: "again", stars: 2 });
 });
@@ -481,4 +482,29 @@ test("PreK practises to 3 stars and never moves up to K on its own", () => {
     assert.ok(list.some((s) => s.id === p.id), `${a}: PreK never moves up to K on its own`);
     assert.equal(p.why.kind, "again");
   }
+});
+
+test("the rule (owner, Dec 2026): an app moves up only when every stage at the grade has 3 stars twice", () => {
+  const list = mods.grammar.stagesFor("2"), up = mods.grammar.stagesFor("3");
+  // every stage 2 stars: stays at the grade (the old rule moved up here)
+  const two = rec(list, 2);
+  assert.ok(list.some((s) => s.id === pickStages(mods.grammar, two, "2", 1)[0].id), "2 stars is not enough");
+  // every stage 3 stars once (a save from before the count: no threes field), one stage at 3 stars twice: still stays
+  const once = { levels: Object.fromEntries(list.map((s, i) => [s.id, { done: 1, stars: 3, ...(i === 0 ? { threes: 2 } : {}), at: 100 + i }])) };
+  const p = pickStages(mods.grammar, once, "2", 1)[0];
+  assert.equal(p.id, list[1].id, "the oldest stage with one 3-star round comes back");
+  assert.deepEqual(p.why, { kind: "again", stars: 3, threes: 1 });
+  // a lower-star stage comes before one that needs its second 3-star round
+  const mixed = { levels: { ...once.levels, [list[4].id]: { done: 1, stars: 1, at: 999 } } };
+  assert.equal(pickStages(mods.grammar, mixed, "2", 1)[0].id, list[4].id);
+  // every stage 3 stars twice: on to the next grade
+  assert.match(pickStages(mods.grammar, rec(list, 3), "2", 1)[0].id, /^g3-/);
+  assert.equal(up.length > 0, true);
+});
+test("threesIn: counts 3-star finishes; older saves with a best of 3 count once; stages without stars count as learned", () => {
+  assert.equal(threesIn({ levels: { a: { done: 3, stars: 3, threes: 2 } } }, "a"), 2);
+  assert.equal(threesIn({ levels: { a: { done: 1, stars: 3 } } }, "a"), 1);
+  assert.equal(threesIn({ levels: { a: { done: 4, stars: 2 } } }, "a"), 0);
+  assert.equal(threesIn({ levels: { a: { done: 1 } } }, "a"), MASTERED);
+  assert.equal(threesIn({ levels: {} }, "a"), 0);
 });

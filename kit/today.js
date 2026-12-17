@@ -3,7 +3,7 @@
 //
 // How it works. Each app that can be in a plan has a tiny js/today.js: stagesFor(grade) (its stages for a grade label,
 // in order), isDone(saved, id) and starsOf(saved, id) (0 to 3; read its own save). The hub page (angelio.org/today/) loads those by URL, picks per app (pickPlan: first unfinished at the kid's grade, then
-// stages under 2 stars, then the next grade up; see pickStages), and keeps the running plan in sessionStorage "angelio:today":
+// stages not yet at 3 stars twice, then the next grade up; see pickStages), and keeps the running plan in sessionStorage "angelio:today":
 //   { track, grade, steps: [{ app, stage, title }], i }
 // A plan only counts while the page you are on is step i (todayStep): the app opens that stage by its normal
 // "#/play/<id>" address, and when it finishes, the finish screen's Next button comes from todayNext() (the next app's
@@ -82,6 +82,16 @@ export const starsIn = (saved, id) => {
   return typeof n === "number" && Number.isFinite(n) ? Math.max(0, Math.min(3, Math.round(n))) : 3;
 };
 const playedAt = (saved, id) => Number(levelsOf(saved)[id]?.at) || 0;
+/** Times a stage has been finished with 3 stars (owner's rule, Dec 2026: a stage is learned at 3 stars twice).
+ *  A save from before the count began has 1 when its best is 3. A done stage with no stars at all counts as learned. */
+export const MASTERED = 2;
+export const threesIn = (saved, id) => {
+  if (!doneIn(saved, id)) return 0;
+  const p = levelsOf(saved)[id];
+  if (!(typeof p.stars === "number" && Number.isFinite(p.stars))) return MASTERED;
+  if (Number.isFinite(p.threes)) return p.threes;
+  return p.stars >= 3 ? 1 : 0;
+};
 
 // ───────── picking ─────────
 /** Is this stage an intro ("Meet …", an explorer/intro-cards level)? An app's today.js can mark it `intro: true`; else the id or title says so. */
@@ -103,14 +113,14 @@ export const dateKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMon
 /**
  * The stages one app contributes, by the owner's rule (the kid's own grade never changes; the app moves up a grade):
  *  1. the first unfinished stages at the kid's grade (a "Meet" stage first);
- *  2. if all are done: stages with fewer than 2 stars, fewest stars first, then the longest since played (list order if no time);
- *  3. only when every stage at the grade has 2+ stars does the app go to the next grade's stages, with the same rule there;
- *  4. when everything the app has is 2+ stars: the stage with the fewest stars / oldest again.
+ *  2. if all are done: stages not yet learned (3 stars twice), fewest stars first, then fewest 3-star rounds, then the
+ *     longest since played (list order if no time);
+ *  3. only when every stage at the grade is learned (3 stars twice, owner's rule Dec 2026) does the app go to the next
+ *     grade's stages, with the same rule there;
+ *  4. when everything the app has is learned: the stage with the fewest stars / oldest again.
  * `mod` = { stagesFor, isDone, starsOf? } (an app's js/today.js). Each pick is { id, title, intro?, why }, where why is
  * { kind: "new" | "again" | "next", stars?, grade? } so the page can say, kindly, why it was chosen.
  */
-/** Stars every stage at the kid's grade needs before an app moves on to the next grade: PreK practices to 3 stars (owner's call), the rest to 2. */
-export const moveUpAt = (grade) => (grade === "PreK" ? 3 : 2);
 export function pickStages(mod, saved, grade, n = 1) {
   const stars = (id) => (mod.starsOf ? mod.starsOf(saved, id) : mod.isDone(saved, id) ? 3 : 0);
   const withWhy = (s, why) => ({ ...s, why });
@@ -126,7 +136,9 @@ export function pickStages(mod, saved, grade, n = 1) {
     }
     return picked.map((s) => withWhy(s, why));
   };
-  const again = (list) => list.map((s, i) => ({ s, i, st: stars(s.id) })).sort((a, b) => a.st - b.st || playedAt(saved, a.s.id) - playedAt(saved, b.s.id) || a.i - b.i);
+  const threes = (id) => (mod.threesOf ? mod.threesOf(saved, id) : mod.starsOf ? threesIn(saved, id) : mod.isDone(saved, id) ? MASTERED : 0);
+  const again = (list) => list.map((s, i) => ({ s, i, st: stars(s.id), th: threes(s.id) }))
+    .sort((a, b) => a.st - b.st || a.th - b.th || playedAt(saved, a.s.id) - playedAt(saved, b.s.id) || a.i - b.i);
   const own = mod.stagesFor(grade) ?? [];
   // PreK never moves up on its own (owner's call): a parent changes the kid's grade to K when ready.
   for (const g of grade === "PreK" ? [grade] : GRADE_LABELS.slice(GRADE_LABELS.indexOf(grade))) {
@@ -135,8 +147,8 @@ export function pickStages(mod, saved, grade, n = 1) {
     const next = g === grade ? null : g;
     const open = src.filter((s) => !mod.isDone(saved, s.id));
     if (open.length) return meetFirst(src, open, next ? { kind: "next", grade: next } : { kind: "new" });
-    const weak = again(src).filter((x) => x.st < moveUpAt(grade));
-    if (weak.length) return weak.slice(0, n).map((x) => withWhy(x.s, { kind: "again", stars: x.st, ...(next ? { grade: next } : {}) }));
+    const weak = again(src).filter((x) => x.th < MASTERED);
+    if (weak.length) return weak.slice(0, n).map((x) => withWhy(x.s, { kind: "again", stars: x.st, ...(x.st >= 3 ? { threes: x.th } : {}), ...(next ? { grade: next } : {}) }));
   }
   return again(own).slice(0, n).map((x) => withWhy(x.s, { kind: "again", stars: x.st }));
 }

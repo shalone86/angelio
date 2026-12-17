@@ -54,7 +54,7 @@ async function loadApps(grades) {
 const star = (n) => "★".repeat(n) + "☆".repeat(3 - n);
 /** A small, kind line for parents on why this stage is here: "New", "Practice again ★☆☆", "Next grade: Grade 4". */
 const gname = (g) => { const n = gradeName(g); return n.charAt(0).toUpperCase() + n.slice(1); };
-const whyText = (w) => (!w ? "" : w.kind === "next" ? `Next grade: ${gname(w.grade)}` : w.kind === "again" ? `Practice again ${star(Math.max(0, Math.min(3, w.stars | 0)))}${w.grade ? ` · ${gname(w.grade)}` : ""}` : "New");
+const whyText = (w) => (!w ? "" : w.kind === "next" ? `Next grade: ${gname(w.grade)}` : w.kind === "again" ? `Practice again ${star(Math.max(0, Math.min(3, w.stars | 0)))}${w.threes === 1 ? " · once more" : ""}${w.grade ? ` · ${gname(w.grade)}` : ""}` : "New");
 const join = (names) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`);
 
 async function beginTrack(t, v) {

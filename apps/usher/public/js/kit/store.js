@@ -89,6 +89,10 @@ export function solvedOne() { state.solved++; save(); }
 export function finishLevel(id, stars, sticker = null, big = stars >= 3) {
   const p = (state.levels[id] ??= { plays: 0, done: 0, stars: 0 });
   const first = !p.done;
+  // threes: how many times this level was finished with 3 stars (Today's Lesson moves a kid up only after 2; owner's rule,
+  // Dec 2026). A save from before counting began holds at least one if its best is 3.
+  const threes = Number.isFinite(p.threes) ? p.threes : p.stars >= 3 ? 1 : 0;
+  if (stars >= 3 || threes) p.threes = threes + (stars >= 3 ? 1 : 0);
   p.plays++;
   p.done++;
   p.stars = Math.max(p.stars, stars);
