@@ -4,7 +4,7 @@
 running notes) and `docs/wip/game-notes.md` (game notes, nothing started). Everything is on branch **`wip/season-3d`**
 (pull it). Nothing in this work is live yet.
 
-**Status right now:** Christmas, Advent, Philip's Fast, What Is the Trinity?, and Who Is God? are LIVE in Watch & Sing (`what-is-christmas-3d`, `what-is-advent-3d`, `what-is-philips-fast-3d`, `what-is-the-trinity`, `who-is-god`), all sent Dec 16 with his approval and Celestial Glow thumbnails; Watch Home course thumbnails, Boba Beats synth engine, and bass octave fixes are merged and live on `main`.
+**Status right now:** Christmas, Advent, Philip's Fast, What Is the Trinity?, Who Is God?, and What Is Epiphany? are LIVE in Watch & Sing (`what-is-christmas-3d`, `what-is-advent-3d`, `what-is-philips-fast-3d`, `what-is-the-trinity`, `who-is-god`, `what-is-epiphany-3d`), all sent Dec 16 with his approval and Celestial Glow thumbnails; Watch Home course thumbnails, Boba Beats synth engine, bass octave fixes, global shadow-bias + `1024` shadow map fix (`core.js` + `sw.js` `v76`), and `tilt` look-up support are merged and live on `main`.
 
 **Earlier status:**
 - **Latin church:** done (his words: "we're golden now"). He said the exterior can wait.
@@ -15,8 +15,9 @@ running notes) and `docs/wip/game-notes.md` (game notes, nothing started). Every
 - **Jesse Tree:** done (his note, Dec 16; still `status: draft` with Kokoro voice and no `thumb:` yet).
 - **Who Is God? (`believe-3d/01-who-is-god`):** approved and live (`status: reviewed`, Option 2 Deep Cosmic Indigo 3/4 thumbnail, ALL 23 `arcas` TTS clips, `voice.py` squished-word comma-pause bug fixed, `core.js` `lie` back hair squished flush on bed, `0` collisions, quotes matched).
 - **How We Celebrate (`celebrate`):** renamed live from `"How We Celebrate (3D)"` → `"How We Celebrate"` (plus `watchTitle: How We Celebrate` in `celebrate-3d/course.yml`). Watch Home page & All Courses cards render the matching voxel course banner (`mountScene(..., { still: true })` in `apps/watch`).
-- **Boba Beats synth engine (`workshop/three/boba-synth.js`):** ported (CC0 from `shalone86/bubble-apps`) into `music.js` + `page.html` + `lesson3d-sync.mjs` (`sw.js` `v75`), bass dropped 1 full octave across all 10 tracks (`MIDI 31..41`), clash-free voicings, bass clamped inside chord changes, and `holy-hiphop` boom-bap locked to D major diatonic harmony.
-- **Next:** **Epiphany**, **Theophany**, and **Birthday**, one at a time.
+- **Boba Beats synth engine (`workshop/three/boba-synth.js`):** ported (CC0 from `shalone86/bubble-apps`) into `music.js` + `page.html` + `lesson3d-sync.mjs` (`sw.js` `v76`), bass dropped 1 full octave across all 10 tracks (`MIDI 31..41`), clash-free voicings, bass clamped inside chord changes, and `holy-hiphop` boom-bap locked to D major diatonic harmony.
+- **What Is Epiphany? (`celebrate-3d/05-epiphany`):** approved and live (`status: reviewed`, Option 2 Golden Epiphany 3/4 thumbnail, `0` collisions on `05-epiphany` & `04-christmas`, crimson/sapphire/emerald royal robes for Magi, Jesus `halo: true` on Jordan, `we-three-kings-bossa` at 8%, ALL 20 `arcas` TTS clips regenerated & Whisper-verified, global `core.js` shadow-bias + `1024` shadow map fix, `tilt` look-up at the door blessing, and `gifts-close` camera unblocked).
+- **Next:** **Theophany** and **Birthday**, one at a time.
 - **Standing rule (Dec 16): always show 3–4 thumbnail options** (Celestial Glow, Fredoka 700, solid-bounds framing) alongside every finished 3D video for him to choose from before locking it into `lesson.yml`.
 - **Standing rule (Dec 16): always let him audition songs before putting them into a lesson** — vary tempos and styles (bright/upbeat/joyful options too; not every lesson needs a slow methodical song).
 

@@ -194,10 +194,10 @@
         table: { pos: [-1.75, 0, 1.85], face: 0.25 },
         "table-side": { pos: [-1.6, 0, 1.22], face: 0.1 },
         // Epiphany: Mary with the Child, and the three magi coming in from the left
-        "magi-gifts": { pos: [-0.2, 0, -0.05] },
-        "mary-magi": { pos: [0.8, 0, -0.75], face: -1.25 },
-        "magi-1": { pos: [-3.4, 0, 2.0], face: 2.4 }, "magi-2": { pos: [-3.0, 0, 2.7], face: 2.4 }, "magi-3": { pos: [-2.5, 0, 3.3], face: 2.4 },
-        "magi-1-visit": { pos: [-0.75, 0, -0.55], face: 1.75 }, "magi-2-visit": { pos: [-1.3, 0, 0.0], face: 2.0 }, "magi-3-visit": { pos: [-1.65, 0, 0.6], face: 2.2 },
+        "magi-gifts": { pos: [-0.05, 0, -0.1] },
+        "mary-magi": { pos: [1.05, 0, -0.55], face: -1.15 },
+        "magi-1": { pos: [-2.4, 0, 2.2], face: 2.35 }, "magi-2": { pos: [-3.3, 0, 3.1], face: 2.35 }, "magi-3": { pos: [-2.1, 0, 3.6], face: 2.45 },
+        "magi-1-visit": { pos: [-0.95, 0, 0.35], face: 1.95 }, "magi-2-visit": { pos: [-1.65, 0, 1.35], face: 2.1 }, "magi-3-visit": { pos: [-0.45, 0, 1.55], face: 2.55 },
       },
       solids: rockFoot,
       solidNames: rockFoot.map(() => "the cave rock"),
@@ -208,7 +208,7 @@
         "holy-family": { pos: [0.05, 1.45, 2.7], look: [0.0, 0.6, -0.85] },
         nativity: { pos: [0.05, 1.7, 3.9], look: [0.0, 0.7, -0.7] },
         magi: { pos: [0.5, 1.95, 4.8], look: [-0.35, 0.6, -0.35] },                 // the magi on the left, Mary and the Child
-        "gifts-close": { pos: [-0.15, 1.4, 1.55], look: [-0.15, 0.15, -0.1] },     // the magi's gifts before the manger
+        "gifts-close": { pos: [0.0, 1.35, 1.1], look: [-0.02, 0.2, -0.25] },     // the magi's gifts before the manger
         "magi-road": { pos: [1.0, 2.0, 7.8], look: [-1.8, 0.8, 1.2] },          // the magi on their way in, under the star               // the holy family with room for visitors     // Mary, Joseph and the baby, from in front
         "manger-close": { pos: [0.05, 1.0, 0.1], look: [0.0, 0.5, -0.9] },
         baby: { pos: [0.0, 1.6, -0.05], look: [-0.04, 0.42, -0.85] },        // looking down at the Child in the straw

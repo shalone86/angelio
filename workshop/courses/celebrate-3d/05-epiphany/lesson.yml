@@ -6,49 +6,52 @@
 title: What Is Epiphany?
 kicker: How We Celebrate · Epiphany
 slug: what-is-epiphany
-status: draft
+status: reviewed
 course: celebrate-3d
 number: 5
-watch_id: what-is-epiphany-3d             # its own place in Watch & Sing; `replaces: what-is-epiphany` would put it over the old video
-kits: [christmas, epiphany, jesse-tree, believe]   # Bethlehem (christmas), the room and gifts (epiphany), the hills (jesse-tree), the Jordan (believe)
-voice:                        # used for every section without a recording; a recording always wins
-  tts: kokoro
-  speaker: am_michael
-  say_as:                     # words the voice may say wrong, as sounds (IPA)
-    magi: mˈeɪdʒaɪ            # MAY-jai
-    myrrh: mˈɜːɹ
-    Irenaeus: ˌaɪɹənˈeɪəs     # eye-ren-AY-us
-    mansionem: mˌænsiˈoʊnɛm
-    benedicat: bˌɛnɛdˈiːkɑːt
+watch_id: what-is-epiphany-3d # its own place in Watch & Sing; `replaces: what-is-epiphany` would put it over the old video
+kits: [ christmas, epiphany, jesse-tree, believe ] # Bethlehem (christmas), the room and gifts (epiphany), the hills (jesse-tree), the Jordan (believe)
+voice:
+  speaker: arcas
+  respell:
+    Christus: Kris-tus
+    mansionem: mahn-syo-nem
+    benedicat: beh-neh-dee-kot
+music:
+  song: we-three-kings-bossa
+  volume: 0.08
 
-images:                       # real pictures (icons, paintings, photos), saved with the lesson
+images:
+  # real pictures (icons, paintings, photos), saved with the lesson
   magi: { file: images/adoration-of-the-magi.jpg, credit: "The Adoration of the Magi, icon by Emmanuel Tzanes (1667). Wikimedia Commons" }
 
 stage:
-  set: epiphany-corner        # the prayer corner with a front door on the left wall (for the chalk blessing)
-  cast:                       # his characters (`figure:`), dressed with `look`
+  set: epiphany-corner # the prayer corner with a front door on the left wall (for the chalk blessing)
+  cast:
+    # his characters (`figure:`), dressed with `look`
     dad: { body: man-beard, figure: man-beard-idle, mark: lectern-side, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
     kid: { body: child, figure: child-idle, mark: rug, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#d8a020", shoes: "#3a2a20" } }
-    s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
-    s2:  { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+    s1: { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
+    s2: { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
   props:
-    star:   { kit: night-star, mark: window, hidden: true }
-    door:   { kit: house-door, mark: door, year: 2027 }  # the lintel that gets chalked 20 + C + M + B + 27
-    icon:   { kit: picture-frame, mark: icon, image: magi }
-    board:  { kit: chalkboard, mark: board, title: Epiphany }
-  away:                       # whole scenes the lesson cuts to (`go:`), and back (`go: home`)
+    star: { kit: night-star, mark: window, hidden: true }
+    door: { kit: house-door, mark: door, year: 2027 } # the lintel that gets chalked 20 + C + M + B + 27
+    icon: { kit: picture-frame, mark: icon, image: magi }
+    board: { kit: chalkboard, mark: board, title: Epiphany }
+  away:
+    # whole scenes the lesson cuts to (`go:`), and back (`go: home`)
     bethlehem:
       set: bethlehem-cave
       cast:
-        mary:   { body: woman, figure: mary-holding-baby-idle, mark: mary-magi, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
-        magi-1: { body: man-beard, figure: magi-old-idle, mark: magi-1, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#e2b085" } }
-        magi-2: { body: man-beard, figure: magi-bearded-idle, mark: magi-2, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#a8744a" } }
-        magi-3: { body: man, figure: magi-young-idle, mark: magi-3, look: { hair: "#1a1010", eyes: "#2a1a10", skin: "#6a4028" } }
+        mary: { body: woman, figure: mary-holding-baby-idle, mark: mary-magi, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        magi-1: { body: man-beard, figure: magi-old-idle, mark: magi-1, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#e2b085", shirt: "#8f1d2c", shoes: "#4a2c1a" } }
+        magi-2: { body: man-beard, figure: magi-bearded-idle, mark: magi-2, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#a8744a", shirt: "#1f4a9a", shoes: "#3b2314" } }
+        magi-3: { body: man, figure: magi-young-idle, mark: magi-3, look: { hair: "#1a1010", eyes: "#2a1a10", skin: "#6a4028", shirt: "#1d6b3b", shoes: "#3b2314" } }
       props:
         manger: { kit: manger, mark: manger, baby: false }
-        gifts:  { kit: magi-gifts, mark: magi-gifts, start: empty }
-        star:   { kit: bethlehem-star, mark: star }
-        ox:     { kit: ox, mark: ox }
+        gifts: { kit: magi-gifts, mark: magi-gifts, start: empty }
+        star: { kit: bethlehem-star, mark: star }
+        ox: { kit: ox, mark: ox }
         donkey: { kit: donkey, mark: donkey }
     prophet:
       set: hills
@@ -57,8 +60,8 @@ stage:
     jordan:
       set: jordan
       cast:
-        jesus: { body: man-beard, figure: jesus-idle, mark: jesus, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        john:  { body: man-beard, figure: john-baptist-idle, mark: john, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a" } }
+        jesus: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        john: { body: man-beard, figure: john-baptist-idle, mark: john, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a" } }
 
 sections:
   - id: title
@@ -86,8 +89,7 @@ sections:
 
   - id: story
     say: >-
-      When Jesus was born in Bethlehem, wise men called magi came from the east. They said, we saw his star rise, and
-      we have come to worship him! The star went ahead of them, until it stopped over the place where the child was.
+      When Jesus was born in Bethlehem, wise men called magi came from the east. They said, we saw his star rise, and we have come to worship him! The star went ahead of them, until it stopped over the place where the child was.
     cues:
       - { at: 0, go: bethlehem, camera: star }
       - { at: wise men, camera: magi-road, magi-1: { walk: magi-1-visit, speed: 0.55 }, magi-2: { walk: magi-2-visit, speed: 0.6 }, magi-3: { walk: magi-3-visit, speed: 0.6 } }
@@ -95,8 +97,7 @@ sections:
 
   - id: homage
     say: >-
-      They went inside and saw the child with Mary his mother. They bowed down low and worshiped him. Then they opened
-      their treasures and gave him gifts.
+      They went inside and saw the child with Mary his mother. They bowed down low and worshiped him. Then they opened their treasures and gave him gifts.
     cues:
       - { at: 0, camera: magi }
       - { at: bowed down, magi-1: kneel, magi-2: kneel, magi-3: kneel }
@@ -107,7 +108,7 @@ sections:
   - id: what-led
     say: So, what led the wise men to Jesus? A star, a map, or an angel?
     ask:
-      choose: [A star, A map, An angel]
+      choose: [ A star, A map, An angel ]
       answer: 1
       recap: { say: "What led the wise men to Jesus?" }
     cues:
@@ -115,9 +116,7 @@ sections:
 
   - id: kings
     say: >-
-      A star! The Bible doesn't say how many wise men there were. They brought three gifts, so we usually show three,
-      and old stories call them Caspar, Melchior, and Balthasar. Long before, the prophet Isaiah said that kings would
-      come to God's light, and people would come bringing gold and frankincense. That's why we call them the three kings!
+      A star! The Bible doesn't say how many wise men there were. They brought three gifts, so we usually show three, and old stories call them Caspar, Melchior, and Balthasar. Long before, the prophet Isaiah said that kings would come to God's light, and people would come bringing gold and frankincense. That's why we call them the three kings!
     cues:
       - { at: 0, go: bethlehem, camera: magi }
       - { at: prophet Isaiah, go: prophet, camera: wide }
@@ -126,8 +125,7 @@ sections:
 
   - id: nations
     say: >-
-      The wise men weren't from Israel. They came from the east, from other nations. So the Epiphany shows that Jesus
-      came to save everyone in the whole world!
+      The wise men weren't from Israel. They came from the east, from other nations. So the Epiphany shows that Jesus came to save everyone in the whole world!
     cues:
       - { at: 0, camera: window }
       - { at: whole world, camera: wide }
@@ -135,8 +133,7 @@ sections:
   # 2. build: put each gift in, one at a time. A wrong gift wiggles and says why.
   - id: gifts
     say: >-
-      Now let's bring the gifts! Long ago, Saint Irenaeus saw a meaning in each one. Gold is for a king. Frankincense
-      is for God. And myrrh is for the one who would die and be buried for us. Put each gift in front of baby Jesus.
+      Now let's bring the gifts! Long ago, Saint Irenaeus saw a meaning in each one. Gold is for a king. Frankincense is for God. And myrrh is for the one who would die and be buried for us. Put each gift in front of baby Jesus.
     ask:
       build:
         - { slot: gifts.gift1, takes: gold, label: For a king, wrong: Gold is the gift for a king. }
@@ -148,7 +145,7 @@ sections:
         myrrh: { text: Myrrh, icon: gift-myrrh }
       recap:
         say: Which gift is for a king? Gold, frankincense, or myrrh?
-        choose: [{ text: Gold, icon: gift-gold }, { text: Frankincense, icon: gift-incense }, { text: Myrrh, icon: gift-myrrh }]
+        choose: [ { text: Gold, icon: gift-gold }, { text: Frankincense, icon: gift-incense }, { text: Myrrh, icon: gift-myrrh } ]
         answer: 1
     cues:
       - { at: 0, go: bethlehem, camera: magi }
@@ -156,12 +153,10 @@ sections:
 
   - id: chalk-intro
     say: >-
-      You gave all three gifts! On the Epiphany, many families bless their home. With blessed chalk, they write the
-      year and the letters C, M, B over the door. Those are the wise men's first letters. They also stand for Christus
-      mansionem benedicat. That means, may Christ bless this house!
+      You gave all three gifts! On the Epiphany, many families bless their home. With blessed chalk, they write the year and the letters C, M, B over the door. Those are the wise men's first letters. They also stand for Christus mansionem benedicat. That means, may Christ bless this house!
     cues:
       - { at: 0, go: home, camera: wide, kid: { walk: door-kid }, dad: { walk: door-front } }
-      - { at: over the door, camera: door }
+      - { at: over the door, camera: door, dad: { tilt: -0.2 }, kid: { tilt: -0.24 } }
 
   # 3. tap: touch the thing in the room.
   - id: chalk
@@ -182,13 +177,12 @@ sections:
         answer: 1
     cues:
       - { at: 0, camera: door-close }
-      - { at: end, dad: stand }
+      - { at: end, dad: { pose: stand, tilt: 0 }, kid: { tilt: 0 } }
 
   # 4. teach: the child is the teacher; the right sentence is chalked on the class board.
   - id: teach
     say: >-
-      Now you're the teacher! Your class wants to know what the Epiphany is. Which sentence goes on the board? The wise
-      men came to worship Jesus, the night Jesus was born, or the day Jesus went back to heaven?
+      Now you're the teacher! Your class wants to know what the Epiphany is. Which sentence goes on the board? The wise men came to worship Jesus, the night Jesus was born, or the day Jesus went back to heaven?
     ask:
       choose:
         - { text: Epiphany is when the wise men came to worship Jesus., say: the wise men came }
@@ -200,7 +194,7 @@ sections:
       then: { kid: reach, s1: wave, s2: wave }
       recap: { say: "What is the Epiphany?" }
     cues:
-      - { at: 0, camera: class, show: [s1, s2], kid: { walk: table-front }, dad: { walk: lectern-side } }
+      - { at: 0, camera: class, show: [ s1, s2 ], kid: { walk: table-front }, dad: { walk: lectern-side } }
       - { at: Which sentence, camera: board, kid: { walk: board-side } }
 
   - id: taught
@@ -211,8 +205,7 @@ sections:
   # the date, and one line pointing to the Eastern feast (its own lesson: Theophany)
   - id: when
     say: >-
-      The Epiphany is on January sixth. In some places, it moves to the Sunday between January second and eighth. In
-      the Eastern Churches, this feast is called Theophany, and it's about Jesus' baptism. That's a lesson of its own!
+      The Epiphany is on January sixth. In some places, it moves to the Sunday between January second and eighth. In the Eastern Churches, this feast is called Theophany, and it's about Jesus' baptism. That's a lesson of its own!
     cues:
       - { at: 0, camera: wide, s1: sit, s2: sit, kid: stand }
       - { at: Eastern Churches, go: jordan, camera: wide }
@@ -245,14 +238,14 @@ sources:
 
 claims:
   - says: The Epiphany shows the whole world who Jesus is.
-    in: [lead, quote, meaning]
+    in: [ lead, quote, meaning ]
     quotes:
       - { from: ccc, cite: CCC 528, text: "The Epiphany is the manifestation of Jesus as Messiah of Israel, Son of God and Saviour of the world." }
       - { from: ccc, cite: CCC 535, text: 'This is the manifestation ("Epiphany") of Jesus as Messiah of Israel and Son of God.' }
     note: Manifestation means showing. The lesson uses the plain word for children.
 
   - says: Wise men from the east followed his star to Jesus, worshiped him and gave him gifts.
-    in: [story, homage, what-led, teach]
+    in: [ story, homage, what-led, teach ]
     quotes:
       - { from: matthew, cite: Matthew 2:1, text: "When Jesus was born in Bethlehem of Judea, in the days of King Herod, behold, magi from the east arrived in Jerusalem," }
       - { from: matthew, cite: Matthew 2:2, text: "Where is the newborn king of the Jews? We saw his star at its rising and have come to do him homage." }
@@ -260,11 +253,10 @@ claims:
       - { from: matthew, cite: Matthew 2:11, text: "and on entering the house they saw the child with Mary his mother. They prostrated themselves and did him homage. Then they opened their treasures and offered him gifts of gold, frankincense, and myrrh." }
       - { from: ccc, cite: CCC 528, text: "the great feast of Epiphany celebrates the adoration of Jesus by the wise men (magi) from the East" }
     note: >-
-      Matthew says magi; the lesson says wise men, as the Catechism does. "Worshiped" stands for Matthew's "did him
-      homage" and the Catechism's "adoration". Matthew says a house; nativity sets put the wise men at the manger.
+      Matthew says magi; the lesson says wise men, as the Catechism does. "Worshiped" stands for Matthew's "did him homage" and the Catechism's "adoration". Matthew says a house; nativity sets put the wise men at the manger.
 
   - says: The Bible doesn't say how many wise men there were; we show three because of the three gifts, and their names come from old tradition.
-    in: [kings]
+    in: [ kings ]
     quotes:
       - { from: magi, cite: "Catholic Encyclopedia, Magi", text: "The Gospel narrative omits to mention the number of the Magi, and there is no certain tradition in this matter. Some Fathers speak of three Magi; they are very likely influenced by the number of gifts." }
       - { from: magi, cite: "Catholic Encyclopedia, Magi", text: "The names of the Magi are as uncertain as is their number." }
@@ -272,7 +264,7 @@ claims:
     note: Caspar is another spelling of Gaspar; it is the C in C+M+B.
 
   - says: We call them kings because the prophets said kings would come to God's light with gifts.
-    in: [kings]
+    in: [ kings ]
     quotes:
       - { from: isaiah, cite: Isaiah 60:3, text: "Nations shall walk by your light, kings by the radiance of your dawning." }
       - { from: isaiah, cite: Isaiah 60:6, text: "All from Sheba shall come bearing gold and frankincense, and heralding the praises of the LORD." }
@@ -281,42 +273,46 @@ claims:
       - { from: dppl, cite: DPPL 118, text: "the gifts offered to Jesus by the three kings" }
 
   - says: The wise men came from other nations, so the Epiphany shows that Jesus came to save the whole world.
-    in: [nations]
+    in: [ nations ]
     quotes:
       - { from: ccc, cite: CCC 528, text: "In the magi, representatives of the neighbouring pagan religions, the Gospel sees the first-fruits of the nations, who welcome the good news of salvation through the Incarnation." }
       - { from: dppl, cite: DPPL 106, text: 'the Epiphany to the three wise men who had "come from the East" (Mt 2,1), the first of the Gentiles who recognised and adored Christ the Messiah in the child of Bethlehem;' }
 
   - says: Gold is for a king, frankincense for God, and myrrh for the one who would die and be buried for us.
-    in: [gifts]
+    in: [ gifts ]
     quotes:
       - { from: irenaeus, cite: "Against Heresies III.9.2", text: "myrrh, because it was He who should die and be buried for the mortal human race; gold, because He was a King, of whose kingdom is no end; … and frankincense, because He was God, who also was made known in Judea, and was declared to those who sought Him not." }
       - { from: magi, cite: "Catholic Encyclopedia, Magi", text: "The Fathers have found manifold and multiform symbolic meanings in the three gifts; it is not clear that any of these meanings are inspired" }
     note: >-
-      The meanings come from the Church Fathers (here St. Irenaeus), not from the Gospel itself, so the lesson says
-      who saw them.
+      The meanings come from the Church Fathers (here St. Irenaeus), not from the Gospel itself, so the lesson says who saw them.
 
   - says: Many families bless their home at Epiphany, chalking the year and C+M+B over the door, for "May Christ bless this house".
-    in: [chalk-intro, chalk]
+    in: [ chalk-intro, chalk ]
     quotes:
       - { from: dppl, cite: DPPL 118, text: "the blessing of homes, … together with the indication of the year and the initials of the three wise men (C+M+B), which can also be interpreted to mean Christus mansionem benedicat, written in blessed chalk" }
     note: >-
-      A family custom, not a teaching of the Catechism. "May Christ bless this house" is our translation of the Latin.
-      The lesson's door says 20 + C + M + B + 27 for 2027; the crosses are the "Cross of salvation" in the same
-      sentence of the Directory.
+      A family custom, not a teaching of the Catechism. "May Christ bless this house" is our translation of the Latin. The lesson's door says 20 + C + M + B + 27 for 2027; the crosses are the "Cross of salvation" in the same sentence of the Directory.
 
   - says: The Epiphany is on January 6, or on the Sunday between January 2 and 8 where it moves.
-    in: [when]
+    in: [ when ]
     quotes:
       - { from: norms, cite: Norms 37, text: "The Epiphany of the Lord is celebrated on 6 January, unless, where it is not observed as a Holyday of Obligation, it has been assigned to the Sunday occurring between 2 and 8 January (see no. 7)." }
     note: Check your parish calendar. Where it moves, the Sunday in 2027 is January 3.
 
   - says: The feast began in the East, where Jesus' baptism was the main thing it kept; the Eastern Churches call it Theophany.
-    in: [when]
+    in: [ when ]
     quotes:
       - { from: epiph, cite: "Catholic Encyclopedia, Epiphany", text: "As its name suggests, the Epiphany had its origin in the Eastern Church." }
       - { from: epiph, cite: "Catholic Encyclopedia, Epiphany", text: "It seems fairly clear that the Baptism was the event predominantly commemorated." }
       - { from: epiph, cite: "Catholic Encyclopedia, Epiphany", text: "the West took up the Oriental January feast, retaining all its chief characteristics, though attaching overwhelming importance, as time went on, to the apparition of the Magi." }
       - { from: dppl, cite: DPPL 106, text: 'the theophany at the river Jordan in which the Father declares that Jesus is His "well-beloved Son" (Mt 3, 17) at the outset of his messianic mission;' }
     note: >-
-      These quotes are about the feast's history. The Eastern name, Theophany, isn't quoted here: the Theophany lesson
-      covers the Eastern feast itself, with the Eastern Churches' own catechism.
+      These quotes are about the feast's history. The Eastern name, Theophany, isn't quoted here: the Theophany lesson covers the Eastern feast itself, with the Eastern Churches' own catechism.
+thumb:
+  bg: ["#25134d", "#512687", "#9a5d1c"]
+  cam: [0.3, 0.22, 1.0]
+  hero:
+    - { kit: bethlehem-star, pos: [0.05, 1.54, -0.08], scale: 1.05, place: [star], light: [shine] }
+    - { figure: magi-old-idle, pos: [-0.82, 0, 0.0], face: 0.12, size: 1.08, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#e2b085", shirt: "#8f1d2c", shoes: "#4a2c1a" } }
+    - { figure: magi-bearded-idle, pos: [0, 0, 0.14], face: -0.12, size: 1.12, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#a8744a", shirt: "#1f4a9a", shoes: "#3b2314" } }
+    - { figure: magi-young-idle, pos: [0.82, 0, 0.02], face: -0.32, size: 1.08, look: { hair: "#1a1010", eyes: "#2a1a10", skin: "#6a4028", shirt: "#1d6b3b", shoes: "#3b2314" } }

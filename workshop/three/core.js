@@ -120,7 +120,8 @@
     }
     for (const c of cues) for (const name of castNames) {
       const v = c[name];
-      if (typeof v === "string" && !(v in POSES)) throw new Error(`"${name}: ${v}" in section "${c.from}": the poses are ${Object.keys(POSES).join(", ")}.`);
+      const p = typeof v === "string" ? v : v && typeof v === "object" ? v.pose : null;
+      if (p && !(p in POSES)) throw new Error(`"${name}: ${p}" in section "${c.from}": the poses are ${Object.keys(POSES).join(", ")}.`);
     }
     cues.sort((a, b) => a.t - b.t);
     return { lesson, sections, cues, asks, duration: t, recapAt };
@@ -190,6 +191,16 @@
     for (const [name, a] of Object.entries(lesson.stage.away || {})) {
       const sc = new THREE.Scene(); sc.background = new THREE.Color("#000000");
       away[name] = { scene: sc, set: SETS[a.set](THREE, sc, a), spec: a };
+    }
+    // Eliminates shadow-map acne seams between touching voxel faces on outdoor/church sets.
+    for (const sc of [scene, ...Object.values(away).map((a) => a.scene)]) {
+      sc.traverse((o) => {
+        if (o.isLight && o.castShadow && o.shadow) {
+          if (o.shadow.mapSize.width <= 512) o.shadow.mapSize.set(1024, 1024);
+          if (!o.shadow.bias) o.shadow.bias = -0.002;
+          if (!o.shadow.normalBias) o.shadow.normalBias = 0.035;
+        }
+      });
     }
     let active = scene;
     const glowMats = [];
@@ -261,11 +272,15 @@
       const a = cast[name];
       const M = a.marks;
       let pos = M[a.home].pos.slice(), face = M[a.home].face ?? 0, pose = a.spec.pose || "stand", prev = pose, poseAt = -9, walk = null;
+      let tilt = 0, tiltFrom = 0, tiltAt = -9;
       for (const c of tl.cues) {
         if (c.t > t) break;
         const v = c[name];
         if (v == null) continue;
         if (typeof v === "string") { prev = pose; pose = v; poseAt = c.t; continue; }
+        if (v.pose) { prev = pose; pose = v.pose; poseAt = c.t; }
+        if (v.tilt != null) { tiltFrom = tilt; tilt = v.tilt; tiltAt = c.t; }
+        else if (v.walk && tilt !== 0) { tiltFrom = tilt; tilt = 0; tiltAt = c.t; }
         if (v.walk) {
           const to = M[v.walk], from = pos;
           const dist = Math.hypot(to.pos[0] - from[0], to.pos[2] - from[2]);
@@ -276,7 +291,7 @@
           else { pos = to.pos.slice(); face = to.face ?? heading; }
         }
       }
-      return { pos, face, pose, prev, poseAt, walk };
+      return { pos, face, pose, prev, poseAt, walk, tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)) };
     }
 
     /** Everything that depends on t (and only on t). */
@@ -355,7 +370,9 @@
         a.group.visible = vis > 0;
         const s = actorAt(name, t);
         a.group.position.set(s.pos[0], s.pos[1] ?? 0, s.pos[2]);
+        a.group.rotation.order = "YXZ";
         a.group.rotation.y = s.face;
+        a.group.rotation.x = s.tilt || 0;
         a.group.scale.setScalar(vis < 1 ? 0.5 + 0.5 * smooth(vis) : 1);
         a.pose(s.pose, clamp((t - s.poseAt) / 0.35), s.walk, idle, s.prev);
         if (a.censer) (a.smoke ??= smoke(THREE, a)).tick(t);          // incense from his censer
