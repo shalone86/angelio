@@ -7,6 +7,7 @@ import { recolor, isPriest } from "./looks.js";
 import { buildFood, foodToScene, FOOD_CATALOG, VoxelGrid, tex } from "./food-voxels.js";
 import { INGREDIENTS, STATIONS, ING_MAP } from "./recipes.js";
 import { currentStep, neededIngredients } from "./kitchen.js";
+import { styleById } from "./styles.js";
 
 const CHAR_SCALE = 0.36; // 8-voxel character -> 2.88 game units tall
 const ING_DIVISOR = 6.0;
@@ -80,15 +81,16 @@ export async function loadModels(names = MODELS) {
 }
 
 // `narrow`: one of two counters side by side (Play together), so a tall thin canvas still fits the whole kitchen across.
-export function createKitchenScene(canvas, { models = {}, onContextLost, narrow = false } = {}) {
+export function createKitchenScene(canvas, { models = {}, onContextLost, narrow = false, styleId = "classic" } = {}) {
   const THREE = window.THREE;
+  const st = styleById(styleId).scene;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xf6ede0);
+  scene.background = new THREE.Color(st.bg ?? 0xf6ede0);
 
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
   camera.position.set(0, 10.6, 11.4);
@@ -292,6 +294,7 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
   function buildCharActor(slugCandidates, look, vestment = null) {
     const slug = slugCandidates.find((s) => models[s]);
     const g = new THREE.Group();
+    g.scale.setScalar(CHAR_SCALE);
     if (!slug) return { group: g, frames: [], fps: 4, hasModel: false };
 
     const rec = models[slug];
@@ -302,18 +305,15 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
     const cz = mid(2);
 
     const frames = rec.vox.frames.map((_, f) => {
-      const cells = voxToScene(rec.vox, f).map(([x, y, z, hex]) => [
-        x - cx,
-        y,
-        z - cz,
-        recolor(hex, look, priest ? vestment : null),
-      ]);
+      const cells = voxToScene(rec.vox, f).map(([x, y, z, hex]) => {
+        const mapped = look?.voxelMap?.[String(hex).toLowerCase()];
+        return [x - cx, y, z - cz, mapped ?? recolor(hex, look, priest ? vestment : null)];
+      });
       const mesh = createInstancedFromCells(cells);
       mesh.visible = f === 0;
       g.add(mesh);
       return mesh;
     });
-    g.scale.setScalar(CHAR_SCALE);
     // a walking model steps by the ground covered (kit/walk.js: walkStep, walker), not by its own fps
     const walkStep = /-walk/.test(slug) ? stepLength(slug, boundsOf(all), frames.length) : 0;
     return { group: g, frames, fps: rec.fps ?? 4, hasModel: true, walkStep, walker: createWalker() };
@@ -324,41 +324,100 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
   scene.add(envGroup);
 
   // Subtle tiled floor
-  addVox(envGroup, 0, -1.72, 0.2, 18, 0.36, 14, 0x353c5c);
+  addVox(envGroup, 0, -1.72, 0.2, 18, 0.36, 14, st.floorA ?? 0x353c5c);
   for (let gx = -7; gx <= 7; gx += 2) {
     for (let gz = -4; gz <= 6; gz += 2) {
       if ((Math.abs(gx + gz) / 2) % 2 === 0) {
-        addVox(envGroup, gx, -1.52, gz, 1.9, 0.04, 1.9, 0x424b70);
+        addVox(envGroup, gx, -1.52, gz, 1.9, 0.04, 1.9, st.floorB ?? 0x424b70);
       }
     }
   }
 
-  // Plaster & wainscot back wall + timber posts + plum crown beam
-  addVox(envGroup, 0, 2.7, -4.2, 14.2, 8.2, 0.6, 0xdfd9cf);
-  addVox(envGroup, 0, 0.4, -3.88, 13.8, 3.6, 0.14, 0x82759a);
-  addVox(envGroup, -6.8, 2.7, -3.9, 0.55, 8.4, 0.7, 0x222e53);
-  addVox(envGroup, 6.8, 2.7, -3.9, 0.55, 8.4, 0.7, 0x222e53);
-  addVox(envGroup, 0, 6.2, -3.2, 14.8, 0.85, 2.8, 0x7d2953);
-  addVox(envGroup, 0, 5.68, -1.85, 14.8, 0.32, 0.32, 0x222e53);
+  // Plaster & wainscot back wall + timber posts + themed canopy crown
+  addVox(envGroup, 0, 2.7, -4.2, 14.2, 8.2, 0.6, st.wall ?? 0xdfd9cf);
+  addVox(envGroup, 0, 0.4, -3.88, 13.8, 3.6, 0.14, st.wainscot ?? 0x82759a);
+  addVox(envGroup, -6.8, 2.7, -3.9, 0.55, 8.4, 0.7, st.post ?? 0x222e53);
+  addVox(envGroup, 6.8, 2.7, -3.9, 0.55, 8.4, 0.7, st.post ?? 0x222e53);
+  addVox(envGroup, 0, 6.2, -3.2, 14.8, 0.85, 2.8, st.canopy ?? 0x7d2953);
+  addVox(envGroup, 0, 5.68, -1.85, 14.8, 0.32, 0.32, st.canopyTrim ?? 0x222e53);
+
+  // Decorative canopy valance (stripes, scallops, or bunting), herb sprigs & corner lanterns
+  if (st.awning === "stripes") {
+    for (let i = 0; i < 10; i++) {
+      const col = i % 2 === 0 ? st.canopy : st.canopyAccent;
+      addVox(envGroup, -6.66 + i * 1.48, 5.36, -1.85, 1.46, 0.42, 0.24, col);
+    }
+  } else if (st.awning === "scallop") {
+    for (let i = 0; i < 9; i++) {
+      const bx = -6.0 + i * 1.5;
+      addVox(envGroup, bx, 5.34, -1.85, 1.42, 0.42, 0.24, i % 2 === 0 ? st.canopy : st.canopyAccent);
+      addVox(envGroup, bx, 5.06, -1.85, 0.92, 0.24, 0.22, st.canopyTrim);
+    }
+  } else if (st.awning === "bunting") {
+    addVox(envGroup, 0, 5.44, -1.85, 14.2, 0.14, 0.2, st.canopyAccent);
+    const cols = [st.canopy, st.canopyAccent, 0xb52b4c, st.counterTrim];
+    for (let i = 0; i < 11; i++) {
+      const bx = -6.2 + i * 1.24;
+      addVox(envGroup, bx, 5.2, -1.85, 0.9, 0.42, 0.22, cols[i % cols.length]);
+      addVox(envGroup, bx, 4.92, -1.85, 0.45, 0.24, 0.2, cols[(i + 1) % cols.length]);
+    }
+  }
+  if (st.herbs) {
+    for (const hx of [-5.1, -4.4, 4.7, 5.4]) {
+      addVox(envGroup, hx, 5.28, -2.02, 0.12, 0.46, 0.12, st.post ?? 0x4a3524);
+      addVox(envGroup, hx, 4.86, -2.02, 0.44, 0.48, 0.34, 0x3e7a48);
+      addVox(envGroup, hx + 0.1, 4.62, -2.02, 0.28, 0.32, 0.24, 0x5ca365);
+    }
+  }
+  if (st.lanterns) {
+    for (const lx of [-5.75, 5.75]) {
+      addVox(envGroup, lx, 5.34, -1.96, 0.1, 0.45, 0.1, st.canopyTrim ?? 0xd4a442);
+      addVox(envGroup, lx, 4.98, -1.96, 0.46, 0.12, 0.46, st.canopyTrim ?? 0xd4a442);
+      addVox(envGroup, lx, 4.66, -1.96, 0.38, 0.52, 0.38, 0xffe48a, 0xffc640, 0.85);
+      addVox(envGroup, lx, 4.35, -1.96, 0.46, 0.12, 0.46, st.canopyTrim ?? 0xd4a442);
+    }
+  }
 
   // Sunlit arched kitchen window (right-center)
-  addVox(envGroup, 2.8, 3.6, -3.88, 3.2, 2.4, 0.22, 0x222e53);
-  addVox(envGroup, 2.8, 3.6, -3.8, 2.7, 1.9, 0.16, 0xffcaa8, 0xffcaa8, 0.55);
-  addVox(envGroup, 2.8, 3.6, -3.72, 0.16, 1.95, 0.16, 0x222e53);
-  addVox(envGroup, 2.8, 3.7, -3.72, 2.75, 0.16, 0.16, 0x222e53);
+  addVox(envGroup, 2.8, 3.6, -3.88, 3.2, 2.4, 0.22, st.trimDark ?? 0x222e53);
+  addVox(envGroup, 2.8, 3.6, -3.8, 2.7, 1.9, 0.16, st.windowGlow ?? 0xffcaa8, st.windowGlow ?? 0xffcaa8, 0.55);
+  addVox(envGroup, 2.8, 3.6, -3.72, 0.16, 1.95, 0.16, st.trimDark ?? 0x222e53);
+  addVox(envGroup, 2.8, 3.7, -3.72, 2.75, 0.16, 0.16, st.trimDark ?? 0x222e53);
 
   // Back-left window + spice shelf
-  addVox(envGroup, -4.4, 3.8, -3.88, 1.4, 2.1, 0.22, 0x222e53);
-  addVox(envGroup, -4.4, 3.8, -3.8, 0.98, 1.65, 0.16, 0xf5f8ff, 0xffcaa8, 0.35);
-  addVox(envGroup, -2.0, 2.8, -3.76, 2.6, 0.18, 0.55, 0x8b5a2b);
+  addVox(envGroup, -4.4, 3.8, -3.88, 1.4, 2.1, 0.22, st.trimDark ?? 0x222e53);
+  addVox(envGroup, -4.4, 3.8, -3.8, 0.98, 1.65, 0.16, 0xf5f8ff, st.windowGlow ?? 0xffcaa8, 0.35);
+  addVox(envGroup, -2.0, 2.8, -3.76, 2.6, 0.18, 0.55, st.post ?? 0x8b5a2b);
   addVox(envGroup, -2.7, 3.15, -3.72, 0.36, 0.52, 0.36, 0xd97706);
   addVox(envGroup, -2.0, 3.1, -3.72, 0.42, 0.42, 0.42, 0x2ea86b);
   addVox(envGroup, -1.3, 3.18, -3.72, 0.34, 0.58, 0.34, 0xe64539);
 
   // Main kitchen counter (top surface at y = 1.075)
-  addVox(envGroup, 0, -0.45, 0.3, 10.6, 2.3, 6.6, 0x82759a);
-  addVox(envGroup, 0, 0.85, 0.3, 11.0, 0.45, 7.0, 0xfff0e7);
-  addVox(envGroup, 0, 0.58, 3.76, 11.0, 0.18, 0.18, 0x222e53);
+  addVox(envGroup, 0, -0.45, 0.3, 10.6, 2.3, 6.6, st.counterBase ?? 0x82759a);
+  addVox(envGroup, 0, 0.85, 0.3, 11.0, 0.45, 7.0, st.counterTop ?? 0xfff0e7);
+  addVox(envGroup, 0, 0.58, 3.76, 11.0, 0.18, 0.18, st.counterTrim ?? 0x222e53);
+  if (st.counterPanels) {
+    for (const px of [-3.4, 0, 3.4]) {
+      addVox(envGroup, px, -0.25, 3.63, 2.55, 1.2, 0.08, st.counterTrim ?? 0x222e53);
+      addVox(envGroup, px, -0.25, 3.67, 2.15, 0.86, 0.06, st.canopyAccent ?? 0xfff0e7);
+    }
+    for (const cx of [-5.2, 5.2]) {
+      addVox(envGroup, cx, 0.42, 3.68, 0.36, 0.65, 0.24, st.counterTrim ?? 0x222e53);
+    }
+  }
+
+  function attachApron(actor) {
+    const ap = st.chef;
+    if (!ap || !actor?.hasModel || !actor?.group) return;
+    const group = actor.group;
+    // Fitted bib apron sized strictly to the chibi torso (y = 0.6..2.8), leaving the head/eyes completely clear
+    addVox(group, 0, 1.75, 0.72, 2.5, 1.55, 0.28, ap.apron);
+    addVox(group, -0.9, 2.68, 0.66, 0.44, 0.55, 0.24, ap.apronTrim);
+    addVox(group, 0.9, 2.68, 0.66, 0.44, 0.55, 0.24, ap.apronTrim);
+    addVox(group, 0, 1.85, 0.78, 2.9, 0.34, 0.3, ap.apronTrim);
+    addVox(group, 0, 1.28, 0.84, 1.15, 0.62, 0.2, ap.pocket ?? ap.apronTrim);
+    addVox(group, 0, 1.85, -0.72, 1.15, 0.42, 0.28, ap.bow ?? ap.apronTrim);
+  }
 
   // ── 2. CANONICAL CHEF & SERVER (.vox) ──
   const chefRoot = new THREE.Group();
@@ -368,7 +427,11 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
 
   function setChef(chefObj) {
     if (chefActor?.group) chefRoot.remove(chefActor.group);
-    chefActor = buildCharActor(chefObj.models, chefObj.look, chefObj.vestment);
+    const look = st.chef?.voxelMap
+      ? { ...(chefObj.look ?? {}), voxelMap: { ...(chefObj.look?.voxelMap ?? {}), ...st.chef.voxelMap } }
+      : chefObj.look;
+    chefActor = buildCharActor(chefObj.models, look, chefObj.vestment);
+    attachApron(chefActor);
     chefRoot.add(chefActor.group);
   }
 
@@ -379,16 +442,18 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
   serverGroup.visible = false;
   scene.add(serverGroup);
 
-  const serverLook = { hair: "#2e1d12", skin: "#efc6a0", eyes: "#2a1a10", shirt: "#7d2953", belt: "#4a2c1a", shoes: "#1b1410" };
+  const serverLook = { hair: "#2e1d12", skin: "#efc6a0", eyes: "#2a1a10", shirt: st.canopy ?? "#7d2953", belt: st.counterTrim ?? "#4a2c1a", shoes: "#1b1410" };
   const serverIdle = buildCharActor(["kitchen-server-idle", "server-idle"], serverLook);
   const serverWalk = buildCharActor(["kitchen-server-walk", "server-walk", "kitchen-server-idle", "server-idle"], serverLook);
+  attachApron(serverIdle);
+  attachApron(serverWalk);
   serverWalk.group.visible = false;
   serverGroup.add(serverIdle.group, serverWalk.group);
 
   const serverTray = new THREE.Group();
   serverTray.position.set(0, 0.92, 1.25);
-  addVox(serverTray, 0, 0, 0, 1.5, 0.1, 1.5, 0xffffff);
-  addVox(serverTray, 0, 0.06, 0, 1.32, 0.04, 1.32, 0xf1f5f9);
+  addVox(serverTray, 0, 0, 0, 1.5, 0.1, 1.5, st.counterTrim ?? 0xffffff);
+  addVox(serverTray, 0, 0.06, 0, 1.32, 0.04, 1.32, st.counterTop ?? 0xf1f5f9);
   const serverDishSlot = new THREE.Group();
   serverDishSlot.position.y = 0.08;
   serverTray.add(serverDishSlot);
@@ -469,9 +534,9 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
   const procGroup = new THREE.Group();
   procGroup.position.set(-0.82, 1.08, -1.9);
   scene.add(procGroup);
-  addVox(procGroup, 0, 0.24, 0, 1.25, 0.44, 1.25, 0x222e53);
+  addVox(procGroup, 0, 0.24, 0, 1.25, 0.44, 1.25, st.trimDark ?? 0x222e53);
   addVox(procGroup, 0, 0.72, 0, 1.08, 0.65, 1.08, 0xe0f2fe, 0xbae6fd, 0.1, 0.55);
-  addVox(procGroup, 0, 1.1, 0, 0.96, 0.14, 0.96, 0xfff0e7);
+  addVox(procGroup, 0, 1.1, 0, 0.96, 0.14, 0.96, st.counterTop ?? 0xfff0e7);
   const procBlades = new THREE.Group();
   procBlades.position.set(0, 0.58, 0);
   addVox(procBlades, 0, 0, 0, 0.72, 0.08, 0.16, 0x94a3b8);
@@ -504,7 +569,7 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
   addVox(skilletGroup, 0, 0.48, 0.58, 1.35, 0.22, 0.14, 0x1e293b);
   addVox(skilletGroup, -0.58, 0.48, 0, 0.14, 0.22, 1.15, 0x1e293b);
   addVox(skilletGroup, 0.58, 0.48, 0, 0.14, 0.22, 1.15, 0x1e293b);
-  addVox(skilletGroup, 0, 0.48, 0.95, 0.22, 0.14, 0.72, 0x7d2953);
+  addVox(skilletGroup, 0, 0.48, 0.95, 0.22, 0.14, 0.72, st.applianceAccent ?? 0x7d2953);
   const skilletContents = new THREE.Group();
   skilletContents.position.y = 0.44;
   skilletGroup.add(skilletContents);
@@ -521,9 +586,9 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
   const ovenGroup = new THREE.Group();
   ovenGroup.position.set(2.65, 1.08, -1.9);
   scene.add(ovenGroup);
-  addVox(ovenGroup, 0, 0.78, 0, 1.72, 1.48, 1.65, 0x222e53);
-  addVox(ovenGroup, 0, 1.62, 0, 1.86, 0.2, 1.76, 0x7d2953);
-  addVox(ovenGroup, 0, 0.72, 0.82, 1.24, 0.9, 0.1, 0x222e53);
+  addVox(ovenGroup, 0, 0.78, 0, 1.72, 1.48, 1.65, st.trimDark ?? 0x222e53);
+  addVox(ovenGroup, 0, 1.62, 0, 1.86, 0.2, 1.76, st.applianceAccent ?? 0x7d2953);
+  addVox(ovenGroup, 0, 0.72, 0.82, 1.24, 0.9, 0.1, st.trimDark ?? 0x222e53);
   const ovenGlassMat = new THREE.MeshLambertMaterial({ color: 0xffcaa8, emissive: 0xf97316, emissiveIntensity: 0.18 });
   const ovenGlass = new THREE.Mesh(unitGeo, ovenGlassMat);
   ovenGlass.position.set(0, 0.72, 0.88);
@@ -543,11 +608,11 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
   kettleGroup.position.set(4.3, 1.08, -2.05);
   scene.add(kettleGroup);
   addVox(kettleGroup, 0, 0.1, 0, 1.4, 0.18, 1.4, 0x334155);
-  addVox(kettleGroup, -0.15, 0.56, 0, 0.88, 0.78, 0.88, 0x7d2953);
-  addVox(kettleGroup, -0.15, 1.02, 0, 0.65, 0.14, 0.65, 0xfff0e7);
-  addVox(kettleGroup, -0.15, 1.15, 0, 0.22, 0.14, 0.22, 0x222e53);
-  addVox(kettleGroup, 0.42, 0.62, 0, 0.36, 0.16, 0.16, 0xfff0e7);
-  addVox(kettleGroup, -0.68, 0.6, 0, 0.2, 0.48, 0.18, 0x222e53);
+  addVox(kettleGroup, -0.15, 0.56, 0, 0.88, 0.78, 0.88, st.kettleBody ?? 0x7d2953);
+  addVox(kettleGroup, -0.15, 1.02, 0, 0.65, 0.14, 0.65, st.counterTop ?? 0xfff0e7);
+  addVox(kettleGroup, -0.15, 1.15, 0, 0.22, 0.14, 0.22, st.trimDark ?? 0x222e53);
+  addVox(kettleGroup, 0.42, 0.62, 0, 0.36, 0.16, 0.16, st.counterTop ?? 0xfff0e7);
+  addVox(kettleGroup, -0.68, 0.6, 0, 0.2, 0.48, 0.18, st.trimDark ?? 0x222e53);
   addVox(kettleGroup, 0.48, 0.36, 0.36, 0.42, 0.42, 0.42, 0xffffff);
   const kettleContents = new THREE.Group();
   kettleContents.position.set(-0.15, 1.25, 0);
@@ -583,9 +648,9 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
   const bellGroup = new THREE.Group();
   bellGroup.position.set(3.9, 1.08, 2.4);
   scene.add(bellGroup);
-  addVox(bellGroup, 0, 0.1, 0, 1.28, 0.18, 1.28, 0x222e53);
+  addVox(bellGroup, 0, 0.1, 0, 1.28, 0.18, 1.28, st.trimDark ?? 0x222e53);
   addVox(bellGroup, 0, 0.42, 0, 1.05, 0.46, 1.05, 0xfbe05c, 0xf5a623, 0.25);
-  addVox(bellGroup, 0, 0.72, 0, 0.34, 0.2, 0.34, 0xfff0e7);
+  addVox(bellGroup, 0, 0.72, 0, 0.34, 0.2, 0.34, st.counterTop ?? 0xfff0e7);
   const bellRing = makeRing(1.8, 1.8);
   bellGroup.add(bellRing);
   const bellHit = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.75, 1.58), new THREE.MeshBasicMaterial({ visible: false }));
@@ -604,8 +669,8 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
     g.position.set(x, 1.08, z);
     scene.add(g);
 
-    addVox(g, 0, 0.08, 0, 1.42, 0.16, 1.42, 0x222e53);
-    addVox(g, 0, 0.18, 0, 1.24, 0.06, 1.24, 0xfff0e7);
+    addVox(g, 0, 0.08, 0, 1.42, 0.16, 1.42, st.trimDark ?? 0x222e53);
+    addVox(g, 0, 0.18, 0, 1.24, 0.06, 1.24, st.counterTop ?? 0xfff0e7);
     const model = buildFoodMesh(ing.id, ING_DIVISOR, 1.08);
     model.position.y = 0.21;
     g.add(model);

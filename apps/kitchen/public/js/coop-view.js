@@ -8,6 +8,8 @@ import { PLAYERS, SIDES, sideOfX, togetherSummaryHtml, addPlayTogetherAgain } fr
 import { INGREDIENTS, ING_MAP, STATIONS, formatMeasure, stepToEmoji } from "./recipes.js";
 import { STAGES, isOpen } from "./stages.js";
 import { CHEFS, chefOpen, introForTwo } from "./chefs.js";
+import { STYLES } from "./styles.js";
+import { createRunTracker, mountUnlockReveal } from "./kit/unlocks.js";
 import { currentStep, neededIngredients, shortNextPrompt, tapIngredient, tapStation, measureAdd, measureDump, measurePour } from "./kitchen.js";
 import { newCoop, coopTick, takeOrder, coopScore, coopStars, coopTimeLeft, heldBy } from "./coop.js";
 import { createKitchenScene, loadModels, MODELS } from "./scene.js";
@@ -21,10 +23,11 @@ const dishEmoji = (dish) => {
 
 /** Run one round for two. `ctx`: app, stage, chefs {blue, red}, sayQueued, route, starsOf, starsById, progressId, GAMES. */
 export function viewPlayTogether(ctx) {
-  const { app, stage, chefs, sayQueued, route, starsOf, starsById, progressId, GAMES } = ctx;
+  const { app, stage, chefs, styleId = "classic", sayQueued, route, starsOf, starsById, progressId, GAMES } = ctx;
   const si = STAGES.indexOf(stage);
   document.body.classList.add("in-game", "kitchen-game");
   const unlockedBefore = new Set(CHEFS.filter((ch) => chefOpen(ch, starsById)).map((ch) => ch.id));
+  const tracker = createRunTracker({ S, items: STYLES, starsById });
   const co = newCoop({ stage, chefs, expertTimers: !!S.settings().expertTimers });
   const st = co.stage; // the stage as played by two (more patience, stars a pair can reach)
   const sound = () => S.settings().sounds !== false;
@@ -326,11 +329,18 @@ export function viewPlayTogether(ctx) {
         if (ev.error && to && !ev.soft) { const cue = shortNextPrompt(pane[to].g); if (cue) sayQueued(`${NAME[to]}: ${cue}`, { dropIfBusy: true }); }
         else if (ev.soft && to) sayQueued(`${NAME[to]}: ${ev.title}`, { dropIfBusy: true });
       } else if (ev.type === "serve") {
+        tracker.bump("dishes", 1);
+        tracker.maxStat("bestStreak", co.streak);
         showToast(ev.banner.badge, ev.banner.title, ev.banner.body, false, ev.player);
         sayQueued(vary("k2-serve", [`${NAME[ev.player]} served ${ev.dish.shortName}!`, `Yum! ${ev.dish.shortName}!`, `Hooray, ${NAME[ev.player]}!`, "Another happy guest!"]), { dropIfBusy: true });
-      } else if (ev.type === "sideServe") showToast(`+${ev.sideDrink.pts} Side!`, ev.sideDrink.name, ev.sideDrink.liner, false, to);
-      else if (ev.type === "finish") finish();
-      else if (to && pane[to]?.scene && ["arc", "bounce", "knife", "bell", "shake", "serve", "sideServe", "burst", "burn", "hop"].includes(ev.type)) pane[to].scene.handleEvents([ev]);
+      } else if (ev.type === "sideServe") {
+        tracker.bump("sideDrinks", 1);
+        showToast(`+${ev.sideDrink.pts} Side!`, ev.sideDrink.name, ev.sideDrink.liner, false, to);
+      } else if (ev.type === "finish") finish();
+      else {
+        if (ev.type === "knife") tracker.bump("chops", 1);
+        if (to && pane[to]?.scene && ["arc", "bounce", "knife", "bell", "shake", "serve", "sideServe", "burst", "burn", "hop"].includes(ev.type)) pane[to].scene.handleEvents([ev]);
+      }
     }
   }
 
@@ -356,6 +366,11 @@ export function viewPlayTogether(ctx) {
     if (fresh.length) fin?.insertAdjacentHTML("afterend", `<p class="finish-unlock">🎉 ${fresh.map((ch) => `<b>${esc(ch.name)}</b>`).join(" and ")} joined the kitchen!</p>`);
     fin?.insertAdjacentHTML("afterend", `${sum.html}<p class="muted">best streak ${co.bestStreak}${co.lost ? ` · ${co.lost} ${co.lost === 1 ? "guest" : "guests"} moved along` : ""}</p>`);
     addPlayTogetherAgain(app, { onAgain: route });
+    tracker.checkNow({ starsById });
+    const freshStyles = tracker.takeFresh();
+    if (freshStyles.length) {
+      mountUnlockReveal(app, { items: freshStyles, S, category: "kitchenStyle" });
+    }
     const all = app.querySelector('.finish .finish-links a[href="https://angelio.org/"]');
     if (all) all.href = GAMES;
     whenQuiet().then(() => { if (alive) sayQueued(sum.spoken); });
@@ -395,7 +410,7 @@ export function viewPlayTogether(ctx) {
     if (!alive || ended) return;
     for (const id of SIDES) {
       const p = pane[id];
-      p.scene = createKitchenScene(p.canvas, { models, narrow: true, onContextLost: () => showToast("Display Reset", "Restoring 3D View", "Tap to continue cooking!", true) });
+      p.scene = createKitchenScene(p.canvas, { models, narrow: true, styleId, onContextLost: () => showToast("Display Reset", "Restoring 3D View", "Tap to continue cooking!", true) });
       p.scene.setChef(p.g.chef);
       p.scene.resize();
     }

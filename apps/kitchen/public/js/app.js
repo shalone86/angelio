@@ -15,6 +15,11 @@ import { registerGamepadHandler } from "./kit/gamepad.js";
 import { INGREDIENTS, ING_MAP, STATIONS, formatMeasure, stepToEmoji } from "./recipes.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
 import { CHEFS, chefById, chefOpen, houseOf, introFor } from "./chefs.js";
+import { STYLES, styleById } from "./styles.js";
+import {
+  getUnlockState, isItemOpen, equippedItem, createRunTracker,
+  renderUnlockDock, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts,
+} from "./kit/unlocks.js";
 import {
   newGame, tick, tapIngredient, tapStation, measureAdd, measureDump, measurePour,
   currentStep, neededIngredients, shortNextPrompt, timeLeft, multOf, starsFor,
@@ -84,12 +89,14 @@ const route = createRouter(
     before() {
       resetSpeech();
       FX.clearFx();
+      clearToasts();
       document.body.classList.remove("in-game", "kitchen-game");
     },
   }
 );
 
 let lastPair = null; // the two chefs picked in the Play-together setup (kept for "Play together again")
+let pendingStyle = null; // kitchen style picked in the Play-together setup
 const progressId = (st) => st.progress ?? `kitchen-${st.id}`;
 const bestKey = (st) => (st.id === "cold" ? "best" : `best-${st.id}`);
 const starsOf = (st) => S.progress(progressId(st)).stars;
@@ -98,6 +105,7 @@ const myChef = () => {
   const c = chefById(S.settings().chef);
   return chefOpen(c, starsById) ? c : CHEFS[0];
 };
+const myStyle = () => equippedItem(S, STYLES, "kitchenStyle", { starsById }) ?? STYLES[0];
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 
 const playStage = () => pickPlay({ stages: STAGES, isOpen, starsOf, last: S.settings().lastStage });
@@ -167,8 +175,10 @@ function viewHome(menu = false, silent = false) {
       </div>
       <p class="char-perk"><b>${cur.icon} ${esc(cur.name)} (${esc(cur.skill)}):</b> ${esc(cur.blurb)}</p>
     </section>
+    ${renderUnlockDock({ items: STYLES, category: "kitchenStyle", label: "Kitchen Trim & Outfits", S, starsById })}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
+  wireUnlockDock(app, { items: STYLES, category: "kitchenStyle", S, starsById });
 
   app.querySelectorAll("[data-opt]").forEach((btn) =>
     btn.addEventListener("click", () => {
@@ -209,15 +219,23 @@ function viewHome(menu = false, silent = false) {
     const last = STAGES.find((x, i) => x.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
     const open = CHEFS.filter((c) => chefOpen(c, starsById));
     const second = open.find((c) => c.id !== cur.id) ?? cur;
+    const stUnlock = getUnlockState(S);
     openTogetherSetup({
       choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (x, i) => `Get two stars in ${(x.after ? stageById(x.after) : STAGES[i - 1]).name} to open ${x.name}.`),
       chosen: last.id,
-      characters: {
-        label: "Chef", perPlayer: true, chosen: { blue: cur.id, red: second.id },
-        choices: CHEFS.map((c) => ({ id: c.id, label: `${c.icon} ${c.short}`, ...(chefOpen(c, starsById) ? {} : { locked: `Get 2 stars in ${stageById(c.opens.stage).name} to unlock ${c.name}.` }) })),
-      },
-      onPlay: (id, _2, chars) => {
+      characters: [
+        {
+          label: "Chef", perPlayer: true, chosen: { blue: cur.id, red: second.id },
+          choices: CHEFS.map((c) => ({ id: c.id, label: `${c.icon} ${c.short}`, ...(chefOpen(c, starsById) ? {} : { locked: `Get 2 stars in ${stageById(c.opens.stage).name} to unlock ${c.name}.` }) })),
+        },
+        {
+          label: "Kitchen Style", chosen: pendingStyle ?? myStyle().id,
+          choices: STYLES.map((s) => ({ id: s.id, label: `${s.icon} ${s.short}`, ...(isItemOpen(s, { state: stUnlock, starsById }) ? {} : { locked: s.goal?.text ?? "Play more to unlock" }) })),
+        },
+      ],
+      onPlay: (id, _2, [chars, styleId]) => {
         lastPair = { blue: chefById(chars?.blue), red: chefById(chars?.red) };
+        pendingStyle = styleId;
         armTogether();
         const to = `#/play/${id}`, same = location.hash === to;
         location.hash = to;
@@ -241,13 +259,15 @@ function viewPlay(stageId) {
     return;
   }
   if (!daily) S.setSetting("lastStage", stage.id);
+  const activeStyle = two && pendingStyle && isItemOpen(styleById(pendingStyle), { state: getUnlockState(S), starsById }) ? styleById(pendingStyle) : myStyle();
   if (two) {
     const pair = lastPair ?? { blue: myChef(), red: CHEFS.find((c) => c.id !== myChef().id && chefOpen(c, starsById)) ?? CHEFS[0] };
-    return viewPlayTogether({ app, stage, chefs: pair, sayQueued, route, starsOf, starsById, progressId, GAMES });
+    return viewPlayTogether({ app, stage, chefs: pair, styleId: activeStyle.id, sayQueued, route, starsOf, starsById, progressId, GAMES });
   }
   document.body.classList.add("in-game", "kitchen-game");
 
   const who = myChef();
+  const tracker = createRunTracker({ S, items: STYLES, starsById });
   const unlockedBefore = new Set(CHEFS.filter((ch) => chefOpen(ch, starsById)).map((ch) => ch.id));
   const initSec = stage.endless ? 0 : stage.length;
   const clock0 = `${Math.floor(initSec / 60)}:${String(initSec % 60).padStart(2, "0")}`;
@@ -597,6 +617,8 @@ function viewPlay(stageId) {
     for (const ev of events) {
       if (ev.type === "sfx") {
         playSfx(ev.name, ev.idx ?? 0, S.settings().sounds !== false);
+      } else if (ev.type === "knife") {
+        tracker.bump("chops", 1);
       } else if (ev.type === "banner") {
         showToast(ev.badge, ev.title, ev.body, ev.error);
         if (ev.error) {
@@ -604,9 +626,12 @@ function viewPlay(stageId) {
           if (cue) sayQueued(cue, { dropIfBusy: true });
         }
       } else if (ev.type === "serve") {
+        tracker.bump("dishes", 1);
+        tracker.maxStat("bestStreak", g.streak);
         coach.done("kitchen-serve");
         showToast(ev.banner.badge, ev.banner.title, ev.banner.body, false);
       } else if (ev.type === "sideServe") {
+        tracker.bump("sideDrinks", 1);
         showToast(`+${ev.sideDrink.pts} Side!`, ev.sideDrink.name, ev.sideDrink.liner, false);
       } else if (ev.type === "finish") {
         finish();
@@ -708,6 +733,21 @@ function viewPlay(stageId) {
         "afterend",
         `${bestLine}<p class="muted">${g.dishesDone} ${g.dishesDone === 1 ? "dish" : "dishes"} served · best streak ${g.bestStreak}${g.sideDrinksServed ? ` · ${g.sideDrinksServed} side drinks` : ""}${stars < 3 ? ` · ${stage.star3} for three stars` : ""}</p>`
       );
+
+    tracker.checkNow({ starsById });
+    const freshStyles = tracker.takeFresh();
+    const freshStyleIds = new Set(freshStyles.map((x) => x.id));
+    let stylePickCtl = null;
+    const stylePickHtml = renderFinishUnlockPick({ items: STYLES, category: "kitchenStyle", label: "Kitchen style for next run", S, starsById, freshIds: freshStyleIds });
+    if (stylePickHtml) {
+      const finishPicks = app.querySelectorAll(".finish .finish-pick");
+      const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
+      anchor?.insertAdjacentHTML("afterend", stylePickHtml);
+      stylePickCtl = wireFinishUnlockPick(app, { items: STYLES, category: "kitchenStyle", S });
+    }
+    if (freshStyles.length) {
+      mountUnlockReveal(app, { items: freshStyles, S, category: "kitchenStyle", onEquip: (item) => stylePickCtl?.sync?.(item.id) });
+    }
 
     const all = app.querySelector('.finish .finish-links a[href="https://angelio.org/"]');
     if (all) all.href = GAMES;
@@ -923,11 +963,36 @@ function viewPlay(stageId) {
 
     scene = createKitchenScene(canvas, {
       models,
+      styleId: activeStyle.id,
       onContextLost: () => {
         showToast("Display Reset", "Restoring 3D View", "Tap to continue cooking!", true);
       },
     });
     scene.setChef(who);
+    window.__kitchen = {
+      getState: () => ({ style: activeStyle.id, chef: who.id, score: g.score, dishesDone: g.dishesDone, handsClean }),
+      skipWash: () => { startCooking(); },
+      stepOne: () => {
+        if (!handsClean) { startCooking(); return; }
+        if (g.measuring) {
+          const res = g.measuring.current < g.measuring.target ? measureAdd(g) : measurePour(g);
+          handleEvents(res.events); renderUI(); return;
+        }
+        if (g.burntStation) { handleEvents(tapStation(g, "trash").events); renderUI(); return; }
+        if (g.cooking?.done) { handleEvents(tapStation(g, "plate").events); renderUI(); return; }
+        if (g.cooking) { g.cooking.elapsed = g.cooking.duration; handleEvents(tick(g, 0.05).events); renderUI(); return; }
+        const st = currentStep(g);
+        if (!st) return;
+        if (st.type === "gather" || st.type === "measure") {
+          const need = neededIngredients(g);
+          if (need.length) handleEvents(tapIngredient(g, need[0]).events);
+        } else if (st.station) {
+          handleEvents(tapStation(g, st.station).events);
+        }
+        renderUI();
+      },
+      finish: (score = g.score) => { g.score = score; g.over = true; finish(); },
+    };
     scene.resize();
     renderUI();
     updateWorldLabels();
