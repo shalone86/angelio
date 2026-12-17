@@ -192,10 +192,11 @@
       const sc = new THREE.Scene(); sc.background = new THREE.Color("#000000");
       away[name] = { scene: sc, set: SETS[a.set](THREE, sc, a), spec: a };
     }
-    // Eliminates shadow-map acne seams between touching voxel faces on sunlit outdoor sets.
+    // Eliminates shadow-map acne seams between touching voxel faces on outdoor/church sets.
     for (const sc of [scene, ...Object.values(away).map((a) => a.scene)]) {
       sc.traverse((o) => {
         if (o.isLight && o.castShadow && o.shadow) {
+          if (o.shadow.mapSize.width <= 512) o.shadow.mapSize.set(1024, 1024);
           if (!o.shadow.bias) o.shadow.bias = -0.002;
           if (!o.shadow.normalBias) o.shadow.normalBias = 0.035;
         }
