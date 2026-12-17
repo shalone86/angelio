@@ -10,7 +10,8 @@ export const EXTRA_COPIES = [["kit/kids.js", "hub/public/js/kids.js"], ["kit/kid
   ["kit/sw-offline.js", "hub/public/js/sw-offline.js"], ["kit/sw-offline.js", "apps/articulate/public/js/sw-offline.js"],
   ["kit/emoji-fallback.js", "hub/public/js/emoji-fallback.js"], ["kit/emoji-fallback.js", "apps/articulate/public/js/emoji-fallback.js"],
   ["kit/gamepad.js", "hub/public/js/gamepad.js"], ["kit/gamepad.js", "apps/articulate/public/js/gamepad.js"],
-  ["kit/stickers.js", "hub/public/js/stickers.js"]]; // the hub's diorama prices Prize Boxes with the same rules
+  ["kit/stickers.js", "hub/public/js/stickers.js"], // the hub's diorama prices Prize Boxes with the same rules
+  ["kit/arcade-music.js", "workshop/three/arcade-music.js"]]; // the games' chant music; the workshop's music tests use the same file
 export const KIT_FILES = fs.readdirSync("kit").filter((f) => f.endsWith(".js"));
 if (process.argv[1]?.endsWith("kit-sync.mjs")) {
   let changed = 0;
