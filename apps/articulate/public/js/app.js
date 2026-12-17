@@ -1101,7 +1101,7 @@ function viewSentences() {
       <span class="muted small" id="sen-count"></span>
     </div>
     <div class="game sentence-game" id="sen"></div>
-    <div class="bottom-bar">
+    <div class="bottom-bar" id="sen-bar" data-cat="nasal">
       <button class="btn bar-nav" id="sen-prev" aria-label="Previous sentence">◀</button>
       <button class="btn flip-btn" id="sen-next">Next →</button>
     </div>`);
@@ -1153,6 +1153,8 @@ function showSentence(item) {
   if (prev) prev.disabled = ss.history.length < 2;
   const game = document.getElementById("sen");
   game.dataset.cat = item.cat;
+  const bar = document.getElementById("sen-bar");
+  if (bar) bar.dataset.cat = item.cat;
   game.innerHTML = `
     <p class="muted small sen-sound">Sound: <a data-cat="${item.cat}" href="#/c/${item.cardId}">${esc(item.label)}</a>${store.sentenceWon(item.text) ? " · ✅ said well before" : ""}</p>
     <p class="say-sentence" id="sen-text">${practiceWordsHtml(item.text, item.targets)}</p>
@@ -1239,7 +1241,7 @@ function viewTalk() {
     </div>
     <p class="scene-note">${scene.emoji} ${esc(scene.scene)} <span class="muted">You’re Ana. I’ll be the ${esc(scene.them.toLowerCase())}.</span></p>
     <div class="convo" id="convo" data-cat="affricate" aria-live="polite"></div>
-    <div class="bottom-bar">
+    <div class="bottom-bar" data-cat="affricate">
       <button class="btn bar-nav" id="talk-restart" aria-label="Start over">↺</button>
       <button class="btn flip-btn" id="talk-skip">Skip line →</button>
     </div>`);
