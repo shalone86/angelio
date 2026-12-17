@@ -464,7 +464,7 @@ export function buildByzantineSanctuary(THREE, scene, { yBase = 1.0, altarZ = -1
   altarL.position.set(0, yBase + 1.4 * aS, altarZ + 0.6 * aS);
   g.add(altarL);
 
-  // High Place (Synthronon): Bishop's chair centered against apse wall + Priest chairs on either side (facing +z)
+  // Bishop & Priest chairs off to the right of the altar, angled inward toward the Holy Table
   const vSize = 0.05 * aS * 1.15;
   const addChair = (bishop, x, z, ry) => {
     const m = chairVox(bishop).mesh(THREE, vSize, { mat: { emissive: new THREE.Color("#141008") } });
@@ -475,9 +475,8 @@ export function buildByzantineSanctuary(THREE, scene, { yBase = 1.0, altarZ = -1
     g.add(cg);
     return cg;
   };
-  addChair(true, 0, synthrononZ, 0);
-  addChair(false, -chairSpread, synthrononZ + 0.3, 0.22);
-  addChair(false, chairSpread, synthrononZ + 0.3, -0.22);
+  addChair(true, chairSpread * 1.45, synthrononZ + 1.0, -0.55);
+  addChair(false, chairSpread * 0.85, synthrononZ + 0.25, -0.28);
 
   return g;
 }

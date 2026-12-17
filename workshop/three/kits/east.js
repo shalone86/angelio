@@ -132,11 +132,71 @@
     scene.add(m);
   };
 
-  SETS["byzantine-church"] = function (THREE, scene) {
+  SETS["byzantine-church"] = function (THREE, scene, opts = {}) {
     scene.background = new THREE.Color("#1a1018");
     const box = boxer(THREE, scene);
-    for (let x = -8; x < 8; x++) for (let z = -12; z < 10; z++) box(0.5, 0.04, 0.5, (x + z) & 1 ? "#8a5a4a" : "#c8b498", x * 0.5 + 0.25, -0.02, z * 0.5 + 0.25, { cast: false });
-    box(0.2, 6.2, 11.2, "#d8c4a0", -4, 3.1, -0.5); box(0.2, 6.2, 11.2, "#d8c4a0", 4, 3.1, -0.5, { cast: false }); box(8, 6.2, 0.2, "#c8b090", 0, 3.1, -6.0);
+    // Floor extending through the full church (z: -6.0 .. +6.0)
+    for (let x = -8; x < 8; x++) for (let z = -12; z < 12; z++) box(0.5, 0.04, 0.5, (x + z) & 1 ? "#8a5a4a" : "#c8b498", x * 0.5 + 0.25, -0.02, z * 0.5 + 0.25, { cast: false });
+    // Side walls, back apse wall, and front entrance wall with wooden double doors (360-degree enclosure)
+    const H = 6.2, dz = 5.8, DW = 2.2, DH = 2.6;
+    box(0.2, H, 12.0, "#d8c4a0", -4, H / 2, -0.1);
+    box(0.2, H, 12.0, "#d8c4a0", 4, H / 2, -0.1, { cast: false });
+    box(8.0, H, 0.2, "#c8b090", 0, H / 2, -6.0);
+    // Front wall around the central double doors
+    box((8 - DW) / 2, H, 0.2, "#d8c4a0", -(DW / 2 + (8 - DW) / 4), H / 2, dz, { cast: false });
+    box((8 - DW) / 2, H, 0.2, "#d8c4a0", DW / 2 + (8 - DW) / 4, H / 2, dz, { cast: false });
+    box(DW, H - DH, 0.2, "#d8c4a0", 0, DH + (H - DH) / 2, dz, { cast: false });
+    for (const sx of [-1, 1]) {
+      const cx = sx * DW / 4;
+      box(DW / 2 - 0.02, DH, 0.08, "#6a3e20", cx, DH / 2, dz, { cast: false });
+      for (const py of [0.65, 1.75]) for (const s2 of [-1, 1]) box(DW / 4 - 0.14, py < 1 ? 0.75 : 1.1, 0.03, "#7e4c28", cx + s2 * DW / 8, py, dz - 0.055, { cast: false });
+      box(0.06, 0.06, 0.04, "#2a2420", cx - sx * (DW / 4 - 0.1), 1.25, dz - 0.08, { cast: false });
+    }
+    box(DW + 0.3, 0.18, 0.28, "#c9a640", 0, DH + 0.09, dz, { cast: false });
+    for (const sx of [-1, 1]) box(0.14, DH, 0.28, "#c9a640", sx * (DW / 2 + 0.07), DH / 2, dz, { cast: false });
+    // Exterior step, path, lawn, gabled roof & sunlit dome drum + cupola (looks complete from outside too)
+    box(DW + 1.2, 0.12, 0.8, "#c8bca4", 0, 0.06, dz + 0.45, { cast: false });
+    box(DW + 0.4, 0.03, 4.5, "#b8ab92", 0, -0.035, dz + 3.0, { cast: false });
+    box(24, 0.02, 24, "#6f8f4a", 0, -0.06, 0, { cast: false });
+    // Ceiling around central 4.2x4.2 dome opening centered at (0, 6.2, -0.6)
+    const dcx = 0, dcz = -0.6, dHalf = 2.1;
+    box(8.4, 0.16, 3.4, "#8a6a48", 0, H + 0.08, -4.4, { cast: false });
+    box(8.4, 0.16, 4.4, "#8a6a48", 0, H + 0.08, 3.7, { cast: false });
+    box(2.1, 0.16, 4.2, "#8a6a48", -3.15, H + 0.08, dcz, { cast: false });
+    box(2.1, 0.16, 4.2, "#8a6a48", 3.15, H + 0.08, dcz, { cast: false });
+    for (const bz of [-4.6, -3.2, 2.2, 4.0]) box(8.0, 0.16, 0.16, "#5e3a1e", 0, H - 0.08, bz, { cast: false });
+    for (const s of [-1, 1]) {
+      box(4.4, 0.14, 0.18, "#c9a640", dcx, H - 0.04, dcz + s * dHalf, { cast: false });
+      box(0.18, 0.14, 4.4, "#c9a640", dcx + s * dHalf, H - 0.04, dcz, { cast: false });
+    }
+    // Sunlit Byzantine dome drum (y: 6.2..7.8) with 8 glowing arched clerestory windows + golden cupola + 3-bar cross
+    const drumH = 1.6, drumTop = H + drumH;
+    for (const s of [-1, 1]) {
+      // Z faces (north/south of drum)
+      box(4.4, 0.45, 0.18, "#c8b090", 0, H + 0.225, dcz + s * dHalf, { cast: false });
+      box(4.4, 0.35, 0.18, "#c8b090", 0, drumTop - 0.175, dcz + s * dHalf, { cast: false });
+      for (const bx of [-1.8, 0, 1.8]) box(0.7, drumH, 0.18, "#c8b090", bx, H + drumH / 2, dcz + s * dHalf, { cast: false });
+      // X faces (west/east of drum)
+      box(0.18, 0.45, 4.4, "#c8b090", dcx + s * dHalf, H + 0.225, dcz, { cast: false });
+      box(0.18, 0.35, 4.4, "#c8b090", dcx + s * dHalf, drumTop - 0.175, dcz, { cast: false });
+      for (const bz of [-1.8, 0, 1.8]) box(0.18, drumH, 0.7, "#c8b090", dcx + s * dHalf, H + drumH / 2, dcz + bz, { cast: false });
+      // 2 glowing amber dome windows on each of the 4 drum walls
+      for (const u of [-0.9, 0.9]) {
+        const wZ = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.85), new THREE.MeshBasicMaterial({ color: "#ffe6a8", side: THREE.DoubleSide }));
+        wZ.position.set(u, H + 0.86, dcz + s * (dHalf - 0.02)); scene.add(wZ);
+        const wX = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.85), new THREE.MeshBasicMaterial({ color: "#ffe6a8", side: THREE.DoubleSide }));
+        wX.rotation.y = Math.PI / 2; wX.position.set(dcx + s * (dHalf - 0.02), H + 0.86, dcz + u); scene.add(wX);
+      }
+    }
+    box(4.6, 0.22, 4.6, "#c9a640", dcx, drumTop + 0.11, dcz, { cast: false });
+    box(3.8, 0.45, 3.8, "#b87432", dcx, drumTop + 0.44, dcz, { cast: false });
+    box(2.4, 0.45, 2.4, "#d8a840", dcx, drumTop + 0.88, dcz, { cast: false });
+    // 3-bar Byzantine cross on roof dome
+    box(0.1, 0.9, 0.1, "#d8a840", dcx, drumTop + 1.55, dcz, { cast: false });
+    box(0.24, 0.07, 0.07, "#d8a840", dcx, drumTop + 1.82, dcz, { cast: false });
+    box(0.5, 0.07, 0.07, "#d8a840", dcx, drumTop + 1.62, dcz, { cast: false });
+    const fBar = box(0.28, 0.07, 0.07, "#d8a840", dcx, drumTop + 1.32, dcz, { cast: false }); fBar.rotation.z = -0.3;
+
     // the iconostasis: wall-to-wall wooden screen, two rows of icons, the royal doors in the middle, a cross on top
     const ix = -2.9;
     box(7.8, 0.12, 0.25, "#6e4526", 0, 0.06, -2.9);
@@ -153,34 +213,60 @@
       const hinge = new THREE.Group(); hinge.position.set(sx * 0.96, 0.95, -2.86); hinge.rotation.y = -sx * 1.3; scene.add(hinge);
       const d = box(0.92, 1.7, 0.06, "#d8a840", 0, 0, 0, { emissive: new THREE.Color("#3a2a08") }); hinge.add(d); d.position.x = -sx * 0.46;
     }
-    // Sanctuary behind the iconostasis: Holy Table (altar), High Place (Bishop's throne & flanking Priest chairs), and 3D Voxel Relief Mystical Supper mural
-    const az = -4.15;
+    // Sanctuary behind the iconostasis: Holy Table centered, Bishop & Priest chairs off to the RIGHT of the altar, and 3D Voxel Relief Mystical Supper mural
+    const az = -4.25;
     box(0.95, 0.8, 0.72, "#f2ead6", 0, 0.4, az); box(0.98, 0.06, 0.76, "#d8a840", 0, 0.82, az);
     box(0.24, 0.06, 0.32, "#d8a840", 0, 0.88, az + 0.05, { emissive: new THREE.Color("#3a2a08") });
     box(0.04, 0.5, 0.04, "#d8a840", 0, 1.3, az - 0.25); box(0.24, 0.04, 0.04, "#d8a840", 0, 1.42, az - 0.25);
-    for (const x of [-0.32, 0.32]) { box(0.04, 0.22, 0.04, "#f2e2b0", x, 0.96, az - 0.2); box(0.03, 0.05, 0.03, "#ffb347", x, 1.1, az - 0.2, { cast: false, emissive: new THREE.Color("#ff9a2a") }); }
+    const altarFlames = [];
+    for (const x of [-0.32, 0.32]) {
+      box(0.04, 0.22, 0.04, "#f2e2b0", x, 0.96, az - 0.2);
+      altarFlames.push(box(0.03, 0.05, 0.03, "#ffb347", x, 1.1, az - 0.2, { cast: false, emissive: new THREE.Color("#ff9a2a") }));
+    }
     const addChair = (bishop, x, z, ry) => {
       const m = chairVox(bishop).mesh(THREE, 0.048, { mat: { emissive: new THREE.Color("#141008") } });
       const cg = new THREE.Group(); cg.add(m); cg.position.set(x, 0, z); cg.rotation.y = ry; scene.add(cg);
     };
-    addChair(true, 0, -5.42, 0);
-    addChair(false, -0.85, -5.32, 0.25);
-    addChair(false, 0.85, -5.32, -0.25);
+    addChair(true, 1.85, -4.85, -0.55);
+    addChair(false, 1.15, -5.20, -0.28);
     voxelMural(THREE, scene, 7.6, 3.15, 1.65, -5.88);
-    // Side-wall framed gold-foil icons with candle sconces along left & right walls
-    for (const side of [-1, 1]) for (const [idx, z] of [-1.4, 0.1, 1.6].entries()) {
-      const wg = new THREE.Group(); wg.position.set(side * 3.88, 1.15, z); wg.rotation.y = side < 0 ? Math.PI / 2 : -Math.PI / 2; scene.add(wg);
-      const wb = boxer(THREE, wg); wb(0.8, 1.15, 0.06, "#5a341c", 0, 0.55, 0); wb(0.7, 1.05, 0.07, "#c9a640", 0, 0.55, 0.01);
-      const m = iconPanel(THREE, idx + (side > 0 ? 0 : 2), 9, 13, 0.05); m.scale.setScalar(1.45); m.position.set(0, 0.08, 0.05); wg.add(m);
-      wb(0.08, 0.05, 0.08, "#c9a640", 0, -0.1, 0.08); wb(0.03, 0.12, 0.03, "#f2e2b0", 0, -0.02, 0.08, { cast: false });
+    // Icons on ALL walls (side walls: 2 tiers along nave + sanctuary; front wall: flanking & above entrance doors)
+    const addWallIcon = (x, y, z, ry, k, w = 0.8, h = 1.15, sc = 1.45, withCandle = true) => {
+      const wg = new THREE.Group(); wg.position.set(x, y, z); wg.rotation.y = ry; scene.add(wg);
+      const wb = boxer(THREE, wg); wb(w, h, 0.06, "#5a341c", 0, 0.55, 0); wb(w * 0.88, h * 0.91, 0.07, "#c9a640", 0, 0.55, 0.01);
+      const m = iconPanel(THREE, k, 9, 13, 0.05); m.scale.setScalar(sc); m.position.set(0, 0.08, 0.05); wg.add(m);
+      if (withCandle) { wb(0.08, 0.05, 0.08, "#c9a640", 0, -0.1, 0.08); wb(0.03, 0.12, 0.03, "#f2e2b0", 0, -0.02, 0.08, { cast: false }); }
+    };
+    for (const side of [-1, 1]) {
+      const ry = side < 0 ? Math.PI / 2 : -Math.PI / 2;
+      [-4.5, -1.6, 0.2, 2.0, 3.8].forEach((z, idx) => addWallIcon(side * 3.88, 1.15, z, ry, idx + (side > 0 ? 0 : 2), 0.8, 1.15, 1.45, true));
+      [-1.6, 0.2, 2.0, 3.8].forEach((z, idx) => addWallIcon(side * 3.88, 3.35, z, ry, idx + (side > 0 ? 1 : 3), 0.8, 1.15, 1.45, false));
     }
+    [-2.55, 2.55].forEach((x, idx) => addWallIcon(x, 1.15, dz - 0.12, Math.PI, idx + 1, 0.9, 1.25, 1.55, true));
+    [-2.2, 0, 2.2].forEach((x, idx) => addWallIcon(x, 3.35, dz - 0.12, Math.PI, idx + 2, 0.8, 1.15, 1.45, false));
+
     box(2.0, 0.35, 0.1, "#d8a840", 0, 1.95, -2.84, { emissive: new THREE.Color("#3a2a08") });
     box(0.08, 0.7, 0.08, "#d8a840", 0, 3.55, -2.9); box(0.42, 0.08, 0.08, "#d8a840", 0, 3.68, -2.9);
-    // behind the doors: the altar's warm glow + overhead dome light shafts
-    const altarL = new THREE.PointLight("#ffcc80", 1.05, 5); altarL.position.set(0, 1.4, -4.0); scene.add(altarL);
-    domeBeam(THREE, scene, [-1.5, 5.8, -1.5], [-0.8, 0.1, -1.2]);
-    domeBeam(THREE, scene, [0, 6.0, -1.8], [0, 0.1, -1.5]);
-    domeBeam(THREE, scene, [1.5, 5.8, -1.5], [0.8, 0.1, -1.2]);
+    // behind the doors: the altar's warm glow + overhead dome light shafts pouring from the dome opening
+    const altarL = new THREE.PointLight("#ffcc80", 1.05, 5); altarL.position.set(0, 1.4, -4.1); scene.add(altarL);
+    domeBeam(THREE, scene, [-1.4, 6.8, -1.5], [-0.8, 0.1, -1.2]);
+    domeBeam(THREE, scene, [0, 7.2, -1.6], [0, 0.1, -1.4]);
+    domeBeam(THREE, scene, [1.4, 6.8, -1.5], [0.8, 0.1, -1.2]);
+    // Built-in tetrapod in the nave before the iconostasis (skipped automatically if lesson mounts PROPS.tetrapod)
+    const hasPropTetrapod = Object.values(opts?.props ?? {}).some((p) => p?.kit === "tetrapod" || p?.mark === "tetrapod");
+    const tetraFlames = [];
+    if (!hasPropTetrapod) {
+      const tg = new THREE.Group(), V = 0.04;
+      tg.position.set(0, 0, -1.3); scene.add(tg);
+      tg.add(tetrapodVox().mesh(THREE, V, { mat: { emissive: new THREE.Color("#1a0806") } }));
+      for (const x of [-5, 5]) {
+        const f = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.05, 0.025), new THREE.MeshBasicMaterial({ color: "#ffb347" }));
+        f.position.set((x + 0.5) * V, 20 * V + 0.025, 4.5 * V); tg.add(f); tetraFlames.push(f);
+      }
+      const icStand = new THREE.Group(); icStand.position.set(0.01, 16 * V + 0.16, 0); icStand.rotation.x = -0.3; tg.add(icStand);
+      const ic = iconPanel(THREE, 0, 7, 9, 0.036); ic.position.set(0, -0.16, 0); icStand.add(ic);
+      const tl = new THREE.PointLight("#ffc27a", 0.45, 2.2, 1.6); tl.position.set(0, 1.1, 0.25); tg.add(tl);
+    }
     // a candle stand (a brass tray on a stand) with thin candles, before the icon of Christ
     box(0.08, 0.8, 0.08, "#b8902a", 1.65, 0.4, -1.9); box(0.7, 0.06, 0.45, "#c9a640", 1.65, 0.82, -1.9);
     const tapers = [];
@@ -191,10 +277,10 @@
       tapers.push([c, f]);
     }
     const standL = new THREE.PointLight("#ffb060", 0, 3); standL.position.set(1.65, 1.2, -1.8); scene.add(standL);
-    // the horos: a ring chandelier hanging in the middle
+    // the horos: a ring chandelier suspended from the Byzantine dome
     const horos = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.035, 6, 24), new THREE.MeshLambertMaterial({ color: "#c9a640" }));
     horos.rotation.x = Math.PI / 2; horos.position.set(0, 2.7, -0.6); scene.add(horos);
-    for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2; box(0.01, 1.6, 0.01, "#8a7a50", Math.cos(a) * 0.37, 3.5, -0.6 + Math.sin(a) * 0.37, { cast: false }).rotation.z = Math.cos(a) * 0.4; }
+    for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2; box(0.012, 5.2, 0.012, "#8a7a50", Math.cos(a) * 0.37, 5.3, -0.6 + Math.sin(a) * 0.37, { cast: false }).rotation.z = Math.cos(a) * 0.14; }
     const hflames = [];
     for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; hflames.push(box(0.03, 0.06, 0.03, "#ffc860", Math.cos(a) * 0.75, 2.78, -0.6 + Math.sin(a) * 0.75, { cast: false, emissive: new THREE.Color("#ffa030") })); }
     const horosL = new THREE.PointLight("#ffd08a", 1.1, 6); horosL.position.set(0, 2.5, -0.6); scene.add(horosL);
@@ -208,10 +294,9 @@
         "kid-pray": { pos: [0.75, 0, 0.1], face: 2.7 },
         "mom-pray": { pos: [-1.2, 0, 0.3], face: -2.7 },
         "dad-pray": { pos: [1.5, 0, 0.6], face: 2.6 },
-        "holy-table": { pos: [0, 0, -4.85], face: 0 },
-        "bishop-chair": { pos: [0, 0, -5.05], face: 0 },
-        "priest-chair-l": { pos: [-0.85, 0, -4.98], face: 0.25 },
-        "priest-chair-r": { pos: [0.85, 0, -4.98], face: -0.25 },
+        "holy-table": { pos: [0, 0, -4.95], face: 0 },
+        "bishop-chair": { pos: [1.85, 0, -4.55], face: -0.55 },
+        "priest-chair": { pos: [1.15, 0, -4.85], face: -0.28 },
         // the Divine Liturgy: the tetrapod in the middle, two servers with candles by the priest, and more of the parish
         // standing in rows facing the icon screen (an aisle down the middle)
         tetrapod: { pos: [0, 0, -1.3] },
@@ -226,15 +311,24 @@
         "blessing-table": { pos: [-0.95, 0, -1.2] }, "blessing-top": { pos: [-0.95, 0.726, -1.2], face: 0.3 },
         "priest-blessing": { pos: [-1.05, 0, -1.75], face: 0.2 },
       },
-      solids: [[1.65, -1.9, 0.7, 0.45, 0.85], [0, -2.9, 7.6, 0.25, 3.0], [0, -4.15, 1.0, 0.8, 1.1]],
-      solidNames: ["the candle stand", "the icon screen", "the holy table"],
+      solids: [
+        [1.65, -1.9, 0.7, 0.45, 0.85], [0, -2.9, 7.6, 0.25, 3.0], [0, -4.25, 1.0, 0.8, 1.1],
+        ...(!hasPropTetrapod ? [[0, -1.3, 0.55, 0.55, 0.85]] : []),
+      ],
+      solidNames: [
+        "the candle stand", "the icon screen", "the holy table",
+        ...(!hasPropTetrapod ? ["the tetrapod"] : []),
+      ],
       shots: {
         wide: { pos: [0.4, 1.7, 4.4], look: [0, 1.6, -3.2] },
         liturgy: { pos: [0.3, 3.5, 5.2], look: [-0.05, 0.9, -1.3] },        // from up high at the back, over the people's heads
         icons: { pos: [0.2, 1.5, 0.9], look: [0, 1.6, -2.9] },
         stand: { pos: [0.6, 1.3, -0.4], look: [1.6, 0.95, -2.0] },
-        sanctuary: { pos: [2.25, 1.75, -3.45], look: [-0.25, 1.45, -5.2] },
+        sanctuary: { pos: [-1.6, 1.65, -3.4], look: [0.7, 1.3, -5.0] },
+        entrance: { pos: [0.2, 1.85, -0.4], look: [0, 2.0, 5.7] },
+        dome: { pos: [0.2, 1.5, 2.8], look: [0, 6.8, -0.6] },
         mural: { pos: [0.2, 2.3, 0.6], look: [0, 3.1, -5.8] },
+        outside: { pos: [6.8, 3.6, 13.5], look: [0, 3.0, 1.5] },
         blessing: { pos: [-0.5, 1.6, -0.1], look: [-0.98, 0.9, -1.35] },
         "blessing-wide": { pos: [0.9, 1.75, 1.7], look: [-0.85, 0.9, -1.45] },
       },
@@ -243,6 +337,8 @@
         tapers.forEach(([c, f], i) => { const on = lit * tapers.length > i; c.visible = f.visible = on; f.scale.y = 1 + Math.sin(idle * 11 + i) * 0.2; });
         standL.intensity = lit * 1.1;
         hflames.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 9 + i * 1.7) * 0.15; });
+        altarFlames.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 10 + i * 2.1) * 0.16; });
+        tetraFlames.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 11 + i * 1.4) * 0.18; });
       },
     };
   };
