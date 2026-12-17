@@ -472,7 +472,7 @@
 
   // ── the music ──
   const L = (id) => ({ kind: "lesson", id }), A = (id) => ({ kind: "arcade", id });
-  // Chant tones in the town use the gentler chords (plain held triads, softer drums) until he picks a style.
+  // Chant tones use the gentler chords (plain held triads, softer drums). His pick (Dec 17): Chip Bell over the chiptune band for all of them.
   for (const id of Object.keys(ArcadeMusic.SONGS)) if (/^(tone-|latin-|kyrie|trisagion|alleluia)/.test(id)) ArcadeMusic.SONGS["town-" + id] = { ...ArcadeMusic.SONGS[id], comp: "pad", kitVol: 0.75, swing: 0.1 };
   const PLAYLISTS = {
     advent: [L("veni-emmanuel"), A("kyrie-simple"), A("tone-6")],
@@ -490,7 +490,7 @@
   ];
   const isChant = (it) => it.kind === "arcade" && !LessonMusic.SONGS[it.id];
   const titleOf = (it) => (it.kind === "lesson" ? LessonMusic.SONGS[it.id].title : ArcadeMusic.SONGS[it.id].title).replace(/ \(.*\)$/, "").replace(/ · new tune$/, "");
-  const subOf = (it) => (it.kind === "lesson" ? "Acoustic jazz · " + LessonMusic.SONGS[it.id].style : isChant(it) ? (it.id.startsWith("tone-") ? "Eastern chant · chip flute" : "Chant · chip flute") : "Arcade · chip band");
+  const subOf = (it) => (it.kind === "lesson" ? "Acoustic jazz · " + LessonMusic.SONGS[it.id].style : isChant(it) ? (it.id.startsWith("tone-") ? "Eastern chant · Chip Bell" : "Chant · Chip Bell") : "Arcade · Chip Bell");
   const iconOf = (it) => (it.kind === "lesson" ? "🎹" : isChant(it) ? "☦️" : "👾");
   let shelf = "season", queue = [], qi = 0, playingItem = null, history = [], token = 0, out = null, endTimer = null, shuffle = true;
 
@@ -504,7 +504,7 @@
       const pack = await ArcadeMusic.preparePack(ctx); if (my !== token) return;
       const id = isChant(it) ? "town-" + it.id : it.id, s = ArcadeMusic.SONGS[id], len = ArcadeMusic.loopLength(id), t0 = ctx.currentTime + 0.12;
       const secs = Array.from({ length: TAKES }, (_, k) => ArcadeMusic.sectionFor(k, true, seed));
-      secs.forEach((sec, k) => ArcadeMusic.schedule(ctx, g, id, t0 + k * len, { style: isChant(it) ? "chipFlute" : "chipChorus", space: "wide", beat: true, section: sec, seed, pack, take: k }));
+      secs.forEach((sec, k) => ArcadeMusic.schedule(ctx, g, id, t0 + k * len, { style: "chipBell", band: "chip", space: s.space || "wide", beat: true, section: sec, seed, pack, take: k }));
       cur = { t0, spb: 60 / s.bpm, bpb: s.beats, len, secs, end: t0 + TAKES * len + 1.5 };
     } else {
       const s = LessonMusic.SONGS[it.id], render = (k) => LessonMusic.render(it.id, { take: k, seed, sampleRate: 24000, engine: window.VcslPack ? "vcsl" : "boba" });
@@ -595,7 +595,7 @@
     return "easter";
   }
   const autoSeason = seasonToday();
-  $("notes").innerHTML = "<ul><li>Tap a person: they wave and hop.</li><li>Songs rotate Main Theme, Breakdown and solos, so you can see the town change.</li><li>His own: the people, the Bell Tower house, tower and bell, the Diorama's props and lamb, the garden birds.</li><li>New, made in code (would go on the Drawings checklist): " + Object.values(D.newPieces).join(", ") + ".</li><li>All Saints: St. George, Cecilia, Francis, Peter and Lucy are stand-ins (his people with a halo and a symbol).</li><li>Chant tones use the gentler chords until you pick a style.</li></ul>";
+  $("notes").innerHTML = "<ul><li>Tap a person: they wave and hop.</li><li>Songs rotate Main Theme, Breakdown and solos, so you can see the town change.</li><li>Yours: the people, the Bell Tower house, tower and bell, the Diorama's props and lamb, the garden birds.</li><li>New, made in code (would go on the Drawings checklist): " + Object.values(D.newPieces).join(", ") + ".</li><li>All Saints: St. George, Cecilia, Francis, Peter and Lucy are stand-ins (his people with a halo and a symbol).</li><li>Tones and arcade songs play with your pick: Chip Bell over the chiptune band.</li></ul>";
   setSeason(autoSeason);
   paintBar();
   resize();

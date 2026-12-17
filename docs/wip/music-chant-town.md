@@ -50,5 +50,5 @@ season picker, Watch Town. Reuse his voxel models first; anything new shows in t
 - **Status:** the acoustic pack (lessons only) is on main and live (Watch sw v81, deploy 21:32Z). Tones and Music Town stay on this branch.
 - **His pick for the tones:** Chip Bell lead + all-chiptune band, for every tone. He likes styles 5, 6 and 7 (5 and 7 most), and wants each song in several styles kids can pick.
 - **Solos page:** `music-test/make-tone-solos.mjs` (Tone 8, styles 5-7, Play through or one part at a time). Style 6 has no drums except in its drum and percussion solos.
-- **Music Town:** `make-voxel-town.mjs` + `voxel-town.js` + `voxel-town.css` (WIP, not run yet).
-- **Next step:** build and check the voxel town page; then put Chip Bell + chip band on the tones in the games.
+- **Music Town:** `make-voxel-town.mjs` builds `music-test/voxel-town.html` from `voxel-town.js` + `voxel-town.css` (his voxel people, Bell Tower house, tower and bell, Diorama props). Node smoke test passed (all 6 seasons, sections change, pause, Watch Town); not seen in a browser yet.
+- **Next step:** his look at the town; then put Chip Bell + chip band on the tones in the games.
