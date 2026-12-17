@@ -235,6 +235,67 @@
 
   const sharedByCtx = new WeakMap();
   const kitsCache = new Map();
+  const packByCtx = new WeakMap();
+
+  function cloneToCtx(ctx, zonesOrDrums) {
+    const copyBuf = (srcBuf) => {
+      if (srcBuf.sampleRate === ctx.sampleRate) return srcBuf;
+      return srcBuf;
+    };
+    const mkBuf = (data, sr) => {
+      const b = ctx.createBuffer(1, data.length, sr);
+      b.getChannelData(0).set(data);
+      return b;
+    };
+    if (!zonesOrDrums) return null;
+    const zones = {};
+    for (const [k, list] of Object.entries(zonesOrDrums.rawZones)) {
+      zones[k] = list.map((z) => ({ midi: z.midi, buf: mkBuf(z.pcm, zonesOrDrums.sr), copyBuf }));
+    }
+    const drums = {};
+    for (const [k, z] of Object.entries(zonesOrDrums.rawDrums)) {
+      drums[k] = mkBuf(z.pcm, zonesOrDrums.sr);
+    }
+    return { zones, drums };
+  }
+
+  function preparePack(ctxOrRate) {
+    const VP = root.VcslPack;
+    if (!VP?.samples) return Promise.resolve(null);
+    const sr = typeof ctxOrRate === "number" ? ctxOrRate : ctxOrRate.sampleRate;
+    const cacheKey = `vcsl:${sr}`;
+    if (kitsCache.has(cacheKey)) return kitsCache.get(cacheKey);
+    const Off = root.OfflineAudioContext || root.webkitOfflineAudioContext;
+    const decCtx = typeof ctxOrRate === "object" && ctxOrRate.decodeAudioData
+      ? ctxOrRate
+      : Off ? new Off(1, 1, sr) : null;
+    if (!decCtx) return Promise.resolve(null);
+
+    const entries = Object.entries(VP.samples);
+    const p = Promise.all(entries.map(async ([id, info]) => {
+      const bin = atob(info.b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const buf = await decCtx.decodeAudioData(bytes.buffer.slice(0));
+      return [id, info.midi ?? null, buf.getChannelData(0).slice()];
+    })).then((decoded) => {
+      const rawZones = { piano: [], bass: [], kalimba: [], harp: [] };
+      const rawDrums = {};
+      for (const [id, m, pcm] of decoded) {
+        const inst = id.split("_")[0];
+        if (m != null && rawZones[inst]) rawZones[inst].push({ midi: m, pcm });
+        else rawDrums[id] = { pcm };
+      }
+      for (const list of Object.values(rawZones)) list.sort((a, b) => a.midi - b.midi);
+      const pack = { sr, rawZones, rawDrums };
+      kitsCache.set(cacheKey, Promise.resolve(pack));
+      kitsCache.set(`ready:${cacheKey}`, pack);
+      return pack;
+    }).catch(() => null);
+    kitsCache.set(cacheKey, p);
+    return p;
+  }
+
   function prepare(sampleRate = 48000) {
     const BS = root.BobaSynth;
     if (!BS) return Promise.resolve(null);
@@ -304,8 +365,15 @@
     const BS = root.BobaSynth;
     let sh = sharedByCtx.get(ctx);
     if (BS && !sh) { sh = BS.makeShared(ctx); sharedByCtx.set(ctx, sh); }
+    const rawPack = opts.pack ?? kitsCache.get(`ready:vcsl:${ctx.sampleRate}`);
+    let pack = null;
+    if (opts.engine === "vcsl" && rawPack) {
+      pack = packByCtx.get(ctx) || cloneToCtx(ctx, rawPack);
+      packByCtx.set(ctx, pack);
+    }
+    const usePack = !!(opts.engine === "vcsl" && pack);
     const kits = opts.kits ?? kitsCache.get(`ready:${ctx.sampleRate}`);
-    if (BS && !kits) prepare(ctx.sampleRate);
+    if (BS && !kits && !usePack) prepare(ctx.sampleRate);
 
     // ── Master rack: Boba reverb character + 1/8 echo + warm bus glue ──
     const master = ctx.createGain(); master.gain.value = opts.volume ?? 0.6;
@@ -337,17 +405,18 @@
 
     const busFor = (instId, sendOpts) => {
       const g = ctx.createGain();
+      if (usePack) { send(g, sendOpts); return g; }
       const ins = BS && sh ? BS.makeInsert(ctx, sh, instId) : null;
       if (ins) { g.connect(ins.input); send(ins.output, sendOpts); } else send(g, sendOpts);
       return g;
     };
     const leadId = song.lead || "epiano", accId = song.accent === undefined ? "musicBox" : song.accent, keysId = song.keys || "epiano", bassId = song.bass || "bassGuitar";
-    const leadBus = busFor(leadId, { rv: 0.48, ec: 0.7 });
-    const accBus = accId ? busFor(accId, { rv: 0.6, ec: 0.4 }) : null;
-    const keysBus = busFor(keysId, { rv: 0.52 });
-    const padBus = song.pad ? busFor(song.pad, { rv: 0.65 }) : null;
-    const bassBus = busFor(bassId, { rv: 0.06 });
-    const kitBus = ctx.createGain(); send(kitBus, { rv: 0.28 });
+    const leadBus = busFor(leadId, { rv: usePack ? 0.34 : 0.48, ec: usePack ? 0.38 : 0.7 });
+    const accBus = accId ? busFor(accId, { rv: usePack ? 0.42 : 0.6, ec: usePack ? 0.25 : 0.4 }) : null;
+    const keysBus = busFor(keysId, { rv: usePack ? 0.38 : 0.52 });
+    const padBus = song.pad ? busFor(song.pad, { rv: usePack ? 0.5 : 0.65 }) : null;
+    const bassBus = busFor(bassId, { rv: 0.05 });
+    const kitBus = ctx.createGain(); send(kitBus, { rv: usePack ? 0.22 : 0.28 });
 
     const instLead = BS?.instrumentById(leadId);
     const instAcc = accId ? BS?.instrumentById(accId) : null;
@@ -355,8 +424,39 @@
     const instPad = song.pad ? BS?.instrumentById(song.pad) : null;
     const instBass = BS?.instrumentById(bassId);
 
-    const playNote = (inst, m, t, dur, vel, bus) => {
+    const playSample = (bankName, m, ts, dur, vel, bus, lpHz, rel = 0.16, gainScale = 1.0) => {
+      const list = pack.zones[bankName];
+      if (!list?.length) return;
+      let best = list[0];
+      for (let i = 1; i < list.length; i++) if (Math.abs(list[i].midi - m) < Math.abs(best.midi - m)) best = list[i];
+      const src = ctx.createBufferSource();
+      src.buffer = best.buf;
+      src.playbackRate.value = 2 ** ((m - best.midi) / 12);
+      const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = lpHz;
+      const g = ctx.createGain(), amp = Math.min(1.0, Math.max(0.05, vel)) * gainScale;
+      g.gain.setValueAtTime(0, ts);
+      g.gain.linearRampToValueAtTime(amp, ts + 0.004);
+      g.gain.setTargetAtTime(0.0001, ts + Math.max(0.05, dur), rel);
+      src.connect(lp); lp.connect(g); g.connect(bus);
+      src.start(ts);
+      src.stop(ts + dur + rel * 5 + 0.15);
+    };
+
+    const playNote = (inst, m, t, dur, vel, bus, role = "lead") => {
       const ts = Math.max(0.005, t);
+      if (usePack) {
+        if (role === "bass") { playSample("bass", m, ts, dur, vel, bus, 700 + vel * 950, 0.09, 0.92); return; }
+        if (role === "keys") { playSample("piano", m, ts, dur, vel, bus, 1050 + vel * 1800, 0.18, 0.62); return; }
+        if (role === "pad") { playSample("piano", m, ts, dur, vel, bus, 900, 0.25, 0.45); return; }
+        if (role === "acc") {
+          const bank = accId === "musicBox" || accId === "choir" ? "harp" : "kalimba";
+          playSample(bank, m, ts, dur, vel, bus, 5200, 0.22, 0.48);
+          return;
+        }
+        const bank = leadId === "kalimba" ? "kalimba" : "piano";
+        playSample(bank, m, ts, dur, vel, bus, bank === "kalimba" ? 5600 : 2800 + vel * 2400, 0.18, 0.84);
+        return;
+      }
       if (BS && sh && inst?.voice) { BS.startVoice(ctx, sh, inst, bus, m, Math.min(1, Math.max(0.05, vel)), ts, Math.max(0.04, dur)); return; }
       const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 440 * 2 ** ((m - 69) / 12);
       g.gain.setValueAtTime(0, ts); g.gain.linearRampToValueAtTime(vel * 0.25, ts + 0.005); g.gain.setTargetAtTime(0, ts + dur, 0.08);
@@ -371,8 +471,25 @@
       g.gain.setValueAtTime(0, ts); g.gain.linearRampToValueAtTime(vol, ts + attack); g.gain.exponentialRampToValueAtTime(0.0005, ts + dur);
       s.connect(f); f.connect(g); g.connect(bus); s.start(ts, R() * 1.5, dur + 0.05);
     };
+    const hitAcousticDrum = (kind, ts, vol, bus, rate = 1, lpHz = 8000) => {
+      const buf = pack.drums[kind];
+      if (!buf) return;
+      const s = ctx.createBufferSource(); s.buffer = buf; s.playbackRate.value = rate;
+      const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = lpHz;
+      const g = ctx.createGain(); g.gain.value = vol;
+      s.connect(lp); lp.connect(g); g.connect(bus); s.start(ts);
+    };
     const hitDrum = (padId, t, vol = 0.7, bus = kitBus) => {
-      const ts = Math.max(0.005, t), buf = kits?.drumKit?.buffers?.[BS?.PAD_INDEX?.[padId]];
+      const ts = Math.max(0.005, t);
+      if (usePack) {
+        if (/kick/.test(padId)) return hitAcousticDrum("kick", ts, vol * 0.95, bus, padId === "kick2" ? 0.92 : 1.0, padId === "kick2" ? 520 : 1200);
+        if (/snare/.test(padId)) return hitAcousticDrum("snare", ts, vol * 0.52, bus, padId === "snare3" ? 1.05 : 1.0, padId === "snare3" ? 2600 : 4800);
+        if (padId === "rim") return hitAcousticDrum("rim", ts, vol * 0.6, bus, 1.0, 5200);
+        if (/shake|tamb/.test(padId)) return hitAcousticDrum("shaker", ts, vol * 0.58, bus, padId === "shake2" ? 1.09 : padId === "tamb" ? 1.18 : 1.0, 6800);
+        if (/ride/.test(padId)) return hitAcousticDrum("ride", ts, vol * 0.68, bus, 1.0, 6200);
+        return hitAcousticDrum("hat", ts, vol * 0.5, bus, padId === "hat3" ? 0.96 : 1.04, 6500);
+      }
+      const buf = kits?.drumKit?.buffers?.[BS?.PAD_INDEX?.[padId]];
       if (buf) {
         const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf; g.gain.value = vol;
         s.connect(g); g.connect(bus); s.start(ts); return;
@@ -381,7 +498,14 @@
       else fallbackBrush(ts, { dur: 0.1, vol: vol * 0.18, freq: /hat|ride/.test(padId) ? 6200 : 2800, type: /hat|ride/.test(padId) ? "highpass" : "bandpass", bus });
     };
     const hitPop = (bank, padIdx, t, vol = 0.7, bus = kitBus) => {
-      const ts = Math.max(0.005, t), buf = kits?.[bank]?.[padIdx];
+      const ts = Math.max(0.005, t);
+      if (usePack) {
+        if (padIdx === 0) return hitAcousticDrum("kick", ts, vol * 0.95, bus, bank === "grape" ? 0.9 : 1.0, bank === "grape" ? 680 : 1400);
+        if (padIdx === 2) return hitAcousticDrum("snare", ts, vol * 0.65, bus, bank === "grape" ? 0.94 : 1.02, bank === "grape" ? 3200 : 5600);
+        if (padIdx === 11) return hitAcousticDrum("shaker", ts, vol * 0.55, bus, 1.0, 6200);
+        return hitAcousticDrum("hat", ts, vol * 0.45, bus, padIdx === 6 ? 1.12 : 0.96, 6200);
+      }
+      const buf = kits?.[bank]?.[padIdx];
       if (buf) { const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf; g.gain.value = vol; s.connect(g); g.connect(bus); s.start(ts); return; }
       hitDrum(padIdx === 0 ? "kick1" : padIdx === 2 ? "snare2" : "hat1", ts, vol, bus);
     };
@@ -392,8 +516,8 @@
       for (const n of improvise(song, take)) {
         const t = t0 + swing(n.at) * spb + (CR() - 0.5) * 0.01;
         if (!inR(n.at) || t < 0 || (!opts.range && t < when)) continue;
-        playNote(instLead, n.m, t, n.d * spb * 0.92, 0.56 * n.vel, leadBus);
-        if (instAcc && accBus && n.d >= 1.5) playNote(instAcc, n.m + (accId === "musicBox" ? 12 : 0), t, Math.min(1.2, n.d * spb), 0.24 * n.vel, accBus);
+        playNote(instLead, n.m, t, n.d * spb * 0.92, 0.56 * n.vel, leadBus, "lead");
+        if (instAcc && accBus && n.d >= 1.5) playNote(instAcc, n.m + (accId === "musicBox" ? 12 : 0), t, Math.min(1.2, n.d * spb), 0.24 * n.vel, accBus, "acc");
       }
 
       // 2. Chords, Pads & Style-aware Bass (octave lower: G1..F#2)
@@ -404,30 +528,30 @@
         const nx = chords[(ci + 1) % chords.length], base = bassRoot(ch.root);
         const voicing = VOICE[ch.kind].map((v) => 48 + ch.root + v).map((m) => (m > 62 ? m - 12 : m));
         if (instPad && padBus && inR(ch.at)) {
-          for (const m of voicing.slice(0, 3)) playNote(instPad, m, t0 + ch.at * spb, ch.d * spb * 0.92, 0.16, padBus);
+          for (const m of voicing.slice(0, 3)) playNote(instPad, m, t0 + ch.at * spb, ch.d * spb * 0.92, 0.16, padBus, "pad");
         }
         let hits;
         if (song.drums === "bossa") hits = [0, ch.d >= 2 ? 1.5 : null, ch.d >= 4 ? 3 : null];
         else if (song.drums === "rootbeer" || song.drums === "grape") hits = [0, ch.d >= 4 ? 2.5 : null];
         else hits = song.beats === 4 ? [0, ch.d >= 2 ? 1.5 : null, ch.d >= 4 && CR() < 0.5 ? 3.5 : null] : [0, 1.5];
         for (const h of hits) if (h != null && h < ch.d && inR(ch.at + h)) {
-          for (const m of voicing) playNote(instKeys, m, t0 + swing(ch.at + h) * spb, (h === 0 ? 1.1 : 0.45) * spb, 0.22, keysBus);
+          for (const m of voicing) playNote(instKeys, m, t0 + swing(ch.at + h) * spb, (h === 0 ? 1.1 : 0.45) * spb, 0.22, keysBus, "keys");
         }
         const nb = bassRoot(nx.root), third = ch.kind === "m" ? 3 : 4;
         const bd = (o, d) => Math.max(0.08, Math.min(d, ch.d - o - 0.05)) * spb;
         if (song.drums === "bossa" && song.beats === 4) {
           const pat = [[0, base, 1.4], [1.5, base + 7, 0.45], [2, base, 1.4], [3.5, nb, 0.45]];
-          for (const [o, m, d] of pat) if (o < ch.d && inR(ch.at + o)) playNote(instBass, m, t0 + (ch.at + o) * spb, bd(o, d), 0.72, bassBus);
+          for (const [o, m, d] of pat) if (o < ch.d && inR(ch.at + o)) playNote(instBass, m, t0 + (ch.at + o) * spb, bd(o, d), 0.72, bassBus, "bass");
         } else if (song.drums === "rootbeer" || song.drums === "grape") {
           const pat = ch.d >= 4
             ? [[0, base, 1.35], [1.75, base, 0.55], [2.5, base + 7, 1.1]]
             : [[0, base, 1.35], [1.75, base, 0.22]];
-          for (const [o, m, d] of pat) if (o < ch.d && inR(ch.at + o)) playNote(instBass, m, t0 + (ch.at + o) * spb, bd(o, d), 0.78, bassBus);
+          for (const [o, m, d] of pat) if (o < ch.d && inR(ch.at + o)) playNote(instBass, m, t0 + (ch.at + o) * spb, bd(o, d), 0.78, bassBus, "bass");
         } else {
           const walk = song.beats === 4 ? [base, base + (CR() < 0.5 ? third : 7), base + 7, nb + (nb > base + 7 ? -1 : 1)] : [base, base + 7, base + third];
           for (let s = 0; s < ch.d; s++) if (inR(ch.at + s)) {
             const note = ch.d >= 3 && s === ch.d - 1 && song.beats === 4 ? walk[3] : ch.d <= 2 ? [base, base + 7][s % 2] : walk[s % walk.length];
-            playNote(instBass, note, t0 + (ch.at + s) * spb, bd(s, 0.9), 0.7, bassBus);
+            playNote(instBass, note, t0 + (ch.at + s) * spb, bd(s, 0.9), 0.7, bassBus, "bass");
           }
         }
       });
@@ -505,10 +629,13 @@
   }
 
   const made = {};
-  function render(id, { take = 0, sampleRate = 48000, beat = true } = {}) {
-    const k = [id, take, sampleRate, beat].join("|");
+  function render(id, { take = 0, sampleRate = 48000, beat = true, engine = "boba" } = {}) {
+    const k = [id, take, sampleRate, beat, engine].join("|");
     return (made[k] ??= (async () => {
-      const kits = await prepare(sampleRate);
+      const [kits, pack] = await Promise.all([
+        engine === "vcsl" ? Promise.resolve(null) : prepare(sampleRate),
+        engine === "vcsl" ? preparePack(sampleRate) : Promise.resolve(null),
+      ]);
       const song = SONGS[id], spb = 60 / song.bpm, beats = barsOf(song).length * song.beats, len = beats * spb;
       const N = Math.ceil(len * sampleRate), out = [new Float32Array(N), new Float32Array(N)], PRE = 0.6, TAIL = 3.2;
       const Off = root.OfflineAudioContext || root.webkitOfflineAudioContext;
@@ -517,7 +644,7 @@
       for (let i = 0; i < starts.length; i += 4) {
         const chunk = await Promise.all(starts.slice(i, i + 4).map(async (b) => {
           const c = new Off(2, Math.ceil((song.beats * spb + PRE + TAIL) * sampleRate), sampleRate);
-          schedule(c, c.destination, id, PRE - b * spb, { take, beat, kits, range: [b, b + song.beats] });
+          schedule(c, c.destination, id, PRE - b * spb, { take, beat, engine, kits, pack, range: [b, b + song.beats] });
           return { b, buf: await c.startRendering() };
         }));
         for (const { b, buf } of chunk) {
@@ -557,5 +684,5 @@
     return knob;
   }
 
-  root.LessonMusic = { SONGS, prepare, schedule, loopLength, improvise, render, mix };
+  root.LessonMusic = { SONGS, prepare, preparePack, schedule, loopLength, improvise, render, mix };
 })(typeof window !== "undefined" ? window : globalThis);
