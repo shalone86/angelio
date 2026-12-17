@@ -64,7 +64,6 @@ function viewHome(menu = false) {
         <h1 class="home-title">Monastery Porter</h1>
         <p class="home-sub">${hw("Welcome guests at the gate &amp; wait for brothers")}</p>
       </div>
-      <span class="demo-chip">🧪 Demo</span>
     </section>
     <a class="daily-card" href="#/play/daily">
       <span class="daily-left">

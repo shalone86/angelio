@@ -60,7 +60,6 @@ function viewHome(menu = false) {
         <h1 class="home-title">Mass Usher</h1>
         <p class="home-sub">Seat families together before Mass</p>
       </div>
-      <span class="demo-chip">🧪 Demo</span>
     </section>
     <a class="daily-card" href="#/play/daily">
       <span class="daily-left">

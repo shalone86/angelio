@@ -123,6 +123,16 @@ a.stage:active { transform: translateY(2px); box-shadow: none; }
 .finish .finish-links .btn.world-link:hover { color: var(--text); border-color: var(--text); }
 .games-link-top { margin-left: -4px; background: linear-gradient(#7b4fd6, #b98cff); box-shadow: 0 2px 0 #5a35a8; }
 
+@media (max-width: 440px) {
+  .topbar { gap: 6px; padding: 6px max(8px, env(safe-area-inset-left)); }
+  .hub-link { width: 32px; height: 32px; border-radius: 10px; }
+  .hub-link img { width: 24px; height: 24px; }
+  .brand { gap: 5px; font-size: 1.05rem; min-width: 0; white-space: nowrap; }
+  .logo { width: 26px; height: 26px; }
+  .nav a { padding: 6px 8px; font-size: .92rem; }
+  .topbar .kid-face { width: 32px; height: 32px; font-size: 18px; border-width: 2px; }
+}
+
 
 /* Home extras: the season chip wears the season's color; the Bell Ringer's Book link */
 .season-chip { gap: 5px; color: var(--text); border-color: var(--season); box-shadow: inset 4px 0 0 var(--season); }

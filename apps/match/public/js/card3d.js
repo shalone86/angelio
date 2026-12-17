@@ -375,7 +375,8 @@ export class CardStage3D {
       return;
     }
 
-    document.body.appendChild(canvas);
+    const host = document.querySelector(".match-play") ?? document.body;
+    host.appendChild(canvas);
     this.THREE = THREE;
     this.canvas = canvas;
     this.renderer = renderer;
@@ -418,19 +419,23 @@ export class CardStage3D {
 
     this._onResize = () => this.resize();
     window.addEventListener("resize", this._onResize);
+    window.visualViewport?.addEventListener("resize", this._onResize);
     this.resize();
     this.ready = true;
     this._startLoop();
   }
 
   resize() {
-    if (!this.renderer) return;
-    const w = Math.max(1, window.innerWidth);
-    const h = Math.max(1, window.innerHeight);
+    if (!this.renderer || !this.canvas) return;
+    const r = this.canvas.getBoundingClientRect();
+    const w = Math.max(1, Math.round(r.width || window.innerWidth));
+    const h = Math.max(1, Math.round(r.height || window.innerHeight));
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.setSize(w, h, false);
     this.viewW = w;
     this.viewH = h;
+    this.offsetX = r.left || 0;
+    this.offsetY = r.top || 0;
   }
 
   _loadImage(src, onReady) {
@@ -1027,7 +1032,10 @@ export class CardStage3D {
     const tanHalf = Math.tan((31 * Math.PI) / 360);
     const tick = (now) => {
       if (!this.ready) return;
-      if (window.innerWidth !== this.viewW || window.innerHeight !== this.viewH) this.resize();
+      const cr = this.canvas.getBoundingClientRect();
+      if (Math.round(cr.width) !== this.viewW || Math.round(cr.height) !== this.viewH || Math.round(cr.left) !== Math.round(this.offsetX) || Math.round(cr.top) !== Math.round(this.offsetY)) {
+        this.resize();
+      }
       const dt = Math.min(0.05, (now - prev) / 1000);
       prev = now;
       const t = (now - t0) / 1000;
@@ -1054,7 +1062,11 @@ export class CardStage3D {
         if (!el || !el.isConnected) continue;
         const rect = el.getBoundingClientRect();
         if (rect.width < 12 || rect.height < 12) continue;
-        if (rect.bottom < 0 || rect.top > this.viewH || rect.right < 0 || rect.left > this.viewW) continue;
+        const left = rect.left - this.offsetX;
+        const top = rect.top - this.offsetY;
+        const bottom = rect.bottom - this.offsetY;
+        const right = rect.right - this.offsetX;
+        if (bottom < 0 || top > this.viewH || right < 0 || left > this.viewW) continue;
 
         if (!entry.hovering && !reduce && entry.designKey !== "classic") {
           const amp = (entry.maxTilt * 0.48 * Math.PI) / 180;
@@ -1082,8 +1094,8 @@ export class CardStage3D {
         }
 
         this.scene.add(entry.group);
-        const vx = Math.floor(rect.left);
-        const vy = Math.floor(this.viewH - rect.bottom);
+        const vx = Math.floor(rect.left - this.offsetX);
+        const vy = Math.floor(this.viewH - (rect.bottom - this.offsetY));
         const vw = Math.floor(rect.width);
         const vh = Math.floor(rect.height);
         const sx = Math.max(0, vx);
@@ -1116,6 +1128,7 @@ export class CardStage3D {
     this.ready = false;
     cancelAnimationFrame(this.raf);
     window.removeEventListener("resize", this._onResize);
+    window.visualViewport?.removeEventListener("resize", this._onResize);
     for (const entry of this.slots.values()) {
       entry.rimMesh.material.dispose();
       entry.frontMesh.material.dispose();

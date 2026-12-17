@@ -506,7 +506,7 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
   // The camera comes as close as it can while the racks, the altar and the lamp all fit between the clock at the top
   // and the speech bubble at the bottom (pad: pixels kept clear), whatever the screen's shape.
   // the racks' corners and the people's kneeling space in front of each, wherever the racks stand; the altar, the lamp
-  const KEEP = [[0, 13, -13], [L.x, L.y + 2, L.z], [0, BYZ ? 19.5 : 14, BYZ ? -18 : -16]];
+  const KEEP = [[0, 13, -13], [L.x, L.y + 2, L.z], [0, 14, -16]];
   for (const rg of rackGroups) for (const [x, y, z] of [[-7.5, 0, 1.5], [7.5, 0, 1.5], [-7.5, 6, -1.5], [7.5, 6, -1.5], [-5, 0, 8], [5, 0, 8]]) {
     const v = rg.localToWorld(new THREE.Vector3(x, y, z)); KEEP.push([v.x, v.y, v.z]);
   }

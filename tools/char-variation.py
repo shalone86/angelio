@@ -602,6 +602,7 @@ def augustine_idle():
     priest's phelonion (the old bell-shaped vestment both East and West wore), the bishop's white omophorion with red
     crosses, no mitre (it came centuries later), bare head with the halo of a saint."""
     def omo(x, y, z, c, top):  # the omophorion all white on the shoulders (his idle frames show them at different
+        if c == "#000011" and z >= top + 3: return HAIR  # early bishop: bare head (halo sits over hair) instead of black hat
         if c in ("#ffcc66", "#ffff33", "#000011") and z == top - 1: return SURPLICE  # depths), a red cross on the chest
         c = omophorion(x, y, z, c, top)
         return "#ffcc66" if c == "#ffff33" else c  # stole the same color as the vestment, so his idle doesn't flash yellow

@@ -455,7 +455,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   if (night) { priest.g.visible = true; priest.place(0, FRONT_Z - 9, "kneel", Math.PI); priest.g.rotation.y = Math.PI; }
 
   // ── camera: the whole nave fits between the top bar and the speech bubble ──
-  const KEEP = [[-W, 0, backZ + 4], [W, 0, backZ + 4], [-W, 0, FRONT_Z - 2], [W, 0, FRONT_Z - 2], [0, BYZ ? 26 : 13, BYZ ? FRONT_Z - 24 : FRONT_Z - 16], [-13, 0, DOORS_Z + 9], [13, 0, DOORS_Z + 9]];
+  const KEEP = [[-W, 0, backZ + 4], [W, 0, backZ + 4], [-W, 0, FRONT_Z - 2], [W, 0, FRONT_Z - 2], [0, 13, FRONT_Z - 16], [-13, 0, DOORS_Z + 9], [13, 0, DOORS_Z + 9]];
   let pad = { top: 60, bottom: 80 };
   function resize(newPad) {
     if (newPad) pad = newPad;

@@ -2,7 +2,7 @@
 // and served automatically through GET /api/art and GET /api/art/vox when he hasn't uploaded a custom
 // replacement in R2 yet. His own R2 upload with the same slug ALWAYS wins.
 
-export const PUBLISHED_VERSION = "var-2026-12-16";
+export const PUBLISHED_VERSION = "var-2026-12-16b";
 
 const entries = [
   // Shared marker-colored monastic bases
@@ -10,6 +10,7 @@ const entries = [
   ["monk-walk", "monk-marker-walk"],
   ["nun-idle", "nun-marker-idle"],
   ["nun-walk", "nun-marker-walk"],
+  ["east-priest-phelonion-idle", "east-priest-phelonion-idle"],
 
   // Batch 1: Porter special visitors & Garden Givers specialists + shared clergy
   ["mayor-idle", "mayor-idle"],

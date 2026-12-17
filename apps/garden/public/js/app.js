@@ -58,7 +58,6 @@ function viewHome(menu = false) {
         <h1 class="home-title">Garden Givers</h1>
         <p class="home-sub">Guard crops &amp; deliver Food Bank baskets</p>
       </div>
-      <span class="demo-chip">🧪 Demo</span>
     </section>
     <a class="daily-card" href="#/play/daily">
       <span class="daily-left">

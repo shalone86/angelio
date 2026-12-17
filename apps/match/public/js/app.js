@@ -86,7 +86,6 @@ function viewHome(menu = false) {
         <h1 class="home-title">Saints Match</h1>
         <p class="home-sub">${pace === "calm" ? "Match saints with their signs at your own pace" : "Pair saints with their signs before the clock runs out"}</p>
       </div>
-      <span class="demo-chip">🧪 Demo</span>
     </section>
     <a class="daily-card" href="#/play/daily">
       <span class="daily-left">
@@ -596,11 +595,16 @@ function viewPlay(stageId) {
     hintBtn?.addEventListener("click", onHintClick);
     const onResize = () => fitBoard(boardEl);
     window.addEventListener("resize", onResize);
+    window.visualViewport?.addEventListener("resize", onResize);
+    const ro = typeof ResizeObserver !== "undefined" && boardEl.parentElement ? new ResizeObserver(onResize) : null;
+    ro?.observe(boardEl.parentElement);
     stopListeners = () => {
       boardEl.removeEventListener("click", onBoardClick);
       statusEl.removeEventListener("click", onStatusClick);
       hintBtn?.removeEventListener("click", onHintClick);
       window.removeEventListener("resize", onResize);
+      window.visualViewport?.removeEventListener("resize", onResize);
+      ro?.disconnect();
       clearTimeout(swapTimer);
     };
 
