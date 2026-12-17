@@ -6,7 +6,8 @@
 //   startGameMusic({ sounds: () => S.settings().sounds });
 //
 // - Starts on the first tap or key press (browsers allow sound only after one), and never when sounds are off.
-// - A 🎵 button in the top bar turns music off and on for every game (one setting on this site, angelio:music).
+// - A 🎵 button in the top bar opens a small menu: the song playing, Next song, and Music off/on for every game
+//   (one setting on this site, angelio:music).
 // - Each song: the theme, two solos in random order (never the same one twice in a row), then the theme again. Then another song, never the same chant
 //   twice in a row (also across games in one visit), in one of the three styles picked at random.
 // - Quiet under the voice lines, and paused while the tab is hidden.
@@ -29,6 +30,12 @@ export function pickNext(last = null, rand = Math.random) {
   return { id, style, vid: AM.chantVersion(id, style) };
 }
 
+/** A song's name to show, without the style ("Tone 8 (Eastern)"). */
+export function songName(id) {
+  const s = globalThis.ArcadeMusic.SONGS[id];
+  return s ? s.title.split(" · ")[0] : "";
+}
+
 /** The parts of one song: the theme, two solos (or a breakdown) in random order, the theme again. The solos never
  *  repeat back to back, also from one song to the next (`lastSolo` is the one that played last). */
 export function partsOf(lastSolo = null, rand = Math.random) {
@@ -37,8 +44,8 @@ export function partsOf(lastSolo = null, rand = Math.random) {
 }
 
 let started = false;
-/** Plays music in this game. Returns { stop, toggle, playing() }. */
-export function startGameMusic({ sounds = () => true, volume = 0.15, button = true } = {}) {
+/** Plays music in this game. Returns { stop, toggle, next, playing(), song() }. */
+export function startGameMusic({ sounds = () => true, volume = 0.135, button = true } = {}) {
   if (started) return started;
   const AM = globalThis.ArcadeMusic;
   let ctx = null, out = null, timer = null, song = null, parts = [], part = 0, nextAt = 0, seed = 0;
@@ -49,6 +56,7 @@ export function startGameMusic({ sounds = () => true, volume = 0.15, button = tr
     seed = Math.floor(Math.random() * 1e9);
     parts = partsOf(session(LAST_SOLO)); part = 0;
     session(LAST_SOLO, parts[2]);
+    if (menu) fill();
   }
   function tick() {
     if (!ctx || ctx.state !== "running") return;
@@ -79,6 +87,15 @@ export function startGameMusic({ sounds = () => true, volume = 0.15, button = tr
     store(KEY, musicOn() ? "off" : "on");
     if (musicOn()) play(); else stop();
   }
+  /** Skip to another song (turns music on if it was off). */
+  function next() {
+    if (!musicOn()) store(KEY, "on");
+    if (!out) { play(); return paint(); }
+    const old = out; old.gain.setTargetAtTime(0, ctx.currentTime, 0.12); setTimeout(() => old.disconnect(), 900);
+    out = ctx.createGain(); out.connect(ctx.destination);
+    song = null; nextAt = ctx.currentTime + 0.5;
+    tick(); paint();
+  }
 
   // the first tap or key press starts it
   const first = () => { removeEventListener("pointerdown", first, true); removeEventListener("keydown", first, true); setTimeout(play, 900); };
@@ -87,26 +104,56 @@ export function startGameMusic({ sounds = () => true, volume = 0.15, button = tr
   // hidden tab: pause (and pick up where it left off)
   document.addEventListener("visibilitychange", () => { if (!ctx || !out) return; if (document.hidden) ctx.suspend(); else ctx.resume(); });
 
-  // the 🎵 button, next to ⚙️ in the top bar
-  let btn = null;
+  // the 🎵 button, next to ⚙️ in the top bar: opens a small menu (song name, Next song, Music off/on)
+  let btn = null, menu = null;
+  const BIG = "display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 14px;border:0;border-radius:14px;font:inherit;font-size:18px;cursor:pointer;text-align:left";
   function paint() {
     if (!btn) return;
     const on = musicOn() && sounds();
     btn.textContent = on ? "🎵" : "🔇";
-    btn.setAttribute("aria-pressed", String(on));
-    btn.setAttribute("aria-label", on ? "Music is on. Tap to turn it off." : "Music is off. Tap to turn it on.");
-    btn.title = on ? "Music on" : "Music off";
+    btn.setAttribute("aria-expanded", String(!!menu));
+    btn.setAttribute("aria-label", on ? "Music is on. Tap for music choices." : "Music is off. Tap for music choices.");
+    btn.title = "Music";
+    if (menu) fill();
+  }
+  function fill() {
+    const on = musicOn() && sounds();
+    menu.innerHTML = "";
+    const now = document.createElement("div");
+    now.style.cssText = "padding:4px 6px 8px;font-size:15px;opacity:.75";
+    now.textContent = !sounds() ? "Sounds are off in ⚙️" : on && song ? "🎶 " + songName(song.id) : on ? "🎶 Music is starting" : "Music is off";
+    menu.append(now);
+    const b = (label, bg, fn) => { const x = document.createElement("button"); x.type = "button"; x.textContent = label; x.style.cssText = BIG + ";background:" + bg + ";color:#2b2440"; x.addEventListener("click", (e) => { e.stopPropagation(); fn(); }); menu.append(x); };
+    if (sounds()) {
+      b("⏭️ Next song", "#ffe9a8", next);
+      const gap = document.createElement("div"); gap.style.height = "8px"; menu.append(gap);
+      b(on ? "🔇 Music off" : "🎵 Music on", "#e8e4f4", toggle);
+    }
+  }
+  function close() { if (!menu) return; menu.remove(); menu = null; removeEventListener("pointerdown", outside, true); paint(); }
+  function outside(e) { if (menu && !menu.contains(e.target) && e.target !== btn) close(); }
+  function open() {
+    menu = document.createElement("div");
+    menu.setAttribute("role", "menu");
+    const r = btn.getBoundingClientRect();
+    menu.style.cssText = "position:fixed;z-index:9999;width:230px;padding:10px;border-radius:18px;background:#fff;box-shadow:0 8px 30px rgba(0,0,0,.25);" +
+      "top:" + Math.round(r.bottom + 6) + "px;right:" + Math.max(8, Math.round(innerWidth - r.right)) + "px";
+    document.body.append(menu);
+    addEventListener("pointerdown", outside, true);
+    paint();
   }
   const nav = button && document.querySelector(".topbar .nav");
   if (nav) {
     btn = document.createElement("button");
     btn.type = "button"; btn.className = "music-toggle";
+    btn.setAttribute("aria-haspopup", "menu");
     btn.style.cssText = "font-size:20px;line-height:1;min-width:44px;min-height:44px;border:0;background:none;cursor:pointer;padding:0 4px";
-    btn.addEventListener("click", (e) => { e.stopPropagation(); toggle(); });
+    btn.addEventListener("click", (e) => { e.stopPropagation(); if (menu) close(); else open(); });
+    addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
     nav.insertBefore(btn, nav.querySelector('[data-nav="grownups"]'));
     paint();
   }
 
-  started = { stop, toggle, playing: () => !!out };
+  started = { stop, toggle, next, playing: () => !!out, song: () => song && songName(song.id) };
   return started;
 }

@@ -2,7 +2,7 @@
 // and the shuffle never plays the same chant twice in a row.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pickNext, partsOf, musicOn } from "../public/js/kit/game-music.js";
+import { pickNext, partsOf, musicOn, songName } from "../public/js/kit/game-music.js";
 
 const AM = globalThis.ArcadeMusic;
 
@@ -38,6 +38,11 @@ test("a song is the theme, two solos, the theme; solos never repeat back to back
     last = p[2];
   }
   assert.equal(seen.size, AM.SOLOS.length);
+});
+
+test("every chant has a short name for the music menu", () => {
+  for (const id of AM.CHANTS) { const n = songName(id); assert.ok(n && !n.includes(" · "), id + ": " + n); }
+  assert.equal(songName("nope"), "");
 });
 
 test("music is on unless switched off", () => assert.equal(musicOn(), true));
