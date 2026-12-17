@@ -416,6 +416,7 @@ textarea.quote-edit{font-style:italic;border-left:4px solid var(--gold)}
     <span class="tabs-gap" aria-hidden="true"></span>
     <button role="tab" id="tab-pixels" aria-selected="false">Pixel art</button>
     <button role="tab" id="tab-songs" aria-selected="false">Music videos</button>
+    <button role="tab" id="tab-assets" aria-selected="false">Characters &amp; props</button>
   </div>
   <header>
     <div class="eyebrow" id="eyebrow">Lesson Studio</div>
@@ -507,7 +508,7 @@ async function boot() {
   const tab = store.get('tab');
   let again = false;
   try { again = sessionStorage.getItem('studio.open') === '1'; sessionStorage.setItem('studio.open', '1'); } catch {}
-  S.tab = again && ['home', 'script', 'timing', 'pixels', 'songs', 'video'].includes(tab) ? tab : 'home';
+  S.tab = again && ['home', 'script', 'timing', 'pixels', 'songs', 'assets', 'video'].includes(tab) ? tab : 'home';
   const id = last && S.lessons.some((l) => l.id === last.id) ? last.id : S.lessons[S.lessons.length - 1].id;
   await openLesson(id, last && last.id === id ? last.slide : 0);
   poll();
@@ -533,7 +534,7 @@ function remember() { store.set('last', {id: S.id, slide: S.slide}); }
 
 // ---------- header and tabs ----------
 
-const TOOLS = {pixels: 'Pixel art', songs: 'Music videos'};
+const TOOLS = {pixels: 'Pixel art', songs: 'Music videos', assets: 'Characters & props'};
 function renderHeader() {
   // Three looks: Home (just the cards), a tool, a lesson (its title too). Off Home, every tab is across the top, after ← Home.
   const mode = S.tab === 'home' ? 'home' : TOOLS[S.tab] ? 'tool' : 'lesson';
@@ -557,7 +558,7 @@ function renderHeader() {
   pick.disabled = !!(S.rec || S.busy);
   // A 3D lesson has no Timing tab (its scenes are timed in lesson.yml): that tab plays it instead.
   document.getElementById('tab-timing').textContent = S.L && S.L.three ? '3D preview' : 'Timing';
-  for (const t of ['script', 'timing', 'pixels', 'songs', 'video']) {
+  for (const t of ['script', 'timing', 'pixels', 'songs', 'assets', 'video']) {
     const b = document.getElementById('tab-' + t);
     b.setAttribute('aria-selected', S.tab === t);
     b.disabled = !!(S.rec || S.busy);
@@ -636,13 +637,14 @@ function renderVoxelNote(L) {
 
 function render() {
   renderHeader();
-  document.body.classList.toggle('wide', S.tab === 'timing' || S.tab === 'pixels' || S.tab === 'songs');
+  document.body.classList.toggle('wide', S.tab === 'timing' || S.tab === 'pixels' || S.tab === 'songs' || S.tab === 'assets');
   const kids = [];
   if (S.notice) kids.push(noticeEl(S.notice));
   if (S.tab === 'home') kids.push(homeView());
   else if (S.tab === 'new') kids.push(newLessonView());
   else if (S.tab === 'archive') kids.push(archiveView());
   else if (S.tab === 'songs') kids.push(songsView());
+  else if (S.tab === 'assets') kids.push(assetsView());
   else if (S.L) kids.push(S.tab === 'script' ? scriptView() : S.tab === 'timing' ? (S.L.three ? threeView() : timingView()) : S.tab === 'pixels' ? pixelsView() : videoView());
   view.replaceChildren(...kids);
   for (const t of view.querySelectorAll('textarea.read')) grow(t);
@@ -661,11 +663,18 @@ document.getElementById('tab-video').addEventListener('click', () => switchTab('
 document.getElementById('tab-timing').addEventListener('click', () => switchTab('timing'));
 document.getElementById('tab-pixels').addEventListener('click', () => switchTab('pixels'));
 document.getElementById('tab-songs').addEventListener('click', () => switchTab('songs'));
+document.getElementById('tab-assets').addEventListener('click', () => switchTab('assets'));
+
+// Every character and prop on Angelio and where each is used (the Angelio Studio's page, from this repo:
+// ../hub/public/studio/assets/, list made by tools/asset-list.mjs). Search it before making anything new.
+function assetsView() {
+  return el('iframe', {src: '/assets/', title: 'Characters and props', style: 'width:100%;height:calc(100vh - 150px);border:0;border-radius:14px;background:#f4f6fa'});
+}
 document.getElementById('new-lesson').addEventListener('click', async () => { await saveAll(); if (S.timing) S.timing.pause(); S.tab = 'new'; S.notice = null; stopPlayback(); releaseMic(); render(); });
 document.getElementById('pick').addEventListener('change', async (e) => {
   await saveAll();
   if (e.target.value === '__archive') { if (S.timing) S.timing.pause(); S.tab = 'archive'; S.notice = null; stopPlayback(); releaseMic(); render(); return; }
-  if (S.tab === 'new' || S.tab === 'archive' || S.tab === 'home' || S.tab === 'songs') S.tab = 'script';
+  if (S.tab === 'new' || S.tab === 'archive' || S.tab === 'home' || S.tab === 'songs' || S.tab === 'assets') S.tab = 'script';
   openLesson(e.target.value, 0);
 });
 
@@ -695,6 +704,7 @@ function homeView() {
   return el('div', {class: 'stack'}, [lessons, planView(), el('div', {class: 'home-grid'}, [
     tool('pixels', 'Drawings, characters and comics'),
     tool('songs', 'Words and dancing characters for your songs'),
+    tool('assets', 'Every character and prop, and where each is used'),
   ])]);
 }
 
@@ -786,7 +796,7 @@ async function switchTab(tab) {
   if (tab === 'timing') { releaseMic(); S.timingRoot = null; S.threeFrame = null; }
   if (tab === 'pixels') { releaseMic(); S.pixelsRoot = null; }
   if (tab === 'home') releaseMic();
-  if (tab === 'pico' || tab === 'songs') releaseMic();
+  if (tab === 'pico' || tab === 'songs' || tab === 'assets') releaseMic();
   if (tab === 'video') { releaseMic(); S.exportOpen = false; await refresh(); }
   render();
 }

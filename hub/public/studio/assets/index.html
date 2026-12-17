@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Characters &amp; props · Angelio Studio</title>
+  <meta name="robots" content="noindex">
+  <!-- Every character and prop on Angelio and where each is used. The list (assets.json) is made by
+       tools/asset-list.mjs; this page adds anything new in the live Drawings library (/api/art). Self-contained, so the
+       Lesson Studio on his Mac can show it too. -->
+  <style>
+    :root { --ink: #1d2433; --muted: #66708a; --line: #e3e7ef; --bg: #f4f6fa; --card: #fff; --blue: #2f6fd6; --good: #138a48; --warn: #a86400; --new: #d6336c; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.45 Nunito, system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+    button, input { font: inherit; color: inherit; }
+    header { display: flex; align-items: center; gap: 10px; padding: 8px 14px; background: #2f4a7a; color: #fff; flex-wrap: wrap; }
+    header h1 { margin: 0; font: 800 1.15rem Nunito, system-ui, sans-serif; }
+    header a { color: #fff; text-decoration: none; font-weight: 800; padding: 6px 10px; border-radius: 99px; background: #ffffff22; }
+    header .space { flex: 1; }
+    .bar { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 12px 14px 8px; border-bottom: 2px solid var(--line); }
+    #q { width: 100%; max-width: 620px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 12px; background: #fff; font-size: 1rem; }
+    #q:focus { outline: none; border-color: var(--blue); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chips button { border: 0; border-radius: 99px; padding: 6px 12px; background: #e6eaf2; font-weight: 800; font-size: .88rem; cursor: pointer; }
+    .chips button.on { background: var(--ink); color: #fff; }
+    #count { color: var(--muted); font-size: .88rem; margin-top: 6px; }
+    #grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; padding: 12px 14px 40px; }
+    .card { background: var(--card); border: 2px solid var(--line); border-radius: 14px; padding: 10px; display: flex; gap: 10px; align-items: flex-start; }
+    .card.is-new { border-color: var(--new); }
+    .thumb { flex: none; width: 64px; height: 64px; border-radius: 10px; background: #eef1f7; display: grid; place-items: center; overflow: hidden; }
+    .thumb canvas, .thumb img { max-width: 56px; max-height: 56px; image-rendering: pixelated; }
+    .thumb span { font-size: 1.6rem; opacity: .35; }
+    .info { min-width: 0; flex: 1; }
+    .name { font-weight: 800; line-height: 1.2; }
+    .slug { font: 12px/1.3 ui-monospace, Menlo, monospace; color: var(--muted); background: none; border: 0; padding: 0; cursor: copy; text-align: left; word-break: break-all; }
+    .pills { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0; }
+    .pill { font: 800 .72rem Nunito, system-ui, sans-serif; padding: 2px 8px; border-radius: 99px; background: #eef1f7; }
+    .pill.k-character { background: #e3edff; color: #2453a6; } .pill.k-animal { background: #e6f6ec; color: var(--good); }
+    .pill.k-prop { background: #f3e9ff; color: #6b3fa0; } .pill.k-place { background: #fff1d6; color: var(--warn); }
+    .pill.wait { background: #fff1d6; color: var(--warn); } .pill.new { background: var(--new); color: #fff; }
+    .uses { font-size: .82rem; margin: 2px 0 0; padding-left: 16px; }
+    .uses li { margin: 1px 0; }
+    .muted { color: var(--muted); font-size: .8rem; }
+    .more { margin: 0 14px 30px; border: 0; border-radius: 99px; padding: 8px 14px; background: #e6eaf2; font-weight: 800; cursor: pointer; }
+    #toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 8px 16px; border-radius: 99px; font-weight: 800; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>🔎 Characters &amp; props</h1>
+  <span class="space"></span>
+  <a id="back" href="/studio/">← Studio</a><a id="drawings" href="/studio/draw/">🎨 Drawings</a>
+</header>
+<div class="bar">
+  <input id="q" type="search" placeholder="Find a character or prop: priest, angel, manger, Candle Rack…" autofocus>
+  <div class="chips" id="kinds"></div>
+  <div class="chips" id="shows"></div>
+  <div id="count">Loading…</div>
+</div>
+<div id="grid"></div>
+<button class="more" id="more" hidden>Show more</button>
+<div id="toast" hidden></div>
+<script>
+"use strict";
+const SITE = location.hostname.endsWith("angelio.org") ? "" : "https://angelio.org"; // the Lesson Studio on his Mac reads angelio.org
+if (SITE) { document.getElementById("back").hidden = true; document.getElementById("drawings").href = SITE + "/studio/draw/"; document.getElementById("drawings").target = "_blank"; }
+const KINDS = [["all", "Everything"], ["character", "Characters"], ["animal", "Animals"], ["prop", "Props"], ["place", "Places"]];
+const SHOWS = [["any", "All"], ["new", "New (2 weeks)"], ["wanted", "Not made yet"], ["unused", "Not used yet"]];
+const MADE = { pixel: "pixel art", voxel: "your voxel model", variation: "voxel variation", code: "built in code", svg: "SVG" };
+const NEW_DAYS = 14, PAGE = 240;
+const S = { items: [], kind: "all", show: "any", q: "", shown: PAGE };
+const $ = (id) => document.getElementById(id);
+const h = (tag, attrs = {}, kids = []) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === "text") e.textContent = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); } for (const k of [].concat(kids)) if (k) e.append(k); return e; };
+const isNew = (i) => i.date && (Date.now() - new Date(i.date).getTime()) / 864e5 <= NEW_DAYS;
+
+/** A pixel picture {w, h, p: colors, r: rows} on a canvas (the same format as his drawings' first frame). */
+function pixels(t) {
+  const CODES = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const scale = Math.max(1, Math.floor(56 / Math.max(t.w, t.h)));
+  const c = h("canvas", { width: t.w * scale, height: t.h * scale });
+  const g = c.getContext("2d");
+  t.r.forEach((row, y) => { for (let x = 0; x < row.length; x++) { const k = CODES.indexOf(row[x]); if (k < 0 || !t.p[k]) continue; g.fillStyle = t.p[k]; g.fillRect(x * scale, y * scale, scale, scale); } });
+  return c;
+}
+function thumb(i) {
+  const box = h("div", { class: "thumb" });
+  if (i.thumb?.svg) box.append(h("img", { src: SITE + i.thumb.svg, alt: "", loading: "lazy" }));
+  else if (i.thumb?.r) box.append(pixels(i.thumb));
+  else box.append(h("span", { text: { character: "🙂", animal: "🐾", place: "🏠" }[i.kind] ?? "📦" }));
+  return box;
+}
+function card(i) {
+  const made = i.made.length ? i.made.map((m) => h("span", { class: "pill", text: MADE[m] ?? m })) : [h("span", { class: "pill wait", text: "not made yet" })];
+  const uses = i.uses.length ? h("ul", { class: "uses" }, i.uses.map((u) => h("li", { text: u }))) : h("div", { class: "muted", text: i.live ? "New in Drawings: not on the list or used yet." : "Not used on Angelio yet." });
+  return h("div", { class: "card" + (isNew(i) ? " is-new" : "") }, [
+    thumb(i),
+    h("div", { class: "info" }, [
+      h("div", { class: "name", text: i.name }),
+      h("button", { class: "slug", title: "Copy the name models use", text: i.slug + (i.aka ? `  (3D: ${i.aka})` : ""), onclick: () => copy(i.slug) }),
+      h("div", { class: "pills" }, [h("span", { class: `pill k-${i.kind}`, text: i.kind }), isNew(i) ? h("span", { class: "pill new", text: `new ${i.date.slice(5, 10).replace("-", "/")}` }) : null, ...made]),
+      uses,
+      i.lists.length ? h("div", { class: "muted", text: "Drawings checklist: " + i.lists.join(", ") }) : null,
+      i.note ? h("div", { class: "muted", text: i.note }) : null,
+    ]),
+  ]);
+}
+function copy(text) {
+  navigator.clipboard?.writeText(text).then(() => toast(`Copied ${text}`), () => {});
+}
+function toast(text) { const t = $("toast"); t.textContent = text; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (t.hidden = true), 1400); }
+
+function matches(i) {
+  if (S.kind !== "all" && i.kind !== S.kind) return false;
+  if (S.show === "new" && !isNew(i)) return false;
+  if (S.show === "wanted" && i.made.length) return false;
+  if (S.show === "unused" && i.uses.length) return false;
+  if (!S.q) return true;
+  return S.q.split(/\s+/).every((w) => i.hay.includes(w));
+}
+function render() {
+  const found = S.items.filter(matches);
+  if (S.show === "new") found.sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  $("grid").replaceChildren(...found.slice(0, S.shown).map(card));
+  $("count").textContent = `${found.length} of ${S.items.length}` + (found.length > S.shown ? ` (showing ${S.shown})` : "") + ". Tap a name to copy it.";
+  $("more").hidden = found.length <= S.shown;
+}
+function chips(el, list, key) {
+  el.replaceChildren(...list.map(([id, label]) => h("button", { class: S[key] === id ? "on" : "", text: label, onclick: () => { S[key] = id; S.shown = PAGE; chips(el, list, key); render(); } })));
+}
+
+async function load() {
+  const doc = await (await fetch("assets.json", { cache: "no-cache" })).json();
+  const bySlug = new Map(doc.items.map((i) => [i.slug, { ...i, date: i.added ?? null }]));
+  // The live Drawings library: new uploads show here at once, with their date.
+  try {
+    const art = await (await fetch(SITE + "/api/art", { cache: "no-cache" })).json();
+    const live = [...Object.entries(art.drawings ?? {}).map(([slug, d]) => [slug, "pixel", d]), ...Object.entries(art.voxels ?? {}).filter(([, v]) => !v.variation).map(([slug, v]) => [slug, "voxel", v])];
+    for (const [slug, made, d] of live) {
+      if (d.kind === "comic") continue;
+      let i = bySlug.get(slug);
+      if (!i) { i = { slug, name: d.name || slug.replace(/-/g, " "), kind: "prop", made: [], uses: [], lists: [], live: true, date: null }; bySlug.set(slug, i); }
+      if (!i.made.includes(made)) i.made = [...i.made, made];
+      if (!i.thumb && made === "pixel" && d.frames?.[0] && (d.palette?.length ?? 99) <= 36) i.thumb = { w: d.width, h: d.height, p: d.palette, r: d.frames[0] };
+      const saved = d.saved ? String(d.saved).slice(0, 10) : null;
+      if (saved && (!i.date || saved > i.date)) i.date = saved;
+    }
+  } catch { /* offline: the list alone */ }
+  S.items = [...bySlug.values()].map((i) => ({ ...i, hay: [i.slug, i.name, i.kind, i.aka, i.note, ...i.uses, ...i.lists, ...i.made.map((m) => MADE[m] ?? m)].join(" ").toLowerCase() }))
+    .sort((a, b) => a.name.localeCompare(b.name));
+  render();
+}
+chips($("kinds"), KINDS, "kind"); chips($("shows"), SHOWS, "show");
+let typing;
+$("q").addEventListener("input", () => { clearTimeout(typing); typing = setTimeout(() => { S.q = $("q").value.trim().toLowerCase(); S.shown = PAGE; render(); }, 120); });
+$("more").addEventListener("click", () => { S.shown += PAGE; render(); });
+load().catch((e) => ($("count").textContent = "Couldn't load the list: " + e.message));
+</script>
+</body>
+</html>
