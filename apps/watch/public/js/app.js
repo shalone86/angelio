@@ -122,13 +122,21 @@ const card = (href, item, extra = "") => `
 const groupCard = (href, g, list, noun) => {
   const first = list.find((x) => x.id === g.items[0]);
   const done = g.items.filter(watched).length;
+  const sid = noun === "lessons" ? sceneIdForCourse(g) : null, scene = sid && SCENES[sid];
+  const thumb = scene
+    ? `<span class="thumb course-scene-thumb" style="--sky1:${scene.sky[0]};--sky2:${scene.sky[1]}"><canvas class="course-thumb-canvas" data-scene="${esc(sid)}" aria-hidden="true"></canvas></span>`
+    : `<span class="thumb"><img src="${esc(first?.poster ?? "")}" alt="" loading="lazy"></span>`;
   return `
     <a class="video-card group-card" href="${href}">
-      <span class="thumb"><img src="${esc(first?.poster ?? "")}" alt="" loading="lazy"></span>
+      ${thumb}
       <span class="video-title"><span aria-hidden="true">${g.emoji}</span> ${esc(g.title)}</span>
       <span class="tag">${g.items.length} ${noun}</span>
       ${done ? `<span class="muted small">${done} of ${g.items.length} watched</span>` : ""}
     </a>`;
+};
+const mountCourseThumbs = (root) => {
+  const stops = [...root.querySelectorAll(".course-thumb-canvas")].map((cv) => mountScene(cv, cv.dataset.scene, { still: true }));
+  return () => { for (const stop of stops) stop(); };
 };
 const shelf = (emoji, title, blurb, cards, all) => `
   <section class="shelf">
@@ -217,7 +225,9 @@ function viewHome() {
     app.querySelectorAll(".shelf-row").forEach((r, i) => { r.scrollLeft = saved.rows?.[i] ?? 0; });
     window.scrollTo(0, saved.y ?? 0);
   });
+  const stopThumbs = mountCourseThumbs(app);
   return () => {
+    stopThumbs();
     try { sessionStorage.setItem(HOME_SCROLL, JSON.stringify({ y: window.scrollY, rows: [...app.querySelectorAll(".shelf-row")].map((r) => r.scrollLeft) })); } catch { /* ignore */ }
   };
 }
@@ -235,6 +245,7 @@ function viewAll(kind) {
       <div class="video-grid">${cards.join("")}</div>
     </section>`;
   speak(`All the ${L.title.toLowerCase()}.`);
+  return mountCourseThumbs(app);
 }
 
 // ───────── a course ─────────

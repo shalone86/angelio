@@ -3,7 +3,7 @@
 # wife records it. People are his own characters (`figure:`), in a look; his poses come later.
 title: Who Is God?
 slug: who-is-god
-status: draft
+status: reviewed
 course: believe-3d
 number: 1
 excerpt: >-
@@ -15,8 +15,8 @@ music:
   song: holy-god
   volume: 0.08
 thumb:
-  bg: ["#1b4d96", "#2c78c8", "#23a2c4"]
-  cam: [0.14, 0.28, 1.0]
+  bg: ["#1a2b78", "#354fb8", "#5f49ba"]
+  cam: [0.30, 0.24, 1.0]
   hero:
     - { kit: globe, pos: [-0.26, 0, 0.04], face: -0.35, scale: 1.38 }
     - { kit: heart, pos: [0.26, 0.03, 0.08], face: -0.22, scale: 1.25, light: [glow] }
@@ -187,7 +187,7 @@ sections:
       can talk to him anytime. That's called prayer!
     cues:
       - { at: 0, camera: window }
-      - { at: when you wake up, go: day, camera: morning }
+      - { at: He's with you, go: day, camera: morning }
       - { at: at school, camera: school, ease: 0.01, hide: kid-am, show: kid-pm }
       - { at: when you sleep, camera: night, ease: 0.01, light: day.night }
       - { at: You can talk, go: home, camera: host, dad: wave }

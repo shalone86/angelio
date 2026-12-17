@@ -45,9 +45,23 @@ def envelope(x, sr):
     return np.convolve(np.abs(x), np.ones(n) / n, mode="same")
 
 
-def speech_span(x, sr, thr=0.012):
-    loud = np.nonzero(envelope(x, sr) > thr)[0]
-    return (loud[0], loud[-1]) if len(loud) else (0, len(x) - 1)
+def speech_span(x, sr, thr=0.012, min_run=0.04):
+    loud = envelope(x, sr) > thr
+    runs, i, n = [], 0, len(loud)
+    while i < n:
+        if loud[i]:
+            j = i
+            while j < n and loud[j]:
+                j += 1
+            if j - i >= min_run * sr:
+                runs.append((i, j - 1))
+            i = j
+        else:
+            i += 1
+    if runs:
+        return (runs[0][0], runs[-1][1])
+    idx = np.nonzero(loud)[0]
+    return (idx[0], idx[-1]) if len(idx) else (0, len(x) - 1)
 
 
 def pauses(x, sr, a, b, thr=0.01, min_len=0.09):
@@ -73,6 +87,14 @@ def time_words(words, x, sr, weight):
     gaps = sorted(pauses(x, sr, a, b)[: len(breaks)]) if breaks else []
     if len(gaps) != len(breaks):
         breaks, gaps = [], []
+    if breaks:
+        starts_chk = [0] + [i + 1 for i in breaks]
+        edges_chk = [a] + [p for g in gaps for p in g] + [b]
+        for k, s in enumerate(starts_chk):
+            e = starts_chk[k + 1] if k + 1 < len(starts_chk) else len(words)
+            if (edges_chk[2 * k + 1] - edges_chk[2 * k]) / sr < max(0.18, 0.07 * (e - s)):
+                breaks, gaps = [], []
+                break
     starts = [0] + [i + 1 for i in breaks]
     edges = [a] + [p for g in gaps for p in g] + [b]
     out = []

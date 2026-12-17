@@ -17,9 +17,9 @@ const get = (path, kind) => {
 const BASE_YAW = 26, SWAY = 28, PERIOD = 20; // degrees, degrees, seconds for one slow back-and-forth
 
 /** Start drawing scene `id` on `canvas`. Returns a function that stops it. */
-export function mountScene(canvas, id) {
+export function mountScene(canvas, id, opts = {}) {
   const ctx = canvas.getContext("2d");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const still = !!opts.still || matchMedia("(prefers-reduced-motion: reduce)").matches;
   let P = prepare(buildScene(id)), alive = true, raf = 0, w = 0, h = 0, last = 0;
   const t0 = performance.now();
   const paint = (now = performance.now()) => {
