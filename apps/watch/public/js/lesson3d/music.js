@@ -492,6 +492,8 @@
         if (padId === "tomHi") return hitAcousticDrum("tomHi", ts, vol * 0.72, bus, 1.0, 4200);
         if (padId === "tomLo") return hitAcousticDrum("tomLo", ts, vol * 0.74, bus, 1.0, 3200);
         if (padId === "floor") return hitAcousticDrum("floor", ts, vol * 0.85, bus, 1.0, 1800);
+        if (padId === "kitTomHi") return hitAcousticDrum("floor", ts, vol * 0.78, bus, 1.38, 2200);
+        if (padId === "kitTomLo") return hitAcousticDrum("floor", ts, vol * 0.82, bus, 1.16, 1900);
         if (/shake|tamb/.test(padId)) return hitAcousticDrum("shaker", ts, vol * 0.58, bus, padId === "shake2" ? 1.09 : padId === "tamb" ? 1.18 : 1.0, 6800);
         if (/ride/.test(padId)) return hitAcousticDrum("ride", ts, vol * 0.68, bus, 1.0, 6200);
         return hitAcousticDrum("hat", ts, vol * 0.5, bus, padId === "hat3" ? 0.96 : 1.04, 6500);
@@ -499,7 +501,7 @@
       if (padId === "wood") padId = "rim";
       if (padId === "bell") padId = "ride";
       if (padId === "hatOpen") padId = "hat2";
-      if (padId === "tomHi" || padId === "tomLo") padId = "snare2";
+      if (padId === "tomHi" || padId === "tomLo" || padId === "kitTomHi" || padId === "kitTomLo") padId = "snare2";
       if (padId === "floor") padId = "kick1";
       const buf = kits?.drumKit?.buffers?.[BS?.PAD_INDEX?.[padId]];
       if (buf) {
@@ -566,13 +568,13 @@
         }
         let hits;
         if (solo === "bass") hits = [0, ch.d >= 4 && CR() < 0.45 ? 2.5 : null];
-        else if (solo === "drums") hits = [0];
+        else if (solo === "drums" || solo === "perc") hits = [0];
         else if (song.drums === "bossa") hits = [0, ch.d >= 2 ? 1.5 : null, ch.d >= 4 ? 3 : null];
         else if (song.drums === "rootbeer" || song.drums === "grape") hits = [0, ch.d >= 4 ? 2.5 : null];
         else hits = song.beats === 4 ? [0, ch.d >= 2 ? 1.5 : null, ch.d >= 4 && CR() < 0.5 ? 3.5 : null] : [0, 1.5];
-        const kVel = solo === "bass" ? 0.15 : solo === "drums" ? 0.18 : 0.22;
+        const kVel = solo === "bass" ? 0.15 : (solo === "drums" || solo === "perc") ? 0.18 : 0.22;
         for (const h of hits) if (h != null && h < ch.d && inR(ch.at + h)) {
-          const kDur = solo === "drums" ? 0.42 * spb : (h === 0 ? 1.1 : 0.45) * spb;
+          const kDur = (solo === "drums" || solo === "perc") ? 0.42 * spb : (h === 0 ? 1.1 : 0.45) * spb;
           for (const m of voicing) playNote(instKeys, m, t0 + swing(ch.at + h) * spb, kDur, kVel, keysBus, "keys");
         }
         const nb = bassRoot(nx.root), third = ch.kind === "m" ? 3 : 4;
@@ -603,8 +605,8 @@
           for (const [o, m, d] of seq) if (o < ch.d - 0.12 && inR(ch.at + o)) {
             playNote(instBass, clampB(m), t0 + swing(ch.at + o) * spb, bd(o, d * 0.92), o === 0 ? 0.92 : 0.84, bassBus, "bassSolo");
           }
-        } else if (solo === "drums") {
-          // Sparse grounded bass stabs leaving space for the drum solo
+        } else if (solo === "drums" || solo === "perc") {
+          // Sparse grounded bass stabs leaving space for the drum or percussion solo
           const stabs = ch.d >= 4 ? [[0, base, 0.65], [2, base + 7, 0.45]] : [[0, base, 0.55]];
           for (const [o, m, d] of stabs) if (o < ch.d && inR(ch.at + o)) playNote(instBass, m, t0 + (ch.at + o) * spb, bd(o, d), 0.68, bassBus, "bass");
         } else if (song.drums === "bossa" && song.beats === 4) {
@@ -636,12 +638,13 @@
           if (song.drums === "bossa" || song.drums === "bossa3") hitDrum("shake1", t, 0.18);
         }
       } else if (solo === "drums") {
-        // Non-repeating 6-motif Acoustic Drum Solo using full 12-piece VCSL kit
+        // Pure Jazz Drum-Kit Solo: 2-bar call-and-answer phrases, steady groove anchor, zero wood/bell/clave/shaker/bongos
         const DR = rnd(701 + take * 1999 + (seedBase % 99989));
-        const drumPats = [];
-        for (let b = 0, prevD = -1; b < nBars; b++) { prevD = pickNoRepeat(6, prevD, DR); drumPats.push(prevD); }
+        const nPhrases = Math.ceil(nBars / 2), drumPhrases = [];
+        for (let p = 0, prevD = -1; p < nPhrases; p++) { prevD = pickNoRepeat(4, prevD, DR); drumPhrases.push(prevD); }
+        const waltz = song.beats === 3;
         for (let bar = 0; bar < nBars; bar++) {
-          const pat = drumPats[bar];
+          const pat = drumPhrases[Math.floor(bar / 2)], b2 = bar % 2 === 1;
           for (let inBar = 0; inBar < song.beats; inBar++) {
             const bt = bar * song.beats + inBar;
             if (!inR(bt)) continue;
@@ -649,52 +652,135 @@
             const swPos = t + (0.5 + swAmt * 0.5) * spb;
             const isTurnaround = bar % 4 === 3 && inBar === song.beats - 1;
             if (isTurnaround) {
-              // Descending kit turnaround fill into next bar downbeat
-              hitDrum("snare2", t, 0.72);
-              hitDrum("tomHi", t + 0.25 * spb, 0.72);
-              hitDrum("tomLo", t + 0.5 * spb, 0.74);
-              hitDrum("floor", t + 0.75 * spb, 0.82);
-              hitDrum("hatOpen", t + 0.75 * spb, 0.42);
+              // Smooth triplet turnaround into the next bar's downbeat
+              hitDrum("snare3", t, 0.48);
+              hitDrum("kitTomHi", t + spb / 3, 0.5);
+              hitDrum("kitTomLo", t + (2 * spb) / 3, 0.54);
               continue;
             }
+            const isChick = waltz ? inBar === 1 : (inBar === 1 || inBar === 3);
             if (pat === 0) {
-              // 0. Ride & bell dialogue with crisp snare/rim calls
-              hitDrum(inBar === 0 ? "bell" : "ride", t, inBar === 0 ? 0.62 : 0.34);
-              if (inBar === 0) hitDrum("kick1", t, 0.68);
-              if (inBar === 1 || inBar === 3) hitDrum("snare2", t, 0.58);
-              if (inBar === 2) hitDrum("rim", swPos, 0.54);
-              hitDrum("ride", swPos, 0.24);
+              // 0. Ride & Snare conversation over steady ride + hat2 chick
+              hitDrum("ride", t, inBar === 0 ? 0.32 : 0.25);
+              if (waltz ? inBar === 2 : inBar % 2 === 1) hitDrum("ride", swPos, 0.22);
+              if (isChick) hitDrum("hat2", t, 0.26);
+              if (inBar === 0) hitDrum("kick2", t, 0.48);
+              if (!b2) {
+                if (inBar === 1) hitDrum("snare3", t, 0.34);
+                if (inBar === (waltz ? 2 : 2)) hitDrum("snare2", swPos, 0.46);
+                if (!waltz && inBar === 3) hitDrum("snare3", t, 0.38);
+              } else {
+                if (inBar === 1) hitDrum("snare2", swPos, 0.5);
+                if (inBar === 2) hitDrum("snare3", t, 0.42);
+                if (!waltz && inBar === 3) hitDrum("snare2", t, 0.46);
+              }
             } else if (pat === 1) {
-              // 1. Toms & floor cascade anchored by kick & hat
-              if (inBar === 0) { hitDrum("kick1", t, 0.68); hitDrum("tomHi", swPos, 0.68); }
-              if (inBar === 1) { hitDrum("hat3", t, 0.38); hitDrum("tomLo", t, 0.68); hitDrum("tomHi", swPos, 0.55); }
-              if (inBar === 2) { hitDrum("floor", t, 0.8); hitDrum("snare2", swPos, 0.58); }
-              if (inBar === 3) { hitDrum("hatOpen", t, 0.45); hitDrum("kick1", swPos, 0.56); }
+              // 1. Tight Hi-Hat & Kick pocket with a single tasteful hatOpen splash in bar 2
+              const openNow = b2 && inBar === (waltz ? 0 : 1);
+              hitDrum(openNow ? "hatOpen" : (inBar % 2 === 0 ? "hat2" : "hat3"), t, openNow ? 0.34 : 0.32);
+              if (inBar === 0 || (!waltz && inBar === 2)) hitDrum("hat2", swPos, 0.24);
+              if (inBar === 0) hitDrum("kick1", t, 0.54);
+              if (isChick) hitDrum("snare2", t, 0.44);
+              if (b2 && inBar === (waltz ? 1 : 2)) hitDrum("kick1", swPos, 0.48);
+              if (!b2 && inBar === 2) hitDrum("snare3", swPos, 0.36);
             } else if (pat === 2) {
-              // 2. Woodblock + rim Afro-jazz clave & open-hat splash
-              if (inBar === 0) { hitDrum("kick1", t, 0.62); hitDrum("wood", t, 0.58); hitDrum("rim", swPos, 0.54); }
-              if (inBar === 1) { hitDrum("shaker", t, 0.38); hitDrum("wood", swPos, 0.56); }
-              if (inBar === 2) { hitDrum("rim", t, 0.6); hitDrum("shaker", swPos, 0.34); }
-              if (inBar === 3) { hitDrum("hatOpen", t, 0.44); hitDrum("floor", swPos, 0.72); }
-            } else if (pat === 3) {
-              // 3. Swung Hi-Hat & Kick pocket with open-hat barks
-              hitDrum(inBar === 1 ? "hatOpen" : "hat2", t, 0.44);
-              if (inBar === 0 || inBar === 2) hitDrum("kick1", t, 0.7);
-              if (inBar === 1 || inBar === 3) hitDrum("snare2", t, 0.52);
-              hitDrum("hat2", swPos, 0.32);
-              if (inBar === 2) hitDrum("kick1", swPos, 0.56);
-            } else if (pat === 4) {
-              // 4. Hand-drum Bongo / Frame / Shaker solo break
-              if (inBar === 0) { hitDrum("floor", t, 0.82); hitDrum("tomHi", swPos, 0.66); }
-              if (inBar === 1) { hitDrum("tomLo", t, 0.68); hitDrum("tomLo", t + 0.5 * spb, 0.52); }
-              if (inBar === 2) { hitDrum("shaker", t, 0.4); hitDrum("tomHi", t + 0.5 * spb, 0.7); }
-              if (inBar === 3) { hitDrum("rim", t, 0.56); hitDrum("kick1", swPos, 0.58); }
+              // 2. Melodic Jazz Toms breathing over steady foot hat & beat-1 ride
+              if (inBar === 0) { hitDrum("ride", t, 0.26); hitDrum("kick2", t, 0.48); }
+              if (waltz ? (inBar === 1 || inBar === 2) : isChick) hitDrum("hat2", t, 0.26);
+              if (!b2) {
+                if (inBar === 1) hitDrum("kitTomHi", swPos, 0.5);
+                if (inBar === 2) hitDrum("kitTomLo", t, 0.52);
+              } else {
+                if (inBar === 0) hitDrum("kitTomHi", swPos, 0.48);
+                if (inBar === 1) hitDrum("kitTomLo", swPos, 0.5);
+                if (inBar === (waltz ? 2 : 2)) hitDrum("floor", t, 0.56);
+                if (!waltz && inBar === 3) hitDrum("snare3", t, 0.38);
+              }
             } else {
-              // 5. Call-and-Response kit trade (bell/snare call -> tom/floor/kick answer)
-              if (inBar === 0) { hitDrum("bell", t, 0.58); hitDrum("snare2", swPos, 0.6); }
-              if (inBar === 1) { hitDrum("rim", t, 0.58); hitDrum("bell", swPos, 0.44); }
-              if (inBar === 2) { hitDrum("tomHi", t, 0.7); hitDrum("tomLo", swPos, 0.72); }
-              if (inBar === 3) { hitDrum("floor", t, 0.82); hitDrum("kick1", swPos, 0.64); }
+              // 3. Kick & Snare call-and-response (bar 1 snare call -> bar 2 kick & low-tom answer)
+              hitDrum("ride", t, 0.25);
+              if (isChick) hitDrum("hat2", t, 0.26);
+              if (!b2) {
+                if (inBar === 0) hitDrum("kick2", t, 0.46);
+                if (inBar === 1) hitDrum("snare2", t, 0.46);
+                if (inBar === 2) hitDrum("snare3", swPos, 0.42);
+                if (!waltz && inBar === 3) hitDrum("snare2", t, 0.46);
+              } else {
+                if (inBar === 0) hitDrum("kick1", t, 0.54);
+                if (inBar === 1) { hitDrum("kick1", swPos, 0.48); hitDrum("kitTomLo", t, 0.5); }
+                if (inBar === 2) hitDrum("floor", t, 0.54);
+                if (!waltz && inBar === 3) hitDrum("snare3", swPos, 0.4);
+              }
+            }
+          }
+        }
+      } else if (solo === "perc") {
+        // Dedicated Acoustic Percussion Solo: woodblock, clave (rim), gentle bell, shaker, bongos, frame drum
+        const PR = rnd(887 + take * 2113 + (seedBase % 99971));
+        const nPhrases = Math.ceil(nBars / 2), percPhrases = [];
+        for (let p = 0, prevP = -1; p < nPhrases; p++) { prevP = pickNoRepeat(4, prevP, PR); percPhrases.push(prevP); }
+        const waltz = song.beats === 3;
+        for (let bar = 0; bar < nBars; bar++) {
+          const pat = percPhrases[Math.floor(bar / 2)], b2 = bar % 2 === 1;
+          for (let inBar = 0; inBar < song.beats; inBar++) {
+            const bt = bar * song.beats + inBar;
+            if (!inR(bt)) continue;
+            const t = t0 + bt * spb;
+            const off = t + 0.5 * spb;
+            // Steady grounded shaker + warm beat-1 frame drum pulse
+            hitDrum("shake1", t, inBar === 0 ? 0.28 : 0.22);
+            hitDrum("shake2", off, 0.2);
+            if (inBar === 0) hitDrum("floor", t, 0.5);
+            if (pat === 0) {
+              // 0. Woodblock & Clave Afro-Latin groove
+              if (!b2) {
+                if (inBar === 0) { hitDrum("rim", t, 0.44); hitDrum("wood", off, 0.42); }
+                if (inBar === 1) hitDrum("rim", off, 0.44);
+                if (inBar === 2) hitDrum("wood", t, 0.46);
+                if (!waltz && inBar === 3) hitDrum("rim", t, 0.44);
+              } else {
+                if (inBar === 0) hitDrum("rim", off, 0.42);
+                if (inBar === 1) hitDrum("wood", t, 0.46);
+                if (inBar === 2) { hitDrum("rim", t, 0.44); hitDrum("wood", off, 0.4); }
+                if (!waltz && inBar === 3) hitDrum("wood", t, 0.44);
+              }
+            } else if (pat === 1) {
+              // 1. Bongo melody break (warm breathing call & descending answer)
+              if (!b2) {
+                if (inBar === 0) hitDrum("tomHi", off, 0.5);
+                if (inBar === 1) { hitDrum("tomLo", t, 0.52); hitDrum("tomHi", off, 0.46); }
+                if (inBar === 2) hitDrum("tomLo", t, 0.54);
+              } else {
+                if (inBar === 0) hitDrum("tomHi", t, 0.52);
+                if (inBar === 1) hitDrum("tomHi", off, 0.5);
+                if (inBar === 2) { hitDrum("tomLo", t, 0.52); hitDrum("floor", off, 0.48); }
+                if (!waltz && inBar === 3) hitDrum("tomLo", t, 0.48);
+              }
+            } else if (pat === 2) {
+              // 2. Gentle Bell & Woodblock syncopation
+              if (!b2) {
+                if (inBar === 0) hitDrum("bell", t, 0.38);
+                if (inBar === 1) hitDrum("wood", off, 0.44);
+                if (inBar === 2) hitDrum("rim", t, 0.38);
+                if (!waltz && inBar === 3) hitDrum("wood", t, 0.42);
+              } else {
+                if (inBar === 0) hitDrum("wood", t, 0.42);
+                if (inBar === 1) hitDrum("bell", off, 0.36);
+                if (inBar === 2) { hitDrum("wood", t, 0.44); hitDrum("rim", off, 0.38); }
+                if (!waltz && inBar === 3) hitDrum("floor", off, 0.46);
+              }
+            } else {
+              // 3. Hand-Percussion call-and-response (woodblock/clave -> bongo/frame + bell accent)
+              if (!b2) {
+                if (inBar === 0) hitDrum("wood", t, 0.46);
+                if (inBar === 1) { hitDrum("rim", t, 0.44); hitDrum("wood", off, 0.42); }
+                if (inBar === 2) hitDrum("rim", off, 0.42);
+              } else {
+                if (inBar === 0) hitDrum("bell", t, 0.36);
+                if (inBar === 1) { hitDrum("tomHi", t, 0.5); hitDrum("tomLo", off, 0.52); }
+                if (inBar === 2) hitDrum("floor", t, 0.52);
+                if (!waltz && inBar === 3) hitDrum("tomLo", t, 0.48);
+              }
             }
           }
         }
@@ -769,7 +855,7 @@
 
   function soloFor(take = 0, beat = true, seed = 0) {
     if (take <= 0) return "melody";
-    const pool = beat ? ["melody", "bass", "drums", "accent"] : ["melody", "bass", "accent"];
+    const pool = beat ? ["melody", "bass", "drums", "perc", "accent"] : ["melody", "bass", "accent"];
     let prev = "melody";
     const salt = ((seed >>> 0) % 1000003);
     for (let t = 1; t <= take; t++) {

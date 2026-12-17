@@ -26,7 +26,7 @@ const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewp
   #bar{font-variant-numeric:tabular-nums;opacity:.85;font-size:13px;min-height:1.2em}
 </style></head><body>
 <h1>Lesson Song Audition · A/B Compare</h1>
-<p class="lead">VCSL Acoustic Pack (<strong>231 KB CC0</strong>: 6 Knight Upright + 6 Contrabass Pizz + 3 Kalimba + 3 Folk Harp + 12-piece acoustic drums) + non-repeating random jazz solos.</p>
+<p class="lead">VCSL Acoustic Pack (<strong>231 KB CC0</strong>: 6 Knight Upright + 6 Contrabass Pizz + 3 Kalimba + 3 Folk Harp + 12-piece acoustic drums) + separated Drum Kit &amp; Percussion solos + buttery Bass Solo.</p>
 <div class="controls"><button id="engine" class="on">Acoustic (VCSL · 231 KB)</button><button id="solo" class="on">Solo: Auto Rotate</button><button id="beat" class="on">Beat on</button><button id="vol">Full volume</button></div>
 <div id="bar"></div>
 <div id="songs"></div>
@@ -34,8 +34,8 @@ const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewp
 <script>${fs.readFileSync(path.join(here, "..", "vcsl-pack.js"), "utf8")}</script>
 <script>${fs.readFileSync(path.join(here, "..", "music.js"), "utf8")}</script>
 <script>
-const SOLOS = ["auto", "melody", "bass", "drums", "accent"];
-const SOLO_LABEL = { auto: "Auto Rotate", melody: "Melody", bass: "Bass Solo", drums: "Drum Solo", accent: "Kalimba/Harp" };
+const SOLOS = ["auto", "melody", "bass", "drums", "perc", "accent"];
+const SOLO_LABEL = { auto: "Auto Rotate", melody: "Melody", bass: "Bass Solo", drums: "Drum Solo", perc: "Percussion", accent: "Kalimba/Harp" };
 let take = 0, ctx = null, playing = null, timer = null, out = null, beat = true, quiet = false, engine = "vcsl", soloIdx = 0, curSolo = "melody", next = 0, chorusStart = 0, playSeed = 0;
 const box = document.getElementById("songs");
 for (const [id, s] of Object.entries(LessonMusic.SONGS)) {
