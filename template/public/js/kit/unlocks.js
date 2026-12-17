@@ -219,11 +219,11 @@ function ensureStyle() {
   box-shadow: 0 18px 46px rgb(0 0 0 / .45); animation: unlockPopIn .34s cubic-bezier(.22, .9, .3, 1); }
 .unlock-kicker { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #ffe48f; color: #6e3d00;
   font: 900 .78rem/1.1 var(--font-display); letter-spacing: .05em; text-transform: uppercase; }
-.unlock-box-btn { display: grid; place-items: center; width: 132px; height: 132px; margin: 14px auto; border-radius: 28px;
-  border: 3px solid #e0a81c; background: radial-gradient(circle at 35% 30%, #fff7cf, #ffd45c); cursor: pointer;
-  font-size: 4.1rem; line-height: 1; box-shadow: 0 8px 0 #c98600, 0 14px 28px rgb(0 0 0 / .22);
+.unlock-box-btn { display: grid; place-items: center; width: 132px; height: 132px; margin: 14px auto; border-radius: 50%;
+  border: 4px solid #f0b62a; background: radial-gradient(circle at 35% 30%, #3a5799, #1b284d); cursor: pointer;
+  font-size: 4.1rem; line-height: 1; box-shadow: 0 8px 0 #b87e00, 0 14px 28px rgb(0 0 0 / .28);
   animation: unlockWiggle 1.2s ease-in-out infinite; }
-.unlock-box-btn:active { transform: translateY(4px); box-shadow: 0 4px 0 #c98600; }
+.unlock-box-btn:active { transform: translateY(4px); box-shadow: 0 4px 0 #b87e00; }
 .unlock-modal h2 { margin: 8px 0 4px; font-size: clamp(1.35rem, 5vw, 1.7rem); color: #2b2416; }
 .unlock-modal-sub { margin: 0 0 14px; font-size: .95rem; font-weight: 700; color: #5b4a2c; line-height: 1.35; }
 .unlock-preview { position: relative; margin: 12px auto 12px; height: 124px; border-radius: 20px; display: grid; place-items: center;
@@ -335,9 +335,9 @@ export function mountUnlockReveal(root, { items = [], S, category, onEquip, onCl
       <span class="unlock-kicker">🏆 Achievement Unlocked</span>
       <h2>${count === 1 ? escHtml(first.goal?.title ?? "New Unlock!") : `${count} New Unlocks!`}</h2>
       <p class="unlock-modal-sub">${count === 1 ? escHtml(first.goal?.text ?? `You earned ${first.name}!`) : items.map((i) => escHtml(i.name)).join(" · ")}</p>
-      <button type="button" class="unlock-box-btn" data-open-box aria-label="Open unlock">🎁</button>
+      <button type="button" class="unlock-box-btn" data-open-box aria-label="Reveal achievement unlock">🏆</button>
       <div class="unlock-actions">
-        <button type="button" class="btn big primary single" data-open-box>✨ Open Unlock!</button>
+        <button type="button" class="btn big primary single" data-open-box>🏆 Reveal Unlock!</button>
       </div>`;
     modal.querySelectorAll("[data-open-box]").forEach((b) => b.addEventListener("click", () => {
       sfx.unbox();
