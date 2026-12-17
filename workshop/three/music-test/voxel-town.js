@@ -4,7 +4,7 @@
 // How it works, in short: every frame we read the music's clock (beats since the song started) and which part of the
 // song is playing (Main Theme, Breakdown or a solo). Everyone in town has a job and a short list of things to do next
 // (walk somewhere, go inside, hand something over, chat, sit, fish, row…), chosen at random from what their job allows.
-// The music bends it: in a solo the people near the square gather round the musician, in a breakdown everyone slows
+// The music bends it: in a solo a few people near the square gather round the musician, in a breakdown everyone slows
 // down and the lanterns rise, and on the beat the kids hop, the bell swings, the oars pull and the fish bite.
 // People walk around props, not through them (each prop is a circle they steer round). Animals are his animal models
 // cut into body, legs, wings and tail, so legs really walk and wings really flap. Nothing here changes his models.
@@ -206,7 +206,7 @@
   place("bell-post", { x: BELL.x, z: BELL.z, ry: -0.5 }); block(BELL.x, BELL.z, 6.5);
   const bellPivot = new THREE.Group(); bellPivot.position.set(BELL.x, 14.2, BELL.z); bellPivot.rotation.y = -0.5; scene.add(bellPivot);
   place("bell", { y: -5.6, s: 0.34, parent: bellPivot });
-  const BENCHES = [[-13, 15], [13, 15], [-6, 52], [6, 52], [104, -26], [104, 26]];
+  const BENCHES = [[8, -29], [20, -23], /* the square's two on its open north side (his ask, Dec 17: everyone gathered in the south) */ [-6, 52], [6, 52], [104, -26], [104, 26]];
   const seats = [];
   BENCHES.forEach(([x, z]) => {
     const ry = x > 90 ? Math.PI / 2 : z > 40 ? Math.PI : angTo(x, z, 0, 0);
@@ -523,7 +523,7 @@
     for (const a of actors) if (WORKERS.includes(a.role)) { const r = a.r * 0.7; for (let x = -r; x <= r; x += 0.5) for (let z = -r; z <= r; z += 0.5) if (x * x + z * z <= r * r) mark(a.x + x, a.z + z); }
     makeField();
   }
-  const WORKERS = ["baker", "seller", "gardener", "ringer", "feeder", "greeter", "builder"];
+  const WORKERS = ["baker", "seller", "gardener", "ringer", "feeder", "greeter"]; // the sandcastle kids come and go (see shift)
   function makeField() {
     // distance to the nearest prop (two passes), then which cells each size can walk on
     for (let c = 0; c < NC; c++) FIELD[c] = SOLID[c] ? 0 : 1e6;
@@ -720,7 +720,7 @@
 
   // ── things to do. Each task: { do, … }; run() returns { pose, moving } until it sets task.done. ──
   const POIS = [
-    () => ({ x: rnd(-26, 26), z: rnd(-26, 26) }), () => ({ x: rnd(PARK.x0, PARK.x1), z: rnd(PARK.z0, PARK.z1) }), () => ({ x: rnd(BEACH.x0, BEACH.x1), z: rnd(-50, 50) }),
+    () => ({ x: rnd(-26, 26), z: rnd(-28, -12) }), /* the square: its open north side */ () => ({ x: rnd(PARK.x0, PARK.x1), z: rnd(PARK.z0, PARK.z1) }), () => ({ x: rnd(BEACH.x0, BEACH.x1), z: rnd(-50, 50) }),
     () => ({ x: rnd(52, 98), z: rnd(-20, -12) }), () => ({ x: rnd(-10, 10), z: rnd(-46, -40) }), () => ({ x: rnd(-70, -60), z: rnd(-10, 14) }), () => ({ x: SHORE + rnd(4, 40), z: rnd(-2, 2) }),
   ];
   const HELLO = ["👋", "😊", "🙂", "☀️", "🎵", "😄", "👍"], THANKS = ["🙏", "❤️", "😊", "Thank you!"], CHAT = ["😄", "☀️", "🎵", "🐟", "🌸", "😂", "👍", "⛪", "🍞", "🐶", "🙏", "🤗"];
@@ -743,6 +743,14 @@
     for (let i = 0; i < 6; i++) { const t = choose(), p = aimOf(t); if (!p || !inSquare(p.x, p.z) || !squareFull(a)) return t; }
     const p = pick(POIS.slice(1))(); return { do: "go", x: p.x, z: p.z, then: { do: "wait", t: rnd(2, 6), pose: "stand" } };
   }
+  // things worth stopping to watch (so the town isn't the same every minute): the boats, the sandcastle, the tag game, the sheep, the monks' garden
+  const WATCH = [
+    () => ({ x: SHORE - rnd(5, 9), z: rnd(-40, 40), face: { x: SHORE + 50, z: 0 }, say: pick(["⛵", "🌊", "😊"]) }),
+    () => ({ x: 108 + rnd(-10, -7), z: 40 + rnd(-6, 6), face: { x: 108, z: 40 }, say: pick(["🏰", "😮", "👏"]) }),
+    () => ({ x: PARK.x1 + rnd(3, 7), z: rnd(PARK.z0 + 4, PARK.z1 - 4), face: { x: 0, z: 48 }, say: pick(["😆", "👏"]) }),
+    () => ({ x: -70 + rnd(-6, 6), z: 26 + rnd(-3, 3), face: { x: -86, z: 40 }, say: pick(["🐑", "😊"]) }),
+    () => ({ x: -66 + rnd(-4, 4), z: rnd(-14, 14), face: { x: -86, z: 0 }, say: pick(["🌻", "🙏"]) }),
+  ];
   function nextResidentTask(a, calm) {
     const r = Math.random(), home = houses[a.home];
     if (a.item) return { do: "inside", house: a.home, t: rnd(12, 26) };
@@ -751,6 +759,7 @@
     if (r < 0.48) { const st = Math.random() < 0.35 ? { x: BAKERY.x + Math.sin(bakeryRy) * 5, z: BAKERY.z + Math.cos(bakeryRy) * 5, item: "bread", seller: baker, sell: "🍞" } : (() => { const s = pick(STALLS); return { x: s.front.x, z: s.front.z, item: s.item, seller: s.seller, sell: s.sell }; })(); return { do: "buy", ...st }; }
     if (r < 0.62) { const to = pick(actors.filter((b) => b !== a && isFree(b) && dist(a, b) < 120)); if (to) return { do: "give", to, item: pick(["bread", "bouquet", "basket"]), t0: null }; }
     if (r < 0.78) { const w = actors.filter((b) => b !== a && isFree(b) && dist(a, b) < 50).sort((p, q) => dist(a, p) - dist(a, q))[0]; if (w) return { do: "chat", with: w }; }
+    if (r < 0.9) { const w = pick(WATCH)(); return { do: "go", x: w.x, z: w.z, then: { do: "wait", t: rnd(6, 14), face: w.face, say: w.say, pose: a.kid && Math.random() < 0.4 ? "wave" : "stand" } }; }
     const p = pick(POIS)();
     return { do: "go", x: p.x, z: p.z, then: { do: "wait", t: rnd(2, 6), pose: Math.random() < 0.2 && a.kid ? "wave" : "stand" } };
     void home;
@@ -764,6 +773,7 @@
         return { pose: "stand", moving };
       }
       case "wait": {
+        if (task.say && !task.said) { task.said = true; say(a.h, typeof task.say === "string" ? task.say : pick(CHAT)); }
         task.left ??= task.t; task.left -= dt; if (task.left <= 0) task.done = true;
         if (task.face) a.face = angTo(a.x, a.z, task.face.x, task.face.z);
         return { pose: task.pose || "stand" };
@@ -857,7 +867,7 @@
   STALLS.forEach((st, i) => { st.seller = person(["man", "womanHat", "beardP"][i], "seller", { x: st.back.x, z: st.back.z, pinned: true, stall: st }); });
   const gardener = person("gardenerG", "gardener", { x: FLOWERS.x - 3.4, z: FLOWERS.z + 2.4, pinned: true });
   const ringer = person("ringerV", "ringer", { x: BELL.x - 4, z: BELL.z + 6, pinned: true });
-  const grandma = person("grandmaP", "feeder", { x: -16, z: 8, pinned: true });
+  const grandma = person("grandmaP", "feeder", { x: -4, z: -16, pinned: true }); // the north side, near the benches (the south has the band and the flowers)
   const priest = person("priest", "priest", { x: CHURCH_DOOR.x, z: CHURCH_DOOR.z });
   const server = person("serverP", "follower", { x: CHURCH_DOOR.x + 3, z: CHURCH_DOOR.z + 3, lead: priest, gap: 6.5 });
   const rpriest = person("rpriestP", "rpriest", { x: 40, z: 6 });
@@ -877,6 +887,8 @@
   const builders = [person("child", "builder", { x: 104, z: 40, pinned: true }), person("girl", "builder", { x: 111, z: 37, pinned: true })];
   const shepherd = person("shepherdV", "shepherd", { x: -86, z: 34 });
   const fishers = [person("oldMan", "fisher", { x: PIER_END - 2, z: -4.2, pinned: true, noBump: true }), person("child", "fisher", { x: PIER_END - 2, z: 4.2, pinned: true, noBump: true })];
+  // they keep hours (see shift): staggered so the pier and the sandcastle are seldom both empty
+  [...fishers, ...builders].forEach((a, i) => { a.spot = { x: a.x, z: a.z, on: true, t: 25 + i * 40 + rnd(0, 30), noBump: !!a.noBump }; });
   const rowers = [person("beardP", "rower", { noBump: true }), person("womanVeil", "rower", { noBump: true })];
   // the musicians: one shows by the fountain for each solo
   const STAGE = { x: 0, z: 12.5 };
@@ -951,6 +963,14 @@
     if (moving && a.walkKey) { const n = D.models[a.walkKey].frames.length; return [a.walkKey, Math.floor(a.walked / (n > 2 ? 0.9 : 1.7)) % n]; }
     const n = D.models[a.key].frames.length; return [a.key, Math.floor(now * 1.3 + a.seed) % n];
   }
+  // His ask (Dec 17): everyone ended up south of the fountain, because every free person in town came for every solo.
+  // Now a few come (up to 3, mostly the nearest), a different few each solo, and the rest carry on.
+  let listenSec = null, listeners = new Set();
+  function pickListeners() {
+    const d = (b) => Math.hypot(b.x - STAGE.x, b.z - STAGE.z);
+    const near = actors.filter((b) => (b.role === "resident" || b.role === "tag" || b.role === "fetch") && !b.hidden && !b.busy && !(b.task && b.task.do === "inside" && b.task.phase) && d(b) < 55);
+    return near.map((b) => [b, d(b) + rnd(0, 25)]).sort((p, q) => p[1] - q[1]).slice(0, 3).map((p) => p[0]);
+  }
   function gatherSpot(a) { // a ring round the musician, kids in front
     const all = actors.filter((b) => b.gather), crowd = [...all.filter((b) => b.kid), ...all.filter((b) => !b.kid)];
     let i = crowd.indexOf(a), R = 12;
@@ -961,7 +981,7 @@
     const r = a.role;
     // in a solo, the free people near the square come round the musician (and go back to what they were doing after)
     const canGather = (r === "resident" || r === "tag" || r === "fetch") && !a.hidden && !a.busy && !(a.task && (a.task.do === "inside" && a.task.phase)) && Math.hypot(a.x, a.z) < 75;
-    if (M.solo && (canGather || a.gather)) {
+    if (M.solo && listeners.has(a) && (canGather || a.gather)) {
       if (!a.gather) { a.gather = true; if (a.task?.do === "sit") { a.task.seat.who = null; a.pinned = a.noBump = false; a.task = null; } }
       const g = gatherSpot(a); moving = walkTo(a, g.x, g.z, dt, a.speed * 1.2);
       if (!moving) { a.face = angTo(a.x, a.z, STAGE.x, STAGE.z); pose = a.kid && (M.bi >> 2) % 2 ? "wave" : "stand"; y = M.live ? 0.5 * Math.abs(Math.sin(Math.PI * M.b)) : 0; }
@@ -1038,8 +1058,14 @@
       return { pose: "stand", moving, y: M.live && M.down && M.frac < 0.35 ? 1.2 * Math.sin(Math.PI * M.frac / 0.35) : 0 };
     }
     if (r === "fetch") return fetchStep(a, dt, now, M);
+    if (a.spot) { const o = shift(a, dt, now, M); if (o) return o; }
     if (r === "builder") { a.face = angTo(a.x, a.z, castle.position.x, castle.position.z); if (Math.random() < dt * 0.05) say(a.h, pick(["🏰", "😄", "🐚"])); return { pose: M.solo ? "wave" : "kneel", tilt: Math.sin(M.b * Math.PI + a.seed) * 0.05 }; }
-    if (r === "fisher") { a.face = Math.PI / 2; return { pose: "sit", y: PIER_Y - FLOOR + 0.3 }; }
+    if (a.spot) { const o = shift(a, dt, now, M); if (o) return o; }
+    if (r === "fisher") {
+      a.face = Math.PI / 2;
+      if (Math.random() < dt * 0.03) { say(a.h, pick(["🐟", "🎣", "🐠", "😮"])); a.caught = now; }
+      return { pose: now - (a.caught || -9) < 1.2 ? "reach" : "sit", y: PIER_Y - FLOOR + 0.3 };
+    }
     if (r === "rower") return { pose: "sit" };
     if (r === "musician") {
       a.face = 0; pose = a === musicians.drums ? (M.bi & 1 ? "reach" : "stand") : "stand";
@@ -1090,6 +1116,16 @@
     if (task.recv && !task.recv.hidden && dist(task.recv, a) < meet(task.recv, a) + 4 && !task.given) { task.given = true; task.recv.todo.unshift({ do: "wait", t: 1.6, pose: "hold", face: a }, { do: "inside", house: H.i, t: rnd(10, 20) }); task.recv.task.done = true; hold(task.recv, "basket"); say(task.recv.h, pick(THANKS)); }
     if (task.left <= 0) task.done = true;
     return { pose: "hold" };
+  }
+  /** A hobby has hours: at it a while, then home for a rest, then back to the same spot. */
+  function shift(a, dt, now, M) {
+    const s = a.spot;
+    if (s.on) { s.t -= dt; if (s.t > 0) return null; s.on = false; a.pinned = false; a.noBump = false; const open = houses.filter((h) => !h.shut && h.i >= 8); const h = open.sort((p, q) => dist(a, p.door) - dist(a, q.door))[0]; a.task = { do: "inside", house: h.i, t: rnd(35, 80) }; say(a.h, pick(["👋", "🏠", "😴"])); }
+    if (!a.task || a.task.done) {
+      if (a.task?.do === "inside") { a.task = { do: "go", x: s.x, z: s.z }; return { pose: "stand" }; }
+      a.x = s.x; a.z = s.z; a.pinned = true; a.noBump = !!s.noBump; s.on = true; s.t = rnd(70, 160); a.task = null; return null;
+    }
+    const o = run(a, a.task, dt, now, M); return { pose: o.pose || "stand", moving: !!o.moving, y: o.y || 0 };
   }
   function fetchStep(a, dt, now, M) { // throw the ball, the pup brings it back
     const f = a.fetch ??= { st: 0, t: 0 };
@@ -1185,6 +1221,7 @@
     const sec = C.sec, solo = ["leadSolo", "bass", "drums", "perc"].includes(sec), calm = sec === "breakdown" || sec === "paused";
     const pulse = C.live ? Math.exp(-frac * 5) : 0;
     const M = { b, bi, frac, live: C.live, down: C.live && bi % C.bpb === 0, solo, calm, pulse };
+    if (sec !== listenSec) { listenSec = sec; listeners = new Set(solo ? pickListeners() : []); }
     if (secShown !== sec) { secShown = sec; const el = $("sec"); el.textContent = SEC_LABEL[sec] + (solo ? " · " + musicians[sec].name : ""); el.className = "sec-pill" + (solo ? " solo" : calm ? " calm" : ""); }
 
     // musicians pop in for their solo
@@ -1229,7 +1266,7 @@
       if (poked) hop = Math.max(hop, 1.4 * Math.sin(Math.PI * clamp((now - a.poke) / 0.5)));
       const base = a.x > SHORE - 2 && Math.abs(a.z) < 6 ? PIER_Y : FLOOR;
       let dr = a.face - a.ry; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); a.ry += dr * Math.min(1, dt * 8);
-      a.h.position.set(a.x, (a.role === "fisher" ? FLOOR : base) + hop, a.z);
+      a.h.position.set(a.x, (a.role === "fisher" && a.pinned ? FLOOR : base) + hop, a.z);
       a.h.rotation.set(o.lean || 0, a.ry, o.tilt || 0, "YXZ");
       a.h.scale.setScalar(a.scale ?? 1);
     }
@@ -1524,6 +1561,14 @@
   $("close").onclick = () => { $("sheet").hidden = true; };
   $("shuffle").onclick = () => { shuffle = !shuffle; paintBar(); };
   $("look").onclick = () => setLook(true);
+  // In the app the town opens from a button, so the music starts with that press. Here (a page can't play sound before a
+  // tap) the first tap anywhere starts it, unless it's on the player itself, which starts it its own way.
+  const kick = (e) => {
+    if (e.target?.closest?.("#pp, #next, #cards, #songs, #sheet, #seasons, #shuffle, #shelves")) return;
+    removeEventListener("pointerup", kick, true); removeEventListener("keydown", kick, true);
+    if (!started) playShelf(shelf);
+  };
+  addEventListener("pointerup", kick, true); addEventListener("keydown", kick, true);
   $("back").onclick = () => setLook(false);
 
   // The season it is today. Ordinary Time: Fall in September to November (All Saints from Oct 15 to Nov 8),
@@ -1538,7 +1583,7 @@
     return "easter";
   }
   const autoSeason = seasonToday();
-  $("notes").innerHTML = "<ul><li>Tap a person or an animal to say hi. Drag (or 🔄 Look around) to turn round the town; pinch to zoom, two fingers slide to move; while you turn, a faint arrow pad shows (hold an arrow to move) and fades 2 seconds after your last touch. Tap the ground to go there. Mouse: right-drag moves, the wheel zooms.</li><li>Songs go Main Theme, then two solos in random order (never the same one twice in a row), then the theme.</li><li>Everyone gets their own hair, skin, eye and clothes colors (his marker colors, as in the arcade games).</li><li>Yours: the people and your character variations (hats, veils, the mayor, the pizza and repair people, the groundskeeper, the clown, the usher, the gardener, the bell ringer, monks and nuns, the saints), the Bell Tower house, tower and bell, the Diorama's props and animals, the garden birds and squirrels.</li><li>New, made in code (would go on the Drawings checklist): " + Object.values(D.newPieces).join(", ") + ".</li><li>All Saints: your saints (George, Francis, Peter, Lucy, Nicholas, Thérèse, Patrick, Olga) by the church; St. Cecilia plays the solos.</li></ul>";
+  $("notes").innerHTML = "<ul><li>The music starts with your first tap (in the app: with the button that opens the town). Tap a person or an animal to say hi. Drag (or 🔄 Look around) to turn round the town; pinch to zoom, two fingers slide to move; while you turn, a faint arrow pad shows (hold an arrow to move) and fades 2 seconds after your last touch. Tap the ground to go there. Mouse: right-drag moves, the wheel zooms.</li><li>Songs go Main Theme, then two solos in random order (never the same one twice in a row), then the theme.</li><li>Everyone gets their own hair, skin, eye and clothes colors (his marker colors, as in the arcade games).</li><li>Yours: the people and your character variations (hats, veils, the mayor, the pizza and repair people, the groundskeeper, the clown, the usher, the gardener, the bell ringer, monks and nuns, the saints), the Bell Tower house, tower and bell, the Diorama's props and animals, the garden birds and squirrels.</li><li>New, made in code (would go on the Drawings checklist): " + Object.values(D.newPieces).join(", ") + ".</li><li>All Saints: your saints (George, Francis, Peter, Lucy, Nicholas, Thérèse, Patrick, Olga) by the church; St. Cecilia plays the solos.</li></ul>";
   setSeason(autoSeason);
   paintBar();
   resize();

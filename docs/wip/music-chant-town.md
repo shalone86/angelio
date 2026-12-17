@@ -2,8 +2,15 @@
 
 **Branch:** `claude/project-thread-nsjgfk` (branched off `wip/season-3d`). Not on main. Merging deploys every app: ask him first.
 
-**Status (Dec 17, 23:00):** acoustic pack merged and live. Games: every tone in Chip Bell (kit/game-music.js, volume 0.135, 🎵 in the top bar and in every game's own bar next to 🔊, opening a menu with the song, Next song, Music off), on this branch, not merged (waiting on his yes). Music Town round 5: about 5 to 6 people in the square per look (4 of them at their jobs), down from 16; touching pairs 10 to under 1; outskirts the same, emoji halved again, one finger orbits, faint d-pad on the left while orbiting (fades 2 s after the last touch).
+**Status (Dec 17, evening):** acoustic pack and games music merged and live (games: main 1781761a, deploy passed 23:45Z). Music Town round 6 on this branch (prototype, not live).
 **Next step:** whatever he asks after trying the preview.
+
+Town square (round 6, his ask: everyone gathered south of the fountain; the music should start on entering; are hobbies loops?):
+- Solos: only 3 people come to the band (`pickListeners()`, mostly the nearest, a different few each solo); before, every free person within 75 came and stood south of the fountain.
+- The square's two benches moved to the open north side ([8,-29], [20,-23]); grandma feeds the birds at (-4,-16). Square walkers' spot (`POIS[0]`) is the north side.
+- Music: the first tap or key anywhere starts the song (`kick`, pointerup/keydown, so phones count it as a tap). In the app, the button that opens the town will start it.
+- Hobbies take turns (`shift()`): the fishers and sandcastle kids go home for 35 to 80 s every 70 to 160 s, then come back. Fishers sometimes catch a fish (🐟).
+- Townsfolk sometimes go and watch something (`WATCH`): the boats from the beach, the sandcastle, the tag game, the sheep, the monks' garden.
 
 Town square (round 4):
 - `SQUARE` box and `SQUARE_ROOM = 1`: `roomy()` re-picks a resident's, stroller's or nun's next task when 2 others are already in or headed to the square.
