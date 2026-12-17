@@ -58,6 +58,20 @@ const PEOPLE = {
   angel: vox("workshop/voxels", "diorama-nativity-angel"),
   shepherd: vox("workshop/voxels", "diorama-nativity-shepherd"),
   magi: vox("workshop/voxels", "diorama-nativity-wise-man"),
+  // his character variations (hub/public/studio/variations): pose sheets, idle + walk pairs, and the saints
+  ...Object.fromEntries(Object.entries({
+    womanHat: "woman-hat-poses", womanVeil: "woman-veil-poses", grandmaVeil: "grandmother-veil-poses", oldMan: "old-man-poses",
+    beardP: "man-beard-poses", grandmaP: "grandmother-poses", monkP: "monk-poses", nunP: "nun-poses", rpriestP: "priest-poses", serverP: "server-poses",
+    oldWoman: "old-woman-idle", mayor: "mayor-idle", mayorWalk: "mayor-walk", pizza: "pizza-idle", pizzaWalk: "pizza-walk", repair: "repair-idle", repairWalk: "repair-walk",
+    gardenerG: "gardener-green-idle", gardenerGWalk: "gardener-green-walk", gardenerB: "gardener-bugs-idle", gardenerBWalk: "gardener-bugs-walk",
+    keeper: "crew-groundskeeper-idle", keeperWalk: "crew-groundskeeper-walk", hosp: "crew-hospitality-idle", hospWalk: "crew-hospitality-walk",
+    usherOld: "usher-old-idle", usherOldWalk: "usher-old-walk", porterSis: "porter-sister-idle", porterSisWalk: "porter-sister-walk",
+    shepherdV: "shepherd-idle", shepherdVWalk: "shepherd-walk", clown: "clown-idle", clownWalk: "clown-walk", ringerV: "bell-ringer-brother-idle",
+    monkBrown: "monk-brown-idle", monkWhite: "monk-white-idle", monkOrth: "monk-orthodox-skufia-idle", nunWhite: "nun-white-idle", nunOrth: "nun-orthodox-idle", priestCassock: "priest-cassock-idle",
+    maryV: "mary-idle", josephV: "joseph-idle", magiY: "magi-young-idle", magiO: "magi-old-idle", magiB: "magi-bearded-idle",
+    stCecilia: "saint-cecilia-idle", stGeorge: "saint-george-idle", stFrancis: "saint-francis-idle", stPeter: "saint-peter-idle", stLucy: "saint-lucy-idle",
+    stNicholas: "saint-nicholas-idle", stTherese: "saint-therese-idle", stPatrick: "saint-patrick-idle", stOlga: "saint-olga-idle",
+  }).map(([k, slug]) => [k, vox("hub/public/studio/variations", slug)])),
 };
 
 // His Bell Tower house, in a few wall and roof colors from the Bell Tower towns; windows found so they can glow.
@@ -221,7 +235,8 @@ const html = `<!doctype html>
 <span class="sec-pill" id="sec"></span>
 <button class="look-btn" id="look" aria-label="Look around the town">🔄 Look around</button>
 <button class="back-btn" id="back" aria-label="Back to the player" hidden>✕ Back</button>
-<p class="look-hint" id="hint" hidden>Drag to turn · pinch or scroll to zoom · tap the ground to go there</p>
+<div class="turn-btns" id="turns" hidden><button id="turnL" aria-label="Turn left">⟲</button><button id="turnR" aria-label="Turn right">⟳</button></div>
+<p class="look-hint" id="hint" hidden>Drag to move · two fingers to turn and zoom · tap someone to say hi</p>
 <div class="bubbles" id="bubbles" aria-hidden="true"></div>
 <div class="mini" id="mini">
   <span class="art" id="barArt">🎵</span>

@@ -38,7 +38,7 @@ export function partsOf(lastSolo = null, rand = Math.random) {
 
 let started = false;
 /** Plays music in this game. Returns { stop, toggle, playing() }. */
-export function startGameMusic({ sounds = () => true, volume = 0.21, button = true } = {}) {
+export function startGameMusic({ sounds = () => true, volume = 0.15, button = true } = {}) {
   if (started) return started;
   const AM = globalThis.ArcadeMusic;
   let ctx = null, out = null, timer = null, song = null, parts = [], part = 0, nextAt = 0, seed = 0;

@@ -49,7 +49,7 @@
     const ox = s[0] / 2 - 0.5, oz = -(s[1] / 2 - 0.5);
     for (const [x, y, z, c] of cells) {
       let hex = m.pal[c] || "#ff00ff";
-      if (recolor && recolor[hex]) hex = recolor[hex];
+      if (recolor && recolor[hex.toLowerCase()]) hex = recolor[hex.toLowerCase()];
       const rgb = rgbOf(hex);
       for (const { n, u, v: w } of DIRS) {
         if (taken.has((x + n[0]) + "," + (y + n[1]) + "," + (z + n[2]))) continue;
@@ -289,7 +289,7 @@
       P("bethlehem-star", { x: 0, z: -56, y: 76, s: 1.4 });
       P("manger", { x: -16, z: -28, s: 0.55 });
       P("baby", { x: -16, z: -28, y: 1.2, s: 0.5 });
-      [["mary", -20, -27], ["joseph", -12, -27], ["shepherd", -9, -22], ["magi", -23, -22]].forEach(([k, x, z]) => P(k, { x, z, y: FLOOR, ry: angTo(x, z, -16, -28) + 0.4 * Math.sign(x + 16) }));
+      [["maryV", -20, -27], ["josephV", -12, -27], ["shepherdV", -9, -22], ["magiY", -23, -22], ["magiO", -25, -18], ["magiB", -21, -17]].forEach(([k, x, z]) => { const lk = randLook(k === "magiO"); P(k, { x, z, y: FLOOR, ry: angTo(x, z, -16, -28) + 0.4 * Math.sign(x + 16), recolor: lk.map, recolorKey: lk.key }); });
       P("angel", { x: -16, z: -32, y: 9, s: 0.95 });
     }
     if (id === "lent") {
@@ -308,13 +308,10 @@
     }
     if (id === "allsaints") {
       P("saints-banner", { x: -9, z: -47, s: 0.75 }); P("saints-banner", { x: 9, z: -47, s: 0.75 });
-      // Stand-ins: his people with a halo and a saint's symbol (made in code; his own saints would replace them).
-      [["man", "shield", -16], ["woman", "harp", -8], ["monk", "dove", 0], ["beard", "key", 8], ["woman", "taper", 16]].forEach(([who, sym, x]) => {
-        const z = -34, h = P(who, { x, z, y: FLOOR });
-        halo(h, who === "beard" || who === "monk" ? 8.6 : 8.9);
-        const symS = { shield: 0.75, harp: 0.55, dove: 0.28, key: 0.6, taper: 0.45 }[sym];
-        const sy = { shield: 2, harp: 0, dove: 6.2, key: 3, taper: 2.4 }[sym];
-        place(sym, { x: sym === "harp" ? 3.2 : 2.6, z: 0.8, y: sy, s: symS, parent: h });
+      // His saints (his character variations)
+      ["stGeorge", "stFrancis", "stPeter", "stLucy", "stNicholas", "stTherese", "stPatrick", "stOlga"].forEach((k, i) => {
+        const x = -21 + i * 6, z = -33 + (i % 2) * 2, lk = randLook(k === "stPeter" || k === "stNicholas");
+        const h = P(k, { x, z, y: FLOOR, recolor: lk.map, recolorKey: lk.key });
         seasonActors.push({ h, x, z, bob: x * 0.3 });
       });
     }
@@ -359,8 +356,10 @@
 
   // ── talk bubbles (emoji over heads), drawn as page elements that follow a 3D point ──
   const bubbleLayer = $("bubbles"), bubbles = [];
-  function say(obj, text, secs = 2.2, y = 11) {
+  function say(obj, text, secs = 2.2, y = 11, must = false) {
     if (!obj || !bubbleLayer || !text) return;
+    if (!must && Math.random() < 0.5) return; // his ask (Dec 17): half as many bubbles
+    if (!must && bubbles.filter((b) => b.obj).length >= 10) return;
     let b = bubbles.find((x) => x.obj === obj) || bubbles.find((x) => !x.obj);
     if (!b) { if (bubbles.length >= 24) b = bubbles.reduce((p, q) => (p.until < q.until ? p : q)); else { const el = document.createElement("div"); el.className = "bubble out"; bubbleLayer.appendChild(el); b = { el }; bubbles.push(b); } }
     b.obj = obj; b.y = y; b.until = performance.now() / 1000 + secs; b.el.textContent = text; b.el.className = "bubble";
@@ -421,18 +420,39 @@
     return { id, kind, holder, body, legs, wings, tail, parts };
   }
 
+  // ── how each person looks: his models are painted with marker colors, and every person here gets their own
+  // hair, skin, eyes and clothes (the same lists as the arcade games' looks.js). Priests' vestments follow the season.
+  const HAIR = ["#1b1410", "#2e1d12", "#4a2c1a", "#6b4226", "#8a3b1e", "#a8692f", "#d9b25f", "#e8cf8a"];
+  const GRAY_HAIR = ["#8f8f8f", "#b3b0aa", "#d8d4cc", "#ece9e2"];
+  const SKIN = ["#f6d7b8", "#efc6a0", "#e2b085", "#cf9a6c", "#b97f55", "#9a6442", "#7a4c31", "#5a3622"];
+  const EYES = ["#3b2414", "#5a3a1e", "#2a1a10", "#2f6db5", "#3f7a4a", "#7a5a2a", "#5f7180"];
+  const CLOTHES = ["#c8262f", "#2e5fa8", "#2f8a4c", "#e3b341", "#f4efe2", "#6b3fa0", "#e07a2e", "#1f3a5f", "#2a8a8a", "#e58fb3", "#7a5a3a", "#3a3a40"];
+  const BELTS = ["#4a2c1a", "#1b1410", "#a8692f", "#f4efe2", "#c8262f", "#2e5fa8"];
+  const SHOES = ["#1b1410", "#4a2c1a", "#6b4226", "#f4efe2", "#1f3a5f", "#c8262f"];
+  const VESTMENT = { advent: "#6b3fa0", christmas: "#f4efe2", lent: "#6b3fa0", easter: "#f4efe2", fall: "#2f8a4c", allsaints: "#f4efe2" };
+  const OLD = /^(grandpa|grandma|oldMan|oldWoman|grandmaVeil|grandmaP|usherOld)/;
+  let lookN = 0;
+  function randLook(older = false) {
+    const hair = pick(older ? GRAY_HAIR : HAIR), skin = pick(SKIN), eyes = pick(EYES), shirt = pick(CLOTHES), dress = pick(CLOTHES.filter((c) => c !== shirt));
+    const map = { "#255359": hair, "#0066ff": eyes, "#0b346e": eyes, "#cccc99": skin, "#fad689": skin, "#ffcc99": shirt, "#ff9966": dress, "#ff9999": pick(BELTS), "#ffcccc": pick(SHOES) };
+    return { map, key: "look" + lookN++ };
+  }
+  const lookOf = (a) => { a.look.map["#ff77a8"] = a.look.map["#ffcc66"] = VESTMENT[season]; return a.look; };
+
   // ── the people ──
   // Pose frames in his "<body>-poses" files: 0 stand, 2-3 walk, 4 kneel, 5 sit, 6 wave, 7 reach, 11 hold. His other
   // people come as an idle file (2 frames) and a walk file (2 to 8 frames).
   const POSE = { stand: 0, kneel: 4, sit: 5, wave: 6, reach: 7, hold: 11 };
-  const WALK_OF = { monk: "monkWalk", nun: "nunWalk", rpriest: "rpriestWalk", server: "serverWalk" };
+  const WALK_OF = { monk: "monkWalk", nun: "nunWalk", rpriest: "rpriestWalk", server: "serverWalk", mayor: "mayorWalk", pizza: "pizzaWalk", repair: "repairWalk",
+    gardenerG: "gardenerGWalk", gardenerB: "gardenerBWalk", keeper: "keeperWalk", hosp: "hospWalk", usherOld: "usherOldWalk", porterSis: "porterSisWalk", shepherdV: "shepherdVWalk", clown: "clownWalk" };
   const posed = (key) => D.models[key].frames.length >= 12;
   const ITEM_LOOK = { bread: [0.4, 3.2], basket: [0.42, 2.6], bouquet: [0.5, 3.0] };
   const actors = [];
   function person(key, role, opts = {}) {
-    const h = place(key, { x: opts.x ?? 0, z: opts.z ?? 0, y: FLOOR });
-    const a = { key, walkKey: WALK_OF[key] || null, role, h, mesh: h.userData.mesh, x: opts.x ?? 0, z: opts.z ?? 0, y: FLOOR, face: 0, ry: 0, poke: -9, kid: key === "child" || key === "girl",
-      speed: key === "child" || key === "girl" ? 11 : key === "grandpa" || key === "grandma" ? 6 : 8.5, todo: [], task: null, walked: 0, seed: Math.random() * 10, item: null, itemMesh: null, gather: false, ...opts };
+    const look = randLook(OLD.test(key));
+    const h = place(key, { x: opts.x ?? 0, z: opts.z ?? 0, y: FLOOR, recolor: look.map, recolorKey: look.key });
+    const a = { key, look, walkKey: WALK_OF[key] || null, role, h, mesh: h.userData.mesh, x: opts.x ?? 0, z: opts.z ?? 0, y: FLOOR, face: 0, ry: 0, poke: -9, kid: key === "child" || key === "girl",
+      speed: key === "child" || key === "girl" ? 11 : OLD.test(key) ? 6 : 8.5, todo: [], task: null, walked: 0, seed: Math.random() * 10, item: null, itemMesh: null, gather: false, ...opts };
     h.userData.actor = a; a.mesh.userData.actor = a;
     actors.push(a);
     return a;
@@ -483,7 +503,20 @@
       const side = (vx * cz - vz * cx) > 0 ? -1 : 1;
       gx = o.x + (-vz / L) * side * (o.r + 4); gz = o.z + (vx / L) * side * (o.r + 4);
     }
-    const dx = gx - a.x, dz = gz - a.z, d = Math.hypot(dx, dz);
+    let dx = gx - a.x, dz = gz - a.z, d = Math.hypot(dx, dz);
+    // step round people and animals in the way (not the one we're walking to)
+    if (d > 0.01) {
+      let ux = dx / d, uz = dz / d, sx = 0, sz = 0;
+      for (const q of BODIES) {
+        if (q.ref === a || Math.hypot(q.x - tx, q.z - tz) < 3) continue;
+        const rx = q.x - a.x, rz = q.z - a.z, rd = Math.hypot(rx, rz);
+        if (rd > 6 || rd < 0.01) continue;
+        const ahead = (rx * ux + rz * uz) / rd; if (ahead < 0.25) continue;
+        const side = (ux * rz - uz * rx) > 0 ? -1 : 1, w = (1 - rd / 6) * ahead * 1.4;
+        sx += -uz * side * w; sz += ux * side * w;
+      }
+      ux += sx; uz += sz; const L = Math.hypot(ux, uz) || 1; dx = ux / L * d; dz = uz / L * d;
+    }
     const left = Math.hypot(tx - a.x, tz - a.z);
     if (left < 0.6) return false;
     // stuck (pushed back every step) for 5 seconds: give up on that spot
@@ -496,13 +529,27 @@
     a.face = Math.atan2(dx, dz);
     return true;
   }
-  function separate() {
-    const list = actors.filter((a) => !a.hidden && !a.noBump && a.h.visible);
-    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
-      const p = list[i], q = list[j], dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz), r = (p.kid || q.kid) ? 2.1 : 2.5;
-      if (d < r && d > 0.001) { const push = (r - d) / 2, nx = dx / d, nz = dz / d; if (!p.pinned) { p.x -= nx * push; p.z -= nz * push; } if (!q.pinned) { q.x += nx * push; q.z += nz * push; } }
-    }
+  // everyone on the ground takes up room: people and animals push apart and never stand inside each other
+  let BODIES = [];
+  const ghost = (a) => a.task && a.task.do === "inside" && a.task.phase; // stepping through a door
+  function gatherBodies() {
+    BODIES = [];
+    for (const a of actors) if (!a.hidden && a.h.visible && !a.inBoat && a.role !== "musician" && !ghost(a)) BODIES.push({ ref: a, x: a.x, z: a.z, r: a.kid ? 1.05 : 1.25, fixed: !!(a.pinned || a.noBump) });
+    for (const n of animals) if (!n.hidden && !n.fly && n.brain !== "swim" && n.brain !== "bird") BODIES.push({ ref: n, x: n.x, z: n.z, r: n.kind === "cow" || n.kind === "horse" ? 2.2 : n.kind === "sheep" || n.kind === "goat" || n.kind === "pig" ? 1.6 : n.kind === "dog" ? 1.1 : 0.8, fixed: false });
   }
+  function separate() {
+    gatherBodies();
+    for (let it = 0; it < 3; it++) for (let i = 0; i < BODIES.length; i++) for (let j = i + 1; j < BODIES.length; j++) {
+      const p = BODIES[i], q = BODIES[j]; if (p.fixed && q.fixed) continue;
+      const dx = q.x - p.x, dz = q.z - p.z, r = p.r + q.r; if (Math.abs(dx) > r || Math.abs(dz) > r) continue;
+      let d = Math.hypot(dx, dz), nx = dx / d, nz = dz / d; if (d < 0.001) { d = 0.001; nx = 1; nz = 0; }
+      if (d >= r) continue;
+      const push = r - d, kp = p.fixed ? 0 : q.fixed ? 1 : 0.5, kq = 1 - kp;
+      p.x -= nx * push * kp; p.z -= nz * push * kp; q.x += nx * push * kq; q.z += nz * push * kq;
+    }
+    for (const b of BODIES) if (!b.fixed) { b.ref.x = b.x; b.ref.z = b.z; }
+  }
+
 
   // ── things to do. Each task: { do, … }; run() returns { pose, moving } until it sets task.done. ──
   const POIS = [
@@ -616,38 +663,42 @@
   // ── who lives here and what they do ──
   let homeN = 0;
   const resident = (key, o = {}) => { const h = houses[homeN++ % houses.length]; return person(key, "resident", { x: h.door.x, z: h.door.z, home: h.i, ...o }); };
-  ["man", "woman", "grandpa", "man", "woman", "beard", "woman", "man", "girl", "child", "grandpa", "woman"].forEach((k) => resident(k));
+  ["man", "woman", "grandpa", "womanHat", "oldMan", "beardP", "womanVeil", "man", "girl", "child", "grandmaVeil", "woman", "oldWoman", "beard", "womanHat", "child", "girl", "man"].forEach((k) => resident(k));
   // workers
-  const baker = person("woman", "baker", { x: BAKERY.x - Math.sin(bakeryRy) * 4, z: BAKERY.z - Math.cos(bakeryRy) * 4, pinned: true });
+  const baker = person("hosp", "baker", { x: BAKERY.x - Math.sin(bakeryRy) * 4, z: BAKERY.z - Math.cos(bakeryRy) * 4, pinned: true });
   hold(baker, "bread");
-  STALLS.forEach((st, i) => { st.seller = person(["man", "woman", "beard"][i], "seller", { x: st.back.x, z: st.back.z, pinned: true, stall: st }); });
-  const gardener = person("girl", "gardener", { x: FLOWERS.x - 3.4, z: FLOWERS.z + 2.4, pinned: true });
-  const ringer = person("man", "ringer", { x: BELL.x - 4, z: BELL.z + 6, pinned: true });
-  const grandma = person("grandma", "feeder", { x: -16, z: 8, pinned: true });
+  STALLS.forEach((st, i) => { st.seller = person(["man", "womanHat", "beardP"][i], "seller", { x: st.back.x, z: st.back.z, pinned: true, stall: st }); });
+  const gardener = person("gardenerG", "gardener", { x: FLOWERS.x - 3.4, z: FLOWERS.z + 2.4, pinned: true });
+  const ringer = person("ringerV", "ringer", { x: BELL.x - 4, z: BELL.z + 6, pinned: true });
+  const grandma = person("grandmaP", "feeder", { x: -16, z: 8, pinned: true });
   const priest = person("priest", "priest", { x: CHURCH_DOOR.x, z: CHURCH_DOOR.z });
-  const server = person("server", "follower", { x: CHURCH_DOOR.x + 3, z: CHURCH_DOOR.z + 3, lead: priest, gap: 4.5 });
-  const rpriest = person("rpriest", "rpriest", { x: 40, z: 6 });
-  const mail = person("beard", "mail", { x: 60, z: 4 }); hold(mail, "basket");
-  const monks = [person("monk", "monk", { x: -86, z: -6 }), person("monk", "monk", { x: -78, z: 8 })];
-  const nun = person("nun", "nun", { x: -20, z: -30 });
+  const server = person("serverP", "follower", { x: CHURCH_DOOR.x + 3, z: CHURCH_DOOR.z + 3, lead: priest, gap: 4.5 });
+  const rpriest = person("rpriestP", "rpriest", { x: 40, z: 6 });
+  const mail = person("pizza", "mail", { x: 60, z: 4, knockSay: ["🍕", "📦"] }); hold(mail, "basket");
+  person("repair", "mail", { x: -60, z: 8, knockSay: ["🔧", "🛠️"], round: 4 });
+  person("mayor", "stroll", { x: 10, z: 22 });
+  person("clown", "stroll", { x: 0, z: 46, park: true });
+  person("keeper", "stroll", { x: -12, z: -36 });
+  person("usherOld", "greeter", { x: CHURCH_DOOR.x - 6, z: CHURCH_DOOR.z + 1, pinned: true });
+  const monks = [person("monkP", "monk", { x: -86, z: -6 }), person("monkBrown", "monk", { x: -78, z: 8 }), person("monkOrth", "monk", { x: -92, z: 4 })];
+  const nun = person("nunP", "nun", { x: -20, z: -30 });
   const line = [person("child", "follower", { lead: nun, gap: 3.6, x: -20, z: -27 }), person("girl", "follower", { x: -20, z: -24, gap: 3.4 }), person("child", "follower", { x: -20, z: -21, gap: 3.4 })];
   line[1].lead = line[0]; line[2].lead = line[1];
   const tag = [person("child", "tag", { x: -10, z: 44 }), person("girl", "tag", { x: 8, z: 50 }), person("child", "tag", { x: 0, z: 56 })];
   let itKid = tag[0];
   const fetcher = person("girl", "fetch", { x: 14, z: 40 });
   const builders = [person("child", "builder", { x: 104, z: 40, pinned: true }), person("girl", "builder", { x: 111, z: 37, pinned: true })];
-  const shepherd = person("girl", "shepherd", { x: -86, z: 34 });
-  const fishers = [person("man", "fisher", { x: PIER_END - 2, z: -4.2, pinned: true, noBump: true }), person("child", "fisher", { x: PIER_END - 2, z: 4.2, pinned: true, noBump: true })];
-  const rowers = [person("man", "rower", { noBump: true }), person("woman", "rower", { noBump: true })];
+  const shepherd = person("shepherdV", "shepherd", { x: -86, z: 34 });
+  const fishers = [person("oldMan", "fisher", { x: PIER_END - 2, z: -4.2, pinned: true, noBump: true }), person("child", "fisher", { x: PIER_END - 2, z: 4.2, pinned: true, noBump: true })];
+  const rowers = [person("beardP", "rower", { noBump: true }), person("womanVeil", "rower", { noBump: true })];
   // the musicians: one shows by the fountain for each solo
   const STAGE = { x: 0, z: 12.5 };
   const musicians = {
-    leadSolo: person("woman", "musician", { name: "St. Cecilia", x: STAGE.x, z: STAGE.z, noBump: true, pinned: true }),
+    leadSolo: person("stCecilia", "musician", { name: "St. Cecilia", x: STAGE.x, z: STAGE.z, noBump: true, pinned: true }),
     bass: person("beard", "musician", { name: "the bassist", x: STAGE.x, z: STAGE.z, noBump: true, pinned: true }),
     drums: person("man", "musician", { name: "the drummer", x: STAGE.x, z: STAGE.z, noBump: true, pinned: true }),
   };
   musicians.perc = musicians.drums;
-  halo(musicians.leadSolo.h, 8.9);
   place("harp", { x: 3.6, z: 1.2, s: 0.6, ry: -0.4, parent: musicians.leadSolo.mesh });
   place("upright-bass", { x: 3.2, z: 1.0, s: 0.6, ry: -0.3, parent: musicians.bass.mesh });
   const drum = place("drum", { x: 0, z: 3.4, s: 0.7, parent: musicians.drums.mesh });
@@ -768,7 +819,8 @@
       const o = run(a, a.task, dt, now, M);
       return { pose: o.pose || "stand", moving: !!o.moving };
     }
-    if (r === "rpriest" || r === "mail" || r === "nun" || r === "monk" || r === "shepherd") {
+    if (r === "greeter") { a.face = 0; const near = actors.some((b) => !b.hidden && b !== a && dist(a, b) < 9); if (near && Math.random() < dt * 0.3) say(a.h, pick(["👋", "Welcome!", "🙂"])); return { pose: "stand" }; }
+    if (r === "rpriest" || r === "stroll" || r === "mail" || r === "nun" || r === "monk" || r === "shepherd") {
       if (!a.task || a.task.done) a.task = a.todo.shift() || plan(a);
       if (a.task.do === "knock") return knock(a, a.task, dt);
       if (a.task.do === "tend") { a.task.left ??= a.task.t; a.task.left -= dt; if (a.task.left <= 0) a.task.done = true; a.face = angTo(a.x, a.z, a.task.x, a.task.z); return { pose: "kneel", lean: posed(a.key) ? 0 : 0.35 + Math.sin(M.b * Math.PI) * 0.12 }; }
@@ -817,6 +869,12 @@
       if (w && Math.random() < 0.6) return { do: "chat", with: w };
       const p = pick(POIS)(); return { do: "go", x: p.x, z: p.z };
     }
+    if (r === "stroll") { // the mayor, the clown and the groundskeeper walk about and say hello
+      const w = actors.filter((b) => isFree(b) && dist(a, b) < 60)[0];
+      if (w && Math.random() < 0.45) return { do: "chat", with: w };
+      if (a.park) return { do: "go", x: rnd(PARK.x0, PARK.x1), z: rnd(PARK.z0, PARK.z1), then: { do: "wait", t: rnd(2, 5), pose: "wave" } };
+      const p = pick(POIS)(); return { do: "go", x: p.x, z: p.z, then: { do: "wait", t: rnd(2, 6), pose: "stand" } };
+    }
     if (r === "mail") { a.round = ((a.round ?? -1) + 1) % houses.length; return { do: "knock", house: houses[(a.round * 7) % houses.length] }; }
     if (r === "nun") { // a walk round town with the kids, stopping to teach
       const STOPS = [[0, 26], [0, 48], [40, 6], [96, -10], [70, -14], [-40, 8], [-66, -4], [0, -40]];
@@ -835,7 +893,7 @@
   }
   function knock(a, task, dt) {
     const H = task.house;
-    if (!task.there) { if (walkTo(a, H.door.x + Math.cos(H.ry) * 3, H.door.z - Math.sin(H.ry) * 3, dt)) return { moving: true, pose: "hold" }; task.there = true; task.left = 3; say(a.h, pick(["📦", "✉️", "🧺"])); }
+    if (!task.there) { if (walkTo(a, H.door.x + Math.cos(H.ry) * 3, H.door.z - Math.sin(H.ry) * 3, dt)) return { moving: true, pose: "hold" }; task.there = true; task.left = 3; say(a.h, pick(a.knockSay || ["📦", "✉️"])); }
     a.face = angTo(a.x, a.z, H.x, H.z); task.left -= dt;
     // someone home comes to the door and takes it
     const who = actors.find((b) => b.role === "resident" && b.home === H.i && b.hidden && b.task?.do === "inside" && b.task.phase === 2);
@@ -931,7 +989,7 @@
     { t: [-84, 2, -8], d: 100, yaw: -0.7, pitch: 0.4 }, { t: [0, 2, 48], d: 90, yaw: 0.15, pitch: 0.42 }, { t: [-86, 2, 36], d: 95, yaw: -0.9, pitch: 0.38 }, { t: [10, 0, -10], d: 260, yaw: 0.25, pitch: 0.62 },
   ];
   const camNow = { t: new THREE.Vector3(0, 4, 2), d: 105, yaw: 0, pitch: 0.38 };
-  const orbit = { t: new THREE.Vector3(0, 4, 2), d: 120, yaw: 0, pitch: 0.45, goal: null };
+  const orbit = { t: new THREE.Vector3(0, 4, 2), d: 120, yaw: 0, pitch: 0.45, goal: null, spin: 0 };
   function animate() {
     const now = performance.now() / 1000, dt = Math.min(0.05, now - last); last = now;
     const C = clockNow(now), b = C.beat, bi = Math.floor(b), frac = b - bi;
@@ -949,13 +1007,27 @@
       m.h.scale.setScalar(ease(m.show));
     }
 
+    // people and animals decide where to go; then they push apart (and out of props) before anyone is drawn
+    gatherBodies();
+    const outs = new Map();
+    for (const a of actors) {
+      const o = stepPerson(a, dt, now, M); outs.set(a, o);
+      if (a.role !== "musician" && !a.hidden && !a.pinned && !a.inBoat && !ghost(a)) { pushOut(a); onLand(a); }
+    }
+    for (const n of animals) {
+      stepAnimal(n, dt, now, M);
+      if (!n.fly && n.brain !== "swim" && n.brain !== "bird") { pushOut(n, 0.4); onLand(n); }
+    }
+    separate();
+    for (const a of actors) if (!a.pinned && !a.inBoat && !a.hidden && a.role !== "musician" && !ghost(a)) { pushOut(a); onLand(a); }
+    for (const n of animals) if (!n.fly && n.brain !== "swim" && n.brain !== "bird") { pushOut(n, 0.4); onLand(n); }
+
     // people
     for (const a of actors) {
-      if (a.role === "musician") { const o = stepPerson(a, dt, now, M); a.h.position.y = FLOOR + (o.y || 0); a.h.rotation.set(0, 0, o.tilt || 0); applyFrame(a, o, now); continue; }
-      const o = stepPerson(a, dt, now, M);
+      const o = outs.get(a);
+      if (a.role === "musician") { a.h.position.y = FLOOR + (o.y || 0); a.h.rotation.set(0, 0, o.tilt || 0); applyFrame(a, o, now); continue; }
       a.h.visible = !a.hidden;
       if (a.hidden) continue;
-      if (!a.pinned && !a.inBoat) { pushOut(a); onLand(a); }
       applyFrame(a, o, now);
       if (a.inBoat) continue;
       // a tap: wave and hop for a moment
@@ -969,12 +1041,9 @@
       a.h.rotation.set(o.lean || 0, a.ry, o.tilt || 0, "YXZ");
       a.h.scale.setScalar(a.scale ?? 1);
     }
-    separate();
 
     // animals
     for (const n of animals) {
-      stepAnimal(n, dt, now, M);
-      if (!n.fly && n.brain !== "swim" && n.brain !== "bird") { const p = { x: n.x, z: n.z }; pushOut(p, 0.4); onLand(p); n.x = p.x; n.z = p.z; }
       const poked = now - n.poke < 0.8;
       let dr = n.face - n.ry; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); n.ry += dr * Math.min(1, dt * 7);
       n.holder.visible = !n.hidden;
@@ -1061,6 +1130,7 @@
     const w = canvas.clientWidth, h = canvas.clientHeight, aspect = w / Math.max(1, h), far = aspect < 1 ? 1.45 : 1;
     if (look) {
       if (orbit.goal) orbit.t.lerp(orbit.goal, Math.min(1, dt * 2.5));
+      const sp = orbit.spin * Math.min(1, dt * 6); orbit.yaw += sp; orbit.spin -= sp;
       camNow.t.copy(orbit.t); camNow.d = orbit.d; camNow.yaw = orbit.yaw; camNow.pitch = orbit.pitch;
     } else {
       if (sec !== lastSec) { lastSec = sec; if (!solo && !calm && C.live) { camSpot = (camSpot + 1 + Math.floor(Math.random() * (SPOTS.length - 2))) % (SPOTS.length - 1); spotSince = now; } }
@@ -1079,7 +1149,8 @@
   function applyFrame(a, o, now) {
     const [k, f] = frameOf(a, o.pose || "stand", !!o.moving && !(now - a.poke < 1.4), now);
     const want = now - a.poke < 1.4 && posed(a.key) ? [a.key, POSE.wave] : [k, f];
-    if (a.frameKey !== want[0] || a.frame !== want[1]) { a.frameKey = want[0]; a.frame = want[1]; a.mesh.geometry = geoOf(want[0], want[1]); }
+    const L = lookOf(a), gk = want[0] + "|" + want[1] + "|" + L.key + VESTMENT[season];
+    if (a.geoKey !== gk) { a.geoKey = gk; a.mesh.geometry = geoOf(want[0], want[1], L.map, L.key + VESTMENT[season]); }
   }
   function resize() {
     const w = window.innerWidth, h = window.innerHeight;
@@ -1089,37 +1160,47 @@
 
   // ── touch: tap a person or animal to say hi; drag to look around (turn), pinch or scroll to zoom, tap the ground to go there ──
   const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-  const ptrs = new Map(); let dragged = false, pinch0 = 0, d0 = 0;
-  function tapAt(e) {
-    const r = canvas.getBoundingClientRect();
-    ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
-    ray.setFromCamera(ptr, cam);
-    const people = actors.filter((a) => a.h.visible && !a.hidden).map((a) => a.mesh), beasts = animals.filter((n) => n.holder.visible).map((n) => n.holder);
-    const hit = ray.intersectObjects([...people, ...beasts], true)[0];
-    if (hit) {
-      const a = hit.object.userData.actor, n = hit.object.userData.animal || (() => { let o = hit.object; while (o && !o.userData.animal) o = o.parent; return o?.userData.animal; })();
-      if (a) { a.poke = performance.now() / 1000; say(a.h, pick(["👋", "😊", "Hi!", "🎵"]), 1.6); }
-      else if (n) { n.poke = performance.now() / 1000; say(n.holder, pick(ANIMAL_SAYS[n.kind] || ["🐾"]), 1.6, 7); }
-      return;
-    }
-    if (look && ray.ray.intersectPlane(ground, tmp)) orbit.goal = new THREE.Vector3(clamp(tmp.x, -150, 240), 3, clamp(tmp.z, -150, 150));
+  // One finger (or the mouse) drags the town to move about; two fingers pinch to zoom, twist to turn and slide up or
+  // down to tilt. With a mouse: right-drag (or Shift-drag) turns, the wheel zooms. The ⟲ ⟳ buttons turn too.
+  const ptrs = new Map(); let dragged = false, two = null, turnDrag = false;
+  const twoOf = () => { const [p, q] = [...ptrs.values()]; return { d: Math.hypot(p.x - q.x, p.y - q.y), a: Math.atan2(q.y - p.y, q.x - p.x), my: (p.y + q.y) / 2 }; };
+  function pan(dx, dy) {
+    const k = orbit.d * 0.0021, fx = -Math.sin(orbit.yaw), fz = -Math.cos(orbit.yaw), rx = Math.cos(orbit.yaw), rz = -Math.sin(orbit.yaw);
+    orbit.goal = null;
+    orbit.t.x = clamp(orbit.t.x - rx * dx * k + fx * dy * k / Math.max(0.35, Math.sin(orbit.pitch) + 0.3), -160, 240);
+    orbit.t.z = clamp(orbit.t.z - rz * dx * k + fz * dy * k / Math.max(0.35, Math.sin(orbit.pitch) + 0.3), -160, 150);
   }
-  canvas.addEventListener("pointerdown", (e) => { ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY }); dragged = false; if (ptrs.size === 2) { const [p, q] = [...ptrs.values()]; pinch0 = Math.hypot(p.x - q.x, p.y - q.y); d0 = orbit.d; } canvas.setPointerCapture?.(e.pointerId); });
+  canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+  canvas.addEventListener("pointerdown", (e) => {
+    ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY });
+    dragged = ptrs.size > 1; turnDrag = e.button === 2 || e.shiftKey;
+    if (ptrs.size === 2) { if (!look) setLook(true); two = { ...twoOf(), d0: orbit.d }; }
+    canvas.setPointerCapture?.(e.pointerId);
+  });
   canvas.addEventListener("pointermove", (e) => {
     const p = ptrs.get(e.pointerId); if (!p) return;
     const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (ptrs.size >= 2 && two) {
+      const t = twoOf();
+      orbit.d = clamp(two.d0 * two.d / Math.max(20, t.d), 25, 420);
+      let da = t.a - two.a; da = Math.atan2(Math.sin(da), Math.cos(da)); orbit.yaw -= da; two.a = t.a;
+      orbit.pitch = clamp(orbit.pitch + (t.my - two.my) * 0.004, 0.08, 1.35); two.my = t.my;
+      return;
+    }
     if (Math.hypot(p.x - p.x0, p.y - p.y0) > 8) { if (!dragged && !look) setLook(true); dragged = true; }
     if (!dragged) return;
-    if (ptrs.size >= 2) { const [a, b] = [...ptrs.values()]; orbit.d = clamp(d0 * pinch0 / Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), 25, 420); return; }
-    orbit.yaw -= dx * 0.006; orbit.pitch = clamp(orbit.pitch + dy * 0.004, 0.08, 1.35);
+    if (turnDrag) { orbit.yaw -= dx * 0.006; orbit.pitch = clamp(orbit.pitch + dy * 0.004, 0.08, 1.35); }
+    else pan(dx, dy);
   });
-  const up = (e) => { if (ptrs.has(e.pointerId) && !dragged && ptrs.size === 1) tapAt(e); ptrs.delete(e.pointerId); };
-  canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", (e) => ptrs.delete(e.pointerId));
+  const up = (e) => { if (ptrs.has(e.pointerId) && !dragged && ptrs.size === 1) tapAt(e); ptrs.delete(e.pointerId); if (ptrs.size < 2) two = null; if (ptrs.size === 1) { const [q] = ptrs.values(); q.x0 = q.x; q.y0 = q.y; } };
+  canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) two = null; });
   canvas.addEventListener("wheel", (e) => { if (!look) setLook(true); orbit.d = clamp(orbit.d * (1 + Math.sign(e.deltaY) * 0.1), 25, 420); e.preventDefault?.(); }, { passive: false });
+  $("turnL").onclick = () => (orbit.spin += 0.55);
+  $("turnR").onclick = () => (orbit.spin -= 0.55);
   let hintTimer = 0;
   function setLook(on) {
     look = on; document.body.classList.toggle("look", on);
-    $("back").hidden = !on; $("look").hidden = on; $("sheet").hidden = true;
+    $("back").hidden = !on; $("look").hidden = on; $("turns").hidden = !on; $("sheet").hidden = true;
     if (on) {
       orbit.t.copy(camNow.t); orbit.d = camNow.d; orbit.yaw = camNow.yaw; orbit.pitch = camNow.pitch; orbit.goal = null;
       const hint = $("hint"); hint.hidden = false; hint.classList.remove("fade"); clearTimeout(hintTimer); hintTimer = setTimeout(() => hint.classList.add("fade"), 3500);
@@ -1248,7 +1329,7 @@
     return "easter";
   }
   const autoSeason = seasonToday();
-  $("notes").innerHTML = "<ul><li>Tap a person or an animal to say hi. Drag (or 🔄 Look around) to turn the town; pinch or scroll to zoom; tap the ground to go there.</li><li>Songs go Main Theme, then two solos in random order (never the same one twice in a row), then the theme.</li><li>Yours: the people (with the monks, nuns, priests and server), the Bell Tower house, tower and bell, the Diorama's props and animals, the garden birds and squirrels.</li><li>New, made in code (would go on the Drawings checklist): " + Object.values(D.newPieces).join(", ") + ".</li><li>All Saints: St. George, Cecilia, Francis, Peter and Lucy are stand-ins (his people with a halo and a symbol).</li></ul>";
+  $("notes").innerHTML = "<ul><li>Tap a person or an animal to say hi. Drag (or 🔄 Look around) to move about the town; two fingers pinch to zoom and twist to turn (or ⟲ ⟳); tap the ground to go there. Mouse: right-drag turns, the wheel zooms.</li><li>Songs go Main Theme, then two solos in random order (never the same one twice in a row), then the theme.</li><li>Everyone gets their own hair, skin, eye and clothes colors (his marker colors, as in the arcade games).</li><li>Yours: the people and your character variations (hats, veils, the mayor, the pizza and repair people, the groundskeeper, the clown, the usher, the gardener, the bell ringer, monks and nuns, the saints), the Bell Tower house, tower and bell, the Diorama's props and animals, the garden birds and squirrels.</li><li>New, made in code (would go on the Drawings checklist): " + Object.values(D.newPieces).join(", ") + ".</li><li>All Saints: your saints (George, Francis, Peter, Lucy, Nicholas, Thérèse, Patrick, Olga) by the church; St. Cecilia plays the solos.</li></ul>";
   setSeason(autoSeason);
   paintBar();
   resize();
