@@ -1,0 +1,110 @@
+// Arcade 90s Jazz-Fusion audition page: A/B compare 3 retro VCSL styles live with Breakdown & Solo sections.
+import fs from "node:fs";
+import path from "node:path";
+
+const here = import.meta.dirname;
+const out = process.argv[2] ?? path.join(here, "arcade.html");
+const packSizeKB = Math.round(JSON.parse(fs.readFileSync(path.join(here, "..", "vcsl-arcade-pack.js"), "utf8").match(/root\.VcslArcadePack\s*=\s*(\{.*\});/)[1]).totalBytes / 1024);
+
+const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arcade Song Audition · 3 Retro Styles</title>
+<link rel="icon" href="data:,">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:#101528;color:#f5ead6;font-family:system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;align-items:center;gap:12px;padding:22px 14px 44px}
+  h1{font-size:22px;margin:0;text-align:center}
+  p.lead{margin:0;opacity:.84;text-align:center;max-width:560px;line-height:1.45;font-size:13.5px}
+  .controls{display:flex;flex-direction:column;gap:8px;width:100%;max-width:560px;position:sticky;top:8px;z-index:5;background:#101528;padding:6px 0}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  button{font:700 13px system-ui;padding:10px 10px;border-radius:12px;border:1px solid rgba(255,255,255,.15);background:#1b2442;color:#f5ead6;cursor:pointer}
+  .row button{flex:1;min-width:105px}
+  button.style.on{background:#66dfb5;color:#0b261c;border-color:#66dfb5}
+  button.opt.on{background:#f2c14e;color:#271908;border-color:#f2c14e}
+  #songs{display:flex;flex-direction:column;gap:10px;width:100%;max-width:560px}
+  .song{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:#18203c;color:#f5ead6;cursor:pointer;width:100%}
+  .song.on{background:#f5c85c;color:#241608;border-color:#ffe38f}
+  .top{display:flex;justify-content:space-between;align-items:center;width:100%;gap:8px}
+  .title{font:700 16px system-ui}
+  .pill{font:700 11px system-ui;text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.13);white-space:nowrap}
+  .song.on .pill{background:rgba(36,22,8,.16)}
+  .meta{font-size:12.5px;opacity:.78}
+  #bar{font-variant-numeric:tabular-nums;opacity:.88;font-size:13px;min-height:1.25em;text-align:center}
+</style></head><body>
+<h1>Arcade Music Audition · 90s Jazz Fusion</h1>
+<p class="lead">VCSL Retro Pack (<strong>${packSizeKB} KB CC0</strong>: TX81Z Clavisynth &amp; FM Piano, Marimba, Glock, Harpsichord, Saxello, Contrabass Pizz, 10-piece Arcade Kit) with non-repeating Breakdown &amp; Solo sections.</p>
+<div class="controls">
+  <div class="row" id="styles">
+    <button class="style on" data-style="fm16">16-bit Arcade FM</button>
+    <button class="style" data-style="snes">SNES Voxel</button>
+    <button class="style" data-style="hybrid">8-bit + 16-bit Hybrid</button>
+  </div>
+  <div class="row">
+    <button id="sec" class="opt on">Section: Auto Rotate</button>
+    <button id="beat" class="opt on">Beat on</button>
+    <button id="vol" class="opt">Full volume</button>
+  </div>
+</div>
+<div id="bar"></div>
+<div id="songs"></div>
+<script>${fs.readFileSync(path.join(here, "..", "music.js"), "utf8")}</script>
+<script>${fs.readFileSync(path.join(here, "..", "vcsl-arcade-pack.js"), "utf8")}</script>
+<script>${fs.readFileSync(path.join(here, "..", "arcade-music.js"), "utf8")}</script>
+<script>
+const SECS = ["auto", "melody", "breakdown", "leadSolo", "bass", "drums", "perc"];
+let take = 0, ctx = null, playing = null, timer = null, out = null, beat = true, quiet = false, style = "fm16", secIdx = 0, curSec = "melody", next = 0, chorusStart = 0, playSeed = 0;
+const box = document.getElementById("songs");
+for (const [id, s] of Object.entries(ArcadeMusic.SONGS)) {
+  const b = document.createElement("button");
+  b.className = "song";
+  b.dataset.id = id;
+  b.innerHTML = '<div class="top"><span class="title">' + s.title + '</span><span class="pill">' + s.arcadeStyle + '</span></div>'
+    + '<div class="meta">' + s.bpm + ' BPM · ' + s.beats + '/4 · ' + (s.twice ? s.bars.length * 2 : s.bars.length) + ' bars</div>';
+  b.onclick = () => (playing === id ? stop() : play(id));
+  box.appendChild(b);
+}
+function stop() { if (out) { out.disconnect(); out = null; } clearInterval(timer); playing = null; mark(); }
+async function play(id, resetTake = true) {
+  stop(); ctx ??= new AudioContext(); await ctx.resume(); playing = id; mark();
+  if (resetTake) { take = 0; playSeed = Math.floor(Math.random() * 1e9); }
+  document.getElementById("bar").textContent = "Loading VCSL retro arcade pack…";
+  const pack = await ArcadeMusic.preparePack(ctx);
+  if (playing !== id) return;
+  out = ctx.createGain(); out.gain.value = quiet ? 0.45 : 1; out.connect(ctx.destination);
+  next = ctx.currentTime + 0.08; const len = ArcadeMusic.loopLength(id); chorusStart = next;
+  const scheduled = [];
+  const ahead = () => {
+    const mode = SECS[secIdx];
+    while (next < ctx.currentTime + 2.0) {
+      const k = take++;
+      const sName = mode === "auto" ? ArcadeMusic.sectionFor(k, beat, playSeed) : mode;
+      scheduled.push({ t: next, s: sName });
+      ArcadeMusic.schedule(ctx, out, id, next, { beat, style, section: mode, seed: playSeed, pack, take: k });
+      next += len;
+    }
+  };
+  ahead();
+  timer = setInterval(() => {
+    ahead();
+    const now = ctx.currentTime;
+    while (scheduled.length > 1 && scheduled[1].t <= now) scheduled.shift();
+    curSec = scheduled[0]?.s || "melody";
+    const s = ArcadeMusic.SONGS[id], bars = s.twice ? s.bars.length * 2 : s.bars.length;
+    const b = Math.floor((now - chorusStart) / (s.beats * 60 / s.bpm)) % bars + 1;
+    document.getElementById("bar").textContent = ArcadeMusic.STYLES[style].label + " · " + ArcadeMusic.SECTIONS[curSec] + " · bar " + b + " of " + bars;
+  }, 140);
+}
+function mark() { for (const b of box.children) b.classList.toggle("on", b.dataset.id === playing); if (!playing) document.getElementById("bar").textContent = ""; }
+document.getElementById("styles").onclick = (e) => {
+  const btn = e.target.closest("button[data-style]");
+  if (!btn) return;
+  style = btn.dataset.style;
+  for (const b of document.querySelectorAll("#styles button")) b.classList.toggle("on", b === btn);
+  if (playing) play(playing, false);
+};
+document.getElementById("sec").onclick = (e) => { secIdx = (secIdx + 1) % SECS.length; e.target.textContent = "Section: " + ArcadeMusic.SECTIONS[SECS[secIdx]]; if (playing) play(playing, false); };
+document.getElementById("beat").onclick = (e) => { beat = !beat; e.target.textContent = beat ? "Beat on" : "Beat off"; e.target.classList.toggle("on", beat); if (playing) play(playing, false); };
+document.getElementById("vol").onclick = (e) => { quiet = !quiet; e.target.textContent = quiet ? "Game BG (45%)" : "Full volume"; if (out) out.gain.value = quiet ? 0.45 : 1; };
+</script></body></html>`;
+
+fs.writeFileSync(out, html);
+console.log(out);
