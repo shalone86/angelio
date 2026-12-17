@@ -2,8 +2,15 @@
 
 **Branch:** `claude/project-thread-nsjgfk` (branched off `wip/season-3d`). Not on main. Merging deploys every app: ask him first.
 
-**Status:** step 1 done. He said the tone chords are too aggressive: Tone 8 in 7 styles sent (make-tone-styles.mjs, song.comp ison/open/pad, song.kitVol). Music Town house page was NOT what he meant: rebuilding as a living voxel town (see below). Tones stay out of games until he picks a style.
-**Next step:** once he OKs the tones: find the arcade games, add a shared shuffled-music module (no back-to-back repeats) with a music toggle. Then build Music Town into Watch as he wants it.
+**Status (Dec 17, 23:xx):** acoustic pack merged and live. Games play every tone in Chip Bell (kit/game-music.js, volume 0.15), on this branch, not merged (waiting on his yes). Music Town round 3: collisions rebuilt on the real voxels (see "Town collisions"). Checked in Node against each body's real voxels: about 3 brief touches and no prop clipping in 2 minutes.
+**Next step:** his list from 22:27: games music 10% lower (0.135) and a 🎵 menu (off / next song); half the town emoji again; one-finger orbit back, with a faint d-pad that shows while turning and fades 2 s after the last touch.
+
+Town collisions (round 3, voxel-town.js "walking" section):
+- `buildSolid()` (end of setSeason) rasterizes every static mesh at body height (y 0.6 to 7.5) into a 1-unit grid, then a distance field. Meshes with `userData.noBlock` (sea, pier deck, ball, lanterns, sky…) don't block.
+- Paths: A* on the grid (8 ways), then straightened. Level 1 keeps 3.2 from props, level 2 (wide models) 4.0.
+- Bodies: `roomOf(key)` = the widest corner of the model at body height + 0.4 (they turn). Animals: 0.7 of the box. `separate()` keeps every pair apart; pinned and seated people and the fetch girl (between throws) don't get pushed.
+- Monks kneel beside a bed, one to a bed; benches seat one; garden rows 13 apart.
+- Check scripts lived in /tmp (Node + three.js, no browser here): overlap = shared voxel cells between bodies and with props.
 
 His order (Dec 17):
 1. Wire the lesson acoustic pack (VCSL, `workshop/three/vcsl-pack.js`) into Watch & Sing's 3D lessons.

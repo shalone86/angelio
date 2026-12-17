@@ -126,18 +126,18 @@
   const skyGeo = new THREE.SphereGeometry(SKY_R, 24, 14);
   skyGeo.setAttribute("color", new THREE.Float32BufferAttribute(new Float32Array(skyGeo.attributes.position.count * 3), 3));
   const sky = new THREE.Mesh(skyGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }));
-  scene.add(sky);
+  scene.add(sky); sky.userData.noBlock = true;
   function paintSky(top, bottom) {
     const a = new THREE.Color(top), b = new THREE.Color(bottom), p = skyGeo.attributes.position, c = skyGeo.attributes.color, t = new THREE.Color();
     for (let i = 0; i < p.count; i++) { const k = clamp(p.getY(i) / SKY_R * 1.6 + 0.12); t.copy(b).lerp(a, ease(k)); c.setXYZ(i, t.r, t.g, t.b); }
     c.needsUpdate = true;
   }
   const CLOUDS = 16, clouds = new THREE.InstancedMesh(box, basic("#ffffff", { transparent: true, opacity: 0.92 }), CLOUDS * 4);
-  clouds.frustumCulled = false; scene.add(clouds);
+  clouds.frustumCulled = false; scene.add(clouds); clouds.userData.noBlock = true;
   const cloudParts = [];
   for (let c = 0; c < CLOUDS; c++) [[0, 0, 22, 6], [-9, -1, 14, 5], [10, -1, 15, 5], [3, 4, 12, 5]].forEach(([dx, dy, w, h]) => cloudParts.push([(c / CLOUDS) * Math.PI * 2, 95 + (c * 19) % 40, 330 + (c * 53) % 160, dx, dy, w, h]));
   const NSTAR = 200, stars = new THREE.InstancedMesh(box, basic("#fffbe0", { fog: false }), NSTAR);
-  stars.frustumCulled = false; scene.add(stars);
+  stars.frustumCulled = false; scene.add(stars); stars.userData.noBlock = true;
   const starPos = [];
   for (let i = 0; i < NSTAR; i++) { const a = i * 2.399, e = 0.12 + ((i * 0.618) % 1) * 0.75, r = 780; starPos.push([Math.sin(a) * Math.cos(e) * r, 40 + Math.sin(e) * r * 0.75, Math.cos(a) * Math.cos(e) * r, i]); }
   const haloRings = new THREE.Group(); scene.add(haloRings);
@@ -161,7 +161,7 @@
   const seaGeo = new THREE.PlaneGeometry(900, 1400, 70, 90);
   seaGeo.rotateX(-Math.PI / 2); seaGeo.translate(SHORE + 2 + 450, WATER_Y, 0);
   const seaMat = new THREE.MeshPhongMaterial({ color: "#3f9fd6", flatShading: true, shininess: 70, specular: "#bfe8ff" });
-  const sea = new THREE.Mesh(seaGeo, seaMat); scene.add(sea);
+  const sea = new THREE.Mesh(seaGeo, seaMat); scene.add(sea); sea.userData.noBlock = true;
   const seaBase = Float32Array.from(seaGeo.attributes.position.array);
   const cobbleSpots = [];
   for (let x = -34; x <= 34; x += 2) for (let z = -48; z <= 34; z += 2) { const d = Math.hypot(x, z * 1.05); if (d < 33 || (Math.abs(x) < 5 && z < -20)) cobbleSpots.push([x + (Math.abs(z) % 4 ? 1 : 0), z]); }
@@ -184,7 +184,7 @@
     for (const p of D.glows[key] || []) { const m = new THREE.Mesh(box, glowMat); m.position.copy(voxelAt(key, p)); m.scale.setScalar(1.08); m.visible = false; holder.userData.mesh.add(m); glows.push(m); }
   }
   const tower = place("tower", { x: 0, z: -66, s: 1.3 }); addGlows(tower, "tower"); block(0, -66, 13);
-  const CHURCH_DOOR = { x: 0, z: -50 };
+  const CHURCH_DOOR = { x: 0, z: -50 }, CHURCH_DOOR0 = { x: 0, z: -50 };
   // houses: [x, z, look, the point the front faces]
   const HOUSE_LIST = [
     [-30, -40, 0, 0, 0], [-44, -22, 1, 0, 0], [-48, 4, 2, 0, 0], [30, -40, 3, 0, 0], [44, -22, 4, 0, 0], [48, 4, 5, 0, 0], [-16, -46, 1, 0, 0], [16, -46, 2, 0, 0],
@@ -211,7 +211,7 @@
   BENCHES.forEach(([x, z]) => {
     const ry = x > 90 ? Math.PI / 2 : z > 40 ? Math.PI : angTo(x, z, 0, 0);
     place("bench", { x, z, ry }); block(x, z, 3.4);
-    for (const s of [-2.1, 2.1]) seats.push({ x: x + Math.cos(ry) * s + Math.sin(ry) * 0.6, z: z - Math.sin(ry) * s + Math.cos(ry) * 0.6, ry, who: null });
+    for (const s of [-2.5, 2.5]) seats.push({ x: x + Math.cos(ry) * s + Math.sin(ry) * 0.6, z: z - Math.sin(ry) * s + Math.cos(ry) * 0.6, ry, who: null });
   });
   const LAMPS = [[-22, 20], [22, 20], [-24, -28], [24, -28], [60, 5], [96, 5], [-58, 5], [6, 40], [-6, 64]];
   const lampGlow = [];
@@ -235,7 +235,7 @@
   });
   // the monastery garden: beds the monks tend, by the monastery (a house on the west road)
   const BEDS = [];
-  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) BEDS.push({ x: -100 + c * 9, z: -14 + r * 10 });
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) BEDS.push({ x: -100 + c * 9, z: -17 + r * 13 }); // rows far enough apart for a kneeling monk
   boxField(BEDS.map((b) => [b.x, 0, b.z, 7, 0.7, 3.2, "#6b4a2b"]));
   BEDS.forEach((b, i) => { place(i % 3 ? "lilies" : "flower-box", { x: b.x - 1.5, z: b.z, y: 0.7, s: 0.42 }); place("lilies", { x: b.x + 1.8, z: b.z, y: 0.7, s: 0.4 }); block(b.x, b.z, 3); });
   // the farm: a pasture with a fence, by the barn
@@ -251,7 +251,8 @@
   for (let x = SHORE - 8; x <= PIER_END; x += 1.4) pierBits.push([x, PIER_Y - 0.45, 0, 1.25, 0.45, x > PIER_END - 10 ? 12 : PIER_W * 2 + 1.2, (Math.round(x / 1.4) % 2) ? "#9a6a40" : "#86592f"]);
   for (let x = SHORE - 6; x <= PIER_END; x += 7) for (const z of [-PIER_W - 0.6, PIER_W + 0.6]) pierBits.push([x, -4, z, 0.9, PIER_Y + 3.6, 0.9, "#6e4528"]);
   for (const z of [-5.6, 5.6]) pierBits.push([PIER_END, -4, z, 0.9, PIER_Y + 5.2, 0.9, "#6e4528"]);
-  boxField(pierBits);
+  const deckN = pierBits.findIndex((b) => b[1] < 0); // the deck boards are walked on; the posts are in the way
+  boxField(pierBits.slice(0, deckN)).userData.noBlock = true; boxField(pierBits.slice(deckN));
   const castle = place("sandcastle", { x: 108, z: 40, s: 0.9 }); block(108, 40, 4);
   castle.userData.grow = 0.3;
   // the water's height under a point (the sea moves)
@@ -320,10 +321,10 @@
 
   // falling things (snow, leaves, petals) and rising lanterns
   const NFALL = 420, fall = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ color: "#ffffff" }), NFALL);
-  fall.frustumCulled = false; scene.add(fall);
+  fall.frustumCulled = false; scene.add(fall); fall.userData.noBlock = true;
   const fallSeed = Array.from({ length: NFALL }, (_, i) => [((i * 97.3) % 300) - 150, ((i * 53.1) % 80), ((i * 41.7) % 260) - 150, i]);
   const NLAN = 60, lanterns = new THREE.InstancedMesh(new THREE.BoxGeometry(1.1, 1.4, 1.1), basic("#ffb347", { fog: false }), NLAN);
-  lanterns.frustumCulled = false; scene.add(lanterns);
+  lanterns.frustumCulled = false; scene.add(lanterns); lanterns.userData.noBlock = true;
   const lanSeed = Array.from({ length: NLAN }, (_, i) => [((i * 61.7) % 160) - 80, (i * 0.137) % 1, ((i * 29.3) % 130) - 80]);
 
   let season = "advent", lanternLevel = 0;
@@ -352,6 +353,7 @@
     for (let i = 0; i < NFALL; i++) fall.setColorAt(i, new THREE.Color(fc[i % fc.length]));
     if (fall.instanceColor) fall.instanceColor.needsUpdate = true;
     paintSeasons(); paintShelves(); paintCards();
+    buildSolid(); // the season's props are in the way too
   }
 
   // ── talk bubbles (emoji over heads), drawn as page elements that follow a 3D point ──
@@ -453,6 +455,7 @@
     const h = place(key, { x: opts.x ?? 0, z: opts.z ?? 0, y: FLOOR, recolor: look.map, recolorKey: look.key });
     const a = { key, look, walkKey: WALK_OF[key] || null, role, h, mesh: h.userData.mesh, x: opts.x ?? 0, z: opts.z ?? 0, y: FLOOR, face: 0, ry: 0, poke: -9, kid: key === "child" || key === "girl",
       speed: key === "child" || key === "girl" ? 11 : OLD.test(key) ? 6 : 8.5, todo: [], task: null, walked: 0, seed: Math.random() * 10, item: null, itemMesh: null, gather: false, ...opts };
+    a.r = roomOf(key); a.lvl = a.r > 3.6 ? 2 : 1;
     h.userData.actor = a; a.mesh.userData.actor = a;
     actors.push(a);
     return a;
@@ -466,19 +469,145 @@
   }
   const isFree = (b) => b && !b.hidden && !b.busy && b.role === "resident" && !b.gather;
 
-  // ── walking: steer round the props, stay on land (or on the pier), keep out of each other's way ──
-  function firstBlock(ax, az, tx, tz) {
-    const vx = tx - ax, vz = tz - az, L2 = vx * vx + vz * vz; if (L2 < 1) return null;
-    let best = null, bestT = 1;
-    for (const o of OB) {
-      const r = o.r + 1.6, fx = ax - o.x, fz = az - o.z;
-      if (fx * fx + fz * fz < r * r) continue; // already touching it: the push-out handles that
-      const b = fx * vx + fz * vz, c = fx * fx + fz * fz - r * r, disc = b * b - L2 * c;
-      if (disc < 0) continue;
-      const t = (-b - Math.sqrt(disc)) / L2;
-      if (t > 0 && t < bestT) { bestT = t; best = o; }
+  // ── walking (Dec 17, round 3): everyone takes up their real room ──
+  // The props' real shapes are drawn into a grid of 1-unit cells from their voxels, and a distance field says how far
+  // each cell is from the nearest prop. People and animals find a way round with A* on that grid, push out of props by
+  // the field, and push apart from each other by their real size (half their model's width).
+  const GX0 = -165, GZ0 = -155, GW = 360, GH = 290, NC = GW * GH;
+  const SOLID = new Uint8Array(NC), FIELD = new Float32Array(NC), WALK = new Uint8Array(NC);
+  const LEVEL = [0, 3.2, 4.0]; // room from props a path keeps: level 1 for most, 2 for the wide ones
+  const cellOf = (x, z) => { const i = Math.floor(x - GX0), j = Math.floor(z - GZ0); return i < 0 || j < 0 || i >= GW || j >= GH ? -1 : j * GW + i; };
+  const cellX = (c) => GX0 + (c % GW) + 0.5, cellZ = (c) => GZ0 + Math.floor(c / GW) + 0.5;
+  const landAt = (x, z) => x <= SHORE || (x <= PIER_END && Math.abs(z) <= (x > PIER_END - 10 ? 5.6 : PIER_W));
+  let solidReady = false;
+  function buildSolid() {
+    SOLID.fill(0);
+    scene.updateMatrixWorld(true);
+    const v = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], IM = new THREE.Matrix4(), M = new THREE.Matrix4();
+    const mark = (x, z) => { const c = cellOf(x, z); if (c >= 0) SOLID[c] = 1; };
+    function tri(a, b, c) {
+      if (Math.max(a.y, b.y, c.y) < 0.6 || Math.min(a.y, b.y, c.y) > 7.5) return; // only what's at body height
+      for (const [p, q] of [[a, b], [b, c], [c, a]]) { const n = Math.max(1, Math.ceil(Math.hypot(q.x - p.x, q.z - p.z) / 0.5)); for (let k = 0; k <= n; k++) mark(p.x + (q.x - p.x) * k / n, p.z + (q.z - p.z) * k / n); }
+      const x0 = Math.floor(Math.min(a.x, b.x, c.x)), x1 = Math.ceil(Math.max(a.x, b.x, c.x)), z0 = Math.floor(Math.min(a.z, b.z, c.z)), z1 = Math.ceil(Math.max(a.z, b.z, c.z));
+      const d = (b.z - c.z) * (a.x - c.x) + (c.x - b.x) * (a.z - c.z); if (Math.abs(d) < 1e-6) return;
+      for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) {
+        const px = x + 0.5, pz = z + 0.5, l1 = ((b.z - c.z) * (px - c.x) + (c.x - b.x) * (pz - c.z)) / d, l2 = ((c.z - a.z) * (px - c.x) + (a.x - c.x) * (pz - c.z)) / d;
+        if (l1 >= 0 && l2 >= 0 && l1 + l2 <= 1) mark(px, pz);
+      }
     }
-    return best;
+    (function walk(o) {
+      if (!o.visible || o.userData.noBlock || o.userData.actor || o.userData.animal) return;
+      if (o.isMesh && o.geometry?.attributes?.position) {
+        const g = o.geometry, P = g.attributes.position, I = g.index, n = I ? I.count : P.count;
+        const count = o.isInstancedMesh ? o.count : 1;
+        for (let inst = 0; inst < count; inst++) {
+          if (o.isInstancedMesh) { o.getMatrixAt(inst, IM); M.multiplyMatrices(o.matrixWorld, IM); } else M.copy(o.matrixWorld);
+          for (let t = 0; t + 2 < n; t += 3) { for (let k = 0; k < 3; k++) v[k].fromBufferAttribute(P, I ? I.getX(t + k) : t + k).applyMatrix4(M); tri(v[0], v[1], v[2]); }
+        }
+      }
+      for (const ch of o.children) walk(ch);
+    })(scene);
+    for (const o of OB) for (let x = -o.r; x <= o.r; x += 0.5) for (let z = -o.r; z <= o.r; z += 0.5) if (x * x + z * z <= o.r * o.r) mark(o.x + x, o.z + z);
+    // distance to the nearest prop (two passes), then which cells each size can walk on
+    for (let c = 0; c < NC; c++) FIELD[c] = SOLID[c] ? 0 : 1e6;
+    const D2 = Math.SQRT2;
+    for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+      const c = j * GW + i; let f = FIELD[c]; if (!f) continue;
+      if (i > 0) f = Math.min(f, FIELD[c - 1] + 1);
+      if (j > 0) { f = Math.min(f, FIELD[c - GW] + 1); if (i > 0) f = Math.min(f, FIELD[c - GW - 1] + D2); if (i < GW - 1) f = Math.min(f, FIELD[c - GW + 1] + D2); }
+      FIELD[c] = f;
+    }
+    for (let j = GH - 1; j >= 0; j--) for (let i = GW - 1; i >= 0; i--) {
+      const c = j * GW + i; let f = FIELD[c]; if (!f) continue;
+      if (i < GW - 1) f = Math.min(f, FIELD[c + 1] + 1);
+      if (j < GH - 1) { f = Math.min(f, FIELD[c + GW] + 1); if (i < GW - 1) f = Math.min(f, FIELD[c + GW + 1] + D2); if (i > 0) f = Math.min(f, FIELD[c + GW - 1] + D2); }
+      FIELD[c] = f;
+    }
+    for (let c = 0; c < NC; c++) {
+      const f = FIELD[c] ? FIELD[c] - 0.5 : 0; FIELD[c] = f;
+      WALK[c] = !landAt(cellX(c), cellZ(c)) ? 0 : f >= LEVEL[2] ? 2 : f >= LEVEL[1] ? 1 : 0;
+    }
+    // the pier is narrow: anyone may walk along its middle
+    for (let x = SHORE - 2; x <= PIER_END; x += 0.5) { const c = cellOf(x, 0); if (c >= 0 && SOLID[c] === 0) WALK[c] = 2; }
+    // the doors: the first open spot in front of each house and the church
+    for (const H of houses) { for (let d = 6; d < 30; d += 0.5) { const x = H.x + Math.sin(H.ry) * d, z = H.z + Math.cos(H.ry) * d; if (fieldAt(x, z) >= 4.2) { H.door = { x, z }; break; } } }
+    for (let z = CHURCH_DOOR0.z; z < CHURCH_DOOR0.z + 30; z += 0.5) if (fieldAt(0, z) >= 4.2) { CHURCH_DOOR.z = z; break; }
+    if (!solidReady) { // the ones who stand at a job start just outside their prop
+      solidReady = true;
+      for (const a of actors) if (["baker", "seller", "gardener", "ringer", "feeder", "greeter", "builder"].includes(a.role)) pushOut(a);
+    }
+  }
+  function fieldAt(x, z) {
+    const fx = x - GX0 - 0.5, fz = z - GZ0 - 0.5, i = Math.floor(fx), j = Math.floor(fz);
+    if (i < 0 || j < 0 || i >= GW - 1 || j >= GH - 1) return 0;
+    const u = fx - i, w = fz - j, c = j * GW + i;
+    return (FIELD[c] * (1 - u) + FIELD[c + 1] * u) * (1 - w) + (FIELD[c + GW] * (1 - u) + FIELD[c + GW + 1] * u) * w;
+  }
+  const walkable = (x, z, lvl) => { const c = cellOf(x, z); return c >= 0 && WALK[c] >= lvl; };
+  /** The nearest spot (a cell's middle) where something of this level fits, near (x, z). */
+  function nearestFree(x, z, lvl, maxR = 40) {
+    const ci = Math.floor(x - GX0), cj = Math.floor(z - GZ0);
+    for (let r = 0; r <= maxR; r++) {
+      let best = -1, bd = 1e9;
+      for (let dj = -r; dj <= r; dj++) for (let di = -r; di <= r; di++) {
+        if (Math.max(Math.abs(di), Math.abs(dj)) !== r) continue;
+        const i = ci + di, j = cj + dj; if (i < 0 || j < 0 || i >= GW || j >= GH) continue;
+        const c = j * GW + i; if (WALK[c] < lvl) continue;
+        const d = (cellX(c) - x) ** 2 + (cellZ(c) - z) ** 2; if (d < bd) { bd = d; best = c; }
+      }
+      if (best >= 0) return { x: cellX(best), z: cellZ(best) };
+    }
+    return null;
+  }
+  /** Can something of this level walk straight from one spot to another? */
+  function clearLine(ax, az, bx, bz, lvl) {
+    const n = Math.ceil(Math.hypot(bx - ax, bz - az) / 0.5);
+    for (let k = 1; k <= n; k++) if (!walkable(ax + (bx - ax) * k / n, az + (bz - az) * k / n, lvl)) return false;
+    return true;
+  }
+  // A* on the grid (8 ways, no cutting corners), then the path pulled tight into a few turns
+  const AG = new Float32Array(NC), AFROM = new Int32Array(NC), ASEEN = new Uint32Array(NC), ADONE = new Uint32Array(NC);
+  let aRun = 0;
+  const HEAP_I = new Int32Array(1 << 19), HEAP_K = new Float32Array(1 << 19);
+  function findWay(sx, sz, tx, tz, lvl) {
+    let s = cellOf(sx, sz), t = cellOf(tx, tz);
+    if (s < 0 || t < 0) return null;
+    if (WALK[s] < lvl) { const f = nearestFree(sx, sz, lvl, 12); if (!f) return null; s = cellOf(f.x, f.z); }
+    if (WALK[t] < lvl) return null;
+    aRun++;
+    const tI = t % GW, tJ = Math.floor(t / GW);
+    const hOf = (c) => { const dx = Math.abs(c % GW - tI), dz = Math.abs(Math.floor(c / GW) - tJ); return Math.max(dx, dz) + 0.4142 * Math.min(dx, dz); };
+    let n = 0;
+    const push = (c, k) => { if (n >= HEAP_I.length) return; let i = n++; while (i > 0) { const p = (i - 1) >> 1; if (HEAP_K[p] <= k) break; HEAP_I[i] = HEAP_I[p]; HEAP_K[i] = HEAP_K[p]; i = p; } HEAP_I[i] = c; HEAP_K[i] = k; };
+    const pop = () => { const top = HEAP_I[0], lc = HEAP_I[--n], lk = HEAP_K[n]; let i = 0; for (;;) { let ch = 2 * i + 1; if (ch >= n) break; if (ch + 1 < n && HEAP_K[ch + 1] < HEAP_K[ch]) ch++; if (HEAP_K[ch] >= lk) break; HEAP_I[i] = HEAP_I[ch]; HEAP_K[i] = HEAP_K[ch]; i = ch; } HEAP_I[i] = lc; HEAP_K[i] = lk; return top; };
+    AG[s] = 0; ASEEN[s] = aRun; AFROM[s] = -1; push(s, hOf(s));
+    let pops = 0, found = false;
+    while (n > 0 && pops++ < 60000) {
+      const c = pop(); if (ADONE[c] === aRun) continue; ADONE[c] = aRun;
+      if (c === t) { found = true; break; }
+      const ci = c % GW, cj = Math.floor(c / GW);
+      for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
+        if (!di && !dj) continue;
+        const i = ci + di, j = cj + dj; if (i < 0 || j < 0 || i >= GW || j >= GH) continue;
+        const nc = j * GW + i; if (WALK[nc] < lvl || ADONE[nc] === aRun) continue;
+        if (di && dj && (WALK[cj * GW + i] < lvl || WALK[j * GW + ci] < lvl)) continue;
+        const g = AG[c] + (di && dj ? Math.SQRT2 : 1);
+        if (ASEEN[nc] === aRun && AG[nc] <= g) continue;
+        ASEEN[nc] = aRun; AG[nc] = g; AFROM[nc] = c; push(nc, g + hOf(nc));
+      }
+    }
+    if (!found) return null;
+    const cells = []; for (let c = t; c !== -1; c = AFROM[c]) cells.push(c);
+    cells.reverse();
+    const pts = [];
+    let ax = sx, az = sz, i = 0;
+    while (i < cells.length - 1) {
+      let k = i + 1;
+      while (k + 1 < cells.length && clearLine(ax, az, cellX(cells[k + 1]), cellZ(cells[k + 1]), lvl)) k++;
+      if (k === cells.length - 1) break;
+      ax = cellX(cells[k]); az = cellZ(cells[k]); pts.push({ x: ax, z: az }); i = k;
+    }
+    return pts; // the turns; the goal itself comes after them
   }
   function onLand(a) {
     if (a.x > SHORE) {
@@ -489,41 +618,54 @@
     }
     a.x = clamp(a.x, -150, PIER_END); a.z = clamp(a.z, -140, 120);
   }
-  function pushOut(a, pad = 0.9) {
-    for (const o of OB) { const dx = a.x - o.x, dz = a.z - o.z, d = Math.hypot(dx, dz), r = o.r + pad; if (d < r && d > 0.001) { a.x = o.x + dx / d * r; a.z = o.z + dz / d * r; } }
+  /** Out of any prop: step along the distance field until there's room for this body. */
+  function pushOut(a, r = a.r ?? 2) {
+    if (!solidReady) return;
+    if (a.x > SHORE - 1 && Math.abs(a.z) < 7) r = Math.min(r, 3.4); // on the pier, between the posts
+    for (let k = 0; k < 3; k++) {
+      const d = fieldAt(a.x, a.z); if (d >= r - 0.05) return;
+      const gx = fieldAt(a.x + 0.5, a.z) - fieldAt(a.x - 0.5, a.z), gz = fieldAt(a.x, a.z + 0.5) - fieldAt(a.x, a.z - 0.5), L = Math.hypot(gx, gz);
+      if (d < 0.3 || L < 1e-3) { const f = nearestFree(a.x, a.z, 1, 25); if (f) { a.x = f.x; a.z = f.z; } return; }
+      a.x += gx / L * (r - d); a.z += gz / L * (r - d);
+    }
   }
-  /** Walk toward (tx, tz). Returns true while still on the way. */
-  function walkTo(a, tx, tz, dt, speed = a.speed) {
-    // a spot inside a prop (a ball under a bench, a stop by a house) means "next to it"
-    for (const o of OB) { const ox = tx - o.x, oz = tz - o.z, od = Math.hypot(ox, oz), r = o.r + 1.3; if (od < r) { if (od < 0.01) { tx = o.x + r; } else { tx = o.x + ox / od * r; tz = o.z + oz / od * r; } } }
+  const meet = (a, b) => (a.r ?? 2) + (b.r ?? 2) + 1.2; // how close two can stand to talk or hand something over
+  let planBudget = 8;
+  /** Walk toward (tx, tz), round props and people. Returns true while still on the way. */
+  function walkTo(a, tx, tz, dt, speed = a.speed, near = 0.6) {
+    const lvl = a.lvl || 1;
+    if (solidReady && !walkable(tx, tz, lvl)) { const f = nearestFree(tx, tz, lvl); if (f) { tx = f.x; tz = f.z; } } // a spot inside a prop means "next to it"
+    const left = Math.hypot(tx - a.x, tz - a.z);
+    if (left < near) { a.path = null; return false; }
+    // stuck (pushed back every step) for 5 seconds: give up on that spot
+    const key = Math.round(tx / 3) + "," + Math.round(tz / 3);
+    if (a.wKey !== key) { a.wKey = key; a.wBest = left; a.wT = 0; a.path = null; a.pathOk = false; }
+    else if (left < a.wBest - 0.3) { a.wBest = left; a.wT = 0; }
+    else if ((a.wT += dt) > 5) return false;
+    // the way: straight if nothing's in the way, otherwise A* (a few plans a frame)
+    if (solidReady && !a.pathOk) {
+      if (clearLine(a.x, a.z, tx, tz, lvl)) { a.path = []; a.pathOk = true; }
+      else if (planBudget > 0) { planBudget--; a.path = findWay(a.x, a.z, tx, tz, lvl); a.pathOk = true; if (!a.path) { a.wT = 99; return false; } }
+    }
     let gx = tx, gz = tz;
-    const o = firstBlock(a.x, a.z, tx, tz);
-    if (o) {
-      const vx = tx - a.x, vz = tz - a.z, L = Math.hypot(vx, vz), cx = o.x - a.x, cz = o.z - a.z;
-      const side = (vx * cz - vz * cx) > 0 ? -1 : 1;
-      gx = o.x + (-vz / L) * side * (o.r + 4); gz = o.z + (vx / L) * side * (o.r + 4);
+    if (a.path && a.path.length) {
+      while (a.path.length && (Math.hypot(a.path[0].x - a.x, a.path[0].z - a.z) < 1.5 || (a.path.length > 1 ? clearLine(a.x, a.z, a.path[1].x, a.path[1].z, lvl) : clearLine(a.x, a.z, tx, tz, lvl)))) a.path.shift();
+      if (a.path.length) { gx = a.path[0].x; gz = a.path[0].z; }
     }
     let dx = gx - a.x, dz = gz - a.z, d = Math.hypot(dx, dz);
     // step round people and animals in the way (not the one we're walking to)
     if (d > 0.01) {
       let ux = dx / d, uz = dz / d, sx = 0, sz = 0;
       for (const q of BODIES) {
-        if (q.ref === a || Math.hypot(q.x - tx, q.z - tz) < 3) continue;
-        const rx = q.x - a.x, rz = q.z - a.z, rd = Math.hypot(rx, rz);
-        if (rd > 6 || rd < 0.01) continue;
-        const ahead = (rx * ux + rz * uz) / rd; if (ahead < 0.25) continue;
-        const side = (ux * rz - uz * rx) > 0 ? -1 : 1, w = (1 - rd / 6) * ahead * 1.4;
+        if (q.ref === a || Math.hypot(q.x - tx, q.z - tz) < q.r + 1) continue;
+        const rx = q.x - a.x, rz = q.z - a.z, rd = Math.hypot(rx, rz), reach = (a.r ?? 2) + q.r + 4;
+        if (rd > reach || rd < 0.01) continue;
+        const ahead = (rx * ux + rz * uz) / rd; if (ahead < 0.2) continue;
+        const side = (ux * rz - uz * rx) > 0 ? -1 : 1, w = (1 - rd / reach) * ahead * 1.6;
         sx += -uz * side * w; sz += ux * side * w;
       }
       ux += sx; uz += sz; const L = Math.hypot(ux, uz) || 1; dx = ux / L * d; dz = uz / L * d;
     }
-    const left = Math.hypot(tx - a.x, tz - a.z);
-    if (left < 0.6) return false;
-    // stuck (pushed back every step) for 5 seconds: give up on that spot
-    const key = Math.round(tx) + "," + Math.round(tz);
-    if (a.wKey !== key) { a.wKey = key; a.wBest = left; a.wT = 0; }
-    else if (left < a.wBest - 0.3) { a.wBest = left; a.wT = 0; }
-    else if ((a.wT += dt) > 5) return false;
     const st = Math.min(d, speed * dt);
     a.x += (dx / d) * st; a.z += (dz / d) * st; a.walked += st;
     a.face = Math.atan2(dx, dz);
@@ -534,20 +676,29 @@
   const ghost = (a) => a.task && a.task.do === "inside" && a.task.phase; // stepping through a door
   function gatherBodies() {
     BODIES = [];
-    for (const a of actors) if (!a.hidden && a.h.visible && !a.inBoat && a.role !== "musician" && !ghost(a)) BODIES.push({ ref: a, x: a.x, z: a.z, r: a.kid ? 1.05 : 1.25, fixed: !!(a.pinned || a.noBump) });
-    for (const n of animals) if (!n.hidden && !n.fly && n.brain !== "swim" && n.brain !== "bird") BODIES.push({ ref: n, x: n.x, z: n.z, r: n.kind === "cow" || n.kind === "horse" ? 2.2 : n.kind === "sheep" || n.kind === "goat" || n.kind === "pig" ? 1.6 : n.kind === "dog" ? 1.1 : 0.8, fixed: false });
+    for (const a of actors) {
+      if (a.role === "musician") { if (a.h.visible && a.show > 0.3) BODIES.push({ ref: a, x: a.x, z: a.z, r: 4.6, fixed: true }); continue; }
+      if (!a.hidden && a.h.visible && !a.inBoat && !ghost(a)) BODIES.push({ ref: a, x: a.x, z: a.z, r: a.r, fixed: !!(a.pinned || a.noBump || (a.role === "fetch" && !a.gather)) }); // the pup comes to her, not her to it
+    }
+    for (const n of animals) if (!n.hidden && !n.fly && n.brain !== "swim" && n.brain !== "bird") BODIES.push({ ref: n, x: n.x, z: n.z, r: n.r, fixed: false });
   }
   function separate() {
     gatherBodies();
-    for (let it = 0; it < 3; it++) for (let i = 0; i < BODIES.length; i++) for (let j = i + 1; j < BODIES.length; j++) {
+    for (let it = 0; it < 4; it++) for (let i = 0; i < BODIES.length; i++) for (let j = i + 1; j < BODIES.length; j++) {
       const p = BODIES[i], q = BODIES[j]; if (p.fixed && q.fixed) continue;
       const dx = q.x - p.x, dz = q.z - p.z, r = p.r + q.r; if (Math.abs(dx) > r || Math.abs(dz) > r) continue;
-      let d = Math.hypot(dx, dz), nx = dx / d, nz = dz / d; if (d < 0.001) { d = 0.001; nx = 1; nz = 0; }
+      let d = Math.hypot(dx, dz), nx = dx / d, nz = dz / d; if (d < 0.001) { d = 0.001; nx = Math.cos(i + j); nz = Math.sin(i + j); }
       if (d >= r) continue;
       const push = r - d, kp = p.fixed ? 0 : q.fixed ? 1 : 0.5, kq = 1 - kp;
       p.x -= nx * push * kp; p.z -= nz * push * kp; q.x += nx * push * kq; q.z += nz * push * kq;
     }
     for (const b of BODIES) if (!b.fixed) { b.ref.x = b.x; b.ref.z = b.z; }
+  }
+  /** How much room a model takes at body height. */
+  function roomOf(key) {
+    const fr = D.models[key].frames[0], v = fr.v, cx = fr.s[0] / 2 - 0.5, cy = fr.s[1] / 2 - 0.5; let r = 0;
+    for (let i = 0; i < v.length; i += 4) if (v[i + 2] <= 7.5) r = Math.max(r, Math.hypot(v[i] - cx, v[i + 1] - cy) + 0.5);
+    return clamp(r + 0.4, 1.2, 5); // it turns, so the room is a circle round its widest corner
   }
 
 
@@ -561,7 +712,7 @@
   function nextResidentTask(a, calm) {
     const r = Math.random(), home = houses[a.home];
     if (a.item) return { do: "inside", house: a.home, t: rnd(12, 26) };
-    if (calm || r < 0.12) { const seat = seats.find((s) => !s.who); if (seat) return { do: "sit", seat, t: rnd(10, 22) }; }
+    if (calm || r < 0.12) { const seat = seats.find((s, k) => !s.who && !seats[k ^ 1].who); /* one to a bench: his people are wide */ if (seat) return { do: "sit", seat, t: rnd(10, 22) }; }
     if (r < 0.3) return { do: "inside", house: a.home, t: rnd(10, 30) };
     if (r < 0.48) { const st = Math.random() < 0.35 ? { x: BAKERY.x + Math.sin(bakeryRy) * 5, z: BAKERY.z + Math.cos(bakeryRy) * 5, item: "bread", seller: baker, sell: "🍞" } : (() => { const s = pick(STALLS); return { x: s.front.x, z: s.front.z, item: s.item, seller: s.seller, sell: s.sell }; })(); return { do: "buy", ...st }; }
     if (r < 0.62) { const to = pick(actors.filter((b) => b !== a && isFree(b) && dist(a, b) < 120)); if (to) return { do: "give", to, item: pick(["bread", "bouquet", "basket"]), t0: null }; }
@@ -623,7 +774,7 @@
         if (!to || to.hidden || task.age > 40) { task.done = true; return {}; }
         if (!task.item0) { task.item0 = true; hold(a, task.item); }
         if (!task.met) {
-          if (dist(a, to) > 4) { walkTo(a, to.x, to.z, dt, sp); if (dist(a, to) < 24 && !task.waved) { task.waved = true; say(a.h, pick(HELLO)); to.busy = true; to.task = { do: "recv", from: a }; } return { moving: true, pose: "hold" }; }
+          if (dist(a, to) > meet(a, to)) { walkTo(a, to.x, to.z, dt, sp, meet(a, to) - 0.5); if (dist(a, to) < 24 && !task.waved) { task.waved = true; say(a.h, pick(HELLO)); to.busy = true; to.task = { do: "recv", from: a }; } return { moving: true, pose: "hold" }; }
           task.met = true; task.left = 2.6; say(a.h, GIFT[task.item]);
         }
         a.face = angTo(a.x, a.z, to.x, to.z);
@@ -642,7 +793,7 @@
         if (!w || w.hidden || task.age > 30) { task.done = true; return {}; }
         if (!task.met) {
           if (!task.asked) { task.asked = true; w.busy = true; w.task = { do: "chatwith", with: a }; }
-          if (dist(a, w) > 4.2) { walkTo(a, w.x, w.z, dt, sp); return { moving: true }; }
+          if (dist(a, w) > meet(a, w)) { walkTo(a, w.x, w.z, dt, sp, meet(a, w) - 0.5); return { moving: true }; }
           task.met = true; task.left = rnd(5, 8); task.turn = 0;
         }
         a.face = angTo(a.x, a.z, w.x, w.z); w.face = angTo(w.x, w.z, a.x, a.z);
@@ -672,7 +823,7 @@
   const ringer = person("ringerV", "ringer", { x: BELL.x - 4, z: BELL.z + 6, pinned: true });
   const grandma = person("grandmaP", "feeder", { x: -16, z: 8, pinned: true });
   const priest = person("priest", "priest", { x: CHURCH_DOOR.x, z: CHURCH_DOOR.z });
-  const server = person("serverP", "follower", { x: CHURCH_DOOR.x + 3, z: CHURCH_DOOR.z + 3, lead: priest, gap: 4.5 });
+  const server = person("serverP", "follower", { x: CHURCH_DOOR.x + 3, z: CHURCH_DOOR.z + 3, lead: priest, gap: 6.5 });
   const rpriest = person("rpriestP", "rpriest", { x: 40, z: 6 });
   const mail = person("pizza", "mail", { x: 60, z: 4, knockSay: ["🍕", "📦"] }); hold(mail, "basket");
   person("repair", "mail", { x: -60, z: 8, knockSay: ["🔧", "🛠️"], round: 4 });
@@ -682,7 +833,7 @@
   person("usherOld", "greeter", { x: CHURCH_DOOR.x - 6, z: CHURCH_DOOR.z + 1, pinned: true });
   const monks = [person("monkP", "monk", { x: -86, z: -6 }), person("monkBrown", "monk", { x: -78, z: 8 }), person("monkOrth", "monk", { x: -92, z: 4 })];
   const nun = person("nunP", "nun", { x: -20, z: -30 });
-  const line = [person("child", "follower", { lead: nun, gap: 3.6, x: -20, z: -27 }), person("girl", "follower", { x: -20, z: -24, gap: 3.4 }), person("child", "follower", { x: -20, z: -21, gap: 3.4 })];
+  const line = [person("child", "follower", { lead: nun, gap: 7.5, x: -20, z: -27 }), person("girl", "follower", { x: -20, z: -24, gap: 6.5 }), person("child", "follower", { x: -20, z: -21, gap: 6.5 })];
   line[1].lead = line[0]; line[2].lead = line[1];
   const tag = [person("child", "tag", { x: -10, z: 44 }), person("girl", "tag", { x: 8, z: 50 }), person("child", "tag", { x: 0, z: 56 })];
   let itKid = tag[0];
@@ -707,28 +858,28 @@
   // boats, oars, fishing rods, the ball, a jumping fish
   const wood = lam("#8a5a36");
   const boats = rowers.map((r, i) => {
-    const g = new THREE.Group(); scene.add(g);
+    const g = new THREE.Group(); scene.add(g); g.userData.noBlock = true;
     const hull = place("rowboat", { s: 1.15, parent: g });
     const oars = [-1, 1].map((sx) => { const piv = new THREE.Group(); piv.position.set(sx * 3.9, 2.9, 0.5); const o = new THREE.Mesh(box, wood); o.scale.set(0.35, 0.35, 9); o.position.set(sx * 3.4, -1.2, 0); o.rotation.z = sx * 0.35; piv.add(o); g.add(piv); return piv; });
     g.add(r.h); r.h.position.set(0, 0.9, -0.6); r.inBoat = true;
     return { g, hull, oars, rower: r, cx: 168, cz: i ? 44 : -40, rx: 30 - i * 6, rz: 20 + i * 4, a: i * 2.5, dir: i ? -1 : 1, v: 0 };
   });
   const rods = fishers.map((f) => {
-    const rod = new THREE.Mesh(box, lam("#3b2a1a")); rod.scale.set(0.3, 0.3, 11); scene.add(rod);
-    const lineM = new THREE.Mesh(box, basic("#f4f4f0")); scene.add(lineM);
-    const bob = new THREE.Mesh(new THREE.SphereGeometry(0.55, 8, 6), lam("#e0302a")); scene.add(bob);
+    const rod = new THREE.Mesh(box, lam("#3b2a1a")); rod.scale.set(0.3, 0.3, 11); scene.add(rod); rod.userData.noBlock = true;
+    const lineM = new THREE.Mesh(box, basic("#f4f4f0")); scene.add(lineM); lineM.userData.noBlock = true;
+    const bob = new THREE.Mesh(new THREE.SphereGeometry(0.55, 8, 6), lam("#e0302a")); scene.add(bob); bob.userData.noBlock = true;
     return { f, rod, line: lineM, bob, next: rnd(6, 14), bite: 0, catchT: -9 };
   });
   const fishMesh = new THREE.Group(); scene.add(fishMesh); fishMesh.visible = false;
   [[1.2, 0.7, 2.4, 0, 0, 0, "#f08a28"], [0.2, 1.0, 0.9, 0, 0, -1.5, "#f0a848"], [0.3, 0.3, 0.3, 0.45, 0.15, 0.8, "#111111"]].forEach(([w, h, d, x, y, z, c]) => { const m = new THREE.Mesh(box, lam(c)); m.scale.set(w, h, d); m.position.set(x, y, z); fishMesh.add(m); });
-  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.8, 10, 8), lam("#e8442e")); scene.add(ball); ball.position.set(14, 0.8, 42);
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.8, 10, 8), lam("#e8442e")); scene.add(ball); ball.position.set(14, 0.8, 42); ball.userData.noBlock = true;
 
   // animals
   const animals = [];
-  const animal = (id, brain, o = {}) => { const r = rigAnimal(id, o); const a = { ...r, brain, x: o.x ?? 0, z: o.z ?? 0, y: 0, walked: 0, face: rnd(0, 6), ry: 0, step: rnd(0, 6), speed: o.speed ?? 6, poke: -9, todo: null, region: o.region, ...o }; a.holder.position.set(a.x, 0, a.z); a.holder.userData.animal = a; a.holder.traverse((m) => { if (m.isMesh) m.userData.animal = a; }); animals.push(a); return a; };
+  const animal = (id, brain, o = {}) => { const r = rigAnimal(id, o); const a = { ...r, brain, x: o.x ?? 0, z: o.z ?? 0, y: 0, walked: 0, face: rnd(0, 6), ry: 0, step: rnd(0, 6), speed: o.speed ?? 6, poke: -9, todo: null, region: o.region, ...o }; a.holder.position.set(a.x, 0, a.z); { const sz = new THREE.Box3().setFromObject(a.holder).getSize(new THREE.Vector3()); a.r = clamp(Math.max(sz.x, sz.z) * 0.7, 0.6, 4.6); a.lvl = a.r > 3.6 ? 2 : 1; /* heads go down to graze */ } a.holder.userData.animal = a; a.holder.traverse((m) => { if (m.isMesh) m.userData.animal = a; }); animals.push(a); return a; };
   const pup = animal("dog-a", "fetch", { x: 10, z: 46, speed: 15 });
   animal("dog-b", "wander", { x: 30, z: 20, region: { x0: -40, x1: 60, z0: -30, z1: 60 }, speed: 10 });
-  animal("dog-c", "follow", { x: 62, z: 8, lead: mail, gap: 5, speed: 12 });
+  animal("dog-c", "follow", { x: 62, z: 8, lead: mail, gap: 6.5, speed: 12 });
   animal("cat-a", "cat", { x: -40, z: 14, region: { x0: -60, x1: -10, z0: -20, z1: 30 }, speed: 7 });
   animal("cat-b", "cat", { x: 50, z: -10, region: { x0: 30, x1: 100, z0: -40, z1: 20 }, speed: 7 });
   animal("rabbit-a", "hop", { x: -10, z: 58, region: PARK, speed: 8, s: 0.6 });
@@ -765,8 +916,9 @@
     const n = D.models[a.key].frames.length; return [a.key, Math.floor(now * 1.3 + a.seed) % n];
   }
   function gatherSpot(a) { // a ring round the musician, kids in front
-    const i = actors.filter((b) => b.gather).indexOf(a), ang = -1.2 + (i % 9) * 0.3, r = 8 + Math.floor(i / 9) * 4.5 + (a.kid ? 0 : 2);
-    return { x: STAGE.x + Math.sin(ang) * r, z: STAGE.z + 4 + Math.cos(ang) * r * 0.8 };
+    const all = actors.filter((b) => b.gather), crowd = [...all.filter((b) => b.kid), ...all.filter((b) => !b.kid)];
+    let i = crowd.indexOf(a), R = 12;
+    for (;;) { const n = Math.floor(2.6 * R / 7) + 1; if (i < n) { const ang = n > 1 ? -1.3 + 2.6 * i / (n - 1) : 0; return { x: STAGE.x + Math.sin(ang) * R, z: STAGE.z + Math.cos(ang) * R }; } i -= n; R += 7; }
   }
   function stepPerson(a, dt, now, M) {
     let pose = "stand", moving = false, y = 0, tilt = 0, lean = 0;
@@ -809,7 +961,7 @@
       }
       if (a.task.do === "bless") {
         const w = a.task.w; a.task.age = (a.task.age || 0) + dt;
-        if (dist(a, w) > 4.5 && a.task.age < 20) { walkTo(a, w.x, w.z, dt); return { moving: true }; }
+        if (dist(a, w) > meet(a, w) + 0.3 && a.task.age < 20) { walkTo(a, w.x, w.z, dt, a.speed, meet(a, w)); return { moving: true }; }
         if (!a.task.said) { a.task.said = true; a.task.left = 2.4; say(a.h, "✝️"); w.busy = true; setTimeout(() => say(w.h, "🙏"), 700); }
         a.face = angTo(a.x, a.z, w.x, w.z); w.face = angTo(w.x, w.z, a.x, a.z);
         a.task.left -= dt; if (a.task.left <= 0) { a.task.done = true; w.busy = false; }
@@ -823,7 +975,7 @@
     if (r === "rpriest" || r === "stroll" || r === "mail" || r === "nun" || r === "monk" || r === "shepherd") {
       if (!a.task || a.task.done) a.task = a.todo.shift() || plan(a);
       if (a.task.do === "knock") return knock(a, a.task, dt);
-      if (a.task.do === "tend") { a.task.left ??= a.task.t; a.task.left -= dt; if (a.task.left <= 0) a.task.done = true; a.face = angTo(a.x, a.z, a.task.x, a.task.z); return { pose: "kneel", lean: posed(a.key) ? 0 : 0.35 + Math.sin(M.b * Math.PI) * 0.12 }; }
+      if (a.task.do === "tend") { a.task.left ??= a.task.t; a.task.left -= dt; if (a.task.left <= 0) a.task.done = true; a.face = angTo(a.x, a.z, a.task.x, a.task.z); return { pose: "kneel", lean: posed(a.key) ? 0 : 0.2 + Math.sin(M.b * Math.PI) * 0.08 }; }
       const o = run(a, a.task, dt, now, M); if (a.task.done && a.task.then) a.todo.unshift(a.task.then);
       return { pose: o.pose || "stand", moving: !!o.moving, y: o.y || 0 };
     }
@@ -840,8 +992,8 @@
       const others = tag.filter((k) => k !== a);
       if (a === itKid) {
         const t = others.sort((p, q) => dist(a, p) - dist(a, q))[0];
-        moving = walkTo(a, t.x, t.z, dt, 14.5);
-        if (dist(a, t) < 2.6 && now - (a.tagged || -9) > 2) { itKid = t; t.tagged = now; say(a.h, "😆 Tag!"); say(t.h, pick(["😲", "😂"])); }
+        moving = walkTo(a, t.x, t.z, dt, 14.5, meet(a, t) - 0.6);
+        if (dist(a, t) < meet(a, t) && now - (a.tagged || -9) > 2) { itKid = t; t.tagged = now; say(a.h, "😆 Tag!"); say(t.h, pick(["😲", "😂"])); }
       } else {
         const it = itKid, dx = a.x - it.x, dz = a.z - it.z, d = Math.hypot(dx, dz) || 1;
         const tx = clamp(a.x + dx / d * 10 + Math.sin(now + a.seed) * 6, PARK.x0, PARK.x1), tz = clamp(a.z + dz / d * 10 + Math.cos(now * 0.7 + a.seed) * 6, PARK.z0, PARK.z1);
@@ -883,11 +1035,12 @@
     }
     if (r === "monk") {
       if (Math.random() < 0.15) { const st = STALLS[2]; return { do: "go", x: st.front.x - 3, z: st.front.z, then: { do: "wait", t: 3, face: st.seller } }; }
-      const b = pick(BEDS); return { do: "go", x: b.x, z: b.z + 3.6, then: { do: "tend", t: rnd(5, 9), x: b.x, z: b.z } };
+      if (a.bed) a.bed.by = null; const b = pick(BEDS.filter((q) => !q.by)) || pick(BEDS); b.by = a; a.bed = b; // one monk to a bed
+      return { do: "go", x: b.x, z: b.z + 1.6 + a.r + 1.6, then: { do: "tend", t: rnd(5, 9), x: b.x, z: b.z } };
     }
     if (r === "shepherd") {
       const flock = animals.filter((n) => n.brain === "graze"), n = pick(flock);
-      return { do: "go", x: n.x + 3, z: n.z + 3, then: { do: "wait", t: rnd(3, 6), pose: "kneel", face: n } };
+      return { do: "go", x: n.x + 7, z: n.z + 4, then: { do: "wait", t: rnd(3, 6), pose: "kneel", face: n } };
     }
     return { do: "wait", t: 2 };
   }
@@ -898,7 +1051,7 @@
     // someone home comes to the door and takes it
     const who = actors.find((b) => b.role === "resident" && b.home === H.i && b.hidden && b.task?.do === "inside" && b.task.phase === 2);
     if (who && !task.called) { task.called = true; who.callOut = true; who.task.then = null; setTimeout(() => { who.callOut = false; }, 100); task.left = 4; task.recv = who; }
-    if (task.recv && !task.recv.hidden && dist(task.recv, a) < 9 && !task.given) { task.given = true; task.recv.todo.unshift({ do: "wait", t: 1.6, pose: "hold", face: a }, { do: "inside", house: H.i, t: rnd(10, 20) }); task.recv.task.done = true; hold(task.recv, "basket"); say(task.recv.h, pick(THANKS)); }
+    if (task.recv && !task.recv.hidden && dist(task.recv, a) < meet(task.recv, a) + 4 && !task.given) { task.given = true; task.recv.todo.unshift({ do: "wait", t: 1.6, pose: "hold", face: a }, { do: "inside", house: H.i, t: rnd(10, 20) }); task.recv.task.done = true; hold(task.recv, "basket"); say(task.recv.h, pick(THANKS)); }
     if (task.left <= 0) task.done = true;
     return { pose: "hold" };
   }
@@ -914,7 +1067,7 @@
   // ── one animal's frame ──
   function stepAnimal(n, dt, now, M) {
     let moving = false, hop = 0, peck = 0, sp = n.speed;
-    const go = (x, z, s = sp) => walkTo(n, x, z, dt, s);
+    const go = (x, z, s = sp, near) => walkTo(n, x, z, dt, s, near);
     const inR = (R) => ({ x: rnd(R.x0, R.x1), z: rnd(R.z0, R.z1) });
     const b = n.brain;
     if (b === "wander" || b === "cat" || b === "hop" || b === "graze" || b === "peck" || b === "waddle" || b === "swim") {
@@ -928,7 +1081,7 @@
     } else if (b === "fetch") {
       const f = fetcher.fetch;
       if (f && f.st === 2) { moving = go(ball.position.x, ball.position.z, sp); if (!moving) { f.st = 3; say(n.holder, "🐶"); } }
-      else if (f && f.st === 3) { ball.position.set(n.x + Math.sin(n.face) * 2.2, 2.2, n.z + Math.cos(n.face) * 2.2); moving = go(fetcher.x + 2, fetcher.z + 2, sp * 0.8); if (!moving) { f.st = 0; f.t = 0; ball.position.y = 0.8; if (Math.random() < 0.5) say(fetcher.h, pick(["🐶❤️", "Good dog!", "😄"])); } }
+      else if (f && f.st === 3) { ball.position.set(n.x + Math.sin(n.face) * 2.2, 2.2, n.z + Math.cos(n.face) * 2.2); moving = go(fetcher.x, fetcher.z, sp * 0.8, meet(n, fetcher)); if (!moving) { f.st = 0; f.t = 0; ball.position.y = 0.8; if (Math.random() < 0.5) say(fetcher.h, pick(["🐶❤️", "Good dog!", "😄"])); } }
       else { const p = { x: fetcher.x + Math.sin(now * 0.8) * 4, z: fetcher.z + 4 + Math.cos(now * 0.8) * 2 }; moving = go(p.x, p.z, 5); if (!moving) n.face = angTo(n.x, n.z, fetcher.x, fetcher.z); }
     } else if (b === "scurry") { // dash from tree to tree, freeze, look about
       n.t = (n.t ?? 0) - dt;
@@ -1008,6 +1161,7 @@
     }
 
     // people and animals decide where to go; then they push apart (and out of props) before anyone is drawn
+    planBudget = 8; // A* plans this frame
     gatherBodies();
     const outs = new Map();
     for (const a of actors) {
@@ -1016,11 +1170,13 @@
     }
     for (const n of animals) {
       stepAnimal(n, dt, now, M);
-      if (!n.fly && n.brain !== "swim" && n.brain !== "bird") { pushOut(n, 0.4); onLand(n); }
+      if (!n.fly && n.brain !== "swim" && n.brain !== "bird") { pushOut(n); onLand(n); }
     }
-    separate();
-    for (const a of actors) if (!a.pinned && !a.inBoat && !a.hidden && a.role !== "musician" && !ghost(a)) { pushOut(a); onLand(a); }
-    for (const n of animals) if (!n.fly && n.brain !== "swim" && n.brain !== "bird") { pushOut(n, 0.4); onLand(n); }
+    for (let round = 0; round < 2; round++) {
+      separate();
+      for (const a of actors) if (!a.pinned && !a.noBump && !a.inBoat && !a.hidden && a.role !== "musician" && !ghost(a)) { pushOut(a); onLand(a); }
+      for (const n of animals) if (!n.fly && n.brain !== "swim" && n.brain !== "bird") { pushOut(n); onLand(n); }
+    }
 
     // people
     for (const a of actors) {
