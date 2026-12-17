@@ -36,13 +36,15 @@ const progress = (g) => (g.stage.endless ? g.t / RAMP : g.t / g.length);
 /** How long someone stays at an endless night before going home (later in the night, longer). */
 const stayTime = (g) => { const [a, b] = g.stage.stayFor; return (a + g.r() * (b - a)) * (1 + Math.max(0, g.t / RAMP - 1) * 0.6); };
 
-// The kinds of people (his models <kind>-walk / <kind>-sit): who sits alone (the regulars) and who comes as a family.
-export const KINDS_ALONE = ["man", "woman", "grandfather", "grandmother"];
+// The kinds of people (his models <kind>-walk / <kind>-sit / <kind>-poses): who sits alone and who comes as a family or monastery pair.
+export const KINDS_ALONE = ["man", "woman", "man", "woman", "grandfather", "grandmother", "monk", "nun", "priest"];
 const pick = (list, r) => list[Math.floor(r() * list.length) % list.length];
-/** A family of `size`: one or two grown-ups (sometimes a grandparent), then children. */
+/** A family of `size`: one or two grown-ups (sometimes grandparents, or a pair/trio of monks or nuns), then children. */
 export function familyKinds(size, r) {
   if (size === 1) return [pick(KINDS_ALONE, r)];
-  const out = r() < 0.75 ? ["man", "woman"] : [pick(["man", "woman"], r), pick(["grandfather", "grandmother"], r)];
+  const roll = r();
+  if ((size === 2 || size === 3) && roll < 0.14) return Array(size).fill(roll < 0.07 ? "monk" : "nun");
+  const out = roll < 0.78 ? ["man", "woman"] : [pick(["man", "woman"], r), pick(["grandfather", "grandmother"], r)];
   while (out.length < size) out.push(pick(["child", "child-girl"], r));
   return out.slice(0, size);
 }

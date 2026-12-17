@@ -8,6 +8,12 @@ import { readVox, toScene } from "./vox.js";
 import { randomLook, recolor } from "./looks.js";
 import { createWalker, tagWalk, showWalk } from "./kit/walk.js";
 import { ROWS, SEATS, pewOf, lanesOf } from "./usher.js";
+import {
+  SEASON, altarVox, tabernacleVox, lampVox, amboVox, chairVox, credenceVox,
+  buildSegmentedWall, addStainedGlassToWall, buildCrucifix,
+  buildFullByzantineIconostasis, buildByzantineSanctuary,
+  addByzantineWallIcons, addVoxelMysticalSupper, addByzantineDomeLight,
+} from "./church-kit.js";
 
 const ART = typeof location !== "undefined" && /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
 
@@ -17,10 +23,21 @@ export const LANE = 4.2, WALK_GAP = 5.0, ENTRY_STAGGER = 0.24; // pew walking co
 export const ENTRY_SPEED = 14;
 // A follower must gain enough path distance at the 90° turn to retain WALK_GAP in straight-line distance.
 export const entryDelay = (i) => i * Math.max(ENTRY_STAGGER, (Math.SQRT2 - 1) * WALK_GAP / ENTRY_SPEED);
-const KINDS = ["man", "woman", "grandfather", "grandmother", "child", "child-girl"];
+const KINDS = ["man", "woman", "grandfather", "grandmother", "child", "child-girl", "monk", "nun", "priest", "east-priest"];
 const QUIET = ["#6b6b6b", "#7a6a58", "#5a5a66", "#8a8478", "#4f5a52", "#6a5a5a"];
-const GIRLISH = new Set(["woman", "grandmother", "child-girl"]);
-const SIZE = { man: 0.95, woman: 0.94, grandfather: 0.92, grandmother: 0.90, child: 0.81, "child-girl": 0.81 };
+const GIRLISH = new Set(["woman", "grandmother", "child-girl", "nun", "woman-veil", "woman-hat", "grandmother-veil"]);
+const SIZE = { man: 0.95, woman: 0.94, grandfather: 0.92, grandmother: 0.90, child: 0.81, "child-girl": 0.81, monk: 0.95, nun: 0.94, priest: 0.97, "east-priest": 0.97 };
+
+/** Optional church hat or chapel veil for women/grandmothers at Mass (never men), and rite-appropriate priest. */
+export function churchVariant(kind, { byzantine = false, rng = Math.random } = {}) {
+  if (kind === "priest") return byzantine ? "east-priest" : "priest";
+  if (kind === "woman") {
+    const t = rng();
+    return t < 0.35 ? "woman-veil" : t < 0.60 ? "woman-hat" : "woman";
+  }
+  if (kind === "grandmother") return rng() < 0.45 ? "grandmother-veil" : "grandmother";
+  return kind;
+}
 
 const DOOR_ARC = [
   [-6.8, 5.2], [0, 5.8], [6.8, 5.2],
@@ -51,13 +68,20 @@ export function frameDrawn(frames = [], i) {
 export function sitCandidates(kind, bearded = false) {
   const kid = GIRLISH.has(kind) ? "child-girl" : "child";
   const k = bearded ? "man-beard" : kind;
-  const fb = bearded ? ["man"] : [];
-  const oldPoses = kind === "grandfather" ? [{ slug: "old-man-poses", frames: [SIT_FRAME], sit: true }] : [];
+  const fb = bearded ? ["man"]
+    : /^woman-(veil|hat)$/.test(kind) ? ["woman"]
+    : kind === "grandmother-veil" ? ["grandmother", "woman"]
+    : kind === "grandfather" ? ["old-man", "man"]
+    : kind === "grandmother" ? ["woman"]
+    : kind === "monk" ? ["man"]
+    : kind === "nun" ? ["woman"]
+    : kind === "priest" || kind === "east-priest" ? ["man"]
+    : [];
+  const posesSlugs = [k, ...fb];
   return [
     { slug: `${k}-sit`, sit: true },
-    { slug: `${k}-poses`, frames: [SIT_FRAME], sit: true },
-    ...fb.flatMap((f) => [{ slug: `${f}-sit`, sit: true }, { slug: `${f}-poses`, frames: [SIT_FRAME], sit: true }]),
-    ...oldPoses,
+    ...posesSlugs.map((s) => ({ slug: `${s}-poses`, frames: [SIT_FRAME], sit: true })),
+    ...fb.map((f) => ({ slug: `${f}-sit`, sit: true })),
     `${k}-kneel`,
     ...fb.map((f) => `${f}-kneel`),
     `${k}-idle`,
@@ -69,10 +93,11 @@ export function sitCandidates(kind, bearded = false) {
 }
 
 /** Every model the game asks for (whichever exist are used; his boy and girl stand in for the rest). */
-export const MODELS = ["usher-idle", "usher-walk", "usher-point", ...["usher-young", "usher-old", "usher-respected"].flatMap((u) => [`${u}-idle`, `${u}-walk`, `${u}-point`]), "server-idle", "server-walk", "priest-idle", "priest-mass-idle", "priest-mass-walk", "priest-kneel",
+export const MODELS = ["usher-idle", "usher-walk", "usher-point", ...["usher-young", "usher-old", "usher-respected"].flatMap((u) => [`${u}-idle`, `${u}-walk`, `${u}-point`]), "server-idle", "server-walk", "priest-idle", "priest-walk-fast", "priest-mass-idle", "priest-mass-walk", "priest-kneel", "priest-poses",
   "server-cross-walk", "server-cross-idle", "server-candle-walk", "server-candle-idle",
-  "east-priest-cense", "east-priest-phelonion-idle", "east-priest-phelonion-walk", "east-server-ripidion-walk", "east-server-ripidion-idle", "east-server-candle-walk", "east-server-candle-idle", "east-server-idle",
+  "east-priest-cense", "east-priest-idle", "east-priest-walk", "east-priest-poses", "east-priest-phelonion-idle", "east-priest-phelonion-walk", "east-server-ripidion-walk", "east-server-ripidion-idle", "east-server-candle-walk", "east-server-candle-idle", "east-server-idle",
   "old-man-poses",
+  ...["woman-veil", "woman-hat", "grandmother-veil"].flatMap((k) => [`${k}-idle`, `${k}-walk`, `${k}-poses`]),
   ...["man-beard", ...KINDS].flatMap((k) => [`${k}-walk`, `${k}-sit`, `${k}-poses`, `${k}-kneel`, `${k}-idle`])];
 
 export async function loadModels(names = MODELS) {
@@ -112,42 +137,136 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   const block = (w, h, d, x, y, z, m, parent = scene) => { const o = new THREE.Mesh(box, m); o.scale.set(w, h, d); o.position.set(x, y + h / 2, z); parent.add(o); return o; };
   let time = 0;
 
-  // ── light and the room (stand-ins until his church pieces) ──
-  scene.add(new THREE.HemisphereLight("#fff4e0", "#4a3a2a", night ? 0.38 : 0.85));
-  const sun = new THREE.DirectionalLight("#ffe6c0", night ? 0.12 : 0.45); sun.position.set(-30, 50, 30); scene.add(sun);
+  // ── light and the room (Roman: latin.js pieces & stained glass; Byzantine: 3-tier iconostasis, sanctuary & Voxel Relief Mystical Supper) ──
+  scene.add(new THREE.HemisphereLight(BYZ ? "#ffe8c8" : "#fff4e0", BYZ ? "#4a3020" : "#5a4a40", night ? 0.38 : 0.85));
+  const sun = new THREE.DirectionalLight(BYZ ? "#ffe8c8" : "#ffe6c0", night ? 0.12 : 0.45); sun.position.set(-30, 50, 30); scene.add(sun);
   const W = AISLE + SEAT_W * SEATS + 5, backZ = FRONT_Z + ROWS * ROW_GAP;
-  block(W * 2, 0.5, DOORS_Z - FRONT_Z + 38, 0, -0.5, (DOORS_Z + 18 + FRONT_Z - 20) / 2, mat("#cdbb98"));            // floor
-  block(7.0, 0.12, DOORS_Z - FRONT_Z + 28, 0, 0, (DOORS_Z + 14 + FRONT_Z - 14) / 2, mat("#a8323a"));                  // aisle carpet
-  if (two) for (const sx of [-1, 1]) { // Blue's pews and Red's pews: a soft color on the floor under each side
-    const m = new THREE.MeshBasicMaterial({ color: sx < 0 ? TWO.blue.color : TWO.red.color, transparent: true, opacity: 0.3, depthWrite: false });
-    block(W - AISLE + 0.5, 0.05, DOORS_Z - FRONT_Z + 6, sx * (AISLE + (W - AISLE) / 2 - 0.25), 0.03, (DOORS_Z + FRONT_Z) / 2 + 3, m);
-  }
-  block(W * 2, 0.6, 14, 0, 0, FRONT_Z - 12, mat("#b9a886"));                                                          // sanctuary step
-  block(14, 5, 5, 0, 0.6, FRONT_Z - 14, mat("#f1ead8")); block(10, 3, 0.3, 0, 1.6, FRONT_Z - 11.4, mat("#2f8a4c")); // altar and its cloth
-  block(0.6, 9, 0.6, 0, 5.6, FRONT_Z - 16, mat("#c9971f")); block(4, 0.6, 0.6, 0, 12, FRONT_Z - 16, mat("#c9971f")); // cross
-  // Adoration at night: the monstrance on the altar, glowing (a stand-in until his model)
-  if (night) {
-    const gold = mat("#e0b33e"), M = new THREE.Group(); M.position.set(0, 5.6, FRONT_Z - 14); scene.add(M);
-    block(2.4, 0.5, 1.6, 0, 0, 0, gold, M); block(0.5, 2.4, 0.5, 0, 0.5, 0, gold, M);
-    for (let i = 0; i < 16; i++) { const ray = new THREE.Mesh(box, gold), a = (i / 16) * Math.PI * 2, len = i % 2 ? 1.3 : 2; ray.scale.set(0.28, len, 0.25); ray.position.set(Math.sin(a) * (1.25 + len / 2), 4.5 + Math.cos(a) * (1.25 + len / 2), 0); ray.rotation.z = -a; M.add(ray); }
-    const host = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.12, 24), new THREE.MeshBasicMaterial({ color: "#fffaf0" })); host.rotation.x = Math.PI / 2; host.position.set(0, 4.5, 0.1); M.add(host);
-    const l = new THREE.PointLight("#ffe6a8", 1.1, 40, 1.4); l.position.set(0, 5, 3); M.add(l);
-  }
-  // a Byzantine church: the iconostasis across the front, its royal doors in the middle (they open when the Liturgy begins)
   const royal = [];
-  if (BYZ) {
-    const Z = FRONT_Z - 8, gold = mat("#c99a3c");
-    block(30, 1.2, 0.8, 0, 13, Z, gold); block(30, 1, 0.8, 0, 0.6, Z, gold);
-    for (const x of [-14.6, -9, -3, 3, 9, 14.6]) block(0.8, 12.4, 0.9, x, 0.6, Z, gold);
-    for (const [x, robe] of [[-6, "#2e4f9a"], [6, "#8a2c2c"], [-11.8, "#5e7a3a"], [11.8, "#7a5a2a"]]) { block(4.2, 7, 0.4, x, 3, Z + 0.3, mat("#d9b45a")); block(2.4, 4, 0.3, x, 3.5, Z + 0.55, mat(robe)); block(1.2, 1.2, 0.3, x, 7.8, Z + 0.6, mat("#e9c4a0")); }
-    for (const side of [-1, 1]) { const pv = new THREE.Group(); pv.position.set(side * 3, 0.6, Z + 0.1); scene.add(pv); block(3, 9, 0.3, -side * 1.5, 0, 0, gold, pv); royal.push({ pivot: pv, side, open: 0 }); }
-  }
   let doorsOpen = false;
-  block(W * 2, 30, 1, 0, 0, FRONT_Z - 19, mat("#e6dcc6"));                                                        // back wall
-  for (const sx of [-1, 1]) block(1, 30, DOORS_Z - FRONT_Z + 38, sx * W, 0, (DOORS_Z + 18 + FRONT_Z - 20) / 2, mat("#ded3bd"));
-  for (const sx of [-1, 1]) for (let i = 0; i < 4; i++) block(0.4, 8, 3, sx * (W - 0.6), 8, FRONT_Z + 4 + i * 14, mat(["#3f7fd1", "#d13f4f", "#e8c24a", "#4fa36b"][(i + (sx > 0 ? 2 : 0)) % 4]));
-  // the doors, behind the last row (closest to you)
-  block(24, 0.3, 14, 0, 0, DOORS_Z + 5, mat("#7a5a3a"));
+  if (!BYZ) {
+    for (let x = -W; x < W; x += 5.5) {
+      for (let z = FRONT_Z - 19; z < DOORS_Z + 18; z += 5.5) {
+        const ix = Math.round(x / 5.5), iz = Math.round(z / 5.5);
+        const tw = Math.min(5.5, W - x), td = Math.min(5.5, DOORS_Z + 18 - z);
+        block(tw, 0.5, td, x + tw / 2, -0.5, z + td / 2, mat((ix + iz) & 1 ? "#cfc4b0" : "#b2a690"));
+      }
+    }
+    block(7.0, 0.12, DOORS_Z - FRONT_Z + 28, 0, 0, (DOORS_Z + 14 + FRONT_Z - 14) / 2, mat("#a8323a")); // aisle carpet
+    if (two) for (const sx of [-1, 1]) {
+      const m = new THREE.MeshBasicMaterial({ color: sx < 0 ? TWO.blue.color : TWO.red.color, transparent: true, opacity: 0.3, depthWrite: false });
+      block(W - AISLE + 0.5, 0.05, DOORS_Z - FRONT_Z + 6, sx * (AISLE + (W - AISLE) / 2 - 0.25), 0.03, (DOORS_Z + FRONT_Z) / 2 + 3, m);
+    }
+    block(W * 2, 1.6, 14, 0, 0, FRONT_Z - 12, mat("#c8b898"));
+    block(W * 2, 1.0, 2.2, 0, 0, FRONT_Z - 4.0, mat("#bfae8c"));
+    block(W * 2, 0.5, 2.2, 0, 0, FRONT_Z - 1.9, mat("#b5a482"));
+    block(48, 0.1, 11.5, 0, 1.6, FRONT_Z - 12.2, mat("#8a2a32"));
+    const V = 0.05 * 9.5;
+    const addLat = (vox, x, y, z, ry = 0, scale = 1) => {
+      const m = vox.mesh(THREE, V * scale, { mat: { emissive: new THREE.Color("#141008") } });
+      const g = new THREE.Group(); g.add(m); g.position.set(x, y, z); g.rotation.y = ry; scene.add(g); return g;
+    };
+    addLat(altarVox(), 0, 1.6, FRONT_Z - 12.5);
+    for (const x of [-5.2, 5.2]) {
+      block(0.5, 2.0, 0.5, x, 7.6, FRONT_Z - 14.3, mat("#fbf6ea"));
+      block(0.95, 0.35, 0.95, x, 7.4, FRONT_Z - 14.3, mat("#d4a436"));
+      block(0.32, 0.6, 0.32, x, 9.6, FRONT_Z - 14.3, new THREE.MeshBasicMaterial({ color: "#ffb347" }));
+    }
+    if (!night) {
+      addLat(tabernacleVox(SEASON.green), 0, 1.6, FRONT_Z - 17.2, 0, 1.25);
+      addLat(lampVox(), 4.5, 1.6, FRONT_Z - 17.0);
+      const lampLight = new THREE.PointLight("#ff3040", 0.5, 16);
+      lampLight.position.set(7.1, 11.0, FRONT_Z - 16.7);
+      scene.add(lampLight);
+    } else {
+      const gold = mat("#e0b33e"), M = new THREE.Group(); M.position.set(0, 7.8, FRONT_Z - 12.5); scene.add(M);
+      block(2.4, 0.5, 1.6, 0, 0, 0, gold, M); block(0.5, 2.4, 0.5, 0, 0.5, 0, gold, M);
+      for (let i = 0; i < 16; i++) { const ray = new THREE.Mesh(box, gold), a = (i / 16) * Math.PI * 2, len = i % 2 ? 1.3 : 2; ray.scale.set(0.28, len, 0.25); ray.position.set(Math.sin(a) * (1.25 + len / 2), 4.5 + Math.cos(a) * (1.25 + len / 2), 0); ray.rotation.z = -a; M.add(ray); }
+      const host = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.12, 24), new THREE.MeshBasicMaterial({ color: "#fffaf0" })); host.rotation.x = Math.PI / 2; host.position.set(0, 4.5, 0.1); M.add(host);
+      const l = new THREE.PointLight("#ffe6a8", 1.1, 40, 1.4); l.position.set(0, 5, 3); M.add(l);
+    }
+    buildCrucifix(THREE, scene, { x: 0, y: 21.5, z: FRONT_Z - 18.4, scale: 8.8 });
+    addLat(chairVox(true), -21.5, 1.6, FRONT_Z - 15.2, 0.35);
+    addLat(chairVox(false), -14.8, 1.6, FRONT_Z - 15.8, 0.25);
+    addLat(amboVox(SEASON.green), 17.5, 1.6, FRONT_Z - 9.5, -0.15);
+    addLat(credenceVox(), 12.2, 1.6, FRONT_Z - 14.2, -0.3, 0.62);
+    const GW = 24, GH = 34, GV = 0.62, ww = GW * GV, bh = GH * GV, bs = 7.5, wx = [-15.5, 15.5];
+    const back = buildSegmentedWall(THREE, scene, {
+      len: W * 2, height: 30, thick: 1.2, color: "#e9dfcc",
+      openings: wx.map((x) => ({ x, w: ww, y: bs, h: bh })), cx: 0, cz: FRONT_Z - 19, ry: 0,
+    });
+    addStainedGlassToWall(THREE, scene, back, {
+      motif: "chalice", x: wx[0], y: bs, gw: GW, gh: GH, gv: GV, wallHex: "#e9dfcc",
+      tint: "#c8d8ff", target: [-6, 2, FRONT_Z - 5], withBeam: !night, spotIntensity: 0.7, spotDist: 45,
+    });
+    addStainedGlassToWall(THREE, scene, back, {
+      motif: "dove", x: wx[1], y: bs, gw: GW, gh: GH, gv: GV, wallHex: "#e9dfcc",
+      tint: "#ffd6c8", target: [6, 2, FRONT_Z - 5], withBeam: !night, spotIntensity: 0.7, spotDist: 45,
+    });
+    const sideZ = [-14, 6, 24], sgw = 12, sgh = 26, sgv = 0.56, swW = sgw * sgv, swH = sgh * sgv;
+    const midZ = (DOORS_Z + 18 + FRONT_Z - 20) / 2;
+    const leftWall = buildSegmentedWall(THREE, scene, {
+      len: DOORS_Z - FRONT_Z + 38, height: 30, thick: 1.2, color: "#e9dfcc",
+      openings: sideZ.map((z) => ({ x: -(z - midZ), w: swW, y: 7, h: swH })),
+      cx: -W, cz: midZ, ry: Math.PI / 2,
+    });
+    const rightWall = buildSegmentedWall(THREE, scene, {
+      len: DOORS_Z - FRONT_Z + 38, height: 30, thick: 1.2, color: "#e9dfcc",
+      openings: sideZ.map((z) => ({ x: z - midZ, w: swW, y: 7, h: swH })),
+      cx: W, cz: midZ, ry: -Math.PI / 2,
+    });
+    sideZ.forEach((z, i) => {
+      addStainedGlassToWall(THREE, scene, leftWall, {
+        motif: ["cross", "chalice", "dove"][i % 3], x: -(z - midZ), y: 7, gw: sgw, gh: sgh, gv: sgv, wallHex: "#e9dfcc",
+        tint: "#c8d8ff", target: null, withBeam: false,
+      });
+      addStainedGlassToWall(THREE, scene, rightWall, {
+        motif: ["dove", "cross", "chalice"][i % 3], x: z - midZ, y: 7, gw: sgw, gh: sgh, gv: sgv, wallHex: "#e9dfcc",
+        tint: "#ffd6c8", target: null, withBeam: false,
+      });
+    });
+    block(24, 0.3, 14, 0, 0, DOORS_Z + 5, mat("#7a5a3a"));
+    for (const sx of [-1, 1]) {
+      block(3.8, 3.2, 3.2, sx * 34, 0, DOORS_Z + 6, mat("#d9d0c0"));
+      block(4.4, 0.5, 3.8, sx * 34, 3.2, DOORS_Z + 6, mat("#eee7da"));
+    }
+  } else {
+    // Byzantine floor, deep sanctuary behind iconostasis (Holy Table + High Place chairs), 3-tier wall-to-wall iconostasis, Voxel Relief Mystical Supper, side icons, dome light
+    for (let x = -W; x < W; x += 5.5) {
+      for (let z = FRONT_Z - 26; z < DOORS_Z + 18; z += 5.5) {
+        const ix = Math.round(x / 5.5), iz = Math.round(z / 5.5);
+        const tw = Math.min(5.5, W - x), td = Math.min(5.5, DOORS_Z + 18 - z);
+        block(tw, 0.5, td, x + tw / 2, -0.5, z + td / 2, mat((ix + iz) & 1 ? "#8f6753" : "#b7a286"));
+      }
+    }
+    block(7.0, 0.12, DOORS_Z - FRONT_Z + 28, 0, 0, (DOORS_Z + 14 + FRONT_Z - 14) / 2, mat("#a8323a"));
+    if (two) for (const sx of [-1, 1]) {
+      const m = new THREE.MeshBasicMaterial({ color: sx < 0 ? TWO.blue.color : TWO.red.color, transparent: true, opacity: 0.3, depthWrite: false });
+      block(W - AISLE + 0.5, 0.05, DOORS_Z - FRONT_Z + 6, sx * (AISLE + (W - AISLE) / 2 - 0.25), 0.03, (DOORS_Z + FRONT_Z) / 2 + 3, m);
+    }
+    block(W * 2, 1.2, 22, 0, 0, FRONT_Z - 15.5, mat("#9c8a6c")); // sanctuary amvon
+    block(W * 2, 0.6, 2.2, 0, 0, FRONT_Z - 4.0, mat("#9c8a6c"));
+    block(W * 2, 56, 1, 0, 0, FRONT_Z - 26.5, mat("#c8b090"));
+    for (const sx of [-1, 1]) block(1, 56, DOORS_Z - FRONT_Z + 46, sx * W, 0, (DOORS_Z + 18 + FRONT_Z - 28) / 2, mat("#d8c4a0"));
+    block(24, 0.3, 14, 0, 0, DOORS_Z + 5, mat("#7a5a3a"));
+    const built = buildFullByzantineIconostasis(THREE, scene, { width: W * 2, z: FRONT_Z - 8, yBase: 1.2, height: 25.5 });
+    royal.push(...built.royal);
+    buildByzantineSanctuary(THREE, scene, { yBase: 1.2, altarZ: FRONT_Z - 15.5, synthrononZ: FRONT_Z - 23.2, chairSpread: 6.8, scale: 5.8 });
+    addVoxelMysticalSupper(THREE, scene, { width: W * 2 - 1, height: 36, yBottom: 16.5, z: FRONT_Z - 25.8 });
+    const naveIconZ = [-24, -11, 2, 15, 28];
+    addByzantineWallIcons(THREE, scene, {
+      wallX: W - 0.6, side: 1,
+      items: naveIconZ.map((z, i) => ({ z, yBottom: 8.5, w: 6.4, h: 9.2, k: i })),
+    });
+    addByzantineWallIcons(THREE, scene, {
+      wallX: -W + 0.6, side: -1,
+      items: naveIconZ.map((z, i) => ({ z, yBottom: 8.5, w: 6.4, h: 9.2, k: i + 3 })),
+    });
+    addByzantineDomeLight(THREE, scene, {
+      sources: [[-18, 56, -24], [0, 58, -22], [18, 56, -24]],
+      targets: [[-11, 1.5, -34], [0, 1.5, -28], [11, 1.5, -34]],
+      spotIntensity: 0.95, spotDist: 78, beamRTop: 2.8, beamRBot: 7.4, beamOp: 0.06,
+    });
+  }
 
   // ── pews: a seat and a low back (people's heads and shoulders show above it), one tap area each ──
   const pewHits = [], pewGlow = [];
@@ -194,7 +313,10 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
       if (censer) fr.userData.censer = new THREE.Vector3(censer[0], censer[1] + 0.6, censer[2]);
       const im = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial(), body.length);
       const o = new THREE.Object3D(), col = new THREE.Color();
-      body.forEach(([x, y, z, c], i) => { o.position.set(x, y, z); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, col.set(recolor(c, look, null))); });
+      body.forEach(([x, y, z, c], i) => {
+        const colHex = c.toLowerCase() === "#00ff00" ? (look.skin ?? "#cccc99") : recolor(c, look, null);
+        o.position.set(x, y, z); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, col.set(colHex));
+      });
       fr.add(im);
       for (const [x, y, z, c] of tips) {
         const t = new THREE.Mesh(box, new THREE.MeshBasicMaterial({ color: new THREE.Color(c).lerp(new THREE.Color("#ffc94a"), 0.75) })); t.position.set(x, y, z); fr.add(t);
@@ -261,23 +383,45 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
     return a;
   }
   const personPoses = (kind) => {
-    const kid = GIRLISH.has(kind) ? "child-girl" : "child";
-    const bearded = kind === "man" && (models["man-beard-walk"] || models["man-beard-kneel"] || models["man-beard-sit"] || models["man-beard-poses"]) && Math.random() < 0.5;
-    const k = bearded ? "man-beard" : kind, fb = bearded ? ["man"] : [];
+    const resolved = churchVariant(kind, { byzantine: BYZ });
+    const kid = GIRLISH.has(resolved) ? "child-girl" : "child";
+    const bearded = resolved === "man" && (models["man-beard-walk"] || models["man-beard-kneel"] || models["man-beard-sit"] || models["man-beard-poses"]) && Math.random() < 0.5;
+    const k = bearded ? "man-beard" : resolved;
+    const fb = bearded ? ["man"]
+      : /^woman-(veil|hat)$/.test(resolved) ? ["woman"]
+      : resolved === "grandmother-veil" ? ["grandmother", "woman"]
+      : resolved === "priest" ? ["man"]
+      : resolved === "east-priest" ? ["priest", "man"]
+      : [];
+    const walkList = resolved === "priest"
+      ? ["priest-walk-fast", "priest-walk", "priest-mass-walk", "man-walk", `${kid}-walk`]
+      : resolved === "east-priest"
+      ? ["east-priest-walk", "east-priest-phelonion-walk", "priest-walk-fast", "man-walk", `${kid}-walk`]
+      : [`${k}-walk`, ...fb.map((f) => `${f}-walk`), `${kid}-walk`];
     return {
-      walk: [`${k}-walk`, ...fb.map((f) => `${f}-walk`), `${kid}-walk`],
-      sit: sitCandidates(kind, bearded),
-      idle: [`${k}-idle`, `${k}-walk`, ...fb.map((f) => `${f}-idle`), ...fb.map((f) => `${f}-walk`), `${kid}-idle`, `${kid}-walk`],
+      walk: walkList,
+      sit: sitCandidates(resolved, bearded),
+      idle: [`${k}-idle`, ...walkList, ...fb.map((f) => `${f}-idle`), `${kid}-idle`, `${kid}-walk`],
     };
   };
   const person = (kind, color, older) => {
     const look = randomLook(Math.random, { older, clothes: true });
-    // a family wears its bright color; everyone else, quiet Sunday colors, so families stand out
-    const quiet = QUIET[Math.floor(Math.random() * QUIET.length)];
-    look.shirt = color ?? quiet; look.dress = color ?? quiet;
+    if (kind === "monk") {
+      const habit = Math.random() < 0.5 ? "#5a3b26" : "#24242b";
+      look.shirt = habit; look.dress = habit; look.belt = "#d8c7a0";
+    } else if (kind === "nun") {
+      const habit = Math.random() < 0.5 ? "#24242b" : "#5a3b26";
+      look.hair = "#1c1c22"; look.shirt = habit; look.dress = habit; look.belt = "#d8c7a0";
+    } else if (kind === "priest") {
+      look.shirt = "#151518"; look.dress = "#151518"; look.belt = "#151518";
+    } else {
+      // a family wears its bright color; everyone else, quiet Sunday colors, so families stand out
+      const quiet = QUIET[Math.floor(Math.random() * QUIET.length)];
+      look.shirt = color ?? quiet; look.dress = color ?? quiet;
+    }
     const a = actor(personPoses(kind), look, SIZE[kind] ?? 1, color ?? "#7d8a96");
-    // a family's color on their backs, so you can see who's together from behind (until his sitting poses show it)
-    if (color) block(2.6, 1.8, 0.4, 0, 2.4, -1.6, mat(color), a.g);
+    // a family's color on their backs, so you can see who's together from behind (except clergy/monastics)
+    if (color && kind !== "monk" && kind !== "nun" && kind !== "priest") block(2.6, 1.8, 0.4, 0, 2.4, -1.6, mat(color), a.g);
     return a;
   };
 
@@ -311,7 +455,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   if (night) { priest.g.visible = true; priest.place(0, FRONT_Z - 9, "kneel", Math.PI); priest.g.rotation.y = Math.PI; }
 
   // ── camera: the whole nave fits between the top bar and the speech bubble ──
-  const KEEP = [[-W, 0, backZ + 4], [W, 0, backZ + 4], [-W, 0, FRONT_Z - 2], [W, 0, FRONT_Z - 2], [0, 13, FRONT_Z - 16], [-13, 0, DOORS_Z + 9], [13, 0, DOORS_Z + 9]];
+  const KEEP = [[-W, 0, backZ + 4], [W, 0, backZ + 4], [-W, 0, FRONT_Z - 2], [W, 0, FRONT_Z - 2], [0, BYZ ? 26 : 13, BYZ ? FRONT_Z - 24 : FRONT_Z - 16], [-13, 0, DOORS_Z + 9], [13, 0, DOORS_Z + 9]];
   let pad = { top: 60, bottom: 80 };
   function resize(newPad) {
     if (newPad) pad = newPad;
@@ -474,7 +618,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
       if (sp.life >= 2.6) { scene.remove(sp.s); sp.s.material.dispose(); smoke.splice(smoke.indexOf(sp), 1); }
     }
     pewGlow.forEach((m) => { m.material.opacity = m.userData.on ? 0.35 + 0.2 * Math.sin(time * 5) : 0; });
-    for (const d of royal) { d.open += ((doorsOpen ? 1 : 0) - d.open) * Math.min(1, dt * 2.5); d.pivot.rotation.y = d.side * d.open * 1.6; }
+    for (const d of royal) { d.open += ((doorsOpen ? 1 : 0) - d.open) * Math.min(1, dt * 2.5); d.pivot.rotation.y = -d.side * d.open * 1.5; }
     R.render(scene, cam);
   }
   /** Which pew is under a point on the screen, or null. */

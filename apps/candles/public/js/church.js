@@ -13,6 +13,12 @@ import { blockedNeedy } from "./game.js";
 import { randomLook, recolor, isPriest } from "./looks.js";
 import { stepAgents } from "./steer.js";
 import { createWalker, tagWalk, showWalk } from "./kit/walk.js";
+import {
+  altarVox, tabernacleVox, amboVox, chairVox, credenceVox,
+  buildSegmentedWall, addStainedGlassToWall, buildCrucifix,
+  buildFullByzantineIconostasis, buildByzantineSanctuary,
+  addByzantineWallIcons, addVoxelMysticalSupper, addByzantineDomeLight,
+} from "./church-kit.js";
 
 const T = () => window.THREE;
 const ART = /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
@@ -134,72 +140,128 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
     return new THREE.SpriteMaterial({ map: haloTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true });
   }
 
-  // ── light ──
+  // ── light (warmer candlelit ambient so flames and yellow/orange tap rings pop cleanly) ──
   // (at Pascha the church starts dark and brightens as the candles are lit)
-  const hemi = new THREE.HemisphereLight("#8c86c8", "#2a1d18", chapel ? 0.3 : 0.55); scene.add(hemi);
-  const sun = new THREE.DirectionalLight("#ffd9a8", chapel ? 0.1 : 0.35); sun.position.set(-20, 30, 10); scene.add(sun);
+  const hemi = new THREE.HemisphereLight(BYZ ? "#ffdfa8" : "#ffebc8", BYZ ? "#3a2416" : "#403228", chapel ? 0.25 : 0.38); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(BYZ ? "#ffd6a0" : "#ffdfba", chapel ? 0.08 : 0.22); sun.position.set(-20, 30, 14); scene.add(sun);
   // the sanctuary lamp: over the altar in a Roman church; in a Byzantine church, the lampada before the icon of Christ
   const L = SP.lamp;
-  const rackLights = RACKSET.map((r) => { const l = new THREE.PointLight("#ffb347", 0.6, 30, 1.6); l.position.set(r.x + 3 * Math.sin(r.rot ?? 0), 7, r.z + 3 * Math.cos(r.rot ?? 0)); scene.add(l); return l; });
-  const lampLight = new THREE.PointLight("#ff3b30", 0.8, 18, 1.8); lampLight.position.set(L.x, L.y, L.z); scene.add(lampLight);
+  const rackLights = RACKSET.map((r) => { const l = new THREE.PointLight("#ffb347", 0.72, 30, 1.5); l.position.set(r.x + 3 * Math.sin(r.rot ?? 0), 7, r.z + 3 * Math.cos(r.rot ?? 0)); scene.add(l); return l; });
+  const lampLight = new THREE.PointLight("#ff3b30", 0.85, 18, 1.8); lampLight.position.set(L.x, L.y, L.z); scene.add(lampLight);
 
-  // ── the room (stand-in) ──
-  for (let x = -24; x < 24; x += 4) for (let z = -16; z < 16; z += 4) block(4, 0.5, 4, x + 2, -0.5, z + 2, mat(((x + z) / 4) % 2 ? "#cfc4b0" : "#b7aa94"));
-  block(48, 24, 1, 0, 0, -16.5, mat("#d9cfbd"));                 // back wall
-  block(1, 24, 32, -24.5, 0, 0, mat("#d3c8b5")); block(1, 24, 32, 24.5, 0, 0, mat("#d3c8b5"));
-  const windowGlass = chapel ? ["#1c2a55", "#3a1f3f", "#4a4220", "#203a2c"] : ["#3f7fd1", "#d13f4f", "#e8c24a", "#4fa36b"]; // night: dark glass
-  for (const wx of [-17, -6, 6, 17]) for (let i = 0; i < 6; i++) block(1.2, 1.6, 0.3, wx - 1.8 + (i % 3) * 1.8, 11 + Math.floor(i / 3) * 2, -15.9, glow(windowGlass[(i + wx) & 3]));
-  block(22, 1, 9, 0, 0, -12, mat(BYZ ? "#9c8a6c" : "#a99a82"));   // sanctuary step
-  const altar = block(11, 5, 4, 0, 1, -12.5, mat("#efe7d6"));     // altar (stand-in)
-  const frontal = block(8, 3, 0.3, 0, 2, -10.4, mat(hex));  // its front cloth: the season's color
-  if (!chapel) {
-    block(3, 3, 2, 0, 6, -13.2, mat("#d6a93a"));                   // tabernacle (stand-in)
-    block(3.2, 2.2, 0.3, 0, 6.3, -12.15, mat(hex));                // its veil
-    block(0.4, 5, 0.4, 0, 9, -13.2, mat("#d6a93a")); block(2, 0.4, 0.4, 0, 12.3, -13.2, mat("#d6a93a")); // cross (stand-in)
-  } else {
-    // the monstrance (stand-in) on the altar: a gold stand and sunburst, the Host in the middle, glowing softly
-    const gold = mat("#e0b33e"), M = new THREE.Group(); M.position.set(0, 6, -12.3); scene.add(M);
-    block(2.6, 0.5, 1.6, 0, 0, 0, gold, M); block(0.5, 2.6, 0.5, 0, 0.5, 0, gold, M); block(1, 0.6, 1, 0, 1.8, 0, gold, M);
-    for (let i = 0; i < 16; i++) {
-      const ray = new THREE.Mesh(box, gold), a = (i / 16) * Math.PI * 2, len = i % 2 ? 1.3 : 2;
-      ray.scale.set(0.28, len, 0.25); ray.position.set(Math.sin(a) * (1.25 + len / 2), 4.7 + Math.cos(a) * (1.25 + len / 2), 0); ray.rotation.z = -a; M.add(ray);
-    }
-    const lunette = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.2, 8, 24), gold); lunette.position.set(0, 4.7, 0.05); M.add(lunette);
-    const host = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.12, 24), glow("#fffaf0")); host.rotation.x = Math.PI / 2; host.position.set(0, 4.7, 0.1); M.add(host);
-    const shine = new THREE.Sprite(haloMat()); shine.scale.set(9, 9, 1); shine.position.set(0, 4.7, 0.4); shine.material.opacity = 0.7; M.add(shine);
-    const l = new THREE.PointLight("#ffe6a8", 0.9, 26, 1.6); l.position.set(0, 4.7, 2.5); M.add(l);
-  }
-
-  // the iconostasis (Byzantine, stand-in): the icon screen across the sanctuary, with the royal doors in the middle
-  // (they open when the Liturgy begins) and a deacon door on each side
+  // ── the church interior (Roman: latin.js pieces & stained glass; Byzantine: 3-tier iconostasis, sanctuary & Voxel Relief Mystical Supper) ──
   const royal = [];
-  if (BYZ) {
-    const Z = -9.2, gold = mat("#c99a3c"), wood = mat("#6b4428");
-    block(22, 1, 0.8, 0, 1, Z, gold); block(22, 1.2, 0.8, 0, 12, Z, gold);           // sill and top beam
-    block(22, 1.8, 0.6, 0, 13.2, Z - 0.1, mat("#8a2c2c"));                               // the row of feasts (red band)
-    for (const x of [-10.6, -5.3, -2.3, 2.3, 5.3, 10.6]) block(0.8, 11, 0.9, x, 2, Z, gold); // posts
-    // icons: Christ (right of the royal doors), the Theotokos (left), Saint John the Baptist, the church's saint; deacon doors
-    const icon = (x, robe, mantle) => {
-      block(3.6, 6, 0.4, x, 4, Z + 0.3, mat("#d9b45a"));                 // gold ground
-      block(2.2, 3.6, 0.3, x, 4.4, Z + 0.55, mat(robe));                 // the figure
-      block(1.4, 1.6, 0.3, x, 6.2, Z + 0.6, mat(mantle));
-      block(1.0, 1.0, 0.3, x, 7.8, Z + 0.62, mat("#e9c4a0"));            // face
-      block(1.8, 1.8, 0.2, x, 7.4, Z + 0.5, mat("#f2d27a"));             // halo
-    };
-    icon(-3.8, "#2e4f9a", "#8a1f2f"); icon(3.8, "#8a2c2c", "#2e4f9a"); icon(-8.6, "#5e7a3a", "#7a5a2a"); icon(8.6, "#7a5a2a", "#5e7a3a");
-    for (const x of [-8.6, 8.6]) { const d = block(3.4, 7, 0.3, x, 2, Z + 0.25, wood); d.position.z = Z + 0.2; }
-    for (const x of [-8.6, 8.6]) { block(1.6, 3, 0.3, x, 4.4, Z + 0.45, mat("#e8e2d0")); block(1.2, 1.2, 0.3, x, 7.6, Z + 0.5, mat("#f2d27a")); } // angels on the deacon doors
-    // the royal doors: two gold halves on hinges
-    for (const side of [-1, 1]) {
-      const pivot = new THREE.Group(); pivot.position.set(side * 2.3, 1, Z + 0.1); scene.add(pivot);
-      block(2.3, 7, 0.3, -side * 1.15, 1, 0, gold, pivot);
-      block(1.5, 2.2, 0.3, -side * 1.15, 4.6, 0.1, mat("#2e4f9a"), pivot);   // the Annunciation, half on each door
-      royal.push({ pivot, side });
+  if (!BYZ) {
+    for (let x = -24; x < 24; x += 3.2) {
+      for (let z = -16; z < 16; z += 3.2) {
+        const ix = Math.round(x / 3.2), iz = Math.round(z / 3.2);
+        block(3.2, 0.5, 3.2, x + 1.6, -0.5, z + 1.6, mat((ix + iz) & 1 ? "#bfb39e" : "#a99c87"));
+      }
     }
+    const sideWinZ = -4, swGw = 12, swGh = 24, swGv = 0.36, swW = swGw * swGv, swH = swGh * swGv;
+    const swTint = chapel ? ["#1c2a55", "#3a1f3f"] : ["#c8d8ff", "#ffd2d8"];
+    for (const sx of [-1, 1]) {
+      const sw = buildSegmentedWall(THREE, scene, {
+        len: 32, height: 24, thick: 1.0, color: "#e9dfcc",
+        openings: [{ x: sx < 0 ? -sideWinZ : sideWinZ, w: swW, y: 6.2, h: swH }],
+        cx: sx * 24.5, cz: 0, ry: sx < 0 ? Math.PI / 2 : -Math.PI / 2,
+      });
+      addStainedGlassToWall(THREE, scene, sw, {
+        motif: sx < 0 ? "chalice" : "cross", x: sx < 0 ? -sideWinZ : sideWinZ, y: 6.2,
+        gw: swGw, gh: swGh, gv: swGv, wallHex: "#e9dfcc",
+        tint: sx < 0 ? swTint[0] : swTint[1], target: null, withBeam: false,
+      });
+    }
+    const GW = 24, GH = 32, GV = 0.36, ww = GW * GV, bh = GH * GV, bs = 5.0, wx = [-10.5, 10.5];
+    const back = buildSegmentedWall(THREE, scene, {
+      len: 49, height: 24, thick: 1.0, color: "#e9dfcc",
+      openings: wx.map((x) => ({ x, w: ww, y: bs, h: bh })), cx: 0, cz: -16.0, ry: 0,
+    });
+    addStainedGlassToWall(THREE, scene, back, {
+      motif: "chalice", x: wx[0], y: bs, gw: GW, gh: GH, gv: GV, wallHex: "#e9dfcc",
+      tint: chapel ? "#203060" : "#c8d8ff", target: [-4.5, 2.0, -9.0], withBeam: !chapel, spotIntensity: 0.6, spotDist: 28,
+    });
+    addStainedGlassToWall(THREE, scene, back, {
+      motif: "dove", x: wx[1], y: bs, gw: GW, gh: GH, gv: GV, wallHex: "#e9dfcc",
+      tint: chapel ? "#382442" : "#ffd6c8", target: [4.5, 2.0, -9.0], withBeam: !chapel, spotIntensity: 0.6, spotDist: 28,
+    });
+    // Sanctuary platform + stepped risers + red altar carpet (matches groundY: x in -11..11, z < -7.5)
+    block(22, 1.0, 9.0, 0, 0, -12.0, mat("#c8b898"));
+    block(22, 0.6, 0.9, 0, 0, -7.05, mat("#bfae8c"));
+    block(22, 0.3, 0.9, 0, 0, -6.15, mat("#b5a482"));
+    block(18, 0.08, 6.2, 0, 1.0, -12.0, mat("#8a2a32"));
+    const V = 0.05 * 6.2;
+    const addLat = (vox, x, y, z, ry = 0, scale = 1) => {
+      const m = vox.mesh(THREE, V * scale, { mat: { emissive: new THREE.Color("#141008") } });
+      const g = new THREE.Group(); g.add(m); g.position.set(x, y, z); g.rotation.y = ry; scene.add(g); return g;
+    };
+    addLat(altarVox(), 0, 1.0, -12.0);
+    if (!chapel) {
+      for (const x of [-3.4, 3.4]) {
+        block(0.32, 1.3, 0.32, x, 5.0, -13.2, mat("#fbf6ea"));
+        block(0.65, 0.25, 0.65, x, 4.9, -13.2, mat("#d4a436"));
+        block(0.22, 0.45, 0.22, x, 6.3, -13.2, glow("#ffb347"));
+      }
+      addLat(tabernacleVox(hex), 0, 1.0, -15.3, 0, 1.25);
+      buildCrucifix(THREE, scene, { x: 0, y: 13.6, z: -15.85, scale: 4.5 });
+      addLat(chairVox(true), -7.0, 1.0, -14.8, 0.32, 0.82);
+      addLat(chairVox(false), -4.2, 1.0, -15.0, 0.22, 0.82);
+      addLat(amboVox(hex), 10.2, 1.0, -10.4, -0.15, 0.92);
+      addLat(credenceVox(), 7.4, 1.0, -14.2, -0.3, 0.56);
+    } else {
+      // Adoration at night: the monstrance on the marble altar
+      const gold = mat("#e0b33e"), M = new THREE.Group(); M.position.set(0, 5.1, -12.0); scene.add(M);
+      block(2.6, 0.5, 1.6, 0, 0, 0, gold, M); block(0.5, 2.6, 0.5, 0, 0.5, 0, gold, M); block(1, 0.6, 1, 0, 1.8, 0, gold, M);
+      for (let i = 0; i < 16; i++) {
+        const ray = new THREE.Mesh(box, gold), a = (i / 16) * Math.PI * 2, len = i % 2 ? 1.3 : 2;
+        ray.scale.set(0.28, len, 0.25); ray.position.set(Math.sin(a) * (1.25 + len / 2), 4.7 + Math.cos(a) * (1.25 + len / 2), 0); ray.rotation.z = -a; M.add(ray);
+      }
+      const lunette = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.2, 8, 24), gold); lunette.position.set(0, 4.7, 0.05); M.add(lunette);
+      const host = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.12, 24), glow("#fffaf0")); host.rotation.x = Math.PI / 2; host.position.set(0, 4.7, 0.1); M.add(host);
+      const shine = new THREE.Sprite(haloMat()); shine.scale.set(9, 9, 1); shine.position.set(0, 4.7, 0.4); shine.material.opacity = 0.7; M.add(shine);
+      const l = new THREE.PointLight("#ffe6a8", 0.9, 26, 1.6); l.position.set(0, 4.7, 2.5); M.add(l);
+    }
+  } else {
+    // Byzantine floor, full-depth sanctuary behind the iconostasis, 3-tier wall-to-wall iconostasis, Voxel Relief Mystical Supper, side icons, and dome light
+    for (let x = -24; x < 24; x += 3.2) {
+      for (let z = -22.4; z < 16; z += 3.2) {
+        const ix = Math.round(x / 3.2), iz = Math.round(z / 3.2);
+        block(3.2, 0.5, 3.2, x + 1.6, -0.5, z + 1.6, mat((ix + iz) & 1 ? "#8c624e" : "#b49d80"));
+      }
+    }
+    block(48, 36, 1, 0, 0, -21.0, mat("#c2a886"));
+    block(1, 36, 37, -24.5, 0, -2.5, mat("#cdb894"));
+    block(1, 36, 37, 24.5, 0, -2.5, mat("#cdb894"));
+    block(48, 1.0, 14.0, 0, 0, -14.5, mat("#9c8a6c"));
+    const built = buildFullByzantineIconostasis(THREE, scene, { width: 48, z: -11.4, yBase: 1.0, height: 15.6 });
+    royal.push(...built.royal);
+    buildByzantineSanctuary(THREE, scene, { yBase: 1.0, altarZ: -15.2, synthrononZ: -19.0, chairSpread: 3.6, scale: 3.6 });
+    addVoxelMysticalSupper(THREE, scene, { width: 47.4, height: 22.0, yBottom: 11.0, z: -20.4 });
+    addByzantineWallIcons(THREE, scene, {
+      wallX: 23.9, side: 1,
+      items: [
+        { z: -7.5, yBottom: 6.2, w: 4.0, h: 5.8, k: 0 },
+        { z: -0.5, yBottom: 6.2, w: 4.0, h: 5.8, k: 2 },
+        { z: 6.5, yBottom: 6.2, w: 4.0, h: 5.8, k: 5 },
+      ],
+    });
+    addByzantineWallIcons(THREE, scene, {
+      wallX: -23.9, side: -1,
+      items: [
+        { z: -7.5, yBottom: 6.2, w: 4.0, h: 5.8, k: 1 },
+        { z: -0.5, yBottom: 6.2, w: 4.0, h: 5.8, k: 4 },
+        { z: 6.5, yBottom: 11.4, w: 4.0, h: 5.6, k: 6 },
+      ],
+    });
+    addByzantineDomeLight(THREE, scene, {
+      sources: [[-11, 33, -7], [0, 35, -5], [11, 33, -7]],
+      targets: [[-5.5, 1.0, -9.5], [0, 1.0, -6.5], [5.5, 1.0, -9.5]],
+      spotIntensity: 0.9, spotDist: 45, beamRTop: 1.5, beamRBot: 4.2, beamOp: 0.06,
+    });
   }
 
   // the sanctuary lamp (stand-in): red glass on a chain; its flame dims with the oil
-  block(0.2, 24 - L.y - 2, 0.2, L.x, L.y + 2, L.z, mat("#8a7a52"));
+  block(0.2, (BYZ ? 34 : 24) - L.y - 2, 0.2, L.x, L.y + 2, L.z, mat("#8a7a52"));
   if (BYZ) block(1, 0.3, 1, L.x, L.y - 0.3, L.z, mat("#c99a3c"));
   const lampGlass = block(1.6, 2.2, 1.6, L.x, L.y, L.z, new THREE.MeshLambertMaterial({ color: "#c8262f", transparent: true, opacity: 0.75, emissive: "#5a0a0a" }));
   const lampFlame = block(0.5, 0.8, 0.5, L.x, L.y + 0.7, L.z, glow("#ffcc66"));
@@ -444,7 +506,7 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
   // The camera comes as close as it can while the racks, the altar and the lamp all fit between the clock at the top
   // and the speech bubble at the bottom (pad: pixels kept clear), whatever the screen's shape.
   // the racks' corners and the people's kneeling space in front of each, wherever the racks stand; the altar, the lamp
-  const KEEP = [[0, 13, -13], [L.x, L.y + 2, L.z], [0, 14, -16]];
+  const KEEP = [[0, 13, -13], [L.x, L.y + 2, L.z], [0, BYZ ? 19.5 : 14, BYZ ? -18 : -16]];
   for (const rg of rackGroups) for (const [x, y, z] of [[-7.5, 0, 1.5], [7.5, 0, 1.5], [-7.5, 6, -1.5], [7.5, 6, -1.5], [-5, 0, 8], [5, 0, 8]]) {
     const v = rg.localToWorld(new THREE.Vector3(x, y, z)); KEEP.push([v.x, v.y, v.z]);
   }
@@ -497,7 +559,7 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
       bigRing.visible = want; bigRing.material.opacity = want ? (lowT ? 0.22 : 0.3 + 0.25 * Math.abs(Math.sin(time * 6))) : 0;
       const bf = 0.85 + 0.15 * Math.sin(time * 8); bigFlame.scale.set(0.5 * bf, 1.1 * bf, 0.5 * bf);
     }
-    for (const d of royal) { d.open = d.open ?? 0; d.open += ((doorsOpen ? 1 : 0) - d.open) * Math.min(1, dt * 2.5); d.pivot.rotation.y = d.side * d.open * 1.6; }
+    for (const d of royal) { d.open = d.open ?? 0; d.open += ((doorsOpen ? 1 : 0) - d.open) * Math.min(1, dt * 2.5); d.pivot.rotation.y = -d.side * d.open * 1.5; }
     lampFlame.visible = !g.lampOut;
     const lf = g.lampOut ? 0 : 0.4 + 0.6 * g.lamp;
     lampFlame.scale.set(0.5 * lf, 0.8 * lf, 0.5 * lf);

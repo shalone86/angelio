@@ -38,6 +38,7 @@ import { moveApi } from "./move.js";
 import { syncApi, cleanupSync } from "./sync.js";
 import { studioApi, backupToGitHub, READING_LIVE, FLUENCY_LIVE, ART_LIVE, CANDLES_LAYOUT, DIORAMA_SCENES, voxKey } from "./studio.js";
 import { artSlug } from "../public/js/art-content.js";
+import { PUBLISHED_VARIATIONS, PUBLISHED_VERSION } from "../public/js/published-variations.js";
 import { voiceSet, publicClips, isPrivate, putClip, deleteClip, voiceLinkApi, voicesAdminApi } from "./voices.js";
 
 export default {
@@ -179,8 +180,19 @@ async function api(request, url, env) {
   // Her drawings (the Studio's Drawings page): everyone may read them (Claude and the games load them here).
   if (route === "GET /api/art") {
     const obj = env.WATCH_MEDIA ? await env.WATCH_MEDIA.get(ART_LIVE) : null;
-    if (!obj) return json({ drawings: {}, favorites: [], done: {} });
-    return new Response(obj.body, { headers: { "content-type": "application/json", "cache-control": "public, max-age=20", "access-control-allow-origin": "*", etag: obj.httpEtag } });
+    let doc = { drawings: {}, favorites: [], done: {}, voxels: {} };
+    if (obj) {
+      try {
+        doc = typeof obj.json === "function" ? await obj.json() : JSON.parse(await obj.text());
+      } catch {}
+    }
+    doc.voxels = { ...(doc.voxels || {}) };
+    for (const slug of Object.keys(PUBLISHED_VARIATIONS)) {
+      if (!doc.voxels[slug]) doc.voxels[slug] = { saved: PUBLISHED_VERSION, fps: 4, variation: true };
+    }
+    const headers = { "content-type": "application/json", "cache-control": "public, max-age=20", "access-control-allow-origin": "*" };
+    if (obj?.httpEtag) headers.etag = obj.httpEtag;
+    return new Response(JSON.stringify(doc), { headers });
   }
   // Candle Rack's placements (moved on the Studio's Candle Rack page); {} means the game's own
   if (route === "GET /api/candles/layout") {
@@ -195,8 +207,17 @@ async function api(request, url, env) {
   if (route === "GET /api/art/vox") {
     const slug = artSlug(url.searchParams.get("slug"));
     const obj = slug && env.WATCH_MEDIA ? await env.WATCH_MEDIA.get(voxKey(slug)) : null;
-    if (!obj) return json({ error: "no such model" }, 404);
-    return new Response(obj.body, { headers: { "content-type": "application/octet-stream", "cache-control": "public, max-age=20", "access-control-allow-origin": "*", etag: obj.httpEtag } });
+    if (obj) {
+      return new Response(obj.body, { headers: { "content-type": "application/octet-stream", "cache-control": "public, max-age=20", "access-control-allow-origin": "*", etag: obj.httpEtag } });
+    }
+    const varName = slug && PUBLISHED_VARIATIONS[slug];
+    if (varName && env.ASSETS) {
+      const asset = await env.ASSETS.fetch(new Request(new URL(`/studio/variations/${varName}.vox`, url.origin)));
+      if (asset.ok) {
+        return new Response(asset.body, { headers: { "content-type": "application/octet-stream", "cache-control": "public, max-age=20", "access-control-allow-origin": "*" } });
+      }
+    }
+    return json({ error: "no such model" }, 404);
   }
   // Lead sheets (made at /admin/leadsheet.html): one per song, by the song's Watch & Sing id.
   if (route === "GET /api/leadsheets") {

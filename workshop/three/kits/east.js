@@ -57,15 +57,150 @@
     return envTex;
   };
 
-  SETS["byzantine-church"] = function (THREE, scene) {
+  const chairVox = (bishop) => {
+    const v = new Vox(), back = bishop ? 26 : 18, w = bishop ? 6 : 5;
+    const WOOD = "#7a4e2c", WOOD2 = "#5e3a1e", GOLD = "#d8a840";
+    v.box(-w, 0, -w, w - 1, 0, w - 1, WOOD2);
+    for (const x of [-w + 1, w - 2]) for (const z of [-w + 1, w - 2]) v.box(x, 1, z, x, 8, z, WOOD);
+    v.box(-w + 1, 9, -w + 1, w - 2, 9, w - 2, WOOD);
+    v.box(-w + 2, 10, -w + 2, w - 3, 10, w - 2, "#a3222c");
+    v.box(-w + 1, 10, -w + 1, w - 2, back, -w + 1, WOOD);
+    v.box(-w + 2, 12, -w + 2, w - 3, back - 2, -w + 2, "#a3222c");
+    for (const x of [-w + 1, w - 2]) v.box(x, 10, -w + 1, x, 14, w - 2, WOOD);
+    if (bishop) {
+      for (let y = back + 1; y <= back + 3; y++) { const r = back + 3 - y; v.box(-r - 1, y, -w + 1, r, y, -w + 1, GOLD); }
+      v.box(-1, 16, -w + 2, 0, 22, -w + 2, GOLD);
+      v.box(-3, 19, -w + 2, 2, 20, -w + 2, GOLD);
+    }
+    return v;
+  };
+
+  const MYSTICAL_SUPPER = {
+    w: 80, h: 45,
+    pal: ["#c69347", "#b67c3e", "#b88848", "#d29e4c", "#daa857", "#e8b65f", "#c19a5f", "#c2a57d", "#e9c584", "#f1daac", "#ac6831", "#9b6a38", "#a87b47", "#723f18", "#742d14", "#84552a", "#a9885e", "#b8905b", "#896034", "#78532d", "#4a150a", "#701d0f", "#452d1f", "#997448", "#9a7e58", "#8f693e", "#8d441d", "#9a5425", "#d0b58c", "#4e3e2c", "#882f19", "#5c5240"],
+    gold: [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    grid: "kkqddqarq1akkkellleqlkleluueuqqqaqdrrqdqqeqrrdrrdqqulqeleeleqlkllflllr1qqrukddkekkqdrqdda1dkkklllllikklllueluellruuqqqqrruqqqqquleeleuelllllpkkleekklu1reuquqqkldeedaelq12elkkllkkjsnkleluelluelrlluullquleueluqluuffuelulkjspkkllkkeecaulereeddeq1qeklr1aeekljoono97jdlkulllullqlluleerqeuuuluuluuuluukldigsnngnjkkuubaqlkedrelaaqeleda0qedpgg777o9g77nllkkeullulluueeqqduulleuluulllldg77g9pg77ggpquq1rulleqafaeeuraa07dqqggggggosggh7ggpdjelkulluulluuluuelllklefjng7s77gsnoh6gggbre71rqullerderaa136ieaigg76gggsog67gs7777gjiedffekelluqqediig7s77s777gosoogggggnaui72aaruleddr166bddqdogg7ss99997h6g77777s7s7ss77g7gg7ss77s7sss77s777s9999s77ggofqlebbaareedq02aqllddo7s9s7s99hs99s77h77777s7ssssss7ssss77s7ss76777s99sh999ssss7odqelqueruddrc2jmmddqc2g9s1a79b7999999ss7777ssss7s77ss7777777ss9999996b992a1999sbabcruulleddrmtvtvf0fi79sc29sr199hrrs9999999ssss7ss7ssss99999999crg992r99ss9sg7ntmtbc1rulqdabtvooojeedjgga1sscg9surqr97c999sss9999999999s999669arrqs9hr27sssgradttmueiaqlqfdmvgvppirfdkdbogsss6acn11696r996a1199s1as9600q999119cb11sss6a1sotmdrfvvtruuhalqfmepgtqdq2fdjjcemtvog1089ss9hassssssss901ss72179ssc174698267gnbattttaafvvmjrc1ljfmjajmbqqrrdndjemmmmmtvpoacss96a1ss7a3sggs0a7ssaa79sh12goia1rerrtvvjrqqfvtvaralfimvovvfqaefbfjeemvvvtmmtvuuejpnng7776h61a6hh7g7gpngarqemmmtb3qarqtvb1qabivvcb1libtooooduartjpedamvvvpfttdrlllldqrrdlmmv1ammmmmedrraaulkijmtt1qiaatvdvv1rqoopb1enbivghqdu1pvtpemitvvmtcjvrblurrdrcakklkmtdmkktmffprr1ulejpbttiatt1jvvvtbaqvaaaef2pcnj1onqropjjdmmmvntmvtjarluqeaaqqlqqlmvmjrvvmu2jur3uluffrfttavvbajvovirqddauighcc21fgn2rfoimfvvmvnvvttqrceuaelfrqedqbjtv01tmtqiiaraum1fbddvti7oi0fthqdf2fdd3cggn201jbb03bogbtvijdoonmj1ivjlrqlerfjuudakmgtmmtrjv1h1ltrurgntvto2qaqaikd33bbe26ggg201nhn23bbi4ntjadvhrmr1ooqlrarddbplaqfekvtmm02r0aaqvvqruibitmiciqb3jbb40bbkc4gg2220poo3111i04bff12iefabhadrqi2dfcpkaruukttmt111irueonquqijijc3nn242e1a13ded46hh26h200400gbp42abj33dbb4aaon0ibfk13imraqrkmtmtb2di0jbader3cpi331iaa53mjdc40133h6hhngcb2nc00234bifd41l2i05cnb363dab5pdtea2rmmm4dkk02d4bdb44baj04cpcr330fb42n2ncgo6hto2fni2ij2623pj044jdf44ina251k2i0cdftj1fmti64b05nf4dca24nnt044cn02b452n2pbfcothhtohinihjki6nc446o640463cpo034dkd5ndb5jkkm4bbh56ppf5ddd15hi24c6533nphikjhibf2ot6hng2ini6iki6bnppohg676h64345c25654pj24dark40bgciinf35b25h555hhghoncn6ikj6inj2hn027s2ioi6iki6bnnncgggohgcc22nnpnhcnpj31dccd10nghpioib254ccgogggggnngb6ikj7pnjh762cccijgihikj7pnnpncnoggggggccbniipcpj30kh1k23cg2pfoiboogggggggoonpnni6fkj6pnjngccpnociop6jkj7innn033666444454pcpppppd25ikkf50ggcnjobb3444440h6h66nnni6jkj6pnjoonnhhhfjnphpkp7innn333454455554iniiiipdb551a55cggnpdnfp455543330033nnni7iki6pnjp66h430djnjchnhhinbi00341nccc056pfifffidjb6443cpgoibjifn0501bbb10300ibni6gphginjd530440djpfb066hidfb132iinnpfi24ippfbddjfjinnccngpfnfbii31pjppiji132bfjih666cfnjd455540djdinccccfdjg01jjpggonifbfg6h6jdjdjffbbbpocn6g6gfrfinooopdj10gjdiccggnidjd458540djjhgbncpddi6beioongnnnpfdghhhjmddffbbaabpnnhhhndjpoocnbnnjdb6idjnc2cggjjj355432dddocjjffdejgjic23333436njponhimedqfbbbbbbfpcnopdph0344330gpjojmdfbbbngjdd054433dmdnpkdqqdejci03303335554cpnb2nmdddfibbbbbdb1ppjc45554400430pcjkdqrafpnjdf434300ikdpgkedddkph34301003555543452hjemdddfffbfjc256455533443030332pkedqrdcndeb4343001ekj6jkdekdg244003335555555554ccmeddddjffdnc388855555554440032gdkddejhjle344530201kli6jddjgh044344455855855458hccmkmdddddnc24585555555555533302ojedjhple14343300001defcggh203433455555588854588h2gijdddicc2555885455555554433302hgggiej23003330001101ab10330443345555588885558886222ccccc4888555555555555444330002cbb133000303112111112334303445555555888888888998866664888858888847765855553300330300000000301111211112033034455554675858585888899998888888558884777645555543303000000000033",
+  };
+  const voxelMural = (THREE, scene, width, height, yBottom, z) => {
+    const { w, h, pal, gold, grid } = MYSTICAL_SUPPER;
+    const vx = width / w, vy = height / h, vz = vx * 0.9, env = candleEnv(THREE);
+    const box = boxer(THREE, scene);
+    box(width + 0.16, height + 0.16, 0.05, "#5a341c", 0, yBottom + height / 2, z - 0.02, { cast: false });
+    box(width + 0.08, height + 0.08, 0.06, "#b88a2e", 0, yBottom + height / 2, z, { cast: false, emissive: new THREE.Color("#2a1c06") });
+    const gCells = [], pCells = [];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const idx = parseInt(grid[y * w + x], 36), isG = gold[idx];
+      const depth = y <= 13 ? 3 : (y <= 31 && !(y > 25 && isG)) ? 2 : (y > 26 && isG) ? 0 : 1;
+      (isG ? gCells : pCells).push([x, y, depth, pal[idx]]);
+    }
+    const geo = new THREE.BoxGeometry(vx * 0.98, vy * 0.98, vz);
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), p = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), col = new THREE.Color();
+    const emit = (list, material, tiltAmt = 0) => {
+      if (!list.length) return;
+      const im = new THREE.InstancedMesh(geo, material, list.length);
+      list.forEach(([cx, cy, depth, hex], i) => {
+        p.set((cx - (w - 1) / 2) * vx, yBottom + (cy + 0.5) * vy, z + 0.04 + depth * vz * 0.45);
+        e.set(tiltAmt ? (hash(cx, cy, 1) - 0.5) * tiltAmt : 0, tiltAmt ? (hash(cx, cy, 2) - 0.5) * tiltAmt : 0, 0);
+        q.setFromEuler(e); im.setMatrixAt(i, m4.compose(p, q, one)); im.setColorAt(i, col.set(hex));
+      });
+      im.instanceMatrix.needsUpdate = true;
+      if (im.instanceColor) im.instanceColor.needsUpdate = true;
+      im.castShadow = false; im.receiveShadow = true; scene.add(im);
+    };
+    emit(gCells, new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.92, roughness: 0.22, envMap: env, envMapIntensity: 1.2, emissive: new THREE.Color("#2b1e08") }), 0.08);
+    emit(pCells, new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.52, clearcoat: 0.85, clearcoatRoughness: 0.1, envMap: env, envMapIntensity: 0.35, emissive: new THREE.Color("#281d10") }), 0);
+  };
+  let dBeamTex = null;
+  const domeBeam = (THREE, scene, src, tgt) => {
+    const at = new THREE.Vector3(...src), to = new THREE.Vector3(...tgt);
+    const spot = new THREE.SpotLight("#ffe1a0", 0.75, 11, 0.55, 0.75, 1.15);
+    spot.position.copy(at); spot.target.position.copy(to); scene.add(spot, spot.target);
+    if (typeof document === "undefined") return;
+    if (!dBeamTex) {
+      const c = document.createElement("canvas"); c.width = 4; c.height = 64; const x = c.getContext("2d");
+      const g = x.createLinearGradient(0, 0, 0, 64);
+      g.addColorStop(0, "rgba(255,255,255,0)"); g.addColorStop(0.15, "rgba(255,255,255,.9)"); g.addColorStop(1, "rgba(255,255,255,0)");
+      x.fillStyle = g; x.fillRect(0, 0, 4, 64); dBeamTex = new THREE.CanvasTexture(c);
+    }
+    const dir = to.clone().sub(at);
+    const m = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.28, 0.75, dir.length(), 16, 1, true),
+      new THREE.MeshBasicMaterial({ map: dBeamTex, color: "#ffe1a0", transparent: true, opacity: 0.055, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })
+    );
+    m.userData.noHit = true; m.position.copy(at).addScaledVector(dir, 0.5);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), dir.clone().normalize());
+    scene.add(m);
+  };
+
+  SETS["byzantine-church"] = function (THREE, scene, opts = {}) {
     scene.background = new THREE.Color("#1a1018");
     const box = boxer(THREE, scene);
-    for (let x = -8; x < 8; x++) for (let z = -8; z < 6; z++) box(0.5, 0.04, 0.5, (x + z) & 1 ? "#8a5a4a" : "#c8b498", x * 0.5 + 0.25, -0.02, z * 0.5 + 0.25, { cast: false });
-    box(0.2, 5, 10, "#d8c4a0", -4, 2.5, 0); box(0.2, 5, 10, "#d8c4a0", 4, 2.5, 0, { cast: false }); box(8, 5, 0.2, "#c8b090", 0, 2.5, -4.2);
-    // the iconostasis: a wooden screen, two rows of icons, the royal doors in the middle, a cross on top
+    // Floor extending through the full church (z: -6.0 .. +6.0)
+    for (let x = -8; x < 8; x++) for (let z = -12; z < 12; z++) box(0.5, 0.04, 0.5, (x + z) & 1 ? "#8a5a4a" : "#c8b498", x * 0.5 + 0.25, -0.02, z * 0.5 + 0.25, { cast: false });
+    // Side walls, back apse wall, and front entrance wall with wooden double doors (360-degree enclosure)
+    const H = 6.2, dz = 5.8, DW = 2.2, DH = 2.6;
+    box(0.2, H, 12.0, "#d8c4a0", -4, H / 2, -0.1);
+    box(0.2, H, 12.0, "#d8c4a0", 4, H / 2, -0.1, { cast: false });
+    box(8.0, H, 0.2, "#c8b090", 0, H / 2, -6.0);
+    // Front wall around the central double doors
+    box((8 - DW) / 2, H, 0.2, "#d8c4a0", -(DW / 2 + (8 - DW) / 4), H / 2, dz, { cast: false });
+    box((8 - DW) / 2, H, 0.2, "#d8c4a0", DW / 2 + (8 - DW) / 4, H / 2, dz, { cast: false });
+    box(DW, H - DH, 0.2, "#d8c4a0", 0, DH + (H - DH) / 2, dz, { cast: false });
+    for (const sx of [-1, 1]) {
+      const cx = sx * DW / 4;
+      box(DW / 2 - 0.02, DH, 0.08, "#6a3e20", cx, DH / 2, dz, { cast: false });
+      for (const py of [0.65, 1.75]) for (const s2 of [-1, 1]) box(DW / 4 - 0.14, py < 1 ? 0.75 : 1.1, 0.03, "#7e4c28", cx + s2 * DW / 8, py, dz - 0.055, { cast: false });
+      box(0.06, 0.06, 0.04, "#2a2420", cx - sx * (DW / 4 - 0.1), 1.25, dz - 0.08, { cast: false });
+    }
+    box(DW + 0.3, 0.18, 0.28, "#c9a640", 0, DH + 0.09, dz, { cast: false });
+    for (const sx of [-1, 1]) box(0.14, DH, 0.28, "#c9a640", sx * (DW / 2 + 0.07), DH / 2, dz, { cast: false });
+    // Exterior step, path, lawn, gabled roof & sunlit dome drum + cupola (looks complete from outside too)
+    box(DW + 1.2, 0.12, 0.8, "#c8bca4", 0, 0.06, dz + 0.45, { cast: false });
+    box(DW + 0.4, 0.03, 4.5, "#b8ab92", 0, -0.035, dz + 3.0, { cast: false });
+    box(24, 0.02, 24, "#6f8f4a", 0, -0.06, 0, { cast: false });
+    // Ceiling around central 4.2x4.2 dome opening centered at (0, 6.2, -0.6)
+    const dcx = 0, dcz = -0.6, dHalf = 2.1;
+    box(8.4, 0.16, 3.4, "#8a6a48", 0, H + 0.08, -4.4, { cast: false });
+    box(8.4, 0.16, 4.4, "#8a6a48", 0, H + 0.08, 3.7, { cast: false });
+    box(2.1, 0.16, 4.2, "#8a6a48", -3.15, H + 0.08, dcz, { cast: false });
+    box(2.1, 0.16, 4.2, "#8a6a48", 3.15, H + 0.08, dcz, { cast: false });
+    for (const bz of [-4.6, -3.2, 2.2, 4.0]) box(8.0, 0.16, 0.16, "#5e3a1e", 0, H - 0.08, bz, { cast: false });
+    for (const s of [-1, 1]) {
+      box(4.4, 0.14, 0.18, "#c9a640", dcx, H - 0.04, dcz + s * dHalf, { cast: false });
+      box(0.18, 0.14, 4.4, "#c9a640", dcx + s * dHalf, H - 0.04, dcz, { cast: false });
+    }
+    // Sunlit Byzantine dome drum (y: 6.2..7.8) with 8 glowing arched clerestory windows + golden cupola + 3-bar cross
+    const drumH = 1.6, drumTop = H + drumH;
+    for (const s of [-1, 1]) {
+      // Z faces (north/south of drum)
+      box(4.4, 0.45, 0.18, "#c8b090", 0, H + 0.225, dcz + s * dHalf, { cast: false });
+      box(4.4, 0.35, 0.18, "#c8b090", 0, drumTop - 0.175, dcz + s * dHalf, { cast: false });
+      for (const bx of [-1.8, 0, 1.8]) box(0.7, drumH, 0.18, "#c8b090", bx, H + drumH / 2, dcz + s * dHalf, { cast: false });
+      // X faces (west/east of drum)
+      box(0.18, 0.45, 4.4, "#c8b090", dcx + s * dHalf, H + 0.225, dcz, { cast: false });
+      box(0.18, 0.35, 4.4, "#c8b090", dcx + s * dHalf, drumTop - 0.175, dcz, { cast: false });
+      for (const bz of [-1.8, 0, 1.8]) box(0.18, drumH, 0.7, "#c8b090", dcx + s * dHalf, H + drumH / 2, dcz + bz, { cast: false });
+      // 2 glowing amber dome windows on each of the 4 drum walls
+      for (const u of [-0.9, 0.9]) {
+        const wZ = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.85), new THREE.MeshBasicMaterial({ color: "#ffe6a8", side: THREE.DoubleSide }));
+        wZ.position.set(u, H + 0.86, dcz + s * (dHalf - 0.02)); scene.add(wZ);
+        const wX = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.85), new THREE.MeshBasicMaterial({ color: "#ffe6a8", side: THREE.DoubleSide }));
+        wX.rotation.y = Math.PI / 2; wX.position.set(dcx + s * (dHalf - 0.02), H + 0.86, dcz + u); scene.add(wX);
+      }
+    }
+    box(4.6, 0.22, 4.6, "#c9a640", dcx, drumTop + 0.11, dcz, { cast: false });
+    box(3.8, 0.45, 3.8, "#b87432", dcx, drumTop + 0.44, dcz, { cast: false });
+    box(2.4, 0.45, 2.4, "#d8a840", dcx, drumTop + 0.88, dcz, { cast: false });
+    // 3-bar Byzantine cross on roof dome
+    box(0.1, 0.9, 0.1, "#d8a840", dcx, drumTop + 1.55, dcz, { cast: false });
+    box(0.24, 0.07, 0.07, "#d8a840", dcx, drumTop + 1.82, dcz, { cast: false });
+    box(0.5, 0.07, 0.07, "#d8a840", dcx, drumTop + 1.62, dcz, { cast: false });
+    const fBar = box(0.28, 0.07, 0.07, "#d8a840", dcx, drumTop + 1.32, dcz, { cast: false }); fBar.rotation.z = -0.3;
+
+    // the iconostasis: wall-to-wall wooden screen, two rows of icons, the royal doors in the middle, a cross on top
     const ix = -2.9;
-    box(7.6, 0.12, 0.25, "#6e4526", 0, 0.06, -2.9);
-    box(7.6, 0.14, 0.25, "#c9a640", 0, 2.02, -2.9); box(7.6, 0.14, 0.25, "#c9a640", 0, 2.98, -2.9);
+    box(7.8, 0.12, 0.25, "#6e4526", 0, 0.06, -2.9);
+    box(7.8, 0.14, 0.25, "#c9a640", 0, 2.02, -2.9); box(7.8, 0.14, 0.25, "#c9a640", 0, 2.98, -2.9);
     for (const x of [-3.7, -2.35, -1.0, 1.0, 2.35, 3.7]) box(0.14, 3.0, 0.25, "#c9a640", x, 1.5, -2.9);
     [-3.0, -1.65, 1.65, 3.0].forEach((x, i) => {
       const m = iconPanel(THREE, i); m.scale.setScalar(2.2); m.position.set(x, 0.28, ix); scene.add(m);
@@ -73,21 +208,65 @@
     for (let i = 0; i < 7; i++) {
       const m = iconPanel(THREE, i + 1, 7, 9); m.scale.setScalar(1.7); m.position.set(-3.15 + i * 1.05, 2.13, ix); scene.add(m);
     }
-    // the royal doors: gold, with an arch, slightly open in the middle
-    // (open, his note: each swings back on its hinge at the side, toward the altar)
+    // the royal doors: gold, slightly open toward the altar
     for (const sx of [-1, 1]) {
       const hinge = new THREE.Group(); hinge.position.set(sx * 0.96, 0.95, -2.86); hinge.rotation.y = -sx * 1.3; scene.add(hinge);
       const d = box(0.92, 1.7, 0.06, "#d8a840", 0, 0, 0, { emissive: new THREE.Color("#3a2a08") }); hinge.add(d); d.position.x = -sx * 0.46;
     }
-    // the holy table (altar) seen through the open doors: a white and gold cloth, the Gospel book, a cross, two candles
-    box(0.9, 0.8, 0.7, "#f2ead6", 0, 0.4, -3.7); box(0.94, 0.06, 0.74, "#d8a840", 0, 0.82, -3.7);
-    box(0.24, 0.06, 0.32, "#d8a840", 0, 0.88, -3.65, { emissive: new THREE.Color("#3a2a08") });
-    box(0.04, 0.5, 0.04, "#d8a840", 0, 1.3, -3.95); box(0.24, 0.04, 0.04, "#d8a840", 0, 1.42, -3.95);
-    for (const x of [-0.32, 0.32]) { box(0.04, 0.22, 0.04, "#f2e2b0", x, 0.96, -3.9); box(0.03, 0.05, 0.03, "#ffb347", x, 1.1, -3.9, { cast: false, emissive: new THREE.Color("#ff9a2a") }); }
+    // Sanctuary behind the iconostasis: Holy Table centered, Bishop & Priest chairs off to the RIGHT of the altar, and 3D Voxel Relief Mystical Supper mural
+    const az = -4.25;
+    box(0.95, 0.8, 0.72, "#f2ead6", 0, 0.4, az); box(0.98, 0.06, 0.76, "#d8a840", 0, 0.82, az);
+    box(0.24, 0.06, 0.32, "#d8a840", 0, 0.88, az + 0.05, { emissive: new THREE.Color("#3a2a08") });
+    box(0.04, 0.5, 0.04, "#d8a840", 0, 1.3, az - 0.25); box(0.24, 0.04, 0.04, "#d8a840", 0, 1.42, az - 0.25);
+    const altarFlames = [];
+    for (const x of [-0.32, 0.32]) {
+      box(0.04, 0.22, 0.04, "#f2e2b0", x, 0.96, az - 0.2);
+      altarFlames.push(box(0.03, 0.05, 0.03, "#ffb347", x, 1.1, az - 0.2, { cast: false, emissive: new THREE.Color("#ff9a2a") }));
+    }
+    const addChair = (bishop, x, z, ry) => {
+      const m = chairVox(bishop).mesh(THREE, 0.048, { mat: { emissive: new THREE.Color("#141008") } });
+      const cg = new THREE.Group(); cg.add(m); cg.position.set(x, 0, z); cg.rotation.y = ry; scene.add(cg);
+    };
+    addChair(true, 1.85, -4.85, -0.55);
+    addChair(false, 1.15, -5.20, -0.28);
+    voxelMural(THREE, scene, 7.6, 3.15, 1.65, -5.88);
+    // Icons on ALL walls (side walls: 2 tiers along nave + sanctuary; front wall: flanking & above entrance doors)
+    const addWallIcon = (x, y, z, ry, k, w = 0.8, h = 1.15, sc = 1.45, withCandle = true) => {
+      const wg = new THREE.Group(); wg.position.set(x, y, z); wg.rotation.y = ry; scene.add(wg);
+      const wb = boxer(THREE, wg); wb(w, h, 0.06, "#5a341c", 0, 0.55, 0); wb(w * 0.88, h * 0.91, 0.07, "#c9a640", 0, 0.55, 0.01);
+      const m = iconPanel(THREE, k, 9, 13, 0.05); m.scale.setScalar(sc); m.position.set(0, 0.08, 0.05); wg.add(m);
+      if (withCandle) { wb(0.08, 0.05, 0.08, "#c9a640", 0, -0.1, 0.08); wb(0.03, 0.12, 0.03, "#f2e2b0", 0, -0.02, 0.08, { cast: false }); }
+    };
+    for (const side of [-1, 1]) {
+      const ry = side < 0 ? Math.PI / 2 : -Math.PI / 2;
+      [-4.5, -1.6, 0.2, 2.0, 3.8].forEach((z, idx) => addWallIcon(side * 3.88, 1.15, z, ry, idx + (side > 0 ? 0 : 2), 0.8, 1.15, 1.45, true));
+      [-1.6, 0.2, 2.0, 3.8].forEach((z, idx) => addWallIcon(side * 3.88, 3.35, z, ry, idx + (side > 0 ? 1 : 3), 0.8, 1.15, 1.45, false));
+    }
+    [-2.55, 2.55].forEach((x, idx) => addWallIcon(x, 1.15, dz - 0.12, Math.PI, idx + 1, 0.9, 1.25, 1.55, true));
+    [-2.2, 0, 2.2].forEach((x, idx) => addWallIcon(x, 3.35, dz - 0.12, Math.PI, idx + 2, 0.8, 1.15, 1.45, false));
+
     box(2.0, 0.35, 0.1, "#d8a840", 0, 1.95, -2.84, { emissive: new THREE.Color("#3a2a08") });
     box(0.08, 0.7, 0.08, "#d8a840", 0, 3.55, -2.9); box(0.42, 0.08, 0.08, "#d8a840", 0, 3.68, -2.9);
-    // behind the doors: the altar's warm glow
-    const altarL = new THREE.PointLight("#ffcc80", 0.9, 4); altarL.position.set(0, 1.3, -3.6); scene.add(altarL);
+    // behind the doors: the altar's warm glow + overhead dome light shafts pouring from the dome opening
+    const altarL = new THREE.PointLight("#ffcc80", 1.05, 5); altarL.position.set(0, 1.4, -4.1); scene.add(altarL);
+    domeBeam(THREE, scene, [-1.4, 6.8, -1.5], [-0.8, 0.1, -1.2]);
+    domeBeam(THREE, scene, [0, 7.2, -1.6], [0, 0.1, -1.4]);
+    domeBeam(THREE, scene, [1.4, 6.8, -1.5], [0.8, 0.1, -1.2]);
+    // Built-in tetrapod in the nave before the iconostasis (skipped automatically if lesson mounts PROPS.tetrapod)
+    const hasPropTetrapod = Object.values(opts?.props ?? {}).some((p) => p?.kit === "tetrapod" || p?.mark === "tetrapod");
+    const tetraFlames = [];
+    if (!hasPropTetrapod) {
+      const tg = new THREE.Group(), V = 0.04;
+      tg.position.set(0, 0, -1.3); scene.add(tg);
+      tg.add(tetrapodVox().mesh(THREE, V, { mat: { emissive: new THREE.Color("#1a0806") } }));
+      for (const x of [-5, 5]) {
+        const f = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.05, 0.025), new THREE.MeshBasicMaterial({ color: "#ffb347" }));
+        f.position.set((x + 0.5) * V, 20 * V + 0.025, 4.5 * V); tg.add(f); tetraFlames.push(f);
+      }
+      const icStand = new THREE.Group(); icStand.position.set(0.01, 16 * V + 0.16, 0); icStand.rotation.x = -0.3; tg.add(icStand);
+      const ic = iconPanel(THREE, 0, 7, 9, 0.036); ic.position.set(0, -0.16, 0); icStand.add(ic);
+      const tl = new THREE.PointLight("#ffc27a", 0.45, 2.2, 1.6); tl.position.set(0, 1.1, 0.25); tg.add(tl);
+    }
     // a candle stand (a brass tray on a stand) with thin candles, before the icon of Christ
     box(0.08, 0.8, 0.08, "#b8902a", 1.65, 0.4, -1.9); box(0.7, 0.06, 0.45, "#c9a640", 1.65, 0.82, -1.9);
     const tapers = [];
@@ -98,10 +277,10 @@
       tapers.push([c, f]);
     }
     const standL = new THREE.PointLight("#ffb060", 0, 3); standL.position.set(1.65, 1.2, -1.8); scene.add(standL);
-    // the horos: a ring chandelier hanging in the middle
+    // the horos: a ring chandelier suspended from the Byzantine dome
     const horos = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.035, 6, 24), new THREE.MeshLambertMaterial({ color: "#c9a640" }));
     horos.rotation.x = Math.PI / 2; horos.position.set(0, 2.7, -0.6); scene.add(horos);
-    for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2; box(0.01, 1.6, 0.01, "#8a7a50", Math.cos(a) * 0.37, 3.5, -0.6 + Math.sin(a) * 0.37, { cast: false }).rotation.z = Math.cos(a) * 0.4; }
+    for (let i = 0; i < 4; i++) { const a = i / 4 * Math.PI * 2; box(0.012, 5.2, 0.012, "#8a7a50", Math.cos(a) * 0.37, 5.3, -0.6 + Math.sin(a) * 0.37, { cast: false }).rotation.z = Math.cos(a) * 0.14; }
     const hflames = [];
     for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; hflames.push(box(0.03, 0.06, 0.03, "#ffc860", Math.cos(a) * 0.75, 2.78, -0.6 + Math.sin(a) * 0.75, { cast: false, emissive: new THREE.Color("#ffa030") })); }
     const horosL = new THREE.PointLight("#ffd08a", 1.1, 6); horosL.position.set(0, 2.5, -0.6); scene.add(horosL);
@@ -115,6 +294,9 @@
         "kid-pray": { pos: [0.75, 0, 0.1], face: 2.7 },
         "mom-pray": { pos: [-1.2, 0, 0.3], face: -2.7 },
         "dad-pray": { pos: [1.5, 0, 0.6], face: 2.6 },
+        "holy-table": { pos: [0, 0, -4.95], face: 0 },
+        "bishop-chair": { pos: [1.85, 0, -4.55], face: -0.55 },
+        "priest-chair": { pos: [1.15, 0, -4.85], face: -0.28 },
         // the Divine Liturgy: the tetrapod in the middle, two servers with candles by the priest, and more of the parish
         // standing in rows facing the icon screen (an aisle down the middle)
         tetrapod: { pos: [0, 0, -1.3] },
@@ -129,13 +311,24 @@
         "blessing-table": { pos: [-0.95, 0, -1.2] }, "blessing-top": { pos: [-0.95, 0.726, -1.2], face: 0.3 },
         "priest-blessing": { pos: [-1.05, 0, -1.75], face: 0.2 },
       },
-      solids: [[1.65, -1.9, 0.7, 0.45, 0.85], [0, -2.9, 7.6, 0.25, 3.0]],
-      solidNames: ["the candle stand", "the icon screen"],
+      solids: [
+        [1.65, -1.9, 0.7, 0.45, 0.85], [0, -2.9, 7.6, 0.25, 3.0], [0, -4.25, 1.0, 0.8, 1.1],
+        ...(!hasPropTetrapod ? [[0, -1.3, 0.55, 0.55, 0.85]] : []),
+      ],
+      solidNames: [
+        "the candle stand", "the icon screen", "the holy table",
+        ...(!hasPropTetrapod ? ["the tetrapod"] : []),
+      ],
       shots: {
-        wide: { pos: [0.4, 1.7, 4.4], look: [0, 1.4, -2.6] },
+        wide: { pos: [0.4, 1.7, 4.4], look: [0, 1.6, -3.2] },
         liturgy: { pos: [0.3, 3.5, 5.2], look: [-0.05, 0.9, -1.3] },        // from up high at the back, over the people's heads
         icons: { pos: [0.2, 1.5, 0.9], look: [0, 1.6, -2.9] },
         stand: { pos: [0.6, 1.3, -0.4], look: [1.6, 0.95, -2.0] },
+        sanctuary: { pos: [-1.6, 1.65, -3.4], look: [0.7, 1.3, -5.0] },
+        entrance: { pos: [0.2, 1.85, -0.4], look: [0, 2.0, 5.7] },
+        dome: { pos: [0.2, 1.5, 2.8], look: [0, 6.8, -0.6] },
+        mural: { pos: [0.2, 2.3, 0.6], look: [0, 3.1, -5.8] },
+        outside: { pos: [6.8, 3.6, 13.5], look: [0, 3.0, 1.5] },
         blessing: { pos: [-0.5, 1.6, -0.1], look: [-0.98, 0.9, -1.35] },
         "blessing-wide": { pos: [0.9, 1.75, 1.7], look: [-0.85, 0.9, -1.45] },
       },
@@ -144,6 +337,8 @@
         tapers.forEach(([c, f], i) => { const on = lit * tapers.length > i; c.visible = f.visible = on; f.scale.y = 1 + Math.sin(idle * 11 + i) * 0.2; });
         standL.intensity = lit * 1.1;
         hflames.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 9 + i * 1.7) * 0.15; });
+        altarFlames.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 10 + i * 2.1) * 0.16; });
+        tetraFlames.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 11 + i * 1.4) * 0.18; });
       },
     };
   };
