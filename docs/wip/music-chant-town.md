@@ -62,3 +62,13 @@ season picker, Watch Town. Reuse his voxel models first; anything new shows in t
 - **Next step:** a preview of one game for him; then Music Town round 2 (his Dec 17 4:44 PM list: rotate in chill mode,
   almost no buttons, collisions, real walk/fly animations, more animals and pets, people in and out of houses and
   handing things over with emoji chat, beach + pier + fishing + rowing, priests, nuns, monks, town twice as big).
+
+## Status, Dec 17, 5:10 PM ET
+- Games music 30% quieter (game-music.js volume 0.21), on the branch, waits on his yes to merge.
+- Music Town round 2 in workshop/three/music-test (preview: artifact "Music Town: living voxel town"):
+  town about twice as big (beach, pier with 2 fishers, 2 row boats, 3-stall market, monastery garden with 2 monks,
+  farm pasture, park with tag and fetch, 18 houses people go in and out of), mail carrier hand-offs, gifts, chats with
+  emoji bubbles, priest + server blessing, nun with a line of kids, rigged animals (legs walk, wings flap, tails wag),
+  people steer round props, Look around mode (drag, pinch, tap ground) with ✕ Back, calm player (▶, ⏭, Songs).
+  Music Town is 30% quieter too. Smoke test passes in Node; not yet seen on a real screen.
+- Next: his feedback on the preview; then new pieces onto the Drawings checklist before it goes in Watch & Sing.

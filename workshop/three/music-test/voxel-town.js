@@ -1,17 +1,24 @@
-// Music Town: a living voxel town square that moves with the music (prototype, Dec 17, 2026; not in the app yet).
+// Music Town: a living voxel town that moves with the music (prototype, round 2, Dec 17, 2026; not in the app yet).
 // Plain script. Needs THREE (three r128), ArcadeMusic, LessonMusic, seasonOn and window.TOWN_DATA (see make-voxel-town.mjs).
 //
-// How it works, in short: every frame we read the music's clock (the audio time since the song started, divided by the
-// beat length) and which part of the song is playing (Main Theme, Breakdown or a solo). Each person in the town has a
-// job (stroll, bake, garden, ring the bell…) and picks where to stand and which of his pose frames to show from that
-// beat and part. Seasons swap the sky, light, falling things and props. Nothing here changes his models.
+// How it works, in short: every frame we read the music's clock (beats since the song started) and which part of the
+// song is playing (Main Theme, Breakdown or a solo). Everyone in town has a job and a short list of things to do next
+// (walk somewhere, go inside, hand something over, chat, sit, fish, row…), chosen at random from what their job allows.
+// The music bends it: in a solo the people near the square gather round the musician, in a breakdown everyone slows
+// down and the lanterns rise, and on the beat the kids hop, the bell swings, the oars pull and the fish bite.
+// People walk around props, not through them (each prop is a circle they steer round). Animals are his animal models
+// cut into body, legs, wings and tail, so legs really walk and wings really flap. Nothing here changes his models.
 (() => {
   "use strict";
   const D = window.TOWN_DATA;
   const $ = (id) => document.getElementById(id);
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const ease = (x) => x * x * (3 - 2 * x);
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const rnd = (a = 0, b = 1) => a + Math.random() * (b - a);
+  const pick = (list) => list[Math.floor(Math.random() * list.length)];
   const angTo = (fx, fz, tx, tz) => Math.atan2(tx - fx, tz - fz); // a model faces +z; this turns it toward (tx, tz)
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 
   // ── voxel models → geometry (only the faces you can see, colored per vertex) ──
   const DIRS = [
@@ -21,6 +28,15 @@
   ];
   const rgbOf = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
   const geoCache = new Map();
+  function geoFrom(pos, nor, col, idx) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+    g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+    g.setIndex(pos.length / 3 > 65000 ? new THREE.Uint32BufferAttribute(idx, 1) : new THREE.Uint16BufferAttribute(idx, 1));
+    g.computeBoundingSphere();
+    return g;
+  }
   /** One frame of a packed model as a BufferGeometry, centered on x and z, standing on y = 0, facing +z. */
   function geoOf(key, f = 0, recolor = null, recolorKey = "") {
     const ck = key + "|" + f + "|" + recolorKey;
@@ -45,14 +61,25 @@
         idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
       }
     }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
-    g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-    g.setIndex(pos.length / 3 > 65000 ? new THREE.Uint32BufferAttribute(idx, 1) : new THREE.Uint16BufferAttribute(idx, 1));
-    g.computeBoundingSphere();
+    const g = geoFrom(pos, nor, col, idx);
     geoCache.set(ck, g);
     return g;
+  }
+  /** Boxes [w, h, d, x, y, z, color] (feet on y = 0) as one geometry, moved so (ox, oy, oz) is its origin. */
+  function boxesGeo(list, ox = 0, oy = 0, oz = 0, recolor = null) {
+    const pos = [], nor = [], col = [], idx = [];
+    for (const [w, h, d, x, y, z, c0] of list) {
+      const c = (recolor && recolor[c0]) || c0, rgb = rgbOf(c), cx = x - ox, cy = y + h / 2 - oy, cz = z - oz;
+      for (const { n, u, v } of DIRS) {
+        const base = pos.length / 3, half = [w / 2, h / 2, d / 2];
+        for (const [su, sv] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+          pos.push(cx + half[0] * (n[0] + su * u[0] + sv * v[0]), cy + half[1] * (n[1] + su * u[1] + sv * v[1]), cz + half[2] * (n[2] + su * u[2] + sv * v[2]));
+          nor.push(n[0], n[1], n[2]); col.push(rgb[0], rgb[1], rgb[2]);
+        }
+        idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+      }
+    }
+    return geoFrom(pos, nor, col, idx);
   }
   /** A model's voxel (x, y, z) in its own scene space (as geoOf places it). */
   function voxelAt(key, [x, y, z]) { const s = D.models[key].frames[0].s; return new THREE.Vector3(x - (s[0] / 2 - 0.5), z + 0.5, -y + (s[1] / 2 - 0.5)); }
@@ -62,8 +89,8 @@
   const R = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog("#4a3b7a", 120, 330);
-  const cam = new THREE.PerspectiveCamera(42, 1, 0.5, 900);
+  scene.fog = new THREE.Fog("#4a3b7a", 260, 720);
+  const cam = new THREE.PerspectiveCamera(42, 1, 0.5, 1800);
   const hemi = new THREE.HemisphereLight("#ffffff", "#5a4a40", 0.8);
   const sun = new THREE.DirectionalLight("#fff0d4", 0.6);
   sun.position.set(-40, 80, 50);
@@ -73,8 +100,9 @@
   const lam = (c) => new THREE.MeshLambertMaterial({ color: c });
   const basic = (c, extra = {}) => new THREE.MeshBasicMaterial({ color: c, ...extra });
   const dummy = new THREE.Object3D();
+  const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3();
 
-  /** Put a model in the town. Returns its mesh (inside a holder group, so it can turn and bob). */
+  /** Put a model in the town. Returns its holder (a group, so it can turn and bob); the mesh is holder.userData.mesh. */
   function place(key, { x = 0, z = 0, y = 0, ry = 0, s = 1, f = 0, parent = scene, recolor = null, recolorKey = "" } = {}) {
     const holder = new THREE.Group(), mesh = new THREE.Mesh(geoOf(key, f, recolor, recolorKey), voxMat);
     holder.add(mesh); holder.position.set(x, y, z); holder.rotation.y = ry; holder.scale.setScalar(s);
@@ -82,85 +110,152 @@
     holder.userData.mesh = mesh;
     return holder;
   }
-  /** A model from boxes (the Diorama's lamb, the garden birds): [w, h, d, x, y, z, color, …] facing +z, feet on y = 0. */
-  function placeBoxes(list, { x = 0, z = 0, y = 0, ry = 0, s = 1, parent = scene } = {}) {
-    const g = new THREE.Group();
-    for (const [w, h, d, bx, by, bz, c] of list) { const m = new THREE.Mesh(box, lam(c)); m.scale.set(w, h, d); m.position.set(bx, by + h / 2, bz); g.add(m); }
-    const holder = new THREE.Group(); holder.add(g); holder.position.set(x, y, z); holder.rotation.y = ry; holder.scale.setScalar(s); parent.add(holder);
-    return holder;
+  /** Many plain boxes of one look, cheaply: [[x, y, z, w, h, d, color], …] (y is the bottom). */
+  function boxField(list) {
+    const m = new THREE.InstancedMesh(box, lam("#ffffff"), list.length);
+    list.forEach(([x, y, z, w, h, d, c], i) => {
+      dummy.position.set(x, y + h / 2, z); dummy.rotation.set(0, 0, 0); dummy.scale.set(w, h, d); dummy.updateMatrix();
+      m.setMatrixAt(i, dummy.matrix); m.setColorAt(i, new THREE.Color(c));
+    });
+    scene.add(m);
+    return m;
   }
 
-  // ── sky: a dome with a top and bottom color, drifting box clouds, stars, halo rings ──
-  const skyGeo = new THREE.SphereGeometry(600, 24, 14);
+  // ── sky: a dome with a top and bottom color, drifting box clouds all round, stars, halo rings ──
+  const SKY_R = 1200;
+  const skyGeo = new THREE.SphereGeometry(SKY_R, 24, 14);
   skyGeo.setAttribute("color", new THREE.Float32BufferAttribute(new Float32Array(skyGeo.attributes.position.count * 3), 3));
   const sky = new THREE.Mesh(skyGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }));
   scene.add(sky);
   function paintSky(top, bottom) {
     const a = new THREE.Color(top), b = new THREE.Color(bottom), p = skyGeo.attributes.position, c = skyGeo.attributes.color, t = new THREE.Color();
-    for (let i = 0; i < p.count; i++) { const k = clamp(p.getY(i) / 600 * 1.6 + 0.12); t.copy(b).lerp(a, ease(k)); c.setXYZ(i, t.r, t.g, t.b); }
+    for (let i = 0; i < p.count; i++) { const k = clamp(p.getY(i) / SKY_R * 1.6 + 0.12); t.copy(b).lerp(a, ease(k)); c.setXYZ(i, t.r, t.g, t.b); }
     c.needsUpdate = true;
   }
-  const CLOUDS = 9, clouds = new THREE.InstancedMesh(box, basic("#ffffff", { transparent: true, opacity: 0.92 }), CLOUDS * 4);
+  const CLOUDS = 16, clouds = new THREE.InstancedMesh(box, basic("#ffffff", { transparent: true, opacity: 0.92 }), CLOUDS * 4);
   clouds.frustumCulled = false; scene.add(clouds);
   const cloudParts = [];
-  for (let c = 0; c < CLOUDS; c++) [[0, 0, 16, 5], [-7, -1, 10, 4], [8, -1, 11, 4], [2, 3, 9, 4]].forEach(([dx, dy, w, h]) => cloudParts.push([c * 47 % 360 - 180, 70 + (c * 19) % 30, -150 - (c * 37) % 120, dx, dy, w, h]));
-  const NSTAR = 120, stars = new THREE.InstancedMesh(box, basic("#fffbe0", { fog: false }), NSTAR);
+  for (let c = 0; c < CLOUDS; c++) [[0, 0, 22, 6], [-9, -1, 14, 5], [10, -1, 15, 5], [3, 4, 12, 5]].forEach(([dx, dy, w, h]) => cloudParts.push([(c / CLOUDS) * Math.PI * 2, 95 + (c * 19) % 40, 330 + (c * 53) % 160, dx, dy, w, h]));
+  const NSTAR = 200, stars = new THREE.InstancedMesh(box, basic("#fffbe0", { fog: false }), NSTAR);
   stars.frustumCulled = false; scene.add(stars);
   const starPos = [];
-  for (let i = 0; i < NSTAR; i++) { const a = (i * 2.399) % 6.283 - 3.14, e = 0.12 + ((i * 0.618) % 1) * 0.8; starPos.push([Math.sin(a * 0.7) * 420, 60 + e * 260, -Math.cos(a * 0.7) * 300 - 100, i]); }
+  for (let i = 0; i < NSTAR; i++) { const a = i * 2.399, e = 0.12 + ((i * 0.618) % 1) * 0.75, r = 780; starPos.push([Math.sin(a) * Math.cos(e) * r, 40 + Math.sin(e) * r * 0.75, Math.cos(a) * Math.cos(e) * r, i]); }
   const haloRings = new THREE.Group(); scene.add(haloRings);
-  [[40, 0.9], [58, 0.55], [76, 0.35]].forEach(([r, o], i) => {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 1.6 - i * 0.3, 8, 80), basic("#ffe18a", { transparent: true, opacity: o, fog: false, depthWrite: false }));
-    ring.position.set(0, 62, -120); haloRings.add(ring);
+  [[60, 0.9], [86, 0.55], [112, 0.35]].forEach(([r, o], i) => {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 2.4 - i * 0.4, 8, 80), basic("#ffe18a", { transparent: true, opacity: o, fog: false, depthWrite: false }));
+    ring.position.set(0, 110, -420); haloRings.add(ring);
   });
-  const glowDisc = new THREE.Mesh(new THREE.CircleGeometry(36, 40), basic("#fff3c0", { transparent: true, opacity: 0.4, fog: false, depthWrite: false }));
-  glowDisc.position.set(0, 62, -122); haloRings.add(glowDisc);
+  const glowDisc = new THREE.Mesh(new THREE.CircleGeometry(54, 40), basic("#fff3c0", { transparent: true, opacity: 0.4, fog: false, depthWrite: false }));
+  glowDisc.position.set(0, 110, -422); haloRings.add(glowDisc);
 
-  // ── ground: grass, and a round cobblestone square ──
+  // ── the land: grass, the cobbled square, dirt paths, the beach and the sea ──
+  const SHORE = 121, PIER_Y = 2.2, PIER_END = 182, PIER_W = 3.4, WATER_Y = 0.35;
   const grassMat = lam("#5f8a4f");
-  const grass = new THREE.Mesh(new THREE.CircleGeometry(500, 48), grassMat);
-  grass.rotation.x = -Math.PI / 2; scene.add(grass);
+  const grass = new THREE.Mesh(new THREE.PlaneGeometry(SHORE + 1100, 2400), grassMat);
+  grass.rotation.x = -Math.PI / 2; grass.position.x = (SHORE - 1100) / 2 - 1; scene.add(grass);
+  const sandMat = lam("#e6cf96");
+  const sand = new THREE.Mesh(new THREE.PlaneGeometry(26, 2400), sandMat);
+  sand.rotation.x = -Math.PI / 2; sand.position.set(SHORE - 12, 0.05, 0); scene.add(sand);
+  const wet = new THREE.Mesh(new THREE.PlaneGeometry(6, 2400), lam("#cdb27a"));
+  wet.rotation.x = -Math.PI / 2; wet.position.set(SHORE + 1, 0.06, 0); scene.add(wet);
+  const seaGeo = new THREE.PlaneGeometry(900, 1400, 70, 90);
+  seaGeo.rotateX(-Math.PI / 2); seaGeo.translate(SHORE + 2 + 450, WATER_Y, 0);
+  const seaMat = new THREE.MeshPhongMaterial({ color: "#3f9fd6", flatShading: true, shininess: 70, specular: "#bfe8ff" });
+  const sea = new THREE.Mesh(seaGeo, seaMat); scene.add(sea);
+  const seaBase = Float32Array.from(seaGeo.attributes.position.array);
   const cobbleSpots = [];
-  for (let x = -34; x <= 34; x += 2) for (let z = -40; z <= 34; z += 2) { const d = Math.hypot(x, z * 1.05); if (d < 33 || (Math.abs(x) < 5 && z < -20)) cobbleSpots.push([x + (Math.abs(z) % 4 ? 1 : 0), z]); }
-  const cobbles = new THREE.InstancedMesh(box, lam("#ffffff"), cobbleSpots.length);
+  for (let x = -34; x <= 34; x += 2) for (let z = -48; z <= 34; z += 2) { const d = Math.hypot(x, z * 1.05); if (d < 33 || (Math.abs(x) < 5 && z < -20)) cobbleSpots.push([x + (Math.abs(z) % 4 ? 1 : 0), z]); }
   const cobbleCols = ["#b7aa97", "#a89a86", "#c4b8a5", "#9d907d"];
-  cobbleSpots.forEach(([x, z], i) => {
-    dummy.position.set(x, 0.12, z); dummy.rotation.set(0, (i % 5) * 0.03, 0); dummy.scale.set(1.8, 0.28, 1.8); dummy.updateMatrix();
-    cobbles.setMatrixAt(i, dummy.matrix); cobbles.setColorAt(i, new THREE.Color(cobbleCols[(i * 7 + (i >> 3)) % 4]));
-  });
-  scene.add(cobbles);
+  boxField(cobbleSpots.map(([x, z], i) => [x, 0, z, 1.8, 0.24, 1.8, cobbleCols[(i * 7 + (i >> 3)) % 4]]));
   const FLOOR = 0.26;
+  // dirt paths: east to the beach and market, west to the monastery and farm, south to the park
+  const pathSpots = [], dirt = ["#b89a6c", "#a88c60", "#c2a676"];
+  const road = (x0, z0, x1, z1) => { const n = Math.ceil(Math.hypot(x1 - x0, z1 - z0) / 2.4); for (let i = 0; i <= n; i++) { const k = i / n; for (const off of [-2.4, 0, 2.4]) { const dx = (z1 - z0), dz = -(x1 - x0), L = Math.hypot(dx, dz) || 1; pathSpots.push([lerp(x0, x1, k) + dx / L * off, lerp(z0, z1, k) + dz / L * off]); } } };
+  road(33, 0, SHORE - 14, 0); road(-33, 0, -70, 0); road(0, 33, 0, 64); road(70, 0, 70, -26); road(-70, 0, -70, 34); road(-40, -44, -58, -66); road(40, -44, 58, -66);
+  boxField(pathSpots.map(([x, z], i) => [x, 0, z, 2.3, 0.16, 2.3, dirt[i % 3]]));
+
+  // ── what people steer round: circles { x, z, r } ──
+  const OB = [];
+  const block = (x, z, r) => OB.push({ x, z, r });
 
   // ── the town: his Bell Tower tower and houses, the Diorama's props, and the new pieces ──
   const glowMat = basic("#ffd36b"), glows = [];
   function addGlows(holder, key) {
     for (const p of D.glows[key] || []) { const m = new THREE.Mesh(box, glowMat); m.position.copy(voxelAt(key, p)); m.scale.setScalar(1.08); m.visible = false; holder.userData.mesh.add(m); glows.push(m); }
   }
-  const tower = place("tower", { x: 0, z: -50, s: 1.3 }); addGlows(tower, "tower");
-  const HOUSES = [[-30, -40, 0], [-44, -22, 1], [-48, 2, 2], [30, -40, 3], [44, -22, 4], [48, 2, 5], [-16, -46, 1], [16, -46, 2]];
-  HOUSES.forEach(([x, z, look]) => { const h = place("house", { x, z, s: 2.6, f: look, ry: angTo(x, z, 0, 0) }); addGlows(h, "house"); });
+  const tower = place("tower", { x: 0, z: -66, s: 1.3 }); addGlows(tower, "tower"); block(0, -66, 13);
+  const CHURCH_DOOR = { x: 0, z: -50 };
+  // houses: [x, z, look, the point the front faces]
+  const HOUSE_LIST = [
+    [-30, -40, 0, 0, 0], [-44, -22, 1, 0, 0], [-48, 4, 2, 0, 0], [30, -40, 3, 0, 0], [44, -22, 4, 0, 0], [48, 4, 5, 0, 0], [-16, -46, 1, 0, 0], [16, -46, 2, 0, 0],
+    [-40, -84, 3, -40, -50], [40, -84, 0, 40, -50], [-76, -72, 5, -58, -50], [76, -74, 1, 58, -50],
+    [-96, -42, 4, -76, -14], [-90, 52, 5, -66, 40], [86, 34, 2, 66, 6], [74, 62, 0, 50, 46], [-38, 78, 3, -20, 54], [36, 80, 4, 18, 56],
+  ];
+  const houses = HOUSE_LIST.map(([x, z, look, fx, fz], i) => {
+    const ry = angTo(x, z, fx, fz), h = place("house", { x, z, s: 2.6, f: look, ry }); addGlows(h, "house"); block(x, z, 11);
+    return { i, x, z, ry, h, door: { x: x + Math.sin(ry) * 13, z: z + Math.cos(ry) * 13 }, inside: 0 };
+  });
   // the bakery: a table of bread by the left houses
-  const BAKERY = [-28, -12];
-  place("table", { x: BAKERY[0], z: BAKERY[1], ry: angTo(BAKERY[0], BAKERY[1], 0, 0) });
-  for (const dx of [-2, 0, 2]) place("bread", { x: BAKERY[0] + dx * 0.9, z: BAKERY[1] + dx * 0.4, y: 4, s: 0.45, ry: 0.9 });
-  const fountain = place("fountain", { x: 0, z: 0, s: 1.15 });
+  const BAKERY = { x: -28, z: -12 };
+  const bakeryRy = angTo(BAKERY.x, BAKERY.z, 0, 0);
+  place("table", { x: BAKERY.x, z: BAKERY.z, ry: bakeryRy }); block(BAKERY.x, BAKERY.z, 4);
+  for (const dx of [-2, 0, 2]) place("bread", { x: BAKERY.x + dx * 0.9, z: BAKERY.z + dx * 0.4, y: 4, s: 0.45, ry: 0.9 });
+  const fountain = place("fountain", { x: 0, z: 0, s: 1.15 }); block(0, 0, 9.2);
   // the bell post, with his Bell Tower bell hanging in it (the bell swings on the beat)
-  const BELL = [26, -10];
-  place("bell-post", { x: BELL[0], z: BELL[1], ry: -0.5 });
-  const bellPivot = new THREE.Group(); bellPivot.position.set(BELL[0], 14.2, BELL[1]); bellPivot.rotation.y = -0.5; scene.add(bellPivot);
-  const bell = place("bell", { y: -5.6, s: 0.34, parent: bellPivot });
-  const BENCHES = [[-12, 14], [12, 14]];
-  BENCHES.forEach(([x, z]) => place("bench", { x, z, ry: angTo(x, z, 0, 0) }));
-  const LAMPS = [[-22, 20], [22, 20], [-24, -26], [24, -26]];
+  const BELL = { x: 26, z: -12 };
+  place("bell-post", { x: BELL.x, z: BELL.z, ry: -0.5 }); block(BELL.x, BELL.z, 6.5);
+  const bellPivot = new THREE.Group(); bellPivot.position.set(BELL.x, 14.2, BELL.z); bellPivot.rotation.y = -0.5; scene.add(bellPivot);
+  place("bell", { y: -5.6, s: 0.34, parent: bellPivot });
+  const BENCHES = [[-13, 15], [13, 15], [-6, 52], [6, 52], [104, -26], [104, 26]];
+  const seats = [];
+  BENCHES.forEach(([x, z]) => {
+    const ry = x > 90 ? Math.PI / 2 : z > 40 ? Math.PI : angTo(x, z, 0, 0);
+    place("bench", { x, z, ry }); block(x, z, 3.4);
+    for (const s of [-2.1, 2.1]) seats.push({ x: x + Math.cos(ry) * s + Math.sin(ry) * 0.6, z: z - Math.sin(ry) * s + Math.cos(ry) * 0.6, ry, who: null });
+  });
+  const LAMPS = [[-22, 20], [22, 20], [-24, -28], [24, -28], [60, 5], [96, 5], [-58, 5], [6, 40], [-6, 64]];
   const lampGlow = [];
-  LAMPS.forEach(([x, z]) => { place("lamp", { x, z }); const g = new THREE.Mesh(new THREE.SphereGeometry(2.2, 12, 8), basic("#ffe7a0", { transparent: true, opacity: 0.35, depthWrite: false })); g.position.set(x, 12.6, z); scene.add(g); lampGlow.push(g); });
-  const FLOWERS = [18, 12];
-  for (const [dx, dz] of [[-2, 0], [1.5, -1], [0, 2]]) place("lilies", { x: FLOWERS[0] + dx, z: FLOWERS[1] + dz, s: 0.5 });
-  const TREES = [[-38, 22], [38, 22], [-56, -10], [56, -10], [-30, 34], [30, 34], [-60, 18], [60, 18], [-8, -36], [8, -36]];
-  const treeHolders = TREES.map(([x, z], i) => place("tree", { x, z, s: 1.2 + (i % 3) * 0.15, ry: i }));
-  const lamb = placeBoxes(D.boxes.lamb, { x: -18, z: 16, s: 0.8, ry: 1.3 });
-  const birds = [[5.5, 3.2, 1], [-5, 4.5, 2], [1, -6, 1]].map(([x, z, k], i) => placeBoxes(D.boxes[k === 1 ? "bird" : "bird2"], { x: x * 1.15, z: z * 1.15, y: 3.45, s: 0.45, ry: i * 2 }));
-  const doves = [0, 1, 2].map((i) => place("dove", { s: 0.55 }));
+  LAMPS.forEach(([x, z]) => { place("lamp", { x, z }); block(x, z, 1.2); const g = new THREE.Mesh(new THREE.SphereGeometry(2.2, 12, 8), basic("#ffe7a0", { transparent: true, opacity: 0.35, depthWrite: false })); g.position.set(x, 12.6, z); scene.add(g); lampGlow.push(g); });
+  const FLOWERS = { x: 18, z: 13 };
+  for (const [dx, dz] of [[-2, 0], [1.5, -1], [0, 2]]) place("lilies", { x: FLOWERS.x + dx, z: FLOWERS.z + dz, s: 0.5 });
+  block(FLOWERS.x, FLOWERS.z, 2.6);
+  const TREES = [[-38, 24], [38, 24], [-58, -14], [58, -14], [-26, 44], [26, 44], [-18, 60], [20, 66], [-8, -40], [8, -40],
+    [-110, 10], [-112, -70], [-60, -100], [60, -100], [100, -60], [96, 60], [-120, 70], [-30, 100], [30, 104], [0, 92], [-84, 0], [84, -6], [-50, 66], [56, 80]];
+  const treeHolders = TREES.map(([x, z], i) => { block(x, z, 2.6); return place("tree", { x, z, s: 1.2 + (i % 3) * 0.15, ry: i }); });
+  // the market: three stalls by the east road, sellers behind, customers in front
+  const STALLS = [
+    { x: 58, z: -30, item: "bread", awn: null, sell: "🍞" },
+    { x: 76, z: -30, item: "bouquet", awn: { "#c8323a": "#2f6fb0" }, sell: "💐" },
+    { x: 94, z: -30, item: "basket", awn: { "#c8323a": "#3f8f4f" }, sell: "🐟" },
+  ];
+  STALLS.forEach((st, i) => {
+    place("stall", { x: st.x, z: st.z, recolor: st.awn, recolorKey: "awn" + i }); block(st.x, st.z, 7);
+    for (const dx of [-3, 0, 3]) place(st.item, { x: st.x + dx, z: st.z + 1, y: 5, s: 0.45 });
+    st.front = { x: st.x, z: st.z + 9 }; st.back = { x: st.x, z: st.z - 6.5 };
+  });
+  // the monastery garden: beds the monks tend, by the monastery (a house on the west road)
+  const BEDS = [];
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) BEDS.push({ x: -100 + c * 9, z: -14 + r * 10 });
+  boxField(BEDS.map((b) => [b.x, 0, b.z, 7, 0.7, 3.2, "#6b4a2b"]));
+  BEDS.forEach((b, i) => { place(i % 3 ? "lilies" : "flower-box", { x: b.x - 1.5, z: b.z, y: 0.7, s: 0.42 }); place("lilies", { x: b.x + 1.8, z: b.z, y: 0.7, s: 0.4 }); block(b.x, b.z, 3); });
+  // the farm: a pasture with a fence, by the barn
+  const PASTURE = { x0: -112, x1: -62, z0: 22, z1: 46 };
+  const fence = [];
+  for (let x = PASTURE.x0 - 2; x <= PASTURE.x1 + 2; x += 4) for (const z of [PASTURE.z0 - 2, PASTURE.z1 + 2]) if (!(z === PASTURE.z0 - 2 && x > -78 && x < -66)) fence.push([x, 0, z, 0.8, 3.2, 0.8, "#8a5a36"], [x + 2, 1.6, z, 4, 0.5, 0.4, "#a8744a"]);
+  for (let z = PASTURE.z0 - 2; z <= PASTURE.z1 + 2; z += 4) for (const x of [PASTURE.x0 - 2, PASTURE.x1 + 2]) fence.push([x, 0, z, 0.8, 3.2, 0.8, "#8a5a36"], [x, 1.6, z + 2, 0.4, 0.5, 4, "#a8744a"]);
+  boxField(fence);
+  // the park, the beach and the pier
+  const PARK = { x0: -24, x1: 24, z0: 34, z1: 62 };
+  const BEACH = { x0: SHORE - 20, x1: SHORE - 3, z0: -70, z1: 70 };
+  const pierBits = [];
+  for (let x = SHORE - 8; x <= PIER_END; x += 1.4) pierBits.push([x, PIER_Y - 0.45, 0, 1.25, 0.45, x > PIER_END - 10 ? 12 : PIER_W * 2 + 1.2, (Math.round(x / 1.4) % 2) ? "#9a6a40" : "#86592f"]);
+  for (let x = SHORE - 6; x <= PIER_END; x += 7) for (const z of [-PIER_W - 0.6, PIER_W + 0.6]) pierBits.push([x, -4, z, 0.9, PIER_Y + 3.6, 0.9, "#6e4528"]);
+  for (const z of [-5.6, 5.6]) pierBits.push([PIER_END, -4, z, 0.9, PIER_Y + 5.2, 0.9, "#6e4528"]);
+  boxField(pierBits);
+  const castle = place("sandcastle", { x: 108, z: 40, s: 0.9 }); block(108, 40, 4);
+  castle.userData.grow = 0.3;
+  // the water's height under a point (the sea moves)
+  const waveAt = (x, z, t) => WATER_Y + Math.sin(x * 0.07 + t * 1.1) * 0.32 + Math.sin(z * 0.11 - t * 0.8) * 0.24;
 
   // ── seasons ──
   const LEAVES = {
@@ -168,14 +263,20 @@
     olive: ["#7f9472", "#8fa37f", "#6c8060"], blossom: ["#ffb7cf", "#6fbf5a", "#ffd6e3"], fall: ["#d9631e", "#e6a024", "#b8321e"], gold: ["#e6b43c", "#d98a2a", "#c9a227"],
   };
   const SEASONS = {
-    advent: { label: "Advent", emoji: "🕯️", sky: ["#121845", "#5a4590"], fog: "#3b3270", hemi: ["#a9b4ff", "#3a3050", 0.62], sun: ["#ffd9a0", 0.28], grass: "#3c5a4c", leaves: "dark", stars: 1, windows: true, lanterns: 0.35, fall: null, note: "Twilight, lanterns, the Advent wreath" },
-    christmas: { label: "Christmas", emoji: "⭐", sky: ["#0d1b3a", "#3c5f92"], fog: "#2c4670", hemi: ["#cfe0ff", "#5a6a80", 0.7], sun: ["#e9f0ff", 0.3], grass: "#e9eff4", leaves: "snow", stars: 1, windows: true, lanterns: 0, fall: "snow", note: "Snow, golden windows, the Nativity and star" },
-    lent: { label: "Lent", emoji: "✝️", sky: ["#3a2350", "#c08aa6"], fog: "#7a5a80", hemi: ["#e8c8e8", "#4a3a50", 0.7], sun: ["#ffc8a8", 0.45], grass: "#5c7553", leaves: "olive", stars: 0.3, windows: true, lanterns: 0, fall: null, note: "Purple dusk, candles, olive trees" },
-    easter: { label: "Easter", emoji: "🌅", sky: ["#ffcf7a", "#fff4d0"], fog: "#ffe9b8", hemi: ["#fff6e0", "#8a7a50", 0.95], sun: ["#fff0c0", 0.85], grass: "#7cc25c", leaves: "blossom", stars: 0, windows: false, lanterns: 0, fall: "petals", note: "Golden morning, flowers, white and gold banners" },
-    fall: { label: "Fall", emoji: "🍂", sky: ["#ff9f5a", "#ffe0ac"], fog: "#ffcf98", hemi: ["#fff0d8", "#7a5a40", 0.9], sun: ["#ffd09a", 0.7], grass: "#8f9a4c", leaves: "fall", stars: 0, windows: false, lanterns: 0, fall: "leaves", note: "Amber and red trees, falling leaves" },
-    allsaints: { label: "All Saints", emoji: "😇", sky: ["#2a2a6e", "#f0c46a"], fog: "#8a6a7a", hemi: ["#fff0c8", "#4a4060", 0.8], sun: ["#ffe2a0", 0.55], grass: "#6a8a55", leaves: "gold", stars: 0.6, windows: true, lanterns: 0, fall: "leaves", halo: true, note: "Halo sky, saints with their symbols" },
+    advent: { label: "Advent", emoji: "🕯️", sky: ["#121845", "#5a4590"], fog: "#3b3270", hemi: ["#a9b4ff", "#3a3050", 0.62], sun: ["#ffd9a0", 0.28], grass: "#3c5a4c", sea: "#2a4a86", leaves: "dark", stars: 1, windows: true, lanterns: 0.35, fall: null, note: "Twilight, lanterns, the Advent wreath", hello: ["🕯️", "👋", "🙏"] },
+    christmas: { label: "Christmas", emoji: "⭐", sky: ["#0d1b3a", "#3c5f92"], fog: "#2c4670", hemi: ["#cfe0ff", "#5a6a80", 0.7], sun: ["#e9f0ff", 0.3], grass: "#e9eff4", sea: "#2c5c8e", leaves: "snow", stars: 1, windows: true, lanterns: 0, fall: "snow", note: "Snow, golden windows, the Nativity and star", hello: ["🎄", "⭐", "Christ is born!", "Glorify Him!"] },
+    lent: { label: "Lent", emoji: "✝️", sky: ["#3a2350", "#c08aa6"], fog: "#7a5a80", hemi: ["#e8c8e8", "#4a3a50", 0.7], sun: ["#ffc8a8", 0.45], grass: "#5c7553", sea: "#5a5a9a", leaves: "olive", stars: 0.3, windows: true, lanterns: 0, fall: null, note: "Purple dusk, candles, olive trees", hello: ["🙏", "✝️", "👋"] },
+    easter: { label: "Easter", emoji: "🌅", sky: ["#ffcf7a", "#fff4d0"], fog: "#ffe9b8", hemi: ["#fff6e0", "#8a7a50", 0.95], sun: ["#fff0c0", 0.85], grass: "#7cc25c", sea: "#43a8e0", leaves: "blossom", stars: 0, windows: false, lanterns: 0, fall: "petals", note: "Golden morning, flowers, white and gold banners", hello: ["Christ is risen!", "Indeed He is risen!", "🌸", "🥚"] },
+    fall: { label: "Fall", emoji: "🍂", sky: ["#ff9f5a", "#ffe0ac"], fog: "#ffcf98", hemi: ["#fff0d8", "#7a5a40", 0.9], sun: ["#ffd09a", 0.7], grass: "#8f9a4c", sea: "#3f8cc0", leaves: "fall", stars: 0, windows: false, lanterns: 0, fall: "leaves", note: "Amber and red trees, falling leaves", hello: ["🍂", "🍎", "👋"] },
+    allsaints: { label: "All Saints", emoji: "😇", sky: ["#2a2a6e", "#f0c46a"], fog: "#8a6a7a", hemi: ["#fff0c8", "#4a4060", 0.8], sun: ["#ffe2a0", 0.55], grass: "#6a8a55", sea: "#3f6aa8", leaves: "gold", stars: 0.6, windows: true, lanterns: 0, fall: "leaves", halo: true, note: "Halo sky, saints with their symbols", hello: ["😇", "🙏", "👋"] },
   };
   const seasonProps = {}; // built the first time each season shows
+  const seasonActors = [];
+  function halo(holder, y) {
+    const r = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.28, 6, 20), basic("#ffd54a"));
+    r.rotation.x = Math.PI / 2.4; r.position.set(0, y, -0.4); holder.add(r);
+    return r;
+  }
   function buildSeasonProps(id) {
     const g = new THREE.Group(); scene.add(g);
     const P = (key, o) => place(key, { ...o, parent: g });
@@ -184,32 +285,32 @@
       LAMPS.forEach(([x, z]) => P("hanging-lantern", { x: x + 1.6, z, y: 6.5, s: 0.5 }));
     }
     if (id === "christmas") {
-      P("christmas-tree", { x: -26, z: 6, s: 1.25 });
-      P("bethlehem-star", { x: 0, z: -48, y: 66, s: 1.4 });
-      P("manger", { x: -16, z: -30, s: 0.55 });
-      P("baby", { x: -16, z: -30, y: 1.2, s: 0.5 });
-      [["mary", -20, -29], ["joseph", -12, -29], ["shepherd", -9, -24], ["magi", -23, -24]].forEach(([k, x, z]) => P(k, { x, z, y: FLOOR, ry: angTo(x, z, -16, -30) + 0.4 * Math.sign(x + 16) }));
-      P("angel", { x: -16, z: -34, y: 9, s: 0.95 });
+      P("christmas-tree", { x: -26, z: 8, s: 1.25 });
+      P("bethlehem-star", { x: 0, z: -56, y: 76, s: 1.4 });
+      P("manger", { x: -16, z: -28, s: 0.55 });
+      P("baby", { x: -16, z: -28, y: 1.2, s: 0.5 });
+      [["mary", -20, -27], ["joseph", -12, -27], ["shepherd", -9, -22], ["magi", -23, -22]].forEach(([k, x, z]) => P(k, { x, z, y: FLOOR, ry: angTo(x, z, -16, -28) + 0.4 * Math.sign(x + 16) }));
+      P("angel", { x: -16, z: -32, y: 9, s: 0.95 });
     }
     if (id === "lent") {
       for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; P("votive", { x: Math.sin(a) * 7.6, z: Math.cos(a) * 7.6, y: 3.45, s: 0.55 }); }
-      P("veiled-cross", { x: -6, z: -36, s: 0.6 });
-      P("palms", { x: 6, z: -36, s: 0.6 });
+      P("veiled-cross", { x: -6, z: -46, s: 0.6 });
+      P("palms", { x: 6, z: -46, s: 0.6 });
     }
     if (id === "easter") {
-      P("easter-banner", { x: -7, z: -37, s: 0.75 }); P("easter-banner", { x: 7, z: -37, s: 0.75 });
-      P("paschal-candle", { x: 0, z: -36, s: 0.6 });
+      P("easter-banner", { x: -8, z: -47, s: 0.75 }); P("easter-banner", { x: 8, z: -47, s: 0.75 });
+      P("paschal-candle", { x: 0, z: -44, s: 0.6 });
       [[-30, 16], [30, 8], [-6, 22], [8, 24], [-36, -8]].forEach(([x, z]) => P("lilies", { x, z, s: 0.5 }));
       [[-44, -16], [44, -16]].forEach(([x, z]) => P("flower-box", { x, z: z + 4, y: 3, s: 0.6, ry: angTo(x, z, 0, 0) }));
     }
     if (id === "fall") {
-      [[-38, -14], [38, -14], [-24, 26], [26, 28]].forEach(([x, z]) => P("pumpkins", { x, z, s: 0.55, ry: angTo(x, z, 0, 0) }));
+      [[-38, -14], [38, -14], [-24, 28], [26, 30], [-70, 10], [66, 14]].forEach(([x, z]) => P("pumpkins", { x, z, s: 0.55, ry: angTo(x, z, 0, 0) }));
     }
     if (id === "allsaints") {
-      P("saints-banner", { x: -8, z: -37, s: 0.75 }); P("saints-banner", { x: 8, z: -37, s: 0.75 });
+      P("saints-banner", { x: -9, z: -47, s: 0.75 }); P("saints-banner", { x: 9, z: -47, s: 0.75 });
       // Stand-ins: his people with a halo and a saint's symbol (made in code; his own saints would replace them).
-      [["man", "shield", "St. George", -16], ["woman", "harp", "St. Cecilia", -8], ["monk", "dove", "St. Francis", 0], ["beard", "key", "St. Peter", 8], ["woman", "taper", "St. Lucy", 16]].forEach(([who, sym, , x]) => {
-        const z = -30, h = P(who, { x, z, y: FLOOR });
+      [["man", "shield", -16], ["woman", "harp", -8], ["monk", "dove", 0], ["beard", "key", 8], ["woman", "taper", 16]].forEach(([who, sym, x]) => {
+        const z = -34, h = P(who, { x, z, y: FLOOR });
         halo(h, who === "beard" || who === "monk" ? 8.6 : 8.9);
         const symS = { shield: 0.75, harp: 0.55, dove: 0.28, key: 0.6, taper: 0.45 }[sym];
         const sy = { shield: 2, harp: 0, dove: 6.2, key: 3, taper: 2.4 }[sym];
@@ -219,20 +320,14 @@
     }
     return g;
   }
-  const seasonActors = [];
-  function halo(holder, y) {
-    const r = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.28, 6, 20), basic("#ffd54a"));
-    r.rotation.x = Math.PI / 2.4; r.position.set(0, y, -0.4); holder.add(r);
-    return r;
-  }
 
   // falling things (snow, leaves, petals) and rising lanterns
-  const NFALL = 260, fall = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ color: "#ffffff" }), NFALL);
+  const NFALL = 420, fall = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ color: "#ffffff" }), NFALL);
   fall.frustumCulled = false; scene.add(fall);
-  const fallSeed = Array.from({ length: NFALL }, (_, i) => [((i * 97.3) % 160) - 80, ((i * 53.1) % 70), ((i * 41.7) % 130) - 90, i]);
-  const NLAN = 46, lanterns = new THREE.InstancedMesh(new THREE.BoxGeometry(1.1, 1.4, 1.1), basic("#ffb347", { fog: false }), NLAN);
+  const fallSeed = Array.from({ length: NFALL }, (_, i) => [((i * 97.3) % 300) - 150, ((i * 53.1) % 80), ((i * 41.7) % 260) - 150, i]);
+  const NLAN = 60, lanterns = new THREE.InstancedMesh(new THREE.BoxGeometry(1.1, 1.4, 1.1), basic("#ffb347", { fog: false }), NLAN);
   lanterns.frustumCulled = false; scene.add(lanterns);
-  const lanSeed = Array.from({ length: NLAN }, (_, i) => [((i * 61.7) % 90) - 45, (i * 0.137) % 1, ((i * 29.3) % 70) - 50]);
+  const lanSeed = Array.from({ length: NLAN }, (_, i) => [((i * 61.7) % 160) - 80, (i * 0.137) % 1, ((i * 29.3) % 130) - 80]);
 
   let season = "advent", lanternLevel = 0;
   function setSeason(id) {
@@ -243,7 +338,9 @@
     hemi.color.set(S.hemi[0]); hemi.groundColor.set(S.hemi[1]); hemi.intensity = S.hemi[2];
     sun.color.set(S.sun[0]); sun.intensity = S.sun[1];
     grassMat.color.set(S.grass);
-    stars.visible = S.stars > 0; stars.material.opacity = S.stars;
+    sandMat.color.set(id === "christmas" ? "#eef0ee" : "#e6cf96");
+    seaMat.color.set(S.sea);
+    stars.visible = S.stars > 0;
     haloRings.visible = !!S.halo;
     glows.forEach((m) => (m.visible = S.windows));
     lampGlow.forEach((m) => (m.visible = S.windows));
@@ -257,42 +354,297 @@
     fall.visible = !!S.fall;
     for (let i = 0; i < NFALL; i++) fall.setColorAt(i, new THREE.Color(fc[i % fc.length]));
     if (fall.instanceColor) fall.instanceColor.needsUpdate = true;
-    $("seasonBtn").textContent = S.emoji + " " + S.label;
-    paintSeasonMenu(); paintShelves(); paintCards(); paintBig();
+    paintSeasons(); paintShelves(); paintCards();
+  }
+
+  // ── talk bubbles (emoji over heads), drawn as page elements that follow a 3D point ──
+  const bubbleLayer = $("bubbles"), bubbles = [];
+  function say(obj, text, secs = 2.2, y = 11) {
+    if (!obj || !bubbleLayer || !text) return;
+    let b = bubbles.find((x) => x.obj === obj) || bubbles.find((x) => !x.obj);
+    if (!b) { if (bubbles.length >= 24) b = bubbles.reduce((p, q) => (p.until < q.until ? p : q)); else { const el = document.createElement("div"); el.className = "bubble out"; bubbleLayer.appendChild(el); b = { el }; bubbles.push(b); } }
+    b.obj = obj; b.y = y; b.until = performance.now() / 1000 + secs; b.el.textContent = text; b.el.className = "bubble";
+  }
+  function paintBubbles(now, w, h) {
+    for (const b of bubbles) {
+      if (!b.obj) continue;
+      if (now > b.until || !b.obj.visible) { b.el.className = "bubble out"; if (now > b.until + 0.4) b.obj = null; continue; }
+      b.obj.getWorldPosition(tmp); tmp.y += b.y * (b.obj.scale.y || 1); tmp.project(cam);
+      const onScreen = tmp.z < 1 && Math.abs(tmp.x) < 1.1 && Math.abs(tmp.y) < 1.1;
+      b.el.style.opacity = onScreen ? "" : "0";
+      b.el.style.transform = "translate(" + ((tmp.x * 0.5 + 0.5) * w) + "px," + ((-tmp.y * 0.5 + 0.5) * h) + "px) translate(-50%,-100%)";
+    }
+  }
+
+  // ── animals: his animal models cut into body, legs, wings and tail, so they really walk and flap ──
+  const LEGGED = new Set(["dog", "cat", "goat", "sheep", "cow", "pig", "horse", "rabbit", "squirrel", "chicken", "duck", "goose", "bird"]);
+  const WINGED = new Set(["bird", "chicken", "duck", "goose"]);
+  const TAILED = new Set(["dog", "cat", "goat", "cow", "pig", "horse", "squirrel", "sheep"]);
+  const GULL = { "#3678c4": "#f4f4f0", "#2a60a6": "#9aa3ad", "#478ee0": "#f4f4f0", "#f2efe8": "#ffffff", "#23262e": "#f4f4f0", "#2a2d36": "#f0b828", "#363a45": "#f0a030" };
+  function rigAnimal(id, { s = 0.7, recolor = null } = {}) {
+    const A = D.boxes[id], list = A.boxes, kind = A.kind;
+    const holder = new THREE.Group(), body = new THREE.Group(); holder.add(body); scene.add(holder);
+    const legs = [], wings = [], parts = {};
+    let tail = null;
+    const isLeg = (b) => LEGGED.has(kind) && b[4] <= 0.62 && b[0] <= 1.3 && b[2] <= 1.3 && !b[8];
+    const isWing = (b) => WINGED.has(kind) && !A.parts && !isLeg(b) && b[0] <= 0.55 && Math.abs(b[3]) >= 0.8 && b[2] >= 1.0;
+    const legBoxes = list.filter(isLeg), rest = [];
+    const zs = legBoxes.map((b) => b[5]), zMid = zs.length ? (Math.min(...zs) + Math.max(...zs)) / 2 : 0, zSpread = zs.length ? Math.max(...zs) - Math.min(...zs) : 0;
+    const legGroups = new Map(), wingGroups = new Map(), partGroups = new Map();
+    for (const b of list) {
+      if (isLeg(b)) { const k = Math.sign(b[3]) + "," + (zSpread > 0.8 ? Math.sign(b[5] - zMid) : 0); (legGroups.get(k) || legGroups.set(k, []).get(k)).push(b); }
+      else if (b[8] && A.parts?.[b[8]]) (partGroups.get(b[8]) || partGroups.set(b[8], []).get(b[8])).push(b);
+      else if (isWing(b)) { const k = Math.sign(b[3]); (wingGroups.get(k) || wingGroups.set(k, []).get(k)).push(b); }
+      else rest.push(b);
+    }
+    if (TAILED.has(kind)) {
+      const cand = rest.filter((b) => b[0] <= 1.0 && b[6] && b[5] < -1).sort((p, q) => (p[5] - p[2] / 2) - (q[5] - q[2] / 2))[0];
+      if (cand) { rest.splice(rest.indexOf(cand), 1); const piv = [cand[3], cand[4] + cand[1] * 0.85, cand[5] + cand[2] / 2]; const g = new THREE.Group(); g.position.set(...piv); g.add(new THREE.Mesh(boxesGeo([cand], ...piv, recolor), voxMat)); body.add(g); tail = g; }
+    }
+    body.add(new THREE.Mesh(boxesGeo(rest, 0, 0, 0, recolor), voxMat));
+    for (const [k, bs] of legGroups) {
+      const piv = [bs.reduce((a, b) => a + b[3], 0) / bs.length, Math.max(...bs.map((b) => b[4] + b[1])), bs.reduce((a, b) => a + b[5], 0) / bs.length];
+      const g = new THREE.Group(); g.position.set(...piv); g.add(new THREE.Mesh(boxesGeo(bs, ...piv, recolor), voxMat)); body.add(g);
+      const [sx, sz] = k.split(",").map(Number);
+      legs.push({ g, phase: (sx > 0) !== (sz > 0) ? Math.PI : 0 });
+    }
+    for (const [sx, bs] of wingGroups) {
+      const b0 = bs[0], piv = [sx * (Math.abs(b0[3]) - b0[0] / 2), b0[4] + b0[1] * 0.92, b0[5]];
+      const g = new THREE.Group(); g.position.set(...piv); g.add(new THREE.Mesh(boxesGeo(bs, ...piv, recolor), voxMat)); body.add(g);
+      wings.push({ g, side: sx });
+    }
+    for (const [name, bs] of partGroups) {
+      const piv = A.parts[name], g = new THREE.Group(); g.position.set(...piv); g.add(new THREE.Mesh(boxesGeo(bs, ...piv, recolor), voxMat)); body.add(g);
+      parts[name] = g; if (name !== "head") wings.push({ g, side: name === "wingL" ? -1 : 1 });
+    }
+    holder.scale.setScalar(s * (A.scale || 1));
+    return { id, kind, holder, body, legs, wings, tail, parts };
   }
 
   // ── the people ──
-  // Pose frames in his "<body>-poses" files: 0 stand, 2-3 walk, 4 kneel, 5 sit, 6 wave, 7 reach, 11 hold.
-  const POSE = { stand: 0, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, hold: 11 };
+  // Pose frames in his "<body>-poses" files: 0 stand, 2-3 walk, 4 kneel, 5 sit, 6 wave, 7 reach, 11 hold. His other
+  // people come as an idle file (2 frames) and a walk file (2 to 8 frames).
+  const POSE = { stand: 0, kneel: 4, sit: 5, wave: 6, reach: 7, hold: 11 };
+  const WALK_OF = { monk: "monkWalk", nun: "nunWalk", rpriest: "rpriestWalk", server: "serverWalk" };
   const posed = (key) => D.models[key].frames.length >= 12;
+  const ITEM_LOOK = { bread: [0.4, 3.2], basket: [0.42, 2.6], bouquet: [0.5, 3.0] };
   const actors = [];
   function person(key, role, opts = {}) {
     const h = place(key, { x: opts.x ?? 0, z: opts.z ?? 0, y: FLOOR });
-    const a = { key, role, h, mesh: h.userData.mesh, x: opts.x ?? 0, z: opts.z ?? 0, ry: 0, poke: -9, kid: !!opts.kid, ...opts };
+    const a = { key, walkKey: WALK_OF[key] || null, role, h, mesh: h.userData.mesh, x: opts.x ?? 0, z: opts.z ?? 0, y: FLOOR, face: 0, ry: 0, poke: -9, kid: key === "child" || key === "girl",
+      speed: key === "child" || key === "girl" ? 11 : key === "grandpa" || key === "grandma" ? 6 : 8.5, todo: [], task: null, walked: 0, seed: Math.random() * 10, item: null, itemMesh: null, gather: false, ...opts };
     h.userData.actor = a; a.mesh.userData.actor = a;
     actors.push(a);
     return a;
   }
-  // strollers walk around the square on a ring; in a breakdown they sit or stand; in a solo they gather by the musician
-  person("child", "stroll", { kid: true, r: 19, a0: 0, dir: 1, calm: { x: -13.5, z: 13.2, pose: "sit", y: 1.2 }, gather: 0 });
-  person("girl", "stroll", { kid: true, r: 19, a0: 2.1, dir: 1, calm: { x: -10.5, z: 14.4, pose: "sit", y: 1.2 }, gather: 1 });
-  person("woman", "stroll", { r: 23, a0: 4, dir: -1, calm: { x: 10.5, z: 14.4, pose: "sit", y: 1.2 }, gather: 2 });
-  person("man", "stroll", { r: 23, a0: 1, dir: -1, calm: { x: 7.5, z: 9.5, pose: "stand" }, gather: 3 });
-  person("grandpa", "stroll", { r: 14, a0: 3, dir: 1, slow: true, calm: { x: 13.5, z: 13.2, pose: "stand" }, gather: 4 });
-  // jobs
-  const baker = person("woman", "baker", { x: BAKERY[0] + 3, z: BAKERY[1] + 3 });
-  const breadInHand = place("bread", { x: -2.4, y: 3.2, z: 2.2, s: 0.4, parent: baker.mesh });
-  person("girl", "garden", { kid: true, x: FLOWERS[0] - 3.2, z: FLOWERS[1] + 2.2 });
-  person("man", "ringer", { x: BELL[0] - 4, z: BELL[1] + 5 });
-  person("child", "pet", { kid: true, x: -14.2, z: 17.5 });
-  person("priest", "priest", { x: 0, z: -39 });
-  person("grandma", "watch", { x: -15.5, z: 10 });
+  function hold(a, item) {
+    a.item = item;
+    if (!item) { if (a.itemMesh) a.itemMesh.visible = false; return; }
+    const [s, y] = ITEM_LOOK[item] || [0.4, 3];
+    if (!a.itemMesh) a.itemMesh = place(item, { x: -2.3, y, z: 2.1, s, parent: a.mesh });
+    a.itemMesh.userData.mesh.geometry = geoOf(item); a.itemMesh.scale.setScalar(s); a.itemMesh.position.y = y; a.itemMesh.visible = true;
+  }
+  const isFree = (b) => b && !b.hidden && !b.busy && b.role === "resident" && !b.gather;
+
+  // ── walking: steer round the props, stay on land (or on the pier), keep out of each other's way ──
+  function firstBlock(ax, az, tx, tz) {
+    const vx = tx - ax, vz = tz - az, L2 = vx * vx + vz * vz; if (L2 < 1) return null;
+    let best = null, bestT = 1;
+    for (const o of OB) {
+      const r = o.r + 1.6, fx = ax - o.x, fz = az - o.z;
+      if (fx * fx + fz * fz < r * r) continue; // already touching it: the push-out handles that
+      const b = fx * vx + fz * vz, c = fx * fx + fz * fz - r * r, disc = b * b - L2 * c;
+      if (disc < 0) continue;
+      const t = (-b - Math.sqrt(disc)) / L2;
+      if (t > 0 && t < bestT) { bestT = t; best = o; }
+    }
+    return best;
+  }
+  function onLand(a) {
+    if (a.x > SHORE) {
+      const pierW = a.x > PIER_END - 10 ? 5.6 : PIER_W;
+      if (Math.abs(a.z) <= pierW && a.x <= PIER_END) return;
+      if (a.x < SHORE + 3 && Math.abs(a.z) < pierW + 3) { a.z = clamp(a.z, -pierW, pierW); return; }
+      a.x = SHORE;
+    }
+    a.x = clamp(a.x, -150, PIER_END); a.z = clamp(a.z, -140, 120);
+  }
+  function pushOut(a, pad = 0.9) {
+    for (const o of OB) { const dx = a.x - o.x, dz = a.z - o.z, d = Math.hypot(dx, dz), r = o.r + pad; if (d < r && d > 0.001) { a.x = o.x + dx / d * r; a.z = o.z + dz / d * r; } }
+  }
+  /** Walk toward (tx, tz). Returns true while still on the way. */
+  function walkTo(a, tx, tz, dt, speed = a.speed) {
+    // a spot inside a prop (a ball under a bench, a stop by a house) means "next to it"
+    for (const o of OB) { const ox = tx - o.x, oz = tz - o.z, od = Math.hypot(ox, oz), r = o.r + 1.3; if (od < r) { if (od < 0.01) { tx = o.x + r; } else { tx = o.x + ox / od * r; tz = o.z + oz / od * r; } } }
+    let gx = tx, gz = tz;
+    const o = firstBlock(a.x, a.z, tx, tz);
+    if (o) {
+      const vx = tx - a.x, vz = tz - a.z, L = Math.hypot(vx, vz), cx = o.x - a.x, cz = o.z - a.z;
+      const side = (vx * cz - vz * cx) > 0 ? -1 : 1;
+      gx = o.x + (-vz / L) * side * (o.r + 4); gz = o.z + (vx / L) * side * (o.r + 4);
+    }
+    const dx = gx - a.x, dz = gz - a.z, d = Math.hypot(dx, dz);
+    const left = Math.hypot(tx - a.x, tz - a.z);
+    if (left < 0.6) return false;
+    // stuck (pushed back every step) for 5 seconds: give up on that spot
+    const key = Math.round(tx) + "," + Math.round(tz);
+    if (a.wKey !== key) { a.wKey = key; a.wBest = left; a.wT = 0; }
+    else if (left < a.wBest - 0.3) { a.wBest = left; a.wT = 0; }
+    else if ((a.wT += dt) > 5) return false;
+    const st = Math.min(d, speed * dt);
+    a.x += (dx / d) * st; a.z += (dz / d) * st; a.walked += st;
+    a.face = Math.atan2(dx, dz);
+    return true;
+  }
+  function separate() {
+    const list = actors.filter((a) => !a.hidden && !a.noBump && a.h.visible);
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+      const p = list[i], q = list[j], dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz), r = (p.kid || q.kid) ? 2.1 : 2.5;
+      if (d < r && d > 0.001) { const push = (r - d) / 2, nx = dx / d, nz = dz / d; if (!p.pinned) { p.x -= nx * push; p.z -= nz * push; } if (!q.pinned) { q.x += nx * push; q.z += nz * push; } }
+    }
+  }
+
+  // ── things to do. Each task: { do, … }; run() returns { pose, moving } until it sets task.done. ──
+  const POIS = [
+    () => ({ x: rnd(-26, 26), z: rnd(-26, 26) }), () => ({ x: rnd(PARK.x0, PARK.x1), z: rnd(PARK.z0, PARK.z1) }), () => ({ x: rnd(BEACH.x0, BEACH.x1), z: rnd(-50, 50) }),
+    () => ({ x: rnd(52, 98), z: rnd(-20, -12) }), () => ({ x: rnd(-10, 10), z: rnd(-46, -40) }), () => ({ x: rnd(-70, -60), z: rnd(-10, 14) }), () => ({ x: SHORE + rnd(4, 40), z: rnd(-2, 2) }),
+  ];
+  const HELLO = ["👋", "😊", "🙂", "☀️", "🎵", "😄", "👍"], THANKS = ["🙏", "❤️", "😊", "Thank you!"], CHAT = ["😄", "☀️", "🎵", "🐟", "🌸", "😂", "👍", "⛪", "🍞", "🐶", "🙏", "🤗"];
+  const GIFT = { bread: "🍞", bouquet: "💐", basket: "🧺" };
+  function nextResidentTask(a, calm) {
+    const r = Math.random(), home = houses[a.home];
+    if (a.item) return { do: "inside", house: a.home, t: rnd(12, 26) };
+    if (calm || r < 0.12) { const seat = seats.find((s) => !s.who); if (seat) return { do: "sit", seat, t: rnd(10, 22) }; }
+    if (r < 0.3) return { do: "inside", house: a.home, t: rnd(10, 30) };
+    if (r < 0.48) { const st = Math.random() < 0.35 ? { x: BAKERY.x + Math.sin(bakeryRy) * 5, z: BAKERY.z + Math.cos(bakeryRy) * 5, item: "bread", seller: baker, sell: "🍞" } : (() => { const s = pick(STALLS); return { x: s.front.x, z: s.front.z, item: s.item, seller: s.seller, sell: s.sell }; })(); return { do: "buy", ...st }; }
+    if (r < 0.62) { const to = pick(actors.filter((b) => b !== a && isFree(b) && dist(a, b) < 120)); if (to) return { do: "give", to, item: pick(["bread", "bouquet", "basket"]), t0: null }; }
+    if (r < 0.78) { const w = actors.filter((b) => b !== a && isFree(b) && dist(a, b) < 50).sort((p, q) => dist(a, p) - dist(a, q))[0]; if (w) return { do: "chat", with: w }; }
+    const p = pick(POIS)();
+    return { do: "go", x: p.x, z: p.z, then: { do: "wait", t: rnd(2, 6), pose: Math.random() < 0.2 && a.kid ? "wave" : "stand" } };
+    void home;
+  }
+  function run(a, task, dt, now, M) {
+    const sp = a.speed * (M.calm ? 0.6 : 1);
+    switch (task.do) {
+      case "go": {
+        const moving = walkTo(a, task.x, task.z, dt, sp);
+        if (!moving) task.done = true;
+        return { pose: "stand", moving };
+      }
+      case "wait": {
+        task.left ??= task.t; task.left -= dt; if (task.left <= 0) task.done = true;
+        if (task.face) a.face = angTo(a.x, a.z, task.face.x, task.face.z);
+        return { pose: task.pose || "stand" };
+      }
+      case "inside": {
+        const H = houses[task.house], door = H.door;
+        if (!task.phase) { if (walkTo(a, door.x, door.z, dt, sp)) return { moving: true }; task.phase = 1; task.k = 0; }
+        if (task.phase === 1) { // step in through the door
+          task.k += dt * 1.8; a.face = H.ry + Math.PI; const k = clamp(task.k);
+          a.x = lerp(door.x, H.x + Math.sin(H.ry) * 8, k); a.z = lerp(door.z, H.z + Math.cos(H.ry) * 8, k); a.scale = 1 - k * 0.9;
+          if (k >= 1) { task.phase = 2; task.left = task.t; a.hidden = true; H.inside++; if (a.item) hold(a, null); say(H.h, pick(["💡", "🏠", "🍲", "😴", "🎵"]), 1.4, 26); }
+          return { moving: true };
+        }
+        if (task.phase === 2) { task.left -= dt; if (task.left <= 0 || a.callOut) { task.phase = 3; task.k = 0; a.hidden = false; H.inside--; } return {}; }
+        task.k += dt * 1.8; a.face = H.ry; const k = clamp(task.k);
+        a.x = lerp(H.x + Math.sin(H.ry) * 8, door.x, k); a.z = lerp(H.z + Math.cos(H.ry) * 8, door.z, k); a.scale = 0.1 + k * 0.9;
+        if (k >= 1) { a.scale = 1; task.done = true; }
+        return { moving: true };
+      }
+      case "sit": {
+        const s = task.seat;
+        if (s.who && s.who !== a) { task.done = true; return {}; }
+        s.who = a;
+        if (!task.seated) { if (walkTo(a, s.x + Math.sin(s.ry) * 2.4, s.z + Math.cos(s.ry) * 2.4, dt, sp)) return { moving: true }; task.seated = true; task.left = task.t; }
+        a.x = s.x; a.z = s.z; a.face = s.ry; a.pinned = true; a.noBump = true;
+        task.left -= dt; if (task.left <= 0 && !M.calm) { task.done = true; s.who = null; a.pinned = false; a.noBump = false; a.x += Math.sin(s.ry) * 2.6; a.z += Math.cos(s.ry) * 2.6; }
+        if (Math.random() < dt * 0.05) say(a.h, pick(CHAT));
+        return { pose: posed(a.key) ? "sit" : "stand", y: posed(a.key) ? 1.2 : 0 };
+      }
+      case "buy": {
+        const seller = task.seller;
+        if (!task.there) { if (walkTo(a, task.x, task.z, dt, sp)) return { moving: true }; task.there = true; task.left = 2.4; say(a.h, pick(HELLO)); }
+        a.face = angTo(a.x, a.z, seller.x, seller.z); seller.face = angTo(seller.x, seller.z, a.x, a.z); seller.serving = now;
+        task.left -= dt;
+        if (task.left < 1.4 && !task.got) { task.got = true; say(seller.h, task.sell); hold(a, task.item); }
+        if (task.left <= 0) { say(a.h, pick(THANKS)); task.done = true; }
+        return { pose: task.got ? "hold" : "stand" };
+      }
+      case "give": {
+        const to = task.to;
+        task.age = (task.age || 0) + dt;
+        if (!to || to.hidden || task.age > 40) { task.done = true; return {}; }
+        if (!task.item0) { task.item0 = true; hold(a, task.item); }
+        if (!task.met) {
+          if (dist(a, to) > 4) { walkTo(a, to.x, to.z, dt, sp); if (dist(a, to) < 24 && !task.waved) { task.waved = true; say(a.h, pick(HELLO)); to.busy = true; to.task = { do: "recv", from: a }; } return { moving: true, pose: "hold" }; }
+          task.met = true; task.left = 2.6; say(a.h, GIFT[task.item]);
+        }
+        a.face = angTo(a.x, a.z, to.x, to.z);
+        task.left -= dt;
+        if (task.left < 1.5 && a.item) { hold(a, null); hold(to, task.item); say(to.h, pick(THANKS)); }
+        if (task.left <= 0) { task.done = true; to.busy = false; if (to.task?.do === "recv") to.task.done = true; }
+        return { pose: a.item ? "hold" : "wave" };
+      }
+      case "recv": {
+        const g = task.from; if (!g || g.task?.do !== "give") { task.done = true; a.busy = false; return {}; }
+        a.face = angTo(a.x, a.z, g.x, g.z);
+        return { pose: a.item ? "hold" : "stand" };
+      }
+      case "chat": {
+        const w = task.with; task.age = (task.age || 0) + dt;
+        if (!w || w.hidden || task.age > 30) { task.done = true; return {}; }
+        if (!task.met) {
+          if (!task.asked) { task.asked = true; w.busy = true; w.task = { do: "chatwith", with: a }; }
+          if (dist(a, w) > 4.2) { walkTo(a, w.x, w.z, dt, sp); return { moving: true }; }
+          task.met = true; task.left = rnd(5, 8); task.turn = 0;
+        }
+        a.face = angTo(a.x, a.z, w.x, w.z); w.face = angTo(w.x, w.z, a.x, a.z);
+        task.left -= dt; task.tick = (task.tick || 0) - dt;
+        if (task.tick <= 0) { task.tick = 1.6; const hello = SEASONS[season].hello; say((task.turn++ % 2 ? w : a).h, task.turn < 2 ? pick(hello) : pick(CHAT), 1.5); }
+        if (task.left <= 0) { task.done = true; w.busy = false; if (w.task?.do === "chatwith") w.task.done = true; }
+        return { pose: task.turn % 4 === 1 ? "wave" : "stand" };
+      }
+      case "chatwith": {
+        const w = task.with; if (!w || w.task?.do !== "chat") { task.done = true; a.busy = false; return {}; }
+        a.face = angTo(a.x, a.z, w.x, w.z);
+        return { pose: "stand" };
+      }
+      default: task.done = true; return {};
+    }
+  }
+
+  // ── who lives here and what they do ──
+  let homeN = 0;
+  const resident = (key, o = {}) => { const h = houses[homeN++ % houses.length]; return person(key, "resident", { x: h.door.x, z: h.door.z, home: h.i, ...o }); };
+  ["man", "woman", "grandpa", "man", "woman", "beard", "woman", "man", "girl", "child", "grandpa", "woman"].forEach((k) => resident(k));
+  // workers
+  const baker = person("woman", "baker", { x: BAKERY.x - Math.sin(bakeryRy) * 4, z: BAKERY.z - Math.cos(bakeryRy) * 4, pinned: true });
+  hold(baker, "bread");
+  STALLS.forEach((st, i) => { st.seller = person(["man", "woman", "beard"][i], "seller", { x: st.back.x, z: st.back.z, pinned: true, stall: st }); });
+  const gardener = person("girl", "gardener", { x: FLOWERS.x - 3.4, z: FLOWERS.z + 2.4, pinned: true });
+  const ringer = person("man", "ringer", { x: BELL.x - 4, z: BELL.z + 6, pinned: true });
+  const grandma = person("grandma", "feeder", { x: -16, z: 8, pinned: true });
+  const priest = person("priest", "priest", { x: CHURCH_DOOR.x, z: CHURCH_DOOR.z });
+  const server = person("server", "follower", { x: CHURCH_DOOR.x + 3, z: CHURCH_DOOR.z + 3, lead: priest, gap: 4.5 });
+  const rpriest = person("rpriest", "rpriest", { x: 40, z: 6 });
+  const mail = person("beard", "mail", { x: 60, z: 4 }); hold(mail, "basket");
+  const monks = [person("monk", "monk", { x: -86, z: -6 }), person("monk", "monk", { x: -78, z: 8 })];
+  const nun = person("nun", "nun", { x: -20, z: -30 });
+  const line = [person("child", "follower", { lead: nun, gap: 3.6, x: -20, z: -27 }), person("girl", "follower", { x: -20, z: -24, gap: 3.4 }), person("child", "follower", { x: -20, z: -21, gap: 3.4 })];
+  line[1].lead = line[0]; line[2].lead = line[1];
+  const tag = [person("child", "tag", { x: -10, z: 44 }), person("girl", "tag", { x: 8, z: 50 }), person("child", "tag", { x: 0, z: 56 })];
+  let itKid = tag[0];
+  const fetcher = person("girl", "fetch", { x: 14, z: 40 });
+  const builders = [person("child", "builder", { x: 104, z: 40, pinned: true }), person("girl", "builder", { x: 111, z: 37, pinned: true })];
+  const shepherd = person("girl", "shepherd", { x: -86, z: 34 });
+  const fishers = [person("man", "fisher", { x: PIER_END - 2, z: -4.2, pinned: true, noBump: true }), person("child", "fisher", { x: PIER_END - 2, z: 4.2, pinned: true, noBump: true })];
+  const rowers = [person("man", "rower", { noBump: true }), person("woman", "rower", { noBump: true })];
   // the musicians: one shows by the fountain for each solo
-  const STAGE = [0, 9.8];
+  const STAGE = { x: 0, z: 12.5 };
   const musicians = {
-    leadSolo: person("woman", "musician", { name: "St. Cecilia", x: STAGE[0], z: STAGE[1] }),
-    bass: person("beard", "musician", { name: "the bassist", x: STAGE[0], z: STAGE[1] }),
-    drums: person("man", "musician", { name: "the drummer", x: STAGE[0], z: STAGE[1] }),
+    leadSolo: person("woman", "musician", { name: "St. Cecilia", x: STAGE.x, z: STAGE.z, noBump: true, pinned: true }),
+    bass: person("beard", "musician", { name: "the bassist", x: STAGE.x, z: STAGE.z, noBump: true, pinned: true }),
+    drums: person("man", "musician", { name: "the drummer", x: STAGE.x, z: STAGE.z, noBump: true, pinned: true }),
   };
   musicians.perc = musicians.drums;
   halo(musicians.leadSolo.h, 8.9);
@@ -300,7 +652,49 @@
   place("upright-bass", { x: 3.2, z: 1.0, s: 0.6, ry: -0.3, parent: musicians.bass.mesh });
   const drum = place("drum", { x: 0, z: 3.4, s: 0.7, parent: musicians.drums.mesh });
   Object.values(musicians).forEach((m) => { m.h.visible = false; m.show = 0; });
-  const GATHER = [[-7.5, 8.5], [7.5, 8.5], [-5.5, 14], [5.5, 14], [0, 15.5]];
+
+  // boats, oars, fishing rods, the ball, a jumping fish
+  const wood = lam("#8a5a36");
+  const boats = rowers.map((r, i) => {
+    const g = new THREE.Group(); scene.add(g);
+    const hull = place("rowboat", { s: 1.15, parent: g });
+    const oars = [-1, 1].map((sx) => { const piv = new THREE.Group(); piv.position.set(sx * 3.9, 2.9, 0.5); const o = new THREE.Mesh(box, wood); o.scale.set(0.35, 0.35, 9); o.position.set(sx * 3.4, -1.2, 0); o.rotation.z = sx * 0.35; piv.add(o); g.add(piv); return piv; });
+    g.add(r.h); r.h.position.set(0, 0.9, -0.6); r.inBoat = true;
+    return { g, hull, oars, rower: r, cx: 168, cz: i ? 44 : -40, rx: 30 - i * 6, rz: 20 + i * 4, a: i * 2.5, dir: i ? -1 : 1, v: 0 };
+  });
+  const rods = fishers.map((f) => {
+    const rod = new THREE.Mesh(box, lam("#3b2a1a")); rod.scale.set(0.3, 0.3, 11); scene.add(rod);
+    const lineM = new THREE.Mesh(box, basic("#f4f4f0")); scene.add(lineM);
+    const bob = new THREE.Mesh(new THREE.SphereGeometry(0.55, 8, 6), lam("#e0302a")); scene.add(bob);
+    return { f, rod, line: lineM, bob, next: rnd(6, 14), bite: 0, catchT: -9 };
+  });
+  const fishMesh = new THREE.Group(); scene.add(fishMesh); fishMesh.visible = false;
+  [[1.2, 0.7, 2.4, 0, 0, 0, "#f08a28"], [0.2, 1.0, 0.9, 0, 0, -1.5, "#f0a848"], [0.3, 0.3, 0.3, 0.45, 0.15, 0.8, "#111111"]].forEach(([w, h, d, x, y, z, c]) => { const m = new THREE.Mesh(box, lam(c)); m.scale.set(w, h, d); m.position.set(x, y, z); fishMesh.add(m); });
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.8, 10, 8), lam("#e8442e")); scene.add(ball); ball.position.set(14, 0.8, 42);
+
+  // animals
+  const animals = [];
+  const animal = (id, brain, o = {}) => { const r = rigAnimal(id, o); const a = { ...r, brain, x: o.x ?? 0, z: o.z ?? 0, y: 0, walked: 0, face: rnd(0, 6), ry: 0, step: rnd(0, 6), speed: o.speed ?? 6, poke: -9, todo: null, region: o.region, ...o }; a.holder.position.set(a.x, 0, a.z); a.holder.userData.animal = a; a.holder.traverse((m) => { if (m.isMesh) m.userData.animal = a; }); animals.push(a); return a; };
+  const pup = animal("dog-a", "fetch", { x: 10, z: 46, speed: 15 });
+  animal("dog-b", "wander", { x: 30, z: 20, region: { x0: -40, x1: 60, z0: -30, z1: 60 }, speed: 10 });
+  animal("dog-c", "follow", { x: 62, z: 8, lead: mail, gap: 5, speed: 12 });
+  animal("cat-a", "cat", { x: -40, z: 14, region: { x0: -60, x1: -10, z0: -20, z1: 30 }, speed: 7 });
+  animal("cat-b", "cat", { x: 50, z: -10, region: { x0: 30, x1: 100, z0: -40, z1: 20 }, speed: 7 });
+  animal("rabbit-a", "hop", { x: -10, z: 58, region: PARK, speed: 8, s: 0.6 });
+  animal("rabbit-c", "hop", { x: -80, z: -20, region: { x0: -104, x1: -66, z0: -22, z1: 12 }, speed: 8, s: 0.6 });
+  animal("squirrel-a", "scurry", { x: 24, z: 60, s: 0.55, speed: 18 });
+  animal("squirrel-b", "scurry", { x: -30, z: 40, s: 0.55, speed: 18 });
+  for (const [id, x, z] of [["chicken-a", -74, 30], ["chicken-c", -70, 36], ["chicken-a", -78, 40]]) animal(id, "peck", { x, z, region: { x0: -86, x1: -64, z0: 24, z1: 44 }, speed: 5, s: 0.5 });
+  for (const [id, x, z] of [["sheep-a", -96, 30], ["sheep-b", -100, 40], ["goat-a", -90, 42], ["cow-a", -106, 28], ["pig-a", -84, 26], ["horse-c", -104, 40]]) animal(id, "graze", { x, z, region: PASTURE, speed: 3.5, s: id === "cow-a" || id === "horse-c" ? 0.6 : 0.7 });
+  for (const [id, x, z] of [["duck-a", 140, 12], ["duck-c", 146, 20], ["duck-a", 150, 8]]) animal(id, "swim", { x, z, region: { x0: SHORE + 8, x1: SHORE + 40, z0: 8, z1: 40 }, speed: 3, s: 0.5 });
+  animal("goose-a", "waddle", { x: 112, z: -20, region: { x0: BEACH.x0, x1: BEACH.x1, z0: -50, z1: -5 }, speed: 4, s: 0.55 });
+  const gosling = animal("goose-d", "follow", { x: 114, z: -24, speed: 5, s: 0.55, gap: 3.5 });
+  gosling.lead = animals[animals.length - 2];
+  // birds: songbirds land around grandma and on roofs; gulls circle the sea and sit on the pier
+  const birds = [];
+  for (let i = 0; i < 4; i++) birds.push(animal(i % 2 ? "bird-c" : "bird-b", "bird", { s: 0.55, x: rnd(-30, 30), z: rnd(-30, 30), fly: true, alt: 30, song: true }));
+  for (let i = 0; i < 4; i++) birds.push(animal("bird-b", "bird", { s: 0.75, recolor: GULL, x: 150 + i * 6, z: rnd(-40, 40), fly: true, alt: 34, gull: true }));
+  const ANIMAL_SAYS = { dog: ["🐶 Woof!", "🐾", "🦴"], cat: ["🐱 Meow", "😺", "💤"], rabbit: ["🐰", "🥕"], chicken: ["🐔 Cluck!", "🥚"], duck: ["🦆 Quack!"], goose: ["Honk!"], sheep: ["🐑 Baa!"], goat: ["🐐 Meh!"], cow: ["🐮 Moo!"], pig: ["🐷 Oink!"], horse: ["🐴 Neigh!"], bird: ["🐦 Tweet!", "🎵"], squirrel: ["🐿️", "🌰"] };
 
   // ── the music clock ──
   let ctx = null, cur = null, paused = false, started = false;
@@ -313,27 +707,237 @@
     return { beat: wall * (72 / 60), sec: paused ? "paused" : "idle", bpb: 4, live: false };
   }
 
+  // ── one person's frame ──
+  function frameOf(a, name, moving, now) {
+    if (posed(a.key)) return [a.key, moving ? (Math.floor(a.walked / 1.7) & 1 ? 3 : 2) : POSE[name] ?? 0];
+    if (moving && a.walkKey) { const n = D.models[a.walkKey].frames.length; return [a.walkKey, Math.floor(a.walked / (n > 2 ? 0.9 : 1.7)) % n]; }
+    const n = D.models[a.key].frames.length; return [a.key, Math.floor(now * 1.3 + a.seed) % n];
+  }
+  function gatherSpot(a) { // a ring round the musician, kids in front
+    const i = actors.filter((b) => b.gather).indexOf(a), ang = -1.2 + (i % 9) * 0.3, r = 8 + Math.floor(i / 9) * 4.5 + (a.kid ? 0 : 2);
+    return { x: STAGE.x + Math.sin(ang) * r, z: STAGE.z + 4 + Math.cos(ang) * r * 0.8 };
+  }
+  function stepPerson(a, dt, now, M) {
+    let pose = "stand", moving = false, y = 0, tilt = 0, lean = 0;
+    const r = a.role;
+    // in a solo, the free people near the square come round the musician (and go back to what they were doing after)
+    const canGather = (r === "resident" || r === "tag" || r === "fetch") && !a.hidden && !a.busy && !(a.task && (a.task.do === "inside" && a.task.phase)) && Math.hypot(a.x, a.z) < 75;
+    if (M.solo && (canGather || a.gather)) {
+      if (!a.gather) { a.gather = true; if (a.task?.do === "sit") { a.task.seat.who = null; a.pinned = a.noBump = false; a.task = null; } }
+      const g = gatherSpot(a); moving = walkTo(a, g.x, g.z, dt, a.speed * 1.2);
+      if (!moving) { a.face = angTo(a.x, a.z, STAGE.x, STAGE.z); pose = a.kid && (M.bi >> 2) % 2 ? "wave" : "stand"; y = M.live ? 0.5 * Math.abs(Math.sin(Math.PI * M.b)) : 0; }
+      return { pose, moving, y };
+    }
+    a.gather = false;
+    if (r === "resident" || r === "mailbox") {
+      if (!a.task || a.task.done) { a.busy = false; a.task = a.todo.shift() || nextResidentTask(a, M.calm); }
+      const o = run(a, a.task, dt, now, M); if (a.task.done && a.task.then) a.todo.unshift(a.task.then);
+      return { pose: o.pose || "stand", moving: !!o.moving, y: o.y || 0 };
+    }
+    if (r === "baker" || r === "seller") {
+      const st = a.stall;
+      if (!(now - (a.serving || -9) < 3)) a.face = r === "baker" ? bakeryRy : 0;
+      pose = now - (a.serving || -9) < 2 ? "reach" : (M.bi % 8 < 1 && M.live ? "wave" : "stand");
+      if (Math.random() < dt * 0.04) say(a.h, st ? st.sell : "🍞");
+      return { pose };
+    }
+    if (r === "gardener") { a.face = angTo(a.x, a.z, FLOWERS.x, FLOWERS.z); return { pose: M.solo ? "wave" : "kneel", tilt: M.calm ? 0 : Math.sin(M.b * Math.PI) * 0.06 }; }
+    if (r === "ringer") { a.face = angTo(a.x, a.z, BELL.x, BELL.z); return { pose: !M.calm && M.live && (M.bi % 2 === 0) && M.frac < 0.5 ? "reach" : "stand" }; }
+    if (r === "feeder") { // grandma tosses crumbs on the beat; songbirds come down round her
+      a.face = 0.4; lean = M.live && M.frac < 0.3 && M.bi % 2 === 0 ? 0.12 : 0;
+      if (Math.random() < dt * 0.06) say(a.h, pick(["🍞", "🐦", "😊"]));
+      return { pose: "stand", lean };
+    }
+    if (r === "priest") { // church → square → bless someone → back → inside the church a while
+      if (!a.task || a.task.done) {
+        const st = a.state = ((a.state ?? -1) + 1) % 4;
+        if (st === 0) a.task = { do: "go", x: rnd(-14, 14), z: rnd(16, 26) };
+        else if (st === 1) { const w = actors.filter((b) => b.role === "resident" && !b.hidden && !b.busy && dist(a, b) < 60)[0]; a.task = w ? { do: "bless", w } : { do: "wait", t: 3, pose: "wave" }; }
+        else if (st === 2) a.task = { do: "go", x: CHURCH_DOOR.x, z: CHURCH_DOOR.z };
+        else a.task = { do: "wait", t: 14, pose: "stand", hide: true };
+      }
+      if (a.task.do === "bless") {
+        const w = a.task.w; a.task.age = (a.task.age || 0) + dt;
+        if (dist(a, w) > 4.5 && a.task.age < 20) { walkTo(a, w.x, w.z, dt); return { moving: true }; }
+        if (!a.task.said) { a.task.said = true; a.task.left = 2.4; say(a.h, "✝️"); w.busy = true; setTimeout(() => say(w.h, "🙏"), 700); }
+        a.face = angTo(a.x, a.z, w.x, w.z); w.face = angTo(w.x, w.z, a.x, a.z);
+        a.task.left -= dt; if (a.task.left <= 0) { a.task.done = true; w.busy = false; }
+        return { pose: "wave" };
+      }
+      a.hidden = !!a.task.hide && a.task.do === "wait";
+      const o = run(a, a.task, dt, now, M);
+      return { pose: o.pose || "stand", moving: !!o.moving };
+    }
+    if (r === "rpriest" || r === "mail" || r === "nun" || r === "monk" || r === "shepherd") {
+      if (!a.task || a.task.done) a.task = a.todo.shift() || plan(a);
+      if (a.task.do === "knock") return knock(a, a.task, dt);
+      if (a.task.do === "tend") { a.task.left ??= a.task.t; a.task.left -= dt; if (a.task.left <= 0) a.task.done = true; a.face = angTo(a.x, a.z, a.task.x, a.task.z); return { pose: "kneel", lean: posed(a.key) ? 0 : 0.35 + Math.sin(M.b * Math.PI) * 0.12 }; }
+      const o = run(a, a.task, dt, now, M); if (a.task.done && a.task.then) a.todo.unshift(a.task.then);
+      return { pose: o.pose || "stand", moving: !!o.moving, y: o.y || 0 };
+    }
+    if (r === "follower") {
+      const L = a.lead; if (!L) return {};
+      if (L.hidden) { a.hidden = true; a.x = L.x; a.z = L.z; return {}; }
+      a.hidden = false;
+      const back = { x: L.x - Math.sin(L.ry) * a.gap, z: L.z - Math.cos(L.ry) * a.gap };
+      if (dist(a, back) > 0.9) moving = walkTo(a, back.x, back.z, dt, Math.max(a.speed, L.speed) * (dist(a, back) > 6 ? 1.4 : 1));
+      if (!moving) a.face = L.ry;
+      return { pose: L === nun && !moving && Math.random() < dt * 0.2 ? "wave" : "stand", moving, y: a.kid && moving && M.down && M.frac < 0.4 ? 1.2 * Math.sin(Math.PI * M.frac / 0.4) : 0 };
+    }
+    if (r === "tag") { // the kid who's "it" chases the nearest; a catch swaps who's it
+      const others = tag.filter((k) => k !== a);
+      if (a === itKid) {
+        const t = others.sort((p, q) => dist(a, p) - dist(a, q))[0];
+        moving = walkTo(a, t.x, t.z, dt, 14.5);
+        if (dist(a, t) < 2.6 && now - (a.tagged || -9) > 2) { itKid = t; t.tagged = now; say(a.h, "😆 Tag!"); say(t.h, pick(["😲", "😂"])); }
+      } else {
+        const it = itKid, dx = a.x - it.x, dz = a.z - it.z, d = Math.hypot(dx, dz) || 1;
+        const tx = clamp(a.x + dx / d * 10 + Math.sin(now + a.seed) * 6, PARK.x0, PARK.x1), tz = clamp(a.z + dz / d * 10 + Math.cos(now * 0.7 + a.seed) * 6, PARK.z0, PARK.z1);
+        moving = d < 22 ? walkTo(a, tx, tz, dt, 13) : walkTo(a, (PARK.x0 + PARK.x1) / 2 + Math.sin(now * 0.4 + a.seed) * 14, (PARK.z0 + PARK.z1) / 2 + Math.cos(now * 0.3 + a.seed) * 8, dt, 6);
+      }
+      return { pose: "stand", moving, y: M.live && M.down && M.frac < 0.35 ? 1.2 * Math.sin(Math.PI * M.frac / 0.35) : 0 };
+    }
+    if (r === "fetch") return fetchStep(a, dt, now, M);
+    if (r === "builder") { a.face = angTo(a.x, a.z, castle.position.x, castle.position.z); if (Math.random() < dt * 0.05) say(a.h, pick(["🏰", "😄", "🐚"])); return { pose: M.solo ? "wave" : "kneel", tilt: Math.sin(M.b * Math.PI + a.seed) * 0.05 }; }
+    if (r === "fisher") { a.face = Math.PI / 2; return { pose: "sit", y: PIER_Y - FLOOR + 0.3 }; }
+    if (r === "rower") return { pose: "sit" };
+    if (r === "musician") {
+      a.face = 0; pose = a === musicians.drums ? (M.bi & 1 ? "reach" : "stand") : "stand";
+      if (a === musicians.drums) drum.scale.setScalar(0.7 * (1 + 0.06 * M.pulse));
+      return { pose, y: M.live ? 0.35 * M.pulse : 0, tilt: Math.sin(M.b * Math.PI) * 0.07 };
+    }
+    return {};
+  }
+  // plans for the walking jobs
+  function plan(a) {
+    const r = a.role;
+    if (r === "rpriest") { // walks the town and says hello; blesses the boats from the pier
+      if (Math.random() < 0.3) return { do: "go", x: SHORE + rnd(20, 50), z: 0, then: { do: "wait", t: 5, pose: "wave", face: { x: 200, z: 0 } } };
+      const w = actors.filter((b) => isFree(b) && dist(a, b) < 80)[0];
+      if (w && Math.random() < 0.6) return { do: "chat", with: w };
+      const p = pick(POIS)(); return { do: "go", x: p.x, z: p.z };
+    }
+    if (r === "mail") { a.round = ((a.round ?? -1) + 1) % houses.length; return { do: "knock", house: houses[(a.round * 7) % houses.length] }; }
+    if (r === "nun") { // a walk round town with the kids, stopping to teach
+      const STOPS = [[0, 26], [0, 48], [40, 6], [96, -10], [70, -14], [-40, 8], [-66, -4], [0, -40]];
+      a.stop = ((a.stop ?? -1) + 1) % STOPS.length; const [x, z] = STOPS[a.stop];
+      return { do: "go", x, z, then: { do: "wait", t: 5, pose: "stand", say: true } };
+    }
+    if (r === "monk") {
+      if (Math.random() < 0.15) { const st = STALLS[2]; return { do: "go", x: st.front.x - 3, z: st.front.z, then: { do: "wait", t: 3, face: st.seller } }; }
+      const b = pick(BEDS); return { do: "go", x: b.x, z: b.z + 3.6, then: { do: "tend", t: rnd(5, 9), x: b.x, z: b.z } };
+    }
+    if (r === "shepherd") {
+      const flock = animals.filter((n) => n.brain === "graze"), n = pick(flock);
+      return { do: "go", x: n.x + 3, z: n.z + 3, then: { do: "wait", t: rnd(3, 6), pose: "kneel", face: n } };
+    }
+    return { do: "wait", t: 2 };
+  }
+  function knock(a, task, dt) {
+    const H = task.house;
+    if (!task.there) { if (walkTo(a, H.door.x + Math.cos(H.ry) * 3, H.door.z - Math.sin(H.ry) * 3, dt)) return { moving: true, pose: "hold" }; task.there = true; task.left = 3; say(a.h, pick(["📦", "✉️", "🧺"])); }
+    a.face = angTo(a.x, a.z, H.x, H.z); task.left -= dt;
+    // someone home comes to the door and takes it
+    const who = actors.find((b) => b.role === "resident" && b.home === H.i && b.hidden && b.task?.do === "inside" && b.task.phase === 2);
+    if (who && !task.called) { task.called = true; who.callOut = true; who.task.then = null; setTimeout(() => { who.callOut = false; }, 100); task.left = 4; task.recv = who; }
+    if (task.recv && !task.recv.hidden && dist(task.recv, a) < 9 && !task.given) { task.given = true; task.recv.todo.unshift({ do: "wait", t: 1.6, pose: "hold", face: a }, { do: "inside", house: H.i, t: rnd(10, 20) }); task.recv.task.done = true; hold(task.recv, "basket"); say(task.recv.h, pick(THANKS)); }
+    if (task.left <= 0) task.done = true;
+    return { pose: "hold" };
+  }
+  function fetchStep(a, dt, now, M) { // throw the ball, the pup brings it back
+    const f = a.fetch ??= { st: 0, t: 0 };
+    f.t += dt;
+    if (f.st === 0) { a.face = angTo(a.x, a.z, pup.x, pup.z); if (f.t > 2) { f.st = 1; f.t = 0; f.from = { x: a.x, z: a.z }; f.to = { x: clamp(a.x + rnd(-20, 20), PARK.x0 + 2, PARK.x1 - 2), z: clamp(a.z + rnd(-14, 18), PARK.z0 + 2, PARK.z1 - 2) }; a.face = angTo(a.x, a.z, f.to.x, f.to.z); say(a.h, pick(["Fetch!", "⚾", "😄"])); } return { pose: "stand" }; }
+    if (f.st === 1) { const k = clamp(f.t / 1.1); ball.position.set(lerp(f.from.x, f.to.x, k), 0.8 + Math.sin(Math.PI * k) * 9, lerp(f.from.z, f.to.z, k)); if (k >= 1) { f.st = 2; f.t = 0; } return { pose: f.t < 0.3 ? "reach" : "stand" }; }
+    if (f.st === 2) { a.face = angTo(a.x, a.z, pup.x, pup.z); return { pose: "stand" }; } // waiting for the pup
+    return {};
+  }
+
+  // ── one animal's frame ──
+  function stepAnimal(n, dt, now, M) {
+    let moving = false, hop = 0, peck = 0, sp = n.speed;
+    const go = (x, z, s = sp) => walkTo(n, x, z, dt, s);
+    const inR = (R) => ({ x: rnd(R.x0, R.x1), z: rnd(R.z0, R.z1) });
+    const b = n.brain;
+    if (b === "wander" || b === "cat" || b === "hop" || b === "graze" || b === "peck" || b === "waddle" || b === "swim") {
+      n.t = (n.t ?? 0) - dt;
+      if (!n.goal && n.t <= 0) { n.goal = inR(n.region); n.t = 0; if (b === "cat" && Math.random() < 0.3) n.dash = true; }
+      if (n.goal) { moving = go(n.goal.x, n.goal.z, sp * (n.dash ? 2.4 : 1) * (M.calm ? 0.6 : 1)); if (!moving) { n.goal = null; n.dash = false; n.t = b === "graze" ? rnd(3, 8) : b === "peck" ? rnd(1, 3) : rnd(1.5, 5); } }
+      if (!moving && (b === "graze" || b === "peck")) peck = b === "peck" ? (Math.sin(now * 9 + n.step) > 0.3 ? 0.45 : 0) : 0.28 + Math.sin(now * 1.3 + n.step) * 0.05;
+      if (b === "hop" && moving) hop = 1.6 * Math.abs(Math.sin(n.step * 1.2));
+    } else if (b === "follow") {
+      const L = n.lead; if (L) { const back = { x: L.x - Math.sin(L.ry ?? L.face) * n.gap, z: L.z - Math.cos(L.ry ?? L.face) * n.gap }; if (Math.hypot(back.x - n.x, back.z - n.z) > 1) moving = go(back.x, back.z, sp * (Math.hypot(back.x - n.x, back.z - n.z) > 6 ? 1.5 : 1)); if (!moving && L.x !== undefined) n.face = angTo(n.x, n.z, L.x, L.z); n.hidden = !!L.hidden; }
+    } else if (b === "fetch") {
+      const f = fetcher.fetch;
+      if (f && f.st === 2) { moving = go(ball.position.x, ball.position.z, sp); if (!moving) { f.st = 3; say(n.holder, "🐶"); } }
+      else if (f && f.st === 3) { ball.position.set(n.x + Math.sin(n.face) * 2.2, 2.2, n.z + Math.cos(n.face) * 2.2); moving = go(fetcher.x + 2, fetcher.z + 2, sp * 0.8); if (!moving) { f.st = 0; f.t = 0; ball.position.y = 0.8; if (Math.random() < 0.5) say(fetcher.h, pick(["🐶❤️", "Good dog!", "😄"])); } }
+      else { const p = { x: fetcher.x + Math.sin(now * 0.8) * 4, z: fetcher.z + 4 + Math.cos(now * 0.8) * 2 }; moving = go(p.x, p.z, 5); if (!moving) n.face = angTo(n.x, n.z, fetcher.x, fetcher.z); }
+    } else if (b === "scurry") { // dash from tree to tree, freeze, look about
+      n.t = (n.t ?? 0) - dt;
+      if (!n.goal && n.t <= 0) { const [tx, tz] = pick(TREES.slice(0, 10)); n.goal = { x: tx + rnd(-4, 4), z: tz + 3.5 + rnd(0, 3) }; }
+      if (n.goal) { moving = go(n.goal.x, n.goal.z, sp); if (!moving) { n.goal = null; n.t = rnd(1, 4); } }
+      if (!moving) n.face += Math.sin(now * 3 + n.step) * dt * 2;
+    } else if (b === "bird") return stepBird(n, dt, now, M);
+    // legs, wings, tail, body
+    if (moving) n.step += dt * (b === "hop" ? 6 : sp * 0.9);
+    const amp = moving ? (b === "hop" ? 0.2 : 0.65) : 0;
+    n.legs.forEach((l) => (l.g.rotation.x = Math.sin(n.step + l.phase) * amp));
+    n.wings.forEach((w) => (w.g.rotation.z = -w.side * (n.dash || (b === "waddle" && moving) ? Math.abs(Math.sin(now * 14)) * 0.5 : (n.kind === "chicken" && M.live && M.down && M.frac < 0.3 ? 0.4 : 0))));
+    if (n.tail) n.tail.rotation.y = Math.sin(now * (n.kind === "dog" ? 14 : 3)) * (n.kind === "dog" ? 0.6 : 0.3);
+    if (n.parts.head) n.parts.head.rotation.x = moving ? Math.sin(n.step * 2) * 0.2 : peck;
+    if (b === "swim") { n.legs.forEach((l) => (l.g.visible = false)); n.y = waveAt(n.x, n.z, now) - 0.6; n.body.rotation.z = Math.sin(now * 1.6 + n.step) * 0.06; }
+    else n.y = hop + (moving && b !== "hop" ? Math.abs(Math.sin(n.step)) * 0.12 : 0);
+    if (M.live && M.down && M.frac < 0.3 && (n.kind === "dog" || n.kind === "rabbit")) n.y += 0.8 * Math.sin(Math.PI * M.frac / 0.3);
+    n.body.rotation.x = peck && !n.parts.head ? peck : 0;
+    return true;
+  }
+  function stepBird(n, dt, now, M) {
+    // fly → land on a perch (a roof, the fountain, the ground by grandma, a pier post) → peck and hop → take off
+    n.t = (n.t ?? rnd(4, 12)) - dt;
+    if (n.fly) {
+      if (!n.dest && n.t <= 0) {
+        const perches = n.gull ? [[PIER_END, 5.2 + PIER_Y + 1.4, 5.6], [PIER_END, PIER_Y + 6.6, -5.6], [SHORE - 6, 0, rnd(-40, 40)], [SHORE - 10, 0, rnd(-40, 40)]]
+          : [[grandma.x + rnd(-5, 5), 0, grandma.z + rnd(3, 7)], [grandma.x + rnd(-5, 5), 0, grandma.z + rnd(3, 7)], ...houses.slice(0, 8).map((h) => [h.x, 23.6, h.z]), [rnd(-6, 6), 3.4, 7.8]];
+        const [x, y, z] = pick(perches); n.dest = { x, y, z };
+      }
+      let tx, ty, tz;
+      if (n.dest) { tx = n.dest.x; ty = n.dest.y; tz = n.dest.z; }
+      else { const cx = n.gull ? 170 : 0, cz = n.gull ? 0 : -6, R = n.gull ? 60 : 45, a = now * (n.gull ? 0.22 : 0.35) + n.step * 3; tx = cx + Math.sin(a) * R; tz = cz + Math.cos(a * 0.8) * R * 0.7; ty = n.alt + Math.sin(now * 0.7 + n.step) * 5; }
+      const dx = tx - n.x, dy = ty - n.y, dz = tz - n.z, d = Math.hypot(dx, dy, dz) || 1, sp = (n.gull ? 20 : 17) * (n.dest && d < 12 ? 0.5 : 1);
+      n.x += dx / d * Math.min(d, sp * dt); n.y += dy / d * Math.min(d, sp * dt); n.z += dz / d * Math.min(d, sp * dt);
+      n.face = Math.atan2(dx, dz);
+      const glide = n.gull && Math.sin(now * 0.9 + n.step) > 0.4;
+      n.wings.forEach((w) => (w.g.rotation.z = -w.side * (glide ? -0.25 : Math.sin(now * (n.gull ? 9 : 22) + n.step) * 1.0 - 0.2)));
+      n.legs.forEach((l) => (l.g.rotation.x = 1.1));
+      n.body.rotation.x = clamp(-dy / d, -0.5, 0.5);
+      if (n.dest && d < 0.6) { n.fly = false; n.dest = null; n.t = rnd(5, 14); n.y = ty; n.perchY = ty; }
+    } else {
+      // on the ground (or a roof): peck, hop on the beat, fold wings; fly off when time's up or someone comes close
+      n.body.rotation.x = Math.sin(now * 8 + n.step) > 0.5 ? 0.5 : 0;
+      n.wings.forEach((w) => (w.g.rotation.z = 0)); n.legs.forEach((l) => (l.g.rotation.x = 0));
+      n.y = n.perchY + (M.live && (M.bi + Math.round(n.step)) % 2 === 0 ? 0.5 * Math.sin(Math.PI * M.frac) : 0);
+      if (M.live && M.frac < dt * 2 && Math.random() < 0.3) n.face += rnd(-1, 1);
+      const near = actors.some((p) => !p.hidden && p.role !== "feeder" && Math.hypot(p.x - n.x, p.z - n.z) < 4 && n.perchY < 1);
+      if (n.t <= 0 || near) { n.fly = true; n.t = rnd(6, 16); if (Math.random() < 0.3) say(n.holder, pick(ANIMAL_SAYS.bird), 1.4, 3); }
+    }
+    return true;
+  }
+
   // ── each frame ──
-  let last = performance.now() / 1000, chill = false, secShown = "";
-  const tmp = new THREE.Vector3();
-  function moveTo(a, tx, tz, dt, speed = 9) {
-    const dx = tx - a.x, dz = tz - a.z, d = Math.hypot(dx, dz);
-    if (d < 0.05) return false;
-    const st = Math.min(d, speed * dt);
-    a.x += (dx / d) * st; a.z += (dz / d) * st;
-    if (d > 0.4) a.face = Math.atan2(dx, dz);
-    return d > 0.35;
-  }
-  function frameOf(a, name, bi) {
-    if (posed(a.key)) return name === "walk" ? POSE.walk[bi & 1] : POSE[name];
-    const n = D.models[a.key].frames.length; // his 2-frame files: idle or walk, the two frames alternate
-    return name === "walk" ? bi % n : (bi >> 1) % n;
-  }
+  let last = performance.now() / 1000, look = false, secShown = "", camSpot = 0, spotSince = 0, lastSec = "";
+  // camera spots for the gentle tour: the square, the beach and pier, the market, the monastery garden, the park, the farm, the whole town
+  const SPOTS = [
+    { t: [0, 4, 2], d: 105, yaw: 0, pitch: 0.38 }, { t: [140, 2, 0], d: 120, yaw: 0.95, pitch: 0.32 }, { t: [76, 3, -22], d: 95, yaw: 0.35, pitch: 0.36 },
+    { t: [-84, 2, -8], d: 100, yaw: -0.7, pitch: 0.4 }, { t: [0, 2, 48], d: 90, yaw: 0.15, pitch: 0.42 }, { t: [-86, 2, 36], d: 95, yaw: -0.9, pitch: 0.38 }, { t: [10, 0, -10], d: 260, yaw: 0.25, pitch: 0.62 },
+  ];
+  const camNow = { t: new THREE.Vector3(0, 4, 2), d: 105, yaw: 0, pitch: 0.38 };
+  const orbit = { t: new THREE.Vector3(0, 4, 2), d: 120, yaw: 0, pitch: 0.45, goal: null };
   function animate() {
     const now = performance.now() / 1000, dt = Math.min(0.05, now - last); last = now;
-    const C = clockNow(now), b = C.beat, bi = Math.floor(b), frac = b - bi, down = C.live && bi % C.bpb === 0;
+    const C = clockNow(now), b = C.beat, bi = Math.floor(b), frac = b - bi;
     const sec = C.sec, solo = ["leadSolo", "bass", "drums", "perc"].includes(sec), calm = sec === "breakdown" || sec === "paused";
     const pulse = C.live ? Math.exp(-frac * 5) : 0;
+    const M = { b, bi, frac, live: C.live, down: C.live && bi % C.bpb === 0, solo, calm, pulse };
     if (secShown !== sec) { secShown = sec; const el = $("sec"); el.textContent = SEC_LABEL[sec] + (solo ? " · " + musicians[sec].name : ""); el.className = "sec-pill" + (solo ? " solo" : calm ? " calm" : ""); }
 
     // musicians pop in for their solo
@@ -345,85 +949,96 @@
       m.h.scale.setScalar(ease(m.show));
     }
 
+    // people
     for (const a of actors) {
-      let pose = "stand", moving = false, y = FLOOR, tilt = 0, hop = 0;
-      a.face = a.face ?? 0;
-      if (a.role === "stroll") {
-        if (solo) {
-          const [gx, gz] = GATHER[a.gather]; moving = moveTo(a, gx, gz, dt, 11);
-          if (!moving) { a.face = angTo(a.x, a.z, STAGE[0], STAGE[1]); pose = (bi >> 3) % 2 && a.kid ? "wave" : "stand"; hop = C.live ? 0.45 * Math.abs(Math.sin(Math.PI * b)) : 0; }
-        } else if (calm) {
-          moving = moveTo(a, a.calm.x, a.calm.z, dt, 7);
-          if (!moving) { a.face = angTo(a.x, a.z, 0, 0); pose = a.calm.pose; y = FLOOR + (a.calm.y || 0); tilt = Math.sin(b * Math.PI / 2 + a.r) * 0.07; }
-        } else {
-          const step = (a.slow ? 0.55 : 1) * 2.2 / a.r, ang = a.a0 + a.dir * b * step;
-          moving = moveTo(a, Math.sin(ang) * a.r, Math.cos(ang) * a.r * 0.82 + 2, dt, 14);
-          if (!moving) a.face = ang + a.dir * Math.PI / 2;
-          moving = true;
-          if (a.kid && down && frac < 0.42) hop = 1.7 * Math.sin(Math.PI * frac / 0.42);
-        }
-      } else if (a.role === "baker") {
-        // carries bread from the bakery table to the fountain and back, 8 beats each way
-        const home = [BAKERY[0] + 3, BAKERY[1] + 3], far = [-6.5, -4];
-        if (calm || solo) { moving = moveTo(a, home[0], home[1], dt, 6); if (!moving) { a.face = angTo(a.x, a.z, 0, 0); pose = "hold"; } }
-        else { const p = (b / 8) % 2, k = ease(clamp(p < 1 ? p * 1.25 : (2 - p) * 1.25)); moving = moveTo(a, home[0] + (far[0] - home[0]) * k, home[1] + (far[1] - home[1]) * k, dt, 12); if (!moving) { pose = "hold"; a.face = angTo(a.x, a.z, 0, 0); } }
-        breadInHand.visible = true;
-      } else if (a.role === "garden") {
-        if (solo) { pose = "wave"; a.face = angTo(a.x, a.z, STAGE[0], STAGE[1]); }
-        else { pose = "kneel"; a.face = angTo(a.x, a.z, FLOWERS[0], FLOWERS[1]); tilt = calm ? 0 : Math.sin(b * Math.PI) * 0.06; }
-      } else if (a.role === "ringer") {
-        a.face = angTo(a.x, a.z, BELL[0], BELL[1]);
-        pose = !calm && C.live && (bi % 2 === 0) && frac < 0.5 ? "reach" : "stand";
-      } else if (a.role === "pet") {
-        a.face = angTo(a.x, a.z, lamb.position.x, lamb.position.z);
-        pose = solo ? "wave" : "reach"; tilt = calm ? 0 : Math.sin(b * Math.PI) * 0.05;
-      } else if (a.role === "priest") {
-        a.face = 0; pose = C.live && !calm && (bi % 16) >= 12 ? "wave" : "stand";
-      } else if (a.role === "watch") {
-        a.face = angTo(a.x, a.z, solo ? STAGE[0] : 0, solo ? STAGE[1] : 0); tilt = Math.sin(b * Math.PI / 2) * 0.05;
-      } else if (a.role === "musician") {
-        a.face = 0; pose = a === musicians.drums ? (bi & 1 ? "reach" : "stand") : "stand";
-        hop = C.live ? 0.35 * pulse : 0; tilt = Math.sin(b * Math.PI) * 0.07;
-        if (a === musicians.drums) drum.scale.setScalar(0.7 * (1 + 0.06 * pulse));
-      }
+      if (a.role === "musician") { const o = stepPerson(a, dt, now, M); a.h.position.y = FLOOR + (o.y || 0); a.h.rotation.set(0, 0, o.tilt || 0); applyFrame(a, o, now); continue; }
+      const o = stepPerson(a, dt, now, M);
+      a.h.visible = !a.hidden;
+      if (a.hidden) continue;
+      if (!a.pinned && !a.inBoat) { pushOut(a); onLand(a); }
+      applyFrame(a, o, now);
+      if (a.inBoat) continue;
       // a tap: wave and hop for a moment
       const poked = now - a.poke < 1.4;
-      if (poked) { pose = "wave"; hop = Math.max(hop, 1.4 * Math.sin(Math.PI * clamp((now - a.poke) / 0.5))); }
-      const f = frameOf(a, moving && !poked ? "walk" : pose, bi);
-      if (a.frame !== f) { a.frame = f; a.mesh.geometry = geoOf(a.key, f); }
-      // turn smoothly
+      let hop = o.y || 0;
+      if (a.kid && o.moving && M.down && M.frac < 0.42 && a.role === "resident") hop = Math.max(hop, 1.5 * Math.sin(Math.PI * M.frac / 0.42));
+      if (poked) hop = Math.max(hop, 1.4 * Math.sin(Math.PI * clamp((now - a.poke) / 0.5)));
+      const base = a.x > SHORE - 2 && Math.abs(a.z) < 6 ? PIER_Y : FLOOR;
       let dr = a.face - a.ry; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); a.ry += dr * Math.min(1, dt * 8);
-      if (a.role !== "musician") a.h.position.set(a.x, y + hop, a.z); else a.h.position.y = FLOOR + hop;
-      a.h.rotation.set(0, a.ry, tilt);
+      a.h.position.set(a.x, (a.role === "fisher" ? FLOOR : base) + hop, a.z);
+      a.h.rotation.set(o.lean || 0, a.ry, o.tilt || 0, "YXZ");
+      a.h.scale.setScalar(a.scale ?? 1);
     }
-    for (const s of seasonActors) s.h.position.y = FLOOR + (C.live ? 0.25 * Math.abs(Math.sin(Math.PI * b + s.bob)) : 0);
+    separate();
 
-    // the bell swings with the beat, the lamb nods, birds hop, doves circle
+    // animals
+    for (const n of animals) {
+      stepAnimal(n, dt, now, M);
+      if (!n.fly && n.brain !== "swim" && n.brain !== "bird") { const p = { x: n.x, z: n.z }; pushOut(p, 0.4); onLand(p); n.x = p.x; n.z = p.z; }
+      const poked = now - n.poke < 0.8;
+      let dr = n.face - n.ry; dr = Math.atan2(Math.sin(dr), Math.cos(dr)); n.ry += dr * Math.min(1, dt * 7);
+      n.holder.visible = !n.hidden;
+      n.holder.position.set(n.x, n.y + (poked ? 1.6 * Math.sin(Math.PI * clamp((now - n.poke) / 0.5)) : 0) + (n.x > SHORE - 2 && Math.abs(n.z) < 6 && !n.fly && n.brain !== "swim" ? PIER_Y : 0), n.z);
+      n.holder.rotation.y = n.ry;
+    }
+
+    // boats row on the beat: a pull on each beat, gliding between
+    for (const bt of boats) {
+      const stroke = C.live && !calm ? Math.sin(Math.PI * (b % 1)) : Math.sin(now * 1.6) * 0.6;
+      bt.v = lerp(bt.v, (C.live && !calm ? 0.09 : 0.05) * (0.6 + 0.4 * Math.max(0, stroke)), Math.min(1, dt * 2));
+      bt.a += bt.dir * bt.v * dt;
+      const x = bt.cx + Math.sin(bt.a) * bt.rx, z = bt.cz + Math.cos(bt.a) * bt.rz, x2 = bt.cx + Math.sin(bt.a + bt.dir * 0.05) * bt.rx, z2 = bt.cz + Math.cos(bt.a + bt.dir * 0.05) * bt.rz;
+      bt.g.position.set(x, waveAt(x, z, now) - 0.4, z); bt.g.rotation.set(Math.sin(now * 1.3 + bt.cz) * 0.04, angTo(x, z, x2, z2), Math.sin(now * 1.1 + bt.cx) * 0.05);
+      bt.oars.forEach((o, i) => { o.rotation.y = (i ? -1 : 1) * (0.2 + stroke * 0.55); o.rotation.z = (i ? -1 : 1) * (0.1 - Math.max(0, stroke) * 0.18); });
+      const r = bt.rower; applyFrame(r, { pose: "sit" }, now); r.h.rotation.set(-0.12 * stroke, Math.PI, 0);
+      if (Math.random() < dt * 0.03) say(r.h, pick(["🚣", "🌊", "😄", "🎵"]));
+    }
+    // fishing: the bobber bobs on the beat; now and then a bite, a pull, and a fish flies up onto the pier
+    rods.forEach((rd, i) => {
+      const f = rd.f, side = i ? 1 : -1, tip = tmp.set(f.x + 9.5, PIER_Y + 7.5, f.z + side * 1.5);
+      const water = { x: f.x + 15 + Math.sin(now * 0.3 + i) * 1.5, z: f.z + side * 5 };
+      rd.next -= dt;
+      if (rd.next <= 0 && !rd.bite) { rd.bite = 1; rd.biteT = now; }
+      const biting = rd.bite && now - rd.biteT < 2.4, pulled = rd.catchT > now - 1.3;
+      if (rd.bite && now - rd.biteT >= 2.4) { rd.bite = 0; rd.next = rnd(12, 24); rd.catchT = now; say(f.h, pick(["🐟!", "🎣 Got one!", "😄🐟"])); fishMesh.visible = true; fishMesh.userData = { from: { ...water }, to: { x: f.x + 1, z: f.z + side * -1.5 }, t0: now }; }
+      const bobY = waveAt(water.x, water.z, now) + 0.2 - (biting ? Math.abs(Math.sin(now * 12)) * 0.8 : 0) - (C.live && M.down && frac < 0.25 ? 0.25 : 0);
+      rd.bob.position.set(water.x, bobY, water.z);
+      const lift = pulled ? 0.7 : biting ? 0.15 : 0;
+      tip.y += lift * 4;
+      const handle = tmp2.set(f.x + 1.6, PIER_Y + 3.2, f.z);
+      rd.rod.position.copy(handle).lerp(tip, 0.5); rd.rod.lookAt(tip); rd.rod.scale.set(0.3, 0.3, handle.distanceTo(tip));
+      rd.line.position.copy(tip).lerp(rd.bob.position, 0.5); rd.line.lookAt(rd.bob.position); rd.line.scale.set(0.08, 0.08, tip.distanceTo(rd.bob.position));
+    });
+    if (fishMesh.visible) { const u = fishMesh.userData, k = clamp((now - u.t0) / 1.2); fishMesh.position.set(lerp(u.from.x, u.to.x, k), PIER_Y + Math.sin(Math.PI * k) * 10 + (1 - k) * -1, lerp(u.from.z, u.to.z, k)); fishMesh.rotation.set(now * 9, -Math.PI / 2, 0); if (k >= 1) fishMesh.visible = false; }
+    // the sandcastle grows while the kids build, and is washed flat now and then
+    castle.userData.grow = Math.min(1, castle.userData.grow + dt * 0.006); if (castle.userData.grow >= 1 && Math.random() < dt * 0.01) { castle.userData.grow = 0.2; say(builders[0].h, "🌊😲"); }
+    castle.scale.set(0.9, 0.9 * castle.userData.grow, 0.9);
+    // the sea
+    const sp = seaGeo.attributes.position;
+    for (let i = 0; i < sp.count; i++) sp.array[i * 3 + 1] = waveAt(seaBase[i * 3], seaBase[i * 3 + 2], now);
+    sp.needsUpdate = true;
+    for (const s of seasonActors) s.h.position.y = FLOOR + (C.live ? 0.25 * Math.abs(Math.sin(Math.PI * b + s.bob)) : 0);
     bellPivot.rotation.x = calm || !C.live ? bellPivot.rotation.x * 0.95 : Math.sin(Math.PI * b) * 0.32;
-    lamb.position.y = (C.live && !calm ? 0.35 * pulse : 0); lamb.rotation.z = Math.sin(b * Math.PI) * 0.04;
-    birds.forEach((bd, i) => { bd.position.y = 3.45 + (C.live && (bi + i) % 2 === 0 ? 0.9 * Math.sin(Math.PI * frac) : 0); bd.rotation.y += C.live && frac < dt * 2 ? 0.6 : 0; });
-    doves.forEach((dv, i) => { const a = now * 0.32 + i * 2.1; dv.position.set(Math.sin(a) * (24 + i * 6), 30 + i * 4 + Math.sin(now * 2 + i) * 1.2, Math.cos(a) * (18 + i * 5) - 14); dv.rotation.set(0, a + Math.PI / 2, Math.sin(now * 9 + i) * 0.25); });
     fountain.userData.mesh.scale.y = 1 + 0.02 * pulse;
     lampGlow.forEach((g) => g.scale.setScalar(1 + 0.12 * pulse));
 
-    // clouds drift; stars twinkle
-    cloudParts.forEach(([cx, cy, cz, dx, dy, w, h], i) => {
-      const x = ((cx + now * 2.2 + 400) % 400) - 200 + dx;
-      dummy.position.set(x, cy + dy, cz); dummy.rotation.set(0, 0, 0); dummy.scale.set(w, h, h * 1.2); dummy.updateMatrix(); clouds.setMatrixAt(i, dummy.matrix);
+    // clouds drift all round; stars twinkle
+    cloudParts.forEach(([a0, cy, r, dx, dy, w, h], i) => {
+      const a = a0 + now * 0.004, x = Math.sin(a) * r, z = Math.cos(a) * r;
+      dummy.position.set(x + Math.cos(a) * dx, cy + dy, z - Math.sin(a) * dx); dummy.rotation.set(0, a, 0); dummy.scale.set(w, h, h * 1.2); dummy.updateMatrix(); clouds.setMatrixAt(i, dummy.matrix);
     });
     clouds.instanceMatrix.needsUpdate = true;
     if (stars.visible) {
-      for (let i = 0; i < NSTAR; i++) { const [x, y, z, k] = starPos[i]; dummy.position.set(x, y, z); dummy.rotation.set(0, 0, 0.785); dummy.scale.setScalar(1.1 + 0.9 * (0.5 + 0.5 * Math.sin(now * (1 + (k % 5) * 0.4) + k)) + 0.8 * pulse * (k % 3 === 0)); dummy.updateMatrix(); stars.setMatrixAt(i, dummy.matrix); }
+      for (let i = 0; i < NSTAR; i++) { const [x, y, z, k] = starPos[i]; dummy.position.set(x, y, z); dummy.rotation.set(0, 0, 0.785); dummy.scale.setScalar(1.6 + 1.3 * (0.5 + 0.5 * Math.sin(now * (1 + (k % 5) * 0.4) + k)) + 1.2 * pulse * (k % 3 === 0)); dummy.updateMatrix(); stars.setMatrixAt(i, dummy.matrix); }
       stars.instanceMatrix.needsUpdate = true;
     }
     if (haloRings.visible) haloRings.children.forEach((r, i) => { r.scale.setScalar(1 + 0.03 * pulse * (i + 1)); r.rotation.z = now * 0.05 * (i % 2 ? -1 : 1); });
-
     // falling things
     if (fall.visible) {
-      const kind = SEASONS[season].fall, sp = kind === "snow" ? 4 : kind === "petals" ? 2.2 : 3;
+      const kind = SEASONS[season].fall, fs = kind === "snow" ? 4 : kind === "petals" ? 2.2 : 3;
       for (let i = 0; i < NFALL; i++) {
-        const [x, y0, z, k] = fallSeed[i], y = 70 - ((y0 + now * sp * (0.7 + (k % 5) * 0.1)) % 70);
-        dummy.position.set(x + Math.sin(now * 0.8 + k) * (kind === "snow" ? 1.2 : 3), y, z);
+        const [x, y0, z, k] = fallSeed[i], y = 80 - ((y0 + now * fs * (0.7 + (k % 5) * 0.1)) % 80);
+        dummy.position.set(camNow.t.x + x + Math.sin(now * 0.8 + k) * (kind === "snow" ? 1.2 : 3), y, camNow.t.z + z);
         dummy.rotation.set(kind === "snow" ? 0 : now * 1.3 + k, kind === "snow" ? 0 : now + k, 0);
         dummy.scale.set(kind === "snow" ? 0.45 : 0.9, kind === "snow" ? 0.45 : 0.12, kind === "snow" ? 0.45 : 0.6);
         dummy.updateMatrix(); fall.setMatrixAt(i, dummy.matrix);
@@ -436,39 +1051,80 @@
     lanterns.visible = shownLan > 0;
     for (let i = 0; i < NLAN; i++) {
       const [x, ph, z] = lanSeed[i], k = (ph + now * 0.035) % 1;
-      dummy.position.set(x + Math.sin(now * 0.5 + i) * 2, 6 + k * 90, z); dummy.rotation.set(0, now * 0.3 + i, 0);
+      dummy.position.set(x + Math.sin(now * 0.5 + i) * 2, 6 + k * 110, z); dummy.rotation.set(0, now * 0.3 + i, 0);
       dummy.scale.setScalar(i < shownLan ? 1 + Math.sin(now * 3 + i) * 0.08 : 0.0001); dummy.updateMatrix(); lanterns.setMatrixAt(i, dummy.matrix);
     }
     lanterns.instanceMatrix.needsUpdate = true;
 
-    // camera: a gentle sway; in Watch Town it slowly goes all the way round; closer in a solo, looking up in a breakdown
-    const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
-    camZoom += ((solo ? 0.86 : calm ? 1.06 : 1) - camZoom) * Math.min(1, dt * 0.9);
-    camLook += ((calm ? 12 : 4) - camLook) * Math.min(1, dt * 0.9);
-    const yaw = chill ? now * 0.05 : Math.sin(now * 0.06) * 0.2, dist = (aspect < 1 ? 98 / Math.max(0.5, aspect) * 0.62 : 80) * camZoom;
-    cam.position.set(Math.sin(yaw) * dist, 30 + (aspect < 1 ? 12 : 0), Math.cos(yaw) * dist - 6);
-    cam.lookAt(tmp.set(0, camLook, -6));
+    // camera. Normal: a slow tour of the town, to the square for a solo and up high for a breakdown.
+    // Look around: wherever the drag, pinch and taps put it.
+    const w = canvas.clientWidth, h = canvas.clientHeight, aspect = w / Math.max(1, h), far = aspect < 1 ? 1.45 : 1;
+    if (look) {
+      if (orbit.goal) orbit.t.lerp(orbit.goal, Math.min(1, dt * 2.5));
+      camNow.t.copy(orbit.t); camNow.d = orbit.d; camNow.yaw = orbit.yaw; camNow.pitch = orbit.pitch;
+    } else {
+      if (sec !== lastSec) { lastSec = sec; if (!solo && !calm && C.live) { camSpot = (camSpot + 1 + Math.floor(Math.random() * (SPOTS.length - 2))) % (SPOTS.length - 1); spotSince = now; } }
+      if (now - spotSince > 26 && !solo) { camSpot = (camSpot + 1) % (SPOTS.length - 1); spotSince = now; }
+      const S = solo ? { t: [STAGE.x, 4, STAGE.z], d: 70, yaw: 0, pitch: 0.3 } : calm ? SPOTS[SPOTS.length - 1] : SPOTS[camSpot];
+      const k = Math.min(1, dt * 0.45);
+      camNow.t.lerp(tmp.set(...S.t), k); camNow.d = lerp(camNow.d, S.d * far, k);
+      let dy = S.yaw + Math.sin(now * 0.07) * 0.25 - camNow.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); camNow.yaw += dy * k; camNow.pitch = lerp(camNow.pitch, S.pitch, k);
+    }
+    cam.position.set(camNow.t.x + Math.sin(camNow.yaw) * Math.cos(camNow.pitch) * camNow.d, camNow.t.y + Math.sin(camNow.pitch) * camNow.d, camNow.t.z + Math.cos(camNow.yaw) * Math.cos(camNow.pitch) * camNow.d);
+    cam.lookAt(camNow.t);
     R.render(scene, cam);
+    paintBubbles(now, w, h);
     requestAnimationFrame(animate);
   }
-  let camZoom = 1, camLook = 4;
+  function applyFrame(a, o, now) {
+    const [k, f] = frameOf(a, o.pose || "stand", !!o.moving && !(now - a.poke < 1.4), now);
+    const want = now - a.poke < 1.4 && posed(a.key) ? [a.key, POSE.wave] : [k, f];
+    if (a.frameKey !== want[0] || a.frame !== want[1]) { a.frameKey = want[0]; a.frame = want[1]; a.mesh.geometry = geoOf(want[0], want[1]); }
+  }
   function resize() {
     const w = window.innerWidth, h = window.innerHeight;
     R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix();
-    document.documentElement.style.setProperty("--panel-h", $("panel").offsetHeight + "px");
   }
   window.addEventListener("resize", resize);
 
-  // taps: a person waves and hops
-  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
-  canvas.addEventListener("pointerdown", (e) => {
+  // ── touch: tap a person or animal to say hi; drag to look around (turn), pinch or scroll to zoom, tap the ground to go there ──
+  const ray = new THREE.Raycaster(), ptr = new THREE.Vector2(), ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  const ptrs = new Map(); let dragged = false, pinch0 = 0, d0 = 0;
+  function tapAt(e) {
     const r = canvas.getBoundingClientRect();
     ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ptr, cam);
-    const hits = ray.intersectObjects(actors.filter((a) => a.h.visible).map((a) => a.mesh), false);
-    if (hits[0]) hits[0].object.userData.actor.poke = performance.now() / 1000;
-    else if (chill) setChill(false); // in Watch Town, a tap on the sky brings the player back
+    const people = actors.filter((a) => a.h.visible && !a.hidden).map((a) => a.mesh), beasts = animals.filter((n) => n.holder.visible).map((n) => n.holder);
+    const hit = ray.intersectObjects([...people, ...beasts], true)[0];
+    if (hit) {
+      const a = hit.object.userData.actor, n = hit.object.userData.animal || (() => { let o = hit.object; while (o && !o.userData.animal) o = o.parent; return o?.userData.animal; })();
+      if (a) { a.poke = performance.now() / 1000; say(a.h, pick(["👋", "😊", "Hi!", "🎵"]), 1.6); }
+      else if (n) { n.poke = performance.now() / 1000; say(n.holder, pick(ANIMAL_SAYS[n.kind] || ["🐾"]), 1.6, 7); }
+      return;
+    }
+    if (look && ray.ray.intersectPlane(ground, tmp)) orbit.goal = new THREE.Vector3(clamp(tmp.x, -150, 240), 3, clamp(tmp.z, -150, 150));
+  }
+  canvas.addEventListener("pointerdown", (e) => { ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY }); dragged = false; if (ptrs.size === 2) { const [p, q] = [...ptrs.values()]; pinch0 = Math.hypot(p.x - q.x, p.y - q.y); d0 = orbit.d; } canvas.setPointerCapture?.(e.pointerId); });
+  canvas.addEventListener("pointermove", (e) => {
+    const p = ptrs.get(e.pointerId); if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY;
+    if (Math.hypot(p.x - p.x0, p.y - p.y0) > 8) { if (!dragged && !look) setLook(true); dragged = true; }
+    if (!dragged) return;
+    if (ptrs.size >= 2) { const [a, b] = [...ptrs.values()]; orbit.d = clamp(d0 * pinch0 / Math.max(20, Math.hypot(a.x - b.x, a.y - b.y)), 25, 420); return; }
+    orbit.yaw -= dx * 0.006; orbit.pitch = clamp(orbit.pitch + dy * 0.004, 0.08, 1.35);
   });
+  const up = (e) => { if (ptrs.has(e.pointerId) && !dragged && ptrs.size === 1) tapAt(e); ptrs.delete(e.pointerId); };
+  canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", (e) => ptrs.delete(e.pointerId));
+  canvas.addEventListener("wheel", (e) => { if (!look) setLook(true); orbit.d = clamp(orbit.d * (1 + Math.sign(e.deltaY) * 0.1), 25, 420); e.preventDefault?.(); }, { passive: false });
+  let hintTimer = 0;
+  function setLook(on) {
+    look = on; document.body.classList.toggle("look", on);
+    $("back").hidden = !on; $("look").hidden = on; $("sheet").hidden = true;
+    if (on) {
+      orbit.t.copy(camNow.t); orbit.d = camNow.d; orbit.yaw = camNow.yaw; orbit.pitch = camNow.pitch; orbit.goal = null;
+      const hint = $("hint"); hint.hidden = false; hint.classList.remove("fade"); clearTimeout(hintTimer); hintTimer = setTimeout(() => hint.classList.add("fade"), 3500);
+    } else { $("hint").hidden = true; spotSince = performance.now() / 1000; }
+  }
 
   // ── the music ──
   const L = (id) => ({ kind: "lesson", id }), A = (id) => ({ kind: "arcade", id });
@@ -484,7 +1140,7 @@
   };
   const LESSON_IDS = Object.keys(LessonMusic.SONGS);
   const SHELVES = [
-    { id: "season", label: () => "★ This Season", songs: () => PLAYLISTS[season] },
+    { id: "season", label: () => "★ " + SEASONS[season].emoji + " This Season", songs: () => PLAYLISTS[season] },
     { id: "arcade", label: () => "Eastern Tones & Arcade", songs: () => [...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => A("tone-" + n)), A("latin-tone-8g"), A("latin-peregrinus"), ...LESSON_IDS.map(A)] },
     { id: "lesson", label: () => "Lesson Songs", songs: () => LESSON_IDS.map(L) },
   ];
@@ -496,9 +1152,9 @@
 
   function stopNow() { token++; clearInterval(endTimer); if (out) { const o = out; o.gain.setTargetAtTime(0, ctx.currentTime, 0.08); setTimeout(() => o.disconnect(), 400); out = null; } cur = null; }
   async function playItem(it) {
-    stopNow(); const my = token; paused = false; started = true; playingItem = it; paintBar("Getting it ready…"); paintCards(); paintBig();
+    stopNow(); const my = token; paused = false; started = true; playingItem = it; paintBar("Getting it ready…"); paintCards();
     ctx ??= new AudioContext(); await ctx.resume();
-    const g = ctx.createGain(); g.connect(ctx.destination); out = g;
+    const g = ctx.createGain(); g.gain.value = 0.7; g.connect(ctx.destination); out = g; // 30% quieter (his ask, Dec 17)
     const seed = Math.floor(Math.random() * 1e9), TAKES = 4;
     if (it.kind === "arcade") {
       const pack = await ArcadeMusic.preparePack(ctx); if (my !== token) return;
@@ -537,7 +1193,6 @@
     if (qi >= queue.length) { const lastId = queue[queue.length - 1].id; if (shuffle) do { queue.sort(() => Math.random() - 0.5); } while (queue.length > 1 && queue[0].id === lastId); qi = 0; }
     playItem(queue[qi]);
   }
-  function prev() { if (!queue.length) return; qi = history.length ? history.pop() : Math.max(0, qi - 1); playItem(queue[qi]); }
   function togglePause() {
     if (!started) return playShelf("season");
     if (!ctx) return;
@@ -546,42 +1201,40 @@
     paintBar();
   }
 
-  // ── the page: shelves, song cards, player bar, season picker, Watch Town ──
+  // ── the page: the little player, the songs sheet (seasons, shelves, songs), Look around ──
+  function paintSeasons() {
+    $("seasons").innerHTML = Object.entries(SEASONS).map(([id, S]) => '<button data-season="' + id + '" class="' + (id === season ? "on" : "") + '">' + S.emoji + " " + S.label + (id === autoSeason ? " · now" : "") + "</button>").join("");
+  }
   function paintShelves() {
-    $("shelves").innerHTML = SHELVES.map((s) => '<button role="tab" class="' + (s.id === shelf ? "on" : "") + '" data-shelf="' + s.id + '">' + (s.id === "season" ? '<span class="star">★</span> ' + SEASONS[season].emoji + " This Season" : s.label()) + "</button>").join("");
+    $("shelves").innerHTML = SHELVES.map((s) => '<button role="tab" class="' + (s.id === shelf ? "on" : "") + '" data-shelf="' + s.id + '">' + s.label() + "</button>").join("");
   }
   function paintCards() {
     const songs = SHELVES.find((s) => s.id === shelf).songs();
     $("cards").innerHTML = songs.map((it, i) => '<button class="card' + (playingItem && playingItem.id === it.id && playingItem.kind === it.kind ? " on" : "") + '" data-i="' + i + '"><span class="ico">' + iconOf(it) + "</span>" + titleOf(it) + "<small>" + subOf(it) + "</small></button>").join("");
   }
   function paintBar(note) {
-    $("barArt").textContent = playingItem ? iconOf(playingItem) : "🎵";
-    $("barWhat").innerHTML = playingItem ? titleOf(playingItem) + "<small>" + (note || (paused ? "Paused" : subOf(playingItem))) + "</small>" : "Pick a song<small>The town dances to it</small>";
+    $("barArt").textContent = playingItem ? iconOf(playingItem) : SEASONS[season].emoji;
+    $("barWhat").innerHTML = playingItem ? titleOf(playingItem) + "<small>" + (note || (paused ? "Paused" : subOf(playingItem))) + "</small>" : SEASONS[season].label + " music<small>Tap ▶ and the town dances</small>";
     $("pp").textContent = !started || paused ? "▶" : "⏸";
     $("pp").setAttribute("aria-label", !started || paused ? "Play" : "Pause");
-    $("shuffle").classList.toggle("on", shuffle);
+    $("pp").classList.toggle("ready", !started);
+    $("shuffle").classList.toggle("on", shuffle); $("shuffle").setAttribute("aria-pressed", String(shuffle));
   }
-  function paintBig() { const b = $("bigPlay"); b.hidden = started; b.textContent = "▶ Play " + SEASONS[season].label + " music"; }
-  function paintSeasonMenu() {
-    $("seasonMenu").innerHTML = Object.entries(SEASONS).map(([id, S]) => '<button data-season="' + id + '" class="' + (id === season ? "on" : "") + '">' + S.emoji + " " + S.label + (id === autoSeason ? " (now)" : "") + "<small>" + S.note + "</small></button>").join("");
-  }
-  function setChill(on) { chill = on; document.body.classList.toggle("chill", on); $("showPlayer").hidden = !on; }
 
   $("shelves").onclick = (e) => { const b = e.target.closest("[data-shelf]"); if (b) { shelf = b.dataset.shelf; paintShelves(); paintCards(); $("cards").scrollLeft = 0; } };
-  $("cards").onclick = (e) => { const b = e.target.closest("[data-i]"); if (b) playShelf(shelf, +b.dataset.i); };
-  $("bigPlay").onclick = () => playShelf("season");
+  $("cards").onclick = (e) => { const b = e.target.closest("[data-i]"); if (b) { playShelf(shelf, +b.dataset.i); $("sheet").hidden = true; } };
+  $("seasons").onclick = (e) => {
+    const b = e.target.closest("[data-season]"); if (!b) return;
+    setSeason(b.dataset.season); shelf = "season"; paintShelves(); paintCards(); paintBar();
+    if (started) playShelf("season"); // the season's own songs
+  };
   $("pp").onclick = togglePause;
   $("next").onclick = () => { if (!started) return playShelf(shelf); if (paused) { paused = false; ctx.resume(); } next(); };
-  $("prev").onclick = () => { if (paused) { paused = false; ctx.resume(); } prev(); };
+  $("songs").onclick = () => { $("sheet").hidden = !$("sheet").hidden; };
+  $("close").onclick = () => { $("sheet").hidden = true; };
   $("shuffle").onclick = () => { shuffle = !shuffle; paintBar(); };
-  $("seasonBtn").onclick = () => { $("seasonMenu").hidden = !$("seasonMenu").hidden; };
-  $("seasonMenu").onclick = (e) => {
-    const b = e.target.closest("[data-season]"); if (!b) return;
-    $("seasonMenu").hidden = true; setSeason(b.dataset.season);
-    if (started && shelf === "season") playShelf("season"); // the season's own songs
-  };
-  $("chill").onclick = () => setChill(true);
-  $("showPlayer").onclick = () => setChill(false);
+  $("look").onclick = () => setLook(true);
+  $("back").onclick = () => setLook(false);
 
   // The season it is today. Ordinary Time: Fall in September to November (All Saints from Oct 15 to Nov 8),
   // Christmas look in January and February, Easter look in the summer.
@@ -595,7 +1248,7 @@
     return "easter";
   }
   const autoSeason = seasonToday();
-  $("notes").innerHTML = "<ul><li>Tap a person: they wave and hop.</li><li>Songs rotate Main Theme, Breakdown and solos, so you can see the town change.</li><li>Yours: the people, the Bell Tower house, tower and bell, the Diorama's props and lamb, the garden birds.</li><li>New, made in code (would go on the Drawings checklist): " + Object.values(D.newPieces).join(", ") + ".</li><li>All Saints: St. George, Cecilia, Francis, Peter and Lucy are stand-ins (his people with a halo and a symbol).</li><li>Tones and arcade songs play with your pick: Chip Bell over the chiptune band.</li></ul>";
+  $("notes").innerHTML = "<ul><li>Tap a person or an animal to say hi. Drag (or 🔄 Look around) to turn the town; pinch or scroll to zoom; tap the ground to go there.</li><li>Songs go Main Theme, then two solos in random order (never the same one twice in a row), then the theme.</li><li>Yours: the people (with the monks, nuns, priests and server), the Bell Tower house, tower and bell, the Diorama's props and animals, the garden birds and squirrels.</li><li>New, made in code (would go on the Drawings checklist): " + Object.values(D.newPieces).join(", ") + ".</li><li>All Saints: St. George, Cecilia, Francis, Peter and Lucy are stand-ins (his people with a halo and a symbol).</li></ul>";
   setSeason(autoSeason);
   paintBar();
   resize();

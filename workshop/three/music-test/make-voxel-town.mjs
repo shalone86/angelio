@@ -45,6 +45,13 @@ const PEOPLE = {
   grandpa: vox("art/vox", "grandfather-walk"),
   grandma: vox("art/vox", "grandmother-walk"),
   monk: vox("workshop/voxels", "monk-idle"),
+  monkWalk: vox("art/vox", "monk-walk"),
+  nun: vox("art/vox", "nun-idle"),
+  nunWalk: vox("art/vox", "nun-walk"),
+  rpriest: vox("art/vox", "priest-idle"),
+  rpriestWalk: vox("art/vox", "priest-walk-slow"),
+  server: vox("art/vox", "server-idle"),
+  serverWalk: vox("art/vox", "server-walk"),
   mary: vox("workshop/voxels", "diorama-nativity-mary"),
   joseph: vox("workshop/voxels", "diorama-nativity-joseph"),
   baby: vox("workshop/voxels", "diorama-nativity-baby-jesus"),
@@ -137,6 +144,30 @@ const NEW = {
   shield: build([5, 1, 6], (put) => {
     for (let x = 0; x < 5; x++) for (let z = 0; z < 6; z++) if (!(z === 0 && (x === 0 || x === 4))) put(x, 0, z, x === 2 || z === 3 ? "#c8323a" : "#f6f2e6");
   }),
+  // Round 2 (his Dec 17 list: beach, pier, fishing, row boats, a market)
+  rowboat: build([7, 15, 4], (put) => {
+    for (let y = 0; y < 15; y++) {
+      const t = Math.abs(y - 7) / 7, half = Math.round(3 - t * t * 2.6);
+      for (let x = 3 - half; x <= 3 + half; x++) {
+        put(x, y, 0, "#7a4a2a");
+        const edge = x === 3 - half || x === 3 + half || y === 0 || y === 14;
+        if (edge) for (let z = 1; z < 3; z++) put(x, y, z, z === 2 ? "#e9e2cf" : y % 2 ? "#3f6f9a" : "#467aa8");
+      }
+    }
+    for (let x = 1; x < 6; x++) { put(x, 5, 1, "#9a6a40"); put(x, 10, 1, "#9a6a40"); }
+  }),
+  stall: build([12, 7, 14], (put) => {
+    for (let x = 0; x < 12; x++) for (let y = 0; y < 5; y++) { put(x, y, 4, (x + y) % 3 ? "#9a6a40" : "#86592f"); if (y === 0) for (let z = 0; z < 4; z++) put(x, y, z, "#7a4a2a"); }
+    for (const x of [0, 11]) for (const y of [0, 6]) for (let z = 0; z < 12; z++) put(x, y, z, "#6e4528");
+    for (let x = 0; x < 12; x++) for (let y = 0; y < 7; y++) put(x, y, 12 + (y < 3 ? 1 : 0), Math.floor(x / 2) % 2 ? "#f6f2e6" : "#c8323a");
+  }),
+  sandcastle: build([9, 9, 7], (put) => {
+    const S = ["#e8cf96", "#dcc184", "#f0d9a6"];
+    for (let x = 0; x < 9; x++) for (let y = 0; y < 9; y++) for (let z = 0; z < 2; z++) put(x, y, z, S[(x + y + z) % 3]);
+    for (const [cx, cy] of [[1, 1], [7, 1], [1, 7], [7, 7]]) for (let z = 2; z < 5; z++) for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) put(cx + dx - (cx > 4 ? 1 : 0), cy + dy - (cy > 4 ? 1 : 0), z, S[z % 3]);
+    for (let x = 3; x < 6; x++) for (let y = 3; y < 6; y++) for (let z = 2; z < 6; z++) put(x, y, z, S[(x + z) % 3]);
+    put(4, 4, 6, "#c8323a");
+  }),
   key: build([3, 1, 7], (put) => {
     for (let z = 0; z < 5; z++) put(1, 0, z, "#e3b341");
     put(2, 0, 0, "#e3b341"); put(2, 0, 1, "#e3b341");
@@ -146,10 +177,11 @@ const NEW = {
 const NEW_PIECES = {
   fountain: "Town fountain", bench: "Bench", lamp: "Lamp post", tree: "Tree (leaves change with the season)", "bell-post": "Bell post (his Bell Tower bell hangs in it)",
   table: "Bakery table", harp: "St. Cecilia's harp", drum: "Drum", "upright-bass": "Upright bass", shield: "St. George's shield", key: "St. Peter's key", halo: "Halo (a gold ring)",
+  rowboat: "Row boat", stall: "Market stall (red, blue or green awning)", sandcastle: "Sandcastle", pier: "Pier", oar: "Oars", rod: "Fishing rod and bobber", fish: "Jumping fish", ball: "Ball", fence: "Pasture fence", beds: "Garden beds", path: "Dirt paths", sea: "Sea and beach",
 };
 
 // His and the Diorama's props, by kind.
-const ITEMS = ["bread", "lilies", "flower-box", "advent-wreath", "christmas-tree", "bethlehem-star", "manger", "hanging-lantern", "saints-banner", "easter-banner", "palms", "votive", "taper", "pumpkins", "veiled-cross", "paschal-candle"];
+const ITEMS = ["basket", "bouquet", "bread", "lilies", "flower-box", "advent-wreath", "christmas-tree", "bethlehem-star", "manger", "hanging-lantern", "saints-banner", "easter-banner", "palms", "votive", "taper", "pumpkins", "veiled-cross", "paschal-candle"];
 const towerVox = hollow(belfryVox("eastern"));
 const MODELS = {
   ...PEOPLE,
@@ -161,7 +193,14 @@ const MODELS = {
   ...Object.fromEntries(Object.entries(NEW).map(([k, v]) => [k, packHex(v)])),
 };
 const GLOWS = { house: windowsOf(houses[0], T.unlit), tower: windowsOf(towerVox, TOWERS.eastern.unlit) };
-const BOXES = { lamb: animalVariantById("sheep-a").boxes, bird: critterVariantById("bird-b").boxes, bird2: critterVariantById("bird-c").boxes };
+// His animals (the Diorama's and Garden Givers'), as boxes: the page finds each one's legs, wings and tail and moves them.
+const ANIMAL_IDS = ["dog-a", "dog-b", "dog-c", "cat-a", "cat-b", "rabbit-a", "rabbit-c", "chicken-a", "chicken-c", "duck-a", "duck-c", "goose-a", "goose-d",
+  "sheep-a", "sheep-b", "goat-a", "cow-a", "pig-a", "horse-c"];
+const CRITTER_IDS = ["bird-b", "bird-c", "squirrel-a", "squirrel-b"];
+const BOXES = {
+  ...Object.fromEntries(ANIMAL_IDS.map((id) => { const v = animalVariantById(id); return [id, { kind: v.kind, boxes: v.boxes, parts: v.parts ?? null, scale: v.porterScale ?? 1 }]; })),
+  ...Object.fromEntries(CRITTER_IDS.map((id) => { const v = critterVariantById(id); return [id, { kind: v.species, boxes: v.boxes, parts: null, scale: 1 }]; })),
+};
 
 const DATA = { models: MODELS, glows: GLOWS, boxes: BOXES, leaf: LEAF, newPieces: NEW_PIECES };
 const dataJs = "window.TOWN_DATA = " + JSON.stringify(DATA) + ";";
@@ -179,23 +218,25 @@ const html = `<!doctype html>
   <a href="#" class="brand" aria-label="Watch &amp; Sing home"><span class="logo" aria-hidden="true"></span><span class="watch-brand-name">Watch &amp; Sing</span></a>
   <nav class="nav" aria-label="Main"><a href="#" class="active" aria-current="page">🎵 Listen</a><a href="#" aria-label="For grown-ups">⚙️</a></nav>
 </header>
-<div class="town-hud">
-  <span class="sec-pill" id="sec"></span>
-  <span class="hud-right"><button class="hud-btn" id="seasonBtn" aria-label="Season"></button><button class="hud-btn" id="chill" aria-label="Watch Town">👁 Watch Town</button></span>
+<span class="sec-pill" id="sec"></span>
+<button class="look-btn" id="look" aria-label="Look around the town">🔄 Look around</button>
+<button class="back-btn" id="back" aria-label="Back to the player" hidden>✕ Back</button>
+<p class="look-hint" id="hint" hidden>Drag to turn · pinch or scroll to zoom · tap the ground to go there</p>
+<div class="bubbles" id="bubbles" aria-hidden="true"></div>
+<div class="mini" id="mini">
+  <span class="art" id="barArt">🎵</span>
+  <span class="what" id="barWhat">Pick a song</span>
+  <button class="main" id="pp" aria-label="Play">▶</button>
+  <button id="next" aria-label="Next song">⏭</button>
+  <button id="songs" aria-label="All songs">🎵</button>
 </div>
-<div class="season-menu" id="seasonMenu" hidden></div>
-<button class="big-play" id="bigPlay"></button>
-<button class="show-player" id="showPlayer" hidden>🎵 Show player</button>
-<section class="town-panel" id="panel">
+<section class="sheet" id="sheet" hidden aria-label="Songs">
+  <div class="sheet-head"><b>Songs</b><button id="shuffle" class="chip on" aria-pressed="true">🔀 Shuffle</button><button id="close" class="x" aria-label="Close">✕</button></div>
+  <div class="seasons" id="seasons"></div>
   <div class="shelves" id="shelves" role="tablist"></div>
   <div class="cards" id="cards"></div>
-  <div class="player-bar" id="bar">
-    <span class="art" id="barArt">🎵</span>
-    <span class="what" id="barWhat">Pick a song</span>
-    <button id="prev" aria-label="Back">⏮</button><button class="main" id="pp" aria-label="Play">▶</button><button id="next" aria-label="Next song">⏭</button><button id="shuffle" aria-label="Shuffle" class="on">🔀</button>
-  </div>
+  <details class="proto-note"><summary>About this prototype</summary><div id="notes"></div></details>
 </section>
-<details class="proto-note"><summary>Prototype notes</summary><div id="notes"></div></details>
 <script>${read(watch, "vendor", "three-r128.min.js")}</script>
 <script>${read(here, "..", "vcsl-pack.js")}</script>
 <script>${read(here, "..", "music.js")}</script>
