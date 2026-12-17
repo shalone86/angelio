@@ -437,6 +437,30 @@
     return { group, places, spots, hits };
   };
 
+  // ───────── the belltower dove (`belfry.js` doveGrids): shared by Jordan scene & thumbnails ─────────
+  function buildBelltowerDove(THREE) {
+    const DV = 0.055;
+    const group = new THREE.Group(), dBody = new Vox(), dWingL = new Vox(), dWingR = new Vox();
+    dBody.box(-3, 0, -1, 2, 2, 0, "#f3f3ed");
+    dBody.box(2, 2, -1, 3, 3, 0, "#f3f3ed");
+    dBody.box(4, 2, -1, 4, 2, 0, "#f0a030");
+    dBody.set(3, 3, 0, "#222222"); dBody.set(3, 3, -1, "#222222");
+    dBody.box(-5, 1, -1, -4, 2, 0, "#d9d9d1");
+    dWingL.box(-2, 0, 0, 1, 0, 3, "#e8e8e0"); dWingL.box(-2, 0, 4, -1, 0, 4, "#cfcfc7");
+    dWingR.box(-2, 0, -4, 1, 0, -1, "#e8e8e0"); dWingR.box(-2, 0, -5, -1, 0, -5, "#cfcfc7");
+    group.add(dBody.mesh(THREE, DV));
+    const wl = new THREE.Group(), wr = new THREE.Group();
+    wl.add(dWingL.mesh(THREE, DV)); wr.add(dWingR.mesh(THREE, DV));
+    wl.position.set(0, 2 * DV, 1.0 * DV); wr.position.set(0, 2 * DV, -1.0 * DV);
+    wl.rotation.x = 0.25; wr.rotation.x = -0.25;
+    group.add(wl, wr);
+    return { group, wl, wr };
+  }
+  PROPS["jordan-dove"] = function (THREE) {
+    const { group } = buildBelltowerDove(THREE);
+    return { group };
+  };
+
   // ───────── away scene: the river Jordan. Part jordan.open (heaven opens, light pours down), jordan.dove (the dove comes) ─────────
   SETS.jordan = function (THREE, scene) {
     scene.background = new THREE.Color("#9fd0f0");
@@ -489,19 +513,7 @@
     const rayMat = new THREE.MeshBasicMaterial({ color: "#ffe9a8", transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
     const ray = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 1.6, 8, 24, 1, true), rayMat); ray.position.set(0, 4, -0.5); ray.renderOrder = 1; scene.add(ray);
     // the belltower dove (`belfry.js` doveGrids): sculpted white body, orange beak, dark eyes, tail, flapping wings
-    const DV = 0.055;
-    const dove = new THREE.Group(), dBody = new Vox(), dWingL = new Vox(), dWingR = new Vox();
-    dBody.box(-3, 0, -1, 2, 2, 0, "#f3f3ed");
-    dBody.box(2, 2, -1, 3, 3, 0, "#f3f3ed");
-    dBody.box(4, 2, -1, 4, 2, 0, "#f0a030");
-    dBody.set(3, 3, 0, "#222222"); dBody.set(3, 3, -1, "#222222");
-    dBody.box(-5, 1, -1, -4, 2, 0, "#d9d9d1");
-    dWingL.box(-2, 0, 0, 1, 0, 3, "#e8e8e0"); dWingL.box(-2, 0, 4, -1, 0, 4, "#cfcfc7");
-    dWingR.box(-2, 0, -4, 1, 0, -1, "#e8e8e0"); dWingR.box(-2, 0, -5, -1, 0, -5, "#cfcfc7");
-    const bm = dBody.mesh(THREE, DV); dove.add(bm);
-    const wl = new THREE.Group(), wr = new THREE.Group();
-    wl.add(dWingL.mesh(THREE, DV)); wr.add(dWingR.mesh(THREE, DV));
-    wl.position.set(0, 2 * DV, 1.0 * DV); wr.position.set(0, 2 * DV, -1.0 * DV); dove.add(wl, wr);
+    const { group: dove, wl, wr } = buildBelltowerDove(THREE);
     const doveGlow = new THREE.PointLight("#fff4c0", 0, 3); dove.add(doveGlow); scene.add(dove);
     scene.add(new THREE.HemisphereLight("#ffffff", "#c9a67a", 0.75));
     const sun = new THREE.DirectionalLight("#fff1d6", 0.7); sun.position.set(4, 8, 5); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
@@ -541,31 +553,27 @@
     };
   };
 
-  // ───────── away scene: a baptism in church. Part font.water (water poured over the child's head) ─────────
-  SETS.font = function (THREE, scene) {
-    scene.background = new THREE.Color("#2a2030");
+  // ───────── away scene: a baptism in the Latin church (wraps latin.js `latin-church`). Part font.water ─────────
+  SETS.font = function (THREE, scene, opts = {}) {
+    const base = SETS["latin-church"](THREE, scene, { season: "white", ...opts });
     const box = boxer(THREE, scene);
-    for (let x = -6; x < 6; x++) for (let z = -6; z < 4; z++) box(0.5, 0.04, 0.5, (x + z) & 1 ? "#d8cfc0" : "#b8ad9c", x * 0.5 + 0.25, -0.02, z * 0.5 + 0.25, { cast: false });
-    box(6, 4, 0.2, "#e8dcc8", 0, 2, -3.1); box(0.2, 4, 7, "#ddd0ba", -3, 2, 0); box(0.2, 4, 7, "#ddd0ba", 3, 2, 0, { cast: false });
-    // a stained-glass window, glowing
-    const glass = new Vox(), gc = ["#c0262d", "#3a78c2", "#f0b632", "#4f9a48", "#8a5ac2"];
-    for (let x = -6; x <= 6; x++) for (let y = 0; y <= 22; y++) if (y < 16 || x * x + (y - 16) ** 2 <= 36) glass.set(x, y, 0, (Math.abs(x) <= 1 && y >= 6 && y <= 18) || (Math.abs(y - 14) <= 1 && Math.abs(x) <= 4) ? "#fff4c0" : gc[(Math.floor((x + 6) / 3) + Math.floor(y / 4)) % 5]);
-    const gm = glass.mesh(THREE, 0.07, { shadow: false, mat: { emissive: new THREE.Color("#777777") } }); gm.position.set(0, 1.1, -2.98); scene.add(gm);
-    // the font: an eight-sided stone basin on a pillar, recessed inner dark water base + translucent shimmering water + ripple
-    const stone = new THREE.MeshLambertMaterial({ color: "#cfc6b6" });
-    const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 0.7, 8), stone); ped.position.set(0, 0.35, -0.6); ped.castShadow = true; scene.add(ped);
-    const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.28, 0.25, 8), stone); bowl.position.set(0, 0.8, -0.6); bowl.castShadow = true; scene.add(bowl);
-    const rim = new THREE.Mesh(new THREE.RingGeometry(0.35, 0.42, 8), stone); rim.rotation.x = -Math.PI / 2; rim.rotation.z = Math.PI / 8; rim.position.set(0, 0.927, -0.6); scene.add(rim);
-    const bed = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.01, 8), new THREE.MeshLambertMaterial({ color: "#2d608a" })); bed.position.set(0, 0.912, -0.6); scene.add(bed);
+    // the baptismal font on the nave floor in front of the sanctuary steps: eight-sided stone basin + translucent shimmering water + ripple
+    const fx = -0.25, fz = -1.05;
+    const stone = new THREE.MeshLambertMaterial({ color: "#e8e0d0" });
+    const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 0.7, 8), stone); ped.position.set(fx, 0.35, fz); ped.castShadow = true; ped.receiveShadow = true; scene.add(ped);
+    const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.28, 0.25, 8), stone); bowl.position.set(fx, 0.8, fz); bowl.castShadow = true; bowl.receiveShadow = true; scene.add(bowl);
+    const rim = new THREE.Mesh(new THREE.RingGeometry(0.35, 0.42, 8), stone); rim.rotation.x = -Math.PI / 2; rim.rotation.z = Math.PI / 8; rim.position.set(fx, 0.927, fz); scene.add(rim);
+    const bed = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 0.01, 8), new THREE.MeshLambertMaterial({ color: "#2d608a" })); bed.position.set(fx, 0.912, fz); scene.add(bed);
     const pool = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.02, 8), new THREE.MeshLambertMaterial({ color: "#58ace8", emissive: new THREE.Color("#204868"), transparent: true, opacity: 0.74, depthWrite: false }));
-    pool.position.set(0, 0.926, -0.6); pool.renderOrder = 2; scene.add(pool);
+    pool.position.set(fx, 0.926, fz); pool.renderOrder = 2; scene.add(pool);
     const fontRip = new THREE.Mesh(new THREE.RingGeometry(0.12, 0.16, 16), new THREE.MeshBasicMaterial({ color: "#eefbff", transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }));
-    fontRip.rotation.x = -Math.PI / 2; fontRip.position.set(0, 0.938, -0.6); fontRip.renderOrder = 3; scene.add(fontRip);
-    // the tall Easter candle, lit
-    box(0.1, 1.3, 0.1, "#fbf6ea", -1.0, 0.85, -1.2); box(0.3, 0.2, 0.3, "#c9a640", -1.0, 0.1, -1.2);
-    const flame = box(0.05, 0.1, 0.05, "#ffb347", -1.0, 1.56, -1.2, { cast: false, emissive: new THREE.Color("#ff9a2a") });
-    const candle = new THREE.PointLight("#ffb060", 0.8, 4); candle.position.set(-1.0, 1.7, -1.2); scene.add(candle);
-    // curved pouring arc of water drops + splash droplets on the child's head
+    fontRip.rotation.x = -Math.PI / 2; fontRip.position.set(fx, 0.938, fz); fontRip.renderOrder = 3; scene.add(fontRip);
+    // the tall Easter candle beside the font
+    const cx = -1.15, cz = -1.25;
+    box(0.1, 1.3, 0.1, "#fbf6ea", cx, 0.85, cz); box(0.3, 0.2, 0.3, "#c9a640", cx, 0.1, cz);
+    const flame = box(0.05, 0.1, 0.05, "#ffb347", cx, 1.56, cz, { cast: false, emissive: new THREE.Color("#ff9a2a") });
+    const candle = new THREE.PointLight("#ffb060", 0.8, 4); candle.position.set(cx, 1.7, cz); scene.add(candle);
+    // curved pouring arc of water drops from the priest's lifted hand onto the child's head + splash droplets
     const dropMat = new THREE.MeshLambertMaterial({ color: "#9ee2ff", emissive: new THREE.Color("#4ba4dc"), transparent: true, opacity: 0.82, depthWrite: false });
     const drops = Array.from({ length: 12 }, () => {
       const d = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.05, 0.032), dropMat); d.visible = false; d.renderOrder = 3; scene.add(d); return d;
@@ -573,24 +581,26 @@
     const splash = Array.from({ length: 4 }, () => {
       const s = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.026, 0.026), dropMat); s.visible = false; s.renderOrder = 3; scene.add(s); return s;
     });
-    scene.add(new THREE.HemisphereLight("#fff2dc", "#6a5a4a", 0.7));
-    const key = new THREE.DirectionalLight("#fff1d6", 0.5); key.position.set(1, 4, 3); key.castShadow = true; scene.add(key);
     let pour = 0;
     return {
+      ...base,
       marks: {
-        priest: { pos: [0.76, 0, -0.45], face: -0.95 },
-        kid: { pos: [-0.18, 0, 0.18], face: 0.35 },
-        mom: { pos: [-1.05, 0, -0.35], face: 0.75 },
-        dad: { pos: [1.18, 0, 0.25], face: -0.75 },
+        ...base.marks,
+        priest: { pos: [0.75, 0, -0.82], face: -0.95 },
+        kid: { pos: [0.12, 0, -0.22], face: 0.35 },
+        mom: { pos: [-1.28, 0, -0.56], face: 0.85 },
+        dad: { pos: [1.55, 0, -0.58], face: -0.85 },
       },
-      solids: [[0, -0.6, 0.76, 0.76, 0.95]],
-      solidNames: ["the font"],
+      solids: [...base.solids, [fx, fz, 0.88, 0.88, 0.95], [cx, cz, 0.32, 0.32, 1.6]],
+      solidNames: [...base.solidNames, "the font", "the Easter candle"],
       shots: {
-        wide: { pos: [0.15, 1.52, 2.85], look: [0, 0.95, -0.75] },
-        close: { pos: [-0.25, 1.48, 1.68], look: [0.15, 0.95, -0.35] },
+        ...base.shots,
+        wide: { pos: [0.0, 1.98, 1.55], look: [0, 0.88, -1.35] },
+        close: { pos: [-0.08, 1.62, 0.62], look: [0.22, 0.82, -0.62] },
       },
-      parts: { "font.water": { fade: 3, set(v) { pour = v; } } },
+      parts: { ...(base.parts || {}), "font.water": { fade: 3, set(v) { pour = v; } } },
       tick(t, idle) {
+        base.tick(t, idle);
         flame.scale.y = 1 + Math.sin(idle * 11) * 0.15;
         pool.position.y = 0.926 + Math.sin(idle * 2.2) * 0.004;
         const pouring = pour > 0 && pour < 1;
@@ -601,15 +611,15 @@
         drops.forEach((d, i) => {
           const k = (idle * 1.35 + i / drops.length) % 1;
           d.visible = pouring;
-          const x = 0.38 - k * 0.56 + Math.sin(i * 2.7) * 0.025;
-          const y = 1.28 - k * k * 0.33;
-          const z = -0.24 + k * 0.42 + Math.cos(i * 4.1) * 0.025;
+          const x = 0.44 - k * 0.32 + Math.sin(i * 2.7) * 0.02;
+          const y = 0.96 - k * k * 0.14 + Math.sin(k * Math.PI) * 0.12;
+          const z = -0.58 + k * 0.36 + Math.cos(i * 4.1) * 0.02;
           d.position.set(x, y, z);
         });
         splash.forEach((s, i) => {
           const k = (idle * 1.8 + i * 0.25) % 1, a = i * Math.PI * 0.5 + 0.4;
           s.visible = pouring;
-          s.position.set(-0.18 + Math.cos(a) * k * 0.11, 0.97 + Math.sin(k * Math.PI) * 0.07, 0.18 + Math.sin(a) * k * 0.11);
+          s.position.set(0.12 + Math.cos(a) * k * 0.11, 0.97 + Math.sin(k * Math.PI) * 0.07, -0.22 + Math.sin(a) * k * 0.11);
         });
       },
     };

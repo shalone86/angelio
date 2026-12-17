@@ -163,7 +163,7 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
     // his walk and kneel models for the same character (<name>-walk, <name>-kneel), or the ones the lesson names
     const base = c.figure.replace(/-idle$/, '');
     const poseCells = {};
-    for (const k of ['walk', 'kneel']) {
+    for (const k of ['walk', 'kneel', 'bless']) {
       const slug = c.poses?.[k] ?? `${base}-${k}`;
       const pc = slug && slug !== c.figure ? (deps.figure ?? figureCells)(slug, c.look) : null;
       if (pc) poseCells[k] = pc;
@@ -192,7 +192,7 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
   }
   // the Latin church's statues by its doors: his Mary and Jesus (kits/latin.js; the looks his Advent lesson gives them)
   for (const sp of [L.stage, ...Object.values(L.stage?.away ?? {})]) {
-    if (!sp || !['latin-church', 'church'].includes(sp.set) || sp.statues) continue;
+    if (!sp || !['latin-church', 'church', 'font'].includes(sp.set) || sp.statues) continue;
     const one = (slug, look) => { const c = (deps.figure ?? figureCells)(slug, look); return c?.length ? (Array.isArray(c[0]?.[0]) ? c[0] : c) : null; };
     // his posed statue (Drawings checklist, lesson-latin-statue-*) wins over the standing figure
     sp.statues = { mary: one('lesson-latin-statue-mary', null) ?? one('mary-idle', { hair: '#3a2414', eyes: '#2a1a10', skin: '#d8a878' }), jesus: one('lesson-latin-statue-jesus', null) ?? one('jesus-idle', { hair: '#3a2414', eyes: '#2a1a10', skin: '#c89060' }) };

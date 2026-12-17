@@ -9,7 +9,7 @@ course: believe-3d
 number: 2
 excerpt: >-
   One God in three Persons: the Father, the Son, and the Holy Spirit, shown at Jesus' baptism and at ours. For kids.
-kits: [believe]
+kits: [believe, latin]
 kicker: What We Believe · Lesson 2
 voice:                        # Cloudflare's Aura-2 voice, as on the website (his pick, Dec 16: Arcas for men, Helena for women)
   speaker: arcas
@@ -155,7 +155,7 @@ sections:
       At your baptism, the priest immersed you in the water or poured water over you three times and said those very words. Now every time we make the Sign of the
       Cross, we say them again. In the name of the Father, and of the Son, and of the Holy Spirit. Amen!
     cues:
-      - { at: 0, camera: close, light: font.water }
+      - { at: 0, camera: close, light: font.water, priest: bless }
       - { at: Now every time, go: home, camera: host, dad: wave }
       - { at: In the name of the Father, camera: picture }
 

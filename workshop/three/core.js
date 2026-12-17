@@ -18,9 +18,9 @@
   // the outcome happens. A build question has one step per piece, each with its own wait. Played straight through
   // (or exported), the clock just runs past every wait, so the video shows the outcomes with no one there.
   /** His pose frames: one <body>-poses.vox per body (Angelio's docs/diorama-poses.md). point (10) is new, for hosts. */
-  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, "hold-wide": 9, "hold-close": 9, "hold-one": 9, "hold-left": 9 };
+  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, bless: 7, pour: 7, "hold-wide": 9, "hold-close": 9, "hold-one": 9, "hold-left": 9 };
   /** His <body>-poses.vox (Dec 15, 2026): 12 frames, counted from 0 here. stand plays 0 and 1 (his idle); hold is two hands close. */
-  const SHEET = { stand: [0, 1], walk: [2, 3], kneel: [4], pray: [4], sit: [5], wave: [6], reach: [7], peek: [8], "hold-wide": [9], "hold-close": [10], hold: [10], "hold-one": [11], point: [0, 1] };
+  const SHEET = { stand: [0, 1], walk: [2, 3], kneel: [4], pray: [4], sit: [5], wave: [6], reach: [7], bless: [7], pour: [7], peek: [8], "hold-wide": [9], "hold-close": [10], hold: [10], "hold-one": [11], point: [0, 1] };
   const HAND = "#00ff00";                                         // his hand voxel in a hold pose: held things sit on it
   // From his poses file: the left-hand hold (his right-hand hold with the arm mirrored); point, until he draws frame 12
   // (his reach with only the reaching arm: the feet and the other arm stay as in stand; his pick, Dec 16); and each arm
@@ -611,8 +611,13 @@
         if (!lie) body.position.y = 0;
         return;
       }
-      const set = walk && extra.walk ? extra.walk : !walk && (poseName === "kneel" || poseName === "pray") && extra.kneel ? extra.kneel : meshes;
-      const f = walk && set === extra.walk ? Math.floor(walk.phase / Math.PI) % set.length : walk ? 0 : Math.floor(idle / 0.6) % set.length;
+      const set = walk && extra.walk ? extra.walk
+        : !walk && (poseName === "kneel" || poseName === "pray") && extra.kneel ? extra.kneel
+        : !walk && (poseName === "bless" || poseName === "pour") && extra.bless ? extra.bless
+        : meshes;
+      const f = walk && set === extra.walk ? Math.floor(walk.phase / Math.PI) % set.length
+        : set === extra.bless ? Math.floor(idle / 0.28) % set.length
+        : walk ? 0 : Math.floor(idle / 0.6) % set.length;
       all.forEach((m) => { m.visible = false; }); set[f].visible = true;
       if (!lie) body.position.y = walk && set !== extra.walk ? Math.abs(Math.sin(walk.phase)) * V * 0.8 : 0;
     }
