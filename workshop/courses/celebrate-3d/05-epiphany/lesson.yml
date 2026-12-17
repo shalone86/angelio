@@ -156,7 +156,7 @@ sections:
       You gave all three gifts! On the Epiphany, many families bless their home. With blessed chalk, they write the year and the letters C, M, B over the door. Those are the wise men's first letters. They also stand for Christus mansionem benedicat. That means, may Christ bless this house!
     cues:
       - { at: 0, go: home, camera: wide, kid: { walk: door-kid }, dad: { walk: door-front } }
-      - { at: over the door, camera: door }
+      - { at: over the door, camera: door, dad: { tilt: -0.2 }, kid: { tilt: -0.24 } }
 
   # 3. tap: touch the thing in the room.
   - id: chalk
@@ -177,7 +177,7 @@ sections:
         answer: 1
     cues:
       - { at: 0, camera: door-close }
-      - { at: end, dad: stand }
+      - { at: end, dad: { pose: stand, tilt: 0 }, kid: { tilt: 0 } }
 
   # 4. teach: the child is the teacher; the right sentence is chalked on the class board.
   - id: teach
@@ -309,61 +309,10 @@ claims:
     note: >-
       These quotes are about the feast's history. The Eastern name, Theophany, isn't quoted here: the Theophany lesson covers the Eastern feast itself, with the Eastern Churches' own catechism.
 thumb:
-  bg:
-    - "#101b52"
-    - "#1e3a8a"
-    - "#4338ca"
-  cam:
-    - 0.14
-    - 0.24
-    - 1
+  bg: ["#25134d", "#512687", "#9a5d1c"]
+  cam: [0.3, 0.22, 1.0]
   hero:
-    - kit: bethlehem-star
-      pos:
-        - 0
-        - 1.5
-        - -0.05
-      scale: 1.05
-      place:
-        - star
-      light:
-        - shine
-    - figure: magi-old-idle
-      pos:
-        - -0.82
-        - 0
-        - 0.04
-      face: 0.22
-      size: 1.08
-      look:
-        hair: "#d8d8d8"
-        eyes: "#2a1a10"
-        skin: "#e2b085"
-        shirt: "#8f1d2c"
-        shoes: "#4a2c1a"
-    - figure: magi-bearded-idle
-      pos:
-        - 0
-        - 0
-        - 0.14
-      face: 0
-      size: 1.12
-      look:
-        hair: "#2a1a10"
-        eyes: "#2a1a10"
-        skin: "#a8744a"
-        shirt: "#1f4a9a"
-        shoes: "#3b2314"
-    - figure: magi-young-idle
-      pos:
-        - 0.82
-        - 0
-        - 0.04
-      face: -0.22
-      size: 1.08
-      look:
-        hair: "#1a1010"
-        eyes: "#2a1a10"
-        skin: "#6a4028"
-        shirt: "#1d6b3b"
-        shoes: "#3b2314"
+    - { kit: bethlehem-star, pos: [0.05, 1.54, -0.08], scale: 1.05, place: [star], light: [shine] }
+    - { figure: magi-old-idle, pos: [-0.82, 0, 0.0], face: 0.12, size: 1.08, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#e2b085", shirt: "#8f1d2c", shoes: "#4a2c1a" } }
+    - { figure: magi-bearded-idle, pos: [0, 0, 0.14], face: -0.12, size: 1.12, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#a8744a", shirt: "#1f4a9a", shoes: "#3b2314" } }
+    - { figure: magi-young-idle, pos: [0.82, 0, 0.02], face: -0.32, size: 1.08, look: { hair: "#1a1010", eyes: "#2a1a10", skin: "#6a4028", shirt: "#1d6b3b", shoes: "#3b2314" } }
