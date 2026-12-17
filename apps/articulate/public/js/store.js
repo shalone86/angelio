@@ -125,6 +125,24 @@ export function recordPair(success) {
 }
 
 export const pairStats = () => mine().pairs;
+
+/** Sentence mode and conversations: sentences said well (by text), and rounds done per scene. */
+export function recordSentence(text, success) {
+  const m = mine();
+  m.sentences ??= {};
+  const s = (m.sentences[text] ??= [0, 0]);
+  s[0]++;
+  if (success) s[1]++;
+  save();
+}
+export const sentenceWon = (text) => (mine().sentences?.[text]?.[1] ?? 0) > 0;
+export function recordConversation(id, round) {
+  const m = mine();
+  m.talk ??= {};
+  m.talk[id] = Math.max(m.talk[id] ?? 0, round);
+  save();
+}
+export const conversationRounds = (id) => mine().talk?.[id] ?? 0;
 export const allCardProgress = () => mine().cards;
 
 /** 0–3 stars: based on how many different words were said correctly. */
