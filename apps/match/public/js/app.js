@@ -23,6 +23,8 @@ import { saintById, saintsForStage, meetLine } from "./saints.js";
 import { STAGES, stageById, isOpen, meetTheSix } from "./stages.js";
 import { HELPERS, helperById, helperOpen } from "./helpers.js";
 import { CARD_DESIGNS, designById, designOpen } from "./designs.js";
+import { TABLES, tableById } from "./tables.js";
+import { createRunTracker, equippedItem, equipItem, isItemOpen, getUnlockState, renderUnlockDock, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal } from "./kit/unlocks.js";
 import { newGame, tick, flip, skipPeek, useHint, multOf, starsFor, timeLeft, cardById, CALM_WAVES, TOGETHER } from "./match.js";
 import { loadPortraits } from "./portraits.js";
 import { CardStage3D, attachSignThumbs } from "./card3d.js";
@@ -50,6 +52,7 @@ const starsById = (id) => starsOf(stageById(id));
 const mainStageIds = STAGES.filter((st) => !st.endless).map((st) => st.id);
 const myHelper = () => { const h = helperById(S.settings().helper); return helperOpen(h, starsById) ? h : HELPERS[0]; };
 const myDesign = () => { const d = designById(S.settings().cardDesign); return designOpen(d, starsById, mainStageIds) ? d : CARD_DESIGNS[0]; };
+const myTable = () => equippedItem(S, TABLES, "table", { starsById }) ?? TABLES[0];
 const myPace = () => (S.settings().playPace === "arcade" ? "arcade" : "calm");
 const PACE_BLURBS = {
   calm: "No timer or wind swaps — match 3 boards at your own pace.",
@@ -58,7 +61,7 @@ const PACE_BLURBS = {
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 
 // What the setup sheet picked for the next round (used once, with armTogether)
-let pendingMode = "race", pendingHelper = null, pendingDesign = null;
+let pendingMode = "race", pendingHelper = null, pendingDesign = null, pendingTable = null;
 export const TOGETHER_MODES = [{ id: "race", label: "🏁 Race" }, { id: "turns", label: "🔁 Take turns" }];
 const TURN_LINES = { blue: ["Blue's turn!", "Your turn, Blue!", "Go ahead, Blue!", "Blue, find a pair!"], red: ["Red's turn!", "Your turn, Red!", "Go ahead, Red!", "Red, find a pair!"] };
 const AGAIN_LINES = { blue: ["Blue again!", "Blue goes again!"], red: ["Red again!", "Red goes again!"] };
@@ -143,12 +146,14 @@ function viewHome(menu = false) {
       </div>
       <p class="char-perk design-perk"><b>${curDesign.icon} ${esc(curDesign.name)}:</b> ${esc(curDesign.blurb)}</p>
     </section>
+    ${renderUnlockDock({ items: TABLES, category: "table", label: "Table Design", S, starsById })}
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
   // "Play together": a small chip, a short setup (which stage), then a race for two on two boards (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
+    const stUnlock = getUnlockState(S);
     // every stage (the locked ones with what opens them), how to play, and the Patron Helper and the card style (both players share them)
     openTogetherSetup({
       choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.after ? stageById(st.after) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id,
@@ -157,8 +162,10 @@ function viewHome(menu = false) {
         { label: "Patron Helper", chosen: pendingHelper ?? myHelper().id,
           choices: HELPERS.map((h) => ({ id: h.id, label: `${h.icon} ${HELPER_SHORT[h.id] ?? h.name}`, ...(helperOpen(h, starsById) ? {} : { locked: `Get 2 stars in ${stageById(h.opens.stage).name} to meet ${h.name}.` }) })) },
         { label: "Card style", chosen: pendingDesign ?? myDesign().id, choices: CARD_DESIGNS.map((d) => ({ id: d.id, label: `${d.icon} ${d.short}` })) },
+        { label: "Table", chosen: pendingTable ?? myTable().id,
+          choices: TABLES.map((t) => ({ id: t.id, label: `${t.icon} ${t.short}`, ...(isItemOpen(t, { state: stUnlock, starsById }) ? {} : { locked: `${t.goal?.text ?? "Play more to unlock"}` }) })) },
       ],
-      onPlay: (id, _mode, [helperId, designId]) => { pendingMode = "race"; pendingHelper = helperId; pendingDesign = designId; armTogether(); location.hash = `#/play/${id}`; },
+      onPlay: (id, _mode, [helperId, designId, tableId]) => { pendingMode = "race"; pendingHelper = helperId; pendingDesign = designId; pendingTable = tableId; armTogether(); location.hash = `#/play/${id}`; },
     });
   });
   const perk = app.querySelector(".char-perk");
@@ -189,6 +196,7 @@ function viewHome(menu = false) {
     if (dPerk) dPerk.innerHTML = `<b>🔒 ${esc(b.dataset.lockedName)}:</b> ${esc(b.dataset.lockedReq)}`;
     speak(b.dataset.lockedReq);
   }));
+  wireUnlockDock(app, { items: TABLES, category: "table", S, starsById });
   const pPerk = app.querySelector(".pace-perk");
   app.querySelectorAll("[data-pace]").forEach((b) => b.addEventListener("click", () => {
     const nextPace = b.dataset.pace === "arcade" ? "arcade" : "calm";
@@ -218,15 +226,18 @@ function viewPlay(stageId) {
   const pairHelper = mode && pendingHelper && helperOpen(helperById(pendingHelper), starsById) ? helperById(pendingHelper) : null;
   const helper = pairHelper ?? myHelper();
   const design = mode ? designById(pendingDesign ?? myDesign().id) : myDesign();
+  const pairTable = mode && pendingTable && isItemOpen(tableById(pendingTable), { state: getUnlockState(S), starsById }) ? tableById(pendingTable) : null;
+  const table = pairTable ?? myTable();
   const calm = !daily && !stage.endless && myPace() === "calm";
-  if (race) return playRace({ app, stage, helper, design, route });
+  if (race) return playRace({ app, stage, helper, design, table, route });
+  const tracker = createRunTracker({ S, items: TABLES, starsById });
   const unlockedBefore = new Set(HELPERS.filter((h) => helperOpen(h, starsById)).map((h) => h.id));
   const designsBefore = new Set(CARD_DESIGNS.filter((d) => designOpen(d, starsById, mainStageIds)).map((d) => d.id));
   const initSec = stage.endless ? (stage.startTime ?? 40) : (stage.length ?? 90);
   const clock0 = calm ? "🕊️ Calm" : `${Math.floor(initSec / 60)}:${String(initSec % 60).padStart(2, "0")}`;
 
   app.innerHTML = `
-    <section class="match-play${stage.endless ? " endless-mode" : ""}">
+    <section class="match-play${stage.endless ? " endless-mode" : ""}" data-table="${esc(table.id)}">
       <div class="hud">
         <a class="icon-btn" href="#/" aria-label="Stop and go home">✕</a>
         <div class="clock" aria-label="${calm ? "Calm pace" : "Time left"}"><span class="clock-label" data-wave>${daily ? "📅 " : ""}${stage.icon} Wave 1${calm ? ` / ${CALM_WAVES}` : ""}</span> <b data-clock>${clock0}</b></div>
@@ -359,6 +370,17 @@ function viewPlay(stageId) {
         speak(nextPace === "calm" ? "Calm mode for next time!" : "Arcade mode for next time!");
       }));
     }
+    tracker.checkNow({ starsById });
+    const freshTables = tracker.takeFresh();
+    const freshTableIds = new Set(freshTables.map((t) => t.id));
+    let tablePickCtl = null;
+    if (!two) {
+      const tablePickHtml = renderFinishUnlockPick({ items: TABLES, category: "table", label: "Pick your Table Design for next time", S, starsById, freshIds: freshTableIds });
+      if (tablePickHtml) {
+        app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", tablePickHtml);
+        tablePickCtl = wireFinishUnlockPick(app, { items: TABLES, category: "table", S });
+      }
+    }
     if (two) {
       const sum = togetherSummaryHtml(g.by, { verb: "found", thing: "pair", cheer: vary("memory-cheer", MEMORY_CHEERS), score: Math.round(g.score), stars, need: stars < 3 ? (g.calm ? `${TOGETHER.calmMisses} misses or fewer for 3★` : `${g.stage.star3} for three stars`) : "" });
       const line = `Blue found ${g.by.blue}, Red found ${g.by.red}. ${sum.cheer}`;
@@ -372,6 +394,9 @@ function viewPlay(stageId) {
     app.querySelector(".finish h1")?.insertAdjacentHTML("afterend",
       `${bestLine}
        <p class="muted">${statLine}</p>`);
+    if (freshTables.length) {
+      mountUnlockReveal(app, { items: freshTables, S, category: "table", onEquip: (item) => tablePickCtl?.sync?.(item.id) });
+    }
     const all = app.querySelector('.finish .finish-links a[href="https://angelio.org/"]');
     if (all) all.href = GAMES;
   }
@@ -468,6 +493,9 @@ function viewPlay(stageId) {
         coach?.done("pair");
         ev.golden ? sfx.fanfare() : sfx.win();
         syncCards();
+        tracker.bump("matches", 1);
+        if (ev.rush || ev.golden) tracker.bump("rushMatches", 1);
+        if (ev.sharpEye) tracker.bump("sharpEyes", 1);
         const tags = [
           `+${ev.points}`,
           ev.mult > 1 ? `×${ev.mult}` : "",
@@ -517,6 +545,7 @@ function viewPlay(stageId) {
         syncCards();
       } else if (ev.type === "wave-clear") {
         sfx.chime();
+        tracker.bump("boardsCleared", 1);
         pop(`🎉 Wave ${ev.wave} Clear! +${ev.bonus}${ev.flawless ? " Flawless!" : ""}`, boardEl, "good");
       } else if (ev.type === "deal") {
         renderBoard();
@@ -545,7 +574,7 @@ function viewPlay(stageId) {
     }
 
     g = newGame({ seed: daily ? dailySeed("match", dateKey) : Math.floor(Math.random() * 1e9), stage, helper, calm, players: two ? 2 : 1 });
-    window.__match = { game: g };
+    window.__match = { game: g, tracker, S, finish };
     card3d = new CardStage3D();
     renderBoard();
     showTurn("blue", "Blue goes first! Peek fast!");

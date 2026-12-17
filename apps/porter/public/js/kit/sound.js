@@ -63,4 +63,14 @@ export const sfx = {
   bonk: () => tone(220, { dur: 0.22, type: "triangle", vol: 0.14, slide: 0.8 }),
   win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, { at: i * 0.11, dur: 0.22, type: "triangle", vol: 0.16 })),
   fanfare: () => [523, 659, 784, 659, 784, 1047, 1319].forEach((f, i) => tone(f, { at: i * 0.12, dur: i === 6 ? 0.5 : 0.16, type: "triangle", vol: 0.16 })),
+  achieve: () => {
+    [659, 831, 988, 1319].forEach((f, i) => {
+      tone(f, { at: i * 0.065, dur: i === 3 ? 0.34 : 0.16, type: "triangle", vol: 0.14 });
+      tone(f * 2, { at: i * 0.065, dur: i === 3 ? 0.28 : 0.12, type: "sine", vol: 0.05 });
+    });
+  },
+  unbox: () => {
+    tone(392, { dur: 0.14, type: "triangle", vol: 0.14, slide: 1.9 });
+    [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, { at: 0.08 + i * 0.06, dur: i === 4 ? 0.45 : 0.18, type: "triangle", vol: 0.15 }));
+  },
 };

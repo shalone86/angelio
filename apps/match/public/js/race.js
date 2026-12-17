@@ -9,6 +9,8 @@ import { vary } from "./kit/vary.js";
 import { esc, say, showFinish, wireVoiceToggle } from "./kit/ui.js";
 import { PLAYERS, togetherSummaryHtml, addPlayTogetherAgain } from "./kit/together.js";
 import { saintById, saintsForStage } from "./saints.js";
+import { TABLES } from "./tables.js";
+import { createRunTracker, mountUnlockReveal } from "./kit/unlocks.js";
 import { newGame, tick, flip } from "./match.js";
 import { loadPortraits } from "./portraits.js";
 import { CardStage3D, attachSignThumbs } from "./card3d.js";
@@ -22,11 +24,12 @@ const KEEP_GOING = ["{B}, you're almost there!", "Keep going, {B}, you can do it
 const CHEERS = ["Great racing, both of you!", "What a team of sharp eyes!", "Two fine memories!", "Well done, both of you!"];
 const START = ["Race! Blue plays one board, Red plays the other. Peek fast!", "Ready, set, match! Blue and Red each have their own board."];
 
-export function playRace({ app, stage, helper, design = { id: "classic" }, route }) {
+export function playRace({ app, stage, helper, design = { id: "classic" }, table = { id: "parchment" }, route }) {
   document.body.classList.add("in-game", "match-game");
   const quiet = { ...helper, noSwap: true, hint: false, forgivePerWave: 0 }; // no wind swaps or hints: a calm, fair race
+  const tracker = createRunTracker({ S, items: TABLES });
   app.innerHTML = `
-    <section class="match-play race-play">
+    <section class="match-play race-play" data-table="${esc(table.id)}">
       <div class="hud">
         <a class="icon-btn" href="#/" aria-label="Stop and go home">✕</a>
         <div class="clock"><span class="clock-label">${stage.icon} Race</span> <b>🏁</b></div>
@@ -82,6 +85,8 @@ export function playRace({ app, stage, helper, design = { id: "classic" }, route
     const sum = togetherSummaryHtml({ blue: pairs, red: pairs }, { verb: "found", thing: "pair", cheer: vary("race-cheer", CHEERS), score: Math.round(b.g.score + r.g.score), stars, need: stars < 3 ? `${RACE_MISSES} misses or fewer for 3★ (you had ${misses})` : "" });
     $(".finish h1")?.insertAdjacentHTML("afterend", `${sum.html}<p class="muted">🏁 ${first ? `${first.name} finished first, and ` : ""}${first ? lanes.find((l) => l !== first).name : "Both"} was right behind!</p>`);
     addPlayTogetherAgain(app, { onAgain: route });
+    const freshTables = tracker.takeFresh();
+    if (freshTables.length) mountUnlockReveal(app, { items: freshTables, S, category: "table" });
     whenQuiet().then(() => { if (alive && $(".tg-sum")) speak(`Blue and Red both found every pair! ${sum.spoken}`); });
     const all = $('.finish .finish-links a[href="https://angelio.org/"]'); if (all) all.href = GAMES;
   }
@@ -107,6 +112,7 @@ export function playRace({ app, stage, helper, design = { id: "classic" }, route
       else if (ev.type === "flip") { sfx.tap(); syncBoardCards(g, cardEls); card3d?.syncBoard(g, cardEls, portraits, { designKey: design.id, maxTilt: cardTilt, keyPrefix: id }); }
       else if (ev.type === "match") {
         sfx.win(); syncBoardCards(g, cardEls); card3d?.syncBoard(g, cardEls, portraits, { designKey: design.id, maxTilt: cardTilt, keyPrefix: id });
+        tracker.bump("matches", 1);
         pop("+1", cardEls.get(ev.ids[1]), `good ${lane.id}`);
         lane.nEl.textContent = g.matches;
         if (!g.over) say(bubble, `<b>${esc(lane.name)}:</b> ${esc(saintById(ev.saintId).name)}!`, { speakText: false });
@@ -114,7 +120,7 @@ export function playRace({ app, stage, helper, design = { id: "classic" }, route
         sfx.oops(); syncBoardCards(g, cardEls); card3d?.syncBoard(g, cardEls, portraits, { designKey: design.id, maxTilt: cardTilt, keyPrefix: id });
         ev.ids.forEach((cid) => { const el = cardEls.get(cid); if (el) { el.classList.remove("mismatch"); void el.offsetWidth; el.classList.add("mismatch"); } card3d?.triggerMismatch(cid, id); });
       } else if (ev.type === "close" || ev.type === "glow" || ev.type === "hint-end") { syncBoardCards(g, cardEls); card3d?.syncBoard(g, cardEls, portraits, { designKey: design.id, maxTilt: cardTilt, keyPrefix: id }); } // glow: the friendly glow after misses
-      else if (ev.type === "board-done" && !lane.doneAt) laneDone(lane);
+      else if (ev.type === "board-done" && !lane.doneAt) { tracker.bump("boardsCleared", 1); laneDone(lane); }
     }
   }
 
