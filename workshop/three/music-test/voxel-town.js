@@ -255,6 +255,11 @@
   boxField(pierBits.slice(0, deckN)).userData.noBlock = true; boxField(pierBits.slice(deckN));
   const castle = place("sandcastle", { x: 108, z: 40, s: 0.9 }); block(108, 40, 4);
   castle.userData.grow = 0.3;
+  // a picnic on the beach (his ask, Dec 18): a checked blanket and a basket; two people sit on it (see "picnic")
+  const PICNIC = { x: 104, z: -36 };
+  const rug = []; for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) rug.push([PICNIC.x - 4 + i * 2, 0.05, PICNIC.z - 3 + j * 2, 2, 0.12, 2, (i + j) % 2 ? "#e8e2d4" : "#c8423c"]);
+  rug.push([PICNIC.x, 0.17, PICNIC.z, 2.2, 1.4, 1.6, "#a8743c"], [PICNIC.x, 1.57, PICNIC.z, 2.4, 0.3, 1.8, "#8a5a2c"], [PICNIC.x - 0.9, 0.17, PICNIC.z + 0.95, 0.8, 0.5, 0.8, "#d94a3a"]);
+  boxField(rug); block(PICNIC.x, PICNIC.z, 5);
   // the water's height under a point (the sea moves)
   const waveAt = (x, z, t) => WATER_Y + Math.sin(x * 0.07 + t * 1.1) * 0.32 + Math.sin(z * 0.11 - t * 0.8) * 0.24;
 
@@ -919,6 +924,7 @@
   let itKid = tag[0];
   const fetcher = person("girl", "fetch", { x: 14, z: 40 });
   const builders = [person("child", "builder", { x: 104, z: 40, pinned: true }), person("girl", "builder", { x: 111, z: 37, pinned: true })];
+  const picnic = [person("woman", "picnic", { x: PICNIC.x, z: PICNIC.z - 2.6, pinned: true, noBump: true }), person("beard", "picnic", { x: PICNIC.x, z: PICNIC.z + 2.6, pinned: true, noBump: true })];
   const shepherd = person("shepherdV", "shepherd", { x: -86, z: 34 });
   const fishers = [person("oldMan", "fisher", { x: PIER_END - 2, z: -4.2, pinned: true, noBump: true }), person("child", "fisher", { x: PIER_END - 2, z: 4.2, pinned: true, noBump: true })];
   // they keep hours (see shift): staggered so the pier and the sandcastle are seldom both empty
@@ -1098,6 +1104,11 @@
     }
     if (r === "fetch") return fetchStep(a, dt, now, M);
     if (a.spot) { const o = shift(a, dt, now, M); if (o) return o; }
+    if (r === "picnic") { // they stay all day: chat, share the basket, look at the sea
+      const o = a === picnic[0] ? picnic[1] : picnic[0]; a.face = angTo(a.x, a.z, o.x, o.z);
+      if (Math.random() < dt * 0.04) say(a.h, pick(["🥪", "🍎", "😊", "🌊", "🧃", "☀️"]));
+      return { pose: posed(a.key) ? "sit" : "kneel", y: 0.15, tilt: Math.sin(M.b * Math.PI + a.seed) * 0.03 };
+    }
     if (r === "builder") { a.face = angTo(a.x, a.z, castle.position.x, castle.position.z); if (Math.random() < dt * 0.05) say(a.h, pick(["🏰", "😄", "🐚"])); return { pose: M.solo ? "wave" : "kneel", tilt: Math.sin(M.b * Math.PI + a.seed) * 0.05 }; }
     if (a.spot) { const o = shift(a, dt, now, M); if (o) return o; }
     if (r === "fisher") {

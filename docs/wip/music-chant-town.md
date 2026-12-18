@@ -14,7 +14,7 @@ Walk mode (round 7, his ask: orbiting feels impersonal; tap to walk, tap to meet
 
 Round 6b (his ask: no shoving still people, no zipping; the beach picnic left):
 - Walkers never step into anyone: `walkOn` tries straight, then ±0.45/0.9/1.4 rad, else waits 1.5 s, then squeezes. `separate()` doesn't move someone standing still when the other one is moving. No speed cap, so no zips.
-- The "picnic" were the two sandcastle kids; `shift()` now only rotates the fishers, the kids stay.
+- The sandcastle kids stay put (`shift()` only rotates the fishers). There never was a picnic in the code, so round 7 adds one: a checked blanket and basket at `PICNIC` (104,-36) with two people sitting (role "picnic").
 
 Town square (round 6, his ask: everyone gathered south of the fountain; the music should start on entering; are hobbies loops?):
 - Solos: only 3 people come to the band (`pickListeners()`, mostly the nearest, a different few each solo); before, every free person within 75 came and stood south of the fountain.
