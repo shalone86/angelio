@@ -10,6 +10,7 @@ import { recolor } from "../apps/candles/public/js/looks.js";
 import { FOOD_CATALOG, buildFood } from "../hub/public/js/food-voxels.js";
 import { writeVox } from "../hub/public/js/voxwrite.js";
 import { belfryVox } from "../hub/public/games/diorama/belfry-props.js";
+import { gardenVox } from "../hub/public/games/diorama/garden-props.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC_DIR = join(ROOT, "art", "vox");
@@ -65,6 +66,35 @@ export const BELFRY_STICKERS = [
   { slug: "bell-tower-board", kind: "board", name: "Wooden Board" },
   { slug: "bell-tower-dove", kind: "dove", name: "White Dove" },
   { slug: "bell-tower-house", kind: "house", name: "Town House" },
+];
+
+// Garden Givers' props and animals, made in code (hub/public/games/diorama/garden-props.js) until he uploads his.
+export const GARDEN_STICKERS = [
+  { slug: "garden-beehive", kind: "beehive", name: "Straw Beehive" },
+  { slug: "garden-bee", kind: "bee", name: "Honey Bee" },
+  { slug: "garden-butterfly", kind: "butterfly", name: "Butterfly" },
+  { slug: "garden-songbird", kind: "songbird", name: "Red Songbird" },
+  { slug: "garden-sunflower", kind: "sunflower", name: "Sunflower" },
+  { slug: "garden-rose-arch", kind: "rose-arch", name: "Rose Arch" },
+  { slug: "garden-fountain", kind: "fountain", name: "Garden Fountain" },
+  { slug: "garden-birdhouse", kind: "birdhouse", name: "Bird House" },
+  { slug: "garden-bird-table", kind: "bird-table", name: "Bird Table" },
+  { slug: "garden-hay-bale", kind: "hay-bale", name: "Hay Bale" },
+  { slug: "garden-hen-house", kind: "hen-house", name: "Hen House" },
+  { slug: "garden-chick", kind: "chick", name: "Yellow Chick" },
+  { slug: "garden-frog", kind: "frog", name: "Pond Frog" },
+  { slug: "garden-easter-egg", kind: "easter-egg", name: "Easter Egg" },
+  { slug: "garden-mary-shrine", kind: "mary-shrine", name: "Mary's Shrine" },
+  { slug: "garden-sword-stone", kind: "sword-stone", name: "Sword in the Stone" },
+  { slug: "garden-practice-knight", kind: "practice-knight", name: "Practice Knight" },
+  { slug: "garden-windmill", kind: "windmill", name: "Windmill" },
+  { slug: "garden-scarecrow", kind: "scarecrow", name: "Scarecrow" },
+  { slug: "garden-wheat-sheaf", kind: "wheat-sheaf", name: "Wheat Sheaf" },
+  { slug: "garden-mushroom", kind: "mushroom", name: "Red Mushroom" },
+  { slug: "garden-snail", kind: "snail", name: "Garden Snail" },
+  { slug: "garden-snowman", kind: "snowman", name: "Snowman" },
+  { slug: "garden-present", kind: "present", name: "Present" },
+  { slug: "garden-hourglass", kind: "hourglass", name: "Hourglass" },
 ];
 
 const YAW = 0.48;   // ~27.5 deg around +Y so the front (+Z) and left (-X) faces read together
@@ -194,5 +224,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const { size, voxels } = belfryVox(b.kind);
     writeFileSync(join(OUT_DIR, `${b.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: b.name, rawColor: true, outsideOnly: true }), "utf8");
   }
-  console.log(`Generated ${VOX_MANIFEST.length + foods.length + BELFRY_STICKERS.length} voxel stickers in ${OUT_DIR}`);
+  for (const g of GARDEN_STICKERS) {
+    const { size, voxels } = gardenVox(g.kind);
+    writeFileSync(join(OUT_DIR, `${g.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: g.name, rawColor: true, outsideOnly: true }), "utf8");
+  }
+  console.log(`Generated ${VOX_MANIFEST.length + foods.length + BELFRY_STICKERS.length + GARDEN_STICKERS.length} voxel stickers in ${OUT_DIR}`);
 }

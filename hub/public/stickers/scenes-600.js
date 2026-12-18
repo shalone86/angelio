@@ -374,4 +374,12 @@ export const GROW_PROPS = [
   { need: 462, items: ["🪂", "🛩️", "🌤️", "🎐"] },
   { need: 520, items: ["☦️", "🛐", "🪶", "🏔️"] },
   { need: 580, items: ["💎", "🌟", "🦚", "💫"] },
+  // Garden Givers' props and animals, baked from the voxels (tools/vox-stickers.mjs)
+  { need: 360, items: ["vox:garden-beehive", "vox:garden-bee", "vox:garden-butterfly"] },
+  { need: 372, items: ["vox:garden-songbird", "vox:garden-sunflower", "vox:garden-rose-arch"] },
+  { need: 384, items: ["vox:garden-fountain", "vox:garden-birdhouse", "vox:garden-bird-table"] },
+  { need: 396, items: ["vox:garden-hay-bale", "vox:garden-hen-house", "vox:garden-chick", "vox:garden-frog"] },
+  { need: 412, items: ["vox:garden-easter-egg", "vox:garden-mary-shrine", "vox:garden-sword-stone", "vox:garden-practice-knight"] },
+  { need: 430, items: ["vox:garden-windmill", "vox:garden-scarecrow", "vox:garden-wheat-sheaf", "vox:garden-mushroom"] },
+  { need: 448, items: ["vox:garden-snail", "vox:garden-snowman", "vox:garden-present", "vox:garden-hourglass"] },
 ];

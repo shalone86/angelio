@@ -31,6 +31,14 @@ const VOX_NAMES = {
   "dish-andrew-fish": "St. Andrew's Roasted Fish", "dish-george-braise": "St. George's Braised Dragon Fish",  // Bell Tower's towers and props, baked from the game's voxels (tools/vox-stickers.mjs): things to add, after the church things.
   "bell-tower-spire": "Stone Spire", "bell-tower-clock": "Clock Tower", "bell-tower-eastern": "Eastern Belfry", "bell-tower-night": "Night Tower",
   "bell-tower-bell": "Church Bell", "bell-tower-board": "Wooden Board", "bell-tower-dove": "White Dove", "bell-tower-house": "Town House",
+  // Garden Givers' props and animals (tools/vox-stickers.mjs), more things to add.
+  "garden-beehive": "Straw Beehive", "garden-bee": "Honey Bee", "garden-butterfly": "Butterfly", "garden-songbird": "Red Songbird",
+  "garden-sunflower": "Sunflower", "garden-rose-arch": "Rose Arch", "garden-fountain": "Garden Fountain", "garden-birdhouse": "Bird House",
+  "garden-bird-table": "Bird Table", "garden-hay-bale": "Hay Bale", "garden-hen-house": "Hen House", "garden-chick": "Yellow Chick",
+  "garden-frog": "Pond Frog", "garden-easter-egg": "Easter Egg", "garden-mary-shrine": "Mary's Shrine", "garden-sword-stone": "Sword in the Stone",
+  "garden-practice-knight": "Practice Knight", "garden-windmill": "Windmill", "garden-scarecrow": "Scarecrow", "garden-wheat-sheaf": "Wheat Sheaf",
+  "garden-mushroom": "Red Mushroom", "garden-snail": "Garden Snail", "garden-snowman": "Snowman", "garden-present": "Present",
+  "garden-hourglass": "Hourglass",
 };
 const art = (e) => {
   const s = String(e ?? "");

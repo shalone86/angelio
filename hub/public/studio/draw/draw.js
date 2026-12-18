@@ -16,6 +16,7 @@ import { SIGN_BY_ID, buildSign } from "/js/sign-voxels.js";
 import { itemVox } from "/games/diorama/items.js";
 import { carryVox } from "/js/carry-props.js";
 import { towerVox, propVox, TOWERS } from "/js/belfry.js";
+import { gardenVox } from "/games/diorama/garden-props.js";
 
 // Pieces the games already draw themselves, ready to download as .vox (to try his people beside them in MagicaVoxel)
 const GAME_PIECES = {
@@ -55,6 +56,11 @@ function gamePieces(it) {
     if (m) return [{ make: () => writeVox(m.size, m.voxels), file: `${it.slug}.vox`, label: "Download my version (.vox)",
       note: TOWERS[kind] ? `The game builds this tower to fit each screen; this one is ${m.size.join(" × ")}, as on a phone, with three bells' arches. No people or bells in it.`
         : `The game makes this ${m.size.join(" × ")} prop until you upload yours.` }];
+  }
+  if (what === "gardenprop" && kind) { // a Garden Givers prop or animal on its own: what the diorama makes until he uploads his
+    const m = gardenVox(kind);
+    if (m) return [{ make: () => writeVox(m.size, m.voxels), file: `${it.slug}.vox`, label: "Download my version (.vox)",
+      note: `The Voxel Diorama makes this ${m.size.join(" × ")} prop from the game's blocks until you upload yours. No people in it.` }];
   }
   if (what === "lesson3d" && kind) { // a 3D lesson's code-made prop (tools/lesson3d-props.mjs): the lesson uses his upload instead
     return [{ make: async () => { const r = await fetch(`/studio/lesson3d/${kind}.vox`); if (!r.ok) throw new Error("it isn't there"); return new Uint8Array(await r.arrayBuffer()); },

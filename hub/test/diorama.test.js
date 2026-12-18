@@ -18,7 +18,7 @@ const memStore = (init = {}) => {
   return { m, getItem: (k) => m[k] ?? null, setItem: (k, v) => { m[k] = String(v); } };
 };
 
-test("diorama catalog has 107 pieces (including 30 animal variants, 26 kitchen foods, 8 Bell Tower pieces, 8 things to carry and 5 decorations), 15 worlds (chapel, meadow, theater free), valid categories, and clean merge", () => {
+test("diorama catalog has 132 pieces (including 30 animal variants, 26 kitchen foods, 8 Bell Tower pieces, 25 Garden Givers props, 8 things to carry and 5 decorations), 15 worlds (chapel, meadow, theater free), valid categories, and clean merge", () => {
   assert.equal(GRID, 8);
   assert.equal(STAGE_BOX_COST, 120);
   assert.equal(BASES.length, 15);
@@ -29,11 +29,11 @@ test("diorama catalog has 107 pieces (including 30 animal variants, 26 kitchen f
     assert.ok(b.name && b.short && b.emoji && b.backdropSlug && b.style && b.palette?.sky && b.palette?.tileA);
   }
 
-  assert.equal(PIECES.length, 107);
+  assert.equal(PIECES.length, 132);
   assert.equal(PIECES.filter((p) => p.food).length, 26);
   assert.equal(PIECES.filter((p) => p.item).length, 13);
   assert.equal(STARTER_IDS.length, 6);
-  assert.equal(new Set(PIECES.map((p) => p.id)).size, 107);
+  assert.equal(new Set(PIECES.map((p) => p.id)).size, 132);
   const catIds = new Set(CATEGORIES.map((c) => c.id).filter((id) => id !== "all"));
   for (const p of PIECES) {
     assert.ok(catIds.has(p.category), `${p.id} category ${p.category}`);
@@ -79,7 +79,7 @@ test("Prize Box unlocks every figurine, world (12) and drawn pose with zero dupl
   assert.equal(wCheck.ok, true);
   assert.equal(wCheck.free, true);
   assert.equal(wCheck.reason, "welcome");
-  assert.equal(wCheck.remaining, 113);
+  assert.equal(wCheck.remaining, 138);
 
   const wOpen = openPrizeBox(bells, dio, () => 0.2);
   assert.equal(wOpen.ok, true);
@@ -94,10 +94,10 @@ test("Prize Box unlocks every figurine, world (12) and drawn pose with zero dupl
   assert.equal(canOpenBox(bells, dio).reason, "need-bells");
   assert.equal(canOpenBox(bells, dio).need, 25);
 
-  // Give enough bells for all remaining 112 boxes (pieces + worlds) and 2 drawn poses
+  // Give enough bells for all remaining 137 boxes (pieces + worlds) and 2 drawn poses
   const poseRewards = [{ body: "child", pose: "wave" }, { body: "child", pose: "peek" }];
   let price = 0;
-  for (let n = 0; n < 114; n++) price += mysteryBoxCost(n);
+  for (let n = 0; n < 139; n++) price += mysteryBoxCost(n);
   bells = { bells: price, earned: price, spent: 0 };
   let step = 0;
   let sawBase = false, sawPiece = false, sawPose = false;
@@ -117,7 +117,7 @@ test("Prize Box unlocks every figurine, world (12) and drawn pose with zero dupl
   assert.equal(bells.bells, 0);
   assert.equal(bells.spent, price);
   assert.deepEqual([...dio.poses.child].sort(), ["peek", "wave"]);
-  assert.equal(new Set(dio.unlocked).size, 107);
+  assert.equal(new Set(dio.unlocked).size, 132);
   assert.equal(new Set(dio.unlockedBases).size, 15);
   assert.equal(canOpenBox({ bells: 500, earned: 500, spent: 0 }, dio).reason, "complete");
   assert.equal(openPrizeBox({ bells: 500, earned: 500, spent: 0 }, dio).ok, false);
@@ -251,9 +251,9 @@ test("topWorldTabs prioritizes populated and most-viewed unlocked worlds while k
   assert.equal(tabs.length, 3);
 });
 
-test("demoDiorama unlocks all 107 pieces and 15 worlds with valid seeded builds", () => {
+test("demoDiorama unlocks all 132 pieces and 15 worlds with valid seeded builds", () => {
   const demo = demoDiorama(BASES);
-  assert.equal(demo.unlocked.length, 107);
+  assert.equal(demo.unlocked.length, 132);
   assert.equal(demo.unlockedBases.length, 15);
   assert.equal(demo.welcomeClaimed, true);
   assert.deepEqual(topWorldTabs(demo, BASES, 3).map((b) => b.id), ["chapel", "fuji", "moon"]);
@@ -287,7 +287,7 @@ test("three free scenes for new saves and for older one-scene saves; purchases s
   assert.equal(setBase(fresh, "meadow").ok, true);
   assert.equal(placePiece(fresh, "meadow", "parish-boy", 1, 1).ok, true);
   const rewards = canOpenBox({ bells: 0 }, fresh);
-  assert.equal(rewards.remaining, 113);
+  assert.equal(rewards.remaining, 138);
 
   // The tour flag survives saving and opening a box.
   const seen = { ...fresh, tourSeen: true };
@@ -412,6 +412,33 @@ test("Bell Tower's towers and props are in the diorama on the game's checklist s
   // the code-made bell has no pink band; his upload's pink band turns gold on the table
   assert.ok(!belfryVox("bell").voxels.some((v) => v[3] === "#ff00ff"));
   assert.equal(pieceById("prop-church-bell").swap["#ff00ff"], "#e3b341");
+});
+
+test("Garden Givers' props and animals are in the diorama on checklist slugs, made in code until he uploads his", async () => {
+  const { GARDEN_KINDS, gardenVox, gardenModel } = await import("../public/games/diorama/garden-props.js");
+  const { CHECKLISTS } = await import("../public/js/art-content.js");
+  const list = CHECKLISTS.find((l) => l.id === "garden-props").items;
+  const slugs = new Set(list.map((i) => i.slug));
+  const pieces = PIECES.filter((p) => p.garden);
+  assert.deepEqual(pieces.map((p) => p.garden).sort(), [...GARDEN_KINDS].sort());
+  assert.equal(list.length, GARDEN_KINDS.length);
+  for (const p of pieces) {
+    assert.equal(p.id, `prop-garden-${p.garden}`);
+    assert.ok(slugs.has(p.vox[0]), `${p.id} uses checklist slug ${p.vox[0]}`);
+    assert.equal(list.find((i) => i.slug === p.vox[0]).download, `gardenprop:${p.garden}`);
+    const v = gardenVox(p.garden);
+    assert.ok(v.voxels.length > 50, `${p.garden} has voxels`);
+    assert.ok(v.voxels.length < 4000, `${p.garden} stays light for phones (${v.voxels.length})`);
+    assert.ok(v.voxels.every(([x, y, z, c]) => x >= 0 && y >= 0 && z >= 0 && x < v.size[0] && y < v.size[1] && z < v.size[2] && /^#[0-9a-f]{6}$/.test(c)), `${p.garden} voxels in bounds`);
+    assert.ok(v.voxels.some(([, , z]) => z === 0), `${p.garden} stands on the ground`);
+    assert.equal(gardenModel(p.garden).vox.frames[0].voxels.length, v.voxels.length);
+    assert.ok(p.fit && p.blurb && ["props", "nature", "animals"].includes(p.category), p.id);
+  }
+  // the diorama already has these, so they are not made twice
+  assert.ok(!GARDEN_KINDS.some((k) => ["pumpkin", "hen", "duck", "lamb", "cat", "christmas-tree", "lantern", "candle"].includes(k)));
+  // the front of the sunflower (its face) is toward the viewer: y = 0 is the front
+  const sun = gardenVox("sunflower").voxels, face = sun.filter(([, , , c]) => c === "#522f15");
+  assert.ok(Math.min(...face.map((v) => v[1])) === 0, "the flower's face is at the front");
 });
 
 test("new light props, per-piece glow brightness, and per-world moods persist cleanly", async () => {

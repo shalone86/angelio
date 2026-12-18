@@ -352,6 +352,108 @@ export const PIECES = [
     vox: ["bell-tower-dove"], blurb: "A white dove, like the ones that fly up from the belfry.", sound: "chime",
   },
 
+  // ── From Garden Givers (25): scenery props and animals. Made in garden-props.js from the game's blocks; his upload with the same slug (garden-<kind>) wins. Already in the diorama, so left out: pumpkins, hens, ducks, lambs, cats, the Christmas tree, lanterns and candles. ──
+  {
+    id: "prop-garden-beehive", name: "Straw Beehive", category: "nature", rarity: "common", garden: "beehive", fit: [6, 6],
+    vox: ["garden-beehive"], blurb: "A round straw hive. Bzzz, the bees are home!", sound: "pop",
+  },
+  {
+    id: "prop-garden-bee", name: "Honey Bee", category: "animals", rarity: "common", garden: "bee", fit: [3, 2],
+    vox: ["garden-bee"], blurb: "A busy little bee, off to visit the flowers.", sound: "pop",
+  },
+  {
+    id: "prop-garden-butterfly", name: "Butterfly", category: "animals", rarity: "special", garden: "butterfly", fit: [4, 4],
+    vox: ["garden-butterfly"], blurb: "A pink butterfly with its wings spread wide.", sound: "chime",
+  },
+  {
+    id: "prop-garden-songbird", name: "Red Songbird", category: "animals", rarity: "special", garden: "songbird", fit: [3.4, 4],
+    vox: ["garden-songbird"], blurb: "A little red bird, singing on its perch.", sound: "bird",
+  },
+  {
+    id: "prop-garden-sunflower", name: "Sunflower", category: "nature", rarity: "common", garden: "sunflower", fit: [6, 14],
+    vox: ["garden-sunflower"], blurb: "A tall sunflower that always turns to the sun.", sound: "pop",
+  },
+  {
+    id: "prop-garden-rose-arch", name: "Rose Arch", category: "nature", rarity: "special", garden: "rose-arch", fit: [8, 9],
+    vox: ["garden-rose-arch"], blurb: "A white arch with climbing red and pink roses.", sound: "pop",
+  },
+  {
+    id: "prop-garden-fountain", name: "Garden Fountain", category: "props", rarity: "rare", garden: "fountain", fit: [9, 9],
+    vox: ["garden-fountain"], blurb: "A stone fountain with water splashing down.", sound: "chime",
+  },
+  {
+    id: "prop-garden-birdhouse", name: "Bird House", category: "nature", rarity: "common", garden: "birdhouse", fit: [6, 10],
+    vox: ["garden-birdhouse"], blurb: "A little wooden house on a post, just right for a bird.", sound: "bird",
+  },
+  {
+    id: "prop-garden-bird-table", name: "Bird Table", category: "nature", rarity: "common", garden: "bird-table", fit: [7, 7],
+    vox: ["garden-bird-table"], blurb: "A table with seeds for the hungry birds.", sound: "bird",
+  },
+  {
+    id: "prop-garden-hay-bale", name: "Hay Bale", category: "nature", rarity: "common", garden: "hay-bale", fit: [8, 6],
+    vox: ["garden-hay-bale"], blurb: "A golden hay bale, tied up tight.", sound: "pop",
+  },
+  {
+    id: "prop-garden-hen-house", name: "Hen House", category: "props", rarity: "rare", garden: "hen-house", fit: [9, 11],
+    vox: ["garden-hen-house"], blurb: "A red hen house on little legs, with a ramp.", sound: "bird",
+  },
+  {
+    id: "prop-garden-chick", name: "Yellow Chick", category: "animals", rarity: "common", garden: "chick", fit: [4, 5],
+    vox: ["garden-chick"], blurb: "A fluffy yellow chick. Peep peep!", sound: "bird",
+  },
+  {
+    id: "prop-garden-frog", name: "Pond Frog", category: "animals", rarity: "special", garden: "frog", fit: [6, 5],
+    vox: ["garden-frog"], blurb: "A green frog sitting on a lily pad.", sound: "pop",
+  },
+  {
+    id: "prop-garden-easter-egg", name: "Easter Egg", category: "nature", rarity: "common", garden: "easter-egg", fit: [3, 5],
+    vox: ["garden-easter-egg"], blurb: "A painted egg for Easter morning.", sound: "pop",
+  },
+  {
+    id: "prop-garden-mary-shrine", name: "Mary's Shrine", category: "props", rarity: "rare", garden: "mary-shrine", fit: [8, 11],
+    vox: ["garden-mary-shrine"], blurb: "A little shrine with a blue niche and two candles for Our Lady.", sound: "chime",
+  },
+  {
+    id: "prop-garden-sword-stone", name: "Sword in the Stone", category: "props", rarity: "rare", garden: "sword-stone", fit: [7, 9],
+    vox: ["garden-sword-stone"], blurb: "Only the right knight can pull it out!", sound: "chime",
+  },
+  {
+    id: "prop-garden-practice-knight", name: "Practice Knight", category: "props", rarity: "special", garden: "practice-knight", fit: [8, 9],
+    vox: ["garden-practice-knight"], blurb: "A wooden knight for sword practice. Whack!", sound: "pop",
+  },
+  {
+    id: "prop-garden-windmill", name: "Windmill", category: "props", rarity: "rare", garden: "windmill", fit: [12, 13],
+    vox: ["garden-windmill"], blurb: "A white windmill with four big sails.", sound: "pop",
+  },
+  {
+    id: "prop-garden-scarecrow", name: "Scarecrow", category: "props", rarity: "special", garden: "scarecrow", fit: [8, 10],
+    vox: ["garden-scarecrow"], blurb: "A friendly scarecrow in a straw hat.", sound: "pop",
+  },
+  {
+    id: "prop-garden-wheat-sheaf", name: "Wheat Sheaf", category: "nature", rarity: "common", garden: "wheat-sheaf", fit: [4, 7],
+    vox: ["garden-wheat-sheaf"], blurb: "A bundle of golden wheat for the harvest.", sound: "pop",
+  },
+  {
+    id: "prop-garden-mushroom", name: "Red Mushroom", category: "nature", rarity: "common", garden: "mushroom", fit: [6, 6],
+    vox: ["garden-mushroom"], blurb: "A red mushroom with white spots.", sound: "pop",
+  },
+  {
+    id: "prop-garden-snail", name: "Garden Snail", category: "animals", rarity: "special", garden: "snail", fit: [5, 5],
+    vox: ["garden-snail"], blurb: "A slow little snail carrying its house.", sound: "pop",
+  },
+  {
+    id: "prop-garden-snowman", name: "Snowman", category: "props", rarity: "special", garden: "snowman", fit: [7, 9],
+    vox: ["garden-snowman"], blurb: "A snowman with a carrot nose and a top hat.", sound: "pop",
+  },
+  {
+    id: "prop-garden-present", name: "Present", category: "props", rarity: "common", garden: "present", fit: [4, 4],
+    vox: ["garden-present"], blurb: "A red present with a golden ribbon.", sound: "chime",
+  },
+  {
+    id: "prop-garden-hourglass", name: "Hourglass", category: "props", rarity: "special", garden: "hourglass", fit: [5, 10],
+    vox: ["garden-hourglass"], blurb: "The sand runs down, and we wait with patience.", sound: "chime",
+  },
+
   // ── Garden, Nature & Animals (6) ──
   {
     id: "prop-pine", name: "Evergreen Pine", category: "nature", rarity: "common", starter: true,
@@ -588,6 +690,25 @@ export const PROP_WEIGHT_LOAD = {
   "prop-monstrance": { weight: "small", load: "none" }, "prop-lamp": { weight: "small", load: "none" },
   "prop-lantern": { weight: "tiny", load: "none" }, "prop-dove": { weight: "tiny", load: "none" },
   "prop-campfire": { weight: "medium", load: "none" }, "prop-lantern-post": { weight: "medium", load: "none" },
+  "prop-garden-windmill": { weight: "large", load: "large" },
+  "prop-garden-hen-house": { weight: "large", load: "large" },
+  "prop-garden-fountain": { weight: "large", load: "large" },
+  "prop-garden-mary-shrine": { weight: "large", load: "large" },
+  "prop-garden-sword-stone": { weight: "medium", load: "medium" },
+  "prop-garden-practice-knight": { weight: "medium", load: "none" },
+  "prop-garden-scarecrow": { weight: "medium", load: "none" },
+  "prop-garden-hay-bale": { weight: "medium", load: "medium" },
+  "prop-garden-snowman": { weight: "medium", load: "none" },
+  "prop-garden-beehive": { weight: "medium", load: "none" },
+  "prop-garden-rose-arch": { weight: "large", load: "none" },
+  "prop-garden-birdhouse": { weight: "small", load: "none" },
+  "prop-garden-bird-table": { weight: "medium", load: "small" },
+  "prop-garden-sunflower": { weight: "small", load: "none" },
+  "prop-garden-wheat-sheaf": { weight: "small", load: "none" },
+  "prop-garden-mushroom": { weight: "small", load: "none" },
+  "prop-garden-hourglass": { weight: "small", load: "none" },
+  "prop-garden-present": { weight: "small", load: "none" },
+  "prop-garden-easter-egg": { weight: "tiny", load: "none" },
   "season-christmas-tree": { weight: "large", load: "medium" }, "season-jesse-tree": { weight: "large", load: "small" },
   "season-empty-tomb": { weight: "large", load: "large" }, "season-manger": { weight: "medium", load: "medium" },
   "season-advent-wreath": { weight: "small", load: "none" }, "season-paschal-candle": { weight: "small", load: "none" },

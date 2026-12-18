@@ -115,6 +115,7 @@ test("every voxel thing to add (vox:) has a baked picture and a name", () => {
   const worldSrc = fs.readFileSync(new URL("../public/stickers/world.js", import.meta.url), "utf8");
   const vox = PROPS.flatMap((p) => p.items).filter((e) => e.startsWith("vox:"));
   assert.ok(vox.includes("vox:bell-tower-bell"), "Bell Tower's props are things to add");
+  assert.ok(vox.includes("vox:garden-windmill") && vox.includes("vox:garden-bee"), "Garden Givers' props are things to add");
   for (const e of vox) {
     const slug = e.slice(4);
     assert.ok(fs.existsSync(new URL(`../public/stickers/vox/${slug}.svg`, import.meta.url)), `${slug}.svg exists`);
@@ -163,4 +164,15 @@ test("the tray scrolls on touch: along the strip under the playset, up and down 
   assert.doesNotMatch(css, /\.piece \{[^}]*touch-action: none/, "a sticker in the tray never blocks scrolling");
   assert.equal((css.match(/\.piece \{[^}]*touch-action: pan-y/g) ?? []).length, 2, "both side-by-side layouts scroll up and down");
   assert.match(js, /touchAction/, "drag() reads which way the tray scrolls");
+});
+
+test("every Garden Givers prop has a sticker, a Sticker World thing to add and a baked picture", async () => {
+  const { GARDEN_KINDS } = await import("../public/games/diorama/garden-props.js");
+  const worldSrc = fs.readFileSync(new URL("../public/stickers/world.js", import.meta.url), "utf8");
+  const toAdd = new Set(PROPS.flatMap((p) => p.items));
+  for (const k of GARDEN_KINDS) {
+    assert.ok(toAdd.has(`vox:garden-${k}`), `${k} is a thing to add`);
+    assert.ok(worldSrc.includes(`"garden-${k}": "`), `world.js names garden-${k}`);
+    assert.ok(fs.existsSync(new URL(`../public/stickers/vox/garden-${k}.svg`, import.meta.url)), `garden-${k}.svg exists (node tools/vox-stickers.mjs)`);
+  }
 });
