@@ -1736,6 +1736,73 @@ def eli_idle():
     return with_hat(lambda: robe_with(old_man_idle()[3], ["#f4f1e8", "#2f4f9a", "#2f4f9a", "#2f4f9a"], "#c8a040", beard="#aaaaaa"), "turban")
 
 
+# ---- Jesse Tree, week 3 (Dec 18, 2026): King David to Esther. Kings wear his Magi crown over a long royal robe.
+def king_david_idle():
+    """King David (2 Samuel 7; the psalms): his bearded man in a long purple royal robe with a gold belt, his Magi crown
+    with a red jewel, a wooden harp with a gold top standing at his side in his hand."""
+    h, k, p, f = with_hat(lambda: clergy(["#5a2a7a", "#5a2a7a", "#6b3a8a", "#6b3a8a"], GOLD, beard=True), "crown-red")
+    hx, hy, hz = one_hand(f[0], 1)
+    x = hx + 1  # the harp stands at his side, held by the hand: the pillar in front, the sound box behind, strings between
+    wood, string = "#8a5a2e", "#f2efe4"
+    harp = [(x, hy - 1, z, wood) for z in range(hz, hz + 5)] + [(x, y, hz + 4, GOLD) for y in (hy, hy + 1)]
+    harp += [(x, hy + 2, z, wood) for z in range(hz, hz + 4)] + [(x, hy, hz, wood), (x, hy + 1, hz, wood)]
+    harp += [(x, y, z, string) for y in (hy, hy + 1) for z in range(hz + 1, hz + 4)]
+    return h, k, p, in_front(f, harp)
+
+
+def solomon_idle():
+    """King Solomon praying at the Temple (1 Kings 8:22): his man (no beard) in a long crimson royal robe with a gold
+    belt and his Magi crown with a blue jewel, both hands raised up to God."""
+    h, k, p, f = with_hat(lambda: clergy(["#9a1f2a", "#9a1f2a", "#b02a34", "#b02a34"], GOLD), "crown-blue")
+    out = []
+    for fr in f:
+        v = {(x, y, z): c for x, y, z, c in fr}
+        hs = [(x, y, z) for (x, y, z), c in v.items() if c == SKIN and z <= 1]
+        for key in hs: del v[key]
+        xs = [x for x, _, _ in hs]
+        top = head_at(fr)[0]
+        for x, out_x in ((min(xs), min(xs) - 1), (max(xs), max(xs) + 1)):
+            _arm_up(v, out_x, 3, top - 4, top + 1, "#b02a34", 4)
+        out.append([(*key, c) for key, c in v.items()])
+    return h, k, p, out
+
+
+def elijah_idle():
+    """Elijah, "a hairy man with a leather belt" (2 Kings 1:8): his old man, gray beard, a rough cloak of brown hair
+    (two browns, shaggy), a leather belt, barefoot."""
+    SHAG = "#020304"
+    h, k, p, f = robe_with(old_man_idle()[3], [SHAG] * 4, LEATHER, beard="#aaaaaa")
+    f = [[(x, y, z, ("#6b4a2b", "#4f3520", "#7a5632")[(x + 2 * y + z) % 3] if c == SHAG else c) for x, y, z, c in fr] for fr in f]
+    return h, k, p, bare(f)
+
+
+def widow_idle():
+    """The widow of Zarephath (1 Kings 17:12-16): his woman in a plain gray-brown dress with a dark veil, holding her jar
+    of flour that never ran out."""
+    h, k, p, f = dressed_as("woman-idle", "#6a5f52", shoes=LEATHER, belt="#3a3430")
+    f = veiled(f, "#3a3a44")
+    hs = hand_spots(f[0])
+    hz, y0 = min(z for _, _, z in hs), min(y for _, y, _ in hs) - 1
+    jar = [(x, y, z, "#b0683a") for x in (2, 3, 4) for y in (y0, y0 - 1) for z in (hz, hz + 1)] + [(3, y0, hz + 2, "#f8f4e8"), (3, y0 - 1, hz + 2, "#f8f4e8")]
+    return h, k, p, in_front(f, jar)
+
+
+def esther_idle():
+    """Queen Esther (Esther 5:1-2): his woman in a long royal gown of deep rose with a gold belt, his Magi crown with a
+    green jewel on her hair."""
+    h, k, p, f = dressed_as("woman-idle", "#a8244a", shoes=GOLD, belt=GOLD)
+    return h, k, p, put_hat(f, "crown-green")
+
+
+def persian_king_idle():
+    """King Xerxes holding out his gold scepter to Esther (Esther 5:2): his bearded man in a long blue royal robe with
+    gold trim and his Magi crown, the scepter held out forward in one hand."""
+    h, k, p, f = with_hat(lambda: clergy(["#1f3a7a", "#1f3a7a", "#2a4a9a", "#2a4a9a"], GOLD, beard=True), "crown-red")
+    hx, hy, hz = one_hand(f[0], 1)
+    rod = [(hx, hy - 1, hz, GOLD), (hx, hy - 2, hz + 1, GOLD), (hx, hy - 3, hz + 2, GOLD), (hx, hy - 4, hz + 3, GOLD)]
+    return h, k, p, in_front(f, rod)
+
+
 def joshua_idle():
     """Joshua: his bearded man in a red tunic with a leather breastplate, leather sandals and belt, and a bronze helmet."""
     h, k, p, f = dressed_as("man-beard-idle", "#9a2a2a", shoes=LEATHER, belt=LEATHER)
@@ -1892,6 +1959,8 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "ruth-idle": ruth_idle, "naomi-idle": naomi_idle, "samuel-idle": samuel_idle, "jesse-idle": jesse_idle,
           "david-young-idle": david_young_idle,
           "manna-father-idle": manna_father_idle, "manna-boy-idle": manna_boy_idle, "manna-girl-idle": manna_girl_idle, "eli-idle": eli_idle,
+          "king-david-idle": king_david_idle, "solomon-idle": solomon_idle, "elijah-idle": elijah_idle, "widow-idle": widow_idle,
+          "esther-idle": esther_idle, "persian-king-idle": persian_king_idle,
           "east-bishop-liturgy-idle": lambda: with_hat(lambda: recolor_top("east-priest-phelonion-idle", omophorion), "mitre-east")}
 
 if __name__ == "__main__":
