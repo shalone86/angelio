@@ -36,16 +36,17 @@ of boxes) and the gate is built from plain blocks. `vox.js`, `looks.js` and thre
   trouble, and a late bishop come in), and the endless **Feast Day Crowd** (opens with two stars on Sunday Mass): every
   minute the gaps between visitors and outgoing brothers shrink (`perMinute` / `outPerMinute`) and walking speeds ramp up,
   and the day ends when six are waiting at the gate (a 🚪 meter shows it). Someone in trouble always comes in.
-- **Porters** (`public/js/porters.js`, picked on the home page, saved on the device): Brother Porter, then three monks and three
-  nuns, each good at something and not at something else. **Brother André** (two stars on Sunday Mass): the first mistake each
+- **Porters** (`public/js/porters.js`, picked on the home page, saved on the device): Brother Porter, then four monks and four
+  nuns, each good at something and not at something else. One row on the home page (the kit's dock: tap it for the grid of porters, a locked one says how to earn it). **Brother André** (two stars on Sunday Mass): the first mistake each
   minute is forgiven, but combos grow slower. **Old Brother Porter** (two stars on Guest Day): visitors wait much longer for
   him (`patience: 1.4`), though he is slow to call the next visitor (`stepGap`). **Brother with the Dog** (two stars on the
   Great Silence): his dog chases animals off by itself (a few points, no combo), then barks and Send away waits 1.5 s.
   **Sister Portress** (three stars on Sunday Mass): visitors who belong glow warmly, but everyone is in more of a hurry.
   **Sister with the Bell** (three stars on Guest Day): a 🔔 button, once a round, gives everyone waiting their patience back and
   holds off new visitors and outgoing brothers for 5 s. **Respected Sister** (three stars on the Great Silence): everyone steps
-  politely aside for her so nobody bumps at the gate (`noBump`), though each answer earns a little less. Models:
+  politely aside for her so nobody bumps at the gate (`noBump`), though each answer earns a little less. **Brother Novice** (two stars on Feast Day Crowd): quick on his feet (`callSpeed: 1.6`: the next visitor steps up faster and, with nobody in line, arrives sooner; `stepGap` is the opposite, more seconds = slower), but visitors are less patient (`0.9`). **Sister with the Cat** (three stars on the Great Silence): everyone stops to pet the cat, so visitors wait longer (`1.25`), each answer earns a little less (`pointsScale: 0.9`). The lamp (André) and candle (Sister Portress) in their own models glow (halo + unlit flame voxels, `FLAMES` in `gate.js`). Models:
   `porter-andre-walk`… on the Drawings page ("Monastery Porter: the porters").
+- **Errands**: brothers go out to the garden (empty basket), bakery (sack of flour, `porter-flour-sack`), bell tower or library (books), holding it at their side (they walk away from the camera). After the garden / library, 10 to 20 s later (seeded) Brother Francis (full basket) / Brother Thomas (books) arrives in the line; they never come at random (`RETURNING`, `porter.js`). Sisters in a convent too.
 - **People walk around each other** (`public/js/steer.js`, a copy of `hub/public/js/steer.js`, tested in `hub/test/steer.test.js`):
   each person heads for their goal, steers around anyone in front (keeping right when head-on), slows if someone is right in the
   way, and is never stuck (after a moment of no progress they ignore the others). Visitors line up on the left of the path;

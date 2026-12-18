@@ -11,7 +11,7 @@
 // Each stage has its own rule about who comes in; someone in trouble always does. A visitor who waits too long gives up.
 // Right answers in a row build a combo that multiplies the points. Timed stages end at the bell; the endless one ends
 // when too many people are waiting.
-import { VISITORS, ANIMALS, OUTGOING, hintFor } from "./visitors.js";
+import { VISITORS, ANIMALS, OUTGOING, RETURNING, hintFor } from "./visitors.js";
 import { STAGES } from "./stages.js";
 import { houseWords, nunKind } from "./house.js";
 
@@ -27,6 +27,7 @@ export const START_DELAY = 4;     // seconds before the first visitor (time to h
 export const DOG_DELAY = 0.6;     // his dog gets to an animal at the gate right after it knocks
 export const DOG_POINTS = 5;      // for an animal the dog chased off (no combo)
 export const DOG_BARK = 1.5;      // seconds Send away waits after the dog barks
+export const RETURN_AFTER = [10, 20]; // seconds of game time after a brother goes to the garden or library before the one who comes back from it turns up
 export const BELL_QUIET = 5;      // Sister's bell holds off new arrivals and outgoing brothers
 
 export function rng(seed) {
@@ -43,7 +44,7 @@ export function pool(stage) {
 
 export function newGame({ seed = 1, stage = STAGES[0], length, porter = {} } = {}) {
   const g = { r: rng(seed), porter, t: 0, length: length ?? stage.length, stage, queue: [], front: null,
-    outgoing: [], nextOut: START_DELAY + 6, lastOut: null, nextArrival: START_DELAY, nextId: 1, last: null,
+    outgoing: [], nextOut: START_DELAY + 6, lastOut: null, returns: [], nextArrival: START_DELAY, nextId: 1, last: null,
     stepAt: 0, score: 0, forgiven: 0, forgiveAt: 0, bellUsed: false, dogUntil: 0,
     welcomed: 0, greeted: 0, sentOn: 0, wrong: 0, missed: 0, bumps: 0, brothersOut: 0,
     right: 0, streak: 0, bestStreak: 0, over: false, endReason: null, pool: pool(stage) };
@@ -57,21 +58,38 @@ export const speedOf = (g) => (g.stage.endless ? Math.min(1.6, 1 + (g.t / 60) * 
 /** The multiplier for the next right answer. */
 export const multOf = (g) => Math.min(MAX_MULT, 1 + Math.floor(g.streak / (g.porter.comboEvery ?? COMBO)));
 const stepGapOf = (g) => g.porter.stepGap ?? 0;
+/** A quick porter (`callSpeed` above 1: Brother Novice) calls the next visitor sooner: they step up faster, and when nobody is in line the wait for the next arrival shrinks. */
+const callSpeedOf = (g) => g.porter.callSpeed ?? 1;
+function callNext(g) {
+  const k = callSpeedOf(g);
+  if (k > 1 && !g.queue.length && g.nextArrival > g.t) g.nextArrival = g.t + (g.nextArrival - g.t) / k;
+}
 const belongs = (a) => a === "in" || a === "greet";
 /** The brother currently walking out through the gate (wait for him before welcoming someone in), or null. */
 export const brotherInGate = (g) => g.outgoing.find((b) => b.state === "crossing") ?? null;
 
+/** The brother due back from an errand (Brother Francis with the full basket, Brother Thomas with books) if his time has come and this stage has him, else null. */
+function dueReturn(g) {
+  const i = g.returns.findIndex((r) => g.t >= r.at && [...g.pool.in, ...g.pool.greet].some((v) => v.id === r.def));
+  if (i < 0) return null;
+  const [r] = g.returns.splice(i, 1);
+  return VISITORS.find((v) => v.id === r.def);
+}
+
 function arrive(g) {
   const st = g.stage, [e0, e1] = st.every, mix = st.mix, x = g.r();
   const side = x < mix.in ? "in" : x < mix.in + mix.greet ? "greet" : "away";
-  let list = g.pool[side].filter((v) => v.id !== g.last);
-  if (!list.length) list = g.pool[side].length ? g.pool[side] : [...g.pool.in, ...g.pool.greet, ...g.pool.away];
-  const def = list[Math.floor(g.r() * list.length) % list.length];
+  // someone coming back from an errand is next in line when it is time; the brothers who live here never turn up at random, only after one went out
+  const back = dueReturn(g);
+  let list = g.pool[side].filter((v) => v.id !== g.last && !RETURNING.has(v.id));
+  if (!list.length) list = g.pool[side].filter((v) => !RETURNING.has(v.id));
+  if (!list.length) list = [...g.pool.in, ...g.pool.greet, ...g.pool.away].filter((v) => !RETURNING.has(v.id));
+  const def = back ?? list[Math.floor(g.r() * list.length) % list.length];
   g.last = def.id;
   const max = st.patience * (g.porter.patience ?? 1) * (def.vip ? VIP_PATIENCE : 1), rules = st.rules ?? st.id;
   const sis = !!g.porter.nun, o = (sis && def.sisters) || {}, h = (t) => houseWords(t, sis); // a sister's house is a convent: its words change (house.js)
   const v = { id: g.nextId++, def: def.id, emoji: def.emoji, kind: o.kind ?? (sis && def.robe ? nunKind(def.kind) : def.kind), robe: def.robe, carry: def.carry, habit: sis && !!def.robe, vip: !!def.vip, who: o.who ?? h(def.who), line: o.line ?? h(def.line),
-    reply: o.reply ?? h(def.reply ?? ""), later: h(def.later ?? ""), why: o.why ?? h(hintFor(def, rules)), answer: def.answers[rules], patience: max, max, waited: 0, state: "line" };
+    reply: o.reply ?? h(def.reply ?? ""), later: h(def.later ?? ""), why: o.why ?? h(hintFor(def, rules)), answer: def.answers[rules], returning: !!back, patience: max, max, waited: 0, state: "line" };
   g.queue.push(v);
   // a timed stage: a little busier toward the bell. The feast day: every minute, the gaps between people shrink by a third (`perMinute`), down to `floor`
   const gap = st.endless ? Math.max(st.floor, e0 * st.perMinute ** (g.t / 60)) : e0 + (e1 - e0) * progress(g);
@@ -85,7 +103,7 @@ function spawnBrother(g) {
   const def = choices[Math.floor(g.r() * choices.length) % choices.length];
   g.lastOut = def.id;
   const spd = speedOf(g), approachDur = OUT_APPROACH / spd, crossDur = OUT_CROSS / spd;
-  const b = { id: g.nextId++, dest: def.id, place: def.place, emoji: def.emoji, robe: def.robe, line: def.line, carry: def.carry,
+  const b = { id: g.nextId++, dest: def.id, back: def.back, place: def.place, emoji: def.emoji, robe: def.robe, line: def.line, carry: def.carry,
     state: "coming", approachDur, crossDur, crossAt: g.t + approachDur, clearAt: g.t + approachDur + crossDur, bumped: false };
   g.outgoing.push(b);
   const [o0, o1] = st.outEvery ?? [11, 6.5];
@@ -109,11 +127,14 @@ export function tick(g, dt) {
   }
   for (const b of g.outgoing) {
     if (b.state === "coming" && g.t >= b.crossAt) { b.state = "crossing"; ev.push({ type: "brother-cross", b }); }
-    if (b.state === "crossing" && g.t >= b.clearAt) { b.state = "clear"; g.brothersOut++; ev.push({ type: "brother-clear", b }); }
+    if (b.state === "crossing" && g.t >= b.clearAt) {
+      b.state = "clear"; g.brothersOut++; ev.push({ type: "brother-clear", b });
+      if (b.back) g.returns.push({ def: b.back, at: g.t + RETURN_AFTER[0] + g.r() * (RETURN_AFTER[1] - RETURN_AFTER[0]) }); // he comes back from the garden or library a while later
+    }
   }
   g.outgoing = g.outgoing.filter((b) => b.state !== "clear");
   if (!g.front && g.queue.length && g.t >= g.stepAt) {
-    const v = g.front = g.queue.shift(); v.state = "arriving"; v.arrivesAt = g.t + ARRIVE / speedOf(g);
+    const v = g.front = g.queue.shift(); v.state = "arriving"; v.arrivesAt = g.t + ARRIVE / (speedOf(g) * callSpeedOf(g));
     ev.push({ type: "step-up", v });
   }
   const f = g.front;
@@ -125,7 +146,7 @@ export function tick(g, dt) {
       if (!(brotherInGate(g) && belongs(f.answer))) f.patience -= dt; // visitors who belong politely wait while a brother crosses the gate
       if (f.patience <= 0) {
         f.patience = 0; f.state = "left"; g.front = null; g.stepAt = g.t + stepGapOf(g);
-        g.missed++; g.streak = 0; g.score = Math.max(0, g.score - 2); if (f.answer !== "away") g.wrong++;
+        callNext(g); g.missed++; g.streak = 0; g.score = Math.max(0, g.score - 2); if (f.answer !== "away") g.wrong++;
         ev.push({ type: "leave", v: f });
       }
     }
@@ -164,7 +185,7 @@ function resolve(g, how) {
     if (bumped) { g.bumps++; blocker.bumped = true; }
   }
   if (how === "away") g.sentOn++; else if (special) g.greeted++; else g.welcomed++;
-  v.state = how === "away" ? "sent" : "welcomed"; v.how = how; g.front = null; g.stepAt = g.t + stepGapOf(g);
+  v.state = how === "away" ? "sent" : "welcomed"; v.how = how; g.front = null; g.stepAt = g.t + stepGapOf(g); callNext(g);
   return [{ type: "decided", v, how, special, correct: correct || forgiven, bumped, brother: bumped ? blocker : null,
     forgiven, quick: correct && !bumped ? quick : false, points, mult: correct && !bumped ? mult : 1, streak: g.streak }];
 }

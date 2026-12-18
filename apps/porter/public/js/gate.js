@@ -8,14 +8,14 @@ import { randomLook, recolor } from "./looks.js";
 import { ANIMALS, VISITORS } from "./visitors.js";
 import { variantsOf, buildAnimalGroup, VOX_SCALE } from "./animals.js";
 import { stepAgents, turnToward } from "./kit/steer.js";
-import { CARRY_SLUGS, carryVoxels, carrySpot } from "./carry.js";
+import { CARRY_SLUGS, carryVoxels, carrySpot, carrySide } from "./carry.js";
 import { createWalker, tagWalk, showWalk } from "./kit/walk.js";
 import { buildYard } from "./yard.js";
 
 const ART = typeof location !== "undefined" && /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
 
 // Where things stand (1 unit = one voxel; his people are 8 tall). The gate is at z = 0, outside is -z, you look toward -z.
-export const DOOR = { x: 0, z: -10 };       // where the visitor at the door stands (just outside)
+export const DOOR = { x: 0, z: -16 };       // where the visitor at the door stands (outside the gate: a step further out than it was (-10, Dec 2026) so the high camera sees the whole of them, not just a head over the lintel)
 const SPAWN_Z = -75;                        // far down the path, off the top of the screen
 const SEND_X = 8.6;                         // people sent away step off the path to here first (the yard keeps this line clear: yard-kit.js), then wander off to the side
 const LEAVE_X = 4.2;                        // the right-hand side of the path: people sent away walk down it, past the line
@@ -27,8 +27,11 @@ const GIRLISH = new Set(["woman", "grandmother", "child-girl"]);
 const SIZE = { man: 1.12, woman: 1.1, grandfather: 1.08, grandmother: 1.06, child: 0.95, "child-girl": 0.95 };
 const ROBES = { monk: "#5a4030" };
 
+/** Porter models with a flame in their hand: its voxel colors (Brother André's lamp, Sister Portress's candle) are drawn bright, with a soft glow. */
+const FLAMES = { "porter-andre": ["#ffd27a", "#ffe9a8"], "porter-sister": ["#ffb838", "#ffe169"] };
+
 /** Every model the game asks for (whichever exist are used; his boy and girl stand in for the rest). */
-export const MODELS = ["porter-idle", "porter-walk", ...["brother", "andre", "old", "dog", "sister", "bell", "respected"].flatMap((k) => [`porter-${k}-idle`, `porter-${k}-walk`]), /* the porters you play as (porters.js `model`): they were never loaded before Dec 18, 2026 */ "monk-idle", "monk-walk", "nun-idle", "nun-walk", ...ANIMALS.flatMap((a) => [`${a}-idle`, `${a}-walk`]),
+export const MODELS = ["porter-idle", "porter-walk", ...["brother", "andre", "old", "dog", "sister", "bell", "respected", "novice", "cat"].flatMap((k) => [`porter-${k}-idle`, `porter-${k}-walk`]), /* the porters you play as (porters.js `model`): they were never loaded before Dec 18, 2026 */ "monk-idle", "monk-walk", "nun-idle", "nun-walk", ...ANIMALS.flatMap((a) => [`${a}-idle`, `${a}-walk`]),
   ...["man-beard", ...KINDS].flatMap((k) => [`${k}-walk`, `${k}-idle`]),
   ...VISITORS.filter((v) => !ANIMALS.includes(v.kind)).flatMap((v) => [`${v.id}-idle`, `${v.id}-walk`, `visitor-${v.id}-idle`, `visitor-${v.id}-walk`]), // (any visitor can have a character of their own: bishop-walk…)
   ...CARRY_SLUGS]; // what people carry (carry.js): his upload wins
@@ -401,12 +404,22 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
     const all = m.vox.frames.flatMap((_, f) => toScene(m.vox, f));
     const mid = (k) => (Math.min(...all.map((c) => c[k])) + Math.max(...all.map((c) => c[k]))) / 2;
     const cx = all.length ? mid(0) : 0, cz = all.length ? mid(2) : 0;
+    // a lamp or a candle's flame is drawn bright (unlit) and marked for a glow (see `lit` below): Brother André's lamp, Sister Portress's candle
+    const flameHex = FLAMES[name.replace(/-(idle|walk)$/, "")];
+    const isFlame = (c) => flameHex?.includes(String(c).toLowerCase());
+    const fl = flameHex ? toScene(m.vox, 0).filter((c) => isFlame(c[3])) : [];
+    if (fl.length) g.userData.flame = { x: fl.reduce((s, c) => s + c[0], 0) / fl.length - cx, y: fl.reduce((s, c) => s + c[1], 0) / fl.length, z: fl.reduce((s, c) => s + c[2], 0) / fl.length - cz };
     g.userData.frames = m.vox.frames.map((_, f) => {
-      const cells = toScene(m.vox, f);
-      const im = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial(), cells.length);
+      const cells = toScene(m.vox, f), bright = cells.filter((c) => isFlame(c[3])), dim = bright.length ? cells.filter((c) => !isFlame(c[3])) : cells;
       const o = new THREE.Object3D(), col = new THREE.Color();
-      cells.forEach(([x, y, z, c], i) => { o.position.set(x - cx, y, z - cz); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, col.set(recolor(c, look, null))); });
-      im.visible = f === 0; g.add(im); return im;
+      const fill = (list, material) => {
+        const im = new THREE.InstancedMesh(box, material, list.length);
+        list.forEach(([x, y, z, c], i) => { o.position.set(x - cx, y, z - cz); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, col.set(recolor(c, look, null))); });
+        return im;
+      };
+      const one = new THREE.Group(); one.add(fill(dim, new THREE.MeshLambertMaterial()));
+      if (bright.length) one.add(fill(bright, new THREE.MeshBasicMaterial())); // (unlit: the flame glows in the dark too)
+      one.visible = f === 0; g.add(one); return one;
     });
     g.userData.fps = m.fps;
     g.userData.slug = name;
@@ -469,6 +482,13 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   const nun = !!who.nun;
   const porter = actor(peoplePoses(nun ? "woman" : who.id === "old" ? "grandfather" : "man", [who.model ?? "porter", ...(who.id === "porter" ? ["porter-brother"] : []), nun ? "nun" : "monk"]), { ...robed(who.robe), hair: nun ? who.robe : who.id === "old" ? "#d8d4cc" : "#2e1d12" }, 1.2, who.robe);
   porter.place(PORTER_AT.x, PORTER_AT.z, "idle", Math.PI);
+  { // a lamp or candle in his own model glows: a soft halo at the flame (bigger at night), only when that porter's own model loaded
+    const lit = Object.values(porter.poses).find((m) => m.userData.flame);
+    if (lit) {
+      const f = lit.userData.flame, halo = new THREE.Sprite(haloMat()); halo.position.set(f.x, f.y, f.z + 0.6); halo.userData.flick = night ? 8 : 4.2; halo.renderOrder = 4; porter.g.add(halo);
+      if (night) { const l = new THREE.PointLight("#ffcf86", 0.9, 34, 1.4); l.position.set(f.x, f.y + 1, f.z + 1); porter.g.add(l); }
+    }
+  }
   if (tint) { // two players: a colored ring on the ground under the porter and a gem over their head, and a banner on each gatepost: whose gate this is
     const ring = new THREE.Mesh(new THREE.RingGeometry(3, 4.2, 28), new THREE.MeshBasicMaterial({ color: tint, side: THREE.DoubleSide, transparent: true, opacity: 0.95 }));
     ring.rotation.x = -Math.PI / 2; ring.position.y = 0.2; porter.g.add(ring);
@@ -495,7 +515,7 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   // ── the visitors and outgoing brothers: each walks where the rules say ──
   const folk = new Map();     // visitor id → {a, at (where they were last sent), mode}
   const brothers = new Map(); // outgoing brother id → {a, b}
-  const OUT_EXIT = { garden: { x: -28, z: -38 }, bakery: { x: 14, z: -72 }, tower: { x: 28, z: -30 } };
+  const OUT_EXIT = { garden: { x: -28, z: -38 }, bakery: { x: 14, z: -72 }, tower: { x: 28, z: -30 }, library: { x: -14, z: -72 } };
   function attachVisitorProp(g, prop) {
     if (prop === "pizza") {
       block(3.2, 0.7, 1.4, 0, 6.7, 2.2, mat("#c8262f"), g); // delivery cap brim
@@ -516,16 +536,16 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
     }
   }
   /** What they carry (carry.js), held in front of them at hand height (1 voxel = 1 unit, like his people). */
-  function attachCarry(g, kind) {
+  function attachCarry(g, kind, side = false) {
     const v = carryVoxels(kind, models);
     if (!v?.voxels.length) return;
     const held = new THREE.Group(), o = new THREE.Object3D(), col = new THREE.Color();
     const im = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial(), v.voxels.length);
     v.voxels.forEach(([x, y, z, c], i) => { o.position.set(x - v.size[0] / 2 + 0.5, z + 0.5, -(y - v.size[1] / 2 + 0.5)); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, col.set(c)); });
     held.add(im);
-    const spot = carrySpot(kind, v.size);
+    const spot = side ? carrySide(kind, v.size) : carrySpot(kind, v.size);
     held.scale.setScalar(spot.scale);
-    held.position.set(0, spot.y, spot.z);
+    held.position.set(side ? spot.x : 0, spot.y, spot.z);
     held.userData.carry = kind;
     g.add(held);
   }
@@ -599,7 +619,7 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
     const a = nun ? actor(peoplePoses("woman", ["nun"]), { ...robed(robe), hair: robe }, 1.14, robe)
       : actor(peoplePoses("man", ["monk", ...(hasBeard() && Math.random() < 0.5 ? ["man-beard"] : [])]), robed(robe), 1.14, robe);
     a.place(CHAPEL_DOOR.x - 1, CHAPEL_DOOR.z - 1, "walk", -Math.PI * 0.75);
-    if (b.carry) attachCarry(a.g, b.carry);
+    if (b.carry) attachCarry(a.g, b.carry, true); // (he walks away from the camera: his errand is held at his side where it shows)
     brothers.set(b.id, { a, b });
     const appSpeed = 14.7 / Math.max(0.3, b.approachDur ?? 1.0);
     const crossSpeed = 17.1 / Math.max(0.4, b.crossDur ?? 1.45);
@@ -650,6 +670,7 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
       const dist = a.walker.advance(a.g.position.x, a.g.position.z, a.g.scale.x * (pm?.scale.x ?? 1)); // how far this one has walked, in its model's own units
       if (pm) { if (pm.userData.walkModel) showWalk(pm, show === "walk" ? dist : 0, () => animate(pm, time)); else animate(pm, time); } // feet follow the ground, not a clock
       for (const c of a.g.children) if (c.userData.glow) { const k = 8 + 2 * Math.sin(time * 6); c.scale.set(k, k, 1); }
+      for (const c of a.g.children) if (c.userData.flick) { const k = c.userData.flick * (1 + 0.12 * Math.sin(time * 9 + 1.3)); c.scale.set(k, k, 1); } // (a flame's flicker)
     }
     // automatic door: opens by itself whenever someone is walking through the gate
     let doorBusy = time < flashUntil;

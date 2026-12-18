@@ -296,6 +296,7 @@ export const CHECKLISTS = [
     items: [
       { slug: "porter-candle-box", label: "Box of candles", size: [8, 8], download: "carry:candle-box", note: "Held by the candle delivery man." },
       { slug: "porter-book", label: "Prayer book", size: [8, 8], download: "carry:book", note: "Held by Brother Thomas, back from the library." },
+      { slug: "porter-flour-sack", label: "Sack of flour", size: [8, 8], download: "carry:flour-sack", note: "Carried by the brother going out to the bakery." },
     ],
   },
   {

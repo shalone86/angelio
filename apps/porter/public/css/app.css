@@ -113,7 +113,8 @@ a.stage:active { transform: translateY(2px); box-shadow: none; }
 .char-pill.picked { background: var(--good-soft); border-color: var(--green); color: var(--green-ink); box-shadow: 0 2px 0 var(--green-dark); }
 .char-pill.locked { opacity: .62; border-style: dashed; box-shadow: none; }
 .char-pill.locked.peek-locked { opacity: .95; border-color: var(--accent); color: var(--text); }
-.char-perk { margin: 0 2px; font-size: .84rem; color: var(--muted); line-height: 1.35; }
+.unlock-dock[data-unlock-dock="porter"] > .unlock-perk { display: none; } /* (the picked porter's blurb is the .char-perk line under it) */
+.char-perk { margin: 0 2px 8px; font-size: .84rem; color: var(--muted); line-height: 1.35; }
 .char-perk b { color: var(--text); }
 .sticker-book { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px;
   margin: 10px 0 6px; padding: 9px 12px; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--border); box-shadow: 0 2px 0 var(--border); }

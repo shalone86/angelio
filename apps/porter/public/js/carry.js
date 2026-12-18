@@ -12,6 +12,7 @@ export const CARRY = {
   flowers: { slug: "diorama-bouquet", make: () => itemVox("bouquet"), y: 2.0, scale: 0.8 },
   "candle-box": { slug: "porter-candle-box", make: () => carryVox("candle-box"), y: 1.8 },
   book: { slug: "porter-book", make: () => carryVox("book"), y: 2.8, scale: 0.8 },
+  "flour-sack": { slug: "porter-flour-sack", make: () => carryVox("flour-sack"), y: 1.6, scale: 0.9 }, // the bakery brother's sack of flour (his Drawings checklist: porter-flour-sack)
 };
 /** Every upload the game asks for, so loadModels fetches them. */
 export const CARRY_SLUGS = [...new Set(Object.values(CARRY).map((c) => c.slug))];
@@ -41,4 +42,12 @@ export function carrySpot(kind, size) {
   const big = Math.max(...size);
   const scale = (c.scale ?? 1) * (big > 7 ? 6 / big : 1);
   return { scale, y: c.y ?? 2.6, z: 1.2 + (size[1] * scale) / 2 };
+}
+
+/** Where a prop sits on a brother who walks AWAY from the camera (an outgoing brother): his front is turned from us, so what he is
+ * doing is held out at his side instead (the camera, high above the gate, sees past his shoulder). A bit forward of his middle,
+ * at hip height, clear of his body (which is about 4 wide). */
+export function carrySide(kind, size) {
+  const { scale, y } = carrySpot(kind, size);
+  return { scale, y: Math.max(y, 1.6), x: 2.0 + 0.5 + (size[0] * scale) / 2, z: 0.4 };
 }
