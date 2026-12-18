@@ -13,10 +13,10 @@ const walk = (d, base = d) => fs.readdirSync(d, { withFileTypes: true }).flatMap
 for (const f of walk(path.join(repo, JS)).filter(NEED)) put(`after/js/${f}`, fs.readFileSync(path.join(repo, JS, f)));
 put("index.html", fs.readFileSync(path.join(here, "index.html")));
 for (const f of fs.readdirSync(here)) if (/\.(png|jpg)$/.test(f)) put(f, fs.readFileSync(path.join(here, f)));
-const BASE = ["man", "woman", "child", "child-girl", "grandmother", "grandfather", "man-beard", "monk", "nun"].flatMap((k) => [`${k}-idle`, `${k}-walk`]);
+const BASE = ["bishop-idle", ...["man", "woman", "child", "child-girl", "grandmother", "grandfather", "man-beard", "monk", "nun"].flatMap((k) => [`${k}-idle`, `${k}-walk`])];
 const OLD = ["pizza", "repair", "clown", ...["andre", "old", "dog", "sister", "bell", "respected"].map((k) => `porter-${k}`)].flatMap((k) => [`${k}-idle`, `${k}-walk`]);
-const VIS = ["peddler", "tourist", "juggler", "jogger", "vacuum", "ball", "bell", "photo", "hurt", "cold", "choir", "room", "slip"].map((k) => `visitor-${k}`);
-const NEW = [...OLD, ...["pizza-high", "porter-brother", ...VIS].flatMap((k) => [`${k}-idle`, `${k}-walk`])];
+const VIS = ["peddler", "tourist", "juggler", "jogger", "vacuum", "ball", "bell", "photo", "hurt", "cold", "choir", "room", "slip", "family", "bread", "delivery"].map((k) => `visitor-${k}`);
+const NEW = [...OLD, ...["porter-brother", "porter-novice", "porter-cat", ...VIS].flatMap((k) => [`${k}-idle`, `${k}-walk`]), "bishop-walk"];
 const b64 = (buf) => Buffer.from(buf).toString("base64");
 const live = async (s) => { const r = await fetch(`https://angelio.org/api/art/vox?slug=${s}`); if (!r.ok) throw new Error(`${s}: ${r.status}`); return b64(await r.arrayBuffer()); };
 const rows = [];

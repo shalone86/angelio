@@ -89,7 +89,7 @@ textarea { width: 100%; min-height: 44px; border: 1.5px solid var(--line); borde
 <body>
 <main>
   <h1>Mass Porter: gates, visitors and porters</h1>
-  <p class="lede">The gate below is the real game. Tap Show on a card, flip Before and After, try 🌙 Night. Choose and write notes on each card, then copy your answers at the bottom. A card you leave unchosen counts as "use the new one". Nothing here is live in the game yet.</p>
+  <p class="lede"><b>Updated Dec 18:</b> After now has your answers built in: neat matching rows past the gate, the seaside's sea, no balloon, the glowing lamp and candle, the visitor standing further out, and the new people. Tap Show on a card, flip Before and After, try 🌙 Night. Anything still not right: write it on the card and copy your answers at the bottom. Nothing here is live in the game yet.</p>
   <section class="stage" aria-label="Live gate">
     <div class="view"><canvas id="cv"></canvas><span class="tag" id="tag">After</span><span class="wait" id="wait">Opening the gate…</span></div>
     <div class="bar">
@@ -183,33 +183,35 @@ const NEW = [
 ];
 const VIS = [
   ["pizza", "🍕 Pizza delivery", ["pizza", "bread", "slip", "room"], "The box is in front, as you liked it, but chest high and a little forward so the game's camera sees it. Before, his cap hid it."],
-  ["pizzahigh", "🍕 Pizza, the other try", ["pizza", "bread", "slip", "room"], "The same man with an open box carried over his head: you see the pizza itself. Only here to compare.", "high"],
   ["repair", "🧰 Handyman", ["repair", "bread", "heater", "family"], "Yellow hard hat, a wrench held up, the red toolbox at his side (it was hidden under his cap)."],
-  ["clown", "🤡 Clown", ["clown", "family", "juggler", "ball"], "A rainbow wig, a red nose that sticks out, a red balloon. Before: a cone hat and orange hair."],
+  ["clown", "🤡 Clown", ["clown", "family", "juggler", "ball"], "A rainbow wig and a red nose that sticks out. No balloon. Before: a cone hat and orange hair."],
   ["street", "The ones passing through", ["peddler", "tourist", "juggler", "jogger", "vacuum"], null, null,
     [["Peddler", "straw hat, pots on a frame"], ["Tourist", "sun hat and map"], ["Juggler", "three balls in the air"], ["Jogger", "sweatband, bright vest"], ["Vacuum salesman", "gray hat, the vacuum beside him"]]],
   ["kids", "Children and the photographer", ["ball", "bell", "cold", "choir", "photo"], null, null,
     [["Ball boy", "his ball over his head"], ["Bell-and-run boy", "orange cap"], ["Cold child", "wool hat, red scarf"], ["Choir girl", "red robe, songbook, bow"], ["Photographer", "red beret, camera, flash"]]],
   ["guests", "Guests", ["hurt", "room", "slip", "family", "neighbor"], null, null,
-    [["Hurt traveler", "bandaged head, arm in a sling"], ["Traveler", "hiker's hat, pack and bedroll, stick"], ["Man with the slip", "holds it up high"], ["Family, neighbor", "not changed"]]],
+    [["Hurt traveler", "bandaged head, arm in a sling"], ["Traveler", "hiker's hat, pack and bedroll, stick"], ["Man with the slip", "holds it up high"]]],
+  ["last", "New: mother, bread lady, candle man", ["family", "bread", "delivery", "neighbor"], null, null,
+    [["Mother", "her baby in her arms, in a blue blanket"], ["Bread lady", "white kerchief, a tray of loaves"], ["Candle man", "green cap, a crate of candles"]]],
 ];
 const WHO = [
   ["porter", "🧔 Brother Porter", "The gatekeeper's big gold key."],
-  ["andre", "💛 Brother André", "The lamp he kept burning, on a pole."],
+  ["andre", "💛 Brother André", "The lamp he kept burning, on a pole. It glows now, more at night."],
   ["old", "👴 Old Brother Porter", "His gray head now shows, and a walking stick."],
   ["dog", "🐕 Brother with the Dog", "The dog, as before."],
-  ["sister", "🌟 Sister Portress", "A lit candle."],
+  ["sister", "🌟 Sister Portress", "A lit candle. It glows now, more at night."],
   ["bell", "🔔 Sister with the Bell", "Her handbell held high. I made her veil blue: from above the veil is all you see."],
   ["respected", "🎖️ Respected Sister", "An abbess's gold staff."],
+  ["novice", "🌱 Brother Novice (new)", "A gray tunic and his broom. Quick on his feet: calls the next visitor faster, but people are a little less patient. Opens with 2★ on Feast Day Crowd."],
+  ["cat", "🐈 Sister with the Cat (new)", "The convent's orange cat rides on her veil. Everyone stops to pet it: they wait longer, each answer earns a little less. Opens with 3★ on The Great Silence."],
 ];
 const GOALS = [["🦆 Duck Pond", "Welcome 20 guests"], ["🍂 Autumn Orchard", "Kindly send 30 visitors on"], ["🍇 Vineyard", "8 right in a row"], ["🌈 After the Rain", "24 quick answers"], ["🏖️ Seaside", "15 special guests"],
   ["🌵 Desert Mission", "2★ on Guest Day"], ["⛰️ Mountain Pass", "2★ on The Great Silence"], ["🏰 Castle Keep", "2★ on all four stages"], ["🌷 Easter", "its season, or keep it once earned"], ["🎄 Christmas", "its season"]];
-const IDEAS = ["The porters' row becomes one row too (it is 8 pills in 3 rows now)", "The visitor at the door stands a step further out, so the gate top does not cover them",
-  "Something in the yard cheers when you welcome the right guest (doves fly up, the fountain jumps)", "The mother with a baby, the baker with a tray, the candle man with a crate: characters for the last few visitors",
-  "The bishop gets a walking model (he glides in his standing pose now)", "A new porter or two to earn (a novice, a porter with a cat)"];
+const IDEAS = ["The flour sack, candle box and book go in the Voxel Diorama and stickers too", "Something in the yard cheers when you welcome the right guest (doves fly up, the fountain jumps)",
+  "The neighbor and the heater man get characters of their own", "At the seaside the visitors come by boat"];
 
 // ---- his answers (kept in this browser, and across a reload of the page) ----
-const KEY = "porter-review:v1";
+const KEY = "porter-review:v2";
 let state = { pick: {}, notes: {}, checks: {} };
 try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { /* fine without */ }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* fine without */ } count(); };
@@ -319,7 +321,7 @@ document.addEventListener("click", (e) => {
   const el = b.closest(".card"), id = el.dataset.id, kind = el.dataset.kind;
   view.high = false; view.at = kind === "who" ? "porter" : "line";
   if (kind === "who") { view.who = id.slice(2); sel.value = view.who; view.zoom = true; view.ver = "after"; }
-  else if (kind === "vis") { const v = VIS.find(([k]) => `v-${k}` === id); view.line = v[2]; view.high = v[4] === "high"; view.zoom = true; view.ver = "after"; }
+  else if (kind === "vis") { const v = VIS.find(([k]) => `v-${k}` === id); view.line = v[2]; view.zoom = true; view.ver = "after"; }
   else { view.style = id; view.ver = "after"; view.zoom = false; }
   draw();
 });
