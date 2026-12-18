@@ -10,12 +10,14 @@ import { variantsOf, buildAnimalGroup, VOX_SCALE } from "./animals.js";
 import { stepAgents, turnToward } from "./kit/steer.js";
 import { CARRY_SLUGS, carryVoxels, carrySpot } from "./carry.js";
 import { createWalker, tagWalk, showWalk } from "./kit/walk.js";
+import { buildYard } from "./yard.js";
 
 const ART = typeof location !== "undefined" && /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
 
 // Where things stand (1 unit = one voxel; his people are 8 tall). The gate is at z = 0, outside is -z, you look toward -z.
 export const DOOR = { x: 0, z: -10 };       // where the visitor at the door stands (just outside)
 const SPAWN_Z = -75;                        // far down the path, off the top of the screen
+const SEND_X = 8.6;                         // people sent away step off the path to here first (the yard keeps this line clear: yard-kit.js), then wander off to the side
 const LEAVE_X = 4.2;                        // the right-hand side of the path: people sent away walk down it, past the line
 const spotInLine = (i) => ({ x: -1.8 + (((i * 7) % 3) - 1) * 0.6, z: DOOR.z - 7 * (i + 1) }); // the left of the path, one behind the other
 const PORTER_AT = { x: -8, z: 6 };
@@ -26,7 +28,7 @@ const SIZE = { man: 1.12, woman: 1.1, grandfather: 1.08, grandmother: 1.06, chil
 const ROBES = { monk: "#5a4030" };
 
 /** Every model the game asks for (whichever exist are used; his boy and girl stand in for the rest). */
-export const MODELS = ["porter-idle", "porter-walk", "monk-idle", "monk-walk", "nun-idle", "nun-walk", ...ANIMALS.flatMap((a) => [`${a}-idle`, `${a}-walk`]),
+export const MODELS = ["porter-idle", "porter-walk", ...["brother", "andre", "old", "dog", "sister", "bell", "respected"].flatMap((k) => [`porter-${k}-idle`, `porter-${k}-walk`]), /* the porters you play as (porters.js `model`): they were never loaded before Dec 18, 2026 */ "monk-idle", "monk-walk", "nun-idle", "nun-walk", ...ANIMALS.flatMap((a) => [`${a}-idle`, `${a}-walk`]),
   ...["man-beard", ...KINDS].flatMap((k) => [`${k}-walk`, `${k}-idle`]),
   ...VISITORS.filter((v) => !ANIMALS.includes(v.kind)).flatMap((v) => [`${v.id}-idle`, `${v.id}-walk`, `visitor-${v.id}-idle`, `visitor-${v.id}-walk`]), // (any visitor can have a character of their own: bishop-walk…)
   ...CARRY_SLUGS]; // what people carry (carry.js): his upload wins
@@ -70,7 +72,7 @@ export async function loadModels(names = MODELS) {
 export const GATE_GAP = 16;   // each gate's middle is this far from the screen's middle
 export const GATE_KEEP = 33;  // how far from the middle the camera must still show (the outer edge of each side's scenery)
 
-const GATE_THEMES = {
+export const GATE_THEMES = {
   classic: {
     day: { grass: "#7fa860", path: "#c8a878", courtyard: "#c9bda0", stone: "#b8ad94", stoneDk: "#a09578", door: "#7a4c24", iron: "#4a3018", accent: "#c9971f", roof: "#9a5a3a", chapel: "#e6dcc4", bush: "#4a8a48", bushTop: "#5a9a58" },
     night: { grass: "#34503a", path: "#6b5a45", courtyard: "#5a5a60", stone: "#7a766c", stoneDk: "#625e56", door: "#7a4c24", iron: "#4a3018", accent: "#c9971f", roof: "#9a5a3a", chapel: "#8a8070", bush: "#2a4a30", bushTop: "#2a4a30" },
@@ -104,14 +106,31 @@ const GATE_THEMES = {
     night: { grass: "#354b2f", path: "#6f5d42", courtyard: "#625849", stone: "#866a48", stoneDk: "#622e23", door: "#5c1a20", iron: "#351115", accent: "#d1a32e", roof: "#702c26", chapel: "#8d7e66", bush: "#2a472b", bushTop: "#325433" },
   },
   winter: {
-    day: { grass: "#dde6f0", path: "#9ea8b6", courtyard: "#d5dfe9", stone: "#aeb7c4", stoneDk: "#e8eff7", door: "#694122", iron: "#382a20", accent: "#c8262f", roof: "#edf3fa", chapel: "#cfd7e2", bush: "#26573b", bushTop: "#f1f6fc" },
-    night: { grass: "#5a6f8a", path: "#606a78", courtyard: "#5f6e82", stone: "#6f7885", stoneDk: "#98a6b8", door: "#56351c", iron: "#2b2019", accent: "#b0242c", roof: "#8d9cb0", chapel: "#768294", bush: "#1c3e2c", bushTop: "#9aa8ba" },
+    day: { grass: "#a3b4c7", path: "#7e8a9a", courtyard: "#9aa8ba", stone: "#8d939c", stoneDk: "#e6eef7", door: "#694122", iron: "#382a20", accent: "#c8262f", roof: "#e6eef7", chapel: "#8a7a68", bush: "#26573b", bushTop: "#e6eef7" },
+    night: { grass: "#586c86", path: "#4c5666", courtyard: "#54647a", stone: "#6a727f", stoneDk: "#93a2b6", door: "#56351c", iron: "#2b2019", accent: "#b0242c", roof: "#8d9cb0", chapel: "#6a5e52", bush: "#1c3e2c", bushTop: "#93a2b6" },
   },
   feast: {
     day: { grass: "#82b058", path: "#d4b37f", courtyard: "#d4c39e", stone: "#c9bba0", stoneDk: "#a89674", door: "#7a4921", iron: "#4a2c12", accent: "#ebb938", roof: "#b83c32", chapel: "#f2e5cb", bush: "#488f46", bushTop: "#5da65b" },
     night: { grass: "#334f34", path: "#6d5c45", courtyard: "#605a4d", stone: "#7f7768", stoneDk: "#665c4a", door: "#613a1b", iron: "#3a2210", accent: "#d4a62e", roof: "#7d2d27", chapel: "#8c8374", bush: "#284b2c", bushTop: "#315936" },
   },
 };
+
+// The newer styles give their daytime colors and get the night's by darkening them toward blue (the lights come from yard-new.js).
+const mix = (a, b, k) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)), x = p(a), y = p(b); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * k).toString(16).padStart(2, "0")).join(""); };
+const withNight = (day0, dark = "#1c2a4a") => { const day = { ...day0 }; for (const k of ["grass", "path", "courtyard", "stone", "chapel"]) day[k] = mix(day0[k], "#000000", 0.14); return {  day, night: Object.fromEntries(Object.entries(day).map(([k, v]) => [k, mix(v, dark, ["door", "iron", "accent"].includes(k) ? 0.2 : k === "grass" ? 0.62 : 0.5)])) }; };
+for (const id of ["classic", "cobble", "rose", "lanterns", "sunflower", "belfry", "roman", "byzantine", "feast"]) { const d = GATE_THEMES[id].day; d.courtyard = mix(d.courtyard, "#000000", 0.13); d.chapel = mix(d.chapel, "#000000", 0.07); } // (light floors burn out in the sun: a little darker so the well and chapel show)
+Object.assign(GATE_THEMES, {
+  pond: withNight({ grass: "#7db35e", path: "#cdb084", courtyard: "#d4c8a8", stone: "#b9ae96", stoneDk: "#8f8672", door: "#6a4a2a", iron: "#3a2c1c", accent: "#4a9bd0", roof: "#8a5a3a", chapel: "#eadfc6", bush: "#3f8a48", bushTop: "#5aa65a" }),
+  easter: withNight({ grass: "#8ed46c", path: "#ecd9ae", courtyard: "#f2e9d0", stone: "#f0e8d6", stoneDk: "#d6c9ac", door: "#8a5aa0", iron: "#6a5a78", accent: "#f4a6c0", roof: "#a8c8f0", chapel: "#fff8ec", bush: "#5cb86a", bushTop: "#7ed08a" }),
+  harvest: withNight({ grass: "#a9a14a", path: "#cfa56a", courtyard: "#dcc79c", stone: "#c6a67a", stoneDk: "#9a7648", door: "#6a3a1a", iron: "#3a2414", accent: "#d9741a", roof: "#a8501e", chapel: "#f0ddb8", bush: "#b8561e", bushTop: "#dd8a24" }),
+  vineyard: withNight({ grass: "#8fb054", path: "#d2b684", courtyard: "#dccaa0", stone: "#d4c19a", stoneDk: "#a8946a", door: "#5a3a22", iron: "#3a2a1c", accent: "#7a2f8a", roof: "#b5593b", chapel: "#f3e6c6", bush: "#5b8a3a", bushTop: "#7aa84a" }),
+  rainbow: withNight({ grass: "#6fd06a", path: "#d8c49e", courtyard: "#c8d2d6", stone: "#bcc5cc", stoneDk: "#8a98a6", door: "#5a5a9a", iron: "#3a3a50", accent: "#7a5ae8", roof: "#7a8ab8", chapel: "#eef2f4", bush: "#3fa65a", bushTop: "#5ac078" }),
+  seaside: withNight({ grass: "#e8d6a0", path: "#bf9a68", courtyard: "#ecdfbc", stone: "#ddd0b0", stoneDk: "#a89c80", door: "#2e7aa8", iron: "#34495a", accent: "#2e8fc8", roof: "#3a76a8", chapel: "#f6f1e6", bush: "#4aa07a", bushTop: "#6ab898" }),
+  desert: withNight({ grass: "#dcb878", path: "#c98a5a", courtyard: "#e6cd9e", stone: "#d9a878", stoneDk: "#aa7448", door: "#2a9a9a", iron: "#4a3020", accent: "#2aa6a0", roof: "#b5593b", chapel: "#ebc9a0", bush: "#8a9a5a", bushTop: "#a6b26c" }, "#2a2050"),
+  mountain: withNight({ grass: "#6e9c5a", path: "#a39a8a", courtyard: "#b3ad9f", stone: "#a09b92", stoneDk: "#76716a", door: "#5a3a22", iron: "#2e2e34", accent: "#d6a02a", roof: "#6a4a3a", chapel: "#bba68a", bush: "#2f6b4a", bushTop: "#3f8a5a" }),
+  christmas: withNight({ grass: "#a8c2a6", path: "#a8845a", courtyard: "#bdb7aa", stone: "#98a0aa", stoneDk: "#e8f0f8", door: "#8a2a2a", iron: "#2e2420", accent: "#c8262f", roof: "#2e6a44", chapel: "#e8dcc4", bush: "#1f5a3a", bushTop: "#e8f0f8" }),
+  castle: withNight({ grass: "#68ac56", path: "#b9ad94", courtyard: "#b7b2a6", stone: "#a8a39a", stoneDk: "#7e7a72", door: "#5a3a22", iron: "#34373e", accent: "#f0c246", roof: "#2e5fa8", chapel: "#cfc9bd", bush: "#3f7a3f", bushTop: "#4f8f4f" }),
+});
 
 export function createGate(canvas, { models = {}, night = false, porter: who = { id: "porter", robe: "#2b2830", model: "porter" }, two = false, porters = {}, tints = {}, gateStyle = "classic" } = {}) {
   const theme = GATE_THEMES[gateStyle] ?? GATE_THEMES.classic;
@@ -185,7 +204,7 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   for (const sx of [-1, 1]) { block(390, 6, 3, sx * 205, 0, 0, mat(STONE)); block(390, 1, 3.6, sx * 205, 6, 0, mat(STONE_DK)); } // the wall, both sides of the gate (from the gateposts to x = ±400: far past any screen edge)
   for (const sx of [-1, 1]) block(4.4, 12, 4.4, sx * 8, 0, 0, mat(STONE));            // the two gateposts
   block(21, 2.6, 4.4, 0, 9.4, 0, mat(STONE)); block(21, 1, 5, 0, 12, 0, mat(STONE_DK)); // the lintel over the door
-  if (gateStyle !== "belfry" && gateStyle !== "byzantine") {
+  if (gateStyle !== "belfry" && gateStyle !== "byzantine" && gateStyle !== "christmas") { // (Christmas has a star there: yard-new.js)
     block(1, 5, 1, 0, 13, 0, mat(pal.accent)); block(4, 1, 1, 0, 16, 0, mat(pal.accent)); // a cross on top
   }
   // the door: two leaves hinged on the gateposts, swinging inward (toward you) when it opens
@@ -219,17 +238,8 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
     if (night) { const l = new THREE.PointLight("#ffcf86", 1.3, 70, 1.3); l.position.set(sx * 8, 15, -4); scene.add(l); }
     lanterns.push({ flame, halo });
   }
-  // inside: a well, some bushes, and the chapel (where welcomed visitors go)
-  for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; block(1.8, 3, 1.8, -12 + Math.cos(a) * 3.5, 0, 14 + Math.sin(a) * 3.5, mat(STONE_DK)); }
-  block(2, 2, 2, -12, 3, 14, mat(pal.iron)); block(7, 0.5, 7, -12, 0, 14, mat("#3a5a7a"));
-  if (gateStyle === "winter") block(8, 0.45, 8, -12, 5, 14, mat(pal.roof)); // snowy well cap
-  for (const [x, z] of [[-20, 6], [-20, 22], [-4, 22], [5, 24]]) { block(5, 4, 5, x, 0, z, mat(pal.bush)); block(3, 3, 3, x + 0.5, 4, z, mat(pal.bushTop)); }
-  block(12, 12, 16, 17, 0, 17, mat(pal.chapel));                                   // the chapel
-  block(13, 3, 17, 17, 12, 17, mat(pal.roof));                                     // its roof
-  block(1, 8, 1, 17, 15, 17, mat(pal.accent)); block(4, 1, 1, 17, 20, 17, mat(pal.accent));
-  block(0.4, 8, 5, 10.9, 0, CHAPEL_DOOR.z, mat("#3a2a1e"));                       // its doorway, on the side facing the gate
-  const chapelLight = block(0.3, 7, 4, 10.7, 0.5, CHAPEL_DOOR.z, new THREE.MeshBasicMaterial({ color: night ? "#ffcf86" : "#6a4a30" }));
-  void chapelLight;
+  // inside and outside: the well, the bushes, the chapel (where welcomed visitors go), the trees, the small living things (yard.js)
+  const yard = buildYard({ THREE, group: scene, style: gateStyle, pal, night, two, mat, basicMat, box });
 
   // ── Earnable Gatehouse & Path 3D decorations ──
   const extraHalos = [];
@@ -457,7 +467,7 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   // you: the porter, just inside the gate, watching the door
   // (the six unlockable porters, porters.js: a nun is a woman in a habit and veil of her color; the old brother has gray hair)
   const nun = !!who.nun;
-  const porter = actor(peoplePoses(nun ? "woman" : who.id === "old" ? "grandfather" : "man", [who.model ?? "porter", nun ? "nun" : "monk"]), { ...robed(who.robe), hair: nun ? who.robe : who.id === "old" ? "#d8d4cc" : "#2e1d12" }, 1.2, who.robe);
+  const porter = actor(peoplePoses(nun ? "woman" : who.id === "old" ? "grandfather" : "man", [who.model ?? "porter", ...(who.id === "porter" ? ["porter-brother"] : []), nun ? "nun" : "monk"]), { ...robed(who.robe), hair: nun ? who.robe : who.id === "old" ? "#d8d4cc" : "#2e1d12" }, 1.2, who.robe);
   porter.place(PORTER_AT.x, PORTER_AT.z, "idle", Math.PI);
   if (tint) { // two players: a colored ring on the ground under the porter and a gem over their head, and a banner on each gatepost: whose gate this is
     const ring = new THREE.Mesh(new THREE.RingGeometry(3, 4.2, 28), new THREE.MeshBasicMaterial({ color: tint, side: THREE.DoubleSide, transparent: true, opacity: 0.95 }));
@@ -573,7 +583,7 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
     const f = folk.get(id); if (!f) return; f.mode = "away";
     const side = dir < 0 ? -1 : 1, curZ = f.a.g.position.z;
     f.a.nudge = { t: 0, dur: 0.3, dir: side };
-    await f.a.goTo(side * 12, curZ - 3, 28); if (disposed) return;
+    await f.a.goTo(side * SEND_X, curZ - 3, 28); if (disposed) return;
     await f.a.goTo(side * 28, curZ - 36, 18); if (disposed) return;
     remove(f.a); folk.delete(id);
   }
@@ -607,9 +617,10 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   // ── each frame ──
   function update(dt) {
     time += dt;
+    yard.update(time, dt, doorOpen);
     // everyone walks toward their goal, around each other (kit/steer.js), and turns the way they're going
     for (const a of actors) { a.agent.x = a.g.position.x; a.agent.z = a.g.position.z; a.agent.fixed = !a.agent.goal; }
-    const arrived = stepAgents(actors.map((a) => a.agent), dt);
+    const arrived = stepAgents(actors.map((a) => a.agent), dt, { walls: yard.walls });
     for (const a of actors) {
       const ag = a.agent;
       if (ag.goal || arrived.includes(ag)) { a.g.position.x = ag.x; a.g.position.z = ag.z; }
@@ -672,7 +683,7 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   const screenOf = (x, y, z) => { const v = worldOf(x, y, z).project(cam), rect = canvas.getBoundingClientRect(); return { x: rect.left + ((v.x + 1) / 2) * rect.width, y: rect.top + ((1 - v.y) / 2) * rect.height }; };
   /** Where a visitor's or brother's head is on screen (for the picture over it and its patience bar), or null. */
   const headOf = (id) => { const f = folk.get(id) ?? brothers.get(id); if (!f) return null; const p = f.a.g.position; return screenOf(p.x, 10.5 * f.a.g.scale.y, p.z); };
-  return { update, sync, enter, brotherOut, bump, flash, alarm, sendOn, giveUp, dogChase, isGate, headOf, screenOf, mirror, positions: () => actors.map((a) => ({ x: a.agent.x, z: a.agent.z, r: a.agent.r, pose: a.shown, moving: !!a.agent.goal })) };
+  return { update, sync, enter, brotherOut, walls: yard.walls, yardBoxes: yard.boxes, bump, flash, alarm, sendOn, giveUp, dogChase, isGate, headOf, screenOf, mirror, positions: () => actors.map((a) => ({ x: a.agent.x, z: a.agent.z, r: a.agent.r, pose: a.shown, moving: !!a.agent.goal })) };
   }
 
   const outer = scene; // (the real scene: each unit hangs in it as a group)

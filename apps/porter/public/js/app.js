@@ -109,11 +109,11 @@ function viewHome(menu = false) {
       </div>
       <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(hw(cur.blurb))}</p>
     </section>
-    ${renderUnlockDock({ items: GATES, category: "gate", label: "Gatehouse & Path", S, starsById: starsFor2 })}
+    ${renderUnlockDock({ items: GATES, category: "gate", label: "Gatehouse & Path", S, starsById: starsFor2, compact: true, surprise: true })}
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  wireUnlockDock(app, { items: GATES, category: "gate", S, starsById: starsFor2, preview: previewGate });
+  wireUnlockDock(app, { items: GATES, category: "gate", label: "Gatehouse & Path", S, starsById: starsFor2, preview: previewGate, surprise: true }); // (twenty styles: one row, and the ones not earned yet are surprises)
   // "Play together": a small chip, a short setup (a day, and a porter each), then a round for two: two gates side by side (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
@@ -125,7 +125,7 @@ function viewHome(menu = false) {
         { label: "porter", perPlayer: true, chosen: { blue: pair.blue ?? mine, red: pair.red ?? mine },
           choices: PORTERS.map((p) => ({ id: p.id, label: `${p.icon} ${PORTER_SHORT[p.id] ?? p.name}`, ...(porterOpen(p, starsFor2) ? {} : { locked: `Get ${p.opens.stars === 3 ? "3" : "2"} stars in ${stageById(p.opens.stage).name} to meet ${p.name}.` }) })) },
         { label: "Gate Style", chosen: pendingGate ?? myGate().id,
-          choices: GATES.map((g) => ({ id: g.id, label: `${g.icon} ${g.short}`, ...(isItemOpen(g, { state: stUnlock, starsById: starsFor2 }) ? {} : { locked: `${g.goal?.text ?? "Play more to unlock"}` }) })) },
+          choices: GATES.filter((g) => isItemOpen(g, { state: stUnlock, starsById: starsFor2 })).map((g) => ({ id: g.id, label: `${g.icon} ${g.short}` })) }, // only the ones they have: the rest are surprises
       ],
       ask: "Each of you has your own gate and your own porter. Ready?",
       onPlay: (id, _2, [chars, gateId]) => { pair = { ...chars }; pendingGate = gateId; armTogether(); location.hash = `#/play/${id}`; } });
@@ -473,13 +473,13 @@ function viewPlay(stageId) {
       tracker.checkNow({ starsById: starsFor2 });
       const freshGates = tracker.takeFresh();
       const freshGateIds = new Set(freshGates.map((x) => x.id));
-      const gatePickHtml = renderFinishUnlockPick({ items: GATES, category: "gate", label: "Pick your Gatehouse Style for next time", S, starsById: starsFor2, freshIds: freshGateIds });
+      const gatePickHtml = renderFinishUnlockPick({ items: GATES, category: "gate", label: "Pick your Gatehouse Style for next time", S, starsById: starsFor2, freshIds: freshGateIds, max: 4 });
       let gatePickCtl = null;
       if (gatePickHtml) {
         const finishPicks = app.querySelectorAll(".finish .finish-pick");
         const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
         anchor?.insertAdjacentHTML("afterend", gatePickHtml);
-        gatePickCtl = wireFinishUnlockPick(app, { items: GATES, category: "gate", S, preview: previewGate });
+        gatePickCtl = wireFinishUnlockPick(app, { items: GATES, category: "gate", label: "Gatehouse & Path", S, starsById: starsFor2, preview: previewGate, surprise: true });
       }
       if (freshGates.length) {
         mountUnlockReveal(app, { items: freshGates, S, category: "gate", preview: previewGate, onEquip: (item) => gatePickCtl?.sync?.(item.id) });

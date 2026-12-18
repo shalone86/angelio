@@ -58,5 +58,23 @@ of boxes) and the gate is built from plain blocks. `vox.js`, `looks.js` and thre
 - Rules: `public/js/porter.js` (pure, tested in `test/porter.test.js` with pretend porters, some of whom slip, that tune the
   stars); who comes: `public/js/visitors.js` (each visitor's words, answer per stage, greeting, kind reply and hint); stages:
   `public/js/stages.js`.
+- **20 gate styles** (`gates.js`: names, goals, seasons; colors: `GATE_THEMES` in `gate.js`; the courtyard and grass: `yard.js` + `yard-new.js`, built from
+  `yard-kit.js`, with the chapel, well and bushes in `yard-common.js`). One row on the home page, the ones not earned yet are ❓ surprises (tap one: how to earn it).
+  Every style has its own scenery, something that moves, and lights at night. Easter and Christmas open for everyone in their season.
+  Yards keep the path, the lane to the chapel door and the exits clear and hand what is solid back as `walls` for `kit/steer.js`
+  (`test/yards.test.js` checks it, and the cost: two gates at once on a phone). To add one: a card in `GATES`, a palette in `GATE_THEMES`, a builder in `yard-new.js`.
+
+  | | moves | | moves |
+  |---|---|---|---|
+  | classic | doves on the wall | pond | ducks swimming, reeds, dragonflies |
+  | cobble | sparrows hopping | easter | lambs, butterflies, banners |
+  | rose | butterflies | harvest | falling leaves, a squirrel |
+  | lanterns | fireflies, flickering lamps | vineyard | swallows, swaying grapes |
+  | sunflower | bees, nodding flowers | rainbow | ring-ripples, frogs, glowing rainbow |
+  | belfry | pigeons, a swinging bell | seaside | waves, a bobbing boat, gulls, crabs |
+  | roman | fountain jet, banners | desert | tumbleweeds, a lizard, a hawk |
+  | byzantine | swinging gold lamps, doves | mountain | stream, an eagle, clouds, goats |
+  | winter | falling snow, chimney smoke | christmas | falling snow, twinkling tree lights, a turning star |
+  | feast | bunting, balloons | castle | flags, a swan in the moat |
 
 Next (his notes): weather, more stages (Closed hours, Pascha), his porter, a real gatehouse and door.

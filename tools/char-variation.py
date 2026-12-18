@@ -1034,8 +1034,8 @@ def porter_variant(kind, pose="idle"):
     if kind == "andre":  # the lamp he kept burning
         h, k, p, fs = monk("#7a5a3a", "#7a5a3a", "#d8c7a0", pose=pose)
         fs = _add_prop(fs, lambda f: {(3, 2, 1): GOLDK, **({(3, 3, 2): GOLDK} if head_at(f)[0] - 3 > 2 else {})})
-        return h, k, p, held(fs, lambda T: {**{(6, 2, z): "#5a3a20" for z in range(1, T)}, (6, 2, T): "#ffd27a", (6, 1, T): "#ffd27a",
-                                            (6, 2, T + 1): "#ffe9a8", (6, 1, T + 1): "#ffe9a8", (6, 2, T + 2): "#2a2a2a", (6, 1, T + 2): "#2a2a2a"})
+        return h, k, p, held(fs, lambda T: {**{(6, 2, z): "#5a3a20" for z in range(1, T)}, (6, 2, T): "#2a2a2a", (6, 1, T): "#2a2a2a",
+                                            (6, 2, T + 1): "#ffd27a", (6, 1, T + 1): "#ffd27a", (6, 2, T + 2): "#ffe9a8", (6, 1, T + 2): "#ffe9a8"})  # the glow on top: the game looks down on it
     if kind == "old":  # his walking stick
         h, k, p, fs = monk("#4a4a50", "#4a4a50", "#cfc8b8", pose=pose)
         fs = _with_old_head(fs, beard_col="#aaaaaa")
@@ -1051,7 +1051,7 @@ def porter_variant(kind, pose="idle"):
         fs = _add_prop(fs, lambda f: {(2, 2, 1): GOLDK, (2, 3, 2): GOLDK})
         return h, k, p, held(fs, lambda T: {**{(7, 2, z): "#fffdf2" for z in range(T - 4, T)}, (7, 2, T): "#ffb838", (7, 2, T + 1): "#ffe169", (7, 2, T - 5): "#e0b84a"})
     if kind == "bell":  # her handbell, held high
-        h, k, p, fs = nun("#eeeeee", "#111111", "#2e5fa8", "#f4f1e8", pose=pose)
+        h, k, p, fs = nun("#eeeeee", "#2e5fa8", "#2e5fa8", "#f4f1e8", pose=pose)  # (a blue veil: from above the veil is all you see of her)
         return h, k, p, held(fs, lambda T: {**{(7, 2, z): "#6b4226" for z in range(T - 4, T - 1)}, **{(7, y, T - 1): "#e8b838" for y in (1, 2, 3)},
                                             (6, 2, T - 1): "#e8b838", (7, 2, T): "#e8b838", (7, 2, T + 1): "#f6d76a"})
     h, k, p, fs = nun("#eeeeee", "#5e338c", "#2b2438", "#e0b84a", pose=pose)  # the Respected Sister: an abbess's staff
