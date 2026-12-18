@@ -1,5 +1,5 @@
 // Background music for the arcade games (Dec 17, 2026): the chant tones (8 Eastern tones, 2 Latin psalm tones, Kyrie,
-// Trisagion, Alleluia) in his three picked styles, with his sound: Chip Bell lead over the all-chiptune band. It's all
+// Trisagion, Alleluia) in his upbeat style, with chip leads (Bell, Pluck, Game Boy, Flute, Stereo) over the all-chiptune band. It's all
 // made by code as it plays (kit/arcade-music.js, a copy of workshop/three/arcade-music.js), so there's nothing to download.
 //
 //   import { startGameMusic } from "./kit/game-music.js";
@@ -9,25 +9,28 @@
 // - A 🎵 button in the top bar opens a small menu: the song playing, Next song, and Music off/on for every game
 //   (one setting on this site, angelio:music).
 // - Each song: the theme, two solos in random order (never the same one twice in a row), then the theme again. Then another song, never the same chant
-//   twice in a row (also across games in one visit), in his upbeat style (#7, "bright") at 105 to 110 BPM (Dec 18).
+//   twice in a row (also across games in one visit), in his upbeat style (#7, "bright") at 110 to 120 BPM,
+//   each song with one of five chip leads, never the same lead twice in a row (Dec 17, his ask).
 // - Quiet under the voice lines, and paused while the tab is hidden.
 import "./arcade-music.js";
 import { isTalking } from "./tts.js";
 
-const KEY = "angelio:music", LAST = "angelio:music:last", LAST_SOLO = "angelio:music:solo";
+const KEY = "angelio:music", LAST = "angelio:music:last", LAST_SOLO = "angelio:music:solo", LAST_LEAD = "angelio:music:lead";
 const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
 const session = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch { return null; } };
 
 /** Is music switched on (for every game)? */
 export const musicOn = () => store(KEY) !== "off";
 
-/** The next song: a random chant (not `last`) in a random style. `rand` is for tests. */
-export function pickNext(last = null, rand = Math.random) {
+/** The next song: a random chant (not `last`) in a random style, with a chip lead that isn't `lastLead`. `rand` is for tests. */
+export function pickNext(last = null, rand = Math.random, lastLead = null) {
   const AM = globalThis.ArcadeMusic;
   const pool = AM.CHANTS.filter((id) => id !== last);
   const id = pool[Math.floor(rand() * pool.length)];
   const styles = AM.GAME_STYLES || Object.keys(AM.CHANT_STYLES), style = styles[Math.floor(rand() * styles.length)];
-  return { id, style, vid: AM.chantVersion(id, style) };
+  const leads = (AM.GAME_LEADS || [AM.GAME_SOUND.style]).filter((l, _, all) => all.length < 2 || l !== lastLead);
+  const lead = leads[Math.floor(rand() * leads.length)];
+  return { id, style, lead, vid: AM.chantVersion(id, style) };
 }
 
 /** A song's name to show, without the style ("Tone 8 (Eastern)"). */
@@ -51,8 +54,8 @@ export function startGameMusic({ sounds = () => true, volume = 0.175, button = t
   let ctx = null, out = null, timer = null, song = null, parts = [], part = 0, nextAt = 0, seed = 0;
 
   function newSong() {
-    song = pickNext(session(LAST));
-    session(LAST, song.id);
+    song = pickNext(session(LAST), Math.random, session(LAST_LEAD));
+    session(LAST, song.id); session(LAST_LEAD, song.lead);
     seed = Math.floor(Math.random() * 1e9);
     parts = partsOf(session(LAST_SOLO)); part = 0;
     session(LAST_SOLO, parts[2]);
@@ -65,7 +68,7 @@ export function startGameMusic({ sounds = () => true, volume = 0.175, button = t
     while (nextAt < ctx.currentTime + 2) {
       if (!song || part >= parts.length) { if (song) nextAt += 1.2; newSong(); }
       const st = AM.CHANT_STYLES[song.style], sec = parts[part];
-      AM.schedule(ctx, out, song.vid, nextAt, { ...AM.GAME_SOUND, beat: st.beat || sec === "drums" || sec === "perc", space: st.space, section: sec, seed, take: part, volume });
+      AM.schedule(ctx, out, song.vid, nextAt, { ...AM.GAME_SOUND, style: song.lead || AM.GAME_SOUND.style, beat: st.beat || sec === "drums" || sec === "perc", space: st.space, section: sec, seed, take: part, volume });
       nextAt += AM.loopLength(song.vid); part++;
     }
   }

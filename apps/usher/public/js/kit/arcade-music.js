@@ -1081,11 +1081,13 @@
   const CHANT_STYLES = {
     lofi:   { label: "Lofi",   blurb: "Plain held chords, lazy swing, slow", song: { comp: "pad", swing: 0.18, kitVol: 0.7 }, bpmOf8: 78, space: "wide", beat: true },
     warm:   { label: "Warm",   blurb: "Warm held chords, no drums (they join in the drum solos)", song: { comp: "pad", swing: 0 }, bpmOf8: 100, space: "lush", beat: false },
-    bright: { label: "Bright", blurb: "Open fifths, light swing, quicker", song: { comp: "open", swing: 0.1, kitVol: 0.8 }, bpmOf8: 116, bpmRange: [105, 110], space: "cozy", beat: true },
+    bright: { label: "Bright", blurb: "Open fifths, light swing, quicker", song: { comp: "open", swing: 0.1, kitVol: 0.8 }, bpmOf8: 116, bpmRange: [110, 120], space: "cozy", beat: true },
   };
   // The games play only the upbeat one (Dec 18, his words: "The slow music is too slow. The more upbeat hip hop versions
-  // are better for kids arcade games the number 7 pick, but maybe between 105-110."). Every tone lands in 105 to 110 BPM.
-  const GAME_STYLES = ["bright"];
+  // are better for kids arcade games the number 7 pick, but maybe between 105-110."), then "Needs to be faster and we can
+  // switch between a few of those chip instruments, not just the bell. Maybe between 110-120". Every tone lands in 110 to
+  // 120 BPM, and each song takes one of the chip leads (never the same one twice in a row).
+  const GAME_STYLES = ["bright"], GAME_LEADS = ["chipBell", "chipPluck", "chipGameBoy", "chipFlute", "chipChorus"];
   function simpleBars(song) {
     const bars = barsOf(song), names = (c) => c.split(",").map((x) => x.trim().split(/\s+/)[0]);
     const lastBar = names(bars[bars.length - 1].c), home = lastBar[lastBar.length - 1];
@@ -1110,5 +1112,5 @@
   }
   const CHANTS = Object.keys(CHANT_SONGS);
 
-  root.ArcadeMusic = { STYLES, SPACES, SECTIONS, SONGS, CHANTS, CHANT_STYLES, GAME_STYLES, GAME_SOUND, preparePack, sectionFor, improvise, loopLength, schedule, render, chantVersion, simpleBars, SOLOS, soloOrder };
+  root.ArcadeMusic = { STYLES, SPACES, SECTIONS, SONGS, CHANTS, CHANT_STYLES, GAME_STYLES, GAME_LEADS, GAME_SOUND, preparePack, sectionFor, improvise, loopLength, schedule, render, chantVersion, simpleBars, SOLOS, soloOrder };
 })(typeof window !== "undefined" ? window : globalThis);
