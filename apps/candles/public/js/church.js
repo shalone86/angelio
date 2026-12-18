@@ -36,7 +36,7 @@ export const LAYOUT = {
 // Where everyone stands, per church: the game's defaults. He moves them on the Studio's Candle Rack page
 // (angelio.org/studio/candles/), saved online; `layout` (from /api/candles/layout) is laid over these.
 //   priestHome, serverHome: where they wait (and can be tapped); big: the big candle; lamp: the sanctuary lamp
-//   end…: where everyone ends up at the start of Mass; priestStart (Byzantine): behind the royal doors
+//   end…: where everyone ends up at the start of Mass
 export const SPOTS = {
   roman: {
     priestHome: { x: 16, z: -12.5, turn: -0.5 }, serverHome: { x: -16, z: -12.5, turn: 0.4 },
@@ -44,13 +44,33 @@ export const SPOTS = {
     endPriest: { x: 0, z: -8.6, turn: 0 }, endCross: { x: -8.5, z: -9.2, turn: 0 },
     endCandleL: { x: -5, z: -9, turn: 0 }, endCandleR: { x: 5, z: -9, turn: 0 },
   },
+  // Byzantine: everyone stands on the solea in front of the iconostasis (its front is at z -10.95, the solea's edge at
+  // -6); his people are 8 voxels tall and the royal doors' lintel is lower, so nobody walks through the doors
   byzantine: {
-    priestHome: { x: 18.5, z: -10, turn: -0.5 }, serverHome: { x: -18.5, z: -10, turn: 0.4 },
-    big: { x: -6.2, z: -6.4 }, lamp: { x: 4.6, y: 9.6, z: -7.9 },
-    priestStart: { x: 0, z: -10.4, turn: 0 }, endPriest: { x: 0, z: -8.4, turn: 0 },
-    endCandleL: { x: -3.4, z: -8.7, turn: 0 }, endCandleR: { x: 3.4, z: -8.7, turn: 0 },
+    priestHome: { x: 18.5, z: -8.5, turn: -0.5 }, serverHome: { x: -18.5, z: -8.5, turn: 0.4 },
+    big: { x: -22, z: -8.5 }, lamp: { x: 4.6, y: 11, z: -7.9 },
+    endPriest: { x: 0, z: -6.8, turn: 0 },
+    endCandleL: { x: -5.8, z: -7.4, turn: 0 }, endCandleR: { x: 5.8, z: -7.4, turn: 0 },
   },
 };
+// Byzantine: how close to the iconostasis and the solea's edge each one may stand (his models' depth: the priest
+// censing reaches 3.5 behind his middle, a server 3, someone standing 2), and how far a candle bearer stands from the
+// priest (each is 5 wide). Spots he saved in the Studio are kept inside these, so nobody stands in the icons.
+export const BYZ_ROOM = { home: [-8.9, -8.0], endPriest: [-7.4, -6.5], endCandle: [-7.9, -7.0], gap: 5.6 };
+const clampTo = (v, [lo, hi]) => Math.min(hi, Math.max(lo, v));
+/** Byzantine spots kept clear of the iconostasis, the solea's edge and each other. */
+export function byzantineRoom(sp) {
+  const out = structuredClone(sp);
+  for (const k of ["priestHome", "serverHome"]) if (out[k]) out[k].z = clampTo(out[k].z, BYZ_ROOM.home);
+  if (out.endPriest) out.endPriest.z = clampTo(out.endPriest.z, BYZ_ROOM.endPriest);
+  for (const [k, side] of [["endCandleL", -1], ["endCandleR", 1]]) {
+    if (!out[k]) continue;
+    out[k].z = clampTo(out[k].z, BYZ_ROOM.endCandle);
+    const px = out.endPriest?.x ?? 0;
+    if ((out[k].x - px) * side < BYZ_ROOM.gap) out[k].x = px + side * BYZ_ROOM.gap;
+  }
+  return out;
+}
 /** The spots for a church with his saved changes laid over (only known spots, only numbers). */
 export function spotsFor(rite, layout = {}) {
   const base = SPOTS[rite] ?? SPOTS.roman, mine = layout?.[rite] ?? {}, out = {};
@@ -113,10 +133,11 @@ export async function loadLayout() {
 export function createChurch(canvas, { season, models = {}, rite = "roman", hex = season.hex, dark = false, taper = false, layout = {}, chapel = false, withHelpers = true, together = false, rackStyle = "classic" }) {
   const THREE = T();
   const BYZ = rite === "byzantine";
-  const SP = spotsFor(BYZ ? "byzantine" : "roman", layout);
+  const SP = BYZ ? byzantineRoom(spotsFor("byzantine", layout)) : spotsFor("roman", layout);
   const RACKSET = chapel ? CHAPEL_RACKS : LAYOUT.racks;
-  // the floor is at 0; the sanctuary step (x within 11, z behind -7.5) is 1 higher
-  const groundY = (x, z) => (z < -7.5 && Math.abs(x) < 11 ? 1 : 0);
+  // the floor is at 0; the sanctuary step is 1 higher (Roman: x within 11, z behind -7.5; Byzantine: the solea, wall to
+  // wall, z behind -6)
+  const groundY = BYZ ? (x, z) => (z < -6 ? 1 : 0) : (x, z) => (z < -7.5 && Math.abs(x) < 11 ? 1 : 0);
   const R = new THREE.WebGLRenderer({ canvas, antialias: true });
   R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   const scene = new THREE.Scene();
@@ -232,7 +253,7 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
     block(48, 36, 1, 0, 0, -21.0, mat("#c2a886"));
     block(1, 36, 37, -24.5, 0, -2.5, mat("#cdb894"));
     block(1, 36, 37, 24.5, 0, -2.5, mat("#cdb894"));
-    block(48, 1.0, 14.0, 0, 0, -14.5, mat("#9c8a6c"));
+    block(48, 1.0, 15.5, 0, 0, -13.75, mat("#9c8a6c")); // the solea: from the back wall to z -6 (groundY)
     const built = buildFullByzantineIconostasis(THREE, scene, { width: 48, z: -11.4, yBase: 1.0, height: 15.6 });
     royal.push(...built.royal);
     buildByzantineSanctuary(THREE, scene, { yBase: 1.0, altarZ: -15.2, synthrononZ: -19.0, chairSpread: 3.6, scale: 3.6 });
@@ -842,14 +863,21 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
       for (const a of [server, server2, server3, priest]) cancel(a);
       server.g.visible = priest.g.visible = server2.g.visible = true; server.busy = priest.busy = true;
       if (BYZ) {
+        // the royal doors open; the priest comes along the solea from his side censing, the server from the other
+        // side, and a second candle bearer follows the priest out (his people are taller than the doors, so nobody
+        // walks through them)
         doorsOpen = true;
-        server.place(-8.6, -10.5, 0, "candle"); server2.place(8.6, -10.5, 0, "candle"); priest.place(E.priestStart.x, E.priestStart.z, E.priestStart.turn, "cense");
-        await new Promise((r) => setTimeout(r, 700));
+        const L = E.endCandleL, R = E.endCandleR, P = E.endPriest;
+        server2.g.visible = false;
+        priest.place(PH.x, PH.z, PH.turn, "cense"); server.place(SH.x, SH.z, SH.turn, "candle");
+        await new Promise((r) => setTimeout(r, 500));
         await Promise.all([
-          server.walkTo(-8.6, E.endCandleL.z, "candle", 3).then(() => server.walkTo(E.endCandleL.x, E.endCandleL.z, "candle", 3)).then(settle(server, E.endCandleL, "candleIdle")),
-          server2.walkTo(8.6, E.endCandleR.z, "candle", 3).then(() => server2.walkTo(E.endCandleR.x, E.endCandleR.z, "candle", 3)).then(settle(server2, E.endCandleR, "candleIdle")),
-          // the priest comes out of the royal doors censing, and keeps censing as the Liturgy begins
-          new Promise((r) => setTimeout(r, 1200)).then(() => priest.walkTo(E.endPriest.x, E.endPriest.z, "cense", 2)).then(settle(priest, E.endPriest, "cense")),
+          server.walkTo(L.x, L.z, "candle", 3).then(settle(server, L, "candleIdle")),
+          priest.walkTo(P.x, P.z, "cense", 2.4).then(settle(priest, P, "cense")),
+          new Promise((r) => setTimeout(r, 3600)).then(() => {
+            server2.place(21.2, PH.z, -Math.PI / 2, "candle"); server2.g.visible = true;
+            return server2.walkTo(R.x, R.z, "candle", 3);
+          }).then(settle(server2, R, "candleIdle")),
         ]);
         return;
       }
