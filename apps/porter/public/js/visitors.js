@@ -6,7 +6,7 @@
 // A visitor missing from a stage doesn't come to it. `vip` ones are in a hurry. `reply` is what the porter says when
 // greeting an important guest, `later` what he says when sending someone on, `why` the gentle hint when the answer was
 // wrong (one for the stage, else `default`, else a plain one). kind: which of his people models to use, or an animal
-// (critter in gate.js draws a stand-in of boxes until he draws it); `robe` colors a monk. Also lists outgoing brothers
+// (critter in gate.js draws a stand-in of boxes until he draws it); `robe` colors a monk; `carry` is what they hold (carry.js). Also lists outgoing brothers
 // heading through the gate to the garden, bakery or bell tower. Pure data, tested in test/porter.test.js.
 // With a sister as the porter the house is a convent (house.js rewrites these words; `sisters:` is a visiting guest's own words).
 
@@ -19,23 +19,23 @@ export const VISITORS = [
   // ── the people who belong: open the door ──
   { id: "family", emoji: "👨‍👩‍👧", kind: "woman", line: "Good morning! We came to pray with the brothers.", answers: S("in", "away", "away"),
     later: "Please come back for prayers in the morning!", why: { guests: "On Guest Day, only people with an appointment come in.", night: "It's the Great Silence: the brothers are sleeping." } },
-  { id: "bread", emoji: "🍞", kind: "grandmother", line: "I brought the bread you ordered!", answers: S("in", "in", "away"),
+  { id: "bread", emoji: "🍞", kind: "grandmother", carry: "bread", line: "I brought the bread you ordered!", answers: S("in", "in", "away"),
     later: "Thank you! Please bring it in the morning, when the brothers are awake.", why: { night: "It's the Great Silence. Bread can wait until morning." } },
   { id: "slip", emoji: "📜", kind: "man", line: "I have an appointment with Father Abbot. Here is my slip!", answers: S("in", "in", "away"),
     later: "Please come back tomorrow for your appointment.", why: { night: "It's the Great Silence. Appointments are in the daytime." } },
   { id: "repair", emoji: "🧰", kind: "man", line: "I'm here to fix the roof. Here is my tool bag!", answers: S("in", "in", "away"),
     later: "Please come back in the morning, and thank you for helping us!", why: { night: "It's the Great Silence. The roof can wait for morning." } },
-  { id: "monk", emoji: "🥕", kind: "man", robe: "#5a4030", line: "Peace! I'm Brother Francis, coming back from the garden. I live here.", answers: ALL("in"), why: { default: "Brother Francis lives here!" } },
-  { id: "monk2", emoji: "📚", kind: "grandfather", robe: "#2b2830", line: "Peace be with you! I'm Brother Thomas, back from the library. I live here.", answers: ALL("in"), why: { default: "Brother Thomas lives here!" } },
+  { id: "monk", emoji: "🥕", kind: "man", robe: "#5a4030", carry: "basket", line: "Peace! I'm Brother Francis, coming back from the garden. I live here.", answers: ALL("in"), why: { default: "Brother Francis lives here!" } },
+  { id: "monk2", emoji: "📚", kind: "grandfather", robe: "#2b2830", carry: "book", line: "Peace be with you! I'm Brother Thomas, back from the library. I live here.", answers: ALL("in"), why: { default: "Brother Thomas lives here!" } },
   { id: "hurt", emoji: "🤕", kind: "man", line: "Please help! I fell and I'm hurt!", answers: ALL("in"), why: { default: "Someone who is hurt always comes in, even in the Great Silence." } },
   { id: "cold", emoji: "🥶", kind: "child", line: "I'm lost, and I'm so cold. Can I come in?", answers: ALL("in"), why: { default: "A lost, cold child always comes in, even at night." } },
   { id: "neighbor", emoji: "🙂", kind: "woman", line: "Good day! I was just passing by and wanted to say hello.", answers: S("in", "away", "away"),
     later: "How kind! Please come back and say hello another time.", why: { guests: "On Guest Day, only people with an appointment come in.", night: "It's the Great Silence: the brothers are sleeping." } },
-  { id: "delivery", emoji: "🕯️", kind: "man", line: "Candle delivery for the chapel!", answers: S("in", "in", "away"),
+  { id: "delivery", emoji: "🕯️", kind: "man", carry: "candle-box", line: "Candle delivery for the chapel!", answers: S("in", "in", "away"),
     later: "Thank you! Please bring the candles in the morning.", why: { night: "It's the Great Silence. Candles can wait for morning." } },
   { id: "choir", emoji: "🎶", kind: "child-girl", line: "We're the children's choir! We came to sing at Mass!", answers: S("in", "away", "away"),
     later: "How lovely! Please come back on Sunday to sing.", why: { guests: "The choir sings on Sunday, not on Guest Day.", night: "The choir sings in the daytime." } },
-  { id: "flowers", emoji: "💐", kind: "grandmother", line: "I brought flowers for the altar!", answers: S("in", "in", "away"),
+  { id: "flowers", emoji: "💐", kind: "grandmother", carry: "flowers", line: "I brought flowers for the altar!", answers: S("in", "in", "away"),
     later: "How beautiful! Please bring them in the morning.", why: { night: "It's the Great Silence. Flowers can wait for morning." } },
   { id: "heater", emoji: "🔧", kind: "man", vip: true, line: "The heater is broken, and it's freezing! I'm the repairman. Hurry!", answers: { night: "in" }, why: { default: "The brothers asked for the repairman: the heater is broken." } },
 
@@ -96,7 +96,7 @@ export const WELCOMES = ["Come in, come in! Peace to you!", "God bless you! Welc
 
 /** Brothers walking out through the gate on monastery errands. */
 export const OUTGOING = [
-  { id: "garden", place: "the garden", emoji: "🥕", robe: "#5a4030", line: "Off to the garden!" },
+  { id: "garden", place: "the garden", emoji: "🥕", robe: "#5a4030", carry: "empty-basket", line: "Off to the garden!" },
   { id: "bakery", place: "the bakery", emoji: "🥖", robe: "#2b2830", line: "Off to the bakery!" },
   { id: "tower", place: "the bell tower", emoji: "🔔", robe: "#4a4a50", line: "Off to the bell tower!" },
 ];

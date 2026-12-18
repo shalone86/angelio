@@ -105,6 +105,21 @@ const myChef = () => {
   return chefOpen(c, starsById) ? c : CHEFS[0];
 };
 const myStyle = () => equippedItem(S, STYLES, "kitchenStyle", { starsById }) ?? STYLES[0];
+// Tapping a style (or unlocking one) shows a little live picture of the kitchen in it (kit/unlocks.js showStylePreview):
+// your cook at the counter, nothing to tap.
+let peekArt = null;
+async function previewKitchen(canvas, item) {
+  peekArt ??= loadModels(MODELS);
+  const models = await peekArt;
+  const g = newGame({ stage: STAGES[0], chef: myChef(), seed: 7 });
+  const scene = createKitchenScene(canvas, { models, styleId: item.id });
+  scene.setChef(myChef());
+  scene.resize();
+  let raf = 0, t0 = performance.now();
+  const frame = (t) => { scene.update(Math.min(0.05, (t - t0) / 1000), g, { highlights: false }); t0 = t; raf = requestAnimationFrame(frame); };
+  raf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(raf); scene.dispose(); };
+}
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 
 const playStage = () => pickPlay({ stages: STAGES, isOpen, starsOf, last: S.settings().lastStage });
@@ -177,7 +192,7 @@ function viewHome(menu = false, silent = false) {
     ${renderUnlockDock({ items: STYLES, category: "kitchenStyle", label: "Kitchen Trim & Outfits", S, starsById })}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  wireUnlockDock(app, { items: STYLES, category: "kitchenStyle", S, starsById });
+  wireUnlockDock(app, { items: STYLES, category: "kitchenStyle", S, starsById, preview: previewKitchen });
 
   app.querySelectorAll("[data-opt]").forEach((btn) =>
     btn.addEventListener("click", () => {
@@ -742,10 +757,10 @@ function viewPlay(stageId) {
       const finishPicks = app.querySelectorAll(".finish .finish-pick");
       const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
       anchor?.insertAdjacentHTML("afterend", stylePickHtml);
-      stylePickCtl = wireFinishUnlockPick(app, { items: STYLES, category: "kitchenStyle", S });
+      stylePickCtl = wireFinishUnlockPick(app, { items: STYLES, category: "kitchenStyle", S, preview: previewKitchen });
     }
     if (freshStyles.length) {
-      mountUnlockReveal(app, { items: freshStyles, S, category: "kitchenStyle", onEquip: (item) => stylePickCtl?.sync?.(item.id) });
+      mountUnlockReveal(app, { items: freshStyles, S, category: "kitchenStyle", preview: previewKitchen, onEquip: (item) => stylePickCtl?.sync?.(item.id) });
     }
 
     const all = app.querySelector('.finish .finish-links a[href="https://angelio.org/"]');

@@ -43,6 +43,22 @@ let pairGardeners = null; // {blue, red}: each player's gardener picked on the "
 let pendingStyle = null;
 const myGardener = () => { const g = gardenerById(S.settings().gardener); return gardenerOpen(g, starsById) ? g : GARDENERS[0]; };
 const myStyle = () => equippedItem(S, STYLES, "gardenStyle", { starsById }) ?? STYLES[0];
+// Tapping a style (or unlocking one) shows a little live picture of the garden in it (kit/unlocks.js showStylePreview):
+// the fullest garden, your gardener, nothing to tap.
+let peekArt = null;
+async function previewGarden(canvas, item) {
+  peekArt ??= loadModels(MODELS);
+  const models = await peekArt;
+  const who = myGardener(), stage = STAGES.filter((st) => !st.endless).reduce((a, b) => (b.kinds.length > a.kinds.length ? b : a));
+  const g0 = newGame({ seed: 7, stage, gardener: who });
+  const plot = createPlot(canvas, { models, stage: g0.stage, gardener: who, styleId: item.id });
+  plot.resize({ top: 4, bottom: 4 });
+  plot.sync(g0);
+  let raf = 0, t0 = performance.now();
+  const frame = (t) => { plot.update(Math.min(0.05, (t - t0) / 1000)); t0 = t; raf = requestAnimationFrame(frame); };
+  raf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(raf); plot.dispose(); };
+}
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 
 const GARDENER_SHORT = { brother: "Brother", sister: "Sister", bugs: "Bug-Shooer", double: "Double", patient: "Patient", green: "Green Thumb" };
@@ -107,7 +123,7 @@ function viewHome(menu = false) {
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  wireUnlockDock(app, { items: STYLES, category: "gardenStyle", S, starsById });
+  wireUnlockDock(app, { items: STYLES, category: "gardenStyle", S, starsById, preview: previewGarden });
   // "Play together": a small chip, a short setup, then one round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
@@ -275,11 +291,11 @@ function viewPlay(stageId) {
         const finishPicks = app.querySelectorAll(".finish .finish-pick");
         const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
         anchor?.insertAdjacentHTML("afterend", stylePickHtml);
-        stylePickCtl = wireFinishUnlockPick(app, { items: STYLES, category: "gardenStyle", S });
+        stylePickCtl = wireFinishUnlockPick(app, { items: STYLES, category: "gardenStyle", S, preview: previewGarden });
       }
     }
     if (freshStyles.length) {
-      mountUnlockReveal(app, { items: freshStyles, S, category: "gardenStyle", onEquip: (item) => stylePickCtl?.sync?.(item.id) });
+      mountUnlockReveal(app, { items: freshStyles, S, category: "gardenStyle", preview: previewGarden, onEquip: (item) => stylePickCtl?.sync?.(item.id) });
     }
     const all = app.querySelector('.finish .finish-links a[href="https://angelio.org/"]');
     if (all) all.href = GAMES;

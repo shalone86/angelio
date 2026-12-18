@@ -8,6 +8,7 @@ import { randomLook, recolor } from "./looks.js";
 import { ANIMALS, VISITORS } from "./visitors.js";
 import { variantsOf, buildAnimalGroup, VOX_SCALE } from "./animals.js";
 import { stepAgents } from "./steer.js";
+import { CARRY_SLUGS, carryVoxels, carrySpot } from "./carry.js";
 import { createWalker, tagWalk, showWalk } from "./kit/walk.js";
 
 const ART = typeof location !== "undefined" && /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
@@ -27,7 +28,8 @@ const ROBES = { monk: "#5a4030" };
 /** Every model the game asks for (whichever exist are used; his boy and girl stand in for the rest). */
 export const MODELS = ["porter-idle", "porter-walk", "monk-idle", "monk-walk", "nun-idle", "nun-walk", ...ANIMALS.flatMap((a) => [`${a}-idle`, `${a}-walk`]),
   ...["man-beard", ...KINDS].flatMap((k) => [`${k}-walk`, `${k}-idle`]),
-  ...VISITORS.filter((v) => !ANIMALS.includes(v.kind)).flatMap((v) => [`${v.id}-idle`, `${v.id}-walk`])]; // (any visitor can have a character of their own: bishop-walk…)
+  ...VISITORS.filter((v) => !ANIMALS.includes(v.kind)).flatMap((v) => [`${v.id}-idle`, `${v.id}-walk`]), // (any visitor can have a character of their own: bishop-walk…)
+  ...CARRY_SLUGS]; // what people carry (carry.js): his upload wins
 
 /** Slugs and prop category for special visitors (`pizza`, `clown`, `repair`, `heater`). */
 export function specialVisitorSpec(def) {
@@ -503,6 +505,20 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
       block(4.6, 0.6, 4.0, 0, 3.3, 0, mat("#f7f5ee"), g); // ruffled collar
     }
   }
+  /** What they carry (carry.js), held in front of them at hand height (1 voxel = 1 unit, like his people). */
+  function attachCarry(g, kind) {
+    const v = carryVoxels(kind, models);
+    if (!v?.voxels.length) return;
+    const held = new THREE.Group(), o = new THREE.Object3D(), col = new THREE.Color();
+    const im = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial(), v.voxels.length);
+    v.voxels.forEach(([x, y, z, c], i) => { o.position.set(x - v.size[0] / 2 + 0.5, z + 0.5, -(y - v.size[1] / 2 + 0.5)); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, col.set(c)); });
+    held.add(im);
+    const spot = carrySpot(kind, v.size);
+    held.scale.setScalar(spot.scale);
+    held.position.set(0, spot.y, spot.z);
+    held.userData.carry = kind;
+    g.add(held);
+  }
   function makeVisitor(v) {
     const animal = ANIMALS.includes(v.kind);
     // a sister's house is a convent (house.js): its robed brothers are nuns, and the visitor from the other house is an abbot
@@ -521,6 +537,7 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
     const a = animal ? actor({ walk: [`${v.kind}-walk`], idle: [`${v.kind}-idle`, `${v.kind}-walk`] }, randomLook(), 1.05, "#f1ece0", () => critter(v.kind, animalVariant))
       : actor(peoplePoses(v.kind, extra), look, SIZE[v.kind] ?? 1, "#7d8a96");
     if (!animal && spec.prop && !extra.some((s) => models[`${s}-idle`] || models[`${s}-walk`])) attachVisitorProp(a.g, spec.prop);
+    if (!animal && v.carry && !extra.some((s) => models[`${s}-idle`] || models[`${s}-walk`])) attachCarry(a.g, v.carry);
     if (animal) shrinkDrawn(a, v.kind);
     if (animal) a.g.scale.setScalar(1.05 * (a.poses.walk.userData.scale ?? 1));
     if (who.glow && (v.answer === "in" || v.answer === "greet")) { const halo = new THREE.Sprite(haloMat()); halo.position.set(0, 6, 0); halo.scale.set(9, 9, 1); halo.userData.glow = true; a.g.add(halo); } // Sister Portress sees who belongs
@@ -572,6 +589,7 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
     const a = nun ? actor(peoplePoses("woman", ["nun"]), { ...robed(robe), hair: robe }, 1.14, robe)
       : actor(peoplePoses("man", ["monk", ...(hasBeard() && Math.random() < 0.5 ? ["man-beard"] : [])]), robed(robe), 1.14, robe);
     a.place(CHAPEL_DOOR.x - 1, CHAPEL_DOOR.z - 1, "walk", -Math.PI * 0.75);
+    if (b.carry) attachCarry(a.g, b.carry);
     brothers.set(b.id, { a, b });
     const appSpeed = 14.7 / Math.max(0.3, b.approachDur ?? 1.0);
     const crossSpeed = 17.1 / Math.max(0.4, b.crossDur ?? 1.45);

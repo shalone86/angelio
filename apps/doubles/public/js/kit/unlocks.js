@@ -228,6 +228,9 @@ function ensureStyle() {
 .unlock-modal-sub { margin: 0 0 14px; font-size: .95rem; font-weight: 700; color: #5b4a2c; line-height: 1.35; }
 .unlock-preview { position: relative; margin: 12px auto 12px; height: 124px; border-radius: 20px; display: grid; place-items: center;
   border: 3px solid #fff; box-shadow: 0 8px 20px rgb(0 0 0 / .2), inset 0 0 0 2px rgb(255 255 255 / .35); overflow: hidden; }
+.unlock-preview.has-scene { height: min(46vw, 190px); }
+.unlock-preview canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.unlock-preview.has-scene .unlock-preview-icon { position: relative; }
 .unlock-preview-icon { font-size: 3.3rem; filter: drop-shadow(0 4px 8px rgb(0 0 0 / .35)); animation: unlockFloat 2.2s ease-in-out infinite; }
 .unlock-goal-tag { display: inline-block; margin: 0 0 12px; padding: 4px 12px; border-radius: 999px;
   background: #edf7ed; color: #1b5e20; font-size: .82rem; font-weight: 800; border: 1px solid #a5d6a7; }
@@ -317,7 +320,7 @@ export function clearToasts() {
 
 // ────────────────────────── End-of-stage Prize-Box Reveal ──────────────────────────
 
-export function mountUnlockReveal(root, { items = [], S, category, onEquip, onClose } = {}) {
+export function mountUnlockReveal(root, { items = [], S, category, onEquip, onClose, preview } = {}) {
   if (typeof document === "undefined" || !items?.length) return null;
   clearToasts();
   ensureStyle();
@@ -335,7 +338,10 @@ export function mountUnlockReveal(root, { items = [], S, category, onEquip, onCl
   back.append(modal);
   document.body.append(back);
 
+  let stopScene = null;
+  const endScene = () => { try { stopScene?.(); } catch { /* gone either way */ } stopScene = null; };
   const close = () => {
+    endScene();
     back.remove();
     onClose?.();
   };
@@ -363,9 +369,10 @@ export function mountUnlockReveal(root, { items = [], S, category, onEquip, onCl
     const item = items[idx];
     if (!item) { close(); return; }
     const cat = item.category ?? category;
+    endScene();
     modal.innerHTML = `
       <span class="unlock-kicker">🏆 Unlocked${items.length > 1 ? ` · ${idx + 1} of ${items.length}` : ""}</span>
-      <div class="unlock-preview" style="background:${escHtml(item.swatch || "#2b4278")}">
+      <div class="unlock-preview${preview ? " has-scene" : ""}" style="background:${escHtml(item.swatch || "#2b4278")}">
         <span class="unlock-preview-icon" aria-hidden="true">${item.icon || "✨"}</span>
       </div>
       <h2>${escHtml(item.name)}</h2>
@@ -375,6 +382,9 @@ export function mountUnlockReveal(root, { items = [], S, category, onEquip, onCl
         <button type="button" class="btn big primary" data-equip-now>✨ Equip Now</button>
         <button type="button" class="btn big" data-keep-later>${idx + 1 < items.length ? "Next →" : "Nice!"}</button>
       </div>`;
+    // the game draws the new style in its own scene (the same pop-up picture as tapping a style: the owner's wish, Dec 18)
+    const shownGone = () => !back.isConnected || items[idx] !== item;
+    if (preview) drawScene(modal.querySelector(".unlock-preview"), item, preview, shownGone).then((stop) => { if (stop && !shownGone()) stopScene = stop; });
     speak(`${item.name} unlocked! ${item.say ?? ""}`);
     modal.querySelector("[data-equip-now]").addEventListener("click", () => {
       equipItem(S, cat, item.id);
@@ -428,16 +438,22 @@ export function showStylePreview(item, { render, locked = false } = {}) {
   addEventListener("keydown", onKey);
   back.addEventListener("click", close);
   peekClose = close;
-  if (typeof render === "function") {
-    const canvas = document.createElement("canvas");
-    canvas.style.opacity = "0"; canvas.style.transition = "opacity .25s";
-    view.appendChild(canvas);
-    Promise.resolve().then(() => render(canvas, item)).then((s) => {
-      if (closed) { try { s?.(); } catch { /* gone */ } return; }
-      stop = s; canvas.style.opacity = "1";
-    }).catch(() => canvas.remove());
-  }
+  if (typeof render === "function") drawScene(view, item, render, () => closed).then((s) => { stop = s; });
   return { close };
+}
+
+/** Let the game draw `item` into a canvas inside `view` (fading in over the color and icon); resolves with its stop
+ * function, or null. `gone()` says the pop-up closed meanwhile, so the scene is stopped at once. */
+function drawScene(view, item, render, gone) {
+  if (!view || typeof render !== "function") return Promise.resolve(null);
+  const canvas = document.createElement("canvas");
+  canvas.style.opacity = "0"; canvas.style.transition = "opacity .25s";
+  view.appendChild(canvas);
+  return Promise.resolve().then(() => render(canvas, item)).then((s) => {
+    if (gone()) { try { s?.(); } catch { /* gone */ } return null; }
+    canvas.style.opacity = "1";
+    return s ?? null;
+  }).catch(() => { canvas.remove(); return null; });
 }
 
 // ────────────────────────── Home Dock & Finish Picker ──────────────────────────

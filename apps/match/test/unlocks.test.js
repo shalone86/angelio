@@ -119,3 +119,14 @@ test("sw.js precaches tables.js + kit/unlocks.js and app.css styles every table"
     assert.ok(css.includes(`[data-table="${t.id}"]`), `app.css missing styles for [data-table="${t.id}"]`);
   }
 });
+
+test("the table preview shows cards at their real shape, two rows of four, inside the box", async () => {
+  const { previewBoardSize } = await import("../public/js/tables.js");
+  for (const [bw, bh] of [[350, 200], [300, 156], [600, 220]]) {
+    const b = previewBoardSize(bw, bh);
+    assert.ok(b.w <= bw - 20 + 1 && b.h <= bh - 20 + 1, `${bw}x${bh} fits`);
+    const cardW = (b.w - b.gap * 3) / 4, cardH = (b.h - b.gap) / 2;
+    assert.ok(Math.abs(cardW / cardH - 0.75) < 0.02, "cards keep their shape");
+    assert.ok(cardH > 50, "big enough to see");
+  }
+});

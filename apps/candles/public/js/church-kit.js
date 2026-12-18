@@ -339,7 +339,7 @@ export function iconPanel(THREE, k, w = 9, h = 13, voxelSize = 0.05) {
  * Full-width, 3-tier (~2x height) Byzantine gold-foil & varnished iconostasis spanning wall-to-wall.
  * Royal Doors animate open/closed via `royal` array; sanctuary furniture sits behind it via buildByzantineSanctuary().
  */
-export function buildFullByzantineIconostasis(THREE, scene, { width = 48, z = -11.4, yBase = 1.0, height = 15.6 } = {}) {
+export function buildFullByzantineIconostasis(THREE, scene, { width = 48, z = -11.4, yBase = 1.0, height = 15.6, tiers = [0.48, 0.72] } = {}) {
   const root = new THREE.Group();
   root.position.set(0, yBase, z);
   scene.add(root);
@@ -349,8 +349,8 @@ export function buildFullByzantineIconostasis(THREE, scene, { width = 48, z = -1
   const half = width / 2;
 
   const y1 = height * 0.06;
-  const y2 = height * 0.48;
-  const y3 = height * 0.72;
+  const y2 = height * tiers[0]; // the bottom tier (the royal doors' height) and the middle one, as parts of the whole
+  const y3 = height * tiers[1];
   const y4 = height * 1.00;
   const beamH = Math.max(0.28, height * 0.025);
   const colW = Math.max(0.38, width * 0.011);
