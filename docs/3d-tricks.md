@@ -7,7 +7,7 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 
 | Trick | What it does | Where |
 |---|---|---|
-| **Turn or tilt only the head** | The top 4 layers (his heads are 4 high) go on a pivot at the neck. Tip it back to look up, bow it, or turn it left/right. The body never changes, so his model stays his. Turn the person a little sideways (about 0.9) so the tilt shows. Angels on Jacob's ladder look up going up and down coming down. | `castModel(cells, angel, { look: "up" \| "down" \| "left" \| "right" })` in `hub/public/js/jesse-play.js` |
+| **Turn or tilt only the head** | The top 4 layers (his heads are 4 high) go on a pivot at the neck. Tip it back to look up, bow it, or turn it left/right. The body never changes, so his model stays his. Turn the person a little sideways (about 0.9) so the tilt shows. Angels on Jacob's ladder look up going up and down coming down. The head is found from the eyes and is everything joined to them, beard included, so a staff or tall hat beside it doesn't turn with it (his notes on Jesse). | `castModel(cells, angel, { look: "up" \| "down" \| "left" \| "right" })` in `hub/public/js/jesse-play.js` |
 | **Lying down** | Turn the standing model onto its back; drop hair below the head; let every column fall to the ground so nothing floats. | `lying()` in `tools/char-variation.py` |
 | **Stand off the ground** | Raise a person (an angel on a ladder); they stay exactly where put. | scene cast `y` in `jesse-scenes.js` |
 | **Step clear of props** | People move to the nearest free spot instead of standing inside a prop. `lies: true` keeps a sleeper where he's put. | `clearSpot()` in `jesse-play.js` |

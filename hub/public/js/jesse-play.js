@@ -85,11 +85,28 @@ export function finishOf(cells, angel = false) {
  *  "right" turn it (their own left/right). See docs/3d-tricks.md. */
 export function castModel(cells, angel = false, { look = null } = {}) {
   const THREE = T(), g = new THREE.Group(), s = personScale(cells), bot = Math.min(...cells.map((c) => c[1])) - 0.5;
-  const top = Math.max(...cells.map((c) => c[1])), neck = top - 3.5 * (s === 0.75 ? 2 : 1);
   const dressedCells = dressed(cells), inner = new THREE.Group();
   const TURN = { up: [-0.5, 0], down: [0.4, 0], left: [0, 0.6], right: [0, -0.6] }[look];
   if (TURN) {
-    const head = dressedCells.filter((c) => c[1] > neck), body = dressedCells.filter((c) => c[1] <= neck);
+    // The head is found from the eyes (his crown is 2 above them, 4 at double size), not the top voxel: a staff or a tall
+    // hat would fool that (his note: Jesse's head split in half). Only the head's own columns turn, not a staff beside it.
+    const big = s === 0.75, eyes = cells.filter(([, , , c]) => ["#0066ff", "#0b346e"].includes(String(c).toLowerCase()));
+    const top = eyes.length ? Math.max(...eyes.map((c) => c[1])) + (big ? 4 : 2) : Math.max(...cells.map((c) => c[1]));
+    const neck = top - 3.5 * (big ? 2 : 1), key = (c) => `${c[0]},${c[1]},${c[2]}`;
+    // the head: everything above the neck joined to the eyes (hair, a hat), never a staff that stands apart
+    // (a beard hangs one row below the chin: it goes with the head too, his note)
+    const beard = new Set(cells.filter((c) => c[1] > neck - 1 && c[1] <= neck && ["#255359", "#aaaaaa", "#777777"].includes(String(c[3]).toLowerCase())).map(key));
+    const above = new Map(dressedCells.filter((c) => c[1] > neck || beard.has(key(c))).map((c) => [key(c), c])), inHead = new Set();
+    const todo = eyes.length ? eyes.map(key).filter((k) => above.has(k)) : [...above.keys()];
+    while (todo.length) {
+      const k = todo.pop();
+      if (inHead.has(k)) continue;
+      inHead.add(k);
+      const [x, y, z] = k.split(",").map(Number);
+      for (const [dx, dy, dz] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { const n = `${x + dx},${y + dy},${z + dz}`; if (above.has(n) && !inHead.has(n)) todo.push(n); }
+    }
+    const isHead = (c) => inHead.has(key(c));
+    const head = dressedCells.filter(isHead), body = dressedCells.filter((c) => !isHead(c));
     const zs = head.map((c) => c[2]), mid = (Math.min(...zs) + Math.max(...zs)) / 2;
     const pivot = new THREE.Group(); pivot.position.set(0, neck, mid);
     const h = finishOf(head.map(([x, y, z, c]) => [x, y - neck, z - mid, c]), angel); pivot.add(h); pivot.rotation.set(TURN[0], TURN[1], 0);
