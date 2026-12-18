@@ -131,6 +131,7 @@ let selectedUid = null;   // placed item UID currently selected on the board
 let movingUid = null;     // selected UID currently in "move to empty tile" mode
 let thumbs = {};
 let spotlight = null;
+let respot = null;        // rebuilds the prize reveal's figure once his drawings have loaded (the box can open before they arrive)
 let hops = 0;             // times a figure has hopped (the tour waits for one)
 
 const stageCanvas = $("#stage");
@@ -508,6 +509,16 @@ function closeWorldsModal() {
 function cleanupSpotlight() {
   spotlight?.dispose();
   spotlight = null;
+  respot = null;
+}
+/** Show a figure in the prize reveal, and again with his drawing if it hadn't loaded yet (no stand-in left showing). */
+function spot(make) {
+  spotlight = make();
+  respot = () => {
+    spotlight?.dispose();
+    const old = $("#prize-canvas"); old?.replaceWith(old.cloneNode(false)); // a fresh canvas: a used one can't take a new renderer
+    spotlight = make();
+  };
 }
 
 const worldSwatch = (b) => `background:linear-gradient(135deg, ${b.palette.sky} 0%, ${b.palette.tileA} 68%, ${b.palette.accent} 100%)`;
@@ -540,7 +551,7 @@ function openPrizeModal(forceReveal = null) {
         <button type="button" class="prize-cta teal" id="visit-won">🌍 Visit ${b.short ?? b.name}!</button>
         ${anotherButton()}
       `;
-      spotlight = createBaseSpotlight($("#prize-canvas"), b, models);
+      spot(() => createBaseSpotlight($("#prize-canvas"), b, models));
       $("#visit-won").onclick = () => {
         closePrizeModal();
         switchWorld(b.id);
@@ -561,7 +572,7 @@ function openPrizeModal(forceReveal = null) {
         <button type="button" class="prize-cta teal" id="done-pose">🧱 Back to my diorama</button>
         ${anotherButton()}
       `;
-      if (showId) spotlight = createSpotlight($("#prize-canvas"), pieceById(showId), models, { pose });
+      if (showId) spot(() => createSpotlight($("#prize-canvas"), pieceById(showId), models, { pose }));
       $("#done-pose").onclick = closePrizeModal;
       wireAnother();
       return;
@@ -577,7 +588,7 @@ function openPrizeModal(forceReveal = null) {
       <button type="button" class="prize-cta teal" id="place-won">🧱 Place in Diorama!</button>
       ${anotherButton()}
     `;
-    spotlight = createSpotlight($("#prize-canvas"), p, models);
+    spot(() => createSpotlight($("#prize-canvas"), p, models));
     $("#place-won").onclick = () => {
       closePrizeModal();
       placingId = p.id;
@@ -1244,6 +1255,7 @@ loadStudioScenes().then(async (custom) => {
     thumbs = renderThumbnails([...PIECES, ...SEASON_PIECES.filter((p) => !p.needsDrawing || p.vox.some((v) => loaded[v]))], models);
     renderBoard();
     renderShelf();
+    if (respot && !$("#prize-modal").hidden) respot(); // a box opened while they were loading: swap the stand-in for his drawing
   }
   refreshBoxCost();
   renderTopBar();

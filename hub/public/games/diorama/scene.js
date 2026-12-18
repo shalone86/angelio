@@ -49,10 +49,12 @@ export async function loadModels(slugs) {
   }
   const unique = [...new Set(slugs)].filter((s) => list[s]);
   await Promise.all(unique.map(async (slug) => {
-    try {
-      const r = await fetch(`/api/art/vox?slug=${encodeURIComponent(slug)}&v=${encodeURIComponent(list[slug].saved)}`);
-      if (r.ok) out[slug] = { vox: readVox(await r.arrayBuffer()), fps: list[slug].fps ?? 4 };
-    } catch { /* fall back to procedural / stand-in */ }
+    for (let tryNo = 0; tryNo < 2 && !out[slug]; tryNo++) { // one more try, so a dropped download doesn't leave a stand-in
+      try {
+        const r = await fetch(`/api/art/vox?slug=${encodeURIComponent(slug)}&v=${encodeURIComponent(list[slug].saved)}`);
+        if (r.ok) out[slug] = { vox: readVox(await r.arrayBuffer()), fps: list[slug].fps ?? 4 };
+      } catch { /* try again, then fall back to procedural / stand-in */ }
+    }
   }));
   return out;
 }

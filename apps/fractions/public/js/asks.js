@@ -67,7 +67,9 @@ export function makeAsks(h) {
 
   // ───────── building ─────────
 
-  /** Cut a bar into n equal parts by tapping where the cuts go. */
+  /** Cut a bar into n equal parts by tapping where the cuts go. Guided (grades 1–2): the parts are numbered, the cuts are
+   *  counted ("✂️ 1 of 2 cuts"), Check waits for the right number of cuts, a wrong try points at the part that's too big,
+   *  and a second wrong try shows dotted lines where the cuts go before the answer is given. */
   async function split(q, ctx, lead) {
     const slots = new Set();
     const W = 292, X0 = 4;
@@ -75,17 +77,29 @@ export function makeAsks(h) {
     const svg = ctx.board.querySelector("svg"), count = ctx.board.querySelector(".shade-count");
     const allowed = q.slots ?? Array.from({ length: q.grid - 1 }, (_, i) => i + 1);
     const x = (s) => X0 + (s / q.grid) * W;
+    const need = q.n - 1, guided = !!q.guided;
+    let big = -1, guides = false; // guided: the part to point at after a wrong try; dotted lines where the cuts go
     const draw = () => {
       const cuts = [...slots].sort((a, b) => a - b), edges = [0, ...cuts, q.grid];
-      let out = edges.slice(0, -1).map((s, i) => `<path class="part${i % 2 ? " alt" : ""}" d="M ${x(s)} 8 H ${x(edges[i + 1])} V 56 H ${x(s)} Z"/>`).join("");
+      let out = edges.slice(0, -1).map((s, i) => `<path class="part${i % 2 ? " alt" : ""}${i === big ? " big" : ""}" d="M ${x(s)} 8 H ${x(edges[i + 1])} V 56 H ${x(s)} Z"/>`).join("");
+      if (guided) out += edges.slice(0, -1).map((s, i) => `<text class="partnum" x="${(x(s) + x(edges[i + 1])) / 2}" y="40" text-anchor="middle">${i + 1}</text>`).join("");
+      if (guides) for (let i = 1; i < q.n; i++) out += `<line class="guide" x1="${x((i * q.grid) / q.n)}" y1="2" x2="${x((i * q.grid) / q.n)}" y2="62"/>`;
       for (const s of allowed) out += `<line class="notch" x1="${x(s)}" y1="58" x2="${x(s)}" y2="70"/>`;
       for (const s of cuts) out += `<line class="cutline" x1="${x(s)}" y1="2" x2="${x(s)}" y2="62"/>`;
       svg.innerHTML = out;
-      count.textContent = cuts.length ? `${cuts.length} cut${cuts.length === 1 ? "" : "s"} → ${cuts.length + 1} part${cuts.length ? "s" : ""}` : "Tap the bar to make a cut.";
+      if (guided) {
+        const icons = Array.from({ length: need }, (_, i) => `<span class="cutmark${i < cuts.length ? " on" : ""}" aria-hidden="true">✂️</span>`).join("");
+        const left = need - cuts.length;
+        const say = left > 0 ? `${cuts.length} of ${need} cut${need === 1 ? "" : "s"}. Make ${left === 1 ? "1 more cut" : `${left} more cuts`}.`
+          : left === 0 ? `${need} cut${need === 1 ? "" : "s"} → ${q.n} parts. Are they all the same size? Tap ✓ Check.` : `Too many cuts! ${q.n} parts need only ${need}. Tap a cut to take it away.`;
+        count.innerHTML = `${icons} <span>${esc(say)}</span>`;
+        const check = ctx.dock.querySelector("[data-check]");
+        if (check) check.disabled = done || left !== 0;
+      } else count.textContent = cuts.length ? `${cuts.length} cut${cuts.length === 1 ? "" : "s"} → ${cuts.length + 1} part${cuts.length ? "s" : ""}` : "Tap the bar to make a cut.";
     };
+    let done = false, tries = 0;
     draw();
     tell(ctx.bubble, `${lead}${q.prompt}`);
-    let done = false, tries = 0;
     svg.addEventListener("click", (e) => {
       if (done || !ctx.alive()) return;
       const r = svg.getBoundingClientRect();
@@ -94,16 +108,29 @@ export function makeAsks(h) {
       const s = nearestSplitSlot(allowed, pos);
       slots.has(s) ? slots.delete(s) : slots.add(s);
       slots.has(s) ? sfx.key(slots.size) : sfx.back();
-      draw();
+      big = -1; draw();
     });
     ctx.dock.innerHTML = `<div class="row center"><button class="btn big" data-clear>↺ Clear</button><button class="btn big primary" data-check>✓ Check</button></div>`;
-    ctx.dock.querySelector("[data-clear]").onclick = () => { slots.clear(); draw(); };
+    ctx.dock.querySelector("[data-clear]").onclick = () => { slots.clear(); big = -1; draw(); };
+    draw();
     const want = Array.from({ length: q.n - 1 }, (_, i) => ((i + 1) * q.grid) / q.n);
     await new Promise((resolve) => {
       ctx.dock.querySelector("[data-check]").onclick = () => {
         if (done || !ctx.alive()) return;
         const got = [...slots].sort((a, b) => a - b);
-        if (got.length === want.length && got.every((s, i) => s === want[i])) { done = true; right(ctx, svg, q.explain); resolve(); return; }
+        if (got.length === want.length && got.every((s, i) => s === want[i])) { done = true; big = -1; guides = false; draw(); right(ctx, svg, q.explain); resolve(); return; }
+        if (guided) {
+          // point at the biggest part, then (second try) show where the cuts go; the answer only after a third try
+          const edges = [0, ...got, q.grid], sizes = edges.slice(1).map((e, i) => e - edges[i]);
+          big = sizes.indexOf(Math.max(...sizes));
+          tries++;
+          if (tries === 1) { wrong(ctx, svg, 1, `Part ${big + 1} is bigger than the others. Move a cut so every part is the same size.`); draw(); return; }
+          if (tries === 2) { guides = true; big = -1; wrong(ctx, svg, 1, `Look for the dotted lines. Put your cuts right on them.`); draw(); return; }
+          wrong(ctx, svg, 3, "");
+          done = true; big = -1; guides = false; slots.clear(); want.forEach((s) => slots.add(s)); draw();
+          tell(ctx.bubble, `Here are ${q.n} equal parts. ${q.explain}`);
+          resolve(); return;
+        }
         const hint = got.length < want.length ? `You need ${want.length} cut${want.length === 1 ? "" : "s"} for ${q.n} parts. Make more.`
           : got.length > want.length ? `That's too many cuts. ${q.n} parts need only ${want.length}.` : "Right number of cuts, but are the parts all the same size? Space the cuts evenly.";
         if (wrong(ctx, svg, ++tries, hint)) {

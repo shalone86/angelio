@@ -184,6 +184,10 @@ b.top { color: var(--frac-top); } b.bottom { color: var(--frac-bottom); }
 .splitbar .part { fill: var(--part); } .splitbar .part.alt { fill: #ffe3b8; }
 .splitbar .notch { stroke: var(--edge); stroke-width: 2.5; stroke-linecap: round; opacity: .7; }
 .splitbar .cutline { stroke: var(--frac-bottom); stroke-width: 4; stroke-linecap: round; }
+.splitbar .part.big { fill: #ffc9c9; stroke: #d64545; stroke-width: 3; }
+.splitbar .partnum { font: 800 22px "Baloo 2", system-ui, sans-serif; fill: #6b4a1e; opacity: .75; pointer-events: none; }
+.splitbar .guide { stroke: #2f7d4a; stroke-width: 3; stroke-dasharray: 5 5; pointer-events: none; }
+.shade-count .cutmark { opacity: .25; filter: grayscale(1); } .shade-count .cutmark.on { opacity: 1; filter: none; }
 .qmark { font: 800 1.6rem var(--font-display); color: var(--muted); }
 .bar-slot.tappable .part { cursor: pointer; }
 
