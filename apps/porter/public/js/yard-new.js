@@ -28,7 +28,14 @@ const tent = (k, x, z, c1, c2, { w = 6, len = 7 } = {}) => {
   for (let i = 0; i < 4; i++) S(w - i * 1.5, 1.4, len, x, i * 1.4, z, i % 2 ? c1 : c2);
   S(0.4, 2.6, 0.4, x, 5.6, z, "#6b4622"); S(1.8, 1.0, 0.3, x + 0.9, 7.2, z, c1); k.wall(x, z, w, len);
 };
-const umbrella = (k, x, z, c1, c2) => { const { S } = k; S(0.4, 5, 0.4, x, 0, z, "#e8e0d0"); S(5.6, 0.5, 5.6, x, 5, z, c1, 0.4); S(3.6, 0.5, 3.6, x, 5.5, z, c2, 0.4); S(1.2, 0.5, 1.2, x, 6, z, c1, 0.4); S(4.6, 0.12, 2, x + 2.6, 0, z + 2.8, "#f4efe3", 0.4); };
+const umbrella = (k, x, z, c1, c2) => { // a striped dome seen from above: three stepped layers of stripes, a knob on top, a towel beside it
+  const { S } = k;
+  S(0.4, 5, 0.4, x, 0, z, "#e8e0d0");
+  for (let i = -2; i <= 2; i++) S(1.12, 0.5, 5.6 - Math.abs(i) * 0.4, x + i * 1.12, 4.4, z, Math.abs(i) % 2 ? c2 : c1);
+  for (let i = -1; i <= 1; i++) S(1.2, 0.5, 3.6, x + i * 1.2, 4.9, z, i % 2 ? c2 : c1);
+  S(1.2, 0.6, 1.2, x, 5.4, z, c1); S(0.3, 0.8, 0.3, x, 6, z, "#e8e0d0");
+  S(4.6, 0.12, 2, x + 2.6, 0, z + 2.8, "#f4efe3", 0.4);
+};
 const cactus = (k, x, z, s = 1, c = "#4a8a4a") => { const { S } = k; S(1.5 * s, 7 * s, 1.5 * s, x, 0, z, c); S(3 * s, 0.9 * s, 0.9 * s, x - 1.1 * s, 2.6 * s, z, c); S(0.9 * s, 2.4 * s, 0.9 * s, x - 2.3 * s, 2.6 * s, z, c); S(3 * s, 0.9 * s, 0.9 * s, x + 1.1 * s, 3.8 * s, z, c); S(0.9 * s, 2.2 * s, 0.9 * s, x + 2.3 * s, 3.8 * s, z, c); S(0.5 * s, 0.5 * s, 0.5 * s, x, 7 * s, z, "#e8588a"); k.wall(x, z, 1.8); };
 const pumpkin = (k, x, z, s = 1, c = "#e8731c") => { const { S } = k; S(2 * s, 1.6 * s, 2 * s, x, 0, z, c, k.rnd()); S(1.2 * s, 1.5 * s, 1.2 * s, x, 0.1, z, "#d9640f", k.rnd()); S(0.4, 0.7 * s, 0.4, x, 1.6 * s, z, "#3f7a2f"); };
 
@@ -37,12 +44,12 @@ export const NEW_YARDS = {
   harvest(k, pal) {
     const { S, night } = k, leaf = ["#d9741a", "#e8962a", "#b8381e", "#e8c13a", "#a8501e"];
     chapel(k, pal, { roof: "#a8501e" }); well(k, pal, { roof: "#a8501e", ring: ["#c2a47a", "#9a7648"] }); bushes(k, pal, { dots: ["#e8c13a", "#b8381e"] });
-    k.many(k.two ? 4 : 7, 3.8, "out", (x, z, i) => k.roundTree(x, z, { c1: leaf[i % 5], c2: leaf[(i + 2) % 5], c3: i % 3 ? null : leaf[(i + 1) % 5], h: 4.4, r: 3.3 }));
+    k.rows([k.XA], k.zs(-15, -45, 15), (x, z, i, sx) => k.roundTree(x, z, { c1: leaf[i % 5], c2: leaf[(i + 2) % 5], c3: i % 2 ? null : leaf[(i + 1) % 5], h: 4.4, r: 3.3, ry: 0.5 * sx }));
+    k.rows([k.XB + 1.5], k.zs(-15, -45, 15), (x, z, i) => { // a row of pumpkin patches, with a hay bale between
+      if (i % 2) { S(4, 2.2, 2.4, x, 0, z, "#e0b84a"); S(4.1, 0.3, 2.5, x, 2.2, z, "#b88a2a"); k.wall(x, z, 2.6, 4); return; }
+      for (let j = 0; j < 3; j++) pumpkin(k, x, z - 2.6 + j * 2.6, 1.2); k.wall(x, z, 2.6, 7);
+    });
     k.many(2, 3.4, "yard", (x, z, i) => k.roundTree(x, z, { c1: leaf[(i + 3) % 5], c2: leaf[i % 5], h: 3.6, r: 2.8, solid: false }));
-    k.many(3, 4.4, "out", (x, z) => { for (let i = 0; i < 6; i++) pumpkin(k, x + k.R(-3, 3), z + k.R(-2.4, 2.4), k.R(0.8, 1.4)); S(7, 0.08, 5.4, x, 0, z, "#6a5a2a"); k.wall(x, z, 6.4, 5); }); // a pumpkin patch
-    k.many(3, 2.6, "out", (x, z) => { S(4, 2.2, 2.4, x, 0, z, "#e0b84a", k.rnd() < 0.5 ? 0 : 1.57); S(4.1, 0.3, 2.5, x, 2.2, z, "#b88a2a", 0); k.wall(x, z, 3.4); }); // hay
-    k.many(4, 1.8, "out", (x, z) => { for (let i = 0; i < 4; i++) { S(0.5, 5, 0.5, x + i * 0.7 - 1, 0, z + (i % 2) * 0.6, "#cdb04a"); S(0.9, 1.4, 0.9, x + i * 0.7 - 1, 3.8, z + (i % 2) * 0.6, "#e0c25a"); } });
-    k.many(6, 2, "out", (x, z) => { for (let i = 0; i < 7; i++) S(0.9, 0.12, 0.9, x + k.R(-2, 2), 0, z + k.R(-2, 2), k.pick(leaf), k.rnd() * 3); }); // leaf piles
     k.many(3, 2.2, "yard", (x, z) => { for (let i = 0; i < 4; i++) pumpkin(k, x + (i % 2) * 2 - 1, z + (i > 1 ? 1.6 : 0), 1 + (i % 3) * 0.2); });
     k.many(2, 2.6, "yard", (x, z) => k.bench(x, z, 0, "#8a5a2e"));
     k.falling(k.two ? 28 : 50, { colors: leaf, size: 0.9, thick: 0.15, speed: 2.4, top: 22, sway: 3, area: k.two ? [-17, 17, -60, 28] : [-34, 34, -60, 28], spin: 2.2 });
@@ -53,24 +60,25 @@ export const NEW_YARDS = {
 
   // ── seaside: sand, a sea with waves on the left, a pier, gulls ──
   seaside(k, pal) {
-    const { S, night } = k, SEA0 = -14, shore = -14;
+    const { S, night } = k, shore = -13, SZ0 = -7, SZ1 = -70, zc = (SZ0 + SZ1) / 2, dz = SZ0 - SZ1;
     chapel(k, pal, { roof: "#3a76a8", trim: "#c9b98a" }); well(k, pal, { roof: "#3a76a8", ring: ["#e4d8b8", "#b9a97c"], water: "#3fa3d4" }); bushes(k, pal, { dots: ["#f4a6c0", "#ffffff"] });
-    S(60, 0.16, 29, shore - 30, 0, -21.5, k.dim("#3fa3d4")); S(60, 0.1, 31, shore - 30.6, 0, -21.5, k.dim("#d6c590")); // the sea (and a wet beach under it)
-    S(2, 0.18, 29, shore - 1, 0, -21.5, k.dim("#8fd0ea")); S(20, 0.17, 25, shore - 14, 0, -21.5, k.dim("#2f8fc4")); S(12, 0.18, 21, shore - 6, 0, -21.5, k.dim("#3a9bd0"));
-    k.walls.push({ x: shore - 30, z: -21.5, w: 60, d: 29 }); k.reserve(shore - 8, -21.5, 17);
-    const foam = [0, 1, 2].map((i) => k.B(1.2, 0.2, 29, shore, 0.16, -21.5, k.dim("#ffffff", 0.45)));
+    // the sea covers the whole left side, from the edge of the screen to a thin beach beside the path
+    S(60, 0.16, dz, shore - 30, 0, zc, k.dim("#3fa3d4")); S(60, 0.1, dz + 2, shore - 30.6, 0, zc, k.dim("#d6c590"));
+    S(2, 0.18, dz, shore - 1, 0, zc, k.dim("#8fd0ea")); S(20, 0.17, dz - 4, shore - 14, 0, zc, k.dim("#2f8fc4")); S(12, 0.18, dz - 8, shore - 6, 0, zc, k.dim("#3a9bd0"));
+    k.reserve(shore - 8, zc, 30); // (the sea has no walls: sent-away visitors and brothers heading left wade out through the shallows)
+    const foam = [0, 1, 2].map((i) => k.B(1.2, 0.2, dz, shore, 0.16, zc, k.dim("#ffffff", 0.45)));
     k.anims.push((t) => { foam.forEach((f, i) => { const u = (t * 0.28 + i / 3) % 1; f.position.x = shore - 0.4 - u * 7; f.scale.x = 0.6 + (1 - u) * 1.4; f.visible = u < 0.85; }); });
-    k.ripples(shore - 40, shore, -35, -8, 0.2, 14, k.dim("#d6f2ff"), { dir: "x", speed: 2.4, len: 3.2, op: night ? 0.4 : 0.7 });
+    k.ripples(shore - 40, shore, SZ1 + 2, SZ0 - 1, 0.2, 18, k.dim("#d6f2ff"), { dir: "x", speed: 2.4, len: 3.2, op: night ? 0.4 : 0.7 });
     S(15, 0.5, 4, shore - 9.5, 0.9, -22, "#9a7448"); for (let i = 0; i < 5; i++) { S(0.7, 2.4, 0.7, shore - 3 - i * 3.4, 0, -19.8, "#6a4a2a"); S(0.7, 2.4, 0.7, shore - 3 - i * 3.4, 0, -24.2, "#6a4a2a"); }
     const boat = k.G(shore - 22, 0.3, -28); k.B(3.8, 1.2, 8, 0, 0, 0, "#c8262f", boat); k.B(3, 0.5, 6.4, 0, 1.2, 0, "#f4efe3", boat); k.B(0.3, 8, 0.3, 0, 1.2, 0, "#6a4a2a", boat); k.B(0.3, 5, 3.6, 0, 3, -0.6, "#ffffff", boat); k.B(0.3, 3, 2, 0, 3.2, 1.8, "#e8d8b0", boat);
     k.anims.push((t) => { boat.position.y = 0.3 + Math.sin(t * 1.4) * 0.25; boat.rotation.z = Math.sin(t * 1.1) * 0.07; boat.rotation.x = Math.sin(t * 0.9 + 1) * 0.05; });
-    k.floaters(3, () => k.birdMesh("#f4f1ea", { wing: "#d6dae0", belly: "#ffffff", beak: "#f0b030", s: 1.3 }), [shore - 12, 13, -22], [14, 2, 11], { speed: 0.45, flapRate: 9, amp: 0.7 });
+    k.floaters(3, () => k.birdMesh("#f4f1ea", { wing: "#d6dae0", belly: "#ffffff", beak: "#f0b030", s: 1.3 }), [shore - 12, 13, -30], [14, 2, 16], { speed: 0.45, flapRate: 9, amp: 0.7 });
     k.perchers([[shore - 3, 2.4, -19.8], [shore - 6.4, 2.4, -24.2], [shore - 9.8, 2.4, -19.8], ...wallSpots(k, [-13, 14, 18])], () => k.birdMesh("#f4f1ea", { wing: "#9aa4b0", belly: "#ffffff", beak: "#f0b030", s: 1.2 }), { every: [2, 6], lift: 3.5 });
     const palm = (x, z) => { for (let i = 0; i < 5; i++) S(1.1, 2, 1.1, x + i * 0.35, i * 1.9, z, "#8a6a42"); const c = k.G(x + 1.9, 9.4, z, k.group); for (let i = 0; i < 6; i++) { const a = (i / 6) * 6.28; const f = k.G(0, 0, 0, c); f.rotation.y = a; k.B(0.9, 0.3, 4.8, 0, 0, 2.4, "#3f9a4a", f).rotation.x = 0.35; } k.B(1, 1, 1, 0, -0.9, 0, "#7a4a22", c); const ph = k.rnd() * 6; k.anims.push((t) => { c.rotation.y = Math.sin(t * 0.8 + ph) * 0.12; c.rotation.z = Math.sin(t * 1.1 + ph) * 0.05; }); k.wall(x + 1, z, 2); };
-    k.many(k.two ? 3 : 6, 2.2, "out", (x, z) => palm(x, z));
-    k.many(4, 3.2, "out", (x, z, i) => umbrella(k, x, z, i % 2 ? "#c8262f" : "#2e8fc8", "#ffffff"));
-    k.many(3, 2.8, "out", (x, z) => { S(4, 0.9, 4, x, 0, z, "#e2cc8a"); S(2.6, 0.9, 2.6, x, 0.9, z, "#dcc47e"); for (const dx of [-1.3, 1.3]) S(0.9, 1.5, 0.9, x + dx, 1.8, z, "#d4bb74"); S(0.2, 2.6, 0.2, x, 1.8, z, "#6a4a2a"); S(1.4, 0.9, 0.2, x + 0.7, 3.2, z, "#c8262f"); k.wall(x, z, 4); });
-    k.many(4, 1.6, "out", (x, z) => { S(2.4, 1.4, 1.8, x, 0, z, "#e8d8b0", 0.5); S(1.2, 0.5, 1, x + 0.3, 1.4, z, "#c8262f", 0.5); });
+    // the right side is a tidy beach: a row of palms along the path, a row of striped umbrellas, a row of sandcastles
+    k.rows([k.XA], k.zs(-15, -45, 15), (x, z) => palm(x, z), { mirror: false });
+    k.rows([k.XB - 1], k.zs(-15, -45, 15), (x, z, i) => umbrella(k, x, z, i % 2 ? "#c8262f" : "#2e8fc8", "#ffffff"), { mirror: false, r: 3 });
+    k.rows([k.XB - 1], k.zs(-22, -38, 16), (x, z) => { S(4, 0.9, 4, x, 0, z, "#e2cc8a"); S(2.6, 0.9, 2.6, x, 0.9, z, "#dcc47e"); for (const dx of [-1.3, 1.3]) S(0.9, 1.5, 0.9, x + dx, 1.8, z, "#d4bb74"); S(0.2, 2.6, 0.2, x, 1.8, z, "#6a4a2a"); S(1.4, 0.9, 0.2, x + 0.7, 3.2, z, "#c8262f"); k.wall(x, z, 4); }, { mirror: false });
     k.many(3, 2.2, "yard", (x, z) => { S(2.8, 1.8, 2.8, x, 0, z, "#9a7448"); S(2.4, 0.3, 2.4, x, 1.8, z, "#5a3e22"); S(2, 1.2, 2, x, 2.1, z, "#4a8aa0"); });
     k.many(2, 1.6, "yard", (x, z) => { S(0.4, 5, 0.4, x, 0, z, "#6a4a2a"); S(2.6, 1.6, 0.3, x + 1.3, 3.3, z, "#2e8fc8"); S(2.6, 0.5, 0.3, x + 1.3, 2.9, z, "#ffffff"); });
     k.many(2, 2.4, "yard", (x, z) => k.bench(x, z, 0, "#8a6a42"));
@@ -82,12 +90,10 @@ export const NEW_YARDS = {
   vineyard(k, pal) {
     const { S, night } = k, grape = ["#6a2f7a", "#7a3a8a", "#5a2a6a"];
     chapel(k, pal, { roof: "#b5593b" }); well(k, pal, { roof: "#b5593b", ring: ["#d0bd96", "#a8946a"] }); bushes(k, pal, { dots: ["#7a3a8a", "#d9c1e8"] });
-    const vineRows = (x, z) => { for (let r = -1; r <= 1; r++) { const rx = x + r * 3.2; for (let i = -3; i <= 3; i++) { S(0.4, 4, 0.4, rx, 0, z + i * 2, "#6a4a2a"); S(2.2, 2.4 + (i % 2) * 0.4, 1.9, rx, 0.6, z + i * 2, i % 2 ? "#4b8a3a" : "#5a9a44", i * 0.2); for (let g = 0; g < 2; g++) S(0.7, 1, 0.7, rx + (g ? 0.7 : -0.7), 0.5, z + i * 2 + (g ? 0.5 : -0.4), grape[(i + g + 3) % 3]); } S(0.18, 0.18, 14, rx, 3.6, z, "#4a3018"); } k.wall(x, z, 9.8, 14.4); };
-    k.many(k.two ? 2 : 3, 7.6, "out", (x, z) => vineRows(x, z));
-    k.many(3, 2.2, "out", (x, z) => { S(2.6, 1.6, 2.6, x, 0, z, "#b88a4a"); S(2.2, 0.9, 2.2, x, 1.6, z, "#7a3a8a"); S(1.2, 0.7, 1.2, x + 0.4, 2.2, z, "#9ac05a"); });
-    k.many(k.two ? 2 : 4, 1.8, "out", (x, z) => k.tallTree(x, z, { c: "#3a6a3a", h: 13, w: 2.6 }));
-    k.many(2, 3.2, "out", (x, z) => k.roundTree(x, z, { c1: "#7a8a52", c2: "#8c9c62", h: 3.6, r: 2.8 })); // olives
-    k.many(3, 2.4, "out", (x, z) => { S(2.8, 1.4, 2.8, x, 0, z, "#9a6a3a"); S(2.4, 1.1, 2.4, x, 1.4, z, "#4b8a3a"); for (let i = 0; i < 3; i++) S(0.7, 0.7, 0.7, x + i * 0.7 - 0.7, 2.4, z, "#7a3a8a"); });
+    const vineRows = (x, z, span = 1) => { for (let r = -span; r <= span; r++) { const rx = x + r * 3.2; for (let i = -3; i <= 3; i++) { S(0.4, 4, 0.4, rx, 0, z + i * 2, "#6a4a2a"); S(2.2, 2.4 + (i % 2) * 0.4, 1.9, rx, 0.6, z + i * 2, i % 2 ? "#4b8a3a" : "#5a9a44", i * 0.2); for (let g = 0; g < 2; g++) S(0.7, 1, 0.7, rx + (g ? 0.7 : -0.7), 0.5, z + i * 2 + (g ? 0.5 : -0.4), grape[(i + g + 3) % 3]); } S(0.18, 0.18, 14, rx, 3.6, z, "#4a3018"); } k.wall(x, z, 3.4 + span * 6.4, 14.4); };
+    k.rows([k.two ? 12.4 : 17.5], [-30], (x, z) => vineRows(x, z, k.two ? 0 : 1));
+    k.rows([k.two ? 10.4 : 10.6], [-14, -46], (x, z) => k.tallTree(x, z, { c: "#3a6a3a", h: 13, w: 2.6 }));
+    k.rows([k.XB + 3.5], k.zs(-15, -45, 15), (x, z) => { S(2.6, 1.6, 2.6, x, 0, z, "#b88a4a"); S(2.2, 0.9, 2.2, x, 1.6, z, "#7a3a8a"); S(1.2, 0.7, 1.2, x + 0.4, 2.2, z, "#9ac05a"); });
     // a grape arbour with hanging bunches that sway
     const ax = k.two ? -9 : -19, az = 19; k.reserve(ax, az, 6);
     for (const dx of [-3.4, 3.4]) for (const dz of [-3, 3]) S(0.7, 8, 0.7, ax + dx, 0, az + dz, "#6a4a2a");
@@ -109,11 +115,9 @@ export const NEW_YARDS = {
   desert(k, pal) {
     const { S, night } = k;
     chapel(k, pal, { flat: true, roof: pal.roof, trim: "#b88a5a" }); well(k, pal, { ring: ["#d7a97a", "#a9744a"], roof: "#b5593b", wood: "#6a4a2a" }); bushes(k, pal, { dots: ["#e8588a", "#f0c246"] });
-    k.many(k.two ? 3 : 6, 2.6, "out", (x, z) => cactus(k, x, z, k.R(0.8, 1.3)));
-    k.many(k.two ? 1 : 2, 6.4, "out", (x, z) => { S(10, 4, 8, x, 0, z, "#c27a4a"); S(7, 4, 6, x, 4, z, "#cf8a54"); S(4, 3.4, 3.6, x + 0.5, 8, z, "#d89a64"); S(10.2, 0.5, 8.2, x, 4, z, "#a85a34"); k.wall(x, z, 10, 8); });
-    k.many(5, 2.4, "out", (x, z) => { for (let i = 0; i < 6; i++) S(0.5, 3, 4.6, x, 0.2, z, "#6a9a6a", i * 0.52); k.wall(x, z, 3); }); // agave
-    k.many(3, 2.4, "out", (x, z) => k.rock(x, z, 1, "#b88a5a", "#cf9e6a"));
-    k.many(7, 1.4, "out", (x, z) => { for (let i = 0; i < 4; i++) S(0.2, 1 + i * 0.3, 0.2, x + i * 0.5, 0, z + (i % 2) * 0.4, "#b8a050"); });
+    k.rows([k.XA], k.zs(-15, -45, 15), (x, z) => cactus(k, x, z, 1.1));
+    k.rows([k.XB], k.zs(-15, -45, 15), (x, z) => { for (let i = 0; i < 6; i++) S(0.5, 3, 4.6, x, 0.2, z, "#6a9a6a", i * 0.52); k.wall(x, z, 3); }); // agave
+    k.rows([k.XB + 1], [-52], (x, z) => { S(10, 4, 8, x, 0, z, "#c27a4a"); S(7, 4, 6, x, 4, z, "#cf8a54"); S(4, 3.4, 3.6, x + 0.5, 8, z, "#d89a64"); S(10.2, 0.5, 8.2, x, 4, z, "#a85a34"); k.wall(x, z, 10, 8); }, { r: 4 });
     // an adobe wall round the yard's far side, a horno oven, clay pots and strings of chilies
     k.many(1, 2.4, "yard", (x, z) => { S(4.6, 2.6, 4.6, x, 0, z, "#d0925a"); S(3.6, 1.4, 3.6, x, 2.6, z, "#d0925a"); S(2.2, 1, 2.2, x, 4, z, "#d0925a"); S(1.4, 1.6, 0.5, x, 0.4, z + 2.3, "#2a2220"); });
     k.many(4, 1.8, "yard", (x, z) => { S(1.8, 2, 1.8, x, 0, z, "#b5593b"); S(2.2, 0.6, 2.2, x, 2, z, "#b5593b"); S(1.2, 1.4, 1.2, x, 2.6, z, "#4a8a4a"); });
@@ -137,11 +141,10 @@ export const NEW_YARDS = {
     chapel(k, pal, { wall: "#b9a58a", trim: "#8a7658", roof: "#6a4a3a", snow, glass: "#8fc0e0" }); well(k, pal, { roof: "#6a4a3a", snow, ring: ["#9a958c", "#76716a"], wood: "#5a3e22" }); bushes(k, pal, { snow });
     const peak = (x, z, w, h) => { for (let i = 0; i < 6; i++) { const ww = w * (1 - i / 6.4), y = (i * h) / 6; S(ww, h / 6, ww, x, y, z, i > 3 ? snow : i % 2 ? "#8a857c" : "#9a958c", i * 0.15); } k.wall(x, z, w * 0.9); k.reserve(x, z, w / 2); };
     peak(k.two ? -13 : -18, k.two ? -52 : -54, k.two ? 8 : 14, k.two ? 14 : 24); peak(k.two ? 12.8 : 17.5, -58, k.two ? 7 : 12, k.two ? 12 : 20);
-    k.many(k.two ? 5 : 9, 3.2, "out", (x, z) => k.pineTree(x, z, { c: pal.bush, s: 1 + k.rnd() * 0.3, snow: k.rnd() < 0.4 ? snow : null }));
-    k.many(5, 2.6, "out", (x, z) => k.rock(x, z, 1 + k.rnd() * 0.8, "#8a857c", snow));
-    k.many(8, 1.6, "out", (x, z) => k.flowers(x, z, 5, 1.4, ["#ffffff", "#9ab0f0", "#f6d44a"], { h: 1 }));
+    k.rows([k.XA], k.zs(-15, -45, 15), (x, z, i) => k.pineTree(x, z, { c: pal.bush, s: 1.1, snow: i % 2 ? snow : null }));
+    k.rows([k.XB], k.zs(-22, -38, 16), (x, z) => k.rock(x, z, 1.3, "#8a857c", snow), { mirror: false });
     // a stream down the left, with stepping stones and light on the water
-    const sxAt = (z) => (k.two ? -12.4 : -17.5) + Math.sin(z / 8) * 2.2;
+    const sxAt = (z) => (k.two ? -14.4 : -21) + Math.sin(z / 8) * 2.2;
     for (let z = -64; z < -6; z += 3) S(3.4, 0.14, 3.6, sxAt(z + 1.5), 0, z + 1.5, k.dim("#4aa2d4"));
     for (let z = -60; z < -8; z += 6) S(1.6, 0.5, 1.4, sxAt(z) + k.R(-1, 1), 0, z, "#8a857c", k.rnd());
     const rip = []; for (let i = 0; i < 9; i++) { const m = k.B(1.6, 0.05, 0.5, 0, 0.2, 0, k.dim("#e8f6ff")); rip.push({ m, ph: i / 9, o: k.R(-0.8, 0.8) }); }
@@ -165,10 +168,8 @@ export const NEW_YARDS = {
     const { S, night } = k, pastel = ["#f4a6c0", "#f6e27a", "#a8d8f0", "#b9a4f0", "#9be0b0", "#ffd0a8"];
     chapel(k, pal, { roof: "#a8c8f0", trim: "#e8dcc4", glass: "#c0dcf4" }); well(k, pal, { roof: "#f4a6c0", ring: ["#efe6d2", "#d6c9ac"] }); bushes(k, pal, { dots: pastel });
     const lily = (x, z) => { S(0.25, 3, 0.25, x, 0, z, "#3f9a4a"); S(0.9, 0.5, 0.9, x, 2.6, z, "#ffffff"); S(1.5, 0.5, 1.5, x, 3.0, z, "#ffffff", 0.7); S(0.4, 0.4, 0.4, x, 3.1, z, "#f6d44a"); };
-    k.many(10, 2.2, "out", (x, z) => { for (let i = 0; i < 6; i++) lily(x + k.R(-1.8, 1.8), z + k.R(-1.8, 1.8)); });
-    k.many(8, 2, "out", (x, z) => k.flowers(x, z, 8, 2, pastel, { h: 1.3 }));
-    k.many(k.two ? 3 : 5, 3.4, "out", (x, z, i) => k.roundTree(x, z, { c1: "#7ed08a", c2: i % 2 ? "#f4c0d4" : "#ffffff", h: 3.8, r: 3, c3: "#ffffff" }));
-    k.many(9, 1, "out", (x, z) => { S(0.9, 1.2, 0.9, x, 0, z, k.pick(pastel), k.rnd()); S(0.95, 0.25, 0.95, x, 0.5, z, "#ffffff", k.rnd()); }); // painted eggs in the grass
+    k.rows([k.XA + 2.5], k.zs(-15, -45, 15), (x, z, i, sx) => k.roundTree(x, z, { c1: "#7ed08a", c2: i % 2 ? "#f4c0d4" : "#ffffff", h: 3.8, r: 3, c3: "#ffffff", ry: 0.5 * sx }));
+    k.rows([k.XB + 1.5], [-30], (x, z) => k.strip(x, z, 38, pastel, { edge: "#efe6d2" }));
     k.many(5, 1, "yard", (x, z) => { S(0.9, 1.2, 0.9, x, 0, z, k.pick(pastel), k.rnd()); S(0.95, 0.25, 0.95, x, 0.5, z, "#ffffff", k.rnd()); });
     k.many(3, 3, "yard", (x, z) => k.bed(x, z, 5, 3, ["#f4a6c0", "#f6e27a", "#ffffff", "#b9a4f0"]));
     // the cross with its white cloth
@@ -202,8 +203,8 @@ export const NEW_YARDS = {
       S(1.4, 1.4, 1.4, x, 13 * s, z, "#ffd24a"); k.L(0.8, 0.8, 0.8, x, 13.3 * s, z, "#ffe98a"); k.glow(x, 14 * s, z, night ? 8 : 4, "#ffd24a"); k.wall(x, z, 3.6 * s);
     };
     k.many(1, 5.4, "yard", (x, z) => xmasTree(x, z, 1.15));
-    for (const z of [-16, -32, -48]) for (const sx of [-1, 1]) { const x = sx * (10.8 + k.R(0, 2.5)), zz = z + k.R(-3, 3); if (Math.abs(x) <= (sx > 0 ? XIr : k.XR) - 1.5) { xmasTree(x, zz, 0.8); k.reserve(x, zz, 4); } }
-    k.many(k.two ? 3 : 6, 3.2, "out", (x, z) => k.pineTree(x, z, { c: "#245a3a", snow }));
+    k.rows([k.XA], k.zs(-16, -46, 15), (x, z) => xmasTree(x, z, 0.8));
+    k.rows([k.XB], k.zs(-24, -40, 16), (x, z) => { S(4.6, 1.5, 3, x, 0, z, snow); S(3, 1, 2, x, 1.5, z, snow); });
     // the star over the gate (turning, glowing)
     const star = k.G(0, 14.5, 0), sp = "#ffe27a"; // (where the cross is on the other gates)
     k.BL(2.2, 2.2, 0.8, 0, 0.4, 0, sp, star); const d = k.BL(2.2, 2.2, 0.8, 0, 0.4, 0, sp, star); d.rotation.z = 0.785; k.BL(5.4, 0.8, 0.7, 0, 1.1, 0, sp, star); k.BL(0.8, 5.4, 0.7, 0, -1.2, 0, sp, star);
@@ -241,12 +242,11 @@ export const NEW_YARDS = {
     // puddles with rings spreading
     const sky = night ? "#3a4a7a" : "#8ec8f0", rings = [];
     const puddle = (x, z, w, d) => { S(w, 0.14, d, x, 0, z, night ? "#2a3a6a" : "#5aa0d8"); S(w * 0.6, 0.16, d * 0.5, x - w * 0.1, 0, z - d * 0.1, sky); };
-    k.many(k.two ? 3 : 6, 3, "out", (x, z) => { puddle(x, z, k.R(4, 6.4), k.R(2.6, 4)); const m = new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.8, depthWrite: false }); const g = k.G(x, 0.2, z); for (const [w, d, px, pz] of [[3, 0.2, 0, 1.5], [3, 0.2, 0, -1.5], [0.2, 3, 1.5, 0], [0.2, 3, -1.5, 0]]) { const o = new THREE.Mesh(k.box, m); o.scale.set(w, 0.05, d); o.position.set(px, 0, pz); g.add(o); } rings.push({ g, m, ph: k.rnd() }); });
+    k.rows([k.XB], [-30], (x, z) => { puddle(x, z, k.R(4, 6.4), k.R(2.6, 4)); const m = new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.8, depthWrite: false }); const g = k.G(x, 0.2, z); for (const [w, d, px, pz] of [[3, 0.2, 0, 1.5], [3, 0.2, 0, -1.5], [0.2, 3, 1.5, 0], [0.2, 3, -1.5, 0]]) { const o = new THREE.Mesh(k.box, m); o.scale.set(w, 0.05, d); o.position.set(px, 0, pz); g.add(o); } rings.push({ g, m, ph: k.rnd() }); });
     k.many(4, 3, "yard", (x, z) => puddle(x, z, k.R(3.4, 5), k.R(2.2, 3.4)));
     k.anims.push((t) => { for (const r of rings) { const u = (t * 0.4 + r.ph) % 1; r.g.scale.setScalar(0.3 + u * 0.8); r.m.opacity = (1 - u) * 0.8; } });
-    k.many(k.two ? 3 : 6, 3.4, "out", (x, z) => k.roundTree(x, z, { c1: "#3fa65a", c2: "#5ac078", h: 4, r: 3.1 }));
-    k.many(10, 2.2, "out", (x, z) => k.flowers(x, z, 8, 2.1, ["#ffffff", "#f6d44a", "#f4a6c0", "#b9a4f0", "#ff8a5a"]));
-    k.many(5, 1.2, "out", (x, z) => { S(0.7, 1, 0.7, x, 0, z, "#f4efe3"); S(2.2, 0.9, 2.2, x, 1, z, "#e04a4a"); S(0.5, 0.2, 0.5, x - 0.5, 1.9, z, "#ffffff"); S(0.5, 0.2, 0.5, x + 0.6, 1.9, z + 0.4, "#ffffff"); }); // red mushrooms
+    k.rows([k.XA], k.zs(-15, -45, 15), (x, z, i, sx) => k.roundTree(x, z, { c1: "#3fa65a", c2: "#5ac078", h: 4, r: 3.1, ry: 0.5 * sx }));
+    k.rows([k.XB], [-15, -45], (x, z) => k.strip(x, z, 9, ["#ffffff", "#f6d44a", "#f4a6c0", "#b9a4f0", "#ff8a5a"], { step: 2.2 }));
     k.many(3, 2.6, "yard", (x, z) => k.bench(x, z, 0, "#8a5a2e"));
     k.many(2, 1.6, "yard", (x, z) => k.lampPost(x, z, { hex: "#ffd27a" }));
     const frog = () => { const g = k.G(); k.B(1.4, 0.9, 1.6, 0, 0, 0, "#4cae4c", g); k.B(1.1, 0.7, 0.9, 0, 0.5, 0.9, "#5cc05c", g); for (const sx of [-1, 1]) k.B(0.4, 0.4, 0.4, sx * 0.4, 1.1, 1.0, "#ffffff", g); return { g }; };
@@ -277,10 +277,11 @@ export const NEW_YARDS = {
     k.ripples(-40, -7, mz - 2.2, mz + 2.2, 0.2, 14, k.dim("#cfe8f8"), { dir: "x", speed: 1.2, len: 3, op: night ? 0.35 : 0.6 }); k.ripples(7, 40, mz - 2.2, mz + 2.2, 0.2, 14, k.dim("#cfe8f8"), { dir: "x", speed: 1.2, len: 3, op: night ? 0.35 : 0.6 });
     const swan = k.G(); k.B(1.6, 1.2, 3, 0, 0, 0, "#ffffff", swan); k.B(0.6, 2.2, 0.6, 0, 0.8, 1.4, "#ffffff", swan); k.B(0.8, 0.7, 1, 0, 2.8, 1.7, "#ffffff", swan); k.B(0.5, 0.3, 0.7, 0, 2.9, 2.4, "#f08a24", swan);
     k.anims.push((t) => { const u = (t * 0.03) % 2, x = u < 1 ? -34 + u * 24 : -10 - (u - 1) * 24; swan.position.set(x, 0.2 + Math.sin(t * 2) * 0.08, mz - 0.4 + Math.sin(t * 0.7) * 0.9); swan.rotation.y = u < 1 ? Math.PI / 2 : -Math.PI / 2; });
-    k.many(k.two ? 3 : 5, 3.4, "out", (x, z) => k.roundTree(x, z, { c1: "#3f7a3f", c2: "#4f8f4f", h: 4.4, r: 3.3 }));
-    k.many(2, 3.4, "out", (x, z) => tent(k, x, z, "#c8262f", "#ffffff", { w: 7, len: 7 })); // tournament tents
-    k.many(3, 2, "out", (x, z) => { S(0.5, 7, 0.5, x, 0, z, "#6b4622"); k.flag(x, 7, z, 3, 2.2, k.pick(["#c8262f", "#2e5fa8", "#f0c246"]), { amp: 0.5 }); });
-    k.many(2, 2.4, "out", (x, z) => k.rock(x, z, 1.1, "#8a857c", "#a39f98"));
+    k.rows([k.XA], k.zs(-16, -46, 15), (x, z, i, sx) => k.roundTree(x, z, { c1: "#3f7a3f", c2: "#4f8f4f", h: 4.4, r: 3.3, ry: 0.5 * sx }));
+    k.rows([k.XB], k.zs(-16, -46, 15), (x, z, i) => { // pennant poles, and a tournament tent between them
+      if (i % 2) { tent(k, x, z, "#c8262f", "#ffffff", { w: 7, len: 7 }); return; }
+      S(0.5, 7, 0.5, x, 0, z, "#6b4622"); k.flag(x, 7, z, 3, 2.2, ["#c8262f", "#2e5fa8", "#f0c246"][i % 3], { amp: 0.5 });
+    });
     k.many(2, 2.4, "yard", (x, z) => { S(0.6, 6.4, 0.6, x, 0, z, "#6a4a2a"); S(3.4, 0.6, 0.6, x, 3.8, z, "#6a4a2a"); S(2.2, 3, 1.4, x, 0.6, z, "#b8a888"); S(1.8, 1.8, 1.8, x, 5.2, z, "#9aa3ad"); S(2.4, 1.6, 0.5, x + 0.2, 1.6, z + 0.9, "#2e5fa8"); k.wall(x, z, 3); });
     k.many(1, 3, "yard", (x, z) => { S(6, 0.5, 1, x, 0.8, z, "#6a4a2a"); for (let i = 0; i < 4; i++) { S(0.3, 7, 0.3, x - 2 + i * 1.3, 0.8, z, "#8a5a2e"); S(0.5, 1.2, 0.3, x - 2 + i * 1.3, 7.6, z, "#b8c0c8"); } S(0.7, 4, 0.7, x - 3.2, 0, z, "#6a4a2a"); S(0.7, 4, 0.7, x + 3.2, 0, z, "#6a4a2a"); });
     k.many(1, 2.4, "yard", (x, z) => { S(0.5, 3, 0.5, x, 0, z, "#6a4a2a"); S(3, 3, 0.5, x, 3, z, "#f4efe3"); S(2, 2, 0.6, x, 3.5, z, "#c8262f"); S(1, 1, 0.7, x, 4, z, "#f4efe3"); });
@@ -306,10 +307,9 @@ export const NEW_YARDS = {
     k.anims.push((t) => { for (const r of reeds) { r.p.rotation.z = Math.sin(t * 1.3 + r.ph) * 0.1; r.p.rotation.x = Math.sin(t * 1.1 + r.ph * 1.4) * 0.07; } });
     const lx = px - rx - 1; for (let i = 0; i < 4; i++) S(2.6, 0.5, 1.3, lx + 0.8 + i * 0.4, 0.5, pz + 7 - i * 1.4, "#9a7448", 0.3); S(3.2, 0.4, 5.6, lx - 0.3, 0.6, pz + 3, "#9a7448", 0.0); // a little jetty
     k.floaters(3, () => { const g = k.G(); k.B(0.3, 0.3, 1.8, 0, 0, 0, "#2a8aa0", g); return { g, wings: [k.wingOf(g, -1, 1.2, 0.5, "#cfe8f0", 0.2), k.wingOf(g, 1, 1.2, 0.5, "#cfe8f0", 0.2)] }; }, [px, 2.6, pz], [rx - 1, 1, rz - 2], { speed: 1.1, flapRate: 40, amp: 0.7 });
-    k.many(2, 3.6, "out", (x, z) => { S(1.5, 6, 1.5, x, 0, z, "#6b5a3a"); S(7.6, 2, 7.6, x, 5, z, "#7aae5a", 0.4); S(6, 1.6, 6, x, 7, z, "#8cc06a", -0.4); for (let i = 0; i < 8; i++) S(0.5, 4 - (i % 3), 0.5, x + Math.cos(i * 0.785) * 3.5, 2 + (i % 3), z + Math.sin(i * 0.785) * 3.5, "#9acc72"); k.wall(x, z, 2.4); }); // a weeping willow
-    k.many(k.two ? 3 : 5, 3.4, "out", (x, z) => k.roundTree(x, z, { c1: pal.bush, c2: pal.bushTop, h: 4, r: 3 }));
-    k.many(7, 2.2, "out", (x, z) => k.flowers(x, z, 8, 2.1, ["#ffffff", "#f6d44a", "#f4a6c0", "#b9a4f0"]));
-    k.many(4, 2, "out", (x, z) => k.rock(x, z, 0.9));
+    k.rows([k.XA], k.zs(-15, -45, 15), (x, z, i, sx) => k.roundTree(x, z, { c1: pal.bush, c2: pal.bushTop, h: 4, r: 3, ry: 0.5 * sx }), { mirror: false });
+    k.rows([-k.XA], k.zs(-15, -45, 15), (x, z) => k.roundTree(x, z, { c1: pal.bush, c2: pal.bushTop, h: 4, r: 3, ry: -0.5 }), { mirror: false });
+    k.rows([-k.XB - 1.5], k.zs(-15, -45, 15), (x, z) => { S(1.5, 6, 1.5, x, 0, z, "#6b5a3a"); S(7.6, 2, 7.6, x, 5, z, "#7aae5a", 0.4); S(6, 1.6, 6, x, 7, z, "#8cc06a", -0.4); for (let i = 0; i < 8; i++) S(0.5, 4 - (i % 3), 0.5, x + Math.cos(i * 0.785) * 3.5, 2 + (i % 3), z + Math.sin(i * 0.785) * 3.5, "#9acc72"); k.wall(x, z, 2.4); }, { mirror: false, r: 3 }); // weeping willows on the far side from the pond
     k.many(3, 2.6, "yard", (x, z) => { S(4.6, 0.8, 3, x, 0, z, "#8a7a60"); S(3.8, 0.2, 2.2, x, 0.6, z, "#4a9bd0"); S(1.2, 0.1, 1.2, x + 0.6, 0.7, z, "#3f9a4a"); }); // a bird bath or two
     k.many(2, 2.4, "yard", (x, z) => k.bench(x, z, 0, "#8a5a2e"));
     const dk = () => duck(k, { s: 0.8 });

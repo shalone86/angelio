@@ -516,6 +516,8 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   const folk = new Map();     // visitor id → {a, at (where they were last sent), mode}
   const brothers = new Map(); // outgoing brother id → {a, b}
   const OUT_EXIT = { garden: { x: -28, z: -38 }, bakery: { x: 14, z: -72 }, tower: { x: 28, z: -30 }, library: { x: -14, z: -72 } };
+  const SEA_LEFT = gateStyle === "seaside"; // the sea fills the whole left side there (his wish, Dec 18): nobody walks off that way
+  if (SEA_LEFT) Object.assign(OUT_EXIT, { garden: { x: 28, z: -50 }, library: { x: 0, z: -74 } });
   function attachVisitorProp(g, prop) {
     if (prop === "pizza") {
       block(3.2, 0.7, 1.4, 0, 6.7, 2.2, mat("#c8262f"), g); // delivery cap brim
@@ -601,7 +603,7 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   /** Gently push them off the path (left or right) and send them on their way. */
   async function sendOn(id, dir = 1) {
     const f = folk.get(id); if (!f) return; f.mode = "away";
-    const side = dir < 0 ? -1 : 1, curZ = f.a.g.position.z;
+    const side = dir < 0 && !SEA_LEFT ? -1 : 1, curZ = f.a.g.position.z;
     f.a.nudge = { t: 0, dur: 0.3, dir: side };
     await f.a.goTo(side * SEND_X, curZ - 3, 28); if (disposed) return;
     await f.a.goTo(side * 28, curZ - 36, 18); if (disposed) return;

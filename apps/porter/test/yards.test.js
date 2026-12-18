@@ -89,6 +89,17 @@ for (const g of GATES) for (const night of [false, true]) for (const two of [fal
   });
 }
 
+test("outside the gate the rows match on both sides (x and -x), except where one side is the feature", () => {
+  const ONE_SIDED = new Set(["pond", "seaside", "mountain", "roman", "byzantine"]); // pond, sea, stream: deliberately not the same both sides
+  for (const g of GATES.filter((x) => !ONE_SIDED.has(x.id))) for (const two of [false, true]) {
+    if (two && g.id === "easter") continue; // (its banner poles keep one wall in two-gate mode)
+    const group = new THREE.Group(), yard = buildYard({ THREE, group, style: g.id, pal: GATE_THEMES[g.id].day, night: false, two, mat, basicMat, box });
+    const out = yard.walls.filter((w) => w.z < -9 && w.z > -64 && Math.abs(w.x) > 8.8 && Math.abs(w.x) < 26 && w.w < 12 && w.d < 12);
+    const key = (w, s) => `${Math.round(s * w.x)},${Math.round(w.z)}`, set = new Set(out.map((w) => key(w, 1)));
+    for (const w of out) if (!/^(castle)$/.test(g.id) || Math.abs(w.x) > 9) assert.ok(set.has(key(w, -1)), `${g.id}${two ? " (two)" : ""}: wall at ${w.x},${w.z} has no twin at ${-w.x}`);
+  }
+});
+
 test("every yard and yard module is in the service worker, and gate.js uses the yard", () => {
   const sw = fs.readFileSync(new URL("../public/sw.js", import.meta.url), "utf8");
   for (const f of ["yard", "yard-kit", "yard-common", "yard-new"]) assert.ok(sw.includes(`"js/${f}.js"`), `sw.js is missing js/${f}.js`);

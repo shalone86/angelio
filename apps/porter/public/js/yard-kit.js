@@ -127,13 +127,36 @@ export function makeKit({ THREE, group, id, night, two, mat, basicMat, box }) {
     }
     return null;
   };
+  // ── neat rows outside (every style uses these: a row of trees along the path, a second row further out, a flower strip) ──
+  const XA = two ? 11.6 : 12.5, XB = 19;  // the first and second row, as far from the path's middle
+  const rowSpot = (x, z, r) => Math.abs(x) > 8.8 && (x < 0 ? -x < XR - r * 0.3 : x < XI - r * 0.3) && z < -6 && z > -64
+    && LANES.exits.every((e) => Math.hypot(e.x - x, e.z - z) > 6) && !nearPlaced(x, z, r * 0.6);
+  /** z = from, from-step, … down to `to` (the places along a row). */
+  const zs = (from, to, step) => { const o = []; for (let z = from; z >= to - 1e-6; z -= step) o.push(z); return o; };
+  /** Things at fixed x and z, the same on both sides (x and -x) unless `mirror: false` (then `xs` are signed). If a place is blocked
+   * on either side it is left out on both. fn(x, z, index, side) where side is -1 (left) or 1; the index is the same for both. */
+  const rows = (xs, zl, fn, { mirror = true, r = 1.4 } = {}) => {
+    let n = 0;
+    for (const z of zl) for (const ax of xs) {
+      const pts = mirror ? [[-ax, z], [ax, z]] : [[ax, z]];
+      if (pts.every(([x, zz]) => rowSpot(x, zz, r))) for (const [x, zz] of pts) { place(x, zz, r); fn(x, zz, n, x < 0 ? -1 : 1); }
+      n++;
+    }
+  };
+  /** A straight raised strip of flowers along the path (len long, centred on z). */
+  const strip = (x, zc, len, cols, { w = 2.6, edge = "#8a7a60", soil = "#5a4030", step = 2, h = 1.2, stem = "#3f8a3a" } = {}) => {
+    S(w, 0.7, len, x, 0, zc, edge); S(w - 0.7, 0.5, len - 0.7, x, 0.35, zc, soil);
+    let i = 0;
+    for (let z = zc + len / 2 - 1.2; z > zc - len / 2 + 0.6; z -= step, i++) for (const dx of [-0.55, 0.55]) { const c = cols[(i + (dx > 0 ? 1 : 0)) % cols.length]; S(0.2, h, 0.2, x + dx, 0.85, z, stem); S(0.7, 0.7, 0.7, x + dx, 0.85 + h, z, c); }
+    for (let z = zc - len / 2; z <= zc + len / 2; z += 4) place(x, z, 1.4);
+  };
   const many = (n, r, where, fn, side = 0) => { for (let i = 0; i < n; i++) { const p = spot(r, where, side); if (p) fn(p.x, p.z, i); } };
   /** Reserve ground (so nothing else is put on it). */
   const reserve = (x, z, r) => place(x, z, r);
 
   // ── trees and plants (all static) ──
-  const roundTree = (x, z, { h = 4.5, r = 3.2, trunk = "#6b4a2a", c1 = "#4a8a48", c2 = "#5a9a58", c3 = null, solid = true } = {}) => {
-    const ry = rnd() * 1.5;
+  const roundTree = (x, z, { h = 4.5, r = 3.2, trunk = "#6b4a2a", c1 = "#4a8a48", c2 = "#5a9a58", c3 = null, solid = true, ry: ry0 = null } = {}) => {
+    const ry = ry0 ?? rnd() * 1.5;
     S(1.3, h, 1.3, x, 0, z, trunk); S(2 * r, r * 1.1, 2 * r, x, h - 0.4, z, c1, ry); S(2 * r - 1.8, r * 0.9, 2 * r - 1.8, x, h + r * 1.1 - 0.9, z, c2, -ry);
     if (c3) S(r, r * 0.6, r, x, h + r * 2 - 1.6, z, c3, ry);
     if (solid) wall(x, z, 2.6);
@@ -291,6 +314,6 @@ export function makeKit({ THREE, group, id, night, two, mat, basicMat, box }) {
   const update = (t, dt, door = 0) => { for (let i = 0; i < anims.length; i++) anims[i](t, dt, door); };
   const finish = () => { sBatch.build(new THREE.MeshLambertMaterial({ vertexColors: true }), group); lBatch.build(new THREE.MeshBasicMaterial({ vertexColors: true }), group); for (const [b, m] of extra) b.build(m, group); };
 
-  return { THREE, group, rnd, R, pick, dim, night, two, XR, YL, anims, walls, S, L, merged, B, BL, G, halo, glow, nightGlow, wall, spot, many, reserve, place, outsideOk, yardOk, roundTree, pineTree, tallTree, bush, flowers, bed, lowWall, rock, fence, lampPost, bench, crate,
+  return { THREE, group, rnd, R, pick, dim, night, two, XR, XA, XB, YL, anims, walls, rows, zs, strip, S, L, merged, B, BL, G, halo, glow, nightGlow, wall, spot, many, reserve, place, outsideOk, yardOk, roundTree, pineTree, tallTree, bush, flowers, bed, lowWall, rock, fence, lampPost, bench, crate,
     birdMesh, flap, perchers, hoppers, floaters, bee, butterfly, fly, falling, sway, flag, ripples, waterMesh, wingOf, update, finish, mat, basicMat, box, boxes: () => sBatch.boxes() + lBatch.boxes() };
 }
