@@ -20,6 +20,19 @@ An Angelio game (`angelio.org/garden/`), **a playable demo** for now: protect th
 - Start as **Brother Gardener** or **Sister Gardener** (reusing shared `monk` / `nun` voxel models; stationary walkers hold frame `0` cleanly until `-idle` models are uploaded in Studio).
 - Unlock 4 specialist gardeners (2 monks, 2 nuns): **Brother Bug-Shooer** (auto-shoos bugs), **Sister Double Harvest** (1 tap picks 2 items), **Brother Patient** (food bank orders stay fresh longer), and **Sister Green Thumb** (crops ripen & regrow faster). Pick on Home or right on the Finish screen.
 
+## Garden styles (19 to earn, Dec 2026)
+
+![Six of the styles](../../docs/img/garden-styles.png)
+
+- A style is its colors (`styles.js`), its outfit (`outfits.js`) and its scenery and scene life (`decor.js`).
+- **Outfits are voxels on his monk and nun**, placed from the eyes, in every frame: a hat moves with the head. His face stays.
+  A gardener with his own hat (Bug-Shooer) keeps it.
+- **Scene life:** bees leave the hives, birds fly out, a windmill turns... and each style cheers when a basket reaches the cart.
+  None of it can be tapped, and it stays off the crops.
+- **The menu** shows one row (the style worn, and the next one to earn); a tap opens the grid (`kit/unlocks.js`, `compact`).
+- Doesn't do: the helpers who carry baskets don't wear the outfit; the blocky stand-in (no models loaded) wears none.
+- Not live until he has reviewed them: `docs/wip/garden-styles.md`.
+
 **Play together** (Dec 2026): the "👥 Play together" chip on Home → setup → one round for two on one device. **Two gardens with the
 Food Bank cart between them**: Blue's on the left, Red's on the right (upright screens: Blue on top, Red below; the camera turns).
 Each garden has half the plants and its own critters; the orders are shared. A finger belongs to the side of the cart it touched

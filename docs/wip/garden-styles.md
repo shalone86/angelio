@@ -1,8 +1,12 @@
 # Garden Givers: styles, outfits and scene life (Dec 18, 2026)
 
-**Status:** in progress on branch `claude/intelligent-mendel-zw4z4h`. Nothing is live. He has not chosen yet.
-**Next step:** he fills in the review page (keep / new / notes per style); apply his answers; put every prop and
-hat he keeps on his Drawings checklist with a .vox (his rule, Dec 17); then ask before merging to main.
+**Status:** built on branch `claude/intelligent-mendel-zw4z4h`, `npm test` green. Nothing is live. He has not chosen yet.
+**Review page (his, private):** https://claude.ai/artifact/GdHJz8BgMG8nJUHGS2LeqR ("Garden Givers style review"): each style
+live, Before/After, his choice and notes, "Copy my answers". Source: `docs/wip/garden-review/` (`node build.mjs <out> <before-commit>`,
+then publish the folder; "before" was commit 33c762a).
+**Next step:** he pastes his answers; apply them (a style he keeps old: bring back its old code from 33c762a `plot.js`);
+put every prop and hat he keeps on his Drawings checklist with a .vox (his rule, Dec 17: not done yet); then ask before
+merging to main (it deploys every app: the kit changed, so every app's sw.js VERSION is bumped).
 
 ## What he asked (Dec 18)
 
@@ -29,3 +33,14 @@ hat he keeps on his Drawings checklist with a .vox (his rule, Dec 17); then ask 
 - `apps/garden/public/js/decor.js`: each style's scenery where it shows (wall top, behind the wall, by the cart, the
   yard), its living things, and a little cheer when a basket reaches the Food Bank.
 - 10 new styles (20 to earn). The menu shows one row that opens a grid (`kit/unlocks.js`, `compact`).
+
+## Not built (asked on the review page)
+
+- Gardener ideas: Bug-Shooer's net, Patient's hourglass or beard, Green Thumb's sprout on top of any hat, sparkles.
+- Helpers wearing the style's hat; life reacting to shooing; Night Vigil lights; seasonal styles opening by themselves.
+- "Play together" setup still lists every style as a chip (20 now): it wants the grid too.
+
+## How to look at it
+
+`apps/garden/public` served as files works on its own (models come from angelio.org). The style section of the menu:
+`#/menu`. New unlock counts: `rounds`, `together`, `tough` (squirrels and raccoons) in `app.js`.
