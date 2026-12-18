@@ -51,13 +51,13 @@ test("Usher outfit tracker unlocks milestone outfits live and stage-star outfits
 
     assert.equal(equippedItem(S, OUTFITS, "outfit", { starsById }).id, "classic");
 
-    tracker.bump("people", 19);
+    tracker.bump("people", 79);
     assert.equal(isItemOpen(outfitById("navy"), { state: tracker.state(), starsById }), false);
     assert.deepEqual(tracker.bump("people", 1).map((o) => o.id), ["navy"]);
 
-    assert.equal(tracker.bump("together", 10)[0].id, "crimson");
-    assert.equal(tracker.bump("scoots", 12)[0].id, "emerald");
-    assert.equal(tracker.bump("quick", 8)[0].id, "swift");
+    assert.equal(tracker.bump("together", 40)[0].id, "crimson");
+    assert.equal(tracker.bump("scoots", 48)[0].id, "emerald");
+    assert.equal(tracker.bump("quick", 32)[0].id, "swift");
 
     equipItem(S, "outfit", "pascha");
     assert.equal(equippedItem(S, OUTFITS, "outfit", { starsById }).id, "classic", "locked outfit falls back to classic");

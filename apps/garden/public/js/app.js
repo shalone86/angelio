@@ -96,7 +96,7 @@ function viewHome(menu = false) {
         ${GARDENERS.map((gd) => {
           const open = gardenerOpen(gd, starsById), picked = cur.id === gd.id;
           const short = GARDENER_SHORT[gd.id] ?? gd.name;
-          const req = gd.opens ? `Get 2★ in ${stageById(gd.opens.stage).name} to meet ${gd.nun ? "her" : "him"}.` : "";
+          const req = gd.opens ? `Get 3★ in ${stageById(gd.opens.stage).name} to meet ${gd.nun ? "her" : "him"}.` : "";
           return open
             ? `<button type="button" class="char-pill${picked ? " picked" : ""}" data-gd="${gd.id}" aria-pressed="${picked}"><span>${gd.icon}</span><span>${esc(short)}</span></button>`
             : `<button type="button" class="char-pill locked" data-locked="1" data-locked-name="${esc(gd.name)}" data-locked-req="${esc(req)}" title="${esc(req)}"><span>🔒</span><span>${esc(short)}</span></button>`;
@@ -118,7 +118,7 @@ function viewHome(menu = false) {
     openTogetherSetup({ choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.after ? stageById(st.after) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id, vertical: innerHeight > innerWidth,
       characters: [
         { label: "gardener", perPlayer: true, chosen: pairGardeners ?? { blue: mine.id, red: other.id },
-          choices: GARDENERS.map((gd) => ({ id: gd.id, label: `${gd.icon} ${gd.name}`, ...(gardenerOpen(gd, starsById) ? {} : { locked: `Get 2 stars in ${stageById(gd.opens.stage).name} to meet ${gd.name}.` }) })) },
+          choices: GARDENERS.map((gd) => ({ id: gd.id, label: `${gd.icon} ${gd.name}`, ...(gardenerOpen(gd, starsById) ? {} : { locked: `Get 3 stars in ${stageById(gd.opens.stage).name} to meet ${gd.name}.` }) })) },
         { label: "Garden Style", chosen: pendingStyle ?? myStyle().id,
           choices: STYLES.map((st) => ({ id: st.id, label: `${st.icon} ${st.short}`, ...(isItemOpen(st, { state: stUnlock, starsById }) ? {} : { locked: `${st.goal?.text ?? "Play more to unlock"}` }) })) },
       ],

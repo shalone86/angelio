@@ -167,7 +167,7 @@ function viewHome(menu = false, silent = false) {
         ${CHEFS.map((ch) => {
           const open = chefOpen(ch, starsById);
           const picked = cur.id === ch.id;
-          const req = ch.opens ? `Get 2★ in ${stageById(ch.opens.stage).name} to unlock ${ch.name}.` : "";
+          const req = ch.opens ? `Get 3★ in ${stageById(ch.opens.stage).name} to unlock ${ch.name}.` : "";
           return open
             ? `<button type="button" class="char-pill${picked ? " picked" : ""}" data-chef="${ch.id}" aria-pressed="${picked}"><span>${ch.icon}</span><span>${esc(ch.short)}</span></button>`
             : `<button type="button" class="char-pill locked" data-locked="1" data-locked-name="${esc(ch.name)}" data-locked-req="${esc(req)}" title="${esc(req)}"><span>🔒</span><span>${esc(ch.short)}</span></button>`;
@@ -226,7 +226,7 @@ function viewHome(menu = false, silent = false) {
       characters: [
         {
           label: "Chef", perPlayer: true, chosen: { blue: cur.id, red: second.id },
-          choices: CHEFS.map((c) => ({ id: c.id, label: `${c.icon} ${c.short}`, ...(chefOpen(c, starsById) ? {} : { locked: `Get 2 stars in ${stageById(c.opens.stage).name} to unlock ${c.name}.` }) })),
+          choices: CHEFS.map((c) => ({ id: c.id, label: `${c.icon} ${c.short}`, ...(chefOpen(c, starsById) ? {} : { locked: `Get 3 stars in ${stageById(c.opens.stage).name} to unlock ${c.name}.` }) })),
         },
         {
           label: "Kitchen Style", chosen: pendingStyle ?? myStyle().id,

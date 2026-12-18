@@ -50,12 +50,12 @@ test("createRunTracker unlocks milestone tables cleanly once threshold is crosse
     const tracker = createRunTracker({ S, items: TABLES, starsById, toast: false });
     assert.equal(equippedItem(S, TABLES, "table", { starsById }).id, "parchment");
 
-    // 11 matches should not unlock Oak Refectory (needs 12)
-    tracker.bump("matches", 11);
+    // 49 matches should not unlock Oak Refectory (needs 50)
+    tracker.bump("matches", 49);
     assert.equal(tracker.peekFresh().length, 0);
     assert.equal(isItemOpen(tableById("oak"), { state: tracker.state(), starsById }), false);
 
-    // 12th match unlocks Oak Refectory once
+    // 50th match unlocks Oak Refectory once
     const justUnlocked = tracker.bump("matches", 1);
     assert.deepEqual(justUnlocked.map((x) => x.id), ["oak"]);
     assert.deepEqual(tracker.takeFresh().map((x) => x.id), ["oak"]);
@@ -95,14 +95,14 @@ test("checkNow unlocks stage-star tables when stage stars increase after round",
 });
 
 test("itemProgress reports clamped counts, star goals, and Unlocked when earned", () => {
-  const state = { stats: { matches: 6, boardsCleared: 6 }, earned: {} };
+  const state = { stats: { matches: 25, boardsCleared: 24 }, earned: {} };
   const starsById = (id) => (id === "eastern" ? 2 : 0);
 
   const oakProg = itemProgress(tableById("oak"), { state, starsById });
-  assert.deepEqual(oakProg, { cur: 6, max: 12, pct: 50, label: "6 / 12", done: false });
+  assert.deepEqual(oakProg, { cur: 25, max: 50, pct: 50, label: "25 / 50", done: false });
 
   const feltProg = itemProgress(tableById("felt"), { state, starsById });
-  assert.deepEqual(feltProg, { cur: 6, max: 6, pct: 100, label: "Unlocked", done: true });
+  assert.deepEqual(feltProg, { cur: 24, max: 24, pct: 100, label: "Unlocked", done: true });
 
   const byzProg = itemProgress(tableById("byzantine"), { state, starsById });
   assert.deepEqual(byzProg, { cur: 2, max: 3, pct: 67, label: "2 / 3 ★", done: false });

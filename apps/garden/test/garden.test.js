@@ -51,7 +51,8 @@ test("four 45s stages + Endless Harvest, 1★ for playing, 250/425 timed & 500/1
   assert.equal(isOpen(1, zero), false);
   assert.equal(gardenerOpen(gardenerById("brother"), () => 0), true);
   assert.equal(gardenerOpen(gardenerById("sister"), () => 0), true);
-  assert.equal(gardenerOpen(gardenerById("bugs"), (id) => (id === "garden" ? 2 : 0)), true);
+  assert.equal(gardenerOpen(gardenerById("bugs"), (id) => (id === "garden" ? 2 : 0)), false);
+  assert.equal(gardenerOpen(gardenerById("bugs"), (id) => (id === "garden" ? 3 : 0)), true);
 });
 
 test("pests spawn, shooing scores and builds combos, and hungry pests nibble crops", () => {

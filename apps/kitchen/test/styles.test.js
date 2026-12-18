@@ -56,13 +56,13 @@ test("Convent Kitchen tracker unlocks milestone styles live and stage 3-star sty
 
     assert.equal(equippedItem(S, STYLES, "kitchenStyle", { starsById }).id, "classic");
 
-    tracker.bump("dishes", 7);
+    tracker.bump("dishes", 31);
     assert.equal(isItemOpen(styleById("herb"), { state: tracker.state(), starsById }), false);
     assert.deepEqual(tracker.bump("dishes", 1).map((x) => x.id), ["herb"]);
 
-    assert.equal(tracker.bump("chops", 15)[0].id, "chop");
-    assert.equal(tracker.bump("sideDrinks", 3)[0].id, "kettle");
-    assert.equal(tracker.maxStat("bestStreak", 4)[0].id, "streak");
+    assert.equal(tracker.bump("chops", 60)[0].id, "chop");
+    assert.equal(tracker.bump("sideDrinks", 12)[0].id, "kettle");
+    assert.equal(tracker.maxStat("bestStreak", 7)[0].id, "streak");
 
     equipItem(S, "kitchenStyle", "jubilee");
     assert.equal(equippedItem(S, STYLES, "kitchenStyle", { starsById }).id, "classic", "locked style falls back to classic");

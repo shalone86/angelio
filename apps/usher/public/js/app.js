@@ -111,7 +111,7 @@ function viewHome(menu = false) {
       <div class="char-pills">
         ${USHERS.map((u) => {
           const open = usherOpen(u, (id) => starsOf(stageById(id))), picked = cur.id === u.id;
-          const req = u.opensAfter ? `Get 2★ in ${stageById(u.opensAfter).name} to meet ${u.name}.` : "";
+          const req = u.opensAfter ? `Get 3★ in ${stageById(u.opensAfter).name} to meet ${u.name}.` : "";
           return open
             ? `<button type="button" class="char-pill${picked ? " picked" : ""}" data-usher="${u.id}" aria-pressed="${picked}"><span>${u.icon}</span><span>${esc(shortName(u))}</span></button>`
             : `<button type="button" class="char-pill locked" data-locked="1" data-locked-name="${esc(u.name)}" data-locked-req="${esc(req)}" title="${esc(req)}"><span>🔒</span><span>${esc(shortName(u))}</span></button>`;
@@ -134,7 +134,7 @@ function viewHome(menu = false) {
       choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.opensAfter ? stageById(st.opensAfter) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id,
       characters: [
         { label: "usher", perPlayer: true, chosen: pair0,
-          choices: USHERS.map((u) => ({ id: u.id, label: `${u.icon} ${u.short ?? u.name.replace(/ Usher$/, "")}`, ...(usherOpen(u, starsId) ? {} : { locked: `Get 2 stars in ${stageById(u.opensAfter).name} to meet ${u.name}.` }) })) },
+          choices: USHERS.map((u) => ({ id: u.id, label: `${u.icon} ${u.short ?? u.name.replace(/ Usher$/, "")}`, ...(usherOpen(u, starsId) ? {} : { locked: `Get 3 stars in ${stageById(u.opensAfter).name} to meet ${u.name}.` }) })) },
         { label: "Usher Outfit", chosen: pendingOutfit ?? myOutfit().id,
           choices: OUTFITS.map((o) => ({ id: o.id, label: `${o.icon} ${o.short}`, ...(isItemOpen(o, { state: stUnlock, starsById }) ? {} : { locked: `${o.goal?.text ?? "Play more to unlock"}` }) })) },
       ],

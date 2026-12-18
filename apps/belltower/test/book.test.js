@@ -20,7 +20,7 @@ test("every page the game learns is in the book, and every page can be learned",
   for (const p of PAGES) assert.ok(used.has(p.id), `nothing in the game teaches "${p.id}"`);
 });
 
-test("ringers: two start open, every saint opens on a floor that exists", () => {
+test("ringers: two start open, every saint opens with 3 stars on a floor that exists", () => {
   const ids = RINGERS.map((r) => r.id);
   assert.equal(new Set(ids).size, ids.length);
   assert.deepEqual(RINGERS.filter((r) => !r.opens).map((r) => r.id), ["brother", "sister"]);
@@ -30,7 +30,8 @@ test("ringers: two start open, every saint opens on a floor that exists", () => 
       assert.equal(floorById(r.opens.floor).id, r.opens.floor, `${r.id} opens on ${r.opens.floor}`);
       assert.ok(!floorById(r.opens.floor).endless);
       assert.ok(!ringerOpen(r, () => 1));
-      assert.ok(ringerOpen(r, (f) => (f === r.opens.floor ? 2 : 0)));
+      assert.ok(!ringerOpen(r, (f) => (f === r.opens.floor ? 2 : 0)));
+      assert.ok(ringerOpen(r, (f) => (f === r.opens.floor ? 3 : 0)));
     }
   }
   assert.equal(ringerById("nobody"), RINGERS[0]);

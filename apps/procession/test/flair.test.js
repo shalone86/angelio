@@ -59,13 +59,13 @@ test("Procession tracker unlocks milestone flair live and route 3-star flair on 
 
     assert.equal(equippedItem(S, FLAIR, "flair", { starsById }).id, "classic");
 
-    tracker.bump("fixes", 14);
+    tracker.bump("fixes", 59);
     assert.equal(isItemOpen(flairById("marian"), { state: tracker.state(), starsById }), false);
     assert.deepEqual(tracker.bump("fixes", 1).map((x) => x.id), ["marian"]);
 
-    assert.equal(tracker.bump("dodges", 8)[0].id, "swift");
-    assert.equal(tracker.bump("flocks", 2)[0].id, "flocks");
-    assert.equal(tracker.maxStat("bestStreak", 10)[0].id, "streak");
+    assert.equal(tracker.bump("dodges", 32)[0].id, "swift");
+    assert.equal(tracker.bump("flocks", 6)[0].id, "flocks");
+    assert.equal(tracker.maxStat("bestStreak", 15)[0].id, "streak");
 
     equipItem(S, "flair", "byzantine");
     assert.equal(equippedItem(S, FLAIR, "flair", { starsById }).id, "classic", "locked flair falls back to classic");

@@ -39,4 +39,4 @@ export const CREW = [
 ];
 
 export const crewById = (id) => CREW.find((c) => c.id === id) ?? CREW[0];
-export const crewOpen = (c, starsById) => !c.opens || (starsById(c.opens.stage) ?? 0) >= 2;
+export const crewOpen = (c, starsById) => !c.opens || (starsById(c.opens.stage) ?? 0) >= 3;

@@ -154,7 +154,7 @@ function viewHome(menu = false) {
       <div class="char-pills">
         ${RINGERS.map((r) => {
           const open = ringerOpen(r, starsById), picked = cur.id === r.id;
-          const req = r.opens ? `Get 2 stars on ${floorById(r.opens.floor).name} to ring with ${r.sex === "f" ? "her" : "him"}.` : "";
+          const req = r.opens ? `Get 3 stars on ${floorById(r.opens.floor).name} to ring with ${r.sex === "f" ? "her" : "him"}.` : "";
           return open
             ? `<button type="button" class="char-pill${picked ? " picked" : ""}" data-ringer="${r.id}" aria-pressed="${picked}"><span>${r.icon}</span><span>${esc(r.short)}</span></button>`
             : `<button type="button" class="char-pill locked" data-locked="1" data-locked-name="${esc(r.name)}" data-locked-req="${esc(req)}" title="${esc(req)}"><span>🔒</span><span>${esc(r.short)}</span></button>`;

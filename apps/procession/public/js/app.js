@@ -94,7 +94,7 @@ function viewHome(menu = false) {
       <div class="char-pills">
         ${CREW.map((c) => {
           const open = crewOpen(c, starsById), picked = cur.id === c.id;
-          const req = c.opens ? `Get 2★ in ${stageById(c.opens.stage).name} to unlock ${c.name}.` : "";
+          const req = c.opens ? `Get 3★ in ${stageById(c.opens.stage).name} to unlock ${c.name}.` : "";
           return open
             ? `<button type="button" class="char-pill${picked ? " picked" : ""}" data-crew="${c.id}" aria-pressed="${picked}"><span>${c.icon}</span><span>${esc(c.short)}</span></button>`
             : `<button type="button" class="char-pill locked" data-locked="1" data-locked-name="${esc(c.name)}" data-locked-req="${esc(req)}" title="${esc(req)}"><span>🔒</span><span>${esc(c.short)}</span></button>`;
@@ -118,7 +118,7 @@ function viewHome(menu = false) {
     openTogetherSetup({ choices, chosen,
       characters: [
         { label: "advance crew", perPlayer: true, chosen: pairCrews ?? { blue: myCrew().id, red: (CREW.find((c) => c.id !== myCrew().id && crewOpen(c, starsById)) ?? myCrew()).id },
-          choices: CREW.map((c) => ({ id: c.id, label: `${c.icon} ${c.short}`, ...(crewOpen(c, starsById) ? {} : { locked: `Get 2 stars in ${stageById(c.opens.stage).name} to meet ${c.name}.` }) })) },
+          choices: CREW.map((c) => ({ id: c.id, label: `${c.icon} ${c.short}`, ...(crewOpen(c, starsById) ? {} : { locked: `Get 3 stars in ${stageById(c.opens.stage).name} to meet ${c.name}.` }) })) },
         { label: "Banner & Outfit", chosen: pendingFlair ?? myFlair().id,
           choices: FLAIR.map((fl) => ({ id: fl.id, label: `${fl.icon} ${fl.short}`, ...(isItemOpen(fl, { state: flUnlock, starsById }) ? {} : { locked: fl.goal?.text ?? "Play more to unlock" }) })) },
       ],

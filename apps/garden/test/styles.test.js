@@ -49,13 +49,13 @@ test("Garden Givers tracker unlocks milestone styles live and stage-star styles 
 
     assert.equal(equippedItem(S, STYLES, "gardenStyle", { starsById }).id, "classic");
 
-    tracker.bump("shooed", 19);
+    tracker.bump("shooed", 79);
     assert.equal(isItemOpen(styleById("sunflower"), { state: tracker.state(), starsById }), false);
     assert.deepEqual(tracker.bump("shooed", 1).map((x) => x.id), ["sunflower"]);
 
-    assert.equal(tracker.bump("picked", 25)[0].id, "cottage");
-    assert.equal(tracker.bump("delivered", 10)[0].id, "bees");
-    assert.equal(tracker.bump("quick", 12)[0].id, "swift");
+    assert.equal(tracker.bump("picked", 100)[0].id, "cottage");
+    assert.equal(tracker.bump("delivered", 40)[0].id, "bees");
+    assert.equal(tracker.bump("quick", 48)[0].id, "swift");
 
     equipItem(S, "gardenStyle", "feast");
     assert.equal(equippedItem(S, STYLES, "gardenStyle", { starsById }).id, "classic", "locked style falls back to classic");

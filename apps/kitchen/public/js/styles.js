@@ -49,7 +49,7 @@ export const STYLES = [
     short: "Herb",
     icon: "🌿",
     swatch: "linear-gradient(145deg, #3e704c 0%, #7fb285 52%, #f4efe2 100%)",
-    goal: { title: "Kitchen Helper", text: "Serve 8 dishes total", stat: "dishes", target: 8 },
+    goal: { title: "Kitchen Helper", text: "Serve 32 dishes total", stat: "dishes", target: 32 },
     blurb: "Sage and linen striped awning hung with dried kitchen herb sprigs over a warm oak counter.",
     say: "Herb and Sage! Fresh herb sprigs and a warm oak kitchen counter.",
     scene: {
@@ -89,7 +89,7 @@ export const STYLES = [
     short: "Butcher",
     icon: "🔪",
     swatch: "linear-gradient(145deg, #b82e38 0%, #ffffff 48%, #d4a373 100%)",
-    goal: { title: "Quick Knife", text: "Chop 15 times on the board", stat: "chops", target: 15 },
+    goal: { title: "Quick Knife", text: "Chop 60 times on the board", stat: "chops", target: 60 },
     blurb: "Crimson and white gingham canopy over a butcher-block maple counter with brass trim rail.",
     say: "Country Butcher! Crisp crimson awning and warm maple counter.",
     scene: {
@@ -129,7 +129,7 @@ export const STYLES = [
     short: "Copper",
     icon: "☕",
     swatch: "linear-gradient(145deg, #b8622a 0%, #e09658 52%, #fff3e2 100%)",
-    goal: { title: "Warm Kettle", text: "Serve 3 bonus side drinks", stat: "sideDrinks", target: 3 },
+    goal: { title: "Warm Kettle", text: "Serve 12 bonus side drinks", stat: "sideDrinks", target: 12 },
     blurb: "Burnished copper canopy and hearth trim with espresso timber posts and warm honey-stone counter.",
     say: "Copper Hearth! Gleaming copper pots and warm espresso timber.",
     scene: {
@@ -169,7 +169,7 @@ export const STYLES = [
     short: "Abbey Gold",
     icon: "⭐",
     swatch: "linear-gradient(145deg, #c98f1e 0%, #fae078 52%, #fffaf0 100%)",
-    goal: { title: "Steady Chef", text: "Serve 4 dishes in a row", stat: "bestStreak", target: 4 },
+    goal: { title: "Steady Chef", text: "Serve 7 dishes in a row", stat: "bestStreak", target: 7 },
     blurb: "Warm ivory and beaten-gold scalloped canopy lit by cozy hanging lanterns over cream marble.",
     say: "Abbey Gold! Warm hanging lanterns and golden abbey trim.",
     scene: {

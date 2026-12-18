@@ -48,7 +48,7 @@ export const FLAIR = [
     short: "Marian",
     icon: "💙",
     swatch: "linear-gradient(145deg, #1d5bb8 0%, #8bc6ff 55%, #f5f8ff 100%)",
-    goal: { title: "Way Clearer", text: "Clear 15 road hazards", stat: "fixes", target: 15 },
+    goal: { title: "Way Clearer", text: "Clear 60 road hazards", stat: "fixes", target: 60 },
     blurb: "Royal Marian blue and silver-white twin banners crowned with stars, plus a sky-blue runner mantle.",
     say: "Marian Banner! Royal blue and white standards with star finials.",
     scene: {
@@ -88,7 +88,7 @@ export const FLAIR = [
     short: "Swift",
     icon: "💨",
     swatch: "linear-gradient(145deg, #138a8a 0%, #4ed6c8 56%, #ffd24c 100%)",
-    goal: { title: "Nimble Guide", text: "Steer past 8 hazards cleanly", stat: "dodges", target: 8 },
+    goal: { title: "Nimble Guide", text: "Steer past 32 hazards cleanly", stat: "dodges", target: 32 },
     blurb: "Tapered teal and sunlit-gold wind pennants with double fluttering ribbons and a teal runner cape.",
     say: "Swift Runner! Wind-swept teal pennants and golden ribbons.",
     scene: {
@@ -128,7 +128,7 @@ export const FLAIR = [
     short: "Shepherd",
     icon: "🌿",
     swatch: "linear-gradient(145deg, #4b7d3d 0%, #96bd68 55%, #f2e8cf 100%)",
-    goal: { title: "Gentle Shepherd", text: "Clear 2 full goose flocks", stat: "flocks", target: 2 },
+    goal: { title: "Gentle Shepherd", text: "Clear 6 full goose flocks", stat: "flocks", target: 6 },
     blurb: "Franciscan olive and warm cream woven banners with leaf trim, plus a braided cord sash.",
     say: "Shepherd's Peace! Olive and linen banners for guiding the whole flock.",
     scene: {
@@ -168,7 +168,7 @@ export const FLAIR = [
     short: "Golden",
     icon: "⭐",
     swatch: "linear-gradient(145deg, #d99b1e 0%, #ffe270 55%, #fff9e6 100%)",
-    goal: { title: "Steady Hands", text: "Reach a 10-fix streak in one run", stat: "bestStreak", target: 10 },
+    goal: { title: "Steady Hands", text: "Reach a 15-fix streak in one run", stat: "bestStreak", target: 15 },
     blurb: "Radiant gold and ivory sunburst standards with glowing gilded lanterns and a golden mantle.",
     say: "Golden Standard! Sunlit gold banners and warm glowing lanterns.",
     scene: {

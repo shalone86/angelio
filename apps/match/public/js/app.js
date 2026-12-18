@@ -138,7 +138,7 @@ function viewHome(menu = false) {
         ${HELPERS.map((h) => {
           const open = helperOpen(h, starsById), picked = cur.id === h.id;
           const short = HELPER_SHORT[h.id] ?? h.name;
-          const req = h.opens ? `Get 2★ in ${stageById(h.opens.stage).name} to meet ${h.sex === "f" ? "her" : "him"}.` : "";
+          const req = h.opens ? `Get 3★ in ${stageById(h.opens.stage).name} to meet ${h.sex === "f" ? "her" : "him"}.` : "";
           return open
             ? `<button type="button" class="char-pill${picked ? " picked" : ""}" data-helper="${h.id}" aria-pressed="${picked}"><span>${h.icon}</span><span>${esc(short)}</span></button>`
             : `<button type="button" class="char-pill locked" data-locked="1" data-locked-name="${esc(h.name)}" data-locked-req="${esc(req)}" title="${esc(req)}"><span>🔒</span><span>${esc(short)}</span></button>`;
@@ -171,7 +171,7 @@ function viewHome(menu = false) {
       intro: "Blue and Red race on two boards!", split: false, ask: "Ready?",
       characters: [
         { label: "Patron Helper", chosen: pendingHelper ?? myHelper().id,
-          choices: HELPERS.map((h) => ({ id: h.id, label: `${h.icon} ${HELPER_SHORT[h.id] ?? h.name}`, ...(helperOpen(h, starsById) ? {} : { locked: `Get 2 stars in ${stageById(h.opens.stage).name} to meet ${h.name}.` }) })) },
+          choices: HELPERS.map((h) => ({ id: h.id, label: `${h.icon} ${HELPER_SHORT[h.id] ?? h.name}`, ...(helperOpen(h, starsById) ? {} : { locked: `Get 3 stars in ${stageById(h.opens.stage).name} to meet ${h.name}.` }) })) },
         { label: "Card style", chosen: pendingDesign ?? myDesign().id, choices: CARD_DESIGNS.map((d) => ({ id: d.id, label: `${d.icon} ${d.short}` })) },
         { label: "Table", chosen: pendingTable ?? myTable().id,
           choices: TABLES.map((t) => ({ id: t.id, label: `${t.icon} ${t.short}`, ...(isItemOpen(t, { state: stUnlock, starsById }) ? {} : { locked: `${t.goal?.text ?? "Play more to unlock"}` }) })) },

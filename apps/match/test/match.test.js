@@ -30,7 +30,7 @@ test("saints catalog: 6 per stage, unique slugs and symbols, M/F parity outside 
   assert.equal(unlocked.filter((h) => h.sex === "f").length, 3);
 });
 
-test("stages & helpers unlock with 2 stars on prerequisites (including Endless after Apostles)", () => {
+test("stages unlock with 2 stars and helpers with 3 stars on prerequisites (including Endless after Apostles)", () => {
   const zero = () => 0;
   assert.equal(isOpen(0, zero), true);
   assert.equal(isOpen(1, zero), false);
@@ -43,7 +43,8 @@ test("stages & helpers unlock with 2 stars on prerequisites (including Endless a
 
   assert.equal(helperOpen(helperById("starter"), () => 0), true);
   assert.equal(helperOpen(helperById("anthony"), (id) => (id === "apostles" ? 1 : 0)), false);
-  assert.equal(helperOpen(helperById("anthony"), (id) => (id === "apostles" ? 2 : 0)), true);
+  assert.equal(helperOpen(helperById("anthony"), (id) => (id === "apostles" ? 2 : 0)), false);
+  assert.equal(helperOpen(helperById("anthony"), (id) => (id === "apostles" ? 3 : 0)), true);
 });
 
 test("3-second first look, matching combos, instant 3rd-card flip on mismatch, golden Feast Rush, and wave clear", () => {

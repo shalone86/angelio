@@ -141,7 +141,7 @@ test("the ushers: the young one can't scoot, the experienced one scoots on arriv
   g.pews[0].seats = [null, { family: 0, stay: false, pid: 601, kind: "man" }, null, { family: 0, stay: false, pid: 602, kind: "man" }, null];
   const r = autoScoot(g, 0);
   assert.equal(r.type, "scooted"); assert.equal(longestRun(g.pews[0]), 3);
-  assert.ok(usherOpen(USHERS[0], () => 0) && !usherOpen(u("young"), () => 0) && usherOpen(u("young"), (id) => (id === "sunday" ? 2 : 0)));
+  assert.ok(usherOpen(USHERS[0], () => 0) && !usherOpen(u("young"), () => 0) && usherOpen(u("young"), (id) => (id === "sunday" ? 3 : 0)) && !usherOpen(u("young"), (id) => (id === "sunday" ? 2 : 0)));
 });
 
 test("nave spacing keeps 5×5 pews with 0.85× head clearance, wider door arc, single-file aisle, and 0.24 s pew stagger", () => {

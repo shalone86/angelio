@@ -72,7 +72,7 @@ test("all 27 food voxels build cleanly, stay grounded, and round-trip through .v
   }
 });
 
-test("stage progression and chef unlocks require 2 stars", () => {
+test("stage progression needs 2 stars, chef unlocks need 3", () => {
   const stars = { cold: 1 };
   assert.equal(isOpen(0, (s) => stars[s.id] ?? 0), true);
   assert.equal(isOpen(1, (s) => stars[s.id] ?? 0), false);
@@ -82,7 +82,8 @@ test("stage progression and chef unlocks require 2 stars", () => {
 
   assert.equal(chefOpen(chefById("novice"), () => 0), true);
   assert.equal(chefOpen(chefById("autochop"), (id) => (id === "chop" ? 1 : 0)), false);
-  assert.equal(chefOpen(chefById("autochop"), (id) => (id === "chop" ? 2 : 0)), true);
+  assert.equal(chefOpen(chefById("autochop"), (id) => (id === "chop" ? 2 : 0)), false);
+  assert.equal(chefOpen(chefById("autochop"), (id) => (id === "chop" ? 3 : 0)), true);
 });
 
 test("Stage 1 Cold Prep through Stage 7 Roast & Braise complete all featured saint recipes", () => {

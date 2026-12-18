@@ -42,15 +42,15 @@ test("Candle Rack tracker unlocks milestone racks live and stage-star racks on f
 
     assert.equal(equippedItem(S, RACKS, "rack", { starsById }).id, "classic");
 
-    tracker.bump("lit", 19);
+    tracker.bump("lit", 79);
     assert.equal(isItemOpen(rackById("wrought"), { state: tracker.state(), starsById }), false);
     assert.deepEqual(tracker.bump("lit", 1).map((r) => r.id), ["wrought"]);
 
-    tracker.bump("jit", 9);
+    tracker.bump("jit", 39);
     assert.equal(tracker.bump("jit", 1)[0].id, "brass");
 
-    assert.equal(tracker.bump("lampTends", 12)[0].id, "ruby");
-    assert.equal(tracker.bump("chains", 6)[0].id, "marble");
+    assert.equal(tracker.bump("lampTends", 48)[0].id, "ruby");
+    assert.equal(tracker.bump("chains", 24)[0].id, "marble");
 
     equipItem(S, "rack", "christmas");
     assert.equal(equippedItem(S, RACKS, "rack", { starsById }).id, "classic", "locked rack falls back to classic");

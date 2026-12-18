@@ -48,16 +48,16 @@ test("Porter gatehouse tracker unlocks milestone gates live and stage-star gates
 
     assert.equal(equippedItem(S, GATES, "gate", { starsById }).id, "classic");
 
-    tracker.bump("welcomed", 14);
+    tracker.bump("welcomed", 59);
     assert.equal(isItemOpen(gateById("cobble"), { state: tracker.state(), starsById }), false);
     assert.deepEqual(tracker.bump("welcomed", 1).map((g) => g.id), ["cobble"]);
 
-    tracker.bump("sent", 14);
+    tracker.bump("sent", 59);
     assert.equal(tracker.bump("sent", 1)[0].id, "rose");
 
-    assert.equal(tracker.bump("quick", 12)[0].id, "lanterns");
-    assert.equal(tracker.bump("specials", 10)[0].id, "sunflower");
-    assert.equal(tracker.maxStat("streak", 10)[0].id, "belfry");
+    assert.equal(tracker.bump("quick", 48)[0].id, "lanterns");
+    assert.equal(tracker.bump("specials", 40)[0].id, "sunflower");
+    assert.equal(tracker.maxStat("streak", 15)[0].id, "belfry");
 
     equipItem(S, "gate", "feast");
     assert.equal(equippedItem(S, GATES, "gate", { starsById }).id, "classic", "locked gate falls back to classic");

@@ -9,7 +9,7 @@ import {
   starsFor, multiplierOf,
 } from "../public/js/procession.js";
 
-test("Procession catalog has 5 stages, 5 crew, and 2-star unlock rules", () => {
+test("Procession catalog has 5 stages, 5 crew, 2-star stage and 3-star crew unlock rules", () => {
   assert.equal(STAGES.length, 5);
   assert.equal(CREW.length, 5);
 
@@ -23,7 +23,8 @@ test("Procession catalog has 5 stages, 5 crew, and 2-star unlock rules", () => {
   const starsTown2 = (st) => (st.id === "town" ? 2 : 0);
   assert.equal(isOpen(1, starsTown2), true);
   assert.equal(isOpen(4, starsTown2), true);
-  assert.equal(crewOpen(crewById("hospitality"), (id) => (id === "town" ? 2 : 0)), true);
+  assert.equal(crewOpen(crewById("hospitality"), (id) => (id === "town" ? 2 : 0)), false);
+  assert.equal(crewOpen(crewById("hospitality"), (id) => (id === "town" ? 3 : 0)), true);
 
   assert.equal(starsFor(stageById("town"), 900, true), 3);
   assert.equal(starsFor(stageById("town"), 400, true), 2);

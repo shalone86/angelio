@@ -1,6 +1,6 @@
 // The ushers you can play (the owner's idea, Nov 2026): each role has a man/boy and a woman/girl variant
 // (women and girls can wear Sunday hats & chapel veils; men and boys never wear hats in church).
-// Each opens with two stars on a church, and each has its own perk. Pure data: usher.js takes the rules part
+// Each opens with three stars on a church, and each has its own perk. Pure data: usher.js takes the rules part
 // (noScoot, autoScoot, moveStayers), nave.js the look and walking speed, app.js the words. Your pick is saved on this device.
 export const USHERS = [
   { id: "usher", name: "Usher", short: "Usher", icon: "👨", speed: 1,
@@ -21,5 +21,5 @@ export const USHERS = [
     blurb: "Everyone listens to her, even people who like their spot.", say: "Everyone listens to the respected woman usher. Even people who like their spot will scoot over!" },
 ];
 export const usherById = (id) => USHERS.find((u) => u.id === id) ?? USHERS[0];
-/** Open when it's the first role, or the church it names has at least two stars (`starsOf(stageId)`). */
-export const usherOpen = (u, starsOf) => !u.opensAfter || (starsOf(u.opensAfter) ?? 0) >= 2;
+/** Open when it's the first role, or the church it names has three stars (`starsOf(stageId)`). */
+export const usherOpen = (u, starsOf) => !u.opensAfter || (starsOf(u.opensAfter) ?? 0) >= 3;
