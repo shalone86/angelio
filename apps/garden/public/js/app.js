@@ -119,11 +119,11 @@ function viewHome(menu = false) {
       </div>
       <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(cur.blurb)}</p>
     </section>
-    ${renderUnlockDock({ items: STYLES, category: "gardenStyle", label: "Garden Style & Outfit", S, starsById })}
+    ${renderUnlockDock({ items: STYLES, category: "gardenStyle", label: "Garden Style & Outfit", S, starsById, compact: true })}
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  wireUnlockDock(app, { items: STYLES, category: "gardenStyle", S, starsById, preview: previewGarden });
+  wireUnlockDock(app, { items: STYLES, category: "gardenStyle", label: "Garden Style & Outfit", S, starsById, preview: previewGarden });
   // "Play together": a small chip, a short setup, then one round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
@@ -209,6 +209,8 @@ function viewPlay(stageId) {
   function finish() {
     if (ended || !alive) return;
     ended = true;
+    tracker.bump("rounds", 1);
+    if (two) tracker.bump("together", 1);
     cancelAnimationFrame(raf);
     plot?.dispose();
     plot = null;
@@ -286,12 +288,12 @@ function viewPlay(stageId) {
     const freshStyleIds = new Set(freshStyles.map((x) => x.id));
     let stylePickCtl = null;
     if (!two) {
-      const stylePickHtml = renderFinishUnlockPick({ items: STYLES, category: "gardenStyle", label: "Pick your Garden Style for next time", S, starsById, freshIds: freshStyleIds });
+      const stylePickHtml = renderFinishUnlockPick({ items: STYLES, category: "gardenStyle", label: "Pick your Garden Style for next time", S, starsById, freshIds: freshStyleIds, max: 4 });
       if (stylePickHtml) {
         const finishPicks = app.querySelectorAll(".finish .finish-pick");
         const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
         anchor?.insertAdjacentHTML("afterend", stylePickHtml);
-        stylePickCtl = wireFinishUnlockPick(app, { items: STYLES, category: "gardenStyle", S, preview: previewGarden });
+        stylePickCtl = wireFinishUnlockPick(app, { items: STYLES, category: "gardenStyle", label: "Garden Style & Outfit", S, starsById, preview: previewGarden });
       }
     }
     if (freshStyles.length) {
@@ -320,6 +322,7 @@ function viewPlay(stageId) {
       if (ev.type === "shoo") {
         tracker.bump("shooed", 1);
         if (ev.quick) tracker.bump("quick", 1);
+        if (ev.pest?.type === "squirrel" || ev.pest?.type === "raccoon") tracker.bump("tough", 1);
         sfx.tap();
         plot.shoo(ev.pest.id);
         if (ev.spot) plot.focusSpot(ev.spot.id);

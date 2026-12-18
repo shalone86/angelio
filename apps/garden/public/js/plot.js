@@ -8,6 +8,8 @@ import { cropById } from "./crops.js";
 import { variantsOf, buildCritterGroup, VOX_SCALE } from "./critters.js";
 import { GARDEN_X, CART_POS, sideOfPoint } from "./garden.js";
 import { styleById } from "./styles.js";
+import { dress } from "./outfits.js";
+import { buildDecor } from "./decor.js";
 
 const SIDE_HEX = { blue: "#2f7de1", red: "#e0453f" }; // the Play together colors (kit/together.js PLAYERS)
 
@@ -156,9 +158,6 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
   } else {
     block(46, 0.12, 5.2, 2, 0, -0.5, mat(DIRT));   // central dirt path
     block(12, 0.12, 22, 14, 0, -2, mat(DIRT));    // lane toward food bank
-    if (style.id === "swift") {
-      for (let x = -14; x <= 14; x += 3.5) block(2.0, 0.15, 2.4, x, 0.05, -0.5, mat("#6c7480"));
-    }
   }
 
   // Back monastery stone wall + garden lanterns
@@ -168,7 +167,7 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
   block(two ? 79 : 67, 1, 2.6, two ? 0 : 1, 6, -18.5, mat(STONE_DK));
   for (const lx of two ? [-30, -10, 10, 30] : [-18, -6, 6, 18]) {
     block(1.4, 2, 1.4, lx, 7, -18.5, mat("#2e2a24"));
-    const lCol = style.id === "swift" ? "#a6dcff" : style.id === "autumn" ? "#ff9e40" : night ? "#ffd87a" : "#ffeab0";
+    const lCol = pal.lantern ?? (night ? "#ffd87a" : "#ffeab0");
     block(0.9, 1.2, 0.9, lx, 7.4, -18.5, basicMat(lCol));
     if (night) {
       const pl = new THREE.PointLight("#ffcf80", 1.1, 26, 1.4);
@@ -191,9 +190,7 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
   deliverPile.position.set(-1.6, 3.9, 0.4);
   bankGroup.add(deliverPile);
 
-  // ── Earnable 3D Garden Wall & Wagon Accents ──
-  const wallXs = two ? [-26, -18, -6, 6, 18, 26] : [-22, -12, 0, 12, 22];
-  const fireflies = [];
+  // Each style's scenery, living things and basket cheer (decor.js)
   let lanternHaloTex = null;
   const wallGlowMat = () => {
     if (!lanternHaloTex) {
@@ -204,91 +201,11 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
     }
     return new THREE.SpriteMaterial({ map: lanternHaloTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true });
   };
-  if (style.id === "sunflower") {
-    for (const wx of wallXs) {
-      block(0.5, 4.6, 0.5, wx, 0, -17.0, mat("#3d702a"));
-      block(1.9, 1.9, 0.6, wx, 4.2, -16.9, mat("#f5c22c"));
-      block(0.95, 0.95, 0.75, wx, 4.65, -16.8, mat("#522f15"));
-    }
-    for (const sx of [-3.6, 3.6]) {
-      block(0.45, 3.6, 0.45, sx, 0.4, 2.7, mat("#3d702a"), bankGroup);
-      block(1.5, 1.5, 0.55, sx, 3.4, 2.7, mat("#f5c22c"), bankGroup);
-    }
-  } else if (style.id === "cottage") {
-    for (const wx of wallXs) {
-      block(4.5, 4.0, 0.4, wx, 1.5, -17.3, mat("#38783e")); // climbing ivy
-      for (const [ox, oy, c] of [[-1.2, 4.4, "#d83b5c"], [0.8, 3.1, "#f28da2"], [0.0, 4.9, "#d83b5c"], [-0.5, 2.2, "#f28da2"]]) {
-        block(0.75, 0.75, 0.5, wx + ox, oy, -17.05, mat(c));
-      }
-    }
-    for (const sx of [-3.6, 3.6]) {
-      block(1.6, 1.0, 1.2, sx, 0.4, 2.7, mat("#ebe4d6"), bankGroup);
-      block(1.4, 0.7, 1.0, sx, 1.4, 2.7, mat("#3c7d47"), bankGroup);
-      block(0.6, 0.5, 0.6, sx, 2.0, 2.7, mat("#d83b5c"), bankGroup);
-    }
-  } else if (style.id === "bees") {
-    for (const wx of wallXs) {
-      block(2.2, 0.6, 1.8, wx, 0, -16.7, mat("#7a4f26")); // wooden hive stand
-      block(1.8, 2.2, 1.6, wx, 0.6, -16.7, mat("#e8b848")); // straw skep hive
-      block(1.4, 0.9, 1.3, wx, 2.8, -16.7, mat("#f2cb68"));
-      block(0.5, 0.5, 0.3, wx, 1.1, -15.8, mat("#3b2410")); // entrance
-      block(1.1, 0.7, 0.8, wx + 1.8, 0, -16.8, mat("#458a3d")); // marigold pot
-      block(0.7, 0.5, 0.6, wx + 1.8, 0.7, -16.8, mat("#f28c28"));
-    }
-  } else if (style.id === "swift") {
-    for (const wx of wallXs) {
-      block(3.4, 1.1, 1.3, wx, 0, -16.9, mat("#2e7346"));
-      for (const ox of [-1.0, 0, 1.0]) block(0.6, 0.85, 0.6, wx + ox, 1.1, -16.9, mat("#59a2e8")); // bluebells
-    }
-  } else if (style.id === "francis") {
-    for (const lx of two ? [-20, 0, 20] : [-12, 0, 12]) {
-      block(1.8, 2.2, 1.6, lx, 7.0, -18.3, mat("#8b5a2b")); // cozy wooden birdhouse on wall
-      block(2.2, 0.7, 2.0, lx, 9.2, -18.3, mat("#5c3a1e"));
-      block(0.6, 0.6, 0.3, lx, 7.8, -17.4, mat("#2b1d0e"));
-    }
-    block(0.8, 3.6, 0.5, 0, 2.0, -17.2, mat("#d9cbb0")); // stone abbey cross plaque
-    block(2.4, 0.8, 0.5, 0, 4.1, -17.2, mat("#d9cbb0"));
-  } else if (style.id === "autumn") {
-    for (const wx of wallXs) {
-      block(1.9, 1.5, 1.9, wx - 1.1, 0, -16.6, mat("#e86c1c")); // plump pumpkin
-      block(0.45, 0.55, 0.45, wx - 1.1, 1.5, -16.6, mat("#3a6328")); // stem
-      block(2.0, 1.4, 1.6, wx + 1.3, 0, -16.7, mat("#9e6530")); // cider crate
-    }
-    for (const sx of [-3.7, 3.7]) {
-      block(1.6, 1.3, 1.6, sx, 0.4, 2.6, mat("#e86c1c"), bankGroup);
-      block(0.4, 0.45, 0.4, sx, 1.7, 2.6, mat("#3a6328"), bankGroup);
-    }
-  } else if (style.id === "cloister") {
-    for (const lx of two ? [-30, -10, 10, 30] : [-18, -6, 6, 18]) {
-      block(2.2, 6.2, 1.2, lx, 0, -17.2, mat(STONE)); // white marble wall pilaster
-      block(2.6, 0.7, 1.5, lx, 5.8, -17.2, mat(STONE_DK));
-    }
-    for (const wx of wallXs) {
-      block(3.8, 1.0, 1.3, wx, 0, -16.9, mat("#4b7d53"));
-      for (const ox of [-1.2, -0.4, 0.4, 1.2]) block(0.55, 1.15, 0.55, wx + ox, 0.9, -16.9, mat("#8b5ec9")); // lavender spikes
-    }
-  } else if (style.id === "starlight") {
-    for (const wx of wallXs) {
-      const f = block(0.45, 0.45, 0.45, wx, 5.5, -16.5, basicMat("#ffe675"));
-      const sp = new THREE.Sprite(wallGlowMat()); sp.scale.set(2.4, 2.4, 1); f.add(sp);
-      fireflies.push({ m: f, x0: wx, y0: 5.2 + (Math.abs(wx) % 3) * 0.9, z0: -16.2, phase: wx * 0.37 });
-    }
-  } else if (style.id === "feast") {
-    const buntCols = ["#c8262f", "#f0c246", "#2e5fa8", "#2f8a4c"];
-    for (let i = 0; i < wallXs.length; i++) {
-      const wx = wallXs[i];
-      block(0.5, 4.2, 0.5, wx, 7.0, -18.2, mat("#5c3a1e"));
-      block(1.1, 1.5, 0.4, wx + 1.2, 9.2, -18.1, mat(buntCols[i % buntCols.length]));
-      block(1.1, 1.5, 0.4, wx - 1.2, 9.2, -18.1, mat(buntCols[(i + 1) % buntCols.length]));
-    }
-    for (const sx of [-3.6, 3.6]) {
-      block(1.6, 1.4, 1.6, sx, 0.4, 2.6, mat("#f0c246"), bankGroup); // golden urn
-      block(1.3, 1.1, 1.3, sx, 1.8, 2.6, mat("#c8262f"), bankGroup);
-    }
-  }
+  const decor = buildDecor({ THREE, scene, bankGroup, block, mat, basicMat, glowMat: wallGlowMat, style, night, two, bank: BANK_POS });
 
   // Voxel actor builder (uses Shalone's models if uploaded, falls back cleanly to recolored monk/nun/man/woman)
-  const meshFor = (name, look) => {
+  // `outfit` (a style): its hat and clothes are added to every frame as voxels (outfits.js), so they move with the drawing
+  const meshFor = (name, look, outfit = null) => {
     const m = models[name];
     if (!m) return null;
     const g = new THREE.Group();
@@ -296,7 +213,8 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
     const mid = (k) => (Math.min(...all.map((c) => c[k])) + Math.max(...all.map((c) => c[k]))) / 2;
     const cx = all.length ? mid(0) : 0, cz = all.length ? mid(2) : 0;
     g.userData.frames = m.vox.frames.map((_, f) => {
-      const cells = toScene(m.vox, f);
+      const raw = toScene(m.vox, f), drawn = outfit ? dress(raw, outfit) : raw;
+      const cells = drawn.filter((c) => !c[4]), lit = drawn.filter((c) => c[4]);
       const im = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial(), cells.length);
       im.frustumCulled = false;
       const o = new THREE.Object3D(), col = new THREE.Color();
@@ -306,6 +224,12 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
         im.setMatrixAt(i, o.matrix);
         im.setColorAt(i, col.set(recolor(c, look, null)));
       });
+      for (const [x, y, z, c] of lit) { // glowing voxels (a lantern, a star): unlit, with a soft halo
+        const cube = new THREE.Mesh(box, basicMat(c));
+        cube.position.set(x - cx, y, z - cz);
+        const halo = new THREE.Sprite(wallGlowMat()); halo.scale.set(2.2, 2.2, 1); cube.add(halo);
+        im.add(cube);
+      }
       im.visible = f === 0;
       g.add(im);
       return im;
@@ -330,53 +254,6 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
     g.userData.frames = [];
     return g;
   };
-  function attachGardenerOutfit(g, st, { nun = false } = {}) {
-    if (!st || st.id === "classic") return;
-    const o = st.outfit;
-    if (st.id === "sunflower") {
-      block(2.6, 2.4, 0.35, 0, 1.4, 1.15, mat(o.apron), g); // sunny yellow apron
-      if (!nun) {
-        block(4.4, 0.3, 4.4, 0, 7.6, 0, mat(o.hat), g); // woven straw sunhat for outdoors
-        block(2.8, 0.8, 2.8, 0, 7.9, 0, mat(o.hat), g);
-        block(2.95, 0.28, 2.95, 0, 7.95, 0, mat(o.trim), g);
-      } else {
-        block(0.85, 0.85, 0.5, 1.1, 7.5, -0.4, mat("#f5c22c"), g); // sunflower bloom on veil
-      }
-    } else if (st.id === "cottage") {
-      block(2.6, 2.5, 0.35, 0, 1.4, 1.15, mat(o.apron), g);
-      block(2.7, 0.35, 0.4, 0, 1.4, 1.18, mat(o.trim), g); // rose hem trim
-      block(0.65, 0.65, 0.35, 0.85, 4.2, 1.2, mat(o.trim), g); // rose pin
-    } else if (st.id === "bees") {
-      block(2.7, 2.4, 0.35, 0, 1.4, 1.15, mat(o.apron), g);
-      if (!nun) {
-        block(4.2, 0.3, 4.2, 0, 7.6, 0, mat(o.hat), g); // straw beekeeper hat
-        block(2.7, 0.9, 2.7, 0, 7.9, 0, mat(o.hat), g);
-      } else {
-        block(3.2, 0.3, 3.2, 0, 7.7, 0, mat(o.trim), g); // honey gold ribbon band
-      }
-    } else if (st.id === "swift") {
-      block(3.6, 0.7, 2.5, 0, 4.9, 0, mat(o.trim), g); // dew blue shoulder scarf
-      block(2.6, 2.2, 0.35, 0, 1.4, 1.15, mat(o.apron), g);
-    } else if (st.id === "francis") {
-      block(3.4, 0.45, 2.4, 0, 2.4, 0, mat(o.apron), g); // Tau cord
-      block(0.5, 1.4, 0.3, 0.7, 3.7, 1.2, mat(o.trim), g); // wood Tau cross
-      block(1.1, 0.45, 0.3, 0.7, 4.85, 1.2, mat(o.trim), g);
-    } else if (st.id === "autumn") {
-      block(3.7, 0.8, 2.6, 0, 4.9, 0, mat(o.trim), g); // harvest scarf
-      block(2.6, 2.4, 0.35, 0, 1.4, 1.15, mat(o.apron), g);
-    } else if (st.id === "cloister") {
-      block(3.8, 0.95, 2.7, 0, 4.8, 0, mat(o.trim), g); // lavender mantle
-      block(2.6, 2.4, 0.35, 0, 1.4, 1.15, mat(o.apron), g);
-    } else if (st.id === "starlight") {
-      block(2.6, 2.3, 0.35, 0, 1.4, 1.15, mat(o.apron), g);
-      block(0.8, 0.9, 0.8, 2.0, 2.6, 0.8, basicMat("#ffe675"), g); // hand lantern
-      const hl = new THREE.Sprite(wallGlowMat()); hl.position.set(2.0, 3.0, 0.8); hl.scale.set(3.8, 3.8, 1); g.add(hl);
-    } else if (st.id === "feast") {
-      block(2.8, 3.4, 0.35, 0, 1.5, 1.15, mat(o.apron), g); // festival tabard front
-      block(2.8, 3.4, 0.35, 0, 1.5, -1.15, mat(o.apron), g); // back
-      for (const sx of [-1, 1]) block(1.0, 0.4, 2.0, sx * 1.45, 5.1, 0, mat(o.trim), g); // gold epaulets
-    }
-  }
   const makePerson = ({ id, nun = false, robe = "#5a4030", veil = "#1c1c22", trim = "#e8dcc0" }, scale = 1.0, showOutfit = false) => {
     const look = { ...gardenerLook({ nun, robe, veil }), belt: trim };
     const spec = id && SPECIALIST_IDS.includes(id) ? [`gardener-${id}`] : [];
@@ -393,17 +270,17 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
       ...(nun ? ["nun-walk", "woman-walk"] : ["monk-walk", "man-walk"]),
     ];
     const g = new THREE.Group();
-    const walkMesh = order.map((n) => meshFor(n, look)).find(Boolean) ?? standPerson(robe, look.hair);
+    const fit = showOutfit ? style : null;
+    const walkMesh = order.map((n) => meshFor(n, look, fit)).find(Boolean) ?? standPerson(robe, look.hair);
     let idleName = null, idleMesh = null;
     for (const n of idleOrder) {
-      const m = meshFor(n, look);
+      const m = meshFor(n, look, fit);
       if (m) { idleName = n; idleMesh = m; break; }
     }
     idleMesh ??= standPerson(robe, look.hair);
     const idleHasAnim = Boolean(idleName?.endsWith("-idle"));
     walkMesh.visible = false;
     g.add(idleMesh, walkMesh);
-    if (showOutfit) attachGardenerOutfit(g, style, { nun });
     g.scale.setScalar(scale);
     scene.add(g);
     let walking = false;
@@ -523,7 +400,7 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
         block(1.5, 4.8, 1.5, 0, 0.5, 0, mat("#6e4624"), g);
         block(0.6, 0.8, 1.6, -1.0, 4.4, 0, mat("#6e4624"), g);
         block(0.6, 0.8, 1.6, 1.0, 4.6, 0, mat("#6e4624"), g);
-        const leaves = night ? ["#214c2a", "#2b5e35", "#387243"] : ["#2f7d38", "#3d9646", "#50b058"];
+        const leaves = pal.leaves ?? (night ? ["#214c2a", "#2b5e35", "#387243"] : ["#2f7d38", "#3d9646", "#50b058"]);
         block(6.0, 2.6, 6.0, 0, 4.6, 0, mat(leaves[0]), g);
         block(5.0, 2.4, 5.0, 0, 6.8, 0, mat(leaves[1]), g);
         block(3.2, 1.5, 3.2, 0, 8.8, 0, mat(leaves[2]), g);
@@ -542,7 +419,7 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
       } else {
         block(2.0, 0.8, 2.0, 0, 0, 0, mat("#5c3a1d"), g);
         block(1.4, 5.0, 1.4, 0, 0.4, 0, mat("#754c28"), g);
-        const leaves = night ? ["#234d30", "#2f613d", "#3c754b"] : ["#367d47", "#469658", "#58ad68"];
+        const leaves = pal.leaves2 ?? pal.leaves ?? (night ? ["#234d30", "#2f613d", "#3c754b"] : ["#367d47", "#469658", "#58ad68"]);
         block(5.4, 2.4, 5.4, 0, 4.5, 0, mat(leaves[0]), g);
         block(4.6, 2.6, 4.6, 0, 6.6, 0, mat(leaves[1]), g);
         block(3.0, 2.0, 3.0, 0, 8.9, 0, mat(leaves[2]), g);
@@ -696,7 +573,7 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
   // Responsive framing via view offset (same pattern as Porter & Usher)
   const KEEP = two
     ? [[-32, 0, -16], [32, 0, 9.5], [-32, 0, 9.5], [32, 0, -16], [-GARDEN_X.red, 12.5, -11], [GARDEN_X.red, 12.5, -11], [0, 9, CART_POS.z]]
-    : [[-22, 0, -17], [25, 0, 6], [-22, 0, 6], [25, 0, -17], [0, 13.5, -13]];
+    : [[-22, 0, -17], [25, 0, 8.6], [-22, 0, 8.6], [25, 0, -17], [0, 13.5, -13]]; // down to the yard in front of the cart (decor.js)
   let pad = { top: 105, bottom: 70 };
   function resize(newPad) {
     if (newPad) pad = newPad;
@@ -842,6 +719,7 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
       } else if (c.state === "to-bank") {
         c.state = "back";
         c.basket.visible = false;
+        decor.cheer();
         if (deliverPile.children.length < 18 && c.crops?.length) {
           const n = deliverPile.children.length;
           block(0.9, 0.9, 0.9, (n % 4) * 1.1, Math.floor(n / 4) * 0.9, ((n >> 1) % 2) * 0.9, mat(cropById(c.crops[0]).color), deliverPile);
@@ -879,9 +757,7 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
       }
     }
 
-    for (const f of fireflies) {
-      f.m.position.set(f.x0 + Math.sin(time * 1.3 + f.phase) * 1.2, f.y0 + Math.sin(time * 2.1 + f.phase) * 0.6, f.z0 + Math.cos(time * 1.1 + f.phase) * 0.5);
-    }
+    decor.update(time, dt);
     R.render(scene, cam);
   }
 

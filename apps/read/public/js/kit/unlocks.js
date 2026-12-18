@@ -185,6 +185,31 @@ function ensureStyle() {
 .unlock-pill.locked .unlock-swatch { filter: grayscale(.35); }
 .unlock-frac { font-size: .72rem; opacity: .82; font-variant-numeric: tabular-nums; }
 .unlock-perk { margin: 0 2px; font-size: .84rem; color: var(--muted); line-height: 1.35; }
+.unlock-open { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px 8px 8px; border-radius: 16px; text-align: left;
+  background: var(--card, var(--bg)); border: 1.5px solid var(--border); color: var(--text); font: 800 .95rem var(--font-display); cursor: pointer; box-shadow: 0 2px 0 var(--border); }
+.unlock-open .unlock-swatch { width: 38px; height: 38px; border-radius: 12px; font-size: 1.25rem; }
+.unlock-open-text { display: grid; flex: 1; min-width: 0; line-height: 1.2; }
+.unlock-open-text small { font-size: .74rem; color: var(--muted); font-weight: 700; }
+.unlock-open-go { font-size: 1.3rem; color: var(--muted); }
+.unlock-sheet-back { position: fixed; inset: 0; z-index: 90; display: grid; place-items: end center; background: rgba(10, 12, 24, .55); }
+.unlock-sheet { width: min(100vw, 560px); max-height: 86vh; overflow: auto; border-radius: 22px 22px 0 0; padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+  background: var(--bg); border: 1.5px solid var(--border); border-bottom: 0; animation: unlockSheetUp .22s ease-out; }
+@keyframes unlockSheetUp { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+.unlock-sheet-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; position: sticky; top: -12px; background: var(--bg); padding: 6px 0; z-index: 1; }
+.unlock-sheet-head b { flex: 1; font: 800 1.05rem var(--font-display); color: var(--text); }
+.unlock-sheet-x { width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid var(--border); background: transparent; color: var(--text); font-size: 1.1rem; cursor: pointer; }
+.unlock-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; }
+.unlock-tile { display: grid; justify-items: center; gap: 4px; padding: 8px 2px 6px; border-radius: 14px; background: transparent; border: 2px solid transparent;
+  color: var(--text); font: 800 .74rem var(--font-display); line-height: 1.15; cursor: pointer; text-align: center; }
+.unlock-tile .unlock-swatch { width: 54px; height: 54px; border-radius: 16px; font-size: 1.7rem; }
+.unlock-tile.picked { border-color: var(--green); background: var(--good-soft); color: var(--green-ink); }
+.unlock-tile.locked { opacity: .72; }
+.unlock-tile.locked .unlock-swatch { position: relative; filter: grayscale(.45); }
+.unlock-tile.locked .unlock-swatch::after { content: "🔒"; position: absolute; right: -5px; bottom: -5px; font-size: .95rem; filter: none; }
+.unlock-tile.locked.peek-locked { opacity: 1; border-color: var(--accent); }
+.unlock-tile .unlock-bar { width: 46px; flex: none; height: 5px; }
+.unlock-sheet .unlock-perk { margin: 10px 2px 0; min-height: 2.7em; }
+@media (min-width: 700px) { .unlock-sheet-back { place-items: center; } .unlock-sheet { border-radius: 22px; border-bottom: 1.5px solid var(--border); } }
 .unlock-perk b { color: var(--text); }
 .unlock-bar-wrap { margin-top: 5px; display: flex; align-items: center; gap: 8px; }
 .unlock-bar { flex: 1; height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; }
@@ -458,8 +483,81 @@ function drawScene(view, item, render, gone) {
 
 // ────────────────────────── Home Dock & Finish Picker ──────────────────────────
 
-export function renderUnlockDock({ items, category, label = "Style", S, starsById }) {
+/** The locked item closest to opening (the one to tell a kid about), or null. */
+export function nextUnlock(items, { state, starsById } = {}) {
+  const locked = items.filter((i) => !isItemOpen(i, { state, starsById }));
+  if (!locked.length) return null;
+  return locked.map((item, k) => ({ item, k, pct: itemProgress(item, { state, starsById }).pct })).sort((a, b) => b.pct - a.pct || a.k - b.k)[0].item;
+}
+
+const lockedLine = (item, prog) => `<b>🔒 ${escHtml(item.name)}:</b> 🏆 ${escHtml(item.goal?.title ?? "Goal")} — ${escHtml(item.goal?.text ?? "Keep playing to unlock!")}
+        <span class="unlock-bar-wrap"><span class="unlock-bar"><i style="width:${prog.pct}%"></i></span><span class="unlock-bar-txt">${escHtml(prog.label)}</span></span>`;
+
+/** The one-row dock: what's on now, how many are open, and what opens next. Tapping it opens the grid (openUnlockSheet). */
+function compactDockInner({ items, category, label, S, starsById }) {
+  const state = getUnlockState(S);
+  const cur = equippedItem(S, items, category, { starsById });
+  const openCount = items.filter((i) => isItemOpen(i, { state, starsById })).length;
+  const next = nextUnlock(items, { state, starsById });
+  return `
+      <button type="button" class="unlock-open" data-unlock-open aria-haspopup="dialog">
+        <span class="unlock-swatch" style="background:${escHtml(cur?.swatch || "#eee")}" aria-hidden="true">${cur?.icon || ""}</span>
+        <span class="unlock-open-text"><small>🎨 ${escHtml(label)}</small><span>${escHtml(cur?.name ?? "")}</span></span>
+        <span class="unlock-count">${openCount} / ${items.length}</span>
+        <span class="unlock-open-go" aria-hidden="true">›</span>
+      </button>
+      ${next ? `<p class="unlock-perk" data-unlock-perk>Next: ${lockedLine(next, itemProgress(next, { state, starsById }))}</p>` : ""}`;
+}
+
+/**
+ * The grid of every item, as a sheet over the page: tap an open one to wear it (and see it, with `preview`), a locked one
+ * to hear how to earn it. Returns { close }.
+ */
+export function openUnlockSheet({ items, category, label = "Style", S, starsById, preview, onPick, onClose } = {}) {
+  if (typeof document === "undefined") return { close() {} };
   ensureStyle();
+  const state = getUnlockState(S);
+  const cur = equippedItem(S, items, category, { starsById });
+  const openCount = items.filter((i) => isItemOpen(i, { state, starsById })).length;
+  const back = document.createElement("div");
+  back.className = "unlock-sheet-back";
+  back.innerHTML = `
+    <div class="unlock-sheet" role="dialog" aria-modal="true" aria-label="${escHtml(label)}">
+      <div class="unlock-sheet-head"><b>🎨 ${escHtml(label)}</b><span class="unlock-count">${openCount} / ${items.length} unlocked</span>
+        <button type="button" class="unlock-sheet-x" data-unlock-close aria-label="Close">✕</button></div>
+      <div class="unlock-grid">
+        ${items.map((item) => {
+          const open = isItemOpen(item, { state, starsById }), picked = cur?.id === item.id;
+          const prog = itemProgress(item, { state, starsById });
+          return open
+            ? `<button type="button" class="unlock-tile${picked ? " picked" : ""}" data-unlock-pick="${escHtml(item.id)}" aria-pressed="${picked}">
+                <span class="unlock-swatch" style="background:${escHtml(item.swatch || "#eee")}" aria-hidden="true">${item.icon || ""}</span>
+                <span>${escHtml(item.short ?? item.name)}</span></button>`
+            : `<button type="button" class="unlock-tile locked" data-unlock-locked="${escHtml(item.id)}" title="${escHtml(item.goal?.text ?? "")}">
+                <span class="unlock-swatch" style="background:${escHtml(item.swatch || "#ddd")}" aria-hidden="true">${item.icon || ""}</span>
+                <span>${escHtml(item.short ?? item.name)}</span>
+                <span class="unlock-bar"><i style="width:${prog.pct}%"></i></span></button>`;
+        }).join("")}
+      </div>
+      <p class="unlock-perk" data-unlock-perk><b>${cur?.icon ?? ""} ${escHtml(cur?.name ?? "")}:</b> ${escHtml(cur?.blurb ?? "")}</p>
+    </div>`;
+  document.body.appendChild(back);
+  let closed = false;
+  const close = () => { if (closed) return; closed = true; back.remove(); removeEventListener("keydown", onKey); onClose?.(); };
+  const onKey = (e) => { if (e.key === "Escape") close(); };
+  addEventListener("keydown", onKey);
+  back.addEventListener("click", (e) => { if (e.target === back || e.target.closest("[data-unlock-close]")) close(); });
+  wirePicks(back, { items, category, S, starsById, onPick, preview });
+  return { close };
+}
+
+export function renderUnlockDock({ items, category, label = "Style", S, starsById, compact = false }) {
+  ensureStyle();
+  if (compact) {
+    return `
+    <section class="unlock-dock compact" data-unlock-dock="${escHtml(category)}" data-unlock-compact aria-label="${escHtml(label)}">${compactDockInner({ items, category, label, S, starsById })}
+    </section>`;
+  }
   const state = getUnlockState(S);
   const cur = equippedItem(S, items, category, { starsById });
   const openCount = items.filter((i) => isItemOpen(i, { state, starsById })).length;
@@ -491,9 +589,23 @@ export function renderUnlockDock({ items, category, label = "Style", S, starsByI
     </section>`;
 }
 
-export function wireUnlockDock(root, { items, category, S, starsById, onPick, preview } = {}) {
+/** The dock on the home screen. A compact dock (one row) opens the grid; `label` is the grid's title. */
+export function wireUnlockDock(root, { items, category, S, starsById, onPick, preview, label = "Style" } = {}) {
   const dock = root?.querySelector?.(`[data-unlock-dock="${category}"]`);
   if (!dock) return;
+  if (dock.hasAttribute("data-unlock-compact")) {
+    const wire = () => dock.querySelector("[data-unlock-open]")?.addEventListener("click", () => {
+      sfx.click();
+      openUnlockSheet({ items, category, label, S, starsById, preview, onPick, onClose: () => { dock.innerHTML = compactDockInner({ items, category, label, S, starsById }); wire(); } });
+    });
+    wire();
+    return;
+  }
+  wirePicks(dock, { items, category, S, starsById, onPick, preview });
+}
+
+/** Taps on the open and locked items inside `dock` (the row of pills or the grid of tiles). */
+function wirePicks(dock, { items, category, S, starsById, onPick, preview } = {}) {
   const perk = dock.querySelector("[data-unlock-perk]");
   dock.querySelectorAll("[data-unlock-pick]").forEach((btn) => btn.addEventListener("click", () => {
     const item = items.find((i) => i.id === btn.dataset.unlockPick);
@@ -517,23 +629,23 @@ export function wireUnlockDock(root, { items, category, S, starsById, onPick, pr
     const state = getUnlockState(S);
     const prog = itemProgress(item, { state, starsById });
     dock.querySelectorAll(".peek-locked").forEach((x) => x.classList.toggle("peek-locked", x === btn));
-    if (perk) {
-      const goalTxt = item.goal?.text ?? "Keep playing to unlock!";
-      perk.innerHTML = `<b>🔒 ${escHtml(item.name)}:</b> 🏆 ${escHtml(item.goal?.title ?? "Goal")} — ${escHtml(goalTxt)}
-        <span class="unlock-bar-wrap"><span class="unlock-bar"><i style="width:${prog.pct}%"></i></span><span class="unlock-bar-txt">${escHtml(prog.label)}</span></span>`;
-    }
+    if (perk) perk.innerHTML = lockedLine(item, prog);
     sfx.click();
     speak(`${item.name}. ${item.goal?.text ?? ""}`);
     if (preview) showStylePreview(item, { render: preview, locked: true });
   }));
 }
 
-export function renderFinishUnlockPick({ items, category, label = "Table Design", S, starsById, freshIds = new Set() }) {
+/** `max`: with more open items than this, only the one worn, the new ones and a few more show, then "All N" opens the grid. */
+export function renderFinishUnlockPick({ items, category, label = "Table Design", S, starsById, freshIds = new Set(), max = Infinity }) {
   ensureStyle();
   const state = getUnlockState(S);
-  const open = items.filter((i) => isItemOpen(i, { state, starsById }));
-  if (open.length < 2) return "";
+  const all = items.filter((i) => isItemOpen(i, { state, starsById }));
+  if (all.length < 2) return "";
   const cur = equippedItem(S, items, category, { starsById });
+  const first = all.filter((i) => i.id === cur?.id || freshIds.has(i.id));
+  const open = all.length > max ? [...first, ...all.filter((i) => !first.includes(i))].slice(0, Math.max(max, first.length)) : all;
+  const more = all.length > open.length ? `<button type="button" class="pick-chip" data-finish-more>🎨 <b>All ${all.length}</b></button>` : "";
   return `
     <div class="finish-pick" data-finish-pick-group="${escHtml(category)}">
       <p class="finish-pick-label">${escHtml(label)}:</p>
@@ -543,14 +655,18 @@ export function renderFinishUnlockPick({ items, category, label = "Table Design"
           <span>${item.icon ?? ""}</span>
           <b>${escHtml(item.short ?? item.name)}</b>
           ${freshIds.has(item.id) ? `<span class="pick-new">✨ New!</span>` : ""}
-        </button>`).join("")}
+        </button>`).join("")}${more}
       </div>
     </div>`;
 }
 
-export function wireFinishUnlockPick(root, { items, category, S, onPick, preview } = {}) {
+export function wireFinishUnlockPick(root, { items, category, S, onPick, preview, starsById, label = "Style" } = {}) {
   const wrap = root?.querySelector?.(`[data-finish-pick-group="${category}"]`);
   if (!wrap) return;
+  wrap.querySelector("[data-finish-more]")?.addEventListener("click", () => {
+    sfx.click();
+    openUnlockSheet({ items, category, label, S, starsById, preview, onPick: (item) => { sync(item.id); onPick?.(item); } });
+  });
   const sync = (pickedId) => {
     wrap.querySelectorAll("[data-finish-unlock]").forEach((x) => {
       const on = x.dataset.finishUnlock === pickedId;

@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { STYLES, styleById } from "../public/js/styles.js";
 import * as S from "../public/js/kit/store.js";
-import { createRunTracker, equippedItem, equipItem, isItemOpen } from "../public/js/kit/unlocks.js";
+import { createRunTracker, equippedItem, equipItem, isItemOpen, nextUnlock, renderUnlockDock } from "../public/js/kit/unlocks.js";
+import { DECOR_IDS } from "../public/js/decor.js";
+import { hasOutfit } from "../public/js/outfits.js";
 
 function withMemStorage(fn) {
   const mem = {};
@@ -21,8 +23,9 @@ function withMemStorage(fn) {
   }
 }
 
-test("STYLES defines Abbey Classic starter plus 9 earnable 3D garden & outfit styles", () => {
-  assert.equal(STYLES.length, 10);
+test("STYLES defines Abbey Classic starter plus 19 earnable 3D garden & outfit styles", () => {
+  assert.equal(STYLES.length, 20);
+  assert.equal(new Set(STYLES.map((s) => s.id)).size, STYLES.length, "style ids are unique");
   assert.equal(STYLES[0].id, "classic");
   assert.equal(STYLES[0].starter, true);
   assert.equal(styleById("unknown").id, "classic");
@@ -68,17 +71,37 @@ test("Garden Givers tracker unlocks milestone styles live and stage-star styles 
     starsMap.vigil = 3;
     starsMap.endless = 3;
     const stageUnlocked = tracker.checkNow({ starsById }).map((x) => x.id);
-    assert.deepEqual(stageUnlocked, ["francis", "autumn", "cloister", "starlight", "feast"]);
+    assert.deepEqual(stageUnlocked, ["francis", "autumn", "cloister", "starlight", "feast", "mary"]);
   });
 });
 
-test("sw.js precaches styles.js + kit/unlocks.js and plot.js implements all style IDs", () => {
+test("sw.js precaches the style files, and every style has its scenery and its outfit", () => {
   const sw = fs.readFileSync(new URL("../public/sw.js", import.meta.url), "utf8");
-  assert.ok(sw.includes('"js/styles.js"'), "sw.js missing js/styles.js");
-  assert.ok(sw.includes('"js/kit/unlocks.js"'), "sw.js missing js/kit/unlocks.js");
-
-  const plot = fs.readFileSync(new URL("../public/js/plot.js", import.meta.url), "utf8");
+  for (const f of ["js/styles.js", "js/outfits.js", "js/decor.js", "js/kit/unlocks.js"]) assert.ok(sw.includes(`"${f}"`), `sw.js missing ${f}`);
   for (const st of STYLES.slice(1)) {
-    assert.ok(plot.includes(`"${st.id}"`), `plot.js missing styleId "${st.id}"`);
+    assert.ok(DECOR_IDS.includes(st.id), `decor.js has no scene for "${st.id}"`);
+    assert.ok(hasOutfit(st.id), `outfits.js has no outfit for "${st.id}"`);
   }
+  const decor = fs.readFileSync(new URL("../public/js/decor.js", import.meta.url), "utf8");
+  for (const id of DECOR_IDS) assert.ok(new RegExp(`\\n    ${id}\\(\\) \\{`).test(decor), `decor.js lists "${id}" but doesn't build it`);
+});
+
+test("the home dock stays one row: the next style to earn is the closest one", () => {
+  withMemStorage(() => {
+    S.init(`garden-style-next:${Math.random()}`);
+    const starsById = () => 0;
+    const tracker = createRunTracker({ S, items: STYLES, starsById, toast: false });
+    tracker.bump("delivered", 30);
+    tracker.bump("shooed", 10);
+    assert.equal(nextUnlock(STYLES, { state: tracker.state(), starsById }).id, "bees");
+    const html = renderUnlockDock({ items: STYLES, category: "gardenStyle", label: "Garden Style", S, starsById, compact: true });
+    assert.equal((html.match(/<button/g) ?? []).length, 1, "one button, however many styles there are");
+    assert.ok(html.includes("Honeybee Apiary") && html.includes("30 / 40"));
+  });
+});
+
+test("Mary's Garden opens with 2 stars on every stage", () => {
+  const mary = styleById("mary"), all = { garden: 2, orchard: 3, herbs: 2, vigil: 2, endless: 2 };
+  assert.equal(isItemOpen(mary, { state: { stats: {}, earned: {} }, starsById: (id) => all[id] }), true);
+  assert.equal(isItemOpen(mary, { state: { stats: {}, earned: {} }, starsById: (id) => (id === "vigil" ? 1 : 2) }), false);
 });
