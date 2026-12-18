@@ -28,14 +28,14 @@ const ROBES = { monk: "#5a4030" };
 /** Every model the game asks for (whichever exist are used; his boy and girl stand in for the rest). */
 export const MODELS = ["porter-idle", "porter-walk", "monk-idle", "monk-walk", "nun-idle", "nun-walk", ...ANIMALS.flatMap((a) => [`${a}-idle`, `${a}-walk`]),
   ...["man-beard", ...KINDS].flatMap((k) => [`${k}-walk`, `${k}-idle`]),
-  ...VISITORS.filter((v) => !ANIMALS.includes(v.kind)).flatMap((v) => [`${v.id}-idle`, `${v.id}-walk`]), // (any visitor can have a character of their own: bishop-walk…)
+  ...VISITORS.filter((v) => !ANIMALS.includes(v.kind)).flatMap((v) => [`${v.id}-idle`, `${v.id}-walk`, `visitor-${v.id}-idle`, `visitor-${v.id}-walk`]), // (any visitor can have a character of their own: bishop-walk…)
   ...CARRY_SLUGS]; // what people carry (carry.js): his upload wins
 
 /** Slugs and prop category for special visitors (`pizza`, `clown`, `repair`, `heater`). */
 export function specialVisitorSpec(def) {
   if (def === "heater" || def === "repair") return { extra: def === "heater" ? ["heater", "repair"] : ["repair"], prop: "repair" };
   if (def === "pizza" || def === "clown") return { extra: [def], prop: def };
-  return { extra: [def], prop: null };
+  return { extra: [def, `visitor-${def}`], prop: null }; // `visitor-<id>`: the ones made for this game (tools/char-variation.py)
 }
 
 /** Which of his models a visitor wears, first choice first (then their kind's own). A sister's house is a convent
