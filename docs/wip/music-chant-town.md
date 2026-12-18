@@ -2,7 +2,7 @@
 
 **Branch:** `claude/project-thread-nsjgfk` (branched off `wip/season-3d`). Not on main. Merging deploys every app: ask him first.
 
-**Status (Dec 18, 8:16 PM ET Dec 17):** Music Town is on the back burner (his words: "The walk mode is interesting but it doesn't work exactly the way I imagined. We'll come back to that. And let's put the music town on the back burner for now."). Round 7 (walk mode + beach picnic) is the last state, here and in the preview artifact (claude.ai/artifact/R4grhzB8dPLnxoT4GaJehi). Not live, not merged. Acoustic pack and games music are live from main.
+**Status (Dec 17, 8:16 PM ET):** Music Town is on the back burner (his words: "The walk mode is interesting but it doesn't work exactly the way I imagined. We'll come back to that. And let's put the music town on the back burner for now."). Round 7 (walk mode + beach picnic) is the last state, here and in the preview artifact (claude.ai/artifact/R4grhzB8dPLnxoT4GaJehi). Not live, not merged. Acoustic pack and games music are live from main.
 **Next step when he picks it up:** ask how he pictured walk mode (what's different from tap-to-walk, tap-to-say-hi), then go from there. Build: `node workshop/three/music-test/make-voxel-town.mjs <out.html>`.
 
 Walk mode (round 7, his ask: orbiting feels impersonal; tap to walk, tap to meet people):
