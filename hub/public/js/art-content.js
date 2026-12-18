@@ -72,6 +72,7 @@ const CAST_VARIATIONS = {
   "05-isaac": "isaac-idle", "06-jacob": "jacob-asleep", "06-angel-up": "angel-idle", "06-angel-down": "angel-idle", "07-joseph": "joseph-coat-idle",
   "08-moses": "moses-idle", "09-people": "manna-idle", "10-joshua": "joshua-idle", "10-priests": "priest-trumpet-idle", "11-ruth": "ruth-idle",
   "11-naomi": "naomi-idle", "12-samuel": "samuel-idle", "13-jesse": "jesse-idle", "13-david": "david-young-idle",
+  "09-father": "manna-father-idle", "09-boy": "manna-boy-idle", "09-girl": "manna-girl-idle", "12-eli": "eli-idle",
   "27-magi": "magi-bearded-idle", "28-mary": "mary-idle", "28-joseph": "joseph-idle", "28-jesus": "baby-lying-idle", "28-shepherds": "shepherd-idle",
 };
 
@@ -722,6 +723,10 @@ export const CHECKLISTS = [
       { slug: "samuel-idle", label: "Samuel in his little robe", size: [16, 24], download: "variation:samuel-idle" },
       { slug: "jesse-idle", label: "Jesse the shepherd", size: [16, 24], download: "variation:jesse-idle" },
       { slug: "david-young-idle", label: "Young David with his sling", size: [16, 24], download: "variation:david-young-idle" },
+      { slug: "manna-father-idle", label: "Father gathering manna", size: [16, 24], download: "variation:manna-father-idle" },
+      { slug: "manna-boy-idle", label: "Boy with a bowl of manna", size: [16, 24], download: "variation:manna-boy-idle" },
+      { slug: "manna-girl-idle", label: "Girl with a basket of manna", size: [16, 24], download: "variation:manna-girl-idle" },
+      { slug: "eli-idle", label: "Eli, the old priest", size: [16, 24], download: "variation:eli-idle" },
       { slug: "gabriel-idle", label: "Gabriel", size: [16, 24], download: "variation:gabriel-idle" },
       { slug: "isaiah-idle", label: "Isaiah", size: [16, 24], download: "variation:isaiah-idle" },
       { slug: "zechariah-idle", label: "Zechariah", size: [16, 24], download: "variation:zechariah-idle" },

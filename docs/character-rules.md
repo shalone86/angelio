@@ -168,6 +168,10 @@ Looking up (his idea): the scenes tip only the head back, in code, so any of his
 | `samuel-idle` | his boy in a little blue robe with a white linen ephod in front |
 | `jesse-idle` | his old man, striped shepherd's cloak, head cloth, a crook |
 | `david-young-idle` | his boy in a tan tunic, his sling with a stone |
+| `manna-father-idle` | his bearded man, brown robe, headcloth, basket of manna |
+| `manna-boy-idle` | his boy, rust tunic, clay bowl of manna |
+| `manna-girl-idle` | his girl, blue dress, basket of manna |
+| `eli-idle` | his grandfather, white-and-blue priest robe, gold sash, turban |
 
 A staff stands one voxel out from the hand, so it doesn't run into the ear from the front (his note).
 

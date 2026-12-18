@@ -5,7 +5,7 @@ what exists. Made by `node tools/asset-list.mjs` (don't edit by hand); the Studi
 (angelio.org/studio/assets/). Each line: `slug`: name (how it's made; where it's used). "Not made yet" means a game or
 lesson wants it and uses a stand-in until it's made.
 
-## Characters (568)
+## Characters (576)
 
 - `abbot-idle`: The visiting abbot, standing (not made yet; Monastery Porter)
 - `abbot-walk`: The visiting abbot, walking (not made yet; Monastery Porter)
@@ -144,6 +144,7 @@ lesson wants it and uses a stand-in until it's made.
 - `eastern-priest-with-blessing-cross-idle`: Eastern Priest with blessing cross idle (pixel art; not used yet)
 - `eastern-priest-with-gospel-book-idle`: Eastern Priest with gospel book idle (pixel art; not used yet)
 - `eastern-priest-with-gospel-book-walk`: Eastern Priest with gospel book walk (pixel art; not used yet)
+- `eli-idle`: Eli, the old priest (voxel variation; not used yet)
 - `elizabeth-holding-baby-idle`: Elizabeth holding baby John (double size) (voxel variation; not used yet)
 - `elizabeth-idle`: Elizabeth (voxel variation; not used yet)
 - `eve-idle`: Eve (voxel variation; not used yet)
@@ -195,11 +196,15 @@ lesson wants it and uses a stand-in until it's made.
 - `jesse-cast-06-jacob`: Jesse Tree 6, Jacob: Jacob, asleep on a stone (voxel variation; Jesse Tree (home page, Advent))
 - `jesse-cast-07-joseph`: Jesse Tree 7, Joseph: Joseph (voxel variation; Jesse Tree (home page, Advent))
 - `jesse-cast-08-moses`: Jesse Tree 8, Moses: Moses, his sandals off (voxel variation; Jesse Tree (home page, Advent))
+- `jesse-cast-09-boy`: Jesse Tree 9, Manna in the Desert: A boy with a bowl of manna (voxel variation; Jesse Tree (home page, Advent))
+- `jesse-cast-09-father`: Jesse Tree 9, Manna in the Desert: A father gathering manna (voxel variation; Jesse Tree (home page, Advent))
+- `jesse-cast-09-girl`: Jesse Tree 9, Manna in the Desert: A girl with a basket of manna (voxel variation; Jesse Tree (home page, Advent))
 - `jesse-cast-09-people`: Jesse Tree 9, Manna in the Desert: God's people, gathering manna (voxel variation; Jesse Tree (home page, Advent))
 - `jesse-cast-10-joshua`: Jesse Tree 10, Joshua: Joshua (voxel variation; Jesse Tree (home page, Advent))
 - `jesse-cast-10-priests`: Jesse Tree 10, Joshua: Priests with trumpets (voxel variation; Jesse Tree (home page, Advent))
 - `jesse-cast-11-naomi`: Jesse Tree 11, Ruth: Naomi (voxel variation; Jesse Tree (home page, Advent))
 - `jesse-cast-11-ruth`: Jesse Tree 11, Ruth: Ruth (voxel variation; Jesse Tree (home page, Advent))
+- `jesse-cast-12-eli`: Jesse Tree 12, Samuel: Eli, the old priest (voxel variation; Jesse Tree (home page, Advent))
 - `jesse-cast-12-samuel`: Jesse Tree 12, Samuel: Samuel, listening (voxel variation; Jesse Tree (home page, Advent))
 - `jesse-cast-13-david`: Jesse Tree 14, Young David: David, the shepherd boy (voxel variation; Jesse Tree (home page, Advent))
 - `jesse-cast-13-jesse`: Jesse Tree 13, Jesse: Jesse, the shepherd of Bethlehem (voxel variation; Jesse Tree (home page, Advent))
@@ -261,6 +266,9 @@ lesson wants it and uses a stand-in until it's made.
 - `man-sit`: Man, sitting in a pew (not made yet; Mass Usher, Voxel Diorama)
 - `man-walk`: Man, walking (his voxel model; Bell Tower, Candle Rack, Garden Givers, Lesson: Who Is God? (believe), Mass Usher, Procession!, Saints Match, Sticker World)
 - `man-walk-cycle`: Man Walk Cycle (pixel art; not used yet)
+- `manna-boy-idle`: Boy with a bowl of manna (voxel variation; not used yet)
+- `manna-father-idle`: Father gathering manna (voxel variation; not used yet)
+- `manna-girl-idle`: Girl with a basket of manna (voxel variation; not used yet)
 - `manna-idle`: Gathering manna (voxel variation; not used yet)
 - `mary`: Mary (SVG; Regroup, Sticker World)
 - `mary-holding-baby-idle`: Mary holding the baby (double size) (voxel variation; Lesson: What Is Epiphany? (celebrate-3d))

@@ -6,7 +6,7 @@
 //
 //   SCENES[id] = { sky: [top, bottom], ground, props: [[model, x, z, scale?, turn?, from?]], fx: [{ kind, at, color?, from?, until? }],
 //                  cam: "push" | "orbit" | "rise" | "pan" | "tilt" (up at the sky, ground still in view) | "ladder", cast: [{ role, label, at: [x, z], turn?, lies?, look?, y? }] }
-//                  (lies: lying on a prop such as a mat, and y: up off the ground, both stay put; everyone else steps clear of props)
+//                  (lies: lying on a prop such as a mat, y: up off the ground, and stay: placed by hand in a crowded scene, all stay put; everyone else steps clear of props)
 //   model: an ornament id (its prop, without the loop) or a setting piece below (SETTING).
 //   Scene units are voxels; the ground is 48 across, centered on 0, and props stand on it (y = 0).
 import { ORNAMENTS } from "./jesse-tree.js";
@@ -49,9 +49,14 @@ export const SCENES = {
   moses: { sky: DESERT, ground: "rock", props: [["mountain", -4, -14, 0.9], ["fire-bush", 6, -2, 1.3], ["rocks", 16, 8], ["sheep", -16, 8, 0.8, 0.5], ["sheep", -12, 13, 0.7, 0.3]],
     fx: [{ kind: "fire", at: [6, 3, -2], size: 2.4, count: 160 }, { kind: "glow", at: [6, 9, -2], color: "#ffcf70" }], cam: "push",
     cast: [{ role: "moses", label: "Moses, his sandals off", at: [-9, 8], turn: 0.6 }] },
-  israelites: { sky: ["#7a9ad0", "#ffe2b0"], ground: "sand", props: [["tent", -16, -8, 0.8], ["tent", 14, -10, 0.7, 0.6], ["tent", -4, -16, 0.6, -0.3], ["palm", 19, 6, 0.8]],
+  israelites: { sky: ["#7a9ad0", "#ffe2b0"], ground: "sand", props: [["tent", -16, -8, 0.8], ["tent", 14, -10, 0.7, 0.6], ["tent", -4, -16, 0.6, -0.3], ["palm", 20, -1, 0.8]],
     fx: [{ kind: "frost", grow: true }, { kind: "pillar", at: [10, 0, -22], count: 18 }, { kind: "quail", at: [0, 14, -4], from: 0.45 }], cam: "orbit",
-    cast: [{ role: "people", label: "God's people, gathering manna", at: [2, 6] }] },
+    cast: [
+      { role: "people", label: "God's people, gathering manna", at: [8, 2], stay: true },
+      { role: "father", label: "A father gathering manna", at: [-8, -3], turn: 0.3, stay: true },
+      { role: "boy", label: "A boy with a bowl of manna", at: [-1, 10], turn: -0.3, stay: true },
+      { role: "girl", label: "A girl with a basket of manna", at: [-13, 8], turn: 0.4, stay: true },
+    ] },
   joshua: { sky: DESERT, ground: "sand", props: [["city-wall", 0, -12, 1, 0, 0, { fall: 0.62 }], ["ark-covenant", 6, 4, 0.9], ["brook", -14, 10, 0.9, 0.9], ["rocks", 18, 10]],
     fx: [{ kind: "notes", at: [8, 8, 6], from: 0.15, until: 0.7 }, { kind: "dust", at: [0, 2, -12], from: 0.62, count: 90 }], cam: "pan",
     cast: [{ role: "joshua", label: "Joshua", at: [-8, 4], turn: 0.3 }, { role: "priests", label: "Priests with trumpets", at: [14, 4], turn: -0.4 }] },
@@ -61,7 +66,10 @@ export const SCENES = {
     cast: [{ role: "ruth", label: "Ruth", at: [5, 6], turn: -0.3 }, { role: "naomi", label: "Naomi", at: [-8, 6], turn: 0.4 }] },
   samuel: { sky: INSIDE, ground: "floor", props: [["curtain", 0, -14, 1], ["ark-covenant", 0, -8, 1], ["lampstand", 13, -8, 1.1], ["mat", -12, 10]],
     fx: [{ kind: "glow", at: [13, 13, -8], color: "#ffcf70" }, { kind: "glow", at: [0, 9, -8], color: "#fff6c0", from: 0.3 }, { kind: "sparkle", at: [0, 8, -8], color: "#fff6c0", from: 0.3 }], cam: "push",
-    cast: [{ role: "samuel", label: "Samuel, listening", at: [-9, 6], turn: 0.5, look: "left" }] },
+    cast: [
+      { role: "samuel", label: "Samuel, listening", at: [-9, 6], turn: 0.5, look: "left" },
+      { role: "eli", label: "Eli, the old priest", at: [7, 11], turn: -0.6 },
+    ] },
   jesse: { sky: DUSK, ground: "field", props: [["stump", 6, -6, 1.1], ["shoot", 6, -6, 1.1, 0, 0.35, { y: 8 }], ["sheep", -16, 8, 0.8, 0.4], ["sheep", 14, 10, 0.8, -0.6], ["sheep", 18, 2, 0.7],
       ["olive", 16, -14, 0.35], ["olive", -16, -12, 0.3], ["house", -6, -22, 0.6], ["house", 6, -24, 0.5], ["hill", 0, -28]],
     fx: [{ kind: "light", at: [7, 24, -6], color: "#e8ffd0", from: 0.4 }, { kind: "sparkle", at: [7, 17, -6], color: "#d8ffb0", from: 0.4 }], cam: "push",

@@ -357,7 +357,7 @@ export function storyScene(id, his = {}) {
   for (const c of S.cast) {
     const cells = his[castSlug(id, c.role)];
     if (!cells?.length) continue;
-    const [x, z] = c.lies || c.y ? c.at : clearSpot(cells, personScale(cells), c.at[0], c.at[1], c.turn ?? 0, taken);
+    const [x, z] = c.lies || c.y || c.stay ? c.at : clearSpot(cells, personScale(cells), c.at[0], c.at[1], c.turn ?? 0, taken);
     const g = castModel(cells, isAngel(c.role), { look: c.look }); g.position.set(x, c.y ?? 0, z); g.rotation.y = c.turn ?? 0;
     scene.add(g);
   }
