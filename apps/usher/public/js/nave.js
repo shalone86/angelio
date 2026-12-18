@@ -665,25 +665,41 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
 
   // ── camera: the whole nave fits between the top bar and the speech bubble ──
   const KEEP = [[-W, 0, backZ + 4], [W, 0, backZ + 4], [-W, 0, FRONT_Z - 2], [W, 0, FRONT_Z - 2], [0, 13, FRONT_Z - 16], [-13, 0, DOORS_Z + 9], [13, 0, DOORS_Z + 9]];
-  let pad = { top: 60, bottom: 80 };
-  function resize(newPad) {
-    if (newPad) pad = newPad;
+  // the entrance at the Divine Liturgy is watched from closer: the doors of the iconostasis and the front pews
+  const FRONT_KEEP = [[-W, 0, FRONT_Z - 11], [W, 0, FRONT_Z - 11], [0, 16, FRONT_Z - 11], [-W * 0.6, 0, FRONT_Z + ROW_GAP * 1.6], [W * 0.6, 0, FRONT_Z + ROW_GAP * 1.6]];
+  const VIEWS = { full: { keep: KEEP, lookZ: -4, tilt: 0.9, back: 0.42 }, front: { keep: FRONT_KEEP, lookZ: FRONT_Z - 2, tilt: 0.78, back: 0.62 } };
+  let pad = { top: 60, bottom: 80 }, view = "full", camNow = null, camFrom = null, camTo = null, camT = 1;
+  const setCam = (c) => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
-    R.setSize(w, h, false); cam.aspect = w / h; cam.clearViewOffset();
-    const top = 1 - (2 * pad.top) / h, bottom = -1 + (2 * pad.bottom) / h, look = new THREE.Vector3(0, 0, -4), v = new THREE.Vector3();
+    cam.clearViewOffset(); cam.position.set(0, c.d * c.tilt, c.lookZ + 8 + c.d * c.back); cam.lookAt(0, 0, c.lookZ);
+    cam.setViewOffset(w, h, 0, (c.shift * h) / 2, w, h); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); camNow = c;
+  };
+  /** The nearest camera that shows every point of a view between the top bar and the speech bubble. */
+  function fit({ keep, lookZ, tilt, back }) {
+    const h = canvas.clientHeight;
+    const top = 1 - (2 * pad.top) / h, bottom = -1 + (2 * pad.bottom) / h, v = new THREE.Vector3();
+    cam.clearViewOffset();
     for (let d = 20; d < 340; d += 1) {
       // looking down steeply: the rows spread out, easier to tell apart
-      cam.position.set(0, d * 0.9, 4 + d * 0.42); cam.lookAt(look); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+      cam.position.set(0, d * tilt, lookZ + 8 + d * back); cam.lookAt(0, 0, lookZ); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
       let ok = true, lo = Infinity, hi = -Infinity;
-      for (const p of KEEP) {
+      for (const p of keep) {
         // a point behind the camera "projects" to nonsense: that view can't be the one
         if (v.set(...p).applyMatrix4(cam.matrixWorldInverse).z > -1) { ok = false; break; }
         v.set(...p).project(cam); if (Math.abs(v.x) > 0.97) ok = false; lo = Math.min(lo, v.y); hi = Math.max(hi, v.y);
       }
-      const shift = (top + bottom) / 2 - (hi + lo) / 2;
-      if (ok && hi - lo <= top - bottom) { cam.setViewOffset(w, h, 0, (shift * h) / 2, w, h); cam.updateProjectionMatrix(); return; }
+      if (ok && hi - lo <= top - bottom) return { d, shift: (top + bottom) / 2 - (hi + lo) / 2, lookZ, tilt, back };
     }
+    return { d: 340, shift: 0, lookZ, tilt, back };
   }
+  function resize(newPad) {
+    if (newPad) pad = newPad;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    R.setSize(w, h, false); cam.aspect = w / h;
+    camTo = null; setCam(fit(VIEWS[view]));
+  }
+  /** Glide the camera to a view ("full": the whole nave, "front": the iconostasis and the front pews). */
+  function look(name) { if (name === view) return; view = name; camFrom = camNow; camTo = fit(VIEWS[name]); camT = 0; setCam(camFrom); }
   resize();
 
   // ── people: everyone seated (by their id), and the family walking with you ──
@@ -772,7 +788,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
     await Promise.all(Object.values(lanes).map(async (l) => { await l.usher.goTo(l.home.x + l.dir * 2, l.home.z + 1, 20); l.usher.pose("idle"); l.usher.g.rotation.y = l.dir < 0 ? Math.PI / 2 : -Math.PI / 2; }));
     // everyone stands up when Mass begins (his note): out of the seat into the space in front of it
     if (!night) for (const [, a] of seated) if (a.now === "sit" && !a.move) a.goTo(a.g.position.x, a.g.position.z - STAND_Z, 6, "idle", "stand");
-    if (BYZ) doorsOpen = true;
+    if (BYZ) { doorsOpen = true; look("front"); later(7.4).then(() => look("full")); } // watched from close by until the priest is on his way down the aisle
     const plan = processionPlan(BYZ, seats);
     const walk = async (a, w) => {
       if (!w) { a.g.visible = false; return; }
@@ -845,6 +861,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
     pewGlow.forEach((m) => { m.material.opacity = m.userData.on ? 0.35 + 0.2 * Math.sin(time * 5) : 0; });
     for (const d of royal) { d.open += ((doorsOpen ? 1 : 0) - d.open) * Math.min(1, dt * 2.5); d.pivot.rotation.y = -d.side * d.open * 1.5; }
     for (const d of deacon) { d.open += ((deaconOpen.has(d.side) ? 1 : 0) - d.open) * Math.min(1, dt * 3.5); d.pivot.rotation.y = -d.side * d.open * 1.55; }
+    if (camTo) { camT = Math.min(1, camT + dt / 1.3); const k = camT * camT * (3 - 2 * camT), mix = {}; for (const n of Object.keys(camTo)) mix[n] = camFrom[n] + (camTo[n] - camFrom[n]) * k; setCam(mix); if (camT >= 1) camTo = null; }
     if (closeT != null) { // the style pop-up: the camera circles the usher slowly, so the whole outfit shows
       closeT += dt;
       const u = laneFor().usher.g.position, ang = 0.4 + closeT * 0.5;
@@ -854,7 +871,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   }
   let closeT = null;
   /** The camera close up on the usher (the style pop-up, app.js). */
-  function closeUp() { cam.clearViewOffset(); cam.updateProjectionMatrix(); closeT = 0; }
+  function closeUp() { camTo = null; cam.clearViewOffset(); cam.updateProjectionMatrix(); closeT = 0; }
   /** Which pew is under a point on the screen, or null. */
   function pick(px, py) {
     const rect = canvas.getBoundingClientRect();

@@ -1,7 +1,15 @@
 # Keep clear: one walking module for everything (Dec 18, 2026)
 
 **Status:** merged to main Dec 18, 2026 (his go-ahead). He will check a few lessons himself.
-**Next step:** nothing owed. Garden Givers, Procession and Convent Kitchen keep their own movement (his call, Dec 18).
+**Follow-up (Dec 18, merged to main, his go-ahead):** in two-player Mass Usher the servers came out of the
+deacon's doors behind the blue/red score counters, so it looked like the Liturgy never started. Now the camera glides
+close to the iconostasis for the entrance (`look("front")` in `nave.js`) and the counters hide. Replayed, not reproduced:
+any hang of the entrance (full church, time up, both rites). Candle Rack already uses the deacon's door for the second
+server; asked him what he saw there.
+
+![The entrance from close by](../img/usher-entrance-close.png)
+
+**Next step:** his answer about Candle Rack. Garden Givers, Procession and Convent Kitchen keep their own movement (his call, Dec 18).
 
 His note: "characters spinning around each other or clipping into things, can we have site wide code that fixes this once
 and for all? Because all my new games and videos use the same characters and code."
