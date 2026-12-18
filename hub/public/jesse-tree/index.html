@@ -28,6 +28,8 @@
   </header>
   <main>
     <div id="jt-home">
+    <a class="jt-today" id="jt-today" href="#/day/creation"><span class="jt-today-go" aria-hidden="true">▶</span>
+      <span><b id="jt-today-b">Play today's video</b><small id="jt-today-s"></small></span></a>
     <section id="jesse" class="panel jesse" aria-labelledby="jesse-h">
       <h2 id="jesse-h">🎁 Today's box</h2>
       <p class="jesse-status" id="jesse-status" aria-live="polite"></p>
@@ -65,7 +67,6 @@
       <div class="jt-course-head">
         <h2 id="jt-stories-h">📜 The 28 stories</h2>
         <p class="jt-small" id="jt-count">One for each day of Advent, read aloud. Tap one to watch it.</p>
-        <a class="btn-jesse jt-start" id="jt-start" href="#/day/creation">▶ Start with day 1</a>
       </div>
 <!-- days: made by `node tools/jesse-page.mjs` from hub/public/js/jesse-tree.js (do not edit by hand) -->
       <h3 class="jt-week">Week 1: From Creation to Joseph</h3>
@@ -287,12 +288,12 @@
       <p class="jt-sub" id="jt-sub"></p>
       <div class="jt-player" id="jt-player">
         <button type="button" class="jt-bigplay" id="jt-bigplay" hidden aria-label="Play the story">▶</button>
+        <button type="button" class="jt-pause" id="jt-pause" hidden aria-label="Pause the story">⏸</button>
         <p class="jesse-caption jt-caption" id="jt-caption" aria-hidden="true"></p>
         <p class="jesse-nosound" id="jt-nosound" hidden>🔇 No sound here. Turn the volume up, or open this page in your web browser.</p>
       </div>
-      <p class="jt-actions"><button type="button" class="btn-jesse jt-again" id="jt-again">↻ Watch again</button>
-        <a class="btn-jesse" id="jt-next" href="#/">Next story ▶</a></p>
-      <div class="jt-upnext" id="jt-upnext" hidden aria-live="polite"></div>
+      <div class="jt-upnext" id="jt-done" hidden aria-live="polite"></div>
+      <p class="jt-actions"><button type="button" class="btn-jesse jt-again" id="jt-again">↻ Watch again</button></p>
       <div class="jt-card">
         <p class="jt-ref" id="jt-ref"></p>
         <p id="jt-line"></p>

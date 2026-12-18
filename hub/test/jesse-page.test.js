@@ -26,9 +26,11 @@ test("search engines may index it, and it says what it is", () => {
 
 test("it has the tree on top, the intro video, the stories like a course and a screen for one story", () => {
   assert.match(html, /<video [^>]*src="https:\/\/angelio\.org\/watch\/media\/[^"]+\.mp4"/);
-  assert.ok(html.indexOf('id="jesse"') < html.indexOf('id="jt-stories-h"'), "the tree with its boxes comes first");
-  for (const id of ["jesse-stage", "jesse-status", "jesse-open", "jesse-hang", "jesse-tray", "jesse-card", "jt-home", "jt-start", "jt-lesson", "jt-back",
-    "jt-player", "jt-bigplay", "jt-caption", "jt-again", "jt-next", "jt-upnext", "jt-jesus"]) {
+  assert.ok(html.indexOf('id="jt-today"') < html.indexOf('id="jesse"'), "the big Play today's video button is on top");
+  assert.ok(html.indexOf('id="jesse"') < html.indexOf('id="jt-stories-h"'), "the tree with its boxes comes before the list");
+  assert.ok(!/jt-next|Next story/.test(html), "one story a day: no Next button");
+  for (const id of ["jesse-stage", "jesse-status", "jesse-open", "jesse-hang", "jesse-tray", "jesse-card", "jt-home", "jt-today", "jt-lesson", "jt-back",
+    "jt-player", "jt-bigplay", "jt-caption", "jt-pause", "jt-again", "jt-done", "jt-jesus"]) {
     assert.ok(html.includes(`id="${id}"`), id);
   }
 });

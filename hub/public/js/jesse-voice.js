@@ -6,6 +6,7 @@
 // group) is all it takes. Kept small on purpose: kit/tts.js would bring the games' whole store onto the home page.
 //
 //   const voice = jesseVoice(); await voice.say("Abraham. God called Abraham…"); voice.stop();
+//   voice.pause(); voice.resume();   // hold the reading and pick it up again (the story player's ⏸)
 
 import { STORY } from "./jesse-tree.js";
 
@@ -47,6 +48,10 @@ export function clipUrl(index, sentence, want = local("angelio:voice") || "f", c
  */
 export function jesseVoice({ online = true, onSilent = () => {}, onSound = () => {} } = {}) {
   let index = null, run = 0;
+  // pause(): `held` until resume(). A recording stops where it is; the device's voice starts its sentence again
+  // (phones can't pause it). `waiting`: what resume() wakes up.
+  let held = false, cut = false, clipOn = null, clipEnd = null, waiting = [];
+  const unheld = () => (held ? new Promise((r) => waiting.push(r)) : null);
   const synth = typeof speechSynthesis !== "undefined" ? speechSynthesis : null;
   let voices = [];
   const loadVoices = () => { try { voices = synth.getVoices() || []; } catch { /* none */ } };
@@ -61,11 +66,16 @@ export function jesseVoice({ online = true, onSilent = () => {}, onSound = () =>
   }
   const play = (url) => new Promise((res, rej) => {
     if (!player) return rej(new Error("no audio"));
-    const done = () => { player.onended = player.onpause = player.onerror = null; clearTimeout(t); res(); };
-    const t = setTimeout(done, 20000);
-    player.onended = player.onpause = done;
+    let t = 0;
+    const done = () => { player.onended = player.onpause = player.onerror = null; clearTimeout(t); clipOn = clipEnd = null; res(); };
+    const arm = () => { clearTimeout(t); t = setTimeout(done, 20000); };
+    arm();
+    player.onended = done;
+    player.onpause = () => { if (held) clearTimeout(t); else done(); };
     player.onerror = () => { done(); rej(new Error("clip")); };
     player.src = url;
+    clipEnd = done;
+    clipOn = () => { arm(); player.play().catch(done); }; // resume() carries on from where it stopped
     player.play().then(() => onSound()).catch((e) => { done(); rej(e); });
   });
   // the device's own voice. Started straight from the tap (no await before it), or phones won't let it speak.
@@ -96,6 +106,8 @@ export function jesseVoice({ online = true, onSilent = () => {}, onSound = () =>
     try { if (player) { player.muted = true; player.src = SILENCE; player.play().then(() => { player.pause(); player.muted = false; }, () => { player.muted = false; }); } } catch { /* fine */ }
   }
   async function sayOne(s, id) {
+    if (held) await unheld(); // (no wait otherwise: the device's voice must start inside the tap)
+    if (id !== run) return;
     const clip = clipUrl(index, s);
     if (clip) { try { await play(clip); return; } catch { /* the voice below */ } }
     if (id !== run) return;
@@ -104,6 +116,7 @@ export function jesseVoice({ online = true, onSilent = () => {}, onSound = () =>
         const r = await fetch(`/snap/api/tts?${new URLSearchParams({ text: s, voice: "", v: "4" })}`);
         if (!r.ok) throw new Error("voice");
         const url = URL.createObjectURL(await r.blob());
+        if (held) await unheld();
         if (id !== run) return;
         await play(url); return;
       } catch { serverOk = false; }
@@ -115,10 +128,31 @@ export function jesseVoice({ online = true, onSilent = () => {}, onSound = () =>
       const id = ++run;
       this.stop(false); unlock();
       // (once the device voice can't be heard, the rest of this text isn't tried: the page says why instead)
-      for (const s of sentences(text)) { if (id !== run || (await sayOne(s, id)) === "silent") return; }
+      for (const s of sentences(text)) {
+        let how;
+        do { cut = false; if (id !== run) return; how = await sayOne(s, id); } while (cut && id === run); // paused mid-sentence: say it again
+        if (how === "silent") return;
+      }
     },
+    /** Hold the reading (the story's ⏸); resume() picks it up. stop() and say() end a pause. */
+    pause() {
+      if (held) return;
+      held = true;
+      try { if (player && !player.paused) player.pause(); } catch { /* ignore */ }
+      try { if (synth && (synth.speaking || synth.pending)) { cut = true; synth.cancel(); } } catch { /* no voice */ }
+    },
+    resume() {
+      if (!held) return;
+      held = false;
+      clipOn?.();
+      for (const r of waiting.splice(0)) r();
+    },
+    get paused() { return held; },
     stop(bump = true) {
       if (bump) run++;
+      if (held) clipEnd?.(); // a paused recording is let go
+      held = false; cut = false;
+      for (const r of waiting.splice(0)) r();
       try { if (player && !player.paused) player.pause(); } catch { /* ignore */ }
       try { if (synth && (synth.speaking || synth.pending)) synth.cancel(); } catch { /* no voice */ }
     },
