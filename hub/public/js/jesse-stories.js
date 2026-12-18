@@ -61,3 +61,25 @@ export async function storyPlayer(box, voice, { onEnd = () => {} } = {}) {
     get playing() { return cur; },
   };
 }
+
+/**
+ * Still pictures of the scenes, for the list of stories (like Watch & Sing's lesson pictures, but drawn here so his own
+ * people show up as soon as he uploads them): thumb(id) → a JPEG data URL of the scene near its end, or null.
+ * One small renderer draws them all, one at a time.
+ */
+export async function sceneThumbs(w = 320, h = 180) {
+  const THREE = T();
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  renderer.setPixelRatio(1); renderer.setSize(w, h, false);
+  const his = await loadHis();
+  return (id) => {
+    const view = storyScene(id, his);
+    if (!view) return null;
+    view.camera.aspect = w / h; view.camera.fov = 40; view.camera.updateProjectionMatrix();
+    view.update(0.95, 3);
+    renderer.render(view.scene, view.camera);
+    const url = renderer.domElement.toDataURL("image/jpeg", 0.8);
+    view.dispose();
+    return url;
+  };
+}

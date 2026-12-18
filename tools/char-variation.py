@@ -1442,6 +1442,164 @@ def joseph_coat_idle():
     h, k, p, f = clergy(COAT, "#6b2a7a")
     return h, k, p, [[(x, y, z, COAT[(x + z) % 4] if c in COAT else c) for x, y, z, c in fr] for fr in f]
 
+
+# ---- Jesse Tree, week 2 (Dec 18, 2026): Moses to young David. Held things stay put while the head bobs on idle.
+SKIN = "#cccc99"
+
+
+def hand_spots(f):
+    """His hands: the skin below the head (the arms hang at the sides), as (x, y, z)."""
+    top, _ = head_at(f)
+    return [(x, y, z) for x, y, z, c in f if c == SKIN and z < top - 3]
+
+
+def one_hand(f, side=1):
+    """The lowest skin voxel on one side (side 1: larger x, -1: smaller x), the hand that holds a staff or a sheaf."""
+    hs = hand_spots(f)
+    edge = max(x for x, _, _ in hs) if side > 0 else min(x for x, _, _ in hs)
+    return min((h for h in hs if h[0] == edge), key=lambda h: (h[2], h[1]))
+
+
+def in_front(frames, things):
+    """holding(), then everything moved back if a held thing came out in front of y = 0 (the same for every frame)."""
+    out = holding(frames, things)
+    lo = min(y for f in out for _, y, _, _ in f)
+    return [[(x, y - lo, z, c) for x, y, z, c in f] for f in out] if lo < 0 else out
+
+
+def staff_for(frames, side=1, crook=True, color=ROD):
+    """A tall staff in one hand, just in front of it, reaching above the head; a shepherd's crook bends forward at the top.
+    It stands one voxel out from the hand, so it doesn't run into the ear from the front (his note, Dec 18)."""
+    hx, hy, hz = one_hand(frames[0], side)
+    hx += side
+    top = max(head_at(f)[0] for f in frames)
+    pole = [(hx, hy - 1, z, color) for z in range(0, top + 1)]
+    if crook: pole += [(hx, hy - 2, top + 1, color), (hx, hy - 3, top + 1, color), (hx, hy - 3, top, color)]
+    return pole
+
+
+def cap_on(frames, cap):
+    """A cap that replaces his crown of hair (like put_hat), from voxels drawn on his man's head (crown at z 7)."""
+    out = []
+    for f in frames:
+        top, dx = head_at(f)
+        hv = {(x + dx, y, z + top - 7): c for x, y, z, c in cap}
+        keep = [v for v in f if v[:3] not in hv and not (v[2] == top and dx + 1 <= v[0] <= dx + 5)]
+        out.append(keep + [(*k, c) for k, c in hv.items()])
+    return out
+
+
+def bare(frames):
+    """Barefoot: his shoes become skin."""
+    return [[(x, y, z, SKIN if c == SHOES else c) for x, y, z, c in f] for f in frames]
+
+
+def veiled(frames, veil):
+    """His woman's own veil (woman_veil's rule): the hair on top and down the back becomes cloth; the hair beside her
+    face still shows."""
+    out = []
+    for f in frames:
+        top = head_at(f)[0]
+        out.append([(x, y, z, veil if c == HAIR and (z >= top - 1 or (y >= 5 and z >= top - 4)) else c) for x, y, z, c in f])
+    return out
+
+
+def moses_idle():
+    """Moses at the burning bush (Exodus 3:5): his old man, gray beard, a dark red robe under a brown mantle, a white head
+    cloth with a red cord, barefoot, holding his shepherd's staff."""
+    h, k, p, f = robe_with(old_man_idle()[3], ["#8a2a2a", "#8a2a2a", "#8a2a2a", "#6b4a2b"], "#5a3b26", beard="#aaaaaa")
+    f = headcloth(f, cloth="#efe9dc", band="#8a2a2a")
+    y0 = min(y for x, y, z, c in f[0] if z == 0)
+    toes = [(x, y0 - 1, 0, SKIN) for x in (2, 4)]  # bare toes peeking out under the robe
+    return h, k, p, in_front(f, staff_for(f, crook=False) + toes)
+
+
+def manna_idle():
+    """God's people gathering manna (Exodus 16): his woman in an olive dress, a cream head cloth, a basket of manna held
+    in front in both hands (his woman's veil, in cream)."""
+    h, k, p, f = dressed_as("woman-idle", "#6f8a4a", shoes=LEATHER, belt=CORD_B)
+    f = veiled(f, "#d8c7a0")
+    hs = hand_spots(f[0])
+    x0, x1 = min(x for x, _, _ in hs), max(x for x, _, _ in hs)
+    hz = min(z for _, _, z in hs)
+    y0 = min(y for _, y, _ in hs) - 1
+    basket = [(x, y, hz - 1 if hz else hz, "#a0703a") for x in range(x0 + 1, x1) for y in (y0, y0 - 1, y0 - 2)] if hz else []
+    rim = [(x, y, hz, "#8a5a2e" if x in (x0 + 1, x1 - 1) or y in (y0, y0 - 2) else "#f8f4e8") for x in range(x0 + 1, x1) for y in (y0, y0 - 1, y0 - 2)]
+    return h, k, p, in_front(f, basket + rim)
+
+
+def joshua_idle():
+    """Joshua: his bearded man in a red tunic with a leather breastplate, leather sandals and belt, and a bronze helmet."""
+    h, k, p, f = dressed_as("man-beard-idle", "#9a2a2a", shoes=LEATHER, belt=LEATHER)
+    out = []
+    for fr in f:
+        front = {}
+        for x, y, z, c in fr:
+            if c == "#9a2a2a" and 2 <= x <= 4: front[(x, z)] = min(front.get((x, z), 99), y)
+        out.append([(x, y, z, "#7a5532" if c == "#9a2a2a" and front.get((x, z)) == y else c) for x, y, z, c in fr])
+    helmet = box(1, 5, 2, 5, 7, 7, "#b8863a") + [(3, y, 8, "#b8863a") for y in (3, 4)] + [(x, 2, 6, "#8a6428") for x in (1, 5)]
+    return h, k, p, cap_on(out, helmet)
+
+
+def priest_trumpet_idle():
+    """A priest at Jericho (Joshua 6:4): his bearded man in a white linen robe with a blue sash and a white turban,
+    holding a ram's horn trumpet that curls up and forward."""
+    h, k, p, f = with_hat(lambda: clergy(["#f4f1e8"] * 4, "#2f5fae", beard=True), "turban")
+    hx, hy, hz = one_hand(f[0], -1)
+    horn = [(hx, hy - 1, hz, "#d8c08a"), (hx, hy - 2, hz + 1, "#d8c08a"), (hx, hy - 2, hz + 2, "#cdb27a"),
+            (hx, hy - 3, hz + 3, "#b8945a"), (hx, hy - 3, hz + 2, "#b8945a")]
+    return h, k, p, in_front(f, horn)
+
+
+def ruth_idle():
+    """Ruth gleaning in the barley field (Ruth 2): his woman in a teal dress and his woman's veil in cream, holding
+    a sheaf of barley upright in one hand."""
+    h, k, p, f = dressed_as("woman-idle", "#3f7a8a", shoes=LEATHER, belt="#c8a060")
+    f = veiled(f, "#e6d8b5")
+    hx, hy, hz = one_hand(f[0], 1)
+    sheaf = [(hx, hy - 1, z, "#d9b44a") for z in range(max(0, hz - 1), hz + 3)] + [(hx, hy - 1, hz, "#8a5a2e")]
+    sheaf += [(hx, hy - 2, z, "#e8c860") for z in (hz + 2, hz + 3)] + [(hx, hy - 1, hz + 3, "#e8c860")]
+    return h, k, p, in_front(f, sheaf)
+
+
+def naomi_idle():
+    """Naomi: his old woman, her gray hair under a dark blue veil, a brown dress (Elizabeth's way, other colors)."""
+    head_b, kids, pal, gm = old_woman_idle()
+    recolor = lambda c: "#2f3f5a" if c in GRAY or c == HAIR else "#6a5440" if c in (DRESS, SHOES) else "#3a2c20" if c == BELT else c
+    return head_b, kids, pal, [[(x, y, z, recolor(c)) for x, y, z, c in f if c != INSIDE] for f in gm]
+
+
+def samuel_idle():
+    """The boy Samuel serving in the house of the Lord (1 Samuel 2:18-19): his boy in the little blue robe his mother
+    made him, with a white linen ephod over the front."""
+    h, k, p, f = dressed_as("child-idle", "#3a5fa0", shoes=LEATHER, belt=LINEN)
+    out = []
+    for fr in f:
+        front = {}
+        for x, y, z, c in fr:
+            if c == "#3a5fa0" and 2 <= x <= 4: front[(x, z)] = min(front.get((x, z), 99), y)
+        out.append([(x, y, z, LINEN if c == "#3a5fa0" and front.get((x, z)) == y else c) for x, y, z, c in fr])
+    return h, k, p, out
+
+
+def jesse_idle():
+    """Jesse of Bethlehem, the shepherd: his old man, gray beard, a striped brown and cream shepherd's cloak, a head
+    cloth, and a shepherd's crook."""
+    STRIPE = "#010203"  # a stand-in, striped below
+    h, k, p, f = robe_with(old_man_idle()[3], ["#6b4a2b", STRIPE, STRIPE, STRIPE], CORD_B, beard="#aaaaaa")
+    f = [[(x, y, z, ("#6b4a2b", "#d8c7a0")[x % 2] if c == STRIPE else c) for x, y, z, c in fr] for fr in f]
+    f = headcloth(f, cloth="#d8c7a0", band="#3a2c20")
+    return h, k, p, in_front(f, staff_for(f))
+
+
+def david_young_idle():
+    """Young David the shepherd boy (1 Samuel 17:40): his boy in a tan tunic and leather belt, his sling in one hand
+    (cord, pouch and a smooth stone)."""
+    h, k, p, f = dressed_as("child-idle", "#c8a070", shoes=LEATHER, belt=LEATHER)
+    hx, hy, hz = one_hand(f[0], 1)
+    sling = [(hx, hy - 1, hz, "#5a3b26"), (hx, hy - 2, hz, "#8a5a2e"), (hx, hy - 2, hz + 1, "#9a9a9a")]
+    return h, k, p, in_front(f, sling)
+
 MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old-man-poses": old_man_poses,
           "grandmother-poses": grandmother_poses, "priest-poses": priest_poses,
           "server-poses": lambda: server_poses(False), "east-server-poses": lambda: server_poses(True),
@@ -1520,6 +1678,9 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "adam-idle": adam_idle, "eve-idle": eve_idle, "noah-idle": noah_idle, "abraham-idle": abraham_idle,
           "isaac-idle": isaac_idle,
           "jacob-asleep": lambda: lying(jacob_idle), "joseph-coat-idle": joseph_coat_idle,
+          "moses-idle": moses_idle, "manna-idle": manna_idle, "joshua-idle": joshua_idle, "priest-trumpet-idle": priest_trumpet_idle,
+          "ruth-idle": ruth_idle, "naomi-idle": naomi_idle, "samuel-idle": samuel_idle, "jesse-idle": jesse_idle,
+          "david-young-idle": david_young_idle,
           "east-bishop-liturgy-idle": lambda: with_hat(lambda: recolor_top("east-priest-phelonion-idle", omophorion), "mitre-east")}
 
 if __name__ == "__main__":

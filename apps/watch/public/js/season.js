@@ -65,6 +65,15 @@ export function seasonOn(date = new Date()) {
   return SEASONS.ordinary;
 }
 
+/** Is the Jesse Tree out on the shelves (Watch & Sing's courses)? From four weeks before the First Sunday of Advent
+ *  through Christmas Day; the rest of the year only its own page has it (angelio.org/jesse-tree/, for a direct link). */
+export function jesseTreeShows(date = new Date()) {
+  const t = dayOf(date);
+  if (t == null) return false;
+  const y = new Date(t).getUTCFullYear();
+  return t >= adventStart(y) - 28 * DAY && t <= utc(y, 12, 25);
+}
+
 /** A list of season ids with anything unknown dropped (and repeats); undefined if it isn't a list at all. */
 export function cleanSeasons(v) {
   if (!Array.isArray(v)) return undefined;

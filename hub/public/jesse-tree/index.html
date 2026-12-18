@@ -27,18 +27,7 @@
     <h1>🌿 The Jesse Tree</h1>
   </header>
   <main>
-    <section class="panel jt-intro">
-      <p class="jt-lede">The Jesse Tree is one big story, from Creation to the birth of Jesus. Each day of Advent you read one
-        Bible story, see how it points to Jesus, and hang an ornament for it on the tree. It is named for Jesse, King David's
-        father: Isaiah promised that a new shoot would grow from the stump of Jesse, and that shoot is Jesus.</p>
-      <div class="jt-video">
-        <!-- What Is a Jesse Tree? (his 2023 video, from Watch & Sing). His 3D click-along takes its place once he approves it. -->
-        <video controls playsinline preload="metadata" poster="https://angelio.org/watch/media/images/size/w600/2023/11/what-s-a-jesse-tree2.jpg"
-          src="https://angelio.org/watch/media/files/2023/11/Short-Version-What-is-the-Jesse-Tree.mp4"></video>
-      </div>
-      <p class="jt-small">▶ <b>What is a Jesse Tree?</b> A short video. <a href="/watch/#/lesson/what-is-a-jesse-tree">Watch it in Watch &amp; Sing</a>, with a quiz.</p>
-    </section>
-
+    <div id="jt-home">
     <section id="jesse" class="panel jesse" aria-labelledby="jesse-h">
       <h2 id="jesse-h">🎁 Today's box</h2>
       <p class="jesse-status" id="jesse-status" aria-live="polite"></p>
@@ -60,195 +49,255 @@
       </div>
     </section>
 
+    <section class="panel jt-intro" aria-label="What is the Jesse Tree?">
+      <p class="jt-lede">The Jesse Tree is one big story, from Creation to the birth of Jesus. Each day of Advent you read one
+        Bible story, see how it points to Jesus, and hang an ornament for it on the tree. It is named for Jesse, King David's
+        father: Isaiah promised that a new shoot would grow from the stump of Jesse, and that shoot is Jesus.</p>
+      <div class="jt-video">
+        <!-- What Is a Jesse Tree? (his 2023 video, from Watch & Sing). His 3D click-along takes its place once he approves it. -->
+        <video controls playsinline preload="metadata" poster="https://angelio.org/watch/media/images/size/w600/2023/11/what-s-a-jesse-tree2.jpg"
+          src="https://angelio.org/watch/media/files/2023/11/Short-Version-What-is-the-Jesse-Tree.mp4"></video>
+      </div>
+      <p class="jt-small">▶ <b>What is a Jesse Tree?</b> A short video. <a href="/watch/#/lesson/what-is-a-jesse-tree">Watch it in Watch &amp; Sing</a>, with a quiz.</p>
+    </section>
+
     <section class="panel jt-stories" aria-labelledby="jt-stories-h">
-      <h2 id="jt-stories-h">📜 All 28 stories</h2>
-      <p class="jt-small">Tap ▶ to watch any day's story, read aloud.</p>
-      <div class="jt-player" id="jt-player" hidden>
-        <button type="button" class="jesse-skip" id="jt-stop">✕ Close</button>
-        <p class="jesse-caption jt-caption" id="jt-caption"></p>
+      <div class="jt-course-head">
+        <h2 id="jt-stories-h">📜 The 28 stories</h2>
+        <p class="jt-small" id="jt-count">One for each day of Advent, read aloud. Tap one to watch it.</p>
+        <a class="btn-jesse jt-start" id="jt-start" href="#/day/creation">▶ Start with day 1</a>
       </div>
 <!-- days: made by `node tools/jesse-page.mjs` from hub/public/js/jesse-tree.js (do not edit by hand) -->
       <h3 class="jt-week">Week 1: From Creation to Joseph</h3>
-      <ol class="jt-days" start="1">
-        <li class="jt-day" id="day-1" data-id="creation">
-          <button type="button" class="jt-play" data-play="creation" aria-label="Watch day 1: Creation">▶</button>
-          <div><h4><span class="jt-n">Day 1 · Sunday</span> Creation</h4>
-          <p class="jt-ref">📖 Genesis 1:1-3 <span class="jt-to">→ John 1:1-3, 14</span></p>
-          <p>In the beginning, God made the heavens and the earth.</p>
-          <p class="jesse-jesus">Jesus was with God in the beginning, and everything was made through him. At Christmas, the one who made everything became a little baby.</p></div></li>
-        <li class="jt-day" id="day-2" data-id="adam-eve">
-          <button type="button" class="jt-play" data-play="adam-eve" aria-label="Watch day 2: Adam and Eve">▶</button>
-          <div><h4><span class="jt-n">Day 2 · Monday</span> Adam and Eve</h4>
-          <p class="jt-ref">📖 Genesis 3:15 <span class="jt-to">→ Romans 5:19</span></p>
-          <p>God made Adam and Eve, the first man and woman. They disobeyed God, but right away God promised a child who would strike the snake&#39;s head.</p>
-          <p class="jesse-jesus">Jesus is that promised Savior. He obeyed God where Adam disobeyed, and Mary said yes where Eve said no.</p></div></li>
-        <li class="jt-day" id="day-3" data-id="noah">
-          <button type="button" class="jt-play" data-play="noah" aria-label="Watch day 3: Noah">▶</button>
-          <div><h4><span class="jt-n">Day 3 · Tuesday</span> Noah</h4>
-          <p class="jt-ref">📖 Genesis 6:18-19; 9:13 <span class="jt-to">→ 1 Peter 3:20-21</span></p>
-          <p>God told Noah to build an ark and bring two of every animal. After the flood, God put a rainbow in the sky as a sign of his promise.</p>
-          <p class="jesse-jesus">The ark carried Noah&#39;s family safely through the water. In Baptism, Jesus carries us safely through the water too.</p></div></li>
-        <li class="jt-day" id="day-4" data-id="abraham">
-          <button type="button" class="jt-play" data-play="abraham" aria-label="Watch day 4: Abraham">▶</button>
-          <div><h4><span class="jt-n">Day 4 · Wednesday</span> Abraham</h4>
-          <p class="jt-ref">📖 Genesis 12:1-3; 15:5 <span class="jt-to">→ Matthew 1:1; Galatians 3:16</span></p>
-          <p>God called Abraham to a new land and promised him a great family, more than the stars.</p>
-          <p class="jesse-jesus">God promised to bless the whole world through Abraham&#39;s family. That blessing is Jesus.</p></div></li>
-        <li class="jt-day" id="day-5" data-id="isaac">
-          <button type="button" class="jt-play" data-play="isaac" aria-label="Watch day 5: Isaac">▶</button>
-          <div><h4><span class="jt-n">Day 5 · Thursday</span> Isaac</h4>
-          <p class="jt-ref">📖 Genesis 22:6-8, 13 <span class="jt-to">→ John 1:29</span></p>
-          <p>Isaac carried the wood up the mountain, and Abraham said God would provide. God gave Abraham a ram caught in a bush, and Isaac was safe.</p>
-          <p class="jesse-jesus">Isaac carried the wood up the hill, like Jesus carried the wood of the cross. Jesus is the Lamb that God gives us.</p></div></li>
-        <li class="jt-day" id="day-6" data-id="jacob">
-          <button type="button" class="jt-play" data-play="jacob" aria-label="Watch day 6: Jacob">▶</button>
-          <div><h4><span class="jt-n">Day 6 · Friday</span> Jacob</h4>
-          <p class="jt-ref">📖 Genesis 28:12 <span class="jt-to">→ John 1:51</span></p>
-          <p>Jacob dreamed of a ladder to heaven, with angels going up and down. His twelve sons became the twelve tribes of Israel.</p>
-          <p class="jesse-jesus">Jesus said the angels would go up and down on him, because Jesus joins heaven and earth.</p></div></li>
-        <li class="jt-day" id="day-7" data-id="joseph-egypt">
-          <button type="button" class="jt-play" data-play="joseph-egypt" aria-label="Watch day 7: Joseph">▶</button>
-          <div><h4><span class="jt-n">Day 7 · Saturday</span> Joseph</h4>
-          <p class="jt-ref">📖 Genesis 37:28; 50:20</p>
-          <p>Joseph&#39;s brothers sold him for silver, but God was with him in Egypt. Joseph saved his family from hunger, and he forgave his brothers.</p>
-          <p class="jesse-jesus">Jesus was betrayed for silver too, and God brought great good out of it. Jesus forgives us and saves us, and he feeds us with himself, the Bread of Life.</p></div></li>
+      <ol class="course-list jt-days" start="1">
+        <li id="day-1" data-id="creation"><a class="course-item jt-day" href="#/day/creation" data-play="creation">
+          <span class="num" data-n="1">1</span>
+          <span class="jt-thumb"><img alt="" data-thumb="creation" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 1 · Sunday</span> <b class="jt-name">Creation</b>
+          <span class="jt-ref">📖 Genesis 1:1-3 <span class="jt-to">→ John 1:1-3, 14</span></span>
+          <span class="jt-line">In the beginning, God made the heavens and the earth.</span>
+          <span class="jt-jesus">Jesus was with God in the beginning, and everything was made through him. At Christmas, the one who made everything became a little baby.</span></span></a></li>
+        <li id="day-2" data-id="adam-eve"><a class="course-item jt-day" href="#/day/adam-eve" data-play="adam-eve">
+          <span class="num" data-n="2">2</span>
+          <span class="jt-thumb"><img alt="" data-thumb="adam-eve" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 2 · Monday</span> <b class="jt-name">Adam and Eve</b>
+          <span class="jt-ref">📖 Genesis 3:15 <span class="jt-to">→ Romans 5:19</span></span>
+          <span class="jt-line">God made Adam and Eve, the first man and woman. They disobeyed God, but right away God promised a child who would strike the snake&#39;s head.</span>
+          <span class="jt-jesus">Jesus is that promised Savior. He obeyed God where Adam disobeyed, and Mary said yes where Eve said no.</span></span></a></li>
+        <li id="day-3" data-id="noah"><a class="course-item jt-day" href="#/day/noah" data-play="noah">
+          <span class="num" data-n="3">3</span>
+          <span class="jt-thumb"><img alt="" data-thumb="noah" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 3 · Tuesday</span> <b class="jt-name">Noah</b>
+          <span class="jt-ref">📖 Genesis 6:18-19; 9:13 <span class="jt-to">→ 1 Peter 3:20-21</span></span>
+          <span class="jt-line">God told Noah to build an ark and bring two of every animal. After the flood, God put a rainbow in the sky as a sign of his promise.</span>
+          <span class="jt-jesus">The ark carried Noah&#39;s family safely through the water. In Baptism, Jesus carries us safely through the water too.</span></span></a></li>
+        <li id="day-4" data-id="abraham"><a class="course-item jt-day" href="#/day/abraham" data-play="abraham">
+          <span class="num" data-n="4">4</span>
+          <span class="jt-thumb"><img alt="" data-thumb="abraham" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 4 · Wednesday</span> <b class="jt-name">Abraham</b>
+          <span class="jt-ref">📖 Genesis 12:1-3; 15:5 <span class="jt-to">→ Matthew 1:1; Galatians 3:16</span></span>
+          <span class="jt-line">God called Abraham to a new land and promised him a great family, more than the stars.</span>
+          <span class="jt-jesus">God promised to bless the whole world through Abraham&#39;s family. That blessing is Jesus.</span></span></a></li>
+        <li id="day-5" data-id="isaac"><a class="course-item jt-day" href="#/day/isaac" data-play="isaac">
+          <span class="num" data-n="5">5</span>
+          <span class="jt-thumb"><img alt="" data-thumb="isaac" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 5 · Thursday</span> <b class="jt-name">Isaac</b>
+          <span class="jt-ref">📖 Genesis 22:6-8, 13 <span class="jt-to">→ John 1:29</span></span>
+          <span class="jt-line">Isaac carried the wood up the mountain, and Abraham said God would provide. God gave Abraham a ram caught in a bush, and Isaac was safe.</span>
+          <span class="jt-jesus">Isaac carried the wood up the hill, like Jesus carried the wood of the cross. Jesus is the Lamb that God gives us.</span></span></a></li>
+        <li id="day-6" data-id="jacob"><a class="course-item jt-day" href="#/day/jacob" data-play="jacob">
+          <span class="num" data-n="6">6</span>
+          <span class="jt-thumb"><img alt="" data-thumb="jacob" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 6 · Friday</span> <b class="jt-name">Jacob</b>
+          <span class="jt-ref">📖 Genesis 28:12 <span class="jt-to">→ John 1:51</span></span>
+          <span class="jt-line">Jacob dreamed of a ladder to heaven, with angels going up and down. His twelve sons became the twelve tribes of Israel.</span>
+          <span class="jt-jesus">Jesus said the angels would go up and down on him, because Jesus joins heaven and earth.</span></span></a></li>
+        <li id="day-7" data-id="joseph-egypt"><a class="course-item jt-day" href="#/day/joseph-egypt" data-play="joseph-egypt">
+          <span class="num" data-n="7">7</span>
+          <span class="jt-thumb"><img alt="" data-thumb="joseph-egypt" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 7 · Saturday</span> <b class="jt-name">Joseph</b>
+          <span class="jt-ref">📖 Genesis 37:28; 50:20</span>
+          <span class="jt-line">Joseph&#39;s brothers sold him for silver, but God was with him in Egypt. Joseph saved his family from hunger, and he forgave his brothers.</span>
+          <span class="jt-jesus">Jesus was betrayed for silver too, and God brought great good out of it. Jesus forgives us and saves us, and he feeds us with himself, the Bread of Life.</span></span></a></li>
       </ol>
       <h3 class="jt-week">Week 2: From Moses to David</h3>
-      <ol class="jt-days" start="8">
-        <li class="jt-day" id="day-8" data-id="moses">
-          <button type="button" class="jt-play" data-play="moses" aria-label="Watch day 8: Moses">▶</button>
-          <div><h4><span class="jt-n">Day 8 · Sunday</span> Moses</h4>
-          <p class="jt-ref">📖 Exodus 3:14; 12:13 <span class="jt-to">→ John 8:58; 1 Corinthians 5:7</span></p>
-          <p>God spoke to Moses from a bush that burned but did not burn up. He told Moses his name: I AM.</p>
-          <p class="jesse-jesus">Jesus said: before Abraham came to be, I AM. Jesus is our Passover Lamb, who leads us out of sin and into God&#39;s freedom.</p></div></li>
-        <li class="jt-day" id="day-9" data-id="israelites">
-          <button type="button" class="jt-play" data-play="israelites" aria-label="Watch day 9: Manna in the Desert">▶</button>
-          <div><h4><span class="jt-n">Day 9 · Monday</span> Manna in the Desert</h4>
-          <p class="jt-ref">📖 Exodus 16:4, 14-15 <span class="jt-to">→ John 6:31-35, 48-51</span></p>
-          <p>God&#39;s people were hungry in the desert, so every morning God sent them bread from heaven, called manna.</p>
-          <p class="jesse-jesus">Jesus said: I am the bread of life. He feeds us with himself in the Eucharist. And baby Jesus was born in Bethlehem, which means house of bread.</p></div></li>
-        <li class="jt-day" id="day-10" data-id="joshua">
-          <button type="button" class="jt-play" data-play="joshua" aria-label="Watch day 10: Joshua">▶</button>
-          <div><h4><span class="jt-n">Day 10 · Tuesday</span> Joshua</h4>
-          <p class="jt-ref">📖 Joshua 1:9; 3:17; 6:20 <span class="jt-to">→ Matthew 1:21</span></p>
-          <p>Joshua led God&#39;s people across the Jordan River into the Promised Land. The trumpets blew, the people shouted, and the walls of Jericho fell down.</p>
-          <p class="jesse-jesus">Joshua&#39;s name means God saves, and so does the name Jesus. Jesus was baptized in the same Jordan River, and he leads us home to heaven.</p></div></li>
-        <li class="jt-day" id="day-11" data-id="ruth">
-          <button type="button" class="jt-play" data-play="ruth" aria-label="Watch day 11: Ruth">▶</button>
-          <div><h4><span class="jt-n">Day 11 · Wednesday</span> Ruth</h4>
-          <p class="jt-ref">📖 Ruth 1:16; 4:13-17 <span class="jt-to">→ Matthew 1:5</span></p>
-          <p>Ruth said: your people will be my people, and your God my God.</p>
-          <p class="jesse-jesus">Ruth was King David&#39;s great-grandmother, and Jesus was born into her family. Ruth came from another nation, so God&#39;s family is open to everyone.</p></div></li>
-        <li class="jt-day" id="day-12" data-id="samuel">
-          <button type="button" class="jt-play" data-play="samuel" aria-label="Watch day 12: Samuel">▶</button>
-          <div><h4><span class="jt-n">Day 12 · Thursday</span> Samuel</h4>
-          <p class="jt-ref">📖 1 Samuel 3:10; 16:13 <span class="jt-to">→ Luke 1:38, 46-55</span></p>
-          <p>God called Samuel in the night, and Samuel said: speak, Lord, your servant is listening.</p>
-          <p class="jesse-jesus">Samuel listened to God, and so did Mary. Samuel anointed David as king, and Christ means the Anointed One: Jesus is the King God promised.</p></div></li>
-        <li class="jt-day" id="day-13" data-id="jesse">
-          <button type="button" class="jt-play" data-play="jesse" aria-label="Watch day 13: Jesse">▶</button>
-          <div><h4><span class="jt-n">Day 13 · Friday</span> Jesse</h4>
-          <p class="jt-ref">📖 Isaiah 11:1-2; Ruth 4:22 <span class="jt-to">→ Romans 15:12</span></p>
-          <p>Jesse was a farmer and shepherd in Bethlehem. He was Ruth&#39;s grandson and King David&#39;s father.</p>
-          <p class="jesse-jesus">God promised that a new shoot would grow from the stump of Jesse. That shoot is Jesus, and that&#39;s why this is called the Jesse Tree!</p></div></li>
-        <li class="jt-day" id="day-14" data-id="young-david">
-          <button type="button" class="jt-play" data-play="young-david" aria-label="Watch day 14: Young David">▶</button>
-          <div><h4><span class="jt-n">Day 14 · Saturday</span> Young David</h4>
-          <p class="jt-ref">📖 1 Samuel 16:11-13; 17:45 <span class="jt-to">→ Luke 2:4, 11; John 10:11</span></p>
-          <p>God chose David, the youngest son, while he was out with the sheep. Young David, the shepherd boy, trusted God with just a sling and five smooth stones.</p>
-          <p class="jesse-jesus">David was a shepherd from Bethlehem. Jesus was born in Bethlehem, and he is the Good Shepherd.</p></div></li>
+      <ol class="course-list jt-days" start="8">
+        <li id="day-8" data-id="moses"><a class="course-item jt-day" href="#/day/moses" data-play="moses">
+          <span class="num" data-n="8">8</span>
+          <span class="jt-thumb"><img alt="" data-thumb="moses" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 8 · Sunday</span> <b class="jt-name">Moses</b>
+          <span class="jt-ref">📖 Exodus 3:14; 12:13 <span class="jt-to">→ John 8:58; 1 Corinthians 5:7</span></span>
+          <span class="jt-line">God spoke to Moses from a bush that burned but did not burn up. He told Moses his name: I AM.</span>
+          <span class="jt-jesus">Jesus said: before Abraham came to be, I AM. Jesus is our Passover Lamb, who leads us out of sin and into God&#39;s freedom.</span></span></a></li>
+        <li id="day-9" data-id="israelites"><a class="course-item jt-day" href="#/day/israelites" data-play="israelites">
+          <span class="num" data-n="9">9</span>
+          <span class="jt-thumb"><img alt="" data-thumb="israelites" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 9 · Monday</span> <b class="jt-name">Manna in the Desert</b>
+          <span class="jt-ref">📖 Exodus 16:4, 14-15 <span class="jt-to">→ John 6:31-35, 48-51</span></span>
+          <span class="jt-line">God&#39;s people were hungry in the desert, so every morning God sent them bread from heaven, called manna.</span>
+          <span class="jt-jesus">Jesus said: I am the bread of life. He feeds us with himself in the Eucharist. And baby Jesus was born in Bethlehem, which means house of bread.</span></span></a></li>
+        <li id="day-10" data-id="joshua"><a class="course-item jt-day" href="#/day/joshua" data-play="joshua">
+          <span class="num" data-n="10">10</span>
+          <span class="jt-thumb"><img alt="" data-thumb="joshua" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 10 · Tuesday</span> <b class="jt-name">Joshua</b>
+          <span class="jt-ref">📖 Joshua 1:9; 3:17; 6:20 <span class="jt-to">→ Matthew 1:21</span></span>
+          <span class="jt-line">Joshua led God&#39;s people across the Jordan River into the Promised Land. The trumpets blew, the people shouted, and the walls of Jericho fell down.</span>
+          <span class="jt-jesus">Joshua&#39;s name means God saves, and so does the name Jesus. Jesus was baptized in the same Jordan River, and he leads us home to heaven.</span></span></a></li>
+        <li id="day-11" data-id="ruth"><a class="course-item jt-day" href="#/day/ruth" data-play="ruth">
+          <span class="num" data-n="11">11</span>
+          <span class="jt-thumb"><img alt="" data-thumb="ruth" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 11 · Wednesday</span> <b class="jt-name">Ruth</b>
+          <span class="jt-ref">📖 Ruth 1:16; 4:13-17 <span class="jt-to">→ Matthew 1:5</span></span>
+          <span class="jt-line">Ruth said: your people will be my people, and your God my God.</span>
+          <span class="jt-jesus">Ruth was King David&#39;s great-grandmother, and Jesus was born into her family. Ruth came from another nation, so God&#39;s family is open to everyone.</span></span></a></li>
+        <li id="day-12" data-id="samuel"><a class="course-item jt-day" href="#/day/samuel" data-play="samuel">
+          <span class="num" data-n="12">12</span>
+          <span class="jt-thumb"><img alt="" data-thumb="samuel" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 12 · Thursday</span> <b class="jt-name">Samuel</b>
+          <span class="jt-ref">📖 1 Samuel 3:10; 16:13 <span class="jt-to">→ Luke 1:38, 46-55</span></span>
+          <span class="jt-line">God called Samuel in the night, and Samuel said: speak, Lord, your servant is listening.</span>
+          <span class="jt-jesus">Samuel listened to God, and so did Mary. Samuel anointed David as king, and Christ means the Anointed One: Jesus is the King God promised.</span></span></a></li>
+        <li id="day-13" data-id="jesse"><a class="course-item jt-day" href="#/day/jesse" data-play="jesse">
+          <span class="num" data-n="13">13</span>
+          <span class="jt-thumb"><img alt="" data-thumb="jesse" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 13 · Friday</span> <b class="jt-name">Jesse</b>
+          <span class="jt-ref">📖 Isaiah 11:1-2; Ruth 4:22 <span class="jt-to">→ Romans 15:12</span></span>
+          <span class="jt-line">Jesse was a farmer and shepherd in Bethlehem. He was Ruth&#39;s grandson and King David&#39;s father.</span>
+          <span class="jt-jesus">God promised that a new shoot would grow from the stump of Jesse. That shoot is Jesus, and that&#39;s why this is called the Jesse Tree!</span></span></a></li>
+        <li id="day-14" data-id="young-david"><a class="course-item jt-day" href="#/day/young-david" data-play="young-david">
+          <span class="num" data-n="14">14</span>
+          <span class="jt-thumb"><img alt="" data-thumb="young-david" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 14 · Saturday</span> <b class="jt-name">Young David</b>
+          <span class="jt-ref">📖 1 Samuel 16:11-13; 17:45 <span class="jt-to">→ Luke 2:4, 11; John 10:11</span></span>
+          <span class="jt-line">God chose David, the youngest son, while he was out with the sheep. Young David, the shepherd boy, trusted God with just a sling and five smooth stones.</span>
+          <span class="jt-jesus">David was a shepherd from Bethlehem. Jesus was born in Bethlehem, and he is the Good Shepherd.</span></span></a></li>
       </ol>
       <h3 class="jt-week">Week 3: From King David to Zechariah</h3>
-      <ol class="jt-days" start="15">
-        <li class="jt-day" id="day-15" data-id="king-david">
-          <button type="button" class="jt-play" data-play="king-david" aria-label="Watch day 15: King David">▶</button>
-          <div><h4><span class="jt-n">Day 15 · Sunday</span> King David</h4>
-          <p class="jt-ref">📖 2 Samuel 7:12-16 <span class="jt-to">→ Luke 1:32-33</span></p>
-          <p>God promised King David that his family would rule forever. Jesus is from David&#39;s family.</p>
-          <p class="jesse-jesus">God promised David a king who would rule forever. Jesus is that King, the Son of David.</p></div></li>
-        <li class="jt-day" id="day-16" data-id="solomon">
-          <button type="button" class="jt-play" data-play="solomon" aria-label="Watch day 16: Solomon">▶</button>
-          <div><h4><span class="jt-n">Day 16 · Monday</span> Solomon</h4>
-          <p class="jt-ref">📖 1 Kings 3:9-12; 8:10-11 <span class="jt-to">→ Matthew 12:42; John 2:19-21</span></p>
-          <p>King Solomon asked God for a wise heart, not for riches. Wise King Solomon built a beautiful Temple for God.</p>
-          <p class="jesse-jesus">Jesus is even greater than Solomon. Solomon built a house for God. Jesus said his own body is God&#39;s Temple, where God lives with us.</p></div></li>
-        <li class="jt-day" id="day-17" data-id="elijah">
-          <button type="button" class="jt-play" data-play="elijah" aria-label="Watch day 17: Elijah">▶</button>
-          <div><h4><span class="jt-n">Day 17 · Tuesday</span> Elijah</h4>
-          <p class="jt-ref">📖 1 Kings 17:4-6, 14-16; Malachi 3:23 <span class="jt-to">→ Luke 1:17; Matthew 17:3</span> <span class="jt-note">(Malachi 3:23 is Malachi 4:5 in some Bibles.)</span></p>
-          <p>God sent ravens to bring bread to the prophet Elijah. God kept a poor widow&#39;s flour and oil from running out.</p>
-          <p class="jesse-jesus">God promised to send Elijah before the Savior came. John the Baptist came in the spirit of Elijah to get people ready for Jesus, and Elijah stood beside Jesus on the mountain.</p></div></li>
-        <li class="jt-day" id="day-18" data-id="isaiah">
-          <button type="button" class="jt-play" data-play="isaiah" aria-label="Watch day 18: Isaiah">▶</button>
-          <div><h4><span class="jt-n">Day 18 · Wednesday</span> Isaiah</h4>
-          <p class="jt-ref">📖 Isaiah 6:8; 7:14 <span class="jt-to">→ Matthew 1:22-23</span></p>
-          <p>An angel touched Isaiah&#39;s lips with a burning coal, and Isaiah said: here I am, send me!</p>
-          <p class="jesse-jesus">Isaiah promised a son called Emmanuel, which means God is with us. Jesus is Emmanuel!</p></div></li>
-        <li class="jt-day" id="day-19" data-id="esther">
-          <button type="button" class="jt-play" data-play="esther" aria-label="Watch day 19: Esther">▶</button>
-          <div><h4><span class="jt-n">Day 19 · Thursday</span> Esther</h4>
-          <p class="jt-ref">📖 Esther 4:14-16; 5:2-3 <span class="jt-to">→ Romans 5:8</span></p>
-          <p>Brave Queen Esther saved her people.</p>
-          <p class="jesse-jesus">Esther was brave enough to risk her life to save her people. Jesus gave his life to save all people.</p></div></li>
-        <li class="jt-day" id="day-20" data-id="prophecy">
-          <button type="button" class="jt-play" data-play="prophecy" aria-label="Watch day 20: The Prophecy">▶</button>
-          <div><h4><span class="jt-n">Day 20 · Friday</span> The Prophecy</h4>
-          <p class="jt-ref">📖 Isaiah 9:5-6; Micah 5:1 <span class="jt-to">→ Matthew 2:5-6</span> <span class="jt-note">(Isaiah 9:6-7 and Micah 5:2 in some Bibles.)</span></p>
-          <p>Isaiah promised a child called the Prince of Peace, who would sit on David&#39;s throne forever. Micah even named the town where he would be born: Bethlehem.</p>
-          <p class="jesse-jesus">The child the prophets promised is Jesus, born in Bethlehem, the light of the world.</p></div></li>
-        <li class="jt-day" id="day-21" data-id="zechariah">
-          <button type="button" class="jt-play" data-play="zechariah" aria-label="Watch day 21: Zechariah">▶</button>
-          <div><h4><span class="jt-n">Day 21 · Saturday</span> Zechariah</h4>
-          <p class="jt-ref">📖 Luke 1:13, 68-79</p>
-          <p>An angel told Zechariah, at the altar of incense, that he would have a son named John.</p>
-          <p class="jesse-jesus">Zechariah&#39;s son John would get everyone ready for Jesus. Zechariah sang that God was sending a Savior from King David&#39;s family.</p></div></li>
+      <ol class="course-list jt-days" start="15">
+        <li id="day-15" data-id="king-david"><a class="course-item jt-day" href="#/day/king-david" data-play="king-david">
+          <span class="num" data-n="15">15</span>
+          <span class="jt-thumb"><img alt="" data-thumb="king-david" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 15 · Sunday</span> <b class="jt-name">King David</b>
+          <span class="jt-ref">📖 2 Samuel 7:12-16 <span class="jt-to">→ Luke 1:32-33</span></span>
+          <span class="jt-line">God promised King David that his family would rule forever. Jesus is from David&#39;s family.</span>
+          <span class="jt-jesus">God promised David a king who would rule forever. Jesus is that King, the Son of David.</span></span></a></li>
+        <li id="day-16" data-id="solomon"><a class="course-item jt-day" href="#/day/solomon" data-play="solomon">
+          <span class="num" data-n="16">16</span>
+          <span class="jt-thumb"><img alt="" data-thumb="solomon" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 16 · Monday</span> <b class="jt-name">Solomon</b>
+          <span class="jt-ref">📖 1 Kings 3:9-12; 8:10-11 <span class="jt-to">→ Matthew 12:42; John 2:19-21</span></span>
+          <span class="jt-line">King Solomon asked God for a wise heart, not for riches. Wise King Solomon built a beautiful Temple for God.</span>
+          <span class="jt-jesus">Jesus is even greater than Solomon. Solomon built a house for God. Jesus said his own body is God&#39;s Temple, where God lives with us.</span></span></a></li>
+        <li id="day-17" data-id="elijah"><a class="course-item jt-day" href="#/day/elijah" data-play="elijah">
+          <span class="num" data-n="17">17</span>
+          <span class="jt-thumb"><img alt="" data-thumb="elijah" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 17 · Tuesday</span> <b class="jt-name">Elijah</b>
+          <span class="jt-ref">📖 1 Kings 17:4-6, 14-16; Malachi 3:23 <span class="jt-to">→ Luke 1:17; Matthew 17:3</span> <span class="jt-note">(Malachi 3:23 is Malachi 4:5 in some Bibles.)</span></span>
+          <span class="jt-line">God sent ravens to bring bread to the prophet Elijah. God kept a poor widow&#39;s flour and oil from running out.</span>
+          <span class="jt-jesus">God promised to send Elijah before the Savior came. John the Baptist came in the spirit of Elijah to get people ready for Jesus, and Elijah stood beside Jesus on the mountain.</span></span></a></li>
+        <li id="day-18" data-id="isaiah"><a class="course-item jt-day" href="#/day/isaiah" data-play="isaiah">
+          <span class="num" data-n="18">18</span>
+          <span class="jt-thumb"><img alt="" data-thumb="isaiah" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 18 · Wednesday</span> <b class="jt-name">Isaiah</b>
+          <span class="jt-ref">📖 Isaiah 6:8; 7:14 <span class="jt-to">→ Matthew 1:22-23</span></span>
+          <span class="jt-line">An angel touched Isaiah&#39;s lips with a burning coal, and Isaiah said: here I am, send me!</span>
+          <span class="jt-jesus">Isaiah promised a son called Emmanuel, which means God is with us. Jesus is Emmanuel!</span></span></a></li>
+        <li id="day-19" data-id="esther"><a class="course-item jt-day" href="#/day/esther" data-play="esther">
+          <span class="num" data-n="19">19</span>
+          <span class="jt-thumb"><img alt="" data-thumb="esther" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 19 · Thursday</span> <b class="jt-name">Esther</b>
+          <span class="jt-ref">📖 Esther 4:14-16; 5:2-3 <span class="jt-to">→ Romans 5:8</span></span>
+          <span class="jt-line">Brave Queen Esther saved her people.</span>
+          <span class="jt-jesus">Esther was brave enough to risk her life to save her people. Jesus gave his life to save all people.</span></span></a></li>
+        <li id="day-20" data-id="prophecy"><a class="course-item jt-day" href="#/day/prophecy" data-play="prophecy">
+          <span class="num" data-n="20">20</span>
+          <span class="jt-thumb"><img alt="" data-thumb="prophecy" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 20 · Friday</span> <b class="jt-name">The Prophecy</b>
+          <span class="jt-ref">📖 Isaiah 9:5-6; Micah 5:1 <span class="jt-to">→ Matthew 2:5-6</span> <span class="jt-note">(Isaiah 9:6-7 and Micah 5:2 in some Bibles.)</span></span>
+          <span class="jt-line">Isaiah promised a child called the Prince of Peace, who would sit on David&#39;s throne forever. Micah even named the town where he would be born: Bethlehem.</span>
+          <span class="jt-jesus">The child the prophets promised is Jesus, born in Bethlehem, the light of the world.</span></span></a></li>
+        <li id="day-21" data-id="zechariah"><a class="course-item jt-day" href="#/day/zechariah" data-play="zechariah">
+          <span class="num" data-n="21">21</span>
+          <span class="jt-thumb"><img alt="" data-thumb="zechariah" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 21 · Saturday</span> <b class="jt-name">Zechariah</b>
+          <span class="jt-ref">📖 Luke 1:13, 68-79</span>
+          <span class="jt-line">An angel told Zechariah, at the altar of incense, that he would have a son named John.</span>
+          <span class="jt-jesus">Zechariah&#39;s son John would get everyone ready for Jesus. Zechariah sang that God was sending a Savior from King David&#39;s family.</span></span></a></li>
       </ol>
       <h3 class="jt-week">Week 4: From the Annunciation to the Nativity</h3>
-      <ol class="jt-days" start="22">
-        <li class="jt-day" id="day-22" data-id="gabriel">
-          <button type="button" class="jt-play" data-play="gabriel" aria-label="Watch day 22: Gabriel">▶</button>
-          <div><h4><span class="jt-n">Day 22 · Sunday</span> Gabriel</h4>
-          <p class="jt-ref">📖 Luke 1:26-33</p>
-          <p>The angel Gabriel brought Mary the good news.</p>
-          <p class="jesse-jesus">Gabriel told Mary that she would be the mother of Jesus, the Son of God, who would sit on King David&#39;s throne forever.</p></div></li>
-        <li class="jt-day" id="day-23" data-id="mary">
-          <button type="button" class="jt-play" data-play="mary" aria-label="Watch day 23: The Virgin Mary">▶</button>
-          <div><h4><span class="jt-n">Day 23 · Monday</span> The Virgin Mary</h4>
-          <p class="jt-ref">📖 Luke 1:38</p>
-          <p>Mary said yes to God: may it be done to me according to your word.</p>
-          <p class="jesse-jesus">Because Mary said yes, Jesus came into the world. Eve said no to God, but Mary said yes.</p></div></li>
-        <li class="jt-day" id="day-24" data-id="elizabeth">
-          <button type="button" class="jt-play" data-play="elizabeth" aria-label="Watch day 24: The Visitation">▶</button>
-          <div><h4><span class="jt-n">Day 24 · Tuesday</span> The Visitation</h4>
-          <p class="jt-ref">📖 Luke 1:39-45 <span class="jt-to">→ 2 Samuel 6:9-11</span></p>
-          <p>Mary went to visit her cousin Elizabeth, and baby John leaped for joy.</p>
-          <p class="jesse-jesus">Baby John leaped for joy because Jesus was near, still hidden inside Mary. Mary is like the Ark of the Covenant, because she carried God himself.</p></div></li>
-        <li class="jt-day" id="day-25" data-id="john-baptist">
-          <button type="button" class="jt-play" data-play="john-baptist" aria-label="Watch day 25: John the Baptist">▶</button>
-          <div><h4><span class="jt-n">Day 25 · Wednesday</span> John the Baptist</h4>
-          <p class="jt-ref">📖 John 1:29; Luke 3:16 <span class="jt-to">→ Isaiah 40:3</span></p>
-          <p>John, the son of Zechariah and Elizabeth, grew up in the wilderness. He told everyone to get ready for the Lord.</p>
-          <p class="jesse-jesus">John pointed to Jesus and said: Behold, the Lamb of God, who takes away the sin of the world!</p></div></li>
-        <li class="jt-day" id="day-26" data-id="joseph">
-          <button type="button" class="jt-play" data-play="joseph" aria-label="Watch day 26: Saint Joseph">▶</button>
-          <div><h4><span class="jt-n">Day 26 · Thursday</span> Saint Joseph</h4>
-          <p class="jt-ref">📖 Matthew 1:20-21</p>
-          <p>An angel told Joseph in a dream: do not be afraid to take Mary as your wife.</p>
-          <p class="jesse-jesus">Joseph cared for Mary and Jesus, and he gave the baby his name, Jesus, which means God saves. Like Joseph long ago, he was a dreamer who kept God&#39;s family safe in Egypt.</p></div></li>
-        <li class="jt-day" id="day-27" data-id="magi">
-          <button type="button" class="jt-play" data-play="magi" aria-label="Watch day 27: The Magi">▶</button>
-          <div><h4><span class="jt-n">Day 27 · Friday</span> The Magi</h4>
-          <p class="jt-ref">📖 Matthew 2:1-2, 10-11 <span class="jt-to">→ Numbers 24:17</span></p>
-          <p>Wise men followed a star and brought gifts to the newborn King.</p>
-          <p class="jesse-jesus">The wise men came from far away to worship Jesus, the King of all people. God&#39;s promise of a star from Jacob, and a blessing for every nation, came true.</p></div></li>
-        <li class="jt-day" id="day-28" data-id="nativity">
-          <button type="button" class="jt-play" data-play="nativity" aria-label="Watch day 28: The Nativity">▶</button>
-          <div><h4><span class="jt-n">Day 28 · Saturday</span> The Nativity</h4>
-          <p class="jt-ref">📖 Luke 2:7, 10-11 <span class="jt-to">→ John 1:14</span></p>
-          <p>Jesus is born in Bethlehem and laid in a manger. An angel tells the shepherds: a Savior has been born for you!</p>
-          <p class="jesse-jesus">This is where the whole story was going: Jesus, the Savior God promised, is born! The Word who made the world became a baby.</p></div></li>
+      <ol class="course-list jt-days" start="22">
+        <li id="day-22" data-id="gabriel"><a class="course-item jt-day" href="#/day/gabriel" data-play="gabriel">
+          <span class="num" data-n="22">22</span>
+          <span class="jt-thumb"><img alt="" data-thumb="gabriel" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 22 · Sunday</span> <b class="jt-name">Gabriel</b>
+          <span class="jt-ref">📖 Luke 1:26-33</span>
+          <span class="jt-line">The angel Gabriel brought Mary the good news.</span>
+          <span class="jt-jesus">Gabriel told Mary that she would be the mother of Jesus, the Son of God, who would sit on King David&#39;s throne forever.</span></span></a></li>
+        <li id="day-23" data-id="mary"><a class="course-item jt-day" href="#/day/mary" data-play="mary">
+          <span class="num" data-n="23">23</span>
+          <span class="jt-thumb"><img alt="" data-thumb="mary" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 23 · Monday</span> <b class="jt-name">The Virgin Mary</b>
+          <span class="jt-ref">📖 Luke 1:38</span>
+          <span class="jt-line">Mary said yes to God: may it be done to me according to your word.</span>
+          <span class="jt-jesus">Because Mary said yes, Jesus came into the world. Eve said no to God, but Mary said yes.</span></span></a></li>
+        <li id="day-24" data-id="elizabeth"><a class="course-item jt-day" href="#/day/elizabeth" data-play="elizabeth">
+          <span class="num" data-n="24">24</span>
+          <span class="jt-thumb"><img alt="" data-thumb="elizabeth" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 24 · Tuesday</span> <b class="jt-name">The Visitation</b>
+          <span class="jt-ref">📖 Luke 1:39-45 <span class="jt-to">→ 2 Samuel 6:9-11</span></span>
+          <span class="jt-line">Mary went to visit her cousin Elizabeth, and baby John leaped for joy.</span>
+          <span class="jt-jesus">Baby John leaped for joy because Jesus was near, still hidden inside Mary. Mary is like the Ark of the Covenant, because she carried God himself.</span></span></a></li>
+        <li id="day-25" data-id="john-baptist"><a class="course-item jt-day" href="#/day/john-baptist" data-play="john-baptist">
+          <span class="num" data-n="25">25</span>
+          <span class="jt-thumb"><img alt="" data-thumb="john-baptist" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 25 · Wednesday</span> <b class="jt-name">John the Baptist</b>
+          <span class="jt-ref">📖 John 1:29; Luke 3:16 <span class="jt-to">→ Isaiah 40:3</span></span>
+          <span class="jt-line">John, the son of Zechariah and Elizabeth, grew up in the wilderness. He told everyone to get ready for the Lord.</span>
+          <span class="jt-jesus">John pointed to Jesus and said: Behold, the Lamb of God, who takes away the sin of the world!</span></span></a></li>
+        <li id="day-26" data-id="joseph"><a class="course-item jt-day" href="#/day/joseph" data-play="joseph">
+          <span class="num" data-n="26">26</span>
+          <span class="jt-thumb"><img alt="" data-thumb="joseph" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 26 · Thursday</span> <b class="jt-name">Saint Joseph</b>
+          <span class="jt-ref">📖 Matthew 1:20-21</span>
+          <span class="jt-line">An angel told Joseph in a dream: do not be afraid to take Mary as your wife.</span>
+          <span class="jt-jesus">Joseph cared for Mary and Jesus, and he gave the baby his name, Jesus, which means God saves. Like Joseph long ago, he was a dreamer who kept God&#39;s family safe in Egypt.</span></span></a></li>
+        <li id="day-27" data-id="magi"><a class="course-item jt-day" href="#/day/magi" data-play="magi">
+          <span class="num" data-n="27">27</span>
+          <span class="jt-thumb"><img alt="" data-thumb="magi" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 27 · Friday</span> <b class="jt-name">The Magi</b>
+          <span class="jt-ref">📖 Matthew 2:1-2, 10-11 <span class="jt-to">→ Numbers 24:17</span></span>
+          <span class="jt-line">Wise men followed a star and brought gifts to the newborn King.</span>
+          <span class="jt-jesus">The wise men came from far away to worship Jesus, the King of all people. God&#39;s promise of a star from Jacob, and a blessing for every nation, came true.</span></span></a></li>
+        <li id="day-28" data-id="nativity"><a class="course-item jt-day" href="#/day/nativity" data-play="nativity">
+          <span class="num" data-n="28">28</span>
+          <span class="jt-thumb"><img alt="" data-thumb="nativity" hidden></span>
+          <span class="course-name"><span class="jt-n">Day 28 · Saturday</span> <b class="jt-name">The Nativity</b>
+          <span class="jt-ref">📖 Luke 2:7, 10-11 <span class="jt-to">→ John 1:14</span></span>
+          <span class="jt-line">Jesus is born in Bethlehem and laid in a manger. An angel tells the shepherds: a Savior has been born for you!</span>
+          <span class="jt-jesus">This is where the whole story was going: Jesus, the Savior God promised, is born! The Word who made the world became a baby.</span></span></a></li>
       </ol>
 <!-- /days -->
+    </section>
+    </div>
+
+    <!-- One story on its own screen, like a lesson in Watch & Sing (#/day/<id>) -->
+    <section class="jt-lesson" id="jt-lesson" hidden aria-labelledby="jt-title">
+      <a class="jt-back" id="jt-back" href="#/">← All 28 stories</a>
+      <h2 class="jt-title" id="jt-title"></h2>
+      <p class="jt-sub" id="jt-sub"></p>
+      <div class="jt-player" id="jt-player">
+        <button type="button" class="jt-bigplay" id="jt-bigplay" hidden aria-label="Play the story">▶</button>
+        <p class="jesse-caption jt-caption" id="jt-caption" aria-hidden="true"></p>
+        <p class="jesse-nosound" id="jt-nosound" hidden>🔇 No sound here. Turn the volume up, or open this page in your web browser.</p>
+      </div>
+      <p class="jt-actions"><button type="button" class="btn-jesse jt-again" id="jt-again">↻ Watch again</button>
+        <a class="btn-jesse" id="jt-next" href="#/">Next story ▶</a></p>
+      <div class="jt-upnext" id="jt-upnext" hidden aria-live="polite"></div>
+      <div class="jt-card">
+        <p class="jt-ref" id="jt-ref"></p>
+        <p id="jt-line"></p>
+        <p class="jesse-jesus" id="jt-jesus"></p>
+      </div>
     </section>
   </main>
   <footer class="jt-foot"><p><a href="/">Angelio</a>: free Catholic learning games for kids, read aloud. Bible references follow the
