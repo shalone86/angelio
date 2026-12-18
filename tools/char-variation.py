@@ -1022,30 +1022,41 @@ def usher_variant(base_name, coat, badge="#f2c94c", tie=None, old_head=False, ch
 
 
 def porter_variant(kind, pose="idle"):
-    """Unlockable Monastery Porters (Andre, Old, Dog, Sister, Bell, Respected) in idle and walk."""
-    if kind == "andre":
+    """Monastery Porter's porters (Brother Porter, Andre, Old, Dog, Sister, Bell, Respected) in idle and walk. The game
+    looks down on the porter from behind, where a hood is only a blob of color: each holds one thing up beside the
+    head (a brother at x 6, a sister past her veil at x 7) so you can tell who is at the gate."""
+    GOLDK = "#f2c94c"
+    def held(fs, make): return _add_prop(fs, lambda f: make(head_at(f)[0]))
+    if kind == "brother":  # the gatekeeper's big key
+        h, k, p, fs = monk("#2b2830", "#2b2830", "#d8c7a0", pose=pose)
+        return h, k, p, held(fs, lambda T: {**{(6, 2, z): GOLDK for z in range(T - 4, T + 1)}, (6, 1, T - 4): GOLDK, (6, 1, T - 2): GOLDK,
+                                            (6, 1, T + 1): GOLDK, (6, 3, T + 1): GOLDK, (6, 2, T + 2): GOLDK})
+    if kind == "andre":  # the lamp he kept burning
         h, k, p, fs = monk("#7a5a3a", "#7a5a3a", "#d8c7a0", pose=pose)
-        return h, k, p, _add_prop(fs, lambda f: {(3, 2, 1): "#f2c94c", **({(3, 3, 2): "#f2c94c"} if head_at(f)[0] - 3 > 2 else {})})
-    if kind == "old":
+        fs = _add_prop(fs, lambda f: {(3, 2, 1): GOLDK, **({(3, 3, 2): GOLDK} if head_at(f)[0] - 3 > 2 else {})})
+        return h, k, p, held(fs, lambda T: {**{(6, 2, z): "#5a3a20" for z in range(1, T)}, (6, 2, T): "#ffd27a", (6, 1, T): "#ffd27a",
+                                            (6, 2, T + 1): "#ffe9a8", (6, 1, T + 1): "#ffe9a8", (6, 2, T + 2): "#2a2a2a", (6, 1, T + 2): "#2a2a2a"})
+    if kind == "old":  # his walking stick
         h, k, p, fs = monk("#4a4a50", "#4a4a50", "#cfc8b8", pose=pose)
-        return h, k, p, _with_old_head(fs, beard_col="#aaaaaa")
+        fs = _with_old_head(fs, beard_col="#aaaaaa")
+        return h, k, p, held(fs, lambda T: {**{(0, 2, z): "#7a5230" for z in range(0, T - 1)}, (0, 1, T - 2): "#7a5230", (0, 1, T - 3): "#7a5230"})
     if kind == "dog":
         h, k, p, fs = monk("#24242b", "#24242b", "#151518", pose=pose)
         def leash(f):
             hx, hy, hz = _hand_xy(f, "right")
             return {(hx - 1, hy, hz): "#c98b49", (hx - 1, hy - 1, hz): "#8a5624", (hx - 1, hy - 1, 0): "#c98b49"}
         return h, k, p, _add_prop(fs, leash)
-    if kind == "sister":
+    if kind == "sister":  # a lit candle
         h, k, p, fs = nun("#ffffff", "#e2ddd0", "#f4f1e8", "#d8c7a0", pose=pose)
-        return h, k, p, _add_prop(fs, lambda f: {(2, 2, 1): "#f2c94c", (2, 3, 2): "#f2c94c"})
-    if kind == "bell":
+        fs = _add_prop(fs, lambda f: {(2, 2, 1): GOLDK, (2, 3, 2): GOLDK})
+        return h, k, p, held(fs, lambda T: {**{(7, 2, z): "#fffdf2" for z in range(T - 4, T)}, (7, 2, T): "#ffb838", (7, 2, T + 1): "#ffe169", (7, 2, T - 5): "#e0b84a"})
+    if kind == "bell":  # her handbell, held high
         h, k, p, fs = nun("#eeeeee", "#111111", "#2e5fa8", "#f4f1e8", pose=pose)
-        def handbell(f):
-            hx, hy, hz = _hand_xy(f, "right")
-            return {(hx - 1, hy, hz + 1): "#6b4226", (hx - 1, hy, hz): "#e8b838", (hx - 1, hy - 1, hz): "#e8b838"}
-        return h, k, p, _add_prop(fs, handbell)
-    h, k, p, fs = nun("#eeeeee", "#5e338c", "#2b2438", "#e0b84a", pose=pose)
-    return h, k, p, _add_prop(fs, lambda f: {(3, 2, 1): "#f2c94c", (3, 3, 2): "#f2c94c"})
+        return h, k, p, held(fs, lambda T: {**{(7, 2, z): "#6b4226" for z in range(T - 4, T - 1)}, **{(7, y, T - 1): "#e8b838" for y in (1, 2, 3)},
+                                            (6, 2, T - 1): "#e8b838", (7, 2, T): "#e8b838", (7, 2, T + 1): "#f6d76a"})
+    h, k, p, fs = nun("#eeeeee", "#5e338c", "#2b2438", "#e0b84a", pose=pose)  # the Respected Sister: an abbess's staff
+    fs = _add_prop(fs, lambda f: {(3, 2, 1): GOLDK, (3, 3, 2): GOLDK})
+    return h, k, p, held(fs, lambda T: {**{(7, 2, z): "#e0b84a" for z in range(0, T + 2)}, (7, 2, T + 2): "#e0b84a", (7, 1, T + 2): "#e0b84a", (7, 1, T + 1): "#e0b84a"})
 
 
 def crew_variant(kind, pose="idle"):
@@ -1596,7 +1607,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           **{f"usher-old-{pose}": (lambda pose=pose: usher_variant(f"man-{pose}", "#50545c", tie="#8a3a3a", old_head=True)) for pose in ("idle", "walk")},
           **{f"usher-respected-{pose}": (lambda pose=pose: usher_variant(f"man-beard-{pose}", "#1f293d", tie="#9e222b")) for pose in ("idle", "walk")},
           **{f"porter-{k}-{pose}": (lambda k=k, pose=pose: porter_variant(k, pose))
-             for k in ("andre", "old", "dog", "sister", "bell", "respected") for pose in ("idle", "walk")},
+             for k in ("brother", "andre", "old", "dog", "sister", "bell", "respected") for pose in ("idle", "walk")},
           **{f"crew-{k}-{pose}": (lambda k=k, pose=pose: crew_variant(k, pose))
              for k in ("sacristan", "hospitality", "groundskeeper", "choir", "monsignor") for pose in ("idle", "walk")},
           **{f"{k}-idle": (lambda k=k: saint_variant(k)) for k in ("bell-ringer-brother", "bell-ringer-sister")},

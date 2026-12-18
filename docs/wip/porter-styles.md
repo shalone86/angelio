@@ -18,12 +18,14 @@ and wait for his answers. He asked (Dec 18): "check all the games for upgrades a
 
 ## To build
 
-1. Pizza, handyman, clown: readable from above (box held up beside the head, toolbox on the shoulder, balloon and wig).
-2. The idle fix.
-3. A courtyard and scene life for each gate style (like Garden's `decor.js`), a chapel that looks like one, Snowy Gate's light.
-4. About 10 more gate styles; the menu row becomes one row with surprises (`kit/unlocks.js`: `compact`, `surprise`, `season`).
-5. Characters for the visitors who have none, each with something that shows from above.
-6. The six porters: what shows from behind.
+| | What | Where it stands |
+|---|---|---|
+| 1 | Pizza, handyman, clown readable from above | done. Pizza box stays **in front** (his words, Dec 18: "I liked the pizza box in the front"), chest high; `pizza-high` (box overhead) kept as a try-out |
+| 2 | 13 visitors get a character (`visitor-<id>-idle/walk`, `porter_visitor` in `tools/char-variation.py`) | made, in the game; checklist, diorama, stickers: a helper is on it |
+| 3 | Held-up walkers idle (his note) | done in `gate.js` (the line itself already idled; this covers anyone stopped on the way) |
+| 4 | Each porter holds something that shows from behind (key, lamp, stick, candle, bell, staff) | models made (`porter-brother` is new); not wired into the game or the checklist yet |
+| 5 | Courtyard, scene life, night lights for the 10 gate styles; 10 new ones; one-row menu | a helper is on it (`apps/porter/public/js/yard.js`) |
+| 6 | Review page for him (`docs/wip/porter-review/`, like Garden's) | not started |
 
 Every new character and prop: Drawings checklist + .vox, Voxel Diorama, sticker (his rule, Dec 18: no approval step).
 
