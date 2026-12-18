@@ -154,3 +154,30 @@ test("the games that walk people around each other use the kit's steering, and s
     assert.ok(!fs.existsSync(new URL(`../../apps/${app}/public/js/steer.js`, import.meta.url)), `${app} has no copy of its own`);
   }
 });
+
+// ── the 3D lessons (his videos): the same route code, inside workshop/three/core.js ──
+const fsSync = await import("node:fs");
+const coreSrc = fsSync.readFileSync(new URL("../../workshop/three/core.js", import.meta.url), "utf8");
+const between = (src) => src.slice(src.indexOf("// <route>"), src.indexOf("// </route>")).split("\n").slice(1).map((l) => l.trim().replace(/^export /, "")).filter(Boolean).join("\n");
+
+test("the 3D lessons carry the kit's route code, word for word", () => {
+  const kit = fsSync.readFileSync(new URL("../../kit/steer.js", import.meta.url), "utf8");
+  assert.ok(between(kit).includes("function routeAround"));
+  assert.equal(between(coreSrc), between(kit), "workshop/three/core.js <route> drifted from kit/steer.js: copy it over, then node tools/lesson3d-sync.mjs");
+});
+
+test("a lesson walk: straight when it's clear (nothing changes), round the furniture when it isn't", () => {
+  const g = {}; new Function("window", "globalThis", coreSrc)(undefined, g);
+  const { walkWay, walkAlong } = g.LessonCore;
+  const table = [[0, 0, 1.6, 0.9, 0.5]];                                      // [x, z, width, depth, height], as a set's `solids`
+  assert.deepEqual(walkWay([-2, 0, 1.5], [2, 0, 1.5], table), [[2, 1.5]], "past the table: straight");
+  assert.deepEqual(walkWay([-2, 0, 1.5], [2, 0, 1.5], undefined), [[2, 1.5]], "a set with no furniture: straight");
+  const from = [0, 0, -2], way = walkWay(from, [0, 0, 2], table);
+  assert.ok(way.length > 1, "through the table: round it");
+  for (let k = 0; k <= 1.0001; k += 0.01) {
+    const { pos } = walkAlong(from, way, Math.min(1, k));
+    assert.ok(Math.abs(pos[0]) >= 0.8 + 0.18 - 1e-6 || Math.abs(pos[2]) >= 0.45 + 0.18 - 1e-6, `in the table at ${k.toFixed(2)}: ${pos}`);
+  }
+  const near = (p, q) => p.every((v, i) => Math.abs(v - q[i]) < 1e-9);
+  assert.ok(near(walkAlong(from, way, 1).pos, [0, 0, 2]) && near(walkAlong(from, way, 0).pos, [0, 0, -2]), "starts and ends on the marks");
+});

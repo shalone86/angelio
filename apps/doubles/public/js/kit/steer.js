@@ -26,6 +26,7 @@ export const RADIUS = 1.5;
 /** How fast anyone turns (radians a second): half a turn in about a third of a second. */
 export const TURN = 9;
 
+// <route> (the 3D lessons carry this part too: workshop/three/core.js, checked by hub/test/steer.test.js)
 const grow = (w, by) => ({ x0: w.x - w.w / 2 - by, x1: w.x + w.w / 2 + by, z0: w.z - w.d / 2 - by, z1: w.z + w.d / 2 + by });
 const within = (b, x, z) => x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1;
 /** Does the straight walk from (ax, az) to (bx, bz) go through box b (not just along its edge)? */
@@ -79,6 +80,7 @@ export function routeAround(from, to, walls = [], r = 0, pad = 0.25) {
   for (let i = 1; i > 0; i = prev[i]) path.unshift({ x: nodes[i].x, z: nodes[i].z });
   return path;
 }
+// </route>
 
 /** Turn from `rot` toward `want` (radians around y, as three.js): the short way round, at most `rate` radians a second. */
 export function turnToward(rot, want, dt, rate = TURN) {
