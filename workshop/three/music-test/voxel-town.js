@@ -677,35 +677,56 @@
         const rx = q.x - a.x, rz = q.z - a.z, rd = Math.hypot(rx, rz), reach = (a.r ?? 2) + q.r + 4;
         if (rd > reach || rd < 0.01) continue;
         const ahead = (rx * ux + rz * uz) / rd; if (ahead < 0.2) continue;
-        const side = (ux * rz - uz * rx) > 0 ? -1 : 1, w = (1 - rd / reach) * ahead * 1.6;
+        const side = (ux * rz - uz * rx) > 0 ? -1 : 1, w = (1 - rd / reach) * ahead * (q.still ? 2.6 : 1.6); // round someone standing, not into them
         sx += -uz * side * w; sz += ux * side * w;
       }
       ux += sx; uz += sz; const L = Math.hypot(ux, uz) || 1; dx = ux / L * d; dz = uz / L * d;
     }
-    const st = Math.min(d, speed * dt);
-    a.x += (dx / d) * st; a.z += (dz / d) * st; a.walked += st;
-    a.face = Math.atan2(dx, dz);
+    // never step into someone: try the way, then a little to either side, then wider; if all are taken, wait a moment
+    const st = Math.min(d, speed * dt), ux = dx / d, uz = dz / d, ar = a.r ?? 2;
+    const into = (x, z) => {
+      for (const q of BODIES) {
+        if (q.ref === a || q.ref === a.lead || Math.hypot(q.x - tx, q.z - tz) < q.r + 1) continue;
+        const rr = ar + q.r - 0.2, nd = Math.hypot(q.x - x, q.z - z);
+        if (nd < rr && nd < Math.hypot(q.x - a.x, q.z - a.z) - 0.001) return true;
+      }
+      return false;
+    };
+    let ok = null;
+    for (const t of [0, 0.45, -0.45, 0.9, -0.9, 1.4, -1.4]) {
+      const c = Math.cos(t), s = Math.sin(t), vx = ux * c - uz * s, vz = ux * s + uz * c;
+      if (!into(a.x + vx * st, a.z + vz * st) && (!solidReady || t === 0 || walkable(a.x + vx * st, a.z + vz * st, lvl))) { ok = [vx, vz]; break; }
+    }
+    if (!ok && (a.blockT = (a.blockT || 0) + dt) < 1.5) { a.face = Math.atan2(ux, uz); return true; } // someone's in the way: wait a moment
+    if (ok) a.blockT = 0; else ok = [ux, uz]; // still blocked after the wait: squeeze past (the one standing doesn't budge)
+    a.x += ok[0] * st; a.z += ok[1] * st; a.walked += st; a.stepAt = FRAME;
+    a.face = Math.atan2(ok[0], ok[1]);
     return true;
   }
   // everyone on the ground takes up room: people and animals push apart and never stand inside each other
-  let BODIES = [];
+  let BODIES = [], FRAME = 0;
   const ghost = (a) => a.task && a.task.do === "inside" && a.task.phase; // stepping through a door
-  function gatherBodies() {
+  // phase 0: the start of the frame (remember where everyone was); 1: the first push this frame (who stayed put since)
+  const stillNow = (o, phase) => { if (phase === 0) { o._fx = o.x; o._fz = o.z; } else if (phase === 1) o._still = Math.hypot(o.x - (o._fx ?? o.x), o.z - (o._fz ?? o.z)) < 0.01; return !!o._still; };
+  function gatherBodies(phase = 2) {
     BODIES = [];
     for (const a of actors) {
       if (a.role === "musician") { if (a.h.visible && a.show > 0.3) BODIES.push({ ref: a, x: a.x, z: a.z, r: 4.6, fixed: true }); continue; }
-      if (!a.hidden && a.h.visible && !a.inBoat && !ghost(a)) BODIES.push({ ref: a, x: a.x, z: a.z, r: a.r, fixed: !!(a.pinned || a.noBump || (a.role === "fetch" && !a.gather)) }); // the pup comes to her, not her to it
+      if (!a.hidden && a.h.visible && !a.inBoat && !ghost(a)) BODIES.push({ ref: a, x: a.x, z: a.z, r: a.r, still: stillNow(a, phase), fixed: !!(a.pinned || a.noBump || (a.role === "fetch" && !a.gather)) }); // the pup comes to her, not her to it
     }
-    for (const n of animals) if (!n.hidden && !n.fly && n.brain !== "swim" && n.brain !== "bird") BODIES.push({ ref: n, x: n.x, z: n.z, r: n.r, fixed: false });
+    for (const n of animals) if (!n.hidden && !n.fly && n.brain !== "swim" && n.brain !== "bird") BODIES.push({ ref: n, x: n.x, z: n.z, r: n.r, still: stillNow(n, phase), fixed: false });
   }
-  function separate() {
-    gatherBodies();
+  // His ask (Dec 18): someone walking shouldn't shove a person who's standing still, and nobody should zip about when
+  // a few get jumbled. So walkers never step into anyone (walkOn tries to either side, else waits), and when two do
+  // touch, the one who's moving gives way to the one standing.
+  function separate(round) {
+    gatherBodies(round === 0 ? 1 : 2);
     for (let it = 0; it < 4; it++) for (let i = 0; i < BODIES.length; i++) for (let j = i + 1; j < BODIES.length; j++) {
       const p = BODIES[i], q = BODIES[j]; if (p.fixed && q.fixed) continue;
       const dx = q.x - p.x, dz = q.z - p.z, r = p.r + q.r; if (Math.abs(dx) > r || Math.abs(dz) > r) continue;
       let d = Math.hypot(dx, dz), nx = dx / d, nz = dz / d; if (d < 0.001) { d = 0.001; nx = Math.cos(i + j); nz = Math.sin(i + j); }
       if (d >= r) continue;
-      const push = r - d, kp = p.fixed ? 0 : q.fixed ? 1 : 0.5, kq = 1 - kp;
+      const push = r - d, kp = p.fixed ? 0 : q.fixed ? 1 : p.still && !q.still ? 0 : q.still && !p.still ? 1 : 0.5, kq = 1 - kp;
       p.x -= nx * push * kp; p.z -= nz * push * kp; q.x += nx * push * kq; q.z += nz * push * kq;
     }
     for (const b of BODIES) if (!b.fixed) { b.ref.x = b.x; b.ref.z = b.z; }
@@ -818,7 +839,7 @@
         if (!to || to.hidden || task.age > 40) { task.done = true; return {}; }
         if (!task.item0) { task.item0 = true; hold(a, task.item); }
         if (!task.met) {
-          if (dist(a, to) > meet(a, to)) { walkTo(a, to.x, to.z, dt, sp, meet(a, to) - 0.5); if (dist(a, to) < 24 && !task.waved) { task.waved = true; say(a.h, pick(HELLO)); to.busy = true; to.task = { do: "recv", from: a }; } return { moving: true, pose: "hold" }; }
+          if (dist(a, to) > meet(a, to)) { if (!walkTo(a, to.x, to.z, dt, sp, meet(a, to) - 0.5) && dist(a, to) > meet(a, to) + 3) { task.done = true; if (to.task?.do === "recv") { to.task.done = true; to.busy = false; } return {}; } /* no way there: give up */ if (dist(a, to) < 24 && !task.waved) { task.waved = true; say(a.h, pick(HELLO)); to.busy = true; to.task = { do: "recv", from: a }; } return { moving: true, pose: "hold" }; }
           task.met = true; task.left = 2.6; say(a.h, GIFT[task.item]);
         }
         a.face = angTo(a.x, a.z, to.x, to.z);
@@ -888,7 +909,7 @@
   const shepherd = person("shepherdV", "shepherd", { x: -86, z: 34 });
   const fishers = [person("oldMan", "fisher", { x: PIER_END - 2, z: -4.2, pinned: true, noBump: true }), person("child", "fisher", { x: PIER_END - 2, z: 4.2, pinned: true, noBump: true })];
   // they keep hours (see shift): staggered so the pier and the sandcastle are seldom both empty
-  [...fishers, ...builders].forEach((a, i) => { a.spot = { x: a.x, z: a.z, on: true, t: 25 + i * 40 + rnd(0, 30), noBump: !!a.noBump }; });
+  fishers.forEach((a, i) => { a.spot = { x: a.x, z: a.z, on: true, t: 25 + i * 40 + rnd(0, 30), noBump: !!a.noBump }; });
   const rowers = [person("beardP", "rower", { noBump: true }), person("womanVeil", "rower", { noBump: true })];
   // the musicians: one shows by the fountain for each solo
   const STAGE = { x: 0, z: 12.5 };
@@ -1040,7 +1061,7 @@
       if (L.hidden) { a.hidden = true; a.x = L.x; a.z = L.z; return {}; }
       a.hidden = false;
       const back = { x: L.x - Math.sin(L.ry) * Math.max(a.gap, meet(a, L)), z: L.z - Math.cos(L.ry) * Math.max(a.gap, meet(a, L)) };
-      if (dist(a, back) > 0.9) moving = walkTo(a, back.x, back.z, dt, Math.max(a.speed, L.speed) * (dist(a, back) > 6 ? 1.4 : 1));
+      if (dist(a, back) > 0.9) moving = walkTo(a, back.x, back.z, dt, Math.max(a.speed, L.speed) * (dist(a, back) > 6 ? 1.15 : 1));
       if (!moving) a.face = L.ry;
       return { pose: L === nun && !moving && Math.random() < dt * 0.2 ? "wave" : "stand", moving, y: a.kid && moving && M.down && M.frac < 0.4 ? 1.2 * Math.sin(Math.PI * M.frac / 0.4) : 0 };
     }
@@ -1234,8 +1255,8 @@
     }
 
     // people and animals decide where to go; then they push apart (and out of props) before anyone is drawn
-    planBudget = 8; // A* plans this frame
-    gatherBodies();
+    planBudget = 8; FRAME++; // A* plans this frame
+    gatherBodies(0);
     const outs = new Map();
     for (const a of actors) {
       const o = stepPerson(a, dt, now, M); outs.set(a, o);
@@ -1246,7 +1267,7 @@
       if (!n.fly && n.brain !== "swim" && n.brain !== "bird") { pushOut(n); onLand(n); }
     }
     for (let round = 0; round < 2; round++) {
-      separate();
+      separate(round);
       for (const a of actors) if (!a.pinned && !a.noBump && !a.inBoat && !a.hidden && a.role !== "musician" && !ghost(a)) { pushOut(a); onLand(a); }
       for (const n of animals) if (!n.fly && n.brain !== "swim" && n.brain !== "bird") { pushOut(n); onLand(n); }
     }
