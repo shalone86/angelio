@@ -667,7 +667,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   const KEEP = [[-W, 0, backZ + 4], [W, 0, backZ + 4], [-W, 0, FRONT_Z - 2], [W, 0, FRONT_Z - 2], [0, 13, FRONT_Z - 16], [-13, 0, DOORS_Z + 9], [13, 0, DOORS_Z + 9]];
   // the entrance at the Divine Liturgy is watched from closer: the doors of the iconostasis and the front pews
   const FRONT_KEEP = [[-W, 0, FRONT_Z - 11], [W, 0, FRONT_Z - 11], [0, 16, FRONT_Z - 11], [-W * 0.6, 0, FRONT_Z + ROW_GAP * 1.6], [W * 0.6, 0, FRONT_Z + ROW_GAP * 1.6]];
-  const VIEWS = { full: { keep: KEEP, lookZ: -4, tilt: 0.9, back: 0.42 }, front: { keep: FRONT_KEEP, lookZ: FRONT_Z - 2, tilt: 0.62, back: 0.78 } };
+  const VIEWS = { full: { keep: KEEP, lookZ: -4, tilt: 0.9, back: 0.42 }, front: { keep: FRONT_KEEP, lookZ: FRONT_Z - 2, tilt: 0.78, back: 0.62 } };
   let pad = { top: 60, bottom: 80 }, view = "full", camNow = null, camFrom = null, camTo = null, camT = 1;
   const setCam = (c) => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
