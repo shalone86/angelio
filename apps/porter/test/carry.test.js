@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { CARRY, CARRY_SLUGS, carryVoxels, carrySpot } from "../public/js/carry.js";
+import { CARRY, CARRY_SLUGS, carryVoxels, carrySpot, carrySide } from "../public/js/carry.js";
 import { VISITORS, OUTGOING } from "../public/js/visitors.js";
 import { MODELS } from "../public/js/gate.js";
 import { CHECKLISTS } from "../../../hub/public/js/art-content.js";
@@ -13,6 +13,8 @@ test("people carry what they bring: bread, a box of candles, flowers, a basket t
   assert.equal(by("flowers"), "flowers");
   assert.equal(by("monk"), "basket");
   assert.equal(OUTGOING.find((o) => o.id === "garden").carry, "empty-basket");
+  assert.equal(OUTGOING.find((o) => o.id === "library").carry, "book");
+  assert.equal(OUTGOING.find((o) => o.id === "bakery").carry, "flour-sack");
   for (const v of [...VISITORS, ...OUTGOING]) if (v.carry) assert.ok(CARRY[v.carry], `${v.id} carries ${v.carry}`);
 });
 
@@ -36,12 +38,26 @@ test("each prop has voxels that fit, is held in front at hand height, and his up
   assert.ok(carrySpot("candle-box", mine.size).scale < 1, "a big upload shrinks to fit the hands");
 });
 
+// Props made in this game that the hub's Drawings checklist (hub/public/js/art-content.js) doesn't list yet: add each there, then take it off this list.
+const NOT_ON_CHECKLIST_YET = [];
+
 test("the game loads his uploads, and every prop is on his Drawings checklist", () => {
   for (const s of CARRY_SLUGS) {
     assert.ok(MODELS.includes(s), `MODELS asks for ${s}`);
-    assert.ok(CHECKLISTS.some((c) => c.items.some((it) => it.slug === s)), `${s} is on the checklist`);
+    assert.ok(CHECKLISTS.some((c) => c.items.some((it) => it.slug === s)) || NOT_ON_CHECKLIST_YET.includes(s), `${s} is on the checklist`);
   }
   const gate = fs.readFileSync(new URL("../public/js/gate.js", import.meta.url), "utf8");
   assert.match(gate, /attachCarry\(a\.g, v\.carry\)/);
-  assert.match(gate, /attachCarry\(a\.g, b\.carry\)/);
+  assert.match(gate, /attachCarry\(a\.g, b\.carry, true\)/);
+});
+
+test("an outgoing brother walks away from the camera, so his errand is held at his side, clear of his body and in view", () => {
+  for (const kind of Object.keys(CARRY)) {
+    const v = carryVoxels(kind), s = carrySide(kind, v.size);
+    assert.ok(s.x - (v.size[0] * s.scale) / 2 >= 2, `${kind} is beside him, not inside him (${s.x})`);
+    assert.ok(s.y >= 1.5 && s.y + v.size[2] * s.scale <= 9, `${kind} at hand height`);
+  }
+  const gate = fs.readFileSync(new URL("../public/js/gate.js", import.meta.url), "utf8");
+  assert.match(gate, /attachCarry\(a\.g, b\.carry, true\)/);
+  assert.ok(OUTGOING.every((o) => !o.carry || CARRY[o.carry]));
 });

@@ -2,7 +2,7 @@
 // and served automatically through GET /api/art and GET /api/art/vox when he hasn't uploaded a custom
 // replacement in R2 yet. His own R2 upload with the same slug ALWAYS wins.
 
-export const PUBLISHED_VERSION = "var-2026-12-18";
+export const PUBLISHED_VERSION = "var-2026-12-18d";
 
 const entries = [
   // Shared marker-colored monastic bases
@@ -15,12 +15,19 @@ const entries = [
   // Batch 1: Porter special visitors & Garden Givers specialists + shared clergy
   ["mayor-idle", "mayor-idle"],
   ["mayor-walk", "mayor-walk"],
+  ["porter-brother-idle", "porter-brother-idle"],
+  ["porter-brother-walk", "porter-brother-walk"],
   ["pizza-idle", "pizza-idle"],
   ["pizza-walk", "pizza-walk"],
   ["repair-idle", "repair-idle"],
   ["repair-walk", "repair-walk"],
   ["clown-idle", "clown-idle"],
   ["clown-walk", "clown-walk"],
+  // Mass Porter's visitors (tools/char-variation.py: porter_*): one idle + walk each
+  ...["visitor-family", "visitor-bread", "visitor-delivery", "porter-novice", "porter-cat"].flatMap((k) => [[`${k}-idle`, `${k}-idle`], [`${k}-walk`, `${k}-walk`]]),
+  ["bishop-walk", "bishop-walk"],
+  ...["peddler", "tourist", "juggler", "jogger", "vacuum", "ball", "bell", "photo", "hurt", "cold", "choir", "room", "slip"]
+    .flatMap((v) => [[`visitor-${v}-idle`, `visitor-${v}-idle`], [`visitor-${v}-walk`, `visitor-${v}-walk`]]),
   ["bishop-idle", "bishop-idle"],
   ["pope-idle", "pope-idle"],
   ["gardener-bugs-idle", "gardener-bugs-idle"],

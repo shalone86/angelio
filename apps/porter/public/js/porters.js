@@ -10,6 +10,7 @@
 //   glow         visitors who belong glow warmly
 //   bell         a bell to ring once a round: everyone waiting gets their patience back, and new arrivals pause for a moment
 //   noBump       everyone steps politely aside: outgoing brothers and visitors never bump at the gate
+//   callSpeed    how quickly the next visitor is called (default 1; above 1 they step up faster, and the wait for a new arrival shrinks when nobody is in line). (stepGap is the other way round: more seconds = slower)
 //   pointsScale  multiplier on points earned per answer (default 1)
 export const PORTERS = [
   { id: "porter", name: "Brother Porter", icon: "🧔", robe: "#2b2830", model: "porter",
@@ -28,6 +29,10 @@ export const PORTERS = [
     blurb: "Rings her bell once a round: everyone waiting is patient again.", say: "Sister rings her bell once a round, and everyone waiting is patient again. But just once!" },
   { id: "respected", name: "Respected Sister", icon: "🎖️", robe: "#6b3fa0", model: "porter-respected", nun: true, noBump: true, pointsScale: 0.85, opens: { stage: "night", stars: 3 },
     blurb: "Everyone steps politely aside for her, so nobody bumps at the gate, though each answer earns a little less.", say: "Everyone steps politely aside for the respected sister, so nobody bumps at the gate! But each answer earns a little less." },
+  { id: "novice", name: "Brother Novice", icon: "🌱", robe: "#8a8a90", model: "porter-novice", callSpeed: 1.6, patience: 0.9, opens: { stage: "feast", stars: 2 },
+    blurb: "Quick on his feet: the next visitor is called right away. But visitors are a little less patient with him.", say: "Brother Novice is quick on his feet, so the next visitor is called right away! But visitors are a little less patient with him." },
+  { id: "cat", name: "Sister with the Cat", icon: "🐈", robe: "#3f7a4a", model: "porter-cat", nun: true, patience: 1.25, pointsScale: 0.9, opens: { stage: "night", stars: 3 },
+    blurb: "Everyone stops to pet her cat, so visitors wait longer, though each answer earns a little less.", say: "Everyone stops to pet the sister's cat, so visitors wait longer! But each answer earns a little less." },
 ];
 export const porterById = (id) => PORTERS.find((p) => p.id === id) ?? PORTERS[0];
 /** Open when it's the first, or its stage has enough stars (`starsOf(stageId)`). */

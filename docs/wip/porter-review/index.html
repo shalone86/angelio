@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mass Porter review</title>
+<meta name="claude:search" content="A review page for a kids' voxel game about a monastery gatekeeper. A live 3D gate scene at the top shows each gate style, the visitors and the porters before and after a redesign; below it, cards have notes on what changed and a place to choose keep, new, or new with changes and to write notes. A button copies all the answers as text. Also called a design review, upgrade checklist or feedback form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: the live garden stays pinned at the top; the cards scroll under it. One column, phone first. */
+:root {
+  --bg: #fbf6ea; --card: #fffdf7; --ink: #2b2416; --muted: #6f6450; --line: #e4d9c0;
+  --leaf: #2e7d46; --leaf-soft: #dff0dc; --honey: #b9790f; --honey-soft: #fbeccb; --no: #a8432f; --no-soft: #f8dfd8;
+  --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif; --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #171a17; --card: #20251f; --ink: #f1ecdd; --muted: #a9a48f; --line: #363c33;
+  --leaf: #7fd08f; --leaf-soft: #23382a; --honey: #f0bb55; --honey-soft: #3a3020; --no: #f0957f; --no-soft: #40261f; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #171a17; --card: #20251f; --ink: #f1ecdd; --muted: #a9a48f; --line: #363c33;
+  --leaf: #7fd08f; --leaf-soft: #23382a; --honey: #f0bb55; --honey-soft: #3a3020; --no: #f0957f; --no-soft: #40261f; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.45 var(--body); }
+main { max-width: 720px; margin: 0 auto; padding: 0 16px 80px; display: grid; gap: 14px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: 1.7rem; padding-top: 18px; }
+h2 { font-size: 1.3rem; margin-top: 14px; }
+h3 { font-size: 1.08rem; }
+p { margin: 0; }
+.lede { color: var(--muted); }
+.found { display: grid; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.found li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+.found b { font-family: var(--display); }
+
+.stage { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0 8px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+.view { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 42vh; margin: 0 auto; border-radius: 14px; overflow: hidden; background: #a8d870; border: 1px solid var(--line); }
+.view canvas { width: 100%; height: 100%; display: block; transition: transform .35s ease; }
+.view .tag { position: absolute; left: 8px; top: 8px; background: rgba(20, 20, 20, .72); color: #fff; font: 800 .8rem var(--display); padding: 3px 10px; border-radius: 99px; }
+.view .wait { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font: 800 1rem var(--display); text-shadow: 0 1px 3px #0008; pointer-events: none; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 99px; overflow: hidden; background: var(--card); }
+.seg button, .tool { font: 800 .84rem var(--display); color: var(--ink); background: transparent; border: 0; padding: 7px 12px; cursor: pointer; min-height: 36px; }
+.seg button[aria-pressed="true"] { background: var(--leaf); color: var(--bg); }
+.seg button:disabled { opacity: .4; cursor: default; }
+.tool { border: 1.5px solid var(--line); border-radius: 99px; background: var(--card); }
+.tool[aria-pressed="true"] { background: var(--honey-soft); border-color: var(--honey); }
+select.tool { appearance: auto; padding-right: 6px; }
+button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; }
+
+.card { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 14px; display: grid; gap: 8px; scroll-margin-top: calc(42vh + 130px); }
+.card.on { border-color: var(--leaf); box-shadow: 0 0 0 2px var(--leaf-soft); }
+.card header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.card header h3 { flex: 1; min-width: 9em; }
+.pill { font: 800 .72rem var(--display); padding: 2px 9px; border-radius: 99px; background: var(--honey-soft); color: var(--honey); white-space: nowrap; }
+.pill.new { background: var(--leaf-soft); color: var(--leaf); }
+.show { font: 800 .84rem var(--display); border: 1.5px solid var(--leaf); color: var(--leaf); background: transparent; border-radius: 99px; padding: 6px 12px; cursor: pointer; min-height: 36px; }
+dl { margin: 0; display: grid; gap: 4px; }
+dl div { display: grid; grid-template-columns: 5.2em 1fr; gap: 8px; }
+dt { font: 800 .8rem var(--display); color: var(--muted); padding-top: 2px; }
+dd { margin: 0; }
+.ask { background: var(--honey-soft); border-radius: 10px; padding: 6px 10px; font-weight: 700; }
+.pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.pick label, .checks label { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); border-radius: 12px; padding: 7px 11px; cursor: pointer; font-weight: 700; min-height: 40px; }
+.pick label:has(input:checked) { border-color: var(--leaf); background: var(--leaf-soft); }
+.pick label.no:has(input:checked) { border-color: var(--no); background: var(--no-soft); }
+.checks { display: grid; gap: 6px; }
+.checks label:has(input:checked) { border-color: var(--leaf); background: var(--leaf-soft); }
+textarea { width: 100%; min-height: 44px; border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 10px; font: 400 1rem var(--body); color: var(--ink); background: var(--bg); resize: vertical; }
+.menus { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+.menus figure { margin: 0; display: grid; gap: 4px; }
+.menus img { max-width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+.menus figcaption { font: 800 .8rem var(--display); color: var(--muted); }
+.goals { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.goals td { padding: 4px 6px; border-top: 1px solid var(--line); }
+.done { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 8px 0 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.copy { font: 800 .95rem var(--display); background: var(--leaf); color: var(--bg); border: 0; border-radius: 99px; padding: 9px 18px; cursor: pointer; }
+.count { color: var(--muted); font-weight: 700; }
+#out { display: none; width: 100%; min-height: 160px; font: 400 .85rem ui-monospace, Menlo, monospace; }
+#out.open { display: block; }
+@media (max-width: 420px) { dl div { grid-template-columns: 1fr; gap: 0; } .menus { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .view canvas { transition: none; } }
+.who { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 12px; margin: 0; padding: 0; list-style: none; font-size: .93rem; }
+.who b { font-family: var(--display); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Mass Porter: gates, visitors and porters</h1>
+  <p class="lede"><b>Updated Dec 18:</b> After now has your answers built in: neat matching rows past the gate, the seaside's sea, no balloon, the glowing lamp and candle, the visitor standing further out, and the new people. Tap Show on a card, flip Before and After, try 🌙 Night. Anything still not right: write it on the card and copy your answers at the bottom. Nothing here is live in the game yet.</p>
+  <section class="stage" aria-label="Live gate">
+    <div class="view"><canvas id="cv"></canvas><span class="tag" id="tag">After</span><span class="wait" id="wait">Opening the gate…</span></div>
+    <div class="bar">
+      <span class="seg" role="group" aria-label="Version"><button type="button" id="b-before" aria-pressed="false">Before</button><button type="button" id="b-after" aria-pressed="true">After</button></span>
+      <button type="button" class="tool" id="b-line">👥 Next visitors</button>
+      <button type="button" class="tool" id="b-zoom" aria-pressed="false">🔍 Close up</button>
+      <button type="button" class="tool" id="b-night" aria-pressed="false">🌙 Night</button>
+      <select class="tool" id="s-who" aria-label="Porter"></select>
+    </div>
+  </section>
+
+  <h2>What I found</h2>
+  <ul class="found">
+    <li><b>You only see the tops of heads.</b> The game looks down from high behind the porter. The pizza box and the toolbox were there, but under the caps. Now what tells someone apart is on the head, over it, or beside it.</li>
+    <li><b>The porters you unlock never showed.</b> The game did not load their models at all: Brother André, the Old Brother and the Sisters were a plain monk or nun. Fixed, and each now holds something you can see from behind.</li>
+    <li><b>13 visitors had no character.</b> The juggler had no balls, the photographer no camera. Each has one now.</li>
+    <li><b>Every gate had the same courtyard,</b> and nothing moved. Each of the 10 now has its own yard, a chapel that looks like one, something alive, and lights at night. Snowy Gate is no longer washed out.</li>
+    <li><b>10 new gates</b> (20 in all), and the menu is one row that opens a grid.</li>
+    <li><b>"People don't idle once they stop":</b> the line already idled when I tested, so I made anyone held up on the way stand and idle instead of freezing mid-step. Tell me if you still see it, and where.</li>
+  </ul>
+
+  <h2>Your 10 gates, redone</h2>
+  <div id="old" style="display:grid;gap:12px"></div>
+
+  <h2>10 new gates</h2>
+  <div id="new" style="display:grid;gap:12px"></div>
+
+  <h2>The visitors</h2>
+  <p class="lede">Tap Show to put them in the line (🔍 Close up helps). They are already on your Drawings checklist, in the Voxel Diorama and in the stickers, as you said.</p>
+  <div id="vis" style="display:grid;gap:12px"></div>
+
+  <h2>The porters</h2>
+  <p class="lede">You see the porter from behind and above, so each holds one thing up.</p>
+  <div id="who" style="display:grid;gap:12px"></div>
+
+  <h2>The menu</h2>
+  <article class="card" id="card-menu">
+    <div class="menus">
+      <figure><img src="menu-row.png" alt="The home screen: the porters as eight pills in three rows, then one row for the gate style with what to earn next"><figcaption>One row for 20 gates, and what to earn next. (The porters above it are still pills.)</figcaption></figure>
+      <figure><img src="menu-grid.png" alt="A grid of twenty tiles, most of them question marks"><figcaption>Tapping the row opens this. Locked ones are a surprise; a tap says how to earn it. Christmas is open because it is the season.</figcaption></figure>
+    </div>
+    <div class="pick" data-pick="menu"></div>
+    <textarea id="n-menu" placeholder="Notes on the menu" aria-label="Notes on the menu"></textarea>
+  </article>
+
+  <h2>How the new ones are earned</h2>
+  <article class="card" id="card-goals">
+    <table class="goals" id="goals"></table>
+    <textarea id="n-goals" placeholder="Change any of these?" aria-label="Notes on how gates are earned"></textarea>
+  </article>
+
+  <h2>More ideas, not built</h2>
+  <article class="card" id="card-ideas">
+    <div class="checks" id="ideas"></div>
+    <textarea id="n-ideas" placeholder="Your kids' ideas go here" aria-label="Other ideas"></textarea>
+  </article>
+
+  <div class="done">
+    <button type="button" class="copy" id="copy">Copy my answers</button>
+    <span class="count" id="count"></span>
+    <textarea id="out" readonly aria-label="Your answers as text"></textarea>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script type="module">
+// ---- what's on each card ----
+const OLD = [
+  ["classic", "🚪 Abbey Stone", "Oaks, low walls, flower beds, benches and lamp posts.", "Doves on the wall flutter now and then."],
+  ["cobble", "🌿 Cobblestone & Hedges", "A paved courtyard, boxwood hedges, clipped bushes.", "Sparrows hop and perch."],
+  ["rose", "🌹 Rose Arch Garden", "A rose hedge, an arbor, trees in blossom.", "Butterflies; fireflies at night."],
+  ["lanterns", "🏮 Lantern Avenue", "Lamp posts, stone lanterns, pines, strings of lamps.", "Fireflies, and the lamps flicker."],
+  ["sunflower", "🌻 Harvest Courtyard", "Sunflower patches, hay, scarecrows, a cart.", "The sunflowers nod. Bees."],
+  ["belfry", "🔔 Abbey Bell Arch", "Poplars and a timber bell frame.", "The bell swings. Pigeons."],
+  ["roman", "🏛️ Roman Cloister", "A fountain instead of the well, a row of columns, cypress trees, banners.", "The fountain's jet, banners rippling, doves."],
+  ["byzantine", "👑 Byzantine Brick & Gold", "A golden dome on the chapel, a ring of mosaic, hanging gold lamps.", "The lamps sway. Doves."],
+  ["winter", "❄️ Winter Vigil Snow", "Was washed out to white. Now darker stone, a snowy roof with a smoking chimney, snowy pines, a snowman, a sled.", "Snow falls, smoke rises, a robin."],
+  ["feast", "🎉 Feast Day Banners", "Bunting, balloons, market stalls, tables.", "Bunting waves, balloons bob."],
+];
+const NEW = [
+  ["pond", "🦆 Duck Pond", "A pond with lily pads, reeds, a jetty and a willow.", "Ducks swim, reeds sway, dragonflies."],
+  ["easter", "🌷 Easter Morning", "Lilies, painted eggs, pastel banners, the cross with its white cloth. No bunny ears.", "Lambs, butterflies, doves.", "Opens by itself from Easter to Pentecost."],
+  ["harvest", "🍂 Autumn Orchard", "Orange and red trees, pumpkins, hay, cornstalks. Lit pumpkins at night.", "Leaves fall. Squirrels and crows.", "The lit pumpkins at night: fine, or too Halloween?"],
+  ["vineyard", "🍇 Vineyard Hills", "Rows of vines, baskets, barrels, a grape arbor.", "Swallows, swaying grapes, butterflies."],
+  ["rainbow", "🌈 After the Rain", "A see-through rainbow over the gate, puddles, mushrooms.", "Puddles ripple. Frogs, butterflies, clouds."],
+  ["seaside", "🏖️ Seaside Gate", "Sand, the sea with a pier and a boat, palms, umbrellas.", "Waves, the boat bobs, gulls, crabs."],
+  ["desert", "🌵 Desert Mission", "An adobe mission with a bell wall, cactus, mesas. Little paper lanterns at night.", "Tumbleweeds roll. Lizards, a hawk."],
+  ["mountain", "⛰️ Mountain Pass", "Snowy peaks, pines, boulders, a stream, a campfire.", "The stream runs, the fire flickers, an eagle, goats."],
+  ["christmas", "🎄 Christmas Snow", "Lit trees, a star over the gate, a crib, presents.", "Snow falls, the lights twinkle, the star turns.", "Opens by itself from St. Nicholas (Dec 6) to Epiphany."],
+  ["castle", "🏰 Castle Keep", "Battlements, towers with flags, a moat with a bridge, tents. Torches at night.", "Flags wave, a swan in the moat, a hawk."],
+];
+const VIS = [
+  ["pizza", "🍕 Pizza delivery", ["pizza", "bread", "slip", "room"], "The box is in front, as you liked it, but chest high and a little forward so the game's camera sees it. Before, his cap hid it."],
+  ["repair", "🧰 Handyman", ["repair", "bread", "heater", "family"], "Yellow hard hat, a wrench held up, the red toolbox at his side (it was hidden under his cap)."],
+  ["clown", "🤡 Clown", ["clown", "family", "juggler", "ball"], "A rainbow wig and a red nose that sticks out. No balloon. Before: a cone hat and orange hair."],
+  ["street", "The ones passing through", ["peddler", "tourist", "juggler", "jogger", "vacuum"], null, null,
+    [["Peddler", "straw hat, pots on a frame"], ["Tourist", "sun hat and map"], ["Juggler", "three balls in the air"], ["Jogger", "sweatband, bright vest"], ["Vacuum salesman", "gray hat, the vacuum beside him"]]],
+  ["kids", "Children and the photographer", ["ball", "bell", "cold", "choir", "photo"], null, null,
+    [["Ball boy", "his ball over his head"], ["Bell-and-run boy", "orange cap"], ["Cold child", "wool hat, red scarf"], ["Choir girl", "red robe, songbook, bow"], ["Photographer", "red beret, camera, flash"]]],
+  ["guests", "Guests", ["hurt", "room", "slip", "family", "neighbor"], null, null,
+    [["Hurt traveler", "bandaged head, arm in a sling"], ["Traveler", "hiker's hat, pack and bedroll, stick"], ["Man with the slip", "holds it up high"]]],
+  ["last", "New: mother, bread lady, candle man", ["family", "bread", "delivery", "neighbor"], null, null,
+    [["Mother", "her baby in her arms, in a blue blanket"], ["Bread lady", "white kerchief, a tray of loaves"], ["Candle man", "green cap, a crate of candles"]]],
+];
+const WHO = [
+  ["porter", "🧔 Brother Porter", "The gatekeeper's big gold key."],
+  ["andre", "💛 Brother André", "The lamp he kept burning, on a pole. It glows now, more at night."],
+  ["old", "👴 Old Brother Porter", "His gray head now shows, and a walking stick."],
+  ["dog", "🐕 Brother with the Dog", "The dog, as before."],
+  ["sister", "🌟 Sister Portress", "A lit candle. It glows now, more at night."],
+  ["bell", "🔔 Sister with the Bell", "Her handbell held high. I made her veil blue: from above the veil is all you see."],
+  ["respected", "🎖️ Respected Sister", "An abbess's gold staff."],
+  ["novice", "🌱 Brother Novice (new)", "A gray tunic and his broom. Quick on his feet: calls the next visitor faster, but people are a little less patient. Opens with 2★ on Feast Day Crowd."],
+  ["cat", "🐈 Sister with the Cat (new)", "The convent's orange cat rides on her veil. Everyone stops to pet it: they wait longer, each answer earns a little less. Opens with 3★ on The Great Silence."],
+];
+const GOALS = [["🦆 Duck Pond", "Welcome 20 guests"], ["🍂 Autumn Orchard", "Kindly send 30 visitors on"], ["🍇 Vineyard", "8 right in a row"], ["🌈 After the Rain", "24 quick answers"], ["🏖️ Seaside", "15 special guests"],
+  ["🌵 Desert Mission", "2★ on Guest Day"], ["⛰️ Mountain Pass", "2★ on The Great Silence"], ["🏰 Castle Keep", "2★ on all four stages"], ["🌷 Easter", "its season, or keep it once earned"], ["🎄 Christmas", "its season"]];
+const IDEAS = ["The flour sack, candle box and book go in the Voxel Diorama and stickers too", "Something in the yard cheers when you welcome the right guest (doves fly up, the fountain jumps)",
+  "The neighbor and the heater man get characters of their own", "At the seaside the visitors come by boat"];
+
+// ---- his answers (kept in this browser, and across a reload of the page) ----
+const KEY = "porter-review:v2";
+let state = { pick: {}, notes: {}, checks: {} };
+try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { /* fine without */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* fine without */ } count(); };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const PICKS = { old: [["new", "Use the new one"], ["tweak", "New, with my changes"], ["old", "Keep the old one", 1]], new: [["new", "Add it"], ["tweak", "Add, with my changes"], ["old", "Leave it out", 1]],
+  vis: [["new", "Good"], ["tweak", "Good, with my changes"], ["old", "Not this", 1]], menu: [["new", "Use the one row"], ["tweak", "One row, with my changes"], ["old", "Keep the pills", 1]] };
+const pickHtml = (id, kind) => PICKS[kind].map(([v, label, no]) => `<label class="${no ? "no" : ""}"><input type="radio" name="p-${id}" id="p-${id}-${v}" value="${v}"> ${label}</label>`).join("");
+const row = (k, v) => (v ? `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>` : "");
+const card = (id, name, kind, body, ask) => `
+  <article class="card" id="card-${id}" data-kind="${kind}" data-id="${id}">
+    <header><h3>${esc(name)}</h3>${kind === "new" ? `<span class="pill new">New</span>` : kind === "old" ? `<span class="pill">Redone</span>` : ""}<button type="button" class="show" data-show="${id}">▶ Show</button></header>
+    ${body}
+    ${ask ? `<p class="ask">${esc(ask)}</p>` : ""}
+    <div class="pick" data-pick="${id}">${pickHtml(id, kind === "who" ? "vis" : kind)}</div>
+    <textarea id="n-${id}" placeholder="Notes" aria-label="Notes on ${esc(name)}"></textarea>
+  </article>`;
+document.getElementById("old").innerHTML = OLD.map(([id, name, now, alive]) => card(id, name, "old", `<dl>${row("Now", now)}${row("Alive", alive)}</dl>`)).join("");
+document.getElementById("new").innerHTML = NEW.map(([id, name, what, alive, ask]) => card(id, name, "new", `<dl>${row("What", what)}${row("Alive", alive)}</dl>`, ask)).join("");
+document.getElementById("vis").innerHTML = VIS.map(([id, name, , text, , list]) => card(`v-${id}`, name, "vis", text ? `<p>${esc(text)}</p>` : `<ul class="who">${list.map(([a, b]) => `<li><b>${esc(a)}:</b> ${esc(b)}</li>`).join("")}</ul>`)).join("");
+document.getElementById("who").innerHTML = WHO.map(([id, name, text]) => card(`w-${id}`, name, "who", `<p>${esc(text)}</p>`)).join("");
+document.querySelector('[data-pick="menu"]').innerHTML = pickHtml("menu", "menu");
+document.getElementById("goals").innerHTML = GOALS.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("");
+document.getElementById("ideas").innerHTML = IDEAS.map((t, i) => `<label><input type="checkbox" id="c-idea-${i}" data-label="${esc(t)}"> ${esc(t)}</label>`).join("");
+
+const ALL = [...OLD.map(([id]) => id), ...NEW.map(([id]) => id), ...VIS.map(([id]) => `v-${id}`), ...WHO.map(([id]) => `w-${id}`), "menu"];
+function fill() {
+  for (const [id, v] of Object.entries(state.pick)) { const r = document.getElementById(`p-${id}-${v}`); if (r) r.checked = true; }
+  for (const [id, v] of Object.entries(state.notes)) { const t = document.getElementById(`n-${id}`); if (t) t.value = v; }
+  for (const [id, v] of Object.entries(state.checks)) { const c = document.getElementById(id); if (c) c.checked = !!v; }
+  count();
+}
+function count() { document.getElementById("count").textContent = `${ALL.filter((id) => state.pick[id]).length} of ${ALL.length} chosen`; }
+document.addEventListener("change", (e) => {
+  const t = e.target;
+  if (t.type === "radio") state.pick[t.name.slice(2)] = t.value;
+  else if (t.type === "checkbox") state.checks[t.id] = t.checked;
+  else return;
+  save();
+});
+document.addEventListener("input", (e) => { if (e.target.tagName === "TEXTAREA" && e.target.id.startsWith("n-")) { state.notes[e.target.id.slice(2)] = e.target.value; save(); } });
+
+function answers() {
+  const word = { new: "NEW", tweak: "NEW WITH CHANGES", old: "KEEP OLD" }, wordNew = { new: "ADD", tweak: "ADD WITH CHANGES", old: "LEAVE OUT" }, wordVis = { new: "GOOD", tweak: "GOOD WITH CHANGES", old: "NOT THIS" };
+  const line = (id, name, w) => `- ${name}: ${w[state.pick[id]] ?? `${w.new} (not chosen)`}${state.notes[id]?.trim() ? `\n    note: ${state.notes[id].trim()}` : ""}`;
+  const ticks = (prefix) => [...document.querySelectorAll(`input[type=checkbox][id^="${prefix}"]`)].filter((c) => c.checked).map((c) => `    yes: ${c.dataset.label}`);
+  return ["Mass Porter review", "", "Your 10 gates:", ...OLD.map(([id, name]) => line(id, name, word)), "", "New gates:", ...NEW.map(([id, name]) => line(id, name, wordNew)), "",
+    "Visitors:", ...VIS.map(([id, name]) => line(`v-${id}`, name, wordVis)), "", "Porters:", ...WHO.map(([id, name]) => line(`w-${id}`, name, wordVis)), "",
+    line("menu", "Menu", { new: "ONE ROW", tweak: "ONE ROW WITH CHANGES", old: "KEEP PILLS" }), `- How they're earned: ${state.notes.goals?.trim() || "fine"}`, "- More ideas:", ...ticks("c-idea-"), ...(state.notes.ideas?.trim() ? [`    note: ${state.notes.ideas.trim()}`] : [])].join("\n");
+}
+document.getElementById("copy").addEventListener("click", async () => {
+  const text = answers(), out = document.getElementById("out"), btn = document.getElementById("copy");
+  out.value = text; out.classList.add("open");
+  try { await navigator.clipboard.writeText(text); btn.textContent = "Copied. Paste it to Claude"; } catch { out.select(); btn.textContent = "Select the text below and copy it"; }
+});
+addEventListener("claude:export", (e) => e.detail.setRows?.("#old", answers().split("\n").map((t) => ({ answer: t }))));
+
+// ---- the live gate: two copies of the game's drawing code, Before (main) and After (this branch) ----
+const LINES = [["family", "bread", "pizza", "clown", "repair"], ["peddler", "tourist", "juggler", "jogger", "vacuum"], ["ball", "bell", "cold", "choir", "photo"], ["hurt", "room", "slip", "neighbor", "flowers"]];
+const view = { style: "classic", ver: "after", who: "porter", night: false, zoom: false, line: LINES[0], high: false, at: "line" };
+const $ = (id) => document.getElementById(id);
+const sel = $("s-who");
+sel.innerHTML = WHO.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join("");
+let code = null, models = null, gate = null, raf = 0, lineAt = 0;
+async function load() {
+  const one = async (dir) => { const [g, v, p, x] = await Promise.all(["gate", "visitors", "porters", "vox"].map((f) => import(`./${dir}/js/${f}.js`))); return { ...g, ...v, ...p, readVox: x.readVox }; };
+  code = { before: await one("before"), after: await one("after") };
+  models = { before: {}, after: {} };
+  const read = (b64) => ({ vox: code.after.readVox(Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0)).buffer), fps: 4 });
+  for (const m of await (await fetch("./models.json")).json()) { // his models, saved beside the page
+    if (m.both) models.before[m.slug] = models.after[m.slug] = read(m.both);
+    if (m.before) models.before[m.slug] = read(m.before);
+    if (m.after) models.after[m.slug] = read(m.after);
+  }
+}
+function draw() {
+  if (!code) return;
+  cancelAnimationFrame(raf);
+  try { gate?.dispose?.(); } catch { /* gone */ }
+  const old = $("cv"), cv = document.createElement("canvas"); cv.id = "cv"; old.replaceWith(cv); // a fresh canvas for a fresh scene
+  const c = code[view.ver], isNew = NEW.some(([id]) => id === view.style);
+  let ms = models[view.ver];
+  if (view.ver === "after" && view.high) ms = { ...ms, "pizza-idle": ms["pizza-high-idle"], "pizza-walk": ms["pizza-high-walk"] };
+  gate = c.createGate(cv, { models: ms, night: view.night, porter: c.PORTERS.find((p) => p.id === view.who), gateStyle: view.ver === "before" && isNew ? "classic" : view.style });
+  gate.resize?.({ top: 4, bottom: 4 });
+  const vs = view.line.map((id, i) => ({ ...c.VISITORS.find((v) => v.id === id), def: id, id: 100 + i, state: i ? "line" : "waiting" })).filter((v) => v.kind);
+  gate.sync({ queue: vs.slice(1), front: vs[0] }, 1);
+  let t0 = performance.now();
+  const frame = (t) => { gate.update(Math.min(0.05, (t - t0) / 1000)); t0 = t; raf = requestAnimationFrame(frame); };
+  raf = requestAnimationFrame(frame);
+  $("tag").textContent = view.ver === "before" ? (isNew ? "Before: this gate is not in the game" : "Before (the game today)") : view.high ? "After, pizza overhead" : "After";
+  $("b-before").setAttribute("aria-pressed", view.ver === "before"); $("b-after").setAttribute("aria-pressed", view.ver === "after");
+  $("b-night").setAttribute("aria-pressed", view.night);
+  zoom();
+  document.querySelectorAll(".card").forEach((el) => el.classList.toggle("on", el.dataset.id === view.style || el.dataset.id === `w-${view.who}`));
+  window.claude?.hot?.snapshot?.(() => ({ state, view }));
+}
+function zoom() { const cv = $("cv"); $("b-zoom").setAttribute("aria-pressed", view.zoom); cv.style.transformOrigin = view.at === "porter" ? "36% 66%" : "50% 14%"; cv.style.transform = view.zoom ? "scale(2)" : ""; }
+$("b-before").addEventListener("click", () => { view.ver = "before"; draw(); });
+$("b-after").addEventListener("click", () => { view.ver = "after"; draw(); });
+$("b-night").addEventListener("click", () => { view.night = !view.night; draw(); });
+$("b-zoom").addEventListener("click", () => { view.zoom = !view.zoom; zoom(); });
+$("b-line").addEventListener("click", () => { lineAt = (lineAt + 1) % LINES.length; view.line = LINES[lineAt]; view.high = false; draw(); });
+sel.addEventListener("change", () => { view.who = sel.value; draw(); });
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-show]");
+  if (!b) return;
+  const el = b.closest(".card"), id = el.dataset.id, kind = el.dataset.kind;
+  view.high = false; view.at = kind === "who" ? "porter" : "line";
+  if (kind === "who") { view.who = id.slice(2); sel.value = view.who; view.zoom = true; view.ver = "after"; }
+  else if (kind === "vis") { const v = VIS.find(([k]) => `v-${k}` === id); view.line = v[2]; view.zoom = true; view.ver = "after"; }
+  else { view.style = id; view.ver = "after"; view.zoom = false; }
+  draw();
+});
+addEventListener("resize", () => { gate?.resize?.({ top: 4, bottom: 4 }); });
+
+function start(saved) {
+  if (saved?.state) state = { pick: {}, notes: {}, checks: {}, ...saved.state };
+  if (saved?.view) Object.assign(view, saved.view);
+  sel.value = view.who;
+  fill();
+  load().then(() => { $("wait").remove(); draw(); }).catch((err) => { $("wait").textContent = "The live gate could not load here. The cards below still work."; console.error(err); });
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>

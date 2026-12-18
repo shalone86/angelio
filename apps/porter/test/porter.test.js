@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { newGame, tick, welcome, sendAway, ringBell, waiting, brotherInGate, speedOf, starsFor, pool, multOf, DOG_POINTS } from "../public/js/porter.js";
+import { newGame, newDuo, tickDuo, tick, welcome, sendAway, ringBell, waiting, brotherInGate, speedOf, starsFor, pool, multOf, DOG_POINTS } from "../public/js/porter.js";
 import { STAGES, isOpen } from "../public/js/stages.js";
-import { VISITORS, ANIMALS, OUTGOING, BUMP_LINES, hintFor, WELCOMES } from "../public/js/visitors.js";
+import { VISITORS, ANIMALS, OUTGOING, RETURNING, BUMP_LINES, hintFor, WELCOMES } from "../public/js/visitors.js";
 import { variantsOf, ANIMAL_VARIANTS } from "../public/js/animals.js";
 import { PORTERS, porterById, porterOpen } from "../public/js/porters.js";
 
@@ -52,7 +52,7 @@ test("every stage has people who belong, special guests and people to send on, a
   assert.equal(new Set(VISITORS.map((v) => v.id)).size, VISITORS.length);
   assert.ok(ANIMALS.length >= 10 && ANIMALS.every((a) => VISITORS.some((v) => v.kind === a)), "every animal comes to the gate");
   assert.ok(new Set(WELCOMES).size >= 10, "plenty of different ways to welcome someone");
-  assert.deepEqual(OUTGOING.map((o) => o.id), ["garden", "bakery", "tower"]);
+  assert.deepEqual(OUTGOING.map((o) => o.id), ["garden", "bakery", "tower", "library"]);
   assert.ok(OUTGOING.every((o) => o.place && o.emoji && o.robe && o.line));
   assert.ok(BUMP_LINES.length >= 3);
 });
@@ -220,12 +220,12 @@ test("a timed round ends once, at the bell", () => {
 
 // ── the six porters (redone for the new controls) ──
 
-test("base Brother/Sister starters plus three monks and three nuns, each opening with stars on a stage", () => {
-  assert.equal(PORTERS.length, 8);
+test("base Brother/Sister starters plus four monks and four nuns, each opening with stars on a stage", () => {
+  assert.equal(PORTERS.length, 10);
   assert.equal(PORTERS[0].opens, undefined);
   assert.equal(PORTERS[1].opens, undefined);
   assert.equal(PORTERS[1].nun, true);
-  for (const p of PORTERS.slice(2)) assert.ok(STAGES.some((s) => s.id === p.opens.stage) && p.opens.stars === 3, p.id);
+  for (const p of PORTERS.slice(2)) assert.ok(STAGES.some((s) => s.id === p.opens.stage) && [2, 3].includes(p.opens.stars), p.id);
   const stars = { sunday: 3 }; const open = PORTERS.filter((p) => porterOpen(p, (id) => stars[id] ?? 0)).map((p) => p.id);
   assert.deepEqual(open, ["porter", "sister-porter", "andre", "sister"]);
   assert.equal(porterById("nobody").id, "porter");
@@ -351,4 +351,97 @@ test("pizza delivery, clown, and handyman visitors load custom variations when p
 
   const gateSrc = fs.readFileSync(new URL("../public/js/gate.js", import.meta.url), "utf8");
   assert.match(gateSrc, /attachVisitorProp/);
+});
+
+// ── Brother Novice and Sister with the Cat (Dec 2026) ──
+
+test("Brother Novice calls the next visitor sooner, but visitors are a little less patient with him", () => {
+  const nov = porterById("novice");
+  assert.ok(nov.callSpeed > 1 && nov.patience < 1 && nov.opens && nov.model === "porter-novice");
+  const n = at(nov, MIX.away), u = at(porterById("porter"), MIX.away);
+  assert.ok(n.front.max < u.front.max, "a little less patient");
+  // the next visitor steps up faster
+  const arrive = (p) => { const g = newGame({ seed: 3, porter: p, stage: { ...STAGES[0], mix: MIX.away, every: [0.2, 0.2] } }); g.nextArrival = 0; g.nextOut = 1e9; g.queue.push({ ...u.front, id: 77, state: "line" }); while (!g.front) tick(g, 0.01); return g.front.arrivesAt - g.t; };
+  assert.ok(arrive(nov) < arrive(porterById("porter")) * 0.7, "steps up to the gate faster");
+  // and with nobody in line, the wait for the next arrival shrinks after an answer
+  const wait = (p) => { const g = at(p, MIX.away); g.queue.length = 0; g.nextArrival = g.t + 4; sendAway(g); return g.nextArrival - g.t; };
+  assert.ok(wait(nov) < 4 * 0.7 && wait(porterById("porter")) === 4);
+});
+
+test("Sister with the Cat: visitors wait longer, each answer earns a little less", () => {
+  const cat = porterById("cat");
+  assert.ok(cat.nun && cat.patience === 1.25 && cat.pointsScale === 0.9 && cat.model === "porter-cat");
+  const c = at(cat, MIX.in), u = at(porterById("porter"), MIX.in);
+  assert.ok(Math.abs(c.front.max - u.front.max * 1.25) < 1e-9, "wait longer");
+  assert.ok(welcome(c)[0].points < welcome(u)[0].points, "a little less per answer");
+});
+
+// ── errands: who goes out comes back (Dec 2026) ──
+
+/** Play on for `secs`, answering everyone right at once; every arrival is returned. */
+function runOn(g, secs, onArrive) {
+  const seen = [], end = g.t + secs;
+  while (!g.over && g.t < end) {
+    for (const e of tick(g, 0.1)) if (e.type === "arrive") { seen.push(e.v); onArrive?.(e.v); }
+    const v = waiting(g); if (v) (v.answer === "away" ? sendAway(g) : welcome(g));
+  }
+  return seen;
+}
+const sendOut = (g, dest) => { const o = OUTGOING.find((x) => x.id === dest); g.outgoing.push({ id: 900, dest: o.id, back: o.back, state: "crossing", clearAt: g.t + 0.05, crossAt: g.t }); g.nextOut = 1e9; };
+
+test("Brother Francis and Brother Thomas never turn up at random: only after a brother went out to the garden or library", () => {
+  assert.deepEqual([...RETURNING].sort(), ["monk", "monk2"]);
+  for (const stage of STAGES.slice(0, 3)) for (let seed = 1; seed <= 12; seed++) {
+    const g = newGame({ seed, stage }); g.nextOut = 1e9;
+    const seen = runOn(g, 100);
+    assert.ok(seen.length > 8 && !seen.some((v) => RETURNING.has(v.def)), `${stage.id} seed ${seed}`);
+  }
+});
+
+test("a brother who went out to the garden comes back with the full basket 10 to 20 s later", () => {
+  for (let seed = 1; seed <= 10; seed++) {
+    const g = newGame({ seed, stage: { ...STAGES[0], mix: MIX.in } }); g.nextOut = 1e9;
+    sendOut(g, "garden");
+    const t0 = g.t, seen = runOn(g, 40);
+    const back = seen.find((v) => v.def === "monk");
+    assert.ok(back, `seed ${seed}: Brother Francis is back`);
+    assert.equal(back.carry, "basket"); assert.ok(back.returning); assert.equal(back.answer, "in", "the answer rules are the usual ones");
+    assert.match(back.line, /coming back from the garden/);
+    assert.ok(g.returns.length === 0 && seen.filter((v) => v.def === "monk").length === 1, "once per errand");
+    assert.ok(!seen.some((v) => v.def === "monk2"), "not the library one");
+  }
+  // when exactly: the due time is 10 to 20 s after he left the gate (the visitor shows up at the next arrival after that)
+  const g = newGame({ seed: 2 }); g.nextOut = 1e9; sendOut(g, "garden"); tick(g, 0.1);
+  assert.equal(g.returns.length, 1); const r = g.returns[0];
+  assert.ok(r.def === "monk" && r.at - g.t >= 9.8 && r.at - g.t <= 20.1, `due in ${(r.at - g.t).toFixed(1)} s`);
+  const seeded = (seed) => { const h = newGame({ seed }); h.nextOut = 1e9; sendOut(h, "library"); tick(h, 0.1); return h.returns[0].at; };
+  assert.equal(seeded(9), seeded(9), "seeded");
+});
+
+test("a brother who went to the library comes back as Brother Thomas with his books", () => {
+  const g = newGame({ seed: 5, stage: { ...STAGES[1], mix: MIX.in } }); g.nextOut = 1e9; sendOut(g, "library");
+  const back = runOn(g, 40).find((v) => v.def === "monk2");
+  assert.ok(back && back.carry === "book" && back.returning && /back from the library/.test(back.line));
+  const lib = OUTGOING.find((o) => o.id === "library"); assert.ok(lib.carry === "book" && lib.back === "monk2");
+  assert.ok(OUTGOING.find((o) => o.id === "garden").back === "monk");
+});
+
+test("in a sister's house the sisters come back from their errands too", () => {
+  const sis = porterById("bell");
+  const g = newGame({ seed: 5, porter: sis, stage: { ...STAGES[0], mix: MIX.in } }); g.nextOut = 1e9; sendOut(g, "garden"); sendOut(g, "library");
+  const seen = runOn(g, 60);
+  const fr = seen.find((v) => v.def === "monk"), th = seen.find((v) => v.def === "monk2");
+  assert.ok(fr && th, "both come back");
+  assert.ok(fr.habit && /Sister Frances/.test(fr.line) && fr.carry === "basket" && /^(woman|grandmother)$/.test(fr.kind));
+  assert.ok(th.habit && /Sister Teresa/.test(th.line) && th.carry === "book");
+  assert.ok(![fr, th].some((v) => /brother|monk/i.test(v.line)), "the convent's own words");
+});
+
+test("a stage without them never brings them back, and a game of two keeps each gate's errands apart", () => {
+  const g = newGame({ seed: 5, stage: { ...STAGES[0], mix: MIX.in } }); g.nextOut = 1e9;
+  g.pool = { in: g.pool.in.filter((v) => !RETURNING.has(v.id)), greet: g.pool.greet, away: g.pool.away };
+  sendOut(g, "garden"); assert.ok(!runOn(g, 60).some((v) => v.def === "monk"));
+  const d = newDuo({ seed: 3, stage: { ...STAGES[0] } });
+  d.lanes.blue.nextOut = d.lanes.red.nextOut = 1e9; sendOut(d.lanes.blue, "garden"); tickDuo(d, 0.1);
+  assert.equal(d.lanes.blue.returns.length, 1); assert.equal(d.lanes.red.returns.length, 0);
 });

@@ -56,11 +56,12 @@
   them doesn't change what people see once he has saved in the Studio. To change content, change it in the Studio (or ask
   him to), or update R2 and say so. Backup commits ("Studio backup: …") land on main: pull before working.
 
-- **Characters and props (owner's rule, Dec 17, 2026, his words: "I'm fine with AI making anything, I just need to see in the
-  studio when new stuff is made"):** AI may make characters, props, animals and places. Every new one must show up for his review:
-  put it on his Drawings checklist (`hub/public/js/art-content.js`) with a downloadable .vox (his upload with that slug wins).
-  Character variations follow `docs/character-rules.md` (his heads, faces and hair kept). Once he approves a prop, building or
-  animal, also add it to the Voxel Diorama (same slug).
+- **Characters and props (owner's rule, Dec 17, 2026; changed Dec 18, his words: "whatever we make can go straight to the
+  diorama, I don't need to approve everything any more. My main thing for approving is the videos, I do those 1 by 1"):**
+  AI may make characters, props, animals and places, and they go live without waiting for him. As soon as one is made:
+  put it on his Drawings checklist (`hub/public/js/art-content.js`) with a downloadable .vox (so he can see and redraw it;
+  his upload with that slug wins), add it to the Voxel Diorama (same slug) and make its sticker (`tools/vox-stickers.mjs`).
+  Character variations follow `docs/character-rules.md` (his heads, faces and hair kept). Videos still need his approval, one by one.
 - **Search before you make one:** every character and prop and where it's used is in `docs/characters-and-props.md`
   (also the Studio's 🔎 Characters & props page, angelio.org/studio/assets/, and a Lesson Studio tab). Reuse what's there
   instead of making a second copy. After adding or changing one, run `node tools/asset-list.mjs` (`npm test` fails until you do).

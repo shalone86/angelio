@@ -8,6 +8,8 @@ import { GRID, BASES, pieceById, baseById, lightSpecOf } from "./catalog.js";
 import { animalVariantById, buildAnimalGroup } from "./animals.js";
 import { itemModel } from "./items.js";
 import { belfryModel } from "./belfry-props.js";
+import { gardenModel, voxModel } from "./garden-props.js";
+import { carryVox } from "../../js/carry-props.js";
 import { HAND_MARKER, bodyOf, ownPoseOf, poseModel } from "./poses.js";
 import { holdSize, canStack } from "./rules.js";
 import { collectBoxes, footprintHalf, standHeight } from "./stand.js";
@@ -502,6 +504,14 @@ function buildInner(piece, models, mats, { pose = null } = {}) {
   if (!inner && piece.belfry) { // Bell Tower's towers and props, made in code until he uploads his
     const m = belfryModel(piece.belfry);
     if (m) inner = meshFromVox(piece.vox?.[0] ?? `belfry-${piece.belfry}`, m, piece, mats);
+  }
+  if (!inner && piece.garden) { // Garden Givers' scenery props and animals, made in code until he uploads his
+    const m = gardenModel(piece.garden);
+    if (m) inner = meshFromVox(piece.vox?.[0] ?? `garden-${piece.garden}`, m, piece, mats);
+  }
+  if (!inner && piece.carry) { // Mass Porter's carried props (box of candles, book, sack of flour), made in code until he uploads his
+    const m = voxModel(carryVox(piece.carry));
+    if (m) inner = meshFromVox(piece.vox?.[0] ?? `porter-${piece.carry}`, m, piece, mats);
   }
   if (!inner && piece.animal) {
     const av = animalVariantById(piece.animal);

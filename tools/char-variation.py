@@ -280,6 +280,15 @@ HATS = {  # name: (voxels, replaces the crown of hair)
     "cap-blue": (work_cap("#2e5fa8", "#ffd75e"), True),
     "cap-green": (work_cap("#3b6e3f", "#f2c94c"), True),
     "clown-hat": (clown_hat(), True),
+    # Mass Porter's visitors (seen from high above: the hat is most of what shows)
+    "hard-hat": (box(1, 5, 1, 5, 7, 7, "#f2c21a") + box(2, 4, 2, 5, 8, 8, "#f2c21a") + box(3, 3, 2, 5, 8, 8, "#fff3b0"), True),
+    "sun-hat": (box(0, 6, 1, 6, 7, 7, "#f6e27a") + box(2, 4, 2, 5, 8, 8, "#e8504a") + box(2, 4, 3, 4, 9, 9, "#f6e27a"), True),
+    "fedora": (box(1, 5, 1, 6, 7, 7, "#6b6b72") + box(2, 4, 2, 5, 8, 8, "#2b2b30") + box(2, 4, 2, 5, 9, 9, "#6b6b72"), True),
+    "beret": (box(1, 5, 2, 5, 7, 7, "#c0262d") + box(1, 4, 2, 4, 8, 8, "#c0262d") + [(2, 3, 9, "#7a1218")], True),
+    "wool-hat": (box(1, 5, 2, 5, 7, 7, "#4aa3df") + box(1, 5, 2, 2, 7, 7, "#f4f1e8") + box(2, 4, 2, 5, 8, 8, "#4aa3df")
+                 + [(3, 3, 9, "#f4f1e8"), (3, 4, 9, "#f4f1e8")], True),
+    "cap-orange": (work_cap("#e8731a", "#2b2b30"), True),
+    "hiker-hat": (box(0, 6, 1, 6, 7, 7, "#6f7a3a") + box(2, 4, 2, 5, 8, 8, "#56602c") + [(5, 3, 8, "#d92b3a"), (5, 3, 9, "#d92b3a")], True),
     "candle-wreath": (candle_wreath(), False),
     "church-hat": (church_hat(), True),
     "pilgrim-hat": (pilgrim_hat(), True),
@@ -730,90 +739,235 @@ def gardener_green(pose="idle"):
     return head_b, kids, pal, out
 
 
-def porter_pizza(pose="idle"):
-    """Pizza delivery guy in red uniform, white apron, red visor cap, holding a wide tan pizza box."""
-    head_b, kids, pal, frames = read(f"man-{pose}")
+SKIN, SHIRT, SHOES, EYE = "#cccc99", "#ffcc99", "#ffcccc", "#0066ff"
+
+
+def visitor(base, pose, colors, hat=None, add=None):
+    """One of Mass Porter's visitors: his base character with marker colors swapped (`colors`: marker → color, or a
+    function of x, y, z) and things added by `add(v, T, i)` (v: the frame's voxels, T: the crown's layer, i: the frame).
+    The game looks down from high behind the porter, so what tells a visitor apart sits on the head, over it, or at
+    x 0 and 6–7 beside it (never in front of the belly: the head hides that). Hair, skin and eyes stay markers."""
+    head_b, kids, pal, frames = read(f"{base}-{pose}")
     out = []
-    for f in frames:
+    for i, f in enumerate(frames):
         v = {}
         for x, y, z, c in f:
             if c == INSIDE: continue
-            if z == 1 and x in (1, 5) and c == "#cccc99":
-                if y == 3: v[(x, y, z)] = "#c8262f"
-                continue
-            if c == "#ffcc99":
-                c = "#f4f1e8" if (2 <= x <= 4 and y == 3 and z in (1, 2)) else "#c8262f"
-            elif c == "#ffcccc":
-                c = "#1b1410"
-            v[(x, y, z)] = c
-        for x in (1, 5):
-            v[(x, 2, 1)] = "#cccc99"
-        for x in range(1, 6):
-            for y in range(0, 3):
-                v[(x, y, 2)] = "#f0dcb3" if y == 0 else "#e5c998"
-        v[(3, 1, 2)] = "#c8262f"
+            k = colors.get(c)
+            v[(x, y, z)] = (k(x, y, z) if callable(k) else k) if k else c
+        if add: add(v, head_at(f)[0], i)
         out.append([(*k, c) for k, c in v.items()])
-    return head_b, kids, pal, put_hat(out, "cap-red")
+    return head_b, kids, pal, put_hat(out, hat) if hat else out
+
+
+def _no_hand(v, right):
+    for k in [k for k, c in v.items() if c == SKIN and k[2] == 1 and (k[0] >= 4 if right else k[0] <= 2)]: del v[k]
+
+
+def _arm_up(v, x, y, z0, z1, sleeve, n=2):
+    """A raised arm: n voxels of sleeve, then skin up to the hand."""
+    for z in range(z0, z1 + 1): v[(x, y, z)] = sleeve if z - z0 < n else SKIN
+
+
+def _step_back(frames):
+    """The whole character 1 voxel back, so something held out in front (y -1) fits and clears the chin."""
+    return [[(x, y + 1, z, c) for x, y, z, c in f] for f in frames]
+
+
+def porter_pizza(pose="idle"):
+    """Pizza delivery: red uniform and cap, holding a wide pizza box out in front (his note, Dec 18: "I liked the pizza
+    box in the front"). It sits at chest height, clear of his chin, so it still shows from the game's high camera: for
+    that the whole man stands 1 voxel back. (An open box over his head was tried and dropped.)"""
+    red, tan = "#c8262f", "#e5c998"
+    def add(v, T, i):
+        _no_hand(v, True); _no_hand(v, False)
+        z = T - 4
+        for x in range(1, 6):
+            for y in range(-1, 2): v[(x, y, z)] = tan; v[(x, y, z - 1)] = "#cfae78"
+        for x, y in ((3, -1), (2, 0), (4, 0), (3, 1)): v[(x, y, z)] = red  # the shop's mark on the lid
+        v[(3, 0, z)] = "#f2c94c"
+        for x in (1, 5): v[(x, 2, z)] = red; v[(x, 2, z - 1)] = SKIN
+    head_b, kids, pal, frames = visitor("man", pose, {SHIRT: lambda x, y, z: "#f4f1e8" if (2 <= x <= 4 and y == 3 and z <= 2) else red, SHOES: "#1b1410"}, "cap-red", add)
+    return head_b, kids, pal, _step_back(frames)
 
 
 def porter_repair(pose="idle"):
-    """Handyman in blue work cap, tan shirt, blue overalls, holding a red toolbox."""
-    head_b, kids, pal, frames = read(f"man-{pose}")
-    out = []
-    for f in frames:
-        v = {}
-        for x, y, z, c in f:
-            if c == INSIDE: continue
-            if z == 1 and x in (1, 5) and c == "#cccc99":
-                if y == 3: v[(x, y, z)] = "#d6a360"
-                continue
-            if c == "#ffcc99":
-                c = "#2e5fa8" if (2 <= x <= 4 and z in (1, 2)) else "#d6a360"
-            elif c == "#ffcccc":
-                c = "#4a3122"
-            v[(x, y, z)] = c
-        for x in (1, 5):
-            v[(x, 2, 1)] = "#cccc99"
-        for x in (2, 3, 4):
-            for y in (0, 1, 2):
-                for z in (1, 2):
-                    v[(x, y, z)] = "#c8262f"
-            v[(x, 1, 3)] = "#9ea6b2"
-        v[(3, 0, 2)] = "#d8dce2"
-        out.append([(*k, c) for k, c in v.items()])
-    return head_b, kids, pal, put_hat(out, "cap-blue")
+    """Handyman: yellow hard hat, blue overalls, a wrench held up high and a red toolbox at his side."""
+    def add(v, T, i):
+        _no_hand(v, True)
+        _arm_up(v, 6, 3, T - 4, T - 1, "#d6a360")
+        for z in (T, T + 1): v[(6, 3, z)] = "#9ea6b2"
+        for y in (2, 4): v[(6, y, T + 2)] = "#9ea6b2"; v[(6, y, T + 3)] = "#c9cfd8"
+        v[(6, 3, T + 2)] = "#9ea6b2"
+        for y in (2, 3, 4):
+            for z in (1, 2): v[(0, y, z)] = "#c8262f"
+        v[(0, 3, 3)] = "#9ea6b2"; v[(0, 2, 2)] = "#f2c21a"
+    return visitor("man", pose, {SHIRT: lambda x, y, z: "#2e5fa8" if (2 <= x <= 4 and z <= 2) else "#d6a360", SHOES: "#4a3122"}, "hard-hat", add)
+
+
+RAINBOW = ["#d92626", "#f08a1c", "#f2c94c", "#3aa655", "#2e7fd0", "#8a4fc0", "#e0559a"]
 
 
 def porter_clown(pose="idle"):
-    """Birthday clown: curly orange-red hair, party cone hat, cherry red nose, ruffled collar, colorful suit, red shoes."""
-    head_b, kids, pal, frames = read(f"man-{pose}")
-    out = []
-    for f in frames:
-        top = max(z for _, _, z, _ in f)
-        v = {}
-        shoes = []
-        for x, y, z, c in f:
-            if c == INSIDE: continue
-            if c == HAIR: c = "#e85a24"
-            elif c == "#ffcc99": c = "#2e5fa8" if x in (1, 5) else "#f2c94c"
-            elif c == "#ffcccc":
-                c = "#d92626"
-                shoes.append((x, y))
-            v[(x, y, z)] = c
-        for x, y in shoes:
-            v[(x, y - 1, 0)] = "#d92626"
-        for sx in (0, 6):
-            for sy in (3, 4):
-                v[(sx, sy, top - 2)] = "#e85a24"
-        v[(3, 1, top - 2)] = "#e01e26"
-        collar_z = top - 4
-        for x in (2, 3, 4):
-            v[(x, 2, collar_z)] = "#f7f5ee"
-        for z in (1, 2):
-            if z < collar_z:
-                v[(3, 2, z)] = "#c8262f"
-        out.append([(*k, c) for k, c in v.items()])
-    return head_b, kids, pal, put_hat(out, "clown-hat")
+    """Birthday clown: a big rainbow wig, a red nose that sticks out, a ruffled collar (no balloon: his note, Dec 18)."""
+    def add(v, T, i):
+        for (x, y, z), c in list(v.items()):
+            if c == HAIR: v[(x, y, z)] = RAINBOW[x]
+        for x in (0, 6):  # the wig puffs out at the sides and on top
+            for y in (3, 4, 5):
+                for z in (T - 3, T - 2, T - 1): v[(x, y, z)] = RAINBOW[x]
+        for x in range(1, 6):
+            for y in range(3, 6): v[(x, y, T + 1)] = RAINBOW[x]
+            for z in (T - 2, T - 1): v[(x, 6, z)] = RAINBOW[x]
+        v[(3, 1, T - 3)] = "#e01e26"
+        for x in (2, 3, 4): v[(x, 2, T - 4)] = "#f7f5ee"
+    return visitor("man", pose, {SHIRT: lambda x, y, z: "#2e5fa8" if x in (1, 5) else "#f2c94c", SHOES: "#d92626"}, None, add)
+
+
+def porter_visitor(who, pose="idle"):
+    """The Mass Porter visitors who had no character of their own (Dec 18, 2026)."""
+    if who == "peddler":  # straw hat, a pack frame with pots swinging over his head and one at each side
+        def add(v, T, i):
+            for x in range(1, 6):
+                for z in range(1, T - 3): v[(x, 5, z)] = "#7a5230"
+            for z in range(1, T + 4): v[(3, 6, z)] = "#5a3a20"
+            for x in range(0, 7): v[(x, 6, T + 3)] = "#5a3a20"
+            sw = i % 2
+            for x, c in ((0, "#c8793a"), (6, "#4a78b8")):
+                v[(x, 6 - (sw if x == 0 else 1 - sw), T + 2)] = c; v[(x, 6, T + 2)] = c; v[(x, 6, T + 1)] = c
+            v[(0, 3, 2)] = "#c8793a"; v[(0, 4, 2)] = "#c8793a"; v[(6, 3, 2)] = "#d8dce2"; v[(6, 4, 2)] = "#d8dce2"
+        return visitor("man", pose, {SHIRT: lambda x, y, z: "#8a5a34" if x in (1, 5) or z == 1 else "#d8c7a0", SHOES: "#4a3122"}, "straw-hat", add)
+    if who == "tourist":  # sun hat, bright shirt, a map held up
+        def add(v, T, i):
+            _no_hand(v, True)
+            _arm_up(v, 6, 2, T - 4, T - 3, "#2aa5a0", 1)
+            for x in (5, 6, 7):
+                for z in (T - 2, T - 1, T): v[(x, 1, z)] = "#f4f1e8"
+            v[(6, 1, T - 1)] = "#3aa655"; v[(5, 1, T)] = "#7ec0ee"; v[(7, 1, T - 2)] = "#e8504a"
+        return visitor("woman", pose, {DRESS: "#2aa5a0", BELT: "#f6e27a"}, "sun-hat", add)
+    if who == "juggler":  # three balls in the air, both hands up, a two-colored suit
+        def add(v, T, i):
+            _no_hand(v, True); _no_hand(v, False)
+            v[(0, 2, T - 3)] = SKIN; v[(6, 2, T - 3)] = SKIN
+            balls = (((0, T + 1), (3, T + 4), (6, T + 2)), ((0, T + 3), (3, T + 2), (6, T)))[i % 2]
+            for (x, z), c in zip(balls, ("#e01e26", "#f2c21a", "#2e7fd0")):
+                for dx in (0, 1) if x < 6 else (0, -1):
+                    for dy in (0, 1):
+                        for dz in (0, 1): v[(x + dx, 2 + dy, z + dz)] = c
+        return visitor("woman", pose, {DRESS: lambda x, y, z: "#8a4fc0" if x <= 3 else "#f2c21a", BELT: lambda x, y, z: "#f2c21a" if x <= 3 else "#8a4fc0"}, None, add)
+    if who == "jogger":  # sweatband, bright vest, bare arms, shorts
+        def add(v, T, i):
+            for (x, y, z), c in list(v.items()):
+                if c == HAIR and z == T - 1 and (x in (1, 5) or y in (2, 5)): v[(x, y, z)] = "#f4f1e8"
+            for x in range(1, 6): v[(x, 2, T - 1)] = "#f4f1e8"
+            v[(3, 3, T - 5)] = "#f4f1e8"
+        return visitor("man", pose, {SHIRT: lambda x, y, z: SKIN if x in (1, 5) else ("#2e5fa8" if z == 1 else "#c8f03c"), SHOES: "#f4f1e8"}, None, add)
+    if who == "vacuum":  # gray hat, brown suit, the vacuum cleaner standing beside him
+        def add(v, T, i):
+            for x in (6, 7):
+                for y in (2, 3, 4):
+                    for z in (0, 1): v[(x, y, z)] = "#d92b3a"
+            v[(6, 2, 0)] = "#2b2b30"; v[(7, 2, 0)] = "#2b2b30"; v[(7, 3, 1)] = "#f2c21a"
+            for z in range(2, T - 1): v[(6, 3, z)] = "#9ea6b2"
+            v[(6, 3, T - 1)] = "#2b2b30"; v[(6, 2, T - 1)] = "#2b2b30"
+        return visitor("man", pose, {SHIRT: lambda x, y, z: "#f4f1e8" if (x == 3 and y == 3 and z >= 2) else "#7a5a3a", SHOES: "#2b2b30"}, "fedora", add)
+    if who == "ball":  # the ball held over his head
+        def add(v, T, i):
+            _no_hand(v, True); _no_hand(v, False)
+            for x in (0, 6): _arm_up(v, x, 3, T - 4, T, "#3aa655", 1)
+            for x in (2, 3, 4):
+                for y in (2, 3, 4):
+                    for z in (T + 1, T + 2, T + 3): v[(x, y, z)] = "#f7f5ee"
+            for k in ((3, 3, T + 3), (2, 2, T + 2), (4, 4, T + 2), (2, 4, T + 3), (4, 2, T + 3), (3, 2, T + 1)): v[k] = "#1b1b20"
+        return visitor("child", pose, {SHIRT: lambda x, y, z: "#3aa655" if x % 2 else "#f4f1e8", SHOES: "#1b1b20"}, None, add)
+    if who == "bell":  # the rascal who rings and runs: orange cap, striped shirt
+        return visitor("child", pose, {SHIRT: lambda x, y, z: "#e8731a" if x % 2 else "#2b2b30", SHOES: "#d92b3a"}, "cap-orange")
+    if who == "photo":  # red beret, the camera up at her face, its flash on
+        def add(v, T, i):
+            _no_hand(v, True); _no_hand(v, False)
+            for x in (2, 3, 4):
+                for z in (T - 3, T - 2): v[(x, 1, z)] = "#2b2b30"
+            v[(3, 0, T - 3)] = "#9ea6b2"; v[(3, 0, T - 2)] = "#9ea6b2"; v[(4, 1, T - 1)] = "#fff3b0" if i % 2 else "#f2c21a"
+            v[(1, 1, T - 3)] = SKIN; v[(5, 1, T - 3)] = SKIN
+        return visitor("woman", pose, {DRESS: "#3b3f55", BELT: "#c0262d"}, "beret", add)
+    if who == "hurt":  # a bandage round his head, his arm in a sling
+        def add(v, T, i):
+            for (x, y, z), c in list(v.items()):
+                if c == HAIR and z == T - 1: v[(x, y, z)] = "#f7f5ee"
+                if c == HAIR and z == T and (x == 3 or y == 3): v[(x, y, z)] = "#f7f5ee"
+            v[(3, 3, T)] = "#e01e26"
+            _no_hand(v, True)
+            for x in (3, 4, 5): v[(x, 2, T - 5)] = "#f7f5ee"
+            v[(5, 2, T - 4)] = "#f7f5ee"; v[(2, 2, T - 5)] = SKIN
+        return visitor("man", pose, {SHIRT: "#6f8f6a", SHOES: "#4a3122"}, None, add)
+    if who == "cold":  # wool hat with a bobble, a long red scarf
+        def add(v, T, i):
+            for x in range(1, 6): v[(x, 2, T - 4)] = "#d92b3a"
+            v[(1, 3, T - 4)] = "#d92b3a"; v[(5, 3, T - 4)] = "#d92b3a"; v[(4, 2, T - 5)] = "#d92b3a"
+        return visitor("child", pose, {SHIRT: "#7a8fb0", SHOES: "#4a3122"}, "wool-hat", add)
+    if who == "choir":  # red choir robe, white collar, her songbook open
+        def add(v, T, i):
+            for x in (2, 3, 4):
+                for y in (0, 1): v[(x, y, T - 4)] = "#f7f5ee" if x != 3 else "#8a1a22"
+            v[(2, 4, T + 1)] = "#f7f5ee"; v[(4, 4, T + 1)] = "#f7f5ee"; v[(3, 4, T + 1)] = "#d92b3a"  # a bow
+        return visitor("child-girl", pose, {DRESS: "#b3262d", BELT: "#f7f5ee"}, None, add)
+    if who == "room":  # the traveler: a hiker's hat, a pack with a bedroll, a walking stick
+        def add(v, T, i):
+            for x in range(1, 6):
+                for z in range(1, T - 3): v[(x, 5, z)] = "#3f6b4a"
+                for z in range(1, T): v[(x, 6, z)] = "#3f6b4a"
+                v[(x, 6, T)] = "#2e5fa8"; v[(x, 7, T)] = "#2e5fa8"; v[(x, 7, T - 1)] = "#2e5fa8"
+            v[(0, 6, T)] = "#f4f1e8"; v[(6, 6, T)] = "#f4f1e8"
+            for z in range(0, T): v[(0, 2, z)] = "#7a5230"
+        return visitor("man", pose, {SHIRT: "#c9a05a", SHOES: "#4a3122"}, "hiker-hat", add)
+    if who == "slip":  # his permission slip held up high
+        def add(v, T, i):
+            _no_hand(v, True)
+            _arm_up(v, 6, 3, T - 4, T - 1, "#7ea6d8")
+            for x in (5, 6, 7):
+                for z in (T, T + 1, T + 2, T + 3): v[(x, 2, z)] = "#f7f5ee"
+            for z in (T + 1, T + 2): v[(6, 2, z)] = "#9ea6b2"
+            v[(7, 2, T)] = "#d92b3a"
+        return visitor("man", pose, {SHIRT: lambda x, y, z: "#3b3f55" if z == 1 else "#7ea6d8", SHOES: "#2b2b30"}, None, add)
+    if who == "family":  # the mother: her baby in her arms, in a blue blanket, held out where the camera sees it
+        def add(v, T, i):
+            _no_hand(v, True); _no_hand(v, False)
+            z = T - 4
+            for x in range(1, 6):
+                for y in (-1, 0, 1): v[(x, y, z)] = "#9cc7ee"
+                for y in (-1, 0): v[(x, y, z + 1)] = "#bfe0fa" if x < 4 else SKIN
+            for x in (4, 5):
+                v[(x, -1, z + 2)] = SKIN; v[(x, 0, z + 2)] = "#6a4a2a"
+            for x in (1, 5): v[(x, 2, z)] = SKIN
+        h, k, p, fs = visitor("woman", pose, {DRESS: "#b05a7a", BELT: "#f4f1e8"}, None, add)
+        return h, k, p, _step_back(fs)
+    if who in ("bread", "delivery"):  # the baker's tray of loaves / the candle man's crate: out in front, chest high
+        def add(v, T, i):
+            _no_hand(v, True); _no_hand(v, False)
+            for k in [k for k, c in v.items() if c == "#663300"]: del v[k]  # (her walking stick: her hands are full)
+            z = T - 4
+            for x in range(1, 6):
+                for y in range(-1, 2):
+                    edge = x in (1, 5) or y in (-1, 1)
+                    if who == "bread":
+                        v[(x, y, z)] = "#8a5a34"
+                        if not edge or y == 0: v[(x, y, z + 1)] = "#d9a55a" if x % 2 else "#c98a3c"
+                    else:
+                        v[(x, y, z)] = "#8a5a34"; v[(x, y, z - 1)] = "#6b4226"
+                        if edge: v[(x, y, z + 1)] = "#8a5a34"
+            if who == "delivery":  # three tall candles standing in the crate
+                for x in (1, 3, 5): v[(x, -1, z + 1)] = "#fffdf2"; v[(x, -1, z + 2)] = "#fffdf2"; v[(x, -1, z + 3)] = "#ffb838"
+            for x in (1, 5): v[(x, 2, z)] = SKIN
+        if who == "bread":
+            h, k, p, fs = visitor("grandmother", pose, {DRESS: "#7a8fb0", BELT: "#f4f1e8"}, None, add)
+            fs = [[(x, y, z, "#f4f1e8" if c in ("#aaaaaa", "#777777") and z >= head_at(f)[0] - 1 else c) for x, y, z, c in f] for f in fs]  # a white kerchief
+            return h, k, p, _step_back(fs)
+        h, k, p, fs = visitor("man", pose, {SHIRT: lambda x, y, z: "#3b3f55" if z == 1 else "#8f7a55", SHOES: "#2b2b30"}, "cap-green", add)
+        return h, k, p, _step_back(fs)
+    raise KeyError(who)
+
+
+PORTER_VISITORS = ("peddler", "tourist", "juggler", "jogger", "vacuum", "ball", "bell", "photo", "hurt", "cold", "choir", "room", "slip", "family", "bread", "delivery")
 
 
 def _hand_xy(f, side="right"):
@@ -893,30 +1047,52 @@ def usher_variant(base_name, coat, badge="#f2c94c", tie=None, old_head=False, ch
 
 
 def porter_variant(kind, pose="idle"):
-    """Unlockable Monastery Porters (Andre, Old, Dog, Sister, Bell, Respected) in idle and walk."""
-    if kind == "andre":
+    """Monastery Porter's porters (Brother Porter, Andre, Old, Dog, Sister, Bell, Respected) in idle and walk. The game
+    looks down on the porter from behind, where a hood is only a blob of color: each holds one thing up beside the
+    head (a brother at x 6, a sister past her veil at x 7) so you can tell who is at the gate."""
+    GOLDK = "#f2c94c"
+    def held(fs, make): return _add_prop(fs, lambda f: make(head_at(f)[0]))
+    if kind == "brother":  # the gatekeeper's big key
+        h, k, p, fs = monk("#2b2830", "#2b2830", "#d8c7a0", pose=pose)
+        return h, k, p, held(fs, lambda T: {**{(6, 2, z): GOLDK for z in range(T - 4, T + 1)}, (6, 1, T - 4): GOLDK, (6, 1, T - 2): GOLDK,
+                                            (6, 1, T + 1): GOLDK, (6, 3, T + 1): GOLDK, (6, 2, T + 2): GOLDK})
+    if kind == "novice":  # a short gray tunic, and the broom he sweeps the gate with
+        h, k, p, fs = monk("#b9b3a6", "#b9b3a6", "#5a4030", pose=pose)
+        return h, k, p, held(fs, lambda T: {**{(6, 2, z): "#7a5230" for z in range(1, T + 1)}, **{(6, y, z): "#e2c26b" for y in (1, 2, 3) for z in (T + 1, T + 2)},
+                                            (6, 2, T + 3): "#e2c26b", (6, 1, T + 1): "#c9a548", (6, 3, T + 1): "#c9a548"})
+    if kind == "cat":  # the convent's orange cat rides on her veil
+        h, k, p, fs = nun("#eeeeee", "#4f7a5a", "#4f7a5a", "#f4f1e8", pose=pose)
+        O, W = "#e8862a", "#f7f5ee"
+        return h, k, p, held(fs, lambda T: {**{(x, y, z): O for x in (2, 3, 4) for y in (4, 5) for z in (T + 1, T + 2)},
+                                            **{(x, 3, z): O for x in (2, 3, 4) for z in (T + 1, T + 2, T + 3)}, (2, 3, T + 4): O, (4, 3, T + 4): O,
+                                            (2, 3, T + 3): "#2f8a3a", (4, 3, T + 3): "#2f8a3a", (3, 3, T + 2): "#f2a0a8", (3, 3, T + 1): W, (2, 3, T + 1): W, (4, 3, T + 1): W,
+                                            (5, 5, T + 1): O, (5, 5, T + 2): O, (5, 5, T + 3): O, (5, 5, T + 4): W})
+    if kind == "andre":  # the lamp he kept burning
         h, k, p, fs = monk("#7a5a3a", "#7a5a3a", "#d8c7a0", pose=pose)
-        return h, k, p, _add_prop(fs, lambda f: {(3, 2, 1): "#f2c94c", **({(3, 3, 2): "#f2c94c"} if head_at(f)[0] - 3 > 2 else {})})
-    if kind == "old":
+        fs = _add_prop(fs, lambda f: {(3, 2, 1): GOLDK, **({(3, 3, 2): GOLDK} if head_at(f)[0] - 3 > 2 else {})})
+        return h, k, p, held(fs, lambda T: {**{(6, 2, z): "#5a3a20" for z in range(1, T)}, (6, 2, T): "#2a2a2a", (6, 1, T): "#2a2a2a",
+                                            (6, 2, T + 1): "#ffd27a", (6, 1, T + 1): "#ffd27a", (6, 2, T + 2): "#ffe9a8", (6, 1, T + 2): "#ffe9a8"})  # the glow on top: the game looks down on it
+    if kind == "old":  # his walking stick
         h, k, p, fs = monk("#4a4a50", "#4a4a50", "#cfc8b8", pose=pose)
-        return h, k, p, _with_old_head(fs, beard_col="#aaaaaa")
+        fs = _with_old_head(fs, beard_col="#aaaaaa")
+        return h, k, p, held(fs, lambda T: {**{(0, 2, z): "#7a5230" for z in range(0, T - 1)}, (0, 1, T - 2): "#7a5230", (0, 1, T - 3): "#7a5230"})
     if kind == "dog":
         h, k, p, fs = monk("#24242b", "#24242b", "#151518", pose=pose)
         def leash(f):
             hx, hy, hz = _hand_xy(f, "right")
             return {(hx - 1, hy, hz): "#c98b49", (hx - 1, hy - 1, hz): "#8a5624", (hx - 1, hy - 1, 0): "#c98b49"}
         return h, k, p, _add_prop(fs, leash)
-    if kind == "sister":
+    if kind == "sister":  # a lit candle
         h, k, p, fs = nun("#ffffff", "#e2ddd0", "#f4f1e8", "#d8c7a0", pose=pose)
-        return h, k, p, _add_prop(fs, lambda f: {(2, 2, 1): "#f2c94c", (2, 3, 2): "#f2c94c"})
-    if kind == "bell":
-        h, k, p, fs = nun("#eeeeee", "#111111", "#2e5fa8", "#f4f1e8", pose=pose)
-        def handbell(f):
-            hx, hy, hz = _hand_xy(f, "right")
-            return {(hx - 1, hy, hz + 1): "#6b4226", (hx - 1, hy, hz): "#e8b838", (hx - 1, hy - 1, hz): "#e8b838"}
-        return h, k, p, _add_prop(fs, handbell)
-    h, k, p, fs = nun("#eeeeee", "#5e338c", "#2b2438", "#e0b84a", pose=pose)
-    return h, k, p, _add_prop(fs, lambda f: {(3, 2, 1): "#f2c94c", (3, 3, 2): "#f2c94c"})
+        fs = _add_prop(fs, lambda f: {(2, 2, 1): GOLDK, (2, 3, 2): GOLDK})
+        return h, k, p, held(fs, lambda T: {**{(7, 2, z): "#fffdf2" for z in range(T - 4, T)}, (7, 2, T): "#ffb838", (7, 2, T + 1): "#ffe169", (7, 2, T - 5): "#e0b84a"})
+    if kind == "bell":  # her handbell, held high
+        h, k, p, fs = nun("#eeeeee", "#2e5fa8", "#2e5fa8", "#f4f1e8", pose=pose)  # (a blue veil: from above the veil is all you see of her)
+        return h, k, p, held(fs, lambda T: {**{(7, 2, z): "#6b4226" for z in range(T - 4, T - 1)}, **{(7, y, T - 1): "#e8b838" for y in (1, 2, 3)},
+                                            (6, 2, T - 1): "#e8b838", (7, 2, T): "#e8b838", (7, 2, T + 1): "#f6d76a"})
+    h, k, p, fs = nun("#eeeeee", "#5e338c", "#2b2438", "#e0b84a", pose=pose)  # the Respected Sister: an abbess's staff
+    fs = _add_prop(fs, lambda f: {(3, 2, 1): GOLDK, (3, 3, 2): GOLDK})
+    return h, k, p, held(fs, lambda T: {**{(7, 2, z): "#e0b84a" for z in range(0, T + 2)}, (7, 2, T + 2): "#e0b84a", (7, 1, T + 2): "#e0b84a", (7, 1, T + 1): "#e0b84a"})
 
 
 def crew_variant(kind, pose="idle"):
@@ -1618,12 +1794,14 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           **{f"pizza-{pose}": (lambda pose=pose: porter_pizza(pose)) for pose in ("idle", "walk")},
           **{f"repair-{pose}": (lambda pose=pose: porter_repair(pose)) for pose in ("idle", "walk")},
           **{f"clown-{pose}": (lambda pose=pose: porter_clown(pose)) for pose in ("idle", "walk")},
+          **{f"visitor-{k}-{pose}": (lambda k=k, pose=pose: porter_visitor(k, pose)) for k in PORTER_VISITORS for pose in ("idle", "walk")},
           **{f"usher-{pose}": (lambda pose=pose: usher_variant(f"man-{pose}", "#233759")) for pose in ("idle", "walk")},
           **{f"usher-young-{pose}": (lambda pose=pose: usher_variant(f"child-{pose}", "#2e5fa8", child=True)) for pose in ("idle", "walk")},
           **{f"usher-old-{pose}": (lambda pose=pose: usher_variant(f"man-{pose}", "#50545c", tie="#8a3a3a", old_head=True)) for pose in ("idle", "walk")},
           **{f"usher-respected-{pose}": (lambda pose=pose: usher_variant(f"man-beard-{pose}", "#1f293d", tie="#9e222b")) for pose in ("idle", "walk")},
           **{f"porter-{k}-{pose}": (lambda k=k, pose=pose: porter_variant(k, pose))
-             for k in ("andre", "old", "dog", "sister", "bell", "respected") for pose in ("idle", "walk")},
+             for k in ("brother", "andre", "old", "dog", "sister", "bell", "respected", "novice", "cat") for pose in ("idle", "walk")},
+          "bishop-walk": lambda: with_hat(lambda: clergy([CASSOCK] * 4, PURPLE, trim=PURPLE, chest=CROSS, pose="walk"), "zucchetto-purple"),
           **{f"crew-{k}-{pose}": (lambda k=k, pose=pose: crew_variant(k, pose))
              for k in ("sacristan", "hospitality", "groundskeeper", "choir", "monsignor") for pose in ("idle", "walk")},
           **{f"{k}-idle": (lambda k=k: saint_variant(k)) for k in ("bell-ringer-brother", "bell-ringer-sister")},

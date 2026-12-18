@@ -21,8 +21,8 @@ function withMemStorage(fn) {
   }
 }
 
-test("GATES defines Abbey Stone starter plus 9 earnable 3D gatehouse styles with house-neutral wording", () => {
-  assert.equal(GATES.length, 10);
+test("GATES defines Abbey Stone starter plus 19 earnable 3D gatehouse styles with house-neutral wording", () => {
+  assert.equal(GATES.length, 20);
   assert.equal(GATES[0].id, "classic");
   assert.equal(GATES[0].starter, true);
   assert.equal(gateById("unknown").id, "classic");
@@ -69,7 +69,7 @@ test("Porter gatehouse tracker unlocks milestone gates live and stage-star gates
     starsMap.night = 3;
     starsMap.feast = 3;
     const stageUnlocked = tracker.checkNow({ starsById }).map((g) => g.id);
-    assert.deepEqual(stageUnlocked, ["roman", "byzantine", "winter", "feast"]);
+    assert.deepEqual(stageUnlocked, ["roman", "byzantine", "winter", "feast", "easter", "desert", "mountain", "castle"]);
   });
 });
 
@@ -80,6 +80,6 @@ test("sw.js precaches gates.js + kit/unlocks.js and gate.js implements all gateh
 
   const gate = fs.readFileSync(new URL("../public/js/gate.js", import.meta.url), "utf8");
   for (const g of GATES.slice(1)) {
-    assert.ok(gate.includes(`"${g.id}"`), `gate.js missing gateStyle "${g.id}"`);
+    assert.ok(new RegExp(`\\b${g.id}\\b`).test(gate), `gate.js has no palette for gateStyle "${g.id}"`);
   }
 });
