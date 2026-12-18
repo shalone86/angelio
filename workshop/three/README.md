@@ -3,6 +3,9 @@
 The three.js lessons (Advent, Philip's Fast, Jesse Tree, Christmas, Epiphany, Theophany) are studio lessons now:
 `courses/celebrate-3d/`. Open one in the studio like any other lesson.
 
+**Tricks for moving his people and scenes** (head turns and tilts, lying down, things appearing, camera moves): `docs/3d-tricks.md`.
+Add a row there whenever you make a new one.
+
 | Tab | What you do there |
 |---|---|
 | **Script & recording** | Change any line's words and a question's answers, and record each line. Quotations are locked (they stay exactly as the source says). Write your intro and outro before their last sentence. Your recording always wins over the computer voice. |

@@ -164,8 +164,8 @@ const SETTING = {
     v.line([14, 8, 2], [15, 8, 4], "#c8923a"); v.set(15, 8, 5, "#6a3a1a");
   }),
   snake: () => piece(12, (v) => {
-    for (let x = 0; x <= 10; x++) v.set(x, 6 + Math.round(Math.sin(x / 1.6) * 2), 0, x % 2 ? "#3f8a3a" : "#5aa84a");
-    v.line([10, 6, 0], [10, 6, 3], "#3f8a3a"); v.box(10, 5, 4, 11, 6, 4, "#5aa84a"); v.set(11, 5, 5, "#e8d040");
+    for (let x = 0; x <= 10; x++) { const y = 6 + Math.round(Math.sin(x / 1.6) * 2), c = x % 2 ? "#3f8a3a" : "#5aa84a"; v.set(x, y, 0, c); v.set(x, y + 1, 0, c); }
+    v.box(9, 6, 1, 10, 7, 3, "#3f8a3a"); v.box(9, 5, 4, 11, 7, 4, "#5aa84a"); v.set(11, 5, 5, "#e8d040"); v.set(9, 5, 5, "#e8d040");
   }),
   ark: () => piece(44, (v) => {
     const plank = (x, y, z) => shade(z % 2 ? "#7a4c24" : "#8a5a2e", 0.94 + hash(x, y, z) * 0.12);

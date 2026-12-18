@@ -80,17 +80,19 @@ export function finishOf(cells, angel = false) {
   }
   return g;
 }
-/** One of his people, standing on the ground (origin at the bottom center). look "up": only the head tips back (his
- *  idea, Dec 18): the top 4 layers (his heads are 4 high) turn back around the neck, so the face looks at the sky. */
+/** One of his people, standing on the ground (origin at the bottom center). look: only the head moves (his idea, Dec 18):
+ *  the top 4 layers (his heads are 4 high) turn around the neck: "up" tips it back to the sky, "down" bows it, "left" and
+ *  "right" turn it (their own left/right). See docs/3d-tricks.md. */
 export function castModel(cells, angel = false, { look = null } = {}) {
   const THREE = T(), g = new THREE.Group(), s = personScale(cells), bot = Math.min(...cells.map((c) => c[1])) - 0.5;
   const top = Math.max(...cells.map((c) => c[1])), neck = top - 3.5 * (s === 0.75 ? 2 : 1);
   const dressedCells = dressed(cells), inner = new THREE.Group();
-  if (look === "up") {
+  const TURN = { up: [-0.5, 0], down: [0.4, 0], left: [0, 0.6], right: [0, -0.6] }[look];
+  if (TURN) {
     const head = dressedCells.filter((c) => c[1] > neck), body = dressedCells.filter((c) => c[1] <= neck);
     const zs = head.map((c) => c[2]), mid = (Math.min(...zs) + Math.max(...zs)) / 2;
     const pivot = new THREE.Group(); pivot.position.set(0, neck, mid);
-    const h = finishOf(head.map(([x, y, z, c]) => [x, y - neck, z - mid, c]), angel); pivot.add(h); pivot.rotation.x = -0.5;
+    const h = finishOf(head.map(([x, y, z, c]) => [x, y - neck, z - mid, c]), angel); pivot.add(h); pivot.rotation.set(TURN[0], TURN[1], 0);
     inner.add(finishOf(body, angel), pivot);
   } else inner.add(finishOf(dressedCells, angel));
   inner.scale.setScalar(s); inner.position.y = -bot * s; g.add(inner);
