@@ -326,6 +326,9 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .jesse-nosound { position: absolute; top: 62px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); margin: 0; padding: 4px 14px; border-radius: 14px; background: rgb(255 255 255 / .9); color: #8a3b12; font-weight: 800; font-size: 14px; text-align: center; pointer-events: none; }
 .jesse-nosound[hidden] { display: none; }
 .jesse-stage[data-mode="story"] canvas { cursor: default; }
+.jesse-more { margin: 12px 0 0; text-align: center; font-weight: 800; }
+.jesse-more a { color: #5b2f86; }
+@media (prefers-color-scheme: dark) { .jesse-more a { color: #d9c2ff; } }
 .jesse-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 12px 0 0; }
 .btn-jesse { min-height: 48px; padding: 8px 22px; border: 0; border-radius: 999px; font: 800 1.1rem "Baloo 2", sans-serif; cursor: pointer; background: #6b3fa0; color: #fff; box-shadow: 0 5px 0 #43206b; }
 .btn-jesse:active { transform: translateY(4px); box-shadow: none; }

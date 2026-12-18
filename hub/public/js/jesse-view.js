@@ -20,7 +20,7 @@ const reduced = () => matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 const words = (t) => String(t).split(/\s+/).length;
 
 /** His uploads with a jesse-* slug: {slug: cells} (frame 0). Quietly {} offline. */
-async function loadHis() {
+export async function loadHis() {
   const out = {};
   try {
     const r = await fetch("/api/art");

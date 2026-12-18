@@ -1,0 +1,39 @@
+/* The Jesse Tree page (jesse-tree/index.html). The tree itself uses the home page's .jesse styles in css/hub.css. */
+.jt-top { display: flex; align-items: center; gap: 12px; max-width: 920px; margin: 0 auto; padding: 16px 16px 8px; }
+.jt-top h1 { margin: 0; font: 800 clamp(1.8rem, 6vw, 2.6rem) "Baloo 2", sans-serif; color: #fff; text-shadow: 0 3px 0 rgb(43 85 140 / .35); }
+.jt-home img { display: block; border-radius: 12px; }
+.jt-page main > .panel { margin: 0 0 22px; }
+.jt-intro p { margin: 0 0 12px; font-weight: 700; color: #1f4470; }
+.jt-video { position: relative; border-radius: 18px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
+.jt-video video { display: block; width: 100%; height: 100%; }
+.jt-small { margin: 0 0 10px; font-weight: 700; color: #4b6584; }
+.jesse h2 { padding-right: 0; }
+
+/* the story player: a stage like the tree's, above the list */
+.jt-player { position: sticky; top: 8px; z-index: 3; width: 100%; height: min(56vh, 460px); margin: 0 0 14px; border-radius: 20px; overflow: hidden; background: linear-gradient(#cfe8ff, #f4e9d2 75%); box-shadow: 0 6px 18px rgb(40 30 80 / .25); }
+.jt-player[hidden] { display: none; }
+.jt-player canvas { display: block; width: 100%; height: 100%; }
+.jt-caption { display: block; cursor: pointer; }
+
+/* the 28 days */
+.jt-week { margin: 18px 0 8px; font: 800 1.3rem "Baloo 2", sans-serif; color: #5b2f86; }
+.jt-days { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.jt-day { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 18px; background: rgb(255 255 255 / .94); box-shadow: 0 3px 10px rgb(60 30 90 / .12); scroll-margin-top: 12px; }
+.jt-day h4 { margin: 0; font: 800 1.15rem "Baloo 2", sans-serif; color: #5b2f86; }
+.jt-n { display: block; font: 700 .85rem Nunito, sans-serif; color: #8a6a2e; }
+.jt-day p { margin: 4px 0 0; font-weight: 700; color: #183153; }
+.jt-ref { color: #8a6a2e !important; font-size: .95rem; }
+.jt-to { color: #6b3fa0; }
+.jt-note { font-weight: 600; color: #7b7b7b; font-size: .85rem; }
+.jt-play { flex: none; width: 52px; height: 52px; border: 0; border-radius: 50%; font-size: 1.3rem; cursor: pointer; background: #6b3fa0; color: #fff; box-shadow: 0 4px 0 #43206b; }
+.jt-play:active { transform: translateY(3px); box-shadow: none; }
+.jt-play.on { background: #f2c230; color: #4a3300; box-shadow: 0 4px 0 #c08a12; }
+.jt-foot { max-width: 920px; margin: 0 auto; padding: 0 16px 32px; text-align: center; font-weight: 700; color: #4b6584; }
+
+@media (prefers-color-scheme: dark) {
+  .jt-intro p, .jt-small, .jt-foot { color: #cfe0f5; }
+  .jt-week, .jt-day h4 { color: #d9c2ff; }
+  .jt-day { background: rgb(28 43 69 / .9); }
+  .jt-day p { color: #eaf3ff; }
+  .jt-player { background: linear-gradient(#1d3a66, #3a3424 80%); }
+}

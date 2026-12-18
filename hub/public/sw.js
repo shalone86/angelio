@@ -5,7 +5,7 @@
 // (an app's icon, the Watch library…). The Studio, the recording pages and the API go straight to the network.
 // ASSETS is written by `node tools/offline-assets.mjs` (it follows each page's files); bump VERSION when files change.
 
-const VERSION = "v42";
+const VERSION = "v43";
 const SHELL = `hub-shell-${VERSION}`;
 importScripts("/js/sw-offline.js"); // trip downloads and the offline fallback, shared by every app (kit/sw-offline.js)
 
@@ -13,10 +13,11 @@ const ASSETS = [
   "/", "/css/hub.css", "/css/skill-search.css", "/data/fluency.json",
   "/fonts/andika-400.woff2", "/fonts/andika-700.woff2", "/fonts/baloo2-400-800.woff2", "/fonts/fonts.css",
   "/fonts/nunito-400-800.woff2", "/icon.svg", "/icons/apple-touch-icon.png", "/icons/icon-192.png",
-  "/js/apps.js", "/js/day-picks.js", "/js/did-you-know.js", "/js/emoji-fallback.js",
-  "/js/fluency-content.js", "/js/fluency-words.js", "/js/gamepad.js", "/js/hub.js",
-  "/js/jesse-guide.js", "/js/jesse-home.js", "/js/jesse-models.js", "/js/jesse-play.js",
-  "/js/jesse-scenes.js", "/js/jesse-tree.js", "/js/jesse-view.js", "/js/jesse-voice.js",
+  "/jesse-tree/", "/jesse-tree/jesse-tree-page.js", "/jesse-tree/jesse-tree.css", "/js/apps.js",
+  "/js/day-picks.js", "/js/did-you-know.js", "/js/emoji-fallback.js", "/js/fluency-content.js",
+  "/js/fluency-words.js", "/js/gamepad.js", "/js/hub.js", "/js/jesse-guide.js",
+  "/js/jesse-home.js", "/js/jesse-models.js", "/js/jesse-play.js", "/js/jesse-scenes.js",
+  "/js/jesse-stories.js", "/js/jesse-tree.js", "/js/jesse-view.js", "/js/jesse-voice.js",
   "/js/jingle.js", "/js/kids-card.js", "/js/kids.js", "/js/season.js",
   "/js/skill-search-ui.js", "/js/skill-search.js", "/js/song-data.js", "/js/sw-offline.js",
   "/js/sync-merge.js", "/js/sync-ui.js", "/js/sync.js", "/js/tips.js",
