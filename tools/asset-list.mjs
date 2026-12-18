@@ -226,6 +226,8 @@ export async function collect() {
   }
   for (const f of list("hub/public/studio/lesson3d", ".vox"))
     add(f.slice(0, -4), { made: "code", source: "lesson3d", thumb: voxThumb(fs.readFileSync(path.join(ROOT, "hub/public/studio/lesson3d", f))) });
+  for (const f of list("hub/public/studio/garden", ".vox").filter((f) => f.startsWith("garden-style-"))) // the garden styles' scenery (its hat files go with it)
+    add(f.slice(0, -4), { made: "code", source: "garden", thumb: voxThumb(fs.readFileSync(path.join(ROOT, "hub/public/studio/garden", f))) });
   // 4. The 3D lessons' code-built rooms and props (a prop that has a checklist item is the same thing)
   const slugs = new Set(items.keys());
   for (const def of lessonKitDefs()) {

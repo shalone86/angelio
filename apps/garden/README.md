@@ -23,15 +23,21 @@ An Angelio game (`angelio.org/garden/`), **a playable demo** for now: protect th
 ## Garden styles (19 to earn, Dec 2026)
 
 ![Six of the styles](../../docs/img/garden-styles.png)
+![The see-through rainbow, four styles lit for Night Vigil, Bug-Shooer's net](../../docs/img/garden-styles-2.png)
 
 - A style is its colors (`styles.js`), its outfit (`outfits.js`) and its scenery and scene life (`decor.js`).
 - **Outfits are voxels on his monk and nun**, placed from the eyes, in every frame: a hat moves with the head. His face stays.
-  A gardener with his own hat (Bug-Shooer) keeps it.
-- **Scene life:** bees leave the hives, birds fly out, a windmill turns... and each style cheers when a basket reaches the cart.
-  None of it can be tapped, and it stays off the crops.
+  The two helpers wear the hat too. Bug-Shooer swaps his straw hat for the style's; Green Thumb's sprout sits on top of it.
+- **Scene life:** bees leave the hives, birds fly out, a windmill turns... Each style cheers when a basket reaches the cart,
+  jumps when a critter is shooed, and has its own lights on Night Vigil. None of it can be tapped, and it stays off the crops.
+- **The gardeners' own touches:** Bug-Shooer swings a net, Double Harvest's second fruit hops after the first, Patient has a
+  beard and an hourglass (one more by the cart), Green Thumb's crops sparkle when they ripen.
 - **The menu** shows one row (the style worn, and the next one to earn); a tap opens the grid (`kit/unlocks.js`, `compact`).
-- Doesn't do: the helpers who carry baskets don't wear the outfit; the blocky stand-in (no models loaded) wears none.
-- Not live until he has reviewed them: `docs/wip/garden-styles.md`.
+  Locked styles are a surprise (❓): only how to earn them shows.
+- **Seasons:** Christmas Snow is open to everyone Dec 6 to Jan 6, Easter Morning from Easter to Pentecost (Western or Eastern
+  date); after that they close again unless earned.
+- Doesn't do: the blocky stand-in (no models loaded) wears no outfit; his Drawings uploads don't replace the scenery yet
+  (downloads: Drawings → "Garden Givers: garden styles", made by `tools/garden-vox.mjs`).
 
 **Play together** (Dec 2026): the "👥 Play together" chip on Home → setup → one round for two on one device. **Two gardens with the
 Food Bank cart between them**: Blue's on the left, Red's on the right (upright screens: Blue on top, Red below; the camera turns).

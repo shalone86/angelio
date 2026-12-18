@@ -61,6 +61,13 @@ function gamePieces(it) {
       file: `${it.slug}.vox`, label: "Download the lesson's version (.vox)",
       note: "The 3D lessons build this from code until you upload yours. No people in it." }];
   }
+  if (what === "garden" && kind) { // a garden style (tools/garden-vox.mjs): its scenery and its hat on his monk, two files
+    const get = (file) => async () => { const r = await fetch(`/studio/garden/${file}.vox`); if (!r.ok) throw new Error("it isn't there"); return new Uint8Array(await r.arrayBuffer()); };
+    return [{ make: get(`garden-style-${kind}`), file: `garden-style-${kind}.vox`, label: "Download the scenery (.vox)",
+      note: "Garden Givers builds this from plain blocks, a block is 4 voxels here. No people in it." },
+      { make: get(`garden-hat-${kind}`), file: `garden-hat-${kind}.vox`, label: "Download the hat on my monk (.vox)",
+        note: "Your monk (standing) with the style's hat or outfit added by the game, in the game's colors." }];
+  }
   if (what === "variation" && kind) { // a variation of his own characters (tools/char-variation.py, docs/character-rules.md)
     return [{ make: async () => { const r = await fetch(`/studio/variations/${kind}.vox`); if (!r.ok) throw new Error("it isn't there"); return new Uint8Array(await r.arrayBuffer()); },
       file: `${it.slug}.vox`, label: "Download my variation (.vox)",

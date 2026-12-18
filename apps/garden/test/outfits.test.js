@@ -40,11 +40,47 @@ test("his face stays: no outfit covers the eyes or the skin between them", () =>
   }
 });
 
-test("Abbey Classic and unknown styles change nothing; a gardener with his own hat keeps it", () => {
+test("Abbey Classic and unknown styles change nothing; a gardener keeps his own hat there", () => {
   assert.equal(dress(monk(), styleById("classic")).length, monk().length);
   const hatted = [...monk(), [-0.5, 8.5, 0.5, "#e2c26b"]];
-  const worn = dress(hatted, styleById("mushroom"));
-  assert.equal(top(worn), 8.5, "no second hat on top of his own");
+  assert.equal(dress(hatted, styleById("classic"), { who: "bugs" }).length, hatted.length);
+});
+
+test("the style's hat takes the place of a gardener's own hat (Brother Bug-Shooer's straw hat)", () => {
+  const hatted = [...monk(), ...[-3.5, 2.5].map((x) => [x, 7.5, 0.5, "#e2c26b"]), [-0.5, 8.5, 0.5, "#4a3"]];
+  const worn = dress(hatted, styleById("cottage"), { who: "bugs" }); // a wreath: his hair shows inside it
+  assert.ok(!worn.some((c) => c[3] === "#e2c26b" || c[3] === "#4a3"), "his straw hat is gone");
+  assert.ok(worn.some((c) => c[1] === 7.5 && c[3] === "#255359"), "his hair is back on the crown");
+  assert.deepEqual(dress(hatted, styleById("mushroom"), { who: "bugs" }).filter((c) => c[1] >= 7.5).map(String).sort(),
+    dress(monk(), styleById("mushroom")).filter((c) => c[1] >= 7.5).map(String).sort(), "and he wears the same hat as Brother Gardener");
+});
+
+test("Sister Green Thumb's sprout sits on top of whatever hat she wears", () => {
+  const green = [...monk(), [1.5, 7.5, 2.5, "#50b058"], [2.5, 7.5, 1.5, "#73cf58"]]; // her sprout, by the crown
+  for (const st of STYLES.slice(1)) {
+    const worn = dress(green, st, { who: "green" }), hatTop = top(dress(monk(), st));
+    const sprout = worn.filter((c) => c[3] === "#50b058" || c[3] === "#73cf58");
+    assert.equal(sprout.length, 3, `${st.id}: a stem and two leaves`);
+    assert.ok(Math.min(...sprout.map((c) => c[1])) >= 8.5, `${st.id}: the sprout is not left under the hat`);
+    assert.ok(top(worn) >= hatTop, st.id);
+  }
+  assert.equal(dress(green, styleById("classic"), { who: "green" }).length, green.length, "untouched in Abbey Classic");
+});
+
+test("Brother Patient has his beard and hourglass in every style, and the hourglass stays in his hand", () => {
+  const hand = [1.5, 1.5, 0.5, "#cccc99"];
+  for (const id of ["classic", "bees"]) {
+    const up = dress([...monk(), hand], styleById(id), { who: "patient" }), down = dress([...monk(1), hand], styleById(id), { who: "patient" });
+    assert.ok(up.some((c) => c[1] === 4.5 && c[2] === 1.5 && c[0] === -0.5), `${id}: a beard under the face`);
+    const glass = (cells) => cells.filter((c) => c[3] === "#e8c35a").map((c) => c[1]);
+    assert.deepEqual(glass(up), [1.5], `${id}: sand at hand height`);
+    assert.deepEqual(glass(down), [1.5], `${id}: and it does not sink when the head drops`);
+  }
+});
+
+test("the helpers wear the hat without the clothes", () => {
+  const all = dress(monk(), styleById("swift")), hat = dress(monk(), styleById("swift"), { hatOnly: true });
+  assert.ok(hat.length > monk().length && hat.length < all.length);
 });
 
 test("an outfit voxel replaces what was there (no two voxels in one place)", () => {

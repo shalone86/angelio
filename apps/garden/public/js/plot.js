@@ -204,8 +204,9 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
   const decor = buildDecor({ THREE, scene, bankGroup, block, mat, basicMat, glowMat: wallGlowMat, style, night, two, bank: BANK_POS });
 
   // Voxel actor builder (uses Shalone's models if uploaded, falls back cleanly to recolored monk/nun/man/woman)
-  // `outfit` (a style): its hat and clothes are added to every frame as voxels (outfits.js), so they move with the drawing
-  const meshFor = (name, look, outfit = null) => {
+  // `outfit` (a style): its hat and clothes are added to every frame as voxels (outfits.js), so they move with the drawing;
+  // `wear`: who it is (a gardener's own things) and `hatOnly` for the helpers
+  const meshFor = (name, look, outfit = null, wear = {}) => {
     const m = models[name];
     if (!m) return null;
     const g = new THREE.Group();
@@ -213,7 +214,7 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
     const mid = (k) => (Math.min(...all.map((c) => c[k])) + Math.max(...all.map((c) => c[k]))) / 2;
     const cx = all.length ? mid(0) : 0, cz = all.length ? mid(2) : 0;
     g.userData.frames = m.vox.frames.map((_, f) => {
-      const raw = toScene(m.vox, f), drawn = outfit ? dress(raw, outfit) : raw;
+      const raw = toScene(m.vox, f), drawn = outfit ? dress(raw, outfit, wear) : raw;
       const cells = drawn.filter((c) => !c[4]), lit = drawn.filter((c) => c[4]);
       const im = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial(), cells.length);
       im.frustumCulled = false;
@@ -254,7 +255,7 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
     g.userData.frames = [];
     return g;
   };
-  const makePerson = ({ id, nun = false, robe = "#5a4030", veil = "#1c1c22", trim = "#e8dcc0" }, scale = 1.0, showOutfit = false) => {
+  const makePerson = ({ id, nun = false, robe = "#5a4030", veil = "#1c1c22", trim = "#e8dcc0" }, scale = 1.0, showOutfit = false) => { // showOutfit: true (hat and clothes) or "hat"
     const look = { ...gardenerLook({ nun, robe, veil }), belt: trim };
     const spec = id && SPECIALIST_IDS.includes(id) ? [`gardener-${id}`] : [];
     const order = [
@@ -270,11 +271,11 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
       ...(nun ? ["nun-walk", "woman-walk"] : ["monk-walk", "man-walk"]),
     ];
     const g = new THREE.Group();
-    const fit = showOutfit ? style : null;
-    const walkMesh = order.map((n) => meshFor(n, look, fit)).find(Boolean) ?? standPerson(robe, look.hair);
+    const fit = showOutfit ? style : null, wear = { who: id, hatOnly: showOutfit === "hat" };
+    const walkMesh = order.map((n) => meshFor(n, look, fit, wear)).find(Boolean) ?? standPerson(robe, look.hair);
     let idleName = null, idleMesh = null;
     for (const n of idleOrder) {
-      const m = meshFor(n, look, fit);
+      const m = meshFor(n, look, fit, wear);
       if (m) { idleName = n; idleMesh = m; break; }
     }
     idleMesh ??= standPerson(robe, look.hair);
@@ -309,9 +310,107 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
         : { ...baseGd, robe: style.outfit.robe, trim: style.outfit.trim };
     const actor = makePerson(styledGd, 1.08, true);
     actor.g.position.set(home.x, 0, home.z);
-    return { side, home, actor, target: null, returnAt: 0 };
+    return { side, home, actor, who: baseGd?.id, target: null, returnAt: 0 };
   });
   const gardenerOf = (side) => gardeners.find((x) => x.side === side) ?? gardeners[0];
+
+  // What each special gardener does in the scene (his answers, Dec 18). Plain blocks, like the baskets.
+  const fx = []; // little things in flight: (dt) => still going?
+  for (const gd of gardeners) {
+    if (gd.who === "bugs") { // Brother Bug-Shooer's net: out of sight until he shoos a bug by himself
+      const net = new THREE.Group();
+      net.position.set(2.6, 3.2, 0.6);
+      block(0.3, 5.2, 0.3, 0, 0, 0, mat("#8c5b28"), net);
+      for (const [w, d, x, z] of [[2.4, 0.3, 0, 1.1], [2.4, 0.3, 0, -1.1], [0.3, 2.5, 1.2, 0], [0.3, 2.5, -1.2, 0]]) block(w, 0.3, d, x, 5.0, z, mat("#8c5b28"), net);
+      block(2.0, 1.1, 1.9, 0, 3.9, 0, new THREE.MeshLambertMaterial({ color: "#ffffff", transparent: true, opacity: 0.55 }), net);
+      net.visible = false;
+      gd.actor.g.add(net);
+      gd.net = net;
+    }
+    if (gd.who === "patient") { // his hourglass by the cart: the sand runs down, and it turns over when it is empty
+      const hg = new THREE.Group();
+      hg.position.set(BANK_POS.x + (two ? (gd.side === "blue" ? -2.6 : 2.6) : -2.2), 0.4, BANK_POS.z + 4.3);
+      for (const y of [0, 3.6]) block(2.2, 0.4, 2.2, 0, y, 0, mat("#7a4a26"), hg);
+      for (const [x, z] of [[-0.9, -0.9], [0.9, -0.9], [-0.9, 0.9], [0.9, 0.9]]) block(0.25, 3.2, 0.25, x, 0.4, z, mat("#7a4a26"), hg);
+      const glass = new THREE.MeshLambertMaterial({ color: "#cfe8f5", transparent: true, opacity: 0.45 });
+      block(1.5, 1.3, 1.5, 0, 0.4, 0, glass, hg); block(0.5, 0.6, 0.5, 0, 1.7, 0, glass, hg); block(1.5, 1.3, 1.5, 0, 2.3, 0, glass, hg);
+      const top = block(1.2, 1, 1.2, 0, 2.4, 0, mat("#e8c35a"), hg), low = block(1.2, 1, 1.2, 0, 0.5, 0, mat("#e8c35a"), hg);
+      const fall = block(0.2, 1.7, 0.2, 0, 0.6, 0, mat("#e8c35a"), hg);
+      scene.add(hg);
+      fx.push(() => {
+        const period = 24, k = (time % period) / period, run = Math.min(1, k / 0.9), turn = k > 0.9 ? (k - 0.9) / 0.1 : 0;
+        const a = Math.max(0.02, 1 - run), b = Math.max(0.02, run);
+        top.scale.y = a * 1.1; top.position.y = 2.4 + a * 0.55; low.scale.y = b * 1.1; low.position.y = 0.5 + b * 0.55;
+        fall.visible = run < 1;
+        hg.rotation.z = turn * turn * (3 - 2 * turn) * Math.PI; hg.position.y = 0.4 + Math.sin(turn * Math.PI) * 1.2 + (turn ? 0 : 0);
+        return true;
+      });
+    }
+  }
+  /** Brother Bug-Shooer shooed a bug by himself: he turns to it and swings his net. */
+  function swingNet(side, at) {
+    const gd = gardenerOf(side);
+    if (!gd.net) return;
+    if (at) gd.actor.g.rotation.y = Math.atan2(at.x - gd.actor.g.position.x, at.z - gd.actor.g.position.z);
+    let t = 0;
+    gd.net.visible = true;
+    if (gd.swinging) return void (gd.swingT = 0);
+    gd.swinging = true; gd.swingT = 0;
+    fx.push((dt) => {
+      t = gd.swingT += dt;
+      const k = Math.min(1, t / 0.55);
+      gd.net.rotation.x = -0.5 + Math.sin(k * Math.PI) * 1.9;
+      gd.net.rotation.z = Math.sin(k * Math.PI * 2) * 0.25;
+      if (k < 1) return true;
+      gd.net.visible = false; gd.swinging = false;
+      return false;
+    });
+  }
+  /** Sister Double Harvest picked two: the second one hops after the first into her basket. */
+  function hopFruit(spotId, n = 2) {
+    const sp = spotMeshes.get(spotId);
+    if (!sp) return;
+    const gd = gardenerOf(sp.spot.side), hex = cropById(sp.spot.crop).color;
+    for (let i = 0; i < n; i++) {
+      const cube = block(0.95, 0.95, 0.95, sp.spot.x, sp.topY, sp.spot.z, mat(hex));
+      cube.visible = false;
+      let t = -0.22 * i - 0.12;
+      const from = { x: sp.spot.x + (i ? 0.9 : -0.5), y: Math.min(sp.topY - 1.6, 7), z: sp.spot.z + 1.2 };
+      fx.push((dt) => {
+        t += dt;
+        if (t < 0) return true;
+        const k = Math.min(1, t / 0.55), to = gd.actor.g.position;
+        cube.visible = true;
+        cube.position.set(from.x + (to.x - from.x) * k, from.y + (3.0 - from.y) * k + Math.sin(k * Math.PI) * 3.6, from.z + (to.z + 1.4 - from.z) * k);
+        cube.rotation.y = k * 6; cube.scale.setScalar(0.95 * (1 - k * 0.35));
+        if (k < 1) return true;
+        scene.remove(cube);
+        return false;
+      });
+    }
+  }
+  /** A crop ripened: in Sister Green Thumb's garden it sparkles. */
+  function ripened(spotId) {
+    const sp = spotMeshes.get(spotId);
+    if (!sp || gardenerOf(sp.spot.side).who !== "green") return;
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2, r = sp.spot.kind === "tree" ? 3.2 : 2.2, y0 = sp.spot.kind === "tree" ? 6.5 : 2.2;
+      const s = block(1, 1, 1, 0, 0, 0, basicMat(i % 2 ? "#fff3b0" : "#b8ffcf"));
+      let t = -i * 0.05;
+      s.visible = false;
+      fx.push((dt) => {
+        t += dt;
+        if (t < 0) return true;
+        const k = Math.min(1, t / 0.9);
+        s.visible = true;
+        s.position.set(sp.spot.x + Math.cos(a + k * 2) * r, y0 + k * 3.4, sp.spot.z + Math.sin(a + k * 2) * r * 0.7 + 1);
+        s.scale.setScalar(0.8 * Math.sin(k * Math.PI) + 0.01); s.rotation.y = k * 7;
+        if (k < 1) return true;
+        scene.remove(s);
+        return false;
+      });
+    }
+  }
 
   // Persistent courier helpers: widely separated posts + round-robin dispatch so neither helper overlaps or sits unused
   const MAX_COURIERS = 2;
@@ -350,7 +449,7 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
   if (!stage.vigil) {
     HELPER_POSTS.slice(0, MAX_COURIERS).forEach((post) => {
       const sidePick = two ? (picks?.[post.side] ?? gardener) : gardener;
-      const actor = makePerson({ nun: !!sidePick?.nun, robe: "#5a4030" }, 1.0);
+      const actor = makePerson({ nun: !!sidePick?.nun, robe: "#5a4030" }, 1.0, "hat"); // the helpers wear the style's hat too
       const basket = makeBasket();
       basket.position.set(0, 2.7, 1.5);
       actor.g.add(basket);
@@ -550,6 +649,7 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
     const vx = side * (land ? 15 : 18), vz = land ? (Math.random() - 0.5) * 10 : 0;
     if (land) entry.g.rotation.y = Math.atan2(vx, vz);
     fleeing.push({ ...entry, land, vy: land ? 0 : 16, vx, vz, t: 0 });
+    decor.startle(); // the garden's own birds, bees and hens jump too
   }
 
   function nudgePest(pestId) {
@@ -757,6 +857,7 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
       }
     }
 
+    for (let i = fx.length - 1; i >= 0; i--) if (!fx[i](dt)) fx.splice(i, 1);
     decor.update(time, dt);
     R.render(scene, cam);
   }
@@ -767,6 +868,9 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
     nudgePest,
     deliver,
     focusSpot,
+    swingNet,
+    hopFruit,
+    ripened,
     pickAt,
     get vertical() { return vertical; },
     /** Which player owns a screen point: the side of the cart it is on (Blue left or on top, Red right or below). */

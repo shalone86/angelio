@@ -1,12 +1,33 @@
 # Garden Givers: styles, outfits and scene life (Dec 18, 2026)
 
-**Status:** built on branch `claude/intelligent-mendel-zw4z4h`, `npm test` green. Nothing is live. He has not chosen yet.
-**Review page (his, private):** https://claude.ai/artifact/GdHJz8BgMG8nJUHGS2LeqR ("Garden Givers style review"): each style
-live, Before/After, his choice and notes, "Copy my answers". Source: `docs/wip/garden-review/` (`node build.mjs <out> <before-commit>`,
-then publish the folder; "before" was commit 33c762a).
-**Next step:** he pastes his answers; apply them (a style he keeps old: bring back its old code from 33c762a `plot.js`);
-put every prop and hat he keeps on his Drawings checklist with a .vox (his rule, Dec 17: not done yet); then ask before
-merging to main (it deploys every app: the kit changed, so every app's sw.js VERSION is bumped).
+**Status:** his answers (Dec 18) are all built on branch `claude/intelligent-mendel-zw4z4h`, `npm test` green. Not live:
+ask him before merging to main (it deploys every app: the kit changed, every app's sw.js VERSION is bumped).
+**Review page (his, private):** https://claude.ai/artifact/GdHJz8BgMG8nJUHGS2LeqR. Source: `docs/wip/garden-review/`
+(`node build.mjs <out> <before-commit>`, then publish the folder; "before" was commit 33c762a).
+**Next step:** his go-ahead for main. Then the same for the next game (his words: "check all the games for upgrades and
+characters and add more... game by game"): audit, build on a branch, a live before/after page, wait for his answers.
+Once he approves a prop or animal on the Drawings checklist, add it to the Voxel Diorama (same slug): not done.
+
+## His answers (Dec 18): all 9 redone styles NEW, all 10 new ones ADD, and
+
+| He said | Where |
+|---|---|
+| Rainbow half see-through, emitting light | `decor.js` rainbow (unlit, 50%, glow sprites) |
+| Easter bunny ears too silly | `outfits.js` easter: a crown of lilies |
+| Bug-Shooer: style hat replaces his straw hat; swings a net | `outfits.js` `dress({ who })`, `plot.swingNet` |
+| Double Harvest: second fruit hops in | `plot.hopFruit` |
+| Patient: hourglass in hand, long gray beard, hourglass by the cart | `outfits.js` `GEAR`, `plot.js` |
+| Green Thumb: sprout on top of any hat; sparkle when a crop ripens | `outfits.js`, `plot.ripened` |
+| Helpers wear the style's hat | `plot.js` (`hatOnly`) |
+| Life reacts to shooing | `decor.startle()` (from `plot.shoo`) |
+| Night Vigil: each style lights up | `decor.js` `if (night)` in every style |
+| Christmas and Easter open in season | `season` on the style, `inSeason` in `kit/unlocks.js`. Christmas: Dec 6 to Jan 6. Easter: Easter Sunday to Pentecost, Western or Eastern date. Not marked earned: it closes again after. |
+| Locked styles are a surprise | `surprise: true` (kit dock, grid, finish pick): a question mark, how to earn it still shows. Play together lists only the open ones. |
+| Menu one row; goals fine | as built |
+
+**Drawings checklist:** group "Garden Givers: garden styles", one item per style, two downloads (scenery, hat on his monk):
+`node tools/garden-vox.mjs` writes `hub/public/studio/garden/*.vox` (run it again after changing `decor.js` or `outfits.js`).
+The game does not read his uploads for these yet.
 
 ## What he asked (Dec 18)
 
@@ -33,12 +54,6 @@ merging to main (it deploys every app: the kit changed, so every app's sw.js VER
 - `apps/garden/public/js/decor.js`: each style's scenery where it shows (wall top, behind the wall, by the cart, the
   yard), its living things, and a little cheer when a basket reaches the Food Bank.
 - 10 new styles (20 to earn). The menu shows one row that opens a grid (`kit/unlocks.js`, `compact`).
-
-## Not built (asked on the review page)
-
-- Gardener ideas: Bug-Shooer's net, Patient's hourglass or beard, Green Thumb's sprout on top of any hat, sparkles.
-- Helpers wearing the style's hat; life reacting to shooing; Night Vigil lights; seasonal styles opening by themselves.
-- "Play together" setup still lists every style as a chip (20 now): it wants the grid too.
 
 ## How to look at it
 

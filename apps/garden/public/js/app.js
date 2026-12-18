@@ -119,11 +119,11 @@ function viewHome(menu = false) {
       </div>
       <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(cur.blurb)}</p>
     </section>
-    ${renderUnlockDock({ items: STYLES, category: "gardenStyle", label: "Garden Style & Outfit", S, starsById, compact: true })}
+    ${renderUnlockDock({ items: STYLES, category: "gardenStyle", label: "Garden Style & Outfit", S, starsById, compact: true, surprise: true })}
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  wireUnlockDock(app, { items: STYLES, category: "gardenStyle", label: "Garden Style & Outfit", S, starsById, preview: previewGarden });
+  wireUnlockDock(app, { items: STYLES, category: "gardenStyle", label: "Garden Style & Outfit", S, starsById, preview: previewGarden, surprise: true });
   // "Play together": a small chip, a short setup, then one round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
@@ -135,7 +135,7 @@ function viewHome(menu = false) {
         { label: "gardener", perPlayer: true, chosen: pairGardeners ?? { blue: mine.id, red: other.id },
           choices: GARDENERS.map((gd) => ({ id: gd.id, label: `${gd.icon} ${gd.name}`, ...(gardenerOpen(gd, starsById) ? {} : { locked: `Get 3 stars in ${stageById(gd.opens.stage).name} to meet ${gd.name}.` }) })) },
         { label: "Garden Style", chosen: pendingStyle ?? myStyle().id,
-          choices: STYLES.map((st) => ({ id: st.id, label: `${st.icon} ${st.short}`, ...(isItemOpen(st, { state: stUnlock, starsById }) ? {} : { locked: `${st.goal?.text ?? "Play more to unlock"}` }) })) },
+          choices: STYLES.filter((st) => isItemOpen(st, { state: stUnlock, starsById })).map((st) => ({ id: st.id, label: `${st.icon} ${st.short}` })) }, // only the ones they have: the rest are surprises
       ],
       onPlay: (id, _2, [gd, styleId]) => { pairGardeners = gd; pendingStyle = styleId; armTogether(); location.hash = `#/play/${id}`; } });
   });
@@ -293,7 +293,7 @@ function viewPlay(stageId) {
         const finishPicks = app.querySelectorAll(".finish .finish-pick");
         const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
         anchor?.insertAdjacentHTML("afterend", stylePickHtml);
-        stylePickCtl = wireFinishUnlockPick(app, { items: STYLES, category: "gardenStyle", label: "Garden Style & Outfit", S, starsById, preview: previewGarden });
+        stylePickCtl = wireFinishUnlockPick(app, { items: STYLES, category: "gardenStyle", label: "Garden Style & Outfit", S, starsById, preview: previewGarden, surprise: true });
       }
     }
     if (freshStyles.length) {
@@ -335,8 +335,11 @@ function viewPlay(stageId) {
       } else if (ev.type === "auto-shoo") {
         tracker.bump("shooed", 1);
         sfx.chime();
+        plot.swingNet(ev.spot?.side, ev.spot);
         plot.shoo(ev.pest.id);
         pop(`+${ev.points} 🪲`, plot.spotTop(ev.spot?.id), "quick");
+      } else if (ev.type === "ripen") {
+        plot.ripened(ev.spot.id);
       } else if (ev.type === "eat") {
         sfx.oops();
         pop(`${ev.pest.emoji} Nibbled!`, plot.spotTop(ev.spot?.id), "oops");
@@ -345,6 +348,7 @@ function viewPlay(stageId) {
         tracker.bump("picked", ev.count ?? 1);
         sfx.pop();
         plot.focusSpot(ev.spot.id);
+        if (ev.count > 1) plot.hopFruit(ev.spot.id, ev.count);
         const c = cropById(ev.spot.crop);
         pop(`${ev.count > 1 ? `${ev.count}× ` : ""}${c.emoji}`, plot.spotTop(ev.spot.id), tint);
       } else if (ev.type === "deliver") {

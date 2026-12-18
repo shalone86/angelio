@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { STYLES, styleById } from "../public/js/styles.js";
+import { STYLES, styleById, easterDate } from "../public/js/styles.js";
 import * as S from "../public/js/kit/store.js";
-import { createRunTracker, equippedItem, equipItem, isItemOpen, nextUnlock, renderUnlockDock } from "../public/js/kit/unlocks.js";
+import { createRunTracker, equippedItem, equipItem, isItemOpen, inSeason, nextUnlock, renderUnlockDock } from "../public/js/kit/unlocks.js";
 import { DECOR_IDS } from "../public/js/decor.js";
 import { hasOutfit } from "../public/js/outfits.js";
 
@@ -97,7 +97,20 @@ test("the home dock stays one row: the next style to earn is the closest one", (
     const html = renderUnlockDock({ items: STYLES, category: "gardenStyle", label: "Garden Style", S, starsById, compact: true });
     assert.equal((html.match(/<button/g) ?? []).length, 1, "one button, however many styles there are");
     assert.ok(html.includes("Honeybee Apiary") && html.includes("30 / 40"));
+    const secret = renderUnlockDock({ items: STYLES, category: "gardenStyle", label: "Garden Style", S, starsById, compact: true, surprise: true });
+    assert.ok(!secret.includes("Honeybee Apiary") && secret.includes("A surprise") && secret.includes("30 / 40"), "a surprise: how to earn it shows, its name does not");
   });
+});
+
+test("Christmas and Easter open by themselves in their seasons, and close again after", () => {
+  const xmas = styleById("christmas"), easter = styleById("easter"), at = (y, m, d) => new Date(y, m - 1, d);
+  assert.deepEqual([easterDate(2026), easterDate(2026, true), easterDate(2027), easterDate(2027, true)], [[3, 5], [3, 12], [2, 28], [4, 2]]);
+  assert.deepEqual([at(2026, 12, 5), at(2026, 12, 6), at(2026, 12, 25), at(2027, 1, 6), at(2027, 1, 7)].map((d) => inSeason(xmas, d)), [false, true, true, true, false]);
+  // 2027: Easter is March 28 in the West and May 2 in the East, so it runs from March 28 to June 20
+  assert.deepEqual([at(2027, 3, 27), at(2027, 3, 28), at(2027, 5, 16), at(2027, 6, 20), at(2027, 6, 21)].map((d) => inSeason(easter, d)), [false, true, true, true, false]);
+  assert.equal(inSeason(styleById("bees"), at(2026, 12, 25)), false);
+  const open = isItemOpen(xmas, { state: { stats: {}, earned: {} }, starsById: () => 0 });
+  assert.equal(open, inSeason(xmas), "open today only if it is the season today");
 });
 
 test("Mary's Garden opens with 2 stars on every stage", () => {

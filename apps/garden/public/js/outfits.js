@@ -43,7 +43,7 @@ const wreath = (colors) => ring(2, -2, 2, -3, 0, colors);
 const scarf = (c, c2 = c) => [...box(-2, 2, -2, -2, -1, -1, c), ...box(-1, 1, -2, -2, 0, 0, c), [1, -3, 0, c2]];
 
 const STRAW = "#e2c26b";
-/** style id -> (its outfit colors) -> { hat: [...], wear: [...] }. `hat` is left off a gardener who has a hat of his own. */
+/** style id -> (its outfit colors) -> { hat: [...], wear: [...] }. */
 const OUTFITS = {
   sunflower: (o) => ({ hat: [...brimmed(o.hat, "#3d702a"), [-3, 3, 0, "#f5c22c"], [-3, 3, -1, "#f5c22c"], [-3, 4, -1, "#522f15"]] }),
   cottage: () => ({ hat: wreath(["#d83b5c", "#38783e", "#f28da2", "#38783e"]), wear: [[2, -2, 0, "#d83b5c"]] }),
@@ -71,8 +71,8 @@ const OUTFITS = {
   }),
   hens: () => ({ hat: [...brimmed(STRAW, "#c8262f"), [0, 5, -2, "#ffe14d"], [0, 5, -1, "#ffe14d"], [0, 6, -1, "#ffe14d"], [0, 6, 0, "#f08a24"]] }),
   pond: () => ({ hat: [...cap("#4caf50"), ...box(-1, 2, 2, 2, 1, 1, "#3d8c40"), [-1, 3, -1, "#4caf50"], [2, 3, -1, "#4caf50"], [-1, 3, 0, "#ffffff"], [2, 3, 0, "#ffffff"]] }),
-  easter: () => ({
-    hat: [...box(-1, 2, 2, 2, 0, 0, "#f4a6c0"), [-1, 3, -1, "#ffffff"], [-1, 4, -1, "#ffffff"], [-1, 5, -1, "#ffffff"], [2, 3, -1, "#ffffff"], [2, 4, -1, "#ffffff"], [2, 5, -1, "#ffffff"]],
+  easter: () => ({ // a crown of Easter lilies (Dec 18: he found the bunny ears too silly)
+    hat: [...wreath(["#6fbf8a"]), ...[[-2, 0], [2, 0], [-2, -3], [2, -3], [0, -3]].map(([x, z]) => [x, 3, z, "#ffffff"]), [0, 3, 0, "#ffe14d"]],
     wear: [[2, -2, 0, "#ffe14d"]],
   }),
   mary: (o) => ({ hat: wreath(["#ffffff", "#3f7fd0", "#ffffff", "#f5c22c"]), wear: scarf(o.trim, "#ffffff") }),
@@ -94,21 +94,61 @@ const OUTFITS = {
 
 export const hasOutfit = (styleId) => Boolean(OUTFITS[styleId]);
 
+const HAIR = "#255359", SKIN = "#cccc99";
+const CROWN = (c) => c[0] >= -1 && c[0] <= 2 && c[2] >= -2 && c[2] <= 0; // the crown of hair, from the head
+
+// What a gardener always carries, whatever the style (his answers, Dec 18): `head` pieces go from the head, `hand`
+// pieces from the hand ([dx, dy, dz] from the hand voxel), so they stay put when the head drops on frame 2.
+const GEAR = {
+  patient: (hair) => ({
+    head: [[-1, -1, 0, hair], [0, -1, 0, hair], [1, -1, 0, hair], [-1, -2, 0, hair], [0, -2, 0, hair], [1, -2, 0, hair], [0, -3, 0, hair]], // a long gray beard
+    hand: [[0, -1, 1, "#7a4a26"], [0, 0, 1, "#e8c35a"], [0, 1, 1, "#cfe8f5"], [0, 2, 1, "#7a4a26"]], // an hourglass
+  }),
+};
+
 /**
  * One frame's cells with the style's outfit on: [x, y, z, color, glow?]. An outfit voxel takes the place of whatever
- * was there (a cap hat replaces the crown of hair). A gardener drawn with a hat of his own keeps it (`hat` is left off).
+ * was there (a cap hat replaces the crown of hair). `who` is the gardener's id:
+ * - a gardener drawn with a hat of his own (Brother Bug-Shooer's straw hat) wears the style's hat instead; with no
+ *   style hat (Abbey Classic) he keeps his own;
+ * - Sister Green Thumb's sprout moves to the top of whatever hat she wears;
+ * - Brother Patient always has his beard and hourglass.
+ * `hatOnly`: the hat without the clothes (the two helpers who carry the baskets).
  */
-export function dress(cells, style) {
-  const make = OUTFITS[style?.id], head = make && headOf(cells);
+export function dress(cells, style, { who = null, hatOnly = false } = {}) {
+  const head = headOf(cells);
   if (!head) return cells;
-  const fit = make(style.outfit ?? {});
-  const ownHat = cells.some((c) => c[1] > head.y + 2);
-  const add = [...(ownHat ? [] : fit.hat ?? []), ...(fit.wear ?? [])];
-  const at = new Map(cells.map((c) => [`${c[0]},${c[1]},${c[2]}`, c]));
-  for (const [dx, dy, dz, color, glow] of add) {
-    const x = head.x + dx, y = head.y + dy, z = head.z + dz;
-    if (y < 0) continue;
-    at.set(`${x},${y},${z}`, glow ? [x, y, z, color, 1] : [x, y, z, color]);
+  const fit = OUTFITS[style?.id]?.(style.outfit ?? {}) ?? {};
+  const hat = fit.hat ?? [], rel = (c) => [c[0] - head.x, c[1] - head.y, c[2] - head.z];
+  let base = cells;
+  const add = [];
+  if (hat.length) {
+    if (base.some((c) => c[1] > head.y + 2)) { // a hat of his own: off it comes, his hair shows where the new one leaves it bare
+      base = base.filter((c) => c[1] < head.y + 2);
+      add.push(...cap(HAIR));
+    }
+    add.push(...hat);
+    if (who === "green") { // her sprout: the voxels at crown height that are not her veil
+      const sprout = base.filter((c) => c[1] === head.y + 2 && !CROWN(rel(c)));
+      if (sprout.length) {
+        base = base.filter((c) => !sprout.includes(c));
+        const top = Math.max(2, ...hat.filter(([x, , z]) => x >= 0 && x <= 1 && z >= -2 && z <= -1).map((h) => h[1]));
+        const [stem, leaf] = [sprout[0][3], sprout[sprout.length - 1][3]];
+        add.push([1, top + 1, -1, stem], [0, top + 2, -1, leaf], [2, top + 2, -1, leaf]);
+      }
+    }
+  }
+  if (!hatOnly) add.push(...(fit.wear ?? []));
+  const gear = GEAR[who]?.(cells.find((c) => c[1] === head.y + 1 && c[0] === head.x - 2 && c[2] === head.z)?.[3] ?? HAIR);
+  if (gear) add.push(...gear.head);
+  if (!add.length && !gear) return cells;
+  const at = new Map(base.map((c) => [`${c[0]},${c[1]},${c[2]}`, c]));
+  const put = (x, y, z, color, glow) => { if (y >= 0) at.set(`${x},${y},${z}`, glow ? [x, y, z, color, 1] : [x, y, z, color]); };
+  for (const [dx, dy, dz, color, glow] of add) put(head.x + dx, head.y + dy, head.z + dz, color, glow);
+  if (gear?.hand) {
+    const hands = cells.filter((c) => String(c[3]).toLowerCase() === SKIN && c[1] < head.y - 2);
+    const hand = hands.sort((a, b) => b[0] - a[0])[0];
+    if (hand) for (const [dx, dy, dz, color] of gear.hand) put(hand[0] + dx, hand[1] + dy, hand[2] + dz, color);
   }
   return [...at.values()];
 }

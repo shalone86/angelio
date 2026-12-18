@@ -1,7 +1,8 @@
 // Garden Givers scenery and scene life, one set per garden style (apps/garden; drawn by plot.js).
 // Each style has things to look at where they show (on top of the wall, behind it, by the Food Bank cart, in the yard
 // in front of the cart), living things that move on their own (bees leave the hives, birds hop, a windmill turns), and
-// a little cheer each time a basket reaches the Food Bank. Nothing here can be tapped, and it stays off the crops so
+// a little cheer each time a basket reaches the Food Bank. Shooing a critter startles them (they fly up, or hop), and
+// on Night Vigil every style has lights of its own. Nothing here can be tapped, and it stays off the crops so
 // it is never taken for a critter. Built from plain blocks like the beds and trees.
 
 const lerp = (a, b, k) => a + (b - a) * k;
@@ -12,7 +13,7 @@ export const DECOR_IDS = ["sunflower", "cottage", "bees", "swift", "francis", "a
 
 export function buildDecor({ THREE, scene, bankGroup, block, mat, basicMat, glowMat, style, night, two, bank }) {
   const anims = [], cheers = [];
-  let excite = 0, count = 0;
+  let excite = 0, scare = 0, count = 0;
   const B = (w, h, d, x, y, z, hex, parent = scene) => block(w, h, d, x, y, z, mat(hex), parent);
   const Lit = (w, h, d, x, y, z, hex, parent = scene) => block(w, h, d, x, y, z, basicMat(hex), parent);
   const G = (x = 0, y = 0, z = 0, parent = scene) => { const g = new THREE.Group(); g.position.set(x, y, z); parent.add(g); return g; };
@@ -76,10 +77,11 @@ export function buildDecor({ THREE, scene, bankGroup, block, mat, basicMat, glow
   function flyer(g, { home, roam, out = () => 1, rate = 1.6, wings = [], flap = 22, bob = 0 }) {
     let w = 0, px = home[0], pz = home[2];
     anims.push((t, dt) => {
-      const want = excite > 0.03 ? 1 : out(t);
+      const want = excite > 0.03 || scare > 0.03 ? 1 : out(t);
       w += (want - w) * Math.min(1, dt * rate);
       const r = roam(t, excite), k = ease(Math.max(0, Math.min(1, w)));
-      const x = lerp(home[0], r[0], k), y = lerp(home[1], r[1], k) + Math.sin(k * Math.PI) * 1.5 + (k < 0.05 ? Math.abs(Math.sin(t * 3 + home[0])) * bob : 0), z = lerp(home[2], r[2], k);
+      let x = lerp(home[0], r[0], k), y = lerp(home[1], r[1], k) + Math.sin(k * Math.PI) * 1.5 + (k < 0.05 ? Math.abs(Math.sin(t * 3 + home[0])) * bob : 0), z = lerp(home[2], r[2], k);
+      if (scare > 0) { const a = home[0] * 1.7 + home[2]; x += Math.cos(a) * scare * 3.2; y += scare * 3.4; z += Math.sin(a) * scare * 1.6; } // startled: up and away
       if (Math.hypot(x - px, z - pz) > 0.004) g.rotation.y = Math.atan2(x - px, z - pz);
       g.position.set(x, y, z); px = x; pz = z;
       const a = k > 0.05 ? Math.sin(t * flap + home[0]) * 0.9 : 0.15;
@@ -132,9 +134,31 @@ export function buildDecor({ THREE, scene, bankGroup, block, mat, basicMat, glow
       const [x, z] = path(t);
       if (Math.hypot(x - px, z - pz) > 0.003) g.rotation.y = Math.atan2(x - px, z - pz);
       g.position.set(x, g.userData.baseY ?? 0, z); px = x; pz = z;
-      g.position.y += Math.abs(Math.sin(t * 9 + x)) * hop * excite;
+      g.position.y += Math.abs(Math.sin(t * 9 + x)) * hop * Math.max(excite, scare * 0.7);
     });
     return g;
+  }
+  // ---- lights for Night Vigil (every style has some; only built at night) ----
+  /** A candle: a white stick and a flame that flickers (and leaps for a basket). */
+  function candle(x, y, z, parent = scene, hex = "#ffd45c") {
+    B(0.4, 1.0, 0.4, x, y, z, "#fff7e2", parent);
+    const f = Lit(0.35, 0.5, 0.35, x, y + 1.0, z, hex, parent); halo(f, 7);
+    anims.push((t) => { const k = 1 + Math.sin(t * 9 + x * 3) * 0.15 + excite * 0.8; f.scale.set(0.35 * k, 0.5 * k, 0.35 * k); });
+  }
+  /** A lantern: a dark frame with a lit middle. `s` is its size. */
+  function lantern(x, y, z, parent = scene, hex = "#ffe08a", s = 1) {
+    B(0.9 * s, 0.25 * s, 0.9 * s, x, y, z, "#2e2a24", parent); B(0.9 * s, 0.25 * s, 0.9 * s, x, y + 1.25 * s, z, "#2e2a24", parent); B(0.3 * s, 0.3 * s, 0.3 * s, x, y + 1.5 * s, z, "#2e2a24", parent);
+    const l = Lit(0.7 * s, 1.0 * s, 0.7 * s, x, y + 0.25 * s, z, hex, parent); halo(l, 5 / l.scale.x * s);
+    return l;
+  }
+  /** Little lights drifting around `c` (fireflies; a basket makes them dance over the cart). */
+  function fireflies(n, c, spread, hex = "#ffe675") {
+    for (let i = 0; i < n; i++) {
+      const f = Lit(0.3, 0.3, 0.3, 0, 0, 0, hex); halo(f, 7);
+      const p = [c[0] + (rnd() - 0.5) * spread[0], c[1] + rnd() * spread[1], c[2] + (rnd() - 0.5) * spread[2]], ph = rnd() * 9, g = G(); g.add(f);
+      flyer(g, { home: p, roam: roamOr(circle(p, 1.2 + rnd() * 1.6, 0.6 + rnd() * 0.5, ph, 1.0), ph, 3 + rnd() * 4) });
+      anims.push((t) => { f.visible = Math.sin(t * 2.2 + ph * 3) > -0.5; });
+    }
   }
   const loop = (cx, cz, rx, rz, speed, ph = 0) => (t) => [cx + Math.cos(t * speed + ph) * rx, cz + Math.sin(t * speed + ph) * rz];
 
@@ -153,6 +177,7 @@ export function buildDecor({ THREE, scene, bankGroup, block, mat, basicMat, glow
       }
       for (const x of FRONT) flowerBox(x, 0, 7.6, ["#f5c22c", "#f0a81e"], { w: 3 });
       [0, 1].forEach((i) => { const b = butterfly(i ? "#fff2a8" : "#f5a623"); flyer(b.g, { home: [TOP[1 + i * 2], WALL_Y + 4, WALL_Z], roam: roamOr(circle([TOP[1 + i * 2], WALL_Y + 4.5, WALL_Z + 1], 3.2, 0.9, i * 2), i * 3), wings: b.wings, flap: 12 }); });
+      if (night) { for (const x of FRONT) lantern(x + 2.2, 0, 7.6); fireflies(10, [(SPAN[0] + SPAN[1]) / 2, 8, WALL_Z - 1], [SPAN[1] - SPAN[0] - 8, 5, 3]); }
     },
     cottage() {
       for (const x of TOP) { // a rose arch on the wall
@@ -172,6 +197,7 @@ export function buildDecor({ THREE, scene, bankGroup, block, mat, basicMat, glow
       for (const x of FRONT) flowerBox(x, 0, 7.6, ["#d83b5c", "#f28da2", "#ffffff"], { w: 3, boxHex: "#ebe4d6" });
       ["#f28da2", "#ffffff", "#f5c22c"].forEach((hex, i) => { const b = butterfly(hex); flyer(b.g, { home: [YARD.x - 4 + i * 4, 2.6, YARD.z], roam: roamOr(circle([YARD.x - 4 + i * 4, 3.4, YARD.z], 2.2, 1.1, i * 2.1), i * 2), wings: b.wings, flap: 12 }); });
       burstOnCheer({ n: 18, colors: ["#f28da2", "#d83b5c", "#ffffff"], size: 0.35, power: 7 });
+      if (night) { for (const x of TOP) { B(0.12, 1.0, 0.12, x, WALL_Y + 2.4, WALL_Z + 0.4, "#2e2a24"); lantern(x, WALL_Y + 0.9, WALL_Z + 0.4, scene, "#ffd0a8", 0.8); } candle(YARD.x - 2, 0, YARD.z + 1.6); candle(YARD.x + 2, 0, YARD.z + 1.4); }
     },
     bees() {
       const doors = [];
@@ -192,6 +218,7 @@ export function buildDecor({ THREE, scene, bankGroup, block, mat, basicMat, glow
         b.g.scale.setScalar(0.9);
         flyer(b.g, { home: d, roam: roamOr(circle(c, 1.9 + i * 0.5, 2.2, ph, 0.8), ph, 4 + i), out: (t) => (Math.sin(t * 0.55 + ph) > -0.35 ? 1 : 0), rate: 2.2, wings: b.wings, flap: 40 });
       }));
+      if (night) { for (const x of TOP) lantern(x + 2.2, WALL_Y, WALL_Z, scene, "#ffcf5a", 0.8); lantern(YARD.x, 0, YARD.z + 1.8, scene, "#ffcf5a"); fireflies(6, [YARD.x, 2, YARD.z], [10, 3, 3], "#ffd76a"); }
     },
     swift() {
       if (!two) for (let x = -14; x <= 14; x += 3.5) B(2.0, 0.15, 2.4, x, 0.05, -0.5, "#6c7480");
@@ -204,6 +231,7 @@ export function buildDecor({ THREE, scene, bankGroup, block, mat, basicMat, glow
       anims.push((t) => { for (const d of drops) { const k = (t * 0.9 + d.ph) % 1, r = k * 1.7, top = 1.6 + excite * 3; d.m.position.set(Math.cos(d.a) * r, 3.6 + Math.sin(k * Math.PI) * top - k * 2.4, Math.sin(d.a) * r); } });
       [[-4.2, 1.4], [4.4, 1.0], [3.6, -1.6], [-3.8, -1.4]].forEach(([dx, dz], i) => { const s = Lit(0.3, 0.3, 0.3, dx, 0.1, dz, "#ffffff", y); anims.push((t) => { s.scale.setScalar(0.3 * (0.4 + Math.abs(Math.sin(t * 2 + i * 1.3)))); }); });
       [0, 1].forEach((i) => { const b = butterfly(i ? "#7fe0ff" : "#59c8e8"); b.g.scale.set(0.8, 0.8, 1.6); flyer(b.g, { home: [YARD.x, 5, YARD.z], roam: roamOr(circle([YARD.x, 5.2, YARD.z], 3.4, 1.6, i * 3.1, 0.4), i * 3), wings: b.wings, flap: 46 }); });
+      if (night) { const pool = Lit(3.4, 0.12, 2.8, 0, 1.06, 0, "#7fd0ff", y); halo(pool, 3); const cup = Lit(1.4, 0.1, 1.4, 0, 3.7, 0, "#bfe8ff", y); halo(cup, 5); for (const x of TOP) lantern(x + 2.6, WALL_Y, WALL_Z, scene, "#bfe8ff", 0.8); }
     },
     francis() {
       const perches = [];
@@ -227,6 +255,7 @@ export function buildDecor({ THREE, scene, bankGroup, block, mat, basicMat, glow
         b.g.scale.setScalar(0.85);
         flyer(b.g, { home: p, roam: roamOr(circle([p[0], p[1] + 3.5, p[2] + 3], 3.4, 1.5, ph, 0.8), ph, 4.5 + (i % 3)), out: (t) => (Math.sin(t * 0.33 + ph) > 0.55 ? 1 : 0), rate: 1.4, wings: b.wings, flap: 18, bob: 0.35 });
       });
+      if (night) { candle(TOP[Math.floor(TOP.length / 2)] - 1.4, WALL_Y, WALL_Z + 0.6); candle(TOP[Math.floor(TOP.length / 2)] + 1.4, WALL_Y, WALL_Z + 0.6); lantern(YARD.x + 1.2, 2.8, YARD.z, scene, "#ffe08a", 0.7); fireflies(6, [0, 5, -8], [36, 5, 14]); }
     },
     autumn() {
       const pumpkin = (x, y, z, s = 1, parent = scene) => { B(1.9 * s, 1.5 * s, 1.9 * s, x, y, z, "#e86c1c", parent); B(2.0 * s, 1.1 * s, 0.5 * s, x, y + 0.2 * s, z, "#d45a12", parent); B(0.45 * s, 0.55 * s, 0.45 * s, x, y + 1.5 * s, z, "#3a6328", parent); };
@@ -239,6 +268,7 @@ export function buildDecor({ THREE, scene, bankGroup, block, mat, basicMat, glow
       for (const x of FRONT) pumpkin(x, 0, 7.6, 0.6);
       falling({ n: 26, colors: ["#f29d38", "#c8481e", "#e3b341", "#a8421c"], size: 0.5, speed: 1.6, sway: 2.2 });
       burstOnCheer({ n: 14, colors: ["#f29d38", "#c8481e", "#e3b341"], size: 0.45, power: 7 });
+      if (night) { for (const x of TOP) lantern(x, WALL_Y + 1.6, WALL_Z, scene, "#ffb347", 0.8); lantern(YARD.x - 5.2, 2.0, YARD.z - 0.4, scene, "#ffb347"); candle(YARD.x + 1.9, 0, YARD.z + 1.4); }
     },
     cloister() {
       const stone = night ? "#8e8a82" : "#f4f0e6", dk = night ? "#6f6a62" : "#d6cdba";
@@ -255,6 +285,7 @@ export function buildDecor({ THREE, scene, bankGroup, block, mat, basicMat, glow
       for (const x of FRONT) flowerBox(x, 0, 7.6, ["#8b5ec9", "#a57be0"], { w: 3, stem: 1.0, boxHex: dk });
       [1, xs.length - 2].forEach((k, i) => { const b = bird("#ffffff", "#f4efe2", "#f2a65a"), p = [(xs[k] + xs[k + (i ? -1 : 1)]) / 2, WALL_Y + 7.2, WALL_Z]; flyer(b.g, { home: p, roam: roamOr(circle([p[0], p[1] + 2.5, p[2] + 4], 4, 1.3, i * 3), i * 3), out: (t) => (Math.sin(t * 0.28 + i * 2.5) > 0.7 ? 1 : 0), wings: b.wings, flap: 16, bob: 0.3 }); });
       [0, 1].forEach((i) => { const b = butterfly(i ? "#c9a8f5" : "#8b5ec9"); flyer(b.g, { home: [YARD.x - 3 + i * 6, 3, YARD.z], roam: roamOr(circle([YARD.x - 3 + i * 6, 3.4, YARD.z], 2.4, 1.0, i * 2.4), i * 3), wings: b.wings, flap: 12 }); });
+      if (night) { for (let i = 0; i < xs.length - 1; i++) candle((xs[i] + xs[i + 1]) / 2, WALL_Y, WALL_Z + 0.4); candle(YARD.x - 5.2, 0, YARD.z); candle(YARD.x + 5.2, 0, YARD.z); }
     },
     starlight() {
       const lamp = (x, z, parent = scene) => { B(0.4, 4.4, 0.4, x, 0, z, "#2e2a24", parent); B(1.4, 0.3, 0.4, x + 0.5, 4.2, z, "#2e2a24", parent); const l = Lit(0.9, 1.2, 0.9, x + 1.0, 2.9, z, "#ffe08a", parent); halo(l, 5); };
@@ -284,6 +315,7 @@ export function buildDecor({ THREE, scene, bankGroup, block, mat, basicMat, glow
       for (const dx of [-3.6, 3.6]) B(0.5, 1.6, 2.0, dx, 0, 0, "#875325", y);
       [["#e6322e", -3], ["#f0c246", -1.6], ["#ff7218", -0.2], ["#cadb3b", 1.2], ["#8b5a2b", 2.8]].forEach(([c, dx], i) => B(0.9, 0.7 + (i % 2) * 0.3, 0.9, dx, 2.0, 0, c, y));
       burstOnCheer({ n: 40, colors: cols, size: 0.4, power: 11 });
+      if (night) { flags.forEach((g, i) => { if (i % 2) return; const b = Lit(0.4, 0.4, 0.4, 0, 0.05, 0.2, ["#ffe675", "#ff8a8a", "#8ad0ff"][(i / 2) % 3], g); halo(b, 6); }); for (const dx of [-2.3, 0.5, 3.4]) candle(dx, 2.0, 0.8, y); }
     },
     christmas() {
       B(SPAN[1] - SPAN[0] + 6, 0.5, 2.9, (SPAN[0] + SPAN[1]) / 2, WALL_Y, WALL_Z, "#ffffff"); // snow on the wall
@@ -312,14 +344,16 @@ export function buildDecor({ THREE, scene, bankGroup, block, mat, basicMat, glow
     rainbow() {
       const cols = ["#e23b3b", "#f08a24", "#f5d22c", "#3aa655", "#2f7de1", "#6b3fa0"], segs = [];
       const cx = two ? 0 : 2, R = two ? 30 : 22, z = BACK_Z - 4;
-      cols.forEach((c, b) => {
-        const r = R - b * 1.15, n = 26;
+      cols.forEach((c, b) => { // half see-through and lit from inside (his note, Dec 18): unlit blocks, with a soft glow along the bow
+        const r = R - b * 1.15, n = 40, m0 = new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: night ? 0.42 : 0.5, depthWrite: false });
         for (let i = 0; i <= n; i++) {
-          const a = Math.PI * (i / n), m = B((Math.PI * r) / n + 0.25, 1.15, 1.0, cx - Math.cos(a) * r, Math.sin(a) * r * 0.66 - 0.6, z, c);
+          const a = Math.PI * (i / n), m = block((Math.PI * r) / n, 1.15, 0.6, cx - Math.cos(a) * r, Math.sin(a) * r * 0.66 - 0.6, z, m0);
           m.rotation.z = Math.atan2(Math.cos(a) * 0.66, Math.sin(a));
           segs.push({ m, y: m.position.y, i });
         }
       });
+      const glows = Array.from({ length: 9 }, (_, i) => { const a = Math.PI * ((i + 0.5) / 9), h = halo(scene, 13); h.position.set(cx - Math.cos(a) * (R - 3), Math.sin(a) * (R - 3) * 0.66, z + 0.6); h.material.opacity = 0.32; return h; });
+      anims.push((t) => { glows.forEach((h, i) => { h.material.opacity = (night ? 0.5 : 0.3) + Math.sin(t * 1.3 + i) * 0.06 + excite * 0.4; }); });
       anims.push((t) => { for (const s of segs) s.m.position.y = s.y + Math.sin(t * 7 - s.i * 0.45) * 0.7 * excite; });
       const clouds = [cx - R + 2, cx + R - 2].map((x, i) => { const g = G(x, 6.5, z + 2); B(7, 2.6, 2.4, 0, 0, 0, "#ffffff", g); B(4.4, 2.2, 2.4, -1, 2.2, 0, "#ffffff", g); B(3.4, 1.8, 2.4, 2.6, 1.6, 0, "#f2f6fb", g); B(3.2, 1.6, 2.4, -4.2, 0.4, 0, "#f2f6fb", g); anims.push((t) => { g.position.y = 6.5 + Math.sin(t * 0.8 + i * 2) * 0.5; }); return g; });
       void clouds;
@@ -331,6 +365,7 @@ export function buildDecor({ THREE, scene, bankGroup, block, mat, basicMat, glow
       for (const sx of [-3.6, 3.6]) flowerBox(sx, 0.4, 2.7, cols, { w: 1.8, parent: bankGroup });
       for (const x of FRONT) flowerBox(x, 0, 7.6, cols, { w: 3.4 });
       TOP.forEach((x, i) => flowerBox(x, WALL_Y, WALL_Z, [...cols.slice(i), ...cols.slice(0, i)], { w: 4.2 }));
+      if (night) { for (const x of TOP) lantern(x + 2.8, WALL_Y, WALL_Z, scene, "#fff3b0", 0.8); fireflies(6, [YARD.x, 1.5, YARD.z], [10, 3, 3], "#c8e6ff"); }
     },
     hens() {
       const y = yard();
@@ -353,6 +388,7 @@ export function buildDecor({ THREE, scene, bankGroup, block, mat, basicMat, glow
       [0.9, 1.7, 2.5].forEach((lag) => walker(hen("#ffe14d", 0.42), (t) => paths[0](t - lag)));
       for (const sx of [-3.6, 3.6]) { B(1.6, 0.8, 1.3, sx, 0.4, 2.7, "#e3b341", bankGroup); B(0.5, 0.6, 0.5, sx - 0.3, 1.2, 2.7, "#f4efe2", bankGroup); B(0.5, 0.6, 0.5, sx + 0.3, 1.2, 2.8, "#e8cfa8", bankGroup); }
       TOP.forEach((x, i) => { if (i % 2) return; const g = G(x, WALL_Y, WALL_Z); g.add(hen(i ? "#3a3a40" : "#d8a45a", 0.9)); anims.push((t) => { g.position.y = WALL_Y + Math.abs(Math.sin(t * 9 + i)) * 1.2 * excite; }); });
+      if (night) { lantern(-4.0, 1.4, 1.0, y, "#ffe08a", 0.8); const win = Lit(0.9, 0.9, 0.1, -5.0, 2.2, 0.76, "#ffd87a", y); halo(win, 5); lantern(4.4, 0, 0.9, y, "#ffe08a", 0.7); }
     },
     pond() {
       const y = yard();
@@ -370,6 +406,7 @@ export function buildDecor({ THREE, scene, bankGroup, block, mat, basicMat, glow
       burstOnCheer({ n: 14, colors: ["#c8e6ff", "#7fc4ff"], size: 0.35, from: { x: YARD.x, y: 0.5, z: YARD.z }, power: 7 });
       for (const sx of [-3.6, 3.6]) { B(0.25, 3.0, 0.25, sx, 0.4, 2.7, "#3d8c40", bankGroup); B(0.4, 1.0, 0.4, sx, 3.0, 2.7, "#7a4a26", bankGroup); B(0.25, 2.2, 0.25, sx + 0.5, 0.4, 2.9, "#3d8c40", bankGroup); }
       TOP.forEach((x, i) => { if (i % 2 === 0) { const g = G(x, WALL_Y, WALL_Z); g.add(duck(i ? "#ffffff" : "#ffe14d", i ? "#ffffff" : "#ffe14d", i ? 0.9 : 0.6)); g.children[0].position.y = 0; anims.push((t) => { g.position.y = WALL_Y + Math.abs(Math.sin(t * 9 + i)) * 1.0 * excite; g.rotation.y = Math.sin(t * 0.5 + i) * 0.6; }); } else flowerBox(x, WALL_Y, WALL_Z, ["#f4a6c0", "#ffffff"], { w: 3.6 }); });
+      if (night) { const lily = Lit(0.5, 0.4, 0.5, 2.8, 0.72, -1.0, "#ffc2dc", y); halo(lily, 7); lantern(-5.2, 0.8, 1.6, y, "#ffe08a", 0.7); fireflies(10, [YARD.x, 1.5, YARD.z], [11, 4, 4], "#d8ff8a"); }
     },
     easter() {
       const pastel = ["#f4a6c0", "#ffe14d", "#9be0b0", "#b9a4f0", "#8ed0f5", "#ffb07a"];
@@ -392,6 +429,7 @@ export function buildDecor({ THREE, scene, bankGroup, block, mat, basicMat, glow
       walker(lamb, loop(YARD.x, YARD.z, 3.4, 1.0, 0.42), { hop: 1.8 });
       for (const sx of [-3.6, 3.6]) { B(1.3, 1.0, 1.1, sx, 0.4, 2.7, "#f4efe2", bankGroup); B(0.25, 1.6, 0.25, sx, 1.4, 2.7, "#3c7d47", bankGroup); B(0.9, 0.7, 0.9, sx, 3.0, 2.7, "#ffffff", bankGroup); B(0.3, 0.4, 0.3, sx, 3.5, 2.7, "#f5c22c", bankGroup); }
       [0, 1].forEach((i) => { const b = butterfly(pastel[i * 3]); flyer(b.g, { home: [TOP[i * 3 + 1] ?? 0, WALL_Y + 3.4, WALL_Z + 1], roam: roamOr(circle([TOP[i * 3 + 1] ?? 0, WALL_Y + 3.8, WALL_Z + 1.5], 2.6, 1.0, i * 2), i * 3), wings: b.wings, flap: 12 }); });
+      if (night) { const mid = TOP[Math.floor(TOP.length / 2)]; B(0.6, 2.6, 0.6, mid + 2.6, WALL_Y, WALL_Z + 0.3, "#fff7e2"); B(0.62, 0.3, 0.62, mid + 2.6, WALL_Y + 1.4, WALL_Z + 0.3, "#c8262f"); const pf = Lit(0.4, 0.6, 0.4, mid + 2.6, WALL_Y + 2.6, WALL_Z + 0.3, "#ffd45c"); halo(pf, 9); candle(YARD.x - 1, 0, YARD.z + 1.8); candle(YARD.x + 3.4, 0, YARD.z - 1.6); }
     },
     mary() {
       const mid = TOP[Math.floor(TOP.length / 2)] + (TOP.length % 2 ? 0 : 4);
@@ -434,6 +472,7 @@ export function buildDecor({ THREE, scene, bankGroup, block, mat, basicMat, glow
       B(1.6, 1.8, 0.3, -1.6, 1.7, 0.4, "#2e5fa8", dummy); B(0.5, 1.8, 0.35, -1.6, 1.7, 0.4, "#f0c246", dummy);
       anims.push((t) => { dummy.rotation.y = Math.sin(t * 0.8) * 0.15 + excite * t * 9; });
       burstOnCheer({ n: 20, colors: ["#c8262f", "#2e5fa8", "#f0c246"], size: 0.4, power: 9 });
+      if (night) { for (const x of two ? [-34, 34] : [-22, 25]) for (const dx of [-2.2, 2.2]) { B(0.3, 1.2, 0.3, x + dx, 6.2, BACK_Z + 1.9, "#5c3a1e"); const f = Lit(0.5, 0.7, 0.5, x + dx, 7.4, BACK_Z + 1.9, "#ff9a3c"); halo(f, 7); anims.push((t) => { f.scale.y = 0.7 * (1 + Math.sin(t * 11 + x + dx) * 0.2 + excite); }); } TOP.forEach((x, i) => { if (i % 2) lantern(x, WALL_Y + 1.5, WALL_Z, scene, "#ff9a3c", 0.8); }); }
     },
     windmill() {
       const mx = two ? 0 : 13, mz = BACK_Z - 3, g = G(mx, 0, mz); g.scale.setScalar(0.82);
@@ -455,6 +494,7 @@ export function buildDecor({ THREE, scene, bankGroup, block, mat, basicMat, glow
       TOP.forEach((x, i) => { if (Math.abs(x - mx) > 6 || two) sheaf(x, WALL_Y, WALL_Z); void i; });
       for (const sx of [-3.6, 3.6]) sheaf(sx, 0.4, 2.7, bankGroup);
       for (const x of FRONT) B(3.0, 1.1, 1.2, x, 0, 7.6, "#e3b341");
+      if (night) { const w1 = Lit(1.4, 2.2, 0.1, 0, 7.4, 3.22, "#ffd87a", g); halo(w1, 3); const w2 = Lit(1.0, 1.0, 0.1, 1.6, 3.4, 3.56, "#ffd87a", g); halo(w2, 4); lantern(-5.5, 1.1, 0, y, "#ffe08a", 0.7); fireflies(6, [YARD.x, 2, YARD.z], [10, 3, 3]); }
     },
     cat() {
       const cat = (hex, dark, s = 1) => {
@@ -491,6 +531,7 @@ export function buildDecor({ THREE, scene, bankGroup, block, mat, basicMat, glow
       for (const sx of [-3.6, 3.6]) { B(1.5, 0.3, 1.2, sx, 0.4, 2.7, "#e8e2ef", bankGroup); B(1.0, 0.25, 0.4, sx, 0.7, 2.7, "#8ec5f8", bankGroup); B(0.4, 0.3, 0.5, sx + 0.6, 0.7, 2.7, "#8ec5f8", bankGroup); }
       TOP.forEach((x, i) => { if (i % 2) flowerBox(x, WALL_Y, WALL_Z, ["#9be0b0", "#6fbf8a"], { w: 3.2, stem: 0.6 }); }); // catnip
       for (const x of FRONT) for (const [dx, dz] of [[-1, 0], [0, 0.6], [1, 0], [2, 0.6]]) B(0.45, 0.06, 0.45, x + dx, 0.02, 7.2 + dz, night ? "#16241f" : "#4f8a3e"); // paw prints
+      if (night) { for (const dx of [-0.35, 0.35]) Lit(0.22, 0.27, 0.1, dx, 1.9, 2.14, "#c8ff5a", tom.g); lantern(-5.9, 0, 0.8, y, "#ffe08a", 0.8); const milk = Lit(1.2, 0.1, 1.2, 0.4, 0.28, 1.0, "#f4f8ff", y); void milk; }
     },
     mushroom() {
       const shrooms = [];
@@ -514,13 +555,16 @@ export function buildDecor({ THREE, scene, bankGroup, block, mat, basicMat, glow
         anims.push((t) => { g.position.x = from + (i ? -1 : 1) * ((t * 0.12) % 6); g.scale.z = 1 + Math.sin(t * 2 + i) * 0.08; });
       });
       if (night) for (let i = 0; i < 12; i++) { const f = Lit(0.25, 0.25, 0.25, 0, 0, 0, "#b8ffcf"); halo(f, 1.6); const c = [YARD.x - 6 + rnd() * 12, 0, YARD.z - 2 + rnd() * 4], ph = rnd() * 9; anims.push((t) => { const k = (t * 0.25 + ph) % 1; f.position.set(c[0] + Math.sin(t + ph) * 0.6, 1 + k * 6, c[2]); }); }
+      if (night) { shrooms.forEach((g, i) => { if (i % 2) return; const l = Lit(0.55, 0.5, 0.55, 0, 2.52, 0.97, "#b8ffcf", g); halo(l, 5); }); }
     },
   };
 
   SCENES[style.id]?.();
   return {
-    update(t, dt) { excite = Math.max(0, excite - dt / 3.2); for (const a of anims) a(t, dt); },
+    update(t, dt) { excite = Math.max(0, excite - dt / 3.2); scare = Math.max(0, scare - dt / 1.4); for (const a of anims) a(t, dt); },
     /** A basket reached the Food Bank. */
     cheer() { excite = 1; count += 1; for (const c of cheers) c(count); },
+    /** A critter was shooed: the birds, bees and butterflies fly up for a moment, the walkers hop. */
+    startle() { scare = 1; },
   };
 }

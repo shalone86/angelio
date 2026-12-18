@@ -3,6 +3,27 @@
 // A style is its colors (day/night), its outfit (outfits.js) and its scenery and scene life (decor.js).
 // Pure data + lookup (no DOM): used by app.js, plot.js, kit/unlocks.js, and test/styles.test.js.
 
+// Seasons: a style with `season` is open to everyone while it lasts, earned or not (kit/unlocks.js inSeason).
+/** Easter Sunday of `year` as [month 0-11, day]: Western (Gregorian), or the Eastern churches' Pascha on today's calendar. */
+export function easterDate(year, eastern = false) {
+  if (eastern) { // Meeus' Julian algorithm, then the 13 days between the calendars (right from 1900 to 2099)
+    const a = year % 4, b = year % 7, c = year % 19, d = (19 * c + 15) % 30, e = (2 * a + 4 * b - d + 34) % 7;
+    const t = new Date(Date.UTC(year, Math.floor((d + e + 114) / 31) - 1, ((d + e + 114) % 31) + 1 + 13));
+    return [t.getUTCMonth(), t.getUTCDate()];
+  }
+  const a = year % 19, b = Math.floor(year / 100), c = year % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114;
+  return [Math.floor(n / 31) - 1, (n % 31) + 1];
+}
+/** St. Nicholas Day (Dec 6) to Epiphany / Theophany (Jan 6). */
+export const christmasSeason = (now) => (now.getMonth() === 11 && now.getDate() >= 6) || (now.getMonth() === 0 && now.getDate() <= 6);
+/** Easter Sunday to Pentecost (50 days), by the Western date or the Eastern one. */
+export const easterSeason = (now) => [false, true].some((eastern) => {
+  const [m, d] = easterDate(now.getFullYear(), eastern), days = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(now.getFullYear(), m, d)) / 864e5);
+  return days >= 0 && days < 50;
+});
+
 export const STYLES = [
   {
     id: "classic",
@@ -215,7 +236,8 @@ export const STYLES = [
     say: "Castle Keep! Towers, flags and the sword in the stone.",
   },
   {
-    id: "easter", category: "gardenStyle", name: "Easter Morning", short: "Easter", icon: "🌷",
+    id: "easter", category: "gardenStyle", season: easterSeason, // open to everyone from Easter to Pentecost
+    name: "Easter Morning", short: "Easter", icon: "🌷",
     outfit: { robe: "#f4efe2", apron: "#ffffff", trim: "#f4a6c0", hat: "#ffffff" },
     day: { grass: "#7cc264", dirt: "#e0cfa8", stone: "#e6e0d2", stoneDk: "#c8c0ac", bedWood: "#8f6a44", planter: "#d6cfc0", awningA: "#ffffff", awningB: "#f4a6c0" },
     night: { grass: "#27392f", dirt: "#665e4e", stone: "#7a766e", stoneDk: "#625e56", bedWood: "#644a30", planter: "#6e6a61", awningA: "#dcd8d4", awningB: "#b07a8c" },
@@ -235,7 +257,8 @@ export const STYLES = [
     say: "Mary's Garden! Blue and white flowers, and marigolds, which are Mary's gold.",
   },
   {
-    id: "christmas", category: "gardenStyle", name: "Christmas Snow", short: "Christmas", icon: "🎄",
+    id: "christmas", category: "gardenStyle", season: christmasSeason, // open to everyone from St. Nicholas Day to Epiphany
+    name: "Christmas Snow", short: "Christmas", icon: "🎄",
     outfit: { robe: "#96242f", apron: "#ffffff", trim: "#2f8a4c", hat: "#c8262f" },
     day: { grass: "#a9bccd", dirt: "#8f8a80", stone: "#8f96a2", stoneDk: "#727986", bedWood: "#6e4a2a", planter: "#98a0aa", awningA: "#ffffff", awningB: "#c8262f", leaves: ["#2a6e3c", "#34804a", "#f4f8fb"], lantern: "#ffe9a8" },
     night: { grass: "#6f83a3", dirt: "#5c6272", stone: "#5a6072", stoneDk: "#444a5a", bedWood: "#4c3622", planter: "#525a6a", awningA: "#d4dae6", awningB: "#9e2228", leaves: ["#1f4a2c", "#285a36", "#b9c6da"] },

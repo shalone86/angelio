@@ -35,10 +35,14 @@ export function goalMet(goal, { stats = {}, starsById } = {}) {
   return false;
 }
 
+/** An item with `season(date) -> boolean` is open to everyone while its season lasts (it is not marked earned: it closes again after). */
+export const inSeason = (item, now = new Date()) => typeof item?.season === "function" && Boolean(item.season(now));
+
 export function isItemOpen(item, { state, starsById } = {}) {
   if (!item) return false;
   if (item.starter) return true;
   if (state?.earned?.[item.id]) return true;
+  if (inSeason(item)) return true;
   return goalMet(item.goal, { stats: state?.stats ?? {}, starsById });
 }
 
@@ -206,6 +210,7 @@ function ensureStyle() {
 .unlock-tile.locked { opacity: .72; }
 .unlock-tile.locked .unlock-swatch { position: relative; filter: grayscale(.45); }
 .unlock-tile.locked .unlock-swatch::after { content: "🔒"; position: absolute; right: -5px; bottom: -5px; font-size: .95rem; filter: none; }
+.unlock-tile.surprise .unlock-swatch { filter: none; }
 .unlock-tile.locked.peek-locked { opacity: 1; border-color: var(--accent); }
 .unlock-tile .unlock-bar { width: 46px; flex: none; height: 5px; }
 .unlock-sheet .unlock-perk { margin: 10px 2px 0; min-height: 2.7em; }
@@ -490,11 +495,12 @@ export function nextUnlock(items, { state, starsById } = {}) {
   return locked.map((item, k) => ({ item, k, pct: itemProgress(item, { state, starsById }).pct })).sort((a, b) => b.pct - a.pct || a.k - b.k)[0].item;
 }
 
-const lockedLine = (item, prog) => `<b>🔒 ${escHtml(item.name)}:</b> 🏆 ${escHtml(item.goal?.title ?? "Goal")} — ${escHtml(item.goal?.text ?? "Keep playing to unlock!")}
+// `surprise`: a locked item keeps its name and picture secret (a question mark) until it is earned; how to earn it still shows.
+const lockedLine = (item, prog, surprise = false) => `<b>${surprise ? "❓ A surprise" : `🔒 ${escHtml(item.name)}`}:</b> 🏆 ${escHtml(item.goal?.title ?? "Goal")} — ${escHtml(item.goal?.text ?? "Keep playing to unlock!")}
         <span class="unlock-bar-wrap"><span class="unlock-bar"><i style="width:${prog.pct}%"></i></span><span class="unlock-bar-txt">${escHtml(prog.label)}</span></span>`;
 
 /** The one-row dock: what's on now, how many are open, and what opens next. Tapping it opens the grid (openUnlockSheet). */
-function compactDockInner({ items, category, label, S, starsById }) {
+function compactDockInner({ items, category, label, S, starsById, surprise }) {
   const state = getUnlockState(S);
   const cur = equippedItem(S, items, category, { starsById });
   const openCount = items.filter((i) => isItemOpen(i, { state, starsById })).length;
@@ -506,14 +512,14 @@ function compactDockInner({ items, category, label, S, starsById }) {
         <span class="unlock-count">${openCount} / ${items.length}</span>
         <span class="unlock-open-go" aria-hidden="true">›</span>
       </button>
-      ${next ? `<p class="unlock-perk" data-unlock-perk>Next: ${lockedLine(next, itemProgress(next, { state, starsById }))}</p>` : ""}`;
+      ${next ? `<p class="unlock-perk" data-unlock-perk>Next: ${lockedLine(next, itemProgress(next, { state, starsById }), surprise)}</p>` : ""}`;
 }
 
 /**
  * The grid of every item, as a sheet over the page: tap an open one to wear it (and see it, with `preview`), a locked one
  * to hear how to earn it. Returns { close }.
  */
-export function openUnlockSheet({ items, category, label = "Style", S, starsById, preview, onPick, onClose } = {}) {
+export function openUnlockSheet({ items, category, label = "Style", S, starsById, preview, onPick, onClose, surprise = false } = {}) {
   if (typeof document === "undefined") return { close() {} };
   ensureStyle();
   const state = getUnlockState(S);
@@ -533,9 +539,9 @@ export function openUnlockSheet({ items, category, label = "Style", S, starsById
             ? `<button type="button" class="unlock-tile${picked ? " picked" : ""}" data-unlock-pick="${escHtml(item.id)}" aria-pressed="${picked}">
                 <span class="unlock-swatch" style="background:${escHtml(item.swatch || "#eee")}" aria-hidden="true">${item.icon || ""}</span>
                 <span>${escHtml(item.short ?? item.name)}</span></button>`
-            : `<button type="button" class="unlock-tile locked" data-unlock-locked="${escHtml(item.id)}" title="${escHtml(item.goal?.text ?? "")}">
-                <span class="unlock-swatch" style="background:${escHtml(item.swatch || "#ddd")}" aria-hidden="true">${item.icon || ""}</span>
-                <span>${escHtml(item.short ?? item.name)}</span>
+            : `<button type="button" class="unlock-tile locked${surprise ? " surprise" : ""}" data-unlock-locked="${escHtml(item.id)}" title="${escHtml(item.goal?.text ?? "")}">
+                <span class="unlock-swatch" style="background:${surprise ? "#d9d4c8" : escHtml(item.swatch || "#ddd")}" aria-hidden="true">${surprise ? "❓" : item.icon || ""}</span>
+                <span>${surprise ? "Surprise" : escHtml(item.short ?? item.name)}</span>
                 <span class="unlock-bar"><i style="width:${prog.pct}%"></i></span></button>`;
         }).join("")}
       </div>
@@ -547,15 +553,15 @@ export function openUnlockSheet({ items, category, label = "Style", S, starsById
   const onKey = (e) => { if (e.key === "Escape") close(); };
   addEventListener("keydown", onKey);
   back.addEventListener("click", (e) => { if (e.target === back || e.target.closest("[data-unlock-close]")) close(); });
-  wirePicks(back, { items, category, S, starsById, onPick, preview });
+  wirePicks(back, { items, category, S, starsById, onPick, preview, surprise });
   return { close };
 }
 
-export function renderUnlockDock({ items, category, label = "Style", S, starsById, compact = false }) {
+export function renderUnlockDock({ items, category, label = "Style", S, starsById, compact = false, surprise = false }) {
   ensureStyle();
   if (compact) {
     return `
-    <section class="unlock-dock compact" data-unlock-dock="${escHtml(category)}" data-unlock-compact aria-label="${escHtml(label)}">${compactDockInner({ items, category, label, S, starsById })}
+    <section class="unlock-dock compact" data-unlock-dock="${escHtml(category)}" data-unlock-compact aria-label="${escHtml(label)}">${compactDockInner({ items, category, label, S, starsById, surprise })}
     </section>`;
   }
   const state = getUnlockState(S);
@@ -590,13 +596,13 @@ export function renderUnlockDock({ items, category, label = "Style", S, starsByI
 }
 
 /** The dock on the home screen. A compact dock (one row) opens the grid; `label` is the grid's title. */
-export function wireUnlockDock(root, { items, category, S, starsById, onPick, preview, label = "Style" } = {}) {
+export function wireUnlockDock(root, { items, category, S, starsById, onPick, preview, label = "Style", surprise = false } = {}) {
   const dock = root?.querySelector?.(`[data-unlock-dock="${category}"]`);
   if (!dock) return;
   if (dock.hasAttribute("data-unlock-compact")) {
     const wire = () => dock.querySelector("[data-unlock-open]")?.addEventListener("click", () => {
       sfx.click();
-      openUnlockSheet({ items, category, label, S, starsById, preview, onPick, onClose: () => { dock.innerHTML = compactDockInner({ items, category, label, S, starsById }); wire(); } });
+      openUnlockSheet({ items, category, label, S, starsById, preview, onPick, surprise, onClose: () => { dock.innerHTML = compactDockInner({ items, category, label, S, starsById, surprise }); wire(); } });
     });
     wire();
     return;
@@ -605,7 +611,7 @@ export function wireUnlockDock(root, { items, category, S, starsById, onPick, pr
 }
 
 /** Taps on the open and locked items inside `dock` (the row of pills or the grid of tiles). */
-function wirePicks(dock, { items, category, S, starsById, onPick, preview } = {}) {
+function wirePicks(dock, { items, category, S, starsById, onPick, preview, surprise = false } = {}) {
   const perk = dock.querySelector("[data-unlock-perk]");
   dock.querySelectorAll("[data-unlock-pick]").forEach((btn) => btn.addEventListener("click", () => {
     const item = items.find((i) => i.id === btn.dataset.unlockPick);
@@ -629,10 +635,10 @@ function wirePicks(dock, { items, category, S, starsById, onPick, preview } = {}
     const state = getUnlockState(S);
     const prog = itemProgress(item, { state, starsById });
     dock.querySelectorAll(".peek-locked").forEach((x) => x.classList.toggle("peek-locked", x === btn));
-    if (perk) perk.innerHTML = lockedLine(item, prog);
+    if (perk) perk.innerHTML = lockedLine(item, prog, surprise);
     sfx.click();
-    speak(`${item.name}. ${item.goal?.text ?? ""}`);
-    if (preview) showStylePreview(item, { render: preview, locked: true });
+    speak(`${surprise ? "A surprise!" : `${item.name}.`} ${item.goal?.text ?? ""}`);
+    if (preview && !surprise) showStylePreview(item, { render: preview, locked: true });
   }));
 }
 
@@ -660,12 +666,12 @@ export function renderFinishUnlockPick({ items, category, label = "Table Design"
     </div>`;
 }
 
-export function wireFinishUnlockPick(root, { items, category, S, onPick, preview, starsById, label = "Style" } = {}) {
+export function wireFinishUnlockPick(root, { items, category, S, onPick, preview, starsById, label = "Style", surprise = false } = {}) {
   const wrap = root?.querySelector?.(`[data-finish-pick-group="${category}"]`);
   if (!wrap) return;
   wrap.querySelector("[data-finish-more]")?.addEventListener("click", () => {
     sfx.click();
-    openUnlockSheet({ items, category, label, S, starsById, preview, onPick: (item) => { sync(item.id); onPick?.(item); } });
+    openUnlockSheet({ items, category, label, S, starsById, preview, surprise, onPick: (item) => { sync(item.id); onPick?.(item); } });
   });
   const sync = (pickedId) => {
     wrap.querySelectorAll("[data-finish-unlock]").forEach((x) => {
