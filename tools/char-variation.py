@@ -571,10 +571,16 @@ def lying(maker):
     ymax = max(y for _, y, _, _ in f)
     # front (low y) becomes the top; feet toward the front. Hair hanging behind the head (the woman's back tip) is
     # squished flat against the pillow: anything behind the back of the head (y 5) moves up to it.
+    # His note (Dec 18): the hair at the back of the head stuck out under a sleeper, so it goes (the pillow side, never
+    # seen), and every part then rests on the ground: the body is thinner than the head, so it doesn't float.
+    hair = (HAIR,) + GRAY
     v = {}
     for x, y, z, c in sorted(f, key=lambda t: t[1]):
+        if c in hair and y >= 5: continue
         v.setdefault((x, z, ymax - min(y, 5)), c)
-    down = [(*k, c) for k, c in v.items()]
+    low = {}
+    for (x, l, h) in v: low[(x, l)] = min(h, low.get((x, l), h))
+    down = [(x, l, h - low[(x, l)], c) for (x, l, h), c in v.items()]
     return head_b, kids, pal, [down for _ in frames]
 
 
