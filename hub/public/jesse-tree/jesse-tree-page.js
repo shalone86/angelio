@@ -1,12 +1,16 @@
-// The Jesse Tree page (angelio.org/jesse-tree/): the tree with today's box (the same tree and save as the home page,
-// js/jesse-view.js), and every day's story to pick and watch (js/jesse-stories.js). The tree is there in Advent and
-// Christmas; the stories all year. ?jesse=2026-12-20 previews another day (nothing is saved while previewing).
+// The Jesse Tree page (angelio.org/jesse-tree/), laid out like a course in Watch & Sing: the tree with today's box on
+// top (the same tree and save as the home page, js/jesse-view.js), then the 28 stories as a course list. Tapping one
+// opens it on its own screen (#/day/<id>: back button, the story playing, Next story with a countdown), the way Watch &
+// Sing plays a lesson, instead of a player jumping around the page. Watched stories get a ✓ (localStorage "jesse:seen",
+// which Watch & Sing's Jesse Tree card reads too). The tree is there in Advent and Christmas; the stories all year.
+// ?jesse=2026-12-20 previews another day (nothing is saved while previewing).
 import { jesseDay, cleanSave, statusLine, SAVE_KEY, ORNAMENTS } from "/js/jesse-tree.js";
 import { jesseVoice } from "/js/jesse-voice.js";
 
 const $ = (id) => document.getElementById(id);
 const preview = new URLSearchParams(location.search).get("jesse");
 const info = jesseDay(preview || new Date());
+const SEEN_KEY = "jesse:seen";
 
 const ui = {
   stage: $("jesse-stage"), status: $("jesse-status"), card: $("jesse-card"), cardName: $("jesse-name"), cardRef: $("jesse-ref"),
@@ -14,9 +18,10 @@ const ui = {
   hint: $("jesse-hint"), caption: $("jesse-caption"), soundHint: $("jesse-nosound"), openBtn: $("jesse-open"), hangBtn: $("jesse-hang"),
   tray: $("jesse-tray"),
 };
+const hints = () => [ui.soundHint, $("jt-nosound")];
 const voice = jesseVoice({
-  onSilent: () => { if (ui.soundHint) ui.soundHint.hidden = false; },
-  onSound: () => { if (ui.soundHint) ui.soundHint.hidden = true; },
+  onSilent: () => { for (const h of hints()) if (h) h.hidden = false; },
+  onSound: () => { for (const h of hints()) if (h) h.hidden = true; },
 });
 ui.speak = (text) => voice.say(text);
 ui.hush = () => voice.stop();
@@ -25,7 +30,7 @@ let three = null;
 const loadThree = () => (three ??= import("/vendor/three-r128.min.js")); // sets globalThis.THREE
 let tree = null;
 
-// The tree: in season, today's box under it; out of season, a note (the stories below still play).
+// ───────── the tree: in season, today's box under it; out of season, a note (the stories still play) ─────────
 async function startTree() {
   if (!info.show) {
     $("jesse-h").textContent = "🎁 The boxes";
@@ -48,33 +53,82 @@ async function startTree() {
   }
 }
 
-// The stories: ▶ on any day opens the player above the list and plays it.
-const playerBox = $("jt-player"), caption = $("jt-caption");
-let player = null, making = null;
+// ───────── watched stories ─────────
+const seen = () => { try { const v = JSON.parse(localStorage.getItem(SEEN_KEY) ?? "[]"); return Array.isArray(v) ? v : []; } catch { return []; } };
+function markSeen(id) {
+  const s = seen();
+  if (!s.includes(id)) { s.push(id); try { localStorage.setItem(SEEN_KEY, JSON.stringify(s)); } catch { /* full or private */ } }
+}
+function paintList() {
+  const s = new Set(seen()), next = ORNAMENTS.find((o) => !s.has(o.id)) ?? ORNAMENTS[0], k = ORNAMENTS.indexOf(next);
+  for (const a of document.querySelectorAll(".jt-day")) {
+    const id = a.dataset.play, num = a.querySelector(".num");
+    num.textContent = s.has(id) ? "✓" : num.dataset.n;
+    a.classList.toggle("next", id === next.id && s.size > 0);
+  }
+  const start = $("jt-start");
+  start.href = `#/day/${next.id}`;
+  start.textContent = s.size ? `▶ Keep going: day ${k + 1}` : "▶ Start with day 1";
+  $("jt-count").textContent = s.size ? `28 stories · ${s.size} watched` : "One for each day of Advent, read aloud. Tap one to watch it.";
+}
+
+// ───────── pictures of the stories, drawn as they scroll into view ─────────
+let thumbs = null;
+function startThumbs() {
+  const imgs = [...document.querySelectorAll("[data-thumb]")];
+  if (!("IntersectionObserver" in window) || !imgs.length) return;
+  const queue = [];
+  let busy = false;
+  const pump = async () => {
+    if (busy) return;
+    busy = true;
+    try {
+      while (queue.length) {
+        const img = queue.shift();
+        await loadThree();
+        thumbs ??= await import("/js/jesse-stories.js").then((m) => m.sceneThumbs());
+        const url = thumbs(img.dataset.thumb);
+        if (url) { img.src = url; img.hidden = false; }
+        await new Promise((r) => setTimeout(r, 30)); // let the page breathe between pictures
+      }
+    } catch { /* no WebGL: the rows keep their numbers */ }
+    busy = false;
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); queue.push(e.target); }
+    pump();
+  }, { rootMargin: "200px" });
+  for (const img of imgs) io.observe(img);
+}
+
+// ───────── one story on its own screen ─────────
+const home = $("jt-home"), lesson = $("jt-lesson"), box = $("jt-player"), caption = $("jt-caption"), upnext = $("jt-upnext"), big = $("jt-bigplay");
+let player = null, making = null, listY = 0, cur = null, timer = 0, lastTap = -1e9;
+addEventListener("pointerdown", () => { lastTap = performance.now(); }, true);
+addEventListener("keydown", () => { lastTap = performance.now(); }, true);
+
 async function getPlayer() {
   await loadThree();
   const { storyPlayer } = await import("/js/jesse-stories.js");
-  return storyPlayer(playerBox, voice, {
-    onEnd: (id) => {
-      const k = ORNAMENTS.findIndex((o) => o.id === id), next = ORNAMENTS[k + 1];
-      caption.textContent = next ? `The end. Next: day ${k + 2}, ${next.name} ▶` : "The end. Merry Christmas!";
-      caption.dataset.next = next?.id ?? "";
-      mark(null);
-    },
-  });
+  return storyPlayer(box, voice, { onEnd: ended });
 }
-function mark(id) {
-  for (const b of document.querySelectorAll("[data-play]")) b.classList.toggle("on", b.dataset.play === id);
+function ended(id) {
+  markSeen(id);
+  caption.textContent = "";
+  const k = ORNAMENTS.findIndex((o) => o.id === id), next = ORNAMENTS[k + 1];
+  if (!next) { upnext.hidden = false; upnext.innerHTML = "<span>The end. Merry Christmas! ⭐</span>"; return; }
+  // Like Watch & Sing: the next story starts by itself after a short countdown (or tap to stay).
+  let n = 5;
+  const paint = () => {
+    upnext.innerHTML = `<span>Next: <b>${next.name}</b> in ${n}…</span> <button type="button" class="btn-jesse jt-stay">Stay here</button>`;
+    upnext.querySelector(".jt-stay").onclick = () => { clearInterval(timer); upnext.hidden = true; };
+  };
+  upnext.hidden = false; paint();
+  timer = setInterval(() => { n--; if (n <= 0) { clearInterval(timer); location.hash = `#/day/${next.id}`; } else paint(); }, 1000);
 }
 async function play(id) {
-  const k = ORNAMENTS.findIndex((o) => o.id === id);
-  if (k < 0) return;
-  try { tree?.pause(); } catch { /* fine */ }
-  voice.stop();
-  playerBox.hidden = false;
-  caption.textContent = `Day ${k + 1}: ${ORNAMENTS[k].name}`; caption.dataset.next = "";
-  mark(id);
-  playerBox.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  big.hidden = true;
+  caption.textContent = "";
   try {
     player ??= await (making ??= getPlayer());
     player.play(id);
@@ -82,16 +136,54 @@ async function play(id) {
     caption.textContent = "This device can't show the stories. Try another browser!";
   }
 }
-function stop() {
-  player?.stop(); voice.stop(); mark(null);
-  playerBox.hidden = true;
+function showLesson(id) {
+  const k = ORNAMENTS.findIndex((o) => o.id === id), o = ORNAMENTS[k];
+  if (!o) { location.hash = "#/"; return; }
+  clearInterval(timer); upnext.hidden = true;
+  if (lesson.hidden) { listY = scrollY; try { tree?.pause(); } catch { /* fine */ } }
+  home.hidden = true; lesson.hidden = false;
+  cur = id;
+  $("jt-title").textContent = o.name;
+  $("jt-sub").textContent = `Day ${k + 1} of 28 · The Jesse Tree`;
+  $("jt-ref").textContent = `📖 ${o.ref}${o.to ? ` → ${o.to}` : ""}`;
+  $("jt-line").textContent = o.line;
+  $("jt-jesus").textContent = o.jesus;
+  const next = ORNAMENTS[k + 1];
+  $("jt-next").hidden = !next;
+  if (next) $("jt-next").href = `#/day/${next.id}`;
+  document.title = `${o.name}: day ${k + 1} of the Jesse Tree · Angelio`;
+  jump(0);
+  // A phone only lets the story speak right after a tap; a story opened from a link waits for its ▶.
+  player?.stop(); voice.stop();
+  if (performance.now() - lastTap < 4000 || timer) play(id);
+  else { big.hidden = false; caption.textContent = ""; }
+  timer = 0;
 }
+function showList() {
+  clearInterval(timer); timer = 0;
+  player?.stop(); voice.stop(); cur = null;
+  lesson.hidden = true; home.hidden = false;
+  document.title = TITLE;
+  paintList();
+  const y = listY;
+  jump(y); requestAnimationFrame(() => jump(y));
+}
+const TITLE = document.title;
+const jump = (y) => scrollTo({ top: y, behavior: "instant" }); // the page scrolls smoothly; a new screen doesn't
+function route() {
+  const m = /^#\/day\/([\w-]+)$/.exec(location.hash);
+  if (m) showLesson(m[1]);
+  else if (!lesson.hidden) showList();
+}
+addEventListener("hashchange", route);
 document.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-play]");
-  if (b) { play(b.dataset.play); return; }
-  if (e.target.closest("#jt-stop")) stop();
-  else if (e.target.closest("#jt-caption") && caption.dataset.next) play(caption.dataset.next);
-});
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !playerBox.hidden) stop(); });
 
+  if (e.target.closest("#jt-again") && cur) { clearInterval(timer); timer = 0; upnext.hidden = true; play(cur); }
+  if (e.target.closest("#jt-bigplay") && cur) play(cur);
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lesson.hidden) $("jt-back").click(); });
+
+paintList();
 startTree();
+startThumbs();
+route();
