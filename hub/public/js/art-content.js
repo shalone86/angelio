@@ -69,7 +69,7 @@ const CAST_VARIATIONS = {
   "22-gabriel": "gabriel-idle", "22-mary": "mary-idle", "23-mary": "mary-idle", "24-mary": "mary-idle", "24-elizabeth": "elizabeth-idle",
   "25-zechariah": "zechariah-idle", "25-elizabeth": "elizabeth-holding-baby-idle", "26-joseph": "joseph-asleep", "26-angel": "angel-halo-idle",
   "02-adam": "adam-idle", "02-eve": "eve-idle", "03-noah": "noah-idle", "04-abraham": "abraham-idle", "05-abraham": "abraham-idle",
-  "05-isaac": "isaac-idle", "06-jacob": "jacob-asleep", "07-joseph": "joseph-coat-idle",
+  "05-isaac": "isaac-idle", "06-jacob": "jacob-asleep", "06-angel-up": "angel-idle", "06-angel-down": "angel-idle", "07-joseph": "joseph-coat-idle",
   "27-magi": "magi-bearded-idle", "28-mary": "mary-idle", "28-joseph": "joseph-idle", "28-jesus": "baby-lying-idle", "28-shepherds": "shepherd-idle",
 };
 

@@ -80,10 +80,20 @@ export function finishOf(cells, angel = false) {
   }
   return g;
 }
-/** One of his people, standing on the ground (origin at the bottom center). */
-export function castModel(cells, angel = false) {
+/** One of his people, standing on the ground (origin at the bottom center). look "up": only the head tips back (his
+ *  idea, Dec 18): the top 4 layers (his heads are 4 high) turn back around the neck, so the face looks at the sky. */
+export function castModel(cells, angel = false, { look = null } = {}) {
   const THREE = T(), g = new THREE.Group(), s = personScale(cells), bot = Math.min(...cells.map((c) => c[1])) - 0.5;
-  const m = finishOf(dressed(cells), angel); m.scale.setScalar(s); m.position.y = -bot * s; g.add(m);
+  const top = Math.max(...cells.map((c) => c[1])), neck = top - 3.5 * (s === 0.75 ? 2 : 1);
+  const dressedCells = dressed(cells), inner = new THREE.Group();
+  if (look === "up") {
+    const head = dressedCells.filter((c) => c[1] > neck), body = dressedCells.filter((c) => c[1] <= neck);
+    const zs = head.map((c) => c[2]), mid = (Math.min(...zs) + Math.max(...zs)) / 2;
+    const pivot = new THREE.Group(); pivot.position.set(0, neck, mid);
+    const h = finishOf(head.map(([x, y, z, c]) => [x, y - neck, z - mid, c]), angel); pivot.add(h); pivot.rotation.x = -0.5;
+    inner.add(finishOf(body, angel), pivot);
+  } else inner.add(finishOf(dressedCells, angel));
+  inner.scale.setScalar(s); inner.position.y = -bot * s; g.add(inner);
   return g;
 }
 
@@ -129,7 +139,7 @@ function halo(color, r, opacity) {
 }
 
 /** One effect of a scene: { obj, update(seconds) }. */
-export function effect({ kind, at = [0, 10, 0], color = "#fff3a0", count }) {
+export function effect({ kind, at = [0, 10, 0], color = "#fff3a0", count, grow = false }) {
   const THREE = T(), [ax, ay, az] = at;
   if (kind === "stars") {
     const n = count ?? 180, pos = new Float32Array(n * 3);
@@ -139,7 +149,8 @@ export function effect({ kind, at = [0, 10, 0], color = "#fff3a0", count }) {
     }
     const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
     const mat = new THREE.PointsMaterial({ color: "#ffffff", size: 2.4, sizeAttenuation: false, transparent: true });
-    return { obj: new THREE.Points(geo, mat), update: (s) => { mat.opacity = 0.75 + Math.sin(s * 2.3) * 0.25; } };
+    // grow: more and more stars come out as the scene plays ("more than the stars", Genesis 15:5)
+    return { obj: new THREE.Points(geo, mat), update: (s, k = 1) => { mat.opacity = 0.75 + Math.sin(s * 2.3) * 0.25; if (grow) geo.setDrawRange(0, Math.ceil(n * (0.08 + 0.92 * k))); } };
   }
   if (kind === "light" || kind === "glow") {
     const g = new THREE.Group(), big = kind === "light";
@@ -176,6 +187,18 @@ export function effect({ kind, at = [0, 10, 0], color = "#fff3a0", count }) {
     const up = i % 2 === 0, k = (rnd(i, 20) + s * 0.2) % 1, h = up ? k : 1 - k;
     return [ax + (up ? -1.6 : 1.6), ay + h * 34, az, 0.9 + 0.3 * Math.sin(s * 4 + i)];
   });
+  if (kind === "fish") return swarm(count ?? 14, ["#f2a33a", "#3f8fe0", "#e8e4ec"], (i, s) => { // leaping out of the sea and back
+    const k = (rnd(i, 21) + s * 0.35) % 1, a = rnd(i, 22) * 6.28, r = 6 + rnd(i, 23) * 16;
+    return [ax + Math.cos(a) * r + k * 4, ay + Math.sin(k * Math.PI) * 5, az + Math.sin(a) * r * 0.6, 0.9 * Math.sin(k * Math.PI)];
+  });
+  if (kind === "birds") return swarm(count ?? 12, ["#ffffff", "#3a3a4a", "#f2d63a"], (i, s) => { // circling, wings beating
+    const a = rnd(i, 24) * 6.28 + s * (0.5 + rnd(i, 25) * 0.4), r = 10 + rnd(i, 26) * 18;
+    return [ax + Math.cos(a) * r, ay + rnd(i, 27) * 10 + Math.sin(s * 2 + i) * 1.5, az + Math.sin(a) * r * 0.5, 0.7 + 0.4 * Math.abs(Math.sin(s * 9 + i))];
+  });
+  if (kind === "clouds") return swarm(count ?? 34, ["#ffffff", "#eef2ff", "#dfe6fa"], (i, s) => { // a soft bank of cloud, drifting
+    const a = rnd(i, 28) * 6.28, r = rnd(i, 29) * 14;
+    return [ax + Math.cos(a) * r + Math.sin(s * 0.3 + i) * 0.8, ay + (rnd(i, 30) - 0.5) * 4, az + Math.sin(a) * r * 0.5, 3.2 + rnd(i, 31) * 2.6];
+  });
   return { obj: new THREE.Group(), update() {} };
 }
 
@@ -201,6 +224,8 @@ export function storyCamera(kind, k, aspect = 1.5) {
   const e = ease(Math.min(1, Math.max(0, k))), f = aspect < 0.9 ? 1.35 : aspect < 1.2 ? 1.15 : 1;
   if (kind === "orbit") { const a = mix(-0.7, 0.7, e), r = 58 * f; return [[Math.sin(a) * r, 20, Math.cos(a) * r], [0, 8, 0]]; }
   if (kind === "rise") return [[0, mix(6, 18, e), mix(58, 50, e) * f], [0, mix(8, 30, e), mix(0, -30, e)]];
+  if (kind === "tilt") return [[0, mix(12, 6, e), mix(64, 52, e) * f], [0, mix(8, 16, e), mix(0, -10, e)]];
+  if (kind === "ladder") return [[0, mix(8, 10, e), mix(70, 64, e) * f], [0, mix(10, 24, e), -6]];
   if (kind === "pan") { const x = mix(-24, 24, e); return [[x, 18, 56 * f], [x * 0.4, 8, 0]]; }
   return [[0, mix(22, 14, e), mix(74, 44, e) * f], [0, 8, 0]]; // push
 }
@@ -220,6 +245,7 @@ export function storyScene(id, his = {}) {
 
   const ground = new THREE.Group(); ground.add(meshOf(sceneOf(buildGround(S.ground)))); ground.position.y = -1; scene.add(ground);
   const taken = []; // the floor each prop stands on, so people can step clear of it
+  const later = []; // props that appear partway through the story: [group, from, scale]
   for (const p of sceneProps(id)) {
     const cells = cellsOf(p.name);
     if (!cells) continue;
@@ -227,6 +253,7 @@ export function storyScene(id, his = {}) {
     const m = finishOf(cells); m.position.y = -lo; g.add(m);
     g.scale.setScalar(p.scale); g.position.set(p.x, 0, p.z); g.rotation.y = p.turn;
     scene.add(g);
+    if (p.from) { later.push([g, p.from, p.scale]); g.visible = false; }
     const box = footprint(cells, p.scale, p.x, p.z, p.turn);
     if (box[1] - box[0] < 24 && box[3] - box[2] < 24) taken.push(box); // not a stable or a backdrop people stand inside
   }
@@ -235,17 +262,19 @@ export function storyScene(id, his = {}) {
     const cells = his[castSlug(id, c.role)];
     if (!cells?.length) continue;
     const [x, z] = c.lies ? c.at : clearSpot(cells, personScale(cells), c.at[0], c.at[1], c.turn ?? 0, taken);
-    const g = castModel(cells, isAngel(c.role)); g.position.set(x, 0, z); g.rotation.y = c.turn ?? 0;
+    const g = castModel(cells, isAngel(c.role), { look: c.look }); g.position.set(x, c.y ?? 0, z); g.rotation.y = c.turn ?? 0;
     scene.add(g);
   }
-  const fx = S.fx.map(effect);
+  const fx = S.fx.map((f) => ({ ...effect(f), from: f.from ?? 0, until: f.until ?? 2 }));
   for (const f of fx) scene.add(f.obj);
+  const grow = (k, from) => Math.min(1, Math.max(0, (k - from) / 0.08)); // 0 → 1 over a short moment
 
   const camera = new THREE.PerspectiveCamera(40, 1, 1, 600);
   const update = (k, seconds) => {
     const [p, t] = storyCamera(S.cam, k, camera.aspect);
     camera.position.set(...p); camera.lookAt(...t); camera.updateMatrixWorld();
-    for (const f of fx) f.update(seconds);
+    for (const f of fx) { f.obj.visible = k >= f.from && k < f.until; if (f.obj.visible) f.update(seconds, k); }
+    for (const [g, from, sc] of later) { const e = grow(k, from); g.visible = e > 0; g.scale.setScalar(sc * Math.max(0.001, ease(e))); }
   };
   update(0, 0);
   const dispose = () => scene.traverse((o) => {

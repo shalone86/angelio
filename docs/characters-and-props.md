@@ -5,7 +5,7 @@ what exists. Made by `node tools/asset-list.mjs` (don't edit by hand); the Studi
 (angelio.org/studio/assets/). Each line: `slug`: name (how it's made; where it's used). "Not made yet" means a game or
 lesson wants it and uses a stand-in until it's made.
 
-## Characters (501)
+## Characters (503)
 
 - `abbot-idle`: The visiting abbot, standing (not made yet; Monastery Porter)
 - `abbot-walk`: The visiting abbot, walking (not made yet; Monastery Porter)
@@ -189,6 +189,8 @@ lesson wants it and uses a stand-in until it's made.
 - `jesse-cast-04-abraham`: Jesse Tree 4, Abraham: Abraham, looking up at the stars (voxel variation; Jesse Tree (home page, Advent))
 - `jesse-cast-05-abraham`: Jesse Tree 5, Isaac: Abraham (voxel variation; Jesse Tree (home page, Advent))
 - `jesse-cast-05-isaac`: Jesse Tree 5, Isaac: Isaac (voxel variation; Jesse Tree (home page, Advent))
+- `jesse-cast-06-angel-down`: Jesse Tree 6, Jacob: An angel coming down (voxel variation; Jesse Tree (home page, Advent))
+- `jesse-cast-06-angel-up`: Jesse Tree 6, Jacob: An angel going up the ladder (voxel variation; Jesse Tree (home page, Advent))
 - `jesse-cast-06-jacob`: Jesse Tree 6, Jacob: Jacob, asleep on a stone (voxel variation; Jesse Tree (home page, Advent))
 - `jesse-cast-07-joseph`: Jesse Tree 7, Joseph: Joseph (voxel variation; Jesse Tree (home page, Advent))
 - `jesse-cast-08-moses`: Jesse Tree 8, Moses: Moses, his sandals off (not made yet; Jesse Tree (home page, Advent))
