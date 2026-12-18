@@ -197,10 +197,22 @@ export function effect({ kind, at = [0, 10, 0], color = "#fff3a0", count, grow =
     const a = rnd(i, 24) * 6.28 + s * (0.5 + rnd(i, 25) * 0.4), r = 10 + rnd(i, 26) * 18;
     return [ax + Math.cos(a) * r, ay + rnd(i, 27) * 10 + Math.sin(s * 2 + i) * 1.5, az + Math.sin(a) * r * 0.5, 0.7 + 0.4 * Math.abs(Math.sin(s * 9 + i))];
   });
-  if (kind === "clouds") return swarm(count ?? 34, ["#ffffff", "#eef2ff", "#dfe6fa"], (i, s) => { // a soft bank of cloud, drifting
-    const a = rnd(i, 28) * 6.28, r = rnd(i, 29) * 14;
-    return [ax + Math.cos(a) * r + Math.sin(s * 0.3 + i) * 0.8, ay + (rnd(i, 30) - 0.5) * 4, az + Math.sin(a) * r * 0.5, 3.2 + rnd(i, 31) * 2.6];
-  });
+  if (kind === "clouds") { // round, fluffy clouds (his note, Dec 18): clumps of soft puffs that drift and breathe
+    const g = new THREE.Group(), puff = new THREE.IcosahedronGeometry(1, 3), puffs = [];
+    const mat = new THREE.MeshLambertMaterial({ color: "#ffffff", emissive: new THREE.Color("#7a7a90"), transparent: true, opacity: 0.96 });
+    const clumps = count ?? 5;
+    for (let c = 0; c < clumps; c++) {
+      const cx = (c - (clumps - 1) / 2) * 7 + (rnd(c, 40) - 0.5) * 3, cz = (rnd(c, 41) - 0.5) * 8, cy = (rnd(c, 42) - 0.5) * 3;
+      for (let i = 0; i < 7; i++) {
+        const m = new THREE.Mesh(puff, mat), r = 2.2 + rnd(c * 7 + i, 43) * 2.4;
+        m.position.set(cx + (i - 3) * 1.6, cy + (i % 3 === 1 ? 1.6 : 0) + (r - 3) * 0.4, cz + (rnd(c * 7 + i, 44) - 0.5) * 3);
+        m.scale.set(r, r * 0.8, r); g.add(m); puffs.push([m, r, c * 7 + i]);
+      }
+    }
+    g.position.set(ax, ay, az);
+    return { obj: g, update: (s) => { g.position.x = ax + Math.sin(s * 0.25) * 1.2;
+      for (const [m, r, i] of puffs) { const b = 1 + Math.sin(s * 0.8 + i) * 0.05; m.scale.set(r * b, r * 0.8 * b, r * b); } } };
+  }
   return { obj: new THREE.Group(), update() {} };
 }
 
@@ -232,6 +244,43 @@ export function storyCamera(kind, k, aspect = 1.5) {
   return [[0, mix(22, 14, e), mix(74, 44, e) * f], [0, 8, 0]]; // push
 }
 
+// Water and light (his notes, Dec 18): a brook sits down in the ground and ripples; a rainbow is see-through light.
+const WATER = new Set(["brook"]), GLOW = new Set(["rainbow"]);
+/** A brook set into the ground: the ground under it drops one step and turns to riverbed (groundCells is changed), and
+ *  the water is a thin see-through shining layer whose ripples run downstream. */
+function water(cells, p, groundCells) {
+  const THREE = T(), wet = new Set(), r = p.scale * 0.75, c0 = Math.cos(p.turn), s0 = Math.sin(p.turn);
+  for (const [x, , z] of cells) {
+    const wx = p.x + p.scale * (x * c0 + z * s0), wz = p.z + p.scale * (-x * s0 + z * c0);
+    for (let gx = Math.floor(wx - r); gx <= Math.ceil(wx + r); gx++) for (let gz = Math.floor(wz - r); gz <= Math.ceil(wz + r); gz++)
+      if (Math.abs(gx + 0.5 - wx) <= r && Math.abs(gz + 0.5 - wz) <= r) wet.add(`${gx},${gz}`);
+  }
+  for (const c of groundCells) if (wet.has(`${Math.floor(c[0])},${Math.floor(c[2])}`)) { c[1] -= 1; c[3] = (Math.floor(c[0]) + Math.floor(c[2])) % 3 ? "#4a6a5a" : "#6a7a62"; }
+  const onGround = ([x, , z]) => Math.hypot(p.x + p.scale * (x * c0 + z * s0), p.z + p.scale * (-x * s0 + z * c0)) < 23.2;
+  const flat = cells.filter(onGround).map(([x, , z]) => [x, 0, z, "#4f9ae0"]); // none hanging off the ground's edge
+  const mesh = meshOf(flat, true, new THREE.MeshPhongMaterial({ transparent: true, opacity: 0.78, specular: new THREE.Color("#ffffff"), shininess: 90, depthWrite: false }));
+  mesh.scale.y = 0.5;
+  const deep = new THREE.Color("#2f7ad0"), light = new THREE.Color("#8fd0ff"), glint = new THREE.Color("#ffffff"), col = new THREE.Color();
+  const update = (s) => {
+    flat.forEach(([x, , z], i) => {
+      const w = 0.5 + 0.5 * Math.sin(x * 0.55 + z * 0.3 - s * 2.4), shine = Math.sin(x * 1.7 - z * 1.3 + s * 3.1 + i) > 0.96;
+      im.setColorAt(i, shine ? glint : col.copy(deep).lerp(light, w * 0.7));
+    });
+    im.instanceColor.needsUpdate = true;
+  };
+  const im = mesh; update(0);
+  return { obj: mesh, update };
+}
+/** Light you can see through (a rainbow): each band keeps its own color, unshaded so it glows, half see-through,
+ *  with a faint wider glow around it. */
+function glowOf(cells) {
+  const THREE = T(), g = new THREE.Group();
+  g.add(meshOf(cells, false, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.5, depthWrite: false })));
+  const soft = meshOf(cells, false, new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.12, depthWrite: false, blending: THREE.AdditiveBlending }));
+  soft.scale.setScalar(1.04); g.add(soft);
+  return g;
+}
+
 /**
  * The day's verse scene: { scene, camera, update(k, seconds), dispose() }. his: his uploads {slug: cells}.
  * k is how far along the camera move is (0…1); seconds keeps the effects moving.
@@ -245,25 +294,28 @@ export function storyScene(id, his = {}) {
   scene.add(new THREE.HemisphereLight(night ? 0xb8c8ff : 0xfff6e0, 0x6a5a40, night ? 0.55 : 0.85));
   const sun = new THREE.DirectionalLight(night ? 0x9fb0ff : 0xffffff, inside ? 0.3 : night ? 0.35 : 0.6); sun.position.set(30, 60, 40); scene.add(sun);
 
-  const ground = new THREE.Group(); ground.add(meshOf(sceneOf(buildGround(S.ground)))); ground.position.y = -1; scene.add(ground);
+  const groundCells = sceneOf(buildGround(S.ground)), moving = []; // moving: water that ripples
+  const ground = new THREE.Group(); ground.position.y = -1; scene.add(ground);
   const taken = []; // the floor each prop stands on, so people can step clear of it
   const later = []; // props that appear partway through the story: [group, from, scale]
   for (const p of sceneProps(id)) {
     const cells = cellsOf(p.name);
     if (!cells) continue;
     const g = new THREE.Group(), lo = Math.min(...cells.map((c) => c[1])) - 0.5;
-    const m = finishOf(cells); m.position.y = -lo; g.add(m);
-    g.scale.setScalar(p.scale); g.position.set(p.x, 0, p.z); g.rotation.y = p.turn;
+    if (WATER.has(p.name)) { const w = water(cells, p, groundCells); g.add(w.obj); moving.push(w.update); }
+    else { const m = GLOW.has(p.name) ? glowOf(cells) : finishOf(cells); m.position.y = -lo; g.add(m); }
+    g.scale.setScalar(p.scale); g.position.set(p.x, WATER.has(p.name) ? -0.7 : 0, p.z); g.rotation.y = p.turn;
     scene.add(g);
     if (p.from) { later.push([g, p.from, p.scale]); g.visible = false; }
     const box = footprint(cells, p.scale, p.x, p.z, p.turn);
     if (box[1] - box[0] < 24 && box[3] - box[2] < 24) taken.push(box); // not a stable or a backdrop people stand inside
   }
+  ground.add(meshOf(groundCells)); // after the water has cut its bed
   // his people, where he made them
   for (const c of S.cast) {
     const cells = his[castSlug(id, c.role)];
     if (!cells?.length) continue;
-    const [x, z] = c.lies ? c.at : clearSpot(cells, personScale(cells), c.at[0], c.at[1], c.turn ?? 0, taken);
+    const [x, z] = c.lies || c.y ? c.at : clearSpot(cells, personScale(cells), c.at[0], c.at[1], c.turn ?? 0, taken);
     const g = castModel(cells, isAngel(c.role), { look: c.look }); g.position.set(x, c.y ?? 0, z); g.rotation.y = c.turn ?? 0;
     scene.add(g);
   }
@@ -275,6 +327,7 @@ export function storyScene(id, his = {}) {
   const update = (k, seconds) => {
     const [p, t] = storyCamera(S.cam, k, camera.aspect);
     camera.position.set(...p); camera.lookAt(...t); camera.updateMatrixWorld();
+    for (const m of moving) m(seconds);
     for (const f of fx) { f.obj.visible = k >= f.from && k < f.until; if (f.obj.visible) f.update(seconds, k); }
     for (const [g, from, sc] of later) { const e = grow(k, from); g.visible = e > 0; g.scale.setScalar(sc * Math.max(0.001, ease(e))); }
   };

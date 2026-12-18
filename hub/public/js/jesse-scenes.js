@@ -6,7 +6,7 @@
 //
 //   SCENES[id] = { sky: [top, bottom], ground, props: [[model, x, z, scale?, turn?, from?]], fx: [{ kind, at, color?, from?, until? }],
 //                  cam: "push" | "orbit" | "rise" | "pan" | "tilt" (up at the sky, ground still in view) | "ladder", cast: [{ role, label, at: [x, z], turn?, lies?, look?, y? }] }
-//                  (lies: lying on a prop such as a mat, so it stays put; everyone else steps clear of props)
+//                  (lies: lying on a prop such as a mat, and y: up off the ground, both stay put; everyone else steps clear of props)
 //   model: an ornament id (its prop, without the loop) or a setting piece below (SETTING).
 //   Scene units are voxels; the ground is 48 across, centered on 0, and props stand on it (y = 0).
 import { ORNAMENTS } from "./jesse-tree.js";
@@ -40,7 +40,7 @@ export const SCENES = {
   jacob: { sky: ["#0b1030", "#2a3a6a"], ground: "rock", props: [["ladder-tall", 0, -8, 0.9], ["stone", 10, 2, 1.4], ["rocks", -14, 8]],
     fx: [{ kind: "stars" }, { kind: "clouds", at: [0, 42, -8] }, { kind: "light", at: [0, 44, -8], color: "#fff6c0" }, { kind: "climb", at: [0, 4, -6], color: "#fff6c0" }], cam: "ladder",
     cast: [{ role: "jacob", label: "Jacob, asleep on a stone", at: [10, 10], lies: true },
-      { role: "angel-up", label: "An angel going up the ladder", at: [-2, -5], y: 10 }, { role: "angel-down", label: "An angel coming down", at: [2, -5], y: 24 }] },
+      { role: "angel-up", label: "An angel going up the ladder", at: [-2, -5], y: 10, turn: 0.6, look: "up" }, { role: "angel-down", label: "An angel coming down", at: [2, -5], y: 24, turn: -0.6, look: "down" }] },
   "joseph-egypt": { sky: DESERT, ground: "sand", props: [["egypt-gate", 0, -14, 1], ["pyramid", -18, -20, 1.2], ["pyramid", 18, -22, 0.9], ["sacks", -12, 6], ["sacks", 13, 4, 0.8, 1], ["palm", 20, 6]],
     fx: [{ kind: "sparkle", at: [0, 10, 4], color: "#ffffff" }], cam: "pan",
     cast: [{ role: "joseph", label: "Joseph", at: [0, 6] }] },
