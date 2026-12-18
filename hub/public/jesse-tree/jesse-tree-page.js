@@ -1,11 +1,13 @@
-// The Jesse Tree page (angelio.org/jesse-tree/), laid out like a course in Watch & Sing: the tree with today's box on
-// top (the same tree and save as the home page, js/jesse-view.js), then the 28 stories as a course list. Tapping one
-// opens it on its own screen (#/day/<id>: back button, the story playing, Next story with a countdown), the way Watch &
-// Sing plays a lesson, instead of a player jumping around the page. Watched stories get a ✓ (localStorage "jesse:seen",
+// The Jesse Tree page (angelio.org/jesse-tree/), laid out like a course in Watch & Sing: one big "Play today's video"
+// button, the tree with today's box (the same tree and save as the home page, js/jesse-view.js), then the 28 stories
+// as a course list. Tapping one opens it on its own screen (#/day/<id>: back button, the story playing, ⏸ to pause),
+// the way Watch & Sing plays a lesson. One story a day (his rule, Dec 18, 2026): nothing plays the next one by itself
+// and there is no Next button. Watched stories get a ✓ (localStorage "jesse:seen",
 // which Watch & Sing's Jesse Tree card reads too). The tree is there in Advent and Christmas; the stories all year.
 // ?jesse=2026-12-20 previews another day (nothing is saved while previewing).
 import { jesseDay, cleanSave, statusLine, SAVE_KEY, ORNAMENTS } from "/js/jesse-tree.js";
 import { jesseVoice } from "/js/jesse-voice.js";
+import { TRY, KIND_ICON } from "/js/jesse-try.js";
 
 const $ = (id) => document.getElementById(id);
 const preview = new URLSearchParams(location.search).get("jesse");
@@ -60,15 +62,18 @@ function markSeen(id) {
   if (!s.includes(id)) { s.push(id); try { localStorage.setItem(SEEN_KEY, JSON.stringify(s)); } catch { /* full or private */ } }
 }
 function paintList() {
-  const s = new Set(seen()), next = ORNAMENTS.find((o) => !s.has(o.id)) ?? ORNAMENTS[0], k = ORNAMENTS.indexOf(next);
+  // Today's video: in Advent, the day's own story; the rest of the year, the first one not watched yet.
+  const s = new Set(seen()), advent = info.season === "advent";
+  const today = advent ? ORNAMENTS[Math.min(info.day, ORNAMENTS.length) - 1] : ORNAMENTS.find((o) => !s.has(o.id)) ?? ORNAMENTS[0];
+  const k = ORNAMENTS.indexOf(today);
   for (const a of document.querySelectorAll(".jt-day")) {
     const id = a.dataset.play, num = a.querySelector(".num");
     num.textContent = s.has(id) ? "✓" : num.dataset.n;
-    a.classList.toggle("next", id === next.id && s.size > 0);
+    a.classList.toggle("next", id === today.id);
   }
-  const start = $("jt-start");
-  start.href = `#/day/${next.id}`;
-  start.textContent = s.size ? `▶ Keep going: day ${k + 1}` : "▶ Start with day 1";
+  $("jt-today").href = `#/day/${today.id}`;
+  $("jt-today-b").textContent = advent ? "Play today's video" : `Play day ${k + 1}'s video`;
+  $("jt-today-s").textContent = `Day ${k + 1}: ${today.name}${s.has(today.id) ? " ✓" : ""}`;
   $("jt-count").textContent = s.size ? `28 stories · ${s.size} watched` : "One for each day of Advent, read aloud. Tap one to watch it.";
 }
 
@@ -102,8 +107,8 @@ function startThumbs() {
 }
 
 // ───────── one story on its own screen ─────────
-const home = $("jt-home"), lesson = $("jt-lesson"), box = $("jt-player"), caption = $("jt-caption"), upnext = $("jt-upnext"), big = $("jt-bigplay");
-let player = null, making = null, listY = 0, cur = null, timer = 0, lastTap = -1e9;
+const home = $("jt-home"), lesson = $("jt-lesson"), box = $("jt-player"), caption = $("jt-caption"), doneMsg = $("jt-done"), big = $("jt-bigplay"), pauseBtn = $("jt-pause"), tryBox = $("jt-try");
+let player = null, making = null, listY = 0, cur = null, lastTap = -1e9;
 addEventListener("pointerdown", () => { lastTap = performance.now(); }, true);
 addEventListener("keydown", () => { lastTap = performance.now(); }, true);
 
@@ -115,23 +120,29 @@ async function getPlayer() {
 function ended(id) {
   markSeen(id);
   caption.textContent = "";
-  const k = ORNAMENTS.findIndex((o) => o.id === id), next = ORNAMENTS[k + 1];
-  if (!next) { upnext.hidden = false; upnext.innerHTML = "<span>The end. Merry Christmas! ⭐</span>"; return; }
-  // Like Watch & Sing: the next story starts by itself after a short countdown (or tap to stay).
-  let n = 5;
-  const paint = () => {
-    upnext.innerHTML = `<span>Next: <b>${next.name}</b> in ${n}…</span> <button type="button" class="btn-jesse jt-stay">Stay here</button>`;
-    upnext.querySelector(".jt-stay").onclick = () => { clearInterval(timer); upnext.hidden = true; };
-  };
-  upnext.hidden = false; paint();
-  timer = setInterval(() => { n--; if (n <= 0) { clearInterval(timer); location.hash = `#/day/${next.id}`; } else paint(); }, 1000);
+  pauseBtn.hidden = true;
+  // One story a day: no next story here.
+  const last = id === ORNAMENTS.at(-1).id;
+  doneMsg.textContent = last ? "The end. Merry Christmas! ⭐" : "That's today's story! Come back tomorrow for the next one. ⭐";
+  doneMsg.hidden = false;
+  // then one thing to do together (his book's "Try it together"); 🔊 reads it
+  const t = TRY[id];
+  if (t) { $("jt-try-h").textContent = `${KIND_ICON[t[0]] ?? "⭐"} Try it together: ${t[0]}`; $("jt-try-p").textContent = t[1]; tryBox.hidden = false; }
+}
+// ⏸ (or a tap on the picture) holds the story; the big ▶ carries on from there.
+function setPaused(on) {
+  if (!player?.playing || player.paused === on) return;
+  if (on) player.pause(); else player.resume();
+  box.classList.toggle("paused", on);
+  big.hidden = !on; pauseBtn.hidden = on;
 }
 async function play(id) {
-  big.hidden = true;
+  big.hidden = true; doneMsg.hidden = true; tryBox.hidden = true; box.classList.remove("paused");
   caption.textContent = "";
   try {
     player ??= await (making ??= getPlayer());
-    player.play(id);
+    if (cur !== id) return; // they went back while it loaded
+    pauseBtn.hidden = !player.play(id);
   } catch {
     caption.textContent = "This device can't show the stories. Try another browser!";
   }
@@ -139,7 +150,7 @@ async function play(id) {
 function showLesson(id) {
   const k = ORNAMENTS.findIndex((o) => o.id === id), o = ORNAMENTS[k];
   if (!o) { location.hash = "#/"; return; }
-  clearInterval(timer); upnext.hidden = true;
+  doneMsg.hidden = true; tryBox.hidden = true; pauseBtn.hidden = true; box.classList.remove("paused");
   if (lesson.hidden) { listY = scrollY; try { tree?.pause(); } catch { /* fine */ } }
   home.hidden = true; lesson.hidden = false;
   cur = id;
@@ -148,19 +159,14 @@ function showLesson(id) {
   $("jt-ref").textContent = `📖 ${o.ref}${o.to ? ` → ${o.to}` : ""}`;
   $("jt-line").textContent = o.line;
   $("jt-jesus").textContent = o.jesus;
-  const next = ORNAMENTS[k + 1];
-  $("jt-next").hidden = !next;
-  if (next) $("jt-next").href = `#/day/${next.id}`;
   document.title = `${o.name}: day ${k + 1} of the Jesse Tree · Angelio`;
   jump(0);
   // A phone only lets the story speak right after a tap; a story opened from a link waits for its ▶.
   player?.stop(); voice.stop();
-  if (performance.now() - lastTap < 4000 || timer) play(id);
+  if (performance.now() - lastTap < 4000) play(id);
   else { big.hidden = false; caption.textContent = ""; }
-  timer = 0;
 }
 function showList() {
-  clearInterval(timer); timer = 0;
   player?.stop(); voice.stop(); cur = null;
   lesson.hidden = true; home.hidden = false;
   document.title = TITLE;
@@ -177,11 +183,16 @@ function route() {
 }
 addEventListener("hashchange", route);
 document.addEventListener("click", (e) => {
-
-  if (e.target.closest("#jt-again") && cur) { clearInterval(timer); timer = 0; upnext.hidden = true; play(cur); }
-  if (e.target.closest("#jt-bigplay") && cur) play(cur);
+  if (e.target.closest("#jt-again") && cur) play(cur);
+  else if (e.target.closest("#jt-bigplay") && cur) { if (player?.paused) setPaused(false); else play(cur); }
+  else if (e.target.closest("#jt-try-say") && cur && TRY[cur]) voice.say(TRY[cur][1]);
+  else if (e.target.closest("#jt-pause")) setPaused(true);
+  else if (e.target.closest("#jt-player canvas")) setPaused(!player?.paused);
 });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !lesson.hidden) $("jt-back").click(); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && !lesson.hidden) $("jt-back").click();
+  if (e.key === " " && !lesson.hidden && player?.playing && !e.target.closest("button, a")) { e.preventDefault(); setPaused(!player.paused); }
+});
 
 paintList();
 startTree();

@@ -91,6 +91,23 @@ test("the device voice starts inside the tap, and a device that can't speak says
   await done;
   assert.deepEqual(spoken, ["Noah.", "God told Noah to build an ark."]);
   assert.equal(silent, 0); assert.ok(sound >= 2);
+  // pause() holds the reading; resume() says the sentence it cut again and goes on (the story's ⏸)
+  spoken.length = 0;
+  let live = null;
+  globalThis.speechSynthesis.speak = (u) => { spoken.push(u.text); live = u; globalThis.speechSynthesis.speaking = true; u.onstart?.(); };
+  globalThis.speechSynthesis.cancel = () => { globalThis.speechSynthesis.speaking = false; live?.onend?.(); };
+  const finish = () => { globalThis.speechSynthesis.speaking = false; live.onend(); };
+  const tick = () => new Promise((r) => setTimeout(r, 5));
+  const pv = jesseVoice({ online: false });
+  let over = false;
+  pv.say("Noah. God told Noah to build an ark.").then(() => { over = true; });
+  pv.pause(); await tick();
+  assert.deepEqual(spoken, ["Noah."]); assert.ok(pv.paused && !over, "it waits while paused");
+  pv.resume(); await tick();
+  assert.deepEqual(spoken, ["Noah.", "Noah."]);
+  finish(); await tick(); finish(); await tick();
+  assert.ok(over); assert.deepEqual(spoken, ["Noah.", "Noah.", "God told Noah to build an ark."]);
+  globalThis.speechSynthesis.cancel = () => {};
   // a voice that never starts (no voice installed, or the page isn't allowed to speak)
   spoken.length = 0;
   globalThis.speechSynthesis.speak = (u) => spoken.push(u.text);
