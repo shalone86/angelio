@@ -1,7 +1,7 @@
 # Keep clear: one walking module for everything (Dec 18, 2026)
 
-**Status:** done and tested on branch `claude/jolly-darwin-hrfflj`; not on main yet (he hasn't seen it).
-**Next step:** his OK, then merge. After that: move Garden Givers, Procession and Convent Kitchen onto it (see below).
+**Status:** merged to main Dec 18, 2026 (his go-ahead). He will check a few lessons himself.
+**Next step:** nothing owed. Garden Givers, Procession and Convent Kitchen keep their own movement (his call, Dec 18).
 
 His note: "characters spinning around each other or clipping into things, can we have site wide code that fixes this once
 and for all? Because all my new games and videos use the same characters and code."
@@ -24,7 +24,7 @@ and for all? Because all my new games and videos use the same characters and cod
 
 ## What it doesn't do (yet)
 
-- Garden Givers, Procession, Convent Kitchen move people their own way: not switched.
+- Garden Givers, Procession, Convent Kitchen keep their own movement (his call: fine as they are).
 - Videos: only a set's furniture (`solids`) is gone round. People and props are still only *checked*
   (`node three/dev/collide.cjs`), not avoided.
 - A walker who is truly boxed in by people still slips through them after a moment (never stuck beats never touching).
