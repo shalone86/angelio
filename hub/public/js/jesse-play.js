@@ -29,7 +29,7 @@ const MARKER_LOOK = {
 /** Someone's colors with the markers swapped for the scene's look. */
 export const dressed = (cells) => cells.map(([x, y, z, c]) => [x, y, z, MARKER_LOOK[String(c).toLowerCase()] ?? c]);
 /** Every person is drawn at the same size per voxel (a grown-up, 8 tall, is 12 high), so a child is shorter and someone
- * lying down is low. A double-size file (16 per side, every voxel 2 × 2 × 2: his eyes come in blocks) is drawn at half. */
+ * lying down is low. A double-size file (16 per side, every voxel 2 × 2 × 2: his eye marks come in blocks) is drawn at half. */
 export const personScale = (cells) => (cells.filter(([, , , c]) => ["#0066ff", "#0b346e"].includes(String(c).toLowerCase())).length > 8 ? 0.75 : 1.5);
 /** The floor a model covers, [minX, maxX, minZ, maxZ], at a scale, place and turn. */
 export function footprint(cells, s, x, z, turn = 0) {
@@ -88,16 +88,16 @@ export function castModel(cells, angel = false, { look = null } = {}) {
   const dressedCells = dressed(cells), inner = new THREE.Group();
   const TURN = { up: [-0.5, 0], down: [0.4, 0], left: [0, 0.6], right: [0, -0.6] }[look];
   if (TURN) {
-    // The head is found from the eyes (his crown is 2 above them, 4 at double size), not the top voxel: a staff or a tall
+    // The head is found from his eye marks (his crown is 2 above them, 4 at double size), not the top voxel: a staff or a tall
     // hat would fool that (his note: Jesse's head split in half). Only the head's own columns turn, not a staff beside it.
-    const big = s === 0.75, eyes = cells.filter(([, , , c]) => ["#0066ff", "#0b346e"].includes(String(c).toLowerCase()));
-    const top = eyes.length ? Math.max(...eyes.map((c) => c[1])) + (big ? 4 : 2) : Math.max(...cells.map((c) => c[1]));
+    const big = s === 0.75, eyeCells = cells.filter(([, , , c]) => ["#0066ff", "#0b346e"].includes(String(c).toLowerCase()));
+    const top = eyeCells.length ? Math.max(...eyeCells.map((c) => c[1])) + (big ? 4 : 2) : Math.max(...cells.map((c) => c[1]));
     const neck = top - 3.5 * (big ? 2 : 1), key = (c) => `${c[0]},${c[1]},${c[2]}`;
-    // the head: everything above the neck joined to the eyes (hair, a hat), never a staff that stands apart
+    // the head: everything above the neck joined to his eye marks (hair, a hat), never a staff that stands apart
     // (a beard hangs one row below the chin: it goes with the head too, his note)
     const beard = new Set(cells.filter((c) => c[1] > neck - 1 && c[1] <= neck && ["#255359", "#aaaaaa", "#777777"].includes(String(c[3]).toLowerCase())).map(key));
     const above = new Map(dressedCells.filter((c) => c[1] > neck || beard.has(key(c))).map((c) => [key(c), c])), inHead = new Set();
-    const todo = eyes.length ? eyes.map(key).filter((k) => above.has(k)) : [...above.keys()];
+    const todo = eyeCells.length ? eyeCells.map(key).filter((k) => above.has(k)) : [...above.keys()];
     while (todo.length) {
       const k = todo.pop();
       if (inHead.has(k)) continue;
