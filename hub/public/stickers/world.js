@@ -41,7 +41,7 @@ const VOX_NAMES = {
   "garden-hourglass": "Hourglass",
   // Mass Porter's visitors (tools/vox-stickers.mjs), more things to add.
   "porter-pizza": "Pizza Delivery", "porter-repair": "Handyman", "porter-clown": "Clown", "porter-peddler": "Peddler", "porter-tourist": "Tourist", "porter-juggler": "Juggler", "porter-jogger": "Jogger", "porter-vacuum": "Vacuum Salesman",
-  "porter-ball": "Boy with a Ball", "porter-bell": "Bell-Ringer Boy", "porter-photo": "Photographer", "porter-hurt": "Hurt Traveler", "porter-cold": "Cold Child", "porter-choir": "Choir Girl", "porter-room": "Weary Traveler", "porter-slip": "Man with a Slip",
+  "porter-ball": "Boy with a Ball", "porter-bell": "Bell-Ringer Boy", "porter-photo": "Photographer", "porter-hurt": "Hurt Traveler", "porter-cold": "Cold Child", "porter-choir": "Choir Girl", "porter-room": "Weary Traveler", "porter-slip": "Man with a Slip", "porter-family": "Mother and Baby", "porter-bread": "Bread Lady", "porter-delivery": "Candle Man", "porter-novice": "Brother Novice", "porter-cat": "Sister with the Cat",
 };
 const art = (e) => {
   const s = String(e ?? "");

@@ -669,6 +669,36 @@ export const PIECES = [
     look: { hair: "#8f8f8f", skin: "#cf9a6c", eyes: "#2f6db5" },
     blurb: "Holds up his permission slip: all in order!", sound: "chime",
   },
+  {
+    id: "porter-family", name: "Mother and Baby", category: "people", rarity: "special",
+    vox: ["visitor-family-idle", "visitor-family-walk"],
+    look: { hair: "#4a2c1a", skin: "#efc6a0", eyes: "#3b2414" },
+    blurb: "Came to pray with the brothers, the baby fast asleep.", sound: "pop",
+  },
+  {
+    id: "porter-bread", name: "Bread Lady", category: "people", rarity: "special",
+    vox: ["visitor-bread-idle", "visitor-bread-walk"],
+    look: { hair: "#bdbdbd", skin: "#e2b085", eyes: "#3b2414" },
+    blurb: "A tray of warm loaves for the monastery.", sound: "pop",
+  },
+  {
+    id: "porter-delivery", name: "Candle Man", category: "people", rarity: "special",
+    vox: ["visitor-delivery-idle", "visitor-delivery-walk"],
+    look: { hair: "#2e1d12", skin: "#cf9a6c", eyes: "#3b2414" },
+    blurb: "A crate of candles for the chapel.", sound: "chime",
+  },
+  {
+    id: "porter-novice", name: "Brother Novice", category: "people", rarity: "rare",
+    vox: ["porter-novice-idle", "porter-novice-walk"],
+    look: { hair: "#6a4a2a", skin: "#efc6a0", eyes: "#2f6db5" },
+    blurb: "New at the monastery: sweeps the gate with his broom.", sound: "pop",
+  },
+  {
+    id: "porter-cat", name: "Sister with the Cat", category: "people", rarity: "rare",
+    vox: ["porter-cat-idle", "porter-cat-walk"],
+    look: { hair: "#2e1d12", skin: "#e2b085", eyes: "#3b2414" },
+    blurb: "The convent's orange cat rides along on her veil.", sound: "pop",
+  },
 ];
 
 // ── Seasonal pieces: free while their season of the Church's year is on (seasons.js), never in a Prize Box. When the

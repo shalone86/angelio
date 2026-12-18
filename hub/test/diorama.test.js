@@ -18,7 +18,7 @@ const memStore = (init = {}) => {
   return { m, getItem: (k) => m[k] ?? null, setItem: (k, v) => { m[k] = String(v); } };
 };
 
-test("diorama catalog has 148 pieces (including 16 Mass Porter visitors, 30 animal variants, 26 kitchen foods, 8 Bell Tower pieces, 25 Garden Givers props, 8 things to carry and 5 decorations), 15 worlds (chapel, meadow, theater free), valid categories, and clean merge", () => {
+test("diorama catalog has 153 pieces (including 21 Mass Porter people, 30 animal variants, 26 kitchen foods, 8 Bell Tower pieces, 25 Garden Givers props, 8 things to carry and 5 decorations), 15 worlds (chapel, meadow, theater free), valid categories, and clean merge", () => {
   assert.equal(GRID, 8);
   assert.equal(STAGE_BOX_COST, 120);
   assert.equal(BASES.length, 15);
@@ -29,11 +29,11 @@ test("diorama catalog has 148 pieces (including 16 Mass Porter visitors, 30 anim
     assert.ok(b.name && b.short && b.emoji && b.backdropSlug && b.style && b.palette?.sky && b.palette?.tileA);
   }
 
-  assert.equal(PIECES.length, 148);
+  assert.equal(PIECES.length, 153);
   assert.equal(PIECES.filter((p) => p.food).length, 26);
   assert.equal(PIECES.filter((p) => p.item).length, 13);
   assert.equal(STARTER_IDS.length, 6);
-  assert.equal(new Set(PIECES.map((p) => p.id)).size, 148);
+  assert.equal(new Set(PIECES.map((p) => p.id)).size, 153);
   const catIds = new Set(CATEGORIES.map((c) => c.id).filter((id) => id !== "all"));
   for (const p of PIECES) {
     assert.ok(catIds.has(p.category), `${p.id} category ${p.category}`);
@@ -79,7 +79,7 @@ test("Prize Box unlocks every figurine, world (12) and drawn pose with zero dupl
   assert.equal(wCheck.ok, true);
   assert.equal(wCheck.free, true);
   assert.equal(wCheck.reason, "welcome");
-  assert.equal(wCheck.remaining, 154);
+  assert.equal(wCheck.remaining, 159);
 
   const wOpen = openPrizeBox(bells, dio, () => 0.2);
   assert.equal(wOpen.ok, true);
@@ -94,10 +94,10 @@ test("Prize Box unlocks every figurine, world (12) and drawn pose with zero dupl
   assert.equal(canOpenBox(bells, dio).reason, "need-bells");
   assert.equal(canOpenBox(bells, dio).need, 25);
 
-  // Give enough bells for all remaining 153 boxes (pieces + worlds) and 2 drawn poses
+  // Give enough bells for all remaining 158 boxes (pieces + worlds) and 2 drawn poses
   const poseRewards = [{ body: "child", pose: "wave" }, { body: "child", pose: "peek" }];
   let price = 0;
-  for (let n = 0; n < 155; n++) price += mysteryBoxCost(n);
+  for (let n = 0; n < 160; n++) price += mysteryBoxCost(n);
   bells = { bells: price, earned: price, spent: 0 };
   let step = 0;
   let sawBase = false, sawPiece = false, sawPose = false;
@@ -117,7 +117,7 @@ test("Prize Box unlocks every figurine, world (12) and drawn pose with zero dupl
   assert.equal(bells.bells, 0);
   assert.equal(bells.spent, price);
   assert.deepEqual([...dio.poses.child].sort(), ["peek", "wave"]);
-  assert.equal(new Set(dio.unlocked).size, 148);
+  assert.equal(new Set(dio.unlocked).size, 153);
   assert.equal(new Set(dio.unlockedBases).size, 15);
   assert.equal(canOpenBox({ bells: 500, earned: 500, spent: 0 }, dio).reason, "complete");
   assert.equal(openPrizeBox({ bells: 500, earned: 500, spent: 0 }, dio).ok, false);
@@ -251,9 +251,9 @@ test("topWorldTabs prioritizes populated and most-viewed unlocked worlds while k
   assert.equal(tabs.length, 3);
 });
 
-test("demoDiorama unlocks all 148 pieces and 15 worlds with valid seeded builds", () => {
+test("demoDiorama unlocks all 153 pieces and 15 worlds with valid seeded builds", () => {
   const demo = demoDiorama(BASES);
-  assert.equal(demo.unlocked.length, 148);
+  assert.equal(demo.unlocked.length, 153);
   assert.equal(demo.unlockedBases.length, 15);
   assert.equal(demo.welcomeClaimed, true);
   assert.deepEqual(topWorldTabs(demo, BASES, 3).map((b) => b.id), ["chapel", "fuji", "moon"]);
@@ -287,7 +287,7 @@ test("three free scenes for new saves and for older one-scene saves; purchases s
   assert.equal(setBase(fresh, "meadow").ok, true);
   assert.equal(placePiece(fresh, "meadow", "parish-boy", 1, 1).ok, true);
   const rewards = canOpenBox({ bells: 0 }, fresh);
-  assert.equal(rewards.remaining, 154);
+  assert.equal(rewards.remaining, 159);
 
   // The tour flag survives saving and opening a box.
   const seen = { ...fresh, tourSeen: true };
@@ -478,10 +478,10 @@ test("new light props, per-piece glow brightness, and per-world moods persist cl
   });
 });
 
-test("Mass Porter's 16 visitors are people pieces whose models are published variations with a plain hair/skin/eyes look", async () => {
+test("Mass Porter's 21 people are people pieces whose models are published variations with a plain hair/skin/eyes look", async () => {
   const { PUBLISHED_VARIATIONS } = await import("../public/js/published-variations.js");
   const pieces = PIECES.filter((p) => p.id.startsWith("porter-"));
-  assert.equal(pieces.length, 16);
+  assert.equal(pieces.length, 21);
   for (const p of pieces) {
     assert.equal(p.category, "people");
     assert.ok(p.vox.every((s) => PUBLISHED_VARIATIONS[s]), `${p.id} models are served by /api/art`);

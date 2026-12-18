@@ -181,7 +181,7 @@ test("every Mass Porter visitor has a sticker, a Sticker World thing to add and 
   const { PORTER_STICKERS } = await import("../../tools/vox-stickers.mjs");
   const worldSrc = fs.readFileSync(new URL("../public/stickers/world.js", import.meta.url), "utf8");
   const toAdd = new Set(PROPS.flatMap((p) => p.items));
-  assert.equal(PORTER_STICKERS.length, 16);
+  assert.equal(PORTER_STICKERS.length, 21);
   for (const v of PORTER_STICKERS) {
     assert.ok(toAdd.has(`vox:${v.slug}`), `${v.slug} is a thing to add`);
     assert.ok(worldSrc.includes(`"${v.slug}": "`), `world.js names ${v.slug}`);

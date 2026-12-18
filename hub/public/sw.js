@@ -5,7 +5,7 @@
 // (an app's icon, the Watch library…). The Studio, the recording pages and the API go straight to the network.
 // ASSETS is written by `node tools/offline-assets.mjs` (it follows each page's files); bump VERSION when files change.
 
-const VERSION = "v46";
+const VERSION = "v47";
 const SHELL = `hub-shell-${VERSION}`;
 importScripts("/js/sw-offline.js"); // trip downloads and the offline fallback, shared by every app (kit/sw-offline.js)
 
@@ -50,15 +50,17 @@ const ASSETS = [
   "/stickers/vox/garden-snail.svg", "/stickers/vox/garden-snowman.svg", "/stickers/vox/garden-songbird.svg", "/stickers/vox/garden-sunflower.svg",
   "/stickers/vox/garden-sword-stone.svg", "/stickers/vox/garden-wheat-sheaf.svg", "/stickers/vox/garden-windmill.svg", "/stickers/vox/grandfather-idle.svg",
   "/stickers/vox/grandmother-idle.svg", "/stickers/vox/man-walk.svg", "/stickers/vox/porter-ball.svg", "/stickers/vox/porter-bell.svg",
-  "/stickers/vox/porter-choir.svg", "/stickers/vox/porter-clown.svg", "/stickers/vox/porter-cold.svg", "/stickers/vox/porter-hurt.svg",
-  "/stickers/vox/porter-jogger.svg", "/stickers/vox/porter-juggler.svg", "/stickers/vox/porter-peddler.svg", "/stickers/vox/porter-photo.svg",
-  "/stickers/vox/porter-pizza.svg", "/stickers/vox/porter-repair.svg", "/stickers/vox/porter-room.svg", "/stickers/vox/porter-slip.svg",
-  "/stickers/vox/porter-tourist.svg", "/stickers/vox/porter-vacuum.svg", "/stickers/vox/priest-bless.svg", "/stickers/vox/priest-idle.svg",
-  "/stickers/vox/priest-mass-idle.svg", "/stickers/vox/server-candle-idle.svg", "/stickers/vox/server-cross-idle.svg", "/stickers/vox/server-light.svg",
-  "/stickers/vox/woman-kneel.svg", "/stickers/world.css", "/stickers/world.js", "/terms",
-  "/today/", "/today/build/", "/today/build/build-page.js", "/today/build/build.css",
-  "/today/custom.js", "/today/today-page.js", "/today/today.css", "/today/track-view.js",
-  "/trip/", "/trip/trip-page.js", "/trip/trip.css", "/vendor/three-r128.min.js",
+  "/stickers/vox/porter-bread.svg", "/stickers/vox/porter-cat.svg", "/stickers/vox/porter-choir.svg", "/stickers/vox/porter-clown.svg",
+  "/stickers/vox/porter-cold.svg", "/stickers/vox/porter-delivery.svg", "/stickers/vox/porter-family.svg", "/stickers/vox/porter-hurt.svg",
+  "/stickers/vox/porter-jogger.svg", "/stickers/vox/porter-juggler.svg", "/stickers/vox/porter-novice.svg", "/stickers/vox/porter-peddler.svg",
+  "/stickers/vox/porter-photo.svg", "/stickers/vox/porter-pizza.svg", "/stickers/vox/porter-repair.svg", "/stickers/vox/porter-room.svg",
+  "/stickers/vox/porter-slip.svg", "/stickers/vox/porter-tourist.svg", "/stickers/vox/porter-vacuum.svg", "/stickers/vox/priest-bless.svg",
+  "/stickers/vox/priest-idle.svg", "/stickers/vox/priest-mass-idle.svg", "/stickers/vox/server-candle-idle.svg", "/stickers/vox/server-cross-idle.svg",
+  "/stickers/vox/server-light.svg", "/stickers/vox/woman-kneel.svg", "/stickers/world.css", "/stickers/world.js",
+  "/terms", "/today/", "/today/build/", "/today/build/build-page.js",
+  "/today/build/build.css", "/today/custom.js", "/today/today-page.js", "/today/today.css",
+  "/today/track-view.js", "/trip/", "/trip/trip-page.js", "/trip/trip.css",
+  "/vendor/three-r128.min.js",
 ];
 const SAVED = new Set(ASSETS);
 

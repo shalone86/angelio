@@ -387,4 +387,6 @@ export const GROW_PROPS = [
   { need: 466, items: ["vox:porter-tourist", "vox:porter-juggler", "vox:porter-jogger", "vox:porter-vacuum"] },
   { need: 474, items: ["vox:porter-ball", "vox:porter-bell", "vox:porter-photo", "vox:porter-hurt"] },
   { need: 482, items: ["vox:porter-cold", "vox:porter-choir", "vox:porter-room", "vox:porter-slip"] },
+  { need: 490, items: ["vox:porter-family", "vox:porter-bread", "vox:porter-delivery"] },
+  { need: 498, items: ["vox:porter-novice", "vox:porter-cat"] },
 ];
