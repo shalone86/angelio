@@ -129,7 +129,7 @@ frames are matched by the head drop, not by position.
 | `baby-idle` | his boy's head on a 2-high swaddled bundle (to be held) |
 | `baby-lying-idle` | the same baby turned to lie face up (the manger) |
 | `angel-idle` | his woman in white with a gold sash and two wings behind the shoulders (shifted 1 right) |
-| `joseph-asleep` | his Joseph turned 90 degrees, lying on his back (his idea: any character lies down this way, `lying()`; hair hanging behind the head is squished flat against the pillow) |
+| `joseph-asleep` | his Joseph turned 90 degrees, lying on his back (his idea: any character lies down this way, `lying()`; hair hanging behind the head is squished flat against the pillow; his note Dec 18: the hair at the back of the head is left out, and every part rests on the ground) |
 | `mary-holding-baby-idle`, `joseph-holding-baby-idle`, `elizabeth-holding-baby-idle` | double size (16³: every voxel 2 × 2 × 2, his style unchanged) holding the normal-size baby across both arms |
 | `magi-old/bearded/young-idle`, `mary-idle`, `shepherd-idle` | see Hats above |
 
@@ -142,6 +142,19 @@ frames are matched by the head drop, not by position.
 | `zechariah-idle` | his old man, gray beard, white linen robe, blue/purple/red sash, white turban (a cap hat) |
 | `elizabeth-idle` | his old woman: cream veil over her gray hair, plum dress |
 | `john-baptist-idle` | his bearded man in camel hair (his shirt), leather belt, sandals, a reed cross |
+
+## Jesse Tree, week 1 (Dec 18, 2026, he approved all seven)
+
+| File | What |
+|---|---|
+| `adam-idle` / `eve-idle` | his man / woman in garments of skins (Genesis 3:21), barefoot |
+| `noah-idle` | his old man, long gray beard, brown robe |
+| `abraham-idle` | his old man, gray beard, brown robe, cream mantle, desert head cloth (`headcloth()`) |
+| `isaac-idle` | his boy in a linen tunic, the bundle of wood held across his hands |
+| `jacob-asleep` | his bearded man in a blue-gray tunic and brown mantle, lying down (`lying()`) |
+| `joseph-coat-idle` | his man in a long coat of many colors, striped on the slant |
+
+Looking up (his idea): the scenes tip only the head back, in code, so any of his characters can look up.
 
 ## On his Drawings checklist
 

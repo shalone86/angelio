@@ -571,10 +571,16 @@ def lying(maker):
     ymax = max(y for _, y, _, _ in f)
     # front (low y) becomes the top; feet toward the front. Hair hanging behind the head (the woman's back tip) is
     # squished flat against the pillow: anything behind the back of the head (y 5) moves up to it.
+    # His note (Dec 18): the hair at the back of the head stuck out under a sleeper, so it goes (the pillow side, never
+    # seen), and every part then rests on the ground: the body is thinner than the head, so it doesn't float.
+    hair = (HAIR,) + GRAY
     v = {}
     for x, y, z, c in sorted(f, key=lambda t: t[1]):
+        if c in hair and y >= 5: continue
         v.setdefault((x, z, ymax - min(y, 5)), c)
-    down = [(*k, c) for k, c in v.items()]
+    low = {}
+    for (x, l, h) in v: low[(x, l)] = min(h, low.get((x, l), h))
+    down = [(x, l, h - low[(x, l)], c) for (x, l, h), c in v.items()]
     return head_b, kids, pal, [down for _ in frames]
 
 
@@ -1358,6 +1364,84 @@ def saints_match_extra(kind):
     return h, k, p, _add_prop(fs, lambda f: {(0, 2, 1): "#6b4423", (0, 2, 2): "#6b4423", (0, 2, 3): "#6b4423", (0, 1, 2): "#6b4423"})
 
 
+
+# ---- Jesse Tree, weeks 1–2 (Dec 18, 2026): the story people before the prophets, all from his man, woman, boy and old man
+SKINS, SKINS_D, LINEN, LEATHER, CORD_B = "#a0764a", "#7a5532", "#d9c7a0", "#6b4a2b", "#5a3b26"
+
+
+def dressed_as(name, shirt, shoes=None, belt=None):
+    """One of his characters with the clothes recolored (shirt/dress, and shoes; None keeps his markers)."""
+    head_b, kids, pal, frames = read(name)
+    def rc(c):
+        if c in ("#ffcc99", DRESS): return shirt
+        if c == SHOES and shoes: return shoes
+        if c == BELT and belt: return belt
+        return c
+    return head_b, kids, pal, [[(x, y, z, rc(c)) for x, y, z, c in f if c != INSIDE] for f in frames]
+
+
+def adam_idle():
+    """Adam: his man in a garment of skins (Genesis 3:21), barefoot."""
+    return dressed_as("man-idle", SKINS, shoes="#cccc99")
+
+
+def eve_idle():
+    """Eve: his woman in a garment of skins, a darker cord, barefoot."""
+    return dressed_as("woman-idle", "#b98b5a", shoes="#cccc99", belt=SKINS_D)
+
+
+def noah_idle():
+    """Noah: his old man with a long gray beard and a long brown robe."""
+    return robe_with(old_man_idle()[3], ["#6b4a2b", "#6b4a2b", "#8a6a3a", "#8a6a3a"], CORD_B, beard="#aaaaaa")
+
+
+def headcloth(frames, hair=("#aaaaaa",), cloth="#e6d8b5", band="#6b4a2b"):
+    """A desert head cloth over the hair (like his shepherd's): the hair becomes cloth, a cord around the head, falling to
+    the shoulders at the back. A beard (hair on the chin row in front) stays hair."""
+    out = []
+    for f in frames:
+        top, _ = head_at(f)
+        chin = top - 3
+        v = {(x, y, z): ((band if z == top - 1 else cloth) if (c in hair and not (z <= chin and y <= 2)) else c) for x, y, z, c in f}
+        for x in range(1, 6): v.setdefault((x, 5, chin), cloth)
+        out.append([(*k, c) for k, c in v.items()])
+    return out
+
+
+def abraham_idle():
+    """Abraham: his old man, gray beard, a brown robe with a cream mantle, and a head cloth."""
+    h, k, p, f = robe_with(old_man_idle()[3], ["#7a4a2a", "#7a4a2a", "#e0cfa6", "#e0cfa6"], CORD_B, beard="#aaaaaa")
+    return h, k, p, headcloth(f)
+
+
+def isaac_idle():
+    """Isaac: his boy in a linen tunic, carrying the bundle of wood up the mountain (Genesis 22:6), held across both
+    hands in front of him, tied with a cord."""
+    head_b, kids, pal, frames = dressed_as("child-idle", LINEN)
+    out = []
+    for f in frames:
+        hands = [(x, y, z) for x, y, z, c in f if c == "#cccc99" and z <= 2 and x in (min(v[0] for v in f), max(v[0] for v in f))]
+        hz = min(z for _, _, z in hands)
+        front = min(y for _, y, _ in hands) - 1
+        wood = [(x, front, hz, "#c8a070" if x in (0, 6) else ("#8a5a2e", "#6b4020")[x % 2]) for x in range(0, 7)]  # pale cut ends
+        wood += [(x, front - 1, hz, ("#6b4020", "#8a5a2e")[x % 2]) for x in range(1, 6)] + [(3, front - 2, hz, CORD_B)]
+        out.append([v for v in f] + wood)
+    return head_b, kids, pal, out
+
+
+def jacob_idle():
+    """Jacob: his bearded man in a long robe, a blue-gray tunic under a brown mantle."""
+    return clergy(["#4f6178", "#4f6178", "#8a6a3a", "#8a6a3a"], CORD_B, beard=True)
+
+
+COAT = ["#c0262d", "#e0b84a", "#3f8f3f", "#2f5fae"]
+
+
+def joseph_coat_idle():
+    """Joseph, son of Jacob, in his coat of many colors (Genesis 37:3): his man in a long coat striped row by row."""
+    h, k, p, f = clergy(COAT, "#6b2a7a")
+    return h, k, p, [[(x, y, z, COAT[(x + z) % 4] if c in COAT else c) for x, y, z, c in fr] for fr in f]
+
 MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old-man-poses": old_man_poses,
           "grandmother-poses": grandmother_poses, "priest-poses": priest_poses,
           "server-poses": lambda: server_poses(False), "east-server-poses": lambda: server_poses(True),
@@ -1433,6 +1517,9 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "pope-idle": lambda: with_hat(lambda: clergy([POPE, POPE, POPE_CAPE, POPE_CAPE], POPE_CAPE, chest=CROSS), "zucchetto-white"),
           "pope-mass-idle": lambda: with_hat(lambda: recolor_top("priest-mass-idle", pallium), "mitre-west"),
           "east-bishop-idle": lambda: with_hat(lambda: clergy([CASSOCK] * 4, CASSOCK, chest={(3, 3, 1): GOLD}, beard=True), "klobuk"),
+          "adam-idle": adam_idle, "eve-idle": eve_idle, "noah-idle": noah_idle, "abraham-idle": abraham_idle,
+          "isaac-idle": isaac_idle,
+          "jacob-asleep": lambda: lying(jacob_idle), "joseph-coat-idle": joseph_coat_idle,
           "east-bishop-liturgy-idle": lambda: with_hat(lambda: recolor_top("east-priest-phelonion-idle", omophorion), "mitre-east")}
 
 if __name__ == "__main__":

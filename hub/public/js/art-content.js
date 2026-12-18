@@ -68,6 +68,8 @@ const CAST_VARIATIONS = {
   "17-isaiah": "isaiah-idle", "17-seraph": "angel-halo-idle", "21-zechariah": "zechariah-idle", "21-angel": "gabriel-idle",
   "22-gabriel": "gabriel-idle", "22-mary": "mary-idle", "23-mary": "mary-idle", "24-mary": "mary-idle", "24-elizabeth": "elizabeth-idle",
   "25-zechariah": "zechariah-idle", "25-elizabeth": "elizabeth-holding-baby-idle", "26-joseph": "joseph-asleep", "26-angel": "angel-halo-idle",
+  "02-adam": "adam-idle", "02-eve": "eve-idle", "03-noah": "noah-idle", "04-abraham": "abraham-idle", "05-abraham": "abraham-idle",
+  "05-isaac": "isaac-idle", "06-jacob": "jacob-asleep", "07-joseph": "joseph-coat-idle",
   "27-magi": "magi-bearded-idle", "28-mary": "mary-idle", "28-joseph": "joseph-idle", "28-jesus": "baby-lying-idle", "28-shepherds": "shepherd-idle",
 };
 
@@ -633,6 +635,13 @@ export const CHECKLISTS = [
       { slug: "pope-triregnum-idle", label: "Pope: triregnum (past)", size: [16, 24], download: "variation:pope-triregnum-idle" },
       { slug: "east-bishop-idle", label: "Eastern bishop: everyday", size: [16, 24], download: "variation:east-bishop-idle" },
       { slug: "east-bishop-liturgy-idle", label: "Eastern bishop: Liturgy", size: [16, 24], download: "variation:east-bishop-liturgy-idle" },
+      { slug: "adam-idle", label: "Adam", size: [16, 24], download: "variation:adam-idle" },
+      { slug: "eve-idle", label: "Eve", size: [16, 24], download: "variation:eve-idle" },
+      { slug: "noah-idle", label: "Noah", size: [16, 24], download: "variation:noah-idle" },
+      { slug: "abraham-idle", label: "Abraham", size: [16, 24], download: "variation:abraham-idle" },
+      { slug: "isaac-idle", label: "Isaac, carrying the wood", size: [16, 24], download: "variation:isaac-idle" },
+      { slug: "jacob-asleep", label: "Jacob asleep (lying down)", size: [16, 24], download: "variation:jacob-asleep" },
+      { slug: "joseph-coat-idle", label: "Joseph in his coat of many colors", size: [16, 24], download: "variation:joseph-coat-idle" },
       { slug: "gabriel-idle", label: "Gabriel", size: [16, 24], download: "variation:gabriel-idle" },
       { slug: "isaiah-idle", label: "Isaiah", size: [16, 24], download: "variation:isaiah-idle" },
       { slug: "zechariah-idle", label: "Zechariah", size: [16, 24], download: "variation:zechariah-idle" },
