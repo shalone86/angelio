@@ -769,20 +769,29 @@ def _arm_up(v, x, y, z0, z1, sleeve, n=2):
     for z in range(z0, z1 + 1): v[(x, y, z)] = sleeve if z - z0 < n else SKIN
 
 
-def porter_pizza(pose="idle"):
-    """Pizza delivery: red uniform and cap, an open pizza box carried on both hands over the head (the pizza shows from above)."""
+def porter_pizza(pose="idle", high=False):
+    """Pizza delivery: red uniform and cap, holding a wide pizza box out in front (his note, Dec 18: "I liked the pizza
+    box in the front"). It sits at chest height, clear of his chin, so it still shows from the game's high camera: for
+    that the whole man stands 1 voxel back. `high`: the try-out with an open box carried over his head."""
     red, tan = "#c8262f", "#e5c998"
     def add(v, T, i):
         _no_hand(v, True); _no_hand(v, False)
-        for x in (0, 6): _arm_up(v, x, 3, T - 4, T + 1, red, 3)
-        for x in range(0, 7):
-            for y in range(1, 6):
-                edge = x in (0, 6) or y in (1, 5)
-                v[(x, y, T + 2)] = tan if edge else "#f2c94c"
-            for z in (T + 3, T + 4): v[(x, 6, z)] = tan  # the lid, open at the back
-        v[(3, 6, T + 4)] = red
-        for x, y in ((2, 2), (4, 3), (2, 4), (5, 4), (4, 2)): v[(x, y, T + 2)] = "#b5261e"
-    return visitor("man", pose, {SHIRT: lambda x, y, z: "#f4f1e8" if (2 <= x <= 4 and y == 3 and z <= 2) else red, SHOES: "#1b1410"}, "cap-red", add)
+        if high:
+            for x in (0, 6): _arm_up(v, x, 3, T - 4, T + 1, red, 3)
+            for x in range(0, 7):
+                for y in range(1, 6): v[(x, y, T + 2)] = tan if x in (0, 6) or y in (1, 5) else "#f2c94c"
+                for z in (T + 3, T + 4): v[(x, 6, z)] = tan  # the lid, open at the back
+            v[(3, 6, T + 4)] = red
+            for x, y in ((2, 2), (4, 3), (2, 4), (5, 4), (4, 2)): v[(x, y, T + 2)] = "#b5261e"
+            return
+        z = T - 4
+        for x in range(1, 6):
+            for y in range(-1, 2): v[(x, y, z)] = tan; v[(x, y, z - 1)] = "#cfae78"
+        for x, y in ((3, -1), (2, 0), (4, 0), (3, 1)): v[(x, y, z)] = red  # the shop's mark on the lid
+        v[(3, 0, z)] = "#f2c94c"
+        for x in (1, 5): v[(x, 2, z)] = red; v[(x, 2, z - 1)] = SKIN
+    head_b, kids, pal, frames = visitor("man", pose, {SHIRT: lambda x, y, z: "#f4f1e8" if (2 <= x <= 4 and y == 3 and z <= 2) else red, SHOES: "#1b1410"}, "cap-red", add)
+    return head_b, kids, pal, frames if high else [[(x, y + 1, z, c) for x, y, z, c in f] for f in frames]
 
 
 def porter_repair(pose="idle"):
@@ -1578,6 +1587,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           **{f"gardener-patient-{pose}": (lambda pose=pose: gardener_patient(pose)) for pose in ("idle", "walk")},
           **{f"gardener-green-{pose}": (lambda pose=pose: gardener_green(pose)) for pose in ("idle", "walk")},
           **{f"pizza-{pose}": (lambda pose=pose: porter_pizza(pose)) for pose in ("idle", "walk")},
+          **{f"pizza-high-{pose}": (lambda pose=pose: porter_pizza(pose, True)) for pose in ("idle", "walk")},
           **{f"repair-{pose}": (lambda pose=pose: porter_repair(pose)) for pose in ("idle", "walk")},
           **{f"clown-{pose}": (lambda pose=pose: porter_clown(pose)) for pose in ("idle", "walk")},
           **{f"visitor-{k}-{pose}": (lambda k=k, pose=pose: porter_visitor(k, pose)) for k in PORTER_VISITORS for pose in ("idle", "walk")},

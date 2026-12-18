@@ -430,7 +430,7 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
     for (const [k, names] of Object.entries(poses)) { const m = names.map((n) => meshFor(n, look)).find(Boolean); if (m) { m.userData.walkModel = k === "walk" || /-walk/.test(m.userData.slug); m.visible = false; a.poses[k] = m; a.g.add(m); } }
     for (const k of Object.keys(poses)) if (!a.poses[k]) { const st = fallback ? fallback() : standIn(hex); st.visible = false; a.poses[k] = st; a.g.add(st); }
     a.g.scale.setScalar(scale); a.agent.r = 1.3 * scale;
-    a.pose = (k) => { for (const [n, m] of Object.entries(a.poses)) m.visible = n === k; a.now = k; };
+    a.pose = (k) => { for (const [n, m] of Object.entries(a.poses)) m.visible = n === k; a.now = k; a.shown = k; };
     a.walker = createWalker();
     a.place = (x, z, pose, turn = 0) => { a.walker.x = null; a.g.position.set(x, 0, z); a.g.rotation.y = turn; a.pose(pose); a.agent.x = x; a.agent.z = z; a.agent.goal = null; a.nav = null; };
     /** Walk to x, z (around whoever is in the way: kit/steer.js); resolves on arrival. */
@@ -628,9 +628,16 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
         a.g.rotation.z = -a.nudge.dir * Math.sin(u * Math.PI) * 0.28;
         if (u >= 1) { a.g.position.y = 0; a.g.rotation.z = 0; a.nudge = null; }
       }
-      const pm = a.poses[a.now];
+      // someone held up on the way (the line in the road, a brother in the doorway) stands and idles instead of freezing
+      // mid-step (his note, Dec 16: "people who walk in the road don't idle once they stop walking")
+      const sp = a.seenAt ? Math.hypot(a.g.position.x - a.seenAt.x, a.g.position.z - a.seenAt.z) / Math.max(dt, 1e-4) : 99;
+      a.seenAt = { x: a.g.position.x, z: a.g.position.z };
+      a.still = sp < 1.5 ? (a.still ?? 0) + dt : 0;
+      const show = a.now === "walk" && a.still > 0.3 && a.poses.idle ? "idle" : a.now;
+      if (show !== a.shown) { for (const [n, m] of Object.entries(a.poses)) m.visible = n === show; a.shown = show; }
+      const pm = a.poses[show];
       const dist = a.walker.advance(a.g.position.x, a.g.position.z, a.g.scale.x * (pm?.scale.x ?? 1)); // how far this one has walked, in its model's own units
-      if (pm) { if (pm.userData.walkModel) showWalk(pm, a.now === "walk" ? dist : 0, () => animate(pm, time)); else animate(pm, time); } // feet follow the ground, not a clock
+      if (pm) { if (pm.userData.walkModel) showWalk(pm, show === "walk" ? dist : 0, () => animate(pm, time)); else animate(pm, time); } // feet follow the ground, not a clock
       for (const c of a.g.children) if (c.userData.glow) { const k = 8 + 2 * Math.sin(time * 6); c.scale.set(k, k, 1); }
     }
     // automatic door: opens by itself whenever someone is walking through the gate
@@ -665,7 +672,7 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   const screenOf = (x, y, z) => { const v = worldOf(x, y, z).project(cam), rect = canvas.getBoundingClientRect(); return { x: rect.left + ((v.x + 1) / 2) * rect.width, y: rect.top + ((1 - v.y) / 2) * rect.height }; };
   /** Where a visitor's or brother's head is on screen (for the picture over it and its patience bar), or null. */
   const headOf = (id) => { const f = folk.get(id) ?? brothers.get(id); if (!f) return null; const p = f.a.g.position; return screenOf(p.x, 10.5 * f.a.g.scale.y, p.z); };
-  return { update, sync, enter, brotherOut, bump, flash, alarm, sendOn, giveUp, dogChase, isGate, headOf, screenOf, mirror, positions: () => actors.map((a) => ({ x: a.agent.x, z: a.agent.z, r: a.agent.r, moving: !!a.agent.goal })) };
+  return { update, sync, enter, brotherOut, bump, flash, alarm, sendOn, giveUp, dogChase, isGate, headOf, screenOf, mirror, positions: () => actors.map((a) => ({ x: a.agent.x, z: a.agent.z, r: a.agent.r, pose: a.shown, moving: !!a.agent.goal })) };
   }
 
   const outer = scene; // (the real scene: each unit hangs in it as a group)
