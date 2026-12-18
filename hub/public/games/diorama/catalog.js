@@ -571,6 +571,104 @@ export const PIECES = [
     id: "decor-weathervane", name: "Weathervane", category: "props", rarity: "rare", item: "weathervane", fit: [7, 11],
     vox: ["diorama-weathervane"], blurb: "A golden rooster for the very top of a roof!", sound: "bird",
   },
+
+  // ── From Mass Porter (16): the gate's visitors. Their clothes are baked into the variations (tools/char-variation.py, porter_*); only hair, skin and eyes are looks. His upload with the same slug wins. ──
+  {
+    id: "porter-pizza", name: "Pizza Delivery", category: "people", rarity: "common",
+    vox: ["pizza-idle", "pizza-walk"],
+    look: { hair: "#4a2c1a", skin: "#e2b085", eyes: "#5a3a1e" },
+    blurb: "Hot pizza for the whole parish hall!", sound: "pop",
+  },
+  {
+    id: "porter-repair", name: "Handyman", category: "people", rarity: "common",
+    vox: ["repair-idle", "repair-walk"],
+    look: { hair: "#6b4226", skin: "#cf9a6c", eyes: "#2f6db5" },
+    blurb: "Fixes the roof and the heater with his wrench.", sound: "pop",
+  },
+  {
+    id: "porter-clown", name: "Clown", category: "people", rarity: "special",
+    vox: ["clown-idle", "clown-walk"],
+    look: { hair: "#1b1410", skin: "#f6d7b8", eyes: "#3f7a4a" },
+    blurb: "Honk! A red balloon for every child.", sound: "chime",
+  },
+  {
+    id: "porter-peddler", name: "Peddler", category: "people", rarity: "common",
+    vox: ["visitor-peddler-idle", "visitor-peddler-walk"],
+    look: { hair: "#8f8f8f", skin: "#b97f55", eyes: "#3b2414" },
+    blurb: "Pots and pans jingle on his back.", sound: "pop",
+  },
+  {
+    id: "porter-tourist", name: "Tourist", category: "people", rarity: "common",
+    vox: ["visitor-tourist-idle", "visitor-tourist-walk"],
+    look: { hair: "#d9b25f", skin: "#efc6a0", eyes: "#2f6db5" },
+    blurb: "Studies his map outside the gate.", sound: "pop",
+  },
+  {
+    id: "porter-juggler", name: "Juggler", category: "people", rarity: "special",
+    vox: ["visitor-juggler-idle", "visitor-juggler-walk"],
+    look: { hair: "#8a3b1e", skin: "#f6d7b8", eyes: "#3f7a4a" },
+    blurb: "Three balls in the air, and not one drops.", sound: "chime",
+  },
+  {
+    id: "porter-jogger", name: "Jogger", category: "people", rarity: "common",
+    vox: ["visitor-jogger-idle", "visitor-jogger-walk"],
+    look: { hair: "#2e1d12", skin: "#9a6442", eyes: "#2a1a10" },
+    blurb: "Runs past the monastery every morning.", sound: "pop",
+  },
+  {
+    id: "porter-vacuum", name: "Vacuum Salesman", category: "people", rarity: "common",
+    vox: ["visitor-vacuum-idle", "visitor-vacuum-walk"],
+    look: { hair: "#6b4226", skin: "#e2b085", eyes: "#5f7180" },
+    blurb: "Wants to show you the very best vacuum.", sound: "pop",
+  },
+  {
+    id: "porter-ball", name: "Boy with a Ball", category: "people", rarity: "common",
+    vox: ["visitor-ball-idle", "visitor-ball-walk"],
+    look: { hair: "#1b1410", skin: "#cf9a6c", eyes: "#3b2414" },
+    blurb: "Holds his ball up high. Who wants to play?", sound: "pop",
+  },
+  {
+    id: "porter-bell", name: "Bell-Ringer Boy", category: "people", rarity: "special",
+    vox: ["visitor-bell-idle", "visitor-bell-walk"],
+    look: { hair: "#d9b25f", skin: "#f6d7b8", eyes: "#2f6db5" },
+    blurb: "Rings the bell and runs away giggling!", sound: "bird",
+  },
+  {
+    id: "porter-photo", name: "Photographer", category: "people", rarity: "special",
+    vox: ["visitor-photo-idle", "visitor-photo-walk"],
+    look: { hair: "#2e1d12", skin: "#b97f55", eyes: "#3b2414" },
+    blurb: "Say cheese! A picture of the whole church.", sound: "chime",
+  },
+  {
+    id: "porter-hurt", name: "Hurt Traveler", category: "people", rarity: "common",
+    vox: ["visitor-hurt-idle", "visitor-hurt-walk"],
+    look: { hair: "#4a2c1a", skin: "#efc6a0", eyes: "#5a3a1e" },
+    blurb: "A bandaged head and a sling: he needs help.", sound: "pop",
+  },
+  {
+    id: "porter-cold", name: "Cold Child", category: "people", rarity: "common",
+    vox: ["visitor-cold-idle", "visitor-cold-walk"],
+    look: { hair: "#a8692f", skin: "#f6d7b8", eyes: "#2f6db5" },
+    blurb: "Bundled up in a red scarf, shivering.", sound: "pop",
+  },
+  {
+    id: "porter-choir", name: "Choir Girl", category: "people", rarity: "special",
+    vox: ["visitor-choir-idle", "visitor-choir-walk"],
+    look: { hair: "#2e1d12", skin: "#9a6442", eyes: "#3b2414" },
+    blurb: "Sings with a songbook and a big bow.", sound: "chime",
+  },
+  {
+    id: "porter-room", name: "Weary Traveler", category: "people", rarity: "common",
+    vox: ["visitor-room-idle", "visitor-room-walk"],
+    look: { hair: "#8a3b1e", skin: "#e2b085", eyes: "#3f7a4a" },
+    blurb: "Needs a bed for the night.", sound: "pop",
+  },
+  {
+    id: "porter-slip", name: "Man with a Slip", category: "people", rarity: "rare",
+    vox: ["visitor-slip-idle", "visitor-slip-walk"],
+    look: { hair: "#8f8f8f", skin: "#cf9a6c", eyes: "#2f6db5" },
+    blurb: "Holds up his permission slip: all in order!", sound: "chime",
+  },
 ];
 
 // ── Seasonal pieces: free while their season of the Church's year is on (seasons.js), never in a Prize Box. When the

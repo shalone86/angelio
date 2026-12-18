@@ -11,6 +11,8 @@ import { FOOD_CATALOG, buildFood } from "../hub/public/js/food-voxels.js";
 import { writeVox } from "../hub/public/js/voxwrite.js";
 import { belfryVox } from "../hub/public/games/diorama/belfry-props.js";
 import { gardenVox } from "../hub/public/games/diorama/garden-props.js";
+import { PIECES } from "../hub/public/games/diorama/catalog.js";
+import { PUBLISHED_VARIATIONS } from "../hub/public/js/published-variations.js";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SRC_DIR = join(ROOT, "art", "vox");
@@ -96,6 +98,12 @@ export const GARDEN_STICKERS = [
   { slug: "garden-present", kind: "present", name: "Present" },
   { slug: "garden-hourglass", kind: "hourglass", name: "Hourglass" },
 ];
+
+// Mass Porter's visitors (16): the same people as the diorama pieces "porter-*": idle pose, same hair/skin/eyes look.
+// Their clothes are already baked into hub/public/studio/variations/<slug>.vox.
+export const PORTER_STICKERS = PIECES.filter((p) => p.id.startsWith("porter-")).map((p) => ({
+  slug: p.id, file: PUBLISHED_VARIATIONS[p.vox[0]], name: p.name, look: p.look,
+}));
 
 const YAW = 0.48;   // ~27.5 deg around +Y so the front (+Z) and left (-X) faces read together
 const PITCH = 0.39; // ~22.3 deg downward tilt
@@ -228,5 +236,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const { size, voxels } = gardenVox(g.kind);
     writeFileSync(join(OUT_DIR, `${g.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: g.name, rawColor: true, outsideOnly: true }), "utf8");
   }
-  console.log(`Generated ${VOX_MANIFEST.length + foods.length + BELFRY_STICKERS.length + GARDEN_STICKERS.length} voxel stickers in ${OUT_DIR}`);
+  for (const v of PORTER_STICKERS) {
+    const bytes = readFileSync(join(ROOT, "hub", "public", "studio", "variations", `${v.file}.vox`));
+    writeFileSync(join(OUT_DIR, `${v.slug}.svg`), renderVoxSvg(bytes, { name: v.name, look: v.look }), "utf8");
+  }
+  console.log(`Generated ${VOX_MANIFEST.length + foods.length + BELFRY_STICKERS.length + GARDEN_STICKERS.length + PORTER_STICKERS.length} voxel stickers in ${OUT_DIR}`);
 }

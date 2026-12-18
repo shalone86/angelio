@@ -176,3 +176,17 @@ test("every Garden Givers prop has a sticker, a Sticker World thing to add and a
     assert.ok(fs.existsSync(new URL(`../public/stickers/vox/garden-${k}.svg`, import.meta.url)), `garden-${k}.svg exists (node tools/vox-stickers.mjs)`);
   }
 });
+
+test("every Mass Porter visitor has a sticker, a Sticker World thing to add and a baked picture without marker colors", async () => {
+  const { PORTER_STICKERS } = await import("../../tools/vox-stickers.mjs");
+  const worldSrc = fs.readFileSync(new URL("../public/stickers/world.js", import.meta.url), "utf8");
+  const toAdd = new Set(PROPS.flatMap((p) => p.items));
+  assert.equal(PORTER_STICKERS.length, 16);
+  for (const v of PORTER_STICKERS) {
+    assert.ok(toAdd.has(`vox:${v.slug}`), `${v.slug} is a thing to add`);
+    assert.ok(worldSrc.includes(`"${v.slug}": "`), `world.js names ${v.slug}`);
+    const svg = fs.readFileSync(new URL(`../public/stickers/vox/${v.slug}.svg`, import.meta.url), "utf8");
+    assert.ok(v.look?.hair && v.look?.skin && v.look?.eyes, `${v.slug} has a look (hair, skin, eyes), so no marker colors are left`);
+    assert.ok(svg.length > 500, `${v.slug}.svg is baked (node tools/vox-stickers.mjs)`);
+  }
+});

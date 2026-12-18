@@ -73,5 +73,5 @@ test("at a convent every robed visitor is a nun (never the monk model), and the 
   }
   assert.deepEqual(visitorModels({ def: "mother", kind: "grandfather" }).extra, ["abbot", "monk"]);
   assert.deepEqual(visitorModels({ def: "mother", kind: "grandmother" }).extra, ["mother", "nun"]);
-  assert.deepEqual(visitorModels({ def: "monk", kind: "man", robe: "#5a4030" }).extra, ["monk", "monk"]);
+  assert.deepEqual(visitorModels({ def: "monk", kind: "man", robe: "#5a4030" }).extra, ["monk", "visitor-monk", "monk"]);
 });

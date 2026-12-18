@@ -2,7 +2,7 @@
 // and served automatically through GET /api/art and GET /api/art/vox when he hasn't uploaded a custom
 // replacement in R2 yet. His own R2 upload with the same slug ALWAYS wins.
 
-export const PUBLISHED_VERSION = "var-2026-12-18";
+export const PUBLISHED_VERSION = "var-2026-12-18b";
 
 const entries = [
   // Shared marker-colored monastic bases
@@ -21,6 +21,11 @@ const entries = [
   ["repair-walk", "repair-walk"],
   ["clown-idle", "clown-idle"],
   ["clown-walk", "clown-walk"],
+  // Mass Porter's visitors (tools/char-variation.py: porter_*): the try-out pizza-high, then one idle + walk each
+  ["pizza-high-idle", "pizza-high-idle"],
+  ["pizza-high-walk", "pizza-high-walk"],
+  ...["peddler", "tourist", "juggler", "jogger", "vacuum", "ball", "bell", "photo", "hurt", "cold", "choir", "room", "slip"]
+    .flatMap((v) => [[`visitor-${v}-idle`, `visitor-${v}-idle`], [`visitor-${v}-walk`, `visitor-${v}-walk`]]),
   ["bishop-idle", "bishop-idle"],
   ["pope-idle", "pope-idle"],
   ["gardener-bugs-idle", "gardener-bugs-idle"],
