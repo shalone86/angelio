@@ -17,15 +17,16 @@ test("13 chants, 3 styles, each a song with bars and a sane tempo", () => {
   }
 });
 
-test("the shuffle never repeats a chant back to back, and uses every chant and style", () => {
-  let last = null; const ids = new Set(), styles = new Set();
+test("the shuffle never repeats a chant back to back, and uses every chant, all in his upbeat style at 110 to 120 BPM, leads taking turns", () => {
+  let last = null, lastLead = null; const ids = new Set(), styles = new Set(), leads = new Set();
   for (let i = 0; i < 1000; i++) {
-    const n = pickNext(last);
-    assert.notEqual(n.id, last);
+    const n = pickNext(last, Math.random, lastLead);
+    assert.notEqual(n.id, last); assert.notEqual(n.lead, lastLead); lastLead = n.lead; leads.add(n.lead);
     assert.ok(AM.SONGS[n.vid]);
     ids.add(n.id); styles.add(n.style); last = n.id;
   }
-  assert.equal(ids.size, 13); assert.equal(styles.size, 3);
+  assert.equal(ids.size, 13); assert.deepEqual([...styles], ["bright"]); assert.equal(leads.size, 5);
+  for (const id of AM.CHANTS) { const bpm = AM.SONGS[AM.chantVersion(id, "bright")].bpm; assert.ok(bpm >= 110 && bpm <= 120, id + " " + bpm); }
 });
 
 test("a song is the theme, two solos, the theme; solos never repeat back to back, even across songs", () => {

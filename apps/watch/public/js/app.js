@@ -243,7 +243,9 @@ function wireSearch() {
 // Home remembers where you scrolled, so coming back from a video lands where you were.
 const HOME_SCROLL = "watch:homeScroll";
 function viewHome() {
-  const lesson = ofTheDay(LIB.lessons, 0), song = ofTheDay(LIB.songs, 3);
+  // in a church season (Advent, Christmas, Lent…), the lesson and song of the day come from that season's own, when it has some (his ask, Dec 17)
+  const se = seasonOn(seasonToday()), inSeason = (list) => { const fit = se ? list.filter((x) => matchesSeason(x, se.id)) : []; return fit.length ? fit : list; };
+  const lesson = ofTheDay(inSeason(LIB.lessons), 0), song = ofTheDay(inSeason(LIB.songs), 3);
   const today = (href, label, item, extra = "") => `<a class="today-card" href="${href}">
         <span class="today-label">${label}</span>
         <span class="thumb"><img src="${esc(item.poster ?? "")}" alt=""></span>
