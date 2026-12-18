@@ -397,6 +397,7 @@ function viewPlay(stageId) {
     async function finish() {
       coach?.stop();
       btns.hidden = true;
+      if (counters) counters.el("blue").parentElement.style.display = "none"; // (they'd cover the doors the servers come out of)
       if (endReason === "full") {
         say(bubble, `The church is full! ${service === "Liturgy" ? "The Divine Liturgy" : "Mass"} can start early. Ding, dong! Thank you for being ${two ? "such kind ushers" : "such a kind usher"}!`);
         await nave.procession();
