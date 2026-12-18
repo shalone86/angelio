@@ -143,6 +143,19 @@ frames are matched by the head drop, not by position.
 | `elizabeth-idle` | his old woman: cream veil over her gray hair, plum dress |
 | `john-baptist-idle` | his bearded man in camel hair (his shirt), leather belt, sandals, a reed cross |
 
+## Jesse Tree, week 1 (Dec 18, 2026, waiting for his OK)
+
+| File | What |
+|---|---|
+| `adam-idle` / `eve-idle` | his man / woman in garments of skins (Genesis 3:21), barefoot |
+| `noah-idle` | his old man, long gray beard, brown robe |
+| `abraham-idle` | his old man, gray beard, brown robe, cream mantle, desert head cloth (`headcloth()`) |
+| `isaac-idle` | his boy in a linen tunic, the bundle of wood held across his hands |
+| `jacob-asleep` | his bearded man in a blue-gray tunic and brown mantle, lying down (`lying()`) |
+| `joseph-coat-idle` | his man in a long coat of many colors, striped on the slant |
+
+Looking up (his idea): the scenes tip only the head back, in code, so any of his characters can look up.
+
 ## On his Drawings checklist
 
 Every file is in `hub/public/studio/variations/` and on the Drawings page: the tabs "Characters: variations (to
