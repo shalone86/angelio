@@ -1,7 +1,7 @@
 # Keep clear: one walking module for everything (Dec 18, 2026)
 
 **Status:** merged to main Dec 18, 2026 (his go-ahead). He will check a few lessons himself.
-**Follow-up (Dec 18, on the branch, waiting for his go-ahead):** in two-player Mass Usher the servers came out of the
+**Follow-up (Dec 18, merged to main, his go-ahead):** in two-player Mass Usher the servers came out of the
 deacon's doors behind the blue/red score counters, so it looked like the Liturgy never started. Now the camera glides
 close to the iconostasis for the entrance (`look("front")` in `nave.js`) and the counters hide. Replayed, not reproduced:
 any hang of the entrance (full church, time up, both rites). Candle Rack already uses the deacon's door for the second
