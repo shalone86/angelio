@@ -17,7 +17,7 @@ test("13 chants, 3 styles, each a song with bars and a sane tempo", () => {
   }
 });
 
-test("the shuffle never repeats a chant back to back, and uses every chant and style", () => {
+test("the shuffle never repeats a chant back to back, and uses every chant, all in his upbeat style at 105 to 110 BPM", () => {
   let last = null; const ids = new Set(), styles = new Set();
   for (let i = 0; i < 1000; i++) {
     const n = pickNext(last);
@@ -25,7 +25,8 @@ test("the shuffle never repeats a chant back to back, and uses every chant and s
     assert.ok(AM.SONGS[n.vid]);
     ids.add(n.id); styles.add(n.style); last = n.id;
   }
-  assert.equal(ids.size, 13); assert.equal(styles.size, 3);
+  assert.equal(ids.size, 13); assert.deepEqual([...styles], ["bright"]);
+  for (const id of AM.CHANTS) { const bpm = AM.SONGS[AM.chantVersion(id, "bright")].bpm; assert.ok(bpm >= 105 && bpm <= 110, id + " " + bpm); }
 });
 
 test("a song is the theme, two solos, the theme; solos never repeat back to back, even across songs", () => {

@@ -1081,8 +1081,11 @@
   const CHANT_STYLES = {
     lofi:   { label: "Lofi",   blurb: "Plain held chords, lazy swing, slow", song: { comp: "pad", swing: 0.18, kitVol: 0.7 }, bpmOf8: 78, space: "wide", beat: true },
     warm:   { label: "Warm",   blurb: "Warm held chords, no drums (they join in the drum solos)", song: { comp: "pad", swing: 0 }, bpmOf8: 100, space: "lush", beat: false },
-    bright: { label: "Bright", blurb: "Open fifths, light swing, quicker", song: { comp: "open", swing: 0.1, kitVol: 0.8 }, bpmOf8: 116, space: "cozy", beat: true },
+    bright: { label: "Bright", blurb: "Open fifths, light swing, quicker", song: { comp: "open", swing: 0.1, kitVol: 0.8 }, bpmOf8: 116, bpmRange: [105, 110], space: "cozy", beat: true },
   };
+  // The games play only the upbeat one (Dec 18, his words: "The slow music is too slow. The more upbeat hip hop versions
+  // are better for kids arcade games the number 7 pick, but maybe between 105-110."). Every tone lands in 105 to 110 BPM.
+  const GAME_STYLES = ["bright"];
   function simpleBars(song) {
     const bars = barsOf(song), names = (c) => c.split(",").map((x) => x.trim().split(/\s+/)[0]);
     const lastBar = names(bars[bars.length - 1].c), home = lastBar[lastBar.length - 1];
@@ -1098,12 +1101,14 @@
     const vid = id + "~" + styleKey;
     if (!SONGS[vid]) {
       const base = SONGS[id], st = CHANT_STYLES[styleKey];
-      const bpm = Math.max(70, Math.min(124, Math.round(base.bpm * st.bpmOf8 / 112)));
+      const [lo, hi] = st.bpmRange || [], tones = Object.values(CHANT_SONGS).map((x) => x.bpm), b0 = Math.min(...tones), b1 = Math.max(...tones);
+      const bpm = st.bpmRange ? Math.round(lo + (hi - lo) * (base.bpm - b0) / Math.max(1, b1 - b0)) // slow tones at 105, quick ones at 110
+        : Math.max(70, Math.min(124, Math.round(base.bpm * st.bpmOf8 / 112)));
       SONGS[vid] = { ...base, ...st.song, bpm, twice: false, bars: simpleBars(base), chantStyle: styleKey, title: base.title + " · " + st.label };
     }
     return vid;
   }
   const CHANTS = Object.keys(CHANT_SONGS);
 
-  root.ArcadeMusic = { STYLES, SPACES, SECTIONS, SONGS, CHANTS, CHANT_STYLES, GAME_SOUND, preparePack, sectionFor, improvise, loopLength, schedule, render, chantVersion, simpleBars, SOLOS, soloOrder };
+  root.ArcadeMusic = { STYLES, SPACES, SECTIONS, SONGS, CHANTS, CHANT_STYLES, GAME_STYLES, GAME_SOUND, preparePack, sectionFor, improvise, loopLength, schedule, render, chantVersion, simpleBars, SOLOS, soloOrder };
 })(typeof window !== "undefined" ? window : globalThis);

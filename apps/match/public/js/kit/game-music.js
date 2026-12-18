@@ -9,7 +9,7 @@
 // - A 🎵 button in the top bar opens a small menu: the song playing, Next song, and Music off/on for every game
 //   (one setting on this site, angelio:music).
 // - Each song: the theme, two solos in random order (never the same one twice in a row), then the theme again. Then another song, never the same chant
-//   twice in a row (also across games in one visit), in one of the three styles picked at random.
+//   twice in a row (also across games in one visit), in his upbeat style (#7, "bright") at 105 to 110 BPM (Dec 18).
 // - Quiet under the voice lines, and paused while the tab is hidden.
 import "./arcade-music.js";
 import { isTalking } from "./tts.js";
@@ -26,7 +26,7 @@ export function pickNext(last = null, rand = Math.random) {
   const AM = globalThis.ArcadeMusic;
   const pool = AM.CHANTS.filter((id) => id !== last);
   const id = pool[Math.floor(rand() * pool.length)];
-  const styles = Object.keys(AM.CHANT_STYLES), style = styles[Math.floor(rand() * styles.length)];
+  const styles = AM.GAME_STYLES || Object.keys(AM.CHANT_STYLES), style = styles[Math.floor(rand() * styles.length)];
   return { id, style, vid: AM.chantVersion(id, style) };
 }
 
