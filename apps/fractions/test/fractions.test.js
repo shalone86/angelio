@@ -208,6 +208,8 @@ test("cutting a bar: n tick options (1 decoy) in grades 1–2, full grid from gr
         if (st.grade <= 2) {
           assert.equal(q.grid, q.n * 2, `${st.id}: ${q.n} parts`);
           assert.ok(Array.isArray(q.slots), `${st.id}: explicit slots`);
+          assert.equal(q.guided, true, `${st.id}: guided (cuts counted, parts numbered)`);
+          assert.match(q.prompt, /need (one|two|three|four|five) cuts?\./, `${st.id}: says how many cuts`);
           assert.equal(q.slots.length, q.n, `${st.id}: n total tick options (halves 2, thirds 3, fourths 4)`);
           assert.equal(new Set(q.slots).size, q.slots.length, `${st.id}: no duplicate slots`);
           for (let i = 1; i < q.slots.length; i++) assert.ok(q.slots[i] > q.slots[i - 1], `${st.id}: strictly increasing`);

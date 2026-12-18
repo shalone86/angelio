@@ -152,8 +152,10 @@ function qSplit(stage, index, rand, dens = stage.dens) {
     slots = [...want, decoy].sort((a, b) => a - b);
   }
   return {
-    type: "split", shape: "bar", thing, n, grid, ...(slots ? { slots } : {}),
-    prompt: `Cut the ${thing.name} into ${numWord(n)} equal parts. Tap the bar where each cut goes.`,
+    type: "split", shape: "bar", thing, n, grid, ...(slots ? { slots, guided: true } : {}),
+    // Grades 1–2 are told how many cuts up front, and the game counts them (js/asks.js split)
+    prompt: slots ? `Cut the ${thing.name} into ${numWord(n)} equal parts. ${cap(numWord(n))} parts need ${numWord(n - 1)} cut${n === 2 ? "" : "s"}. Tap the bar where each cut goes.`
+      : `Cut the ${thing.name} into ${numWord(n)} equal parts. Tap the bar where each cut goes.`,
     answer: n,
     hint: `Cut the bar so every part is the same size. ${cap(numWord(n))} parts need ${n - 1} cut${n === 2 ? "" : "s"}.`,
     explain: `${cap(numWord(n))} equal parts need ${n - 1} cut${n === 2 ? "" : "s"}, spaced the same.`,
