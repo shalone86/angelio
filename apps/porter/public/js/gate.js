@@ -36,6 +36,19 @@ export function specialVisitorSpec(def) {
   return { extra: [def], prop: null };
 }
 
+/** Which of his models a visitor wears, first choice first (then their kind's own). A sister's house is a convent
+ * (house.js): its robed brothers are nuns, and the visitor from the other house is an abbot. Only Mother Abbess keeps
+ * her own character there: Brother Francis's visitor id is "monk", which is also the monk model's name, so at a convent
+ * "Sister Frances" once came out as a monk (his phone check, Dec 18), and the abbot never wears Mother Abbess's model.
+ * `beard`: a man may wear the bearded man. */
+export function visitorModels(v, beard = false) {
+  const asNun = !!v.habit || (v.def === "mother" && v.kind === "grandmother"), asAbbot = v.def === "abbot" || (v.def === "mother" && !asNun);
+  const extra = asNun ? (v.def === "mother" ? ["mother", "nun"] : ["nun"])
+    : asAbbot ? ["abbot", "monk"]
+    : [...specialVisitorSpec(v.def).extra, ...(v.robe ? ["monk"] : []), ...(v.kind === "man" && beard ? ["man-beard"] : [])];
+  return { asNun, asAbbot, extra };
+}
+
 export async function loadModels(names = MODELS) {
   const out = {};
   let list = {};
@@ -430,8 +443,10 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   const shrinkDrawn = (a, kind) => { const k = 1 / (VOX_SCALE[kind] ?? 1); for (const m of Object.values(a.poses)) if (m.userData.frames?.length) m.scale.setScalar(k); };
   const remove = (a) => { scene.remove(a.g); const i = actors.indexOf(a); if (i >= 0) actors.splice(i, 1); };
   const kidOf = (kind) => (GIRLISH.has(kind) ? "child-girl" : "child");
+  // (one of his own characters with an idle model but no walk yet, like the bishop, walks in that idle model rather
+  // than as a stand-in who turns into him at the gate)
   const peoplePoses = (kind, extra = []) => ({
-    walk: [...extra.map((n) => `${n}-walk`), `${kind}-walk`, `${kidOf(kind)}-walk`],
+    walk: [...extra.flatMap((n) => (models[`${n}-walk`] || !models[`${n}-idle`] ? [`${n}-walk`] : [`${n}-idle`])), `${kind}-walk`, `${kidOf(kind)}-walk`],
     idle: [...extra.flatMap((n) => [`${n}-idle`, `${n}-walk`]), `${kind}-idle`, `${kind}-walk`, `${kidOf(kind)}-idle`, `${kidOf(kind)}-walk`],
   });
   const hasBeard = () => !!(models["man-beard-walk"] || models["man-beard-idle"]);
@@ -491,11 +506,8 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   function makeVisitor(v) {
     const animal = ANIMALS.includes(v.kind);
     // a sister's house is a convent (house.js): its robed brothers are nuns, and the visitor from the other house is an abbot
-    const asNun = v.habit || (v.def === "mother" && v.kind === "grandmother"), asAbbot = v.def === "abbot" || (v.def === "mother" && !asNun);
+    const { asNun, asAbbot, extra } = visitorModels(v, hasBeard() && Math.random() < 0.5);
     const spec = specialVisitorSpec(v.def);
-    const extra = asNun ? [v.def, "nun"]
-      : asAbbot ? [v.def, "monk"]
-      : [...spec.extra, ...(v.robe ? ["monk"] : []), ...(v.kind === "man" && hasBeard() && Math.random() < 0.5 ? ["man-beard"] : [])];
     const baseLook = randomLook(Math.random, { older: /grand/.test(v.kind), clothes: true });
     const look = v.def === "mother" && asNun ? { ...robed("#2b2830"), hair: "#2b2830" }
       : asAbbot ? { ...robed("#2b2830"), hair: "#d8d4cc" }

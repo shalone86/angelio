@@ -64,3 +64,14 @@ test("a game with a sister porter: every visitor's words are the convent's, a br
   assert.ok(b.some((v) => v.def === "monk" && /Brother Francis/.test(v.line)));
   assert.ok(b.every((v) => !v.habit));
 });
+
+test("at a convent every robed visitor is a nun (never the monk model), and the abbot never wears Mother Abbess", async () => {
+  const { visitorModels } = await import("../public/js/gate.js");
+  for (const def of VISITORS.filter((d) => d.robe)) {
+    const v = { def: def.id, kind: nunKind(def.kind), robe: def.robe, habit: true };
+    assert.deepEqual(visitorModels(v).extra, ["nun"], def.id);
+  }
+  assert.deepEqual(visitorModels({ def: "mother", kind: "grandfather" }).extra, ["abbot", "monk"]);
+  assert.deepEqual(visitorModels({ def: "mother", kind: "grandmother" }).extra, ["mother", "nun"]);
+  assert.deepEqual(visitorModels({ def: "monk", kind: "man", robe: "#5a4030" }).extra, ["monk", "monk"]);
+});
