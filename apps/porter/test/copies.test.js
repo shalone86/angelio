@@ -20,3 +20,5 @@ test("the drawn-animal size table is the Drawings page's (hub/public/js/voxwrite
   const { VOX_SCALE } = await import("../public/js/animals.js");
   assert.deepEqual(VOX_SCALE, ANIMAL_VOX_SCALE);
 });
+test("the basket, bread and flowers people carry are the Voxel Diorama's (hub/public/games/diorama/items.js)", () => same("../public/js/items.js", "../../../hub/public/games/diorama/items.js"));
+test("the candle box and book are Angelio's (hub/public/js/carry-props.js)", () => same("../public/js/carry-props.js", "../../../hub/public/js/carry-props.js"));

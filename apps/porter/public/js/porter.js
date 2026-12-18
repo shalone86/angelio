@@ -70,7 +70,7 @@ function arrive(g) {
   g.last = def.id;
   const max = st.patience * (g.porter.patience ?? 1) * (def.vip ? VIP_PATIENCE : 1), rules = st.rules ?? st.id;
   const sis = !!g.porter.nun, o = (sis && def.sisters) || {}, h = (t) => houseWords(t, sis); // a sister's house is a convent: its words change (house.js)
-  const v = { id: g.nextId++, def: def.id, emoji: def.emoji, kind: o.kind ?? (sis && def.robe ? nunKind(def.kind) : def.kind), robe: def.robe, habit: sis && !!def.robe, vip: !!def.vip, who: o.who ?? h(def.who), line: o.line ?? h(def.line),
+  const v = { id: g.nextId++, def: def.id, emoji: def.emoji, kind: o.kind ?? (sis && def.robe ? nunKind(def.kind) : def.kind), robe: def.robe, carry: def.carry, habit: sis && !!def.robe, vip: !!def.vip, who: o.who ?? h(def.who), line: o.line ?? h(def.line),
     reply: o.reply ?? h(def.reply ?? ""), later: h(def.later ?? ""), why: o.why ?? h(hintFor(def, rules)), answer: def.answers[rules], patience: max, max, waited: 0, state: "line" };
   g.queue.push(v);
   // a timed stage: a little busier toward the bell. The feast day: every minute, the gaps between people shrink by a third (`perMinute`), down to `floor`
@@ -85,7 +85,7 @@ function spawnBrother(g) {
   const def = choices[Math.floor(g.r() * choices.length) % choices.length];
   g.lastOut = def.id;
   const spd = speedOf(g), approachDur = OUT_APPROACH / spd, crossDur = OUT_CROSS / spd;
-  const b = { id: g.nextId++, dest: def.id, place: def.place, emoji: def.emoji, robe: def.robe, line: def.line,
+  const b = { id: g.nextId++, dest: def.id, place: def.place, emoji: def.emoji, robe: def.robe, line: def.line, carry: def.carry,
     state: "coming", approachDur, crossDur, crossAt: g.t + approachDur, clearAt: g.t + approachDur + crossDur, bumped: false };
   g.outgoing.push(b);
   const [o0, o1] = st.outEvery ?? [11, 6.5];

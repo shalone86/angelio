@@ -14,6 +14,7 @@ import { buildJesse } from "/js/jesse-models.js";
 import { buildFood } from "/js/food-voxels.js";
 import { SIGN_BY_ID, buildSign } from "/js/sign-voxels.js";
 import { itemVox } from "/games/diorama/items.js";
+import { carryVox } from "/js/carry-props.js";
 import { towerVox, propVox, TOWERS } from "/js/belfry.js";
 
 // Pieces the games already draw themselves, ready to download as .vox (to try his people beside them in MagicaVoxel)
@@ -43,6 +44,11 @@ function gamePieces(it) {
     const m = itemVox(kind);
     if (m) return [{ make: () => writeVox(m.size, m.voxels), file: `${it.slug}.vox`, label: "Download the Voxel Diorama's version (.vox)",
       note: `The Voxel Diorama makes this ${m.size.join(" × ")} prop until you upload yours. No people in it.` }];
+  }
+  if (what === "carry" && kind) { // a prop someone carries in Monastery Porter: the one the game makes until he uploads his
+    const m = carryVox(kind);
+    if (m) return [{ make: () => writeVox(m.size, m.voxels), file: `${it.slug}.vox`, label: "Download the game's version (.vox)",
+      note: `Monastery Porter makes this ${m.size.join(" × ")} prop until you upload yours. No people in it.` }];
   }
   if (what === "belltower" && kind) { // Bell Tower's towers and props: what the game builds until he uploads his
     const m = TOWERS[kind] ? towerVox(kind) : propVox(kind);

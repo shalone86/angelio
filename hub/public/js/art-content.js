@@ -252,6 +252,14 @@ export const CHECKLISTS = [
     ],
   },
   {
+    id: "monastery-porter-carry", title: "Monastery Porter: things people carry", game: "Monastery Porter",
+    note: "Visitors and brothers hold what they bring. The basket, bread and flowers are the Voxel Diorama's (their own items); these two are new. I made them; yours replaces each.",
+    items: [
+      { slug: "porter-candle-box", label: "Box of candles", size: [8, 8], download: "carry:candle-box", note: "Held by the candle delivery man." },
+      { slug: "porter-book", label: "Prayer book", size: [8, 8], download: "carry:book", note: "Held by Brother Thomas, back from the library." },
+    ],
+  },
+  {
     id: "monastery-porter-gate", title: "Monastery Porter: the gate", game: "Monastery Porter",
     note: "The gate in the wall, seen from above and from inside, with the path outside and the courtyard inside. The game builds all of this from stone-colored blocks until you make your own.",
     items: [
@@ -357,7 +365,7 @@ export const CHECKLISTS = [
       { slug: "garden-pear-tree", label: "Pear tree", size: [16, 24] },
       { slug: "garden-herb-basil", label: "Basil planter", size: [8, 8] },
       { slug: "garden-herb-mint", label: "Mint planter", size: [8, 8] },
-      { slug: "garden-basket", label: "Harvest basket", size: [8, 8], download: "item:basket", note: "Carried by the courier monk, and by anyone in the Voxel Diorama." },
+      { slug: "garden-basket", label: "Harvest basket", size: [8, 8], download: "item:basket", note: "Carried by the courier monk, by brothers going to and from the garden in Monastery Porter, and by anyone in the Voxel Diorama." },
       { slug: "garden-foodbank", label: "Food bank cart", size: [24, 16], note: "Striped awning wagon on the right side of the path." },
       { ...p("gardener-bugs-idle", "Brother Bug-Shooer, standing", "My variation: forest green habit with straw sun hat."), download: "variation:gardener-bugs-idle" },
       { ...p("gardener-bugs-walk", "Brother Bug-Shooer, walking"), download: "variation:gardener-bugs-walk" },
@@ -398,8 +406,8 @@ export const CHECKLISTS = [
       { slug: "diorama-flowers", label: "Flower bed planter", size: [16, 8], note: "Colorful voxel planter for gardens & courtyards." },
       { slug: "diorama-campfire", label: "Cozy campfire", size: [16, 16], note: "Warm stone campfire that casts flickering light at night." },
       { slug: "diorama-lantern-post", label: "Tall lantern post", size: [16, 24], note: "Wrought-iron path lamp that lights up the diorama." },
-      { slug: "diorama-bouquet", label: "Flowers to carry", size: [8, 8], download: "item:bouquet", note: "A bunch of flowers anyone can hold. I made one; yours replaces it." },
-      { slug: "diorama-bread", label: "Loaf of bread", size: [8, 8], download: "item:bread", note: "Anyone can hold it. I made one; yours replaces it." },
+      { slug: "diorama-bouquet", label: "Flowers to carry", size: [8, 8], download: "item:bouquet", note: "A bunch of flowers anyone can hold (the flower lady holds it in Monastery Porter). I made one; yours replaces it." },
+      { slug: "diorama-bread", label: "Loaf of bread", size: [8, 8], download: "item:bread", note: "Anyone can hold it (the bread lady holds it in Monastery Porter). I made one; yours replaces it." },
       { slug: "diorama-cross", label: "Processional cross", size: [8, 24], download: "item:cross", note: "Only servers and priests carry it. Tall, on a pole. I made one; yours replaces it." },
       { slug: "diorama-censer", label: "Censer", size: [8, 16], download: "item:censer", note: "Only servers and priests carry it. One #CCFFFF voxel is where the smoke comes out. I made one; yours replaces it." },
       { slug: "diorama-ripidion", label: "Ripidion (liturgical fan)", size: [8, 24], download: "item:ripidion", note: "Only servers and priests carry it. A round golden fan on a pole. I made one; yours replaces it." },
