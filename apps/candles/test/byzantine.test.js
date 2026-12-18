@@ -53,12 +53,16 @@ const walkers = (sp) => {
   const plan = byzantineProcession(sp), mk = (name, w, r) => ({ name, r, at: w.at ?? 0, x: w.from[0], z: w.from[1], legs: w.legs.map(([x, z]) => ({ x, z, speed: w.speed })) });
   return [mk("the priest", plan.priest, 2.5), mk("the left server", plan.candleL, 2.5), mk("the right server", plan.candleR, 2.1)];
 };
-test("the second server comes out of the deacon's door, not out of the side wall", () => {
-  const w = byzantineProcession(SPOTS.byzantine).candleR, D = iconostasisDoors(ICONOSTASIS);
-  assert.ok(w.from[1] < ICONOSTASIS.z - 3, "he starts behind the iconostasis");
-  assert.ok(Math.abs(w.from[0] - D.deaconX) < 0.5, "in line with the deacon's door");
-  assert.ok(Math.abs(w.from[0]) < 24 - 5, "nowhere near the side wall");
-  assert.deepEqual([w.legs[0][0], w.legs[0][1] > ICONOSTASIS.z + 2], [w.from[0], true], "and walks straight out through it onto the solea");
+test("both servers come out of the deacon's doors and the priest out of the royal doors: nobody is just standing there", () => {
+  const plan = byzantineProcession(SPOTS.byzantine), D = iconostasisDoors(ICONOSTASIS);
+  for (const [w, side] of [[plan.candleL, -1], [plan.candleR, 1]]) {
+    assert.equal(w.door, side);
+    assert.ok(w.from[1] < ICONOSTASIS.z - 3, "he starts behind the iconostasis");
+    assert.ok(Math.abs(w.from[0] - side * D.deaconX) < 0.5, "in line with his deacon's door");
+    assert.deepEqual([w.legs[0][0], w.legs[0][1] > ICONOSTASIS.z + 2], [w.from[0], true], "and walks straight out through it onto the solea");
+  }
+  assert.ok(plan.priest.from[1] < ICONOSTASIS.z - 1 && Math.abs(plan.priest.from[0]) < D.royalHalf, "the priest starts behind the royal doors");
+  assert.ok(plan.priest.at > plan.candleL.at, "after the servers");
 });
 test("nobody walks through the iconostasis or each other in the entrance, wherever he put the spots", () => {
   const walls = iconostasisWalls(ICONOSTASIS).map((w) => ({ ...w, d: 0.9 }));
@@ -66,6 +70,21 @@ test("nobody walks through the iconostasis or each other in the entrance, wherev
   for (const saved of [{}, { byzantine: { priestHome: { x: 21 }, endCandleR: { x: 9 } } }, { byzantine: { priestHome: { x: 14 }, endPriest: { x: 2 } } }]) {
     const all = walkers(byzantineRoom(spotsFor("byzantine", saved)));
     assert.deepEqual(planClashes(all), [], "each other");
-    assert.deepEqual(planClashes([{ ...all[2], r: 1.1 }], { walls }), [], "the door");
+    for (const w of all) assert.deepEqual(planClashes([{ ...w, r: 1.1 }], { walls }), [], "the doors");
+  }
+});
+
+test("a tap goes to whatever's middle is nearest: the server in front doesn't steal the big candle's or a back candle's tap", async () => {
+  const { nearestTap, ROMAN_FURNITURE } = await import("../public/js/church.js");
+  const server = { u: "server", x: 100, y: 200 }, big = { u: "big", x: 130, y: 170 };
+  assert.equal(nearestTap([server, big], 128, 172).u, "big");
+  assert.equal(nearestTap([server, big], 102, 205).u, "server");
+  assert.equal(nearestTap([], 1, 1), null);
+  // the Roman priest's walk from his spot to behind the racks goes round the ambo and the altar
+  const { routeAround, clearWalk } = await import("../public/js/kit/steer.js");
+  const from = { x: SPOTS.roman.priestHome.x, z: SPOTS.roman.priestHome.z };
+  for (const tx of [-18, -8, 0, 8, 14]) {
+    const way = [from, ...routeAround(from, { x: tx, z: -6.6 }, ROMAN_FURNITURE, 1.1)];
+    for (let i = 0; i + 1 < way.length; i++) assert.ok(clearWalk(way[i], way[i + 1], ROMAN_FURNITURE, 1.0), `to x ${tx}: clear of the furniture`);
   }
 });

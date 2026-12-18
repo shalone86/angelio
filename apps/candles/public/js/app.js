@@ -284,10 +284,11 @@ function viewPlay(stageId) {
       } else if (shown >= 2) { meter.classList.add("out"); setTimeout(() => { if (g.combo < 2) meter.hidden = true; }, 500); }
       shown = n;
     };
+    const taperLow = () => !!g.stage.taper && (g.players === 2 ? g.tp.blue < g.stage.taper || g.tp.red < g.stage.taper : g.taper < g.stage.taper); // (the big candle is worth a tap)
     canvas.addEventListener("pointerdown", (e) => {
       if (g.over) return;
       const player = playerAt(e);
-      const hit = church.pick(e.clientX, e.clientY, needsLight);
+      const hit = church.pick(e.clientX, e.clientY, needsLight, taperLow);
       if (!hit) return;
       canvas.setPointerCapture(e.pointerId);
       if (hit.kind === "helper") { sendHelp(hit.who, e.clientX, e.clientY); return; }
@@ -303,7 +304,7 @@ function viewPlay(stageId) {
     canvas.addEventListener("pointermove", (e) => {
       const swiping = swipes.get(e.pointerId);
       if (!swiping || g.over) return;
-      const hit = church.pick(e.clientX, e.clientY, needsLight);
+      const hit = church.pick(e.clientX, e.clientY, needsLight, taperLow);
       if (hit?.kind === "candle" && !swiping.seen.has(hit.id)) {
         swiping.seen.add(hit.id);
         // sliding over to the other side does nothing (and says nothing)

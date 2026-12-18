@@ -9,7 +9,14 @@ server; asked him what he saw there.
 
 ![The entrance from close by](../img/usher-entrance-close.png)
 
-**Next step:** his answer about Candle Rack. Garden Givers, Procession and Convent Kitchen keep their own movement (his call, Dec 18).
+**Candle Rack (Dec 18, on the branch, waiting for his go-ahead):** at the Liturgy the priest and server leave their
+spots, a server comes out of each deacon's door and the priest out of the royal doors; a tap goes to the nearest of
+candle / big candle / helper (`nearestTap`); the Roman helpers walk round the altar, ambo, chairs and credence table
+(`ROMAN_FURNITURE`, in play only).
+
+![Out of the doors](../img/candles-entrance-doors.png)
+
+**Next step:** his check on the phone (taps on the taper and back candles; the Roman priest's walk).
 
 His note: "characters spinning around each other or clipping into things, can we have site wide code that fixes this once
 and for all? Because all my new games and videos use the same characters and code."
