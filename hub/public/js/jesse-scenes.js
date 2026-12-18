@@ -44,20 +44,31 @@ export const SCENES = {
   "joseph-egypt": { sky: DESERT, ground: "sand", props: [["egypt-gate", 0, -14, 1], ["pyramid", -18, -20, 1.2], ["pyramid", 18, -22, 0.9], ["sacks", -12, 6], ["sacks", 13, 4, 0.8, 1], ["palm", 20, 6]],
     fx: [{ kind: "sparkle", at: [0, 10, 4], color: "#ffffff" }], cam: "pan",
     cast: [{ role: "joseph", label: "Joseph", at: [0, 6] }] },
-  moses: { sky: DESERT, ground: "rock", props: [["moses", 0, -4, 1.4], ["hill", -12, -20, 1.4], ["rocks", 12, 6], ["sheep", -14, 10]], fx: [{ kind: "fire", at: [0, 10, -4] }], cam: "push",
-    cast: [{ role: "moses", label: "Moses, his sandals off", at: [-4, 10] }] },
-  israelites: { sky: DESERT, ground: "sand", props: [["israelites", 0, -4, 1.5], ["tent", -18, 8, 0.7], ["tent", 16, 10, 0.7]], fx: [{ kind: "glow", at: [0, 18, -4], color: "#fff8e0" }, { kind: "sparkle", at: [0, 6, 6], color: "#ffffff" }], cam: "orbit",
-    cast: [{ role: "people", label: "God's people, gathering manna", at: [8, 10] }] },
-  joshua: { sky: DESERT, ground: "sand", props: [["joshua", 0, -10, 1.8], ["trumpet", 6, 8], ["rocks", -16, 8]], fx: [{ kind: "dust", at: [0, 2, -10] }], cam: "pan",
-    cast: [{ role: "joshua", label: "Joshua", at: [-8, 8] }, { role: "priests", label: "Priests with trumpets", at: [10, 10] }] },
-  ruth: { sky: DUSK, ground: "field", props: [["ruth", -8, -6, 1.2], ["ruth", 8, -10, 1], ["ruth", 14, 4, 0.9], ["hill", -10, -22]], fx: [{ kind: "sparkle", at: [0, 6, 0], color: "#ffe6a0" }], cam: "pan",
-    cast: [{ role: "ruth", label: "Ruth", at: [0, 6] }, { role: "naomi", label: "Naomi", at: [-8, 8] }] },
-  samuel: { sky: INSIDE, ground: "floor", props: [["samuel", 6, -6, 1.6], ["mat", -8, 4]], fx: [{ kind: "glow", at: [10, 8, -6], color: "#ffcf70" }], cam: "push",
-    cast: [{ role: "samuel", label: "Samuel, listening", at: [-6, 6] }] },
-  jesse: { sky: DUSK, ground: "field", props: [["jesse", 0, -6, 1.6], ["sheep", -14, 6], ["sheep", 12, 8, 0.8], ["olive", 16, -14, 0.35], ["hill", -10, -22]], fx: [{ kind: "sparkle", at: [0, 10, -6], color: "#d8ffb0" }], cam: "push",
-    cast: [{ role: "jesse", label: "Jesse, the shepherd of Bethlehem", at: [-8, 8] }] },
-  "young-david": { sky: DAY, ground: "grass", props: [["young-david", 0, 0, 1.2], ["sheep", -12, -6], ["sheep", 12, -8], ["sheep", 8, 10, 0.8], ["hill", -6, -22, 1.4]], fx: [], cam: "orbit",
-    cast: [{ role: "david", label: "David, the shepherd boy", at: [-4, 8] }] },
+  // Week 2, redone Dec 18 (his plan). A prop's last item may be { y, fall }: y raises it (the shoot on the stump), fall
+  // (0…1) is when it falls down flat (Jericho's walls).
+  moses: { sky: DESERT, ground: "rock", props: [["mountain", -4, -14, 0.9], ["fire-bush", 6, -2, 1.3], ["rocks", 16, 8], ["sheep", -16, 8, 0.8, 0.5], ["sheep", -12, 13, 0.7, 0.3]],
+    fx: [{ kind: "fire", at: [6, 3, -2], size: 2.4, count: 160 }, { kind: "glow", at: [6, 9, -2], color: "#ffcf70" }], cam: "push",
+    cast: [{ role: "moses", label: "Moses, his sandals off", at: [-9, 8], turn: 0.6 }] },
+  israelites: { sky: ["#7a9ad0", "#ffe2b0"], ground: "sand", props: [["tent", -16, -8, 0.8], ["tent", 14, -10, 0.7, 0.6], ["tent", -4, -16, 0.6, -0.3], ["palm", 19, 6, 0.8]],
+    fx: [{ kind: "frost", grow: true }, { kind: "pillar", at: [10, 0, -22], count: 18 }, { kind: "quail", at: [0, 14, -4], from: 0.45 }], cam: "orbit",
+    cast: [{ role: "people", label: "God's people, gathering manna", at: [2, 6] }] },
+  joshua: { sky: DESERT, ground: "sand", props: [["city-wall", 0, -12, 1, 0, 0, { fall: 0.62 }], ["ark-covenant", 6, 4, 0.9], ["brook", -14, 10, 0.9, 0.9], ["rocks", 18, 10]],
+    fx: [{ kind: "notes", at: [8, 8, 6], from: 0.15, until: 0.7 }, { kind: "dust", at: [0, 2, -12], from: 0.62, count: 90 }], cam: "pan",
+    cast: [{ role: "joshua", label: "Joshua", at: [-8, 4], turn: 0.3 }, { role: "priests", label: "Priests with trumpets", at: [14, 4], turn: -0.4 }] },
+  ruth: { sky: DUSK, ground: "field", props: [["barley", -14, -10], ["barley", -2, -14], ["barley", 10, -12], ["barley", 18, -2, 0.9], ["barley", -20, -2, 0.8],
+      ["sheaf", 14, 6], ["sheaf", 17, 11, 0.9], ["sheaf", -1, -6, 0.9], ["hill", -8, -24]],
+    fx: [{ kind: "light", at: [-34, 10, -40], color: "#ffb060" }, { kind: "sparkle", at: [2, 6, 2], color: "#ffe6a0" }], cam: "push",
+    cast: [{ role: "ruth", label: "Ruth", at: [5, 6], turn: -0.3 }, { role: "naomi", label: "Naomi", at: [-8, 6], turn: 0.4 }] },
+  samuel: { sky: INSIDE, ground: "floor", props: [["curtain", 0, -14, 1], ["ark-covenant", 0, -8, 1], ["lampstand", 13, -8, 1.1], ["mat", -12, 10]],
+    fx: [{ kind: "glow", at: [13, 13, -8], color: "#ffcf70" }, { kind: "glow", at: [0, 9, -8], color: "#fff6c0", from: 0.3 }, { kind: "sparkle", at: [0, 8, -8], color: "#fff6c0", from: 0.3 }], cam: "push",
+    cast: [{ role: "samuel", label: "Samuel, listening", at: [-9, 6], turn: 0.5, look: "left" }] },
+  jesse: { sky: DUSK, ground: "field", props: [["stump", 6, -6, 1.1], ["shoot", 6, -6, 1.1, 0, 0.35, { y: 8 }], ["sheep", -16, 8, 0.8, 0.4], ["sheep", 14, 10, 0.8, -0.6], ["sheep", 18, 2, 0.7],
+      ["olive", 16, -14, 0.35], ["olive", -16, -12, 0.3], ["house", -6, -22, 0.6], ["house", 6, -24, 0.5], ["hill", 0, -28]],
+    fx: [{ kind: "light", at: [7, 24, -6], color: "#e8ffd0", from: 0.4 }, { kind: "sparkle", at: [7, 17, -6], color: "#d8ffb0", from: 0.4 }], cam: "push",
+    cast: [{ role: "jesse", label: "Jesse, the shepherd of Bethlehem", at: [-10, 10], turn: 0.6, look: "up" }] },
+  "young-david": { sky: DAY, ground: "grass", props: [["hill", -6, -20, 1.4], ["brook", 8, 12, 1.1, -0.4], ["stones", 2, 8, 1.8], ["sheep", -14, -4], ["sheep", 14, -8], ["sheep", -8, -12, 0.8], ["sheep", 18, 2, 0.8], ["olive", -18, 8, 0.3]],
+    fx: [{ kind: "sparkle", at: [2, 2, 6], color: "#ffffff" }], cam: "orbit",
+    cast: [{ role: "david", label: "David, the shepherd boy", at: [-4, 4], turn: 0.3 }] },
   "king-david": { sky: DUSK, ground: "stone", props: [["king-david", 0, -4, 1.6], ["pillar", -14, -10], ["pillar", 14, -10]], fx: [{ kind: "notes", at: [0, 12, -4] }], cam: "push",
     cast: [{ role: "david", label: "King David", at: [-6, 6] }] },
   solomon: { sky: DAY, ground: "stone", props: [["solomon", 0, -6, 2]], fx: [{ kind: "glow", at: [0, 14, -6], color: "#fff3c0" }, { kind: "sparkle", at: [0, 20, -6], color: GOLD }], cam: "rise",
@@ -205,6 +216,65 @@ const SETTING = {
     for (const [x, y, z] of [[6, 8, 0], [12, 9, 0], [9, 13, 0], [9, 10, 4]]) { v.ellipsoid(x, y, z + 2.5, 2.6, 2.4, 2.8, tex("#c8a878", 0.08)); v.set(x, y, z + 5.6, "#7a5a3a"); }
     for (let i = 0; i < 10; i++) v.set(3 + hash(i, 1, 4) * 14, 3 + hash(4, i, 1) * 4, 0, "#e8c84a"); // spilled grain
   }),
+  // ── week 2 (Dec 18) ──
+  mountain: () => piece(48, (v) => { // Mount Sinai: a rocky peak, red-brown in layers
+    for (let z = 0; z <= 30; z++) {
+      const r = 22 * (1 - z / 32);
+      v.disc(24 + Math.round(Math.sin(z / 4) * 1.5), 24, z, r, (x, y) => shade(z % 5 < 2 ? "#8a6a5a" : "#a08070", 0.9 + hash(x, y, z) * 0.2), r > 3 ? r - 3 : 0);
+    }
+    v.disc(24, 24, 0, 19, tex("#8a6a5a", 0.1));
+  }),
+  "fire-bush": () => piece(20, (v) => { // the bush that burns and is not burnt up: green leaves (the fire is an effect)
+    for (let i = 0; i < 9; i++) v.ball(6 + hash(i, 2, 7) * 8, 7 + hash(7, i, 2) * 6, 3 + hash(i, 7, 2) * 5, 2.6, (x, y, z) => shade(hash(x, y, z) > 0.8 ? "#6fc04a" : "#3f8f3f", 0.9 + hash(z, x, y) * 0.2));
+    for (let z = 0; z <= 3; z++) v.set(10, 10, z, "#6a4a2a");
+  }),
+  "city-wall": () => piece(48, (v) => { // Jericho: a mud-brick wall with two towers, battlements and a gate
+    const brick = (x, y, z) => shade((x + (z % 2) * 2) % 4 === 0 ? "#b08a5a" : "#c8a070", 0.93 + hash(x, y, z) * 0.12);
+    v.box(4, 20, 0, 43, 25, 13, brick);
+    for (let x = 4; x <= 43; x += 3) v.box(x, 20, 14, x + 1, 25, 15, brick);
+    for (const x0 of [2, 36]) { v.box(x0, 18, 0, x0 + 9, 27, 19, brick); for (let x = x0; x <= x0 + 9; x += 3) v.box(x, 18, 20, x + 1, 27, 21, brick); v.box(x0 + 4, 17, 13, x0 + 5, 17, 15, "#3a2414"); }
+    v.box(21, 19, 0, 26, 19, 8, "#5a3a1e"); v.box(22, 18, 0, 25, 18, 7, "#6b4a2b"); // the gate, shut
+  }),
+  "ark-covenant": () => piece(16, (v) => { // the Ark of the Covenant: a gold chest, two cherubim on the lid, carrying poles
+    v.box(4, 6, 2, 11, 9, 5, GOLD); v.box(3, 5, 6, 12, 10, 6, "#f2d36a");
+    for (const [x, d] of [[5, 1], [10, -1]]) { v.box(x, 7, 7, x, 8, 9, GOLD); v.set(x + d, 7, 9, "#f2d36a"); v.set(x + 2 * d, 7, 10, "#f2d36a"); }
+    for (const y of [5, 10]) v.line([0, y, 3], [15, y, 3], "#7a5230");
+  }),
+  barley: () => piece(16, (v) => { // a patch of ripe barley: thin stalks, each with a bearded head
+    for (let i = 0; i < 34; i++) {
+      const x = 1 + hash(i, 1, 6) * 14, y = 1 + hash(6, i, 1) * 14, h = 7 + Math.round(hash(i, 6, 1) * 4), lean = hash(1, 6, i) > 0.5 ? 1 : 0;
+      for (let z = 0; z < h; z++) v.set(x + (z > h - 3 ? lean : 0), y, z, z < 3 ? "#9aa84a" : "#d8b850");
+      v.set(x + lean, y, h, "#f2d36a"); v.set(x + lean, y, h + 1, "#e8c860");
+    }
+  }),
+  sheaf: () => piece(12, (v) => { // a tied sheaf standing up, the heads spreading at the top
+    for (let z = 0; z <= 8; z++) v.disc(6, 6, z, z < 3 ? 2 : z < 6 ? 1.6 : 1 + (z - 5) * 0.8, z >= 7 ? "#f2d36a" : tex("#d8b850", 0.08));
+    v.disc(6, 6, 4, 1.8, "#8a5a2e");
+  }),
+  lampstand: () => piece(16, (v) => { // the lamp of God (1 Samuel 3:3): gold, seven lamps lit
+    v.disc(8, 8, 0, 3, GOLD); v.box(8, 8, 1, 8, 8, 10, GOLD);
+    for (const d of [2, 4, 6]) for (const s of [-1, 1]) { v.line([8, 8, 4], [8 + s * d, 8, 6 + d / 2], GOLD); v.box(8 + s * d, 8, 6 + d / 2, 8 + s * d, 8, 10, GOLD); v.set(8 + s * d, 8, 11, "#ffcf3a"); v.set(8 + s * d, 8, 12, "#fff3a0"); }
+    v.set(8, 8, 11, "#ffcf3a"); v.set(8, 8, 12, "#fff3a0");
+  }),
+  curtain: () => piece(48, (v) => { // the house of the Lord at night: two pillars and the great curtain, blue, purple and scarlet
+    const weave = (x, y, z) => shade(["#2f4f9a", "#5a2f7a", "#9a2a3a"][Math.floor(x / 4) % 3], 0.75 + hash(x, y, z) * 0.12);
+    v.box(8, 26, 0, 39, 27, 24, weave);
+    for (let x = 10; x <= 37; x += 9) v.set(x, 25, 16, "#c8a040");
+    for (const x of [4, 42]) v.box(x, 24, 0, x + 2, 28, 26, tex("#8a7a62", 0.06));
+    v.box(3, 24, 27, 45, 28, 28, tex("#6a5a48", 0.06));
+  }),
+  stump: () => piece(24, (v) => { // the stump of Jesse: cut low, its rings showing, roots spreading
+    for (let z = 0; z <= 7; z++) v.disc(12, 12, z, 6 - (z > 5 ? 0.5 : 0), (x, y) => (z === 7 ? (Math.round(Math.hypot(x - 12, y - 12)) % 2 ? "#c8a070" : "#a8804a") : shade("#5a3a22", 0.85 + hash(x, y, z) * 0.3)));
+    for (let a = 0; a < 6; a++) { const t = a * 1.05 + 0.3; v.line([12 + Math.cos(t) * 5, 12 + Math.sin(t) * 5, 1], [12 + Math.cos(t) * 10, 12 + Math.sin(t) * 10, 0], "#4a2e1a"); }
+  }),
+  shoot: () => piece(16, (v) => { // the new shoot (Isaiah 11:1): bright green, leaves, a white blossom
+    for (let z = 0; z <= 10; z++) v.set(8 + (z > 6 ? 1 : 0), 8, z, "#5ac04a");
+    for (const [x, z, d] of [[7, 4, -1], [10, 6, 1], [7, 8, -1], [10, 9, 1]]) { v.set(x, 8, z, "#7ad85a"); v.set(x + d, 8, z + 1, "#7ad85a"); v.set(x, 7, z, "#5ac04a"); }
+    v.ball(9, 8, 12, 1.2, "#ffffff"); v.set(9, 7, 12, "#f2d36a");
+  }),
+  stones: () => piece(12, (v) => { // five smooth stones from the brook (1 Samuel 17:40)
+    for (const [x, y] of [[3, 4], [6, 3], [9, 5], [4, 8], [8, 8]]) v.ellipsoid(x, y, 0.5, 1.4, 1.1, 0.9, tex("#a8a8a0", 0.08));
+  }),
   stable: () => piece(40, (v) => {
     for (const x of [4, 35]) for (const y of [6, 30]) v.box(x, y, 0, x + 1, y + 1, 18, tex("#6a4a2a", 0.08));
     for (let z = 18; z <= 24; z++) { const t = z - 18; v.box(2 + t, 4, z, 37 - t, 33, z, z % 2 ? tex("#8a6a42", 0.08) : tex("#c8a868", 0.08)); }
@@ -224,5 +294,5 @@ export function buildGround(kind) {
 }
 
 /** Every model a scene needs: [{ name, x, z, scale, turn }]. */
-export const sceneProps = (id) => (SCENES[id]?.props ?? []).map(([name, x, z, scale = 1, turn = 0, from = 0]) => ({ name, x, z, scale, turn, from }));
+export const sceneProps = (id) => (SCENES[id]?.props ?? []).map(([name, x, z, scale = 1, turn = 0, from = 0, { y = 0, fall = 0 } = {}]) => ({ name, x, z, scale, turn, from, y, fall }));
 

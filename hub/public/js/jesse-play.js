@@ -141,7 +141,7 @@ function halo(color, r, opacity) {
 }
 
 /** One effect of a scene: { obj, update(seconds) }. */
-export function effect({ kind, at = [0, 10, 0], color = "#fff3a0", count, grow = false }) {
+export function effect({ kind, at = [0, 10, 0], color = "#fff3a0", count, grow = false, size = 1 }) {
   const THREE = T(), [ax, ay, az] = at;
   if (kind === "stars") {
     const n = count ?? 180, pos = new Float32Array(n * 3);
@@ -171,7 +171,7 @@ export function effect({ kind, at = [0, 10, 0], color = "#fff3a0", count, grow =
   });
   if (kind === "fire") return swarm(count ?? 40, ["#fff3a0", "#ffcf3a", "#ff8a1e", "#e8401e"], (i, s) => {
     const k = (rnd(i, 10) + s * (0.7 + rnd(i, 11) * 0.6)) % 1;
-    return [ax + (rnd(i, 12) - 0.5) * 4 * (1 - k) + Math.sin(s * 6 + i) * 0.4, ay + k * 9, az + (rnd(i, 13) - 0.5) * 4 * (1 - k), 1.3 * (1 - k)];
+    return [ax + (rnd(i, 12) - 0.5) * 4 * size * (1 - k) + Math.sin(s * 6 + i) * 0.4, ay + k * 9 * size, az + (rnd(i, 13) - 0.5) * 4 * size * (1 - k), 1.3 * Math.sqrt(size) * (1 - k)];
   });
   if (kind === "dust") return swarm(count ?? 44, ["#d8bc8a", "#c8a878", "#e8d4a8"], (i, s) => {
     const k = (rnd(i, 14) + s * 0.25) % 1, a = rnd(i, 15) * 6.28, r = 2 + k * 16;
@@ -197,6 +197,29 @@ export function effect({ kind, at = [0, 10, 0], color = "#fff3a0", count, grow =
     const a = rnd(i, 24) * 6.28 + s * (0.5 + rnd(i, 25) * 0.4), r = 10 + rnd(i, 26) * 18;
     return [ax + Math.cos(a) * r, ay + rnd(i, 27) * 10 + Math.sin(s * 2 + i) * 1.5, az + Math.sin(a) * r * 0.5, 0.7 + 0.4 * Math.abs(Math.sin(s * 9 + i))];
   });
+  if (kind === "frost") { // manna on the ground like frost (Exodus 16:14): more and more white flakes as the morning goes on
+    const n = count ?? 320, sw = swarm(n, ["#ffffff", "#f4f0e4", "#fbfaf2"], (i) => {
+      const a = rnd(i, 50) * 6.28, r = Math.sqrt(rnd(i, 51)) * 22;
+      return [Math.cos(a) * r, 0.15, Math.sin(a) * r, 0.55 + rnd(i, 52) * 0.35];
+    });
+    const base = sw.update;
+    return { obj: sw.obj, update: (s, k = 1) => { base(s); sw.obj.count = Math.ceil(n * (grow ? 0.05 + 0.95 * Math.min(1, k * 1.3) : 1)); } };
+  }
+  if (kind === "quail") return swarm(count ?? 16, ["#8a6a4a", "#a8885a", "#6a4a30"], (i, s) => { // quail flying in low, over the camp
+    const a = rnd(i, 53) * 6.28 + s * (0.35 + rnd(i, 54) * 0.3), r = 6 + rnd(i, 55) * 16;
+    return [ax + Math.cos(a) * r, ay + rnd(i, 56) * 6 + Math.sin(s * 3 + i), az + Math.sin(a) * r * 0.6, 0.8 + 0.4 * Math.abs(Math.sin(s * 11 + i))];
+  });
+  if (kind === "pillar") { // the pillar of cloud (Exodus 13:21): a tall column of soft puffs, slowly turning
+    const g = new THREE.Group(), puff = new THREE.IcosahedronGeometry(1, 3), puffs = [];
+    const mat = new THREE.MeshLambertMaterial({ color: "#ffffff", emissive: new THREE.Color("#8a8a90"), transparent: true, opacity: 0.94 });
+    for (let i = 0; i < (count ?? 26); i++) {
+      const m = new THREE.Mesh(puff, mat), h = i * 1.6, r = 2.6 + rnd(i, 57) * 1.6 + h * 0.03;
+      m.userData = { a: rnd(i, 58) * 6.28, h, r, d: 1.2 + rnd(i, 59) * 1.4 };
+      g.add(m); puffs.push(m);
+    }
+    g.position.set(ax, ay, az);
+    return { obj: g, update: (s) => { for (const m of puffs) { const { a, h, r, d } = m.userData, t = a + s * 0.3; m.position.set(Math.cos(t) * d, h + 2, Math.sin(t) * d); m.scale.setScalar(r * (1 + Math.sin(s + h) * 0.05)); } } };
+  }
   if (kind === "clouds") { // round, fluffy clouds (his note, Dec 18): clumps of soft puffs that drift and breathe
     const g = new THREE.Group(), puff = new THREE.IcosahedronGeometry(1, 3), puffs = [];
     const mat = new THREE.MeshLambertMaterial({ color: "#ffffff", emissive: new THREE.Color("#7a7a90"), transparent: true, opacity: 0.96 });
@@ -298,13 +321,15 @@ export function storyScene(id, his = {}) {
   const ground = new THREE.Group(); ground.position.y = -1; scene.add(ground);
   const taken = []; // the floor each prop stands on, so people can step clear of it
   const later = []; // props that appear partway through the story: [group, from, scale]
+  const falls = []; // props that fall down flat partway through (Jericho's walls): [group, fall, scale]
   for (const p of sceneProps(id)) {
     const cells = cellsOf(p.name);
     if (!cells) continue;
     const g = new THREE.Group(), lo = Math.min(...cells.map((c) => c[1])) - 0.5;
     if (WATER.has(p.name)) { const w = water(cells, p, groundCells); g.add(w.obj); moving.push(w.update); }
     else { const m = GLOW.has(p.name) ? glowOf(cells) : finishOf(cells); m.position.y = -lo; g.add(m); }
-    g.scale.setScalar(p.scale); g.position.set(p.x, WATER.has(p.name) ? -0.7 : 0, p.z); g.rotation.y = p.turn;
+    g.scale.setScalar(p.scale); g.position.set(p.x, WATER.has(p.name) ? -0.7 : p.y, p.z); g.rotation.y = p.turn;
+    if (p.fall) falls.push([g, p.fall, p.scale]);
     scene.add(g);
     if (p.from) { later.push([g, p.from, p.scale]); g.visible = false; }
     const box = footprint(cells, p.scale, p.x, p.z, p.turn);
@@ -329,6 +354,11 @@ export function storyScene(id, his = {}) {
     camera.position.set(...p); camera.lookAt(...t); camera.updateMatrixWorld();
     for (const m of moving) m(seconds);
     for (const f of fx) { f.obj.visible = k >= f.from && k < f.until; if (f.obj.visible) f.update(seconds, k); }
+    for (const [g, fall, sc] of falls) { // down flat: squashed to rubble with a shake, the dust rising from it
+      const e = ease(Math.min(1, Math.max(0, (k - fall) / 0.18)));
+      g.scale.set(sc * (1 + e * 0.08), sc * Math.max(0.12, 1 - e * 0.88), sc * (1 + e * 0.15));
+      g.rotation.z = e > 0 && e < 1 ? Math.sin(seconds * 40) * 0.01 : 0;
+    }
     for (const [g, from, sc] of later) { const e = grow(k, from); g.visible = e > 0; g.scale.setScalar(sc * Math.max(0.001, ease(e))); }
   };
   update(0, 0);

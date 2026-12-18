@@ -1468,8 +1468,10 @@ def in_front(frames, things):
 
 
 def staff_for(frames, side=1, crook=True, color=ROD):
-    """A tall staff in one hand, just in front of it, reaching above the head; a shepherd's crook bends forward at the top."""
+    """A tall staff in one hand, just in front of it, reaching above the head; a shepherd's crook bends forward at the top.
+    It stands one voxel out from the hand, so it doesn't run into the ear from the front (his note, Dec 18)."""
     hx, hy, hz = one_hand(frames[0], side)
+    hx += side
     top = max(head_at(f)[0] for f in frames)
     pole = [(hx, hy - 1, z, color) for z in range(0, top + 1)]
     if crook: pole += [(hx, hy - 2, top + 1, color), (hx, hy - 3, top + 1, color), (hx, hy - 3, top, color)]

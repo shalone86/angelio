@@ -27,6 +27,11 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 | **Water set into the ground** | The ground under a brook drops one step into a riverbed; the water is a thin see-through shiny layer whose colors ripple downstream with white glints. | `water()` in `jesse-play.js` (props in `WATER`) |
 | **See-through glowing light** | A rainbow: each band unshaded (so it glows) and half see-through, with a faint wider glow around it. | `glowOf()` in `jesse-play.js` (props in `GLOW`) |
 | **Fluffy clouds** | Clumps of round, soft puffs (not cubes) that drift and gently breathe. | `effect()` clouds in `jesse-play.js` |
-| **Little cube swarms** | Fish leaping, birds, sparkles, angels' light going up and down: many small glowing cubes, each on its own path. | `swarm()` / `effect()` in `jesse-play.js` |
+| **Walls fall down flat** | A prop with `{ fall: 0.62 }` squashes to rubble with a little shake at that moment, while a dust effect starts then too (Jericho). | `falls` in `storyScene`, `jesse-play.js` |
+| **Raise a prop** | `{ y: 8 }` sets a prop up off the ground, so one can sit on another (the shoot on Jesse's stump, growing in with `from`). | prop options, `jesse-scenes.js` |
+| **Frost on the ground** | Little white flakes over the ground that keep spreading as the scene plays (`grow: true`): manna in the morning. | `effect()` frost |
+| **Pillar of cloud** | A tall column of soft puffs, slowly turning. | `effect()` pillar |
+| **Bigger fire** | `size` stretches the fire effect wider and taller (the burning bush). | `effect()` fire |
+| **Little cube swarms** | Fish leaping, birds, quail, sparkles, angels' light going up and down: many small glowing cubes, each on its own path. | `swarm()` / `effect()` in `jesse-play.js` |
 | **Camera moves** | push, orbit, rise, pan, tilt (looks up at the sky, ground stays in view), ladder. | `storyCamera()` in `jesse-play.js` |
 | **Cut away** | Jump from the classroom to a whole other place and back. | `workshop/three/README.md` |
