@@ -61,12 +61,13 @@ const ITEM_KIND = { taper: "everyday", votive: "everyday", basket: "everyday", b
   cross: "liturgical", censer: "liturgical", ripidion: "liturgical" };
 /** How big an item looks in the hands, as a share of the holder's height. */
 const HOLD_SIZE = { taper: 0.45, votive: 0.2, basket: 0.28, bouquet: 0.3, bread: 0.2, cross: 0.95, censer: 0.42, ripidion: 0.9,
-  "prop-lantern": 0.32, "prop-dove": 0.3, animal: 0.38, "prop-monstrance": 0.42 };
+  "prop-porter-candle-box": 0.3, "prop-porter-book": 0.28, "prop-porter-flour-sack": 0.34, "prop-lantern": 0.32, "prop-dove": 0.3, animal: 0.38, "prop-monstrance": 0.42 };
 
 export function holdKind(pieceIn) {
   const p = asPiece(pieceIn);
   if (!p) return null;
   if (p.item) return ITEM_KIND[p.item] ?? "everyday";
+  if (p.carry) return "everyday"; // Mass Porter's box of candles, book and sack of flour
   if (p.id === "prop-lantern" || p.id === "prop-dove" || isSmallAnimal(p)) return "everyday";
   if (p.id === "prop-monstrance") return "holy";
   return null; // too big

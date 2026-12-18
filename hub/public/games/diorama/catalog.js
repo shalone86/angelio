@@ -550,6 +550,20 @@ export const PIECES = [
     vox: ["diorama-ripidion"], blurb: "A shining golden fan with a seraph.", sound: "chime",
   },
 
+  // ── Mass Porter's carried props (3): held like the things above. Made in js/carry-props.js; his upload with the same slug (porter-<kind>) wins. ──
+  {
+    id: "prop-porter-candle-box", name: "Box of Candles", category: "items", rarity: "common", carry: "candle-box", plural: "boxes of candles", fit: [6, 6],
+    vox: ["porter-candle-box"], blurb: "A crate of beeswax candles for the church.", sound: "chime",
+  },
+  {
+    id: "prop-porter-book", name: "Book", category: "items", rarity: "common", carry: "book", plural: "books", fit: [4, 6],
+    vox: ["porter-book"], blurb: "A red prayer book with a golden cross.", sound: "pop",
+  },
+  {
+    id: "prop-porter-flour-sack", name: "Sack of Flour", category: "items", rarity: "common", carry: "flour-sack", plural: "sacks of flour", fit: [6, 8],
+    vox: ["porter-flour-sack"], blurb: "A sack of flour for the bakery.", sound: "pop",
+  },
+
   // ── Decorations (5) for the glowing spots on every backdrop (spots.js); they go on the floor too. Made in items.js. ──
   {
     id: "decor-wreath", name: "Wreath", category: "props", rarity: "common", item: "wreath", plural: "wreaths", fit: [7, 8],

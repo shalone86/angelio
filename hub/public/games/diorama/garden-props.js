@@ -221,7 +221,11 @@ export function gardenVox(kind) {
 
 /** The same prop as a model like readVox gives ({ vox: { frames, palette } }), for the diorama's voxel renderer. */
 export function gardenModel(kind) {
-  const v = gardenVox(kind);
+  return voxModel(gardenVox(kind));
+}
+
+/** Any { size, voxels: [[x, y, z, "#hex"]] } prop as a model for the voxel renderer (also the carried props, js/carry-props.js). */
+export function voxModel(v) {
   if (!v) return null;
   const palette = [], idx = new Map();
   const voxels = v.voxels.map(([x, y, z, c]) => {

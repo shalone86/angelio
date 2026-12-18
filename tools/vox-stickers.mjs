@@ -11,6 +11,7 @@ import { FOOD_CATALOG, buildFood } from "../hub/public/js/food-voxels.js";
 import { writeVox } from "../hub/public/js/voxwrite.js";
 import { belfryVox } from "../hub/public/games/diorama/belfry-props.js";
 import { gardenVox } from "../hub/public/games/diorama/garden-props.js";
+import { carryVox } from "../hub/public/js/carry-props.js";
 import { PIECES } from "../hub/public/games/diorama/catalog.js";
 import { PUBLISHED_VARIATIONS } from "../hub/public/js/published-variations.js";
 
@@ -97,6 +98,12 @@ export const GARDEN_STICKERS = [
   { slug: "garden-snowman", kind: "snowman", name: "Snowman" },
   { slug: "garden-present", kind: "present", name: "Present" },
   { slug: "garden-hourglass", kind: "hourglass", name: "Hourglass" },
+];
+// Mass Porter's carried props, made in code (hub/public/js/carry-props.js) until he uploads his.
+export const CARRY_STICKERS = [
+  { slug: "porter-candle-box", kind: "candle-box", name: "Box of Candles" },
+  { slug: "porter-book", kind: "book", name: "Book" },
+  { slug: "porter-flour-sack", kind: "flour-sack", name: "Sack of Flour" },
 ];
 
 // Mass Porter's visitors (16): the same people as the diorama pieces "porter-*": idle pose, same hair/skin/eyes look.
@@ -236,9 +243,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const { size, voxels } = gardenVox(g.kind);
     writeFileSync(join(OUT_DIR, `${g.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: g.name, rawColor: true, outsideOnly: true }), "utf8");
   }
+  for (const c of CARRY_STICKERS) {
+    const { size, voxels } = carryVox(c.kind);
+    writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
+  }
   for (const v of PORTER_STICKERS) {
     const bytes = readFileSync(join(ROOT, "hub", "public", "studio", "variations", `${v.file}.vox`));
     writeFileSync(join(OUT_DIR, `${v.slug}.svg`), renderVoxSvg(bytes, { name: v.name, look: v.look }), "utf8");
   }
-  console.log(`Generated ${VOX_MANIFEST.length + foods.length + BELFRY_STICKERS.length + GARDEN_STICKERS.length + PORTER_STICKERS.length} voxel stickers in ${OUT_DIR}`);
+  console.log(`Generated ${VOX_MANIFEST.length + foods.length + BELFRY_STICKERS.length + GARDEN_STICKERS.length + CARRY_STICKERS.length + PORTER_STICKERS.length} voxel stickers in ${OUT_DIR}`);
 }

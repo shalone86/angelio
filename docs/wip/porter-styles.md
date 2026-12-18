@@ -3,8 +3,8 @@
 **Status (Dec 18, evening):** his review answers are all built on branch `claude/intelligent-mendel-zw4z4h`, NOT on main. `npm test`: all 24 pass.
 Review page updated to show them: https://claude.ai/artifact/NVqGmNJr5s4q7TR46nukto (artifact `ae167c69-2556-4a66-85cb-e225373ec598`,
 version `1797633799-ad0e`; source `docs/wip/porter-review/`, `node docs/wip/porter-review/build.mjs docs/wip/porter-review/dist origin/main`, then publish the files in `dist/`).
-**Next step:** ask him before merging to main (`git fetch origin main`, merge, set sw VERSIONs above both). Then picoparish ROADMAP, then the next game.
-**Left over:** flour sack, candle box and book are not in the diorama or stickers; the grid title says "🎨 Your porter" (needs a `kit/` change);
+**Next step:** Porter and the garden props are on main (Dec 18, `9e8dd66`). The three carried props are on the branch only: ask before pushing them to main. Then the next game.
+**Left over:** (flour sack, candle box and book: now in the diorama and stickers, on the branch) the grid title says "🎨 Your porter" (needs a `kit/` change);
 the review page's two menu pictures are from before the two new porters; no full round played in the real app, no real phone.
 
 ## His answers (Dec 18)

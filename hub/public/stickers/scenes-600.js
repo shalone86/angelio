@@ -389,4 +389,5 @@ export const GROW_PROPS = [
   { need: 482, items: ["vox:porter-cold", "vox:porter-choir", "vox:porter-room", "vox:porter-slip"] },
   { need: 490, items: ["vox:porter-family", "vox:porter-bread", "vox:porter-delivery"] },
   { need: 498, items: ["vox:porter-novice", "vox:porter-cat"] },
+  { need: 506, items: ["vox:porter-candle-box", "vox:porter-book", "vox:porter-flour-sack"] },
 ];
