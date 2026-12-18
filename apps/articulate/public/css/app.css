@@ -297,9 +297,11 @@ body:has(.bottom-bar) .foot { padding-bottom: 18px; }
 .flip-btn {
   display: flex; flex: 1; max-width: 560px;
   font-size: 1.15rem; font-weight: 800; padding: 14px 18px; border-radius: var(--radius);
-  background: var(--cat, currentColor); color: var(--on-cat, var(--accent-ink)); border-color: var(--accent-border, var(--cat, currentColor));
+  /* Outside a colored screen there is no --cat: fall back to the accent color, never to the text
+     color (that painted the label the same color as the button, so it looked blank). */
+  background: var(--cat, var(--accent)); color: var(--on-cat, var(--accent-ink)); border-color: var(--accent-border, var(--cat, var(--accent)));
 }
-.flip-btn:hover { background: var(--cat, currentColor); filter: brightness(1.08); }
+.flip-btn:hover { background: var(--cat, var(--accent)); filter: brightness(1.08); }
 .flip-btn.nudge { animation: nudge 1.4s ease-in-out 3; }
 @keyframes nudge { 50% { transform: scale(1.03); box-shadow: 0 0 0 8px color-mix(in srgb, var(--cat, currentColor) 28%, transparent); } }
 
