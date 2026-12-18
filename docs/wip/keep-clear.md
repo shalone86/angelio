@@ -9,7 +9,7 @@ server; asked him what he saw there.
 
 ![The entrance from close by](../img/usher-entrance-close.png)
 
-**Candle Rack (Dec 18, on the branch, waiting for his go-ahead):** at the Liturgy the priest and server leave their
+**Candle Rack (Dec 18, merged to main, his go-ahead):** at the Liturgy the priest and server leave their
 spots, a server comes out of each deacon's door and the priest out of the royal doors; a tap goes to the nearest of
 candle / big candle / helper (`nearestTap`); the Roman helpers walk round the altar, ambo, chairs and credence table
 (`ROMAN_FURNITURE`, in play only).
