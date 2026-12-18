@@ -829,8 +829,16 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
     }
     pewGlow.forEach((m) => { m.material.opacity = m.userData.on ? 0.35 + 0.2 * Math.sin(time * 5) : 0; });
     for (const d of royal) { d.open += ((doorsOpen ? 1 : 0) - d.open) * Math.min(1, dt * 2.5); d.pivot.rotation.y = -d.side * d.open * 1.5; }
+    if (closeT != null) { // the style pop-up: the camera circles the usher slowly, so the whole outfit shows
+      closeT += dt;
+      const u = laneFor().usher.g.position, ang = 0.4 + closeT * 0.5;
+      cam.position.set(u.x + Math.sin(ang) * 15, u.y + 8, u.z + Math.cos(ang) * 15); cam.lookAt(u.x, u.y + 4.2, u.z);
+    }
     R.render(scene, cam);
   }
+  let closeT = null;
+  /** The camera close up on the usher (the style pop-up, app.js). */
+  function closeUp() { cam.clearViewOffset(); cam.updateProjectionMatrix(); closeT = 0; }
   /** Which pew is under a point on the screen, or null. */
   function pick(px, py) {
     const rect = canvas.getBoundingClientRect();
@@ -849,6 +857,6 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
 
   /** Where each pew's button goes on screen: just beyond its wall end, at seat height. */
   const pewButton = (pew) => { const s = seatSpot(pew, SEATS - 1); return screenOf(s.x + (s.x < 0 ? -4.2 : 4.2), 2.5, s.z); };
-  return { update, resize, pick, sync, family, walkTo, walkHome, personLeave, procession, pewButton, screenOf, stayers, usherAt: (side) => { const u = laneFor(side).usher; return screenOf(u.g.position.x, 11, u.g.position.z); },
+  return { update, resize, closeUp, pick, sync, family, walkTo, walkHome, personLeave, procession, pewButton, screenOf, stayers, usherAt: (side) => { const u = laneFor(side).usher; return screenOf(u.g.position.x, 11, u.g.position.z); },
     pewScreen: (pew) => { const s = seatSpot(pew, 2); return screenOf(s.x, 6, s.z); }, hasModels: () => Object.keys(models), dispose: () => { R.dispose(); R.forceContextLoss?.(); } };
 }

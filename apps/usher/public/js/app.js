@@ -46,6 +46,19 @@ const progressId = (st) => st.progress ?? `usher-${st.id}`;
 const bestKey = (st, two = false) => (two ? `best2-${st.id}` : st.id === "sunday" ? "best" : `best-${st.id}`); // two players keep their own best
 const starsOf = (st) => S.progress(progressId(st)).stars;
 const starsById = (id) => starsOf(stageById(id));
+// The style pop-up (kit/unlocks.js): the usher at the doors in that outfit, the camera circling him
+let peekArt = null;
+async function previewOutfit(canvas, item) {
+  peekArt ??= loadModels(MODELS);
+  const models = await peekArt;
+  const last = STAGES.find((st) => st.id === S.settings().lastStage) ?? STAGES[0];
+  const nave = createNave(canvas, { models, rite: last.rite, usherId: myUsher().id, outfitId: item.id });
+  nave.resize({ top: 0, bottom: 0 }); nave.closeUp();
+  let raf = 0, t0 = performance.now();
+  const frame = (t) => { nave.update(Math.min(0.05, (t - t0) / 1000)); t0 = t; raf = requestAnimationFrame(frame); };
+  raf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(raf); nave.dispose(); };
+}
 const myOutfit = () => equippedItem(S, OUTFITS, "outfit", { starsById }) ?? OUTFITS[0];
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 let pendingOutfit = null;
@@ -110,7 +123,7 @@ function viewHome(menu = false) {
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  wireUnlockDock(app, { items: OUTFITS, category: "outfit", S, starsById });
+  wireUnlockDock(app, { items: OUTFITS, category: "outfit", S, starsById, preview: previewOutfit });
   // "Play together": a small chip, a short setup, then a round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
@@ -453,7 +466,7 @@ function viewPlay(stageId) {
           const finishPicks = app.querySelectorAll(".finish .finish-pick");
           const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
           anchor?.insertAdjacentHTML("afterend", outfitPickHtml);
-          outfitPickCtl = wireFinishUnlockPick(app, { items: OUTFITS, category: "outfit", S });
+          outfitPickCtl = wireFinishUnlockPick(app, { items: OUTFITS, category: "outfit", S, preview: previewOutfit });
         }
       }
       if (freshOutfits.length) {

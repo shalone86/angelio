@@ -47,6 +47,23 @@ const progressId = (st) => st.progress ?? `rack-${st.id}`;
 const bestKey = (st) => (st.id === "sunday" ? "best" : `best-${st.id}`);
 const starsOf = (st) => S.progress(progressId(st)).stars;
 const starsById = (id) => starsOf(stageById(id));
+// The style pop-up (kit/unlocks.js): a rack style in the church itself, every candle lit
+let peekArt = null;
+async function previewRack(canvas, item) {
+  peekArt ??= Promise.all([loadModels(MODELS), loadLayout()]);
+  const [models, layout] = await peekArt;
+  const last = stageById(S.settings().lastStage), stage = last && last.layout !== "chapel" && !last.dark ? last : STAGES[0];
+  const hex = stage.color ? COLORS[stage.color] : stage.rite === "byzantine" ? byzantineSeasonOf(new Date()).hex : season.hex;
+  const church = createChurch(canvas, { season, models, rite: stage.rite, hex, layout, rackStyle: item.id });
+  church.resize({ top: 6, bottom: 6 });
+  const g = newGame({ seed: 7, stage });
+  for (const c of g.candles) { c.active = c.lit = true; c.life = 1; }
+  g.over = true; // (no "light me" rings)
+  let raf = 0, t0 = performance.now();
+  const frame = (t) => { church.update(g, Math.min(0.05, (t - t0) / 1000)); t0 = t; raf = requestAnimationFrame(frame); };
+  raf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(raf); church.dispose(); };
+}
 const myRack = () => equippedItem(S, RACKS, "rack", { starsById }) ?? RACKS[0];
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="https://angelio.org/games/">🎮 All the Angelio games</a></p>`;
 let pendingRack = null;
@@ -99,7 +116,7 @@ function viewHome(menu = false) {
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  wireUnlockDock(app, { items: RACKS, category: "rack", S, starsById });
+  wireUnlockDock(app, { items: RACKS, category: "rack", S, starsById, preview: previewRack });
   // "Play together": a small chip, a short setup, then a round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
@@ -416,7 +433,7 @@ function viewPlay(stageId) {
         const rackPickHtml = renderFinishUnlockPick({ items: RACKS, category: "rack", label: "Pick your Candle Rack Style for next time", S, starsById, freshIds: freshRackIds });
         if (rackPickHtml) {
           app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", rackPickHtml);
-          rackPickCtl = wireFinishUnlockPick(app, { items: RACKS, category: "rack", S });
+          rackPickCtl = wireFinishUnlockPick(app, { items: RACKS, category: "rack", S, preview: previewRack });
         }
       }
       if (freshRacks.length) {

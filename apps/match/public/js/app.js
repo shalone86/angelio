@@ -53,6 +53,17 @@ const starsById = (id) => starsOf(stageById(id));
 const mainStageIds = STAGES.filter((st) => !st.endless).map((st) => st.id);
 const myHelper = () => { const h = helperById(S.settings().helper); return helperOpen(h, starsById) ? h : HELPERS[0]; };
 const myDesign = () => { const d = designById(S.settings().cardDesign); return designOpen(d, starsById, mainStageIds) ? d : CARD_DESIGNS[0]; };
+// The style pop-up (kit/unlocks.js): a few cards face down on that table (the tables are the game's own CSS)
+function previewTable(canvas, item) {
+  const view = canvas.parentElement; canvas.remove();
+  const sec = document.createElement("section");
+  sec.className = "match-play"; sec.dataset.table = item.id;
+  sec.style.cssText = "position:absolute;inset:0;height:100%;min-height:0;display:grid;place-items:center;padding:12px;";
+  const back = `<span class="mcard"><span class="mcard-inner"><span class="mcard-face mcard-back"><span class="back-cross">✝</span></span></span></span>`;
+  sec.innerHTML = `<div class="board" style="--cols:4;--rows:2;height:100%;width:100%">${back.repeat(8)}</div>`;
+  view.appendChild(sec);
+  return () => sec.remove();
+}
 const myTable = () => equippedItem(S, TABLES, "table", { starsById }) ?? TABLES[0];
 const myPace = () => (S.settings().playPace === "arcade" ? "arcade" : "calm");
 const PACE_BLURBS = {
@@ -196,7 +207,7 @@ function viewHome(menu = false) {
     if (dPerk) dPerk.innerHTML = `<b>🔒 ${esc(b.dataset.lockedName)}:</b> ${esc(b.dataset.lockedReq)}`;
     speak(b.dataset.lockedReq);
   }));
-  wireUnlockDock(app, { items: TABLES, category: "table", S, starsById });
+  wireUnlockDock(app, { items: TABLES, category: "table", S, starsById, preview: previewTable });
   const pPerk = app.querySelector(".pace-perk");
   app.querySelectorAll("[data-pace]").forEach((b) => b.addEventListener("click", () => {
     const nextPace = b.dataset.pace === "arcade" ? "arcade" : "calm";
@@ -378,7 +389,7 @@ function viewPlay(stageId) {
       const tablePickHtml = renderFinishUnlockPick({ items: TABLES, category: "table", label: "Pick your Table Design for next time", S, starsById, freshIds: freshTableIds });
       if (tablePickHtml) {
         app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", tablePickHtml);
-        tablePickCtl = wireFinishUnlockPick(app, { items: TABLES, category: "table", S });
+        tablePickCtl = wireFinishUnlockPick(app, { items: TABLES, category: "table", S, preview: previewTable });
       }
     }
     if (two) {

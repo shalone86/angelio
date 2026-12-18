@@ -234,6 +234,18 @@ function ensureStyle() {
 .unlock-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .unlock-actions .btn { width: 100%; justify-content: center; margin: 0; }
 .unlock-actions .btn.single { grid-column: 1 / -1; }
+.style-peek-back { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; padding: 16px;
+  background: rgb(15 20 38 / .6); }
+.style-peek { position: relative; width: min(92vw, 380px); border-radius: 22px; padding: 12px 12px 14px; text-align: center;
+  background: linear-gradient(175deg, #fffdf7, #fff4d8); color: #2b2416; border: 3px solid #f0b62a;
+  box-shadow: 0 18px 46px rgb(0 0 0 / .45); animation: unlockPopIn .28s cubic-bezier(.22, .9, .3, 1); }
+.style-peek-view { position: relative; height: min(52vw, 220px); border-radius: 16px; overflow: hidden; display: grid; place-items: center;
+  border: 3px solid #fff; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .35); }
+.style-peek-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.style-peek-view .unlock-preview-icon { position: relative; }
+.style-peek h3 { margin: 10px 0 2px; font-size: 1.15rem; color: #2b2416; }
+.style-peek p { margin: 0 0 10px; font-size: .9rem; font-weight: 700; color: #5b4a2c; line-height: 1.3; }
+.style-peek .btn { width: 100%; justify-content: center; margin: 0; }
 @keyframes unlockPopIn { from { transform: scale(.86) translateY(12px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
 @keyframes unlockWiggle { 0%, 100% { transform: rotate(-3deg) scale(1); } 50% { transform: rotate(3deg) scale(1.06); } }
 @keyframes unlockFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
@@ -246,7 +258,7 @@ function ensureStyle() {
   .unlock-perk { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .kit-toast, .unlock-modal, .unlock-box-btn, .unlock-preview-icon { animation: none; transition: none; }
+  .kit-toast, .unlock-modal, .unlock-box-btn, .unlock-preview-icon, .style-peek { animation: none; transition: none; }
 }
 `;
   document.head.append(s);
@@ -381,6 +393,53 @@ export function mountUnlockReveal(root, { items = [], S, category, onEquip, onCl
   return { close };
 }
 
+// ────────────────────────── Style peek ──────────────────────────
+// Tapping a style shows a little pop-up of how it really looks in the game (the owner's wish, Dec 18: "kids are going
+// to want to see what it actually looks like in game"). The game draws it: `render(canvas, item)` draws its own scene
+// with that style into the canvas and returns a stop function (or a promise of one). Until it has drawn, or if it
+// can't, the style's color and icon show. A tap anywhere closes it.
+let peekClose = null;
+export function showStylePreview(item, { render, locked = false } = {}) {
+  if (typeof document === "undefined" || !item) return { close() {} };
+  ensureStyle();
+  peekClose?.();
+  const back = document.createElement("div");
+  back.className = "style-peek-back";
+  back.innerHTML = `
+    <div class="style-peek" role="dialog" aria-label="${escHtml(item.name)}">
+      <div class="style-peek-view" style="background:${escHtml(item.swatch || "#2b4278")}">
+        <span class="unlock-preview-icon" aria-hidden="true">${item.icon || "✨"}</span>
+      </div>
+      <h3>${item.icon ?? ""} ${escHtml(item.name)}</h3>
+      <p>${locked ? `🔒 ${escHtml(item.goal?.text ?? "Keep playing to unlock!")}` : escHtml(item.blurb ?? "")}</p>
+      <button type="button" class="btn ${locked ? "" : "primary"}">${locked ? "OK" : "👍 Looks good!"}</button>
+    </div>`;
+  document.body.appendChild(back);
+  const view = back.querySelector(".style-peek-view");
+  let stop = null, closed = false;
+  const close = () => {
+    if (closed) return;
+    closed = true; peekClose = null;
+    try { stop?.(); } catch { /* the scene is gone either way */ }
+    back.remove();
+    removeEventListener("keydown", onKey);
+  };
+  const onKey = (e) => { if (e.key === "Escape") close(); };
+  addEventListener("keydown", onKey);
+  back.addEventListener("click", close);
+  peekClose = close;
+  if (typeof render === "function") {
+    const canvas = document.createElement("canvas");
+    canvas.style.opacity = "0"; canvas.style.transition = "opacity .25s";
+    view.appendChild(canvas);
+    Promise.resolve().then(() => render(canvas, item)).then((s) => {
+      if (closed) { try { s?.(); } catch { /* gone */ } return; }
+      stop = s; canvas.style.opacity = "1";
+    }).catch(() => canvas.remove());
+  }
+  return { close };
+}
+
 // ────────────────────────── Home Dock & Finish Picker ──────────────────────────
 
 export function renderUnlockDock({ items, category, label = "Style", S, starsById }) {
@@ -416,7 +475,7 @@ export function renderUnlockDock({ items, category, label = "Style", S, starsByI
     </section>`;
 }
 
-export function wireUnlockDock(root, { items, category, S, starsById, onPick } = {}) {
+export function wireUnlockDock(root, { items, category, S, starsById, onPick, preview } = {}) {
   const dock = root?.querySelector?.(`[data-unlock-dock="${category}"]`);
   if (!dock) return;
   const perk = dock.querySelector("[data-unlock-perk]");
@@ -433,6 +492,7 @@ export function wireUnlockDock(root, { items, category, S, starsById, onPick } =
     if (perk) perk.innerHTML = `<b>${item.icon ?? ""} ${escHtml(item.name)}:</b> ${escHtml(item.blurb ?? "")}`;
     sfx.select();
     if (item.say) speak(item.say);
+    if (preview) showStylePreview(item, { render: preview });
     onPick?.(item);
   }));
   dock.querySelectorAll("[data-unlock-locked]").forEach((btn) => btn.addEventListener("click", () => {
@@ -448,6 +508,7 @@ export function wireUnlockDock(root, { items, category, S, starsById, onPick } =
     }
     sfx.click();
     speak(`${item.name}. ${item.goal?.text ?? ""}`);
+    if (preview) showStylePreview(item, { render: preview, locked: true });
   }));
 }
 
@@ -471,7 +532,7 @@ export function renderFinishUnlockPick({ items, category, label = "Table Design"
     </div>`;
 }
 
-export function wireFinishUnlockPick(root, { items, category, S, onPick } = {}) {
+export function wireFinishUnlockPick(root, { items, category, S, onPick, preview } = {}) {
   const wrap = root?.querySelector?.(`[data-finish-pick-group="${category}"]`);
   if (!wrap) return;
   const sync = (pickedId) => {
@@ -488,6 +549,7 @@ export function wireFinishUnlockPick(root, { items, category, S, onPick } = {}) 
     sync(item.id);
     sfx.select();
     if (item.say) speak(item.say);
+    if (preview) showStylePreview(item, { render: preview });
     onPick?.(item);
   }));
   return { sync };

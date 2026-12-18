@@ -114,7 +114,7 @@ function viewHome(menu = false) {
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  wireUnlockDock(app, { items: GATES, category: "gate", S, starsById: starsFor2 });
+  wireUnlockDock(app, { items: GATES, category: "gate", S, starsById: starsFor2, preview: previewGate });
   // "Play together": a small chip, a short setup (a day, and a porter each), then a round for two: two gates side by side (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
@@ -154,6 +154,18 @@ const starsFor2 = (id) => starsOf(stageById(id));
 /** The porter you picked (if open; else the first). */
 function myPorter() { const p = porterById(S.settings().porter); return porterOpen(p, starsFor2) ? p : PORTERS[0]; }
 /** The gatehouse decoration you picked (if open; else the starter). */
+// The style pop-up (kit/unlocks.js): the gate in that style, with your porter at it
+let peekArt = null;
+async function previewGate(canvas, item) {
+  peekArt ??= loadModels(MODELS);
+  const models = await peekArt;
+  const gate = createGate(canvas, { models, porter: myPorter(), gateStyle: item.id });
+  gate.resize({ top: 4, bottom: 4 });
+  let raf = 0, t0 = performance.now();
+  const frame = (t) => { gate.update(Math.min(0.05, (t - t0) / 1000)); t0 = t; raf = requestAnimationFrame(frame); };
+  raf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(raf); gate.dispose(); };
+}
 const myGate = () => equippedItem(S, GATES, "gate", { starsById: starsFor2 }) ?? GATES[0];
 
 // what to say: most lines once a round, never too close together
@@ -468,7 +480,7 @@ function viewPlay(stageId) {
         const finishPicks = app.querySelectorAll(".finish .finish-pick");
         const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
         anchor?.insertAdjacentHTML("afterend", gatePickHtml);
-        gatePickCtl = wireFinishUnlockPick(app, { items: GATES, category: "gate", S });
+        gatePickCtl = wireFinishUnlockPick(app, { items: GATES, category: "gate", S, preview: previewGate });
       }
       if (freshGates.length) {
         mountUnlockReveal(app, { items: freshGates, S, category: "gate", onEquip: (item) => gatePickCtl?.sync?.(item.id) });
