@@ -24,7 +24,7 @@ const save = (levels, extra = {}) => JSON.stringify({ settings: { readAloud: tru
 const bellsOf = (s) => JSON.parse(s.getItem("angelio:bells")).bells;
 const level = (s, id) => JSON.parse(s.getItem("grammar:v1")).levels[id];
 
-test("two devices: earn, spend, sync twice both ways → identical, balance right, no name sent", async () => {
+test("two devices: earn, spend, sync twice both ways → identical, balance right, the name comes over", async () => {
   const { env, sent, fetchTo } = rig();
   const A = fakeStore(), B = fakeStore();
   const offlineB = { on: false };
@@ -43,14 +43,14 @@ test("two devices: earn, spend, sync twice both ways → identical, balance righ
   B.setItem("grammar:v1", save({ s2: { plays: 1, done: 1, stars: 2 } }));
   B.setItem("angelio:stickers", JSON.stringify({ "grammar/s2": { e: "🐻", big: false, t: 9 } }));
   awardBells(25, B);
-  addKid(B, { name: "Mia on the iPad" });
+  addKid(B, {});
   const r = await linkKid(null, code.toLowerCase(), { store: B, fetch: fb, sleep });
   assert.equal(r.ok, true); assert.equal(r.pending, true);
   assert.equal(bellsOf(B), 25, "never mid-game: the playing kid's saves wait for the next open");
   assert.equal(applyPendingSync(B), true);
   assert.equal(bellsOf(B), 125); assert.equal(level(B, "s1").stars, 3); assert.equal(level(B, "s2").stars, 2);
   assert.equal(applyPendingSync(B), false, "applied once");
-  assert.equal(activeKid(B).grade, "2"); assert.equal(activeKid(B).name, "Mia on the iPad");
+  assert.equal(activeKid(B).grade, "2"); assert.equal(activeKid(B).name, "Mia");
 
   // both offline: A earns 30 more and a better score; B opens a prize box (a late one: spends 75) and plays s2 again
   awardBells(30, A);
@@ -80,8 +80,8 @@ test("two devices: earn, spend, sync twice both ways → identical, balance righ
   const before = A.getItem("angelio:bells");
   for (let i = 0; i < 3; i++) { await syncNow(null, { store: A, fetch: fa, sleep }); await syncNow(null, { store: B, fetch: fb, sleep }); applyPendingSync(A); applyPendingSync(B); }
   assert.equal(A.getItem("angelio:bells"), before); assert.equal(bellsOf(B), 80);
-  // the kid's name never left either device, and no device key travelled
-  assert.ok(!sent.some((b) => /Mia/.test(b)));
+  // the first name travelled (so the new device shows it), and no device key did
+  assert.ok(sent.some((b) => /Mia/.test(b)));
   assert.ok(!sent.some((b) => /angelio:(voice|code|device|sync)/.test(b)));
   assert.match(sent.find((b) => b.includes("angelio:bells")), /\\"l\\":/);
   assert.notEqual(deviceId(A), deviceId(B));

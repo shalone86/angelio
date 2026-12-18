@@ -15,7 +15,7 @@ const back = safeBack(new URLSearchParams(location.search).get("back"));
 document.getElementById("home").href = back === "/" ? "/" : back;
 document.getElementById("home").setAttribute("aria-label", back === "/" ? "Angelio home" : "Back to what you were playing");
 
-let view = { mode: "pick" }; // pick | form {id?, face, name, grade, synced?} | confirm {id, kind?} | move {id, state, code, ends} | bring {letters, state} | sync {id, state, status, showCode} | link {word, chars, state, error}
+let view = { mode: "pick" }; // pick | synchub | form {id?, face, name, grade, synced?} | confirm {id, kind?} | move {id, state, code, ends} | bring {letters, state} | sync {id, state, status, showCode} | link {word, chars, state, error}
 let grown = false, busy = false, lastHello = -1, message = "";
 let said = "";
 let notice = "", timer = 0, spellTok = 0, boxLit = -1;
@@ -55,6 +55,7 @@ function render() {
   if (view.mode === "confirm") return renderConfirm(st);
   if (view.mode === "sync") return renderSync(st);
   if (view.mode === "link") return renderLink();
+  if (view.mode === "synchub") return renderSyncHub(st);
   const kids = st?.list ?? [];
   const lead = kids.length ? "Tap your face to play!" : "Give everyone their own stickers and progress. Add a kid to start.";
   const cards = kids.map((k) => `<div class="card">
@@ -73,7 +74,7 @@ function render() {
     <div class="grid">${cards}</div>
     <button class="big" data-add>➕ Add a kid</button>
     <button class="big plain" data-bring>📥 Bring a kid here</button>
-    <button class="big plain" data-link>🔄 Sync a kid from another device</button>
+    <button class="big plain" data-synchub>🔄 Sync code</button>
     ${kids.length ? "" : `<p class="note">Stickers and progress already on this device go to the first kid you add.</p>`}
     ${grown && !kids.length ? `<button class="big plain" data-move-device>📲 Move this device's progress to another device</button>` : ""}
     ${grown ? `<button class="big plain" data-done>✔ Done</button>`
@@ -90,7 +91,7 @@ function renderForm() {
   const f = view;
   app.innerHTML = `<div class="panel">
       <h2>${f.synced ? "Who is this on this device?" : f.id ? "Change this kid" : "Add a kid"}</h2>
-      ${f.synced ? `<p class="ok" role="status">Synced! Their progress is here.</p><p class="note">Names stay on each device. The name is never saved online.</p>` : ""}
+      ${f.synced ? `<p class="ok" role="status">Synced! Their progress is here.</p>` : ""}
       <label>Pick a face</label>
       <div class="faces" role="group" aria-label="Faces">${FACES.map((e) => `<button class="face-pick" data-face="${e}" aria-pressed="${f.face === e}" aria-label="${e}">${e}</button>`).join("")}</div>
       <label for="nm">First name (you can leave it empty)</label>
@@ -102,7 +103,7 @@ function renderForm() {
       ${!f.id && !kidsState(store) ? `<p class="note">Stickers and progress already on this device will belong to this kid.</p>` : ""}
       <div class="row"><button class="big plain" data-cancel>${f.synced ? "Skip" : "Cancel"}</button><button class="big" data-save>Save</button></div>
     </div>`;
-  said = f.synced ? "Now pick a name and a face for this device. Names stay on each device." : "Pick a face, and type a name if you like.";
+  said = f.synced ? (f.name ? `${f.name} is here! Check the name and face, then tap Save.` : "Synced! Pick a name and a face.") : "Pick a face, and type a name if you like.";
   const nm = document.getElementById("nm");
   nm.oninput = () => { f.name = nm.value; };
   app.querySelectorAll("[data-face]").forEach((b) => b.onclick = () => { f.face = b.dataset.face; app.querySelectorAll("[data-face]").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); });
@@ -319,8 +320,8 @@ const syncOf = (id) => kidsState(store)?.list.find((k) => k.id === id);
 const whoLine = (k) => `<p class="kid-line"><span style="font-size:2.4rem">${esc(k.face)}</span> <b>${esc(kidName(k))}</b></p>`;
 const failWords = (e) => (e?.kind === "offline" ? "We could not reach the internet. Nothing was changed." : e?.kind === "slow-down" ? "That's a lot of tries. Please wait a little." : e?.kind === "unknown-code" ? "That code didn't work. Check the letters and try again." : "That did not work. Nothing was changed. Please try again.");
 
-function openSync(id) {
-  view = { mode: "sync", id, showCode: false }; message = ""; render();
+function openSync(id, showCode = false) {
+  view = { mode: "sync", id, showCode }; message = ""; render();
   if (syncOf(id)?.sync) refreshSync();
 }
 async function refreshSync() {
@@ -361,7 +362,7 @@ function renderSync(st) {
     app.innerHTML = `<div class="panel">
         <h2>Keep ${esc(name)} in sync</h2>${who}
         <p>Turn this on to see ${esc(name)}'s progress, stickers and bells on other devices too. They are saved online under a random code.</p>
-        <p class="note">No name, email or password is saved. Names stay on each device.</p>
+        <p class="note">Their first name comes along so it shows on the other device. No last name, email or password.</p>
         ${v.error ? `<p class="err" role="alert">${esc(v.error)}</p>` : ""}
         <div class="row"><button class="big plain" data-cancel>Back</button><button class="big" data-on ${v.busy ? "disabled" : ""}>${v.busy ? "One moment…" : "Turn on"}</button></div>
       </div>`;
@@ -386,7 +387,7 @@ function renderSync(st) {
     codeBlock = `<div class="code sync" role="img" aria-label="Your sync code is ${esc(w.toLowerCase())}, ${esc([...(a + b)].join(", "))}">
         <span class="word" aria-hidden="true">${esc(w)}</span><span class="grp">${[...a].map(cell).join("")}</span><span class="grp">${[...b].map(cell).join("")}</span></div>
       <div class="row"><button class="big plain" data-copy>📋 Copy</button><button class="big plain" data-hear-code>🔊 Say it</button></div>
-      <ol class="steps"><li>On the other device, open <b>angelio.org/kids</b>.</li><li>Hold <b>Grown-ups</b>, then tap <b>“Sync a kid from another device”</b>.</li><li>Type this code.</li></ol>`;
+      <ol class="steps"><li>On the other device, open <b>angelio.org/kids</b>.</li><li>Tap <b>🔄 Sync code</b>, then <b>“I have a code”</b>.</li><li>Type this code.</li></ol>`;
   }
   app.innerHTML = `<div class="panel">
       <h2>${esc(name)} is synced</h2>${who}
@@ -417,13 +418,33 @@ function renderSync(st) {
   app.querySelector("[data-hear-code]")?.addEventListener("click", () => readSyncCode(k.sync.code));
 }
 
-// "Sync a kid from another device": a word and 8 characters. Anything pasted is read forgivingly (spaces, dashes, case).
+// "🔄 Sync code": one plain place for both sides. On the device with the kid, tap their name to see (or turn on) their code;
+// on the new device, "I have a code" types it in.
+function renderSyncHub(st) {
+  const kids = st?.list ?? [];
+  const pickKid = kids.map((k) => `<button class="big plain" data-code-for="${esc(k.id)}"><span aria-hidden="true">${esc(k.face)}</span> ${esc(kidName(k))}${k.sync ? " · synced ✓" : ""}</button>`).join("");
+  app.innerHTML = `<div class="panel">
+      <h2>🔄 Sync code</h2>
+      <p>Keep a kid's progress, stickers and bells the same on two devices.</p>
+      <h3>Is the kid on this device?</h3>
+      ${kids.length ? `<p class="note">Tap their name to get their code.</p>${pickKid}` : `<p class="note">No kids on this device yet.</p>`}
+      <h3>Is the kid on another device?</h3>
+      <button class="big" data-have>⌨️ I have a code</button>
+      <button class="big plain" data-cancel>Back</button>
+    </div>`;
+  said = kids.length ? "Sync code. To get a kid's code, tap their name. If you already have a code, tap I have a code." : "Sync code. Tap I have a code, and type the code from the other device.";
+  app.querySelectorAll("[data-code-for]").forEach((b) => b.onclick = () => openSync(b.dataset.codeFor, true));
+  app.querySelector("[data-have]").onclick = () => { view = { mode: "link", word: "", chars: [] }; message = ""; render(); };
+  app.querySelector("[data-cancel]").onclick = () => { view = { mode: "pick" }; render(); };
+}
+
+// "I have a code" (from 🔄 Sync code): a word and 8 characters. Anything pasted is read forgivingly (spaces, dashes, case).
 function renderLink() {
   const v = view;
   const cell = (i) => `<input class="ch" data-i="${i}" type="text" inputmode="text" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Character ${i + 1}" value="${esc(v.chars[i] || "")}">`;
   app.innerHTML = `<div class="panel">
       <h2>Sync a kid from another device</h2>
-      <p class="steps">On the other device, open <b>Grown-ups</b>, then <b>“Keep in sync on other devices”</b>. Type the code it shows: first the word, then 8 letters or numbers. You can paste it too.</p>
+      <p class="steps">On the device that has the kid, open <b>angelio.org/kids</b>, tap <b>🔄 Sync code</b>, then the kid's name to see their code. Type it here: first the word, then 8 letters or numbers. You can paste it too.</p>
       <div class="code in sync" role="group" aria-label="The sync code">
         <input class="word" data-w type="text" maxlength="12" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="WORD" aria-label="The word" value="${esc(v.word || "")}">
         <span class="grp">${[0, 1, 2, 3].map(cell).join("")}</span><span class="grp">${[4, 5, 6, 7].map(cell).join("")}</span>
@@ -493,7 +514,7 @@ function renderLink() {
       if (!kidsState(store) && hasKidSaves(store)) addKid(store, {}); // saves already here become kid 1 first, so nothing is lost
       // Start from the face, color and grade already online, so this device's defaults don't win the merge over them.
       const prof = (await r.json().catch(() => ({})))?.doc?.profile ?? {};
-      kid = addKid(store, { face: prof.face?.v, grade: prof.grade?.v, mathGrade: prof.mathGrade?.v });
+      kid = addKid(store, { name: prof.name?.v, face: prof.face?.v, grade: prof.grade?.v, mathGrade: prof.mathGrade?.v });
       if (prof.color?.v) updateKid(store, kid.id, { color: prof.color.v });
       res = await linkKid(kid.id, code, { apply: true });
     } catch (e) { res = { ok: false, error: e?.kind }; }
@@ -502,7 +523,7 @@ function renderLink() {
       return fail(failWords(res?.offline ? { kind: "offline" } : { kind: res?.error === "slow-down" ? "slow-down" : "failed" }));
     }
     const k = syncOf(kid.id) ?? kid;
-    view = { mode: "form", id: kid.id, face: k.face, name: "", grade: k.grade || "", mathGrade: k.mathGrade || "", synced: true }; message = ""; render();
+    view = { mode: "form", id: kid.id, face: k.face, name: k.name || "", grade: k.grade || "", mathGrade: k.mathGrade || "", synced: true }; message = ""; render();
   }
 }
 
@@ -519,7 +540,7 @@ function wire() {
   app.querySelectorAll("[data-move]").forEach((b) => b.onclick = () => startMove(b.dataset.move));
   app.querySelector("[data-move-device]")?.addEventListener("click", () => startMove(null));
   app.querySelector("[data-bring]")?.addEventListener("click", () => { view = { mode: "bring", letters: [] }; message = ""; render(); });
-  app.querySelector("[data-link]")?.addEventListener("click", () => { view = { mode: "link", word: "", chars: [] }; message = ""; render(); });
+  app.querySelector("[data-synchub]")?.addEventListener("click", () => { view = { mode: "synchub" }; message = ""; render(); });
   app.querySelectorAll("[data-sync]").forEach((b) => b.onclick = () => openSync(b.dataset.sync));
   app.querySelectorAll("[data-remove]").forEach((b) => b.onclick = () => { view = { mode: "confirm", id: b.dataset.remove }; render(); });
   app.querySelector("[data-done]")?.addEventListener("click", () => { grown = false; render(); });

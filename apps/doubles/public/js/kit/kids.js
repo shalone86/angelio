@@ -97,7 +97,7 @@ export function updateKid(store, id, patch = {}) {
   return list.find((k) => k.id === id);
 }
 
-/** Link a kid to a sync code (kit/sync.js), or unlink with `sync = null`. The name never goes with it. */
+/** Link a kid to a sync code (kit/sync.js), or unlink with `sync = null`. The first name, face and grades sync with it (kit/sync-merge.js). */
 export function setKidSync(store, id, sync) {
   const st = kidsState(store);
   if (!st?.list.some((k) => k.id === id)) return null;

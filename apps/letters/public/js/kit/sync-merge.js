@@ -2,9 +2,10 @@
 // browser (kit/sync.js) and the hub Worker (hub/worker/sync.js) run exactly the same code. Master copy: kit/ (npm run kit-sync
 // copies it to every app and to hub/public/js, where the Worker imports it).
 //
-// The synced document (one per sync code), never holding the kid's name:
+// The synced document (one per sync code). The kid's first name comes along (as typed on a device, 20 letters at most), so a
+// newly synced device shows it; a rename on any device renames the kid everywhere:
 //   { v: 1,
-//     profile: { face?: {v, t}, color?: {v, t}, grade?: {v, t}, mathGrade?: {v, t} },
+//     profile: { name?: {v, t}, face?: {v, t}, color?: {v, t}, grade?: {v, t}, mathGrade?: {v, t} },
 //     keys: { "<kid key>": { v: "<the key's localStorage string>", t: <ms the kid last changed it on any device> } } }
 //
 // mergeDocs(a, b) is a join: commutative, associative and idempotent, so devices can sync in any order, twice, offline, and
@@ -208,7 +209,7 @@ export function normalizeValue(key, v, dev) {
 
 // ───────── the document ─────────
 export const emptyDoc = () => ({ v: DOC_VERSION, profile: {}, keys: {} });
-const PROFILE = ["face", "color", "grade", "mathGrade"];
+const PROFILE = ["name", "face", "color", "grade", "mathGrade"];
 /** Join two documents (see the top of this file). Neither is changed. */
 export function mergeDocs(a, b) {
   const out = emptyDoc();
@@ -224,7 +225,7 @@ export function mergeDocs(a, b) {
 }
 export const docsEqual = (a, b) => canon(mergeDocs(a, emptyDoc())) === canon(mergeDocs(b, emptyDoc()));
 
-/** Build this device's document from its saves: `data` = { <kid key>: <string> }, `profile` = { face, color, grade, mathGrade }.
+/** Build this device's document from its saves: `data` = { <kid key>: <string> }, `profile` = { name, face, color, grade, mathGrade }.
  *  `base` (what the last sync agreed on) keeps the old time on anything that didn't change; changed or new things get `now`. */
 export function docFromLocal({ data, profile = {}, base = null, now, dev }) {
   const doc = emptyDoc();
@@ -234,7 +235,7 @@ export function docFromLocal({ data, profile = {}, base = null, now, dev }) {
     doc.keys[k] = { v: nv, t: was && was.v === nv ? tOf(was.t) : now };
   }
   for (const f of PROFILE) {
-    const v = profile[f];
+    const v = f === "name" ? String(profile.name ?? "").replace(/[\u0000-\u001f\u007f<>]/g, "").trim().slice(0, 20) : profile[f];
     if (typeof v !== "string" || !v) continue;
     const was = base?.profile?.[f];
     doc.profile[f] = { v, t: was && was.v === v ? tOf(was.t) : now };
@@ -258,10 +259,12 @@ export function cleanDoc(d, now = Date.now()) {
     out.keys[k] = { v: e.v, t: Math.min(tOf(e.t), cap) };
   }
   if (bytes > MAX_DOC_BYTES) return bad("That's too much to sync at once.");
-  const allowed = { face: FACES, color: COLORS, grade: GRADES, mathGrade: GRADES };
+  const isName = { includes: (v) => typeof v === "string" && v.length <= 20 && !/[\u0000-\u001f\u007f<>]/.test(v) };
+  const allowed = { name: isName, face: FACES, color: COLORS, grade: GRADES, mathGrade: GRADES };
   for (const f of PROFILE) {
     const r = d.profile?.[f];
     if (r === undefined) continue;
+    if (f === "name" && isObj(r) && !isName.includes(r.v)) continue; // an odd name is left behind, not the whole sync
     if (!isObj(r) || !allowed[f].includes(r.v) || !Number.isFinite(r.t)) return bad(msg);
     out.profile[f] = { v: r.v, t: Math.min(tOf(r.t), cap) };
   }

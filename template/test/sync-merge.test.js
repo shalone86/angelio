@@ -138,8 +138,10 @@ test("cleanDoc: only kid keys, strings, limits, capped times, known profile valu
   assert.equal(ok({ keys: { "angelio:kid:abc": { v: "x", t: 5 } } }), false);
   assert.equal(ok({ keys: { "grammar:v1": { v: 5, t: 5 } } }), false);
   assert.equal(ok({ keys: { "grammar:v1": { v: "x", t: "now" } } }), false);
-  assert.equal(ok({ keys: { "grammar:v1": { v: "x", t: 5 } }, profile: { name: { v: "Mia", t: 1 } } }), true); // unknown profile fields are dropped…
-  assert.equal(cleanDoc({ keys: {}, profile: { name: { v: "Mia", t: 1 } } }).value.profile.name, undefined); // …so a name can't be stored
+  assert.equal(cleanDoc({ keys: {}, profile: { name: { v: "Mia", t: 1 } } }).value.profile.name.v, "Mia"); // the first name comes along…
+  assert.equal(cleanDoc({ keys: {}, profile: { name: { v: "x".repeat(21), t: 1 } } }).value.profile.name, undefined); // …an odd one is left behind
+  assert.equal(cleanDoc({ keys: {}, profile: { name: { v: "<b>", t: 1 }, face: { v: "🦁", t: 1 } } }).value.profile.face.v, "🦁"); // …not the whole sync
+  assert.equal(cleanDoc({ keys: {}, profile: { last: { v: "x", t: 1 } } }).value.profile.last, undefined); // unknown fields are dropped
   assert.equal(ok({ keys: {}, profile: { face: { v: "👾", t: 1 } } }), false);
   assert.equal(ok({ keys: Object.fromEntries(Array.from({ length: 201 }, (_, i) => [`a${i}:v1`, { v: "x", t: 1 }])) }), false);
   assert.equal(ok({ keys: { "a:v1": { v: "x".repeat(1024 * 1024 + 1), t: 1 } } }), false);
@@ -151,8 +153,8 @@ test("docFromLocal keeps the old time for what didn't change and stamps what did
   const dev = "A", data = { "grammar:v1": '{"levels":{"s1":{"stars":1}}}', "angelio:bells": '{"bells":10,"earned":10,"spent":0}', "angelio:voice": "m" };
   const first = docFromLocal({ data, profile: { name: "Mia", face: "🦁", color: "#ffd166", grade: "" }, now: 100, dev });
   assert.deepEqual(Object.keys(first.keys).sort(), ["angelio:bells", "grammar:v1"]); // device keys never go
-  assert.deepEqual(Object.keys(first.profile).sort(), ["color", "face"]);            // no name, no empty grade
-  assert.ok(!JSON.stringify(first).includes("Mia"));
+  assert.deepEqual(Object.keys(first.profile).sort(), ["color", "face", "name"]);    // the name, no empty grade
+  assert.equal(docFromLocal({ data: {}, profile: { name: " <Mia> " }, now: 1, dev }).profile.name.v, "Mia");
   const second = docFromLocal({ data: { ...data, "grammar:v1": '{"levels":{"s1":{"stars":2}}}' }, profile: { face: "🦁" }, base: first, now: 200, dev });
   assert.equal(second.keys["angelio:bells"].t, 100); assert.equal(second.keys["grammar:v1"].t, 200); assert.equal(second.profile.face.t, 100);
   assert.equal(deviceId({ getItem: () => null, setItem() {} }).length, 10);
