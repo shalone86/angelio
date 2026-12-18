@@ -48,12 +48,10 @@ test("every chant has a short name for the music menu", () => {
 
 test("music is on unless switched off", () => assert.equal(musicOn(), true));
 
-test("each arcade game starts the music and its offline list has both files", async () => {
+test("the arcade games play no background music (his word, Dec 17: \"I don't like the arcade music at all. Just remove it and the related buttons.\")", async () => {
   const fs = await import("node:fs");
   for (const g of ["candles", "usher", "porter", "match", "garden", "procession", "kitchen"]) {
-    const app = fs.readFileSync(`../apps/${g}/public/js/app.js`, "utf8"), sw = fs.readFileSync(`../apps/${g}/public/sw.js`, "utf8");
-    assert.match(app, /startGameMusic\(/, g);
-    assert.match(sw, /"js\/kit\/game-music\.js"/, g);
-    assert.match(sw, /"js\/kit\/arcade-music\.js"/, g);
+    const app = fs.readFileSync(`../apps/${g}/public/js/app.js`, "utf8");
+    assert.doesNotMatch(app, /startGameMusic|game-music\.js/, g);
   }
 });

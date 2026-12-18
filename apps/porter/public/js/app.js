@@ -8,7 +8,6 @@
 // the gate to the garden, bakery or bell tower — wait for a brother to pass before welcoming the next visitor in!
 import * as S from "./kit/store.js";
 import { jingleOnce } from "./kit/jingle.js";
-import { startGameMusic } from "./kit/game-music.js";
 S.init("porter:v1", { best: 0 });
 
 import { createRouter } from "./kit/router.js";
@@ -494,6 +493,5 @@ function viewPlay(stageId) {
 
 installClickSounds();
 jingleOnce("porter", () => S.settings().sounds);
-startGameMusic({ sounds: () => S.settings().sounds }); // chant tones in Chip Bell + chip band, shuffled; 🎵 in the top bar
 route();
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});

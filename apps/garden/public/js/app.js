@@ -2,7 +2,6 @@
 // harvest what the Food Bank requests, and watch the courier walk baskets down the path.
 import * as S from "./kit/store.js";
 import { jingleOnce } from "./kit/jingle.js";
-import { startGameMusic } from "./kit/game-music.js";
 S.init("garden:v1", { best: 0 });
 
 import { createRouter } from "./kit/router.js";
@@ -659,6 +658,5 @@ function viewPlay(stageId) {
 
 installClickSounds();
 jingleOnce("garden", () => S.settings().sounds);
-startGameMusic({ sounds: () => S.settings().sounds }); // chant tones in Chip Bell + chip band, shuffled; 🎵 in the top bar
 route();
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});

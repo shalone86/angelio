@@ -3,7 +3,6 @@
 // and voxel portrait baking in portraits.js. Everything is read aloud and built for fast play.
 import * as S from "./kit/store.js";
 import { jingleOnce } from "./kit/jingle.js";
-import { startGameMusic } from "./kit/game-music.js";
 S.init("match:v1", { best: 0 });
 if (!S.settings().scoreScaleV2) {
   for (const [k, v] of Object.entries(S.settings())) {
@@ -776,6 +775,5 @@ function meetSix({ playEl, boardEl, bubble, saints, portraits, isAlive, onPlay }
 
 installClickSounds();
 jingleOnce("match", () => S.settings().sounds);
-startGameMusic({ sounds: () => S.settings().sounds }); // chant tones in Chip Bell + chip band, shuffled; 🎵 in the top bar
 route();
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
