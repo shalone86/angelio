@@ -35,6 +35,13 @@ test("it has the tree on top, the intro video, the stories like a course and a s
   }
 });
 
+test("every day has a Try it together idea, shown after the story", async () => {
+  const { TRY, KIND_ICON } = await import("../public/js/jesse-try.js");
+  assert.deepEqual(Object.keys(TRY), ORNAMENTS.map((o) => o.id));
+  for (const [id, [kind, text]] of Object.entries(TRY)) { assert.ok(KIND_ICON[kind], id); assert.ok(text.length > 40, id); }
+  assert.ok(html.includes('id="jt-try"') && html.includes('id="jt-try-say"'));
+});
+
 test("the home page links to it", () => {
   assert.ok(home.includes('href="/jesse-tree/"'));
 });

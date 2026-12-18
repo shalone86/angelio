@@ -1,0 +1,35 @@
+// "Try it together": one thing a family can do after each Jesse Tree story (draw, sing, act, play, jam, move, build),
+// live in the room, nothing to buy or record. From his Jesse Tree book draft (Dec 18, 2026), by day id (jesse-tree.js).
+// Shown on the story's screen once the story has ended (jesse-tree/jesse-tree-page.js).
+export const KIND_ICON = { Draw: "🎨", Act: "🎭", Jam: "🥁", Look: "⭐", Tell: "💬", Sing: "🎵", Play: "🎲", Move: "💃", Build: "🔨" };
+
+export const TRY = {
+  "creation": ["Draw", "Make a world on one sheet of paper. One person draws something God made, says \"And God saw that it was good!\", and passes the paper on. Keep going until the page is full."],
+  "adam-eve": ["Act", "Adam named the animals. Take turns acting like an animal, no words allowed, while everyone guesses what it is and gives it a silly new name."],
+  "noah": ["Jam", "Make a rainstorm with your hands: rub palms, then snap fingers, pat your knees, stomp your feet, and bring it all the way back down to quiet. Then trace a rainbow in the air together."],
+  "abraham": ["Look", "Turn off the lights or step outside and look for stars. Try to count them. Then go around and each name one promise God has made to us."],
+  "isaac": ["Tell", "Pass the story: retell Abraham and Isaac's walk up the mountain one sentence at a time around the circle, ending with \"God will provide the lamb.\""],
+  "jacob": ["Sing", "Sing \"We Are Climbing Jacob's Ladder\" (an old spiritual), and climb your hands one rung higher on every line."],
+  "joseph-egypt": ["Draw", "Design Joseph's colorful coat together. Each person adds one stripe in a new color and names one thing they're thankful for."],
+  "moses": ["Sing", "Call and response: the leader sings \"Go down, Moses!\" and everyone answers \"Let my people go!\" Try it loud, then soft, then as a whisper."],
+  "israelites": ["Play", "Hide small squares of white paper \"manna\" around the room. Everyone gathers some, but only as much as you need, just like God told the Israelites. Share a piece of bread together."],
+  "joshua": ["Jam", "The walls of Jericho: march around the table seven times while drumming on pots or clapping a beat. On the seventh lap, everyone shouts together!"],
+  "ruth": ["Move", "Follow the leader: one person is Naomi and leads around the house; everyone else is Ruth and copies every move, saying \"Where you go, I will go!\""],
+  "samuel": ["Play", "Lie down like young Samuel. One person softly calls someone's name from across the room. Whoever is called answers, \"Speak, Lord, your servant is listening!\" and then gets to be the caller."],
+  "jesse": ["Draw", "Draw a tree stump in the middle of a page. Pass it around and let each person add one green shoot, leaf, or flower growing out of it."],
+  "young-david": ["Act", "Act out David and Goliath. The smallest person is David; the tallest stands on tiptoes as Goliath. A rolled-up sock makes a perfect stone."],
+  "king-david": ["Sing", "David wrote songs called psalms. Try Psalm 136 the way it was sung, as call and response: the leader says something God has done for your family, and everyone answers, \"His love endures forever!\""],
+  "solomon": ["Play", "The Queen of Sheba came to test Solomon with hard questions. Take turns asking riddles and see who in your family is wisest tonight."],
+  "elijah": ["Jam", "Elijah heard God not in the wind, earthquake, or fire, but in a gentle whisper. Make a big storm with wind sounds, stomping, and crackling fire noises, then stop, and whisper a short prayer together."],
+  "isaiah": ["Sing", "Echo the angels: the leader sings \"Holy, holy, holy!\" and everyone echoes it back, louder each time. Then take turns jumping up and saying \"Here I am! Send me!\""],
+  "esther": ["Act", "Hold a royal court. One person is the king on a \"throne\" holding a wooden spoon for a golden scepter. Everyone else takes turns coming to ask for something kind. The king holds out the scepter to welcome each one."],
+  "prophecy": ["Draw", "Make a name poster for Jesus. Each person picks one of his names, Wonderful Counselor, Mighty God, Everlasting Father, or Prince of Peace, and draws a picture to go with it."],
+  "zechariah": ["Play", "Silent Zechariah: for the next five minutes, nobody can talk. Try to act out \"His name is John!\" and other messages with only your hands and faces."],
+  "gabriel": ["Act", "Make a living picture: freeze like a painting of the angel visiting Mary. Take turns being Gabriel and Mary, and whisper the angel's words: \"Do not be afraid.\""],
+  "mary": ["Sing", "Pray a Hail Mary as call and response, the way families have prayed the Rosary for centuries: the leader says the first half, and everyone answers with the second half."],
+  "elizabeth": ["Move", "Baby John leaped for joy! Have someone hum, clap, or play a tune while everyone does a joy dance. When the music stops, freeze!"],
+  "john-baptist": ["Sing", "Call and response: the leader calls \"Prepare the way of the Lord!\" and everyone answers \"Make his paths straight!\" Then work together to clear a path through the messiest room in the house."],
+  "joseph": ["Build", "Joseph was a carpenter. Build something together from whatever you have, like blocks, boxes, or couch cushions. Maybe a stable for the baby who's coming?"],
+  "magi": ["Play", "Follow the star: one person hides a paper star. Everyone else searches while the hider calls out \"warmer\" or \"colder\" until the wise men find it."],
+  "nativity": ["Sing", "Sing \"Silent Night\" or \"O Come, All Ye Faithful\" together, then act out the Nativity with what's at hand: a blanket for swaddling clothes and a laundry basket for a manger. If you can, go caroling for a neighbor."],
+};

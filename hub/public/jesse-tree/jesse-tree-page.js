@@ -7,6 +7,7 @@
 // ?jesse=2026-12-20 previews another day (nothing is saved while previewing).
 import { jesseDay, cleanSave, statusLine, SAVE_KEY, ORNAMENTS } from "/js/jesse-tree.js";
 import { jesseVoice } from "/js/jesse-voice.js";
+import { TRY, KIND_ICON } from "/js/jesse-try.js";
 
 const $ = (id) => document.getElementById(id);
 const preview = new URLSearchParams(location.search).get("jesse");
@@ -106,7 +107,7 @@ function startThumbs() {
 }
 
 // ───────── one story on its own screen ─────────
-const home = $("jt-home"), lesson = $("jt-lesson"), box = $("jt-player"), caption = $("jt-caption"), doneMsg = $("jt-done"), big = $("jt-bigplay"), pauseBtn = $("jt-pause");
+const home = $("jt-home"), lesson = $("jt-lesson"), box = $("jt-player"), caption = $("jt-caption"), doneMsg = $("jt-done"), big = $("jt-bigplay"), pauseBtn = $("jt-pause"), tryBox = $("jt-try");
 let player = null, making = null, listY = 0, cur = null, lastTap = -1e9;
 addEventListener("pointerdown", () => { lastTap = performance.now(); }, true);
 addEventListener("keydown", () => { lastTap = performance.now(); }, true);
@@ -124,6 +125,9 @@ function ended(id) {
   const last = id === ORNAMENTS.at(-1).id;
   doneMsg.textContent = last ? "The end. Merry Christmas! ⭐" : "That's today's story! Come back tomorrow for the next one. ⭐";
   doneMsg.hidden = false;
+  // then one thing to do together (his book's "Try it together"); 🔊 reads it
+  const t = TRY[id];
+  if (t) { $("jt-try-h").textContent = `${KIND_ICON[t[0]] ?? "⭐"} Try it together: ${t[0]}`; $("jt-try-p").textContent = t[1]; tryBox.hidden = false; }
 }
 // ⏸ (or a tap on the picture) holds the story; the big ▶ carries on from there.
 function setPaused(on) {
@@ -133,7 +137,7 @@ function setPaused(on) {
   big.hidden = !on; pauseBtn.hidden = on;
 }
 async function play(id) {
-  big.hidden = true; doneMsg.hidden = true; box.classList.remove("paused");
+  big.hidden = true; doneMsg.hidden = true; tryBox.hidden = true; box.classList.remove("paused");
   caption.textContent = "";
   try {
     player ??= await (making ??= getPlayer());
@@ -146,7 +150,7 @@ async function play(id) {
 function showLesson(id) {
   const k = ORNAMENTS.findIndex((o) => o.id === id), o = ORNAMENTS[k];
   if (!o) { location.hash = "#/"; return; }
-  doneMsg.hidden = true; pauseBtn.hidden = true; box.classList.remove("paused");
+  doneMsg.hidden = true; tryBox.hidden = true; pauseBtn.hidden = true; box.classList.remove("paused");
   if (lesson.hidden) { listY = scrollY; try { tree?.pause(); } catch { /* fine */ } }
   home.hidden = true; lesson.hidden = false;
   cur = id;
@@ -181,6 +185,7 @@ addEventListener("hashchange", route);
 document.addEventListener("click", (e) => {
   if (e.target.closest("#jt-again") && cur) play(cur);
   else if (e.target.closest("#jt-bigplay") && cur) { if (player?.paused) setPaused(false); else play(cur); }
+  else if (e.target.closest("#jt-try-say") && cur && TRY[cur]) voice.say(TRY[cur][1]);
   else if (e.target.closest("#jt-pause")) setPaused(true);
   else if (e.target.closest("#jt-player canvas")) setPaused(!player?.paused);
 });
