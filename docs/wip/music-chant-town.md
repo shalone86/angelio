@@ -2,8 +2,19 @@
 
 **Branch:** `claude/project-thread-nsjgfk` (branched off `wip/season-3d`). Not on main. Merging deploys every app: ask him first.
 
-**Status (Dec 17, evening):** acoustic pack and games music merged and live (games: main 1781761a, deploy passed 23:45Z). Music Town round 6 on this branch (prototype, not live).
-**Next step:** whatever he asks after trying the preview.
+**Status (Dec 18, early):** acoustic pack and games music merged and live (games: main 1781761a, deploy passed 23:45Z). Music Town round 7 (walk mode) on this branch (prototype, not live).
+**Next step:** whatever he asks after trying walk mode.
+
+Walk mode (round 7, his ask: orbiting feels impersonal; tap to walk, tap to meet people):
+- Orbit stays the default. 🚶 Walk (under Look around) puts "me" in town: a body from `ME_KEYS` with his random colors, saved in localStorage `musictown:me`. Tap yourself for a new look (✨).
+- Tap the ground: walk there (`meStep` -> `walkOn`, A* round props). Tap a person: walk over; they stop and wait (`waitFor`, 15 s), then 👋 both ways (`hello`). Animals answer with their sound.
+- Camera follows me gently; the round 🔄 button (top right, only in look mode) goes back to orbit; ✕ Back to the player.
+- `tapAt` was lost in round 2 (326726a0), so tap-to-say-hi was broken: restored.
+- Walkers stuck behind people who stand still (1.5 s wait, then squeeze fails) now plan a way round them (`findWay(..., round)`: their spots cost 25x, so a way always exists; `a.detour` keeps the waypoints, `detourT` 3 s between plans).
+
+Round 6b (his ask: no shoving still people, no zipping; the beach picnic left):
+- Walkers never step into anyone: `walkOn` tries straight, then ±0.45/0.9/1.4 rad, else waits 1.5 s, then squeezes. `separate()` doesn't move someone standing still when the other one is moving. No speed cap, so no zips.
+- The "picnic" were the two sandcastle kids; `shift()` now only rotates the fishers, the kids stay.
 
 Town square (round 6, his ask: everyone gathered south of the fountain; the music should start on entering; are hobbies loops?):
 - Solos: only 3 people come to the band (`pickListeners()`, mostly the nearest, a different few each solo); before, every free person within 75 came and stood south of the fountain.

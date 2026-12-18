@@ -11,6 +11,9 @@ body.town-page .watch-clouds { display: none; }
 .look-btn { top: 62px; right: 10px; background: rgba(255,255,255,.86); color: #2b2340; }
 .back-btn { top: 12px; left: 12px; background: var(--accent); color: var(--accent-ink); }
 .back-btn[hidden], .look-btn[hidden] { display: none; }
+.walk-btn { top: 112px; }
+.mode-btn { position: fixed; z-index: 6; top: 12px; right: 12px; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255,255,255,.72); font-size: 22px; cursor: pointer; box-shadow: 0 3px 0 rgba(0,0,0,.18); }
+.mode-btn[hidden] { display: none; }
 .look-hint { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 6; margin: 0; padding: 8px 14px; border-radius: 999px; background: rgba(20, 16, 40, .62); color: #fff; font: 700 13px var(--font-body); white-space: nowrap; pointer-events: none; transition: opacity 1s; }
 .look-hint[hidden] { display: none; }
 .look-hint.fade { opacity: 0; }

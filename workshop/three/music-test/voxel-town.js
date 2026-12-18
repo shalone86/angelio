@@ -580,13 +580,19 @@
   // A* on the grid (8 ways, no cutting corners), then the path pulled tight into a few turns
   const AG = new Float32Array(NC), AFROM = new Int32Array(NC), ASEEN = new Uint32Array(NC), ADONE = new Uint32Array(NC);
   let aRun = 0;
+  const BUSY = new Uint32Array(NC); // cells someone is standing on, for a way round them (stamped per plan)
   const HEAP_I = new Int32Array(1 << 19), HEAP_K = new Float32Array(1 << 19);
-  function findWay(sx, sz, tx, tz, lvl) {
+  function findWay(sx, sz, tx, tz, lvl, round = null) {
     let s = cellOf(sx, sz), t = cellOf(tx, tz);
     if (s < 0 || t < 0) return null;
     if (WALK[s] < lvl) { const f = nearestFree(sx, sz, lvl, 12); if (!f) return null; s = cellOf(f.x, f.z); }
     if (WALK[t] < lvl) return null;
     aRun++;
+    if (round) for (const q of round) { // a way round people standing still: their spots cost a lot (not walls, so there's always a way)
+      const R = q.r + round.r; for (let z = Math.floor(q.z - R); z <= q.z + R; z++) for (let x = Math.floor(q.x - R); x <= q.x + R; x++) {
+        if (Math.hypot(x + 0.5 - q.x, z + 0.5 - q.z) > R) continue; const c = cellOf(x + 0.5, z + 0.5); if (c >= 0) BUSY[c] = aRun;
+      }
+    }
     const tI = t % GW, tJ = Math.floor(t / GW);
     const hOf = (c) => { const dx = Math.abs(c % GW - tI), dz = Math.abs(Math.floor(c / GW) - tJ); return Math.max(dx, dz) + 0.4142 * Math.min(dx, dz); };
     let n = 0;
@@ -603,7 +609,7 @@
         const i = ci + di, j = cj + dj; if (i < 0 || j < 0 || i >= GW || j >= GH) continue;
         const nc = j * GW + i; if (WALK[nc] < lvl || ADONE[nc] === aRun) continue;
         if (di && dj && (WALK[cj * GW + i] < lvl || WALK[j * GW + ci] < lvl)) continue;
-        const g = AG[c] + (di && dj ? Math.SQRT2 : 1) * (avoidSq && inSquare(cellX(nc), cellZ(nc)) ? 12 : 1);
+        const g = AG[c] + (di && dj ? Math.SQRT2 : 1) * (avoidSq && inSquare(cellX(nc), cellZ(nc)) ? 12 : 1) * (BUSY[nc] === aRun ? 25 : 1);
         if (ASEEN[nc] === aRun && AG[nc] <= g) continue;
         ASEEN[nc] = aRun; AG[nc] = g; AFROM[nc] = c; push(nc, g + hOf(nc));
       }
@@ -655,7 +661,9 @@
     if (left < near) { a.path = null; return false; }
     // stuck (pushed back every step) for 5 seconds: give up on that spot
     const key = Math.round(tx / 3) + "," + Math.round(tz / 3);
-    if (a.wKey !== key) { a.wKey = key; a.wBest = left; a.wT = 0; a.path = null; a.pathOk = false; }
+    if (a.wKey !== key) { a.wKey = key; a.wBest = left; a.wT = 0; a.path = null; a.pathOk = false; a.detour = false; }
+    if (a.detourT > 0) a.detourT -= dt;
+    if (a.detour && !(a.path && a.path.length)) a.detour = false;
     else if (left < a.wBest - 0.3) { a.wBest = left; a.wT = 0; }
     else if ((a.wT += dt) > 5) return false;
     // the way: straight if nothing's in the way, otherwise A* (a few plans a frame)
@@ -665,7 +673,7 @@
     }
     let gx = tx, gz = tz;
     if (a.path && a.path.length) {
-      while (a.path.length && (Math.hypot(a.path[0].x - a.x, a.path[0].z - a.z) < 1.5 || (a.path.length > 1 ? clearLine(a.x, a.z, a.path[1].x, a.path[1].z, lvl) : clearLine(a.x, a.z, tx, tz, lvl)))) a.path.shift();
+      while (a.path.length && (Math.hypot(a.path[0].x - a.x, a.path[0].z - a.z) < 1.5 || !a.detour && (a.path.length > 1 ? clearLine(a.x, a.z, a.path[1].x, a.path[1].z, lvl) : clearLine(a.x, a.z, tx, tz, lvl)))) a.path.shift();
       if (a.path.length) { gx = a.path[0].x; gz = a.path[0].z; }
     }
     let dx = gx - a.x, dz = gz - a.z, d = Math.hypot(dx, dz);
@@ -698,6 +706,11 @@
       if (!into(a.x + vx * st, a.z + vz * st) && (!solidReady || t === 0 || walkable(a.x + vx * st, a.z + vz * st, lvl))) { ok = [vx, vz]; break; }
     }
     if (!ok && (a.blockT = (a.blockT || 0) + dt) < 1.5) { a.face = Math.atan2(ux, uz); return true; } // someone's in the way: wait a moment
+    if (!ok && solidReady && planBudget > 0 && !(a.detourT > 0)) { // still blocked: plan a way round whoever's standing there
+      planBudget--; a.detourT = 3;
+      const round = BODIES.filter((q) => q.ref !== a && (q.still || q.fixed) && Math.hypot(q.x - tx, q.z - tz) > q.r + 1 && Math.hypot(q.x - a.x, q.z - a.z) < 30); round.r = ar;
+      const w = findWay(a.x, a.z, tx, tz, lvl, round); if (w && w.length) { a.path = w; a.pathOk = true; a.detour = true; a.blockT = 0; return true; }
+    }
     if (ok) a.blockT = 0; else ok = [ux, uz]; // still blocked after the wait: squeeze past (the one standing doesn't budge)
     a.x += ok[0] * st; a.z += ok[1] * st; a.walked += st; a.stepAt = FRAME;
     a.face = Math.atan2(ok[0], ok[1]);
@@ -1000,6 +1013,11 @@
   function stepPerson(a, dt, now, M) {
     let pose = "stand", moving = false, y = 0, tilt = 0, lean = 0;
     const r = a.role;
+    if (r === "me") return meStep(a, dt, now);
+    if (a.waitFor) { // you tapped them: they stop and wait for you (a while)
+      if (a.waitFor.goal?.who !== a || now > a.waitUntil || !walk) a.waitFor = null;
+      else { a.face = angTo(a.x, a.z, me.x, me.z); return { pose: "stand" }; }
+    }
     // in a solo, the free people near the square come round the musician (and go back to what they were doing after)
     const canGather = (r === "resident" || r === "tag" || r === "fetch") && !a.hidden && !a.busy && !(a.task && (a.task.do === "inside" && a.task.phase)) && Math.hypot(a.x, a.z) < 75;
     if (M.solo && listeners.has(a) && (canGather || a.gather)) {
@@ -1380,7 +1398,8 @@
     const w = canvas.clientWidth, h = canvas.clientHeight, aspect = w / Math.max(1, h), far = aspect < 1 ? 1.45 : 1;
     if (look) {
       padStep(dt);
-      if (orbit.goal) orbit.t.lerp(orbit.goal, Math.min(1, dt * 2.5));
+      if (walk) orbit.t.lerp(tmp.set(me.x, 4, me.z), Math.min(1, dt * 2.2)); // follow, gently
+      else if (orbit.goal) orbit.t.lerp(orbit.goal, Math.min(1, dt * 2.5));
       const sp = orbit.spin * Math.min(1, dt * 6); orbit.yaw += sp; orbit.spin -= sp;
       camNow.t.copy(orbit.t); camNow.d = orbit.d; camNow.yaw = orbit.yaw; camNow.pitch = orbit.pitch;
     } else {
@@ -1463,15 +1482,103 @@
     b.addEventListener("contextmenu", (e) => e.preventDefault());
   }
   /** Moves while an arrow is held, faster when zoomed out. */
-  function padStep(dt) { if (held.el) pan(-held.x * 110 * dt, held.z * 110 * dt); }
+  function padStep(dt) { if (held.el && !walk) pan(-held.x * 110 * dt, held.z * 110 * dt); }
   let hintTimer = 0;
   function setLook(on) {
     look = on; document.body.classList.toggle("look", on);
     $("back").hidden = !on; $("look").hidden = on; $("sheet").hidden = true; if (!on) padHide();
     if (on) {
       orbit.t.copy(camNow.t); orbit.d = camNow.d; orbit.yaw = camNow.yaw; orbit.pitch = camNow.pitch; orbit.goal = null;
-      const hint = $("hint"); hint.hidden = false; hint.classList.remove("fade"); clearTimeout(hintTimer); hintTimer = setTimeout(() => hint.classList.add("fade"), 3500);
+      showHint("Drag to turn · pinch to zoom · tap someone to say hi");
     } else { $("hint").hidden = true; spotSince = performance.now() / 1000; }
+    $("mode").hidden = !on;
+    if (!on && walk) { walk = false; document.body.classList.remove("walk"); }
+  }
+  function showHint(text) {
+    const hint = $("hint"); hint.textContent = text; hint.hidden = false; hint.classList.remove("fade");
+    clearTimeout(hintTimer); hintTimer = setTimeout(() => hint.classList.add("fade"), 4000);
+  }
+
+  // ── walk mode (his pick, Dec 18: "Try the walk mode"). Look around turns round the town; Walk puts your own
+  // character in it: tap the ground to walk there (round people and props), tap someone to go and say hi, tap
+  // yourself for another look (body and colors, kept on this device). The camera follows. ──
+  const ME_KEYS = ["child", "girl", "woman", "man", "womanHat", "beard", "womanVeil", "beardP", "mayor", "keeper", "clown", "pizza", "repair", "grandpa", "oldWoman"].filter((k) => D.models[k]);
+  let walk = false, meN = 0;
+  const meSaved = (() => { try { return JSON.parse(localStorage.getItem("musictown:me") || "null"); } catch { return null; } })();
+  const me = person(ME_KEYS.includes(meSaved?.key) ? meSaved.key : "child", "me", { x: 0, z: 24, hidden: true });
+  if (meSaved?.map) me.look = { map: meSaved.map, key: "me" + meN++ };
+  function dressMe(key, look) {
+    me.key = key; me.look = look; me.walkKey = WALK_OF[key] || null; me.geoKey = null;
+    me.kid = key === "child" || key === "girl"; me.r = roomOf(key); me.lvl = me.r > 3.6 ? 2 : 1;
+    try { localStorage.setItem("musictown:me", JSON.stringify({ key, map: look.map })); } catch {}
+  }
+  function nextMe() { // the next body, with new colors
+    const key = ME_KEYS[(ME_KEYS.indexOf(me.key) + 1) % ME_KEYS.length], look = randLook(OLD.test(key));
+    dressMe(key, { map: look.map, key: "me" + meN++ }); me.poke = performance.now() / 1000; say(me.h, "✨", 1.2, 11, true);
+  }
+  function meStep(a, dt, now) {
+    a.hidden = !walk; if (!walk) return {};
+    a.speed = a.kid ? 13 : 11;
+    let moving = false;
+    if (held.el) { // the arrows walk you, the way the camera looks
+      const fx = -Math.sin(orbit.yaw), fz = -Math.cos(orbit.yaw), rx = Math.cos(orbit.yaw), rz = -Math.sin(orbit.yaw);
+      a.goal = { x: a.x + (rx * held.x + fx * held.z) * 6, z: a.z + (rz * held.x + fz * held.z) * 6 };
+    }
+    const g = a.goal;
+    if (g) {
+      const who = g.who, tx = who ? who.x : g.x, tz = who ? who.z : g.z;
+      moving = walkOn(a, tx, tz, dt, a.speed, who ? meet(a, who) - 0.3 : 0.8);
+      if (who && (who.hidden || (who.h && !who.h.visible))) { a.goal = null; moving = false; }
+      else if (!moving) { a.goal = null; if (who && Math.hypot(a.x - tx, a.z - tz) < meet(a, who) + 2) hello(who, now); }
+    }
+    return { pose: "stand", moving, y: a.kid && moving && Math.floor(a.walked / 1.7) % 2 ? 0.4 : 0 };
+  }
+  function hello(who, now) { // you say hi, they turn, wave and answer
+    me.face = angTo(me.x, me.z, who.x, who.z); say(me.h, pick(["👋", "Hi!", "😊"]), 1.6, 11, true);
+    setTimeout(() => {
+      if (who.holder) { who.poke = performance.now() / 1000; say(who.holder, pick(ANIMAL_SAYS[who.kind] || ["🐾"]), 1.8, 7, true); return; }
+      who.poke = performance.now() / 1000; who.face = angTo(who.x, who.z, me.x, me.z);
+      say(who.h, pick(["👋", "😊", "Hello!", "Hi!", "🙂", "🎵"]), 1.8, 11, true);
+    }, 650);
+  }
+  function setWalk(on) {
+    walk = on; if (!look) setLook(true); document.body.classList.toggle("walk", on);
+    const m = $("mode"); m.textContent = on ? "🔄" : "🚶"; m.setAttribute("aria-label", on ? "Look around instead" : "Walk around the town");
+    if (on) {
+      const f = solidReady && nearestFree(orbit.t.x, orbit.t.z, me.lvl, 40);
+      me.x = f ? f.x : 0; me.z = f ? f.z : 24; me.goal = null; me.path = null;
+      orbit.goal = null; orbit.d = Math.min(orbit.d, 75); orbit.pitch = clamp(orbit.pitch, 0.45, 0.75);
+      showHint("Tap to walk · tap someone to say hi · tap yourself to change");
+    } else showHint("Drag to turn · pinch to zoom · tap someone to say hi");
+  }
+  $("walk").onclick = () => setWalk(true);
+  $("mode").onclick = () => setWalk(!walk);
+
+  function tapAt(e) {
+    const r = canvas.getBoundingClientRect();
+    ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ptr, cam);
+    const people = actors.filter((a) => a.h.visible && !a.hidden).map((a) => a.mesh), beasts = animals.filter((n) => n.holder.visible).map((n) => n.holder);
+    const hit = ray.intersectObjects([...people, ...beasts], true)[0];
+    const now = performance.now() / 1000;
+    if (hit) {
+      let o = hit.object; while (o && !o.userData.actor && !o.userData.animal) o = o.parent;
+      const a = o?.userData.actor, n = o?.userData.animal;
+      if (a === me) return nextMe();
+      const who = a || n; if (!who) return;
+      if (walk) {
+        me.goal = { who };
+        if (a && !a.inBoat && a.role !== "musician" && !a.pinned) { a.waitFor = me; a.waitUntil = now + 15; } // they stop for you
+        if (a) { a.poke = now; a.face = angTo(a.x, a.z, me.x, me.z); }
+        return;
+      }
+      who.poke = now;
+      if (a) say(a.h, pick(["👋", "😊", "Hi!", "🎵"]), 1.6, 11, true); else say(n.holder, pick(ANIMAL_SAYS[n.kind] || ["🐾"]), 1.6, 7, true);
+      return;
+    }
+    if (!look || !ray.ray.intersectPlane(ground, tmp)) return;
+    if (walk) me.goal = { x: clamp(tmp.x, -150, PIER_END), z: clamp(tmp.z, -140, 120) };
+    else orbit.goal = new THREE.Vector3(clamp(tmp.x, -150, 240), 3, clamp(tmp.z, -150, 150));
   }
 
   // ── the music ──
@@ -1604,7 +1711,7 @@
     return "easter";
   }
   const autoSeason = seasonToday();
-  $("notes").innerHTML = "<ul><li>The music starts with your first tap (in the app: with the button that opens the town). Tap a person or an animal to say hi. Drag (or 🔄 Look around) to turn round the town; pinch to zoom, two fingers slide to move; while you turn, a faint arrow pad shows (hold an arrow to move) and fades 2 seconds after your last touch. Tap the ground to go there. Mouse: right-drag moves, the wheel zooms.</li><li>Songs go Main Theme, then two solos in random order (never the same one twice in a row), then the theme.</li><li>Everyone gets their own hair, skin, eye and clothes colors (his marker colors, as in the arcade games).</li><li>Yours: the people and your character variations (hats, veils, the mayor, the pizza and repair people, the groundskeeper, the clown, the usher, the gardener, the bell ringer, monks and nuns, the saints), the Bell Tower house, tower and bell, the Diorama's props and animals, the garden birds and squirrels.</li><li>New, made in code (would go on the Drawings checklist): " + Object.values(D.newPieces).join(", ") + ".</li><li>All Saints: your saints (George, Francis, Peter, Lucy, Nicholas, Thérèse, Patrick, Olga) by the church; St. Cecilia plays the solos.</li></ul>";
+  $("notes").innerHTML = "<ul><li>The music starts with your first tap (in the app: with the button that opens the town). Tap a person or an animal to say hi.</li><li>🚶 Walk puts your own character in the town: tap the ground to walk there, tap someone to go and say hi, tap yourself for another look (kept on this device). 🔄 at the top goes back to looking around; ✕ Back goes back to the player. Drag (or 🔄 Look around) to turn round the town; pinch to zoom, two fingers slide to move; while you turn, a faint arrow pad shows (hold an arrow to move) and fades 2 seconds after your last touch. Tap the ground to go there. Mouse: right-drag moves, the wheel zooms.</li><li>Songs go Main Theme, then two solos in random order (never the same one twice in a row), then the theme.</li><li>Everyone gets their own hair, skin, eye and clothes colors (his marker colors, as in the arcade games).</li><li>Yours: the people and your character variations (hats, veils, the mayor, the pizza and repair people, the groundskeeper, the clown, the usher, the gardener, the bell ringer, monks and nuns, the saints), the Bell Tower house, tower and bell, the Diorama's props and animals, the garden birds and squirrels.</li><li>New, made in code (would go on the Drawings checklist): " + Object.values(D.newPieces).join(", ") + ".</li><li>All Saints: your saints (George, Francis, Peter, Lucy, Nicholas, Thérèse, Patrick, Olga) by the church; St. Cecilia plays the solos.</li></ul>";
   setSeason(autoSeason);
   paintBar();
   resize();
