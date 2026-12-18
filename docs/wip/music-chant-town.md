@@ -2,8 +2,8 @@
 
 **Branch:** `claude/project-thread-nsjgfk` (branched off `wip/season-3d`). Not on main. Merging deploys every app: ask him first.
 
-**Status (Dec 18, early):** acoustic pack and games music merged and live (games: main 1781761a, deploy passed 23:45Z). Music Town round 7 (walk mode) on this branch (prototype, not live).
-**Next step:** whatever he asks after trying walk mode.
+**Status (Dec 18, 8:16 PM ET Dec 17):** Music Town is on the back burner (his words: "The walk mode is interesting but it doesn't work exactly the way I imagined. We'll come back to that. And let's put the music town on the back burner for now."). Round 7 (walk mode + beach picnic) is the last state, here and in the preview artifact (claude.ai/artifact/R4grhzB8dPLnxoT4GaJehi). Not live, not merged. Acoustic pack and games music are live from main.
+**Next step when he picks it up:** ask how he pictured walk mode (what's different from tap-to-walk, tap-to-say-hi), then go from there. Build: `node workshop/three/music-test/make-voxel-town.mjs <out.html>`.
 
 Walk mode (round 7, his ask: orbiting feels impersonal; tap to walk, tap to meet people):
 - Orbit stays the default. 🚶 Walk (under Look around) puts "me" in town: a body from `ME_KEYS` with his random colors, saved in localStorage `musictown:me`. Tap yourself for a new look (✨).
