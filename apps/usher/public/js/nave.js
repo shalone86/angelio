@@ -208,7 +208,10 @@ export function seatSpot(pew, s) {
   return { x: side === 0 ? -x : x, z: FRONT_Z + row * ROW_GAP };
 }
 /** Where you stand to seat a pew: across the aisle facing its open lane so the family turns in cleanly. */
-export const pewEnd = (pew, two = false) => { const { row, side } = pewOf(pew); return { x: two ? (side === 0 ? -4.4 : 4.4) : (side === 0 ? 3.2 : -3.2), z: FRONT_Z + row * ROW_GAP - 1.5 }; };
+// Two players: the usher steps to the middle of the aisle and the family comes up nearer the pews (FAM_X2), so nobody
+// brushes past his hair (his note, Dec 18); Blue stands a little behind Red, so the two never touch at the same row.
+export const FAM_X2 = 4.2;
+export const pewEnd = (pew, two = false) => { const { row, side } = pewOf(pew), z = FRONT_Z + row * ROW_GAP; return two ? { x: side === 0 ? -0.8 : 0.8, z: z - (side === 0 ? 0.3 : 2.7) } : { x: side === 0 ? 3.2 : -3.2, z: z - 1.5 }; };
 // Two players: each usher stays on their own half of the aisle (Blue left, Red right), families come in at their own side of the doors.
 export const TWO = { blue: { color: "#2f7de1", home: -7, axis: -2.2 }, red: { color: "#e0453f", home: 7, axis: 2.2 } };
 export const doorOffsets2 = (n) => doorOffsets(n).map(([x, z]) => [x * 0.55, z]);
@@ -729,7 +732,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
     // plus extra space at the corner, prevents the line compressing as the leader turns.
     if (entering.length) {
       const mine = Promise.all(entering.sort((a, b) => a.i - b.i).map(({ a, spot, rest }, idx) => {
-        const lane = spot.z - LANE, ax = Math.sign(spot.x) * 2.2;
+        const lane = spot.z - LANE, ax = Math.sign(spot.x) * (two ? FAM_X2 : 2.2);
         return a.goTo(ax, lane, ENTRY_SPEED, "walk", "walk", entryDelay(idx))
           .then(() => a.goTo(spot.x, lane, ENTRY_SPEED))
           .then(() => a.goTo(spot.x, spot.z, ENTRY_SPEED, "walk", rest))
@@ -754,7 +757,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   /** Walk to a pew's end (up the aisle), the family following cleanly in single file behind you. */
   async function walkTo(pew, side) {
     const lane = laneFor(side), usher = lane.usher, ax = lane.axis;
-    const { side: pewSide } = pewOf(pew), end = pewEnd(pew, two), famX = two ? ax : (pewSide === 0 ? -2.2 : 2.2);
+    const { side: pewSide } = pewOf(pew), end = pewEnd(pew, two), famX = (pewSide === 0 ? -1 : 1) * (two ? FAM_X2 : 2.2);
     const active = lane.walking.filter(Boolean);
     await Promise.all([
       usher.goTo(ax, usher.g.position.z, 20 * lane.speed),

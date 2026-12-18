@@ -236,3 +236,16 @@ test("two players get longer pews (his kids filled the whole church before Mass)
     assert.equal(g.pews[pew].seats.length, TOGETHER.seats);
   }
 });
+
+test("two players: the family walks into the pew well clear of the usher, and the two ushers never touch (his note: hair clipping)", async () => {
+  const { FAM_X2, LANE, seatSpot } = await import("../public/js/nave.js");
+  const seg = (p, a, b) => { const dx = b.x - a.x, dz = b.z - a.z, t = Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.z - a.z) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(p.x - a.x - t * dx, p.z - a.z - t * dz); };
+  for (const pew of [0, 1, 4, 5, 10, 11]) {
+    const u = pewEnd(pew, true), spot = seatSpot(pew, 6), sx = Math.sign(spot.x) * FAM_X2, lane = spot.z - LANE;
+    const path = [{ x: sx, z: u.z + 12 }, { x: sx, z: lane }, { x: spot.x, z: lane }];
+    for (let i = 0; i + 1 < path.length; i++) assert.ok(seg(u, path[i], path[i + 1]) >= 3.2, `pew ${pew}: clear of the usher`);
+    assert.ok(Math.abs(sx) + 1.8 < AISLE, "and clear of the pew ends");
+  }
+  const b = pewEnd(4, true), r = pewEnd(5, true);
+  assert.ok(Math.hypot(b.x - r.x, b.z - r.z) >= 2.8, "Blue and Red at the same row");
+});
