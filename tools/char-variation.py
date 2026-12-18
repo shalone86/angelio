@@ -1695,13 +1695,45 @@ def manna_idle():
     in front in both hands (his woman's veil, in cream)."""
     h, k, p, f = dressed_as("woman-idle", "#6f8a4a", shoes=LEATHER, belt=CORD_B)
     f = veiled(f, "#d8c7a0")
+    return h, k, p, in_front(f, manna_basket(f))
+
+
+def manna_basket(f):
+    """A basket of manna held in front in both hands: woven brown, white manna inside the rim."""
     hs = hand_spots(f[0])
     x0, x1 = min(x for x, _, _ in hs), max(x for x, _, _ in hs)
     hz = min(z for _, _, z in hs)
     y0 = min(y for _, y, _ in hs) - 1
     basket = [(x, y, hz - 1 if hz else hz, "#a0703a") for x in range(x0 + 1, x1) for y in (y0, y0 - 1, y0 - 2)] if hz else []
     rim = [(x, y, hz, "#8a5a2e" if x in (x0 + 1, x1 - 1) or y in (y0, y0 - 2) else "#f8f4e8") for x in range(x0 + 1, x1) for y in (y0, y0 - 1, y0 - 2)]
-    return h, k, p, in_front(f, basket + rim)
+    return basket + rim
+
+
+def manna_father_idle():
+    """The father of the manna family: his bearded man in a brown desert tunic and a head cloth, a basket of manna."""
+    h, k, p, f = dressed_as("man-beard-idle", "#8a6a3a", shoes=LEATHER, belt=CORD_B)
+    f = headcloth(f, hair=(HAIR,), cloth="#e6d8b5", band="#5a3b26")
+    return h, k, p, in_front(f, manna_basket(f))
+
+
+def manna_boy_idle():
+    """The boy of the manna family: his boy in a rust tunic, a clay bowl of manna in one hand."""
+    h, k, p, f = dressed_as("child-idle", "#a8542e", shoes=LEATHER, belt=CORD_B)
+    hx, hy, hz = one_hand(f[0], 1)
+    bowl = [(hx, hy - 1, hz, "#b0683a"), (hx, hy - 2, hz, "#b0683a"), (hx, hy - 1, hz + 1, "#f8f4e8"), (hx, hy - 2, hz + 1, "#f8f4e8")]
+    return h, k, p, in_front(f, bowl)
+
+
+def manna_girl_idle():
+    """The girl of the manna family: his girl in a sky-blue dress, a little basket of manna in both hands."""
+    h, k, p, f = dressed_as("child-girl-idle", "#5a8ac0", shoes=LEATHER, belt="#e6d8b5")
+    return h, k, p, in_front(f, manna_basket(f))
+
+
+def eli_idle():
+    """Eli, the old priest at Shiloh (1 Samuel 3): his old man, gray beard, white linen under the blue robe of the ephod
+    (Exodus 28:31), a gold sash and a white turban. (Zechariah is all white; Eli's blue robe tells them apart.)"""
+    return with_hat(lambda: robe_with(old_man_idle()[3], ["#f4f1e8", "#2f4f9a", "#2f4f9a", "#2f4f9a"], "#c8a040", beard="#aaaaaa"), "turban")
 
 
 def joshua_idle():
@@ -1859,6 +1891,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "moses-idle": moses_idle, "manna-idle": manna_idle, "joshua-idle": joshua_idle, "priest-trumpet-idle": priest_trumpet_idle,
           "ruth-idle": ruth_idle, "naomi-idle": naomi_idle, "samuel-idle": samuel_idle, "jesse-idle": jesse_idle,
           "david-young-idle": david_young_idle,
+          "manna-father-idle": manna_father_idle, "manna-boy-idle": manna_boy_idle, "manna-girl-idle": manna_girl_idle, "eli-idle": eli_idle,
           "east-bishop-liturgy-idle": lambda: with_hat(lambda: recolor_top("east-priest-phelonion-idle", omophorion), "mitre-east")}
 
 if __name__ == "__main__":
