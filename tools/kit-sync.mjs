@@ -12,7 +12,11 @@ export const EXTRA_COPIES = [["kit/kids.js", "hub/public/js/kids.js"], ["kit/kid
   ["kit/gamepad.js", "hub/public/js/gamepad.js"], ["kit/gamepad.js", "apps/articulate/public/js/gamepad.js"],
   ["kit/stickers.js", "hub/public/js/stickers.js"], // the hub's diorama prices Prize Boxes with the same rules
   ["kit/arcade-music.js", "workshop/three/arcade-music.js"]]; // the games' chant music; the workshop's music tests use the same file
-export const KIT_FILES = fs.readdirSync("kit").filter((f) => f.endsWith(".js"));
+// Kept in kit/ (the master) but not copied into the apps, so they aren't in any app's download (Dec 18, his word:
+// "remove the chiptune sample kit to save space in the download. But keep it in the repo"). The games' music is off.
+// To bring the music back: take a file off this list, run kit-sync, and add it to the games' sw.js ASSETS again.
+export const REPO_ONLY = ["arcade-music.js", "game-music.js"];
+export const KIT_FILES = fs.readdirSync("kit").filter((f) => f.endsWith(".js") && !REPO_ONLY.includes(f));
 if (process.argv[1]?.endsWith("kit-sync.mjs")) {
   let changed = 0;
   for (const d of KIT_APPS) {
@@ -22,6 +26,7 @@ if (process.argv[1]?.endsWith("kit-sync.mjs")) {
       const src = fs.readFileSync(`kit/${f}`);
       if (!fs.existsSync(`${dest}/${f}`) || !src.equals(fs.readFileSync(`${dest}/${f}`))) { fs.writeFileSync(`${dest}/${f}`, src); changed++; }
     }
+    for (const f of REPO_ONLY) if (fs.existsSync(`${dest}/${f}`)) { fs.rmSync(`${dest}/${f}`); changed++; }
   }
   for (const [from, to] of EXTRA_COPIES) {
     const src = fs.readFileSync(from);

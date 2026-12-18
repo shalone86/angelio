@@ -2,7 +2,7 @@
 // and the shuffle never plays the same chant twice in a row.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pickNext, partsOf, musicOn, songName } from "../public/js/kit/game-music.js";
+import { pickNext, partsOf, musicOn, songName } from "../../kit/game-music.js";
 
 const AM = globalThis.ArcadeMusic;
 
