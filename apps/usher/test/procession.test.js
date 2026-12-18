@@ -3,9 +3,9 @@
 // walks through anybody, the altar, the pews, the people standing in them, the iconostasis or the Holy Table.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { processionPlan, FRONT_Z, ROW_GAP, AISLE, STAND_Z, SERVER_SCALE, PRIEST_SCALE, groundAt, DOORS_Z, ICONOSTASIS, HOLY_TABLE_Z } from "../public/js/nave.js";
+import { processionPlan, FRONT_Z, ROW_GAP, AISLE, STAND_Z, SERVER_SCALE, PRIEST_SCALE, groundAt, DOORS_Z, ICONOSTASIS, HOLY_TABLE_Z, iconostasisFor } from "../public/js/nave.js";
 import { iconostasisDoors } from "../public/js/church-kit.js";
-import { ROWS } from "../public/js/usher.js";
+import { ROWS, SEATS, TOGETHER } from "../public/js/usher.js";
 
 // footprints (half sizes across x and along z, facing +z), his models scaled as in the game
 const SERVER = { hx: 2.5 * SERVER_SCALE, hz: 3 * SERVER_SCALE }; // the cross, candle or fan held out in front
@@ -39,7 +39,8 @@ function at(w, t) {
   return { x, z, rot: 0, moving: false };
 }
 
-function obstacles(byz) {
+function obstacles(byz, seats = SEATS) {
+  const ICONOSTASIS = iconostasisFor(seats);
   const out = [];
   for (let r = 0; r < ROWS; r++) for (const sx of [-1, 1]) {
     const z = FRONT_Z + r * ROW_GAP, x0 = AISLE - 0.2, x1 = 60;
@@ -65,12 +66,12 @@ function obstacles(byz) {
   return out;
 }
 
-for (const byz of [false, true]) {
-  const name = byz ? "Divine Liturgy" : "Mass";
+for (const seats of [SEATS, TOGETHER.seats]) for (const byz of [false, true]) {
+  const name = `${byz ? "Divine Liturgy" : "Mass"} (${seats} to a pew)`;
   test(`${name}: nobody walks through anybody or anything in the entrance`, () => {
-    const plan = processionPlan(byz);
+    const plan = processionPlan(byz, seats);
     const walkers = [...plan.servers.map((w, i) => w && { w, name: `server ${i}`, box: SERVER }), { w: plan.priest, name: "priest", box: null }].filter(Boolean);
-    const obs = obstacles(byz);
+    const obs = obstacles(byz, seats);
     const end = 60;
     for (let t = 0; t <= end; t += 0.02) {
       const now = walkers.map((k) => { const p = at(k.w, t); if (!p) return null; const fp = k.box ?? (byz && p.moving ? CENSING : PRIEST); return { name: k.name, x: p.x, z: p.z, rot: p.rot, ...fp }; }).filter(Boolean);
@@ -81,7 +82,7 @@ for (const byz of [false, true]) {
     }
   });
   test(`${name}: everyone ends up in the sanctuary area, facing the people, on the floor there`, () => {
-    const plan = processionPlan(byz);
+    const plan = processionPlan(byz, seats);
     for (const w of [...plan.servers, plan.priest].filter(Boolean)) {
       const last = w.legs[w.legs.length - 1];
       assert.ok(last.z < FRONT_Z + 1, `ends near the front (${last.z})`);

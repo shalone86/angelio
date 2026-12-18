@@ -17,7 +17,7 @@ import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
 import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { registerGamepadHandler } from "./kit/gamepad.js";
-import { newGame, tick, tapPew, scoot, autoScoot, current, starsFor, sideOfPew } from "./usher.js";
+import { newGame, tick, tapPew, scoot, autoScoot, current, starsFor, sideOfPew, TOGETHER } from "./usher.js";
 import { sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, stageChoices, addPlayTogetherAgain } from "./kit/together.js";
 import { USHERS, usherById, usherOpen } from "./ushers.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
@@ -229,7 +229,8 @@ function viewPlay(stageId) {
     const whoBy = two ? { blue: openUsher(pair.blue), red: openUsher(pair.red) } : null;
     const who = whoBy?.blue ?? myUsher();
     nave = createNave(canvas, { models, rite: stage.rite, night: !!stage.endless, usherId: who.id, speed: who.speed, two,
-      usherIds: two ? { blue: whoBy.blue.id, red: whoBy.red.id } : {}, speeds: two ? { blue: whoBy.blue.speed, red: whoBy.red.speed } : {}, outfitId: outfit.id });
+      usherIds: two ? { blue: whoBy.blue.id, red: whoBy.red.id } : {}, speeds: two ? { blue: whoBy.blue.speed, red: whoBy.red.speed } : {}, outfitId: outfit.id,
+      seats: two ? TOGETHER.seats : undefined }); // two players: longer pews (and a wider church to hold them)
     const fitView = () => nave?.resize({ top: ($(".hud")?.offsetHeight ?? 56) + 6, bottom: (bubble.offsetHeight || 60) + ($(".line-up")?.offsetHeight ?? 40) + 20 });
     fitView(); addEventListener("resize", fitView);
     const g = newGame({ seed: daily ? dailySeed("usher", dateKey) : Math.floor(Math.random() * 1e9), stage, usher: who, players: two ? 2 : 1, ushers: whoBy ?? {} });

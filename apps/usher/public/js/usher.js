@@ -61,7 +61,8 @@ export const pewOf = (id) => ({ row: Math.floor(id / 2), side: id % 2 });
 // a careful pair, one tap every 5 s each, gets 3 stars on every church, a casual one every 6 s on most). The endless night
 // (no clock: a longer night scores more) asks `endlessStar3` for 3 stars (a pair tapping every 4 s each gets there). Its pace
 // doesn't start lively: the line at the doors is what ends the night.
-export const TOGETHER = { every: 1.7, everyStart: 0.7, rampBy: 0.35, firstGap: 2.4, regulars: 0.75, stars: 0.8, endlessStar3: 800 };
+// `seats`: two players get longer pews, 7 seats instead of 5 (his note, Dec 18: his kids filled the whole church before Mass).
+export const TOGETHER = { seats: 7, every: 1.7, everyStart: 0.7, rampBy: 0.35, firstGap: 2.4, regulars: 0.75, stars: 0.8, endlessStar3: 800 };
 /** Two players: how much longer than solo's gap a side waits for its next family, `p` (0 → 1) of the way to Mass. */
 export const togetherPace = (p, endless = false) => endless ? TOGETHER.every : TOGETHER.everyStart + (TOGETHER.every - TOGETHER.everyStart) * Math.max(0, Math.min(1, p / TOGETHER.rampBy));
 export const SIDES = ["blue", "red"];
@@ -73,17 +74,17 @@ export const lanesOf = (g) => (g.players === 2 ? SIDES.map((s) => g.lanes[s]) : 
 const laneOf = (g, side) => (g.players === 2 ? g.lanes[side] : g);
 
 export function newGame({ seed = 1, length = ROUND, stage = SUNDAY, regulars, usher = {}, players = 1, ushers = {} } = {}) {
-  const r = rng(seed), two = players === 2;
+  const r = rng(seed), two = players === 2, seats = two ? TOGETHER.seats : SEATS; // how many sit in a pew
   stage = { ...SUNDAY, ...stage };
   if (two) stage = { ...stage, star2: Math.round(stage.star2 * TOGETHER.stars), star3: stage.endless ? TOGETHER.endlessStar3 : Math.round(stage.star3 * TOGETHER.stars) };
   regulars ??= stage.regulars * (two ? TOGETHER.regulars : 1);
   if (stage.endless) length = Infinity;
   // the pews, with some regulars already sitting here and there (some of them won't scoot: "stay")
-  const pews = Array.from({ length: (ROWS + 1) * 2 }, (_, id) => ({ id, ...pewOf(id), standing: isStanding(id), seats: Array(SEATS).fill(null) }));
+  const pews = Array.from({ length: (ROWS + 1) * 2 }, (_, id) => ({ id, ...pewOf(id), standing: isStanding(id), seats: Array(seats).fill(null) }));
   let pid = 1;
-  for (const p of pews) if (!p.standing) for (let s = 0; s < SEATS; s++) if (r() < regulars) p.seats[s] = { family: 0, stay: r() < 0.3, pid: pid++, kind: pick(KINDS_ALONE, r) };
+  for (const p of pews) if (!p.standing) for (let s = 0; s < seats; s++) if (r() < regulars) p.seats[s] = { family: 0, stay: r() < 0.3, pid: pid++, kind: pick(KINDS_ALONE, r) };
   const g = { r, t: 0, length, stage, usher, pews, nextPid: pid, left: 0, queue: [], nextFamily: 1, nextArrival: 0, families: {}, at: null, group: null,
-    score: 0, together: 0, split: 0, seatedPeople: 0, over: false, players: two ? 2 : 1 };
+    score: 0, together: 0, split: 0, seatedPeople: 0, over: false, players: two ? 2 : 1, seats };
   if (two) {
     // each side: its own line at the doors, its own pew it's at, and its own tally of the people it seated
     g.lanes = Object.fromEntries(SIDES.map((side) => [side, { side, queue: [], at: null, nextArrival: 0, usher: ushers[side] ?? usher }])); // (each side can have its own usher)
@@ -164,9 +165,9 @@ export function seat(g, id) {
   while (left > 0 && reserved.some((s) => !s)) {
     // Reserve the same seats as before, then assign people from the wall toward the aisle.
     let best = null;
-    for (let s = 0; s < SEATS; s++) {
+    for (let s = 0; s < reserved.length; s++) {
       if (reserved[s]) continue;
-      let e = s; while (e + 1 < SEATS && !reserved[e + 1]) e++;
+      let e = s; while (e + 1 < reserved.length && !reserved[e + 1]) e++;
       if (!best || e - s > best[1] - best[0]) best = [s, e];
       s = e;
     }
@@ -216,8 +217,8 @@ export function scoot(g, id, dir) {
   if (u.noScoot) return { type: "shy", pew: id }; // the young usher doesn't ask anyone to scoot
   const firm = (who) => who.stay && !u.moveStayers; // the respected usher moves even people who like their spot
   const before = JSON.stringify(p.seats);
-  const order = dir > 0 ? [...Array(SEATS).keys()].reverse() : [...Array(SEATS).keys()];
-  const out = Array(SEATS).fill(null);
+  const n = p.seats.length, order = dir > 0 ? [...Array(n).keys()].reverse() : [...Array(n).keys()];
+  const out = Array(n).fill(null);
   let to = order[0];
   const next = (s) => s - dir; // the next seat away from the end they slide to
   for (const s of order) {

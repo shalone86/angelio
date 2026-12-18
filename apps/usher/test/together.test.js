@@ -221,3 +221,18 @@ test("the setup sheet offers every stage (locked ones marked) and a character fo
   assert.match(src, /characters:[\s\S]*\{ label: "usher", perPlayer: true/); assert.match(src, /USHERS\.map/);
   assert.match(src, /onPlay: \(id, _2, \[?chars(?:,\s*\w+)?\]?\) => \{ pair = \{ \.\.\.chars \}/);
 });
+
+test("two players get longer pews (his kids filled the whole church before Mass); one player's church is unchanged", () => {
+  const solo = newGame({ seed: 3 }), duo = newGame({ seed: 3, players: 2 });
+  assert.ok(solo.pews.every((p) => p.seats.length === 5) && solo.seats === 5);
+  assert.ok(duo.pews.every((p) => p.seats.length === TOGETHER.seats) && TOGETHER.seats === 7);
+  // a family fills a long pew to its last seat, and scooting uses all of it
+  const g = newGame({ seed: 5, players: 2, regulars: 0 });
+  for (const side of ["blue", "red"]) {
+    const pew = g.pews.find((p) => sideOfPew(p.id) === side && !p.standing).id;
+    tapPew(g, pew, side); scoot(g, pew, 1); scoot(g, pew, -1); tapPew(g, pew, side);
+    assert.ok(g.pews[pew].seats.some(Boolean), `${side} seated someone`);
+
+    assert.equal(g.pews[pew].seats.length, TOGETHER.seats);
+  }
+});

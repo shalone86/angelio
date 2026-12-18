@@ -93,9 +93,12 @@ export function groundAt(z, byz = false) {
 export const STAND_Z = 3.4;
 export const SERVER_SCALE = 0.85, PRIEST_SCALE = 1.06;
 /** Half the church's width (wall to wall is twice this), and the Byzantine iconostasis across it (its doors: church-kit.js). */
-export const NAVE_W = AISLE + SEAT_W * SEATS + 5;
+export const naveW = (seats = SEATS) => AISLE + SEAT_W * seats + 5;
+export const NAVE_W = naveW();
 // (set back far enough that a server can walk along the solea in front of it, clear of the front row standing up)
-export const ICONOSTASIS = { width: NAVE_W * 2, z: FRONT_Z - 11.1, yBase: 1.2, height: 25.5 };
+/** (`seats`: how many sit in a pew: two players' church is wider.) */
+export const iconostasisFor = (seats = SEATS) => ({ width: naveW(seats) * 2, z: FRONT_Z - 11.1, yBase: 1.2, height: 25.5 });
+export const ICONOSTASIS = iconostasisFor();
 export const HOLY_TABLE_Z = FRONT_Z - 18.6;
 /**
  * The entrance at the start of Mass (or the Divine Liturgy), as plain numbers so a test can walk it and check nobody walks
@@ -106,11 +109,11 @@ export const HOLY_TABLE_Z = FRONT_Z - 18.6;
  * the royal doors, those are the priest's), then the priest out of the royal doors, who censes the church down the aisle
  * and back. `door`: which deacon's door opens for that server (-1 left, 1 right).
  */
-export function processionPlan(byz) {
+export function processionPlan(byz, seats = SEATS) {
   const F = FRONT_Z, D = DOORS_Z, back = F + ROWS * ROW_GAP;
   if (byz) {
     // out of his door, along the solea (halfway between the iconostasis and the front row), then forward to his spot
-    const dx = iconostasisDoors(ICONOSTASIS).deaconX - 0.1, iz = ICONOSTASIS.z, sol = F - 8;
+    const ICON = iconostasisFor(seats), dx = iconostasisDoors(ICON).deaconX - 0.1, iz = ICON.z, sol = F - 8;
     const server = (side) => ({ at: 0.9, door: side, x: side * dx, z: iz - 4.5, legs: [{ x: side * dx, z: sol, speed: 5 }, { x: side * 4.8, z: sol, speed: 5 }, { x: side * 4.8, z: F - 4.9, speed: 5 }] });
     return {
       servers: [null, server(-1), server(1)],
@@ -210,7 +213,7 @@ export const pewEnd = (pew, two = false) => { const { row, side } = pewOf(pew); 
 export const TWO = { blue: { color: "#2f7de1", home: -7, axis: -2.2 }, red: { color: "#e0453f", home: 7, axis: 2.2 } };
 export const doorOffsets2 = (n) => doorOffsets(n).map(([x, z]) => [x * 0.55, z]);
 
-export function createNave(canvas, { models = {}, rite = "roman", night = false, usherId = "usher", speed = 1, two = false, usherIds = {}, speeds = {}, outfitId = "classic" }) {
+export function createNave(canvas, { models = {}, rite = "roman", night = false, usherId = "usher", speed = 1, two = false, usherIds = {}, speeds = {}, outfitId = "classic", seats = SEATS }) {
   const outfit = outfitById(outfitId);
   const BYZ = rite === "byzantine";
   const THREE = window.THREE;
@@ -230,7 +233,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   // ── light and the room (Roman: latin.js pieces & stained glass; Byzantine: 3-tier iconostasis, sanctuary & Voxel Relief Mystical Supper) ──
   scene.add(new THREE.HemisphereLight(BYZ ? "#ffe8c8" : "#fff4e0", BYZ ? "#4a3020" : "#5a4a40", night ? 0.38 : 0.85));
   const sun = new THREE.DirectionalLight(BYZ ? "#ffe8c8" : "#ffe6c0", night ? 0.12 : 0.45); sun.position.set(-30, 50, 30); scene.add(sun);
-  const W = NAVE_W, backZ = FRONT_Z + ROWS * ROW_GAP;
+  const W = naveW(seats), backZ = FRONT_Z + ROWS * ROW_GAP;
   const royal = [], deacon = [];
   let doorsOpen = false;
   const deaconOpen = new Set(); // the deacon's doors that are open (their side: -1 or 1)
@@ -339,7 +342,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
     block(W * 2, 56, 1, 0, 0, FRONT_Z - 26.5, mat("#c8b090"));
     for (const sx of [-1, 1]) block(1, 56, DOORS_Z - FRONT_Z + 46, sx * W, 0, (DOORS_Z + 18 + FRONT_Z - 28) / 2, mat("#d8c4a0"));
     block(24, 0.3, 14, 0, 0, DOORS_Z + 5, mat("#7a5a3a"));
-    const built = buildFullByzantineIconostasis(THREE, scene, ICONOSTASIS);
+    const built = buildFullByzantineIconostasis(THREE, scene, iconostasisFor(seats));
     royal.push(...built.royal); deacon.push(...built.deacon);
     buildByzantineSanctuary(THREE, scene, { yBase: 1.2, altarZ: HOLY_TABLE_Z, synthrononZ: FRONT_Z - 23.2, chairSpread: 6.8, scale: 5.8 });
     addVoxelMysticalSupper(THREE, scene, { width: W * 2 - 1, height: 36, yBottom: 16.5, z: FRONT_Z - 25.8 });
@@ -362,7 +365,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   // ── pews: a seat and a low back (people's heads and shoulders show above it), one tap area each ──
   const pewHits = [], pewGlow = [];
   for (let id = 0; id < (ROWS + 1) * 2; id++) {
-    const { side, row } = pewOf(id), first = seatSpot(id, 0), last = seatSpot(id, SEATS - 1), cx = (first.x + last.x) / 2, len = SEATS * SEAT_W;
+    const { side, row } = pewOf(id), first = seatSpot(id, 0), last = seatSpot(id, seats - 1), cx = (first.x + last.x) / 2, len = seats * SEAT_W;
     if (row === ROWS) {
       // standing room at the back: a rug where five people can stand (no pew)
       block(len, 0.15, 3.4, cx, 0, first.z, mat("#b8a27a"));
@@ -770,7 +773,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
     // everyone stands up when Mass begins (his note): out of the seat into the space in front of it
     if (!night) for (const [, a] of seated) if (a.now === "sit" && !a.move) a.goTo(a.g.position.x, a.g.position.z - STAND_Z, 6, "idle", "stand");
     if (BYZ) doorsOpen = true;
-    const plan = processionPlan(BYZ);
+    const plan = processionPlan(BYZ, seats);
     const walk = async (a, w) => {
       if (!w) { a.g.visible = false; return; }
       if (w.door) { await later(Math.max(0, w.at - 0.9)); deaconOpen.add(w.door); await later(Math.min(0.9, w.at)); } // his door opens just before he comes out
@@ -869,7 +872,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   const stayers = () => [...seated.entries()].filter(([, a]) => a.stay).map(([pid, a]) => ({ pid, ...screenOf(a.g.position.x, 8 * a.g.scale.y, a.g.position.z) }));
 
   /** Where each pew's button goes on screen: just beyond its wall end, at seat height. */
-  const pewButton = (pew) => { const s = seatSpot(pew, SEATS - 1); return screenOf(s.x + (s.x < 0 ? -4.2 : 4.2), 2.5, s.z); };
+  const pewButton = (pew) => { const s = seatSpot(pew, seats - 1); return screenOf(s.x + (s.x < 0 ? -4.2 : 4.2), 2.5, s.z); };
   return { update, resize, closeUp, pick, sync, family, walkTo, walkHome, personLeave, procession, pewButton, screenOf, stayers, usherAt: (side) => { const u = laneFor(side).usher; return screenOf(u.g.position.x, 11, u.g.position.z); },
     pewScreen: (pew) => { const s = seatSpot(pew, 2); return screenOf(s.x, 6, s.z); }, hasModels: () => Object.keys(models), dispose: () => { R.dispose(); R.forceContextLoss?.(); } };
 }
