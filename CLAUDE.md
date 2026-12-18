@@ -65,6 +65,9 @@
 - **Search before you make one:** every character and prop and where it's used is in `docs/characters-and-props.md`
   (also the Studio's 🔎 Characters & props page, angelio.org/studio/assets/, and a Lesson Studio tab). Reuse what's there
   instead of making a second copy. After adding or changing one, run `node tools/asset-list.mjs` (`npm test` fails until you do).
+- **3D tricks master list (owner's rule, Dec 18, 2026):** `docs/3d-tricks.md` lists every technique we use to animate his
+  people and scenes (head turns and tilts, lying down, grow-in props, effects, camera moves…). Read it before any 3D lesson,
+  scene or game. Whenever you design a new technique, add a row there in the same change.
 - **Animated songs** (Dec 2026, prototype: `8th-commandment-do-not-lie`): a song with `player` data in the library plays as a
   three.js stage (`apps/watch/public/js/song3d/`; his voxel characters from `/api/art` dance on the beat; words optional) instead of
   its MP4: the song is just its audio (about 2 MB), and trip mode saves that instead of the video. Rules and helpers:

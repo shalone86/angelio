@@ -19,7 +19,7 @@ import { afterVoice, beforeWhy } from "./quiz-voice.js";
 import { quizTip, QUIZ_TIP } from "./quiz-tip.js";
 import { SCENES, sceneIdForCourse } from "./course-scenes.js";
 import { mountScene } from "./scene-hero.js";
-import { seasonOn, matchesSeason } from "./season.js";
+import { seasonOn, matchesSeason, jesseTreeShows } from "./season.js";
 import { vary } from "./kit/vary.js";
 import { cleanPlayer, playable, timedLines } from "./song3d/data.js";
 import { backTarget, lengthLabel } from "./nav.js";
@@ -150,10 +150,26 @@ const shelf = (emoji, title, blurb, cards, all) => `
     <div class="shelf-row">${cards}</div>
   </section>`;
 
+// The Jesse Tree (angelio.org/jesse-tree/: its 28 stories, laid out like a course) sits first among the courses from
+// four weeks before Advent through Christmas Day (jesseTreeShows), then leaves the shelves; its page stays up all year.
+// "jesse:seen" is the page's own list of watched stories.
+function jesseCard() {
+  if (!jesseTreeShows(seasonToday())) return [];
+  let n = 0;
+  try { const v = JSON.parse(localStorage.getItem("jesse:seen") ?? "[]"); n = Array.isArray(v) ? v.length : 0; } catch { /* none */ }
+  return [`
+    <a class="video-card group-card jesse-card" href="/jesse-tree/">
+      <span class="thumb"><img src="/jesse-tree/card.jpg" alt="" loading="lazy"></span>
+      <span class="video-title"><span aria-hidden="true">🌿</span> The Jesse Tree</span>
+      <span class="tag">28 stories</span>
+      ${n ? `<span class="muted small">${Math.min(n, 28)} of 28 watched</span>` : ""}
+    </a>`];
+}
+
 // Every list, as cards: home shelves and the "See all" pages use the same ones.
 const newest = (list) => [...list].reverse();
 const LISTS = {
-  courses: { emoji: "🎓", title: "Courses", blurb: "Lessons in order, one after another.", cards: () => LIB.courses.map((c) => groupCard(`#/course/${c.id}`, c, LIB.lessons, "lessons")) },
+  courses: { emoji: "🎓", title: "Courses", blurb: "Lessons in order, one after another.", cards: () => [...jesseCard(), ...LIB.courses.map((c) => groupCard(`#/course/${c.id}`, c, LIB.lessons, "lessons"))] },
   lessons: { emoji: "📚", title: "Lessons", blurb: "Watch, and try the quiz.", cards: () => newest(LIB.lessons).map((l) => card(`#/lesson/${l.id}`, l, l.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(l.id).stars)}</span>` : "")) },
   albums: { emoji: "💿", title: "Albums", blurb: "Songs that play one after another.", cards: () => LIB.albums.map((a) => groupCard(`#/album/${a.id}`, a, LIB.songs, "songs")) },
   songs: { emoji: "🎵", title: "Songs", blurb: "Sing and dance!", cards: () => newest(LIB.songs).map((s) => card(`#/song/${s.id}`, s)) },
@@ -180,6 +196,7 @@ function seasonShelf() {
   const lessons = newest(LIB.lessons).filter((l) => matchesSeason(l, se.id));
   const songs = newest(LIB.songs).filter((x) => matchesSeason(x, se.id));
   const cards = [
+    ...(se.id === "advent" ? jesseCard() : []),
     ...courses.map((c) => groupCard(`#/course/${c.id}`, c, LIB.lessons, "lessons")),
     ...albums.map((a) => groupCard(`#/album/${a.id}`, a, LIB.songs, "songs")),
     ...lessons.map((l) => card(`#/lesson/${l.id}`, l, l.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(l.id).stars)}</span>` : "")),

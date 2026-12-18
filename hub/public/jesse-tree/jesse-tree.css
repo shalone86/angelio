@@ -3,37 +3,82 @@
 .jt-top h1 { margin: 0; font: 800 clamp(1.8rem, 6vw, 2.6rem) "Baloo 2", sans-serif; color: #fff; text-shadow: 0 3px 0 rgb(43 85 140 / .35); }
 .jt-home img { display: block; border-radius: 12px; }
 .jt-page main > .panel { margin: 0 0 22px; }
+/* the one big button on top: today's video */
+.jt-today { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 0 0 22px; padding: 16px 22px; border-radius: 26px; background: #6b3fa0; color: #fff;
+  text-decoration: none; box-shadow: 0 7px 0 #43206b, 0 12px 22px rgb(40 30 80 / .3); }
+.jt-today:active { transform: translateY(5px); box-shadow: 0 2px 0 #43206b; }
+.jt-today-go { flex: none; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: #f2c230; color: #43206b; font-size: 2.2rem; padding-left: 6px; box-sizing: border-box; }
+.jt-today b { display: block; font: 800 clamp(1.6rem, 6vw, 2.3rem)/1.1 "Baloo 2", sans-serif; }
+.jt-today small { display: block; font: 700 1.05rem Nunito, sans-serif; color: #eadcff; }
 .jt-intro p { margin: 0 0 12px; font-weight: 700; color: #1f4470; }
 .jt-video { position: relative; border-radius: 18px; overflow: hidden; background: #000; aspect-ratio: 16 / 9; }
 .jt-video video { display: block; width: 100%; height: 100%; }
 .jt-small { margin: 0 0 10px; font-weight: 700; color: #4b6584; }
 .jesse h2 { padding-right: 0; }
 
-/* the story player: a stage like the tree's, above the list */
-.jt-player { position: sticky; top: 8px; z-index: 3; width: 100%; height: min(56vh, 460px); margin: 0 0 14px; border-radius: 20px; overflow: hidden; background: linear-gradient(#cfe8ff, #f4e9d2 75%); box-shadow: 0 6px 18px rgb(40 30 80 / .25); }
-.jt-player[hidden] { display: none; }
-.jt-player canvas { display: block; width: 100%; height: 100%; }
-.jt-caption { display: block; cursor: pointer; }
-
-/* the 28 days */
+/* the 28 stories: Watch & Sing's course rows (apps/watch/public/css/app.css .course-item) */
+.jt-course-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 4px; }
+.jt-course-head h2 { margin: 0; flex: 1 1 auto; }
+.jt-course-head .jt-small { flex: 1 1 100%; margin: 0; order: 3; }
 .jt-week { margin: 18px 0 8px; font: 800 1.3rem "Baloo 2", sans-serif; color: #5b2f86; }
-.jt-days { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.jt-day { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 18px; background: rgb(255 255 255 / .94); box-shadow: 0 3px 10px rgb(60 30 90 / .12); scroll-margin-top: 12px; }
-.jt-day h4 { margin: 0; font: 800 1.15rem "Baloo 2", sans-serif; color: #5b2f86; }
+.jt-days { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.jt-days li { scroll-margin-top: 12px; }
+.jt-day { display: grid; grid-template-columns: 44px 128px 1fr; gap: 12px; align-items: center; padding: 8px; border-radius: 16px;
+  background: rgb(255 255 255 / .94); box-shadow: 0 3px 10px rgb(60 30 90 / .12); color: inherit; text-decoration: none; }
+.jt-day:hover, .jt-day:focus-visible { box-shadow: 0 0 0 3px #f2c230, 0 3px 10px rgb(60 30 90 / .12); }
+.jt-day.next { outline: 3px solid #6b3fa0; }
+.jt-day .num { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #e7dcf6; color: #5b2f86; font: 800 1.1rem Nunito, sans-serif; }
+.jt-thumb { display: block; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: linear-gradient(#cfe8ff, #f4e9d2 80%); }
+.jt-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.jt-day .course-name { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .jt-n { display: block; font: 700 .85rem Nunito, sans-serif; color: #8a6a2e; }
-.jt-day p { margin: 4px 0 0; font-weight: 700; color: #183153; }
-.jt-ref { color: #8a6a2e !important; font-size: .95rem; }
+.jt-name { font: 800 1.15rem "Baloo 2", sans-serif; color: #5b2f86; line-height: 1.2; }
+.jt-ref { color: #8a6a2e; font-size: .9rem; font-weight: 700; }
 .jt-to { color: #6b3fa0; }
 .jt-note { font-weight: 600; color: #7b7b7b; font-size: .85rem; }
-.jt-play { flex: none; width: 52px; height: 52px; border: 0; border-radius: 50%; font-size: 1.3rem; cursor: pointer; background: #6b3fa0; color: #fff; box-shadow: 0 4px 0 #43206b; }
-.jt-play:active { transform: translateY(3px); box-shadow: none; }
-.jt-play.on { background: #f2c230; color: #4a3300; box-shadow: 0 4px 0 #c08a12; }
+.jt-line { font-weight: 700; color: #183153; font-size: .95rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.jt-day .jt-jesus { display: none; } /* shown on the story's own screen */
+@media (max-width: 560px) {
+  .jt-day { grid-template-columns: 34px 96px 1fr; gap: 8px; }
+  .jt-day .num { width: 32px; height: 32px; font-size: .95rem; }
+  .jt-line { display: none; }
+}
+
+/* one story on its own screen, like a lesson in Watch & Sing */
+.jt-lesson { max-width: 920px; margin: 0 auto; }
+.jt-lesson[hidden], #jt-home[hidden] { display: none; }
+.jt-back { display: inline-block; margin: 0 0 10px; padding: 8px 16px; border-radius: 999px; background: #fff; color: #5b2f86; font-weight: 800; text-decoration: none; box-shadow: 0 3px 8px rgb(40 30 80 / .18); }
+.jt-title { margin: 0; font: 800 clamp(1.6rem, 5vw, 2.2rem) "Baloo 2", sans-serif; color: #fff; text-shadow: 0 2px 0 rgb(43 85 140 / .35); }
+.jt-sub { margin: 0 0 10px; font-weight: 700; color: #eaf3ff; }
+.jt-player { position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 70vh; border-radius: 20px; overflow: hidden; background: linear-gradient(#cfe8ff, #f4e9d2 75%); box-shadow: 0 6px 18px rgb(40 30 80 / .25); }
+.jt-player canvas { display: block; width: 100%; height: 100%; }
+.jt-bigplay { position: absolute; inset: 0; margin: auto; z-index: 2; width: 96px; height: 96px; border: 4px solid #fff; border-radius: 50%; font-size: 2.4rem; cursor: pointer; background: #6b3fa0; color: #fff; box-shadow: 0 6px 0 #43206b; }
+.jt-bigplay[hidden], .jt-pause[hidden] { display: none; }
+.jt-pause { position: absolute; left: 12px; bottom: 12px; z-index: 2; width: 60px; height: 60px; border: 3px solid #fff; border-radius: 50%; font-size: 1.5rem; cursor: pointer; background: rgb(107 63 160 / .9); color: #fff; box-shadow: 0 4px 0 #43206b; }
+.jt-player.paused canvas { filter: brightness(.8); }
+.jt-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 14px 0; }
+.jt-actions a { text-decoration: none; }
+.jt-actions [hidden] { display: none; }
+.jt-upnext { display: flex; gap: 10px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 10px; margin: 0 0 14px; border-radius: 14px; background: #fff8dc; font-weight: 800; color: #4a3300; }
+.jt-upnext[hidden], .jt-try[hidden] { display: none; }
+/* "Try it together": one thing to do as a family, shown when the story has ended */
+.jt-try { position: relative; padding: 14px 64px 14px 16px; margin: 0 0 14px; border-radius: 18px; background: #fff; border: 3px dashed #f2c230; box-shadow: 0 3px 10px rgb(60 30 90 / .12); }
+.jt-try b { display: block; font: 800 1.25rem "Baloo 2", sans-serif; color: #5b2f86; }
+.jt-try p { margin: 4px 0 0; font-weight: 700; color: #183153; }
+.jt-try .tile-say { position: absolute; top: 10px; right: 10px; }
+.jt-card { padding: 14px 16px; border-radius: 18px; background: rgb(255 255 255 / .94); box-shadow: 0 3px 10px rgb(60 30 90 / .12); margin-bottom: 24px; }
+.jt-card p { margin: 0 0 8px; font-weight: 700; color: #183153; }
+.jt-card .jt-ref { display: block; }
 .jt-foot { max-width: 920px; margin: 0 auto; padding: 0 16px 32px; text-align: center; font-weight: 700; color: #4b6584; }
 
 @media (prefers-color-scheme: dark) {
   .jt-intro p, .jt-small, .jt-foot { color: #cfe0f5; }
-  .jt-week, .jt-day h4 { color: #d9c2ff; }
-  .jt-day { background: rgb(28 43 69 / .9); }
-  .jt-day p { color: #eaf3ff; }
-  .jt-player { background: linear-gradient(#1d3a66, #3a3424 80%); }
+  .jt-week, .jt-name { color: #d9c2ff; }
+  .jt-day, .jt-card, .jt-try { background: rgb(28 43 69 / .9); }
+  .jt-line, .jt-card p, .jt-try p { color: #eaf3ff; }
+  .jt-try b { color: #d9c2ff; }
+  .jt-day .num { background: #3a2f5a; color: #e9dcff; }
+  .jt-back { background: #1c2b45; color: #e9dcff; }
+  .jt-player, .jt-thumb { background: linear-gradient(#1d3a66, #3a3424 80%); }
 }
+

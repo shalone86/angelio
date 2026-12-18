@@ -156,6 +156,21 @@ frames are matched by the head drop, not by position.
 
 Looking up (his idea): the scenes tip only the head back, in code, so any of his characters can look up.
 
+## Jesse Tree, week 2 (Dec 18, 2026, he approved all nine)
+
+| File | What |
+|---|---|
+| `moses-idle` | his old man, gray beard, dark red robe, white head cloth, a staff, bare toes under the robe |
+| `manna-idle` | his woman in olive, his veil in cream (`veiled()`), a basket of manna in both hands |
+| `joshua-idle` | his bearded man, red tunic, leather breastplate, bronze helmet |
+| `priest-trumpet-idle` | his bearded man in white linen, blue sash, turban, a ram's horn trumpet |
+| `ruth-idle` / `naomi-idle` | his woman in teal with his veil and a barley sheaf / his old woman under a dark blue veil |
+| `samuel-idle` | his boy in a little blue robe with a white linen ephod in front |
+| `jesse-idle` | his old man, striped shepherd's cloak, head cloth, a crook |
+| `david-young-idle` | his boy in a tan tunic, his sling with a stone |
+
+A staff stands one voxel out from the hand, so it doesn't run into the ear from the front (his note).
+
 ## On his Drawings checklist
 
 Every file is in `hub/public/studio/variations/` and on the Drawings page: the tabs "Characters: variations (to

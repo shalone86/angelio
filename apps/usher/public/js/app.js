@@ -17,7 +17,7 @@ import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
 import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { registerGamepadHandler } from "./kit/gamepad.js";
-import { newGame, tick, tapPew, scoot, autoScoot, current, starsFor, sideOfPew, TOGETHER } from "./usher.js";
+import { newGame, tick, tapPew, scoot, autoScoot, current, starsFor, sideOfPew, TOGETHER, religious } from "./usher.js";
 import { sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, stageChoices, addPlayTogetherAgain } from "./kit/together.js";
 import { USHERS, usherById, usherOpen } from "./ushers.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
@@ -177,6 +177,7 @@ function talker(bubble) {
 }
 
 const NUM = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight"];
+const cap = (s) => String(s).charAt(0).toUpperCase() + String(s).slice(1);
 const dots = (fam, n = fam.size - fam.seated) => `<span class="fam" style="--c:${fam.color}">${"<i></i>".repeat(n)}</span>`;
 
 function viewPlay(stageId) {
@@ -282,8 +283,9 @@ function viewPlay(stageId) {
         tipDone("sit"); L.walking = true; const entered = nave.sync(g);
         if (two) counters.set(side, g.by[side].people);
         if (g.pews[id].standing) talk.once("stand", "They can stand at the back. A seat is better, but standing works when the pews are full!", { urgent: true });
-        if (r.together) { sfx.win(); popAt(id, `Together! +${r.points}`, "good"); talk(vary("together", ["Together! Wonderful!", "The whole family, side by side!", "Perfect, all together!"])); }
-        else { sfx.chime(); popAt(id, `+${r.points}`); talk.once("split", "Seated! Families like to sit together, so try to keep them in one pew."); }
+        const rel = religious(g.families[r.family]); // monks or nuns who came together aren't "a family"
+        if (r.together) { sfx.win(); popAt(id, `Together! +${r.points}`, "good"); talk(rel ? vary(`together-${rel}`, [`The ${rel}, side by side!`, "Together! Wonderful!", `Perfect, the ${rel} all together!`]) : vary("together", ["Together! Wonderful!", "The whole family, side by side!", "Perfect, all together!"])); }
+        else { sfx.chime(); popAt(id, `+${r.points}`); if (rel) talk.once(`split-${rel}`, `Seated! The ${rel} like to sit together, so try to keep them in one pew.`); else talk.once("split", "Seated! Families like to sit together, so try to keep them in one pew."); }
         if (r.quick) setTimeout(() => popAt(id, "Quick! ⚡", "quick"), 350);
         await entered;
         if (g.over || !alive) { L.walking = false; return; }
@@ -354,8 +356,8 @@ function viewPlay(stageId) {
           if (fam && fam.id !== L.lastFront && !L.walking && ln.at === null) { L.lastFront = fam.id; nave.family(fam, side); }
           if (fam && fam.id === L.lastFront && !L.walking && ln.at === null && !fam.announced) {
             fam.announced = true;
-            if (!two) { if (!tip("walk", ["A family! Tap a pew to walk them there.", "Tap a pew, and you walk the family to it!"], spotOf(pewForHand()))) talk(`${fam.size === 1 ? "One person" : `A family of ${NUM[fam.size] ?? fam.size}`}! Tap a pew for them.`); }
-            else talk.once(`first-${side}`, `${side === "blue" ? "Blue" : "Red"}, ${fam.size === 1 ? "one person" : `a family of ${NUM[fam.size] ?? fam.size}`}! Tap a pew on your side.`); // said once for each side
+            if (!two) { if (!tip("walk", ["A family! Tap a pew to walk them there.", "Tap a pew, and you walk the family to it!"], spotOf(pewForHand()))) talk(`${fam.size === 1 ? "One person" : religious(fam) ? `${cap(NUM[fam.size] ?? fam.size)} ${religious(fam)}` : `A family of ${NUM[fam.size] ?? fam.size}`}! Tap a pew for them.`); }
+            else talk.once(`first-${side}`, `${side === "blue" ? "Blue" : "Red"}, ${fam.size === 1 ? "one person" : religious(fam) ? `${NUM[fam.size] ?? fam.size} ${religious(fam)}` : `a family of ${NUM[fam.size] ?? fam.size}`}! Tap a pew on your side.`); // said once for each side
           }
           if (!fam && L.lastFront !== null && !L.walking) { L.lastFront = null; nave.family(null, side); }
           $(withSel(side, "with")).innerHTML = fam ? `<b>Now:</b> ${dots(fam)}` : "";
@@ -397,6 +399,8 @@ function viewPlay(stageId) {
     async function finish() {
       coach?.stop();
       btns.hidden = true;
+      for (const el of pins.values()) el.remove(); pins.clear(); // (the camera moves now: the 📌 would be left behind)
+      if (counters) counters.el("blue").parentElement.style.display = "none"; // (they'd cover the doors the servers come out of)
       if (endReason === "full") {
         say(bubble, `The church is full! ${service === "Liturgy" ? "The Divine Liturgy" : "Mass"} can start early. Ding, dong! Thank you for being ${two ? "such kind ushers" : "such a kind usher"}!`);
         await nave.procession();

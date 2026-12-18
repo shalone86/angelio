@@ -1,0 +1,38 @@
+# 3D tricks: the master list
+
+Every trick we use to make his voxel people and scenes move. **Read this before making a 3D lesson, scene or game.
+Made a new one? Add a row here** (what it does, where the code is). His rule, Dec 18, 2026.
+
+## People
+
+| Trick | What it does | Where |
+|---|---|---|
+| **Turn or tilt only the head** | The top 4 layers (his heads are 4 high) go on a pivot at the neck. Tip it back to look up, bow it, or turn it left/right. The body never changes, so his model stays his. Turn the person a little sideways (about 0.9) so the tilt shows. Angels on Jacob's ladder look up going up and down coming down. The head is found from the eyes and is everything joined to them, beard included, so a staff or tall hat beside it doesn't turn with it (his notes on Jesse). | `castModel(cells, angel, { look: "up" \| "down" \| "left" \| "right" })` in `hub/public/js/jesse-play.js` |
+| **Lying down** | Turn the standing model onto its back; drop hair below the head; let every column fall to the ground so nothing floats. | `lying()` in `tools/char-variation.py` |
+| **Stand off the ground** | Raise a person (an angel on a ladder); they stay exactly where put. | scene cast `y` in `jesse-scenes.js` |
+| **Step clear of props** | People move to the nearest free spot instead of standing inside a prop. `lies: true` keeps a sleeper where he's put. | `clearSpot()` in `jesse-play.js` |
+| **Stand + idle bob** | Frames 0 and 1 of his poses file take turns. | `docs/diorama-poses.md` |
+| **Point, left-hand hold** | Point = his reach arm with the feet still. Left hand = his one-hand hold, mirrored. | `docs/diorama-poses.md` |
+| **Clothes, beards, hats, held things** | Change these, never his head, face or hair. | `docs/character-rules.md` |
+
+![Abraham's head tipped back to look at the stars](img/head-tilt.jpg)
+
+## Scenes
+
+| Trick | What it does | Where |
+|---|---|---|
+| **Things appear as the story goes** | A prop with `from` (0…1 of the scene) grows in at that moment. Islands, then palms, then sun… | scene props, `jesse-scenes.js` |
+| **Effects start and stop** | `from` / `until` on an effect: rain stops, then the rainbow comes. | scene `fx` |
+| **Stars fill the sky** | `grow: true` shows more stars as the scene plays ("count the stars"). | `effect()` stars, `jesse-play.js` |
+| **Water set into the ground** | The ground under a brook drops one step into a riverbed; the water is a thin see-through shiny layer whose colors ripple downstream with white glints. | `water()` in `jesse-play.js` (props in `WATER`) |
+| **See-through glowing light** | A rainbow: each band unshaded (so it glows) and half see-through, with a faint wider glow around it. | `glowOf()` in `jesse-play.js` (props in `GLOW`) |
+| **Fluffy clouds** | Clumps of round, soft puffs (not cubes) that drift and gently breathe. | `effect()` clouds in `jesse-play.js` |
+| **Walls fall down flat** | A prop with `{ fall: 0.62 }` squashes to rubble with a little shake at that moment, while a dust effect starts then too (Jericho). | `falls` in `storyScene`, `jesse-play.js` |
+| **Raise a prop** | `{ y: 8 }` sets a prop up off the ground, so one can sit on another (the shoot on Jesse's stump, growing in with `from`). | prop options, `jesse-scenes.js` |
+| **Frost on the ground** | Little white flakes over the ground that keep spreading as the scene plays (`grow: true`): manna in the morning. | `effect()` frost |
+| **Pillar of cloud** | A tall column of soft puffs, slowly turning. | `effect()` pillar |
+| **Bigger fire** | `size` stretches the fire effect wider and taller (the burning bush). | `effect()` fire |
+| **Little cube swarms** | Fish leaping, birds, quail, sparkles, angels' light going up and down: many small glowing cubes, each on its own path. | `swarm()` / `effect()` in `jesse-play.js` |
+| **Camera moves** | push, orbit, rise, pan, tilt (looks up at the sky, ground stays in view), ladder. | `storyCamera()` in `jesse-play.js` |
+| **Close view for a moment (games)** | The game camera glides to a named view that fits a few key points (the iconostasis doors and front pews at the Liturgy entrance), then back to the whole room. Screen labels (📌, counters) hide while it moves. | `look("front" \| "full")`, `VIEWS`, `fit()` in `apps/usher/public/js/nave.js` |
+| **Cut away** | Jump from the classroom to a whole other place and back. | `workshop/three/README.md` |

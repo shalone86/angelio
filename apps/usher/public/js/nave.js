@@ -208,7 +208,10 @@ export function seatSpot(pew, s) {
   return { x: side === 0 ? -x : x, z: FRONT_Z + row * ROW_GAP };
 }
 /** Where you stand to seat a pew: across the aisle facing its open lane so the family turns in cleanly. */
-export const pewEnd = (pew, two = false) => { const { row, side } = pewOf(pew); return { x: two ? (side === 0 ? -4.4 : 4.4) : (side === 0 ? 3.2 : -3.2), z: FRONT_Z + row * ROW_GAP - 1.5 }; };
+// Two players: the usher steps to the middle of the aisle and the family comes up nearer the pews (FAM_X2), so nobody
+// brushes past his hair (his note, Dec 18); Blue stands a little behind Red, so the two never touch at the same row.
+export const FAM_X2 = 4.2;
+export const pewEnd = (pew, two = false) => { const { row, side } = pewOf(pew), z = FRONT_Z + row * ROW_GAP; return two ? { x: side === 0 ? -0.8 : 0.8, z: z - (side === 0 ? 0.3 : 2.7) } : { x: side === 0 ? 3.2 : -3.2, z: z - 1.5 }; };
 // Two players: each usher stays on their own half of the aisle (Blue left, Red right), families come in at their own side of the doors.
 export const TWO = { blue: { color: "#2f7de1", home: -7, axis: -2.2 }, red: { color: "#e0453f", home: 7, axis: 2.2 } };
 export const doorOffsets2 = (n) => doorOffsets(n).map(([x, z]) => [x * 0.55, z]);
@@ -665,25 +668,41 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
 
   // ── camera: the whole nave fits between the top bar and the speech bubble ──
   const KEEP = [[-W, 0, backZ + 4], [W, 0, backZ + 4], [-W, 0, FRONT_Z - 2], [W, 0, FRONT_Z - 2], [0, 13, FRONT_Z - 16], [-13, 0, DOORS_Z + 9], [13, 0, DOORS_Z + 9]];
-  let pad = { top: 60, bottom: 80 };
-  function resize(newPad) {
-    if (newPad) pad = newPad;
+  // the entrance at the Divine Liturgy is watched from closer: the doors of the iconostasis and the front pews
+  const FRONT_KEEP = [[-W, 0, FRONT_Z - 11], [W, 0, FRONT_Z - 11], [0, 16, FRONT_Z - 11], [-W * 0.6, 0, FRONT_Z + ROW_GAP * 1.6], [W * 0.6, 0, FRONT_Z + ROW_GAP * 1.6]];
+  const VIEWS = { full: { keep: KEEP, lookZ: -4, tilt: 0.9, back: 0.42 }, front: { keep: FRONT_KEEP, lookZ: FRONT_Z - 2, tilt: 0.78, back: 0.62 } };
+  let pad = { top: 60, bottom: 80 }, view = "full", camNow = null, camFrom = null, camTo = null, camT = 1;
+  const setCam = (c) => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
-    R.setSize(w, h, false); cam.aspect = w / h; cam.clearViewOffset();
-    const top = 1 - (2 * pad.top) / h, bottom = -1 + (2 * pad.bottom) / h, look = new THREE.Vector3(0, 0, -4), v = new THREE.Vector3();
+    cam.clearViewOffset(); cam.position.set(0, c.d * c.tilt, c.lookZ + 8 + c.d * c.back); cam.lookAt(0, 0, c.lookZ);
+    cam.setViewOffset(w, h, 0, (c.shift * h) / 2, w, h); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); camNow = c;
+  };
+  /** The nearest camera that shows every point of a view between the top bar and the speech bubble. */
+  function fit({ keep, lookZ, tilt, back }) {
+    const h = canvas.clientHeight;
+    const top = 1 - (2 * pad.top) / h, bottom = -1 + (2 * pad.bottom) / h, v = new THREE.Vector3();
+    cam.clearViewOffset();
     for (let d = 20; d < 340; d += 1) {
       // looking down steeply: the rows spread out, easier to tell apart
-      cam.position.set(0, d * 0.9, 4 + d * 0.42); cam.lookAt(look); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+      cam.position.set(0, d * tilt, lookZ + 8 + d * back); cam.lookAt(0, 0, lookZ); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
       let ok = true, lo = Infinity, hi = -Infinity;
-      for (const p of KEEP) {
+      for (const p of keep) {
         // a point behind the camera "projects" to nonsense: that view can't be the one
         if (v.set(...p).applyMatrix4(cam.matrixWorldInverse).z > -1) { ok = false; break; }
         v.set(...p).project(cam); if (Math.abs(v.x) > 0.97) ok = false; lo = Math.min(lo, v.y); hi = Math.max(hi, v.y);
       }
-      const shift = (top + bottom) / 2 - (hi + lo) / 2;
-      if (ok && hi - lo <= top - bottom) { cam.setViewOffset(w, h, 0, (shift * h) / 2, w, h); cam.updateProjectionMatrix(); return; }
+      if (ok && hi - lo <= top - bottom) return { d, shift: (top + bottom) / 2 - (hi + lo) / 2, lookZ, tilt, back };
     }
+    return { d: 340, shift: 0, lookZ, tilt, back };
   }
+  function resize(newPad) {
+    if (newPad) pad = newPad;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    R.setSize(w, h, false); cam.aspect = w / h;
+    camTo = null; setCam(fit(VIEWS[view]));
+  }
+  /** Glide the camera to a view ("full": the whole nave, "front": the iconostasis and the front pews). */
+  function look(name) { if (name === view) return; view = name; camFrom = camNow; camTo = fit(VIEWS[name]); camT = 0; setCam(camFrom); }
   resize();
 
   // ── people: everyone seated (by their id), and the family walking with you ──
@@ -713,7 +732,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
     // plus extra space at the corner, prevents the line compressing as the leader turns.
     if (entering.length) {
       const mine = Promise.all(entering.sort((a, b) => a.i - b.i).map(({ a, spot, rest }, idx) => {
-        const lane = spot.z - LANE, ax = Math.sign(spot.x) * 2.2;
+        const lane = spot.z - LANE, ax = Math.sign(spot.x) * (two ? FAM_X2 : 2.2);
         return a.goTo(ax, lane, ENTRY_SPEED, "walk", "walk", entryDelay(idx))
           .then(() => a.goTo(spot.x, lane, ENTRY_SPEED))
           .then(() => a.goTo(spot.x, spot.z, ENTRY_SPEED, "walk", rest))
@@ -730,7 +749,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   function family(fam, side) {
     const lane = laneFor(side);
     for (const a of lane.walking) if (a) { scene.remove(a.g); actors.splice(actors.indexOf(a), 1); }
-    lane.walking = fam ? fam.kinds.map((k, i) => (i < fam.seated ? null : person(k, fam.color, /^grand/.test(k)))) : [];
+    lane.walking = fam ? fam.kinds.map((k, i) => (fam.done?.[i] ? null : person(k, fam.color, /^grand/.test(k)))) : [];
     const active = lane.walking.filter(Boolean);
     const offs = (two ? doorOffsets2 : doorOffsets)(active.length);
     active.forEach((a, i) => a.place(lane.home.x + offs[i][0], lane.home.z + offs[i][1], "idle", Math.PI));
@@ -738,7 +757,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   /** Walk to a pew's end (up the aisle), the family following cleanly in single file behind you. */
   async function walkTo(pew, side) {
     const lane = laneFor(side), usher = lane.usher, ax = lane.axis;
-    const { side: pewSide } = pewOf(pew), end = pewEnd(pew, two), famX = two ? ax : (pewSide === 0 ? -2.2 : 2.2);
+    const { side: pewSide } = pewOf(pew), end = pewEnd(pew, two), famX = (pewSide === 0 ? -1 : 1) * (two ? FAM_X2 : 2.2);
     const active = lane.walking.filter(Boolean);
     await Promise.all([
       usher.goTo(ax, usher.g.position.z, 20 * lane.speed),
@@ -769,10 +788,14 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   async function procession() {
     await entryDone;
     for (const l of Object.values(lanes)) l.walking.forEach((a) => a && (a.g.visible = false));
-    await Promise.all(Object.values(lanes).map(async (l) => { await l.usher.goTo(l.home.x + l.dir * 2, l.home.z + 1, 20); l.usher.pose("idle"); l.usher.g.rotation.y = l.dir < 0 ? Math.PI / 2 : -Math.PI / 2; }));
+    // out of the way, well clear of the ones coming up the aisle: down the aisle first (never across the pews), then aside
+    await Promise.all(Object.values(lanes).map(async (l) => {
+      const u = l.usher, aside = l.home.x + Math.sign(l.dir) * (two ? 2 : 8.5), z = l.home.z + 1;
+      if (Math.abs(u.g.position.z - z) > 1) { await u.goTo(l.axis, u.g.position.z, 20); await u.goTo(l.axis, z, 20); }
+      await u.goTo(aside, z, 20); l.usher.pose("idle"); l.usher.g.rotation.y = l.dir < 0 ? Math.PI / 2 : -Math.PI / 2; }));
     // everyone stands up when Mass begins (his note): out of the seat into the space in front of it
     if (!night) for (const [, a] of seated) if (a.now === "sit" && !a.move) a.goTo(a.g.position.x, a.g.position.z - STAND_Z, 6, "idle", "stand");
-    if (BYZ) doorsOpen = true;
+    if (BYZ) { doorsOpen = true; look("front"); later(7.4).then(() => look("full")); } // watched from close by until the priest is on his way down the aisle
     const plan = processionPlan(BYZ, seats);
     const walk = async (a, w) => {
       if (!w) { a.g.visible = false; return; }
@@ -845,6 +868,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
     pewGlow.forEach((m) => { m.material.opacity = m.userData.on ? 0.35 + 0.2 * Math.sin(time * 5) : 0; });
     for (const d of royal) { d.open += ((doorsOpen ? 1 : 0) - d.open) * Math.min(1, dt * 2.5); d.pivot.rotation.y = -d.side * d.open * 1.5; }
     for (const d of deacon) { d.open += ((deaconOpen.has(d.side) ? 1 : 0) - d.open) * Math.min(1, dt * 3.5); d.pivot.rotation.y = -d.side * d.open * 1.55; }
+    if (camTo) { camT = Math.min(1, camT + dt / 1.3); const k = camT * camT * (3 - 2 * camT), mix = {}; for (const n of Object.keys(camTo)) mix[n] = camFrom[n] + (camTo[n] - camFrom[n]) * k; setCam(mix); if (camT >= 1) camTo = null; }
     if (closeT != null) { // the style pop-up: the camera circles the usher slowly, so the whole outfit shows
       closeT += dt;
       const u = laneFor().usher.g.position, ang = 0.4 + closeT * 0.5;
@@ -854,7 +878,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   }
   let closeT = null;
   /** The camera close up on the usher (the style pop-up, app.js). */
-  function closeUp() { cam.clearViewOffset(); cam.updateProjectionMatrix(); closeT = 0; }
+  function closeUp() { camTo = null; cam.clearViewOffset(); cam.updateProjectionMatrix(); closeT = 0; }
   /** Which pew is under a point on the screen, or null. */
   function pick(px, py) {
     const rect = canvas.getBoundingClientRect();
