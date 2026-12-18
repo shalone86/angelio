@@ -83,6 +83,8 @@
     if (line.length) lines.push(line);
     return { lines, sp };
   }
+  /** The biggest of `sizes` (px) at which `text` fits in `maxW` on one line (the smallest if none does); sets c.font to it. */
+  const fitFont = (c, text, maxW, sizes, weight, family) => { let fs = sizes[0]; for (fs of sizes) { c.font = `${weight} ${fs}px ${family}`; if (c.measureText(text).width <= maxW) break; } return fs; };
   const wrapText = (c, text, maxW) => wrap(c, String(text).split(" "), maxW).lines.map((l) => l.map((x) => x.word).join(" "));
   function cardK(st, t, kind) {
     const c = st.card;
@@ -227,21 +229,38 @@
       g.addColorStop(0, "rgba(18,10,30,0)"); g.addColorStop(1, "rgba(18,10,30,0.85)");
       c.fillStyle = g; c.fillRect(0, H * 0.45, W, H * 0.55);
       const lift = (1 - kt) * 14;
-      c.fillStyle = GOLD; c.font = `800 24px ${FONT_T}`; c.fillText(LESSON.kicker || "A Catechism lesson for Advent", 56, H - 128 + lift);
-      c.fillStyle = "#fff4e0"; c.font = `800 72px ${FONT_D}`; c.fillText(LESSON.title, 52, H - 62 + lift);
+      // (a long title or a small screen: smaller words, so they never run off the side)
+      const kicker = LESSON.kicker || "A Catechism lesson for Advent";
+      c.fillStyle = GOLD; fitFont(c, kicker, W - 108, [24, 21, 18, 16, 14], 800, FONT_T); c.fillText(kicker, 56, H - 128 + lift);
+      c.fillStyle = "#fff4e0"; fitFont(c, LESSON.title, W - 104, [72, 64, 56, 48, 42, 36, 30, 26], 800, FONT_D); c.fillText(LESSON.title, 52, H - 62 + lift);
       c.globalAlpha = 1;
     }
     // picture card: one of the lesson's real pictures, with a caption
     const ki = cardK(st, t, "image");
     if (ki > 0) {
       const cd = st.card.kind === "image" ? st.card : st.card.was;
-      const pw = Math.round(Math.min(W * 0.28, 330)), ph = Math.round(pw * 1.22), px = W - pw - 44, py = 58 + (1 - ki) * 14;
+      // Its words fit under the picture (smaller, then on two lines), and the whole card stays above the captions' bar
+      // (room for two lines of it): on a small screen the card moves up, then gets smaller (his note, Dec 18: on his
+      // phone the caption ran off the card and the bar covered it). On a full-size screen nothing changes.
+      const cap = cd.caption || "", room = H - 144;
+      let pw = Math.round(Math.min(W * 0.28, 330)), ph, fs, lines, capH, y0 = 58;
+      for (let pass = 0; pass < 3; pass++) {
+        ph = Math.round(pw * 1.22);
+        for (fs of [26, 23, 20, 18, 16, 14]) { c.font = `800 ${fs}px ${FONT_D}`; lines = wrapText(c, cap, pw); if (lines.length <= 1) break; }
+        capH = 14 + fs + (lines.length - 1) * Math.round(fs * 1.15) + 18;
+        const over = y0 + 12 + ph + capH - room;
+        if (over <= 0) break;
+        if (y0 > 14) { y0 = Math.max(14, y0 - over); if (y0 + 12 + ph + capH <= room) break; }
+        pw = Math.max(110, Math.floor((room - y0 - 12 - capH) / 1.22));
+      }
+      const px = W - pw - 44, py = y0 + (1 - ki) * 14;
       c.globalAlpha = ki;
-      c.fillStyle = "rgba(10,5,20,0.35)"; rr(c, px + 3, py + 7, pw + 24, ph + 70, 16); c.fill();
-      c.fillStyle = "#fbf1e3"; rr(c, px, py, pw + 24, ph + 70, 16); c.fill();
+      c.fillStyle = "rgba(10,5,20,0.35)"; rr(c, px + 3, py + 7, pw + 24, ph + 12 + capH, 16); c.fill();
+      c.fillStyle = "#fbf1e3"; rr(c, px, py, pw + 24, ph + 12 + capH, 16); c.fill();
       c.drawImage(picCanvas(cd.image, pw, ph), px + 12, py + 12, pw, ph);
-      c.fillStyle = INK; c.font = `800 26px ${FONT_D}`; c.textAlign = "center";
-      c.fillText(cd.caption || "", px + 12 + pw / 2, py + ph + 52); c.textAlign = "left";
+      c.fillStyle = INK; c.font = `800 ${fs}px ${FONT_D}`; c.textAlign = "center";
+      lines.forEach((l, i) => c.fillText(l, px + 12 + pw / 2, py + 12 + ph + 14 + fs + i * Math.round(fs * 1.15)));
+      c.textAlign = "left";
       c.globalAlpha = 1;
     }
     // quote card: the words light up as they are read
@@ -368,6 +387,7 @@
     if (o.note && o.now - o.note.at < 2.6) {
       const k = Math.min(smooth((o.now - o.note.at) / 0.2), 1 - smooth((o.now - o.note.at - 2.2) / 0.4));
       c.globalAlpha = k; c.font = `800 26px ${FONT_T}`;
+      fitFont(c, o.note.text, W - 80, [26, 23, 20, 18, 16], 800, FONT_T);
       const w = c.measureText(o.note.text).width + 40, x = (W - w) / 2, y = H - 290;
       c.fillStyle = "#fbf1e3"; rr(c, x, y, w, 50, 25); c.fill();
       c.fillStyle = VIOLET; c.fillText(o.note.text, x + 20, y + 34); c.globalAlpha = 1;
