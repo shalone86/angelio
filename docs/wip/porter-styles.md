@@ -3,8 +3,20 @@
 **Status:** built on branch `claude/intelligent-mendel-zw4z4h`, NOT on main. Waiting for his answers on the review page:
 https://claude.ai/artifact/NVqGmNJr5s4q7TR46nukto (artifact `ae167c69-2556-4a66-85cb-e225373ec598`; source `docs/wip/porter-review/`,
 `node docs/wip/porter-review/build.mjs docs/wip/porter-review/dist origin/main`, then publish the files in `dist/`).
-**Next step:** apply his answers; ask before pushing to main (it deploys); then update the picoparish ROADMAP and go on to the next game.
-His words (Dec 18): "check all the games for upgrades and characters and add more... game by game"; "I liked the pizza box in the front."
+**Next step:** his answers (Dec 18) are below; apply them, then ask before pushing to main.
+
+## His answers (Dec 18)
+
+- **Gates:** all 20 yes. Roman and Byzantine as they are. Every other one: "too many trees and flowers past the gate, and I'd
+  rather them be in neat rows", several "matching each side". Duck Pond: "i like the pond on one side." Seaside: "can the ocean
+  cover the whole left side only leaving a small beach past the left of the path?"
+- **Visitors:** all good. Pizza in front (the overhead try-out: no). Clown: "no balloon needed".
+- **Porters:** all good. André: "shouldn't the lamp have emission?" Sister Portress: "make the candle emit".
+- **Menu:** one row. Goals: fine.
+- **Ideas, all yes:** the porters' row becomes one row; the visitor at the door a step further out; characters for the mother with
+  a baby, the baker with a tray, the candle man with a crate; a walking bishop; a new porter or two (a novice, a porter with a cat).
+- **His own:** "don't forget the brothers and sisters going out should have the things they were doing, a brother with books, a
+  brother with an empty basket who returns with a full basket of fruit or veggies. Same for the sisters."
 
 ## What I found (screenshots from the game's own camera)
 
