@@ -20,6 +20,11 @@
 - **The shared kit has one master copy: `kit/`** (voice, stickers, store, finish screen, Next button…). Never edit an app's
   `public/js/kit/` copy: change `kit/`, run `npm run kit-sync`, bump each app's sw.js VERSION, test, commit. `npm test` fails
   if any copy drifts. Articulate isn't on the kit (older, separate design).
+- **Walking: one module for everyone** (Dec 18, 2026, his words: "characters spinning around each other or clipping into things,
+  can we have site wide code that fixes this once and for all?"): `kit/steer.js`. Never write a game's own walking or turning:
+  give `stepAgents` the furniture as `walls`, turn models with `turnToward`, test scripted entrances with `planClashes`.
+  The 3D lessons carry its route code (`workshop/three/core.js`, `<route>`; `npm test` fails if it drifts): walks go round a
+  set's `solids` by themselves. Notes and what's not switched yet: `docs/wip/keep-clear.md`.
 - **Watch & Sing course scenes** (Nov 2026): each course page's hero is a procedural voxel scene of props (`hub/public/js/course-scenes.js` is
   the master; `apps/watch/public/js/` has a tested copy, drawn by `scene-draw.js`/`scene-hero.js`). Each is on his Drawings checklist (group
   "Watch & Sing course scenes", slug `course-<id>`) with a .vox download; his upload with that slug wins. His own characters may stand in

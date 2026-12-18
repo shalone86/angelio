@@ -1,0 +1,41 @@
+# Keep clear: one walking module for everything (Dec 18, 2026)
+
+**Status:** merged to main Dec 18, 2026 (his go-ahead). He will check a few lessons himself.
+**Next step:** nothing owed. Garden Givers, Procession and Convent Kitchen keep their own movement (his call, Dec 18).
+
+His note: "characters spinning around each other or clipping into things, can we have site wide code that fixes this once
+and for all? Because all my new games and videos use the same characters and code."
+
+## What it does
+
+`kit/steer.js` (master; `npm run kit-sync`):
+
+| | |
+|---|---|
+| `stepAgents(agents, dt, { walls })` | walkers go round each other and round furniture; never moved into a wall |
+| `routeAround(from, to, walls, r)` | the way round furniture (straight when it's clear) |
+| `turnToward(rot, want, dt)` | turning: the short way round, never a snap |
+| `planClashes(walkers, { walls })` | a scripted entrance checked in a test |
+
+- No circling: someone standing on your spot? You stop beside them.
+- No dancing: a side picked to pass someone is kept.
+- Videos: `workshop/three/core.js` carries the same route code. A walk that was clear is unchanged (all 29 walks in today's
+  lessons were checked: only the Theophany draft's priest, who cut through furniture, now goes round).
+
+## What it doesn't do (yet)
+
+- Garden Givers, Procession, Convent Kitchen keep their own movement (his call: fine as they are).
+- Videos: only a set's furniture (`solids`) is gone round. People and props are still only *checked*
+  (`node three/dev/collide.cjs`), not avoided.
+- A walker who is truly boxed in by people still slips through them after a moment (never stuck beats never touching).
+
+## The deacon's doors (same day)
+
+Candle Rack: the second server came out of the side wall. Now his door opens and he steps out once the priest has passed.
+
+![Candle Rack](../img/candles-deacon-door.png)
+
+Mass Usher: the servers used the royal doors. Now one comes out of each deacon's door; the priest alone uses the royal doors.
+(The iconostasis sits 3 further back so they clear the front row.)
+
+![Mass Usher](../img/usher-deacon-doors.png)

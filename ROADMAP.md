@@ -400,7 +400,7 @@ collection while giving every game "one more run" depth without heavy downloads:
    Round 3 (Nov 23, 2026): the feast day gets busier every minute; six unlockable porters (three monks: André, the old
    brother, the brother with the dog; three nuns: Sister Portress, Sister with the Bell, the Respected Sister); and
    **collisions**: a shared steering module (`hub/public/js/steer.js`, tested) so people walk around each other, with lanes on
-   the path. Nov 23: steer.js is in Candle Rack too (paused in Mass Usher for now while we tune it). Answers work as soon as a visitor appears (Send away was grayed
+   the path. Nov 23: steer.js is in Candle Rack too (paused in Mass Usher for now while we tune it). Dec 18: it is now `kit/steer.js`, the one walking module (walls, routes, turning; Porter, Candle Rack, Mass Usher and the 3D lessons; `docs/wip/keep-clear.md`); the servers come out of the deacon's doors in both churches. Answers work as soon as a visitor appears (Send away was grayed
    out for the half second while they stepped up).
    Round 4 (Nov 23, 2026): one quick move per person — swipe up or tap the gate (or Welcome) to welcome them in (important
    guests earn bonus points with no separate button or hold), swipe sideways (or Send away) to gently push them off the path,

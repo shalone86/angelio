@@ -3,8 +3,9 @@
 // walks through anybody, the altar, the pews, the people standing in them, the iconostasis or the Holy Table.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { processionPlan, FRONT_Z, ROW_GAP, AISLE, STAND_Z, SERVER_SCALE, PRIEST_SCALE, groundAt, DOORS_Z } from "../public/js/nave.js";
-import { ROWS } from "../public/js/usher.js";
+import { processionPlan, FRONT_Z, ROW_GAP, AISLE, STAND_Z, SERVER_SCALE, PRIEST_SCALE, groundAt, DOORS_Z, ICONOSTASIS, HOLY_TABLE_Z, iconostasisFor } from "../public/js/nave.js";
+import { iconostasisDoors } from "../public/js/church-kit.js";
+import { ROWS, SEATS, TOGETHER } from "../public/js/usher.js";
 
 // footprints (half sizes across x and along z, facing +z), his models scaled as in the game
 const SERVER = { hx: 2.5 * SERVER_SCALE, hz: 3 * SERVER_SCALE }; // the cross, candle or fan held out in front
@@ -38,7 +39,8 @@ function at(w, t) {
   return { x, z, rot: 0, moving: false };
 }
 
-function obstacles(byz) {
+function obstacles(byz, seats = SEATS) {
+  const ICONOSTASIS = iconostasisFor(seats);
   const out = [];
   for (let r = 0; r < ROWS; r++) for (const sx of [-1, 1]) {
     const z = FRONT_Z + r * ROW_GAP, x0 = AISLE - 0.2, x1 = 60;
@@ -48,10 +50,14 @@ function obstacles(byz) {
   }
   if (byz) {
     for (const sx of [-1, 1]) {
-      out.push({ what: "iconostasis", ...rect(sx < 0 ? -60 : 6.16, sx < 0 ? -6.16 : 60, FRONT_Z - 8.4, FRONT_Z - 7.6) });
-      out.push({ what: "royal door (open)", ...rect(sx < 0 ? -6.3 : 5.7, sx < 0 ? -5.7 : 6.3, FRONT_Z - 13.9, FRONT_Z - 7.6) });
+      // the iconostasis, wall to wall, but for the royal doors and the deacon's door on each side (both stand open)
+      const IZ = ICONOSTASIS.z, D = iconostasisDoors(ICONOSTASIS), d0 = D.deaconX - D.deaconW / 2, d1 = D.deaconX + D.deaconW / 2;
+      out.push({ what: "iconostasis", ...rect(sx < 0 ? -d0 : 6.16, sx < 0 ? -6.16 : d0, IZ - 0.4, IZ + 0.4) });
+      out.push({ what: "iconostasis", ...rect(sx < 0 ? -60 : d1, sx < 0 ? -d1 : 60, IZ - 0.4, IZ + 0.4) });
+      out.push({ what: "deacon's door (open)", ...rect(sx < 0 ? -d1 - 0.15 : d1 - 0.3, sx < 0 ? -d1 + 0.3 : d1 + 0.15, IZ - 0.4 - D.deaconW, IZ + 0.4) });
+      out.push({ what: "royal door (open)", ...rect(sx < 0 ? -6.3 : 5.7, sx < 0 ? -5.7 : 6.3, IZ - 5.9, IZ + 0.4) });
     }
-    out.push({ what: "Holy Table", ...rect(-2.6, 2.6, FRONT_Z - 17.5, FRONT_Z - 13.5) });
+    out.push({ what: "Holy Table", ...rect(-2.6, 2.6, HOLY_TABLE_Z - 2, HOLY_TABLE_Z + 2) });
   } else {
     out.push({ what: "altar", ...rect(-8.1, 8.1, FRONT_Z - 15.8, FRONT_Z - 9.2) });
   }
@@ -60,12 +66,12 @@ function obstacles(byz) {
   return out;
 }
 
-for (const byz of [false, true]) {
-  const name = byz ? "Divine Liturgy" : "Mass";
+for (const seats of [SEATS, TOGETHER.seats]) for (const byz of [false, true]) {
+  const name = `${byz ? "Divine Liturgy" : "Mass"} (${seats} to a pew)`;
   test(`${name}: nobody walks through anybody or anything in the entrance`, () => {
-    const plan = processionPlan(byz);
+    const plan = processionPlan(byz, seats);
     const walkers = [...plan.servers.map((w, i) => w && { w, name: `server ${i}`, box: SERVER }), { w: plan.priest, name: "priest", box: null }].filter(Boolean);
-    const obs = obstacles(byz);
+    const obs = obstacles(byz, seats);
     const end = 60;
     for (let t = 0; t <= end; t += 0.02) {
       const now = walkers.map((k) => { const p = at(k.w, t); if (!p) return null; const fp = k.box ?? (byz && p.moving ? CENSING : PRIEST); return { name: k.name, x: p.x, z: p.z, rot: p.rot, ...fp }; }).filter(Boolean);
@@ -76,7 +82,7 @@ for (const byz of [false, true]) {
     }
   });
   test(`${name}: everyone ends up in the sanctuary area, facing the people, on the floor there`, () => {
-    const plan = processionPlan(byz);
+    const plan = processionPlan(byz, seats);
     for (const w of [...plan.servers, plan.priest].filter(Boolean)) {
       const last = w.legs[w.legs.length - 1];
       assert.ok(last.z < FRONT_Z + 1, `ends near the front (${last.z})`);
@@ -90,4 +96,18 @@ test("the sanctuary is raised: people walk up its steps", () => {
   assert.equal(groundAt(FRONT_Z - 10), 1.6);
   assert.equal(groundAt(FRONT_Z - 10, true), 1.2);
   assert.ok(groundAt(FRONT_Z - 2) > 0 && groundAt(FRONT_Z - 2) < 1.6, "a step on the way up");
+});
+
+test("Divine Liturgy: the servers come out of the deacon's doors (one each side), only the priest out of the royal doors", () => {
+  const plan = processionPlan(true), D = iconostasisDoors(ICONOSTASIS);
+  const servers = plan.servers.filter(Boolean);
+  assert.deepEqual(servers.map((w) => w.door).sort(), [-1, 1]);
+  for (const w of servers) {
+    assert.ok(w.z < ICONOSTASIS.z - 3, "starts behind the iconostasis, out of sight");
+    assert.ok(Math.abs(Math.abs(w.x) - D.deaconX) < 0.5 && Math.sign(w.x) === w.door, "in line with his door");
+    assert.equal(w.legs[0].x, w.x, "walks straight out through it");
+    assert.ok(w.legs[0].z > ICONOSTASIS.z + 2, "onto the solea");
+  }
+  assert.equal(plan.priest.x, 0);
+  assert.ok(plan.priest.at > Math.max(...servers.map((w) => w.at)), "the priest comes last");
 });

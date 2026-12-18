@@ -9,6 +9,79 @@
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
   const lerp = (a, b, k) => a + (b - a) * k;
+  // ───────── keeping clear of the furniture (the same code as the games': kit/steer.js is the master) ─────────
+  // <route>
+  const grow = (w, by) => ({ x0: w.x - w.w / 2 - by, x1: w.x + w.w / 2 + by, z0: w.z - w.d / 2 - by, z1: w.z + w.d / 2 + by });
+  const within = (b, x, z) => x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1;
+  /** Does the straight walk from (ax, az) to (bx, bz) go through box b (not just along its edge)? */
+  function crosses(b, ax, az, bx, bz) {
+    let t0 = 0, t1 = 1;
+    for (const [p, d, lo, hi] of [[ax, bx - ax, b.x0, b.x1], [az, bz - az, b.z0, b.z1]]) {
+      if (Math.abs(d) < 1e-9) { if (p <= lo || p >= hi) return false; continue; }
+      let u0 = (lo - p) / d, u1 = (hi - p) / d;
+      if (u0 > u1) [u0, u1] = [u1, u0];
+      t0 = Math.max(t0, u0); t1 = Math.min(t1, u1);
+      if (t1 - t0 < 1e-9) return false;
+    }
+    return true;
+  }
+
+  /** Is the straight walk from `from` to `to` clear of every wall, for someone `r` wide (half their width)? */
+  function clearWalk(from, to, walls = [], r = 0) {
+    return walls.every((w) => !crosses(grow(w, r), from.x, from.z, to.x, to.z));
+  }
+
+  /**
+   * The way from `from` to `to` round the walls, for someone `r` wide: [{ x, z }, …] to walk to in turn, ending at `to`.
+   * Straight there when nothing is in the way (so a walk that was already clear doesn't change); else the shortest way
+   * round the walls' corners, `pad` clear of them. A wall either end is already standing in may be walked out of (or
+   * into): the way is only kept clear of the others. If there is no way round at all, straight there (never stuck).
+   */
+  function routeAround(from, to, walls = [], r = 0, pad = 0.25) {
+    const end = { x: to.x, z: to.z };
+    if (!walls.length) return [end];
+    const hard = walls.map((w) => grow(w, r)), soft = walls.map((w) => grow(w, r + pad));
+    const mine = new Set(hard.filter((b) => within(b, from.x, from.z) || within(b, to.x, to.z)));
+    const clear = (a, b) => hard.every((h) => mine.has(h) || !crosses(h, a.x, a.z, b.x, b.z));
+    if (clear(from, end)) return [end];
+    const nodes = [from, end];
+    for (const s of soft) for (const [x, z] of [[s.x0, s.z0], [s.x0, s.z1], [s.x1, s.z0], [s.x1, s.z1]]) if (!hard.some((h) => within(h, x, z))) nodes.push({ x, z });
+    const n = nodes.length, far = Array(n).fill(Infinity), prev = Array(n).fill(-1), done = Array(n).fill(false);
+    far[0] = 0;
+    for (;;) {
+      let u = -1;
+      for (let i = 0; i < n; i++) if (!done[i] && far[i] < Infinity && (u < 0 || far[i] < far[u])) u = i;
+      if (u < 0 || u === 1) break;
+      done[u] = true;
+      for (let v = 1; v < n; v++) {
+        if (done[v]) continue;
+        const d = far[u] + Math.hypot(nodes[v].x - nodes[u].x, nodes[v].z - nodes[u].z);
+        if (d < far[v] && clear(nodes[u], nodes[v])) { far[v] = d; prev[v] = u; }
+      }
+    }
+    if (far[1] === Infinity) return [end];
+    const path = [];
+    for (let i = 1; i > 0; i = prev[i]) path.unshift({ x: nodes[i].x, z: nodes[i].z });
+    return path;
+  }
+  // </route>
+  // A walk from one mark to another goes straight there, as always, unless a set's furniture (`solids`) is in the way:
+  // then round its corners (his note, Dec 18: "clipping into things ... fix this once and for all"). WALK_R is slimmer
+  // than anyone, so a walk that was already clear is never changed; a way round keeps WALK_R + WALK_PAD clear.
+  const WALK_R = 0.18, WALK_PAD = 0.3;
+  /** The points to walk to in turn ([[x, z], …], ending at `to`) from `from` ([x, y, z]) to `to`, round `solids` ([x, z, w, d, h]). */
+  function walkWay(from, to, solids) {
+    const walls = (solids || []).map(([x, z, w, d]) => ({ x, z, w, d }));
+    return routeAround({ x: from[0], z: from[2] }, { x: to[0], z: to[2] }, walls, WALK_R, WALK_PAD).map((p) => [p.x, p.z]);
+  }
+  /** Where someone is `k` (0 to 1) of the way along `way` from `from`: { pos, heading }. */
+  function walkAlong(from, way, k) {
+    const pts = [[from[0], from[2]], ...way], lens = way.map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
+    let d = lens.reduce((n, l) => n + l, 0) * k, i = 0;
+    while (i < lens.length - 1 && d > lens[i]) d -= lens[i++];
+    const u = lens[i] > 1e-9 ? d / lens[i] : 1, A = pts[i], B = pts[i + 1];
+    return { pos: u >= 1 ? [B[0], 0, B[1]] : [lerp(A[0], B[0], u), 0, lerp(A[1], B[1], u)], heading: Math.atan2(B[0] - A[0], B[1] - A[1]) };
+  }
   const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9' ]+/g, " ").replace(/\s+/g, " ").trim();
   const hash = (x, y, z) => (((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 3, 83492791)) >>> 0) % 1000) / 1000;
 
@@ -246,13 +319,13 @@
       fig.group.position.set(...mark.pos);
       fig.group.rotation.y = mark.face ?? 0;
       scene.add(fig.group); glowFigure(THREE, fig, c.glow);
-      cast[name] = { ...fig, spec: c, home: c.mark, marks: set.marks };
+      cast[name] = { ...fig, spec: c, home: c.mark, marks: set.marks, solids: set.solids };
     }
     // people in an away scene (`stage.away.<name>.cast`): his characters there, on that scene's marks (`lie: true` lies down)
     for (const a of Object.values(away)) for (const [name, c] of Object.entries(a.spec.cast || {})) {
       const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { halo: c.halo, glow }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
       a.scene.add(fig.group); glowFigure(THREE, fig, c.glow);
-      cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks };
+      cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids };
     }
 
     // the parts a cue can turn on: "wreath.candle1", "window.dawn"
@@ -267,6 +340,7 @@
       throw new Error(`No camera shot "${name}" in this set.`);
     }
 
+    const WAYS = new WeakMap(); // each walk cue's way, per person (walkWay)
     /** Where each actor is at time t, and its pose: walks are worked out from their cues, in order. */
     function actorAt(name, t) {
       const a = cast[name];
@@ -283,11 +357,19 @@
         else if (v.walk && tilt !== 0) { tiltFrom = tilt; tilt = 0; tiltAt = c.t; }
         if (v.walk) {
           const to = M[v.walk], from = pos;
-          const dist = Math.hypot(to.pos[0] - from[0], to.pos[2] - from[2]);
+          // straight there, or round the set's furniture when it's in the way (walkWay; worked out once for each cue)
+          let ways = WAYS.get(c); if (!ways) WAYS.set(c, ways = {});
+          const way = ways[name] || (ways[name] = walkWay(from, to.pos, a.solids));
+          const dist = way.reduce((n, p, i) => n + Math.hypot(p[0] - (i ? way[i - 1][0] : from[0]), p[1] - (i ? way[i - 1][1] : from[2])), 0);
           const dur = dist / (v.speed ?? 0.85);
           const k = clamp((t - c.t) / dur);
-          const heading = Math.atan2(to.pos[0] - from[0], to.pos[2] - from[2]);
-          if (k < 1) { walk = { phase: (t - c.t) * 6.5 }; face = heading; pos = [lerp(from[0], to.pos[0], k), 0, lerp(from[2], to.pos[2], k)]; }
+          const last = way.length > 1 ? way[way.length - 2] : [from[0], from[2]];
+          const heading = Math.atan2(to.pos[0] - last[0], to.pos[2] - last[1]);
+          if (k < 1) {
+            walk = { phase: (t - c.t) * 6.5 };
+            if (way.length === 1) { face = heading; pos = [lerp(from[0], to.pos[0], k), 0, lerp(from[2], to.pos[2], k)]; }
+            else { const w = walkAlong(from, way, k); face = w.heading; pos = w.pos; }
+          }
           else { pos = to.pos.slice(); face = to.face ?? heading; }
         }
       }
@@ -1047,5 +1129,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside };
+  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, walkWay, walkAlong };
 })(typeof window !== "undefined" ? window : globalThis);
