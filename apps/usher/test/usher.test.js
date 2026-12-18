@@ -273,3 +273,36 @@ test("sitMotion produces gentle bounded breathing bounce & sway across time", ()
   assert.notEqual(samples[0].rz, samples[1].rz, "sway varies over time");
   assert.notEqual(sitMotion(1, 0).y, sitMotion(1, 1.8).y, "actors desynchronize via phase");
 });
+
+test("children always sit with a grown-up when a family is split (his note, Dec 18)", async () => {
+  const { whoSits, religious } = await import("../public/js/usher.js");
+  const fam = (kinds, done = []) => ({ size: kinds.length, kinds, done });
+  const four = ["man", "woman", "child", "child-girl"];
+  for (let n = 1; n <= 3; n++) {
+    const now = whoSits(fam(four), n), later = [0, 1, 2, 3].filter((i) => !now.includes(i));
+    for (const part of [now, later]) if (part.some((i) => i >= 2)) assert.ok(part.some((i) => i < 2), `${n} seats: children with a grown-up`);
+  }
+  assert.deepEqual(whoSits(fam(four), 4), [0, 1, 2, 3]);
+  // one grown-up left with two children and room for two: she goes in with one (one child alone is the fewest possible)
+  assert.deepEqual(whoSits(fam(four, [true]), 2), [1, 2]);
+  assert.equal(religious(fam(["monk", "monk"])), "monks"); assert.equal(religious(fam(["nun", "nun", "nun"])), "nuns");
+  assert.equal(religious(fam(four)), null); assert.equal(religious(fam(["monk"])), null);
+  // in a real game: no pew ever holds a family's children without one of its grown-ups, while it still had one waiting
+  const U = await import("../public/js/usher.js");
+  for (let seed = 1; seed <= 20; seed++) {
+    const g = U.newGame({ seed, stage: { every: [2, 1], biggest: [5, 6] }, length: 300, regulars: 0.5 });
+    for (let step = 0; step < 3000 && !g.over; step++) {
+      U.tick(g, 0.1); const f = U.current(g); if (!f) continue;
+      const open = g.pews.filter((p) => p.seats.some((s) => !s)); if (!open.length) break;
+      const pew = open[Math.floor(g.r() * open.length)].id; U.tapPew(g, pew); U.tapPew(g, pew);
+    }
+    for (const f of Object.values(g.families)) {
+      const pews = [...new Set(f.parts.map((p) => p.pew))];
+      if (f.seated < f.size || pews.length > 2) continue; // (a third pew: the grown-ups have run out)
+      for (const pew of pews) {
+        const there = g.pews[pew].seats.filter((s) => s && s.family === f.id).map((s) => s.kind);
+        if (there.some(U.isChild)) assert.ok(there.some((k) => !U.isChild(k)), `seed ${seed}: children with a grown-up`);
+      }
+    }
+  }
+});

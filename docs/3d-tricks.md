@@ -34,4 +34,5 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 | **Bigger fire** | `size` stretches the fire effect wider and taller (the burning bush). | `effect()` fire |
 | **Little cube swarms** | Fish leaping, birds, quail, sparkles, angels' light going up and down: many small glowing cubes, each on its own path. | `swarm()` / `effect()` in `jesse-play.js` |
 | **Camera moves** | push, orbit, rise, pan, tilt (looks up at the sky, ground stays in view), ladder. | `storyCamera()` in `jesse-play.js` |
+| **Close view for a moment (games)** | The game camera glides to a named view that fits a few key points (the iconostasis doors and front pews at the Liturgy entrance), then back to the whole room. Screen labels (📌, counters) hide while it moves. | `look("front" \| "full")`, `VIEWS`, `fit()` in `apps/usher/public/js/nave.js` |
 | **Cut away** | Jump from the classroom to a whole other place and back. | `workshop/three/README.md` |

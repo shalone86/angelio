@@ -746,7 +746,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   function family(fam, side) {
     const lane = laneFor(side);
     for (const a of lane.walking) if (a) { scene.remove(a.g); actors.splice(actors.indexOf(a), 1); }
-    lane.walking = fam ? fam.kinds.map((k, i) => (i < fam.seated ? null : person(k, fam.color, /^grand/.test(k)))) : [];
+    lane.walking = fam ? fam.kinds.map((k, i) => (fam.done?.[i] ? null : person(k, fam.color, /^grand/.test(k)))) : [];
     const active = lane.walking.filter(Boolean);
     const offs = (two ? doorOffsets2 : doorOffsets)(active.length);
     active.forEach((a, i) => a.place(lane.home.x + offs[i][0], lane.home.z + offs[i][1], "idle", Math.PI));
@@ -785,7 +785,11 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   async function procession() {
     await entryDone;
     for (const l of Object.values(lanes)) l.walking.forEach((a) => a && (a.g.visible = false));
-    await Promise.all(Object.values(lanes).map(async (l) => { await l.usher.goTo(l.home.x + l.dir * 2, l.home.z + 1, 20); l.usher.pose("idle"); l.usher.g.rotation.y = l.dir < 0 ? Math.PI / 2 : -Math.PI / 2; }));
+    // out of the way, well clear of the ones coming up the aisle: down the aisle first (never across the pews), then aside
+    await Promise.all(Object.values(lanes).map(async (l) => {
+      const u = l.usher, aside = l.home.x + Math.sign(l.dir) * (two ? 2 : 8.5), z = l.home.z + 1;
+      if (Math.abs(u.g.position.z - z) > 1) { await u.goTo(l.axis, u.g.position.z, 20); await u.goTo(l.axis, z, 20); }
+      await u.goTo(aside, z, 20); l.usher.pose("idle"); l.usher.g.rotation.y = l.dir < 0 ? Math.PI / 2 : -Math.PI / 2; }));
     // everyone stands up when Mass begins (his note): out of the seat into the space in front of it
     if (!night) for (const [, a] of seated) if (a.now === "sit" && !a.move) a.goTo(a.g.position.x, a.g.position.z - STAND_Z, 6, "idle", "stand");
     if (BYZ) { doorsOpen = true; look("front"); later(7.4).then(() => look("full")); } // watched from close by until the priest is on his way down the aisle

@@ -155,6 +155,24 @@ export function tapPew(g, id, player) {
   return seat(g, id);
 }
 
+export const isChild = (kind) => /^child/.test(kind);
+/** Monks or nuns who came together ("monks" / "nuns"), or null for a family. */
+export const religious = (fam) => (fam.size > 1 && fam.kinds.every((k) => k === "monk") ? "monks" : fam.size > 1 && fam.kinds.every((k) => k === "nun") ? "nuns" : null);
+/** Who of the family sits now when only `n` fit (their places in the family, in line order). Children are never left
+ * without a grown-up (his note, Dec 18): one sits with them, and one stays with the children still waiting. Only when
+ * the grown-ups run out (a third pew) can children end up by themselves, as few as possible. */
+export function whoSits(fam, n) {
+  const rest = fam.kinds.map((_, i) => i).filter((i) => !fam.done?.[i]);
+  if (n >= rest.length) return rest;
+  const ups = rest.filter((i) => !isChild(fam.kinds[i])), kids = rest.filter((i) => isChild(fam.kinds[i]));
+  let best = null;
+  for (let a = Math.min(ups.length, n); a >= Math.max(0, n - kids.length); a--) {
+    const k = n - a, alone = (a === 0 ? k : 0) + (ups.length - a === 0 ? kids.length - k : 0);
+    if (!best || alone < best.alone) best = { a, k, alone };
+  }
+  return [...ups.slice(0, best.a), ...kids.slice(0, best.k)];
+}
+
 /** Seat as many of the family as fit in this pew, together where possible (the longest run of empty seats first). */
 export function seat(g, id) {
   const side = sideOfPew(id), lane = laneOf(g, side), fam = current(g, side), p = g.pews[id];
@@ -177,9 +195,12 @@ export function seat(g, id) {
     placed.push(...run);
   }
   // The person at the front of the walking line takes the deepest seat, even across separate gaps.
+  const who = whoSits(fam, placed.length);
+  fam.done ??= [];
   for (const s of [...placed].sort((a, b) => b - a)) {
-    p.seats[s] = { family: fam.id, stay: fam.stay[fam.seated], pid: fam.pids[fam.seated], kind: fam.kinds[fam.seated], ...(g.stage.endless ? { until: g.t + stayTime(g) } : {}) };
-    fam.seated++;
+    const i = who.shift();
+    p.seats[s] = { family: fam.id, stay: fam.stay[i], pid: fam.pids[i], kind: fam.kinds[i], ...(g.stage.endless ? { until: g.t + stayTime(g) } : {}) };
+    fam.done[i] = true; fam.seated++;
   }
   g.seatedPeople += placed.length;
   if (g.by) g.by[side].people += placed.length;
