@@ -41,11 +41,13 @@ export const SPOTS = {
   roman: {
     priestHome: { x: 16, z: -12.5, turn: -0.5 }, serverHome: { x: -16, z: -12.5, turn: 0.4 },
     big: { x: -9.5, z: -13.2 }, lamp: { x: 5.5, y: 11, z: -10 },
-    endPriest: { x: 0, z: -8.6, turn: 0 }, endCross: { x: -8.5, z: -9.2, turn: 0 },
-    endCandleL: { x: -5, z: -9, turn: 0 }, endCandleR: { x: 5, z: -9, turn: 0 },
+    // the priest in front of the altar (its front is at z -9.8, 10 wide); the candle bearers on the platform beside it;
+    // the cross bearer on the floor past the platform's left end (his phone check, Dec 18: they stood in each other)
+    endPriest: { x: 0, z: -7.8, turn: 0 }, endCross: { x: -14, z: -9.8, turn: 0 },
+    endCandleL: { x: -8.2, z: -9.2, turn: 0 }, endCandleR: { x: 8.2, z: -9.2, turn: 0 },
   },
   // Byzantine: everyone stands on the solea in front of the iconostasis (its front is at z -10.95, the solea's edge at
-  // -6); his people are 8 voxels tall and the royal doors' lintel is lower, so nobody walks through the doors
+  // -6); his people are 8 voxels tall (the royal doors are taller now), and nobody walks through the doors
   byzantine: {
     priestHome: { x: 18.5, z: -8.5, turn: -0.5 }, serverHome: { x: -18.5, z: -8.5, turn: 0.4 },
     big: { x: -22, z: -8.5 }, lamp: { x: 4.6, y: 11, z: -7.9 },
@@ -70,6 +72,35 @@ export function byzantineRoom(sp) {
     if ((out[k].x - px) * side < BYZ_ROOM.gap) out[k].x = px + side * BYZ_ROOM.gap;
   }
   return out;
+}
+// Roman: how close to the altar each one may stand at the start of Mass (the altar's front is at z -9.8 and it reaches
+// 5.3 to each side; the priest is 4 deep, a server 6 with what he carries), and the platform's ends (x ±11).
+export const ROMAN_ROOM = { endPriest: { x: [-1, 1], z: [-7.8, -7.4] }, endCandle: { x: [7.9, 8.6], z: [-9.6, -8.8] }, endCross: { x: [13.2, 15.5], z: [-10.5, -8.5] } };
+/** Roman spots kept clear of the altar and each other (his Studio changes kept within these). */
+export function romanRoom(sp) {
+  const out = structuredClone(sp), R = ROMAN_ROOM;
+  if (out.endPriest) { out.endPriest.x = clampTo(out.endPriest.x, R.endPriest.x); out.endPriest.z = clampTo(out.endPriest.z, R.endPriest.z); }
+  for (const [k, side] of [["endCandleL", -1], ["endCandleR", 1]]) {
+    if (!out[k]) continue;
+    out[k].x = side * clampTo(Math.abs(out[k].x), R.endCandle.x); out[k].z = clampTo(out[k].z, R.endCandle.z);
+  }
+  if (out.endCross) {
+    const side = Math.sign(out.endCross.x) || -1;
+    out.endCross.x = side * clampTo(Math.abs(out.endCross.x), R.endCross.x); out.endCross.z = clampTo(out.endCross.z, R.endCross.z);
+  }
+  return out;
+}
+/** The Roman entrance, as legs each one walks: the cross first, then the two candles side by side, then the priest, far
+ * enough apart that nobody walks into anyone; up the aisle, along the walk in front of the sanctuary steps and up to
+ * their spots. `aisle` is where the cross starts. */
+export function romanProcession(sp, aisle = LAYOUT.aisle, lane = LAYOUT.behindRacks) {
+  const A = aisle, C = sp.endCross, L = sp.endCandleL, R = sp.endCandleR, P = sp.endPriest;
+  return {
+    cross: { from: [A.x, A.z], speed: 4.4, legs: [[A.x, lane], [C.x, lane], [C.x, C.z]] },
+    candleL: { from: [A.x - 3, A.z + 15], speed: 4, legs: [[A.x - 3, lane], [L.x, lane], [L.x, L.z]] },
+    candleR: { from: [A.x + 3, A.z + 15], speed: 4, legs: [[A.x + 3, lane], [R.x, lane], [R.x, R.z]] },
+    priest: { from: [A.x, A.z + 23], speed: 4, legs: [[P.x, P.z]] },
+  };
 }
 /** The spots for a church with his saved changes laid over (only known spots, only numbers). */
 export function spotsFor(rite, layout = {}) {
@@ -97,6 +128,24 @@ export function route(ax, az, bx, bz) {
   if (la !== lb) { const ax0 = Math.sign(ax + bx || 1) * 2; pts.push([ax0, la], [ax0, lb]); }
   pts.push([bx, lb], [bx, bz]);
   return pts.filter(([x, z], i) => i === pts.length - 1 || Math.hypot(x - (pts[i - 1]?.[0] ?? ax), z - (pts[i - 1]?.[1] ?? az)) > 0.2);
+}
+// The priest and the server share the walk behind the racks, so one never walks through the other (his phone check,
+// Dec 18): while one is away helping, the other keeps HELPER_GAP to the side of where he is and where he's going, and
+// waits rather than pass him.
+export const HELPER_GAP = 5.6;
+/** Where a helper walking from x `from` may stand to reach x, with the other helper `other` ({ x, aim }, or null when he's
+ * at home): [x, wait]. */
+export function helperStand(from, x, other) {
+  if (!other) return [x, false];
+  const ox = other.x, aim = other.aim ?? ox;
+  const crosses = (ox > Math.min(from, x) - HELPER_GAP && ox < Math.max(from, x) + HELPER_GAP) || Math.abs(aim - x) < HELPER_GAP;
+  if (!crosses) return [x, false];
+  // the same spot, and he's already there: stand beside him on my own side
+  if (Math.abs(aim - x) < HELPER_GAP && Math.abs(ox - aim) < 1) {
+    const nx = aim + (Math.sign(from - aim) || 1) * HELPER_GAP;
+    if (Math.abs(nx) < 21) return [nx, false];
+  }
+  return [x, true];
 }
 const pathLength = (ax, az, pts) => pts.reduce((n, [x, z], i) => { const [px, pz] = i ? pts[i - 1] : [ax, az]; return n + Math.hypot(x - px, z - pz); }, 0);
 
@@ -133,7 +182,7 @@ export async function loadLayout() {
 export function createChurch(canvas, { season, models = {}, rite = "roman", hex = season.hex, dark = false, taper = false, layout = {}, chapel = false, withHelpers = true, together = false, rackStyle = "classic" }) {
   const THREE = T();
   const BYZ = rite === "byzantine";
-  const SP = BYZ ? byzantineRoom(spotsFor("byzantine", layout)) : spotsFor("roman", layout);
+  const SP = BYZ ? byzantineRoom(spotsFor("byzantine", layout)) : romanRoom(spotsFor("roman", layout));
   const RACKSET = chapel ? CHAPEL_RACKS : LAYOUT.racks;
   // the floor is at 0; the sanctuary step is 1 higher (Roman: x within 11, z behind -7.5; Byzantine: the solea, wall to
   // wall, z behind -6)
@@ -254,7 +303,8 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
     block(1, 36, 37, -24.5, 0, -2.5, mat("#cdb894"));
     block(1, 36, 37, 24.5, 0, -2.5, mat("#cdb894"));
     block(48, 1.0, 15.5, 0, 0, -13.75, mat("#9c8a6c")); // the solea: from the back wall to z -6 (groundY)
-    const built = buildFullByzantineIconostasis(THREE, scene, { width: 48, z: -11.4, yBase: 1.0, height: 15.6 });
+    // a tall bottom tier, so the royal doors stand well over his people's heads (his phone check, Dec 18: too short)
+    const built = buildFullByzantineIconostasis(THREE, scene, { width: 48, z: -11.4, yBase: 1.0, height: 20, tiers: [0.62, 0.82] });
     royal.push(...built.royal);
     buildByzantineSanctuary(THREE, scene, { yBase: 1.0, altarZ: -15.2, synthrononZ: -19.0, chairSpread: 3.6, scale: 3.6 });
     addVoxelMysticalSupper(THREE, scene, { width: 47.4, height: 22.0, yBottom: 11.0, z: -20.4 });
@@ -583,7 +633,7 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
   const actors = [];
   let agentIds = 0, ending = false;
   const cancel = (a) => {
-    a.token = (a.token ?? 0) + 1;
+    a.token = (a.token ?? 0) + 1; a.away = false;
     const w = a.walk; a.walk = null;
     a.agent.goal = null; a.agent.vx = a.agent.vz = 0;
     w?.done?.(false);
@@ -809,49 +859,64 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
   const personHead = (id) => { const p = people.get(id); return p ? screenOf(p.a.g.position.x, 7, p.a.g.position.z) : null; };
   const helpers = { priest, server };
   const atHome = (a) => a && !a.walk && Math.hypot(a.g.position.x - a.home.x, a.g.position.z - a.home.z) < 1;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const besideOther = (a, other, x) => helperStand(a.g.position.x, x, other?.g.visible && other.away ? { x: other.g.position.x, aim: other.aim } : null);
+  /** Send `who` behind the racks to x, run `act` there (his lighting pose on), and walk him home. */
+  async function helpAt(who, x, act) {
+    const a = helpers[who], other = who === "priest" ? server : priest;
+    if (ending || !a || a.busy) return false;
+    const tok = a.token ?? 0;
+    a.busy = true;
+    let [tx, blocked] = besideOther(a, other, x);
+    for (let waited = 0; blocked && waited < 12000; waited += 200) {
+      await sleep(200);
+      if (ending || (a.token ?? 0) !== tok) return false;
+      [tx, blocked] = besideOther(a, other, x);
+    }
+    a.aim = tx; a.away = true;
+    // from behind the rack, so he never stands between the player and the candles
+    const ok = await a.go(tx, LAYOUT.behindRacks, "walk", 13);
+    if (!ok || ending || (a.token ?? 0) !== tok) return false;
+    a.g.rotation.y = 0; a.pose("light");
+    if (!(await act(tok))) return false;
+    a.busy = false;
+    a.aim = a.home.x;
+    await a.goHome();
+    if ((a.token ?? 0) === tok) a.away = false;
+    return true;
+  }
 
   return {
     update, pick, resize, screenOf, personHead, personArrive, personLeave,
     candleSpot: (id) => { const v = candleWorld(id); return { x: v.x, z: v.z }; },
-    /** The server walks to a candle, lights it (his lighting pose), and goes back. `light` is called at the moment it's lit. */
     /** The priest or the server walks round behind the rack to a candle, lights it (his lighting pose), and goes back.
      * `light` is called at the moment it's lit. */
-    helpCandle: async (who, id, light) => {
-      const a = helpers[who], v = candleWorld(id);
-      if (ending || !a || a.busy) return false;
-      const tok = a.token ?? 0;
-      a.busy = true;
-      // from behind the rack, so he never stands between the player and the candles
-      const ok = await a.go(v.x, LAYOUT.behindRacks, "walk", 12);
-      if (!ok || ending || (a.token ?? 0) !== tok) return false;
-      a.g.rotation.y = 0; a.pose("light");
-      const frames = a.poses.light?.userData.frames?.length || 4, fps = a.poses.light?.userData.fps ?? 4;
-      await new Promise((r) => setTimeout(r, Math.min(1600, (frames / fps) * 1000)));
-      if (ending || (a.token ?? 0) !== tok) return false;
-      light();
-      a.busy = false;
-      await a.goHome();
-      return true;
+    helpCandle: (who, id, light) => {
+      const v = candleWorld(id), a = helpers[who];
+      return helpAt(who, v.x, async (tok) => {
+        const frames = a.poses.light?.userData.frames?.length || 4, fps = a.poses.light?.userData.fps ?? 4;
+        await sleep(Math.min(1600, (frames / fps) * 1000));
+        if (ending || (a.token ?? 0) !== tok) return false;
+        light();
+        return true;
+      });
     },
     helperBusy: (who) => !!helpers[who]?.busy,
+    /** Which side of the church he waits on (-1 left, 1 right): he helps on his own side first. */
+    helperSide: (who) => Math.sign(helpers[who]?.home.x ?? 0) || 1,
     /** He hurries round behind the rack (never through it, never shooing anyone), to the spot behind the person
      * praying, lights the candles there (`light` is called then), and goes back. */
-    helpLight: async (who, personId, light) => {
-      const p = people.get(personId), a = helpers[who];
-      if (ending || !p || !a || a.busy) return false;
-      const tok = a.token ?? 0;
-      a.busy = true;
-      const ok = await a.go(p.a.g.position.x, LAYOUT.behindRacks, "walk", 14);
-      if (!ok || ending || (a.token ?? 0) !== tok) return false;
-      a.g.rotation.y = 0; a.pose("light");
-      await new Promise((r) => setTimeout(r, 900));
-      if (ending || (a.token ?? 0) !== tok) return false;
-      light();
-      await new Promise((r) => setTimeout(r, 500));
-      if (ending || (a.token ?? 0) !== tok) return false;
-      a.busy = false;
-      a.goHome();
-      return true;
+    helpLight: (who, personId, light) => {
+      const p = people.get(personId);
+      if (!p) return Promise.resolve(false);
+      const a = helpers[who];
+      return helpAt(who, p.a.g.position.x, async (tok) => {
+        await sleep(900);
+        if (ending || (a.token ?? 0) !== tok) return false;
+        light();
+        await sleep(500);
+        return !ending && (a.token ?? 0) === tok;
+      });
     },
     /** The entrance: Roman, the procession up the aisle (the cross, two candles, the priest in his vestments).
      * Byzantine, the royal doors open, the servers come out with candles and the priest comes out of the royal doors censing.
@@ -882,15 +947,16 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
         return;
       }
       server3.g.visible = true;
-      server.place(A.x, A.z, Math.PI, "cross");
-      server2.place(A.x - 3, A.z + 5, Math.PI, "candle");
-      server3.place(A.x + 3, A.z + 5, Math.PI, "candle");
-      priest.place(A.x, A.z + 12, Math.PI, "slow");
+      const plan = romanProcession(E, A);
+      const walk = (a, leg, pose, idle, spot) => {
+        a.place(leg.from[0], leg.from[1], Math.PI, pose);
+        return leg.legs.reduce((p, [x, z]) => p.then(() => a.walkTo(x, z, pose, leg.speed)), Promise.resolve()).then(settle(a, spot, idle));
+      };
       await Promise.all([
-        server.walkTo(0, -8, "cross", 3.4).then(() => server.walkTo(E.endCross.x, E.endCross.z, "cross", 3.4)).then(settle(server, E.endCross, "crossIdle")),
-        server2.walkTo(-3, -8, "candle", 3.2).then(() => server2.walkTo(E.endCandleL.x, E.endCandleL.z, "candle", 3.2)).then(settle(server2, E.endCandleL, "candleIdle")),
-        server3.walkTo(3, -8, "candle", 3.2).then(() => server3.walkTo(E.endCandleR.x, E.endCandleR.z, "candle", 3.2)).then(settle(server3, E.endCandleR, "candleIdle")),
-        priest.walkTo(E.endPriest.x, E.endPriest.z, "slow", 3.2).then(settle(priest, E.endPriest, "vested")),
+        walk(server, plan.cross, "cross", "crossIdle", E.endCross),
+        walk(server2, plan.candleL, "candle", "candleIdle", E.endCandleL),
+        walk(server3, plan.candleR, "candle", "candleIdle", E.endCandleR),
+        walk(priest, plan.priest, "slow", "vested", E.endPriest),
       ]);
     },
     // ── for the Studio's placement page ──

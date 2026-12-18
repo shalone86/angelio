@@ -242,24 +242,33 @@ function viewPlay(stageId) {
     // the priest or the server goes behind the rack where someone is praying and lights the candles there (the person
     // with the most candles needing light behind them); the person keeps praying and leaves on their own
     // Tapping him always does something: someone in the way first, else a candle that's out, else a thumbs-up.
+    // the priest and the server never go to the same person, and each lights the candles on his own side first,
+    // so they don't cross behind the racks (his phone check, Dec 18)
+    const beingHelped = new Set();
+    const pickNear = (who, out) => {
+      const mine = out.filter((c) => Math.sign(church.candleSpot(c.id).x) === church.helperSide(who));
+      const from = mine.length ? mine : out;
+      return from[Math.floor(Math.random() * from.length)];
+    };
     const sendHelp = (who, x, y) => {
       tipDone("person");
       if (church.helperBusy(who)) { sfx.tap(); pop("⏳", x, y); talk.once("busy", "He's busy. Just a moment!"); return; }
-      const waiting = g.people.filter((p) => g.t >= p.at && blockedNeedy(g, p.id).length);
+      const waiting = g.people.filter((p) => g.t >= p.at && blockedNeedy(g, p.id).length && !beingHelped.has(p.id));
       if (!waiting.length) {
         const out = g.candles.filter((c) => c.active && !c.lit && !blockerOf(g, c.id));
         if (!out.length) { sfx.tap(); pop("👍", x, y); return; }
-        const c = out[Math.floor(Math.random() * out.length)];
+        const c = pickNear(who, out);
         sfx.pop();
         church.helpCandle(who, c.id, () => { if (alive && !ended && lightFree(g, c.id)) sfx.chime(); });
         return;
       }
       const p = waiting.sort((a, b) => blockedNeedy(g, b.id).length - blockedNeedy(g, a.id).length)[0];
+      beingHelped.add(p.id);
       church.helpLight(who, p.id, () => {
         if (!alive || ended) return;
         const ids = helperLight(g, p.id);
         if (ids.length) { sfx.chime(); const at = church.personHead(p.id); if (at) pop(`+${ids.length}`, at.x, at.y - 20); talk.once("helped", who === "priest" ? "Thank you, Father!" : "Thank you! The server lit them from behind.") }
-      });
+      }).finally(() => beingHelped.delete(p.id));
       sfx.pop();
     };
 
@@ -333,7 +342,7 @@ function viewPlay(stageId) {
       const out = g.candles.filter((c) => c.active && !c.lit && !blockerOf(g, c.id));
       if (!out.length || helping || ended || church.helperBusy("server")) return;
       helping = true;
-      const c = out[Math.floor(Math.random() * out.length)];
+      const c = pickNear("server", out);
       await church.helpCandle("server", c.id, () => { if (alive && !ended && lightFree(g, c.id)) talk.once("helper", "The altar server lit one for you!"); });
       helping = false;
     }
