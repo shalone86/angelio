@@ -2,9 +2,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 
-// Candle Rack's people walk around each other with Angelio's steering (a copy; first line: a note).
-const same = (mine, theirs) => {
-  const copy = fs.readFileSync(new URL(mine, import.meta.url), "utf8").split("\n").slice(1).join("\n");
-  assert.equal(copy, fs.readFileSync(new URL(theirs, import.meta.url), "utf8"), `${mine} drifted from ${theirs}`);
-};
-test("the steering (people walking around each other) is Angelio's (hub/public/js/steer.js)", () => same("../public/js/steer.js", "../../../hub/public/js/steer.js"));
+// Candle Rack's people walk with Angelio's shared steering (kit/steer.js: around each other and the racks, turning the short way).
+test("the walking is the kit's (kit/steer.js), with the racks as walls", () => {
+  const src = fs.readFileSync(new URL("../public/js/church.js", import.meta.url), "utf8");
+  assert.match(src, /from "\.\/kit\/steer\.js"/);
+  assert.match(src, /\{ walls: WALLS \}/);
+  assert.ok(!fs.existsSync(new URL("../public/js/steer.js", import.meta.url)), "no copy of its own");
+});

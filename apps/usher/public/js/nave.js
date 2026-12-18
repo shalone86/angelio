@@ -7,13 +7,14 @@
 import { readVox, toScene } from "./vox.js";
 import { randomLook, recolor } from "./looks.js";
 import { createWalker, tagWalk, showWalk } from "./kit/walk.js";
+import { turnToward } from "./kit/steer.js";
 import { ROWS, SEATS, pewOf, lanesOf } from "./usher.js";
 import { outfitById } from "./outfits.js";
 import {
   SEASON, altarVox, tabernacleVox, lampVox, amboVox, chairVox, credenceVox,
   buildSegmentedWall, addStainedGlassToWall, buildCrucifix,
   buildFullByzantineIconostasis, buildByzantineSanctuary,
-  addByzantineWallIcons, addVoxelMysticalSupper, addByzantineDomeLight,
+  addByzantineWallIcons, addVoxelMysticalSupper, addByzantineDomeLight, iconostasisDoors,
 } from "./church-kit.js";
 
 const ART = typeof location !== "undefined" && /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
@@ -91,24 +92,31 @@ export function groundAt(z, byz = false) {
 /** Where people stand when Mass begins: in the space in front of their seat (clear of their pew and the one ahead). */
 export const STAND_Z = 3.4;
 export const SERVER_SCALE = 0.85, PRIEST_SCALE = 1.06;
+/** Half the church's width (wall to wall is twice this), and the Byzantine iconostasis across it (its doors: church-kit.js). */
+export const NAVE_W = AISLE + SEAT_W * SEATS + 5;
+// (set back far enough that a server can walk along the solea in front of it, clear of the front row standing up)
+export const ICONOSTASIS = { width: NAVE_W * 2, z: FRONT_Z - 11.1, yBase: 1.2, height: 25.5 };
+export const HOLY_TABLE_Z = FRONT_Z - 18.6;
 /**
  * The entrance at the start of Mass (or the Divine Liturgy), as plain numbers so a test can walk it and check nobody walks
  * through anybody, the altar, the pews or the iconostasis (his note: the altar boys clipped through the server and the altar).
  * Each walker: when they appear (`at`, seconds), where, and the legs they walk in order ({x, z, speed}). They end facing the people.
  * Roman: the cross between the two candles up the aisle, the priest behind; the servers stand before the altar, the priest at
- * the foot of the steps. Byzantine: the servers come out of the royal doors one by one, then the priest, who censes the
- * church down the aisle and back.
+ * the foot of the steps. Byzantine: the servers come out of the deacon's doors, one on each side (his note, Dec 18: not
+ * the royal doors, those are the priest's), then the priest out of the royal doors, who censes the church down the aisle
+ * and back. `door`: which deacon's door opens for that server (-1 left, 1 right).
  */
 export function processionPlan(byz) {
   const F = FRONT_Z, D = DOORS_Z, back = F + ROWS * ROW_GAP;
-  if (byz) return {
-    servers: [
-      null,
-      { at: 0, x: 0, z: F - 10.4, legs: [{ x: -1.2, z: F - 5.6, speed: 5 }, { x: -4.8, z: F - 4.9, speed: 5 }] },
-      { at: 2.2, x: 0, z: F - 10.4, legs: [{ x: 1.2, z: F - 5.6, speed: 5 }, { x: 4.8, z: F - 4.9, speed: 5 }] },
-    ],
-    priest: { at: 4.2, x: 0, z: F - 9.8, legs: [{ x: 0, z: back, speed: 8 }, { x: 0, z: F - 4.8, speed: 8 }] },
-  };
+  if (byz) {
+    // out of his door, along the solea (halfway between the iconostasis and the front row), then forward to his spot
+    const dx = iconostasisDoors(ICONOSTASIS).deaconX - 0.1, iz = ICONOSTASIS.z, sol = F - 8;
+    const server = (side) => ({ at: 0.9, door: side, x: side * dx, z: iz - 4.5, legs: [{ x: side * dx, z: sol, speed: 5 }, { x: side * 4.8, z: sol, speed: 5 }, { x: side * 4.8, z: F - 4.9, speed: 5 }] });
+    return {
+      servers: [null, server(-1), server(1)],
+      priest: { at: 5.6, x: 0, z: iz - 1.8, legs: [{ x: 0, z: back, speed: 8 }, { x: 0, z: F - 4.8, speed: 8 }] },
+    };
+  }
   return {
     servers: [
       { at: 0, x: 0, z: D + 4, legs: [{ x: 0, z: F - 4.1, speed: 6 }, { x: 0, z: F - 6.4, speed: 6 }] },
@@ -222,9 +230,10 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   // ── light and the room (Roman: latin.js pieces & stained glass; Byzantine: 3-tier iconostasis, sanctuary & Voxel Relief Mystical Supper) ──
   scene.add(new THREE.HemisphereLight(BYZ ? "#ffe8c8" : "#fff4e0", BYZ ? "#4a3020" : "#5a4a40", night ? 0.38 : 0.85));
   const sun = new THREE.DirectionalLight(BYZ ? "#ffe8c8" : "#ffe6c0", night ? 0.12 : 0.45); sun.position.set(-30, 50, 30); scene.add(sun);
-  const W = AISLE + SEAT_W * SEATS + 5, backZ = FRONT_Z + ROWS * ROW_GAP;
-  const royal = [];
+  const W = NAVE_W, backZ = FRONT_Z + ROWS * ROW_GAP;
+  const royal = [], deacon = [];
   let doorsOpen = false;
+  const deaconOpen = new Set(); // the deacon's doors that are open (their side: -1 or 1)
   if (!BYZ) {
     for (let x = -W; x < W; x += 5.5) {
       for (let z = FRONT_Z - 19; z < DOORS_Z + 18; z += 5.5) {
@@ -330,9 +339,9 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
     block(W * 2, 56, 1, 0, 0, FRONT_Z - 26.5, mat("#c8b090"));
     for (const sx of [-1, 1]) block(1, 56, DOORS_Z - FRONT_Z + 46, sx * W, 0, (DOORS_Z + 18 + FRONT_Z - 28) / 2, mat("#d8c4a0"));
     block(24, 0.3, 14, 0, 0, DOORS_Z + 5, mat("#7a5a3a"));
-    const built = buildFullByzantineIconostasis(THREE, scene, { width: W * 2, z: FRONT_Z - 8, yBase: 1.2, height: 25.5 });
-    royal.push(...built.royal);
-    buildByzantineSanctuary(THREE, scene, { yBase: 1.2, altarZ: FRONT_Z - 15.5, synthrononZ: FRONT_Z - 23.2, chairSpread: 6.8, scale: 5.8 });
+    const built = buildFullByzantineIconostasis(THREE, scene, ICONOSTASIS);
+    royal.push(...built.royal); deacon.push(...built.deacon);
+    buildByzantineSanctuary(THREE, scene, { yBase: 1.2, altarZ: HOLY_TABLE_Z, synthrononZ: FRONT_Z - 23.2, chairSpread: 6.8, scale: 5.8 });
     addVoxelMysticalSupper(THREE, scene, { width: W * 2 - 1, height: 36, yBottom: 16.5, z: FRONT_Z - 25.8 });
     const naveIconZ = [-24, -11, 2, 15, 28];
     addByzantineWallIcons(THREE, scene, {
@@ -449,16 +458,17 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
     a.g.scale.setScalar(scale);
     a.pose = (k) => { for (const [n, m] of Object.entries(a.poses)) m.visible = n === k; a.now = k; };
     const sitY = () => (a.poses.sit?.userData?.isSit ? 1.45 : 1.2);
-    a.place = (x, z, pose, turn = Math.PI) => { a.walker.x = null; a.g.position.set(x, pose === "sit" ? sitY() : groundAt(z, BYZ), z); a.g.rotation.y = turn; a.pose(pose === "stand" ? "idle" : pose); a.move = null; };
+    a.place = (x, z, pose, turn = Math.PI) => { a.walker.x = null; a.face = null; a.g.position.set(x, pose === "sit" ? sitY() : groundAt(z, BYZ), z); a.g.rotation.y = turn; a.pose(pose === "stand" ? "idle" : pose); a.move = null; };
     /** Walk (or slide, when seated) to x, z after an optional staggered delay; resolves on arrival. */
     a.goTo = (x, z, speed = 16, pose = "walk", end = pose, delay = 0) => new Promise((done) => {
       const to = new THREE.Vector3(x, end === "sit" ? sitY() : groundAt(z, BYZ), z);
+      a.face = null;
       a.move = { from: null, to, speed, t: 0, dur: 0.12, delay, pose, end, done };
       if (delay <= 0) {
         a.move.from = a.g.position.clone();
         a.move.dur = Math.max(0.12, a.move.from.distanceTo(to) / speed);
         a.pose(pose);
-        if (pose === "walk") { const dx = x - a.move.from.x, dz = z - a.move.from.z; if (Math.hypot(dx, dz) > 0.1) a.g.rotation.y = Math.atan2(dx, dz); }
+        if (pose === "walk") { const dx = x - a.move.from.x, dz = z - a.move.from.z; if (Math.hypot(dx, dz) > 0.1) a.face = Math.atan2(dx, dz); }
       } else {
         a.pose("idle");
       }
@@ -642,7 +652,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   }
   const laneFor = (side) => lanes[side ?? "solo"] ?? lanes.solo;
   // Nobody up front while families come in; when Mass begins, the priest and servers process up the aisle (a Byzantine
-  // church: out of the royal doors, the priest censing). At Adoration, the priest kneels before the altar the whole night.
+  // church: the servers out of the deacon's doors, the priest out of the royal doors, censing). At Adoration, the priest kneels before the altar the whole night.
   const priest = actor(BYZ ? { idle: ["east-priest-phelonion-idle", "east-priest-cense"], walk: ["east-priest-cense", "east-priest-phelonion-walk"], kneel: ["priest-kneel", "priest-idle"] }
     : { idle: ["priest-mass-idle", "priest-idle"], walk: ["priest-mass-walk", "priest-mass-idle", "priest-idle"], kneel: ["priest-kneel", "priest-idle"] }, randomLook(), PRIEST_SCALE, "#1d1b22");
   const servers = [0, 1, 2].map((i) => actor(BYZ ? (i === 1 ? { idle: ["east-server-candle-idle", "east-server-ripidion-idle"], walk: ["east-server-candle-walk", "east-server-ripidion-walk"] } : { idle: ["east-server-ripidion-idle"], walk: ["east-server-ripidion-walk"] })
@@ -752,7 +762,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
     const ax = x < 0 ? -1.4 : 1.4;
     a.goTo(x, z - LANE, 8).then(() => a.goTo(ax, z - LANE, 10)).then(() => a.goTo(ax, DOORS_Z + 6, 12)).then(() => { scene.remove(a.g); actors.splice(actors.indexOf(a), 1); });
   }
-  /** Mass begins: you step aside, and the priest and servers process up the aisle (or out of the royal doors). */
+  /** Mass begins: you step aside, and the priest and servers process up the aisle (or out of the iconostasis' doors). */
   async function procession() {
     await entryDone;
     for (const l of Object.values(lanes)) l.walking.forEach((a) => a && (a.g.visible = false));
@@ -763,9 +773,10 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
     const plan = processionPlan(BYZ);
     const walk = async (a, w) => {
       if (!w) { a.g.visible = false; return; }
-      await later(w.at);
-      a.place(w.x, w.z, "walk", Math.PI); a.g.visible = true;
-      for (const [i, leg] of w.legs.entries()) await a.goTo(leg.x, leg.z, leg.speed, "walk", i === w.legs.length - 1 ? "idle" : "walk");
+      if (w.door) { await later(Math.max(0, w.at - 0.9)); deaconOpen.add(w.door); await later(Math.min(0.9, w.at)); } // his door opens just before he comes out
+      else await later(w.at);
+      a.place(w.x, w.z, "walk", w.door ? 0 : Math.PI); a.g.visible = true;
+      for (const [i, leg] of w.legs.entries()) { await a.goTo(leg.x, leg.z, leg.speed, "walk", i === w.legs.length - 1 ? "idle" : "walk"); if (!i && w.door) deaconOpen.delete(w.door); } // and closes behind him
       a.g.rotation.y = 0; // facing the people
     };
     await Promise.all([...servers.map((a, i) => walk(a, plan.servers[i])), walk(priest, plan.priest)]);
@@ -787,12 +798,13 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
             m.from = a.g.position.clone();
             m.dur = Math.max(0.12, m.from.distanceTo(m.to) / m.speed);
             a.pose(m.pose);
-            if (m.pose === "walk") { const dx = m.to.x - m.from.x, dz = m.to.z - m.from.z; if (Math.hypot(dx, dz) > 0.1) a.g.rotation.y = Math.atan2(dx, dz); }
+            if (m.pose === "walk") { const dx = m.to.x - m.from.x, dz = m.to.z - m.from.z; if (Math.hypot(dx, dz) > 0.1) a.face = Math.atan2(dx, dz); }
           }
+          if (a.face != null) a.g.rotation.y = turnToward(a.g.rotation.y, a.face, dt, 14); // turns to face the way he walks: the short way, never a snap (kit/steer.js)
           m.t = Math.min(1, m.t + dt / m.dur);
           a.g.position.lerpVectors(m.from, m.to, m.t);
           if (m.end !== "sit") a.g.position.y = groundAt(a.g.position.z, BYZ); // up the sanctuary steps, not through them
-          if (m.t >= 1) { a.move = null; a.pose(m.end === "stand" ? "idle" : m.end); if (m.end === "sit" || m.end === "stand") a.g.rotation.y = Math.PI; m.done(); }
+          if (m.t >= 1) { a.move = null; a.face = null; a.pose(m.end === "stand" ? "idle" : m.end); if (m.end === "sit" || m.end === "stand") a.g.rotation.y = Math.PI; m.done(); }
         }
       }
       const pm = a.poses[a.now];
@@ -829,6 +841,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
     }
     pewGlow.forEach((m) => { m.material.opacity = m.userData.on ? 0.35 + 0.2 * Math.sin(time * 5) : 0; });
     for (const d of royal) { d.open += ((doorsOpen ? 1 : 0) - d.open) * Math.min(1, dt * 2.5); d.pivot.rotation.y = -d.side * d.open * 1.5; }
+    for (const d of deacon) { d.open += ((deaconOpen.has(d.side) ? 1 : 0) - d.open) * Math.min(1, dt * 3.5); d.pivot.rotation.y = -d.side * d.open * 1.55; }
     if (closeT != null) { // the style pop-up: the camera circles the usher slowly, so the whole outfit shows
       closeT += dt;
       const u = laneFor().usher.g.position, ang = 0.4 + closeT * 0.5;

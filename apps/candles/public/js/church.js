@@ -11,13 +11,13 @@
 import { readVox, toScene } from "./vox.js";
 import { blockedNeedy } from "./game.js";
 import { randomLook, recolor, isPriest } from "./looks.js";
-import { stepAgents } from "./steer.js";
+import { stepAgents, turnToward } from "./kit/steer.js";
 import { createWalker, tagWalk, showWalk } from "./kit/walk.js";
 import {
   altarVox, tabernacleVox, amboVox, chairVox, credenceVox,
   buildSegmentedWall, addStainedGlassToWall, buildCrucifix,
   buildFullByzantineIconostasis, buildByzantineSanctuary,
-  addByzantineWallIcons, addVoxelMysticalSupper, addByzantineDomeLight,
+  addByzantineWallIcons, addVoxelMysticalSupper, addByzantineDomeLight, iconostasisDoors, iconostasisWalls,
 } from "./church-kit.js";
 
 const T = () => window.THREE;
@@ -100,6 +100,20 @@ export function romanProcession(sp, aisle = LAYOUT.aisle, lane = LAYOUT.behindRa
     candleL: { from: [A.x - 3, A.z + 15], speed: 4, legs: [[A.x - 3, lane], [L.x, lane], [L.x, L.z]] },
     candleR: { from: [A.x + 3, A.z + 15], speed: 4, legs: [[A.x + 3, lane], [R.x, lane], [R.x, R.z]] },
     priest: { from: [A.x, A.z + 23], speed: 4, legs: [[P.x, P.z]] },
+  };
+}
+// The Byzantine iconostasis: wall to wall at z -11.4, 20 tall; its doors as plain numbers (church-kit.js)
+export const ICONOSTASIS = { width: 48, z: -11.4, yBase: 1.0, height: 20, tiers: [0.62, 0.82] };
+/** The Byzantine entrance, as legs each one walks (his note, Dec 18: the second server appeared out of the side wall):
+ * the priest and the first server are already on the solea and walk in from their sides; the second server comes out
+ * of the deacon's door on the priest's side (it opens for him), straight out onto the solea and along it to his spot. */
+export function byzantineProcession(sp) {
+  const D = iconostasisDoors(ICONOSTASIS), x = D.deaconX - 0.35, R = sp.endCandleR, L = sp.endCandleL, P = sp.endPriest;
+  return {
+    priest: { from: [sp.priestHome.x, sp.priestHome.z], speed: 2.4, legs: [[P.x, P.z]] },
+    candleL: { from: [sp.serverHome.x, sp.serverHome.z], speed: 3, legs: [[L.x, L.z]] },
+    // he waits behind his door until the priest is `after` past it (so he never steps out into him), then it opens
+    candleR: { after: 4.5, at: Math.max(0, sp.priestHome.x - (x - 4.5)) / 2.4 + 0.8, from: [x, ICONOSTASIS.z - 4.2], speed: 3, legs: [[x, R.z], [R.x, R.z]] },
   };
 }
 /** The spots for a church with his saved changes laid over (only known spots, only numbers). */
@@ -220,7 +234,7 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
   const lampLight = new THREE.PointLight("#ff3b30", 0.85, 18, 1.8); lampLight.position.set(L.x, L.y, L.z); scene.add(lampLight);
 
   // ── the church interior (Roman: latin.js pieces & stained glass; Byzantine: 3-tier iconostasis, sanctuary & Voxel Relief Mystical Supper) ──
-  const royal = [];
+  const royal = [], deacon = [];
   if (!BYZ) {
     for (let x = -24; x < 24; x += 3.2) {
       for (let z = -16; z < 16; z += 3.2) {
@@ -304,8 +318,8 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
     block(1, 36, 37, 24.5, 0, -2.5, mat("#cdb894"));
     block(48, 1.0, 15.5, 0, 0, -13.75, mat("#9c8a6c")); // the solea: from the back wall to z -6 (groundY)
     // a tall bottom tier, so the royal doors stand well over his people's heads (his phone check, Dec 18: too short)
-    const built = buildFullByzantineIconostasis(THREE, scene, { width: 48, z: -11.4, yBase: 1.0, height: 20, tiers: [0.62, 0.82] });
-    royal.push(...built.royal);
+    const built = buildFullByzantineIconostasis(THREE, scene, ICONOSTASIS);
+    royal.push(...built.royal); deacon.push(...built.deacon);
     buildByzantineSanctuary(THREE, scene, { yBase: 1.0, altarZ: -15.2, synthrononZ: -19.0, chairSpread: 3.6, scale: 3.6 });
     addVoxelMysticalSupper(THREE, scene, { width: 47.4, height: 22.0, yBottom: 11.0, z: -20.4 });
     addByzantineWallIcons(THREE, scene, {
@@ -632,6 +646,9 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
   // in the procession when the bells ring.
   const actors = [];
   let agentIds = 0, ending = false;
+  // what nobody walks through (kit/steer.js): the racks, and the iconostasis between its doors (an agent is 1.1 wide,
+  // so the racks' boxes plus that are the old keep-out, inRacks)
+  const WALLS = chapel ? [] : [...LAYOUT.racks.map((r) => ({ x: r.x, z: -0.9, w: 13.4, d: 5.2, name: "a rack" })), ...(BYZ ? iconostasisWalls(ICONOSTASIS) : [])];
   const cancel = (a) => {
     a.token = (a.token ?? 0) + 1; a.away = false;
     const w = a.walk; a.walk = null;
@@ -763,7 +780,8 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
   resize();
 
   // ── each frame: draw the game's state ──
-  let doorOpen = 0, doorTarget = 0, doorsOpen = false;
+  const waits = [], until = (f) => new Promise((r) => waits.push({ f, r })); // resolves on the frame f() comes true (the game's own clock, not the wall's)
+  let doorOpen = 0, doorTarget = 0, doorsOpen = false, deaconOpen = 0; // deaconOpen: which deacon's door is open (its side, -1 or 1; 0 none)
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
   function update(g, dt) {
     time += dt;
@@ -793,6 +811,7 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
       const bf = 0.85 + 0.15 * Math.sin(time * 8); bigFlame.scale.set(0.5 * bf, 1.1 * bf, 0.5 * bf);
     }
     for (const d of royal) { d.open = d.open ?? 0; d.open += ((doorsOpen ? 1 : 0) - d.open) * Math.min(1, dt * 2.5); d.pivot.rotation.y = -d.side * d.open * 1.5; }
+    for (const d of deacon) { d.open += ((deaconOpen === d.side ? 1 : 0) - d.open) * Math.min(1, dt * 3.5); d.pivot.rotation.y = -d.side * d.open * 1.55; }
     lampFlame.visible = !g.lampOut;
     const lf = g.lampOut ? 0 : 0.4 + 0.6 * g.lamp;
     lampFlame.scale.set(0.5 * lf, 0.8 * lf, 0.5 * lf);
@@ -803,14 +822,14 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
     if (renew) { lampHalo.material.opacity = 0.45 + 0.45 * pulse; const k = 5 + 2 * pulse; lampHalo.scale.set(k, k, 1); lampRing.material.opacity = 0.2 + 0.25 * pulse; }
     doorOpen += (doorTarget - doorOpen) * Math.min(1, dt * 4); doorPivot.rotation.y = -doorOpen * 1.1;
     // everyone walking
-    // everyone walks toward where they're going, around each other (steer.js), and turns the way they go
+    // everyone walks toward where they're going, around each other and the racks (kit/steer.js), and turns the way they go
     for (const a of actors) { a.agent.x = a.g.position.x; a.agent.z = a.g.position.z; a.agent.fixed = !a.agent.goal; }
-    const arrived = stepAgents(actors.map((a) => a.agent), dt);
+    const arrived = stepAgents(actors.map((a) => a.agent), dt, { walls: WALLS });
     for (const a of actors) {
       const ag = a.agent;
       if (a.walk) {
         if (ag.goal || arrived.includes(ag)) { a.g.position.x = ag.x; a.g.position.z = ag.z; a.g.position.y = groundY(ag.x, ag.z); }
-        if (Math.hypot(ag.vx ?? 0, ag.vz ?? 0) > 0.3) { const want = Math.atan2(ag.vx, ag.vz); let d = want - a.g.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); a.g.rotation.y += d * Math.min(1, dt * 12); }
+        if (ag.goal) a.g.rotation.y = turnToward(a.g.rotation.y, ag.heading, dt); // faces the way he's really going, turning the short way (kit/steer.js)
         if (arrived.includes(ag)) { const done = a.walk.done; a.walk = null; done(); }
       }
       const m = a.poses[a.now];
@@ -819,6 +838,7 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
       if (m?.visible && a.g.visible) { const fr = m.userData.frames?.find((f) => f.visible); if (fr?.userData.censer && time >= (a.nextPuff ?? 0)) { a.nextPuff = time + 0.13; puff(fr.localToWorld(fr.userData.censer.clone())); } }
       if (m?.visible) m.traverse((o) => { if (o.userData.halo) { const k = 2.4 + 0.5 * Math.sin(time * 11 + o.id); o.scale.set(k, k, 1); } });
     }
+    for (const w of [...waits]) if (w.f()) { waits.splice(waits.indexOf(w), 1); w.r(); }
     // incense smoke rises, spreads and fades
     for (const sp of [...smoke]) {
       sp.life += dt;
@@ -929,19 +949,19 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
       server.g.visible = priest.g.visible = server2.g.visible = true; server.busy = priest.busy = true;
       if (BYZ) {
         // the royal doors open; the priest comes along the solea from his side censing, the server from the other
-        // side, and a second candle bearer follows the priest out (his people are taller than the doors, so nobody
-        // walks through them)
+        // side, and a second candle bearer comes out of the deacon's door on the priest's side (byzantineProcession)
         doorsOpen = true;
-        const L = E.endCandleL, R = E.endCandleR, P = E.endPriest;
+        const L = E.endCandleL, R = E.endCandleR, P = E.endPriest, plan = byzantineProcession(E), out = plan.candleR;
+        const wait = (sec) => new Promise((r) => setTimeout(r, sec * 1000));
         server2.g.visible = false;
         priest.place(PH.x, PH.z, PH.turn, "cense"); server.place(SH.x, SH.z, SH.turn, "candle");
-        await new Promise((r) => setTimeout(r, 500));
+        await wait(0.5);
         await Promise.all([
-          server.walkTo(L.x, L.z, "candle", 3).then(settle(server, L, "candleIdle")),
-          priest.walkTo(P.x, P.z, "cense", 2.4).then(settle(priest, P, "cense")),
-          new Promise((r) => setTimeout(r, 3600)).then(() => {
-            server2.place(21.2, PH.z, -Math.PI / 2, "candle"); server2.g.visible = true;
-            return server2.walkTo(R.x, R.z, "candle", 3);
+          server.walkTo(L.x, L.z, "candle", plan.candleL.speed).then(settle(server, L, "candleIdle")),
+          priest.walkTo(P.x, P.z, "cense", plan.priest.speed).then(settle(priest, P, "cense")),
+          until(() => priest.g.position.x < out.from[0] - out.after).then(() => { deaconOpen = 1; return until(() => deacon.every((d) => d.side !== 1 || d.open > 0.85)); }).then(async () => {
+            server2.place(out.from[0], out.from[1], 0, "candle"); server2.g.visible = true;
+            for (const [i, [x, z]] of out.legs.entries()) { await server2.walkTo(x, z, "candle", out.speed); if (!i) deaconOpen = 0; }
           }).then(settle(server2, R, "candleIdle")),
         ]);
         return;
@@ -964,7 +984,7 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
     studioView: (end) => {
       ending = false;
       for (const a of [server, server2, server3, priest]) cancel(a);
-      doorsOpen = !!end && BYZ;
+      doorsOpen = !!end && BYZ; deaconOpen = 0;
       if (!end) { server2.g.visible = server3.g.visible = false; priest.place(PH.x, PH.z, PH.turn); server.place(SH.x, SH.z, SH.turn); return; }
       const E = SP, at = (a, k, pose) => a.place(E[k].x, E[k].z, E[k].turn ?? 0, pose);
       server2.g.visible = true; server3.g.visible = !BYZ;

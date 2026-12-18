@@ -337,15 +337,30 @@ export function iconPanel(THREE, k, w = 9, h = 13, voxelSize = 0.05) {
 
 /**
  * Full-width, 3-tier (~2x height) Byzantine gold-foil & varnished iconostasis spanning wall-to-wall.
- * Royal Doors animate open/closed via `royal` array; sanctuary furniture sits behind it via buildByzantineSanctuary().
+ * Royal Doors animate open/closed via `royal` array, the two deacon's doors via `deacon` (each also has its middle `x`
+ * and width `w`); sanctuary furniture sits behind it via buildByzantineSanctuary(). iconostasisDoors() gives the same
+ * door places as plain numbers (no THREE), for walking through them and for tests.
  */
+export function iconostasisDoors({ width = 48, height = 15.6, tiers = [0.48, 0.72] } = {}) {
+  const y1 = height * 0.06, y2 = height * tiers[0], colW = Math.max(0.38, width * 0.011);
+  const rDoorW = Math.min(width * 0.17, (y2 - y1) * 1.15), rHalf = rDoorW / 2, wingW = width / 2 - rHalf;
+  const bayW = wingW / Math.max(3, Math.round(wingW / (height * 0.24)));
+  return { royalHalf: rHalf, deaconX: rHalf + 1.5 * bayW, deaconW: bayW - colW, doorH: (y2 - y1) * 0.92 };
+}
+/** The iconostasis as walls (kit/steer.js) with its doors left open to walk through: `z` its middle, `thick` front to back. */
+export function iconostasisWalls({ width = 48, z = -11.4, thick = 1, height, tiers } = {}) {
+  const D = iconostasisDoors({ width, height, tiers }), half = width / 2, out = [];
+  const edges = [-half, -D.deaconX - D.deaconW / 2, -D.deaconX + D.deaconW / 2, -D.royalHalf, D.royalHalf, D.deaconX - D.deaconW / 2, D.deaconX + D.deaconW / 2, half];
+  for (let i = 0; i < edges.length; i += 2) out.push({ x: (edges[i] + edges[i + 1]) / 2, z, w: edges[i + 1] - edges[i], d: thick, name: "the iconostasis" });
+  return out;
+}
 export function buildFullByzantineIconostasis(THREE, scene, { width = 48, z = -11.4, yBase = 1.0, height = 15.6, tiers = [0.48, 0.72] } = {}) {
   const root = new THREE.Group();
   root.position.set(0, yBase, z);
   scene.add(root);
 
   const box = boxer(THREE, root);
-  const royal = [];
+  const royal = [], deacon = [];
   const half = width / 2;
 
   const y1 = height * 0.06;
@@ -374,13 +389,19 @@ export function buildFullByzantineIconostasis(THREE, scene, { width = 48, z = -1
       const bx = sx * (rHalf + (b + 0.5) * bayW);
       const isDeacon = b === 1;
       if (isDeacon) {
-        box(bayW - colW, (y2 - y1) * 0.92, 0.26, "#6b4022", bx, y1 + (y2 - y1) * 0.46, 0);
+        // a deacon's door: a real door, hinged at its outer edge, that opens back into the sanctuary (the servers come
+        // and go through these; the royal doors in the middle are the priest's)
+        const dw = bayW - colW, pivot = new THREE.Group();
+        pivot.position.set(bx + sx * dw / 2, 0, 0);
+        root.add(pivot);
+        pivot.add(box(dw, (y2 - y1) * 0.92, 0.26, "#6b4022", -sx * dw / 2, y1 + (y2 - y1) * 0.46, 0));
         const h1 = (y2 - y1) * 0.68;
         const m = iconPanel(THREE, sx < 0 ? 4 : 5, 7, 13, 0.05);
         const sc = Math.min((bayW * 0.72) / (7 * 0.05), h1 / (13 * 0.05));
         m.scale.setScalar(sc);
-        m.position.set(bx, y1 + (y2 - y1) * 0.16, 0.16);
-        root.add(m);
+        m.position.set(-sx * dw / 2, y1 + (y2 - y1) * 0.16, 0.16);
+        pivot.add(m);
+        deacon.push({ pivot, side: sx, open: 0, x: bx, w: dw });
       } else {
         box(bayW - colW, (y2 - y1), 0.3, "#5a3720", bx, (y1 + y2) / 2, -0.08);
         const iconH = (y2 - y1) * 0.78;
@@ -437,7 +458,7 @@ export function buildFullByzantineIconostasis(THREE, scene, { width = 48, z = -1
   box(colW * 0.75, crossH, 0.25, "#d8a840", 0, y4 + crossH / 2, 0.05, { emissive: new THREE.Color("#2a1e04") });
   box(crossH * 0.62, colW * 0.7, 0.25, "#d8a840", 0, y4 + crossH * 0.64, 0.05, { emissive: new THREE.Color("#2a1e04") });
 
-  return { root, royal };
+  return { root, royal, deacon };
 }
 
 /**

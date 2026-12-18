@@ -7,7 +7,7 @@ import { readVox, toScene } from "./vox.js";
 import { randomLook, recolor } from "./looks.js";
 import { ANIMALS, VISITORS } from "./visitors.js";
 import { variantsOf, buildAnimalGroup, VOX_SCALE } from "./animals.js";
-import { stepAgents } from "./steer.js";
+import { stepAgents, turnToward } from "./kit/steer.js";
 import { CARRY_SLUGS, carryVoxels, carrySpot } from "./carry.js";
 import { createWalker, tagWalk, showWalk } from "./kit/walk.js";
 
@@ -433,7 +433,7 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
     a.pose = (k) => { for (const [n, m] of Object.entries(a.poses)) m.visible = n === k; a.now = k; };
     a.walker = createWalker();
     a.place = (x, z, pose, turn = 0) => { a.walker.x = null; a.g.position.set(x, 0, z); a.g.rotation.y = turn; a.pose(pose); a.agent.x = x; a.agent.z = z; a.agent.goal = null; a.nav = null; };
-    /** Walk to x, z (around whoever is in the way: steer.js); resolves on arrival. */
+    /** Walk to x, z (around whoever is in the way: kit/steer.js); resolves on arrival. */
     a.goTo = (x, z, speed = 14, pose = "walk", end = "idle") => new Promise((done) => {
       a.pose(pose); a.nav = { end, done }; Object.assign(a.agent, { goal: { x, z }, speed, bestDist: null, stuckT: 0, ghost: 0 });
     });
@@ -607,15 +607,13 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   // ── each frame ──
   function update(dt) {
     time += dt;
-    // everyone walks toward their goal, around each other (steer.js), and turns the way they're going
+    // everyone walks toward their goal, around each other (kit/steer.js), and turns the way they're going
     for (const a of actors) { a.agent.x = a.g.position.x; a.agent.z = a.g.position.z; a.agent.fixed = !a.agent.goal; }
     const arrived = stepAgents(actors.map((a) => a.agent), dt);
     for (const a of actors) {
       const ag = a.agent;
       if (ag.goal || arrived.includes(ag)) { a.g.position.x = ag.x; a.g.position.z = ag.z; }
-      if (Math.hypot(ag.vx ?? 0, ag.vz ?? 0) > 0.8) {
-        const want = Math.atan2(ag.vx, ag.vz); let d = want - a.g.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); a.g.rotation.y += d * Math.min(1, dt * 14);
-      }
+      if (ag.goal) a.g.rotation.y = turnToward(a.g.rotation.y, ag.heading, dt); // faces the way they're really going, turning the short way (kit/steer.js)
       if (arrived.includes(ag) && a.nav) { const n = a.nav; a.nav = null; a.pose(n.end); n.done(); }
       if (a.stumble) {
         a.stumble.t += dt;
