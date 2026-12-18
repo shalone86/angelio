@@ -483,7 +483,7 @@ function viewPlay(stageId) {
         gatePickCtl = wireFinishUnlockPick(app, { items: GATES, category: "gate", S, preview: previewGate });
       }
       if (freshGates.length) {
-        mountUnlockReveal(app, { items: freshGates, S, category: "gate", onEquip: (item) => gatePickCtl?.sync?.(item.id) });
+        mountUnlockReveal(app, { items: freshGates, S, category: "gate", preview: previewGate, onEquip: (item) => gatePickCtl?.sync?.(item.id) });
       }
       // the finish screen's "All Angelio games" goes to the games page here, not the home page
       const all = app.querySelector(".finish .finish-links a[href=\"https://angelio.org/\"]"); if (all) all.href = GAMES;

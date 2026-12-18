@@ -138,3 +138,10 @@ export const TABLES = [
 ];
 
 export const tableById = (id) => TABLES.find((t) => t.id === id) ?? TABLES[0];
+
+/** The style preview's board: 4 × 2 cards at a card's shape (3 wide, 4 tall), as big as the box allows. */
+export function previewBoardSize(boxW, boxH, { cols = 4, rows = 2, gap = 8, pad = 20, aspect = 0.75 } = {}) {
+  const cardH = Math.max(10, Math.min((boxH - pad - gap * (rows - 1)) / rows, (boxW - pad - gap * (cols - 1)) / cols / aspect));
+  const cardW = cardH * aspect;
+  return { cols, rows, gap, w: Math.round(cardW * cols + gap * (cols - 1)), h: Math.round(cardH * rows + gap * (rows - 1)) };
+}

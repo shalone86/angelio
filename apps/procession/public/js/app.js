@@ -45,6 +45,18 @@ let pairCrews = null; // {blue, red}: each player's crew picked on the "Play tog
 let pendingFlair = null; // banner & outfit picked on the "Play together" sheet
 const myCrew = () => { const c = crewById(S.settings().crew); return crewOpen(c, starsById) ? c : CREW[0]; };
 const myFlair = () => equippedItem(S, FLAIR, "flair", { starsById }) ?? FLAIR[0];
+// Tapping a flair (or unlocking one) shows a little live picture of the procession in it (kit/unlocks.js showStylePreview):
+// your crew on the road, nothing to tap.
+async function previewRoad(canvas, item) {
+  const models = await modelsPromise;
+  const crew = myCrew(), g = newGame(STAGES[0], { crewId: crew.id, rng: () => 0.5 });
+  const road = createRoad(canvas, { models, crewInfo: crew, flairId: item.id });
+  road.resize();
+  let raf = 0;
+  const frame = () => { road.sync(g); raf = requestAnimationFrame(frame); };
+  raf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(raf); road.dispose(); };
+}
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 
 // the stage "Play" with no stage (#/play, the Games page's ▶ Play) starts: a new kid the first, then the next one not finished yet
@@ -106,7 +118,7 @@ function viewHome(menu = false) {
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  wireUnlockDock(app, { items: FLAIR, category: "flair", S, starsById });
+  wireUnlockDock(app, { items: FLAIR, category: "flair", S, starsById, preview: previewRoad });
   // "Play together": a small chip, a short setup, then one procession for two (the next one starts solo again)
   wireTogetherChip(app, () => {
     const open = STAGES.filter((st, i) => isOpen(i, starsOf));
@@ -524,11 +536,11 @@ function viewPlay(stageId) {
         const finishPicks = app.querySelectorAll(".finish .finish-pick");
         const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
         anchor?.insertAdjacentHTML("afterend", flairPickHtml);
-        flairPickCtl = wireFinishUnlockPick(app, { items: FLAIR, category: "flair", S });
+        flairPickCtl = wireFinishUnlockPick(app, { items: FLAIR, category: "flair", S, preview: previewRoad });
       }
     }
     if (freshFlair.length) {
-      mountUnlockReveal(app, { items: freshFlair, S, category: "flair", onEquip: (item) => flairPickCtl?.sync?.(item.id) });
+      mountUnlockReveal(app, { items: freshFlair, S, category: "flair", preview: previewRoad, onEquip: (item) => flairPickCtl?.sync?.(item.id) });
     }
   }
 

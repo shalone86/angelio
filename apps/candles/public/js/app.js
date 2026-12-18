@@ -446,7 +446,7 @@ function viewPlay(stageId) {
         }
       }
       if (freshRacks.length) {
-        mountUnlockReveal(app, { items: freshRacks, S, category: "rack", onEquip: (item) => rackPickCtl?.sync?.(item.id) });
+        mountUnlockReveal(app, { items: freshRacks, S, category: "rack", preview: previewRack, onEquip: (item) => rackPickCtl?.sync?.(item.id) });
       }
       // the finish screen's "All Angelio games" goes to the games page here, not the home page
       const all = app.querySelector(".finish .finish-links a[href=\"https://angelio.org/\"]"); if (all) all.href = "https://angelio.org/games/";

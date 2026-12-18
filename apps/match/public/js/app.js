@@ -24,7 +24,7 @@ import { saintById, saintsForStage, meetLine } from "./saints.js";
 import { STAGES, stageById, isOpen, meetTheSix } from "./stages.js";
 import { HELPERS, helperById, helperOpen } from "./helpers.js";
 import { CARD_DESIGNS, designById, designOpen } from "./designs.js";
-import { TABLES, tableById } from "./tables.js";
+import { TABLES, tableById, previewBoardSize } from "./tables.js";
 import { createRunTracker, equippedItem, equipItem, isItemOpen, getUnlockState, renderUnlockDock, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal } from "./kit/unlocks.js";
 import { newGame, tick, flip, skipPeek, useHint, multOf, starsFor, timeLeft, cardById, CALM_WAVES, TOGETHER } from "./match.js";
 import { loadPortraits } from "./portraits.js";
@@ -58,9 +58,12 @@ function previewTable(canvas, item) {
   const view = canvas.parentElement; canvas.remove();
   const sec = document.createElement("section");
   sec.className = "match-play"; sec.dataset.table = item.id;
-  sec.style.cssText = "position:absolute;inset:0;height:100%;min-height:0;display:grid;place-items:center;padding:12px;";
+  // (the game's own layout rows are for its HUD, so the preview sets one row and sizes the board itself: two rows of
+  // four cards at their real shape, as on a phone in play, not squashed into a strip)
+  sec.style.cssText = "position:absolute;inset:0;height:100%;min-height:0;display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr);place-items:center;padding:10px;";
+  const { cols, rows, w, h, gap } = previewBoardSize(view.clientWidth || 300, view.clientHeight || 200);
   const back = `<span class="mcard"><span class="mcard-inner"><span class="mcard-face mcard-back"><span class="back-cross">✝</span></span></span></span>`;
-  sec.innerHTML = `<div class="board" style="--cols:4;--rows:2;height:100%;width:100%">${back.repeat(8)}</div>`;
+  sec.innerHTML = `<div class="board" style="--cols:${cols};--rows:${rows};gap:${gap}px;width:${w}px;height:${h}px;padding:0">${back.repeat(cols * rows)}</div>`;
   view.appendChild(sec);
   return () => sec.remove();
 }
@@ -406,7 +409,7 @@ function viewPlay(stageId) {
       `${bestLine}
        <p class="muted">${statLine}</p>`);
     if (freshTables.length) {
-      mountUnlockReveal(app, { items: freshTables, S, category: "table", onEquip: (item) => tablePickCtl?.sync?.(item.id) });
+      mountUnlockReveal(app, { items: freshTables, S, category: "table", preview: previewTable, onEquip: (item) => tablePickCtl?.sync?.(item.id) });
     }
     const all = app.querySelector('.finish .finish-links a[href="https://angelio.org/"]');
     if (all) all.href = GAMES;

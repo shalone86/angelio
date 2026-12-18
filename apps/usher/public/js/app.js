@@ -470,7 +470,7 @@ function viewPlay(stageId) {
         }
       }
       if (freshOutfits.length) {
-        mountUnlockReveal(app, { items: freshOutfits, S, category: "outfit", onEquip: (item) => outfitPickCtl?.sync?.(item.id) });
+        mountUnlockReveal(app, { items: freshOutfits, S, category: "outfit", preview: previewOutfit, onEquip: (item) => outfitPickCtl?.sync?.(item.id) });
       }
       // the finish screen's "All Angelio games" goes to the games page here, not the home page
       const all = app.querySelector(".finish .finish-links a[href=\"https://angelio.org/\"]"); if (all) all.href = "https://angelio.org/games/";
