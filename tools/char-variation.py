@@ -988,6 +988,14 @@ def crew_variant(kind, pose="idle"):
     return h, k, p, put_hat(_add_prop(fs, monsignor_extras), "biretta-purple")
 
 
+CAP = "#000011"  # the black cap (kamilavka) some of his Eastern priest frames wear
+
+
+def bare_head(frames):
+    """No black cap: an early bishop's bare head (St. John Chrysostom, St. Nicholas; his note, Dec 2026)."""
+    return [[v for v in f if v[3] != CAP] for f in frames]
+
+
 def saint_variant(kind):
     """Bell Tower, Convent Kitchen & Saints Match unlockable characters (no halos: games float their own)."""
     if kind == "bell-ringer-brother":
@@ -1005,9 +1013,9 @@ def saint_variant(kind):
     if kind == "hildegard":
         h, k, p, fs = nun("#eeeeee", "#111111", "#1c1c22", "#d8c7a0")
         return h, k, p, _add_prop(fs, lambda f: {(0, 2, 1): "#f5ebd0", (0, 2, 2): "#2b2d42", (0, 3, 1): "#f5ebd0", (0, 3, 2): "#f5ebd0"})
-    if kind == "chrysostom":
+    if kind == "chrysostom":  # an early Father: bare head, no black cap (his note, Dec 2026)
         h, k, p, fs = recolor_top("east-priest-phelonion-idle", omophorion)
-        return h, k, p, [[(x, y, z, "#e3b341" if c in ("#ffcc66", "#ffff33") else c) for x, y, z, c in f] for f in fs]
+        return h, k, p, bare_head([[(x, y, z, "#e3b341" if c in ("#ffcc66", "#ffff33") else c) for x, y, z, c in f] for f in fs])
     if kind == "benedict":
         h, k, p, fs = monk("#1c1c22", "#1c1c22", "#111111")
         return h, k, p, _add_prop(_with_old_head(fs, beard_col="#e8e5de"), lambda f: {(0, 2, 1): "#6b3a24", (0, 2, 2): "#6b3a24", (0, 1, 1): "#f5ebd0"})
@@ -1234,7 +1242,7 @@ def saints_match_extra(kind):
                     c = "#c8262f"
                 v.append((x, y, z, c))
             out.append(v)
-        return h, k, p, _add_prop(out, lambda f: {(1, 2, 1): "#f2c94c", (1, 1, 1): "#e0b84a", (6, 2, 1): "#f2c94c"})
+        return h, k, p, _add_prop(bare_head(out), lambda f: {(1, 2, 1): "#f2c94c", (1, 1, 1): "#e0b84a", (6, 2, 1): "#f2c94c"})
     if kind == "vladimir":
         h, k, p, fs = clergy(["#2a4f8f", "#2a4f8f", "#2a4f8f", "#1e3a6e"], "#e3b341", beard=True)
         return h, k, p, put_hat(fs, "princely-cap")
