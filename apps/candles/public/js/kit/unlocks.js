@@ -500,7 +500,7 @@ const lockedLine = (item, prog, surprise = false) => `<b>${surprise ? "❓ A sur
         <span class="unlock-bar-wrap"><span class="unlock-bar"><i style="width:${prog.pct}%"></i></span><span class="unlock-bar-txt">${escHtml(prog.label)}</span></span>`;
 
 /** The one-row dock: what's on now, how many are open, and what opens next. Tapping it opens the grid (openUnlockSheet). */
-function compactDockInner({ items, category, label, S, starsById, surprise }) {
+function compactDockInner({ items, category, label, S, starsById, surprise, icon = "🎨" }) {
   const state = getUnlockState(S);
   const cur = equippedItem(S, items, category, { starsById });
   const openCount = items.filter((i) => isItemOpen(i, { state, starsById })).length;
@@ -508,7 +508,7 @@ function compactDockInner({ items, category, label, S, starsById, surprise }) {
   return `
       <button type="button" class="unlock-open" data-unlock-open aria-haspopup="dialog">
         <span class="unlock-swatch" style="background:${escHtml(cur?.swatch || "#eee")}" aria-hidden="true">${cur?.icon || ""}</span>
-        <span class="unlock-open-text"><small>🎨 ${escHtml(label)}</small><span>${escHtml(cur?.name ?? "")}</span></span>
+        <span class="unlock-open-text"><small>${escHtml(icon)} ${escHtml(label)}</small><span>${escHtml(cur?.name ?? "")}</span></span>
         <span class="unlock-count">${openCount} / ${items.length}</span>
         <span class="unlock-open-go" aria-hidden="true">›</span>
       </button>
@@ -519,7 +519,7 @@ function compactDockInner({ items, category, label, S, starsById, surprise }) {
  * The grid of every item, as a sheet over the page: tap an open one to wear it (and see it, with `preview`), a locked one
  * to hear how to earn it. Returns { close }.
  */
-export function openUnlockSheet({ items, category, label = "Style", S, starsById, preview, onPick, onClose, surprise = false } = {}) {
+export function openUnlockSheet({ items, category, label = "Style", S, starsById, preview, onPick, onClose, surprise = false, icon = "🎨" } = {}) {
   if (typeof document === "undefined") return { close() {} };
   ensureStyle();
   const state = getUnlockState(S);
@@ -529,7 +529,7 @@ export function openUnlockSheet({ items, category, label = "Style", S, starsById
   back.className = "unlock-sheet-back";
   back.innerHTML = `
     <div class="unlock-sheet" role="dialog" aria-modal="true" aria-label="${escHtml(label)}">
-      <div class="unlock-sheet-head"><b>🎨 ${escHtml(label)}</b><span class="unlock-count">${openCount} / ${items.length} unlocked</span>
+      <div class="unlock-sheet-head"><b>${escHtml(icon)} ${escHtml(label)}</b><span class="unlock-count">${openCount} / ${items.length} unlocked</span>
         <button type="button" class="unlock-sheet-x" data-unlock-close aria-label="Close">✕</button></div>
       <div class="unlock-grid">
         ${items.map((item) => {
@@ -557,11 +557,11 @@ export function openUnlockSheet({ items, category, label = "Style", S, starsById
   return { close };
 }
 
-export function renderUnlockDock({ items, category, label = "Style", S, starsById, compact = false, surprise = false }) {
+export function renderUnlockDock({ items, category, label = "Style", S, starsById, compact = false, surprise = false, icon = "🎨" }) {
   ensureStyle();
   if (compact) {
     return `
-    <section class="unlock-dock compact" data-unlock-dock="${escHtml(category)}" data-unlock-compact aria-label="${escHtml(label)}">${compactDockInner({ items, category, label, S, starsById, surprise })}
+    <section class="unlock-dock compact" data-unlock-dock="${escHtml(category)}" data-unlock-compact aria-label="${escHtml(label)}">${compactDockInner({ items, category, label, S, starsById, surprise, icon })}
     </section>`;
   }
   const state = getUnlockState(S);
@@ -570,7 +570,7 @@ export function renderUnlockDock({ items, category, label = "Style", S, starsByI
   return `
     <section class="unlock-dock" data-unlock-dock="${escHtml(category)}" aria-label="${escHtml(label)}">
       <div class="unlock-head">
-        <span class="unlock-label">🎨 ${escHtml(label)}</span>
+        <span class="unlock-label">${escHtml(icon)} ${escHtml(label)}</span>
         <span class="unlock-count">${openCount} / ${items.length} unlocked</span>
       </div>
       <div class="unlock-pills">
@@ -595,14 +595,14 @@ export function renderUnlockDock({ items, category, label = "Style", S, starsByI
     </section>`;
 }
 
-/** The dock on the home screen. A compact dock (one row) opens the grid; `label` is the grid's title. */
-export function wireUnlockDock(root, { items, category, S, starsById, onPick, preview, label = "Style", surprise = false } = {}) {
+/** The dock on the home screen. A compact dock (one row) opens the grid; `label` is the grid's title, `icon` the picture before it (🎨 unless the game says otherwise: 🎨 beside "Your porter" read wrong). */
+export function wireUnlockDock(root, { items, category, S, starsById, onPick, preview, label = "Style", surprise = false, icon = "🎨" } = {}) {
   const dock = root?.querySelector?.(`[data-unlock-dock="${category}"]`);
   if (!dock) return;
   if (dock.hasAttribute("data-unlock-compact")) {
     const wire = () => dock.querySelector("[data-unlock-open]")?.addEventListener("click", () => {
       sfx.click();
-      openUnlockSheet({ items, category, label, S, starsById, preview, onPick, surprise, onClose: () => { dock.innerHTML = compactDockInner({ items, category, label, S, starsById, surprise }); wire(); } });
+      openUnlockSheet({ items, category, label, S, starsById, preview, onPick, surprise, icon, onClose: () => { dock.innerHTML = compactDockInner({ items, category, label, S, starsById, surprise, icon }); wire(); } });
     });
     wire();
     return;
@@ -643,7 +643,7 @@ function wirePicks(dock, { items, category, S, starsById, onPick, preview, surpr
 }
 
 /** `max`: with more open items than this, only the one worn, the new ones and a few more show, then "All N" opens the grid. */
-export function renderFinishUnlockPick({ items, category, label = "Table Design", S, starsById, freshIds = new Set(), max = Infinity }) {
+export function renderFinishUnlockPick({ items, category, label = "Table Design", S, starsById, freshIds = new Set(), max = Infinity, icon = "🎨" }) {
   ensureStyle();
   const state = getUnlockState(S);
   const all = items.filter((i) => isItemOpen(i, { state, starsById }));
@@ -651,7 +651,7 @@ export function renderFinishUnlockPick({ items, category, label = "Table Design"
   const cur = equippedItem(S, items, category, { starsById });
   const first = all.filter((i) => i.id === cur?.id || freshIds.has(i.id));
   const open = all.length > max ? [...first, ...all.filter((i) => !first.includes(i))].slice(0, Math.max(max, first.length)) : all;
-  const more = all.length > open.length ? `<button type="button" class="pick-chip" data-finish-more>🎨 <b>All ${all.length}</b></button>` : "";
+  const more = all.length > open.length ? `<button type="button" class="pick-chip" data-finish-more>${escHtml(icon)} <b>All ${all.length}</b></button>` : "";
   return `
     <div class="finish-pick" data-finish-pick-group="${escHtml(category)}">
       <p class="finish-pick-label">${escHtml(label)}:</p>
@@ -666,12 +666,12 @@ export function renderFinishUnlockPick({ items, category, label = "Table Design"
     </div>`;
 }
 
-export function wireFinishUnlockPick(root, { items, category, S, onPick, preview, starsById, label = "Style", surprise = false } = {}) {
+export function wireFinishUnlockPick(root, { items, category, S, onPick, preview, starsById, label = "Style", surprise = false, icon = "🎨" } = {}) {
   const wrap = root?.querySelector?.(`[data-finish-pick-group="${category}"]`);
   if (!wrap) return;
   wrap.querySelector("[data-finish-more]")?.addEventListener("click", () => {
     sfx.click();
-    openUnlockSheet({ items, category, label, S, starsById, preview, surprise, onPick: (item) => { sync(item.id); onPick?.(item); } });
+    openUnlockSheet({ items, category, label, S, starsById, preview, surprise, icon, onPick: (item) => { sync(item.id); onPick?.(item); } });
   });
   const sync = (pickedId) => {
     wrap.querySelectorAll("[data-finish-unlock]").forEach((x) => {

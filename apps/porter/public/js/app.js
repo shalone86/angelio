@@ -101,13 +101,13 @@ function viewHome(menu = false) {
               <span class="stage-req">2★ ${esc(req.name)}</span></div>`;
       }).join("")}
     </section>
-    ${renderUnlockDock({ items: porterItems(), category: "porter", label: "Your porter", S, starsById: starsFor2, compact: true })}
+    ${renderUnlockDock({ items: porterItems(), category: "porter", label: "Your porter", icon: "🙋", S, starsById: starsFor2, compact: true })}
     <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(hw(cur.blurb))}</p>
-    ${renderUnlockDock({ items: GATES, category: "gate", label: "Gatehouse & Path", S, starsById: starsFor2, compact: true, surprise: true })}
+    ${renderUnlockDock({ items: GATES, category: "gate", label: "Gatehouse & Path", icon: "🚪", S, starsById: starsFor2, compact: true, surprise: true })}
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  wireUnlockDock(app, { items: GATES, category: "gate", label: "Gatehouse & Path", S, starsById: starsFor2, preview: previewGate, surprise: true }); // (twenty styles: one row, and the ones not earned yet are surprises)
+  wireUnlockDock(app, { items: GATES, category: "gate", label: "Gatehouse & Path", icon: "🚪", S, starsById: starsFor2, preview: previewGate, surprise: true }); // (twenty styles: one row, and the ones not earned yet are surprises)
   // "Play together": a small chip, a short setup (a day, and a porter each), then a round for two: two gates side by side (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
@@ -125,7 +125,7 @@ function viewHome(menu = false) {
       onPlay: (id, _2, [chars, gateId]) => { pair = { ...chars }; pendingGate = gateId; armTogether(); location.hash = `#/play/${id}`; } });
   });
   const perk = app.querySelector(".char-perk"); // (the picked porter's blurb: the one-row dock opens the grid of porters, kit/unlocks.js)
-  wireUnlockDock(app, { items: porterItems(), category: "porter", label: "Your porter", S, starsById: starsFor2,
+  wireUnlockDock(app, { items: porterItems(), category: "porter", label: "Your porter", icon: "🙋", S, starsById: starsFor2,
     onPick: (item) => { S.setSetting("porter", item.id); const p = porterById(item.id); if (perk) perk.innerHTML = `<b>${p.icon} ${esc(p.name)}:</b> ${esc(houseWords(p.blurb, p.nun))}`; } });
   speak(hw("Someone is knocking at the monastery gate! Can you keep the gate? Pick a day."));
 }
@@ -456,13 +456,13 @@ function viewPlay(stageId) {
       tracker.checkNow({ starsById: starsFor2 });
       const freshGates = tracker.takeFresh();
       const freshGateIds = new Set(freshGates.map((x) => x.id));
-      const gatePickHtml = renderFinishUnlockPick({ items: GATES, category: "gate", label: "Pick your Gatehouse Style for next time", S, starsById: starsFor2, freshIds: freshGateIds, max: 4 });
+      const gatePickHtml = renderFinishUnlockPick({ items: GATES, category: "gate", label: "Pick your Gatehouse Style for next time", icon: "🚪", S, starsById: starsFor2, freshIds: freshGateIds, max: 4 });
       let gatePickCtl = null;
       if (gatePickHtml) {
         const finishPicks = app.querySelectorAll(".finish .finish-pick");
         const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
         anchor?.insertAdjacentHTML("afterend", gatePickHtml);
-        gatePickCtl = wireFinishUnlockPick(app, { items: GATES, category: "gate", label: "Gatehouse & Path", S, starsById: starsFor2, preview: previewGate, surprise: true });
+        gatePickCtl = wireFinishUnlockPick(app, { items: GATES, category: "gate", label: "Gatehouse & Path", icon: "🚪", S, starsById: starsFor2, preview: previewGate, surprise: true });
       }
       if (freshGates.length) {
         mountUnlockReveal(app, { items: freshGates, S, category: "gate", preview: previewGate, onEquip: (item) => gatePickCtl?.sync?.(item.id) });
