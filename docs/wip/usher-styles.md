@@ -1,6 +1,6 @@
 # Mass Usher upgrade pass (WIP)
 
-**Status (Dec 19):** part A built (cards, 12 ushers, Play together rows; pictures `usher-after-*.png`); he picked three parts (question box): cards, churches dressed for feasts + looks to earn, more ushers. Sit animation and new churches are already in (his words): leave them. Building on `claude/intelligent-mendel-zw4z4h`. **Next step:** build A + B, review page (`docs/wip/usher-review/`), his answers, ask before main.
+**Status (Dec 19):** built on the branch (tests green): three cards, 12 ushers (4 new), feast dressing, 13 church looks, an usher each in Play together. His standing instruction: never undo the Byzantine cropping or the servers out of the deacon's doors (guard tests in `apps/usher/test/dress.test.js`, check picture `usher-entrance-check.png`). Review page: `docs/wip/usher-review/` (build: `node docs/wip/usher-review/build.mjs docs/wip/usher-review/<fresh dist> origin/main`, publish every file). **Next step:** his answers, apply them, ask before main.
 
 Before: `usher-before-home.png`, `usher-before-play.png`.
 
