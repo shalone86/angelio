@@ -16,6 +16,7 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 | **March to one beat; lean into a lane change** | A column of people with different walk lengths (8-frame and 2-frame, drawn at 4 or 2 fps) keeps in step: every walker completes a whole cycle in the same time (`frameAt(cycles, n)`), so all the left feet come down together and an 8-frame walk shows 5 frames a second, not 10. Sliding sideways does not stop the feet; the column yaws a little into the slide with `turnToward` and straightens. Standing idles are capped at 1.4 flips a second (a 2-frame idle drawn at 4 fps bounced twice a second). | `apps/procession/public/js/gait.js` (`MARCH`, `frameAt`, `leanFor`, `idleFps`), used by `makePerson` in `road.js` |
 | **"That's you" marker** | A soft filled disc under the player's helper plus a gold cone bobbing over its head, and the helper drawn 1.3x; two players get the blue/red diamond instead. | `addCrew` in `apps/procession/public/js/road.js` |
 | **Close-up on the road** | The same scene with the column hidden and the camera in front of one person (swaying a little, idling): a live picture for a pick card. | `createRoad({ closeUp: true })` in `road.js` |
+| **Baked portrait that tugs and cheers** | A person drawn once as a picture (his model, his look, a golden halo, idle frames cycling) and moved with CSS: a small squash-and-dip when a bell rings (`tug`), two hops on Amen (`cheer`). No 3D in play. | `setRinger`/`react` in `apps/belltower/public/js/tower.js`, `.bt-ringer` in `css/app.css` |
 | **Point, left-hand hold** | Point = his reach arm with the feet still. Left hand = his one-hand hold, mirrored. | `docs/diorama-poses.md` |
 | **Clothes, beards, hats, held things** | Change these, never his head, face or hair. | `docs/character-rules.md` |
 
@@ -94,3 +95,14 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 | **Falling bits in one draw** | Petals, snow, confetti, leaves, embers, wind streaks, shavings: one `InstancedMesh` of at most 60 unlit cubes, per-instance colors, wrapped round a box over the road. None with reduced motion. | `fx` in `decor.js` |
 | **Picker tile baked from the banner** | A small SVG (data URL) of the real banner style (cloth, trim, emblem, finial) with its falling bits, made from the same data as the game. | `flair-img.js` |
 | **Seasonal banners** | Christmas, Easter, Advent and Lent open by themselves in their season (`season()` in the item) and can be earned for keeps; the Advent wreath is lit by the week (`adventWeek`). | `season.js`, `flair.js` |
+
+## Tower and bell looks (Bell Tower)
+
+| Trick | What it does | Where |
+|---|---|---|
+| **A look dresses a tower without changing it** | The look is a palette laid over the floor's own tower (same shape, same window), a sky in CSS, and extra voxels put into the same grid before it is merged into one mesh; it adds no lights. | `styledTake`, `dressScene` in `apps/belltower/public/js/tower-styles.js` |
+| **Decor that can never cover the game** | Every extra voxel is tested by where it lands on the screen; none may fall on the window (lanes, ropes, ringer), the belfry's openings, the clock face or the ringer's balcony. | `isClear` in `tower-dress.js` |
+| **Swap a fixed color for another** | Every shade of the town's tree green is found and swapped (blossom, autumn, snow). | `trees()` in `tower-dress.js` |
+| **Snow on whatever has an open top** | The highest voxel of each column is whitened, so the roof, the parapet and the houses all get snow with one pass. | `snow()` in `tower-dress.js` |
+| **Two slices in one picture** | The picker's tower close-up draws the same scene twice with two cameras into two halves of one canvas (roof on top, door below) and leaves the long window out. | `previewTower` in `style-preview.js` |
+| **A bell's paint, band kept** | A bell look repaints a bell's body (patina, flowers, ribbon, cross) but never its note-color band; a thin dark line above and below keeps the band readable on any color. | `bellGridFor` in `bell-styles.js` |

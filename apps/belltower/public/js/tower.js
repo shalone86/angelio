@@ -8,6 +8,8 @@ import { colorOf, nameOf, staffPos, ledgers } from "./notes.js";
 import { BOARD } from "./floors.js";
 import * as B from "./belfry.js";
 import { loadProps } from "./props.js";
+import { styledTake, dressScene } from "./tower-styles.js"; // "Your tower" and "Your bells" looks (part B)
+import { bellGridFor } from "./bell-styles.js";
 import { registerGamepadHandler } from "./kit/gamepad.js";
 
 const BRONZE = "#b9863a", INK = "#1f1a2e";
@@ -20,11 +22,13 @@ export function mix(a, b, t) {
 }
 const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "="];
 const px = (v) => `${Math.round(v)}px`;
+const RINGER_BIG = 1.9; // how much bigger than his band the ringer stands (roughly twice: he used to be a tiny face)
 // The metronome button: a little wooden metronome whose arm swings on each beat while it's on (drawn in code).
 const METRONOME = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 2.5h6.8L20 21.5H4z" fill="#b9863a" stroke="#6b4a1c" stroke-width="1.2" stroke-linejoin="round"/><path d="M6.4 17.2h11.2" stroke="#f4e4c0" stroke-width="1.6"/><g class="arm"><path d="M12 17.5V5" stroke="#2b2416" stroke-width="2" stroke-linecap="round"/><rect x="10.2" y="7.6" width="3.6" height="2.6" rx=".8" fill="#2b2416"/></g></svg>`;
 
-export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", metro = null, onTap, onRelease, onSkip }) {
-  const take = B.TOWERS[tower] ?? B.TOWERS.spire;
+export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", towerStyle = "stone", bellStyle = "bronze", metro = null, onTap, onRelease, onSkip }) {
+  // towerStyle / bellStyle: the equipped look ids (styles.js; unknown ids and the starters give today's look)
+  const take = styledTake(B.TOWERS[tower] ?? B.TOWERS.spire, towerStyle);
   app.innerHTML = `
     <section class="bt-play" data-tower="${take.id}" style="--season:${cy.hex};--inside:${take.inside};--trim:${take.trimC};--ground:${take.ground}">
       <div class="bt-sky" style="background:${take.sky}"></div>
@@ -91,6 +95,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
     const key = `${W}x${H}|${n}|${board ? 1 : 0}|${theirs.house ? 1 : 0}`;
     if (cache.has(key)) { const c = cache.get(key); cache.delete(key); cache.set(key, c); return c; }
     const S = B.buildScene(L, n, { board, season: cy.hex, houses: !theirs.house });
+    dressScene(S, L, towerStyle);
     const grp = new THREE.Group();
     grp.add(new THREE.Mesh(geo(B.meshGrid(S.g, S.lights)), matV));
     // the windows that light up: each one's group sits in the low byte of the color it was built with
@@ -131,7 +136,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
   // the bells in the 3D tower, each on a pivot that swings
   function bellMesh(b, d) {
     const band = b.board ? null : B.hexN(look.color ? colorOf(d) : look.soft ? mix(colorOf(d), BRONZE, 0.4) : BRONZE);
-    const mine = b.board ? theirs.board : theirs.bell;
+    const mine = b.board ? theirs.board : bellStyle === "bronze" ? theirs.bell : null; // his drawn bell stands in for Bronze only
     if (mine) {
       const key = `his|${b.board ? "board" : band}`;
       if (!bellGeos.has(key)) {
@@ -143,7 +148,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
       return m;
     }
     const key = b.board ? `board|${b.w}` : `${b.w}|${band}`;
-    if (!bellGeos.has(key)) bellGeos.set(key, { g: geo(B.meshGrid(b.board ? B.boardGrid(b.w) : B.bellGrid(b.w, band), null, b.board ? 1 : 0.5)) });
+    if (!bellGeos.has(key)) bellGeos.set(key, { g: geo(B.meshGrid(b.board ? B.boardGrid(b.w) : bellGridFor(bellStyle, b.w, band), null, b.board ? 1 : 0.5)) });
     const m = new THREE.Mesh(bellGeos.get(key).g, matV);
     m.userData.shared = true;
     return m;
@@ -217,11 +222,14 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
     dip = B.clamp(Math.round(O.grips.h * 0.22), 6, 14); // how far a rope comes down when it's pulled
     root.style.setProperty("--dip", px(dip));
     const safeL = probe.offsetWidth || 0, rx = Math.max(O.ringer.x, safeL + 4);
-    place(ringerEl, { ...O.ringer, x: rx, w: O.ringer.h });
-    root.style.setProperty("--rh", px(O.ringer.h));
+    // the ringer stands bigger than his band: his top stays under the grips and he grows down over the ledge (never into the lanes)
+    const rh0 = O.ringer.h, room = Math.max(0, H - (O.ringer.y + rh0) - (sideways ? 4 : 10));
+    const rh = Math.round(Math.min(rh0 * RINGER_BIG, rh0 + room));
+    place(ringerEl, { x: rx, y: O.ringer.y, w: rh, h: rh });
+    root.style.setProperty("--rh", px(rh0));
     if (O.bubble.up) Object.assign(bubble.style, { left: px(Math.max(O.bubble.x, safeL + 4)), top: "auto", bottom: px(H - O.bubble.bottom), width: px(O.bubble.w), height: "auto" });
     else {
-      const bx = Math.max(O.bubble.x, rx + O.ringer.h + 8);
+      const bx = Math.max(O.bubble.x, rx + rh + 8);
       Object.assign(bubble.style, { left: px(bx), top: px(O.bubble.y), bottom: "auto", width: px(O.lanes.x + O.lanes.w - 4 - bx), height: px(O.bubble.h) });
     }
     const [tl] = B.proj(L, -L.half - 1, 0, 0), [, wTop] = B.proj(L, 0, L.win.y1 + 1, 0), [, wBot] = B.proj(L, 0, L.y.ledge[1], 0);
@@ -363,6 +371,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
     if (!still?.matches && ropesShow()) pulled.set(d, { t0: performance.now() / 1000, k: cls === "swing-soft" ? 0.45 : 1 });
     const b = els.get(d); if (!b) return;
     b.classList.remove("swing", "swing-soft"); void b.offsetWidth; b.classList.add(cls);
+    if (cls === "swing") react("tug"); // the ringer pulls with every bell
   };
   const glow = (d, on, cls = "lit") => {
     const s = bellState.get(d);
@@ -442,12 +451,23 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
     lit = feast ? 20 : Math.min(20, Math.floor(st.people / 3));
     if (built) paintLights(built, lit);
   };
+  // the ringer's reactions: a small pull when a bell rings, a cheer on Amen (CSS: .bt-ringer.tug / .cheer)
+  const react = (kind) => { ringerEl.classList.remove("tug", "cheer"); void ringerEl.offsetWidth; ringerEl.classList.add(kind); };
+  let rgTimer = 0;
+  const setRinger = (p) => { // his portrait (frames from portraits.js), alive on its idle frames
+    if (!p?.frames?.length) return;
+    ringerEl.innerHTML = `<img class="ringer-face" src="${p.frames[0]}" alt="">`;
+    const img = ringerEl.firstChild; let k = 0;
+    clearInterval(rgTimer);
+    if (p.frames.length > 1 && !still?.matches) rgTimer = setInterval(() => { img.src = p.frames[++k % p.frames.length]; }, 1000 / Math.min(4, p.fps || 2));
+  };
   const pop = (text, d = null, cls = "") => {
     const anchor = d !== null && els.get(d) ? els.get(d) : lanes;
     const r = anchor.getBoundingClientRect(), el = document.createElement("div");
     el.className = `pop ${cls}${d !== null && owners?.get(d) ? ` ${owners.get(d)}` : ""}`; el.textContent = text;
     el.style.left = `${r.left + r.width / 2}px`; el.style.top = `${r.top + (d !== null ? 0 : r.height * 0.45)}px`;
     popsEl.append(el); setTimeout(() => el.remove(), 1100);
+    if (cls === "amen") react("cheer");
   };
   const dove = () => {
     if (R && built) { for (let k = 0; k < 2; k++) addDove(built.S.launch, false); return; }
@@ -608,7 +628,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
   }
 
   function destroy() {
-    cancelAnimationFrame(raf); clearTimeout(rt); ro.disconnect(); lro.disconnect();
+    cancelAnimationFrame(raf); clearTimeout(rt); clearInterval(rgTimer); ro.disconnect(); lro.disconnect();
     stopGp();
     removeEventListener("keydown", onKey); removeEventListener("keyup", onKey);
     if (R) {
@@ -626,7 +646,7 @@ export function mountTower(app, { title, cy, ringer, portrait, tower = "spire", 
 
   relayout(true);
   return {
-    hang, reveal, swing, glow, clearGlow, held, setPart, speakLine, setScore, pop, dove, storm, cue, row, draw, destroy, setMetro, tock, metroBtn,
+    hang, reveal, swing, glow, clearGlow, held, setPart, speakLine, setRinger, setScore, pop, dove, storm, cue, row, draw, destroy, setMetro, tock, metroBtn,
     get bells() { return bells; }, el: root, tower: take.id,
   };
 }

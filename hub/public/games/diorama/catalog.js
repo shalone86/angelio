@@ -720,6 +720,32 @@ export const PIECES = [
     blurb: "St. Anthony's bread is for the poor.", sound: "pop",
   },
 
+  // ── From Bell Tower (4): the newest ringers (tools/char-variation.py: bell_saint, king_david_idle). Hair, skin and eyes are looks. His upload with the same slug wins. ──
+  {
+    id: "saint-gregory", name: "St. Gregory the Great", category: "people", rarity: "special",
+    vox: ["saint-gregory-idle"],
+    look: { hair: "#8a8478", skin: "#e2b085", eyes: "#2a1a10" },
+    blurb: "The pope who gathered the chants of the Church.", sound: "pop",
+  },
+  {
+    id: "saint-romanos", name: "St. Romanos the Melodist", category: "people", rarity: "special",
+    vox: ["saint-romanos-idle"],
+    look: { hair: "#2e1d12", skin: "#d9a679", eyes: "#2a1a10" },
+    blurb: "A deacon who sang long hymns he wrote himself.", sound: "pop",
+  },
+  {
+    id: "saint-agatha", name: "St. Agatha", category: "people", rarity: "rare",
+    vox: ["saint-agatha-idle"],
+    look: { hair: "#4a2c1a", skin: "#f6d7b8", eyes: "#2a1a10" },
+    blurb: "Bell founders ask her to watch over their bells.", sound: "pop",
+  },
+  {
+    id: "king-david", name: "King David", category: "people", rarity: "special",
+    vox: ["king-david-idle"],
+    look: { hair: "#a8481f", skin: "#e2b085", eyes: "#2a1a10" },
+    blurb: "Sang the psalms and played the harp for the Lord.", sound: "pop",
+  },
+
   // ── Convent Kitchen (26 food voxels) ──
   ...FOOD_CATALOG.filter((f) => f.id !== "burnt_lump").map((f) => ({
     id: `kitchen-${f.id}`,

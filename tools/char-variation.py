@@ -2230,6 +2230,34 @@ KITCHEN_CHEFS = ("sister", "novice", "autochop", "fastcook", "autoskillet", "aut
                  "brigid", "elizabeth", "honoratus", "anthony")
 MAKERS.update({f"kitchen-chef-{k}-idle": (lambda k=k: kitchen_chef(k)) for k in KITCHEN_CHEFS})
 
+def bell_saint(kind):
+    """Bell Tower's four newest ringers (Dec 19, 2026): St. Gregory (chant), St. Romanos (Eastern hymns), St. Agatha (bell
+    founders). King David is king_david_idle. Each keeps his heads and hair; clothes and one small held thing change."""
+    if kind == "gregory":  # Pope Gregory the Great: white chasuble with the pallium, white cap, and a chant scroll
+        h, k, p, fs = recolor_top("priest-mass-idle", pallium)
+        fs = [[(x, y, z, "#f4f1e8" if c == "#ff77a8" else "#e3b341" if c in STOLE else c) for x, y, z, c in f if c != INSIDE] for f in fs]
+        scroll = lambda f: {(0, 2, 1): PARCHMENT, (0, 2, 2): PARCHMENT, (0, 2, 3): PARCHMENT, (0, 1, 2): "#2b2416", (0, 1, 3): ROD, (0, 1, 1): ROD}
+        return h, k, p, put_hat(_add_prop(fs, scroll), "zucchetto-white")
+    if kind == "romanos":  # the Melodist, a deacon: his Eastern vestment in blue, a bare head, the kontakion scroll
+        h, k, p, fs = read("east-priest-phelonion-idle")
+        fs = [[(x, y, z, "#2e5f8a" if c in ("#ffcc66", "#ffff33") else c) for x, y, z, c in f if c != INSIDE] for f in fs]
+        scroll = lambda f: {(0, 2, 1): PARCHMENT, (0, 2, 2): PARCHMENT, (0, 2, 3): PARCHMENT, (0, 1, 2): "#2b2416", (0, 1, 3): ROD, (0, 1, 1): ROD}
+        return h, k, p, _add_prop(bare_head(fs), scroll)
+    if kind == "agatha":  # patroness of bell founders: a red gown, a white veil, a little golden bell in her hand
+        h, k, p, fs = read("woman-idle")
+        out = []
+        for f in fs:
+            top = head_at(f)[0]
+            out.append([(x, y, z, ("#f4efe2" if (z >= top - 1 or (y >= 5 and z >= top - 4)) else "#4a2c1a") if c == HAIR
+                         else "#b8222a" if c in (DRESS, SHOES) else "#e3b341" if c == BELT else c)
+                        for x, y, z, c in f if c != INSIDE])
+        bell = lambda f: {(0, 2, 3): "#6b4226", (0, 2, 2): "#e8b838", (0, 2, 1): "#f2c94c", (0, 1, 1): "#e8b838", (0, 3, 1): "#e8b838", (0, 2, 0): "#3a2a1a"}
+        return h, k, p, _add_prop(out, bell)
+    raise KeyError(kind)
+
+
+MAKERS.update({f"saint-{k}-idle": (lambda k=k: bell_saint(k)) for k in ("gregory", "romanos", "agatha")})
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")

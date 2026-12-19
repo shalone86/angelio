@@ -705,12 +705,15 @@ export const CHECKLISTS = [
   },
   {
     id: "bell-tower-ringers", title: "Bell Tower: the ringers", game: "Bell Tower",
-    note: "Who rings the bells with you, shown in the corner while you ring and on the home page. Idle only, facing front. St. Cecilia, St. Clare, St. Benedict and St. John Chrysostom ring here too: draw them on the Saints Match lists and they show in both games. Until you upload one, the game shows a stand-in made from your monk, nun or priest model.",
+    note: "Who rings the bells with you, shown in the corner while you ring and on the home page. Idle only, facing front. St. Cecilia, St. Clare, St. Benedict and St. John Chrysostom ring here too: draw them on the Saints Match lists and they show in both games. King David rings here too (after 8 Amens): he is on the Jesse Tree list as king-david-idle. Until you upload one, the game shows a stand-in made from your monk, nun or priest model.",
     items: [
       { ...p("bell-ringer-brother-idle", "Brother Ringer", "A monk in a brown habit with a bell rope in his hands. Rings from the start."), download: "variation:bell-ringer-brother-idle" },
       { ...p("bell-ringer-sister-idle", "Sister Ringer", "A sister in a dark habit with a white cord, holding a handbell. Rings from the start."), download: "variation:bell-ringer-sister-idle" },
       { ...p("saint-dunstan-idle", "St. Dunstan", "Bishop of Canterbury and patron of bell ringers: a bishop's cope and mitre, holding a small bell."), download: "variation:saint-dunstan-idle" },
       { ...p("saint-hildegard-idle", "St. Hildegard", "Abbess and composer: a black habit, white coif, holding a sheet of music."), download: "variation:saint-hildegard-idle" },
+      { ...p("saint-gregory-idle", "St. Gregory the Great", "The pope of chant: a white chasuble with the pallium and a white cap, holding a chant scroll. Opens with 3 stars on The Carillon."), download: "variation:saint-gregory-idle" },
+      { ...p("saint-romanos-idle", "St. Romanos the Melodist", "A deacon who wrote hymns: a blue Eastern vestment, a bare head and a kontakion scroll. Opens with 3 stars on Hymn Medley."), download: "variation:saint-romanos-idle" },
+      { ...p("saint-agatha-idle", "St. Agatha", "Patron of bell founders: a red gown, a white veil and a little golden bell in her hand. Opens with 3 stars on Change Ringing."), download: "variation:saint-agatha-idle" },
     ],
   },
   {

@@ -416,4 +416,6 @@ export const GROW_PROPS = [
   { need: 543, items: ["vox:procession-canopy", "vox:procession-mary-float", "vox:procession-luminarias"] },
   { need: 545, items: ["vox:procession-flower-carpet", "vox:procession-tilma", "vox:procession-lily-staff"] },
   { need: 547, items: ["vox:procession-icon-standard"] },
+  // Bell Tower's newest ringers, baked from the voxels (tools/vox-stickers.mjs)
+  { need: 549, items: ["vox:saint-gregory", "vox:saint-romanos", "vox:saint-agatha", "vox:king-david"] },
 ];

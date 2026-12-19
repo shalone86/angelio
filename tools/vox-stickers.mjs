@@ -172,6 +172,11 @@ export const CHEF_STICKERS = PIECES.filter((p) => /^kitchen-chef-/.test(p.id)).m
   slug: p.id, file: PUBLISHED_VARIATIONS[p.vox[0]], name: p.name, look: p.look,
 }));
 
+// Bell Tower's four newest ringers (the diorama pieces below): their own slugs.
+export const RINGER_STICKERS = PIECES.filter((p) => ["saint-gregory", "saint-romanos", "saint-agatha", "king-david"].includes(p.id)).map((p) => ({
+  slug: p.id, file: PUBLISHED_VARIATIONS[p.vox[0]], name: p.name, look: p.look,
+}));
+
 const YAW = 0.48;   // ~27.5 deg around +Y so the front (+Z) and left (-X) faces read together
 const PITCH = 0.39; // ~22.3 deg downward tilt
 const CY = Math.cos(YAW), SY = Math.sin(YAW);
@@ -323,9 +328,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const { size, voxels } = carryVox(c.kind);
     writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
   }
-  for (const v of [...PORTER_STICKERS, ...CANDLE_STICKERS, ...CHEF_STICKERS]) {
+  for (const v of [...PORTER_STICKERS, ...CANDLE_STICKERS, ...CHEF_STICKERS, ...RINGER_STICKERS]) {
     const bytes = readFileSync(join(ROOT, "hub", "public", "studio", "variations", `${v.file}.vox`));
     writeFileSync(join(OUT_DIR, `${v.slug}.svg`), renderVoxSvg(bytes, { name: v.name, look: v.look }), "utf8");
   }
-  console.log(`Generated ${VOX_MANIFEST.length + foods.length + BELFRY_STICKERS.length + GARDEN_STICKERS.length + CHURCH_STICKERS.length + KITCHEN_STICKERS.length + MATCH_STICKERS.length + PROCESSION_STICKERS.length + CARRY_STICKERS.length + PORTER_STICKERS.length + CANDLE_STICKERS.length + CHEF_STICKERS.length} voxel stickers in ${OUT_DIR}`);
+  console.log(`Generated ${VOX_MANIFEST.length + foods.length + BELFRY_STICKERS.length + GARDEN_STICKERS.length + CHURCH_STICKERS.length + KITCHEN_STICKERS.length + MATCH_STICKERS.length + PROCESSION_STICKERS.length + CARRY_STICKERS.length + PORTER_STICKERS.length + CANDLE_STICKERS.length + CHEF_STICKERS.length + RINGER_STICKERS.length} voxel stickers in ${OUT_DIR}`);
 }

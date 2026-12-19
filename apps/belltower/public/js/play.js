@@ -60,7 +60,7 @@ export function runLines(run, { learned = [], pageLine = () => null, medley = []
 /**
  * Play a run. env: { view, run, ringer, ctx (floors ctx), say(line, { soft }) → speaks and shows (a soft line is skipped if
  * the voice is busy), quiet() → resolves when the
- * voice is done, learn(id) → the page's line the first time (else null), alive(), coach, onAmen(), metro() → is the
+ * voice is done, learn(id) → the page's line the first time (else null), alive(), coach, onAmen(), onStat("perfects" | "hymns" | "families") → counts for the looks, metro() → is the
  * metronome on right now (it can be switched mid-round) }.
  * Returns { st, rows, hymns, endless, metro, by } once the run ends (or the kid leaves); metro: the metronome ticked in it.
  * env.two (a round for two, pair.js): { onHit(side, by) }: each part's bells are split, the lower ones Blue's and the higher ones
@@ -86,7 +86,7 @@ export async function playRun(env) {
     if (d === BOARD) A.knock(opts); else if (opts.chord) A.chord(d, opts); else A.ring(d, opts);
     view.swing(d, (opts.vol ?? 1) < 0.6 ? "swing-soft" : "swing");
   };
-  const hud = () => view.setScore(st, multFor(st.streak, ringer.maxMult ?? 4), feasting(st, A.now()));
+  const hud = () => view.setScore(st, multFor(st.streak, ringer.maxMult ?? 4, ringer.multStep ?? 4), feasting(st, A.now()));
   const talk = async (line, max = 9) => {
     if (!line || !alive()) return;
     say(line);
@@ -108,7 +108,7 @@ export async function playRun(env) {
       if (f) say(f); else say(vary("feast", FEAST), SOFT);
     }
     if (r.home) view.pop("Home! +30", d, "good");
-    if (r.families) { view.dove(); view.pop("👨‍👩‍👧 +4", null, "good"); }
+    if (r.families) { env.onStat?.("families"); view.dove(); view.pop("👨‍👩‍👧 +4", null, "good"); }
     if (n?.hidden) {
       const p = amen(st);
       view.pop(`Amen! +${p}`, d, "amen");
@@ -238,6 +238,7 @@ export async function playRun(env) {
         n.state = "hit"; n.holding = true;
         voices.get(n)?.lead(true); view.held(d, true);
         scored(hit(st, dt <= win.perfect ? "perfect" : dt <= win.good ? "good" : "ok", now, d), d);
+        if (dt <= win.perfect) env.onStat?.("perfects");
         view.pop(QUALITY[dt <= win.perfect ? "perfect" : dt <= win.good ? "good" : "ok"], d);
         return;
       }
@@ -247,6 +248,7 @@ export async function playRun(env) {
         ringIt(d, { chord: feasting(st, now) });
         credit(d);
         const h = hit(st, r.quality, now, d);
+        if (r.quality === "perfect") env.onStat?.("perfects"); // (the looks' counters: app.js feeds the unlock tracker)
         view.pop(`${QUALITY[r.quality]}${h.points ? ` +${h.points}` : ""}`, d, r.quality === "perfect" ? "good" : "");
         if (part.names === "reveal" && view.reveal(d)) view.pop(nameOf(d), d, "name");
         scored(h, d, r.note);
@@ -263,7 +265,7 @@ export async function playRun(env) {
     };
     const endHold = (n, T) => {
       n.holding = false; voices.get(n)?.lead(false); view.held(n.d, false);
-      if (heldFor(n, T) >= 1) { const p = 30 * multFor(st.streak, ringer.maxMult ?? 4); st.score += p; view.pop(`Held! +${p}`, n.d, "good"); hud(); }
+      if (heldFor(n, T) >= 1) { const p = 30 * multFor(st.streak, ringer.maxMult ?? 4, ringer.multStep ?? 4); st.score += p; view.pop(`Held! +${p}`, n.d, "good"); hud(); }
     };
     await new Promise((resolve) => {
       const frame = () => {
@@ -289,7 +291,7 @@ export async function playRun(env) {
     });
     tap = () => {}; release = () => {}; want = () => null;
     view.clearGlow("ahead"); view.draw(null);
-    if (part.hymn && part.endsHymn) out.rang.push(part.hymn);
+    if (part.hymn && part.endsHymn) { out.rang.push(part.hymn); env.onStat?.("hymns"); }
   }
 
   async function demoPart(part) {

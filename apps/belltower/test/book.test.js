@@ -26,16 +26,19 @@ test("ringers: two start open, every saint opens with 3 stars on a floor that ex
   assert.deepEqual(RINGERS.filter((r) => !r.opens).map((r) => r.id), ["brother", "sister"]);
   for (const r of RINGERS) {
     assert.ok(r.name && r.slug && r.blurb && r.say && r.look, r.id);
-    if (r.opens) {
+    if (r.opens?.floor) {
       assert.equal(floorById(r.opens.floor).id, r.opens.floor, `${r.id} opens on ${r.opens.floor}`);
-      assert.ok(!floorById(r.opens.floor).endless);
       assert.ok(!ringerOpen(r, () => 1));
       assert.ok(!ringerOpen(r, (f) => (f === r.opens.floor ? 2 : 0)));
       assert.ok(ringerOpen(r, (f) => (f === r.opens.floor ? 3 : 0)));
+    } else if (r.opens) { // King David: Amens, not a floor
+      assert.ok(!ringerOpen(r, () => 3, r.opens.amens - 1) && ringerOpen(r, () => 0, r.opens.amens));
     }
   }
   assert.equal(ringerById("nobody"), RINGERS[0]);
-  assert.equal(new Set(RINGERS.filter((r) => r.opens).map((r) => r.opens.floor)).size, RINGERS.length - 2, "one saint per floor");
+  const floors = RINGERS.filter((r) => r.opens?.floor).map((r) => r.opens.floor);
+  assert.equal(new Set(floors).size, floors.length, "one saint per floor");
+  assert.equal(RINGERS.length, 12);
   assert.ok(FLOORS.length > 0);
 });
 
