@@ -16,6 +16,7 @@ voice: { speaker: "qwen:storyteller", speed: 0.9, respell: { Victorinus: "Vik-to
 music: { song: silent-night, volume: 0.08 }   # Silent Night under the voice, at his 8%
 thumb:
   bg: ["#6b1420", "#a8262f", "#d4a436"]
+  zoom: 1.45   # his note, Dec 19: the scene bigger
   cam: [0.10, 0.28, 1.0]
   hero:
     - { kit: manger, baby: false, pos: [-0.45, 0, 0.16], scale: 0.96 }
