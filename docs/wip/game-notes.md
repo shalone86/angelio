@@ -20,3 +20,10 @@
   beside the original, on his Drawings checklist).
 - **Latin church (videos):** stained-glass windows behind the altar, with a glass shader that gives off light, set one
   voxel into the wall. (Being done now, with the church: season-3d.md 2b.)
+
+## Pickers on the home screen (his note, Dec 19, with a Porter screenshot)
+
+- "we're not getting an in-game preview of the helper in any of the games menu, I want that so kids can see exactly what they're selecting."
+- "this screenshot of the new menu style its not making it clear that one is changing your helper and one is changing your scenery, its just two long buttons."
+- Being built in `kit/unlocks.js` (Dec 19): a live preview for characters like styles have, real character pictures on tiles, and
+  two clearly different cards ("who" / "where"). Porter, Candle Rack, Garden first; Kitchen after its pass.
