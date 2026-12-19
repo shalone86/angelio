@@ -1,11 +1,16 @@
-// The Christmas banner on the home page, beside Today's Lesson (where the Jesse Tree's is in Advent): shown from
-// Christmas Day through the Baptism of the Lord (season.js), so it covers Epiphany and Theophany. It opens Watch & Sing,
-// whose "It's Christmas!" shelf has the lessons in story order. ?season=2026-12-26 previews another day.
-import { seasonOn } from "./season.js";
+// The Christmas banner on the home page, beside Today's Lesson. Dec 17 to Christmas Eve: "Christmas is coming!" (the
+// lessons to know before the feast); Christmas Day through the Baptism of the Lord (season.js, so past Epiphany and
+// Theophany): "It's Christmas!". It opens Watch & Sing, whose shelves have the lessons. ?season=2026-12-26 previews a day.
+import { seasonOn, christmasComing, COMING } from "./season.js";
 
 const banner = document.getElementById("xmas-btn");
 const preview = new URLSearchParams(location.search).get("season");
-if (banner && seasonOn(preview || new Date()).id === "christmas") {
+const day = preview || new Date(), coming = christmasComing(day);
+if (banner && (coming || seasonOn(day).id === "christmas")) {
+  if (coming) {
+    document.getElementById("xmas-title").textContent = COMING.label;
+    document.getElementById("xmas-line").textContent = "Get ready! Watch what Christmas is.";
+  }
   if (preview) banner.href = `/watch/?date=${encodeURIComponent(preview)}`;
   banner.hidden = false;
 }

@@ -19,7 +19,7 @@ import { afterVoice, beforeWhy } from "./quiz-voice.js";
 import { quizTip, QUIZ_TIP } from "./quiz-tip.js";
 import { SCENES, sceneIdForCourse } from "./course-scenes.js";
 import { mountScene } from "./scene-hero.js";
-import { seasonOn, matchesSeason, jesseTreeShows, storyOrder } from "./season.js";
+import { seasonOn, matchesSeason, jesseTreeShows, storyOrder, christmasComing, COMING } from "./season.js";
 import { vary } from "./kit/vary.js";
 import { cleanPlayer, playable, timedLines } from "./song3d/data.js";
 import { backTarget, lengthLabel } from "./nav.js";
@@ -189,6 +189,22 @@ function seasonToday() {
   if (!d) { try { d = localStorage.getItem("watch:date"); } catch { /* none */ } }
   return /^\d{4}-\d{2}-\d{2}$/.test(d ?? "") ? d : new Date();
 }
+// Dec 17 to Christmas Eve: "Christmas is coming!", the lessons to know before the feast (his pick, Dec 19, 2026)
+function comingShelf() {
+  if (!christmasComing(seasonToday())) return "";
+  const cards = COMING.lessons.map((id) => LIB.lessons.find((l) => l.id === id)).filter(Boolean)
+    .map((l) => card(`#/lesson/${l.id}`, l, l.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(l.id).stars)}</span>` : ""));
+  if (!cards.length) return "";
+  return `
+  <section class="shelf season-shelf" style="--season:${COMING.color}" data-season="christmas-coming">
+    <div class="season-head">
+      <h2 class="shelf-title"><span aria-hidden="true">${COMING.emoji}</span> ${esc(COMING.label)}</h2>
+      <button class="btn season-say" data-say="${esc(COMING.line)}" aria-label="Hear it read aloud">🔊 Hear it</button>
+    </div>
+    <p class="shelf-blurb season-line">${esc(COMING.line)}</p>
+    <div class="shelf-row">${cards.join("")}</div>
+  </section>`;
+}
 function seasonShelf() {
   const se = seasonOn(seasonToday());
   if (se.id === "ordinary") return "";
@@ -278,6 +294,7 @@ function viewHome() {
       ${song ? today(`#/song/${song.id}`, "🎵 Song of the day", song) : ""}
     </section>
     ${seasonShelf()}
+    ${comingShelf()}
     ${Object.entries(LISTS).map(([k, L]) => shelf(L.emoji, L.title, L.blurb, L.cards().slice(0, 12).join(""), k)).join("")}
     ${stickerBook()}
     ${STICKER_WORLD && !S.stickers().length ? `<p class="center"><a class="btn world-link" href="${STICKER_WORLD}">🌍 Play in Sticker World</a></p>` : ""}`;

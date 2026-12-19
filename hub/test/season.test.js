@@ -105,3 +105,8 @@ test("storyOrder: Christmas lessons in story order, other 3D lessons next, old v
   assert.deepEqual(storyOrder(L, "christmas").map((l) => l.id), ["what-is-christmas-3d", "what-is-theophany-3d", "new-3d", "old-a", "old-b"]);
   assert.equal(storyOrder(L, "advent"), L);
 });
+
+test("christmasComing: Dec 17 through Christmas Eve", async () => {
+  const { christmasComing } = await import("../public/js/season.js");
+  assert.deepEqual(["2026-12-16", "2026-12-17", "2026-12-24", "2026-12-25", "2027-01-03"].map((d) => christmasComing(d)), [false, true, true, false, false]);
+});

@@ -118,3 +118,14 @@ export function storyOrder(lessons, id) {
   const rank = (l) => { const k = order.indexOf(l.id); return k >= 0 ? k : l.lesson3d ? order.length : order.length + 1; };
   return lessons.map((l, i) => [l, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([l]) => l);
 }
+
+/** Getting ready (his pick, Dec 19, 2026): from Dec 17 through Christmas Eve the lessons a child needs before the
+ *  feast (what Christmas is, the Vigil, Midnight Mass) are out already, on their own "Christmas is coming!" shelf. */
+export const COMING = { label: "Christmas is coming!", emoji: "⭐", color: "#c99a14", line: "Christmas is almost here! Let's get ready to welcome Jesus.",
+  lessons: ["what-is-christmas-3d", "is-christmas-really-jesus-birthday-3d", "what-is-the-christmas-vigil-3d", "what-is-midnight-mass-3d"] };
+export function christmasComing(date = new Date()) {
+  const t = dayOf(date);
+  if (t == null) return false;
+  const y = new Date(t).getUTCFullYear();
+  return t >= utc(y, 12, 17) && t <= utc(y, 12, 24);
+}
