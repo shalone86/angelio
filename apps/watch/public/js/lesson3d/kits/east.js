@@ -324,6 +324,7 @@
         liturgy: { pos: [0.3, 3.5, 5.2], look: [-0.05, 0.9, -1.3] },        // from up high at the back, over the people's heads
         icons: { pos: [0.2, 1.5, 0.9], look: [0, 1.6, -2.9] },
         icon: { pos: [0.3, 1.75, 0.35], look: [0, 0.95, -1.3] },             // close on the feast's icon on the tetrapod (his note, Dec 19: a zoom is on something)
+        celebrant: { pos: [-0.95, 1.7, 0.75], look: [-0.3, 0.85, -2.2] },      // close on whoever stands at mark `priest` (Saint Nicholas the bishop)
         tetrapod: { pos: [0.5, 3.0, 2.2], look: [-0.3, 1.2, -1.5] },  // over the people: the feast's icon on the tetrapod, and the priest censing it
         stand: { pos: [0.6, 1.3, -0.4], look: [1.6, 0.95, -2.0] },
         sanctuary: { pos: [-1.6, 1.65, -3.4], look: [0.7, 1.3, -5.0] },
