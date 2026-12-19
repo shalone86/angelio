@@ -19,6 +19,7 @@ import { towerVox, propVox, TOWERS } from "/js/belfry.js";
 import { gardenVox } from "/games/diorama/garden-props.js";
 import { churchVox } from "/games/diorama/church-props.js";
 import { kitchenVox } from "/games/diorama/kitchen-props.js";
+import { matchVox } from "/games/diorama/match-props.js";
 
 // Pieces the games already draw themselves, ready to download as .vox (to try his people beside them in MagicaVoxel)
 const GAME_PIECES = {
@@ -73,6 +74,11 @@ function gamePieces(it) {
     const m = kitchenVox(kind);
     if (m) return [{ make: () => writeVox(m.size, m.voxels), file: `${it.slug}.vox`, label: "Download my version (.vox)",
       note: `The Voxel Diorama makes this ${m.size.join(" × ")} prop from the game's blocks until you upload yours. No people in it.` }];
+  }
+  if (what === "matchprop" && kind) { // a Saints Match table thing (lighthouse, sailboat, icon lamp...): what the diorama makes until he uploads his
+    const m = matchVox(kind);
+    if (m) return [{ make: () => writeVox(m.size, m.voxels), file: `${it.slug}.vox`, label: "Download my version (.vox)",
+      note: `The Voxel Diorama makes this ${m.size.join(" × ")} prop from blocks until you upload yours. No people in it.` }];
   }
   if (what === "lesson3d" && kind) { // a 3D lesson's code-made prop (tools/lesson3d-props.mjs): the lesson uses his upload instead
     return [{ make: async () => { const r = await fetch(`/studio/lesson3d/${kind}.vox`); if (!r.ok) throw new Error("it isn't there"); return new Uint8Array(await r.arrayBuffer()); },

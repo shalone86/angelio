@@ -197,7 +197,7 @@ export async function loadPortraits(saints) {
         const dummy = new THREE.Object3D();
         const col = new THREE.Color();
         const vestment = !custom && isPriest(slug) ? saint.vestment : null;
-        const look = custom ? null : saint.look;
+        const look = saint.look; // his own model too: only the marker colors (hair, skin, eyes) change
         haloCells.forEach(([x, y, z, hex], i) => {
           dummy.position.set(x, y, z);
           dummy.updateMatrix();

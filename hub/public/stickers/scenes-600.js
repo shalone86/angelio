@@ -405,4 +405,9 @@ export const GROW_PROPS = [
   // Convent Kitchen's kitchen things, baked from the voxels (tools/vox-stickers.mjs)
   { need: 527, items: ["vox:kitchen-hearth", "vox:kitchen-dome-oven", "vox:kitchen-hanging-pots"] },
   { need: 529, items: ["vox:kitchen-gingerbread-house", "vox:kitchen-joseph-table"] },
+  // Saints Match's table things, baked from the voxels (tools/vox-stickers.mjs)
+  { need: 531, items: ["vox:match-lighthouse", "vox:match-sailboat", "vox:match-icon-lamp"] },
+  { need: 533, items: ["vox:match-quill-inkwell", "vox:match-pilgrim-staff", "vox:match-signpost"] },
+  { need: 535, items: ["vox:match-turtle", "vox:match-corn", "vox:match-pumpkins"] },
+  { need: 537, items: ["vox:match-egg-basket", "vox:match-ashes-bowl"] },
 ];

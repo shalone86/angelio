@@ -147,7 +147,7 @@ export const SAINTS = [
     symbol: "📖", symbolLabel: "Scripture", clue: "Great Teacher",
     blurb: "Macrina taught her younger brothers St. Basil and St. Gregory to pray.",
     cardBg: "#f2f0fa", fallbacks: ["nun-idle", "woman-walk"],
-    look: robe("#1f3a5f", "#1f3a5f", "#efc6a0", { belt: "#e3b341" }),
+    look: robe("#1f3a5f", "#4a2c1a", "#efc6a0", { belt: "#e3b341" }),
     note: "Dark monastic habit and veil, holding a Gospel book.",
   },
   {
@@ -247,7 +247,7 @@ export const SAINTS = [
     symbol: "🥣", symbolLabel: "Meal", clue: "Caring Hands",
     blurb: "Mother Teresa served the poorest neighbors in Calcutta with a big smile.",
     cardBg: "#e6f2fc", fallbacks: ["grandmother-idle", "nun-idle", "woman-walk"],
-    look: robe("#f4efe2", "#2e5fa8", "#cf9a6c", { belt: "#2e5fa8" }),
+    look: robe("#f4efe2", "#ece9e2", "#cf9a6c", { belt: "#2e5fa8" }),
     note: "White sari trimmed with blue stripes.",
   },
   {
@@ -305,10 +305,20 @@ export const SAINTS = [
     symbol: "🌸", symbolLabel: "Wild Lily", clue: "Lily of the Mohawks",
     blurb: "St. Kateri loved Jesus deeply in the forests and rivers she called home.",
     cardBg: "#e9f6ef", fallbacks: ["woman-walk"],
-    look: robe("#e07a2e", "#1b1410", "#b97f55", { belt: "#2f8a4c", dress: "#7a5a3a" }),
+    look: robe("#e07a2e", "#1b1410", "#a8704a", { belt: "#2f8a4c", dress: "#7a5a3a" }),
     note: "Warm tan deerskin dress with green sash and small wooden cross.",
   },
 ];
+
+// Eye colors (everyone else keeps the dark brown of robe()). A saint's own model is recolored with his `look`
+// (portraits.js): hair, skin and eyes where he painted the marker colors (looks.js); veils, mitres and robes stay as drawn.
+const EYE_COLORS = {
+  andrew: "#5f7180", john: "#2f6db5", clement: "#5f7180", agnes: "#2f6db5", helena: "#3f7a4a", nicholas: "#5f7180",
+  vladimir: "#2f6db5", olga: "#2f6db5", benedict: "#5f7180", patrick: "#3f7a4a", joan: "#2f6db5", "john-paul-ii": "#2f6db5",
+  cecilia: "#3f7a4a", lucy: "#2f6db5", peter: "#7a5a2a", james: "#7a5a2a", ignatius: "#7a5a2a", chrysostom: "#7a5a2a",
+  macrina: "#7a5a2a", clare: "#7a5a2a", kolbe: "#7a5a2a", george: "#7a5a2a", francis: "#3b2414", anthony: "#3b2414",
+};
+for (const s of SAINTS) if (EYE_COLORS[s.id]) s.look.eyes = EYE_COLORS[s.id];
 
 export const saintById = (id) => SAINTS.find((s) => s.id === id);
 export const saintsForStage = (stageId) => (stageId === "rush" ? SAINTS : SAINTS.filter((s) => s.stage === stageId));

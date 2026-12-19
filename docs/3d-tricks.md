@@ -65,3 +65,17 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 | **Decor per kitchen style, on what the camera sees** | A phone shows only a strip of back wall, the awning's front and the canopy's top, so each style puts a row of things along the canopy's top, a pattern on its front, hanging things under the awning, items on shelf and sills. Still blocks merge into two meshes; nothing is a light; nothing reaches the counter, stations, food or cook (`test/decor.test.js`). | `apps/kitchen/public/js/decor*.js` |
 | **View painted on the window glass** | Flat unlit rects (sky, hills, snow, a barn, fireworks…) between the glass and the window bars, so there is no "outside" to build; snow, leaves, stars, a bird, a butterfly move over it. | `paint`, `falling`, `twinkle`, `bird`, `flutter` in `decor-props.js` |
 | **Swinging hung things, steam, flicker, a cat's tail** | A prop with `move` is real blocks on a pivot at its hook; steam is three growing, fading puffs. | `pen`, `hangPot`, `steam`, `fire`, `cat` in `decor-props.js` |
+
+## Table decor (Saints Match)
+| Trick | What it does | Where |
+|---|---|---|
+| **Decor in the free margins of a 2D screen** | A second small three.js canvas (orthographic, in screen pixels, behind the HUD and cards, `pointer-events: none`) measures the free rectangles round the board (margins, bands above and below) and each table places voxel props in them. A prop that does not fit shrinks, then vanishes, so a 4-pair board gets a rich table and a big 8-pair board a light one. It never sits under or over a card (`test/decor.test.js`). | `apps/match/public/js/decor.js` (`measure`, `regionsFrom`), `decor-kit.js` (`piece`, `t: "auto"`) |
+| **Shaded voxels without lights** | Each face's brightness (top lighter, sides darker) is baked into vertex colors, props are tilted a little (about 24° down, 22° sideways, toward the board), so unlit materials still look like his voxels. | `FACES`/`SHADE` in `decor-kit.js` |
+| **Pausing and sparing** | Draws at 24 fps, stops when the tab is hidden, draws one still frame with reduced motion; specks (snow, petals, sparks) only drift inside the free regions and fade at their ends. | `mountDecor`, `drift`, `glow` |
+| **Wreath candles by the week** | The Advent wreath lights one more candle each week (three, with the pink one, out of season). | `adventWeek` in `season.js` |
+
+## Card backs (Saints Match)
+| Trick | What it does | Where |
+|---|---|---|
+| **One mask, one shader for twelve backs** | Each back is drawn twice by the same canvas code: in colour, and as a mask (red = gold or foil, green = twinkling or glowing). One small fragment shader reads the mask: foil glints that follow the tilt, water that wobbles the picture, stars that twinkle, a flickering candle, per-tile mosaic glints. No loops, two texture reads. | `card-backs.js` (`BACK_FX_FRAG`, `fx` modes), `card3d.js` |
+| **Card-back preview** | One real card slab in the pop-up's own canvas: tilts, turns over to a saint's face, and turns back (still back with reduced motion). Same textures and shaders as the board. | `previewCardBack` in `card3d.js` |
