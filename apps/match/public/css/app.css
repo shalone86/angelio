@@ -230,6 +230,76 @@ body.match-game .topbar { display: none; }
   box-shadow: inset 0 0 0 4px rgb(255 255 255 / .22), inset 0 0 36px rgb(12 24 68 / .45);
 }
 
+/* The table decor (decor.js): a canvas behind the HUD and the cards, never taking a tap */
+.table-decor { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+/* Seasonal and newer tables (their decor is in decor-tables.js / decor-seasons.js) */
+.match-play[data-table="christmas"] {
+  background:
+    radial-gradient(circle at 18% 22%, rgb(255 255 255 / .8) 0 1.4px, transparent 1.8px),
+    radial-gradient(circle at 78% 30%, rgb(255 255 255 / .7) 0 1.4px, transparent 1.8px),
+    radial-gradient(circle at 40% 70%, rgb(255 255 255 / .6) 0 1.2px, transparent 1.6px),
+    radial-gradient(circle at 88% 74%, rgb(255 255 255 / .7) 0 1.4px, transparent 1.8px),
+    radial-gradient(ellipse 82% 74% at 50% 44%, #2c7a4a 0%, #165231 58%, #0c3420 100%);
+}
+.match-play[data-table="christmas"]::before { border: 3px solid rgb(200 38 47 / .8); box-shadow: inset 0 0 0 3px rgb(255 236 170 / .5), inset 0 0 36px rgb(4 26 14 / .5); }
+.match-play[data-table="easter"] {
+  background:
+    radial-gradient(circle at 50% 8%, rgb(255 244 170 / .75) 0 70px, transparent 160px),
+    radial-gradient(ellipse 82% 40% at 50% 104%, #8fd47a 0%, #8fd47a 50%, transparent 52%),
+    linear-gradient(180deg, #fde6ee 0%, #fff5d6 55%, #e8f6c8 100%);
+}
+.match-play[data-table="easter"]::before { border: 3px solid rgb(255 255 255 / .85); box-shadow: inset 0 0 0 3px rgb(240 190 90 / .5), inset 0 0 26px rgb(220 170 190 / .3); }
+.match-play[data-table="advent"] {
+  background:
+    radial-gradient(circle at 20% 16%, rgb(255 236 180 / .8) 0 1.4px, transparent 1.8px),
+    radial-gradient(circle at 82% 26%, rgb(255 236 180 / .7) 0 1.5px, transparent 1.9px),
+    radial-gradient(circle at 60% 84%, rgb(255 236 180 / .6) 0 1.3px, transparent 1.7px),
+    radial-gradient(ellipse 82% 74% at 50% 44%, #4a2a80 0%, #2c1a5a 58%, #170c34 100%);
+}
+.match-play[data-table="advent"]::before { border: 2px solid rgb(229 138 184 / .6); box-shadow: inset 0 0 0 5px rgb(20 8 48 / .4), inset 0 0 40px rgb(10 4 30 / .5); }
+.match-play[data-table="lent"] {
+  background:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / .05) 0 2px, transparent 2px 7px),
+    radial-gradient(ellipse 82% 74% at 50% 44%, #9a88b0 0%, #75638e 58%, #54426e 100%);
+}
+.match-play[data-table="lent"]::before { border: 2px solid rgb(60 40 80 / .5); box-shadow: inset 0 0 0 4px rgb(255 255 255 / .12), inset 0 0 36px rgb(30 16 48 / .35); }
+.match-play[data-table="pilgrim"] {
+  background:
+    linear-gradient(180deg, #bfe0f2 0%, #f6e6c0 30%, transparent 31%),
+    repeating-linear-gradient(0deg, rgb(120 84 40 / .12) 0 2px, transparent 2px 60px),
+    radial-gradient(ellipse 30% 100% at 50% 70%, rgb(255 244 200 / .7) 0%, transparent 100%),
+    radial-gradient(ellipse 82% 74% at 50% 55%, #ebd49c 0%, #d2b072 62%, #a88650 100%);
+}
+.match-play[data-table="pilgrim"]::before { border: 3px dashed rgb(120 80 36 / .55); box-shadow: inset 0 0 28px rgb(110 74 30 / .22); }
+.match-play[data-table="belltower"] {
+  background:
+    repeating-linear-gradient(0deg, rgb(40 52 80 / .16) 0 2px, transparent 2px 38px),
+    repeating-linear-gradient(90deg, rgb(40 52 80 / .12) 0 2px, transparent 2px 64px),
+    radial-gradient(ellipse 82% 74% at 50% 44%, #d4dcec 0%, #9fadc8 58%, #6c7c9c 100%);
+}
+.match-play[data-table="belltower"]::before { border: 4px solid rgb(90 70 40 / .6); box-shadow: inset 0 0 0 3px rgb(235 220 170 / .5), inset 0 0 30px rgb(30 40 70 / .25); }
+.match-play[data-table="mission"] {
+  background:
+    repeating-linear-gradient(90deg, rgb(70 100 40 / .1) 0 3px, transparent 3px 22px),
+    radial-gradient(ellipse 82% 74% at 50% 44%, #bfdc94 0%, #85b562 58%, #4f8040 100%);
+}
+.match-play[data-table="mission"]::before { border: 5px solid rgb(120 84 44 / .6); box-shadow: inset 0 0 0 2px rgb(240 232 190 / .55), inset 0 0 28px rgb(40 70 30 / .22); }
+.match-play[data-table="lighthouse"] {
+  background:
+    repeating-linear-gradient(180deg, rgb(255 255 255 / .06) 0 3px, transparent 3px 26px),
+    linear-gradient(180deg, #bfe3f8 0%, #6aaee0 38%, #2b6cb0 74%, #173f78 100%);
+}
+.match-play[data-table="lighthouse"]::before { border: 3px solid rgb(255 255 255 / .6); box-shadow: inset 0 0 0 3px rgb(200 38 47 / .45), inset 0 0 34px rgb(10 30 70 / .35); }
+.match-play[data-table="christmas"] .icon-btn, .match-play[data-table="christmas"] .clock, .match-play[data-table="christmas"] .score, .match-play[data-table="christmas"] .match-bubble,
+.match-play[data-table="advent"] .icon-btn, .match-play[data-table="advent"] .clock, .match-play[data-table="advent"] .score, .match-play[data-table="advent"] .match-bubble,
+.match-play[data-table="lent"] .icon-btn, .match-play[data-table="lent"] .clock, .match-play[data-table="lent"] .score, .match-play[data-table="lent"] .match-bubble,
+.match-play[data-table="lighthouse"] .icon-btn, .match-play[data-table="lighthouse"] .clock, .match-play[data-table="lighthouse"] .score, .match-play[data-table="lighthouse"] .match-bubble {
+  background: rgb(255 251 242 / .97); border-color: rgb(240 202 108 / .72); box-shadow: 0 3px 0 rgb(0 0 0 / .28);
+}
+.match-play[data-table="christmas"] .meet-title, .match-play[data-table="advent"] .meet-title, .match-play[data-table="lent"] .meet-title, .match-play[data-table="lighthouse"] .meet-title { color: #fff6dc; text-shadow: 0 2px 6px rgb(0 0 0 / .45); }
+.match-play[data-table="christmas"] .meet-go .btn.ghosty, .match-play[data-table="advent"] .meet-go .btn.ghosty, .match-play[data-table="lent"] .meet-go .btn.ghosty, .match-play[data-table="lighthouse"] .meet-go .btn.ghosty { color: #fff6dc; border-color: rgb(255 246 220 / .55); }
+
 /* Keep HUD & race lanes crisp on darker tables */
 .match-play[data-table="oak"] .icon-btn,
 .match-play[data-table="oak"] .clock,
@@ -447,3 +517,15 @@ body.match-game .topbar { display: none; }
   .meet-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) { .meet-tile { transition: none; } .meet-tile.speaking { transform: none; } }
+
+/* Your helper: his face in the in-play bubble (his picture over the emoji, which shows until it loads), and the Play together rows
+   that open the picture grid (helper, card back, table) */
+.mascot { position: relative; display: inline-grid; place-items: center; width: 2.6em; height: 2.6em; }
+.mascot .sw-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity .15s; }
+.mascot.has-img .sw-img { opacity: 1; } .mascot.has-img .sw-emoji { visibility: hidden; }
+.tg-chef-open { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 6px 10px; border-radius: 16px; border: 2px solid var(--border); background: #fff; font: 800 1rem var(--font-display); color: inherit; cursor: pointer; text-align: left; }
+.tg-chef-pic { position: relative; flex: none; width: 44px; height: 44px; border-radius: 12px; overflow: hidden; display: grid; place-items: center; font-size: 1.5rem; }
+.tg-chef-pic .sw-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
+.tg-chef-pic.has-img .sw-img { opacity: 1; } .tg-chef-pic.has-img .sw-emoji { visibility: hidden; }
+.tg-chef-open b { flex: 1; }
+.tg-chef-change { font-size: .85rem; color: #6b5d48; }

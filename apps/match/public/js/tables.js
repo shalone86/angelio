@@ -1,6 +1,8 @@
-// Earnable table surfaces for Saints Match (apps/match).
-// Sunlit Parchment is the starter table; 6 more unlock automatically via milestones & stage stars.
+// Table surfaces for Saints Match (apps/match). Sunlit Parchment is the starter table; 11 unlock via milestones & stage stars,
+// 4 open by themselves in their church season (Christmas, Easter, Advent, Lent), 4 more are earned with newer goals. 20 in all.
+// Each also has its own decor on the play screen (decor.js, decor-tables.js, decor-seasons.js).
 // Pure data + lookup (no DOM): used by app.js, race.js, kit/unlocks.js, and test/unlocks.test.js.
+import { christmasSeason, easterSeason, adventSeason, lentSeason } from "./season.js";
 
 export const TABLES = [
   {
@@ -134,6 +136,100 @@ export const TABLES = [
     goal: { title: "Patron Master", text: "Earn 3★ on Patron Saints", stage: "patrons", stars: 3 },
     blurb: "Radiant sapphire and pearl-white sky bathed in golden light.",
     say: "Feast of All Saints table! Sapphire sky and radiant golden light.",
+  },
+  // ── Open to everyone in their season (like Convent Kitchen's styles), and earned for keeps with a goal ──
+  {
+    id: "christmas",
+    category: "table",
+    name: "Christmas Crib",
+    short: "Christmas",
+    icon: "🎄",
+    season: christmasSeason,
+    swatch: "radial-gradient(circle at 40% 30%, #2f7d4d 0%, #14502e 60%, #7a1c30 100%)",
+    goal: { title: "Merry Matcher", text: "Match 120 pairs", stat: "matches", target: 120 },
+    blurb: "A tree, a crib with its star, and snow. Open to everyone December 6 to January 6.",
+    say: "Christmas Crib table! A tree, a crib and falling snow.",
+  },
+  {
+    id: "easter",
+    category: "table",
+    name: "Easter Morning",
+    short: "Easter",
+    icon: "🐑",
+    season: easterSeason,
+    swatch: "linear-gradient(145deg, #fff6d8 0%, #fbd5e4 55%, #b8e6a0 100%)",
+    goal: { title: "Spring Cleaner", text: "Clear 36 boards", stat: "boardsCleared", target: 36 },
+    blurb: "Lilies, a lamb, bright eggs and falling petals. Open to everyone from Easter to Pentecost.",
+    say: "Easter Morning table! Lilies, a little lamb and bright eggs.",
+  },
+  {
+    id: "advent",
+    category: "table",
+    name: "Advent Wreath",
+    short: "Advent",
+    icon: "🕯️",
+    season: adventSeason,
+    swatch: "radial-gradient(circle at 50% 40%, #6b3fa0 0%, #3a2160 62%, #1c1038 100%)",
+    goal: { title: "Bright Candles", text: "Make 12 Feast Rush matches", stat: "rushMatches", target: 12 },
+    blurb: "A wreath with the candles lit for this week of Advent. Open to everyone until Christmas Eve.",
+    say: "Advent Wreath table! The candles are lit for this week.",
+  },
+  {
+    id: "lent",
+    category: "table",
+    name: "Lenten Quiet",
+    short: "Lent",
+    icon: "✝️",
+    season: lentSeason,
+    swatch: "linear-gradient(150deg, #a898b8 0%, #7a6a90 58%, #4e3a68 100%)",
+    goal: { title: "Quiet Eyes", text: "Make 10 Sharp Eye wind-swap matches", stat: "sharpEyes", target: 10 },
+    blurb: "Plain purple cloth, a cross, a bowl of ashes. Open to everyone from Ash Wednesday to Holy Saturday.",
+    say: "Lenten Quiet table! Plain and calm, with a cross.",
+  },
+  // ── Earned with goals ──
+  {
+    id: "pilgrim",
+    category: "table",
+    name: "Pilgrim's Road",
+    short: "Pilgrim",
+    icon: "🐚",
+    swatch: "linear-gradient(150deg, #f2dfb0 0%, #d8b878 58%, #9a7a48 100%)",
+    goal: { title: "Long Road", text: "Earn 3★ on Early Church", stage: "early", stars: 3 },
+    blurb: "A dusty road with a staff, a scallop shell, a signpost and a map.",
+    say: "Pilgrim's Road table! A staff, a shell and a map for the long walk.",
+  },
+  {
+    id: "belltower",
+    category: "table",
+    name: "Bell Tower",
+    short: "Bell Tower",
+    icon: "🔔",
+    swatch: "linear-gradient(150deg, #c8d4e8 0%, #8f9fbc 58%, #5a6a8a 100%)",
+    goal: { title: "Ring the Bells", text: "Earn 3★ on The Apostles", stage: "apostles", stars: 3 },
+    blurb: "Old stone and sky, with big bells that swing and a rope to pull.",
+    say: "Bell Tower table! The bells are ringing.",
+  },
+  {
+    id: "mission",
+    category: "table",
+    name: "Mission Garden",
+    short: "Mission",
+    icon: "🐢",
+    swatch: "linear-gradient(150deg, #e8e0b8 0%, #9ac078 58%, #4e7a3a 100%)",
+    goal: { title: "Lily of the Mohawks", text: "Earn 3★ on Modern Saints", stage: "modern", stars: 3 },
+    blurb: "A quiet garden with corn, white lilies, pumpkins and a walking turtle.",
+    say: "Mission Garden table! Corn, lilies and a little turtle.",
+  },
+  {
+    id: "lighthouse",
+    category: "table",
+    name: "Star of the Sea",
+    short: "Lighthouse",
+    icon: "⛵",
+    swatch: "linear-gradient(170deg, #bfe3f8 0%, #4a8fd0 55%, #1f4a8a 100%)",
+    goal: { title: "Faithful Beacon", text: "Match 800 pairs", stat: "matches", target: 800 },
+    blurb: "A lighthouse with a turning light, a sailboat, gulls and rolling waves.",
+    say: "Star of the Sea table! The lighthouse is shining over the waves.",
   },
 ];
 

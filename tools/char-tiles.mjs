@@ -1,4 +1,4 @@
-// The pictures of the characters you pick on a game's home screen (Mass Porter's porters, Candle Rack's helpers, Convent Kitchen's chefs).
+// The pictures of the characters you pick on a game's home screen (Mass Porter's porters, Candle Rack's helpers, Convent Kitchen's chefs, Saints Match's helpers).
 // Each game keeps its own copy in apps/<app>/public/img/chars/<id>.svg (the games are deployed apart, and trip mode saves them).
 // Where the hub already has a baked sticker of that character (hub/public/stickers/vox/), the copy IS that file;
 // the others are baked here from his .vox with the same renderer (tools/vox-stickers.mjs renderVoxSvg) and the `look`
@@ -34,6 +34,9 @@ export async function charTiles() {
   // Garden Givers: the hub has no sticker of its gardeners, so they are baked here from the model, in the fixed colors of gardeners.js
   const { GARDENERS, gardenerModel, gardenerColors } = await import("../apps/garden/public/js/gardeners.js");
   for (const g of GARDENERS) out.push({ app: "garden", id: g.id, name: g.name, vox: gardenerModel(g), look: gardenerColors(g) });
+  // Saints Match: the six patron helpers are saints (their own model, the saint's look); the starter is the altar server
+  const { HELPERS: MATCH_HELPERS, helperModel, helperLook } = await import("../apps/match/public/js/helpers.js");
+  for (const h of MATCH_HELPERS) out.push({ app: "match", id: h.id, name: h.name, vox: helperModel(h), look: helperLook(h) });
   return out;
 }
 

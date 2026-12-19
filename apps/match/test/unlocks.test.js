@@ -28,8 +28,9 @@ function withMemStorage(fn) {
   }
 }
 
-test("TABLES defines Sunlit Parchment starter plus 11 earnable table themes", () => {
-  assert.equal(TABLES.length, 12);
+test("TABLES defines Sunlit Parchment starter plus 19 more table themes (4 in season, 15 earned)", () => {
+  assert.equal(TABLES.length, 20);
+  assert.equal(new Set(TABLES.map((t) => t.id)).size, 20);
   assert.equal(TABLES[0].id, "parchment");
   assert.equal(TABLES[0].starter, true);
   assert.equal(tableById("missing-id").id, "parchment");
@@ -38,6 +39,10 @@ test("TABLES defines Sunlit Parchment starter plus 11 earnable table themes", ()
     assert.ok(t.goal?.title && t.goal?.text, `${t.id} missing achievement goal title/text`);
     assert.ok(t.swatch, `${t.id} missing preview swatch`);
     assert.ok(t.blurb && t.say, `${t.id} missing blurb/say`);
+    assert.ok(t.name && t.short && t.icon, `${t.id} missing name/short/icon`);
+    assert.ok(/^[a-z]+$/.test(t.id), `${t.id} id is plain`);
+    const css = fs.readFileSync(new URL("../public/css/app.css", import.meta.url), "utf8");
+    assert.ok(css.includes(`data-table="${t.id}"`), `${t.id} has a CSS background`);
   }
 });
 
