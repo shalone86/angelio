@@ -292,9 +292,8 @@
       marks: {
         priest: { pos: [-0.3, 0, -2.2], face: 0.2 },
         stand: { pos: [1.2, 0, -1.4], face: -2.6 },
-        "kid-pray": { pos: [0.75, 0, 0.1], face: 2.7 },
-        "mom-pray": { pos: [-1.2, 0, 0.3], face: -2.7 },
-        "dad-pray": { pos: [1.5, 0, 0.6], face: 2.6 },
+        // one family praying: in the rows like everyone (his note, Dec 19: always neat rows, never scattered)
+        "kid-pray": { pos: [1.4, 0, 1.4], face: Math.PI }, "mom-pray": { pos: [2.6, 0, 0.2], face: Math.PI }, "dad-pray": { pos: [1.4, 0, 0.2], face: Math.PI },
         "holy-table": { pos: [0, 0, -4.95], face: 0 },
         "bishop-chair": { pos: [1.85, 0, -4.55], face: -0.55 },
         "priest-chair": { pos: [1.15, 0, -4.85], face: -0.28 },

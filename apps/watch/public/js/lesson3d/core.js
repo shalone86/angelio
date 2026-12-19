@@ -314,7 +314,7 @@
     // the cast: his characters. Stand-ins are built here only until his <body>-poses.vox files are loaded instead.
     const cast = {};
     for (const [name, c] of Object.entries(lesson.stage.cast || {})) {
-      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { halo: c.halo, glow, eyes: c.look?.eyes ?? "#0066ff" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
+      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { halo: c.halo, glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
       const mark = set.marks[c.mark];
       fig.group.position.set(...mark.pos);
       fig.group.rotation.y = mark.face ?? 0;
@@ -323,7 +323,7 @@
     }
     // people in an away scene (`stage.away.<name>.cast`): his characters there, on that scene's marks (`lie: true` lies down)
     for (const a of Object.values(away)) for (const [name, c] of Object.entries(a.spec.cast || {})) {
-      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { halo: c.halo, glow, eyes: c.look?.eyes ?? "#0066ff" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
+      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { halo: c.halo, glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
       a.scene.add(fig.group); glowFigure(THREE, fig, c.glow);
       cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids };
     }
@@ -420,6 +420,7 @@
       o.quaternion.copy(camera.quaternion);
       if (o.parent && o.parent !== rootScene) { o.parent.getWorldQuaternion(tmpQ); o.quaternion.premultiply(tmpQ.invert()); }
     };
+    let still = false;
     function update(t, idle = t) {
       const st = state(t);
       // camera: ease from the last shot to this one
@@ -463,7 +464,8 @@
         a.group.rotation.x = s.tilt || 0;
         a.group.scale.setScalar(vis < 1 ? 0.5 + 0.5 * smooth(vis) : 1);
         a.pose(s.pose, clamp((t - s.poseAt) / 0.35), s.walk, idle, s.prev);
-        if (a.setHead) a.setHead(s.head[0] + (a.spec.head === false ? 0 : Math.sin(idle * 0.5 + a.group.id) * 0.03), s.head[1] + (a.spec.head === false ? 0 : Math.sin(idle * 0.31 + a.group.id * 1.7) * 0.07));   // and a tiny slow sway, so nobody is a statue
+        const sway = still || a.spec.head === false ? 0 : 1;
+        if (a.setHead) a.setHead(s.head[0] + sway * Math.sin(idle * 0.5 + a.group.id) * 0.03, s.head[1] + sway * Math.sin(idle * 0.31 + a.group.id * 1.7) * 0.07);   // and a tiny slow sway, so nobody is a statue
         if (a.censer) (a.smoke ??= smoke(THREE, a)).tick(t);          // incense from his censer
       }
       // glows always face the camera
@@ -540,7 +542,7 @@
       const places = [[null, scene, set], ...Object.entries(away).map(([n, a]) => [n, a.scene, a.set])];
       const found = new Map(), end = tl.sections.length ? tl.sections[tl.sections.length - 1].t1 : 0;
       for (let t = 0; t <= end; t += step) {
-        update(t, t);
+        still = true; update(t, t); still = false;                  // the idle head sway is not part of where people stand
         for (const [place, sc, st] of places) {
           const things = [];
           for (const [n, a] of Object.entries(cast)) if (a.group.parent === sc && a.group.visible && !a.spec.lie && !/lying/.test(a.spec.figure || "") && actorAt(n, t).pose !== "sit") {   // someone sitting was put on a seat on purpose, close to the table and the others
@@ -646,13 +648,15 @@
 
   /** The head of one frame: { head, body, neck, mid } (cells; the neck's height and the head's middle front to back), or
    *  null when his eyes can't be told apart (no eye color given, or it is used for much more than two eyes). */
-  function splitHead(cells, eyes, big = 1) {
+  function splitHead(cells, eyes, big = 1, hair = null) {
     const e = String(eyes || "").toLowerCase(); if (!e) return null;
     const topAll = Math.max(...cells.map((c) => c[1]));
     const eyeCells = cells.filter((c) => String(c[3]).toLowerCase() === e && c[1] > topAll - 7 * big);
     if (!eyeCells.length || eyeCells.length > 4 * big * big) return null;
     const top = Math.max(...eyeCells.map((c) => c[1])) + 2 * big, neck = top - 3.5 * big, key = (c) => `${c[0]},${c[1]},${c[2]}`;
-    const above = new Map(cells.filter((c) => c[1] > neck).map((c) => [key(c), c])), inHead = new Set(), todo = eyeCells.map(key).filter((k) => above.has(k));
+    // a beard hangs a row below the chin: it goes with the head (his note on Jesse), so it never stays behind on the shirt
+    const h = String(hair || "").toLowerCase(), isBeard = (c) => h && c[1] > neck - big && c[1] <= neck && String(c[3]).toLowerCase().slice(0, 7) === h;
+    const above = new Map(cells.filter((c) => c[1] > neck || isBeard(c)).map((c) => [key(c), c])), inHead = new Set(), todo = eyeCells.map(key).filter((k) => above.has(k));
     while (todo.length) {
       const k = todo.pop(); if (inHead.has(k)) continue; inHead.add(k);
       const [x, y, z] = k.split(",").map(Number);
@@ -660,8 +664,10 @@
     }
     const head = cells.filter((c) => inHead.has(key(c))), body = cells.filter((c) => !inHead.has(key(c)));
     if (!head.length || !body.length) return null;
-    const zs = head.map((c) => c[2]);
-    return { head, body, neck, mid: (Math.min(...zs) + Math.max(...zs)) / 2 };
+    const zs = head.map((c) => c[2]), mid = (Math.min(...zs) + Math.max(...zs)) / 2, beard = head.filter(isBeard);
+    // a bearded head lifts a little as it bows (`lift`: how far its beard sticks out in front of the neck), so the beard
+    // slides over the shirt instead of into it (his note, Dec 19)
+    return { head, body, neck, mid, lift: beard.length ? Math.max(...beard.map((c) => c[2])) + 0.5 - mid : 0 };
   }
 
   function voxFigure(THREE, cells, name, size = 1, lie = false, poses = {}, opts = {}) {
@@ -694,14 +700,14 @@
       // The head turns on its own (his trick from the Jesse scenes, docs/3d-tricks.md): everything above the neck that is
       // joined to his eyes (hair, a hat, a beard's top row), never a staff beside it. Found in each frame, so a bowed or
       // seated frame turns its own head. No eyes found (or a lying figure): the head stays part of the body.
-      const split = lie ? null : splitHead(drawCells, opts.eyes, tall > 12 ? 2 : 1);
+      const split = lie ? null : splitHead(drawCells, opts.eyes, tall > 12 ? 2 : 1, opts.hair);
       const torso = split ? split.body : drawCells;
       const mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0xffffff }), torso.length);
       if (split) {
         const hm = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0xffffff }), split.head.length), piv = new THREE.Group();
         piv.position.set(0, split.neck * V, split.mid * V);
         split.head.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, (y - split.neck) * V, (z - split.mid) * V); hm.setMatrixAt(j, m4); hm.setColorAt(j, col.set(c)); });
-        hm.castShadow = true; hm.receiveShadow = true; piv.add(hm); mesh.add(piv); mesh.userData.headPivot = piv;
+        hm.castShadow = true; hm.receiveShadow = true; piv.add(hm); mesh.add(piv); mesh.userData.headPivot = piv; piv.userData.y = split.neck * V; piv.userData.lift = split.lift * V;
       }
       if (hand.length) mesh.userData.hand = [0, 1, 2].map((k) => hand.reduce((a, c) => a + c[k], 0) / hand.length * V);
       const cen = f0.find((c) => c[5] === 1);                         // his censer voxel (three.mjs marks it): the smoke's source
@@ -773,7 +779,7 @@
     const cens = meshes.map((m) => m.userData.censer).filter(Boolean);
     const censer = cens.length ? new THREE.Vector3(...[0, 1, 2].map((k) => cens.reduce((a, c) => a + c[k], 0) / cens.length)) : null;
     /** Turn only the head: rx tips it (minus looks up, plus bows), ry turns it (plus is to his own left). */
-    function setHead(rx, ry) { for (const m of all) if (m.userData.headPivot) m.userData.headPivot.rotation.set(rx, ry, 0); }
+    function setHead(rx, ry) { for (const m of all) { const p = m.userData.headPivot; if (p) { p.rotation.set(rx, ry, 0); p.position.y = p.userData.y + (rx > 0 ? Math.sin(rx) * p.userData.lift : 0); } } }
     return { group, pose, head, setHead, hand: handSpot, standIn: false, label: name, censer, V };
   }
 

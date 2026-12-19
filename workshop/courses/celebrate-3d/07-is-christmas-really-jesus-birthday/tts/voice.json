@@ -1341,6 +1341,268 @@
    ],
    "dur": 9.751
   },
+  "counted": {
+   "text": "December 25! And in 2026, a scholar named Tom Schmidt showed that a bishop, Saint Victorinus, wrote down December 25 and said he found it in the writings of a bishop of Jerusalem who died around the year 251. That's before Rome built its temple to the sun god, around 274.",
+   "key": "qwen:storyteller|0.9|December 25! And in 2026, a scholar named Tom Schmidt showed that a bishop, Saint Victorinus, wrote down December 25 and said he found it in the writings of a bishop of Jerusalem who died around the year 251. That's before Rome built its temple to the sun god, around 274.|{\"Victorinus\": \"Vik-tor-eye-nus\", \"found it in\": \"found it, in\"}",
+   "words": [
+    [
+     0.532,
+     0.912,
+     "December"
+    ],
+    [
+     0.936,
+     1.467,
+     "25!"
+    ],
+    [
+     2.132,
+     2.321,
+     "And"
+    ],
+    [
+     2.333,
+     2.469,
+     "in"
+    ],
+    [
+     2.478,
+     3.507,
+     "2026,"
+    ],
+    [
+     4.035,
+     4.445,
+     "a"
+    ],
+    [
+     4.472,
+     5.355,
+     "scholar"
+    ],
+    [
+     5.411,
+     6.295,
+     "named"
+    ],
+    [
+     6.351,
+     6.919,
+     "Tom"
+    ],
+    [
+     6.955,
+     7.681,
+     "Schmidt"
+    ],
+    [
+     7.727,
+     8.453,
+     "showed"
+    ],
+    [
+     8.499,
+     9.067,
+     "that"
+    ],
+    [
+     9.103,
+     9.513,
+     "a"
+    ],
+    [
+     9.539,
+     10.423,
+     "bishop,"
+    ],
+    [
+     10.982,
+     11.232,
+     "Saint"
+    ],
+    [
+     11.247,
+     11.719,
+     "Victorinus,"
+    ],
+    [
+     12.241,
+     12.377,
+     "wrote"
+    ],
+    [
+     12.386,
+     12.522,
+     "down"
+    ],
+    [
+     12.531,
+     12.757,
+     "December"
+    ],
+    [
+     12.771,
+     13.086,
+     "25"
+    ],
+    [
+     13.106,
+     13.213,
+     "and"
+    ],
+    [
+     13.219,
+     13.326,
+     "said"
+    ],
+    [
+     13.333,
+     13.41,
+     "he"
+    ],
+    [
+     13.415,
+     13.581,
+     "found"
+    ],
+    [
+     13.592,
+     13.669,
+     "it"
+    ],
+    [
+     13.674,
+     13.751,
+     "in"
+    ],
+    [
+     13.756,
+     13.833,
+     "the"
+    ],
+    [
+     13.838,
+     14.064,
+     "writings"
+    ],
+    [
+     14.078,
+     14.156,
+     "of"
+    ],
+    [
+     14.16,
+     14.238,
+     "a"
+    ],
+    [
+     14.243,
+     14.409,
+     "bishop"
+    ],
+    [
+     14.419,
+     14.497,
+     "of"
+    ],
+    [
+     14.501,
+     14.816,
+     "Jerusalem"
+    ],
+    [
+     14.836,
+     14.913,
+     "who"
+    ],
+    [
+     14.918,
+     15.055,
+     "died"
+    ],
+    [
+     15.064,
+     15.259,
+     "around"
+    ],
+    [
+     15.272,
+     15.349,
+     "the"
+    ],
+    [
+     15.354,
+     15.461,
+     "year"
+    ],
+    [
+     15.468,
+     15.99,
+     "251."
+    ],
+    [
+     16.955,
+     17.231,
+     "That's"
+    ],
+    [
+     17.249,
+     17.585,
+     "before"
+    ],
+    [
+     17.607,
+     17.883,
+     "Rome"
+    ],
+    [
+     17.901,
+     18.177,
+     "built"
+    ],
+    [
+     18.194,
+     18.411,
+     "its"
+    ],
+    [
+     18.424,
+     18.821,
+     "temple"
+    ],
+    [
+     18.846,
+     19.002,
+     "to"
+    ],
+    [
+     19.012,
+     19.168,
+     "the"
+    ],
+    [
+     19.178,
+     19.394,
+     "sun"
+    ],
+    [
+     19.408,
+     19.624,
+     "god,"
+    ],
+    [
+     20.003,
+     20.33,
+     "around"
+    ],
+    [
+     20.351,
+     21.324,
+     "274."
+    ]
+   ],
+   "dur": 21.519
+  },
   "light-quote": {
    "text": "Their meaning lies in the manifestation of Christ, the Light that overcomes the darkness of sin.",
    "key": "qwen:storyteller|0.81|Their meaning lies in the manifestation of Christ, the Light that overcomes the darkness of sin.",
@@ -2314,349 +2576,87 @@
    ],
    "dur": 8.218
   },
-  "counted": {
-   "text": "December 25! And in 2026, a scholar named Tom Schmidt showed that a bishop, Saint Victorinus, wrote down December 25 and said he found it in the writings of a bishop of Jerusalem who died around the year 251. That's before Rome built its temple to the sun god, around 274.",
-   "key": "qwen:storyteller|0.9|December 25! And in 2026, a scholar named Tom Schmidt showed that a bishop, Saint Victorinus, wrote down December 25 and said he found it in the writings of a bishop of Jerusalem who died around the year 251. That's before Rome built its temple to the sun god, around 274.|{\"Victorinus\": \"Vik-tor-eye-nus\", \"found it in\": \"found it, in\"}",
-   "words": [
-    [
-     0.532,
-     0.912,
-     "December"
-    ],
-    [
-     0.936,
-     1.467,
-     "25!"
-    ],
-    [
-     2.132,
-     2.321,
-     "And"
-    ],
-    [
-     2.333,
-     2.469,
-     "in"
-    ],
-    [
-     2.478,
-     3.507,
-     "2026,"
-    ],
-    [
-     4.035,
-     4.445,
-     "a"
-    ],
-    [
-     4.472,
-     5.355,
-     "scholar"
-    ],
-    [
-     5.411,
-     6.295,
-     "named"
-    ],
-    [
-     6.351,
-     6.919,
-     "Tom"
-    ],
-    [
-     6.955,
-     7.681,
-     "Schmidt"
-    ],
-    [
-     7.727,
-     8.453,
-     "showed"
-    ],
-    [
-     8.499,
-     9.067,
-     "that"
-    ],
-    [
-     9.103,
-     9.513,
-     "a"
-    ],
-    [
-     9.539,
-     10.423,
-     "bishop,"
-    ],
-    [
-     10.982,
-     11.232,
-     "Saint"
-    ],
-    [
-     11.247,
-     11.719,
-     "Victorinus,"
-    ],
-    [
-     12.241,
-     12.377,
-     "wrote"
-    ],
-    [
-     12.386,
-     12.522,
-     "down"
-    ],
-    [
-     12.531,
-     12.757,
-     "December"
-    ],
-    [
-     12.771,
-     13.086,
-     "25"
-    ],
-    [
-     13.106,
-     13.213,
-     "and"
-    ],
-    [
-     13.219,
-     13.326,
-     "said"
-    ],
-    [
-     13.333,
-     13.41,
-     "he"
-    ],
-    [
-     13.415,
-     13.581,
-     "found"
-    ],
-    [
-     13.592,
-     13.669,
-     "it"
-    ],
-    [
-     13.674,
-     13.751,
-     "in"
-    ],
-    [
-     13.756,
-     13.833,
-     "the"
-    ],
-    [
-     13.838,
-     14.064,
-     "writings"
-    ],
-    [
-     14.078,
-     14.156,
-     "of"
-    ],
-    [
-     14.16,
-     14.238,
-     "a"
-    ],
-    [
-     14.243,
-     14.409,
-     "bishop"
-    ],
-    [
-     14.419,
-     14.497,
-     "of"
-    ],
-    [
-     14.501,
-     14.816,
-     "Jerusalem"
-    ],
-    [
-     14.836,
-     14.913,
-     "who"
-    ],
-    [
-     14.918,
-     15.055,
-     "died"
-    ],
-    [
-     15.064,
-     15.259,
-     "around"
-    ],
-    [
-     15.272,
-     15.349,
-     "the"
-    ],
-    [
-     15.354,
-     15.461,
-     "year"
-    ],
-    [
-     15.468,
-     15.99,
-     "251."
-    ],
-    [
-     16.955,
-     17.231,
-     "That's"
-    ],
-    [
-     17.249,
-     17.585,
-     "before"
-    ],
-    [
-     17.607,
-     17.883,
-     "Rome"
-    ],
-    [
-     17.901,
-     18.177,
-     "built"
-    ],
-    [
-     18.194,
-     18.411,
-     "its"
-    ],
-    [
-     18.424,
-     18.821,
-     "temple"
-    ],
-    [
-     18.846,
-     19.002,
-     "to"
-    ],
-    [
-     19.012,
-     19.168,
-     "the"
-    ],
-    [
-     19.178,
-     19.394,
-     "sun"
-    ],
-    [
-     19.408,
-     19.624,
-     "god,"
-    ],
-    [
-     20.003,
-     20.33,
-     "around"
-    ],
-    [
-     20.351,
-     21.324,
-     "274."
-    ]
-   ],
-   "dur": 21.519
-  },
   "light-lead": {
    "text": "A Byzantine catechism tells us what the feasts of Christmas and Theophany are really about.",
-   "key": "qwen:storyteller|0.9|A Byzantine catechism tells us what the feasts of Christmas and Theophany are really about.|{\"A Byzantine\": \"A Bizzanteen\"}",
+   "key": "qwen:storyteller|0.9|A Byzantine catechism tells us what the feasts of Christmas and Theophany are really about.|{\"Byzantine\": \"Biz-en-teen\"}",
    "words": [
     [
-     0.303,
-     0.478,
+     1.008,
+     1.174,
      "A"
     ],
     [
-     0.489,
-     1.068,
+     1.184,
+     1.734,
      "Byzantine"
     ],
     [
-     1.105,
-     1.818,
+     1.769,
+     2.446,
      "catechism"
     ],
     [
-     1.863,
-     2.172,
+     2.489,
+     2.783,
      "tells"
     ],
     [
-     2.192,
-     2.367,
+     2.801,
+     2.967,
      "us"
     ],
     [
-     2.378,
-     2.62,
+     2.978,
+     3.208,
      "what"
     ],
     [
-     2.636,
-     2.811,
+     3.222,
+     3.389,
      "the"
     ],
     [
-     2.822,
-     3.199,
+     3.399,
+     3.757,
      "feasts"
     ],
     [
-     3.223,
-     3.397,
+     3.78,
+     3.946,
      "of"
     ],
     [
-     3.409,
-     3.92,
+     3.956,
+     4.442,
      "Christmas"
     ],
     [
-     3.952,
-     4.194,
+     4.473,
+     4.702,
      "and"
     ],
     [
-     4.21,
-     4.721,
+     4.717,
+     5.203,
      "Theophany"
     ],
     [
-     4.754,
-     4.929,
+     5.233,
+     5.4,
      "are"
     ],
     [
-     4.94,
-     5.316,
+     5.41,
+     5.768,
      "really"
     ],
     [
-     5.34,
-     5.717,
+     5.791,
+     6.148,
      "about."
     ]
    ],
-   "dur": 5.893
+   "dur": 6.355
   }
  }
 }

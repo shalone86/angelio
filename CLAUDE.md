@@ -65,6 +65,8 @@
 - **Search before you make one:** every character and prop and where it's used is in `docs/characters-and-props.md`
   (also the Studio's 🔎 Characters & props page, angelio.org/studio/assets/, and a Lesson Studio tab). Reuse what's there
   instead of making a second copy. After adding or changing one, run `node tools/asset-list.mjs` (`npm test` fails until you do).
+  Before making or changing a lesson's scenes, run `node tools/cast-check.mjs <course>/<lesson>`: it lists the
+  checklist's characters that match the lesson's words (his note, Dec 19, 2026: Saint Augustine was a generic bishop while `augustine-idle` existed).
 - **3D tricks master list (owner's rule, Dec 18, 2026):** `docs/3d-tricks.md` lists every technique we use to animate his
   people and scenes (head turns and tilts, lying down, grow-in props, effects, camera moves…). Read it before any 3D lesson,
   scene or game. Whenever you design a new technique, add a row there in the same change.

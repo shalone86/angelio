@@ -121,6 +121,18 @@ test("every 3D lesson opens and plays: its words, cues, rooms, marks and props",
       props[name] = C.PROPS[p.kit](fakeThree(), { glow: fakeThree(), Vox: C.Vox, tint: fakeThree(), makeCanvas: fakeThree(), spec: p });
     }
     const cast = [...Object.keys(lesson.stage.cast ?? {}), ...Object.values(lesson.stage.away ?? {}).flatMap((a) => Object.keys(a.cast ?? {}))];
+    // in church people never look up (his rule, Dec 19): no head-up cue while the lesson is in a church scene
+    {
+      let now = 'home';
+      const church = (n) => /church/.test(n === 'home' ? (lesson.stage?.set ?? '') : (lesson.stage?.away?.[n]?.set ?? ''));
+      for (const sec of lesson.sections ?? []) for (const c of [...(sec.cues ?? []), ...(sec.ask?.recap?.cues ?? [])]) {
+        if (c.go) now = c.go;
+        for (const v of Object.values(c)) {
+          const h = v && typeof v === 'object' ? v.head : null;
+          assert.ok(!(church(now) && (/^up/.test(String(h)) || (Array.isArray(h) && h[0] < 0))), `${where}: someone looks up in church (${sec.id})`);
+        }
+      }
+    }
     const marksOf = {};                                   // each person walks on the marks of the scene they're in
     for (const [name, c] of Object.entries(lesson.stage.cast ?? {})) assert.ok(set.marks[c.mark], `${where}: ${name} stands on no mark "${c.mark}"`);
     // away scenes (`stage.away`, cut to with `go:`): their own rooms, shots and parts
