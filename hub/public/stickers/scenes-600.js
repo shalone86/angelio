@@ -416,4 +416,10 @@ export const GROW_PROPS = [
   { need: 543, items: ["vox:procession-canopy", "vox:procession-mary-float", "vox:procession-luminarias"] },
   { need: 545, items: ["vox:procession-flower-carpet", "vox:procession-tilma", "vox:procession-lily-staff"] },
   { need: 547, items: ["vox:procession-icon-standard"] },
+  // Bell Tower's newest ringers, baked from the voxels (tools/vox-stickers.mjs)
+  { need: 549, items: ["vox:saint-gregory", "vox:saint-romanos", "vox:saint-agatha", "vox:king-david"] },
+  // Bell Tower's tower things, baked from the voxels (tools/vox-stickers.mjs)
+  { need: 551, items: ["vox:belltower-feast-bunting", "vox:belltower-seaside-anchor", "vox:belltower-mission-cactus"] },
+  { need: 553, items: ["vox:belltower-ivy-wall", "vox:belltower-marian-banners", "vox:belltower-painted-bells"] },
+  { need: 555, items: ["vox:belltower-christmas-bells", "vox:belltower-eastern-bells", "vox:belltower-copper-bells"] },
 ];

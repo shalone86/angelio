@@ -67,8 +67,53 @@ export const RINGERS = [
     blurb: "More golden grace notes worth double, but every hymn goes 10% faster.",
     say: "St. Hildegard, who wrote her own songs, brings more golden grace notes worth double! Every hymn goes a little faster.",
   },
+  {
+    id: "gregory", name: "St. Gregory the Great", short: "Gregory", icon: "🕊️", sex: "m", opens: { floor: "carillon", stars: 3 },
+    slug: "saint-gregory", fallbacks: ["bishop-mass-idle", "pope-mass-idle", "priest-idle"], cardBg: "#f6f1e2", symbol: "🕊️",
+    look: robe("#f4f1e8", "#8a8478", "#e2b085", { belt: "#e3b341" }),
+    noGrace: true, speedScale: 0.88,
+    blurb: "Chant is calm: every hymn goes a little slower, but there are no golden grace notes.",
+    say: "St. Gregory the Great, who gave us chant, slows every hymn down! But there are no golden grace notes.",
+  },
+  {
+    id: "romanos", name: "St. Romanos the Melodist", short: "Romanos", icon: "📜", sex: "m", opens: { floor: "medley", stars: 3 },
+    slug: "saint-romanos", fallbacks: ["east-priest-phelonion-idle", "east-priest-idle"], cardBg: "#e4eef7", symbol: "📜",
+    look: robe("#2e5f8a", "#2e1d12", "#d9a679", { belt: "#e3b341" }), vestment: "#2e5f8a",
+    homeScale: 4, widen: 0.85,
+    blurb: "Going home, ti up to do, pays four times, but every bell is a little stricter.",
+    say: "St. Romanos the Melodist makes going home pay four times! But every bell is a little stricter.",
+  },
+  {
+    id: "agatha", name: "St. Agatha", short: "Agatha", icon: "🔔", sex: "f", opens: { floor: "change", stars: 3 },
+    slug: "saint-agatha", fallbacks: ["woman-walk", "nun-idle"], cardBg: "#fdebe9", symbol: "🔔",
+    look: robe("#b8222a", "#4a2c1a", "#f6d7b8", { belt: "#e3b341", dress: "#b8222a" }),
+    feastAt: 10, feastSeconds: 5,
+    blurb: "Feast Peals come sooner, after 10 bells, but they only last 5 seconds.",
+    say: "St. Agatha, patron of the people who cast bells, brings the Feast Peal sooner! But it only lasts a few seconds.",
+  },
+  {
+    id: "david", name: "King David", short: "David", icon: "🎶", sex: "m", opens: { amens: 8 },
+    slug: "king-david", fallbacks: ["old-man-idle", "man-beard-idle", "priest-idle"], cardBg: "#f1e8fa", symbol: "🎶",
+    look: robe("#5a2a7a", "#a8481f", "#e2b085", { belt: "#e3b341" }),
+    multStep: 3, maxMult: 5, feastAt: 32,
+    blurb: "Streaks climb faster, up to ×5, but the Feast Peal needs a longer streak.",
+    say: "King David, who sang the psalms, makes streaks climb faster, up to five times! But the Feast Peal needs a longer streak.",
+  },
 ];
 
 export const ringerById = (id) => RINGERS.find((r) => r.id === id) ?? RINGERS[0];
-/** Open when the ringer starts open, or its floor has the stars it needs (`starsOfId(floorId)`). */
-export const ringerOpen = (r, starsOfId) => !r.opens || (starsOfId(r.opens.floor) ?? 0) >= r.opens.stars;
+/** Open when the ringer starts open, or its floor has the stars it needs (`starsOfId(floorId)`), or (King David) enough Amens have been rung. */
+export const ringerOpen = (r, starsOfId, amens = 0) => !r.opens || (r.opens.floor ? (starsOfId(r.opens.floor) ?? 0) >= r.opens.stars : amens >= r.opens.amens);
+
+/** Each ringer's picture (img/chars/<id>.svg, baked by tools/char-tiles.mjs from his model and the `look` above). */
+for (const r of RINGERS) r.img = `img/chars/${r.id}.svg`;
+
+/** The ringers as unlock-kit items (kit/unlocks.js cards and grid): a picture, the rule, and for the locked ones what opens them.
+ * `floorName(id)` names a floor (app.js passes floors.js's). King David's goal is a count of Amens (the kit's `amens` stat). */
+export const ringerItems = (floorName = (id) => id) => RINGERS.map((r) => ({
+  id: r.id, category: "ringer", name: r.name, short: r.short, icon: r.icon, img: r.img, swatch: r.cardBg, starter: !r.opens,
+  blurb: r.blurb, say: r.say,
+  goal: !r.opens ? undefined : r.opens.floor
+    ? { title: `Meet ${r.name}`, text: `Get ${r.opens.stars}★ in ${floorName(r.opens.floor)}`, stage: r.opens.floor, stars: r.opens.stars }
+    : { title: `Meet ${r.name}`, text: `Ring ${r.opens.amens} Amens`, stat: "amens", target: r.opens.amens },
+}));

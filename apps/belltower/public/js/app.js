@@ -14,7 +14,8 @@ import { voiceLine, sentences } from "./voice.js";
 import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
 import { esc, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { FLOORS, floorById, isOpen, planRun, seeded, ENDLESS, hasBeat, metroKey, metroOn, medleyHymns } from "./floors.js";
-import { RINGERS, ringerById, ringerOpen } from "./ringers.js";
+import { RINGERS, ringerById, ringerOpen, ringerItems } from "./ringers.js";
+import { createRunTracker, getUnlockState, equipItem, equippedItem, renderUnlockDock, renderUnlockPair, wireUnlockDock, openUnlockSheet, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal } from "./kit/unlocks.js";
 import { hymnById, notesOf, wordsOf, WAITING } from "./hymns.js";
 import { churchYear, seasonTags, SEASON_CHOICES } from "./church.js";
 import { PAGES, pageById } from "./book.js";
@@ -22,11 +23,12 @@ import { sayNotes } from "./notes.js";
 import { mountSongbook } from "./songbook.js";
 import { starsFor } from "./ring.js";
 import { togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, stageChoices, addPlayTogetherAgain } from "./kit/together.js";
-import { pairRinger, pairFloors, pairOpen, pairNeeds, PAIR_SKIP } from "./pair.js";
+import { pairSide, pairPlan, pairFloors, pairOpen, pairNeeds, PAIR_SKIP } from "./pair.js";
 import { mountTower } from "./tower.js";
 import { towerFor } from "./belfry.js";
 import { playRun, runLines } from "./play.js";
 import { loadPortraits } from "./portraits.js";
+import { towerItems, bellItems, previewTower, previewBells } from "./styles.js"; // "Your tower" and "Your bells" (the looks)
 import * as A from "./audio.js";
 
 const app = document.getElementById("app");
@@ -58,7 +60,31 @@ const progressId = (f) => `belltower-${f.id}`;
 const bestKey = (f, two = false) => (two ? `best2-${f.id}` : `best-${f.id}`); // two players keep their own best
 const starsOf = (f) => S.progress(progressId(f)).stars;
 const starsById = (id) => starsOf(floorById(id));
-const myRinger = () => { const r = ringerById(S.settings().ringer); return ringerOpen(r, starsById) ? r : RINGERS[0]; };
+const amens = () => S.settings().amens ?? 0; // King David joins after a few Amens
+const myRinger = () => { const r = ringerById(S.settings().ringer); return ringerOpen(r, starsById, amens()) ? r : RINGERS[0]; };
+// The ringer card (like Saints Match's helper and Procession's crew): a picture, the rule, and for the locked ones what opens them.
+const RINGER_DOCK = { items: ringerItems((id) => floorById(id).name), category: "ringer", label: "Your ringer", icon: "🔔", kind: "who" };
+// The kit counts Amens like any stat (King David's goal); the card's saved pick follows the game's own setting.
+// The other two cards: where you ring (the tower, its sky and its town) and what you ring (the bells' look). Locked looks show how to earn them.
+const TOWER_DOCK = { items: towerItems(), category: "towerStyle", label: "Your tower", icon: "🏰", kind: "where" };
+const BELL_DOCK = { items: bellItems(), category: "bellStyle", label: "Your bells", icon: "🔔", kind: "what", tag: "BELLS" };
+const LOOK_ITEMS = [...TOWER_DOCK.items, ...BELL_DOCK.items];
+const wornLook = (dock) => equippedItem(S, dock.items, dock.category, { starsById })?.id;
+const syncAmens = () => createRunTracker({ S, items: RINGER_DOCK.items, starsById, toast: false }).maxStat("amens", amens());
+const syncRingerPick = () => { syncAmens(); if (getUnlockState(S).equipped.ringer !== myRinger().id) equipItem(S, "ringer", myRinger().id); };
+// Tapping a ringer (open or not yet) shows him big and alive, with his golden halo (portraits.js: the same picture as in play).
+async function previewRinger(canvas, item) {
+  const view = canvas.parentElement; canvas.remove();
+  const r = ringerById(item.id);
+  const pic = (await loadPortraits([r])).get(r.id);
+  if (!pic?.frames?.length) return null;
+  const img = document.createElement("img");
+  img.alt = ""; img.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:contain";
+  img.src = pic.frames[0]; view.appendChild(img);
+  let k = 0;
+  const t = pic.frames.length > 1 ? setInterval(() => { img.src = pic.frames[++k % pic.frames.length]; }, 1000 / (pic.fps || 2)) : 0;
+  return () => { clearInterval(t); img.remove(); };
+}
 const season = () => churchYear(new Date(), S.settings().season || "");
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 // The names every arcade game uses (hub/test/games-play.test.js): a floor is a stage.
@@ -86,6 +112,7 @@ const TIPS = ["Ring the bells the tower rang, in the same order!", "Ring each no
 
 // "Try again without the metronome": the same round again (the same seed and count, so the same hymn), with it off.
 let replay = null;
+let pairPicks = null; // { blue, red }: each player's ringer, picked on the "Play together" sheet (kept for the next round, and "Play together again")
 const setMetroFor = (key, on) => {
   const m = { ...(S.settings().metro ?? {}) };
   if (on) delete m[key]; else m[key] = false;
@@ -112,7 +139,8 @@ addEventListener("pointerdown", () => {
 function viewHome(menu = false) {
   const first = menu ? null : firstVisit(S, STAGES);
   if (first) { location.replace(`#/play/${first.id}`); return; }
-  const cur = myRinger(), cy = season();
+  syncRingerPick();
+  const cy = season();
   const dKey = todayKey(), dFloor = dailyStage(FLOORS, "belltower", dKey), dRec = S.dailyRecord(dKey);
   const pages = (S.settings().book ?? []).length;
   app.innerHTML = `
@@ -150,18 +178,8 @@ function viewHome(menu = false) {
               <span class="stage-req">2★ ${esc(floorById(f.after).name)}</span></div>`;
       }).join("")}
     </section>
-    <section class="char-dock" aria-label="Who rings with you">
-      <div class="char-pills">
-        ${RINGERS.map((r) => {
-          const open = ringerOpen(r, starsById), picked = cur.id === r.id;
-          const req = r.opens ? `Get 3 stars on ${floorById(r.opens.floor).name} to ring with ${r.sex === "f" ? "her" : "him"}.` : "";
-          return open
-            ? `<button type="button" class="char-pill${picked ? " picked" : ""}" data-ringer="${r.id}" aria-pressed="${picked}"><span>${r.icon}</span><span>${esc(r.short)}</span></button>`
-            : `<button type="button" class="char-pill locked" data-locked="1" data-locked-name="${esc(r.name)}" data-locked-req="${esc(req)}" title="${esc(req)}"><span>🔒</span><span>${esc(r.short)}</span></button>`;
-        }).join("")}
-      </div>
-      <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(cur.blurb)}</p>
-    </section>
+    ${renderUnlockPair({ ...RINGER_DOCK, S, starsById }, { ...TOWER_DOCK, S, starsById })}
+    ${renderUnlockDock({ ...BELL_DOCK, compact: true, solo: true, S, starsById })}
     ${togetherChip()}
     <div class="book-row">
       <a class="book-link card" href="#/book"><span class="book-icon">📖</span><span><b>The Bell Ringer's Book</b><br><span class="muted small">${pages} of ${PAGES.length} pages found</span></span><span class="daily-cta">Read →</span></a>
@@ -172,28 +190,52 @@ function viewHome(menu = false) {
   // "Play together": a small chip, a short setup, then one round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
     const list = pairFloors(), last = list.find((f) => f.id === S.settings().lastStage && pairOpen(f, starsOf)) ?? list[0];
+    const pair = pairPicks ? { ...pairPicks } : defaultPair(); // Blue: your ringer; Red: the other one who starts open
     openTogetherSetup({ choices: stageChoices(list, (i) => pairOpen(list[i], starsOf), (f) => pairNeeds(f)), chosen: last.id,
       intro: "Blue rings the low bells on the left. Red rings the high bells on the right. The hymn needs you both!", ask: "Ready?",
-      onPlay: (id) => { armTogether(); location.hash = `#/play/${id}`; } });
+      onPlay: (id) => { pairPicks = { blue: pair.blue, red: pair.red }; armTogether(); location.hash = `#/play/${id}`; } });
+    addRingerRows(pair);
   });
-  const perk = app.querySelector(".char-perk");
-  app.querySelectorAll("[data-ringer]").forEach((b) => b.addEventListener("click", () => {
-    const r = ringerById(b.dataset.ringer);
-    S.setSetting("ringer", r.id);
-    app.querySelectorAll("[data-ringer]").forEach((x) => { const on = x === b; x.classList.toggle("picked", on); x.setAttribute("aria-pressed", on); });
-    app.querySelectorAll(".peek-locked").forEach((x) => x.classList.remove("peek-locked"));
-    if (perk) perk.innerHTML = `<b>${r.icon} ${esc(r.name)}:</b> ${esc(r.blurb)}`;
-    speak(r.say);
-  }));
-  app.querySelectorAll("[data-locked]").forEach((b) => b.addEventListener("click", () => {
-    app.querySelectorAll(".peek-locked").forEach((x) => x.classList.toggle("peek-locked", x === b));
-    if (perk) perk.innerHTML = `<b>🔒 ${esc(b.dataset.lockedName)}:</b> ${esc(b.dataset.lockedReq)}`;
-    speak(b.dataset.lockedReq);
-  }));
+  wireUnlockDock(app, { ...RINGER_DOCK, S, starsById, preview: previewRinger, onPick: (item) => S.setSetting("ringer", item.id) });
+  wireUnlockDock(app, { ...TOWER_DOCK, S, starsById, preview: previewTower });
+  wireUnlockDock(app, { ...BELL_DOCK, S, starsById, preview: previewBells });
   speak("Pick a floor of the Bell Tower!");
   // A kid who waits: the hand shows the floor to play next (the one the big Play would start).
   const go = playStage();
   hand = pointTo(() => app.querySelector(`.floors a[href="#/play/${go.id}"]`), { host: app.querySelector(".floors"), wait: MENU_WAIT_MS });
+}
+
+// Play together: each player picks their own ringer (their rules for their side's bells). One compact row each (Blue, Red) that opens the same
+// picture grid as the home screen. Each pick lives in its own small in-memory copy of the unlock state: the saved ringer never changes.
+const openRinger = (id) => { const r = ringerById(id); return ringerOpen(r, starsById, amens()) ? r : null; };
+const defaultPair = () => ({ blue: myRinger().id, red: (RINGERS.find((r) => r.id !== myRinger().id && !r.opens) ?? RINGERS[0]).id });
+function addRingerRows(pair) {
+  const sheet = [...document.querySelectorAll(".tg-back .tg-sheet")].pop();
+  if (!sheet) return;
+  const rows = ["blue", "red"].map((who) => {
+    const Who = who === "blue" ? "Blue" : "Red";
+    let mem = getUnlockState(S);
+    mem.equipped.ringer = pair[who];
+    const SS = { settings: () => ({ ...S.settings(), unlocks: mem }), setSetting: (k, v) => { if (k === "unlocks") mem = v; } };
+    const row = document.createElement("div");
+    row.className = `tg-who tg-chef-row ringer ${who}`;
+    const paint = () => {
+      const it = RINGER_DOCK.items.find((i) => i.id === pair[who]);
+      row.innerHTML = `<span class="tg-who-label ${who}">${who === "blue" ? "🔵" : "🔴"} ${Who}'s ringer</span>
+        <button type="button" class="tg-chef-open ${who}" data-tg-pick="ringer-${who}" aria-haspopup="dialog" aria-label="Change ${Who}'s ringer, now ${esc(it.name)}">
+          <span class="tg-chef-pic" style="background:${esc(it.swatch ?? "#eee")}" aria-hidden="true"><span class="sw-emoji">${it.icon}</span><img class="sw-img" data-uimg src="${esc(it.img)}" alt=""></span>
+          <b>${esc(it.name)}</b><span class="tg-chef-change">Change ›</span></button>`;
+      row.querySelector("button").addEventListener("click", () => {
+        speak(`${Who}, pick your ringer!`);
+        openUnlockSheet({ ...RINGER_DOCK, label: `${Who}'s ringer`, S: SS, starsById, preview: previewRinger, onPick: (item) => { pair[who] = item.id; },
+          onClose: () => { paint(); speak(`${Who} rings with ${RINGER_DOCK.items.find((i) => i.id === pair[who]).name}.`); } });
+      });
+    };
+    paint();
+    return row;
+  });
+  const anchor = sheet.querySelector(".tg-who:not(.tg-chef-row)") ?? sheet.querySelector("[data-go]");
+  rows.forEach((r) => anchor.before(r));
 }
 
 function viewPlay(stageId) {
@@ -205,8 +247,11 @@ function viewPlay(stageId) {
   if (!daily && !isOpen(fi, starsOf)) { location.hash = "#/"; return; }
   if (!daily) S.setSetting("lastStage", floor.id);
   document.body.classList.add("in-game", "bell-game");
-  const ringer = two ? pairRinger(myRinger()) : myRinger(), cy = season(), tags = seasonTags(cy);
-  const openBefore = new Set(RINGERS.filter((r) => ringerOpen(r, starsById)).map((r) => r.id));
+  // a round for two: each player's own ringer (the ones picked in the setup, if they're still open), with the pair's wider timing; the plan only needs the shared tempo and golden notes
+  const dp = two ? defaultPair() : null, rings0 = two ? { blue: openRinger(pairPicks?.blue ?? dp.blue) ?? myRinger(), red: openRinger(pairPicks?.red ?? dp.red) ?? ringerById(dp.red) } : null;
+  const rings = two ? { blue: pairSide(rings0.blue), red: pairSide(rings0.red) } : null;
+  const ringer = two ? pairPlan(rings) : myRinger(), cy = season(), tags = seasonTags(cy);
+  const tracker = createRunTracker({ S, items: [...RINGER_DOCK.items, ...LOOK_ITEMS], starsById }); // (what's already earned is counted quietly; the rest opens as it's rung)
   const again = replay?.stage === (daily ? "daily" : floor.id) ? replay : null;
   replay = null;
   const seed = again ? again.seed : daily ? dailySeed("belltower", dateKey) : Math.floor(Math.random() * 1e9);
@@ -222,7 +267,7 @@ function viewPlay(stageId) {
   newPages = [];
   let alive = true, handlers = { tap() {}, release() {}, skip() {} };
   const view = mountTower(app, {
-    title: `${daily ? "📅 " : ""}${floor.icon} ${esc(floor.name)}`, cy, ringer, portrait: null,
+    title: `${daily ? "📅 " : ""}${floor.icon} ${esc(floor.name)}`, cy, ringer: two ? rings0.blue : ringer, ringer2: two ? rings0.red : null, portrait: null, towerStyle: wornLook(TOWER_DOCK), bellStyle: wornLook(BELL_DOCK),
     tower: towerFor(floor.id, { christmas: cy.id === "christmas", hour: d.getHours() }), metro,
     onTap: (dd, e) => handlers.tap(dd, e), onRelease: (dd, e) => handlers.release(dd, e), onSkip: () => { stop({ count: false }); handlers.skip(); },
   });
@@ -238,12 +283,8 @@ function viewPlay(stageId) {
     speakIn(bubbleSay, metro ? vary("metro-on", METRO_ON) : vary("metro-off", METRO_OFF), { key: "metro" });
   });
   const coach = daily || two ? null : coachFor(S, (line) => speakIn(bubbleSay, line));
-  loadPortraits([ringer]).then((m) => {
-    const p = m.get(ringer.id);
-    if (!alive || !p?.frames?.length) return;
-    const slot = app.querySelector("[data-ringer] .mascot");
-    if (slot) slot.outerHTML = `<img class="ringer-face" src="${p.frames[0]}" alt="">`;
-  }).catch(() => {});
+  const shown = two ? [rings0.blue, rings0.red] : [ringer];
+  loadPortraits(shown, { poses: true }).then((m) => { if (alive) shown.forEach((r, i) => view.setRinger(m.get(r.id), i ? "red" : "blue")); }).catch(() => {});
 
   // Make the round's lines now, so each one starts straight away when it's time to say it.
   preload(sentences([
@@ -263,13 +304,13 @@ function viewPlay(stageId) {
     handInPlay();
     if (two) speakIn(bubbleSay, TWO_INTRO);
     const out = await playRun({
-      view, run, ringer, ctx, alive: () => alive, coach, metro: () => !!metro,
+      view, run, ringer, rings, ctx, alive: () => alive, coach, metro: () => !!metro,
       two: two ? { onHit: (side, by) => counters.set(side, by[side]) } : null,
       handlers: (h) => { handlers = h; },
       say: (line, opts) => speakIn(bubbleSay, line, opts),
       quiet: quietAll,
-      learn,
-      onAmen: () => { const n = (S.settings().amens ?? 0) + 1; S.setSetting("amens", n); return n >= 3 ? learn("home-do") : null; },
+      learn, onStat: (stat) => tracker.bump(stat, 1), // (the looks count perfect bells and hymns)
+      onAmen: () => { const n = amens() + 1; S.setSetting("amens", n); tracker.maxStat("amens", n); return n >= 3 ? learn("home-do") : null; },
       spotOf: (dd) => { const r = app.querySelector(`.bells [data-d="${dd}"]`)?.getBoundingClientRect(); return r?.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null; },
     });
     coach?.stop();
@@ -332,8 +373,6 @@ function viewPlay(stageId) {
       <p class="rang-line"><b>${esc(what)}</b> ${st.people} ${st.people === 1 ? "person" : "people"} came to church.</p>
       ${bestLine}
       <p class="muted">${st.hits} of ${st.notes} bells rung · best streak ${st.best}${st.feasts ? ` · ${st.feasts} Feast ${st.feasts === 1 ? "Peal" : "Peals"}` : ""}${st.amen ? " · Amen!" : ""}${e && stars < 3 ? ` · ${e.star3} for three stars` : ""}</p>`);
-    const fresh = RINGERS.filter((r) => ringerOpen(r, starsById) && !openBefore.has(r.id));
-    if (fresh.length) fin?.insertAdjacentHTML("afterend", `<p class="finish-unlock">🎉 ${fresh.map((r) => `<b>${esc(r.name)}</b>`).join(" and ")} can ring with you now!</p>`);
     if (newPages.length) app.querySelector(".finish .row.center")?.insertAdjacentHTML("beforebegin", `<a class="book-new" href="#/book">📖 ${newPages.length === 1 ? "A new page" : `${newPages.length} new pages`} in your Bell Ringer's Book: ${newPages.map((p) => esc(p.title)).join(", ")}</a>`);
     if (h?.lines.some((l) => l.w)) app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", singAlong(h));
     wireSingAlong(h);
@@ -348,20 +387,33 @@ function viewPlay(stageId) {
       });
       if (stars >= 2) whenQuiet().then(() => { if (b?.isConnected) speak(NO_METRO); });
     }
-    const open = RINGERS.filter((r) => ringerOpen(r, starsById));
-    if (open.length >= 2) {
-      const pickedId = myRinger().id;
-      (app.querySelector(".sing") ?? app.querySelector(".finish .row.center"))?.insertAdjacentHTML("afterend", `
-        <div class="finish-pick">
-          <p class="finish-pick-label">Who rings with you next time?</p>
-          <div class="finish-picks">${open.map((r) => `<button type="button" class="pick-chip${r.id === pickedId ? " picked" : ""}" data-pick="${r.id}" aria-pressed="${r.id === pickedId}"><span>${r.icon}</span><b>${esc(r.short)}</b>${!openBefore.has(r.id) ? `<span class="pick-new">✨ New!</span>` : ""}</button>`).join("")}</div>
-        </div>`);
-      app.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => {
-        const r = ringerById(b.dataset.pick);
-        S.setSetting("ringer", r.id);
-        app.querySelectorAll("[data-pick]").forEach((x) => { const on = x === b; x.classList.toggle("picked", on); x.setAttribute("aria-pressed", String(on)); });
-        sfx.select(); speak(r.say);
-      }));
+    // one card for the ringer (the same picture grid and live look as the home screen), and the prize reveal for anyone who just joined
+    tracker.checkNow({ starsById });
+    const freshAll = tracker.takeFresh();
+    const freshOf = (cat) => freshAll.filter((i) => i.category === cat);
+    if (!two) {
+      syncRingerPick();
+      const after = (html) => (app.querySelector(".sing") ?? app.querySelector(".finish .row.center"))?.insertAdjacentHTML("afterend", html);
+      // (added bottom-up: the last one added sits right under the buttons)
+      const pickOf = (dock, preview) => {
+        const html = renderFinishUnlockPick({ ...dock, label: `Pick ${dock.label.replace(/^Your /, "your ")} for next time`, S, starsById, freshIds: new Set(freshOf(dock.category).map((i) => i.id)), max: 4 });
+        if (html) after(html);
+        return html ? wireFinishUnlockPick(app, { ...dock, S, preview, starsById }) : null;
+      };
+      const bellsCtl = pickOf(BELL_DOCK, previewBells), towerCtl = pickOf(TOWER_DOCK, previewTower);
+      after(`<div class="finish-pick finish-chef" data-finish-ringer>${renderUnlockDock({ ...RINGER_DOCK, S, starsById, compact: true, solo: true })}</div>`);
+      wireUnlockDock(app, { ...RINGER_DOCK, S, starsById, preview: previewRinger, onPick: (item) => S.setSetting("ringer", item.id) });
+      // the prize reveals, one after another: a new ringer, then a new tower look, then new bells
+      const reveals = [
+        [freshOf("ringer"), { category: "ringer", preview: previewRinger, onEquip: (item) => S.setSetting("ringer", item.id) }],
+        [freshOf("towerStyle"), { category: "towerStyle", preview: previewTower, onEquip: (item) => towerCtl?.sync?.(item.id) }],
+        [freshOf("bellStyle"), { category: "bellStyle", preview: previewBells, onEquip: (item) => bellsCtl?.sync?.(item.id) }],
+      ].filter(([items]) => items.length);
+      const next = (k) => { if (reveals[k]) mountUnlockReveal(app, { items: reveals[k][0], S, ...reveals[k][1], onClose: () => next(k + 1) }); };
+      next(0);
+    } else {
+      const fresh = freshAll.filter((i) => i.category === "ringer");
+      if (fresh.length) mountUnlockReveal(app, { items: fresh, S, category: "ringer", preview: previewRinger, onEquip: (item) => S.setSetting("ringer", item.id) });
     }
     const all = app.querySelector('.finish .finish-links a[href="https://angelio.org/"]');
     if (all) all.href = GAMES;

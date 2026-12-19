@@ -35,16 +35,8 @@
 a.stage:hover { filter: brightness(1.03); }
 a.stage:active { transform: translateY(2px); box-shadow: none; }
 .games-link { margin: 10px 0 6px; }
-.char-dock { margin: 2px 0 8px; display: grid; gap: 6px; }
-.char-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-.char-pill { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 99px;
   border: 1.5px solid var(--border); background: var(--surface); box-shadow: 0 2px 0 var(--border);
   font: 800 .85rem/1.1 var(--font-display); color: var(--text); cursor: pointer; touch-action: manipulation; }
-.char-pill.picked { background: var(--good-soft); border-color: var(--green); color: var(--green-ink); box-shadow: 0 2px 0 var(--green-dark); }
-.char-pill.locked { opacity: .62; border-style: dashed; box-shadow: none; }
-.char-pill.locked.peek-locked { opacity: .95; border-color: var(--accent); color: var(--text); }
-.char-perk { margin: 0 2px; font-size: .84rem; color: var(--muted); line-height: 1.35; }
-.char-perk b { color: var(--text); }
 .sticker-book { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 10px;
   margin: 10px 0 6px; padding: 9px 12px; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--border); box-shadow: 0 2px 0 var(--border); }
 .sticker-book h2 { margin: 0; font-size: .92rem; display: flex; align-items: center; gap: 6px; }
@@ -76,10 +68,6 @@ a.stage:active { transform: translateY(2px); box-shadow: none; }
   .stage-name { font-size: 1.18rem; }
   .stage-stars { font-size: .96rem; }
   .stage-req { font-size: .88rem; }
-  .char-dock { margin: 4px 0 18px; gap: 10px; }
-  .char-pills { gap: 10px; }
-  .char-pill { padding: 9px 16px; font-size: 1rem; gap: 7px; border-width: 2px; }
-  .char-perk { font-size: 1rem; }
   .sticker-book { margin: 18px 0 14px; padding: 16px 20px; border-radius: 20px; gap: 10px 16px; border-width: 2px; }
   .sticker-book h2 { font-size: 1.12rem; }
   .sticker-book h2 small { font-size: .92rem; }
@@ -115,6 +103,13 @@ a.stage:active { transform: translateY(2px); box-shadow: none; }
 .finish-pick { margin: 14px 0 6px; padding-top: 12px; border-top: 1px solid var(--border); text-align: center; }
 .finish-pick-label { font-size: .82rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 8px; }
 .finish-picks { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+/* Play together's ringer row: opens the same picture grid as the home card */
+.tg-chef-open { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 6px 10px; border-radius: 16px; border: 2px solid var(--border); background: #fff; font: 800 1rem var(--font-display); color: inherit; cursor: pointer; text-align: left; }
+.tg-chef-pic { position: relative; flex: none; width: 44px; height: 44px; border-radius: 12px; overflow: hidden; display: grid; place-items: center; font-size: 1.5rem; }
+.tg-chef-pic .sw-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; }
+.tg-chef-pic.has-img .sw-img { opacity: 1; } .tg-chef-pic.has-img .sw-emoji { visibility: hidden; }
+.tg-chef-open b { flex: 1; }
+.tg-chef-change { font-size: .85rem; color: #6b5d48; }
 .pick-chip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 99px; background: var(--bg); border: 1.5px solid var(--border); color: var(--text); font: 800 .88rem var(--font-display); cursor: pointer; }
 .pick-chip.picked { border-color: var(--green); background: var(--good-soft); color: var(--green-ink); }
 .pick-new { font-size: .76rem; color: var(--yellow-ink); font-weight: 900; }
@@ -251,12 +246,31 @@ body.bell-game .topbar { display: none; }
 
 /* the ringer (his drawing) on the ledge, and what they say beside them */
 .bt-ringer { position: absolute; z-index: 3; display: grid; place-items: end center; cursor: pointer; }
-.bt-ringer .ringer-face { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .35)); }
+.bt-ringer .rg-pic { display: grid; place-items: end center; width: 100%; height: 100%; }
+.bt-ringer.blue .ringer-face, .bt-ringer.red .ringer-face { width: var(--rgw, 100%); max-width: none; } /* (Play together: the box is narrower than the picture) */
+.bt-ringer .ringer-face { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .35)); transform-origin: 50% 100%; }
+/* (a ringer with no baked rope-pull pictures, like the emoji, keeps a small dip; the real pull is pull.js) */
+.bt-ringer.tug .ringer-face { animation: ringerTug .3s ease-out; }
+.bt-ringer.cheer .ringer-face { animation: ringerCheer .9s ease-out; }
+@keyframes ringerTug { 35% { transform: translateY(7%) scale(1.04, .94); } }
+@keyframes ringerCheer { 18% { transform: translateY(-14%) scale(.96, 1.06) rotate(-4deg); } 40% { transform: translateY(0) scale(1.05, .95); } 58% { transform: translateY(-11%) rotate(4deg); } 80% { transform: none; } }
+/* Play together: each ringer stands in their side's color (a ring at the feet), with their own streak under them */
+.bt-ringer.blue, .bt-ringer.red { --side: #2f7de1; } .bt-ringer.red { --side: #e0453f; }
+.bt-ringer.blue::before, .bt-ringer.red::before { content: ""; position: absolute; left: 6%; right: 6%; bottom: -1px; height: 15%; border-radius: 50%; border: 3px solid var(--side); box-shadow: 0 0 0 1.5px rgb(255 255 255 / .75); pointer-events: none; }
+.bt-ringer.feasting::before { border-color: #ffd45c; box-shadow: 0 0 10px 2px #ffb02e; }
+.bt-ringer .rg-badge { display: none; position: absolute; left: 50%; bottom: -9px; transform: translateX(-50%); min-width: 36px; flex-direction: column; align-items: center; gap: 1px; pointer-events: none; }
+.bt-ringer.blue .rg-badge, .bt-ringer.red .rg-badge { display: flex; }
+.bt-ringer .rg-badge b { font: 900 .78rem/1 var(--font-display); color: #fff; background: var(--side); border-radius: 99px; padding: 1px 6px; box-shadow: 0 1px 0 rgb(0 0 0 / .3); }
+.bt-ringer .rg-badge b:empty { display: none; }
+.bt-ringer .rg-badge .combo-bar { width: 34px; height: 4px; background: rgb(0 0 0 / .3); }
+.bt-ringer:not(.hot) .rg-badge .combo-bar { opacity: 0; }
+.bt-play.two .score .combo-bar, .bt-play.two [data-mult] { display: none; }
 .bt-ringer .mascot { font-size: calc(var(--rh, 50px) * .62); line-height: 1; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .35)); }
 .bt-bubble { position: absolute; z-index: 3; display: flex; align-items: center; padding: 3px 10px; border-radius: 14px; background: rgb(255 251 242 / .96);
   box-shadow: 0 2px 0 rgb(0 0 0 / .22); cursor: pointer; transition: opacity .25s; }
 .bt-bubble::before { content: ""; position: absolute; left: -7px; top: 50%; margin-top: -7px; border: 7px solid transparent; border-left: 0; border-right-color: rgb(255 251 242 / .96); }
 .bt-bubble.quiet { opacity: 0; pointer-events: none; }
+.bt-play.two .bt-bubble .say { -webkit-line-clamp: 5; }
 .bt-bubble .say { margin: 0; font: 700 clamp(11px, calc(var(--rh, 50px) * .27), 16px)/1.18 var(--font-display); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 .bt-play.sideways .bt-bubble { padding: 6px 12px; max-height: 44vh; }
 .bt-play.sideways .bt-bubble::before { left: 22px; top: auto; bottom: -7px; margin: 0; border: 7px solid transparent; border-bottom: 0; border-top-color: rgb(255 251 242 / .96); }
@@ -281,6 +295,7 @@ body.bell-game .topbar { display: none; }
 .pop.amen, .pop.feast { color: #fff3b0; font-size: 1.7rem; text-shadow: 0 3px 0 #7a4a00, 0 0 14px #ffb02e; }
 @keyframes popup { to { transform: translate(-50%, -190%); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
+  .bt-ringer.tug .ringer-face, .bt-ringer.cheer .ringer-face { animation: none; }
   .bell .sally, .bell .rope, .board-btn .plank, .dove, .pop, .cue, .rain, .bt-ringer .mascot { animation: none !important; }
   .metro .arm { transition: none; }
 }

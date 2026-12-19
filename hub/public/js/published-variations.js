@@ -2,7 +2,7 @@
 // and served automatically through GET /api/art and GET /api/art/vox when he hasn't uploaded a custom
 // replacement in R2 yet. His own R2 upload with the same slug ALWAYS wins.
 
-export const PUBLISHED_VERSION = "var-2026-12-19c";
+export const PUBLISHED_VERSION = "var-2026-12-19e";
 
 const entries = [
   // Shared marker-colored monastic bases
@@ -45,6 +45,7 @@ const entries = [
   ...["sacristan", "hospitality", "groundskeeper", "choir", "monsignor"].flatMap((c) => [[`crew-${c}-idle`, `crew-${c}-idle`], [`crew-${c}-walk`, `crew-${c}-walk`]]),
   ["bell-ringer-brother-idle", "bell-ringer-brother-idle"],
   ["bell-ringer-sister-idle", "bell-ringer-sister-idle"],
+  ["king-david-idle", "king-david-idle"], // (his harp: a Bell Tower ringer; first made for the Jesse Tree)
 
   // Saints (Convent Kitchen, Bell Tower, and all 36 Saints Match decks)
   ...[
@@ -55,6 +56,7 @@ const entries = [
     "john-paul-ii", "kolbe", "carlo", "therese", "teresa-calcutta", "bakhita",
     "george", "lawrence", "anthony", "cecilia", "lucy", "kateri",
     "dunstan", "hildegard", "euphrosynos", "paschal", "zita", "martha",
+    "gregory", "romanos", "agatha", // Bell Tower's newest ringers
   ].map((s) => [`saint-${s}-idle`, `saint-${s}-idle`]),
 
   // Candle Rack (tools/char-variation.py: candle_helper, pray_variant): "Your helper" beside the priest, and more people who come to pray

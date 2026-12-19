@@ -704,13 +704,31 @@ export const CHECKLISTS = [
     ],
   },
   {
+    id: "belltower-things", title: "Bell Tower: tower things", game: "Bell Tower",
+    note: "Things the tower looks hang and stand on the tower in Bell Tower, and the bells on a beam. The diorama and Sticker World use these, made from blocks (the crib, Advent wreath, pumpkins, sheaves, snowman, lilies, veiled cross and church bell are already in your lists).",
+    items: [
+      { slug: "belltower-feast-bunting", label: "Feast Bunting", size: [50, 41], download: "btprop:feast-bunting", note: "Two red and white striped poles on stone feet with gold tops and two cords of little pointed flags (Feast Day Bunting)." },
+      { slug: "belltower-seaside-anchor", label: "Seaside Anchor", size: [38, 32], download: "btprop:seaside-anchor", note: "A plank dock with a big dark anchor, a coil of rope, a mooring post and a red and white buoy (Seaside)." },
+      { slug: "belltower-mission-cactus", label: "Mission Cactus", size: [32, 28], download: "btprop:mission-cactus", note: "A tall green cactus with two arms, a round one, a potted one and a post hung with red chilies (Mission Adobe)." },
+      { slug: "belltower-ivy-wall", label: "Ivy and Roses Wall", size: [50, 32], download: "btprop:ivy-wall", note: "A stone wall with a cap and two pinnacles, climbing ivy and pink and red roses (Ivy and Roses)." },
+      { slug: "belltower-marian-banners", label: "Marian Banners", size: [36, 64], download: "btprop:marian-banners", note: "A gold-topped pole on steps with two tall blue banners, each with a white star and a swallowtail (Marian Blue)." },
+      { slug: "belltower-painted-bells", label: "Painted Flower Bells", size: [61, 26], download: "btprop:painted-bells", note: "Three cream bells with little red, blue and yellow flowers on a beam (the Painted Flowers bells)." },
+      { slug: "belltower-christmas-bells", label: "Christmas Bells", size: [49, 26], download: "btprop:christmas-bells", note: "Two gold bells with red ribbons, bows and holly under a green garland (the Christmas bells)." },
+      { slug: "belltower-eastern-bells", label: "Eastern Bells", size: [61, 26], download: "btprop:eastern-bells", note: "Three old-gold bells with a dark Eastern cross on each shoulder (the Eastern bells)." },
+      { slug: "belltower-copper-bells", label: "Old Copper Bells", size: [61, 26], download: "btprop:copper-bells", note: "Three old copper bells gone green with age (the Old Copper bells)." },
+    ],
+  },
+  {
     id: "bell-tower-ringers", title: "Bell Tower: the ringers", game: "Bell Tower",
-    note: "Who rings the bells with you, shown in the corner while you ring and on the home page. Idle only, facing front. St. Cecilia, St. Clare, St. Benedict and St. John Chrysostom ring here too: draw them on the Saints Match lists and they show in both games. Until you upload one, the game shows a stand-in made from your monk, nun or priest model.",
+    note: "Who rings the bells with you, shown in the corner while you ring and on the home page. Idle only, facing front. St. Cecilia, St. Clare, St. Benedict and St. John Chrysostom ring here too: draw them on the Saints Match lists and they show in both games. King David rings here too (after 8 Amens): he is on the Jesse Tree list as king-david-idle. Until you upload one, the game shows a stand-in made from your monk, nun or priest model.",
     items: [
       { ...p("bell-ringer-brother-idle", "Brother Ringer", "A monk in a brown habit with a bell rope in his hands. Rings from the start."), download: "variation:bell-ringer-brother-idle" },
       { ...p("bell-ringer-sister-idle", "Sister Ringer", "A sister in a dark habit with a white cord, holding a handbell. Rings from the start."), download: "variation:bell-ringer-sister-idle" },
       { ...p("saint-dunstan-idle", "St. Dunstan", "Bishop of Canterbury and patron of bell ringers: a bishop's cope and mitre, holding a small bell."), download: "variation:saint-dunstan-idle" },
       { ...p("saint-hildegard-idle", "St. Hildegard", "Abbess and composer: a black habit, white coif, holding a sheet of music."), download: "variation:saint-hildegard-idle" },
+      { ...p("saint-gregory-idle", "St. Gregory the Great", "The pope of chant: a white chasuble with the pallium and a white cap, holding a chant scroll. Opens with 3 stars on The Carillon."), download: "variation:saint-gregory-idle" },
+      { ...p("saint-romanos-idle", "St. Romanos the Melodist", "A deacon who wrote hymns: a blue Eastern vestment, a bare head and a kontakion scroll. Opens with 3 stars on Hymn Medley."), download: "variation:saint-romanos-idle" },
+      { ...p("saint-agatha-idle", "St. Agatha", "Patron of bell founders: a red gown, a white veil and a little golden bell in her hand. Opens with 3 stars on Change Ringing."), download: "variation:saint-agatha-idle" },
     ],
   },
   {

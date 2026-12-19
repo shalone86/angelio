@@ -8,7 +8,7 @@ import { BOARD, EIGHT, ENDLESS, callChange, rounds, medleyHymns, medleyPart } fr
 import { hymnById, wordsOf } from "./hymns.js";
 import { nameOf } from "./notes.js";
 import { vary } from "./kit/vary.js";
-import { splitBells, partNotes } from "./pair.js";
+import { splitBells, partNotes, pairScore, statesOf, shapeGrace } from "./pair.js";
 
 const LISTEN = ["Listen!", "Listen to the bells!", "The tower rings first.", "Listen closely!"];
 const YOUR_TURN = ["Your turn!", "Now you ring it!", "Ring it back!", "Your turn to ring!"];
@@ -60,24 +60,35 @@ export function runLines(run, { learned = [], pageLine = () => null, medley = []
 /**
  * Play a run. env: { view, run, ringer, ctx (floors ctx), say(line, { soft }) → speaks and shows (a soft line is skipped if
  * the voice is busy), quiet() → resolves when the
- * voice is done, learn(id) → the page's line the first time (else null), alive(), coach, onAmen(), metro() → is the
+ * voice is done, learn(id) → the page's line the first time (else null), alive(), coach, onAmen(), onStat("perfects" | "hymns" | "families") → counts for the looks, metro() → is the
  * metronome on right now (it can be switched mid-round) }.
  * Returns { st, rows, hymns, endless, metro, by } once the run ends (or the kid leaves); metro: the metronome ticked in it.
  * env.two (a round for two, pair.js): { onHit(side, by) }: each part's bells are split, the lower ones Blue's and the higher ones
- * Red's; `by` counts the bells each one rang right.
+ * Red's; `by` counts the bells each one rang right. env.rings: { blue, red } each one's ringer (their rules for their bells and their
+ * own streak and Feast Peal; the score is one total); `ringer` is then only what the plan needs (the shared tempo).
  */
 export async function playRun(env) {
   const { view, run, ringer, say, quiet, learn, alive } = env;
-  const st = newScore(ringer);
-  const win = windowsFor(ringer);
+  const two = !!env.two, rings = env.rings;
+  const st = two ? pairScore(rings) : newScore(ringer);
   let tap = () => {}, release = () => {}, skip = () => {};
   let want = () => null; // the bell to ring next, for the pointing hand when the kid waits (null: nothing to ring now)
   env.handlers({ tap: (d, e) => tap(d, e), release: (d, e) => release(d, e), skip: () => skip(), want: () => want() });
   const out = { st, rows: 0, hymns: 0, endless: null, rang: [], metro: false, by: { blue: 0, red: 0 } };
   // two players: the part's bells are shared out (lower: Blue, higher: Red); the view tints each side's ropes and notes
-  const two = !!env.two;
   let own = null;
   const split = (part) => { if (two) own = splitBells(part.bells ?? EIGHT, partNotes(part)); return own; };
+  // whose bell is it: the score state (streak, Feast Peal, rules) and the timing windows of the one who rings it (solo: the one ringer)
+  const sideOf = (d) => (own ? own.owner(d) : "blue");
+  const stOf = (d) => (two ? st.sides[sideOf(d)] : st);
+  const rulesOf = (d) => stOf(d).r;
+  const wins = two ? { blue: windowsFor(rings.blue), red: windowsFor(rings.red) } : null, win = two ? null : windowsFor(ringer);
+  const winOf = (d) => (two ? wins[sideOf(d)] : win);
+  const winWide = two ? { perfect: Math.max(wins.blue.perfect, wins.red.perfect), good: Math.max(wins.blue.good, wins.red.good), ok: Math.max(wins.blue.ok, wins.red.ok) } : win; // (the finger's guess of what can still be caught)
+  const multOf = (s) => multFor(s.streak, s.r.maxMult ?? 4, s.r.multStep ?? 4);
+  const anyFeast = (now) => statesOf(st).some((s) => feasting(s, now));
+  // a rule that differs by bell (Play together) goes to the view as a function of the bell; solo stays a plain true or false
+  const perBell = (key, extra = true) => (two ? (d) => !!rulesOf(d)[key] && extra : !!ringer[key] && extra);
   const hangFor = (part, opts = {}) => { split(part); return two ? { ...opts, owners: own.map } : opts; };
   const credit = (d) => { if (!two || !own) return; const side = own.owner(d); out.by[side]++; env.two.onHit?.(side, out.by); };
 
@@ -86,7 +97,10 @@ export async function playRun(env) {
     if (d === BOARD) A.knock(opts); else if (opts.chord) A.chord(d, opts); else A.ring(d, opts);
     view.swing(d, (opts.vol ?? 1) < 0.6 ? "swing-soft" : "swing");
   };
-  const hud = () => view.setScore(st, multFor(st.streak, ringer.maxMult ?? 4), feasting(st, A.now()));
+  const hud = () => {
+    const now = A.now();
+    view.setScore(st, two ? 1 : multOf(st), anyFeast(now), two ? Object.fromEntries(Object.entries(st.sides).map(([side, s]) => [side, { mult: multOf(s), streak: s.streak, feast: feasting(s, now), bar: (s.streak % (s.r.multStep ?? 4)) / (s.r.multStep ?? 4) }])) : null);
+  };
   const talk = async (line, max = 9) => {
     if (!line || !alive()) return;
     say(line);
@@ -103,14 +117,14 @@ export async function playRun(env) {
   };
   const scored = (r, d, n = null) => {
     if (r.feastStarted) {
-      view.pop("Feast Peal! ×2", null, "feast");
+      view.pop(two ? `${sideOf(d) === "red" ? "Red's" : "Blue's"} Feast Peal! ×2` : "Feast Peal! ×2", null, "feast");
       const f = learn("chord");
       if (f) say(f); else say(vary("feast", FEAST), SOFT);
     }
     if (r.home) view.pop("Home! +30", d, "good");
-    if (r.families) { view.dove(); view.pop("👨‍👩‍👧 +4", null, "good"); }
+    if (r.families) { env.onStat?.("families"); view.dove(); view.pop("👨‍👩‍👧 +4", null, "good"); }
     if (n?.hidden) {
-      const p = amen(st);
+      const p = amen(stOf(d));
       view.pop(`Amen! +${p}`, d, "amen");
       say(vary("amen", AMEN), SOFT);
       const line = env.onAmen?.();
@@ -138,7 +152,7 @@ export async function playRun(env) {
   const copy = (phrase, part) => new Promise((resolve) => {
     let pos = 0, idle = 0;
     const wrong = [];
-    const hint = () => { if (ringer.glowAhead && phrase[pos]) { view.clearGlow("ahead"); view.glow(phrase[pos].d, true, "ahead"); } };
+    const hint = () => { if (phrase[pos] && rulesOf(phrase[pos].d).glowAhead) { view.clearGlow("ahead"); view.glow(phrase[pos].d, true, "ahead"); } };
     dots(phrase, 0); hint();
     want = () => (pos < phrase.length ? phrase[pos].d : null);
     env.coach?.tip("follow", "Ring the bells the tower rang, in the same order!", () => env.spotOf(phrase[0].d));
@@ -151,14 +165,14 @@ export async function playRun(env) {
       const r = follow(phrase, pos, d);
       const now = A.now();
       if (r.ok) {
-        ringIt(d, { chord: feasting(st, now) });
+        ringIt(d, { chord: feasting(stOf(d), now) });
         credit(d);
-        scored(hit(st, "perfect", now, d), d);
+        scored(hit(stOf(d), "perfect", now, d), d);
         if (part?.names === "reveal" && view.reveal(d)) view.pop(nameOf(d), d, "name");
       } else {
         A.clonk(); ringIt(r.expected.d, { vol: 0.3 });
         view.glow(r.expected.d, true, "ahead"); setTimeout(() => view.glow(r.expected.d, false, "ahead"), 500);
-        miss(st); wrong.push(pos); hud();
+        miss(stOf(d)); wrong.push(pos); hud();
       }
       pos++;
       dots(phrase, pos, wrong);
@@ -194,13 +208,14 @@ export async function playRun(env) {
   async function timedPart(part, { missLimit = 0 } = {}) {
     const hold = part.kind === "hold";
     const style = hold ? "hold" : part.style;
-    view.hang(part.bells, hangFor(part, { names: part.names, color: style !== "ink", soft: ringer.softInk && style === "ink", pads: hold }));
+    view.hang(part.bells, hangFor(part, { names: part.names, color: style !== "ink", soft: perBell("softInk", style === "ink"), pads: hold }));
     view.storm(!!part.storm);
     view.draw(null);
     await intro(part);
     if (!alive()) return;
-    if (part.hymn) newHymn(st);
+    if (part.hymn) statesOf(st).forEach(newHymn);
     const chart = buildChart(part.notes, { bpm: part.bpm, speed: part.speed ?? 1, lead: 4, grace: hold ? null : part.grace, hideLast: !!(part.endsHymn && part.hymn) });
+    if (two) chart.notes = shapeGrace(chart.notes, (d) => own.owner(d), rings, !!(rings.blue.graceMore || rings.red.graceMore)); // (each side's own golden notes)
     addPar(st, melodyNotes(chart).length);
     const look = style === "board" ? chart.beat * 3.5 : chart.beat * 3;
     const start = A.now() + 0.5;
@@ -215,7 +230,7 @@ export async function playRun(env) {
       () => env.spotOf(first.d));
     const voices = new Map();
     const t = () => A.now() - start;
-    want = () => nextToRing(chart, t(), win)?.d ?? null;
+    want = () => nextToRing(chart, t(), winWide)?.d ?? null;
     // the metronome: a tock on every beat after the count-in, to the last note, scheduled a moment ahead on the audio clock
     let nextBeat = 4, shownBeat = -1;
     const metronome = () => {
@@ -232,27 +247,29 @@ export async function playRun(env) {
       const T = A.eventTime(e) - start, now = A.now();
       env.coach?.done(style === "ink" || style === "color" ? "staff" : "ropes");
       if (hold) {
-        const n = chart.notes.find((x) => !x.state && x.d === d && T >= x.t - win.ok && T <= x.t + Math.max(win.ok, x.dur * 0.6));
+        const w = winOf(d), n = chart.notes.find((x) => !x.state && x.d === d && T >= x.t - w.ok && T <= x.t + Math.max(w.ok, x.dur * 0.6));
         if (!n) { ringIt(d, { vol: 0.25 }); return; }
         const dt = Math.abs(T - n.t);
         n.state = "hit"; n.holding = true;
         voices.get(n)?.lead(true); view.held(d, true);
-        scored(hit(st, dt <= win.perfect ? "perfect" : dt <= win.good ? "good" : "ok", now, d), d);
-        view.pop(QUALITY[dt <= win.perfect ? "perfect" : dt <= win.good ? "good" : "ok"], d);
+        scored(hit(stOf(d), dt <= w.perfect ? "perfect" : dt <= w.good ? "good" : "ok", now, d), d);
+        if (dt <= w.perfect) env.onStat?.("perfects");
+        view.pop(QUALITY[dt <= w.perfect ? "perfect" : dt <= w.good ? "good" : "ok"], d);
         return;
       }
-      const r = judge(chart, d, T, win);
+      const r = judge(chart, d, T, winOf(d));
       if (r?.note && !r.grace) {
         r.note.state = "hit";
-        ringIt(d, { chord: feasting(st, now) });
+        ringIt(d, { chord: feasting(stOf(d), now) });
         credit(d);
-        const h = hit(st, r.quality, now, d);
+        const h = hit(stOf(d), r.quality, now, d);
+        if (r.quality === "perfect") env.onStat?.("perfects"); // (the looks' counters: app.js feeds the unlock tracker)
         view.pop(`${QUALITY[r.quality]}${h.points ? ` +${h.points}` : ""}`, d, r.quality === "perfect" ? "good" : "");
         if (part.names === "reveal" && view.reveal(d)) view.pop(nameOf(d), d, "name");
         scored(h, d, r.note);
       } else if (r?.grace) {
         r.note.state = "hit"; ringIt(d, { vol: 0.8 });
-        view.pop(`✨ +${grace(st)}`, d, "gold"); hud();
+        view.pop(`✨ +${grace(stOf(d))}`, d, "gold"); hud();
       } else ringIt(d, { vol: 0.45 }); // a stray tap just rings: no penalty
     };
     release = (d, e) => {
@@ -263,7 +280,7 @@ export async function playRun(env) {
     };
     const endHold = (n, T) => {
       n.holding = false; voices.get(n)?.lead(false); view.held(n.d, false);
-      if (heldFor(n, T) >= 1) { const p = 30 * multFor(st.streak, ringer.maxMult ?? 4); st.score += p; view.pop(`Held! +${p}`, n.d, "good"); hud(); }
+      if (heldFor(n, T) >= 1) { const p = 30 * multOf(stOf(n.d)); st.score += p; view.pop(`Held! +${p}`, n.d, "good"); hud(); }
     };
     await new Promise((resolve) => {
       const frame = () => {
@@ -274,13 +291,13 @@ export async function playRun(env) {
           if (!n.sung && n.t - now < 0.25) { n.sung = true; voices.set(n, A.sing(n.d, { at: start + n.t, dur: n.dur * 0.96, vol: 0.8 })); }
           if (n.holding && now >= n.t + n.dur) endHold(n, now);
         }
-        for (const n of sweep(chart, now, win)) {
-          miss(st); hud();
+        for (const n of two ? [...sweep(chart, now, wins.blue, (x) => own.owner(x.d) === "blue"), ...sweep(chart, now, wins.red, (x) => own.owner(x.d) === "red")] : sweep(chart, now, win)) {
+          miss(stOf(n.d)); hud();
           ringIt(n.d, { vol: 0.28 });
           if (n.hidden) view.pop(`It was ${nameOf(n.d)}`, n.d);
         }
-        view.draw({ style, notes: chart.notes, time: now, look, beat: chart.beat, staff: part.staff, showHidden: !!ringer.showHidden, soft: !!(ringer.softInk && style === "ink"), glowAhead: !!ringer.glowAhead, owners: own?.map });
-        if (feasting(st, A.now()) !== view.el.classList.contains("feast")) hud();
+        view.draw({ style, notes: chart.notes, time: now, look, beat: chart.beat, staff: part.staff, showHidden: perBell("showHidden"), soft: perBell("softInk", style === "ink"), glowAhead: perBell("glowAhead"), owners: own?.map });
+        if (anyFeast(A.now()) !== view.el.classList.contains("feast")) hud();
         if (missLimit && st.misses >= missLimit) return resolve();
         if (now > chart.end + 0.4 && chart.notes.every((n) => n.state && !n.holding)) return resolve();
         requestAnimationFrame(frame);
@@ -289,7 +306,7 @@ export async function playRun(env) {
     });
     tap = () => {}; release = () => {}; want = () => null;
     view.clearGlow("ahead"); view.draw(null);
-    if (part.hymn && part.endsHymn) out.rang.push(part.hymn);
+    if (part.hymn && part.endsHymn) { out.rang.push(part.hymn); env.onStat?.("hymns"); }
   }
 
   async function demoPart(part) {

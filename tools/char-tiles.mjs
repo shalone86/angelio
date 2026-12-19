@@ -1,4 +1,4 @@
-// The pictures of the characters you pick on a game's home screen (Mass Porter's porters, Candle Rack's helpers, Convent Kitchen's chefs, Saints Match's helpers).
+// The pictures of the characters you pick on a game's home screen (Mass Porter's porters, Candle Rack's helpers, Convent Kitchen's chefs, Saints Match's helpers, Procession's crew, Bell Tower's ringers).
 // Each game keeps its own copy in apps/<app>/public/img/chars/<id>.svg (the games are deployed apart, and trip mode saves them).
 // Where the hub already has a baked sticker of that character (hub/public/stickers/vox/), the copy IS that file;
 // the others are baked here from his .vox with the same renderer (tools/vox-stickers.mjs renderVoxSvg) and the `look`
@@ -40,6 +40,9 @@ export async function charTiles() {
   // Procession: the five advance crew (their own crew-<id> models, each helper's fixed look, in the classic banner's clothes)
   const { CREW: PROC_CREW } = await import("../apps/procession/public/js/crew.js");
   for (const c of PROC_CREW) out.push({ app: "procession", id: c.id, name: c.name, vox: `crew-${c.id}-idle`, look: { ...c.look, shirt: "#2e5fa8", dress: "#c8262f", belt: "#f4efe2" } });
+  // Bell Tower: the ten ringers (each one's own model, in the look the game's portrait uses)
+  const { RINGERS } = await import("../apps/belltower/public/js/ringers.js");
+  for (const r of RINGERS) out.push({ app: "belltower", id: r.id, name: r.name, vox: `${r.slug}-idle`, look: r.look });
   return out;
 }
 

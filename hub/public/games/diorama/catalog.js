@@ -590,6 +590,44 @@ export const PIECES = [
     vox: ["procession-icon-standard"], blurb: "A gold-framed icon on a pole, with two red tassels.", sound: "chime",
   },
 
+  // ── From Bell Tower's tower things (9): feast bunting, seaside anchor, mission cactus, ivy wall, Marian banners and four sets of bells on a beam. Made in belltower-props.js; his upload with the same slug wins. The crib, Advent wreath, pumpkins, sheaves, snowman, lilies, veiled cross and church bell are already in the diorama. ──
+  {
+    id: "prop-belltower-feast-bunting", name: "Feast Bunting", category: "props", rarity: "special", belltower: "feast-bunting", fit: [14, 12],
+    vox: ["belltower-feast-bunting"], blurb: "Two striped poles with strings of little red, yellow, green and blue flags.", sound: "pop",
+  },
+  {
+    id: "prop-belltower-seaside-anchor", name: "Seaside Anchor", category: "props", rarity: "special", belltower: "seaside-anchor", fit: [11, 9],
+    vox: ["belltower-seaside-anchor"], blurb: "A dock with a big iron anchor, a coil of rope and a red and white buoy.", sound: "chime",
+  },
+  {
+    id: "prop-belltower-mission-cactus", name: "Mission Cactus", category: "props", rarity: "common", belltower: "mission-cactus", fit: [9, 8],
+    vox: ["belltower-mission-cactus"], blurb: "A tall cactus with pink flowers, a little pot and red chilies hung to dry.", sound: "pop",
+  },
+  {
+    id: "prop-belltower-ivy-wall", name: "Ivy and Roses Wall", category: "props", rarity: "common", belltower: "ivy-wall", fit: [14, 9],
+    vox: ["belltower-ivy-wall"], blurb: "A stone wall with ivy climbing it and pink and red roses.", sound: "pop",
+  },
+  {
+    id: "prop-belltower-marian-banners", name: "Marian Banners", category: "props", rarity: "special", belltower: "marian-banners", fit: [9, 17],
+    vox: ["belltower-marian-banners"], blurb: "Two tall blue banners with white stars on a gold-topped pole.", sound: "chime",
+  },
+  {
+    id: "prop-belltower-painted-bells", name: "Painted Flower Bells", category: "props", rarity: "special", belltower: "painted-bells", fit: [14, 7],
+    vox: ["belltower-painted-bells"], blurb: "Three cream bells painted with little red, blue and yellow flowers.", sound: "bell",
+  },
+  {
+    id: "prop-belltower-christmas-bells", name: "Christmas Bells", category: "props", rarity: "rare", belltower: "christmas-bells", fit: [12, 7],
+    vox: ["belltower-christmas-bells"], blurb: "Two gold bells with red ribbons, bows and holly, under a green garland.", sound: "bell",
+  },
+  {
+    id: "prop-belltower-eastern-bells", name: "Eastern Bells", category: "props", rarity: "special", belltower: "eastern-bells", fit: [14, 7],
+    vox: ["belltower-eastern-bells"], blurb: "Three old-gold bells, each with a dark Eastern cross on its shoulder.", sound: "bell",
+  },
+  {
+    id: "prop-belltower-copper-bells", name: "Old Copper Bells", category: "props", rarity: "special", belltower: "copper-bells", fit: [14, 7],
+    vox: ["belltower-copper-bells"], blurb: "Three old copper bells that have gone green with age.", sound: "bell",
+  },
+
   // ── Garden, Nature & Animals (6) ──
   {
     id: "prop-pine", name: "Evergreen Pine", category: "nature", rarity: "common", starter: true,
@@ -718,6 +756,32 @@ export const PIECES = [
     vox: ["kitchen-chef-anthony-idle"],
     look: { hair: "#4a2c1a", skin: "#efc6a0", eyes: "#2a1a10" },
     blurb: "St. Anthony's bread is for the poor.", sound: "pop",
+  },
+
+  // ── From Bell Tower (4): the newest ringers (tools/char-variation.py: bell_saint, king_david_idle). Hair, skin and eyes are looks. His upload with the same slug wins. ──
+  {
+    id: "saint-gregory", name: "St. Gregory the Great", category: "people", rarity: "special",
+    vox: ["saint-gregory-idle"],
+    look: { hair: "#8a8478", skin: "#e2b085", eyes: "#2a1a10" },
+    blurb: "The pope who gathered the chants of the Church.", sound: "pop",
+  },
+  {
+    id: "saint-romanos", name: "St. Romanos the Melodist", category: "people", rarity: "special",
+    vox: ["saint-romanos-idle"],
+    look: { hair: "#2e1d12", skin: "#d9a679", eyes: "#2a1a10" },
+    blurb: "A deacon who sang long hymns he wrote himself.", sound: "pop",
+  },
+  {
+    id: "saint-agatha", name: "St. Agatha", category: "people", rarity: "rare",
+    vox: ["saint-agatha-idle"],
+    look: { hair: "#4a2c1a", skin: "#f6d7b8", eyes: "#2a1a10" },
+    blurb: "Bell founders ask her to watch over their bells.", sound: "pop",
+  },
+  {
+    id: "king-david", name: "King David", category: "people", rarity: "special",
+    vox: ["king-david-idle"],
+    look: { hair: "#a8481f", skin: "#e2b085", eyes: "#2a1a10" },
+    blurb: "Sang the psalms and played the harp for the Lord.", sound: "pop",
   },
 
   // ── Convent Kitchen (26 food voxels) ──

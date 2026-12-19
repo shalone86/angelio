@@ -13,6 +13,7 @@ import { churchVox } from "./church-props.js";
 import { kitchenVox } from "./kitchen-props.js";
 import { matchVox } from "./match-props.js";
 import { processionVox } from "./procession-props.js";
+import { belltowerVox } from "./belltower-props.js";
 import { carryVox } from "../../js/carry-props.js";
 import { HAND_MARKER, bodyOf, ownPoseOf, poseModel } from "./poses.js";
 import { holdSize, canStack } from "./rules.js";
@@ -528,6 +529,10 @@ function buildInner(piece, models, mats, { pose = null } = {}) {
   if (!inner && piece.procession) { // Procession!'s road things (market stall, crates, gates, arches, canopy, float, luminarias, carpet, tilma, staffs), made in code until he uploads his
     const m = voxModel(processionVox(piece.procession));
     if (m) inner = meshFromVox(piece.vox?.[0] ?? `procession-${piece.procession}`, m, piece, mats);
+  }
+  if (!inner && piece.belltower) { // Bell Tower's tower things (bunting, anchor, cactus, ivy wall, banners, sets of bells), made in code until he uploads his
+    const m = voxModel(belltowerVox(piece.belltower));
+    if (m) inner = meshFromVox(piece.vox?.[0] ?? `belltower-${piece.belltower}`, m, piece, mats);
   }
   if (!inner && piece.carry) { // Mass Porter's carried props (box of candles, book, sack of flour), made in code until he uploads his
     const m = voxModel(carryVox(piece.carry));
