@@ -14,7 +14,7 @@ import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { registerGamepadHandler } from "./kit/gamepad.js";
 import { PLAYERS, sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, stageChoices, addPlayTogetherAgain } from "./kit/together.js";
-import { newGame, taperOf, sideOfCandle, tick, tapCandle, tapLamp, tapBigCandle, chainBonus, lightFree, helperLight, alongside, helpGap, blockedNeedy, blockerOf, COMBO_GAP, starsFor, needy, multFor, WALK_IN, outLimit } from "./game.js";
+import { newGame, taperOf, sideOfCandle, tick, tapCandle, tapLamp, tapBigCandle, chainBonus, lightFree, helperLight, alongside, helpGap, helperOfSide, helpsRack, blockedNeedy, blockerOf, COMBO_GAP, starsFor, needy, multFor, WALK_IN, outLimit } from "./game.js";
 import { seasonOf, byzantineSeasonOf, COLORS } from "./season.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
 import { RACKS, rackById } from "./racks.js";
@@ -251,19 +251,24 @@ function viewPlay(stageId) {
     // the priest and the server never go to the same person, and each lights the candles on his own side first,
     // so they don't cross behind the racks (his phone check, Dec 18)
     const beingHelped = new Set();
+    // Play together: Blue's helper is the chosen one, Red's the priest; each helps only his own side, and the chosen helper's perk is both
+    // sides' (game.js helperOfSide / perkOf / helpsRack), so a tap on either helper sends the tapping player's own
     const pickNear = (who, out) => {
+      if (two) out = out.filter((c) => helpsRack(g, who, c.rack));
+      if (!out.length) return null;
       const mine = out.filter((c) => Math.sign(church.candleSpot(c.id).x) === church.helperSide(who));
       const from = mine.length ? mine : out;
       return from[Math.floor(Math.random() * from.length)];
     };
-    const sendHelp = (who, x, y) => {
+    const sendHelp = (who, x, y, player) => {
+      if (two && player) who = helperOfSide(player);
       tipDone("person");
       if (church.helperBusy(who)) { sfx.tap(); pop("⏳", x, y); talk.once("busy", "He's busy. Just a moment!"); return; }
-      const waiting = g.people.filter((p) => g.t >= p.at && blockedNeedy(g, p.id).length && !beingHelped.has(p.id));
+      const waiting = g.people.filter((p) => g.t >= p.at && blockedNeedy(g, p.id).length && !beingHelped.has(p.id) && helpsRack(g, who, p.rack));
       if (!waiting.length) {
         const out = g.candles.filter((c) => c.active && !c.lit && !blockerOf(g, c.id));
-        if (!out.length) { sfx.tap(); pop("👍", x, y); return; }
-        const c = pickNear(who, out);
+        const c = out.length ? pickNear(who, out) : null;
+        if (!c) { sfx.tap(); pop("👍", x, y); return; }
         sfx.pop();
         church.helpCandle(who, c.id, () => { if (alive && !ended && lightFree(g, c.id, who)) sfx.chime(); });
         return;
@@ -298,7 +303,7 @@ function viewPlay(stageId) {
       const hit = church.pick(e.clientX, e.clientY, needsLight, taperLow);
       if (!hit) return;
       canvas.setPointerCapture(e.pointerId);
-      if (hit.kind === "helper") { sendHelp(hit.who, e.clientX, e.clientY); return; }
+      if (hit.kind === "helper") { sendHelp(hit.who, e.clientX, e.clientY, player); return; }
       if (hit.kind === "big") { const r = tapBigCandle(g); if (r.type === "taper") { tipDone("taper"); sfx.pop(); pop("🔥", e.clientX, e.clientY, "lamp"); showTaper(); } else sfx.tap(); return; }
       if (hit.kind === "lamp") {
         const r = tapLamp(g);
@@ -339,20 +344,21 @@ function viewPlay(stageId) {
         const r = tapBigCandle(g);
         if (r.type === "taper") { tipDone("taper"); sfx.pop(); showTaper(); } else sfx.tap();
       }
-      if (cur.y && !prev.y && stage.helpers !== false) sendHelp("priest", innerWidth / 2, innerHeight / 2);
+      if (cur.y && !prev.y && stage.helpers !== false) sendHelp("priest", innerWidth / 2, innerHeight / 2, player);
       return true;
     });
 
-    // the altar server helps now and then (more often at the start, for little ones): walks over and lights one
-    let helpAt = 25 * (helper.perk.every ?? 1), helping = false;
-    async function help() {
-      const out = g.candles.filter((c) => c.active && !c.lit && !blockerOf(g, c.id));
-      if (!out.length || helping || ended || church.helperBusy("server")) return;
-      helping = true;
-      const c = pickNear("server", out);
+    // the chosen helper helps now and then (more often at the start, for little ones): walks over and lights one. Together, the priest does
+    // the same on Red's side (the same perk), each on his own timer
+    const autoHelpers = two ? ["server", "priest"] : ["server"], helpAt = { server: 25 * (helper.perk.every ?? 1), priest: 25 * (helper.perk.every ?? 1) }, helping = {};
+    async function help(who) {
+      const out = g.candles.filter((c) => c.active && !c.lit && !blockerOf(g, c.id) && helpsRack(g, who, c.rack));
+      if (!out.length || helping[who] || ended || church.helperBusy(who)) return;
+      helping[who] = true;
+      const c = pickNear(who, out);
       // (the sacristan lights two: the one beside it on the same rack)
-      await church.helpCandle("server", alongside(g, c.id, helper.perk.lights ?? 1), (id) => { if (alive && !ended && lightFree(g, id)) talk.once("helper", `${The} lit one for you!`); });
-      helping = false;
+      await church.helpCandle(who, alongside(g, c.id, helper.perk.lights ?? 1), (id) => { if (alive && !ended && lightFree(g, id, who)) talk.once("helper", who === "priest" ? "Father lit one for you!" : `${The} lit one for you!`); });
+      helping[who] = false;
     }
 
     // the clock and what happens
@@ -387,7 +393,7 @@ function viewPlay(stageId) {
         $("[data-combo]").textContent = multFor(g.combo) > 1 ? ` ×${multFor(g.combo)}` : "";
         showCombo();
         if (!stage.endless && !said30 && left <= 30) { said30 = true; talk(`Thirty seconds until ${service === "Liturgy" ? "the Liturgy" : "Mass"}!`, { urgent: true }); }
-        if (!ended && stage.helpers !== false && g.t >= helpAt) { helpAt = g.t + helpGap(g.t, helper.perk); help(); }
+        if (!ended && stage.helpers !== false) for (const who of autoHelpers) if (g.t >= helpAt[who]) { helpAt[who] = g.t + helpGap(g.t, helper.perk); help(who); }
         for (const [id, el] of prayers) { const at = church.personHead(id); if (at) { el.style.left = at.x + "px"; el.style.top = at.y + "px"; } }
         if (ended) finish();
       }

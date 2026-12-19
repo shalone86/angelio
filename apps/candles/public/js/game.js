@@ -60,6 +60,16 @@ export const sideOfRack = (rack) => (rack % 2 ? "red" : "blue");
 /** Which player's candle this is. */
 export const sideOfCandle = (g, id) => sideOfRack(g.candles[id]?.rack ?? 0);
 
+/** Two players, two helpers (Dec 19, 2026): Blue's side is helped by the chosen helper (the "server" slot, who waits on the left), Red's by the
+ * priest (on the right). Each helps only his own side, so nobody's candles are lit for the other player. The chosen helper's perk is
+ * shared: in a round for two the priest has it too (`perkOf`), so neither player is favoured. */
+export const helperOfSide = (side) => (side === "red" ? "priest" : "server");
+export const sideOfHelper = (who) => (who === "priest" ? "red" : "blue");
+/** Which perk `who` ("server" = the chosen helper, or "priest") works with: solo, only the chosen helper has it; together, both do. */
+export const perkOf = (g, who = "server") => (g.players === 2 || who === "server" ? g.perk : NO_PERK);
+/** Can `who` help at this rack? Always solo; together, only on his own side. */
+export const helpsRack = (g, who, rack) => g.players !== 2 || sideOfRack(rack) === sideOfHelper(who);
+
 /** What the chosen helper's perk changes in the rules (helpers.js `perk`; every field is optional, 1 or 0 means nothing):
  * lamp (× how fast the lamp burns down), warn (extra seconds between the door's creak and the gust), points (a point
  * per candle he lights behind someone: 1), long (× how long a candle he lights burns). `every` and `lights` are how
@@ -231,7 +241,9 @@ export const blockedNeedy = (g, personId) => g.candles.filter((c) => c.active &&
  * combo doesn't change; the server's perk may make it more, or the wax last longer). Returns the ids he lit. */
 export function helperLight(g, personId, who = "server") {
   if (g.over || g.stage.helpers === false) return []; // the chapel at night: nobody to help
-  const ids = blockedNeedy(g, personId), perk = who === "server" ? g.perk : NO_PERK; // (the chosen helper's perk is his, not the priest's)
+  const person = g.people.find((p) => p.id === personId);
+  if (person && !helpsRack(g, who, person.rack)) return []; // (together: only on his own side)
+  const ids = blockedNeedy(g, personId), perk = perkOf(g, who); // (solo, the chosen helper's perk is his, not the priest's; together, both have it)
   for (const id of ids) { const c = g.candles[id]; c.lit = true; c.life = 1; c.long = perk.long ?? 1; }
   const worth = ids.length * (perk.points ?? 1);
   g.helperLit += ids.length; g.score += worth;
@@ -256,8 +268,8 @@ export const helpGap = (t, perk = NO_PERK) => (22 + t / 6) * (perk.every ?? 1);
 /** The server's own help: he lights a candle that's out (no points, the combo stays). */
 export function lightFree(g, id, who = "server") {
   const c = g.candles[id];
-  if (!c?.active || c.lit || g.over || blockerOf(g, id)) return false;
-  c.lit = true; c.life = 1; c.long = (who === "server" ? g.perk : NO_PERK).long ?? 1;
+  if (!c?.active || c.lit || g.over || blockerOf(g, id) || !helpsRack(g, who, c.rack)) return false;
+  c.lit = true; c.life = 1; c.long = perkOf(g, who).long ?? 1;
   return true;
 }
 

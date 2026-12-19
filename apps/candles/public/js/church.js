@@ -737,7 +737,7 @@ export function createChurch(canvas, { season, models: loaded = {}, rite = "roma
   const HELP = !BYZ && helper && helper.model !== "server" ? helper : null;
   const serverH = !HELP ? server : actor({ idle: [`${HELP.model}-idle`, "server-idle"], walk: [`${HELP.model}-walk`, "server-walk"], light: [`${HELP.model}-light`] },
     "#b02a2a", { x: SH.x, z: SH.z, turn: SH.turn }, undefined, { staff: true });
-  if (HELP) { server.g.visible = false; serverH.speedK = HELP.speed ?? 1; }
+  if (HELP) { server.g.visible = false; serverH.speedK = HELP.speed ?? 1; if (together) priest.speedK = HELP.speed ?? 1; } // (Play together: the priest helps Red's side with the same gift, game.js perkOf)
   helperRing(priest, "priest"); helperRing(serverH, "server");
   if (!withHelpers) priest.g.visible = serverH.g.visible = server.g.visible = false; // the chapel at night: nobody to help (hidden, so not tappable)
   const server2 = actor({ idle: CANDLE_IDLE, candle: CANDLE, candleIdle: CANDLE_IDLE }, "#b02a2a", { x: 0, z: 30, turn: 0 }, undefined, { staff: true });

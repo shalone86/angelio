@@ -2005,11 +2005,12 @@ def _pray_variant(kind, pose="idle"):
     if kind == "worker":  # a man in a yellow safety vest, his orange work cap tucked in his belt at the back
         h, k, p, fs = read(f"man-{pose}")
         fs = [[(x, y, z, "#f2c21a" if c == "#ffcc99" else c) for x, y, z, c in f if c != INSIDE] for f in fs]
-        def cap(f):
-            belt = [(y, z) for x, y, z, c in f if c == BELT]
-            if not belt: return {}
-            by, zb = max(y for y, _ in belt) + 1, max(set(z for _, z in belt), key=[z for _, z in belt].count)
-            return {**{(x, by, z): "#e8741a" for x in (3, 4) for z in (zb, zb - 1)}, (3, by + 1, zb - 1): "#c2570f", (4, by + 1, zb - 1): "#c2570f"}
+        def cap(f):  # (his man has no belt marker: the cap hangs from the vest's back, at its lowest back row)
+            vest = [(y, z) for x, y, z, c in f if c == "#f2c21a"]
+            if not vest: return {}
+            by = max(y for y, _ in vest) + 1
+            zt = max(z for y, z in vest if y == by - 1)
+            return {**{(x, by, z): "#e8741a" for x in (3, 4) for z in (zt, zt - 1)}, (3, by + 1, zt - 1): "#c2570f", (4, by + 1, zt - 1): "#c2570f"}
         return h, k, p, _add_prop(fs, cap)
     # traveler: a pack with a bedroll on his back, his pilgrim's hat hung on it (not worn)
     h, k, p, fs = read(f"man-beard-{pose}")

@@ -795,7 +795,7 @@ export const PIECES = [
     blurb: "A brown habit and a black cap, lighting a candle for the monastery.", sound: "pop",
   },
   {
-    id: "candle-pray-worker", name: "Man in a Work Cap", category: "people", rarity: "common",
+    id: "candle-pray-worker", name: "Man in a Safety Vest", category: "people", rarity: "common",
     vox: ["pray-worker-idle", "pray-worker-walk"],
     look: { hair: "#6b4226", skin: "#cf9a6c", eyes: "#2f6db5" },
     blurb: "He stops in on his way to work, cap in a bright orange.", sound: "pop",
