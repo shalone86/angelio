@@ -230,18 +230,18 @@ export function safeBack(raw) {
   return s.startsWith("/") && !s.startsWith("//") && !s.startsWith("/\\") && !/[\u0000-\u001f]/.test(s) ? s : "/";
 }
 
-// ───────── the little face in each app's top bar (only when 2+ kids exist) ─────────
+// ───────── the little face in each app's top bar (whenever a kid is set up) ─────────
 
-/** Put the active kid's round face on the right of the page's top bar; it goes to the picker and back. Does nothing for 0 or 1 kids. */
+/** Put the active kid's round face on the right of the page's top bar; it goes to the picker and back. Does nothing with no kids. */
 export function mountFaceButton(doc = typeof document !== "undefined" ? document : null, store = defaultStore()) {
   if (!doc || !store || doc.querySelector(".kid-face")) return null;
   const st = kidsState(store);
-  if (!st || st.list.length < 2) return null;
+  if (!st || !st.list.length) return null; // (one kid too, like the hub's pages: his pick, Dec 19)
   const kid = st.list.find((k) => k.id === st.active);
   if (!doc.getElementById("kid-face-css")) {
     const css = doc.createElement("style");
     css.id = "kid-face-css";
-    css.textContent = ".kid-face{display:inline-grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--kc,#ffd166);border:3px solid #fff;box-shadow:0 2px 0 rgb(0 0 0/.2);font-size:21px;line-height:1;text-decoration:none;margin:0 2px}.kid-face.right{margin:0 8px 0 auto}.kid-face.right+.nav{margin-left:0}.kid-face:active{transform:translateY(2px);box-shadow:none}.kid-face.float{position:fixed;top:max(8px,env(safe-area-inset-top));right:8px;z-index:50}";
+    css.textContent = ".kid-face{display:inline-grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:var(--kc,#ffd166);border:3px solid #fff;box-shadow:0 2px 0 rgb(0 0 0/.2);font-size:26px;line-height:1;text-decoration:none;margin:0 2px}.kid-face.right{margin:0 8px 0 auto}.kid-face.right+.nav{margin-left:0}.kid-face:active{transform:translateY(2px);box-shadow:none}.kid-face.float{position:fixed;top:max(8px,env(safe-area-inset-top));right:8px;z-index:50}";
     doc.head.appendChild(css);
   }
   const a = doc.createElement("a");

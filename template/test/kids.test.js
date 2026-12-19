@@ -126,7 +126,7 @@ test("the face button appears only with 2+ kids", () => {
   const s = mem(A);
   assert.equal(mountFaceButton(fakeDoc(), s), null);
   addKid(s, { name: "Mia" });
-  assert.equal(mountFaceButton(fakeDoc(), s), null); // one kid: nothing new
+  assert.ok(mountFaceButton(fakeDoc(), s)); // one kid: the face shows too (his pick, Dec 19: like the hub's pages)
   addKid(s, { name: "Leo" });
   const a = mountFaceButton(fakeDoc(), s);
   assert.ok(a);

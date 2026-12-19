@@ -3,7 +3,19 @@
 **Status:** merged to main Dec 19 (his go-ahead): the kid's face on the right in every app; Math's feather red (his
 pick); the home menu as colored pills on wide screens and feather tiles on phones (his pick: C wide, B phone); a pink
 feather for Sticker World (`hub/public/stickers/icon.svg`).
-**Next step:** mock-ups of the six tips for him to look at (below), then build the ones he picks.
+The six tips are built and merged too (his words: "build all of them and merge").
+**Next step:** nothing owed. Still open if he asks: Sticker World's phone bar, Diorama's feathers.
+
+## Tips, built (Dec 19)
+
+![Home, Today, Letter Lane, Regroup, Spelling, Games on a phone](../img/ui-tips-built.png)
+
+- **Home on a phone:** small title, no big feather, so Today's Lesson shows without scrolling.
+- **Today's Lesson:** the title stays on one line.
+- **One start button:** where "Keep going" shows, the second Play button is gone (a bit bigger: 56px, still not full width).
+- **Mom/Dad voice:** off the first page of Letter Lane, Read Aloud and Spelling; it's in ⚙️.
+- **Face:** 46px, and shown with one kid too.
+- **Games:** "Menu" is now a "☰ Stages" pill.
 
 ## Done
 

@@ -128,6 +128,12 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .feather { font-size: 2.8rem; }
 .sky { height: 420px; }
 @media (max-width: 720px) {
+  /* less above Today's Lesson, and the title readable over the clouds (his pick, Dec 19) */
+  .home-header ~ .hero .feather { display: none; }
+  .home-header ~ .hero { padding: 0 0 8px; }
+  .home-header ~ .hero h1 { font-size: 1.9rem; margin: 0 0 2px; text-shadow: 0 2px 0 #3a8fd9, 0 0 14px rgb(20 90 180 / .65); }
+  .home-header ~ .hero .lede { font-size: .92rem; margin: 0; }
+  .c1 { top: 560px; }
   .home-header .home-menu { margin-left: 0; width: 100%; display: flex; justify-content: center; gap: clamp(4px, 2.4vw, 22px); }
   .home-menu a, .home-menu a:hover { display: grid; justify-items: center; gap: 3px; min-height: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; filter: none;
     font-size: .86rem; line-height: 1.1; color: #fff; text-shadow: 0 1px 0 #3a8fd9, 0 0 6px rgb(0 60 120 / .35); }
@@ -212,7 +218,7 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .game-meta p { margin: 0; font-size: .88rem; line-height: 1.3; color: var(--muted); }
 .game-foot { margin-top: auto; padding-top: 8px; display: flex; align-items: center; justify-content: space-between; font-size: .88rem; white-space: nowrap; }
 .game-tile .mine { font-weight: 800; color: #b8860b; }
-.game-tile .game-cta { font-weight: 800; color: var(--muted); font-size: .84rem; }
+.game-tile .game-cta { display: inline-block; margin-top: 4px; padding: 6px 14px; border-radius: 999px; background: var(--sky-2); font-weight: 800; color: var(--ink); font-size: .9rem; }
 .game-tile .game-play { display: flex; align-items: center; justify-content: center; min-height: 52px; margin: 0 12px 12px; border-radius: 16px; background: linear-gradient(#ff9a1f, #e87500); color: #fff; text-decoration: none;
   font: 800 1.3rem/1 "Baloo 2", sans-serif; letter-spacing: .02em; box-shadow: 0 4px 0 #b85a00, 0 6px 12px rgb(0 0 0 / .14); transition: transform .08s; }
 .game-tile .game-play:hover { filter: brightness(1.05); }
