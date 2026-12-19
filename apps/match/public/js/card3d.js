@@ -1207,7 +1207,7 @@ export function previewCardBack(canvas, { designKey = "classic", saintId = "pete
     stage.renderer.setScissorTest(false);
     const tanHalf = Math.tan((31 * Math.PI) / 360), aspect = w / h;
     stage.cam.aspect = aspect;
-    stage.cam.position.set(0, 0, Math.max(CARD_H / 0.8 / (2 * tanHalf), CARD_W / 0.8 / aspect / (2 * tanHalf)));
+    stage.cam.position.set(0, 0, Math.max(CARD_H / 0.9 / (2 * tanHalf), CARD_W / 0.9 / aspect / (2 * tanHalf)));
     stage.cam.lookAt(0, 0, 0);
     stage.cam.updateProjectionMatrix();
   };

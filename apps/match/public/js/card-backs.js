@@ -208,13 +208,14 @@ back("mosaic", {
   ink: { grout: "#6f4e0e", g1: "#f4cd5a", g2: "#e2ab2f", g3: "#fbe08a", b1: "#1f4592", b2: "#2c5db6", edge: "#7f1d2a", cross: "#fff0b4" },
   draw(c, k) {
     c.fillStyle = k.grout; c.fillRect(0, 0, W, H);
-    const COLS = 15, ROWS = 17, cw = W / COLS, ch = H / ROWS;
+    const COLS = 17, ROWS = 21, cw = W / COLS, ch = H / ROWS;
     for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
-      const dx = x - 7, dy = y - 8, h = hash(x, y);
+      const dx = x - 8, dy = y - 10, h = hash(x, y), d = Math.hypot(dx, dy);
       let name = h < 0.34 ? "g1" : h < 0.68 ? "g2" : "g3";
       if (x === 0 || y === 0 || x === COLS - 1 || y === ROWS - 1) name = "edge";
-      else if (Math.hypot(dx, dy * 0.96) <= 5.1) name = h < 0.5 ? "b1" : "b2";
-      if ((dx === 0 && Math.abs(dy) <= 3) || (dy === 0 && Math.abs(dx) <= 2)) name = "cross";
+      else if (d <= 6.3) name = h < 0.5 ? "b1" : "b2";
+      else if (d <= 7.4) name = "g3";
+      if ((dx === 0 && dy >= -4 && dy <= 4) || (dy === -1 && Math.abs(dx) <= 3)) name = "cross";
       c.fillStyle = k[name]; c.fillRect(x * cw + 1.6, y * ch + 1.6, cw - 3.2, ch - 3.2);
     }
   },
@@ -230,14 +231,14 @@ back("christmas", {
     c.fillStyle = k.snow;
     for (let i = 0; i < 30; i++) { const x = 30 + ((i * 157) % 452), y = 30 + ((i * 263) % 550); if (Math.hypot(x - CX, y - CY) < 205) continue; circle(c, x, y, 3 + (i % 3)); c.fill(); }
     frame(c, k, "frame", 11, 16);
-    for (let i = 0; i < 20; i++) {
-      const a = (i / 20) * TAU; c.save(); c.translate(CX + Math.cos(a) * 158, CY + Math.sin(a) * 158); c.rotate(a + Math.PI / 2 + (i % 2 ? 0.55 : -0.55));
-      c.fillStyle = k[i % 2 ? "holly1" : "holly2"]; c.beginPath(); c.ellipse(0, 0, 40, 15, 0, 0, TAU); c.fill(); c.restore();
+    for (let i = 0; i < 34; i++) {
+      const a = (i / 34) * TAU, r = 158 + (i % 2 ? 9 : -9); c.save(); c.translate(CX + Math.cos(a) * r, CY + Math.sin(a) * r); c.rotate(a + Math.PI / 2 + (i % 2 ? 0.75 : -0.75));
+      c.fillStyle = k[i % 2 ? "holly1" : "holly2"]; c.beginPath(); c.ellipse(0, 0, 46, 18, 0, 0, TAU); c.fill(); c.restore();
     }
     c.fillStyle = k.berry; for (const deg of [30, 150, 270]) for (const [ox, oy] of [[0, 0], [14, 8], [-12, 10]]) { const a = (deg * Math.PI) / 180; circle(c, CX + Math.cos(a) * 158 + ox, CY + Math.sin(a) * 158 + oy, 11); c.fill(); }
     c.fillStyle = k.ribbon; c.strokeStyle = k.ribbonDark; c.lineWidth = 4;
-    const bow = (s) => { c.beginPath(); c.moveTo(CX, 466); c.quadraticCurveTo(CX + s * 70, 430, CX + s * 74, 478); c.quadraticCurveTo(CX + s * 40, 490, CX, 466); c.closePath(); c.fill(); c.stroke(); };
-    bow(1); bow(-1); circle(c, CX, 468, 12); c.fill(); c.stroke();
+    const bow = (s) => { c.beginPath(); c.moveTo(CX, 466); c.quadraticCurveTo(CX + s * 96, 410, CX + s * 100, 486); c.quadraticCurveTo(CX + s * 50, 500, CX, 466); c.closePath(); c.fill(); c.stroke(); };
+    bow(1); bow(-1); circle(c, CX, 468, 15); c.fill(); c.stroke();
     c.fillStyle = k.gold; c.strokeStyle = k.goldEdge; c.lineWidth = 7; c.lineJoin = "round"; star(c, CX, CY - 8, 96, 42, 5); c.fill(); c.stroke();
   },
   shiny: ["gold", "frame"], twinkle: ["snow"],
@@ -250,7 +251,8 @@ back("easter", {
   draw(c, k) {
     c.fillStyle = grad(c, k, "rad", [CX, 280, 10, CX, 300, 430], [[0, "glow"], [1, "dawn"]]); c.fillRect(0, 0, W, H);
     frame(c, k, "frame");
-    c.lineJoin = "round"; c.lineWidth = 5;
+    c.lineJoin = "round"; c.lineWidth = 5; c.lineCap = "round";
+    c.strokeStyle = k.leafEdge; c.lineWidth = 14; c.beginPath(); c.moveTo(CX, 330); c.lineTo(CX, 540); c.stroke(); c.strokeStyle = k.leaf; c.lineWidth = 8; c.stroke(); c.lineWidth = 5;
     c.fillStyle = k.leaf; c.strokeStyle = k.leafEdge;
     for (const s of [-1, 1]) { c.save(); c.translate(CX + s * 116, 468); c.rotate(s * -0.85); c.beginPath(); c.ellipse(0, 0, 102, 24, 0, 0, TAU); c.fill(); c.stroke(); c.restore(); }
     const petal = (a, fill) => {
@@ -347,7 +349,7 @@ export const BACK_FX_FRAG = `
     }
     if (uFx > 2.5 && uFx < 3.5) {
       float tw = 0.5 + 0.5 * sin(uTime * 2.4 + uv.x * 19.0 + uv.y * 27.0);
-      col *= 1.0 + m.g * (tw - 0.35) * 0.9;
+      col *= 1.0 + m.g * (tw - 0.2) * 0.8;
       col += m.g * tw * 0.12;
     }
     if (uFx > 3.5 && uFx < 4.5) {
@@ -356,7 +358,7 @@ export const BACK_FX_FRAG = `
       col += m.r * vec3(0.5, 0.3, 0.05) * (fl - 1.0) * 3.0;
     }
     if (uFx > 4.5) {
-      vec2 cell = floor(uv * vec2(15.0, 17.0));
+      vec2 cell = floor(uv * vec2(17.0, 21.0));
       float h = h21(cell);
       float g = pow(max(sin(uTime * 1.2 + h * 40.0 + tilt * 7.0), 0.0), 10.0);
       col += m.r * (vec3(1.0, 0.9, 0.55) * g * 0.55 + spec * 0.3);

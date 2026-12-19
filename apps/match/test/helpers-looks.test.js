@@ -69,7 +69,8 @@ test("finish: one helper card and one card-back row (no chip lists); Play togeth
   assert.ok(/pendingHelper = shared\.helper/.test(app));
 });
 
-test("card backs are kit items, all open from the start", () => {
-  assert.equal(designItems().length, 4);
-  assert.ok(designItems().every((d) => d.starter && d.swatch));
+test("card backs are kit items: 4 open from the start, 12 earned", () => {
+  assert.equal(designItems().length, 16);
+  assert.equal(designItems().filter((d) => d.starter).length, 4);
+  assert.ok(designItems().every((d) => d.swatch));
 });

@@ -69,3 +69,9 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 | **Shaded voxels without lights** | Each face's brightness (top lighter, sides darker) is baked into vertex colors, props are tilted a little (about 24° down, 22° sideways, toward the board), so unlit materials still look like his voxels. | `FACES`/`SHADE` in `decor-kit.js` |
 | **Pausing and sparing** | Draws at 24 fps, stops when the tab is hidden, draws one still frame with reduced motion; specks (snow, petals, sparks) only drift inside the free regions and fade at their ends. | `mountDecor`, `drift`, `glow` |
 | **Wreath candles by the week** | The Advent wreath lights one more candle each week (three, with the pink one, out of season). | `adventWeek` in `season.js` |
+
+## Card backs (Saints Match)
+| Trick | What it does | Where |
+|---|---|---|
+| **One mask, one shader for twelve backs** | Each back is drawn twice by the same canvas code: in colour, and as a mask (red = gold or foil, green = twinkling or glowing). One small fragment shader reads the mask: foil glints that follow the tilt, water that wobbles the picture, stars that twinkle, a flickering candle, per-tile mosaic glints. No loops, two texture reads. | `card-backs.js` (`BACK_FX_FRAG`, `fx` modes), `card3d.js` |
+| **Card-back preview** | One real card slab in the pop-up's own canvas: tilts, turns over to a saint's face, and turns back (still back with reduced motion). Same textures and shaders as the board. | `previewCardBack` in `card3d.js` |
