@@ -35,3 +35,24 @@ Drawn on the real home page by `docs/wip/nav-header-mock.mjs`. The pink Sticker 
   Five in a row only where there is room: the home page (B) and Sticker World on a wide screen.
 - A feather for Sticker World: yes (it is the fifth thing in the home menu). Diorama: no, it lives in Games: give it the
   home and Games feathers in place of "← Games".
+
+## The tips, as before / after mock-ups (Dec 19; not built, waiting for his picks)
+
+Drawn by `docs/wip/ui-tips-mock.mjs` on the pages from the repo (so pictures from other apps and the lesson list are missing in them).
+
+**1 + 2, home on a phone:** the title readable (it was white on a white cloud) and smaller, the big feather gone: Today's Lesson moves up.
+**3, Today's Lesson:** the title on one line.
+
+![Home and Today's Lesson](../img/ui-tips-home-today.png)
+
+**4, the learning apps' start page:** all 12 (PreK Math, Regroup, Doubles, Fraction Feast, Maps, Measure, Letter Lane, Read Aloud,
+Spelling, Writing Skills, Grammar; Articulate has its own welcome card) show two buttons that start the same lesson ("Keep going" and "Play").
+After: one, bigger. Letter Lane, Read Aloud and Spelling also ask "Who says the sounds?" there: that moves into ⚙️.
+The 8 church games already drop straight into play.
+**6, the face:** as big in the apps as on the hub's pages (and shown with one kid too).
+
+![Start pages](../img/ui-tips-start-pages.png)
+
+**5, Games:** "Menu" becomes a little button that says what it opens.
+
+![Games](../img/ui-tips-games.png)
