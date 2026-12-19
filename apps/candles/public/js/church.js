@@ -742,7 +742,7 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
   const people = new Map();
   // the kinds of people (child = the boy; his models <kind>-kneel/-walk/-idle): those he has made come to pray; until
   // he has made any, stand-ins of every kind do
-  const KINDS = ["child", "child-girl", "man", "woman", "grandfather", "grandmother"];
+  const KINDS = ["child", "child-girl", "man", "woman", "grandfather", "grandmother", ...PRAYERS.map((k) => `pray-${k}`)];
   const hasPose = (k) => !!(models[`${k}-kneel`] || models[`${k}-idle`] || models[`${k}-walk`]);
   const PERSON = KINDS.some(hasPose) ? KINDS.filter(hasPose) : KINDS;
   const BODY = ["#4a6fa5", "#a5574a", "#5f8f4e", "#8a6aa8", "#9a7a3a", "#6e5a7a"];

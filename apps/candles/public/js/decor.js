@@ -17,8 +17,8 @@ export const DECOR_STYLES = ["classic", "wrought", "brass", "ruby", "marble", "b
 // where things go, per room (church.js): the corners at the back (Roman) or the sides of the solea (Byzantine), the floor in
 // front of the racks (low things only), hanging lamps above the racks, banners on the back wall (Roman, chapel)
 const ROOM = {
-  roman: { corner: [20.3, -13.6], front: 10.8, fx: [9.6, 14.6], hang: [[13.5, -4.4, 18.3]], banner: 17.6, sky: true },
-  byzantine: { corner: [22.3, -4.7], front: 10.8, fx: [9.6, 14.6], hang: [[12, -3.8, 18.5], [20, -3.8, 18.5]], banner: 0, sky: false },
+  roman: { corner: [20.9, -13.6], front: 10.8, fx: [9.6, 14.6], hang: [[13.5, -4.4, 18.3]], banner: 17.6, sky: true },
+  byzantine: { corner: [22.4, -4.0], front: 10.8, fx: [9.6, 14.6], hang: [[12, -3.8, 18.5], [20, -3.8, 18.5]], banner: 0, sky: false },
   chapel: { corner: null, front: 10.8, fx: [9.6, 14.6], hang: [[12.5, -4.4, 18.3]], banner: 17.6, sky: true },
 };
 const both = (f) => { f(-1); f(1); };
@@ -46,7 +46,7 @@ const STYLE = {
     hang(k, r, { kind: "bowl", metal: "#d4a63a", hex: "#ffd27a" });
     corners(k, r, (x, z) => { // a stand of sanctuary bells
       P.candelabrum(k, x, z, { h: 3.2, arms: 0, col: "#c49532", trim: "#f0cd68" });
-      k.S(0.5, 8, 0.5, x - 1.2, 3, z, "#c49532"); k.S(0.5, 8, 0.5, x + 1.2, 3, z, "#c49532"); k.S(3.2, 0.5, 0.5, x, 10.6, z, "#f0cd68");
+      k.S(0.5, 8, 0.5, x - 1.0, 3, z, "#c49532"); k.S(0.5, 8, 0.5, x + 1.0, 3, z, "#c49532"); k.S(2.6, 0.5, 0.5, x, 10.6, z, "#f0cd68");
       for (const dx of [-0.9, 0, 0.9]) { k.S(0.2, 1, 0.2, x + dx, 9.6, z, "#8d6718"); k.S(0.9, 0.9, 0.9, x + dx, 8.2, z, "#f0cd68"); k.S(1.4, 0.4, 1.4, x + dx, 7.9, z, "#c49532"); }
     });
     front(k, r, (x) => P.vase(k, x, r.front, { col: "#c49532", leaf: "#2f7a3c", flowers: ["#f6f1e6", "#f2c64d"], h: 2.6 }), [9.6, 14.6]);
@@ -60,7 +60,7 @@ const STYLE = {
     front(k, r, (x) => P.vase(k, x, r.front, { col: "#4e171d", leaf: "#2f7a3c", flowers: ["#d92638", "#e3536a", "#f6f1e6"] }), [9.6, 14.6]);
   },
   marble(k, r) {
-    corners(k, r, (x, z, s) => (r.corner[0] > 20 && !k.byz ? (s < 0 ? P.mary(k, x, z, { s: 1.35, base: 3.4 }) : P.angel(k, x, z, 1.3)) : P.iconStand(k, x, z, { frame: "#d4a63a", robe: "#3d6fc4" })));
+    corners(k, r, (x, z, s) => (r.corner[0] > 20 && !k.byz ? (s < 0 ? P.mary(k, x, z, { s: 1.1, base: 3.4 }) : P.angel(k, x, z, 1.1)) : P.iconStand(k, x, z, { frame: "#d4a63a", robe: "#3d6fc4" })));
     banners(k, r, { col: "#3d6fc4", trim: "#d4a63a", emblem: "lily", ecol: "#ffffff" });
     hang(k, r, { kind: "lantern", metal: "#e8e2d2", glass: "#dfeaff", hex: "#bcd4ff" });
     front(k, r, (x) => P.lilies(k, x, r.front, { h: 5, n: 4 }), [9.6, 14.6]);
@@ -81,8 +81,8 @@ const STYLE = {
     P.rug(k, 0, 4.5, 4.6, 24, "#237a45", "#d4a63a"); P.sparrow(k);
   },
   christmas(k, r) {
-    corners(k, r, (x, z) => P.tree(k, x, z, { h: k.byz ? 12 : 17 }));
-    front(k, r, (x, z, s) => P.crib(k, x, z, { s: 0.85 }), [14.6]);
+    corners(k, r, (x, z) => P.tree(k, x, z, k.byz ? { h: 10, wf: 0.45 } : { h: 17, wf: 0.7 }));
+    front(k, r, (x, z, s) => P.crib(k, x, z, { s: 0.65 }), [14.6]);
     front(k, r, (x) => P.vase(k, x, r.front, { col: "#c8a458", leaf: "#d62828", flowers: ["#d62828", "#e8453f", "#f2c64d"] }), [9.6]);
     banners(k, r, { col: "#a81c2c", trim: "#e8ba42", emblem: "star", ecol: "#fff2b0" });
     if (r.banner) { P.swag(k, -22.5, 22.5, -6, 22.5, -15.3, { sag: 2.2 }); P.swag(k, 6, 22.5, 22.5, 22.5, -15.3, { sag: 2.2 }); P.star(k, 0, 20, -14.9, { s: 1.4, hex: "#fff2b0" }); }
@@ -111,12 +111,13 @@ const STYLE = {
   },
   // ── ten more ──
   advent(k, r) {
-    corners(k, r, (x, z, s) => { // a floor stand with a wreath lying flat: three violet candles and a rose one
-      for (const [dx, dz] of [[-1.2, -1.2], [1.2, -1.2], [-1.2, 1.2], [1.2, 1.2]]) k.S(0.5, 4.8, 0.5, x + dx, 0, z + dz, "#5a4030");
-      k.S(4.4, 0.4, 4.4, x, 4.8, z, "#7a5230");
-      for (let i = 0; i < 18; i++) { const a = (i / 18) * 6.283; k.S(0.95, 0.8, 0.95, x + Math.cos(a) * 2.05, 5.2, z + Math.sin(a) * 2.05, i % 2 ? "#2f7a3c" : "#1f5e2c"); }
-      [["#6b3fa0", -1.6, 0], ["#6b3fa0", 0, -1.6], ["#e58fb3", 1.6, 0], ["#6b3fa0", 0, 1.6]].forEach(([c, dx, dz]) => { k.S(0.7, 3.2, 0.7, x + dx, 5.2, z + dz, c); k.flame(x + dx, 8.5, z + dz, { size: 0.8 }); });
-      k.S(0.8, 0.8, 0.8, x, 5.6, z + 2.25, "#d62828"); k.wall(x, z, 5, 5, "an Advent wreath");
+    corners(k, r, (x, z) => { // a floor stand with a wreath lying flat: three violet candles and a rose one
+      const q = k.byz ? 0.85 : 1;
+      for (const [dx, dz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) k.S(0.5, 4.8, 0.5, x + dx * 1.0 * q, 0, z + dz * 1.0 * q, "#5a4030");
+      k.S(3.6 * q, 0.4, 3.6 * q, x, 4.8, z, "#7a5230");
+      for (let i = 0; i < 16; i++) { const a = (i / 16) * 6.283; k.S(0.9, 0.8, 0.9, x + Math.cos(a) * 1.65 * q, 5.2, z + Math.sin(a) * 1.65 * q, i % 2 ? "#2f7a3c" : "#1f5e2c"); }
+      [["#6b3fa0", -1.2, 0], ["#6b3fa0", 0, -1.2], ["#e58fb3", 1.2, 0], ["#6b3fa0", 0, 1.2]].forEach(([c, dx, dz]) => { k.S(0.7, 3.2, 0.7, x + dx * q, 5.2, z + dz * q, c); k.flame(x + dx * q, 8.5, z + dz * q, { size: 0.8 }); });
+      k.S(0.8, 0.8, 0.8, x, 5.6, z + 1.8 * q, "#d62828"); k.wall(x, z, 4 * q, 4 * q, "an Advent wreath");
     });
     banners(k, r, { col: "#6b3fa0", trim: "#e58fb3", emblem: "candle", ecol: "#fff2b0" });
     hang(k, r, { kind: "lantern", metal: "#4a2c70", glass: "#b894e8", hex: "#d8b4ff" });
@@ -132,7 +133,7 @@ const STYLE = {
   },
   may(k, r) {
     const crown = ["#f4a6c0", "#ffffff", "#f6d44a", "#e87a9a"];
-    corners(k, r, (x, z, s) => (k.byz ? P.iconStand(k, x, z, { frame: "#e87a9a", robe: "#3d6fc4" }) : s < 0 ? P.mary(k, x, z, { crown, s: 1.35, base: 3.2 }) : P.vase(k, x, z, { h: 6, width: 3.2, col: "#e8e2d2", flowers: ["#f4a6c0", "#ffffff", "#e87a9a", "#f6d44a"] })));
+    corners(k, r, (x, z, s) => (k.byz ? P.iconStand(k, x, z, { frame: "#e87a9a", robe: "#3d6fc4" }) : s < 0 ? P.mary(k, x, z, { crown, s: 1.2, base: 3.2 }) : P.vase(k, x, z, { h: 6, width: 3.2, col: "#e8e2d2", flowers: ["#f4a6c0", "#ffffff", "#e87a9a", "#f6d44a"] })));
     banners(k, r, { col: "#3d6fc4", trim: "#f6f1e6", emblem: "rose", ecol: "#ffffff" });
     if (r.banner) { P.swag(k, -22.5, 22.5, -6, 22.5, -15.3, { sag: 2.2, col: "#4c9a55", dots: ["#f4a6c0", "#ffffff"] }); P.swag(k, 6, 22.5, 22.5, 22.5, -15.3, { sag: 2.2, col: "#4c9a55", dots: ["#f4a6c0", "#ffffff"] }); }
     hang(k, r, { kind: "lantern", metal: "#e8e2d2", glass: "#dfeaff", hex: "#bcd4ff" });
@@ -147,22 +148,22 @@ const STYLE = {
     P.rug(k, 0, 4.5, 4.6, 24, "#4b2c70", "#9a8aa8");
   },
   palm(k, r) {
-    corners(k, r, (x, z) => P.palm(k, x, z, { h: k.byz ? 9 : 13, fronds: 8 }));
+    corners(k, r, (x, z) => P.palm(k, x, z, { h: k.byz ? 9 : 13, fronds: 8, reach: k.byz ? 0.6 : 1 }));
     banners(k, r, { col: "#a81c2c", trim: "#d4a63a", emblem: "cross", ecol: "#fff2b0" });
     if (r.banner) { P.swag(k, -22.5, 22.5, -6, 22.5, -15.3, { sag: 2.2, col: "#3f9a48", dots: ["#5ab868"] }); P.swag(k, 6, 22.5, 22.5, 22.5, -15.3, { sag: 2.2, col: "#3f9a48", dots: ["#5ab868"] }); }
     hang(k, r, { kind: "lantern", metal: "#8a5a2a", glass: "#e8d890", hex: "#ffe9a0" });
-    front(k, r, (x) => P.palm(k, x, r.front, { h: 4.5, fronds: 6 }), [9.6, 14.6]);
+    front(k, r, (x) => P.palm(k, x, r.front, { h: 4.5, fronds: 6, reach: 0.55 }), [9.6, 14.6]);
     P.sparrow(k);
   },
   corpus(k, r) {
-    corners(k, r, (x, z) => { P.canopy(k, x, z); P.lilies(k, x, z, { h: 6, n: 4 }); });
+    corners(k, r, (x, z) => { P.canopy(k, x, z, k.byz ? { w: 2.8, d: 3 } : {}); P.lilies(k, x, z, { h: 6, n: 4 }); });
     banners(k, r, { col: "#faf6ec", trim: "#d4a63a", emblem: "sun", ecol: "#e0a826" });
     hang(k, r, { kind: "lampada", metal: "#e3b546", glass: "#fff0c0", hex: "#ffe9a0" });
     both((s) => P.petalCarpet(k, s * 13.8, 11.4, 10.8, 6));
     P.falling(k, 12, [0, 0], [20, 4], [3, 20], ["#f6f1e6", "#e87a9a", "#f2c64d"]);
   },
   harvest(k, r) {
-    corners(k, r, (x, z, s) => { P.sheaf(k, x, z, { h: 12 }); P.pumpkin(k, x - s * 2.2, z + 1.6, 1); P.pumpkin(k, x - s * 3.8, z + 1.9, 0.7, "#d86a1a"); });
+    corners(k, r, (x, z, s) => { P.sheaf(k, x, z, { h: 12 }); if (!k.byz) { P.pumpkin(k, x + s * 1.7, z + 1.4, 1); P.pumpkin(k, x, z + 2.4, 0.7, "#d86a1a"); } });
     banners(k, r, { col: "#9a472a", trim: "#e8c85a", emblem: "wheat" });
     if (r.banner) { P.swag(k, -22.5, 22.5, -6, 22.5, -15.3, { sag: 2.2, col: "#b8782a", dots: ["#e8832a", "#e8c85a", "#8a2a1a"] }); P.swag(k, 6, 22.5, 22.5, 22.5, -15.3, { sag: 2.2, col: "#b8782a", dots: ["#e8832a", "#e8c85a", "#8a2a1a"] }); }
     hang(k, r, { kind: "bowl", metal: "#8a5a2a", hex: "#ffc470" });
@@ -170,7 +171,7 @@ const STYLE = {
     P.falling(k, 12, [0, 0], [20, 4], [3, 20], ["#e8832a", "#c8262f", "#e8c85a"], { size: 0.45 }); P.sparrow(k);
   },
   lourdes(k, r) {
-    corners(k, r, (x, z, s) => P.grotto(k, x, z, { niche: s < 0, s: k.byz ? 0.7 : 1, flip: -s, water: s > 0 }));
+    corners(k, r, (x, z, s) => P.grotto(k, x, z, { niche: s < 0, s: k.byz ? 0.6 : 0.85, flip: -s, water: s > 0 && !k.byz }));
     banners(k, r, { col: "#3d6fc4", trim: "#f6f1e6", emblem: "fleur", ecol: "#ffffff" });
     hang(k, r, { kind: "lantern", metal: "#e8e2d2", glass: "#c8e0ff", hex: "#bcd8ff" });
     front(k, r, (x) => P.lilies(k, x, r.front, { h: 4.5, n: 4, pot: "#8a8d88" }), [9.6, 14.6]);

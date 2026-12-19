@@ -81,24 +81,24 @@ export function candelabrum(k, x, z, { h = 11, col = IRON, trim = GOLD, arms = 2
   k.wall(x, z, 3.2, 3.2, "a candlestick");
 }
 /** A Christmas tree with lights that twinkle and a star. */
-export function tree(k, x, z, { h = 15, lights = ["#ff4a4a", "#ffd75e", "#5ad0ff", "#8aff7a"], ornament = "#e8ba42", star = "#fff2b0", cnt = 12 } = {}) {
+export function tree(k, x, z, { h = 15, wf = 1, lights = ["#ff4a4a", "#ffd75e", "#5ad0ff", "#8aff7a"], ornament = "#e8ba42", star = "#fff2b0", cnt = 12 } = {}) {
   k.S(1.2, 2.2, 1.2, x, 0, z, "#5e3a22"); k.S(3.2, 1.2, 3.2, x, 0, z, "#8a2a2a");
   const tiers = 5;
   for (let i = 0; i < tiers; i++) {
-    const w = 7.2 - i * 1.35, y = 1.6 + (i * (h - 4)) / tiers, hh = (h - 4) / tiers + 1.1;
+    const w = (7.2 - i * 1.35) * wf, y = 1.6 + (i * (h - 4)) / tiers, hh = (h - 4) / tiers + 1.1;
     k.S(w, hh, w, x, y, z, i % 2 ? GREEN_DK : "#2a7a3a"); k.S(w * 0.72, 0.5, w * 0.72, x, y + hh, z, "#3a8a48");
   }
-  for (let i = 0; i < 9; i++) { const a = i * 2.4, lv = i % tiers, r = (7.2 - lv * 1.35) / 2 + 0.1; k.S(0.7, 0.7, 0.7, x + Math.cos(a) * r * 0.85, 2.2 + lv * ((h - 4) / tiers) + 0.5, z + Math.sin(a) * r * 0.85 + (Math.sin(a) > 0 ? 0.3 : 0), i % 2 ? ornament : "#d62828"); }
+  for (let i = 0; i < 9; i++) { const a = i * 2.4, lv = i % tiers, r = ((7.2 - lv * 1.35) * wf) / 2 + 0.1; k.S(0.7, 0.7, 0.7, x + Math.cos(a) * r * 0.85, 2.2 + lv * ((h - 4) / tiers) + 0.5, z + Math.sin(a) * r * 0.85 + (Math.sin(a) > 0 ? 0.3 : 0), i % 2 ? ornament : "#d62828"); }
   k.L(1.5, 1.5, 0.4, x, h - 0.4, z + 0.1, star); k.L(0.5, 3, 0.4, x, h - 1.1, z + 0.1, star); k.L(3, 0.5, 0.4, x, h - 0.1, z + 0.1, star);
   k.halo(x, h + 0.4, z + 0.5, 4.5, "#fff2b0", { fl: 0.1 });
   // twinkling lights: each one swells and shrinks on its own beat
   const bulbs = [];
   for (let i = 0; i < cnt; i++) {
-    const lv = i % tiers, r = ((7.2 - lv * 1.35) / 2) * 0.92, a = i * 2.1 + 0.4, y = 2.0 + lv * ((h - 4) / tiers) + 0.9;
+    const lv = i % tiers, r = (((7.2 - lv * 1.35) * wf) / 2) * 0.92, a = i * 2.1 + 0.4, y = 2.0 + lv * ((h - 4) / tiers) + 0.9;
     bulbs.push({ o: k.BL(0.55, 0.55, 0.55, x + Math.cos(a) * r, y, z + Math.abs(Math.sin(a)) * r + 0.2, lights[i % lights.length]), ph: i * 1.3 });
   }
   k.anims.push((t) => { for (const b of bulbs) { const f = 0.5 + 0.5 * Math.max(0, Math.sin(t * 3.1 + b.ph)); b.o.scale.setScalar(0.28 + 0.6 * f); } });
-  k.wall(x, z, 4.4, 3.4, "a tree");
+  k.wall(x, z, 4.4 * wf, 3.4, "a tree");
 }
 /** The Christmas crib: a little stable, a manger with a glowing bundle, a lamb and a star. */
 export function crib(k, x, z, { s = 1 } = {}) {
@@ -110,8 +110,8 @@ export function crib(k, x, z, { s = 1 } = {}) {
   k.S(2.2 * s, 0.9 * s, 1.2 * s, x, 0.35, z + 0.2, "#7a5230"); k.S(1.9 * s, 0.5 * s, 0.9 * s, x, 1.25 * s, z + 0.2, "#e8c85a"); k.L(1.2 * s, 0.7 * s, 0.7 * s, x, 1.7 * s, z + 0.2, "#fff6d8");
   k.S(1.4 * s, 1.0 * s, 2 * s, x + w * 0.32, 0.35, z + 0.6, "#f4efe4"); k.S(0.9 * s, 0.9 * s, 0.9 * s, x + w * 0.32, 1.3 * s, z + 1.5 * s, "#f4efe4"); // a lamb
   k.S(1.4 * s, 1.0 * s, 2 * s, x - w * 0.32, 0.35, z + 0.6, "#7a6248"); k.S(0.9 * s, 0.9 * s, 0.9 * s, x - w * 0.32, 1.3 * s, z + 1.5 * s, "#7a6248"); // an ox
-  k.L(1.4, 1.4, 0.3, x, ht + 4.2, z + 0.4, "#fff2b0"); k.L(0.4, 3.4, 0.3, x, ht + 3.2, z + 0.4, "#fff2b0"); k.L(3.4, 0.4, 0.3, x, ht + 4.7, z + 0.4, "#fff2b0");
-  k.halo(x, ht + 4.9, z + 0.7, 5, "#fff2b0", { fl: 0.15 }); k.halo(x, 2.1 * s, z + 0.9, 3.4, "#ffe9a0", { fl: 0.06 });
+  k.L(1.2 * s, 1.2 * s, 0.3, x, ht + 3 * s, z + 0.4, "#fff2b0"); k.L(0.4 * s, 3 * s, 0.3, x, ht + 2 * s, z + 0.4, "#fff2b0"); k.L(3 * s, 0.4 * s, 0.3, x, ht + 3.4 * s, z + 0.4, "#fff2b0");
+  k.halo(x, ht + 3.6 * s, z + 0.7, 4 * s, "#fff2b0", { fl: 0.15 }); k.halo(x, 2.1 * s, z + 0.9, 3.4, "#ffe9a0", { fl: 0.06 });
   k.wall(x, z, w + 0.8, d + 0.8, "the crib");
 }
 /** A white statue of Mary on a pedestal in a blue mantle (Roman). `crown`: flowers round her head; `veil`: covered in violet. */
@@ -140,13 +140,13 @@ export function angel(k, x, z, sc = 1) {
 }
 /** The Byzantine icon stand (analogion): a sloped board with a framed icon of the Mother of God, and a candle. */
 export function iconStand(k, x, z, { frame = GOLD, robe = "#9a1f2c", h = 5 } = {}) {
-  k.S(0.6, h, 0.6, x - 1.5, 0, z - 0.8, "#6a4528"); k.S(0.6, h, 0.6, x + 1.5, 0, z - 0.8, "#6a4528"); k.S(0.6, h - 0.4, 0.6, x - 1.5, 0, z + 0.8, "#6a4528"); k.S(0.6, h - 0.4, 0.6, x + 1.5, 0, z + 0.8, "#6a4528");
-  k.S(4, 0.5, 3.2, x, h, z, "#7a5230"); k.S(4.4, 0.4, 0.5, x, h, z + 1.7, frame);
+  k.S(0.6, h, 0.6, x - 1.2, 0, z - 0.8, "#6a4528"); k.S(0.6, h, 0.6, x + 1.2, 0, z - 0.8, "#6a4528"); k.S(0.6, h - 0.4, 0.6, x - 1.2, 0, z + 0.8, "#6a4528"); k.S(0.6, h - 0.4, 0.6, x + 1.2, 0, z + 0.8, "#6a4528");
+  k.S(3.5, 0.5, 3.2, x, h, z, "#7a5230"); k.S(3.8, 0.4, 0.5, x, h, z + 1.7, frame);
   k.S(3.2, 4.2, 0.35, x, h + 0.5, z - 0.3, frame); k.S(2.6, 3.6, 0.4, x, h + 0.8, z - 0.25, "#3b2a1a");
   k.L(1.4, 1.4, 0.4, x, h + 3.0, z - 0.2, "#f2d9a8"); k.S(1.8, 0.4, 0.4, x, h + 4.2, z - 0.2, frame); // a gold halo over her head
   k.S(1.8, 2.0, 0.45, x, h + 1.0, z - 0.2, robe); k.S(0.9, 1.1, 0.5, x, h + 1.0, z - 0.15, "#3d6fc4");
-  k.S(0.9, 1.6, 0.9, x + 2.4, h, z + 0.4, "#c49532"); k.S(0.5, 1.0, 0.5, x + 2.4, h + 1.6, z + 0.4, "#f7ecd2"); k.flame(x + 2.4, h + 2.6, z + 0.4, { size: 0.7 });
-  k.wall(x, z, 5.4, 3.6, "an icon stand");
+  const cx = x + (x < 0 ? -1 : 1) * 2.1; k.S(0.9, 1.6, 0.9, cx, h, z + 0.4, "#c49532"); k.S(0.5, 1.0, 0.5, cx, h + 1.6, z + 0.4, "#f7ecd2"); k.flame(cx, h + 2.6, z + 0.4, { size: 0.7 });
+  k.wall(x, z, 4.6, 3.6, "an icon stand");
 }
 /** A tall standing stone Celtic cross, a ring at the crossing. */
 export function celtic(k, x, z, { h = 11, stone = "#8d9188", moss = "#4a7a4a" } = {}) {
@@ -187,11 +187,11 @@ export function eggs(k, x, z) {
   k.wall(x, z, 3.8, 2.8, "eggs");
 }
 /** A palm: a trunk of blocks with fronds that arch over. */
-export function palm(k, x, z, { h = 8, fronds = 7 } = {}) {
+export function palm(k, x, z, { h = 8, fronds = 7, reach = 1 } = {}) {
   k.S(0.9, 1.6, 0.9, x, 0, z, "#6a4528"); k.S(0.6, h - 1.6, 0.6, x, 1.6, z, "#8a6a3a");
   for (let f = 0; f < fronds; f++) {
     const a = (f / fronds) * 6.283 + 0.3;
-    for (let i = 1; i <= 6; i++) { const r = i * 0.85, y = h - 0.4 + Math.sin(i * 0.55) * 1.6 - i * 0.22; k.S(0.7, 0.4, 0.7, x + Math.cos(a) * r, y, z + Math.sin(a) * r * 0.7, i % 2 ? "#3f9a48" : "#2f7a3c"); }
+    for (let i = 1; i <= 6; i++) { const r = i * 0.85 * reach, y = h - 0.4 + Math.sin(i * 0.55) * 1.6 - i * 0.22; k.S(0.7, 0.4, 0.7, x + Math.cos(a) * r, y, z + Math.sin(a) * r * 0.7, i % 2 ? "#3f9a48" : "#2f7a3c"); }
   }
   k.wall(x, z, 1.4, 1.4, "a palm");
 }
@@ -225,12 +225,12 @@ export function grotto(k, x, z, { niche = true, s = 1, flip = 1, water = false }
   for (let i = 0; i < 5; i++) k.S(0.7, 0.5, 0.7, x + (i - 2) * (W / 5.4), 0.1 + (i % 2) * 0.4, z + 1.7 * s, "#4c9a55"); // ferns at its foot
   if (niche) { k.S(2.4 * s, 0.5, 2, x, 1.6 * s, z - 0.3, "#9a9d96"); mary(k, x, z - 0.3, { s: 0.62 * s, base: 0, y: 2.1 * s, stand: "#9a9d96" }); for (let i = 0; i < 4; i++) k.S(0.5, 0.5, 0.5, x + (i - 1.5) * 0.7, 2.1 * s, z + 0.9, i % 2 ? "#d83b5c" : "#ffffff"); }
   if (water) {
-    const wx = x + flip * (W / 2 + 1.1), ws = [];
-    for (let i = 0; i < 7; i++) ws.push(k.BL(0.5, 0.9, 0.5, wx, 4, z + 1.3, "#9fd4ff"));
+    const wx = x, ws = [];
+    for (let i = 0; i < 7; i++) ws.push(k.BL(0.5, 0.9, 0.5, wx, 4, z + 1.4, "#9fd4ff"));
     k.anims.push((t) => { ws.forEach((o, i) => { const u = (t * 0.9 + i / 7) % 1; o.position.y = 5 - u * 4.6; o.scale.y = 0.6 + 0.4 * (1 - u); }); });
-    k.S(0.9, 4.4, 0.9, wx, 0, z + 0.4, "#7a7d78"); k.S(3.2, 0.3, 2.2, wx, 0, z + 1.4, "#6aa8e8"); k.wall(wx, z + 1, 3.4, 2.6, "a spring");
+    k.S(2.6, 0.5, 1.8, wx, 0, z + 1.9, "#6aa8e8"); k.S(2.9, 0.3, 2.1, wx, 0, z + 1.9, "#9a9d96");
   }
-  k.wall(x, z, W + 0.6, 3.6, "a grotto");
+  k.wall(x, z + (water ? 0.5 : 0), W + 0.6, water ? 4.6 : 3.6, "a grotto");
 }
 /** A flat rug or runner on the floor: nobody trips on it. */
 export function rug(k, x, z, w, d, col, trim = null, y = 0) {
@@ -254,7 +254,7 @@ export function rosaryHang(k, x1, x2, y, z) {
   k.S(0.7, 3.2, 0.5, mx - 0.35, my - 8.0, z, GOLD); k.S(2.2, 0.7, 0.5, mx - 1.1, my - 6.4, z, GOLD);
 }
 /** A canopy on four thin posts (a white and gold tester) over a corner; open at the front so nothing is hidden. */
-export function canopy(k, x, z, { w = 5.4, d = 4.6, h = 12.5, col = "#f6f1e6", trim = GOLD } = {}) {
+export function canopy(k, x, z, { w = 4.2, d = 4.2, h = 12.5, col = "#f6f1e6", trim = GOLD } = {}) {
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) k.S(0.4, h, 0.4, x + (sx * w) / 2, 0, z + (sz * d) / 2, trim);
   k.S(w + 0.9, 0.5, d + 0.9, x, h, z, trim); k.S(w + 0.3, 0.7, d + 0.3, x, h + 0.5, z, col); k.S(w * 0.6, 0.7, d * 0.6, x, h + 1.2, z, col); k.S(0.4, 1.4, 0.4, x, h + 1.9, z, trim);
   for (let i = 0; i < 6; i++) k.S(0.7, 0.9, 0.2, x - w / 2 + (i + 0.5) * (w / 6), h - 0.9, z + d / 2 + 0.55, i % 2 ? col : trim);
@@ -262,8 +262,9 @@ export function canopy(k, x, z, { w = 5.4, d = 4.6, h = 12.5, col = "#f6f1e6", t
 }
 /** A bare wooden cross on a stand, a violet stole over the arm (Lent). */
 export function bareCross(k, x, z, { h = 11 } = {}) {
-  k.S(3, 0.7, 3, x, 0, z, "#5a4030"); k.S(1, h - 0.7, 0.9, x, 0.7, z, "#7a5a3a"); k.S(5, 1, 0.9, x, h - 4.2, z, "#7a5a3a");
-  k.S(1.2, 3.4, 1.1, x + 1.4, h - 7.6, z + 0.1, "#6b3fa0"); k.S(1.2, 3.4, 1.1, x - 1.4, h - 7.6, z + 0.1, "#6b3fa0");
+  const aw = 3.4;
+  k.S(3, 0.7, 3, x, 0, z, "#5a4030"); k.S(1, h - 0.7, 0.9, x, 0.7, z, "#7a5a3a"); k.S(aw, 1, 0.9, x, h - 4.2, z, "#7a5a3a");
+  k.S(1.0, 3.4, 1.1, x + 1.1, h - 7.6, z + 0.1, "#6b3fa0"); k.S(1.0, 3.4, 1.1, x - 1.1, h - 7.6, z + 0.1, "#6b3fa0");
   k.wall(x, z, 3.2, 3.2, "a cross");
 }
 /** A small Lenten bowl: stones, sand and a dry branch. */

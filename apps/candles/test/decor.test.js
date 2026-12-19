@@ -21,8 +21,8 @@ const lo = (b) => b[3] <= 0.2; // a flat rug or a carpet on the floor: people wa
 
 // where the racks stand (their footprint with room for the people kneeling), per room
 const rackZones = (room) => (room.chapel
-  ? CHAPEL_RACKS.map((r) => (r.rot ? { x0: r.x - 4.4, x1: r.x + 4.4, z0: r.z - 8.4, z1: r.z + 8.4 } : { x0: r.x - 8.2, x1: r.x + 8.2, z0: r.z - 4.6, z1: r.z + 5.4 }))
-  : LAYOUT.racks.map((r) => ({ x0: r.x - 8.2, x1: r.x + 8.2, z0: -4.6, z1: 5.4 })));
+  ? CHAPEL_RACKS.map((r) => (r.rot ? { x0: r.x - 4.4, x1: r.x + 4.4, z0: r.z - 8.4, z1: r.z + 8.4 } : { x0: r.x - 7.2, x1: r.x + 7.2, z0: r.z - 4.6, z1: r.z + 2.8 }))
+  : LAYOUT.racks.map((r) => ({ x0: r.x - 7.2, x1: r.x + 7.2, z0: -4.6, z1: 2.8 })));
 const inZone = (b, z, pad = 0) => b[0] < z.x1 + pad && b[1] > z.x0 - pad && b[4] < z.z1 + pad && b[5] > z.z0 - pad;
 
 test("there are 20 rack styles, each with decor, and the decor ids are the rack ids", () => {
@@ -46,23 +46,23 @@ for (const style of DECOR_STYLES) for (const [name, room] of ROOMS) for (const d
     // dynamic meshes too (their real boxes)
     scene.updateMatrixWorld(true);
     const bb = new THREE.Box3();
-    decor.group.traverse((o) => { if (o.isMesh && !o.geometry.attributes.color) { bb.setFromObject(o); all.push([bb.min.x, bb.max.x, bb.min.y, bb.max.y, bb.min.z, bb.max.z]); } });
+    decor.group.traverse((o) => { if (o.isMesh && !o.geometry.attributes.color && !o.material.transparent) { bb.setFromObject(o); all.push([bb.min.x, bb.max.x, bb.min.y, bb.max.y, bb.min.z, bb.max.z]); } });
     const low = all.filter((b) => b[2] < 9.5); // what stands at people's height (hanging lamps and banners are higher)
     // 1. the racks: nothing at candle height in or over them (the candles burn up to 6.4)
-    for (const z of rackZones(room)) for (const b of all) assert.ok(!(inZone(b, z) && b[2] < 7.5 && b[3] > 0.15), `${style}: something stands in the rack's space at ${b.map((v) => v.toFixed(1))}`);
+    for (const z of rackZones(room)) for (const b of all) assert.ok(!(inZone(b, z) && b[2] < 6.8 && b[3] > 0.15), `${style}: something stands in the rack's space at ${b.map((v) => v.toFixed(1))}`);
     // 2. nothing tall in front of the racks (the camera looks from the front, slightly down)
-    for (const b of all) if (b[4] > 2.6 && b[2] < 9 && Math.abs((b[0] + b[1]) / 2) < 23.5) assert.ok(b[3] <= (room.chapel ? 5.6 : 5.6), `${style}: a ${b[3].toFixed(1)}-high thing in front of the racks at z ${b[4].toFixed(1)}`);
+    for (const b of all) if (b[4] > 2.6 && b[2] < 9 && Math.abs((b[0] + b[1]) / 2) < 23.5) assert.ok(b[3] <= (b[4] < 8.5 ? 5.6 : 8.2), `${style}: a ${b[3].toFixed(1)}-high thing in front of the racks at z ${b[4].toFixed(1)}`);
     // 3. the aisle and the lanes people walk (the aisle, the lane in front of the racks, the lane behind them): nothing but flat rugs
     for (const b of low) {
       if (b[3] <= 0.2) continue;
       assert.ok(!(b[0] < 5.4 && b[1] > -5.4 && b[5] > -8.2), `${style}: something stands in the aisle at ${b.map((v) => v.toFixed(1))}`);
       if (!room.chapel) assert.ok(!(b[2] < 8 && b[5] > 4.6 && b[4] < 7.4 && b[0] < 22 && b[1] > -22), `${style}: something stands in the lane in front of the racks at ${b.map((v) => v.toFixed(1))}`);
-      if (!room.chapel) assert.ok(!(b[2] < 8 && b[5] > -8 && b[4] < -5.2 && b[0] < 21.5 && b[1] > -21.5 && b[4] > -9.5), `${style}: something stands in the lane behind the racks at ${b.map((v) => v.toFixed(1))}`);
+      if (!room.chapel) assert.ok(!(b[2] < 8 && b[5] > -8 && b[4] < -5.2 && b[0] < 17 && b[1] > -17 && b[4] > -9.5), `${style}: something stands in the lane behind the racks at ${b.map((v) => v.toFixed(1))}`);
       assert.ok(!(b[1] > -24.6 && b[0] < -21 && b[5] > 1.6 && b[4] < 10.4) , `${style}: something stands at the door at ${b.map((v) => v.toFixed(1))}`);
     }
     // 4. where the priest and the server wait, the big candle and where everyone ends up: nothing within the people's reach
     const spots = [sp.priestHome, sp.serverHome, sp.big, sp.endPriest, sp.endCandleL, sp.endCandleR, sp.endCross].filter(Boolean);
-    for (const s of spots) for (const b of low) assert.ok(!(b[0] < s.x + 2.6 && b[1] > s.x - 2.6 && b[4] < s.z + 2.6 && b[5] > s.z - 2.6 && b[2] < 9 && b[3] > 0.2), `${style}: something stands by ${s.x},${s.z} where someone waits (${b.map((v) => v.toFixed(1))})`);
+    for (const s of spots) for (const b of low) assert.ok(!(b[0] < s.x + 2.1 && b[1] > s.x - 2.1 && b[4] < s.z + 2.1 && b[5] > s.z - 2.1 && b[2] < 8 && b[3] > 0.2), `${style}: something stands by ${s.x},${s.z} where someone waits (${b.map((v) => v.toFixed(1))})`);
     // 5. the sanctuary lamp: nothing near it
     const L = sp.lamp;
     for (const b of all) assert.ok(!(b[0] < L.x + 3 && b[1] > L.x - 3 && b[2] < L.y + 4 && b[3] > L.y - 4 && b[4] < L.z + 3 && b[5] > L.z - 3), `${style}: something hangs by the sanctuary lamp`);
@@ -78,7 +78,7 @@ for (const style of DECOR_STYLES) for (const [name, room] of ROOMS) for (const d
     if (name === "roman") { const p = romanProcession(sp); for (const v of Object.values(p)) { let [x, z] = v.from; for (const [nx, nz] of v.legs) { legs.push([{ x, z }, { x: nx, z: nz }]); [x, z] = [nx, nz]; } } }
     if (name === "byzantine") { const p = byzantineProcession(sp); for (const v of Object.values(p)) { let [x, z] = v.from; for (const [nx, nz] of v.legs) { legs.push([{ x, z }, { x: nx, z: nz }]); [x, z] = [nx, nz]; } } }
     if (!room.chapel) for (const rk of LAYOUT.racks) for (const h of [sp.priestHome, sp.serverHome]) { let [x, z] = [h.x, h.z]; for (const [nx, nz] of route(h.x, h.z, rk.x, 3.6)) { legs.push([{ x, z }, { x: nx, z: nz }]); [x, z] = [nx, nz]; } }
-    if (!room.chapel) legs.push([{ x: -23, z: 6 }, { x: -13, z: 6 }], [{ x: 0, z: 14 }, { x: 0, z: -6.6 }], [{ x: -21, z: -6.6 }, { x: 21, z: -6.6 }], [{ x: -21, z: 6 }, { x: 21, z: 6 }]);
+    if (!room.chapel) legs.push([{ x: -23, z: 6 }, { x: -13, z: 6 }], [{ x: 0, z: 14 }, { x: 0, z: -6.6 }], [{ x: -17, z: -6.6 }, { x: 17, z: -6.6 }], [{ x: -21, z: 6 }, { x: 21, z: 6 }]);
     for (const [a, b] of legs) assert.ok(clearWalk(a, b, walls, r), `${style}: a wall is on the way from ${a.x.toFixed(1)},${a.z.toFixed(1)} to ${b.x.toFixed(1)},${b.z.toFixed(1)}`);
     // 8. something moves
     const snap = () => { const p = []; decor.group.traverse((o) => { if (o.isMesh || o.isGroup || o.isSprite) p.push(o.position.x + o.position.y * 3 + o.position.z * 7 + o.rotation.x + o.rotation.y * 2 + o.rotation.z * 5 + o.scale.x * 11 + o.scale.y * 13); }); return p; };

@@ -37,3 +37,13 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 | **Close view for a moment (games)** | The game camera glides to a named view that fits a few key points (the iconostasis doors and front pews at the Liturgy entrance), then back to the whole room. Screen labels (📌, counters) hide while it moves. | `look("front" \| "full")`, `VIEWS`, `fit()` in `apps/usher/public/js/nave.js` |
 | **Hand-placed crowd** | `stay: true` on a cast member keeps them exactly where set, instead of stepping clear of props. Use it when a scene has many people and they would all get pushed to the edge (the manna family). | `jesse-scenes.js` cast |
 | **Cut away** | Jump from the classroom to a whole other place and back. | `workshop/three/README.md` |
+
+## Church decor (Candle Rack)
+
+| Trick | What it does | Where |
+|---|---|---|
+| **Decor per style, merged** | A rack style dresses the whole church: still things go into two merged meshes (lit + self-lit), so hundreds of blocks cost two draw calls; floor things are handed back as `walls` for walking. No lights of its own, so dark stages stay dark. | `buildDecor`, `apps/candles/public/js/decor*.js` |
+| **Swaying banner, flickering lamp, twinkling lights** | Small real meshes moved by one `anims` list: banner pivots at its rod, flames and glows breathe, tree bulbs swell on their own beats. | `banner`, `hangLamp`, `tree` in `decor-props.js` |
+| **Things falling slowly** | A few unlit chips (petals, leaves, snow) loop top to bottom through a box of air kept behind the racks. | `falling` |
+| **A bird crossing the roof** | A sparrow (flapping wing) crosses once every ~22 s, hidden between. | `sparrow` |
+| **Stars in the open roof** | Twinkling cubes behind the back wall, seen above it; a faint see-through moonbeam. | `vigil` in `decor.js` |

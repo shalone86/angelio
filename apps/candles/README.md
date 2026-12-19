@@ -23,6 +23,13 @@ first, 45% of those in use later: `outLimit`), a warning three before. A 🕯️
 that are out. Tuned in the tests: a slow little one keeps watch about a minute, a quick tapper two or three. The clock counts how long
 you kept watch. **Censer smoke**: a priest's censing pose (his #ccffff censer voxel) puffs incense that rises and fades.
 
+**Rack styles** (20, `public/js/racks.js`; the menu is one row + a grid, locked ones are a surprise): each one has a shape of its own
+(`rack-shapes.js`: finials, garlands, crosses…) and **dresses the church** (`decor.js`, `decor-kit.js`, `decor-props.js`): banners, hanging
+lamps, a Christmas tree and crib, Mary's statue (an icon stand in the Byzantine church), a grotto, petals and leaves falling, a sparrow
+crossing the roof. Christmas, Pascha, Advent and Lent open by themselves in their season. Rules, tested in `test/decor.test.js`: nothing tall in front
+of the racks, nothing in the aisle or the lanes, nothing by the candles, the lamp or where the priest and server wait; floor things are walls for
+walking; matching on both sides; never a light (the dark stages stay dark).
+
 **Where everyone stands** (SPOTS in `public/js/church.js`: where the priest and server wait, the big candle, the lamp,
 where everyone ends up at the start of Mass) can be moved on the Studio's Candle Rack page (angelio.org/studio/candles/),
 which draws this same church; it's saved online and the game reads it at `/api/candles/layout`.
