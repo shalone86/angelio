@@ -91,7 +91,9 @@ test("tagWalk + showWalk show exactly one frame, by distance; no stride falls ba
 test("every game that walks his 3D people steps them by distance (kit/walk.js) and keeps its own identical copy", async () => {
   const fs = await import("node:fs");
   const kit = fs.readFileSync(new URL("../../kit/walk.js", import.meta.url), "utf8");
-  const games = { porter: "gate.js", usher: "nave.js", procession: "road.js", garden: "plot.js", kitchen: "scene.js", candles: "church.js" };
+  // (Procession left this list Dec 19, 2026: its column marches in place on a scrolling road, so it steps to one beat and the helper at
+  // his drawn fps: apps/procession/public/js/gait.js, test/people.test.js)
+  const games = { porter: "gate.js", usher: "nave.js", garden: "plot.js", kitchen: "scene.js", candles: "church.js" };
   for (const [app, file] of Object.entries(games)) {
     const src = fs.readFileSync(new URL(`../../apps/${app}/public/js/${file}`, import.meta.url), "utf8");
     assert.match(src, /from "\.\/kit\/walk\.js"/, `${app} imports kit/walk.js`);

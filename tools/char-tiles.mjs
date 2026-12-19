@@ -37,6 +37,9 @@ export async function charTiles() {
   // Saints Match: the six patron helpers are saints (their own model, the saint's look); the starter is the altar server
   const { HELPERS: MATCH_HELPERS, helperModel, helperLook } = await import("../apps/match/public/js/helpers.js");
   for (const h of MATCH_HELPERS) out.push({ app: "match", id: h.id, name: h.name, vox: helperModel(h), look: helperLook(h) });
+  // Procession: the five advance crew (their own crew-<id> models, each helper's fixed look, in the classic banner's clothes)
+  const { CREW: PROC_CREW } = await import("../apps/procession/public/js/crew.js");
+  for (const c of PROC_CREW) out.push({ app: "procession", id: c.id, name: c.name, vox: `crew-${c.id}-idle`, look: { ...c.look, shirt: "#2e5fa8", dress: "#c8262f", belt: "#f4efe2" } });
   return out;
 }
 

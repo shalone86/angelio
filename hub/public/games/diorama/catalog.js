@@ -536,6 +536,60 @@ export const PIECES = [
     vox: ["match-ashes-bowl"], blurb: "A clay bowl of ashes on a purple Lenten cloth.", sound: "chime",
   },
 
+  // ── From Procession!'s road things (13): market stall, crates and barrel, garland gate, bridge arch, lantern string, feast flag, canopy, Mary's float, luminarias, flower carpet, tilma, lily staff and icon standard. Made in procession-props.js; his upload with the same slug wins. The harvest wagon, sheaves, hay, pumpkins, palms, Advent wreath, star, lanterns, lambs and boat are already here: not made twice. ──
+  {
+    id: "prop-procession-market-stall", name: "Market Stall", category: "props", rarity: "common", procession: "market-stall", fit: [8, 7],
+    vox: ["procession-market-stall"], blurb: "A market stall with a striped awning and a counter full of fruit.", sound: "pop",
+  },
+  {
+    id: "prop-procession-market-crates", name: "Market Crates", category: "props", rarity: "common", procession: "market-crates", fit: [11, 6],
+    vox: ["procession-market-crates"], blurb: "Crates of red, orange and green fruit, a barrel and a basket of apples.", sound: "pop",
+  },
+  {
+    id: "prop-procession-garland-gate", name: "Garland Gate", category: "props", rarity: "special", procession: "garland-gate", fit: [16, 16],
+    vox: ["procession-garland-gate"], blurb: "A stone gate with a green garland, bright flowers and a golden cross.", sound: "chime",
+  },
+  {
+    id: "prop-procession-iron-arch", name: "Bridge Arch", category: "props", rarity: "special", procession: "iron-arch", fit: [14, 10],
+    vox: ["procession-iron-arch"], blurb: "A bridge with an iron arch and three warm lanterns hanging from it.", sound: "chime",
+  },
+  {
+    id: "prop-procession-lantern-string", name: "Lantern String", category: "props", rarity: "special", procession: "lantern-string", fit: [16, 13],
+    vox: ["procession-lantern-string"], blurb: "Seven glowing lanterns on a cord between two tall posts.", sound: "chime",
+  },
+  {
+    id: "prop-procession-feast-flag", name: "Feast Flag", category: "props", rarity: "common", procession: "feast-flag", fit: [7, 14],
+    vox: ["procession-feast-flag"], blurb: "A tall flagpole with a big red flag and a little blue one.", sound: "pop",
+  },
+  {
+    id: "prop-procession-canopy", name: "Procession Canopy", category: "props", rarity: "rare", procession: "canopy", fit: [8, 12],
+    vox: ["procession-canopy"], blurb: "A cream and gold canopy on four poles, to carry over something precious.", sound: "chime",
+  },
+  {
+    id: "prop-procession-mary-float", name: "Mary's Float", category: "props", rarity: "rare", procession: "mary-float", fit: [9, 10],
+    vox: ["procession-mary-float"], blurb: "A flowery float carrying a statue of Mary in blue, with a crown of flowers and stars.", sound: "chime",
+  },
+  {
+    id: "prop-procession-luminarias", name: "Luminarias", category: "props", rarity: "common", procession: "luminarias", fit: [12, 4],
+    vox: ["procession-luminarias"], blurb: "Paper-bag lanterns with little flames, glowing in rows.", sound: "pop",
+  },
+  {
+    id: "prop-procession-flower-carpet", name: "Flower Carpet", category: "props", rarity: "special", procession: "flower-carpet", fit: [14, 1],
+    vox: ["procession-flower-carpet"], blurb: "A carpet made of flower petals, with a golden cross in the middle.", sound: "pop",
+  },
+  {
+    id: "prop-procession-tilma", name: "Tilma Standard", category: "props", rarity: "rare", procession: "tilma", fit: [10, 17],
+    vox: ["procession-tilma"], blurb: "A picture with a teal cloak on a gold pole, with golden rays all around.", sound: "chime",
+  },
+  {
+    id: "prop-procession-lily-staff", name: "Lily Staff", category: "props", rarity: "special", procession: "lily-staff", fit: [6, 14],
+    vox: ["procession-lily-staff"], blurb: "A tall staff with white lilies and a blue ribbon, like St. Joseph's.", sound: "chime",
+  },
+  {
+    id: "prop-procession-icon-standard", name: "Icon Standard", category: "props", rarity: "special", procession: "icon-standard", fit: [4, 15],
+    vox: ["procession-icon-standard"], blurb: "A gold-framed icon on a pole, with two red tassels.", sound: "chime",
+  },
+
   // ── Garden, Nature & Animals (6) ──
   {
     id: "prop-pine", name: "Evergreen Pine", category: "nature", rarity: "common", starter: true,

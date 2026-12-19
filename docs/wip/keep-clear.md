@@ -39,7 +39,10 @@ and for all? Because all my new games and videos use the same characters and cod
 
 ## What it doesn't do (yet)
 
-- Garden Givers, Procession, Convent Kitchen keep their own movement (his call: fine as they are).
+- Garden Givers and Convent Kitchen keep their own movement (his call: fine as they are). **Procession switched (Dec 19, 2026,
+  his note: "walking in procession is glitched")**: the helpers walk through `stepAgents` and every model (helpers, column, wanderers,
+  dogs, cats) turns with `turnToward`; the column marches to one beat and leans into a lane change; walk speeds follow what he drew
+  (`apps/procession/public/js/gait.js`). Not switched there: the wanderers' own paths stay scripted (they don't steer round the helper).
 - Videos: only a set's furniture (`solids`) is gone round. People and props are still only *checked*
   (`node three/dev/collide.cjs`), not avoided.
 - A walker who is truly boxed in by people still slips through them after a moment (never stuck beats never touching).

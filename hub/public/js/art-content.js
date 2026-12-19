@@ -685,6 +685,25 @@ export const CHECKLISTS = [
     ],
   },
   {
+    id: "procession-things", title: "Procession!: road things", game: "Procession!",
+    note: "Things that line the road and ride in the procession in Procession!. The diorama and Sticker World use these, made from blocks (the harvest wagon, sheaves, hay, pumpkins, palms, wreath, star, lanterns, lambs and boat are already in your lists).",
+    items: [
+      { slug: "procession-market-stall", label: "Market Stall", size: [28, 25], download: "procprop:market-stall", note: "A wooden stall with a red and white striped awning, fruit on the counter and a little sign (Market Day)." },
+      { slug: "procession-market-crates", label: "Market Crates", size: [40, 24], download: "procprop:market-crates", note: "Three crates of fruit stacked up, a barrel with iron bands and a basket of green apples on straw (Market Day)." },
+      { slug: "procession-garland-gate", label: "Garland Gate", size: [60, 60], download: "procprop:garland-gate", note: "Two white stone posts and a beam hung with a green garland and flowers, a golden cross over the middle (Parish Town)." },
+      { slug: "procession-iron-arch", label: "Bridge Arch", size: [50, 38], download: "procprop:iron-arch", note: "A stone bridge with a blue iron arch, golden hangers and three glowing lanterns (River Crossing)." },
+      { slug: "procession-lantern-string", label: "Lantern String", size: [60, 48], download: "procprop:lantern-string", note: "Two tall posts with a cord of seven glowing paper lanterns, for the night walk (Candlelight Vigil)." },
+      { slug: "procession-feast-flag", label: "Feast Flag", size: [25, 51], download: "procprop:feast-flag", note: "A tall staff on a stone base with a red flag with a gold border and a white cross, and a blue pennant under it (Feast Procession)." },
+      { slug: "procession-canopy", label: "Procession Canopy", size: [30, 43], download: "procprop:canopy", note: "A cream cloth roof with gold trim and fringe on four gold poles, over a little platform with a red carpet (Golden Standard, Corpus Christi)." },
+      { slug: "procession-mary-float", label: "Mary's Float", size: [34, 38], download: "procprop:mary-float", note: "A cream cart with blue trim, garlands and wheels, carrying a statue of Mary with a flower crown and stars (Marian Banner)." },
+      { slug: "procession-luminarias", label: "Luminarias", size: [44, 16], download: "procprop:luminarias", note: "Two rows of paper bags with small flames in them, on sand (Las Posadas)." },
+      { slug: "procession-flower-carpet", label: "Flower Carpet", size: [52, 36], download: "procprop:flower-carpet", note: "A carpet of petals: a pink and cream border, a diamond and a golden cross with a red middle (Corpus Christi)." },
+      { slug: "procession-tilma", label: "Tilma Standard", size: [36, 64], download: "procprop:tilma", note: "A framed picture with a teal cloak and pink robe on a gold pole, ringed with golden rays (Roses of Guadalupe)." },
+      { slug: "procession-lily-staff", label: "Lily Staff", size: [21, 53], download: "procprop:lily-staff", note: "A tall staff topped with five white lilies and a blue ribbon, on a mound (St. Joseph the Worker)." },
+      { slug: "procession-icon-standard", label: "Icon Standard", size: [16, 56], download: "procprop:icon-standard", note: "A gold-framed icon with a purple field, a halo and a red robe on a pole with two red tassels (Byzantine Imperial)." },
+    ],
+  },
+  {
     id: "bell-tower-ringers", title: "Bell Tower: the ringers", game: "Bell Tower",
     note: "Who rings the bells with you, shown in the corner while you ring and on the home page. Idle only, facing front. St. Cecilia, St. Clare, St. Benedict and St. John Chrysostom ring here too: draw them on the Saints Match lists and they show in both games. Until you upload one, the game shows a stand-in made from your monk, nun or priest model.",
     items: [
