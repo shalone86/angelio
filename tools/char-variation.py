@@ -1750,21 +1750,42 @@ def king_david_idle():
     return h, k, p, in_front(f, harp)
 
 
-def solomon_idle():
-    """King Solomon praying at the Temple (1 Kings 8:22): his man (no beard) in a long crimson royal robe with a gold
-    belt and his Magi crown with a blue jewel, both hands raised up to God."""
-    h, k, p, f = with_hat(lambda: clergy(["#9a1f2a", "#9a1f2a", "#b02a34", "#b02a34"], GOLD), "crown-blue")
+PRAYER_POSES = {  # each arm stays his 3 voxels (2 of sleeve, 1 hand), moved as (dx, dy, dz) from the shoulder; the left arm mirrors it
+    "orans": [(-1, 0, 0), (-2, 0, 0), (-2, 0, 1)],     # the Our Father: arms out to the side, forearms up, open hands
+    "up": [(-1, 0, 0), (-1, 0, 1), (-1, 0, 2)],        # both arms straight up beside the head, hands high
+    "together": [(0, 0, 0), (1, -1, -1), None],        # upper arm down, forearm forward and in: the hands meet at x 3 on the chest
+    "open": [(0, -1, 0), (0, -2, 0), (0, -2, 1)],      # sleeves forward, hands open and turned up in front (offering)
+}
+
+
+def pray(frames, how):
+    """A prayer pose that keeps his arms: each arm is 2 sleeve voxels and a 1-voxel hand (his note, Dec 18). The arm
+    (the outside column from the shoulder down to the hand) is lifted off and put back in the new pose."""
     out = []
-    for fr in f:
-        v = {(x, y, z): c for x, y, z, c in fr}
-        hs = [(x, y, z) for (x, y, z), c in v.items() if c == SKIN and z <= 1]
-        for key in hs: del v[key]
-        xs = [x for x, _, _ in hs]
-        top = head_at(fr)[0]
-        for x, out_x in ((min(xs), min(xs) - 1), (max(xs), max(xs) + 1)):
-            _arm_up(v, out_x, 3, top - 4, top + 1, "#b02a34", 4)
-        out.append([(*key, c) for key, c in v.items()])
-    return h, k, p, out
+    for f in frames:
+        v = {(x, y, z): c for x, y, z, c in f}
+        top = head_at(f)[0]
+        hands = sorted((x, y, z) for (x, y, z), c in v.items() if c == SKIN and z < top - 3)
+        xs = [x for x, _, _ in hands]
+        for side, hx in ((1, max(xs)), (-1, min(xs))):
+            hx, hy, hz = min((h for h in hands if h[0] == hx), key=lambda h: h[2])
+            arm = [(hx, hy, hz + 2), (hx, hy, hz + 1), (hx, hy, hz)]  # shoulder sleeve, lower sleeve, hand
+            cols = [v.pop(a) for a in arm]
+            sx, sy, sz = arm[0]
+            for i, d in enumerate(PRAYER_POSES[how]):
+                if d is None: v[(3, sy - 1, sz - 1)] = SKIN; continue
+                v[(sx - side * d[0], sy + d[1], sz + d[2])] = cols[i] if i < 2 else SKIN
+        out.append([(*k, c) for k, c in v.items()])
+    lo = min(min(x for x, _, _, _ in f) for f in out)
+    ly = min(min(y for _, y, _, _ in f) for f in out)
+    return [[(x - min(lo, 0), y - min(ly, 0), z, c) for x, y, z, c in f] for f in out]
+
+
+def solomon_idle(how="orans"):
+    """King Solomon praying at the Temple (1 Kings 8:22, "he spread out his hands toward heaven"): his man (no beard) in
+    a long crimson royal robe with a gold belt and his Magi crown with a blue jewel, in a prayer pose (PRAYER_POSES)."""
+    h, k, p, f = with_hat(lambda: clergy(["#9a1f2a", "#9a1f2a", "#b02a34", "#b02a34"], GOLD), "crown-blue")
+    return h, k, p, pray(f, how)
 
 
 def elijah_idle():
@@ -1959,7 +1980,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "ruth-idle": ruth_idle, "naomi-idle": naomi_idle, "samuel-idle": samuel_idle, "jesse-idle": jesse_idle,
           "david-young-idle": david_young_idle,
           "manna-father-idle": manna_father_idle, "manna-boy-idle": manna_boy_idle, "manna-girl-idle": manna_girl_idle, "eli-idle": eli_idle,
-          "king-david-idle": king_david_idle, "solomon-idle": solomon_idle, "elijah-idle": elijah_idle, "widow-idle": widow_idle,
+          "king-david-idle": king_david_idle, "solomon-idle": solomon_idle, **{f"pray-{k}": (lambda k=k: solomon_idle(k)) for k in PRAYER_POSES}, "elijah-idle": elijah_idle, "widow-idle": widow_idle,
           "esther-idle": esther_idle, "persian-king-idle": persian_king_idle,
           "east-bishop-liturgy-idle": lambda: with_hat(lambda: recolor_top("east-priest-phelonion-idle", omophorion), "mitre-east")}
 
