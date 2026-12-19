@@ -1,19 +1,20 @@
 # Top bars and the home menu (Dec 19, 2026)
 
-**Status:** on branch `claude/jolly-darwin-hrfflj`, not on main. Done: the kid's face on the right in every app;
-Math's feather gold. Waiting for him: which of the four home menus (or none), and the two feather questions below.
-**Next step:** build the menu he picks in `hub/public/index.html` + `hub.css`; then his answers on the tips.
+**Status:** merged to main Dec 19 (his go-ahead): the kid's face on the right in every app; Math's feather red (his
+pick); the home menu as colored pills on wide screens and feather tiles on phones (his pick: C wide, B phone); a pink
+feather for Sticker World (`hub/public/stickers/icon.svg`).
+**Next step:** mock-ups of the six tips for him to look at (below), then build the ones he picks.
 
-## Done on the branch
+## Done
 
 - **Face on the right** (`kit/kids.js`, `mountFaceButton`): it sat between the feathers; now right, before the menu.
 
   ![The face on the right](../img/nav-face-right.png)
-- **Math's feather is gold** (`hub/public/math/icon.svg`): it was too close to Watch & Sing's orange. Other colors to pick from:
+- **Math's feather is red** (`hub/public/math/icon.svg`, his pick; the sheet shows the colors he chose from):
 
   ![Math colors](../img/nav-math-colors.png)
 
-## The home menu: four ways (mock-ups, not built)
+## The home menu: four ways (he picked C wide, B on phones; built)
 
 Drawn on the real home page by `docs/wip/nav-header-mock.mjs`. The pink Sticker World feather is a mock-up too.
 
@@ -26,7 +27,7 @@ Drawn on the real home page by `docs/wip/nav-header-mock.mjs`. The pink Sticker 
 | **C** Colored pills | Teaches the section colors | Loud; 3 rows on a phone |
 | **D** Feathers in the top bar | No second row at all; same as Sticker World's bar | No words: a new kid can't read it; tight on a phone |
 
-My pick: **B**.
+
 
 ## Open questions (his call)
 
