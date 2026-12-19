@@ -9,6 +9,7 @@ import { INGREDIENTS, STATIONS, ING_MAP } from "./recipes.js";
 import { currentStep, neededIngredients } from "./kitchen.js";
 import { styleById } from "./styles.js";
 import { buildDecor } from "./decor.js";
+import { buildChefSign } from "./chef-signs.js";
 
 const CHAR_SCALE = 0.36; // 8-voxel character -> 2.88 game units tall
 const ING_DIVISOR = 6.0;
@@ -440,7 +441,9 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
   scene.add(chefRoot);
   let chefActor = null;
 
+  let chefSign = null; // the chef's plaque on the back wall (chef-signs.js): swapped when the chef changes
   function setChef(chefObj) {
+    chefSign?.dispose(); chefSign = buildChefSign(THREE, scene, chefObj.id, { closeUp });
     if (chefActor?.group) chefRoot.remove(chefActor.group);
     const look = st.chef?.voxelMap
       ? { ...(chefObj.look ?? {}), voxelMap: { ...(chefObj.look?.voxelMap ?? {}), ...st.chef.voxelMap } }
@@ -1174,6 +1177,7 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
     disposeGroup(stations.skillet.contents);
     disposeGroup(stations.plate.contents);
     decor.dispose();
+    chefSign?.dispose();
     for (const m of matCache.values()) m.dispose?.();
     matCache.clear();
     unitGeo.dispose();

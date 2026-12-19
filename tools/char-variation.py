@@ -2149,7 +2149,9 @@ MAKERS.update({f"pray-{k}-{pose}": (lambda k=k, pose=pose: pray_variant(k, pose)
 
 # ---- Convent Kitchen's chefs (Dec 19, 2026): "<kitchen-chef-ID>-idle" -------------------------------------------
 # In play the cook stands BEHIND the counter: only the head and one row of shoulder show, so a chef is told apart by what is on the
-# head or held up high beside it (x 0 or 6-7), and by the color of the one shoulder row. His heads, faces and hair are kept (markers,
+# head (veil, scarf, mitre, crown) and by the color of the one shoulder row. They hold NOTHING (his review, Dec 19, 2026: "put all
+# their items in the backdrop and not as idling with them"): each saint's sign is a prop in the kitchen's back wall instead
+# (apps/kitchen/public/js/chef-signs.js). Only St. Brigid keeps her cross of rushes (he marked her GOOD). His heads, faces and hair are kept (markers,
 # the game repaints them); habits and held things use fixed colors, so no game look can turn them pink. Built from his models
 # (his nun, monk, woman, man-beard, grandmother), and from the saint variations the kitchen already used.
 KW = dict(W="#d9a65a", w="#8a5a2a", I="#3c4048", i="#8a909c", S="#f6f6f2", R="#d92b3a", r="#f06a7a", G="#3f9a45", g="#7fd070", Y="#e8b838", B="#c9a548",
@@ -2176,52 +2178,52 @@ def _scarf(frames, color, rows=1):
 
 
 def kitchen_chef(kind, pose="idle"):
-    if kind == "sister":  # Sister Teresa: black habit, white coif, a white apron bib, a big wooden spoon held up
+    if kind == "sister":  # Sister Teresa: black habit, white coif, a white apron bib (her wooden spoon is on the wall: chef-signs.js)
         h, k, p, fs = nun("#eeeeee", "#111111", "#1c1c22", "#d8c7a0")
-        return h, k, p, _kitchen_props(_apron(fs, max_z=3), lambda T: _art([".W.", "WwW", "WwW", ".W.", ".w.", ".w.", ".w.", ".w."], 6, T + 3))
-    if kind == "novice":  # Brother Lawrence: a brown habit with a dark rope (never the pale cord that read as pink), a stew pot with the ladle in it
+        return h, k, p, _apron(fs, max_z=3)
+    if kind == "novice":  # Brother Lawrence: a brown habit with a dark rope (never the pale cord that read as pink), (his pot is on the wall)
         h, k, p, fs = monk("#8b5a2b", "#8b5a2b", "#2b1d12")
-        return h, k, p, _kitchen_props(fs, lambda T: _art([".S.", "S.w", "..w", "..w", "iiw", "III", "III", ".I."], 6, T + 4))
-    if kind == "autochop":  # St. Euphrosynos the cook (Orthodox, Sept 11): the three apples from paradise, on a leafy branch
+        return h, k, p, fs
+    if kind == "autochop":  # St. Euphrosynos the cook (Orthodox, Sept 11): (his apple branch is on the wall)
         h, k, p, fs = saint_variant("euphrosynos")
         fs = [[v for v in f if not (v[0] == 0 and v[2] <= 2)] for f in fs]
-        return h, k, p, _kitchen_props(fs, lambda T: _art(["gG", "RG", "gR", "wg", "Rw", ".w", ".w"], 6, T + 2))
-    if kind == "fastcook":  # St. Paschal Baylon: a shepherd as a boy, then an Alcantarine Franciscan brother (gray-brown habit, white cord): his crook
+        return h, k, p, fs
+    if kind == "fastcook":  # St. Paschal Baylon: a shepherd as a boy, then an Alcantarine Franciscan brother (gray-brown habit, white cord); his crook is on the wall
         h, k, p, fs = monk("#8b7e6a", "#8b7e6a", "#f4efe2", BEARD=True)
-        return h, k, p, _kitchen_props(_apron(fs), lambda T: _art(["www", "w.w", "..w", "..w", "..w", "..w", "..w"], 6, T + 3))
-    if kind == "autoskillet":  # St. Lawrence, deacon and martyr: red dalmatic with gold, his gridiron held up with a little flame
+        return h, k, p, _apron(fs)
+    if kind == "autoskillet":  # St. Lawrence, deacon and martyr: red dalmatic with gold, his gridiron is on the wall
         h, k, p, fs = saint_variant("lawrence")
         fs = [[v for v in f if not (v[0] == 0 and v[2] <= 2)] for f in fs]
-        return h, k, p, _kitchen_props(fs, lambda T: _art(["III", "I.I", "III", "I.I", "III", "FOF"], 6, T + 3))
-    if kind == "automeasure":  # St. Hildegard of Bingen: a deep purple veil (her visions), a bunch of healing herbs tied with a cord
+        return h, k, p, fs
+    if kind == "automeasure":  # St. Hildegard of Bingen: a deep purple veil (her visions), her herbs are on the wall
         h, k, p, fs = nun("#eeeeee", "#4a3a78", "#2a2440", "#d8c7a0")
-        return h, k, p, _kitchen_props(fs, lambda T: _art(["pP", "Pp", "gG", "Gg", ".G", "YY", ".w"], 6, T + 3))
-    if kind == "autobake":  # St. Zita, patron of kitchens and servants: a cream headscarf, her round loaf held up and her ring of keys
+        return h, k, p, fs
+    if kind == "autobake":  # St. Zita, patron of kitchens and servants: a cream headscarf, her loaf is on the wall
         h, k, p, fs = saint_variant("zita")
         fs = [[v for v in f if not (v[0] == 0 and v[2] <= 2)] for f in fs]
-        return h, k, p, _kitchen_props(_scarf(fs, "#f4efe2"), lambda T: {**_art(["lll", "LLL", "LLL"], 6, T + 1), **_art(["BB", "B.", "BB", ".B", ".B"], 0, T + 1)})
-    if kind == "autoplate":  # St. Martha, patron of cooks: her ladle held up high, and the dragon she tamed on her shoulder
+        return h, k, p, _scarf(fs, "#f4efe2")
+    if kind == "autoplate":  # St. Martha, patron of cooks: her ladle is on the wall
         h, k, p, fs = saint_variant("martha")
         fs = [[v for v in f if not (v[0] == 0 and v[2] <= 2)] for f in fs]
-        return h, k, p, _kitchen_props(fs, lambda T: _art(["qqq", "QQQ", ".Q.", ".w.", ".w.", ".w.", ".w."], 6, T + 3))
-    if kind == "patient":  # St. Benedict: black habit, gray beard, his Rule (a red book with a gold cross) held up
+        return h, k, p, fs
+    if kind == "patient":  # St. Benedict: black habit, gray beard, his Rule is on the wall
         h, k, p, fs = saint_variant("benedict")
         fs = [[v for v in f if not (v[0] == 0 and v[2] <= 2)] for f in fs]
-        return h, k, p, _kitchen_props(fs, lambda T: _art(["NN", "NY", "NN", "CC"], 6, T + 1))
+        return h, k, p, fs
     if kind == "brigid":  # St. Brigid of Kildare: a white veil over a green Irish mantle, her cross of rushes
         h, k, p, fs = woman_veil("idle", False)
         fs = [[(x, y, z, "#2f8a4c" if c == DRESS else "#f4efe2" if c == BELT else c) for x, y, z, c in f if c != INSIDE] for f in fs]
         return h, k, p, _kitchen_props(_apron(fs, color="#f4efe2", max_z=3), lambda T: _art([".Y.", "YYY", "YWY", ".Y."], 6, T + 2))
-    if kind == "elizabeth":  # St. Elizabeth of Hungary: a princess who fed the poor; a small gold circlet; the bread in her basket turned to roses
+    if kind == "elizabeth":  # St. Elizabeth of Hungary: a princess who fed the poor; a small gold circlet; her roses are on the wall
         h, k, p, fs = read("woman-idle")
         fs = [[(x, y, z, "#8a3f6a" if c == DRESS else "#e8b838" if c == BELT else c) for x, y, z, c in f if c != INSIDE] for f in fs]
-        return h, k, p, _kitchen_props(put_hat(fs, "crown-red"), lambda T: _art(["Rr", "rG", "DD", "DD"], 6, T + 1))
-    if kind == "honoratus":  # St. Honoratus of Arles, patron of bakers: a bishop's mitre and the baker's long peel with a loaf on it
+        return h, k, p, put_hat(fs, "crown-red")
+    if kind == "honoratus":  # St. Honoratus of Arles, patron of bakers: a bishop's mitre; the baker's peel is on the wall
         h, k, p, fs = monk("#efefea", "#efefea", "#c9a548")
-        return h, k, p, _kitchen_props(put_hat(fs, "mitre-west"), lambda T: _art([".l.", "lLl", "WWW", "WWW", ".w.", ".w.", ".w."], 6, T + 3))
-    # anthony: St. Anthony of Padua, Franciscan: the lily and the loaf of "St. Anthony's Bread" for the poor
+        return h, k, p, put_hat(fs, "mitre-west")
+    # anthony: St. Anthony of Padua, Franciscan: the lily and "St. Anthony's Bread" are on the wall
     h, k, p, fs = monk("#5a3b26", "#5a3b26", "#d8c7a0")
-    return h, k, p, _kitchen_props(fs, lambda T: {**_art(["SSS", "SYS", ".S.", ".G.", "gG.", ".G."], 6, T + 3), **_art(["lL", "LL"], 0, T)})
+    return h, k, p, fs
 
 
 KITCHEN_CHEFS = ("sister", "novice", "autochop", "fastcook", "autoskillet", "automeasure", "autobake", "autoplate", "patient",

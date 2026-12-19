@@ -52,7 +52,7 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 | **Things falling slowly** | A few unlit chips (petals, leaves, snow) loop top to bottom through a box of air kept behind the racks. | `falling` |
 | **A bird crossing the roof** | A sparrow (flapping wing) crosses once every ~22 s, hidden between. | `sparrow` |
 | **Stars in the open roof** | Twinkling cubes behind the back wall, seen above it; a faint see-through moonbeam. | `vigil` in `decor.js` |
-| **A sign beside the head** | When a person stands behind a counter, only the head and one row of shoulder show, so what tells them apart is on the head or held up beside it (x 0 or 6–8, high, 2–3 voxels wide, fixed colors, drawn per frame from the crown layer so it bobs with the head). Habits use fixed colors, never the pale cord marker, which lit up reads pink. | `kitchen_chef` in `tools/char-variation.py` (`kitchen-chef-<id>-idle`) |
+| **A sign in the backdrop (not in the hands)** | When a person stands behind a counter, only the head and one row of shoulder show, so what tells them apart is what they WEAR (veil, scarf, mitre, crown, habit color). Held things floated beside the head (his note, Dec 19, 2026), so a chef's item is a small voxel plaque hung in the scene, in one fixed spot, swapped when the chef changes (play: the awning front right of the cook; close view: the back wall). Habits use fixed colors, never the pale cord marker, which lit up reads pink. | `kitchen_chef` in `tools/char-variation.py` (`kitchen-chef-<id>-idle`); `apps/kitchen/public/js/chef-signs.js` (`buildChefSign`, called by `setChef` in `scene.js`) |
 
 ## Kitchen decor (Convent Kitchen)
 

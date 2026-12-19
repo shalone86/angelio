@@ -2,7 +2,7 @@
 // and served automatically through GET /api/art and GET /api/art/vox when he hasn't uploaded a custom
 // replacement in R2 yet. His own R2 upload with the same slug ALWAYS wins.
 
-export const PUBLISHED_VERSION = "var-2026-12-19b";
+export const PUBLISHED_VERSION = "var-2026-12-19c";
 
 const entries = [
   // Shared marker-colored monastic bases

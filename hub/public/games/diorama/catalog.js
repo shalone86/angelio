@@ -518,57 +518,57 @@ export const PIECES = [
     sound: a.sound,
   })),
 
-  // ── From Convent Kitchen (13): the chefs, each with a sign on the head or held up beside it (tools/char-variation.py: kitchen_chef). Hair, skin and eyes are looks. His upload with the same slug wins. ──
+  // ── From Convent Kitchen (13): the chefs, each told apart by what they wear; their sign hangs in the kitchen, not in their hands (tools/char-variation.py: kitchen_chef; apps/kitchen chef-signs.js). Hair, skin and eyes are looks. His upload with the same slug wins. ──
   {
-    id: "kitchen-chef-sister", name: "Sister Teresa with a Spoon", category: "people", rarity: "common",
+    id: "kitchen-chef-sister", name: "Sister Teresa", category: "people", rarity: "common",
     vox: ["kitchen-chef-sister-idle"],
     look: { hair: "#2e1d12", skin: "#efc6a0", eyes: "#3b2414" },
     blurb: "Cooks the parish dinner with a big wooden spoon.", sound: "pop",
   },
   {
-    id: "kitchen-chef-novice", name: "Brother Lawrence with his Pot", category: "people", rarity: "common",
+    id: "kitchen-chef-novice", name: "Brother Lawrence", category: "people", rarity: "common",
     vox: ["kitchen-chef-novice-idle"],
     look: { hair: "#4a2c1a", skin: "#efc6a0", eyes: "#2a1a10" },
     blurb: "Finds God among the pots and pans.", sound: "pop",
   },
   {
-    id: "kitchen-chef-autochop", name: "St. Euphrosynos the Cook", category: "people", rarity: "special",
+    id: "kitchen-chef-autochop", name: "St. Euphrosynos", category: "people", rarity: "special",
     vox: ["kitchen-chef-autochop-idle"],
     look: { hair: "#2e1d12", skin: "#e2b085", eyes: "#2a1a10" },
     blurb: "Brought three apples back from paradise.", sound: "pop",
   },
   {
-    id: "kitchen-chef-fastcook", name: "St. Paschal with his Crook", category: "people", rarity: "special",
+    id: "kitchen-chef-fastcook", name: "St. Paschal", category: "people", rarity: "special",
     vox: ["kitchen-chef-fastcook-idle"],
     look: { hair: "#6b4226", skin: "#f6d7b8", eyes: "#2f6db5" },
     blurb: "A shepherd boy who became the cooks' patron.", sound: "pop",
   },
   {
-    id: "kitchen-chef-autoskillet", name: "St. Lawrence with his Gridiron", category: "people", rarity: "special",
+    id: "kitchen-chef-autoskillet", name: "St. Lawrence", category: "people", rarity: "special",
     vox: ["kitchen-chef-autoskillet-idle"],
     look: { hair: "#8a3b1e", skin: "#f6d7b8", eyes: "#3f7a4a" },
     blurb: "The deacon who joked on the gridiron.", sound: "pop",
   },
   {
-    id: "kitchen-chef-automeasure", name: "St. Hildegard with Herbs", category: "people", rarity: "special",
+    id: "kitchen-chef-automeasure", name: "St. Hildegard", category: "people", rarity: "special",
     vox: ["kitchen-chef-automeasure-idle"],
     look: { hair: "#4a2c1a", skin: "#cf9a6c", eyes: "#3b2414" },
     blurb: "Wrote about healing plants and herbs.", sound: "pop",
   },
   {
-    id: "kitchen-chef-autobake", name: "St. Zita with Loaf and Keys", category: "people", rarity: "rare",
+    id: "kitchen-chef-autobake", name: "St. Zita", category: "people", rarity: "rare",
     vox: ["kitchen-chef-autobake-idle"],
     look: { hair: "#d8d4cc", skin: "#efc6a0", eyes: "#2f6db5" },
     blurb: "Patron of kitchens: angels helped bake her bread.", sound: "pop",
   },
   {
-    id: "kitchen-chef-autoplate", name: "St. Martha with her Ladle", category: "people", rarity: "rare",
+    id: "kitchen-chef-autoplate", name: "St. Martha", category: "people", rarity: "rare",
     vox: ["kitchen-chef-autoplate-idle"],
     look: { hair: "#a8692f", skin: "#f6d7b8", eyes: "#2f6db5" },
     blurb: "Patron of cooks and hosts.", sound: "pop",
   },
   {
-    id: "kitchen-chef-patient", name: "St. Benedict with his Rule", category: "people", rarity: "rare",
+    id: "kitchen-chef-patient", name: "St. Benedict", category: "people", rarity: "rare",
     vox: ["kitchen-chef-patient-idle"],
     look: { hair: "#b3b0aa", skin: "#e2b085", eyes: "#5a3a1e" },
     blurb: "Welcomes every guest as Christ.", sound: "pop",
@@ -586,13 +586,13 @@ export const PIECES = [
     blurb: "Her bread for the poor turned to roses.", sound: "pop",
   },
   {
-    id: "kitchen-chef-honoratus", name: "St. Honoratus the Baker's Patron", category: "people", rarity: "rare",
+    id: "kitchen-chef-honoratus", name: "St. Honoratus", category: "people", rarity: "rare",
     vox: ["kitchen-chef-honoratus-idle"],
     look: { hair: "#8f8f8f", skin: "#efc6a0", eyes: "#5a3a1e" },
     blurb: "Slides loaves from the oven with a long peel.", sound: "pop",
   },
   {
-    id: "kitchen-chef-anthony", name: "St. Anthony with Lily and Bread", category: "people", rarity: "special",
+    id: "kitchen-chef-anthony", name: "St. Anthony of Padua", category: "people", rarity: "special",
     vox: ["kitchen-chef-anthony-idle"],
     look: { hair: "#4a2c1a", skin: "#efc6a0", eyes: "#2a1a10" },
     blurb: "St. Anthony's bread is for the poor.", sound: "pop",

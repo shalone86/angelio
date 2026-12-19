@@ -14,7 +14,7 @@
 - Never generates procedural people; unuploaded characters fall back cleanly to existing `.vox` models (`man-idle`, `server-idle`, etc.).
 
 ## Chefs (Dec 19, 2026)
-The cook stands behind the counter, so only the head and a row of shoulder show: each chef has its own model `kitchen-chef-<id>-idle` (`tools/char-variation.py` → `kitchen_chef`; his heads, faces and hair kept) with a **sign on the head or held up beside it**. The kitchen picks the first model of `models` he has (falls back to his Nun, Monk, the saint models, woman, man).
+The cook stands behind the counter, so only the head and a row of shoulder show: each chef has its own model `kitchen-chef-<id>-idle` (`tools/char-variation.py` → `kitchen_chef`; his heads, faces and hair kept) told apart by what they **wear** (veil, scarf, habit, crown, mitre); they hold nothing. Each chef's **sign** (spoon, pot, branch, crook, gridiron, herbs, loaf, ladle, book, roses, peel, lily) is a small voxel plaque hung on the awning (on the back wall in the close view): `chef-signs.js`, swapped by `setChef`. St. Brigid keeps her cross of rushes in her model. The kitchen picks the first model of `models` he has (falls back to his Nun, Monk, the saint models, woman, man).
 
 | Chef | Sign | Gift | Earned |
 |---|---|---|---|

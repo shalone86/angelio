@@ -325,10 +325,10 @@ test("every chef shows its own kitchen variation first, then the saint's or his 
   }
 });
 
-test("each chef has a sign (what shows over the counter) and is told apart by it", () => {
+test("the newer chefs say what they wear (they hold nothing: their sign hangs in the kitchen, chef-signs.js)", () => {
   const newer = CHEFS.filter((c) => ["brigid", "elizabeth", "honoratus", "anthony"].includes(c.id));
   assert.equal(newer.length, 4);
-  for (const c of newer) assert.ok(c.sign && c.sign.length > 8, `${c.id} says what it holds`);
+  for (const c of newer) assert.ok(c.sign && c.sign.length > 8, `${c.id} says what it wears`);
 });
 
 test("the four newer chefs' gifts are small and exact", () => {

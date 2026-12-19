@@ -3,8 +3,9 @@
 // A sister cooks on first play (his wish, Dec 6 2026): she is first, so a kid with no saved pick gets her.
 // `brothers: true` marks the monks: when a kid picks one, the game's words say "the brothers" (introFor below).
 // `models` is the order to try his voxel models in; each chef shows the first one he has uploaded. The first of each is the game's own
-// `kitchen-chef-<id>-idle` (tools/char-variation.py: kitchen_chef): his heads and faces, plus a sign on the head or held up beside it,
-// because only the head and one row of shoulder show over the counter. `sign` says what that is (README, Drawings checklist).
+// `kitchen-chef-<id>-idle` (tools/char-variation.py: kitchen_chef): his heads and faces, told apart by what they WEAR,
+// because only the head and one row of shoulder show over the counter. They hold nothing: each chef's SIGN (spoon, pot, branch...) hangs
+// in the kitchen's backdrop (chef-signs.js, by chef id). `sign` says what the newer chefs wear (README, Drawings checklist).
 
 import { stageById } from "./stages.js";
 
@@ -143,7 +144,7 @@ export const CHEFS = [
     look: { hair: "#8a3b1e", skin: "#f6d7b8", eyes: "#2f6db5", shirt: "#8a3f6a", dress: "#8a3f6a", belt: "#e8b838", shoes: "#1b1410" },
     blurb: "Her bread turned to roses: every 3rd dish in a row blooms for +25 points!",
     say: "Saint Elizabeth feeds the poor, and every third dish in a row blooms into roses!",
-    sign: "a gold circlet and her basket of roses",
+    sign: "a gold circlet and a plum gown (her basket of roses hangs on the wall)",
   },
   {
     id: "honoratus",
@@ -157,7 +158,7 @@ export const CHEFS = [
     look: { hair: "#8f8f8f", skin: "#efc6a0", eyes: "#5a3a1e", shirt: "#efefea", dress: "#efefea", belt: "#c9a548", shoes: "#1b1410" },
     blurb: "The patron of bakers: the Oven bakes 1.5 times faster!",
     say: "Saint Honoratus, the bakers' patron, slides the loaves in and out of the oven fast!",
-    sign: "a bishop's mitre and a baker's peel with a loaf",
+    sign: "a bishop's mitre and a white alb (his baker's peel hangs on the wall)",
   },
   {
     id: "anthony",
@@ -171,7 +172,7 @@ export const CHEFS = [
     look: { hair: "#4a2c1a", skin: "#efc6a0", eyes: "#2a1a10", shirt: "#5a3b26", dress: "#5a3b26", belt: "#d8c7a0", shoes: "#1b1410" },
     blurb: "St. Anthony's bread is for sharing: every Side Drink is worth +25 more!",
     say: "Saint Anthony shares bread with the poor, and every side drink is worth more!",
-    sign: "a white lily and a loaf of St. Anthony's bread",
+    sign: "a brown Franciscan habit (his lily and bread hang on the wall)",
   },
 ];
 
