@@ -83,8 +83,16 @@ export async function loadModels(names = MODELS) {
   return out;
 }
 
+/** The close view (a kid tapping a chef to see who it is): the camera in front of him at his height, backing off for a narrow picture. */
+export const CLOSE_AT = { x: 0, y: -1.5, z: 5.6 }; // on the floor in front of the counter, clear of the stations
+export function closeShot(at, aspect = 1, { h = 5.2, w = 4.6, fov = 42, lift = 0.12 } = {}) {
+  const half = Math.tan((fov * Math.PI) / 360), dist = Math.max(h / 2 / half, w / 2 / (half * Math.max(0.3, aspect))) * 1.08;
+  const look = { x: at.x, y: at.y + h * 0.42, z: at.z };
+  return { look, pos: { x: look.x, y: look.y + dist * lift, z: look.z + dist * Math.sqrt(1 - lift * lift) }, dist };
+}
+
 // `narrow`: one of two counters side by side (Play together), so a tall thin canvas still fits the whole kitchen across.
-export function createKitchenScene(canvas, { models = {}, onContextLost, narrow = false, styleId = "classic" } = {}) {
+export function createKitchenScene(canvas, { models = {}, onContextLost, narrow = false, styleId = "classic", closeUp = false } = {}) {
   const THREE = window.THREE;
   const st = styleById(styleId).scene;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
@@ -427,7 +435,8 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
 
   // ── 2. CANONICAL CHEF & SERVER (.vox) ──
   const chefRoot = new THREE.Group();
-  chefRoot.position.set(-0.2, 1.08, -3.25);
+  const chefY = closeUp ? CLOSE_AT.y : 1.08; // (the close view: he stands on the floor in front of the counter, facing you)
+  chefRoot.position.set(closeUp ? CLOSE_AT.x : -0.2, chefY, closeUp ? CLOSE_AT.z : -3.25);
   scene.add(chefRoot);
   let chefActor = null;
 
@@ -898,7 +907,12 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
     renderer.setSize(w, h, false);
     const aspect = w / h;
     camera.aspect = aspect;
-    if (aspect < 1) {
+    if (closeUp) {
+      const sh = closeShot(CLOSE_AT, aspect);
+      camera.fov = 42;
+      camera.position.set(sh.pos.x, sh.pos.y, sh.pos.z);
+      camera.lookAt(sh.look.x, sh.look.y, sh.look.z);
+    } else if (aspect < 1) {
       const tanHalfH = Math.tan((56 * Math.PI) / 360);
       const target = { x: 0, y: 0.85, z: 0.45 };
       const pitch = (52 * Math.PI) / 180;
@@ -943,9 +957,9 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
     // Chef hop
     if (chefHop > 0) {
       chefHop = Math.max(0, chefHop - dt * 3.0);
-      chefRoot.position.y = 1.08 + Math.sin(chefHop * Math.PI) * 0.42;
+      chefRoot.position.y = chefY + Math.sin(chefHop * Math.PI) * 0.42;
     } else {
-      chefRoot.position.y = 1.08 + Math.sin(elapsed * 2.5) * 0.04;
+      chefRoot.position.y = chefY + Math.sin(elapsed * 2.5) * 0.04;
     }
 
     // Server slide-in & carry animation

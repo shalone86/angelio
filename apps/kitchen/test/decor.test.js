@@ -77,6 +77,6 @@ test("every decor file is in the service worker, and the style picker is one row
   const sw = fs.readFileSync(new URL("../public/sw.js", import.meta.url), "utf8");
   for (const f of ["decor", "decor-kit", "decor-props", "season"]) assert.ok(sw.includes(`"js/${f}.js"`), `sw.js is missing js/${f}.js`);
   const app = fs.readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
-  assert.ok(/renderUnlockDock\(\{ items: STYLES[^)]*compact: true, surprise: true/.test(app));
+  assert.ok(/renderUnlockPair\([\s\S]*items: STYLES[^)]*kind: "where"[^)]*surprise: true/.test(app));
   assert.ok(/wireUnlockDock\(app, \{ items: STYLES[^)]*surprise: true/.test(app));
 });

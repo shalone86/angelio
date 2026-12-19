@@ -16,7 +16,7 @@ export const CHEFS = [
     icon: "👩‍🍳",
     skill: "Manual Play",
     models: ["kitchen-chef-sister-idle", "nun-idle", "chef-idle", "woman-idle"],
-    look: { hair: "#2b2d42", skin: "#f6d7b8", eyes: "#2a1a10", shirt: "#2b2d42", dress: "#2b2d42", belt: "#f4efe2", shoes: "#1b1410" },
+    look: { hair: "#2e1d12", skin: "#efc6a0", eyes: "#3b2414", shirt: "#2b2d42", dress: "#2b2d42", belt: "#f4efe2", shoes: "#1b1410" },
     blurb: "Standard manual controls across every station.",
     say: "Sister Teresa ties on her apron. God walks among the pots and pans!",
   },
@@ -177,7 +177,7 @@ export const CHEFS = [
 
 /** The chefs as items for the kit's one-row dock and grid (kit/unlocks.js): the dock opens the grid, locked chefs say how to earn them. */
 export const chefItems = () => CHEFS.map((c) => ({
-  id: c.id, category: "chef", name: c.name, short: c.short, icon: c.icon, swatch: c.look.dress, starter: !c.opens,
+  id: c.id, category: "chef", name: c.name, short: c.short, icon: c.icon, swatch: c.look.dress, starter: !c.opens, img: `img/chars/${c.id}.svg`,
   blurb: `${c.skill}: ${c.blurb}`, say: c.say,
   goal: c.opens ? { title: c.skill, text: `Get ${c.opens.stars}★ in ${stageById(c.opens.stage).name}`, stage: c.opens.stage, stars: c.opens.stars } : undefined,
 }));

@@ -17,7 +17,7 @@ import { CHEFS, chefById, chefOpen, chefItems, houseOf, introFor } from "./chefs
 import { STYLES, styleById } from "./styles.js";
 import {
   getUnlockState, isItemOpen, equippedItem, equipItem, createRunTracker,
-  renderUnlockDock, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts,
+  renderUnlockDock, renderUnlockPair, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts,
 } from "./kit/unlocks.js";
 import {
   newGame, tick, tapIngredient, tapStation, measureAdd, measureDump, measurePour,
@@ -120,6 +120,19 @@ async function previewKitchen(canvas, item) {
   raf = requestAnimationFrame(frame);
   return () => { cancelAnimationFrame(raf); scene.dispose(); };
 }
+// Tapping a chef (open or not yet) shows him close, in the real kitchen, so a kid sees exactly who it is. Only his models are fetched.
+async function previewChef(canvas, item) {
+  const ch = chefById(item.id);
+  const models = await loadModels(ch.models);
+  const g = newGame({ stage: STAGES[0], chef: ch, seed: 7 });
+  const scene = createKitchenScene(canvas, { models, styleId: myStyle().id, closeUp: true });
+  scene.setChef(ch);
+  scene.resize();
+  let raf = 0, t0 = performance.now();
+  const frame = (t) => { scene.update(Math.min(0.05, (t - t0) / 1000), g, { highlights: false }); t0 = t; raf = requestAnimationFrame(frame); };
+  raf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(raf); scene.dispose(); };
+}
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 
 const playStage = () => pickPlay({ stages: STAGES, isOpen, starsOf, last: S.settings().lastStage });
@@ -177,11 +190,12 @@ function viewHome(menu = false, silent = false) {
       }).join("")}
     </section>
     ${togetherChip()}
-    ${renderUnlockDock({ items: chefItems(), category: "chef", label: "Your chef", icon: "🥄", S, starsById, compact: true })}
-    ${renderUnlockDock({ items: STYLES, category: "kitchenStyle", icon: "🍳", label: "Kitchen Style", S, starsById, compact: true, surprise: true })}
+    ${renderUnlockPair(
+      { items: chefItems(), category: "chef", label: "Your chef", icon: "🥄", kind: "who", S, starsById },
+      { items: STYLES, category: "kitchenStyle", label: "Your kitchen", icon: "🍳", kind: "where", S, starsById, surprise: true })}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  wireUnlockDock(app, { items: STYLES, category: "kitchenStyle", icon: "🍳", label: "Kitchen Style", S, starsById, preview: previewKitchen, surprise: true }); // (twenty styles: one row, and the ones not earned yet are surprises)
+  wireUnlockDock(app, { items: STYLES, category: "kitchenStyle", icon: "🍳", label: "Your kitchen", kind: "where", S, starsById, preview: previewKitchen, surprise: true }); // (twenty styles: one row, and the ones not earned yet are surprises)
 
   app.querySelectorAll("[data-opt]").forEach((btn) =>
     btn.addEventListener("click", () => {
@@ -192,7 +206,7 @@ function viewHome(menu = false, silent = false) {
     })
   );
 
-  wireUnlockDock(app, { items: chefItems(), category: "chef", label: "Your chef", icon: "🥄", S, starsById,
+  wireUnlockDock(app, { items: chefItems(), category: "chef", label: "Your chef", icon: "🥄", kind: "who", S, starsById, preview: previewChef,
     onPick: (item) => {
       const ch = chefById(item.id);
       S.setSetting("chef", ch.id);
@@ -729,7 +743,7 @@ function viewPlay(stageId) {
       const finishPicks = app.querySelectorAll(".finish .finish-pick");
       const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
       anchor?.insertAdjacentHTML("afterend", stylePickHtml);
-      stylePickCtl = wireFinishUnlockPick(app, { items: STYLES, category: "kitchenStyle", icon: "🍳", label: "Kitchen Style", S, starsById, preview: previewKitchen, surprise: true });
+      stylePickCtl = wireFinishUnlockPick(app, { items: STYLES, category: "kitchenStyle", icon: "🍳", label: "Your kitchen", kind: "where", S, starsById, preview: previewKitchen, surprise: true });
     }
     if (freshStyles.length) {
       mountUnlockReveal(app, { items: freshStyles, S, category: "kitchenStyle", preview: previewKitchen, onEquip: (item) => stylePickCtl?.sync?.(item.id) });

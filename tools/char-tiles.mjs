@@ -1,4 +1,4 @@
-// The pictures of the characters you pick on a game's home screen (Mass Porter's porters, Candle Rack's helpers).
+// The pictures of the characters you pick on a game's home screen (Mass Porter's porters, Candle Rack's helpers, Convent Kitchen's chefs).
 // Each game keeps its own copy in apps/<app>/public/img/chars/<id>.svg (the games are deployed apart, and trip mode saves them).
 // Where the hub already has a baked sticker of that character (hub/public/stickers/vox/), the copy IS that file;
 // the others are baked here from his .vox with the same renderer (tools/vox-stickers.mjs renderVoxSvg) and the `look`
@@ -28,6 +28,9 @@ export async function charTiles() {
   }
   // Candle Rack: the hub has seven of the eight (the altar server is his starter: baked here)
   for (const h of HELPERS) out.push({ app: "candles", id: h.id, name: h.name, ...(h.starter ? { vox: "server-idle", look: h.look } : { sticker: `candle-helper-${h.id}` }) });
+  // Convent Kitchen: the hub has a sticker for all thirteen chefs (kitchen-chef-<id>)
+  const { CHEFS } = await import("../apps/kitchen/public/js/chefs.js");
+  for (const c of CHEFS) out.push({ app: "kitchen", id: c.id, name: c.name, sticker: `kitchen-chef-${c.id}` });
   return out;
 }
 
