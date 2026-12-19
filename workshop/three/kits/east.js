@@ -309,7 +309,7 @@
         "row2-c": { pos: [1.4, 0, 1.4], face: Math.PI }, "row2-d": { pos: [2.6, 0, 1.4], face: Math.PI },
         // Theophany: the water blessing before the icon screen
         "blessing-table": { pos: [-0.95, 0, -1.2] }, "blessing-top": { pos: [-0.95, 0.726, -1.2], face: 0.3 },
-        "priest-blessing": { pos: [-1.05, 0, -1.75], face: 0.2 },
+        "priest-blessing": { pos: [-0.95, 0, -1.95], face: 0 },
       },
       solids: [
         [1.65, -1.9, 0.7, 0.45, 0.85], [0, -2.9, 7.6, 0.25, 3.0], [0, -4.25, 1.0, 0.8, 1.1],
@@ -330,8 +330,8 @@
         dome: { pos: [0.2, 1.5, 2.8], look: [0, 6.8, -0.6] },
         mural: { pos: [0.2, 2.3, 0.6], look: [0, 3.1, -5.8] },
         outside: { pos: [6.8, 3.6, 13.5], look: [0, 3.0, 1.5] },
-        blessing: { pos: [-0.5, 1.6, -0.1], look: [-0.98, 0.9, -1.35] },
-        "blessing-wide": { pos: [0.9, 1.75, 1.7], look: [-0.85, 0.9, -1.45] },
+        blessing: { pos: [-0.4, 1.7, 0.3], look: [-0.95, 0.85, -1.4] },
+        "blessing-wide": { pos: [0.2, 1.9, 1.0], look: [-0.9, 0.9, -1.5] },
       },
       parts: { "church.candles": { fade: 2.5, set(v) { lit = v; } } },
       tick(t, idle) {

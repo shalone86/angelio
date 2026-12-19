@@ -139,6 +139,7 @@
     return cv;
   }
 
+  const tapOf = (a, step) => (Array.isArray(a.tap) ? a.tap[step.i] : a.tap);
   /** One card: a choice, a recap answer or a tray piece. look: idle | read | hover | right | dim. */
   function drawCard(c, r, o) {
     const { lines, font, lh, num, icon, look = "idle", alpha = 1, dx = 0, count } = o;
@@ -298,7 +299,8 @@
     const a = st.ask;
     // ── tap: a ring where to tap, the tap itself, sparkles after
     if (a && a.kind === "tap") {
-      const s = a.steps[0], p = project(cam, o.stageRef.anchor(a.tap), W, H);
+      // (several taps, `tap: [a, b, b]`: the one that is waiting now, else the last one done)
+      const s = a.steps.find((x) => t < x.autoAt) || a.steps[a.steps.length - 1], p = project(cam, o.stageRef.anchor(tapOf(a, s)), W, H);
       if (p.ok) {
         if (live && o.waiting && o.waiting.id === s.id && o.waitedFor > (a.hint ?? 4)) ring(c, p.x, p.y, 38 + Math.sin(o.waitedFor * 5) * 5, smooth((o.waitedFor - (a.hint ?? 4)) / 0.6));
         if (!live) pretend(c, p.x, p.y, t, s.waitAt - 0.2, s.autoAt);
@@ -665,9 +667,10 @@
       if (a && t < a.autoAt && (waiting || playing)) {
         if (a.kind === "tap") {
           ray.setFromCamera({ x: v.px / v.r.width * 2 - 1, y: -(v.py / v.r.height) * 2 + 1 }, stage.camera);
-          const hitBox = stage.target(a.tap), p = project(stage.camera, stage.anchor(a.tap), v.r.width, v.r.height);
+          const cur = a.steps.find((x) => t < x.autoAt) || a.steps[0], what = tapOf(a, cur);
+          const hitBox = stage.target(what), p = project(stage.camera, stage.anchor(what), v.r.width, v.r.height);
           const near = p.ok && Math.hypot(p.x - v.px, p.y - v.py) < Math.max(34, v.r.width * 0.045);   // generous for small fingers
-          if ((hitBox && ray.intersectObject(hitBox).length) || near) return answer(a.steps[0], true);
+          if ((hitBox && ray.intersectObject(hitBox).length) || near) return answer(cur, true);
         }
         if (waiting) { misses.push({ x: v.x, y: v.y, at: performance.now() / 1000 }); return; }
       }

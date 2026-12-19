@@ -161,7 +161,7 @@
       const spoken = s.say ? Math.max(lastWord + 0.35, (s.dur || 0) + 0.1) : 0;
       const A = s.ask;
       const kind = !A ? null : A.tap ? "tap" : A.build ? "build" : A.write ? "teach" : "choose";
-      const n = kind === "build" ? A.build.length : 1;
+      const n = kind === "build" ? A.build.length : kind === "tap" && Array.isArray(A.tap) ? A.tap.length : 1;   // tap: [a, b, b]: several taps, one after another
       const auto = A ? A.auto ?? 1.5 : 0, gap = A ? A.gap ?? 1.2 : 0;
       const dur = A ? spoken + auto + (n - 1) * gap + (A.hold ?? 3) : Math.max(spoken + (s.pad ?? 0.5), s.hold ?? 0);
       const sec = { id: s.id, t0: t, t1: t + dur, words, spoken, audio: s.audio, say: s.say, quote: s.quote, src: s, recapOf: s.recapOf };
@@ -184,6 +184,7 @@
         sec.ask = a; asks.push(a);
         if (A.sound !== "none") steps.forEach((st) => cues.push({ chime: kind === "build" ? 0.75 : 1, t: st.autoAt, from: s.id }));
         if (kind === "build") A.build.forEach((b, i) => cues.push({ place: b.slot, t: steps[i].autoAt, from: s.id }));
+        if (kind === "tap" && A.each) A.each.forEach((e, i) => e && steps[i] && cues.push({ ...e, t: steps[i].autoAt, from: s.id }));   // what each tap does
         if (kind === "teach") cues.push({ write: A.write, text: choices.find((c) => c.right).text, t: a.autoAt, from: s.id });
         if (A.then) cues.push({ ...A.then, t: a.autoAt, from: s.id });
       }
