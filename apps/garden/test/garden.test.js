@@ -364,6 +364,7 @@ test("voxel sticker rendering, byStars stickerBook count, and Option A homes acr
     assert.ok(appSrc.includes("home-head") && appSrc.includes("stage-top") && appSrc.includes("stage-stars"), `${game} renders Option A stage cards`);
     assert.ok(cssSrc.includes("@media (min-width: 1024px)") && cssSrc.includes("main:has(.home-head)"), `${game} scales Option A home cleanly on wide desktop`);
     if (game === "porter") assert.ok(appSrc.includes("Your porter") && appSrc.includes("renderUnlockPair"), "porter's ten porters are one card that opens a grid, beside the gate's card (his choice, Dec 18, 2026; cards Dec 19)");
+    else if (game === "garden") assert.ok(appSrc.includes("Your gardener") && appSrc.includes("renderUnlockPair"), "garden's gardeners are one card that opens a grid, beside the garden's card (Dec 19, 2026)");
     else if (game !== "candles") {
       assert.ok(appSrc.includes("char-dock") && appSrc.includes("char-perk"), `${game} renders Option A char dock`);
     }

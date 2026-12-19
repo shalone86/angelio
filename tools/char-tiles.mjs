@@ -31,6 +31,9 @@ export async function charTiles() {
   // Convent Kitchen: the hub has a sticker for all thirteen chefs (kitchen-chef-<id>)
   const { CHEFS } = await import("../apps/kitchen/public/js/chefs.js");
   for (const c of CHEFS) out.push({ app: "kitchen", id: c.id, name: c.name, sticker: `kitchen-chef-${c.id}` });
+  // Garden Givers: the hub has no sticker of its gardeners, so they are baked here from the model, in the fixed colors of gardeners.js
+  const { GARDENERS, gardenerModel, gardenerColors } = await import("../apps/garden/public/js/gardeners.js");
+  for (const g of GARDENERS) out.push({ app: "garden", id: g.id, name: g.name, vox: gardenerModel(g), look: gardenerColors(g) });
   return out;
 }
 
