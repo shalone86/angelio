@@ -118,11 +118,11 @@ function viewHome(menu = false) {
       </div>
       <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(cur.blurb)}</p>
     </section>
-    ${renderUnlockDock({ items: OUTFITS, category: "outfit", label: "Usher Outfit", S, starsById })}
+    ${renderUnlockDock({ items: OUTFITS, category: "outfit", icon: "👔", label: "Usher Outfit", S, starsById })}
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  wireUnlockDock(app, { items: OUTFITS, category: "outfit", S, starsById, preview: previewOutfit });
+  wireUnlockDock(app, { items: OUTFITS, category: "outfit", icon: "👔", S, starsById, preview: previewOutfit });
   // "Play together": a small chip, a short setup, then a round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
@@ -465,12 +465,12 @@ function viewPlay(stageId) {
       const freshOutfitIds = new Set(freshOutfits.map((x) => x.id));
       let outfitPickCtl = null;
       if (!two) {
-        const outfitPickHtml = renderFinishUnlockPick({ items: OUTFITS, category: "outfit", label: "Pick your Usher Outfit for next time", S, starsById, freshIds: freshOutfitIds });
+        const outfitPickHtml = renderFinishUnlockPick({ items: OUTFITS, category: "outfit", icon: "👔", label: "Pick your Usher Outfit for next time", S, starsById, freshIds: freshOutfitIds });
         if (outfitPickHtml) {
           const finishPicks = app.querySelectorAll(".finish .finish-pick");
           const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
           anchor?.insertAdjacentHTML("afterend", outfitPickHtml);
-          outfitPickCtl = wireFinishUnlockPick(app, { items: OUTFITS, category: "outfit", S, preview: previewOutfit });
+          outfitPickCtl = wireFinishUnlockPick(app, { items: OUTFITS, category: "outfit", icon: "👔", S, preview: previewOutfit });
         }
       }
       if (freshOutfits.length) {

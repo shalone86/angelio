@@ -39,6 +39,8 @@ const VOX_NAMES = {
   "garden-practice-knight": "Practice Knight", "garden-windmill": "Windmill", "garden-scarecrow": "Scarecrow", "garden-wheat-sheaf": "Wheat Sheaf",
   "garden-mushroom": "Red Mushroom", "garden-snail": "Garden Snail", "garden-snowman": "Snowman", "garden-present": "Present",
   "garden-hourglass": "Hourglass",
+  // Candle Rack's church decor (tools/vox-stickers.mjs)
+  "church-crib": "Christmas Crib", "church-roman-mary": "Statue of Mary", "church-grotto": "Lourdes Grotto",
   // Mass Porter's carried props (tools/vox-stickers.mjs)
   "porter-candle-box": "Box of Candles", "porter-book": "Book", "porter-flour-sack": "Sack of Flour",
   // Mass Porter's visitors (tools/vox-stickers.mjs), more things to add.

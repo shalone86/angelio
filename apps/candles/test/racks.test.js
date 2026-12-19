@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { RACKS, rackById, christmasSeason, easterSeason, adventSeason, lentSeason } from "../public/js/racks.js";
+import { RACKS, OLD_GLASS, glassOf, rackById, christmasSeason, easterSeason, adventSeason, lentSeason } from "../public/js/racks.js";
 import * as S from "../public/js/kit/store.js";
 import { createRunTracker, equippedItem, equipItem, isItemOpen } from "../public/js/kit/unlocks.js";
 
@@ -99,4 +99,19 @@ test("Christmas and Pascha, Advent and Lent open for everyone in their season, a
   const none = { state: { earned: {}, stats: {} }, starsById: () => 0 };
   for (const id of ["christmas", "pascha", "advent", "lent"]) assert.equal(isItemOpen(rackById(id), none), Boolean(rackById(id).season(new Date())), `${id}: open by the calendar`);
   assert.equal(isItemOpen(rackById("may"), none), false);
+});
+
+test("each style's tile shows little candles in that style's glass colors, drawn into its swatch", () => {
+  const church = fs.readFileSync(new URL("../public/js/church.js", import.meta.url), "utf8");
+  // the older ten colors are copied from church.js: they must agree
+  const block = church.slice(church.indexOf("const GLASS_PALETTES = {"), church.indexOf("const RACK_WAX"));
+  for (const [id, cols] of Object.entries(OLD_GLASS)) assert.ok(block.includes(`${id}: ${JSON.stringify(cols).replace(/,/g, ", ")}`), `${id} glass colors match church.js`);
+  for (const r of RACKS) {
+    assert.equal(glassOf(r.id).length, 3, `${r.id} has three glass colors`);
+    assert.ok(r.swatch.startsWith('url("data:image/svg+xml,'), `${r.id} swatch starts with the candles picture`);
+    assert.ok(r.swatch.includes("linear-gradient("), `${r.id} keeps its own gradient under the candles`);
+    const svg = decodeURIComponent(r.swatch.slice(r.swatch.indexOf(",") + 1, r.swatch.indexOf('")')));
+    for (const c of glassOf(r.id)) assert.ok(svg.includes(`fill="${c}"`), `${r.id} draws ${c}`);
+    assert.ok(!/[<>]/.test(r.swatch), `${r.id} swatch is safe inside a style attribute`);
+  }
 });

@@ -285,8 +285,12 @@ export function star(k, x, y, z, { s = 1, hex = "#e8f0ff" } = {}) {
   k.L(0.4 * s, 2.2 * s, 0.25, x, y - 1.1 * s, z, hex, 0.785); k.L(2.2 * s, 0.4 * s, 0.25, x, y - 0.2 * s, z, hex, 0.785);
 }
 /** A few specks of dust drifting in a sunbeam. */
-export function motes(k, [cx, cy, cz], [rx, ry, rz], n = 14) {
-  const ms = []; for (let i = 0; i < n; i++) ms.push({ o: k.BL(0.2, 0.2, 0.2, cx, cy, cz, i % 3 ? "#ffe9b0" : "#ffffff"), a: k.rnd() * 6, b: k.rnd() * 6, s: 0.25 + k.rnd() * 0.4 });
+export function motes(k, [cx, cy, cz], [rx, ry, rz], n = 4) {
+  const ms = []; for (let i = 0; i < n; i++) {
+    const o = k.BL(0.11, 0.11, 0.11, cx, cy, cz, i % 3 ? "#ffe9b0" : "#ffffff");
+    o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.4; // quiet: few, tiny, faint (his note: "dust is too much")
+    ms.push({ o, a: k.rnd() * 6, b: k.rnd() * 6, s: 0.2 + k.rnd() * 0.3 });
+  }
   k.anims.push((t) => { for (const m of ms) m.o.position.set(cx + Math.sin(t * m.s + m.a) * rx, cy + Math.sin(t * m.s * 0.7 + m.b) * ry, cz + Math.cos(t * m.s * 0.8 + m.a) * rz); });
 }
 /** Petals, leaves or snow falling slowly through a box of air; they restart at the top. */

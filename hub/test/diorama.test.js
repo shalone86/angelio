@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import worker from "../worker/index.js";
 import {
   GRID, STAGE_BOX_COST, mysteryBoxCost, CATEGORIES, BASES, DEFAULT_BASES, STARTER_BASE_IDS, PIECES, STARTER_IDS,
-  pieceById, baseById, cleanScene, mergeBases, isLightPiece,
+  pieceById, baseById, cleanScene, mergeBases, isLightPiece, SEASON_PIECES,
 } from "../public/games/diorama/catalog.js";
 import { ANIMAL_VARIANTS, animalVariantById } from "../public/games/diorama/animals.js";
 import {
@@ -18,7 +18,7 @@ const memStore = (init = {}) => {
   return { m, getItem: (k) => m[k] ?? null, setItem: (k, v) => { m[k] = String(v); } };
 };
 
-test("diorama catalog has 169 pieces (including 21 Mass Porter people, 13 Candle Rack people, 30 animal variants, 26 kitchen foods, 8 Bell Tower pieces, 25 Garden Givers props, 11 things to carry and 5 decorations), 15 worlds (chapel, meadow, theater free), valid categories, and clean merge", () => {
+test("diorama catalog has 172 pieces (including 21 Mass Porter people, 13 Candle Rack people, 30 animal variants, 26 kitchen foods, 8 Bell Tower pieces, 25 Garden Givers props, 3 church decor props, 11 things to carry and 5 decorations), 15 worlds (chapel, meadow, theater free), valid categories, and clean merge", () => {
   assert.equal(GRID, 8);
   assert.equal(STAGE_BOX_COST, 120);
   assert.equal(BASES.length, 15);
@@ -29,11 +29,11 @@ test("diorama catalog has 169 pieces (including 21 Mass Porter people, 13 Candle
     assert.ok(b.name && b.short && b.emoji && b.backdropSlug && b.style && b.palette?.sky && b.palette?.tileA);
   }
 
-  assert.equal(PIECES.length, 169);
+  assert.equal(PIECES.length, 172);
   assert.equal(PIECES.filter((p) => p.food).length, 26);
   assert.equal(PIECES.filter((p) => p.item).length, 13);
   assert.equal(STARTER_IDS.length, 6);
-  assert.equal(new Set(PIECES.map((p) => p.id)).size, 169);
+  assert.equal(new Set(PIECES.map((p) => p.id)).size, 172);
   const catIds = new Set(CATEGORIES.map((c) => c.id).filter((id) => id !== "all"));
   for (const p of PIECES) {
     assert.ok(catIds.has(p.category), `${p.id} category ${p.category}`);
@@ -79,7 +79,7 @@ test("Prize Box unlocks every figurine, world (12) and drawn pose with zero dupl
   assert.equal(wCheck.ok, true);
   assert.equal(wCheck.free, true);
   assert.equal(wCheck.reason, "welcome");
-  assert.equal(wCheck.remaining, 175);
+  assert.equal(wCheck.remaining, 178);
 
   const wOpen = openPrizeBox(bells, dio, () => 0.2);
   assert.equal(wOpen.ok, true);
@@ -97,7 +97,7 @@ test("Prize Box unlocks every figurine, world (12) and drawn pose with zero dupl
   // Give enough bells for all remaining 158 boxes (pieces + worlds) and 2 drawn poses
   const poseRewards = [{ body: "child", pose: "wave" }, { body: "child", pose: "peek" }];
   let price = 0;
-  for (let n = 0; n < 176; n++) price += mysteryBoxCost(n);
+  for (let n = 0; n < 179; n++) price += mysteryBoxCost(n);
   bells = { bells: price, earned: price, spent: 0 };
   let step = 0;
   let sawBase = false, sawPiece = false, sawPose = false;
@@ -117,7 +117,7 @@ test("Prize Box unlocks every figurine, world (12) and drawn pose with zero dupl
   assert.equal(bells.bells, 0);
   assert.equal(bells.spent, price);
   assert.deepEqual([...dio.poses.child].sort(), ["peek", "wave"]);
-  assert.equal(new Set(dio.unlocked).size, 169);
+  assert.equal(new Set(dio.unlocked).size, 172);
   assert.equal(new Set(dio.unlockedBases).size, 15);
   assert.equal(canOpenBox({ bells: 500, earned: 500, spent: 0 }, dio).reason, "complete");
   assert.equal(openPrizeBox({ bells: 500, earned: 500, spent: 0 }, dio).ok, false);
@@ -251,9 +251,9 @@ test("topWorldTabs prioritizes populated and most-viewed unlocked worlds while k
   assert.equal(tabs.length, 3);
 });
 
-test("demoDiorama unlocks all 169 pieces and 15 worlds with valid seeded builds", () => {
+test("demoDiorama unlocks all 172 pieces and 15 worlds with valid seeded builds", () => {
   const demo = demoDiorama(BASES);
-  assert.equal(demo.unlocked.length, 169);
+  assert.equal(demo.unlocked.length, 172);
   assert.equal(demo.unlockedBases.length, 15);
   assert.equal(demo.welcomeClaimed, true);
   assert.deepEqual(topWorldTabs(demo, BASES, 3).map((b) => b.id), ["chapel", "fuji", "moon"]);
@@ -287,7 +287,7 @@ test("three free scenes for new saves and for older one-scene saves; purchases s
   assert.equal(setBase(fresh, "meadow").ok, true);
   assert.equal(placePiece(fresh, "meadow", "parish-boy", 1, 1).ok, true);
   const rewards = canOpenBox({ bells: 0 }, fresh);
-  assert.equal(rewards.remaining, 175);
+  assert.equal(rewards.remaining, 178);
 
   // The tour flag survives saving and opening a box.
   const seen = { ...fresh, tourSeen: true };
@@ -440,6 +440,28 @@ test("Garden Givers' props and animals are in the diorama on checklist slugs, ma
   // the front of the sunflower (its face) is toward the viewer: y = 0 is the front
   const sun = gardenVox("sunflower").voxels, face = sun.filter(([, , , c]) => c === "#522f15");
   assert.ok(Math.min(...face.map((v) => v[1])) === 0, "the flower's face is at the front");
+});
+
+test("Candle Rack's crib, Mary statue and grotto are in the diorama on checklist slugs, made in code until he uploads his", async () => {
+  const { CHURCH_KINDS, churchVox } = await import("../public/games/diorama/church-props.js");
+  const { CHECKLISTS } = await import("../public/js/art-content.js");
+  const items = CHECKLISTS.filter((l) => l.game === "Candle Rack").flatMap((l) => l.items);
+  const pieces = PIECES.filter((p) => p.church);
+  assert.deepEqual(pieces.map((p) => p.church).sort(), [...CHURCH_KINDS].sort());
+  for (const p of pieces) {
+    assert.equal(p.id, `prop-church-${p.church}`);
+    const it = items.find((i) => i.slug === p.vox[0]);
+    assert.ok(it, `${p.id} uses checklist slug ${p.vox[0]}`);
+    assert.equal(it.download, `churchprop:${p.church}`);
+    const v = churchVox(p.church);
+    assert.ok(v.voxels.length > 300 && v.voxels.length < 4000, `${p.church} is light for phones (${v.voxels.length})`);
+    assert.ok(v.voxels.every(([x, y, z, c]) => x >= 0 && y >= 0 && z >= 0 && x < v.size[0] && y < v.size[1] && z < v.size[2] && /^#[0-9a-f]{6}$/.test(c)), `${p.church} voxels in bounds`);
+    assert.ok(v.voxels.some(([, , z]) => z === 0), `${p.church} stands on the ground`);
+    assert.ok(p.fit && p.blurb && p.category === "props", p.id);
+  }
+  // the tree, the Advent wreath and the manger already exist as Seasons items: not made twice
+  assert.ok(!CHURCH_KINDS.some((k) => ["tree", "wreath", "advent-wreath", "manger"].includes(k)));
+  for (const id of ["season-christmas-tree", "season-advent-wreath", "season-manger"]) assert.ok(SEASON_PIECES.some((p) => p.id === id), id);
 });
 
 test("new light props, per-piece glow brightness, and per-world moods persist cleanly", async () => {

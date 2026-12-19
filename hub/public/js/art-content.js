@@ -138,9 +138,17 @@ export const CHECKLISTS = [
       { slug: "church-door", label: "Door", size: [16, 32], note: "Frame 1 shut, frame 2 open (the drafts come in)." },
       { slug: "church-pew", label: "Pew", size: [32, 16], note: "Seen from the front or the side, your pick." },
       { slug: "church-roman-crucifix", label: "Crucifix", size: [16, 32] },
-      { slug: "church-roman-mary", label: "Mary statue", size: [16, 32], note: "The votive rack stands in front of her." },
+      { slug: "church-roman-mary", label: "Mary statue", size: [16, 32], download: "churchprop:mary", note: "The votive rack stands in front of her. The white statue in the blue mantle; also a piece in the Voxel Diorama." },
       { slug: "church-roman-altar-rail", label: "Altar rail", size: [32, 16] },
       { slug: "church-roman-ambo", label: "Ambo", size: [16, 16], note: "With its cloth. " + SEASON },
+    ],
+  },
+  {
+    id: "candle-rack-decor", title: "Candle Rack: church decor", game: "Candle Rack",
+    note: "Pieces that dress the church in some of the rack styles. The diorama and Sticker World use these, made from the game's blocks (the Christmas tree, the Advent wreath and the manger are already in your Seasons list). Download one, change it in MagicaVoxel and upload it with the same name: the Voxel Diorama uses yours.",
+    items: [
+      { slug: "church-crib", label: "Christmas crib", size: [16, 24], download: "churchprop:crib", note: "The little stable with the manger, an ox and a lamb, and a star (Christmas style)." },
+      { slug: "church-grotto", label: "Lourdes grotto", size: [16, 32], download: "churchprop:grotto", note: "Grey rock, Our Lady in her niche, flowers and ferns (Lourdes style). Three voxels to a block (it is big). The Mary statue is in the Roman church list." },
     ],
   },
   {

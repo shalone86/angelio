@@ -9,6 +9,7 @@ import { animalVariantById, buildAnimalGroup } from "./animals.js";
 import { itemModel } from "./items.js";
 import { belfryModel } from "./belfry-props.js";
 import { gardenModel, voxModel } from "./garden-props.js";
+import { churchVox } from "./church-props.js";
 import { carryVox } from "../../js/carry-props.js";
 import { HAND_MARKER, bodyOf, ownPoseOf, poseModel } from "./poses.js";
 import { holdSize, canStack } from "./rules.js";
@@ -508,6 +509,10 @@ function buildInner(piece, models, mats, { pose = null } = {}) {
   if (!inner && piece.garden) { // Garden Givers' scenery props and animals, made in code until he uploads his
     const m = gardenModel(piece.garden);
     if (m) inner = meshFromVox(piece.vox?.[0] ?? `garden-${piece.garden}`, m, piece, mats);
+  }
+  if (!inner && piece.church) { // Candle Rack's crib, Mary's statue and the Lourdes grotto, made in code until he uploads his
+    const m = voxModel(churchVox(piece.church));
+    if (m) inner = meshFromVox(piece.vox?.[0] ?? `church-${piece.church}`, m, piece, mats);
   }
   if (!inner && piece.carry) { // Mass Porter's carried props (box of candles, book, sack of flour), made in code until he uploads his
     const m = voxModel(carryVox(piece.carry));

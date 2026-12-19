@@ -20,7 +20,18 @@ def chunks(b, i, end):
     return out
 
 
+KNEEL_FROM_POSES = False  # on while a Candle Rack person is made: "<body>-kneel" then means frame 5 (index 4) of his "<body>-poses"
+
+
 def read(name):
+    global KNEEL_FROM_POSES
+    if KNEEL_FROM_POSES and name.endswith("-kneel"):  # his full animation set, not the old one-pose kneel (Dec 19, 2026)
+        base = name[:-len("-kneel")]
+        fs = (man_beard_poses() if base == "man-beard" else read(base + "-poses"))[3]
+        KNEEL_FROM_POSES = False
+        try: h, k, p, _ = read(name)  # (his old one-frame kneel file is only the template: one model, his palette)
+        finally: KNEEL_FROM_POSES = True
+        return h, k, p, [fs[4]] * len(_)  # (frame 5 of his poses; the old file has two frames, so it is repeated)
     b = open(os.path.join(VOX, name + ".vox"), "rb").read()
     kids = chunks(b, 20, len(b))
     pal = None
@@ -1898,7 +1909,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
 # ---- Candle Rack (Dec 18, 2026): "Your helper" and the people who come to pray -----------------------------------
 # The game looks from the front and a little above, chest-up, so what tells a helper apart is on the head, the shoulders
 # or held up high (x 0 or 6-7, beside the head). Heads, faces and hair are his; clothes and held things change.
-def _server_dressed(pose, cassock, girl=False, props=None, alb=None):
+def _server_dressed(pose, cassock, girl=False, props=None, alb=None, after=None):
     """His altar server (server-idle/-walk/-light) in another cassock; girl: his girl's head and hair on the same body.
     props(T, f) gives what the helper holds (T: the crown's layer), added to every frame."""
     head_b, kids, pal, fs = read(f"server-{pose}")
@@ -1916,6 +1927,7 @@ def _server_dressed(pose, cassock, girl=False, props=None, alb=None):
                 dz = z - gt + T
                 if dz >= T - 3 or (dz == T - 4 and c == HAIR and (x, y, dz) not in v): v[(x, y, dz)] = c
         for (x, y, z), c in (props(T, f) if props else {}).items(): v[(x, y, z)] = c
+        if after: after(v, T)  # (repaint what is there: a hairband)
         out.append([(*k, c) for k, c in v.items()])
     return head_b, kids, pal, out
 
@@ -1930,10 +1942,12 @@ def _taper_up(x, T, lo, col=WAX):
 
 
 def candle_helper(kind, pose="idle"):
-    if kind == "girl":  # his girl's hair beside her face tells her from the boy at once
-        # (and a big red bow on the crown: from above the hair is most of what shows)
-        return _server_dressed(pose, "#111111", girl=True, props=lambda T, f: {(2, 3, T + 1): "#d92b3a", (2, 3, T + 2): "#d92b3a", (5, 3, T + 1): "#d92b3a", (5, 3, T + 2): "#d92b3a",
-                                                                              (3, 3, T + 1): "#f2c94c", (4, 3, T + 1): "#f2c94c"})
+    if kind == "girl":  # his girl's hair beside her face tells her from the boy at once; a flat red hairband over the crown and down both sides
+        # (Dec 19, 2026: the two upright red blocks read as horns. Nothing stands up now: the band only repaints hair already there)
+        def band(v, T):
+            for k in [(x, 3, T) for x in range(2, 6)] + [(x, 3, z) for x in (1, 6) for z in (T - 1, T - 2)]:
+                if v.get(k) == HAIR: v[k] = "#d92b3a"
+        return _server_dressed(pose, "#111111", girl=True, after=band)
     if kind == "bell":  # a blue alb and a brass handbell held up beside the head
         return _server_dressed(pose, "#111111", alb="#5b8fd9", props=lambda T, f: {**{(7, 2, z): "#6b4226" for z in (T - 3, T - 2)}, **{(x, y, z): "#e8b838" for x in (6, 7) for y in (1, 2, 3) for z in (T - 1, T)},
                                                                                  **{(x, y, T - 1): "#c9a548" for x in (6, 7) for y in (1, 3)}, (7, 2, T + 1): "#f6d76a"})
@@ -1967,8 +1981,16 @@ def candle_helper(kind, pose="idle"):
 HELPERS = ("girl", "bell", "sacristan", "sister", "grandmother", "deacon", "old")
 
 
-# People who come to pray (seen from behind and above: a hat, a kerchief, a hood, a pack on the back)
+# People who come to pray (seen from behind and above: a kerchief, a veil, a vest, a pack on the back). Women's kerchiefs and veils
+# stay; no man wears a hat in church (his answer, Dec 19, 2026). Their kneel is frame 5 of his "<body>-poses" (the game bows the head).
 def pray_variant(kind, pose="idle"):
+    global KNEEL_FROM_POSES
+    KNEEL_FROM_POSES = pose == "kneel"
+    try: return _pray_variant(kind, pose)
+    finally: KNEEL_FROM_POSES = False
+
+
+def _pray_variant(kind, pose="idle"):
     if kind == "mother":  # his woman in a blue kerchief with white dots
         h, k, p, fs = read(f"woman-{pose}")
         return h, k, p, [[(x, y, z, ("#fbf8ee" if (x + y + z) % 5 == 0 else "#2e5fa8") if c == HAIR and not (y == min(q[1] for q in f if q[3] == "#0066ff") and z < head_at(f)[0] - 1) else c)
@@ -1978,21 +2000,27 @@ def pray_variant(kind, pose="idle"):
         return h, k, p, [[(x, y, z, "#8a6a9a" if c == DRESS else c) for x, y, z, c in f] for f in fs]
     if kind == "nun":  # a white habit, a black veil
         return nun("#eeeeee", "#111111", "#efefea", "#111111", pose=pose)
-    if kind == "monk":  # a brown habit, the hood folded down his back, a black skufia (an Eastern monk's cap)
-        return with_hat(lambda: monk("#4a3122", "#4a3122", "#d8c7a0", pose=pose), "skufia")
-    if kind == "worker":  # a man in an orange work cap and a yellow safety vest
+    if kind == "monk":  # a brown habit, the hood folded down his back, his own bare head (no skufia: no hat in church)
+        return monk("#4a3122", "#4a3122", "#d8c7a0", pose=pose)
+    if kind == "worker":  # a man in a yellow safety vest, his orange work cap tucked in his belt at the back
         h, k, p, fs = read(f"man-{pose}")
         fs = [[(x, y, z, "#f2c21a" if c == "#ffcc99" else c) for x, y, z, c in f if c != INSIDE] for f in fs]
-        return h, k, p, put_hat(fs, "cap-orange")
-    # traveler: a pilgrim's hat and a pack with a bedroll on his back
+        def cap(f):
+            belt = [(y, z) for x, y, z, c in f if c == BELT]
+            if not belt: return {}
+            by, zb = max(y for y, _ in belt) + 1, max(set(z for _, z in belt), key=[z for _, z in belt].count)
+            return {**{(x, by, z): "#e8741a" for x in (3, 4) for z in (zb, zb - 1)}, (3, by + 1, zb - 1): "#c2570f", (4, by + 1, zb - 1): "#c2570f"}
+        return h, k, p, _add_prop(fs, cap)
+    # traveler: a pack with a bedroll on his back, his pilgrim's hat hung on it (not worn)
     h, k, p, fs = read(f"man-beard-{pose}")
     fs = [[v for v in f if v[3] != INSIDE] for f in fs]
     def pack(f):
         T = head_at(f)[0]; top = T - 3
         by = max(y for x, y, z, c in f if z < top) + 1
         return {**{(x, y, z): "#7a5230" for x in (2, 3, 4) for y in (by, by + 1) for z in range(0, max(1, top - 1))},
-                **{(x, by + 1, top - 1): "#d8c7a0" for x in (2, 3, 4)}, (3, by + 2, 1): "#c9a548"}
-    return h, k, p, put_hat(_add_prop(fs, pack), "pilgrim-hat")
+                **{(x, by + 1, top - 1): "#d8c7a0" for x in (2, 3, 4)}, (3, by + 2, 1): "#c9a548",
+                **{(x, by + 2, z): "#3a2a1a" for x in (2, 3, 4) for z in (1, 2) if (x, z) != (3, 1)}}  # the hat on its cord
+    return h, k, p, _add_prop(fs, pack)
 
 
 PRAYERS = ("mother", "granny", "nun", "monk", "worker", "traveler")

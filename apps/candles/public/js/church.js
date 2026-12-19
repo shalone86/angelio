@@ -15,6 +15,7 @@ import { stepAgents, turnToward } from "./kit/steer.js";
 import { buildDecor } from "./decor.js";
 import { rackShape, NEW_GLASS, NEW_WAX, NEW_RACKS } from "./rack-shapes.js";
 import { createWalker, tagWalk, showWalk } from "./kit/walk.js";
+import { BODIES as POSE_BODIES, withKneels, kneelNames, splitHead, bowAngle } from "./bow.js";
 import {
   altarVox, tabernacleVox, amboVox, chairVox, credenceVox,
   buildSegmentedWall, addStainedGlassToWall, buildCrucifix,
@@ -184,7 +185,9 @@ export const MODELS = ["priest-idle", "priest-walk-fast", "priest-mass-walk", "p
   ...["priest-idle", "priest-walk", "priest-walk-fast", "priest-walk-slow", "priest-vested-idle", "priest-bless", "server-idle", "server-walk", "server-light",
     "server-cross-walk", "server-cross-idle", "server-candle-walk", "server-candle-idle", "server-ripidion-walk", "server-ripidion-idle",
     "priest-phelonion-idle", "priest-phelonion-walk", "priest-cense"].map((n) => `east-${n}`),
-  ...["child", "child-girl", "man", "man-beard", "woman", "grandfather", "grandmother", ...PRAYERS.map((k) => `pray-${k}`)].flatMap((k) => [`${k}-kneel`, `${k}-idle`, `${k}-walk`])];
+  ...["child", "child-girl", "man", "man-beard", "woman", "grandfather", "grandmother", ...PRAYERS.map((k) => `pray-${k}`)].flatMap((k) => [`${k}-kneel`, `${k}-idle`, `${k}-walk`]),
+  // his full animation set: everyone who kneels uses frame 5 of their body's poses file (bow.js), the head bowed by the game
+  ...POSE_BODIES.map((b) => `${b}-poses`)];
 
 export async function loadModels(names = MODELS) {
   const out = {};
@@ -205,8 +208,9 @@ export async function loadLayout() {
 }
 
 /** The church, drawn into `canvas`. */
-export function createChurch(canvas, { season, models = {}, rite = "roman", hex = season.hex, dark = false, taper = false, layout = {}, chapel = false, withHelpers = true, together = false, rackStyle = "classic", helper = null }) {
+export function createChurch(canvas, { season, models: loaded = {}, rite = "roman", hex = season.hex, dark = false, taper = false, layout = {}, chapel = false, withHelpers = true, together = false, rackStyle = "classic", helper = null }) {
   const THREE = T();
+  const models = withKneels(loaded); // + `<body>-pose-kneel`: frame 5 of each body's poses file (bow.js)
   const BYZ = rite === "byzantine";
   const SP = BYZ ? byzantineRoom(spotsFor("byzantine", layout)) : romanRoom(spotsFor("roman", layout));
   const RACKSET = chapel ? CHAPEL_RACKS : LAYOUT.racks;
@@ -594,7 +598,7 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
   bigCandle.visible = taper;
 
   // ── his voxel models ──
-  const meshFor = (name, look = null) => {
+  const meshFor = (name, look = null, bow = false) => { // bow: the head tips forward on a pivot at the neck (a kneeling person; bow.js)
     const priest = isPriest(name); // only a priest's vestments take the season's color
     const m = models[name];
     if (!m) return null;
@@ -615,10 +619,18 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
       // a censer (his #ccffff voxel in a censing pose): smoke rises from it (see `smoke` below)
       const censer = /cense/.test(name) ? cells.find((c) => c[3] === "#ccffff") : null;
       if (censer) fr.userData.censer = new THREE.Vector3(censer[0], censer[1] + 0.6, censer[2]);
-      const im = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial(), body.length);
-      const o = new THREE.Object3D(), col = new THREE.Color();
-      body.forEach(([x, y, z, c], i) => { o.position.set(x, y, z); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, col.set(priest && isPink(c) ? hex : recolor(c, look, priest ? hex : null))); });
-      fr.add(im);
+      const cubes = (list) => {
+        const im = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial(), list.length);
+        const o = new THREE.Object3D(), col = new THREE.Color();
+        list.forEach(([x, y, z, c], i) => { o.position.set(x, y, z); o.updateMatrix(); im.setMatrixAt(i, o.matrix); im.setColorAt(i, col.set(priest && isPink(c) ? hex : recolor(c, look, priest ? hex : null))); });
+        return im;
+      };
+      const split = bow ? splitHead(body) : null;
+      if (split) {
+        fr.add(cubes(split.body));
+        const pivot = new THREE.Group(); pivot.position.set(0, split.neck, split.mid);
+        pivot.add(cubes(split.head.map(([x, y, z, c]) => [x, y - split.neck, z - split.mid, c]))); fr.add(pivot); fr.userData.bow = pivot;
+      } else fr.add(cubes(body));
       for (const [x, y, z, c] of tips) {
         const t = new THREE.Mesh(box, glow("#" + new THREE.Color(c).lerp(new THREE.Color("#ffc94a"), 0.75).getHexString())); t.position.set(x, y, z); fr.add(t);
         const halo = new THREE.Sprite(haloMat()); halo.position.set(x, y + 0.4, z); halo.scale.set(2.6, 2.6, 1); halo.userData.halo = true; fr.add(halo);
@@ -677,7 +689,8 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
   function actor(poses, standInHex, home, look = randomLook(), { staff = false } = {}) {
     // (the priest and servers walk straight to what they're doing, and people walk around them: `staff` ignores the others)
     const a = { g: new THREE.Group(), poses: {}, walker: createWalker(), walk: null, token: 0, home, look, agent: { id: ++agentIds, x: 0, z: 0, r: 1.1, goal: null, speed: 8, tol: 0.3, ignore: staff } };
-    for (const [k, names] of Object.entries(poses)) { const m = [].concat(names).map((n) => meshFor(n, look)).find(Boolean); if (m) { a.poses[k] = m; m.visible = false; a.g.add(m); } }
+    a.seed = Math.random() * 6.28; // (each person sways on their own beat)
+    for (const [k, names] of Object.entries(poses)) { const m = [].concat(names).map((n) => meshFor(n, look, k === "kneel")).find(Boolean); if (m) { a.poses[k] = m; m.visible = false; a.g.add(m); } }
     if (!a.poses.idle) { const st = standIn(standInHex, false); a.poses.idle = st; a.g.add(st); }
     a.pose = (k) => { const show = a.poses[k] ? k : a.poses.walk && /walk|hurry|slow/.test(k) ? "walk" : "idle"; for (const [n, m] of Object.entries(a.poses)) m.visible = n === show; a.now = show; a.t0 = time; };
     a.walkTo = (x, z, pose = "walk", speed = 8) => new Promise((done) => { a.pose(pose); a.walk = { done }; Object.assign(a.agent, { goal: { x, z }, speed, bestDist: null, stuckT: 0, ghost: 0 }); });
@@ -743,7 +756,7 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
   // the kinds of people (child = the boy; his models <kind>-kneel/-walk/-idle): those he has made come to pray; until
   // he has made any, stand-ins of every kind do
   const KINDS = ["child", "child-girl", "man", "woman", "grandfather", "grandmother", ...PRAYERS.map((k) => `pray-${k}`)];
-  const hasPose = (k) => !!(models[`${k}-kneel`] || models[`${k}-idle`] || models[`${k}-walk`]);
+  const hasPose = (k) => !!(models[`${k}-pose-kneel`] || models[`${k}-kneel`] || models[`${k}-idle`] || models[`${k}-walk`]);
   const PERSON = KINDS.some(hasPose) ? KINDS.filter(hasPose) : KINDS;
   const BODY = ["#4a6fa5", "#a5574a", "#5f8f4e", "#8a6aa8", "#9a7a3a", "#6e5a7a"];
   /** Where someone kneels in front of a rack (two spots across, in the rack's own frame), and which way they face. */
@@ -752,13 +765,14 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
     return { x: v.x, z: v.z, face: (RACKSET[p.rack].rot ?? 0) + Math.PI };
   };
   function personArrive(p, walkIn = 2) {
-    const k = Math.floor(Math.random() * PERSON.length), kind = PERSON[k];
-    const bearded = kind === "man" && hasPose("man-beard") && Math.random() < 0.5;
+    // (p.kind: the Studio and the checks choose who comes; "man-beard" is the bearded man)
+    const want = p.kind === "man-beard" ? "man" : p.kind, k = PERSON.includes(want) ? PERSON.indexOf(want) : Math.floor(Math.random() * PERSON.length), kind = PERSON[k];
+    const bearded = kind === "man" && hasPose("man-beard") && (p.kind ? p.kind === "man-beard" : Math.random() < 0.5);
     const mk = bearded ? "man-beard" : kind, fb = bearded ? ["man"] : [];
     const a = actor({
       idle: [`${mk}-idle`, `${mk}-walk`, ...fb.flatMap((f) => [`${f}-idle`, `${f}-walk`])],
       walk: [`${mk}-walk`, ...fb.map((f) => `${f}-walk`)],
-      kneel: [`${mk}-kneel`, `${mk}-idle`, ...fb.flatMap((f) => [`${f}-kneel`, `${f}-idle`])],
+      kneel: kneelNames([mk, ...fb]), // his poses frame first (bow.js), the old single kneel only if the body has no poses file
     }, BODY[k % BODY.length], { x: 0, z: 20, turn: Math.PI },
       randomLook(Math.random, { older: /^grand/.test(kind), clothes: true }));
     if (!a.poses.kneel) { const st = standIn(BODY[k % BODY.length], true); st.visible = false; a.poses.kneel = st; a.g.add(st); }
@@ -860,6 +874,7 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
       }
       const m = a.poses[a.now];
       const dist = a.walker.advance(a.g.position.x, a.g.position.z, a.g.scale.x * (m?.scale.x ?? 1)); // how far this one has walked, in its model's own units
+      if (m && a.now === "kneel") for (const f of m.userData.frames) if (f.userData.bow) f.userData.bow.rotation.x = bowAngle(time - (a.t0 ?? 0), a.seed); // the bowed head, a slow sway
       if (m) { if (m.userData.walkModel) showWalk(m, /idle|kneel|sit|stand/i.test(a.now) ? 0 : dist, () => animate(m, time - (a.t0 ?? 0))); else animate(m, time - (a.t0 ?? 0)); } // feet follow the ground, not a clock
       if (m?.visible && a.g.visible) { const fr = m.userData.frames?.find((f) => f.visible); if (fr?.userData.censer && time >= (a.nextPuff ?? 0)) { a.nextPuff = time + 0.13; puff(fr.localToWorld(fr.userData.censer.clone())); } }
       if (m?.visible) m.traverse((o) => { if (o.userData.halo) { const k = 2.4 + 0.5 * Math.sin(time * 11 + o.id); o.scale.set(k, k, 1); } });
@@ -1030,10 +1045,10 @@ export function createChurch(canvas, { season, models = {}, rite = "roman", hex 
       if (spot) marker.position.set(spot.x, (spot.y ?? groundY(spot.x, spot.z)) + 0.2, spot.z);
     },
     /** People kneeling at two spots, at once, to see how they look in front of the racks. */
-    studioPeople: (on) => {
+    studioPeople: (on, kinds = [], turn = 0) => {
       for (const id of [...people.keys()]) { const p = people.get(id); scene.remove(p.a.g); actors.splice(actors.indexOf(p.a), 1); people.delete(id); }
       if (!on) return;
-      for (const p of [{ id: 1, rack: 0, slot: 0 }, { id: 2, rack: 1, slot: 2 }]) { personArrive(p, 0.01); const a = people.get(p.id).a; const at = spotOf(p); a.place(at.x, at.z, at.face, "kneel"); }
+      for (const p of [{ id: 1, rack: 0, slot: 0, kind: kinds[0] }, { id: 2, rack: 1, slot: 2, kind: kinds[1] }]) { personArrive(p, 0.01); const a = people.get(p.id).a; const at = spotOf(p); a.place(at.x, at.z, at.face + turn, "kneel"); } // (turn: a quarter turn shows the bow from the side)
     },
     /** Wind: streaks blowing across one row of a rack (the draft from the door). */
     gust: (rack, row) => {

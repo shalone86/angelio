@@ -189,10 +189,10 @@ function viewHome(menu = false, silent = false) {
       </div>
       <p class="char-perk"><b>${cur.icon} ${esc(cur.name)} (${esc(cur.skill)}):</b> ${esc(cur.blurb)}</p>
     </section>
-    ${renderUnlockDock({ items: STYLES, category: "kitchenStyle", label: "Kitchen Trim & Outfits", S, starsById })}
+    ${renderUnlockDock({ items: STYLES, category: "kitchenStyle", icon: "🍳", label: "Kitchen Trim & Outfits", S, starsById })}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  wireUnlockDock(app, { items: STYLES, category: "kitchenStyle", S, starsById, preview: previewKitchen });
+  wireUnlockDock(app, { items: STYLES, category: "kitchenStyle", icon: "🍳", S, starsById, preview: previewKitchen });
 
   app.querySelectorAll("[data-opt]").forEach((btn) =>
     btn.addEventListener("click", () => {
@@ -752,12 +752,12 @@ function viewPlay(stageId) {
     const freshStyles = tracker.takeFresh();
     const freshStyleIds = new Set(freshStyles.map((x) => x.id));
     let stylePickCtl = null;
-    const stylePickHtml = renderFinishUnlockPick({ items: STYLES, category: "kitchenStyle", label: "Kitchen style for next run", S, starsById, freshIds: freshStyleIds });
+    const stylePickHtml = renderFinishUnlockPick({ items: STYLES, category: "kitchenStyle", icon: "🍳", label: "Kitchen style for next run", S, starsById, freshIds: freshStyleIds });
     if (stylePickHtml) {
       const finishPicks = app.querySelectorAll(".finish .finish-pick");
       const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
       anchor?.insertAdjacentHTML("afterend", stylePickHtml);
-      stylePickCtl = wireFinishUnlockPick(app, { items: STYLES, category: "kitchenStyle", S, preview: previewKitchen });
+      stylePickCtl = wireFinishUnlockPick(app, { items: STYLES, category: "kitchenStyle", icon: "🍳", S, preview: previewKitchen });
     }
     if (freshStyles.length) {
       mountUnlockReveal(app, { items: freshStyles, S, category: "kitchenStyle", preview: previewKitchen, onEquip: (item) => stylePickCtl?.sync?.(item.id) });

@@ -454,6 +454,20 @@ export const PIECES = [
     vox: ["garden-hourglass"], blurb: "The sand runs down, and we wait with patience.", sound: "chime",
   },
 
+  // ── From Candle Rack's church decor (3): the crib, Mary's statue and the Lourdes grotto. Made in church-props.js from the game's blocks; his upload with the same slug wins. The Christmas tree, Advent wreath and manger are already here (Seasons). ──
+  {
+    id: "prop-church-crib", name: "Christmas Crib", category: "props", rarity: "rare", church: "crib", fit: [10, 12],
+    vox: ["church-crib"], blurb: "A little stable with the manger, an ox and a lamb, and a star over the roof.", sound: "chime",
+  },
+  {
+    id: "prop-church-mary", name: "Statue of Mary", category: "props", rarity: "special", church: "mary", fit: [5, 12],
+    vox: ["church-roman-mary"], blurb: "A white statue of Our Lady in a blue mantle, on a stone pedestal.", sound: "chime",
+  },
+  {
+    id: "prop-church-grotto", name: "Lourdes Grotto", category: "props", rarity: "rare", church: "grotto", fit: [8, 13],
+    vox: ["church-grotto"], blurb: "A rock grotto with Our Lady in her niche, and flowers at her feet.", sound: "chime",
+  },
+
   // ── Garden, Nature & Animals (6) ──
   {
     id: "prop-pine", name: "Evergreen Pine", category: "nature", rarity: "common", starter: true,
@@ -915,6 +929,7 @@ export const PROP_WEIGHT_LOAD = {
   "prop-garden-hen-house": { weight: "large", load: "large" },
   "prop-garden-fountain": { weight: "large", load: "large" },
   "prop-garden-mary-shrine": { weight: "large", load: "large" },
+  "prop-church-crib": { weight: "large", load: "small" }, "prop-church-mary": { weight: "medium", load: "none" }, "prop-church-grotto": { weight: "large", load: "large" },
   "prop-garden-sword-stone": { weight: "medium", load: "medium" },
   "prop-garden-practice-knight": { weight: "medium", load: "none" },
   "prop-garden-scarecrow": { weight: "medium", load: "none" },

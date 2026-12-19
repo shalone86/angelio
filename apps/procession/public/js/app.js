@@ -113,11 +113,11 @@ function viewHome(menu = false) {
       </div>
       <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(cur.blurb)}</p>
     </section>
-    ${renderUnlockDock({ items: FLAIR, category: "flair", label: "Outfits & Banner Flair", S, starsById })}
+    ${renderUnlockDock({ items: FLAIR, category: "flair", icon: "🚩", label: "Outfits & Banner Flair", S, starsById })}
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  wireUnlockDock(app, { items: FLAIR, category: "flair", S, starsById, preview: previewRoad });
+  wireUnlockDock(app, { items: FLAIR, category: "flair", icon: "🚩", S, starsById, preview: previewRoad });
   // "Play together": a small chip, a short setup, then one procession for two (the next one starts solo again)
   wireTogetherChip(app, () => {
     const open = STAGES.filter((st, i) => isOpen(i, starsOf));
@@ -530,12 +530,12 @@ function viewPlay(stageId) {
     const freshFlairIds = new Set(freshFlair.map((x) => x.id));
     let flairPickCtl = null;
     if (!two) {
-      const flairPickHtml = renderFinishUnlockPick({ items: FLAIR, category: "flair", label: "Banner & outfit for next run", S, starsById, freshIds: freshFlairIds });
+      const flairPickHtml = renderFinishUnlockPick({ items: FLAIR, category: "flair", icon: "🚩", label: "Banner & outfit for next run", S, starsById, freshIds: freshFlairIds });
       if (flairPickHtml) {
         const finishPicks = app.querySelectorAll(".finish .finish-pick");
         const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
         anchor?.insertAdjacentHTML("afterend", flairPickHtml);
-        flairPickCtl = wireFinishUnlockPick(app, { items: FLAIR, category: "flair", S, preview: previewRoad });
+        flairPickCtl = wireFinishUnlockPick(app, { items: FLAIR, category: "flair", icon: "🚩", S, preview: previewRoad });
       }
     }
     if (freshFlair.length) {

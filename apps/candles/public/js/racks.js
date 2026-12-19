@@ -3,6 +3,7 @@
 // for everyone in their season. Each style also dresses the church (decor.js) and has a shape of its own (rack-shapes.js).
 // Pure data + lookup (no DOM): used by app.js, church.js, kit/unlocks.js, and test/racks.test.js.
 import { easter, adventStart } from "./season.js";
+import { NEW_GLASS } from "./rack-shapes.js";
 
 // Seasons: a style with `season` is open to everyone while it lasts, earned or not (kit/unlocks.js inSeason).
 // (The same small date helpers as Mass Porter's gates.js and Garden Givers' styles.js: apps don't import from each other.)
@@ -253,5 +254,27 @@ export const RACKS = [
   },
 ];
 
+// ── little candles on every style's tile: the picker draws `swatch` as the tile's background, so each style's three glass colors
+// are drawn into it as an inline picture (three glass cups, wax and a flame) over its own gradient. No kit change needed.
+/** The glass colors of the ten older styles: the SAME as GLASS_PALETTES in church.js (test/racks.test.js checks they agree); the ten newer ones are NEW_GLASS. */
+export const OLD_GLASS = {
+  classic: ["#e0453f", "#3d7fe0", "#f2f2f2"], wrought: ["#f2a63b", "#f4eedc", "#e88b2a"], brass: ["#f5cf6b", "#faf4e2", "#e3b341"],
+  ruby: ["#d92638", "#b81d2c", "#ee3e4c"], marble: ["#3a72d4", "#f6f5f0", "#558be6"], byzantine: ["#d94a38", "#e8b948", "#f2e7c9"],
+  emerald: ["#289652", "#e6ba45", "#34ad62"], christmas: ["#d62828", "#e8ba42", "#f7f3e8"], pascha: ["#c8262f", "#f2c64d", "#fffaf0"],
+  vigil: ["#3a6fd4", "#e3ebf8", "#598ef0"],
+};
+export const glassOf = (id) => OLD_GLASS[id] ?? NEW_GLASS[id] ?? OLD_GLASS.classic;
+/** The picture of three little candles in a style's glass colors, as a CSS `url(...)`. */
+export function candlesPicture(glass) {
+  const cup = (cx, top, c) => `<ellipse cx="${cx}" cy="${top - 7}" rx="9" ry="9" fill="#ffd26a" opacity=".3"/>`
+    + `<rect x="${cx - 7}" y="${top}" width="14" height="${55 - top}" rx="3.5" fill="${c}" stroke="#00000033" stroke-width="1"/>`
+    + `<rect x="${cx - 4.5}" y="${top + 2.5}" width="2.4" height="${50 - top}" rx="1.2" fill="#ffffff" opacity=".45"/>`
+    + `<ellipse cx="${cx}" cy="${top}" rx="4.6" ry="2" fill="#fff6dc"/>`
+    + `<path d="M${cx} ${top - 12}C${cx + 4} ${top - 7} ${cx + 3.2} ${top - 2} ${cx} ${top - 1}C${cx - 3.2} ${top - 2} ${cx - 4} ${top - 7} ${cx} ${top - 12}Z" fill="#ffab2e"/>`
+    + `<ellipse cx="${cx}" cy="${top - 4.5}" rx="1.4" ry="2.6" fill="#fff4b8"/>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" preserveAspectRatio="none">${cup(14, 40, glass[0])}${cup(46, 40, glass[2])}${cup(30, 35, glass[1])}</svg>`;
+  return `url("data:image/svg+xml,${encodeURIComponent(svg)}") center / 100% 100% no-repeat`;
+}
+for (const r of RACKS) r.swatch = `${candlesPicture(glassOf(r.id))}, ${r.swatch}`;
 
 export const rackById = (id) => RACKS.find((r) => r.id === id) ?? RACKS[0];

@@ -119,11 +119,11 @@ function viewHome(menu = false) {
       </div>
       <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(cur.blurb)}</p>
     </section>
-    ${renderUnlockDock({ items: STYLES, category: "gardenStyle", label: "Garden Style & Outfit", S, starsById, compact: true, surprise: true })}
+    ${renderUnlockDock({ items: STYLES, category: "gardenStyle", icon: "🌻", label: "Garden Style & Outfit", S, starsById, compact: true, surprise: true })}
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  wireUnlockDock(app, { items: STYLES, category: "gardenStyle", label: "Garden Style & Outfit", S, starsById, preview: previewGarden, surprise: true });
+  wireUnlockDock(app, { items: STYLES, category: "gardenStyle", icon: "🌻", label: "Garden Style & Outfit", S, starsById, preview: previewGarden, surprise: true });
   // "Play together": a small chip, a short setup, then one round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
@@ -288,12 +288,12 @@ function viewPlay(stageId) {
     const freshStyleIds = new Set(freshStyles.map((x) => x.id));
     let stylePickCtl = null;
     if (!two) {
-      const stylePickHtml = renderFinishUnlockPick({ items: STYLES, category: "gardenStyle", label: "Pick your Garden Style for next time", S, starsById, freshIds: freshStyleIds, max: 4 });
+      const stylePickHtml = renderFinishUnlockPick({ items: STYLES, category: "gardenStyle", icon: "🌻", label: "Pick your Garden Style for next time", S, starsById, freshIds: freshStyleIds, max: 4 });
       if (stylePickHtml) {
         const finishPicks = app.querySelectorAll(".finish .finish-pick");
         const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
         anchor?.insertAdjacentHTML("afterend", stylePickHtml);
-        stylePickCtl = wireFinishUnlockPick(app, { items: STYLES, category: "gardenStyle", label: "Garden Style & Outfit", S, starsById, preview: previewGarden, surprise: true });
+        stylePickCtl = wireFinishUnlockPick(app, { items: STYLES, category: "gardenStyle", icon: "🌻", label: "Garden Style & Outfit", S, starsById, preview: previewGarden, surprise: true });
       }
     }
     if (freshStyles.length) {

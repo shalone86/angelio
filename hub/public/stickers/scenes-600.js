@@ -382,6 +382,8 @@ export const GROW_PROPS = [
   { need: 412, items: ["vox:garden-easter-egg", "vox:garden-mary-shrine", "vox:garden-sword-stone", "vox:garden-practice-knight"] },
   { need: 430, items: ["vox:garden-windmill", "vox:garden-scarecrow", "vox:garden-wheat-sheaf", "vox:garden-mushroom"] },
   { need: 448, items: ["vox:garden-snail", "vox:garden-snowman", "vox:garden-present", "vox:garden-hourglass"] },
+  // Candle Rack's church decor, baked from the voxels (tools/vox-stickers.mjs)
+  { need: 454, items: ["vox:church-crib", "vox:church-roman-mary", "vox:church-grotto"] },
   // Mass Porter's visitors, baked from the voxels (tools/vox-stickers.mjs)
   { need: 458, items: ["vox:porter-pizza", "vox:porter-repair", "vox:porter-clown", "vox:porter-peddler"] },
   { need: 466, items: ["vox:porter-tourist", "vox:porter-juggler", "vox:porter-jogger", "vox:porter-vacuum"] },

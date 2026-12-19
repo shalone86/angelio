@@ -34,7 +34,7 @@ const STYLE = {
   classic(k, r) {
     front(k, r, (x) => P.vase(k, x, r.front, { flowers: ["#e0453f", "#f6f1e6", "#f2c64d", "#3d7fe0"] }), [9.6]);
     corners(k, r, (x, z) => P.vase(k, x, z, { h: 5, width: 2.6, col: "#d8c9a8", flowers: ["#f6f1e6", "#e0453f", "#f2c64d", "#e87a9a"] }));
-    P.motes(k, [-9, 10, -9], [3.2, 2.6, 2.2], 16); P.motes(k, [9, 10, -9], [3.2, 2.6, 2.2], 16);
+    P.motes(k, [-9, 10, -9], [3.2, 2.6, 2.2], 4); P.motes(k, [9, 10, -9], [3.2, 2.6, 2.2], 4);
     P.sparrow(k);
   },
   wrought(k, r) {
