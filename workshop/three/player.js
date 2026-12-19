@@ -139,6 +139,7 @@
     return cv;
   }
 
+  const tapOf = (a, step) => (Array.isArray(a.tap) ? a.tap[step.i] : a.tap);
   /** One card: a choice, a recap answer or a tray piece. look: idle | read | hover | right | dim. */
   function drawCard(c, r, o) {
     const { lines, font, lh, num, icon, look = "idle", alpha = 1, dx = 0, count } = o;
@@ -298,7 +299,8 @@
     const a = st.ask;
     // ── tap: a ring where to tap, the tap itself, sparkles after
     if (a && a.kind === "tap") {
-      const s = a.steps[0], p = project(cam, o.stageRef.anchor(a.tap), W, H);
+      // (several taps, `tap: [a, b, b]`: the one that is waiting now, else the last one done)
+      const s = a.steps.find((x) => t < x.autoAt) || a.steps[a.steps.length - 1], p = project(cam, o.stageRef.anchor(tapOf(a, s)), W, H);
       if (p.ok) {
         if (live && o.waiting && o.waiting.id === s.id && o.waitedFor > (a.hint ?? 4)) ring(c, p.x, p.y, 38 + Math.sin(o.waitedFor * 5) * 5, smooth((o.waitedFor - (a.hint ?? 4)) / 0.6));
         if (!live) pretend(c, p.x, p.y, t, s.waitAt - 0.2, s.autoAt);
@@ -455,13 +457,13 @@
     if (o.cc && kq < 0.3 && !(a && a.recapOf)) {                        // (nor during a recap question: it is on screen with its cards)
       const ch = chunks.find((x) => t >= x.a - 0.15 && t < x.until);
       if (ch) {
-        c.font = `800 30px ${FONT_T}`;
-        const { lines, sp } = wrap(c, ch.words.map((w) => w[2]), W - 160), lh = 40;
+        c.font = `800 24px ${FONT_T}`;                                    // a fifth smaller than at first (his note, Dec 19): they covered the scene
+        const { lines, sp } = wrap(c, ch.words.map((w) => w[2]), W - 160), lh = 32;
         const widths = lines.map((l) => l.reduce((s, x) => s + x.ww, 0) + sp * (l.length - 1));
-        const bw = Math.max(...widths) + 44, bh = lines.length * lh + 22, bx = (W - bw) / 2, by = H - bh - 26;
+        const bw = Math.max(...widths) + 36, bh = lines.length * lh + 18, bx = (W - bw) / 2, by = H - bh - 22;
         c.fillStyle = "rgba(20,12,32,0.74)"; rr(c, bx, by, bw, bh, 16); c.fill();
         lines.forEach((l, li) => {
-          let x = (W - widths[li]) / 2; const y = by + 41 + li * lh;
+          let x = (W - widths[li]) / 2; const y = by + 33 + li * lh;
           for (const { word, i, ww } of l) {
             const [wa, wb] = ch.words[i];
             c.fillStyle = t >= wa && t < wb + 0.08 ? GOLD : t >= wa ? "#fff4e0" : "rgba(255,244,224,0.6)";
@@ -665,9 +667,10 @@
       if (a && t < a.autoAt && (waiting || playing)) {
         if (a.kind === "tap") {
           ray.setFromCamera({ x: v.px / v.r.width * 2 - 1, y: -(v.py / v.r.height) * 2 + 1 }, stage.camera);
-          const hitBox = stage.target(a.tap), p = project(stage.camera, stage.anchor(a.tap), v.r.width, v.r.height);
+          const cur = a.steps.find((x) => t < x.autoAt) || a.steps[0], what = tapOf(a, cur);
+          const hitBox = stage.target(what), p = project(stage.camera, stage.anchor(what), v.r.width, v.r.height);
           const near = p.ok && Math.hypot(p.x - v.px, p.y - v.py) < Math.max(34, v.r.width * 0.045);   // generous for small fingers
-          if ((hitBox && ray.intersectObject(hitBox).length) || near) return answer(a.steps[0], true);
+          if ((hitBox && ray.intersectObject(hitBox).length) || near) return answer(cur, true);
         }
         if (waiting) { misses.push({ x: v.x, y: v.y, at: performance.now() / 1000 }); return; }
       }

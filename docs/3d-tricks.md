@@ -85,6 +85,7 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 |---|---|---|
 | **One mask, one shader for twelve backs** | Each back is drawn twice by the same canvas code: in colour, and as a mask (red = gold or foil, green = twinkling or glowing). One small fragment shader reads the mask: foil glints that follow the tilt, water that wobbles the picture, stars that twinkle, a flickering candle, per-tile mosaic glints. No loops, two texture reads. | `card-backs.js` (`BACK_FX_FRAG`, `fx` modes), `card3d.js` |
 | **Card-back preview** | One real card slab in the pop-up's own canvas: tilts, turns over to a saint's face, and turns back (still back with reduced motion). Same textures and shaders as the board. | `previewCardBack` in `card3d.js` |
+| **Several taps in one question** | `ask: { tap: [a.thing, b.thing, b.thing], each: [{ light: … }, …], gap: 1.7 }`: the child taps one thing after another and each tap does its own cue (Theophany: the cross, then the water three times, `water-blessing` parts `lift`, `dip1`…`dip3`). Just watching, the taps happen by themselves `gap` apart. |
 
 ## Road decor (Procession!)
 | Trick | What it does | Where |

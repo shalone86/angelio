@@ -1,0 +1,42 @@
+# Fixes he keeps making to 3D lessons
+
+Shalone's notes from reviewing lessons, gathered so he never has to give one twice. **Go down this list before showing
+him any lesson**, and add a line whenever he gives a new note. "(test)" means `npm test` or the collide check catches it.
+
+## People
+- Only his characters: search `docs/characters-and-props.md` and run `node tools/cast-check.mjs <course>/<lesson>`
+  first. No generic stand-in when the real one exists (Augustine).
+- Nobody stands or walks inside people or furniture (collide check). Figures are the same size.
+- Use his walk and prayer poses.
+- The teacher (Dad or Mom) never looks down while teaching. Head turns stay subtle.
+- A beard turns with the head and must not cut into the shirt.
+- In church (Byzantine and Latin): neat rows, facing front, never looking up (test).
+- Supper scenes: big families (2 adults, 3 to 6 kids, sometimes grandparents or a priest, monk or nun).
+
+## Rooms and scenes
+- Never a bare room: walls filled in layers, decorated like a Catholic home.
+- A historic person gets a scene from his own time (Augustine's church about the year 400), not a modern room.
+- About 3 cut-away scenes per lesson.
+- No flicker: no two box faces in the same plane (check with moving-camera frames).
+- Animals come from the games' models, animated. No rough new ones; new models are drawn big and shrunk.
+- No camera shot shows past the room's open front (the dark empty area beside the chalkboard).
+- Captions stay small (24px), so they don't cover the scene.
+- The narrator's opening shot: head well framed, lectern not too tall.
+
+## Words and voice
+- Say "an Eastern Catholic catechism", not "a Byzantine catechism".
+- He hears a new voice on real lesson lines before a whole lesson is voiced.
+- Run the speech check on every new line; respell names the voice gets wrong ("Biz-en-teen", "murr").
+
+## Quiz
+- Every "Let's remember" question reads its answers aloud (`recap: { say: "<question> <answers>", q: "<question>" }`).
+- True/false questions show the question on screen.
+- Answers shuffle each play.
+
+## Sound
+- Music is part of the first draft, at 8%.
+
+## On a phone (he reviews there)
+- Look at phone-width shots (420 wide) of every quote card and quiz question: nothing cut off at the top, the source
+  name inside its card, captions not over the cards.
+- Show him one lesson at a time as a one-file page; nothing goes to Watch & Sing without his OK.
