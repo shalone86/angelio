@@ -4,6 +4,7 @@ import fs from "node:fs";
 import { FLAIR, flairById } from "../public/js/flair.js";
 import { STAGES } from "../public/js/stages.js";
 import * as S from "../public/js/kit/store.js";
+import { christmasSeason, easterSeason, adventSeason, lentSeason } from "../public/js/season.js";
 import { createRunTracker, equippedItem, equipItem, isItemOpen } from "../public/js/kit/unlocks.js";
 
 function withMemStorage(fn) {
@@ -22,8 +23,8 @@ function withMemStorage(fn) {
   }
 }
 
-test("FLAIR defines 10 unique banner flair & crew outfit styles covering milestones and all 5 routes", () => {
-  assert.equal(FLAIR.length, 10);
+test("FLAIR defines 20 unique banner flair & crew outfit styles covering milestones, seasons and all 5 routes", () => {
+  assert.equal(FLAIR.length, 20);
   assert.equal(FLAIR[0].id, "classic");
   assert.equal(FLAIR[0].starter, true);
   assert.equal(flairById("missing").id, "classic");
@@ -93,4 +94,45 @@ test("sw.js precaches flair.js + kit/unlocks.js and road.js / app.js wire flair 
   for (const sym of ["renderUnlockDock", "wireUnlockDock", "createRunTracker", "mountUnlockReveal", "clearToasts"]) {
     assert.ok(app.includes(sym), `app.js missing ${sym}`);
   }
+});
+
+test("the first 10 banners keep their ids and how they are earned; 4 more open in their season; 6 more are earned with road goals", () => {
+  assert.deepEqual(FLAIR.slice(0, 10).map((f) => f.id), ["classic", "marian", "swift", "flocks", "streak", "feast", "market", "river", "vigil", "byzantine"]);
+  const goals = Object.fromEntries(FLAIR.slice(1, 10).map((f) => [f.id, JSON.stringify(f.goal)]));
+  assert.equal(goals.marian, JSON.stringify({ title: "Way Clearer", text: "Clear 60 road hazards", stat: "fixes", target: 60 }));
+  assert.equal(goals.byzantine, JSON.stringify({ title: "Feast Champion", text: "Get 3★ in Feast Procession", stage: "endless", stars: 3 }));
+  const seasonal = FLAIR.filter((f) => f.season);
+  assert.deepEqual(seasonal.map((f) => f.id), ["christmas", "easter", "advent", "lent"]);
+  assert.deepEqual(FLAIR.slice(14).map((f) => f.id), ["corpus", "francis", "guadalupe", "harvest", "joseph", "pentecost"]);
+  const stats = new Set(["fixes", "dodges", "flocks", "bestStreak"]);
+  for (const f of FLAIR.slice(10)) assert.ok(stats.has(f.goal?.stat) && f.goal.target > 0, `${f.id}: earn it with a stat the game already counts`);
+  const d = (y, m, day) => new Date(y, m, day);
+  const open = (id, now) => FLAIR.find((f) => f.id === id).season(now);
+  assert.equal(open("christmas", d(2026, 11, 25)), true); assert.equal(open("christmas", d(2026, 5, 1)), false);
+  assert.equal(open("easter", d(2026, 3, 10)), true); assert.equal(open("easter", d(2026, 11, 25)), false);
+  assert.equal(open("advent", d(2026, 11, 10)), true); assert.equal(open("advent", d(2026, 5, 1)), false);
+  assert.equal(open("lent", d(2026, 2, 10)), true); assert.equal(open("lent", d(2026, 11, 10)), false);
+  assert.equal(christmasSeason(d(2027, 0, 6)) && easterSeason(d(2026, 4, 1)) && adventSeason(d(2026, 11, 1)) && lentSeason(d(2026, 2, 1)), true);
+});
+
+test("a seasonal banner is also earned for keeps with its goal (whatever the date)", () => {
+  withMemStorage(() => {
+    S.init(`procession-flair-season:${Math.random()}`);
+    const starsById = () => 0, tracker = createRunTracker({ S, items: FLAIR, starsById, toast: false });
+    assert.deepEqual(tracker.bump("fixes", 119).map((x) => x.id).filter((id) => id === "christmas"), []);
+    assert.ok(tracker.bump("fixes", 1).some((x) => x.id === "christmas"), "120 fixes earn the Christmas banner");
+    assert.ok(tracker.state().earned.christmas);
+    assert.ok(tracker.maxStat("bestStreak", 20).some((x) => x.id === "lent"));
+    assert.equal(isItemOpen(flairById("lent"), { state: tracker.state(), starsById }), true);
+  });
+});
+
+test("every banner has a picture tile (img) for the picker: a small SVG data URL in its own colors", () => {
+  for (const f of FLAIR) {
+    assert.ok(/^data:image\/svg\+xml;utf8,/.test(f.img), `${f.id} has no img`);
+    const svg = decodeURIComponent(f.img.split(",").slice(1).join(","));
+    assert.ok(svg.startsWith("<svg") && svg.includes(f.scene.banner.cloth), `${f.id}: the tile isn't drawn in its cloth color`);
+    assert.ok(f.img.length < 9000, `${f.id}: the tile is ${f.img.length} bytes`);
+  }
+  assert.equal(new Set(FLAIR.map((f) => f.img)).size, 20);
 });

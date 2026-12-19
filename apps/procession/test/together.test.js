@@ -137,10 +137,10 @@ test("two players: 3 stars within reach of a pair (a quick pair always; one fix 
     assert.ok(idleSac.every((x) => x <= 2), `${stage.id}: idle with two Sacristans (${idleSac})`);
   }
 });
-test("the setup offers every stage (Endless too) and a crew; the end screen shows the shared score and Play together again", () => {
+test("the setup offers every stage (Endless too) and a helper row for each player; the end screen shows the shared score and Play together again", () => {
   const src = readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
-  assert.match(src, /STAGES\.map\(\(st, i\) => openChoices/); assert.match(src, /characters:[\s\S]*\{ label: "advance crew"/); assert.match(src, /CREW\.map/);
-  assert.match(src, /addPlayTogetherAgain\(app/); assert.match(src, /score: g\.score, stars/); assert.match(src, /const crews = two \? \{ blue: pickCrew\("blue"\), red: pickCrew\("red"\) \}/); assert.match(src, /perPlayer: true/);
+  assert.match(src, /STAGES\.map\(\(st, i\) => openChoices/); assert.match(src, /addHelperRows\(pair\)/); assert.match(src, /const pair = pairCrews/); assert.match(src, /crewItems\(\)/);
+  assert.match(src, /addPlayTogetherAgain\(app/); assert.match(src, /score: g\.score, stars/); assert.match(src, /const crews = two \? \{ blue: pickCrew\("blue"\), red: pickCrew\("red"\) \}/);
 });
 
 // ── per-player crew: each perk works for its own runner and side of the road ──

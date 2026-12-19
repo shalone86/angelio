@@ -12,6 +12,9 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 | **Stand off the ground** | Raise a person (an angel on a ladder); they stay exactly where put. | scene cast `y` in `jesse-scenes.js` |
 | **Step clear of props** | People move to the nearest free spot instead of standing inside a prop. `lies: true` keeps a sleeper where he's put. | `clearSpot()` in `jesse-play.js` |
 | **Stand + idle bob** | Frames 0 and 1 of his poses file take turns. | `docs/diorama-poses.md` |
+| **March to one beat; lean into a lane change** | A column of people with different walk lengths (8-frame and 2-frame, drawn at 4 or 2 fps) keeps in step: every walker completes a whole cycle in the same time (`frameAt(cycles, n)`), so all the left feet come down together and an 8-frame walk shows 5 frames a second, not 10. Sliding sideways does not stop the feet; the column yaws a little into the slide with `turnToward` and straightens. Standing idles are capped at 1.4 flips a second (a 2-frame idle drawn at 4 fps bounced twice a second). | `apps/procession/public/js/gait.js` (`MARCH`, `frameAt`, `leanFor`, `idleFps`), used by `makePerson` in `road.js` |
+| **"That's you" marker** | A soft filled disc under the player's helper plus a gold cone bobbing over its head, and the helper drawn 1.3x; two players get the blue/red diamond instead. | `addCrew` in `apps/procession/public/js/road.js` |
+| **Close-up on the road** | The same scene with the column hidden and the camera in front of one person (swaying a little, idling): a live picture for a pick card. | `createRoad({ closeUp: true })` in `road.js` |
 | **Point, left-hand hold** | Point = his reach arm with the feet still. Left hand = his one-hand hold, mirrored. | `docs/diorama-poses.md` |
 | **Clothes, beards, hats, held things** | Change these, never his head, face or hair. | `docs/character-rules.md` |
 
@@ -75,3 +78,14 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 |---|---|---|
 | **One mask, one shader for twelve backs** | Each back is drawn twice by the same canvas code: in colour, and as a mask (red = gold or foil, green = twinkling or glowing). One small fragment shader reads the mask: foil glints that follow the tilt, water that wobbles the picture, stars that twinkle, a flickering candle, per-tile mosaic glints. No loops, two texture reads. | `card-backs.js` (`BACK_FX_FRAG`, `fx` modes), `card3d.js` |
 | **Card-back preview** | One real card slab in the pop-up's own canvas: tilts, turns over to a saint's face, and turns back (still back with reduced motion). Same textures and shaders as the board. | `previewCardBack` in `card3d.js` |
+
+## Road decor (Procession!)
+| Trick | What it does | Where |
+|---|---|---|
+| **Road tiles that scroll** | Each stage's roadside is drawn once into 5 tiles of 48 (two merged meshes each: lit, and self-lit for windows and lanterns) and the tiles ride the road and wrap round. A phone shows only the tarmac, so the stage is also the tarmac (flat pavers 0.04 high: cobbles, market bricks, bridge slabs), what hangs over it (arch, bunting, lanterns, an iron arch) and the verge by the curb. | `decor.js`, `decor-stages.js`, `decor-kit.js` |
+| **Haze pushed back** | While decor shows, the fog starts further away (and is put back on dispose), so the roadside is crisp up the road instead of washing out. | `FOG` in `decor.js` |
+| **Rules of the road** | Tarmac (|x| < 30.2): only flat patches or things 16+ up. The lamp hazards' strip (x 33.2 to 36): nothing under 16. Banner things around the column stay x ±11.7, z -3 to 27, never in front of it. `npm test` checks every block. | `decor-props.js`, `test/decor.test.js` |
+| **Banner brings things** | Each of the 20 banners adds, by its id: things on the verge and over the road, things the procession carries (canopy, float with a statue, lanterns, palms, icon, boat on poles, lambs and birds beside it), and falling bits. An open canopy frame, so the priest isn't hidden from above. | `decor-banners.js` |
+| **Falling bits in one draw** | Petals, snow, confetti, leaves, embers, wind streaks, shavings: one `InstancedMesh` of at most 60 unlit cubes, per-instance colors, wrapped round a box over the road. None with reduced motion. | `fx` in `decor.js` |
+| **Picker tile baked from the banner** | A small SVG (data URL) of the real banner style (cloth, trim, emblem, finial) with its falling bits, made from the same data as the game. | `flair-img.js` |
+| **Seasonal banners** | Christmas, Easter, Advent and Lent open by themselves in their season (`season()` in the item) and can be earned for keeps; the Advent wreath is lit by the week (`adventWeek`). | `season.js`, `flair.js` |

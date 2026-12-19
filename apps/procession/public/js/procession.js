@@ -2,6 +2,7 @@
 // Runs identically in Node tests and the 3D browser road without touching DOM or Three.js.
 
 import { crewById } from "./crew.js";
+import { stepAgents, turnToward } from "./kit/steer.js"; // the one walking module (kit/steer.js): helpers walk and turn through it
 
 export const LANE_X = [-20, 0, 20];
 export const ROAD_HALF = 30;
@@ -13,6 +14,8 @@ export const CHURCH_STOP_Z = FRONT_Z - 20;
 // middle, from just in front of the doors (pillars) back 26. The runner can't walk into it; the steps in front are fine.
 export const CHURCH = { halfW: 19, front: 0.7, back: 26 };
 export const CREW_R = 2.2;
+/** Where a lone helper starts: beside the column's front corner, not in front of its middle where the cross and banners hid it. */
+export const RUNNER_START_X = 14;
 export const PROC_HALF_W = 8.2;
 export const CREW_BOUNDS = { minX: -35, maxX: 35, minZ: -86, maxZ: 22 };
 export const MAX_CANDLES = 7;
@@ -80,7 +83,19 @@ export function hymnOf(g, o) {
 export const canFix = (runner, o) => !runner.side || sideOfOb(o) === "both" || sideOfOb(o) === runner.side;
 /** The one player a fix counts for when the hazard was "both": the side its middle is on. */
 const tallySide = (o) => (o.x < 0 ? "blue" : "red");
-const newRunner = (x, side) => ({ x, z: 6, stickX: 0, stickZ: 0, target: null, fixingId: null, moving: false, dir: Math.PI, side });
+// `dir` is the way the helper wants to face (away up the road when standing); `rot` is the way it really faces, turned toward `dir` by kit/steer.js
+// (never a snap). `ag` is its walker for stepAgents (made on first use).
+const newRunner = (x, side) => ({ x, z: 6, stickX: 0, stickZ: 0, target: null, fixingId: null, moving: false, dir: Math.PI, rot: Math.PI, side });
+/** The helper's walker for kit/steer.js, put where the helper stands. */
+const walkerOf = (c) => { const a = (c.ag ??= { id: c.side === "red" ? 1 : 0, r: CREW_R * 0.8, goal: null, speed: 36, tol: 1e-6 }); a.x = c.x; a.z = c.z; a.goal = null; return a; };
+/** Everyone's walk for this step through stepAgents (the helpers keep clear of each other), then each helper turns toward the way it wants to face. */
+function walkRunners(g, step, plans) {
+  const walkers = g.runners.map(walkerOf);
+  for (const p of plans) { const a = walkers[g.runners.indexOf(p.crew)]; a.goal = p.goal; a.speed = p.speed; }
+  stepAgents(walkers, step);
+  g.runners.forEach((c, i) => { if (plans.some((p) => p.crew === c && p.goal)) { c.x = walkers[i].x; c.z = walkers[i].z; } });
+}
+const turnRunners = (g, step) => { for (const c of g.runners) c.rot = turnToward(c.rot ?? Math.PI, c.dir, step); };
 const runnerBounds = (r) => (r.side === "blue" ? { ...CREW_BOUNDS, maxX: TOGETHER.overlap } : r.side === "red" ? { ...CREW_BOUNDS, minX: -TOGETHER.overlap } : CREW_BOUNDS);
 
 const BIG_KINDS = new Set(["car", "truck", "brokenBridge", "bossBridge", "bossBand"]);
@@ -124,7 +139,7 @@ export function newGame(stage, { crewId = "sacristan", crewIds, rng = Math.rando
     const [s2, s3] = TOGETHER_STARS[stage.id] ?? [Math.round(stage.star2 * TOGETHER.stars), Math.round(stage.star3 * TOGETHER.stars)];
     stage = { ...stage, star2: s2, star3: s3 };
   }
-  const runners = two ? [newRunner(-14, "blue"), newRunner(14, "red")] : [newRunner(0)];
+  const runners = two ? [newRunner(-14, "blue"), newRunner(14, "red")] : [newRunner(RUNNER_START_X)];
 
   const g = {
     stage,
@@ -440,22 +455,23 @@ export function tick(g, dt) {
     const pdx = LANE_X[1] - g.procX;
     const maxProcStep = 56 * step;
     g.procX = Math.abs(pdx) <= maxProcStep ? LANE_X[1] : g.procX + Math.sign(pdx) * maxProcStep;
+    const plans = [];
     for (const c of g.runners) {
       const dx = (c.side === "blue" ? -4 : c.side === "red" ? 4 : 0) - c.x;
       const dz = CHURCH_STOP_Z + CHURCH.front + CREW_R + 1 - c.z; // on the steps in front of the doors
       const d = Math.hypot(dx, dz);
       if (d > 1) {
-        const mv = Math.min(d, 36 * step);
-        c.x += (dx / d) * mv;
-        c.z += (dz / d) * mv;
+        plans.push({ crew: c, goal: { x: c.x + dx, z: c.z + dz }, speed: 36 });
         c.moving = true;
         c.dir = Math.atan2(dx, dz);
-        outOfChurch(g, c);
       } else {
         c.moving = false;
         c.dir = Math.PI;
       }
     }
+    walkRunners(g, step, plans);
+    for (const c of g.runners) { outOfChurch(g, c); }
+    turnRunners(g, step);
     if (g.arriveT >= 2.2) {
       g.over = true;
       g.won = g.candles > 0;
@@ -588,7 +604,10 @@ export function tick(g, dt) {
   }
 
   // Crew movement & facing: faces away up road (Math.PI) when idle, fixing, or running forward; faces camera (0) only when walking back toward procession!
-  for (const crew of g.runners) moveRunner(g, crew, step, targetRoadSpeed, crewOfSide(g, crew.side).perk === "speed" ? 45 : 36);
+  const planned = g.runners.map((crew) => planRunner(g, crew, step, targetRoadSpeed, crewOfSide(g, crew.side).perk === "speed" ? 45 : 36));
+  walkRunners(g, step, planned.map((p) => p.plan).filter(Boolean));
+  g.runners.forEach((crew, i) => settleRunner(g, crew, planned[i].drift));
+  turnRunners(g, step);
 
   // Check obstacle fixing progress & procession collisions
   const fixRateOf = (crew) => (crewOfSide(g, crew.side).perk === "fastFix" ? 1.5 : 1.0);
@@ -707,13 +726,16 @@ export function tick(g, dt) {
 }
 
 
-/** One runner's walking for this step: thumb-stick, else toward the tapped hazard or spot, else drifting back with the road. */
-function moveRunner(g, crew, step, targetRoadSpeed, crewSpeed) {
+/** One runner's walking for this step: thumb-stick, else toward the tapped hazard or spot, else drifting back with the road.
+ * It decides where each helper is going; the walking itself is kit/steer.js (walkRunners), so the two helpers keep clear of each other. */
+function planRunner(g, crew, step, targetRoadSpeed, crewSpeed) {
   const B = runnerBounds(crew);
   crew.fixingId = null;
+  let plan = null, drift = 0;
   if (crew.stickX !== 0 || crew.stickZ !== 0) {
-    crew.x += crew.stickX * crewSpeed * step;
-    crew.z += crew.stickZ * crewSpeed * step + targetRoadSpeed * step * 0.35;
+    const m = Math.hypot(crew.stickX, crew.stickZ);
+    plan = { crew, goal: { x: crew.x + (crew.stickX / m) * 40, z: crew.z + (crew.stickZ / m) * 40 }, speed: crewSpeed * m };
+    drift = targetRoadSpeed * step * 0.35;
     crew.moving = true;
     crew.dir = Math.atan2(crew.stickX, crew.stickZ);
   } else if (crew.target) {
@@ -737,9 +759,7 @@ function moveRunner(g, crew, step, targetRoadSpeed, crewSpeed) {
         crew.moving = false;
         crew.dir = Math.PI;
       } else if (d > 0.8) {
-        const mv = Math.min(d, stepReach);
-        crew.x += (dx / d) * mv;
-        crew.z += (dz / d) * mv;
+        plan = { crew, goal: { x: tx, z: tz }, speed: crewSpeed };
         crew.moving = true;
         crew.dir = Math.atan2(dx, dz);
       } else {
@@ -753,6 +773,12 @@ function moveRunner(g, crew, step, targetRoadSpeed, crewSpeed) {
     crew.dir = Math.PI;
     crew.z = Math.min(B.maxZ, crew.z + targetRoadSpeed * step * 0.25);
   }
+  return { plan, drift };
+}
+/** After the walk: the helper stays on the road's bounds and out of the church. */
+function settleRunner(g, crew, drift) {
+  const B = runnerBounds(crew);
+  crew.z += drift;
   crew.x = Math.max(B.minX, Math.min(B.maxX, crew.x));
   crew.z = Math.max(B.minZ, Math.min(B.maxZ, crew.z));
   outOfChurch(g, crew);
