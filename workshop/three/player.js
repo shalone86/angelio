@@ -565,6 +565,12 @@
 
   // ───────── the clock ─────────
   let t = 0, playing = false, waiting = null, waitStart = 0, mode = "play", cc = true, tags = !document.body.classList.contains("app");
+  // Two ways to play: "play" (the child answers every question) and "watch" (the questions in the lesson answer
+  // themselves; only the "Let's remember" quiz at the end waits for the child, and "Skip quiz" jumps past it).
+  let quizSkipped = false;
+  const inQuiz = () => TL.recapAt != null && t >= TL.recapAt - 0.01;
+  const live = () => mode === "play" || (mode === "watch" && !quizSkipped && inQuiz());
+  const waitsFor = (s) => mode === "play" || (mode === "watch" && !quizSkipped && !!s.ask.recapOf);
   let answered = new Set(), wrongs = new Map(), firstTry = new Map(), note = null, hover = null, lastHits = [];
   // Where each question's cards sit, shuffled for every play-through, so a child who plays again has to know the answer
   // and not just where it was. The MP4 keeps the script's order.
@@ -606,7 +612,7 @@
     if (actx && actx.state === "suspended") actx.resume().catch(() => {});
     if (!voiceBuf) { const pb = document.getElementById("play"), was = pb && pb.textContent; if (pb) pb.textContent = "Getting the sound ready…"; await voiceReady; if (pb) pb.textContent = was; }   // (a slow phone: say so)
     await voiceReady;
-    if (t >= TL.duration - 0.05) { t = 0; answered.clear(); wrongs.clear(); firstTry.clear(); orders = new Map(); }
+    if (t >= TL.duration - 0.05) { t = 0; quizSkipped = false; answered.clear(); wrongs.clear(); firstTry.clear(); orders = new Map(); }
     playing = true; if (!waiting) startAudio(t);
     startMusic();
     ui();
@@ -652,7 +658,7 @@
   ov.addEventListener("pointerleave", () => { hover = null; });
   ov.addEventListener("pointerdown", (e) => {
     const v = toV(e);
-    if (mode === "play") {
+    if (live()) {
       const h = hitAt(v);
       if (h) return pick(h);
       const a = stage.state(t).ask;
@@ -715,19 +721,24 @@
   playBtn.addEventListener("click", () => (playing ? pause() : play()));
   bigPlay.addEventListener("click", play);
   $("skip").addEventListener("click", () => waiting && answer(waiting, false));
+  if ($("skipquiz")) $("skipquiz").addEventListener("click", () => {    // just watching: past the quiz, to the goodbye
+    const after = TL.sections.find((x) => x.t0 > TL.recapAt && !x.recapOf && x.src.recap !== "all");
+    quizSkipped = true; waiting = null; seek(after ? after.t0 : TL.duration); if (!playing) play();
+  });
   $("cc").addEventListener("click", (e) => { cc = !cc; e.currentTarget.setAttribute("aria-pressed", cc); });
   $("tags").addEventListener("click", (e) => { tags = !tags; e.currentTarget.setAttribute("aria-pressed", tags); });
   for (const b of document.querySelectorAll("[data-mode]")) b.addEventListener("click", () => {
-    mode = b.dataset.mode;
+    mode = b.dataset.mode; quizSkipped = false;
+    try { localStorage.setItem("lesson3d-mode", mode); } catch (e) {}
     for (const x of document.querySelectorAll("[data-mode]")) x.setAttribute("aria-pressed", x === b);
-    if (mode === "watch" && waiting) { waiting = null; if (playing) startAudio(t); }
+    if (waiting && !waitsFor(waiting)) { waiting = null; if (playing) startAudio(t); }
     ui();
   });
   document.addEventListener("keydown", (e) => {
     if (e.target.closest && e.target.closest("button, input, textarea, select, a")) return;
     if (e.key === " ") { e.preventDefault(); waiting ? answer(waiting, false) : playing ? pause() : play(); return; }
     const n = +e.key, h = n && lastHits.find((x) => x.num === n);   // number keys pick a card
-    if (h && mode === "play") pick(h);
+    if (h && live()) pick(h);
   });
   const pic = $("pic");                                                // try a real picture in place of the "your picture" card
   if (pic) pic.addEventListener("change", () => {
@@ -738,13 +749,19 @@
     img.onerror = () => { $("pic-msg").textContent = "That file isn't a picture this browser can show."; };
     img.src = URL.createObjectURL(f);
   });
-  let lastSec = null;
+  let lastSec = null, wasQuiz = false;
+  const quizEnd = TL.recapAt == null ? 0 : Math.max(...TL.sections.filter((x) => x.recapOf).map((x) => x.t1), TL.recapAt);
+  const quizOn = () => mode === "watch" && !quizSkipped && inQuiz() && t < quizEnd - 0.2;
   function ui() {
     playBtn.textContent = playing ? "Pause" : t >= TL.duration - 0.05 ? "Play again" : "Play";
     playBtn.setAttribute("aria-label", playBtn.textContent);
     bigPlay.hidden = playing || !!waiting;
-    waitBar.hidden = !waiting;
-    if (waiting) waitText.textContent = WAIT[waiting.ask.kind] || "Waiting";
+    const quiz = quizOn();                                              // just watching: "Skip quiz" stays up for the whole quiz
+    waitBar.hidden = !waiting && !quiz;
+    waitText.textContent = waiting ? WAIT[waiting.ask.kind] || "Waiting" : "Quiz time";
+    $("skip").hidden = !waiting;
+    if ($("skipquiz")) $("skipquiz").hidden = !quiz;
+    wasQuiz = quiz;
   }
 
   // ───────── the loop ─────────
@@ -754,23 +771,24 @@
     if (MUSIC && mus) duckMusic();
     if (playing && !waiting) {
       let nt = clockNow();
-      if (mode === "play") for (const s of STEPS) {
-        if (!answered.has(s.id) && t < s.waitAt && nt >= s.waitAt) { nt = s.waitAt; waiting = s; waitStart = now; stopAudio(); ui(); break; }
+      for (const s of STEPS) {
+        if (waitsFor(s) && !answered.has(s.id) && t < s.waitAt && nt >= s.waitAt) { nt = s.waitAt; waiting = s; waitStart = now; stopAudio(); ui(); break; }
       }
       if (nt >= TL.duration) {
         nt = TL.duration; playing = false; stopAudio(); if (musGain) musGain.gain.setTargetAtTime(0, actx.currentTime, 0.8); setTimeout(stopMusic, 4000); ui();
         // the end: tell the page around it (Watch & Sing) how many questions the child got right the first time
-        if (mode === "play" && parent !== window) try {
-          const right = STEPS.filter((s) => firstTry.get(s.id)).length;
-          parent.postMessage({ three: "end", total: STEPS.length, right }, location.origin);
+        if (parent !== window) try {                                   // (just watching: only the quiz at the end counts; skipped, none)
+          const mine = STEPS.filter(waitsFor), right = mine.filter((s) => firstTry.get(s.id)).length;
+          parent.postMessage({ three: "end", total: mine.length, right }, location.origin);
         } catch (e) {}
       }
       t = nt;
     }
+    if (quizOn() !== wasQuiz) ui();
     const st = stage.update(t, now);
     renderer.render(stage.scene, stage.camera);
-    lastHits = drawOverlay(octx, st, t, { VW, scale, camera: stage.camera, stageRef: stage, cc, tags, live: mode === "play",
-      waiting, waitedFor: waiting ? now - waitStart : -1, misses, now: performance.now() / 1000, wrongs, firstTry, note, hover, hits: [], order: mode === "play" ? order : null });
+    lastHits = drawOverlay(octx, st, t, { VW, scale, camera: stage.camera, stageRef: stage, cc, tags, live: live(),
+      waiting, waitedFor: waiting ? now - waitStart : -1, misses, now: performance.now() / 1000, wrongs, firstTry, note, hover, hits: [], order: live() ? order : null });
     if (document.activeElement !== scrub) scrub.value = t.toFixed(2);
     timeEl.textContent = `${fmt(t)} / ${fmt(TL.duration)}`;
     if (st.section.id !== lastSec) {
@@ -782,6 +800,10 @@
   // the thumbnail (page with class "poster", studio /three?poster=1): the title card, a moment in, nothing else on top
   if (document.body.classList.contains("poster")) t = Math.min(1.5, TL.duration);
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(frame));
+  try {                                                                 // the family's last choice (Play along / Just watch)
+    const m = localStorage.getItem("lesson3d-mode"), b = m && document.querySelector(`[data-mode="${m}"]`);
+    if (b && !document.body.classList.contains("export") && !document.body.classList.contains("poster")) { mode = m; for (const x of document.querySelectorAll("[data-mode]")) x.setAttribute("aria-pressed", x === b); }
+  } catch (e) {}
   ui();
   window.LessonPlayer = { get t() { return t; }, get waiting() { return waiting; }, get hits() { return lastHits; }, stage, steps: STEPS, sections: TL.sections,
     // for the studio's video export (three/export.js): the same overlay and sound, drawn frame by frame
