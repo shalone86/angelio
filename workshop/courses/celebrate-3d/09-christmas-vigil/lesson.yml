@@ -16,7 +16,9 @@ thumb:
   bg: ["#1a1440", "#3a2a7a", "#7a4ab0"]
   cam: [0.10, 0.28, 1.0]
   hero:
-    - { kit: tetrapod, pos: [0, 0, 0], scale: 0.9, image: nativity }
+    - { figure: east-priest-cense, size: 1.08, pos: [-0.6, 0, 0], face: 0.3, recolor: { "#3399cc": "#d4a436", "#ffff33": "#f7f0dc", "#ccffff": "#ff8a2a" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#d4a436" } }
+    - { figure: child-idle, size: 0.85, pos: [0.25, 0, 0.1], face: -0.2, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", shirt: "#2f6a4a", shoes: "#2a2020" } }
+    - { figure: child-girl-idle, size: 0.85, pos: [0.9, 0, 0.1], face: -0.3, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", dress: "#c04a7a", shoes: "#2a2020" } }
 
 images:
   nativity: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
@@ -52,8 +54,8 @@ stage:
         mom-eve: { body: woman, figure: woman-idle, mark: mom-seat, pose: sit, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", dress: "#2f5fae", belt: "#2a2020", shoes: "#2a2020" } }
         kid-eve: { body: child, figure: child-idle, mark: back-1, pose: sit, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", shirt: "#2f6a4a", shoes: "#2a2020" } }
         sis-eve: { body: child-girl, figure: child-girl-idle, mark: back-4, pose: sit, bow: "#f0b632", look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", dress: "#c04a7a", shoes: "#2a2020" } }
-        gpa-eve: { body: grandfather, figure: grandfather-idle, mark: end-l, pose: sit, look: { eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a5a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        gma-eve: { body: grandmother, figure: grandmother-idle, mark: end-r, pose: sit, look: { eyes: "#2a1a10", skin: "#d8a878", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        gpa-eve: { body: man, figure: old-man-idle, mark: end-l, pose: sit, look: { eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a5a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        gma-eve: { body: woman, figure: old-woman-idle, mark: end-r, pose: sit, look: { eyes: "#2a1a10", skin: "#d8a878", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
       props:
         table: { kit: holy-eve-table, mark: table, len: 2.4 }
         eve-icon: { kit: picture-frame, mark: icon, image: nativity, w: 0.42, h: 0.54 }
@@ -156,7 +158,7 @@ sections:
     cues:
       - { at: 0, go: church, camera: liturgy }
       - { at: Exactly at midnight, camera: wide }
-      - { at: A prayer called, camera: tetrapod }
+      - { at: A prayer called, camera: icon }
 
   - id: light
     say: Now you try! Tap the icon of Jesus' birth to light the candles.
@@ -173,7 +175,7 @@ sections:
         choose: [{ text: All the bells, say: all the bells }, { text: An alarm clock, say: an alarm clock }, { text: A telephone, say: a telephone }]
         answer: 1
     cues:
-      - { at: 0, camera: tetrapod }
+      - { at: 0, camera: icon }
 
   - id: song
     say: >-
@@ -181,7 +183,7 @@ sections:
       God in the highest!
     cues:
       - { at: 0, camera: liturgy }
-      - { at: And the night ends, camera: icons }
+      - { at: And the night ends, camera: icon }
 
   # the one line about the West (its own lesson: What Is Midnight Mass?)
   - id: west

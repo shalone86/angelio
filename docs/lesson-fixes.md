@@ -42,3 +42,12 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Look at phone-width shots (420 wide) of every quote card and quiz question: nothing cut off at the top, the source
   name inside its card, captions not over the cards.
 - Show him one lesson at a time as a one-file page; nothing goes to Watch & Sing without his OK.
+
+## Added Dec 19 (Christmas Vigil review)
+- Every 3D lesson has a `thumb:` block with `hero` figures (Theophany and the Christmas-birthday lesson had none).
+  Kits that draw a picture (tetrapod, desk-calendar) do not show in a thumbnail: use figures and plain kits.
+- Seated at the table: no praying figures (`grandfather-idle`, `grandmother-idle` reach into the table); use
+  `old-man-idle` and `old-woman-idle`.
+- A zoom in church is on something: the feast's icon (`icon` shot in the Byzantine church), not the air.
+- Furniture legs stand on the floor, never in a wall (the chalkboard's back leg).
+
