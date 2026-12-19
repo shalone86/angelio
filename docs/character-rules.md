@@ -175,6 +175,24 @@ Looking up (his idea): the scenes tip only the head back, in code, so any of his
 
 A staff stands one voxel out from the hand, so it doesn't run into the ear from the front (his note).
 
+## Jesse Tree, week 3 (Dec 18, 2026, he approved all six)
+
+| Variation | What it is |
+|---|---|
+| `king-david-idle` | his bearded man, purple royal robe, gold belt, crown (red jewel), wooden harp at his side |
+| `solomon-idle` | his man, crimson royal robe, crown (blue jewel), his "arms straight out" prayer pose; the scene tips his head up |
+| `elijah-idle` | his old man, shaggy brown hair cloak, leather belt, barefoot |
+| `widow-idle` | his woman, gray-brown dress, dark veil, jar of flour |
+| `esther-idle` | his woman, deep rose royal gown, gold belt and shoes, crown (green jewel) |
+| `persian-king-idle` | his bearded man, blue royal robe, crown, gold scepter held out |
+
+## Prayer poses (his, Dec 18)
+
+- **Arms are 2 sleeve voxels and a 1-voxel hand.** A pose moves them; it never makes them longer (his note).
+- His own poses are in `art/vox/man-pray.vox`, one pose per model: `raised`, `out`, `up-front`, `forward`.
+  `his_pray(frames, pose)` puts one on any of his people, the sleeves in their own color.
+- Solomon uses `out`. `together` (hands meeting on the chest) is also good.
+
 ## On his Drawings checklist
 
 Every file is in `hub/public/studio/variations/` and on the Drawings page: the tabs "Characters: variations (to

@@ -73,6 +73,7 @@ const CAST_VARIATIONS = {
   "08-moses": "moses-idle", "09-people": "manna-idle", "10-joshua": "joshua-idle", "10-priests": "priest-trumpet-idle", "11-ruth": "ruth-idle",
   "11-naomi": "naomi-idle", "12-samuel": "samuel-idle", "13-jesse": "jesse-idle", "13-david": "david-young-idle",
   "09-father": "manna-father-idle", "09-boy": "manna-boy-idle", "09-girl": "manna-girl-idle", "12-eli": "eli-idle",
+  "14-david": "king-david-idle", "15-solomon": "solomon-idle", "16-elijah": "elijah-idle", "16-widow": "widow-idle", "18-esther": "esther-idle", "18-king": "persian-king-idle",
   "27-magi": "magi-bearded-idle", "28-mary": "mary-idle", "28-joseph": "joseph-idle", "28-jesus": "baby-lying-idle", "28-shepherds": "shepherd-idle",
 };
 
@@ -727,6 +728,12 @@ export const CHECKLISTS = [
       { slug: "manna-boy-idle", label: "Boy with a bowl of manna", size: [16, 24], download: "variation:manna-boy-idle" },
       { slug: "manna-girl-idle", label: "Girl with a basket of manna", size: [16, 24], download: "variation:manna-girl-idle" },
       { slug: "eli-idle", label: "Eli, the old priest", size: [16, 24], download: "variation:eli-idle" },
+      { slug: "king-david-idle", label: "King David with his harp", size: [16, 24], download: "variation:king-david-idle" },
+      { slug: "solomon-idle", label: "King Solomon, praying", size: [16, 24], download: "variation:solomon-idle" },
+      { slug: "elijah-idle", label: "Elijah in his hair cloak", size: [16, 24], download: "variation:elijah-idle" },
+      { slug: "widow-idle", label: "The widow with her jar of flour", size: [16, 24], download: "variation:widow-idle" },
+      { slug: "esther-idle", label: "Queen Esther", size: [16, 24], download: "variation:esther-idle" },
+      { slug: "persian-king-idle", label: "The king with his gold scepter", size: [16, 24], download: "variation:persian-king-idle" },
       { slug: "gabriel-idle", label: "Gabriel", size: [16, 24], download: "variation:gabriel-idle" },
       { slug: "isaiah-idle", label: "Isaiah", size: [16, 24], download: "variation:isaiah-idle" },
       { slug: "zechariah-idle", label: "Zechariah", size: [16, 24], download: "variation:zechariah-idle" },

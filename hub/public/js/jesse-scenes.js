@@ -77,19 +77,25 @@ export const SCENES = {
   "young-david": { sky: DAY, ground: "grass", props: [["hill", -6, -20, 1.4], ["brook", 8, 12, 1.1, -0.4], ["stones", 2, 8, 1.8], ["sheep", -14, -4], ["sheep", 14, -8], ["sheep", -8, -12, 0.8], ["sheep", 18, 2, 0.8], ["olive", -18, 8, 0.3]],
     fx: [{ kind: "sparkle", at: [2, 2, 6], color: "#ffffff" }], cam: "orbit",
     cast: [{ role: "david", label: "David, the shepherd boy", at: [-4, 4], turn: 0.3 }] },
-  "king-david": { sky: DUSK, ground: "stone", props: [["king-david", 0, -4, 1.6], ["pillar", -14, -10], ["pillar", 14, -10]], fx: [{ kind: "notes", at: [0, 12, -4] }], cam: "push",
-    cast: [{ role: "david", label: "King David", at: [-6, 6] }] },
-  solomon: { sky: DAY, ground: "stone", props: [["solomon", 0, -6, 2]], fx: [{ kind: "glow", at: [0, 14, -6], color: "#fff3c0" }, { kind: "sparkle", at: [0, 20, -6], color: GOLD }], cam: "rise",
-    cast: [{ role: "solomon", label: "King Solomon", at: [0, 14] }] },
-  elijah: { sky: DESERT, ground: "rock", props: [["elijah", 6, -4, 1.4], ["brook", -6, 4], ["rocks", -14, -8]], fx: [{ kind: "sparkle", at: [6, 14, -4], color: "#ffffff" }], cam: "pan",
-    cast: [{ role: "elijah", label: "Elijah", at: [-4, 10] }] },
-  isaiah: { sky: INSIDE, ground: "stone", props: [["isaiah", 4, -4, 1.4], ["altar", -6, -10], ["pillar", -16, -12], ["pillar", 16, -12]], fx: [{ kind: "fire", at: [-6, 6, -10] }, { kind: "glow", at: [4, 14, -4], color: "#ffb060" }], cam: "push",
-    cast: [{ role: "isaiah", label: "Isaiah", at: [6, 8] }, { role: "seraph", label: "An angel (seraph)", at: [-4, 2] }] },
-  esther: { sky: DUSK, ground: "stone", props: [["esther", 4, -6, 1.6], ["pillar", -14, -10], ["pillar", 14, -10], ["throne", -2, -14]], fx: [{ kind: "sparkle", at: [4, 12, -6], color: GOLD }], cam: "push",
-    cast: [{ role: "esther", label: "Queen Esther", at: [-6, 8] }, { role: "king", label: "The king", at: [-2, -10] }] },
-  prophecy: { sky: NIGHT, ground: "rock", props: [["prophecy", 0, -2, 1.6], ["hill", -14, -18], ["hill", 14, -20]], fx: [{ kind: "light", at: [0, 26, -16], color: "#fff3a0" }, { kind: "stars" }], cam: "rise", cast: [] },
-  zechariah: { sky: INSIDE, ground: "stone", props: [["zechariah", 0, -6, 1.6], ["pillar", -14, -10], ["pillar", 14, -10]], fx: [{ kind: "smoke", at: [0, 14, -6] }, { kind: "glow", at: [0, 18, -6], color: "#fff3c0" }], cam: "push",
-    cast: [{ role: "zechariah", label: "Zechariah", at: [-6, 6] }, { role: "angel", label: "The angel Gabriel", at: [8, 0] }] },
+  "king-david": { sky: DUSK, ground: "stone", props: [["terrace", 0, -2, 1]], fx: [{ kind: "notes", at: [0, 12, 6], count: 16 }, { kind: "glow", at: [-16, 14, -22], color: "#ffcf8a" }], cam: "push",
+    cast: [{ role: "david", label: "King David", at: [0, 6] }] },
+  solomon: { sky: DAY, ground: "stone", props: [["temple", 0, -4, 1], ["basin", 15, 4, 1]],
+    fx: [{ kind: "clouds", at: [0, 26, -14], count: 4, from: 0.4 }, { kind: "light", at: [0, 12, -9], color: "#fff3c0", from: 0.45 }, { kind: "sparkle", at: [0, 14, -8], color: GOLD, from: 0.45 }], cam: "orbit",
+    cast: [{ role: "solomon", label: "King Solomon, praying", at: [-7, 4], turn: 0.2, look: "up" }] },
+  elijah: { sky: DESERT, ground: "rock", props: [["brook", -12, 4, 0.9, 0.3], ["rocks", -18, -8], ["elijah", -5, -3, 0.7, 0.4], ["elijah", -16, -2, 0.55, -0.5, 0, { y: 14 }], ["house", 14, -8, 0.8], ["jars", 7, 7, 1]],
+    fx: [{ kind: "sparkle", at: [7, 6, 7], color: "#fff3c0", from: 0.55 }], cam: "pan",
+    cast: [{ role: "elijah", label: "Elijah by the brook", at: [-13, 9], turn: 0.3 }, { role: "widow", label: "The widow of Zarephath", at: [13, 6], turn: -0.3 }] },
+  isaiah: { sky: INSIDE, ground: "stone", props: [["high-throne", 0, -10, 1.1], ["pillar", -18, -12], ["pillar", 18, -12], ["altar", -14, 0, 0.8], ["tongs", -4, 10, 0.7, 0, 0, { y: 5 }]],
+    fx: [{ kind: "incense", at: [0, 8, -10], size: 1.6, count: 30 }, { kind: "light", at: [0, 24, -14], color: "#fff3c0" }, { kind: "fire", at: [-13, 4, -1] }, { kind: "glow", at: [-1, 10, 10], color: "#ff7a2a" }], cam: "push",
+    cast: [{ role: "isaiah", label: "Isaiah", at: [9, 8], turn: -0.3, look: "up" }, { role: "seraph", label: "An angel (seraph)", at: [-8, 9], turn: 0.4, stay: true }] },
+  esther: { sky: INSIDE, ground: "stone", props: [["royal-throne", 0, -12, 1.1], ["carpet", 0, 4, 1], ["pillar", -17, -10], ["pillar", 17, -10]],
+    fx: [{ kind: "glow", at: [0, 20, -14], color: "#ffe2a0" }, { kind: "sparkle", at: [3, 6, -2], color: GOLD, from: 0.4 }], cam: "orbit",
+    cast: [{ role: "esther", label: "Queen Esther", at: [-9, 10], turn: 0.6, stay: true }, { role: "king", label: "The king, holding out his gold scepter", at: [6, -5], turn: -0.6, stay: true }] },
+  prophecy: { sky: NIGHT, ground: "rock", props: [["scroll", 0, 9, 1], ["bethlehem", 0, -12, 1.1, 0, 0.3], ["hill", -17, -18], ["hill", 17, -20]],
+    fx: [{ kind: "stars" }, { kind: "light", at: [0, 26, -14], color: "#fff3a0", from: 0.4 }, { kind: "sparkle", at: [0, 20, -14], color: GOLD, from: 0.4 }], cam: "push", cast: [] },
+  zechariah: { sky: INSIDE, ground: "stone", props: [["curtain", 0, -14, 1], ["incense-altar", 0, -4, 1.1], ["lampstand", 13, -8, 1.1]],
+    fx: [{ kind: "incense", at: [0, 11, -4] }, { kind: "glow", at: [13, 13, -8], color: "#ffcf70" }, { kind: "glow", at: [9, 12, 2], color: "#ffffff", from: 0.3 }], cam: "push",
+    cast: [{ role: "zechariah", label: "Zechariah", at: [-8, 6], turn: 0.4 }, { role: "angel", label: "The angel Gabriel", at: [9, 2], turn: -0.4 }] },
   gabriel: { sky: DAWN, ground: "stone", props: [["house", 0, -12, 1.3], ["gabriel", 10, 2, 1.1], ["palm", -16, -6]], fx: [{ kind: "glow", at: [10, 14, 2], color: "#ffffff" }, { kind: "sparkle", at: [10, 16, 2], color: GOLD }], cam: "push",
     cast: [{ role: "gabriel", label: "The angel Gabriel", at: [4, 8] }, { role: "mary", label: "Mary", at: [-4, 6] }] },
   mary: { sky: DAWN, ground: "grass", props: [["mary", 0, -4, 1.8], ["house", -14, -16], ["flowers", 10, 8]], fx: [{ kind: "glow", at: [0, 16, -4], color: "#ffffff" }], cam: "orbit",
@@ -282,6 +288,73 @@ const SETTING = {
   }),
   stones: () => piece(12, (v) => { // five smooth stones from the brook (1 Samuel 17:40)
     for (const [x, y] of [[3, 4], [6, 3], [9, 5], [4, 8], [8, 8]]) v.ellipsoid(x, y, 0.5, 1.4, 1.1, 0.9, tex("#a8a8a0", 0.08));
+  }),
+  // ── week 3 (Dec 18) ──
+  terrace: () => piece(48, (v) => { // David's palace roof in Jerusalem (2 Samuel 11:2): a stone rail, two columns, the city below
+    const stone = tex("#e2d6bc", 0.05);
+    v.box(2, 30, 0, 45, 33, 3, stone); for (let x = 3; x <= 44; x += 3) v.box(x, 30, 4, x, 31, 6, stone); v.box(2, 30, 7, 45, 33, 7, tex("#cfc2a4", 0.05));
+    for (const x of [4, 41]) { v.box(x, 26, 0, x + 2, 28, 20, tex("#efe4c8", 0.04)); v.box(x - 1, 25, 21, x + 3, 29, 22, "#d8cdb4"); }
+    v.box(3, 25, 23, 44, 29, 24, tex("#8a3a5a", 0.06)); // a purple cloth beam between the columns
+    for (let i = 0; i < 14; i++) { // the rooftops of the city beyond: flat white and tan houses, stepping down the hill
+      const x = 1 + Math.floor(hash(i, 9, 2) * 40), y = 36 + Math.floor(hash(9, i, 2) * 8), h = 9 + (y - 36) + Math.floor(hash(i, 2, 9) * 5), w = 3 + Math.floor(hash(2, i, 9) * 3);
+      v.box(x, y, 0, x + w, y + 3, h, tex(i % 3 ? "#efe6d2" : "#d8c49a", 0.05)); v.box(x + 1, y, h - 3, x + 1, y, h - 2, "#3a2c20");
+    }
+  }),
+  temple: () => piece(48, (v) => { // Solomon's Temple (1 Kings 6-7): the stone front, the two bronze pillars, the gold doors carved with cherubim
+    const stone = (x, y, z) => shade(z % 3 === 0 ? "#d8c8a0" : "#e8dcbc", 0.95 + hash(x, y, z) * 0.08);
+    v.box(8, 30, 0, 39, 46, 26, stone); v.box(12, 28, 27, 35, 44, 30, stone); v.box(6, 29, 26, 41, 46, 26, "#c8b890");
+    v.box(6, 22, 0, 41, 29, 1, tex("#cfc2a4", 0.05)); v.box(8, 25, 2, 39, 29, 2, tex("#cfc2a4", 0.05)); // the steps
+    for (const x of [12, 33]) { v.cone(x, 26, 2, 19, 1.8, 1.8, tex("#b0703a", 0.08)); v.cone(x, 26, 20, 22, 2.6, 2.6, "#c8864a"); for (let a = 0; a < 6; a++) v.set(x + Math.round(Math.cos(a) * 3), 26 + Math.round(Math.sin(a) * 2), 23, "#d89a5a"); }
+    v.box(19, 29, 3, 28, 29, 20, GOLD); v.box(23, 28, 3, 24, 28, 20, "#c89a3a"); // the gold doors, shut, a line between them
+    for (const x0 of [20, 25]) { // a cherub on each door: wings up and a head, in pale gold
+      v.box(x0 + 1, 28, 10, x0 + 1, 28, 13, "#f6dc8a"); v.set(x0 + 1, 28, 14, "#f6dc8a"); v.line([x0, 28, 12], [x0, 28, 17], "#f6dc8a"); v.line([x0 + 2, 28, 12], [x0 + 2, 28, 17], "#f6dc8a");
+      for (const z of [6, 17]) v.box(x0, 28, z, x0 + 2, 28, z, "#f6dc8a");
+    }
+  }),
+  basin: () => piece(16, (v) => { // the bronze Sea (1 Kings 7:23-25): a great round bowl of water standing on oxen
+    for (let a = 0; a < 4; a++) { const x = 8 + Math.round(Math.cos(a * 1.57 + 0.78) * 4), y = 8 + Math.round(Math.sin(a * 1.57 + 0.78) * 4); v.box(x - 1, y - 1, 0, x + 1, y + 1, 3, tex("#a8682e", 0.08)); }
+    for (let z = 4; z <= 7; z++) v.disc(8, 8, z, 4 + (z - 4) * 0.9, tex("#b0703a", 0.08), z === 7 ? 6 : 0);
+    v.disc(8, 8, 7, 6, (x, y) => (hash(x, y, 7) > 0.8 ? "#bfe6ff" : "#4f9ae0"));
+    v.disc(8, 8, 8, 7.2, "#c8864a", 6.4);
+  }),
+  jars: () => piece(12, (v) => { // the widow's jar of flour and jug of oil (1 Kings 17:16): they never ran out
+    v.cone(4, 6, 0, 5, 2.2, 1.6, tex("#b0683a", 0.08)); v.disc(4, 6, 6, 1.4, "#f8f4e8"); v.set(4, 6, 7, "#f8f4e8");
+    v.cone(9, 6, 0, 3, 1.6, 1.2, tex("#8a4a2a", 0.08)); v.box(9, 6, 4, 9, 6, 5, "#8a4a2a"); v.set(9, 6, 6, "#e8c040"); v.set(10, 6, 3, "#8a4a2a"); v.set(10, 6, 4, "#8a4a2a");
+  }),
+  "high-throne": () => piece(32, (v) => { // the Lord's throne, high and lifted up (Isaiah 6:1): steps, gold, the long white train filling the floor
+    for (let s = 0; s < 4; s++) v.box(6 + s * 2, 18 + s * 2, s * 2, 25 - s * 2, 31, s * 2 + 1, tex("#d8cdb4", 0.04));
+    v.box(11, 27, 8, 20, 29, 22, GOLD); v.box(11, 24, 8, 20, 29, 12, GOLD); v.box(13, 25, 13, 18, 26, 13, "#f6f3ea");
+    for (const x of [10, 21]) v.box(x, 24, 8, x, 29, 15, "#f2d36a");
+    for (let y = 2; y <= 24; y++) { const w = 3 + (24 - y) * 0.35; v.box(Math.round(15.5 - w), y, y > 17 ? (y - 17) : 0, Math.round(15.5 + w), y, y > 17 ? (y - 17) : 0, shade("#f6f3ea", 0.93 + hash(y, 1, 2) * 0.08)); }
+  }),
+  tongs: () => piece(12, (v) => { // the seraph's tongs with a burning coal from the altar (Isaiah 6:6)
+    v.line([1, 6, 1], [8, 6, 6], "#8a8a90"); v.line([1, 6, 2], [8, 6, 7], "#a8a8b0");
+    v.ball(9, 6, 7, 1.2, "#ff5a1e"); v.set(9, 5, 7, "#ffcf3a");
+  }),
+  "royal-throne": () => piece(24, (v) => { // the king's throne in the palace at Susa: steps, gold, a blue and white canopy
+    for (let s = 0; s < 3; s++) v.box(3 + s, 6 + s * 2, s, 20 - s, 22, s, tex("#cfc2a4", 0.04));
+    v.box(8, 18, 3, 15, 21, 8, GOLD); v.box(8, 20, 9, 15, 21, 16, GOLD); v.box(9, 18, 9, 14, 19, 9, "#a8243a");
+    for (const x of [5, 18]) v.box(x, 20, 3, x, 21, 22, "#d8cdb4");
+    for (let x = 4; x <= 19; x++) v.box(x, 16, 23, x, 22, 23, x % 4 < 2 ? "#2f5fae" : "#f6f3ea"); v.box(4, 16, 21, 19, 16, 22, "#2f5fae");
+  }),
+  carpet: () => piece(32, (v) => v.box(12, 0, 0, 19, 31, 0, (x, y) => (x === 12 || x === 19 ? GOLD : shade("#a8243a", 0.94 + hash(x, y, 0) * 0.1)))),
+  scroll: () => piece(32, (v) => { // the prophet's scroll, open on a low stand: two rollers and lines of writing (Isaiah 9; Micah 5)
+    v.box(7, 10, 0, 24, 21, 2, tex("#7a5230", 0.06)); // the stand
+    for (let y = 9; y <= 22; y++) for (let x = 7; x <= 24; x++) v.set(x, y, 3, shade("#efe3c2", 0.96 + hash(x, y, 1) * 0.06));
+    for (let y = 11; y <= 20; y += 3) { let x = 9; while (x < 23) { const w = 1 + Math.floor(hash(x, y, 5) * 3); for (let i = 0; i < w && x + i < 23; i++) v.set(x + i, y, 3, "#8a6a4a"); x += w + 2; } }
+    for (const x of [5, 26]) { for (let y = 8; y <= 23; y++) v.upright(x, y, 4, 2, "#e2d2a8"); v.box(x, 6, 4, x, 7, 4, "#7a5230"); v.box(x, 24, 4, x, 25, 4, "#7a5230"); }
+  }),
+  bethlehem: () => piece(32, (v) => { // little Bethlehem on its hill (Micah 5:1): white houses with flat roofs, lights in the windows
+    v.ellipsoid(16, 16, 0, 15, 12, 6, tex("#8a9a5a", 0.08));
+    for (let i = 0; i < 14; i++) {
+      const x = 4 + Math.floor(hash(i, 4, 4) * 22), y = 6 + Math.floor(hash(4, i, 4) * 18), z = Math.round(6 * Math.sqrt(Math.max(0, 1 - ((x - 16) / 15) ** 2 - ((y - 16) / 12) ** 2))) - 1;
+      v.box(x, y, z, x + 3, y + 3, z + 3 + (i % 2), tex("#f2ece0", 0.05)); v.set(x + 1, y - 0, z + 2, "#ffcf6a");
+    }
+  }),
+  "incense-altar": () => piece(12, (v) => { // the gold altar of incense before the curtain (Exodus 30:1-3; Luke 1:11): square, a horn at each corner, hot coals
+    v.box(3, 3, 0, 8, 8, 8, GOLD); v.box(2, 2, 8, 9, 9, 8, "#f2d36a");
+    for (const [x, y] of [[2, 2], [9, 2], [2, 9], [9, 9]]) v.set(x, y, 9, "#f2d36a");
+    for (let x = 4; x <= 7; x++) for (let y = 4; y <= 7; y++) v.set(x, y, 9, hash(x, y, 9) > 0.5 ? "#ff7a2a" : "#c83a1e");
   }),
   stable: () => piece(40, (v) => {
     for (const x of [4, 35]) for (const y of [6, 30]) v.box(x, y, 0, x + 1, y + 1, 18, tex("#6a4a2a", 0.08));

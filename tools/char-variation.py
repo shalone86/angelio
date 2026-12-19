@@ -1807,7 +1807,7 @@ def his_pray(frames, pose):
     return [[(x - min(lo, 0), y - min(ly, 0), z, c) for x, y, z, c in f] for f in out]
 
 
-def solomon_idle(how="up-front"):
+def solomon_idle(how="out"):
     """King Solomon praying at the Temple (1 Kings 8:22, "he spread out his hands toward heaven"): his man (no beard) in
     a long crimson royal robe with a gold belt and his Magi crown with a blue jewel, in one of his own prayer poses
     (man-pray.vox; "together" is the hands-at-the-chest pose from PRAYER_POSES)."""
