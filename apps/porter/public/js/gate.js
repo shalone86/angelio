@@ -27,6 +27,8 @@ const KINDS = ["man", "woman", "grandfather", "grandmother", "child", "child-gir
 const GIRLISH = new Set(["woman", "grandmother", "child-girl"]);
 const SIZE = { man: 1.12, woman: 1.1, grandfather: 1.08, grandmother: 1.06, child: 0.95, "child-girl": 0.95 };
 const ROBES = { monk: "#5a4030" };
+// models many people wear (a visitor id can share one's name: Brother Francis is "monk")
+export const SHARED_MODELS = ["monk", "nun", "abbot", "mother", "man-beard", "porter"];
 
 /** Porter models with a flame in their hand: its voxel colors (Brother André's lamp, Sister Portress's candle) are drawn bright, with a soft glow. */
 const FLAMES = { "porter-andre": ["#ffd27a", "#ffe9a8"], "porter-sister": ["#ffb838", "#ffe169"] };
@@ -567,6 +569,7 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
     held.userData.carry = kind;
     g.add(held);
   }
+  const ownCharacter = (v) => !SHARED_MODELS.includes(v.def) && !!(models[`${v.def}-idle`] || models[`${v.def}-walk`]);
   function makeVisitor(v) {
     const animal = ANIMALS.includes(v.kind);
     // a sister's house is a convent (house.js): its robed brothers are nuns, and the visitor from the other house is an abbot
@@ -585,7 +588,10 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
     const a = animal ? actor({ walk: [`${v.kind}-walk`], idle: [`${v.kind}-idle`, `${v.kind}-walk`] }, randomLook(), 1.05, "#f1ece0", () => critter(v.kind, animalVariant))
       : actor(peoplePoses(v.kind, extra), look, SIZE[v.kind] ?? 1, "#7d8a96");
     if (!animal && spec.prop && !extra.some((s) => models[`${s}-idle`] || models[`${s}-walk`])) attachVisitorProp(a.g, spec.prop);
-    if (!animal && v.carry && !extra.some((s) => models[`${s}-idle`] || models[`${s}-walk`])) attachCarry(a.g, v.carry);
+    // what they carry, unless he drew this visitor a character of their own (it may hold it already); the robes they
+    // wear (monk, nun) and the bearded man are everyone's, so those still carry (his phone check, Dec 18: Brother
+    // Francis's basket and Brother Thomas's book never showed once his monk and nun models existed)
+    if (!animal && v.carry && !ownCharacter(v)) attachCarry(a.g, v.carry);
     if (animal) shrinkDrawn(a, v.kind);
     if (animal) a.g.scale.setScalar(1.05 * (a.poses.walk.userData.scale ?? 1));
     if (who.glow && (v.answer === "in" || v.answer === "greet")) { const halo = new THREE.Sprite(haloMat()); halo.position.set(0, 6, 0); halo.scale.set(9, 9, 1); halo.userData.glow = true; a.g.add(halo); } // Sister Portress sees who belongs
