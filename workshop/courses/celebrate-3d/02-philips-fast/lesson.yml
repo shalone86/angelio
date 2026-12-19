@@ -147,7 +147,7 @@ sections:
         - { text: "It starts right after Saint Philip's feast.", say: starts right after }
         - { text: Saint Philip was born at Christmas., say: was born at Christmas }
       answer: 2
-      recap: { say: "Why is it called Philip's Fast?" }
+      recap: { say: "Why is it called Philip's Fast? Saint Philip made the first wreath. It starts right after Saint Philip's feast. Or, Saint Philip was born at Christmas?", q: "Why is it called Philip's Fast?" }
     cites:
       - { source: osv, cite: "Our Sunday Visitor", text: "the feast of St. Philip on the Byzantine calendar, Nov. 14", checked: "web reader, Dec 7" }
       - { source: wiki, cite: "Wikipedia", text: "as it traditionally begins on the day following the Feast of", checked: "web reader, Dec 7" }
@@ -250,7 +250,7 @@ sections:
       write: board
       hold: 4.4
       then: { kid: reach, s1: wave, s2: wave }
-      recap: { say: "What do we do in Philip's Fast?" }
+      recap: { say: "What do we do in Philip's Fast? We pray, fast and give. We eat lots of sweets. Or, we wait for Saint Philip to visit.", q: "What do we do in Philip's Fast?" }
     cites:
       - { source: ccc-1434, cite: "CCC 1434", text: "Scripture and the Fathers insist above all on three forms, fasting, prayer, and almsgiving,", checked: "vatican.va, Dec 7" }
     cues:

@@ -14,7 +14,7 @@ kits: [christmas, east]                    # Bethlehem and the Holy Eve room (ch
 kicker: How We Celebrate · Christmas
 voice:                        # Cloudflare's Aura-2 voice, as on the website (his pick, Dec 16: Helena for a woman teacher)
   speaker: "qwen:presenter-woman"   # his pick, Dec 19: the Warm woman, local Qwen (was Aura Helena)
-  respell: { "A Byzantine catechism": "A Bizzanteen catechism", myrrh: murr }   # the plain spellings came out as "Abyssinian" and "mirth"
+  respell: { myrrh: murr }   # the plain spelling came out as "mirth"
 music: { song: adeste, volume: 0.08 }   # O Come, All Ye Faithful (three/music.js), under the voice; volume: his knob (he picked 8%, Dec 16)
 thumb:
   bg: ["#0e4038", "#1c7864", "#299e7e"]
@@ -129,13 +129,13 @@ sections:
     ask:
       choose: [Shepherds, Kings and queens, Soldiers]
       answer: 1
-      recap: { say: "Who were the first to see baby Jesus?" }
+      recap: { say: "Who were the first to see baby Jesus? Shepherds, kings and queens, or soldiers?", q: "Who were the first to see baby Jesus?" }
     cues:
       - { at: 0, camera: nativity }
 
   # 2. Everyone brings a gift (his draft)
   - id: gifts-lead
-    say: A Byzantine catechism tells us how all of creation welcomed baby Jesus.
+    say: An Eastern Catholic catechism tells us how all of creation welcomed baby Jesus.
     cues:
       - { at: 0, camera: wide, show: wiseman, wiseman: { walk: wiseman-visit } }
       - { at: end, wiseman: kneel }
@@ -238,7 +238,7 @@ sections:
       write: board
       hold: 4.4
       then: { kid: reach, s1: wave, s2: wave }
-      recap: { say: "What is Christmas?" }
+      recap: { say: "What is Christmas? God's Son was born as a baby for us, Jesus comes back at the end of time, or Christmas is only about presents?", q: "What is Christmas?" }
     cues:
       - { at: 0, go: home, camera: class, show: [board, s1, s2] }
       - { at: Which sentence, camera: board }

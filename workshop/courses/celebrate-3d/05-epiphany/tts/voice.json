@@ -713,48 +713,6 @@
    ],
    "dur": 5.35
   },
-  "what-led-recap": {
-   "text": "What led the wise men to Jesus?",
-   "key": "arcas|1.0|What led the wise men to Jesus?",
-   "words": [
-    [
-     0.512,
-     0.684,
-     "What"
-    ],
-    [
-     0.695,
-     0.866,
-     "led"
-    ],
-    [
-     0.877,
-     1.0,
-     "the"
-    ],
-    [
-     1.008,
-     1.227,
-     "wise"
-    ],
-    [
-     1.241,
-     1.412,
-     "men"
-    ],
-    [
-     1.423,
-     1.547,
-     "to"
-    ],
-    [
-     1.555,
-     1.869,
-     "Jesus?"
-    ]
-   ],
-   "dur": 1.99
-  },
   "kings": {
    "text": "A star! The Bible doesn't say how many wise men there were. They brought three gifts, so we usually show three, and old stories call them Caspar, Melchior, and Balthasar. Long before, the prophet Isaiah said that kings would come to God's light, and people would come bringing gold and frankincense. That's why we call them the three kings!",
    "key": "arcas|1.0|A star! The Bible doesn't say how many wise men there were. They brought three gifts, so we usually show three, and old stories call them Caspar, Melchior, and Balthasar. Long before, the prophet Isaiah said that kings would come to God's light, and people would come bringing gold and frankincense. That's why we call them the three kings!",
@@ -1498,6 +1456,263 @@
    ],
    "dur": 4.79
   },
+  "chalk-intro": {
+   "text": "You gave all three gifts! On the Epiphany, many families bless their home. With blessed chalk, they write the year and the letters C, M, B over the door. Those are the wise men's first letters. They also stand for Christus mansionem benedicat. That means, may Christ bless this house!",
+   "key": "arcas|1.0|You gave all three gifts! On the Epiphany, many families bless their home. With blessed chalk, they write the year and the letters C, M, B over the door. Those are the wise men's first letters. They also stand for Christus mansionem benedicat. That means, may Christ bless this house!|{\"Christus\": \"Kris-tus\", \"benedicat\": \"beh-neh-dee-kot\", \"mansionem\": \"mahn-syo-nem\"}",
+   "words": [
+    [
+     0.507,
+     0.645,
+     "You"
+    ],
+    [
+     0.654,
+     0.897,
+     "gave"
+    ],
+    [
+     0.913,
+     1.051,
+     "all"
+    ],
+    [
+     1.06,
+     1.25,
+     "three"
+    ],
+    [
+     1.263,
+     1.56,
+     "gifts!"
+    ],
+    [
+     2.351,
+     2.478,
+     "On"
+    ],
+    [
+     2.486,
+     2.614,
+     "the"
+    ],
+    [
+     2.622,
+     2.993,
+     "Epiphany,"
+    ],
+    [
+     3.017,
+     3.242,
+     "many"
+    ],
+    [
+     3.256,
+     3.628,
+     "families"
+    ],
+    [
+     3.651,
+     3.876,
+     "bless"
+    ],
+    [
+     3.89,
+     4.066,
+     "their"
+    ],
+    [
+     4.078,
+     4.302,
+     "home."
+    ],
+    [
+     5.189,
+     5.491,
+     "With"
+    ],
+    [
+     5.51,
+     5.979,
+     "blessed"
+    ],
+    [
+     6.009,
+     6.394,
+     "chalk,"
+    ],
+    [
+     6.419,
+     6.72,
+     "they"
+    ],
+    [
+     6.739,
+     7.124,
+     "write"
+    ],
+    [
+     7.149,
+     7.367,
+     "the"
+    ],
+    [
+     7.381,
+     7.682,
+     "year"
+    ],
+    [
+     7.701,
+     8.003,
+     "and"
+    ],
+    [
+     8.022,
+     8.24,
+     "the"
+    ],
+    [
+     8.254,
+     8.722,
+     "letters"
+    ],
+    [
+     8.752,
+     8.97,
+     "C,"
+    ],
+    [
+     8.984,
+     9.202,
+     "M,"
+    ],
+    [
+     9.216,
+     9.433,
+     "B"
+    ],
+    [
+     9.447,
+     9.832,
+     "over"
+    ],
+    [
+     9.857,
+     10.075,
+     "the"
+    ],
+    [
+     10.089,
+     10.39,
+     "door."
+    ],
+    [
+     11.246,
+     11.483,
+     "Those"
+    ],
+    [
+     11.498,
+     11.632,
+     "are"
+    ],
+    [
+     11.641,
+     11.774,
+     "the"
+    ],
+    [
+     11.783,
+     12.02,
+     "wise"
+    ],
+    [
+     12.035,
+     12.272,
+     "men's"
+    ],
+    [
+     12.287,
+     12.523,
+     "first"
+    ],
+    [
+     12.538,
+     12.827,
+     "letters."
+    ],
+    [
+     13.671,
+     13.915,
+     "They"
+    ],
+    [
+     13.931,
+     14.31,
+     "also"
+    ],
+    [
+     14.334,
+     14.713,
+     "stand"
+    ],
+    [
+     14.737,
+     14.981,
+     "for"
+    ],
+    [
+     14.997,
+     15.511,
+     "Christus"
+    ],
+    [
+     15.544,
+     16.126,
+     "mansionem"
+    ],
+    [
+     16.164,
+     16.814,
+     "benedicat."
+    ],
+    [
+     17.728,
+     18.101,
+     "That"
+    ],
+    [
+     18.125,
+     18.601,
+     "means,"
+    ],
+    [
+     18.749,
+     18.86,
+     "may"
+    ],
+    [
+     18.867,
+     19.069,
+     "Christ"
+    ],
+    [
+     19.082,
+     19.223,
+     "bless"
+    ],
+    [
+     19.232,
+     19.343,
+     "this"
+    ],
+    [
+     19.35,
+     19.491,
+     "house!"
+    ]
+   ],
+   "dur": 19.63
+  },
   "chalk": {
    "text": "Let's write it over our door. Tap the top of the door!",
    "key": "arcas|1.0|Let's write it over our door. Tap the top of the door!",
@@ -1884,33 +2099,6 @@
    ],
    "dur": 12.43
   },
-  "teach-recap": {
-   "text": "What is the Epiphany?",
-   "key": "arcas|1.0|What is the Epiphany?",
-   "words": [
-    [
-     0.515,
-     0.69,
-     "What"
-    ],
-    [
-     0.701,
-     0.828,
-     "is"
-    ],
-    [
-     0.836,
-     0.962,
-     "the"
-    ],
-    [
-     0.97,
-     1.34,
-     "Epiphany?"
-    ]
-   ],
-   "dur": 1.59
-  },
   "taught": {
    "text": "Your class learned it! You're a great teacher.",
    "key": "arcas|1.0|Your class learned it! You're a great teacher.",
@@ -2239,262 +2427,209 @@
    ],
    "dur": 4.43
   },
-  "chalk-intro": {
-   "text": "You gave all three gifts! On the Epiphany, many families bless their home. With blessed chalk, they write the year and the letters C, M, B over the door. Those are the wise men's first letters. They also stand for Christus mansionem benedicat. That means, may Christ bless this house!",
-   "key": "arcas|1.0|You gave all three gifts! On the Epiphany, many families bless their home. With blessed chalk, they write the year and the letters C, M, B over the door. Those are the wise men's first letters. They also stand for Christus mansionem benedicat. That means, may Christ bless this house!|{\"Christus\": \"Kris-tus\", \"benedicat\": \"beh-neh-dee-kot\", \"mansionem\": \"mahn-syo-nem\"}",
+  "what-led-recap": {
+   "text": "What led the wise men to Jesus? A star, a map, or an angel?",
+   "key": "arcas|1.0|What led the wise men to Jesus? A star, a map, or an angel?",
    "words": [
     [
-     0.507,
-     0.645,
-     "You"
+     0.512,
+     0.684,
+     "What"
     ],
     [
-     0.654,
-     0.897,
-     "gave"
+     0.695,
+     0.866,
+     "led"
     ],
     [
-     0.913,
-     1.051,
-     "all"
-    ],
-    [
-     1.06,
-     1.25,
-     "three"
-    ],
-    [
-     1.263,
-     1.56,
-     "gifts!"
-    ],
-    [
-     2.351,
-     2.478,
-     "On"
-    ],
-    [
-     2.486,
-     2.614,
+     0.877,
+     1.0,
      "the"
     ],
     [
-     2.622,
-     2.993,
-     "Epiphany,"
-    ],
-    [
-     3.017,
-     3.242,
-     "many"
-    ],
-    [
-     3.256,
-     3.628,
-     "families"
-    ],
-    [
-     3.651,
-     3.876,
-     "bless"
-    ],
-    [
-     3.89,
-     4.066,
-     "their"
-    ],
-    [
-     4.078,
-     4.302,
-     "home."
-    ],
-    [
-     5.189,
-     5.491,
-     "With"
-    ],
-    [
-     5.51,
-     5.979,
-     "blessed"
-    ],
-    [
-     6.009,
-     6.394,
-     "chalk,"
-    ],
-    [
-     6.419,
-     6.72,
-     "they"
-    ],
-    [
-     6.739,
-     7.124,
-     "write"
-    ],
-    [
-     7.149,
-     7.367,
-     "the"
-    ],
-    [
-     7.381,
-     7.682,
-     "year"
-    ],
-    [
-     7.701,
-     8.003,
-     "and"
-    ],
-    [
-     8.022,
-     8.24,
-     "the"
-    ],
-    [
-     8.254,
-     8.722,
-     "letters"
-    ],
-    [
-     8.752,
-     8.97,
-     "C,"
-    ],
-    [
-     8.984,
-     9.202,
-     "M,"
-    ],
-    [
-     9.216,
-     9.433,
-     "B"
-    ],
-    [
-     9.447,
-     9.832,
-     "over"
-    ],
-    [
-     9.857,
-     10.075,
-     "the"
-    ],
-    [
-     10.089,
-     10.39,
-     "door."
-    ],
-    [
-     11.246,
-     11.483,
-     "Those"
-    ],
-    [
-     11.498,
-     11.632,
-     "are"
-    ],
-    [
-     11.641,
-     11.774,
-     "the"
-    ],
-    [
-     11.783,
-     12.02,
+     1.008,
+     1.227,
      "wise"
     ],
     [
-     12.035,
-     12.272,
-     "men's"
+     1.241,
+     1.412,
+     "men"
     ],
     [
-     12.287,
-     12.523,
-     "first"
+     1.423,
+     1.547,
+     "to"
     ],
     [
-     12.538,
-     12.827,
-     "letters."
+     1.555,
+     1.869,
+     "Jesus?"
     ],
     [
-     13.671,
-     13.915,
-     "They"
+     2.589,
+     2.77,
+     "A"
     ],
     [
-     13.931,
-     14.31,
-     "also"
+     2.781,
+     3.101,
+     "star,"
     ],
     [
-     14.334,
-     14.713,
-     "stand"
+     3.638,
+     3.808,
+     "a"
     ],
     [
-     14.737,
-     14.981,
-     "for"
+     3.819,
+     4.055,
+     "map,"
     ],
     [
-     14.997,
-     15.511,
-     "Christus"
+     4.502,
+     4.599,
+     "or"
     ],
     [
-     15.544,
-     16.126,
-     "mansionem"
+     4.606,
+     4.703,
+     "an"
     ],
     [
-     16.164,
-     16.814,
-     "benedicat."
-    ],
-    [
-     17.728,
-     18.101,
-     "That"
-    ],
-    [
-     18.125,
-     18.601,
-     "means,"
-    ],
-    [
-     18.749,
-     18.86,
-     "may"
-    ],
-    [
-     18.867,
-     19.069,
-     "Christ"
-    ],
-    [
-     19.082,
-     19.223,
-     "bless"
-    ],
-    [
-     19.232,
-     19.343,
-     "this"
-    ],
-    [
-     19.35,
-     19.491,
-     "house!"
+     4.709,
+     4.995,
+     "angel?"
     ]
    ],
-   "dur": 19.63
+   "dur": 5.23
+  },
+  "teach-recap": {
+   "text": "What is the Epiphany? The wise men came to worship Jesus, the night Jesus was born, or the day Jesus went back to heaven?",
+   "key": "arcas|1.0|What is the Epiphany? The wise men came to worship Jesus, the night Jesus was born, or the day Jesus went back to heaven?",
+   "words": [
+    [
+     0.515,
+     0.69,
+     "What"
+    ],
+    [
+     0.701,
+     0.828,
+     "is"
+    ],
+    [
+     0.836,
+     0.962,
+     "the"
+    ],
+    [
+     0.97,
+     1.34,
+     "Epiphany?"
+    ],
+    [
+     2.269,
+     2.417,
+     "The"
+    ],
+    [
+     2.427,
+     2.689,
+     "wise"
+    ],
+    [
+     2.706,
+     2.911,
+     "men"
+    ],
+    [
+     2.924,
+     3.186,
+     "came"
+    ],
+    [
+     3.202,
+     3.351,
+     "to"
+    ],
+    [
+     3.36,
+     3.679,
+     "worship"
+    ],
+    [
+     3.699,
+     4.075,
+     "Jesus,"
+    ],
+    [
+     4.099,
+     4.247,
+     "the"
+    ],
+    [
+     4.257,
+     4.519,
+     "night"
+    ],
+    [
+     4.536,
+     4.912,
+     "Jesus"
+    ],
+    [
+     4.936,
+     5.141,
+     "was"
+    ],
+    [
+     5.154,
+     5.416,
+     "born,"
+    ],
+    [
+     5.433,
+     5.581,
+     "or"
+    ],
+    [
+     5.59,
+     5.738,
+     "the"
+    ],
+    [
+     5.748,
+     5.953,
+     "day"
+    ],
+    [
+     5.966,
+     6.342,
+     "Jesus"
+    ],
+    [
+     6.366,
+     6.628,
+     "went"
+    ],
+    [
+     6.645,
+     6.85,
+     "back"
+    ],
+    [
+     6.863,
+     7.011,
+     "to"
+    ],
+    [
+     7.02,
+     7.339,
+     "heaven?"
+    ]
+   ],
+   "dur": 7.59
   }
  }
 }

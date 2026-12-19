@@ -676,73 +676,6 @@
    ],
    "dur": 11.371
   },
-  "persons-recap": {
-   "text": "How many Persons of the Holy Trinity showed themselves at the Jordan?",
-   "key": "am_michael|1.0|How many Persons of the Holy Trinity showed themselves at the Jordan?",
-   "words": [
-    [
-     0.27,
-     0.493,
-     "How"
-    ],
-    [
-     0.507,
-     0.792,
-     "many"
-    ],
-    [
-     0.81,
-     1.219,
-     "Persons"
-    ],
-    [
-     1.245,
-     1.406,
-     "of"
-    ],
-    [
-     1.416,
-     1.577,
-     "the"
-    ],
-    [
-     1.587,
-     1.934,
-     "Holy"
-    ],
-    [
-     1.956,
-     2.427,
-     "Trinity"
-    ],
-    [
-     2.457,
-     2.741,
-     "showed"
-    ],
-    [
-     2.759,
-     3.292,
-     "themselves"
-    ],
-    [
-     3.326,
-     3.487,
-     "at"
-    ],
-    [
-     3.497,
-     3.658,
-     "the"
-    ],
-    [
-     3.668,
-     4.139,
-     "Jordan?"
-    ]
-   ],
-   "dur": 4.438
-  },
   "build": {
    "text": "Three! The Father, the Son, and the Holy Spirit. Now let's build a Theophany icon. Put each one in his place.",
    "key": "am_michael|1.0|Three! The Father, the Son, and the Holy Spirit. Now let's build a Theophany icon. Put each one in his place.|{\"theophany\": \"\\u03b8i\\u02c8\\u0251\\u02d0f\\u0259ni\"}",
@@ -1761,28 +1694,6 @@
    ],
    "dur": 15.147
   },
-  "teach-recap": {
-   "text": "What is Theophany?",
-   "key": "am_michael|1.0|What is Theophany?|{\"theophany\": \"\\u03b8i\\u02c8\\u0251\\u02d0f\\u0259ni\"}",
-   "words": [
-    [
-     0.2,
-     0.458,
-     "What"
-    ],
-    [
-     0.475,
-     0.661,
-     "is"
-    ],
-    [
-     0.673,
-     1.217,
-     "Theophany?"
-    ]
-   ],
-   "dur": 1.558
-  },
   "taught": {
    "text": "Your class learned it! You're a great teacher.",
    "key": "am_michael|1.0|Your class learned it! You're a great teacher.",
@@ -1978,6 +1889,220 @@
     ]
    ],
    "dur": 9.771
+  },
+  "persons-recap": {
+   "text": "How many Persons of the Holy Trinity showed themselves at the Jordan? One, two, or three?",
+   "key": "am_michael|1.0|How many Persons of the Holy Trinity showed themselves at the Jordan? One, two, or three?",
+   "words": [
+    [
+     0.276,
+     0.494,
+     "How"
+    ],
+    [
+     0.508,
+     0.786,
+     "many"
+    ],
+    [
+     0.804,
+     1.204,
+     "Persons"
+    ],
+    [
+     1.23,
+     1.387,
+     "of"
+    ],
+    [
+     1.397,
+     1.555,
+     "the"
+    ],
+    [
+     1.565,
+     1.904,
+     "Holy"
+    ],
+    [
+     1.926,
+     2.386,
+     "Trinity"
+    ],
+    [
+     2.416,
+     2.694,
+     "showed"
+    ],
+    [
+     2.712,
+     3.233,
+     "themselves"
+    ],
+    [
+     3.267,
+     3.424,
+     "at"
+    ],
+    [
+     3.434,
+     3.592,
+     "the"
+    ],
+    [
+     3.602,
+     4.062,
+     "Jordan?"
+    ],
+    [
+     4.812,
+     5.088,
+     "One,"
+    ],
+    [
+     5.106,
+     5.305,
+     "two,"
+    ],
+    [
+     5.317,
+     5.517,
+     "or"
+    ],
+    [
+     5.529,
+     5.805,
+     "three?"
+    ]
+   ],
+   "dur": 6.166
+  },
+  "teach-recap": {
+   "text": "What is Theophany? Jesus is baptized and God shows us the Trinity, Jesus is born in a stable, or Jesus rises from the dead?",
+   "key": "am_michael|1.0|What is Theophany? Jesus is baptized and God shows us the Trinity, Jesus is born in a stable, or Jesus rises from the dead?|{\"theophany\": \"\\u03b8i\\u02c8\\u0251\\u02d0f\\u0259ni\"}",
+   "words": [
+    [
+     0.197,
+     0.453,
+     "What"
+    ],
+    [
+     0.47,
+     0.655,
+     "is"
+    ],
+    [
+     0.666,
+     1.208,
+     "Theophany?"
+    ],
+    [
+     1.995,
+     2.422,
+     "Jesus"
+    ],
+    [
+     2.449,
+     2.618,
+     "is"
+    ],
+    [
+     2.628,
+     3.185,
+     "baptized"
+    ],
+    [
+     3.221,
+     3.454,
+     "and"
+    ],
+    [
+     3.469,
+     3.702,
+     "God"
+    ],
+    [
+     3.717,
+     4.015,
+     "shows"
+    ],
+    [
+     4.034,
+     4.202,
+     "us"
+    ],
+    [
+     4.213,
+     4.381,
+     "the"
+    ],
+    [
+     4.392,
+     4.884,
+     "Trinity,"
+    ],
+    [
+     5.464,
+     5.86,
+     "Jesus"
+    ],
+    [
+     5.885,
+     6.042,
+     "is"
+    ],
+    [
+     6.052,
+     6.328,
+     "born"
+    ],
+    [
+     6.346,
+     6.502,
+     "in"
+    ],
+    [
+     6.512,
+     6.668,
+     "a"
+    ],
+    [
+     6.678,
+     7.135,
+     "stable,"
+    ],
+    [
+     7.646,
+     7.829,
+     "or"
+    ],
+    [
+     7.841,
+     8.306,
+     "Jesus"
+    ],
+    [
+     8.336,
+     8.802,
+     "rises"
+    ],
+    [
+     8.831,
+     9.156,
+     "from"
+    ],
+    [
+     9.177,
+     9.36,
+     "the"
+    ],
+    [
+     9.372,
+     9.626,
+     "dead?"
+    ]
+   ],
+   "dur": 9.878
   }
  }
 }

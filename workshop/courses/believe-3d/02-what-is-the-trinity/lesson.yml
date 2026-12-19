@@ -110,7 +110,7 @@ sections:
 
   # 2. Jesus' baptism: the Trinity made known
   - id: lead-2
-    say: When did God show us the Trinity? At the river Jordan, when Jesus was baptized. A Byzantine catechism tells us.
+    say: When did God show us the Trinity? At the river Jordan, when Jesus was baptized. An Eastern Catholic catechism tells us.
     cues:
       - { at: 0, camera: host, dad: point }
 
@@ -139,7 +139,7 @@ sections:
         - { text: A lion, say: a lion }
         - { text: An eagle, say: an eagle }
       answer: 1
-      recap: { say: "At Jesus' baptism, the Holy Spirit came down like a what?" }
+      recap: { say: "At Jesus' baptism, the Holy Spirit came down like a what? A dove, a lion, or an eagle?", q: "At Jesus' baptism, the Holy Spirit came down like a what?" }
     cues:
       - { at: 0, go: home, camera: picture }
 
