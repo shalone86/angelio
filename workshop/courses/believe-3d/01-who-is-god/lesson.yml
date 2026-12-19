@@ -103,11 +103,11 @@ sections:
 
   # 2. Like an artist
   - id: lead-2
-    say: When you draw something you love, you look at it and smile. A Byzantine catechism says God is like that.
+    say: When you draw something you love, you look at it and smile. An Eastern Catholic catechism says God is like that.
     cues:
       - { at: 0, go: artist, camera: wide, light: artist.paint, kid: { walk: kid } }
       - { at: you look at it, camera: canvas }
-      - { at: A Byzantine, go: home, camera: host, dad: point }
+      - { at: An Eastern, go: home, camera: host, dad: point }
 
   - id: quote-2
     say: Like an artist, God creates a masterpiece; he examines his creation with attention, and he delights in it.
@@ -129,7 +129,7 @@ sections:
     ask:
       choose: [A masterpiece, A mess, A mistake]
       answer: 1
-      recap: { say: "Like an artist, God creates a what?" }
+      recap: { say: "Like an artist, God creates a what? A masterpiece, a mess, or a mistake?", q: "Like an artist, God creates a what?" }
     cues:
       - { at: 0, camera: host }
 
@@ -164,13 +164,13 @@ sections:
         - { text: Because he was bored, say: because he was bored }
         - { text: Because he needed help, say: because he needed help }
       answer: 1
-      recap: { say: "Why did God make the world?" }
+      recap: { say: "Why did God make the world? Because he loves, because he was bored, or because he needed help?", q: "Why did God make the world?" }
     cues:
       - { at: 0, camera: table-close }
 
   # 4. God is always with us
   - id: lead-4
-    say: Because he loves! And God didn't make the world and then leave. The same Byzantine catechism tells us.
+    say: Because he loves! And God didn't make the world and then leave. The same catechism tells us.
     cues:
       - { at: 0, camera: host, dad: point }
 

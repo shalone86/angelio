@@ -204,8 +204,10 @@ html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; backgrou
       (spanH / 2) / (0.88 * tanHalf) + maxF,
       (spanW / 2) / (0.62 * tanHalf * cam.aspect) + maxF
     );
+    // thumb.zoom: bigger (or smaller) than the automatic fit, e.g. 1.2 for 20% bigger (his note on the Jesse Tree, Dec 18)
+    const zoom = +T.zoom || 1, dz = maxF + (d - maxF) / zoom;
     const target = center.clone().addScaledVector(right, (minR + maxR) / 2).addScaledVector(up, (minU + maxU) / 2);
-    cam.position.copy(target).addScaledVector(dir, d);
+    cam.position.copy(target).addScaledVector(dir, dz);
     cam.lookAt(target);
     scene.traverse((o) => { if (o.userData.billboard) o.quaternion.copy(cam.quaternion); });
     renderer.render(scene, cam);

@@ -314,7 +314,7 @@
     // the cast: his characters. Stand-ins are built here only until his <body>-poses.vox files are loaded instead.
     const cast = {};
     for (const [name, c] of Object.entries(lesson.stage.cast || {})) {
-      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { halo: c.halo, glow }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
+      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { halo: c.halo, glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
       const mark = set.marks[c.mark];
       fig.group.position.set(...mark.pos);
       fig.group.rotation.y = mark.face ?? 0;
@@ -323,7 +323,7 @@
     }
     // people in an away scene (`stage.away.<name>.cast`): his characters there, on that scene's marks (`lie: true` lies down)
     for (const a of Object.values(away)) for (const [name, c] of Object.entries(a.spec.cast || {})) {
-      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { halo: c.halo, glow }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
+      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { halo: c.halo, glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
       a.scene.add(fig.group); glowFigure(THREE, fig, c.glow);
       cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids };
     }
@@ -340,6 +340,8 @@
       throw new Error(`No camera shot "${name}" in this set.`);
     }
 
+    // `head:` words: subtle on purpose (his note, Dec 19: "subtle head turns, looking up and down as it fits")
+    const HEADS = { ahead: [0, 0], up: [-0.38, 0], down: [0.3, 0], left: [0, 0.5], right: [0, -0.5], "up-left": [-0.3, 0.4], "up-right": [-0.3, -0.4], "down-left": [0.25, 0.4], "down-right": [0.25, -0.4], nod: [0.18, 0] };
     const WAYS = new WeakMap(); // each walk cue's way, per person (walkWay)
     /** Where each actor is at time t, and its pose: walks are worked out from their cues, in order. */
     function actorAt(name, t) {
@@ -347,6 +349,7 @@
       const M = a.marks;
       let pos = M[a.home].pos.slice(), face = M[a.home].face ?? 0, pose = a.spec.pose || "stand", prev = pose, poseAt = -9, walk = null;
       let tilt = 0, tiltFrom = 0, tiltAt = -9;
+      let head = [0, 0], headFrom = [0, 0], headAt = -9;                 // `head:` on a cue: only the head moves (HEADS, or [tip, turn])
       for (const c of tl.cues) {
         if (c.t > t) break;
         const v = c[name];
@@ -354,6 +357,8 @@
         if (typeof v === "string") { prev = pose; pose = v; poseAt = c.t; continue; }
         if (v.pose) { prev = pose; pose = v.pose; poseAt = c.t; }
         if (v.tilt != null) { tiltFrom = tilt; tilt = v.tilt; tiltAt = c.t; }
+        if (v.head != null) { const k = smooth((c.t - headAt) / 0.5); headFrom = [lerp(headFrom[0], head[0], k), lerp(headFrom[1], head[1], k)]; head = HEADS[v.head] ?? (Array.isArray(v.head) ? v.head : [0, 0]); headAt = c.t; }
+        else if (v.walk && (head[0] || head[1])) { headFrom = head; head = [0, 0]; headAt = c.t; }     // walking: eyes front again
         else if (v.walk && tilt !== 0) { tiltFrom = tilt; tilt = 0; tiltAt = c.t; }
         if (v.walk) {
           const to = M[v.walk], from = pos;
@@ -373,7 +378,8 @@
           else { pos = to.pos.slice(); face = to.face ?? heading; }
         }
       }
-      return { pos, face, pose, prev, poseAt, walk, tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)) };
+      const hk = smooth((t - headAt) / 0.5);
+      return { pos, face, pose, prev, poseAt, walk, tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
     }
 
     /** Everything that depends on t (and only on t). */
@@ -414,6 +420,7 @@
       o.quaternion.copy(camera.quaternion);
       if (o.parent && o.parent !== rootScene) { o.parent.getWorldQuaternion(tmpQ); o.quaternion.premultiply(tmpQ.invert()); }
     };
+    let still = false;
     function update(t, idle = t) {
       const st = state(t);
       // camera: ease from the last shot to this one
@@ -457,6 +464,8 @@
         a.group.rotation.x = s.tilt || 0;
         a.group.scale.setScalar(vis < 1 ? 0.5 + 0.5 * smooth(vis) : 1);
         a.pose(s.pose, clamp((t - s.poseAt) / 0.35), s.walk, idle, s.prev);
+        const sway = still || a.spec.head === false ? 0 : 1;
+        if (a.setHead) a.setHead(s.head[0] + sway * Math.sin(idle * 0.5 + a.group.id) * 0.03, s.head[1] + sway * Math.sin(idle * 0.31 + a.group.id * 1.7) * 0.07);   // and a tiny slow sway, so nobody is a statue
         if (a.censer) (a.smoke ??= smoke(THREE, a)).tick(t);          // incense from his censer
       }
       // glows always face the camera
@@ -533,10 +542,10 @@
       const places = [[null, scene, set], ...Object.entries(away).map(([n, a]) => [n, a.scene, a.set])];
       const found = new Map(), end = tl.sections.length ? tl.sections[tl.sections.length - 1].t1 : 0;
       for (let t = 0; t <= end; t += step) {
-        update(t, t);
+        still = true; update(t, t); still = false;                  // the idle head sway is not part of where people stand
         for (const [place, sc, st] of places) {
           const things = [];
-          for (const [n, a] of Object.entries(cast)) if (a.group.parent === sc && a.group.visible && !a.spec.lie && !/lying/.test(a.spec.figure || "")) {
+          for (const [n, a] of Object.entries(cast)) if (a.group.parent === sc && a.group.visible && !a.spec.lie && !/lying/.test(a.spec.figure || "") && actorAt(n, t).pose !== "sit") {   // someone sitting was put on a seat on purpose, close to the table and the others
             // a person is a circle on the floor (his blocks' width, not the box around them when turned)
             if (a.r == null) { const rot = a.group.rotation.y; a.group.rotation.y = 0; const lb = B(a.group); a.group.rotation.y = rot;
               a.r = lb ? Math.max(lb.max.x - lb.min.x, lb.max.z - lb.min.z) / 2 * 0.95 + 0.03 : 0.3; }
@@ -637,6 +646,30 @@
     const l = new THREE.PointLight(color, 0.9, 1.6, 2); l.position.y = 0.25; fig.group.add(l);
   }
 
+  /** The head of one frame: { head, body, neck, mid } (cells; the neck's height and the head's middle front to back), or
+   *  null when his eyes can't be told apart (no eye color given, or it is used for much more than two eyes). */
+  function splitHead(cells, eyes, big = 1, hair = null) {
+    const e = String(eyes || "").toLowerCase(); if (!e) return null;
+    const topAll = Math.max(...cells.map((c) => c[1]));
+    const eyeCells = cells.filter((c) => String(c[3]).toLowerCase() === e && c[1] > topAll - 7 * big);
+    if (!eyeCells.length || eyeCells.length > 4 * big * big) return null;
+    const top = Math.max(...eyeCells.map((c) => c[1])) + 2 * big, neck = top - 3.5 * big, key = (c) => `${c[0]},${c[1]},${c[2]}`;
+    // a beard hangs a row below the chin: it goes with the head (his note on Jesse), so it never stays behind on the shirt
+    const h = String(hair || "").toLowerCase(), isBeard = (c) => h && c[1] > neck - big && c[1] <= neck && String(c[3]).toLowerCase().slice(0, 7) === h;
+    const above = new Map(cells.filter((c) => c[1] > neck || isBeard(c)).map((c) => [key(c), c])), inHead = new Set(), todo = eyeCells.map(key).filter((k) => above.has(k));
+    while (todo.length) {
+      const k = todo.pop(); if (inHead.has(k)) continue; inHead.add(k);
+      const [x, y, z] = k.split(",").map(Number);
+      for (const [dx, dy, dz] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { const n = `${x + dx},${y + dy},${z + dz}`; if (above.has(n) && !inHead.has(n)) todo.push(n); }
+    }
+    const head = cells.filter((c) => inHead.has(key(c))), body = cells.filter((c) => !inHead.has(key(c)));
+    if (!head.length || !body.length) return null;
+    const zs = head.map((c) => c[2]), mid = (Math.min(...zs) + Math.max(...zs)) / 2, beard = head.filter(isBeard);
+    // a bearded head lifts a little as it bows (`lift`: how far its beard sticks out in front of the neck), so the beard
+    // slides over the shirt instead of into it (his note, Dec 19)
+    return { head, body, neck, mid, lift: beard.length ? Math.max(...beard.map((c) => c[2])) + 0.5 - mid : 0 };
+  }
+
   function voxFigure(THREE, cells, name, size = 1, lie = false, poses = {}, opts = {}) {
     const frames = (Array.isArray(cells[0]?.[0]) ? cells : [cells]).filter((f) => f.length);
     const group = new THREE.Group(), body = new THREE.Group(); group.add(body);
@@ -664,11 +697,22 @@
       const haloCells = haloCol ? f.filter((c) => String(c[3]).toLowerCase() === haloCol) : [];
       const bodyCells = haloCells.length ? f.filter((c) => String(c[3]).toLowerCase() !== haloCol) : f;
       const drawCells = bodyCells.length ? bodyCells : f;
-      const mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0xffffff }), drawCells.length);
+      // The head turns on its own (his trick from the Jesse scenes, docs/3d-tricks.md): everything above the neck that is
+      // joined to his eyes (hair, a hat, a beard's top row), never a staff beside it. Found in each frame, so a bowed or
+      // seated frame turns its own head. No eyes found (or a lying figure): the head stays part of the body.
+      const split = lie ? null : splitHead(drawCells, opts.eyes, tall > 12 ? 2 : 1, opts.hair);
+      const torso = split ? split.body : drawCells;
+      const mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0xffffff }), torso.length);
+      if (split) {
+        const hm = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0xffffff }), split.head.length), piv = new THREE.Group();
+        piv.position.set(0, split.neck * V, split.mid * V);
+        split.head.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, (y - split.neck) * V, (z - split.mid) * V); hm.setMatrixAt(j, m4); hm.setColorAt(j, col.set(c)); });
+        hm.castShadow = true; hm.receiveShadow = true; piv.add(hm); mesh.add(piv); mesh.userData.headPivot = piv; piv.userData.y = split.neck * V; piv.userData.lift = split.lift * V;
+      }
       if (hand.length) mesh.userData.hand = [0, 1, 2].map((k) => hand.reduce((a, c) => a + c[k], 0) / hand.length * V);
       const cen = f0.find((c) => c[5] === 1);                         // his censer voxel (three.mjs marks it): the smoke's source
       if (cen) mesh.userData.censer = [cen[0] * V, (cen[1] + 0.6) * V, cen[2] * V];
-      drawCells.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, y * V, z * V); mesh.setMatrixAt(j, m4); mesh.setColorAt(j, col.set(c)); });
+      torso.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, y * V, z * V); mesh.setMatrixAt(j, m4); mesh.setColorAt(j, col.set(c)); });
       mesh.castShadow = true; mesh.receiveShadow = true; mesh.visible = i === 0; body.add(mesh);
       if (haloCells.length && bodyCells.length) {
         const hMesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({
@@ -734,7 +778,9 @@
     // incense: the middle of where his censer swings, in the body's own space (one steady column, not one per swing)
     const cens = meshes.map((m) => m.userData.censer).filter(Boolean);
     const censer = cens.length ? new THREE.Vector3(...[0, 1, 2].map((k) => cens.reduce((a, c) => a + c[k], 0) / cens.length)) : null;
-    return { group, pose, head, hand: handSpot, standIn: false, label: name, censer, V };
+    /** Turn only the head: rx tips it (minus looks up, plus bows), ry turns it (plus is to his own left). */
+    function setHead(rx, ry) { for (const m of all) { const p = m.userData.headPivot; if (p) { p.rotation.set(rx, ry, 0); p.position.y = p.userData.y + (rx > 0 ? Math.sin(rx) * p.userData.lift : 0); } } }
+    return { group, pose, head, setHead, hand: handSpot, standIn: false, label: name, censer, V };
   }
 
   // Incense smoke (like the Candle Rack game's): soft gray-white puffs rise from a censer, spread and fade. Worked out from
@@ -834,6 +880,358 @@
     return { setDay, group: g };
   }
 
+  // ───────── 4b. furniture: pieces any room can use (his note, Dec 18: the rooms were bare) ─────────
+  // Every piece keeps its boxes from sharing a face: overlapping boxes are inset or a hair thinner, so nothing flickers
+  // (docs/3d-tricks.md, "No flicker where boxes cross"). Each returns a Group already in the scene.
+  // ───────── 4c. furniture for any room (his note, Dec 18: rooms full like a YouTuber's set, never bare) ─────────
+  // Each piece is a group built facing +z (into the room from a back wall); `face` turns it. Nothing shares a face plane
+  // where it overlaps another box (no flicker): fronts and tops step out by a centimeter or more.
+  const furnishMats = new Map();
+  const fbox = (THREE, g, w, h, d, color, x, y, z, { cast = true, glow } = {}) => {
+    const key = color + (glow || "");
+    if (!furnishMats.has(key)) furnishMats.set(key, new THREE.MeshLambertMaterial(glow ? { color, emissive: new THREE.Color(glow) } : { color }));
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), furnishMats.get(key));
+    m.position.set(x, y, z); m.castShadow = cast; m.receiveShadow = true; g.add(m); return m;
+  };
+  const fgroup = (THREE, scene, x, y, z, face = 0) => { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = face; scene.add(g); return g; };
+  const BOOKS = ["#7a2f3a", "#2f4a7a", "#3f6b4a", "#c9a24a", "#5b2d86", "#8a5a32", "#e8e0cc", "#a33a2a", "#264a5a", "#d9cdb0", "#6a7a3a"];
+  /** A row of books standing from x0 to x1 on a board at height y, their backs at depth zb. */
+  function bookRow(THREE, g, x0, x1, y, zb, seed, maxH = 0.24) {
+    let x = x0, k = seed * 31;
+    while (x < x1 - 0.03) {
+      if (hash(k, seed, 1) < 0.1 && x1 - x > 0.24) {                 // now and then a little stack lying down
+        for (let s = 0; s < 3; s++) fbox(THREE, g, 0.2 - s * 0.02, 0.03, 0.15 - s * 0.01, BOOKS[(k + s) % BOOKS.length], x + 0.11 + s * 0.006, y + 0.015 + s * 0.031, zb + 0.08);
+        x += 0.25; k += 3; continue;
+      }
+      const w = 0.03 + hash(k, 2, seed) * 0.028, h = Math.min(maxH, 0.13 + hash(k, 3, seed) * 0.11), d = 0.12 + hash(k, 4, seed) * 0.05;
+      if (x + w > x1) break;
+      fbox(THREE, g, w, h, d, BOOKS[Math.floor(hash(k, 5, seed) * BOOKS.length)], x + w / 2, y + h / 2, zb + d / 2);
+      x += w + 0.004; k++;
+    }
+  }
+  const furnish = {
+    /** A wooden stool. h: its top. A seated person (pose: sit) goes on a mark at [x, h, z]: his sit pose rests on its seat. */
+    stool(THREE, scene, x, z, { h = 0.12, color = "#8a5a32", dark = "#6e4526", w = 0.3 } = {}) {
+      const g = fgroup(THREE, scene, x, 0, z);
+      fbox(THREE, g, w, 0.035, w, color, 0, h - 0.0225, 0);              // the top, a hair below the person's seat
+      const i = w / 2 - 0.035;
+      for (const sx of [-i, i]) for (const sz of [-i, i]) fbox(THREE, g, 0.035, h - 0.04, 0.035, dark, sx, (h - 0.04) / 2, sz);
+      if (h > 0.15) for (const sz of [-i, i]) fbox(THREE, g, 2 * i - 0.034, 0.025, 0.025, dark, 0, h * 0.35, sz);   // a rung on the tall ones
+      return g;
+    },
+    /** A potted plant, a different kind in each room: bush, tall (a little tree), snake (upright blades), fern
+     *  (wide and drooping), flowers (a vase of blooms; `bloom` their color). */
+    plant(THREE, scene, x, z, { size = 1, y = 0, parent, tall = false, kind = tall ? "tall" : "bush", bloom = "#e8574a", pot = "#b8643a" } = {}) {
+      const v = new Vox(), dk = "#" + new THREE.Color(pot).multiplyScalar(0.84).getHexString();
+      if (kind === "flowers") v.box(-2, 0, -2, 2, 7, 2, (a, b2, c) => (b2 > 5 ? dk : pot));
+      else v.box(-3, 0, -3, 3, 5, 3, (a, b2, c) => (b2 === 5 ? dk : hash(a, b2, c) < 0.5 ? pot : dk));
+      const leaf = (a, b2, c) => (hash(c, a, b2) < 0.5 ? "#3f8a3e" : "#2f7334");
+      if (kind === "snake") {                                              // upright blades, yellow at the edge
+        for (let k = 0; k < 9; k++) { const a = Math.round((hash(k, 1, 9) - 0.5) * 5), c = Math.round((hash(k, 2, 9) - 0.5) * 5), h = 12 + Math.round(hash(k, 3, 9) * 12);
+          for (let b2 = 6; b2 <= 6 + h; b2++) { v.set(a, b2, c, b2 % 4 ? "#3a7a48" : "#2f6238"); if (b2 < 4 + h) v.set(a + 1, b2, c, "#c9c45a"); } }
+      } else if (kind === "fern") {                                        // fronds arching out and down
+        for (let k = 0; k < 12; k++) { const ang = k * 0.524 + hash(k, 4, 2), len = 8 + hash(k, 5, 2) * 4;
+          for (let s = 0; s <= len; s++) { const u = s / len, a = Math.round(Math.cos(ang) * s), c = Math.round(Math.sin(ang) * s), b2 = Math.round(7 + Math.sin(u * 2.4) * 7);
+            v.set(a, b2, c, s % 2 ? "#4a9a46" : "#357a38"); if (s > 2) v.set(a, b2 - 1, c, "#2f6f33"); } }
+      } else if (kind === "flowers") {
+        for (let k = 0; k < 7; k++) { const a = Math.round((hash(k, 6, 3) - 0.5) * 8), c = Math.round((hash(k, 7, 3) - 0.5) * 8), h = 13 + Math.round(hash(k, 8, 3) * 6);
+          for (let b2 = 8; b2 < h; b2++) v.set(Math.round(a * (b2 - 8) / (h - 8)), b2, Math.round(c * (b2 - 8) / (h - 8)), "#3f8a3e");
+          v.box(a - 1, h, c - 1, a + 1, h + 1, c + 1, k % 3 === 2 ? "#f4efe2" : bloom); v.set(a, h + 2, c, "#f0c040"); }
+      } else {
+        const top = kind === "tall" ? 30 : 17, mid = kind === "tall" ? 20 : 11, ry = kind === "tall" ? 11 : 6.5;
+        if (kind === "tall") for (let b2 = 6; b2 < 12; b2++) v.set(0, b2, 0, "#5a4028");
+        for (let a = -6; a <= 6; a++) for (let b2 = 6; b2 <= top; b2++) for (let c = -6; c <= 6; c++) {
+          const r = Math.hypot(a / 6, (b2 - mid) / ry, c / 6);
+          if (r <= 1 && hash(a, b2, c) < 0.78 - r * 0.35) v.set(a, b2, c, leaf(a, b2, c));
+        }
+      }
+      const m = v.mesh(THREE, 0.035 * size); m.position.set(x, y, z); (parent || scene).add(m); return m;
+    },
+    /** Ivy in a hanging pot: its cord from the ceiling (ceil), the pot at height y, vines trailing down. */
+    ivy(THREE, scene, x, y, z, { ceil = 3, size = 1 } = {}) {
+      const g = fgroup(THREE, scene, x, 0, z);
+      fbox(THREE, g, 0.01, ceil - y - 0.12, 0.01, "#6a5a40", 0, (ceil + y + 0.12) / 2, 0, { cast: false });
+      const v = new Vox(); v.box(-3, 0, -3, 3, 3, 3, "#e8e0cc");
+      for (let k = 0; k < 10; k++) { const ang = k * 0.63, len = 6 + Math.round(hash(k, 1, 4) * 12), a = Math.round(Math.cos(ang) * 4), c = Math.round(Math.sin(ang) * 4);
+        v.set(Math.round(a * 0.7), 4, Math.round(c * 0.7), "#3f8a3e");
+        for (let s = 0; s < len; s++) v.set(a + (s % 5 === 4 ? 1 : 0), 3 - s, c, s % 3 ? "#3f8a3e" : "#57a44e"); }
+      v.box(-2, 4, -2, 2, 5, 2, (a, b2, c) => (hash(a, b2, c) < 0.5 ? "#3f8a3e" : "#2f7334"));
+      const m = v.mesh(THREE, 0.03 * size); m.position.set(0, y, 0); g.add(m); return g;
+    },
+    /** A table lamp (on a shelf, a desk, a nightstand): its foot at (x, y, z). */
+    tableLamp(THREE, scene, x, y, z, { shade = "#f2dfb0", base = "#c9a24a", parent, lit = true } = {}) {
+      const g = fgroup(THREE, parent || scene, x, y, z);
+      fbox(THREE, g, 0.1, 0.03, 0.1, base, 0, 0.015, 0); fbox(THREE, g, 0.04, 0.17, 0.04, base, 0, 0.115, 0);
+      fbox(THREE, g, 0.2, 0.15, 0.2, shade, 0, 0.27, 0, lit ? { glow: "#a07030" } : {});
+      return g;
+    },
+    /** A wall lamp: a little arm and a glowing shade, its back on the wall at depth z. */
+    sconce(THREE, scene, x, y, z, { shade = "#ffe3a0", face = 0 } = {}) {
+      const g = fgroup(THREE, scene, x, y, z, face);
+      fbox(THREE, g, 0.06, 0.12, 0.02, "#4a2f1c", 0, 0, 0.01); fbox(THREE, g, 0.025, 0.025, 0.09, "#4a2f1c", 0, -0.03, 0.06);
+      fbox(THREE, g, 0.11, 0.13, 0.11, shade, 0, 0.05, 0.11, { glow: "#c08a30", cast: false });
+      return g;
+    },
+    /** A blessed palm tucked behind a cross (from Palm Sunday): (x, y) is the middle of the cross, z just in front of the wall. */
+    palm(THREE, scene, x, y, z) {
+      const g = fgroup(THREE, scene, x, y, z);
+      for (const [dx, rot, len] of [[-0.09, 0.5, 0.5], [0.1, -0.42, 0.46], [-0.02, 0.12, 0.56]]) {
+        const m = fbox(THREE, g, 0.035, len, 0.008, "#9aa84a", dx, 0.02, 0.004 + Math.abs(rot) * 0.004, { cast: false }); m.rotation.z = rot; }
+      return g;
+    },
+    /** A rosary hanging from a peg on the wall: a loop of beads and a little cross below. */
+    rosary(THREE, scene, x, y, z, { bead = "#3a2a5a", face = 0 } = {}) {
+      const g = fgroup(THREE, scene, x, y, z, face);
+      fbox(THREE, g, 0.025, 0.025, 0.04, "#4a2f1c", 0, 0, 0.02);
+      for (let k = 0; k < 14; k++) { const a = (k / 14) * Math.PI * 2; fbox(THREE, g, 0.016, 0.016, 0.016, k % 5 === 0 ? "#c9a24a" : bead, Math.sin(a) * 0.055, -0.1 + Math.cos(a) * 0.1, 0.03, { cast: false }); }
+      for (let k = 0; k < 3; k++) fbox(THREE, g, 0.016, 0.016, 0.016, bead, 0, -0.225 - k * 0.025, 0.03, { cast: false });
+      fbox(THREE, g, 0.018, 0.075, 0.012, "#c9a24a", 0, -0.335, 0.03, { cast: false }); fbox(THREE, g, 0.05, 0.018, 0.013, "#c9a24a", 0, -0.32, 0.03, { cast: false });
+      return g;
+    },
+    /** A holy water font on the wall by a door: a little shell bowl under a cross. */
+    holyWater(THREE, scene, x, y, z, { face = 0 } = {}) {
+      const g = fgroup(THREE, scene, x, y, z, face);
+      fbox(THREE, g, 0.11, 0.2, 0.02, "#f4efe2", 0, 0.05, 0.01); fbox(THREE, g, 0.02, 0.09, 0.012, "#c9a24a", 0, 0.08, 0.026, { cast: false }); fbox(THREE, g, 0.06, 0.02, 0.013, "#c9a24a", 0, 0.095, 0.026, { cast: false });
+      fbox(THREE, g, 0.13, 0.05, 0.08, "#f4efe2", 0, -0.045, 0.05); fbox(THREE, g, 0.09, 0.012, 0.05, "#7ab8e0", 0, -0.016, 0.053, { cast: false });
+      return g;
+    },
+    /** A framed holy picture: an emblem, never a face. kind: heart (the Sacred Heart: a heart, flames, a cross),
+     *  marian (the M under a cross, with stars), or cross (a gold cross with rays). */
+    holyPicture(THREE, scene, x, y, z, { kind = "heart", w = 0.3, frame = "#c9a24a", face = 0 } = {}) {
+      const W = 13, H = 17, h = w * H / W, g = fgroup(THREE, scene, x, y, z, face), v = new Vox();
+      fbox(THREE, g, w + 0.05, h + 0.05, 0.03, frame, 0, 0, 0.015);
+      const bg = kind === "marian" ? "#2f4a8a" : kind === "heart" ? "#f2e6c8" : "#7a2f3a", gold = "#e0b040";
+      for (let a = 0; a < W; a++) for (let b = 0; b < H; b++) v.set(a, b, 0, bg);
+      const cross = (cx, top, len, arm) => { for (let b = top - len + 1; b <= top; b++) v.set(cx, b, 0, gold); for (let a = cx - arm; a <= cx + arm; a++) v.set(a, top - Math.max(1, Math.round(len / 3)), 0, gold); };
+      if (kind === "heart") {
+        for (let a = -4; a <= 4; a++) for (let b = -4; b <= 4; b++) { const X = a / 3.7, Y = (b + 0.6) / 3.7; if ((X * X + Y * Y - 1) ** 3 - X * X * Y ** 3 <= 0) v.set(6 + a, 6 + b, 0, "#c0262d"); }
+        for (const [a, b] of [[5, 11], [6, 11], [7, 11], [6, 12], [5, 12], [7, 12]]) v.set(a, b, 0, a === 6 ? "#f0c040" : "#ef8a2a");   // flames
+        cross(6, 16, 4, 1);
+        for (const a of [3, 4, 8, 9]) v.set(a, 7, 0, "#6a3a1e"); for (const a of [4, 5, 6, 7, 8]) v.set(a, 8 - (a % 2), 0, "#6a3a1e");   // the crown of thorns across it
+        for (const [a, b] of [[1, 3], [11, 3], [0, 9], [12, 9], [1, 14], [11, 14]]) v.set(a, b, 0, gold);                                  // rays
+      } else if (kind === "marian") {
+        for (let b = 2; b <= 8; b++) { v.set(3, b, 0, gold); v.set(9, b, 0, gold); } v.set(4, 7, 0, gold); v.set(5, 6, 0, gold); v.set(6, 5, 0, gold); v.set(7, 6, 0, gold); v.set(8, 7, 0, gold);
+        for (let a = 2; a <= 10; a++) v.set(a, 9, 0, gold);
+        cross(6, 15, 6, 2);
+        for (const [a, b] of [[1, 15], [11, 15], [0, 11], [12, 11], [1, 1], [11, 1], [6, 0]]) v.set(a, b, 0, "#fff3c4");                     // stars
+      } else { cross(6, 14, 12, 3); for (const [a, b] of [[2, 14], [10, 14], [1, 5], [11, 5], [3, 2], [9, 2]]) v.set(a, b, 0, gold); }
+      const pic = v.mesh(THREE, w / W, { shadow: false }); pic.scale.z = 0.3; pic.position.set(-w / 2 + w / W / 2, -h / 2 + w / W / 2, 0.031); g.add(pic);
+      return g;
+    },
+    /** His statue (cells from three.mjs: opts.statues.mary) in his own colors, small, like a painted home statue: feet at (x, y, z). */
+    statue(THREE, scene, cells, x, y, z, { S = 0.045, face = 0 } = {}) {
+      if (!cells) return null;
+      const f = Array.isArray(cells[0]?.[0]) ? cells[0] : cells, tall = Math.max(...f.map((c) => c[1])) + 0.5, s = S * (tall > 12 ? 8 / Math.round(tall / 8) / 8 : 1);
+      const m4 = new THREE.Matrix4(), col = new THREE.Color(), mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(s, s, s), new THREE.MeshLambertMaterial({ color: 0xffffff }), f.length);
+      const MARK = { "#cccc99": "#f0d8c0", "#fad689": "#f0d8c0", "#00ff00": "#f0d8c0", "#0066ff": "#2a1a10" };          // his skin and eye markers
+      f.forEach(([cx, cy, cz, c], j) => { m4.makeTranslation(cx * s, cy * s, cz * s); mesh.setMatrixAt(j, m4); const k = String(c).toLowerCase(); mesh.setColorAt(j, col.set(MARK[k] || k)); });
+      mesh.castShadow = true; mesh.position.set(x, y, z); mesh.rotation.y = face; scene.add(mesh); return mesh;
+    },
+    /** A votive candle in colored glass. */
+    votive(THREE, scene, x, y, z, { color = "#b01e28", parent } = {}) {
+      const g = fgroup(THREE, parent || scene, x, y, z);
+      fbox(THREE, g, 0.06, 0.08, 0.06, color, 0, 0.04, 0, { glow: "#" + new THREE.Color(color).multiplyScalar(0.45).getHexString() }); fbox(THREE, g, 0.015, 0.025, 0.015, "#ffd27a", 0, 0.09, 0, { glow: "#ffb030", cast: false });
+      return g;
+    },
+    /**
+     * Stools round a supper table for a family of any size (his note, Dec 19: big families, grandparents, a priest, monk
+     * or nun as a guest). The table's middle is (cx, cz), `len` long and `depth` deep. Seats: back-1… (facing the
+     * camera), end-l and end-r (the heads of the table), front-1… (backs to the camera: for kids; fill the outer ones first). A stool is built
+     * for each seat someone in `spec.cast` sits on (children's taller), or the first four when nobody is cast.
+     * Returns { marks, solids, solidNames } to merge into the set's.
+     */
+    supper(THREE, scene, spec, { cx = 0, cz = -0.7, len = 1.6, depth = 0.9 } = {}) {
+      const big = len > 2, seats = {}, hx = len / 2;
+      const back = big ? [-1.12, -0.45, 0.45, 1.12] : [-Math.max(0.42, len * 0.31), Math.max(0.42, len * 0.31)];
+      const front = big ? [-0.86, 0.86, -0.3, 0.3] : [-0.55, 0.55];   // the outer ones first: the middle of the table stays in view
+      back.forEach((x, k) => { seats[`back-${k + 1}`] = [cx + x, cz - depth / 2 - 0.27, 0]; });
+      seats["end-l"] = [cx - hx - 0.25, cz, Math.PI / 2]; seats["end-r"] = [cx + hx + 0.25, cz, -Math.PI / 2];
+      front.forEach((x, k) => { seats[`front-${k + 1}`] = [cx + x, cz + depth / 2 + 0.27, Math.PI]; });
+      const alias = { "dad-seat": big ? "back-2" : "back-1", "mom-seat": big ? "back-3" : "back-2", "kid-seat": "end-l", "sis-seat": "end-r" };
+      const who = {};                                                    // seat → the one sitting there
+      for (const c of Object.values(spec?.cast || {})) { const s = alias[c?.mark] || c?.mark; if (seats[s]) who[s] = c; }
+      const empty = !Object.keys(spec?.cast || {}).length;   // stools for an empty room (the set tour); a lesson whose people stand gets none
+      const used = Object.keys(who).length || !empty ? who : { [alias["dad-seat"]]: {}, [alias["mom-seat"]]: {}, "end-l": { body: "child" }, "end-r": { body: "child" } };
+      const height = (c) => 0.12 + (1 - (c?.size ?? (/^child/.test(c?.body || "") ? 0.8 : 1))) * 0.4;   // the smaller the person, the taller the stool (a teen: the grown-up's model at 0.9)
+      const marks = {}, solids = [], solidNames = [];
+      for (const [name, [x, z, face]] of Object.entries(seats)) {
+        const h = used[name] ? height(used[name]) : 0.12;
+        marks[name] = { pos: [x, h, z], face };
+        if (used[name]) { this.stool(THREE, scene, x, z, { h }); solids.push([x, z, 0.3, 0.3, h]); solidNames.push("a stool"); }
+      }
+      for (const [a, s] of Object.entries(alias)) marks[a] = marks[s];
+      return { marks, solids, solidNames };
+    },
+    /** A framed family photo on a wall: (x, y) on the wall's face at depth z. */
+    photo(THREE, scene, x, y, z, { w = 0.26, h = 0.2, frame = "#6e4526", seed = 1, face = 0 } = {}) {
+      const g = fgroup(THREE, scene, x, y, z, face);
+      fbox(THREE, g, w + 0.04, h + 0.04, 0.025, frame, 0, 0, 0);
+      // a tiny voxel picture: sky, a green hill and two or three little people
+      const v = new Vox(), W = 12, H = 9;
+      for (let a = 0; a < W; a++) for (let b2 = 0; b2 < H; b2++) v.set(a, b2, 0, b2 < 3 ? "#6a9a4a" : seed % 3 === 2 ? "#e8c890" : "#a9cdea");
+      const tops = [["#3a2414", "#3f6fb0"], ["#6a3a1e", "#c0262d"], ["#5a3a1e", "#f0b632"]];
+      [2, 5, 8].slice(0, 2 + (seed % 2)).forEach((a, k) => {             // a grown-up (taller) or a child: shirt, face, hair
+        const [hair, shirt] = tops[(k + seed) % 3], t = k === 2 ? 0 : 1;
+        for (let b2 = 2; b2 <= 3 + t; b2++) v.set(a, b2, 0, shirt);
+        v.set(a, 4 + t, 0, "#e2b085"); v.set(a, 5 + t, 0, hair);
+      });
+      const pic = v.mesh(THREE, w / W, { shadow: false }); pic.scale.z = 0.3; pic.position.set(-w / 2, -h / 2 + (h - H * w / W) / 2, 0.013); g.add(pic);
+      return g;
+    },
+    /** Curtains on both sides of a window centered at wx (width ww, from y0 to y1), hanging just in front of depth z. */
+    curtains(THREE, scene, wx, ww, y0, y1, z, { color = "#7a2f3a", rod = "#4a2f1c" } = {}) {
+      const g = fgroup(THREE, scene, 0, 0, 0), light = "#" + new THREE.Color(color).lerp(new THREE.Color("#ffffff"), 0.16).getHexString();
+      fbox(THREE, g, ww + 0.7, 0.035, 0.035, rod, wx, y1 + 0.1, z + 0.06, { cast: false });
+      for (const s of [-1, 1]) for (let k = 0; k < 4; k++)                // each side four folds, every other one a little forward
+        fbox(THREE, g, 0.075, y1 - y0 + 0.08 - k * 0.003, 0.03, k % 2 ? color : light, wx + s * (ww / 2 + 0.06 + k * 0.07), (y0 + y1) / 2 + 0.04, z + 0.02 + (k % 2) * 0.018, { cast: false });
+      return g;
+    },
+    /** A floating wall shelf (its back on the wall at depth z): books, and at one end a candle, a little vase or plant. */
+    shelf(THREE, scene, x, y, z, w = 0.9, { seed = 1, face = 0, wood = "#7a4b28", things = true, books = true } = {}) {
+      const g = fgroup(THREE, scene, x, y, z, face);
+      fbox(THREE, g, w, 0.035, 0.22, wood, 0, 0, 0.11);
+      for (const sx of [-w / 2 + 0.1, w / 2 - 0.1]) fbox(THREE, g, 0.03, 0.12, 0.03, "#4a2f1c", sx, -0.075, 0.025);
+      const flip = seed % 2 ? -1 : 1, end = things ? w * 0.42 : 0;           // books on one side, little things on the other
+      if (books) bookRow(THREE, g, flip > 0 ? -w / 2 + 0.03 : -w / 2 + end + 0.02, flip > 0 ? w / 2 - end - 0.02 : w / 2 - 0.03, 0.0175, 0.02, seed);
+      if (things) {
+        const cx = flip * (w / 2 - end / 2);
+        if (seed % 3 === 0) { fbox(THREE, g, 0.07, 0.12, 0.07, "#f2eadc", cx - 0.08, 0.078, 0.11); fbox(THREE, g, 0.012, 0.025, 0.012, "#ffd27a", cx - 0.08, 0.152, 0.11, { glow: "#ffb030", cast: false }); }
+        else { fbox(THREE, g, 0.08, 0.13, 0.08, seed % 3 === 1 ? "#2f6a8a" : "#c9a24a", cx - 0.08, 0.083, 0.11); fbox(THREE, g, 0.05, 0.03, 0.05, seed % 3 === 1 ? "#3d7a9a" : "#d9b45a", cx - 0.08, 0.162, 0.11); }
+        this.plant(THREE, scene, cx + 0.09, 0.11, { size: 0.32, y: 0.0175, parent: g });
+      }
+      return g;
+    },
+    /** A bookcase against a wall: its back at depth z (or turned by `face`), full of books, a plant on top. */
+    bookcase(THREE, scene, x, z, { w = 0.9, h = 1.7, d = 0.3, face = 0, seed = 1, wood = "#7a4b28", top = "bush" } = {}) {
+      const g = fgroup(THREE, scene, x, 0, z, face), t = 0.035;
+      for (const sx of [-w / 2 + t / 2, w / 2 - t / 2]) fbox(THREE, g, t, h, d, wood, sx, h / 2, d / 2);
+      fbox(THREE, g, w + 0.03, t, d + 0.02, wood, 0, h + t / 2, d / 2 + 0.01);
+      fbox(THREE, g, w - 2 * t, h - 0.02, 0.012, "#5a3a20", 0, h / 2, 0.006, { cast: false });   // the back panel
+      const n = Math.max(3, Math.round(h / 0.38)), step = (h - 0.08) / n;
+      for (let k = 0; k < n; k++) {
+        const y = 0.06 + k * step;
+        fbox(THREE, g, w - 2 * t, 0.03, d - 0.032, wood, 0, y, 0.012 + (d - 0.032) / 2);
+        bookRow(THREE, g, -w / 2 + t + 0.015, w / 2 - t - 0.015 - (k % 2 ? 0.18 : 0), y + 0.015, 0.03, seed * 5 + k, step - 0.05);
+        if (k % 2) this.plant(THREE, scene, w / 2 - t - 0.1, d / 2, { size: 0.3, y: y + 0.015, parent: g });
+      }
+      if (top) this.plant(THREE, scene, w / 2 - 0.2, d / 2, { size: 0.5, y: h + t, parent: g, kind: top === true ? "bush" : top });
+      return g;
+    },
+    /** A low sideboard against a wall (back at depth z): two doors, knobs, and a lamp and a few things on top. */
+    sideboard(THREE, scene, x, z, { w = 1.1, h = 0.7, d = 0.36, face = 0, wood = "#7a4b28", seed = 1 } = {}) {
+      const g = fgroup(THREE, scene, x, 0, z, face);
+      const bh = h - 0.085, by = 0.05 + bh / 2;
+      fbox(THREE, g, w, bh, d, wood, 0, by, d / 2);
+      fbox(THREE, g, w + 0.04, 0.035, d + 0.03, "#5e3a1e", 0, h - 0.0175, d / 2 + 0.015);
+      for (const sx of [-w / 4, w / 4]) { fbox(THREE, g, w / 2 - 0.05, bh - 0.1, 0.015, "#8a5a32", sx, by, d + 0.0075); fbox(THREE, g, 0.025, 0.025, 0.02, "#d9b45a", sx + (sx < 0 ? w / 4 - 0.06 : -w / 4 + 0.06), h / 2 + 0.02, d + 0.025); }
+      for (const sx of [-w / 2 + 0.05, w / 2 - 0.05]) fbox(THREE, g, 0.04, 0.05, 0.04, "#4a2f1c", sx, 0.025, d / 2);
+      // a little lamp, a stack of books, a bowl
+      fbox(THREE, g, 0.08, 0.2, 0.08, "#c9a24a", -w / 2 + 0.2, h + 0.1, d / 2); fbox(THREE, g, 0.24, 0.16, 0.24, "#f2dfb0", -w / 2 + 0.2, h + 0.27, d / 2, { glow: "#a07030" });
+      for (let s = 0; s < 3; s++) fbox(THREE, g, 0.22 - s * 0.02, 0.035, 0.16, BOOKS[(seed + s * 3) % BOOKS.length], 0.05 + s * 0.006, h + 0.0175 + s * 0.036, d / 2);
+      fbox(THREE, g, 0.18, 0.06, 0.18, "#2f6a8a", w / 2 - 0.2, h + 0.03, d / 2); fbox(THREE, g, 0.1, 0.03, 0.1, "#d86b3a", w / 2 - 0.2, h + 0.075, d / 2);
+      return g;
+    },
+    /** A red oil lamp (lampada) hanging on three thin chains before an icon or a cross: its cup at height y. */
+    lampada(THREE, scene, x, y, z) {
+      const g = fgroup(THREE, scene, x, y, z);
+      fbox(THREE, g, 0.08, 0.08, 0.08, "#b01e28", 0, 0, 0, { glow: "#801010" });
+      fbox(THREE, g, 0.1, 0.02, 0.1, "#d9b45a", 0, -0.05, 0); fbox(THREE, g, 0.015, 0.02, 0.015, "#ffd27a", 0, 0.05, 0, { glow: "#ffb030", cast: false });
+      for (const [cx, cz] of [[-0.035, -0.02], [0.035, -0.02], [0, 0.035]]) fbox(THREE, g, 0.006, 0.22, 0.006, "#c9a24a", cx, 0.15, cz, { cast: false });
+      return g;
+    },
+    /** Hanging bulbs on long cords from the ceiling (ceil), their warm glow at height y. */
+    pendant(THREE, scene, x, y, z, { ceil = 3, shade } = {}) {
+      const g = fgroup(THREE, scene, x, 0, z);
+      fbox(THREE, g, 0.012, ceil - y - 0.07, 0.012, "#222", 0, (ceil + y + 0.07) / 2, 0, { cast: false });
+      fbox(THREE, g, 0.04, 0.05, 0.04, "#3a3a3a", 0, y + 0.07, 0, { cast: false });
+      fbox(THREE, g, 0.07, 0.09, 0.07, "#ffe3a0", 0, y, 0, { glow: "#e0a040", cast: false });
+      if (shade) { fbox(THREE, g, 0.3, 0.05, 0.3, shade, 0, y + 0.03, 0, { cast: false }); fbox(THREE, g, 0.2, 0.06, 0.2, shade, 0, y + 0.085, 0, { cast: false }); }   // a wide shade
+      else for (const sx of [-1, 1]) fbox(THREE, g, 0.006, 0.12, 0.09, "#2a2a2a", sx * 0.05, y - 0.005, 0, { cast: false });   // or a little wire cage
+      return g;
+    },
+    /** A round wall clock (an eight-sided voxel round), its face at depth z. */
+    clock(THREE, scene, x, y, z, { r = 0.17, rim = "#4a2f1c", face = 0 } = {}) {
+      const g = fgroup(THREE, scene, x, y, z, face);
+      fbox(THREE, g, r * 2, r * 1.2, 0.03, rim, 0, 0, 0.015); fbox(THREE, g, r * 1.2, r * 2, 0.03, rim, 0, 0, 0.015);
+      fbox(THREE, g, r * 1.7, r * 1.0, 0.03, "#f4efe2", 0, 0, 0.025, { cast: false }); fbox(THREE, g, r * 1.0, r * 1.7, 0.03, "#f4efe2", 0, 0, 0.026, { cast: false });
+      fbox(THREE, g, 0.012, r * 0.7, 0.008, "#222", 0, r * 0.3, 0.047, { cast: false });
+      const hand = fbox(THREE, g, 0.014, r * 0.5, 0.008, "#222", r * 0.17, r * 0.12, 0.05, { cast: false }); hand.rotation.z = -1.1;
+      return g;
+    },
+    /** A rug on the floor: a border and a field with two stripes, each layer a few millimeters higher. */
+    rug(THREE, scene, x, z, w, d, { colors = ["#7a2f3a", "#d9b45a", "#2f4a7a"], face = 0 } = {}) {
+      const g = fgroup(THREE, scene, x, 0, z, face);
+      fbox(THREE, g, w, 0.008, d, colors[0], 0, 0.004, 0, { cast: false });
+      fbox(THREE, g, w - 0.14, 0.008, d - 0.14, colors[2], 0, 0.007, 0, { cast: false });
+      for (const s of [-1, 1]) fbox(THREE, g, w - 0.24, 0.008, 0.05, colors[1], 0, 0.01, s * (d / 2 - 0.2), { cast: false });
+      return g;
+    },
+  };
+
+  // ───────── 4d. critters: one or two animals that come by now and then outside (his note, Dec 18) ─────────
+  // They are the games' sculpted animals (his rule, Dec 19: use what's on the checklist, never rough new ones; they are
+  // drawn bigger than 8x8 and shrunk down), copied in below by tools/lesson-animals.mjs with their moving parts named.
+  // animals:begin (made by tools/lesson-animals.mjs from the games' animals; don't edit by hand)
+  const ANIMALS = {
+    "cat-a": {"name":"Ginger Tabby","move":"walk","unit":0.085,"boxes":[[0.55,0.98,0.55,-0.68,0.42,-1.45,"#e08a38",0,"leg0"],[0.61,0.42,0.61,-0.68,0,-1.45,"#f7f1e6",0,"leg0"],[0.55,0.98,0.55,-0.68,0.42,1.3,"#e08a38",0,"leg1"],[0.61,0.42,0.61,-0.68,0,1.3,"#f7f1e6",0,"leg1"],[0.55,0.98,0.55,0.68,0.42,-1.45,"#e08a38",0,"leg2"],[0.61,0.42,0.61,0.68,0,-1.45,"#f7f1e6",0,"leg2"],[0.55,0.98,0.55,0.68,0.42,1.3,"#e08a38",0,"leg3"],[0.61,0.42,0.61,0.68,0,1.3,"#f7f1e6",0,"leg3"],[2,1.9,3.9,0,1.4,0,"#e08a38",0,null],[2.1,1.9,2,0,2.65,1.7,"#e08a38",0,null],[1.3,0.95,0.7,0,2.6,2.7,"#f7f1e6",0,null],[0.45,0.35,0.25,0,3.2,3.05,"#e87e92",0,null],[0.6,0.95,0.55,-0.72,4.4,1.5,"#e08a38",0,null],[0.3,0.5,0.2,-0.72,4.45,1.72,"#f0a0b0",0,null],[0.6,0.95,0.55,0.72,4.4,1.5,"#e08a38",0,null],[0.3,0.5,0.2,0.72,4.45,1.72,"#f0a0b0",0,null],[0.55,2.4,0.55,0,2.4,-2.15,"#e08a38",0,"tail"],[0.58,0.75,0.65,0,4.4,-2.45,"#f7f1e6",0,"tail"],[0.44,0.46,0.25,-0.56,3.65,2.7,"#fff08a",1,null],[0.44,0.46,0.25,0.56,3.65,2.7,"#fff08a",1,null]],"parts":{"leg0":[-0.68,1.4,-1.45],"leg1":[-0.68,1.4,1.3],"leg2":[0.68,1.4,-1.45],"leg3":[0.68,1.4,1.3],"tail":[0,2.4,-2.15]}},
+    "cat-b": {"name":"Tuxedo Cat","move":"walk","unit":0.085,"boxes":[[0.55,0.95,0.55,-0.68,0.45,-1.45,"#32353d",0,"leg0"],[0.61,0.45,0.61,-0.68,0,-1.45,"#f4f2ec",0,"leg0"],[0.55,0.95,0.55,-0.68,0.45,1.3,"#32353d",0,"leg1"],[0.61,0.45,0.61,-0.68,0,1.3,"#f4f2ec",0,"leg1"],[0.55,0.95,0.55,0.68,0.45,-1.45,"#32353d",0,"leg2"],[0.61,0.45,0.61,0.68,0,-1.45,"#f4f2ec",0,"leg2"],[0.55,0.95,0.55,0.68,0.45,1.3,"#32353d",0,"leg3"],[0.61,0.45,0.61,0.68,0,1.3,"#f4f2ec",0,"leg3"],[2.05,1.95,3.9,0,1.4,0,"#32353d",0,null],[1.6,1.5,1.1,0,1.55,1.5,"#f8f6f0",0,null],[2.15,1.95,2.05,0,2.7,1.7,"#32353d",0,null],[1.35,0.95,0.55,0,2.7,2.7,"#f8f6f0",0,null],[0.45,0.32,0.22,0,3.28,2.98,"#eb889c",0,null],[0.6,0.95,0.55,-0.72,4.45,1.5,"#32353d",0,null],[0.6,0.95,0.55,0.72,4.45,1.5,"#32353d",0,null],[0.55,2.3,0.55,0,2.5,-2.1,"#32353d",0,"tail"],[0.6,0.7,0.6,0,4.5,-2.4,"#f8f6f0",0,"tail"],[0.42,0.48,0.25,-0.56,3.7,2.72,"#9ff06b",1,null],[0.42,0.48,0.25,0.56,3.7,2.72,"#9ff06b",1,null]],"parts":{"leg0":[-0.68,1.4,-1.45],"leg1":[-0.68,1.4,1.3],"leg2":[0.68,1.4,-1.45],"leg3":[0.68,1.4,1.3],"tail":[0,2.5,-2.1]}},
+    "rabbit-a": {"name":"Cottontail Bunny","move":"hop","unit":0.07,"boxes":[[0.65,0.45,1.55,-0.85,0,-0.45,"#c4bbb0",0,null],[0.55,1.1,0.55,-0.65,0,1.1,"#c4bbb0",0,null],[0.55,2.2,0.5,-0.62,4,0.85,"#dcd5c8",0,null],[0.28,1.55,0.18,-0.62,4.15,1.05,"#f2b0bf",0,null],[0.65,0.45,1.55,0.85,0,-0.45,"#c4bbb0",0,null],[0.55,1.1,0.55,0.65,0,1.1,"#c4bbb0",0,null],[0.55,2.2,0.5,0.62,4,0.85,"#dcd5c8",0,null],[0.28,1.55,0.18,0.62,4.15,1.05,"#f2b0bf",0,null],[2.5,2.25,3.4,0,0.45,-0.1,"#dcd5c8",0,null],[2.2,1.95,2,0,2.15,1.15,"#dcd5c8",0,null],[0.6,0.42,0.25,0,2.75,2.18,"#f08ea6",0,null],[0.95,0.95,0.95,0,0.9,-1.9,"#ffffff",0,null],[0.66,0.58,0.18,-0.72,3.21,2.1,"#fffaf2",0,null],[0.38,0.44,0.25,-0.72,3.25,2.15,"#231e1f",0,null],[0.66,0.58,0.18,0.72,3.21,2.1,"#fffaf2",0,null],[0.38,0.44,0.25,0.72,3.25,2.15,"#231e1f",0,null]],"parts":{}},
+    "rabbit-c": {"name":"Dutch Bunny","move":"hop","unit":0.07,"boxes":[[0.65,0.45,1.5,-0.85,0,-0.5,"#34353c",0,null],[0.55,1.3,0.55,-0.65,0,1.1,"#f7f5f0",0,null],[0.52,2.2,0.48,-0.6,4.15,0.9,"#34353c",0,null],[0.65,0.45,1.5,0.85,0,-0.5,"#34353c",0,null],[0.55,1.3,0.55,0.65,0,1.1,"#f7f5f0",0,null],[0.52,2.2,0.48,0.6,4.15,0.9,"#34353c",0,null],[2.5,2.3,3.4,0,0.6,-0.1,"#34353c",0,null],[2.58,2.35,1.45,0,0.6,0.9,"#f7f5f0",0,null],[2.2,1.95,2,0,2.3,1.2,"#34353c",0,null],[0.7,1.4,0.3,0,2.75,2.2,"#f7f5f0",0,null],[0.55,0.38,0.25,0,2.85,2.3,"#f08ea6",0,null],[0.95,0.95,0.95,0,1.05,-1.9,"#ffffff",0,null],[0.66,0.58,0.18,-0.72,3.31,2.13,"#fffaf2",0,null],[0.38,0.44,0.25,-0.72,3.35,2.18,"#1e1f24",0,null],[0.66,0.58,0.18,0.72,3.31,2.13,"#fffaf2",0,null],[0.38,0.44,0.25,0.72,3.35,2.18,"#1e1f24",0,null]],"parts":{}},
+    "bird-b": {"name":"Orchard Blue Jay","move":"fly","unit":0.085,"boxes":[[0.24,0.75,0.24,-0.4,0.1,0,"#363a45",0,"legs"],[0.55,0.18,0.65,-0.4,0,0.15,"#363a45",0,"legs"],[0.24,0.75,0.24,0.4,0.1,0,"#363a45",0,"legs"],[0.55,0.18,0.65,0.4,0,0.15,"#363a45",0,"legs"],[1.55,1.25,2.1,0,0.85,0,"#f2efe8",0,null],[1.6,0.65,2.1,0,1.55,-0.05,"#3678c4",0,null],[0.32,0.85,1.75,-0.9,1.2,-0.1,"#2a60a6",0,"wingL"],[0.32,0.85,1.75,0.9,1.2,-0.1,"#2a60a6",0,"wingR"],[1.18,1,1.15,0,1.9,0.9,"#3678c4",0,null],[1.24,0.3,1.2,0,1.95,0.85,"#23262e",0,null],[0.6,0.55,0.65,0,2.85,0.7,"#478ee0",0,null],[0.45,0.35,0.8,0,2.2,1.7,"#2a2d36",0,null],[0.85,0.45,1.35,0,1.55,-1.5,"#3678c4",0,null],[0.2,0.24,0.22,-0.52,2.5,1.1,"#16171c",0,null],[0.2,0.24,0.22,0.52,2.5,1.1,"#16171c",0,null]],"parts":{"wingL":[-0.74,2.05,-0.1],"wingR":[0.74,2.05,-0.1],"legs":[0,0.9,0]}},
+    "bird-c": {"name":"Orchard Robin","move":"fly","unit":0.085,"boxes":[[0.26,0.8,0.26,-0.42,0.1,0,"#4a382b",0,"legs"],[0.55,0.18,0.65,-0.42,0,0.15,"#4a382b",0,"legs"],[0.26,0.8,0.26,0.42,0.1,0,"#4a382b",0,"legs"],[0.55,0.18,0.65,0.42,0,0.15,"#4a382b",0,"legs"],[1.6,1.2,2.15,0,0.85,0,"#59483b",0,null],[1.4,0.95,1.1,0,0.9,0.65,"#d85f32",0,null],[0.32,0.9,1.8,-0.92,1.15,-0.1,"#3b3028",0,"wingL"],[0.32,0.9,1.8,0.92,1.15,-0.1,"#3b3028",0,"wingR"],[1.18,1.05,1.15,0,1.85,0.95,"#46392f",0,null],[0.48,0.38,0.82,0,2.2,1.78,"#f0b828",0,null],[0.88,0.42,1.25,0,1.55,-1.45,"#3b3028",0,null],[0.2,0.24,0.22,-0.52,2.48,1.15,"#ffffff",0,null],[0.2,0.24,0.22,0.52,2.48,1.15,"#ffffff",0,null]],"parts":{"wingL":[-0.76,2.05,-0.1],"wingR":[0.76,2.05,-0.1],"legs":[0,0.9,0]}},
+  };
+  // animals:end
+  // Each goes from `from` to `to` ([x, y, z]) every `every` seconds, the first time after `first`, then waits out of
+  // sight; keep their lanes clear of the people's marks. is: an id above (cat-a, cat-b, rabbit-a, rabbit-c, bird-b, bird-c).
+  // Walkers swing their legs and tail, rabbits hop, birds open their wings and flap. Returns tick(idle) for the set's tick.
+  function critters(THREE, scene, list) {
+    const unitBox = new THREE.BoxGeometry(1, 1, 1), mats = {};
+    const mat = (col, glow) => mats[col + glow] ??= new THREE.MeshLambertMaterial(glow ? { color: col, emissive: col, emissiveIntensity: 0.6 } : { color: col });
+    const made = list.map((c) => {
+      const a = ANIMALS[c.is]; if (!a) return null;
+      const g = new THREE.Group(), body = new THREE.Group(), parts = {}; g.visible = false; g.add(body); scene.add(g);
+      body.scale.setScalar(a.unit * (c.size ?? 1));
+      for (const [w, h, d, x, y, z, col, glow, part] of a.boxes) {
+        const m = new THREE.Mesh(unitBox, mat(col, glow)); m.scale.set(w, h, d); m.castShadow = a.move !== "fly";
+        const piv = part && a.parts[part];
+        if (piv) {
+          if (!parts[part]) { parts[part] = new THREE.Group(); parts[part].position.set(...piv); body.add(parts[part]); }
+          m.position.set(x - piv[0], y + h / 2 - piv[1], z - piv[2]); parts[part].add(m);
+        } else { m.position.set(x, y + h / 2, z); body.add(m); }
+      }
+      if (a.move === "fly" && parts.legs) parts.legs.visible = false;                      // tucked up in flight
+      const [x0, , z0] = c.from, [x1, , z1] = c.to, dist = Math.hypot(x1 - x0, z1 - z0);
+      g.rotation.y = Math.atan2(x1 - x0, z1 - z0);
+      const speed = c.speed ?? { walk: 0.7, hop: 0.8, fly: 2.2 }[a.move];
+      return { ...c, move: a.move, g, body, parts, dist, takes: dist / speed };
+    }).filter(Boolean);
+    return (idle) => {
+      for (const c of made) {
+        const t = idle - (c.first ?? 3), k = t < 0 ? -1 : t % (c.every ?? 20);
+        c.g.visible = k >= 0 && k < c.takes;
+        if (!c.g.visible) continue;
+        const u = k / c.takes, P = c.parts;
+        let y = lerp(c.from[1], c.to[1], u);
+        c.g.scale.setScalar(Math.min(1, u * 8 + 0.001, (1 - u) * 8 + 0.001));               // it grows in and out, never a sudden blink
+        if (c.move === "fly") {
+          y += Math.sin(idle * 1.7) * 0.07;
+          const f = Math.sin(idle * 14) * 0.7;                                              // wings out to the sides, beating
+          if (P.wingL) { P.wingL.rotation.z = -Math.PI / 2 - f; P.wingL.scale.set(1, 1.7, 1); }
+          if (P.wingR) { P.wingR.rotation.z = Math.PI / 2 + f; P.wingR.scale.set(1, 1.7, 1); }
+        } else if (c.move === "hop") {
+          const hops = Math.max(1, Math.round(c.dist / 0.45)), h = Math.min(1, ((u * hops) % 1) * 1.5);   // a hop, then a little sit
+          y += Math.sin(h * Math.PI) * 0.16; c.body.rotation.x = -Math.cos(h * Math.PI) * (h < 1 ? 0.25 : 0);
+        } else {
+          const w = Math.sin(idle * 9);
+          for (let i = 0; i < 4; i++) if (P["leg" + i]) P["leg" + i].rotation.x = (i === 0 || i === 3 ? w : -w) * 0.5;   // legs cross-wise, like a real walk
+          if (P.tail) P.tail.rotation.x = -0.15 + Math.sin(idle * 2.3) * 0.2;
+          c.body.position.y = Math.abs(w) * 0.008;
+        }
+        c.g.position.set(lerp(c.from[0], c.to[0], u), y, lerp(c.from[2], c.to[2], u));
+      }
+    };
+  }
+
   // ───────── 5. sets ─────────
   const SETS = {
     // A family prayer corner at night: plank floor, a window on the back wall, a table for the wreath, a lectern.
@@ -902,6 +1300,27 @@
       const rugM = rug.mesh(THREE, 0.06, { shadow: false }); rugM.scale.y = 0.15; rugM.position.set(0.9, 0, 0.55); scene.add(rugM);
       box(0.05, 1.5, 0.05, "#2e2a26", 2.55, 0.75, -1.9); box(0.3, 0.05, 0.3, "#2e2a26", 2.55, 0.03, -1.9);
       box(0.42, 0.28, 0.42, "#f2d7a1", 2.55, 1.58, -1.9, { emissive: new THREE.Color("#a8742c"), cast: false });
+      // a lived-in Catholic home (his notes, Dec 18 and 19): layers on every wall, like a YouTuber's set. A blessed palm
+      // behind the cross and a red lamp under it, his Mary on her own little shelf with candles, the Sacred Heart, a
+      // rosary on its peg, holy water by the door; books, family photos, a clock; a fern (each room its own plants and lamps)
+      furnish.curtains(THREE, scene, wx, ww, wy, wy + wh, -2.33, { color: "#7a2f3a" });
+      furnish.plant(THREE, scene, -1.7, -2.2, { kind: "fern", pot: "#8a6a4a" });
+      furnish.photo(THREE, scene, -2.35, 1.72, -2.487, { seed: 1 }); furnish.photo(THREE, scene, -1.88, 1.98, -2.487, { w: 0.22, h: 0.28, seed: 2 });
+      // a lesson that hangs its own icon over the table (mark `icon`) needs that wall: Mary stands on the left shelf instead
+      const iconHung = Object.values(opts.props || {}).some((p) => p?.mark === "icon");
+      const [mx, my] = iconHung ? [-2.0, 1.25] : [0.2, 1.72];
+      furnish.shelf(THREE, scene, -2.2, 1.25, -2.495, 1.0, iconHung ? { things: false, books: false } : { seed: 1 });
+      furnish.palm(THREE, scene, -0.55, 2.05, -2.494);
+      furnish.lampada(THREE, scene, -0.55, 1.62, -2.36);
+      furnish.holyPicture(THREE, scene, -1.25, 1.62, -2.495, { kind: "heart", w: 0.26 });
+      if (!iconHung) furnish.shelf(THREE, scene, 0.2, 1.72, -2.495, 0.56, { things: false, books: false });
+      furnish.statue(THREE, scene, opts.statues?.mary, mx, my + 0.0175, -2.38);
+      for (const dx of [-0.19, 0.19]) furnish.votive(THREE, scene, mx + dx, my + 0.0175, -2.37, { color: "#2f5a9a" });
+      furnish.rosary(THREE, scene, 0.72, 1.62, -2.495);
+      furnish.holyWater(THREE, scene, -3.135, 1.3, -0.55, { face: Math.PI / 2 });
+      furnish.clock(THREE, scene, -0.98, 2.4, -2.495);
+      for (const [x, y] of [[-1.55, 2.3], [-2.55, 2.45]]) furnish.pendant(THREE, scene, x, y, -2.2, { ceil: 3.2 });
+      if (!opts.clearCorner) furnish.bookcase(THREE, scene, -3.135, -1.75, { w: 0.9, h: 1.8, seed: 7, face: Math.PI / 2, top: "snake" });   // Epiphany's door and Theophany's priest need that corner
 
       // light: warm lamp, a little moonlight through the window, soft fill
       scene.add(new THREE.HemisphereLight("#ffd9b8", "#2a1a2e", 0.42));
@@ -945,8 +1364,8 @@
             set(k) { world.setDay(opts.sky === "day" ? 1 : k * 0.85); moon.color.set("#8fa2ff").lerp(new THREE.Color("#ffb38a"), k); moon.intensity = 0.18 + k * 0.35; },
           },
         },
-        solids: [[0.2, -1.45, 1.3, 0.75, 0.78], [-1.35, -0.7, 0.44, 0.4, 0.75], [-2.96, 0.9, 0.32, 1.0, 1.5], [2.55, -1.9, 0.42, 0.42, 1.7]],
-        solidNames: ["the table", "the lectern", "the bookshelf", "the lamp"],
+        solids: [[0.2, -1.45, 1.3, 0.75, 0.78], [-1.35, -0.7, 0.44, 0.4, 0.75], [-2.96, 0.9, 0.32, 1.0, 1.5], [2.55, -1.9, 0.42, 0.42, 1.7], [-1.7, -2.2, 0.44, 0.44, 0.62], ...(opts.clearCorner ? [] : [[-2.97, -1.75, 0.34, 0.92, 1.8]])],
+        solidNames: ["the table", "the lectern", "the bookshelf", "the lamp", "the plant", "the corner bookcase"],
         tick(t, idle) { lamp.intensity = 1.0 + Math.sin(idle * 2.3) * 0.02; },
       };
     },
@@ -1129,5 +1548,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, walkWay, walkAlong };
+  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, walkWay, walkAlong };
 })(typeof window !== "undefined" ? window : globalThis);

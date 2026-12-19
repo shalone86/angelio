@@ -9,7 +9,7 @@ Add a row there whenever you make a new one.
 | Tab | What you do there |
 |---|---|
 | **Script & recording** | Change any line's words and a question's answers, and record each line. Quotations are locked (they stay exactly as the source says). Write your intro and outro before their last sentence. Your recording always wins over the computer voice. |
-| **3D preview** | Click along like a kid would. Add your pictures. **Save the click-along page**: the lesson as one file, for the apps or a website. |
+| **3D preview** | Click along like a kid would. **Play along / Just watch**: in Just watch the questions answer themselves and only the quiz at the end waits (with **Skip quiz**); families get the same choice in Watch & Sing. Add your pictures. **Save the click-along page**: the lesson as one file, for the apps or a website. |
 | **Video & approval** | **Make the computer voice** for lines you haven't recorded. **Approve and send to Angelio** puts the click-along itself in Watch & Sing (no video needed). **Make the video** is optional (`lesson.mp4`, to keep or share). |
 
 **Does:** your voice, words, answers, pictures, intro and outro; preview; the video and its poster; Watch & Sing with

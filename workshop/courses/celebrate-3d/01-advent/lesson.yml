@@ -96,7 +96,7 @@ sections:
     ask:
       choose: [One, Two, Three]
       answer: 2
-      recap: { say: "How many comings of Jesus does Advent get us ready for?" }
+      recap: { say: "How many comings of Jesus does Advent get us ready for? One, two, or three?", q: "How many comings of Jesus does Advent get us ready for?" }
     cues:
       - { at: 0, camera: wide }
 
@@ -169,7 +169,7 @@ sections:
       write: board            # the right answer is chalked on this prop
       hold: 4.4
       then: { kid: reach, s1: wave, s2: wave }
-      recap: { say: "What is Advent?" }
+      recap: { say: "What is Advent? Four weeks of getting ready for Jesus, the week we open our presents, or the end of the Christmas season?", q: "What is Advent?" }
     cues:
       - { at: 0, camera: class, show: [s1, s2], kid: { walk: board-side }, dad: stand }
       - { at: Which sentence, camera: board }

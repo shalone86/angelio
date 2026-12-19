@@ -18,6 +18,8 @@ const VOX_DIRS = [path.join(import.meta.dirname, '..', 'voxels'), path.join(impo
 // His files that paint a part in a plain color instead of its marker (his boy's poses: a white shirt, black shoes),
 // read as the markers so each lesson's look still dresses them.
 const AS_MARKERS = { 'child-poses': { '#dddddd': '#ffcc99', '#111111': '#ffcccc' } };
+const shade = (hex, k) => '#' + [1, 3, 5].map((i) => Math.max(0, Math.min(255, Math.round(parseInt(String(hex).slice(i, i + 2), 16) * k))).toString(16).padStart(2, '0')).join('');
+
 export function figureCells(slug, look, dirs = VOX_DIRS) {
   if (!/^[\w-]+$/.test(slug ?? '')) return null;
   const file = dirs.map((d) => path.join(d, `${slug}.vox`)).find((f) => fs.existsSync(f));
@@ -182,6 +184,21 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
       poseCells.sheet = sc;
     }
     if (Object.keys(poseCells).length) c.poseCells = poseCells;
+    // variety in a family (his note, Dec 19), the same in every pose: `streaks: 3` (any number: which voxels) shades some
+    // of the hair a little lighter or darker, so it isn't one block of color; `bow: "#e8574a"` puts a bow in a girl's hair
+    if (c.streaks || c.bow) for (const cl of [c.cells, ...Object.values(poseCells)]) for (const f of !cl ? [] : Array.isArray(cl[0]?.[0]) ? cl : [cl]) {
+      if (!f?.length) continue;
+      const top = Math.max(...f.map((x) => x[1])), hair = String(c.look?.hair ?? '').toLowerCase();
+      if (c.streaks && hair) for (const x of f) {
+        if (String(x[3]).toLowerCase() !== hair) continue;
+        const h = (((Math.imul(Math.round(x[0] * 2) + 11, 73856093) ^ Math.imul(Math.round((top - x[1]) * 2) + 7, 19349663) ^ Math.imul(Math.round(x[2] * 2) + 3 + c.streaks * 7, 83492791)) >>> 0) % 1000) / 1000;
+        if (h < 0.34) x[3] = shade(hair, h < 0.17 ? 1.22 : 0.8);
+      }
+      if (c.bow) {
+        const row = f.filter((x) => x[1] === top), zf = Math.max(...row.map((x) => x[2])), xr = Math.max(...row.filter((x) => x[2] === zf).map((x) => x[0]));
+        f.push([xr - 2, top + 1, zf, c.bow], [xr - 1, top + 1, zf, shade(c.bow, 0.72)], [xr, top + 1, zf, c.bow]);
+      }
+    }
   }
   // a code-made prop he has drawn himself (his Drawings checklist, "3D lessons: props"; tools/lesson3d-props.mjs): his voxels
   const OWN_PROPS = { tetrapod: 'lesson-tetrapod' };
@@ -192,7 +209,7 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
   }
   // the Latin church's statues by its doors: his Mary and Jesus (kits/latin.js; the looks his Advent lesson gives them)
   for (const sp of [L.stage, ...Object.values(L.stage?.away ?? {})]) {
-    if (!sp || !['latin-church', 'church', 'font'].includes(sp.set) || sp.statues) continue;
+    if (!sp || sp.statues) continue;                // the churches' doors; and in the home rooms and the classroom, Mary on a shelf
     const one = (slug, look) => { const c = (deps.figure ?? figureCells)(slug, look); return c?.length ? (Array.isArray(c[0]?.[0]) ? c[0] : c) : null; };
     // his posed statue (Drawings checklist, lesson-latin-statue-*) wins over the standing figure
     sp.statues = { mary: one('lesson-latin-statue-mary', null) ?? one('mary-idle', { hair: '#3a2414', eyes: '#2a1a10', skin: '#d8a878' }), jesus: one('lesson-latin-statue-jesus', null) ?? one('jesus-idle', { hair: '#3a2414', eyes: '#2a1a10', skin: '#c89060' }) };

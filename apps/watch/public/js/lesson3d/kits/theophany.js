@@ -18,7 +18,7 @@
 
   // ───────── the set ─────────
   SETS["prayer-corner-theophany"] = function (THREE, scene, opts) {
-    const base = SETS["prayer-corner"](THREE, scene, opts);
+    const base = SETS["prayer-corner"](THREE, scene, { ...opts, clearCorner: true });   // the priest comes in through that corner
     const box = (w, h, d, color, x, y, z, o = {}) => {
       const { cast, ...mo } = o;
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color, ...mo }));

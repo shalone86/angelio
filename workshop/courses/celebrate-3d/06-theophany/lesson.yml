@@ -97,7 +97,7 @@ sections:
     ask:
       choose: [One, Two, Three]
       answer: 3
-      recap: { say: "How many Persons of the Holy Trinity showed themselves at the Jordan?" }
+      recap: { say: "How many Persons of the Holy Trinity showed themselves at the Jordan? One, two, or three?", q: "How many Persons of the Holy Trinity showed themselves at the Jordan?" }
     cues:
       - { at: 0, camera: wide, dad: stand, kid: stand }
 
@@ -183,7 +183,7 @@ sections:
       write: board
       hold: 4.4
       then: { kid: reach, s1: wave, s2: wave }
-      recap: { say: "What is Theophany?" }
+      recap: { say: "What is Theophany? Jesus is baptized and God shows us the Trinity, Jesus is born in a stable, or Jesus rises from the dead?", q: "What is Theophany?" }
     cues:
       - { at: 0, camera: class, show: [s1, s2], kid: { walk: board-side }, dad: stand, priest: { walk: priest-out } }
       - { at: Which sentence, camera: board }

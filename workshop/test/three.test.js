@@ -112,7 +112,7 @@ test("every 3D lesson opens and plays: its words, cues, rooms, marks and props",
     assert.deepEqual(notes, [], `${where}: a cue's words aren't in its line`);
     const C = loadCore(kitNames(info.lesson));
     const tl = C.compile(lesson); // throws on a cue word that isn't in the line, a wrong pose, a question with no right answer
-    const set = C.SETS[lesson.stage.set]?.(fakeThree(), fakeThree());
+    const set = C.SETS[lesson.stage.set]?.(fakeThree(), fakeThree(), lesson.stage);   // the room is built from its spec (table, cast seats)
     assert.ok(set, `${where}: no room "${lesson.stage.set}"`);
     const props = {};
     for (const [name, p] of Object.entries(lesson.stage.props ?? {})) {
@@ -121,12 +121,24 @@ test("every 3D lesson opens and plays: its words, cues, rooms, marks and props",
       props[name] = C.PROPS[p.kit](fakeThree(), { glow: fakeThree(), Vox: C.Vox, tint: fakeThree(), makeCanvas: fakeThree(), spec: p });
     }
     const cast = [...Object.keys(lesson.stage.cast ?? {}), ...Object.values(lesson.stage.away ?? {}).flatMap((a) => Object.keys(a.cast ?? {}))];
+    // in church people never look up (his rule, Dec 19): no head-up cue while the lesson is in a church scene
+    {
+      let now = 'home';
+      const church = (n) => /church/.test(n === 'home' ? (lesson.stage?.set ?? '') : (lesson.stage?.away?.[n]?.set ?? ''));
+      for (const sec of lesson.sections ?? []) for (const c of [...(sec.cues ?? []), ...(sec.ask?.recap?.cues ?? [])]) {
+        if (c.go) now = c.go;
+        for (const v of Object.values(c)) {
+          const h = v && typeof v === 'object' ? v.head : null;
+          assert.ok(!(church(now) && (/^up/.test(String(h)) || (Array.isArray(h) && h[0] < 0))), `${where}: someone looks up in church (${sec.id})`);
+        }
+      }
+    }
     const marksOf = {};                                   // each person walks on the marks of the scene they're in
     for (const [name, c] of Object.entries(lesson.stage.cast ?? {})) assert.ok(set.marks[c.mark], `${where}: ${name} stands on no mark "${c.mark}"`);
     // away scenes (`stage.away`, cut to with `go:`): their own rooms, shots and parts
     const away = {};
     for (const [name, a] of Object.entries(lesson.stage.away ?? {})) {
-      away[name] = C.SETS[a.set]?.(fakeThree(), fakeThree()); assert.ok(away[name], `${where}: no room "${a.set}" for away scene ${name}`);
+      away[name] = C.SETS[a.set]?.(fakeThree(), fakeThree(), a); assert.ok(away[name], `${where}: no room "${a.set}" for away scene ${name}`);
       for (const [pn, p] of Object.entries(a.props ?? {})) {                     // props there, on that scene's marks
         assert.ok(C.PROPS[p.kit], `${where}: prop ${pn} has no kit "${p.kit}"`);
         assert.ok(away[name].marks[p.mark], `${where}: prop ${pn} stands on no mark "${p.mark}" in ${a.set}`);
@@ -198,4 +210,10 @@ test("the Script tab's edits change a 3D lesson's line and choices, and never a 
   const quote = threeLines(L).find((l) => l.quote);
   assert.throws(() => applyEdits(dir, [{ section: quote.name, text: "Something else" }]), /quotation/);
   fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("the lesson animals in core.js match the games' (run node tools/lesson-animals.mjs)", async () => {
+  const { withBlock } = await import("../../tools/lesson-animals.mjs");
+  const src = fs.readFileSync(path.join(THREE, "core.js"), "utf8");
+  assert.equal(withBlock(src), src);
 });
