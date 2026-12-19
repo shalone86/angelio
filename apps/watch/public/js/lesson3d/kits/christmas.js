@@ -34,8 +34,6 @@
   // A rock cave with a wooden lean-to in front (East and West both: the icon's cave, the crèche's stable), straw, a
   // lantern; the shepherds' field to the right with their fire; hills and the little town behind; a starry sky.
   SETS["bethlehem-cave"] = function (THREE, scene) {
-    // an owl crosses the night sky now and then; nothing on the ground, the cave is full already
-    const beasts = root.LessonCore.critters(THREE, scene, [{ kind: "owl", from: [-6, 4.2, -3.5], to: [7, 3.8, -4.5], first: 8, every: 33 }]);
     scene.background = new THREE.Color("#0b1233");
     scene.fog = new THREE.Fog("#0b1233", 11, 30);
     const box = (w, h, d, color, x, y, z, o = {}) => {
@@ -231,7 +229,6 @@
         "sky.glory": { fade: 1.2, set(k) { skyMat.uniforms.glory.value = k; } },
       },
       tick(t, idle) {
-        beasts(idle);
         const f = 1 + Math.sin(idle * 7.1) * 0.05 + Math.sin(idle * 13.3) * 0.03;
         lantern.intensity = 0.9 * f; lanternHalo.material.uniforms.amt.value = 0.7 * f;
         lanternGlass.material.emissive.setRGB(0.76 * f, 0.48 * f, 0.16 * f);

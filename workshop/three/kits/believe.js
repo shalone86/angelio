@@ -508,11 +508,8 @@
 
   // ───────── away scene: the river Jordan. Part jordan.open (heaven opens, light pours down), jordan.dove (the dove comes) ─────────
   SETS.jordan = function (THREE, scene) {
-    // a bird over the river now and then, and a fish that jumps (the banks are too rocky for a frog to show)
-    const beasts = root.LessonCore.critters(THREE, scene, [
-      { kind: "bird", from: [-5, 2.6, -3.5], to: [5, 3.0, -4.2], first: 6, every: 21 },
-      { kind: "fish", from: [-2.3, -0.25, -0.2], to: [-1.9, -0.25, -0.2], high: 0.32, first: 13, every: 24 },
-    ]);
+    // a blue jay flies over the river now and then
+    const beasts = root.LessonCore.critters(THREE, scene, [{ is: "bird-b", from: [-5, 2.6, -3.5], to: [5, 3.0, -4.2], first: 6, every: 21 }]);
     scene.background = new THREE.Color("#9fd0f0");
     const box = boxer(THREE, scene);
     // sandy/pebbled riverbed below the river + green grass and golden desert banks

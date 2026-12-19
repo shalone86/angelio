@@ -199,3 +199,9 @@ test("the Script tab's edits change a 3D lesson's line and choices, and never a 
   assert.throws(() => applyEdits(dir, [{ section: quote.name, text: "Something else" }]), /quotation/);
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test("the lesson animals in core.js match the games' (run node tools/lesson-animals.mjs)", async () => {
+  const { withBlock } = await import("../../tools/lesson-animals.mjs");
+  const src = fs.readFileSync(path.join(THREE, "core.js"), "utf8");
+  assert.equal(withBlock(src), src);
+});

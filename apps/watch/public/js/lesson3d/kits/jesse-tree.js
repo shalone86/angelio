@@ -480,9 +480,8 @@
     const { Vox } = LC;
     // who comes by now and then, behind and above the people
     const beasts = LC.critters(THREE, scene, [
-      { kind: "rabbit", from: [-2.3, 0, -3.1], to: [2.2, 0, -2.9], first: 4, every: 23 },
-      { kind: "bird", from: [4.5, 2.1, -4.5], to: [-4.5, 2.5, -3.6], first: 11, every: 19 },
-      { kind: "butterfly", from: [-2.6, 0.55, 0.5], to: [-1.3, 0.9, 0.9], first: 16, every: 27 },
+      { is: "rabbit-a", from: [-2.3, 0, -3.1], to: [2.2, 0, -2.9], first: 4, every: 23 },
+      { is: "bird-c", from: [4.5, 2.1, -4.5], to: [-4.5, 2.5, -3.6], first: 11, every: 19 },
     ]);
     const hash = (x, y, z) => (((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 3, 83492791)) >>> 0) % 1000) / 1000;
     const box = (w, h, d, color, x, y, z, o = {}) => {

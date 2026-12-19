@@ -81,11 +81,8 @@
   // ───────── away scene: giving. A snowy street at dusk: a man in need on a bench; part give.bread: the kid's loaf
   // goes into his hands, and the window lights warm up. ─────────
   SETS.giving = function (THREE, scene) {
-    // a cat goes along the house fronts now and then, and an owl over the roofs
-    const beasts = root.LessonCore.critters(THREE, scene, [
-      { kind: "cat", from: [-3.4, 0, -2.6], to: [3.4, 0, -2.6], first: 5, every: 26 },
-      { kind: "owl", from: [-4.5, 2.35, -2.2], to: [4.5, 2.15, -2.5], first: 15, every: 31 },
-    ]);
+    // the ginger cat goes along the house fronts now and then
+    const beasts = root.LessonCore.critters(THREE, scene, [{ is: "cat-a", from: [-3.4, 0, -2.6], to: [3.4, 0, -2.6], first: 5, every: 26 }]);
     scene.background = new THREE.Color("#2a3050");
     scene.fog = new THREE.Fog("#2a3050", 6, 16);
     const box = (w, h, d, color, x, y, z, o = {}) => {

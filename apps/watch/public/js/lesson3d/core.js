@@ -1122,62 +1122,65 @@
   };
 
   // ───────── 4d. critters: one or two animals that come by now and then outside (his note, Dec 18) ─────────
-  // Made in code (his rule: animals are; people are always his). Each goes from `from` to `to` ([x, y, z]) every `every`
-  // seconds, the first time after `first`, then waits out of sight; keep their lanes clear of the people's marks.
-  // kind: bird, owl (a slow bird), butterfly, rabbit, frog (hop), cat, mouse (walk), fish (a jump out of the water).
-  // Returns tick(idle) for the set's tick.
+  // They are the games' sculpted animals (his rule, Dec 19: use what's on the checklist, never rough new ones; they are
+  // drawn bigger than 8x8 and shrunk down), copied in below by tools/lesson-animals.mjs with their moving parts named.
+  // animals:begin (made by tools/lesson-animals.mjs from the games' animals; don't edit by hand)
+  const ANIMALS = {
+    "cat-a": {"name":"Ginger Tabby","move":"walk","unit":0.085,"boxes":[[0.55,0.98,0.55,-0.68,0.42,-1.45,"#e08a38",0,"leg0"],[0.61,0.42,0.61,-0.68,0,-1.45,"#f7f1e6",0,"leg0"],[0.55,0.98,0.55,-0.68,0.42,1.3,"#e08a38",0,"leg1"],[0.61,0.42,0.61,-0.68,0,1.3,"#f7f1e6",0,"leg1"],[0.55,0.98,0.55,0.68,0.42,-1.45,"#e08a38",0,"leg2"],[0.61,0.42,0.61,0.68,0,-1.45,"#f7f1e6",0,"leg2"],[0.55,0.98,0.55,0.68,0.42,1.3,"#e08a38",0,"leg3"],[0.61,0.42,0.61,0.68,0,1.3,"#f7f1e6",0,"leg3"],[2,1.9,3.9,0,1.4,0,"#e08a38",0,null],[2.1,1.9,2,0,2.65,1.7,"#e08a38",0,null],[1.3,0.95,0.7,0,2.6,2.7,"#f7f1e6",0,null],[0.45,0.35,0.25,0,3.2,3.05,"#e87e92",0,null],[0.6,0.95,0.55,-0.72,4.4,1.5,"#e08a38",0,null],[0.3,0.5,0.2,-0.72,4.45,1.72,"#f0a0b0",0,null],[0.6,0.95,0.55,0.72,4.4,1.5,"#e08a38",0,null],[0.3,0.5,0.2,0.72,4.45,1.72,"#f0a0b0",0,null],[0.55,2.4,0.55,0,2.4,-2.15,"#e08a38",0,"tail"],[0.58,0.75,0.65,0,4.4,-2.45,"#f7f1e6",0,"tail"],[0.44,0.46,0.25,-0.56,3.65,2.7,"#fff08a",1,null],[0.44,0.46,0.25,0.56,3.65,2.7,"#fff08a",1,null]],"parts":{"leg0":[-0.68,1.4,-1.45],"leg1":[-0.68,1.4,1.3],"leg2":[0.68,1.4,-1.45],"leg3":[0.68,1.4,1.3],"tail":[0,2.4,-2.15]}},
+    "cat-b": {"name":"Tuxedo Cat","move":"walk","unit":0.085,"boxes":[[0.55,0.95,0.55,-0.68,0.45,-1.45,"#32353d",0,"leg0"],[0.61,0.45,0.61,-0.68,0,-1.45,"#f4f2ec",0,"leg0"],[0.55,0.95,0.55,-0.68,0.45,1.3,"#32353d",0,"leg1"],[0.61,0.45,0.61,-0.68,0,1.3,"#f4f2ec",0,"leg1"],[0.55,0.95,0.55,0.68,0.45,-1.45,"#32353d",0,"leg2"],[0.61,0.45,0.61,0.68,0,-1.45,"#f4f2ec",0,"leg2"],[0.55,0.95,0.55,0.68,0.45,1.3,"#32353d",0,"leg3"],[0.61,0.45,0.61,0.68,0,1.3,"#f4f2ec",0,"leg3"],[2.05,1.95,3.9,0,1.4,0,"#32353d",0,null],[1.6,1.5,1.1,0,1.55,1.5,"#f8f6f0",0,null],[2.15,1.95,2.05,0,2.7,1.7,"#32353d",0,null],[1.35,0.95,0.55,0,2.7,2.7,"#f8f6f0",0,null],[0.45,0.32,0.22,0,3.28,2.98,"#eb889c",0,null],[0.6,0.95,0.55,-0.72,4.45,1.5,"#32353d",0,null],[0.6,0.95,0.55,0.72,4.45,1.5,"#32353d",0,null],[0.55,2.3,0.55,0,2.5,-2.1,"#32353d",0,"tail"],[0.6,0.7,0.6,0,4.5,-2.4,"#f8f6f0",0,"tail"],[0.42,0.48,0.25,-0.56,3.7,2.72,"#9ff06b",1,null],[0.42,0.48,0.25,0.56,3.7,2.72,"#9ff06b",1,null]],"parts":{"leg0":[-0.68,1.4,-1.45],"leg1":[-0.68,1.4,1.3],"leg2":[0.68,1.4,-1.45],"leg3":[0.68,1.4,1.3],"tail":[0,2.5,-2.1]}},
+    "rabbit-a": {"name":"Cottontail Bunny","move":"hop","unit":0.07,"boxes":[[0.65,0.45,1.55,-0.85,0,-0.45,"#c4bbb0",0,null],[0.55,1.1,0.55,-0.65,0,1.1,"#c4bbb0",0,null],[0.55,2.2,0.5,-0.62,4,0.85,"#dcd5c8",0,null],[0.28,1.55,0.18,-0.62,4.15,1.05,"#f2b0bf",0,null],[0.65,0.45,1.55,0.85,0,-0.45,"#c4bbb0",0,null],[0.55,1.1,0.55,0.65,0,1.1,"#c4bbb0",0,null],[0.55,2.2,0.5,0.62,4,0.85,"#dcd5c8",0,null],[0.28,1.55,0.18,0.62,4.15,1.05,"#f2b0bf",0,null],[2.5,2.25,3.4,0,0.45,-0.1,"#dcd5c8",0,null],[2.2,1.95,2,0,2.15,1.15,"#dcd5c8",0,null],[0.6,0.42,0.25,0,2.75,2.18,"#f08ea6",0,null],[0.95,0.95,0.95,0,0.9,-1.9,"#ffffff",0,null],[0.66,0.58,0.18,-0.72,3.21,2.1,"#fffaf2",0,null],[0.38,0.44,0.25,-0.72,3.25,2.15,"#231e1f",0,null],[0.66,0.58,0.18,0.72,3.21,2.1,"#fffaf2",0,null],[0.38,0.44,0.25,0.72,3.25,2.15,"#231e1f",0,null]],"parts":{}},
+    "rabbit-c": {"name":"Dutch Bunny","move":"hop","unit":0.07,"boxes":[[0.65,0.45,1.5,-0.85,0,-0.5,"#34353c",0,null],[0.55,1.3,0.55,-0.65,0,1.1,"#f7f5f0",0,null],[0.52,2.2,0.48,-0.6,4.15,0.9,"#34353c",0,null],[0.65,0.45,1.5,0.85,0,-0.5,"#34353c",0,null],[0.55,1.3,0.55,0.65,0,1.1,"#f7f5f0",0,null],[0.52,2.2,0.48,0.6,4.15,0.9,"#34353c",0,null],[2.5,2.3,3.4,0,0.6,-0.1,"#34353c",0,null],[2.58,2.35,1.45,0,0.6,0.9,"#f7f5f0",0,null],[2.2,1.95,2,0,2.3,1.2,"#34353c",0,null],[0.7,1.4,0.3,0,2.75,2.2,"#f7f5f0",0,null],[0.55,0.38,0.25,0,2.85,2.3,"#f08ea6",0,null],[0.95,0.95,0.95,0,1.05,-1.9,"#ffffff",0,null],[0.66,0.58,0.18,-0.72,3.31,2.13,"#fffaf2",0,null],[0.38,0.44,0.25,-0.72,3.35,2.18,"#1e1f24",0,null],[0.66,0.58,0.18,0.72,3.31,2.13,"#fffaf2",0,null],[0.38,0.44,0.25,0.72,3.35,2.18,"#1e1f24",0,null]],"parts":{}},
+    "bird-b": {"name":"Orchard Blue Jay","move":"fly","unit":0.085,"boxes":[[0.24,0.75,0.24,-0.4,0.1,0,"#363a45",0,"legs"],[0.55,0.18,0.65,-0.4,0,0.15,"#363a45",0,"legs"],[0.24,0.75,0.24,0.4,0.1,0,"#363a45",0,"legs"],[0.55,0.18,0.65,0.4,0,0.15,"#363a45",0,"legs"],[1.55,1.25,2.1,0,0.85,0,"#f2efe8",0,null],[1.6,0.65,2.1,0,1.55,-0.05,"#3678c4",0,null],[0.32,0.85,1.75,-0.9,1.2,-0.1,"#2a60a6",0,"wingL"],[0.32,0.85,1.75,0.9,1.2,-0.1,"#2a60a6",0,"wingR"],[1.18,1,1.15,0,1.9,0.9,"#3678c4",0,null],[1.24,0.3,1.2,0,1.95,0.85,"#23262e",0,null],[0.6,0.55,0.65,0,2.85,0.7,"#478ee0",0,null],[0.45,0.35,0.8,0,2.2,1.7,"#2a2d36",0,null],[0.85,0.45,1.35,0,1.55,-1.5,"#3678c4",0,null],[0.2,0.24,0.22,-0.52,2.5,1.1,"#16171c",0,null],[0.2,0.24,0.22,0.52,2.5,1.1,"#16171c",0,null]],"parts":{"wingL":[-0.74,2.05,-0.1],"wingR":[0.74,2.05,-0.1],"legs":[0,0.9,0]}},
+    "bird-c": {"name":"Orchard Robin","move":"fly","unit":0.085,"boxes":[[0.26,0.8,0.26,-0.42,0.1,0,"#4a382b",0,"legs"],[0.55,0.18,0.65,-0.42,0,0.15,"#4a382b",0,"legs"],[0.26,0.8,0.26,0.42,0.1,0,"#4a382b",0,"legs"],[0.55,0.18,0.65,0.42,0,0.15,"#4a382b",0,"legs"],[1.6,1.2,2.15,0,0.85,0,"#59483b",0,null],[1.4,0.95,1.1,0,0.9,0.65,"#d85f32",0,null],[0.32,0.9,1.8,-0.92,1.15,-0.1,"#3b3028",0,"wingL"],[0.32,0.9,1.8,0.92,1.15,-0.1,"#3b3028",0,"wingR"],[1.18,1.05,1.15,0,1.85,0.95,"#46392f",0,null],[0.48,0.38,0.82,0,2.2,1.78,"#f0b828",0,null],[0.88,0.42,1.25,0,1.55,-1.45,"#3b3028",0,null],[0.2,0.24,0.22,-0.52,2.48,1.15,"#ffffff",0,null],[0.2,0.24,0.22,0.52,2.48,1.15,"#ffffff",0,null]],"parts":{"wingL":[-0.76,2.05,-0.1],"wingR":[0.76,2.05,-0.1],"legs":[0,0.9,0]}},
+  };
+  // animals:end
+  // Each goes from `from` to `to` ([x, y, z]) every `every` seconds, the first time after `first`, then waits out of
+  // sight; keep their lanes clear of the people's marks. is: an id above (cat-a, cat-b, rabbit-a, rabbit-c, bird-b, bird-c).
+  // Walkers swing their legs and tail, rabbits hop, birds open their wings and flap. Returns tick(idle) for the set's tick.
   function critters(THREE, scene, list) {
-    const pivot = (g, x, y, z) => { const p = new THREE.Group(); p.position.set(x, y, z); g.add(p); return p; };
+    const unitBox = new THREE.BoxGeometry(1, 1, 1), mats = {};
+    const mat = (col, glow) => mats[col + glow] ??= new THREE.MeshLambertMaterial(glow ? { color: col, emissive: col, emissiveIntensity: 0.6 } : { color: col });
     const made = list.map((c) => {
-      const g = new THREE.Group(); g.visible = false; scene.add(g);
-      const k = c.kind, col = c.color, parts = {};
-      if (k === "bird" || k === "owl") {
-        const body = col || (k === "owl" ? "#8a7a68" : "#5a4636"), belly = k === "owl" ? "#d8ccb8" : "#e8dcc8";
-        fbox(THREE, g, 0.09, 0.07, 0.16, body, 0, 0, 0); fbox(THREE, g, 0.07, 0.03, 0.12, belly, 0, -0.035, 0.01, { cast: false });
-        fbox(THREE, g, 0.07, 0.07, 0.07, body, 0, 0.035, 0.1); fbox(THREE, g, 0.02, 0.02, 0.035, "#e0a030", 0, 0.03, 0.15, { cast: false });
-        fbox(THREE, g, 0.06, 0.015, 0.08, body, 0, 0.005, -0.11);
-        parts.wings = [-1, 1].map((s) => { const p = pivot(g, s * 0.045, 0.02, 0); fbox(THREE, p, 0.16, 0.014, 0.1, body, s * 0.08, 0, 0); return p; });
-        if (k === "owl") g.scale.setScalar(1.5);
-      } else if (k === "butterfly") {
-        fbox(THREE, g, 0.014, 0.014, 0.06, "#3a2a20", 0, 0, 0, { cast: false });
-        parts.wings = [-1, 1].map((s) => { const p = pivot(g, 0, 0, 0); fbox(THREE, p, 0.07, 0.005, 0.085, col || "#f0a030", s * 0.036, 0, 0, { cast: false }); fbox(THREE, p, 0.03, 0.006, 0.035, "#fff3c4", s * 0.04, 0, 0.005, { cast: false }); return p; });
-      } else if (k === "rabbit" || k === "frog") {
-        const body = col || (k === "frog" ? "#5a9a3a" : "#b8a488");
-        fbox(THREE, g, 0.13, 0.11, 0.19, body, 0, 0.075, 0); fbox(THREE, g, 0.1, 0.1, 0.1, body, 0, 0.16, 0.11);
-        if (k === "rabbit") { for (const s of [-1, 1]) fbox(THREE, g, 0.025, 0.11, 0.03, body, s * 0.03, 0.26, 0.1); fbox(THREE, g, 0.05, 0.05, 0.05, "#f4efe2", 0, 0.09, -0.11); }
-        else { g.scale.setScalar(0.55); for (const s of [-1, 1]) fbox(THREE, g, 0.035, 0.035, 0.035, "#f4efe2", s * 0.035, 0.22, 0.13, { cast: false }); }
-        for (const s of [-1, 1]) fbox(THREE, g, 0.015, 0.02, 0.012, "#1a1a1a", s * 0.03, k === "frog" ? 0.225 : 0.18, k === "frog" ? 0.15 : 0.161, { cast: false });
-      } else if (k === "cat" || k === "mouse") {
-        const body = col || (k === "mouse" ? "#8a8078" : "#e8943a");
-        fbox(THREE, g, 0.12, 0.12, 0.3, body, 0, 0.2, 0); fbox(THREE, g, 0.12, 0.11, 0.11, body, 0, 0.29, 0.19);
-        for (const s of [-1, 1]) { fbox(THREE, g, 0.035, 0.045, 0.03, body, s * 0.04, 0.365, 0.19); fbox(THREE, g, 0.015, 0.02, 0.012, "#1a1a1a", s * 0.03, 0.3, 0.246, { cast: false }); }
-        parts.tail = pivot(g, 0, 0.24, -0.15); fbox(THREE, parts.tail, 0.03, 0.2, 0.03, body, 0, 0.1, 0);
-        parts.legs = [[-1, 1], [1, 1], [-1, -1], [1, -1]].map(([sx, sz]) => { const p = pivot(g, sx * 0.04, 0.14, sz * 0.11); fbox(THREE, p, 0.035, 0.14, 0.035, body, 0, -0.07, 0); return p; });
-        if (k === "mouse") g.scale.setScalar(0.3);
-      } else if (k === "fish") {
-        fbox(THREE, g, 0.07, 0.1, 0.22, col || "#9ab8c8", 0, 0, 0); fbox(THREE, g, 0.02, 0.12, 0.07, col || "#7a9ab0", 0, 0, -0.14);
-        fbox(THREE, g, 0.072, 0.02, 0.02, "#1a1a1a", 0, 0.02, 0.08, { cast: false });
+      const a = ANIMALS[c.is]; if (!a) return null;
+      const g = new THREE.Group(), body = new THREE.Group(), parts = {}; g.visible = false; g.add(body); scene.add(g);
+      body.scale.setScalar(a.unit * (c.size ?? 1));
+      for (const [w, h, d, x, y, z, col, glow, part] of a.boxes) {
+        const m = new THREE.Mesh(unitBox, mat(col, glow)); m.scale.set(w, h, d); m.castShadow = a.move !== "fly";
+        const piv = part && a.parts[part];
+        if (piv) {
+          if (!parts[part]) { parts[part] = new THREE.Group(); parts[part].position.set(...piv); body.add(parts[part]); }
+          m.position.set(x - piv[0], y + h / 2 - piv[1], z - piv[2]); parts[part].add(m);
+        } else { m.position.set(x, y + h / 2, z); body.add(m); }
       }
-      if (!/rabbit|frog|cat|mouse/.test(k)) g.traverse((o) => { o.castShadow = false; });   // a flyer's shadow would land huge on a wall
-      const [x0, y0, z0] = c.from, [x1, y1, z1] = c.to, dist = Math.hypot(x1 - x0, z1 - z0);
+      if (a.move === "fly" && parts.legs) parts.legs.visible = false;                      // tucked up in flight
+      const [x0, , z0] = c.from, [x1, , z1] = c.to, dist = Math.hypot(x1 - x0, z1 - z0);
       g.rotation.y = Math.atan2(x1 - x0, z1 - z0);
-      const speed = c.speed ?? { bird: 2.2, owl: 1.5, butterfly: 0.45, rabbit: 0.8, frog: 0.5, cat: 0.7, mouse: 1.1, fish: 1 }[k];
-      return { ...c, g, parts, dist, takes: k === "fish" ? 1.1 : dist / speed, base: g.scale.x };
-    });
+      const speed = c.speed ?? { walk: 0.7, hop: 0.8, fly: 2.2 }[a.move];
+      return { ...c, move: a.move, g, body, parts, dist, takes: dist / speed };
+    }).filter(Boolean);
     return (idle) => {
       for (const c of made) {
-        const first = c.first ?? 3, t = idle - first, k = t < 0 ? -1 : t % (c.every ?? 20);
+        const t = idle - (c.first ?? 3), k = t < 0 ? -1 : t % (c.every ?? 20);
         c.g.visible = k >= 0 && k < c.takes;
         if (!c.g.visible) continue;
-        const u = k / c.takes, [x0, y0, z0] = c.from, [x1, y1, z1] = c.to;
-        let x = lerp(x0, x1, u), y = lerp(y0, y1, u), z = lerp(z0, z1, u);
-        c.g.scale.setScalar(c.base * Math.min(1, u * 8, (1 - u) * 8 + 0.001));              // it pops in and out small, never a sudden blink
-        if (c.kind === "bird" || c.kind === "owl") { y += Math.sin(idle * 1.7) * 0.07; const f = Math.sin(idle * (c.kind === "owl" ? 7 : 15)) * 0.85; c.parts.wings[0].rotation.z = -f; c.parts.wings[1].rotation.z = f; }
-        else if (c.kind === "butterfly") { y += Math.sin(idle * 2.6) * 0.14; x += Math.sin(idle * 1.9) * 0.16; const f = 0.2 + Math.abs(Math.sin(idle * 16)) * 1.1; c.parts.wings[0].rotation.z = -f; c.parts.wings[1].rotation.z = f; }
-        else if (c.kind === "rabbit" || c.kind === "frog") { const hops = Math.max(1, Math.round(c.dist / (c.kind === "frog" ? 0.3 : 0.45))), h = (u * hops) % 1; y += Math.sin(Math.min(1, h * 1.5) * Math.PI) * (c.kind === "frog" ? 0.1 : 0.16); c.g.rotation.x = -Math.cos(Math.min(1, h * 1.5) * Math.PI) * 0.25; }
-        else if (c.kind === "cat" || c.kind === "mouse") { const w = Math.sin(idle * (c.kind === "mouse" ? 22 : 9)); c.parts.legs.forEach((p, i) => { p.rotation.x = (i % 3 === 0 ? w : -w) * 0.5; }); c.parts.tail.rotation.x = -0.25 + Math.sin(idle * 2.3) * 0.15; y += Math.abs(w) * 0.008; }
-        else if (c.kind === "fish") { y += Math.sin(u * Math.PI) * (c.high ?? 0.45); c.g.rotation.x = -Math.cos(u * Math.PI) * 0.9; }
-        c.g.position.set(x, y, z);
+        const u = k / c.takes, P = c.parts;
+        let y = lerp(c.from[1], c.to[1], u);
+        c.g.scale.setScalar(Math.min(1, u * 8 + 0.001, (1 - u) * 8 + 0.001));               // it grows in and out, never a sudden blink
+        if (c.move === "fly") {
+          y += Math.sin(idle * 1.7) * 0.07;
+          const f = Math.sin(idle * 14) * 0.7;                                              // wings out to the sides, beating
+          if (P.wingL) { P.wingL.rotation.z = -Math.PI / 2 - f; P.wingL.scale.set(1, 1.7, 1); }
+          if (P.wingR) { P.wingR.rotation.z = Math.PI / 2 + f; P.wingR.scale.set(1, 1.7, 1); }
+        } else if (c.move === "hop") {
+          const hops = Math.max(1, Math.round(c.dist / 0.45)), h = Math.min(1, ((u * hops) % 1) * 1.5);   // a hop, then a little sit
+          y += Math.sin(h * Math.PI) * 0.16; c.body.rotation.x = -Math.cos(h * Math.PI) * (h < 1 ? 0.25 : 0);
+        } else {
+          const w = Math.sin(idle * 9);
+          for (let i = 0; i < 4; i++) if (P["leg" + i]) P["leg" + i].rotation.x = (i === 0 || i === 3 ? w : -w) * 0.5;   // legs cross-wise, like a real walk
+          if (P.tail) P.tail.rotation.x = -0.15 + Math.sin(idle * 2.3) * 0.2;
+          c.body.position.y = Math.abs(w) * 0.008;
+        }
+        c.g.position.set(lerp(c.from[0], c.to[0], u), y, lerp(c.from[2], c.to[2], u));
       }
     };
   }
