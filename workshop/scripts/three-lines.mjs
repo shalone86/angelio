@@ -104,5 +104,7 @@ export function watchThree(info, {video, poster, lesson3d} = {}) {
   ].filter(Boolean))];
   const links = used.map((sid) => sources[sid]).filter((s) => s && /^https:\/\//.test(s.url ?? '')).map((s) => ({label: s.label, url: s.url}));
   return {id, title: clean(lesson.title), ...(video ? {video} : {}), ...(lesson3d ? {lesson3d} : {}), ...(poster ? {poster} : {}),
-    ...(lesson.summary ? {about: clean(lesson.summary)} : {}), quiz, transcript, ...(links.length ? {sources: links} : {}), date: new Date().toISOString().slice(0, 10)};
+    ...(lesson.summary ? {about: clean(lesson.summary)} : {}), quiz, transcript, ...(links.length ? {sources: links} : {}),
+    // `seasons: [advent, christmas]` in lesson.yml: the season shelves it belongs on, when its title doesn't say (Saint Nicholas)
+    ...(Array.isArray(lesson.seasons) ? {seasons: lesson.seasons.map(String)} : {}), date: new Date().toISOString().slice(0, 10)};
 }
