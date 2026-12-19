@@ -30,6 +30,14 @@ crossing the roof. Christmas, Pascha, Advent and Lent open by themselves in thei
 of the racks, nothing in the aisle or the lanes, nothing by the candles, the lamp or where the priest and server wait; floor things are walls for
 walking; matching on both sides; never a light (the dark stages stay dark).
 
+**Your helper** (`public/js/helpers.js`; the home screen's "🙋 Your helper" row, like Mass Porter's porters): who helps beside the priest.
+The Altar Server is the starter; seven more are earned (goals like the rack styles), each with ONE small perk in the tested rules
+(`test/helper-choice.test.js`): Server Girl (walks faster), Bell Boy (one more second before the wind), Sacristan (lights two when he
+helps by himself), Sister Sacristan (the lamp burns slower), Grandmother (helps more often, slower walk), Deacon (candles lit behind
+someone worth 2), Old Brother (slow walk, his candles burn 40% longer). The perk is his, not the priest's. Models `candle-helper-<id>-idle/-walk(/-light)`,
+variations from `tools/char-variation.py`; in the Eastern church the Eastern server stands in (the perk stays); none in the chapel at night.
+**More people pray**: `pray-mother/granny/nun/monk/worker/traveler-kneel/-idle/-walk` join his seven (from behind: kerchief, veil, cap, hat, pack).
+
 **Where everyone stands** (SPOTS in `public/js/church.js`: where the priest and server wait, the big candle, the lamp,
 where everyone ends up at the start of Mass) can be moved on the Studio's Candle Rack page (angelio.org/studio/candles/),
 which draws this same church; it's saved online and the game reads it at `/api/candles/layout`.

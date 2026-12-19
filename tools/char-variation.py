@@ -1937,9 +1937,8 @@ def candle_helper(kind, pose="idle"):
     if kind == "bell":  # a blue alb and a brass handbell held up beside the head
         return _server_dressed(pose, "#111111", alb="#5b8fd9", props=lambda T, f: {**{(7, 2, z): "#6b4226" for z in (T - 3, T - 2)}, **{(x, y, z): "#e8b838" for x in (6, 7) for y in (1, 2, 3) for z in (T - 1, T)},
                                                                                  **{(x, y, T - 1): "#c9a548" for x in (6, 7) for y in (1, 3)}, (7, 2, T + 1): "#f6d76a"})
-    if kind == "sacristan":  # a red cassock and skullcap, the church's keys on his belt, a tall taper held high
-        h, k, p, fs = _server_dressed(pose, "#111111", alb="#b8222a", props=lambda T, f: {**_taper_up(0, T, T - 3), (4, 3, 1): BRASS, (5, 3, 1): BRASS, (5, 3, 0): BRASS})
-        return h, k, p, put_hat(fs, "zucchetto-red")
+    if kind == "sacristan":  # a red cassock (no cap: a red skullcap is a cardinal's), the church's keys on his belt, a tall taper held high
+        return _server_dressed(pose, "#111111", alb="#b8222a", props=lambda T, f: {**_taper_up(0, T, T - 3), (4, 3, 1): BRASS, (5, 3, 1): BRASS, (5, 3, 0): BRASS})
     if kind == "sister":  # the sanctuary lamp: a red glass lamp on a rod, a flame in it
         h, k, p, fs = nun("#eeeeee", "#233759", "#233759", "#e0b84a", pose=pose)
         return h, k, p, _add_prop(fs, lambda f: (lambda T: {**{(7, 2, z): "#7a5230" for z in range(1, T - 1)},
