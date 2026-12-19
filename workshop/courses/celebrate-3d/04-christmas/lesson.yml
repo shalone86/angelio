@@ -13,7 +13,8 @@ watch_id: what-is-christmas-3d             # its own place in Watch & Sing; `rep
 kits: [christmas, east]                    # Bethlehem and the Holy Eve room (christmas), the church (east)
 kicker: How We Celebrate · Christmas
 voice:                        # Cloudflare's Aura-2 voice, as on the website (his pick, Dec 16: Helena for a woman teacher)
-  speaker: "qwen:presenter-woman"   # his pick, Dec 18: local Qwen (was Aura Helena)
+  speaker: "qwen:presenter-woman"   # his pick, Dec 19: the Warm woman, local Qwen (was Aura Helena)
+  respell: { "A Byzantine catechism": "A Bizzanteen catechism", myrrh: murr }   # the plain spellings came out as "Abyssinian" and "mirth"
 music: { song: adeste, volume: 0.08 }   # O Come, All Ye Faithful (three/music.js), under the voice; volume: his knob (he picked 8%, Dec 16)
 thumb:
   bg: ["#0e4038", "#1c7864", "#299e7e"]
