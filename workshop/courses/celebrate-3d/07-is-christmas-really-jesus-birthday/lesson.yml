@@ -12,10 +12,7 @@ number: 7
 watch_id: is-christmas-really-jesus-birthday-3d
 kits: [christmas, advent, latin, east, christmas-date]   # Bethlehem (christmas), the church (advent), the Byzantine church (east), the calendar
 kicker: How We Celebrate · Is Christmas Pagan?
-voice:
-  tts: kokoro
-  speaker: am_michael
-  say_as: { Victorinus: vˌɪktəɹˈaɪnəs }      # vik-tuh-RYE-nus
+voice: { speaker: "qwen:storyteller", speed: 0.9, respell: { Victorinus: "Vik-tor-eye-nus", "A Byzantine": "A Bizzanteen", "found it in": "found it, in" } }   # his pick, Dec 19: the storyteller (the dad hosts)
 
 images:
   nativity: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
@@ -67,14 +64,14 @@ sections:
       Have you heard someone say Christmas isn't really Jesus' birthday, or that Christians took it from a pagan sun
       festival? Let's see what history says. First, the Catechism tells us when and where Jesus was born.
     cues:
-      - { at: 0, camera: dad, card: none }
-      - { at: Catechism, dad: point }
+      - { at: 0, camera: dad, card: none, kid: { head: up-right }, dad: { head: down-left } }   # they look at each other
+      - { at: Catechism, dad: { pose: point, head: ahead } }
 
   - id: quote
     say: born a Jew of a daughter of Israel at Bethlehem at the time of King Herod the Great and the emperor Caesar Augustus
     quote: { cite: Catechism 423, highlight: at Bethlehem }
     cues:
-      - { at: 0, go: bethlehem, camera: cave, card: quote, dad: stand }
+      - { at: 0, go: bethlehem, camera: cave, card: quote, dad: stand, mary: { head: nod }, joseph: { head: nod } }   # Mary and Joseph look at the Child
       - { at: end, card: none }
 
   - id: real
@@ -102,7 +99,7 @@ sections:
   - id: date-lead
     say: So where did December 25 come from? Saint Augustine, a bishop writing about 1,600 years ago, tells us what Christians believed.
     cues:
-      - { at: 0, go: home, camera: dad }
+      - { at: 0, go: home, camera: dad, dad: { head: down-left }, kid: { head: up-right } }
       - { at: Saint Augustine, go: augustine, camera: wide }
       - { at: a bishop, camera: priest }
 
@@ -139,7 +136,7 @@ sections:
           - { text: They picked a day at random, say: picked a day }
         answer: 1
     cues:
-      - { at: 0, camera: wreath-close }
+      - { at: 0, camera: wreath-close, kid: { head: down }, dad: { head: left } }   # both look at the calendar
 
   - id: counted
     say: >-
@@ -147,15 +144,15 @@ sections:
       25 and said he found it in the writings of a bishop of Jerusalem who died around the year 251. That's before Rome
       built its temple to the sun god, around 274.
     cues:
-      - { at: 0, camera: wreath-close, kid: stand }
-      - { at: Tom Schmidt, camera: dad, dad: point }
-      - { at: before Rome, camera: wide, dad: stand }
+      - { at: 0, camera: wreath-close, kid: { pose: stand, head: up-left } }
+      - { at: Tom Schmidt, camera: dad, dad: { pose: point, head: ahead } }
+      - { at: before Rome, camera: wide, dad: { pose: stand, head: down-left } }
 
   # 3. Never a waste of time
   - id: light-lead
     say: A Byzantine catechism tells us what the feasts of Christmas and Theophany are really about.
     cues:
-      - { at: 0, go: east, camera: wide, light: church.candles }
+      - { at: 0, go: east, camera: wide, light: church.candles, kid-ch: { head: up }, mom-ch: { head: up }, dad-ch: { head: up } }   # the family looks up at the icons
 
   - id: light-quote
     say: Their meaning lies in the manifestation of Christ, the Light that overcomes the darkness of sin.
@@ -171,10 +168,10 @@ sections:
       born. East and West celebrate the same baby, on December 25 or, on the old calendar, January 7. A day spent
       thanking God for Jesus is never wasted.
     cues:
-      - { at: 0, go: home, camera: dad }
-      - { at: your party, camera: wide, kid: wave }
+      - { at: 0, go: home, camera: dad, dad: { head: down-left }, kid: { head: up-left } }
+      - { at: your party, camera: wide, kid: { pose: wave, head: ahead } }
       - { at: East and West, go: east, camera: wide }
-      - { at: A day spent, go: home, camera: icon, kid: stand }
+      - { at: A day spent, go: home, camera: icon, kid: { pose: stand, head: up }, dad: { head: up-left } }   # they look up at the icon
 
   # quiz: true or false
   - id: january
@@ -220,7 +217,7 @@ sections:
   - id: goodbye
     say: Great remembering! Now, if someone tells you Christmas is pagan, you know what history says. Merry Christmas!
     cues:
-      - { at: 0, camera: end, kid: wave, dad: wave }
+      - { at: 0, camera: end, kid: { pose: wave, head: ahead }, dad: { pose: wave, head: ahead } }
 
 # Where each thing the lesson teaches comes from (the parents' Sources view). Every `text` is the source's exact words;
 # `note:` lines are ours. Background only (never quoted): see the starter script's sources and notes.

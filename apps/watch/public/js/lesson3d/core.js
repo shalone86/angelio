@@ -1300,13 +1300,16 @@
       furnish.curtains(THREE, scene, wx, ww, wy, wy + wh, -2.33, { color: "#7a2f3a" });
       furnish.plant(THREE, scene, -1.7, -2.2, { kind: "fern", pot: "#8a6a4a" });
       furnish.photo(THREE, scene, -2.35, 1.72, -2.487, { seed: 1 }); furnish.photo(THREE, scene, -1.88, 1.98, -2.487, { w: 0.22, h: 0.28, seed: 2 });
-      furnish.shelf(THREE, scene, -2.2, 1.25, -2.495, 1.0, { seed: 1 });
+      // a lesson that hangs its own icon over the table (mark `icon`) needs that wall: Mary stands on the left shelf instead
+      const iconHung = Object.values(opts.props || {}).some((p) => p?.mark === "icon");
+      const [mx, my] = iconHung ? [-2.0, 1.25] : [0.2, 1.72];
+      furnish.shelf(THREE, scene, -2.2, 1.25, -2.495, 1.0, iconHung ? { things: false, books: false } : { seed: 1 });
       furnish.palm(THREE, scene, -0.55, 2.05, -2.494);
       furnish.lampada(THREE, scene, -0.55, 1.62, -2.36);
       furnish.holyPicture(THREE, scene, -1.25, 1.62, -2.495, { kind: "heart", w: 0.26 });
-      furnish.shelf(THREE, scene, 0.2, 1.72, -2.495, 0.56, { things: false, books: false });
-      furnish.statue(THREE, scene, opts.statues?.mary, 0.2, 1.7375, -2.38);
-      for (const dx of [-0.19, 0.19]) furnish.votive(THREE, scene, 0.2 + dx, 1.7375, -2.37, { color: "#2f5a9a" });
+      if (!iconHung) furnish.shelf(THREE, scene, 0.2, 1.72, -2.495, 0.56, { things: false, books: false });
+      furnish.statue(THREE, scene, opts.statues?.mary, mx, my + 0.0175, -2.38);
+      for (const dx of [-0.19, 0.19]) furnish.votive(THREE, scene, mx + dx, my + 0.0175, -2.37, { color: "#2f5a9a" });
       furnish.rosary(THREE, scene, 0.72, 1.62, -2.495);
       furnish.holyWater(THREE, scene, -3.135, 1.3, -0.55, { face: Math.PI / 2 });
       furnish.clock(THREE, scene, -0.98, 2.4, -2.495);
