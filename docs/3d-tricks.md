@@ -35,6 +35,7 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 | **Little cube swarms** | Fish leaping, birds, quail, sparkles, angels' light going up and down: many small glowing cubes, each on its own path. | `swarm()` / `effect()` in `jesse-play.js` |
 | **Camera moves** | push, orbit, rise, pan, tilt (looks up at the sky, ground stays in view), ladder. | `storyCamera()` in `jesse-play.js` |
 | **Close view for a moment (games)** | The game camera glides to a named view that fits a few key points (the iconostasis doors and front pews at the Liturgy entrance), then back to the whole room. Screen labels (📌, counters) hide while it moves. | `look("front" \| "full")`, `VIEWS`, `fit()` in `apps/usher/public/js/nave.js` |
+| **Character close-up (game pickers)** | Tapping a porter / helper in a game's grid shows him in the game's own scene, camera close and low in front of him (`closeShot(at, aspect, {h, w, lift})`: distance from the height and width to keep, so any picture shape fits). He is moved to a clear spot facing you (Porter: in front of the door; Candle Rack: the aisle, with a dark cloth in the season's color behind him so his white robe shows, and lit from the front). Locked ones preview too. | `closeShot`/`closeUp` in `apps/porter/public/js/gate.js`, `apps/candles/public/js/church.js`; `previewPorter`, `previewHelper` in each `app.js` |
 | **Hand-placed crowd** | `stay: true` on a cast member keeps them exactly where set, instead of stepping clear of props. Use it when a scene has many people and they would all get pushed to the edge (the manna family). | `jesse-scenes.js` cast |
 | **Real smoke** | `incense`: soft round puffs rise from a spot, spread, drift and fade (Zechariah's altar, Isaiah's throne room). `size` makes it bigger. | `effect()` in `jesse-play.js` |
 | **Hidden lamp** | `lamp`: a warm light with nothing to see, to light faces (the stable lantern, a lit room). `size` is how bright. | `effect()` in `jesse-play.js` |
@@ -52,3 +53,11 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 | **A bird crossing the roof** | A sparrow (flapping wing) crosses once every ~22 s, hidden between. | `sparrow` |
 | **Stars in the open roof** | Twinkling cubes behind the back wall, seen above it; a faint see-through moonbeam. | `vigil` in `decor.js` |
 | **A sign beside the head** | When a person stands behind a counter, only the head and one row of shoulder show, so what tells them apart is on the head or held up beside it (x 0 or 6–8, high, 2–3 voxels wide, fixed colors, drawn per frame from the crown layer so it bobs with the head). Habits use fixed colors, never the pale cord marker, which lit up reads pink. | `kitchen_chef` in `tools/char-variation.py` (`kitchen-chef-<id>-idle`) |
+
+## Kitchen decor (Convent Kitchen)
+
+| Trick | What it does | Where |
+|---|---|---|
+| **Decor per kitchen style, on what the camera sees** | A phone shows only a strip of back wall, the awning's front and the canopy's top, so each style puts a row of things along the canopy's top, a pattern on its front, hanging things under the awning, items on shelf and sills. Still blocks merge into two meshes; nothing is a light; nothing reaches the counter, stations, food or cook (`test/decor.test.js`). | `apps/kitchen/public/js/decor*.js` |
+| **View painted on the window glass** | Flat unlit rects (sky, hills, snow, a barn, fireworks…) between the glass and the window bars, so there is no "outside" to build; snow, leaves, stars, a bird, a butterfly move over it. | `paint`, `falling`, `twinkle`, `bird`, `flutter` in `decor-props.js` |
+| **Swinging hung things, steam, flicker, a cat's tail** | A prop with `move` is real blocks on a pivot at its hook; steam is three growing, fading puffs. | `pen`, `hangPot`, `steam`, `fire`, `cat` in `decor-props.js` |
