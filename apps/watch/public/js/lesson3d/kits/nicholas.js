@@ -16,9 +16,9 @@
   SETS["myra-house"] = function (THREE, scene) {
     scene.background = new THREE.Color("#141a3a");
     const box = (w, h, d, color, x, y, z, o = {}) => {
-      const { cast, ...mo } = o;
+      const { cast, recv, ...mo } = o;
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color, ...mo }));
-      m.position.set(x, y, z); m.castShadow = cast ?? true; m.receiveShadow = true; scene.add(m); return m;
+      m.position.set(x, y, z); m.castShadow = cast ?? true; m.receiveShadow = recv ?? true; scene.add(m); return m;
     };
     const WALL = "#b89a78", WALL2 = "#a88a68", H = 2.9;
     // the floor: packed earth inside, the street outside
@@ -26,17 +26,18 @@
     box(14, 0.36, 6, "#3a3a4a", 0, 0.12, -5.52, { cast: false });   // the street stands a step higher than the floor, so he is seen at the window
     // the back wall, with the window's hole (pieces round it never share a face)
     const l = WX - WW / 2, r = WX + WW / 2;
-    box(l + 3.2, H, 0.2, WALL, (l - 3.2) / 2, H / 2, WZ);                       // left of the window
-    box(3.2 - r, H, 0.2, WALL, (r + 3.2) / 2, H / 2, WZ);                       // right of it
-    box(WW, SILL, 0.2, WALL, WX, SILL / 2, WZ);                                  // under it
-    box(WW, H - TOP, 0.2, WALL, WX, (H + TOP) / 2, WZ);                          // over it
+    box(l + 3.2, H, 0.2, WALL, (l - 3.2) / 2, H / 2, WZ, { recv: false });                       // left of the window
+    box(3.2 - r, H, 0.2, WALL, (r + 3.2) / 2, H / 2, WZ, { recv: false });                       // right of it
+    box(WW, SILL, 0.2, WALL, WX, SILL / 2, WZ, { recv: false });                                  // under it
+    box(WW, H - TOP, 0.2, WALL, WX, (H + TOP) / 2, WZ, { recv: false });                          // over it
     box(WW + 0.16, 0.06, 0.3, "#6e4526", WX, SILL + 0.03, WZ);                   // the sill
     for (const x of [l - 0.04, r + 0.04]) box(0.08, TOP - SILL + 0.06, 0.26, "#6e4526", x, (SILL + TOP) / 2 + 0.03, WZ);
     box(WW + 0.16, 0.08, 0.26, "#6e4526", WX, TOP + 0.04, WZ);
     for (const [x, ry] of [[l - 0.3, 0], [r + 0.3, 0]]) { const s = box(0.5, TOP - SILL, 0.04, "#5a7a5a", x, (SILL + TOP) / 2, WZ + 0.13); s.rotation.y = ry; }   // open shutters
+    // the walls take no shadows: a light from overhead only stripes them (his note, Dec 19)
     // the side walls
-    box(0.2, H, 5.0, WALL2, -3.1, H / 2, 0);
-    box(0.2, H, 5.0, WALL2, 3.1, H / 2, 0);
+    box(0.2, H, 5.0, WALL2, -3.1, H / 2, 0, { recv: false });
+    box(0.2, H, 5.0, WALL2, 3.1, H / 2, 0, { recv: false });
     // a poor room, but a home: a shelf with jars, a wooden cross, a bench, a water jar, a woven mat, a bed roll
     box(1.5, 0.05, 0.24, "#6e4526", -1.6, 1.55, WZ + 0.22);
     [["#a8623a", -2.1, 0.22], ["#c8a878", -1.75, 0.16], ["#7a5a3a", -1.45, 0.2], ["#b8844a", -1.15, 0.14]].forEach(([c, x, h]) => box(0.16, h, 0.16, c, x, 1.575 + h / 2, WZ + 0.22));
@@ -58,7 +59,10 @@
     for (let i = 0; i < 70; i++) box(0.05, 0.05, 0.05, "#fff6d0", -9 + hash(i, 1) * 18, 3.2 + hash(i, 2) * 4.5, -9.5, { cast: false, emissive: new THREE.Color("#fff0b0") });
     const moon = new THREE.PointLight("#c8d4ff", 0.55, 6, 1.3); moon.position.set(WX - 0.4, 1.9, -2.2); scene.add(moon);
     scene.add(new THREE.HemisphereLight("#a8b0d8", "#5a4a3a", 0.6));
-    const key = new THREE.DirectionalLight("#ffd8a8", 0.3); key.position.set(-2, 5, 4); key.castShadow = true; scene.add(key);
+    const key = new THREE.DirectionalLight("#ffd8a8", 0.32); key.position.set(-0.6, 7, 2.2); key.target.position.set(-0.4, 0, -0.8); scene.add(key.target);
+    key.castShadow = true; key.shadow.mapSize.set(2048, 2048);                 // from nearly overhead: short, whole shadows (his note, Dec 19: they were cut off)
+    Object.assign(key.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 0.5, far: 14 }); key.shadow.bias = -0.002; key.shadow.normalBias = 0.03;
+    scene.add(key);
     return {
       marks: {
         father: { pos: [-0.75, 0, -1.25], face: 0.9 },

@@ -52,3 +52,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Furniture legs stand on the floor, never in a wall (the chalkboard's back leg).
 - At the supper table everyone really sits: a figure needs its `<body>-poses` sheet (no sheet = standing on the
   stool). End seats are 0.42 out so knees stay out of the table. Seated people get small head turns so they move.
+- People of long ago wear the clothes of long ago: every woman a veil, the men robes and head cloths (his robed
+  figures, recolored), in church and at home.
+- Shadows are whole: light from nearly overhead with a set shadow camera, and walls take no shadows (no stripes).

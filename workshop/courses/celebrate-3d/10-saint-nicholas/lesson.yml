@@ -40,23 +40,24 @@ stage:
       set: byzantine-church
       cast:
         nick-ch: { body: man-beard, figure: saint-nicholas-idle, halo: true, mark: priest, look: { hair: "#eeeeee", eyes: "#2a1a10", skin: "#e2b085" } }
-        # his flock, in neat rows (his rule: never scattered, never looking up)
-        c1: { body: man-beard, figure: man-beard-idle, mark: row1-c, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#7a5a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        c2: { body: woman, figure: woman-idle, mark: row1-d, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a", dress: "#6a4a7a", belt: "#3a2a20", shoes: "#3a2a20" } }
-        c3: { body: child, figure: child-idle, mark: row2-c, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#c8a878", shoes: "#3a2a20" } }
-        c4: { body: child-girl, figure: child-girl-idle, mark: row2-d, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", dress: "#a8623a", shoes: "#3a2a20" } }
-        c5: { body: grandfather, figure: grandfather-idle, mark: row1-a, look: { eyes: "#2a1a10", skin: "#c89060", shirt: "#5a5a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        c6: { body: grandmother, figure: grandmother-idle, mark: row1-b, look: { eyes: "#2a1a10", skin: "#c89060", dress: "#4a5a6a", belt: "#3a2a4a", shoes: "#3a2a20" } }
-        c7: { body: man, figure: man-idle, mark: row2-a, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a6a4a", belt: "#2a2020", shoes: "#2a2020" } }
-        c8: { body: woman, figure: woman-idle, mark: row2-b, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#7a4a3a", belt: "#2a2020", shoes: "#2a2020" } }
+        # his flock, in neat rows, in the clothes of long ago (his note, Dec 19): robes, veils, head cloths
+        c1: { body: man-beard, figure: joseph-idle, mark: row1-c, recolor: { "#3f6b4a": "#7a5a3a", "#b8863b": "#c8a878" }, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a" } }
+        c2: { body: woman, figure: woman-veil-idle, mark: row1-d, recolor: { "#f4efe6": "#6a4a7a" }, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a", dress: "#8a6a9a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        c3: { body: child, figure: samuel-idle, mark: row2-c, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a" } }
+        c4: { body: child-girl, figure: manna-girl-idle, mark: row2-d, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        c5: { body: man, figure: shepherd-idle, mark: row1-a, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        c6: { body: grandmother, figure: naomi-idle, mark: row1-b, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        c7: { body: man-beard, figure: joseph-idle, mark: row2-a, recolor: { "#3f6b4a": "#4a5a7a", "#b8863b": "#8a6a4a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        c8: { body: woman, figure: woman-veil-idle, mark: row2-b, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#7a4a3a", belt: "#2a2020", shoes: "#2a2020" } }
     myra:
       set: myra-house
       cast:
         nick:   { body: man-beard, figure: saint-nicholas-idle, halo: true, mark: nick-far, look: { hair: "#eeeeee", eyes: "#2a1a10", skin: "#e2b085" } }
-        father: { body: man, figure: old-man-idle, mark: father, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#c89060", shirt: "#7a6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        d1: { body: woman, figure: woman-idle, mark: d1, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", dress: "#8a6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        d2: { body: woman, figure: woman-idle, mark: d2, size: 0.94, streaks: 2, look: { hair: "#4a2c16", eyes: "#2a1a10", skin: "#c89060", dress: "#6a6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        d3: { body: woman, figure: woman-idle, mark: d3, size: 0.88, streaks: 3, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", dress: "#7a5a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        father: { body: man-beard, figure: joseph-idle, mark: father, recolor: { "#3f6b4a": "#7a6a5a", "#b8863b": "#5a4a3a" }, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#c89060" } }
+        # his woman with a veil (his note, Dec 19: women wore veils in ancient times), each veil and dress its own color
+        d1: { body: woman, figure: woman-veil-idle, mark: d1, recolor: { "#f4efe6": "#8a4a3a" }, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", dress: "#8a6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        d2: { body: woman, figure: woman-veil-idle, mark: d2, size: 0.94, recolor: { "#f4efe6": "#4a6a5a" }, look: { hair: "#4a2c16", eyes: "#2a1a10", skin: "#c89060", dress: "#6a6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        d3: { body: woman, figure: woman-veil-idle, mark: d3, size: 0.88, recolor: { "#f4efe6": "#4a5a8a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", dress: "#7a5a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
       props:
         gold: { kit: nicholas-gold, mark: gold }
 
