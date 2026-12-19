@@ -1,6 +1,6 @@
 # Bell Tower upgrade pass (WIP)
 
-**Status (Dec 19):** built on the branch (tests green): ringer card, bigger ringer, 4 new ringers (12), 14 tower looks, 10 bell looks. Review page: `docs/wip/belltower-review/` (build: `node docs/wip/belltower-review/build.mjs docs/wip/belltower-review/<fresh dist> origin/main`, publish every file). **Next step:** his answers, apply them, ask before main. Not done: a full played round to the finish screen; a real phone.
+**Status (Dec 19):** on main (review answers applied: a ringer each in Play together, rope pull, Gregory fix, nine tower things as diorama pieces and stickers). **Next step:** none; open: not played to the finish screen or on a real phone; pull is small and snaps; narrow bubble with two players at 360 wide; Red has no balcony sideways.
 
 Before: `belltower-before-home.png`, `belltower-before-play.png`.
 
