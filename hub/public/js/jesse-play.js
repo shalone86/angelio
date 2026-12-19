@@ -253,6 +253,28 @@ export function effect({ kind, at = [0, 10, 0], color = "#fff3a0", count, grow =
     return { obj: g, update: (s) => { g.position.x = ax + Math.sin(s * 0.25) * 1.2;
       for (const [m, r, i] of puffs) { const b = 1 + Math.sin(s * 0.8 + i) * 0.05; m.scale.set(r * b, r * 0.8 * b, r * b); } } };
   }
+  if (kind === "lamp") { // a warm light with nothing to see: lights the faces (a lantern, a lit room)
+    const l = new THREE.PointLight(color, size, 70); l.position.set(ax, ay, az); return { obj: l, update() {} };
+  }
+  if (kind === "rays") { // rays of light from an angel: thin beams spreading out and slowly turning
+    const g = new THREE.Group(), n = count ?? 10, mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.32, depthWrite: false, blending: THREE.AdditiveBlending });
+    for (let i = 0; i < n; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.5, 14 * size, 0.5), mat); m.geometry.translate(0, 7 * size, 0); m.rotation.z = (i / n) * Math.PI * 2; g.add(m); }
+    g.position.set(ax, ay, az);
+    return { obj: g, update: (s) => { g.rotation.z = s * 0.15; mat.opacity = 0.26 + Math.sin(s * 2) * 0.08; } };
+  }
+  if (kind === "incense") { // real smoke (his plan, Dec 18): soft round puffs that rise from the coals, spread, drift and fade
+    const g = new THREE.Group(), puff = new THREE.IcosahedronGeometry(1, 2), puffs = [];
+    for (let i = 0; i < (count ?? 22); i++) {
+      const mat = new THREE.MeshLambertMaterial({ color: color === "#fff3a0" ? "#f2eef6" : color, emissive: new THREE.Color("#6a6670"), transparent: true, opacity: 0.7, depthWrite: false });
+      const m = new THREE.Mesh(puff, mat); g.add(m); puffs.push([m, rnd(i, 60), rnd(i, 61) * 6.28]);
+    }
+    g.position.set(ax, ay, az);
+    return { obj: g, update: (s) => { for (const [m, o, a] of puffs) {
+      const k = (o + s * 0.12) % 1, sway = Math.sin(s * 0.7 + a) * (0.5 + k * 3);
+      m.position.set(sway + Math.cos(a) * k * 2.5, k * 18 * size, Math.sin(a) * k * 2.5);
+      m.scale.setScalar((0.5 + k * 2.6) * size); m.material.opacity = 0.75 * Math.min(1, k * 6) * (1 - k);
+    } } };
+  }
   return { obj: new THREE.Group(), update() {} };
 }
 

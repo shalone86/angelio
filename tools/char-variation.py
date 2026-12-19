@@ -1747,6 +1747,121 @@ def eli_idle():
     return with_hat(lambda: robe_with(old_man_idle()[3], ["#f4f1e8", "#2f4f9a", "#2f4f9a", "#2f4f9a"], "#c8a040", beard="#aaaaaa"), "turban")
 
 
+# ---- Jesse Tree, week 3 (Dec 18, 2026): King David to Esther. Kings wear his Magi crown over a long royal robe.
+def king_david_idle():
+    """King David (2 Samuel 7; the psalms): his bearded man in a long purple royal robe with a gold belt, his Magi crown
+    with a red jewel, a wooden harp with a gold top standing at his side in his hand."""
+    h, k, p, f = with_hat(lambda: clergy(["#5a2a7a", "#5a2a7a", "#6b3a8a", "#6b3a8a"], GOLD, beard=True), "crown-red")
+    hx, hy, hz = one_hand(f[0], 1)
+    x = hx + 1  # the harp stands at his side, held by the hand: the pillar in front, the sound box behind, strings between
+    wood, string = "#8a5a2e", "#f2efe4"
+    harp = [(x, hy - 1, z, wood) for z in range(hz, hz + 5)] + [(x, y, hz + 4, GOLD) for y in (hy, hy + 1)]
+    harp += [(x, hy + 2, z, wood) for z in range(hz, hz + 4)] + [(x, hy, hz, wood), (x, hy + 1, hz, wood)]
+    harp += [(x, y, z, string) for y in (hy, hy + 1) for z in range(hz + 1, hz + 4)]
+    return h, k, p, in_front(f, harp)
+
+
+PRAYER_POSES = {  # each arm stays his 3 voxels (2 of sleeve, 1 hand), moved as (dx, dy, dz) from the shoulder; the left arm mirrors it
+    "orans": [(-1, 0, 0), (-2, 0, 0), (-2, 0, 1)],     # the Our Father: arms out to the side, forearms up, open hands
+    "up": [(-1, 0, 0), (-1, 0, 1), (-1, 0, 2)],        # both arms straight up beside the head, hands high
+    "together": [(0, 0, 0), (1, -1, -1), None],        # upper arm down, forearm forward and in: the hands meet at x 3 on the chest
+    "open": [(0, -1, 0), (0, -2, 0), (0, -2, 1)],      # sleeves forward, hands open and turned up in front (offering)
+}
+
+
+def pray(frames, how):
+    """A prayer pose that keeps his arms: each arm is 2 sleeve voxels and a 1-voxel hand (his note, Dec 18). The arm
+    (the outside column from the shoulder down to the hand) is lifted off and put back in the new pose."""
+    out = []
+    for f in frames:
+        v = {(x, y, z): c for x, y, z, c in f}
+        top = head_at(f)[0]
+        hands = sorted((x, y, z) for (x, y, z), c in v.items() if c == SKIN and z < top - 3)
+        xs = [x for x, _, _ in hands]
+        for side, hx in ((1, max(xs)), (-1, min(xs))):
+            hx, hy, hz = min((h for h in hands if h[0] == hx), key=lambda h: h[2])
+            arm = [(hx, hy, hz + 2), (hx, hy, hz + 1), (hx, hy, hz)]  # shoulder sleeve, lower sleeve, hand
+            cols = [v.pop(a) for a in arm]
+            sx, sy, sz = arm[0]
+            for i, d in enumerate(PRAYER_POSES[how]):
+                if d is None: v[(3, sy - 1, sz - 1)] = SKIN; continue
+                v[(sx - side * d[0], sy + d[1], sz + d[2])] = cols[i] if i < 2 else SKIN
+        out.append([(*k, c) for k, c in v.items()])
+    lo = min(min(x for x, _, _, _ in f) for f in out)
+    ly = min(min(y for _, y, _, _ in f) for f in out)
+    return [[(x - min(lo, 0), y - min(ly, 0), z, c) for x, y, z, c in f] for f in out]
+
+
+HIS_PRAYER = {"raised": 1, "out": 2, "up-front": 3, "forward": 0}  # his man-pray.vox (Dec 18): one pose per model
+
+
+def his_pray(frames, pose):
+    """One of his own prayer poses (art/vox/man-pray.vox) put on any of his people: what his pose changed from his
+    man-idle (the arms lifted off, the new arms added) is done to each frame, the sleeves in that frame's own color."""
+    _, _, _, man = read("man-idle")
+    _, _, _, mine = read("man-pray")
+    m = mine[HIS_PRAYER[pose]]
+    sx = min(x for x, _, _, c in m if c == "#0066ff") - min(x for x, _, _, c in man[0] if c == "#0066ff")
+    base = {v[:3]: v[3] for v in man[0]}
+    posed = {(x - sx, y, z): c for x, y, z, c in m}
+    add = {k: c for k, c in posed.items() if base.get(k) != c}
+    gone = [k for k in base if k not in posed]
+    out = []
+    for f in frames:
+        v = {(x, y, z): c for x, y, z, c in f}
+        sleeve = v.get((1, 3, 2), v.get((5, 3, 2)))
+        for k in gone: v.pop(k, None)
+        v.update({k: (SKIN if c == SKIN else sleeve) for k, c in add.items()})
+        out.append([(*k, c) for k, c in v.items()])
+    lo = min(min(x for x, _, _, _ in f) for f in out)
+    ly = min(min(y for _, y, _, _ in f) for f in out)
+    return [[(x - min(lo, 0), y - min(ly, 0), z, c) for x, y, z, c in f] for f in out]
+
+
+def solomon_idle(how="out"):
+    """King Solomon praying at the Temple (1 Kings 8:22, "he spread out his hands toward heaven"): his man (no beard) in
+    a long crimson royal robe with a gold belt and his Magi crown with a blue jewel, in one of his own prayer poses
+    (man-pray.vox; "together" is the hands-at-the-chest pose from PRAYER_POSES)."""
+    h, k, p, f = with_hat(lambda: clergy(["#9a1f2a", "#9a1f2a", "#b02a34", "#b02a34"], GOLD), "crown-blue")
+    return h, k, p, pray(f, how) if how in PRAYER_POSES else his_pray(f, how)
+
+
+def elijah_idle():
+    """Elijah, "a hairy man with a leather belt" (2 Kings 1:8): his old man, gray beard, a rough cloak of brown hair
+    (two browns, shaggy), a leather belt, barefoot."""
+    SHAG = "#020304"
+    h, k, p, f = robe_with(old_man_idle()[3], [SHAG] * 4, LEATHER, beard="#aaaaaa")
+    f = [[(x, y, z, ("#6b4a2b", "#4f3520", "#7a5632")[(x + 2 * y + z) % 3] if c == SHAG else c) for x, y, z, c in fr] for fr in f]
+    return h, k, p, bare(f)
+
+
+def widow_idle():
+    """The widow of Zarephath (1 Kings 17:12-16): his woman in a plain gray-brown dress with a dark veil, holding her jar
+    of flour that never ran out."""
+    h, k, p, f = dressed_as("woman-idle", "#6a5f52", shoes=LEATHER, belt="#3a3430")
+    f = veiled(f, "#3a3a44")
+    hs = hand_spots(f[0])
+    hz, y0 = min(z for _, _, z in hs), min(y for _, y, _ in hs) - 1
+    jar = [(x, y, z, "#b0683a") for x in (2, 3, 4) for y in (y0, y0 - 1) for z in (hz, hz + 1)] + [(3, y0, hz + 2, "#f8f4e8"), (3, y0 - 1, hz + 2, "#f8f4e8")]
+    return h, k, p, in_front(f, jar)
+
+
+def esther_idle():
+    """Queen Esther (Esther 5:1-2): his woman in a long royal gown of deep rose with a gold belt, his Magi crown with a
+    green jewel on her hair."""
+    h, k, p, f = dressed_as("woman-idle", "#a8244a", shoes=GOLD, belt=GOLD)
+    return h, k, p, put_hat(f, "crown-green")
+
+
+def persian_king_idle():
+    """King Xerxes holding out his gold scepter to Esther (Esther 5:2): his bearded man in a long blue royal robe with
+    gold trim and his Magi crown, the scepter held out forward in one hand."""
+    h, k, p, f = with_hat(lambda: clergy(["#1f3a7a", "#1f3a7a", "#2a4a9a", "#2a4a9a"], GOLD, beard=True), "crown-red")
+    hx, hy, hz = one_hand(f[0], 1)
+    rod = [(hx, hy - 1, hz, GOLD), (hx, hy - 2, hz + 1, GOLD), (hx, hy - 3, hz + 2, GOLD), (hx, hy - 4, hz + 3, GOLD)]
+    return h, k, p, in_front(f, rod)
+
+
 def joshua_idle():
     """Joshua: his bearded man in a red tunic with a leather breastplate, leather sandals and belt, and a bronze helmet."""
     h, k, p, f = dressed_as("man-beard-idle", "#9a2a2a", shoes=LEATHER, belt=LEATHER)
@@ -1903,6 +2018,8 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "ruth-idle": ruth_idle, "naomi-idle": naomi_idle, "samuel-idle": samuel_idle, "jesse-idle": jesse_idle,
           "david-young-idle": david_young_idle,
           "manna-father-idle": manna_father_idle, "manna-boy-idle": manna_boy_idle, "manna-girl-idle": manna_girl_idle, "eli-idle": eli_idle,
+          "king-david-idle": king_david_idle, "solomon-idle": solomon_idle, **{f"pray-{k}": (lambda k=k: solomon_idle(k)) for k in [*PRAYER_POSES, *HIS_PRAYER]}, "elijah-idle": elijah_idle, "widow-idle": widow_idle,
+          "esther-idle": esther_idle, "persian-king-idle": persian_king_idle,
           "east-bishop-liturgy-idle": lambda: with_hat(lambda: recolor_top("east-priest-phelonion-idle", omophorion), "mitre-east")}
 
 

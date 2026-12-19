@@ -36,6 +36,10 @@ Made a new one? Add a row here** (what it does, where the code is). His rule, De
 | **Camera moves** | push, orbit, rise, pan, tilt (looks up at the sky, ground stays in view), ladder. | `storyCamera()` in `jesse-play.js` |
 | **Close view for a moment (games)** | The game camera glides to a named view that fits a few key points (the iconostasis doors and front pews at the Liturgy entrance), then back to the whole room. Screen labels (📌, counters) hide while it moves. | `look("front" \| "full")`, `VIEWS`, `fit()` in `apps/usher/public/js/nave.js` |
 | **Hand-placed crowd** | `stay: true` on a cast member keeps them exactly where set, instead of stepping clear of props. Use it when a scene has many people and they would all get pushed to the edge (the manna family). | `jesse-scenes.js` cast |
+| **Real smoke** | `incense`: soft round puffs rise from a spot, spread, drift and fade (Zechariah's altar, Isaiah's throne room). `size` makes it bigger. | `effect()` in `jesse-play.js` |
+| **Hidden lamp** | `lamp`: a warm light with nothing to see, to light faces (the stable lantern, a lit room). `size` is how bright. | `effect()` in `jesse-play.js` |
+| **Rays of light** | `rays`: thin beams spreading from a point and slowly turning (Gabriel, the star, the dove). | `effect()` in `jesse-play.js` |
+| **His prayer poses on anyone** | `his_pray(frames, pose)` copies one of his poses from `man-pray.vox` onto any of his people; the sleeves stay their color. | `tools/char-variation.py` |
 | **Cut away** | Jump from the classroom to a whole other place and back. | `workshop/three/README.md` |
 
 ## Church decor (Candle Rack)
