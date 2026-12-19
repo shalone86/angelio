@@ -694,58 +694,6 @@
    ],
    "dur": 7.827
   },
-  "emperor-recap": {
-   "text": "Who was the Roman emperor when Jesus was born?",
-   "key": "qwen:storyteller|0.9|Who was the Roman emperor when Jesus was born?",
-   "words": [
-    [
-     0.682,
-     0.836,
-     "Who"
-    ],
-    [
-     0.846,
-     1.058,
-     "was"
-    ],
-    [
-     1.072,
-     1.225,
-     "the"
-    ],
-    [
-     1.235,
-     1.625,
-     "Roman"
-    ],
-    [
-     1.65,
-     2.039,
-     "emperor"
-    ],
-    [
-     2.064,
-     2.276,
-     "when"
-    ],
-    [
-     2.29,
-     2.68,
-     "Jesus"
-    ],
-    [
-     2.704,
-     2.917,
-     "was"
-    ],
-    [
-     2.931,
-     3.202,
-     "born?"
-    ]
-   ],
-   "dur": 3.428
-  },
   "date-lead": {
    "text": "So where did December 25 come from? Saint Augustine, a bishop writing about 1,600 years ago, tells us what Christians believed.",
    "key": "qwen:storyteller|0.9|So where did December 25 come from? Saint Augustine, a bishop writing about 1,600 years ago, tells us what Christians believed.",
@@ -1603,6 +1551,88 @@
    ],
    "dur": 21.519
   },
+  "light-lead": {
+   "text": "A Byzantine catechism tells us what the feasts of Christmas and Theophany are really about.",
+   "key": "qwen:storyteller|0.9|A Byzantine catechism tells us what the feasts of Christmas and Theophany are really about.|{\"Byzantine\": \"Biz-en-teen\"}",
+   "words": [
+    [
+     1.008,
+     1.174,
+     "A"
+    ],
+    [
+     1.184,
+     1.734,
+     "Byzantine"
+    ],
+    [
+     1.769,
+     2.446,
+     "catechism"
+    ],
+    [
+     2.489,
+     2.783,
+     "tells"
+    ],
+    [
+     2.801,
+     2.967,
+     "us"
+    ],
+    [
+     2.978,
+     3.208,
+     "what"
+    ],
+    [
+     3.222,
+     3.389,
+     "the"
+    ],
+    [
+     3.399,
+     3.757,
+     "feasts"
+    ],
+    [
+     3.78,
+     3.946,
+     "of"
+    ],
+    [
+     3.956,
+     4.442,
+     "Christmas"
+    ],
+    [
+     4.473,
+     4.702,
+     "and"
+    ],
+    [
+     4.717,
+     5.203,
+     "Theophany"
+    ],
+    [
+     5.233,
+     5.4,
+     "are"
+    ],
+    [
+     5.41,
+     5.768,
+     "really"
+    ],
+    [
+     5.791,
+     6.148,
+     "about."
+    ]
+   ],
+   "dur": 6.355
+  },
   "light-quote": {
    "text": "Their meaning lies in the manifestation of Christ, the Light that overcomes the darkness of sin.",
    "key": "qwen:storyteller|0.81|Their meaning lies in the manifestation of Christ, the Light that overcomes the darkness of sin.",
@@ -2378,33 +2408,6 @@
    ],
    "dur": 17.222
   },
-  "teach-recap": {
-   "text": "What does Christmas celebrate?",
-   "key": "qwen:storyteller|0.9|What does Christmas celebrate?",
-   "words": [
-    [
-     0.903,
-     1.081,
-     "What"
-    ],
-    [
-     1.093,
-     1.271,
-     "does"
-    ],
-    [
-     1.282,
-     1.658,
-     "Christmas"
-    ],
-    [
-     1.682,
-     2.157,
-     "celebrate?"
-    ]
-   ],
-   "dur": 2.357
-  },
   "taught": {
    "text": "Your class learned it! You're a great teacher.",
    "key": "qwen:storyteller|0.9|Your class learned it! You're a great teacher.",
@@ -2576,87 +2579,184 @@
    ],
    "dur": 8.218
   },
-  "light-lead": {
-   "text": "A Byzantine catechism tells us what the feasts of Christmas and Theophany are really about.",
-   "key": "qwen:storyteller|0.9|A Byzantine catechism tells us what the feasts of Christmas and Theophany are really about.|{\"Byzantine\": \"Biz-en-teen\"}",
+  "emperor-recap": {
+   "text": "Who was the Roman emperor when Jesus was born? Caesar Augustus, Aurelian, or Constantine?",
+   "key": "qwen:storyteller|0.9|Who was the Roman emperor when Jesus was born? Caesar Augustus, Aurelian, or Constantine?",
    "words": [
     [
-     1.008,
-     1.174,
-     "A"
+     0.682,
+     0.836,
+     "Who"
     ],
     [
-     1.184,
-     1.734,
-     "Byzantine"
+     0.846,
+     1.058,
+     "was"
     ],
     [
-     1.769,
-     2.446,
-     "catechism"
-    ],
-    [
-     2.489,
-     2.783,
-     "tells"
-    ],
-    [
-     2.801,
-     2.967,
-     "us"
-    ],
-    [
-     2.978,
-     3.208,
-     "what"
-    ],
-    [
-     3.222,
-     3.389,
+     1.072,
+     1.225,
      "the"
     ],
     [
-     3.399,
-     3.757,
-     "feasts"
+     1.235,
+     1.625,
+     "Roman"
     ],
     [
-     3.78,
-     3.946,
-     "of"
+     1.65,
+     2.039,
+     "emperor"
     ],
     [
-     3.956,
-     4.442,
+     2.064,
+     2.276,
+     "when"
+    ],
+    [
+     2.29,
+     2.68,
+     "Jesus"
+    ],
+    [
+     2.704,
+     2.917,
+     "was"
+    ],
+    [
+     2.931,
+     3.202,
+     "born?"
+    ],
+    [
+     4.137,
+     4.543,
+     "Caesar"
+    ],
+    [
+     4.569,
+     5.24,
+     "Augustus,"
+    ],
+    [
+     5.508,
+     6.147,
+     "Aurelian,"
+    ],
+    [
+     6.289,
+     6.441,
+     "or"
+    ],
+    [
+     6.451,
+     7.07,
+     "Constantine?"
+    ]
+   ],
+   "dur": 7.203
+  },
+  "teach-recap": {
+   "text": "What does Christmas celebrate? The real birth of Jesus, something copied from a sun festival, or a made-up story?",
+   "key": "qwen:storyteller|0.9|What does Christmas celebrate? The real birth of Jesus, something copied from a sun festival, or a made-up story?",
+   "words": [
+    [
+     0.903,
+     1.081,
+     "What"
+    ],
+    [
+     1.093,
+     1.271,
+     "does"
+    ],
+    [
+     1.282,
+     1.658,
      "Christmas"
     ],
     [
-     4.473,
-     4.702,
-     "and"
+     1.682,
+     2.157,
+     "celebrate?"
     ],
     [
-     4.717,
-     5.203,
-     "Theophany"
+     3.04,
+     3.233,
+     "The"
     ],
     [
-     5.233,
-     5.4,
-     "are"
+     3.245,
+     3.586,
+     "real"
     ],
     [
-     5.41,
-     5.768,
-     "really"
+     3.608,
+     3.875,
+     "birth"
     ],
     [
-     5.791,
-     6.148,
-     "about."
+     3.892,
+     4.085,
+     "of"
+    ],
+    [
+     4.097,
+     4.587,
+     "Jesus,"
+    ],
+    [
+     5.148,
+     5.551,
+     "something"
+    ],
+    [
+     5.576,
+     5.918,
+     "copied"
+    ],
+    [
+     5.939,
+     6.22,
+     "from"
+    ],
+    [
+     6.238,
+     6.396,
+     "a"
+    ],
+    [
+     6.407,
+     6.626,
+     "sun"
+    ],
+    [
+     6.64,
+     7.164,
+     "festival,"
+    ],
+    [
+     7.612,
+     7.751,
+     "or"
+    ],
+    [
+     7.76,
+     7.9,
+     "a"
+    ],
+    [
+     7.909,
+     8.263,
+     "made-up"
+    ],
+    [
+     8.286,
+     8.586,
+     "story?"
     ]
    ],
-   "dur": 6.355
+   "dur": 8.706
   }
  }
 }

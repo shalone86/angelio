@@ -271,7 +271,7 @@
       const words = qs.words.map((w) => w[2]);
       words[0] = "“…" + words[0]; words[words.length - 1] += "”";
       // a long quote gets smaller words, so the card stays about three lines tall and leaves the scene in view (his note)
-      const pw = Math.min(W * 0.42, 500), px = W - pw - 28, py = 26 + (1 - kq) * 10;
+      const pw = Math.min(Math.max(W * 0.42, 370), 500), px = W - pw - 28, py = 26 + (1 - kq) * 10;
       let fs = 26, lines, sp;
       for (fs of [26, 23, 20, 18]) { c.font = `700 ${fs}px ${FONT_T}`; ({ lines, sp } = wrap(c, words, pw - 56)); if (lines.length <= 3) break; }
       const lh = Math.round(fs * 1.28), ph = 44 + lines.length * lh + 32;
@@ -290,7 +290,8 @@
           x += drawW + sp;
         }
       });
-      c.globalAlpha = kq; c.fillStyle = VIOLET; c.font = `800 18px ${FONT_T}`; c.textAlign = "right";
+      c.globalAlpha = kq; c.fillStyle = VIOLET; c.textAlign = "right";
+      for (const cf of [18, 16, 14, 12]) { c.font = `800 ${cf}px ${FONT_T}`; if (c.measureText(qs.quote.cite).width <= pw - 52) break; }   // a long source name shrinks to fit
       c.fillText(qs.quote.cite, px + pw - 24, py + ph - 16); c.textAlign = "left";
       c.globalAlpha = 1;
     }
@@ -312,17 +313,23 @@
       const ord = (o.order && o.order(a, a.choices.length)) || a.choices.map((_, i) => i);   // shuffled when a child plays
       const placed = layoutCards(c, ord.map((i) => a.choices[i]), W, H, a.recapOf ? "right" : a.write ? "low" : "auto");
       const rects = a.choices.map((_, i) => placed[ord.indexOf(i)]), spot = (i) => ord.indexOf(i) + 1;
+      const tf = a.choices.length === 2 && a.choices.every((ch) => /^(true|false)$/i.test(String(ch.text ?? ch).trim()));
+      const qfs = W < 900 ? 23 : 28, qlh = Math.round(qfs * 1.15);       // the question's words: smaller on a phone
+      if (a.recapOf) {                                                  // a long recap question: its cards move down so it is never cut off at the top
+        c.font = `800 ${qfs}px ${FONT_D}`;
+        const need = 18 + (wrapText(c, a.q, placed[0].w).length - 1) * qlh + qfs + 34, top = Math.min(...placed.map((r) => r.y));
+        if (top < need) placed.forEach((r) => { r.y += need - top; });
+      }
       const base = a.recapOf ? a.t0 + 0.35 : s.waitAt - 0.6;
       const end = a.kind === "teach" ? s.autoAt + 0.5 : a.t1 - 0.45;
       const out = 1 - smooth((t - end) / 0.45);
       const wrongs = (o.wrongs && o.wrongs.get(s.id)) || new Map();
-      const tf = a.choices.length === 2 && a.choices.every((ch) => /^(true|false)$/i.test(String(ch.text ?? ch).trim()));
       if (a.recapOf || tf) {                                            // the question, over its cards (true/false: always)
         const r0 = placed[0], x0 = Math.min(...placed.map((r) => r.x)), x1 = Math.max(...placed.map((r) => r.x + r.w));
         const top = Math.min(...placed.map((r) => r.y)), qw = a.recapOf ? r0.w : x1 - x0, qx = a.recapOf ? r0.x : x0, qy = a.recapOf ? r0.y : top;
-        c.globalAlpha = smooth((t - a.t0) / 0.4) * out; c.fillStyle = "#fff4e0"; c.font = `800 28px ${FONT_D}`;
+        c.globalAlpha = smooth((t - a.t0) / 0.4) * out; c.fillStyle = "#fff4e0"; c.font = `800 ${qfs}px ${FONT_D}`;
         c.save(); c.shadowColor = "rgba(0,0,0,0.75)"; c.shadowBlur = 8;
-        wrapText(c, a.q, qw).forEach((l, i, arr) => c.fillText(l, qx, qy - 18 - (arr.length - 1 - i) * 32));
+        wrapText(c, a.q, qw).forEach((l, i, arr) => c.fillText(l, qx, qy - 18 - (arr.length - 1 - i) * qlh));
         c.restore();
         c.globalAlpha = 1;
       }
@@ -445,7 +452,7 @@
       c.beginPath(); c.arc(m.x, m.y, 12 + k * 26, 0, Math.PI * 2); c.stroke(); c.globalAlpha = 1;
     }
     // captions, word by word (not during the quote card: it is the text)
-    if (o.cc && kq < 0.3) {
+    if (o.cc && kq < 0.3 && !(a && a.recapOf)) {                        // (nor during a recap question: it is on screen with its cards)
       const ch = chunks.find((x) => t >= x.a - 0.15 && t < x.until);
       if (ch) {
         c.font = `800 30px ${FONT_T}`;

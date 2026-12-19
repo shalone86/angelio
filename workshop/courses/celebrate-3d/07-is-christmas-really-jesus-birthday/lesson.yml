@@ -71,7 +71,7 @@ sections:
       Have you heard someone say Christmas isn't really Jesus' birthday, or that Christians took it from a pagan sun
       festival? Let's see what history says. First, the Catechism tells us when and where Jesus was born.
     cues:
-      - { at: 0, camera: dad, card: none, kid: { head: up-right }, dad: { head: down-left } }   # they look at each other
+      - { at: 0, camera: dad, card: none, kid: { head: up-right } }   # the child looks up at Dad (Dad never looks down while he teaches: his note)
       - { at: Catechism, dad: { pose: point, head: ahead } }
 
   - id: quote
@@ -98,7 +98,7 @@ sections:
     ask:
       choose: [Caesar Augustus, Aurelian, Constantine]
       answer: 1
-      recap: { say: "Who was the Roman emperor when Jesus was born?" }
+      recap: { say: "Who was the Roman emperor when Jesus was born? Caesar Augustus, Aurelian, or Constantine?", q: "Who was the Roman emperor when Jesus was born?" }
     cues:
       - { at: 0, camera: nativity }
 
@@ -106,7 +106,7 @@ sections:
   - id: date-lead
     say: So where did December 25 come from? Saint Augustine, a bishop writing about 1,600 years ago, tells us what Christians believed.
     cues:
-      - { at: 0, go: home, camera: dad, dad: { head: down-left }, kid: { head: up-right } }
+      - { at: 0, go: home, camera: dad, kid: { head: up-right } }
       - { at: Saint Augustine, go: augustine, camera: wide }
       - { at: a bishop, camera: priest }
 
@@ -153,7 +153,7 @@ sections:
     cues:
       - { at: 0, camera: wreath-close, kid: { pose: stand, head: up-left } }
       - { at: Tom Schmidt, camera: dad, dad: { pose: point, head: ahead } }
-      - { at: before Rome, camera: wide, dad: { pose: stand, head: down-left } }
+      - { at: before Rome, camera: wide, dad: { pose: stand } }
 
   # 3. Never a waste of time
   - id: light-lead
@@ -175,7 +175,7 @@ sections:
       born. East and West celebrate the same baby, on December 25 or, on the old calendar, January 7. A day spent
       thanking God for Jesus is never wasted.
     cues:
-      - { at: 0, go: home, camera: dad, dad: { head: down-left }, kid: { head: up-left } }
+      - { at: 0, go: home, camera: dad, kid: { head: up-left } }
       - { at: your party, camera: wide, kid: { pose: wave, head: ahead } }
       - { at: East and West, go: east, camera: liturgy }
       - { at: A day spent, go: home, camera: icon, kid: { pose: stand, head: up }, dad: { head: up-left } }   # they look up at the icon
@@ -205,7 +205,7 @@ sections:
       write: board
       hold: 4.4
       then: { kid: reach, s1: wave, s2: wave }
-      recap: { say: "What does Christmas celebrate?" }
+      recap: { say: "What does Christmas celebrate? The real birth of Jesus, something copied from a sun festival, or a made-up story?", q: "What does Christmas celebrate?" }
     cues:
       - { at: 0, camera: class, show: [board, s1, s2], kid: { walk: board-side, speed: 1.1 } }
       - { at: Which sentence, camera: board }
