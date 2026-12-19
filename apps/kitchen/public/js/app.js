@@ -17,7 +17,7 @@ import { CHEFS, chefById, chefOpen, chefItems, houseOf, introFor } from "./chefs
 import { STYLES, styleById } from "./styles.js";
 import {
   getUnlockState, isItemOpen, equippedItem, equipItem, createRunTracker,
-  renderUnlockDock, renderUnlockPair, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts,
+  renderUnlockDock, renderUnlockPair, wireUnlockDock, openUnlockSheet, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts,
 } from "./kit/unlocks.js";
 import {
   newGame, tick, tapIngredient, tapStation, measureAdd, measureDump, measurePour,
@@ -220,21 +220,18 @@ function viewHome(menu = false, silent = false) {
     const open = CHEFS.filter((c) => chefOpen(c, starsById));
     const second = open.find((c) => c.id !== cur.id) ?? cur;
     const stUnlock = getUnlockState(S);
+    const pair = { blue: cur.id, red: second.id };
     openTogetherSetup({
       choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (x, i) => `Get two stars in ${(x.after ? stageById(x.after) : STAGES[i - 1]).name} to open ${x.name}.`),
       chosen: last.id,
       characters: [
         {
-          label: "Chef", perPlayer: true, chosen: { blue: cur.id, red: second.id },
-          choices: CHEFS.map((c) => ({ id: c.id, label: `${c.icon} ${c.short}`, ...(chefOpen(c, starsById) ? {} : { locked: `Get 3 stars in ${stageById(c.opens.stage).name} to unlock ${c.name}.` }) })),
-        },
-        {
-          label: "Kitchen Style", chosen: pendingStyle ?? myStyle().id,
+          label: "Your kitchen", chosen: pendingStyle ?? myStyle().id,
           choices: STYLES.map((s) => ({ id: s.id, label: `${s.icon} ${s.short}`, ...(isItemOpen(s, { state: stUnlock, starsById }) ? {} : { locked: s.goal?.text ?? "Play more to unlock" }) })),
         },
       ],
-      onPlay: (id, _2, [chars, styleId]) => {
-        lastPair = { blue: chefById(chars?.blue), red: chefById(chars?.red) };
+      onPlay: (id, _2, [styleId]) => {
+        lastPair = { blue: chefById(pair.blue), red: chefById(pair.red) };
         pendingStyle = styleId;
         armTogether();
         const to = `#/play/${id}`, same = location.hash === to;
@@ -242,9 +239,39 @@ function viewHome(menu = false, silent = false) {
         if (same) route();
       },
     });
+    addChefRows(pair);
   });
 
   if (!silent) sayQueued("Pick a stage in Convent Kitchen!");
+}
+
+// Play together: one compact row per player (Blue, Red) that opens the same picture grid as the home screen. Each player's pick
+// lives in its own small in-memory copy of the unlock state, so choosing for one never changes the other (or the saved chef).
+function addChefRows(pair) {
+  const sheet = [...document.querySelectorAll(".tg-back .tg-sheet")].pop();
+  if (!sheet) return;
+  const items = chefItems();
+  const rows = ["blue", "red"].map((who) => {
+    let mem = getUnlockState(S);
+    mem.equipped.chef = pair[who];
+    const SS = { settings: () => ({ ...S.settings(), unlocks: mem }), setSetting: (k, v) => { if (k === "unlocks") mem = v; } };
+    const row = document.createElement("div");
+    row.className = `tg-who tg-chef-row ${who}`;
+    const paint = () => {
+      const ch = items.find((i) => i.id === pair[who]);
+      row.innerHTML = `<span class="tg-who-label ${who}">${who === "blue" ? "🔵 Blue" : "🔴 Red"}: Your chef</span>
+        <button type="button" class="tg-chef-open ${who}" data-tg-chef="${who}" aria-haspopup="dialog" aria-label="Change chef for ${who === "blue" ? "Blue" : "Red"}, now ${esc(ch.name)}">
+          <span class="tg-chef-pic" style="background:${esc(ch.swatch)}" aria-hidden="true"><span class="sw-emoji">${ch.icon}</span><img class="sw-img" data-uimg src="${esc(ch.img)}" alt=""></span>
+          <b>${esc(ch.name)}</b><span class="tg-chef-change">Change ›</span></button>`;
+      row.querySelector("button").addEventListener("click", () =>
+        openUnlockSheet({ items, category: "chef", label: `${who === "blue" ? "Blue" : "Red"}'s chef`, icon: "🥄", kind: "who", S: SS, starsById, preview: previewChef,
+          onPick: (item) => { pair[who] = item.id; }, onClose: paint }));
+    };
+    paint();
+    return row;
+  });
+  const anchor = sheet.querySelector(".tg-who:not(.tg-chef-row)") ?? sheet.querySelector("[data-go]");
+  rows.forEach((r) => anchor.before(r));
 }
 
 function viewPlay(stageId) {
@@ -695,37 +722,11 @@ function viewPlay(stageId) {
         ?.insertAdjacentHTML("afterend", `<p class="finish-unlock">🎉 ${fresh.map((ch) => `<b>${esc(ch.name)}</b>`).join(" and ")} joined the kitchen!</p>`);
     }
 
-    const openChefs = CHEFS.filter((ch) => chefOpen(ch, starsById));
-    const pickedId = myChef().id;
-    app.querySelector(".finish .row.center")?.insertAdjacentHTML(
-      "afterend",
-      `
-      <div class="finish-pick">
-        <p class="finish-pick-label">Pick your chef for next time:</p>
-        <div class="finish-picks">
-          ${openChefs
-            .map(
-              (ch) =>
-                `<button type="button" class="pick-chip${ch.id === pickedId ? " picked" : ""}" data-pick="${ch.id}" aria-pressed="${ch.id === pickedId}"><span>${ch.icon}</span><b>${esc(ch.short)}</b>${!unlockedBefore.has(ch.id) ? `<span class="pick-new">✨ New!</span>` : ""}</button>`
-            )
-            .join("")}
-        </div>
-      </div>`
-    );
-
-    app.querySelectorAll("[data-pick]").forEach((b) =>
-      b.addEventListener("click", () => {
-        const ch = chefById(b.dataset.pick);
-        S.setSetting("chef", ch.id);
-        app.querySelectorAll("[data-pick]").forEach((x) => {
-          const on = x === b;
-          x.classList.toggle("picked", on);
-          x.setAttribute("aria-pressed", String(on));
-        });
-        playSfx("pop", 1, S.settings().sounds !== false);
-        sayQueued(ch.say);
-      })
-    );
+    // one card for the chef (the same picture grid and live preview as the home screen), not a long row of buttons
+    if (getUnlockState(S).equipped.chef !== who.id) equipItem(S, "chef", myChef().id);
+    const chefDock = { items: chefItems(), category: "chef", label: "Your chef", icon: "🥄", kind: "who", S, starsById };
+    app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", `<div class="finish-pick finish-chef" data-finish-chef>${renderUnlockDock({ ...chefDock, compact: true, solo: true })}</div>`);
+    wireUnlockDock(app, { ...chefDock, preview: previewChef, onPick: (item) => { const ch = chefById(item.id); S.setSetting("chef", ch.id); sayQueued(ch.say); } });
 
     app
       .querySelector(".finish h1")

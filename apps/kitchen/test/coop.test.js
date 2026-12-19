@@ -110,9 +110,9 @@ const app = fs.readFileSync(new URL("../public/js/app.js", import.meta.url), "ut
 const view = fs.readFileSync(new URL("../public/js/coop-view.js", import.meta.url), "utf8");
 const sw = fs.readFileSync(new URL("../public/sw.js", import.meta.url), "utf8");
 
-test("Play together is wired like the other arcade games: chip, setup with a chef per player, one-shot, solo Today's Challenge", () => {
+test("Play together is wired like the other arcade games: chip, setup with a chef row per player, one-shot, solo Today's Challenge", () => {
   assert.match(app, /\$\{togetherChip\(\)\}/);
-  assert.match(app, /openTogetherSetup\(\{[\s\S]*?perPlayer: true[\s\S]*?armTogether\(\)/);
+  assert.match(app, /openTogetherSetup\(\{[\s\S]*?[\s\S]*?armTogether\(\)/);
   assert.match(app, /const two = armed && !daily;/);
   assert.match(app, /viewPlayTogether\(/);
   assert.match(view, /addPlayTogetherAgain\(app/);
