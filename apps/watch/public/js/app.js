@@ -19,7 +19,7 @@ import { afterVoice, beforeWhy } from "./quiz-voice.js";
 import { quizTip, QUIZ_TIP } from "./quiz-tip.js";
 import { SCENES, sceneIdForCourse } from "./course-scenes.js";
 import { mountScene } from "./scene-hero.js";
-import { seasonOn, matchesSeason, jesseTreeShows } from "./season.js";
+import { seasonOn, matchesSeason, jesseTreeShows, storyOrder } from "./season.js";
 import { vary } from "./kit/vary.js";
 import { cleanPlayer, playable, timedLines } from "./song3d/data.js";
 import { backTarget, lengthLabel } from "./nav.js";
@@ -193,7 +193,7 @@ function seasonShelf() {
   const se = seasonOn(seasonToday());
   if (se.id === "ordinary") return "";
   const courses = LIB.courses.filter((c) => matchesSeason(c, se.id)), albums = LIB.albums.filter((a) => matchesSeason(a, se.id));
-  const lessons = newest(LIB.lessons).filter((l) => matchesSeason(l, se.id));
+  const lessons = storyOrder(newest(LIB.lessons).filter((l) => matchesSeason(l, se.id)), se.id);   // Christmas: in story order, the old videos last
   const songs = newest(LIB.songs).filter((x) => matchesSeason(x, se.id));
   const cards = [
     ...(se.id === "advent" ? jesseCard() : []),

@@ -98,3 +98,10 @@ test("home 'of the day' picks are season-aware", () => {
   }
   assert.equal(eligible(lessons, "2027-07-15"), lessons); // Ordinary Time unchanged
 });
+
+test("storyOrder: Christmas lessons in story order, other 3D lessons next, old videos last", async () => {
+  const { storyOrder } = await import("../public/js/season.js");
+  const L = [{ id: "old-a" }, { id: "what-is-theophany-3d", lesson3d: "x" }, { id: "new-3d", lesson3d: "x" }, { id: "what-is-christmas-3d", lesson3d: "x" }, { id: "old-b" }];
+  assert.deepEqual(storyOrder(L, "christmas").map((l) => l.id), ["what-is-christmas-3d", "what-is-theophany-3d", "new-3d", "old-a", "old-b"]);
+  assert.equal(storyOrder(L, "advent"), L);
+});
