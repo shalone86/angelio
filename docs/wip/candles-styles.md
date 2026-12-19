@@ -3,7 +3,7 @@
 **Status (Dec 19, later):** his review answers are all built on branch `claude/intelligent-mendel-zw4z4h`, NOT on main. `npm test`: all 24 pass.
 Review page updated to show them: https://claude.ai/artifact/WYo3pCBWnAE8pzc97ZWrYg (artifact `ef4974d7-7f14-4941-82c0-15b41278f9d9`, version `1797643497-5bc4`;
 source `docs/wip/candles-review/`, `node docs/wip/candles-review/build.mjs docs/wip/candles-review/dist origin/main`, then publish the files in `dist/`).
-**Next step:** ask him before pushing to main (merge main first, set sw VERSIONs above both). Then picoparish ROADMAP, then the next game.
+**Next step:** on main since Dec 19 (`b725bf2`). Next game: his pick (Kitchen, Match, Procession, Usher).
 **Built:** 20 styles that decorate the church (`decor.js`, `decor-kit.js`, `decor-props.js`, `rack-shapes.js`), Your helper (8, `helpers.js`, perks in `game.js`),
 six more people who pray (`pray-*`), one-row pickers. New people are on the checklist, diorama and stickers; the crib, Mary statue and grotto are now diorama pieces + stickers + checklist (`hub/public/games/diorama/church-props.js`; tree, Advent wreath and manger already existed as Seasons items). Style tiles show little candles in the glass colors (`racks.js`). Classic dust cut to 8 faint specks.
 **Not checked:** a full round with a chosen helper, perks timed in the browser, a real phone, 10 styles in the Byzantine church and 14 in the chapel by eye.
