@@ -1,6 +1,6 @@
 # Saints Match: upgrade pass (started Dec 19, 2026)
 
-**Status (Dec 19):** built on the branch (tests green): saint looks, helper faces, who/where cards, 20 tables with things round the board, 16 card backs. Review page: `docs/wip/match-review/` (build: `node docs/wip/match-review/build.mjs docs/wip/match-review/dist origin/main`, publish every file in `dist`). **Next step:** his answers, apply them, ask before main.
+**Status (Dec 19):** on main (`48bee34`): saint looks, helper faces, who/where/cards picker (kit `kind: "what"`), 19 tables (two things per side on a phone; Green Felt dropped), 20 card backs, 11 table things in the diorama and stickers. His answers: all good; Lamb with Banner dropped. Left as is: "Meet the six" every round; no things round the board in Play together (his no).
 
 Before: `match-before-flow.png`, `match-before-tables.png`, `match-before-designs.png`, `match-before-saints.png`.
 
