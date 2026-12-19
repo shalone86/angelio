@@ -114,10 +114,11 @@ export function judge(chart, bell, now, win = WIN) {
   return null;
 }
 
-/** Notes whose time has passed without a tap: marked missed (golden ones just fade) and returned. */
-export function sweep(chart, now, win = WIN) {
+/** Notes whose time has passed without a tap: marked missed (golden ones just fade) and returned. `only(note)`: just those notes (Play together
+ * sweeps each side's notes with its own ringer's timing window). */
+export function sweep(chart, now, win = WIN, only = null) {
   const gone = [];
-  for (const n of chart.notes) if (!n.state && now > n.t + win.ok) { n.state = n.grace ? "gone" : "miss"; if (!n.grace) gone.push(n); }
+  for (const n of chart.notes) if (!n.state && now > n.t + win.ok && (!only || only(n))) { n.state = n.grace ? "gone" : "miss"; if (!n.grace) gone.push(n); }
   return gone;
 }
 

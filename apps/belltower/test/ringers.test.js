@@ -5,7 +5,7 @@ import fs from "node:fs";
 import { RINGERS, ringerById, ringerOpen, ringerItems } from "../public/js/ringers.js";
 import { FLOORS, planRun, seeded, floorById } from "../public/js/floors.js";
 import { newScore, newHymn, addPar, hit, miss, grace, amen, multFor, buildChart, melodyNotes, starsFor, HOME, FEAST_SECONDS, FEAST_AT, POINTS } from "../public/js/ring.js";
-import { pairRinger } from "../public/js/pair.js";
+import { pairSide, pairPlan } from "../public/js/pair.js";
 import { charTiles, tileSvg, tilePath } from "../../../tools/char-tiles.mjs";
 
 const hex = /^#[0-9a-f]{6}$/i;
@@ -91,12 +91,12 @@ test("fair: a perfect round scores within a third of the Brother's with any new 
   }
 });
 
-test("the new rules work for two: the pair's ringer keeps them", () => {
+test("the new rules work for two: each side keeps its ringer's own", () => {
   for (const id of NEW) {
-    const p = pairRinger(ringerById(id));
+    const p = pairSide(ringerById(id));
     for (const k of ["noGrace", "homeScale", "feastSeconds", "multStep"]) if (ringerById(id)[k] !== undefined) assert.equal(p[k], ringerById(id)[k]);
   }
-  assert.ok(planRun(floorById("carillon"), { rand: seeded(1), ringer: pairRinger(ringerById("gregory")), two: true }).parts.every((p) => !p.grace));
+  assert.ok(planRun(floorById("carillon"), { rand: seeded(1), ringer: pairPlan({ blue: ringerById("gregory"), red: ringerById("gregory") }), two: true }).parts.every((p) => !p.grace));
 });
 
 test("ringer items: a picture each, locked ones say how to open them; David counts Amens", () => {
@@ -124,6 +124,6 @@ test("home: the ringer is a card (WHO), not a row of pills; the picture is the o
   assert.ok(!app.includes('class="char-dock"') && !app.includes("data-ringer="));
   assert.ok(/renderUnlockDock\(\{ \.\.\.RINGER_DOCK, S, starsById, compact: true, solo: true \}\)/.test(app), "the finish screen has the card too");
   const tower = fs.readFileSync(new URL("../public/js/tower.js", import.meta.url), "utf8");
-  assert.ok(tower.includes("RINGER_BIG") && tower.includes('react("tug")') && tower.includes('react("cheer")'), "a bigger ringer who pulls and cheers");
+  assert.ok(tower.includes("RINGER_BIG") && tower.includes(".pull(") && tower.includes('react("cheer")'), "a bigger ringer who pulls and cheers");
   assert.ok(app.includes("view.setRinger("));
 });

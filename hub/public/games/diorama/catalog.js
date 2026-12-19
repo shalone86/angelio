@@ -590,6 +590,44 @@ export const PIECES = [
     vox: ["procession-icon-standard"], blurb: "A gold-framed icon on a pole, with two red tassels.", sound: "chime",
   },
 
+  // ── From Bell Tower's tower things (9): feast bunting, seaside anchor, mission cactus, ivy wall, Marian banners and four sets of bells on a beam. Made in belltower-props.js; his upload with the same slug wins. The crib, Advent wreath, pumpkins, sheaves, snowman, lilies, veiled cross and church bell are already in the diorama. ──
+  {
+    id: "prop-belltower-feast-bunting", name: "Feast Bunting", category: "props", rarity: "special", belltower: "feast-bunting", fit: [14, 12],
+    vox: ["belltower-feast-bunting"], blurb: "Two striped poles with strings of little red, yellow, green and blue flags.", sound: "pop",
+  },
+  {
+    id: "prop-belltower-seaside-anchor", name: "Seaside Anchor", category: "props", rarity: "special", belltower: "seaside-anchor", fit: [11, 9],
+    vox: ["belltower-seaside-anchor"], blurb: "A dock with a big iron anchor, a coil of rope and a red and white buoy.", sound: "chime",
+  },
+  {
+    id: "prop-belltower-mission-cactus", name: "Mission Cactus", category: "props", rarity: "common", belltower: "mission-cactus", fit: [9, 8],
+    vox: ["belltower-mission-cactus"], blurb: "A tall cactus with pink flowers, a little pot and red chilies hung to dry.", sound: "pop",
+  },
+  {
+    id: "prop-belltower-ivy-wall", name: "Ivy and Roses Wall", category: "props", rarity: "common", belltower: "ivy-wall", fit: [14, 9],
+    vox: ["belltower-ivy-wall"], blurb: "A stone wall with ivy climbing it and pink and red roses.", sound: "pop",
+  },
+  {
+    id: "prop-belltower-marian-banners", name: "Marian Banners", category: "props", rarity: "special", belltower: "marian-banners", fit: [9, 17],
+    vox: ["belltower-marian-banners"], blurb: "Two tall blue banners with white stars on a gold-topped pole.", sound: "chime",
+  },
+  {
+    id: "prop-belltower-painted-bells", name: "Painted Flower Bells", category: "props", rarity: "special", belltower: "painted-bells", fit: [14, 7],
+    vox: ["belltower-painted-bells"], blurb: "Three cream bells painted with little red, blue and yellow flowers.", sound: "bell",
+  },
+  {
+    id: "prop-belltower-christmas-bells", name: "Christmas Bells", category: "props", rarity: "rare", belltower: "christmas-bells", fit: [12, 7],
+    vox: ["belltower-christmas-bells"], blurb: "Two gold bells with red ribbons, bows and holly, under a green garland.", sound: "bell",
+  },
+  {
+    id: "prop-belltower-eastern-bells", name: "Eastern Bells", category: "props", rarity: "special", belltower: "eastern-bells", fit: [14, 7],
+    vox: ["belltower-eastern-bells"], blurb: "Three old-gold bells, each with a dark Eastern cross on its shoulder.", sound: "bell",
+  },
+  {
+    id: "prop-belltower-copper-bells", name: "Old Copper Bells", category: "props", rarity: "special", belltower: "copper-bells", fit: [14, 7],
+    vox: ["belltower-copper-bells"], blurb: "Three old copper bells that have gone green with age.", sound: "bell",
+  },
+
   // ── Garden, Nature & Animals (6) ──
   {
     id: "prop-pine", name: "Evergreen Pine", category: "nature", rarity: "common", starter: true,

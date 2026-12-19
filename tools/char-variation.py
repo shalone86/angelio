@@ -2235,7 +2235,10 @@ def bell_saint(kind):
     founders). King David is king_david_idle. Each keeps his heads and hair; clothes and one small held thing change."""
     if kind == "gregory":  # Pope Gregory the Great: white chasuble with the pallium, white cap, and a chant scroll
         h, k, p, fs = recolor_top("priest-mass-idle", pallium)
-        fs = [[(x, y, z, "#f4f1e8" if c == "#ff77a8" else "#e3b341" if c in STOLE else c) for x, y, z, c in f if c != INSIDE] for f in fs]
+        # (his note, Dec 19, 2026: "a black voxel inside his robes is distracting": the pallium's lone black cross voxel is now robe
+        # white, and a small gold pectoral cross sits mid-chest on both frames)
+        fs = [[(x, y, z, "#f4f1e8" if c in ("#ff77a8", CASSOCK) else "#e3b341" if c in STOLE or (x, y, z) == (4, 3, 2) else c)
+               for x, y, z, c in f if c != INSIDE] for f in fs]
         scroll = lambda f: {(0, 2, 1): PARCHMENT, (0, 2, 2): PARCHMENT, (0, 2, 3): PARCHMENT, (0, 1, 2): "#2b2416", (0, 1, 3): ROD, (0, 1, 1): ROD}
         return h, k, p, put_hat(_add_prop(fs, scroll), "zucchetto-white")
     if kind == "romanos":  # the Melodist, a deacon: his Eastern vestment in blue, a bare head, the kontakion scroll
