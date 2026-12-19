@@ -13,6 +13,11 @@ nav { margin-left: auto; display: flex; gap: 6px; }
 nav a, .home-header .gu { color: #fff; text-decoration: none; font-weight: 800; background: rgb(255 255 255 / .25); padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
 nav a:hover, .home-header .gu:hover { background: rgb(255 255 255 / .4); }
 .home-header .gu { display: grid; place-items: center; min-width: 44px; min-height: 44px; font-size: 1.05rem; }
+/* The home menu. Wide: a pill in each section's color with a white feather. Narrow (below): the sections' feather tiles. */
+.home-menu a { display: inline-flex; align-items: center; gap: 6px; color: #fff; background: var(--c); padding: 7px 14px; box-shadow: 0 3px 0 rgb(0 0 0 / .18); }
+.home-menu a:hover { background: var(--c); filter: brightness(1.08); }
+.home-menu a:active { transform: translateY(2px); box-shadow: 0 1px 0 rgb(0 0 0 / .18); }
+.home-menu :is(.hm-i, .hm-short) { display: none; }
 /* On phones the settings link shares the brand row, and the main menu has its own row. */
 @media (max-width: 560px) {
   nav { margin-left: 0; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
@@ -67,6 +72,8 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
   body { background: linear-gradient(#1d3a66 0, #142744 420px, #0f1c33 900px) #0f1c33 no-repeat; }
   nav a, .home-header .gu { color: var(--ink); background: var(--card); }
   nav a:hover, .home-header .gu:hover { background: var(--sky-2); }
+  .home-menu a, .home-menu a:hover { color: #fff; background: var(--c); }
+  @media (max-width: 720px) { .home-menu a, .home-menu a:hover { background: none; } }
   .lede { color: #d6e7ff; } .cardc { box-shadow: 0 8px 0 #0b1526; } .panel { box-shadow: 0 8px 0 #0b1526; }
   .cloud, .cloud::before, .cloud::after { background: #2b4470; } .cardc small { color: #9fcdff; } a { color: #9fcdff; }
   .cardc.soon { background: rgb(28 43 69 / .55); border-color: #2b4470; }
@@ -120,8 +127,14 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .hero .lede { margin-bottom: 4px; font-size: 1.02rem; }
 .feather { font-size: 2.8rem; }
 .sky { height: 420px; }
-@media (max-width: 400px) {
-  .home-header nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 720px) {
+  .home-header .home-menu { margin-left: 0; width: 100%; display: flex; justify-content: center; gap: clamp(4px, 2.4vw, 22px); }
+  .home-menu a, .home-menu a:hover { display: grid; justify-items: center; gap: 3px; min-height: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; filter: none;
+    font-size: .86rem; line-height: 1.1; color: #fff; text-shadow: 0 1px 0 #3a8fd9, 0 0 6px rgb(0 60 120 / .35); }
+  .home-menu .hm-i { display: block; width: clamp(46px, 14.5vw, 58px); height: auto; border-radius: 15px; border: 3px solid #fff; box-shadow: 0 3px 0 rgb(0 60 120 / .25); }
+  .home-menu a:active .hm-i { transform: translateY(2px); box-shadow: none; }
+  .home-menu .hm-short { display: block; }
+  .home-menu :is(.hm-f, .hm-long) { display: none; }
 }
 /* The catalog (#apps) is filled by hub.js after the page first paints. Until then, hide what comes after it, so the
    Games box doesn't flash up near the top and then jump down. If the script never runs, it all shows after 3s anyway. */
