@@ -1,6 +1,8 @@
 # Notes for AI assistants working in this repo
 
 - **The owner is Shalone Cason, a man (he/him).** In the recordings he is Dad; his wife is Mom. Never call him "she".
+- **Questions for him come as a box he can click or type in (owner's wish, Dec 19, 2026):** "I always forget and have to scroll
+  back to see what I'm answering." Use the question tool (choices, with room to type), not a question buried in a long message.
 - **Keep docs short and visual:** Human time is valuable — never write walls of text or thousands of words. Make what a feature **does and doesn't** do clear in as few words as possible, and add real screenshots (`docs/img/`) wherever an image explains it faster than prose.
 - **UI and UX come first (owner's rule, Dec 2026):** it is of the utmost importance not to burden players with a bunch of
   menus before they even get to play. Tapping a game should drop you straight into play (last or easiest stage, current
