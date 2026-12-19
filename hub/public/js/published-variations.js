@@ -2,7 +2,7 @@
 // and served automatically through GET /api/art and GET /api/art/vox when he hasn't uploaded a custom
 // replacement in R2 yet. His own R2 upload with the same slug ALWAYS wins.
 
-export const PUBLISHED_VERSION = "var-2026-12-18d";
+export const PUBLISHED_VERSION = "var-2026-12-18e";
 
 const entries = [
   // Shared marker-colored monastic bases
@@ -56,6 +56,11 @@ const entries = [
     "george", "lawrence", "anthony", "cecilia", "lucy", "kateri",
     "dunstan", "hildegard", "euphrosynos", "paschal", "zita", "martha",
   ].map((s) => [`saint-${s}-idle`, `saint-${s}-idle`]),
+
+  // Candle Rack (tools/char-variation.py: candle_helper, pray_variant): "Your helper" beside the priest, and more people who come to pray
+  ...["girl", "bell", "sacristan", "sister", "grandmother", "deacon", "old"].flatMap((h) => [[`candle-helper-${h}-idle`, `candle-helper-${h}-idle`], [`candle-helper-${h}-walk`, `candle-helper-${h}-walk`]]),
+  ...["girl", "bell", "sacristan"].map((h) => [`candle-helper-${h}-light`, `candle-helper-${h}-light`]),
+  ...["mother", "granny", "nun", "monk", "worker", "traveler"].flatMap((k) => ["idle", "walk", "kneel"].map((p) => [`pray-${k}-${p}`, `pray-${k}-${p}`])),
 
   // Pose sheets (12 frames each: Voxel Diorama & Mass Usher sit poses)
   ["man-beard-poses", "man-beard-poses"],

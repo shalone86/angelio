@@ -713,6 +713,85 @@ export const PIECES = [
     look: { hair: "#2e1d12", skin: "#e2b085", eyes: "#3b2414" },
     blurb: "The convent's orange cat rides along on her veil.", sound: "pop",
   },
+  // ── From Candle Rack (13): your helpers and the people who come to pray (tools/char-variation.py: candle_helper, pray_variant). Hair, skin and eyes are looks. His upload with the same slug wins. ──
+  {
+    id: "candle-helper-girl", name: "Altar Server Girl", category: "people", rarity: "special",
+    vox: ["candle-helper-girl-idle", "candle-helper-girl-walk"],
+    look: { hair: "#6b4226", skin: "#efc6a0", eyes: "#2f6db5" },
+    blurb: "Quick on her feet, she lights the candles before Mass.", sound: "pop",
+  },
+  {
+    id: "candle-helper-bell", name: "Bell Boy", category: "people", rarity: "common",
+    vox: ["candle-helper-bell-idle", "candle-helper-bell-walk"],
+    look: { hair: "#1b1410", skin: "#cf9a6c", eyes: "#3b2414" },
+    blurb: "He rings his brass bell when the door creaks.", sound: "pop",
+  },
+  {
+    id: "candle-helper-sacristan", name: "Sacristan", category: "people", rarity: "special",
+    vox: ["candle-helper-sacristan-idle", "candle-helper-sacristan-walk"],
+    look: { hair: "#2e1d12", skin: "#e2b085", eyes: "#5a3a1e" },
+    blurb: "He knows every candle in the church, and carries the keys.", sound: "pop",
+  },
+  {
+    id: "candle-helper-sister", name: "Sister Sacristan", category: "people", rarity: "rare",
+    vox: ["candle-helper-sister-idle", "candle-helper-sister-walk"],
+    look: { hair: "#2e1d12", skin: "#f6d7b8", eyes: "#3f7a4a" },
+    blurb: "She keeps the sanctuary lamp burning, red glass held up high.", sound: "pop",
+  },
+  {
+    id: "candle-helper-grandmother", name: "Grandmother with Matches", category: "people", rarity: "rare",
+    vox: ["candle-helper-grandmother-idle", "candle-helper-grandmother-walk"],
+    look: { hair: "#b3b0aa", skin: "#efc6a0", eyes: "#5f7180" },
+    blurb: "She always has a box of matches, and one is lit.", sound: "pop",
+  },
+  {
+    id: "candle-helper-deacon", name: "Deacon", category: "people", rarity: "rare",
+    vox: ["candle-helper-deacon-idle", "candle-helper-deacon-walk"],
+    look: { hair: "#4a2c1a", skin: "#e2b085", eyes: "#2a1a10" },
+    blurb: "A gold stole and a long brass candle lighter.", sound: "pop",
+  },
+  {
+    id: "candle-helper-old", name: "Old Brother", category: "people", rarity: "rare",
+    vox: ["candle-helper-old-idle", "candle-helper-old-walk"],
+    look: { hair: "#8f8f8f", skin: "#efc6a0", eyes: "#5a3a1e" },
+    blurb: "Slow and steady, with a thick beeswax candle that burns long.", sound: "pop",
+  },
+  {
+    id: "candle-pray-mother", name: "Mother in a Blue Kerchief", category: "people", rarity: "common",
+    vox: ["pray-mother-idle", "pray-mother-walk"],
+    look: { hair: "#4a2c1a", skin: "#efc6a0", eyes: "#3b2414" },
+    blurb: "She comes to the candles to pray for her family.", sound: "pop",
+  },
+  {
+    id: "candle-pray-granny", name: "Granny at Prayer", category: "people", rarity: "common",
+    vox: ["pray-granny-idle", "pray-granny-walk"],
+    look: { hair: "#d8d4cc", skin: "#f6d7b8", eyes: "#2f6db5" },
+    blurb: "Gray hair under a cream veil: she prays every morning.", sound: "pop",
+  },
+  {
+    id: "candle-pray-nun", name: "Sister at Prayer", category: "people", rarity: "special",
+    vox: ["pray-nun-idle", "pray-nun-walk"],
+    look: { hair: "#2e1d12", skin: "#efc6a0", eyes: "#5a3a1e" },
+    blurb: "A white habit and a black veil, kneeling at the rack.", sound: "pop",
+  },
+  {
+    id: "candle-pray-monk", name: "Monk at Prayer", category: "people", rarity: "special",
+    vox: ["pray-monk-idle", "pray-monk-walk"],
+    look: { hair: "#4a2c1a", skin: "#e2b085", eyes: "#3b2414" },
+    blurb: "A brown habit and a black cap, lighting a candle for the monastery.", sound: "pop",
+  },
+  {
+    id: "candle-pray-worker", name: "Man in a Work Cap", category: "people", rarity: "common",
+    vox: ["pray-worker-idle", "pray-worker-walk"],
+    look: { hair: "#6b4226", skin: "#cf9a6c", eyes: "#2f6db5" },
+    blurb: "He stops in on his way to work, cap in a bright orange.", sound: "pop",
+  },
+  {
+    id: "candle-pray-traveler", name: "Traveler with a Pack", category: "people", rarity: "special",
+    vox: ["pray-traveler-idle", "pray-traveler-walk"],
+    look: { hair: "#8a3b1e", skin: "#e2b085", eyes: "#3f7a4a" },
+    blurb: "A pilgrim with a bedroll on his back, thanking God for the road.", sound: "pop",
+  },
 ];
 
 // ── Seasonal pieces: free while their season of the Church's year is on (seasons.js), never in a Prize Box. When the

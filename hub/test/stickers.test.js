@@ -190,3 +190,17 @@ test("every Mass Porter visitor has a sticker, a Sticker World thing to add and 
     assert.ok(svg.length > 500, `${v.slug}.svg is baked (node tools/vox-stickers.mjs)`);
   }
 });
+
+test("every Candle Rack helper and person who prays has a sticker, a Sticker World thing to add and a baked picture without marker colors", async () => {
+  const { CANDLE_STICKERS } = await import("../../tools/vox-stickers.mjs");
+  const worldSrc = fs.readFileSync(new URL("../public/stickers/world.js", import.meta.url), "utf8");
+  const toAdd = new Set(PROPS.flatMap((p) => p.items));
+  assert.equal(CANDLE_STICKERS.length, 13);
+  for (const v of CANDLE_STICKERS) {
+    assert.ok(toAdd.has(`vox:${v.slug}`), `${v.slug} is a thing to add`);
+    assert.ok(worldSrc.includes(`"${v.slug}": "`), `world.js names ${v.slug}`);
+    const svg = fs.readFileSync(new URL(`../public/stickers/vox/${v.slug}.svg`, import.meta.url), "utf8");
+    assert.ok(v.look?.hair && v.look?.skin && v.look?.eyes, `${v.slug} has a look`);
+    assert.ok(svg.length > 500, `${v.slug}.svg is baked (node tools/vox-stickers.mjs)`);
+  }
+});

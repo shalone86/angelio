@@ -390,4 +390,9 @@ export const GROW_PROPS = [
   { need: 490, items: ["vox:porter-family", "vox:porter-bread", "vox:porter-delivery"] },
   { need: 498, items: ["vox:porter-novice", "vox:porter-cat"] },
   { need: 506, items: ["vox:porter-candle-box", "vox:porter-book", "vox:porter-flour-sack"] },
+  // Candle Rack's helpers and the people who pray, baked from the voxels (tools/vox-stickers.mjs)
+  { need: 509, items: ["vox:candle-helper-girl", "vox:candle-helper-bell", "vox:candle-helper-sacristan", "vox:candle-helper-sister"] },
+  { need: 512, items: ["vox:candle-helper-grandmother", "vox:candle-helper-deacon", "vox:candle-helper-old"] },
+  { need: 515, items: ["vox:candle-pray-mother", "vox:candle-pray-granny", "vox:candle-pray-nun"] },
+  { need: 517, items: ["vox:candle-pray-monk", "vox:candle-pray-worker", "vox:candle-pray-traveler"] },
 ];
