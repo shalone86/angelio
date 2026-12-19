@@ -81,6 +81,11 @@
   // ───────── away scene: giving. A snowy street at dusk: a man in need on a bench; part give.bread: the kid's loaf
   // goes into his hands, and the window lights warm up. ─────────
   SETS.giving = function (THREE, scene) {
+    // a cat goes along the house fronts now and then, and an owl over the roofs
+    const beasts = root.LessonCore.critters(THREE, scene, [
+      { kind: "cat", from: [-3.4, 0, -2.6], to: [3.4, 0, -2.6], first: 5, every: 26 },
+      { kind: "owl", from: [-4.5, 2.35, -2.2], to: [4.5, 2.15, -2.5], first: 15, every: 31 },
+    ]);
     scene.background = new THREE.Color("#2a3050");
     scene.fog = new THREE.Fog("#2a3050", 6, 16);
     const box = (w, h, d, color, x, y, z, o = {}) => {
@@ -126,6 +131,7 @@
       held: { bread },                                    // the kid holds it (holds: { bread: kid-out }), then hands it to the man (holds: { bread: man })
       parts: { "give.bread": { fade: 2, set(v) { give = v; } } },
       tick(t, idle) {
+        beasts(idle);
         const e = smooth(give);
         wins.forEach((w) => w.material.emissive.set("#a07020").lerp(new THREE.Color("#ffb040"), e * 0.6));
         flakes.forEach((f, i) => { const k = (idle * 0.12 + hash(i, 1, 2)) % 1; f.position.set(-4 + hash(i, 3, 4) * 8 + Math.sin(idle + i) * 0.1, 3.5 - k * 3.6, -3 + hash(i, 5, 6) * 6); });

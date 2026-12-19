@@ -1,2671 +1,2671 @@
 {
- "speaker": "arcas",
+ "speaker": "qwen:storyteller",
  "lines": {
   "lead-1": {
    "text": "Last time we learned that God made everything. But who is God on the inside? The Catechism tells us something amazing.",
-   "key": "arcas|1.0|Last time we learned that God made everything. But who is God on the inside? The Catechism tells us something amazing.",
+   "key": "qwen:storyteller|0.9|Last time we learned that God made everything. But who is God on the inside? The Catechism tells us something amazing.",
    "words": [
     [
-     0.451,
-     0.7,
+     0.823,
+     1.082,
      "Last"
     ],
     [
-     0.715,
-     0.964,
+     1.098,
+     1.357,
      "time"
     ],
     [
-     0.98,
-     1.121,
+     1.374,
+     1.52,
      "we"
     ],
     [
-     1.129,
-     1.378,
+     1.53,
+     1.789,
      "learned"
     ],
     [
-     1.394,
-     1.589,
+     1.805,
+     2.008,
      "that"
     ],
     [
-     1.601,
-     1.796,
+     2.021,
+     2.224,
      "God"
     ],
     [
-     1.808,
-     2.057,
+     2.237,
+     2.496,
      "made"
     ],
     [
-     2.073,
-     2.483,
+     2.513,
+     2.941,
      "everything."
     ],
     [
-     3.362,
-     3.531,
+     3.917,
+     4.134,
      "But"
     ],
     [
-     3.542,
-     3.664,
+     4.148,
+     4.305,
      "who"
     ],
     [
-     3.672,
-     3.794,
+     4.315,
+     4.472,
      "is"
     ],
     [
-     3.802,
-     3.971,
+     4.482,
+     4.7,
      "God"
     ],
     [
-     3.982,
-     4.104,
+     4.713,
+     4.87,
      "on"
     ],
     [
-     4.112,
-     4.234,
+     4.88,
+     5.037,
      "the"
     ],
     [
-     4.242,
-     4.553,
+     5.047,
+     5.446,
      "inside?"
     ],
     [
-     5.455,
-     5.575,
+     6.558,
+     6.698,
      "The"
     ],
     [
-     5.583,
-     6.071,
+     6.707,
+     7.279,
      "Catechism"
     ],
     [
-     6.103,
-     6.315,
+     7.316,
+     7.564,
      "tells"
     ],
     [
-     6.328,
-     6.448,
+     7.58,
+     7.721,
      "us"
     ],
     [
-     6.456,
-     6.76,
+     7.729,
+     8.086,
      "something"
     ],
     [
-     6.78,
-     7.13,
+     8.109,
+     8.519,
      "amazing."
     ]
    ],
-   "dur": 7.39
+   "dur": 8.75
   },
   "quote-1": {
    "text": "We do not confess three Gods, but one God in three persons",
-   "key": "arcas|0.9|We do not confess three Gods, but one God in three persons",
+   "key": "qwen:storyteller|0.81|We do not confess three Gods, but one God in three persons",
    "words": [
     [
-     0.503,
-     0.661,
+     0.866,
+     0.939,
      "We"
     ],
     [
-     0.671,
-     0.828,
+     0.943,
+     1.016,
      "do"
     ],
     [
-     0.838,
-     1.056,
+     1.021,
+     1.121,
      "not"
     ],
     [
-     1.07,
-     1.469,
+     1.128,
+     1.313,
      "confess"
     ],
     [
-     1.495,
-     1.712,
+     1.324,
+     1.425,
      "three"
     ],
     [
-     1.726,
-     2.005,
+     1.432,
+     1.56,
      "Gods,"
     ],
     [
-     2.556,
-     2.785,
+     1.668,
+     2.118,
      "but"
     ],
     [
-     2.8,
-     3.028,
+     2.146,
+     2.596,
      "one"
     ],
     [
-     3.043,
-     3.272,
+     2.625,
+     3.075,
      "God"
     ],
     [
-     3.286,
-     3.452,
+     3.104,
+     3.429,
      "in"
     ],
     [
-     3.462,
-     3.691,
+     3.45,
+     3.9,
      "three"
     ],
     [
-     3.706,
-     4.125,
+     3.928,
+     4.753,
      "persons"
     ]
    ],
-   "dur": 4.23
+   "dur": 4.872
   },
   "explain-1": {
    "text": "There is only one God. But in God there are three Persons: the Father, the Son, and the Holy Spirit. We call this the Holy Trinity. Each Person is fully God, and still there is only one God. It's a mystery, which means it's bigger than our minds can hold, and that's okay!",
-   "key": "arcas|1.0|There is only one God. But in God there are three Persons: the Father, the Son, and the Holy Spirit. We call this the Holy Trinity. Each Person is fully God, and still there is only one God. It's a mystery, which means it's bigger than our minds can hold, and that's okay!",
+   "key": "qwen:storyteller|0.9|There is only one God. But in God there are three Persons: the Father, the Son, and the Holy Spirit. We call this the Holy Trinity. Each Person is fully God, and still there is only one God. It's a mystery, which means it's bigger than our minds can hold, and that's okay!",
    "words": [
     [
-     0.499,
-     0.668,
+     0.613,
+     0.83,
      "There"
     ],
     [
-     0.679,
-     0.802,
+     0.844,
+     1.001,
      "is"
     ],
     [
-     0.81,
-     1.074,
+     1.011,
+     1.349,
      "only"
     ],
     [
-     1.091,
-     1.26,
+     1.371,
+     1.588,
      "one"
     ],
     [
-     1.271,
-     1.441,
+     1.602,
+     1.82,
      "God."
     ],
     [
-     1.992,
-     2.228,
+     2.605,
+     2.857,
      "But"
     ],
     [
-     2.243,
-     2.413,
+     2.873,
+     3.055,
      "in"
     ],
     [
-     2.424,
-     2.66,
+     3.067,
+     3.319,
      "God"
     ],
     [
-     2.675,
-     2.911,
+     3.335,
+     3.586,
      "there"
     ],
     [
-     2.926,
-     3.096,
+     3.602,
+     3.784,
      "are"
     ],
     [
-     3.107,
-     3.343,
+     3.796,
+     4.048,
      "three"
     ],
     [
-     3.358,
-     3.791,
+     4.064,
+     4.525,
      "Persons:"
     ],
     [
-     4.269,
-     4.433,
+     4.555,
+     4.737,
      "the"
     ],
     [
-     4.443,
-     4.732,
+     4.748,
+     5.07,
      "Father,"
     ],
     [
-     5.164,
-     5.345,
+     5.091,
+     5.272,
      "the"
     ],
     [
-     5.356,
-     5.606,
+     5.284,
+     5.536,
      "Son,"
     ],
     [
-     5.997,
-     6.126,
+     5.552,
+     5.804,
      "and"
     ],
     [
-     6.134,
-     6.226,
+     5.82,
+     6.002,
      "the"
     ],
     [
-     6.232,
-     6.432,
+     6.013,
+     6.405,
      "Holy"
     ],
     [
-     6.444,
-     6.679,
+     6.43,
+     6.891,
      "Spirit."
     ],
     [
-     7.663,
-     7.796,
+     7.972,
+     8.13,
      "We"
     ],
     [
-     7.804,
-     7.988,
+     8.14,
+     8.359,
      "call"
     ],
     [
-     7.999,
-     8.183,
+     8.373,
+     8.591,
      "this"
     ],
     [
-     8.195,
-     8.327,
+     8.605,
+     8.763,
      "the"
     ],
     [
-     8.336,
-     8.621,
+     8.773,
+     9.113,
      "Holy"
     ],
     [
-     8.64,
-     9.027,
+     9.135,
+     9.596,
      "Trinity."
     ],
     [
-     9.923,
-     10.139,
+     10.6,
+     10.886,
      "Each"
     ],
     [
-     10.152,
-     10.488,
+     10.904,
+     11.349,
      "Person"
     ],
     [
-     10.509,
-     10.664,
+     11.377,
+     11.583,
      "is"
     ],
     [
-     10.674,
-     10.95,
+     11.596,
+     11.962,
      "fully"
     ],
     [
-     10.967,
-     11.183,
+     11.985,
+     12.271,
      "God,"
     ],
     [
-     11.575,
-     11.739,
+     12.92,
+     13.145,
      "and"
     ],
     [
-     11.749,
-     11.958,
+     13.159,
+     13.447,
      "still"
     ],
     [
-     11.972,
-     12.135,
+     13.465,
+     13.69,
      "there"
     ],
     [
-     12.146,
-     12.264,
+     13.705,
+     13.867,
      "is"
     ],
     [
-     12.271,
-     12.526,
+     13.877,
+     14.228,
      "only"
     ],
     [
-     12.542,
-     12.705,
+     14.25,
+     14.475,
      "one"
     ],
     [
-     12.716,
-     12.879,
+     14.489,
+     14.715,
      "God."
     ],
     [
-     13.835,
-     13.969,
+     15.712,
+     15.9,
      "It's"
     ],
     [
-     13.978,
-     14.075,
+     15.912,
+     16.049,
      "a"
     ],
     [
-     14.081,
-     14.364,
+     16.057,
+     16.456,
      "mystery,"
     ],
     [
-     15.072,
-     15.252,
+     16.977,
+     17.213,
      "which"
     ],
     [
-     15.263,
-     15.443,
+     17.228,
+     17.464,
      "means"
     ],
     [
-     15.454,
-     15.595,
+     17.479,
+     17.663,
      "it's"
     ],
     [
-     15.604,
-     15.783,
+     17.675,
+     17.911,
      "bigger"
     ],
     [
-     15.795,
-     15.935,
+     17.926,
+     18.111,
      "than"
     ],
     [
-     15.944,
-     16.085,
+     18.123,
+     18.307,
      "our"
     ],
     [
-     16.094,
-     16.351,
+     18.319,
+     18.657,
      "minds"
     ],
     [
-     16.368,
-     16.508,
+     18.679,
+     18.864,
      "can"
     ],
     [
-     16.517,
-     16.736,
+     18.875,
+     19.163,
      "hold,"
     ],
     [
-     17.465,
-     17.608,
+     19.583,
+     19.787,
      "and"
     ],
     [
-     17.617,
-     17.799,
+     19.8,
+     20.061,
      "that's"
     ],
     [
-     17.811,
-     18.032,
+     20.078,
+     20.395,
      "okay!"
     ]
    ],
-   "dur": 18.23
+   "dur": 20.596
   },
   "build": {
    "text": "Let's make a picture of the Trinity. Put the Father at the top, then the Son, then the Holy Spirit.",
-   "key": "arcas|1.0|Let's make a picture of the Trinity. Put the Father at the top, then the Son, then the Holy Spirit.",
+   "key": "qwen:storyteller|0.9|Let's make a picture of the Trinity. Put the Father at the top, then the Son, then the Holy Spirit.",
    "words": [
     [
-     0.553,
-     0.726,
+     0.904,
+     1.113,
      "Let's"
     ],
     [
-     0.737,
-     0.911,
+     1.127,
+     1.336,
      "make"
     ],
     [
-     0.922,
-     1.02,
+     1.349,
+     1.467,
      "a"
     ],
     [
-     1.026,
-     1.275,
+     1.475,
+     1.775,
      "picture"
     ],
     [
-     1.291,
-     1.389,
+     1.794,
+     1.913,
      "of"
     ],
     [
-     1.395,
-     1.493,
+     1.92,
+     2.038,
      "the"
     ],
     [
-     1.499,
-     1.786,
+     2.046,
+     2.392,
      "Trinity."
     ],
     [
-     2.753,
-     2.916,
+     3.181,
+     3.416,
      "Put"
     ],
     [
-     2.926,
-     3.044,
+     3.431,
+     3.601,
      "the"
     ],
     [
-     3.051,
-     3.26,
+     3.612,
+     3.913,
      "Father"
     ],
     [
-     3.273,
-     3.391,
+     3.932,
+     4.102,
      "at"
     ],
     [
-     3.398,
-     3.516,
+     4.113,
+     4.283,
      "the"
     ],
     [
-     3.523,
-     3.686,
+     4.294,
+     4.529,
      "top,"
     ],
     [
-     4.231,
-     4.453,
+     5.038,
+     5.336,
      "then"
     ],
     [
-     4.467,
-     4.628,
+     5.355,
+     5.57,
      "the"
     ],
     [
-     4.638,
-     4.86,
+     5.583,
+     5.881,
      "Son,"
     ],
     [
-     5.301,
-     5.439,
+     6.436,
+     6.661,
      "then"
     ],
     [
-     5.448,
-     5.548,
+     6.675,
+     6.837,
      "the"
     ],
     [
-     5.554,
-     5.77,
+     6.847,
+     7.196,
      "Holy"
     ],
     [
-     5.783,
-     6.037,
+     7.218,
+     7.629,
      "Spirit."
     ]
    ],
-   "dur": 6.27
+   "dur": 7.811
   },
   "build-recap": {
    "text": "How many Gods are there? One, two, or three?",
-   "key": "arcas|1.0|How many Gods are there? One, two, or three?",
+   "key": "qwen:storyteller|0.9|How many Gods are there? One, two, or three?",
    "words": [
     [
-     0.475,
-     0.639,
+     0.576,
+     0.77,
      "How"
     ],
     [
-     0.649,
-     0.858,
+     0.782,
+     1.029,
      "many"
     ],
     [
-     0.872,
-     1.081,
+     1.045,
+     1.292,
      "Gods"
     ],
     [
-     1.094,
-     1.212,
+     1.308,
+     1.448,
      "are"
     ],
     [
-     1.22,
-     1.384,
+     1.457,
+     1.65,
      "there?"
     ],
     [
-     2.136,
-     2.42,
+     2.317,
+     2.688,
      "One,"
     ],
     [
-     2.439,
-     2.644,
+     2.712,
+     2.98,
      "two,"
     ],
     [
-     2.657,
-     2.862,
+     2.997,
+     3.265,
      "or"
     ],
     [
-     2.875,
-     3.159,
+     3.282,
+     3.653,
      "three?"
     ]
    ],
-   "dur": 3.31
+   "dur": 3.819
   },
   "lead-2": {
    "text": "When did God show us the Trinity? At the river Jordan, when Jesus was baptized. A Byzantine catechism tells us.",
-   "key": "arcas|1.0|When did God show us the Trinity? At the river Jordan, when Jesus was baptized. A Byzantine catechism tells us.",
+   "key": "qwen:storyteller|0.9|When did God show us the Trinity? At the river Jordan, when Jesus was baptized. A Byzantine catechism tells us.",
    "words": [
     [
-     0.15,
-     0.367,
+     0.935,
+     1.168,
      "When"
     ],
     [
-     0.381,
-     0.598,
+     1.183,
+     1.416,
      "did"
     ],
     [
-     0.611,
-     0.828,
+     1.43,
+     1.663,
      "God"
     ],
     [
-     0.842,
-     1.059,
+     1.678,
+     1.911,
      "show"
     ],
     [
-     1.072,
-     1.229,
+     1.926,
+     2.094,
      "us"
     ],
     [
-     1.239,
-     1.395,
+     2.104,
+     2.273,
      "the"
     ],
     [
-     1.405,
-     1.863,
+     2.283,
+     2.775,
      "Trinity?"
     ],
     [
-     2.842,
-     2.973,
+     3.48,
+     3.629,
      "At"
     ],
     [
-     2.981,
-     3.111,
+     3.638,
+     3.787,
      "the"
     ],
     [
-     3.119,
-     3.35,
+     3.797,
+     4.06,
      "river"
     ],
     [
-     3.364,
-     3.745,
+     4.077,
+     4.513,
      "Jordan,"
     ],
     [
-     3.878,
-     4.051,
+     4.78,
+     4.961,
      "when"
     ],
     [
-     4.062,
-     4.379,
+     4.972,
+     5.303,
      "Jesus"
     ],
     [
-     4.4,
-     4.573,
+     5.324,
+     5.505,
      "was"
     ],
     [
-     4.584,
-     4.997,
+     5.516,
+     5.948,
      "baptized."
     ],
     [
-     6.05,
-     6.176,
+     6.9,
+     7.056,
      "A"
     ],
     [
-     6.184,
-     6.6,
+     7.066,
+     7.581,
      "Byzantine"
     ],
     [
-     6.627,
-     7.141,
+     7.614,
+     8.249,
      "catechism"
     ],
     [
-     7.173,
-     7.396,
+     8.289,
+     8.565,
      "tells"
     ],
     [
-     7.411,
-     7.537,
+     8.582,
+     8.738,
      "us."
     ]
    ],
-   "dur": 7.75
+   "dur": 8.813
   },
   "quote-2": {
    "text": "Worship of the Trinity was revealed; the voice of the Father bore witness to You, naming you the beloved Son, and the Spirit in the form of a dove confirmed the word\u2019s certainty.",
-   "key": "arcas|0.9|Worship of the Trinity was revealed; the voice of the Father bore witness to You, naming you the beloved Son, and the Spirit in the form of a dove confirmed the word\u2019s certainty.",
+   "key": "qwen:storyteller|0.81|Worship of the Trinity was revealed; the voice of the Father bore witness to You, naming you the beloved Son, and the Spirit in the form of a dove confirmed the word\u2019s certainty.",
    "words": [
     [
-     0.523,
-     0.818,
+     0.96,
+     1.37,
      "Worship"
     ],
     [
-     0.837,
-     0.974,
+     1.396,
+     1.586,
      "of"
     ],
     [
-     0.983,
-     1.12,
-     "the"
-    ],
-    [
-     1.129,
-     1.53,
-     "Trinity"
-    ],
-    [
-     1.555,
-     1.745,
-     "was"
-    ],
-    [
-     1.757,
-     2.105,
-     "revealed;"
-    ],
-    [
-     2.795,
-     2.93,
-     "the"
-    ],
-    [
-     2.939,
-     3.178,
-     "voice"
-    ],
-    [
-     3.193,
-     3.329,
-     "of"
-    ],
-    [
-     3.337,
-     3.473,
-     "the"
-    ],
-    [
-     3.482,
-     3.721,
-     "Father"
-    ],
-    [
-     3.736,
-     3.924,
-     "bore"
-    ],
-    [
-     3.936,
-     4.279,
-     "witness"
-    ],
-    [
-     4.301,
-     4.437,
-     "to"
-    ],
-    [
-     4.445,
-     4.581,
-     "You,"
-    ],
-    [
-     5.069,
-     5.943,
-     "naming"
-    ],
-    [
-     5.999,
-     6.343,
-     "you"
-    ],
-    [
-     6.365,
-     6.709,
-     "the"
-    ],
-    [
-     6.731,
-     7.604,
-     "beloved"
-    ],
-    [
-     7.66,
-     8.137,
-     "Son,"
-    ],
-    [
-     8.589,
-     8.666,
-     "and"
-    ],
-    [
-     8.671,
-     8.727,
-     "the"
-    ],
-    [
-     8.73,
-     8.871,
-     "Spirit"
-    ],
-    [
-     8.88,
-     8.936,
-     "in"
-    ],
-    [
-     8.939,
-     8.995,
-     "the"
-    ],
-    [
-     8.999,
-     9.097,
-     "form"
-    ],
-    [
-     9.103,
-     9.159,
-     "of"
-    ],
-    [
-     9.162,
-     9.218,
-     "a"
-    ],
-    [
-     9.221,
-     9.298,
-     "dove"
-    ],
-    [
-     9.303,
-     9.466,
-     "confirmed"
-    ],
-    [
-     9.476,
-     9.532,
-     "the"
-    ],
-    [
-     9.535,
-     9.634,
-     "word\u2019s"
-    ],
-    [
-     9.64,
-     9.802,
-     "certainty."
-    ]
-   ],
-   "dur": 9.99
-  },
-  "explain-2": {
-   "text": "Jesus, the Son, stood in the water. The Father's voice spoke from heaven and called Jesus his beloved Son. And the Holy Spirit came down like a dove. All three Persons were there at once!",
-   "key": "arcas|1.0|Jesus, the Son, stood in the water. The Father's voice spoke from heaven and called Jesus his beloved Son. And the Holy Spirit came down like a dove. All three Persons were there at once!",
-   "words": [
-    [
-     0.589,
-     0.921,
-     "Jesus,"
-    ],
-    [
-     0.942,
-     1.073,
-     "the"
-    ],
-    [
-     1.081,
-     1.262,
-     "Son,"
-    ],
-    [
-     1.274,
-     1.505,
-     "stood"
-    ],
-    [
-     1.52,
-     1.65,
-     "in"
-    ],
-    [
-     1.659,
+     1.598,
      1.789,
      "the"
     ],
     [
-     1.798,
-     2.029,
-     "water."
-    ],
-    [
-     2.908,
-     3.06,
-     "The"
-    ],
-    [
-     3.07,
-     3.397,
-     "Father's"
-    ],
-    [
-     3.418,
-     3.686,
-     "voice"
-    ],
-    [
-     3.703,
-     4.031,
-     "spoke"
-    ],
-    [
-     4.051,
-     4.32,
-     "from"
-    ],
-    [
-     4.337,
-     4.664,
-     "heaven"
-    ],
-    [
-     4.685,
-     4.896,
-     "and"
-    ],
-    [
-     4.909,
-     5.178,
-     "called"
-    ],
-    [
-     5.195,
-     5.58,
-     "Jesus"
-    ],
-    [
-     5.605,
-     5.815,
-     "his"
-    ],
-    [
-     5.829,
-     6.214,
-     "beloved"
-    ],
-    [
-     6.239,
-     6.449,
-     "Son."
-    ],
-    [
-     7.408,
-     7.536,
-     "And"
-    ],
-    [
-     7.544,
-     7.637,
-     "the"
-    ],
-    [
-     7.642,
-     7.842,
-     "Holy"
-    ],
-    [
-     7.855,
-     8.09,
-     "Spirit"
-    ],
-    [
-     8.105,
-     8.268,
-     "came"
-    ],
-    [
-     8.279,
-     8.443,
-     "down"
-    ],
-    [
-     8.453,
-     8.617,
-     "like"
-    ],
-    [
-     8.627,
-     8.72,
-     "a"
-    ],
-    [
-     8.726,
-     8.854,
-     "dove."
-    ],
-    [
-     9.764,
-     9.907,
-     "All"
-    ],
-    [
-     9.916,
-     10.115,
-     "three"
-    ],
-    [
-     10.127,
-     10.491,
-     "Persons"
-    ],
-    [
-     10.515,
-     10.658,
-     "were"
-    ],
-    [
-     10.667,
-     10.866,
-     "there"
-    ],
-    [
-     10.878,
-     11.022,
-     "at"
-    ],
-    [
-     11.031,
-     11.285,
-     "once!"
-    ]
-   ],
-   "dur": 11.47
-  },
-  "dove": {
-   "text": "At Jesus' baptism, the Holy Spirit came down like a what? A dove, a lion, or an eagle?",
-   "key": "arcas|1.0|At Jesus' baptism, the Holy Spirit came down like a what? A dove, a lion, or an eagle?",
-   "words": [
-    [
-     0.469,
-     0.588,
-     "At"
-    ],
-    [
-     0.595,
-     0.895,
-     "Jesus'"
-    ],
-    [
-     0.914,
-     1.305,
-     "baptism,"
-    ],
-    [
-     1.33,
-     1.449,
-     "the"
-    ],
-    [
-     1.456,
-     1.711,
-     "Holy"
-    ],
-    [
-     1.727,
-     2.027,
-     "Spirit"
-    ],
-    [
-     2.046,
-     2.255,
-     "came"
-    ],
-    [
-     2.269,
-     2.478,
-     "down"
-    ],
-    [
-     2.491,
-     2.7,
-     "like"
-    ],
-    [
-     2.714,
-     2.832,
-     "a"
-    ],
-    [
-     2.839,
-     3.003,
-     "what?"
-    ],
-    [
-     3.812,
-     3.974,
-     "A"
-    ],
-    [
-     3.985,
-     4.21,
-     "dove,"
-    ],
-    [
-     4.796,
-     4.949,
-     "a"
-    ],
-    [
-     4.959,
-     5.288,
-     "lion,"
-    ],
-    [
-     5.721,
-     5.845,
-     "or"
-    ],
-    [
-     5.852,
-     5.976,
-     "an"
-    ],
-    [
-     5.983,
-     6.202,
-     "eagle?"
-    ]
-   ],
-   "dur": 6.43
-  },
-  "dove-recap": {
-   "text": "At Jesus' baptism, the Holy Spirit came down like a what?",
-   "key": "arcas|1.0|At Jesus' baptism, the Holy Spirit came down like a what?",
-   "words": [
-    [
-     0.469,
-     0.588,
-     "At"
-    ],
-    [
-     0.595,
-     0.895,
-     "Jesus'"
-    ],
-    [
-     0.914,
-     1.305,
-     "baptism,"
-    ],
-    [
-     1.33,
-     1.449,
-     "the"
-    ],
-    [
-     1.456,
-     1.711,
-     "Holy"
-    ],
-    [
-     1.727,
-     2.027,
-     "Spirit"
-    ],
-    [
-     2.046,
-     2.255,
-     "came"
-    ],
-    [
-     2.269,
-     2.478,
-     "down"
-    ],
-    [
-     2.491,
-     2.7,
-     "like"
-    ],
-    [
-     2.714,
-     2.832,
-     "a"
-    ],
-    [
-     2.839,
-     3.003,
-     "what?"
-    ]
-   ],
-   "dur": 3.23
-  },
-  "lead-3": {
-   "text": "A dove! And when you were baptized, the Trinity was there too. The Catechism says",
-   "key": "arcas|1.0|A dove! And when you were baptized, the Trinity was there too. The Catechism says",
-   "words": [
-    [
-     0.401,
-     0.556,
-     "A"
-    ],
-    [
-     0.566,
-     0.782,
-     "dove!"
-    ],
-    [
-     1.703,
-     1.863,
-     "And"
-    ],
-    [
-     1.873,
-     2.032,
-     "when"
-    ],
-    [
-     2.043,
-     2.158,
-     "you"
-    ],
-    [
-     2.165,
-     2.28,
-     "were"
-    ],
-    [
-     2.287,
-     2.668,
-     "baptized,"
-    ],
-    [
-     3.109,
-     3.247,
-     "the"
-    ],
-    [
-     3.256,
-     3.66,
+     1.801,
+     2.357,
      "Trinity"
     ],
     [
-     3.686,
-     3.878,
+     2.393,
+     2.656,
      "was"
     ],
     [
-     3.89,
-     4.081,
-     "there"
+     2.673,
+     3.156,
+     "revealed;"
     ],
     [
-     4.094,
-     4.232,
-     "too."
-    ],
-    [
-     4.751,
-     4.97,
-     "The"
-    ],
-    [
-     4.984,
-     5.874,
-     "Catechism"
-    ],
-    [
-     5.931,
-     6.233,
-     "says"
-    ]
-   ],
-   "dur": 6.27
-  },
-  "quote-3": {
-   "text": "Christians are baptized in the name of the Father and of the Son and of the Holy Spirit",
-   "key": "arcas|0.9|Christians are baptized in the name of the Father and of the Son and of the Holy Spirit",
-   "words": [
-    [
-     0.15,
-     0.711,
-     "Christians"
-    ],
-    [
-     0.747,
-     0.898,
-     "are"
-    ],
-    [
-     0.908,
-     1.41,
-     "baptized"
-    ],
-    [
-     1.443,
-     1.594,
-     "in"
-    ],
-    [
-     1.604,
-     1.756,
+     3.955,
+     4.153,
      "the"
     ],
     [
-     1.766,
-     2.034,
-     "name"
+     4.165,
+     4.515,
+     "voice"
     ],
     [
-     2.052,
-     2.203,
+     4.537,
+     4.735,
      "of"
     ],
     [
-     2.213,
-     2.365,
+     4.748,
+     4.945,
      "the"
     ],
     [
-     2.375,
-     2.643,
+     4.958,
+     5.307,
      "Father"
     ],
     [
-     2.66,
-     2.871,
-     "and"
+     5.33,
+     5.603,
+     "bore"
     ],
     [
-     2.884,
-     3.036,
-     "of"
+     5.621,
+     6.122,
+     "witness"
     ],
     [
-     3.046,
-     3.198,
-     "the"
+     6.155,
+     6.352,
+     "to"
     ],
     [
-     3.207,
-     3.418,
-     "Son"
+     6.365,
+     6.562,
+     "You,"
     ],
     [
-     3.431,
-     3.641,
-     "and"
+     7.141,
+     7.673,
+     "naming"
     ],
     [
-     3.655,
-     3.807,
-     "of"
-    ],
-    [
-     3.816,
-     3.968,
-     "the"
-    ],
-    [
-     3.978,
-     4.305,
-     "Holy"
-    ],
-    [
-     4.326,
-     4.711,
-     "Spirit"
-    ]
-   ],
-   "dur": 4.99
-  },
-  "explain-3": {
-   "text": "At your baptism, the priest immersed you in the water or poured water over you three times and said those very words. Now every time we make the Sign of the Cross, we say them again. In the name of the Father, and of the Son, and of the Holy Spirit. Amen!",
-   "key": "arcas|1.0|At your baptism, the priest immersed you in the water or poured water over you three times and said those very words. Now every time we make the Sign of the Cross, we say them again. In the name of the Father, and of the Son, and of the Holy Spirit. Amen!",
-   "words": [
-    [
-     0.471,
-     0.606,
-     "At"
-    ],
-    [
-     0.615,
-     0.801,
-     "your"
-    ],
-    [
-     0.813,
-     1.259,
-     "baptism,"
-    ],
-    [
-     1.913,
-     2.08,
-     "the"
-    ],
-    [
-     2.091,
-     2.45,
-     "priest"
-    ],
-    [
-     2.473,
-     2.833,
-     "immersed"
-    ],
-    [
-     2.856,
-     3.023,
+     7.707,
+     7.916,
      "you"
     ],
     [
-     3.033,
-     3.2,
-     "in"
-    ],
-    [
-     3.211,
-     3.378,
+     7.929,
+     8.139,
      "the"
     ],
     [
-     3.389,
-     3.684,
-     "water"
+     8.152,
+     8.683,
+     "beloved"
     ],
     [
-     3.703,
-     3.87,
-     "or"
-    ],
-    [
-     3.88,
-     4.175,
-     "poured"
-    ],
-    [
-     4.194,
-     4.49,
-     "water"
-    ],
-    [
-     4.508,
-     4.804,
-     "over"
-    ],
-    [
-     4.823,
-     4.989,
-     "you"
-    ],
-    [
-     5.0,
-     5.231,
-     "three"
-    ],
-    [
-     5.246,
-     5.605,
-     "times"
-    ],
-    [
-     5.628,
-     5.86,
-     "and"
-    ],
-    [
-     5.874,
-     6.105,
-     "said"
-    ],
-    [
-     6.12,
-     6.415,
-     "those"
-    ],
-    [
-     6.434,
-     6.73,
-     "very"
-    ],
-    [
-     6.748,
-     7.044,
-     "words."
-    ],
-    [
-     7.921,
-     8.079,
-     "Now"
-    ],
-    [
-     8.089,
-     8.29,
-     "every"
-    ],
-    [
-     8.303,
-     8.504,
-     "time"
-    ],
-    [
-     8.517,
-     8.631,
-     "we"
-    ],
-    [
-     8.638,
-     8.84,
-     "make"
-    ],
-    [
-     8.852,
-     8.966,
-     "the"
-    ],
-    [
-     8.973,
-     9.175,
-     "Sign"
-    ],
-    [
-     9.188,
-     9.301,
-     "of"
-    ],
-    [
-     9.309,
-     9.423,
-     "the"
-    ],
-    [
-     9.43,
-     9.631,
-     "Cross,"
-    ],
-    [
-     9.644,
-     9.758,
-     "we"
-    ],
-    [
-     9.765,
-     9.923,
-     "say"
-    ],
-    [
-     9.933,
-     10.09,
-     "them"
-    ],
-    [
-     10.1,
-     10.302,
-     "again."
-    ],
-    [
-     11.292,
-     11.408,
-     "In"
-    ],
-    [
-     11.415,
-     11.531,
-     "the"
-    ],
-    [
-     11.538,
-     11.743,
-     "name"
-    ],
-    [
-     11.756,
-     11.872,
-     "of"
-    ],
-    [
-     11.879,
-     11.995,
-     "the"
-    ],
-    [
-     12.002,
-     12.207,
-     "Father,"
-    ],
-    [
-     12.631,
-     12.809,
-     "and"
-    ],
-    [
-     12.821,
-     12.949,
-     "of"
-    ],
-    [
-     12.958,
-     13.086,
-     "the"
-    ],
-    [
-     13.094,
-     13.273,
+     8.717,
+     9.007,
      "Son,"
     ],
     [
-     14.0,
-     14.145,
+     9.503,
+     9.743,
      "and"
     ],
     [
-     14.154,
-     14.259,
-     "of"
-    ],
-    [
-     14.266,
-     14.371,
+     9.758,
+     9.931,
      "the"
     ],
     [
-     14.377,
-     14.603,
-     "Holy"
+     9.942,
+     10.381,
+     "Spirit"
     ],
     [
-     14.618,
-     14.884,
-     "Spirit."
+     10.409,
+     10.582,
+     "in"
     ],
     [
-     15.8,
-     16.117,
-     "Amen!"
+     10.593,
+     10.766,
+     "the"
+    ],
+    [
+     10.777,
+     11.083,
+     "form"
+    ],
+    [
+     11.103,
+     11.276,
+     "of"
+    ],
+    [
+     11.287,
+     11.46,
+     "a"
+    ],
+    [
+     11.471,
+     11.711,
+     "dove"
+    ],
+    [
+     11.726,
+     12.232,
+     "confirmed"
+    ],
+    [
+     12.264,
+     12.437,
+     "the"
+    ],
+    [
+     12.448,
+     12.754,
+     "word\u2019s"
+    ],
+    [
+     12.774,
+     13.279,
+     "certainty."
     ]
    ],
-   "dur": 16.23
+   "dur": 13.57
   },
-  "tap-son": {
-   "text": "Jesus is the Son. Tap the Son on our picture!",
-   "key": "arcas|1.0|Jesus is the Son. Tap the Son on our picture!",
+  "explain-2": {
+   "text": "Jesus, the Son, stood in the water. The Father's voice spoke from heaven and called Jesus his beloved Son. And the Holy Spirit came down like a dove. All three Persons were there at once!",
+   "key": "qwen:storyteller|0.9|Jesus, the Son, stood in the water. The Father's voice spoke from heaven and called Jesus his beloved Son. And the Holy Spirit came down like a dove. All three Persons were there at once!",
    "words": [
     [
-     0.424,
-     0.766,
+     0.745,
+     1.18,
+     "Jesus,"
+    ],
+    [
+     1.207,
+     1.378,
+     "the"
+    ],
+    [
+     1.389,
+     1.626,
+     "Son,"
+    ],
+    [
+     1.641,
+     1.944,
+     "stood"
+    ],
+    [
+     1.963,
+     2.134,
+     "in"
+    ],
+    [
+     2.145,
+     2.316,
+     "the"
+    ],
+    [
+     2.327,
+     2.63,
+     "water."
+    ],
+    [
+     4.28,
+     4.467,
+     "The"
+    ],
+    [
+     4.478,
+     4.881,
+     "Father's"
+    ],
+    [
+     4.907,
+     5.237,
+     "voice"
+    ],
+    [
+     5.258,
+     5.661,
+     "spoke"
+    ],
+    [
+     5.686,
+     6.017,
+     "from"
+    ],
+    [
+     6.038,
+     6.44,
+     "heaven"
+    ],
+    [
+     6.466,
+     6.725,
+     "and"
+    ],
+    [
+     6.741,
+     7.072,
+     "called"
+    ],
+    [
+     7.093,
+     7.567,
      "Jesus"
     ],
     [
-     0.788,
-     0.923,
-     "is"
+     7.597,
+     7.856,
+     "his"
     ],
     [
-     0.932,
-     1.066,
-     "the"
+     7.873,
+     8.347,
+     "beloved"
     ],
     [
-     1.075,
-     1.261,
+     8.377,
+     8.636,
      "Son."
     ],
     [
-     1.913,
-     2.097,
-     "Tap"
+     9.629,
+     9.827,
+     "And"
     ],
     [
-     2.108,
-     2.24,
+     9.839,
+     9.982,
      "the"
     ],
     [
-     2.249,
-     2.432,
-     "Son"
-    ],
-    [
-     2.444,
-     2.576,
-     "on"
-    ],
-    [
-     2.584,
-     2.767,
-     "our"
-    ],
-    [
-     2.779,
-     3.114,
-     "picture!"
-    ]
-   ],
-   "dur": 3.35
-  },
-  "tap-son-recap": {
-   "text": "Who is Jesus? The Father, the Son, or the Holy Spirit?",
-   "key": "arcas|1.0|Who is Jesus? The Father, the Son, or the Holy Spirit?",
-   "words": [
-    [
-     0.497,
-     0.652,
-     "Who"
-    ],
-    [
-     0.662,
-     0.816,
-     "is"
-    ],
-    [
-     0.826,
-     1.22,
-     "Jesus?"
-    ],
-    [
-     1.952,
-     2.144,
-     "The"
-    ],
-    [
-     2.157,
-     2.496,
-     "Father,"
-    ],
-    [
-     2.851,
-     3.043,
-     "the"
-    ],
-    [
-     3.055,
-     3.321,
-     "Son,"
-    ],
-    [
-     3.737,
-     3.849,
-     "or"
-    ],
-    [
-     3.856,
-     3.968,
-     "the"
-    ],
-    [
-     3.975,
-     4.215,
+     9.991,
+     10.299,
      "Holy"
     ],
     [
-     4.231,
-     4.515,
-     "Spirit?"
-    ]
-   ],
-   "dur": 4.79
-  },
-  "lead-4": {
-   "text": "Why does God want us to know he is a Trinity? Because God is love. The Catechism says",
-   "key": "arcas|1.0|Why does God want us to know he is a Trinity? Because God is love. The Catechism says",
-   "words": [
-    [
-     0.497,
-     0.659,
-     "Why"
-    ],
-    [
-     0.669,
-     0.832,
-     "does"
-    ],
-    [
-     0.842,
-     1.004,
-     "God"
-    ],
-    [
-     1.015,
-     1.222,
-     "want"
-    ],
-    [
-     1.235,
-     1.353,
-     "us"
-    ],
-    [
-     1.36,
-     1.477,
-     "to"
-    ],
-    [
-     1.485,
-     1.647,
-     "know"
-    ],
-    [
-     1.657,
-     1.775,
-     "he"
-    ],
-    [
-     1.782,
-     1.899,
-     "is"
-    ],
-    [
-     1.907,
-     2.024,
-     "a"
-    ],
-    [
-     2.032,
-     2.374,
-     "Trinity?"
-    ],
-    [
-     3.319,
-     3.609,
-     "Because"
-    ],
-    [
-     3.627,
-     3.813,
-     "God"
-    ],
-    [
-     3.825,
-     3.96,
-     "is"
-    ],
-    [
-     3.969,
-     4.155,
-     "love."
-    ],
-    [
-     4.711,
-     4.93,
-     "The"
-    ],
-    [
-     4.944,
-     5.834,
-     "Catechism"
-    ],
-    [
-     5.891,
-     6.193,
-     "says"
-    ]
-   ],
-   "dur": 6.23
-  },
-  "quote-4": {
-   "text": "God himself is an eternal exchange of love, Father, Son and Holy Spirit, and he has destined us to share in that exchange.",
-   "key": "arcas|0.9|God himself is an eternal exchange of love, Father, Son and Holy Spirit, and he has destined us to share in that exchange.",
-   "words": [
-    [
-     0.427,
-     0.644,
-     "God"
-    ],
-    [
-     0.658,
-     1.116,
-     "himself"
-    ],
-    [
-     1.145,
-     1.301,
-     "is"
-    ],
-    [
-     1.311,
-     1.468,
-     "an"
-    ],
-    [
-     1.478,
-     1.875,
-     "eternal"
-    ],
-    [
-     1.901,
-     2.539,
-     "exchange"
-    ],
-    [
-     2.58,
-     2.736,
-     "of"
-    ],
-    [
-     2.746,
-     2.963,
-     "love,"
-    ],
-    [
-     2.977,
-     3.254,
-     "Father,"
-    ],
-    [
-     3.271,
-     3.488,
-     "Son"
-    ],
-    [
-     3.502,
-     3.719,
-     "and"
-    ],
-    [
-     3.733,
-     4.07,
-     "Holy"
-    ],
-    [
-     4.091,
-     4.489,
-     "Spirit,"
-    ],
-    [
-     4.514,
-     4.731,
-     "and"
-    ],
-    [
-     4.745,
-     4.901,
-     "he"
-    ],
-    [
-     4.911,
-     5.128,
-     "has"
-    ],
-    [
-     5.142,
-     5.599,
-     "destined"
-    ],
-    [
-     5.629,
-     5.785,
-     "us"
-    ],
-    [
-     5.795,
-     5.952,
-     "to"
-    ],
-    [
-     5.962,
-     6.178,
-     "share"
-    ],
-    [
-     6.192,
-     6.349,
-     "in"
-    ],
-    [
-     6.359,
-     6.576,
-     "that"
-    ],
-    [
-     6.589,
-     7.228,
-     "exchange."
-    ]
-   ],
-   "dur": 7.39
-  },
-  "explain-4": {
-   "text": "The Father, the Son, and the Holy Spirit love each other forever, and God made us to share in that love. When your family shares a meal, helps each other, and forgives, you are living a little bit like the Trinity!",
-   "key": "arcas|1.0|The Father, the Son, and the Holy Spirit love each other forever, and God made us to share in that love. When your family shares a meal, helps each other, and forgives, you are living a little bit like the Trinity!",
-   "words": [
-    [
-     0.436,
-     0.601,
-     "The"
-    ],
-    [
-     0.612,
-     0.903,
-     "Father,"
-    ],
-    [
-     0.922,
-     1.087,
-     "the"
-    ],
-    [
-     1.097,
-     1.326,
-     "Son,"
-    ],
-    [
-     1.34,
-     1.569,
-     "and"
-    ],
-    [
-     1.583,
-     1.748,
-     "the"
-    ],
-    [
-     1.759,
-     2.114,
-     "Holy"
-    ],
-    [
-     2.137,
-     2.555,
+     10.319,
+     10.682,
      "Spirit"
     ],
     [
-     2.582,
-     2.81,
-     "love"
+     10.705,
+     10.958,
+     "came"
     ],
     [
-     2.825,
-     3.053,
-     "each"
+     10.974,
+     11.227,
+     "down"
     ],
     [
-     3.068,
-     3.296,
-     "other"
-    ],
-    [
-     3.311,
-     3.73,
-     "forever,"
-    ],
-    [
-     3.756,
-     3.985,
-     "and"
-    ],
-    [
-     3.999,
-     4.228,
-     "God"
-    ],
-    [
-     4.242,
-     4.534,
-     "made"
-    ],
-    [
-     4.553,
-     4.718,
-     "us"
-    ],
-    [
-     4.728,
-     4.893,
-     "to"
-    ],
-    [
-     4.904,
-     5.132,
-     "share"
-    ],
-    [
-     5.146,
-     5.311,
-     "in"
-    ],
-    [
-     5.322,
-     5.55,
-     "that"
-    ],
-    [
-     5.565,
-     5.793,
-     "love."
-    ],
-    [
-     6.818,
-     6.979,
-     "When"
-    ],
-    [
-     6.989,
-     7.15,
-     "your"
-    ],
-    [
-     7.16,
-     7.455,
-     "family"
-    ],
-    [
-     7.474,
-     7.68,
-     "shares"
-    ],
-    [
-     7.693,
-     7.809,
-     "a"
-    ],
-    [
-     7.817,
-     7.978,
-     "meal,"
-    ],
-    [
-     8.49,
-     8.762,
-     "helps"
-    ],
-    [
-     8.779,
-     8.954,
-     "each"
-    ],
-    [
-     8.965,
-     9.14,
-     "other,"
-    ],
-    [
-     9.602,
-     9.819,
-     "and"
-    ],
-    [
-     9.833,
-     10.23,
-     "forgives,"
-    ],
-    [
-     10.719,
-     10.825,
-     "you"
-    ],
-    [
-     10.832,
-     10.938,
-     "are"
-    ],
-    [
-     10.945,
-     11.174,
-     "living"
-    ],
-    [
-     11.189,
-     11.295,
-     "a"
-    ],
-    [
-     11.302,
-     11.53,
-     "little"
-    ],
-    [
-     11.545,
-     11.692,
-     "bit"
-    ],
-    [
-     11.702,
-     11.89,
+     11.243,
+     11.496,
      "like"
     ],
     [
-     11.902,
-     12.008,
-     "the"
-    ],
-    [
-     12.015,
-     12.325,
-     "Trinity!"
-    ]
-   ],
-   "dur": 12.63
-  },
-  "teach": {
-   "text": "Now you're the teacher! Your class wants to know about the Trinity. Which sentence goes on the board? God is one God in three Persons, there are three Gods, or God is only the Father?",
-   "key": "arcas|1.0|Now you're the teacher! Your class wants to know about the Trinity. Which sentence goes on the board? God is one God in three Persons, there are three Gods, or God is only the Father?",
-   "words": [
-    [
-     0.493,
-     0.647,
-     "Now"
-    ],
-    [
-     0.657,
-     0.811,
-     "you're"
-    ],
-    [
-     0.821,
-     0.932,
-     "the"
-    ],
-    [
-     0.939,
-     1.179,
-     "teacher!"
-    ],
-    [
-     2.149,
-     2.304,
-     "Your"
-    ],
-    [
-     2.314,
-     2.512,
-     "class"
-    ],
-    [
-     2.525,
-     2.766,
-     "wants"
-    ],
-    [
-     2.781,
-     2.893,
-     "to"
-    ],
-    [
-     2.9,
-     3.055,
-     "know"
-    ],
-    [
-     3.065,
-     3.306,
-     "about"
-    ],
-    [
-     3.322,
-     3.434,
-     "the"
-    ],
-    [
-     3.441,
-     3.768,
-     "Trinity."
-    ],
-    [
-     4.749,
-     4.954,
-     "Which"
-    ],
-    [
-     4.967,
-     5.307,
-     "sentence"
-    ],
-    [
-     5.328,
-     5.534,
-     "goes"
-    ],
-    [
-     5.547,
-     5.663,
-     "on"
-    ],
-    [
-     5.67,
-     5.786,
-     "the"
-    ],
-    [
-     5.794,
-     5.999,
-     "board?"
-    ],
-    [
-     6.799,
-     7.038,
-     "God"
-    ],
-    [
-     7.053,
-     7.225,
-     "is"
-    ],
-    [
-     7.236,
-     7.474,
-     "one"
-    ],
-    [
-     7.49,
-     7.728,
-     "God"
-    ],
-    [
-     7.743,
-     7.915,
-     "in"
-    ],
-    [
-     7.926,
-     8.165,
-     "three"
-    ],
-    [
-     8.18,
-     8.617,
-     "Persons,"
-    ],
-    [
-     9.079,
-     9.306,
-     "there"
-    ],
-    [
-     9.32,
-     9.484,
-     "are"
-    ],
-    [
-     9.495,
-     9.722,
-     "three"
-    ],
-    [
-     9.736,
-     10.026,
-     "Gods,"
-    ],
-    [
-     10.541,
-     10.675,
-     "or"
-    ],
-    [
-     10.684,
-     10.87,
-     "God"
-    ],
-    [
-     10.882,
-     11.017,
-     "is"
-    ],
-    [
-     11.025,
-     11.315,
-     "only"
-    ],
-    [
-     11.334,
-     11.468,
-     "the"
-    ],
-    [
-     11.477,
-     11.715,
-     "Father?"
-    ]
-   ],
-   "dur": 11.91
-  },
-  "teach-recap": {
-   "text": "True or false? There are three Gods.",
-   "key": "arcas|1.0|True or false? There are three Gods.",
-   "words": [
-    [
-     0.44,
-     0.672,
-     "True"
-    ],
-    [
-     0.687,
-     0.855,
-     "or"
-    ],
-    [
-     0.865,
-     1.162,
-     "false?"
-    ],
-    [
-     1.871,
-     2.082,
-     "There"
-    ],
-    [
-     2.096,
-     2.248,
-     "are"
-    ],
-    [
-     2.258,
-     2.469,
-     "three"
-    ],
-    [
-     2.482,
-     2.752,
-     "Gods."
-    ]
-   ],
-   "dur": 2.87
-  },
-  "taught": {
-   "text": "Your class learned it! One God in three Persons. You're a great teacher.",
-   "key": "arcas|1.0|Your class learned it! One God in three Persons. You're a great teacher.",
-   "words": [
-    [
-     0.524,
-     0.696,
-     "Your"
-    ],
-    [
-     0.707,
-     0.928,
-     "class"
-    ],
-    [
-     0.942,
-     1.162,
-     "learned"
-    ],
-    [
-     1.176,
-     1.301,
-     "it!"
-    ],
-    [
-     2.134,
-     2.402,
-     "One"
-    ],
-    [
-     2.419,
-     2.687,
-     "God"
-    ],
-    [
-     2.704,
-     2.898,
-     "in"
-    ],
-    [
-     2.91,
-     3.178,
-     "three"
-    ],
-    [
-     3.195,
-     3.686,
-     "Persons."
-    ],
-    [
-     4.499,
-     4.639,
-     "You're"
-    ],
-    [
-     4.648,
-     4.749,
+     11.512,
+     11.655,
      "a"
     ],
     [
-     4.755,
-     4.973,
-     "great"
+     11.664,
+     11.862,
+     "dove."
     ],
     [
-     4.987,
-     5.204,
-     "teacher."
-    ]
-   ],
-   "dur": 5.43
-  },
-  "remember": {
-   "text": "Let's remember! Four quick questions.",
-   "key": "arcas|1.0|Let's remember! Four quick questions.",
-   "words": [
-    [
-     0.574,
-     0.758,
-     "Let's"
+     13.078,
+     13.269,
+     "All"
     ],
     [
-     0.77,
-     1.074,
-     "remember!"
-    ],
-    [
-     2.076,
-     2.245,
-     "Four"
-    ],
-    [
-     2.256,
-     2.473,
-     "quick"
-    ],
-    [
-     2.486,
-     2.938,
-     "questions."
-    ]
-   ],
-   "dur": 3.07
-  },
-  "goodbye": {
-   "text": "Great remembering! One God, three Persons, the Father, the Son, and the Holy Spirit. Next time, we learn about the angels!",
-   "key": "arcas|1.0|Great remembering! One God, three Persons, the Father, the Son, and the Holy Spirit. Next time, we learn about the angels!",
-   "words": [
-    [
-     0.423,
-     0.641,
-     "Great"
-    ],
-    [
-     0.655,
-     1.069,
-     "remembering!"
-    ],
-    [
-     1.939,
-     2.252,
-     "One"
-    ],
-    [
-     2.272,
-     2.585,
-     "God,"
-    ],
-    [
-     2.605,
-     2.918,
+     13.281,
+     13.546,
      "three"
     ],
     [
-     2.938,
-     3.513,
-     "Persons,"
+     13.563,
+     14.048,
+     "Persons"
     ],
     [
-     3.549,
-     3.776,
+     14.079,
+     14.271,
+     "were"
+    ],
+    [
+     14.283,
+     14.548,
+     "there"
+    ],
+    [
+     14.565,
+     14.756,
+     "at"
+    ],
+    [
+     14.768,
+     15.106,
+     "once!"
+    ]
+   ],
+   "dur": 15.246
+  },
+  "dove": {
+   "text": "At Jesus' baptism, the Holy Spirit came down like a what? A dove, a lion, or an eagle?",
+   "key": "qwen:storyteller|0.9|At Jesus' baptism, the Holy Spirit came down like a what? A dove, a lion, or an eagle?",
+   "words": [
+    [
+     0.323,
+     0.52,
+     "At"
+    ],
+    [
+     0.533,
+     1.034,
+     "Jesus'"
+    ],
+    [
+     1.066,
+     1.719,
+     "baptism,"
+    ],
+    [
+     2.149,
+     2.295,
      "the"
     ],
     [
-     3.79,
-     4.19,
-     "Father,"
-    ],
-    [
-     4.216,
-     4.442,
-     "the"
-    ],
-    [
-     4.456,
-     4.77,
-     "Son,"
-    ],
-    [
-     4.79,
-     5.103,
-     "and"
-    ],
-    [
-     5.123,
-     5.349,
-     "the"
-    ],
-    [
-     5.364,
-     5.851,
+     2.305,
+     2.621,
      "Holy"
     ],
     [
-     5.882,
-     6.456,
-     "Spirit."
+     2.641,
+     3.013,
+     "Spirit"
     ],
     [
-     7.395,
-     7.666,
-     "Next"
+     3.037,
+     3.297,
+     "came"
     ],
     [
-     7.683,
-     7.905,
-     "time,"
+     3.313,
+     3.573,
+     "down"
     ],
     [
-     8.019,
-     8.127,
-     "we"
+     3.589,
+     3.849,
+     "like"
     ],
     [
-     8.134,
-     8.283,
-     "learn"
+     3.866,
+     4.012,
+     "a"
     ],
     [
-     8.292,
-     8.524,
-     "about"
+     4.022,
+     4.225,
+     "what?"
     ],
     [
-     8.539,
-     8.646,
+     5.707,
+     5.937,
+     "A"
+    ],
+    [
+     5.952,
+     6.27,
+     "dove,"
+    ],
+    [
+     6.932,
+     7.143,
+     "a"
+    ],
+    [
+     7.157,
+     7.612,
+     "lion,"
+    ],
+    [
+     8.123,
+     8.293,
+     "or"
+    ],
+    [
+     8.304,
+     8.473,
+     "an"
+    ],
+    [
+     8.484,
+     8.784,
+     "eagle?"
+    ]
+   ],
+   "dur": 8.882
+  },
+  "dove-recap": {
+   "text": "At Jesus' baptism, the Holy Spirit came down like a what?",
+   "key": "qwen:storyteller|0.9|At Jesus' baptism, the Holy Spirit came down like a what?",
+   "words": [
+    [
+     0.323,
+     0.52,
+     "At"
+    ],
+    [
+     0.533,
+     1.034,
+     "Jesus'"
+    ],
+    [
+     1.066,
+     1.719,
+     "baptism,"
+    ],
+    [
+     2.149,
+     2.295,
      "the"
     ],
     [
-     8.653,
-     9.009,
+     2.305,
+     2.621,
+     "Holy"
+    ],
+    [
+     2.641,
+     3.013,
+     "Spirit"
+    ],
+    [
+     3.037,
+     3.297,
+     "came"
+    ],
+    [
+     3.313,
+     3.573,
+     "down"
+    ],
+    [
+     3.589,
+     3.849,
+     "like"
+    ],
+    [
+     3.866,
+     4.012,
+     "a"
+    ],
+    [
+     4.022,
+     4.225,
+     "what?"
+    ]
+   ],
+   "dur": 4.659
+  },
+  "lead-3": {
+   "text": "A dove! And when you were baptized, the Trinity was there too. The Catechism says",
+   "key": "qwen:storyteller|0.9|A dove! And when you were baptized, the Trinity was there too. The Catechism says",
+   "words": [
+    [
+     0.702,
+     0.984,
+     "A"
+    ],
+    [
+     1.002,
+     1.394,
+     "dove!"
+    ],
+    [
+     2.195,
+     2.41,
+     "And"
+    ],
+    [
+     2.424,
+     2.64,
+     "when"
+    ],
+    [
+     2.653,
+     2.809,
+     "you"
+    ],
+    [
+     2.819,
+     2.975,
+     "were"
+    ],
+    [
+     2.985,
+     3.499,
+     "baptized,"
+    ],
+    [
+     3.905,
+     4.07,
+     "the"
+    ],
+    [
+     4.08,
+     4.56,
+     "Trinity"
+    ],
+    [
+     4.591,
+     4.819,
+     "was"
+    ],
+    [
+     4.833,
+     5.061,
+     "there"
+    ],
+    [
+     5.075,
+     5.239,
+     "too."
+    ],
+    [
+     6.555,
+     6.718,
+     "The"
+    ],
+    [
+     6.728,
+     7.392,
+     "Catechism"
+    ],
+    [
+     7.434,
+     7.659,
+     "says"
+    ]
+   ],
+   "dur": 8.018
+  },
+  "quote-3": {
+   "text": "Christians are baptized in the name of the Father and of the Son and of the Holy Spirit",
+   "key": "qwen:storyteller|0.81|Christians are baptized in the name of the Father and of the Son and of the Holy Spirit",
+   "words": [
+    [
+     1.003,
+     1.682,
+     "Christians"
+    ],
+    [
+     1.726,
+     1.91,
+     "are"
+    ],
+    [
+     1.921,
+     2.53,
+     "baptized"
+    ],
+    [
+     2.569,
+     2.753,
+     "in"
+    ],
+    [
+     2.765,
+     2.949,
+     "the"
+    ],
+    [
+     2.961,
+     3.286,
+     "name"
+    ],
+    [
+     3.307,
+     3.491,
+     "of"
+    ],
+    [
+     3.503,
+     3.687,
+     "the"
+    ],
+    [
+     3.699,
+     4.024,
+     "Father"
+    ],
+    [
+     4.045,
+     4.3,
+     "and"
+    ],
+    [
+     4.316,
+     4.5,
+     "of"
+    ],
+    [
+     4.512,
+     4.696,
+     "the"
+    ],
+    [
+     4.708,
+     4.963,
+     "Son"
+    ],
+    [
+     4.979,
+     5.234,
+     "and"
+    ],
+    [
+     5.25,
+     5.434,
+     "of"
+    ],
+    [
+     5.446,
+     5.63,
+     "the"
+    ],
+    [
+     5.642,
+     6.038,
+     "Holy"
+    ],
+    [
+     6.064,
+     6.531,
+     "Spirit"
+    ]
+   ],
+   "dur": 6.838
+  },
+  "explain-3": {
+   "text": "At your baptism, the priest immersed you in the water or poured water over you three times and said those very words. Now every time we make the Sign of the Cross, we say them again. In the name of the Father, and of the Son, and of the Holy Spirit. Amen!",
+   "key": "qwen:storyteller|0.9|At your baptism, the priest immersed you in the water or poured water over you three times and said those very words. Now every time we make the Sign of the Cross, we say them again. In the name of the Father, and of the Son, and of the Holy Spirit. Amen!",
+   "words": [
+    [
+     0.526,
+     0.704,
+     "At"
+    ],
+    [
+     0.715,
+     0.961,
+     "your"
+    ],
+    [
+     0.977,
+     1.564,
+     "baptism,"
+    ],
+    [
+     2.097,
+     2.284,
+     "the"
+    ],
+    [
+     2.296,
+     2.699,
+     "priest"
+    ],
+    [
+     2.724,
+     3.127,
+     "immersed"
+    ],
+    [
+     3.153,
+     3.34,
+     "you"
+    ],
+    [
+     3.352,
+     3.539,
+     "in"
+    ],
+    [
+     3.551,
+     3.738,
+     "the"
+    ],
+    [
+     3.75,
+     4.081,
+     "water"
+    ],
+    [
+     4.102,
+     4.289,
+     "or"
+    ],
+    [
+     4.301,
+     4.632,
+     "poured"
+    ],
+    [
+     4.653,
+     4.984,
+     "water"
+    ],
+    [
+     5.005,
+     5.336,
+     "over"
+    ],
+    [
+     5.357,
+     5.544,
+     "you"
+    ],
+    [
+     5.556,
+     5.815,
+     "three"
+    ],
+    [
+     5.832,
+     6.235,
+     "times"
+    ],
+    [
+     6.26,
+     6.519,
+     "and"
+    ],
+    [
+     6.536,
+     6.795,
+     "said"
+    ],
+    [
+     6.812,
+     7.143,
+     "those"
+    ],
+    [
+     7.164,
+     7.495,
+     "very"
+    ],
+    [
+     7.516,
+     7.847,
+     "words."
+    ],
+    [
+     8.745,
+     8.959,
+     "Now"
+    ],
+    [
+     8.973,
+     9.246,
+     "every"
+    ],
+    [
+     9.264,
+     9.537,
+     "time"
+    ],
+    [
+     9.554,
+     9.709,
+     "we"
+    ],
+    [
+     9.719,
+     9.992,
+     "make"
+    ],
+    [
+     10.009,
+     10.164,
+     "the"
+    ],
+    [
+     10.173,
+     10.447,
+     "Sign"
+    ],
+    [
+     10.464,
+     10.619,
+     "of"
+    ],
+    [
+     10.628,
+     10.783,
+     "the"
+    ],
+    [
+     10.793,
+     11.066,
+     "Cross,"
+    ],
+    [
+     11.563,
+     11.687,
+     "we"
+    ],
+    [
+     11.695,
+     11.866,
+     "say"
+    ],
+    [
+     11.877,
+     12.049,
+     "them"
+    ],
+    [
+     12.06,
+     12.279,
+     "again."
+    ],
+    [
+     13.27,
+     13.433,
+     "In"
+    ],
+    [
+     13.444,
+     13.607,
+     "the"
+    ],
+    [
+     13.617,
+     13.906,
+     "name"
+    ],
+    [
+     13.925,
+     14.088,
+     "of"
+    ],
+    [
+     14.099,
+     14.262,
+     "the"
+    ],
+    [
+     14.272,
+     14.561,
+     "Father,"
+    ],
+    [
+     15.148,
+     15.388,
+     "and"
+    ],
+    [
+     15.404,
+     15.577,
+     "of"
+    ],
+    [
+     15.588,
+     15.762,
+     "the"
+    ],
+    [
+     15.773,
+     16.013,
+     "Son,"
+    ],
+    [
+     16.677,
+     16.861,
+     "and"
+    ],
+    [
+     16.872,
+     17.005,
+     "of"
+    ],
+    [
+     17.013,
+     17.146,
+     "the"
+    ],
+    [
+     17.154,
+     17.44,
+     "Holy"
+    ],
+    [
+     17.458,
+     17.794,
+     "Spirit."
+    ],
+    [
+     18.693,
+     19.13,
+     "Amen!"
+    ]
+   ],
+   "dur": 19.264
+  },
+  "tap-son": {
+   "text": "Jesus is the Son. Tap the Son on our picture!",
+   "key": "qwen:storyteller|0.9|Jesus is the Son. Tap the Son on our picture!",
+   "words": [
+    [
+     0.562,
+     1.161,
+     "Jesus"
+    ],
+    [
+     1.2,
+     1.436,
+     "is"
+    ],
+    [
+     1.451,
+     1.687,
+     "the"
+    ],
+    [
+     1.702,
+     2.029,
+     "Son."
+    ],
+    [
+     3.008,
+     3.253,
+     "Tap"
+    ],
+    [
+     3.269,
+     3.446,
+     "the"
+    ],
+    [
+     3.458,
+     3.703,
+     "Son"
+    ],
+    [
+     3.719,
+     3.896,
+     "on"
+    ],
+    [
+     3.908,
+     4.153,
+     "our"
+    ],
+    [
+     4.169,
+     4.619,
+     "picture!"
+    ]
+   ],
+   "dur": 4.784
+  },
+  "tap-son-recap": {
+   "text": "Who is Jesus? The Father, the Son, or the Holy Spirit?",
+   "key": "qwen:storyteller|0.9|Who is Jesus? The Father, the Son, or the Holy Spirit?",
+   "words": [
+    [
+     0.756,
+     0.971,
+     "Who"
+    ],
+    [
+     0.984,
+     1.2,
+     "is"
+    ],
+    [
+     1.213,
+     1.759,
+     "Jesus?"
+    ],
+    [
+     2.817,
+     3.01,
+     "The"
+    ],
+    [
+     3.022,
+     3.362,
+     "Father,"
+    ],
+    [
+     3.384,
+     3.576,
+     "the"
+    ],
+    [
+     3.588,
+     3.855,
+     "Son,"
+    ],
+    [
+     3.872,
+     4.064,
+     "or"
+    ],
+    [
+     4.076,
+     4.269,
+     "the"
+    ],
+    [
+     4.281,
+     4.695,
+     "Holy"
+    ],
+    [
+     4.722,
+     5.21,
+     "Spirit?"
+    ]
+   ],
+   "dur": 5.498
+  },
+  "lead-4": {
+   "text": "Why does God want us to know he is a Trinity? Because God is love. The Catechism says",
+   "key": "qwen:storyteller|0.9|Why does God want us to know he is a Trinity? Because God is love. The Catechism says",
+   "words": [
+    [
+     0.79,
+     0.978,
+     "Why"
+    ],
+    [
+     0.99,
+     1.178,
+     "does"
+    ],
+    [
+     1.19,
+     1.377,
+     "God"
+    ],
+    [
+     1.389,
+     1.63,
+     "want"
+    ],
+    [
+     1.645,
+     1.781,
+     "us"
+    ],
+    [
+     1.789,
+     1.925,
+     "to"
+    ],
+    [
+     1.934,
+     2.122,
+     "know"
+    ],
+    [
+     2.134,
+     2.269,
+     "he"
+    ],
+    [
+     2.278,
+     2.414,
+     "is"
+    ],
+    [
+     2.422,
+     2.558,
+     "a"
+    ],
+    [
+     2.567,
+     2.963,
+     "Trinity?"
+    ],
+    [
+     4.031,
+     4.603,
+     "Because"
+    ],
+    [
+     4.64,
+     5.007,
+     "God"
+    ],
+    [
+     5.03,
+     5.296,
+     "is"
+    ],
+    [
+     5.313,
+     5.68,
+     "love."
+    ],
+    [
+     6.808,
+     6.971,
+     "The"
+    ],
+    [
+     6.981,
+     7.645,
+     "Catechism"
+    ],
+    [
+     7.687,
+     7.912,
+     "says"
+    ]
+   ],
+   "dur": 8.271
+  },
+  "quote-4": {
+   "text": "God himself is an eternal exchange of love, Father, Son and Holy Spirit, and he has destined us to share in that exchange.",
+   "key": "qwen:storyteller|0.81|God himself is an eternal exchange of love, Father, Son and Holy Spirit, and he has destined us to share in that exchange.",
+   "words": [
+    [
+     0.38,
+     0.456,
+     "God"
+    ],
+    [
+     0.461,
+     0.623,
+     "himself"
+    ],
+    [
+     0.634,
+     0.689,
+     "is"
+    ],
+    [
+     0.692,
+     0.748,
+     "an"
+    ],
+    [
+     0.751,
+     0.892,
+     "eternal"
+    ],
+    [
+     0.901,
+     1.127,
+     "exchange"
+    ],
+    [
+     1.141,
+     1.196,
+     "of"
+    ],
+    [
+     1.2,
+     1.277,
+     "love,"
+    ],
+    [
+     1.55,
+     3.298,
+     "Father,"
+    ],
+    [
+     4.227,
+     4.583,
+     "Son"
+    ],
+    [
+     4.606,
+     4.961,
+     "and"
+    ],
+    [
+     4.984,
+     5.537,
+     "Holy"
+    ],
+    [
+     5.572,
+     6.224,
+     "Spirit,"
+    ],
+    [
+     6.651,
+     6.863,
+     "and"
+    ],
+    [
+     6.876,
+     7.029,
+     "he"
+    ],
+    [
+     7.039,
+     7.251,
+     "has"
+    ],
+    [
+     7.265,
+     7.712,
+     "destined"
+    ],
+    [
+     7.741,
+     7.894,
+     "us"
+    ],
+    [
+     7.903,
+     8.056,
+     "to"
+    ],
+    [
+     8.066,
+     8.278,
+     "share"
+    ],
+    [
+     8.292,
+     8.445,
+     "in"
+    ],
+    [
+     8.454,
+     8.666,
+     "that"
+    ],
+    [
+     8.68,
+     9.304,
+     "exchange."
+    ]
+   ],
+   "dur": 9.426
+  },
+  "explain-4": {
+   "text": "The Father, the Son, and the Holy Spirit love each other forever, and God made us to share in that love. When your family shares a meal, helps each other, and forgives, you are living a little bit like the Trinity!",
+   "key": "qwen:storyteller|0.9|The Father, the Son, and the Holy Spirit love each other forever, and God made us to share in that love. When your family shares a meal, helps each other, and forgives, you are living a little bit like the Trinity!",
+   "words": [
+    [
+     0.715,
+     0.936,
+     "The"
+    ],
+    [
+     0.95,
+     1.342,
+     "Father,"
+    ],
+    [
+     1.734,
+     1.957,
+     "the"
+    ],
+    [
+     1.972,
+     2.281,
+     "Son,"
+    ],
+    [
+     2.634,
+     2.826,
+     "and"
+    ],
+    [
+     2.838,
+     2.976,
+     "the"
+    ],
+    [
+     2.985,
+     3.284,
+     "Holy"
+    ],
+    [
+     3.303,
+     3.654,
+     "Spirit"
+    ],
+    [
+     3.677,
+     3.869,
+     "love"
+    ],
+    [
+     3.881,
+     4.073,
+     "each"
+    ],
+    [
+     4.085,
+     4.277,
+     "other"
+    ],
+    [
+     4.289,
+     4.641,
+     "forever,"
+    ],
+    [
+     5.214,
+     5.433,
+     "and"
+    ],
+    [
+     5.447,
+     5.666,
+     "God"
+    ],
+    [
+     5.68,
+     5.96,
+     "made"
+    ],
+    [
+     5.978,
+     6.137,
+     "us"
+    ],
+    [
+     6.147,
+     6.305,
+     "to"
+    ],
+    [
+     6.315,
+     6.534,
+     "share"
+    ],
+    [
+     6.548,
+     6.707,
+     "in"
+    ],
+    [
+     6.717,
+     6.936,
+     "that"
+    ],
+    [
+     6.95,
+     7.169,
+     "love."
+    ],
+    [
+     8.424,
+     8.636,
+     "When"
+    ],
+    [
+     8.649,
+     8.86,
+     "your"
+    ],
+    [
+     8.874,
+     9.261,
+     "family"
+    ],
+    [
+     9.285,
+     9.555,
+     "shares"
+    ],
+    [
+     9.572,
+     9.725,
+     "a"
+    ],
+    [
+     9.734,
+     9.946,
+     "meal,"
+    ],
+    [
+     10.368,
+     10.691,
+     "helps"
+    ],
+    [
+     10.711,
+     10.918,
+     "each"
+    ],
+    [
+     10.932,
+     11.139,
+     "other,"
+    ],
+    [
+     11.463,
+     11.679,
+     "and"
+    ],
+    [
+     11.692,
+     12.087,
+     "forgives,"
+    ],
+    [
+     12.7,
+     12.824,
+     "you"
+    ],
+    [
+     12.832,
+     12.956,
+     "are"
+    ],
+    [
+     12.964,
+     13.231,
+     "living"
+    ],
+    [
+     13.248,
+     13.372,
+     "a"
+    ],
+    [
+     13.38,
+     13.647,
+     "little"
+    ],
+    [
+     13.664,
+     13.836,
+     "bit"
+    ],
+    [
+     13.847,
+     14.066,
+     "like"
+    ],
+    [
+     14.08,
+     14.204,
+     "the"
+    ],
+    [
+     14.212,
+     14.574,
+     "Trinity!"
+    ]
+   ],
+   "dur": 15.089
+  },
+  "teach": {
+   "text": "Now you're the teacher! Your class wants to know about the Trinity. Which sentence goes on the board? God is one God in three Persons, there are three Gods, or God is only the Father?",
+   "key": "qwen:storyteller|0.9|Now you're the teacher! Your class wants to know about the Trinity. Which sentence goes on the board? God is one God in three Persons, there are three Gods, or God is only the Father?",
+   "words": [
+    [
+     0.614,
+     0.857,
+     "Now"
+    ],
+    [
+     0.873,
+     1.116,
+     "you're"
+    ],
+    [
+     1.132,
+     1.307,
+     "the"
+    ],
+    [
+     1.319,
+     1.697,
+     "teacher!"
+    ],
+    [
+     2.621,
+     2.789,
+     "Your"
+    ],
+    [
+     2.799,
+     3.014,
+     "class"
+    ],
+    [
+     3.027,
+     3.288,
+     "wants"
+    ],
+    [
+     3.305,
+     3.426,
+     "to"
+    ],
+    [
+     3.434,
+     3.601,
+     "know"
+    ],
+    [
+     3.612,
+     3.873,
+     "about"
+    ],
+    [
+     3.89,
+     4.011,
+     "the"
+    ],
+    [
+     4.018,
+     4.372,
+     "Trinity."
+    ],
+    [
+     5.515,
+     5.765,
+     "Which"
+    ],
+    [
+     5.781,
+     6.195,
+     "sentence"
+    ],
+    [
+     6.221,
+     6.471,
+     "goes"
+    ],
+    [
+     6.487,
+     6.629,
+     "on"
+    ],
+    [
+     6.638,
+     6.779,
+     "the"
+    ],
+    [
+     6.788,
+     7.039,
+     "board?"
+    ],
+    [
+     8.066,
+     8.35,
+     "God"
+    ],
+    [
+     8.369,
+     8.574,
+     "is"
+    ],
+    [
+     8.587,
+     8.871,
+     "one"
+    ],
+    [
+     8.89,
+     9.174,
+     "God"
+    ],
+    [
+     9.192,
+     9.397,
+     "in"
+    ],
+    [
+     9.41,
+     9.695,
+     "three"
+    ],
+    [
+     9.713,
+     10.234,
+     "Persons,"
+    ],
+    [
+     10.673,
+     10.983,
+     "there"
+    ],
+    [
+     11.003,
+     11.227,
+     "are"
+    ],
+    [
+     11.242,
+     11.552,
+     "three"
+    ],
+    [
+     11.572,
+     11.968,
+     "Gods,"
+    ],
+    [
+     12.235,
+     12.397,
+     "or"
+    ],
+    [
+     12.407,
+     12.632,
+     "God"
+    ],
+    [
+     12.646,
+     12.808,
+     "is"
+    ],
+    [
+     12.818,
+     13.167,
+     "only"
+    ],
+    [
+     13.19,
+     13.352,
+     "the"
+    ],
+    [
+     13.362,
+     13.649,
+     "Father?"
+    ]
+   ],
+   "dur": 13.856
+  },
+  "teach-recap": {
+   "text": "True or false? There are three Gods.",
+   "key": "qwen:storyteller|0.9|True or false? There are three Gods.",
+   "words": [
+    [
+     0.302,
+     0.561,
+     "True"
+    ],
+    [
+     0.578,
+     0.765,
+     "or"
+    ],
+    [
+     0.777,
+     1.107,
+     "false?"
+    ],
+    [
+     1.725,
+     2.031,
+     "There"
+    ],
+    [
+     2.051,
+     2.272,
+     "are"
+    ],
+    [
+     2.286,
+     2.592,
+     "three"
+    ],
+    [
+     2.612,
+     3.003,
+     "Gods."
+    ]
+   ],
+   "dur": 3.184
+  },
+  "taught": {
+   "text": "Your class learned it! One God in three Persons. You're a great teacher.",
+   "key": "qwen:storyteller|0.9|Your class learned it! One God in three Persons. You're a great teacher.",
+   "words": [
+    [
+     0.682,
+     0.878,
+     "Your"
+    ],
+    [
+     0.891,
+     1.141,
+     "class"
+    ],
+    [
+     1.157,
+     1.407,
+     "learned"
+    ],
+    [
+     1.423,
+     1.565,
+     "it!"
+    ],
+    [
+     2.667,
+     2.97,
+     "One"
+    ],
+    [
+     2.989,
+     3.291,
+     "God"
+    ],
+    [
+     3.311,
+     3.529,
+     "in"
+    ],
+    [
+     3.543,
+     3.845,
+     "three"
+    ],
+    [
+     3.865,
+     4.419,
+     "Persons."
+    ],
+    [
+     5.254,
+     5.45,
+     "You're"
+    ],
+    [
+     5.463,
+     5.604,
+     "a"
+    ],
+    [
+     5.613,
+     5.918,
+     "great"
+    ],
+    [
+     5.938,
+     6.243,
+     "teacher."
+    ]
+   ],
+   "dur": 6.353
+  },
+  "remember": {
+   "text": "Let's remember! Four quick questions.",
+   "key": "qwen:storyteller|0.9|Let's remember! Four quick questions.",
+   "words": [
+    [
+     0.74,
+     1.056,
+     "Let's"
+    ],
+    [
+     1.076,
+     1.597,
+     "remember!"
+    ],
+    [
+     2.774,
+     3.008,
+     "Four"
+    ],
+    [
+     3.023,
+     3.322,
+     "quick"
+    ],
+    [
+     3.341,
+     3.965,
+     "questions."
+    ]
+   ],
+   "dur": 4.231
+  },
+  "goodbye": {
+   "text": "Great remembering! One God, three Persons, the Father, the Son, and the Holy Spirit. Next time, we learn about the angels!",
+   "key": "qwen:storyteller|0.9|Great remembering! One God, three Persons, the Father, the Son, and the Holy Spirit. Next time, we learn about the angels!",
+   "words": [
+    [
+     0.478,
+     0.741,
+     "Great"
+    ],
+    [
+     0.758,
+     1.256,
+     "remembering!"
+    ],
+    [
+     1.998,
+     2.324,
+     "One"
+    ],
+    [
+     2.345,
+     2.67,
+     "God,"
+    ],
+    [
+     3.387,
+     3.666,
+     "three"
+    ],
+    [
+     3.684,
+     4.196,
+     "Persons,"
+    ],
+    [
+     4.545,
+     4.771,
+     "the"
+    ],
+    [
+     4.785,
+     5.185,
+     "Father,"
+    ],
+    [
+     5.583,
+     5.822,
+     "the"
+    ],
+    [
+     5.838,
+     6.169,
+     "Son,"
+    ],
+    [
+     6.654,
+     6.806,
+     "and"
+    ],
+    [
+     6.816,
+     6.926,
+     "the"
+    ],
+    [
+     6.933,
+     7.169,
+     "Holy"
+    ],
+    [
+     7.184,
+     7.462,
+     "Spirit."
+    ],
+    [
+     8.474,
+     8.785,
+     "Next"
+    ],
+    [
+     8.805,
+     9.06,
+     "time,"
+    ],
+    [
+     9.077,
+     9.221,
+     "we"
+    ],
+    [
+     9.23,
+     9.43,
+     "learn"
+    ],
+    [
+     9.443,
+     9.754,
+     "about"
+    ],
+    [
+     9.774,
+     9.918,
+     "the"
+    ],
+    [
+     9.927,
+     10.405,
      "angels!"
     ]
    ],
-   "dur": 9.23
+   "dur": 10.522
   }
  }
 }

@@ -34,6 +34,8 @@
   // A rock cave with a wooden lean-to in front (East and West both: the icon's cave, the crèche's stable), straw, a
   // lantern; the shepherds' field to the right with their fire; hills and the little town behind; a starry sky.
   SETS["bethlehem-cave"] = function (THREE, scene) {
+    // an owl crosses the night sky now and then; nothing on the ground, the cave is full already
+    const beasts = root.LessonCore.critters(THREE, scene, [{ kind: "owl", from: [-6, 4.2, -3.5], to: [7, 3.8, -4.5], first: 8, every: 33 }]);
     scene.background = new THREE.Color("#0b1233");
     scene.fog = new THREE.Fog("#0b1233", 11, 30);
     const box = (w, h, d, color, x, y, z, o = {}) => {
@@ -229,6 +231,7 @@
         "sky.glory": { fade: 1.2, set(k) { skyMat.uniforms.glory.value = k; } },
       },
       tick(t, idle) {
+        beasts(idle);
         const f = 1 + Math.sin(idle * 7.1) * 0.05 + Math.sin(idle * 13.3) * 0.03;
         lantern.intensity = 0.9 * f; lanternHalo.material.uniforms.amt.value = 0.7 * f;
         lanternGlass.material.emissive.setRGB(0.76 * f, 0.48 * f, 0.16 * f);
@@ -370,7 +373,8 @@
   // ───────── the set: a family's room on Holy Eve (Christmas Eve) ─────────
   // A warm room at night: wooden floor, two walls, a window with the first star, an icon shelf with a lamp. The Holy
   // Eve table (the holy-eve-table prop) goes on the `table` mark; the family stands round it.
-  SETS["holy-eve"] = function (THREE, scene) {
+  SETS["holy-eve"] = function (THREE, scene, opts = {}) {
+    const L = +opts.table || 1.6;                          // the table's length (the prop's `len` must match): 1.6 (his pick, Dec 19: as long as the regular dinner table), or 2.4 for a big family
     scene.background = new THREE.Color("#2a2030");
     const box = (w, h, d, color, x, y, z, o = {}) => {
       const { cast, ...mo } = o;
@@ -383,6 +387,7 @@
     box(3.625, 3, 0.12, wall, -0.9875, 1.5, -2.2); box(1.025, 3, 0.12, wall, 2.2875, 1.5, -2.2);
     box(0.95, 1.225, 0.12, wall, 1.3, 0.6125, -2.2); box(0.95, 0.825, 0.12, wall, 1.3, 2.5875, -2.2);
     box(0.12, 3, 4.6, "#dcc294", -2.75, 1.5, 0);
+    box(0.12, 3, 4.6, "#dcc294", 2.75, 1.5, 0, { cast: false });          // the right wall (the long table's wide shot sees it)
     box(5.6, 0.12, 0.14, "#8a5a32", 0, 0.12, -2.13, { cast: false });
     // the window: the same world outside as every room's (core outside(): hills, trees, night sky), and the first star
     root.LessonCore.outside(THREE, scene, { x: 1.3, z: -2.3, day: 0 });
@@ -401,6 +406,21 @@
     scene.add(new THREE.HemisphereLight("#ffe0c0", "#2a2030", 0.5));
     const key = new THREE.PointLight("#ffc87a", 0.9, 7, 1.3); key.position.set(0.2, 2.4, 0.6); key.castShadow = true; scene.add(key);
     scene.add(new THREE.AmbientLight("#4a3a50", 0.3));
+    // a full Eastern Catholic home (his notes, Dec 18 and 19: like a YouTuber's set): the icon corner, a gold cross
+    // picture, holy water by the door, an embroidered rug, a sideboard under the window, a bookcase, a fern, wall lamps by the
+    // window; and stools for a family of any size (furnish.supper)
+    const { furnish } = root.LessonCore;
+    const sup = furnish.supper(THREE, scene, opts, { cx: 0, cz: -0.75, len: L, depth: 0.64 });
+    furnish.rug(THREE, scene, 0, -0.68, L + 1.5, 2.2, { colors: ["#1e1a1a", "#efe6d2", "#a8222a"] });   // red, black and white, like his embroidery
+    furnish.bookcase(THREE, scene, -2.685, -0.45, { w: 0.9, h: 1.6, seed: 4, face: Math.PI / 2, top: "flowers" });
+    furnish.shelf(THREE, scene, 0.1, 1.62, -2.135, 0.8, { seed: 6 });
+    furnish.holyPicture(THREE, scene, 0.1, 2.25, -2.135, { kind: "cross", w: 0.26 });
+    furnish.photo(THREE, scene, -0.47, 1.95, -2.127, { w: 0.18, h: 0.24, seed: 1 });
+    furnish.clock(THREE, scene, -1.95, 1.85, -2.135);
+    furnish.sideboard(THREE, scene, 1.3, -2.135, { w: 1.05, seed: 2 });       // under the window
+    furnish.plant(THREE, scene, 2.35, -1.8, { kind: "fern", size: 1.15, pot: "#e8e0cc" });
+    furnish.holyWater(THREE, scene, -2.685, 1.3, 0.75, { face: Math.PI / 2 });
+    for (const x of [0.52, 2.08]) furnish.sconce(THREE, scene, x, 1.85, -2.135);   // wall lamps beside the window
     return {
       marks: {
         table: { pos: [0, 0, -0.75] },
@@ -409,13 +429,16 @@
         mom: { pos: [0.5, 0, -1.8], face: -0.25 },
         kid: { pos: [-1.05, 0, -0.75], face: 1.25 },     // at the ends of the table, not in front of Mom and Dad (his note)
         sis: { pos: [1.15, 0, -0.75], face: -1.25 },
+        ...sup.marks,                                    // dad-seat, mom-seat, kid-seat, sis-seat; back-1…, end-l, end-r, front-1… (pose: sit)
       },
       shots: {
-        wide: { pos: [0.2, 1.55, 2.7], look: [0, 0.7, -0.8] },
+        wide: L > 2 ? { pos: [0.15, 1.9, 3.6], look: [0, 0.7, -0.8] } : { pos: [0.2, 1.55, 2.7], look: [0, 0.7, -0.8] },   // further back for the long table
         "table-close": { pos: [0.3, 1.3, 1.1], look: [0.1, 0.5, -0.8] },
         "table-straw": { pos: [0.1, 0.62, 0.45], look: [0, 0.42, -0.4] },
         window: { pos: [0.95, 1.6, -0.3], look: [1.3, 1.75, -2.1] },
       },
+      solids: [...sup.solids, [-2.53, -0.45, 0.32, 0.92, 1.75], [1.3, -1.95, 1.09, 0.4, 0.7], [2.35, -1.8, 0.5, 0.5, 0.7]],
+      solidNames: [...sup.solidNames, "the bookcase", "the sideboard", "the fern"],
       parts: {},
       tick(t, idle) { const f = 1 + Math.sin(idle * 2.1) * 0.15; starGlow.material.uniforms.amt.value = 0.8 * f; lampGlow.material.uniforms.amt.value = 0.7 + Math.sin(idle * 5.3) * 0.08; star.material.emissiveIntensity = f; },
     };
@@ -423,13 +446,16 @@
 
   // The Holy Eve table (his draft's holy-eve-table): a white linen cloth with straw peeking out under it, a candle
   // (a tap lights it), bread and bowls for the meatless supper.
-  PROPS["holy-eve-table"] = function (THREE, { glow, Vox, tint }) {
+  PROPS["holy-eve-table"] = function (THREE, { glow, Vox, tint, spec }) {
     const V = 0.04, group = new THREE.Group(), t = new Vox();
+    const X0 = -Math.round((+spec?.len || 1.6) / V / 2), X1 = -X0 - 1;         // `len` in meters: 1.6 (his pick), 2.4 for a big family
     const wood = tint("#6e4a2a", 0.06), linen = (x, y, z) => (hash(x, y, z) < 0.5 ? "#f4f1ea" : "#ebe6dc");
-    for (const [x, z] of [[-11, -6], [10, -6], [-11, 5], [10, 5]]) t.box(x, 0, z, x + 1, 11, z + 1, wood);
-    t.box(-13, 12, -8, 12, 12, 7, linen);                                   // the cloth on the top
-    for (let x = -13; x <= 12; x++) for (let y = 8; y <= 11; y++) { t.set(x, y, -8, linen); t.set(x, y, 7, linen); }   // hanging down
-    for (let z = -8; z <= 7; z++) for (let y = 8; y <= 11; y++) { t.set(-13, y, z, linen); t.set(12, y, z, linen); }
+    for (const [x, z] of [[X0 + 2, -6], [X1 - 2, -6], [X0 + 2, 5], [X1 - 2, 5]]) t.box(x, 0, z, x + 1, 11, z + 1, wood);
+    t.box(X0, 12, -8, X1, 12, 7, linen);                                   // the cloth on the top
+    for (let x = X0; x <= X1; x++) for (let y = 8; y <= 11; y++) { t.set(x, y, -8, linen); t.set(x, y, 7, linen); }   // hanging down
+    for (let z = -8; z <= 7; z++) for (let y = 8; y <= 11; y++) { t.set(X0, y, z, linen); t.set(X1, y, z, linen); }
+    for (let k = 1; X1 - k * 12 > 12; k++) for (const sx of [-1, 1]) { const bx = sx * (k * 12 + 4);                    // a longer table: more bowls
+      t.box(bx - 2, 13, -1, bx + 1, 13, 2, "#8a6a4a"); t.box(bx - 2, 14, -1, bx - 2, 14, 2, "#8a6a4a"); t.box(bx + 1, 14, -1, bx + 1, 14, 2, "#8a6a4a"); t.box(bx - 1, 14, 0, bx, 14, 1, k % 2 ? "#b5803a" : "#7a9a4a"); }
     // bread (a round braided loaf), two bowls, a dish
     t.box(-3, 13, -3, 2, 14, 2, "#c98a3e"); t.box(-2, 15, -2, 1, 15, 1, "#d99a4c"); t.set(-1, 16, 0, "#e0a85a");
     t.box(-10, 13, -5, -7, 13, -2, "#8a6a4a"); t.box(-10, 14, -5, -10, 14, -2, "#8a6a4a"); t.box(-7, 14, -5, -7, 14, -2, "#8a6a4a"); t.box(-9, 14, -4, -8, 14, -3, "#b5803a");
@@ -443,8 +469,8 @@
     for (let i = 0; i < 60; i++) {
       const side = i % 4, u = hash(i, 1, 5) * 2 - 1, len = 0.05 + hash(i, 2, 5) * 0.07;
       const m = new THREE.Mesh(new THREE.BoxGeometry(len, 0.007, 0.007), strawMat);
-      if (side < 2) { m.position.set(u * 0.48, 0.47, (side ? -1 : 1) * (0.33 + len * 0.3)); m.rotation.y = Math.PI / 2 + (hash(i, 3, 5) - 0.5) * 1.2; }
-      else { m.position.set((side === 2 ? 1 : -1) * (0.53 + len * 0.3), 0.47, u * 0.3); m.rotation.y = (hash(i, 3, 5) - 0.5) * 1.2; }
+      if (side < 2) { m.position.set(u * (X1 * V - 0.02), 0.47, (side ? -1 : 1) * (0.33 + len * 0.3)); m.rotation.y = Math.PI / 2 + (hash(i, 3, 5) - 0.5) * 1.2; }
+      else { m.position.set((side === 2 ? 1 : -1) * (X1 * V + 0.05 + len * 0.3), 0.47, u * 0.3); m.rotation.y = (hash(i, 3, 5) - 0.5) * 1.2; }
       m.rotation.z = (hash(i, 4, 5) - 0.5) * 0.5; m.position.y -= hash(i, 6, 5) * 0.03;
       group.add(m);
     }

@@ -10,6 +10,9 @@ end are exact), pauses for commas are found in the sound, and the words in betwe
 A speaker with no underscore (apollo, helena: his picks, Dec 16) is Cloudflare's Aura-2 voice, the one the website uses,
 fetched from Watch & Sing's own /api/tts; `respell: {Catechism: Kat-uh-kiz-um}` changes only what it is sent, the
 lesson's words stay as written. (Kokoro voices look like am_michael, af_bella.)
+A speaker qwen:<name> (his picks, Dec 18: qwen:storyteller at speed 0.9 for a man; storyteller-lively was too much, qwen:presenter-woman for a woman) is
+Qwen3-TTS on his Mac, copied from the clip three/voices/<name>.wav: free and local. three/qwen_say.py makes it, with the
+Python of the Qwen setup in ~/catechism-voices (or $QWEN_TTS_DIR); respell works for it as for Aura.
 Ported from the Advent sample's make_data.py."""
 import io, json, os, re, subprocess, sys, tempfile, urllib.parse, urllib.request, wave
 
@@ -18,6 +21,8 @@ import yaml
 
 GAP, LEAD, RATE = 0.32, 0.15, 24000       # silence between sentences, before the first one; Kokoro's (and Aura's) sample rate
 AURA = os.environ.get("AURA_TTS", "https://angelio.org/watch/api/tts")
+QWEN = os.environ.get("QWEN_TTS_DIR", os.path.expanduser("~/catechism-voices"))
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def clean(t):
@@ -116,7 +121,8 @@ def main():
     v = lesson.get("voice") or {}
     speaker, speed = v.get("speaker", "am_michael"), float(v.get("speed", 1.0))
     say_as = {w.lower(): ipa for w, ipa in (v.get("say_as") or {}).items()}
-    aura = "_" not in speaker
+    qwen = speaker.startswith("qwen:")
+    aura = "_" not in speaker and not qwen
     respell = v.get("respell") or {}
     tts = os.path.join(here, "tts")
     os.makedirs(tts, exist_ok=True)
@@ -125,7 +131,7 @@ def main():
     old = book.get("lines") or {}
 
     def used(text):
-        if aura:
+        if aura or qwen:
             return {w: r for w, r in respell.items() if re.search(rf"\b{re.escape(w)}\b", text, re.I)}
         return {w: ipa for w, ipa in say_as.items() if re.search(rf"\b{re.escape(w)}\b", text, re.I)}
 
@@ -140,11 +146,46 @@ def main():
     print(f"{len(lines)} lines: {sum(1 for n, _, _ in lines if mine(n))} in your voice, {len(keep)} already made, {len(todo)} to make")
 
     k = None
-    if todo and (not aura or os.path.exists(os.path.join(models, "kokoro-v1.0.int8.onnx"))):   # Aura: Kokoro only to weigh words
+    if todo and (not (aura or qwen) or os.path.exists(os.path.join(models, "kokoro-v1.0.int8.onnx"))):   # Aura: Kokoro only to weigh words
         from kokoro_onnx import Kokoro
         k = Kokoro(os.path.join(models, "kokoro-v1.0.int8.onnx"), os.path.join(models, "voices-v1.0.bin"))
 
+    def respelled(sent):
+        for w, r in used(sent).items():
+            sent = re.sub(rf"\b{re.escape(w)}\b", r, sent, flags=re.I)
+        return sent
+
+    made = {}
+    if qwen and todo:   # every sentence in one run, so the model loads once
+        clip = os.path.join(HERE, "voices", speaker[5:] + ".wav")
+        py = os.path.join(QWEN, ".venv", "bin", "python")
+        if not os.path.exists(py):
+            sys.exit(f"The Qwen voice isn't set up on this Mac: {py} is missing.")
+        want = sorted({respelled(x) for _, t, _ in todo for x in sentences(t)})
+        print(f"Qwen: {len(want)} sentences in {speaker[5:]}'s voice", flush=True)
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run([py, "-I", os.path.join(HERE, "qwen_say.py"), QWEN, clip, d], input=json.dumps(want), text=True, check=True)
+            for n, x in enumerate(want):
+                with wave.open(os.path.join(d, f"{n}.wav")) as w:
+                    made[x] = (w.getframerate(), w.readframes(w.getnframes()), w.getsampwidth())
+
+    def level(x):
+        x = x / max(np.abs(x).max(), 1e-6) * 0.55                 # a steady level (×1.6 below)…
+        r = float(np.sqrt(np.mean(x ** 2)))
+        if r < 0.099:                                             # …and as loud as Helena on average (Arcas is peaky):
+            x = np.tanh(x * min(0.099 / max(r, 1e-6), 2.0) * 1.6 / 0.95) * 0.95 / 1.6   # lift it, rounding off the peaks
+        return x
+
     def speak(sent, sp):
+        if qwen:                                                  # Qwen has no speed: slow it after, pitch kept (atempo)
+            sr, raw, width = made[respelled(sent)]
+            if abs(sp - 1) > 0.01:
+                raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", f"s{8 * width}le", "-ar", str(sr), "-ac", "1", "-i", "-",
+                                      "-af", f"atempo={sp}", "-f", f"s{8 * width}le", "-"], input=raw, capture_output=True, check=True).stdout
+            x = np.frombuffer(raw, np.int16 if width == 2 else np.int32).astype(np.float32) / (32768 if width == 2 else 2 ** 31)
+            if sr != RATE:
+                x = np.interp(np.arange(0, len(x), sr / RATE), np.arange(len(x)), x).astype(np.float32)
+            return level(x), RATE
         if aura:
             said = sent
             for w, r in used(sent).items():
@@ -154,11 +195,7 @@ def main():
             with urllib.request.urlopen(req, timeout=60) as r, wave.open(io.BytesIO(r.read())) as w:
                 sr, ch, x = w.getframerate(), w.getnchannels(), np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
             x = x[::ch] if ch > 1 else x
-            x = x / max(np.abs(x).max(), 1e-6) * 0.55                 # a steady level (×1.6 below)…
-            r = float(np.sqrt(np.mean(x ** 2)))
-            if r < 0.099:                                             # …and as loud as Helena on average (Arcas is peaky):
-                x = np.tanh(x * min(0.099 / max(r, 1e-6), 2.0) * 1.6 / 0.95) * 0.95 / 1.6   # lift it, rounding off the peaks
-            return x, sr
+            return level(x), sr
         if not used(sent):
             return k.create(sent, voice=speaker, speed=sp, lang="en-us")
         ph = k.tokenizer.phonemize(sent, "en-us")

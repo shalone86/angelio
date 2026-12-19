@@ -10,7 +10,7 @@ number: 2
 watch_id: what-is-philips-fast-3d             # its own place in Watch & Sing; `replaces: what-is-philips-fast` would put it over the old video
 kits: [philips-fast, east, believe]   # the wreath and the giving street; the Byzantine church; the family's supper
 kicker: How We Celebrate · Philip's Fast
-voice: { speaker: helena }
+voice: { speaker: "qwen:presenter-woman" }   # his pick, Dec 18: local Qwen (was Aura Helena)
 music:
   song: veni-emmanuel
   volume: 0.08
@@ -72,8 +72,8 @@ stage:
         # the Divine Liturgy: altar boys with ripidia, and the parish standing in neat rows
         server-l: { body: east-server, figure: east-server-ripidion-idle, mark: server-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
         server-r: { body: east-server, figure: east-server-ripidion-idle, mark: server-r, look: { hair: "#c08a4a", eyes: "#2a1a10", skin: "#e8b890" } }
-        gma-ch:   { body: grandmother, figure: grandmother-idle, mark: row1-b, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
-        gpa-ch:   { body: grandfather, figure: grandfather-idle, mark: row1-a, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
+        gma-ch:   { body: grandmother, figure: grandmother-idle, mark: row1-b, look: { eyes: "#2a1a10", skin: "#e8c0a0", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        gpa-ch:   { body: grandfather, figure: grandfather-idle, mark: row1-a, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }   # a shirt of his own (his note, Dec 19: it was the bare marker color)
         man-ch:   { body: man, figure: man-idle, mark: row2-d, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#4a4a5a", belt: "#2a2020", shoes: "#2a2020" } }
         woman-ch: { body: woman, figure: woman-idle, mark: row2-a, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
         girl-ch:  { body: child-girl, figure: child-girl-idle, mark: row2-b, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#c04a7a", shoes: "#2a2020" } }
@@ -81,15 +81,20 @@ stage:
         tetrapod: { kit: tetrapod, mark: tetrapod, image: nativity }   # the feast's icon on the tetrapod
     supper:
       set: family
+      table: 2.4   # his note, Dec 19: a big family, different in every video. Here: Mom, Dad, four kids, Grandma, and a monk invited to supper
       cast:
-        dad-home: { body: man-beard, figure: man-beard-idle, mark: dad, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
-        mom-home: { body: woman, figure: woman-idle, mark: mom, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        kid-home: { body: child, figure: child-idle, mark: kid, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c0262d", shoes: "#3a2a20" } }
-        sis-home: { body: child-girl, figure: child-girl-idle, mark: sis, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0b632", shoes: "#3a2a20" } }
+        dad-home: { body: man-beard, figure: man-beard-idle, mark: dad-seat, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" }, pose: sit }
+        mom-home: { body: woman, figure: woman-idle, mark: mom-seat, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" }, pose: sit }
+        kid-home: { body: child, figure: child-idle, mark: back-1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c0262d", shoes: "#3a2a20" }, pose: sit }
+        sis-home: { body: child-girl, figure: child-girl-idle, mark: back-4, bow: "#c0262d", look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0b632", shoes: "#3a2a20" }, pose: sit }
+        monk-home: { body: man, figure: monk-idle, mark: end-l, pose: sit, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }   # a monk invited to supper
+        gma-home: { body: grandmother, figure: grandmother-idle, mark: end-r, pose: sit, look: { eyes: "#2a1a10", skin: "#e8c0a0", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        tot-home: { body: child, figure: child-idle, mark: front-1, pose: sit, size: 0.68, streaks: 4, look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#f0b632", shoes: "#3a2a20" } }
+        lil-home: { body: child-girl, figure: child-girl-idle, mark: front-2, pose: sit, size: 0.72, streaks: 5, bow: "#f4efe2", look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a5ac2", shoes: "#3a2a20" } }
     street:
       set: giving
       cast:
-        man:      { body: man, figure: old-man-idle, mark: man, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#c89060" } }
+        man:      { body: man, figure: old-man-idle, mark: man, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#c89060", shirt: "#7a5a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }   # a coat of his own (his note, Dec 19)
         kid-out:  { body: child, figure: child-idle, mark: kid, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c0262d", shoes: "#3a2a20" } }
         mom-out:  { body: woman, figure: woman-idle, mark: mom, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
 

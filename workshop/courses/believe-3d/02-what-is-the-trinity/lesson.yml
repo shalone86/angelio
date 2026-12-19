@@ -12,7 +12,8 @@ excerpt: >-
 kits: [believe, latin]
 kicker: What We Believe · Lesson 2
 voice:                        # Cloudflare's Aura-2 voice, as on the website (his pick, Dec 16: Arcas for men, Helena for women)
-  speaker: arcas
+  speaker: "qwen:storyteller"       # his pick, Dec 18: local Qwen, slowed a little (was Aura Arcas)
+  speed: 0.9
 music:
   song: holy-god
   volume: 0.08
@@ -48,11 +49,16 @@ stage:
         dad-font: { body: man, figure: man-idle, mark: dad, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#2f5fae", shoes: "#2a1a10" } }
     family:
       set: family
+      table: 2.4   # his note, Dec 19: a big family, different in every video. Here: Mom, Dad, five kids (one a teen) and Grandpa
       cast:
-        dad-home: { body: man-beard, figure: man-beard-idle, mark: dad, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#4f9a48", belt: "#4a2c1a", shoes: "#4a2c1a" } }
-        mom-home: { body: woman, figure: woman-idle, mark: mom, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c0262d", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        kid-home: { body: child, figure: child-idle, mark: kid, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
-        sis-home: { body: child-girl, figure: child-girl-idle, mark: sis, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0b632", shoes: "#3a2a20" } }
+        dad-home: { body: man-beard, figure: man-beard-idle, mark: dad-seat, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#4f9a48", belt: "#4a2c1a", shoes: "#4a2c1a" }, pose: sit }
+        mom-home: { body: woman, figure: woman-idle, mark: mom-seat, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c0262d", belt: "#4a2c1a", shoes: "#3a2a20" }, pose: sit }
+        kid-home: { body: child, figure: child-idle, mark: back-1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" }, pose: sit }
+        sis-home: { body: child-girl, figure: child-girl-idle, mark: back-4, bow: "#f4efe2", look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0b632", shoes: "#3a2a20" }, pose: sit }
+        gpa-home: { body: grandfather, figure: grandfather-idle, mark: end-l, pose: sit, poses: { sheet: old-man-poses }, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        big-sis-home: { body: woman, figure: woman-idle, mark: end-r, pose: sit, size: 0.88, streaks: 6, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3a78c2", belt: "#4a2c1a", shoes: "#3a2a20" } }   # a teen: the grown-up's model, a little smaller
+        tot-home: { body: child, figure: child-idle, mark: front-1, pose: sit, size: 0.68, streaks: 7, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        lil-home: { body: child-girl, figure: child-girl-idle, mark: front-2, pose: sit, size: 0.74, streaks: 8, bow: "#c0262d", look: { hair: "#8a5a2a", eyes: "#2a1a10", skin: "#f0c69a", dress: "#e88aa8", shoes: "#3a2a20" } }
 
 sections:
   - id: title

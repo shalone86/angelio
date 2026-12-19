@@ -112,7 +112,7 @@ test("every 3D lesson opens and plays: its words, cues, rooms, marks and props",
     assert.deepEqual(notes, [], `${where}: a cue's words aren't in its line`);
     const C = loadCore(kitNames(info.lesson));
     const tl = C.compile(lesson); // throws on a cue word that isn't in the line, a wrong pose, a question with no right answer
-    const set = C.SETS[lesson.stage.set]?.(fakeThree(), fakeThree());
+    const set = C.SETS[lesson.stage.set]?.(fakeThree(), fakeThree(), lesson.stage);   // the room is built from its spec (table, cast seats)
     assert.ok(set, `${where}: no room "${lesson.stage.set}"`);
     const props = {};
     for (const [name, p] of Object.entries(lesson.stage.props ?? {})) {
@@ -126,7 +126,7 @@ test("every 3D lesson opens and plays: its words, cues, rooms, marks and props",
     // away scenes (`stage.away`, cut to with `go:`): their own rooms, shots and parts
     const away = {};
     for (const [name, a] of Object.entries(lesson.stage.away ?? {})) {
-      away[name] = C.SETS[a.set]?.(fakeThree(), fakeThree()); assert.ok(away[name], `${where}: no room "${a.set}" for away scene ${name}`);
+      away[name] = C.SETS[a.set]?.(fakeThree(), fakeThree(), a); assert.ok(away[name], `${where}: no room "${a.set}" for away scene ${name}`);
       for (const [pn, p] of Object.entries(a.props ?? {})) {                     // props there, on that scene's marks
         assert.ok(C.PROPS[p.kit], `${where}: prop ${pn} has no kit "${p.kit}"`);
         assert.ok(away[name].marks[p.mark], `${where}: prop ${pn} stands on no mark "${p.mark}" in ${a.set}`);

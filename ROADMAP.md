@@ -164,6 +164,14 @@ saints, popes and seasonal extras beyond that are a bonus shelf. Music stays ope
   since the 3D lessons are made in code, side series are cheap: Feasts and Fasts, East and West (Midnight Mass, the Easter
   Vigil, Ash Wednesday (Latin), Clean Monday and Great Lent with the Lenten bows), A Walk Through the Divine Liturgy, and
   A Walk Through the Mass. In `workshop/plan/videos.yml` (courses feasts, liturgy-walk, mass-walk).
+- **A host for each section, and a "whole Catechism" place (owner, Dec 19, 2026; a note, to work out with him later):**
+  - Each section of the Catechism series gets its own host: What We Believe, How We Worship, How We Live, How We Pray,
+    and Church History (the five courses in `workshop/plan/videos.yml`). Sometimes the host is a monk or a nun.
+  - Watch & Sing gets a new tab for learning the whole Catechism in order. Like Today's Lesson, parents should reach it
+    in one tap from the Watch page, and maybe from the home page too.
+  - It also gets its own section, like courses: each section of the Catechism is a course of its own.
+  - Supper scenes show big families (at least 2 adults and 4 kids, a different family in each video, sometimes
+    grandparents or a priest, monk or nun as a guest): `docs/3d-tricks.md`.
 - **"Is it pagan?" videos (owner, Dec 4, 2026):** three new 2–3 minute videos, any age, to send anyone who says a feast is
   pagan: Christmas (first, as soon as it's ready: Tom Schmidt's 2026 find that Victorinus had December 25 from a bishop
   who died about 251, before Rome's sun temple), Halloween (All Hallows' Eve, the vigil of All Saints) and Easter (Pascha
