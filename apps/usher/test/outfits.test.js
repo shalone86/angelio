@@ -83,14 +83,13 @@ test("sw.js precaches outfits.js + kit/unlocks.js and nave.js implements all out
   for (const o of OUTFITS.slice(1)) {
     assert.ok(nave.includes(`"${o.id}"`), `nave.js missing outfitId "${o.id}"`);
   }
-  for (const u of USHERS) {
-    assert.ok(nave.includes(`${u.id}:`) || nave.includes(`"${u.id}":`), `nave.js UL missing usher "${u.id}"`);
-  }
+  for (const u of USHERS) assert.ok(u.model?.length === 4, `${u.id} has no model in ushers.js (nave.js reads it)`);
+  assert.ok(nave.includes("usherById(id)") && nave.includes("outfitMap(who, outfit)"));
   assert.match(nave, /if \(woman\)\s*\{/, "ladies church hats/veils stay gated to women & girls");
 });
 
 test("USHERS provides paired man/boy and woman/girl variants for every usher role", () => {
-  assert.equal(USHERS.length, 8);
+  assert.equal(USHERS.length, 12); // (the four paired roles, then four more with their own tests/ushers.test.js)
   const pairs = [
     ["usher", "usher-woman"],
     ["young", "young-girl"],

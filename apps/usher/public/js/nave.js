@@ -10,6 +10,8 @@ import { createWalker, tagWalk, showWalk } from "./kit/walk.js";
 import { turnToward } from "./kit/steer.js";
 import { ROWS, SEATS, pewOf, lanesOf } from "./usher.js";
 import { outfitById } from "./outfits.js";
+import { dressChurch } from "./church-dress.js";
+import { usherById, usherLook, outfitMap } from "./ushers.js";
 import {
   SEASON, altarVox, tabernacleVox, lampVox, amboVox, chairVox, credenceVox,
   buildSegmentedWall, addStainedGlassToWall, buildCrucifix,
@@ -216,7 +218,7 @@ export const pewEnd = (pew, two = false) => { const { row, side } = pewOf(pew), 
 export const TWO = { blue: { color: "#2f7de1", home: -7, axis: -2.2 }, red: { color: "#e0453f", home: 7, axis: 2.2 } };
 export const doorOffsets2 = (n) => doorOffsets(n).map(([x, z]) => [x * 0.55, z]);
 
-export function createNave(canvas, { models = {}, rite = "roman", night = false, usherId = "usher", speed = 1, two = false, usherIds = {}, speeds = {}, outfitId = "classic", seats = SEATS }) {
+export function createNave(canvas, { models = {}, rite = "roman", night = false, usherId = "usher", speed = 1, two = false, usherIds = {}, speeds = {}, outfitId = "classic", seats = SEATS, churchStyle = "plain", feast = null }) {
   const outfit = outfitById(outfitId);
   const BYZ = rite === "byzantine";
   const THREE = window.THREE;
@@ -234,7 +236,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   const later = (sec) => new Promise((done) => (sec > 0 ? timers.push({ at: time + sec, done }) : done()));
 
   // ── light and the room (Roman: latin.js pieces & stained glass; Byzantine: 3-tier iconostasis, sanctuary & Voxel Relief Mystical Supper) ──
-  scene.add(new THREE.HemisphereLight(BYZ ? "#ffe8c8" : "#fff4e0", BYZ ? "#4a3020" : "#5a4a40", night ? 0.38 : 0.85));
+  const hemi = new THREE.HemisphereLight(BYZ ? "#ffe8c8" : "#fff4e0", BYZ ? "#4a3020" : "#5a4a40", night ? 0.38 : 0.85); scene.add(hemi);
   const sun = new THREE.DirectionalLight(BYZ ? "#ffe8c8" : "#ffe6c0", night ? 0.12 : 0.45); sun.position.set(-30, 50, 30); scene.add(sun);
   const W = naveW(seats), backZ = FRONT_Z + ROWS * ROW_GAP;
   const royal = [], deacon = [];
@@ -383,6 +385,9 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
     const glow = block(len + 0.6, 0.3, 4, cx, 4.3, first.z + 0.4, new THREE.MeshBasicMaterial({ color: "#ffd75e", transparent: true, opacity: 0, depthWrite: false })); pewGlow.push(glow);
   }
 
+  // ── the church dressed (church-dress.js): the stage's feast (always) and the equipped "Your church" look, added on top ──
+  const dress = dressChurch(THREE, scene, { rite, seats, feast: feast ?? (night ? "adoration" : null), style: churchStyle, lights: { hemi, sun } });
+
   // ── his models, each person in their own colors ──
   const meshFor = (spec, look) => {
     const name = typeof spec === "string" ? spec : spec.slug;
@@ -528,16 +533,6 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   // you: the usher (his server stands in until the usher's poses are made)
   // which usher you picked (ushers.js): his models when he makes them, stand-ins until then
   // (two players: each can pick their own usher, `usherIds: {blue, red}`, each with its own walking speed in `speeds`)
-  const UL = {
-    usher: ["usher", "server", 1.06, false],
-    "usher-woman": ["usher-woman", "woman", 1.05, true],
-    young: ["usher-young", "child", 0.89, false],
-    "young-girl": ["usher-young-girl", "child-girl", 0.89, true],
-    experienced: ["usher-old", "grandfather", 1.02, false],
-    "experienced-woman": ["usher-old-woman", "grandmother", 1.01, true],
-    respected: ["usher-respected", "man", 1.06, false],
-    "respected-woman": ["usher-respected-woman", "woman", 1.05, true],
-  };
   /** An outfit's pieces on ONE frame of a pose (`a`: where that frame's shoulders, chest, back and head are, from fitOf), so
    * they bob with the body and sit on it instead of floating in the head (his check on a phone, Dec 2026). */
   function attachUsherOutfit(g, fit, { woman = false, a = STANDIN_FIT } = {}) {
@@ -627,19 +622,11 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   /** Each frame of each of a person's poses (or the stand-in), with where its body is: for things worn that move with them. */
   const framesOf = (a) => Object.values(a.poses).flatMap((pm) => (pm.userData.frames?.length ? pm.userData.frames : [pm]).map((fr) => ({ fr, at: fr.userData.fit ?? STANDIN_FIT })));
   const mkUsher = (id = usherId) => {
-    const U = UL[id] ?? UL.usher;
-    const woman = !!U[3];
-    const look = { ...randomLook(), shirt: outfit.coat, dress: outfit.coat, belt: outfit.trim, shoes: outfit.shoes };
-    if (woman) look.dress = outfit.coat;
-    if (outfit.id !== "classic") {
-      look.voxelMap = {
-        "#111111": outfit.coat, "#dddddd": outfit.vest, "#3399cc": outfit.pants,
-        "#ffcc99": outfit.coat, "#ff9966": outfit.coat, "#777777": outfit.vest,
-        "#ff9999": outfit.trim, "#ffcccc": outfit.shoes,
-      };
-    }
-    const u = actor({ idle: [`${U[0]}-idle`, `${U[1]}-idle`, `${U[1]}-walk`, woman ? "woman-idle" : "server-idle"], walk: [`${U[0]}-walk`, `${U[1]}-walk`, woman ? "woman-walk" : "server-walk"],
-      point: [`${U[0]}-point`, `${U[0]}-idle`, `${U[1]}-idle`, `${U[1]}-walk`, woman ? "woman-idle" : "server-idle"] }, look, U[2], outfit.coat);
+    const who = usherById(id), U = who.model, woman = !!U[3];
+    const look = { ...usherLook(who, outfit), voxelMap: outfitMap(who, outfit) }; // (one fixed look per usher: the card picture, the close-up and play show the same person)
+    const stand = /woman/.test(U[1]) || /girl|mother/.test(U[1]) ? "woman" : "server"; // the stand-in until his model exists
+    const u = actor({ idle: [`${U[0]}-idle`, `${U[1]}-idle`, `${U[1]}-walk`, `${stand}-idle`], walk: [`${U[0]}-walk`, `${U[1]}-walk`, `${stand}-walk`],
+      point: [`${U[0]}-point`, `${U[0]}-idle`, `${U[1]}-idle`, `${U[1]}-walk`, `${stand}-idle`] }, look, U[2], outfit.coat);
     for (const { fr, at } of framesOf(u)) attachUsherOutfit(fr, outfit, { woman, a: at });
     return u;
   };
@@ -865,7 +852,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
       sp.s.material.opacity = 0.8 * Math.max(0, 1 - sp.life / 2.6);
       if (sp.life >= 2.6) { scene.remove(sp.s); sp.s.material.dispose(); smoke.splice(smoke.indexOf(sp), 1); }
     }
-    pewGlow.forEach((m) => { m.material.opacity = m.userData.on ? 0.35 + 0.2 * Math.sin(time * 5) : 0; });
+    pewGlow.forEach((m, id) => { m.material.opacity = m.userData.on ? 0.35 + 0.2 * Math.sin(time * 5) : hinted.has(id) ? 0.7 + 0.25 * Math.sin(time * 4) : 0; });
     for (const d of royal) { d.open += ((doorsOpen ? 1 : 0) - d.open) * Math.min(1, dt * 2.5); d.pivot.rotation.y = -d.side * d.open * 1.5; }
     for (const d of deacon) { d.open += ((deaconOpen.has(d.side) ? 1 : 0) - d.open) * Math.min(1, dt * 3.5); d.pivot.rotation.y = -d.side * d.open * 1.55; }
     if (camTo) { camT = Math.min(1, camT + dt / 1.3); const k = camT * camT * (3 - 2 * camT), mix = {}; for (const n of Object.keys(camTo)) mix[n] = camFrom[n] + (camTo[n] - camFrom[n]) * k; setCam(mix); if (camT >= 1) camTo = null; }
@@ -874,9 +861,13 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
       const u = laneFor().usher.g.position, ang = 0.4 + closeT * 0.5;
       cam.position.set(u.x + Math.sin(ang) * 15, u.y + 8, u.z + Math.cos(ang) * 15); cam.lookAt(u.x, u.y + 4.2, u.z);
     }
+    dress.update(time, dt);
     R.render(scene, cam);
   }
   let closeT = null;
+  const hinted = new Set(); // the pews the Sacristan knows have room for the whole family (they glow, app.js)
+  /** The Sacristan's glow: these pews have room for the whole family. */
+  const hintPews = (ids) => { hinted.clear(); for (const id of ids) hinted.add(id); };
   /** The camera close up on the usher (the style pop-up, app.js). */
   function closeUp() { camTo = null; cam.clearViewOffset(); cam.updateProjectionMatrix(); closeT = 0; }
   /** Which pew is under a point on the screen, or null. */
@@ -897,6 +888,6 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
 
   /** Where each pew's button goes on screen: just beyond its wall end, at seat height. */
   const pewButton = (pew) => { const s = seatSpot(pew, seats - 1); return screenOf(s.x + (s.x < 0 ? -4.2 : 4.2), 2.5, s.z); };
-  return { update, resize, closeUp, pick, sync, family, walkTo, walkHome, personLeave, procession, pewButton, screenOf, stayers, usherAt: (side) => { const u = laneFor(side).usher; return screenOf(u.g.position.x, 11, u.g.position.z); },
-    pewScreen: (pew) => { const s = seatSpot(pew, 2); return screenOf(s.x, 6, s.z); }, hasModels: () => Object.keys(models), dispose: () => { R.dispose(); R.forceContextLoss?.(); } };
+  return { update, resize, closeUp, hintPews, pick, sync, family, walkTo, walkHome, personLeave, procession, pewButton, screenOf, stayers, usherAt: (side) => { const u = laneFor(side).usher; return screenOf(u.g.position.x, 11, u.g.position.z); },
+    pewScreen: (pew) => { const s = seatSpot(pew, 2); return screenOf(s.x, 6, s.z); }, hasModels: () => Object.keys(models), dispose: () => { dress.dispose(); R.dispose(); R.forceContextLoss?.(); } };
 }

@@ -1,6 +1,6 @@
 # Mass Usher upgrade pass (WIP)
 
-**Status (Dec 19):** planned; he picked three parts (question box): cards, churches dressed for feasts + looks to earn, more ushers. Sit animation and new churches are already in (his words): leave them. Building on `claude/intelligent-mendel-zw4z4h`. **Next step:** build A + B, review page (`docs/wip/usher-review/`), his answers, ask before main.
+**Status (Dec 19):** part A built (cards, 12 ushers, Play together rows; pictures `usher-after-*.png`); he picked three parts (question box): cards, churches dressed for feasts + looks to earn, more ushers. Sit animation and new churches are already in (his words): leave them. Building on `claude/intelligent-mendel-zw4z4h`. **Next step:** build A + B, review page (`docs/wip/usher-review/`), his answers, ask before main.
 
 Before: `usher-before-home.png`, `usher-before-play.png`.
 

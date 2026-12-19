@@ -43,6 +43,12 @@ export async function charTiles() {
   // Bell Tower: the ten ringers (each one's own model, in the look the game's portrait uses)
   const { RINGERS } = await import("../apps/belltower/public/js/ringers.js");
   for (const r of RINGERS) out.push({ app: "belltower", id: r.id, name: r.name, vox: `${r.slug}-idle`, look: r.look });
+  // Mass Usher: the usher cards (each one's model, or the stand-in until it exists, in the fixed look and Parish Classic's coat), and the ten outfits on the man and the woman usher
+  const { USHERS, usherLook, outfitMap } = await import("../apps/usher/public/js/ushers.js");
+  const { OUTFITS } = await import("../apps/usher/public/js/outfits.js");
+  const usherVox = (u) => [`${u.model[0]}-idle`, `${u.model[1]}-idle`, u.woman ? "woman-idle" : "server-idle"].find((n) => voxFile(n));
+  for (const u of USHERS) out.push({ app: "usher", id: u.id, name: u.name, vox: usherVox(u), look: usherLook(u, OUTFITS[0]) });
+  for (const o of OUTFITS) for (const who of [USHERS[0], USHERS[1]]) out.push({ app: "usher", id: `outfit-${o.id}${who.woman ? "-w" : ""}`, name: `${o.name}`, vox: usherVox(who), look: usherLook(who, o), map: outfitMap(who, o) });
   return out;
 }
 
@@ -51,7 +57,7 @@ export function tileSvg(t) {
   if (t.sticker) return fs.readFileSync(path.join(STICKERS, `${t.sticker}.svg`), "utf8");
   const f = voxFile(t.vox);
   if (!f) throw new Error(`no model ${t.vox}`);
-  return renderVoxSvg(fs.readFileSync(f), { name: t.name, look: t.look });
+  return renderVoxSvg(fs.readFileSync(f), { name: t.name, look: t.look, map: t.map });
 }
 export const tilePath = (t) => path.join(ROOT, "apps", t.app, "public/img/chars", `${t.id}.svg`);
 

@@ -233,7 +233,7 @@ function project(x, y, z) {
   return [rx, -(y * CP - rz * SP)]; // [screenX, svgY]
 }
 
-export function renderVoxSvg(voxBytes, { name, look, vestment, rawColor = false, outsideOnly = false }) {
+export function renderVoxSvg(voxBytes, { name, look, vestment, rawColor = false, outsideOnly = false, map }) {
   const vox = readVox(voxBytes);
   const { size: [sx, sy, sz], voxels } = vox.frames[0];
   const filled = new Set(voxels.map(([x, y, z]) => `${x},${y},${z}`));
@@ -258,7 +258,7 @@ export function renderVoxSvg(voxBytes, { name, look, vestment, rawColor = false,
     const y = mvz + 0.5;
     const z = -(mvy - sy / 2 + 0.5);
     const rawHex = vox.palette[c] ?? "#ff00ff";
-    const baseHex = rawColor ? rawHex : recolor(rawHex, look, vestment);
+    const baseHex = rawColor ? rawHex : (rawHex.toLowerCase() === "#00ff00" ? look?.skin : undefined) ?? map?.[rawHex.toLowerCase()] ?? recolor(rawHex, look, vestment); // `map`: an outfit's colors (the game's voxelMap)
     const depth = x * CAM.x + y * CAM.y + z * CAM.z;
     return { mvx, mvy, mvz, x, y, z, baseHex, depth };
   }).sort((a, b) => a.depth - b.depth);
@@ -297,7 +297,7 @@ export function renderVoxSvg(voxBytes, { name, look, vestment, rawColor = false,
 
   const footY = fmt(maxY * scale + oy);
   const shadowRx = fmt(Math.min(20, Math.max(10, (w * scale) * 0.44)));
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>${name}</title><ellipse cx="32" cy="${footY}" rx="${shadowRx}" ry="3.2" fill="#0f172a" opacity="0.16"/>${body}</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>${String(name).replace(/&/g, "&amp;")}</title><ellipse cx="32" cy="${footY}" rx="${shadowRx}" ry="3.2" fill="#0f172a" opacity="0.16"/>${body}</svg>\n`;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
