@@ -41,5 +41,12 @@
  "grandfather-idle": 1,
  "grandfather-walk": 2,
  "grandmother-idle": 2,
- "grandmother-walk": 2
+ "grandmother-walk": 2,
+ "child-poses": 4,
+ "child-girl-poses": 4,
+ "man-poses": 4,
+ "man-beard-poses": 4,
+ "woman-poses": 4,
+ "grandfather-poses": 4,
+ "grandmother-poses": 4
 }

@@ -8,7 +8,7 @@ if (!out) throw new Error("node build.mjs <out-dir> [before-commit]");
 const here = path.dirname(new URL(import.meta.url).pathname), repo = path.resolve(here, "../../.."), JS = "apps/candles/public/js";
 const put = (f, data) => { fs.mkdirSync(path.dirname(path.join(out, f)), { recursive: true }); fs.writeFileSync(path.join(out, f), data); };
 // every game file the church draws with (not the screens: app.js, start.js, the kit's UI)
-const NEED = (f) => /^(church|church-kit|game|looks|vox|stages|season|racks|helpers|decor|decor-kit|decor-props|rack-shapes)\.js$|^kit\/(steer|walk|vary)\.js$/.test(f);
+const NEED = (f) => /^(church|church-kit|game|looks|vox|stages|season|racks|helpers|bow|decor|decor-kit|decor-props|rack-shapes)\.js$|^kit\/(steer|walk|vary)\.js$/.test(f);
 for (const f of execSync(`git -C ${repo} ls-tree -r --name-only ${before} ${JS}`).toString().trim().split("\n").map((p) => p.slice(JS.length + 1)).filter(NEED))
   put(`before/js/${f}`, execSync(`git -C ${repo} show ${before}:${JS}/${f}`, { maxBuffer: 1 << 24 }));
 const walk = (d, base = d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name), base) : [path.relative(base, path.join(d, e.name))]));

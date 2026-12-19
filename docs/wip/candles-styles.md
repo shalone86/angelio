@@ -1,9 +1,9 @@
 # Candle Rack: styles, church decor and helpers (started Dec 18, 2026)
 
-**Status (Dec 19):** built on branch `claude/intelligent-mendel-zw4z4h`, NOT on main. `npm test`: all 24 pass. Waiting for his answers on the review page:
-https://claude.ai/artifact/WYo3pCBWnAE8pzc97ZWrYg (artifact `ef4974d7-7f14-4941-82c0-15b41278f9d9`, version `1797641139-f6b9`; source `docs/wip/candles-review/`,
-`node docs/wip/candles-review/build.mjs docs/wip/candles-review/dist origin/main`, then publish every file in `dist/`).
-**Next step:** apply his answers, then ask before pushing to main (merge main first, set sw VERSIONs above both).
+**Status (Dec 19, later):** his review answers are all built on branch `claude/intelligent-mendel-zw4z4h`, NOT on main. `npm test`: all 24 pass.
+Review page updated to show them: https://claude.ai/artifact/WYo3pCBWnAE8pzc97ZWrYg (artifact `ef4974d7-7f14-4941-82c0-15b41278f9d9`, version `1797643497-5bc4`;
+source `docs/wip/candles-review/`, `node docs/wip/candles-review/build.mjs docs/wip/candles-review/dist origin/main`, then publish the files in `dist/`).
+**Next step:** ask him before pushing to main (merge main first, set sw VERSIONs above both). Then picoparish ROADMAP, then the next game.
 **Built:** 20 styles that decorate the church (`decor.js`, `decor-kit.js`, `decor-props.js`, `rack-shapes.js`), Your helper (8, `helpers.js`, perks in `game.js`),
 six more people who pray (`pray-*`), one-row pickers. New people are on the checklist, diorama and stickers; the crib, Mary statue and grotto are now diorama pieces + stickers + checklist (`hub/public/games/diorama/church-props.js`; tree, Advent wreath and manger already existed as Seasons items). Style tiles show little candles in the glass colors (`racks.js`). Classic dust cut to 8 faint specks.
 **Not checked:** a full round with a chosen helper, perks timed in the browser, a real phone, 10 styles in the Byzantine church and 14 in the chapel by eye.
@@ -18,7 +18,7 @@ six more people who pray (`pray-*`), one-row pickers. New people are on the chec
 - **Menu:** one row + grid. Earning: fine.
 - **Ideas, all yes:** every game's picker gets its own icon; tree, crib, Mary's statue, Advent wreath, grotto into the diorama and stickers;
   a helper for two players; candles in the rack's color on the menu tile.
-- Being applied now (two helpers); then check, test, update the review page, ask before main.
+- All applied (kneel: `bow.js`; two players: blue side = chosen helper, red side = the priest, perk shared).
 
 ## What's there now (`candles-before.png`: the 10 styles, in order)
 
