@@ -202,8 +202,8 @@ sections:
     ask:
       choose:
         - { text: "At the Christmas Vigil, we keep watch in the night and sing, God is with us!", say: we keep watch }
-        - { text: At the Christmas Vigil, we sleep all night long., say: sleep all night }
-        - { text: At the Christmas Vigil, we open presents in church., say: open presents }
+        - { text: We sleep all night long., say: sleep all night }
+        - { text: We open presents in church., say: open presents }
       answer: 1
       write: board
       hold: 4.4
