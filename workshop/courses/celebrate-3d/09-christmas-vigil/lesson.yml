@@ -1,0 +1,272 @@
+# What Is the Christmas Vigil? A 3D click-along (three/README.md), made Dec 19, 2026 from the checklist entry
+# `what-is-the-christmas-vigil` (his pick: the Byzantine night of Christmas gets its own lesson, after Midnight Mass).
+# The prayer corner is home base; cut-aways: the cave at Bethlehem, a family's Holy Supper, the Byzantine church at
+# midnight, and one look into a Latin church. No intro or outro; computer voice until he records.
+title: What Is the Christmas Vigil?
+slug: what-is-the-christmas-vigil
+status: draft
+course: celebrate-3d
+number: 9
+watch_id: what-is-the-christmas-vigil-3d
+kits: [christmas, east, latin, midnight-mass]   # the cave and the Holy Supper (christmas), the Byzantine church (east), Midnight Mass (latin, midnight-mass)
+kicker: How We Celebrate · Christmas
+voice: { speaker: "qwen:storyteller", speed: 0.9 }   # the storyteller man (Dad teaches)
+music: { song: veni-emmanuel, volume: 0.08 }         # O Come, O Come, Emmanuel: "God is with us"
+thumb:
+  bg: ["#1a1440", "#3a2a7a", "#7a4ab0"]
+  cam: [0.10, 0.28, 1.0]
+  hero:
+    - { kit: tetrapod, pos: [0, 0, 0], scale: 0.9, image: nativity }
+
+images:
+  nativity: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
+
+stage:
+  set: prayer-corner
+  cast:                       # his characters (`figure:`), dressed with `look`
+    dad: { body: man-beard, figure: man-beard-idle, mark: lectern-side, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", shirt: "#7a2f3a", belt: "#2a2020", shoes: "#2a2020" } }
+    kid: { body: child, figure: child-idle, mark: rug, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", shirt: "#2f6a4a", shoes: "#2a2020" } }
+    s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c0262d", shoes: "#3a2a20" } }
+    s2:  { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#3f6fb0", shoes: "#3a2a20" } }
+  props:
+    home-star: { kit: night-star, mark: window }
+    icon:      { kit: picture-frame, mark: icon, image: nativity }
+    board:     { kit: chalkboard, mark: board, title: The Christmas Vigil, hidden: true }
+  touch: [[mom-w, "a pew"], [dad-w, "a pew"], [kid-w, "a pew"], [sis-w, "a pew"], [gma-w, "a pew"], [gpa-w, "a pew"], [man-w, "a pew"], [woman-w, "a pew"], [priest-w, the altar], [priest-w, the tabernacle], [priest-w, the sanctuary lamp]]
+  away:                       # whole scenes the lesson cuts to (`go:`), and back (`go: home`)
+    cave:
+      set: bethlehem-cave
+      cast:
+        mary:   { body: woman, figure: mary-idle, mark: mary-side, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        joseph: { body: man-beard, figure: joseph-idle, mark: joseph-side, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
+        baby:   { body: child, figure: baby-lying-idle, mark: baby, size: 0.55, glow: "#ffe7a8", look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
+      props:
+        manger: { kit: manger, mark: manger, baby: false }
+        ox:     { kit: ox, mark: ox }
+        donkey: { kit: donkey, mark: donkey }
+    eve:
+      set: holy-eve
+      table: 2.4   # a big family, different in every video (his note). Here: Dad, Mom, both grandparents, two kids
+      cast:
+        dad-eve: { body: man-beard, figure: man-beard-idle, mark: dad-seat, pose: sit, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", shirt: "#7a2f3a", belt: "#2a2020", shoes: "#2a2020" } }
+        mom-eve: { body: woman, figure: woman-idle, mark: mom-seat, pose: sit, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", dress: "#2f5fae", belt: "#2a2020", shoes: "#2a2020" } }
+        kid-eve: { body: child, figure: child-idle, mark: back-1, pose: sit, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", shirt: "#2f6a4a", shoes: "#2a2020" } }
+        sis-eve: { body: child-girl, figure: child-girl-idle, mark: back-4, pose: sit, bow: "#f0b632", look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", dress: "#c04a7a", shoes: "#2a2020" } }
+        gpa-eve: { body: grandfather, figure: grandfather-idle, mark: end-l, pose: sit, look: { eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a5a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        gma-eve: { body: grandmother, figure: grandmother-idle, mark: end-r, pose: sit, look: { eyes: "#2a1a10", skin: "#d8a878", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+      props:
+        table: { kit: holy-eve-table, mark: table, len: 2.4 }
+        eve-icon: { kit: picture-frame, mark: icon, image: nativity, w: 0.42, h: 0.54 }
+    church:
+      set: byzantine-church
+      cast:
+        priest: { body: man-beard, figure: east-priest-cense, mark: priest-cense, recolor: { "#3399cc": "#d4a436", "#ffff33": "#f7f0dc", "#ccffff": "#ff8a2a" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#d4a436" } }
+        # the family and the parish, in neat rows (his rule: never scattered, never looking up)
+        dad-ch: { body: man-beard, figure: man-beard-idle, mark: row1-c, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", shirt: "#7a2f3a", belt: "#2a2020", shoes: "#2a2020" } }
+        mom-ch: { body: woman, figure: woman-idle, mark: row1-d, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", dress: "#2f5fae", belt: "#2a2020", shoes: "#2a2020" } }
+        kid-ch: { body: child, figure: child-idle, mark: row2-c, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", shirt: "#2f6a4a", shoes: "#2a2020" } }
+        sis-ch: { body: child-girl, figure: child-girl-idle, mark: row2-d, bow: "#f0b632", look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", dress: "#c04a7a", shoes: "#2a2020" } }
+        gpa-ch: { body: grandfather, figure: grandfather-idle, mark: row1-a, look: { eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a5a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        gma-ch: { body: grandmother, figure: grandmother-idle, mark: row1-b, look: { eyes: "#2a1a10", skin: "#d8a878", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        man-ch: { body: man, figure: man-idle, mark: row2-a, look: { hair: "#8a8a8a", eyes: "#2a1a10", skin: "#e2b085", shirt: "#4a4a5a", belt: "#2a2020", shoes: "#2a2020" } }
+        woman-ch: { body: woman, figure: woman-idle, mark: row2-b, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
+      props:
+        tetrapod: { kit: tetrapod, mark: tetrapod, image: nativity }
+    west:
+      set: midnight-church
+      cast:
+        priest-w: { body: man, figure: priest-mass-orans, mark: priest-altar, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        mom-w:   { body: woman, figure: woman-idle, mark: pew1-c, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", dress: "#7a2f3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        dad-w:   { body: man, figure: man-idle, mark: pew1-d, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+        kid-w:   { body: child-girl, figure: child-girl-idle, mark: pew1-a, bow: "#c0262d", look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f6a4a", shoes: "#3a2a20" } }
+        sis-w:   { body: child, figure: child-idle, mark: pew1-e, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c0262d", shoes: "#3a2a20" } }
+        gma-w:   { body: grandmother, figure: grandmother-idle, mark: pew2-a, look: { eyes: "#2a1a10", skin: "#e8c0a0", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        gpa-w:   { body: grandfather, figure: grandfather-idle, mark: pew2-b, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        man-w:   { body: man, figure: man-idle, mark: pew2-e, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#4a4a5a", belt: "#2a2020", shoes: "#2a2020" } }
+        woman-w: { body: woman, figure: woman-idle, mark: pew2-d, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
+      props:
+        crib:   { kit: church-crib, mark: crib }
+        tree-l: { kit: church-tree, mark: tree-l }
+        tree-r: { kit: church-tree, mark: tree-r }
+
+sections:
+  - id: title
+    hold: 3.2
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. The promise: God is with us
+  - id: lead
+    say: It's Christmas Eve. In Byzantine Catholic homes, nobody goes to bed early tonight! Everyone keeps watch, like the shepherds. Long ago, God made a promise.
+    cues:
+      - { at: 0, camera: dad, card: none, kid: { head: up-left } }
+      - { at: Long ago, dad: point }
+
+  - id: quote
+    say: Behold, the virgin shall be with child and bear a son, and they shall name him Emmanuel.
+    quote: { cite: "Matthew 1:23", highlight: Emmanuel }
+    cues:
+      - { at: 0, go: cave, camera: wide, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: explain
+    say: >-
+      Emmanuel means God is with us. On Christmas night, the promise came true. Jesus is God, and he came to be with
+      us. So Byzantine Catholics keep this whole night in a special way.
+    cues:
+      - { at: 0, camera: nativity }
+
+  # quiz: pick a card
+  - id: emmanuel
+    say: So, what does Emmanuel mean? God is with us, God is far away, or good night?
+    ask:
+      choose:
+        - { text: God is with us., say: God is with us }
+        - { text: God is far away., say: God is far away }
+        - { text: Good night., say: good night }
+      answer: 1
+      recap: { say: "What does Emmanuel mean? God is with us, God is far away, or good night?", q: "What does Emmanuel mean?" }
+    cues:
+      - { at: 0, camera: nativity }
+
+  # 2. The day and the supper
+  - id: supper
+    say: >-
+      Yes! God is with us. All day, the family fasts. In the evening they share the Holy Supper, with no meat at all.
+      Then, just before midnight, they all go to church.
+    cues:
+      - { at: 0, go: eve, camera: wide }
+
+  # true or false
+  - id: no-meat
+    say: True or false? The Holy Supper on Christmas Eve has no meat.
+    ask:
+      choose: ["True", "False"]
+      answer: 1
+      q: "True or false? The Holy Supper on Christmas Eve has no meat."
+      recap: { say: "True or false? The Holy Supper on Christmas Eve has no meat." }
+    cues:
+      - { at: 0, camera: wide }
+
+  # 3. Midnight in church
+  - id: midnight
+    say: >-
+      True! Now the church is full, and everyone waits. Exactly at midnight, all the bells ring! Jesus is born! A
+      prayer called Great Compline begins. First come quiet psalms.
+    cues:
+      - { at: 0, go: church, camera: liturgy }
+      - { at: Exactly at midnight, camera: wide }
+      - { at: A prayer called, camera: tetrapod }
+
+  - id: light
+    say: Now you try! Tap the icon of Jesus' birth to light the candles.
+    ask:
+      tap: tetrapod.picture
+      q: Tap the icon of Jesus' birth to light the candles.
+      hint: 4
+      auto: 1.6
+      hold: 3.4
+      then: { light: church.candles, camera: liturgy }
+      recap:
+        say: What rings exactly at midnight on Christmas? All the bells, an alarm clock, or a telephone?
+        q: What rings exactly at midnight on Christmas?
+        choose: [{ text: All the bells, say: all the bells }, { text: An alarm clock, say: an alarm clock }, { text: A telephone, say: a telephone }]
+        answer: 1
+    cues:
+      - { at: 0, camera: tetrapod }
+
+  - id: song
+    say: >-
+      Then, suddenly, everyone sings with joy. God is with us! And the night ends with the angels' own song. Glory to
+      God in the highest!
+    cues:
+      - { at: 0, camera: liturgy }
+      - { at: And the night ends, camera: icons }
+
+  # the one line about the West (its own lesson: What Is Midnight Mass?)
+  - id: west
+    say: Roman Catholics keep this night too. They go to Midnight Mass.
+    cues:
+      - { at: 0, go: west, camera: people, light: church.glory, kid: { walk: board-side } }   # while we're away, so he's at the board when we're back
+
+  # teach: the child is the teacher
+  - id: teach
+    say: >-
+      Now you're the teacher! Your class wants to know what the Christmas Vigil is. Which sentence goes on the board?
+      We keep watch in the night and sing God is with us, we sleep all night long, or we open presents in church?
+    ask:
+      choose:
+        - { text: "At the Christmas Vigil, we keep watch in the night and sing, God is with us!", say: we keep watch }
+        - { text: At the Christmas Vigil, we sleep all night long., say: sleep all night }
+        - { text: At the Christmas Vigil, we open presents in church., say: open presents }
+      answer: 1
+      write: board
+      hold: 4.4
+      then: { kid: reach, s1: wave, s2: wave }
+      recap: { say: "What is the Christmas Vigil? We keep watch in the night and sing God is with us, we sleep all night long, or we open presents in church?", q: "What is the Christmas Vigil?" }
+    cues:
+      - { at: 0, go: home, camera: class, show: [board, s1, s2] }
+      - { at: Which sentence, camera: board }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class }
+
+  - id: remember
+    say: Let's remember! Four quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, s1: sit, s2: sit, kid: stand }
+
+  - id: goodbye
+    say: Great remembering! On Christmas, Byzantine Catholics greet each other like this. Christ is born! Glorify him!
+    cues:
+      - { at: 0, camera: end, kid: { pose: wave, head: ahead }, dad: { pose: wave, head: ahead } }
+
+# Where each thing the lesson teaches comes from (the Sources page for parents). Every `text` is the source's exact
+# words; `note:` lines are ours. check_sources.py checks each quote against the real text.
+sources:
+  - { id: matthew, label: The Bible, url: "https://bible.usccb.org/bible/matthew/1" }
+  - { id: luke, label: The Bible, url: "https://bible.usccb.org/bible/luke/2" }
+  - { id: archpitt, label: "Byzantine Catholic Archeparchy of Pittsburgh: The Traditional Byzantine Celebration of the Feast of the Nativity", url: "https://archpitt.org/?p=7357" }
+
+claims:
+  - says: God promised a child called Emmanuel, which means "God is with us".
+    in: [lead, quote, explain, emmanuel]
+    quotes:
+      - { from: matthew, cite: Matthew 1:23, text: "Behold, the virgin shall be with child and bear a son, and they shall name him Emmanuel" }
+      - { from: matthew, cite: Matthew 1:23, text: "which means “God is with us.”" }
+
+  - says: On Christmas Eve, Byzantine Catholics stay up and keep watch like the shepherds, then go to church just before midnight.
+    in: [lead, supper]
+    quotes:
+      - { from: archpitt, cite: "Archeparchy of Pittsburgh", text: "It is not becoming or customary to retire early on Christmas Eve." }
+      - { from: archpitt, cite: "Archeparchy of Pittsburgh", text: "just before midnight, all generally go to church to meet Emmanuel" }
+      - { from: luke, cite: Luke 2:8, text: "Now there were shepherds in that region living in the fields and keeping the night watch over their flock." }
+
+  - says: The eve of Christmas is a fast day, and the Holy Supper has no meat.
+    in: [supper, no-meat]
+    quotes:
+      - { from: archpitt, cite: "Archeparchy of Pittsburgh", text: "In the liturgical books a strict fast is prescribed for the eve of Christmas" }
+      - { from: archpitt, cite: "Archeparchy of Pittsburgh", text: "meat or meat products are never served at the Holy Supper." }
+    note: The same page says the strict fast is optional today, and asks at least for no meat. Earlier in the day the church keeps the Royal Hours, and Vespers with the Liturgy of Saint Basil the Great.
+
+  - says: At midnight all the bells ring and Great Compline begins.
+    in: [midnight, light]
+    quotes:
+      - { from: archpitt, cite: "Archeparchy of Pittsburgh", text: "Exactly at midnight, all bells begin to peal joyously announcing to the world that the Redeemer is born." }
+      - { from: archpitt, cite: "Archeparchy of Pittsburgh", text: "The solemn celebration of the Great Compline with Litija begins." }
+    note: Parishes differ. Many begin Great Compline earlier in the evening, and follow it with Matins or the Divine Liturgy.
+
+  - says: After the psalms everyone sings "God is with us", and the night ends with "Glory to God in the highest".
+    in: [midnight, song]
+    quotes:
+      - { from: archpitt, cite: "Archeparchy of Pittsburgh", text: "After the somber recitation of the chosen Psalms, suddenly the joyous singing of the Song of Isaiah" }
+      - { from: archpitt, cite: "Archeparchy of Pittsburgh", text: "The midnight services fittingly close with the solemn singing of the angelic hymn of thanksgiving" }
+      - { from: luke, cite: Luke 2:14, text: "Glory to God in the highest" }
+
+  - says: Byzantine Catholics greet each other at Christmas with "Christ is born! Glorify him!"
+    in: [goodbye]
+    quotes:
+      - { from: archpitt, cite: "Archeparchy of Pittsburgh", text: "Christ is born! Glorify Him!" }
