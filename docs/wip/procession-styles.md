@@ -1,6 +1,6 @@
 # Procession: upgrade pass (started Dec 19, 2026)
 
-**Status:** audit done, build starting on `claude/intelligent-mendel-zw4z4h`. **Next step:** build A and B, then a before/after review page (`docs/wip/procession-review/`, pattern: `docs/wip/match-review/`), his answers (asked as a clickable box where possible), ask before main.
+**Status (Dec 19):** built on the branch (tests green): one marching beat, shared walking module, fixed looks, visible helper, who/banner cards, five stage roadsides, 20 banners. Review page: `docs/wip/procession-review/` (build: `node docs/wip/procession-review/build.mjs docs/wip/procession-review/dist origin/main`, publish every file in `dist`). **Next step:** his answers, apply them, ask before main.
 
 Before: `procession-before-home.png`, `-play.png`, `-walk.png`, `-sacristan.png`.
 
