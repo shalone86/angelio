@@ -162,7 +162,7 @@ test("a story scene for every day: its pieces are good models, people only as sp
       if (seen.has(p.name)) continue; seen.add(p.name);
       checkModel(`${id} ${p.name}`, buildPiece(p.name), 48);
     }
-    for (const f of S.fx) assert.ok(["stars", "light", "glow", "sparkle", "rain", "fire", "dust", "notes", "smoke", "climb", "fish", "birds", "clouds", "frost", "quail", "pillar", "incense"].includes(f.kind), `${id} ${f.kind}`);
+    for (const f of S.fx) assert.ok(["stars", "light", "glow", "sparkle", "rain", "fire", "dust", "notes", "smoke", "climb", "fish", "birds", "clouds", "frost", "quail", "pillar", "incense", "lamp", "rays"].includes(f.kind), `${id} ${f.kind}`);
     for (const c of S.cast) { assert.match(castSlug(id, c.role), /^jesse-cast-\d\d-[a-z]+(-[a-z]+)?$/); assert.equal(c.at.length, 2); }
   }
   assert.equal(castSlug("creation", "x"), "jesse-cast-01-x");
