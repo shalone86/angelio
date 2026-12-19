@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bell Tower review</title>
+<meta name="claude:search" content="A review page for a kids voxel bell-ringing game (Bell Tower). One live pinned tower with a Before / After switch shows the bigger ringer, 12 ringers, 14 tower looks and 10 bell looks; choose good, change or drop for each, write notes, and copy all answers as text. Also called a design review or feedback form.">
+<link rel="stylesheet" href="./tower.css">
+<style>
+/* One live tower stays pinned at the top while the cards scroll under it. One column, phone first. (Same look as the Procession review.) */
+:root {
+  --bg: #fbf6ea; --card: #fffdf7; --ink: #2b2416; --muted: #6f6450; --line: #e4d9c0;
+  --leaf: #2e7d46; --leaf-soft: #dff0dc; --honey: #b9790f; --honey-soft: #fbeccb; --no: #a8432f; --no-soft: #f8dfd8;
+  --display: "Trebuchet MS", "Baloo 2", system-ui, sans-serif; --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--display); --yellow: #f2c230; --yellow-dark: #c99a14;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #171a17; --card: #20251f; --ink: #f1ecdd; --muted: #a9a48f; --line: #363c33;
+  --leaf: #7fd08f; --leaf-soft: #23382a; --honey: #f0bb55; --honey-soft: #3a3020; --no: #f0957f; --no-soft: #40261f; color-scheme: dark; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.45 var(--body); }
+main { max-width: 720px; margin: 0 auto; padding: 0 16px 80px; display: grid; gap: 14px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: 1.5rem; padding-top: 14px; }
+h2 { font-size: 1.3rem; margin-top: 14px; }
+h3 { font-size: 1.08rem; }
+p { margin: 0; }
+.lede { color: var(--muted); }
+.first { background: var(--honey-soft); border: 1.5px solid var(--honey); border-radius: 12px; padding: 9px 12px; font-weight: 800; }
+.sec { display: grid; gap: 14px; }
+.sec > h2 { margin-top: 18px; }
+.list { display: grid; gap: 12px; }
+
+.pin { position: sticky; top: 0; z-index: 20; background: var(--bg); margin: 0 -16px; padding: 8px 16px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+.pin .row { display: flex; gap: 10px; align-items: flex-start; justify-content: center; }
+#towerbox { position: relative; flex: none; height: min(40vh, 380px); aspect-ratio: 0.56; border-radius: 14px; overflow: hidden; background: #8fd0f4; border: 1px solid var(--line); isolation: isolate; }
+#towerbox .app { position: absolute; inset: 0; }
+#towerbox .bt-play { position: absolute; inset: 0; }
+#towerbox .hud, #towerbox .turn-hint { display: none !important; }
+#towerbox .wait { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #fff; font: 800 .9rem var(--display); text-shadow: 0 1px 3px #0008; pointer-events: none; padding: 8px; z-index: 9; }
+.ctl { display: grid; gap: 6px; min-width: 0; flex: 1 1 130px; max-width: 220px; }
+.ctl .seg { width: 100%; } .ctl .seg button { flex: 1; }
+.ctl .tool { text-align: left; }
+.shapes { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.shapes .tool { text-align: center; padding: 5px 4px; }
+.pin.zoomed .row { flex-direction: column; align-items: center; }
+.pin.zoomed #towerbox { height: min(42vh, 380px); aspect-ratio: auto; width: 100%; max-width: 420px; }
+.pin.zoomed .ctl { max-width: none; width: 100%; grid-template-columns: 1fr 1fr; }
+.pin.zoomed .ctl { align-items: start; }
+.pin.zoomed .ctl > * { min-width: 0; }
+.pin.zoomed .tagline { display: none; }
+.pin.zoomed .seg, .pin.zoomed .shapes { grid-column: 1 / -1; }
+.pin.zoomed .shapes { grid-template-columns: repeat(4, 1fr); }
+.tagline { font: 800 .78rem var(--display); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px 10px; }
+.seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 99px; overflow: hidden; background: var(--card); }
+.seg button, .tool { font: 800 .8rem var(--display); color: var(--ink); background: transparent; border: 0; padding: 5px 10px; cursor: pointer; min-height: 36px; }
+.seg button[aria-pressed="true"] { background: var(--leaf); color: var(--bg); }
+.tool { border: 1.5px solid var(--line); border-radius: 99px; background: var(--card); }
+.tool[aria-pressed="true"] { background: var(--honey-soft); border-color: var(--honey); }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; }
+.hint { color: var(--muted); font-size: .8rem; margin: 0; }
+.hint:empty { display: none; }
+
+.card { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 14px; display: grid; gap: 8px; }
+.card header { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.card header .show { margin-left: auto; flex: none; }
+.card header h3 { flex: 1; min-width: 5.5em; }
+.card.on { border-color: var(--leaf); box-shadow: 0 0 0 2px var(--leaf-soft); }
+.pill { font: 800 .72rem var(--display); padding: 2px 9px; border-radius: 99px; background: var(--honey-soft); color: var(--honey); white-space: nowrap; }
+.pill.new { background: var(--leaf-soft); color: var(--leaf); }
+.show { font: 800 .84rem var(--display); border: 1.5px solid var(--leaf); color: var(--leaf); background: transparent; border-radius: 99px; padding: 6px 12px; cursor: pointer; min-height: 36px; }
+.card.on .show.main { background: var(--leaf); color: var(--bg); }
+dl { margin: 0; display: grid; gap: 4px; }
+dl div { display: grid; grid-template-columns: 4.6em 1fr; gap: 8px; }
+dt { font: 800 .8rem var(--display); color: var(--muted); padding-top: 2px; }
+dd { margin: 0; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pickrow { display: flex; gap: 6px; align-items: stretch; flex-wrap: wrap; }
+.pick { display: flex; gap: 6px; flex: 1 1 auto; }
+.pick label { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; border: 1.5px solid var(--line); border-radius: 12px; padding: 7px 8px; cursor: pointer; font-weight: 700; min-height: 40px; }
+.pick label:has(input:checked) { border-color: var(--leaf); background: var(--leaf-soft); }
+.pick label.no:has(input:checked) { border-color: var(--no); background: var(--no-soft); }
+.pick input { position: absolute; opacity: 0; pointer-events: none; }
+.pick label:has(input:focus-visible) { outline: 3px solid var(--honey); outline-offset: 2px; }
+.notebtn { font: 800 .78rem var(--display); color: var(--muted); border: 1.5px dashed var(--line); background: transparent; border-radius: 12px; padding: 0 10px; cursor: pointer; min-height: 40px; }
+.notebtn.has { color: var(--honey); border-color: var(--honey); border-style: solid; }
+textarea { width: 100%; min-height: 44px; border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 10px; font: 400 1rem var(--body); color: var(--ink); background: var(--bg); resize: vertical; }
+textarea[hidden] { display: none; }
+.pic { width: 64px; height: 64px; flex: none; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); object-fit: contain; }
+.pic.big { width: 76px; height: 76px; }
+.menus { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; align-items: flex-start; }
+.menus figure { margin: 0; display: grid; gap: 4px; flex: 0 0 auto; width: 190px; }
+.menus img { width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+.menus figcaption { font: 800 .8rem var(--display); color: var(--muted); }
+.cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cmp div { border-radius: 10px; padding: 8px 10px; font-size: .92rem; }
+.cmp .b { background: var(--no-soft); } .cmp .a { background: var(--leaf-soft); }
+.cmp b { display: block; font: 800 .76rem var(--display); }
+.done { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 8px 0 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; z-index: 20; }
+.copy { font: 800 .95rem var(--display); background: var(--leaf); color: var(--bg); border: 0; border-radius: 99px; padding: 9px 18px; cursor: pointer; }
+.count { color: var(--muted); font-weight: 700; }
+#out { display: none; width: 100%; min-height: 160px; font: 400 .85rem ui-monospace, Menlo, monospace; }
+#out.open { display: block; }
+@media (max-width: 420px) { dl div { grid-template-columns: 1fr; gap: 0; } .cmp { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bell Tower review</h1>
+  <p class="lede">The tower below is the game's own. Tap a ringer or a look to put it on. Pick <b>Good</b>, <b>Change</b> or <b>Drop</b>, then <b>Copy my answers</b>.</p>
+
+  <section class="pin" id="pin" aria-label="Live tower">
+    <div class="row">
+      <div id="towerbox"><span class="wait" id="twait">Opening the tower…</span></div>
+      <div class="ctl">
+        <span class="tagline" id="ttag">After</span>
+        <span class="seg" role="group" aria-label="Version"><button type="button" id="v-before" aria-pressed="false">Before</button><button type="button" id="v-after" aria-pressed="true">After</button></span>
+        <div class="shapes" role="group" aria-label="Tower shape">
+          <button type="button" class="tool" data-shape="spire" aria-pressed="true">Stone</button>
+          <button type="button" class="tool" data-shape="clock" aria-pressed="false">Clock</button>
+          <button type="button" class="tool" data-shape="eastern" aria-pressed="false">Eastern</button>
+          <button type="button" class="tool" data-shape="night" aria-pressed="false">Night</button>
+        </div>
+        <button type="button" class="tool" id="b-ring" aria-pressed="true">🔔 Ringing</button>
+        <button type="button" class="tool" id="b-zoom" aria-pressed="false">🔍 Bigger view</button>
+      </div>
+    </div>
+    <p class="hint" id="thint"></p>
+  </section>
+
+  <section class="sec" id="sec-play">
+    <h2>1. The ringer in play</h2>
+    <article class="card" data-id="inplay">
+      <div class="cmp"><div class="b"><b>Before</b>A small ringer in the corner.</div><div class="a"><b>After</b>About twice as big. He dips with every bell, and jumps on Amen.</div></div>
+      <div class="acts"><button type="button" class="show" data-apply="ver=before">▶ Before</button><button type="button" class="show" data-apply="ver=after">▶ After</button></div>
+      <div class="pickrow" data-pick="inplay"></div>
+      <textarea id="n-inplay" hidden placeholder="Notes" aria-label="Notes on the ringer in play"></textarea>
+    </article>
+  </section>
+
+  <section class="sec" id="sec-ringers">
+    <h2>2. The 12 ringers</h2>
+    <p class="lede">Real pictures now, with a live preview. Four are new.</p>
+    <div id="ringers" class="list"></div>
+  </section>
+
+  <section class="sec" id="sec-towers">
+    <h2>3. The 14 tower looks</h2>
+    <p class="lede">A look dresses the tower and the town. It never changes the shape or the game window.</p>
+    <div id="towers" class="list"></div>
+  </section>
+
+  <section class="sec" id="sec-bells">
+    <h2>4. The 10 bell looks</h2>
+    <p class="lede">The note colors stay in the band of every bell.</p>
+    <div id="bells" class="list"></div>
+  </section>
+
+  <section class="sec" id="sec-menu">
+    <h2>5. The menu</h2>
+    <article class="card" data-id="menu">
+      <div class="menus">
+        <figure><img src="menu-before.png" alt="Before: small emoji buttons" onerror="this.closest('figure').remove()"><figcaption>Before: emoji buttons.</figcaption></figure>
+        <figure><img src="menu-after-home.png" alt="After: the home screen" onerror="this.closest('figure').remove()"><figcaption>After: ringer, tower and bells cards.</figcaption></figure>
+        <figure><img src="menu-after-ringers.png" alt="After: the ringer picker" onerror="this.closest('figure').remove()"><figcaption>Tap the ringer card: a picture grid.</figcaption></figure>
+        <figure><img src="menu-after-together.png" alt="After: Play together" onerror="this.closest('figure').remove()"><figcaption>Play together: one shared ringer.</figcaption></figure>
+      </div>
+      <div class="pickrow" data-pick="menu"></div>
+      <textarea id="n-menu" hidden placeholder="Notes on the menu" aria-label="Notes on the menu"></textarea>
+    </article>
+  </section>
+
+  <section class="sec" id="sec-weak">
+    <h2>6. Known weak spots</h2>
+    <p class="lede">Fix it, leave it, or later?</p>
+    <div id="weak" class="list"></div>
+  </section>
+
+  <section class="sec" id="sec-ideas">
+    <h2>Ideas, not built</h2>
+    <div id="ideas" class="list"></div>
+  </section>
+
+  <div class="done">
+    <button type="button" class="copy" id="copy">Copy my answers</button>
+    <span class="count" id="count"></span>
+    <textarea id="out" readonly aria-label="Your answers as text"></textarea>
+  </div>
+</main>
+
+<script src="./vendor/three-r128.min.js"></script>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ---- words ----
+const SEASON = {
+  advent: "Free from the first Sunday of Advent to Christmas Eve.",
+  christmas: "Free from St. Nicholas Day (Dec 6) to Epiphany (Jan 6).",
+  lent: "Free from Ash Wednesday to Holy Saturday.",
+  easter: "Free from Easter to Pentecost.",
+};
+const WEAK = [
+  ["night", "Golden Sunset and Lent barely show on the Night tower.", [["▶ Sunset on Night", "tower=night;ts=sunset"], ["▶ Lent on Night", "tower=night;ts=lent"]]],
+  ["small", "Small bell details (Eastern cross, holly, flowers) only read in the picker close-up.", [["▶ Eastern bells", "bs=eastern;zoom=1"], ["▶ Christmas bells", "bs=christmas;zoom=1"], ["▶ Flowers", "bs=flowers;zoom=1"]]],
+  ["together", "Play together shares one ringer (one score, one set of rules).", []],
+];
+const IDEAS = [
+  ["diorama", "The new tower things (crib, wreath, snowman, lilies, bunting…) become Voxel Diorama pieces and stickers."],
+  ["pull", "A ringer's whole body pulls the rope (a pull animation) instead of a dip."],
+  ["more", "More bell looks or tower looks? (Type which.)"],
+];
+
+// ---- his answers ----
+const KEY = "belltower-review:v1";
+let state = { pick: {}, notes: {} };
+try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { /* fine without */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* fine without */ } count(); };
+const PICKS = {
+  three: [["good", "Good"], ["change", "Change"], ["drop", "Drop", 1]],
+  spot: [["fix", "Fix it"], ["leave", "Leave it"], ["later", "Later"]],
+  idea: [["yes", "Yes"], ["later", "Later"], ["no", "No", 1]],
+};
+const pickRow = (id, kind) => `<div class="pick">${PICKS[kind].map(([v, label, no]) => `<label class="${no ? "no" : ""}"><input type="radio" name="p-${id}" id="p-${id}-${v}" value="${v}"> ${label}</label>`).join("")}</div><button type="button" class="notebtn" data-note="${id}" aria-expanded="false">✎ Note</button>`;
+const row = (k, v) => (v ? `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>` : "");
+const card = (id, head, body, kind = "three") => `
+  <article class="card" id="card-${id}" data-id="${id}">
+    <header>${head}</header>
+    ${body}
+    <div class="pickrow" data-pick="${id}">${pickRow(id, kind)}</div>
+    <textarea id="n-${id}" hidden placeholder="Notes" aria-label="Notes on ${esc(id)}"></textarea>
+  </article>`;
+for (const id of ["inplay", "menu"]) document.querySelector(`[data-pick="${id}"]`).innerHTML = pickRow(id, "three");
+$("ideas").innerHTML = IDEAS.map(([id, t]) => card(`i-${id}`, `<h3>${esc(t)}</h3>`, "", "idea")).join("");
+$("weak").innerHTML = WEAK.map(([id, t, btns]) => card(`w-${id}`, `<h3>${esc(t)}</h3>`, btns.length ? `<div class="acts">${btns.map(([l, a]) => `<button type="button" class="show" data-apply="${esc(a)}">${esc(l)}</button>`).join("")}</div>` : "", "spot")).join("");
+
+{ const t = $("n-i-more"); t.hidden = false; t.placeholder = "Which ones?"; }
+let ALL = [];
+function fill() {
+  for (const [id, v] of Object.entries(state.pick)) { const r = document.getElementById(`p-${id}-${v}`); if (r) r.checked = true; }
+  for (const [id, v] of Object.entries(state.notes)) { const t = document.getElementById(`n-${id}`); if (t) { t.value = v; if (v.trim()) { t.hidden = false; } } }
+  document.querySelectorAll("[data-note]").forEach(noteMark);
+  count();
+}
+function noteMark(b) { const t = document.getElementById(`n-${b.dataset.note}`); b.classList.toggle("has", !!t?.value.trim()); b.textContent = t?.value.trim() ? "✎ Note ✓" : "✎ Note"; b.setAttribute("aria-expanded", String(!t.hidden)); }
+function count() { $("count").textContent = `${ALL.filter((id) => state.pick[id]).length} of ${ALL.length} chosen`; }
+document.addEventListener("change", (e) => { if (e.target.type === "radio") { state.pick[e.target.name.slice(2)] = e.target.value; save(); } });
+document.addEventListener("input", (e) => { if (e.target.tagName === "TEXTAREA" && e.target.id.startsWith("n-")) { state.notes[e.target.id.slice(2)] = e.target.value; save(); noteMark(document.querySelector(`[data-note="${e.target.id.slice(2)}"]`)); } });
+document.addEventListener("click", (e) => {
+  const nb = e.target.closest("[data-note]");
+  if (nb) { const t = $(`n-${nb.dataset.note}`); t.hidden = !t.hidden; noteMark(nb); if (!t.hidden) t.focus(); }
+});
+
+// ---- the game's own code, Before (main) and After (this branch) ----
+// The game fetches his models from angelio.org/api/art: answer those calls from the packed copies in ./models, so nothing leaves this folder.
+const realFetch = window.fetch.bind(window);
+let PACK = null;
+window.fetch = (u, o) => {
+  const s = String(u?.url ?? u), m = s.match(/\/api\/art(\/vox)?(?:\?(.*))?$/);
+  if (!m) return realFetch(u, o);
+  if (!m[1]) return realFetch("./models/catalog.json");
+  // (the page host serves no .vox files: the models travel packed in one JSON file, base64)
+  return (PACK ||= realFetch("./models/models.json").then((r) => r.json())).then((p) => {
+    const b = p[new URLSearchParams(m[2]).get("slug")];
+    if (!b) return new Response("", { status: 404 });
+    return new Response(Uint8Array.from(atob(b), (c) => c.charCodeAt(0)).buffer, { headers: { "content-type": "application/octet-stream" } });
+  });
+};
+const code = {};
+const loadSide = async (dir) => {
+  if (code[dir]) return code[dir];
+  const [T, P, RG] = await Promise.all(["tower", "portraits", "ringers"].map((f) => import(`./${dir}/js/${f}.js`)));
+  return (code[dir] = { T, P, RG });
+};
+let A = null, TS = null, BS = null, FL = null, OLDR = new Set();
+try {
+  A = await loadSide("after");
+  const B = await loadSide("before");
+  OLDR = new Set(B.RG.RINGERS.map((r) => r.id));
+  [TS, BS, FL] = await Promise.all([import("./after/js/tower-styles.js"), import("./after/js/bell-styles.js"), import("./after/js/floors.js")]);
+} catch (err) { console.error(err); }
+
+// ---- the cards ----
+const floorName = (id) => FL?.floorById(id).name ?? id;
+const RI = A ? A.RG.ringerItems(floorName) : [];
+const TI = TS ? TS.towerItems() : [], BI = BS ? BS.bellItems() : [];
+const opens = (i) => (i.starter ? "Always yours: the starter." : i.season ? `${SEASON[i.id]} Or earn it for keeps: ${i.goal?.text ?? ""}.` : `${i.goal?.text ?? ""}.`);
+const ringerCard = (it) => {
+  const nw = !OLDR.has(it.id);
+  return card(`r-${it.id}`, `<img class="pic" src="${esc(it.img)}" alt=""><h3>${esc(it.name)}</h3>${nw ? '<span class="pill new">NEW</span>' : ""}<button type="button" class="show main" data-apply="ringer=${it.id}">▶ Try it</button>`,
+    `<dl>${row("Rule", it.blurb)}${row("Opens", it.starter ? "Always yours: the starter." : it.goal.text + ".")}</dl>`);
+};
+const lookCard = (kind, it) => card(`${kind}-${it.id}`,
+  `<img class="pic big" src="${esc(it.img)}" alt=""><h3>${esc(it.name)}</h3>${it.season ? `<span class="pill">Season</span>` : ""}<button type="button" class="show main" data-apply="${kind === "t" ? "ts" : "bs"}=${it.id}">▶ Try it</button>`,
+  `<dl>${row("Looks", it.blurb)}${row("Opens", opens(it))}</dl>`);
+$("ringers").innerHTML = RI.map(ringerCard).join("");
+$("towers").innerHTML = TI.map((i) => lookCard("t", i)).join("");
+$("bells").innerHTML = BI.map((i) => lookCard("b", i)).join("");
+ALL = ["inplay", ...RI.map((r) => `r-${r.id}`), ...TI.map((i) => `t-${i.id}`), ...BI.map((i) => `b-${i.id}`), "menu", ...WEAK.map(([id]) => `w-${id}`), ...IDEAS.map(([id]) => `i-${id}`)];
+fill();
+
+function answers() {
+  const W = { good: "GOOD", change: "CHANGE", drop: "DROP", yes: "YES", later: "LATER", no: "NO", fix: "FIX IT", leave: "LEAVE IT" };
+  const line = (id, name) => `- ${name}: ${state.pick[id] ? W[state.pick[id]] : "(not chosen)"}${state.notes[id]?.trim() ? `\n    note: ${state.notes[id].trim()}` : ""}`;
+  return ["Bell Tower review", "",
+    line("inplay", "The ringer in play (bigger, dips when a bell rings)"), "",
+    `Ringers (${RI.length}):`, ...RI.map((r) => line(`r-${r.id}`, r.name + (OLDR.has(r.id) ? "" : " (new)"))), "",
+    `Tower looks (${TI.length}):`, ...TI.map((i) => line(`t-${i.id}`, i.name)), "",
+    `Bell looks (${BI.length}):`, ...BI.map((i) => line(`b-${i.id}`, i.name)), "",
+    line("menu", "Menu (ringer, tower and bells cards)"), "",
+    "Known weak spots:", ...WEAK.map(([id, t]) => line(`w-${id}`, t)), "",
+    "Ideas:", ...IDEAS.map(([id, t]) => line(`i-${id}`, t))].join("\n");
+}
+$("copy").addEventListener("click", async () => {
+  const text = answers(), out = $("out"), btn = $("copy");
+  out.value = text; out.classList.add("open");
+  try { await navigator.clipboard.writeText(text); btn.textContent = "Copied. Paste it to Claude"; } catch { out.select(); btn.textContent = "Select the text below and copy it"; }
+});
+
+// ---- the live tower: the game's own mountTower, one at a time ----
+const live = { ver: "after", tower: "spire", ts: "stone", bs: "bronze", ringer: "brother", ring: true, zoom: false, nonce: 0 };
+const SHAPE = { spire: "Stone", clock: "Clock", eastern: "Eastern", night: "Night" };
+let cur = null, timer = 0, beat = 0;
+function unmount() {
+  clearInterval(timer);
+  if (!cur) return;
+  try { cur.view.destroy(); } catch { /* fine */ }
+  cur.host.remove(); cur = null;
+}
+async function mount() {
+  const token = ++live.nonce;
+  unmount();
+  if (!A) return;
+  const X = await loadSide(live.ver);
+  if (token !== live.nonce) return;
+  const host = document.createElement("div"); host.className = "app"; $("towerbox").prepend(host);
+  const ringer = X.RG.ringerById(live.ringer);
+  let view;
+  view = X.T.mountTower(host, {
+    title: "Ding-Dong", cy: { hex: "#6b3fa0" }, ringer, portrait: null, tower: live.tower, towerStyle: live.ts, bellStyle: live.bs, metro: null,
+    onTap: (d) => view.swing(d, "swing"), onRelease() {}, onSkip() {},
+  });
+  view.hang([0, 2, 4], { names: true }); view.draw(null); view.setScore({ score: 240, streak: 9, people: 18 }, 3, false);
+  cur = { view, host };
+  $("twait").style.display = "none";
+  X.P.loadPortraits([ringer]).then((m) => { // (Before: the picture takes the emoji's place, as in the old game; After: setRinger)
+    if (cur?.view !== view) return;
+    const p = m.get(ringer.id);
+    if (!p?.frames?.length) return;
+    if (view.setRinger) view.setRinger(p);
+    else { const slot = host.querySelector("[data-ringer] .mascot"); if (slot) slot.outerHTML = `<img class="ringer-face" src="${p.frames[0]}" alt="">`; }
+  }).catch(() => {});
+  const seq = [0, 2, 4, 2, 0, 4];
+  if (live.ring) timer = setInterval(() => { view.swing(seq[beat++ % seq.length], "swing"); }, 1100);
+  paintBar();
+}
+function paintBar() {
+  const item = (list, id) => list.find((i) => i.id === id)?.name ?? id;
+  $("v-before").setAttribute("aria-pressed", String(live.ver === "before")); $("v-after").setAttribute("aria-pressed", String(live.ver === "after"));
+  document.querySelectorAll("[data-shape]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.shape === live.tower)));
+  $("b-ring").setAttribute("aria-pressed", String(live.ring)); $("b-zoom").setAttribute("aria-pressed", String(live.zoom));
+  $("pin").classList.toggle("zoomed", live.zoom);
+  $("ttag").textContent = live.ver === "before" ? "Before (on main)" : "After";
+  const rn = A?.RG.ringerById(live.ringer).name ?? live.ringer;
+  $("thint").textContent = live.ver === "before" ? `The game on main: ${SHAPE[live.tower]} tower, plain stone, bronze bells, ${OLDR.has(live.ringer) ? rn : "Brother Ringer"}. Looks need After.` : `${SHAPE[live.tower]} tower · ${item(TI, live.ts)} · ${item(BI, live.bs)} bells · ${rn}`;
+  document.querySelectorAll("[data-id]").forEach((c) => {
+    const id = c.dataset.id, on = (id.startsWith("t-") && id.slice(2) === live.ts) || (id.startsWith("b-") && id.slice(2) === live.bs) || (id.startsWith("r-") && id.slice(2) === live.ringer);
+    c.classList.toggle("on", live.ver === "after" && on);
+  });
+}
+function apply(spec) {
+  const was = JSON.stringify([live.ver, live.tower, live.ts, live.bs, live.ringer]);
+  for (const kv of spec.split(";")) {
+    const [k, v] = kv.split("=");
+    if (k === "zoom") live.zoom = v === "1"; else live[k] = v;
+    if (["ts", "bs", "ringer"].includes(k)) live.ver = "after";
+  }
+  if (live.ver === "before" && !OLDR.has(live.ringer)) live.ringer = "brother";
+  if (JSON.stringify([live.ver, live.tower, live.ts, live.bs, live.ringer]) !== was) mount(); else paintBar();
+}
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-apply]"); if (b) apply(b.dataset.apply); });
+$("v-before").addEventListener("click", () => apply("ver=before"));
+$("v-after").addEventListener("click", () => apply("ver=after"));
+document.querySelectorAll("[data-shape]").forEach((b) => b.addEventListener("click", () => apply(`tower=${b.dataset.shape}`)));
+$("b-ring").addEventListener("click", () => { live.ring = !live.ring; mount(); });
+$("b-zoom").addEventListener("click", () => { live.zoom = !live.zoom; paintBar(); });
+paintBar();
+mount();
+</script>
+</body>
+</html>

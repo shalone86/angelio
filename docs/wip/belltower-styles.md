@@ -1,6 +1,6 @@
 # Bell Tower upgrade pass (WIP)
 
-**Status (Dec 19):** planned; he picked all four parts (question box). Building on `claude/intelligent-mendel-zw4z4h`. **Next step:** build A + B, review page (`docs/wip/belltower-review/`), his answers, ask before main.
+**Status (Dec 19):** built on the branch (tests green): ringer card, bigger ringer, 4 new ringers (12), 14 tower looks, 10 bell looks. Review page: `docs/wip/belltower-review/` (build: `node docs/wip/belltower-review/build.mjs docs/wip/belltower-review/<fresh dist> origin/main`, publish every file). **Next step:** his answers, apply them, ask before main. Not done: a full played round to the finish screen; a real phone.
 
 Before: `belltower-before-home.png`, `belltower-before-play.png`.
 
