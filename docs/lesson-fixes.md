@@ -50,4 +50,5 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
   `old-man-idle` and `old-woman-idle`.
 - A zoom in church is on something: the feast's icon (`icon` shot in the Byzantine church), not the air.
 - Furniture legs stand on the floor, never in a wall (the chalkboard's back leg).
-
+- At the supper table everyone really sits: a figure needs its `<body>-poses` sheet (no sheet = standing on the
+  stool). End seats are 0.42 out so knees stay out of the table. Seated people get small head turns so they move.

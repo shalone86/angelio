@@ -1046,7 +1046,7 @@
       const back = big ? [-1.12, -0.45, 0.45, 1.12] : [-Math.max(0.42, len * 0.31), Math.max(0.42, len * 0.31)];
       const front = big ? [-0.86, 0.86, -0.3, 0.3] : [-0.55, 0.55];   // the outer ones first: the middle of the table stays in view
       back.forEach((x, k) => { seats[`back-${k + 1}`] = [cx + x, cz - depth / 2 - 0.27, 0]; });
-      seats["end-l"] = [cx - hx - 0.25, cz, Math.PI / 2]; seats["end-r"] = [cx + hx + 0.25, cz, -Math.PI / 2];
+      seats["end-l"] = [cx - hx - 0.42, cz, Math.PI / 2]; seats["end-r"] = [cx + hx + 0.42, cz, -Math.PI / 2];   // far enough that seated knees stay out of the table (his note, Dec 19)
       front.forEach((x, k) => { seats[`front-${k + 1}`] = [cx + x, cz + depth / 2 + 0.27, Math.PI]; });
       const alias = { "dad-seat": big ? "back-2" : "back-1", "mom-seat": big ? "back-3" : "back-2", "kid-seat": "end-l", "sis-seat": "end-r" };
       const who = {};                                                    // seat → the one sitting there

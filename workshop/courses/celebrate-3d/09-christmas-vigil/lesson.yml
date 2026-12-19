@@ -55,7 +55,7 @@ stage:
         kid-eve: { body: child, figure: child-idle, mark: back-1, pose: sit, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", shirt: "#2f6a4a", shoes: "#2a2020" } }
         sis-eve: { body: child-girl, figure: child-girl-idle, mark: back-4, pose: sit, bow: "#f0b632", look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", dress: "#c04a7a", shoes: "#2a2020" } }
         gpa-eve: { body: man, figure: old-man-idle, mark: end-l, pose: sit, look: { eyes: "#2a1a10", skin: "#d8a878", shirt: "#4a5a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        gma-eve: { body: woman, figure: old-woman-idle, mark: end-r, pose: sit, look: { eyes: "#2a1a10", skin: "#d8a878", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        gma-eve: { body: grandmother, figure: grandmother-idle, mark: end-r, pose: sit, look: { eyes: "#2a1a10", skin: "#d8a878", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
       props:
         table: { kit: holy-eve-table, mark: table, len: 2.4 }
         eve-icon: { kit: picture-frame, mark: icon, image: nativity, w: 0.42, h: 0.54 }
@@ -137,7 +137,10 @@ sections:
       Yes! God is with us. All day, the family fasts. In the evening they share the Holy Supper, with no meat at all.
       Then, just before midnight, they all go to church.
     cues:
-      - { at: 0, go: eve, camera: wide }
+      - { at: 0, go: eve, camera: wide, dad-eve: { head: left }, kid-eve: { head: right }, gma-eve: { head: nod } }
+      - { at: All day, mom-eve: { head: right }, sis-eve: { head: left }, gpa-eve: { head: nod }, kid-eve: { head: ahead } }
+      - { at: In the evening, dad-eve: { head: ahead }, gma-eve: { head: ahead }, sis-eve: { head: nod }, gpa-eve: { head: ahead } }
+      - { at: Then, mom-eve: { head: ahead }, kid-eve: { head: nod }, sis-eve: { head: ahead }, dad-eve: { head: nod } }
 
   # true or false
   - id: no-meat
@@ -148,7 +151,7 @@ sections:
       q: "True or false? The Holy Supper on Christmas Eve has no meat."
       recap: { say: "True or false? The Holy Supper on Christmas Eve has no meat." }
     cues:
-      - { at: 0, camera: wide }
+      - { at: 0, camera: wide, kid-eve: { head: ahead }, dad-eve: { head: right }, gma-eve: { head: left } }
 
   # 3. Midnight in church
   - id: midnight
