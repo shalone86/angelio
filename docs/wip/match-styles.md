@@ -1,6 +1,6 @@
 # Saints Match: upgrade pass (started Dec 19, 2026)
 
-**Status:** audit done, build starting on `claude/intelligent-mendel-zw4z4h`. **Next step:** build A and B below, then a before/after review page (`docs/wip/match-review/`, pattern: `docs/wip/kitchen-review/`), his answers, ask before main.
+**Status (Dec 19):** built on the branch (tests green): saint looks, helper faces, who/where cards, 20 tables with things round the board, 16 card backs. Review page: `docs/wip/match-review/` (build: `node docs/wip/match-review/build.mjs docs/wip/match-review/dist origin/main`, publish every file in `dist`). **Next step:** his answers, apply them, ask before main.
 
 Before: `match-before-flow.png`, `match-before-tables.png`, `match-before-designs.png`, `match-before-saints.png`.
 

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saints Match review</title>
+<meta name="claude:search" content="A review page for a kids voxel memory-card game. Compares the saints, 20 play tables with live decor, 16 card backs, 7 helpers and the menus before and after the upgrade; choose good, change or drop for each, write notes, and copy all answers as text. Also called a design review or feedback form.">
+<style>
+/* Layout: one live view stays pinned at the top of its section; the cards scroll under it. One column, phone first. (Same look as the Convent Kitchen review.)
+ */
+:root {
+  --bg: #fbf6ea; --card: #fffdf7; --ink: #2b2416; --muted: #6f6450; --line: #e4d9c0;
+  --leaf: #2e7d46; --leaf-soft: #dff0dc; --honey: #b9790f; --honey-soft: #fbeccb; --no: #a8432f; --no-soft: #f8dfd8;
+  --display: "Trebuchet MS", "Baloo 2", system-ui, sans-serif; --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #171a17; --card: #20251f; --ink: #f1ecdd; --muted: #a9a48f; --line: #363c33;
+  --leaf: #7fd08f; --leaf-soft: #23382a; --honey: #f0bb55; --honey-soft: #3a3020; --no: #f0957f; --no-soft: #40261f; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #171a17; --card: #20251f; --ink: #f1ecdd; --muted: #a9a48f; --line: #363c33;
+  --leaf: #7fd08f; --leaf-soft: #23382a; --honey: #f0bb55; --honey-soft: #3a3020; --no: #f0957f; --no-soft: #40261f; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.45 var(--body); }
+main { max-width: 720px; margin: 0 auto; padding: 0 16px 80px; display: grid; gap: 14px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: 1.7rem; padding-top: 18px; }
+h2 { font-size: 1.3rem; margin-top: 14px; }
+h3 { font-size: 1.08rem; }
+p { margin: 0; }
+.lede { color: var(--muted); }
+.found { display: grid; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.found li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+.found b { font-family: var(--display); }
+
+.stage { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0 8px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+.view { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 42vh; margin: 0 auto; border-radius: 14px; overflow: hidden; background: #1a1430; border: 1px solid var(--line); }
+.view canvas { width: 100%; height: 100%; display: block; transition: transform .35s ease; }
+.view .tag { position: absolute; left: 8px; top: 8px; background: rgba(20, 20, 20, .72); color: #fff; font: 800 .8rem var(--display); padding: 3px 10px; border-radius: 99px; }
+.view .wait { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font: 800 1rem var(--display); text-shadow: 0 1px 3px #0008; pointer-events: none; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 99px; overflow: hidden; background: var(--card); }
+.seg button, .tool { font: 800 .84rem var(--display); color: var(--ink); background: transparent; border: 0; padding: 7px 12px; cursor: pointer; min-height: 36px; }
+.seg button[aria-pressed="true"] { background: var(--leaf); color: var(--bg); }
+.seg button:disabled { opacity: .4; cursor: default; }
+.tool { border: 1.5px solid var(--line); border-radius: 99px; background: var(--card); }
+.tool[aria-pressed="true"] { background: var(--honey-soft); border-color: var(--honey); }
+select.tool { appearance: auto; padding-right: 6px; }
+button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; }
+
+.card { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 14px; display: grid; gap: 8px; scroll-margin-top: calc(42vh + 130px); }
+.card.on { border-color: var(--leaf); box-shadow: 0 0 0 2px var(--leaf-soft); }
+.card header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.card header h3 { flex: 1; min-width: 9em; }
+.pill { font: 800 .72rem var(--display); padding: 2px 9px; border-radius: 99px; background: var(--honey-soft); color: var(--honey); white-space: nowrap; }
+.pill.new { background: var(--leaf-soft); color: var(--leaf); }
+.show { font: 800 .84rem var(--display); border: 1.5px solid var(--leaf); color: var(--leaf); background: transparent; border-radius: 99px; padding: 6px 12px; cursor: pointer; min-height: 36px; }
+dl { margin: 0; display: grid; gap: 4px; }
+dl div { display: grid; grid-template-columns: 5.2em 1fr; gap: 8px; }
+dt { font: 800 .8rem var(--display); color: var(--muted); padding-top: 2px; }
+dd { margin: 0; }
+.ask { background: var(--honey-soft); border-radius: 10px; padding: 6px 10px; font-weight: 700; }
+.pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.pick label, .checks label { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); border-radius: 12px; padding: 7px 11px; cursor: pointer; font-weight: 700; min-height: 40px; }
+.pick label:has(input:checked) { border-color: var(--leaf); background: var(--leaf-soft); }
+.pick label.no:has(input:checked) { border-color: var(--no); background: var(--no-soft); }
+.checks { display: grid; gap: 6px; }
+.checks label:has(input:checked) { border-color: var(--leaf); background: var(--leaf-soft); }
+textarea { width: 100%; min-height: 44px; border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 10px; font: 400 1rem var(--body); color: var(--ink); background: var(--bg); resize: vertical; }
+.menus { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+.menus figure { margin: 0; display: grid; gap: 4px; }
+.menus img { max-width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+.menus figcaption { font: 800 .8rem var(--display); color: var(--muted); }
+.goals { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.goals td { padding: 4px 6px; border-top: 1px solid var(--line); }
+.done { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 8px 0 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.copy { font: 800 .95rem var(--display); background: var(--leaf); color: var(--bg); border: 0; border-radius: 99px; padding: 9px 18px; cursor: pointer; }
+.count { color: var(--muted); font-weight: 700; }
+#out { display: none; width: 100%; min-height: 160px; font: 400 .85rem ui-monospace, Menlo, monospace; }
+#out.open { display: block; }
+@media (max-width: 420px) { dl div { grid-template-columns: 1fr; gap: 0; } .menus { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .view canvas { transition: none; } }
+.who { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 12px; margin: 0; padding: 0; list-style: none; font-size: .93rem; }
+.who b { font-family: var(--display); }
+
+.menus { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; grid-template-columns: none; }
+.menus figure { flex: 0 0 auto; width: 210px; }
+.menus img { width: 100%; }
+.hint { color: var(--muted); font-size: .8rem; margin: 0; }
+.hint:empty { display: none; }
+.stage .seg button, .stage .tool { font-size: .76rem; padding: 5px 8px; min-height: 34px; }
+.stage .bar { gap: 5px; }
+.view { max-height: 38vh; }
+.pill.old { background: var(--card); border: 1px solid var(--line); color: var(--muted); }
+.view { aspect-ratio: 4 / 4.2; }
+.pic { width: 64px; height: 64px; flex: none; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); object-fit: contain; }
+.chefhead { display: flex; gap: 10px; align-items: center; }
+.chefhead h3 { flex: 1; }
+.flag { color: var(--no); font-size: .85rem; font-weight: 700; margin: 0; }
+.pick.three label { flex: 1 1 auto; justify-content: center; }
+.sub { font: 800 .8rem var(--display); color: var(--muted); }
+.sec { display: grid; gap: 14px; }
+.sec > h2 { margin-top: 18px; }
+.stage .row { display: flex; gap: 10px; align-items: flex-start; justify-content: center; }
+.stage .ctl { display: grid; gap: 6px; min-width: 0; flex: 1 1 130px; max-width: 220px; }
+.stage .ctl .seg { width: 100%; } .stage .ctl .seg button { flex: 1; }
+.stage .ctl .tool { text-align: left; }
+.stage.zoomed .row { flex-direction: column; align-items: center; }
+.stage.zoomed .ctl { max-width: none; width: 100%; grid-template-columns: 1fr 1fr; }
+#phone { position: relative; flex: none; overflow: hidden; border-radius: 14px; border: 1px solid var(--line); background: #ebd9b4; }
+#phone .pw { position: absolute; left: 0; top: 0; width: 390px; height: 780px; transform-origin: 0 0; }
+.tagline { align-self: start; font: 800 .8rem var(--display); background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 3px 10px; justify-self: start; }
+.cardview { position: relative; height: 30vh; min-height: 170px; width: 100%; border-radius: 14px; overflow: hidden; background: radial-gradient(circle at 50% 40%, #3a3158, #1a1430); border: 1px solid var(--line); }
+.cardview canvas { width: 100%; height: 100%; display: block; }
+.cardview .tag { position: absolute; left: 8px; top: 8px; background: rgba(20, 20, 20, .72); color: #fff; font: 800 .8rem var(--display); padding: 3px 10px; border-radius: 99px; }
+.sg { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sg.both { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.sg li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px; text-align: center; }
+.sg .pair { display: flex; gap: 3px; }
+.sg img { width: 100%; min-width: 0; aspect-ratio: 1; border-radius: 8px; display: block; background: #f6edd6; object-fit: contain; }
+.sg .lab { font: 800 .62rem var(--display); color: var(--muted); display: flex; gap: 3px; } .sg .lab span { flex: 1; }
+.sg b { display: block; font: 800 .76rem var(--display); margin-top: 2px; }
+.swatch { width: 44px; height: 44px; flex: none; border-radius: 12px; border: 1px solid var(--line); display: grid; place-items: center; font-size: 1.3rem; }
+.pic.tile { width: 54px; height: 64px; object-fit: contain; background: transparent; border: 0; }
+.checks { grid-template-columns: 1fr 1fr; }
+.note { background: var(--honey-soft); border-radius: 10px; padding: 8px 12px; font-weight: 700; }
+.pick.two label { flex: 1 1 auto; justify-content: center; }
+.pick.size label { flex: 1 1 100%; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Saints Match: saints, tables, card backs, helpers</h1>
+  <p class="lede">Before and after the upgrade pass, using the game's own code. Tap <b>▶ Show</b> on a card to see it up top. Pick <b>Good</b>, <b>Change</b> or <b>Drop</b>, add a note if you like, then <b>Copy my answers</b> at the bottom.</p>
+
+  <h2>What I found</h2>
+  <ul class="found">
+    <li><b>The saints:</b> your 36 models were drawn, but about ten kept the teal marker hair and everyone had the same blue eyes. Now each has his own hair, skin and eyes.</li>
+    <li><b>Tables:</b> a table was only a wallpaper. Now each of 20 has its own things round the board.</li>
+    <li><b>Card backs:</b> 4 became 16, 12 to earn.</li>
+    <li><b>Helpers</b> got a face. <b>The menu</b> became cards.</li>
+  </ul>
+
+  <section class="sec" id="sec-saints">
+    <h2>The 36 saints</h2>
+    <p class="lede">Painted live by the game, with your models. Before is the game on main today.</p>
+    <div class="bar"><span class="seg" role="group" aria-label="Version"><button type="button" data-sg="before" aria-pressed="false">Before</button><button type="button" data-sg="after" aria-pressed="false">After</button><button type="button" data-sg="both" aria-pressed="true">Both</button></span></div>
+    <p class="hint" id="sg-hint">Painting the saints…</p>
+    <ul class="sg both" id="sg"></ul>
+    <article class="card" id="card-saints">
+      <p class="note">Eye colors are my guesses for 24 saints; Kateri's skin is a little darker.</p>
+      <div class="pick two" data-pick="saints"></div>
+      <textarea id="n-saints" placeholder="Notes on the saints" aria-label="Notes on the saints"></textarea>
+    </article>
+  </section>
+
+  <section class="sec" id="sec-tables">
+    <h2>The 20 tables</h2>
+    <section class="stage" aria-label="Live play screen">
+      <div class="row">
+        <div id="phone"><span class="wait" id="pwait" style="position:absolute;inset:0;display:grid;place-items:center;color:#5a4a2a;font:800 .9rem var(--display)">Opening the table…</span></div>
+        <div class="ctl">
+          <span class="tagline" id="ttag">After</span>
+          <span class="seg" role="group" aria-label="Version"><button type="button" id="t-before" aria-pressed="false">Before</button><button type="button" id="t-after" aria-pressed="true">After</button></span>
+          <button type="button" class="tool" id="t-big" aria-pressed="false">🃏 Bigger board</button>
+          <button type="button" class="tool" id="t-zoom" aria-pressed="false">🔍 Bigger view</button>
+        </div>
+      </div>
+      <p class="hint" id="thint"></p>
+    </section>
+    <p class="note">On an upright phone the things are small: the cards fill the screen and the side strips are narrow. Making them bigger means slightly smaller cards.</p>
+    <article class="card" id="card-size">
+      <h3>Things on the tables</h3>
+      <div class="pick size" data-pick="size"></div>
+      <textarea id="n-size" placeholder="Notes" aria-label="Notes on the size of the things"></textarea>
+    </article>
+    <h3>Your 12 tables, with things added</h3>
+    <div id="told" class="list"></div>
+    <h3>8 new tables</h3>
+    <div id="tnew" class="list"></div>
+  </section>
+
+  <section class="sec" id="sec-backs">
+    <h2>The 16 card backs</h2>
+    <section class="stage" aria-label="Live card">
+      <div class="cardview"><canvas id="bcv"></canvas><span class="tag" id="btag">Classic</span></div>
+      <p class="hint">The live card tilts, turns over and turns back. Tap ▶ Show on any back.</p>
+    </section>
+    <h3>Your 4 backs</h3>
+    <div id="bold" class="list"></div>
+    <h3>12 new backs</h3>
+    <div id="bnew" class="list"></div>
+    <article class="card" id="card-add">
+      <h3>Six ideas I left out. Add any of these?</h3>
+      <div class="checks" id="addchecks"></div>
+      <textarea id="n-add" placeholder="Notes" aria-label="Notes on the backs to add"></textarea>
+    </article>
+  </section>
+
+  <section class="sec" id="sec-helpers">
+    <h2>The 7 helpers</h2>
+    <p class="lede">Each now has a face on the card, in the grid and in the speech bubble.</p>
+    <div id="helpers" class="list"></div>
+  </section>
+
+  <section class="sec" id="sec-menu">
+    <h2>The menu</h2>
+    <article class="card" id="card-menu">
+      <div class="menus">
+        <figure><img src="menu-home.png" alt="The home screen" onerror="this.closest('figure').remove()"><figcaption>Home: two cards.</figcaption></figure>
+        <figure><img src="menu-helper.png" alt="A helper shown from the grid" onerror="this.closest('figure').remove()"><figcaption>Tapping WHO opens the helpers.</figcaption></figure>
+        <figure><img src="menu-together.png" alt="Play together" onerror="this.closest('figure').remove()"><figcaption>Play together: one row each.</figcaption></figure>
+      </div>
+      <p>Home has two cards: <b>WHO</b> (your helper) and <b>WHERE</b> (your table). Card backs are one small row under them.</p>
+      <div class="pick two" data-pick="menu"></div>
+      <textarea id="n-menu" placeholder="Notes on the menu" aria-label="Notes on the menu"></textarea>
+    </article>
+  </section>
+
+  <h2>Ideas, not built</h2>
+  <div id="ideas" class="list"></div>
+
+  <div class="done">
+    <button type="button" class="copy" id="copy">Copy my answers</button>
+    <span class="count" id="count"></span>
+    <textarea id="out" readonly aria-label="Your answers as text"></textarea>
+  </div>
+</main>
+
+<script src="./vendor/three-r128.min.js"></script>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ---- what is on each table, in plain words ----
+const TABLE_LINES = {
+  parchment: "A quill in its inkwell, a candle, a scroll with a wax seal, book stacks, gold specks.",
+  oak: "A jug, a candle, a board of bread, a bowl of apples, warm sparks.",
+  felt: "Chip stacks, a card box, dice and a fan of cards.",
+  manuscript: "A book on a stand, pots of gold leaf, a crimson and gold border, falling gold flecks.",
+  byzantine: "An icon lamp on a chain, a small gold icon with candles, a swinging censer with smoke.",
+  marble: "Two columns, a little fountain, urns of flowers, falling water.",
+  vigil: "A moon, a red vigil light, votive lights and many twinkling stars.",
+  rosewood: "A rosary on a hook, a crucifix on a stand, candles, a string of beads.",
+  stained: "Two tall stained-glass windows and patches of colored light that breathe.",
+  garden: "Pots of herbs and roses, sparrows on a ledge, a butterfly, falling petals.",
+  goldleaf: "Gold candlesticks, a crimson cushion with a crown, stacks of gold, sparkles.",
+  celestial: "Banners with a dove, a star, a cross and a crown, a dove in flight, rays of light.",
+  christmas: "A lit tree, a crib with its star, a garland with blinking lights, gifts, snow.",
+  easter: "Lilies, a lamb on the grass, a basket of eggs, the empty cross with a white cloth, petals.",
+  advent: "A wreath with this week's candles lit, a purple banner, a star lantern.",
+  lent: "A bare cross with a purple cloth, a bowl of ashes, one candle, a dry branch.",
+  pilgrim: "A staff with a gourd and a scallop shell, a signpost, a map, boots, blowing leaves.",
+  belltower: "A bell swinging on its frame, a bell rope, a row of little bells, pigeons on a ledge.",
+  mission: "Corn, white lilies, a turtle that walks, pumpkins, fireflies.",
+  lighthouse: "A lighthouse with a turning light, a sailboat, rolling waves, gulls, sea spray.",
+};
+const SEASONAL = {
+  christmas: "Opens for everyone Dec 6 to Jan 6.", easter: "Opens for everyone from Easter to Pentecost.",
+  advent: "Opens for everyone from the first Sunday of Advent to Christmas Eve.", lent: "Opens for everyone from Ash Wednesday to Holy Saturday.",
+};
+const PERKS = {
+  starter: "Steady: a 3-second peek and combos up to ×5.",
+  anthony: "Shows you one lost pair on every board. Each match earns a little less.",
+  lucy: "A longer starting peek and longer Feast Rush light. Wind swaps come sooner.",
+  chrysostom: "Bonus points for every Saint-and-Sign match. A shorter starting peek.",
+  clare: "Your first miss on each board never breaks the combo. Combos go up to ×4.",
+  carlo: "Combos shoot up to ×6 and Rush gets extra seconds. A quick peek.",
+  cecilia: "No wind swaps, and the combo timer lasts much longer.",
+};
+const ADD = ["Fleur-de-lis", "Celtic knot", "Jerusalem cross", "Wheat and grapes", "St. Peter's keys", "Lamb with banner"];
+const IDEAS = [
+  ["meet", "A \"Meet the six\" screen before every round (about 5 seconds). It would show only the first time on each stage."],
+  ["together", "Things round the board in Play together too (there is little room there)."],
+  ["diorama", "The new table things (crib, lighthouse, bells, turtle…) become Voxel Diorama pieces and stickers."],
+  ["bells", "Bell Tower's ringers now also show their own hair and eyes (same code). Fine?"],
+];
+
+// ---- his answers ----
+const KEY = "match-review:v1";
+let state = { pick: {}, notes: {}, add: [] };
+try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { /* fine without */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* fine without */ } count(); };
+const PICKS = {
+  three: [["good", "Good"], ["change", "Change"], ["drop", "Drop", 1]], two: [["good", "Good"], ["change", "Change"]], idea: [["yes", "Yes"], ["later", "Later"], ["no", "No", 1]],
+  size: [["keep", "Keep cards big"], ["shrink", "Shrink cards a little for bigger things"]],
+};
+const pickHtml = (id, kind) => PICKS[kind].map(([v, label, no]) => `<label class="${no ? "no" : ""}"><input type="radio" name="p-${id}" id="p-${id}-${v}" value="${v}"> ${label}</label>`).join("");
+const row = (k, v) => (v ? `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>` : "");
+const card = (id, head, body, pickKind = "three", show = true) => `
+  <article class="card" id="card-${id}" data-id="${id}">
+    <header>${head}${show ? `<button type="button" class="show" data-show="${id}">▶ Show</button>` : ""}</header>
+    ${body}
+    <div class="pick ${pickKind === "three" ? "three" : pickKind === "two" ? "two" : ""}" data-pick="${id}">${pickHtml(id, pickKind)}</div>
+    <textarea id="n-${id}" placeholder="Notes" aria-label="Notes on ${esc(id)}"></textarea>
+  </article>`;
+for (const [id, kind] of [["saints", "two"], ["size", "size"], ["menu", "two"]]) document.querySelector(`[data-pick="${id}"]`).innerHTML = pickHtml(id, kind);
+document.getElementById("ideas").innerHTML = IDEAS.map(([id, t]) => card(`i-${id}`, `<h3>${esc(t)}</h3>`, "", "idea", false)).join("");
+$("addchecks").innerHTML = ADD.map((n, i) => `<label><input type="checkbox" data-add="${esc(n)}" ${state.add.includes(n) ? "checked" : ""}> ${esc(n)}</label>`).join("");
+
+let ALL = ["saints", "size", "menu", ...IDEAS.map(([id]) => `i-${id}`)];
+function fill() {
+  for (const [id, v] of Object.entries(state.pick)) { const r = document.getElementById(`p-${id}-${v}`); if (r) r.checked = true; }
+  for (const [id, v] of Object.entries(state.notes)) { const t = document.getElementById(`n-${id}`); if (t) t.value = v; }
+  document.querySelectorAll("[data-add]").forEach((c) => { c.checked = state.add.includes(c.dataset.add); });
+  count();
+}
+function count() { $("count").textContent = `${ALL.filter((id) => state.pick[id]).length} of ${ALL.length} chosen`; }
+document.addEventListener("change", (e) => {
+  if (e.target.type === "radio") { state.pick[e.target.name.slice(2)] = e.target.value; save(); }
+  else if (e.target.dataset?.add) { const n = e.target.dataset.add; state.add = state.add.filter((x) => x !== n); if (e.target.checked) state.add.push(n); save(); }
+});
+document.addEventListener("input", (e) => { if (e.target.tagName === "TEXTAREA" && e.target.id.startsWith("n-")) { state.notes[e.target.id.slice(2)] = e.target.value; save(); } });
+
+// ---- the game's own code, Before (main) and After (this branch) ----
+// The game fetches his models from angelio.org/api/art: answer those calls from the copies in ./models, so nothing leaves this folder.
+const realFetch = window.fetch.bind(window);
+window.fetch = (u, o) => {
+  const s = String(u?.url ?? u), m = s.match(/\/api\/art(\/vox)?(?:\?(.*))?$/);
+  if (!m) return realFetch(u, o);
+  if (!m[1]) return realFetch("./models/catalog.json");
+  return realFetch(`./models/${new URLSearchParams(m[2]).get("slug")}.vox`);
+};
+let code = null, OLDT = new Set(), TABLES = [], DESIGNS = [], HELPERS = [], stageById = () => ({ name: "?" });
+const cssText = {};
+const portraits = { before: null, after: null };
+try {
+  const one = async (dir) => { const [p, s, t, d, h, st] = await Promise.all(["portraits", "saints", "tables", "designs", "helpers", "stages"].map((f) => import(`./${dir}/js/${f}.js`))); return { loadPortraits: p.loadPortraits, SAINTS: s.SAINTS, TABLES: t.TABLES, tableById: t.tableById, DESIGNS: d.CARD_DESIGNS, backTileUrl: null, HELPERS: h.HELPERS, stageById: st.stageById }; };
+  code = { before: await one("before"), after: await one("after") };
+  const [dec, c3, cb] = await Promise.all([import("./after/js/decor.js"), import("./after/js/card3d.js"), import("./after/js/card-backs.js")]);
+  Object.assign(code.after, { mountDecor: dec.mountDecor, previewCardBack: c3.previewCardBack, backTileUrl: cb.backTileUrl });
+  OLDT = new Set(code.before.TABLES.map((t) => t.id)); TABLES = code.after.TABLES; DESIGNS = code.after.DESIGNS; HELPERS = code.after.HELPERS; stageById = code.after.stageById;
+  for (const v of ["before", "after"]) cssText[v] = await (await realFetch(`./${v}/phone.css`)).text();
+} catch (err) { console.error(err); }
+
+const stageName = (id) => stageById(id)?.name ?? id;
+const goalText = (g) => (g.stage ? `${g.title}: earn ${g.stars}★ on ${stageName(g.stage)}.` : `${g.title}: ${g.text.toLowerCase().replace(/^./, (c) => c)}.`);
+const earned = (item, seasonLine) => { const g = item.goal ? goalText(item.goal) : "Always yours: the starter."; return seasonLine ? `${seasonLine} Otherwise: ${g}` : g; };
+
+// ---- tables ----
+const tableCard = (t) => { const nw = !OLDT.has(t.id); return card(`t-${t.id}`,
+  `<span class="swatch" style="background:${esc(t.swatch)}">${esc(t.icon)}</span><h3>${esc(t.name)}</h3><span class="pill ${nw ? "new" : ""}">${nw ? "New" : "Things added"}</span>`,
+  `<dl>${row("On it", TABLE_LINES[t.id])}${nw ? "" : row("Before", "Only a colored wallpaper.")}${row("Earned", earned(t, SEASONAL[t.id]))}</dl>`); };
+const BACK_SEASON = { christmas: "Opens for everyone Dec 6 to Jan 6.", easter: "Opens for everyone from Easter to Pentecost." };
+const BACK_LINES = {
+  classic: "Navy and gold, flat.", holo: "Rainbow shimmer with a gentle tilt.", silver: "Brushed silver with a raised cross.", glass: "Stained glass glowing with light.",
+};
+const backCard = (d, old) => card(`b-${d.id}`,
+  `<img class="pic tile" src="${esc(code.after.backTileUrl(d.id, 96))}" alt=""><h3>${esc(d.icon)} ${esc(d.name)}</h3><span class="pill ${old ? "old" : "new"}">${old ? "Yours" : "New"}</span>`,
+  `<dl>${row("Looks", BACK_LINES[d.id] ?? d.blurb)}${row("Earned", old ? "Always yours: open from the start." : earned(d, BACK_SEASON[d.id]))}</dl>`);
+const helperCard = (h) => card(`h-${h.id}`, `<img class="pic" src="img/chars/${esc(h.id)}.svg" alt=""><h3>${esc(h.name)}</h3>`,
+  `<dl>${row("Perk", PERKS[h.id])}${row("Earned", h.opens ? `Get ${h.opens.stars}★ in ${stageName(h.opens.stage)}.` : "Always yours: the starter.")}</dl>`, "two", false);
+
+if (code) {
+  $("told").innerHTML = TABLES.filter((t) => OLDT.has(t.id)).map(tableCard).join("");
+  $("tnew").innerHTML = TABLES.filter((t) => !OLDT.has(t.id)).map(tableCard).join("");
+  $("bold").innerHTML = DESIGNS.filter((d) => !d.goal).map((d) => backCard(d, true)).join("");
+  $("bnew").innerHTML = DESIGNS.filter((d) => d.goal).map((d) => backCard(d, false)).join("");
+  $("helpers").innerHTML = HELPERS.map(helperCard).join("");
+  ALL = ["saints", ...TABLES.map((t) => `t-${t.id}`), "size", ...DESIGNS.map((d) => `b-${d.id}`), ...HELPERS.map((h) => `h-${h.id}`), "menu", ...IDEAS.map(([id]) => `i-${id}`)];
+}
+
+function answers() {
+  const W = { good: "GOOD", change: "CHANGE", drop: "DROP", yes: "YES", later: "LATER", no: "NO", keep: "KEEP CARDS BIG", shrink: "SHRINK CARDS A LITTLE FOR BIGGER THINGS" };
+  const line = (id, name) => `- ${name}: ${state.pick[id] ? W[state.pick[id]] : "(not chosen)"}${state.notes[id]?.trim() ? `\n    note: ${state.notes[id].trim()}` : ""}`;
+  return ["Saints Match review", "", line("saints", "The 36 saints (own hair, skin, eyes)"), "",
+    "Tables (old 12):", ...TABLES.filter((t) => OLDT.has(t.id)).map((t) => line(`t-${t.id}`, t.name)), "", "Tables (new 8):", ...TABLES.filter((t) => !OLDT.has(t.id)).map((t) => line(`t-${t.id}`, t.name)), "",
+    line("size", "Size of the things on the tables"), "",
+    "Card backs (yours 4):", ...DESIGNS.filter((d) => !d.goal).map((d) => line(`b-${d.id}`, d.name)), "", "Card backs (new 12):", ...DESIGNS.filter((d) => d.goal).map((d) => line(`b-${d.id}`, d.name)), "",
+    `Add any of these card backs? ${state.add.length ? state.add.join(", ") : "(none picked)"}${state.notes.add?.trim() ? `\n    note: ${state.notes.add.trim()}` : ""}`, "",
+    "Helpers:", ...HELPERS.map((h) => line(`h-${h.id}`, h.name)), "", line("menu", "Menu (WHO + WHERE cards)"), "", "Ideas:", ...IDEAS.map(([id, t]) => line(`i-${id}`, t))].join("\n");
+}
+$("copy").addEventListener("click", async () => {
+  const text = answers(), out = $("out"), btn = $("copy");
+  out.value = text; out.classList.add("open");
+  try { await navigator.clipboard.writeText(text); btn.textContent = "Copied. Paste it to Claude"; } catch { out.select(); btn.textContent = "Select the text below and copy it"; }
+});
+
+// ---- the saints: his models painted twice by the game's own portraits.js ----
+let sgMode = "both";
+function paintSaints() {
+  if (!code || !portraits.after) return;
+  $("sg").className = `sg ${sgMode === "both" ? "both" : ""}`;
+  const img = (v, s) => { const f = portraits[v]?.get(s.id)?.frames?.[0]; return f ? `<img src="${f}" alt="${esc(s.name)} ${v}" style="background:${esc(s.cardBg)}">` : `<img alt="">`; };
+  $("sg").innerHTML = code.after.SAINTS.map((s) => `<li><div class="pair">${sgMode !== "after" ? img("before", s) : ""}${sgMode !== "before" ? img("after", s) : ""}</div>${sgMode === "both" ? `<div class="lab"><span>Before</span><span>After</span></div>` : ""}<b>${esc(s.short)}</b></li>`).join("");
+  $("sg-hint").textContent = sgMode === "before" ? "Before: the game on main today." : sgMode === "after" ? "After: his own hair, skin and eyes." : "";
+  document.querySelectorAll("[data-sg]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.sg === sgMode));
+}
+document.querySelectorAll("[data-sg]").forEach((b) => b.addEventListener("click", () => { sgMode = b.dataset.sg; paintSaints(); }));
+
+// ---- the play screen: the game's CSS inside a shadow root, its decor.js over a board of cards ----
+// The phone is drawn at real size (390 x 780) and shrunk with a CSS scale to fit the pin; decor.js measures with getBoundingClientRect, so
+// inside a scaled phone that call is told the unscaled numbers (only for elements in a phone's shadow root).
+const rectOf = Element.prototype.getBoundingClientRect;
+Element.prototype.getBoundingClientRect = function () {
+  const r = rectOf.call(this), host = this.getRootNode?.().host, s = host?.__scale;
+  if (!s || s === 1) return r;
+  const o = rectOf.call(host), f = (v, base) => base + (v - base) / s;
+  return new DOMRect(f(r.left, o.left), f(r.top, o.top), r.width / s, r.height / s);
+};
+const tv = { table: "parchment", ver: "after", big: false, zoom: false }, live = { tables: false, backs: false };
+let decor = null;
+const fitBoard = (boardEl) => { // the game's own fitBoard (board.js), same numbers
+  const wrap = boardEl.parentElement, cs = getComputedStyle(wrap);
+  const padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0), padY = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+  const availW = Math.max(80, wrap.clientWidth - padX), availH = Math.max(80, wrap.clientHeight - padY), aspect = 2.0 / 2.38;
+  const pairs = Number(boardEl.dataset.pairs) || 4, wide = availW >= 500;
+  const cols = wide ? 4 : pairs === 4 ? 2 : pairs === 6 ? 3 : 4, rows = Math.ceil((pairs * 2) / cols), gap = wide ? (pairs === 8 ? 10 : 14) : (pairs === 8 ? 6 : 10);
+  const cardW = Math.max(24, Math.floor(Math.min((availW - gap * (cols - 1)) / cols, ((availH - gap * (rows - 1)) / rows) * aspect))), cardH = Math.max(28, Math.floor(cardW / aspect));
+  boardEl.style.setProperty("--cols", String(cols)); boardEl.style.setProperty("--rows", String(rows)); boardEl.style.gap = `${gap}px`;
+  boardEl.style.width = `${cardW * cols + gap * (cols - 1)}px`; boardEl.style.height = `${cardH * rows + gap * (rows - 1)}px`;
+};
+const SHOWN = [["peter", "saint"], ["peter", "sign"], ["francis", "saint"]];
+function cardsHtml(pairs) {
+  const S = code.after.SAINTS, pic = (id) => portraits.after?.get(id)?.frames?.[0] ?? "";
+  const cards = [];
+  for (let i = 0; i < pairs * 2; i++) cards.push(i < 2 ? SHOWN[i] : i === 4 ? SHOWN[2] : null);
+  const names = Object.fromEntries(S.map((s) => [s.id, s]));
+  return cards.map((c) => {
+    const back = `<span class="mcard-face mcard-back" aria-hidden="true"><span class="back-cross">✝</span></span>`;
+    if (!c) return `<button type="button" class="mcard" tabindex="-1"><span class="mcard-inner">${back}</span></button>`;
+    const s = names[c[0]], face = c[1] === "saint"
+      ? `<img class="saint-vox" src="${esc(pic(s.id))}" alt="" draggable="false"><span class="card-name">${esc(s.short)}</span>`
+      : `<span class="symbol-medallion" aria-hidden="true">${s.symbol}</span>`;
+    return `<button type="button" class="mcard face-up" tabindex="-1"><span class="mcard-inner">${back}<span class="mcard-face mcard-front${c[1] === "sign" ? " sign-only" : ""}" style="--card-bg:${esc(s.cardBg)}">${face}</span></span></button>`;
+  }).join("");
+}
+function phoneScale() {
+  const vh = innerHeight, w = Math.min(innerWidth, 720) - 32;
+  return tv.zoom ? Math.min(0.58 * vh / 780, w / 390) : Math.min(0.46 * vh / 780, (w - 150) / 390);
+}
+function drawTable() {
+  decor?.dispose(); decor = null;
+  const frame = $("phone"); frame.querySelectorAll(".pw").forEach((e) => e.remove());
+  if (!code || !live.tables) return;
+  const isNew = !OLDT.has(tv.table); if (isNew) tv.ver = "after";
+  const ver = tv.ver, s = phoneScale(), t = code.after.tableById(tv.table), pairs = tv.big ? 8 : 4;
+  frame.style.width = `${Math.round(390 * s)}px`; frame.style.height = `${Math.round(780 * s)}px`;
+  const pw = document.createElement("div"); pw.className = "pw"; pw.style.transform = `scale(${s})`;
+  const host = document.createElement("div"); host.style.cssText = "display:block;width:390px;height:780px"; host.__scale = s;
+  const sr = host.attachShadow({ mode: "open" });
+  sr.innerHTML = `<style>${cssText[ver]}</style><div class="body" style="position:relative;width:390px;height:780px;overflow:hidden;background:#ebd9b4">
+    <section class="match-play" data-table="${esc(t.id)}">
+      <div class="hud"><a class="icon-btn">✕</a><div class="clock"><span class="clock-label">🔑 Wave 1 / 3</span> <b>🕊️ Calm</b></div><div class="score"><div class="score-row"><b>0</b></div><span class="combo-bar"><i></i></span></div><button class="icon-btn toggle">🔊</button></div>
+      <div class="status-strip"><div class="status-pill">Match every saint &amp; sign — take your time!</div></div>
+      <div class="board-wrap"><div class="board" data-pairs="${pairs}">${cardsHtml(pairs)}</div></div>
+      <div class="bubble match-bubble"><span class="mascot has-img"><span class="sw-emoji">🕯️</span><img class="sw-img" src="img/chars/starter.svg" alt=""></span><p class="say">Tap a card to turn it over!</p></div>
+      <div class="pops"></div>
+    </section></div>`;
+  pw.append(host); frame.append(pw); $("pwait")?.remove();
+  const board = sr.querySelector(".board"); fitBoard(board);
+  requestAnimationFrame(() => {
+    if (!host.isConnected) return;
+    fitBoard(board);
+    if (ver === "after") decor = code.after.mountDecor(sr.querySelector(".match-play"), tv.table);
+  });
+  $("ttag").textContent = `${ver === "before" ? "Before" : "After"}: ${t.short}`;
+  $("t-before").setAttribute("aria-pressed", ver === "before"); $("t-after").setAttribute("aria-pressed", ver === "after"); $("t-before").disabled = isNew;
+  $("t-big").setAttribute("aria-pressed", tv.big); $("t-zoom").setAttribute("aria-pressed", tv.zoom);
+  $("thint").textContent = isNew ? "New: not in the game today, so there is no Before." : ver === "before" ? "Before: the game on main today. Only a wallpaper." : tv.big ? "8 pairs: the table yields, with fewer things." : "";
+  $("sec-tables").querySelector(".stage").classList.toggle("zoomed", tv.zoom);
+  document.querySelectorAll("#sec-tables .card[data-id]").forEach((el) => el.classList.toggle("on", el.dataset.id === `t-${tv.table}`));
+}
+$("t-before").addEventListener("click", () => { if (!OLDT.has(tv.table)) return; tv.ver = "before"; drawTable(); });
+$("t-after").addEventListener("click", () => { tv.ver = "after"; drawTable(); });
+$("t-big").addEventListener("click", () => { tv.big = !tv.big; drawTable(); });
+$("t-zoom").addEventListener("click", () => { tv.zoom = !tv.zoom; drawTable(); });
+
+// ---- card backs: one live card ----
+const bv = { id: "classic" };
+let stopCard = null;
+function drawBack() {
+  stopCard?.(); stopCard = null;
+  const box = document.querySelector(".cardview"), cv = document.createElement("canvas"); cv.id = "bcv"; box.querySelector("canvas")?.remove(); box.prepend(cv);
+  if (!code || !live.backs) return;
+  stopCard = code.after.previewCardBack(cv, { designKey: bv.id, saintId: "peter" });
+  const d = DESIGNS.find((x) => x.id === bv.id);
+  $("btag").textContent = d ? d.name : bv.id;
+  document.querySelectorAll("#sec-backs .card[data-id]").forEach((el) => el.classList.toggle("on", el.dataset.id === `b-${bv.id}`));
+}
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-show]");
+  if (!b) return;
+  const id = b.dataset.show;
+  if (id.startsWith("t-")) { tv.table = id.slice(2); drawTable(); }
+  else if (id.startsWith("b-")) { bv.id = id.slice(2); drawBack(); }
+});
+addEventListener("resize", () => { if (live.tables) drawTable(); });
+
+// a live view exists only while its section is on screen (phones lose WebGL contexts when there are too many)
+const io = new IntersectionObserver((list) => {
+  for (const en of list) {
+    const k = en.target.id === "sec-tables" ? "tables" : "backs";
+    if (live[k] === en.isIntersecting) continue;
+    live[k] = en.isIntersecting;
+    (k === "tables" ? drawTable : drawBack)();
+  }
+}, { rootMargin: "0px" });
+io.observe($("sec-tables")); io.observe($("sec-backs"));
+
+async function start(saved) {
+  if (saved?.state) state = { pick: {}, notes: {}, add: [], ...saved.state };
+  fill();
+  if (!code) { $("sg-hint").textContent = "The live saints could not load here. The cards below still work."; return; }
+  try {
+    portraits.after = await code.after.loadPortraits(code.after.SAINTS); paintSaints();
+    portraits.before = await code.before.loadPortraits(code.before.SAINTS); paintSaints();
+    if (live.tables) drawTable();
+  } catch (err) { console.error(err); $("sg-hint").textContent = "The live saints could not load here."; }
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>
