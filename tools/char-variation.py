@@ -1781,11 +1781,38 @@ def pray(frames, how):
     return [[(x - min(lo, 0), y - min(ly, 0), z, c) for x, y, z, c in f] for f in out]
 
 
-def solomon_idle(how="orans"):
+HIS_PRAYER = {"raised": 1, "out": 2, "up-front": 3, "forward": 0}  # his man-pray.vox (Dec 18): one pose per model
+
+
+def his_pray(frames, pose):
+    """One of his own prayer poses (art/vox/man-pray.vox) put on any of his people: what his pose changed from his
+    man-idle (the arms lifted off, the new arms added) is done to each frame, the sleeves in that frame's own color."""
+    _, _, _, man = read("man-idle")
+    _, _, _, mine = read("man-pray")
+    m = mine[HIS_PRAYER[pose]]
+    sx = min(x for x, _, _, c in m if c == "#0066ff") - min(x for x, _, _, c in man[0] if c == "#0066ff")
+    base = {v[:3]: v[3] for v in man[0]}
+    posed = {(x - sx, y, z): c for x, y, z, c in m}
+    add = {k: c for k, c in posed.items() if base.get(k) != c}
+    gone = [k for k in base if k not in posed]
+    out = []
+    for f in frames:
+        v = {(x, y, z): c for x, y, z, c in f}
+        sleeve = v.get((1, 3, 2), v.get((5, 3, 2)))
+        for k in gone: v.pop(k, None)
+        v.update({k: (SKIN if c == SKIN else sleeve) for k, c in add.items()})
+        out.append([(*k, c) for k, c in v.items()])
+    lo = min(min(x for x, _, _, _ in f) for f in out)
+    ly = min(min(y for _, y, _, _ in f) for f in out)
+    return [[(x - min(lo, 0), y - min(ly, 0), z, c) for x, y, z, c in f] for f in out]
+
+
+def solomon_idle(how="up-front"):
     """King Solomon praying at the Temple (1 Kings 8:22, "he spread out his hands toward heaven"): his man (no beard) in
-    a long crimson royal robe with a gold belt and his Magi crown with a blue jewel, in a prayer pose (PRAYER_POSES)."""
+    a long crimson royal robe with a gold belt and his Magi crown with a blue jewel, in one of his own prayer poses
+    (man-pray.vox; "together" is the hands-at-the-chest pose from PRAYER_POSES)."""
     h, k, p, f = with_hat(lambda: clergy(["#9a1f2a", "#9a1f2a", "#b02a34", "#b02a34"], GOLD), "crown-blue")
-    return h, k, p, pray(f, how)
+    return h, k, p, pray(f, how) if how in PRAYER_POSES else his_pray(f, how)
 
 
 def elijah_idle():
@@ -1980,7 +2007,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "ruth-idle": ruth_idle, "naomi-idle": naomi_idle, "samuel-idle": samuel_idle, "jesse-idle": jesse_idle,
           "david-young-idle": david_young_idle,
           "manna-father-idle": manna_father_idle, "manna-boy-idle": manna_boy_idle, "manna-girl-idle": manna_girl_idle, "eli-idle": eli_idle,
-          "king-david-idle": king_david_idle, "solomon-idle": solomon_idle, **{f"pray-{k}": (lambda k=k: solomon_idle(k)) for k in PRAYER_POSES}, "elijah-idle": elijah_idle, "widow-idle": widow_idle,
+          "king-david-idle": king_david_idle, "solomon-idle": solomon_idle, **{f"pray-{k}": (lambda k=k: solomon_idle(k)) for k in [*PRAYER_POSES, *HIS_PRAYER]}, "elijah-idle": elijah_idle, "widow-idle": widow_idle,
           "esther-idle": esther_idle, "persian-king-idle": persian_king_idle,
           "east-bishop-liturgy-idle": lambda: with_hat(lambda: recolor_top("east-priest-phelonion-idle", omophorion), "mitre-east")}
 
