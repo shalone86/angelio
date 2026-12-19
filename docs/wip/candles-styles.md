@@ -8,6 +8,18 @@ https://claude.ai/artifact/WYo3pCBWnAE8pzc97ZWrYg (artifact `ef4974d7-7f14-4941-
 six more people who pray (`pray-*`), one-row pickers. New people are on the checklist, diorama and stickers; the decor props (tree, crib, Mary, wreath, grotto…) are not yet.
 **Not checked:** a full round with a chosen helper, perks timed in the browser, a real phone, 10 styles in the Byzantine church and 14 in the chapel by eye.
 
+## His answers (Dec 19)
+
+- **Racks:** all 20 yes (Lourdes left untouched at "add": kept). Classic: "dust is too much".
+- **Helpers:** all good. Server Girl: "what's on her head, a bow? It looks like horns."
+- **People who pray:** "I have a new kneel animation in my full animation set up, you can just lean the head forward with code. This way we won't have
+  glitched hair, and it will look more natural. Men shouldn't wear hats in church. Ignore my old kneel animation, because it was a hack I did,
+  because I couldn't tilt my heads in magica voxel." (= kneel from `<body>-poses` frame 4, head bowed in code; applies to everyone who kneels.)
+- **Menu:** one row + grid. Earning: fine.
+- **Ideas, all yes:** every game's picker gets its own icon; tree, crib, Mary's statue, Advent wreath, grotto into the diorama and stickers;
+  a helper for two players; candles in the rack's color on the menu tile.
+- Being applied now (two helpers); then check, test, update the review page, ask before main.
+
 ## What's there now (`candles-before.png`: the 10 styles, in order)
 
 - 10 rack styles (`apps/candles/public/js/racks.js`). A style only recolors the rack and the glass: hard to tell apart on a phone.
