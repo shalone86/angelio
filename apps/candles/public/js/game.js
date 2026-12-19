@@ -60,7 +60,23 @@ export const sideOfRack = (rack) => (rack % 2 ? "red" : "blue");
 /** Which player's candle this is. */
 export const sideOfCandle = (g, id) => sideOfRack(g.candles[id]?.rack ?? 0);
 
-export function newGame({ seed = 1, length = ROUND, stage = SUNDAY, players = 1 } = {}) {
+/** Two players, two helpers (Dec 19, 2026): Blue's side is helped by the chosen helper (the "server" slot, who waits on the left), Red's by the
+ * priest (on the right). Each helps only his own side, so nobody's candles are lit for the other player. The chosen helper's perk is
+ * shared: in a round for two the priest has it too (`perkOf`), so neither player is favoured. */
+export const helperOfSide = (side) => (side === "red" ? "priest" : "server");
+export const sideOfHelper = (who) => (who === "priest" ? "red" : "blue");
+/** Which perk `who` ("server" = the chosen helper, or "priest") works with: solo, only the chosen helper has it; together, both do. */
+export const perkOf = (g, who = "server") => (g.players === 2 || who === "server" ? g.perk : NO_PERK);
+/** Can `who` help at this rack? Always solo; together, only on his own side. */
+export const helpsRack = (g, who, rack) => g.players !== 2 || sideOfRack(rack) === sideOfHelper(who);
+
+/** What the chosen helper's perk changes in the rules (helpers.js `perk`; every field is optional, 1 or 0 means nothing):
+ * lamp (× how fast the lamp burns down), warn (extra seconds between the door's creak and the gust), points (a point
+ * per candle he lights behind someone: 1), long (× how long a candle he lights burns). `every` and `lights` are how
+ * often and how many he lights by himself: helpGap and the screen use them. */
+export const NO_PERK = Object.freeze({});
+
+export function newGame({ seed = 1, length = ROUND, stage = SUNDAY, players = 1, perk = NO_PERK } = {}) {
   const r = rng(seed);
   if (players === 2) stage = { ...stage, burn: (stage.burn ?? 1) * TOGETHER.burn, peopleRate: (stage.peopleRate ?? 1) * TOGETHER.people,
     maxPeople: (stage.maxPeople ?? 2) + TOGETHER.extraPeople, star2: Math.round((stage.star2 ?? 30) * TOGETHER.stars), star3: Math.round((stage.star3 ?? 450) * TOGETHER.stars) };
@@ -69,7 +85,7 @@ export function newGame({ seed = 1, length = ROUND, stage = SUNDAY, players = 1 
   for (let rack = 0; rack < racks; rack++) for (let row = 0; row < ROWS; row++) for (let slot = 0; slot < PER_ROW; slot++) {
     candles.push({ id: candles.length, rack, row, slot, size: 0.8 + r() * 0.5, life: 0, lit: false, active: false });
   }
-  const g = { r, t: 0, length, candles, lamp: 1, lampOut: false, score: 0, combo: 0, bestCombo: 0, lastLight: -Infinity,
+  const g = { perk, r, t: 0, length, candles, lamp: 1, lampOut: false, score: 0, combo: 0, bestCombo: 0, lastLight: -Infinity,
     lit: 0, justInTime: 0, outs: 0, helperLit: 0, ready: 0, people: [], nextPerson: 10, nextDraft: Infinity, draft: null,
     over: false, nextPersonId: 1, stage: { ...SUNDAY, ...stage }, taper: stage.taper ?? 0, tapers: 0, racks, dark: 0, darkWarned: false,
     players, by: { blue: { lit: 0, points: 0 }, red: { lit: 0, points: 0 } }, tp: { blue: stage.taper ?? 0, red: stage.taper ?? 0 } };
@@ -115,20 +131,20 @@ export function tick(g, dt) {
   for (const c of g.candles) {
     if (!c.active || !c.lit) continue;
     const was = c.life;
-    c.life -= (dt * d.burn * g.stage.burn) / (18 * c.size);
+    c.life -= (dt * d.burn * g.stage.burn) / (18 * c.size * (c.long ?? 1));
     if (was >= LOW && c.life < LOW) ev.push({ type: "flicker", id: c.id });
     if (c.life <= 0) { c.life = 0; c.lit = false; g.outs++; ev.push({ type: "out", id: c.id }); }
   }
   // the sanctuary lamp
   if (!g.lampOut) {
     const was = g.lamp;
-    g.lamp = Math.max(0, g.lamp - dt * d.lampDrain);
+    g.lamp = Math.max(0, g.lamp - dt * d.lampDrain * (g.perk.lamp ?? 1));
     if (was >= 0.3 && g.lamp < 0.3) ev.push({ type: "lamp-low" });
     if (g.lamp === 0) { g.lampOut = true; ev.push({ type: "lamp-out" }); }
   }
   // drafts: the door creaks, then two seconds later the wind blows out one row
   if (g.nextDraft === Infinity && d.draftEvery !== Infinity) g.nextDraft = g.t + 3;
-  if (!g.draft && g.t >= g.nextDraft) { g.draft = { rack: Math.floor(g.r() * g.racks), row: Math.floor(g.r() * ROWS), at: g.t + 2 }; ev.push({ type: "creak", ...g.draft }); }
+  if (!g.draft && g.t >= g.nextDraft) { g.draft = { rack: Math.floor(g.r() * g.racks), row: Math.floor(g.r() * ROWS), at: g.t + 2 + (g.perk.warn ?? 0) }; ev.push({ type: "creak", ...g.draft }); }
   if (g.draft && g.t >= g.draft.at) {
     const hit = g.candles.filter((c) => c.active && c.lit && c.rack === g.draft.rack && c.row === g.draft.row);
     for (const c of hit) { c.lit = false; c.life = 0; }
@@ -187,7 +203,7 @@ export function tapCandle(g, id, player) {
   if (g.stage.taper && taperOf(g, player) <= 0) return { type: "no-taper", points: 0 };
   if (g.stage.taper) { if (two) g.tp[player]--; else g.taper--; }
   const jit = c.lit; // still burning, but low
-  c.lit = true; c.life = 1;
+  c.lit = true; c.life = 1; c.long = 1;
   g.combo = g.t - g.lastLight <= COMBO_GAP ? g.combo + 1 : 1;
   g.lastLight = g.t;
   g.bestCombo = Math.max(g.bestCombo, g.combo);
@@ -222,20 +238,38 @@ export function swipe(g, ids, player) {
 export const blockedNeedy = (g, personId) => g.candles.filter((c) => c.active && (!c.lit || c.life < LOW) && blockerOf(g, c.id)?.id === personId).map((c) => c.id);
 
 /** The priest or the server, from behind the rack, lights the candles this person is in the way of: a point each (the
- * combo doesn't change). Returns the ids he lit. */
-export function helperLight(g, personId) {
+ * combo doesn't change; the server's perk may make it more, or the wax last longer). Returns the ids he lit. */
+export function helperLight(g, personId, who = "server") {
   if (g.over || g.stage.helpers === false) return []; // the chapel at night: nobody to help
-  const ids = blockedNeedy(g, personId);
-  for (const id of ids) { const c = g.candles[id]; c.lit = true; c.life = 1; }
-  g.helperLit += ids.length; g.score += ids.length;
+  const person = g.people.find((p) => p.id === personId);
+  if (person && !helpsRack(g, who, person.rack)) return []; // (together: only on his own side)
+  const ids = blockedNeedy(g, personId), perk = perkOf(g, who); // (solo, the chosen helper's perk is his, not the priest's; together, both have it)
+  for (const id of ids) { const c = g.candles[id]; c.lit = true; c.life = 1; c.long = perk.long ?? 1; }
+  const worth = ids.length * (perk.points ?? 1);
+  g.helperLit += ids.length; g.score += worth;
   return ids;
 }
 
+/** The candles that are out and free to reach (nobody kneeling in front): what the server lights by himself. */
+export const outFree = (g) => g.candles.filter((c) => c.active && !c.lit && !blockerOf(g, c.id)).map((c) => c.id);
+
+/** Up to n candles to light in one trip: this one, then the nearest ones out on the same rack (the sacristan lights two). */
+export function alongside(g, id, n = 1) {
+  const c = g.candles[id], free = new Set(outFree(g));
+  const near = g.candles.filter((o) => o.id !== id && o.rack === c.rack && free.has(o.id) && Math.abs(o.slot - c.slot) <= 2)
+    .sort((a, b) => Math.abs(a.slot - c.slot) + Math.abs(a.row - c.row) - (Math.abs(b.slot - c.slot) + Math.abs(b.row - c.row)));
+  return [id, ...near.slice(0, Math.max(0, n - 1)).map((o) => o.id)];
+}
+
+/** Seconds before the server helps by himself again at time t: 22 and a sixth of the round so far (more often at the
+ * start, for little ones), times the helper's `every`. */
+export const helpGap = (t, perk = NO_PERK) => (22 + t / 6) * (perk.every ?? 1);
+
 /** The server's own help: he lights a candle that's out (no points, the combo stays). */
-export function lightFree(g, id) {
+export function lightFree(g, id, who = "server") {
   const c = g.candles[id];
-  if (!c?.active || c.lit || g.over || blockerOf(g, id)) return false;
-  c.lit = true; c.life = 1;
+  if (!c?.active || c.lit || g.over || blockerOf(g, id) || !helpsRack(g, who, c.rack)) return false;
+  c.lit = true; c.life = 1; c.long = perkOf(g, who).long ?? 1;
   return true;
 }
 

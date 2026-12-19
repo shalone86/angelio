@@ -24,6 +24,15 @@ export function computeOrderPatience(g) {
   return g.chef.id === "patient" ? Math.round(base * 1.5) : base;
 }
 
+// The small gifts of the newer chefs (chefs.js): each is one number or one extra, so no stage's star scores are re-tuned for them.
+export const WELCOME_BONUS = 40, WELCOME_BONUS_BRIGID = 60; // the quick-serve bonus (up to this many points): St. Brigid's is 50% bigger
+export const ROSE_EVERY = 3, ROSE_POINTS = 25;              // St. Elizabeth: every 3rd dish in a row blooms
+export const SIDE_EXTRA = 25;                               // St. Anthony: each Side Drink is worth this much more
+/** How fast this chef's timers run at a station: St. Paschal 2× everywhere, St. Honoratus 1.5× at the Oven. */
+/** What a Side Drink is worth to this chef. */
+export const sidePoints = (g, sd) => sd.pts + (g.chef.id === "anthony" ? SIDE_EXTRA : 0);
+export const cookRate = (g, station) => (g.chef.id === "fastcook" ? 2 : g.chef.id === "honoratus" && station === "oven" ? 1.5 : 1);
+
 export function currentStep(g) {
   return g.dish?.steps[g.stepIdx] ?? null;
 }
@@ -202,8 +211,9 @@ function advanceStep(g, events) {
   g.stepIdx += 1;
   if (g.stepIdx >= dish.steps.length) {
     const ratio = g.orderMaxPatience > 0 ? Math.max(0, g.orderPatience / g.orderMaxPatience) : 0;
-    const speedBonus = Math.round(ratio * 40);
-    const pts = dish.points + speedBonus;
+    const speedBonus = Math.round(ratio * (g.chef.id === "brigid" ? WELCOME_BONUS_BRIGID : WELCOME_BONUS));
+    const rose = g.chef.id === "elizabeth" && (g.co ? g.co.streak + 1 : g.streak + 1) % ROSE_EVERY === 0 ? ROSE_POINTS : 0; // (her bread turned to roses)
+    const pts = dish.points + speedBonus + rose;
     if (g.co) {
       // two cooks share one rail of orders (coop.js): the dish is served for both, then this cook waits for the next order
       g.co.served(g, dish, pts, speedBonus, events);
@@ -219,7 +229,8 @@ function advanceStep(g, events) {
       dish,
       points: pts,
       speedBonus,
-      banner: { badge: `+${pts} pts`, title: dish.name, body: dish.liner, error: false },
+      rose,
+      banner: { badge: `+${pts} pts`, title: dish.name, body: rose ? `🌹 Roses! +${rose}. ${dish.liner}` : dish.liner, error: false },
     });
     resetDishState(g, pickNextDish(g, dish.id));
   } else {
@@ -401,12 +412,13 @@ export function tapStation(g, id) {
   if (id === "kettle" && g.sideDrink) {
     const sd = g.sideDrink;
     g.sideDrink = null;
-    g.score += sd.pts;
+    const sidePts = sidePoints(g, sd);
+    g.score += sidePts;
     g.sideDrinksServed += 1;
     events.push({ type: "sfx", name: "bell" });
     events.push({ type: "sideServe", sideDrink: sd });
     events.push({ type: "burst", stationId: "kettle", color: 0x38bdf8, count: 12 });
-    events.push({ type: "banner", badge: `+${sd.pts} Side!`, title: sd.name, body: sd.liner, error: false });
+    events.push({ type: "banner", badge: `+${sidePts} Side!`, title: sd.name, body: sd.liner, error: false });
     return { events };
   }
 
@@ -597,7 +609,7 @@ export function tick(g, dt) {
 
   // Active cooking timer
   if (g.cooking) {
-    const rate = g.chef.id === "fastcook" ? 2 : 1;
+    const rate = cookRate(g, g.cooking.station);
     if (!g.cooking.done) {
       g.cooking.elapsed += dt * rate;
       if (g.cooking.elapsed >= g.cooking.duration) {

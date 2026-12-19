@@ -159,7 +159,7 @@ function viewHome(menu = false) {
       </div>
       <p class="char-perk design-perk"><b>${curDesign.icon} ${esc(curDesign.name)}:</b> ${esc(curDesign.blurb)}</p>
     </section>
-    ${renderUnlockDock({ items: TABLES, category: "table", label: "Table Design", S, starsById })}
+    ${renderUnlockDock({ items: TABLES, category: "table", icon: "🍽️", label: "Table Design", S, starsById })}
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
@@ -209,7 +209,7 @@ function viewHome(menu = false) {
     if (dPerk) dPerk.innerHTML = `<b>🔒 ${esc(b.dataset.lockedName)}:</b> ${esc(b.dataset.lockedReq)}`;
     speak(b.dataset.lockedReq);
   }));
-  wireUnlockDock(app, { items: TABLES, category: "table", S, starsById, preview: previewTable });
+  wireUnlockDock(app, { items: TABLES, category: "table", icon: "🍽️", S, starsById, preview: previewTable });
   const pPerk = app.querySelector(".pace-perk");
   app.querySelectorAll("[data-pace]").forEach((b) => b.addEventListener("click", () => {
     const nextPace = b.dataset.pace === "arcade" ? "arcade" : "calm";
@@ -388,10 +388,10 @@ function viewPlay(stageId) {
     const freshTableIds = new Set(freshTables.map((t) => t.id));
     let tablePickCtl = null;
     if (!two) {
-      const tablePickHtml = renderFinishUnlockPick({ items: TABLES, category: "table", label: "Pick your Table Design for next time", S, starsById, freshIds: freshTableIds });
+      const tablePickHtml = renderFinishUnlockPick({ items: TABLES, category: "table", icon: "🍽️", label: "Pick your Table Design for next time", S, starsById, freshIds: freshTableIds });
       if (tablePickHtml) {
         app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", tablePickHtml);
-        tablePickCtl = wireFinishUnlockPick(app, { items: TABLES, category: "table", S, preview: previewTable });
+        tablePickCtl = wireFinishUnlockPick(app, { items: TABLES, category: "table", icon: "🍽️", S, preview: previewTable });
       }
     }
     if (two) {

@@ -14,11 +14,12 @@ import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { registerGamepadHandler } from "./kit/gamepad.js";
 import { PLAYERS, sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, stageChoices, addPlayTogetherAgain } from "./kit/together.js";
-import { newGame, taperOf, sideOfCandle, tick, tapCandle, tapLamp, tapBigCandle, chainBonus, lightFree, helperLight, blockedNeedy, blockerOf, COMBO_GAP, starsFor, needy, multFor, WALK_IN, outLimit } from "./game.js";
+import { newGame, taperOf, sideOfCandle, tick, tapCandle, tapLamp, tapBigCandle, chainBonus, lightFree, helperLight, alongside, helpGap, helperOfSide, helpsRack, blockedNeedy, blockerOf, COMBO_GAP, starsFor, needy, multFor, WALK_IN, outLimit } from "./game.js";
 import { seasonOf, byzantineSeasonOf, COLORS } from "./season.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
 import { RACKS, rackById } from "./racks.js";
-import { createRunTracker, equippedItem, isItemOpen, getUnlockState, renderUnlockDock, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal } from "./kit/unlocks.js";
+import { helperById, helperItems, helperModels, modelOf } from "./helpers.js";
+import { createRunTracker, equippedItem, isItemOpen, getUnlockState, renderUnlockDock, renderUnlockPair, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal } from "./kit/unlocks.js";
 import { createChurch, loadModels, loadLayout, MODELS } from "./church.js";
 import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
 import { TIP_LINES, darkenForTutorial } from "./start.js";
@@ -63,6 +64,25 @@ async function previewRack(canvas, item) {
   raf = requestAnimationFrame(frame);
   return () => { cancelAnimationFrame(raf); church.dispose(); };
 }
+// Tapping a helper (open or not yet) shows him in the church, close, so a kid sees exactly who it is. Only the tapped helper's models are fetched.
+async function previewHelper(canvas, item) {
+  peekArt ??= Promise.all([loadModels(MODELS), loadLayout()]);
+  const h = helperById(item.id);
+  const [[models, layout], own] = await Promise.all([peekArt, loadModels(helperModels(h))]);
+  const last = stageById(S.settings().lastStage), stage = last && last.layout !== "chapel" && !last.dark ? last : STAGES[0];
+  const hex = stage.color ? COLORS[stage.color] : stage.rite === "byzantine" ? byzantineSeasonOf(new Date()).hex : season.hex;
+  const church = createChurch(canvas, { season, models: { ...models, ...own }, rite: "roman", hex, layout, rackStyle: myRack().id, closeUp: true, helper: { model: modelOf(h), speed: 1, look: h.look } });
+  church.resize();
+  const g = newGame({ seed: 7, stage });
+  for (const c of g.candles) { c.active = c.lit = true; c.life = 1; }
+  g.over = true;
+  let raf = 0, t0 = performance.now();
+  const frame = (t) => { church.update(g, Math.min(0.05, (t - t0) / 1000)); t0 = t; raf = requestAnimationFrame(frame); };
+  raf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(raf); church.dispose(); };
+}
+/** Your helper (helpers.js): the one picked on the home screen, if he's open (else the altar server). */
+const myHelper = () => helperById(equippedItem(S, helperItems(), "helper", { starsById })?.id);
 const myRack = () => equippedItem(S, RACKS, "rack", { starsById }) ?? RACKS[0];
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="https://angelio.org/games/">🎮 All the Angelio games</a></p>`;
 let pendingRack = null;
@@ -111,11 +131,14 @@ function viewHome(menu = false) {
               <span class="stage-req">2★ ${esc(req.name)}</span></div>`;
       }).join("")}
     </section>
-    ${renderUnlockDock({ items: RACKS, category: "rack", label: "Candle Rack Style", S, starsById })}
+    ${renderUnlockPair(
+      { items: helperItems(), category: "helper", label: "Your helper", icon: "🙋", kind: "who", S, starsById },
+      { items: RACKS, category: "rack", label: "Your candle rack", icon: "🕯️", kind: "where", S, starsById, surprise: true })}
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  wireUnlockDock(app, { items: RACKS, category: "rack", S, starsById, preview: previewRack });
+  wireUnlockDock(app, { items: RACKS, category: "rack", label: "Your candle rack", icon: "🕯️", kind: "where", S, starsById, preview: previewRack, surprise: true }); // (twenty styles: one row, and the ones not earned yet are surprises)
+  wireUnlockDock(app, { items: helperItems(), category: "helper", label: "Your helper", icon: "🙋", kind: "who", S, starsById, preview: previewHelper });
   // "Play together": a small chip, a short setup, then a round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
@@ -123,7 +146,7 @@ function viewHome(menu = false) {
     openTogetherSetup({
       choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.opensAfter ? stageById(st.opensAfter) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id,
       characters: { label: "Rack Style", chosen: pendingRack ?? myRack().id,
-        choices: RACKS.map((r) => ({ id: r.id, label: `${r.icon} ${r.short}`, ...(isItemOpen(r, { state: stUnlock, starsById }) ? {} : { locked: `${r.goal?.text ?? "Play more to unlock"}` }) })) },
+        choices: RACKS.filter((r) => isItemOpen(r, { state: stUnlock, starsById })).map((r) => ({ id: r.id, label: `${r.icon} ${r.short}` })) }, // only the ones they have: the rest are surprises
       onPlay: (id, _mode, rackId) => { pendingRack = rackId; armTogether(); location.hash = `#/play/${id}`; },
     });
   });
@@ -157,7 +180,8 @@ function viewPlay(stageId) {
   const hex = stage.color ? COLORS[stage.color] : stage.rite === "byzantine" ? byzantineSeasonOf(new Date()).hex : season.hex;
   const pairRack = two && pendingRack && isItemOpen(rackById(pendingRack), { state: getUnlockState(S), starsById }) ? rackById(pendingRack) : null;
   const rack = pairRack ?? myRack();
-  const tracker = createRunTracker({ S, items: RACKS, starsById });
+  const helper = myHelper(), The = helper.the[0].toUpperCase() + helper.the.slice(1);
+  const tracker = createRunTracker({ S, items: [...RACKS, ...helperItems()], starsById }); // (one tracker keeps every goal: racks and helpers)
   document.body.classList.add("in-game", "candle-game");
   app.innerHTML = `
     <section class="candle-play">
@@ -187,14 +211,15 @@ function viewPlay(stageId) {
 
   (async () => {
     say(bubble, "Getting the church ready…", { speakText: false });
-    const [models, layout] = await Promise.all([loadModels(MODELS), loadLayout()]);
+    const [models, layout] = await Promise.all([loadModels([...MODELS, ...helperModels(helper)]), loadLayout()]);
     if (!alive) return;
     church = createChurch(canvas, { season, models, rite: stage.rite, hex, dark: stage.dark, taper: !!stage.taper, layout, together: two,
-      chapel: stage.layout === "chapel", withHelpers: stage.helpers !== false, rackStyle: rack.id });
+      chapel: stage.layout === "chapel", withHelpers: stage.helpers !== false, rackStyle: rack.id,
+      helper: { model: modelOf(helper), speed: helper.perk.walk ?? 1, look: helper.look } });
     // keep the racks clear of the clock (top) and the speech bubble (bottom)
     const fitView = () => church?.resize({ top: ($(".hud")?.offsetHeight ?? 60) + 6, bottom: (bubble.offsetHeight || 60) + 16 });
     fitView(); addEventListener("resize", fitView);
-    const g = newGame({ seed: daily ? dailySeed("candles", dateKey) : Math.floor(Math.random() * 1e9), stage, players: two ? 2 : 1 });
+    const g = newGame({ seed: daily ? dailySeed("candles", dateKey) : Math.floor(Math.random() * 1e9), stage, players: two ? 2 : 1, perk: helper.perk });
     const tutId = coach && !daily && !coach.seen("light") ? darkenForTutorial(g) : null; // the first round: one candle starts out
     const counters = two ? togetherCounters($(".candle-play"), { top: `${($(".hud")?.offsetHeight ?? 60) + 2 + (stage.endless ? 30 : 0)}px` }) : null;
     const prayers = new Map(); // person id → 🙏 above their head
@@ -244,29 +269,34 @@ function viewPlay(stageId) {
     // the priest and the server never go to the same person, and each lights the candles on his own side first,
     // so they don't cross behind the racks (his phone check, Dec 18)
     const beingHelped = new Set();
+    // Play together: Blue's helper is the chosen one, Red's the priest; each helps only his own side, and the chosen helper's perk is both
+    // sides' (game.js helperOfSide / perkOf / helpsRack), so a tap on either helper sends the tapping player's own
     const pickNear = (who, out) => {
+      if (two) out = out.filter((c) => helpsRack(g, who, c.rack));
+      if (!out.length) return null;
       const mine = out.filter((c) => Math.sign(church.candleSpot(c.id).x) === church.helperSide(who));
       const from = mine.length ? mine : out;
       return from[Math.floor(Math.random() * from.length)];
     };
-    const sendHelp = (who, x, y) => {
+    const sendHelp = (who, x, y, player) => {
+      if (two && player) who = helperOfSide(player);
       tipDone("person");
       if (church.helperBusy(who)) { sfx.tap(); pop("⏳", x, y); talk.once("busy", "He's busy. Just a moment!"); return; }
-      const waiting = g.people.filter((p) => g.t >= p.at && blockedNeedy(g, p.id).length && !beingHelped.has(p.id));
+      const waiting = g.people.filter((p) => g.t >= p.at && blockedNeedy(g, p.id).length && !beingHelped.has(p.id) && helpsRack(g, who, p.rack));
       if (!waiting.length) {
         const out = g.candles.filter((c) => c.active && !c.lit && !blockerOf(g, c.id));
-        if (!out.length) { sfx.tap(); pop("👍", x, y); return; }
-        const c = pickNear(who, out);
+        const c = out.length ? pickNear(who, out) : null;
+        if (!c) { sfx.tap(); pop("👍", x, y); return; }
         sfx.pop();
-        church.helpCandle(who, c.id, () => { if (alive && !ended && lightFree(g, c.id)) sfx.chime(); });
+        church.helpCandle(who, c.id, () => { if (alive && !ended && lightFree(g, c.id, who)) sfx.chime(); });
         return;
       }
       const p = waiting.sort((a, b) => blockedNeedy(g, b.id).length - blockedNeedy(g, a.id).length)[0];
       beingHelped.add(p.id);
       church.helpLight(who, p.id, () => {
         if (!alive || ended) return;
-        const ids = helperLight(g, p.id);
-        if (ids.length) { sfx.chime(); const at = church.personHead(p.id); if (at) pop(`+${ids.length}`, at.x, at.y - 20); talk.once("helped", who === "priest" ? "Thank you, Father!" : "Thank you! The server lit them from behind.") }
+        const ids = helperLight(g, p.id, who);
+        if (ids.length) { sfx.chime(); const at = church.personHead(p.id); if (at) pop(`+${ids.length}`, at.x, at.y - 20); talk.once("helped", who === "priest" ? "Thank you, Father!" : `Thank you! ${The} lit them from behind.`) }
       }).finally(() => beingHelped.delete(p.id));
       sfx.pop();
     };
@@ -291,7 +321,7 @@ function viewPlay(stageId) {
       const hit = church.pick(e.clientX, e.clientY, needsLight, taperLow);
       if (!hit) return;
       canvas.setPointerCapture(e.pointerId);
-      if (hit.kind === "helper") { sendHelp(hit.who, e.clientX, e.clientY); return; }
+      if (hit.kind === "helper") { sendHelp(hit.who, e.clientX, e.clientY, player); return; }
       if (hit.kind === "big") { const r = tapBigCandle(g); if (r.type === "taper") { tipDone("taper"); sfx.pop(); pop("🔥", e.clientX, e.clientY, "lamp"); showTaper(); } else sfx.tap(); return; }
       if (hit.kind === "lamp") {
         const r = tapLamp(g);
@@ -332,19 +362,21 @@ function viewPlay(stageId) {
         const r = tapBigCandle(g);
         if (r.type === "taper") { tipDone("taper"); sfx.pop(); showTaper(); } else sfx.tap();
       }
-      if (cur.y && !prev.y && stage.helpers !== false) sendHelp("priest", innerWidth / 2, innerHeight / 2);
+      if (cur.y && !prev.y && stage.helpers !== false) sendHelp("priest", innerWidth / 2, innerHeight / 2, player);
       return true;
     });
 
-    // the altar server helps now and then (more often at the start, for little ones): walks over and lights one
-    let helpAt = 25, helping = false;
-    async function help() {
-      const out = g.candles.filter((c) => c.active && !c.lit && !blockerOf(g, c.id));
-      if (!out.length || helping || ended || church.helperBusy("server")) return;
-      helping = true;
-      const c = pickNear("server", out);
-      await church.helpCandle("server", c.id, () => { if (alive && !ended && lightFree(g, c.id)) talk.once("helper", "The altar server lit one for you!"); });
-      helping = false;
+    // the chosen helper helps now and then (more often at the start, for little ones): walks over and lights one. Together, the priest does
+    // the same on Red's side (the same perk), each on his own timer
+    const autoHelpers = two ? ["server", "priest"] : ["server"], helpAt = { server: 25 * (helper.perk.every ?? 1), priest: 25 * (helper.perk.every ?? 1) }, helping = {};
+    async function help(who) {
+      const out = g.candles.filter((c) => c.active && !c.lit && !blockerOf(g, c.id) && helpsRack(g, who, c.rack));
+      if (!out.length || helping[who] || ended || church.helperBusy(who)) return;
+      helping[who] = true;
+      const c = pickNear(who, out);
+      // (the sacristan lights two: the one beside it on the same rack)
+      await church.helpCandle(who, alongside(g, c.id, helper.perk.lights ?? 1), (id) => { if (alive && !ended && lightFree(g, id, who)) talk.once("helper", who === "priest" ? "Father lit one for you!" : `${The} lit one for you!`); });
+      helping[who] = false;
     }
 
     // the clock and what happens
@@ -379,7 +411,7 @@ function viewPlay(stageId) {
         $("[data-combo]").textContent = multFor(g.combo) > 1 ? ` ×${multFor(g.combo)}` : "";
         showCombo();
         if (!stage.endless && !said30 && left <= 30) { said30 = true; talk(`Thirty seconds until ${service === "Liturgy" ? "the Liturgy" : "Mass"}!`, { urgent: true }); }
-        if (!ended && stage.helpers !== false && g.t >= helpAt) { helpAt = g.t + 22 + g.t / 6; help(); }
+        if (!ended && stage.helpers !== false) for (const who of autoHelpers) if (g.t >= helpAt[who]) { helpAt[who] = g.t + helpGap(g.t, helper.perk); help(who); }
         for (const [id, el] of prayers) { const at = church.personHead(id); if (at) { el.style.left = at.x + "px"; el.style.top = at.y + "px"; } }
         if (ended) finish();
       }
@@ -435,19 +467,20 @@ function viewPlay(stageId) {
       fin?.insertAdjacentHTML("afterend", `${bestLine}
         <p class="muted">${stage.endless ? `kept watch ${Math.floor(g.t / 60)}:${String(Math.floor(g.t % 60)).padStart(2, "0")} · ` : ""}${g.lit + g.justInTime} candles lit · ${g.justInTime} just in time · best combo ${g.bestCombo}${stage.endless ? "" : ` · ${g.ready} burning when Mass began`}${g.helperLit ? ` · ${g.helperLit} lit by the priest and server` : ""}${stars < 3 ? ` · ${g.stage.star3} for three stars` : ""}${g.tapers ? ` · taper lit ${g.tapers} times` : ""}</p>`);
       tracker.checkNow({ starsById });
-      const freshRacks = tracker.takeFresh();
+      const fresh = tracker.takeFresh(), freshHelpers = fresh.filter((i) => i.category === "helper"), freshRacks = fresh.filter((i) => i.category !== "helper");
       const freshRackIds = new Set(freshRacks.map((r) => r.id));
       let rackPickCtl = null;
       if (!two) {
-        const rackPickHtml = renderFinishUnlockPick({ items: RACKS, category: "rack", label: "Pick your Candle Rack Style for next time", S, starsById, freshIds: freshRackIds });
+        const rackPickHtml = renderFinishUnlockPick({ items: RACKS, category: "rack", label: "Pick your Candle Rack Style for next time", icon: "🕯️", S, starsById, freshIds: freshRackIds, max: 4 });
         if (rackPickHtml) {
           app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", rackPickHtml);
-          rackPickCtl = wireFinishUnlockPick(app, { items: RACKS, category: "rack", S, preview: previewRack });
+          rackPickCtl = wireFinishUnlockPick(app, { items: RACKS, category: "rack", label: "Candle Rack Style", icon: "🕯️", S, starsById, preview: previewRack, surprise: true });
         }
       }
+      const showHelpers = () => { if (freshHelpers.length) mountUnlockReveal(app, { items: freshHelpers, S, category: "helper" }); }; // (a new helper: after the new racks)
       if (freshRacks.length) {
-        mountUnlockReveal(app, { items: freshRacks, S, category: "rack", preview: previewRack, onEquip: (item) => rackPickCtl?.sync?.(item.id) });
-      }
+        mountUnlockReveal(app, { items: freshRacks, S, category: "rack", preview: previewRack, onEquip: (item) => rackPickCtl?.sync?.(item.id), onClose: showHelpers });
+      } else showHelpers();
       // the finish screen's "All Angelio games" goes to the games page here, not the home page
       const all = app.querySelector(".finish .finish-links a[href=\"https://angelio.org/\"]"); if (all) all.href = "https://angelio.org/games/";
     }

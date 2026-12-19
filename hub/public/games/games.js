@@ -38,7 +38,7 @@ const tile = (a) => {
         <b>${esc(a.name)}</b>
         <p>${esc(a.blurb)}</p>
         <div class="game-foot">
-          ${m ? `<span class="mine">${"★".repeat(m.stars)}${"☆".repeat(3 - m.stars)}${m.best ? ` · ${m.best}` : ""}</span>` : `<span class="game-cta">${a.path ? "Menu" : "Coming soon"}</span>`}
+          ${m ? `<span class="mine">${"★".repeat(m.stars)}${"☆".repeat(3 - m.stars)}${m.best ? ` · ${m.best}` : ""}</span>` : `<span class="game-cta">${a.path ? "☰ Stages" : "Coming soon"}</span>`}
         </div>
       </div>
     </a>

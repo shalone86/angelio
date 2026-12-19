@@ -15,12 +15,12 @@ import { registerGamepadHandler } from "./kit/gamepad.js";
 import { cropById, pestById } from "./crops.js";
 import { createHand, createHints, hintLine, tutorialStepsFor, TUTORIAL_DONE } from "./guide.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
-import { GARDENERS, gardenerById, gardenerOpen } from "./gardeners.js";
+import { GARDENERS, gardenerById, gardenerOpen, gardenerItems } from "./gardeners.js";
 import { newGame, tick, tapSpot, tapPest, orderReward, multOf, starsFor, timeLeft, sideOfSpot, sideOfPest } from "./garden.js";
 import { PLAYERS, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, stageChoices, addPlayTogetherAgain } from "./kit/together.js";
 import { createPlot, loadModels, MODELS } from "./plot.js";
 import { STYLES, styleById } from "./styles.js";
-import { createRunTracker, equippedItem, isItemOpen, getUnlockState, renderUnlockDock, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts } from "./kit/unlocks.js";
+import { createRunTracker, equippedItem, isItemOpen, getUnlockState, equipItem, renderUnlockPair, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts } from "./kit/unlocks.js";
 
 const app = document.getElementById("app");
 const GAMES = "https://angelio.org/games/";
@@ -59,9 +59,21 @@ async function previewGarden(canvas, item) {
   raf = requestAnimationFrame(frame);
   return () => { cancelAnimationFrame(raf); plot.dispose(); };
 }
+// Tapping a gardener (open or not yet) shows them close, in the real garden, so a kid sees exactly who it is. Only their models are fetched.
+async function previewGardener(canvas, item) {
+  const gd = gardenerById(item.id);
+  const models = await loadModels([`${gd.nun ? "nun" : "monk"}-idle`, `${gd.nun ? "nun" : "monk"}-walk`, ...(gd.opens ? [`gardener-${gd.id}-idle`, `gardener-${gd.id}-walk`] : [])]);
+  const stage = STAGES.filter((st) => !st.endless).reduce((a, b) => (b.kinds.length > a.kinds.length ? b : a));
+  const g0 = newGame({ seed: 7, stage, gardener: gd });
+  const plot = createPlot(canvas, { models, stage: g0.stage, gardener: gd, styleId: myStyle().id, closeUp: true });
+  plot.resize();
+  plot.sync(g0);
+  let raf = 0, t0 = performance.now();
+  const frame = (t) => { plot.update(Math.min(0.05, (t - t0) / 1000)); t0 = t; raf = requestAnimationFrame(frame); };
+  raf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(raf); plot.dispose(); };
+}
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
-
-const GARDENER_SHORT = { brother: "Brother", sister: "Sister", bugs: "Bug-Shooer", double: "Double", patient: "Patient", green: "Green Thumb" };
 
 // the stage "Play" with no stage (#/play, the Games page's ▶ Play) starts: a new kid the first, then the next one not finished yet
 const playStage = () => pickPlay({ stages: STAGES, isOpen, starsOf, last: S.settings().lastStage });
@@ -71,6 +83,7 @@ function viewHome(menu = false) {
   const first = menu ? null : firstVisit(S, STAGES);
   if (first) { location.replace(`#/play/${first.id}`); return; }
   const cur = myGardener();
+  if (getUnlockState(S).equipped.gardener !== cur.id) equipItem(S, "gardener", cur.id); // (the saved pick, from before the cards, shows on its card)
   const dKey = todayKey(), dStage = dailyStage(STAGES, "garden", dKey), dRec = S.dailyRecord(dKey);
   app.innerHTML = `
     <section class="home-head">
@@ -106,24 +119,15 @@ function viewHome(menu = false) {
               <span class="stage-req">2★ ${esc(req.name)}</span></div>`;
       }).join("")}
     </section>
-    <section class="char-dock" aria-label="Your Gardener">
-      <div class="char-pills">
-        ${GARDENERS.map((gd) => {
-          const open = gardenerOpen(gd, starsById), picked = cur.id === gd.id;
-          const short = GARDENER_SHORT[gd.id] ?? gd.name;
-          const req = gd.opens ? `Get 3★ in ${stageById(gd.opens.stage).name} to meet ${gd.nun ? "her" : "him"}.` : "";
-          return open
-            ? `<button type="button" class="char-pill${picked ? " picked" : ""}" data-gd="${gd.id}" aria-pressed="${picked}"><span>${gd.icon}</span><span>${esc(short)}</span></button>`
-            : `<button type="button" class="char-pill locked" data-locked="1" data-locked-name="${esc(gd.name)}" data-locked-req="${esc(req)}" title="${esc(req)}"><span>🔒</span><span>${esc(short)}</span></button>`;
-        }).join("")}
-      </div>
-      <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(cur.blurb)}</p>
-    </section>
-    ${renderUnlockDock({ items: STYLES, category: "gardenStyle", label: "Garden Style & Outfit", S, starsById, compact: true, surprise: true })}
+    ${renderUnlockPair(
+      { items: gardenerItems(), category: "gardener", label: "Your gardener", icon: "🧑‍🌾", kind: "who", S, starsById },
+      { items: STYLES, category: "gardenStyle", label: "Your garden", icon: "🌻", kind: "where", S, starsById, surprise: true })}
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  wireUnlockDock(app, { items: STYLES, category: "gardenStyle", label: "Garden Style & Outfit", S, starsById, preview: previewGarden, surprise: true });
+  wireUnlockDock(app, { items: STYLES, category: "gardenStyle", icon: "🌻", label: "Your garden", kind: "where", S, starsById, preview: previewGarden, surprise: true });
+  wireUnlockDock(app, { items: gardenerItems(), category: "gardener", label: "Your gardener", icon: "🧑‍🌾", kind: "who", S, starsById, preview: previewGardener,
+    onPick: (item) => { S.setSetting("gardener", item.id); } });
   // "Play together": a small chip, a short setup, then one round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
@@ -139,20 +143,6 @@ function viewHome(menu = false) {
       ],
       onPlay: (id, _2, [gd, styleId]) => { pairGardeners = gd; pendingStyle = styleId; armTogether(); location.hash = `#/play/${id}`; } });
   });
-  const perk = app.querySelector(".char-perk");
-  app.querySelectorAll("[data-gd]").forEach((b) => b.addEventListener("click", () => {
-    const gd = gardenerById(b.dataset.gd);
-    S.setSetting("gardener", gd.id);
-    app.querySelectorAll("[data-gd]").forEach((x) => { const on = x === b; x.classList.toggle("picked", on); x.setAttribute("aria-pressed", on); });
-    app.querySelectorAll(".peek-locked").forEach((x) => x.classList.remove("peek-locked"));
-    if (perk) perk.innerHTML = `<b>${gd.icon} ${esc(gd.name)}:</b> ${esc(gd.blurb)}`;
-    speak(gd.say);
-  }));
-  app.querySelectorAll("[data-locked]").forEach((b) => b.addEventListener("click", () => {
-    app.querySelectorAll(".peek-locked").forEach((x) => x.classList.toggle("peek-locked", x === b));
-    if (perk) perk.innerHTML = `<b>🔒 ${esc(b.dataset.lockedName)}:</b> ${esc(b.dataset.lockedReq)}`;
-    speak(b.dataset.lockedReq);
-  }));
   speak("Pick a stage in Garden Givers!");
 }
 
@@ -288,12 +278,12 @@ function viewPlay(stageId) {
     const freshStyleIds = new Set(freshStyles.map((x) => x.id));
     let stylePickCtl = null;
     if (!two) {
-      const stylePickHtml = renderFinishUnlockPick({ items: STYLES, category: "gardenStyle", label: "Pick your Garden Style for next time", S, starsById, freshIds: freshStyleIds, max: 4 });
+      const stylePickHtml = renderFinishUnlockPick({ items: STYLES, category: "gardenStyle", icon: "🌻", label: "Pick your Garden Style for next time", S, starsById, freshIds: freshStyleIds, max: 4 });
       if (stylePickHtml) {
         const finishPicks = app.querySelectorAll(".finish .finish-pick");
         const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
         anchor?.insertAdjacentHTML("afterend", stylePickHtml);
-        stylePickCtl = wireFinishUnlockPick(app, { items: STYLES, category: "gardenStyle", label: "Garden Style & Outfit", S, starsById, preview: previewGarden, surprise: true });
+        stylePickCtl = wireFinishUnlockPick(app, { items: STYLES, category: "gardenStyle", icon: "🌻", label: "Garden Style & Outfit", S, starsById, preview: previewGarden, surprise: true });
       }
     }
     if (freshStyles.length) {

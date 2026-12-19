@@ -393,9 +393,9 @@ export function keepGoingPick(appId, mod, { kid = activeKid(), store = defaultSt
   }
   return null;
 }
-// A normal-size button (Shalone, Dec 6: the old full-width one was "huge everywhere"), still an easy tap.
+// Not full width (Shalone, Dec 6: that one was "huge everywhere"), and now the page's only start button (Dec 19), so a little bigger.
 const KG_CSS = `.keep-going{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto 0;padding:0 16px;max-width:560px}
-.keep-going .kg-go{flex:0 1 auto;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:0;max-width:100%;min-height:52px;padding:6px 22px;text-decoration:none;font-size:1.1rem;line-height:1.2}
+.keep-going .kg-go{flex:0 1 auto;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:0;max-width:100%;min-height:56px;padding:6px 28px;text-decoration:none;font-size:1.15rem;line-height:1.2}
 .keep-going .kg-go small{font-weight:600;font-size:.8rem;opacity:.9;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .keep-going .kg-hear{min-width:48px;min-height:48px;padding:0;font-size:1.15rem}`;
 /** Put the big "▶ Keep going" button at the top of an app's home (root = the app's #app element). One line in each app. */
@@ -415,6 +415,7 @@ export function mountKeepGoing(root, appId, mod, remembered, opts = {}) {
   box.innerHTML = `<a class="btn big primary kg-go" href="#/play/${esc(pick.stage.id)}">▶ Keep going<small>${esc(t)}</small></a>
     <button type="button" class="btn kg-hear" aria-label="Hear: keep going with ${esc(t)}">🔊</button>`;
   root.prepend(box);
+  root.querySelector?.(".play-btn")?.remove(); // one button to start, not two for the same lesson (his pick, Dec 19)
   const lines = [`Keep going with ${t}!`, `Next up: ${t}!`, `Let's keep going. ${t}!`];
   let said = false;
   const talk = (now) => Promise.all([import("./tts.js"), import("./vary.js"), import("./speech.js")]).then(async ([m, v, sp]) => {

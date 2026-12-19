@@ -25,8 +25,16 @@ export const MODELS = [
 ];
 
 /** Default look colors for a Garden Givers monk or nun (white coif is baked in, dark veil on nuns). */
-export function gardenerLook({ nun = false, robe = "#5a4030", veil = "#1c1c22" } = {}, r = Math.random) {
-  return { ...randomLook(r), shirt: robe, dress: robe, belt: "#e8dcc0", shoes: "#2a1a10", hair: nun ? veil : "#3b2818" };
+export function gardenerLook({ nun = false, robe = "#5a4030", veil = "#1c1c22", look } = {}, r = Math.random) {
+  return { ...randomLook(r), ...look, shirt: robe, dress: robe, belt: "#e8dcc0", shoes: "#2a1a10", hair: nun ? veil : look?.hair ?? "#3b2818" };
+}
+
+/** The close view (a kid tapping a gardener to see who it is): the camera in front of them at their height, backing off for a narrow picture. */
+export const CLOSE_AT = { x: -3, z: 6 };
+export function closeShot(at, aspect = 1, { h = 13, w = 9, fov = 38, lift = 0.15 } = {}) {
+  const half = Math.tan((fov * Math.PI) / 360), dist = Math.max(h / 2 / half, w / 2 / (half * Math.max(0.3, aspect))) * 1.08;
+  const look = { x: at.x, y: h * 0.45, z: at.z };
+  return { look, pos: { x: look.x, y: look.y + dist * lift, z: look.z + dist * Math.sqrt(1 - lift * lift) }, dist };
 }
 
 export const TREE_COLLIDER_R = 4.4;
@@ -104,7 +112,7 @@ export async function loadModels(names = MODELS) {
   return out;
 }
 
-export function createPlot(canvas, { models = {}, stage, gardener, gardeners: picks, styleId = "classic" }) {
+export function createPlot(canvas, { models = {}, stage, gardener, gardeners: picks, styleId = "classic", closeUp = false }) {
   const THREE = window.THREE;
   const R = new THREE.WebGLRenderer({ canvas, antialias: true });
   R.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
@@ -255,8 +263,8 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
     g.userData.frames = [];
     return g;
   };
-  const makePerson = ({ id, nun = false, robe = "#5a4030", veil = "#1c1c22", trim = "#e8dcc0" }, scale = 1.0, showOutfit = false) => { // showOutfit: true (hat and clothes) or "hat"
-    const look = { ...gardenerLook({ nun, robe, veil }), belt: trim };
+  const makePerson = ({ id, nun = false, robe = "#5a4030", veil = "#1c1c22", trim = "#e8dcc0", look: fixed }, scale = 1.0, showOutfit = false) => { // showOutfit: true (hat and clothes) or "hat"
+    const look = { ...gardenerLook({ nun, robe, veil, look: fixed }), belt: trim };
     const spec = id && SPECIALIST_IDS.includes(id) ? [`gardener-${id}`] : [];
     const order = [
       ...spec.map((s) => `${s}-walk`),
@@ -301,7 +309,7 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
   // Player gardener (tends spots & shoos pests)
   // Two players: one gardener in each garden, in that player's color
   const gardeners = (two ? ["blue", "red"] : ["solo"]).map((side) => {
-    const home = two ? { x: GARDEN_X[side], z: 1.4 } : { x: -3, z: -0.5 };
+    const home = closeUp ? { ...CLOSE_AT } : two ? { x: GARDEN_X[side], z: 1.4 } : { x: -3, z: -0.5 };
     const baseGd = two ? (picks?.[side] ?? gardener) : gardener;
     const styledGd = two
       ? { ...baseGd, robe: SIDE_HEX[side] }
@@ -310,6 +318,7 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
         : { ...baseGd, robe: style.outfit.robe, trim: style.outfit.trim };
     const actor = makePerson(styledGd, 1.08, true);
     actor.g.position.set(home.x, 0, home.z);
+    if (closeUp) actor.g.rotation.y = 0; // (facing you)
     return { side, home, actor, who: baseGd?.id, target: null, returnAt: 0 };
   });
   const gardenerOf = (side) => gardeners.find((x) => x.side === side) ?? gardeners[0];
@@ -682,6 +691,11 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
     R.setSize(w, h, false);
     cam.aspect = w / h;
     cam.clearViewOffset();
+    if (closeUp) { // the gardener, close, in the real garden
+      const sh = closeShot(CLOSE_AT, w / h);
+      cam.position.set(sh.pos.x, sh.pos.y, sh.pos.z); cam.lookAt(sh.look.x, sh.look.y, sh.look.z); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+      return;
+    }
     vertical = two && h > w;
     const top = 1 - (2 * pad.top) / h, bottom = -1 + (2 * pad.bottom) / h, v = new THREE.Vector3();
     const look = two ? new THREE.Vector3(0, 0, CART_POS.z) : new THREE.Vector3(1.5, 0, -5);

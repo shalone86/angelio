@@ -10,7 +10,7 @@ import { STAGES, isOpen } from "./stages.js";
 import { CHEFS, chefOpen, introForTwo } from "./chefs.js";
 import { STYLES } from "./styles.js";
 import { createRunTracker, mountUnlockReveal } from "./kit/unlocks.js";
-import { currentStep, neededIngredients, shortNextPrompt, tapIngredient, tapStation, measureAdd, measureDump, measurePour } from "./kitchen.js";
+import { currentStep, neededIngredients, shortNextPrompt, tapIngredient, tapStation, measureAdd, measureDump, measurePour, cookRate } from "./kitchen.js";
 import { newCoop, coopTick, takeOrder, coopScore, coopStars, coopTimeLeft, heldBy } from "./coop.js";
 import { createKitchenScene, loadModels, MODELS } from "./scene.js";
 import { playSfx } from "./sfx.js";
@@ -272,7 +272,7 @@ export function viewPlayTogether(ctx) {
         timerEl.hidden = false; placeClamp(timerEl, tPos, w, h);
         const icon = p.q("[data-wt-icon]"), text = p.q("[data-wt-text]"), fill = p.q("[data-wt-fill]");
         if (!g.cooking.done) {
-          const rate = g.chef.id === "fastcook" ? 2 : 1;
+          const rate = cookRate(g, g.cooking.station);
           timerEl.classList.remove("wt-ready", "wt-burn");
           icon.textContent = STATIONS[g.cooking.station].emoji;
           text.textContent = `${Math.ceil(Math.max(0.1, (g.cooking.duration - g.cooking.elapsed) / rate))}s`;

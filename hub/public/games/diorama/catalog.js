@@ -454,6 +454,42 @@ export const PIECES = [
     vox: ["garden-hourglass"], blurb: "The sand runs down, and we wait with patience.", sound: "chime",
   },
 
+  // ── From Candle Rack's church decor (3): the crib, Mary's statue and the Lourdes grotto. Made in church-props.js from the game's blocks; his upload with the same slug wins. The Christmas tree, Advent wreath and manger are already here (Seasons). ──
+  {
+    id: "prop-church-crib", name: "Christmas Crib", category: "props", rarity: "rare", church: "crib", fit: [10, 12],
+    vox: ["church-crib"], blurb: "A little stable with the manger, an ox and a lamb, and a star over the roof.", sound: "chime",
+  },
+  {
+    id: "prop-church-mary", name: "Statue of Mary", category: "props", rarity: "special", church: "mary", fit: [5, 12],
+    vox: ["church-roman-mary"], blurb: "A white statue of Our Lady in a blue mantle, on a stone pedestal.", sound: "chime",
+  },
+  {
+    id: "prop-church-grotto", name: "Lourdes Grotto", category: "props", rarity: "rare", church: "grotto", fit: [8, 13],
+    vox: ["church-grotto"], blurb: "A rock grotto with Our Lady in her niche, and flowers at her feet.", sound: "chime",
+  },
+
+  // ── From Convent Kitchen's kitchen things (5): the hearth, dome oven, pot rack, gingerbread house and St. Joseph's table. Made in kitchen-props.js from the game's blocks; his upload with the same slug wins. The kitchen cat is the Ginger Tabby, the Advent wreath is in Seasons and the bee skep is the Straw Beehive: not made twice. ──
+  {
+    id: "prop-kitchen-hearth", name: "Brick Hearth", category: "props", rarity: "rare", kitchen: "hearth", fit: [9, 13],
+    vox: ["kitchen-hearth"], blurb: "A brick fireplace with a crackling fire, and two candles on the mantel.", sound: "chime",
+  },
+  {
+    id: "prop-kitchen-dome-oven", name: "Dome Oven", category: "props", rarity: "rare", kitchen: "dome-oven", fit: [9, 9],
+    vox: ["kitchen-dome-oven"], blurb: "A wood-fired brick oven for baking the bread.", sound: "chime",
+  },
+  {
+    id: "prop-kitchen-hanging-pots", name: "Pot Rack", category: "props", rarity: "common", kitchen: "hanging-pots", fit: [13, 9],
+    vox: ["kitchen-hanging-pots"], blurb: "A copper pot, a ladle, a pan and a kettle, hanging and ready.", sound: "chime",
+  },
+  {
+    id: "prop-kitchen-gingerbread-house", name: "Gingerbread House", category: "props", rarity: "special", kitchen: "gingerbread-house", fit: [9, 8],
+    vox: ["kitchen-gingerbread-house"], blurb: "Ginger walls, snowy icing roof and gumdrops. It smells so good!", sound: "chime",
+  },
+  {
+    id: "prop-kitchen-joseph-table", name: "St. Joseph's Table", category: "props", rarity: "rare", kitchen: "joseph-table", fit: [10, 11],
+    vox: ["kitchen-joseph-table"], blurb: "Three tiers of bread and lemons, candles, and St. Joseph with his lily.", sound: "chime",
+  },
+
   // ── Garden, Nature & Animals (6) ──
   {
     id: "prop-pine", name: "Evergreen Pine", category: "nature", rarity: "common", starter: true,
@@ -503,6 +539,86 @@ export const PIECES = [
     blurb: a.blurb,
     sound: a.sound,
   })),
+
+  // ── From Convent Kitchen (13): the chefs, each told apart by what they wear; their sign hangs in the kitchen, not in their hands (tools/char-variation.py: kitchen_chef; apps/kitchen chef-signs.js). Hair, skin and eyes are looks. His upload with the same slug wins. ──
+  {
+    id: "kitchen-chef-sister", name: "Sister Teresa", category: "people", rarity: "common",
+    vox: ["kitchen-chef-sister-idle"],
+    look: { hair: "#2e1d12", skin: "#efc6a0", eyes: "#3b2414" },
+    blurb: "Cooks the parish dinner with a big wooden spoon.", sound: "pop",
+  },
+  {
+    id: "kitchen-chef-novice", name: "Brother Lawrence", category: "people", rarity: "common",
+    vox: ["kitchen-chef-novice-idle"],
+    look: { hair: "#4a2c1a", skin: "#efc6a0", eyes: "#2a1a10" },
+    blurb: "Finds God among the pots and pans.", sound: "pop",
+  },
+  {
+    id: "kitchen-chef-autochop", name: "St. Euphrosynos", category: "people", rarity: "special",
+    vox: ["kitchen-chef-autochop-idle"],
+    look: { hair: "#2e1d12", skin: "#e2b085", eyes: "#2a1a10" },
+    blurb: "Brought three apples back from paradise.", sound: "pop",
+  },
+  {
+    id: "kitchen-chef-fastcook", name: "St. Paschal", category: "people", rarity: "special",
+    vox: ["kitchen-chef-fastcook-idle"],
+    look: { hair: "#6b4226", skin: "#f6d7b8", eyes: "#2f6db5" },
+    blurb: "A shepherd boy who became the cooks' patron.", sound: "pop",
+  },
+  {
+    id: "kitchen-chef-autoskillet", name: "St. Lawrence", category: "people", rarity: "special",
+    vox: ["kitchen-chef-autoskillet-idle"],
+    look: { hair: "#8a3b1e", skin: "#f6d7b8", eyes: "#3f7a4a" },
+    blurb: "The deacon who joked on the gridiron.", sound: "pop",
+  },
+  {
+    id: "kitchen-chef-automeasure", name: "St. Hildegard", category: "people", rarity: "special",
+    vox: ["kitchen-chef-automeasure-idle"],
+    look: { hair: "#4a2c1a", skin: "#cf9a6c", eyes: "#3b2414" },
+    blurb: "Wrote about healing plants and herbs.", sound: "pop",
+  },
+  {
+    id: "kitchen-chef-autobake", name: "St. Zita", category: "people", rarity: "rare",
+    vox: ["kitchen-chef-autobake-idle"],
+    look: { hair: "#d8d4cc", skin: "#efc6a0", eyes: "#2f6db5" },
+    blurb: "Patron of kitchens: angels helped bake her bread.", sound: "pop",
+  },
+  {
+    id: "kitchen-chef-autoplate", name: "St. Martha", category: "people", rarity: "rare",
+    vox: ["kitchen-chef-autoplate-idle"],
+    look: { hair: "#a8692f", skin: "#f6d7b8", eyes: "#2f6db5" },
+    blurb: "Patron of cooks and hosts.", sound: "pop",
+  },
+  {
+    id: "kitchen-chef-patient", name: "St. Benedict", category: "people", rarity: "rare",
+    vox: ["kitchen-chef-patient-idle"],
+    look: { hair: "#b3b0aa", skin: "#e2b085", eyes: "#5a3a1e" },
+    blurb: "Welcomes every guest as Christ.", sound: "pop",
+  },
+  {
+    id: "kitchen-chef-brigid", name: "St. Brigid of Kildare", category: "people", rarity: "special",
+    vox: ["kitchen-chef-brigid-idle"],
+    look: { hair: "#a8692f", skin: "#f6d7b8", eyes: "#3f7a4a" },
+    blurb: "Her cross of rushes hangs over many a kitchen door.", sound: "pop",
+  },
+  {
+    id: "kitchen-chef-elizabeth", name: "St. Elizabeth of Hungary", category: "people", rarity: "rare",
+    vox: ["kitchen-chef-elizabeth-idle"],
+    look: { hair: "#8a3b1e", skin: "#f6d7b8", eyes: "#2f6db5" },
+    blurb: "Her bread for the poor turned to roses.", sound: "pop",
+  },
+  {
+    id: "kitchen-chef-honoratus", name: "St. Honoratus", category: "people", rarity: "rare",
+    vox: ["kitchen-chef-honoratus-idle"],
+    look: { hair: "#8f8f8f", skin: "#efc6a0", eyes: "#5a3a1e" },
+    blurb: "Slides loaves from the oven with a long peel.", sound: "pop",
+  },
+  {
+    id: "kitchen-chef-anthony", name: "St. Anthony of Padua", category: "people", rarity: "special",
+    vox: ["kitchen-chef-anthony-idle"],
+    look: { hair: "#4a2c1a", skin: "#efc6a0", eyes: "#2a1a10" },
+    blurb: "St. Anthony's bread is for the poor.", sound: "pop",
+  },
 
   // ── Convent Kitchen (26 food voxels) ──
   ...FOOD_CATALOG.filter((f) => f.id !== "burnt_lump").map((f) => ({
@@ -713,6 +829,85 @@ export const PIECES = [
     look: { hair: "#2e1d12", skin: "#e2b085", eyes: "#3b2414" },
     blurb: "The convent's orange cat rides along on her veil.", sound: "pop",
   },
+  // ── From Candle Rack (13): your helpers and the people who come to pray (tools/char-variation.py: candle_helper, pray_variant). Hair, skin and eyes are looks. His upload with the same slug wins. ──
+  {
+    id: "candle-helper-girl", name: "Altar Server Girl", category: "people", rarity: "special",
+    vox: ["candle-helper-girl-idle", "candle-helper-girl-walk"],
+    look: { hair: "#6b4226", skin: "#efc6a0", eyes: "#2f6db5" },
+    blurb: "Quick on her feet, she lights the candles before Mass.", sound: "pop",
+  },
+  {
+    id: "candle-helper-bell", name: "Bell Boy", category: "people", rarity: "common",
+    vox: ["candle-helper-bell-idle", "candle-helper-bell-walk"],
+    look: { hair: "#1b1410", skin: "#cf9a6c", eyes: "#3b2414" },
+    blurb: "He rings his brass bell when the door creaks.", sound: "pop",
+  },
+  {
+    id: "candle-helper-sacristan", name: "Sacristan", category: "people", rarity: "special",
+    vox: ["candle-helper-sacristan-idle", "candle-helper-sacristan-walk"],
+    look: { hair: "#2e1d12", skin: "#e2b085", eyes: "#5a3a1e" },
+    blurb: "He knows every candle in the church, and carries the keys.", sound: "pop",
+  },
+  {
+    id: "candle-helper-sister", name: "Sister Sacristan", category: "people", rarity: "rare",
+    vox: ["candle-helper-sister-idle", "candle-helper-sister-walk"],
+    look: { hair: "#2e1d12", skin: "#f6d7b8", eyes: "#3f7a4a" },
+    blurb: "She keeps the sanctuary lamp burning, red glass held up high.", sound: "pop",
+  },
+  {
+    id: "candle-helper-grandmother", name: "Grandmother with Matches", category: "people", rarity: "rare",
+    vox: ["candle-helper-grandmother-idle", "candle-helper-grandmother-walk"],
+    look: { hair: "#b3b0aa", skin: "#efc6a0", eyes: "#5f7180" },
+    blurb: "She always has a box of matches, and one is lit.", sound: "pop",
+  },
+  {
+    id: "candle-helper-deacon", name: "Deacon", category: "people", rarity: "rare",
+    vox: ["candle-helper-deacon-idle", "candle-helper-deacon-walk"],
+    look: { hair: "#4a2c1a", skin: "#e2b085", eyes: "#2a1a10" },
+    blurb: "A gold stole and a long brass candle lighter.", sound: "pop",
+  },
+  {
+    id: "candle-helper-old", name: "Old Brother", category: "people", rarity: "rare",
+    vox: ["candle-helper-old-idle", "candle-helper-old-walk"],
+    look: { hair: "#8f8f8f", skin: "#efc6a0", eyes: "#5a3a1e" },
+    blurb: "Slow and steady, with a thick beeswax candle that burns long.", sound: "pop",
+  },
+  {
+    id: "candle-pray-mother", name: "Mother in a Blue Kerchief", category: "people", rarity: "common",
+    vox: ["pray-mother-idle", "pray-mother-walk"],
+    look: { hair: "#4a2c1a", skin: "#efc6a0", eyes: "#3b2414" },
+    blurb: "She comes to the candles to pray for her family.", sound: "pop",
+  },
+  {
+    id: "candle-pray-granny", name: "Granny at Prayer", category: "people", rarity: "common",
+    vox: ["pray-granny-idle", "pray-granny-walk"],
+    look: { hair: "#d8d4cc", skin: "#f6d7b8", eyes: "#2f6db5" },
+    blurb: "Gray hair under a cream veil: she prays every morning.", sound: "pop",
+  },
+  {
+    id: "candle-pray-nun", name: "Sister at Prayer", category: "people", rarity: "special",
+    vox: ["pray-nun-idle", "pray-nun-walk"],
+    look: { hair: "#2e1d12", skin: "#efc6a0", eyes: "#5a3a1e" },
+    blurb: "A white habit and a black veil, kneeling at the rack.", sound: "pop",
+  },
+  {
+    id: "candle-pray-monk", name: "Monk at Prayer", category: "people", rarity: "special",
+    vox: ["pray-monk-idle", "pray-monk-walk"],
+    look: { hair: "#4a2c1a", skin: "#e2b085", eyes: "#3b2414" },
+    blurb: "A brown habit and a black cap, lighting a candle for the monastery.", sound: "pop",
+  },
+  {
+    id: "candle-pray-worker", name: "Man in a Safety Vest", category: "people", rarity: "common",
+    vox: ["pray-worker-idle", "pray-worker-walk"],
+    look: { hair: "#6b4226", skin: "#cf9a6c", eyes: "#2f6db5" },
+    blurb: "He stops in on his way to work, cap in a bright orange.", sound: "pop",
+  },
+  {
+    id: "candle-pray-traveler", name: "Traveler with a Pack", category: "people", rarity: "special",
+    vox: ["pray-traveler-idle", "pray-traveler-walk"],
+    look: { hair: "#8a3b1e", skin: "#e2b085", eyes: "#3f7a4a" },
+    blurb: "A pilgrim with a bedroll on his back, thanking God for the road.", sound: "pop",
+  },
 ];
 
 // ── Seasonal pieces: free while their season of the Church's year is on (seasons.js), never in a Prize Box. When the
@@ -836,6 +1031,9 @@ export const PROP_WEIGHT_LOAD = {
   "prop-garden-hen-house": { weight: "large", load: "large" },
   "prop-garden-fountain": { weight: "large", load: "large" },
   "prop-garden-mary-shrine": { weight: "large", load: "large" },
+  "prop-church-crib": { weight: "large", load: "small" }, "prop-church-mary": { weight: "medium", load: "none" }, "prop-church-grotto": { weight: "large", load: "large" },
+  "prop-kitchen-hearth": { weight: "large", load: "small" }, "prop-kitchen-dome-oven": { weight: "large", load: "small" }, "prop-kitchen-hanging-pots": { weight: "large", load: "none" },
+  "prop-kitchen-gingerbread-house": { weight: "medium", load: "none" }, "prop-kitchen-joseph-table": { weight: "large", load: "medium" },
   "prop-garden-sword-stone": { weight: "medium", load: "medium" },
   "prop-garden-practice-knight": { weight: "medium", load: "none" },
   "prop-garden-scarecrow": { weight: "medium", load: "none" },

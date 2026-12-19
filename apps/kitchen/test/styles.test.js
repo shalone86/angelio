@@ -22,8 +22,8 @@ function withMemStorage(fn) {
   }
 }
 
-test("STYLES defines 10 unique Convent Kitchen trim & outfit styles covering milestones and stage stars", () => {
-  assert.equal(STYLES.length, 10);
+test("STYLES defines 20 unique Convent Kitchen styles covering milestones and stage stars", () => {
+  assert.equal(STYLES.length, 20);
   assert.equal(STYLES[0].id, "classic");
   assert.equal(STYLES[0].starter, true);
   assert.equal(styleById("unknown").id, "classic");
@@ -71,8 +71,21 @@ test("Convent Kitchen tracker unlocks milestone styles live and stage 3-star sty
 
     for (const st of STAGES) starsMap[st.id] = 3;
     const stageUnlocked = tracker.checkNow({ starsById }).map((x) => x.id);
-    assert.deepEqual(stageUnlocked, ["citrus", "marian", "terracotta", "banquet", "jubilee"]);
+    assert.deepEqual(stageUnlocked, ["citrus", "marian", "terracotta", "banquet", "jubilee", "joseph", "harvest", "monastery", "nonna", "snowy"]);
   });
+});
+
+test("the new styles' goals use every stat and stages the game tracks, and four styles open in their season", () => {
+  const stats = new Set(STYLES.map((s) => s.goal?.stat).filter(Boolean)), stages = new Set(STYLES.map((s) => s.goal?.stage).filter(Boolean));
+  for (const stat of ["dishes", "chops", "sideDrinks", "bestStreak"]) assert.ok(stats.has(stat), `no style uses ${stat}`);
+  for (const stage of ["cold", "chop", "melt", "measure", "bake", "blend", "roast", "endless"]) assert.ok(stages.has(stage), `no style uses ${stage}`);
+  const seasonal = STYLES.filter((s) => s.season).map((s) => s.id);
+  assert.deepEqual(seasonal, ["christmas", "easter", "advent", "lent"]);
+  const open = (id, d) => isItemOpen(styleById(id), { state: { stats: {}, earned: {} }, starsById: () => 0 }, d);
+  assert.equal(styleById("christmas").season(new Date(2026, 11, 20)), true);
+  assert.equal(styleById("christmas").season(new Date(2026, 5, 20)), false);
+  assert.equal(typeof open("lent"), "boolean");
+  for (const st of STYLES) assert.ok(/^url\("data:image\/svg/.test(st.swatch), `${st.id}: no little pot and kettle on its tile`);
 });
 
 test("sw.js precaches styles.js + kit/unlocks.js and scene/app/coop-view wire them cleanly", () => {

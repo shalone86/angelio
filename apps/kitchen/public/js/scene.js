@@ -8,6 +8,8 @@ import { buildFood, foodToScene, FOOD_CATALOG, VoxelGrid, tex } from "./food-vox
 import { INGREDIENTS, STATIONS, ING_MAP } from "./recipes.js";
 import { currentStep, neededIngredients } from "./kitchen.js";
 import { styleById } from "./styles.js";
+import { buildDecor } from "./decor.js";
+import { buildChefSign } from "./chef-signs.js";
 
 const CHAR_SCALE = 0.36; // 8-voxel character -> 2.88 game units tall
 const ING_DIVISOR = 6.0;
@@ -37,6 +39,8 @@ export const MODELS = [
   "saint-benedict-idle",
   "server-idle",
   "server-walk",
+  // the chefs' own variations (tools/char-variation.py kitchen_chef): his heads, plus a sign on the head or held up beside it
+  ...["sister", "novice", "autochop", "fastcook", "autoskillet", "automeasure", "autobake", "autoplate", "patient", "brigid", "elizabeth", "honoratus", "anthony"].map((c) => `kitchen-chef-${c}-idle`),
   ...FOOD_CATALOG.map((f) => f.slug),
 ];
 
@@ -80,8 +84,16 @@ export async function loadModels(names = MODELS) {
   return out;
 }
 
+/** The close view (a kid tapping a chef to see who it is): the camera in front of him at his height, backing off for a narrow picture. */
+export const CLOSE_AT = { x: 0, y: -1.5, z: 5.6 }; // on the floor in front of the counter, clear of the stations
+export function closeShot(at, aspect = 1, { h = 5.2, w = 4.6, fov = 42, lift = 0.12 } = {}) {
+  const half = Math.tan((fov * Math.PI) / 360), dist = Math.max(h / 2 / half, w / 2 / (half * Math.max(0.3, aspect))) * 1.08;
+  const look = { x: at.x, y: at.y + h * 0.42, z: at.z };
+  return { look, pos: { x: look.x, y: look.y + dist * lift, z: look.z + dist * Math.sqrt(1 - lift * lift) }, dist };
+}
+
 // `narrow`: one of two counters side by side (Play together), so a tall thin canvas still fits the whole kitchen across.
-export function createKitchenScene(canvas, { models = {}, onContextLost, narrow = false, styleId = "classic" } = {}) {
+export function createKitchenScene(canvas, { models = {}, onContextLost, narrow = false, styleId = "classic", closeUp = false } = {}) {
   const THREE = window.THREE;
   const st = styleById(styleId).scene;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
@@ -392,6 +404,9 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
   addVox(envGroup, -2.0, 3.1, -3.72, 0.42, 0.42, 0.42, 0x2ea86b);
   addVox(envGroup, -1.3, 3.18, -3.72, 0.34, 0.58, 0.34, 0xe64539);
 
+  // The style's own kitchen: things on the wall, the shelf, the windows' view, the sills and the awning, and a little life (decor.js)
+  const decor = buildDecor(THREE, scene, { style: styleId });
+
   // Main kitchen counter (top surface at y = 1.075)
   addVox(envGroup, 0, -0.45, 0.3, 10.6, 2.3, 6.6, st.counterBase ?? 0x82759a);
   addVox(envGroup, 0, 0.85, 0.3, 11.0, 0.45, 7.0, st.counterTop ?? 0xfff0e7);
@@ -421,11 +436,14 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
 
   // ── 2. CANONICAL CHEF & SERVER (.vox) ──
   const chefRoot = new THREE.Group();
-  chefRoot.position.set(-0.2, 1.08, -3.25);
+  const chefY = closeUp ? CLOSE_AT.y : 1.08; // (the close view: he stands on the floor in front of the counter, facing you)
+  chefRoot.position.set(closeUp ? CLOSE_AT.x : -0.2, chefY, closeUp ? CLOSE_AT.z : -3.25);
   scene.add(chefRoot);
   let chefActor = null;
 
+  let chefSign = null; // the chef's plaque on the back wall (chef-signs.js): swapped when the chef changes
   function setChef(chefObj) {
+    chefSign?.dispose(); chefSign = buildChefSign(THREE, scene, chefObj.id, { closeUp });
     if (chefActor?.group) chefRoot.remove(chefActor.group);
     const look = st.chef?.voxelMap
       ? { ...(chefObj.look ?? {}), voxelMap: { ...(chefObj.look?.voxelMap ?? {}), ...st.chef.voxelMap } }
@@ -892,7 +910,12 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
     renderer.setSize(w, h, false);
     const aspect = w / h;
     camera.aspect = aspect;
-    if (aspect < 1) {
+    if (closeUp) {
+      const sh = closeShot(CLOSE_AT, aspect);
+      camera.fov = 42;
+      camera.position.set(sh.pos.x, sh.pos.y, sh.pos.z);
+      camera.lookAt(sh.look.x, sh.look.y, sh.look.z);
+    } else if (aspect < 1) {
       const tanHalfH = Math.tan((56 * Math.PI) / 360);
       const target = { x: 0, y: 0.85, z: 0.45 };
       const pitch = (52 * Math.PI) / 180;
@@ -912,6 +935,7 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
 
   function update(dt, g, { highlights = true } = {}) {
     elapsed += dt;
+    decor.update(elapsed, dt);
     applyVisibility(g);
     syncStationContents(g);
 
@@ -936,9 +960,9 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
     // Chef hop
     if (chefHop > 0) {
       chefHop = Math.max(0, chefHop - dt * 3.0);
-      chefRoot.position.y = 1.08 + Math.sin(chefHop * Math.PI) * 0.42;
+      chefRoot.position.y = chefY + Math.sin(chefHop * Math.PI) * 0.42;
     } else {
-      chefRoot.position.y = 1.08 + Math.sin(elapsed * 2.5) * 0.04;
+      chefRoot.position.y = chefY + Math.sin(elapsed * 2.5) * 0.04;
     }
 
     // Server slide-in & carry animation
@@ -1152,6 +1176,8 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
     disposeGroup(stations.processor.contents);
     disposeGroup(stations.skillet.contents);
     disposeGroup(stations.plate.contents);
+    decor.dispose();
+    chefSign?.dispose();
     for (const m of matCache.values()) m.dispose?.();
     matCache.clear();
     unitGeo.dispose();

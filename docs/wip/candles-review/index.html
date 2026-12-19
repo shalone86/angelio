@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candle Rack review</title>
+<meta name="claude:search" content="A review page for a kids' voxel game about lighting candles in a church. A live 3D church at the top shows each rack style, helper and the people who pray before and after an upgrade; below it, cards say what changed and let you choose keep, new, or new with changes and write notes. A button copies all the answers as text. Also called a design review, upgrade checklist or feedback form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: the live church stays pinned at the top; the cards scroll under it. One column, phone first. (Same look as the Mass Porter review.) */
+
+:root {
+  --bg: #fbf6ea; --card: #fffdf7; --ink: #2b2416; --muted: #6f6450; --line: #e4d9c0;
+  --leaf: #2e7d46; --leaf-soft: #dff0dc; --honey: #b9790f; --honey-soft: #fbeccb; --no: #a8432f; --no-soft: #f8dfd8;
+  --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif; --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #171a17; --card: #20251f; --ink: #f1ecdd; --muted: #a9a48f; --line: #363c33;
+  --leaf: #7fd08f; --leaf-soft: #23382a; --honey: #f0bb55; --honey-soft: #3a3020; --no: #f0957f; --no-soft: #40261f; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #171a17; --card: #20251f; --ink: #f1ecdd; --muted: #a9a48f; --line: #363c33;
+  --leaf: #7fd08f; --leaf-soft: #23382a; --honey: #f0bb55; --honey-soft: #3a3020; --no: #f0957f; --no-soft: #40261f; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.45 var(--body); }
+main { max-width: 720px; margin: 0 auto; padding: 0 16px 80px; display: grid; gap: 14px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: 1.7rem; padding-top: 18px; }
+h2 { font-size: 1.3rem; margin-top: 14px; }
+h3 { font-size: 1.08rem; }
+p { margin: 0; }
+.lede { color: var(--muted); }
+.found { display: grid; gap: 6px; padding: 0; margin: 0; list-style: none; }
+.found li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+.found b { font-family: var(--display); }
+
+.stage { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0 8px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+.view { position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 42vh; margin: 0 auto; border-radius: 14px; overflow: hidden; background: #1a1430; border: 1px solid var(--line); }
+.view canvas { width: 100%; height: 100%; display: block; transition: transform .35s ease; }
+.view .tag { position: absolute; left: 8px; top: 8px; background: rgba(20, 20, 20, .72); color: #fff; font: 800 .8rem var(--display); padding: 3px 10px; border-radius: 99px; }
+.view .wait { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font: 800 1rem var(--display); text-shadow: 0 1px 3px #0008; pointer-events: none; }
+.bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 99px; overflow: hidden; background: var(--card); }
+.seg button, .tool { font: 800 .84rem var(--display); color: var(--ink); background: transparent; border: 0; padding: 7px 12px; cursor: pointer; min-height: 36px; }
+.seg button[aria-pressed="true"] { background: var(--leaf); color: var(--bg); }
+.seg button:disabled { opacity: .4; cursor: default; }
+.tool { border: 1.5px solid var(--line); border-radius: 99px; background: var(--card); }
+.tool[aria-pressed="true"] { background: var(--honey-soft); border-color: var(--honey); }
+select.tool { appearance: auto; padding-right: 6px; }
+button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; }
+
+.card { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 14px; display: grid; gap: 8px; scroll-margin-top: calc(42vh + 130px); }
+.card.on { border-color: var(--leaf); box-shadow: 0 0 0 2px var(--leaf-soft); }
+.card header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.card header h3 { flex: 1; min-width: 9em; }
+.pill { font: 800 .72rem var(--display); padding: 2px 9px; border-radius: 99px; background: var(--honey-soft); color: var(--honey); white-space: nowrap; }
+.pill.new { background: var(--leaf-soft); color: var(--leaf); }
+.show { font: 800 .84rem var(--display); border: 1.5px solid var(--leaf); color: var(--leaf); background: transparent; border-radius: 99px; padding: 6px 12px; cursor: pointer; min-height: 36px; }
+dl { margin: 0; display: grid; gap: 4px; }
+dl div { display: grid; grid-template-columns: 5.2em 1fr; gap: 8px; }
+dt { font: 800 .8rem var(--display); color: var(--muted); padding-top: 2px; }
+dd { margin: 0; }
+.ask { background: var(--honey-soft); border-radius: 10px; padding: 6px 10px; font-weight: 700; }
+.pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.pick label, .checks label { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); border-radius: 12px; padding: 7px 11px; cursor: pointer; font-weight: 700; min-height: 40px; }
+.pick label:has(input:checked) { border-color: var(--leaf); background: var(--leaf-soft); }
+.pick label.no:has(input:checked) { border-color: var(--no); background: var(--no-soft); }
+.checks { display: grid; gap: 6px; }
+.checks label:has(input:checked) { border-color: var(--leaf); background: var(--leaf-soft); }
+textarea { width: 100%; min-height: 44px; border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 10px; font: 400 1rem var(--body); color: var(--ink); background: var(--bg); resize: vertical; }
+.menus { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+.menus figure { margin: 0; display: grid; gap: 4px; }
+.menus img { max-width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+.menus figcaption { font: 800 .8rem var(--display); color: var(--muted); }
+.goals { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.goals td { padding: 4px 6px; border-top: 1px solid var(--line); }
+.done { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 8px 0 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.copy { font: 800 .95rem var(--display); background: var(--leaf); color: var(--bg); border: 0; border-radius: 99px; padding: 9px 18px; cursor: pointer; }
+.count { color: var(--muted); font-weight: 700; }
+#out { display: none; width: 100%; min-height: 160px; font: 400 .85rem ui-monospace, Menlo, monospace; }
+#out.open { display: block; }
+@media (max-width: 420px) { dl div { grid-template-columns: 1fr; gap: 0; } .menus { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .view canvas { transition: none; } }
+.who { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 12px; margin: 0; padding: 0; list-style: none; font-size: .93rem; }
+.who b { font-family: var(--display); }
+
+.menus { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; grid-template-columns: none; }
+.menus figure { flex: 0 0 auto; width: 210px; }
+.menus img { width: 100%; }
+.hint { color: var(--muted); font-size: .8rem; margin: 0; }
+.hint:empty { display: none; }
+.stage .seg button, .stage .tool { font-size: .76rem; padding: 5px 8px; min-height: 34px; }
+.stage .bar { gap: 5px; }
+.view { max-height: 38vh; }
+.pill.old { background: var(--card); border: 1px solid var(--line); color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Candle Rack: racks, helpers and people who pray</h1>
+  <p class="lede"><b>Updated Dec 19:</b> After now has your answers built in: everyone kneels with your new kneel pose and a bowed head, no men in hats, the Server Girl has a flat hairband, less dust in Parish Classic. This is the real church from the game, before and after the upgrade: 20 racks that decorate the church, 8 helpers, 6 new people who pray, and a tidier menu. Nothing here is live in the game yet.</p>
+  <section class="stage" aria-label="Live church">
+    <div class="view"><canvas id="cv"></canvas><span class="tag" id="tag">After</span><span class="wait" id="wait">Opening the church…</span></div>
+    <div class="bar">
+      <span class="seg" role="group" aria-label="Version"><button type="button" id="b-before" aria-pressed="false">Before</button><button type="button" id="b-after" aria-pressed="true">After</button></span>
+      <span class="seg" role="group" aria-label="Church"><button type="button" id="c-roman" aria-pressed="true">⛪ Roman</button><button type="button" id="c-byz" aria-pressed="false">☦️ Byzantine</button><button type="button" id="c-chapel" aria-pressed="false">🌙 Chapel</button></span>
+      <select class="tool" id="s-helper" aria-label="Your helper"></select>
+      <button type="button" class="tool" id="b-people" aria-pressed="false">🙏 People</button>
+      <button type="button" class="tool" id="b-zoom" aria-pressed="false">🔍 Close up</button>
+    </div>
+    <p class="hint" id="hint"></p>
+  </section>
+
+  <h2>What I found</h2>
+  <ul class="found">
+    <li><b>A style only changed colors.</b> Ten racks looked almost the same on a phone, and the church never changed. Now each rack has its own shape, and the church is dressed to match.</li>
+    <li><b>10 new racks</b> (20 in all). Christmas, Pascha, Advent and Lent open by themselves in their season.</li>
+    <li><b>Your helper:</b> choose who helps beside the priest. Each of the 8 has one small gift, and 7 are earned.</li>
+    <li><b>6 new people pray,</b> each with something you can see from behind (a kerchief, a veil, a vest, a pack…).</li>
+    <li><b>The menu</b> is one row that opens a grid, the way Garden and Porter have it.</li>
+  </ul>
+
+  <h2>Your 10 racks, redone</h2>
+  <div id="old" style="display:grid;gap:12px"></div>
+
+  <h2>10 new racks</h2>
+  <div id="new" style="display:grid;gap:12px"></div>
+
+  <h2>Your helper</h2>
+  <p class="lede">Tap Show to put them in the Roman church (watch one light a candle). In the Eastern church the Eastern server stands in, and the chapel at night has nobody to help.</p>
+  <div id="hlp" style="display:grid;gap:12px"></div>
+
+  <h2>People who pray</h2>
+  <div id="ppl" style="display:grid;gap:12px"></div>
+
+  <h2>The menu</h2>
+  <article class="card" id="card-menu">
+    <div class="menus">
+      <figure><img src="menu-home.png" alt="The home screen with a row for the rack style and a row for your helper"><figcaption>The home screen: one row for the rack, one for your helper.</figcaption></figure>
+      <figure><img src="menu-racks.png" alt="A grid of twenty rack tiles, most of them question marks"><figcaption>Tapping the rack row opens this. Locked ones are a surprise; a tap says how to earn it.</figcaption></figure>
+      <figure><img src="menu-helpers.png" alt="A grid of eight helper tiles"><figcaption>Tapping the helper row opens this.</figcaption></figure>
+    </div>
+    <div class="pick" data-pick="menu"></div>
+    <textarea id="n-menu" placeholder="Notes on the menu" aria-label="Notes on the menu"></textarea>
+  </article>
+
+  <h2>How they're earned</h2>
+  <article class="card" id="card-goals">
+    <table class="goals" id="goals"></table>
+    <textarea id="n-goals" placeholder="Fine, or change any of these?" aria-label="Notes on how racks and helpers are earned"></textarea>
+  </article>
+
+  <h2>More ideas, not built</h2>
+  <article class="card" id="card-ideas">
+    <div class="checks" id="ideas"></div>
+    <textarea id="n-ideas" placeholder="Your kids' ideas go here" aria-label="Other ideas"></textarea>
+  </article>
+
+  <div class="done">
+    <button type="button" class="copy" id="copy">Copy my answers</button>
+    <span class="count" id="count"></span>
+    <textarea id="out" readonly aria-label="Your answers as text"></textarea>
+  </div>
+</main>
+
+<script src="./vendor/three-r128.min.js"></script>
+<script type="module">
+// ---- what's on each card ----
+// [id, name, what is new in the church, what is new on the rack]
+const OLD = [
+  ["classic", "🕯️ Parish Classic", "Flowers in vases at the back and the front, dust floating in the sunbeams, a sparrow flying across the roof.", "A plain wooden rack, as before. (It is the starter, so it is always yours.)"],
+  ["wrought", "🏰 Wrought Iron Stand", "Iron candle stands in the corners, black ring lamps hanging over the racks.", "Little spear tips on the iron posts."],
+  ["brass", "🔔 Burnished Brass Arch", "A stand of brass bells in each corner, brass bowl lamps, gold banners.", "A small brass dome on each end."],
+  ["ruby", "💎 Ruby Sanctuary Glass", "A red and gold rug down the aisle, red banners, ruby hanging lamps.", "Gold-topped pillars with a ruby on top, and a gold fringe."],
+  ["marble", "🏛️ White Marble Shrine", "Mary and an angel in the corners (icon stands in the Eastern church), lilies at the front.", "Marble posts with an urn on each end."],
+  ["byzantine", "👑 Byzantine Brass & Sand", "Icon stands in the corners and in front, hanging lamps.", "A golden onion dome with a cross on each end."],
+  ["emerald", "🍀 Celtic Emerald & Oak", "Mossy Celtic stone crosses in the corners.", "Carved oak posts with a ring on top."],
+  ["christmas", "⭐ Holly & Gold Garland", "A Christmas tree in each corner, a crib in front, garlands, a star, snow falling.", "A holly garland, a red bow and a gold star at each end."],
+  ["pascha", "🌅 Paschal Trikirion Gold", "Lilies in the corners, red banners, painted eggs in front, a red and white rug.", "A gold Paschal cross on each end, and a red ribbon."],
+  ["vigil", "🌌 Starry Adoration Silver", "Stars twinkle in the windows and the roof, silver candle stands, dark blue banners.", "A silver post with a golden star over it."],
+];
+const NEW = [
+  ["advent", "💜 Advent Wreath", "An Advent wreath of four candles, violet banners and rug.", "Evergreen fringe with red berries, a candle on each end."],
+  ["candlemas", "✨ Candlemas Light", "Tall candle stands, baskets of candles to be blessed, blue banners.", "A blue sash across the front and a tall white candle at each end."],
+  ["may", "🌸 May Crowning", "Mary crowned with flowers, flower garlands, petals drifting down.", "A garland of pink and white flowers, a rose cluster at each end."],
+  ["lent", "✝️ Lenten Purple", "A veiled statue, a bare cross, bowls of stones and sand. Quiet and plain.", "A wooden cross on the front and a violet veil over the ledge."],
+  ["palm", "🌴 Palm Sunday", "Palm trees, green garlands and red banners.", "Palm leaves arching from each end."],
+  ["corpus", "🍞 Corpus Christi", "Golden suns, little canopies, a carpet of flower petals.", "A golden sunburst on the front and gold rays on each end."],
+  ["harvest", "🌾 Harvest Thanksgiving", "Sheaves of wheat, pumpkins, baskets of bread, autumn leaves falling.", "Wheat sheaves at the ends and gourds on the ledge."],
+  ["lourdes", "💧 Lourdes Grotto", "A rock grotto with Mary, a little spring, lilies.", "Stone posts with ivy and a blue and white ribbon."],
+  ["souls", "🌼 All Souls Remembrance", "Black and gold, chrysanthemums, tall quiet candles. We pray for those who have died.", "Black with gold crosses and a silver fringe."],
+  ["rosary", "🌹 Rosary Roses", "A giant rosary of pearls and roses on the wall, rose bushes, petals falling.", "Red and pink roses along the front, a rose bush at each end."],
+];
+const SEASONAL = { christmas: "Opens by itself from St. Nicholas Day (Dec 6) to Epiphany.", pascha: "Opens by itself from Easter to Pentecost.", advent: "Opens by itself from the first Sunday of Advent to Christmas Eve.", lent: "Opens by itself from Ash Wednesday to Holy Saturday." };
+// a date in the right season for each style (the altar colors follow it); the same date for Before and After
+const DATE = { christmas: "2026-12-25", pascha: "2026-04-05", advent: "2026-12-13", lent: "2026-03-04", palm: "2026-03-29", vigil: "2026-12-18", souls: "2026-11-02" };
+const HELP = [
+  ["server", "🕯️ Altar Server", "Your starter. Lights a candle for you now and then.", "Always yours."],
+  ["girl", "👧 Altar Server Girl", "Quick on her feet: she hurries round behind the racks.", ""],
+  ["bell", "🔔 Bell Boy", "Rings his bell when the door creaks, so you get one more second before the wind blows.", ""],
+  ["sacristan", "🗝️ Sacristan", "Knows every candle: when he helps by himself, he lights two.", ""],
+  ["sister", "🏮 Sister Sacristan", "Looks after the sanctuary lamp, so it burns down more slowly.", ""],
+  ["grandmother", "👵 Grandmother", "Always has matches and helps more often, but she is in no hurry.", ""],
+  ["deacon", "✝️ Deacon", "His blessing: each candle he lights behind someone who prays is worth 2 points.", ""],
+  ["old", "👴 Old Brother", "Slow and steady, but the candles he lights burn much longer.", ""],
+];
+const PEOPLE = [["mother", "mother with a kerchief"], ["granny", "granny with a shawl"], ["nun", "nun in a veil"], ["monk", "monk in a hood"], ["worker", "worker in a vest"], ["traveler", "traveler with a pack"]];
+const PAIRS = [["mother", "granny"], ["nun", "monk"], ["worker", "traveler"]];
+const IDEAS = [
+  "Each Angelio game's picker gets its own icon (like Mass Porter's)",
+  "The Christmas tree, the crib, Mary's statue, the Advent wreath and the grotto become pieces for the Voxel Diorama, and stickers",
+  "Your chosen helper also in the Eastern church, in his own Eastern clothes",
+  "A helper for two players",
+  "Candles in the rack's color on the menu tile",
+];
+
+// goals and perks come straight from the game's own files, so this page can't drift from them
+let RACKS = [], HELPERS = [];
+try { RACKS = (await import("./after/js/racks.js")).RACKS; HELPERS = (await import("./after/js/helpers.js")).HELPERS; } catch (err) { console.error(err); }
+const goalOf = (id) => RACKS.find((r) => r.id === id)?.goal?.text ?? HELPERS.find((h) => h.id === id)?.goal?.text ?? "";
+
+// ---- his answers (kept in this browser, and across a reload of the page) ----
+const KEY = "candles-review:v1";
+let state = { pick: {}, notes: {}, checks: {} };
+try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { /* fine without */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* fine without */ } count(); };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const PICKS = { old: [["new", "Use the new one"], ["tweak", "New, with my changes"], ["old", "Keep the old one", 1]], new: [["new", "Add it"], ["tweak", "Add, with my changes"], ["old", "Leave it out", 1]],
+  vis: [["new", "Good"], ["tweak", "Good, with my changes"], ["old", "Not this", 1]], menu: [["new", "One row + grid"], ["tweak", "One row, with my changes"], ["old", "Keep the long strip", 1]] };
+const pickHtml = (id, kind) => PICKS[kind].map(([v, label, no]) => `<label class="${no ? "no" : ""}"><input type="radio" name="p-${id}" id="p-${id}-${v}" value="${v}"> ${label}</label>`).join("");
+const row = (k, v) => (v ? `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>` : "");
+const card = (id, name, kind, body, ask, pickKind) => `
+  <article class="card" id="card-${id}" data-kind="${kind}" data-id="${id}">
+    <header><h3>${esc(name)}</h3>${kind === "new" ? `<span class="pill new">New</span>` : kind === "old" ? `<span class="pill">Redone</span>` : ""}<button type="button" class="show" data-show="${id}">▶ Show</button></header>
+    ${body}
+    ${ask ? `<p class="ask">${esc(ask)}</p>` : ""}
+    <div class="pick" data-pick="${id}">${pickHtml(id, pickKind ?? kind)}</div>
+    <textarea id="n-${id}" placeholder="Notes" aria-label="Notes on ${esc(name)}"></textarea>
+  </article>`;
+document.getElementById("old").innerHTML = OLD.map(([id, name, church, rack]) => card(id, name, "old", `<dl>${row("Church", church)}${row("Rack", rack)}</dl>`)).join("");
+document.getElementById("new").innerHTML = NEW.map(([id, name, church, rack]) => card(id, name, "new", `<dl>${row("Church", church)}${row("Rack", rack)}${row("Earned", SEASONAL[id] ? `${goalOf(id)}. ${SEASONAL[id]}` : goalOf(id))}</dl>`)).join("");
+document.getElementById("hlp").innerHTML = HELP.map(([id, name, perk]) => card(`h-${id}`, name, "hlp", `<dl>${row("Gift", perk)}${row("Earned", id === "server" ? "Always yours: the starter." : goalOf(id))}</dl>`, null, "vis")).join("");
+document.getElementById("ppl").innerHTML = card("people", "🙏 Six more people kneel", "ppl", `<p>They kneel in front of the racks with your first seven. Tap Show again to see another two.</p><ul class="who">${PEOPLE.map(([, t]) => `<li>${esc(t)}</li>`).join("")}</ul>`, null, "vis");
+document.querySelector('[data-pick="menu"]').innerHTML = pickHtml("menu", "menu");
+document.getElementById("goals").innerHTML = [...NEW.filter(([id]) => goalOf(id)).map(([id, name]) => [name, goalOf(id) + (SEASONAL[id] ? " (or its season)" : "")]),
+  ...OLD.filter(([id]) => id === "christmas" || id === "pascha").map(([, name, , , ]) => [name + " (season)", name.includes("Holly") ? "Opens in its season (St. Nicholas Day to Epiphany)" : "Opens in its season (Easter to Pentecost)"]),
+  ...HELP.filter(([id]) => id !== "server").map(([id, name]) => [name, goalOf(id)])].map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join("");
+document.getElementById("ideas").innerHTML = IDEAS.map((t, i) => `<label><input type="checkbox" id="c-idea-${i}" data-label="${esc(t)}"> ${esc(t)}</label>`).join("");
+
+const ALL = [...OLD.map(([id]) => id), ...NEW.map(([id]) => id), ...HELP.map(([id]) => `h-${id}`), "people", "menu"];
+function fill() {
+  for (const [id, v] of Object.entries(state.pick)) { const r = document.getElementById(`p-${id}-${v}`); if (r) r.checked = true; }
+  for (const [id, v] of Object.entries(state.notes)) { const t = document.getElementById(`n-${id}`); if (t) t.value = v; }
+  for (const [id, v] of Object.entries(state.checks)) { const c = document.getElementById(id); if (c) c.checked = !!v; }
+  count();
+}
+function count() { document.getElementById("count").textContent = `${ALL.filter((id) => state.pick[id]).length} of ${ALL.length} chosen`; }
+document.addEventListener("change", (e) => {
+  const t = e.target;
+  if (t.type === "radio") state.pick[t.name.slice(2)] = t.value;
+  else if (t.type === "checkbox") state.checks[t.id] = t.checked;
+  else return;
+  save();
+});
+document.addEventListener("input", (e) => { if (e.target.tagName === "TEXTAREA" && e.target.id.startsWith("n-")) { state.notes[e.target.id.slice(2)] = e.target.value; save(); } });
+
+function answers() {
+  const word = { new: "NEW", tweak: "NEW WITH CHANGES", old: "KEEP OLD" }, wordNew = { new: "ADD", tweak: "ADD WITH CHANGES", old: "LEAVE OUT" }, wordVis = { new: "GOOD", tweak: "GOOD WITH CHANGES", old: "NOT THIS" };
+  const line = (id, name, w) => `- ${name}: ${w[state.pick[id]] ?? `${w.new} (not chosen)`}${state.notes[id]?.trim() ? `\n    note: ${state.notes[id].trim()}` : ""}`;
+  const ticks = (prefix) => [...document.querySelectorAll(`input[type=checkbox][id^="${prefix}"]`)].filter((c) => c.checked).map((c) => `    yes: ${c.dataset.label}`);
+  return ["Candle Rack review", "", "Your 10 racks:", ...OLD.map(([id, name]) => line(id, name, word)), "", "New racks:", ...NEW.map(([id, name]) => line(id, name, wordNew)), "",
+    "Your helper:", ...HELP.map(([id, name]) => line(`h-${id}`, name, wordVis)), "", "People who pray:", line("people", "The six new people", wordVis), "",
+    line("menu", "Menu", { new: "ONE ROW + GRID", tweak: "ONE ROW WITH CHANGES", old: "KEEP THE LONG STRIP" }), `- How they're earned: ${state.notes.goals?.trim() || "fine"}`, "- More ideas:", ...ticks("c-idea-"), ...(state.notes.ideas?.trim() ? [`    note: ${state.notes.ideas.trim()}`] : [])].join("\n");
+}
+document.getElementById("copy").addEventListener("click", async () => {
+  const text = answers(), out = document.getElementById("out"), btn = document.getElementById("copy");
+  out.value = text; out.classList.add("open");
+  try { await navigator.clipboard.writeText(text); btn.textContent = "Copied. Paste it to Claude"; } catch { out.select(); btn.textContent = "Select the text below and copy it"; }
+});
+addEventListener("claude:export", (e) => e.detail.setRows?.("#old", answers().split("\n").map((t) => ({ answer: t }))));
+
+// ---- the live church: two copies of the game's drawing code, Before (main) and After (this branch) ----
+const STAGE = { roman: "sunday", byz: "liturgy", chapel: "adoration" };
+const view = { style: "classic", ver: "after", church: "roman", helper: "server", people: 0, zoom: false };
+const $ = (id) => document.getElementById(id);
+const sel = $("s-helper");
+sel.innerHTML = HELP.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join("");
+const NEWIDS = new Set(NEW.map(([id]) => id));
+const NEWMODEL = /^(candle-helper-|pray-)/, PEOPLEBASE = /^(child|child-girl|man|man-beard|woman|grandfather|grandmother)-(kneel|idle|walk)$/;
+let pplN = 0, code = null, models = null, church = null, g = null, raf = 0, demoAt = 0;
+async function load() {
+  const one = async (dir) => { const [c, gm, st, se, vx] = await Promise.all(["church", "game", "stages", "season", "vox"].map((f) => import(`./${dir}/js/${f}.js`))); return { ...c, ...gm, ...st, ...se, readVox: vx.readVox }; };
+  code = { before: await one("before"), after: await one("after") };
+  models = { before: {}, after: {} };
+  const read = (b64, fps) => ({ vox: code.after.readVox(Uint8Array.from(atob(b64), (ch) => ch.charCodeAt(0)).buffer), fps });
+  for (const m of await (await fetch("./models.json")).json()) { // his models, saved beside the page
+    if (m.both) { const r = read(m.both, m.fps); models.before[m.slug] = models.after[m.slug] = r; }
+    if (m.after) models.after[m.slug] = read(m.after, m.fps);
+  }
+}
+const modelsFor = () => {
+  const all = models[view.ver];
+  if (view.ver !== "after" || !view.people) return all;
+  const keep = new Set(PAIRS[(view.people - 1) % PAIRS.length].map((k) => `pray-${k}`)); // the new people only: two of this pair kneel
+  const isNewPerson = (k) => /^pray-/.test(k), wanted = (k) => [...keep].some((p) => k.startsWith(p + "-"));
+  return Object.fromEntries(Object.entries(all).filter(([k]) => !PEOPLEBASE.test(k) && (!isNewPerson(k) || wanted(k))));
+};
+function draw() {
+  if (!code) return;
+  cancelAnimationFrame(raf);
+  try { church?.dispose?.(); } catch { /* gone */ }
+  const old = $("cv"), cv = document.createElement("canvas"); cv.id = "cv"; old.replaceWith(cv); // a fresh canvas for a fresh scene
+  const c = code[view.ver], isNew = NEWIDS.has(view.style), stage = c.stageById(STAGE[view.church]);
+  const season = c.seasonOf(new Date(`${DATE[view.style] ?? "2026-07-01"}T12:00:00`));
+  const helper = view.ver === "after" && view.helper !== "server" ? { model: `candle-helper-${view.helper}`, speed: HELPERS.find((h) => h.id === view.helper)?.perk?.walk ?? 1 } : null;
+  church = c.createChurch(cv, { season, models: modelsFor(), rite: stage.rite, hex: season.hex, dark: false, taper: !!stage.taper, layout: {}, chapel: stage.layout === "chapel", withHelpers: stage.helpers !== false,
+    rackStyle: view.ver === "before" && isNew ? "classic" : view.style, ...(helper ? { helper } : {}) });
+  church.resize({ top: 4, bottom: 4 });
+  g = c.newGame({ seed: 7, stage });
+  if (view.people) church.studioPeople(true);
+  for (let i = 0; i < 6; i++) church.update(g, 0.033);
+  let t0 = performance.now(); demoAt = 3;
+  const frame = (t) => {
+    const dt = Math.min(0.05, (t - t0) / 1000); t0 = t; church.update(g, dt);
+    demoAt -= dt;
+    if (demoAt < 0 && stage.helpers !== false && !view.people && !church.helperBusy?.("server")) { // now and then the helper lights a candle that went out
+      demoAt = 7;
+      const cd = g.candles.find((x) => x.active && x.rack === 1 && x.lit);
+      if (cd) { cd.lit = false; church.helpCandle("server", cd.id, () => { cd.lit = true; cd.life = 1; }); }
+    }
+    raf = requestAnimationFrame(frame);
+  };
+  raf = requestAnimationFrame(frame);
+  $("tag").textContent = view.ver === "before" ? (isNew ? "Before: this rack is not in the game (New)" : "Before (the game today)") : "After";
+  $("b-before").setAttribute("aria-pressed", view.ver === "before"); $("b-after").setAttribute("aria-pressed", view.ver === "after");
+  $("b-before").disabled = NEWIDS.has(view.style);
+  for (const k of ["roman", "byz", "chapel"]) $(`c-${k}`).setAttribute("aria-pressed", view.church === k);
+  $("b-people").setAttribute("aria-pressed", !!view.people);
+  $("b-people").textContent = view.people ? `🙏 People ${view.people}/${PAIRS.length}` : "🙏 People";
+  sel.disabled = view.ver === "before" || view.church !== "roman"; sel.value = view.helper;
+  $("hint").textContent = view.ver === "before" && view.people ? "Before: today's people." : view.church === "byz" ? "Eastern church: the Eastern server stands in for any helper." : view.church === "chapel" ? "The chapel at night: nobody to help." : view.ver === "before" ? "Before: the starter server only." : "";
+  zoom();
+  document.querySelectorAll(".card").forEach((el) => el.classList.toggle("on", el.dataset.id === view.style || el.dataset.id === `h-${view.helper}` && view.helperOn || el.dataset.id === "people" && !!view.people));
+  window.claude?.hot?.snapshot?.(() => ({ state, view }));
+}
+function zoom() { const cv = $("cv"); $("b-zoom").setAttribute("aria-pressed", view.zoom); cv.style.transformOrigin = view.focus ?? "50% 62%"; cv.style.transform = view.zoom ? "scale(1.5)" : ""; }
+$("b-before").addEventListener("click", () => { if (NEWIDS.has(view.style)) return; view.ver = "before"; draw(); });
+$("b-after").addEventListener("click", () => { view.ver = "after"; draw(); });
+for (const k of ["roman", "byz", "chapel"]) $(`c-${k}`).addEventListener("click", () => { view.church = k; draw(); });
+$("b-zoom").addEventListener("click", () => { view.zoom = !view.zoom; zoom(); });
+$("b-people").addEventListener("click", () => { view.people = view.people >= PAIRS.length ? 0 : view.people + 1; if (view.people && view.church === "chapel") view.church = "roman"; draw(); });
+sel.addEventListener("change", () => { view.helper = sel.value; view.helperOn = true; view.focus = "55% 42%"; draw(); });
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-show]");
+  if (!b) return;
+  const el = b.closest(".card"), id = el.dataset.id, kind = el.dataset.kind;
+  view.helperOn = false; view.people = 0; view.focus = null;
+  if (kind === "hlp") { view.helper = id.slice(2); view.helperOn = true; view.church = "roman"; view.ver = "after"; view.zoom = false; view.focus = "55% 42%"; }
+  else if (kind === "ppl") { pplN = pplN % PAIRS.length + 1; view.people = pplN; view.church = "roman"; view.ver = "after"; view.zoom = false; view.focus = "50% 66%"; }
+  else { view.style = id; view.zoom = false; if (NEWIDS.has(id)) view.ver = "after"; }
+  $("b-before").disabled = NEWIDS.has(view.style);
+  draw();
+});
+addEventListener("resize", () => { church?.resize?.({ top: 4, bottom: 4 }); });
+
+function start(saved) {
+  if (saved?.state) state = { pick: {}, notes: {}, checks: {}, ...saved.state };
+  if (saved?.view) Object.assign(view, saved.view);
+  view.people = 0; view.helperOn = false;
+  fill();
+  load().then(() => { $("wait").remove(); $("b-before").disabled = NEWIDS.has(view.style); draw(); }).catch((err) => { $("wait").textContent = "The live church could not load here. The cards below still work."; console.error(err); });
+}
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+</script>
+</body>
+</html>

@@ -382,6 +382,8 @@ export const GROW_PROPS = [
   { need: 412, items: ["vox:garden-easter-egg", "vox:garden-mary-shrine", "vox:garden-sword-stone", "vox:garden-practice-knight"] },
   { need: 430, items: ["vox:garden-windmill", "vox:garden-scarecrow", "vox:garden-wheat-sheaf", "vox:garden-mushroom"] },
   { need: 448, items: ["vox:garden-snail", "vox:garden-snowman", "vox:garden-present", "vox:garden-hourglass"] },
+  // Candle Rack's church decor, baked from the voxels (tools/vox-stickers.mjs)
+  { need: 454, items: ["vox:church-crib", "vox:church-roman-mary", "vox:church-grotto"] },
   // Mass Porter's visitors, baked from the voxels (tools/vox-stickers.mjs)
   { need: 458, items: ["vox:porter-pizza", "vox:porter-repair", "vox:porter-clown", "vox:porter-peddler"] },
   { need: 466, items: ["vox:porter-tourist", "vox:porter-juggler", "vox:porter-jogger", "vox:porter-vacuum"] },
@@ -390,4 +392,17 @@ export const GROW_PROPS = [
   { need: 490, items: ["vox:porter-family", "vox:porter-bread", "vox:porter-delivery"] },
   { need: 498, items: ["vox:porter-novice", "vox:porter-cat"] },
   { need: 506, items: ["vox:porter-candle-box", "vox:porter-book", "vox:porter-flour-sack"] },
+  // Candle Rack's helpers and the people who pray, baked from the voxels (tools/vox-stickers.mjs)
+  { need: 509, items: ["vox:candle-helper-girl", "vox:candle-helper-bell", "vox:candle-helper-sacristan", "vox:candle-helper-sister"] },
+  { need: 512, items: ["vox:candle-helper-grandmother", "vox:candle-helper-deacon", "vox:candle-helper-old"] },
+  { need: 515, items: ["vox:candle-pray-mother", "vox:candle-pray-granny", "vox:candle-pray-nun"] },
+  { need: 517, items: ["vox:candle-pray-monk", "vox:candle-pray-worker", "vox:candle-pray-traveler"] },
+  // Convent Kitchen's chefs, baked from the voxels (tools/vox-stickers.mjs)
+  { need: 519, items: ["vox:kitchen-chef-sister", "vox:kitchen-chef-novice", "vox:kitchen-chef-autochop", "vox:kitchen-chef-fastcook"] },
+  { need: 521, items: ["vox:kitchen-chef-autoskillet", "vox:kitchen-chef-automeasure", "vox:kitchen-chef-autobake", "vox:kitchen-chef-autoplate"] },
+  { need: 523, items: ["vox:kitchen-chef-patient", "vox:kitchen-chef-brigid", "vox:kitchen-chef-elizabeth"] },
+  { need: 525, items: ["vox:kitchen-chef-honoratus", "vox:kitchen-chef-anthony"] },
+  // Convent Kitchen's kitchen things, baked from the voxels (tools/vox-stickers.mjs)
+  { need: 527, items: ["vox:kitchen-hearth", "vox:kitchen-dome-oven", "vox:kitchen-hanging-pots"] },
+  { need: 529, items: ["vox:kitchen-gingerbread-house", "vox:kitchen-joseph-table"] },
 ];

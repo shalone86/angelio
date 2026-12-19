@@ -39,11 +39,19 @@ const VOX_NAMES = {
   "garden-practice-knight": "Practice Knight", "garden-windmill": "Windmill", "garden-scarecrow": "Scarecrow", "garden-wheat-sheaf": "Wheat Sheaf",
   "garden-mushroom": "Red Mushroom", "garden-snail": "Garden Snail", "garden-snowman": "Snowman", "garden-present": "Present",
   "garden-hourglass": "Hourglass",
+  // Candle Rack's church decor (tools/vox-stickers.mjs)
+  "church-crib": "Christmas Crib", "church-roman-mary": "Statue of Mary", "church-grotto": "Lourdes Grotto",
+  // Convent Kitchen's kitchen things (tools/vox-stickers.mjs)
+  "kitchen-hearth": "Brick Hearth", "kitchen-dome-oven": "Dome Oven", "kitchen-hanging-pots": "Pot Rack", "kitchen-gingerbread-house": "Gingerbread House", "kitchen-joseph-table": "St. Joseph's Table",
   // Mass Porter's carried props (tools/vox-stickers.mjs)
   "porter-candle-box": "Box of Candles", "porter-book": "Book", "porter-flour-sack": "Sack of Flour",
   // Mass Porter's visitors (tools/vox-stickers.mjs), more things to add.
   "porter-pizza": "Pizza Delivery", "porter-repair": "Handyman", "porter-clown": "Clown", "porter-peddler": "Peddler", "porter-tourist": "Tourist", "porter-juggler": "Juggler", "porter-jogger": "Jogger", "porter-vacuum": "Vacuum Salesman",
   "porter-ball": "Boy with a Ball", "porter-bell": "Bell-Ringer Boy", "porter-photo": "Photographer", "porter-hurt": "Hurt Traveler", "porter-cold": "Cold Child", "porter-choir": "Choir Girl", "porter-room": "Weary Traveler", "porter-slip": "Man with a Slip", "porter-family": "Mother and Baby", "porter-bread": "Bread Lady", "porter-delivery": "Candle Man", "porter-novice": "Brother Novice", "porter-cat": "Sister with the Cat",
+  // Candle Rack: your helpers and the people who pray (tools/vox-stickers.mjs)
+  "candle-helper-girl": "Altar Server Girl", "candle-helper-bell": "Bell Boy", "candle-helper-sacristan": "Sacristan", "candle-helper-sister": "Sister Sacristan", "candle-helper-grandmother": "Grandmother with Matches", "candle-helper-deacon": "Deacon", "candle-helper-old": "Old Brother", "candle-pray-mother": "Mother in a Blue Kerchief", "candle-pray-granny": "Granny at Prayer", "candle-pray-nun": "Sister at Prayer", "candle-pray-monk": "Monk at Prayer", "candle-pray-worker": "Man in a Safety Vest", "candle-pray-traveler": "Traveler with a Pack",
+  // Convent Kitchen: the chefs (tools/vox-stickers.mjs)
+  "kitchen-chef-sister": "Sister Teresa with a Spoon", "kitchen-chef-novice": "Brother Lawrence with his Pot", "kitchen-chef-autochop": "St. Euphrosynos the Cook", "kitchen-chef-fastcook": "St. Paschal with his Crook", "kitchen-chef-autoskillet": "St. Lawrence with his Gridiron", "kitchen-chef-automeasure": "St. Hildegard with Herbs", "kitchen-chef-autobake": "St. Zita with Loaf and Keys", "kitchen-chef-autoplate": "St. Martha with her Ladle", "kitchen-chef-patient": "St. Benedict with his Rule", "kitchen-chef-brigid": "St. Brigid of Kildare", "kitchen-chef-elizabeth": "St. Elizabeth of Hungary", "kitchen-chef-honoratus": "St. Honoratus the Baker's Patron", "kitchen-chef-anthony": "St. Anthony with Lily and Bread",
 };
 const art = (e) => {
   const s = String(e ?? "");

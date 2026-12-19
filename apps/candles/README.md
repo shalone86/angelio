@@ -23,6 +23,21 @@ first, 45% of those in use later: `outLimit`), a warning three before. A 🕯️
 that are out. Tuned in the tests: a slow little one keeps watch about a minute, a quick tapper two or three. The clock counts how long
 you kept watch. **Censer smoke**: a priest's censing pose (his #ccffff censer voxel) puffs incense that rises and fades.
 
+**Rack styles** (20, `public/js/racks.js`; the menu is one row + a grid, locked ones are a surprise): each one has a shape of its own
+(`rack-shapes.js`: finials, garlands, crosses…) and **dresses the church** (`decor.js`, `decor-kit.js`, `decor-props.js`): banners, hanging
+lamps, a Christmas tree and crib, Mary's statue (an icon stand in the Byzantine church), a grotto, petals and leaves falling, a sparrow
+crossing the roof. Christmas, Pascha, Advent and Lent open by themselves in their season. Rules, tested in `test/decor.test.js`: nothing tall in front
+of the racks, nothing in the aisle or the lanes, nothing by the candles, the lamp or where the priest and server wait; floor things are walls for
+walking; matching on both sides; never a light (the dark stages stay dark).
+
+**Your helper** (`public/js/helpers.js`; the home screen's "🙋 Your helper" row, like Mass Porter's porters): who helps beside the priest.
+The Altar Server is the starter; seven more are earned (goals like the rack styles), each with ONE small perk in the tested rules
+(`test/helper-choice.test.js`): Server Girl (walks faster), Bell Boy (one more second before the wind), Sacristan (lights two when he
+helps by himself), Sister Sacristan (the lamp burns slower), Grandmother (helps more often, slower walk), Deacon (candles lit behind
+someone worth 2), Old Brother (slow walk, his candles burn 40% longer). The perk is his, not the priest's. Models `candle-helper-<id>-idle/-walk(/-light)`,
+variations from `tools/char-variation.py`; in the Eastern church the Eastern server stands in (the perk stays); none in the chapel at night.
+**More people pray**: `pray-mother/granny/nun/monk/worker/traveler-kneel/-idle/-walk` join his seven (from behind: kerchief, veil, hood, vest, pack; no man wears a hat in church: the worker's cap is tucked in his vest, the traveler's hat hangs on his pack, the monk's head is bare).
+
 **Where everyone stands** (SPOTS in `public/js/church.js`: where the priest and server wait, the big candle, the lamp,
 where everyone ends up at the start of Mass) can be moved on the Studio's Candle Rack page (angelio.org/studio/candles/),
 which draws this same church; it's saved online and the game reads it at `/api/candles/layout`.
@@ -60,6 +75,9 @@ The game is a demo until the rest of the art and the music are in. Then:
 - Made: the boy (`child-`) and girl (`child-girl-`) kneel and walk; the Byzantine priest in his cassock and phelonion
   (`east-priest-idle/-walk`, `east-priest-phelonion-idle/-walk`, `east-priest-cense`). Added: `man-`, `woman-`,
   `grandfather-`, `grandmother-`; optional `man-beard-` (`walk`, `kneel`); `east-server-candle-walk`, `east-server-candle-idle`.
+- **Kneeling** (Dec 19, 2026): everyone kneels with frame 5 of their body's `<body>-poses` file (`public/js/bow.js`: `man-poses`, `woman-poses`,
+  `grandmother-poses`…; the old `<kind>-kneel` only if the body has no poses file) and the game bows the head forward on a pivot at the neck
+  (`splitHead`, `bowAngle`: the head-tilt trick of `castModel`, docs/3d-tricks.md). The six `pray-*-kneel` files are made from that frame too.
 - Music.
 
 **People walk around each other** (`public/js/steer.js`, a copy of `hub/public/js/steer.js`; tested in `hub/test/steer.test.js`): people coming
@@ -70,5 +88,6 @@ walks around them.
 device. The church is split down the aisle: **Blue plays the left racks, Red the right** (`sideOfRack` in game.js: even racks
 Blue, odd Red, in every church incl. the chapel). A finger's player is the screen half it touched; the other side's candles
 do nothing (gently). One shared score and combo, each side has its own taper and tally; busier (`TOGETHER` in game.js).
-Every round starts solo again. The reusable part (chip, setup, colors, counters, "Together you lit 26 candles!") is
+**Helpers for two**: Blue's helper is the one you chose, Red's is the priest; each lights only his own side (tap either to send yours),
+and the chosen helper's perk counts for both (`helperOfSide`, `perkOf`, `helpsRack` in game.js). Every round starts solo again. The reusable part (chip, setup, colors, counters, "Together you lit 26 candles!") is
 `kit/together.js`, for Usher, Porter, Garden and Procession too.

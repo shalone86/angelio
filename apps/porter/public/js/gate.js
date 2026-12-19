@@ -21,6 +21,7 @@ const SEND_X = 8.6;                         // people sent away step off the pat
 const LEAVE_X = 4.2;                        // the right-hand side of the path: people sent away walk down it, past the line
 const spotInLine = (i) => ({ x: -1.8 + (((i * 7) % 3) - 1) * 0.6, z: DOOR.z - 7 * (i + 1) }); // the left of the path, one behind the other
 const PORTER_AT = { x: -8, z: 6 };
+const CLOSE_AT = { x: 5, z: 3 };            // the close view (a kid tapping a porter to see who it is): he stands in front of the door
 const CHAPEL_DOOR = { x: 11.5, z: 17 };
 const KINDS = ["man", "woman", "grandfather", "grandmother", "child", "child-girl"];
 const GIRLISH = new Set(["woman", "grandmother", "child-girl"]);
@@ -135,7 +136,17 @@ Object.assign(GATE_THEMES, {
   castle: withNight({ grass: "#68ac56", path: "#b9ad94", courtyard: "#b7b2a6", stone: "#a8a39a", stoneDk: "#7e7a72", door: "#5a3a22", iron: "#34373e", accent: "#f0c246", roof: "#2e5fa8", chapel: "#cfc9bd", bush: "#3f7a3f", bushTop: "#4f8f4f" }),
 });
 
-export function createGate(canvas, { models = {}, night = false, porter: who = { id: "porter", robe: "#2b2830", model: "porter" }, two = false, porters = {}, tints = {}, gateStyle = "classic" } = {}) {
+/**
+ * A close view of one person standing at `at` ({ x, z }, facing the camera, `h` tall): where the camera goes and what it looks at, so
+ * the whole person (and `w` of room across) fills the picture whatever its shape. The game's own camera looks steeply down from far
+ * away; this is the picture shown when a kid taps a porter to see who it is.
+ */
+export function closeShot(at, aspect = 1, { h = 15, w = 16, fov = 40, lift = 0.2 } = {}) {
+  const half = Math.tan((fov * Math.PI) / 360), dist = Math.max(h / 2 / half, w / 2 / (half * Math.max(0.3, aspect))) * 1.08;
+  const look = { x: at.x, y: h * 0.4, z: at.z };
+  return { look, pos: { x: look.x + dist * 0.08, y: look.y + dist * lift, z: look.z + dist * Math.sqrt(Math.max(0, 1 - lift * lift)) }, dist };
+}
+export function createGate(canvas, { models = {}, night = false, porter: who = { id: "porter", robe: "#2b2830", model: "porter" }, two = false, porters = {}, tints = {}, gateStyle = "classic", closeUp = false } = {}) {
   const theme = GATE_THEMES[gateStyle] ?? GATE_THEMES.classic;
   const pal0 = night ? theme.night : theme.day;
   const THREE = window.THREE;
@@ -182,6 +193,10 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
     if (newPad) pad = newPad;
     const w = canvas.clientWidth, h = canvas.clientHeight;
     R.setSize(w, h, false); cam.aspect = w / h; cam.clearViewOffset();
+    if (closeUp) { // the porter, close: the camera in front of him, at his height (the preview when a kid taps a porter)
+      const sh = closeShot({ x: CLOSE_AT.x + (who.dog ? 2.5 : 0), z: CLOSE_AT.z }, w / h, { h: 14.5, w: who.dog ? 20 : 11, lift: 0.25 });
+      cam.position.set(sh.pos.x, sh.pos.y, sh.pos.z); cam.lookAt(sh.look.x, sh.look.y, sh.look.z); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); return;
+    }
     const top = 1 - (2 * pad.top) / h, bottom = -1 + (2 * pad.bottom) / h, look = new THREE.Vector3(0, 0, -8), v = new THREE.Vector3();
     for (let d = 20; d < 300; d += 1) {
       cam.position.set(0, d * 0.95, 12 + d * 0.32); cam.lookAt(look); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
@@ -480,8 +495,9 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   // you: the porter, just inside the gate, watching the door
   // (the six unlockable porters, porters.js: a nun is a woman in a habit and veil of her color; the old brother has gray hair)
   const nun = !!who.nun;
-  const porter = actor(peoplePoses(nun ? "woman" : who.id === "old" ? "grandfather" : "man", [who.model ?? "porter", ...(who.id === "porter" ? ["porter-brother"] : []), nun ? "nun" : "monk"]), { ...robed(who.robe), hair: nun ? who.robe : who.id === "old" ? "#d8d4cc" : "#2e1d12" }, 1.2, who.robe);
-  porter.place(PORTER_AT.x, PORTER_AT.z, "idle", Math.PI);
+  const porter = actor(peoplePoses(nun ? "woman" : who.id === "old" ? "grandfather" : "man", [who.model ?? "porter", ...(who.id === "porter" ? ["porter-brother"] : []), nun ? "nun" : "monk"]), who.look ? { ...who.look, shirt: who.robe, dress: who.robe, belt: "#e8dcc0", shoes: "#2a1a10" } : { ...robed(who.robe), hair: nun ? who.robe : who.id === "old" ? "#d8d4cc" : "#2e1d12" }, 1.2, who.robe); // (each porter's own look, porters.js: who you pick is who you get)
+  const HOME = closeUp ? CLOSE_AT : PORTER_AT;
+  porter.place(HOME.x, HOME.z, "idle", closeUp ? 0 : Math.PI); // (the close view: facing you, not the door)
   { // a lamp or candle in his own model glows: a soft halo at the flame (bigger at night), only when that porter's own model loaded
     const lit = Object.values(porter.poses).find((m) => m.userData.flame);
     if (lit) {
@@ -497,7 +513,7 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
     block(21, 1.4, 5.2, 0, 10.6, 0, basicMat(tint)); // a band of the player's color across the lintel
   }
   // Brother with the Dog: his big dog sits beside him, and runs to the gate when an animal comes
-  const dogHome = { x: PORTER_AT.x + 5, z: PORTER_AT.z + 3 };
+  const dogHome = { x: HOME.x + 5, z: HOME.z + 3 };
   const companionDog = pickAnimalVariant("dog");
   const dog = who.dog ? actor({ walk: ["dog-walk"], idle: ["dog-idle", "dog-walk"] }, randomLook(), 1.3, "#a8692f", () => critter("dog", companionDog)) : null;
   if (dog) shrinkDrawn(dog, "dog");

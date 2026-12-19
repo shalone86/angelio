@@ -19,6 +19,14 @@ function escHtml(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
+/** The picture inside a swatch: the item's emoji, and its `img` (a URL, e.g. the character's baked sticker) drawn over it once it has loaded.
+ * If the picture can't load, the emoji simply stays. */
+const swatchInner = (item, emoji = item?.icon || "") => `<span class="sw-emoji">${emoji}</span>${item?.img ? `<img class="sw-img" data-uimg src="${escHtml(item.img)}" alt="" decoding="async">` : ""}`;
+if (typeof document !== "undefined" && !globalThis.__kitUnlockImg) {
+  globalThis.__kitUnlockImg = true;
+  document.addEventListener("load", (e) => { const t = e.target; if (t?.matches?.("img[data-uimg]")) t.parentElement?.classList.add("has-img"); }, true);
+}
+
 export function getUnlockState(S) {
   return cloneState(S?.settings?.().unlocks);
 }
@@ -221,6 +229,53 @@ function ensureStyle() {
 .unlock-bar i { display: block; height: 100%; background: linear-gradient(90deg, #f0b62a, #2e9d4a); border-radius: 999px; }
 .unlock-bar-txt { font-size: .78rem; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
+/* Picture tiles: an item with img shows that picture (the emoji stays if it can not load) */
+.unlock-swatch { position: relative; }
+.unlock-swatch .sw-emoji, .uc-pic .sw-emoji { line-height: 1; }
+.sw-img { opacity: 0; transition: opacity .15s; }
+.has-img > .sw-img { opacity: 1; }
+.has-img > .sw-emoji { visibility: hidden; }
+.unlock-swatch.has-img { background: linear-gradient(170deg, #fffaf0, #f3e2bd) !important; border-color: rgb(0 0 0 / .12); }
+.unlock-swatch img.sw-img { position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px); object-fit: contain; pointer-events: none; }
+.unlock-tile.locked .unlock-swatch.has-img img.sw-img { filter: grayscale(.7) brightness(.85); }
+.unlock-grid.who { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); }
+.unlock-grid.who .unlock-tile .unlock-swatch { width: 68px; height: 68px; border-radius: 50%; font-size: 2rem; }
+.unlock-grid.who .unlock-tile.locked .unlock-swatch::after { right: -2px; bottom: -2px; }
+.unlock-tap-hint { margin: 0 2px 6px; font-size: .78rem; font-weight: 700; color: var(--muted); }
+
+/* The home cards: WHO (your character) and WHERE (your scenery) are two different-looking cards, side by side */
+.unlock-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 2px 0 8px; align-items: stretch; }
+.unlock-pair > .unlock-dock { margin: 0; }
+.unlock-dock.ucard { --uc: #d9822b; --uc-soft: color-mix(in srgb, var(--uc) 14%, var(--surface, #fff)); gap: 4px; margin: 2px 0 8px; align-content: start; }
+.unlock-dock.ucard.where { --uc: #1f9b74; }
+.unlock-dock.ucard .unlock-open { position: relative; display: grid; justify-items: center; align-content: start; gap: 3px; width: 100%; padding: 20px 8px 8px; text-align: center;
+  border-radius: 18px; border: 2px solid var(--uc); background: var(--uc-soft); color: var(--text); box-shadow: 0 3px 0 color-mix(in srgb, var(--uc) 55%, #000); font: 800 .95rem var(--font-display); }
+.unlock-dock.ucard .unlock-open:active { transform: translateY(2px); box-shadow: 0 1px 0 color-mix(in srgb, var(--uc) 55%, #000); }
+.uc-tag { position: absolute; top: 6px; left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--uc); color: #fff; font: 900 .62rem/1.2 var(--font-display); letter-spacing: .08em; }
+.uc-pic { display: grid; place-items: center; position: relative; overflow: hidden; flex: none; font-size: 2.6rem; line-height: 1; }
+.uc-pic img.sw-img { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); object-fit: contain; }
+.unlock-dock.ucard.who .uc-pic { width: 76px; height: 76px; border-radius: 50%; border: 3px solid var(--uc); background: linear-gradient(170deg, #fffaf0, #f3e2bd); box-shadow: inset 0 -6px 0 rgb(0 0 0 / .05); }
+.unlock-dock.ucard.where .uc-pic::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: rgb(0 0 0 / .16); }
+.unlock-dock.ucard.where .uc-pic .sw-emoji { position: relative; z-index: 1; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .3)); }
+.unlock-dock.ucard.where .uc-pic { width: 100%; height: 76px; border-radius: 12px; border: 3px solid var(--uc); font-size: 2.6rem; }
+.uc-what { margin-top: 2px; font: 800 .74rem/1.1 var(--font-display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.uc-name { font: 900 1.02rem/1.1 var(--font-display); color: var(--text); overflow-wrap: anywhere; }
+.uc-change { display: inline-flex; align-items: center; gap: 7px; margin-top: 3px; padding: 6px 12px; border-radius: 999px; background: var(--uc); color: #fff; font: 900 .9rem/1 var(--font-display); }
+.uc-change i { font-style: normal; font-size: .72rem; padding: 2px 6px; border-radius: 999px; background: rgb(255 255 255 / .28); font-variant-numeric: tabular-nums; }
+.unlock-dock.ucard .unlock-perk { margin: 0 2px; font-size: .72rem; line-height: 1.25; }
+.unlock-dock.ucard .unlock-bar-wrap { margin-top: 3px; gap: 6px; }
+.unlock-dock.ucard .unlock-bar { height: 6px; }
+.unlock-dock.ucard .unlock-bar-txt { font-size: .7rem; }
+/* one card alone: a wide row (picture left) */
+.unlock-dock.ucard.solo .unlock-open { grid-template-columns: auto 1fr; justify-items: start; text-align: left; column-gap: 12px; align-items: center; padding: 10px 12px 10px 10px; }
+.unlock-dock.ucard.solo .uc-pic { grid-row: 1 / span 3; }
+.unlock-dock.ucard.solo.where .uc-pic { width: 112px; height: 76px; }
+.unlock-dock.ucard.solo.who .uc-pic { width: 76px; height: 76px; }
+.unlock-dock.ucard.solo .uc-tag { position: static; justify-self: start; }
+.unlock-dock.ucard.solo .unlock-open { grid-template-rows: auto auto auto; }
+.unlock-dock.ucard.solo .uc-change { grid-column: 2; justify-self: start; }
+@media (max-width: 380px) { .unlock-pair { gap: 7px; } .uc-name { font-size: .94rem; } .unlock-dock.ucard .unlock-open { padding-inline: 5px; } }
+
 .finish-unlock-sw { width: 16px; height: 16px; border-radius: 50%; display: inline-block; border: 1.5px solid rgb(0 0 0 / .2); flex: none; }
 
 /* Steam-style bottom-right toast */
@@ -276,6 +331,11 @@ function ensureStyle() {
   border: 3px solid #fff; box-shadow: inset 0 0 0 2px rgb(255 255 255 / .35); }
 .style-peek-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .style-peek-view .unlock-preview-icon { position: relative; }
+.style-peek.tall { width: min(94vw, 400px); }
+.style-peek.tall .style-peek-view { height: min(96vw, 400px, 56vh); }
+.style-peek-lock { position: absolute; top: 8px; right: 8px; z-index: 2; padding: 4px 10px; border-radius: 999px; background: rgb(20 24 40 / .78); color: #fff; font: 900 .85rem var(--font-display); }
+.style-peek .unlock-bar-wrap { justify-content: center; margin: -2px 0 10px; }
+.style-peek .unlock-bar-txt { color: #5b4a2c; }
 .style-peek h3 { margin: 10px 0 2px; font-size: 1.15rem; color: #2b2416; }
 .style-peek p { margin: 0 0 10px; font-size: .9rem; font-weight: 700; color: #5b4a2c; line-height: 1.3; }
 .style-peek .btn { width: 100%; justify-content: center; margin: 0; }
@@ -439,19 +499,21 @@ export function mountUnlockReveal(root, { items = [], S, category, onEquip, onCl
 // with that style into the canvas and returns a stop function (or a promise of one). Until it has drawn, or if it
 // can't, the style's color and icon show. A tap anywhere closes it.
 let peekClose = null;
-export function showStylePreview(item, { render, locked = false } = {}) {
+export function showStylePreview(item, { render, locked = false, tall = false, state, starsById } = {}) {
   if (typeof document === "undefined" || !item) return { close() {} };
   ensureStyle();
   peekClose?.();
   const back = document.createElement("div");
   back.className = "style-peek-back";
   back.innerHTML = `
-    <div class="style-peek" role="dialog" aria-label="${escHtml(item.name)}">
+    <div class="style-peek${tall ? " tall" : ""}" role="dialog" aria-label="${escHtml(item.name)}">
       <div class="style-peek-view" style="background:${escHtml(item.swatch || "#2b4278")}">
         <span class="unlock-preview-icon" aria-hidden="true">${item.icon || "✨"}</span>
+        ${locked ? `<span class="style-peek-lock">🔒 Not yet</span>` : ""}
       </div>
       <h3>${item.icon ?? ""} ${escHtml(item.name)}</h3>
-      <p>${locked ? `🔒 ${escHtml(item.goal?.text ?? "Keep playing to unlock!")}` : escHtml(item.blurb ?? "")}</p>
+      <p>${locked ? `🔒 ${escHtml(item.goal?.title ? `${item.goal.title}: ` : "")}${escHtml(item.goal?.text ?? "Keep playing to unlock!")}` : escHtml(item.blurb ?? "")}</p>
+      ${locked ? (() => { const pr = itemProgress(item, { state, starsById }); return `<span class="unlock-bar-wrap"><span class="unlock-bar"><i style="width:${pr.pct}%"></i></span><span class="unlock-bar-txt">${escHtml(pr.label)}</span></span>`; })() : ""}
       <button type="button" class="btn ${locked ? "" : "primary"}">${locked ? "OK" : "👍 Looks good!"}</button>
     </div>`;
   document.body.appendChild(back);
@@ -495,16 +557,36 @@ export function nextUnlock(items, { state, starsById } = {}) {
   return locked.map((item, k) => ({ item, k, pct: itemProgress(item, { state, starsById }).pct })).sort((a, b) => b.pct - a.pct || a.k - b.k)[0].item;
 }
 
+/** What each kind of dock is called on its card: "who" (a character) or "where" (the scenery). Anything else: the old look. */
+export const DOCK_KINDS = { who: { tag: "WHO", cls: "who" }, where: { tag: "WHERE", cls: "where" } };
+export const dockKind = (kind) => (kind && DOCK_KINDS[kind] ? kind : null);
+
 // `surprise`: a locked item keeps its name and picture secret (a question mark) until it is earned; how to earn it still shows.
 const lockedLine = (item, prog, surprise = false) => `<b>${surprise ? "❓ A surprise" : `🔒 ${escHtml(item.name)}`}:</b> 🏆 ${escHtml(item.goal?.title ?? "Goal")} — ${escHtml(item.goal?.text ?? "Keep playing to unlock!")}
         <span class="unlock-bar-wrap"><span class="unlock-bar"><i style="width:${prog.pct}%"></i></span><span class="unlock-bar-txt">${escHtml(prog.label)}</span></span>`;
 
+/** The small "Next:" line under a card: what opens next, how, and how far along (a surprise keeps its name secret). */
+const nextLine = (item, prog, surprise = false) => `Next: ${surprise ? "❓ <b>A surprise</b>" : `🔒 <b>${escHtml(item.short ?? item.name)}</b>`} — ${escHtml(item.goal?.text ?? "Keep playing!")}
+        <span class="unlock-bar-wrap"><span class="unlock-bar"><i style="width:${prog.pct}%"></i></span><span class="unlock-bar-txt">${escHtml(prog.label)}</span></span>`;
+
 /** The one-row dock: what's on now, how many are open, and what opens next. Tapping it opens the grid (openUnlockSheet). */
-function compactDockInner({ items, category, label, S, starsById, surprise, icon = "🎨" }) {
+function compactDockInner({ items, category, label, S, starsById, surprise, icon = "🎨", kind }) {
   const state = getUnlockState(S);
   const cur = equippedItem(S, items, category, { starsById });
   const openCount = items.filter((i) => isItemOpen(i, { state, starsById })).length;
   const next = nextUnlock(items, { state, starsById });
+  if (dockKind(kind)) { // a card: a big picture, what it changes, its name, and a "Change" button (the whole card is the tap target)
+    const k = DOCK_KINDS[kind];
+    return `
+      <button type="button" class="unlock-open" data-unlock-open aria-haspopup="dialog" aria-label="Change: ${escHtml(label)}, now ${escHtml(cur?.name ?? "")}">
+        <span class="uc-tag">${k.tag}</span>
+        <span class="uc-pic" style="${kind === "where" ? `background:${escHtml(cur?.swatch || "#9bd")}` : ""}" aria-hidden="true">${swatchInner(cur)}</span>
+        <span class="uc-what">${escHtml(label)}</span>
+        <b class="uc-name">${escHtml(cur?.name ?? "")}</b>
+        <span class="uc-change">Change <i>${openCount}/${items.length}</i></span>
+      </button>
+      ${next ? `<p class="unlock-perk" data-unlock-perk>${nextLine(next, itemProgress(next, { state, starsById }), surprise)}</p>` : ""}`;
+  }
   return `
       <button type="button" class="unlock-open" data-unlock-open aria-haspopup="dialog">
         <span class="unlock-swatch" style="background:${escHtml(cur?.swatch || "#eee")}" aria-hidden="true">${cur?.icon || ""}</span>
@@ -519,7 +601,7 @@ function compactDockInner({ items, category, label, S, starsById, surprise, icon
  * The grid of every item, as a sheet over the page: tap an open one to wear it (and see it, with `preview`), a locked one
  * to hear how to earn it. Returns { close }.
  */
-export function openUnlockSheet({ items, category, label = "Style", S, starsById, preview, onPick, onClose, surprise = false, icon = "🎨" } = {}) {
+export function openUnlockSheet({ items, category, label = "Style", S, starsById, preview, onPick, onClose, surprise = false, icon = "🎨", kind } = {}) {
   if (typeof document === "undefined") return { close() {} };
   ensureStyle();
   const state = getUnlockState(S);
@@ -531,16 +613,17 @@ export function openUnlockSheet({ items, category, label = "Style", S, starsById
     <div class="unlock-sheet" role="dialog" aria-modal="true" aria-label="${escHtml(label)}">
       <div class="unlock-sheet-head"><b>${escHtml(icon)} ${escHtml(label)}</b><span class="unlock-count">${openCount} / ${items.length} unlocked</span>
         <button type="button" class="unlock-sheet-x" data-unlock-close aria-label="Close">✕</button></div>
-      <div class="unlock-grid">
+      ${preview ? `<p class="unlock-tap-hint">${kind === "who" ? "Tap anyone to see them in the game." : "Tap one to see it in the game."}</p>` : ""}
+      <div class="unlock-grid${dockKind(kind) ? ` ${kind}` : ""}">
         ${items.map((item) => {
           const open = isItemOpen(item, { state, starsById }), picked = cur?.id === item.id;
           const prog = itemProgress(item, { state, starsById });
           return open
             ? `<button type="button" class="unlock-tile${picked ? " picked" : ""}" data-unlock-pick="${escHtml(item.id)}" aria-pressed="${picked}">
-                <span class="unlock-swatch" style="background:${escHtml(item.swatch || "#eee")}" aria-hidden="true">${item.icon || ""}</span>
+                <span class="unlock-swatch" style="background:${escHtml(item.swatch || "#eee")}" aria-hidden="true">${swatchInner(item)}</span>
                 <span>${escHtml(item.short ?? item.name)}</span></button>`
             : `<button type="button" class="unlock-tile locked${surprise ? " surprise" : ""}" data-unlock-locked="${escHtml(item.id)}" title="${escHtml(item.goal?.text ?? "")}">
-                <span class="unlock-swatch" style="background:${surprise ? "#d9d4c8" : escHtml(item.swatch || "#ddd")}" aria-hidden="true">${surprise ? "❓" : item.icon || ""}</span>
+                <span class="unlock-swatch" style="background:${surprise ? "#d9d4c8" : escHtml(item.swatch || "#ddd")}" aria-hidden="true">${surprise ? "❓" : swatchInner(item)}</span>
                 <span>${surprise ? "Surprise" : escHtml(item.short ?? item.name)}</span>
                 <span class="unlock-bar"><i style="width:${prog.pct}%"></i></span></button>`;
         }).join("")}
@@ -553,15 +636,21 @@ export function openUnlockSheet({ items, category, label = "Style", S, starsById
   const onKey = (e) => { if (e.key === "Escape") close(); };
   addEventListener("keydown", onKey);
   back.addEventListener("click", (e) => { if (e.target === back || e.target.closest("[data-unlock-close]")) close(); });
-  wirePicks(back, { items, category, S, starsById, onPick, preview, surprise });
+  wirePicks(back, { items, category, S, starsById, onPick, preview, surprise, kind });
   return { close };
 }
 
-export function renderUnlockDock({ items, category, label = "Style", S, starsById, compact = false, surprise = false, icon = "🎨" }) {
+/**
+ * The dock on a home screen. `compact`: one tap-to-open row; with `kind` ("who" for a character, "where" for scenery) it is a big
+ * CARD instead: a picture, what it changes ("Your porter"), the name, a "Change 5/10" button, and what opens next. `solo: true`
+ * for a card on its own (a wide row); two cards go side by side in renderUnlockPair. Items may carry `img` (a picture URL).
+ */
+export function renderUnlockDock({ items, category, label = "Style", S, starsById, compact = false, surprise = false, icon = "🎨", kind, solo = false }) {
   ensureStyle();
   if (compact) {
+    const k = dockKind(kind);
     return `
-    <section class="unlock-dock compact" data-unlock-dock="${escHtml(category)}" data-unlock-compact aria-label="${escHtml(label)}">${compactDockInner({ items, category, label, S, starsById, surprise, icon })}
+    <section class="unlock-dock compact${k ? ` ucard ${k}${solo ? " solo" : ""}` : ""}" data-unlock-dock="${escHtml(category)}" data-unlock-compact${k ? ` data-kind="${k}"` : ""} aria-label="${escHtml(label)}">${compactDockInner({ items, category, label, S, starsById, surprise, icon, kind: k })}
     </section>`;
   }
   const state = getUnlockState(S);
@@ -595,23 +684,29 @@ export function renderUnlockDock({ items, category, label = "Style", S, starsByI
     </section>`;
 }
 
-/** The dock on the home screen. A compact dock (one row) opens the grid; `label` is the grid's title, `icon` the picture before it (🎨 unless the game says otherwise: 🎨 beside "Your porter" read wrong). */
-export function wireUnlockDock(root, { items, category, S, starsById, onPick, preview, label = "Style", surprise = false, icon = "🎨" } = {}) {
+/** Two cards side by side (a WHO and a WHERE): `a` and `b` are renderUnlockDock options (with `kind`). */
+export function renderUnlockPair(a, b) {
+  return `<div class="unlock-pair">${renderUnlockDock({ ...a, compact: true })}${renderUnlockDock({ ...b, compact: true })}</div>`;
+}
+
+/** The dock on the home screen. A compact dock (one row, or a card with `kind`) opens the grid; `label` is the grid's title, `icon` the picture before it (🎨 unless the game says otherwise: 🎨 beside "Your porter" read wrong). */
+export function wireUnlockDock(root, { items, category, S, starsById, onPick, preview, label = "Style", surprise = false, icon = "🎨", kind } = {}) {
   const dock = root?.querySelector?.(`[data-unlock-dock="${category}"]`);
   if (!dock) return;
+  kind = dockKind(kind) ?? dockKind(dock.dataset.kind) ?? undefined;
   if (dock.hasAttribute("data-unlock-compact")) {
     const wire = () => dock.querySelector("[data-unlock-open]")?.addEventListener("click", () => {
       sfx.click();
-      openUnlockSheet({ items, category, label, S, starsById, preview, onPick, surprise, icon, onClose: () => { dock.innerHTML = compactDockInner({ items, category, label, S, starsById, surprise, icon }); wire(); } });
+      openUnlockSheet({ items, category, label, S, starsById, preview, onPick, surprise, icon, kind, onClose: () => { dock.innerHTML = compactDockInner({ items, category, label, S, starsById, surprise, icon, kind }); wire(); } });
     });
     wire();
     return;
   }
-  wirePicks(dock, { items, category, S, starsById, onPick, preview });
+  wirePicks(dock, { items, category, S, starsById, onPick, preview, kind });
 }
 
 /** Taps on the open and locked items inside `dock` (the row of pills or the grid of tiles). */
-function wirePicks(dock, { items, category, S, starsById, onPick, preview, surprise = false } = {}) {
+function wirePicks(dock, { items, category, S, starsById, onPick, preview, surprise = false, kind } = {}) {
   const perk = dock.querySelector("[data-unlock-perk]");
   dock.querySelectorAll("[data-unlock-pick]").forEach((btn) => btn.addEventListener("click", () => {
     const item = items.find((i) => i.id === btn.dataset.unlockPick);
@@ -626,7 +721,7 @@ function wirePicks(dock, { items, category, S, starsById, onPick, preview, surpr
     if (perk) perk.innerHTML = `<b>${item.icon ?? ""} ${escHtml(item.name)}:</b> ${escHtml(item.blurb ?? "")}`;
     sfx.select();
     if (item.say) speak(item.say);
-    if (preview) showStylePreview(item, { render: preview });
+    if (preview) showStylePreview(item, { render: preview, tall: kind === "who", state: getUnlockState(S), starsById });
     onPick?.(item);
   }));
   dock.querySelectorAll("[data-unlock-locked]").forEach((btn) => btn.addEventListener("click", () => {
@@ -638,7 +733,7 @@ function wirePicks(dock, { items, category, S, starsById, onPick, preview, surpr
     if (perk) perk.innerHTML = lockedLine(item, prog, surprise);
     sfx.click();
     speak(`${surprise ? "A surprise!" : `${item.name}.`} ${item.goal?.text ?? ""}`);
-    if (preview && !surprise) showStylePreview(item, { render: preview, locked: true });
+    if (preview && !surprise) showStylePreview(item, { render: preview, locked: true, tall: kind === "who", state, starsById });
   }));
 }
 
