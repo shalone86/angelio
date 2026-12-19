@@ -13,15 +13,15 @@ import { esc, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoi
 import { registerGamepadHandler } from "./kit/gamepad.js";
 import { INGREDIENTS, ING_MAP, STATIONS, formatMeasure, stepToEmoji } from "./recipes.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
-import { CHEFS, chefById, chefOpen, houseOf, introFor } from "./chefs.js";
+import { CHEFS, chefById, chefOpen, chefItems, houseOf, introFor } from "./chefs.js";
 import { STYLES, styleById } from "./styles.js";
 import {
-  getUnlockState, isItemOpen, equippedItem, createRunTracker,
+  getUnlockState, isItemOpen, equippedItem, equipItem, createRunTracker,
   renderUnlockDock, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts,
 } from "./kit/unlocks.js";
 import {
   newGame, tick, tapIngredient, tapStation, measureAdd, measureDump, measurePour,
-  currentStep, neededIngredients, shortNextPrompt, timeLeft, multOf, starsFor,
+  currentStep, neededIngredients, shortNextPrompt, timeLeft, multOf, starsFor, cookRate, sidePoints,
 } from "./kitchen.js";
 import { createKitchenScene, loadModels, MODELS } from "./scene.js";
 import { playSfx } from "./sfx.js";
@@ -128,6 +128,7 @@ function viewHome(menu = false, silent = false) {
   const first = menu ? null : firstVisit(S, STAGES);
   if (first) { location.replace(`#/play/${first.id}`); return; }
   const cur = myChef();
+  if (getUnlockState(S).equipped.chef !== cur.id) equipItem(S, "chef", cur.id); // (the saved pick, from before the one-row picker, shows in it)
   const st = S.settings();
   const hi = st.highlights !== false;
   const exp = !!st.expertTimers;
@@ -176,23 +177,11 @@ function viewHome(menu = false, silent = false) {
       }).join("")}
     </section>
     ${togetherChip()}
-    <section class="char-dock" aria-label="Your Chef">
-      <div class="char-pills">
-        ${CHEFS.map((ch) => {
-          const open = chefOpen(ch, starsById);
-          const picked = cur.id === ch.id;
-          const req = ch.opens ? `Get 3★ in ${stageById(ch.opens.stage).name} to unlock ${ch.name}.` : "";
-          return open
-            ? `<button type="button" class="char-pill${picked ? " picked" : ""}" data-chef="${ch.id}" aria-pressed="${picked}"><span>${ch.icon}</span><span>${esc(ch.short)}</span></button>`
-            : `<button type="button" class="char-pill locked" data-locked="1" data-locked-name="${esc(ch.name)}" data-locked-req="${esc(req)}" title="${esc(req)}"><span>🔒</span><span>${esc(ch.short)}</span></button>`;
-        }).join("")}
-      </div>
-      <p class="char-perk"><b>${cur.icon} ${esc(cur.name)} (${esc(cur.skill)}):</b> ${esc(cur.blurb)}</p>
-    </section>
-    ${renderUnlockDock({ items: STYLES, category: "kitchenStyle", icon: "🍳", label: "Kitchen Trim & Outfits", S, starsById })}
+    ${renderUnlockDock({ items: chefItems(), category: "chef", label: "Your chef", icon: "🥄", S, starsById, compact: true })}
+    ${renderUnlockDock({ items: STYLES, category: "kitchenStyle", icon: "🍳", label: "Kitchen Style", S, starsById, compact: true, surprise: true })}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  wireUnlockDock(app, { items: STYLES, category: "kitchenStyle", icon: "🍳", S, starsById, preview: previewKitchen });
+  wireUnlockDock(app, { items: STYLES, category: "kitchenStyle", icon: "🍳", label: "Kitchen Style", S, starsById, preview: previewKitchen, surprise: true }); // (twenty styles: one row, and the ones not earned yet are surprises)
 
   app.querySelectorAll("[data-opt]").forEach((btn) =>
     btn.addEventListener("click", () => {
@@ -203,30 +192,13 @@ function viewHome(menu = false, silent = false) {
     })
   );
 
-  const perk = app.querySelector(".char-perk");
-  app.querySelectorAll("[data-chef]").forEach((b) =>
-    b.addEventListener("click", () => {
-      const ch = chefById(b.dataset.chef);
+  wireUnlockDock(app, { items: chefItems(), category: "chef", label: "Your chef", icon: "🥄", S, starsById,
+    onPick: (item) => {
+      const ch = chefById(item.id);
       S.setSetting("chef", ch.id);
-      app.querySelectorAll("[data-chef]").forEach((x) => {
-        const on = x === b;
-        x.classList.toggle("picked", on);
-        x.setAttribute("aria-pressed", String(on));
-      });
-      app.querySelectorAll(".peek-locked").forEach((x) => x.classList.remove("peek-locked"));
-      if (perk) perk.innerHTML = `<b>${ch.icon} ${esc(ch.name)} (${esc(ch.skill)}):</b> ${esc(ch.blurb)}`;
       const sub = app.querySelector(".home-sub");
       if (sub) sub.textContent = introFor(ch);
-      sayQueued(ch.say);
-    })
-  );
-  app.querySelectorAll("[data-locked]").forEach((b) =>
-    b.addEventListener("click", () => {
-      app.querySelectorAll(".peek-locked").forEach((x) => x.classList.toggle("peek-locked", x === b));
-      if (perk) perk.innerHTML = `<b>🔒 ${esc(b.dataset.lockedName)}:</b> ${esc(b.dataset.lockedReq)}`;
-      sayQueued(b.dataset.lockedReq);
-    })
-  );
+    } });
 
   // "Play together": a small chip, a short setup (a stage and a chef for each), then a round for two (the next one starts solo again)
   wireTogetherChip(app, () => {
@@ -556,7 +528,7 @@ function viewPlay(stageId) {
     const sideEl = $("[data-rp-side]");
     if (g.sideDrink) {
       sideEl.hidden = false;
-      sideEl.textContent = `☕ Bonus +${g.sideDrink.pts}: Tap Kettle for ${g.sideDrink.name}!`;
+      sideEl.textContent = `☕ Bonus +${sidePoints(g, g.sideDrink)}: Tap Kettle for ${g.sideDrink.name}!`;
     } else {
       sideEl.hidden = true;
     }
@@ -646,7 +618,7 @@ function viewPlay(stageId) {
         showToast(ev.banner.badge, ev.banner.title, ev.banner.body, false);
       } else if (ev.type === "sideServe") {
         tracker.bump("sideDrinks", 1);
-        showToast(`+${ev.sideDrink.pts} Side!`, ev.sideDrink.name, ev.sideDrink.liner, false);
+        showToast(`+${sidePoints(g, ev.sideDrink)} Side!`, ev.sideDrink.name, ev.sideDrink.liner, false);
       } else if (ev.type === "finish") {
         finish();
       }
@@ -752,12 +724,12 @@ function viewPlay(stageId) {
     const freshStyles = tracker.takeFresh();
     const freshStyleIds = new Set(freshStyles.map((x) => x.id));
     let stylePickCtl = null;
-    const stylePickHtml = renderFinishUnlockPick({ items: STYLES, category: "kitchenStyle", icon: "🍳", label: "Kitchen style for next run", S, starsById, freshIds: freshStyleIds });
+    const stylePickHtml = renderFinishUnlockPick({ items: STYLES, category: "kitchenStyle", icon: "🍳", label: "Kitchen style for next run", S, starsById, freshIds: freshStyleIds, max: 4 });
     if (stylePickHtml) {
       const finishPicks = app.querySelectorAll(".finish .finish-pick");
       const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
       anchor?.insertAdjacentHTML("afterend", stylePickHtml);
-      stylePickCtl = wireFinishUnlockPick(app, { items: STYLES, category: "kitchenStyle", icon: "🍳", S, preview: previewKitchen });
+      stylePickCtl = wireFinishUnlockPick(app, { items: STYLES, category: "kitchenStyle", icon: "🍳", label: "Kitchen Style", S, starsById, preview: previewKitchen, surprise: true });
     }
     if (freshStyles.length) {
       mountUnlockReveal(app, { items: freshStyles, S, category: "kitchenStyle", preview: previewKitchen, onEquip: (item) => stylePickCtl?.sync?.(item.id) });
@@ -850,7 +822,7 @@ function viewPlay(stageId) {
         const textEl = $("[data-wt-text]");
         const fillEl = $("[data-wt-fill]");
         if (!g.cooking.done) {
-          const rate = g.chef.id === "fastcook" ? 2 : 1;
+          const rate = cookRate(g, g.cooking.station);
           const rem = Math.max(0.1, (g.cooking.duration - g.cooking.elapsed) / rate);
           const pct = Math.min(100, (g.cooking.elapsed / g.cooking.duration) * 100);
           timerEl.classList.remove("wt-ready", "wt-burn");
@@ -935,7 +907,7 @@ function viewPlay(stageId) {
       const sPos = scene.projectTop("station", "kettle");
       if (sPos) {
         sideCueEl.hidden = false;
-        sideCueEl.textContent = `☕ +${g.sideDrink.pts}!`;
+        sideCueEl.textContent = `☕ +${sidePoints(g, g.sideDrink)}!`;
         placeClamp(sideCueEl, sPos, w, h);
       } else {
         sideCueEl.hidden = true;

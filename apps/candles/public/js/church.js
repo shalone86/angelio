@@ -207,8 +207,20 @@ export async function loadLayout() {
   try { const r = await fetch(`${ART}/api/candles/layout`); return r.ok ? await r.json() : {}; } catch { return {}; }
 }
 
+/**
+ * A close view of one person standing at `at` ({ x, y, z }, facing the camera, `h` tall): where the camera goes and what it looks at, so
+ * the whole person fills the picture whatever its shape. (The game's own camera sees the whole church from high up; this is
+ * the picture shown when a kid taps a helper to see who it is.)
+ */
+/** Where your helper stands for the close view: in the aisle, with no rack in front of him. */
+export const CLOSE_AT = { x: 0, z: -4.6 };
+export function closeShot(at, aspect = 1, { h = 12, w = 12, fov = 38, lift = 0.18 } = {}) {
+  const half = Math.tan((fov * Math.PI) / 360), dist = Math.max(h / 2 / half, w / 2 / (half * Math.max(0.3, aspect))) * 1.08;
+  const look = { x: at.x, y: (at.y ?? 0) + h * 0.4, z: at.z };
+  return { look, pos: { x: look.x + dist * 0.06, y: look.y + dist * lift, z: look.z + dist * Math.sqrt(Math.max(0, 1 - lift * lift)) }, dist };
+}
 /** The church, drawn into `canvas`. */
-export function createChurch(canvas, { season, models: loaded = {}, rite = "roman", hex = season.hex, dark = false, taper = false, layout = {}, chapel = false, withHelpers = true, together = false, rackStyle = "classic", helper = null }) {
+export function createChurch(canvas, { season, models: loaded = {}, rite = "roman", hex = season.hex, dark = false, taper = false, layout = {}, chapel = false, withHelpers = true, together = false, rackStyle = "classic", helper = null, closeUp = false }) {
   const THREE = T();
   const models = withKneels(loaded); // + `<body>-pose-kneel`: frame 5 of each body's poses file (bow.js)
   const BYZ = rite === "byzantine";
@@ -245,6 +257,11 @@ export function createChurch(canvas, { season, models: loaded = {}, rite = "roma
   const hemi = new THREE.HemisphereLight(BYZ ? "#ffdfa8" : "#ffebc8", BYZ ? "#3a2416" : "#403228", chapel ? 0.25 : 0.38); scene.add(hemi);
   const sun = new THREE.DirectionalLight(BYZ ? "#ffd6a0" : "#ffdfba", chapel ? 0.08 : 0.22); sun.position.set(-20, 30, 14); scene.add(sun);
   // the sanctuary lamp: over the altar in a Roman church; in a Byzantine church, the lampada before the icon of Christ
+  if (closeUp) { // a hanging cloth in the season's color behind him (his white robe would vanish against the altar), then the light
+    const dark = `#${[1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * 0.5).toString(16).padStart(2, "0")).join("")}`;
+    block(46, 28, 0.6, CLOSE_AT.x, 0, CLOSE_AT.z - 1.8, mat(dark));
+  }
+  if (closeUp) { hemi.intensity = 0.7; sun.intensity = 0.4; sun.position.set(5, 12, 26); } // (the close view: the person lit from the front, so a kid can see who it is)
   const L = SP.lamp;
   const rackLights = RACKSET.map((r) => { const l = new THREE.PointLight("#ffb347", 0.72, 30, 1.5); l.position.set(r.x + 3 * Math.sin(r.rot ?? 0), 7, r.z + 3 * Math.cos(r.rot ?? 0)); scene.add(l); return l; });
   const lampLight = new THREE.PointLight("#ff3b30", 0.85, 18, 1.8); lampLight.position.set(L.x, L.y, L.z); scene.add(lampLight);
@@ -730,15 +747,16 @@ export function createChurch(canvas, { season, models: loaded = {}, rite = "roma
   const CANDLE = BYZ ? ["east-server-candle-walk", "east-server-ripidion-walk"] : ["server-candle-walk"];
   const CANDLE_IDLE = BYZ ? ["east-server-candle-idle", "east-server-ripidion-idle"] : ["server-candle-idle"];
   const server = actor({ idle: E("server-idle"), walk: E("server-walk"), light: E("server-light"), cross: E("server-cross-walk"), crossIdle: E("server-cross-idle"),
-    candle: CANDLE, candleIdle: CANDLE_IDLE }, "#b02a2a", { x: SH.x, z: SH.z, turn: SH.turn }, undefined, { staff: true });
+    candle: CANDLE, candleIdle: CANDLE_IDLE }, "#b02a2a", { x: SH.x, z: SH.z, turn: SH.turn }, helper?.model === "server" ? helper.look : undefined, { staff: true }); // (the starter server: helper.look: who you pick is who you get, helpers.js)
   // a second server only for the procession (two candle bearers walk beside each other), hidden until then
   // Your helper (helpers.js): in the Roman church a chosen helper stands where the altar server did (`helper`: { model, speed });
   // the server himself stays for the procession (he carries the cross). Where his models aren't made yet, the server's stand in.
   const HELP = !BYZ && helper && helper.model !== "server" ? helper : null;
   const serverH = !HELP ? server : actor({ idle: [`${HELP.model}-idle`, "server-idle"], walk: [`${HELP.model}-walk`, "server-walk"], light: [`${HELP.model}-light`] },
-    "#b02a2a", { x: SH.x, z: SH.z, turn: SH.turn }, undefined, { staff: true });
+    "#b02a2a", { x: SH.x, z: SH.z, turn: SH.turn }, HELP.look, { staff: true });
   if (HELP) { server.g.visible = false; serverH.speedK = HELP.speed ?? 1; if (together) priest.speedK = HELP.speed ?? 1; } // (Play together: the priest helps Red's side with the same gift, game.js perkOf)
   helperRing(priest, "priest"); helperRing(serverH, "server");
+  if (closeUp) { priest.g.visible = false; serverH.place(CLOSE_AT.x, CLOSE_AT.z, 0); } // (the close view: your helper alone, facing you)
   if (!withHelpers) priest.g.visible = serverH.g.visible = server.g.visible = false; // the chapel at night: nobody to help (hidden, so not tappable)
   const server2 = actor({ idle: CANDLE_IDLE, candle: CANDLE, candleIdle: CANDLE_IDLE }, "#b02a2a", { x: 0, z: 30, turn: 0 }, undefined, { staff: true });
   server2.g.visible = false;
@@ -805,6 +823,10 @@ export function createChurch(canvas, { season, models: loaded = {}, rite = "roma
     const w = canvas.clientWidth, h = canvas.clientHeight;
     R.setSize(w, h, false); cam.aspect = w / h;
     cam.clearViewOffset(); // measure without the last fit's shift (it made big screens zoom in too far)
+    if (closeUp) { // your helper, close: in front of him, at his height (the preview when a kid taps a helper)
+      const sh = closeShot({ x: CLOSE_AT.x, y: groundY(CLOSE_AT.x, CLOSE_AT.z), z: CLOSE_AT.z }, w / h, { h: 13, w: 8.5, lift: 0.1 });
+      cam.position.set(sh.pos.x, sh.pos.y, sh.pos.z); cam.lookAt(sh.look.x, sh.look.y, sh.look.z); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); return;
+    }
     const top = 1 - (2 * pad.top) / h, bottom = -1 + (2 * pad.bottom) / h, look = new THREE.Vector3(0, 3, -4), v = new THREE.Vector3();
     for (let d = 18; d < 160; d += 1) {
       cam.position.set(0, d * 0.62, d * 0.78 - 4); cam.lookAt(look); cam.updateProjectionMatrix(); cam.updateMatrixWorld();

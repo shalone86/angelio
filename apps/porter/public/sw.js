@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v80";
+const VERSION = "v81";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "porter";
@@ -15,6 +15,7 @@ const ASSETS = [
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
   "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/point.js", "js/kit/playfirst.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/walk.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js",
   "js/kit/sw-offline.js", "js/kit/together.js", "js/kit/unlocks.js",
+  "img/chars/andre.svg", "img/chars/bell.svg", "img/chars/cat.svg", "img/chars/dog.svg", "img/chars/novice.svg", "img/chars/old.svg", "img/chars/porter.svg", "img/chars/respected.svg", "img/chars/sister.svg", "img/chars/sister-porter.svg",  // (the characters on the home cards: tools/char-tiles.mjs)
 ];
 
 self.addEventListener("install", (e) => {

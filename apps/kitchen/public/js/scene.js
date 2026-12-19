@@ -8,6 +8,7 @@ import { buildFood, foodToScene, FOOD_CATALOG, VoxelGrid, tex } from "./food-vox
 import { INGREDIENTS, STATIONS, ING_MAP } from "./recipes.js";
 import { currentStep, neededIngredients } from "./kitchen.js";
 import { styleById } from "./styles.js";
+import { buildDecor } from "./decor.js";
 
 const CHAR_SCALE = 0.36; // 8-voxel character -> 2.88 game units tall
 const ING_DIVISOR = 6.0;
@@ -37,6 +38,8 @@ export const MODELS = [
   "saint-benedict-idle",
   "server-idle",
   "server-walk",
+  // the chefs' own variations (tools/char-variation.py kitchen_chef): his heads, plus a sign on the head or held up beside it
+  ...["sister", "novice", "autochop", "fastcook", "autoskillet", "automeasure", "autobake", "autoplate", "patient", "brigid", "elizabeth", "honoratus", "anthony"].map((c) => `kitchen-chef-${c}-idle`),
   ...FOOD_CATALOG.map((f) => f.slug),
 ];
 
@@ -391,6 +394,9 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
   addVox(envGroup, -2.7, 3.15, -3.72, 0.36, 0.52, 0.36, 0xd97706);
   addVox(envGroup, -2.0, 3.1, -3.72, 0.42, 0.42, 0.42, 0x2ea86b);
   addVox(envGroup, -1.3, 3.18, -3.72, 0.34, 0.58, 0.34, 0xe64539);
+
+  // The style's own kitchen: things on the wall, the shelf, the windows' view, the sills and the awning, and a little life (decor.js)
+  const decor = buildDecor(THREE, scene, { style: styleId });
 
   // Main kitchen counter (top surface at y = 1.075)
   addVox(envGroup, 0, -0.45, 0.3, 10.6, 2.3, 6.6, st.counterBase ?? 0x82759a);
@@ -912,6 +918,7 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
 
   function update(dt, g, { highlights = true } = {}) {
     elapsed += dt;
+    decor.update(elapsed, dt);
     applyVisibility(g);
     syncStationContents(g);
 
@@ -1152,6 +1159,7 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
     disposeGroup(stations.processor.contents);
     disposeGroup(stations.skillet.contents);
     disposeGroup(stations.plate.contents);
+    decor.dispose();
     for (const m of matCache.values()) m.dispose?.();
     matCache.clear();
     unitGeo.dispose();

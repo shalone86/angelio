@@ -19,7 +19,7 @@ import { seasonOf, byzantineSeasonOf, COLORS } from "./season.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
 import { RACKS, rackById } from "./racks.js";
 import { helperById, helperItems, helperModels, modelOf } from "./helpers.js";
-import { createRunTracker, equippedItem, isItemOpen, getUnlockState, renderUnlockDock, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal } from "./kit/unlocks.js";
+import { createRunTracker, equippedItem, isItemOpen, getUnlockState, renderUnlockDock, renderUnlockPair, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal } from "./kit/unlocks.js";
 import { createChurch, loadModels, loadLayout, MODELS } from "./church.js";
 import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
 import { TIP_LINES, darkenForTutorial } from "./start.js";
@@ -59,6 +59,23 @@ async function previewRack(canvas, item) {
   const g = newGame({ seed: 7, stage });
   for (const c of g.candles) { c.active = c.lit = true; c.life = 1; }
   g.over = true; // (no "light me" rings)
+  let raf = 0, t0 = performance.now();
+  const frame = (t) => { church.update(g, Math.min(0.05, (t - t0) / 1000)); t0 = t; raf = requestAnimationFrame(frame); };
+  raf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(raf); church.dispose(); };
+}
+// Tapping a helper (open or not yet) shows him in the church, close, so a kid sees exactly who it is. Only the tapped helper's models are fetched.
+async function previewHelper(canvas, item) {
+  peekArt ??= Promise.all([loadModels(MODELS), loadLayout()]);
+  const h = helperById(item.id);
+  const [[models, layout], own] = await Promise.all([peekArt, loadModels(helperModels(h))]);
+  const last = stageById(S.settings().lastStage), stage = last && last.layout !== "chapel" && !last.dark ? last : STAGES[0];
+  const hex = stage.color ? COLORS[stage.color] : stage.rite === "byzantine" ? byzantineSeasonOf(new Date()).hex : season.hex;
+  const church = createChurch(canvas, { season, models: { ...models, ...own }, rite: "roman", hex, layout, rackStyle: myRack().id, closeUp: true, helper: { model: modelOf(h), speed: 1, look: h.look } });
+  church.resize();
+  const g = newGame({ seed: 7, stage });
+  for (const c of g.candles) { c.active = c.lit = true; c.life = 1; }
+  g.over = true;
   let raf = 0, t0 = performance.now();
   const frame = (t) => { church.update(g, Math.min(0.05, (t - t0) / 1000)); t0 = t; raf = requestAnimationFrame(frame); };
   raf = requestAnimationFrame(frame);
@@ -114,13 +131,14 @@ function viewHome(menu = false) {
               <span class="stage-req">2★ ${esc(req.name)}</span></div>`;
       }).join("")}
     </section>
-    ${renderUnlockDock({ items: RACKS, category: "rack", label: "Candle Rack Style", icon: "🕯️", S, starsById, compact: true, surprise: true })}
-    ${renderUnlockDock({ items: helperItems(), category: "helper", label: "Your helper", icon: "🙋", S, starsById, compact: true })}
+    ${renderUnlockPair(
+      { items: helperItems(), category: "helper", label: "Your helper", icon: "🙋", kind: "who", S, starsById },
+      { items: RACKS, category: "rack", label: "Your candle rack", icon: "🕯️", kind: "where", S, starsById, surprise: true })}
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  wireUnlockDock(app, { items: RACKS, category: "rack", label: "Candle Rack Style", icon: "🕯️", S, starsById, preview: previewRack, surprise: true }); // (twenty styles: one row, and the ones not earned yet are surprises)
-  wireUnlockDock(app, { items: helperItems(), category: "helper", label: "Your helper", icon: "🙋", S, starsById });
+  wireUnlockDock(app, { items: RACKS, category: "rack", label: "Your candle rack", icon: "🕯️", kind: "where", S, starsById, preview: previewRack, surprise: true }); // (twenty styles: one row, and the ones not earned yet are surprises)
+  wireUnlockDock(app, { items: helperItems(), category: "helper", label: "Your helper", icon: "🙋", kind: "who", S, starsById, preview: previewHelper });
   // "Play together": a small chip, a short setup, then a round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
@@ -197,7 +215,7 @@ function viewPlay(stageId) {
     if (!alive) return;
     church = createChurch(canvas, { season, models, rite: stage.rite, hex, dark: stage.dark, taper: !!stage.taper, layout, together: two,
       chapel: stage.layout === "chapel", withHelpers: stage.helpers !== false, rackStyle: rack.id,
-      helper: { model: modelOf(helper), speed: helper.perk.walk ?? 1 } });
+      helper: { model: modelOf(helper), speed: helper.perk.walk ?? 1, look: helper.look } });
     // keep the racks clear of the clock (top) and the speech bubble (bottom)
     const fitView = () => church?.resize({ top: ($(".hud")?.offsetHeight ?? 60) + 6, bottom: (bubble.offsetHeight || 60) + 16 });
     fitView(); addEventListener("resize", fitView);

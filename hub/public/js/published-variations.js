@@ -2,7 +2,7 @@
 // and served automatically through GET /api/art and GET /api/art/vox when he hasn't uploaded a custom
 // replacement in R2 yet. His own R2 upload with the same slug ALWAYS wins.
 
-export const PUBLISHED_VERSION = "var-2026-12-19a";
+export const PUBLISHED_VERSION = "var-2026-12-19b";
 
 const entries = [
   // Shared marker-colored monastic bases
@@ -61,6 +61,9 @@ const entries = [
   ...["girl", "bell", "sacristan", "sister", "grandmother", "deacon", "old"].flatMap((h) => [[`candle-helper-${h}-idle`, `candle-helper-${h}-idle`], [`candle-helper-${h}-walk`, `candle-helper-${h}-walk`]]),
   ...["girl", "bell", "sacristan"].map((h) => [`candle-helper-${h}-light`, `candle-helper-${h}-light`]),
   ...["mother", "granny", "nun", "monk", "worker", "traveler"].flatMap((k) => ["idle", "walk", "kneel"].map((p) => [`pray-${k}-${p}`, `pray-${k}-${p}`])),
+
+  // Convent Kitchen's chefs (tools/char-variation.py: kitchen_chef): each cook with a sign on the head or held up beside it (4 are new chefs)
+  ...["sister", "novice", "autochop", "fastcook", "autoskillet", "automeasure", "autobake", "autoplate", "patient", "brigid", "elizabeth", "honoratus", "anthony"].map((c) => [`kitchen-chef-${c}-idle`, `kitchen-chef-${c}-idle`]),
 
   // Pose sheets (12 frames each: Voxel Diorama & Mass Usher sit poses)
   ["man-beard-poses", "man-beard-poses"],

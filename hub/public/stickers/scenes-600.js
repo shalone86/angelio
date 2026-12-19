@@ -397,4 +397,9 @@ export const GROW_PROPS = [
   { need: 512, items: ["vox:candle-helper-grandmother", "vox:candle-helper-deacon", "vox:candle-helper-old"] },
   { need: 515, items: ["vox:candle-pray-mother", "vox:candle-pray-granny", "vox:candle-pray-nun"] },
   { need: 517, items: ["vox:candle-pray-monk", "vox:candle-pray-worker", "vox:candle-pray-traveler"] },
+  // Convent Kitchen's chefs, baked from the voxels (tools/vox-stickers.mjs)
+  { need: 519, items: ["vox:kitchen-chef-sister", "vox:kitchen-chef-novice", "vox:kitchen-chef-autochop", "vox:kitchen-chef-fastcook"] },
+  { need: 521, items: ["vox:kitchen-chef-autoskillet", "vox:kitchen-chef-automeasure", "vox:kitchen-chef-autobake", "vox:kitchen-chef-autoplate"] },
+  { need: 523, items: ["vox:kitchen-chef-patient", "vox:kitchen-chef-brigid", "vox:kitchen-chef-elizabeth"] },
+  { need: 525, items: ["vox:kitchen-chef-honoratus", "vox:kitchen-chef-anthony"] },
 ];

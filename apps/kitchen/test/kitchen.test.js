@@ -5,7 +5,7 @@ import { STAGES, stageById, isOpen } from "../public/js/stages.js";
 import { CHEFS, chefById, chefOpen, houseOf, introFor } from "../public/js/chefs.js";
 import {
   newGame, tick, tapIngredient, tapStation, measureAdd, measureDump, measurePour,
-  currentStep, shortNextPrompt, starsFor, timeLeft,
+  currentStep, shortNextPrompt, starsFor, timeLeft, cookRate, sidePoints, WELCOME_BONUS, WELCOME_BONUS_BRIGID, ROSE_POINTS,
 } from "../public/js/kitchen.js";
 import { FOOD_CATALOG, buildFood, foodToScene } from "../public/js/food-voxels.js";
 import { writeVox } from "../../../hub/public/js/voxwrite.js";
@@ -44,11 +44,11 @@ function completeCurrentDish(g, { fastDt = 0.2 } = {}) {
   assert.equal(g.dishesDone, startDishes + 1, `Failed to complete ${g.dish?.id}`);
 }
 
-test("8 ingredients, 18 saint dishes, 8 stages, and 9 chefs are valid and complete", () => {
+test("8 ingredients, 18 saint dishes, 8 stages, and 13 chefs are valid and complete", () => {
   assert.equal(INGREDIENTS.length, 8);
   assert.equal(Object.keys(DISH_POOL).length, 18);
   assert.equal(STAGES.length, 8);
-  assert.equal(CHEFS.length, 9);
+  assert.equal(CHEFS.length, 13);
   assert.equal(FOOD_CATALOG.length, 27);
   for (const dish of Object.values(DISH_POOL)) {
     assert.ok(FOOD_CATALOG.some((f) => f.id === dish.foodId), `missing food voxel for ${dish.id}`);
@@ -219,7 +219,7 @@ test("Skillet cook state tracks melted butter and clears on plate and trash", ()
   assert.equal(g2.skilletCooked, false);
 });
 
-test("All 9 chefs carry saint or monastic names", () => {
+test("All 13 chefs carry saint or monastic names", () => {
   assert.deepEqual(
     CHEFS.map((c) => c.name),
     [
@@ -232,6 +232,10 @@ test("All 9 chefs carry saint or monastic names", () => {
       "St. Zita",
       "St. Martha",
       "St. Benedict",
+      "St. Brigid of Kildare",
+      "St. Elizabeth of Hungary",
+      "St. Honoratus",
+      "St. Anthony of Padua",
     ]
   );
 });
@@ -280,18 +284,20 @@ test("a sister cooks on first play, and a saved pick stays", () => {
   assert.equal(chefById("novice").name, "Brother Lawrence", "a kid who picked Brother Lawrence keeps him");
   assert.equal(chefOpen(chefById("novice"), () => 0), true, "both starters are open from the start");
   assert.equal(newGame({ stage: "cold" }).chef.id, "sister");
-  assert.equal(CHEFS[0].models[0], "nun-idle", "she shows his Nun once he draws it");
-  assert.equal(chefById("novice").models[0], "monk-idle", "he shows his Monk once he draws it");
+  assert.equal(CHEFS[0].models[0], "kitchen-chef-sister-idle", "she shows her own kitchen variation first");
+  assert.equal(CHEFS[0].models[1], "nun-idle", "then his Nun");
+  assert.equal(chefById("novice").models[0], "kitchen-chef-novice-idle", "he shows his own kitchen variation first");
+  assert.equal(chefById("novice").models[1], "monk-idle", "then his Monk");
 });
 
 test("the words follow the chef: sisters, or brothers when a kid picks a monk", () => {
   assert.equal(houseOf(chefById("sister")), "sisters");
   assert.match(introFor(chefById("sister")), /^The sisters are cooking the parish dinner tonight!/);
   assert.match(introFor(chefById("novice")), /^The brothers are cooking the parish dinner tonight!/);
-  assert.deepEqual(CHEFS.filter((c) => c.brothers).map((c) => c.id), ["novice", "autochop", "fastcook", "patient"]);
-  for (const id of ["autoskillet", "automeasure", "autobake", "autoplate"]) assert.equal(houseOf(chefById(id)), "sisters", id);
+  assert.deepEqual(CHEFS.filter((c) => c.brothers).map((c) => c.id), ["novice", "autochop", "fastcook", "patient", "honoratus", "anthony"]);
+  for (const id of ["autoskillet", "automeasure", "autobake", "autoplate", "brigid", "elizabeth"]) assert.equal(houseOf(chefById(id)), "sisters", id);
   // the men use men's models and the women women's (until his chef-idle is drawn)
-  const women = new Set(["sister", "automeasure", "autobake", "autoplate"]);
+  const women = new Set(["sister", "automeasure", "autobake", "autoplate", "brigid", "elizabeth"]);
   for (const c of CHEFS) assert.equal(c.models.at(-1), women.has(c.id) ? "woman-idle" : "man-idle", c.id);
 });
 
@@ -301,16 +307,56 @@ test("every chef recolors the dress marker so monk habits never stay pink", () =
     assert.notEqual(recolor("#ff9966", chef.look, null), "#ff9966", `${chef.id} recolors #ff9966`);
   }
   const lawrence = chefById("novice");
-  assert.equal(recolor("#ff9966", lawrence.look, null), "#5a4030");
-  assert.equal(recolor("#ff9999", lawrence.look, null), "#e8dcc0");
+  assert.equal(recolor("#ff9966", lawrence.look, null), "#8b5a2b", "a brown habit");
+  assert.equal(recolor("#ff9999", lawrence.look, null), "#2b1d12", "a dark rope: no pale cord that reads as pink");
 });
 
-test("unlockable saint chefs try bespoke saint-*-idle slugs listed in scene MODELS", async () => {
+test("every chef shows its own kitchen variation first, then the saint's or his model, and all are listed in scene MODELS", async () => {
   const { MODELS } = await import("../public/js/scene.js");
   const unlockable = CHEFS.filter((c) => c.opens);
-  assert.equal(unlockable.length, 7);
-  for (const chef of unlockable) {
-    assert.match(chef.models[0], /^saint-[a-z-]+-idle$/, `${chef.id} first model is bespoke saint slug`);
+  assert.equal(unlockable.length, 11);
+  for (const chef of CHEFS) {
+    assert.equal(chef.models[0], `kitchen-chef-${chef.id}-idle`, `${chef.id} first model is its kitchen variation`);
     assert.ok(MODELS.includes(chef.models[0]), `scene MODELS includes ${chef.models[0]}`);
   }
+  for (const chef of unlockable.filter((c) => !["brigid", "elizabeth", "honoratus", "anthony"].includes(c.id))) {
+    assert.match(chef.models[1], /^saint-[a-z-]+-idle$/, `${chef.id} falls back to the saint slug`);
+    assert.ok(MODELS.includes(chef.models[1]), `scene MODELS includes ${chef.models[1]}`);
+  }
 });
+
+test("each chef has a sign (what shows over the counter) and is told apart by it", () => {
+  const newer = CHEFS.filter((c) => ["brigid", "elizabeth", "honoratus", "anthony"].includes(c.id));
+  assert.equal(newer.length, 4);
+  for (const c of newer) assert.ok(c.sign && c.sign.length > 8, `${c.id} says what it holds`);
+});
+
+test("the four newer chefs' gifts are small and exact", () => {
+  // St. Brigid: the same first dish at the same moment earns her a bigger quick-serve bonus (up to 60, not 40)
+  const first = (chef) => { const g = newGame({ stage: "cold", chef, seed: 11 }); completeCurrentDish(g); return g; };
+  const a = first("novice"), b = first("brigid");
+  assert.ok(b.score > a.score, "her bonus is bigger");
+  assert.ok(b.score - a.score <= WELCOME_BONUS_BRIGID - WELCOME_BONUS, "by no more than 20 points");
+  assert.equal(WELCOME_BONUS_BRIGID, Math.round(WELCOME_BONUS * 1.5));
+  // St. Honoratus: the oven 1.5x, the skillet as usual; St. Paschal 2x everywhere
+  assert.equal(cookRate({ chef: chefById("honoratus") }, "oven"), 1.5);
+  assert.equal(cookRate({ chef: chefById("honoratus") }, "skillet"), 1);
+  assert.equal(cookRate({ chef: chefById("fastcook") }, "skillet"), 2);
+  assert.equal(cookRate({ chef: chefById("novice") }, "oven"), 1);
+  // St. Anthony: a Side Drink is worth 25 more
+  const sd = { pts: 50 };
+  assert.equal(sidePoints({ chef: chefById("anthony") }, sd), 75);
+  assert.equal(sidePoints({ chef: chefById("sister") }, sd), 50);
+  // each of the newer chefs opens with 3 stars somewhere, like the others
+  for (const id of ["brigid", "elizabeth", "honoratus", "anthony"]) assert.equal(chefById(id).opens.stars, 3);
+});
+
+test("St. Elizabeth's roses: every 3rd dish in a row is worth +25, and nobody else gets them", () => {
+  const run = (chef, dishes) => { const g = newGame({ stage: "cold", chef, seed: 3 }); for (let k = 0; k < dishes; k++) completeCurrentDish(g); return g.score; };
+  for (const n of [1, 2]) assert.equal(run("elizabeth", n), run("sister", n), `no roses after dish ${n}`);
+  assert.equal(run("elizabeth", 3) - run("sister", 3), ROSE_POINTS, "roses on the third");
+  assert.equal(run("elizabeth", 4) - run("sister", 4), ROSE_POINTS, "and not on the fourth");
+  assert.equal(run("elizabeth", 6) - run("sister", 6), 2 * ROSE_POINTS, "again on the sixth");
+});
+
+

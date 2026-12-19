@@ -107,6 +107,7 @@ function viewHome(menu = false) {
       }).join("")}
     </section>
     <section class="char-dock" aria-label="Your Gardener">
+      <p class="char-label"><b class="char-tag">WHO</b> Your gardener</p>
       <div class="char-pills">
         ${GARDENERS.map((gd) => {
           const open = gardenerOpen(gd, starsById), picked = cur.id === gd.id;
@@ -119,11 +120,11 @@ function viewHome(menu = false) {
       </div>
       <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(cur.blurb)}</p>
     </section>
-    ${renderUnlockDock({ items: STYLES, category: "gardenStyle", icon: "🌻", label: "Garden Style & Outfit", S, starsById, compact: true, surprise: true })}
+    ${renderUnlockDock({ items: STYLES, category: "gardenStyle", icon: "🌻", label: "Your garden", kind: "where", solo: true, S, starsById, compact: true, surprise: true })}
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  wireUnlockDock(app, { items: STYLES, category: "gardenStyle", icon: "🌻", label: "Garden Style & Outfit", S, starsById, preview: previewGarden, surprise: true });
+  wireUnlockDock(app, { items: STYLES, category: "gardenStyle", icon: "🌻", label: "Your garden", kind: "where", S, starsById, preview: previewGarden, surprise: true });
   // "Play together": a small chip, a short setup, then one round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];

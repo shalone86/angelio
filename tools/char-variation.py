@@ -2146,6 +2146,88 @@ MAKERS.update({f"candle-helper-{k}-{pose}": (lambda k=k, pose=pose: candle_helpe
 MAKERS.update({f"candle-helper-{k}-light": (lambda k=k: candle_helper(k, "light")) for k in ("girl", "bell", "sacristan")})
 MAKERS.update({f"pray-{k}-{pose}": (lambda k=k, pose=pose: pray_variant(k, pose)) for k in PRAYERS for pose in ("idle", "walk", "kneel")})
 
+
+# ---- Convent Kitchen's chefs (Dec 19, 2026): "<kitchen-chef-ID>-idle" -------------------------------------------
+# In play the cook stands BEHIND the counter: only the head and one row of shoulder show, so a chef is told apart by what is on the
+# head or held up high beside it (x 0 or 6-7), and by the color of the one shoulder row. His heads, faces and hair are kept (markers,
+# the game repaints them); habits and held things use fixed colors, so no game look can turn them pink. Built from his models
+# (his nun, monk, woman, man-beard, grandmother), and from the saint variations the kitchen already used.
+KW = dict(W="#d9a65a", w="#8a5a2a", I="#3c4048", i="#8a909c", S="#f6f6f2", R="#d92b3a", r="#f06a7a", G="#3f9a45", g="#7fd070", Y="#e8b838", B="#c9a548",
+          L="#c98a32", l="#e8b04f", P="#8e5fd0", p="#c9a0f0", K="#1c1c22", C="#f5ebd0", F="#ff9a2a", O="#ffd23a", D="#7a5230", N="#b8222a", U="#2e5fa8", Q="#b8662e", q="#e0894a")
+
+
+def _art(rows, x0, ztop, y=2, legend=KW):
+    """Pixel art for a held thing: rows from the top (z = ztop) down, columns from x0; '.' is empty."""
+    return {(x0 + i, y, ztop - j): legend[ch] for j, row in enumerate(rows) for i, ch in enumerate(row) if ch != "."}
+
+
+def _kitchen_props(frames, make):
+    """Add what the chef holds: make(T) gives {(x, y, z): color}, T the layer of the crown of this frame's head."""
+    return _add_prop(frames, lambda f: make(head_at(f)[0]))
+
+
+def _scarf(frames, color, rows=1):
+    """A headscarf: the crown's top `rows` layers of hair become cloth (the face and the hair beside it stay his)."""
+    out = []
+    for f in frames:
+        T = head_at(f)[0]
+        out.append([(x, y, z, color if c == HAIR and z > T - rows else c) for x, y, z, c in f])
+    return out
+
+
+def kitchen_chef(kind, pose="idle"):
+    if kind == "sister":  # Sister Teresa: black habit, white coif, a white apron bib, a big wooden spoon held up
+        h, k, p, fs = nun("#eeeeee", "#111111", "#1c1c22", "#d8c7a0")
+        return h, k, p, _kitchen_props(_apron(fs, max_z=3), lambda T: _art([".W.", "WwW", "WwW", ".W.", ".w.", ".w.", ".w.", ".w."], 6, T + 3))
+    if kind == "novice":  # Brother Lawrence: a brown habit with a dark rope (never the pale cord that read as pink), a stew pot with the ladle in it
+        h, k, p, fs = monk("#8b5a2b", "#8b5a2b", "#2b1d12")
+        return h, k, p, _kitchen_props(fs, lambda T: _art([".S.", "S.w", "..w", "..w", "iiw", "III", "III", ".I."], 6, T + 4))
+    if kind == "autochop":  # St. Euphrosynos the cook (Orthodox, Sept 11): the three apples from paradise, on a leafy branch
+        h, k, p, fs = saint_variant("euphrosynos")
+        fs = [[v for v in f if not (v[0] == 0 and v[2] <= 2)] for f in fs]
+        return h, k, p, _kitchen_props(fs, lambda T: _art(["gG", "RG", "gR", "wg", "Rw", ".w", ".w"], 6, T + 2))
+    if kind == "fastcook":  # St. Paschal Baylon: a shepherd as a boy, then an Alcantarine Franciscan brother (gray-brown habit, white cord): his crook
+        h, k, p, fs = monk("#8b7e6a", "#8b7e6a", "#f4efe2", BEARD=True)
+        return h, k, p, _kitchen_props(_apron(fs), lambda T: _art(["www", "w.w", "..w", "..w", "..w", "..w", "..w"], 6, T + 3))
+    if kind == "autoskillet":  # St. Lawrence, deacon and martyr: red dalmatic with gold, his gridiron held up with a little flame
+        h, k, p, fs = saint_variant("lawrence")
+        fs = [[v for v in f if not (v[0] == 0 and v[2] <= 2)] for f in fs]
+        return h, k, p, _kitchen_props(fs, lambda T: _art(["III", "I.I", "III", "I.I", "III", "FOF"], 6, T + 3))
+    if kind == "automeasure":  # St. Hildegard of Bingen: a deep purple veil (her visions), a bunch of healing herbs tied with a cord
+        h, k, p, fs = nun("#eeeeee", "#4a3a78", "#2a2440", "#d8c7a0")
+        return h, k, p, _kitchen_props(fs, lambda T: _art(["pP", "Pp", "gG", "Gg", ".G", "YY", ".w"], 6, T + 3))
+    if kind == "autobake":  # St. Zita, patron of kitchens and servants: a cream headscarf, her round loaf held up and her ring of keys
+        h, k, p, fs = saint_variant("zita")
+        fs = [[v for v in f if not (v[0] == 0 and v[2] <= 2)] for f in fs]
+        return h, k, p, _kitchen_props(_scarf(fs, "#f4efe2"), lambda T: {**_art(["lll", "LLL", "LLL"], 6, T + 1), **_art(["BB", "B.", "BB", ".B", ".B"], 0, T + 1)})
+    if kind == "autoplate":  # St. Martha, patron of cooks: her ladle held up high, and the dragon she tamed on her shoulder
+        h, k, p, fs = saint_variant("martha")
+        fs = [[v for v in f if not (v[0] == 0 and v[2] <= 2)] for f in fs]
+        return h, k, p, _kitchen_props(fs, lambda T: _art(["qqq", "QQQ", ".Q.", ".w.", ".w.", ".w.", ".w."], 6, T + 3))
+    if kind == "patient":  # St. Benedict: black habit, gray beard, his Rule (a red book with a gold cross) held up
+        h, k, p, fs = saint_variant("benedict")
+        fs = [[v for v in f if not (v[0] == 0 and v[2] <= 2)] for f in fs]
+        return h, k, p, _kitchen_props(fs, lambda T: _art(["NN", "NY", "NN", "CC"], 6, T + 1))
+    if kind == "brigid":  # St. Brigid of Kildare: a white veil over a green Irish mantle, her cross of rushes
+        h, k, p, fs = woman_veil("idle", False)
+        fs = [[(x, y, z, "#2f8a4c" if c == DRESS else "#f4efe2" if c == BELT else c) for x, y, z, c in f if c != INSIDE] for f in fs]
+        return h, k, p, _kitchen_props(_apron(fs, color="#f4efe2", max_z=3), lambda T: _art([".Y.", "YYY", "YWY", ".Y."], 6, T + 2))
+    if kind == "elizabeth":  # St. Elizabeth of Hungary: a princess who fed the poor; a small gold circlet; the bread in her basket turned to roses
+        h, k, p, fs = read("woman-idle")
+        fs = [[(x, y, z, "#8a3f6a" if c == DRESS else "#e8b838" if c == BELT else c) for x, y, z, c in f if c != INSIDE] for f in fs]
+        return h, k, p, _kitchen_props(put_hat(fs, "crown-red"), lambda T: _art(["Rr", "rG", "DD", "DD"], 6, T + 1))
+    if kind == "honoratus":  # St. Honoratus of Arles, patron of bakers: a bishop's mitre and the baker's long peel with a loaf on it
+        h, k, p, fs = monk("#efefea", "#efefea", "#c9a548")
+        return h, k, p, _kitchen_props(put_hat(fs, "mitre-west"), lambda T: _art([".l.", "lLl", "WWW", "WWW", ".w.", ".w.", ".w."], 6, T + 3))
+    # anthony: St. Anthony of Padua, Franciscan: the lily and the loaf of "St. Anthony's Bread" for the poor
+    h, k, p, fs = monk("#5a3b26", "#5a3b26", "#d8c7a0")
+    return h, k, p, _kitchen_props(fs, lambda T: {**_art(["SSS", "SYS", ".S.", ".G.", "gG.", ".G."], 6, T + 3), **_art(["lL", "LL"], 0, T)})
+
+
+KITCHEN_CHEFS = ("sister", "novice", "autochop", "fastcook", "autoskillet", "automeasure", "autobake", "autoplate", "patient",
+                 "brigid", "elizabeth", "honoratus", "anthony")
+MAKERS.update({f"kitchen-chef-{k}-idle": (lambda k=k: kitchen_chef(k)) for k in KITCHEN_CHEFS})
+
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all
         path = os.path.join(ROOT, "hub", "public", "studio", "variations", name + ".vox")

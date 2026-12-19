@@ -627,6 +627,25 @@ export const CHECKLISTS = [
     ],
   },
   {
+    id: "kitchen-chefs", title: "Convent Kitchen: the chefs (each beside its original)", game: "Convent Kitchen",
+    note: "The cook stands behind the counter, so only the head and one row of shoulder show: each chef is told apart by what is on the head or held up beside it. Your heads, faces and hair are kept; the game paints them. Each one is made from the original named here (your Nun, your Monk, the saints already in the game, your woman and man), which stays as it was. Four are new chefs, each with one small gift.",
+    items: [
+      { ...p("kitchen-chef-sister-idle", "Sister Teresa, standing", "From your Nun (nun-idle): a white apron bib and a big wooden spoon held up."), download: "variation:kitchen-chef-sister-idle" },
+      { ...p("kitchen-chef-novice-idle", "Brother Lawrence, standing", "From your Monk (monk-idle): a brown habit with a dark rope (never the pale cord), a stew pot with the ladle in it."), download: "variation:kitchen-chef-novice-idle" },
+      { ...p("kitchen-chef-autochop-idle", "St. Euphrosynos the Cook, standing", "From his saint model: the three apples from paradise on a leafy branch."), download: "variation:kitchen-chef-autochop-idle" },
+      { ...p("kitchen-chef-fastcook-idle", "St. Paschal Baylon, standing", "From his saint model: a gray-brown Franciscan habit, white cord, the shepherd's crook of his boyhood."), download: "variation:kitchen-chef-fastcook-idle" },
+      { ...p("kitchen-chef-autoskillet-idle", "St. Lawrence, standing", "From his saint model: the red dalmatic and his gridiron, with a little flame."), download: "variation:kitchen-chef-autoskillet-idle" },
+      { ...p("kitchen-chef-automeasure-idle", "St. Hildegard of Bingen, standing", "From your Nun: a deep purple veil and a bunch of healing herbs tied with a cord."), download: "variation:kitchen-chef-automeasure-idle" },
+      { ...p("kitchen-chef-autobake-idle", "St. Zita, standing", "From his saint model: a cream headscarf, her round loaf held up and her ring of keys."), download: "variation:kitchen-chef-autobake-idle" },
+      { ...p("kitchen-chef-autoplate-idle", "St. Martha, standing", "From his saint model: her copper ladle held up high, rose tunic, apron."), download: "variation:kitchen-chef-autoplate-idle" },
+      { ...p("kitchen-chef-patient-idle", "St. Benedict, standing", "From his saint model: black habit, gray beard, his Rule (a red book with a gold cross) held up."), download: "variation:kitchen-chef-patient-idle" },
+      { ...p("kitchen-chef-brigid-idle", "St. Brigid of Kildare, standing (new chef)", "A new chef to earn: your woman under a white veil and a green mantle, her cross of rushes held up."), download: "variation:kitchen-chef-brigid-idle" },
+      { ...p("kitchen-chef-elizabeth-idle", "St. Elizabeth of Hungary, standing (new chef)", "A new chef to earn: your woman with a gold circlet, a plum gown, and her basket of roses (her bread turned to roses)."), download: "variation:kitchen-chef-elizabeth-idle" },
+      { ...p("kitchen-chef-honoratus-idle", "St. Honoratus of Arles, standing (new chef)", "A new chef to earn: the patron of bakers in a white alb and a bishop's mitre, a baker's peel with a loaf held up."), download: "variation:kitchen-chef-honoratus-idle" },
+      { ...p("kitchen-chef-anthony-idle", "St. Anthony of Padua, standing (new chef)", "A new chef to earn: your man in a brown Franciscan habit, a white lily and a loaf of St. Anthony's bread."), download: "variation:kitchen-chef-anthony-idle" },
+    ],
+  },
+  {
     id: "parish-kitchen-foods", title: "Convent Kitchen: ingredients & dishes", game: "Convent Kitchen",
     note: "All 27 high-res food voxels built for the kitchen (8 ingredients, 18 saint dishes, and the burnt dish). Download any .vox to tweak in MagicaVoxel; your upload wins.",
     items: FOOD_CATALOG.map((f) => ({

@@ -1,0 +1,51 @@
+// The pictures of the characters you pick on a game's home screen (Mass Porter's porters, Candle Rack's helpers).
+// Each game keeps its own copy in apps/<app>/public/img/chars/<id>.svg (the games are deployed apart, and trip mode saves them).
+// Where the hub already has a baked sticker of that character (hub/public/stickers/vox/), the copy IS that file;
+// the others are baked here from his .vox with the same renderer (tools/vox-stickers.mjs renderVoxSvg) and the `look`
+// in the game's data (porters.js / helpers.js), so the tile, the preview and the game show the same person.
+// Run: node tools/char-tiles.mjs        (rewrites the copies; `npm test` fails if one drifts: apps/*/test/char-tiles.test.js)
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { renderVoxSvg } from "./vox-stickers.mjs";
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const STICKERS = path.join(ROOT, "hub/public/stickers/vox");
+/** His models: his own files, then the variations made from them. */
+const voxFile = (name) => [path.join(ROOT, "art/vox", `${name}.vox`), path.join(ROOT, "hub/public/studio/variations", `${name}.vox`)].find((f) => fs.existsSync(f));
+
+/** The pictures a game needs: `sticker` = the hub's baked file (copied as it is); `vox` = baked here from that model. */
+export async function charTiles() {
+  const { PORTERS } = await import("../apps/porter/public/js/porters.js");
+  const { HELPERS } = await import("../apps/candles/public/js/helpers.js");
+  // Mass Porter: the hub has only two of the ten (the others, `porter-bell`, are the visitors, not these people)
+  const porterVox = { porter: "porter-brother-idle", "sister-porter": "nun-idle", andre: "porter-andre-idle", old: "porter-old-idle", dog: "porter-dog-idle", sister: "porter-sister-idle", bell: "porter-bell-idle", respected: "porter-respected-idle" };
+  const porterSticker = { novice: "porter-novice", cat: "porter-cat" };
+  const out = [];
+  for (const p of PORTERS) {
+    const robe = p.robe; // (the game dresses everyone in his robe's color: gate.js `robed`)
+    out.push({ app: "porter", id: p.id, name: p.name, ...(porterSticker[p.id] ? { sticker: porterSticker[p.id] } : { vox: porterVox[p.id], look: { ...p.look, shirt: robe, dress: robe, belt: "#e8dcc0", shoes: "#2a1a10" } }) });
+  }
+  // Candle Rack: the hub has seven of the eight (the altar server is his starter: baked here)
+  for (const h of HELPERS) out.push({ app: "candles", id: h.id, name: h.name, ...(h.starter ? { vox: "server-idle", look: h.look } : { sticker: `candle-helper-${h.id}` }) });
+  return out;
+}
+
+/** What the file should contain. */
+export function tileSvg(t) {
+  if (t.sticker) return fs.readFileSync(path.join(STICKERS, `${t.sticker}.svg`), "utf8");
+  const f = voxFile(t.vox);
+  if (!f) throw new Error(`no model ${t.vox}`);
+  return renderVoxSvg(fs.readFileSync(f), { name: t.name, look: t.look });
+}
+export const tilePath = (t) => path.join(ROOT, "apps", t.app, "public/img/chars", `${t.id}.svg`);
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  let n = 0;
+  for (const t of await charTiles()) {
+    const file = tilePath(t), svg = tileSvg(t);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    if (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== svg) { fs.writeFileSync(file, svg); n++; }
+  }
+  console.log(n ? `char-tiles: wrote ${n} pictures. Add new ones to each sw.js ASSETS and bump its VERSION.` : "char-tiles: every picture is up to date.");
+}
