@@ -58,7 +58,7 @@ const syncPicks = () => { for (const [cat, id] of [["helper", myHelper().id], ["
 const HELPER_DOCK = { items: helperItems(), category: "helper", label: "Your helper", icon: "🙋", kind: "who" };
 // (sixteen card backs: the ones not earned yet are surprises, and tapping one shows a real card turning over)
 const DESIGN_DOCK = { items: designItems(), category: "design", label: "Card back", icon: "🃏", surprise: true, preview: previewDesign };
-const TABLE_DOCK = { items: TABLES, category: "table", label: "Your table", icon: "🍽️", kind: "where" };
+const TABLE_DOCK = { items: TABLES, category: "table", label: "Your table", icon: "🍽️", kind: "where", surprise: true };
 // Tapping a helper (open or not yet) shows him large and alive, with his golden halo: the same portrait as his saint's card
 async function previewHelper(canvas, item) {
   const view = canvas.parentElement; canvas.remove();
@@ -355,10 +355,10 @@ function viewPlay(stageId) {
     const freshTableIds = new Set(freshTables.map((t) => t.id));
     let tablePickCtl = null;
     if (!two) {
-      const tablePickHtml = renderFinishUnlockPick({ items: TABLES, category: "table", icon: "🍽️", label: "Pick your Table Design for next time", S, starsById, freshIds: freshTableIds });
+      const tablePickHtml = renderFinishUnlockPick({ items: TABLES, category: "table", icon: "🍽️", label: "Pick your Table Design for next time", S, starsById, freshIds: freshTableIds, max: 4 });
       if (tablePickHtml) {
         app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", tablePickHtml);
-        tablePickCtl = wireFinishUnlockPick(app, { items: TABLES, category: "table", icon: "🍽️", S, preview: previewTable });
+        tablePickCtl = wireFinishUnlockPick(app, { items: TABLES, category: "table", icon: "🍽️", S, preview: previewTable, surprise: true });
       }
     }
     if (two) {
