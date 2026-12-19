@@ -116,7 +116,7 @@ test("greetings vary, name or not; back links stay on the site", () => {
 test("the face button appears only with 2+ kids", () => {
   const made = [];
   const fakeDoc = () => {
-    const bar = { prepend: (e) => made.push(e), querySelectorAll: () => [] };
+    const bar = { append: (e) => made.push(e), querySelector: () => null };
     return {
       querySelector: (q) => (q === ".kid-face" ? null : bar), getElementById: () => ({}),
       createElement: () => ({ style: { setProperty() {} }, classList: { add() {} }, setAttribute() {} }),
@@ -126,12 +126,18 @@ test("the face button appears only with 2+ kids", () => {
   const s = mem(A);
   assert.equal(mountFaceButton(fakeDoc(), s), null);
   addKid(s, { name: "Mia" });
-  assert.equal(mountFaceButton(fakeDoc(), s), null); // one kid: nothing new
+  assert.ok(mountFaceButton(fakeDoc(), s)); // one kid: the face shows too (his pick, Dec 19: like the hub's pages)
   addKid(s, { name: "Leo" });
   const a = mountFaceButton(fakeDoc(), s);
   assert.ok(a);
   assert.equal(a.href, "/kids/?back=%2Fgrammar%2F%23%2Fx");
   assert.equal(a.textContent, activeKid(s).face);
+  // it sits on the right: just before the bar's menu when there is one (his note, Dec 19: not between the feathers)
+  const placed = [], bar = { append: () => placed.push("end") }, menu = { parentNode: bar, before: () => placed.push("before the menu") };
+  bar.querySelector = () => menu;
+  const doc = { ...fakeDoc(), querySelector: (q) => (q === ".kid-face" ? null : bar) };
+  const b = mountFaceButton({ ...doc, createElement: () => ({ style: { setProperty() {} }, classList: { add: (c) => placed.push(c) }, setAttribute() {} }) }, s);
+  assert.ok(b); assert.deepEqual(placed, ["right", "before the menu"]);
 });
 
 test("exportKid: the playing kid is read live, another kid from their stash; nothing changes", () => {
