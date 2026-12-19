@@ -62,6 +62,13 @@
     const nave = new THREE.PointLight("#ffe7b8", 0, 10, 1.6); nave.position.set(0, 3.2, 2.2); scene.add(nave);
     const back = new THREE.PointLight("#cfd6ff", 0.75, 9, 1.5); back.position.set(0, 3.0, 5.0); scene.add(back);   // from behind the rows, on the people's backs
     const candle = new THREE.PointLight("#ffb866", 0.55, 5, 1.8); candle.position.set(0, P + 1.2, -2.6); scene.add(candle);
+    // the red missal, open on the altar before the priest (his note, Dec 19): tilted toward him
+    const mv = new Vox();
+    mv.box(-5, 0, -3, 4, 0, 3, "#8a1c24"); mv.box(-4, 1, -3, -1, 1, 2, "#fbf6ea"); mv.box(0, 1, -3, 3, 1, 2, "#fbf6ea");
+    mv.box(-1, 1, -3, 0, 1, 3, "#b0222c"); mv.box(1, 1, 3, 1, 1, 3, "#d4a436");                    // the spine, a gold ribbon
+    const missal = new THREE.Group(), mm = mv.mesh(THREE, 0.04, { mat: { emissive: new THREE.Color("#141008") } });
+    mm.rotation.x = -0.2; mm.position.y = 0.02; missal.add(mm);
+    missal.position.set(0, P + 0.65, -2.98); scene.add(missal);
     const h0 = base.room.hemi.intensity, k0 = base.room.key.intensity;
     let glory = 0;
     const cx = -2.75, cz = -0.75;
@@ -72,6 +79,7 @@
         crib: { pos: [cx, 0, cz], face: 0.5 },
         "crib-baby": { pos: [cx - 0.02, 0.4, cz], face: 0.5 + Math.PI / 2 },
         "tree-l": { pos: [-3.25, P, -3.65] }, "tree-r": { pos: [3.25, P, -3.65] },
+        "server-l": { pos: [-0.95, P, -3.85], face: 0.3 }, "server-r": { pos: [1.2, P, -3.8], face: -0.3 },   // clear of the priest's open arms
       },
       shots: {
         ...base.shots,

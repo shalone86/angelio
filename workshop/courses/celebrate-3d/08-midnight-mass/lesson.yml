@@ -35,7 +35,7 @@ stage:
     board:     { kit: chalkboard, mark: board, title: Midnight Mass, hidden: true }
   # people standing in the pews: the check sees each person as a circle as wide as his shoulders, which reaches the
   # pew behind; facing the altar they are thin front to back and touch nothing
-  touch: [[mom-ch, "a pew"], [dad-ch, "a pew"], [kid-ch, "a pew"], [bro-ch, "a pew"], [teen-ch, "a pew"], [sis-ch, "a pew"], [gma-ch, "a pew"], [gpa-ch, "a pew"], [man-ch, "a pew"], [woman-ch, "a pew"], [girl-ch, "a pew"], [nun-ch, "a pew"], [man2-ch, "a pew"], [angel, flock], [priest, the altar], [priest, the tabernacle]]   # the priest stands at the altar
+  touch: [[mom-ch, "a pew"], [dad-ch, "a pew"], [kid-ch, "a pew"], [bro-ch, "a pew"], [teen-ch, "a pew"], [sis-ch, "a pew"], [gma-ch, "a pew"], [gpa-ch, "a pew"], [man-ch, "a pew"], [woman-ch, "a pew"], [girl-ch, "a pew"], [nun-ch, "a pew"], [man2-ch, "a pew"], [angel, flock], [priest, the altar], [priest, the tabernacle], [priest, the sanctuary lamp]]   # the priest stands at the altar
   away:                       # whole scenes the lesson cuts to (`go:`), and back (`go: home`)
     field:
       set: bethlehem-cave
@@ -55,7 +55,7 @@ stage:
     mass:
       set: midnight-church
       cast:
-        priest:   { body: man, figure: priest-mass-idle, mark: priest-altar, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        priest:   { body: man, figure: priest-mass-orans, mark: priest-altar, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
         server-a: { body: child, figure: server-candle-idle, mark: server-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
         server-b: { body: child, figure: server-candle-idle, mark: server-r, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a" } }
         baby-ch:  { body: child, figure: baby-lying-idle, mark: crib-baby, size: 0.55, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }

@@ -8,6 +8,8 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
   first. No generic stand-in when the real one exists (Augustine).
 - Nobody stands or walks inside people or furniture (collide check). Figures are the same size.
 - Use his walk and prayer poses.
+- A priest at the altar: on a step so he is seen over it, in his arms-out prayer pose (`priest-mass-orans`, arms at the
+  shoulders, one voxel under where `his_pray` puts them), a red missal open on the altar before him.
 - The teacher (Dad or Mom) never looks down while teaching. Head turns stay subtle.
 - A beard turns with the head and must not cut into the shirt.
 - In church (Byzantine and Latin): neat rows, facing front, never looking up (test).

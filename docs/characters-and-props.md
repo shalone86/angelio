@@ -5,7 +5,7 @@ what exists. Made by `node tools/asset-list.mjs` (don't edit by hand); the Studi
 (angelio.org/studio/assets/). Each line: `slug`: name (how it's made; where it's used). "Not made yet" means a game or
 lesson wants it and uses a stand-in until it's made.
 
-## Characters (608)
+## Characters (609)
 
 - `abbot-idle`: The visiting abbot, standing (not made yet; Monastery Porter)
 - `abbot-walk`: The visiting abbot, walking (not made yet; Monastery Porter)
@@ -433,7 +433,8 @@ lesson wants it and uses a stand-in until it's made.
 - `priest-cross`: Priest cross (pixel art; not used yet)
 - `priest-idle`: Priest, standing (pixel art, his voxel model; Bell Tower, Candle Rack, Convent Kitchen, Lesson: Inside a Byzantine Church (byzantine-rite-for-kids), Lesson: Married Priests (byzantine-rite-for-kids), Lesson: What Is the Byzantine Rite? (byzantine-rite-for-kids), Lesson: What Is the Trinity? (believe-3d), Mass Usher, Procession!, Saints Match, Sticker World, Voxel Diorama, Watch & Sing)
 - `priest-look-up`: Priest look up (pixel art; not used yet)
-- `priest-mass-idle`: Priest in the chasuble, standing (his voxel model; Candle Rack, Lesson: What Is Advent? (celebrate), Lesson: What Is Advent? (celebrate-3d), Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is Theophany? (celebrate-3d), Mass Usher, Saints Match, Sticker World, Voxel Diorama)
+- `priest-mass-idle`: Priest in the chasuble, standing (his voxel model; Candle Rack, Lesson: What Is Advent? (celebrate), Lesson: What Is Advent? (celebrate-3d), Lesson: What Is Theophany? (celebrate-3d), Mass Usher, Saints Match, Sticker World, Voxel Diorama)
+- `priest-mass-orans`: Priest in the chasuble, praying with his arms out (voxel variation; Lesson: What Is Midnight Mass? (celebrate-3d))
 - `priest-mass-walk`: Priest in the chasuble, walking (his voxel model; Candle Rack, Mass Usher, Procession!, Voxel Diorama)
 - `priest-point`: Priest point (pixel art; not used yet)
 - `priest-poses`: Poses: the priest (voxel variation; Mass Usher, Voxel Diorama)

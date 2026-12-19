@@ -240,7 +240,8 @@
     box(8 - 0.2, P, pz1 - pz0, "#c8b898", 0, P / 2, (pz0 + pz1) / 2);
     box(8 - 0.2, 0.2, 0.25, "#bfae8c", 0, 0.1, pz1 + 0.125); box(8 - 0.2, 0.1, 0.25, "#b5a482", 0, 0.05, pz1 + 0.375);
     box(5.2, 0.012, 1.3, "#8a2a32", 0, P + 0.006, -2.75, { cast: false });           // a red carpet under the altar
-    // the altar, its two candles
+    // the altar, its two candles; behind it a low step for the priest, so he is seen over the altar (his note, Dec 19)
+    box(1.6, 0.14, 0.6, "#bfae8c", 0, P + 0.07, -3.4); box(1.3, 0.14, 0.5, "#c8b898", 0, P + 0.21, -3.4);
     add(altarVox(), 0, P, -2.75);
     const flames = [];
     for (const x of [-0.55, 0.55]) { box(0.05, 0.22, 0.05, "#fbf6ea", x, P + 0.65 + 0.11, -2.95); box(0.1, 0.04, 0.1, GOLD, x, P + 0.65 + 0.02, -2.95); flames.push(box(0.03, 0.06, 0.03, "#ffb347", x, P + 0.65 + 0.26, -2.95, { cast: false, emissive: new THREE.Color("#ff9a2a") })); }
@@ -317,7 +318,7 @@
     return {
       marks: {
         priest: { pos: [1.2, P, -2.25], face: -0.35 },                    // beside the altar, toward the people
-        "priest-altar": { pos: [0, P, -3.4], face: 0 },                    // behind the altar, facing the people
+        "priest-altar": { pos: [0, P + 0.28, -3.4], face: 0 },             // behind the altar on its step, facing the people
         "priest-chair": { pos: [-1.65, P, -3.3], face: 0.25 },
         "bishop-chair": { pos: [-2.35, P, -3.2], face: 0.35 },
         ambo: { pos: [1.95, P, -2.75], face: -0.15 },                     // behind the ambo, reading
