@@ -7,7 +7,7 @@
 - **Mass Usher:** add the sit animation (his poses files have sit, frame 5). Use the new Byzantine and Roman churches once
   their designs are finished.
 - **Garden:** real monks and nuns (from his characters; variations by docs/character-rules.md).
-- **Saints Match:** the characters are all stand-ins: use his characters and variations.
+- **Saints Match:** the characters are all stand-ins: use his characters and variations. (Dec 19: he says the card characters have been updated already; nothing to redo there.)
 - **Porter:**
   - the pizza delivery guy holding a box
   - the clown variant should look like a clown
