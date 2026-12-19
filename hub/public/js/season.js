@@ -82,7 +82,7 @@ export function cleanSeasons(v) {
 // Guessing from the words (whole words only, so "wash" isn't "ash" and "Sign of the Cross" isn't Lent).
 const WORDS = [
   ["advent", /\b(advent|gaudete|jesse tree|wreath|o antiphons?)\b/],
-  ["christmas", /\b(christmas|nativity|manger|epiphany|christ was born|wise men|three kings)\b/],
+  ["christmas", /\b(christmas|nativity|manger|epiphany|theophany|midnight mass|christ was born|wise men|three kings|magi)\b/],
   ["lent", /\b(lent|lenten|ash wednesday|ashes|penance|stations of the cross|way of the cross|palm|laetare|passiontide|fasting)\b/],
   ["holyweek", /\b(holy week|palm sunday|holy thursday|good friday|holy saturday|triduum|passion)\b/],
   ["easter", /\b(easter|eastertide|resurrection|tomb|pentecost|pascha|alleluia)\b/],
