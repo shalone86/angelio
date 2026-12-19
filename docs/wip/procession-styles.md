@@ -1,6 +1,6 @@
 # Procession: upgrade pass (started Dec 19, 2026)
 
-**Status (Dec 19):** built on the branch (tests green): one marching beat, shared walking module, fixed looks, visible helper, who/banner cards, five stage roadsides, 22 banners (All Saints and Rogation Days added after his review). Review page: `docs/wip/procession-review/` (build: `node docs/wip/procession-review/build.mjs docs/wip/procession-review/dist origin/main`, publish every file in `dist`). **Next step:** his answers, apply them, ask before main.
+**Status (Dec 19):** on main (his review answers applied: harvest wagon, All Saints + Rogation Days banners (22), 13 road things as diorama pieces and stickers; same look kept; wanderers left; no hint). **Next step:** none; open: not checked on a real phone.
 
 Before: `procession-before-home.png`, `-play.png`, `-walk.png`, `-sacristan.png`.
 
