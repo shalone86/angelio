@@ -114,11 +114,11 @@ export const SCENES = {
   magi: { sky: NIGHT, ground: "sand", props: [["bethlehem", 0, -16, 0.9], ["dromedary", -13, -2, 0.7, 0.5], ["dromedary", 13, -4, 0.65, 2.6], ["gifts", 5, 10, 0.9], ["palm", 19, 8, 0.8]],
     fx: [{ kind: "stars" }, { kind: "light", at: [0, 32, -16], color: "#fff3a0" }, { kind: "rays", at: [0, 32, -16], color: "#fff3a0", size: 1.2 }, { kind: "sparkle", at: [5, 4, 10], color: GOLD, from: 0.5 }], cam: "pan",
     cast: [{ role: "magi", label: "The three wise men", at: [-5, 8] }] },
-  nativity: { sky: NIGHT, ground: "floor", props: [["stable", 0, -10, 1.4], ["nativity", 0, -2, 1], ["ox", 17, -6, 0.75, 2.6], ["donkey", 14, -14, 0.8, 2.9], ["lantern", -9, -4, 1, 0, 0, { y: 14 }], ["sheep", -5, 15, 0.7], ["sheep", 15, 12, 0.7]],
-    fx: [{ kind: "stars" }, { kind: "light", at: [0, 32, -10], color: "#fff3a0" }, { kind: "lamp", at: [0, 12, 6], color: "#ffcf8a", size: 1.1 }, { kind: "glow", at: [-9, 15, -4], color: "#ffcf6a" }, { kind: "rays", at: [-14, 20, 6], color: "#fff8e0", size: 0.8 }],
+  nativity: { sky: NIGHT, ground: "floor", props: [["stable", 0, -10, 1.4], ["nativity", 0, -2, 1], ["ox", -20, -6, 0.75, 0.5], ["donkey", -7, -15, 0.9, 0.2], ["lantern", -9, -4, 1, 0, 0, { y: 14 }], ["sheep", -5, 15, 0.7], ["sheep", -16, 11, 0.7]],
+    fx: [{ kind: "stars" }, { kind: "light", at: [0, 32, -10], color: "#fff3a0" }, { kind: "lamp", at: [0, 12, 6], color: "#ffcf8a", size: 1.1 }, { kind: "glow", at: [-9, 15, -4], color: "#ffcf6a" }, { kind: "rays", at: [16, 17, 7], color: "#fff8e0", size: 0.7 }],
     cam: "push",
-    cast: [{ role: "mary", label: "Mary", at: [-7, -1], turn: 0.3, stay: true }, { role: "joseph", label: "Joseph", at: [7, -3], turn: -0.3, stay: true }, { role: "jesus", label: "Baby Jesus, in the manger", at: [0, -2], stay: true },
-      { role: "shepherds", label: "The shepherds", at: [-14, 11], turn: 0.4, stay: true }, { role: "angel", label: "The angel over the shepherds", at: [-14, 6], y: 14 }] },
+    cast: [{ role: "mary", label: "Mary", at: [-11, -1], turn: 0.3, stay: true }, { role: "joseph", label: "Joseph", at: [11, -3], turn: -0.3, stay: true }, { role: "jesus", label: "Baby Jesus, in the manger", at: [0, -2], stay: true },
+      { role: "shepherds", label: "The shepherds", at: [16, 12], turn: -0.4, stay: true }, { role: "angel", label: "The angel over the shepherds", at: [16, 7], y: 10 }] },
 };
 
 /** The slug for a person he makes for a scene: jesse-cast-<day number>-<role> (so the list sorts by day). A day that
