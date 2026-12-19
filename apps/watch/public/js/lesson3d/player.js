@@ -457,13 +457,13 @@
     if (o.cc && kq < 0.3 && !(a && a.recapOf)) {                        // (nor during a recap question: it is on screen with its cards)
       const ch = chunks.find((x) => t >= x.a - 0.15 && t < x.until);
       if (ch) {
-        c.font = `800 30px ${FONT_T}`;
-        const { lines, sp } = wrap(c, ch.words.map((w) => w[2]), W - 160), lh = 40;
+        c.font = `800 24px ${FONT_T}`;                                    // a fifth smaller than at first (his note, Dec 19): they covered the scene
+        const { lines, sp } = wrap(c, ch.words.map((w) => w[2]), W - 160), lh = 32;
         const widths = lines.map((l) => l.reduce((s, x) => s + x.ww, 0) + sp * (l.length - 1));
-        const bw = Math.max(...widths) + 44, bh = lines.length * lh + 22, bx = (W - bw) / 2, by = H - bh - 26;
+        const bw = Math.max(...widths) + 36, bh = lines.length * lh + 18, bx = (W - bw) / 2, by = H - bh - 22;
         c.fillStyle = "rgba(20,12,32,0.74)"; rr(c, bx, by, bw, bh, 16); c.fill();
         lines.forEach((l, li) => {
-          let x = (W - widths[li]) / 2; const y = by + 41 + li * lh;
+          let x = (W - widths[li]) / 2; const y = by + 33 + li * lh;
           for (const { word, i, ww } of l) {
             const [wa, wb] = ch.words[i];
             c.fillStyle = t >= wa && t < wb + 0.08 ? GOLD : t >= wa ? "#fff4e0" : "rgba(255,244,224,0.6)";

@@ -19,6 +19,8 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - About 3 cut-away scenes per lesson.
 - No flicker: no two box faces in the same plane (check with moving-camera frames).
 - Animals come from the games' models, animated. No rough new ones; new models are drawn big and shrunk.
+- No camera shot shows past the room's open front (the dark empty area beside the chalkboard).
+- Captions stay small (24px), so they don't cover the scene.
 - The narrator's opening shot: head well framed, lectern not too tall.
 
 ## Words and voice

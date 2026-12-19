@@ -1357,7 +1357,7 @@
           end: { pos: [0.2, 2.15, 4.2], look: [-0.1, 0.9, -1.2] },
           icon: { pos: [0.1, 1.55, -0.85], look: [0.22, 1.5, -2.5] },
           class: { pos: [-0.2, 1.75, 2.4], look: [2.3, 0.75, 0.2] },
-          board: { pos: [1.3, 1.45, -0.6], look: [2.62, 1.0, 0.65] },
+          board: { pos: [1.05, 1.45, 0.05], look: [2.62, 1.08, 0.4] },   // square on to the wall: never past the room's open front (his note, Dec 19)
         },
         parts: {
           "window.dawn": {
