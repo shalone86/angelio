@@ -120,7 +120,7 @@ textarea { width: 100%; min-height: 44px; border: 1.5px solid var(--line); borde
   <ul class="found">
     <li><b>A style only changed colors.</b> Now each of the 20 kitchens has its own things on the wall, shelf, windows and awning, and a little life (fire, steam, snow, a cat).</li>
     <li><b>10 new kitchens.</b> Christmas, Easter, Advent and Lent open by themselves in season.</li>
-    <li><b>13 chefs you can tell apart,</b> each with something they carry or wear. 4 are new.</li>
+    <li><b>13 chefs you can tell apart,</b> each dressed their own way. They hold nothing now: each one's sign hangs as a small picture in the kitchen. 4 are new.</li>
     <li><b>The menu</b> shows two cards: who cooks and where.</li>
   </ul>
 
@@ -184,19 +184,19 @@ const NEW = [
 const SEASONAL = { christmas: "Opens for everyone Dec 6 to Jan 6.", easter: "Opens for everyone from Easter to Pentecost.", advent: "Opens for everyone from the first Sunday of Advent to Christmas Eve.", lent: "Opens for everyone from Ash Wednesday to Holy Saturday." };
 // what each chef carries or wears, in plain words (the 4 new ones come from the game's own `sign`)
 const CARRY = {
-  sister: "Black habit, white coif, apron, a big wooden spoon held up.",
-  novice: "Brown habit with a dark rope, a stew pot with the ladle in it.",
-  autochop: "Three apples from paradise on a leafy branch.",
-  fastcook: "Gray-brown Franciscan habit, white cord, a shepherd's crook.",
-  autoskillet: "Red deacon's robe with gold, his gridiron with a little flame.",
-  automeasure: "A deep purple veil and a bunch of healing herbs tied with a cord.",
-  autobake: "A cream headscarf, her round loaf held up and her ring of keys.",
-  autoplate: "A copper ladle held up high, rose tunic, apron.",
-  patient: "Black habit, gray beard, his Rule (a red book with a gold cross).",
-  brigid: "A white veil, a green mantle and her cross of rushes.",
-  elizabeth: "A gold circlet, a plum gown and her basket of roses.",
-  honoratus: "A bishop's mitre, white robe and a baker's peel with a loaf.",
-  anthony: "A brown Franciscan habit, a white lily and a loaf of St. Anthony's bread.",
+  sister: "Black habit, white coif, apron. Her sign on the wall: a wooden spoon.",
+  novice: "Brown habit with a dark rope. His sign on the wall: a stew pot.",
+  autochop: "Green tunic and apron. His sign on the wall: an apple branch.",
+  fastcook: "Gray-brown Franciscan habit. His sign on the wall: a shepherd's crook.",
+  autoskillet: "Red deacon's robe with gold. His sign on the wall: a gridiron.",
+  automeasure: "A deep purple veil. Her sign on the wall: a bunch of herbs.",
+  autobake: "A cream headscarf. Her sign on the wall: a loaf and keys.",
+  autoplate: "Rose tunic, apron. Her sign on the wall: a ladle.",
+  patient: "Black habit, gray beard. His sign on the wall: his Rule (a red book).",
+  brigid: "A white veil, a green mantle and her cross of rushes (unchanged).",
+  elizabeth: "A gold circlet, a plum gown. Her sign on the wall: a basket of roses.",
+  honoratus: "A bishop's mitre, white robe. His sign on the wall: a baker's peel with a loaf.",
+  anthony: "A brown Franciscan habit. His sign on the wall: a lily and bread.",
 };
 const NEWCHEF = new Set(["brigid", "elizabeth", "honoratus", "anthony"]);
 const CHECK = { fastcook: "St. Paschal's shepherd's crook", automeasure: "St. Hildegard's purple veil", autoplate: "St. Martha's ladle", honoratus: "St. Honoratus' mitre and baker's peel" };

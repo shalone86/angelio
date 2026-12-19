@@ -657,6 +657,17 @@ export const CHECKLISTS = [
     })),
   },
   {
+    id: "kitchen-things", title: "Convent Kitchen: kitchen things", game: "Convent Kitchen",
+    note: "Things that dress the kitchens in some of the styles. The diorama and Sticker World use these, made from the game's blocks (the kitchen cat is your Ginger Tabby, the Advent wreath is in your Seasons list, and the bee skep is your Straw Beehive). Download one, change it in MagicaVoxel and upload it with the same name: the Voxel Diorama uses yours.",
+    items: [
+      { slug: "kitchen-hearth", label: "Brick hearth", size: [24, 35], download: "kitchenprop:hearth", note: "Red brick with a dark mouth, logs and flames, a wooden mantel with two candles, and a chimney. Three voxels to a block (it is tall)." },
+      { slug: "kitchen-dome-oven", label: "Dome oven", size: [28, 27], download: "kitchenprop:dome-oven", note: "A wood-fired bread oven (Tuscan Terracotta, Monastery Bakery): a brick dome on a stone ledge, an arched mouth with fire, a flue and a loaf waiting." },
+      { slug: "kitchen-hanging-pots", label: "Pot rack", size: [54, 35], download: "kitchenprop:hanging-pots", note: "A wooden rack on two posts with a copper pot, a ladle, a frying pan and a kettle hanging from it." },
+      { slug: "kitchen-gingerbread-house", label: "Gingerbread house", size: [32, 26], download: "kitchenprop:gingerbread-house", note: "Christmas Baking: ginger walls, a snowy icing roof, gumdrops, a candy cane and a present by the door." },
+      { slug: "kitchen-joseph-table", label: "St. Joseph's table", size: [34, 40], download: "kitchenprop:joseph-table", note: "Three tiers of white cloth with gold trim, breads and lemons, candles, and St. Joseph holding his lily at the top." },
+    ],
+  },
+  {
     id: "bell-tower-ringers", title: "Bell Tower: the ringers", game: "Bell Tower",
     note: "Who rings the bells with you, shown in the corner while you ring and on the home page. Idle only, facing front. St. Cecilia, St. Clare, St. Benedict and St. John Chrysostom ring here too: draw them on the Saints Match lists and they show in both games. Until you upload one, the game shows a stand-in made from your monk, nun or priest model.",
     items: [

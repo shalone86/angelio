@@ -402,4 +402,7 @@ export const GROW_PROPS = [
   { need: 521, items: ["vox:kitchen-chef-autoskillet", "vox:kitchen-chef-automeasure", "vox:kitchen-chef-autobake", "vox:kitchen-chef-autoplate"] },
   { need: 523, items: ["vox:kitchen-chef-patient", "vox:kitchen-chef-brigid", "vox:kitchen-chef-elizabeth"] },
   { need: 525, items: ["vox:kitchen-chef-honoratus", "vox:kitchen-chef-anthony"] },
+  // Convent Kitchen's kitchen things, baked from the voxels (tools/vox-stickers.mjs)
+  { need: 527, items: ["vox:kitchen-hearth", "vox:kitchen-dome-oven", "vox:kitchen-hanging-pots"] },
+  { need: 529, items: ["vox:kitchen-gingerbread-house", "vox:kitchen-joseph-table"] },
 ];

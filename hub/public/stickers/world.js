@@ -41,6 +41,8 @@ const VOX_NAMES = {
   "garden-hourglass": "Hourglass",
   // Candle Rack's church decor (tools/vox-stickers.mjs)
   "church-crib": "Christmas Crib", "church-roman-mary": "Statue of Mary", "church-grotto": "Lourdes Grotto",
+  // Convent Kitchen's kitchen things (tools/vox-stickers.mjs)
+  "kitchen-hearth": "Brick Hearth", "kitchen-dome-oven": "Dome Oven", "kitchen-hanging-pots": "Pot Rack", "kitchen-gingerbread-house": "Gingerbread House", "kitchen-joseph-table": "St. Joseph's Table",
   // Mass Porter's carried props (tools/vox-stickers.mjs)
   "porter-candle-box": "Box of Candles", "porter-book": "Book", "porter-flour-sack": "Sack of Flour",
   // Mass Porter's visitors (tools/vox-stickers.mjs), more things to add.

@@ -18,6 +18,7 @@ import { carryVox } from "/js/carry-props.js";
 import { towerVox, propVox, TOWERS } from "/js/belfry.js";
 import { gardenVox } from "/games/diorama/garden-props.js";
 import { churchVox } from "/games/diorama/church-props.js";
+import { kitchenVox } from "/games/diorama/kitchen-props.js";
 
 // Pieces the games already draw themselves, ready to download as .vox (to try his people beside them in MagicaVoxel)
 const GAME_PIECES = {
@@ -65,6 +66,11 @@ function gamePieces(it) {
   }
   if (what === "churchprop" && kind) { // a Candle Rack church prop (crib, Mary's statue, the grotto): what the diorama makes until he uploads his
     const m = churchVox(kind);
+    if (m) return [{ make: () => writeVox(m.size, m.voxels), file: `${it.slug}.vox`, label: "Download my version (.vox)",
+      note: `The Voxel Diorama makes this ${m.size.join(" × ")} prop from the game's blocks until you upload yours. No people in it.` }];
+  }
+  if (what === "kitchenprop" && kind) { // a Convent Kitchen prop (hearth, dome oven, pot rack, gingerbread house, St. Joseph's table): what the diorama makes until he uploads his
+    const m = kitchenVox(kind);
     if (m) return [{ make: () => writeVox(m.size, m.voxels), file: `${it.slug}.vox`, label: "Download my version (.vox)",
       note: `The Voxel Diorama makes this ${m.size.join(" × ")} prop from the game's blocks until you upload yours. No people in it.` }];
   }

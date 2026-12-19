@@ -468,6 +468,28 @@ export const PIECES = [
     vox: ["church-grotto"], blurb: "A rock grotto with Our Lady in her niche, and flowers at her feet.", sound: "chime",
   },
 
+  // ── From Convent Kitchen's kitchen things (5): the hearth, dome oven, pot rack, gingerbread house and St. Joseph's table. Made in kitchen-props.js from the game's blocks; his upload with the same slug wins. The kitchen cat is the Ginger Tabby, the Advent wreath is in Seasons and the bee skep is the Straw Beehive: not made twice. ──
+  {
+    id: "prop-kitchen-hearth", name: "Brick Hearth", category: "props", rarity: "rare", kitchen: "hearth", fit: [9, 13],
+    vox: ["kitchen-hearth"], blurb: "A brick fireplace with a crackling fire, and two candles on the mantel.", sound: "chime",
+  },
+  {
+    id: "prop-kitchen-dome-oven", name: "Dome Oven", category: "props", rarity: "rare", kitchen: "dome-oven", fit: [9, 9],
+    vox: ["kitchen-dome-oven"], blurb: "A wood-fired brick oven for baking the bread.", sound: "chime",
+  },
+  {
+    id: "prop-kitchen-hanging-pots", name: "Pot Rack", category: "props", rarity: "common", kitchen: "hanging-pots", fit: [13, 9],
+    vox: ["kitchen-hanging-pots"], blurb: "A copper pot, a ladle, a pan and a kettle, hanging and ready.", sound: "chime",
+  },
+  {
+    id: "prop-kitchen-gingerbread-house", name: "Gingerbread House", category: "props", rarity: "special", kitchen: "gingerbread-house", fit: [9, 8],
+    vox: ["kitchen-gingerbread-house"], blurb: "Ginger walls, snowy icing roof and gumdrops. It smells so good!", sound: "chime",
+  },
+  {
+    id: "prop-kitchen-joseph-table", name: "St. Joseph's Table", category: "props", rarity: "rare", kitchen: "joseph-table", fit: [10, 11],
+    vox: ["kitchen-joseph-table"], blurb: "Three tiers of bread and lemons, candles, and St. Joseph with his lily.", sound: "chime",
+  },
+
   // ── Garden, Nature & Animals (6) ──
   {
     id: "prop-pine", name: "Evergreen Pine", category: "nature", rarity: "common", starter: true,
@@ -1010,6 +1032,8 @@ export const PROP_WEIGHT_LOAD = {
   "prop-garden-fountain": { weight: "large", load: "large" },
   "prop-garden-mary-shrine": { weight: "large", load: "large" },
   "prop-church-crib": { weight: "large", load: "small" }, "prop-church-mary": { weight: "medium", load: "none" }, "prop-church-grotto": { weight: "large", load: "large" },
+  "prop-kitchen-hearth": { weight: "large", load: "small" }, "prop-kitchen-dome-oven": { weight: "large", load: "small" }, "prop-kitchen-hanging-pots": { weight: "large", load: "none" },
+  "prop-kitchen-gingerbread-house": { weight: "medium", load: "none" }, "prop-kitchen-joseph-table": { weight: "large", load: "medium" },
   "prop-garden-sword-stone": { weight: "medium", load: "medium" },
   "prop-garden-practice-knight": { weight: "medium", load: "none" },
   "prop-garden-scarecrow": { weight: "medium", load: "none" },

@@ -12,6 +12,7 @@ import { writeVox } from "../hub/public/js/voxwrite.js";
 import { belfryVox } from "../hub/public/games/diorama/belfry-props.js";
 import { gardenVox } from "../hub/public/games/diorama/garden-props.js";
 import { churchVox } from "../hub/public/games/diorama/church-props.js";
+import { kitchenVox } from "../hub/public/games/diorama/kitchen-props.js";
 import { carryVox } from "../hub/public/js/carry-props.js";
 import { PIECES } from "../hub/public/games/diorama/catalog.js";
 import { PUBLISHED_VARIATIONS } from "../hub/public/js/published-variations.js";
@@ -105,6 +106,15 @@ export const CHURCH_STICKERS = [
   { slug: "church-crib", kind: "crib", name: "Christmas Crib" },
   { slug: "church-roman-mary", kind: "mary", name: "Statue of Mary" },
   { slug: "church-grotto", kind: "grotto", name: "Lourdes Grotto" },
+];
+// Convent Kitchen's kitchen things, made in code (hub/public/games/diorama/kitchen-props.js) until he uploads his.
+// The kitchen cat, the Advent wreath and the bee skep are the diorama's Ginger Tabby, Advent wreath and Straw Beehive: not made twice.
+export const KITCHEN_STICKERS = [
+  { slug: "kitchen-hearth", kind: "hearth", name: "Brick Hearth" },
+  { slug: "kitchen-dome-oven", kind: "dome-oven", name: "Dome Oven" },
+  { slug: "kitchen-hanging-pots", kind: "hanging-pots", name: "Pot Rack" },
+  { slug: "kitchen-gingerbread-house", kind: "gingerbread-house", name: "Gingerbread House" },
+  { slug: "kitchen-joseph-table", kind: "joseph-table", name: "St. Joseph's Table" },
 ];
 // Mass Porter's carried props, made in code (hub/public/js/carry-props.js) until he uploads his.
 export const CARRY_STICKERS = [
@@ -264,6 +274,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const { size, voxels } = churchVox(c.kind);
     writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
   }
+  for (const c of KITCHEN_STICKERS) {
+    const { size, voxels } = kitchenVox(c.kind);
+    writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
+  }
   for (const c of CARRY_STICKERS) {
     const { size, voxels } = carryVox(c.kind);
     writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
@@ -272,5 +286,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const bytes = readFileSync(join(ROOT, "hub", "public", "studio", "variations", `${v.file}.vox`));
     writeFileSync(join(OUT_DIR, `${v.slug}.svg`), renderVoxSvg(bytes, { name: v.name, look: v.look }), "utf8");
   }
-  console.log(`Generated ${VOX_MANIFEST.length + foods.length + BELFRY_STICKERS.length + GARDEN_STICKERS.length + CHURCH_STICKERS.length + CARRY_STICKERS.length + PORTER_STICKERS.length + CANDLE_STICKERS.length + CHEF_STICKERS.length} voxel stickers in ${OUT_DIR}`);
+  console.log(`Generated ${VOX_MANIFEST.length + foods.length + BELFRY_STICKERS.length + GARDEN_STICKERS.length + CHURCH_STICKERS.length + KITCHEN_STICKERS.length + CARRY_STICKERS.length + PORTER_STICKERS.length + CANDLE_STICKERS.length + CHEF_STICKERS.length} voxel stickers in ${OUT_DIR}`);
 }

@@ -661,7 +661,7 @@ lesson wants it and uses a stand-in until it's made.
 - `squirrel-idle`: Squirrel, sitting (built in code; Garden Givers)
 - `squirrel-walk`: Squirrel, scampering (built in code; Garden Givers)
 
-## Props (405)
+## Props (410)
 
 - `advent-wreath`: Advent wreath (built in code, SVG; Lesson: What Is Advent? (celebrate), Lesson: What Is Advent? (celebrate-3d), Monastery Porter, Regroup, Sticker World, Voxel Diorama)
 - `agnus-dei`: Lamb of God (SVG; Regroup, Sticker World)
@@ -945,6 +945,11 @@ lesson wants it and uses a stand-in until it's made.
 - `kitchen-chef-novice-idle`: Brother Lawrence, standing (voxel variation; Convent Kitchen, Voxel Diorama)
 - `kitchen-chef-patient-idle`: St. Benedict, standing (voxel variation; Convent Kitchen, Voxel Diorama)
 - `kitchen-chef-sister-idle`: Sister Teresa, standing (voxel variation; Convent Kitchen, Voxel Diorama)
+- `kitchen-dome-oven`: Dome oven (built in code; Convent Kitchen, Sticker World, Voxel Diorama)
+- `kitchen-gingerbread-house`: Gingerbread house (built in code; Convent Kitchen, Sticker World, Voxel Diorama)
+- `kitchen-hanging-pots`: Pot rack (built in code; Convent Kitchen, Sticker World, Voxel Diorama)
+- `kitchen-hearth`: Brick hearth (built in code; Convent Kitchen, Sticker World, Voxel Diorama)
+- `kitchen-joseph-table`: St. Joseph's table (built in code; Convent Kitchen, Sticker World, Voxel Diorama)
 - `lesson-latin-altar`: Latin church: altar (3D kit name `latin-altar`) (built in code; Watch & Sing 3D lessons)
 - `lesson-latin-ambo`: Latin church: ambo (3D kit name `latin-ambo`) (built in code; Watch & Sing 3D lessons)
 - `lesson-latin-bishop-chair`: Latin church: bishop's chair (3D kit name `latin-bishop-chair`) (built in code; Watch & Sing 3D lessons)
