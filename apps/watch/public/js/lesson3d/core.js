@@ -1004,7 +1004,8 @@
       const alias = { "dad-seat": big ? "back-2" : "back-1", "mom-seat": big ? "back-3" : "back-2", "kid-seat": "end-l", "sis-seat": "end-r" };
       const who = {};                                                    // seat → the one sitting there
       for (const c of Object.values(spec?.cast || {})) { const s = alias[c?.mark] || c?.mark; if (seats[s]) who[s] = c; }
-      const used = Object.keys(who).length ? who : { [alias["dad-seat"]]: {}, [alias["mom-seat"]]: {}, "end-l": { body: "child" }, "end-r": { body: "child" } };
+      const empty = !Object.keys(spec?.cast || {}).length;   // stools for an empty room (the set tour); a lesson whose people stand gets none
+      const used = Object.keys(who).length || !empty ? who : { [alias["dad-seat"]]: {}, [alias["mom-seat"]]: {}, "end-l": { body: "child" }, "end-r": { body: "child" } };
       const height = (c) => 0.12 + (1 - (c?.size ?? (/^child/.test(c?.body || "") ? 0.8 : 1))) * 0.4;   // the smaller the person, the taller the stool (a teen: the grown-up's model at 0.9)
       const marks = {}, solids = [], solidNames = [];
       for (const [name, [x, z, face]] of Object.entries(seats)) {
