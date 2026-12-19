@@ -1,5 +1,5 @@
-// Table surfaces for Saints Match (apps/match). Sunlit Parchment is the starter table; 11 unlock via milestones & stage stars,
-// 4 open by themselves in their church season (Christmas, Easter, Advent, Lent), 4 more are earned with newer goals. 20 in all.
+// Table surfaces for Saints Match (apps/match). Sunlit Parchment is the starter table; 10 unlock via milestones & stage stars,
+// 4 open by themselves in their church season (Christmas, Easter, Advent, Lent), 4 more are earned with newer goals. 19 in all.
 // Each also has its own decor on the play screen (decor.js, decor-tables.js, decor-seasons.js).
 // Pure data + lookup (no DOM): used by app.js, race.js, kit/unlocks.js, and test/unlocks.test.js.
 import { christmasSeason, easterSeason, adventSeason, lentSeason } from "./season.js";
@@ -26,17 +26,6 @@ export const TABLES = [
     goal: { title: "Warm Welcome", text: "Match 50 pairs", stat: "matches", target: 50 },
     blurb: "Sturdy abbey oak planks with a warm, candlelit grain.",
     say: "Oak Refectory table! Warm wooden planks for matching saints.",
-  },
-  {
-    id: "felt",
-    category: "table",
-    name: "Green Felt",
-    short: "Green Felt",
-    icon: "🍀",
-    swatch: "radial-gradient(circle at 40% 35%, #2f7d4d 0%, #1d5c36 65%, #123e23 100%)",
-    goal: { title: "Board Clearer", text: "Clear 24 boards", stat: "boardsCleared", target: 24 },
-    blurb: "Classic parish-hall emerald baize with a gold pinstripe border.",
-    say: "Green Felt table! Crisp emerald felt with a gold border.",
   },
   {
     id: "manuscript",

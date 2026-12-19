@@ -42,7 +42,7 @@ test("every checklist item has a good name, a size the editor allows, and no rep
   for (const s of ["man-idle", "man-beard-idle", "woman-idle", "child-idle", "child-girl-idle", "monk-idle", "monk-walk", "nun-idle", "nun-walk", "bishop-idle", "bishop-walk"]) {
     assert.ok(all.some((i) => i.slug === s), s);
   }
-  const matchItems = CHECKLISTS.filter((c) => c.game === "Saints Match").flatMap((c) => c.items);
+  const matchItems = CHECKLISTS.filter((c) => c.game === "Saints Match" && c.id !== "match-things").flatMap((c) => c.items);
   assert.equal(matchItems.length, 37);
   assert.ok(matchItems.some((i) => i.slug === "saint-halo"));
   for (const i of matchItems) if (i.slug !== "saint-halo") assert.match(i.slug, /^saint-[a-z0-9-]+-idle$/);
@@ -219,7 +219,7 @@ test("a save that lands while another studio saves is refused, never written ove
 
 test("every Saints Match character checklist item has a matching voxel sign reference in hub", async () => {
   const { SIGN_BY_ID, buildSign, signStats } = await import("../public/js/sign-voxels.js");
-  const matchCharacters = CHECKLISTS.filter((c) => c.game === "Saints Match")
+  const matchCharacters = CHECKLISTS.filter((c) => c.game === "Saints Match" && c.id !== "match-things")
     .flatMap((c) => c.items)
     .filter((i) => i.slug !== "saint-halo");
   assert.equal(matchCharacters.length, 36);

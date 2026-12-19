@@ -28,9 +28,9 @@ function withMemStorage(fn) {
   }
 }
 
-test("TABLES defines Sunlit Parchment starter plus 19 more table themes (4 in season, 15 earned)", () => {
-  assert.equal(TABLES.length, 20);
-  assert.equal(new Set(TABLES.map((t) => t.id)).size, 20);
+test("TABLES defines Sunlit Parchment starter plus 18 more table themes (4 in season, 14 earned)", () => {
+  assert.equal(TABLES.length, 19);
+  assert.equal(new Set(TABLES.map((t) => t.id)).size, 19);
   assert.equal(TABLES[0].id, "parchment");
   assert.equal(TABLES[0].starter, true);
   assert.equal(tableById("missing-id").id, "parchment");
@@ -75,6 +75,12 @@ test("createRunTracker unlocks milestone tables cleanly once threshold is crosse
     assert.equal(equippedItem(S, TABLES, "table", { starsById }).id, "parchment");
     equipItem(S, "table", "oak");
     assert.equal(equippedItem(S, TABLES, "table", { starsById }).id, "oak");
+
+    // The dropped Green Felt table ("felt"): a player who still has it saved or equipped gets the starter, with no error
+    equipItem(S, "table", "felt");
+    assert.equal(TABLES.some((t) => t.id === "felt"), false);
+    assert.equal(equippedItem(S, TABLES, "table", { starsById }).id, "parchment");
+    assert.equal(tableById("felt").id, "parchment");
   });
 });
 
@@ -106,8 +112,8 @@ test("itemProgress reports clamped counts, star goals, and Unlocked when earned"
   const oakProg = itemProgress(tableById("oak"), { state, starsById });
   assert.deepEqual(oakProg, { cur: 25, max: 50, pct: 50, label: "25 / 50", done: false });
 
-  const feltProg = itemProgress(tableById("felt"), { state, starsById });
-  assert.deepEqual(feltProg, { cur: 24, max: 24, pct: 100, label: "Unlocked", done: true });
+  const stainedProg = itemProgress(tableById("stained"), { state, starsById });
+  assert.deepEqual(stainedProg, { cur: 24, max: 60, pct: 40, label: "24 / 60", done: false });
 
   const byzProg = itemProgress(tableById("byzantine"), { state, starsById });
   assert.deepEqual(byzProg, { cur: 2, max: 3, pct: 67, label: "2 / 3 ★", done: false });

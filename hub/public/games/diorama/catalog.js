@@ -490,6 +490,52 @@ export const PIECES = [
     vox: ["kitchen-joseph-table"], blurb: "Three tiers of bread and lemons, candles, and St. Joseph with his lily.", sound: "chime",
   },
 
+  // ── From Saints Match's table things (11): lighthouse, sailboat, icon lamp, quill and inkwell, pilgrim's staff, signpost, turtle, corn, pumpkins, egg basket and the Lent bowl of ashes. Made in match-props.js; his upload with the same slug wins. The crib is Christmas Crib, the Advent wreath is in Seasons, the bells are Church Bell and Bell Arch, the lamb is the Woolly Lamb, and the tree, egg, lantern, candles and book are already here: not made twice. ──
+  {
+    id: "prop-match-lighthouse", name: "Lighthouse", category: "props", rarity: "rare", match: "lighthouse", fit: [13, 14],
+    vox: ["match-lighthouse"], blurb: "A red and white lighthouse with a bright light that shows the way home.", sound: "chime",
+  },
+  {
+    id: "prop-match-sailboat", name: "Sailboat", category: "props", rarity: "common", match: "sailboat", fit: [9, 11],
+    vox: ["match-sailboat"], blurb: "A little wooden sailboat bobbing on the waves.", sound: "pop",
+  },
+  {
+    id: "prop-match-icon-lamp", name: "Icon Lamp", category: "props", rarity: "special", match: "icon-lamp", fit: [5, 11],
+    vox: ["match-icon-lamp"], blurb: "A gold stand with a red glass lamp hanging from it, like the one by the icons.", sound: "chime",
+  },
+  {
+    id: "prop-match-quill-inkwell", name: "Quill and Inkwell", category: "props", rarity: "common", match: "quill-inkwell", fit: [8, 8],
+    vox: ["match-quill-inkwell"], blurb: "A feather quill in a blue inkwell, ready to write on the parchment.", sound: "pop",
+  },
+  {
+    id: "prop-match-pilgrim-staff", name: "Pilgrim's Staff", category: "props", rarity: "special", match: "pilgrim-staff", fit: [6, 12],
+    vox: ["match-pilgrim-staff"], blurb: "A walking staff with a water gourd and a scallop shell, for the long road.", sound: "chime",
+  },
+  {
+    id: "prop-match-signpost", name: "Signpost", category: "props", rarity: "common", match: "signpost", fit: [8, 12],
+    vox: ["match-signpost"], blurb: "A post with two arrows pointing different ways down the road.", sound: "pop",
+  },
+  {
+    id: "prop-match-turtle", name: "Turtle", category: "nature", rarity: "common", match: "turtle", fit: [6, 4],
+    vox: ["match-turtle"], blurb: "A slow green turtle with a shell like a little hill.", sound: "pop",
+  },
+  {
+    id: "prop-match-corn", name: "Corn Stalks", category: "nature", rarity: "common", match: "corn", fit: [9, 10],
+    vox: ["match-corn"], blurb: "Three tall corn stalks with golden ears.", sound: "pop",
+  },
+  {
+    id: "prop-match-pumpkins", name: "Pumpkins", category: "nature", rarity: "common", match: "pumpkins", fit: [9, 5],
+    vox: ["match-pumpkins"], blurb: "Three pumpkins on a patch of straw. One is pale!", sound: "pop",
+  },
+  {
+    id: "prop-match-egg-basket", name: "Egg Basket", category: "props", rarity: "common", match: "egg-basket", fit: [7, 7],
+    vox: ["match-egg-basket"], blurb: "A woven basket full of painted eggs and a pink bow.", sound: "pop",
+  },
+  {
+    id: "prop-match-ashes-bowl", name: "Bowl of Ashes", category: "props", rarity: "special", match: "ashes-bowl", fit: [7, 4],
+    vox: ["match-ashes-bowl"], blurb: "A clay bowl of ashes on a purple Lenten cloth.", sound: "chime",
+  },
+
   // ── Garden, Nature & Animals (6) ──
   {
     id: "prop-pine", name: "Evergreen Pine", category: "nature", rarity: "common", starter: true,

@@ -50,27 +50,43 @@ test("the helpers' pictures match tools/char-tiles.mjs and trip mode saves them"
   }
 });
 
-test("home: a helper card (WHO) and a table card (WHERE), one card-back row; the old pill lists are gone", () => {
+test("home: a helper card (WHO), a table card (WHERE) and a wide card-back card (CARDS) under them; the old pill lists are gone", () => {
   const app = src("app.js");
   assert.ok(app.includes("renderUnlockPair") && app.includes('kind: "who"') && app.includes('kind: "where"'));
-  assert.match(app, /renderUnlockDock\(\{ \.\.\.DESIGN_DOCK, compact: true/);
+  assert.ok(app.includes('kind: "what"') && /renderUnlockDock\(\{ \.\.\.CARD_DOCK, compact: true, solo: true/.test(app), "the card back is a wide card under the pair");
+  assert.ok(!/renderUnlockDock\(\{ \.\.\.DESIGN_DOCK, compact: true/.test(app), "no plain card-back row on home");
   assert.match(app, /\.\.\.HELPER_DOCK, S, starsById, preview: previewHelper/);
   assert.ok(!app.includes('class="char-dock"') && !app.includes('class="design-dock"') && !app.includes("data-helper="));
   assert.ok(app.includes('data-pace="calm"'), "the Calm/Arcade toggle stays");
   assert.ok(app.includes("${helperFace(helper)}") && src("race.js").includes("${helperFace(helper)}"), "the helper's face is in the play bubble");
 });
 
-test("finish: one helper card and one card-back row (no chip lists); Play together: rows that open the grid", () => {
+test("finish: one helper card and one card-back card (no chip lists); Play together: rows that open the grid", () => {
   const app = src("app.js");
   assert.ok(/renderUnlockDock\(\{ \.\.\.HELPER_DOCK, S, starsById, compact: true, solo: true \}\)/.test(app));
+  assert.ok(/renderUnlockDock\(\{ \.\.\.CARD_DOCK, S, starsById, compact: true, solo: true \}\)/.test(app));
   assert.ok(!app.includes("Pick your Patron Helper") && !app.includes("data-pick-design") && !app.includes("data-pick="));
   const fn = app.slice(app.indexOf("function addPickRows"), app.indexOf("function viewPlay"));
   assert.ok(/openUnlockSheet/.test(fn) && /mem = getUnlockState\(S\)/.test(fn) && !/equipItem\(S|S\.setSetting/.test(fn), "per-row picks must not touch the saved state");
   assert.ok(/pendingHelper = shared\.helper/.test(app));
 });
 
-test("card backs are kit items: 4 open from the start, 12 earned", () => {
-  assert.equal(designItems().length, 16);
+test("card backs are kit items: 4 open from the start, 17 earned", () => {
+  assert.equal(designItems().length, 21);
   assert.equal(designItems().filter((d) => d.starter).length, 4);
   assert.ok(designItems().every((d) => d.swatch));
+});
+
+test("kit: a third kind, \"what\" (CARDS), is a card-shaped card with its own tag; who/where are unchanged", async () => {
+  const { renderUnlockDock, renderUnlockPair, dockKind } = await import("../public/js/kit/unlocks.js");
+  const S = { settings: () => ({ unlocks: { stats: {}, earned: {}, equipped: {} } }), setSetting() {} };
+  const items = [{ id: "a", category: "design", name: "Classic", icon: "🃏", swatch: "#123", starter: true, img: "data:image/png;base64,AA" }];
+  const html = renderUnlockDock({ items, category: "design", label: "Your card back", kind: "what", tag: "CARDS", S, compact: true });
+  assert.match(html, /class="unlock-dock compact ucard what"/);
+  assert.ok(html.includes(">CARDS<") && html.includes("Your card back") && html.includes("Classic") && html.includes('class="sw-img"') && /Change <i>1\/1<\/i>/.test(html));
+  assert.equal(dockKind("what"), "what");
+  const who = renderUnlockDock({ items, category: "who", label: "Your helper", kind: "who", S, compact: true });
+  assert.ok(who.includes(">WHO<") && !who.includes("data-tag"));
+  assert.ok(renderUnlockDock({ items, category: "design", label: "c", kind: "what", S, compact: true, solo: true }).includes("ucard what solo"));
+  assert.ok(renderUnlockPair({ items, category: "who", label: "a", kind: "who", S }, { items, category: "where", label: "b", kind: "where", S }).startsWith('<div class="unlock-pair">'));
 });

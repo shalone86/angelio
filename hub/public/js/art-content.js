@@ -668,6 +668,23 @@ export const CHECKLISTS = [
     ],
   },
   {
+    id: "match-things", title: "Saints Match: table things", game: "Saints Match",
+    note: "Things that dress the tables in Saints Match. The diorama and Sticker World use these, made from blocks (the crib is your Christmas Crib, the Advent wreath is in your Seasons list, the bells are your Church Bell and Bell Arch, the lamb is your Woolly Lamb). Download one, change it in MagicaVoxel and upload it with the same name: the Voxel Diorama uses yours.",
+    items: [
+      { slug: "match-lighthouse", label: "Lighthouse", size: [48, 53], download: "matchprop:lighthouse", note: "A red and white striped lighthouse on a rock, with a glowing lantern room, a dome and two beams of light. The Star of the Sea table." },
+      { slug: "match-sailboat", label: "Sailboat", size: [34, 41], download: "matchprop:sailboat", note: "A wooden sailboat with a red stripe, a big white sail, a jib and a flag, on a patch of waves (Star of the Sea)." },
+      { slug: "match-icon-lamp", label: "Icon Lamp", size: [17, 40], download: "matchprop:icon-lamp", note: "A gold stand with an arm, and a red glass lamp with a warm flame hanging on a chain (Byzantine Gold Mosaic)." },
+      { slug: "match-quill-inkwell", label: "Quill and Inkwell", size: [28, 27], download: "matchprop:quill-inkwell", note: "A blue glass inkwell with a white feather quill, on a sheet of parchment with lines of writing (Sunlit Parchment)." },
+      { slug: "match-pilgrim-staff", label: "Pilgrim's Staff", size: [19, 46], download: "matchprop:pilgrim-staff", note: "A wooden walking staff with a hooked top, a water gourd on a cord and a scallop shell tied on (Pilgrim's Road)." },
+      { slug: "match-signpost", label: "Signpost", size: [30, 45], download: "matchprop:signpost", note: "A wooden post with two arrow boards pointing opposite ways, a little cross on top and a plaque (Pilgrim's Road)." },
+      { slug: "match-turtle", label: "Turtle", size: [18, 12], download: "matchprop:turtle", note: "A green turtle with a plated dome shell, a head with eyes and four feet (Mission Garden)." },
+      { slug: "match-corn", label: "Corn Stalks", size: [34, 38], download: "matchprop:corn", note: "Three corn stalks with long leaves, golden ears in green husks and tassels, in a bed of earth (Mission Garden)." },
+      { slug: "match-pumpkins", label: "Pumpkins", size: [33, 17], download: "matchprop:pumpkins", note: "A big orange pumpkin, a smaller one and a pale one on a patch of straw, with a vine (Mission Garden, harvest)." },
+      { slug: "match-egg-basket", label: "Egg Basket", size: [26, 23], download: "matchprop:egg-basket", note: "A woven basket with a handle and a pink bow, full of striped, colored eggs, on grass (Easter Morning)." },
+      { slug: "match-ashes-bowl", label: "Bowl of Ashes", size: [26, 13], download: "matchprop:ashes-bowl", note: "A clay bowl of gray ashes marked with a cross, on a purple cloth with gold trim (Lenten Quiet)." },
+    ],
+  },
+  {
     id: "bell-tower-ringers", title: "Bell Tower: the ringers", game: "Bell Tower",
     note: "Who rings the bells with you, shown in the corner while you ring and on the home page. Idle only, facing front. St. Cecilia, St. Clare, St. Benedict and St. John Chrysostom ring here too: draw them on the Saints Match lists and they show in both games. Until you upload one, the game shows a stand-in made from your monk, nun or priest model.",
     items: [

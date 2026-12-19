@@ -53,9 +53,9 @@ function makeBatch(THREE, shaded) {
  * `k.piece(spec, draw)` places a prop in a region (or returns null when it will not fit: that is how decor yields to big boards),
  * `k.drift(...)` adds drifting specks, `k.glow(...)` a soft pulsing patch of light. All of it stays inside the free regions.
  */
-export function makeKit({ THREE, group, id, W, H, regions, cap = 1.35, track = false }) {
+export function makeKit({ THREE, group, id, W, H, regions, cap = 1.35, track = false, phoneIds = null }) {
   const rnd = seeded(id), anims = [], box = new THREE.BoxGeometry(1, 1, 1);
-  const mats = new Map(), geos = [], placed = [], parts = [], seen = track ? [] : null;
+  const mats = new Map(), geos = [], placed = [], placedIds = [], parts = [], seen = track ? [] : null;
   const basic = (hex, extra = {}) => { const k = hex + JSON.stringify(extra); if (!mats.has(k)) mats.set(k, new THREE.MeshBasicMaterial({ color: hex, ...extra })); return mats.get(k); };
   const R = (a, b) => a + rnd() * (b - a);
 
@@ -93,12 +93,44 @@ export function makeKit({ THREE, group, id, W, H, regions, cap = 1.35, track = f
   /** Does the rectangle [x0, x1, y0, y1] (screen px) overlap a piece already placed? */
   const hits = (r) => placed.some((q) => r[0] < q[1] + 3 && r[1] > q[0] - 3 && r[2] < q[3] + 3 && r[3] > q[2] - 3);
 
+  /** Build the still blocks of a part and of every part hung from it now (so it can be measured); finish() skips them. */
+  const buildNow = (root) => { for (const q of parts) { if (q.done) continue; let g = q.g, inside = false; while (g) { if (g === root) { inside = true; break; } g = g.parent; } if (!inside) continue; q.sB.build(phoneMat(), q.g); q.lB.build(phoneMat(), q.g); q.done = true; } };
+  let sMatShared = null; const phoneMat = () => (sMatShared ??= new THREE.MeshBasicMaterial({ vertexColors: true }));
+
+  /**
+   * An upright phone shows only a table's two chosen props (PHONE in decor-tables.js): the first in the left margin, the second in the right
+   * (on a big board with no margins: one at each end of a band). The prop is drawn, measured as it really looks, then made as big as the
+   * free space allows (never under or over a card, the HUD, the status strip or the bubble: the regions already leave those out).
+   */
+  function phonePiece(spec, draw) {
+    const i = phoneIds.indexOf(spec.id); if (i < 0) return null;
+    const side = i ? "R" : "L", at = regions[side] ? side : regions.T ? "T" : regions.B ? "B" : null; if (!at) return null;
+    const Rg = regions[at], vert = at === side, rw = Rg.x1 - Rg.x0, rh = Rg.y1 - Rg.y0, pad = vert ? 3 : 4;
+    const p = part(group); p.group.rotation.set(0.42, (vert ? (at === "R" ? -1 : 1) : 0) * 0.38, 0);
+    draw(p, true); buildNow(p.group); p.group.updateMatrixWorld(true);
+    const bb = new THREE.Box3(), grow = () => { p.group.updateMatrixWorld(true); p.group.traverse((o) => { if (o.isMesh) bb.expandByObject(o); }); };
+    grow(); for (let tm = 0.3; tm < 9; tm += 0.6) { for (const a of anims) a(tm, 0); grow(); } // (its whole swing and flap counts, not only how it rests)
+    const bw = bb.max.x - bb.min.x, bh = bb.max.y - bb.min.y;
+    const s = Math.min(spec.pcap ?? (vert ? 2.4 : 1.5), (rw - 2 * pad) / bw, (rh - 2 * pad) / bh);
+    if (!(bw > 0) || !(s >= 0.35)) { group.remove(p.group); return null; }
+    const w = bw * s, h = bh * s, t = vert ? spec.pt ?? spec.t ?? 0.5 : i ? 0.92 : 0.08;
+    const cx = vert ? (Rg.x0 + Rg.x1) / 2 : Rg.x0 + w / 2 + pad + t * (rw - w - 2 * pad);
+    const by = vert ? Rg.y0 + h + t * (rh - h) : spec.anchor === "top" ? Rg.y0 + h + pad : Rg.y1 - pad;
+    if (hits([cx - w / 2, cx + w / 2, by - h, by])) { group.remove(p.group); return null; }
+    placed.push([cx - w / 2, cx + w / 2, by - h, by]); placedIds.push(spec.id);
+    p.group.scale.setScalar(s);
+    p.group.position.set(cx - s * (bb.min.x + bb.max.x) / 2, (H - by) - s * bb.min.y, 0);
+    p.rect = placed[placed.length - 1]; p.scale = s; p.spec = spec;
+    return p;
+  }
+
   /**
    * Place a prop. spec: { at: "L"|"R"|"T"|"B", t: 0..1 along the region, w, h: design size in px at scale 1, min: smallest scale it may shrink to
    * (default .5), anchor: "bottom"|"top" for T/B regions, tilt: -1|1 which way it turns (default: toward the board) }.
    * `draw(p)` builds it with the part's S/L/M/G/flame/anim, x centered on 0, y up from the base, depth z toward you.
    */
   function piece(spec, draw) {
+    if (phoneIds) return phonePiece(spec, draw);
     const Rg = regions[spec.at]; if (!Rg) return null;
     const rw = Rg.x1 - Rg.x0, rh = Rg.y1 - Rg.y0, pad = 2, dd = (spec.d ?? 20) * 0.26; // the tilt makes the front of a prop hang a little below its base and its back rise above its top
     const vert = spec.at === "L" || spec.at === "R"; // (wide bands have more room to show a prop bigger)
@@ -120,7 +152,7 @@ export function makeKit({ THREE, group, id, W, H, regions, cap = 1.35, track = f
       if (!pos) return null;
     } else { pos = at(spec.t ?? 0.5); if (hits(pos.rect)) return null; }
     const { cx, by, rect } = pos;
-    placed.push(rect);
+    placed.push(rect); placedIds.push(spec.id ?? null);
     const p = part(group); p.group.scale.setScalar(s); p.group.position.set(cx, H - by + dd * s, 0); // (raised so the front edge is on the rect's bottom)
     const turn = spec.tilt ?? (spec.at === "R" ? -1 : spec.at === "L" ? 1 : 0);
     p.group.rotation.set(0.42, turn * 0.38, 0);
@@ -151,6 +183,7 @@ export function makeKit({ THREE, group, id, W, H, regions, cap = 1.35, track = f
 
   /** A soft patch of light that breathes (colored light through a window, a halo). Flat and translucent; it stays inside the region. */
   function glow({ at = "L", t = 0.5, w = 40, h = 40, hex = "#ffe9a0", alpha = 0.22, speed = 0.8 } = {}) {
+    if (phoneIds) return null; // (a phone shows two props and specks only: a flat patch of light would look like a box)
     const Rg = regions[at]; if (!Rg) return null;
     const rw = Rg.x1 - Rg.x0, rh = Rg.y1 - Rg.y0, gw = Math.min(w, rw - 4), gh = Math.min(h, rh - 4);
     if (gw < 12 || gh < 12) return null;
@@ -163,14 +196,14 @@ export function makeKit({ THREE, group, id, W, H, regions, cap = 1.35, track = f
   const update = (t, dt) => { for (let i = 0; i < anims.length; i++) anims[i](t, dt); };
   const finish = () => {
     const sMat = new THREE.MeshBasicMaterial({ vertexColors: true });
-    for (const { sB, lB, g } of parts) { sB.build(sMat, g); lB.build(sMat, g); }
-    geos.push(sMat);
+    for (const q of parts) { if (q.done) continue; q.sB.build(sMat, q.g); q.lB.build(sMat, q.g); }
+    geos.push(sMat); if (sMatShared) geos.push(sMatShared);
   };
   const dispose = () => {
     box.dispose();
     for (const m of mats.values()) m.dispose();
     group.traverse((o) => { if (o.geometry && o.geometry !== box) o.geometry.dispose?.(); if (o.material && o.material.vertexColors) o.material.dispose?.(); });
   };
-  return { THREE, group, seen, rnd, R, anims, piece, drift, glow, update, finish, dispose, placed, regions, W, H, basic,
+  return { THREE, group, seen, rnd, R, anims, piece, drift, glow, update, finish, dispose, placed, placedIds, regions, W, H, basic,
     boxes: () => parts.reduce((s, p) => s + p.sB.boxes() + p.lB.boxes(), 0) };
 }

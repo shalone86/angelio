@@ -8,7 +8,7 @@
 // nothing sits behind the HUD, status strip or helper bubble (they are measured and left out).
 // Cost: about 20 draw calls; it draws at 24 fps while visible, stops when the tab is hidden, and draws once (no motion) for reduced motion.
 import { makeKit } from "./decor-kit.js";
-import { BUILDERS } from "./decor-tables.js";
+import { BUILDERS, PHONE, isPhone } from "./decor-tables.js";
 import { EXTRAS, fillBands } from "./decor-extras.js";
 
 export const DECOR_TABLES = Object.keys(BUILDERS);
@@ -55,8 +55,10 @@ export function measure(host) {
 
 /** Build one table's decor into a scene group. Used by the mount below and by the tests (any THREE, any regions). */
 export function buildDecor(THREE, group, { table, W, H, regions, track = false, now = new Date() }) {
-  const k = makeKit({ THREE, group, id: table, W, H, regions, track });
+  const phoneIds = isPhone(W, H) ? PHONE[table] ?? null : null; // an upright phone: just the table's two chosen props (not Feast of All Saints)
+  const k = makeKit({ THREE, group, id: table, W, H, regions, track, phoneIds });
   (BUILDERS[table] ?? BUILDERS.parchment)(k, { now });
+  if (phoneIds) { k.finish(); return k; }
   EXTRAS[table]?.(k, { now }); // more small props in the margins, after the main ones have taken their places
   fillBands(k);
   k.finish();

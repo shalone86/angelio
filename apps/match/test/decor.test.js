@@ -5,6 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 const { buildDecor, regionsFrom, DECOR_TABLES } = await import("../public/js/decor.js");
+const { PHONE, isPhone } = await import("../public/js/decor-tables.js");
 const { TABLES } = await import("../public/js/tables.js");
 const { EXTRAS } = await import("../public/js/decor-extras.js");
 
@@ -26,8 +27,9 @@ const build = (table, screen) => {
 const inside = (x, y, r) => r && x >= r.x0 - 1 && x <= r.x1 + 1 && y >= r.y0 - 1 && y <= r.y1 + 1;
 const count = (o) => { let meshes = 0, lights = 0; o.traverse((c) => { if (c.isMesh) meshes++; if (c.isLight) lights++; }); return { meshes, lights }; };
 
-test("there are 20 tables, every one has a decor builder and extras, and the decor ids are the table ids", () => {
-  assert.equal(DECOR_TABLES.length, 20);
+test("there are 19 tables, every one has a decor builder and extras, and the decor ids are the table ids", () => {
+  assert.equal(DECOR_TABLES.length, 19);
+  assert.ok(!DECOR_TABLES.includes("felt") && !TABLES.some((t) => t.id === "felt"), "Green Felt is gone");
   assert.deepEqual([...DECOR_TABLES].sort(), TABLES.map((t) => t.id).sort());
   assert.deepEqual(Object.keys(EXTRAS).sort(), TABLES.map((t) => t.id).filter((i) => !["celestial2"].includes(i) && EXTRAS[i]).sort());
   assert.ok(TABLES.filter((t) => !EXTRAS[t.id]).length === 0, "every table has extras");
@@ -121,4 +123,24 @@ test("the decor never takes a tap, never sits over the cards and pauses when hid
 test("every decor file is in the offline list", () => {
   const sw = fs.readFileSync(new URL("../public/sw.js", import.meta.url), "utf8");
   for (const f of ["decor.js", "decor-kit.js", "decor-props.js", "decor-tables.js", "decor-seasons.js", "decor-extras.js", "season.js"]) assert.ok(sw.includes(`"js/${f}"`), `${f} missing from sw.js ASSETS`);
+});
+
+test("an upright phone: every table but Feast of All Saints shows exactly two props, the first on the left and the second on the right", () => {
+  assert.ok(isPhone(390, 844) && !isPhone(844, 390) && !isPhone(768, 1024));
+  assert.deepEqual(Object.keys(PHONE).sort(), TABLES.map((t) => t.id).filter((i) => i !== "celestial").sort(), "every table but celestial has a phone pair");
+  for (const [table, ids] of Object.entries(PHONE)) assert.ok(Array.isArray(ids) && ids.length === 2 && ids[0] && ids[1], `${table}: exactly two`);
+  for (const table of DECOR_TABLES) {
+    const a = build(table, "phone4").decor, land = build(table, "land").decor, big = build(table, "big8").decor;
+    if (table === "celestial") { assert.ok(!PHONE.celestial); assert.ok(a.placed.length > 2, "celestial keeps all its things on a phone"); continue; }
+    const order = a.placed.map((q, i) => [q, a.placedIds[i]]).sort((x, y) => x[0][0] - y[0][0]), [l, r] = order.map((o) => o[0]);
+    assert.deepEqual(order.map((o) => o[1]), PHONE[table], `${table}: the phone shows its two chosen props (left, right)`);
+    const { regions } = build(table, "phone4");
+    assert.ok(l[1] <= regions.L.x1 + 1 && r[0] >= regions.R.x0 - 1, `${table}: one in each margin`);
+    assert.deepEqual(big.placedIds.sort(), [...PHONE[table]].sort(), `${table}: an 8-pair board still shows both`);
+    assert.ok(land.placed.length >= 2 && land.placedIds.length === land.placed.length, `${table}: landscape still dresses the table`);
+  }
+});
+
+test("a player with the removed Green Felt table equipped gets the starter table and its decor, no error", () => {
+  assert.ok(buildDecor(THREE, new THREE.Group(), { table: "felt", W: 390, H: 844, regions: regionsFrom({ ...SCREENS.phone4, pad: 4 }) }).placed.length >= 2);
 });

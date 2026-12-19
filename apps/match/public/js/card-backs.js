@@ -1,7 +1,8 @@
-// The 12 newer card backs of Saints Match (apps/match), drawn with plain canvas strokes, plus the one small shader they share.
+// The 17 newer card backs of Saints Match (apps/match), drawn with plain canvas strokes, plus the one small shader they share.
 // Each back is drawn twice by the same code: once in colour (the card's look) and once as a mask (red = shiny gold or foil,
 // green = twinkling or glowing bits) that the shader reads. `fx` picks what the shader does with the mask:
-//   0 flat (a soft gloss)  1 foil glints  2 moving water + foil  3 twinkle + foil  4 candle flicker  5 mosaic tile glints.
+//   0 flat (a soft gloss)  1 foil glints  2 moving water + foil  3 twinkle + foil  4 candle flicker  5 mosaic tile glints
+//   6 rainbow holo shimmer (red = where it shines most; the rest gets a little).
 // The four older backs (Classic, Holo, Silver, Glass) keep their drawing inside card3d.js; here they only get a small tile picture.
 // Drawing space is 512 x 610 (the card), same as card3d.js. The drawing runs in a browser (canvas); designs.js and the tests never call it.
 
@@ -32,39 +33,47 @@ const circle = (c, x, y, r) => { c.beginPath(); c.arc(x, y, r, 0, TAU); };
 const crossAt = (c, x, y, h, w, t) => { c.fillRect(x - t / 2, y - h / 2, t, h); c.fillRect(x - w / 2, y - h / 2 + h * 0.28, w, t); };
 const hash = (a, b) => { const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return n - Math.floor(n); };
 
-// ── 1. Dove ── sky blue, flat, gentle gloss
+// ── 1. Dove ── sky blue, silver-white dove and gold olive branch, all catching the light like foil
 back("dove", {
-  fx: 0, rim: 0xf4f9ff,
-  ink: { skyTop: "#7cc4f4", skyLow: "#e4f4ff", cloud: "#ffffff", frame: "#ffffff", body: "#ffffff", wingBack: "#dbe8f5", line: "#6f9fcb", beak: "#f0a830", eye: "#27456b", olive: "#4f9a43", oliveDark: "#2f7a33", sun: "#fff3b0" },
+  fx: 1, rim: 0xdfe9f7,
+  ink: { skyTop: "#6fb8f0", skyLow: "#e4f4ff", cloud: "#ffffff", frame: "#ffe9a0", body: "#ffffff", bodyLow: "#c9d8ea", wingBack: "#c4d3e6", line: "#5d8cb9", feather: "#9db9d6", beak: "#f0a830", eye: "#27456b", olive: "#4f9a43", oliveDark: "#2f7a33", gold: "#ffd45c", sun: "#fff3b0" },
   draw(c, k) {
     c.fillStyle = grad(c, k, "lin", [0, 0, 0, H], [[0, "skyTop"], [1, "skyLow"]]); c.fillRect(0, 0, W, H);
     c.fillStyle = grad(c, k, "rad", [CX, 250, 10, CX, 250, 230], [[0, "sun"], [1, "skyTop"]]); c.globalAlpha = 0.55; c.fillRect(0, 0, W, H); c.globalAlpha = 1;
+    c.save(); rr(c, 20, 20, W - 40, H - 40, 20); c.clip();
     c.fillStyle = k.cloud; c.globalAlpha = 0.95;
-    for (const [x, y, r] of [[70, 520, 54], [130, 540, 62], [200, 530, 48], [330, 540, 58], [400, 520, 66], [455, 545, 46], [250, 565, 50]]) { circle(c, x, y, r); c.fill(); }
-    c.globalAlpha = 1;
-    frame(c, k, "frame");
+    for (const [x, y, r] of [[70, 540, 54], [130, 560, 62], [200, 550, 48], [330, 560, 58], [400, 540, 66], [455, 565, 46], [250, 580, 50]]) { circle(c, x, y, r); c.fill(); }
+    c.globalAlpha = 1; c.restore();
+    frame(c, k, "frame", 11, 18);
     c.lineJoin = "round"; c.lineCap = "round";
-    // far wing
-    c.fillStyle = k.wingBack; c.strokeStyle = k.line; c.lineWidth = 6;
-    c.beginPath(); c.moveTo(212, 300); c.bezierCurveTo(170, 230, 190, 150, 250, 100); c.bezierCurveTo(262, 170, 290, 230, 300, 300); c.closePath(); c.fill(); c.stroke();
-    // tail
-    c.fillStyle = k.body;
-    c.beginPath(); c.moveTo(190, 335); c.bezierCurveTo(140, 350, 100, 390, 62, 450); c.bezierCurveTo(130, 450, 190, 425, 240, 385); c.closePath(); c.fill(); c.stroke();
-    // body
-    c.beginPath(); c.ellipse(262, 340, 108, 56, -0.32, 0, TAU); c.fill(); c.stroke();
-    // head
-    circle(c, 360, 268, 38); c.fill(); c.stroke();
-    // beak and olive branch
-    c.fillStyle = k.beak; c.beginPath(); c.moveTo(392, 258); c.lineTo(428, 272); c.lineTo(392, 284); c.closePath(); c.fill();
-    c.strokeStyle = k.oliveDark; c.lineWidth = 6; c.beginPath(); c.moveTo(424, 274); c.quadraticCurveTo(440, 312, 410, 346); c.stroke();
-    c.fillStyle = k.olive;
-    for (const [x, y, a] of [[438, 296, 0.5], [430, 322, -0.4], [420, 340, 0.7], [444, 316, 1.1]]) { c.beginPath(); c.ellipse(x, y, 22, 9, a, 0, TAU); c.fill(); }
-    c.fillStyle = k.eye; circle(c, 372, 260, 6); c.fill();
-    // near wing, lifted
-    c.fillStyle = k.body; c.strokeStyle = k.line; c.lineWidth = 6;
-    c.beginPath(); c.moveTo(232, 320); c.bezierCurveTo(196, 220, 248, 130, 340, 100); c.bezierCurveTo(332, 166, 350, 240, 318, 326); c.closePath(); c.fill(); c.stroke();
-    c.lineWidth = 4; c.beginPath(); c.moveTo(262, 290); c.quadraticCurveTo(268, 210, 318, 140); c.moveTo(290, 300); c.quadraticCurveTo(300, 230, 336, 170); c.stroke();
+    const metal = grad(c, k, "lin", [140, 100, 400, 460], [[0, "body"], [0.55, "bodyLow"], [1, "body"]]);
+    const belly = grad(c, k, "lin", [0, 240, 0, 400], [[0, "body"], [1, "bodyLow"]]);
+    // a wing: a leaf shape, leading edge up to the tip, then rounded feathers back down the trailing edge
+    const wing = (dx, dy, fill) => {
+      c.fillStyle = fill; c.strokeStyle = k.line; c.lineWidth = 6;
+      c.beginPath(); c.moveTo(318 + dx, 322 + dy); c.bezierCurveTo(372 + dx, 240 + dy, 330 + dx, 120 + dy, 214 + dx, 60 + dy);
+      for (const [x, y, qx, qy] of [[190, 124, 186, 90], [188, 186, 170, 156], [208, 246, 182, 222], [244, 292, 214, 280], [284, 330, 254, 330]]) c.quadraticCurveTo(qx + dx, qy + dy, x + dx, y + dy);
+      c.closePath(); c.fill(); c.stroke();
+    };
+    wing(52, -14, k.wingBack);
+    // tail: a fan of three feathers
+    c.fillStyle = metal; c.strokeStyle = k.line; c.lineWidth = 6;
+    for (const a of [2.55, 2.85, 3.15]) { c.save(); c.translate(200, 388); c.rotate(a); c.beginPath(); c.ellipse(70, 0, 76, 16, 0, 0, TAU); c.fill(); c.stroke(); c.restore(); }
+    // body, neck and head: outline first, then fill over the inner lines
+    const shape = () => { c.beginPath(); c.ellipse(284, 338, 118, 54, -0.42, 0, TAU); c.moveTo(390, 296); c.arc(346, 296, 44, 0, TAU); c.moveTo(408, 264); c.arc(372, 264, 36, 0, TAU); };
+    c.fillStyle = belly; c.strokeStyle = k.line; c.lineWidth = 12; shape(); c.stroke(); c.fillStyle = belly; shape(); c.fill("nonzero");
+    // beak, eye and the olive branch it carries
+    c.fillStyle = k.beak; c.strokeStyle = k.line; c.lineWidth = 4; c.beginPath(); c.moveTo(402, 256); c.lineTo(438, 272); c.lineTo(400, 286); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = k.eye; circle(c, 380, 256, 6); c.fill();
+    c.strokeStyle = k.oliveDark; c.lineWidth = 8; c.beginPath(); c.moveTo(434, 274); c.quadraticCurveTo(466, 330, 430, 396); c.stroke();
+    c.fillStyle = k.olive; c.strokeStyle = k.oliveDark; c.lineWidth = 3;
+    for (const [x, y, a] of [[458, 300, -0.6], [452, 328, 0.9], [454, 354, -0.5], [440, 378, 0.9], [462, 322, 0.2], [428, 398, -0.4]]) { c.beginPath(); c.ellipse(x, y, 26, 10, a, 0, TAU); c.fill(); c.stroke(); }
+    // near wing, raised, on top
+    wing(0, 0, metal);
+    c.strokeStyle = k.feather; c.lineWidth = 4;
+    for (const [x0, y0, x1, y1] of [[304, 316, 212, 112], [296, 322, 206, 190], [292, 326, 222, 252]]) { c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo((x0 + x1) / 2 + 22, (y0 + y1) / 2 - 10, x1 + 8, y1 - 6); c.stroke(); }
   },
+  shiny: ["frame", "body", "bodyLow", "wingBack", "olive", "oliveDark"],
 });
 
 // ── 2. Ichthys fish ── sea blue, moving water
@@ -87,9 +96,9 @@ back("fish", {
   shiny: ["fish"],
 });
 
-// ── 3. Rose ── St. Thérèse, flat pink
+// ── 3. Rose ── St. Thérèse, pink with a rainbow holo shimmer over the background, frame and falling petals (the rose itself stays clear)
 back("rose", {
-  fx: 0, rim: 0xe0457b,
+  fx: 6, rim: 0xe0457b,
   ink: { bgIn: "#ffe9f1", bgOut: "#f3a0bf", frame: "#c2336b", r3: "#e0457b", r2: "#ee6a98", r1: "#f9a0bf", edge: "#a82856", leaf: "#4c9a52", leafEdge: "#2c6e36", petal: "#ffc4d8" },
   draw(c, k) {
     c.fillStyle = grad(c, k, "rad", [CX, CY, 10, CX, CY, 420], [[0, "bgIn"], [1, "bgOut"]]); c.fillRect(0, 0, W, H);
@@ -106,6 +115,7 @@ back("rose", {
     for (const [x, y, a] of [[96, 140, 0.6], [418, 190, -0.5], [400, 520, 0.9], [108, 540, -0.8], [440, 110, 0.2]]) { c.beginPath(); c.ellipse(x, y, 20, 12, a, 0, TAU); c.fill(); }
     c.globalAlpha = 1;
   },
+  shiny: ["bgIn", "bgOut", "frame", "petal", "leaf"],
 });
 
 // ── 4. Marian blue ── gold M, ring of twinkling stars
@@ -289,6 +299,173 @@ back("candle", {
   shiny: ["flame"], twinkle: ["halo"],
 });
 
+// ── 13. Immaculate Heart of Mary ── Sacred Heart's pair: Marian blue, gold rays, a heart ringed with roses, a sword and a flame
+back("maryheart", {
+  fx: 1, rim: 0xe8b84a,
+  ink: { mid: "#4f93ec", deep: "#143786", ray: "#ffd978", frame: "#ffd45c", heart: "#f0607e", heartDark: "#80173f", shine: "#ffffff", flame: "#ffb83a", flameIn: "#fff1a8", rose: "#ff9fba", roseWhite: "#ffffff", roseEdge: "#b8335e", leaf: "#3f8a4a", blade: "#e9eef5", bladeEdge: "#7d8aa0", hilt: "#ffd45c" },
+  draw(c, k) {
+    c.fillStyle = grad(c, k, "rad", [CX, CY, 10, CX, CY, 440], [[0, "mid"], [1, "deep"]]); c.fillRect(0, 0, W, H);
+    c.fillStyle = k.ray;
+    for (let i = 0; i < 24; i++) { const a = (i / 24) * TAU + TAU / 48, w = 0.03; c.beginPath(); c.moveTo(CX, 322); c.lineTo(CX + Math.cos(a - w) * 520, 322 + Math.sin(a - w) * 520); c.lineTo(CX + Math.cos(a + w) * 520, 322 + Math.sin(a + w) * 520); c.closePath(); c.fill(); }
+    frame(c, k, "frame");
+    c.lineJoin = "round"; c.lineCap = "round";
+    // a wreath of roses round the heart, with a gap at the top for the flame
+    const ringPt = (a, rx = 176, ry = 196) => [CX + Math.cos(a) * rx, 322 + Math.sin(a) * ry];
+    const ang = (i) => -Math.PI / 2 + 0.42 + (i / 14) * (TAU - 0.84);
+    c.fillStyle = k.leaf;
+    for (let i = 0; i < 14; i++) { const a = ang(i) + 0.2, [x, y] = ringPt(a, 176, 196); c.save(); c.translate(x, y); c.rotate(a + Math.PI / 2); c.beginPath(); c.ellipse(0, 0, 34, 11, 0, 0, TAU); c.fill(); c.restore(); }
+    c.strokeStyle = k.roseEdge; c.lineWidth = 4; c.lineCap = "round";
+    for (let i = 0; i <= 14; i++) {
+      const [x, y] = ringPt(ang(i)), r = 28;
+      c.fillStyle = k[i % 2 ? "roseWhite" : "rose"]; circle(c, x, y, r); c.fill(); c.stroke();
+      c.beginPath(); c.arc(x, y, 17, 0.4, 5.3); c.stroke(); c.beginPath(); c.arc(x + 1, y + 1, 8, 3.4, 8.3); c.stroke();
+    }
+    // the heart (a little smaller, so the wreath fits round it)
+    c.save(); c.translate(CX, 330); c.scale(0.8, 0.8); c.translate(-CX, -328);
+    c.fillStyle = k.heart; c.strokeStyle = k.heartDark; c.lineWidth = 11;
+    c.beginPath(); c.moveTo(CX, 452); c.bezierCurveTo(112, 350, 116, 214, 198, 204); c.bezierCurveTo(234, 199, 250, 226, CX, 248);
+    c.bezierCurveTo(262, 226, 278, 199, 314, 204); c.bezierCurveTo(396, 214, 400, 350, CX, 452); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = k.shine; c.globalAlpha = 0.3; c.beginPath(); c.ellipse(196, 270, 22, 46, 0.5, 0, TAU); c.fill(); c.globalAlpha = 1;
+    // the sword, point deep in the heart
+    c.translate(CX, 340); c.rotate(-0.62);
+    c.fillStyle = k.blade; c.strokeStyle = k.bladeEdge; c.lineWidth = 5;
+    c.beginPath(); c.moveTo(-96, 0); c.lineTo(-72, -13); c.lineTo(130, -13); c.lineTo(130, 13); c.lineTo(-72, 13); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = k.hilt; c.strokeStyle = k.heartDark; c.lineWidth = 4;
+    rr(c, 128, -46, 22, 92, 8); c.fill(); c.stroke(); rr(c, 150, -11, 46, 22, 9); c.fill(); c.stroke(); circle(c, 204, 0, 15); c.fill(); c.stroke();
+    c.restore();
+    // flame on top, in the wreath's gap
+    c.fillStyle = k.flame; c.beginPath(); c.moveTo(CX, 66); c.bezierCurveTo(312, 122, 316, 176, CX, 214); c.bezierCurveTo(196, 176, 200, 122, CX, 66); c.closePath(); c.fill();
+    c.fillStyle = k.flameIn; c.beginPath(); c.moveTo(CX, 124); c.bezierCurveTo(284, 154, 284, 178, CX, 200); c.bezierCurveTo(228, 178, 228, 154, CX, 124); c.closePath(); c.fill();
+  },
+  shiny: ["ray", "frame", "flame", "blade", "hilt"],
+});
+
+// ── 14. Fleur-de-lis ── cream with a gold lily lattice, a royal blue lily (flat, a soft gloss)
+const fleurPath = (c, x, y, s, band = true) => {
+  c.save(); c.translate(x, y); c.scale(s, s); c.beginPath();
+  c.moveTo(0, -60); c.bezierCurveTo(20, -38, 20, -8, 0, 20); c.bezierCurveTo(-20, -8, -20, -38, 0, -60); c.closePath(); // centre petal
+  for (const m of [1, -1]) {
+    c.moveTo(m * 5, 18); c.bezierCurveTo(m * 8, -2, m * 26, -34, m * 52, -34); c.bezierCurveTo(m * 70, -34, m * 76, -12, m * 66, 4); // side petal, curling down
+    c.bezierCurveTo(m * 64, -6, m * 56, -12, m * 46, -8); c.bezierCurveTo(m * 34, -2, m * 30, 10, m * 34, 20); c.closePath();
+    c.moveTo(m * 12, 30); c.bezierCurveTo(m * 34, 28, m * 54, 36, m * 46, 56); c.bezierCurveTo(m * 42, 46, m * 28, 44, m * 12, 44); c.closePath(); // lower curl
+  }
+  c.moveTo(-9, 28); c.lineTo(9, 28); c.lineTo(9, 40); c.lineTo(0, 66); c.lineTo(-9, 40); c.closePath(); // tail
+  if (!band) c.rect(-24, 14, 48, 14);
+  c.restore();
+};
+back("fleur", {
+  fx: 0, rim: 0x2a4aa0,
+  ink: { cream: "#f8f1dc", cream2: "#eadcb4", lattice: "#e2cf98", mini: "#d9b550", blue: "#243f94", blueEdge: "#12255f", gold: "#e0b13c", frameOut: "#243f94", frameIn: "#e0b13c" },
+  draw(c, k) {
+    c.fillStyle = grad(c, k, "rad", [CX, CY, 10, CX, CY, 430], [[0, "cream"], [1, "cream2"]]); c.fillRect(0, 0, W, H);
+    c.strokeStyle = k.lattice; c.lineWidth = 3;
+    for (let i = -8; i < 14; i++) { c.beginPath(); c.moveTo(i * 64, 0); c.lineTo(i * 64 + 640, 640); c.moveTo(i * 64 + 640, 0); c.lineTo(i * 64, 640); c.stroke(); }
+    c.fillStyle = k.mini;
+    for (let r = 0; r < 10; r++) for (let q = 0; q < 9; q++) { const x = q * 64 + (r % 2 ? 32 : 0), y = r * 64 + 32; if (Math.hypot(x - CX, y - CY) < 150) continue; fleurPath(c, x, y, 0.2, false); c.fill(); }
+    frame(c, k, "frameOut", 11, 22); frame(c, k, "frameIn", 25, 6);
+    c.fillStyle = k.gold; c.globalAlpha = 0.28; circle(c, CX, CY, 150); c.fill(); c.globalAlpha = 1;
+    c.strokeStyle = k.gold; c.lineWidth = 6; circle(c, CX, CY, 150); c.stroke();
+    c.fillStyle = k.blue; c.strokeStyle = k.blueEdge; c.lineWidth = 10; c.lineJoin = "round";
+    fleurPath(c, CX, CY - 8, 1.95); c.fill("nonzero"); c.stroke();
+    c.fillStyle = k.gold; c.save(); c.translate(CX, CY - 8); c.scale(1.95, 1.95); rr(c, -27, 12, 54, 18, 5); c.restore(); c.fill(); c.stroke();
+  },
+});
+
+// ── 15. Jerusalem cross ── pilgrim red crosses on white-gold, thin gold foil edges
+const potent = (c, x, y, len, t, bar, barT) => { // a cross with a T at each arm end
+  c.fillRect(x - len, y - t / 2, len * 2, t); c.fillRect(x - t / 2, y - len, t, len * 2);
+  for (const m of [-1, 1]) { c.fillRect(x + m * len - barT / 2, y - bar / 2, barT, bar); c.fillRect(x - bar / 2, y + m * len - barT / 2, bar, barT); }
+};
+back("jerusalem", {
+  fx: 1, rim: 0xc0282f,
+  ink: { cream: "#fcf8ec", cream2: "#e9dcba", red: "#c0282f", gold: "#f0b83a", goldIn: "#fff0a8", frame: "#c0282f", frameGold: "#f0b83a" },
+  draw(c, k) {
+    c.fillStyle = grad(c, k, "rad", [CX, CY, 10, CX, CY, 430], [[0, "cream"], [1, "cream2"]]); c.fillRect(0, 0, W, H);
+    frame(c, k, "frame", 11, 22); frame(c, k, "frameGold", 26, 6);
+    const draw = () => {
+      c.fillStyle = k.red; c.strokeStyle = k.gold; c.lineWidth = 7; c.lineJoin = "miter";
+      // the gold edge: draw it fatter first, then the red on top
+      for (const pass of [0, 1]) {
+        const grow = pass ? 0 : 7;
+        c.fillStyle = pass ? k.red : k.gold;
+        potent(c, CX, CY, 150 + grow, 60 + grow * 2, 112 + grow * 2, 30 + grow * 2);
+        for (const [dx, dy] of [[-92, -92], [92, -92], [-92, 92], [92, 92]]) { c.fillRect(CX + dx - 11 - grow, CY + dy - 31 - grow, 22 + grow * 2, 62 + grow * 2); c.fillRect(CX + dx - 31 - grow, CY + dy - 11 - grow, 62 + grow * 2, 22 + grow * 2); }
+      }
+    };
+    draw();
+    c.fillStyle = k.goldIn; circle(c, CX, CY, 9); c.fill();
+  },
+  shiny: ["gold", "goldIn", "frameGold"],
+});
+
+// ── 16. St. Peter's keys ── a gold key and a silver key crossed on deep teal
+const keyAt = (c, x, y, rot, fill, edge, shade) => {
+  c.save(); c.translate(x, y); c.rotate(rot); c.lineJoin = "round"; c.lineCap = "round";
+  c.fillStyle = fill; c.strokeStyle = edge; c.lineWidth = 6;
+  rr(c, -13, -118, 26, 262, 8); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(-13, 66); c.lineTo(-62, 66); c.lineTo(-62, 100); c.lineTo(-38, 100); c.lineTo(-38, 144); c.lineTo(-13, 144); c.closePath(); c.fill(); c.stroke();
+  c.lineWidth = 26; c.strokeStyle = fill; circle(c, 0, -150, 36); c.stroke();
+  c.lineWidth = 5; c.strokeStyle = edge; circle(c, 0, -150, 49); c.stroke(); circle(c, 0, -150, 23); c.stroke();
+  c.fillStyle = shade; c.fillRect(2, -112, 7, 250);
+  c.restore();
+};
+back("keys", {
+  fx: 1, rim: 0x2f9aa3,
+  ink: { mid: "#17909a", deep: "#06303a", frame: "#ffd45c", gold: "#ffd45c", goldEdge: "#8a5f0e", goldShade: "#c99a2c", silver: "#f1f5fa", silverEdge: "#5e6c7e", silverShade: "#aab6c6", cord: "#ffd45c" },
+  draw(c, k) {
+    c.fillStyle = grad(c, k, "rad", [CX, CY, 10, CX, CY, 440], [[0, "mid"], [1, "deep"]]); c.fillRect(0, 0, W, H);
+    frame(c, k, "frame", 11, 18);
+    c.strokeStyle = k.frame; c.lineWidth = 4; circle(c, CX, CY + 6, 218); c.stroke();
+    keyAt(c, CX, CY + 20, 0.72, k.gold, k.goldEdge, k.goldShade);
+    keyAt(c, CX, CY + 20, -0.72, k.silver, k.silverEdge, k.silverShade);
+    c.fillStyle = k.cord; c.strokeStyle = k.goldEdge; c.lineWidth = 4; circle(c, CX, CY + 38, 17); c.fill(); c.stroke();
+  },
+  shiny: ["frame", "gold", "goldShade", "silver", "silverShade", "cord"],
+});
+
+// ── 17. Lamb with banner ── Agnus Dei on a sunrise hill, its halo twinkles
+back("lamb", {
+  fx: 3, rim: 0xf2c75c,
+  ink: { skyTop: "#ffe9b8", skyLow: "#ffc9a0", sun: "#fff6d0", hill: "#6bb36a", hill2: "#8ccb78", wool: "#ffffff", woolEdge: "#b9a98e", face: "#f4e8d6", dark: "#4a3d38", halo: "#ffd45c", pole: "#c99a2c", flag: "#ffffff", cross: "#d12f3d", frame: "#ffd45c", spark: "#fff6b0", flower: "#ffffff" },
+  draw(c, k) {
+    c.fillStyle = grad(c, k, "lin", [0, 0, 0, H], [[0, "skyTop"], [1, "skyLow"]]); c.fillRect(0, 0, W, H);
+    c.fillStyle = grad(c, k, "rad", [CX, 300, 10, CX, 300, 300], [[0, "sun"], [1, "skyTop"]]); c.globalAlpha = 0.6; c.fillRect(0, 0, W, H); c.globalAlpha = 1;
+    c.fillStyle = k.hill2; c.beginPath(); c.moveTo(0, 470); c.quadraticCurveTo(160, 420, 300, 470); c.quadraticCurveTo(420, 510, W, 450); c.lineTo(W, H); c.lineTo(0, H); c.closePath(); c.fill();
+    c.fillStyle = k.hill; c.beginPath(); c.moveTo(0, 520); c.quadraticCurveTo(200, 480, W, 530); c.lineTo(W, H); c.lineTo(0, H); c.closePath(); c.fill();
+    c.fillStyle = k.flower; for (const [x, y] of [[70, 560], [150, 580], [380, 570], [450, 555], [300, 590]]) { circle(c, x, y, 6); c.fill(); }
+    frame(c, k, "frame", 11, 18);
+    c.lineJoin = "round"; c.lineCap = "round";
+    // legs and tail
+    c.save(); c.translate(256, 500); c.scale(1.2, 1.2); c.translate(-290, -500);
+    c.fillStyle = k.dark; c.strokeStyle = k.dark; c.lineWidth = 3;
+    for (const x of [176, 216, 286, 326]) rr(c, x - 9, 420, 18, 82, 7), c.fill();
+    // wool
+    c.fillStyle = k.wool; c.strokeStyle = k.woolEdge; c.lineWidth = 5;
+    for (const [x, y, r] of [[170, 390, 42], [214, 358, 48], [270, 350, 50], [322, 370, 46], [344, 410, 36], [196, 424, 40], [250, 432, 42], [304, 424, 40], [150, 430, 30]]) { circle(c, x, y, r); c.fill(); c.stroke(); }
+    c.fillStyle = k.wool; for (const [x, y, r] of [[214, 362, 40], [270, 356, 44], [322, 374, 40], [196, 420, 34], [250, 428, 36], [304, 420, 34], [170, 392, 36]]) { circle(c, x, y, r); c.fill(); }
+    c.strokeStyle = k.woolEdge; c.lineWidth = 4;
+    for (const [x, y, r] of [[200, 372, 14], [250, 350, 16], [300, 366, 14], [330, 398, 12], [230, 410, 14], [280, 414, 15], [175, 410, 11]]) { c.beginPath(); c.arc(x, y, r, 3.4, 5.9); c.stroke(); }
+    // head, ears, halo
+    c.strokeStyle = k.halo; c.lineWidth = 10; circle(c, 384, 318, 50); c.stroke();
+    c.fillStyle = k.dark; c.beginPath(); c.ellipse(350, 306, 26, 11, -0.6, 0, TAU); c.fill(); c.beginPath(); c.ellipse(418, 296, 24, 10, 0.5, 0, TAU); c.fill();
+    c.fillStyle = k.face; c.strokeStyle = k.dark; c.lineWidth = 4; c.beginPath(); c.ellipse(384, 330, 30, 38, 0.1, 0, TAU); c.fill(); c.stroke();
+    c.fillStyle = k.dark; circle(c, 394, 322, 5); c.fill(); c.beginPath(); c.ellipse(388, 350, 8, 5, 0, 0, TAU); c.fill();
+    c.fillStyle = k.wool; circle(c, 372, 292, 20); c.fill(); circle(c, 396, 288, 18); c.fill();
+    c.restore();
+    // staff and banner
+    c.save(); c.translate(-28, 0);
+    c.strokeStyle = k.pole; c.lineWidth = 8; c.beginPath(); c.moveTo(318, 440); c.lineTo(318, 96); c.stroke();
+    c.fillStyle = k.pole; crossAt(c, 318, 86, 38, 26, 8);
+    c.fillStyle = k.flag; c.strokeStyle = k.pole; c.lineWidth = 5;
+    c.beginPath(); c.moveTo(322, 120); c.lineTo(456, 120); c.lineTo(430, 156); c.lineTo(456, 192); c.lineTo(322, 192); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = k.cross; crossAt(c, 372, 156, 54, 54, 14);
+    c.fillStyle = k.wool; circle(c, 318, 440, 18); c.fill(); c.restore();
+    c.fillStyle = k.spark;
+    for (const [x, y, r] of [[96, 130, 7], [140, 220, 5], [84, 300, 6], [440, 420, 5], [90, 440, 5], [200, 110, 5]]) { star(c, x, y, r * 2, r * 0.7, 4); c.fill(); }
+  },
+  shiny: ["halo", "pole", "frame"], twinkle: ["spark"],
+});
+
 // ── drawing entry points ──
 const inks = (def, mask) => new Proxy({}, {
   get: (_, name) => (!mask ? def.ink[name] ?? "#f0f" : def.shiny?.includes(name) ? "#f00" : def.twinkle?.includes(name) ? "#0f0" : "#000"),
@@ -357,11 +534,21 @@ export const BACK_FX_FRAG = `
       col += m.g * vec3(0.45, 0.25, 0.07) * (fl - 0.45);
       col += m.r * vec3(0.5, 0.3, 0.05) * (fl - 1.0) * 3.0;
     }
-    if (uFx > 4.5) {
+    if (uFx > 4.5 && uFx < 5.5) {
       vec2 cell = floor(uv * vec2(17.0, 21.0));
       float h = h21(cell);
       float g = pow(max(sin(uTime * 1.2 + h * 40.0 + tilt * 7.0), 0.0), 10.0);
       col += m.r * (vec3(1.0, 0.9, 0.55) * g * 0.55 + spec * 0.3);
+    }
+    if (uFx > 5.5) {
+      float ph = uv.x * 1.55 + uv.y * 1.15 + tilt * 1.2 + uTime * 0.08;
+      vec3 prism = 0.52 + 0.48 * cos(6.28318 * (ph + vec3(0.0, 0.33, 0.67)));
+      float fres = pow(1.0 - max(dot(N, V), 0.0), 2.5);
+      float amt = (0.30 + 0.30 * fres + 0.26 * spec) * mix(0.30, 1.0, m.r);
+      col = mix(col, col * (0.76 + prism * 0.96) + prism * 0.16, amt);
+      float gh = h21(floor(uv * 84.0));
+      float gl = step(0.62, gh) * pow(max(sin(gh * 24.0 + tilt * 6.5 + uTime * 1.2), 0.0), 14.0);
+      col += prism * gl * 0.42 * mix(0.25, 1.0, m.r);
     }
     gl_FragColor = vec4(col, 1.0);
   }

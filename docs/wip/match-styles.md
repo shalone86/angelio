@@ -19,6 +19,10 @@ Before: `match-before-flow.png`, `match-before-tables.png`, `match-before-design
 ## B. Where: tables that are places
 - A decor layer behind the cards (`decor.js` pattern): each table gets its own things round the edge of the board (candles, books, bread, icon lamp, stars…) and a little life. Never under or over a card, never in the way of a tap.
 - 12 → 20 tables: + Christmas, Easter, Advent, Lent (open by themselves in season) and four more to earn.
+- **His answers (Dec 19):** all GOOD except **Green Felt dropped** (19 tables; anyone with it saved falls back to Sunlit Parchment). **Cards stay big;
+  on an upright phone each table shows just two props, one each side** (`PHONE` in `decor-tables.js`; test checks every table but Feast of All Saints,
+  which stays as it was). Landscape and tablets keep the fuller sets. Gulls and the Christmas garland redrawn. Bell Tower ringers' own hair/eyes: yes.
+  New table things as Voxel Diorama pieces + stickers: yes (not done yet).
 
 ## Ideas to ask him
 - "Meet the six" before every round (about 5 s): only the first time on each stage?

@@ -1,4 +1,4 @@
-// 3D card backs in Saints Match (apps/match): the first 4 are open from the start, the other 12 are earned with gentle goals
+// 3D card backs in Saints Match (apps/match): the first 4 are open from the start, the other 17 are earned with gentle goals
 // (two open by themselves in their season). Each new one is drawn in card-backs.js and shaded by its `fx` there.
 // Pure data + helpers (no DOM): used by app.js, race.js, card3d.js, and test/designs.test.js.
 
@@ -89,6 +89,13 @@ export const CARD_DESIGNS = [
     say: "Sacred Heart cards! Golden rays shine from the heart.",
   },
   {
+    id: "maryheart", name: "Immaculate Heart of Mary", short: "Mary's Heart", icon: "💗",
+    swatch: "radial-gradient(circle at 50% 45%, #4f93ec, #143786)",
+    goal: { title: "Heart Like Mary's", text: "Make 30 Feast Rush matches", stat: "rushMatches", target: 30 },
+    blurb: "Mary's heart ringed with roses and pierced by a sword, on blue with golden rays.",
+    say: "Immaculate Heart cards! Roses round Mary's heart, with golden rays.",
+  },
+  {
     id: "chirho", name: "Chi-Rho", short: "Chi-Rho", icon: "✝️",
     swatch: "radial-gradient(circle at 50% 45%, #8b49cc, #2f1259)",
     goal: { title: "Early Church", text: "Earn 2★ on Early Church", stage: "early", stars: 2 },
@@ -122,6 +129,34 @@ export const CARD_DESIGNS = [
     goal: { title: "Name Above All", text: "Clear 40 boards", stat: "boardsCleared", target: 40 },
     blurb: "A sunburst of gold foil with the holy name, IHS.",
     say: "Golden Sun cards! Shining gold rays and the holy name.",
+  },
+  {
+    id: "fleur", name: "Fleur-de-lis", short: "Lily", icon: "⚜️",
+    swatch: "radial-gradient(circle at 50% 45%, #243f94 30%, #f8f1dc 32%, #eadcb4)",
+    goal: { title: "Royal Lily", text: "Match 200 pairs", stat: "matches", target: 200 },
+    blurb: "A royal blue lily on cream, with little gold lilies all round.",
+    say: "Fleur-de-lis cards! A royal blue lily, the lily of Mary.",
+  },
+  {
+    id: "jerusalem", name: "Jerusalem Cross", short: "Pilgrim", icon: "✠",
+    swatch: "linear-gradient(145deg, #fcf8ec, #e9dcba 60%, #c0282f)",
+    goal: { title: "Pilgrim's Cross", text: "Earn 2★ on Western Church", stage: "western", stars: 2 },
+    blurb: "The pilgrim's cross: one big red cross and four little ones, edged in gold.",
+    say: "Jerusalem Cross cards! One big cross and four little ones.",
+  },
+  {
+    id: "keys", name: "St. Peter's Keys", short: "Keys", icon: "🔑",
+    swatch: "radial-gradient(circle at 50% 45%, #17909a, #06303a)",
+    goal: { title: "Keys of the Kingdom", text: "Earn 3★ on The Apostles", stage: "apostles", stars: 3 },
+    blurb: "A gold key and a silver key, crossed on deep teal.",
+    say: "St. Peter's Keys cards! A gold key and a silver key.",
+  },
+  {
+    id: "lamb", name: "Lamb with Banner", short: "Lamb", icon: "🐑",
+    swatch: "linear-gradient(170deg, #ffe9b8, #ffc9a0 60%, #6bb36a)",
+    goal: { title: "Lamb of God", text: "Clear 80 boards", stat: "boardsCleared", target: 80 },
+    blurb: "The Lamb of God with his banner of victory, his halo twinkling.",
+    say: "Lamb with Banner cards! The Lamb of God, with his twinkling halo.",
   },
 ];
 

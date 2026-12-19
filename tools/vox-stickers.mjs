@@ -13,6 +13,7 @@ import { belfryVox } from "../hub/public/games/diorama/belfry-props.js";
 import { gardenVox } from "../hub/public/games/diorama/garden-props.js";
 import { churchVox } from "../hub/public/games/diorama/church-props.js";
 import { kitchenVox } from "../hub/public/games/diorama/kitchen-props.js";
+import { matchVox } from "../hub/public/games/diorama/match-props.js";
 import { carryVox } from "../hub/public/js/carry-props.js";
 import { PIECES } from "../hub/public/games/diorama/catalog.js";
 import { PUBLISHED_VARIATIONS } from "../hub/public/js/published-variations.js";
@@ -115,6 +116,21 @@ export const KITCHEN_STICKERS = [
   { slug: "kitchen-hanging-pots", kind: "hanging-pots", name: "Pot Rack" },
   { slug: "kitchen-gingerbread-house", kind: "gingerbread-house", name: "Gingerbread House" },
   { slug: "kitchen-joseph-table", kind: "joseph-table", name: "St. Joseph's Table" },
+];
+// Saints Match's table things, made in code (hub/public/games/diorama/match-props.js) until he uploads his.
+// The crib, Advent wreath, Christmas tree, bells, lamb, egg, lantern, candles and book are already diorama pieces: not made twice.
+export const MATCH_STICKERS = [
+  { slug: "match-lighthouse", kind: "lighthouse", name: "Lighthouse" },
+  { slug: "match-sailboat", kind: "sailboat", name: "Sailboat" },
+  { slug: "match-icon-lamp", kind: "icon-lamp", name: "Icon Lamp" },
+  { slug: "match-quill-inkwell", kind: "quill-inkwell", name: "Quill and Inkwell" },
+  { slug: "match-pilgrim-staff", kind: "pilgrim-staff", name: "Pilgrim's Staff" },
+  { slug: "match-signpost", kind: "signpost", name: "Signpost" },
+  { slug: "match-turtle", kind: "turtle", name: "Turtle" },
+  { slug: "match-corn", kind: "corn", name: "Corn Stalks" },
+  { slug: "match-pumpkins", kind: "pumpkins", name: "Pumpkins" },
+  { slug: "match-egg-basket", kind: "egg-basket", name: "Egg Basket" },
+  { slug: "match-ashes-bowl", kind: "ashes-bowl", name: "Bowl of Ashes" },
 ];
 // Mass Porter's carried props, made in code (hub/public/js/carry-props.js) until he uploads his.
 export const CARRY_STICKERS = [
@@ -278,6 +294,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const { size, voxels } = kitchenVox(c.kind);
     writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
   }
+  for (const c of MATCH_STICKERS) {
+    const { size, voxels } = matchVox(c.kind);
+    writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
+  }
   for (const c of CARRY_STICKERS) {
     const { size, voxels } = carryVox(c.kind);
     writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
@@ -286,5 +306,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const bytes = readFileSync(join(ROOT, "hub", "public", "studio", "variations", `${v.file}.vox`));
     writeFileSync(join(OUT_DIR, `${v.slug}.svg`), renderVoxSvg(bytes, { name: v.name, look: v.look }), "utf8");
   }
-  console.log(`Generated ${VOX_MANIFEST.length + foods.length + BELFRY_STICKERS.length + GARDEN_STICKERS.length + CHURCH_STICKERS.length + KITCHEN_STICKERS.length + CARRY_STICKERS.length + PORTER_STICKERS.length + CANDLE_STICKERS.length + CHEF_STICKERS.length} voxel stickers in ${OUT_DIR}`);
+  console.log(`Generated ${VOX_MANIFEST.length + foods.length + BELFRY_STICKERS.length + GARDEN_STICKERS.length + CHURCH_STICKERS.length + KITCHEN_STICKERS.length + MATCH_STICKERS.length + CARRY_STICKERS.length + PORTER_STICKERS.length + CANDLE_STICKERS.length + CHEF_STICKERS.length} voxel stickers in ${OUT_DIR}`);
 }

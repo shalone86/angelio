@@ -56,8 +56,10 @@ const myDesign = () => { const d = designById(S.settings().cardDesign); return i
 // Keep the kit's saved picks (shown on the cards) in step with the game's own settings (from before the cards)
 const syncPicks = () => { for (const [cat, id] of [["helper", myHelper().id], ["design", myDesign().id]]) if (getUnlockState(S).equipped[cat] !== id) equipItem(S, cat, id); };
 const HELPER_DOCK = { items: helperItems(), category: "helper", label: "Your helper", icon: "🙋", kind: "who" };
-// (sixteen card backs: the ones not earned yet are surprises, and tapping one shows a real card turning over)
+// (twenty-one card backs: the ones not earned yet are surprises, and tapping one shows a real card turning over)
 const DESIGN_DOCK = { items: designItems(), category: "design", label: "Card back", icon: "🃏", surprise: true, preview: previewDesign };
+// the same card back as a wide third card under WHO and WHERE ("what"): the real back's picture in a card-shaped frame
+const CARD_DOCK = { ...DESIGN_DOCK, label: "Your card back", kind: "what", tag: "CARDS" };
 const TABLE_DOCK = { items: TABLES, category: "table", label: "Your table", icon: "🍽️", kind: "where", surprise: true };
 // Tapping a helper (open or not yet) shows him large and alive, with his golden halo: the same portrait as his saint's card
 async function previewHelper(canvas, item) {
@@ -161,7 +163,7 @@ function viewHome(menu = false) {
       }).join("")}
     </section>
     ${renderUnlockPair({ ...HELPER_DOCK, S, starsById }, { ...TABLE_DOCK, S, starsById })}
-    ${renderUnlockDock({ ...DESIGN_DOCK, compact: true, S, starsById })}
+    ${renderUnlockDock({ ...CARD_DOCK, compact: true, solo: true, S, starsById })}
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
@@ -179,7 +181,7 @@ function viewHome(menu = false) {
   });
   wireUnlockDock(app, { ...HELPER_DOCK, S, starsById, preview: previewHelper, onPick: (item) => S.setSetting("helper", item.id) });
   wireUnlockDock(app, { ...TABLE_DOCK, S, starsById, preview: previewTable });
-  wireUnlockDock(app, { ...DESIGN_DOCK, S, starsById, onPick: (item) => S.setSetting("cardDesign", item.id) });
+  wireUnlockDock(app, { ...CARD_DOCK, S, starsById, onPick: (item) => S.setSetting("cardDesign", item.id) });
   const pPerk = app.querySelector(".pace-perk");
   app.querySelectorAll("[data-pace]").forEach((b) => b.addEventListener("click", () => {
     const nextPace = b.dataset.pace === "arcade" ? "arcade" : "calm";
@@ -328,8 +330,8 @@ function viewPlay(stageId) {
       syncPicks();
       app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", `<div class="finish-pick finish-chef" data-finish-helper>${renderUnlockDock({ ...HELPER_DOCK, S, starsById, compact: true, solo: true })}</div>`);
       wireUnlockDock(app, { ...HELPER_DOCK, S, starsById, preview: previewHelper, onPick: (item) => S.setSetting("helper", item.id) });
-      app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", `<div class="finish-pick" data-finish-design>${renderUnlockDock({ ...DESIGN_DOCK, S, starsById, compact: true })}</div>`);
-      wireUnlockDock(app, { ...DESIGN_DOCK, S, starsById, onPick: (item) => S.setSetting("cardDesign", item.id) });
+      app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", `<div class="finish-pick" data-finish-design>${renderUnlockDock({ ...CARD_DOCK, S, starsById, compact: true, solo: true })}</div>`);
+      wireUnlockDock(app, { ...CARD_DOCK, S, starsById, onPick: (item) => S.setSetting("cardDesign", item.id) });
     }
     if (!daily && !stage.endless) {
       const pickedPace = myPace();
