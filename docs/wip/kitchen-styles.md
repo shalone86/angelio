@@ -1,6 +1,7 @@
 # Convent Kitchen: styles, kitchen decor and chefs (started Dec 19, 2026)
 
-**Status:** audit done, build starting on branch `claude/intelligent-mendel-zw4z4h`. Nothing on main.
+**Status (Dec 19):** built on the branch: 20 kitchens, 13 chefs, who/where picker cards with a live chef preview. Review page: `docs/wip/kitchen-review/` (build: `node docs/wip/kitchen-review/build.mjs docs/wip/kitchen-review/dist origin/main`, publish every file in `dist`). **Next step:** his answers on the review page, apply them, ask before main.
+
 **Next step:** build (below), then a before/after review page like Candle Rack's (`docs/wip/candles-review/`), wait for his answers, ask before main.
 
 ## What's there now (`kitchen-before-styles.png`: the 10 styles; `kitchen-before-chefs.png`: the 9 chefs, in order)

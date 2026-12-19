@@ -1,0 +1,20 @@
+{
+ "man-idle": 4,
+ "woman-idle": 4,
+ "nun-idle": 4,
+ "monk-idle": 4,
+ "man-beard-idle": 2,
+ "priest-idle": 2,
+ "grandmother-idle": 2,
+ "grandfather-idle": 1,
+ "child-girl-idle": 4,
+ "saint-euphrosynos-idle": 4,
+ "saint-paschal-idle": 4,
+ "saint-lawrence-idle": 4,
+ "saint-hildegard-idle": 4,
+ "saint-zita-idle": 4,
+ "saint-martha-idle": 4,
+ "saint-benedict-idle": 4,
+ "server-idle": 4,
+ "server-walk": 4
+}
