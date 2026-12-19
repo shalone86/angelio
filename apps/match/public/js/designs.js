@@ -151,13 +151,6 @@ export const CARD_DESIGNS = [
     blurb: "A gold key and a silver key, crossed on deep teal.",
     say: "St. Peter's Keys cards! A gold key and a silver key.",
   },
-  {
-    id: "lamb", name: "Lamb with Banner", short: "Lamb", icon: "🐑",
-    swatch: "linear-gradient(170deg, #ffe9b8, #ffc9a0 60%, #6bb36a)",
-    goal: { title: "Lamb of God", text: "Clear 80 boards", stat: "boardsCleared", target: 80 },
-    blurb: "The Lamb of God with his banner of victory, his halo twinkling.",
-    say: "Lamb with Banner cards! The Lamb of God, with his twinkling halo.",
-  },
 ];
 
 export const designById = (id) => CARD_DESIGNS.find((d) => d.id === id) ?? CARD_DESIGNS[0];

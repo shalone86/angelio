@@ -423,49 +423,6 @@ back("keys", {
   shiny: ["frame", "gold", "goldShade", "silver", "silverShade", "cord"],
 });
 
-// ── 17. Lamb with banner ── Agnus Dei on a sunrise hill, its halo twinkles
-back("lamb", {
-  fx: 3, rim: 0xf2c75c,
-  ink: { skyTop: "#ffe9b8", skyLow: "#ffc9a0", sun: "#fff6d0", hill: "#6bb36a", hill2: "#8ccb78", wool: "#ffffff", woolEdge: "#b9a98e", face: "#f4e8d6", dark: "#4a3d38", halo: "#ffd45c", pole: "#c99a2c", flag: "#ffffff", cross: "#d12f3d", frame: "#ffd45c", spark: "#fff6b0", flower: "#ffffff" },
-  draw(c, k) {
-    c.fillStyle = grad(c, k, "lin", [0, 0, 0, H], [[0, "skyTop"], [1, "skyLow"]]); c.fillRect(0, 0, W, H);
-    c.fillStyle = grad(c, k, "rad", [CX, 300, 10, CX, 300, 300], [[0, "sun"], [1, "skyTop"]]); c.globalAlpha = 0.6; c.fillRect(0, 0, W, H); c.globalAlpha = 1;
-    c.fillStyle = k.hill2; c.beginPath(); c.moveTo(0, 470); c.quadraticCurveTo(160, 420, 300, 470); c.quadraticCurveTo(420, 510, W, 450); c.lineTo(W, H); c.lineTo(0, H); c.closePath(); c.fill();
-    c.fillStyle = k.hill; c.beginPath(); c.moveTo(0, 520); c.quadraticCurveTo(200, 480, W, 530); c.lineTo(W, H); c.lineTo(0, H); c.closePath(); c.fill();
-    c.fillStyle = k.flower; for (const [x, y] of [[70, 560], [150, 580], [380, 570], [450, 555], [300, 590]]) { circle(c, x, y, 6); c.fill(); }
-    frame(c, k, "frame", 11, 18);
-    c.lineJoin = "round"; c.lineCap = "round";
-    // legs and tail
-    c.save(); c.translate(256, 500); c.scale(1.2, 1.2); c.translate(-290, -500);
-    c.fillStyle = k.dark; c.strokeStyle = k.dark; c.lineWidth = 3;
-    for (const x of [176, 216, 286, 326]) rr(c, x - 9, 420, 18, 82, 7), c.fill();
-    // wool
-    c.fillStyle = k.wool; c.strokeStyle = k.woolEdge; c.lineWidth = 5;
-    for (const [x, y, r] of [[170, 390, 42], [214, 358, 48], [270, 350, 50], [322, 370, 46], [344, 410, 36], [196, 424, 40], [250, 432, 42], [304, 424, 40], [150, 430, 30]]) { circle(c, x, y, r); c.fill(); c.stroke(); }
-    c.fillStyle = k.wool; for (const [x, y, r] of [[214, 362, 40], [270, 356, 44], [322, 374, 40], [196, 420, 34], [250, 428, 36], [304, 420, 34], [170, 392, 36]]) { circle(c, x, y, r); c.fill(); }
-    c.strokeStyle = k.woolEdge; c.lineWidth = 4;
-    for (const [x, y, r] of [[200, 372, 14], [250, 350, 16], [300, 366, 14], [330, 398, 12], [230, 410, 14], [280, 414, 15], [175, 410, 11]]) { c.beginPath(); c.arc(x, y, r, 3.4, 5.9); c.stroke(); }
-    // head, ears, halo
-    c.strokeStyle = k.halo; c.lineWidth = 10; circle(c, 384, 318, 50); c.stroke();
-    c.fillStyle = k.dark; c.beginPath(); c.ellipse(350, 306, 26, 11, -0.6, 0, TAU); c.fill(); c.beginPath(); c.ellipse(418, 296, 24, 10, 0.5, 0, TAU); c.fill();
-    c.fillStyle = k.face; c.strokeStyle = k.dark; c.lineWidth = 4; c.beginPath(); c.ellipse(384, 330, 30, 38, 0.1, 0, TAU); c.fill(); c.stroke();
-    c.fillStyle = k.dark; circle(c, 394, 322, 5); c.fill(); c.beginPath(); c.ellipse(388, 350, 8, 5, 0, 0, TAU); c.fill();
-    c.fillStyle = k.wool; circle(c, 372, 292, 20); c.fill(); circle(c, 396, 288, 18); c.fill();
-    c.restore();
-    // staff and banner
-    c.save(); c.translate(-28, 0);
-    c.strokeStyle = k.pole; c.lineWidth = 8; c.beginPath(); c.moveTo(318, 440); c.lineTo(318, 96); c.stroke();
-    c.fillStyle = k.pole; crossAt(c, 318, 86, 38, 26, 8);
-    c.fillStyle = k.flag; c.strokeStyle = k.pole; c.lineWidth = 5;
-    c.beginPath(); c.moveTo(322, 120); c.lineTo(456, 120); c.lineTo(430, 156); c.lineTo(456, 192); c.lineTo(322, 192); c.closePath(); c.fill(); c.stroke();
-    c.fillStyle = k.cross; crossAt(c, 372, 156, 54, 54, 14);
-    c.fillStyle = k.wool; circle(c, 318, 440, 18); c.fill(); c.restore();
-    c.fillStyle = k.spark;
-    for (const [x, y, r] of [[96, 130, 7], [140, 220, 5], [84, 300, 6], [440, 420, 5], [90, 440, 5], [200, 110, 5]]) { star(c, x, y, r * 2, r * 0.7, 4); c.fill(); }
-  },
-  shiny: ["halo", "pole", "frame"], twinkle: ["spark"],
-});
-
 // ── drawing entry points ──
 const inks = (def, mask) => new Proxy({}, {
   get: (_, name) => (!mask ? def.ink[name] ?? "#f0f" : def.shiny?.includes(name) ? "#f00" : def.twinkle?.includes(name) ? "#0f0" : "#000"),

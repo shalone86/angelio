@@ -10,9 +10,9 @@ import { SIGN_CATALOG, SIGN_BY_ID, buildSign, signToScene, signStats } from "../
 
 const mainIds = STAGES.filter((s) => !s.endless).map((s) => s.id);
 
-test("the 4 first card backs are open from the start; the other 17 are earned with a goal (two open in their season)", () => {
+test("the 4 first card backs are open from the start; the other 16 are earned with a goal (two open in their season)", () => {
   assert.equal(mainIds.length, 6);
-  assert.equal(CARD_DESIGNS.length, 21);
+  assert.equal(CARD_DESIGNS.length, 20);
   assert.deepEqual(CARD_DESIGNS.slice(0, 4).map((d) => d.id), ["classic", "holo", "silver", "glass"]);
   for (const d of CARD_DESIGNS.slice(0, 4)) assert.equal(designOpen(d), true, `${d.id} should be open at 0 stars`);
   const items = designItems();
@@ -27,10 +27,10 @@ test("the 4 first card backs are open from the start; the other 17 are earned wi
   // the first one comes after a handful of matches, and the goals spread out to long-term
   const matches = CARD_DESIGNS.filter((d) => d.goal?.stat === "matches").map((d) => d.goal.target);
   assert.ok(Math.min(...matches) <= 10 && Math.max(...matches) >= 400);
-  assert.equal(new Set(CARD_DESIGNS.map((d) => d.id)).size, 21);
+  assert.equal(new Set(CARD_DESIGNS.map((d) => d.id)).size, 20);
 });
 
-test("every card back has a name, short, icon, swatch, blurb, say, and (the newer 17) a drawing and a shader mode", () => {
+test("every card back has a name, short, icon, swatch, blurb, say, and (the newer 16) a drawing and a shader mode", () => {
   for (const d of CARD_DESIGNS) {
     for (const f of ["id", "name", "short", "icon", "swatch", "blurb", "say"]) assert.ok(d[f], `${d.id} has ${f}`);
     assert.equal(designById(d.id), d);
@@ -124,8 +124,8 @@ test("Sunlit Parchment gradient lives on .match-play, fitBoard sizes cards snugl
   assert.match(app, /pointTo\(nextIdleCard,\s*\{\s*host:\s*boardEl,\s*wait:\s*3500\s*\}\)/);
 });
 
-test("the five newest backs: Immaculate Heart, Fleur-de-lis, Jerusalem Cross, St. Peter's Keys, Lamb with Banner (each with a goal)", () => {
-  const ids = ["maryheart", "fleur", "jerusalem", "keys", "lamb"];
+test("the four newest backs: Immaculate Heart, Fleur-de-lis, Jerusalem Cross, St. Peter's Keys (each with a goal)", () => {
+  const ids = ["maryheart", "fleur", "jerusalem", "keys"];
   for (const id of ids) { assert.ok(designById(id).id === id && designById(id).goal, id); assert.ok(BACKS[id], `${id} is drawn`); }
   assert.equal(BACKS.rose.fx, 6, "Little Flower has the holo shimmer");
   assert.equal(BACKS.dove.fx, 1, "the dove is foil now");
