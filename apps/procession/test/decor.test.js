@@ -38,7 +38,7 @@ function checkRoadRules(label, boxes) {
   }
 }
 
-test("there is decor for all 5 stages and all 20 banners, by the same ids", () => {
+test("there is decor for all 5 stages and all 22 banners, by the same ids", () => {
   assert.deepEqual([...STAGE_DECOR_IDS].sort(), STAGES.map((s) => s.id).sort());
   assert.deepEqual(Object.keys(BANNER_DECOR).sort(), FLAIR.map((f) => f.id).sort());
 });

@@ -65,6 +65,28 @@ function bird(k, { r = 10, y = 20, speed = 0.7, phase = 0, hex = "#f4efe2", beak
 /** A little lit candle in a glass on a pole's end (a lantern on a pole). */
 const lampOnPole = (k, x, z, h, hex = "#ffd070", cap = "#7a5a2a") => { k.S(0.4, h, 0.4, x, 0, z, "#7a5430"); k.S(0.12, 1.0, 0.12, x, h, z, "#5a4a3a"); k.S(1.5, 0.35, 1.5, x, h - 0.9, z, cap); k.L(1.2, 1.4, 1.2, x, h - 2.3, z, hex); k.S(1.5, 0.35, 1.5, x, h - 2.55, z, cap); };
 
+/** A harvest wagon behind the column: a wooden bed with rails, four wheels with pale hubs, a pulling shaft toward the column (-z), and a heaped load. */
+function harvestWagon(k, z) {
+  const WOOD = "#a8703b", PLANK = "#c28a4c", DARK = "#3a2a1c", HUB = "#e8c06a";
+  for (const dz of [-2.6, 2.6]) k.S(8.4, 0.4, 0.5, 0, 1.2, z + dz, DARK); // axles
+  for (const sx of SIDES) for (const dz of [-2.6, 2.6]) { // wheels stick out of the sides: dark rim, pale hub and spokes
+    const x = sx * 4.1; k.S(0.8, 3.4, 3.4, x, 0, z + dz, DARK); k.S(1.7, 1.5, 1.5, x + sx * 0.45, 0.95, z + dz, HUB);
+    k.S(1.0, 0.3, 2.8, x + sx * 0.05, 1.55, z + dz, HUB); k.S(1.0, 2.8, 0.3, x + sx * 0.05, 0.3, z + dz, HUB);
+  }
+  k.S(7.0, 0.6, 8.0, 0, 1.6, z, WOOD); // the bed
+  for (const sx of SIDES) { k.S(0.5, 1.0, 8.0, sx * 3.3, 2.2, z, PLANK); k.S(0.6, 0.5, 8.0, sx * 3.3, 3.4, z, WOOD); } // side boards and top rails
+  k.S(7.0, 1.0, 0.5, 0, 2.2, z + 3.9, PLANK); k.S(7.2, 0.5, 0.6, 0, 3.4, z + 3.9, WOOD); // tailgate
+  k.S(7.0, 1.6, 0.5, 0, 2.2, z - 3.9, PLANK); // front board
+  for (const sx of SIDES) for (const dz of [-3.8, 3.8]) k.S(0.7, 2.4, 0.7, sx * 3.3, 1.6, z + dz, DARK); // corner posts
+  for (const sx of SIDES) k.S(0.5, 0.5, 5.2, sx * 1.2, 1.2, z - 6.3, DARK); // the shaft: two poles toward the column
+  k.S(3.2, 0.5, 0.5, 0, 1.2, z - 8.6, DARK);
+  k.S(6.2, 0.9, 7.2, 0, 2.2, z, "#e0c060"); // hay
+  const pumpkin = (x, zz, w, c) => { k.S(w, w * 0.75, w, x, 3.1, zz, c); k.S(w * 0.8, w * 0.3, w * 0.8, x, 3.1 + w * 0.75, zz, c); k.S(0.5, 0.8, 0.5, x, 3.1 + w * 0.95, zz, "#3d7a3a"); };
+  pumpkin(-1.4, z + 1.9, 2.8, "#e0742a"); pumpkin(1.6, z + 1.2, 2.6, "#d9632a"); pumpkin(0, z - 1.0, 3.0, "#f08a2a"); pumpkin(-1.7, z - 2.0, 2.2, "#e8802a"); pumpkin(1.9, z - 1.9, 2.3, "#d9632a");
+  k.S(1.2, 1.2, 2.2, -0.4, 3.1, z + 3.0, "#f2cf3a"); k.S(0.8, 0.8, 0.8, 0.9, 3.1, z + 3.1, "#d9302a"); k.S(0.8, 0.8, 0.8, -2.4, 3.1, z + 3.3, "#d9302a"); k.S(0.8, 0.8, 0.8, 2.3, 3.1, z + 2.9, "#c8262f"); // squash and apples
+  for (const x of [-2.0, 2.0]) { k.S(0.9, 4.2, 0.9, x, 3.1, z - 3.0, "#e0b84a"); k.S(1.6, 1.2, 1.6, x, 7.3, z - 3.0, "#f0cc5a"); k.S(1.1, 0.4, 1.1, x, 5.0, z - 3.0, "#8a5a2c"); } // wheat sheaves standing up
+}
+
 // the pieces of each banner; `col` colors are the banner's own (flair.js), so decor and cloth always match
 export const BANNER_DECOR = {
   classic: {
@@ -187,7 +209,7 @@ export const BANNER_DECOR = {
   harvest: {
     road(k) { edge(k, {}, 6, (x, z, s, face) => { if ((z / 6 | 0) % 2) { for (let i = -1; i <= 1; i++) { k.S(0.25, 4.2, 0.25, x + i * 0.45, 0, z, "#e0b84a"); k.S(0.55, 1.1, 0.55, x + i * 0.45, 4.0, z, "#f0cc5a"); } k.S(1.6, 0.4, 0.4, x, 1.3, z, "#8a5a2c"); } else { k.S(1.7, 1.6, 1.7, x, 0, z, "#e0742a"); k.S(0.4, 0.7, 0.4, x, 1.6, z, "#3d7a3a"); k.S(1.3, 1.1, 1.3, x, 1.6, z + 1.9, "#d9632a"); } }); },
     proc(k) { for (const [x, z] of [[-9.2, 4], [9.2, 4], [-9.2, 11], [9.2, 11]]) { for (let i = -1; i <= 1; i++) { k.S(0.25, 5.4, 0.25, x + i * 0.5, 0, z, "#e0b84a"); k.S(0.6, 1.3, 0.6, x + i * 0.5, 5.2, z, "#f0cc5a"); } k.S(1.9, 0.5, 0.5, x, 1.6, z, "#8a5a2c"); }
-      k.S(5, 2.0, 3.4, 0, 0, 21, "#a8703b"); for (let i = 0; i < 5; i++) k.S(1.6, 1.6, 1.6, -1.8 + i * 0.9, 2.0, 21 + (i % 2) * 0.6, i % 2 ? "#e0742a" : "#d9632a"); },
+      harvestWagon(k, 21); },
     fx: { kind: "leaf", count: 44, colors: ["#e0742a", "#c8862f", "#d9a02a", "#a8522a"] },
   },
   joseph: {
@@ -203,6 +225,31 @@ export const BANNER_DECOR = {
     proc(k) { for (const s of SIDES) { streamer(k, s * 7.8, 14.0, 4.6, 9, "#e03c45", { ph: s, w: 1.3 }); streamer(k, s * 7.8, 13.0, 4.6, 9, "#ff9a2a", { ph: s + 1, w: 1.0 }); streamer(k, s * 7.8, 12.0, 4.6, 8, "#ffd24c", { ph: s + 2, w: 0.8 }); }
       bird(k, { r: 9, y: 21, phase: 0, speed: 0.8 }); bird(k, { r: 11, y: 19, phase: 3.1, speed: 0.7 }); },
     fx: { kind: "ember", count: 38, colors: ["#e03c45", "#ff9a2a", "#ffd24c"] },
+  },
+  allsaints: {
+    road(k) { // short poles with small colored pennants down both verges, a gold ball on top of each
+      const cols = ["#c8262f", "#2e6fb5", "#3b9a5a", "#7b5ca8", "#e0742a", "#f4efe2", "#d9a82a"];
+      edge(k, {}, 6, (x, z, s) => { k.S(0.3, 4.8, 0.3, x, 0, z, "#7a5430"); k.S(0.2, 1.7, 2.2, x, 2.7, z + 1.1, cols[(z / 6 | 0) % cols.length]); k.S(0.22, 0.4, 2.3, x, 4.0, z + 1.1, "#f5cc53"); k.S(0.6, 0.6, 0.6, x, 4.8, z, "#f5cc53"); }); },
+    proc(k) { // eight small saint banners on poles: a colored cloth, a gold halo disc and a face
+      const cols = ["#c8262f", "#2e6fb5", "#3b9a5a", "#7b5ca8", "#e0742a", "#d9403a", "#1f7a8a", "#f4efe2"];
+      [[-9.5, 2.5], [9.5, 2.5], [-9.5, 7.5], [9.5, 7.5], [-9.5, 12.5], [9.5, 12.5], [-3.6, 22.5], [3.6, 22.5]].forEach(([x, z], i) => {
+        k.S(0.3, 7.6, 0.3, x, 0, z, "#7a5430"); k.S(0.6, 0.6, 0.6, x, 7.6, z, "#f5cc53"); k.S(3.0, 0.3, 0.3, x, 7.2, z, "#f5cc53");
+        k.S(2.6, 3.6, 0.25, x, 3.6, z, cols[i]); k.S(2.6, 0.3, 0.3, x, 3.4, z, "#f5cc53");
+        k.S(1.6, 1.6, 0.3, x, 4.8, z + 0.05, "#f5cc53"); k.S(1.0, 1.0, 0.4, x, 5.0, z + 0.1, "#f4e6d4");
+      }); },
+    fx: { kind: "glint", count: 26, colors: ["#fff3a8", "#ffe270", "#ffffff"] },
+  },
+  rogation: {
+    road(k) { // leafy boughs on poles, and flat furrows of young green on the tarmac's edges
+      edge(k, {}, 6, (x, z, s, face) => { k.S(0.3, 5, 0.3, x, 0, z, "#6b4a2a"); k.S(1.7, 0.8, 1.7, x, 4.8, z, "#3d8742"); k.S(1.4, 0.8, 1.4, x, 5.5, z, "#4c9a55"); k.S(0.8, 0.7, 0.8, x, 6.2, z, "#6aa04c"); k.S(1.0, 0.6, 1.0, x - face * 0.9, 4.2, z, "#4c9a55"); if ((z / 6 | 0) % 2) k.S(0.4, 1.2, 0.4, x, 0, z + 3, "#6aa04c"); });
+      for (const s of SIDES) for (let z = 0; z < 47; z += 12) for (let i = 0; i < 3; i++) k.F(1.0, 8, s * (25.6 + i * 1.5), z + 5, i % 2 ? "#5a9a3c" : "#6b4a2a", 0.2); },
+    proc(k) { // a plain wooden cross with a green wreath behind the column, and leafy boughs carried at its sides
+      k.S(0.9, 9.4, 0.9, 0, 0, 22, "#8a5a2c"); k.S(5.2, 0.9, 0.9, 0, 6.2, 22, "#8a5a2c");
+      for (let i = 0; i < 10; i++) { const a = (i / 10) * Math.PI * 2; k.S(0.9, 0.9, 0.9, Math.cos(a) * 2.3, 6.2 + Math.sin(a) * 2.3, 22, i % 2 ? "#4c9a55" : "#3d8742"); }
+      k.S(0.6, 0.6, 0.6, 0, 8.6, 22, "#f4efe2"); k.S(0.6, 0.6, 0.6, 2.3, 6.4, 22, "#f4efe2");
+      for (const [x, z] of [[-9.4, 3.5], [9.4, 3.5], [-9.4, 10.5], [9.4, 10.5]]) carried(k, x, z, 6, (cx, h, cz) => { k.S(2.2, 0.9, 2.2, cx, h, cz, "#3d8742"); k.S(1.6, 0.9, 1.6, cx, h + 0.8, cz, "#4c9a55"); k.S(0.9, 0.8, 0.9, cx, h + 1.6, cz, "#6aa04c"); }, "#6b4a2a");
+      for (const s of SIDES) { streamer(k, s * 7.8, 13.6, 4.6, 7, "#3d8742", { ph: s }); streamer(k, s * 7.8, 12.6, 4.6, 7, "#96bd68", { ph: s + 1 }); } },
+    fx: { kind: "leaf", count: 34, colors: ["#4c9a55", "#6aa04c", "#96bd68", "#2f7a3c"] },
   },
 };
 export const BANNER_IDS = Object.keys(BANNER_DECOR);

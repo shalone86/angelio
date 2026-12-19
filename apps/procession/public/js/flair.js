@@ -1,6 +1,6 @@
 // Earnable 3D outfits & procession banner flair for Procession! (apps/procession).
 // Parish Standard ("classic") is the starter style; 9 more unlock via road milestones & 3-star routes; 4 open by themselves in their
-// season (Christmas, Easter, Advent, Lent: `season`) and can be earned for keeps; 6 more are earned with road goals.
+// season (Christmas, Easter, Advent, Lent: `season`) and can be earned for keeps; 8 more are earned with road goals (22 in all).
 // Each banner also dresses the road (decor-banners.js, same id) and has an `img` tile for the picker (flair-img.js).
 // Pure data + lookup (no DOM): used by app.js, road.js, kit/unlocks.js, and test/flair.test.js.
 import { christmasSeason, easterSeason, adventSeason, lentSeason } from "./season.js";
@@ -612,6 +612,46 @@ export const FLAIR = [
       lightColor: "#ffb070",
       banner: { style: "pennant", pole: "#7a5430", trim: "#ff9a2a", cloth: "#c8262f", accent: "#ffd24c", emblem: "star", finial: "spear", fringe: "#ffd24c", ribbon: "#ff9a2a" },
       crew: { shirt: "#c8262f", dress: "#e03c45", belt: "#ffd24c", vestment: "#c8262f", ring: "#ff9a2a", voxelMap: { "#111111": "#8f1922", "#3399cc": "#ffd24c", "#000011": "#8f1922", "#dddddd": "#fff3d1" }, accessory: "cape", accColor: "#e03c45", accTrim: "#ffd24c" },
+    },
+  },
+  {
+    id: "allsaints",
+    category: "flair",
+    name: "All Saints",
+    short: "Saints",
+    icon: "😇",
+    swatch: "linear-gradient(145deg, #fbf6e6 0%, #f5cc53 52%, #c8262f 100%)",
+    goal: { title: "Many Saints", text: "Clear 30 full goose flocks", stat: "flocks", target: 30 },
+    blurb: "White and gold banners, and many little saint banners in every color, each with a gold halo, carried all along the road.",
+    say: "All Saints! Lots of little saint banners in white and gold.",
+    scene: {
+      vestment: "#fbf6e6",
+      serverShirt: "#d9a82a",
+      laneColor: "#f5cc53",
+      laneTrim: "#fbf6e6",
+      lightColor: "#fff0b0",
+      banner: { style: "gonfalon", pole: "#d9a82a", trim: "#f5cc53", cloth: "#fbf6e6", accent: "#d9a82a", emblem: "star", finial: "cross", fringe: "#f5cc53", ribbon: "#f5cc53" },
+      crew: { shirt: "#d9a82a", dress: "#fbf6e6", belt: "#f5cc53", vestment: "#fbf6e6", ring: "#f5cc53", voxelMap: { "#111111": "#b88a1a", "#3399cc": "#f5cc53", "#000011": "#b88a1a", "#dddddd": "#ffffff" }, accessory: "sash", accColor: "#f5cc53", accTrim: "#fbf6e6" },
+    },
+  },
+  {
+    id: "rogation",
+    category: "flair",
+    name: "Rogation Days",
+    short: "Rogation",
+    icon: "🌱",
+    swatch: "linear-gradient(145deg, #2f6b3a 0%, #3a8a3a 50%, #96bd68 100%)",
+    goal: { title: "Blessed Fields", text: "Steer past 200 hazards cleanly", stat: "dodges", target: 200 },
+    blurb: "Green banners, leafy boughs on poles, sprouting fields beside the road and a plain wooden cross with a green wreath.",
+    say: "Rogation Days! Green boughs, a wooden cross and sprouting fields.",
+    scene: {
+      vestment: "#3a8a3a",
+      serverShirt: "#6e4e32",
+      laneColor: "#96bd68",
+      laneTrim: "#f2e8cf",
+      lightColor: "#e8f0b0",
+      banner: { style: "gonfalon", pole: "#7a5430", trim: "#d4c07a", cloth: "#3a8a3a", accent: "#f4efe2", emblem: "cross", finial: "cross", fringe: "#96bd68", ribbon: "#96bd68" },
+      crew: { shirt: "#3a8a3a", dress: "#2f6b3a", belt: "#f2e8cf", vestment: "#3a8a3a", ring: "#96bd68", voxelMap: { "#111111": "#2a6a2c", "#3399cc": "#96bd68", "#000011": "#2a6a2c", "#dddddd": "#f4efe2" }, accessory: "sash", accColor: "#96bd68", accTrim: "#2f6b3a" },
     },
   },
 ];

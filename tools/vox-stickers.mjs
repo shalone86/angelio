@@ -14,6 +14,7 @@ import { gardenVox } from "../hub/public/games/diorama/garden-props.js";
 import { churchVox } from "../hub/public/games/diorama/church-props.js";
 import { kitchenVox } from "../hub/public/games/diorama/kitchen-props.js";
 import { matchVox } from "../hub/public/games/diorama/match-props.js";
+import { processionVox } from "../hub/public/games/diorama/procession-props.js";
 import { carryVox } from "../hub/public/js/carry-props.js";
 import { PIECES } from "../hub/public/games/diorama/catalog.js";
 import { PUBLISHED_VARIATIONS } from "../hub/public/js/published-variations.js";
@@ -119,6 +120,22 @@ export const KITCHEN_STICKERS = [
 ];
 // Saints Match's table things, made in code (hub/public/games/diorama/match-props.js) until he uploads his.
 // The crib, Advent wreath, Christmas tree, bells, lamb, egg, lantern, candles and book are already diorama pieces: not made twice.
+// Procession!'s road things, made in code (hub/public/games/diorama/procession-props.js) until he uploads his.
+export const PROCESSION_STICKERS = [
+  { slug: "procession-market-stall", kind: "market-stall", name: "Market Stall" },
+  { slug: "procession-market-crates", kind: "market-crates", name: "Market Crates" },
+  { slug: "procession-garland-gate", kind: "garland-gate", name: "Garland Gate" },
+  { slug: "procession-iron-arch", kind: "iron-arch", name: "Bridge Arch" },
+  { slug: "procession-lantern-string", kind: "lantern-string", name: "Lantern String" },
+  { slug: "procession-feast-flag", kind: "feast-flag", name: "Feast Flag" },
+  { slug: "procession-canopy", kind: "canopy", name: "Procession Canopy" },
+  { slug: "procession-mary-float", kind: "mary-float", name: "Mary's Float" },
+  { slug: "procession-luminarias", kind: "luminarias", name: "Luminarias" },
+  { slug: "procession-flower-carpet", kind: "flower-carpet", name: "Flower Carpet" },
+  { slug: "procession-tilma", kind: "tilma", name: "Tilma Standard" },
+  { slug: "procession-lily-staff", kind: "lily-staff", name: "Lily Staff" },
+  { slug: "procession-icon-standard", kind: "icon-standard", name: "Icon Standard" },
+];
 export const MATCH_STICKERS = [
   { slug: "match-lighthouse", kind: "lighthouse", name: "Lighthouse" },
   { slug: "match-sailboat", kind: "sailboat", name: "Sailboat" },
@@ -298,6 +315,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const { size, voxels } = matchVox(c.kind);
     writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
   }
+  for (const c of PROCESSION_STICKERS) {
+    const { size, voxels } = processionVox(c.kind);
+    writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
+  }
   for (const c of CARRY_STICKERS) {
     const { size, voxels } = carryVox(c.kind);
     writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
@@ -306,5 +327,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const bytes = readFileSync(join(ROOT, "hub", "public", "studio", "variations", `${v.file}.vox`));
     writeFileSync(join(OUT_DIR, `${v.slug}.svg`), renderVoxSvg(bytes, { name: v.name, look: v.look }), "utf8");
   }
-  console.log(`Generated ${VOX_MANIFEST.length + foods.length + BELFRY_STICKERS.length + GARDEN_STICKERS.length + CHURCH_STICKERS.length + KITCHEN_STICKERS.length + MATCH_STICKERS.length + CARRY_STICKERS.length + PORTER_STICKERS.length + CANDLE_STICKERS.length + CHEF_STICKERS.length} voxel stickers in ${OUT_DIR}`);
+  console.log(`Generated ${VOX_MANIFEST.length + foods.length + BELFRY_STICKERS.length + GARDEN_STICKERS.length + CHURCH_STICKERS.length + KITCHEN_STICKERS.length + MATCH_STICKERS.length + PROCESSION_STICKERS.length + CARRY_STICKERS.length + PORTER_STICKERS.length + CANDLE_STICKERS.length + CHEF_STICKERS.length} voxel stickers in ${OUT_DIR}`);
 }

@@ -410,4 +410,10 @@ export const GROW_PROPS = [
   { need: 533, items: ["vox:match-quill-inkwell", "vox:match-pilgrim-staff", "vox:match-signpost"] },
   { need: 535, items: ["vox:match-turtle", "vox:match-corn", "vox:match-pumpkins"] },
   { need: 537, items: ["vox:match-egg-basket", "vox:match-ashes-bowl"] },
+  // Procession!'s road things, baked from the voxels (tools/vox-stickers.mjs)
+  { need: 539, items: ["vox:procession-market-stall", "vox:procession-market-crates", "vox:procession-garland-gate"] },
+  { need: 541, items: ["vox:procession-iron-arch", "vox:procession-lantern-string", "vox:procession-feast-flag"] },
+  { need: 543, items: ["vox:procession-canopy", "vox:procession-mary-float", "vox:procession-luminarias"] },
+  { need: 545, items: ["vox:procession-flower-carpet", "vox:procession-tilma", "vox:procession-lily-staff"] },
+  { need: 547, items: ["vox:procession-icon-standard"] },
 ];

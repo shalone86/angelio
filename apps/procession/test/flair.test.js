@@ -23,8 +23,8 @@ function withMemStorage(fn) {
   }
 }
 
-test("FLAIR defines 20 unique banner flair & crew outfit styles covering milestones, seasons and all 5 routes", () => {
-  assert.equal(FLAIR.length, 20);
+test("FLAIR defines 22 unique banner flair & crew outfit styles covering milestones, seasons and all 5 routes", () => {
+  assert.equal(FLAIR.length, 22);
   assert.equal(FLAIR[0].id, "classic");
   assert.equal(FLAIR[0].starter, true);
   assert.equal(flairById("missing").id, "classic");
@@ -96,14 +96,14 @@ test("sw.js precaches flair.js + kit/unlocks.js and road.js / app.js wire flair 
   }
 });
 
-test("the first 10 banners keep their ids and how they are earned; 4 more open in their season; 6 more are earned with road goals", () => {
+test("the first 10 banners keep their ids and how they are earned; 4 more open in their season; 8 more are earned with road goals", () => {
   assert.deepEqual(FLAIR.slice(0, 10).map((f) => f.id), ["classic", "marian", "swift", "flocks", "streak", "feast", "market", "river", "vigil", "byzantine"]);
   const goals = Object.fromEntries(FLAIR.slice(1, 10).map((f) => [f.id, JSON.stringify(f.goal)]));
   assert.equal(goals.marian, JSON.stringify({ title: "Way Clearer", text: "Clear 60 road hazards", stat: "fixes", target: 60 }));
   assert.equal(goals.byzantine, JSON.stringify({ title: "Feast Champion", text: "Get 3★ in Feast Procession", stage: "endless", stars: 3 }));
   const seasonal = FLAIR.filter((f) => f.season);
   assert.deepEqual(seasonal.map((f) => f.id), ["christmas", "easter", "advent", "lent"]);
-  assert.deepEqual(FLAIR.slice(14).map((f) => f.id), ["corpus", "francis", "guadalupe", "harvest", "joseph", "pentecost"]);
+  assert.deepEqual(FLAIR.slice(14).map((f) => f.id), ["corpus", "francis", "guadalupe", "harvest", "joseph", "pentecost", "allsaints", "rogation"]);
   const stats = new Set(["fixes", "dodges", "flocks", "bestStreak"]);
   for (const f of FLAIR.slice(10)) assert.ok(stats.has(f.goal?.stat) && f.goal.target > 0, `${f.id}: earn it with a stat the game already counts`);
   const d = (y, m, day) => new Date(y, m, day);
@@ -134,5 +134,5 @@ test("every banner has a picture tile (img) for the picker: a small SVG data URL
     assert.ok(svg.startsWith("<svg") && svg.includes(f.scene.banner.cloth), `${f.id}: the tile isn't drawn in its cloth color`);
     assert.ok(f.img.length < 9000, `${f.id}: the tile is ${f.img.length} bytes`);
   }
-  assert.equal(new Set(FLAIR.map((f) => f.img)).size, 20);
+  assert.equal(new Set(FLAIR.map((f) => f.img)).size, 22);
 });
