@@ -1,7 +1,12 @@
 # Candle Rack: styles, church decor and helpers (started Dec 18, 2026)
 
-**Status:** audit done, build starting on branch `claude/intelligent-mendel-zw4z4h`. Nothing on main.
-**Next step:** build (below), then a before/after review page like Porter's (`docs/wip/porter-review/`), wait for his answers, ask before main.
+**Status (Dec 19):** built on branch `claude/intelligent-mendel-zw4z4h`, NOT on main. `npm test`: all 24 pass. Waiting for his answers on the review page:
+https://claude.ai/artifact/WYo3pCBWnAE8pzc97ZWrYg (artifact `ef4974d7-7f14-4941-82c0-15b41278f9d9`, version `1797641139-f6b9`; source `docs/wip/candles-review/`,
+`node docs/wip/candles-review/build.mjs docs/wip/candles-review/dist origin/main`, then publish every file in `dist/`).
+**Next step:** apply his answers, then ask before pushing to main (merge main first, set sw VERSIONs above both).
+**Built:** 20 styles that decorate the church (`decor.js`, `decor-kit.js`, `decor-props.js`, `rack-shapes.js`), Your helper (8, `helpers.js`, perks in `game.js`),
+six more people who pray (`pray-*`), one-row pickers. New people are on the checklist, diorama and stickers; the decor props (tree, crib, Mary, wreath, grotto…) are not yet.
+**Not checked:** a full round with a chosen helper, perks timed in the browser, a real phone, 10 styles in the Byzantine church and 14 in the chapel by eye.
 
 ## What's there now (`candles-before.png`: the 10 styles, in order)
 
