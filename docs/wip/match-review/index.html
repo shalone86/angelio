@@ -320,8 +320,14 @@ window.fetch = (u, o) => {
   const s = String(u?.url ?? u), m = s.match(/\/api\/art(\/vox)?(?:\?(.*))?$/);
   if (!m) return realFetch(u, o);
   if (!m[1]) return realFetch("./models/catalog.json");
-  return realFetch(`./models/${new URLSearchParams(m[2]).get("slug")}.vox`);
+  // (the page host serves no .vox files: the models travel packed in one JSON file, base64)
+  return (PACK ||= realFetch("./models/models.json").then((r) => r.json())).then((p) => {
+    const b = p[new URLSearchParams(m[2]).get("slug")];
+    if (!b) return new Response("", { status: 404 });
+    return new Response(Uint8Array.from(atob(b), (c) => c.charCodeAt(0)).buffer, { headers: { "content-type": "application/octet-stream" } });
+  });
 };
+let PACK = null;
 let code = null, OLDT = new Set(), TABLES = [], DESIGNS = [], HELPERS = [], stageById = () => ({ name: "?" });
 const cssText = {};
 const portraits = { before: null, after: null };

@@ -36,7 +36,8 @@ put("after/phone.css", scope(cssFor((f) => fs.readFileSync(path.join(repo, APP, 
 
 // his saint models, only the 36 the game uses; the page answers the game's /api/art calls from these
 const slugs = [...fs.readFileSync(path.join(repo, JS, "saints.js"), "utf8").matchAll(/slug: "(saint-[a-z0-9-]+)"/g)].map((m) => m[1]);
-const VAR = path.join(repo, "hub/public/studio/variations"), catalog = {};
-for (const s of slugs) { put(`models/${s}-idle.vox`, fs.readFileSync(path.join(VAR, `${s}-idle.vox`))); catalog[`${s}-idle`] = { saved: "1", fps: 4 }; }
+const VAR = path.join(repo, "hub/public/studio/variations"), catalog = {}, pack = {};
+for (const s of slugs) { pack[`${s}-idle`] = fs.readFileSync(path.join(VAR, `${s}-idle.vox`)).toString("base64"); catalog[`${s}-idle`] = { saved: "1", fps: 4 }; }
 put("models/catalog.json", JSON.stringify({ voxels: catalog }));
+put("models/models.json", JSON.stringify(pack)); // (one packed file: the page host serves no .vox)
 console.log("built", out, slugs.length, "saint models;", "before files:", [...b.keys()].join(" "), "| after-only:", [...a.keys()].filter((k) => !b.has(k)).join(" "));
