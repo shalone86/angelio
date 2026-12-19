@@ -314,7 +314,7 @@
     // the cast: his characters. Stand-ins are built here only until his <body>-poses.vox files are loaded instead.
     const cast = {};
     for (const [name, c] of Object.entries(lesson.stage.cast || {})) {
-      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { halo: c.halo, glow }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
+      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { halo: c.halo, glow, eyes: c.look?.eyes ?? "#0066ff" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
       const mark = set.marks[c.mark];
       fig.group.position.set(...mark.pos);
       fig.group.rotation.y = mark.face ?? 0;
@@ -323,7 +323,7 @@
     }
     // people in an away scene (`stage.away.<name>.cast`): his characters there, on that scene's marks (`lie: true` lies down)
     for (const a of Object.values(away)) for (const [name, c] of Object.entries(a.spec.cast || {})) {
-      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { halo: c.halo, glow }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
+      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { halo: c.halo, glow, eyes: c.look?.eyes ?? "#0066ff" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
       a.scene.add(fig.group); glowFigure(THREE, fig, c.glow);
       cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids };
     }
@@ -340,6 +340,8 @@
       throw new Error(`No camera shot "${name}" in this set.`);
     }
 
+    // `head:` words: subtle on purpose (his note, Dec 19: "subtle head turns, looking up and down as it fits")
+    const HEADS = { ahead: [0, 0], up: [-0.38, 0], down: [0.3, 0], left: [0, 0.5], right: [0, -0.5], "up-left": [-0.3, 0.4], "up-right": [-0.3, -0.4], "down-left": [0.25, 0.4], "down-right": [0.25, -0.4], nod: [0.18, 0] };
     const WAYS = new WeakMap(); // each walk cue's way, per person (walkWay)
     /** Where each actor is at time t, and its pose: walks are worked out from their cues, in order. */
     function actorAt(name, t) {
@@ -347,6 +349,7 @@
       const M = a.marks;
       let pos = M[a.home].pos.slice(), face = M[a.home].face ?? 0, pose = a.spec.pose || "stand", prev = pose, poseAt = -9, walk = null;
       let tilt = 0, tiltFrom = 0, tiltAt = -9;
+      let head = [0, 0], headFrom = [0, 0], headAt = -9;                 // `head:` on a cue: only the head moves (HEADS, or [tip, turn])
       for (const c of tl.cues) {
         if (c.t > t) break;
         const v = c[name];
@@ -354,6 +357,8 @@
         if (typeof v === "string") { prev = pose; pose = v; poseAt = c.t; continue; }
         if (v.pose) { prev = pose; pose = v.pose; poseAt = c.t; }
         if (v.tilt != null) { tiltFrom = tilt; tilt = v.tilt; tiltAt = c.t; }
+        if (v.head != null) { const k = smooth((c.t - headAt) / 0.5); headFrom = [lerp(headFrom[0], head[0], k), lerp(headFrom[1], head[1], k)]; head = HEADS[v.head] ?? (Array.isArray(v.head) ? v.head : [0, 0]); headAt = c.t; }
+        else if (v.walk && (head[0] || head[1])) { headFrom = head; head = [0, 0]; headAt = c.t; }     // walking: eyes front again
         else if (v.walk && tilt !== 0) { tiltFrom = tilt; tilt = 0; tiltAt = c.t; }
         if (v.walk) {
           const to = M[v.walk], from = pos;
@@ -373,7 +378,8 @@
           else { pos = to.pos.slice(); face = to.face ?? heading; }
         }
       }
-      return { pos, face, pose, prev, poseAt, walk, tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)) };
+      const hk = smooth((t - headAt) / 0.5);
+      return { pos, face, pose, prev, poseAt, walk, tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
     }
 
     /** Everything that depends on t (and only on t). */
@@ -457,6 +463,7 @@
         a.group.rotation.x = s.tilt || 0;
         a.group.scale.setScalar(vis < 1 ? 0.5 + 0.5 * smooth(vis) : 1);
         a.pose(s.pose, clamp((t - s.poseAt) / 0.35), s.walk, idle, s.prev);
+        if (a.setHead) a.setHead(s.head[0] + (a.spec.head === false ? 0 : Math.sin(idle * 0.5 + a.group.id) * 0.03), s.head[1] + (a.spec.head === false ? 0 : Math.sin(idle * 0.31 + a.group.id * 1.7) * 0.07));   // and a tiny slow sway, so nobody is a statue
         if (a.censer) (a.smoke ??= smoke(THREE, a)).tick(t);          // incense from his censer
       }
       // glows always face the camera
@@ -637,6 +644,26 @@
     const l = new THREE.PointLight(color, 0.9, 1.6, 2); l.position.y = 0.25; fig.group.add(l);
   }
 
+  /** The head of one frame: { head, body, neck, mid } (cells; the neck's height and the head's middle front to back), or
+   *  null when his eyes can't be told apart (no eye color given, or it is used for much more than two eyes). */
+  function splitHead(cells, eyes, big = 1) {
+    const e = String(eyes || "").toLowerCase(); if (!e) return null;
+    const topAll = Math.max(...cells.map((c) => c[1]));
+    const eyeCells = cells.filter((c) => String(c[3]).toLowerCase() === e && c[1] > topAll - 7 * big);
+    if (!eyeCells.length || eyeCells.length > 4 * big * big) return null;
+    const top = Math.max(...eyeCells.map((c) => c[1])) + 2 * big, neck = top - 3.5 * big, key = (c) => `${c[0]},${c[1]},${c[2]}`;
+    const above = new Map(cells.filter((c) => c[1] > neck).map((c) => [key(c), c])), inHead = new Set(), todo = eyeCells.map(key).filter((k) => above.has(k));
+    while (todo.length) {
+      const k = todo.pop(); if (inHead.has(k)) continue; inHead.add(k);
+      const [x, y, z] = k.split(",").map(Number);
+      for (const [dx, dy, dz] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { const n = `${x + dx},${y + dy},${z + dz}`; if (above.has(n) && !inHead.has(n)) todo.push(n); }
+    }
+    const head = cells.filter((c) => inHead.has(key(c))), body = cells.filter((c) => !inHead.has(key(c)));
+    if (!head.length || !body.length) return null;
+    const zs = head.map((c) => c[2]);
+    return { head, body, neck, mid: (Math.min(...zs) + Math.max(...zs)) / 2 };
+  }
+
   function voxFigure(THREE, cells, name, size = 1, lie = false, poses = {}, opts = {}) {
     const frames = (Array.isArray(cells[0]?.[0]) ? cells : [cells]).filter((f) => f.length);
     const group = new THREE.Group(), body = new THREE.Group(); group.add(body);
@@ -664,11 +691,22 @@
       const haloCells = haloCol ? f.filter((c) => String(c[3]).toLowerCase() === haloCol) : [];
       const bodyCells = haloCells.length ? f.filter((c) => String(c[3]).toLowerCase() !== haloCol) : f;
       const drawCells = bodyCells.length ? bodyCells : f;
-      const mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0xffffff }), drawCells.length);
+      // The head turns on its own (his trick from the Jesse scenes, docs/3d-tricks.md): everything above the neck that is
+      // joined to his eyes (hair, a hat, a beard's top row), never a staff beside it. Found in each frame, so a bowed or
+      // seated frame turns its own head. No eyes found (or a lying figure): the head stays part of the body.
+      const split = lie ? null : splitHead(drawCells, opts.eyes, tall > 12 ? 2 : 1);
+      const torso = split ? split.body : drawCells;
+      const mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0xffffff }), torso.length);
+      if (split) {
+        const hm = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0xffffff }), split.head.length), piv = new THREE.Group();
+        piv.position.set(0, split.neck * V, split.mid * V);
+        split.head.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, (y - split.neck) * V, (z - split.mid) * V); hm.setMatrixAt(j, m4); hm.setColorAt(j, col.set(c)); });
+        hm.castShadow = true; hm.receiveShadow = true; piv.add(hm); mesh.add(piv); mesh.userData.headPivot = piv;
+      }
       if (hand.length) mesh.userData.hand = [0, 1, 2].map((k) => hand.reduce((a, c) => a + c[k], 0) / hand.length * V);
       const cen = f0.find((c) => c[5] === 1);                         // his censer voxel (three.mjs marks it): the smoke's source
       if (cen) mesh.userData.censer = [cen[0] * V, (cen[1] + 0.6) * V, cen[2] * V];
-      drawCells.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, y * V, z * V); mesh.setMatrixAt(j, m4); mesh.setColorAt(j, col.set(c)); });
+      torso.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, y * V, z * V); mesh.setMatrixAt(j, m4); mesh.setColorAt(j, col.set(c)); });
       mesh.castShadow = true; mesh.receiveShadow = true; mesh.visible = i === 0; body.add(mesh);
       if (haloCells.length && bodyCells.length) {
         const hMesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({
@@ -734,7 +772,9 @@
     // incense: the middle of where his censer swings, in the body's own space (one steady column, not one per swing)
     const cens = meshes.map((m) => m.userData.censer).filter(Boolean);
     const censer = cens.length ? new THREE.Vector3(...[0, 1, 2].map((k) => cens.reduce((a, c) => a + c[k], 0) / cens.length)) : null;
-    return { group, pose, head, hand: handSpot, standIn: false, label: name, censer, V };
+    /** Turn only the head: rx tips it (minus looks up, plus bows), ry turns it (plus is to his own left). */
+    function setHead(rx, ry) { for (const m of all) if (m.userData.headPivot) m.userData.headPivot.rotation.set(rx, ry, 0); }
+    return { group, pose, head, setHead, hand: handSpot, standIn: false, label: name, censer, V };
   }
 
   // Incense smoke (like the Candle Rack game's): soft gray-white puffs rise from a censer, spread and fade. Worked out from

@@ -202,8 +202,8 @@ sections:
       family shares a meal, helps each other, and forgives, you are living a little bit like the Trinity!
     cues:
       - { at: 0, camera: picture }
-      - { at: When your family, go: family, camera: wide }
-      - { at: helps each other, camera: close, light: family.love }
+      - { at: When your family, go: family, camera: wide, kid-home: { head: right }, sis-home: { head: left } }   # the little ones look to Grandpa and big sister at the ends (left/right are their own)
+      - { at: helps each other, camera: close, light: family.love, dad-home: { head: left }, mom-home: { head: right }, kid-home: { head: up-left }, sis-home: { head: up-right } }   # Mom and Dad turn to each other, the children look up at them
 
   - id: teach
     say: >-
