@@ -9,7 +9,7 @@
 //   SETS["latin-confirmation"]  the chrism on a small table at the steps. Marks: bishop, candidate, sponsor. Shot: chrism.
 //   SETS["east-baptism"]        the brass font before the tetrapod, three candles on its rim. Marks: priest-font,
 //                               godparent, parent-l, parent-r. Shots: font, font-wide. Part `font.water`.
-//   SETS["east-confession"]     a stand with the Gospel book and the cross, before the icons. Marks: penitent, confessor.
+//   SETS["east-confession"]     a stand with the Gospel book and the cross, before the icon of Christ (right of the royal doors). Marks: penitent, confessor.
 //                               Shot: confession.
 //   SETS["east-crowning"]       the white cloth before the tetrapod and a small table with the two crowns. Marks: bride,
 //                               groom, wed-priest, crowns. Shots: crowning, couple. Put PROPS["east-crowns"] at mark
@@ -187,24 +187,24 @@
 
   SETS["east-confession"] = function (THREE, scene, opts = {}) {
     const base = SETS["byzantine-church"](THREE, scene, opts);
-    const box = boxer(THREE, scene), ax = -1.6, az = -1.95;
+    const box = boxer(THREE, scene), ax = 1.65, az = -1.2;   // before the icon of Christ, right of the royal doors (his note, Dec 19), this side of its candle stand
     // the stand (analogion) under a red and gold cloth, its top sloped, with the Gospel book and the blessing cross
     box(0.5, 0.95, 0.4, "#8a2a32", ax, 0.475, az); box(0.52, 0.06, 0.42, GOLD2, ax, 0.05, az + 0.001); box(0.52, 0.05, 0.42, GOLD2, ax, 0.9, az + 0.001);
     box(0.06, 0.34, 0.012, GOLD, ax, 0.5, az + 0.207, { cast: false }); box(0.2, 0.06, 0.012, GOLD, ax, 0.56, az + 0.208, { cast: false });
     box(0.56, 0.04, 0.46, WOOD2, ax, 1.02, az + 0.02, { rx: 0.32 }); box(0.6, 0.02, 0.5, "#8a2a32", ax, 1.045, az + 0.025, { rx: 0.32, cast: false });
     box(0.24, 0.05, 0.3, GOLD, ax - 0.1, 1.085, az + 0.03, { rx: 0.32 }); box(0.1, 0.012, 0.14, "#b0222c", ax - 0.1, 1.118, az + 0.04, { rx: 0.32, cast: false });   // the Gospel book
     box(0.05, 0.025, 0.24, "#d8dce4", ax + 0.16, 1.075, az + 0.03, { rx: 0.32 }); box(0.14, 0.025, 0.05, "#d8dce4", ax + 0.16, 1.09, az - 0.02, { rx: 0.32 });       // the cross
-    box(0.04, 1.0, 0.04, GOLD2, ax + 0.55, 0.5, az - 0.1); box(0.12, 0.03, 0.12, GOLD2, ax + 0.55, 0.015, az - 0.1); box(0.035, 0.22, 0.035, "#fbf6ea", ax + 0.55, 1.11, az - 0.1);   // a candle beside it
-    const f = flameOf(THREE, box, ax + 0.55, 1.25, az - 0.1);
-    const l = new THREE.PointLight("#ffd08a", 0.5, 3, 1.4); l.position.set(ax + 0.3, 1.5, az + 0.4); scene.add(l);
+    box(0.04, 1.0, 0.04, GOLD2, ax - 0.55, 0.5, az - 0.1); box(0.12, 0.03, 0.12, GOLD2, ax - 0.55, 0.015, az - 0.1); box(0.035, 0.22, 0.035, "#fbf6ea", ax - 0.55, 1.11, az - 0.1);   // a candle beside it
+    const f = flameOf(THREE, box, ax - 0.55, 1.25, az - 0.1);
+    const l = new THREE.PointLight("#ffd08a", 0.5, 3, 1.4); l.position.set(ax - 0.3, 1.5, az + 0.4); scene.add(l);
     return {
       ...base,
       marks: {
         ...base.marks,
-        penitent: { pos: [-1.6, 0, -1.1], face: Math.PI },                 // before the stand, facing the icons
-        confessor: { pos: [-2.75, 0, -1.45], face: 1.15 },                 // the priest, standing beside, turned toward him
+        penitent: { pos: [1.65, 0, -0.4], face: Math.PI },                 // before the stand, facing the icon of Christ
+        confessor: { pos: [2.85, 0, -0.8], face: -1.15 },                  // the priest, standing beside, turned toward him (leave row1-c and row1-d empty)
       },
-      shots: { ...base.shots, confession: { pos: [-0.2, 1.6, 0.9], look: [-1.9, 0.95, -1.7] }, gospel: { pos: [-1.2, 1.6, -0.9], look: [-1.6, 1.0, -1.95] } },
+      shots: { ...base.shots, confession: { pos: [-0.3, 1.7, 1.3], look: [1.9, 0.95, -1.4] }, gospel: { pos: [1.2, 1.6, -0.1], look: [1.65, 1.0, -1.2] } },
       solids: [...base.solids, [ax, az, 0.55, 0.45, 1.1]], solidNames: [...base.solidNames, "the Gospel stand"],
       tick(t, idle) { if (base.tick) base.tick(t, idle); f.scale.y = 1 + Math.sin(idle * 10) * 0.18; },
     };

@@ -61,3 +61,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
   Nothing planed smooth or painted (the house at Nazareth).
 - When the story has people asleep, everyone there sleeps (Mary and the Child too, not standing by). Joseph sleeps
   apart from Mary, on his own mat, as her guardian: never side by side.
+- Byzantine confession is before the icon of Christ, on the right of the royal doors (never the left side).
