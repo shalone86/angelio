@@ -949,6 +949,7 @@ export const CHECKLISTS = [
       { slug: "child-kneel-out", label: "Child kneeling, arms straight out", size: [16, 24], download: "variation:child-kneel-out" },
       { slug: "child-girl-kneel-forward", label: "Girl kneeling, hands forward", size: [16, 24], download: "variation:child-girl-kneel-forward" },
       { slug: "child-girl-kneel-up-front", label: "Girl kneeling, hands up in front", size: [16, 24], download: "variation:child-girl-kneel-up-front" },
+      { slug: "child-girl-kneel-out", label: "Girl kneeling, arms straight out", size: [16, 24], download: "variation:child-girl-kneel-out" },
       { slug: "mary-walk", label: "Mary walking", size: [16, 24], download: "variation:mary-walk" },
       { slug: "mary-kneel", label: "Mary praying", size: [16, 24], download: "variation:mary-kneel" },
       { slug: "joseph-walk", label: "Joseph walking", size: [16, 24], download: "variation:joseph-walk" },

@@ -5,7 +5,7 @@ what exists. Made by `node tools/asset-list.mjs` (don't edit by hand); the Studi
 (angelio.org/studio/assets/). Each line: `slug`: name (how it's made; where it's used). "Not made yet" means a game or
 lesson wants it and uses a stand-in until it's made.
 
-## Characters (664)
+## Characters (665)
 
 - `abbot-idle`: The visiting abbot, standing (not made yet; Monastery Porter)
 - `abbot-walk`: The visiting abbot, walking (not made yet; Monastery Porter)
@@ -76,6 +76,7 @@ lesson wants it and uses a stand-in until it's made.
 - `child-girl-idle`: Child (girl), standing (his voxel model; Candle Rack, Convent Kitchen, Lesson: Is Christmas Really Jesus' Birthday? (celebrate-3d), Lesson: The Days After Christmas (celebrate-3d), Lesson: What Is Advent? (celebrate-3d), Lesson: What Is Christmas? (celebrate-3d), Lesson: What Is Epiphany? (celebrate-3d), Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is Philip's Fast? (celebrate-3d), Lesson: What Is Theophany? (celebrate-3d), Lesson: What Is a Jesse Tree? (celebrate-3d), Lesson: What Is the Christmas Vigil? (celebrate-3d), Lesson: What Is the Trinity? (believe-3d), Lesson: Who Is God? (believe-3d), Lesson: Who Is Saint Nicholas? (celebrate-3d), Procession!, Voxel Diorama, Watch & Sing)
 - `child-girl-kneel`: Child (girl), kneeling to pray (his voxel model; Candle Rack, Sticker World, Voxel Diorama, Watch & Sing)
 - `child-girl-kneel-forward`: Girl kneeling, hands forward (voxel variation; not used yet)
+- `child-girl-kneel-out`: Girl kneeling, arms straight out (voxel variation; not used yet)
 - `child-girl-kneel-up-front`: Girl kneeling, hands up in front (voxel variation; not used yet)
 - `child-girl-poses`: Poses: the girl (his voxel model; Voxel Diorama)
 - `child-girl-sit`: Child (girl), sitting in a pew (not made yet; Mass Usher)

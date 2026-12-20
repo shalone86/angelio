@@ -2198,8 +2198,8 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "joseph-asleep": lambda: lying(joseph_idle), "mary-asleep": lambda: lying(mary_idle),
           "jesus-risen-idle": jesus_risen_idle, "jesus-crucified": lambda: crucified("man-beard-idle", blood=True, halo=True),
           **{f"{b}-kneel-{p}": (lambda b=b, p=p: kneel_pray(b, p)) for b in ("man", "man-beard", "woman", "child") for p in HIS_PRAYER},
-          # the girl: only the two poses her side hair does not cover (his note, Dec 20)
-          "child-girl-kneel-forward": lambda: kneel_pray("child-girl", "forward"), "child-girl-kneel-up-front": lambda: kneel_pray("child-girl", "up-front"),
+          # the girl: no arms raised, her side hair covers it (his note, Dec 20)
+          "child-girl-kneel-forward": lambda: kneel_pray("child-girl", "forward"), "child-girl-kneel-up-front": lambda: kneel_pray("child-girl", "up-front"), "child-girl-kneel-out": lambda: kneel_pray("child-girl", "out"),
           "thief-crucified": lambda: crucified("man-idle"), "thief-beard-crucified": lambda: crucified("man-beard-idle"),
           **{k.replace("-idle", "-writing"): (lambda v=v: monk_writing(*v)) for k, v in MONKS.items()},
           "old-woman-idle": old_woman_idle,
