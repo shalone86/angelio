@@ -8,6 +8,8 @@
 import { el, sfx, speak, warmUp, beadBarSvg, beadColorFor } from "./kit/index.js";
 import { renderUpperBoard } from "./board45.js";
 import { UPPER_KINDS } from "./upper.js";
+import { TABLE_KINDS, WORKED_KINDS } from "./tables.js";
+import { renderTablesBoard } from "./boardtables.js";
 
 function tenAndUnitSvg(n) {
   const tens = Math.floor(n / 10);
@@ -877,8 +879,9 @@ export function renderExerciseBoard(q, stageEl, onPick) {
   }
 
   // ── Grades 4–5: their own tap-to-solve boards (board45.js) ──
-  const upper = UPPER_KINDS.includes(q.kind);
-  if (upper) renderUpperBoard(q, { visualCard, eqBar, stageEl, fillEquationSlots });
+  const upper = WORKED_KINDS.includes(q.kind);
+  if (UPPER_KINDS.includes(q.kind)) renderUpperBoard(q, { visualCard, eqBar, stageEl, fillEquationSlots });
+  else if (TABLE_KINDS.includes(q.kind)) renderTablesBoard(q, { visualCard, eqBar, stageEl, fillEquationSlots });
 
   // ── CHOICE BUTTONS (Colorful tactile Montessori answer tiles) ──
   (q.options || []).forEach((opt, i) => {

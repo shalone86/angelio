@@ -4,6 +4,7 @@
 
 import { numberToWords } from "./kit/speech.js";
 import { UPPER_WORLDS, UPPER_STAGES, makeUpperRaw, upperIntro } from "./upper.js";
+import { TABLE_STAGES_G2, TABLE_STAGES_G3, TABLE_IDS, makeTablesRaw, tablesIntro } from "./tables.js";
 
 export const QUESTIONS_PER_STAGE = 5;
 
@@ -182,6 +183,7 @@ export const STAGES = [
     mode: "ten-five",
     blurb: "Use Golden Ten-Bars for ×10, and take half of ×10 to solve ×5!",
   },
+  ...TABLE_STAGES_G2, // ×0, ×1 and ×3 (tables.js)
 
   // ── WORLD 3 (Grade 3) ──
   {
@@ -216,6 +218,7 @@ export const STAGES = [
     mode: "missing-factor",
     blurb: "Find the missing multiplier that completes the equation!",
   },
+  ...TABLE_STAGES_G3, // ×6, ×7, ×8, ×9, ×11, ×12 and the all-tables round (tables.js)
   {
     id: "g3-master-mix",
     world: 3,
@@ -821,7 +824,7 @@ function makeStageRaw(s, seed = 1, avoidKeys = []) {
     }
 
     case "mix": {
-      const worldStages = STAGES.filter((st) => st.mode !== "mix" && (!s.mixWorlds || s.mixWorlds.includes(st.world)));
+      const worldStages = STAGES.filter((st) => st.mode !== "mix" && (s.mixIds ? s.mixIds.includes(st.id) : (!s.mixWorlds || s.mixWorlds.includes(st.world))));
       const chosenStages = shuffle(worldStages, seed).slice(0, QUESTIONS_PER_STAGE);
       return chosenStages.map((sub, i) => {
         const subProblems = makeStage(sub, seed + i * 19, avoidKeys);
@@ -834,6 +837,7 @@ function makeStageRaw(s, seed = 1, avoidKeys = []) {
     }
 
     default:
+      if (s.mode === "tbl") return makeTablesRaw(s, seed, avoidKeys); // the times-table strategy levels (tables.js)
       return makeUpperRaw(s, seed, avoidKeys); // Grades 4 and 5 (upper.js); [] for anything else
   }
 }
@@ -855,6 +859,7 @@ export function lessonIntroFor(stage) {
 }
 
 function lessonIntroRaw(s) {
+  if (TABLE_IDS.has(s.id)) return { title: s.title, badgeHtml: s.emoji, ...tablesIntro(s) };
   switch (s.mode) {
     case "mirror-double":
       return {
