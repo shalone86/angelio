@@ -584,23 +584,20 @@ def gabriel_idle():
 
 
 def lying(maker):
-    """Any of his characters lying on his back, face up (asleep): turned 90 degrees, nothing else changed (his idea).
-    Frame 1 only, on both frames (someone asleep holds still)."""
+    """Any of his characters lying on his back, face up (asleep): turned 90 degrees (his idea). Frame 1 only, on both
+    frames (someone asleep holds still).
+    His rule (picked Dec 20, 2026, after three tries): ONLY THE FRONT. Everything behind the chest plane is deleted (the
+    back of the head, back hair, a veil's tail, the few back voxels of the shirt), so the body lies flat on the bed and
+    the front is exactly his standing front. Nothing is ever moved toward the front and nothing is added: resting each
+    column on the ground pushed bumps up through the shirt, and filling in underneath looked like two people stacked."""
     head_b, kids, pal, frames = maker()
-    f = max(frames, key=lambda f: max(z for _, _, z, _ in f))
-    ymax = max(y for _, y, _, _ in f)
-    # front (low y) becomes the top; feet toward the front. Hair hanging behind the head (the woman's back tip) is
-    # squished flat against the pillow: anything behind the back of the head (y 5) moves up to it.
-    # His note (Dec 18): the hair at the back of the head stuck out under a sleeper, so it goes (the pillow side, never
-    # seen), and every part then rests on the ground: the body is thinner than the head, so it doesn't float.
-    hair = (HAIR,) + GRAY
-    v = {}
-    for x, y, z, c in sorted(f, key=lambda t: t[1]):
-        if c in hair and y >= 5: continue
-        v.setdefault((x, z, ymax - min(y, 5)), c)
-    low = {}
-    for (x, l, h) in v: low[(x, l)] = min(h, low.get((x, l), h))
-    down = [(x, l, h - low[(x, l)], c) for (x, l, h), c in v.items()]
+    f = [v for v in max(frames, key=lambda f: max(z for _, _, z, _ in f)) if v[3] != INSIDE]
+    top = max(z for _, _, z, _ in f)
+    front = {}
+    for x, y, z, _ in f:
+        if z < top - 3: front[(x, z)] = min(y, front.get((x, z), 99))  # below the head: where each column's front is
+    chest = max(set(front.values()), key=list(front.values()).count)
+    down = [(x, z, chest - y, c) for x, y, z, c in f if y <= chest]
     return head_b, kids, pal, [down for _ in frames]
 
 

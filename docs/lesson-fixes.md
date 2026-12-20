@@ -66,4 +66,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Calvary shows Jesus and the two thieves on the crosses (`jesus-crucified`, `thief-crucified`, `thief-beard-crucified` at the `cross-…` marks). (Dec 20)
 - Small props (food, fish, baskets, a boat) are designed big, with many small blocks, and shrunk down: use `LessonCore.fine.put` (places-bible.js), never a few plain boxes. (Dec 20)
 - Someone at a desk sits on the stool with his hands forward (a `…-writing` figure). Table and desk legs are evenly spaced. (Dec 20)
-- A lying figure's front is exactly his standing front (flat shirt, hair beside the face): nothing is moved forward to make it lie flat; thin parts are filled in underneath. (Dec 20)
+- A lying figure is only his front: everything behind the chest is deleted so it lies flat; nothing is moved forward or added (`lying()`; his pick, Dec 20).
