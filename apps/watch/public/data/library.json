@@ -1,6 +1,6 @@
 {
  "source": "Angelio Studio",
- "built": "2026-12-17",
+ "built": "2026-12-20",
  "courses": [
   {
    "id": "intro-to-byzantine-rite",
@@ -145,7 +145,14 @@
     "what-is-christmas-3d",
     "what-is-advent-3d",
     "what-is-philips-fast-3d",
-    "what-is-epiphany-3d"
+    "what-is-epiphany-3d",
+    "what-is-a-jesse-tree-3d",
+    "is-christmas-really-jesus-birthday-3d",
+    "what-is-theophany-3d",
+    "what-is-midnight-mass-3d",
+    "what-is-the-christmas-vigil-3d",
+    "who-is-saint-nicholas-3d",
+    "the-days-after-christmas-3d"
    ]
   }
  ],
@@ -4042,8 +4049,8 @@
   {
    "id": "who-is-god",
    "title": "Who Is God?",
-   "lesson3d": "media/studio/2026/12/click-along-4a86e4.json",
-   "poster": "media/studio/2026/12/poster-b4656c.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-3ffc01.json",
+   "poster": "media/studio/2026/12/poster-fbcee6.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4057,7 +4064,7 @@
     },
     {
      "type": "choice",
-     "q": "Like an artist, God creates a what?",
+     "q": "Like an artist, God creates a what? A masterpiece, a mess, or a mistake?",
      "choices": [
       "A masterpiece",
       "A mess",
@@ -4068,7 +4075,7 @@
     },
     {
      "type": "choice",
-     "q": "Why did God make the world?",
+     "q": "Why did God make the world? Because he loves, because he was bored, or because he needed help?",
      "choices": [
       "Because he loves",
       "Because he was bored",
@@ -4093,7 +4100,7 @@
     "“In the beginning God created the heavens and the earth.” (Catechism 279 (Genesis 1:1))",
     "Before anything else existed, there was God. He made the sky, the sea, the animals, the plants, and people too. Nothing made itself. Everything we can see, and even things we can't see, like angels, comes from God.",
     "God made the whole world! Tap the world.",
-    "When you draw something you love, you look at it and smile. A Byzantine catechism says God is like that.",
+    "When you draw something you love, you look at it and smile. An Eastern Catholic catechism says God is like that.",
     "“Like an artist, God creates a masterpiece; he examines his creation with attention, and he delights in it.” (Christ – Our Pascha 107)",
     "In the Bible, after each day of creation, God saw that it was good. He's happy with what he made, and that includes you!",
     "Like an artist, God creates a what? A masterpiece, a mess, or a mistake?",
@@ -4101,7 +4108,7 @@
     "“Creatures came into existence when the key of love opened his hand.” (Catechism 293)",
     "God didn't need anything. He made the world because he loves! Love is like a key that opened God's hand, and out came the stars, the animals, and you. You are here because God loves you.",
     "Why did God make the world? Because he loves, because he was bored, or because he needed help?",
-    "Because he loves! And God didn't make the world and then leave. The same Byzantine catechism tells us.",
+    "Because he loves! And God didn't make the world and then leave. The same catechism tells us.",
     "“God is the Creator. This means that God not only created the world, but that he is always present in his creation” (Christ – Our Pascha 106)",
     "God is like a parent who never leaves the room. He's with you when you wake up, at school, and when you sleep. You can talk to him anytime. That's called prayer!",
     "Now you're the teacher! Your class wants to know about God. Which sentence goes on the board? God is always with us, God made the world and then went away, or God only made the stars?",
@@ -4119,13 +4126,13 @@
      "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
     }
    ],
-   "date": "2026-12-17"
+   "date": "2026-12-19"
   },
   {
    "id": "what-is-the-trinity",
    "title": "What Is the Trinity?",
-   "lesson3d": "media/studio/2026/12/click-along-4a0c75.json",
-   "poster": "media/studio/2026/12/poster-eb2241.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-f946d2.json",
+   "poster": "media/studio/2026/12/poster-37e021.jpg",
    "quiz": [
     {
      "type": "choice",
@@ -4140,7 +4147,7 @@
     },
     {
      "type": "choice",
-     "q": "At Jesus' baptism, the Holy Spirit came down like a what?",
+     "q": "At Jesus' baptism, the Holy Spirit came down like a what? A dove, a lion, or an eagle?",
      "choices": [
       "A dove",
       "A lion",
@@ -4176,7 +4183,7 @@
     "“We do not confess three Gods, but one God in three persons” (Catechism 253)",
     "There is only one God. But in God there are three Persons: the Father, the Son, and the Holy Spirit. We call this the Holy Trinity. Each Person is fully God, and still there is only one God. It's a mystery, which means it's bigger than our minds can hold, and that's okay!",
     "Let's make a picture of the Trinity. Put the Father at the top, then the Son, then the Holy Spirit.",
-    "When did God show us the Trinity? At the river Jordan, when Jesus was baptized. A Byzantine catechism tells us.",
+    "When did God show us the Trinity? At the river Jordan, when Jesus was baptized. An Eastern Catholic catechism tells us.",
     "“Worship of the Trinity was revealed; the voice of the Father bore witness to You, naming you the beloved Son, and the Spirit in the form of a dove confirmed the word’s certainty.” (Christ – Our Pascha 197)",
     "Jesus, the Son, stood in the water. The Father's voice spoke from heaven and called Jesus his beloved Son. And the Holy Spirit came down like a dove. All three Persons were there at once!",
     "At Jesus' baptism, the Holy Spirit came down like a what? A dove, a lion, or an eagle?",
@@ -4206,17 +4213,17 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P16.HTM"
     }
    ],
-   "date": "2026-12-17"
+   "date": "2026-12-19"
   },
   {
    "id": "what-is-christmas-3d",
    "title": "What Is Christmas?",
-   "lesson3d": "media/studio/2026/12/click-along-34d3a4.json",
-   "poster": "media/studio/2026/12/poster-5f7e87.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-4c4e1b.json",
+   "poster": "media/studio/2026/12/poster-2be686.jpg",
    "quiz": [
     {
      "type": "choice",
-     "q": "Who were the first to see baby Jesus?",
+     "q": "Who were the first to see baby Jesus? Shepherds, kings and queens, or soldiers?",
      "choices": [
       "Shepherds",
       "Kings and queens",
@@ -4248,7 +4255,7 @@
     },
     {
      "type": "choice",
-     "q": "What is Christmas?",
+     "q": "What is Christmas? God's Son was born as a baby for us, Jesus comes back at the end of time, or Christmas is only about presents?",
      "choices": [
       "At Christmas, God's Son was born as a baby for us.",
       "At Christmas, Jesus comes back at the end of time.",
@@ -4263,7 +4270,7 @@
     "“Jesus was born in a humble stable, into a poor family. Simple shepherds were the first witnesses to this event.” (Catechism 525)",
     "God's Son could have been born in a palace. Instead he was born where animals lived, and the first visitors were shepherds from the fields. That shows us God loves the little and the poor, and he came for everyone.",
     "So, who were the first to see baby Jesus? Shepherds, kings and queens, or soldiers?",
-    "A Byzantine catechism tells us how all of creation welcomed baby Jesus.",
+    "An Eastern Catholic catechism tells us how all of creation welcomed baby Jesus.",
     "“angels — their song; the heavens — a star; the magi — gold, frankincense, and myrrh; the shepherds — their wonder” (Christ – Our Pascha 195)",
     "Everyone gave baby Jesus what they had. Let's bring their gifts! Put each one by the manger.",
     "The angels sang, the sky gave a star, the wise men brought treasure, and the shepherds gave their wonder. That's what a nativity scene shows. What can you give Jesus this Christmas?",
@@ -4299,17 +4306,17 @@
      "url": "https://archpitt.org/?p=7357"
     }
    ],
-   "date": "2026-12-16"
+   "date": "2026-12-19"
   },
   {
    "id": "what-is-advent-3d",
    "title": "What Is Advent?",
-   "lesson3d": "media/studio/2026/12/click-along-8b212f.json",
-   "poster": "media/studio/2026/12/poster-b50d2e.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-d86b3d.json",
+   "poster": "media/studio/2026/12/poster-11fb39.jpg",
    "quiz": [
     {
      "type": "choice",
-     "q": "How many comings of Jesus does Advent get us ready for?",
+     "q": "How many comings of Jesus does Advent get us ready for? One, two, or three?",
      "choices": [
       "One",
       "Two",
@@ -4341,7 +4348,7 @@
     },
     {
      "type": "choice",
-     "q": "What is Advent?",
+     "q": "What is Advent? Four weeks of getting ready for Jesus, the week we open our presents, or the end of the Christmas season?",
      "choices": [
       "Advent is four weeks of getting ready for Jesus.",
       "Advent is the week we open our presents.",
@@ -4395,17 +4402,17 @@
      "url": "https://www.usccb.org/prayer-and-worship/the-mass/general-instruction-of-the-roman-missal/girm-chapter-6"
     }
    ],
-   "date": "2026-12-16"
+   "date": "2026-12-19"
   },
   {
    "id": "what-is-philips-fast-3d",
    "title": "What Is Philip's Fast?",
-   "lesson3d": "media/studio/2026/12/click-along-0b1dda.json",
-   "poster": "media/studio/2026/12/poster-0b56f7.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-4dd311.json",
+   "poster": "media/studio/2026/12/poster-68ba60.jpg",
    "quiz": [
     {
      "type": "choice",
-     "q": "Why is it called Philip's Fast?",
+     "q": "Why is it called Philip's Fast? Saint Philip made the first wreath. It starts right after Saint Philip's feast. Or, Saint Philip was born at Christmas?",
      "choices": [
       "Saint Philip made the first wreath.",
       "It starts right after Saint Philip's feast.",
@@ -4438,7 +4445,7 @@
     },
     {
      "type": "choice",
-     "q": "What do we do in Philip's Fast?",
+     "q": "What do we do in Philip's Fast? We pray, fast and give. We eat lots of sweets. Or, we wait for Saint Philip to visit.",
      "choices": [
       "We pray, fast and give, to get ready for Jesus.",
       "We eat lots of sweets.",
@@ -4501,17 +4508,17 @@
      "url": "https://www.vatican.va/archive/ENG0015/__P75.HTM"
     }
    ],
-   "date": "2026-12-16"
+   "date": "2026-12-19"
   },
   {
    "id": "what-is-epiphany-3d",
    "title": "What Is Epiphany?",
-   "lesson3d": "media/studio/2026/12/click-along-9bf490.json",
-   "poster": "media/studio/2026/12/poster-3a1d8b.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-c4e23c.json",
+   "poster": "media/studio/2026/12/poster-bb62dd.jpg",
    "quiz": [
     {
      "type": "choice",
-     "q": "What led the wise men to Jesus?",
+     "q": "What led the wise men to Jesus? A star, a map, or an angel?",
      "choices": [
       "A star",
       "A map",
@@ -4544,7 +4551,7 @@
     },
     {
      "type": "choice",
-     "q": "What is the Epiphany?",
+     "q": "What is the Epiphany? The wise men came to worship Jesus, the night Jesus was born, or the day Jesus went back to heaven?",
      "choices": [
       "Epiphany is when the wise men came to worship Jesus.",
       "Epiphany is the night Jesus was born.",
@@ -4606,7 +4613,695 @@
      "url": "https://www.newadvent.org/cathen/05504c.htm"
     }
    ],
-   "date": "2026-12-17"
+   "date": "2026-12-19"
+  },
+  {
+   "id": "what-is-a-jesse-tree-3d",
+   "title": "What Is a Jesse Tree?",
+   "lesson3d": "media/studio/2026/12/click-along-ac5121.json",
+   "poster": "media/studio/2026/12/poster-a036ab.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Who was Jesse? One of the Three Kings, King David's dad, or a fisherman?",
+     "choices": [
+      "One of the Three Kings",
+      "King David's dad",
+      "A fisherman"
+     ],
+     "answer": 1,
+     "why": "Jesse lived in Bethlehem, and God chose a king from among his sons. The youngest was David, the shepherd."
+    },
+    {
+     "type": "choice",
+     "q": "What comes first in God's story? Noah's ark, Creation, or King David?",
+     "choices": [
+      "Noah's ark",
+      "Creation",
+      "King David"
+     ],
+     "answer": 1,
+     "why": "The story goes in order. Creation, then Noah, then Abraham, then King David."
+    },
+    {
+     "type": "choice",
+     "q": "Who goes at the top of the Jesse Tree? Noah, Jesus, or Jesse?",
+     "choices": [
+      "Noah",
+      "Jesus",
+      "Jesse"
+     ],
+     "answer": 1,
+     "why": "Jesus goes at the top. He was born in Bethlehem, and the whole story leads to him."
+    },
+    {
+     "type": "choice",
+     "q": "What is a Jesse Tree? It tells God's story, from Creation to Jesus. It holds the Easter eggs. Or, it's a tree that Jesse planted.",
+     "choices": [
+      "A Jesse Tree tells God's story, from Creation to Jesus.",
+      "A Jesse Tree holds the Easter eggs.",
+      "A Jesse Tree is a tree that Jesse planted."
+     ],
+     "answer": 0,
+     "why": "A Jesse Tree tells God's story, from Creation to Jesus."
+    }
+   ],
+   "transcript": [
+    "Look, a Jesse Tree! Lots of families make one in Advent. But why is it called a Jesse Tree? The prophet Isaiah tells us.",
+    "“There shall come forth a shoot from the stump of Jesse, and a branch shall grow out of his roots.” (Isaiah 11:1, in Catechism 712)",
+    "A stump is what's left when a tree is cut down. It looks finished. But Isaiah said a new branch would grow from Jesse's stump. And it did! That branch is Jesus, born into Jesse's family.",
+    "So who was Jesse? He lived in Bethlehem. God sent the prophet Samuel to Jesse, to choose a king from among his sons. But the youngest son was out tending the sheep. His name was David, and he became King David!",
+    "So, who was Jesse? One of the Three Kings, King David's dad, or a fisherman?",
+    "Right! Jesse was King David's dad. Their family grew and grew, and one day Jesus was born into it. Saint Matthew's Gospel lists the whole family, from Abraham all the way to Jesus.",
+    "On a Jesse Tree, each ornament tells a story of how God got his people ready for Jesus. God got them ready for a very long time, and every story points to Jesus.",
+    "Let's hang the first four, in story order! Creation came first. Then Noah's ark, then Abraham and the stars, then King David's harp.",
+    "Creation, Noah, Abraham, King David! Your family can hang one each day of Advent: Jacob, Moses, Ruth, Isaiah, John the Baptist, and many more.",
+    "And who goes at the very top? Jesus! Tap the top of the tree to hang his ornament.",
+    "There he is! Jesus, born in Bethlehem. Mary and Joseph kneel beside the manger, and the star shines over him. He is the new branch from Jesse's stump. The whole story leads to him.",
+    "In the East, Byzantine Catholics get ready for Christmas with a fast. Near the end of it come two Sundays for Jesus' family. First, the Sunday of the Holy Forefathers: Jesus' ancestors. Then the Sunday before Christmas, when we hear his family tree from Saint Matthew. Jesse is in it!",
+    "In the West, the Church prays the O Antiphons at evening prayer, from December seventeenth to the twenty-third. On December nineteenth it prays: O Root of Jesse's stem, sign of God's love for all his people: come to save us without delay!",
+    "Now you're the teacher! Your class wants to know what a Jesse Tree is. Which sentence goes on the board? It tells God's story, from Creation to Jesus. It holds the Easter eggs. Or, it's a tree that Jesse planted.",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Four quick questions.",
+    "Great remembering! Hang one ornament each day, and get your heart ready for Jesus. See you next time!"
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church",
+     "url": "https://www.vatican.va/archive/ENG0015/__P22.HTM"
+    },
+    {
+     "label": "The Bible (NABRE)",
+     "url": "https://bible.usccb.org/bible/1samuel/16"
+    },
+    {
+     "label": "The Bible (NABRE)",
+     "url": "https://bible.usccb.org/bible/matthew/1"
+    },
+    {
+     "label": "Catechism of the Catholic Church",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1L.HTM"
+    },
+    {
+     "label": "The Bible (NABRE)",
+     "url": "https://bible.usccb.org/bible/matthew/2"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Orthodox Church in America: Sunday of the Holy Forefathers",
+     "url": "https://www.oca.org/saints/lives/2005/12/11/80-sunday-of-the-forefathers"
+    },
+    {
+     "label": "St. Stephen Byzantine Catholic Church",
+     "url": "https://saintstephenbyzantine.church/the-sunday-before-the-nativity-the-sunday-of-the-ancestors-of-christ-tone-3/"
+    },
+    {
+     "label": "St. George Melkite Catholic Church, Milwaukee: bulletin for December 21, 2025",
+     "url": "https://byzantinemilwaukee.com/wp-content/uploads/bulletins/2025-12-21_Bulletin.pdf"
+    },
+    {
+     "label": "United States Conference of Catholic Bishops: O Antiphons of Advent",
+     "url": "https://www.usccb.org/prayers/o-antiphons-advent"
+    }
+   ],
+   "date": "2026-12-19"
+  },
+  {
+   "id": "is-christmas-really-jesus-birthday-3d",
+   "title": "Is Christmas Really Jesus' Birthday?",
+   "lesson3d": "media/studio/2026/12/click-along-adb99f.json",
+   "poster": "media/studio/2026/12/poster-5dc139.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Who was the Roman emperor when Jesus was born? Caesar Augustus, Aurelian, or Constantine?",
+     "choices": [
+      "Caesar Augustus",
+      "Aurelian",
+      "Constantine"
+     ],
+     "answer": 0,
+     "why": "Jesus was really born, at Bethlehem, when Herod and Caesar Augustus ruled."
+    },
+    {
+     "type": "choice",
+     "q": "How did early Christians get December 25? They counted nine months from March 25, they copied a sun festival, or they picked a day at random?",
+     "choices": [
+      "They counted nine months from March 25",
+      "They copied a sun festival",
+      "They picked a day at random"
+     ],
+     "answer": 0,
+     "why": "Early Christians believed Jesus was conceived on March 25, the day he also suffered, and born on December 25."
+    },
+    {
+     "type": "choice",
+     "q": "Many Eastern Christians celebrate Christmas on January 7. True or false?",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "Christmas and Theophany show Christ, the Light; East and West keep Christmas on December 25 or January 7."
+    },
+    {
+     "type": "choice",
+     "q": "What does Christmas celebrate? The real birth of Jesus, something copied from a sun festival, or a made-up story?",
+     "choices": [
+      "Christmas celebrates the real birth of Jesus.",
+      "Christmas was copied from a sun festival.",
+      "Christmas is a party for a made-up story."
+     ],
+     "answer": 0,
+     "why": "Jesus was really born, at Bethlehem, when Herod and Caesar Augustus ruled."
+    }
+   ],
+   "transcript": [
+    "Have you heard someone say Christmas isn't really Jesus' birthday, or that Christians took it from a pagan sun festival? Let's see what history says. First, the Catechism tells us when and where Jesus was born.",
+    "“born a Jew of a daughter of Israel at Bethlehem at the time of King Herod the Great and the emperor Caesar Augustus” (Catechism 423)",
+    "Some people say Jesus is just a legend, like a fairy tale. But the Gospels put his birth in real history, when King Herod ruled Judea and Caesar Augustus ruled Rome. So Christmas isn't a party for a made-up story. It celebrates the day God's own Son was born as a real baby, in a real town called Bethlehem.",
+    "So, who was the Roman emperor when Jesus was born? Caesar Augustus, Aurelian, or Constantine?",
+    "So where did December 25 come from? Saint Augustine, a bishop writing about 1,600 years ago, tells us what Christians believed.",
+    "“He is believed to have been conceived on the 25th of March … But He was born, according to tradition, upon December the 25th.” (Saint Augustine, On the Trinity 4.5)",
+    "Early Christians believed Jesus began to grow inside Mary on March 25, the same date they believed he died on the cross. Babies grow inside their mothers for about nine months.",
+    "Let's count nine months from March 25. Tap the calendar!",
+    "December 25! And in 2026, a scholar named Tom Schmidt showed that a bishop, Saint Victorinus, wrote down December 25 and said he found it in the writings of a bishop of Jerusalem who died around the year 251. That's before Rome built its temple to the sun god, around 274.",
+    "An Eastern Catholic catechism tells us what the feasts of Christmas and Theophany are really about.",
+    "“Their meaning lies in the manifestation of Christ, the Light that overcomes the darkness of sin.” (Christ – Our Pascha 574)",
+    "Nobody can prove Jesus was born on exactly December 25, and the Church doesn't need to. If your family has your party on a Saturday instead of your real birthday, it's still your birthday! What matters is that Jesus really was born. East and West celebrate the same baby, on December 25 or, on the old calendar, January 7. A day spent thanking God for Jesus is never wasted.",
+    "True or false? Many Eastern Christians celebrate Christmas on January 7.",
+    "Now you're the teacher! Your class wants to know what Christmas is. Which sentence goes on the board? Christmas celebrates the real birth of Jesus, Christmas was copied from a sun festival, or Christmas is a party for a made-up story?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Four quick questions.",
+    "Great remembering! Now, if someone tells you Christmas is pagan, you know what history says. Merry Christmas!"
+   ],
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church, 423",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1D.HTM"
+    },
+    {
+     "label": "Saint Augustine, On the Trinity, Book IV, chapter 5",
+     "url": "https://www.newadvent.org/fathers/130104.htm"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    }
+   ],
+   "date": "2026-12-19"
+  },
+  {
+   "id": "what-is-theophany-3d",
+   "title": "What Is Theophany?",
+   "lesson3d": "media/studio/2026/12/click-along-4a27b0.json",
+   "poster": "media/studio/2026/12/poster-e93812.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "How many Persons of the Holy Trinity showed themselves at the Jordan? One, two, or three?",
+     "choices": [
+      "One",
+      "Two",
+      "Three"
+     ],
+     "answer": 2,
+     "why": "At the Jordan, God shows himself as the Holy Trinity, Father, Son and Holy Spirit. That is what Theophany is about."
+    },
+    {
+     "type": "choice",
+     "q": "Who came down like a dove? The Father, the Son, or the Holy Spirit?",
+     "choices": [
+      "The Father",
+      "The Son",
+      "The Holy Spirit"
+     ],
+     "answer": 2,
+     "why": "At the Jordan, God shows himself as the Holy Trinity, Father, Son and Holy Spirit. That is what Theophany is about."
+    },
+    {
+     "type": "choice",
+     "q": "How many times is the cross dipped in the water? One time, three times, or ten times?",
+     "choices": [
+      "One time",
+      "Three times",
+      "Ten times"
+     ],
+     "answer": 1,
+     "why": "On Theophany the priest blesses water at church, sings the hymn of the feast, and dips the cross into the water three times."
+    },
+    {
+     "type": "choice",
+     "q": "What is Theophany? Jesus is baptized and God shows us the Trinity, Jesus is born in a stable, or Jesus rises from the dead?",
+     "choices": [
+      "Jesus is baptized, and God shows us the Trinity.",
+      "Jesus is born in a stable.",
+      "Jesus rises from the dead."
+     ],
+     "answer": 0,
+     "why": "At the Jordan, God shows himself as the Holy Trinity, Father, Son and Holy Spirit. That is what Theophany is about."
+    }
+   ],
+   "transcript": [
+    "On January sixth, Byzantine Catholics keep the feast of Theophany. The Catechism tells us what happened.",
+    "“the Holy Spirit, in the form of a dove, comes upon Jesus and a voice from heaven proclaims, \"This is my beloved Son.\"” (Catechism 535)",
+    "Jesus came to John at the river Jordan to be baptized. When Jesus came up out of the water, the heavens were opened. The Holy Spirit came down like a dove, and the Father's voice said, This is my beloved Son!",
+    "Theophany is a Greek word. It means God appears! At the river Jordan, God shows us who he is.",
+    "Let's count. The Father's voice, the Holy Spirit like a dove, and Jesus, the Son, in the river. How many Persons of the Holy Trinity? One, two, or three?",
+    "Three! The Father, the Son, and the Holy Spirit. Now let's build a Theophany icon. Put each one in his place.",
+    "There's our icon! The whole Holy Trinity is in it.",
+    "In the West, January sixth is the feast of Epiphany, and the Baptism of the Lord comes soon after.",
+    "On Theophany, the priest blesses water at church. He sings, At your baptism in the Jordan, O Lord, worship of the Trinity was revealed. Then he dips the cross into the water three times.",
+    "Now you try! Tap the cross to pick it up. Then tap the water three times.",
+    "The water is blessed! Families take the holy water home. And after Theophany, the priest comes to bless each home, sprinkling it with holy water.",
+    "Now you're the teacher! Your class wants to know what Theophany is. Which sentence goes on the board? Jesus is baptized and God shows us the Trinity, Jesus is born in a stable, or Jesus rises from the dead?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Four quick questions.",
+    "Great remembering! On Theophany, we greet each other with, Christ is baptized! And we answer, In the Jordan! See you next time!"
+   ],
+   "sources": [
+    {
+     "label": "Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): the Great Blessing of Water",
+     "url": "https://metropolitancantorinstitute.org/liturgy/Theophany_7.html"
+    },
+    {
+     "label": "Catechism of the Catholic Church",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1L.HTM"
+    },
+    {
+     "label": "The Bible",
+     "url": "https://bible.usccb.org/bible/matthew/3"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): Theophany, the Divine Liturgy",
+     "url": "https://metropolitancantorinstitute.org/liturgy/Theophany_6.html"
+    },
+    {
+     "label": "Byzantine Catholic Archeparchy of Pittsburgh",
+     "url": "https://archpitt.org/the-byzantine-rite-celebration-of-the-feast-of-the-epiphany-of-our-lord-with-the-traditional-blessing-of-the-water-and-the-blessing-of-homes/"
+    },
+    {
+     "label": "Universal Norms on the Liturgical Year and the Calendar",
+     "url": "https://www.catholicculture.org/culture/library/view.cfm?id=10842"
+    },
+    {
+     "label": "St. Michael's Byzantine Catholic Church, Pittston",
+     "url": "https://stmichaelsbyzantine.com/our-traditions/theophany/"
+    }
+   ],
+   "date": "2026-12-19"
+  },
+  {
+   "id": "what-is-midnight-mass-3d",
+   "title": "What Is Midnight Mass?",
+   "lesson3d": "media/studio/2026/12/click-along-31b62c.json",
+   "poster": "media/studio/2026/12/poster-879f47.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "Why do we go to Mass in the night? Because Jesus was born at night, because the church is closed all day, or because nobody is sleepy?",
+     "choices": [
+      "Jesus was born at night.",
+      "The church is closed all day.",
+      "Nobody is sleepy."
+     ],
+     "answer": 0,
+     "why": "Midnight Mass is a great celebration of the Church, and the faithful go to it in the night."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? Christmas has three different Masses.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "Christmas has three Masses, in the night, at dawn and in the day."
+    },
+    {
+     "type": "choice",
+     "q": "Who is laid in the manger when Midnight Mass ends? Baby Jesus, a shepherd, or a lamb?",
+     "choices": [
+      "Baby Jesus",
+      "A shepherd",
+      "A lamb"
+     ],
+     "answer": 0,
+     "why": "When Midnight Mass ends, the image of the Child Jesus is laid in the church's crib."
+    },
+    {
+     "type": "choice",
+     "q": "What is Midnight Mass? We welcome Jesus in the night he was born, we stay up for a New Year's party, or it's a Mass only for grown-ups?",
+     "choices": [
+      "At Midnight Mass, we welcome Jesus in the night he was born.",
+      "Midnight Mass is a New Year's party.",
+      "Midnight Mass is only for grown-ups."
+     ],
+     "answer": 0,
+     "why": "Midnight Mass is a great celebration of the Church, and the faithful go to it in the night."
+    }
+   ],
+   "transcript": [
+    "It's Christmas Eve. It's dark outside, and very late. But the church is full of people! They came for Midnight Mass. The Gospel tells us what happened on this night.",
+    "“For today in the city of David a savior has been born for you who is Messiah and Lord.” (Luke 2:11)",
+    "Jesus was born at night. Shepherds were watching their sheep in the dark when the angel came with the good news. So on Christmas, we don't wait for morning. We go to Mass in the night, to welcome Jesus right when he came.",
+    "So, why do we go to Mass in the night? Because Jesus was born at night, because the church is closed all day, or because nobody is sleepy?",
+    "At Midnight Mass, the priest wears white, the color of joy. The church is quiet and dark. Then everyone sings the angels' own song. Glory to God in the highest!",
+    "And Christmas is so big that it has three Masses. One in the night, one at dawn, and one in the day. True or false? Christmas has three different Masses.",
+    "True! Night, dawn, and day. When Midnight Mass ends, something lovely happens. Baby Jesus is laid in the manger of the church's crib.",
+    "Now you try! Tap the manger to lay baby Jesus in it.",
+    "Byzantine Catholics keep this night too. Just before midnight they go to church, and they sing, God is with us!",
+    "Now you're the teacher! Your class wants to know what Midnight Mass is. Which sentence goes on the board? We welcome Jesus in the night he was born, we stay up for a New Year's party, or it's a Mass only for grown-ups?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Four quick questions.",
+    "Great remembering! Maybe this Christmas, you'll go to Mass in the night too. Merry Christmas!"
+   ],
+   "sources": [
+    {
+     "label": "The Bible",
+     "url": "https://bible.usccb.org/bible/luke/2"
+    },
+    {
+     "label": "Directory on Popular Piety and the Liturgy",
+     "url": "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html"
+    },
+    {
+     "label": "General Instruction of the Roman Missal",
+     "url": "https://www.usccb.org/prayer-and-worship/the-mass/general-instruction-of-the-roman-missal/girm-chapter-6"
+    },
+    {
+     "label": "Catholic Encyclopedia: Christmas",
+     "url": "https://www.newadvent.org/cathen/03724b.htm"
+    },
+    {
+     "label": "Byzantine Catholic Archeparchy of Pittsburgh: The Traditional Byzantine Celebration of the Feast of the Nativity",
+     "url": "https://archpitt.org/?p=7357"
+    }
+   ],
+   "date": "2026-12-19"
+  },
+  {
+   "id": "what-is-the-christmas-vigil-3d",
+   "title": "What Is the Christmas Vigil?",
+   "lesson3d": "media/studio/2026/12/click-along-a6c3bc.json",
+   "poster": "media/studio/2026/12/poster-d5a15b.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What does Emmanuel mean? God is with us, God is far away, or good night?",
+     "choices": [
+      "God is with us.",
+      "God is far away.",
+      "Good night."
+     ],
+     "answer": 0,
+     "why": "God promised a child called Emmanuel, which means \"God is with us\"."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? The Holy Supper on Christmas Eve has no meat.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "The eve of Christmas is a fast day, and the Holy Supper has no meat."
+    },
+    {
+     "type": "choice",
+     "q": "What rings exactly at midnight on Christmas? All the bells, an alarm clock, or a telephone?",
+     "choices": [
+      "All the bells",
+      "An alarm clock",
+      "A telephone"
+     ],
+     "answer": 0,
+     "why": "At midnight all the bells ring and Great Compline begins."
+    },
+    {
+     "type": "choice",
+     "q": "What is the Christmas Vigil? We keep watch in the night and sing God is with us, we sleep all night long, or we open presents in church?",
+     "choices": [
+      "At the Christmas Vigil, we keep watch in the night and sing, God is with us!",
+      "We sleep all night long.",
+      "We open presents in church."
+     ],
+     "answer": 0,
+     "why": "At the Christmas Vigil, we keep watch in the night and sing, God is with us."
+    }
+   ],
+   "transcript": [
+    "It's Christmas Eve. In Byzantine Catholic homes, nobody goes to bed early tonight! Everyone keeps watch, like the shepherds. Long ago, God made a promise.",
+    "“Behold, the virgin shall be with child and bear a son, and they shall name him Emmanuel.” (Matthew 1:23)",
+    "Emmanuel means God is with us. On Christmas night, the promise came true. Jesus is God, and he came to be with us. So Byzantine Catholics keep this whole night in a special way.",
+    "So, what does Emmanuel mean? God is with us, God is far away, or good night?",
+    "Yes! God is with us. All day, the family fasts. In the evening they share the Holy Supper, with no meat at all. Then, just before midnight, they all go to church.",
+    "True or false? The Holy Supper on Christmas Eve has no meat.",
+    "True! Now the church is full, and everyone waits. Exactly at midnight, all the bells ring! Jesus is born! A prayer called Great Compline begins. First come quiet psalms.",
+    "Now you try! Tap the icon of Jesus' birth to light the candles.",
+    "Then, suddenly, everyone sings with joy. God is with us! And the night ends with the angels' own song. Glory to God in the highest!",
+    "Roman Catholics keep this night too. They go to Midnight Mass.",
+    "Now you're the teacher! Your class wants to know what the Christmas Vigil is. Which sentence goes on the board? We keep watch in the night and sing God is with us, we sleep all night long, or we open presents in church?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Four quick questions.",
+    "Great remembering! On Christmas, Byzantine Catholics greet each other like this. Christ is born! Glorify him!"
+   ],
+   "sources": [
+    {
+     "label": "The Bible",
+     "url": "https://bible.usccb.org/bible/matthew/1"
+    },
+    {
+     "label": "Byzantine Catholic Archeparchy of Pittsburgh: The Traditional Byzantine Celebration of the Feast of the Nativity",
+     "url": "https://archpitt.org/?p=7357"
+    },
+    {
+     "label": "The Bible",
+     "url": "https://bible.usccb.org/bible/luke/2"
+    }
+   ],
+   "date": "2026-12-19"
+  },
+  {
+   "id": "who-is-saint-nicholas-3d",
+   "title": "Who Is Saint Nicholas?",
+   "lesson3d": "media/studio/2026/12/click-along-41191f.json",
+   "poster": "media/studio/2026/12/poster-2ebc38.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What did Nicholas do with his money? He gave it to the poor, he hid it in a cave, or he bought a ship?",
+     "choices": [
+      "He gave it to the poor.",
+      "He hid it in a cave.",
+      "He bought a ship."
+     ],
+     "answer": 0,
+     "why": "Nicholas was the bishop of Myra, and he gave what he had to the poor."
+    },
+    {
+     "type": "choice",
+     "q": "How many bags of gold did Nicholas toss in the window? One, three, or one hundred?",
+     "choices": [
+      "One",
+      "Three",
+      "One hundred"
+     ],
+     "answer": 1,
+     "why": "The best-known story tells how he secretly tossed a bag of gold through a poor man's window three times, for his three daughters."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? The name Santa Claus comes from Saint Nicholas.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "His feast is December 6, when children in some countries are given gifts, and the name Santa Claus comes from his."
+    },
+    {
+     "type": "choice",
+     "q": "Who is Saint Nicholas? A bishop who gave to the poor in secret, a king with a golden crown, or a sailor who found a treasure?",
+     "choices": [
+      "Saint Nicholas was a bishop who gave to the poor in secret.",
+      "He was a king with a golden crown.",
+      "He was a sailor who found a treasure."
+     ],
+     "answer": 0,
+     "why": "Saint Nicholas was a bishop who gave to the poor in secret."
+    }
+   ],
+   "transcript": [
+    "Do you know who Saint Nicholas is? He lived long, long ago, in a city called Myra. He was a bishop, and he loved to give.",
+    "“When his parents died, he gave his entire inheritance to the poor.” (The Byzantine Menaion, December 6)",
+    "An inheritance is the money your parents leave you. Nicholas gave his away to people who had nothing. As a bishop, he was a shepherd for God's people. Catholics in the East and the West both love him.",
+    "So, what did Nicholas do with his money? He gave it to the poor, he hid it in a cave, or he bought a ship?",
+    "Yes! Here is his most famous story. A poor father had three daughters, and no money at all. One night, Nicholas came to their window in secret. He tossed in a bag of gold! And he did it three times.",
+    "Now you try! Tap the window three times to toss in the gold.",
+    "The family was saved! And nobody saw who did it. Jesus taught us to give that way. When you give, give in secret. Your Father in heaven sees it.",
+    "The feast of Saint Nicholas is December sixth. In some countries, children find little gifts that day. And the name Santa Claus comes from Saint Nicholas! True or false? The name Santa Claus comes from Saint Nicholas.",
+    "True! So every gift at Christmas can remind us of a holy bishop who loved Jesus and loved the poor.",
+    "Now you're the teacher! Your class wants to know who Saint Nicholas is. Which sentence goes on the board? A bishop who gave to the poor in secret, a king with a golden crown, or a sailor who found a treasure?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Four quick questions.",
+    "Great remembering! Maybe you can give a secret gift, too. Saint Nicholas, pray for us!"
+   ],
+   "sources": [
+    {
+     "label": "Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): Menaion, December 6",
+     "url": "https://mci.archpitt.org/menaion/12-06.html"
+    },
+    {
+     "label": "Catholic Encyclopedia: St. Nicholas of Myra",
+     "url": "https://www.newadvent.org/cathen/11063b.htm"
+    },
+    {
+     "label": "Franciscan Media: Saint Nicholas",
+     "url": "https://www.franciscanmedia.org/saint-of-the-day/saint-nicholas/"
+    },
+    {
+     "label": "The Bible",
+     "url": "https://bible.usccb.org/bible/matthew/6"
+    }
+   ],
+   "date": "2026-12-20",
+   "seasons": [
+    "advent",
+    "christmas"
+   ]
+  },
+  {
+   "id": "the-days-after-christmas-3d",
+   "title": "The Days After Christmas",
+   "lesson3d": "media/studio/2026/12/click-along-7bd33a.json",
+   "poster": "media/studio/2026/12/poster-8d21cf.jpg",
+   "quiz": [
+    {
+     "type": "choice",
+     "q": "What is a martyr? Someone who dies for Jesus, someone who sings in church, or someone who bakes bread?",
+     "choices": [
+      "Someone who dies for Jesus.",
+      "Someone who sings in church.",
+      "Someone who bakes bread."
+     ],
+     "answer": 0,
+     "why": "Saint Stephen was a deacon and the first martyr. He saw Jesus in heaven and forgave those who killed him."
+    },
+    {
+     "type": "choice",
+     "q": "Where did the angel tell Joseph to go? To Egypt, to Rome, or to the sea?",
+     "choices": [
+      "To Egypt",
+      "To Rome",
+      "To the sea"
+     ],
+     "answer": 0,
+     "why": "An angel told Joseph in a dream to flee to Egypt, because King Herod wanted to kill the child. Joseph left that night."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? Jesus obeyed Mary and Joseph.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "The Latin Church celebrates the Holy Family on the Sunday after Christmas. At Nazareth, Jesus obeyed Mary and Joseph."
+    },
+    {
+     "type": "choice",
+     "q": "What happens after Christmas Day? The Church keeps celebrating with saints and feasts, Christmas is over after one day, or nothing happens until Easter?",
+     "choices": [
+      "The Church keeps celebrating with saints and feasts.",
+      "Christmas is over after one day.",
+      "Nothing happens until Easter."
+     ],
+     "answer": 0,
+     "why": "The Church keeps celebrating with saints and feasts."
+    }
+   ],
+   "transcript": [
+    "Christmas is so big that it does not fit in one day! In the days right after Christmas, the Church remembers some of the first friends of Jesus. Let's meet them.",
+    "First comes Saint Stephen. He was a deacon, and he told everyone about Jesus. Some people grew very angry, and they killed him. Stephen was the first martyr. A martyr is someone who dies for Jesus.",
+    "“Lord, do not hold this sin against them.” (Saint Stephen, Acts 7:60)",
+    "Stephen looked up and saw Jesus in heaven. And he forgave the people who hurt him, just like Jesus did. Latin Catholics keep his feast on December twenty-sixth. Byzantine Catholics keep it on December twenty-seventh.",
+    "So, what is a martyr? Someone who dies for Jesus, someone who sings in church, or someone who bakes bread?",
+    "Yes! Next comes a sad story with a brave ending. A wicked king named Herod wanted to hurt baby Jesus. So one night, an angel came to Joseph in a dream.",
+    "“Rise, take the child and his mother, flee to Egypt.” (Matthew 2:13)",
+    "Joseph is still asleep! Tap the angel to wake him up.",
+    "Joseph got up that very night, and the Holy Family escaped to Egypt. But Herod hurt the little children of Bethlehem. We call them the Holy Innocents. Now they live with God in heaven. The Church remembers them on December twenty-eighth in the West, and December twenty-ninth in the East.",
+    "Later, the Holy Family came home to Nazareth. On the Sunday after Christmas, Latin Catholics celebrate the Holy Family: Jesus, Mary, and Joseph.",
+    "“He went down with them and came to Nazareth, and was obedient to them.” (Luke 2:51)",
+    "Jesus is God, and he still obeyed his mother and Saint Joseph! True or false? Jesus obeyed Mary and Joseph.",
+    "True! Then comes January first, the eighth day of Christmas. Latin Catholics celebrate Mary, the Mother of God. Jesus is God, so Mary is truly God's mother! Byzantine Catholics give her special praise on the day after Christmas.",
+    "And on January first, Byzantine Catholics remember the day the baby was named Jesus. They also celebrate Saint Basil the Great, a holy bishop who cared for the poor and the sick.",
+    "Now you're the teacher! Your class asks what happens after Christmas Day. Which sentence goes on the board? The Church keeps celebrating with saints and feasts, Christmas is over after one day, or nothing happens until Easter?",
+    "Your class learned it! You're a great teacher.",
+    "Let's remember! Four quick questions.",
+    "Great remembering! Keep celebrating, all the days of Christmas. Saint Stephen, pray for us!"
+   ],
+   "sources": [
+    {
+     "label": "Catholic Encyclopedia: St. Stephen",
+     "url": "https://www.newadvent.org/cathen/14286b.htm"
+    },
+    {
+     "label": "The Bible",
+     "url": "https://bible.usccb.org/bible/acts/7"
+    },
+    {
+     "label": "Metropolitan Cantor Institute: Menaion, December 27",
+     "url": "https://mci.archpitt.org/menaion/12-27.html"
+    },
+    {
+     "label": "The Bible",
+     "url": "https://bible.usccb.org/bible/matthew/2"
+    },
+    {
+     "label": "Metropolitan Cantor Institute: Menaion, December 29",
+     "url": "https://mci.archpitt.org/menaion/12-29.html"
+    },
+    {
+     "label": "Catholic Encyclopedia: Holy Innocents",
+     "url": "https://www.newadvent.org/cathen/07419a.htm"
+    },
+    {
+     "label": "Vatican News: Feast of the Holy Family of Jesus, Mary and Joseph",
+     "url": "https://www.vaticannews.va/en/liturgical-holidays/feast-of-the-holy-family-of-jesus--mary-and-joseph-.html"
+    },
+    {
+     "label": "The Bible",
+     "url": "https://bible.usccb.org/bible/luke/2"
+    },
+    {
+     "label": "Catechism of the Catholic Church",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1K.HTM"
+    },
+    {
+     "label": "Franciscan Media: Mary, Mother of God",
+     "url": "https://www.franciscanmedia.org/saint-of-the-day/mary-mother-of-god/"
+    },
+    {
+     "label": "Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): Menaion, December 26",
+     "url": "https://mci.archpitt.org/menaion/12-26.html"
+    },
+    {
+     "label": "Metropolitan Cantor Institute: Menaion, January 1",
+     "url": "https://mci.archpitt.org/menaion/01-01.html"
+    }
+   ],
+   "date": "2026-12-20",
+   "seasons": [
+    "christmas"
+   ]
   }
  ],
  "songs": [
