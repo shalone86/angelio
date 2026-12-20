@@ -1929,12 +1929,15 @@ def stand_pray(made):
     frame, its arms taken off, and the sleeves and joined hands of his prayer frame put on at the same height under the
     head (his ask, Dec 20, 2026). made: a maker's result over all 12 pose frames."""
     h, k, p, f = made
-    stand, kn = f[0], f[4]
-    t0, t4 = max(z for _, _, z, _ in stand), max(z for _, _, z, _ in kn)
-    v = {(x, y, z): c for x, y, z, c in stand if not (x in (1, 5) and y == 3 and z <= t0 - 4)}
-    v.update({(x, y, z + t0 - t4): c for x, y, z, c in kn if y <= 2 and z == t4 - 4})
-    out = [(*key, c) for key, c in v.items()]
-    return h, k, p, [out] * len(f)
+    kn = f[4]
+    t4 = max(z for _, _, z, _ in kn)
+    two = []
+    for stand in f[:2]:                                    # his two idle frames, so she still bobs while she prays (his note)
+        t0 = max(z for _, _, z, _ in stand)
+        v = {(x, y, z): c for x, y, z, c in stand if not (x in (1, 5) and y == 3 and z <= t0 - 4)}
+        v.update({(x, y, z + t0 - t4): c for x, y, z, c in kn if y <= 2 and z == t4 - 4})
+        two.append([(*key, c) for key, c in v.items()])
+    return h, k, p, [two[i % 2] for i in range(len(f))]
 
 
 def kneel_pray(body, pose):

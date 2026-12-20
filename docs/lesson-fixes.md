@@ -77,3 +77,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A zoom on a window shows something out there (an angel on the `window-out` mark), never a plain window (Dec 20).
 - "Mary said yes": her hands joined in the center, his own prayer hands (`mary-pray`); Gabriel beside her in the orans pose (`gabriel-orans`); a low shot so they show under her chin (Dec 20).
 - Someone reaching or pointing faces what he points at: the child at the board stands turned to it (`board-side`) (Dec 20).
+- A pose made as its own figure keeps both idle frames, so the person still bobs while holding it (Mary praying stood frozen; Dec 20).
