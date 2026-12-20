@@ -2207,7 +2207,8 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "augustine-idle": augustine_idle, "east-priest-sprinkle": east_priest_sprinkle, "priest-mass-orans": priest_mass_orans, "isaiah-idle": isaiah_idle, "zechariah-idle": zechariah_idle,
           "elizabeth-idle": elizabeth_idle, "john-baptist-idle": john_baptist_idle, "gabriel-idle": gabriel_idle,
           "angel-halo-idle": lambda: with_hat(angel_idle, "halo"), "mary-pray": lambda: stand_pray(mary_idle("poses")),
-          "gabriel-orans": lambda: with_hat(lambda: angel_idle("orans"), "halo"), "angel-halo-pray": lambda: with_hat(lambda: angel_idle("together"), "halo"), "baby-idle": baby_idle, "baby-lying-idle": baby_lying_idle, "angel-idle": angel_idle,
+          "gabriel-orans": lambda: with_hat(lambda: angel_idle("out"), "halo"),  # "orans" to him is his own arms-straight-out pose (Dec 20)
+          "angel-halo-pray": lambda: with_hat(lambda: angel_idle("together"), "halo"), "baby-idle": baby_idle, "baby-lying-idle": baby_lying_idle, "angel-idle": angel_idle,
           "pope-triregnum-idle": lambda: with_hat(lambda: recolor_top("priest-mass-idle", pallium), "triregnum"),
           "magi-bearded-idle": lambda: with_hat(lambda: monk_free("man-beard-idle"), "crown-blue"),
           "magi-young-idle": lambda: with_hat(lambda: monk_free("man-idle"), "crown-green"),
