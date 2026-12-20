@@ -91,7 +91,7 @@
   // the outcome happens. A build question has one step per piece, each with its own wait. Played straight through
   // (or exported), the clock just runs past every wait, so the video shows the outcomes with no one there.
   /** His pose frames: one <body>-poses.vox per body (Angelio's docs/diorama-poses.md). point (10) is new, for hosts. */
-  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, bless: 7, pour: 7, "hold-wide": 9, "hold-close": 9, "hold-one": 9, "hold-left": 9, cross: 1, "cross-east": 1 };
+  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, bless: 7, pour: 7, "hold-wide": 9, "hold-close": 9, "hold-one": 9, "hold-left": 9, cross: 1, "cross-east": 1, "sit-long": 5, "sit-cross": 5 };
   /** His <body>-poses.vox (Dec 15, 2026): 12 frames, counted from 0 here. stand plays 0 and 1 (his idle); hold is two hands close. */
   const SHEET = { stand: [0, 1], walk: [2, 3], kneel: [4], pray: [4], sit: [5], wave: [6], reach: [7], bless: [7], pour: [7], peek: [8], "hold-wide": [9], "hold-close": [10], hold: [10], "hold-one": [11], point: [0, 1] };
   const HAND = "#00ff00";                                         // his hand voxel in a hold pose: held things sit on it
@@ -133,6 +133,21 @@
         const fr = P.map((pts) => apply(L[0], { del: arm, add: pts.map(([dx, dy, z], i) => { const src = i === pts.length - 1 ? hand : sleeve; return [cX + dx, sh + dy, z, ...src.slice(3)]; }) }));
         const [f, c, l, r] = fr.map((x) => L.push(x) - 1);
         ids.cross = [f, c, l, r]; ids["cross-east"] = [f, c, r, l];
+      }
+    }
+    // Sitting on the ground (his picks, Dec 20): his sit frame on a floor mark is `sit`; `sit-long` has the legs one voxel
+    // longer in front (a dress: the skirt reaches one further); `sit-cross` has the knees out to the sides and the feet
+    // tucked in (a dress: the skirt spreads wide). Only the legs change.
+    const sitEyes = e && has(5) ? L[5].filter((c) => String(c[3]).toLowerCase() === e) : [];
+    if (sitEyes.length && sitEyes.length <= 4) {
+      const ex = sitEyes.map((c) => c[0]), cX = (Math.min(...ex) + Math.max(...ex)) / 2, zf = Math.max(...sitEyes.map((c) => c[2])), fl = Math.min(...L[5].map((c) => c[1]));
+      const M = map(L[5]), front = L[5].filter((c) => c[1] === fl && c[2] === zf), cloth = M.get(`${cX},${fl},${zf - 1}`) || M.get(`${cX},${fl + 1},${zf - 1}`);
+      if (front.length && cloth) {
+        const as = (c, x, z) => [x, fl, z, ...c.slice(3)];
+        const long = [...front.map((c) => as(cloth, c[0], zf)), ...front.map((c) => as(c, c[0], zf + 1))];
+        const cross = front.length === 2 ? [-2, 0, 2].map((dx) => as(cloth, cX + dx, zf)) : [-2, -1, 0, 1, 2].map((dx) => as(front[0], cX + dx, zf));
+        ids["sit-long"] = [L.push(apply(L[5], { del: [], add: long })) - 1];
+        ids["sit-cross"] = [L.push(apply(L[5], { del: [], add: cross })) - 1];
       }
     }
     if (has(1)) for (const name of GESTURES) {
@@ -566,7 +581,7 @@
         still = true; update(t, t); still = false;                  // the idle head sway is not part of where people stand
         for (const [place, sc, st] of places) {
           const things = [];
-          for (const [n, a] of Object.entries(cast)) if (a.group.parent === sc && a.group.visible && !a.spec.lie && !/lying/.test(a.spec.figure || "") && actorAt(n, t).pose !== "sit") {   // someone sitting was put on a seat on purpose, close to the table and the others
+          for (const [n, a] of Object.entries(cast)) if (a.group.parent === sc && a.group.visible && !a.spec.lie && !/lying/.test(a.spec.figure || "") && !/^sit/.test(actorAt(n, t).pose)) {   // someone sitting was put on a seat on purpose, close to the table and the others
             // a person is a circle on the floor (his blocks' width, not the box around them when turned)
             if (a.r == null) { const rot = a.group.rotation.y; a.group.rotation.y = 0; const lb = B(a.group); a.group.rotation.y = rot;
               a.r = lb ? Math.max(lb.max.x - lb.min.x, lb.max.z - lb.min.z) / 2 * 0.95 + 0.03 : 0.3; }
