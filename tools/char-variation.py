@@ -593,16 +593,14 @@ def lying(maker):
     # squished flat against the pillow: anything behind the back of the head (y 5) moves up to it.
     # His note (Dec 18): the hair at the back of the head stuck out under a sleeper, so it goes (the pillow side, never
     # seen), and every part then rests on the ground: the body is thinner than the head, so it doesn't float.
-    # His note (Dec 20): the few voxels behind the back (back hair, a veil's tail, a hood) were being pushed forward and
-    # made the front bumpy. They are deleted now, so the back is one flat plane and the front keeps his own shape.
-    v = {(x, z, 4 - y): c for x, y, z, c in f if y < 5}
-    # His note (Dec 20, second): nothing is moved toward the front, ever. Resting each column on the ground had pushed
-    # the two back voxels of the shirt up through the chest and sunk the hair beside the face. So the front is exactly
-    # his; where a part is thinner than the body (arms, belt, feet) it is filled in underneath, in its own color.
-    down = dict(v)
-    for (x, l, h), c in v.items():
-        for k in range(h): down.setdefault((x, l, k), c)
-    down = [(*k, c) for k, c in down.items()]
+    hair = (HAIR,) + GRAY
+    v = {}
+    for x, y, z, c in sorted(f, key=lambda t: t[1]):
+        if c in hair and y >= 5: continue
+        v.setdefault((x, z, ymax - min(y, 5)), c)
+    low = {}
+    for (x, l, h) in v: low[(x, l)] = min(h, low.get((x, l), h))
+    down = [(x, l, h - low[(x, l)], c) for (x, l, h), c in v.items()]
     return head_b, kids, pal, [down for _ in frames]
 
 
