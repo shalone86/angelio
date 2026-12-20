@@ -1604,3 +1604,23 @@ button.u-dec-card { cursor: pointer; }
 @media (orientation: landscape) and (max-height: 520px) {
   .play-top.has-again .btn { padding: 4px 5px; font-size: .74rem; }
 }
+
+/* ───────── Times-table strategy boards (boardtables.js) ───────── */
+.tb-array { display: flex; flex-direction: column; gap: 4px; align-items: stretch; width: 100%; max-width: 360px; }
+.tb-part, .tb-group { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px;
+  padding: 6px 10px; background: var(--surface-2); border: 3px solid var(--border); border-radius: 12px; cursor: pointer; font-family: inherit; color: var(--text); }
+.tb-dots { flex: none; }
+.tb-dots circle { fill: var(--blue); }
+.tb-role-extra .tb-dots circle { fill: var(--accent, #ff8a00); }
+.tb-role-double .tb-dots circle { fill: var(--green); }
+.tb-role-gone { border-style: dashed; opacity: .75; }
+.tb-role-gone .tb-dots circle { fill: var(--muted); }
+.tb-role-gone .tb-label { text-decoration: line-through; }
+.tb-label { flex: 1; text-align: right; font-weight: 900; font-size: 15px; }
+.tb-check { display: none; font-weight: 900; color: var(--green-ink); }
+.tb-part.counted, .tb-group.counted { background: var(--green-soft); border-color: var(--green); }
+.tb-part.counted .tb-check { display: inline; }
+.tb-groups { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 360px; }
+.tb-group { min-width: 56px; justify-content: center; }
+.tb-empty { font-size: 13px; font-weight: 800; color: var(--muted); font-style: italic; }
+.tb-none { padding: 14px 18px; border: 3px dashed var(--border); border-radius: 14px; font-weight: 900; color: var(--muted); }
