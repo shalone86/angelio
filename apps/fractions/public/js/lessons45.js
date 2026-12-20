@@ -29,15 +29,15 @@ export const LESSONS45 = {
   // ───────── Grade 4 ─────────
   "g4-equiv": {
     emoji: "✖️", title: "Meet equal fractions ×",
-    rule: `Cut every piece into <b>2</b> smaller pieces. You have <b>twice</b> as many pieces, but the same amount. Multiply the <b class="top">top</b> and the <b class="bottom">bottom</b> by the same number.`,
-    exampleHtml: `<div class="bars">${row(f(1, 2), barSvg(1, 2))}${row(f(2, 4), cutBarSvg(1, 2, 2, true))}</div>${eqn(step(f(1, 2)), sym("×"), step(f(2, 2)), sym("="), step(f(2, 4)))}`,
-    voice: "Here's a neat trick. Cut every piece of one half into two smaller pieces. Now there are twice as many pieces, but the shaded amount is the same. One half equals two fourths. So multiply the top and the bottom by the same number, and you get a fraction that is equal.",
+    rule: `Cut every piece into <b>2</b> smaller pieces. You have <b>twice</b> as many pieces, but the same amount. Multiply the <b class="top">top</b> and the <b class="bottom">bottom</b> by the same number. To make it <b>simpler</b>, <b>divide</b> both by the same number: 4/6 = 2/3.`,
+    exampleHtml: `<div class="bars">${row(f(1, 2), barSvg(1, 2))}${row(f(2, 4), cutBarSvg(1, 2, 2, true))}</div>${eqn(step(f(1, 2)), sym("×"), step(f(2, 2)), sym("="), step(f(2, 4)))}${eqn(step(f(4, 6)), sym("÷"), step(f(2, 2)), sym("="), step(f(2, 3)))}`,
+    voice: "Here's a neat trick. Cut every piece of one half into two smaller pieces. Now there are twice as many pieces, but the shaded amount is the same. One half equals two fourths. So multiply the top and the bottom by the same number, and you get a fraction that is equal. To make a fraction simpler, go the other way: divide the top and the bottom by the same number. Four sixths divided by two over two is two thirds.",
   },
   "g4-compare": {
     emoji: "⚖️", title: "Meet comparing unlike fractions",
-    rule: `Hard to compare different sizes of pieces? Use <b>1/2</b> as a landmark, or give both fractions the <b>same bottom number</b>.`,
-    exampleHtml: `<div class="bars">${row(f(1, 2), barSvg(1, 2))}${row(f(3, 8), barSvg(3, 8, "b"))}</div>${eqn(step(f(3, 8)), sym("&lt;"), step(f(1, 2)))}${eqn(step(f(2, 3)), sym("="), step(f(8, 12)), "<small> same bottom number</small>")}`,
-    voice: "When the pieces are different sizes, use one half as a landmark. Three eighths is less than a half, because half of eight is four. Or give both fractions the same bottom number, then compare the tops.",
+    rule: `Hard to compare different sizes of pieces? Use <b>1/2</b> as a landmark, or give both fractions the <b>same bottom number</b>. To find one, <b>count by the bigger bottom number</b> until the other one fits: for 1/5 and 1/6, count 6, 12, 18, 24, 30. 5 fits in 30!`,
+    exampleHtml: `<div class="bars">${row(f(1, 2), barSvg(1, 2))}${row(f(3, 8), barSvg(3, 8, "b"))}</div>${eqn(step(f(3, 8)), sym("&lt;"), step(f(1, 2)))}${eqn(step(f(2, 3)), sym("="), step(f(8, 12)), "<small> same bottom number</small>")}${eqn(step("6, 12, 18, 24, <b>30</b>"), "<small> count by 6: 5 fits in 30</small>")}`,
+    voice: "When the pieces are different sizes, use one half as a landmark. Three eighths is less than a half, because half of eight is four. Or give both fractions the same bottom number, then compare the tops. To find a same bottom number, count by the bigger bottom number until the other one fits. For one fifth and one sixth, count by six: six, twelve, eighteen, twenty-four, thirty. Five fits in thirty!",
   },
   "g4-decompose": {
     emoji: "🧩", title: "Meet breaking a fraction apart",
@@ -47,9 +47,9 @@ export const LESSONS45 = {
   },
   "g4-addsub": {
     emoji: "➕", title: "Adding and subtracting",
-    rule: `Same bottom number? The pieces are the same size, so <b>add the tops</b> and keep the <b class="bottom">bottom</b> the same.`,
+    rule: `Same bottom number? The pieces are the same size, so <b>add the tops</b> and keep the <b class="bottom">bottom</b> the same. If the top gets bigger than the bottom, you have <b>more than 1 whole</b>: 8/8 is 1 whole, so 12/8 is more than 1 whole.`,
     exampleHtml: `<div class="bars">${row(f(2, 5), barSvg(2, 5))}${row(f(1, 5), barSvg(1, 5, "b"))}${row(f(3, 5), barSvg(3, 5))}</div>${eqn(step(f(2, 5)), sym("+"), step(f(1, 5)), sym("="), step(f(3, 5)))}`,
-    voice: "When the pieces are the same size, adding is easy. Two fifths plus one fifth: add the tops, two plus one is three. The pieces are still fifths. The answer is three fifths. Subtracting works the same way.",
+    voice: "When the pieces are the same size, adding is easy. Two fifths plus one fifth: add the tops, two plus one is three. The pieces are still fifths. The answer is three fifths. Subtracting works the same way. Sometimes the top gets bigger than the bottom, like twelve eighths. Eight eighths is one whole, so twelve eighths is more than one whole.",
   },
   "g4-mixed": {
     emoji: "🥧", title: "Meet mixed numbers",
