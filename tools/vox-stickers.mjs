@@ -333,10 +333,23 @@ export function renderVoxSvg(voxBytes, { name, look, vestment, rawColor = false,
   const oy = 31 - ((minY + maxY) / 2) * scale;
   const fmt = (n) => Number(n.toFixed(2));
 
-  const body = polys.map(({ fill, pts }) => {
-    const d = pts.map(([px, py]) => `${fmt(px * scale + ox)},${fmt(py * scale + oy)}`).join(" ");
-    return `<polygon points="${d}" fill="${fill}" stroke="${fill}" stroke-width="0.22" stroke-linejoin="round"/>`;
-  }).join("");
+  // Small files (trip mode saves every sticker): faces drawn one after another in the same color share one <path>, the order kept,
+  // so the picture is the same as one <polygon> a face; the stroke's width and join are said once on the group.
+  let body = "", run = null, d = "";
+  const flush = () => { if (run !== null) body += `<path fill="${run}" stroke="${run}" d="${d}"/>`; };
+  for (const { fill, pts } of polys) {
+    if (fill !== run) { flush(); run = fill; d = ""; }
+    // each face: where it starts, then three short steps (hundredths, no leading zero, no space before a minus)
+    const q = pts.map(([px, py]) => [Math.round(fmt(px * scale + ox) * 100), Math.round(fmt(py * scale + oy) * 100)]);
+    // every face goes round the same way, so two faces of one <path> that overlap never cut a hole in each other
+    let area = 0; for (let i = 0; i < 4; i++) { const a = q[i], b = q[(i + 1) % 4]; area += a[0] * b[1] - b[0] * a[1]; }
+    if (area < 0) q.reverse();
+    const num = (n) => { const t = String(Math.abs(n) / 100).replace(/^0\./, "."); return (n < 0 ? "-" : "") + t; };
+    const pair = (a, b, first) => { const A = num(a), B = num(b); return (first || A[0] === "-" ? "" : " ") + A + (B[0] === "-" ? "" : " ") + B; };
+    d += "M" + pair(q[0][0], q[0][1], true) + "l" + [1, 2, 3].map((i) => pair(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1], i === 1)).join("") + "z";
+  }
+  flush();
+  body = `<g stroke-width="0.22" stroke-linejoin="round">${body}</g>`;
 
   const footY = fmt(maxY * scale + oy);
   const shadowRx = fmt(Math.min(20, Math.max(10, (w * scale) * 0.44)));

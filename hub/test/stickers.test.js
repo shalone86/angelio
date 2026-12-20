@@ -47,7 +47,7 @@ test("every voxel sticker in kit/ui.js has a baked SVG and Sticker World mapping
     const svgPath = new URL(`../public/stickers/vox/${slug}.svg`, import.meta.url);
     assert.ok(fs.existsSync(svgPath), `${slug}.svg exists`);
     const svg = fs.readFileSync(svgPath, "utf8");
-    assert.ok(svg.includes("<svg ") && svg.includes("<polygon"), `${slug}.svg renders voxel polygons`);
+    assert.ok(svg.includes("<svg ") && svg.includes("<path"), `${slug}.svg renders voxel polygons`);
   }
 });
 
