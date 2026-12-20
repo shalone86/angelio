@@ -232,7 +232,7 @@
         mary: { pos: [hx - 0.5, 0, hz + 3.2], face: Math.PI - 0.15 }, john: { pos: [hx + 0.9, 0, hz + 3.2], face: Math.PI + 0.15 },   // at the foot of the hill, looking to the cross
         "woman-1": { pos: [hx - 1.9, 0, hz + 3.5], face: Math.PI - 0.3 }, "woman-2": { pos: [hx + 2.2, 0, hz + 3.6], face: Math.PI + 0.3 },
         "tomb-front": { pos: [tx - 1.1, 0, tz + 2.3], face: 2.7 }, "tomb-side": { pos: [tx - 2.4, 0, tz + 2.0], face: 2.4 },
-        angel: { pos: [tx + 1.75, 0, tz + 1.35], face: -0.5 }, risen: { pos: [0.5, 0, 1.0], face: 0.3 }, garden: { pos: [2.6, 0, 1.2], face: Math.PI - 0.4 },
+        angel: { pos: [tx + 1.75, 0, tz + 1.35], face: -0.5 }, risen: { pos: [0.0, 0, 1.1], face: 0.3 }, garden: { pos: [2.6, 0, 1.2], face: Math.PI - 0.4 },
       },
       solids: [[hx, hz, 5.6, 4.4, 1.8], [tx, tz - 0.6, 4.4, 2.0, 2.4], [5.6, -0.6, 0.4, 0.4, 2]],
       solidNames: ["the hill", "the rock of the tomb", "an olive tree"],
@@ -240,7 +240,7 @@
         wide: { pos: [0.6, 2.2, 7.2], look: [0, 1.5, -2.8] },
         cross: { pos: [-1.4, 2.6, 6.4], look: [-2.3, 2.5, -3.4] },
         tomb: { pos: [3.4, 1.6, 2.8], look: [3.0, 0.8, -2.2] },
-        garden: { pos: [0.2, 1.7, 4.4], look: [2.6, 0.8, -1.4] },
+        garden: { pos: [-1.0, 1.7, 5.2], look: [1.4, 0.8, -1.4] },
       },
       parts: { "tomb.stone": { fade: 2.6, set(k) { open = k; place(); } } },
     };
