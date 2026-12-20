@@ -628,6 +628,48 @@ export const PIECES = [
     vox: ["belltower-copper-bells"], blurb: "Three old copper bells that have gone green with age.", sound: "bell",
   },
 
+  // ── From Mass Usher's church things (10): Adoration candles, a pew with bows, feast banner poles, flower pots, poinsettias, the rough Lent cross, Lent branches, the risen cross, the tetrapod and rose bushes. Made in usher-props.js; his upload with the same slug wins. The crib, tree, paschal candle, Advent wreath, veiled cross, lilies and Mary already exist. ──
+  {
+    id: "prop-usher-adoration-candles", name: "Adoration Candles", category: "props", rarity: "special", usher: "adoration-candles", fit: [15, 13],
+    vox: ["usher-adoration-candles"], blurb: "A tall iron candelabrum with two shorter ones and a row of little candles on a red mat.", sound: "chime",
+  },
+  {
+    id: "prop-usher-pew-bows", name: "Pew with Bows", category: "props", rarity: "common", usher: "pew-bows", fit: [14, 10],
+    vox: ["usher-pew-bows"], blurb: "An oak pew with a red bow and green leaves on each end.", sound: "pop",
+  },
+  {
+    id: "prop-usher-feast-banner-poles", name: "Feast Banner Poles", category: "props", rarity: "special", usher: "feast-banner-poles", fit: [13, 17],
+    vox: ["usher-feast-banner-poles"], blurb: "Three tall poles with red, blue and green banners: a cross, a star and a crown.", sound: "chime",
+  },
+  {
+    id: "prop-usher-flower-pots", name: "Flower Sunday Pots", category: "props", rarity: "common", usher: "flower-pots", fit: [13, 9],
+    vox: ["usher-flower-pots"], blurb: "Three pots heaped with pink, yellow, blue and orange flowers.", sound: "pop",
+  },
+  {
+    id: "prop-usher-poinsettias", name: "Poinsettias", category: "props", rarity: "common", usher: "poinsettias", fit: [10, 6],
+    vox: ["usher-poinsettias"], blurb: "Red and white poinsettias in shiny pots for Christmas.", sound: "pop",
+  },
+  {
+    id: "prop-usher-rough-cross", name: "Rough Lent Cross", category: "props", rarity: "special", usher: "rough-cross", fit: [9, 14],
+    vox: ["usher-rough-cross"], blurb: "A big rough wooden cross with a purple cloth and stones at its foot.", sound: "chime",
+  },
+  {
+    id: "prop-usher-lent-branches", name: "Lent Branches", category: "props", rarity: "common", usher: "lent-branches", fit: [13, 12],
+    vox: ["usher-lent-branches"], blurb: "A jar of bare branches and a bowl of sand and stones on a purple cloth.", sound: "pop",
+  },
+  {
+    id: "prop-usher-risen-cross", name: "Risen Cross", category: "props", rarity: "rare", usher: "risen-cross", fit: [10, 15],
+    vox: ["usher-risen-cross"], blurb: "A tall gold cross with a white cloth, and white lilies at its foot. Alleluia!", sound: "chime",
+  },
+  {
+    id: "prop-usher-tetrapod", name: "Tetrapod", category: "props", rarity: "rare", usher: "tetrapod", fit: [8, 9],
+    vox: ["usher-tetrapod"], blurb: "A little table with the icon of the Resurrection, two candles and flowers for Pascha.", sound: "chime",
+  },
+  {
+    id: "prop-usher-rose-bushes", name: "Rose Bushes", category: "props", rarity: "common", usher: "rose-bushes", fit: [12, 8],
+    vox: ["usher-rose-bushes"], blurb: "Pink and red roses in tubs with blue ribbons, for Mary's month.", sound: "pop",
+  },
+
   // ── Garden, Nature & Animals (6) ──
   {
     id: "prop-pine", name: "Evergreen Pine", category: "nature", rarity: "common", starter: true,

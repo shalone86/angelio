@@ -733,6 +733,22 @@ export const CHECKLISTS = [
     ],
   },
   {
+    id: "usher-things", title: "Mass Usher: church things", game: "Mass Usher",
+    note: "Things that dress the church for feasts and the church looks in Mass Usher. The diorama and Sticker World use these, made from blocks (the crib, Christmas tree, paschal candle, Advent wreath, veiled cross, lilies, Mary, wreaths, banners and egg baskets are already in your lists).",
+    items: [
+      { slug: "usher-adoration-candles", label: "Adoration Candles", size: [54, 44], download: "usprop:adoration-candles", note: "A tall iron candelabrum with gold, two shorter ones and a row of little candles on a red mat (Adoration at Night, Candlelit)." },
+      { slug: "usher-pew-bows", label: "Pew with Bows", size: [44, 33], download: "usprop:pew-bows", note: "An oak pew with a red bow and greens on each end and a gold ribbon along the back (Christmas)." },
+      { slug: "usher-feast-banner-poles", label: "Feast Banner Poles", size: [46, 50], download: "usprop:feast-banner-poles", note: "Three tall poles with a red banner and a gold cross, a blue one with a white star and a green one with a gold crown (Feast Day Banners)." },
+      { slug: "usher-flower-pots", label: "Flower Sunday Pots", size: [42, 20], download: "usprop:flower-pots", note: "Three pots heaped with pink, yellow, blue, orange and white flowers (Flower Sunday)." },
+      { slug: "usher-poinsettias", label: "Poinsettias", size: [35, 17], download: "usprop:poinsettias", note: "A gold tub of red poinsettias and a little white one in a red pot (Christmas)." },
+      { slug: "usher-rough-cross", label: "Rough Lent Cross", size: [24, 50], download: "usprop:rough-cross", note: "A big rough wooden cross with a violet cloth over its arm and stones round the foot (Lent)." },
+      { slug: "usher-lent-branches", label: "Lent Branches", size: [40, 40], download: "usprop:lent-branches", note: "A jar of bare branches and a bowl of sand with stones and a dry twig, on a violet cloth (Lent)." },
+      { slug: "usher-risen-cross", label: "Risen Cross", size: [26, 55], download: "usprop:risen-cross", note: "A tall gold cross with a white cloth over its arm and white lilies at its foot (Easter)." },
+      { slug: "usher-tetrapod", label: "Tetrapod", size: [18, 29], download: "usprop:tetrapod", note: "A little table with a white and gold cloth, the icon of the Resurrection, two candles and flowers (Pascha)." },
+      { slug: "usher-rose-bushes", label: "Rose Bushes", size: [42, 22], download: "usprop:rose-bushes", note: "Two bushes of pink and red roses and a white one in tubs with blue ribbons (Marian Blue)." },
+    ],
+  },
+  {
     id: "bell-tower-ringers", title: "Bell Tower: the ringers", game: "Bell Tower",
     note: "Who rings the bells with you, shown in the corner while you ring and on the home page. Idle only, facing front. St. Cecilia, St. Clare, St. Benedict and St. John Chrysostom ring here too: draw them on the Saints Match lists and they show in both games. King David rings here too (after 8 Amens): he is on the Jesse Tree list as king-david-idle. Until you upload one, the game shows a stand-in made from your monk, nun or priest model.",
     items: [

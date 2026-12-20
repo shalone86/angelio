@@ -242,6 +242,19 @@ test("Bell Tower's tower things have a sticker, a Sticker World thing to add and
   }
 });
 
+test("Mass Usher's church things have a sticker, a Sticker World thing to add and a baked picture", async () => {
+  const { USHER_PROP_STICKERS } = await import("../../tools/vox-stickers.mjs");
+  const { USHER_KINDS } = await import("../public/games/diorama/usher-props.js");
+  const worldSrc = fs.readFileSync(new URL("../public/stickers/world.js", import.meta.url), "utf8");
+  const toAdd = new Set(PROPS.flatMap((p) => p.items));
+  assert.deepEqual(USHER_PROP_STICKERS.map((c) => c.kind).sort(), [...USHER_KINDS].sort());
+  for (const c of USHER_PROP_STICKERS) {
+    assert.ok(toAdd.has(`vox:${c.slug}`), `${c.slug} is a thing to add`);
+    assert.ok(worldSrc.includes(`"${c.slug}": "`), `world.js names ${c.slug}`);
+    assert.ok(fs.existsSync(new URL(`../public/stickers/vox/${c.slug}.svg`, import.meta.url)), `${c.slug}.svg exists (node tools/vox-stickers.mjs)`);
+  }
+});
+
 test("every Mass Porter visitor has a sticker, a Sticker World thing to add and a baked picture without marker colors", async () => {
   const { PORTER_STICKERS } = await import("../../tools/vox-stickers.mjs");
   const worldSrc = fs.readFileSync(new URL("../public/stickers/world.js", import.meta.url), "utf8");

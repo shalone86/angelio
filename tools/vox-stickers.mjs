@@ -16,6 +16,7 @@ import { kitchenVox } from "../hub/public/games/diorama/kitchen-props.js";
 import { matchVox } from "../hub/public/games/diorama/match-props.js";
 import { processionVox } from "../hub/public/games/diorama/procession-props.js";
 import { belltowerVox } from "../hub/public/games/diorama/belltower-props.js";
+import { usherVox } from "../hub/public/games/diorama/usher-props.js";
 import { carryVox } from "../hub/public/js/carry-props.js";
 import { PIECES } from "../hub/public/games/diorama/catalog.js";
 import { PUBLISHED_VARIATIONS } from "../hub/public/js/published-variations.js";
@@ -133,6 +134,20 @@ export const BELLTOWER_STICKERS = [
   { slug: "belltower-christmas-bells", kind: "christmas-bells", name: "Christmas Bells" },
   { slug: "belltower-eastern-bells", kind: "eastern-bells", name: "Eastern Bells" },
   { slug: "belltower-copper-bells", kind: "copper-bells", name: "Old Copper Bells" },
+];
+
+// Mass Usher's church things, made in code (hub/public/games/diorama/usher-props.js) until he uploads his.
+export const USHER_PROP_STICKERS = [
+  { slug: "usher-adoration-candles", kind: "adoration-candles", name: "Adoration Candles" },
+  { slug: "usher-pew-bows", kind: "pew-bows", name: "Pew with Bows" },
+  { slug: "usher-feast-banner-poles", kind: "feast-banner-poles", name: "Feast Banner Poles" },
+  { slug: "usher-flower-pots", kind: "flower-pots", name: "Flower Sunday Pots" },
+  { slug: "usher-poinsettias", kind: "poinsettias", name: "Poinsettias" },
+  { slug: "usher-rough-cross", kind: "rough-cross", name: "Rough Lent Cross" },
+  { slug: "usher-lent-branches", kind: "lent-branches", name: "Lent Branches" },
+  { slug: "usher-risen-cross", kind: "risen-cross", name: "Risen Cross" },
+  { slug: "usher-tetrapod", kind: "tetrapod", name: "Tetrapod" },
+  { slug: "usher-rose-bushes", kind: "rose-bushes", name: "Rose Bushes" },
 ];
 
 export const PROCESSION_STICKERS = [
@@ -366,6 +381,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const { size, voxels } = belltowerVox(c.kind);
     writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
   }
+  for (const c of USHER_PROP_STICKERS) {
+    const { size, voxels } = usherVox(c.kind);
+    writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
+  }
   for (const c of PROCESSION_STICKERS) {
     const { size, voxels } = processionVox(c.kind);
     writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
@@ -378,5 +397,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const bytes = readFileSync(join(ROOT, "hub", "public", "studio", "variations", `${v.file}.vox`));
     writeFileSync(join(OUT_DIR, `${v.slug}.svg`), renderVoxSvg(bytes, { name: v.name, look: v.look }), "utf8");
   }
-  console.log(`Generated ${VOX_MANIFEST.length + foods.length + BELFRY_STICKERS.length + GARDEN_STICKERS.length + CHURCH_STICKERS.length + KITCHEN_STICKERS.length + MATCH_STICKERS.length + PROCESSION_STICKERS.length + BELLTOWER_STICKERS.length + CARRY_STICKERS.length + PORTER_STICKERS.length + CANDLE_STICKERS.length + CHEF_STICKERS.length + RINGER_STICKERS.length + USHER_STICKERS.length} voxel stickers in ${OUT_DIR}`);
+  console.log(`Generated ${VOX_MANIFEST.length + foods.length + BELFRY_STICKERS.length + GARDEN_STICKERS.length + CHURCH_STICKERS.length + KITCHEN_STICKERS.length + MATCH_STICKERS.length + PROCESSION_STICKERS.length + BELLTOWER_STICKERS.length + USHER_PROP_STICKERS.length + CARRY_STICKERS.length + PORTER_STICKERS.length + CANDLE_STICKERS.length + CHEF_STICKERS.length + RINGER_STICKERS.length + USHER_STICKERS.length} voxel stickers in ${OUT_DIR}`);
 }
