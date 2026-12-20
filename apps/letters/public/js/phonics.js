@@ -246,7 +246,7 @@ export const PATTERNS = [
     teach: "Some letters are <b>silent</b>! In <b>kn</b> the k is quiet (<b>kn</b>ot), in <b>wr</b> the w is quiet (<b>wr</b>ite), and in <b>mb</b> the b is quiet (la<b>mb</b>).",
     say: "Some letters are silent, they don't make any sound! In k, n, the k is quiet: knot, knit. In w, r, the w is quiet: write. And in m, b, the b is quiet: lamb, thumb.",
     pictures: [["kn|o|t", "🪢"], ["kn|i:eye|f|e:", "🔪"], ["kn|i|t", "🧶"], ["wr|i:eye|t|e:", "✍️"], ["wr|e|n|ch", "🔧"], ["l|a|mb", "🐑"], ["th|u|mb", "👍"]],
-    words: ["kn|o|ck", "kn|ee", "kn|ow:oh", "wr|a|p", "wr|ong", "wr|i|s|t", "c|l|i|mb", "c|r|u|mb", "b|o|mb", "kn|igh|t"],
+    words: ["kn|o|ck", "kn|ee", "kn|ow:oh", "wr|a|p", "wr|ong", "wr|i|s|t", "c|l|i:eye|mb", "c|r|u|mb", "b|o|mb", "kn|igh|t"],
     sentences: [
       ["Grandma likes to knit warm hats for all of us.", "🧶"],
       ["I hurt my thumb when I used the wrench.", "🔧"],
@@ -590,6 +590,9 @@ export function spellQuestion(pattern, spec, emoji, rand) {
     answer: w, tiles: shuffle([...ch.map((c) => c.t), ...extra], rand) };
 }
 
+/** Do the tapped tiles (indexes into q.tiles) spell the word? Any split counts: r·ei·n·d·e·er and r·ei·n·d·ee·r both spell reindeer. */
+export const tilesSpell = (tiles, picked, word) => picked.every((t) => t != null) && picked.map((t) => tiles[t]).join("") === word;
+
 /**
  * Pick the sentence: the picture of one sentence and three sentences of the lesson to read (each has its own
  * picture, so exactly one goes with it). Reading all three, not just the first word, finds it.
@@ -616,6 +619,14 @@ export function focusIndexes(pattern, ch) {
   return [...out];
 }
 
+/** An ending (-ed, -ing, -ly…) only counts when something with a vowel comes before it: "jumped" yes; "red", "shed", "king", "fly" no. */
+function endsWithPart(w, f) {
+  if (!w.endsWith(f) || w.length <= f.length + 1) return false;
+  const stem = w.slice(0, -f.length);
+  if (!/[aeiou]/.test(stem)) return false;
+  return !(f === "ed" && /e[ae]d$/.test(w)); // need, seed, head, bread: the ed is part of the word
+}
+
 /** Words in a sentence that show the pattern (for highlighting), e.g. "night" for igh. */
 export function patternWord(pattern, word) {
   const w = word.toLowerCase().replace(/[^a-z]/g, "");
@@ -628,7 +639,7 @@ export function patternWord(pattern, word) {
   if (pattern.start) return pattern.focus.some((f) => w.startsWith(f) && w.length > f.length + 2);
   if (pattern.magic) return /[aeiou][^aeiou]e$/.test(w) && !/ee$/.test(w);
   const multi = pattern.focus.filter((f) => !f.includes("|"));
-  if (multi.length) return multi.some((f) => (pattern.syllables ? w.endsWith(f) : w.includes(f)));
+  if (multi.length) return multi.some((f) => (pattern.syllables ? endsWithPart(w, f) : w.includes(f)));
   const blends = pattern.focus.filter((f) => f.includes("|")).map((f) => f.replace("|", ""));
   return blends.some((b) => w.includes(b));
 }
