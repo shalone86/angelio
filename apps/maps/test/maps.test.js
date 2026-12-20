@@ -103,8 +103,9 @@ test("200 seeded rounds per level: exact count, unambiguous answers, wording & S
           }
         } else if (q.type === "intro-match") {
           assert.ok(q.askType === "visual" || q.askType === "name");
-          assert.equal(q.choices.length, 3, `${l.id}: 3 choices`);
-          assert.equal(new Set(q.choices).size, 3, `${l.id}: duplicate choices`);
+          // 2 choices are fine when every other name is also true of the shape (e.g. a square: see namesClash)
+          assert.ok(q.choices.length === 3 || q.choices.length === 2, `${l.id}: 2-3 choices`);
+          assert.equal(new Set(q.choices).size, q.choices.length, `${l.id}: duplicate choices`);
           assert.ok(q.choices.includes(q.answer), `${l.id}: answer missing`);
           for (const c of q.choices) {
             const spec = q.choiceSpecs[c];
@@ -383,4 +384,32 @@ test("today.js offers the chance stages for the right grades and keeps the old o
   assert.ok(has("3", "g3-chance-compare") && has("3", "g3-lines"));
   assert.ok(has("4", "g4-chance-fraction") && has("5", "g4-chance-fraction") && has("4", "g5-volume"));
   assert.ok(!has("K", "g2-chance-intro"));
+});
+
+test("2,000 seeds: shape-name wrong answers are never also true of the shown shape", async () => {
+  const { namesClash } = await import("../public/js/maps.js");
+  const kindName = { square: "Square", rectangle: "Rectangle", "rect-tall": "Rectangle", rhombus: "Rhombus", parallelogram: "Parallelogram", trapezoid: "Trapezoid" };
+  for (const id of ["g3-quadrilaterals", "g2-polygons", "g3-quadrilaterals-intro", "g2-polygons-intro", "g3-symmetry-intro"]) {
+    const level = levelById(id);
+    for (let seed = 1; seed <= 2000; seed++) {
+      for (const q of makeLevel(level, seed)) {
+        assert.ok(q.choices.length >= 2 && q.choices.includes(q.answer), `${id} ${seed}`);
+        for (const c of q.choices) if (c !== q.answer) assert.ok(!namesClash(c, q.answer), `${id} seed ${seed}: "${c}" is also true of ${q.answer}`);
+        const shown = q.shape && kindName[q.shape.kind];
+        if (shown && q.type === "choose") for (const c of q.choices) if (c !== q.answer) assert.ok(!namesClash(c, shown), `${id} seed ${seed}: ${c} vs shown ${shown}`);
+      }
+    }
+  }
+});
+
+test("marble bags say 'one yellow marble' (singular) and 'nine green marbles'", () => {
+  for (const id of ["g2-chance-intro", "g4-chance-fraction"]) {
+    const l = levelById(id);
+    if (!l) continue;
+    for (let seed = 1; seed <= 500; seed++)
+      for (const q of makeLevel(l, seed)) for (const f of [q.prompt, q.say]) {
+        assert.doesNotMatch(String(f), /\bone \w+ marbles\b/, `${id} ${seed}: ${f}`);
+        assert.doesNotMatch(String(f), /\bone \w+ and [^.]*marbles\./, `${id} ${seed}: ${f}`);
+      }
+  }
 });

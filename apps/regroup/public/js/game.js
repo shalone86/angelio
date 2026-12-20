@@ -309,15 +309,15 @@ export class Game {
         if (typed.length >= len) later();
       };
       this.els.dock.querySelectorAll("[data-n]").forEach((b) => { b.onclick = () => press(b.dataset.n); });
-      this.els.dock.querySelector("[data-back]").onclick = () => { sfx.back(); typed = typed.slice(0, -1); show(); };
+      this.els.dock.querySelector("[data-back]").onclick = () => { clearTimeout(timer); sfx.back(); typed = typed.slice(0, -1); show(); };
       this.els.dock.querySelector("[data-ok]").onclick = () => { sfx.submit(); check(); };
       const onKey = (e) => {
         if (/^\d$/.test(e.key)) press(e.key);
-        else if (e.key === "Backspace") { typed = typed.slice(0, -1); show(); }
+        else if (e.key === "Backspace") { clearTimeout(timer); typed = typed.slice(0, -1); show(); }
         else if (e.key === "Enter") check();
       };
       document.addEventListener("keydown", onKey);
-      this.offKeys = () => document.removeEventListener("keydown", onKey);
+      this.offKeys = () => { clearTimeout(timer); document.removeEventListener("keydown", onKey); };
       if (this.auto) {
         (async () => {
           await this.wait(1200);

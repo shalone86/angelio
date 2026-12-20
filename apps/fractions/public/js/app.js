@@ -15,6 +15,7 @@ import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
 import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { GRADES, STAGES, nextStage, stageById, PER_STAGE, makeStage, fractionWords, mixedWords, parseFrac, starsFor } from "./fractions.js";
 import { LESSONS } from "./lessons.js";
+import { voiceOf } from "./words.js";
 import { shapeSvg, barSvg, fracHtml } from "./draw.js";
 import { makeAsks } from "./asks.js";
 import { watchFit } from "./fit.js";
@@ -51,13 +52,6 @@ const ABOUT = `
 
 /** "3/4" → stacked fraction (screen); "<" etc. kept as text. */
 const fmt = (text) => esc(text).replace(/(\d+)\/(\d+)/g, (_, a, b) => fracHtml(+a, +b));
-/** "3/4" → "three fourths", " < " → " is less than " (voice). */
-const voiceOf = (text) => String(text)
-  .replace(/(\d+) (\d+)\/(\d+)/g, (_, w, a, b) => mixedWords(+w, +a, +b)) // 2 1/4 → "two and one fourth"
-  .replace(/(\d+)\/(\d+)/g, (_, a, b) => fractionWords(+a, +b))
-  .replace(/(\d+(?:\.\d+)?)\s*%/g, "$1 percent") // never "%"
-  .replace(/\$(\d+)/g, "$1 dollars")
-  .replace(/ < /g, " is less than ").replace(/ > /g, " is more than ").replace(/ = /g, " equals ");
 
 function tell(bubble, text, extraVoice = "") {
   bubble.querySelector(".say").innerHTML = fmt(text);
