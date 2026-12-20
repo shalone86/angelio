@@ -4,3 +4,6 @@ node_modules/
 __pycache__/
 .venv/
 *.pyc
+
+# side copies made by AI builders
+.claude/worktrees/
