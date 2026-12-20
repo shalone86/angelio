@@ -691,7 +691,7 @@ lesson wants it and uses a stand-in until it's made.
 - `squirrel-idle`: Squirrel, sitting (built in code; Garden Givers)
 - `squirrel-walk`: Squirrel, scampering (built in code; Garden Givers)
 
-## Props (456)
+## Props (457)
 
 - `advent-wreath`: Advent wreath (built in code, SVG; Lesson: What Is Advent? (celebrate), Lesson: What Is Advent? (celebrate-3d), Monastery Porter, Regroup, Sticker World, Voxel Diorama)
 - `agnus-dei`: Lamb of God (SVG; Regroup, Sticker World)
@@ -830,6 +830,7 @@ lesson wants it and uses a stand-in until it's made.
 - `dish-martha-dip`: St. Martha's Warm Honey Dip (built in code; Convent Kitchen, Sticker World)
 - `dish-patrick-melt`: St. Patrick's Shamrock Melt (built in code; Convent Kitchen, Sticker World)
 - `dish-peter-pie`: St. Peter's Key Lime Pie (built in code; Convent Kitchen, Sticker World)
+- `east-crowns`: East crowns (built in code; not used yet)
 - `fast-wreath`: Fast wreath (built in code; Lesson: What Is Philip's Fast? (celebrate-3d))
 - `flower-grass`: Flower grass (pixel art; not used yet)
 - `food-butter`: Churned Butter (built in code; Convent Kitchen, Sticker World)
@@ -1150,7 +1151,7 @@ lesson wants it and uses a stand-in until it's made.
 - `wake-tap`: Wake tap (built in code; Lesson: The Days After Christmas (celebrate-3d))
 - `water-blessing`: Water blessing (built in code; Lesson: What Is Theophany? (celebrate-3d))
 
-## Places (120)
+## Places (127)
 
 - `a-frame-house`: A frame house (pixel art; not used yet)
 - `artist`: Artist (built in code; Lesson: Who Is God? (believe-3d))
@@ -1194,6 +1195,9 @@ lesson wants it and uses a stand-in until it's made.
 - `diorama-bg-snow`: Backdrop: Midnight Christmas (built in code; Voxel Diorama)
 - `diorama-bg-suburb`: Backdrop: Sunny Suburb (built in code; Voxel Diorama)
 - `diorama-bg-theater`: Backdrop: Puppet Theater (built in code; Voxel Diorama)
+- `east-baptism`: East baptism (built in code; not used yet)
+- `east-confession`: East confession (built in code; not used yet)
+- `east-crowning`: East crowning (built in code; not used yet)
 - `egypt-road`: Egypt road (built in code; Lesson: The Days After Christmas (celebrate-3d))
 - `epiphany-corner`: Epiphany corner (built in code; Lesson: What Is Epiphany? (celebrate-3d))
 - `family`: Family (built in code; Lesson: What Is Philip's Fast? (celebrate-3d), Lesson: What Is the Trinity? (believe-3d))
@@ -1210,6 +1214,9 @@ lesson wants it and uses a stand-in until it's made.
 - `jesse-corner`: Jesse corner (built in code; Lesson: What Is a Jesse Tree? (celebrate-3d))
 - `jordan`: Jordan (built in code; Lesson: What Is Epiphany? (celebrate-3d), Lesson: What Is Theophany? (celebrate-3d), Lesson: What Is the Trinity? (believe-3d))
 - `latin-church`: Latin church (built in code; not used yet)
+- `latin-confession`: Latin confession (built in code; not used yet)
+- `latin-confirmation`: Latin confirmation (built in code; not used yet)
+- `latin-wedding`: Latin wedding (built in code; not used yet)
 - `midnight-church`: Midnight church (built in code; Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is the Christmas Vigil? (celebrate-3d))
 - `myra-house`: Myra house (built in code; Lesson: Who Is Saint Nicholas? (celebrate-3d))
 - `nazareth-home`: Nazareth home (built in code; Lesson: The Days After Christmas (celebrate-3d))
@@ -1271,4 +1278,5 @@ lesson wants it and uses a stand-in until it's made.
 - `prayer-corner`: Prayer corner (built in code; Lesson: Is Christmas Really Jesus' Birthday? (celebrate-3d), Lesson: The Days After Christmas (celebrate-3d), Lesson: What Is Advent? (celebrate-3d), Lesson: What Is Christmas? (celebrate-3d), Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is Philip's Fast? (celebrate-3d), Lesson: What Is the Christmas Vigil? (celebrate-3d), Lesson: Who Is Saint Nicholas? (celebrate-3d))
 - `prayer-corner-theophany`: Prayer corner theophany (built in code; Lesson: What Is Theophany? (celebrate-3d))
 - `second-coming`: Second coming (built in code; Lesson: What Is Advent? (celebrate-3d))
+- `throne-hall`: Throne hall (built in code; not used yet)
 - `town-car`: Town car (pixel art; not used yet)
