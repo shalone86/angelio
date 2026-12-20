@@ -33,7 +33,7 @@ A parents-section page (`/read-together/`, not a game): a parent sits with a chi
 ## Next up (Nov 30, 2026, after he tests today's work)
 
 - **Fill every app up to 5th grade** where it stops short. Grammar!, Spelling and Writing reached 5th grade on Dec 6, 2026, then Doubles, and Read Aloud (draft PR, live once merged: syllable types, ph/gh, prefixes, Greek and Latin roots, word cousins). One app at a time, with "Meet …" intros where a new idea starts.
-- Then **blind-spot batch 2** (~30 smaller lesson-card fixes from the Nov 30 audit, plus short-i/short-o sentences in Letter Lane that use untaught words).
+- ~~**Blind-spot batch 2**~~: redone Dec 20, 2026 (the old list was never written down): 40 found, 34 fixed, list in `docs/wip/learning-gaps/blind-spots.md`. Letter Lane's sentences: six "Meet …" heart-word lessons (is, I, see, on, has, to, have, fast, my, quack, for, ate, two) so every Kindergarten sentence is readable when met; Blend It! and Build It! now come before the short vowels. Also Dec 20: PreK Math "To 20" (count to 20, teen numbers, make 10, bridge to 20), Doubles ×0, 1, 3, 6, 7, 8, 9, 11, 12 strategy levels. What's still missing per app: `docs/wip/learning-gaps/README.md`.
 
 ## Characters and catechism lessons (Dec 15, 2026)
 
