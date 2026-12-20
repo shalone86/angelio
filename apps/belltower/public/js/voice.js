@@ -2,6 +2,9 @@
 // off, and a small line ("Listen!", "Your turn!") is let go when the voice is busy, since it would come too late.
 // The kit's voice (kit/tts.js) does the speaking; this only decides when. app.js makes one for the whole game.
 
+/** Split after . ! ? and the spaces that follow (written without a regex lookbehind: old Safari cannot parse one). */
+const splitSentences = (s) => { const out = []; let from = 0; for (const m of s.matchAll(/[.!?]\s+/g)) { out.push(s.slice(from, m.index + 1)); from = m.index + m[0].length; } out.push(s.slice(from)); return out; };
+
 /**
  * speak(line) → a promise that settles when the line has been said (kit/tts.js speak). most: how many lines may wait
  * (more, and the oldest waiting one goes). Returns { say, drop, clear, quiet, busy }.
@@ -43,5 +46,5 @@ export function voiceLine(speak, { most = 2 } = {}) {
  * The sentences of these lines, one each, as the kit's voice makes them (it makes and keeps each sentence on its own,
  * so a stock sentence is made once): what to hand to the kit's preload() so they're ready before they're said.
  */
-export const sentences = (lines) => [...new Set(lines.flatMap((t) => String(t ?? "").replace(/\s+/g, " ").trim().split(/(?<=[.!?])\s+/))
+export const sentences = (lines) => [...new Set(lines.flatMap((t) => splitSentences(String(t ?? "").replace(/\s+/g, " ").trim()))
   .map((s) => s.replace(/^[\s,;:]+/, "").trim()).filter((s) => /[\p{L}\p{N}]/u.test(s)))];

@@ -34,7 +34,7 @@ function load() {
       return { ...DEFAULTS, ...s, settings: { ...DEFAULTS.settings, ...s.settings } };
     }
   } catch { /* private mode or corrupted — fall through */ }
-  return structuredClone(DEFAULTS);
+  return JSON.parse(JSON.stringify(DEFAULTS));
 }
 
 function save() {

@@ -161,9 +161,37 @@ function splitSave(o) {
     for (const k of Object.keys(s)) if (/^best($|-)/.test(k) && Number.isFinite(s[k])) { p.bests[k] = s[k]; delete s[k]; }
     if (isObj(s.daily)) { p.daily = s.daily; delete s.daily; }
     if (isObj(s.watched)) { p.watched = s.watched; delete s.watched; }
+    if (isObj(s.unlocks)) { p.unlocks = s.unlocks; delete s.unlocks; }
     rest.settings = s;
   }
   return { rest, p };
+}
+// settings.unlocks ({ stats, earned, equipped }, see kit/unlocks.js): an earned unlock must never re-lock after a sync.
+//   stats: numbers max, anything else from the newer side. earned: union; two timestamps keep the earliest.
+//   equipped: the newer side's choice per key, the other side's for keys the newer side lacks.
+function mergeUnlocks(a, b, aWins) {
+  if (!isObj(a)) return b;
+  if (!isObj(b)) return a;
+  const [w, o] = aWins ? [a, b] : [b, a], out = bare();
+  const part = (x, k) => (isObj(x[k]) ? x[k] : {});
+  const stats = bare();
+  for (const k of new Set([...Object.keys(part(a, "stats")), ...Object.keys(part(b, "stats"))])) {
+    const x = part(a, "stats")[k], y = part(b, "stats")[k];
+    stats[k] = Number.isFinite(x) && Number.isFinite(y) ? Math.max(x, y) : part(w, "stats")[k] !== undefined ? part(w, "stats")[k] : part(o, "stats")[k];
+  }
+  const earned = bare();
+  for (const k of new Set([...Object.keys(part(a, "earned")), ...Object.keys(part(b, "earned"))])) {
+    const c = [part(w, "earned")[k], part(o, "earned")[k]], truthy = c.filter(Boolean);
+    const nums = truthy.filter(Number.isFinite);
+    earned[k] = nums.length ? Math.min(...nums) : truthy.length ? truthy.map((v) => [canon(v), v]).sort((p, q) => (p[0] < q[0] ? 1 : -1))[0][1] : c[0] !== undefined ? c[0] : c[1];
+  }
+  const equipped = bare();
+  for (const k of new Set([...Object.keys(part(a, "equipped")), ...Object.keys(part(b, "equipped"))])) {
+    equipped[k] = part(w, "equipped")[k] !== undefined ? part(w, "equipped")[k] : part(o, "equipped")[k];
+  }
+  for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) if (!["stats", "earned", "equipped"].includes(k)) out[k] = mergeVal(w[k], o[k]);
+  out.stats = stats; out.earned = earned; out.equipped = equipped;
+  return out;
 }
 function mergeSave(ta, a, tb, b) {
   const A = splitSave(a), B = splitSave(b), ra = canon(A.rest), rb = canon(B.rest);
@@ -182,6 +210,7 @@ function mergeSave(ta, a, tb, b) {
     s.daily = !x ? y : !y ? x : dx > dy ? x : dy > dx ? y : mergeRecord(x, y);
   }
   if (A.p.watched || B.p.watched) s.watched = mergeMap(A.p.watched, B.p.watched);
+  if (A.p.unlocks || B.p.unlocks) s.unlocks = mergeUnlocks(A.p.unlocks, B.p.unlocks, win === A);
   if (out.settings || Object.keys(s).length) out.settings = s;
   return out;
 }

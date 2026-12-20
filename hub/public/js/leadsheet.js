@@ -189,7 +189,7 @@ export function syllables(text) {
     const w = m[0];
     if (/^_+$/.test(w)) { for (let k = 0; k < w.length; k++) out.push({ hold: true, text: "_" }); continue; }
     const safe = w.replace(/--/g, "‑");
-    const parts = safe.split(/(?<=\p{L})-(?=\p{L})/u);
+    const parts = safe.split(/-(?=\p{L})/u).reduce((acc, x) => { if (acc.length && /\p{L}$/u.test(acc[acc.length - 1])) acc.push(x); else if (acc.length) acc[acc.length - 1] += "-" + x; else acc.push(x); return acc; }, []); // (split between letters, no lookbehind)
     let at = m.index;
     parts.forEach((p, k) => { out.push({ text: p, end: k === parts.length - 1, at }); at += p.length + 1; });
   }

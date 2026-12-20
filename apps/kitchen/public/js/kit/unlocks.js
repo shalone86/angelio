@@ -246,12 +246,14 @@ function ensureStyle() {
 /* The home cards: WHO (your character) and WHERE (your scenery) are two different-looking cards, side by side */
 .unlock-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 2px 0 8px; align-items: stretch; }
 .unlock-pair > .unlock-dock { margin: 0; }
-.unlock-dock.ucard { --uc: #d9822b; --uc-soft: color-mix(in srgb, var(--uc) 14%, var(--surface, #fff)); gap: 4px; margin: 2px 0 8px; align-content: start; }
+.unlock-dock.ucard { --uc: #d9822b; --uc-soft: #fdf1e3; gap: 4px; margin: 2px 0 8px; align-content: start; }
 .unlock-dock.ucard.where { --uc: #1f9b74; }
 .unlock-dock.ucard.what { --uc: #6a4fd0; }
+@supports not (color: color-mix(in srgb, red, blue)) { .unlock-dock.ucard.where { --uc-soft: #e5f5ef; } .unlock-dock.ucard.what { --uc-soft: #efebfa; } }
+@supports (color: color-mix(in srgb, red, blue)) { .unlock-dock.ucard { --uc-soft: color-mix(in srgb, var(--uc) 14%, var(--surface, #fff)); } }
 .unlock-dock.ucard .unlock-open { position: relative; display: grid; justify-items: center; align-content: start; gap: 3px; width: 100%; padding: 20px 8px 8px; text-align: center;
-  border-radius: 18px; border: 2px solid var(--uc); background: var(--uc-soft); color: var(--text); box-shadow: 0 3px 0 color-mix(in srgb, var(--uc) 55%, #000); font: 800 .95rem var(--font-display); }
-.unlock-dock.ucard .unlock-open:active { transform: translateY(2px); box-shadow: 0 1px 0 color-mix(in srgb, var(--uc) 55%, #000); }
+  border-radius: 18px; border: 2px solid var(--uc); background: var(--uc-soft); color: var(--text); box-shadow: 0 3px 0 rgb(0 0 0 / .3); box-shadow: 0 3px 0 color-mix(in srgb, var(--uc) 55%, #000); font: 800 .95rem var(--font-display); }
+.unlock-dock.ucard .unlock-open:active { transform: translateY(2px); box-shadow: 0 1px 0 rgb(0 0 0 / .3); box-shadow: 0 1px 0 color-mix(in srgb, var(--uc) 55%, #000); }
 .uc-tag { position: absolute; top: 6px; left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--uc); color: #fff; font: 900 .62rem/1.2 var(--font-display); letter-spacing: .08em; }
 .uc-pic { display: grid; place-items: center; position: relative; overflow: hidden; flex: none; font-size: 2.6rem; line-height: 1; }
 .uc-pic img.sw-img { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); object-fit: contain; }
@@ -414,6 +416,15 @@ export function clearToasts() {
 
 // ────────────────────────── End-of-stage Prize-Box Reveal ──────────────────────────
 
+// Leaving the page (route change, tab hidden) closes whichever overlay is open, through its own close path so its preview and key listener go too.
+let revealClose = null, sheetClose = null;
+if (typeof window !== "undefined" && window.addEventListener && !globalThis.__kitUnlockLeave) {
+  globalThis.__kitUnlockLeave = true;
+  const leave = () => { const fns = [sheetClose, peekClose, revealClose]; for (const f of fns) { try { f?.(); } catch { /* already gone */ } } };
+  window.addEventListener("hashchange", leave);
+  window.addEventListener("pagehide", leave);
+}
+
 export function mountUnlockReveal(root, { items = [], S, category, onEquip, onClose, preview } = {}) {
   if (typeof document === "undefined" || !items?.length) return null;
   clearToasts();
@@ -435,10 +446,13 @@ export function mountUnlockReveal(root, { items = [], S, category, onEquip, onCl
   let stopScene = null;
   const endScene = () => { try { stopScene?.(); } catch { /* gone either way */ } stopScene = null; };
   const close = () => {
+    if (revealClose === close) revealClose = null;
+    if (!back.isConnected) return;
     endScene();
     back.remove();
     onClose?.();
   };
+  revealClose = close;
 
   function showBox() {
     const first = items[0];
@@ -636,9 +650,10 @@ export function openUnlockSheet({ items, category, label = "Style", S, starsById
     </div>`;
   document.body.appendChild(back);
   let closed = false;
-  const close = () => { if (closed) return; closed = true; back.remove(); removeEventListener("keydown", onKey); onClose?.(); };
+  const close = () => { if (closed) return; closed = true; if (sheetClose === close) sheetClose = null; back.remove(); removeEventListener("keydown", onKey); onClose?.(); };
   const onKey = (e) => { if (e.key === "Escape") close(); };
   addEventListener("keydown", onKey);
+  sheetClose = close;
   back.addEventListener("click", (e) => { if (e.target === back || e.target.closest("[data-unlock-close]")) close(); });
   wirePicks(back, { items, category, S, starsById, onPick, preview, surprise, kind });
   return { close };

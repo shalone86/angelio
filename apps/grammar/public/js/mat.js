@@ -261,7 +261,7 @@ export function viewMat(app) {
   app.querySelector("[data-surprise]").onclick = () => {
     sfx.pop();
     const pickSentence = SURPRISE_SENTENCES[Math.floor(Math.random() * SURPRISE_SENTENCES.length)];
-    sentence = structuredClone(pickSentence);
+    sentence = JSON.parse(JSON.stringify(pickSentence));
     renderSentence();
     const text = sentence.map((s) => s.word).join(" ");
     speak(text, { force: true });

@@ -65,7 +65,7 @@ export const BYZ_ROOM = { home: [-8.9, -8.0], endPriest: [-7.4, -6.5], endCandle
 const clampTo = (v, [lo, hi]) => Math.min(hi, Math.max(lo, v));
 /** Byzantine spots kept clear of the iconostasis, the solea's edge and each other. */
 export function byzantineRoom(sp) {
-  const out = structuredClone(sp);
+  const out = JSON.parse(JSON.stringify(sp));
   for (const k of ["priestHome", "serverHome"]) if (out[k]) out[k].z = clampTo(out[k].z, BYZ_ROOM.home);
   if (out.endPriest) out.endPriest.z = clampTo(out.endPriest.z, BYZ_ROOM.endPriest);
   for (const [k, side] of [["endCandleL", -1], ["endCandleR", 1]]) {
@@ -81,7 +81,7 @@ export function byzantineRoom(sp) {
 export const ROMAN_ROOM = { endPriest: { x: [-1, 1], z: [-7.8, -7.4] }, endCandle: { x: [7.9, 8.6], z: [-9.6, -8.8] }, endCross: { x: [13.2, 15.5], z: [-10.5, -8.5] } };
 /** Roman spots kept clear of the altar and each other (his Studio changes kept within these). */
 export function romanRoom(sp) {
-  const out = structuredClone(sp), R = ROMAN_ROOM;
+  const out = JSON.parse(JSON.stringify(sp)), R = ROMAN_ROOM;
   if (out.endPriest) { out.endPriest.x = clampTo(out.endPriest.x, R.endPriest.x); out.endPriest.z = clampTo(out.endPriest.z, R.endPriest.z); }
   for (const [k, side] of [["endCandleL", -1], ["endCandleR", 1]]) {
     if (!out[k]) continue;
