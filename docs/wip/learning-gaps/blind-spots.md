@@ -1,7 +1,7 @@
 # Blind spots: lesson cards (redo of the Nov 30 audit, Dec 20, 2026)
 
-**Status:** all 40 handled on the branch (Dec 20): 34 fixed, 2 were not real, 4 are word-list choices for him in the Studio ("for him", below). This list replaces the lost "batch 2".
-**Next step:** his go-ahead for main; his four word-list choices ("for him"). Every new sentence: `new-card-lines.md`.
+**Status:** all 40 handled, **on main** (Dec 20): 34 fixed, 2 were not real, 4 are word-list choices for him in the Studio ("for him", below). This list replaces the lost "batch 2".
+**Next step:** his four word-list choices ("for him"). Every new sentence: `new-card-lines.md`.
 
 A **blind spot** = a level uses a word, symbol or idea nobody has taught yet (in that app, or the app below it).
 Not repeated here: Letter Lane sentence words (is, I, see…), anything already in `math.md` / `reading.md`, `docs/wip/bug-sweep/`, "Explicitly Out" topics.
