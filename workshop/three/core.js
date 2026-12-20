@@ -382,7 +382,7 @@
       const a = cast[name];
       const M = a.marks;
       let pos = M[a.home].pos.slice(), face = M[a.home].face ?? 0, pose = a.spec.pose || "stand", prev = pose, poseAt = -9, walk = null;
-      let tilt = 0, tiltFrom = 0, tiltAt = -9;
+      let tilt = 0, tiltFrom = 0, tiltAt = -9, eyeLook = a.spec.eyes || "normal";
       let head = [0, 0], headFrom = [0, 0], headAt = -9;                 // `head:` on a cue: only the head moves (HEADS, or [tip, turn])
       for (const c of tl.cues) {
         if (c.t > t) break;
@@ -391,6 +391,7 @@
         if (typeof v === "string") { prev = pose; pose = v; poseAt = c.t; continue; }
         if (v.pose) { prev = pose; pose = v.pose; poseAt = c.t; }
         if (v.tilt != null) { tiltFrom = tilt; tilt = v.tilt; tiltAt = c.t; }
+        if (v.eyes != null) eyeLook = v.eyes;                            // `eyes: sad` (a tear runs down), `eyes: normal`
         if (v.head != null) { const k = smooth((c.t - headAt) / 0.5); headFrom = [lerp(headFrom[0], head[0], k), lerp(headFrom[1], head[1], k)]; head = HEADS[v.head] ?? (Array.isArray(v.head) ? v.head : [0, 0]); headAt = c.t; }
         else if (v.walk && (head[0] || head[1])) { headFrom = head; head = [0, 0]; headAt = c.t; }     // walking: eyes front again
         else if (v.walk && tilt !== 0) { tiltFrom = tilt; tilt = 0; tiltAt = c.t; }
@@ -413,7 +414,7 @@
         }
       }
       const hk = smooth((t - headAt) / 0.5);
-      return { pos, face, pose, prev, poseAt, walk, tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
+      return { pos, face, pose, prev, poseAt, walk, eyes: eyeLook, tilt: lerp(tiltFrom, tilt, smooth((t - tiltAt) / 0.45)), head: [lerp(headFrom[0], head[0], hk), lerp(headFrom[1], head[1], hk)] };
     }
 
     /** Everything that depends on t (and only on t). */
@@ -501,6 +502,7 @@
         const sway = still || a.spec.head === false ? 0 : 1;
         if (a.setHead) a.setHead(s.head[0] + sway * Math.sin(idle * 0.5 + a.group.id) * 0.03, s.head[1] + sway * Math.sin(idle * 0.31 + a.group.id * 1.7) * 0.07);   // and a tiny slow sway, so nobody is a statue
         // a blink every 3 to 5 seconds, each person at his own moment (a pure function of the clock)
+        if (a.eyes) a.eyes(s.eyes, idle);
         if (a.blink) { const every = 3.2 + (a.group.id % 7) * 0.3, p = (idle + a.group.id * 1.37) % every; a.blink(still ? 0 : p < 0.09 ? p / 0.09 : p < 0.2 ? 1 : p < 0.3 ? 1 - (p - 0.2) / 0.1 : 0); }
         if (a.censer) (a.smoke ??= smoke(THREE, a)).tick(t);          // incense from his censer
       }
@@ -717,7 +719,7 @@
     let haloGlowAdded = false;
     // His eyes get a white shine and a lid that blinks (his picks on the eye page, Dec 20): flat pieces smaller than a
     // voxel, just in front of the eye, riding on the head. Flat planes with a depth nudge, so no edge shows and nothing flickers.
-    const lids = [], plane = new THREE.PlaneGeometry(1, 1), eyeCol = String(opts.eyes || "").toLowerCase();
+    const lids = [], eyeList = [], plane = new THREE.PlaneGeometry(1, 1), eyeCol = String(opts.eyes || "").toLowerCase();
     const flatMat = (c, n, basic) => new THREE[basic ? "MeshBasicMaterial" : "MeshLambertMaterial"]({ color: c, polygonOffset: true, polygonOffsetFactor: -2 * n, polygonOffsetUnits: -2 * n });
     function eyeParts(cells, split, mesh) {
       if (!eyeCol) return;
@@ -733,15 +735,37 @@
       const host = split ? mesh.userData.headPivot : mesh, oy = split ? split.neck : 0, oz = split ? split.mid : 0;
       for (const g of groups) {
         const xs = g.map((c) => c[0]), ys = g.map((c) => c[1]), x0 = Math.min(...xs) - 0.5, y0 = Math.min(...ys) - 0.5, w = Math.max(...xs) + 0.5 - x0, h = Math.max(...ys) + 0.5 - y0, z = (zf + 0.5 - oz) * V;
-        const shine = new THREE.Mesh(plane, flatMat("#d6d6d6", 1, true)); shine.scale.set(0.3 * w * V, 0.3 * h * V, 1); shine.position.set((x0 + 0.72 * w) * V, (y0 + 0.74 * h - oy) * V, z + 0.01 * V);
-        const lid = new THREE.Mesh(plane, flatMat(lidCol, 2)); lid.position.set((x0 + w / 2) * V, 0, z + 0.02 * V); lid.visible = false;
+        const shine = new THREE.Mesh(plane, flatMat("#d6d6d6", 2, true)); shine.scale.set(0.3 * w * V, 0.3 * h * V, 1); shine.position.set((x0 + 0.72 * w) * V, (y0 + 0.74 * h - oy) * V, z + 0.02 * V);
+        const lid = new THREE.Mesh(plane, flatMat(lidCol, 3)); lid.position.set((x0 + w / 2) * V, 0, z + 0.03 * V); lid.visible = false;
         lid.userData = { top: (y0 + h - oy) * V, w: w * V, h: h * V };
-        for (const o of [shine, lid]) { o.userData.ignoreBounds = true; host.add(o); }
-        lids.push(lid);
+        // the sad eye (his pick): the voxel itself turns skin and a dark eye shape, tilted up toward the middle, sits in
+        // its place; a tear runs down from the eye on his right
+        const side = groups.indexOf(g) ? 1 : -1, dark = g[0][3];
+        const sad = new THREE.Mesh(plane, flatMat(dark, 1)); sad.scale.set(w * V, 0.72 * h * V, 1); sad.position.set((x0 + 0.5 * w) * V, (y0 + 0.46 * h - oy) * V, z + 0.01 * V); sad.rotation.z = -side * 0.32; sad.visible = false;
+        const tear = side < 0 ? new THREE.Mesh(plane, new THREE.MeshBasicMaterial({ color: "#8fd0ff", transparent: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })) : null;
+        if (tear) { tear.scale.set(0.3 * w * V, 0.42 * h * V, 1); tear.position.set((x0 + 0.5 * w) * V, 0, z + 0.01 * V); tear.visible = false; }
+        const list = split ? split.head : cells, low3 = (c) => `${c[0]},${c[1]},${c[2]}`, keys = new Set(g.map(low3));
+        const eye = { shine, sad, tear, mesh: split ? host.children[0] : mesh, idx: list.map((c, j) => (keys.has(low3(c)) ? j : -1)).filter((j) => j >= 0), dark, skin: near ? near[3] : dark, x0, y0: y0 - oy, w, h, mode: false };
+        for (const o of [shine, lid, sad, tear]) if (o) { o.userData.ignoreBounds = true; host.add(o); }
+        lids.push(lid); eyeList.push(eye);
+      }
+    }
+    /** The look of the eyes: "sad" (tilted, with a tear running down) or the everyday eye. t moves the tear. */
+    function eyes(mode, t) {
+      for (const e of eyeList) {
+        const sadNow = mode === "sad";
+        if (e.mode !== sadNow) {
+          e.mode = sadNow; col.set(sadNow ? e.skin : e.dark);
+          for (const j of e.idx) e.mesh.setColorAt(j, col);
+          if (e.mesh.instanceColor) e.mesh.instanceColor.needsUpdate = true;
+          e.sad.visible = sadNow;
+          const k = sadNow ? 0.24 : 0.3; e.shine.scale.set(k * e.w * V, k * e.h * V, 1); e.shine.position.x = (e.x0 + 0.72 * e.w) * V; e.shine.position.y = (e.y0 + (sadNow ? 0.6 : 0.74) * e.h) * V;
+        }
+        if (e.tear) { e.tear.visible = sadNow; if (sadNow) { const p = (t * 0.45) % 1; e.tear.position.y = (e.y0 + (-0.2 - p * 0.6) * e.h) * V; e.tear.material.opacity = p < 0.85 ? 1 : (1 - p) / 0.15; } }
       }
     }
     /** Blink: k 0 (open) to 1 (shut); the lid comes down from the top of the eye and covers the shine. */
-    function blink(k) { for (const l of lids) { const u = l.userData; l.visible = k > 0.02; if (l.visible) { l.scale.set(u.w, u.h * k, 1); l.position.y = u.top - u.h * k / 2; } } }
+    function blink(k) { for (const e of eyeList) if (e.mode) e.sad.visible = k < 0.5; for (const l of lids) { const u = l.userData; l.visible = k > 0.02; if (l.visible) { l.scale.set(u.w, u.h * k, 1); l.position.y = u.top - u.h * k / 2; } } }
     const build = (f0, i) => {
       // his #00FF00 voxel is the hand: drawn in the skin color three.mjs gives it (c[4]), else the nearest other voxel's
       const isHand = (c) => String(c[3]).toLowerCase() === HAND, hand = f0.filter(isHand), rest = f0.filter((c) => !isHand(c));
@@ -847,7 +871,7 @@
     const censer = cens.length ? new THREE.Vector3(...[0, 1, 2].map((k) => cens.reduce((a, c) => a + c[k], 0) / cens.length)) : null;
     /** Turn only the head: rx tips it (minus looks up, plus bows), ry turns it (plus is to his own left). */
     function setHead(rx, ry) { for (const m of all) { const p = m.userData.headPivot; if (p) { p.rotation.set(rx, ry, 0); p.position.y = p.userData.y + (rx > 0 ? Math.sin(rx) * p.userData.lift : 0); } } }
-    return { group, pose, head, setHead, blink: lids.length ? blink : null, hand: handSpot, standIn: false, label: name, censer, V };
+    return { group, pose, head, setHead, blink: lids.length ? blink : null, eyes: lids.length ? eyes : null, hand: handSpot, standIn: false, label: name, censer, V };
   }
 
   // Incense smoke (like the Candle Rack game's): soft gray-white puffs rise from a censer, spread and fade. Worked out from
