@@ -51,6 +51,7 @@ let peekArt = null;
 async function previewNave(canvas, opts) {
   peekArt ??= loadModels(MODELS);
   const models = await peekArt;
+  if (!Object.keys(models).length) peekArt = null; // a failed first load isn't kept: the next preview tries again
   const last = STAGES.find((st) => st.id === S.settings().lastStage) ?? STAGES[0];
   const nave = createNave(canvas, { models, rite: last.rite, usherId: myUsher().id, outfitId: myOutfit().id, ...opts });
   nave.resize({ top: 0, bottom: 0 }); nave.closeUp();
@@ -244,7 +245,9 @@ function viewPlay(stageId) {
   const coach = two || daily ? null : coachFor(S, (line) => talk(line, { urgent: true }));
   const tip = (id, lines, at) => !!coach?.tip(id, vary(`tip-${id}`, lines), at);
   const tipDone = (id) => coach?.done(id);
-  let alive = true, raf = 0, nave = null;
+  let alive = true, raf = 0, nave = null, stopGp = null, onResize = null;
+  // the round's window/controller hooks: released on every way out (finish, back, a new round)
+  const releaseInput = () => { stopGp?.(); stopGp = null; if (onResize) removeEventListener("resize", onResize); onResize = null; };
   // each side (or the one solo line) has its own state: is its usher walking, and which family is at its doors
   const sides = two ? ["blue", "red"] : [undefined];
   const lane = new Map(sides.map((side) => [side, { walking: false, lastFront: null }]));
@@ -261,7 +264,7 @@ function viewPlay(stageId) {
       usherIds: two ? { blue: whoBy.blue.id, red: whoBy.red.id } : {}, speeds: two ? { blue: whoBy.blue.speed, red: whoBy.red.speed } : {}, outfitId: outfit.id, churchStyle: wornLook(CHURCH_DOCK), feast: stage.id,
       seats: two ? TOGETHER.seats : undefined }); // two players: longer pews (and a wider church to hold them)
     const fitView = () => nave?.resize({ top: ($(".hud")?.offsetHeight ?? 56) + 6, bottom: (bubble.offsetHeight || 60) + ($(".line-up")?.offsetHeight ?? 40) + 20 });
-    fitView(); addEventListener("resize", fitView);
+    fitView(); onResize = fitView; addEventListener("resize", fitView);
     const g = newGame({ seed: daily ? dailySeed("usher", dateKey) : Math.floor(Math.random() * 1e9), stage, usher: who, players: two ? 2 : 1, ushers: whoBy ?? {} });
     window.__usher = { game: g, nave }; // (for the browser tests)
     const laneAt = (side) => (two ? g.lanes[side].at : g.at);
@@ -294,7 +297,7 @@ function viewPlay(stageId) {
         if (autoScoot(g, id).type === "scooted") { tracker.bump("scoots", 1); sfx.whoosh(); nave.sync(g); talk.once("auto", "Scoot over, please! People make room right away for the experienced usher."); }
         const empty = g.pews[id].seats.filter((s) => !s).length;
         if (current(g, side) && empty === 0) talk("This pew is full. Tap a different pew!");
-        else if (!tip("sit", ["Now tap the button again to seat them!", "Tap the button to sit the family down!"], spotOf(id))) talk.once("at-pew", who.noScoot ? "Tap the pew again to seat them!" : "Swipe to make room, then tap the button again to seat them!");
+        else if (!tip("sit", ["Now tap the button again to seat them!", "Tap the button to sit the family down!"], spotOf(id))) talk.once("at-pew", (whoBy?.[side ?? "blue"] ?? who).noScoot ? "Tap the pew again to seat them!" : "Swipe to make room, then tap the button again to seat them!");
         return;
       }
       if (r.type === "full") { sfx.tap(); talk("This pew is full. Tap a different pew!", { urgent: true }); return; }
@@ -329,7 +332,7 @@ function viewPlay(stageId) {
       choose(id, two ? (e.detail === 0 ? sideOfPew(id) : sideOfX(e.clientX, innerWidth)) : undefined);
     });
     const gpSide = new Map();
-    const stopGp = registerGamepadHandler((cur, prev, _dt, padIdx) => {
+    stopGp = registerGamepadHandler((cur, prev, _dt, padIdx) => {
       if (ended || g.over) return false;
       const side = two ? (padIdx === 1 ? "red" : "blue") : undefined;
       const sidePews = g.pews.filter((p) => !two || sideOfPew(p.id) === side);
@@ -469,7 +472,7 @@ function viewPlay(stageId) {
         bestLine = `<p class="final-score">${two ? "Together you scored" : "You scored"} <b>${g.score}</b>${newBest ? " · a new best!" : ` · ${two ? "your best together" : "your best"}: ${best}`}</p>`;
         if (two) bestLine = `<p class="final-score">${newBest ? "A new best together!" : `Your best together: ${best}`}</p>`; // (the big score is in the card below)
       }
-      cancelAnimationFrame(raf); stopGp(); nave.dispose(); nave = null;
+      cancelAnimationFrame(raf); releaseInput(); nave.dispose(); nave = null;
       document.body.classList.remove("usher-game");
       showFinish(app, { id: daily ? `daily-${dateKey}` : progressId(stage), stars, mistakes: 0, byStars: true, newBest: beatBest,
         title: daily ? (newBest ? "New daily best!" : "Today's Challenge!") : newBest ? "A new best!" : stage.endless ? "What a night!" : `Everyone's ready for ${service === "Liturgy" ? "the Liturgy" : "Mass"}!`,
@@ -513,7 +516,7 @@ function viewPlay(stageId) {
     }
   })();
 
-  return () => { alive = false; coach?.stop(); cancelAnimationFrame(raf); nave?.dispose(); nave = null; };
+  return () => { alive = false; coach?.stop(); cancelAnimationFrame(raf); releaseInput(); nave?.dispose(); nave = null; };
 }
 
 installClickSounds();

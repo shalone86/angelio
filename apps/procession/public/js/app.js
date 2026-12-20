@@ -49,7 +49,7 @@ const myFlair = () => equippedItem(S, FLAIR, "flair", { starsById }) ?? FLAIR[0]
 async function previewRoad(canvas, item) {
   const models = await modelsPromise;
   const crew = myCrew(), g = newGame(STAGES[0], { crewId: crew.id, rng: () => 0.5 });
-  const road = createRoad(canvas, { models, crewInfo: crew, flairId: item.id });
+  let road; try { road = createRoad(canvas, { models, crewInfo: crew, flairId: item.id }); } catch { return () => {}; } // (no WebGL: no picture, no error)
   road.resize();
   let raf = 0;
   const frame = () => { road.sync(g); raf = requestAnimationFrame(frame); };
@@ -60,7 +60,7 @@ async function previewRoad(canvas, item) {
 async function previewHelper(canvas, item) {
   const models = await modelsPromise;
   const crew = crewById(item.id), g = newGame(STAGES[0], { crewId: crew.id, rng: () => 0.5 });
-  const road = createRoad(canvas, { models, crewInfo: crew, flairId: myFlair().id, closeUp: true });
+  let road; try { road = createRoad(canvas, { models, crewInfo: crew, flairId: myFlair().id, closeUp: true }); } catch { return () => {}; } // (no WebGL: no picture, no error)
   road.resize();
   let raf = 0;
   const frame = () => { road.sync(g); raf = requestAnimationFrame(frame); };
@@ -600,7 +600,8 @@ function viewPlay(stageId) {
   // Wait for decoded .vox models BEFORE building the 3D scene so stand-in characters never flash.
   modelsPromise.then((models) => {
     if (!alive || !canvas.isConnected) return;
-    road = createRoad(canvas, { models, crewInfo: who, crews, together: two, flairId: activeFlair.id });
+    try { road = createRoad(canvas, { models, crewInfo: who, crews, together: two, flairId: activeFlair.id }); }
+    catch { road = null; say(bubble, "This screen can't show the road. Tap the ✕ to go back and pick another game!"); return; } // (no WebGL: a gentle message, the page stays usable)
     road.sync(g);
     syncHud();
     renderPins();

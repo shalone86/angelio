@@ -1030,6 +1030,7 @@ export function createRoad(canvas, { models = {}, crewInfo, crews, together = fa
       disposed = true;
       decor?.dispose(); // DECOR HOOK (part B)
       R.dispose();
+      R.forceContextLoss?.(); // hand the WebGL context back (browsers keep only about 16)
     },
   };
 }

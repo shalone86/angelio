@@ -214,7 +214,7 @@ export async function playRun(env) {
     await intro(part);
     if (!alive()) return;
     if (part.hymn) statesOf(st).forEach(newHymn);
-    const chart = buildChart(part.notes, { bpm: part.bpm, speed: part.speed ?? 1, lead: 4, grace: hold ? null : part.grace, hideLast: !!(part.endsHymn && part.hymn) });
+    const chart = buildChart(part.notes, { bpm: part.bpm, speed: part.speed ?? 1, lead: 4, grace: hold ? null : part.grace, hideLast: !!(part.endsHymn && part.hymn) && !hold });
     if (two) chart.notes = shapeGrace(chart.notes, (d) => own.owner(d), rings, !!(rings.blue.graceMore || rings.red.graceMore)); // (each side's own golden notes)
     addPar(st, melodyNotes(chart).length);
     const look = style === "board" ? chart.beat * 3.5 : chart.beat * 3;
@@ -282,6 +282,7 @@ export async function playRun(env) {
       n.holding = false; voices.get(n)?.lead(false); view.held(n.d, false);
       if (heldFor(n, T) >= 1) { const p = 30 * multOf(stOf(n.d)); st.score += p; view.pop(`Held! +${p}`, n.d, "good"); hud(); }
     };
+    let abandoned = false; // the medley's miss limit ended this part before its last note
     await new Promise((resolve) => {
       const frame = () => {
         if (!alive()) return resolve();
@@ -298,7 +299,7 @@ export async function playRun(env) {
         }
         view.draw({ style, notes: chart.notes, time: now, look, beat: chart.beat, staff: part.staff, showHidden: perBell("showHidden"), soft: perBell("softInk", style === "ink"), glowAhead: perBell("glowAhead"), owners: own?.map });
         if (anyFeast(A.now()) !== view.el.classList.contains("feast")) hud();
-        if (missLimit && st.misses >= missLimit) return resolve();
+        if (missLimit && st.misses >= missLimit && !chart.notes.every((n) => n.state && !n.holding)) { abandoned = true; return resolve(); }
         if (now > chart.end + 0.4 && chart.notes.every((n) => n.state && !n.holding)) return resolve();
         requestAnimationFrame(frame);
       };
@@ -306,7 +307,8 @@ export async function playRun(env) {
     });
     tap = () => {}; release = () => {}; want = () => null;
     view.clearGlow("ahead"); view.draw(null);
-    if (part.hymn && part.endsHymn) { out.rang.push(part.hymn); env.onStat?.("hymns"); }
+    if (part.hymn && part.endsHymn && !abandoned && alive()) { out.rang.push(part.hymn); env.onStat?.("hymns"); }
+    return !abandoned;
   }
 
   async function demoPart(part) {
@@ -352,8 +354,8 @@ export async function playRun(env) {
       const h = order[i % order.length];
       const p = medleyPart(h, i, { ...env.ctx, ringer });
       p.label = `${h.title} · ${i + 1}`;
-      await timedPart(p, { missLimit: ENDLESS.medley.misses });
-      if (!alive() || st.misses >= ENDLESS.medley.misses) break;
+      const rung = await timedPart(p, { missLimit: ENDLESS.medley.misses });
+      if (!alive() || !rung) break; // (a hymn the miss limit ended isn't counted)
       out.hymns++;
       view.pop(`${out.hymns} ${out.hymns === 1 ? "hymn" : "hymns"}!`, null, "good");
       i++;

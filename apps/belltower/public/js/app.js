@@ -412,8 +412,14 @@ function viewPlay(stageId) {
       const next = (k) => { if (reveals[k]) mountUnlockReveal(app, { items: reveals[k][0], S, ...reveals[k][1], onClose: () => next(k + 1) }); };
       next(0);
     } else {
-      const fresh = freshAll.filter((i) => i.category === "ringer");
-      if (fresh.length) mountUnlockReveal(app, { items: fresh, S, category: "ringer", preview: previewRinger, onEquip: (item) => S.setSetting("ringer", item.id) });
+      // two players: the same prize reveals (a new ringer, tower look, bells), one after another, without the picking cards
+      const reveals = [
+        [freshOf("ringer"), { category: "ringer", preview: previewRinger, onEquip: (item) => S.setSetting("ringer", item.id) }],
+        [freshOf("towerStyle"), { category: "towerStyle", preview: previewTower }],
+        [freshOf("bellStyle"), { category: "bellStyle", preview: previewBells }],
+      ].filter(([items]) => items.length);
+      const next = (k) => { if (reveals[k]) mountUnlockReveal(app, { items: reveals[k][0], S, ...reveals[k][1], onClose: () => next(k + 1) }); };
+      next(0);
     }
     const all = app.querySelector('.finish .finish-links a[href="https://angelio.org/"]');
     if (all) all.href = GAMES;
