@@ -56,6 +56,8 @@ async function load() {
   } catch { /* ignore */ }
   sel = lib[tab][0]?.id ?? null;
   renderList(); renderEditor(); state(); startPreview();
+  // the nightly backup runs unseen: if the last one had a problem, say so here
+  api("/backup/last").then((r) => r.json()).then((b) => { if (b && b.ok === false && b.error) toast(`Last backup had a problem. ${b.error}`, 12000); }).catch(() => {});
 }
 
 // ───────── changes, saving ─────────
@@ -101,10 +103,10 @@ $("backupBtn").onclick = async () => {
   try {
     for (let round = 0; round < 60; round++) {
       const j = await (await api("/backup", { method: "POST" })).json();
-      if (!j.ok) { toast(j.error, 7000); break; }
       commits += j.commits ?? 0;
-      if (j.soundsLeft > 0) { toast(`Backing up the recorded sounds… ${j.soundsLeft} to go`, 60000); continue; }
-      toast(commits ? "Backed up to GitHub ✓ (Watch & Sing, lead sheets and sounds)" : "Everything was already backed up ✓", 6000);
+      if (j.soundsLeft > 0 && (j.ok || j.commits > 0)) { toast(`Backing up the recorded sounds… ${j.soundsLeft} to go`, 60000); continue; }
+      if (!j.ok) toast(j.error, 12000); // says what wasn't backed up; everything else went
+      else toast(commits ? "Backed up to GitHub ✓ (Watch & Sing, lead sheets and sounds)" : "Everything was already backed up ✓", 6000);
       break;
     }
   } catch { /* shown */ }

@@ -31,6 +31,7 @@ Each area's findings: `kit.md` · `hub-pages.md` · `hub-server-studio.md` · `g
 | Mass Usher | Controller stopped working in the menu after leaving a round; Play together bubble showed Blue's usher for both |
 | Procession | Graphics memory not released after rounds and previews; no message on a device with no 3D |
 | Bell Tower | A hymn given up on counted as rung; "Christ Is Risen" never counted; new looks earned in Play together not shown |
+| Nightly backup | One unreadable file stopped everything after it, unseen; now each kind is backed up by itself and the Studio says what wasn't |
 | Small | Plurals ("1 pages", "one yellow marbles"), Read Together day stamped in UTC, Skill Search stuck after one failed load |
 
 ## Needs his call (not changed)
@@ -38,7 +39,7 @@ Each area's findings: `kit.md` · `hub-pages.md` · `hub-server-studio.md` · `g
 - **Studio:** change "climb" to `c|l|i:eye|mb` in the Studio too if his saved lessons have it (the repo is only the fallback).
 - **Spell:** rule "after an s it's -sion" sits with the word "question" (he wasn't sure, Dec 20: left as is).
 - **Reading sounds:** "read"/"bow" (two ways to say), "few"/"new" sound out as "foo"/"noo", "q" first-sound offers c/k.
-- **Server, low risk:** two Studio saves in the same second can lose one; Stripe can undo a manual revoke; nightly backup stops on one corrupt document; anyone can use up the daily voice allowance.
+- **Server, low risk:** two Studio saves in the same second can lose one; Stripe can undo a manual revoke; anyone can use up the daily voice allowance.
 - **Two tabs of the same app** can overwrite each other's progress.
 
 ## Not checked
