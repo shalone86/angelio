@@ -250,8 +250,8 @@ export const LEVELS = [
     teach: "Many words that end in <b>f</b> or <b>fe</b> change to <b>ves</b> for more than one: lea<b>f</b> → lea<b>ves</b>, kni<b>fe</b> → kni<b>ves</b>.",
     say: "Lots of words that end in f, or f, e, change to v, e, s when there's more than one. Leaf, leaves. Wolf, wolves. Knife, knives.",
     words: [["leaves", "leaf", "s", "🍂", ["leafs", "leafes"]], ["wolves", "wolf", "s", "🐺🐺", ["wolfs", "wolfes"]], ["knives", "knife", "s", "🔪🔪", ["knifes", "knifs"]],
-      ["shelves", "shelf", "s", "📚", ["shelfs", "shelfes"]], ["loaves", "loaf", "s", "🍞🍞", ["loafs", "loafes"]], ["elves", "elf", "s", "🧝🧝", ["elfs", "elfes"]],
-      ["scarves", "scarf", "s", "🧣🧣", ["scarfs", "scarfes"]], ["halves", "half", "s", "🌓", ["halfs", "halfes"]]],
+      ["shelves", "shelf", "s", "📚", ["shelfs", "shelfes"]], ["loaves", "loaf", "s", "🍞🍞", ["loafs", "loafes"]], ["elves", "elf", "s", "🧝🧝", ["elvs", "elfes"]],
+      ["scarves", "scarf", "s", "🧣🧣", ["scarvs", "scarfes"]], ["halves", "half", "s", "🌓", ["halfs", "halfes"]]],
   },
   // ── 3rd grade · Level 2: tricky spellings and ABC order ──
   {

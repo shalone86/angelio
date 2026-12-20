@@ -20,3 +20,11 @@ test("manifest icons exist", () => {
   for (const i of m.icons) assert.ok(existsSync(new URL(i.src, pub)), i.src);
   assert.ok(m.icons.some((i) => i.purpose === "maskable" && i.sizes === "512x512"));
 });
+
+test("every page the app links to is precached (privacy.html works offline)", () => {
+  const sw = readFileSync(new URL("sw.js", pub), "utf8");
+  const assets = JSON.parse(sw.match(/const ASSETS = (\[[\s\S]*?\]);/)[1].replace(/,\s*\]/, "]"));
+  const html = readdirSync(pub).filter((f) => f.endsWith(".html"));
+  assert.ok(html.includes("privacy.html"));
+  for (const f of html) assert.ok(assets.includes(f), `sw.js doesn't precache ${f}`);
+});

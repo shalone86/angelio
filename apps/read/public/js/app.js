@@ -16,7 +16,7 @@ import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrown
 import { GRADES, STAGES, stageById, PER_STAGE, makeStage, LETTERS, soundSay, starsFor, rebuildStages } from "./reading.js";
 import { LESSONS, buildPatternLessons } from "./lessons.js";
 import { applyPatterns, onFresh } from "./content.js";
-import { patternById, chunks, focusIndexes, patternWord, writtenParts } from "./phonics.js";
+import { patternById, chunks, focusIndexes, patternWord, writtenParts, tilesSpell } from "./phonics.js";
 import { snd } from "./letter-sounds.js";
 
 import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
@@ -355,7 +355,7 @@ const ASK = {
     return new Promise((resolve) => {
       const check = () => {
         if (filled.some((t) => t == null)) return;
-        if (filled.every((t, i) => q.tiles[t] === want[i])) { done = true; sfx.right(); FX.confetti(20); const p = praise(); ctx.tell(p, `${p} ${q.word}!`); resolve(); return; }
+        if (tilesSpell(q.tiles, filled, q.word)) { done = true; sfx.right(); FX.confetti(20); const p = praise(); ctx.tell(p, `${p} ${q.word}!`); resolve(); return; }
         ctx.miss(); tries++; sfx.oops(); FX.shake(ctx.board.querySelector(".sound-boxes"));
         if (tries < 2) {
           filled.forEach((t, i) => { if (q.tiles[t] !== want[i]) { tiles[t].disabled = false; filled[i] = null; } }); // keep the right ones

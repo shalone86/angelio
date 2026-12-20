@@ -8,8 +8,15 @@ import { PATTERNS } from "./phonics.js";
 
 const STORE = "angelio:reading-content";
 const BUILT_IN = PATTERNS.slice();
-const looksRight = (p) => p && typeof p.id === "string" && Number.isInteger(p.grade) && Number.isInteger(p.level) && typeof p.title === "string"
-  && Array.isArray(p.pictures) && p.pictures.length >= 3 && Array.isArray(p.words) && Array.isArray(p.sentences) && p.sentences.length && Array.isArray(p.focus ?? []);
+const goodSpec = (s) => typeof s === "string" && s.length > 0 && s.split("|").every((c) => /^[a-z]+(:[^:|]*)?$/i.test(c));
+const goodPair = (e) => Array.isArray(e) && goodSpec(e[0]) && typeof e[1] === "string";
+const goodSentence = (e) => Array.isArray(e) && typeof e[0] === "string" && e[0].length > 0 && typeof e[1] === "string";
+/** Every part of a lesson must be the shape the app reads, so one bad Studio save falls back instead of throwing. */
+export const looksRight = (p) => !!p && typeof p === "object" && typeof p.id === "string" && Number.isInteger(p.grade) && Number.isInteger(p.level) && typeof p.title === "string"
+  && Array.isArray(p.pictures) && p.pictures.length >= 3 && p.pictures.every(goodPair)
+  && Array.isArray(p.words) && p.words.every(goodSpec)
+  && Array.isArray(p.sentences) && p.sentences.length > 0 && p.sentences.every(goodSentence)
+  && Array.isArray(p.focus ?? []) && (p.focus ?? []).every((f) => typeof f === "string");
 
 /** Use these lessons (from the Studio), or the built-in ones if none look right. Returns true if anything changed. */
 export function applyPatterns(list) {
