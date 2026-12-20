@@ -6,7 +6,7 @@
 //                           `night`. Marks: well, garden-1…garden-4, walk-l1, walk-l2, walk-r1, walk-r2, door,
 //                           front-1…front-3. Shots: wide, garden, walk, door. Part `bell.ring` swings the bell.
 //   SETS["monk-cell"]       a monk's small stone cell: plank bed, writing desk with a book and a candle, shelf, stool,
-//                           a crucifix (or with `style: east` an icon and its lamp). Marks: monk (at the desk), pray,
+//                           a crucifix (or with `style: east` an icon and its lamp). Marks: monk (sitting at the desk: a `monk-…-writing` figure), monk-stand, pray,
 //                           visitor, door. Shots: wide, desk, pray.
 //   SETS.village            a village far away with a small mission chapel, a well and a clearing to teach in.
 //                           Option `land`: europe (default), africa, asia, americas, north. Marks: teacher, v1…v8
@@ -143,13 +143,13 @@
     box(0.8, 0.02, 0.6, "#8a6a4a", -0.9, 0.01, -1.2, { cast: false });
     // the writing desk against the right wall: an open book, a candle, an inkpot and a quill; a stool; a shelf of books
     const dx = HX - 0.36;
-    box(0.6, 0.06, 1.2, "#7a4e2c", dx, 0.74, -0.5); for (const z of [-1.04, 0.04]) for (const x of [-0.24, 0.24]) box(0.07, 0.71, 0.07, "#5e3a1e", dx + x, 0.355, -0.5 + z);
-    box(0.34, 0.03, 0.5, "#f0e8d0", dx - 0.02, 0.785, -0.45, { cast: false }); box(0.34, 0.012, 0.02, "#8a2a32", dx - 0.02, 0.802, -0.45, { cast: false });
-    for (let i = 0; i < 5; i++) for (const s of [-1, 1]) box(0.22, 0.004, 0.012, "#5a5048", dx - 0.02, 0.803, -0.45 + s * (0.06 + i * 0.035), { cast: false });
-    box(0.07, 0.2, 0.07, "#f0e8d0", dx + 0.12, 0.87, -0.95); const flame = box(0.035, 0.07, 0.035, "#ffb347", dx + 0.12, 1.0, -0.95, { cast: false, emissive: new THREE.Color("#ff9a2a") }); box(0.14, 0.03, 0.14, "#a8623a", dx + 0.12, 0.785, -0.95);
-    box(0.08, 0.08, 0.08, "#2a2a34", dx + 0.14, 0.81, -0.05); box(0.015, 0.24, 0.015, "#f0e8d8", dx + 0.14, 0.95, -0.05, { rz: 0.4, cast: false });
+    const DT = 0.66; box(0.6, 0.06, 1.2, "#7a4e2c", dx, DT - 0.03, -0.5); for (const z of [-0.52, 0.52]) for (const x of [-0.24, 0.24]) box(0.07, DT - 0.06, 0.07, "#5e3a1e", dx + x, (DT - 0.06) / 2, -0.5 + z);
+    box(0.34, 0.03, 0.5, "#f0e8d0", dx - 0.02, DT + 0.015, -0.45, { cast: false }); box(0.34, 0.012, 0.02, "#8a2a32", dx - 0.02, DT + 0.032, -0.45, { cast: false });
+    for (let i = 0; i < 5; i++) for (const s of [-1, 1]) box(0.22, 0.004, 0.012, "#5a5048", dx - 0.02, DT + 0.033, -0.45 + s * (0.06 + i * 0.035), { cast: false });
+    box(0.07, 0.2, 0.07, "#f0e8d0", dx + 0.12, DT + 0.1, -0.95); const flame = box(0.035, 0.07, 0.035, "#ffb347", dx + 0.12, DT + 0.23, -0.95, { cast: false, emissive: new THREE.Color("#ff9a2a") }); box(0.14, 0.03, 0.14, "#a8623a", dx + 0.12, DT + 0.015, -0.95);
+    box(0.08, 0.08, 0.08, "#2a2a34", dx + 0.14, DT + 0.04, -0.05); box(0.015, 0.24, 0.015, "#f0e8d8", dx + 0.14, DT + 0.18, -0.05, { rz: 0.4, cast: false });
     const cl = new THREE.PointLight("#ffc880", night ? 0.9 : 0.4, 6, 1.4); cl.position.set(dx - 0.1, 1.3, -0.8); scene.add(cl);
-    furnish.stool(THREE, scene, dx - 0.75, 0.6, { h: 0.36, w: 0.34 });
+    const SX = dx - 0.6, SH = 0.5; furnish.stool(THREE, scene, SX, -0.5, { h: SH, w: 0.4 });
     furnish.shelf(THREE, scene, 1.25, 1.75, WZ + 0.155, 0.9, { seed: 4, things: false });
     box(0.4, 0.5, 0.4, "#a8623a", -HX + 0.4, 0.25, 1.4); box(0.24, 0.1, 0.24, "#8a4a2a", -HX + 0.4, 0.55, 1.4);   // a water jar
     box(0.04, 0.5, 0.04, "#3a3028", -HX + 0.03, 1.5, 1.0, { cast: false }); box(0.05, 0.6, 0.5, "#4a4038", -HX + 0.06, 1.2, 1.0, { cast: false });   // a cloak on a peg
@@ -158,15 +158,16 @@
     sun(THREE, scene, night ? "#ffd8a8" : "#fff0d0", night ? 0.25 : 0.42, [0.4, 7, 2.2], [0, 0, -0.4], 4);
     return {
       marks: {
-        monk: { pos: [dx - 0.95, 0, -0.5], face: Math.PI / 2 },             // at the desk, seen from the side
+        monk: { pos: [SX, SH, -0.5], face: Math.PI / 2 },                     // on the stool at the desk: use a `monk-…-writing` figure (sitting, hands forward)
+        "monk-stand": { pos: [dx - 1.0, 0, 0.6], face: Math.PI / 2 },
         pray: { pos: [-0.7, 0, -0.9], face: Math.PI - 0.2 },                  // before the cross
         visitor: { pos: [-0.4, 0, 0.2], face: 0.9 }, door: { pos: [0.3, 0, 2.0], face: Math.PI },
       },
-      solids: [[bx, -0.6, 0.86, 2.0, 0.6], [dx, -0.5, 0.6, 1.2, 0.8], [dx - 0.75, 0.6, 0.34, 0.34, 0.36], [-HX + 0.4, 1.4, 0.4, 0.4, 0.6]],
+      solids: [[bx, -0.6, 0.86, 2.0, 0.6], [dx, -0.5, 0.6, 1.2, 0.8], [SX, -0.5, 0.4, 0.4, 0.5], [-HX + 0.4, 1.4, 0.4, 0.4, 0.6]],
       solidNames: ["the bed", "the desk", "the stool", "the water jar"],
       shots: {
         wide: { pos: [0.1, 2.0, 5.0], look: [0, 0.95, -0.9] },
-        desk: { pos: [1.0, 1.5, 2.0], look: [dx - 0.5, 0.85, -0.6] },
+        desk: { pos: [1.95, 1.6, 1.5], look: [dx - 0.55, 0.85, -0.6] },
         pray: { pos: [0.9, 1.7, 2.2], look: [-0.9, 1.1, -1.6] },
       },
       tick(t, idle) { flame.scale.y = 1 + Math.sin(idle * 10) * 0.2; cl.intensity = (night ? 0.9 : 0.4) + Math.sin(idle * 8) * 0.05; },

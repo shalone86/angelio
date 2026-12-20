@@ -5,10 +5,10 @@
 //                         Marks: jesus, a1…a12 (round the table), mary, s1…s12 (standing together). Shots: wide, table,
 //                         cup, group. Parts: `room.fire` (a flame over each one standing, and Mary), `room.wind`.
 //   SETS["calvary"]       the hill outside Jerusalem with three crosses, and the garden tomb cut in the rock beside it.
-//                         Options: `time` (dusk, dawn), `crosses: false`. Marks: mary, john, woman-1, woman-2,
+//                         Options: `time` (dusk, dawn), `crosses: false`. Marks: cross-jesus, cross-left, cross-right, mary, john, woman-1, woman-2,
 //                         tomb-front, tomb-side, angel, risen, garden. Shots: wide, cross, tomb, garden.
 //                         Part `tomb.stone` rolls the stone away and light shines out.
-//   SETS["galilee"]       a green hillside over the Sea of Galilee, with a fishing boat pulled up on the shore.
+//   SETS["galilee"]       a green hillside over the Sea of Galilee, with a fishing boat pulled up on the shore, a net, baskets of fish and bread.
 //                         Marks: jesus (on the rise), c1…c10 (the crowd, in rows), shore-1…shore-4, boat. Shots: wide,
 //                         jesus, crowd, shore, boat.
 //   SETS["roman-street"]  a street in a Roman city: paving, houses with tile roofs, a columned porch with steps, a
@@ -16,7 +16,7 @@
 //                         c1…c8 (listeners), walk-a, walk-b, stall, fountain, arch. Shots: wide, steps, crowd, arch.
 (function (root) {
   "use strict";
-  const { SETS } = root.LessonCore;
+  const { SETS, Vox } = root.LessonCore;
   const hash = (i, j) => (((Math.imul(i + 11, 73856093) ^ Math.imul(j + 7, 19349663)) >>> 0) % 1000) / 1000;
   const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
   const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -40,6 +40,73 @@
   };
   const stars = (THREE, scene, n, z0 = -20) => { const m = new THREE.MeshBasicMaterial({ color: "#fff6d8" }); for (let i = 0; i < n; i++) { const s = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), m); s.position.set((hash(i, 21) - 0.5) * 46, 3.5 + hash(i, 22) * 10, z0 - hash(i, 23) * 3); s.scale.setScalar(0.6 + hash(i, 24) * 1.2); scene.add(s); } };
   const STONES = ["#b8a888", "#a89878", "#c4b494", "#9e8e70", "#b0a080"];
+
+  // ───────── fine props: designed big (many small blocks), then shrunk down (his note, Dec 20, 2026) ─────────
+  // LessonCore.fine.put(THREE, parent, kind, x, y, z, { size, ry }) sets one down, centered on x and z, standing on y.
+  // Kinds: fish (his Convent Kitchen fish, copied from hub/public/js/food-voxels.js), bread, cup, bowl-herbs,
+  // bowl-sauce, bowl-olives, jug, grapes, lamb, basket, basket-fish, basket-bread, net, boat.
+  const FISH = {"size":[18,8,10],"pal":["#5aa6eb","#edf6ff","#58a2e6","#549ada","#e8f1fa","#569ee0","#f1fbff","#ffffff","#111827","#2f71ba","#5296d5","#e3ecf5","#dfe7f0","#2d6bb0","#7cc0f5","#2e6eb5","#2c69ac","#3074be","#4285cc","#1e3a6d","#3b82c4","#60a5fa","#93c5fd"],"s":"133012411342144313532234233524322244234324422254235524523226332734283131323433333435353932443343344a4124422b432244254529413c4236433544334539414b424143434445454d521c531e541051245224532e5425552d513b523653325435553f514c524b534254435549525b535a5450621e6310641e6126622e6320642e652f60316131623b63336435653g663f614b624463456442654g625b635a64537216731e741a712b7221732e7425752f703b713b723b73327433753d763h714b724c7345744a7549725b73537455821e831a841e812b822e8322842e852h80318131823c83358433853d863d81468244834a8442854h825b83528452921b931e941a9124922b932e9422952h9131923b93359433953d914c924493429442954g925693559450a12ba22ea32aa42ea52da131a236a333a433a539a14ba246a343a445a54fb221b32eb422b134b231b333b435b53fb241b345b443c231c332c433c241c340c440c25cc353c455d333d244d343d445d355023i033i043i024i034i044i411j421j431j441j416j426j436j446j33673468664k764k864k874l974la74k774l784l884l984l894m520m620m720m527m627m727me23ke33ke43ke24ke34ke44kf135f235f335f435f535f145f245f345f445f545g03fg13fg23fg04fg14fg24fg43fg53fg63fg44fg54fg64fh03lh13lh04lh14lh53lh63lh54lh64l"};
+  const h3 = (x, y, z) => (((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 3, 83492791)) >>> 0) % 1000) / 1000;
+  const tex = (hex, amt = 0.07) => (x, y, z) => { const n = parseInt(hex.slice(1), 16), k = 1 + (Math.round((h3(x, y, z) - 0.5) * 4) / 2) * amt, ch = (v) => Math.max(0, Math.min(255, Math.round(v * k))).toString(16).padStart(2, "0"); return "#" + ch((n >> 16) & 255) + ch((n >> 8) & 255) + ch(n & 255); };
+  const disc = (v, y, r, c, ring = 0, cx = 0, cz = 0) => { for (let x = -r; x <= r; x++) for (let z = -r; z <= r; z++) { const d = x * x + z * z; if (d <= r * r + r * 0.8 && (!ring || d > (r - ring) * (r - ring) + (r - ring) * 0.8)) v.set(cx + x, y, cz + z, c); } };
+  const fishInto = (v, ox, oy, oz, flip = false) => { for (let i = 0; i < FISH.s.length; i += 4) { const [x, y, z, c] = [0, 1, 2, 3].map((k) => parseInt(FISH.s[i + k], 36)); v.set(ox + (flip ? 17 - x : x), oy + y, oz + z, FISH.pal[c]); } };
+  const basketInto = (v, r = 7, h = 8) => {
+    disc(v, 0, r - 2, tex("#a88040"));
+    for (let y = 1; y <= h; y++) { const rr = r - 2 + Math.round(2 * y / h); for (let x = -rr; x <= rr; x++) for (let z = -rr; z <= rr; z++) { const d = x * x + z * z; if (d <= rr * rr + rr * 0.8 && d > (rr - 1) * (rr - 1) + (rr - 1) * 0.8) v.set(x, y, z, y === h ? "#8a6430" : ((Math.floor((Math.atan2(z, x) + Math.PI) * 10 / Math.PI) + y) & 1 ? tex("#d0a868", 0.05)(x, y, z) : tex("#a47c40", 0.05)(x, y, z))); } }
+    for (const y of [3, 6]) for (let x = -r - 1; x <= r + 1; x++) for (let z = -r - 1; z <= r + 1; z++) if (v.m.has(`${x},${y},${z}`)) v.set(x, y, z, "#8a6430");
+  };
+  const breadInto = (v, ox, oy, oz, r = 7) => { [r, r, r - 1, r - 3].forEach((rr, y) => disc(v, oy + y, rr, tex(y === 0 ? "#a87038" : y === 3 ? "#dcae64" : "#c8904a"), 0, ox, oz)); for (let k = -r + 4; k <= r - 4; k++) { v.set(ox + k, oy + 3, oz, "#a8743a"); v.set(ox, oy + 3, oz + k, "#a8743a"); } };
+  const MODELS = {
+    fish(v) { fishInto(v, 0, 0, 0); },
+    bread(v) { breadInto(v, 0, 0, 0); },
+    cup(v) { const g = tex("#d0a440", 0.06); disc(v, 0, 3, g); disc(v, 1, 2, g); for (const y of [2, 3, 4]) disc(v, y, y === 3 ? 2 : 1, g); disc(v, 5, 2, g); disc(v, 6, 3, g); for (const y of [7, 8, 9, 10]) disc(v, y, 3, g, 1); disc(v, 9, 2, "#6a1420"); v.set(0, 9, 0, "#8a2030"); },
+    "bowl-herbs"(v) { bowl(v, "#a8623a"); disc(v, 2, 3, (x, y, z) => ["#3f8a3e", "#2f7334", "#5aa050"][Math.floor(h3(x, y, z) * 3)]); for (const [x, z] of [[-1, 0], [1, 1], [0, -2]]) v.set(x, 3, z, "#4f9a48"); },
+    "bowl-sauce"(v) { bowl(v, "#c8a878"); disc(v, 2, 3, tex("#7a3a22", 0.1)); },
+    "bowl-olives"(v) { bowl(v, "#8a4a2a"); disc(v, 2, 3, (x, y, z) => ((x + z) & 1 ? "#3a4a24" : "#2a2a20")); for (const [x, z] of [[-1, -1], [1, 0], [0, 2]]) v.set(x, 3, z, "#4a5a2a"); },
+    jug(v) { const c = tex("#a8623a"); [3, 3, 4, 4, 4, 4, 3, 2, 2].forEach((r, y) => disc(v, y, r, y === 4 ? "#8a4a2a" : c)); disc(v, 9, 3, c, 1); v.set(-3, 9, 0, "#a8623a"); v.set(-4, 9, 0, "#a8623a"); for (let y = 4; y <= 8; y++) v.set(5 + (y > 4 && y < 8 ? 1 : 0), y, 0, "#8a4a2a"); v.set(4, 8, 0, "#8a4a2a"); },
+    grapes(v) { disc(v, 0, 5, tex("#e8dcc0", 0.04)); const p = (x, y, z) => ["#5a2a6a", "#6a3a7a", "#4a1e5a"][Math.floor(h3(x, y, z) * 3)]; for (let x = -3; x <= 3; x++) for (let z = -2; z <= 2; z++) { const t = Math.abs(x) + Math.abs(z); if (t <= 4) v.set(x, 1, z, p); if (t <= 2) v.set(x, 2, z, p); } v.set(-3, 2, 0, "#6a4a2a"); v.set(-4, 2, 0, "#6a4a2a"); v.set(-3, 2, 1, "#4f8a44"); v.set(-3, 2, 2, "#4f8a44"); v.set(-2, 2, 2, "#4f8a44"); },
+    lamb(v) { for (let x = -8; x <= 8; x++) for (let z = -5; z <= 5; z++) if (x * x / 64 + z * z / 25 <= 1.06) v.set(x, 0, z, tex("#d8c8a8", 0.04)); for (let x = -5; x <= 5; x++) for (let z = -3; z <= 3; z++) for (let y = 1; y <= 3; y++) if (x * x / 25 + z * z / 9 + (y - 1) * (y - 1) / 6 <= 1.05) v.set(x, y, z, tex(y === 3 ? "#9a5a2a" : "#8a4a22", 0.1)); for (const [x, z] of [[-7, 0], [6, 3], [6, -3], [-6, -3]]) v.set(x, 1, z, "#4f8a44"); v.set(6, 2, 0, "#e8dcc0"); v.set(7, 2, 0, "#e8dcc0"); },
+    basket(v) { basketInto(v); },
+    "basket-fish"(v) { basketInto(v); disc(v, 6, 6, tex("#8aa0b0", 0.1)); fishInto(v, -9, 5, -6); fishInto(v, -8, 6, -1, true); fishInto(v, -9, 7, -4); },
+    "basket-bread"(v) { basketInto(v); disc(v, 5, 6, tex("#e8dcc0", 0.04)); breadInto(v, -2, 6, -2, 5); breadInto(v, 3, 6, 2, 5); breadInto(v, 1, 8, -1, 5); },
+    net(v) { for (let x = 0; x < 30; x++) for (let z = 0; z < 20; z++) { const edge = h3(x, 0, z) < 0.04 || Math.hypot(x - 15, (z - 10) * 1.4) > 15 + Math.sin(x * 0.9) * 1.5; if (edge) continue; if ((x + z) % 4 === 0 || (x - z + 40) % 4 === 0) v.set(x, 0, z, tex("#8a7a5a", 0.12)); }
+      for (let x = 18; x < 28; x++) for (let z = 4; z < 14; z++) for (let y = 1; y <= 3; y++) if (Math.hypot(x - 23, z - 9) < 5.5 - y * 1.5 && (x + y + z) % 2 === 0) v.set(x, y, z, tex("#7a6a4c", 0.12));
+      for (let k = 0; k < 9; k++) { const a = k * 0.7, x = Math.round(15 + Math.cos(a) * 13), z = Math.round(10 + Math.sin(a) * 9); v.set(x, 0, z, "#c8a878"); v.set(x, 1, z, "#c8a878"); v.set(x + 1, 0, z, "#b89868"); } },
+    boat(v) {
+      const L = 32, W = 11, H = 11, keel = (x) => Math.round(5 * Math.abs(x / L) ** 3), wide = (x) => W * (1 - Math.abs(x / L) ** 2.6);
+      const inside = (x, y, z) => { if (Math.abs(x) > L || y > H) return false; const y0 = keel(x); if (y < y0) return false; return Math.abs(z) <= wide(x) * (0.45 + 0.55 * ((y - y0 + 1) / (H - y0 + 1)) ** 0.6); };
+      const wood = [tex("#8a5a32"), tex("#7a4e2c"), tex("#94643a")];
+      for (let x = -L; x <= L; x++) for (let y = 0; y <= H; y++) for (let z = -W; z <= W; z++) {
+        if (!inside(x, y, z)) continue;
+        const shell = !inside(x - 1, y, z) || !inside(x + 1, y, z) || !inside(x, y - 1, z) || !inside(x, y, z - 1) || !inside(x, y, z + 1);
+        if (shell) v.set(x, y, z, y === H ? "#4a2c14" : (x + 400) % 8 === 0 ? "#5e3a1e" : wood[y % 3](x, y, z));
+        else if (y === keel(x) + 1) v.set(x, y, z, (z + 40) % 3 === 0 ? "#6a4426" : tex("#a07848")(x, y, z));          // the floor boards
+        else if (Math.abs(x) > L * 0.72 && y === H - 1) v.set(x, y, z, (x + 40) % 2 ? "#8a5a32" : "#7a4e2c");            // decks at the bow and the stern
+      }
+      for (const s of [-1, 1]) for (let y = 3; y <= H + 5; y++) { v.set(s * L, y, 0, "#4a2c14"); if (y > H) v.set(s * (L - 1), y, 0, "#5e3a1e"); }   // stem and stern posts
+      for (const x of [-15, 1, 15]) for (let z = -W; z <= W; z++) for (let dx = 0; dx < 3; dx++) if (inside(x + dx, H - 3, z)) v.set(x + dx, H - 3, z, tex("#a87848"));   // the benches
+      for (let y = 1; y <= H + 34; y++) for (const [a, b] of [[0, 0], [1, 0], [0, 1], [1, 1]]) v.set(-4 + a, y, b, y % 9 === 0 ? "#4a2c14" : "#6a4426");                    // the mast
+      for (let x = -22; x <= 14; x++) { for (const [a, b] of [[0, 0], [0, 1], [1, 0], [1, 1]]) v.set(x, H + 29 + a, b, "#5e3a1e");                                             // the yard, the sail rolled up on it
+        if (x > -21 && x < 13) for (let a = -2; a <= 1; a++) for (let b = -1; b <= 2; b++) if (!(a === -2 && (b === -1 || b === 2)) && !(a > -1 && b >= 0 && b <= 1)) v.set(x, H + 28 + a, b, (x + 40) % 6 === 0 ? "#8a6a3a" : tex("#ece0c4", 0.05)(x, a, b)); }
+      for (let k = 0; k <= 22; k++) { v.set(-4 - k, H + 28 - Math.round(k * 1.0), 0, "#b8a078"); v.set(-3 + k, H + 28 - Math.round(k * 0.82), 0, "#b8a078"); }                 // ropes to the bow and the stern
+      for (let k = 0; k < 16; k++) { const x = L - 6 + Math.round(k * 0.6), y = H + 2 - k, z = W - 5 + Math.round(k * 0.3); v.set(x, y, z, "#6a4426"); if (k > 10) { v.set(x, y, z + 1, "#6a4426"); v.set(x, y, z - 1, "#6a4426"); } }   // the steering oar
+      for (const z of [-4, 5]) for (let x = -20; x <= 12; x++) { v.set(x, H - 2, z, "#b08a58"); if (x < -15) v.set(x, H - 2, z + 1, "#b08a58"); }                              // two oars laid on the benches
+      disc(v, keel(20) + 2, 3, "#c8b088", 1, 20, 0); disc(v, keel(20) + 3, 3, "#b8a078", 1, 20, 0); disc(v, keel(20) + 2, 1, "#c8b088", 0, 20, 0);                             // a coil of rope
+      for (let x = -12; x <= -7; x++) for (let z = -3; z <= 3; z++) for (let y = 2; y <= 4; y++) if ((x + y + z + 60) % 2 === 0 && Math.abs(z) < 5 - y) v.set(x, y + 1, z, tex("#7a6a4c", 0.12));   // a net heaped inside
+    },
+  };
+  const shade = (hex, k) => { const n = parseInt(hex.slice(1), 16), ch = (q) => Math.max(0, Math.min(255, Math.round(q * k))).toString(16).padStart(2, "0"); return "#" + ch((n >> 16) & 255) + ch((n >> 8) & 255) + ch(n & 255); };
+  function bowl(v, color) { const c = tex(color); disc(v, 0, 2, c); disc(v, 1, 3, c); disc(v, 2, 4, c, 1); disc(v, 3, 4, shade(color, 0.8), 1); }
+  const fineCache = new Map();
+  const fine = {
+    kinds: Object.keys(MODELS),
+    put(THREE, parent, kind, x, y, z, { size = 0.02, ry = 0, rz = 0 } = {}) {
+      if (!fineCache.has(kind)) { const v = new Vox(); MODELS[kind](v); let a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (const c of v.m.values()) for (let i = 0; i < 3; i++) { a[i] = Math.min(a[i], c[i]); b[i] = Math.max(b[i], c[i]); } fineCache.set(kind, [v, a, b]); }
+      const [v, a, b] = fineCache.get(kind), m = v.mesh(THREE, size), g = new THREE.Group();
+      m.position.set(-(a[0] + b[0] + 1) / 2 * size, -a[1] * size, -(a[2] + b[2] + 1) / 2 * size); g.add(m); g.position.set(x, y, z); g.rotation.y = ry; g.rotation.z = rz; parent.add(g); return g;
+    },
+  };
+  root.LessonCore.fine = fine;
 
   // ───────── the upper room ─────────
   SETS["upper-room"] = function (THREE, scene, opts = {}) {
@@ -75,10 +142,11 @@
     if (table) {
       box(8.2, 0.07, 0.9, "#7a4e2c", 0, 0.34, -0.5); for (const [dx, dz] of [[-4.0, -0.38], [4.0, -0.38], [-4.0, 0.38], [4.0, 0.38], [-1.4, -0.38], [-1.4, 0.38], [1.4, -0.38], [1.4, 0.38]]) box(0.09, 0.31, 0.09, "#5e3a1e", dx, 0.155, -0.5 + dz);
       box(7.8, 0.012, 0.6, "#f0e8d8", 0, 0.381, -0.5, { cast: false });
-      box(0.14, 0.16, 0.14, "#c8a04a", 0, 0.46, -0.45, { emissive: new THREE.Color("#4a3608") }); box(0.2, 0.03, 0.2, "#b8902a", 0, 0.395, -0.45);   // the cup
-      for (const [x, z] of [[-0.6, -0.5], [0.65, -0.4], [-1.9, -0.45], [1.95, -0.55], [-3.2, -0.5], [3.2, -0.45]]) box(0.26, 0.05, 0.2, "#c8904a", x, 0.41, z, { ry: x });   // flat bread
-      for (const [x, z] of [[-1.25, -0.6], [1.3, -0.6], [-2.55, -0.4], [2.6, -0.4], [-3.7, -0.5], [3.7, -0.55]]) box(0.14, 0.06, 0.14, "#a8623a", x, 0.415, z);
-         // cushions on the near side
+      const T = 0.387, put = (kind, x, z, o) => fine.put(THREE, scene, kind, x, T, z, o);
+      put("cup", 0, -0.42, { size: 0.022 });
+      [[-0.65, -0.5], [0.7, -0.42], [-1.95, -0.45], [2.0, -0.52], [-3.25, -0.5], [3.25, -0.45]].forEach(([x, z], i) => put("bread", x, z, { size: 0.018, ry: i }));
+      [[-1.3, -0.6], [1.35, -0.6], [-2.6, -0.4], [2.65, -0.4], [-3.75, -0.5], [3.75, -0.55]].forEach(([x, z], i) => put(["bowl-herbs", "bowl-sauce", "bowl-olives"][i % 3], x, z, { size: 0.018 }));
+      put("lamb", 0.05, -0.72, { size: 0.016 }); put("jug", -1.0, -0.72, { size: 0.02, ry: 0.6 }); put("jug", 2.3, -0.72, { size: 0.02, ry: 2.4 }); put("grapes", 1.0, -0.74, { size: 0.016 }); put("grapes", -2.9, -0.72, { size: 0.016, ry: 2 });
     }
     box(3.4, 0.012, 1.6, "#8a4a3a", 0, 0.006, 1.6, { cast: false });
     scene.add(new THREE.HemisphereLight(night ? "#b8b4e0" : "#fff2dc", "#6a5a48", night ? 0.6 : 0.8));
@@ -135,9 +203,9 @@
     for (let k = 0; k < 5; k++) box(5.6 - k * 1.0, 0.36, 4.4 - k * 0.8, ROCK[k % 4], hx + k * 0.08, 0.18 + k * 0.36, hz - k * 0.1);
     for (let i = 0; i < 14; i++) box(0.3 + hash(i, 1) * 0.4, 0.2 + hash(i, 2) * 0.3, 0.3 + hash(i, 3) * 0.3, ROCK[i % 4], hx - 3 + hash(i, 4) * 6, 0.12, hz + 2.3 + hash(i, 5) * 0.6);
     const top = 1.8;
-    if (crosses) for (const [dx, h, dz] of [[-1.15, 2.3, -0.1], [0.3, 2.9, 0], [1.6, 2.3, -0.1]]) {
-      box(0.16, h, 0.16, "#4a3420", hx + dx, top + h / 2, hz - 0.3 + dz); box(dx === 0.3 ? 1.5 : 1.2, 0.16, 0.16, "#4a3420", hx + dx, top + h - 0.5, hz - 0.3 + dz + 0.001);
-      if (dx === 0.3) box(0.34, 0.12, 0.04, "#e8dcc0", hx + dx, top + h - 0.12, hz - 0.3 + 0.09, { cast: false });   // the sign over the middle one
+    if (crosses) for (const [dx, h, dz] of [[-1.25, 2.2, -0.1], [0.3, 2.7, 0], [1.85, 2.2, -0.1]]) {
+      box(0.16, h + 0.45, 0.16, "#4a3420", hx + dx, top + (h + 0.45) / 2, hz - 0.3 + dz); box(1.5, 0.16, 0.16, "#4a3420", hx + dx, top + h - 0.85, hz - 0.3 + dz + 0.001);
+      if (dx === 0.3) box(0.34, 0.12, 0.04, "#e8dcc0", hx + dx, top + h + 0.28, hz - 0.3 + 0.09, { cast: false });   // the sign over the middle one
     }
     // the garden beside it: the tomb cut in a rock face, its round stone, olive trees, flowers
     const tx = 3.0, tz = -2.6;
@@ -159,6 +227,8 @@
     place();
     return {
       marks: {
+        // on the crosses: use `jesus-crucified`, `thief-crucified`, `thief-beard-crucified` (their arms meet the beams)
+        "cross-jesus": { pos: [hx + 0.3, top + 2.7 - 0.85 - 0.525, hz - 0.3 + 0.31], face: 0 }, "cross-left": { pos: [hx - 1.25, top + 2.2 - 0.85 - 0.525, hz - 0.4 + 0.31], face: 0 }, "cross-right": { pos: [hx + 1.85, top + 2.2 - 0.85 - 0.525, hz - 0.4 + 0.31], face: 0 },
         mary: { pos: [hx - 0.5, 0, hz + 3.2], face: Math.PI - 0.15 }, john: { pos: [hx + 0.9, 0, hz + 3.2], face: Math.PI + 0.15 },   // at the foot of the hill, looking to the cross
         "woman-1": { pos: [hx - 1.9, 0, hz + 3.5], face: Math.PI - 0.3 }, "woman-2": { pos: [hx + 2.2, 0, hz + 3.6], face: Math.PI + 0.3 },
         "tomb-front": { pos: [tx - 1.1, 0, tz + 2.3], face: 2.7 }, "tomb-side": { pos: [tx - 2.4, 0, tz + 2.0], face: 2.4 },
@@ -168,7 +238,7 @@
       solidNames: ["the hill", "the rock of the tomb", "an olive tree"],
       shots: {
         wide: { pos: [0.6, 2.2, 7.2], look: [0, 1.5, -2.8] },
-        cross: { pos: [-1.2, 2.3, 5.6], look: [-2.4, 2.4, -3.4] },
+        cross: { pos: [-1.4, 2.6, 6.4], look: [-2.3, 2.5, -3.4] },
         tomb: { pos: [3.4, 1.6, 2.8], look: [3.0, 0.8, -2.2] },
         garden: { pos: [0.2, 1.7, 4.4], look: [2.6, 0.8, -1.4] },
       },
@@ -193,11 +263,11 @@
     for (let i = 0; i < 60; i++) { const x = (hash(i, 11) - 0.5) * 16, z = -3.6 + hash(i, 12) * 7; if (x < -1.2 && z < 1.2) continue; box(0.06, 0.1 + hash(i, 13) * 0.08, 0.06, "#5a8a40", x, 0.06, z, { cast: false }); if (i % 3 === 0) box(0.07, 0.07, 0.07, ["#e8574a", "#f0d060", "#ffffff", "#b07ad0"][i % 4], x, 0.17, z, { cast: false }); }
     for (let i = 0; i < 8; i++) box(0.3 + hash(i, 15) * 0.3, 0.16 + hash(i, 16) * 0.14, 0.3, "#a8a08e", (hash(i, 17) - 0.5) * 16, 0.08, -4.4 + hash(i, 18) * 0.6);
     // the fishing boat on the shore: hull, mast, a furled sail, a net with floats, baskets of fish
-    const bx = 3.4, bz = -5.4, hull = "#7a4e2c";
-    box(2.6, 0.3, 0.9, hull, bx, 0.15, bz, { ry: 0.25 }); box(2.9, 0.1, 1.06, "#5e3a1e", bx, 0.33, bz, { ry: 0.25 }); box(0.5, 0.42, 0.5, hull, bx + 1.35, 0.3, bz - 0.34, { ry: 0.25 }); box(0.4, 0.4, 0.5, hull, bx - 1.35, 0.3, bz + 0.34, { ry: 0.25 });
-    box(0.08, 2.0, 0.08, "#5e3a1e", bx, 1.3, bz); box(1.7, 0.16, 0.16, "#e8dcc0", bx, 2.0, bz, { ry: 0.25 }); box(1.8, 0.05, 0.05, "#5e3a1e", bx, 2.12, bz, { ry: 0.25 });
-    box(1.2, 0.03, 0.9, "#8a7a5a", bx - 1.6, 0.02, bz + 1.5, { cast: false, ry: 0.5 }); for (let i = 0; i < 6; i++) box(0.08, 0.06, 0.08, "#c8a878", bx - 2.1 + i * 0.2, 0.05, bz + 1.1 + (i % 2) * 0.5, { cast: false });
-    for (const [x, z] of [[bx + 0.4, bz + 1.3], [bx + 1.0, bz + 1.6]]) { box(0.36, 0.26, 0.36, "#b89a5a", x, 0.13, z); for (let i = 0; i < 4; i++) box(0.16, 0.05, 0.07, "#a8b8c8", x - 0.06 + (i % 2) * 0.1, 0.29 + (i >> 1) * 0.04, z - 0.06 + (i >> 1) * 0.1, { cast: false, ry: i }); }
+    const bx = 3.4, bz = -5.4;
+    fine.put(THREE, scene, "boat", bx, -0.04, bz, { size: 0.05, ry: 0.25, rz: 0.05 });
+    fine.put(THREE, scene, "net", bx - 1.6, 0.0, bz + 1.6, { size: 0.036, ry: 0.5 });
+    fine.put(THREE, scene, "basket-fish", bx + 0.4, 0, bz + 1.3, { size: 0.026 }); fine.put(THREE, scene, "basket-fish", bx + 1.0, 0, bz + 1.7, { size: 0.026, ry: 1.2 }); fine.put(THREE, scene, "basket-bread", bx - 3.0, 0, bz + 1.5, { size: 0.026 });
+    for (const [x, z, r] of [[bx - 1.3, bz + 1.45, 0.4], [bx - 1.75, bz + 1.8, 2.2], [bx + 0.1, bz + 1.85, 1.1]]) fine.put(THREE, scene, "fish", x, 0.02, z, { size: 0.014, ry: r });
     scene.add(new THREE.HemisphereLight("#eaf4ff", "#8aa860", 0.86));
     sun(THREE, scene, "#fff4d8", 0.6, [2, 10, 4], [0, 0, -1], 10);
     const rise = 0.88;
@@ -208,8 +278,8 @@
         ...Object.fromEntries([0, 1, 2, 3].map((i) => [`shore-${i + 1}`, { pos: [-1.6 + i * 1.35, 0, -4.6], face: 0.3 - i * 0.2 }])),
         boat: { pos: [bx + 2.2, 0, bz + 1.5], face: -2.3 },
       },
-      solids: [[bx, bz, 2.9, 1.3, 0.5], [-3.2, -2.7, 0.7, 0.5, 1.3], [bx + 0.4, bz + 1.3, 0.36, 0.36, 0.3], [bx + 1.0, bz + 1.6, 0.36, 0.36, 0.3], [5.6, -2.6, 0.4, 0.4, 2]],
-      solidNames: ["the boat", "a rock", "a basket of fish", "a basket of fish", "an olive tree"],
+      solids: [[bx, bz, 3.2, 1.4, 0.6], [-3.2, -2.7, 0.7, 0.5, 1.3], [bx + 0.4, bz + 1.3, 0.4, 0.4, 0.25], [bx + 1.0, bz + 1.7, 0.4, 0.4, 0.25], [bx - 3.0, bz + 1.5, 0.4, 0.4, 0.25], [5.6, -2.6, 0.4, 0.4, 2]],
+      solidNames: ["the boat", "a rock", "a basket of fish", "a basket of fish", "a basket of bread", "an olive tree"],
       shots: {
         wide: { pos: [1.2, 2.4, 6.4], look: [-0.6, 1.0, -2.6] },
         jesus: { pos: [-1.4, 1.9, 0.9], look: [-3.6, 1.5, -1.9] },

@@ -593,11 +593,9 @@ def lying(maker):
     # squished flat against the pillow: anything behind the back of the head (y 5) moves up to it.
     # His note (Dec 18): the hair at the back of the head stuck out under a sleeper, so it goes (the pillow side, never
     # seen), and every part then rests on the ground: the body is thinner than the head, so it doesn't float.
-    hair = (HAIR,) + GRAY
-    v = {}
-    for x, y, z, c in sorted(f, key=lambda t: t[1]):
-        if c in hair and y >= 5: continue
-        v.setdefault((x, z, ymax - min(y, 5)), c)
+    # His note (Dec 20): the few voxels behind the back (back hair, a veil's tail, a hood) were being pushed forward and
+    # made the front bumpy. They are deleted now, so the back is one flat plane and the front keeps his own shape.
+    v = {(x, z, 4 - y): c for x, y, z, c in f if y < 5}
     low = {}
     for (x, l, h) in v: low[(x, l)] = min(h, low.get((x, l), h))
     down = [(x, l, h - low[(x, l)], c) for (x, l, h), c in v.items()]
@@ -2039,6 +2037,58 @@ def david_young_idle():
     sling = [(hx, hy - 1, hz, "#5a3b26"), (hx, hy - 2, hz, "#8a5a2e"), (hx, hy - 2, hz + 1, "#9a9a9a")]
     return h, k, p, in_front(f, sling)
 
+
+BLOOD, LOIN = "#a3121c", "#e8e0d0"
+
+
+def jesus_risen_idle():
+    """The risen Jesus: his Jesus, all in white (his note, Dec 20, 2026)."""
+    h, k, p, f = clergy([WHITE] * 4, "#e6dfcc", beard=True)
+    return h, k, p, put_hat(f, "halo")
+
+
+def crucified(base, blood=False, halo=False):
+    """On the cross (his note, Dec 20, 2026): his man in his own "arms straight out" prayer pose, the body in skin
+    color with one strip of cloth; with blood, red hands and feet. Holds still (both frames the same)."""
+    head_b, kids, pal, frames = read(base)
+    f = max(frames, key=lambda f: max(z for _, _, z, _ in f))
+    posed = [v for v in his_pray([f], "out")[0] if v[3] != INSIDE]
+    arm = max(z for _, _, z, c in posed if c in (SHIRT, SHOES))
+    xs = [x for x, _, z, _ in posed if z == arm]
+    out = []
+    for x, y, z, c in posed:
+        if c in (SHIRT, SHOES): c = LOIN if z == 1 else SKIN
+        if blood and c == SKIN and (z == 0 or (z == arm and x in (min(xs), max(xs)))): c = BLOOD
+        out.append((x, y, z, c))
+    fs = [out for _ in frames]
+    return head_b, kids, pal, put_hat(fs, "halo") if halo else fs
+
+
+def monk_writing(ROBE, HOOD, CORD, BEARD=False):
+    """A monk sitting with his hands forward (at a desk): his sit pose with the arms of his hold-close pose (his note,
+    Dec 20, 2026: two of his poses combined). Holds still."""
+    head_b, kids, pal, frames = monk(ROBE, HOOD, CORD, BEARD)
+    P = monk_poses()[3]
+    stand, sit, hold = ({v[:3]: v[3] for v in P[i]} for i in (0, 5, 10))
+    dz = max(k[2] for k in sit) - max(k[2] for k in stand)
+    v = dict(sit)
+    for k in stand:
+        if k not in hold: v.pop((k[0], k[1], k[2] + dz), None)
+    for k, c in hold.items():
+        if stand.get(k) != c: v[(k[0], k[1], k[2] + dz)] = c
+    top = 4 + dz
+    if BEARD:
+        _, _, _, mb = read("man-beard-idle")
+        b = max(mb, key=lambda f: max(z for _, _, z, _ in f))
+        for x, y, z, c in b:
+            if c == HAIR and y == 2 and z < 4: v[(x, y, z + dz)] = c
+    color = {DRESS: ROBE, SHOES: ROBE, BELT: CORD, "#00ff00": SKIN}
+    out = {k: color.get(c, c) for k, c in v.items() if c != INSIDE}
+    if HOOD:
+        for x in range(2, 5): out.setdefault((x, 5, top), HOOD)
+    return head_b, kids, pal, [[(*k, c) for k, c in out.items()] for _ in frames]
+
+
 MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old-man-poses": old_man_poses,
           "grandmother-poses": grandmother_poses, "priest-poses": priest_poses,
           "server-poses": lambda: server_poses(False), "east-server-poses": lambda: server_poses(True),
@@ -2106,6 +2156,9 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "mary-holding-baby-idle": lambda: holding_baby(mary_idle, "#2a4f8f"),
           "elizabeth-holding-baby-idle": lambda: holding_baby(elizabeth_idle, "#6e3f63"),
           "joseph-asleep": lambda: lying(joseph_idle), "mary-asleep": lambda: lying(mary_idle),
+          "jesus-risen-idle": jesus_risen_idle, "jesus-crucified": lambda: crucified("man-beard-idle", blood=True, halo=True),
+          "thief-crucified": lambda: crucified("man-idle"), "thief-beard-crucified": lambda: crucified("man-beard-idle"),
+          **{k.replace("-idle", "-writing"): (lambda v=v: monk_writing(*v)) for k, v in MONKS.items()},
           "old-woman-idle": old_woman_idle,
           "joseph-holding-baby-idle": lambda: holding_baby(joseph_idle, "#3f6b4a"),
           "priest-cassock-idle": lambda: with_hat(lambda: clergy([CASSOCK] * 4, CASSOCK, chest=COLLAR), "biretta-black"),
