@@ -3,10 +3,10 @@
 //   SETS["jerusalem-gate"]  outside the wall of Jerusalem by day: the city gate, towers, an olive tree, rocks.
 //                           Marks: stephen, heaven (high up: put `angel-glory` there). Shots: wide, stephen, heaven.
 //   SETS["egypt-road"]      a camp by the desert road at night: a lean-to with a blanket, a small fire, palms, far
-//                           pyramids, stars. Marks: sleeper, mary, angel, glory, wake, joseph-up, joseph-go,
+//                           pyramids, stars. Marks: sleeper, baby-z, mary-z (asleep), mary, angel, glory, wake, joseph-up, joseph-go,
 //                           mary-go. Shots: wide, dream, road.
-//   SETS["nazareth-home"]   the Holy Family's home by day, open to the camera: Joseph's workbench and tools, a table
-//                           set for a meal, water jars, a loom, a doorway to the sunny yard. Marks: joseph, mary.
+//   SETS["nazareth-home"]   the Holy Family's home by day, open to the camera: one small room of field stones
+//                           under a reed roof: Joseph's plank bench, a clay oven, a hand mill, jars, mats. Marks: joseph, mary.
 //                           Shots: wide, family, bench.
 //   PROPS["wake-tap"]       nothing to see: a tap box over the angel and the sleeper (hit and spot `angel`).
 (function (root) {
@@ -101,10 +101,10 @@
     const moonM = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.1), new THREE.MeshBasicMaterial({ color: "#eef0ff" })); moonM.position.set(-6.5, 8.2, -18); scene.add(moonM);
     palm(box, -3.3, -2.2, 2.3, 1); palm(box, -2.5, -2.9, 1.8, -1); palm(box, 2.4, -2.6, 2.1, 1);
     // the lean-to: four posts, a striped cloth, a blanket and a bundle under it
-    for (const [x, z, h] of [[-2.35, -1.75, 1.45], [-0.85, -1.75, 1.45], [-2.35, -0.55, 1.15], [-0.85, -0.55, 1.15]]) box(0.07, h, 0.07, "#5a3e22", x, h / 2, z);
-    for (let i = 0; i < 5; i++) { const m = box(0.34, 0.03, 1.36, i % 2 ? "#8a4a3a" : "#c8b08a", -2.36 + i * 0.38, 1.33, -1.15); m.rotation.x = 0.245; }
-    box(1.2, 0.03, 0.62, "#7a5a8a", -1.6, 0.016, -1.05, { cast: false }); box(1.1, 0.032, 0.1, "#c8a85a", -1.6, 0.017, -1.05, { cast: false });   // the blanket
-    box(0.3, 0.2, 0.26, "#8a6a4a", -2.15, 0.1, -1.6); box(0.2, 0.26, 0.2, "#a8623a", -0.95, 0.13, -1.62);              // a bundle, a water jar
+    for (const [x, z, h] of [[-2.35, -2.2, 1.5], [-0.85, -2.2, 1.5], [-2.35, -0.45, 1.15], [-0.85, -0.45, 1.15]]) box(0.07, h, 0.07, "#5a3e22", x, h / 2, z);
+    for (let i = 0; i < 5; i++) { const m = box(0.34, 0.03, 1.95, i % 2 ? "#8a4a3a" : "#c8b08a", -2.36 + i * 0.38, 1.36, -1.32); m.rotation.x = 0.197; }
+    box(1.3, 0.03, 1.62, "#7a5a8a", -1.6, 0.016, -1.32, { cast: false }); box(1.2, 0.032, 0.1, "#c8a85a", -1.6, 0.017, -1.32, { cast: false });   // the blanket
+    box(0.3, 0.2, 0.26, "#8a6a4a", -0.45, 0.1, -2.1); box(0.2, 0.26, 0.2, "#a8623a", -0.1, 0.13, -2.0);              // a bundle, a water jar
     // a small fire, burned low
     for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; box(0.1, 0.07, 0.1, "#6a6470", -0.4 + Math.cos(a) * 0.22, 0.035, 1.1 + Math.sin(a) * 0.22); }
     const ember = box(0.16, 0.06, 0.16, "#e8541a", -0.4, 0.05, 1.1, { cast: false, emissive: new THREE.Color("#ff6a1a") });
@@ -115,8 +115,8 @@
     sun(THREE, scene, "#c8d4ff", 0.34, [-1.2, 8, 2.6], [0, 0, -0.8]);                        // the moon
     return {
       marks: {
-        sleeper: { pos: [-1.6, 0.03, -1.05], face: Math.PI / 2 },
-        mary: { pos: [-0.35, 0, -1.25], face: 0.35 },
+        sleeper: { pos: [-1.6, 0.03, -0.8], face: Math.PI / 2 }, "baby-z": { pos: [-1.75, 0.03, -1.33], face: Math.PI / 2 }, "mary-z": { pos: [-1.6, 0.03, -1.85], face: Math.PI / 2 },
+        mary: { pos: [-0.3, 0, -1.2], face: 0.35 },
         angel: { pos: [-2.95, 0, -0.95], face: 1.35 }, glory: { pos: [-3.0, 0, -1.2] }, wake: { pos: [-2.2, 0, -0.9] },
         "joseph-up": { pos: [-1.3, 0, -0.1], face: 1.2 },
         "joseph-go": { pos: [5.2, 0, 0.45], face: Math.PI / 2 }, "mary-go": { pos: [4.6, 0, -0.95], face: Math.PI / 2 },
@@ -137,71 +137,83 @@
   };
 
   // ───────── the home at Nazareth, by day (the Holy Family) ─────────
+  // His note, Dec 19: "much smaller and look more rustic and ancient". One small room of rough field stones under a
+  // roof of crooked poles and reeds; an earth floor; a clay oven, a hand mill, jars, sleeping mats; Joseph's bench is
+  // a plank on two stumps. Nothing planed smooth, nothing painted.
   SETS["nazareth-home"] = function (THREE, scene) {
     scene.background = new THREE.Color("#a8cdee");
     const box = boxer(THREE, scene);
-    const WALL = "#e2d2b0", WALL2 = "#d4c4a0", WOOD = "#7a4e2c", DWOOD = "#5e3a1e", H = 2.9, WZ = -2.5, DX = 1.9, DW = 1.0, DT = 2.0;
-    box(6.6, 0.1, 5.4, "#b89a72", 0, -0.05, 0.1, { cast: false });                          // the earth floor
-    box(16, 0.1, 8, "#c9b07a", 0, -0.052, -6.4, { cast: false });                           // the yard outside
-    // the back wall round the doorway (pieces never share a face), and the side walls: they take no shadows
+    const MUD = "#b8a07a", MUD2 = "#a8906c", STONES = ["#a89878", "#9a8a6c", "#b4a484", "#8e8064", "#a39272"], WOOD = "#6a4a2a", DWOOD = "#4e3418";
+    const H = 2.25, WZ = -2.0, HX = 2.2, DX = 1.25, DW = 0.8, DT = 1.65;
+    box(4.6, 0.1, 4.0, "#9a7e58", 0, -0.05, -0.1, { cast: false });                          // the trodden earth floor
+    box(16, 0.1, 8, "#c9b07a", 0, -0.052, -5.9, { cast: false });                           // the yard outside
+    // the back wall round the low doorway, and the side walls: mud and stone (walls take no shadows)
     const l = DX - DW / 2, r = DX + DW / 2;
-    box(l + 3.3, H, 0.2, WALL, (l - 3.3) / 2, H / 2, WZ, { recv: false });
-    box(3.3 - r, H, 0.2, WALL, (r + 3.3) / 2, H / 2, WZ, { recv: false });
-    box(DW, H - DT, 0.2, WALL, DX, (H + DT) / 2, WZ, { recv: false });
-    box(DW + 0.2, 0.1, 0.26, DWOOD, DX, DT + 0.05, WZ, { recv: false });
-    for (const x of [l - 0.05, r + 0.05]) box(0.1, DT, 0.26, DWOOD, x, DT / 2, WZ, { recv: false });
-    box(0.2, H, 5.2, WALL2, -3.2, H / 2, 0, { recv: false }); box(0.2, H, 5.2, WALL2, 3.2, H / 2, 0, { recv: false });
-    for (let i = 0; i < 5; i++) box(6.4, 0.12, 0.12, DWOOD, 0, H - 0.06, -2.1 + i * 1.0, { cast: false, recv: false });   // roof beams
-    // out in the yard: a fig tree, a well, far hills
-    box(0.22, 1.0, 0.22, "#6a5438", 2.3, 0.5, -5.2); for (const [dx, dy, s] of [[0, 1.4, 1.1], [-0.4, 1.2, 0.7], [0.4, 1.25, 0.8]]) box(s, s * 0.6, s, "#5a8a4a", 2.3 + dx, dy, -5.2);
-    box(0.7, 0.45, 0.7, "#b8a888", 1.2, 0.225, -4.4); box(0.5, 0.02, 0.5, "#3a5a7a", 1.2, 0.46, -4.4, { cast: false });
+    box(l + HX + 0.1, H, 0.3, MUD, (l - HX - 0.1) / 2, H / 2, WZ, { recv: false });
+    box(HX + 0.1 - r, H, 0.3, MUD, (r + HX + 0.1) / 2, H / 2, WZ, { recv: false });
+    box(DW, H - DT, 0.3, MUD, DX, (H + DT) / 2, WZ, { recv: false });
+    box(DW + 0.5, 0.16, 0.36, DWOOD, DX + 0.03, DT + 0.08, WZ, { recv: false, ry: 0.02 });   // a rough beam over the door
+    box(0.3, H, 3.8, MUD2, -HX - 0.15, H / 2, -0.1, { recv: false }); box(0.3, H, 3.8, MUD2, HX + 0.15, H / 2, -0.1, { recv: false });
+    // field stones showing in the walls, each a different size, standing a little proud of the mud
+    for (let i = 0; i < 70; i++) {
+      const w = 0.22 + hash(i, 51) * 0.3, h = 0.14 + hash(i, 52) * 0.16, c = STONES[i % 5], out = 0.02 + hash(i, 55) * 0.03;
+      const x = -HX + 0.2 + hash(i, 53) * (2 * HX - 0.4), y = 0.1 + hash(i, 54) * (H - 0.25);
+      if (x > l - 0.3 && x < r + 0.3 && y < DT + 0.3) continue;                              // not across the doorway
+      if (Math.abs(x + 0.2) < 0.4 && Math.abs(y - 1.55) < 0.35) continue;                     // nor the lamp's niche
+      box(w, h, 0.1, c, x, y, WZ + 0.11 + out, { cast: false, recv: false });
+    }
+    for (const side of [-1, 1]) for (let i = 0; i < 34; i++) {
+      const d = 0.22 + hash(i, 61 + side) * 0.3, h = 0.14 + hash(i, 62 + side) * 0.16, out = 0.02 + hash(i, 65) * 0.03;
+      box(0.1, h, d, STONES[(i + 2) % 5], side * (HX - 0.04 - out), 0.1 + hash(i, 64 + side) * (H - 0.25), -1.7 + hash(i, 63 + side) * 3.2, { cast: false, recv: false });
+    }
+    // the roof: crooked poles, and reeds laid over them
+    box(4.9, 0.08, 4.0, "#8a7a4a", 0, H + 0.2, -0.1, { cast: false, recv: false });
+    for (let i = 0; i < 6; i++) box(4.8, 0.1 + hash(i, 71) * 0.05, 0.11 + hash(i, 72) * 0.05, i % 2 ? WOOD : DWOOD, 0, H + 0.08, -1.75 + i * 0.66 + hash(i, 73) * 0.1, { cast: false, recv: false, ry: (hash(i, 74) - 0.5) * 0.05 });
+    for (let i = 0; i < 14; i++) box(0.05, 0.14 + hash(i, 76) * 0.12, 0.05, "#a8985a", -2.0 + hash(i, 75) * 4.0, H + 0.04, 1.72, { cast: false, recv: false });   // reed ends hanging at the front
+    // a cloth pulled aside at the doorway; outside: a fig tree, a stone well, far hills
+    box(0.22, DT - 0.1, 0.05, "#8a5a4a", l + 0.11, (DT - 0.1) / 2 + 0.05, WZ + 0.19, { cast: false, recv: false });
+    box(0.22, 1.0, 0.22, "#6a5438", 1.9, 0.5, -4.6); for (const [dx, dy, sz] of [[0, 1.4, 1.1], [-0.4, 1.2, 0.7], [0.4, 1.25, 0.8]]) box(sz, sz * 0.6, sz, "#5a8a4a", 1.9 + dx, dy, -4.6);
+    box(0.7, 0.45, 0.7, "#b8a888", 0.8, 0.225, -4.0); box(0.5, 0.02, 0.5, "#3a5a7a", 0.8, 0.46, -4.0, { cast: false });
     for (let i = 0; i < 5; i++) box(5, 1.2 + hash(i, 31) * 1.4, 1, i % 2 ? "#a8b888" : "#98a878", -8 + i * 4, 0.5, -10 - hash(i, 32), { cast: false, recv: false });
-    // Joseph's workbench with his tools, a board in the vise, shavings, planks against the wall
-    box(1.7, 0.08, 0.6, WOOD, -1.7, 0.78, -1.9); for (const [dx, dz] of [[-0.78, -0.24], [0.78, -0.24], [-0.78, 0.24], [0.78, 0.24]]) box(0.08, 0.74, 0.08, DWOOD, -1.7 + dx, 0.37, -1.9 + dz);
-    box(1.5, 0.04, 0.08, DWOOD, -1.7, 0.3, -1.66);
-    box(0.9, 0.05, 0.2, "#d8b888", -1.9, 0.845, -1.85, { ry: 0.12 });                        // a board he is planing
-    box(0.26, 0.09, 0.09, "#8a5a2a", -1.55, 0.915, -1.84, { ry: 0.12 }); box(0.05, 0.05, 0.05, "#5a5a62", -1.5, 0.98, -1.84);   // the plane
-    box(0.05, 0.05, 0.3, DWOOD, -1.05, 0.845, -1.8, { ry: 0.5 }); box(0.14, 0.09, 0.09, "#6a6a72", -1.0, 0.845, -1.69, { ry: 0.5 });   // a mallet
-    for (let i = 0; i < 9; i++) box(0.06, 0.02, 0.05, "#e8d0a0", -2.4 + hash(i, 41) * 1.5, 0.012 + (i % 3) * 0.004, -1.35 + hash(i, 42) * 0.5, { cast: false, ry: hash(i, 43) * 3 });   // shavings
-    for (let i = 0; i < 3; i++) { const m = box(0.2, 1.7, 0.05, i % 2 ? "#c8a878" : "#b8945e", -2.95 + 0.012 * i, 0.85, -0.6 + i * 0.3); m.rotation.z = -0.16; }   // planks
-    box(1.3, 0.05, 0.2, DWOOD, -1.7, 1.75, WZ + 0.2, { recv: false });                       // a tool shelf: a saw, a square, a jar of pegs
-    box(0.5, 0.14, 0.03, "#8a8a92", -2.0, 1.845, WZ + 0.2); box(0.12, 0.1, 0.05, DWOOD, -2.3, 1.825, WZ + 0.2);
-    box(0.24, 0.03, 0.03, "#c8a878", -1.5, 1.79, WZ + 0.2); box(0.03, 0.2, 0.03, "#c8a878", -1.61, 1.875, WZ + 0.2); box(0.12, 0.16, 0.12, "#a8623a", -1.2, 1.855, WZ + 0.2);
-    // the table set for a meal: bread, a bowl, three cups; two stools and a small one
-    box(1.1, 0.06, 0.7, WOOD, 0.3, 0.52, 0.5); for (const [dx, dz] of [[-0.48, -0.28], [0.48, -0.28], [-0.48, 0.28], [0.48, 0.28]]) box(0.07, 0.49, 0.07, DWOOD, 0.3 + dx, 0.245, 0.5 + dz);
-    box(0.24, 0.08, 0.16, "#c8904a", 0.15, 0.59, 0.45); box(0.18, 0.06, 0.18, "#a8623a", 0.55, 0.58, 0.6);
-    for (const [dx, dz] of [[-0.25, 0.7], [0.0, 0.3], [0.7, 0.4]]) box(0.06, 0.08, 0.06, "#b87a4a", 0.3 + dx * 0.6, 0.59, 0.2 + dz * 0.6);
-    box(0.3, 0.3, 0.3, DWOOD, -0.55, 0.15, 0.55); box(0.3, 0.3, 0.3, DWOOD, 1.15, 0.15, 0.55); box(0.24, 0.2, 0.24, DWOOD, 0.3, 0.1, 1.15);
-    box(2.0, 0.012, 1.5, "#a8584a", 0.3, 0.006, 0.55, { cast: false }); box(1.7, 0.014, 1.2, "#d8b87a", 0.3, 0.007, 0.55, { cast: false });   // a woven mat
-    // by the right wall: water jars, a loom with cloth on it, a shelf of bowls, a hanging oil lamp
-    box(0.36, 0.55, 0.36, "#a8623a", 2.75, 0.275, -2.0); box(0.24, 0.1, 0.24, "#8a4a2a", 2.75, 0.6, -2.0); box(0.28, 0.4, 0.28, "#b8724a", 2.4, 0.2, -2.1);
-    for (const z of [-0.6, 0.5]) box(0.08, 1.5, 0.08, DWOOD, 2.9, 0.75, z); box(0.08, 0.08, 1.3, DWOOD, 2.9, 1.5, -0.05); box(0.08, 0.08, 1.3, DWOOD, 2.9, 0.3, -0.05);
-    box(0.03, 0.75, 1.0, "#4a6a9a", 2.88, 1.08, -0.05, { cast: false }); box(0.032, 0.1, 1.0, "#e8dcc0", 2.88, 0.95, -0.05, { cast: false });
-    box(0.2, 0.05, 1.1, DWOOD, 3.0, 1.9, 1.5, { recv: false }); for (let i = 0; i < 3; i++) box(0.14, 0.09, 0.16, i % 2 ? "#b8724a" : "#c8a878", 3.0, 1.97, 1.15 + i * 0.35);
-    box(0.02, 0.5, 0.02, "#3a3028", 0.3, H - 0.37, 0.0, { cast: false }); box(0.16, 0.06, 0.12, "#a8623a", 0.3, H - 0.65, 0.0, { cast: false });
-    box(1.2, 0.05, 0.22, DWOOD, 0.2, 1.5, WZ + 0.21, { recv: false });                       // a shelf: scrolls and jars
-    for (let i = 0; i < 3; i++) box(0.3, 0.07, 0.07, i % 2 ? "#e8dcc0" : "#d8c8a0", -0.15, 1.56 + i * 0.072, WZ + 0.2 + (i % 2) * 0.01, { cast: false });
-    box(0.16, 0.24, 0.16, "#a8623a", 0.3, 1.645, WZ + 0.21); box(0.14, 0.16, 0.14, "#c8a878", 0.6, 1.605, WZ + 0.21);
-    box(0.5, 0.4, 0.06, "#b89a72", 0.2, 2.2, WZ + 0.13, { cast: false, recv: false }); box(0.12, 0.05, 0.08, "#a8623a", 0.2, 2.07, WZ + 0.18, { cast: false });   // a lamp in its niche
-    const nl = box(0.03, 0.06, 0.03, "#ffb347", 0.25, 2.12, WZ + 0.18, { cast: false, emissive: new THREE.Color("#ff9a2a") });
-    box(0.3, 0.2, 0.3, "#c8a85a", -0.75, 2.2, -1.9, { cast: false }); box(0.02, 0.5, 0.02, "#3a3028", -0.75, 2.55, -1.9, { cast: false });   // a basket hung from a beam
-    box(0.6, 0.3, 0.4, "#7a5a3a", -2.6, 0.15, 1.6); box(0.62, 0.04, 0.42, DWOOD, -2.6, 0.32, 1.6);                     // a chest
-    box(0.9, 0.012, 0.5, "#6a8a5a", -0.9, 0.006, -1.0, { cast: false });                                               // a small mat by the bench
-    scene.add(new THREE.HemisphereLight("#fff4dc", "#b89a72", 0.8));
-    const door = new THREE.PointLight("#fff0c8", 0.6, 7, 1.2); door.position.set(DX, 1.6, WZ + 0.6); scene.add(door);   // daylight in at the door
-    sun(THREE, scene, "#fff0d0", 0.42, [0.8, 8, 2.4], [0, 0, -0.6]);
+    // a niche in the wall with a clay lamp
+    box(0.5, 0.4, 0.06, "#8a7654", -0.2, 1.55, WZ + 0.17, { cast: false, recv: false }); box(0.14, 0.05, 0.1, "#a8623a", -0.2, 1.4, WZ + 0.22, { cast: false });
+    const nl = box(0.03, 0.06, 0.03, "#ffb347", -0.14, 1.455, WZ + 0.22, { cast: false, emissive: new THREE.Color("#ff9a2a") });
+    // Joseph's bench: a thick plank on two stumps; a board, a mallet, an adze; shavings; poles in the corner; tools on pegs
+    box(1.3, 0.1, 0.5, WOOD, -1.3, 0.62, -1.45, { ry: 0.03 }); box(0.32, 0.57, 0.32, DWOOD, -1.8, 0.285, -1.45, { ry: 0.3 }); box(0.3, 0.57, 0.3, "#5a3e20", -0.8, 0.285, -1.45, { ry: 0.6 });
+    box(0.8, 0.05, 0.18, "#c8a878", -1.4, 0.695, -1.4, { ry: 0.14 });
+    box(0.05, 0.05, 0.28, DWOOD, -0.85, 0.695, -1.4, { ry: 0.5 }); box(0.13, 0.09, 0.09, "#7a6a5a", -0.8, 0.7, -1.3, { ry: 0.5 });
+    for (let i = 0; i < 10; i++) box(0.06, 0.02, 0.05, "#e0c898", -1.9 + hash(i, 41) * 1.3, 0.012 + (i % 3) * 0.004, -1.0 + hash(i, 42) * 0.45, { cast: false, ry: hash(i, 43) * 3 });
+    for (let i = 0; i < 3; i++) { const m = box(0.09, 1.7, 0.09, i % 2 ? "#7a5a34" : "#6a4a2a", -2.0 + 0.012 * i, 0.85, -0.3 + i * 0.2); m.rotation.z = -0.13; }
+    for (const [x, w, h, c] of [[-1.75, 0.34, 0.1, "#7a7a80"], [-1.3, 0.06, 0.34, DWOOD], [-0.95, 0.2, 0.2, "#8a6a3a"]]) { box(0.04, 0.04, 0.12, DWOOD, x, 1.5, WZ + 0.2, { recv: false }); box(w, h, 0.03, c, x, 1.47 - h / 2, WZ + 0.22, { cast: false, recv: false }); }
+    // the clay oven in the corner, with bread on a flat stone; a hand mill; water jars; a basket
+    for (let k = 0; k < 4; k++) box(0.62 - k * 0.11, 0.14, 0.62 - k * 0.11, k % 2 ? "#a8704a" : "#9a6442", 1.72, 0.07 + k * 0.14, 1.0);
+    box(0.22, 0.16, 0.05, "#2a1a14", 1.72, 0.12, 0.685, { cast: false }); const emb = box(0.14, 0.05, 0.03, "#e8541a", 1.72, 0.08, 0.675, { cast: false, emissive: new THREE.Color("#ff6a1a") });
+    box(0.4, 0.04, 0.3, "#8a8274", 1.25, 0.02, 1.25, { ry: 0.3 }); box(0.2, 0.05, 0.2, "#c8904a", 1.25, 0.065, 1.25, { ry: 0.3 }); box(0.17, 0.045, 0.17, "#b8803e", 1.26, 0.11, 1.25, { ry: 0.8 });
+    box(0.36, 0.1, 0.36, "#8e8478", -1.75, 0.05, 0.95); box(0.3, 0.09, 0.3, "#7e7468", -1.75, 0.145, 0.95, { ry: 0.4 }); box(0.04, 0.12, 0.04, DWOOD, -1.65, 0.25, 0.95);
+    box(0.34, 0.5, 0.34, "#a8623a", 1.9, 0.25, -1.55); box(0.22, 0.1, 0.22, "#8a4a2a", 1.9, 0.55, -1.55); box(0.26, 0.36, 0.26, "#b8724a", 1.9, 0.18, -1.1);
+    box(0.34, 0.2, 0.34, "#b89a5a", -1.85, 0.1, 0.3); box(0.36, 0.03, 0.36, "#a88a4a", -1.85, 0.215, 0.3);
+    // where they eat and sleep: a reed mat with a low board, bread, a bowl and cups; sleeping mats rolled by the wall
+    box(1.5, 0.012, 1.1, "#b8a468", 0.15, 0.006, 0.55, { cast: false }); for (let i = 0; i < 6; i++) box(1.5, 0.014, 0.03, "#a08c52", 0.15, 0.007, 0.1 + i * 0.18, { cast: false });
+    box(0.7, 0.08, 0.45, WOOD, 0.15, 0.04, 0.55, { ry: 0.05 });
+    box(0.2, 0.06, 0.14, "#c8904a", 0.0, 0.11, 0.5); box(0.16, 0.06, 0.16, "#a8623a", 0.32, 0.11, 0.6); for (const [dx, dz] of [[-0.2, 0.14], [0.1, -0.12], [0.3, 0.1]]) box(0.05, 0.07, 0.05, "#b87a4a", 0.15 + dx, 0.115, 0.55 + dz);
+    box(0.24, 0.24, 0.9, "#b8a468", 0.55, 0.12, -1.7, { ry: 1.5708 }); box(0.2, 0.2, 0.8, "#8a5a4a", 0.5, 0.33, -1.7, { ry: 1.5708 });
+    scene.add(new THREE.HemisphereLight("#fff0d8", "#a88a62", 0.74));
+    const door = new THREE.PointLight("#fff0c8", 0.7, 6, 1.2); door.position.set(DX, 1.3, WZ + 0.7); scene.add(door);   // daylight in at the door
+    const front = new THREE.PointLight("#ffe8c8", 0.35, 7, 1.3); front.position.set(0, 1.7, 2.4); scene.add(front);    // on their faces
+    sun(THREE, scene, "#fff0d0", 0.36, [0.6, 8, 2.2], [0, 0, -0.5]);
     return {
       marks: {
-        joseph: { pos: [-1.5, 0, -1.2], face: 0.35 },
-        mary: { pos: [0.75, 0, -0.75], face: -0.3 },
+        joseph: { pos: [-1.05, 0, -0.75], face: 0.35 },
+        mary: { pos: [0.55, 0, -0.55], face: -0.25 },
       },
-      solids: [[-1.7, -1.9, 1.7, 0.6, 0.8], [0.3, 0.5, 1.1, 0.7, 0.55], [2.75, -2.0, 0.4, 0.4, 0.6], [-2.6, 1.6, 0.6, 0.4, 0.3], [0, WZ, 6.6, 0.2, H]],
-      solidNames: ["the workbench", "the table", "the water jar", "the chest", "the wall"],
+      solids: [[-1.3, -1.45, 1.4, 0.5, 0.7], [0.15, 0.55, 0.7, 0.45, 0.1], [1.72, 1.0, 0.62, 0.62, 0.56], [1.9, -1.35, 0.36, 0.8, 0.6], [-1.75, 0.95, 0.36, 0.36, 0.2], [0, WZ, 4.6, 0.3, H]],
+      solidNames: ["the workbench", "the low board", "the oven", "the water jars", "the hand mill", "the wall"],
       shots: {
-        wide: { pos: [0.1, 1.8, 4.2], look: [0, 0.9, -1.4] },
-        family: { pos: [0.1, 1.4, 2.4], look: [-0.35, 0.75, -1.0] },
-        bench: { pos: [-0.2, 1.5, 1.5], look: [-1.6, 0.8, -1.7] },
+        wide: { pos: [0.05, 1.5, 3.9], look: [0, 0.85, -1.2] },
+        family: { pos: [0.1, 1.3, 2.1], look: [-0.25, 0.7, -0.7] },
+        bench: { pos: [0.5, 1.4, 1.3], look: [-1.1, 0.7, -1.3] },
       },
+      tick(t, idle) { nl.scale.y = 1 + Math.sin(idle * 10) * 0.2; emb.material.emissiveIntensity = 0.7 + Math.sin(idle * 4) * 0.3; },
     };
   };
 

@@ -2016,7 +2016,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "magi-young-idle": lambda: with_hat(lambda: monk_free("man-idle"), "crown-green"),
           "mary-holding-baby-idle": lambda: holding_baby(mary_idle, "#2a4f8f"),
           "elizabeth-holding-baby-idle": lambda: holding_baby(elizabeth_idle, "#6e3f63"),
-          "joseph-asleep": lambda: lying(joseph_idle),
+          "joseph-asleep": lambda: lying(joseph_idle), "mary-asleep": lambda: lying(mary_idle),
           "old-woman-idle": old_woman_idle,
           "joseph-holding-baby-idle": lambda: holding_baby(joseph_idle, "#3f6b4a"),
           "priest-cassock-idle": lambda: with_hat(lambda: clergy([CASSOCK] * 4, CASSOCK, chest=COLLAR), "biretta-black"),

@@ -5,7 +5,7 @@ what exists. Made by `node tools/asset-list.mjs` (don't edit by hand); the Studi
 (angelio.org/studio/assets/). Each line: `slug`: name (how it's made; where it's used). "Not made yet" means a game or
 lesson wants it and uses a stand-in until it's made.
 
-## Characters (616)
+## Characters (617)
 
 - `abbot-idle`: The visiting abbot, standing (not made yet; Monastery Porter)
 - `abbot-walk`: The visiting abbot, walking (not made yet; Monastery Porter)
@@ -24,7 +24,7 @@ lesson wants it and uses a stand-in until it's made.
 - `baby-held-sit`: A parent holding a baby, sitting (not made yet; Mass Usher)
 - `baby-idle`: Baby (held) (voxel variation; not used yet)
 - `baby-jesus`: Baby Jesus (SVG; Regroup, Sticker World)
-- `baby-lying-idle`: Baby (lying) (voxel variation; Lesson: Is Christmas Really Jesus' Birthday? (celebrate-3d), Lesson: What Is Advent? (celebrate-3d), Lesson: What Is Christmas? (celebrate-3d), Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is a Jesse Tree? (celebrate-3d), Lesson: What Is the Christmas Vigil? (celebrate-3d))
+- `baby-lying-idle`: Baby (lying) (voxel variation; Lesson: Is Christmas Really Jesus' Birthday? (celebrate-3d), Lesson: The Days After Christmas (celebrate-3d), Lesson: What Is Advent? (celebrate-3d), Lesson: What Is Christmas? (celebrate-3d), Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is a Jesse Tree? (celebrate-3d), Lesson: What Is the Christmas Vigil? (celebrate-3d))
 - `base-female`: Base Female (pixel art; not used yet)
 - `base-female-saint-copy`: Base Female Saint copy (pixel art; not used yet)
 - `base-male`: Base Male (pixel art; not used yet)
@@ -301,6 +301,7 @@ lesson wants it and uses a stand-in until it's made.
 - `manna-girl-idle`: Girl with a basket of manna (voxel variation; Lesson: The Days After Christmas (celebrate-3d), Lesson: Who Is Saint Nicholas? (celebrate-3d))
 - `manna-idle`: Gathering manna (voxel variation; not used yet)
 - `mary`: Mary (SVG; Regroup, Sticker World)
+- `mary-asleep`: Mary asleep (lying down) (voxel variation; Lesson: The Days After Christmas (celebrate-3d))
 - `mary-holding-baby-idle`: Mary holding the baby (double size) (voxel variation; Lesson: The Days After Christmas (celebrate-3d), Lesson: What Is Epiphany? (celebrate-3d))
 - `mary-idle`: Mary (voxel variation; Lesson: Is Christmas Really Jesus' Birthday? (celebrate), Lesson: Is Christmas Really Jesus' Birthday? (celebrate-3d), Lesson: What Is Advent? (celebrate-3d), Lesson: What Is Christmas? (celebrate), Lesson: What Is Christmas? (celebrate-3d), Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is a Jesse Tree? (celebrate-3d), Lesson: What Is the Christmas Vigil? (celebrate-3d))
 - `mary-kneel`: Mary praying (voxel variation; not used yet)

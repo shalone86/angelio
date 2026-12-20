@@ -57,3 +57,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Shadows are whole: light from nearly overhead with a set shadow camera, and walls take no shadows (no stripes).
 - A model taller than 12 blocks (a bishop in his crown) is drawn at half size: give it `size:` and check it beside the
   people (Saint Basil: 1.4). Board sentences stay short enough to fit (about 50 letters).
+- Homes of Bible times are small and rough: one room of field stones, a reed roof, an earth floor, mats, a clay oven.
+  Nothing planed smooth or painted (the house at Nazareth).
+- When the story has people asleep, everyone there sleeps (Mary and the Child beside Joseph, not standing by).

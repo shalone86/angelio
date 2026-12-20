@@ -37,7 +37,7 @@ stage:
     home-star: { kit: night-star, mark: window }
     icon:      { kit: picture-frame, mark: icon, image: nativity }
     board:     { kit: chalkboard, mark: board, title: After Christmas, hidden: true }
-  touch: [[basil, the tetrapod], [sleeper, angel], [sleeper, joseph], [angel, joseph]]   # the angel bends over the sleeper; Joseph rises where he lay
+  touch: [[basil, the tetrapod], [sleeper, angel], [sleeper, joseph], [angel, joseph], [sleeper, baby-z], [mary-z, baby-z], [mary-z, mary], [baby-z, mary], [sleeper, mary]]   # the angel bends over the sleeper; Joseph rises where he lay
   away:                       # whole scenes the lesson cuts to (`go:`), and back (`go: home`)
     gate:
       set: jerusalem-gate
@@ -50,7 +50,9 @@ stage:
       cast:
         sleeper: { body: man-beard, figure: joseph-asleep, mark: sleeper, hidden: true, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
         joseph:  { body: man-beard, figure: joseph-idle, mark: joseph-up, hidden: true, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
-        mary:    { body: woman, figure: mary-holding-baby-idle, mark: mary, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        mary-z:  { body: woman, figure: mary-asleep, mark: mary-z, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }   # his note, Dec 19: Mary sleeps too
+        baby-z:  { body: child, figure: baby-lying-idle, mark: baby-z, size: 0.55, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
+        mary:    { body: woman, figure: mary-holding-baby-idle, mark: mary, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
         angel:   { body: man, figure: angel-halo-idle, mark: angel, hidden: true, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
       props:
         glory: { kit: angel-glory, mark: glory, hidden: true }
@@ -131,7 +133,7 @@ sections:
       Yes! Next comes a sad story with a brave ending. A wicked king named Herod wanted to hurt baby Jesus. So one
       night, an angel came to Joseph in a dream.
     cues:
-      - { at: 0, go: road, camera: wide, show: [sleeper], mary: { head: down } }
+      - { at: 0, go: road, camera: wide, show: [sleeper, mary-z, baby-z] }
       - { at: an angel came, camera: dream, show: [angel, glory] }
 
   - id: flee
@@ -149,7 +151,7 @@ sections:
       hint: 4
       auto: 1.6
       hold: 5.5
-      then: { camera: road, hide: [sleeper, angel, glory], show: [joseph], joseph: { walk: joseph-go }, mary: { walk: mary-go, head: ahead } }
+      then: { camera: road, hide: [sleeper, mary-z, baby-z, angel, glory], show: [joseph, mary], joseph: { walk: joseph-go }, mary: { walk: mary-go } }
       recap:
         say: Where did the angel tell Joseph to go? To Egypt, to Rome, or to the sea?
         q: Where did the angel tell Joseph to go?
@@ -192,7 +194,7 @@ sections:
       q: "True or false? Jesus obeyed Mary and Joseph."
       recap: { say: "True or false? Jesus obeyed Mary and Joseph." }
     cues:
-      - { at: 0, camera: bench, joseph-n: { head: left } }
+      - { at: 0, camera: wide, joseph-n: { head: left } }
       - { at: True or false, camera: family }
 
   # 4. January 1
