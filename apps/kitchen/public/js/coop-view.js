@@ -10,7 +10,7 @@ import { STAGES, isOpen } from "./stages.js";
 import { CHEFS, chefOpen, introForTwo } from "./chefs.js";
 import { STYLES } from "./styles.js";
 import { createRunTracker, mountUnlockReveal } from "./kit/unlocks.js";
-import { currentStep, neededIngredients, shortNextPrompt, tapIngredient, tapStation, measureAdd, measureDump, measurePour, cookRate, sidePoints } from "./kitchen.js";
+import { currentStep, neededIngredients, shortNextPrompt, tapIngredient, tapStation, measureAdd, measureDump, measurePour, cookRate, sidePoints, streakCheer } from "./kitchen.js";
 import { newCoop, coopTick, takeOrder, coopScore, coopStars, coopTimeLeft, heldBy } from "./coop.js";
 import { createKitchenScene, loadModels, MODELS } from "./scene.js";
 import { playSfx } from "./sfx.js";
@@ -313,7 +313,7 @@ export function viewPlayTogether(ctx) {
     const secs = stage.endless ? Math.floor(co.t) : Math.ceil(coopTimeLeft(co));
     $("[data-clock]").textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
     $("[data-score]").textContent = coopScore(co);
-    $("[data-combo]").textContent = co.streak >= 5 ? "×3" : co.streak >= 3 ? "×2" : "";
+    $("[data-combo]").textContent = streakCheer(co.streak);
     const h = $("[data-hearts]");
     if (h) h.textContent = "❤️".repeat(co.hearts) + "🤍".repeat(Math.max(0, co.maxHearts - co.hearts));
     renderRail();

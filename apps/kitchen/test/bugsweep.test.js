@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { STAGES } from "../public/js/stages.js";
-import { newGame, sidePoints } from "../public/js/kitchen.js";
+import { newGame, sidePoints, streakCheer } from "../public/js/kitchen.js";
 import { chefById } from "../public/js/chefs.js";
 
 const rd = (f) => fs.readFileSync(new URL(`../public/js/${f}`, import.meta.url), "utf8");
@@ -25,4 +25,11 @@ test("co-op bonus text uses sidePoints (St. Anthony gets +25)", () => {
 });
 test("kitchen renderer is force-released on dispose", () => {
   assert.match(rd("scene.js"), /renderer\.dispose\(\);\s*\n\s*renderer\.forceContextLoss\?\.\(\);/);
+});
+
+test("the streak badge is a cheer, never a ×: it adds no points, so it must not promise any", () => {
+  assert.equal(streakCheer(2), "");
+  assert.equal(streakCheer(3), "🔥 3");
+  assert.equal(streakCheer(7), "🔥 7");
+  for (const f of ["app.js", "coop-view.js"]) assert.ok(!/data-combo[^\n]*×/.test(rd(f)), `${f}: no × on the streak badge`);
 });

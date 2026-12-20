@@ -79,10 +79,9 @@ export function timeLeft(g) {
   return Math.max(0, g.stage.length - g.t);
 }
 
-export function multOf(g) {
-  if (g.streak >= 5) return 3;
-  if (g.streak >= 3) return 2;
-  return 1;
+/** The streak cheer by the score ("🔥 3" from three in a row). A cheer only: it adds no points, so it never shows a ×. */
+export function streakCheer(streak) {
+  return streak >= 3 ? `🔥 ${streak}` : "";
 }
 
 export function starsFor(g) {

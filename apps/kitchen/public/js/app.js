@@ -21,7 +21,7 @@ import {
 } from "./kit/unlocks.js";
 import {
   newGame, tick, tapIngredient, tapStation, measureAdd, measureDump, measurePour,
-  currentStep, neededIngredients, shortNextPrompt, timeLeft, multOf, starsFor, cookRate, sidePoints,
+  currentStep, neededIngredients, shortNextPrompt, timeLeft, streakCheer, starsFor, cookRate, sidePoints,
 } from "./kitchen.js";
 import { createKitchenScene, loadModels, MODELS } from "./scene.js";
 import { playSfx } from "./sfx.js";
@@ -528,8 +528,7 @@ function viewPlay(stageId) {
     const secs = stage.endless ? Math.floor(g.t) : Math.ceil(timeLeft(g));
     $("[data-clock]").textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
     $("[data-score]").textContent = Math.round(g.score);
-    const m = multOf(g);
-    $("[data-combo]").textContent = m > 1 ? `×${m}` : "";
+    $("[data-combo]").textContent = streakCheer(g.streak);
     const heartsEl = $("[data-hearts]");
     if (heartsEl) heartsEl.textContent = "❤️".repeat(g.hearts) + "🤍".repeat(Math.max(0, g.maxHearts - g.hearts));
 
