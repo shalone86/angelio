@@ -1953,9 +1953,7 @@ def kneel_pray(body, pose):
             sl = [q for q, c in arm.items() if c != SKIN and side(q)]
             for h in [q for q, c in arm.items() if c == SKIN and side(q)]:
                 if len(sl) + ((1 if h[0] < 3 else 5, 3, sh) in v) < 2: continue                  # already a 2-voxel arm
-                n = min(sl, key=lambda q: d(q, h))
-                if any(c == HAIR and q[0] == n[0] and q[2] == n[2] and q[1] <= n[1] for q, c in v.items()): continue   # a girl's side hair would hide it
-                arm.pop(h); arm[n] = SKIN
+                arm.pop(h); arm[min(sl, key=lambda q: d(q, h))] = SKIN
     v.update(arm)
     out = [(x, y, z - dz, c) for (x, y, z), c in v.items()]
     lo, ly = min(x for x, _, _, _ in out), min(y for _, y, _, _ in out)
@@ -2200,6 +2198,8 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "joseph-asleep": lambda: lying(joseph_idle), "mary-asleep": lambda: lying(mary_idle),
           "jesus-risen-idle": jesus_risen_idle, "jesus-crucified": lambda: crucified("man-beard-idle", blood=True, halo=True),
           **{f"{b}-kneel-{p}": (lambda b=b, p=p: kneel_pray(b, p)) for b in ("man", "man-beard", "woman", "child") for p in HIS_PRAYER},
+          # the girl: no arms raised, her side hair covers it (his note, Dec 20)
+          "child-girl-kneel-forward": lambda: kneel_pray("child-girl", "forward"), "child-girl-kneel-up-front": lambda: kneel_pray("child-girl", "up-front"), "child-girl-kneel-out": lambda: kneel_pray("child-girl", "out"),
           "thief-crucified": lambda: crucified("man-idle"), "thief-beard-crucified": lambda: crucified("man-beard-idle"),
           **{k.replace("-idle", "-writing"): (lambda v=v: monk_writing(*v)) for k, v in MONKS.items()},
           "old-woman-idle": old_woman_idle,
