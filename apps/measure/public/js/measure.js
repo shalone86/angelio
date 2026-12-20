@@ -708,8 +708,8 @@ function genG2Clock5Min(rand) {
       say: "Look only at the long blue minute hand. Count by 5s to find the minutes!",
       choices: uniqueChoices(ans, [minWords(numClock), minWords(m < 55 ? m + 5 : m - 10), minWords(m > 5 ? m - 5 : m + 10)], rand, 3),
       answer: ans,
-      hint: `The long blue hand is on ${numClock}. Count by 5s ${numClock} times.`,
-      why: `The long blue hand is on ${numClock}, and ${numClock} fives make ${m}: ${ans}!`,
+      hint: `The long blue hand is on ${numClock}. Count by 5s ${numClock} time${numClock === 1 ? "" : "s"}.`,
+      why: `The long blue hand is on ${numClock}, and ${numClock} five${numClock === 1 ? " makes" : "s make"} ${m}: ${ans}!`,
     };
   })();
 

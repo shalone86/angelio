@@ -487,3 +487,14 @@ test("K–2 clocks ask about one hand at a time: the hour or the minutes, never 
   // 3rd grade and up still read whole times.
   assert.ok(makeLevel(levelById("g3-elapsed-time"), 1).some((q) => q.type === "set-clock" && !q.onlyHand));
 });
+
+test("g2-clock-5min: '1 time' / '1 five makes', never '1 times' or '1 fives' (1,000 seeds)", () => {
+  const l = levelById("g2-clock-5min");
+  let sawOne = false;
+  for (let seed = 1; seed <= 1000; seed++) for (const q of makeLevel(l, seed)) {
+    const t = `${q.hint} ${q.why}`;
+    assert.doesNotMatch(t, /\b1 (times|fives)\b/, `seed ${seed}: ${t}`);
+    if (/Count by 5s 1 time\./.test(q.hint)) { sawOne = true; assert.match(q.why, /1 five makes 5/); }
+  }
+  assert.ok(sawOne, "the 1 o'clock-position case is exercised");
+});
