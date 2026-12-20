@@ -9,7 +9,7 @@
 /*SHARED-CSS*/
 /* this page */
 .player { position: sticky; top: 0; z-index: 30; background: var(--bg); padding: 8px 0; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
-.player iframe { width: 100%; height: min(62vh, 560px); border: 1.5px solid var(--line); border-radius: 14px; background: #fffaf0; display: block; }
+.player iframe { width: 100%; height: min(80vh, 660px); border: 1.5px solid var(--line); border-radius: 14px; background: #fffaf0; display: block; }
 .player.small iframe { display: none; }
 .player .acts { justify-content: space-between; }
 .player .now { font: 800 .9rem var(--display); color: var(--muted); }
@@ -22,7 +22,8 @@
 .q li { border: 1.5px solid var(--line); border-radius: 10px; padding: 5px 10px; }
 .q li.right { border-color: var(--leaf); background: var(--leaf-soft); font-weight: 800; }
 .q li.right::after { content: " ✓"; color: var(--leaf); }
-.opts { display: grid; gap: 6px; }
+.nm { background: var(--honey-soft); border-radius: 5px; padding: 0 3px; }
+.hint { color: var(--muted); font-size: .9rem; margin: 0; }
 </style>
 </head>
 <body>
@@ -48,6 +49,20 @@
     <h2>The five stories</h2>
     <p class="first">✓ marks the answer counted right. The tag says what the question practices.</p>
     <div id="stories" style="display:grid;gap:14px"></div>
+  </section>
+
+  <section class="sec">
+    <h2>New: tap a word to sound it out</h2>
+    <p class="first">Your comment. Tapping a story word now breaks it apart and sounds it out, the same as Read Together. Try it: ▶ Play it on a story above, then tap a word.</p>
+    <div class="menus"><figure><img src="read-stories-tapword.png" alt="A tapped word split into ch, i, ck, s" loading="lazy"><figcaption>A sound-out word</figcaption></figure><figure><img src="read-stories-tapword-heart.png" alt="A heart word said whole" loading="lazy"><figcaption>A word we just know</figcaption></figure></div>
+    <div id="tap" style="display:grid;gap:10px"></div>
+  </section>
+
+  <section class="sec">
+    <h2>New: more names (levels 1 to 6)</h2>
+    <p class="first">23 Read Together stories get a new name. Only the name changed (and he/she where it must). Every name still sounds out at its level; the five stories above keep theirs.</p>
+    <p class="lede">Why few Hispanic and Asian names at the low levels: most end in a vowel or use sounds not taught yet. José, Mai, Luz, Juan, María, Mei would be read wrong by sounding out. They open up from level 6 (Marco, Monica, Tasha).</p>
+    <div id="names" style="display:grid;gap:10px"></div>
   </section>
 
   <section class="sec">
@@ -78,6 +93,10 @@ const NEXT = [
   ["live", "Put 1st grade live once your changes are in", [["yes", "Yes"], ["wait", "Wait", 1]]],
 ];
 const stories = await (await fetch("stories.json")).json();
+const names = await (await fetch("names.json")).json();
+const TAP = [["tapword", "First tap sounds it out straight away (Read Together waits for a second tap, since a parent is there). Tap one tile for just that sound. ✕ or a tap elsewhere closes it."]];
+const LEVEL = { 1: "Short vowels", 2: "Digraphs & blends", 3: "Magic e", 4: "Vowel teams", 5: "Bossy r & more", 6: "Two-part words" };
+const mark = (t, ws) => ws.reduce((h, w) => h.replace(new RegExp(`\\b${w}\\b`, "g"), `<b class="nm">${w}</b>`), esc(t));
 
 // ---- his answers (kept in this browser, and across a republish) ----
 const KEY = "read-stories-review:v1";
@@ -101,9 +120,12 @@ $("stories").innerHTML = stories.map((s, i) => `
       <ul>${q.choices.map((c, a) => `<li class="${a === q.answer ? "right" : ""}">${esc(c)}</li>`).join("")}</ul>${picks(`q-${s.id}-${k}`)}</div>`).join("")}
     <div class="q"><h4>Anything missing in this story's questions?</h4>${picks(`s-${s.id}`, [["fine", "Enough"], ["more", "Add one (say what)"]])}</div>
   </article>`).join("");
+$("tap").innerHTML = TAP.map(([id, t]) => `<article class="card"><p>${esc(t)}</p>${picks(`h-${id}`)}</article>`).join("");
+$("names").innerHTML = names.map((e) => `<article class="card"><header><h3>${e.names.map(([a, b]) => `${esc(a)} → ${esc(b)}`).join(", ")}</h3><span class="pill">Level ${e.level}: ${esc(LEVEL[e.level] ?? "")}</span></header>
+  <div class="story"><p>${mark(e.after.join(" "), e.names.map((x) => x[1]))}</p></div><p class="hint">${esc(e.why)}</p>${picks(`n-${e.id}`, [["good", "Good"], ["change", "Other name"], ["keep", "Keep the old name", 1]])}</article>`).join("");
 $("next").innerHTML = NEXT.map(([id, t, opts]) => `<article class="card"><h3>${esc(t)}</h3>${picks(`x-${id}`, opts)}</article>`).join("");
 
-const ALL = [...HOWS.map(([id]) => `h-${id}`), ...stories.flatMap((s) => [...s.quiz.map((_, k) => `q-${s.id}-${k}`), `s-${s.id}`]), ...NEXT.map(([id]) => `x-${id}`)];
+const ALL = [...HOWS.map(([id]) => `h-${id}`), ...stories.flatMap((s) => [...s.quiz.map((_, k) => `q-${s.id}-${k}`), `s-${s.id}`]), ...TAP.map(([id]) => `h-${id}`), ...names.map((e) => `n-${e.id}`), ...NEXT.map(([id]) => `x-${id}`)];
 function noteMark(b) { const t = $(`n-${b.dataset.note}`); b.classList.toggle("has", !!t.value.trim()); b.textContent = t.value.trim() ? "✎ Note ✓" : "✎ Note"; b.setAttribute("aria-expanded", String(!t.hidden)); }
 function count() { $("count").textContent = `${ALL.filter((id) => state.pick[id]).length} of ${ALL.length} chosen`; }
 for (const [id, v] of Object.entries(state.pick)) { const r = $(`p-${id}-${v}`); if (r) r.checked = true; }
@@ -131,10 +153,12 @@ document.addEventListener("click", (e) => {
 });
 
 function answers() {
-  const W = { good: "GOOD", change: "CHANGE", fine: "ENOUGH", more: "ADD ONE", one: "ONE GRADE AT A TIME", all: "2ND TO 5TH IN ONE GO", stop: "STOP HERE FOR NOW", yes: "YES", wait: "WAIT" };
+  const W = { good: "GOOD", change: "CHANGE", fine: "ENOUGH", more: "ADD ONE", one: "ONE GRADE AT A TIME", all: "2ND TO 5TH IN ONE GO", stop: "STOP HERE FOR NOW", yes: "YES", wait: "WAIT", keep: "KEEP THE OLD NAME" };
   const line = (id, name) => `- ${name}: ${state.pick[id] ? W[state.pick[id]] : "(not chosen)"}${state.notes[id]?.trim() ? `\n    note: ${state.notes[id].trim()}` : ""}`;
   return ["Read Aloud stories review (1st grade)", "", "How it works:", ...HOWS.map(([id, t]) => line(`h-${id}`, t.split(":")[0])), "",
     ...stories.flatMap((s) => [`${s.title} (${s.id}):`, ...s.quiz.map((q, k) => line(`q-${s.id}-${k}`, `Q${k + 1} "${q.q}"`)), line(`s-${s.id}`, "More questions?"), ""]),
+    "Tap a word:", ...TAP.map(([id]) => line(`h-${id}`, "Sound it out on tap")), "",
+    "New names:", ...names.map((e) => line(`n-${e.id}`, `${e.names.map(([a, b]) => `${a} -> ${b}`).join(", ")} (${e.id})`)), "",
     "What next:", ...NEXT.map(([id, t]) => line(`x-${id}`, t))].join("\n");
 }
 $("copy").addEventListener("click", async () => {

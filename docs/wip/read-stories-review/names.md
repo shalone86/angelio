@@ -8,7 +8,7 @@ Every new name passes the real validator with no heart words or overrides added 
 |---|---|---|
 | 1 | Ted→Dom, Ben→Jin, Tim→Gus | Pam, Meg, Max, Ben (Mass with Dad), Sam |
 | 2 | Chad→Seth / Josh / Chen, Beth→Tess / Fran / Trish / Shan, Max→Greg | Chad ×3 (chicks, chips, lunch), Beth ×3, Ben & Jen, Chip |
-| 3 | Mike→Jake / Jude / Luke / Pete, Jane→Kate / Rose / Hope / Kate, Jake→Gabe | Mike ×3, Jane ×3, Jake ×2 |
+| 3 | Mike→Luke / Jude / Kate / Pete, Jane→Rose / Rose / Hope / Kate, Jake→Gabe | Mike ×3, Jane ×3, Jake ×2 |
 | 4 | Joan→Faith, Dean→Jay / Lee / Ray | Joan ×2, Dean ×2 (rainy, seed) |
 | 5 | Mark→Carl / Vince, Gail→Grace | Mark (mouse, knee→Carl), Gail ×2, Jon, Joy, Troy |
 | 6 | Ben→Marco, Lily→Monica, Tim→Tasha (he/his→she/her) | Peter, Mary |

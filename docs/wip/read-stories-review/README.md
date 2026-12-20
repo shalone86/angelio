@@ -1,7 +1,7 @@
 # Read Aloud stories: his review page
 
-**Status (Dec 20, 2026):** review page made, waiting for his answers. Stories are on the branch only, not on main.
-**Next step:** apply his pasted answers (question wording, notes), then ask before pushing to main.
+**Status (Dec 20, 2026):** round 1 answered (all good). Round 2 on the page: tap-word sound-out + 23 new names (`names.json`, `names.md`). On the branch only.
+**Next step:** apply his round-2 answers, then ask before pushing to main. Then stories for the next grade (one grade at a time).
 
 - Page: https://claude.ai/artifact/Qf5CKmdpvNsWgyuBLFbZEM (slug `bf9309b0-35af-4e0c-8f2e-73a6611cd516`)
 - Rebuild: `node docs/wip/read-stories-review/build.mjs docs/wip/read-stories-review/dist1`, then republish every file in `dist1/`.
