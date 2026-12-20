@@ -143,6 +143,7 @@ frames are matched by the head drop, not by position.
 | File | What |
 |---|---|
 | `gabriel-idle` | the angel with the halo behind, holding a white lily |
+| `angel-halo-pray`, `mary-pray` | the angel with the halo / Mary, hands joined in the center of the chest ("together"; his notes, Dec 20) |
 | `isaiah-idle` | his old man, gray beard, blue tunic and red mantle, holding a scroll |
 | `zechariah-idle` | his old man, gray beard, white linen robe, blue/purple/red sash, white turban (a cap hat) |
 | `elizabeth-idle` | his old woman: cream veil over her gray hair, plum dress |
@@ -197,6 +198,18 @@ A staff stands one voxel out from the hand, so it doesn't run into the ear from 
 - **Arms are 2 sleeve voxels and a 1-voxel hand.** A pose moves them; it never makes them longer (his note).
 - His own poses are in `art/vox/man-pray.vox`, one pose per model: `raised`, `out`, `up-front`, `forward`.
   `his_pray(frames, pose)` puts one on any of his people, the sleeves in their own color.
+- **Pose shorthand** (say the short name; his ask, Dec 20):
+
+  | Say | Means | In a lesson |
+  |---|---|---|
+  | `together` | standing, hands joined in the center of the chest | a `<name>-pray` figure (`angel-halo-pray`, `mary-pray`) |
+  | `forward` / `up-front` / `raised` / `out` | his four prayer arms: forward, up in front, raised, straight out | `pray-<name>`; kneeling: `<body>-kneel-<name>` |
+  | `orans` / `up` / `open` | arms out with forearms up / both arms straight up / open hands in front | `pray-<name>` |
+  | `kneel` | his kneel, hands joined | cue `kneel` |
+  | `sit`, `sit-long`, `sit-cross` | sitting, legs out, legs crossed | cue of the same name |
+  | `cross`, `cross-east` | the sign of the cross, Latin / Byzantine | cue of the same name |
+  | `wave`, `point`, `reach`, `peek`, `hold` | his arm poses | cue of the same name |
+  | `sad` | sad eyes with a tear | cue `eyes: sad` |
 - Solomon uses `out`. `together` (hands meeting on the chest) is also good.
 
 ## On his Drawings checklist

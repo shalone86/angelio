@@ -22,9 +22,9 @@ thumb:
   bg: ["#16306a", "#3a62b8", "#8fb8ee"]
   cam: [0.3, 0.26, 1.0]
   hero:
-    - { figure: angel-halo-idle, size: 1.0, pos: [-0.85, 0, 0], face: 0.3, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { figure: angel-halo-pray, size: 1.0, pos: [-0.85, 0, 0], face: 0.3, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
     - { figure: gabriel-idle, size: 1.0, pos: [0.05, 0, 0.1], face: 0, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#e2b085" } }
-    - { figure: angel-halo-idle, size: 1.0, pos: [0.9, 0, 0], face: -0.3, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a" } }
+    - { figure: angel-halo-pray, size: 1.0, pos: [0.9, 0, 0], face: -0.3, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a" } }
 
 stage:
   set: classroom
@@ -32,6 +32,7 @@ stage:
     dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
     kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
     s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
+    wangel: { body: woman, figure: angel-halo-pray, mark: window-out, hidden: true, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
     s2:  { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
   props:
     board: { kit: chalkboard, mark: board, title: "Angels" }
@@ -42,25 +43,25 @@ stage:
       set: nazareth-home
       cast:
         gabriel: { body: woman, figure: gabriel-idle, mark: angel, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
-        mary:    { body: woman, figure: mary-idle, mark: mary, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        mary:    { body: woman, figure: mary-idle, mark: mary, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
     heaven:
       set: heaven
       cast:
-        michael: { body: woman, figure: angel-halo-idle, mark: center, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085" } }
-        a1: { body: woman, figure: angel-halo-idle, mark: saint-l1, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
-        a2: { body: woman, figure: angel-halo-idle, mark: saint-l2, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a" } }
-        a3: { body: woman, figure: angel-halo-idle, mark: saint-l3, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#e2b085" } }
-        a4: { body: woman, figure: angel-halo-idle, mark: saint-r1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#b07a4a" } }
-        a5: { body: woman, figure: angel-halo-idle, mark: saint-r2, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0" } }
-        a6: { body: woman, figure: angel-halo-idle, mark: saint-r3, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#8a5a3a" } }
-        seraph-l: { body: woman, figure: jesse-cast-17-seraph, mark: angel-l, look: { eyes: "#2a1a10" } }
-        seraph-r: { body: woman, figure: jesse-cast-17-seraph, mark: angel-r, look: { eyes: "#2a1a10" } }
+        michael: { body: woman, figure: angel-halo-pray, mark: center, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085" } }
+        a1: { body: woman, figure: angel-halo-pray, mark: saint-l1, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        a2: { body: woman, figure: angel-halo-pray, mark: saint-l2, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a" } }
+        a3: { body: woman, figure: angel-halo-pray, mark: saint-l3, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#e2b085" } }
+        a4: { body: woman, figure: angel-halo-pray, mark: saint-r1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#b07a4a" } }
+        a5: { body: woman, figure: angel-halo-pray, mark: saint-r2, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0" } }
+        a6: { body: woman, figure: angel-halo-pray, mark: saint-r3, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        seraph-l: { body: woman, figure: angel-halo-pray, mark: angel-l, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        seraph-r: { body: woman, figure: angel-halo-pray, mark: angel-r, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c68c5a" } }
     bedroom:
       set: family-bedroom
       night: true
       cast:
         sleeper:  { body: child, figure: child-asleep, mark: bed, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#7fb0e0", shoes: "#7fb0e0" } }
-        guardian: { body: woman, figure: angel-halo-idle, mark: bedside-2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        guardian: { body: woman, figure: angel-halo-pray, mark: bedside-2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
 
 sections:
   - id: title
@@ -79,7 +80,7 @@ sections:
     say: With their whole beings the angels are servants and messengers of God.
     quote: { cite: Catechism 329, highlight: servants and messengers of God }
     cues:
-      - { at: 0, camera: wide, card: quote, dad: stand }
+      - { at: 0, card: quote, dad: stand }
       - { at: end, card: none }
 
   - id: explain-1
@@ -87,9 +88,8 @@ sections:
       Angels are spirits. They have no bodies like we do, so most of the time we cannot see them. But they are real.
       They are very smart and very strong, and they never die. Everything an angel does, it does for God.
     cues:
-      - { at: 0, camera: host }
-      - { at: But they are real, camera: window, kid: { head: up-left } }
-      - { at: Everything an angel, camera: host, kid: { head: ahead } }
+      - { at: But they are real, camera: window, show: wangel, kid: { head: up-left } }
+      - { at: Everything an angel, camera: wide, kid: { head: ahead } }
 
   - id: what
     say: So what are angels? God's servants and messengers, little gods, or people with wings?
@@ -101,13 +101,13 @@ sections:
       answer: 1
       recap: { say: "What are angels? God's servants and messengers, little gods, or people with wings?", q: "What are angels?" }
     cues:
-      - { at: 0, camera: wide }
+      - { at: 0, hide: wangel }
 
   # 2. Messengers: Gabriel and Mary
   - id: lead-2
     say: God's servants and messengers! The word angel even means messenger. An Eastern Catholic catechism says
     cues:
-      - { at: 0, camera: host, dad: point }
+      - { at: 0, dad: point }
 
   - id: quote-2
     say: Angels manifest the presence of God in the world, announcing to human beings the will of God.
@@ -121,9 +121,8 @@ sections:
       One day God sent the angel Gabriel to a town called Nazareth, to a young woman named Mary. Gabriel told her that
       she would be the Mother of Jesus, the Son of God. And Mary said yes! It was the most important message ever.
     cues:
-      - { at: 0, camera: family }
-      - { at: Gabriel told her, camera: wide, mary: { head: left } }
-      - { at: And Mary said yes, camera: family, mary: { head: down } }
+      - { at: Gabriel told her, mary: { head: left } }
+      - { at: And Mary said yes, camera: yes, mary: pray }
 
   - id: who
     say: Which angel brought God's message to Mary? Gabriel, Michael, or Raphael?
@@ -141,7 +140,7 @@ sections:
   - id: lead-3
     say: Gabriel! But the angels' favorite thing to do is to praise God. There are more angels than we can count, and they never stop singing. The Catechism says
     cues:
-      - { at: 0, camera: host, dad: point }
+      - { at: 0, dad: point }
 
   - id: quote-3
     say: In her liturgy, the Church joins with the angels to adore the thrice-holy God.
@@ -158,8 +157,6 @@ sections:
     cues:
       - { at: 0, camera: saints }
       - { at: The angels closest, camera: wide }
-      - { at: When we go to church, camera: saints }
-      - { at: We are singing, camera: wide }
 
   - id: sing
     say: What do the angels sing to God? Holy, holy, holy. Happy birthday. Or row, row, row your boat?
@@ -170,20 +167,19 @@ sections:
         - { text: "Row, row, row your boat", say: "row, row, row your boat" }
       answer: 1
       recap: { say: "What do the angels sing to God? Holy, holy, holy. Happy birthday. Or row, row, row your boat?", q: "What do the angels sing to God?" }
-    cues:
-      - { at: 0, camera: saints }
+    cues: []
 
   # 4. Some angels said no; Michael stayed faithful
   - id: lead-4
     say: Holy, holy, holy! Now, God made every angel good. But long ago, some angels chose to turn away from God. The Catechism says
     cues:
-      - { at: 0, go: home, camera: host, dad: stand }
+      - { at: 0, go: home, camera: wide, dad: stand }
 
   - id: quote-4
     say: The devil and the other demons were indeed created naturally good by God, but they became evil by their own doing.
     quote: { cite: Catechism 391, highlight: created naturally good by God }
     cues:
-      - { at: 0, camera: wide, card: quote }
+      - { at: 0, card: quote }
       - { at: end, card: none }
 
   - id: explain-4
@@ -192,16 +188,13 @@ sections:
       was the archangel Michael. His name means, Who is like God? No one is like God! We do not need to be afraid,
       because God is stronger than every bad angel, and Michael and the good angels are on our side.
     cues:
-      - { at: 0, camera: host }
       - { at: But the good angels, go: heaven, camera: saints, light: heaven.glory }
-      - { at: No one is like God, camera: wide }
-      - { at: We do not need, camera: saints }
 
   # 5. Guardian angels
   - id: lead-5
     say: And here is the best part. God gave one of his angels to you! The Catechism says
     cues:
-      - { at: 0, go: home, camera: host, dad: point, kid: { head: up-left } }
+      - { at: 0, go: home, camera: wide, dad: point, kid: { head: up-left } }
 
   - id: quote-5
     say: Beside each believer stands an angel as protector and shepherd leading him to life.
@@ -216,8 +209,6 @@ sections:
       you. You can talk to your guardian angel any time. Angel of God, my guardian dear, be at my side today!
     cues:
       - { at: 0, camera: bed, guardian: { head: down } }
-      - { at: watches over you, camera: wide }
-      - { at: Angel of God, camera: bed }
 
   - id: teach
     say: >-

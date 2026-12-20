@@ -348,7 +348,7 @@
     // the cast: his characters. Stand-ins are built here only until his <body>-poses.vox files are loaded instead.
     const cast = {};
     for (const [name, c] of Object.entries(lesson.stage.cast || {})) {
-      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { halo: c.halo, glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
+      const fig = (opts.figures && opts.figures[name]) || (c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), false, c.poseCells, { halo: c.halo ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name));
       const mark = set.marks[c.mark];
       fig.group.position.set(...mark.pos);
       fig.group.rotation.y = mark.face ?? 0;
@@ -357,7 +357,7 @@
     }
     // people in an away scene (`stage.away.<name>.cast`): his characters there, on that scene's marks (`lie: true` lies down)
     for (const a of Object.values(away)) for (const [name, c] of Object.entries(a.spec.cast || {})) {
-      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { halo: c.halo, glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
+      const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { halo: c.halo ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
       a.scene.add(fig.group); glowFigure(THREE, fig, c.glow);
       cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids };
     }
@@ -708,6 +708,16 @@
     return { head, body, neck, mid, lift: beard.length ? Math.max(...beard.map((c) => c[2])) + 0.5 - mid : 0 };
   }
 
+  // ANGELS ALWAYS LOOK THE SAME (his note, Dec 20, 2026; the Jesse Tree's look, hub/public/js/jesse-play.js `finishOf`):
+  // a little see-through with a soft warm glow, and a glowing halo. Any cast member whose figure is an angel gets it
+  // (angel, gabriel, michael, raphael, seraph, cherub); `angel: true` / `angel: false` on a cast entry overrides.
+  const isAngel = (c) => c.angel ?? /(^|-)(angel|gabriel|michael|raphael|seraph|cherub)/.test(String(c.figure || ""));
+  const angelMat = (THREE) => new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.82, emissive: new THREE.Color("#fff1c8"), emissiveIntensity: 0.14 });   // gentler than the Jesse Tree (0.4): lesson rooms are bright, and 0.4 washed the faces out
+  // Drawn first and writing only depth, so the see-through body shows what is behind the angel and never its own insides.
+  const angelDepth = (THREE, of) => {
+    const d = new THREE.InstancedMesh(of.geometry, new THREE.MeshBasicMaterial({ colorWrite: false }), of.count);
+    d.instanceMatrix = of.instanceMatrix; d.renderOrder = 1; d.userData.ignoreBounds = true; return d;
+  };
   function voxFigure(THREE, cells, name, size = 1, lie = false, poses = {}, opts = {}) {
     const frames = (Array.isArray(cells[0]?.[0]) ? cells : [cells]).filter((f) => f.length);
     const group = new THREE.Group(), body = new THREE.Group(); group.add(body);
@@ -789,12 +799,12 @@
       // seated frame turns its own head. No eyes found (or a lying figure): the head stays part of the body.
       const split = lie ? null : splitHead(drawCells, opts.eyes, tall > 12 ? 2 : 1, opts.hair);
       const torso = split ? split.body : drawCells;
-      const mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0xffffff }), torso.length);
+      const mesh = new THREE.InstancedMesh(geo, opts.angel ? angelMat(THREE) : new THREE.MeshLambertMaterial({ color: 0xffffff }), torso.length);
       if (split) {
-        const hm = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: 0xffffff }), split.head.length), piv = new THREE.Group();
+        const hm = new THREE.InstancedMesh(geo, opts.angel ? angelMat(THREE) : new THREE.MeshLambertMaterial({ color: 0xffffff }), split.head.length), piv = new THREE.Group();
         piv.position.set(0, split.neck * V, split.mid * V);
         split.head.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, (y - split.neck) * V, (z - split.mid) * V); hm.setMatrixAt(j, m4); hm.setColorAt(j, col.set(c)); });
-        hm.castShadow = true; hm.receiveShadow = true; piv.add(hm); mesh.add(piv); mesh.userData.headPivot = piv; piv.userData.y = split.neck * V; piv.userData.lift = split.lift * V;
+        hm.castShadow = true; hm.receiveShadow = true; piv.add(hm); if (opts.angel) hm.add(angelDepth(THREE, hm)); mesh.add(piv); mesh.userData.headPivot = piv; piv.userData.y = split.neck * V; piv.userData.lift = split.lift * V;
       }
       if (!lie) eyeParts(drawCells, split, mesh);
       if (hand.length) mesh.userData.hand = [0, 1, 2].map((k) => hand.reduce((a, c) => a + c[k], 0) / hand.length * V);
@@ -802,6 +812,7 @@
       if (cen) mesh.userData.censer = [cen[0] * V, (cen[1] + 0.6) * V, cen[2] * V];
       torso.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, y * V, z * V); mesh.setMatrixAt(j, m4); mesh.setColorAt(j, col.set(c)); });
       mesh.castShadow = true; mesh.receiveShadow = true; mesh.visible = i === 0; body.add(mesh);
+      if (opts.angel) mesh.add(angelDepth(THREE, mesh));
       if (haloCells.length && bodyCells.length) {
         const hMesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({
           color: 0xffffff, transparent: true, opacity: 0.44, emissive: new THREE.Color(haloCol), emissiveIntensity: 0.95, depthWrite: false,
@@ -814,10 +825,10 @@
         if (!haloGlowAdded) {
           haloGlowAdded = true;
           const center = [0, 1, 2].map((k) => haloCells.reduce((s, c) => s + c[k], 0) / haloCells.length * V);
-          const hl = new THREE.PointLight(haloCol, 1.0, 2.8, 1.6); hl.position.set(...center); body.add(hl);
+          if (!opts.angel) { const hl = new THREE.PointLight(haloCol, 1.0, 2.8, 1.6); hl.position.set(...center); body.add(hl); }   // an angel glows by itself (a choir would be a dozen lamps)
           if (opts.glow) {
             const hg = opts.glow(haloCol, 1.15);
-            hg.material.uniforms.amt.value = 0.52;
+            hg.material.uniforms.amt.value = opts.angel ? 0.22 : 0.52;
             hg.position.set(...center);
             hg.renderOrder = 1;
             body.add(hg);

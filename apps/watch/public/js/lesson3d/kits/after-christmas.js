@@ -7,7 +7,7 @@
 //                           mary-go. Shots: wide, dream, road.
 //   SETS["nazareth-home"]   the Holy Family's home by day, open to the camera: one small room of field stones
 //                           under a reed roof: Joseph's plank bench, a clay oven, a hand mill, jars, mats. Marks: joseph, mary, angel.
-//                           Shots: wide, family, bench.
+//                           Shots: wide, family, bench, yes (low, on Mary and her visitor).
 //   PROPS["wake-tap"]       nothing to see: a tap box over the angel and the sleeper (hit and spot `angel`).
 (function (root) {
   "use strict";
@@ -214,6 +214,7 @@
       shots: {
         wide: { pos: [0.05, 1.5, 3.9], look: [0, 0.85, -1.2] },
         family: { pos: [0.1, 1.3, 2.1], look: [-0.25, 0.7, -0.7] },
+        yes: { pos: [0.0, 0.66, 2.5], look: [-0.1, 0.55, -0.4] },             // low, so hands joined on the chest show under the chin
         bench: { pos: [0.5, 1.4, 1.3], look: [-1.1, 0.7, -1.3] },
       },
       tick(t, idle) { nl.scale.y = 1 + Math.sin(idle * 10) * 0.2; emb.material.emissiveIntensity = 0.7 + Math.sin(idle * 4) * 0.3; },

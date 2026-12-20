@@ -5,14 +5,15 @@ what exists. Made by `node tools/asset-list.mjs` (don't edit by hand); the Studi
 (angelio.org/studio/assets/). Each line: `slug`: name (how it's made; where it's used). "Not made yet" means a game or
 lesson wants it and uses a stand-in until it's made.
 
-## Characters (667)
+## Characters (669)
 
 - `abbot-idle`: The visiting abbot, standing (not made yet; Monastery Porter)
 - `abbot-walk`: The visiting abbot, walking (not made yet; Monastery Porter)
 - `abraham-idle`: Abraham (voxel variation; not used yet)
 - `adam-idle`: Adam (voxel variation; not used yet)
 - `angel`: Angel (pixel art; not used yet)
-- `angel-halo-idle`: Angel with halo (voxel variation; Lesson: The Days After Christmas (celebrate-3d), Lesson: What Are Angels? (believe-3d), Lesson: What Is Advent? (celebrate-3d), Lesson: What Is Christmas? (celebrate-3d), Lesson: What Is Midnight Mass? (celebrate-3d))
+- `angel-halo-idle`: Angel with halo (voxel variation; Lesson: The Days After Christmas (celebrate-3d), Lesson: What Is Advent? (celebrate-3d), Lesson: What Is Christmas? (celebrate-3d), Lesson: What Is Midnight Mass? (celebrate-3d))
+- `angel-halo-pray`: Angel with halo, hands in prayer (voxel variation; Lesson: What Are Angels? (believe-3d))
 - `angel-idle`: Angel (voxel variation; Lesson: Inside a Byzantine Church (byzantine-rite-for-kids), Lesson: Who Is God? (believe))
 - `angel-sing`: Angel sing (not made yet; Lesson: What Is Christmas? (celebrate))
 - `aquitaine-rider-attack`: Aquitaine rider attack (pixel art; not used yet)
@@ -234,7 +235,7 @@ lesson wants it and uses a stand-in until it's made.
 - `jesse-cast-16-elijah`: Jesse Tree 17, Elijah: Elijah by the brook (voxel variation, his voxel model; Jesse Tree (home page, Advent))
 - `jesse-cast-16-widow`: Jesse Tree 17, Elijah: The widow of Zarephath (voxel variation, his voxel model; Jesse Tree (home page, Advent))
 - `jesse-cast-17-isaiah`: Jesse Tree 18, Isaiah: Isaiah (voxel variation, his voxel model; Jesse Tree (home page, Advent))
-- `jesse-cast-17-seraph`: Jesse Tree 18, Isaiah: An angel (seraph) (voxel variation, his voxel model; Jesse Tree (home page, Advent), Lesson: What Are Angels? (believe-3d))
+- `jesse-cast-17-seraph`: Jesse Tree 18, Isaiah: An angel (seraph) (voxel variation, his voxel model; Jesse Tree (home page, Advent))
 - `jesse-cast-18-esther`: Jesse Tree 19, Esther: Queen Esther (voxel variation, his voxel model; Jesse Tree (home page, Advent))
 - `jesse-cast-18-king`: Jesse Tree 19, Esther: The king, holding out his gold scepter (voxel variation, his voxel model; Jesse Tree (home page, Advent))
 - `jesse-cast-21-angel`: Jesse Tree 21, Zechariah: The angel Gabriel (voxel variation, his voxel model; Jesse Tree (home page, Advent))
@@ -325,6 +326,7 @@ lesson wants it and uses a stand-in until it's made.
 - `mary-idle`: Mary (voxel variation; Lesson: Is Christmas Really Jesus' Birthday? (celebrate), Lesson: Is Christmas Really Jesus' Birthday? (celebrate-3d), Lesson: What Are Angels? (believe-3d), Lesson: What Is Advent? (celebrate-3d), Lesson: What Is Christmas? (celebrate), Lesson: What Is Christmas? (celebrate-3d), Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is a Jesse Tree? (celebrate-3d), Lesson: What Is the Christmas Vigil? (celebrate-3d))
 - `mary-kneel`: Mary praying (voxel variation; not used yet)
 - `mary-magdalene-idle`: Mary Magdalene, standing (not made yet; Watch & Sing)
+- `mary-pray`: Mary, hands in prayer (voxel variation; not used yet)
 - `mary-walk`: Mary walking (voxel variation; not used yet)
 - `mayor-idle`: The mayor, standing (voxel variation, his voxel model; Monastery Porter)
 - `mayor-walk`: The mayor, walking (voxel variation, his voxel model; Monastery Porter)

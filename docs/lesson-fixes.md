@@ -72,3 +72,8 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - The sign of the cross is a cue (`cross`, or `cross-east` in a Byzantine church), never a wave or a reach standing in for it (Dec 20).
 - People on the ground sit (`sit` on a floor mark, `sit-long`, `sit-cross`); mix the three in a crowd so they are not all alike (Dec 20).
 - Sorrow is shown with `eyes: sad` (and a bowed head or kneeling), never with hands to the face or a hug: those poses were dropped as too blocky (his notes, Dec 20).
+- Angels always look the same: a little see-through, softly glowing, a glowing halo, hands joined in prayer (`angel-halo-pray`). The engine does the look for any angel figure; never cast a plain angel or one in his default colors (his notes, Dec 20).
+- A zoom needs a reason: change the shot only when something changes or needs to be looked at. Otherwise the camera stays (his note, Dec 20).
+- A zoom on a window shows something out there (an angel on the `window-out` mark), never a plain window (Dec 20).
+- "Mary said yes": her hands joined in the center (`mary-pray`), in a low shot so they show under her chin (Dec 20).
+- Someone reaching or pointing faces what he points at: the child at the board stands turned to it (`board-side`) (Dec 20).

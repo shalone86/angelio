@@ -604,10 +604,12 @@ def lying(maker):
 WING, WING_EDGE = "#fbf8ee", "#e6d39a"
 
 
-def angel_idle():
+def angel_idle(pose=None):
     """His woman in a white robe with a gold sash, and two wings behind the shoulders (shifted 1 to the right to make
-    room for the left wing)."""
+    room for the left wing). pose: one of his own prayer poses, or "together" (hands joined on the chest) from
+    PRAYER_POSES (his note, Dec 20, 2026: angels keep their hands in prayer)."""
     head_b, kids, pal, woman = read("woman-idle")
+    if pose: woman = pray(woman, pose) if pose in PRAYER_POSES else his_pray(woman, pose)
     out = []
     for f in woman:
         v = {(x + 1, y, z): (SURPLICE if c in (DRESS, SHOES) else GOLD if c == BELT else c) for x, y, z, c in f if c != INSIDE}
@@ -2189,7 +2191,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           **{f"magi-young-{pose}": (lambda pose=pose: with_hat(lambda: monk_free(f"man-{pose}"), "crown-green")) for pose in ("walk", "kneel")},
           "augustine-idle": augustine_idle, "east-priest-sprinkle": east_priest_sprinkle, "priest-mass-orans": priest_mass_orans, "isaiah-idle": isaiah_idle, "zechariah-idle": zechariah_idle,
           "elizabeth-idle": elizabeth_idle, "john-baptist-idle": john_baptist_idle, "gabriel-idle": gabriel_idle,
-          "angel-halo-idle": lambda: with_hat(angel_idle, "halo"), "baby-idle": baby_idle, "baby-lying-idle": baby_lying_idle, "angel-idle": angel_idle,
+          "angel-halo-idle": lambda: with_hat(angel_idle, "halo"), "mary-pray": lambda: (lambda h, k, p, f: (h, k, p, pray(f, "together")))(*mary_idle()), "angel-halo-pray": lambda: with_hat(lambda: angel_idle("together"), "halo"), "baby-idle": baby_idle, "baby-lying-idle": baby_lying_idle, "angel-idle": angel_idle,
           "pope-triregnum-idle": lambda: with_hat(lambda: recolor_top("priest-mass-idle", pallium), "triregnum"),
           "magi-bearded-idle": lambda: with_hat(lambda: monk_free("man-beard-idle"), "crown-blue"),
           "magi-young-idle": lambda: with_hat(lambda: monk_free("man-idle"), "crown-green"),

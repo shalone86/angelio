@@ -915,6 +915,8 @@ export const CHECKLISTS = [
       { slug: "shepherd-idle", label: "Shepherd", size: [16, 24], download: "variation:shepherd-idle" },
       { slug: "angel-idle", label: "Angel", size: [16, 24], download: "variation:angel-idle" },
       { slug: "angel-halo-idle", label: "Angel with halo", size: [16, 24], download: "variation:angel-halo-idle" },
+      { slug: "mary-pray", label: "Mary, hands in prayer", size: [16, 24], download: "variation:mary-pray" },
+      { slug: "angel-halo-pray", label: "Angel with halo, hands in prayer", size: [16, 24], download: "variation:angel-halo-pray" },
       { slug: "magi-old-idle", label: "Magi: old", size: [16, 24], download: "variation:magi-old-idle" },
       { slug: "magi-bearded-idle", label: "Magi: bearded", size: [16, 24], download: "variation:magi-bearded-idle" },
       { slug: "magi-young-idle", label: "Magi: young", size: [16, 24], download: "variation:magi-young-idle" },
