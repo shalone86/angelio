@@ -34,7 +34,7 @@ const CSS = `
   padding: 4px; border-radius: 16px; background: var(--surface, #fff); border: 2px solid var(--border, #f1e0c6); box-shadow: 0 3px 0 var(--border, #f1e0c6); max-width: calc(100% - 12px); }
 .kit-scratch-bar button { width: 48px; height: 48px; min-width: 48px; border-radius: 14px; border: 2px solid var(--border, #f1e0c6); background: var(--surface-2, #fff1d9);
   display: inline-grid; place-items: center; font-size: 1.35rem; cursor: pointer; color: var(--text, #2b2340); padding: 0; }
-.kit-scratch-bar button[aria-pressed="true"] { border-color: var(--accent, #ff8a00); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #ff8a00) 30%, transparent); }
+.kit-scratch-bar button[aria-pressed="true"] { border-color: var(--accent, #ff8a00); box-shadow: 0 0 0 3px rgb(255 138 0 / .3); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent, #ff8a00) 30%, transparent); }
 .kit-scratch-bar button:active { transform: translateY(2px); }
 .kit-scratch-bar .kit-dot { width: 26px; height: 26px; border-radius: 50%; display: block; border: 2px solid rgb(0 0 0 / .25); }
 [data-scratch-open] { min-height: 260px; }

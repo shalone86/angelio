@@ -16,9 +16,10 @@ import { applyPendingSync, startAutoSync, noteChange } from "./sync.js";
 import { activeKid } from "./kids.js";
 import { startOverSynced, startOverWarning } from "./sync-ui.js";
 
+const clone = (v) => JSON.parse(JSON.stringify(v)); // (structuredClone is missing on older browsers; saves are plain JSON)
 let KEY = "app:v1";
 let DEFAULTS = { settings: { ...BASE_SETTINGS }, levels: {}, seen: {}, stickers: [], solved: 0 };
-let state = structuredClone(DEFAULTS);
+let state = clone(DEFAULTS);
 
 export function init(key, extraSettings = {}) {
   KEY = key;
@@ -53,10 +54,10 @@ function load() {
       if (s.stages && !s.levels) s.levels = s.stages; // Regroup saved its levels as "stages" before the shared kit
       if (!s.settings?.voiceV2 && s.settings?.voice === "thalia") delete s.settings.voice;
       if (s.settings) s.settings.voiceV2 = true;
-      return { ...structuredClone(DEFAULTS), ...s, settings: { ...DEFAULTS.settings, ...s.settings } };
+      return { ...clone(DEFAULTS), ...s, settings: { ...DEFAULTS.settings, ...s.settings } };
     }
   } catch { /* private mode or corrupted: start fresh */ }
-  return structuredClone(DEFAULTS);
+  return clone(DEFAULTS);
 }
 function save() {
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* storage blocked */ }

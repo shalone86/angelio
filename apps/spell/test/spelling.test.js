@@ -331,3 +331,25 @@ test("1st-grade -ing/-ed and -s/-es scaffold base + ending cleanly", () => {
     }
   }
 });
+
+test("f to ves: no foil is itself an accepted plural, and every foil is wrong", () => {
+  const level = LEVELS.find((l) => l.id === "g3-f-ves");
+  // plurals that are correct either way: never a wrong answer
+  const ACCEPTED = new Set(["scarfs", "scarves", "dwarfs", "dwarves", "hoofs", "hooves", "roofs", "wharfs", "wharves", "elfs", "turfs", "handkerchiefs", "calfs"]);
+  const real = new Set(level.words.map(([w]) => w));
+  for (const [w, base, , , foils] of level.words) {
+    assert.ok(foils.length >= 2, w);
+    for (const f of foils) {
+      assert.ok(!ACCEPTED.has(f), `${w}: foil "${f}" is an accepted plural`);
+      assert.ok(!real.has(f) && f !== w, `${w}: foil "${f}"`);
+    }
+  }
+  const scarves = level.words.find(([w]) => w === "scarves");
+  assert.ok(!scarves[4].includes("scarfs"));
+  // every level's rule foils, across the whole app
+  for (const l of LEVELS.filter((x) => x.kind === "rule")) for (const [w, , , , foils] of l.words) for (const f of foils) assert.ok(!ACCEPTED.has(f), `${l.id}: ${w} / ${f}`);
+  // and in the generated questions
+  for (let seed = 1; seed < 100; seed++) for (const q of makeLevel(level, seed)) for (const c of q.choices ?? []) {
+    const word = c.word ?? c; if (word !== q.answer) assert.ok(!ACCEPTED.has(word) || word === q.answer, `${q.answer}: choice ${word}`);
+  }
+});

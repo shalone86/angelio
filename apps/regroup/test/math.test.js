@@ -136,3 +136,27 @@ test("saved progress keeps working: the original level ids are unchanged and sti
   }
   assert.equal(new Set(ids).size, ids.length, "ids are unique");
 });
+
+test("World 5 (decimals): every stage kind gives decimal problems, never whole-number ones (200 seeds)", async () => {
+  const { makeStage } = await import("../public/js/math.js");
+  for (const st of STAGES.filter((s) => s.world === 5 && s.kind !== "meet")) {
+    for (let seed = 1; seed <= 200; seed++) {
+      for (const it of makeStage(st, seed)) {
+        if (it.type === "align") continue;
+        assert.ok(it.dec, `${st.id} seed ${seed}: whole-number problem ${JSON.stringify(it)}`);
+      }
+    }
+  }
+});
+
+test("story problems never say '1 pages': no 1 in a story's numbers (word + review stages, 300 seeds)", async () => {
+  const { makeStage } = await import("../public/js/math.js");
+  for (const st of STAGES.filter((s) => s.kind === "word" || s.kind === "review")) {
+    for (let seed = 1; seed <= 300; seed++) {
+      for (const it of makeStage(st, seed)) {
+        if (!it.story) continue;
+        assert.doesNotMatch(it.story.text, /(^|[^\d.,$])1 [a-z]/, `${st.id} seed ${seed}: ${it.story.text}`);
+      }
+    }
+  }
+});

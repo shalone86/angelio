@@ -61,3 +61,34 @@ test("faces between neighbours are skipped, and MagicaVoxel's front (-y) faces t
     assert.ok(cross[0] * n[0] + cross[1] * n[1] + cross[2] * n[2] > 0, "faces point outward");
   }
 });
+
+test("a superseded mount never touches the host (quick switching can't blank the newer stage)", async () => {
+  const { mountSong } = await import("../public/js/song3d/player.js");
+  const saved = { window: globalThis.window, fetch: globalThis.fetch };
+  globalThis.window = { THREE: {} };
+  globalThis.fetch = async () => { throw new Error("offline"); };
+  try {
+    const touched = [];
+    const host = new Proxy({}, { get: (_, k) => { touched.push(String(k)); return () => {}; }, set: (_, k) => { touched.push(String(k)); return true; } });
+    let newer = false;
+    const slow = mountSong(host, { item: { title: "x" }, player: { characters: [], color: "#fff" }, audioUrl: "a.mp3", stale: () => newer });
+    newer = true; // another song/mode took over while it was loading
+    assert.equal(await slow, null);
+    assert.deepEqual(touched, []);
+  } finally { globalThis.window = saved.window; globalThis.fetch = saved.fetch; }
+});
+
+test("a failed model download is not remembered; the next open asks again", async () => {
+  const { loadModels } = await import("../public/js/song3d/player.js");
+  const saved = globalThis.fetch;
+  let voxCalls = 0, ok = false;
+  globalThis.fetch = async (u) => {
+    if (String(u).includes("/api/art/vox")) { voxCalls++; return ok ? new Response(new Uint8Array(8)) : new Response("no", { status: 500 }); }
+    return new Response(JSON.stringify({ voxels: { dancer: { saved: "s1", fps: 4 } } }));
+  };
+  try {
+    assert.deepEqual(await loadModels(["dancer"]), {});
+    assert.deepEqual(await loadModels(["dancer"]), {});
+    assert.equal(voxCalls, 2, "asked again after the failure");
+  } finally { globalThis.fetch = saved; }
+});

@@ -3,12 +3,13 @@
 // The index is built the first time it opens: each app's js/today.js plus Watch & Sing's library (the same
 // /watch/data/library.json the Watch app loads, so Studio edits show up). Everything stays in the browser: nothing is
 // sent anywhere, nothing is stored.
+import { loadOnce } from "/js/load-once.js";
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
 const SHOWN = 10;
 
 let overlay = null, opener = null;
-let lib = null, index = null, loading = null;
+let lib = null, index = null;
 let grade = "", more = false, active = -1, shown = [], timer = 0;
 
 function addCss() {
@@ -30,20 +31,18 @@ function addButton() {
   if (gu) gu.before(b); else header.append(b);
 }
 
-async function load() {
-  loading ??= (async () => {
-    const [{ TODAY_APPS, GRADE_LABELS }, mod] = await Promise.all([import("/js/today.js"), import("/js/skill-search.js")]);
-    const modules = {};
-    await Promise.all([
-      ...Object.keys(TODAY_APPS).map(async (a) => { try { modules[a] = await import(`/${a}/js/today.js`); } catch { /* that app isn't reachable: leave it out */ } }),
-      (async () => { try { const r = await fetch("/watch/data/library.json", { cache: "no-cache" }); if (r.ok) lib = await r.json(); } catch { /* Watch & Sing stays out */ } })(),
-    ]);
-    index = mod.buildIndex(modules, lib);
-    load.mod = mod; load.labels = GRADE_LABELS;
-    buildChips();
-  })();
-  return loading;
-}
+const load = () => loadShared(); // a failed load is forgotten (loadOnce), so the next try loads again
+const loadShared = loadOnce(async () => {
+  const [{ TODAY_APPS, GRADE_LABELS }, mod] = await Promise.all([import("/js/today.js"), import("/js/skill-search.js")]);
+  const modules = {};
+  await Promise.all([
+    ...Object.keys(TODAY_APPS).map(async (a) => { try { modules[a] = await import(`/${a}/js/today.js`); } catch { /* that app isn't reachable: leave it out */ } }),
+    (async () => { try { const r = await fetch("/watch/data/library.json", { cache: "no-cache" }); if (r.ok) lib = await r.json(); } catch { /* Watch & Sing stays out */ } })(),
+  ]);
+  index = mod.buildIndex(modules, lib);
+  load.mod = mod; load.labels = GRADE_LABELS;
+  buildChips();
+});
 
 function build() {
   overlay = document.createElement("div");
@@ -138,7 +137,7 @@ function render() {
   if (active >= 0) input.setAttribute("aria-activedescendant", `sk-${active}`); else input.removeAttribute("aria-activedescendant");
 }
 
-const schedule = () => { clearTimeout(timer); timer = setTimeout(async () => { await load(); render(); }, 120); };
+const schedule = () => { clearTimeout(timer); timer = setTimeout(async () => { try { await load(); render(); } catch { /* the next keystroke tries again */ } }, 120); };
 
 export function openSearch(from) {
   addCss();

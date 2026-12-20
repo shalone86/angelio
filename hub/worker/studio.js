@@ -182,6 +182,7 @@ async function studioRoutes(request, url, env) {
   if (route === "POST /candles") {
     let body;
     try { body = JSON.parse(await request.text()); } catch { return json({ error: "That wasn't readable." }, 400); }
+    if (!body || typeof body.layout !== "object" || body.layout === null || Array.isArray(body.layout)) return json({ error: "That layout wasn't complete, so nothing was saved." }, 400);
     const layout = cleanLayout(body.layout);
     const old = await env.WATCH_MEDIA.get(CANDLES_LAYOUT);
     if (old) await env.WATCH_MEDIA.put(`content/candles/history/${stamp()}.json`, await old.text(), { httpMetadata: { contentType: "application/json" } });
@@ -198,6 +199,7 @@ async function studioRoutes(request, url, env) {
   if (route === "POST /diorama") {
     let body;
     try { body = JSON.parse(await request.text()); } catch { return json({ error: "That wasn't readable." }, 400); }
+    if (!body || !Array.isArray(body.scenes)) return json({ error: "Those scenes weren't complete, so nothing was saved." }, 400);
     const scenes = cleanDioramaScenes(body.scenes);
     const old = await env.WATCH_MEDIA.get(DIORAMA_SCENES);
     if (old) await env.WATCH_MEDIA.put(`content/diorama/history/${stamp()}.json`, await old.text(), { httpMetadata: { contentType: "application/json" } });
@@ -269,6 +271,7 @@ async function studioRoutes(request, url, env) {
   }
 
   if (route === "POST /backup") return json(await backupToGitHub(env));
+  if (route === "GET /backup/last") return json((await env.CODES?.get("backup:last", "json")) ?? { ok: true }); // how the last backup (nightly or by hand) went
   return json({ error: "not found" }, 404);
 }
 
@@ -298,25 +301,38 @@ export async function backupToGitHub(env) {
   const url = (p) => `https://api.github.com/repos/${REPO}/contents/${p.split("/").map(encodeURIComponent).join("/")}`;
   const shaOf = async (p) => { const r = await fetch(`${url(p)}?ref=main`, { headers }); if (r.status === 404) return null; if (!r.ok) throw new Error(`GitHub said ${r.status} reading ${p}`); return (await r.json()).sha; };
   /** Write one file; `sha` is GitHub's current one (undefined = look it up). Returns the new sha, or the old one if nothing changed. */
-  const putFile = async (p, bytes, message, sha) => {
+  const putFile = async (p, bytes, message, sha, again = false) => {
     if (sha === undefined) sha = await shaOf(p);
     if (sha && sha === (await gitBlobSha(bytes))) return { sha, same: true };
     const r = await fetch(url(p), { method: "PUT", headers: { ...headers, "content-type": "application/json" }, body: JSON.stringify({ message, content: b64(bytes), branch: "main", ...(sha ? { sha } : {}) }) });
-    if (r.status === 409 || r.status === 422) return putFile(p, bytes, message, await shaOf(p)); // our idea of its sha was old
+    if ((r.status === 409 || r.status === 422) && !again) return putFile(p, bytes, message, await shaOf(p), true); // our idea of its sha was old: once more, then give up
     if (!r.ok) throw new Error(`GitHub said ${r.status} saving ${p}`);
     return { sha: (await r.json()).content?.sha, same: false };
   };
   const out = { ok: true, commits: 0, soundsLeft: 0, notes: [] };
-  try {
+  // Each kind of content is backed up by itself: one that fails (a file that can't be read, GitHub saying no) is noted
+  // and the rest still go. `ok` is false if any failed, with every problem named in `error`.
+  const failed = [];
+  const step = async (what, fn) => { try { await fn(); } catch (e) { failed.push(`${what}: ${e.message}`); } };
+  const finish = async () => {
+    if (failed.length) { out.ok = false; out.error = `Not backed up: ${failed.join("; ")}`; out.notes.push(...failed); }
+    try { await env.CODES?.put("backup:last", JSON.stringify({ t: Date.now(), ok: out.ok, ...(out.error ? { error: out.error } : {}) })); } catch { /* the backup itself is what matters */ }
+    return out;
+  };
+  {
     // 1. Watch & Sing's library and the reading lessons
     for (const [name, doc] of Object.entries(DOCS)) {
-      const obj = await env.WATCH_MEDIA?.get(doc.live);
-      if (!obj) continue;
-      const r = await putFile(doc.backup, new TextEncoder().encode(JSON.stringify(await obj.json(), null, 1) + "\n"), `Studio backup: ${name === "watch" ? "Watch & Sing library" : name === "fluency" ? "Read Together readings" : "reading lessons"}`);
-      if (!r.same) out.commits++;
+      const label = name === "watch" ? "Watch & Sing library" : name === "fluency" ? "Read Together readings" : "reading lessons";
+      await step(label, async () => {
+        const obj = await env.WATCH_MEDIA?.get(doc.live);
+        if (!obj) return;
+        const r = await putFile(doc.backup, new TextEncoder().encode(JSON.stringify(await obj.json(), null, 1) + "\n"), `Studio backup: ${label}`);
+        if (!r.same) out.commits++;
+      });
     }
-    if (!env.CODES) return out;
+    if (!env.CODES) return finish();
     // 1b. drawings, a few changed ones each run (each is its own file, so GitHub shows what changed)
+    await step("drawings and models", async () => {
     const artObj = await env.WATCH_MEDIA?.get(ART_LIVE);
     if (artObj) {
       const art = emptyArt(await artObj.json()), sent = (await env.CODES.get("backup:art", "json")) ?? {};
@@ -329,7 +345,7 @@ export async function backupToGitHub(env) {
       for (const [p, bytes, saved, slug] of todo.slice(0, ART_BATCH)) {
         if (saved) { // a voxel model
           const obj = await env.WATCH_MEDIA.get(voxKey(slug));
-          if (!obj) continue;
+          if (!obj) { sent[p] = saved; continue; } // the file is gone: don't let it hold a place in every night's batch
           const r = await putFile(p, new Uint8Array(await obj.arrayBuffer()), `Studio backup: voxel model ${slug}`);
           sent[p] = saved;
           if (!r.same) out.commits++;
@@ -342,7 +358,9 @@ export async function backupToGitHub(env) {
       await env.CODES.put("backup:art", JSON.stringify(sent));
       out.soundsLeft += Math.max(0, todo.length - ART_BATCH);
     }
+    });
     // 2. lead sheets, all in one file
+    await step("lead sheets", async () => {
     const sheets = {};
     let cursor;
     do { const l = await env.CODES.list({ prefix: "leadsheet:", cursor }); for (const k of l.keys) sheets[k.name.slice(10)] = await env.CODES.get(k.name, "json"); cursor = l.list_complete ? null : l.cursor; } while (cursor);
@@ -350,21 +368,24 @@ export async function backupToGitHub(env) {
       const r = await putFile("backup/leadsheets.json", new TextEncoder().encode(JSON.stringify(sheets, null, 1) + "\n"), "Studio backup: lead sheets");
       if (!r.same) out.commits++;
     }
+    });
     // 3. recorded sounds, a few new or re-recorded ones each run
+    await step("recorded sounds", async () => {
     const index = { f: {}, m: {}, ...((await env.CODES.get("clips:index", "json")) ?? {}) };
     const done = (await env.CODES.get("backup:sounds", "json")) ?? {};
     const todo = [];
     for (const set of ["m", "f"]) for (const [id, v] of Object.entries(index[set] ?? {})) if (done[`${set}:${id}`]?.v !== v) todo.push({ set, id, v });
     for (const t of todo.slice(0, SOUND_BATCH)) {
       const wav = await env.CODES.get(`clip:${t.set}:${t.id}`, "arrayBuffer");
-      if (!wav) continue;
       const k = `${t.set}:${t.id}`;
+      if (!wav) { done[k] = { v: t.v, sha: done[k]?.sha ?? null }; continue; } // listed but gone: same as above
       const r = await putFile(`backup/sounds/${t.set}/${t.id}.wav`, new Uint8Array(wav), `Studio backup: ${t.set === "m" ? "Dad" : "Mom"}'s "${t.id}"`, done[k]?.sha ?? null);
       done[k] = { v: t.v, sha: r.sha };
       if (!r.same) out.commits++;
     }
     await env.CODES.put("backup:sounds", JSON.stringify(done));
     out.soundsLeft += Math.max(0, todo.length - SOUND_BATCH);
-  } catch (e) { return { ...out, ok: false, error: e.message }; }
-  return out;
+    });
+  }
+  return finish();
 }

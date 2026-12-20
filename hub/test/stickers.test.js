@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { loadStickers, pointsFor, normalize, markNew, SHARED } from "../public/stickers/data.js";
+import { loadStickers, loadWorld, saveWorld, pointsFor, normalize, markNew, SHARED } from "../public/stickers/data.js";
 import { SCENES, PROPS } from "../public/stickers/scenes.js";
 import { VOX_STICKERS, VOX_NAMES, stickerBook } from "../../kit/ui.js";
 import { bellsForRound, awardBells, prizeBoxStatus, mysteryBoxCost, STAGE_BOX_COST, bonusBells, DIORAMA_KEY } from "../../kit/stickers.js";
@@ -47,7 +47,7 @@ test("every voxel sticker in kit/ui.js has a baked SVG and Sticker World mapping
     const svgPath = new URL(`../public/stickers/vox/${slug}.svg`, import.meta.url);
     assert.ok(fs.existsSync(svgPath), `${slug}.svg exists`);
     const svg = fs.readFileSync(svgPath, "utf8");
-    assert.ok(svg.includes("<svg ") && svg.includes("<polygon"), `${slug}.svg renders voxel polygons`);
+    assert.ok(svg.includes("<svg ") && svg.includes("<path"), `${slug}.svg renders voxel polygons`);
   }
 });
 
@@ -318,5 +318,22 @@ test("every Convent Kitchen chef has a sticker, a Sticker World thing to add and
     const svg = fs.readFileSync(new URL(`../public/stickers/vox/${v.slug}.svg`, import.meta.url), "utf8");
     assert.ok(v.look?.hair && v.look?.skin && v.look?.eyes, `${v.slug} has a look`);
     assert.ok(svg.length > 500, `${v.slug}.svg is baked (node tools/vox-stickers.mjs)`);
+  }
+});
+
+test("the Things tray lists each thing once", () => {
+  const all = PROPS.flatMap((p) => p.items);
+  assert.deepEqual(all.filter((e, i) => all.indexOf(e) !== i), []);
+});
+
+test("blocked storage (even naming localStorage throws) doesn't break Sticker World's data", () => {
+  const had = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  Object.defineProperty(globalThis, "localStorage", { configurable: true, get() { throw new Error("SecurityError"); } });
+  try {
+    assert.deepEqual(loadStickers(), []);
+    assert.equal(loadWorld().scene, "meadow");
+    assert.doesNotThrow(() => saveWorld({ scene: "meadow" }));
+  } finally {
+    if (had) Object.defineProperty(globalThis, "localStorage", had); else delete globalThis.localStorage;
   }
 });

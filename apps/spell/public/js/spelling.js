@@ -250,8 +250,8 @@ export const LEVELS = [
     teach: "Many words that end in <b>f</b> or <b>fe</b> change to <b>ves</b> for more than one: lea<b>f</b> → lea<b>ves</b>, kni<b>fe</b> → kni<b>ves</b>.",
     say: "Lots of words that end in f, or f, e, change to v, e, s when there's more than one. Leaf, leaves. Wolf, wolves. Knife, knives.",
     words: [["leaves", "leaf", "s", "🍂", ["leafs", "leafes"]], ["wolves", "wolf", "s", "🐺🐺", ["wolfs", "wolfes"]], ["knives", "knife", "s", "🔪🔪", ["knifes", "knifs"]],
-      ["shelves", "shelf", "s", "📚", ["shelfs", "shelfes"]], ["loaves", "loaf", "s", "🍞🍞", ["loafs", "loafes"]], ["elves", "elf", "s", "🧝🧝", ["elfs", "elfes"]],
-      ["scarves", "scarf", "s", "🧣🧣", ["scarfs", "scarfes"]], ["halves", "half", "s", "🌓", ["halfs", "halfes"]]],
+      ["shelves", "shelf", "s", "📚", ["shelfs", "shelfes"]], ["loaves", "loaf", "s", "🍞🍞", ["loafs", "loafes"]], ["elves", "elf", "s", "🧝🧝", ["elvs", "elfes"]],
+      ["scarves", "scarf", "s", "🧣🧣", ["scarvs", "scarfes"]], ["halves", "half", "s", "🌓", ["halfs", "halfes"]]],
   },
   // ── 3rd grade · Level 2: tricky spellings and ABC order ──
   {
@@ -334,7 +334,7 @@ export function lookAlikes(word, rand = Math.random) {
   // a double letter made single, or a single last consonant doubled
   const dbl = w.findIndex((c, i) => i > 0 && c === w[i - 1]);
   if (dbl > 0) out.add(word.slice(0, dbl) + word.slice(dbl + 1));
-  else if (!VOWELS.includes(w.at(-1))) out.add(word + w.at(-1));
+  else if (!VOWELS.includes(w.slice(-1)[0])) out.add(word + w.slice(-1)[0]);
   // a quiet e added or dropped at the end
   out.add(word.endsWith("e") ? word.slice(0, -1) : word + "e");
   // two letters in the middle swapped
@@ -345,7 +345,7 @@ export function lookAlikes(word, rand = Math.random) {
       for (const v of shuffle([...VOWELS].filter((c) => c !== w[i]), rand)) out.add(word.slice(0, i) + v + word.slice(i + 1));
     }
     if (word.includes("y")) for (const rep of ["i", "ie", "ee"]) out.add(word.replace("y", rep));
-    out.add(word + w.at(-1));
+    out.add(word + w.slice(-1)[0]);
   }
   return [...out].filter((x) => !badFoil(word, x));
 }

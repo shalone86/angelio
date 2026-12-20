@@ -328,7 +328,7 @@ async function runProblem(p, ctx) {
     const on = async (e) => {
       if (busy || !frame.contains(e.target) || left <= 0) return;
       const live = [...frame.querySelectorAll(".blk")];
-      let b = e.target.closest(".blk") ?? live.at(-1);
+      let b = e.target.closest(".blk") ?? live.slice(-1)[0];
       if (!b) return;
       busy = true;
       left--;

@@ -201,7 +201,9 @@ $("del-btn").onclick = () => {
   renderPreview();
 };
 
+let loaded = false; // saving before a good load would replace his scenes with an empty list
 $("save-btn").onclick = async () => {
+  if (!loaded) { $("status").textContent = "Couldn't load, reload first"; return; }
   $("status").textContent = "Saving…";
   try {
     const j = await studio("/diorama", { scenes });
@@ -233,10 +235,11 @@ async function boot() {
   if (!key) { renderBar(); syncForm(); renderPreview(); return askKey(); }
   try {
     const j = await studio("/diorama");
-    scenes = Array.isArray(j.scenes) ? j.scenes : [];
+    if (!Array.isArray(j.scenes)) throw new Error("bad answer");
+    scenes = j.scenes; loaded = true;
     idx = 0;
   } catch (err) {
-    if (err.message !== "Wrong key") $("status").textContent = `Loaded defaults (${err.message})`;
+    if (err.message !== "Wrong key") $("status").textContent = `Couldn't load, reload first (${err.message})`;
   }
   renderBar();
   syncForm();

@@ -3,6 +3,8 @@
 // The preview runs the real game (/letters/ or /read/ with ?studio) on the unsaved lessons. Save makes them live:
 // both apps load them from /api/content/reading. Rules: /js/reading-content.js (the same ones the server uses).
 import * as P from "/letters/js/phonics.js";
+import { loadDraft, draftJson } from "./draft-merge.js";
+const DRAFT_SPEC = { lists: ["patterns"] };
 import { validateReading, checkPattern, GRADE_NAMES, SENTENCE_WORDS } from "/js/reading-content.js";
 
 const $ = (id) => document.getElementById(id);
@@ -45,9 +47,8 @@ async function load() {
   doc = j.library; version = j.version; saved = JSON.stringify(doc);
   savedIds = new Set(lessons().map((p) => p.id));
   try {
-    const d = JSON.parse(localStorage.getItem(DRAFT) || "null");
-    if (d?.base === version && JSON.stringify(d.doc) !== saved && confirm("You have changes that weren't saved yet. Keep working on them?")) { doc = d.doc; (d.notes ?? []).forEach((n) => notes.add(n)); }
-    else if (d && d.base !== version) localStorage.removeItem(DRAFT);
+    const k = loadDraft(localStorage, DRAFT, version, doc, "doc", DRAFT_SPEC, confirm, alert);
+    if (k) { doc = k.value; k.notes.forEach((n) => notes.add(n)); localStorage.setItem(DRAFT, draftJson(version, saved, "doc", doc, [...notes])); }
   } catch { /* ignore */ }
   sel = new URLSearchParams(location.search).get("id") ?? lessons()[0]?.id;
   renderList(); renderEditor(); state(); startPreview();
@@ -58,7 +59,7 @@ const dirty = () => JSON.stringify(doc) !== saved;
 let previewTimer;
 function changed(note, { list = true, editor = false } = {}) {
   if (note) notes.add(note);
-  try { localStorage.setItem(DRAFT, JSON.stringify({ base: version, doc, notes: [...notes] })); } catch { /* ignore */ }
+  try { localStorage.setItem(DRAFT, draftJson(version, saved, "doc", doc, [...notes])); } catch { /* ignore */ }
   if (list) renderList();
   if (editor) renderEditor(); else lessonProblems();
   state();

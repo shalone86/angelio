@@ -150,7 +150,7 @@ export function planRun(floor, ctx = {}) {
       parts.push({ kind: "timed", style: "board", bells: [BOARD], notes: boardKnocks(), bpm: 80, speed: speedOf(ctx, 1), label: "The wooden board", fact: "semantron" });
       if (pascha) {
         const h = hymnById("christ-risen"), lines = [0, 1, 7, 8];
-        parts.push({ kind: "hold", bells: rangeOf(notesOf(h, lines)), notes: notesOf(h, lines), bpm: h.bpm, speed: speedOf(ctx, 0.75), label: h.title, hymn: h.id, fact: "eight-tones" });
+        parts.push({ kind: "hold", bells: rangeOf(notesOf(h, lines)), notes: notesOf(h, lines), bpm: h.bpm, speed: speedOf(ctx, 0.75), label: h.title, hymn: h.id, endsHymn: true, fact: "eight-tones" });
         sing = h.id;
       }
       break;

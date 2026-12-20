@@ -55,7 +55,7 @@ const SAY_UNITS = {
   oz: ["ounce", "ounces"], lb: ["pound", "pounds"], lbs: ["pound", "pounds"],
   qt: ["quart", "quarts"], pt: ["pint", "pints"], gal: ["gallon", "gallons"],
 };
-const NUM = String.raw`(?<![\w:.,/])(\d[\d,]*(?:\.\d+)?[½¼¾⅛⅜⅝⅞]?|[½¼¾⅛⅜⅝⅞])`;
+const NUM = String.raw`(^|[^\w:.,/])(\d[\d,]*(?:\.\d+)?[½¼¾⅛⅜⅝⅞]?|[½¼¾⅛⅜⅝⅞])`;
 const unitFor = (n, key, sq = false) => {
   const [one, many] = SAY_UNITS[key];
   const word = /^1$/.test(n) ? one : many;
@@ -67,11 +67,11 @@ export function forVoice(text) {
     // the clock's step buttons: "+5m", "−30m", "+1 hr", "+5 min"
     .replace(/([+−])\s?(\d+)\s?(m|min|mins|hr|hrs)\b/g, (_, sign, n, u) =>
       `${sign === "+" ? "plus" : "minus"} ${unitFor(n, u === "m" ? "min" : u)}`)
-    .replace(new RegExp(`${NUM}\\s?sq\\s?(ft|yd|m|cm|in)\\b`, "g"), (_, n, u) => unitFor(n, u, true))
+    .replace(new RegExp(`${NUM}\\s?sq\\s?(ft|yd|m|cm|in)\\b`, "g"), (_, pre, n, u) => pre + unitFor(n, u, true))
     // "in" only where it ends the phrase ("2 in!", "(3½ in)", "12 in ="), never "7:30 in the morning"
-    .replace(new RegExp(`${NUM}\\s?in\\b(?=\\s*(?:[.,!?;:)=—–]|$))`, "g"), (_, n) => unitFor(n, "in"))
+    .replace(new RegExp(`${NUM}\\s?in\\b(?=\\s*(?:[.,!?;:)=—–]|$))`, "g"), (_, pre, n) => pre + unitFor(n, "in"))
     .replace(new RegExp(`${NUM}\\s?(hrs|hr|mins|min|secs|sec|ft|yd|mm|cm|km|m|mL|kg|g|L|oz|lbs|lb|qt|pt|gal)\\b`, "g"),
-      (_, n, u) => unitFor(n, u));
+      (_, pre, n, u) => pre + unitFor(n, u));
 }
 
 /** Draw an everyday measurable object of exact pixel width `w` starting at `(x, y)` center baseline. */

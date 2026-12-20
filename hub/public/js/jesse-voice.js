@@ -17,8 +17,11 @@ export function lineId(text) {
   return `line-${h.toString(36)}`;
 }
 
+/** Split after . ! ? and the spaces that follow (written without a regex lookbehind: old Safari cannot parse one). */
+const splitSentences = (s) => { const out = []; let from = 0; for (const m of s.matchAll(/[.!?]\s+/g)) { out.push(s.slice(from, m.index + 1)); from = m.index + m[0].length; } out.push(s.slice(from)); return out; };
+
 /** One sentence each, as they are recorded. */
-export const sentences = (t) => String(t ?? "").split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter((s) => /\p{L}/u.test(s));
+export const sentences = (t) => splitSentences(String(t ?? "")).map((s) => s.trim()).filter((s) => /\p{L}/u.test(s));
 
 /** What a day says: its name, its story and how it points to Jesus; when its box opens, first the reminder that the
  *  Jesse Tree is one story (STORY). */

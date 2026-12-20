@@ -233,14 +233,14 @@ export function decDifficulty(index) {
 }
 
 /** A "no trade needed" warm-up problem: nothing regroups. */
-function warmSpec(places, index) {
+function warmSpec(places, index, dec = 0) {
   const bLen = index < 3 ? Math.max(1, places - 1) : places;
-  return { places, bLen, none: true };
+  return { places, bLen, none: true, ...(dec ? { dec } : {}) };
 }
 
 /** The shape of problem `index` of a stage: { places, dec?, bLen, … }. */
 export function levelSpec(stage, index) {
-  if (stage.kind === "warm") return warmSpec(stage.places, index);
+  if (stage.kind === "warm") return warmSpec(stage.places, index, stage.dec);
   if (stage.dec) return { dec: stage.dec, ...decDifficulty(index) };
   if (stage.world === 4) {
     const places = index < 4 ? 5 : 6;
@@ -550,7 +550,9 @@ export function makeItem(kind, stage, index, rand = Math.random, mixStart = 0) {
   if (kind === "add3") return makeAdd3(st, index, rand);
   if (kind === "align") return makeAlign(st, index, rand);
   if (kind === "word") {
-    const p = makeProblem({ ...st, op: "mix" }, index, rand, mixStart);
+    // The stories say "{b} pages", "{b} loaves"...: a 1 would read "1 pages", so a story never uses a 1.
+    let p = makeProblem({ ...st, op: "mix" }, index, rand, mixStart);
+    for (let t = 0; t < 200 && !p.dec && (p.a === 1 || p.b === 1); t++) p = makeProblem({ ...st, op: "mix" }, index, rand, mixStart);
     return { ...p, story: storyFor(p, rand) };
   }
   return makeProblem(kind === "warm" ? { ...st, op: "mix" } : st, index, rand, mixStart);

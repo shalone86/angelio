@@ -14,6 +14,18 @@ export function fractionWords(k, n) {
 }
 /** 2, 1, 4 → "two and one fourth". */
 export const mixedWords = (w, k, n) => (k === 0 ? numWord(w) : w === 0 ? fractionWords(k, n) : `${numWord(w)} and ${fractionWords(k, n)}`);
+/**
+ * What the voice reads for a line of fraction text: "3/4" → "three fourths", "2 1/4" → "two and one fourth",
+ * a blank "?/8" → "how many eighths", a blank answer "= ?" → "equals what" (never "question mark slash eight").
+ */
+export const voiceOf = (text) => String(text)
+  .replace(/\?\/(\d+)/g, (_, b) => `how many ${fractionWords(2, +b).replace(/^\S+ /, "")}`)
+  .replace(/= \?(?=$|[\s.,!?])/g, "equals what")
+  .replace(/(\d+) (\d+)\/(\d+)/g, (_, w, a, b) => mixedWords(+w, +a, +b)) // 2 1/4 → "two and one fourth"
+  .replace(/(\d+)\/(\d+)/g, (_, a, b) => fractionWords(+a, +b))
+  .replace(/(\d+(?:\.\d+)?)\s*%/g, "$1 percent") // never "%"
+  .replace(/\$(\d+)/g, "$1 dollars")
+  .replace(/ < /g, " is less than ").replace(/ > /g, " is more than ").replace(/ = /g, " equals ");
 export const fracKey = (k, n) => `${k}/${n}`;
 export const parseFrac = (s) => s.split("/").map(Number);
 export const sameValue = (a, b) => a[0] * b[1] === b[0] * a[1];

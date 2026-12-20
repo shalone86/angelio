@@ -10,7 +10,7 @@ import { STAGES, isOpen } from "./stages.js";
 import { CHEFS, chefOpen, introForTwo } from "./chefs.js";
 import { STYLES } from "./styles.js";
 import { createRunTracker, mountUnlockReveal } from "./kit/unlocks.js";
-import { currentStep, neededIngredients, shortNextPrompt, tapIngredient, tapStation, measureAdd, measureDump, measurePour, cookRate } from "./kitchen.js";
+import { currentStep, neededIngredients, shortNextPrompt, tapIngredient, tapStation, measureAdd, measureDump, measurePour, cookRate, sidePoints, streakCheer } from "./kitchen.js";
 import { newCoop, coopTick, takeOrder, coopScore, coopStars, coopTimeLeft, heldBy } from "./coop.js";
 import { createKitchenScene, loadModels, MODELS } from "./scene.js";
 import { playSfx } from "./sfx.js";
@@ -226,7 +226,7 @@ export function viewPlayTogether(ctx) {
       const pct = Math.min(100, Math.round((g.cooking.elapsed / g.cooking.duration) * 100));
       now.textContent = g.cooking.done ? `🔔 ${STATIONS[g.cooking.station].label} ready! Tap Plate!` : `⏳ ${g.cooking.verb} (${pct}%)`;
       now.classList.add("is-cook");
-    } else if (g.sideDrink) { now.textContent = `☕ Bonus +${g.sideDrink.pts}: tap the Kettle!`; now.classList.add("is-side"); }
+    } else if (g.sideDrink) { now.textContent = `☕ Bonus +${sidePoints(g, g.sideDrink)}: tap the Kettle!`; now.classList.add("is-side"); }
     else if (step) now.textContent = `▶ ${step.label}`;
     else now.textContent = handsClean ? "Tap an order in the middle ⟷" : "";
     // measuring widget
@@ -305,7 +305,7 @@ export function viewPlayTogether(ctx) {
     const sideEl = p.q("[data-side]");
     if (g.sideDrink && g.cooking?.station !== "kettle") {
       const sp = scene.projectTop("station", "kettle");
-      if (sp) { sideEl.hidden = false; sideEl.textContent = `☕ +${g.sideDrink.pts}!`; placeClamp(sideEl, sp, w, h); } else sideEl.hidden = true;
+      if (sp) { sideEl.hidden = false; sideEl.textContent = `☕ +${sidePoints(g, g.sideDrink)}!`; placeClamp(sideEl, sp, w, h); } else sideEl.hidden = true;
     } else sideEl.hidden = true;
   }
 
@@ -313,7 +313,7 @@ export function viewPlayTogether(ctx) {
     const secs = stage.endless ? Math.floor(co.t) : Math.ceil(coopTimeLeft(co));
     $("[data-clock]").textContent = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
     $("[data-score]").textContent = coopScore(co);
-    $("[data-combo]").textContent = co.streak >= 5 ? "×3" : co.streak >= 3 ? "×2" : "";
+    $("[data-combo]").textContent = streakCheer(co.streak);
     const h = $("[data-hearts]");
     if (h) h.textContent = "❤️".repeat(co.hearts) + "🤍".repeat(Math.max(0, co.maxHearts - co.hearts));
     renderRail();
@@ -335,7 +335,7 @@ export function viewPlayTogether(ctx) {
         sayQueued(vary("k2-serve", [`${NAME[ev.player]} served ${ev.dish.shortName}!`, `Yum! ${ev.dish.shortName}!`, `Hooray, ${NAME[ev.player]}!`, "Another happy guest!"]), { dropIfBusy: true });
       } else if (ev.type === "sideServe") {
         tracker.bump("sideDrinks", 1);
-        showToast(`+${ev.sideDrink.pts} Side!`, ev.sideDrink.name, ev.sideDrink.liner, false, to);
+        showToast(`+${sidePoints(co.players[to] ?? co.players.blue, ev.sideDrink)} Side!`, ev.sideDrink.name, ev.sideDrink.liner, false, to);
       } else if (ev.type === "finish") finish();
       else {
         if (ev.type === "knife") tracker.bump("chops", 1);

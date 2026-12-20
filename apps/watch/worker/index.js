@@ -109,7 +109,8 @@ async function savedClip(env, prefix, voice, text) {
 async function media(request, env, url) {
   if (!env.MEDIA) return new Response("media isn't set up", { status: 503 });
   if (request.method !== "GET" && request.method !== "HEAD") return new Response(null, { status: 405 });
-  const key = decodeURIComponent(url.pathname.slice("/media/".length));
+  let key;
+  try { key = decodeURIComponent(url.pathname.slice("/media/".length)); } catch { return new Response("bad address", { status: 400 }); }
   if (key.startsWith("content/")) return new Response("not found", { status: 404 }); // the Studio's files aren't media
   if (!key || key.includes("..")) return new Response("not found", { status: 404 });
   const range = request.headers.get("range");
@@ -143,7 +144,7 @@ export async function sizes(env, ctx) {
   if (hit) return hit;
   const out = {};
   let calls = 0;
-  for (const prefix of ["files/", "images/size/w600/", "audio/"]) {
+  for (const prefix of ["files/", "images/size/w600/", "audio/", "studio/"]) { // studio/: what the Studio uploaded (3D lessons, posters)
     let cursor;
     do {
       const page = await env.MEDIA.list({ prefix, cursor, limit: 1000 });

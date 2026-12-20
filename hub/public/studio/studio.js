@@ -2,6 +2,8 @@
 // (the real Watch & Sing in an iframe, sent the unsaved library); Save makes them live (worker/studio.js).
 // Unsaved work is kept on this device until it's saved. Content rules: /js/watch-content.js.
 import { validateLibrary, newId } from "/js/watch-content.js";
+import { loadDraft, draftJson } from "./draft-merge.js";
+const DRAFT_SPEC = { lists: ["lessons", "songs", "courses", "albums"] };
 import { SEASONS, SEASON_IDS, guessSeasons, cleanSeasons } from "/js/season.js";
 import { song3dCard } from "./song3d.js";
 
@@ -49,12 +51,13 @@ async function load() {
   lib = j.library; version = j.version; saved = JSON.stringify(lib);
   savedIds = new Set(["lessons", "songs", "courses", "albums"].flatMap((k) => lib[k].map((x) => `${k}:${x.id}`)));
   try {
-    const d = JSON.parse(localStorage.getItem(DRAFT) || "null");
-    if (d?.base === version && JSON.stringify(d.lib) !== saved && confirm("You have changes that weren't saved yet. Keep working on them?")) { lib = d.lib; (d.notes ?? []).forEach((n) => notes.add(n)); }
-    else if (d && d.base !== version) localStorage.removeItem(DRAFT);
+    const k = loadDraft(localStorage, DRAFT, version, lib, "lib", DRAFT_SPEC, confirm, alert);
+    if (k) { lib = k.value; k.notes.forEach((n) => notes.add(n)); localStorage.setItem(DRAFT, draftJson(version, saved, "lib", lib, [...notes])); }
   } catch { /* ignore */ }
   sel = lib[tab][0]?.id ?? null;
   renderList(); renderEditor(); state(); startPreview();
+  // the nightly backup runs unseen: if the last one had a problem, say so here
+  api("/backup/last").then((r) => r.json()).then((b) => { if (b && b.ok === false && b.error) toast(`Last backup had a problem. ${b.error}`, 12000); }).catch(() => {});
 }
 
 // ───────── changes, saving ─────────
@@ -62,7 +65,7 @@ const dirty = () => JSON.stringify(lib) !== saved;
 let previewTimer;
 function changed(note, { list = true, editor = false } = {}) {
   if (note) notes.add(note);
-  try { localStorage.setItem(DRAFT, JSON.stringify({ base: version, lib, notes: [...notes] })); } catch { /* ignore */ }
+  try { localStorage.setItem(DRAFT, draftJson(version, saved, "lib", lib, [...notes])); } catch { /* ignore */ }
   if (list) renderList();
   if (editor) renderEditor();
   state();
@@ -100,10 +103,10 @@ $("backupBtn").onclick = async () => {
   try {
     for (let round = 0; round < 60; round++) {
       const j = await (await api("/backup", { method: "POST" })).json();
-      if (!j.ok) { toast(j.error, 7000); break; }
       commits += j.commits ?? 0;
-      if (j.soundsLeft > 0) { toast(`Backing up the recorded sounds… ${j.soundsLeft} to go`, 60000); continue; }
-      toast(commits ? "Backed up to GitHub ✓ (Watch & Sing, lead sheets and sounds)" : "Everything was already backed up ✓", 6000);
+      if (j.soundsLeft > 0 && (j.ok || j.commits > 0)) { toast(`Backing up the recorded sounds… ${j.soundsLeft} to go`, 60000); continue; }
+      if (!j.ok) toast(j.error, 12000); // says what wasn't backed up; everything else went
+      else toast(commits ? "Backed up to GitHub ✓ (Watch & Sing, lead sheets and sounds)" : "Everything was already backed up ✓", 6000);
       break;
     }
   } catch { /* shown */ }

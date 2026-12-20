@@ -207,7 +207,7 @@ function viewPlay(stageId) {
   const coach = two ? null : coachFor(S, (line) => talk(line, { urgent: true }));
   const tip = (id, at) => !!coach?.tip(id, vary(`tip-${id}`, TIP_LINES[id]), at);
   const tipDone = (id) => coach?.done(id);
-  let alive = true, church = null, raf = 0, stopGp = () => {};
+  let alive = true, church = null, raf = 0, stopGp = () => {}, stopResize = () => {};
 
   (async () => {
     say(bubble, "Getting the church ready…", { speakText: false });
@@ -218,7 +218,7 @@ function viewPlay(stageId) {
       helper: { model: modelOf(helper), speed: helper.perk.walk ?? 1, look: helper.look } });
     // keep the racks clear of the clock (top) and the speech bubble (bottom)
     const fitView = () => church?.resize({ top: ($(".hud")?.offsetHeight ?? 60) + 6, bottom: (bubble.offsetHeight || 60) + 16 });
-    fitView(); addEventListener("resize", fitView);
+    fitView(); addEventListener("resize", fitView); stopResize = () => removeEventListener("resize", fitView);
     const g = newGame({ seed: daily ? dailySeed("candles", dateKey) : Math.floor(Math.random() * 1e9), stage, players: two ? 2 : 1, perk: helper.perk });
     const tutId = coach && !daily && !coach.seen("light") ? darkenForTutorial(g) : null; // the first round: one candle starts out
     const counters = two ? togetherCounters($(".candle-play"), { top: `${($(".hud")?.offsetHeight ?? 60) + 2 + (stage.endless ? 30 : 0)}px` }) : null;
@@ -486,7 +486,7 @@ function viewPlay(stageId) {
     }
   })();
 
-  return () => { alive = false; stopGp(); coach?.stop(); cancelAnimationFrame(raf); church?.dispose(); church = null; };
+  return () => { alive = false; stopResize(); stopGp(); coach?.stop(); cancelAnimationFrame(raf); church?.dispose(); church = null; };
 }
 
 // church bells: a few soft rings, made with Web Audio (no files)

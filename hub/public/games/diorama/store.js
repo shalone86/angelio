@@ -218,8 +218,14 @@ export function loadDiorama(store = null, bases = BASES, { season = dioramaSeaso
 
   const starters = starterBases(bases);
   const unlockedBaseSet = new Set(starters);
+  // An id the list doesn't know yet (an owner's Studio world, before /api/diorama/scenes has loaded) is never dropped: it
+  // waits in `heldBases` (saved with everything else) and joins `unlockedBases` once the world list has it.
+  const heldBaseSet = new Set();
   if (Array.isArray(raw.unlockedBases)) {
-    for (const bid of raw.unlockedBases) if (baseById(bid, bases)) unlockedBaseSet.add(bid);
+    for (const bid of [...raw.unlockedBases, ...(Array.isArray(raw.heldBases) ? raw.heldBases : [])]) {
+      if (baseById(bid, bases)) unlockedBaseSet.add(bid);
+      else if (typeof bid === "string" && bid && bid.length <= 80 && heldBaseSet.size < 200) heldBaseSet.add(bid);
+    }
   } else {
     // v1 migration: keep any base unlocked that already holds placed items so no child build is lost.
     for (const b of bases) {
@@ -268,6 +274,7 @@ export function loadDiorama(store = null, bases = BASES, { season = dioramaSeaso
     version: 2,
     unlocked: [...unlockedSet],
     unlockedBases: [...unlockedBaseSet],
+    ...(heldBaseSet.size ? { heldBases: [...heldBaseSet] } : {}),
     welcomeClaimed: !!raw.welcomeClaimed,
     opened: clampInt(raw.opened),
     ...cleanExtras(raw, bases),

@@ -43,12 +43,12 @@ export function parseLine(text) {
 // keeps the written names; only what's spoken changes. sol, la and ut are already said right.
 const SAY = { do: "doe", re: "ray", mi: "me", fa: "fah", ti: "tee" };
 // A whole word only: "re" in "you're", "do" in "adore" or a hyphenated "re- ceive" stays as it is.
-const NOTE_WORD = /(?<![\p{L}'’-])(do|re|mi|fa|ti)(?![\p{L}'’-])/giu;
+const NOTE_WORD = /(^|[^\p{L}'’-])(do|re|mi|fa|ti)(?![\p{L}'’-])/giu; // (the char before is captured: no lookbehind, old Safari can't parse it)
 /** The line as the voice should say it: "Ti wants to go up to do." → "Tee wants to go up to doe." */
-export const sayNotes = (text) => String(text ?? "").replace(NOTE_WORD, (w) => {
+export const sayNotes = (text) => String(text ?? "").replace(NOTE_WORD, (_, pre, w) => {
   const s = SAY[w.toLowerCase()];
-  if (w === w.toUpperCase()) return s.toUpperCase(); // "DO"
-  return w[0] === w[0].toUpperCase() ? s[0].toUpperCase() + s.slice(1) : s; // "Do" → "Doe", "do" → "doe"
+  if (w === w.toUpperCase()) return pre + s.toUpperCase(); // "DO"
+  return pre + (w[0] === w[0].toUpperCase() ? s[0].toUpperCase() + s.slice(1) : s); // "Do" → "Doe", "do" → "doe"
 });
 
 // Each name keeps one color in every octave, like a set of kids' handbells (red do … purple ti).

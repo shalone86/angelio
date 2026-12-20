@@ -112,7 +112,7 @@ function start(video) {
 
 // Songs that have a lead sheet (made at angelio.org/admin/leadsheet.html), asked once.
 let sheetIds;
-const leadSheets = () => (sheetIds ??= fetch("/api/leadsheets").then((r) => (r.ok ? r.json() : { ids: [] })).then((j) => j.ids ?? []).catch(() => []));
+const leadSheets = () => (sheetIds ??= fetch("/api/leadsheets").then((r) => (r.ok ? r.json() : Promise.reject(new Error("no sheets")))).then((j) => j.ids ?? []).catch(() => { sheetIds = undefined; return []; })); // a failed ask is tried again next time
 
 // ───────── home ─────────
 
@@ -622,6 +622,7 @@ function viewSongs(songId, albumId) {
   const video = app.querySelector("video"), list = app.querySelector(".playlist");
   const slot = app.querySelector(".s3d-slot"), wrap = app.querySelector(".video-wrap"), switchRow = app.querySelector(".s3d-switch");
   let s3d = null, token = 0;
+  slot.addEventListener("s3d-offline", (e) => speak(e.detail)); // once per page, not once per song
   // "Song · 3 min" (the length once the video knows it), with the album's name after it.
   const paintSub = (secs) => { app.querySelector(".page-sub").textContent = lengthLabel("Song", secs) + (album ? ` · ${album.emoji} ${album.title}` : ""); };
   video.onloadedmetadata = () => paintSub(video.duration);
@@ -635,6 +636,13 @@ function viewSongs(songId, albumId) {
   };
   const playVideo = (song) => {
     stop3d(); slot.hidden = true; wrap.hidden = false;
+    if (!song.video) { // an animated-only song whose stage can't start: say so kindly instead of a broken player
+      wrap.hidden = true; slot.hidden = false;
+      const line = "The animated song can't start on this device. Try another one!";
+      slot.innerHTML = `<p class="center muted offline-note" role="status">🎵 ${esc(line)}</p>`;
+      speak(line);
+      return;
+    }
     if (video.getAttribute("src") !== song.video) { video.poster = song.poster ?? ""; video.src = song.video; }
     start(video);
   };
@@ -645,10 +653,9 @@ function viewSongs(songId, albumId) {
     slot.innerHTML = `<p class="center muted s3d-loading">Getting the stage ready… 🎶</p>`;
     try {
       const mod = await import("./song3d/player.js");
-      const built = await mod.mountSong(slot, { item: song, player: p.player, audioUrl: p.audio, onEnd: next, threeSrc: "vendor/three-r128.min.js", virtual: new URLSearchParams(location.search).has("virtual") });
-      if (mine !== token) { built.destroy(); return; }
+      const built = await mod.mountSong(slot, { item: song, player: p.player, audioUrl: p.audio, onEnd: next, threeSrc: "vendor/three-r128.min.js", virtual: new URLSearchParams(location.search).has("virtual"), stale: () => mine !== token });
+      if (mine !== token) { built?.destroy(); return; }
       s3d = built;
-      slot.addEventListener("s3d-offline", (e) => speak(e.detail));
       built.play();
     } catch (e) {
       if (mine !== token) return;

@@ -309,15 +309,15 @@ export class Game {
         if (typed.length >= len) later();
       };
       this.els.dock.querySelectorAll("[data-n]").forEach((b) => { b.onclick = () => press(b.dataset.n); });
-      this.els.dock.querySelector("[data-back]").onclick = () => { sfx.back(); typed = typed.slice(0, -1); show(); };
+      this.els.dock.querySelector("[data-back]").onclick = () => { clearTimeout(timer); sfx.back(); typed = typed.slice(0, -1); show(); };
       this.els.dock.querySelector("[data-ok]").onclick = () => { sfx.submit(); check(); };
       const onKey = (e) => {
         if (/^\d$/.test(e.key)) press(e.key);
-        else if (e.key === "Backspace") { typed = typed.slice(0, -1); show(); }
+        else if (e.key === "Backspace") { clearTimeout(timer); typed = typed.slice(0, -1); show(); }
         else if (e.key === "Enter") check();
       };
       document.addEventListener("keydown", onKey);
-      this.offKeys = () => document.removeEventListener("keydown", onKey);
+      this.offKeys = () => { clearTimeout(timer); document.removeEventListener("keydown", onKey); };
       if (this.auto) {
         (async () => {
           await this.wait(1200);
@@ -381,7 +381,7 @@ export class Game {
       };
       const removeOne = async (el) => {
         if (busy || this.tray.a[i] <= 0) return;
-        el = el?.classList.contains("pc") && !el.classList.contains("incoming") ? el : [...tray.children].at(-1);
+        el = el?.classList.contains("pc") && !el.classList.contains("incoming") ? el : [...tray.children].slice(-1)[0];
         if (!el) return;
         busy = true;
         removed++;
@@ -593,7 +593,7 @@ export class Game {
     this.q(k, ".carry").innerHTML = this.carry[k];
     B.pop(this.q(k, ".carry .d"), 1.5);
     sfx.pop();
-    const rod = [...this.q(k, ".ta").children].at(-1);
+    const rod = [...this.q(k, ".ta").children].slice(-1)[0];
     rod?.classList.add("lifted");
     sfx.lift();
 

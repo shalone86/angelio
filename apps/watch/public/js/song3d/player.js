@@ -34,14 +34,18 @@ export async function loadModels(slugs) {
         .then(async (r) => (r.ok ? { vox: readVox(await r.arrayBuffer()), fps: list[n].fps ?? 4 } : null)).catch(() => null));
     }
     const m = await modelCache.get(key);
-    if (m) out[n] = m;
+    if (!m) modelCache.delete(key); // a failed download isn't remembered: the next open tries again
+    else out[n] = m;
   }));
   return out;
 }
 
-export async function mountSong(host, { item, player, audioUrl, onEnd, threeSrc, virtual = false }) {
+// `stale()` (optional) says a newer mount has taken over while this one was loading: then it returns null and never touches `host`.
+export async function mountSong(host, { item, player, audioUrl, onEnd, threeSrc, virtual = false, stale }) {
   await loadThree(threeSrc);
+  if (stale?.()) return null;
   const models = await loadModels((player.characters ?? []).map((c) => c.slug));
+  if (stale?.()) return null;
   const reduced = !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const beats = beatList(player, player.duration ?? 0);
   const sections = sectionsFor(player, beats);
@@ -49,7 +53,12 @@ export async function mountSong(host, { item, player, audioUrl, onEnd, threeSrc,
   let wordsOn = true;
   try { wordsOn = localStorage.getItem("watch:song-words") !== "0"; } catch { /* default on */ }
 
-  host.innerHTML = `
+  // Its own element inside the host: tearing this song down never wipes anything else in the slot.
+  const el = document.createElement("div");
+  el.className = "s3d-mount";
+  host.querySelector(".s3d-loading")?.remove();
+  host.append(el);
+  el.innerHTML = `
     <div class="s3d" style="--accent:${esc(player.color)}">
       <div class="s3d-stage">
         <span class="s3d-badge">✨ New: animated song</span>
@@ -68,7 +77,7 @@ export async function mountSong(host, { item, player, audioUrl, onEnd, threeSrc,
         <button class="s3d-btn" data-act="full" aria-label="Full screen">⛶</button>
       </div>
     </div>`;
-  const root = host.querySelector(".s3d"), stageEl = root.querySelector(".s3d-stage"), canvas = root.querySelector("canvas");
+  const root = el.querySelector(".s3d"), stageEl = root.querySelector(".s3d-stage"), canvas = root.querySelector("canvas");
   const bigBtn = root.querySelector(".s3d-big"), playBtn = root.querySelector(".s3d-play"), scrub = root.querySelector(".s3d-scrub");
   const timeEl = root.querySelector(".s3d-time"), wipe = root.querySelector(".s3d-wipe"), noteEl = root.querySelector(".s3d-note");
   const wordsEl = root.querySelector(".s3d-words"), lineEl = root.querySelector(".s3d-line"), nextEl = root.querySelector(".s3d-next");
@@ -213,7 +222,7 @@ export async function mountSong(host, { item, player, audioUrl, onEnd, threeSrc,
       removeEventListener("keydown", onKey); document.removeEventListener("visibilitychange", onVis); document.removeEventListener("fullscreenchange", onFs);
       document.documentElement.classList.remove("s3d-lock");
       audio.pause(); audio.removeAttribute("src"); audio.load();
-      stage.dispose(); host.innerHTML = "";
+      stage.dispose(); el.remove();
     },
   };
   root.__song3d = api;

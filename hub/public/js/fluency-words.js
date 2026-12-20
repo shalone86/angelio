@@ -228,7 +228,7 @@ export function syllabify(word) {
     const l = w[w.length - 1];
     if (w.length > 3 && w[w.length - 2] === l && !isV(l) && !"lsfz".includes(l)) { w = w.slice(0, -1); tail[0] = l + tail[0]; }
     // making → mak|ing, the mak said "make": a quiet e dropped before the ending (one short vowel, one consonant)
-    else if (/^[^aeiou]*[aeiou][bcdfgklmnprstvz]$/.test(w) && !/^[^aeiou]*[aeiou](ck|ll|ss)$/.test(w)) { const one = parseOne(`${w}e`); if (one?.parts.at(-1) === "e:") magic = `${w}e`; }
+    else if (/^[^aeiou]*[aeiou][bcdfgklmnprstvz]$/.test(w) && !/^[^aeiou]*[aeiou](ck|ll|ss)$/.test(w)) { const one = parseOne(`${w}e`); if (one?.parts.slice(-1)[0] === "e:") magic = `${w}e`; }
   }
   if (!head.length) prefix(); // un|lock|ing: the beginning comes off once the ending has
   const core = splitCore(w);

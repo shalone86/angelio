@@ -71,3 +71,8 @@ test("rate limit: more than 10 creates or 20 lookups in 10 minutes from one addr
   for (let i = 0; i < 20; i++) assert.equal((await call(env, "/api/move/ABCDEF", null, "3.3.3.3")).status, 404);
   assert.equal((await call(env, "/api/move/ABCDEF", null, "3.3.3.3")).status, 429);
 });
+
+test("a broken % in the code is a kind 400, not a 500", async () => {
+  const env = { CODES: fakeKV() };
+  assert.equal((await call(env, "/api/move/%E0%A4%A")).status, 400);
+});

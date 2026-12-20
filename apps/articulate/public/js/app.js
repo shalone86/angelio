@@ -19,6 +19,8 @@ import * as store from "./store.js";
 import { jingleOnce } from "./jingle.js";
 import { sfx, installClickSounds } from "./sound.js";
 import { initGamepad } from "./gamepad.js";
+/** Split after . ! ? and the spaces that follow (written without a regex lookbehind: old Safari cannot parse one). */
+const splitSentences = (s) => { const out = []; let from = 0; for (const m of s.matchAll(/[.!?]\s+/g)) { out.push(s.slice(from, m.index + 1)); from = m.index + m[0].length; } out.push(s.slice(from)); return out; };
 
 initGamepad();
 
@@ -132,7 +134,7 @@ document.addEventListener("click", async (e) => {
   b.classList.add("playing");
   // Long readings (the How tab) go one sentence at a time: the voice server stops at 300 characters.
   // Tapping something else takes "playing" off this button, which stops the rest.
-  const text = b.dataset.say, parts = text.length > 250 ? text.split(/(?<=[.!?])\s+/).filter(Boolean) : [text];
+  const text = b.dataset.say, parts = text.length > 250 ? splitSentences(text).filter(Boolean) : [text];
   try {
     for (const part of parts) {
       if (!b.classList.contains("playing")) break;

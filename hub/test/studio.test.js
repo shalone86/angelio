@@ -172,6 +172,48 @@ test("backup: library, lead sheets, and the sounds in batches; only what changed
   } finally { globalThis.fetch = realFetch; }
 });
 
+test("backup: one file that can't be read doesn't stop the rest; the problem is named and remembered", async () => {
+  const kv = new Map();
+  kv.set("clips:index", JSON.stringify({ m: { hello: 1, gone: 2 }, f: {} }));
+  kv.set("clip:m:hello", new Uint8Array([82, 73, 70, 70]).buffer); // "gone" is listed but has no recording
+  kv.set("leadsheet:a-song", JSON.stringify({ title: "A Song", text: "VERSE" }));
+  const CODES = {
+    async get(k, type) { const v = kv.get(k); if (v == null) return null; return type === "json" ? JSON.parse(v) : v; },
+    async put(k, v) { kv.set(k, v); },
+    async list({ prefix }) { return { keys: [...kv.keys()].filter((k) => k.startsWith(prefix)).map((name) => ({ name })), list_complete: true }; },
+  };
+  const repo = new Map(); let alwaysConflict = 0;
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (u, opts = {}) => {
+    const path = decodeURIComponent(new URL(u).pathname.replace("/repos/shalone86/angelio/contents/", ""));
+    if (!opts.method || opts.method === "GET") return repo.has(path) ? new Response(JSON.stringify({ sha: repo.get(path).sha })) : new Response("", { status: 404 });
+    if (path === "backup/leadsheets.json" && alwaysConflict) { alwaysConflict++; return new Response("", { status: 422 }); }
+    repo.set(path, { sha: `s${repo.size}`, content: JSON.parse(opts.body).content });
+    return new Response(JSON.stringify({ content: { sha: repo.get(path).sha } }));
+  };
+  try {
+    const e = { ...env(), CODES, GITHUB_TOKEN: "t" };
+    await e.WATCH_MEDIA.put("content/watch/library.json", "{ this is not JSON");
+    await e.WATCH_MEDIA.put("content/reading/lessons.json", JSON.stringify({ patterns: [] }));
+    const r = await (await call(e, "POST", "/backup")).json();
+    assert.equal(r.ok, false);
+    assert.match(r.error, /Not backed up: Watch & Sing library/);
+    assert.ok(!repo.has("apps/watch/public/data/library.json"), "the broken library is never written over the good backup");
+    assert.ok(repo.has("backup/reading-lessons.json") && repo.has("backup/leadsheets.json") && repo.has("backup/sounds/m/hello.wav"), "everything else still went");
+    assert.equal(r.soundsLeft, 0, "a sound that is listed but gone doesn't keep its place in the queue");
+    const last = await (await call(e, "GET", "/backup/last")).json();
+    assert.equal(last.ok, false); assert.match(last.error, /Watch & Sing library/);
+    // mended: the next run is clean, and so is what the Studio is told
+    await e.WATCH_MEDIA.put("content/watch/library.json", JSON.stringify({ lessons: [] }));
+    assert.equal((await (await call(e, "POST", "/backup")).json()).ok, true);
+    assert.equal((await (await call(e, "GET", "/backup/last")).json()).ok, true);
+    // GitHub keeps refusing one file: tried twice, then named, never a loop
+    kv.set("leadsheet:b-song", JSON.stringify({ title: "B", text: "V" })); alwaysConflict = 1;
+    const stuck = await (await call(e, "POST", "/backup")).json();
+    assert.equal(stuck.ok, false); assert.match(stuck.error, /lead sheets/); assert.equal(alwaysConflict, 3);
+  } finally { globalThis.fetch = realFetch; }
+});
+
 test("reading lessons: the apps' copy at first; a broken lesson is refused; a save is what both apps load", async () => {
   const e = env();
   const first = await (await call(e, "GET", "/reading")).json();

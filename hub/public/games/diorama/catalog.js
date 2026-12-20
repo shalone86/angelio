@@ -1230,6 +1230,9 @@ export function cleanScene(raw) {
   return { id, name, short, emoji, starter: !!raw.starter, rarity, say, blurb, backdropSlug, style, palette };
 }
 
+/** Text from the Studio (world names, blurbs) made safe to put inside HTML. */
+export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
 /** Merge Studio-saved scenes over built-in worlds (matching IDs replace in place; new IDs append). */
 export function mergeBases(builtIn = BASES, custom = []) {
   const out = builtIn.map((b) => ({ ...b, palette: { ...b.palette } }));

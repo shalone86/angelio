@@ -4,15 +4,19 @@ import { settings } from "./store.js";
 
 const headers = () => (settings().passcode ? { "x-app-passcode": settings().passcode } : {});
 
-let healthCache;
+let healthCache, healthFailedAt = 0;
+export const HEALTH_RETRY_MS = 30000; // a failed check is remembered for 30 s only (a flaky moment must not silence the voice all session)
 /** { tts: bool, voices: string[] }. Never throws. */
 export async function health(force = false) {
-  if (healthCache && !force) return healthCache;
+  if (healthCache && !force && !(healthFailedAt && Date.now() - healthFailedAt >= HEALTH_RETRY_MS)) return healthCache;
+  healthFailedAt = 0;
   try {
     const r = await fetch("api/health", { headers: headers() });
-    healthCache = r.ok ? await r.json() : { tts: false, error: `HTTP ${r.status}` };
+    if (r.ok) healthCache = await r.json();
+    else { healthCache = { tts: false, error: `HTTP ${r.status}` }; healthFailedAt = Date.now(); }
   } catch {
     healthCache = { tts: false, error: "No backend reachable (static hosting?)" };
+    healthFailedAt = Date.now();
   }
   return healthCache;
 }
