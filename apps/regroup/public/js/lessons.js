@@ -70,7 +70,7 @@ function subCard(stage, w) {
   return {
     emoji: w.emoji,
     title: "Taking away with a trade",
-    rule: `Take away one lane at a time, starting with the ${c(0, name(0))}. If there aren't enough, trade 1 from the next lane for 10. It moves <b>right ➡</b>.`,
+    rule: `Take away one lane at a time, starting with the ${c(0, name(0))}. If there aren't enough, trade 1 from the next lane for 10. It moves <b>right ➡</b>.${z ? " A <b>0</b> has nothing to give, so the trade <b>passes along</b>." : ""}`,
     exampleHtml: `
       <p class="lesson-problem">${colored(ex.a, P, ex)} − ${colored(ex.b, P, ex)}</p>
       ${step(`${c(i, `${col.top} − ${col.bot}`)}? Not enough ${c(i, name(i))}!`)}
@@ -110,8 +110,10 @@ function kindCard(stage, w) {
         exampleHtml: `
           ${step(`10 ${c(L, name(L))} → 1 ${c(L + 1, one(L + 1))} ⬅ <span class="muted">(trade)</span>`)}
           ${step(`1 ${c(L + 1, one(L + 1))} → 10 ${c(L, name(L))} ➡ <span class="muted">(break)</span>`)}
-          ${dec ? step(`Like 10 pennies = 1 dime, and 10 dimes = 1 dollar!`) : ""}`,
-        voice: `Ten ${name(L)} can trade for one ${one(L + 1)}, and it moves to the left. And one ${one(L + 1)} can break into ten ${name(L)}, and they move to the right. The number stays the same!${dec ? " It's like ten pennies make a dime, and ten dimes make a dollar." : ""} Let's try it on the mat.`,
+          ${dec ? step(`Like 10 pennies = 1 dime, and 10 dimes = 1 dollar!`) : ""}
+          ${dec ? step(`The dot is the <b>decimal point</b>. Ones are on its left. Then come <b>tenths</b> (1 of 10 equal parts of a whole) and <b>hundredths</b> (1 of 100).`) : ""}
+          ${stage.world === 1 ? step(`A <b>lane</b> is one column on the mat. A <b>digit</b> is one number in a lane. The <b>sign</b>, + or −, says what to do.`) : ""}`,
+        voice: `Ten ${name(L)} can trade for one ${one(L + 1)}, and it moves to the left. And one ${one(L + 1)} can break into ten ${name(L)}, and they move to the right. The number stays the same!${dec ? " It's like ten pennies make a dime, and ten dimes make a dollar. The dot is the decimal point. The ones are on its left. Then come the tenths, which is one of ten equal parts of a whole, and the hundredths, which is one of a hundred." : ""}${stage.world === 1 ? " A lane is one column on the mat. A digit is one number in a lane. The sign, plus or minus, says what to do." : ""} Let's try it on the mat.`,
       };
     }
     case "warm":
@@ -250,12 +252,12 @@ const SENSE_CARDS = {
   }),
   "sense-dec": () => ({
     title: "Meet Decimal Places",
-    rule: `After the <b>point</b> come the ${pname(-1)}, ${pname(-2)} and ${pname(-3)}. Say the whole number, then <b>and</b>, then the part after the point and the last place's name.`,
+    rule: `After the <b>point</b> come the ${pname(-1)}, ${pname(-2)} and ${pname(-3)}. Say the whole number, then <b>and</b>, then the part after the point and the last place's name. A zero at the end of a decimal doesn't change it: ${num("0.5")} = ${num("0.50")}.`,
     exampleHtml: `
       <p class="lesson-problem">${num("3.475")}</p>
       ${step(exp("3.475"))}
       ${step(`${pc(0, "three")} and ${pc(-1, "four hundred")} ${pc(-2, "seventy")}${pc(-3, "-five thousandths")}`)}`,
-    voice: "After the point come the tenths, the hundredths and the thousandths. Look at this number: 3, then the point, then 4, 7, 5. It's 3, plus 4 tenths, plus 7 hundredths, plus 5 thousandths. We say it: three and four hundred seventy-five thousandths.",
+    voice: "After the point come the tenths, the hundredths and the thousandths. Look at this number: 3, then the point, then 4, 7, 5. It's 3, plus 4 tenths, plus 7 hundredths, plus 5 thousandths. We say it: three and four hundred seventy-five thousandths. A zero at the end of a decimal doesn't change it. Five tenths is the same as fifty hundredths.",
   }),
   "sense-dcmp": () => ({
     title: "Line up the points",
@@ -288,11 +290,11 @@ export function senseIntro(level) {
   return {
     emoji: level.emoji,
     title: "Every digit has a place",
-    rule: `Each digit's <b>place</b> tells what it's worth: ${parts.map(({ i }) => c(i, PLACES[i].name)).join(", ")}.`,
+    rule: `Each digit's <b>place</b> tells what it's worth: ${parts.map(({ i }) => c(i, PLACES[i].name)).join(", ")}. Showing each part, ${parts.map(({ d, i }) => d * 10 ** i).join(" + ")}, is called <b>expanded form</b>.`,
     exampleHtml: `
       <p class="lesson-problem">${colored(n, P)}</p>
       ${step(parts.map(({ d, i }) => c(i, d * 10 ** i)).join(" + "))}
       ${step(words)}`,
-    voice: `Each digit's place tells what it's worth. ${n} is ${parts.map(({ d, i }) => d * 10 ** i).join(" plus ")}. We say it: ${words}.`,
+    voice: `Each digit's place tells what it's worth. ${n} is ${parts.map(({ d, i }) => d * 10 ** i).join(" plus ")}. That is called expanded form. We say it: ${words}.`,
   };
 }

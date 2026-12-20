@@ -493,9 +493,9 @@ export const UPPER_INTROS = {
   },
   homophones: {
     badge: "👂",
-    rule: "Sound-alike words have different jobs: <b>their</b> (belongs to them), <b>there</b> (a place), <b>they're</b> (they are).",
+    rule: "Sound-alike words have different jobs: <b>their</b> (belongs to them), <b>there</b> (a place), <b>they're</b> (they are). <b>your</b> (belongs to you), <b>you're</b> (you are). <b>its</b> (belongs to it), <b>it's</b> (it is). <b>to</b> (toward), <b>too</b> (also), <b>two</b> (the number 2).",
     words: ["The kids put on", "their", "coats."], focus: 1,
-    voice: "Some words sound the same but mean different things. Their means it belongs to them. There is a place. They're means they are. Your and you're, its and it's, and to, too, and two work the same way. Tip: try saying the long way, like they are, to check!",
+    voice: "Some words sound the same but mean different things. Their means it belongs to them. There is a place. They're means they are. Your means it belongs to you, and you're means you are. Its means it belongs to it, and it's means it is. To means toward, too means also, and two is the number 2. Tip: try saying the long way, like they are, to check!",
   },
   "adj-adv": {
     badge: "🐢",

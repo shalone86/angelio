@@ -37,11 +37,11 @@ export const LESSONS = {
   },
   "g2-shade": {
     emoji: "🎨", title: "Shade the fraction",
-    rule: "<b>Two thirds</b> means 2 of the 3 equal parts. Tap parts to shade them, then press <b>Check</b>.",
+    rule: `<b>Two thirds</b> means 2 of the 3 equal parts. Tap parts to shade them, then press <b>Check</b>. We write it as <b>2/3</b>: the <b class="top">top number</b> is how many parts are shaded, and the <b class="bottom">bottom number</b> is how many equal parts in all.`,
     exampleHtml: `<div class="lesson-pair">
-      <span class="lesson-focus">${shapeSvg({ shape: "rect", cuts: eq(3) }, on(0, 1))}<b>two thirds</b></span>
+      <span class="lesson-focus">${shapeSvg({ shape: "rect", cuts: eq(3) }, on(0, 1))}<b class="lesson-frac-lbl">${fracHtml(2, 3)}</b><b>two thirds</b></span>
     </div>`,
-    voice: "Two thirds means two of the three equal parts. Tap the parts to shade them, then press check.",
+    voice: "Two thirds means two of the three equal parts. Tap the parts to shade them, then press check. We write two thirds with two numbers. The top number is how many parts are shaded. The bottom number is how many equal parts there are in all.",
   },
   "g3-meet": {
     emoji: "🍰", title: "Meet sixths and eighths",
@@ -82,12 +82,13 @@ export const LESSONS = {
   },
   "g3-compare": {
     emoji: "⚖️", title: "Bigger or smaller?",
-    rule: "Same bottom number: <b>more parts</b> is bigger. Same top number: <b>more cuts</b> make <b>smaller</b> pieces, so 1/8 &lt; 1/2.",
+    rule: `Same bottom number: <b>more parts</b> is bigger. Same top number: <b>more cuts</b> make <b>smaller</b> pieces, so 1/8 &lt; 1/2. The signs: <b>&lt;</b> less than, <b>&gt;</b> greater than, <b>=</b> the same. The open side faces the bigger fraction.`,
     exampleHtml: `<div class="bars">
       <div class="bar-row lesson-focus"><span class="bar-label">${fracHtml(1, 2)}</span>${barSvg(1, 2)}</div>
       <div class="bar-row lesson-focus"><span class="bar-label">${fracHtml(1, 8)}</span>${barSvg(1, 8, "b")}</div>
-    </div>`,
-    voice: "When the bottom numbers are the same, more parts is bigger. When the top numbers are the same, more cuts make smaller pieces. So one eighth is less than one half. Look at the bars!",
+    </div>
+    <div class="demo-eqn"><span class="lesson-focus"><b class="demo-sym">&lt;</b> less than</span><span class="lesson-focus"><b class="demo-sym">=</b> the same</span><span class="lesson-focus"><b class="demo-sym">&gt;</b> greater than</span></div>`,
+    voice: "When the bottom numbers are the same, more parts is bigger. When the top numbers are the same, more cuts make smaller pieces. So one eighth is less than one half. Look at the bars! Here are the signs. This one means less than. This one means greater than. And this one means the same. The open side of the sign faces the bigger fraction.",
   },
 };
 

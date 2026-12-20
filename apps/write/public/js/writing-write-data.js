@@ -162,8 +162,8 @@ export const WRITE_LEVELS = [
   {
     id: "g2-fix-type", grade: 2, level: 1, kind: "type-sentence", writeLevel: true,
     title: "Fix & Type", emoji: "✏️",
-    teach: "Fix the missing <b>capital letters</b>, <b>ending marks</b>, <b>apostrophes</b>, or <b>commas</b> by typing the clean sentence.",
-    say: "This sentence needs fixing! Type it the right way with capitals, apostrophes, and the right mark at the end.",
+    teach: "Fix the missing <b>capital letters</b>, <b>ending marks</b>, <b>apostrophes</b>, or <b>commas</b> by typing the clean sentence. A <b>comma</b> goes between items in a list; an <b>apostrophe</b> takes the place of missing letters (don't = do not).",
+    say: "This sentence needs fixing! Type it the right way with capitals, apostrophes, and the right mark at the end. A comma goes between the items in a list. An apostrophe takes the place of missing letters, like don't for do not.",
     example: `<div class="ex-stack"><div class="ex-chip warn">my dog likes mud</div><div class="ex-chip good lesson-focus">My dog likes mud.</div></div>`,
     items: [
       {

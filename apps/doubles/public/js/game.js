@@ -22,7 +22,7 @@ import { renderExerciseBoard } from "./board.js";
 import { todayNext, todayAdvance, todayMarkDone, confirmLeave } from "./kit/today.js";
 import { whenQuiet } from "./kit/tts.js";
 import { wireAgain, BACK_LABEL } from "./kit/lesson.js";
-import { UPPER_KINDS } from "./upper.js";
+import { WORKED_KINDS } from "./tables.js";
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -332,7 +332,7 @@ export class Game {
       const praise = nextPraise();
       this.feedbackBanner.innerHTML = `<span>🌟 ${praise} ${q.hint}</span>`;
       // Grades 4–5 hints are longer: say the short answer sentence, and wait for it before moving on.
-      const upper = UPPER_KINDS.includes(q.kind);
+      const upper = WORKED_KINDS.includes(q.kind);
       speak(`${praise} ${spoken(upper ? q.spoken : q.hint)}`);
       const assisted = this.qMistakes > 0; // yellow dot if it took a mistake
       const at = this.idx;

@@ -177,8 +177,8 @@ const INTRO_CLOCK = [
   { id: "c630", name: "Half past 6 (6:30)", badge: "half hour :30", clue: "Red hand sits halfway past 6; blue long hand points down at 6.", say: "Half past 6, or 6:30! When the long blue minute hand points straight down to 6, it means 30 minutes.", clock: { hour: 6, minute: 30, showMinuteRing: true } },
   { id: "c900", name: "9 o'clock (9:00)", badge: "on the hour", clue: "Red short hand points left to 9; blue long hand points up to 12.", say: "This clock shows 9 o'clock! Short red hand on 9, long blue hand on 12.", clock: { hour: 9, minute: 0, showMinuteRing: true } },
   { id: "c1230", name: "Half past 12 (12:30)", badge: "half hour :30", clue: "Red hand sits halfway past 12; blue long hand points down to 6.", say: "This shows 12:30, half past 12! The red hand is halfway between 12 and 1.", clock: { hour: 12, minute: 30, showMinuteRing: true } },
-  { id: "c1015", name: "Quarter past 10 (10:15)", badge: ":15 minutes", clue: "Blue hand points right to 3 — count 5, 10, 15 minutes!", say: "At 10:15, count by fives around the edge: 5, 10, 15 when the blue hand points to 3!", clock: { hour: 10, minute: 15, showMinuteRing: true } },
-  { id: "c445", name: "4:45 (Count by 5s)", badge: ":45 minutes", clue: "Blue hand points to 9 (9 × 5 = 45); red hour hand nears 5.", say: "Notice at 4:45 the red hour hand gets close to 5, and the blue minute hand points to 9 for 45 minutes.", clock: { hour: 4, minute: 45, showMinuteRing: true } },
+  { id: "c1100", name: "11 o'clock (11:00)", badge: "on the hour", clue: "Red short hand points to 11; blue long hand points straight up at 12.", say: "This clock shows 11 o'clock! Short red hand on 11, long blue hand on 12.", clock: { hour: 11, minute: 0, showMinuteRing: true } },
+  { id: "c230", name: "Half past 2 (2:30)", badge: "half hour :30", clue: "Red hand sits halfway past 2; blue long hand points down at 6.", say: "Half past 2, or 2:30! The long blue minute hand points straight down to 6.", clock: { hour: 2, minute: 30, showMinuteRing: true } },
 ];
 
 const INTRO_RULER = [
@@ -1552,23 +1552,23 @@ export const LEVELS = [
   {
     id: "g4-convert-intro", grade: 4, level: 1, title: "Meet Unit Conversions", emoji: "🔄",
     introCards: INTRO_CONVERT,
-    teach: "Learn the key conversion rules connecting inches/feet/yards, cm/m, min/hr, qt/gal, oz/lb, and g/kg!",
+    teach: "Learn the key conversion rules connecting inches/feet/yards, cm/m, min/hr, qt/gal, oz/lb, and g/kg! Big to small, multiply. Small to big, divide.",
     say: "Let's explore how bigger and smaller units trade cleanly before converting numbers! Tap every card below.",
     example: `<div class="ex-line">12 in = 1 ft · 60 min = 1 hr · 1,000 g = 1 kg</div>`,
     gen: (rand) => genIntroMatch(INTRO_CONVERT, rand),
   },
   {
     id: "g4-convert-units", grade: 4, level: 1, title: "Convert Units", emoji: "🔁",
-    teach: "Changing from a <b>larger unit</b> to a <b>smaller unit</b> makes MORE pieces — multiply by 12, 3, 4, 16, 60, 100, or 1,000!",
-    say: "Use the conversion clue on each card to convert between feet, inches, meters, centimeters, hours, pounds, and liters!",
-    example: `<div class="ex-line">4 ft × 12 = <b>48 in</b></div>`,
+    teach: "<b>Big unit → small unit</b> makes MORE pieces: <b>multiply</b> (× 12, 60, 1,000…). <b>Small → big</b>: <b>divide</b>.",
+    say: "Use the conversion clue on each card to convert between feet, inches, meters, centimeters, hours, pounds, and liters! Big to small, multiply. Small to big, divide.",
+    example: `<div class="ex-line">4 ft × 12 = <b>48 in</b> · 2,000 mL ÷ 1,000 = <b>2 L</b></div>`,
     gen: genG4ConvertUnits,
   },
   {
     id: "g4-schedules", grade: 4, level: 1, title: "Schedules & Elapsed Time", emoji: "🗓️",
-    teach: "When crossing an hour or noon, jump to the <b>next whole hour</b> first, then add the leftover minutes!",
-    say: "Bridge cleanly across whole hours and noon to solve schedules and elapsed-time challenges!",
-    example: `<div class="ex-line">11:45 → 12:00 (15m) → 12:35 (50m total)</div>`,
+    teach: "<b>Elapsed time</b> = how long from start to end. Jump to the <b>next whole hour</b> first, then add the rest!",
+    say: "Elapsed time is how long it takes from the start to the end. Bridge cleanly across whole hours and noon to solve schedules and elapsed-time challenges!",
+    example: `<div class="ex-line">11:45 → 12:00 (15m) → 12:35 (50m total)</div><div class="ex-line">9:20 → 10:20 (1 hr) → 10:55 (35 min): <b>1 hr 35 min</b> elapsed</div>`,
     gen: genG4Schedules,
   },
   // Grades 4–5 · Level 2

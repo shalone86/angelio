@@ -1,6 +1,6 @@
 # Whole-site bug sweep (Dec 20, 2026)
 
-**Status:** all eight areas reviewed and fixed; **on main** (`f3fbaa7c`, Dec 20). Kitchen's streak cheer (his pick) is on the branch, waiting for his go-ahead.
+**Status:** all eight areas reviewed and fixed; **on main** (`ae9842c6`, Dec 20), with the Kitchen streak cheer and the nightly backup fix.
 **Next step:** his calls below. `workshop/` was not covered.
 
 Each area's findings: `kit.md` · `hub-pages.md` · `hub-server-studio.md` · `games-a.md` · `games-b.md` · `math-apps.md` · `reading-apps.md` · `watch.md`.

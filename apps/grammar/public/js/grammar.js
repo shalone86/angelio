@@ -1562,10 +1562,10 @@ export const BANK_G3_COMMAS_ADDRESS = [
 /** Grade 3: comma after an introductory clause (When…, After…, Before…, Although…, While…) */
 export const BANK_G3_COMMAS_INTRO = [
   { lead: "After we prayed the rosary we ate dinner.", correct: "After we prayed the rosary, we ate dinner.", choices: ["After we prayed the rosary, we ate dinner.", "After, we prayed the rosary we ate dinner.", "After we prayed, the rosary we ate dinner."], hint: "Put a comma after the starting part: After we prayed the rosary,", spoken: "After we prayed the rosary, we ate dinner." },
-  { lead: "When the school bell rang we lined up.", correct: "When the school bell rang, we lined up.", choices: ["When the school bell rang, we lined up.", "When, the school bell rang we lined up.", "When the school, bell rang we lined up."], hint: "Put a comma after the introductory clause: When the school bell rang,", spoken: "When the school bell rang, we lined up." },
-  { lead: "Although it was chilly we played soccer outside.", correct: "Although it was chilly, we played soccer outside.", choices: ["Although it was chilly, we played soccer outside.", "Although, it was chilly we played soccer outside.", "Although it was chilly we played soccer, outside."], hint: "Introductory clause comma: Although it was chilly,", spoken: "Although it was chilly, we played soccer outside." },
-  { lead: "Before the sun rose the rooster crowed loudly.", correct: "Before the sun rose, the rooster crowed loudly.", choices: ["Before the sun rose, the rooster crowed loudly.", "Before, the sun rose the rooster crowed loudly.", "Before the sun rose the rooster, crowed loudly."], hint: "Comma after introductory part: Before the sun rose,", spoken: "Before the sun rose, the rooster crowed loudly." },
-  { lead: "After the rain stopped a rainbow appeared.", correct: "After the rain stopped, a rainbow appeared.", choices: ["After the rain stopped, a rainbow appeared.", "After, the rain stopped a rainbow appeared.", "After the rain, stopped a rainbow appeared."], hint: "Put a comma after the introductory clause: After the rain stopped,", spoken: "After the rain stopped, a rainbow appeared." },
+  { lead: "When the school bell rang we lined up.", correct: "When the school bell rang, we lined up.", choices: ["When the school bell rang, we lined up.", "When, the school bell rang we lined up.", "When the school, bell rang we lined up."], hint: "Put a comma after the beginning part: When the school bell rang,", spoken: "When the school bell rang, we lined up." },
+  { lead: "Although it was chilly we played soccer outside.", correct: "Although it was chilly, we played soccer outside.", choices: ["Although it was chilly, we played soccer outside.", "Although, it was chilly we played soccer outside.", "Although it was chilly we played soccer, outside."], hint: "Comma after the beginning part: Although it was chilly,", spoken: "Although it was chilly, we played soccer outside." },
+  { lead: "Before the sun rose the rooster crowed loudly.", correct: "Before the sun rose, the rooster crowed loudly.", choices: ["Before the sun rose, the rooster crowed loudly.", "Before, the sun rose the rooster crowed loudly.", "Before the sun rose the rooster, crowed loudly."], hint: "Comma after the beginning part: Before the sun rose,", spoken: "Before the sun rose, the rooster crowed loudly." },
+  { lead: "After the rain stopped a rainbow appeared.", correct: "After the rain stopped, a rainbow appeared.", choices: ["After the rain stopped, a rainbow appeared.", "After, the rain stopped a rainbow appeared.", "After the rain, stopped a rainbow appeared."], hint: "Put a comma after the beginning part: After the rain stopped,", spoken: "After the rain stopped, a rainbow appeared." },
   { lead: "While Mom cooked dinner we set the table.", correct: "While Mom cooked dinner, we set the table.", choices: ["While Mom cooked dinner, we set the table.", "While, Mom cooked dinner we set the table.", "While Mom cooked, dinner we set the table."], hint: "Put a comma after the opening part: While Mom cooked dinner,", spoken: "While Mom cooked dinner, we set the table." },
 ];
 
@@ -2301,8 +2301,8 @@ export function lessonIntroFor(stage) {
       return {
         title: s.title,
         badgeHtml: "🧱",
-        voice: "Let's build sentences! Every sentence starts with a capital letter and ends with a punctuation mark. Tap or drag the words in order so the sentence makes sense!",
-        rule: "Start with the <b>Capital Word</b> and end with the word that has a <b>. ? or !</b>",
+        voice: "Let's build sentences! Every sentence starts with a capital letter, a big letter, and ends with a punctuation mark. Tap or drag the words in order so the sentence makes sense!",
+        rule: "Start with the <b>Capital Word</b> (the one with a big letter) and end with the word that has a <b>. ? or !</b>",
         exampleHtml: `<div class="onboarding-example-row">
           <div class="word-tile pos-article onboarding-focus"><span class="cap-highlight">T</span>he</div>
           <div class="word-tile pos-noun">dog</div>
@@ -2527,8 +2527,8 @@ export function lessonIntroFor(stage) {
       return {
         title: s.title,
         badgeHtml: "🤝",
-        voice: "Subjects and verbs must agree! When the subject is just one person or animal, the present-tense action verb adds an S, like The puppy eats. When the subject is more than one, the verb does not add S, like The kittens dance!",
-        rule: "<b>One</b> subject → verb with <b>-s</b> (<i>puppy eats</i>). <b>More than one</b> → base verb (<i>kittens dance</i>).",
+        voice: "Subjects and verbs must agree! The subject is who or what the sentence is about. Present tense means it is happening now. When the subject is just one person or animal, the action verb adds an S, like The puppy eats. When the subject is more than one, the verb does not add S, like The kittens dance!",
+        rule: "The <b>subject</b> is who or what the sentence is about. <b>One</b> subject → verb with <b>-s</b> (<i>puppy eats</i>). <b>More than one</b> → base verb (<i>kittens dance</i>).",
         exampleHtml: `<div class="onboarding-example-row">
           <div class="word-tile">The</div>
           <div class="word-tile">puppy</div>

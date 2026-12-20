@@ -802,9 +802,9 @@ export function upperIntro(s) {
         exampleHtml: row(block("4 × 20 = 80"), op("+"), block("4 × 3 = 12"), op("="), block("92", true)) + cap("<b>4 × 23</b>: 80 + 12 = <b>92</b>!"),
         exampleExplain: "Split 23 into 20 and 3. 4 times 20 is 80, 4 times 3 is 12, and 80 plus 12 is 92." };
     case "g4-area-hundreds":
-      return { voice: "Bigger numbers just get more boxes! For 3 times 214, split 214 into 200, 10 and 4. 3 times 200 is 600, 3 times 10 is 30, and 3 times 4 is 12. Add them up: 642!",
-        rule: "One box for each place: <b>hundreds, tens and ones</b>. Multiply each, then add.",
-        exampleHtml: row(block("600"), op("+"), block("30"), op("+"), block("12"), op("="), block("642", true)) + cap("<b>3 × 214</b> = 3 × 200 + 3 × 10 + 3 × 4 = <b>642</b>!"),
+      return { voice: "Bigger numbers just get more boxes! For 3 times 214, split 214 into 200, 10 and 4. 3 times 200 is 600, 3 times 10 is 30, and 3 times 4 is 12. Add them up: 642! A 4-digit number gets a thousands box too: 2 times 1,234 is 2,000 plus 400 plus 60 plus 8.",
+        rule: "One box for each place: <b>hundreds, tens and ones</b>, and <b>thousands</b> for a 4-digit number. Multiply each, then add.",
+        exampleHtml: row(block("600"), op("+"), block("30"), op("+"), block("12"), op("="), block("642", true)) + cap("<b>3 × 214</b> = 3 × 200 + 3 × 10 + 3 × 4 = <b>642</b>!") + cap("<b>2 × 1,234</b>: 2 × 1,000 + 2 × 200 + 2 × 30 + 2 × 4 = <b>2,468</b>"),
         exampleExplain: "Split 214 into 200, 10 and 4. Multiply each box by 3, then add: 600, 30 and 12 make 642." };
     case "g4-area-two":
       return { voice: "Two-digit times two-digit makes four boxes, like a chocolate bar! For 12 times 14, split 12 into 10 and 2, and 14 into 10 and 4. The boxes are 100, 40, 20 and 8. Add them: 168!",
@@ -827,19 +827,19 @@ export function upperIntro(s) {
         exampleHtml: row(block("7 tens ÷ 3 = 2 each, 1 left"), arrow("trade"), block("12 ones ÷ 3 = 4 each")) + row(block("72 ÷ 3 = 24", true)),
         exampleExplain: "7 tens share as 2 tens each with 1 ten left. Trade it for 10 ones, so 12 ones share as 4 each. That's 24." };
     case "g4-factor-pairs":
-      return { voice: "Factor pairs and primes! 12 beads can make 1 row of 12, 2 rows of 6, or 3 rows of 4. Those are the factor pairs of 12. A prime number, like 7, can only make one rectangle: 1 row of 7!",
-        rule: "A <b>factor pair</b> makes a full rectangle. A <b>prime</b> number makes only 1 rectangle: 1 row.",
-        exampleHtml: row(block("1 × 12"), block("2 × 6"), block("3 × 4", true)) + cap("12 is <b>composite</b>. 7 makes only 1 × 7, so 7 is <b>prime</b>."),
-        exampleExplain: "12 makes 1 by 12, 2 by 6 and 3 by 4. 7 only makes 1 by 7, so 7 is prime." };
+      return { voice: "Factor pairs and primes! 12 beads can make 1 row of 12, 2 rows of 6, or 3 rows of 4. Those are the factor pairs of 12. A prime number, like 7, can only make one rectangle: 1 row of 7! A number that makes more than one rectangle, like 12, is composite.",
+        rule: "A <b>factor pair</b> makes a full rectangle. A <b>prime</b> number makes only 1 rectangle: 1 row. A number with <b>more than one</b> rectangle is <b>composite</b>.",
+        exampleHtml: row(block("1 × 12"), block("2 × 6"), block("3 × 4", true)) + cap("12 makes 3 rectangles, so it is <b>composite</b>. 7 makes only 1 × 7, so 7 is <b>prime</b>."),
+        exampleExplain: "12 makes 1 by 12, 2 by 6 and 3 by 4, so 12 is composite. 7 only makes 1 by 7, so 7 is prime." };
     case "g5-meet-order":
       return { voice: "Meet Order of Operations! Math has an order, so everyone gets the same answer. First, anything in parentheses. Then times and divide, from left to right. Last, plus and minus. So 3 plus 5 times 2 is 3 plus 10, which is 13. But with parentheses around 3 plus 5, it's 8 times 2, which is 16!",
         rule: "1. <b>( )</b> parentheses &nbsp;2. <b>× ÷</b> left to right &nbsp;3. <b>+ −</b> left to right",
         exampleHtml: row(block("3 + 5 × 2"), arrow(), block("3 + 10 = 13", true)) + row(block("(3 + 5) × 2"), arrow(), block("8 × 2 = 16", true)),
         exampleExplain: "Times comes before plus, so 3 plus 5 times 2 is 13. Parentheses come first, so open parentheses 3 plus 5 close parentheses times 2 is 16." };
     case "g5-words-to-math":
-      return { voice: "Words to Expressions! Sum means add, difference means subtract, product means multiply, twice or double means times 2, and half means divided by 2. When something happens first, put it in parentheses. Add 8 and 7, then multiply by 2, is open parentheses 8 plus 7 close parentheses times 2!",
-        rule: "<b>sum</b> + &nbsp; <b>difference</b> − &nbsp; <b>product</b> × &nbsp; <b>twice</b> × 2 &nbsp; <b>half</b> ÷ 2. What comes first goes in <b>( )</b>.",
-        exampleHtml: row(block("Add 8 and 7, then multiply by 2"), arrow(), block("(8 + 7) × 2", true)),
+      return { voice: "Words to Expressions! Sum means add, difference means subtract, product means multiply, twice or double means times 2, and half means divided by 2. When something happens first, put it in parentheses. Add 8 and 7, then multiply by 2, is open parentheses 8 plus 7 close parentheses times 2! Sometimes you only compare, with no need to solve. 3 times open parentheses 18 plus 7 close parentheses is 3 times as big as 18 plus 7. And divided by 2 is half as big.",
+        rule: "<b>sum</b> + &nbsp; <b>difference</b> − &nbsp; <b>product</b> × &nbsp; <b>twice</b> × 2 &nbsp; <b>half</b> ÷ 2. What comes first goes in <b>( )</b>. To compare, no need to solve: × 3 is <b>3 times as big</b>, ÷ 2 is <b>half as big</b>.",
+        exampleHtml: row(block("Add 8 and 7, then multiply by 2"), arrow(), block("(8 + 7) × 2", true)) + row(block("3 × (18 + 7)"), arrow(), block("3 times as big as 18 + 7", true)),
         exampleExplain: "Adding comes first, so 8 plus 7 goes in parentheses, then times 2." };
     case "g5-powers-of-ten":
       return { voice: "Slide the digits! When you multiply by 10, every digit slides one place bigger, to the left. Times 100 slides 2 places, and times 1,000 slides 3. Dividing slides the other way. So 4.5 times 10 is 45, and 35 divided by 100 is 0.35!",
@@ -857,8 +857,8 @@ export function upperIntro(s) {
         exampleHtml: row(block("156 − 120 = 36"), arrow(), block("36 − 36 = 0")) + row(block("10 + 3 = 13", true)),
         exampleExplain: "10 groups of 12 is 120, and 3 groups of 12 is 36. 10 plus 3 is 13 groups." };
     case "g5-decimal-doubles":
-      return { voice: "Decimal Doubles and Halves! Double 2.4 is 2 plus 2 wholes, and 4 plus 4 tenths: 4.8. When you get 10 tenths, trade them for 1 whole! Double 3.6 is 6 wholes and 12 tenths, which is 7.2!",
-        rule: "Double the <b>wholes</b>, double the <b>tenths</b>. <b>10 tenths</b> trade for 1 whole!",
+      return { voice: "Decimal Doubles and Halves! Double 2.4 is 2 plus 2 wholes, and 4 plus 4 tenths: 4.8. When you get 10 tenths, trade them for 1 whole! Double 3.6 is 6 wholes and 12 tenths, which is 7.2! Hundredths work the same way: 1.25 plus 1.25 is 2.50. With money, the pieces are dollars, dimes and pennies. To halve an odd number like 9, trade 1 whole for 10 tenths: half of 9 is 4.5.",
+        rule: "Double the <b>wholes</b>, double the <b>tenths</b>. <b>10 tenths</b> trade for 1 whole! <b>Hundredths</b> work the same: 1.25 + 1.25 = 2.50. Money: <b>dollars, dimes</b> (tenths) and <b>pennies</b> (hundredths). To halve 9, trade 1 whole for 10 tenths: 4.5.",
         exampleHtml: row(block("3.6 + 3.6"), arrow(), block("6 + 12 tenths"), arrow(), block("7.2", true)),
         exampleExplain: "3 plus 3 is 6 wholes, and 6 plus 6 is 12 tenths. Trade 10 tenths for 1 whole: 7.2." };
     case "g5-tenths-groups":

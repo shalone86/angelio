@@ -1492,9 +1492,9 @@ export const LEVELS = [
   },
   {
     id: "k1-sides-corners", grade: 1, level: 1, title: "Sides & Corners", emoji: "🔷",
-    teach: "Count the <b>straight sides</b> and pointy <b>corners</b> around each shape. A smooth circle has <b>0</b>!",
-    say: "Count every straight side and pointy corner around each shape. Circles have zero straight sides and zero corners!",
-    example: `<div class="ex-line">Triangle: <b>3</b> sides · Square: <b>4</b> · Hexagon: <b>6</b></div>`,
+    teach: "Count the <b>straight sides</b> and pointy <b>corners</b> around each shape. A smooth circle has <b>0</b>! Some names tell the count: <b>pentagon</b> 5, <b>hexagon</b> 6, <b>octagon</b> 8.",
+    say: "Count every straight side and pointy corner around each shape. Circles have zero straight sides and zero corners! A pentagon has five sides, a hexagon has six, and an octagon has eight.",
+    example: `<div class="ex-line">Triangle: <b>3</b> sides · Square: <b>4</b> · ⬠ Pentagon: <b>5</b> · ⬡ Hexagon: <b>6</b> · 🛑 Octagon: <b>8</b></div>`,
     gen: genK1SidesCorners,
   },
   // Grades K–1 · Level 2
@@ -1552,8 +1552,8 @@ export const LEVELS = [
   },
   {
     id: "g2-mirror-grid", grade: 2, level: 2, title: "Mirror Grid", emoji: "🪞",
-    teach: "Reflect the colored tiles across the dashed <b>mirror line</b>: near squares stay near the mirror, and far squares stay far!",
-    say: "Paint the matching mirror reflection on the right side of the dashed line! Tap any square to toggle it on or off.",
+    teach: "A <b>reflection</b> is the mirror picture. Reflect the colored tiles across the dashed <b>mirror line</b>: near squares stay near the mirror, and far squares stay far!",
+    say: "A reflection is the mirror picture. Paint the matching mirror reflection on the right side of the dashed line! Tap any square to toggle it on or off.",
     example: `<div class="ex-line">Left edge ↔ Right edge · Middle ↔ Middle</div>`,
     gen: genG2MirrorGrid,
   },
@@ -1570,8 +1570,8 @@ export const LEVELS = [
   {
     id: "g3-lines-intro", grade: 3, level: 1, title: "Meet Lines & Rays", emoji: "🔎",
     introCards: INTRO_LINES,
-    teach: "Tap each geometry card to learn <b>Points, Segments, Rays, Lines, Parallel, Intersecting,</b> and <b>Perpendicular Lines</b>.",
-    say: "Let's meet points, segments, rays, and lines before we practice! Tap each card to see the dots and arrows and hear what they mean.",
+    teach: "Tap each geometry card to learn <b>Points, Segments, Rays, Lines, Parallel, Intersecting,</b> and <b>Perpendicular Lines</b>. Perpendicular lines make a square corner of <b>90°</b>. The ° means <b>degrees</b>.",
+    say: "Let's meet points, segments, rays, and lines before we practice! Tap each card to see the dots and arrows and hear what they mean. Perpendicular lines make a square corner of 90 degrees.",
     example: `<div class="ex-line">• Point · •—• Segment · •→ Ray · ↔ Line</div>`,
     gen: (rand) => genIntroMatch(INTRO_LINES, rand),
   },
@@ -1585,8 +1585,8 @@ export const LEVELS = [
   {
     id: "g3-angles-intro", grade: 3, level: 1, title: "Meet Angles", emoji: "🔎",
     introCards: INTRO_ANGLES,
-    teach: "Explore <b>Right (90°)</b>, <b>Acute (&lt; 90°)</b>, <b>Obtuse (&gt; 90°)</b>, and <b>Straight (180°)</b> angles before quizzing!",
-    say: "Let's meet the four angle types! Tap each angle card to see how wide it opens and hear its name.",
+    teach: "Explore <b>Right (90°)</b>, <b>Acute (&lt; 90°)</b>, <b>Obtuse (&gt; 90°)</b>, and <b>Straight (180°)</b> angles before quizzing! The ° means <b>degrees</b>, how wide an angle opens: a square corner is 90°. <b>&lt;</b> means smaller than, and <b>&gt;</b> means bigger than.",
+    say: "Let's meet the four angle types! Tap each angle card to see how wide it opens and hear its name. Degrees tell how wide an angle opens. A square corner is 90 degrees. The sign that points left means smaller than, and the sign that points right means bigger than.",
     example: `<div class="ex-line">Acute &lt; 90° · Right = 90° · Obtuse &gt; 90° · Straight = 180°</div>`,
     gen: (rand) => genIntroMatch(INTRO_ANGLES, rand),
   },
@@ -1616,8 +1616,8 @@ export const LEVELS = [
   {
     id: "g3-symmetry-intro", grade: 3, level: 2, title: "Meet Lines of Symmetry", emoji: "🔎",
     introCards: INTRO_SYMMETRY,
-    teach: "A <b>line of symmetry</b> is a fold where both halves match. Some shapes have <b>many</b>, some <b>one</b>, and some have <b>none</b>!",
-    say: "Let's meet lines of symmetry! Tap each shape to see its fold lines. Some shapes fold many ways, and a parallelogram has none.",
+    teach: "A <b>line of symmetry</b> is a fold where both halves match. Some shapes have <b>many</b>, some <b>one</b>, and some have <b>none</b>! A <b>regular</b> shape has all its sides and angles equal.",
+    say: "Let's meet lines of symmetry! Tap each shape to see its fold lines. Some shapes fold many ways, and a parallelogram has none. A regular shape has all its sides and angles equal.",
     example: `<div class="ex-line">Square 4 · Rectangle 2 · Triangle 3 · Parallelogram 0</div>`,
     gen: genSymmetryIntro,
   },
