@@ -1182,6 +1182,7 @@ export function createKitchenScene(canvas, { models = {}, onContextLost, narrow 
     matCache.clear();
     unitGeo.dispose();
     renderer.dispose();
+    renderer.forceContextLoss?.();
   }
 
   return {

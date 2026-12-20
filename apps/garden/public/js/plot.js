@@ -908,6 +908,7 @@ export function createPlot(canvas, { models = {}, stage, gardener, gardeners: pi
     dispose() {
       disposed = true;
       R.dispose();
+      R.forceContextLoss?.();
     },
   };
 }

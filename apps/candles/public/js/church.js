@@ -821,6 +821,7 @@ export function createChurch(canvas, { season, models: loaded = {}, rite = "roma
   function resize(newPad) {
     if (newPad) pad = newPad;
     const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return; // hidden or zero-size canvas: skip, never a NaN aspect
     R.setSize(w, h, false); cam.aspect = w / h;
     cam.clearViewOffset(); // measure without the last fit's shift (it made big screens zoom in too far)
     if (closeUp) { // your helper, close: in front of him, at his height (the preview when a kid taps a helper)
