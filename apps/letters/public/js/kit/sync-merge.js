@@ -16,7 +16,12 @@
 //   angelio:stickers  union; earliest t kept, big = either.
 //   angelio:bells     a per-device ledger l = { <deviceId>: { e: earned, s: spent } }, each counter max'd; balance = Σe − Σs
 //                     (never below 0), so offline devices can't lose or double bells.
-//   anything else (angelio:world, angelio:diorama, unknown kid keys)  the whole key from the newer side.
+//   angelio:diorama   field by field (mergeDiorama): unlocked pieces/worlds/ribbons/poses unioned, one-way flags either, counters max,
+//                     what the kid built and chose (placed, base, packed…) from the newer side.
+//   readtogether:v1   `done` (passage → day) unioned, the latest day kept; the rest (words, level, size…) from the newer side.
+//   today:v1          `done` (day → tracks) unioned per day; the rest (grade, plans, custom, last) from the newer side.
+//   jessetree:v1      same year: `opened` unioned, `placed` per ornament (newer side first); another year: the newer side whole.
+//   anything else (angelio:world, unknown kid keys)  the whole key from the newer side.
 import { isKidKey, FACES, COLORS, GRADES } from "./kids.js";
 
 export const DOC_VERSION = 1;
@@ -215,6 +220,60 @@ function mergeSave(ta, a, tb, b) {
   return out;
 }
 
+// ───────── keys with a few one-way parts: those merge, the rest comes from the newer side ─────────
+const sortedUnion = (...lists) => [...new Set(lists.flatMap((l) => (Array.isArray(l) ? l : []).filter((x) => typeof x === "string")))].sort();
+const maxInt = (x, y) => Math.max(Number.isFinite(x) ? x : 0, Number.isFinite(y) ? y : 0);
+/** The newer side's whole object (a time tie falls to the larger text, so merge(a, b) = merge(b, a)). */
+const newerOf = (ta, a, tb, b) => (ta !== tb ? (ta > tb ? a : b) : canon(a) >= canon(b) ? a : b);
+
+/** angelio:diorama (shape: hub/public/games/diorama/store.js loadDiorama). Never lose a prize: unlocked pieces, worlds
+ *  (`unlockedBases`, and `heldBases` for Studio worlds the page didn't know yet), ribbons and poses are unioned; `welcomeClaimed`
+ *  and `tourSeen` are true if either is; the box counters and `views` take the larger. What the kid built and chose (placed,
+ *  packed, base, moods, stageOffer, freeBoxes, season…) comes from the newer side as a whole: scenes are not merged. */
+function mergeDiorama(ta, a, tb, b) {
+  const out = { ...newerOf(ta, a, tb, b) };
+  for (const k of ["unlocked", "unlockedBases", "heldBases", "ribbons"]) {
+    const u = sortedUnion(a[k], b[k]);
+    if (u.length || k in a || k in b) out[k] = u;
+  }
+  const poses = bare();
+  for (const body of new Set([...Object.keys(isObj(a.poses) ? a.poses : {}), ...Object.keys(isObj(b.poses) ? b.poses : {})])) poses[body] = sortedUnion(a.poses?.[body], b.poses?.[body]);
+  if ("poses" in a || "poses" in b) out.poses = poses;
+  for (const k of ["welcomeClaimed", "tourSeen"]) if (k in a || k in b) out[k] = a[k] === true || b[k] === true;
+  for (const k of ["opened", "stageBoxes", "freeOpened", "version"]) if (k in a || k in b) out[k] = maxInt(a[k], b[k]);
+  if (isObj(a.views) || isObj(b.views)) {
+    const views = bare(), va = isObj(a.views) ? a.views : {}, vb = isObj(b.views) ? b.views : {};
+    for (const k of new Set([...Object.keys(va), ...Object.keys(vb)])) views[k] = maxInt(va[k], vb[k]);
+    out.views = views;
+  }
+  return out;
+}
+/** readtogether:v1 (hub/public/read-together/state.js): passages read stay read (the later day is kept). Words come from the
+ *  newer side: a learned word is deleted there, so a union would bring it back. */
+function mergeReadTogether(ta, a, tb, b) {
+  const out = { ...newerOf(ta, a, tb, b) }, da = isObj(a.done) ? a.done : {}, db = isObj(b.done) ? b.done : {}, done = bare();
+  for (const k of new Set([...Object.keys(da), ...Object.keys(db)])) done[k] = [da[k], db[k]].filter((d) => typeof d === "string").sort().pop() ?? da[k] ?? db[k];
+  if ("done" in a || "done" in b) out.done = done;
+  return out;
+}
+/** today:v1 (hub/public/js/today.js): which tracks were done on each day are unioned; the rest from the newer side. */
+function mergeToday(ta, a, tb, b) {
+  const out = { ...newerOf(ta, a, tb, b) }, da = isObj(a.done) ? a.done : {}, db = isObj(b.done) ? b.done : {}, done = bare();
+  for (const k of new Set([...Object.keys(da), ...Object.keys(db)])) done[k] = sortedUnion(da[k], db[k]);
+  if ("done" in a || "done" in b) out.done = done;
+  return out;
+}
+/** jessetree:v1 (hub/public/js/jesse-tree.js): {year, opened, placed}. Same year: an opened ornament stays opened (the page
+ *  puts them back in order); where one hangs comes from the newer side, else the other. A different year: the newer side. */
+function mergeJesseTree(ta, a, tb, b) {
+  const win = newerOf(ta, a, tb, b);
+  if (a.year !== b.year || !Array.isArray(a.opened) || !Array.isArray(b.opened)) return win;
+  const lose = win === a ? b : a, opened = sortedUnion(a.opened, b.opened), placed = bare();
+  for (const id of opened) { const p = isObj(win.placed) && win.placed[id] !== undefined ? win.placed[id] : isObj(lose.placed) ? lose.placed[id] : undefined; if (p !== undefined) placed[id] = p; }
+  return { ...win, opened, placed };
+}
+const KEY_MERGES = { "angelio:diorama": mergeDiorama, "readtogether:v1": mergeReadTogether, "today:v1": mergeToday, "jessetree:v1": mergeJesseTree };
+
 // ───────── one key of the document ─────────
 const APP_SAVE = /^[a-z][a-z0-9-]*:v\d+$/;
 const lww = (a, b) => (a.t !== b.t ? (a.t > b.t ? a : b) : a.v >= b.v ? a : b);
@@ -226,6 +285,7 @@ export function mergeEntry(key, a, b) {
   let v;
   if (key === "angelio:bells" && isObj(px) && isObj(py)) v = canon(mergeBells(px, py));
   else if (key === "angelio:stickers" && isObj(px) && isObj(py)) v = canon(mergeStickers(px, py));
+  else if (KEY_MERGES[key] && isObj(px) && isObj(py)) v = canon(KEY_MERGES[key](x.t, px, y.t, py));
   else if (key !== "angelio:bells" && key !== "angelio:stickers" && APP_SAVE.test(key) && isObj(px) && isObj(py)) v = canon(mergeSave(x.t, px, y.t, py));
   else v = lww(x, y).v;
   return { v, t };

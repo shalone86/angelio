@@ -7,6 +7,8 @@ export const WORLD = "angelio:world";
 // Each game's own progress key → a short name.
 export const GAMES = { "regroup:v1": "regroup", "snapsplit:v1": "snap", "doubles:v1": "doubles", "grammar:v1": "grammar", "fractions:v1": "fractions", "letters:v1": "letters", "readaloud:v1": "read" };
 
+// localStorage itself can throw when the browser blocks storage (just naming it), so it is only touched inside a try.
+const defaultStore = () => { try { return typeof localStorage !== "undefined" ? localStorage : null; } catch { return null; } };
 const read = (store, k, fallback) => { try { return JSON.parse(store.getItem(k) ?? "null") ?? fallback; } catch { return fallback; } };
 const write = (store, k, v) => { try { store.setItem(k, JSON.stringify(v)); } catch { /* storage blocked */ } };
 
@@ -18,7 +20,7 @@ export function normalize(s) {
 }
 
 /** All stickers as [{ key, e, big, game }], oldest first. Copies stickers from older saves in once. */
-export function loadStickers(store = localStorage) {
+export function loadStickers(store = defaultStore()) {
   const all = read(store, SHARED, {});
   let changed = false;
   for (const [k, game] of Object.entries(GAMES)) {
@@ -40,7 +42,7 @@ export function loadStickers(store = localStorage) {
 
 export const pointsFor = (stickers) => stickers.reduce((n, s) => n + (s.big ? 2 : 1), 0);
 
-export function loadWorld(store = localStorage) {
+export function loadWorld(store = defaultStore()) {
   const w = read(store, WORLD, {});
   return { scene: w.scene ?? "meadow", placed: w.placed ?? {}, seenPoints: w.seenPoints ?? 0,
     seenAt: typeof w.seenAt === "number" ? w.seenAt : null, newKeys: Array.isArray(w.newKeys) ? w.newKeys : [] };
@@ -64,4 +66,4 @@ export function markNew(stickers, world, now = Date.now()) {
   const changed = seenAt !== world.seenAt || newKeys.join("\n") !== (world.newKeys ?? []).join("\n");
   return { seenAt, newKeys, changed };
 }
-export const saveWorld = (w, store = localStorage) => write(store, WORLD, w);
+export const saveWorld = (w, store = defaultStore()) => write(store, WORLD, w);

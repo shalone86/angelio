@@ -3,7 +3,7 @@
 // service worker saves its own files when it's installed here, and kit/sw-offline.js plays the saved videos back.
 import {
   CACHES, SAVE_KEY, workers, versionOf, staleWorkers, watchRows, defaultTicks, filesFor, sizeOf, fmtBytes, rowLine,
-  storageLine, DATA_URLS, artUrls, voiceUrls, whenLine, mediaKey,
+  storageLine, DATA_URLS, artUrls, voiceUrls, whenLine, mediaKey, IDLE_MS, WORKER_MS, idleTimer, withTimeout,
 } from "/js/trip.js";
 
 const $ = (s) => document.querySelector(s);
@@ -105,7 +105,8 @@ function setProgress(frac, text) {
   if (text) progress.textContent = text;
 }
 
-async function installWorker(w) {
+const installWorker = (w) => withTimeout(installWorkerNow(w), WORKER_MS, `${w.name} couldn't save`);
+async function installWorkerNow(w) {
   const reg = await navigator.serviceWorker.register(w.script, { scope: w.scope });
   if (!reg.installing && !reg.waiting) { try { await reg.update(); } catch { /* keep the one we have */ } }
   const sw = reg.installing || reg.waiting;
@@ -125,19 +126,32 @@ async function pool(items, n, fn) {
 
 /** Save one file in a cache as it downloads, counting its bytes. */
 async function saveFile(cache, url, onBytes, init) {
-  const res = await fetch(url, { cache: "no-store", ...init });
-  if (!res.ok) throw new Error(`${res.status}`);
-  const headers = new Headers();
-  for (const h of ["content-type", "content-length"]) if (res.headers.get(h)) headers.set(h, res.headers.get(h));
-  let body = res.body;
-  if (body && onBytes && typeof TransformStream !== "undefined") {
-    body = body.pipeThrough(new TransformStream({ transform(chunk, ctl) { onBytes(chunk.byteLength); ctl.enqueue(chunk); } }));
-  }
-  await cache.put(url, new Response(body, { status: 200, headers }));
+  // Given up on (and counted as not saved) when no bytes arrive for a minute; a big video may take as long as bytes keep coming.
+  const ctl = new AbortController(), dog = idleTimer(IDLE_MS, () => ctl.abort());
+  try {
+    const res = await fetch(url, { cache: "no-store", ...init, signal: ctl.signal });
+    if (!res.ok) throw new Error(`${res.status}`);
+    const headers = new Headers();
+    for (const h of ["content-type", "content-length"]) if (res.headers.get(h)) headers.set(h, res.headers.get(h));
+    let body = res.body;
+    if (body && typeof TransformStream !== "undefined") {
+      body = body.pipeThrough(new TransformStream({ transform(chunk, c) { dog.poke(); onBytes?.(chunk.byteLength); c.enqueue(chunk); } }));
+    } else dog.stop(); // can't see the bytes arrive: no watchdog for the body
+    await cache.put(url, new Response(body, { status: 200, headers }));
+  } catch (e) {
+    if (dog.stalled) throw new Error("stalled");
+    throw e;
+  } finally { dog.stop(); }
 }
 
 async function download() {
   busy = true;
+  try { await downloadNow(); }
+  catch { progress.textContent = "Something stopped the download. Tap Update downloads to try again."; }
+  finally { busy = false; drawRows(); drawState(); } // the button always comes back
+}
+
+async function downloadNow() {
   $("#go").disabled = true;
   $("#go").textContent = "Downloading… keep this page open";
   $("#state").className = "state";
@@ -169,13 +183,14 @@ async function download() {
     const data = await caches.open(CACHES.data), voice = await caches.open(CACHES.voice);
     let clips = null, art = null;
     for (const u of DATA_URLS) {
+      const ctl = new AbortController(), dog = idleTimer(IDLE_MS, () => ctl.abort());
       try {
-        const res = await fetch(u, { cache: "no-store", ...(u === "/api/clips" && code ? { headers: { "x-angelio-code": code } } : {}) });
+        const res = await fetch(u, { cache: "no-store", signal: ctl.signal, ...(u === "/api/clips" && code ? { headers: { "x-angelio-code": code } } : {}) });
         if (!res.ok) continue;
         if (u === "/api/clips") clips = await res.clone().json().catch(() => null);
         if (u === "/api/art") art = await res.clone().json().catch(() => null);
         await data.put(u, res);
-      } catch { /* that one stays online-only */ }
+      } catch { /* that one stays online-only */ } finally { dog.stop(); }
     }
     try { await data.put("/watch/data/sizes.json", new Response(JSON.stringify(sizes), { headers: { "content-type": "application/json" } })); } catch { /* fine */ }
     const haveVoice = new Set((await voice.keys()).map((r) => new URL(r.url).pathname + new URL(r.url).search));

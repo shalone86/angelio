@@ -207,3 +207,27 @@ test("Studio: the repo copy at first; a bad reading is refused; a save is what t
   // the other documents are untouched
   assert.equal((await worker.fetch(new Request("https://angelio.org/api/content/reading"), e)).status, 404);
 });
+
+test("a recorded sound that fails to play is spoken by the voice instead of staying silent", async () => {
+  const spoken = [], g = globalThis, realFetch = g.fetch;
+  g.Audio = class { play() { setTimeout(() => this.onerror?.(), 0); return Promise.resolve(); } pause() {} };
+  g.fetch = async (u) => (String(u).startsWith("/api/clips") ? { ok: true, json: async () => ({ clips: { f: { shh: 1 }, m: {} } }) } : { ok: false });
+  g.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } };
+  g.speechSynthesis = { cancel() {}, speak(u) { spoken.push(u.text); setTimeout(() => u.onend?.(), 0); } };
+  try {
+    const { loadClips, say } = await import("../public/read-together/sound.js");
+    await loadClips();
+    await say({ clip: "shh", text: "sh" });
+    assert.deepEqual(spoken, ["sh"]);
+  } finally { for (const k of ["Audio", "SpeechSynthesisUtterance", "speechSynthesis"]) delete g[k]; g.fetch = realFetch; }
+});
+
+test("days are stamped in the family's own day, not UTC", async () => {
+  const { recordReading, defaultState } = await import("../public/read-together/state.js");
+  const p = { id: "p", level: 1, pages: ["The cat sat."] };
+  const evening = new Date(2026, 11, 19, 21, 30); // 9:30 pm local: in UTC this is already Dec 20 in the US
+  const st = recordReading(defaultState(), p, new Set(["cat"]), { now: evening });
+  assert.equal(st.words.cat.last, "2026-12-19");
+  const done = recordReading(defaultState(), p, new Set(), { now: evening });
+  assert.ok(Object.values(done.done ?? {}).every((d) => d === "2026-12-19"));
+});

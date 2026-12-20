@@ -170,3 +170,24 @@ export function whenLine(at, now = Date.now()) {
   if (days < 14) return `${days} days ago`;
   return new Date(at).toLocaleDateString(undefined, { month: "short", day: "numeric" });
 }
+
+// ───────── never hang: a stalled download is given up on, not waited for forever ─────────
+export const IDLE_MS = 60_000;      // a file that gets no bytes for this long is given up on (a big video can take as long as it likes while bytes flow)
+export const WORKER_MS = 180_000;   // an app's service worker saving all its files
+/** A watchdog: `poke()` on every sign of life; if `ms` pass with none, `onStall()` runs once (and `stalled` is true). `stop()` when done. */
+export function idleTimer(ms, onStall, { setT = setTimeout, clearT = clearTimeout } = {}) {
+  let id = null, over = false, fired = false;
+  const arm = () => { id = setT(() => { id = null; over = true; fired = true; onStall(); }, ms); };
+  arm();
+  return {
+    poke() { if (over) return; clearT(id); arm(); },
+    stop() { over = true; if (id !== null) clearT(id); id = null; },
+    get stalled() { return fired; },
+  };
+}
+/** The promise, or a rejection with `message` if it hasn't settled in `ms`. */
+export function withTimeout(promise, ms, message, { setT = setTimeout, clearT = clearTimeout } = {}) {
+  let id;
+  const late = new Promise((_, rej) => { id = setT(() => rej(new Error(message)), ms); });
+  return Promise.race([promise, late]).finally(() => clearT(id));
+}
