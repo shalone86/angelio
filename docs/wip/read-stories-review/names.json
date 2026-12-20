@@ -1,0 +1,476 @@
+[
+  {
+    "id": "l1-hot-pot",
+    "level": 1,
+    "title": null,
+    "names": [
+      [
+        "Ted",
+        "Dom"
+      ]
+    ],
+    "why": "keeps short o (pot/Dom)",
+    "before": [
+      "Mom got a big pot. She put ham in it. The pot is hot! Do not tip it, Ted."
+    ],
+    "after": [
+      "Mom got a big pot. She put ham in it. The pot is hot! Do not tip it, Dom."
+    ]
+  },
+  {
+    "id": "l1-mass-van",
+    "level": 1,
+    "title": null,
+    "names": [
+      [
+        "Ben",
+        "Jin"
+      ]
+    ],
+    "why": "short i, Asian name",
+    "before": [
+      "We got in the van. Mom said, “Get in, Ben!” Dad and I sat. Off we go to Mass!"
+    ],
+    "after": [
+      "We got in the van. Mom said, “Get in, Jin!” Dad and I sat. Off we go to Mass!"
+    ]
+  },
+  {
+    "id": "l1-sun-up",
+    "level": 1,
+    "title": null,
+    "names": [
+      [
+        "Tim",
+        "Gus"
+      ]
+    ],
+    "why": "short u (sun/Gus)",
+    "before": [
+      "The sun is up. A big red sun! Tim got up and put on his hat. Tim and Pop go to get a bun."
+    ],
+    "after": [
+      "The sun is up. A big red sun! Gus got up and put on his hat. Gus and Pop go to get a bun."
+    ]
+  },
+  {
+    "id": "l2-camp-tent",
+    "level": 2,
+    "title": null,
+    "names": [
+      [
+        "Chad",
+        "Seth"
+      ]
+    ],
+    "why": "keeps a digraph (th)",
+    "before": [
+      "Chad has a camp tent. He put a lamp in the tent. Chad and Dad sit in the tent and sing."
+    ],
+    "after": [
+      "Seth has a camp tent. He put a lamp in the tent. Seth and Dad sit in the tent and sing."
+    ]
+  },
+  {
+    "id": "l2-christmas-gifts",
+    "level": 2,
+    "title": null,
+    "names": [
+      [
+        "Chad",
+        "Josh"
+      ],
+      [
+        "Beth",
+        "Tess"
+      ]
+    ],
+    "why": "keeps sh/th/s-blend sounds",
+    "before": [
+      "Mom has Christmas gifts. Chad has a big gift. Beth has a gift with a bell. Dad has a gift with a tag."
+    ],
+    "after": [
+      "Mom has Christmas gifts. Josh has a big gift. Tess has a gift with a bell. Dad has a gift with a tag."
+    ]
+  },
+  {
+    "id": "l2-trip",
+    "level": 2,
+    "title": null,
+    "names": [
+      [
+        "Chad",
+        "Chen"
+      ],
+      [
+        "Beth",
+        "Fran"
+      ]
+    ],
+    "why": "keeps ch (Chen) and an r-blend (Fran)",
+    "before": [
+      "Gran, Chad, and Beth go on a trip. Gran has a big bag. In the bag is a lunch.",
+      "They sit on a log by the pond. Chad has ham and Beth has a fresh bun. Gran has jam on a bun.",
+      "A duck swims up. “Quack!” said the duck. Beth has a bit of bun. She tips it to the duck. The duck is glad!"
+    ],
+    "after": [
+      "Gran, Chen, and Fran go on a trip. Gran has a big bag. In the bag is a lunch.",
+      "They sit on a log by the pond. Chen has ham and Fran has a fresh bun. Gran has jam on a bun.",
+      "A duck swims up. “Quack!” said the duck. Fran has a bit of bun. She tips it to the duck. The duck is glad!"
+    ]
+  },
+  {
+    "id": "l2-crab",
+    "level": 2,
+    "title": null,
+    "names": [
+      [
+        "Beth",
+        "Trish"
+      ]
+    ],
+    "why": "keeps sh/r-blend (Trish)",
+    "before": [
+      "The crab sat in the sand. It can pinch! Beth did not stop. She put the crab back in the pond."
+    ],
+    "after": [
+      "The crab sat in the sand. It can pinch! Trish did not stop. She put the crab back in the pond."
+    ]
+  },
+  {
+    "id": "l2-shell",
+    "level": 2,
+    "title": null,
+    "names": [
+      [
+        "Beth",
+        "Shan"
+      ]
+    ],
+    "why": "sh in a shell story (Shan)",
+    "before": [
+      "Beth got a shell. It is pink and thin. She put it on the shelf. It is the best shell."
+    ],
+    "after": [
+      "Shan got a shell. It is pink and thin. She put it on the shelf. It is the best shell."
+    ]
+  },
+  {
+    "id": "l2-swim-frog",
+    "level": 2,
+    "title": null,
+    "names": [
+      [
+        "Max",
+        "Greg"
+      ]
+    ],
+    "why": "keeps the r-blend with frog (Greg)",
+    "before": [
+      "Max has a pet frog. The frog can hop and jump. It can swim in the pond. Max can not swim as fast as the frog."
+    ],
+    "after": [
+      "Greg has a pet frog. The frog can hop and jump. It can swim in the pond. Greg can not swim as fast as the frog."
+    ]
+  },
+  {
+    "id": "l3-lake-bike",
+    "level": 3,
+    "title": null,
+    "names": [
+      [
+        "Mike",
+        "Jake"
+      ],
+      [
+        "Jane",
+        "Kate"
+      ]
+    ],
+    "why": "keeps magic e (Jake, Kate)",
+    "before": [
+      "Mike and Jane ride a bike to the lake. Mike has a hat. Jane has a bag. They like to swim and have fun."
+    ],
+    "after": [
+      "Jake and Kate ride a bike to the lake. Jake has a hat. Kate has a bag. They like to swim and have fun."
+    ]
+  },
+  {
+    "id": "l3-mass",
+    "level": 3,
+    "title": null,
+    "names": [
+      [
+        "Mike",
+        "Jude"
+      ]
+    ],
+    "why": "magic e (Saint Jude)",
+    "before": [
+      "At Mass, we sit and we stand. Dad likes to sing. Mom likes to sing. Mike and I can sing, but we hum."
+    ],
+    "after": [
+      "At Mass, we sit and we stand. Dad likes to sing. Mom likes to sing. Jude and I can sing, but we hum."
+    ]
+  },
+  {
+    "id": "l3-ditch",
+    "level": 3,
+    "title": null,
+    "names": [
+      [
+        "Jane",
+        "Rose"
+      ]
+    ],
+    "why": "magic e (Saint Rose)",
+    "before": [
+      "The cat was in a ditch! Jane ran to the ditch. She got the cat and she got a hug. The cat is home!"
+    ],
+    "after": [
+      "The cat was in a ditch! Rose ran to the ditch. She got the cat and she got a hug. The cat is home!"
+    ]
+  },
+  {
+    "id": "l3-late-bus",
+    "level": 3,
+    "title": null,
+    "names": [
+      [
+        "Mike",
+        "Luke"
+      ]
+    ],
+    "why": "magic e, rhymes with gate/late (Saint Luke)",
+    "before": [
+      "It is late. Mike ran to the gate. The bus came and Mike got on. He made it!"
+    ],
+    "after": [
+      "It is late. Luke ran to the gate. The bus came and Luke got on. He made it!"
+    ]
+  },
+  {
+    "id": "l3-cave",
+    "level": 3,
+    "title": null,
+    "names": [
+      [
+        "Jake",
+        "Gabe"
+      ],
+      [
+        "Jane",
+        "Hope"
+      ]
+    ],
+    "why": "keeps a_e (cave/Gabe) and magic e",
+    "before": [
+      "Jake and Jane came to a cave. It was a big cave. Jane had a lamp.",
+      "“Go in, Jake!” said Jane. “No, you go in!” said Jake. “I like this cave, but I will not go in.”",
+      "Then a mole came from the cave. It was a little mole. Jake and Jane hid, and then they had a big smile."
+    ],
+    "after": [
+      "Gabe and Hope came to a cave. It was a big cave. Hope had a lamp.",
+      "“Go in, Gabe!” said Hope. “No, you go in!” said Gabe. “I like this cave, but I will not go in.”",
+      "Then a mole came from the cave. It was a little mole. Gabe and Hope hid, and then they had a big smile."
+    ]
+  },
+  {
+    "id": "l3-dice",
+    "level": 3,
+    "title": null,
+    "names": [
+      [
+        "Jane",
+        "Kate"
+      ],
+      [
+        "Mike",
+        "Pete"
+      ]
+    ],
+    "why": "magic e (Kate, Saint Peter)",
+    "before": [
+      "Jane and Mike like a game. The game has a dice. Mike got five. Jane got six.",
+      "“I made six!” said Jane. “I will win!” Mike has a plan. He shakes the dice and shakes it.",
+      "Mike got six! Jane got six! “It is the same!” they yell. Jane and Mike hug. It is a fun game."
+    ],
+    "after": [
+      "Kate and Pete like a game. The game has a dice. Pete got five. Kate got six.",
+      "“I made six!” said Kate. “I will win!” Pete has a plan. He shakes the dice and shakes it.",
+      "Pete got six! Kate got six! “It is the same!” they yell. Kate and Pete hug. It is a fun game."
+    ]
+  },
+  {
+    "id": "l4-rain-play",
+    "level": 4,
+    "title": null,
+    "names": [
+      [
+        "Joan",
+        "Faith"
+      ],
+      [
+        "Dean",
+        "Jay"
+      ]
+    ],
+    "why": "keeps ai/ay vowel teams",
+    "before": [
+      "Joan and Dean play in the rain. They jump and splash. Joan got a wet coat. Dean got a wet cap."
+    ],
+    "after": [
+      "Faith and Jay play in the rain. They jump and splash. Faith got a wet coat. Jay got a wet cap."
+    ]
+  },
+  {
+    "id": "l4-reads",
+    "level": 4,
+    "title": null,
+    "names": [
+      [
+        "Dean",
+        "Lee"
+      ]
+    ],
+    "why": "ee vowel team, goes with reads",
+    "before": [
+      "Dean reads a book each night. It is a good book. Dad reads it with Dean."
+    ],
+    "after": [
+      "Lee reads a book each night. It is a good book. Dad reads it with Lee."
+    ]
+  },
+  {
+    "id": "l4-dad-fish",
+    "level": 4,
+    "title": null,
+    "names": [
+      [
+        "Dean",
+        "Ray"
+      ]
+    ],
+    "why": "ay vowel team",
+    "before": [
+      "Dad has a rod. He can fish in the creek.",
+      "Dad sees a big fish. He tugs and the rod bends. It is a big, big fish!",
+      "Dad can not pull it in. Dean runs to help. Dad and Dean get the fish in. “What a fish!” said Dad."
+    ],
+    "after": [
+      "Dad has a rod. He can fish in the creek.",
+      "Dad sees a big fish. He tugs and the rod bends. It is a big, big fish!",
+      "Dad can not pull it in. Ray runs to help. Dad and Ray get the fish in. “What a fish!” said Dad."
+    ]
+  },
+  {
+    "id": "l5-knee",
+    "level": 5,
+    "title": null,
+    "names": [
+      [
+        "Mark",
+        "Carl"
+      ]
+    ],
+    "why": "keeps ar (Carl)",
+    "before": [
+      "Mark fell. He hurt his knee. Mom said, “Come here, Mark.” She gave him a hug. Soon his knee did not hurt."
+    ],
+    "after": [
+      "Carl fell. He hurt his knee. Mom said, “Come here, Carl.” She gave him a hug. Soon his knee did not hurt."
+    ]
+  },
+  {
+    "id": "l5-storm-farm",
+    "level": 5,
+    "title": null,
+    "names": [
+      [
+        "Mark",
+        "Vince"
+      ],
+      [
+        "Gail",
+        "Grace"
+      ]
+    ],
+    "why": "keeps ar/r-controlled (Vince, Grace: soft c)",
+    "before": [
+      "Mark and Gail are at the farm. The sky turns dark. A storm is near.",
+      "Rain falls and the wind is loud. Mark gets the pigs in the barn. Gail gets the cow in the barn.",
+      "At last the storm is gone. The sun is out. Mark and Gail let the cows out. The farm is safe."
+    ],
+    "after": [
+      "Vince and Grace are at the farm. The sky turns dark. A storm is near.",
+      "Rain falls and the wind is loud. Vince gets the pigs in the barn. Grace gets the cow in the barn.",
+      "At last the storm is gone. The sun is out. Vince and Grace let the cows out. The farm is safe."
+    ]
+  },
+  {
+    "id": "l6-lost-mitten",
+    "level": 6,
+    "title": null,
+    "names": [
+      [
+        "Ben",
+        "Marco"
+      ]
+    ],
+    "why": "two-part name, Saint Mark",
+    "before": [
+      "Ben lost a mitten. He looked in his pocket and in his basket. He looked under the table.",
+      "Then Ben saw the kitten. The kitten was sitting on the mitten! It was a perfect little bed.",
+      "Ben laughed. He gave the kitten a hug. Mom made him a new mitten, and the kitten kept the old one."
+    ],
+    "after": [
+      "Marco lost a mitten. He looked in his pocket and in his basket. He looked under the table.",
+      "Then Marco saw the kitten. The kitten was sitting on the mitten! It was a perfect little bed.",
+      "Marco laughed. He gave the kitten a hug. Mom made him a new mitten, and the kitten kept the old one."
+    ]
+  },
+  {
+    "id": "l6-garden",
+    "level": 6,
+    "title": null,
+    "names": [
+      [
+        "Lily",
+        "Monica"
+      ]
+    ],
+    "why": "two-part name, Saint Monica",
+    "before": [
+      "Grandpa has a garden. He planted carrots and pumpkins. Lily helps him water the garden.",
+      "Every morning, Lily looks for tiny green sprouts. One morning, she saw a sprout!",
+      "Soon the pumpkins were big and round. Lily and Grandpa picked a pumpkin and made a cake."
+    ],
+    "after": [
+      "Grandpa has a garden. He planted carrots and pumpkins. Monica helps him water the garden.",
+      "Every morning, Monica looks for tiny green sprouts. One morning, she saw a sprout!",
+      "Soon the pumpkins were big and round. Monica and Grandpa picked a pumpkin and made a cake."
+    ]
+  },
+  {
+    "id": "l6-bubble",
+    "level": 6,
+    "title": null,
+    "names": [
+      [
+        "Tim",
+        "Tasha"
+      ]
+    ],
+    "why": "two-part name; he/his -> she/her",
+    "before": [
+      "Tim has a bottle of bubbles. He is blowing a bubble. It gets bigger and bigger.",
+      "The bubble floats up to the top. Tim is jumping and clapping. Pop!",
+      "Tim fills his bottle again. He blows a little bubble, a middle bubble, and a huge bubble. Bubbles are fun!"
+    ],
+    "after": [
+      "Tasha has a bottle of bubbles. She is blowing a bubble. It gets bigger and bigger.",
+      "The bubble floats up to the top. Tasha is jumping and clapping. Pop!",
+      "Tasha fills her bottle again. She blows a little bubble, a middle bubble, and a huge bubble. Bubbles are fun!"
+    ]
+  }
+]
