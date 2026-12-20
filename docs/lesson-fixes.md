@@ -78,3 +78,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - "Mary said yes": her hands joined in the center, his own prayer hands (`mary-pray`); Gabriel beside her in the orans pose (`gabriel-orans`); a low shot so they show under her chin (Dec 20).
 - Someone reaching or pointing faces what he points at: the child at the board stands turned to it (`board-side`) (Dec 20).
 - A pose made as its own figure keeps both idle frames, so the person still bobs while holding it (Mary praying stood frozen; Dec 20).
+- A head turn goes toward the person being listened to: check the side in a picture (`head: left` is the person's own left; Mary turned away from Gabriel; Dec 20).

@@ -121,7 +121,7 @@ sections:
       One day God sent the angel Gabriel to a town called Nazareth, to a young woman named Mary. Gabriel told her that
       she would be the Mother of Jesus, the Son of God. And Mary said yes! It was the most important message ever.
     cues:
-      - { at: Gabriel told her, mary: { head: left } }
+      - { at: Gabriel told her, mary: { head: right } }
       - { at: And Mary said yes, camera: yes, mary: pray }
 
   - id: who
