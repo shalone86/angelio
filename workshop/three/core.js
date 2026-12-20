@@ -91,7 +91,7 @@
   // the outcome happens. A build question has one step per piece, each with its own wait. Played straight through
   // (or exported), the clock just runs past every wait, so the video shows the outcomes with no one there.
   /** His pose frames: one <body>-poses.vox per body (Angelio's docs/diorama-poses.md). point (10) is new, for hosts. */
-  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, bless: 7, pour: 7, "hold-wide": 9, "hold-close": 9, "hold-one": 9, "hold-left": 9 };
+  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, bless: 7, pour: 7, "hold-wide": 9, "hold-close": 9, "hold-one": 9, "hold-left": 9, cross: 1, "cross-east": 1 };
   /** His <body>-poses.vox (Dec 15, 2026): 12 frames, counted from 0 here. stand plays 0 and 1 (his idle); hold is two hands close. */
   const SHEET = { stand: [0, 1], walk: [2, 3], kneel: [4], pray: [4], sit: [5], wave: [6], reach: [7], bless: [7], pour: [7], peek: [8], "hold-wide": [9], "hold-close": [10], hold: [10], "hold-one": [11], point: [0, 1] };
   const HAND = "#00ff00";                                         // his hand voxel in a hold pose: held things sit on it
@@ -99,7 +99,7 @@
   // (his reach with only the reaching arm: the feet and the other arm stay as in stand; his pick, Dec 16); and each arm
   // gesture done over his idle too (what the arm changes from frame 0, put on frame 1), so a figure holding or pointing still bobs.
   const GESTURES = ["wave", "reach", "hold-wide", "hold-close", "hold-one", "hold-left", "point"];
-  function sheetFrames(list) {
+  function sheetFrames(list, eyes) {
     const L = list.slice(), ids = { ...SHEET }, key = (c) => `${c[0]},${c[1]},${c[2]}`;
     const map = (f) => new Map(f.map((c) => [key(c), c]));
     const diff = (a, b) => { const A = map(a), B = map(b); return { add: [...B.values()].filter((c) => A.get(key(c))?.[3] !== c[3]), del: [...A.values()].filter((c) => !B.has(key(c))) }; };
@@ -115,6 +115,24 @@
         const top = up.reduce((a, c) => (c[1] > a[1] ? c : a)), side = (c) => Math.sign(c[0] - mid) === Math.sign(top[0] - mid);
         const arm = (c) => c[1] > floor && side(c);
         ids.point = [L.push(apply(L[0], { add: d.add.filter(arm), del: d.del.filter(arm) })) - 1];
+      }
+    }
+    // The sign of the cross (his picks, Dec 20): his stand frame with only the right arm moved, the same sleeves and one
+    // hand, never longer. Four frames: forehead (the hand reaches the middle of the face), chest, left shoulder, right
+    // shoulder. A child's arm is a sleeve and a hand. Found from his eyes; a body without that arm just stands.
+    const e = String(eyes || "").toLowerCase(), eyeC = e ? L[0].filter((c) => String(c[3]).toLowerCase() === e) : [];
+    if (eyeC.length && eyeC.length <= 4) {
+      const ex = eyeC.map((c) => c[0]), cX = (Math.min(...ex) + Math.max(...ex)) / 2, sh = Math.max(...eyeC.map((c) => c[1])) - 2, zf = Math.max(...eyeC.map((c) => c[2])), zb = zf - 1;
+      const M = map(L[0]), at = (x, y, z) => M.get(`${x},${y},${z}`), arm = [];
+      for (let i = 0; i < 3 && at(cX - 2, sh - i, zb); i++) arm.push(at(cX - 2, sh - i, zb));
+      const sleeve = arm[0], hand = arm[arm.length - 1];
+      if (arm.length >= 2 && sleeve[3] !== hand[3] && Math.max(...ex) - Math.min(...ex) === 2) {
+        const P = arm.length === 3
+          ? [[[-2, 0, zf], [-1, 1, zf + 1], [0, 2, zf + 1]], [[-2, 0, zb], [-1, -1, zf], [0, -1, zf]], [[-1, 0, zf], [0, 0, zf], [1, 0, zf]], [[-2, 0, zb], [-2, -1, zb], [-2, 0, zf]]]
+          : [[[-1, 1, zf + 1], [0, 2, zf + 1]], [[-1, 0, zf], [0, 0, zf]], [[0, 0, zf], [1, 0, zf]], [[-2, 0, zb], [-2, 0, zf]]];
+        const fr = P.map((pts) => apply(L[0], { del: arm, add: pts.map(([dx, dy, z], i) => { const src = i === pts.length - 1 ? hand : sleeve; return [cX + dx, sh + dy, z, ...src.slice(3)]; }) }));
+        const [f, c, l, r] = fr.map((x) => L.push(x) - 1);
+        ids.cross = [f, c, l, r]; ids["cross-east"] = [f, c, r, l];
       }
     }
     if (has(1)) for (const name of GESTURES) {
@@ -464,7 +482,7 @@
         a.group.rotation.y = s.face;
         a.group.rotation.x = s.tilt || 0;
         a.group.scale.setScalar(vis < 1 ? 0.5 + 0.5 * smooth(vis) : 1);
-        a.pose(s.pose, clamp((t - s.poseAt) / 0.35), s.walk, idle, s.prev);
+        a.pose(s.pose, clamp((t - s.poseAt) / 0.35), s.walk, idle, s.prev, t - s.poseAt);
         const sway = still || a.spec.head === false ? 0 : 1;
         if (a.setHead) a.setHead(s.head[0] + sway * Math.sin(idle * 0.5 + a.group.id) * 0.03, s.head[1] + sway * Math.sin(idle * 0.31 + a.group.id * 1.7) * 0.07);   // and a tiny slow sway, so nobody is a statue
         // a blink every 3 to 5 seconds, each person at his own moment (a pure function of the clock)
@@ -774,7 +792,7 @@
     let sheetIds = SHEET;
     for (const [k, list] of Object.entries(poses || {})) {
       const fr = (Array.isArray(list?.[0]?.[0]) ? list : [list]).filter((f) => f?.length);
-      if (k === "sheet") { const { L, ids } = sheetFrames(list); extra.sheet = L.map((f) => (f?.length ? build(f, 1) : null)); sheetIds = ids; continue; }   // frame numbers matter here
+      if (k === "sheet") { const { L, ids } = sheetFrames(list, opts.eyes); extra.sheet = L.map((f) => (f?.length ? build(f, 1) : null)); sheetIds = ids; continue; }   // frame numbers matter here
       if (fr.length) extra[k] = fr.map((f) => build(f, 1));
     }
     const all = [...meshes, ...Object.values(extra).flat().filter(Boolean)];
@@ -784,11 +802,14 @@
     const top = Math.max(...frames[0].map((c) => c[1])) + 0.5;
     const head = new THREE.Object3D(); head.position.y = top * V; group.add(head);
     const handSpot = new THREE.Object3D(); handSpot.userData.V = V; body.add(handSpot);          // his #00FF00 voxel in a hold pose: held things go here
-    function pose(poseName, k, walk, idle) {
+    const S_cross = (n) => sheetIds[n]?.length === 4;
+    function pose(poseName, k, walk, idle, prev, since = 0) {
       // walking: his walk frames in step (else the idle, bobbing); kneel or pray: his kneel model; else his idle
       // his poses file has them all: each pose its frames (SHEET), the hand where he painted it
       if (extra.sheet) {
-        const S = sheetIds, ids = (walk ? S.walk : S[poseName] || S.stand).filter((k) => extra.sheet[k]);
+        // the sign of the cross plays once (0.7 s a touch) from its cue, then he stands
+        const step = Math.floor(since / 0.7), sign = !walk && /^cross/.test(poseName) && S_cross(poseName) && step < 4;
+        const S = sheetIds, ids = (walk ? S.walk : sign ? [S[poseName][step]] : (!/^cross/.test(poseName) && S[poseName]) || S.stand).filter((k) => extra.sheet[k]);
         const k = walk ? Math.floor(walk.phase / Math.PI) % ids.length : Math.floor(idle / 0.6) % ids.length;
         const m = extra.sheet[ids[k]] ?? extra.sheet[0] ?? meshes[0];
         all.forEach((x) => { x.visible = false; }); m.visible = true;
