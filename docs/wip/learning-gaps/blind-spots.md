@@ -1,6 +1,6 @@
 # Blind spots: lesson cards (redo of the Nov 30 audit, Dec 20, 2026)
 
-**Status:** audit done, read-only. 40 blind spots found, **nothing fixed yet**. This list replaces the lost "batch 2".
+**Status:** audit done. 40 blind spots found; the **23 in the math apps are fixed** (see the Fixed column); the reading apps are in a separate change. This list replaces the lost "batch 2".
 **Next step:** he picks which to fix. The first 10 below matter most; most fixes are one line on a card or one reorder (ids stay, so saved progress is safe).
 
 A **blind spot** = a level uses a word, symbol or idea nobody has taught yet (in that app, or the app below it).
@@ -25,66 +25,66 @@ Not repeated here: Letter Lane sentence words (is, I, see…), anything already 
 
 ## PreK Math (`apps/snap`): 2
 
-| Level (id, grade) | Not yet taught | Smallest fix |
-|---|---|---|
-| count/snap/split levels (`snap-5`…`mix-10`, PreK–K) | Number sentences `3 + 2 = 5` and `5 − 2 = 3` show under the blocks (setting is on by default); the cards never name `+`, `−`, `=` | Add a line to the snap and split cards: "+ means and, − means take away, = means makes" |
-| `pattern-abb`, `pattern-abc` (PreK) | They share the AB card ("red, blue, red, blue"). Questions are ABB, AAB, ABC, AABB, and from question 5 both shape and color change | Add one longer example (red, blue, blue, red, blue…) to the card |
+| Level (id, grade) | Not yet taught | Smallest fix | Fixed (Dec 20) |
+|---|---|---|---|
+| count/snap/split levels (`snap-5`…`mix-10`, PreK–K) | Number sentences `3 + 2 = 5` and `5 − 2 = 3` show under the blocks (setting is on by default); the cards never name `+`, `−`, `=` | Add a line to the snap and split cards: "+ means and, − means take away, = means makes" | ✓ snap, split, mix cards name + − = |
+| `pattern-abb`, `pattern-abc` (PreK) | They share the AB card ("red, blue, red, blue"). Questions are ABB, AAB, ABC, AABB, and from question 5 both shape and color change | Add one longer example (red, blue, blue, red, blue…) to the card | ✓ own longer-pattern card for ABB/ABC |
 
 Searched: all 23 level cards, `problems.js` and `prek.js`, 50 questions per level.
 
 ## Regroup! (`apps/regroup`): 5
 
-| Level (id, grade) | Not yet taught | Smallest fix |
-|---|---|---|
-| `5-meet` (G5) | What the decimal point is, and what a tenth/hundredth is. "decimal point" first appears in `5-align`; tenths are explained only in Number Sense `sense-dec` and Fractions g4-tenths | Add a line to `5-meet`: "The dot is the decimal point. Ones are on its left; tenths, then hundredths on its right" |
-| `sense-2`, `sense-3`, `sense-4` (G1–3) | Questions ask "Which one is the expanded form?"; the card shows the idea but never names *expanded form* | Add "This is called expanded form" to the "Every digit has a place" card |
-| `sense-dec` (G5) | Asks "Which number is the same as 0.5?" (0.50); adding a zero is taught in the next level, `sense-dcmp` | Add one line about trailing zeros to `sense-dec`, or move `sense-dcmp` first |
-| `1-warm`, `1-mix`, `1-missing` (G1) | Words *lane*, *sign* ("Look at the sign first!") and *digit* ("A digit is hiding") are used; `1-meet` never says lane, sign or digit | Add the three words to the `1-meet` card/voice |
-| `4-zeros` "Across the zeros" (G4) | The visible rule is the plain take-away card; the zero idea is only in the spoken paragraph | Put the "a zero has nothing to give" line in the rule text |
+| Level (id, grade) | Not yet taught | Smallest fix | Fixed (Dec 20) |
+|---|---|---|---|
+| `5-meet` (G5) | What the decimal point is, and what a tenth/hundredth is. "decimal point" first appears in `5-align`; tenths are explained only in Number Sense `sense-dec` and Fractions g4-tenths | Add a line to `5-meet`: "The dot is the decimal point. Ones are on its left; tenths, then hundredths on its right" | ✓ decimal point, tenth, hundredth added |
+| `sense-2`, `sense-3`, `sense-4` (G1–3) | Questions ask "Which one is the expanded form?"; the card shows the idea but never names *expanded form* | Add "This is called expanded form" to the "Every digit has a place" card | ✓ card says "expanded form" |
+| `sense-dec` (G5) | Asks "Which number is the same as 0.5?" (0.50); adding a zero is taught in the next level, `sense-dcmp` | Add one line about trailing zeros to `sense-dec`, or move `sense-dcmp` first | ✓ trailing-zero line on `sense-dec` |
+| `1-warm`, `1-mix`, `1-missing` (G1) | Words *lane*, *sign* ("Look at the sign first!") and *digit* ("A digit is hiding") are used; `1-meet` never says lane, sign or digit | Add the three words to the `1-meet` card/voice | ✓ lane, digit, sign added to `1-meet` |
+| `4-zeros` "Across the zeros" (G4) | The visible rule is the plain take-away card; the zero idea is only in the spoken paragraph | Put the "a zero has nothing to give" line in the rule text | ✓ zero line now in the visible rule |
 
 Searched: `lessons.js`, `meet.js`, `estlessons.js`, `sense45.js`; Snap (feeder) for +, −, place words. Story problems **are** read aloud (`game.js` says the story): fine.
 
 ## Doubles (`apps/doubles`): 4
 
-| Level (id, grade) | Not yet taught | Smallest fix |
-|---|---|---|
-| `g4-factor-pairs` (G4) | *Composite*. The card teaches prime only; questions ask "prime or composite?" | Add "A number that isn't prime (more than 1 rectangle) is composite" to the card |
-| `g5-decimal-doubles` (G5) | Card covers tenths; questions use hundredths ($1.25, 1.25 + 1.25), dimes/pennies, and "half of 9" | Add one hundredths example (and "$ = dollars, dimes, pennies") to the card |
-| `g5-words-to-math` (G5) | Card covers translating words; questions also ask "How does 3 × (18 + 7) compare to 18 + 7? No need to solve it" ("3 times as big") | Add one "times as big / half as big" line to the card |
-| `g4-area-hundreds` (G4) | Card says hundreds, tens, ones; questions go to 4 digits (2 × 1,234) with a thousands box | Add "…and thousands" and a 4-digit example |
+| Level (id, grade) | Not yet taught | Smallest fix | Fixed (Dec 20) |
+|---|---|---|---|
+| `g4-factor-pairs` (G4) | *Composite*. The card teaches prime only; questions ask "prime or composite?" | Add "A number that isn't prime (more than 1 rectangle) is composite" to the card | ✓ composite explained on the card |
+| `g5-decimal-doubles` (G5) | Card covers tenths; questions use hundredths ($1.25, 1.25 + 1.25), dimes/pennies, and "half of 9" | Add one hundredths example (and "$ = dollars, dimes, pennies") to the card | ✓ hundredths, money pieces, odd half added |
+| `g5-words-to-math` (G5) | Card covers translating words; questions also ask "How does 3 × (18 + 7) compare to 18 + 7? No need to solve it" ("3 times as big") | Add one "times as big / half as big" line to the card | ✓ "times as big / half as big" row added |
+| `g4-area-hundreds` (G4) | Card says hundreds, tens, ones; questions go to 4 digits (2 × 1,234) with a thousands box | Add "…and thousands" and a 4-digit example | ✓ thousands box + 2 × 1,234 example |
 
 Searched: all 33 level cards (`lessonIntroFor`, `upperIntro`) and ~40 questions per level. Times tables 6–9 etc. are in `math.md`, not repeated.
 
 ## Fraction Feast (`apps/fractions`): 5
 
-| Level (id, grade) | Not yet taught | Smallest fix |
-|---|---|---|
-| `g2-shade` (G2) | Fraction writing: "type the top number and the bottom number". First explained in `g3-name`/`g3-meet`; only a hint after a miss before that | Add to the card: "We write two thirds as 2/3: top = parts shaded, bottom = all equal parts" |
-| `g3-compare` (G3) | `>` and `=` as buttons (the card shows `<` only; the voice says "less than"). Regroup teaches the signs only in G4 | Add to the card: "< less than, > greater than, = same; the open side faces the bigger one" |
-| `g4-equiv` (G4) | "Make it simpler: 4/6 = ?/3" needs *divide* top and bottom; the card only multiplies | Add "or divide both by the same number" to the card |
-| `g4-addsub` (G4) | Answers can be more than one whole (6/8 + 6/8 = 12/8, said to be "more than 1 whole") before `g4-mixed` teaches fractions over 1 | Add one line + example ("12/8 is more than 1 whole") or move `g4-mixed` first |
-| `g4-compare` (G4) | "What common bottom number could 1/5 and 1/6 both use?": the card says "same bottom number" but not how to find one (only the hint, "count by the bigger one") | Add "count by the bigger bottom number until the other fits" to the card |
+| Level (id, grade) | Not yet taught | Smallest fix | Fixed (Dec 20) |
+|---|---|---|---|
+| `g2-shade` (G2) | Fraction writing: "type the top number and the bottom number". First explained in `g3-name`/`g3-meet`; only a hint after a miss before that | Add to the card: "We write two thirds as 2/3: top = parts shaded, bottom = all equal parts" | ✓ top/bottom number taught, 2/3 shown |
+| `g3-compare` (G3) | `>` and `=` as buttons (the card shows `<` only; the voice says "less than"). Regroup teaches the signs only in G4 | Add to the card: "< less than, > greater than, = same; the open side faces the bigger one" | ✓ all three signs + open side |
+| `g4-equiv` (G4) | "Make it simpler: 4/6 = ?/3" needs *divide* top and bottom; the card only multiplies | Add "or divide both by the same number" to the card | ✓ divide to simplify added (4/6 = 2/3) |
+| `g4-addsub` (G4) | Answers can be more than one whole (6/8 + 6/8 = 12/8, said to be "more than 1 whole") before `g4-mixed` teaches fractions over 1 | Add one line + example ("12/8 is more than 1 whole") or move `g4-mixed` first | ✓ "12/8 is more than 1 whole" line |
+| `g4-compare` (G4) | "What common bottom number could 1/5 and 1/6 both use?": the card says "same bottom number" but not how to find one (only the hint, "count by the bigger one") | Add "count by the bigger bottom number until the other fits" to the card | ✓ how to find a same bottom number |
 
 Searched: all 37 levels' cards (`lessons.js`, `lessons45.js`), 6 rounds per level; the whole app for "numerator/top number", `<`, `>`, "improper". Decimals-from-fractions (½ = 0.5) is in `math.md`.
 
 ## Measurement, Time & Money (`apps/measure`): 3
 
-| Level (id, grade) | Not yet taught | Smallest fix |
-|---|---|---|
-| `g4-convert-units` (G4–5) | Going from small to big (2,000 mL → L, divide). Card: "larger unit to smaller unit… multiply" only | Add "Small → big: divide" to the teach line |
-| `g4-schedules` (G4–5) | Asks "total elapsed time" and "how long does it last?"; G3 only asks "when does it end?". *Elapsed* is never explained | Add "Elapsed time = how long from start to end" and one example to the card |
-| `k1-clock-intro` (K–1) | Two of its six cards are *Quarter past 10 (10:15)* and *4:45*; the level only asks o'clock and half past, and "quarter past/to" is never taught in G2–3 | Drop the two cards (or add "quarter past = :15" to `g2-clock-5min`) |
+| Level (id, grade) | Not yet taught | Smallest fix | Fixed (Dec 20) |
+|---|---|---|---|
+| `g4-convert-units` (G4–5) | Going from small to big (2,000 mL → L, divide). Card: "larger unit to smaller unit… multiply" only | Add "Small → big: divide" to the teach line | ✓ divide direction on both convert cards |
+| `g4-schedules` (G4–5) | Asks "total elapsed time" and "how long does it last?"; G3 only asks "when does it end?". *Elapsed* is never explained | Add "Elapsed time = how long from start to end" and one example to the card | ✓ elapsed time defined + example |
+| `k1-clock-intro` (K–1) | Two of its six cards are *Quarter past 10 (10:15)* and *4:45*; the level only asks o'clock and half past, and "quarter past/to" is never taught in G2–3 | Drop the two cards (or add "quarter past = :15" to `g2-clock-5min`) | ✓ two cards swapped for :00/:30 ones |
 
 Searched: all 27 `LEVELS` (`teach`, `introCards`), 7 question kinds per level; "quarter past/to", "elapsed", "divide". Already in `math.md` (not repeated): missing Meet intros for graphs, money change, line plots, a.m./p.m.
 
 ## Maps, Grids & Geometry (`apps/maps`): 4
 
-| Level (id, grade) | Not yet taught | Smallest fix |
-|---|---|---|
-| `k1-sides-corners` (K–1) | Names *pentagon, hexagon, octagon* ("How many corners does this pentagon have?"); only "Hexagon: 6" is in the example. All eight names are taught in G2 `g2-polygons-intro` | Add the three names with a picture to the card, or say "this 5-sided shape" |
-| `g3-angles-intro`, `g3-angles`, `g3-lines` (G3) | `90°`, `< 90°`, `> 90°`: the degree sign and the signs `<` `>` are used; *degrees* is first explained in `g4-angles-intro` | Add "° means degrees: a square corner is 90°" and "< smaller, > bigger" to `g3-angles-intro` |
-| `g3-symmetry-lines` (G3) | *Regular* ("How many lines of symmetry does this regular pentagon have?"); defined only in a hint | Add "regular = all sides and angles equal" to `g3-symmetry-intro` |
-| `g2-mirror-grid` (G2) | *Reflect / reflection* ("Reflect the colored tiles"); the word is never explained, only the hint ("near squares stay near") | Add "A reflection is the mirror picture" to the card |
+| Level (id, grade) | Not yet taught | Smallest fix | Fixed (Dec 20) |
+|---|---|---|---|
+| `k1-sides-corners` (K–1) | Names *pentagon, hexagon, octagon* ("How many corners does this pentagon have?"); only "Hexagon: 6" is in the example. All eight names are taught in G2 `g2-polygons-intro` | Add the three names with a picture to the card, or say "this 5-sided shape" | ✓ pentagon, hexagon, octagon named |
+| `g3-angles-intro`, `g3-angles`, `g3-lines` (G3) | `90°`, `< 90°`, `> 90°`: the degree sign and the signs `<` `>` are used; *degrees* is first explained in `g4-angles-intro` | Add "° means degrees: a square corner is 90°" and "< smaller, > bigger" to `g3-angles-intro` | ✓ degrees + < > on lines and angles intros |
+| `g3-symmetry-lines` (G3) | *Regular* ("How many lines of symmetry does this regular pentagon have?"); defined only in a hint | Add "regular = all sides and angles equal" to `g3-symmetry-intro` | ✓ "regular" defined on the intro card |
+| `g2-mirror-grid` (G2) | *Reflect / reflection* ("Reflect the colored tiles"); the word is never explained, only the hint ("near squares stay near") | Add "A reflection is the mirror picture" to the card | ✓ "reflection" defined on the card |
 
 Searched: all 29 levels' `teach`/`introCards` and 7 questions per level; K–1 Snap for shape names (only circle, square, triangle, rectangle, star, heart, oval, diamond there).
 

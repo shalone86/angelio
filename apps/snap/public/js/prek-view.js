@@ -53,6 +53,9 @@ export const PREK_LESSONS = {
   pattern: { emoji: "🔁", title: "Patterns", rule: "A <b>pattern</b> repeats: red, blue, red, blue… Say it out loud, and guess what comes next!",
     exampleHtml: row({ shape: "circle", color: "red" }, { shape: "circle", color: "blue" }, { shape: "circle", color: "red" }, { shape: "circle", color: "blue" }) + `<p class="lesson-say"><span class="lesson-focus">red, blue, red, blue, <b>red!</b></span></p>`,
     voice: "A pattern repeats, again and again. Red, blue, red, blue. Say it out loud! What comes next? Red!" },
+  "pattern-long": { emoji: "🎶", title: "Longer patterns", rule: "Some patterns are longer: red, blue, blue, red, blue, blue… Find the part that repeats. Some change the color <b>and</b> the shape!",
+    exampleHtml: row({ shape: "circle", color: "red" }, { shape: "circle", color: "blue" }, { shape: "circle", color: "blue" }, { shape: "circle", color: "red" }, { shape: "circle", color: "blue" }, { shape: "circle", color: "blue" }) + `<p class="lesson-say"><span class="lesson-focus">red, blue, blue, red, blue, blue, <b>red!</b></span></p>`,
+    voice: "Some patterns are longer. Red, blue, blue, red, blue, blue. Find the part that repeats! Some patterns change the color and the shape. Look closely, and say what comes next!" },
   compare: { emoji: "⚖️", title: "More or fewer", rule: "<b>More</b> means a bigger number. <b>Fewer</b> means a smaller number. Count each group to check!",
     exampleHtml: `<div class="lesson-row prek-row"><span class="lesson-focus big-emoji">🍎🍎🍎🍎</span><span class="lesson-focus big-emoji">🍎🍎</span></div><p class="lesson-say"><span class="lesson-focus">4 is <b>more</b>. 2 is <b>fewer</b>.</span></p>`,
     voice: "More means a bigger number. Fewer means a smaller number. Four apples is more than two apples. Two apples is fewer. Count each group to check!" },
@@ -66,7 +69,7 @@ export const PREK_LESSONS = {
 PREK_LESSONS.about = { emoji: "🫙", title: "About how many?", rule: "Too many to count fast? Make a <b>good guess</b>! <b>About</b> means <b>close</b>, not exact. Is it about 5, about 10, or about 20?",
   exampleHtml: `<div class="jar lesson-focus" aria-hidden="true">${"🍎".repeat(11)}</div><p class="lesson-say lesson-focus">Looks like <b>about 10</b>!</p>`,
   voice: "Sometimes there are too many to count fast. Then we make a good guess! About means close, not exact. This jar has a lot of apples. Is it about five, about ten, or about twenty? It looks like about ten. Then we count to see how close we were!" };
-export const prekLessonFor = (level) => PREK_LESSONS[level.id === "shapes-2" ? "find-shape-2" : level.id === "more-same" ? "compare-same" : level.type] ?? TWENTY_LESSONS[level.type];
+export const prekLessonFor = (level) => PREK_LESSONS[level.id === "shapes-2" ? "find-shape-2" : /^pattern-(abb|abc)$/.test(level.id) ? "pattern-long" : level.id === "more-same" ? "compare-same" : level.type] ?? TWENTY_LESSONS[level.type];
 
 // ───────── answering ─────────
 /** Taps on `buttons` (index = data-i); resolves after the right one, or after 2 misses with it shown. */

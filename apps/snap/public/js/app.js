@@ -70,24 +70,24 @@ const LESSONS = {
   },
   join: {
     emoji: "🧲", title: "Snap them together",
-    rule: "Two groups <b>snap together</b> into one bigger group. Then count them <b>all</b>!",
+    rule: "Two groups <b>snap together</b> into one bigger group. Then count them <b>all</b>! The <b>+</b> means <b>and</b>, and the <b>=</b> means <b>makes</b>.",
     exampleHtml: `<div class="lesson-row">${blocksHtml(2, "a")}<span class="snap-plus">+</span>${blocksHtml(1, "b")}</div>
       <p class="lesson-say"><span class="lesson-focus">Snap!</span> <span class="lesson-focus">2 and 1 make <b>3</b>.</span></p>`,
-    voice: "Two groups snap together into one bigger group. Two blue blocks and one yellow block. Snap! Then count them all. Two and one make three!",
+    voice: "Two groups snap together into one bigger group. Two blue blocks and one yellow block. Snap! Then count them all. Two and one make three! The plus sign means and. The equals sign means makes.",
   },
   split: {
     emoji: "✂️", title: "Split some away",
-    rule: "Tap blocks to <b>take them away</b>. Then count how many are <b>left</b>.",
+    rule: "Tap blocks to <b>take them away</b>. Then count how many are <b>left</b>. The <b>−</b> means <b>take away</b>.",
     exampleHtml: `<div class="lesson-row">${blocksHtml(3, "a")}<span class="lesson-focus">${blocksHtml(1, "a taken")}</span></div>
       <p class="lesson-say"><span class="lesson-focus">4 take away 1…</span> <span class="lesson-focus"><b>3</b> are left!</span></p>`,
-    voice: "Tap blocks to take them away. Then count how many are left. Four blocks, take away one. Three are left!",
+    voice: "Tap blocks to take them away. Then count how many are left. Four blocks, take away one. Three are left! The minus sign means take away.",
   },
 };
 LESSONS.mix = {
   emoji: "🔀", title: "Snap or split?",
-  rule: "Listen carefully! Sometimes you <b>snap</b> groups together, and sometimes you <b>split</b> some away.",
+  rule: "Listen carefully! Sometimes you <b>snap</b> groups together (<b>+</b> means <b>and</b>), and sometimes you <b>split</b> some away (<b>−</b> means <b>take away</b>).",
   exampleHtml: `${LESSONS.join.exampleHtml}${LESSONS.split.exampleHtml}`,
-  voice: "Listen carefully! Sometimes you snap groups together and count them all. Sometimes you take some away and count what's left.",
+  voice: "Listen carefully! Sometimes you snap groups together and count them all. Sometimes you take some away and count what's left. The plus sign means and. The minus sign means take away.",
 };
 const introFor = (level) => LESSONS[level.type];
 
