@@ -1,7 +1,7 @@
 # Whole-site bug sweep (Dec 20, 2026)
 
-**Status:** seven of eight areas reviewed and fixed on `claude/intelligent-mendel-zw4z4h` (all 24 suites pass, every app and key hub page loads clean at phone size). Not on main yet. Last area (Match, Procession, Bell Tower, Mass Usher: full rounds played) still being reviewed.
-**Next step:** fix that area's findings, then ask him before main. `workshop/` was not covered.
+**Status:** all eight areas reviewed and fixed on `claude/intelligent-mendel-zw4z4h` (all 24 suites pass; every app and key hub page loads clean at phone size; Match, Procession, Bell Tower and Mass Usher each played to the finish screen, alone and together). Not on main yet.
+**Next step:** his go-ahead for main. `workshop/` was not covered.
 
 Each area's findings: `kit.md` · `hub-pages.md` · `hub-server-studio.md` · `games-a.md` · `games-b.md` · `math-apps.md` · `reading-apps.md` · `watch.md`.
 
@@ -28,6 +28,9 @@ Each area's findings: `kit.md` · `hub-pages.md` · `hub-server-studio.md` · `g
 | Articulate | Recorder stuck until reload if the microphone failed to start |
 | Garden | First-time tour crashed if you left midway, and replayed every visit |
 | Kitchen | "0:60" on one-minute stages; wrong bonus number with St. Anthony in Play together |
+| Mass Usher | Controller stopped working in the menu after leaving a round; Play together bubble showed Blue's usher for both |
+| Procession | Graphics memory not released after rounds and previews; no message on a device with no 3D |
+| Bell Tower | A hymn given up on counted as rung; "Christ Is Risen" never counted; new looks earned in Play together not shown |
 | Small | Plurals ("1 pages", "one yellow marbles"), Read Together day stamped in UTC, Skill Search stuck after one failed load |
 
 ## Needs his call (not changed)
