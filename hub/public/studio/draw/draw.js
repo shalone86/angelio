@@ -22,6 +22,7 @@ import { kitchenVox } from "/games/diorama/kitchen-props.js";
 import { matchVox } from "/games/diorama/match-props.js";
 import { processionVox } from "/games/diorama/procession-props.js";
 import { belltowerVox } from "/games/diorama/belltower-props.js";
+import { usherVox } from "/games/diorama/usher-props.js";
 
 // Pieces the games already draw themselves, ready to download as .vox (to try his people beside them in MagicaVoxel)
 const GAME_PIECES = {
@@ -89,6 +90,11 @@ function gamePieces(it) {
   }
   if (what === "btprop" && kind) { // a Bell Tower tower thing (bunting, anchor, cactus, ivy wall, banners, bells on a beam): what the diorama makes until he uploads his
     const m = belltowerVox(kind);
+    if (m) return [{ make: () => writeVox(m.size, m.voxels), file: `${it.slug}.vox`, label: "Download my version (.vox)",
+      note: `The Voxel Diorama makes this ${m.size.join(" × ")} prop from blocks until you upload yours. No people in it.` }];
+  }
+  if (what === "usprop" && kind) { // a Mass Usher church thing (candles, pew bows, banner poles, crosses, tetrapod, roses): what the diorama makes until he uploads his
+    const m = usherVox(kind);
     if (m) return [{ make: () => writeVox(m.size, m.voxels), file: `${it.slug}.vox`, label: "Download my version (.vox)",
       note: `The Voxel Diorama makes this ${m.size.join(" × ")} prop from blocks until you upload yours. No people in it.` }];
   }

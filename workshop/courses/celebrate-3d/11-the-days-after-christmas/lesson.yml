@@ -5,7 +5,7 @@
 # Basil). No intro or outro; computer voice until he records.
 title: The Days After Christmas
 slug: the-days-after-christmas
-status: draft
+status: reviewed
 course: celebrate-3d
 number: 11
 watch_id: the-days-after-christmas-3d
@@ -15,13 +15,13 @@ kicker: How We Celebrate · Christmas
 voice: { speaker: "qwen:storyteller", speed: 0.9 }   # Dad teaches
 music: { song: silent-night, volume: 0.08 }   # Silent Night under the voice, at his 8%
 thumb:
-  bg: ["#14204a", "#2f4a9a", "#d4a436"]
+  bg: ["#5a1420", "#a8262f", "#d4a436"]
   cam: [0.10, 0.28, 1.0]
   zoom: 1.15
   hero:
-    - { figure: joseph-idle, size: 1.0, pos: [-0.75, 0, 0], face: 0.3, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
-    - { figure: mary-holding-baby-idle, size: 1.0, pos: [0.1, 0, 0.1], face: 0, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
-    - { figure: angel-halo-idle, size: 1.0, pos: [0.95, 0, -0.05], face: -0.3, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { figure: candle-helper-deacon-idle, size: 1.0, pos: [-0.85, 0, 0], face: 0.3, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: mary-holding-baby-idle, size: 1.0, pos: [0.05, 0, 0.1], face: 0, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { figure: joseph-idle, size: 1.0, pos: [0.9, 0, 0], face: -0.3, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
 
 images:
   nativity: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }

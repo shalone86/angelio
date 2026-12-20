@@ -13,3 +13,8 @@ test("the church kit is Candle Rack's (apps/candles/public/js/church-kit.js)", (
 test("three.js is the same pinned copy as Candle Rack's", () => {
   assert.ok(fs.readFileSync(new URL("../public/vendor/three-r128.min.js", import.meta.url)).equals(fs.readFileSync(new URL("../../candles/public/vendor/three-r128.min.js", import.meta.url))));
 });
+// the church's dressing (church-dress.js) uses Candle Rack's decor pieces and the date helpers of Candle Rack and Bell Tower
+test("the decor kit is Candle Rack's (apps/candles/public/js/decor-kit.js)", () => same("../public/js/decor-kit.js", "../../candles/public/js/decor-kit.js"));
+test("the decor props are Candle Rack's (apps/candles/public/js/decor-props.js)", () => same("../public/js/decor-props.js", "../../candles/public/js/decor-props.js"));
+test("the season dates are Candle Rack's (apps/candles/public/js/season.js)", () => same("../public/js/season.js", "../../candles/public/js/season.js"));
+test("the look seasons are Bell Tower's (apps/belltower/public/js/style-season.js)", () => same("../public/js/style-season.js", "../../belltower/public/js/style-season.js"));

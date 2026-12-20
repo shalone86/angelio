@@ -422,4 +422,12 @@ export const GROW_PROPS = [
   { need: 551, items: ["vox:belltower-feast-bunting", "vox:belltower-seaside-anchor", "vox:belltower-mission-cactus"] },
   { need: 553, items: ["vox:belltower-ivy-wall", "vox:belltower-marian-banners", "vox:belltower-painted-bells"] },
   { need: 555, items: ["vox:belltower-christmas-bells", "vox:belltower-eastern-bells", "vox:belltower-copper-bells"] },
+  // Mass Usher's ushers (a model of their own each), baked from the voxels (tools/vox-stickers.mjs)
+  { need: 557, items: ["vox:usher-woman", "vox:usher-young-girl", "vox:usher-old-woman", "vox:usher-respected-woman"] },
+  { need: 559, items: ["vox:usher-greeter", "vox:usher-sacristan", "vox:usher-choir"] },
+  // Mass Usher's church things, baked from the voxels (tools/vox-stickers.mjs)
+  { need: 561, items: ["vox:usher-adoration-candles", "vox:usher-pew-bows", "vox:usher-feast-banner-poles"] },
+  { need: 563, items: ["vox:usher-flower-pots", "vox:usher-poinsettias", "vox:usher-rough-cross"] },
+  { need: 565, items: ["vox:usher-lent-branches", "vox:usher-risen-cross", "vox:usher-tetrapod"] },
+  { need: 567, items: ["vox:usher-rose-bushes"] },
 ];

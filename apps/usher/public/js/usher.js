@@ -206,8 +206,8 @@ export function seat(g, id) {
   if (g.by) g.by[side].people += placed.length;
   if (fam.seated < fam.size) return { type: "some", pew: id, placed, left: fam.size - fam.seated };
   // the whole family is seated: score it (a little more if quick), and back to the doors for the next one
-  const quick = g.t - (fam.front ?? g.t) <= QUICK;
-  const points = familyPoints(fam) + (quick ? 3 * fam.size : 0);
+  const u = usherAt(g, id), quick = g.t - (fam.front ?? g.t) <= (u.quickWindow ?? QUICK); // (the Greeter chats: a longer window; Hospitality's is much shorter)
+  const points = familyPoints(fam, u) + (quick ? 3 * fam.size : 0);
   g.score += points;
   if (fam.parts.length === 1) g.together++; else g.split++;
   if (g.by) g.by[side].families++;
@@ -216,17 +216,17 @@ export function seat(g, id) {
   return { type: "seated", pew: id, placed, points, quick, together: fam.parts.length === 1, family: fam.id };
 }
 
-/** A family's points: 10 a person seated together (4 a person standing at the back); split, 8 less for each extra part
- * and 3 less for each row (or the aisle) between the parts; never less than 2 a person. */
-export function familyPoints(fam) {
-  const base = fam.parts.reduce((n, part) => n + part.seats.length * (isStanding(part.pew) ? STAND_POINTS : 10), 0) || fam.size * 10;
+/** A family's points: 10 a person seated together (4 a person standing at the back; 7 with Hospitality); split, 8 less for each extra part
+ * and 3 less for each row (or the aisle) between the parts (half as much with the Choir Member); never less than 2 a person. */
+export function familyPoints(fam, u = {}) {
+  const base = fam.parts.reduce((n, part) => n + part.seats.length * (isStanding(part.pew) ? (u.standPoints ?? STAND_POINTS) : 10), 0) || fam.size * 10;
   if (fam.parts.length <= 1) return base;
   let apart = 0;
   for (let i = 1; i < fam.parts.length; i++) {
     const a = pewOf(fam.parts[i - 1].pew), b = pewOf(fam.parts[i].pew);
     apart += Math.abs(a.row - b.row) + (a.side !== b.side ? 1 : 0);
   }
-  return Math.max(fam.size * 2, base - 8 * (fam.parts.length - 1) - 3 * apart);
+  return Math.max(fam.size * 2, Math.round(base - (u.splitCut ?? 1) * (8 * (fam.parts.length - 1) + 3 * apart))); // (the Choir Member: a split loses half as much)
 }
 
 /** Swipe along a pew: everyone who'll scoot slides `dir` (+1 toward the wall, -1 toward the aisle) as far as they can,

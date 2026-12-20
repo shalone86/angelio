@@ -10,6 +10,9 @@ import { createWalker, tagWalk, showWalk } from "./kit/walk.js";
 import { turnToward } from "./kit/steer.js";
 import { ROWS, SEATS, pewOf, lanesOf } from "./usher.js";
 import { outfitById } from "./outfits.js";
+import { fitOf, STANDIN_FIT, outfitPieces } from "./outfit-pieces.js";
+import { dressChurch } from "./church-dress.js";
+import { usherById, usherLook, outfitMap } from "./ushers.js";
 import {
   SEASON, altarVox, tabernacleVox, lampVox, amboVox, chairVox, credenceVox,
   buildSegmentedWall, addStainedGlassToWall, buildCrucifix,
@@ -66,23 +69,7 @@ export function sitMotion(time, phase = 0, tempo = 2.6) {
   };
 }
 
-/** Where things sit on one frame of his person (cells: [x, y, z, color] as meshFor centers them; his heads are 4 voxels tall):
- * the top of the head, the shoulder line S, the chest (front, width), the yoke just under the head, the back, the head. */
-export function fitOf(cells) {
-  if (!cells?.length) return null;
-  const span = (list, k) => { const v = list.map((c) => c[k]); return [Math.min(...v) - 0.5, Math.max(...v) + 0.5]; };
-  const top = Math.max(...cells.map((c) => c[1])) + 0.5, S = top - 4;
-  const pick = (f) => { const l = cells.filter(f); return l.length ? l : cells; };
-  const chest = pick((c) => c[1] > S - 2 && c[1] < S - 1), yoke = pick((c) => c[1] > S - 1 && c[1] < S);
-  const body = pick((c) => c[1] < S), head = pick((c) => c[1] > S);
-  const [x0, x1] = span(chest, 0), [z0, z1] = span(chest, 2), [yx0, yx1] = span(yoke, 0), [yzb, yzf] = span(yoke, 2);
-  const [hx0, hx1] = span(head, 0), [hzb, hzf] = span(head, 2), crown = pick((c) => c[1] > top - 2.5);
-  const [cx0, cx1] = span(crown, 0), [czb, czf] = span(crown, 2);
-  return { cxc: (cx0 + cx1) / 2, chw: (cx1 - cx0) / 2, czc: (czb + czf) / 2, cd: czf - czb, top, S, xc: (x0 + x1) / 2, hw: (x1 - x0) / 2, zf: z1, zc: (z0 + z1) / 2, back: span(body, 2)[0],
-    yxc: (yx0 + yx1) / 2, yhw: (yx1 - yx0) / 2, yzf, yzb, hxc: (hx0 + hx1) / 2, hhw: (hx1 - hx0) / 2, hzf, hzb };
-}
-/** The stand-in's body (a 3×5×2 block with a 2.4 head), until his model is made. */
-export const STANDIN_FIT = { cxc: 0, chw: 1.2, czc: 0, cd: 2.2, top: 7.4, S: 5, xc: 0, hw: 1.5, zf: 1, zc: 0, back: -1, yxc: 0, yhw: 1.5, yzf: 1, yzb: -1, hxc: 0, hhw: 1.2, hzf: 1.1, hzb: -1.1 };
+export { fitOf, STANDIN_FIT }; // (outfit-pieces.js: the outfit pictures bake the same boxes)
 
 /** Floor height under a spot: the sanctuary is raised (Roman: two steps up to a 1.6 platform; Byzantine: a step to the 1.2 amvon). */
 export function groundAt(z, byz = false) {
@@ -182,6 +169,7 @@ export function sitCandidates(kind, bearded = false) {
 /** Every model the game asks for (whichever exist are used; his boy and girl stand in for the rest). */
 export const MODELS = ["usher-idle", "usher-walk", "usher-point",
   ...["usher-woman", "usher-young", "usher-young-girl", "usher-old", "usher-old-woman", "usher-respected", "usher-respected-woman"].flatMap((u) => [`${u}-idle`, `${u}-walk`, `${u}-point`]),
+  ...["usher-greeter", "usher-sacristan", "usher-choir", "crew-hospitality"].flatMap((u) => [`${u}-idle`, `${u}-walk`, `${u}-point`]), // (the four newer roles)
   "server-idle", "server-walk", "priest-idle", "priest-walk-fast", "priest-mass-idle", "priest-mass-walk", "priest-kneel", "priest-poses",
   "server-cross-walk", "server-cross-idle", "server-candle-walk", "server-candle-idle",
   "east-priest-cense", "east-priest-idle", "east-priest-walk", "east-priest-poses", "east-priest-phelonion-idle", "east-priest-phelonion-walk", "east-server-ripidion-walk", "east-server-ripidion-idle", "east-server-candle-walk", "east-server-candle-idle", "east-server-idle",
@@ -216,7 +204,7 @@ export const pewEnd = (pew, two = false) => { const { row, side } = pewOf(pew), 
 export const TWO = { blue: { color: "#2f7de1", home: -7, axis: -2.2 }, red: { color: "#e0453f", home: 7, axis: 2.2 } };
 export const doorOffsets2 = (n) => doorOffsets(n).map(([x, z]) => [x * 0.55, z]);
 
-export function createNave(canvas, { models = {}, rite = "roman", night = false, usherId = "usher", speed = 1, two = false, usherIds = {}, speeds = {}, outfitId = "classic", seats = SEATS }) {
+export function createNave(canvas, { models = {}, rite = "roman", night = false, usherId = "usher", speed = 1, two = false, usherIds = {}, speeds = {}, outfitId = "classic", seats = SEATS, churchStyle = "plain", feast = null }) {
   const outfit = outfitById(outfitId);
   const BYZ = rite === "byzantine";
   const THREE = window.THREE;
@@ -234,7 +222,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   const later = (sec) => new Promise((done) => (sec > 0 ? timers.push({ at: time + sec, done }) : done()));
 
   // ── light and the room (Roman: latin.js pieces & stained glass; Byzantine: 3-tier iconostasis, sanctuary & Voxel Relief Mystical Supper) ──
-  scene.add(new THREE.HemisphereLight(BYZ ? "#ffe8c8" : "#fff4e0", BYZ ? "#4a3020" : "#5a4a40", night ? 0.38 : 0.85));
+  const hemi = new THREE.HemisphereLight(BYZ ? "#ffe8c8" : "#fff4e0", BYZ ? "#4a3020" : "#5a4a40", night ? 0.38 : 0.85); scene.add(hemi);
   const sun = new THREE.DirectionalLight(BYZ ? "#ffe8c8" : "#ffe6c0", night ? 0.12 : 0.45); sun.position.set(-30, 50, 30); scene.add(sun);
   const W = naveW(seats), backZ = FRONT_Z + ROWS * ROW_GAP;
   const royal = [], deacon = [];
@@ -383,6 +371,9 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
     const glow = block(len + 0.6, 0.3, 4, cx, 4.3, first.z + 0.4, new THREE.MeshBasicMaterial({ color: "#ffd75e", transparent: true, opacity: 0, depthWrite: false })); pewGlow.push(glow);
   }
 
+  // ── the church dressed (church-dress.js): the stage's feast (always) and the equipped "Your church" look, added on top ──
+  const dress = dressChurch(THREE, scene, { rite, seats, feast: feast ?? (night ? "adoration" : null), style: churchStyle, lights: { hemi, sun } });
+
   // ── his models, each person in their own colors ──
   const meshFor = (spec, look) => {
     const name = typeof spec === "string" ? spec : spec.slug;
@@ -528,119 +519,24 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
   // you: the usher (his server stands in until the usher's poses are made)
   // which usher you picked (ushers.js): his models when he makes them, stand-ins until then
   // (two players: each can pick their own usher, `usherIds: {blue, red}`, each with its own walking speed in `speeds`)
-  const UL = {
-    usher: ["usher", "server", 1.06, false],
-    "usher-woman": ["usher-woman", "woman", 1.05, true],
-    young: ["usher-young", "child", 0.89, false],
-    "young-girl": ["usher-young-girl", "child-girl", 0.89, true],
-    experienced: ["usher-old", "grandfather", 1.02, false],
-    "experienced-woman": ["usher-old-woman", "grandmother", 1.01, true],
-    respected: ["usher-respected", "man", 1.06, false],
-    "respected-woman": ["usher-respected-woman", "woman", 1.05, true],
-  };
   /** An outfit's pieces on ONE frame of a pose (`a`: where that frame's shoulders, chest, back and head are, from fitOf), so
    * they bob with the body and sit on it instead of floating in the head (his check on a phone, Dec 2026). */
-  function attachUsherOutfit(g, fit, { woman = false, a = STANDIN_FIT } = {}) {
-    const id = fit.id, S = a.S, top = a.top, yw = a.yhw * 2, yd = a.yzf - a.yzb, yz = (a.yzf + a.yzb) / 2;
-    const chestX = a.xc + a.hw * 0.42, front = a.zf + 0.12, back = a.back - 0.2, bw = Math.max(2.4, a.hw * 2 + 0.2);
+  function attachUsherOutfit(g, fit, { woman = false, a = STANDIN_FIT, ownPin = false } = {}) {
     const basicMat = (hex) => { const k = "basic:" + hex; if (!mats.has(k)) mats.set(k, new THREE.MeshBasicMaterial({ color: hex })); return mats.get(k); };
-    const badge = (hex, s = 0.55) => block(s, s, 0.3, chestX, S - 1.5, front, mat(hex), g);
-    const epaulets = (hex) => { for (const sx of [-1, 1]) block(0.75, 0.4, yd + 0.3, a.yxc + sx * (a.yhw + 0.3), S - 0.75, yz, mat(hex), g); };
-    const band = (hex, h, y, grow = 0.5) => block(yw + grow, h, yd + grow, a.yxc, y, yz, mat(hex), g); // wraps the top of the body, under the head
-    const cape = (hex, w = bw, z = back) => block(w, S - 0.9, 0.35, a.xc, 0.7, z, mat(hex), g);
-    const backCross = (hex, z) => { block(0.6, Math.max(1.2, S - 1.9), 0.3, a.xc, 0.9, z, mat(hex), g); block(1.7, 0.5, 0.3, a.xc, S - 1.75, z, mat(hex), g); };
-    if (id === "classic") {
-      badge(fit.trim); // brass lapel badge
-    } else if (id === "navy") {
-      epaulets(fit.trim); badge(fit.trim, 0.6); // gold epaulets
-      block(0.45, 1.6, 1.3, a.xc - a.hw - 0.35, 0.9, a.zc, mat(fit.vest), g); // parish welcome folder, at his side
-      block(0.5, 0.3, 1.35, a.xc - a.hw - 0.35, 2.5, a.zc, mat(fit.trim), g);
-    } else if (id === "crimson") {
-      block(0.9, S - 1.4, 0.3, chestX, 0.9, front, mat(fit.accent), g); // ceremonial front stole
-      block(0.75, 0.4, yd + 0.3, a.yxc + a.yhw + 0.3, S - 0.75, yz, mat(fit.trim), g); // gold shoulder trim
-      block(0.9, S - 1.4, 0.3, chestX, 0.9, a.back - 0.15, mat(fit.accent), g); // back ribbon
-      badge(fit.trim, 0.65); // gold rosette
-    } else if (id === "emerald") {
-      band(fit.accent, 0.55, S - 0.6); // emerald collar mantle
-      band(fit.trim, 0.22, S - 0.85, 0.7); // gold piping
-      badge(fit.trim, 0.6);
-    } else if (id === "swift") {
-      band(fit.vest, 0.4, S - 0.45); // crisp white collar trim
-      epaulets(fit.trim); // silver shoulder stripes
-      block(0.85, S - 1.6, 0.3, a.xc, 0.8, a.back - 0.15, mat(fit.vest), g); // white runner stripe on the back
-      block(0.4, S - 1.6, 0.32, a.xc, 0.8, a.back - 0.3, mat(fit.trim), g);
-    } else if (id === "knights") {
-      cape(fit.coat); // outer dark cape
-      block(bw - 0.6, S - 1.3, 0.3, a.xc, 0.9, back - 0.25, mat(fit.accent), g); // crimson back panel
-      block(bw + 0.1, 0.3, 0.45, a.xc, 0.6, back, mat(fit.trim), g); // gold cape hem
-      band(fit.trim, 0.35, S - 0.5, 0.6); // gold collar-of-office chain
-      for (const sx of [-1, 1]) block(0.6, 0.5, 0.3, a.xc + sx * a.hw * 0.6, S - 0.9, front, mat(fit.trim), g); // gold clasps
-    } else if (id === "byzantine") {
-      band(fit.vest, 0.9, S - 0.95, 0.5); // burgundy shoulder mantle
-      band(fit.trim, 0.28, S - 1.1, 0.7); // gold brocade hem
-      backCross(fit.trim, a.back - 0.15); // woven gold cross on back
-    } else if (id === "christmas") {
-      band(fit.vest, 1.5, S - 1.55, 0.5); // crimson velvet capelet
-      band(fit.trim, 0.38, S - 0.45, 0.75); // white fur collar
-      band(fit.trim, 0.32, S - 1.75, 0.75); // white fur hem
-      block(0.7, 0.5, 0.3, chestX, S - 2.3, a.zf + 0.4, mat("#2e8540"), g); // holly sprig
-      block(0.32, 0.32, 0.32, chestX, S - 2.0, a.zf + 0.5, mat("#e02424"), g);
-    } else if (id === "pascha") {
-      cape(fit.coat); // white Paschal cape
-      band(fit.vest, 0.45, S - 0.55, 0.6); // gold yoke
-      backCross(fit.trim, back - 0.25); // crimson cross on back
-      epaulets(fit.vest);
-    } else if (id === "vigil") {
-      cape(fit.coat); // indigo night cloak
-      band(fit.vest, 0.38, S - 0.45, 0.6); // silver collar trim
-      const lx = a.xc + a.hw + 0.55, lz = a.zc + 0.4; // a lantern in his hand
-      block(0.85, 0.3, 0.85, lx, 2.1, lz, mat("#2a2e3b"), g);
-      block(0.72, 0.9, 0.72, lx, 1.2, lz, basicMat("#ffd27a"), g);
-      block(0.85, 0.25, 0.85, lx, 0.95, lz, mat("#2a2e3b"), g);
-      const halo = new THREE.Sprite(haloMat()); halo.position.set(lx, 1.65, lz); halo.scale.set(4.5, 4.5, 1); halo.userData.usherHalo = true; g.add(halo);
-    }
-    // Women & girls can wear Sunday hats or chapel veils in church (men & boys stay bare-headed), on the head of this frame
-    if (woman) {
-      const hw = a.hhw * 2;
-      const cw = a.chw * 2; // a hat sits on the crown of the head (her hair can be wider lower down)
-      const brimHat = (hatHex, bandHex, pinHex) => {
-        block(cw + 1.4, 0.28, a.cd + 1.4, a.cxc, top - 0.1, a.czc, mat(hatHex), g);
-        block(cw, 0.75, a.cd, a.cxc, top + 0.15, a.czc, mat(hatHex), g);
-        block(cw + 0.15, 0.26, a.cd + 0.15, a.cxc, top + 0.2, a.czc, mat(bandHex), g);
-        if (pinHex) block(0.6, 0.55, 0.6, a.cxc + cw * 0.4, top + 0.3, a.czc - a.cd * 0.2, mat(pinHex), g);
-      };
-      const chapelVeil = (veilHex, trimHex) => {
-        block(cw + 0.3, 0.3, a.cd + 0.2, a.cxc, top - 0.1, a.czc, mat(veilHex), g);
-        block(hw + 0.2, 2.6, 0.3, a.hxc, top - 2.6, a.hzb - 0.15, mat(veilHex), g);
-        block(hw + 0.35, 0.24, 0.34, a.hxc, top - 2.7, a.hzb - 0.16, mat(trimHex), g);
-      };
-      if (id === "classic") chapelVeil("#f7f3ea", fit.trim);
-      else if (id === "byzantine") chapelVeil(fit.vest, fit.trim);
-      else if (id === "vigil") chapelVeil(fit.coat, fit.vest);
-      else if (id === "christmas") brimHat(fit.vest, fit.trim, "#2e8540");
-      else if (id === "pascha") brimHat(fit.coat, fit.vest, fit.trim);
-      else if (id === "knights") brimHat(fit.coat, fit.trim, fit.accent);
-      else if (id === "swift") brimHat(fit.coat, fit.trim, fit.vest);
-      else brimHat(fit.coat, fit.trim, fit.accent);
+    for (const p of outfitPieces(fit, a, { woman, ownPin })) { // (the same boxes the outfit pictures bake: outfit-pieces.js)
+      if (p.halo) { const halo = new THREE.Sprite(haloMat()); halo.position.set(p.x, p.y, p.z); halo.scale.set(4.5, 4.5, 1); halo.userData.usherHalo = true; g.add(halo); }
+      else block(p.w, p.h, p.d, p.x, p.y, p.z, p.basic ? basicMat(p.color) : mat(p.color), g);
     }
   }
   /** Each frame of each of a person's poses (or the stand-in), with where its body is: for things worn that move with them. */
   const framesOf = (a) => Object.values(a.poses).flatMap((pm) => (pm.userData.frames?.length ? pm.userData.frames : [pm]).map((fr) => ({ fr, at: fr.userData.fit ?? STANDIN_FIT })));
   const mkUsher = (id = usherId) => {
-    const U = UL[id] ?? UL.usher;
-    const woman = !!U[3];
-    const look = { ...randomLook(), shirt: outfit.coat, dress: outfit.coat, belt: outfit.trim, shoes: outfit.shoes };
-    if (woman) look.dress = outfit.coat;
-    if (outfit.id !== "classic") {
-      look.voxelMap = {
-        "#111111": outfit.coat, "#dddddd": outfit.vest, "#3399cc": outfit.pants,
-        "#ffcc99": outfit.coat, "#ff9966": outfit.coat, "#777777": outfit.vest,
-        "#ff9999": outfit.trim, "#ffcccc": outfit.shoes,
-      };
-    }
-    const u = actor({ idle: [`${U[0]}-idle`, `${U[1]}-idle`, `${U[1]}-walk`, woman ? "woman-idle" : "server-idle"], walk: [`${U[0]}-walk`, `${U[1]}-walk`, woman ? "woman-walk" : "server-walk"],
-      point: [`${U[0]}-point`, `${U[0]}-idle`, `${U[1]}-idle`, `${U[1]}-walk`, woman ? "woman-idle" : "server-idle"] }, look, U[2], outfit.coat);
-    for (const { fr, at } of framesOf(u)) attachUsherOutfit(fr, outfit, { woman, a: at });
+    const who = usherById(id), U = who.model, woman = !!U[3];
+    const look = { ...usherLook(who, outfit), voxelMap: outfitMap(who, outfit) }; // (one fixed look per usher: the card picture, the close-up and play show the same person)
+    const stand = /woman/.test(U[1]) || /girl|mother/.test(U[1]) ? "woman" : "server"; // the stand-in until his model exists
+    const u = actor({ idle: [`${U[0]}-idle`, `${U[1]}-idle`, `${U[1]}-walk`, `${stand}-idle`], walk: [`${U[0]}-walk`, `${U[1]}-walk`, `${stand}-walk`],
+      point: [`${U[0]}-point`, `${U[0]}-idle`, `${U[1]}-idle`, `${U[1]}-walk`, `${stand}-idle`] }, look, U[2], outfit.coat);
+    for (const { fr, at } of framesOf(u)) attachUsherOutfit(fr, outfit, { woman, a: at, ownPin: who.pin && u.poses.idle?.userData?.slug === `${U[0]}-idle` });
     return u;
   };
   // the doors' lines: one (solo), or one for Blue and one for Red, each with its own usher, its own spot at the doors and its own column up the aisle
@@ -865,7 +761,7 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
       sp.s.material.opacity = 0.8 * Math.max(0, 1 - sp.life / 2.6);
       if (sp.life >= 2.6) { scene.remove(sp.s); sp.s.material.dispose(); smoke.splice(smoke.indexOf(sp), 1); }
     }
-    pewGlow.forEach((m) => { m.material.opacity = m.userData.on ? 0.35 + 0.2 * Math.sin(time * 5) : 0; });
+    pewGlow.forEach((m, id) => { m.material.opacity = m.userData.on ? 0.35 + 0.2 * Math.sin(time * 5) : hinted.has(id) ? 0.7 + 0.25 * Math.sin(time * 4) : 0; });
     for (const d of royal) { d.open += ((doorsOpen ? 1 : 0) - d.open) * Math.min(1, dt * 2.5); d.pivot.rotation.y = -d.side * d.open * 1.5; }
     for (const d of deacon) { d.open += ((deaconOpen.has(d.side) ? 1 : 0) - d.open) * Math.min(1, dt * 3.5); d.pivot.rotation.y = -d.side * d.open * 1.55; }
     if (camTo) { camT = Math.min(1, camT + dt / 1.3); const k = camT * camT * (3 - 2 * camT), mix = {}; for (const n of Object.keys(camTo)) mix[n] = camFrom[n] + (camTo[n] - camFrom[n]) * k; setCam(mix); if (camT >= 1) camTo = null; }
@@ -874,9 +770,13 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
       const u = laneFor().usher.g.position, ang = 0.4 + closeT * 0.5;
       cam.position.set(u.x + Math.sin(ang) * 15, u.y + 8, u.z + Math.cos(ang) * 15); cam.lookAt(u.x, u.y + 4.2, u.z);
     }
+    dress.update(time, dt);
     R.render(scene, cam);
   }
   let closeT = null;
+  const hinted = new Set(); // the pews the Sacristan knows have room for the whole family (they glow, app.js)
+  /** The Sacristan's glow: these pews have room for the whole family. */
+  const hintPews = (ids) => { hinted.clear(); for (const id of ids) hinted.add(id); };
   /** The camera close up on the usher (the style pop-up, app.js). */
   function closeUp() { camTo = null; cam.clearViewOffset(); cam.updateProjectionMatrix(); closeT = 0; }
   /** Which pew is under a point on the screen, or null. */
@@ -897,6 +797,6 @@ export function createNave(canvas, { models = {}, rite = "roman", night = false,
 
   /** Where each pew's button goes on screen: just beyond its wall end, at seat height. */
   const pewButton = (pew) => { const s = seatSpot(pew, seats - 1); return screenOf(s.x + (s.x < 0 ? -4.2 : 4.2), 2.5, s.z); };
-  return { update, resize, closeUp, pick, sync, family, walkTo, walkHome, personLeave, procession, pewButton, screenOf, stayers, usherAt: (side) => { const u = laneFor(side).usher; return screenOf(u.g.position.x, 11, u.g.position.z); },
-    pewScreen: (pew) => { const s = seatSpot(pew, 2); return screenOf(s.x, 6, s.z); }, hasModels: () => Object.keys(models), dispose: () => { R.dispose(); R.forceContextLoss?.(); } };
+  return { update, resize, closeUp, hintPews, pick, sync, family, walkTo, walkHome, personLeave, procession, pewButton, screenOf, stayers, usherAt: (side) => { const u = laneFor(side).usher; return screenOf(u.g.position.x, 11, u.g.position.z); },
+    pewScreen: (pew) => { const s = seatSpot(pew, 2); return screenOf(s.x, 6, s.z); }, hasModels: () => Object.keys(models), dispose: () => { dress.dispose(); R.dispose(); R.forceContextLoss?.(); } };
 }

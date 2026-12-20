@@ -16,6 +16,7 @@ import { kitchenVox } from "../hub/public/games/diorama/kitchen-props.js";
 import { matchVox } from "../hub/public/games/diorama/match-props.js";
 import { processionVox } from "../hub/public/games/diorama/procession-props.js";
 import { belltowerVox } from "../hub/public/games/diorama/belltower-props.js";
+import { usherVox } from "../hub/public/games/diorama/usher-props.js";
 import { carryVox } from "../hub/public/js/carry-props.js";
 import { PIECES } from "../hub/public/games/diorama/catalog.js";
 import { PUBLISHED_VARIATIONS } from "../hub/public/js/published-variations.js";
@@ -135,6 +136,20 @@ export const BELLTOWER_STICKERS = [
   { slug: "belltower-copper-bells", kind: "copper-bells", name: "Old Copper Bells" },
 ];
 
+// Mass Usher's church things, made in code (hub/public/games/diorama/usher-props.js) until he uploads his.
+export const USHER_PROP_STICKERS = [
+  { slug: "usher-adoration-candles", kind: "adoration-candles", name: "Adoration Candles" },
+  { slug: "usher-pew-bows", kind: "pew-bows", name: "Pew with Bows" },
+  { slug: "usher-feast-banner-poles", kind: "feast-banner-poles", name: "Feast Banner Poles" },
+  { slug: "usher-flower-pots", kind: "flower-pots", name: "Flower Sunday Pots" },
+  { slug: "usher-poinsettias", kind: "poinsettias", name: "Poinsettias" },
+  { slug: "usher-rough-cross", kind: "rough-cross", name: "Rough Lent Cross" },
+  { slug: "usher-lent-branches", kind: "lent-branches", name: "Lent Branches" },
+  { slug: "usher-risen-cross", kind: "risen-cross", name: "Risen Cross" },
+  { slug: "usher-tetrapod", kind: "tetrapod", name: "Tetrapod" },
+  { slug: "usher-rose-bushes", kind: "rose-bushes", name: "Rose Bushes" },
+];
+
 export const PROCESSION_STICKERS = [
   { slug: "procession-market-stall", kind: "market-stall", name: "Market Stall" },
   { slug: "procession-market-crates", kind: "market-crates", name: "Market Crates" },
@@ -191,6 +206,11 @@ export const RINGER_STICKERS = PIECES.filter((p) => ["saint-gregory", "saint-rom
   slug: p.id, file: PUBLISHED_VARIATIONS[p.vox[0]], name: p.name, look: p.look,
 }));
 
+// Mass Usher's seven ushers who had only stand-ins (the diorama pieces: tools/char-variation.py usher_woman, usher_man).
+export const USHER_STICKERS = PIECES.filter((p) => /^usher-/.test(p.id)).map((p) => ({
+  slug: p.id, file: PUBLISHED_VARIATIONS[p.vox[0]], name: p.name, look: p.look,
+}));
+
 const YAW = 0.48;   // ~27.5 deg around +Y so the front (+Z) and left (-X) faces read together
 const PITCH = 0.39; // ~22.3 deg downward tilt
 const CY = Math.cos(YAW), SY = Math.sin(YAW);
@@ -233,7 +253,7 @@ function project(x, y, z) {
   return [rx, -(y * CP - rz * SP)]; // [screenX, svgY]
 }
 
-export function renderVoxSvg(voxBytes, { name, look, vestment, rawColor = false, outsideOnly = false }) {
+export function renderVoxSvg(voxBytes, { name, look, vestment, rawColor = false, outsideOnly = false, map, boxes }) {
   const vox = readVox(voxBytes);
   const { size: [sx, sy, sz], voxels } = vox.frames[0];
   const filled = new Set(voxels.map(([x, y, z]) => `${x},${y},${z}`));
@@ -258,7 +278,7 @@ export function renderVoxSvg(voxBytes, { name, look, vestment, rawColor = false,
     const y = mvz + 0.5;
     const z = -(mvy - sy / 2 + 0.5);
     const rawHex = vox.palette[c] ?? "#ff00ff";
-    const baseHex = rawColor ? rawHex : recolor(rawHex, look, vestment);
+    const baseHex = rawColor ? rawHex : (rawHex.toLowerCase() === "#00ff00" ? look?.skin : undefined) ?? map?.[rawHex.toLowerCase()] ?? recolor(rawHex, look, vestment); // `map`: an outfit's colors (the game's voxelMap)
     const depth = x * CAM.x + y * CAM.y + z * CAM.z;
     return { mvx, mvy, mvz, x, y, z, baseHex, depth };
   }).sort((a, b) => a.depth - b.depth);
@@ -278,9 +298,32 @@ export function renderVoxSvg(voxBytes, { name, look, vestment, rawColor = false,
         if (p[1] > maxY) maxY = p[1];
         return p;
       });
-      polys.push({ fill: shadeHex(v.baseHex, f.light), pts });
+      polys.push({ fill: shadeHex(v.baseHex, f.light), pts, ...(boxes?.length ? { key: v.depth + 0.5 * (f.dMv[0] * CAM.x + f.dMv[2] * CAM.y - f.dMv[1] * CAM.z) } : {}) });
     }
   }
+  // `boxes` (Mass Usher's outfit pieces, outfit-pieces.js): thin boxes {w, h, d, x, y, z, color} in the same scene units (x, z centered, y the bottom),
+  // drawn as their three visible faces; with them every face is sorted by its own center, so a cape behind or a band around the body lands in the right order.
+  for (const b of boxes ?? []) {
+    const [x0, x1, y0, y1, z0, z1] = [b.x - b.w / 2, b.x + b.w / 2, b.y, b.y + b.h, b.z - b.d / 2, b.z + b.d / 2];
+    const faces = [
+      { light: 1.07, c: [[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]] },
+      { light: 0.96, c: [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]] },
+      { light: 0.78, c: [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]] },
+    ];
+    for (const f of faces) {
+      const cx = f.c.reduce((a, p) => a + p[0], 0) / 4, cy = f.c.reduce((a, p) => a + p[1], 0) / 4, cz = f.c.reduce((a, p) => a + p[2], 0) / 4;
+      const pts = f.c.map(([x, y, z]) => {
+        const q = project(x, y, z);
+        if (q[0] < minX) minX = q[0];
+        if (q[0] > maxX) maxX = q[0];
+        if (q[1] < minY) minY = q[1];
+        if (q[1] > maxY) maxY = q[1];
+        return q;
+      });
+      polys.push({ fill: shadeHex(b.color, f.light), pts, key: cx * CAM.x + cy * CAM.y + cz * CAM.z + 0.001 });
+    }
+  }
+  if (boxes?.length) polys.sort((a, b) => a.key - b.key);
 
   const w = Math.max(1e-3, maxX - minX);
   const h = Math.max(1e-3, maxY - minY);
@@ -297,7 +340,7 @@ export function renderVoxSvg(voxBytes, { name, look, vestment, rawColor = false,
 
   const footY = fmt(maxY * scale + oy);
   const shadowRx = fmt(Math.min(20, Math.max(10, (w * scale) * 0.44)));
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>${name}</title><ellipse cx="32" cy="${footY}" rx="${shadowRx}" ry="3.2" fill="#0f172a" opacity="0.16"/>${body}</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>${String(name).replace(/&/g, "&amp;")}</title><ellipse cx="32" cy="${footY}" rx="${shadowRx}" ry="3.2" fill="#0f172a" opacity="0.16"/>${body}</svg>\n`;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -338,6 +381,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const { size, voxels } = belltowerVox(c.kind);
     writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
   }
+  for (const c of USHER_PROP_STICKERS) {
+    const { size, voxels } = usherVox(c.kind);
+    writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
+  }
   for (const c of PROCESSION_STICKERS) {
     const { size, voxels } = processionVox(c.kind);
     writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
@@ -346,9 +393,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const { size, voxels } = carryVox(c.kind);
     writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
   }
-  for (const v of [...PORTER_STICKERS, ...CANDLE_STICKERS, ...CHEF_STICKERS, ...RINGER_STICKERS]) {
+  for (const v of [...PORTER_STICKERS, ...CANDLE_STICKERS, ...CHEF_STICKERS, ...RINGER_STICKERS, ...USHER_STICKERS]) {
     const bytes = readFileSync(join(ROOT, "hub", "public", "studio", "variations", `${v.file}.vox`));
     writeFileSync(join(OUT_DIR, `${v.slug}.svg`), renderVoxSvg(bytes, { name: v.name, look: v.look }), "utf8");
   }
-  console.log(`Generated ${VOX_MANIFEST.length + foods.length + BELFRY_STICKERS.length + GARDEN_STICKERS.length + CHURCH_STICKERS.length + KITCHEN_STICKERS.length + MATCH_STICKERS.length + PROCESSION_STICKERS.length + BELLTOWER_STICKERS.length + CARRY_STICKERS.length + PORTER_STICKERS.length + CANDLE_STICKERS.length + CHEF_STICKERS.length + RINGER_STICKERS.length} voxel stickers in ${OUT_DIR}`);
+  console.log(`Generated ${VOX_MANIFEST.length + foods.length + BELFRY_STICKERS.length + GARDEN_STICKERS.length + CHURCH_STICKERS.length + KITCHEN_STICKERS.length + MATCH_STICKERS.length + PROCESSION_STICKERS.length + BELLTOWER_STICKERS.length + USHER_PROP_STICKERS.length + CARRY_STICKERS.length + PORTER_STICKERS.length + CANDLE_STICKERS.length + CHEF_STICKERS.length + RINGER_STICKERS.length + USHER_STICKERS.length} voxel stickers in ${OUT_DIR}`);
 }
