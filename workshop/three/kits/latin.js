@@ -240,7 +240,8 @@
     box(8 - 0.2, P, pz1 - pz0, "#c8b898", 0, P / 2, (pz0 + pz1) / 2);
     box(8 - 0.2, 0.2, 0.25, "#bfae8c", 0, 0.1, pz1 + 0.125); box(8 - 0.2, 0.1, 0.25, "#b5a482", 0, 0.05, pz1 + 0.375);
     box(5.2, 0.012, 1.3, "#8a2a32", 0, P + 0.006, -2.75, { cast: false });           // a red carpet under the altar
-    // the altar, its two candles
+    // the altar, its two candles; behind it a low step for the priest, so he is seen over the altar (his note, Dec 19)
+    box(1.6, 0.14, 0.6, "#bfae8c", 0, P + 0.07, -3.4); box(1.3, 0.14, 0.5, "#c8b898", 0, P + 0.21, -3.4);
     add(altarVox(), 0, P, -2.75);
     const flames = [];
     for (const x of [-0.55, 0.55]) { box(0.05, 0.22, 0.05, "#fbf6ea", x, P + 0.65 + 0.11, -2.95); box(0.1, 0.04, 0.1, GOLD, x, P + 0.65 + 0.02, -2.95); flames.push(box(0.03, 0.06, 0.03, "#ffb347", x, P + 0.65 + 0.26, -2.95, { cast: false, emissive: new THREE.Color("#ff9a2a") })); }
@@ -311,12 +312,13 @@
     const st = opts.statues ?? {};
     statue(st.mary, -2.6, 4.6, false, true); rack(-2.6, 3.9);
     statue(st.jesus, 2.6, 4.6, true); rack(2.6, 3.9);
-    scene.add(new THREE.HemisphereLight("#fff2dc", "#5a4a40", 0.7));
-    const key = new THREE.DirectionalLight("#fff1d6", 0.45); key.position.set(1, 5, 4); key.castShadow = true; scene.add(key);
+    // (opts.night: the church after dark, lit low: Midnight Mass; the set hands back `room` so a lesson can bring the lights up)
+    const hemi = new THREE.HemisphereLight(opts.night ? "#b9c4ff" : "#fff2dc", opts.night ? "#2a2434" : "#5a4a40", opts.night ? 0.5 : 0.7); scene.add(hemi);
+    const key = new THREE.DirectionalLight(opts.night ? "#aab4e8" : "#fff1d6", opts.night ? 0.22 : 0.45); key.position.set(1, 5, 4); key.castShadow = true; scene.add(key);
     return {
       marks: {
         priest: { pos: [1.2, P, -2.25], face: -0.35 },                    // beside the altar, toward the people
-        "priest-altar": { pos: [0, P, -3.4], face: 0 },                    // behind the altar, facing the people
+        "priest-altar": { pos: [0, P + 0.28, -3.4], face: 0 },             // behind the altar on its step, facing the people
         "priest-chair": { pos: [-1.65, P, -3.3], face: 0.25 },
         "bishop-chair": { pos: [-2.35, P, -3.2], face: 0.35 },
         ambo: { pos: [1.95, P, -2.75], face: -0.15 },                     // behind the ambo, reading
@@ -326,6 +328,8 @@
         door: { pos: [0, 0, 4.4], face: Math.PI }, outside: { pos: [0, 0, 6.6], face: Math.PI },                       // at the foot of the steps, facing the altar
         "kid-pew": { pos: [-0.9, 0, 0.75], face: Math.PI }, "mom-pew": { pos: [-1.6, 0, 0.75], face: Math.PI },
         "dad-pew": { pos: [0.9, 0, 0.75], face: Math.PI }, aisle: { pos: [0, 0, 1.6], face: Math.PI },
+        // the people, in the rows (his rule: neat rows, facing the altar): pew1-a … pew3-f, left to right
+        ...Object.fromEntries([0.75, 1.85, 2.95].flatMap((z, r) => [-2.35, -1.45, -0.55, 0.55, 1.45, 2.35].map((x, i) => [`pew${r + 1}-${"abcdef"[i]}`, { pos: [x, 0, z], face: Math.PI }]))),
       },
       shots: {
         wide: { pos: [0.4, 2.1, 4.6], look: [0, 1.1, -2.4] },
@@ -352,7 +356,7 @@
         windows.forEach((w, i) => { const k = 1 + Math.sin(idle * 0.4 + i * 2) * 0.06; w.light.intensity = w.base * k; if (w.b) w.b.material.opacity = 0.06 * k; });
         racks.forEach((r, j) => { r.light.intensity = 0.38 + Math.sin(idle * 8.1 + j) * 0.06; r.fl.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 10 + i * 1.7 + j) * 0.12; }); });
       },
-      windowLights: windows.map((w) => w.light), glass: glassMat, beams: windows.map((w) => w.b).filter(Boolean),
+      room: { hemi, key, P }, windowLights: windows.map((w) => w.light), glass: glassMat, beams: windows.map((w) => w.b).filter(Boolean),
     };
   };
 

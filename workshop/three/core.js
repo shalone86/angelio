@@ -1046,7 +1046,7 @@
       const back = big ? [-1.12, -0.45, 0.45, 1.12] : [-Math.max(0.42, len * 0.31), Math.max(0.42, len * 0.31)];
       const front = big ? [-0.86, 0.86, -0.3, 0.3] : [-0.55, 0.55];   // the outer ones first: the middle of the table stays in view
       back.forEach((x, k) => { seats[`back-${k + 1}`] = [cx + x, cz - depth / 2 - 0.27, 0]; });
-      seats["end-l"] = [cx - hx - 0.25, cz, Math.PI / 2]; seats["end-r"] = [cx + hx + 0.25, cz, -Math.PI / 2];
+      seats["end-l"] = [cx - hx - 0.42, cz, Math.PI / 2]; seats["end-r"] = [cx + hx + 0.42, cz, -Math.PI / 2];   // far enough that seated knees stay out of the table (his note, Dec 19)
       front.forEach((x, k) => { seats[`front-${k + 1}`] = [cx + x, cz + depth / 2 + 0.27, Math.PI]; });
       const alias = { "dad-seat": big ? "back-2" : "back-1", "mom-seat": big ? "back-3" : "back-2", "kid-seat": "end-l", "sis-seat": "end-r" };
       const who = {};                                                    // seat → the one sitting there
@@ -1466,7 +1466,7 @@
         m.castShadow = true; m.receiveShadow = true; group.add(m); return m;
       };
       add(0.05, 1.72, 0.05, wood, -0.46, 0.86, 0.02); add(0.05, 1.72, 0.05, wood, 0.46, 0.86, 0.02);
-      add(0.05, 1.7, 0.05, wood, 0, 0.8, -0.3, 0.33);
+      add(0.05, 1.7, 0.05, wood, 0, 0.84, -0.12, 0.14);   // the back leg: its foot on the floor, short of the wall behind (his note, Dec 19)
       add(bw + 0.14, 0.04, 0.1, wood, 0, by - 0.05, 0.08);
       add(bw + 0.08, bh + 0.08, 0.035, wood, 0, by + bh / 2, 0.05);
       const chalk = new THREE.MeshLambertMaterial({ color: "#f4efe2" });

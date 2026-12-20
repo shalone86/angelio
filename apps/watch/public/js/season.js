@@ -83,7 +83,7 @@ export function cleanSeasons(v) {
 // Guessing from the words (whole words only, so "wash" isn't "ash" and "Sign of the Cross" isn't Lent).
 const WORDS = [
   ["advent", /\b(advent|gaudete|jesse tree|wreath|o antiphons?)\b/],
-  ["christmas", /\b(christmas|nativity|manger|epiphany|christ was born|wise men|three kings)\b/],
+  ["christmas", /\b(christmas|nativity|manger|epiphany|theophany|midnight mass|christ was born|wise men|three kings|magi)\b/],
   ["lent", /\b(lent|lenten|ash wednesday|ashes|penance|stations of the cross|way of the cross|palm|laetare|passiontide|fasting)\b/],
   ["holyweek", /\b(holy week|palm sunday|holy thursday|good friday|holy saturday|triduum|passion)\b/],
   ["easter", /\b(easter|eastertide|resurrection|tomb|pentecost|pascha|alleluia)\b/],
@@ -105,4 +105,28 @@ export function matchesSeason(item, id, extra = "") {
   if (!SEASONS[id] || id === "ordinary") return false;
   const s = seasonsOf(item, extra);
   return s.includes(id) || (SEASONS[id].parent ? s.includes(SEASONS[id].parent) : false);
+}
+
+/** A season's lessons in story order (his pick, Dec 19, 2026): the ones named here first, in this order; then any
+ *  other 3D click-along; then the older videos. Within each group the order given is kept. */
+export const STORY = {
+  christmas: ["what-is-christmas-3d", "is-christmas-really-jesus-birthday-3d", "what-is-the-christmas-vigil-3d", "what-is-midnight-mass-3d",
+    "the-days-after-christmas-3d", "who-is-saint-nicholas-3d", "what-is-epiphany-3d", "what-is-theophany-3d"],
+};
+export function storyOrder(lessons, id) {
+  const order = STORY[id];
+  if (!order) return lessons;
+  const rank = (l) => { const k = order.indexOf(l.id); return k >= 0 ? k : l.lesson3d ? order.length : order.length + 1; };
+  return lessons.map((l, i) => [l, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([l]) => l);
+}
+
+/** Getting ready (his pick, Dec 19, 2026): from Dec 17 through Christmas Eve the lessons a child needs before the
+ *  feast (what Christmas is, the Vigil, Midnight Mass) are out already, on their own "Christmas is coming!" shelf. */
+export const COMING = { label: "Christmas is coming!", emoji: "⭐", color: "#c99a14", line: "Christmas is almost here! Let's get ready to welcome Jesus.",
+  lessons: ["what-is-christmas-3d", "is-christmas-really-jesus-birthday-3d", "what-is-the-christmas-vigil-3d", "what-is-midnight-mass-3d"] };
+export function christmasComing(date = new Date()) {
+  const t = dayOf(date);
+  if (t == null) return false;
+  const y = new Date(t).getUTCFullYear();
+  return t >= utc(y, 12, 17) && t <= utc(y, 12, 24);
 }

@@ -12,6 +12,12 @@ kits: [theophany, believe, east, advent, latin]   # the room and the icon (theop
 kicker: How We Celebrate · Theophany
 voice: { speaker: "qwen:storyteller", speed: 0.9 }   # the storyteller man (Dad teaches), as in What We Believe
 music: { song: holy-god, volume: 0.08 }              # Holy God, We Praise Thy Name: the feast shows us the Trinity
+thumb:
+  bg: ["#0f2f6b", "#1f5fae", "#4aa3df"]
+  cam: [0.10, 0.28, 1.0]
+  hero:
+    - { figure: jesus-idle, size: 1.08, pos: [-0.42, 0, 0], face: 0.3, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: john-baptist-idle, size: 1.08, pos: [0.42, 0, 0], face: -0.3, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a" } }
 
 images:
   theophany: { file: images/theophany.jpg, credit: "The Baptism of Christ, icon (late 19th century), Vetka Museum. Wikimedia Commons" }

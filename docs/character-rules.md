@@ -180,6 +180,7 @@ A staff stands one voxel out from the hand, so it doesn't run into the ear from 
 | Variation | What it is |
 |---|---|
 | `king-david-idle` | his bearded man, purple royal robe, gold belt, crown (red jewel), wooden harp at his side |
+| `priest-mass-orans` | his priest in the chasuble in his "arms straight out" prayer pose, the arms one voxel lower (his note, Dec 19) |
 | `solomon-idle` | his man, crimson royal robe, crown (blue jewel), his "arms straight out" prayer pose; the scene tips his head up |
 | `elijah-idle` | his old man, shaggy brown hair cloak, leather belt, barefoot |
 | `widow-idle` | his woman, gray-brown dress, dark veil, jar of flour |

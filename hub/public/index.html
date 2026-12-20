@@ -53,6 +53,11 @@
       <span><b>Jesse Tree</b><br><span id="jesse-btn-line">Open today's Advent box!</span></span>
       <span class="wb-go" aria-hidden="true">▶</span>
     </button>
+    <a class="world-banner xmas-banner" id="xmas-btn" href="/watch/" hidden>
+      <span class="wb-em" aria-hidden="true">⭐</span>
+      <span><b id="xmas-title">It's Christmas!</b><br><span id="xmas-line">Jesus is born! Watch the Christmas lessons.</span></span>
+      <span class="wb-go" aria-hidden="true">▶</span>
+    </a>
   </div>
   <section id="jesse" class="panel jesse" hidden aria-labelledby="jesse-h">
     <button type="button" class="jesse-close" id="jesse-close" aria-label="Close the Jesse Tree">✕ Close</button>
@@ -130,6 +135,7 @@
 </main>
 <script type="module" src="js/hub.js"></script>
 <script type="module" src="/js/jesse-home.js"></script>
+<script type="module" src="/js/xmas-home.js"></script>
 <script type="module" src="/js/skill-search-ui.js"></script>
 <script type="module">import("/js/kids-card.js").then((m) => m.mountKidsCard()).catch(() => {});</script>
 </body>

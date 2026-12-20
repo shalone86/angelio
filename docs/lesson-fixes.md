@@ -8,6 +8,8 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
   first. No generic stand-in when the real one exists (Augustine).
 - Nobody stands or walks inside people or furniture (collide check). Figures are the same size.
 - Use his walk and prayer poses.
+- A priest at the altar: on a step so he is seen over it, in his arms-out prayer pose (`priest-mass-orans`, arms at the
+  shoulders, one voxel under where `his_pray` puts them), a red missal open on the altar before him.
 - The teacher (Dad or Mom) never looks down while teaching. Head turns stay subtle.
 - A beard turns with the head and must not cut into the shirt.
 - In church (Byzantine and Latin): neat rows, facing front, never looking up (test).
@@ -40,3 +42,16 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Look at phone-width shots (420 wide) of every quote card and quiz question: nothing cut off at the top, the source
   name inside its card, captions not over the cards.
 - Show him one lesson at a time as a one-file page; nothing goes to Watch & Sing without his OK.
+
+## Added Dec 19 (Christmas Vigil review)
+- Every 3D lesson has a `thumb:` block with `hero` figures (Theophany and the Christmas-birthday lesson had none).
+  Kits that draw a picture (tetrapod, desk-calendar) do not show in a thumbnail: use figures and plain kits.
+- Seated at the table: no praying figures (`grandfather-idle`, `grandmother-idle` reach into the table); use
+  `old-man-idle` and `old-woman-idle`.
+- A zoom in church is on something: the feast's icon (`icon` shot in the Byzantine church), not the air.
+- Furniture legs stand on the floor, never in a wall (the chalkboard's back leg).
+- At the supper table everyone really sits: a figure needs its `<body>-poses` sheet (no sheet = standing on the
+  stool). End seats are 0.42 out so knees stay out of the table. Seated people get small head turns so they move.
+- People of long ago wear the clothes of long ago: every woman a veil, the men robes and head cloths (his robed
+  figures, recolored), in church and at home.
+- Shadows are whole: light from nearly overhead with a set shadow camera, and walls take no shadows (no stripes).

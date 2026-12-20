@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {ROOT} from './lib.mjs';
 
-export const norm = (s) => s.normalize('NFKD').toLowerCase().replace(/[‘’]/g, "'")
+// (the Bible site sets LORD in small capitals, which comes through as "L ORD")
+export const norm = (s) => s.replace(/\bL ORD\b/g, 'LORD').normalize('NFKD').toLowerCase().replace(/[‘’]/g, "'")
   .replace(/[^a-z0-9']+/g, ' ').replace(/\s+/g, ' ').trim();
 
 export function textOf(html) {

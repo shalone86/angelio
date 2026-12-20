@@ -658,6 +658,24 @@ def east_priest_sprinkle():
     return head_b, kids, pal, out
 
 
+def priest_mass_orans():
+    """His priest in the chasuble praying at the altar, in his own "arms out" prayer pose (man-pray.vox)."""
+    head_b, kids, pal, frames = read("priest-mass-idle")
+    _, _, _, man = read("man-idle")
+    eye = lambda f: min(x for x, _, _, c in f if c == "#0066ff")
+    sx = eye(frames[0]) - eye(man[0])  # his priest stands a voxel over from his man: lined up for the pose
+    frames = [[(x - sx, y, z, c) for x, y, z, c in f if c != INSIDE] for f in frames]
+    out = []
+    for f in his_pray(frames, "out"):  # his note (Dec 19): the arms one voxel lower on the priest, at the shoulders under his head
+        lo, hi = min(x for x, _, _, c in f if c == "#255359"), max(x for x, _, _, c in f if c == "#255359")
+        neck = min(z for _, _, z, c in f if c == "#0066ff") - 1
+        v = {(x, y, neck - 1 if x < lo or x > hi else z): c for x, y, z, c in f}
+        sleeve = v[(lo - 1, 3, neck - 1)]
+        for x in range(lo, hi + 1): v.setdefault((x, 3, neck - 1), sleeve)  # the sleeves join his shoulders
+        out.append([(*k, c) for k, c in v.items()])
+    return head_b, kids, pal, out
+
+
 def gardener_double(pose="idle"):
     """Sister Double Harvest: Marian blue nun carrying a woven harvest basket in front."""
     head_b, kids, pal, frames = nun("#eeeeee", "#111111", "#2e5fa8", "#d8c7a0", pose=pose)
@@ -2079,7 +2097,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           **{f"magi-old-{pose}": (lambda pose=pose: with_hat(lambda: old_man_idle(pose), "crown-red")) for pose in ("walk", "kneel")},
           **{f"magi-bearded-{pose}": (lambda pose=pose: with_hat(lambda: monk_free(f"man-beard-{pose}"), "crown-blue")) for pose in ("walk", "kneel")},
           **{f"magi-young-{pose}": (lambda pose=pose: with_hat(lambda: monk_free(f"man-{pose}"), "crown-green")) for pose in ("walk", "kneel")},
-          "augustine-idle": augustine_idle, "east-priest-sprinkle": east_priest_sprinkle, "isaiah-idle": isaiah_idle, "zechariah-idle": zechariah_idle,
+          "augustine-idle": augustine_idle, "east-priest-sprinkle": east_priest_sprinkle, "priest-mass-orans": priest_mass_orans, "isaiah-idle": isaiah_idle, "zechariah-idle": zechariah_idle,
           "elizabeth-idle": elizabeth_idle, "john-baptist-idle": john_baptist_idle, "gabriel-idle": gabriel_idle,
           "angel-halo-idle": lambda: with_hat(angel_idle, "halo"), "baby-idle": baby_idle, "baby-lying-idle": baby_lying_idle, "angel-idle": angel_idle,
           "pope-triregnum-idle": lambda: with_hat(lambda: recolor_top("priest-mass-idle", pallium), "triregnum"),
