@@ -700,7 +700,7 @@
       const host = split ? mesh.userData.headPivot : mesh, oy = split ? split.neck : 0, oz = split ? split.mid : 0;
       for (const g of groups) {
         const xs = g.map((c) => c[0]), ys = g.map((c) => c[1]), x0 = Math.min(...xs) - 0.5, y0 = Math.min(...ys) - 0.5, w = Math.max(...xs) + 0.5 - x0, h = Math.max(...ys) + 0.5 - y0, z = (zf + 0.5 - oz) * V;
-        const shine = new THREE.Mesh(plane, flatMat("#ffffff", 1, true)); shine.scale.set(0.3 * w * V, 0.3 * h * V, 1); shine.position.set((x0 + 0.72 * w) * V, (y0 + 0.74 * h - oy) * V, z + 0.01 * V);
+        const shine = new THREE.Mesh(plane, flatMat("#d6d6d6", 1, true)); shine.scale.set(0.3 * w * V, 0.3 * h * V, 1); shine.position.set((x0 + 0.72 * w) * V, (y0 + 0.74 * h - oy) * V, z + 0.01 * V);
         const lid = new THREE.Mesh(plane, flatMat(lidCol, 2)); lid.position.set((x0 + w / 2) * V, 0, z + 0.02 * V); lid.visible = false;
         lid.userData = { top: (y0 + h - oy) * V, w: w * V, h: h * V };
         for (const o of [shine, lid]) { o.userData.ignoreBounds = true; host.add(o); }
