@@ -10,38 +10,38 @@ export const USHERS = [
   { id: "usher", name: "Usher", short: "Usher", icon: "👨", speed: 1, model: ["usher", "server", 1.06, false], coat: "#233759",
     look: { hair: "#4a2c1a", skin: "#e2b085", eyes: "#3b2414" }, cardBg: "#e6edf7",
     blurb: "Walks families to their pew and asks people to scoot over.", say: "The usher walks families to their pew and asks people to scoot over." },
-  { id: "usher-woman", name: "Woman Usher", short: "Woman Usher", icon: "👩", woman: true, speed: 1, model: ["usher-woman", "woman", 1.05, true],
+  { id: "usher-woman", name: "Woman Usher", short: "Woman Usher", icon: "👩", woman: true, speed: 1, model: ["usher-woman", "woman", 1.05, true], coat: "#233759",
     look: { hair: "#2e1d12", skin: "#efc6a0", eyes: "#5a3a1e" }, cardBg: "#f6e8ee",
     blurb: "Walks families to their pew and asks people to scoot over.", say: "The woman usher walks families to their pew and asks people to scoot over." },
   { id: "young", name: "Young Usher", short: "Young Boy", icon: "👦", speed: 1.5, noScoot: true, opensAfter: "sunday", model: ["usher-young", "child", 0.89, false], coat: "#2e5fa8",
     look: { hair: "#8a3b1e", skin: "#f6d7b8", eyes: "#2f6db5" }, cardBg: "#e5f1e6",
     blurb: "Walks super fast, but is too shy to ask anyone to scoot.", say: "The young usher walks super fast, but is too shy to ask anyone to scoot over. Find pews with room!" },
-  { id: "young-girl", name: "Young Girl Usher", short: "Young Girl", icon: "👧", woman: true, speed: 1.5, noScoot: true, opensAfter: "sunday", model: ["usher-young-girl", "child-girl", 0.89, true],
+  { id: "young-girl", name: "Young Girl Usher", short: "Young Girl", icon: "👧", woman: true, speed: 1.5, noScoot: true, opensAfter: "sunday", model: ["usher-young-girl", "child-girl", 0.89, true], coat: "#2e5fa8",
     look: { hair: "#d9b25f", skin: "#efc6a0", eyes: "#3f7a4a" }, cardBg: "#fbefd9",
     blurb: "Walks super fast, but is too shy to ask anyone to scoot.", say: "The young girl usher walks super fast, but is too shy to ask anyone to scoot over. Find pews with room!" },
   { id: "experienced", name: "Experienced Usher", short: "Experienced Man", icon: "👴", speed: 0.7, autoScoot: true, opensAfter: "liturgy", model: ["usher-old", "grandfather", 1.02, false], coat: "#50545c",
     look: { hair: "#d8d4cc", skin: "#e2b085", eyes: "#5f7180" }, cardBg: "#ecebe6",
     blurb: "Gets people to scoot as soon as you get there, but walks slowly.", say: "The experienced usher gets people to scoot over as soon as you get to the pew, but walks slowly." },
-  { id: "experienced-woman", name: "Experienced Woman Usher", short: "Experienced Woman", icon: "👵", woman: true, speed: 0.7, autoScoot: true, opensAfter: "liturgy", model: ["usher-old-woman", "grandmother", 1.01, true],
+  { id: "experienced-woman", name: "Experienced Woman Usher", short: "Experienced Woman", icon: "👵", woman: true, speed: 0.7, autoScoot: true, opensAfter: "liturgy", model: ["usher-old-woman", "grandmother", 1.01, true], coat: "#6a5a78",
     look: { hair: "#b3b0aa", skin: "#f6d7b8", eyes: "#2f6db5" }, cardBg: "#f1ebf5",
     blurb: "Gets people to scoot as soon as you get there, but walks slowly.", say: "The experienced woman usher gets people to scoot over as soon as you get to the pew, but walks slowly." },
   { id: "respected", name: "Respected Usher", short: "Respected Man", icon: "🎖️", speed: 1, moveStayers: true, opensAfter: "christmas", model: ["usher-respected", "man", 1.06, false], coat: "#1f293d",
     look: { hair: "#1b1410", skin: "#9a6442", eyes: "#2a1a10" }, cardBg: "#f4e4e4",
     blurb: "Everyone listens to them, even people who like their spot.", say: "Everyone listens to the respected usher. Even people who like their spot will scoot over!" },
-  { id: "respected-woman", name: "Respected Woman Usher", short: "Respected Woman", icon: "👒", woman: true, speed: 1, moveStayers: true, opensAfter: "christmas", model: ["usher-respected-woman", "woman", 1.05, true],
+  { id: "respected-woman", name: "Respected Woman Usher", short: "Respected Woman", icon: "👒", woman: true, speed: 1, moveStayers: true, opensAfter: "christmas", model: ["usher-respected-woman", "woman", 1.05, false], coat: "#1f293d",
     look: { hair: "#2e1d12", skin: "#b97f55", eyes: "#3b2414" }, cardBg: "#f7e6ef",
     blurb: "Everyone listens to her, even people who like their spot.", say: "Everyone listens to the respected woman usher. Even people who like their spot will scoot over!" },
   // ── four more (Dec 2026): each a perk with a catch, with models he already has ──
-  { id: "greeter", name: "Greeter", short: "Greeter", icon: "🤝", speed: 0.85, quickWindow: 14, opensAfter: "pascha", model: ["man-beard", "man", 0.95, false],
+  { id: "greeter", name: "Greeter", short: "Greeter", icon: "🤝", speed: 0.85, quickWindow: 14, opensAfter: "pascha", model: ["usher-greeter", "man-beard", 1.02, false], coat: "#2f6b4b",
     look: { hair: "#6b4226", skin: "#cf9a6c", eyes: "#3f7a4a" }, cardBg: "#fdeccf",
     blurb: "Families chat happily at the doors, so the Quick bonus lasts longer, but walks a bit slowly.", say: "The greeter chats with everyone at the doors, so the quick bonus lasts longer! But the greeter walks a bit slowly." },
-  { id: "sacristan", name: "Sacristan", short: "Sacristan", icon: "🕯️", speed: 1, noScoot: true, glow: true, opensStat: { stat: "people", target: 200, text: "Seat 200 people" }, model: ["server", "server", 1.02, false],
+  { id: "sacristan", name: "Sacristan", short: "Sacristan", icon: "🕯️", speed: 1, noScoot: true, glow: true, opensStat: { stat: "people", target: 200, text: "Seat 200 people" }, model: ["usher-sacristan", "man", 1.06, false], coat: "#4b3a6e",
     look: { hair: "#4a2c1a", skin: "#efc6a0", eyes: "#3b2414" }, cardBg: "#ece7f6",
     blurb: "Knows every pew: the pews with room for the whole family glow. But can't ask anyone to scoot.", say: "The sacristan knows every pew! Pews with room for the whole family glow. But the sacristan can't ask anyone to scoot over." },
-  { id: "choir", name: "Choir Member", short: "Choir", icon: "🎶", woman: true, speed: 0.75, splitCut: 0.5, opensStat: { stat: "together", target: 25, text: "Seat 25 families together" }, model: ["woman-veil", "woman", 1.05, false],
+  { id: "choir", name: "Choir Member", short: "Choir", icon: "🎶", woman: true, speed: 0.75, splitCut: 0.5, opensStat: { stat: "together", target: 25, text: "Seat 25 families together" }, model: ["usher-choir", "woman-veil", 1.05, false], coat: "#7a2a3a",
     look: { hair: "#6b4226", skin: "#f6d7b8", eyes: "#5a3a1e" }, cardBg: "#e8f0fb",
     blurb: "A hymn brings everyone close: a family seated apart loses half as many points. But she stops to sing, so she walks slowly.", say: "The choir member sings, so a family seated apart loses only half as many points! But she stops to sing, so she walks slowly." },
-  { id: "hospitality", name: "Hospitality", short: "Hospitality", icon: "☕", woman: true, speed: 1, standPoints: 7, quickWindow: 4, opensStat: { stat: "standing", target: 15, text: "Seat 15 people at the back" }, model: ["woman-hat", "woman", 1.05, false],
+  { id: "hospitality", name: "Hospitality", short: "Hospitality", icon: "☕", woman: true, speed: 1, standPoints: 7, quickWindow: 4, opensStat: { stat: "standing", target: 15, text: "Seat 15 people at the back" }, model: ["crew-hospitality", "woman-hat", 1.05, false], coat: "#2b7a78", pin: false, // (her apron has no brass pin: Parish Classic adds one)
     look: { hair: "#a8692f", skin: "#e2b085", eyes: "#7a5a2a" }, cardBg: "#fbe9e0",
     blurb: "Everyone is welcome, even standing: standing room pays almost like a seat. But the Quick bonus is much shorter.", say: "Hospitality welcomes everyone, even standing at the back! Standing room pays almost like a seat. But the quick bonus is much shorter." },
 ];
@@ -50,7 +50,7 @@ export const usherById = (id) => USHERS.find((u) => u.id === id) ?? USHERS[0];
 export const usherOpen = (u, starsOf, stats = {}) => u.opensAfter ? (starsOf(u.opensAfter) ?? 0) >= 3 : u.opensStat ? (stats[u.opensStat.stat] ?? 0) >= u.opensStat.target : true;
 
 /** The ushers' pictures: img/chars/<id>.svg (baked by tools/char-tiles.mjs from his model and the fixed `look`). */
-for (const u of USHERS) u.img = `img/chars/${u.id}.svg`;
+for (const u of USHERS) { u.img = `img/chars/${u.id}.svg`; u.pin ??= !!u.coat; } // `pin`: his model has its own brass pin (so Parish Classic adds no second one)
 
 /** The ushers as unlock-kit items (kit/unlocks.js cards and grid): a picture, the rule, and for the locked ones what opens them.
  * `stageName(id)` names a church (app.js passes stages.js's). */

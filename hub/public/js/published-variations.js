@@ -2,7 +2,7 @@
 // and served automatically through GET /api/art and GET /api/art/vox when he hasn't uploaded a custom
 // replacement in R2 yet. His own R2 upload with the same slug ALWAYS wins.
 
-export const PUBLISHED_VERSION = "var-2026-12-19e";
+export const PUBLISHED_VERSION = "var-2026-12-19f";
 
 const entries = [
   // Shared marker-colored monastic bases
@@ -40,7 +40,8 @@ const entries = [
   ["gardener-green-walk", "gardener-green-walk"],
 
   // Unlockable Ushers, Porters, Procession Crew, and Bell Ringers
-  ...["usher", "usher-young", "usher-old", "usher-respected"].flatMap((u) => [[`${u}-idle`, `${u}-idle`], [`${u}-walk`, `${u}-walk`]]),
+  ...["usher", "usher-young", "usher-old", "usher-respected", "usher-woman", "usher-young-girl", "usher-old-woman", "usher-respected-woman", "usher-greeter", "usher-sacristan", "usher-choir"].flatMap((u) => [[`${u}-idle`, `${u}-idle`], [`${u}-walk`, `${u}-walk`]]),
+  // (the men's pins now sit on the shoulder row of every frame, and the women and the four newer roles have models of their own: tools/char-variation.py usher_variant, usher_woman, usher_man)
   ...["andre", "old", "dog", "sister", "bell", "respected"].flatMap((p) => [[`porter-${p}-idle`, `porter-${p}-idle`], [`porter-${p}-walk`, `porter-${p}-walk`]]),
   ...["sacristan", "hospitality", "groundskeeper", "choir", "monsignor"].flatMap((c) => [[`crew-${c}-idle`, `crew-${c}-idle`], [`crew-${c}-walk`, `crew-${c}-walk`]]),
   ["bell-ringer-brother-idle", "bell-ringer-brother-idle"],

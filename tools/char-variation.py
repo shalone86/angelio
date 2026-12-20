@@ -1023,14 +1023,17 @@ def _apron(frames, color="#f4f1e8", max_z=3):
     return _add_prop(frames, extras)
 
 
-def usher_variant(base_name, coat, badge="#f2c94c", tie=None, old_head=False, child=False):
-    """Mass Usher characters in uniform blazer/vest, crisp collar, and gold badge."""
+def usher_variant(base_name, coat, badge="#f2c94c", tie=None, old_head=False, child=False, trim=None):
+    """Mass Usher characters in uniform blazer/vest, crisp collar, and gold badge. Everything sits on the SHOULDER ROW of
+    its own frame (the body bobs: the head drops a voxel on every other frame), so the pin and the tie stay on the same spot of
+    the body in every frame instead of sliding (his note, Dec 19: the Sacristan's button slid off). A voxel is only placed
+    where the body is (never floating)."""
     head_b, kids, pal, frames = read(base_name)
     if old_head:
         frames = _with_old_head(frames)
     out = []
     for f in frames:
-        top = head_at(f)[0] - 3
+        t = head_at(f)[0] - 4  # the top row of the body (its shoulders)
         v = {}
         for x, y, z, c in f:
             if c == INSIDE:
@@ -1040,19 +1043,103 @@ def usher_variant(base_name, coat, badge="#f2c94c", tie=None, old_head=False, ch
             elif c == "#ffcccc":
                 c = "#1a1e28"
             v[(x, y, z)] = c
-        collar_z = top - 1
-        if collar_z >= 1:
-            v[(3, 3, collar_z)] = "#f4f1e8"
-        if child:
-            if top >= 2:
-                v[(3, 3, 1)] = tie or "#f4f1e8"
-                v[(2, 3, 1)] = badge
-        else:
-            if 2 < top:
-                v[(2, 3, 2)] = badge
-                v[(3, 3, 2)] = tie or "#f4f1e8"
-            if tie and 1 < top:
-                v[(3, 3, 1)] = tie
+        usher_trim(v, t, coat, badge, tie, trim or ("kid" if child else "man"))
+        out.append([(*k, c) for k, c in v.items()])
+    return head_b, kids, pal, out
+
+
+def usher_trim(v, t, coat, badge, tie, kind):
+    """The usher's collar, tie and pin on a frame's front (y 3) whose body ends at row `t`. kind man: collar on the shoulder row, pin
+    and tie one row below it; kid / woman (a shorter body): all on the shoulder row (the pin left, the tie in the middle)."""
+    def put(x, z, c):
+        if (x, 3, z) in v and v[(x, 3, z)] in (coat, "#f4f1e8", "#ff9966", "#ffcc99", BELT):
+            v[(x, 3, z)] = c
+    if kind == "man":
+        put(3, t, "#f4f1e8")
+        put(2, t - 1, badge)
+        put(3, t - 1, tie or "#f4f1e8")
+        if tie:
+            put(3, t - 2, tie)
+    else:
+        put(2, t, badge)
+        put(3, t, tie or "#f4f1e8")
+
+
+WOMAN_PIN = "#f2c94c"
+
+
+def _old_woman_head(frames):
+    """Swap the woman's head and hair for his grandmother's gray ones (as old_woman_idle does), on every frame of a pose."""
+    _, _, _, gm = read("grandmother-idle")
+    g1 = max(gm, key=lambda f: max(z for _, _, z, _ in f))
+    head = [(x, y, z, c) for x, y, z, c in g1 if y >= 2 and (z >= 4 or c in ("#aaaaaa", "#777777")) and c != INSIDE]
+    out = []
+    for f in frames:
+        dz = 7 - max(z for _, _, z, _ in f)
+        body = [v for v in f if v[2] < 4 - dz and v[3] not in (HAIR, INSIDE)]
+        out.append(body + [(x, y, z - dz, c) for x, y, z, c in head])
+    return out
+
+
+def usher_woman(pose="idle", role="usher"):
+    """His woman (or girl) as an usher: a blazer in the role's coat (fixed color, which the outfits repaint), a white blouse collar, a
+    brass pin on her shoulder row, and a touch per role. role: usher, girl (child size: a red ribbon), old (his grandmother's gray head,
+    a mauve cardigan), respected (a Sunday hat, a burgundy scarf), choir (a burgundy robe, a white yoke, a hymnal that moves with her hand)."""
+    base = "child-girl" if role == "girl" else "woman"
+    head_b, kids, pal, frames = read(f"{base}-{pose}")
+    if role == "old":
+        frames = _old_woman_head(frames)
+    COAT = {"usher": "#233759", "girl": "#2e5fa8", "old": "#6a5a78", "respected": "#1f293d", "choir": "#7a2a3a"}[role]
+    out = []
+    for f in frames:
+        t = head_at(f)[0] - 4
+        v = {}
+        for x, y, z, c in f:
+            if c == INSIDE:
+                continue
+            if c in (DRESS, "#ffcc99"):
+                c = COAT
+            elif c == SHOES:
+                c = "#1a1e28"
+            elif role == "girl" and c == BELT:
+                c = "#f4f1e8"
+            v[(x, y, z)] = c
+        scarf = {"respected": "#9e222b", "girl": "#c8262f", "old": None, "usher": None, "choir": "#f4f1e8"}[role]
+        usher_trim(v, t, COAT, WOMAN_PIN, scarf, "woman")
+        if role in ("usher", "old", "respected") and v.get((3, 3, t - 1)) == COAT:
+            v[(3, 3, t - 1)] = "#f4f1e8"  # the white blouse under the blazer, one row below the collar when the body has the room
+        if role == "choir" and (4, 3, t) in v:  # a white surplice yoke across the shoulders (beside her pin)
+            v[(4, 3, t)] = "#f4f1e8"
+        out.append([(*k, c) for k, c in v.items()])
+    if role == "respected":
+        out = put_hat(out, "church-hat")
+    if role == "choir":  # the hymnal: a blue book with a gold edge in her hand, in front of her, on each frame
+        def book(f):
+            hx, hy, hz = _hand_xy(f, "right")
+            return {(hx, hy - 1, hz): "#2b4a8a", (hx, hy - 1, hz + 1): "#e0b84a"}
+        out = _add_prop(out, book)
+    return head_b, kids, pal, out
+
+
+def usher_man(kind, pose="idle"):
+    """The Greeter (his bearded man, a forest-green blazer with a gold tie, a red boutonniere) and the Sacristan (his man, a violet cassock-colored blazer
+    with a white cincture and a gold knot on the hip row, which does not bob)."""
+    if kind == "greeter":
+        head_b, kids, pal, frames = usher_variant(f"man-beard-{pose}", "#2f6b4b", tie="#e0b84a")
+        out = []
+        for f in frames:
+            t = head_at(f)[0] - 4
+            v = {(x, y, z): c for x, y, z, c in f}
+            if (4, 3, t) in v: v[(4, 3, t)] = "#c8262f"  # a boutonniere on the lapel, on the shoulder row
+            out.append([(*k, c) for k, c in v.items()])
+        return head_b, kids, pal, out
+    head_b, kids, pal, frames = usher_variant(f"man-{pose}", "#4b3a6e", trim="kid")  # (the pin on the collar row: the cincture takes the hip row)
+    out = []
+    for f in frames:
+        v = {(x, y, z): c for x, y, z, c in f}
+        for x in (2, 3, 4):  # the cincture: the hip row (z 1) is the same row in every frame
+            if (x, 3, 1) in v: v[(x, 3, 1)] = "#f4f1e8"
+        if (3, 3, 1) in v: v[(3, 3, 1)] = "#e0b84a"
         out.append([(*k, c) for k, c in v.items()])
     return head_b, kids, pal, out
 
@@ -1957,6 +2044,8 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           **{f"usher-young-{pose}": (lambda pose=pose: usher_variant(f"child-{pose}", "#2e5fa8", child=True)) for pose in ("idle", "walk")},
           **{f"usher-old-{pose}": (lambda pose=pose: usher_variant(f"man-{pose}", "#50545c", tie="#8a3a3a", old_head=True)) for pose in ("idle", "walk")},
           **{f"usher-respected-{pose}": (lambda pose=pose: usher_variant(f"man-beard-{pose}", "#1f293d", tie="#9e222b")) for pose in ("idle", "walk")},
+          **{f"usher-{slug}-{pose}": (lambda role=role, pose=pose: usher_woman(pose, role)) for slug, role in (("woman", "usher"), ("young-girl", "girl"), ("old-woman", "old"), ("respected-woman", "respected"), ("choir", "choir")) for pose in ("idle", "walk")},
+          **{f"usher-{kind}-{pose}": (lambda kind=kind, pose=pose: usher_man(kind, pose)) for kind in ("greeter", "sacristan") for pose in ("idle", "walk")},
           **{f"porter-{k}-{pose}": (lambda k=k, pose=pose: porter_variant(k, pose))
              for k in ("brother", "andre", "old", "dog", "sister", "bell", "respected", "novice", "cat") for pose in ("idle", "walk")},
           "bishop-walk": lambda: with_hat(lambda: clergy([CASSOCK] * 4, PURPLE, trim=PURPLE, chest=CROSS, pose="walk"), "zucchetto-purple"),

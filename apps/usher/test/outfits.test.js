@@ -79,13 +79,14 @@ test("sw.js precaches outfits.js + kit/unlocks.js and nave.js implements all out
   assert.ok(sw.includes('"js/outfits.js"'), "sw.js missing js/outfits.js");
   assert.ok(sw.includes('"js/kit/unlocks.js"'), "sw.js missing js/kit/unlocks.js");
 
-  const nave = fs.readFileSync(new URL("../public/js/nave.js", import.meta.url), "utf8");
+  const nave = fs.readFileSync(new URL("../public/js/nave.js", import.meta.url), "utf8"), pieces = fs.readFileSync(new URL("../public/js/outfit-pieces.js", import.meta.url), "utf8");
+  assert.ok(sw.includes('"js/outfit-pieces.js"') && nave.includes("outfitPieces("), "the outfit pieces are one module, in the game and in sw.js");
   for (const o of OUTFITS.slice(1)) {
-    assert.ok(nave.includes(`"${o.id}"`), `nave.js missing outfitId "${o.id}"`);
+    assert.ok(pieces.includes(`"${o.id}"`), `outfit-pieces.js missing outfitId "${o.id}"`);
   }
   for (const u of USHERS) assert.ok(u.model?.length === 4, `${u.id} has no model in ushers.js (nave.js reads it)`);
   assert.ok(nave.includes("usherById(id)") && nave.includes("outfitMap(who, outfit)"));
-  assert.match(nave, /if \(woman\)\s*\{/, "ladies church hats/veils stay gated to women & girls");
+  assert.match(pieces, /if \(woman\)\s*\{/, "ladies church hats/veils stay gated to women & girls");
 });
 
 test("USHERS provides paired man/boy and woman/girl variants for every usher role", () => {

@@ -5,7 +5,7 @@
 // (an app's icon, the Watch library…). The Studio, the recording pages and the API go straight to the network.
 // ASSETS is written by `node tools/offline-assets.mjs` (it follows each page's files); bump VERSION when files change.
 
-const VERSION = "v63";
+const VERSION = "v64";
 const SHELL = `hub-shell-${VERSION}`;
 importScripts("/js/sw-offline.js"); // trip downloads and the offline fallback, shared by every app (kit/sw-offline.js)
 
@@ -75,11 +75,12 @@ const ASSETS = [
   "/stickers/vox/procession-lantern-string.svg", "/stickers/vox/procession-lily-staff.svg", "/stickers/vox/procession-luminarias.svg", "/stickers/vox/procession-market-crates.svg",
   "/stickers/vox/procession-market-stall.svg", "/stickers/vox/procession-mary-float.svg", "/stickers/vox/procession-tilma.svg", "/stickers/vox/saint-agatha.svg",
   "/stickers/vox/saint-gregory.svg", "/stickers/vox/saint-romanos.svg", "/stickers/vox/server-candle-idle.svg", "/stickers/vox/server-cross-idle.svg",
-  "/stickers/vox/server-light.svg", "/stickers/vox/woman-kneel.svg", "/stickers/world.css", "/stickers/world.js",
-  "/terms", "/today/", "/today/build/", "/today/build/build-page.js",
-  "/today/build/build.css", "/today/custom.js", "/today/today-page.js", "/today/today.css",
-  "/today/track-view.js", "/trip/", "/trip/trip-page.js", "/trip/trip.css",
-  "/vendor/three-r128.min.js",
+  "/stickers/vox/server-light.svg", "/stickers/vox/usher-choir.svg", "/stickers/vox/usher-greeter.svg", "/stickers/vox/usher-old-woman.svg",
+  "/stickers/vox/usher-respected-woman.svg", "/stickers/vox/usher-sacristan.svg", "/stickers/vox/usher-woman.svg", "/stickers/vox/usher-young-girl.svg",
+  "/stickers/vox/woman-kneel.svg", "/stickers/world.css", "/stickers/world.js", "/terms",
+  "/today/", "/today/build/", "/today/build/build-page.js", "/today/build/build.css",
+  "/today/custom.js", "/today/today-page.js", "/today/today.css", "/today/track-view.js",
+  "/trip/", "/trip/trip-page.js", "/trip/trip.css", "/vendor/three-r128.min.js",
 ];
 const SAVED = new Set(ASSETS);
 

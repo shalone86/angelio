@@ -1,14 +1,18 @@
-// "Your church": 13 looks that dress whichever church the stage uses (the Roman or the Byzantine one, and the wider church for two
+// "Your church": 11 looks that dress whichever church the stage uses (the Roman or the Byzantine one, and the wider church for two
 // players). A look only ADDS things (flowers, banners, candles, bows on the pew ends, light on the floor…): never the pews, aisle,
 // doors, camera, people or the church's own design, and no lights. church-dress.js builds them; test/dress.test.js checks them.
 // A stage's feast (Christmas Midnight Mass, Pascha, Adoration at Night) is always dressed too, and wins where it clashes with a look.
-// Starter: Parish Plain (today's look). 9 are earned (stars on a stage, or the counters "people" and "together" the game already
+// Starter: Parish Plain (today's look). 7 are earned (stars on a stage, or the counters "people" and "together" the game already
 // counts); 4 open by themselves in their season (Advent, Christmas, Lent, Easter) and can be earned for keeps.
 // Same item shape as the usher outfits (kit/unlocks.js): category, goal, season, starter, swatch, blurb, say, img.
 import { churchTile, R, C, PG } from "./church-img.js";
 import { christmasSeason, easterSeason, adventSeason, lentSeason } from "./style-season.js";
 
 const f = (n) => Math.round(n * 10) / 10;
+const FL = ["#f06a9a", "#f6d44a", "#4a8ae8", "#f28a30", "#a86ae0"]; // Flower Sunday's colors (a garden of every color)
+const garland = (cols) => `<path d="M0 6 Q24 20 48 8 T96 6" fill="none" stroke="#4c9a55" stroke-width="2.4"/>` + [6, 18, 30, 42, 54, 66, 78, 90].map((x, i) => C(x, 9 + Math.sin(i * 0.9) * 4 + 3, 2.4, cols[i % cols.length])).join("");
+const mary = (x, y) => R(x - 3.4, y - 4, 6.8, 4, "#e8e2d2") + R(x - 2.6, y - 14, 5.2, 10, "#fff") + R(x - 3.6, y - 13, 2, 9, "#4fa8ee") + R(x + 1.6, y - 13, 2, 9, "#4fa8ee") + C(x, y - 16, 2.6, "#fff") + R(x - 3, y - 19, 6, 1.6, "#4fa8ee") + C(x, y - 21, 3.8, "#fff2b0", ' opacity=".5"');
+const bare = (x, y, h) => R(x - 0.7, y - h, 1.4, h, "#5e4328") + [[-5, 0.55, 0.7], [5, 0.7, 0.8], [-3.5, 0.82, 0.5], [4, 0.9, 0.45]].map(([dx, t, l]) => `<line x1="${x}" y1="${f(y - h * t)}" x2="${x + dx}" y2="${f(y - h * t - h * l * 0.5)}" stroke="#5e4328" stroke-width="1.1"/>`).join("");
 const sw = (a, b, c) => `linear-gradient(145deg, ${a} 0%, ${b} 52%, ${c} 100%)`;
 
 export const CHURCH_STYLES = [
@@ -19,8 +23,8 @@ export const CHURCH_STYLES = [
   },
   {
     id: "flowers", name: "Flower Sunday", short: "Flowers", icon: "🌸", goal: { title: "Flower Sunday", text: "Seat 60 people", stat: "people", target: 60 },
-    swatch: sw("#e87a9a", "#f2c64d", "#4c9a55"), blurb: "Big bunches of flowers by the altar and the door, pink bows on the pews, petals drifting down.", say: "Flower Sunday! Flowers everywhere.",
-    tile: { extra: (T) => T.flowers(22, 38, ["#e0453f", "#f2c64d", "#e87a9a", "#fff"]) + T.flowers(74, 38, ["#e87a9a", "#f6f1e6", "#f2c64d"]) + T.flowers(14, 86, ["#e0453f", "#f2c64d", "#e87a9a"], 7, 6) + T.flowers(82, 86, ["#e87a9a", "#fff", "#f2c64d"], 7, 6) + [[30, 10], [60, 6], [47, 16], [84, 24]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="1.6" fill="${["#f4a6c0", "#fff", "#f6d44a"][i % 3]}"/>`).join("") },
+    swatch: sw("#f06a9a", "#f6d44a", "#4a8ae8"), blurb: "Every color of the garden: big bunches of pink, yellow, blue and orange flowers in pots and along the front, a different color bow on every pew, flower garlands, petals drifting down.", say: "Flower Sunday! Flowers of every color.",
+    tile: { wall: "#fbefd9", glass: ["#f06a9a", "#f6d44a"], extra: (T) => T.flowers(20, 38, FL, 11, 8) + T.flowers(76, 38, FL.slice().reverse(), 11, 8) + T.flowers(12, 87, FL, 8, 6.5) + T.flowers(35, 90, FL.slice().reverse(), 7, 5) + T.flowers(60, 90, FL, 7, 5) + T.flowers(84, 87, FL.slice().reverse(), 8, 6.5) + garland(FL) + [[30, 10], [60, 6], [47, 16], [84, 24], [10, 22]].map(([x, y], i) => C(x, y, 1.7, FL[i % 5])).join("") + [[38, 54, 0], [58, 54, 1], [32, 70, 2], [64, 70, 3]].map(([x, y, i]) => T.bow(x, y, FL[i], FL[i + 1])).join("") },
   },
   {
     id: "harvest", name: "Harvest Thanksgiving", short: "Harvest", icon: "🌾", goal: { title: "Harvest Home", text: "Seat 15 families together", stat: "together", target: 15 },
@@ -29,8 +33,8 @@ export const CHURCH_STYLES = [
   },
   {
     id: "marian", name: "Marian Blue", short: "Marian", icon: "🌹", goal: { title: "Mary's Month", text: "Earn 2 stars on Divine Liturgy", stage: "liturgy", stars: 2 },
-    swatch: sw("#3d6fc4", "#dfeaff", "#d83b5c"), blurb: "Blue and white: a statue of Mary (or her icon), roses and lilies, blue banners.", say: "Marian Blue! Blue and white, with roses for Mary.",
-    tile: { wall: "#e8eef8", glass: ["#3d6fc4", "#3d6fc4"], extra: (T) => T.banner(10, 4, 8, 16, "#3d6fc4", "#f6f1e6", "x") + T.banner(86, 4, 8, 16, "#3d6fc4", "#f6f1e6", "x") + `<polygon points="24,42 30,42 27,28" fill="#3d6fc4"/><rect x="25.6" y="24" width="2.8" height="4" fill="#f4efe4"/>` + T.lily(70, 32) + T.lily(75, 34) + T.flowers(78, 40, ["#d83b5c", "#f4a6c0"], 6, 4) + T.bow(36, 58, "#3d6fc4", "#fff") + T.bow(60, 58, "#3d6fc4", "#fff") },
+    swatch: sw("#4fa8ee", "#ffffff", "#d83b5c"), blurb: "Bright sky blue and white: Mary's statue with roses at her feet, blue banners with white stars, white and blue bows on the pews.", say: "Marian Blue! Sky blue and white, with roses for Mary.",
+    tile: { wall: "#d6ebfc", floor: ["#e8f2fb", "#cfe3f4"], rug: "#4fa8ee", glass: ["#4fa8ee", "#ffffff"], extra: (T) => T.banner(10, 4, 9, 22, "#4fa8ee", "#fff", "star") + T.banner(86, 4, 9, 22, "#4fa8ee", "#fff", "star") + [[26, 8], [70, 6], [40, 14], [58, 12]].map(([x, y]) => C(x, y, 1.1, "#fff")).join("") + mary(23, 41) + mary(73, 41) + T.flowers(12, 41, ["#d83b5c", "#f4a6c0", "#fff"], 7, 5) + T.flowers(84, 41, ["#d83b5c", "#f4a6c0", "#fff"], 7, 5) + T.flowers(18, 88, ["#d83b5c", "#f4a6c0", "#fff"], 8, 6) + T.flowers(78, 88, ["#d83b5c", "#f4a6c0", "#fff"], 8, 6) + T.bow(36, 58, "#4fa8ee", "#fff") + T.bow(60, 58, "#fff", "#4fa8ee") + T.bow(30, 74, "#fff", "#4fa8ee") + T.bow(66, 74, "#4fa8ee", "#fff") },
   },
   {
     id: "banners", name: "Feast Day Banners", short: "Banners", icon: "🚩", goal: { title: "Parade of Banners", text: "Earn 3 stars on Sunday Mass", stage: "sunday", stars: 3 },
@@ -48,16 +52,6 @@ export const CHURCH_STYLES = [
     tile: { wall: "#f4efe6", extra: (T) => T.bow(34, 54, "#fff", "#f4a6c0") + T.bow(62, 54, "#fff", "#f4a6c0") + T.bow(30, 70, "#fff", "#f4a6c0") + T.bow(66, 70, "#fff", "#f4a6c0") + [[48, 52], [46, 60], [51, 66], [47, 74], [50, 82], [45, 90]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="2.2" ry="1.2" fill="${i % 2 ? "#f4a6c0" : "#fff"}"/>`).join("") + T.flowers(22, 38, ["#fff", "#f4a6c0", "#fbe0ea"]) + T.flowers(74, 38, ["#fff", "#f4a6c0", "#fbe0ea"]) },
   },
   {
-    id: "mission", name: "Mission Adobe", short: "Mission", icon: "🌵", goal: { title: "Old Mission", text: "Earn 2 stars on Christmas Midnight Mass", stage: "christmas", stars: 2 },
-    swatch: sw("#b8532f", "#c9744a", "#e8b948"), blurb: "Wood and adobe colors: clay pots, a cactus, red chile strings on the wall, a row of paper-bag lanterns by the steps.", say: "Mission Adobe! Wood, clay and little lanterns.",
-    tile: { wall: "#d9a37a", floor: ["#c58f64", "#a8744c"], rug: "#8a3a2a", glass: ["#2c5fb8", "#e8b948"], extra: (T) => [8, 88].map((x) => R(x, 6, 1.4, 4, "#6a4528") + [0, 1, 2, 3, 4].map((i) => R(x - 1 + (i % 2) * 0.8, 10 + i * 4.4, 2.2, 3.6, i % 3 === 2 ? "#a81c2c" : "#c8262f")).join("")).join("") + [20, 28, 36, 60, 68, 76].map((x) => R(x - 2, 44, 4, 4, "#cfa86a") + R(x - 1, 45, 2, 1.8, "#ffb347")).join("") + R(84, 84, 3, 10, "#6e8a52") + R(80, 88, 4, 2, "#6e8a52") + R(12, 80, 10, 12, "#c9744a") + R(14, 76, 6, 5, "#3f9a4a") },
-  },
-  {
-    id: "glass", name: "Stained-Glass Morning", short: "Glass", icon: "🌈", goal: { title: "Morning Light", text: "Seat 250 people", stat: "people", target: 250 },
-    swatch: sw("#e86a6a", "#f2cd4a", "#5a8de8"), blurb: "Sunlight through the windows paints red, blue, gold and green patches on the floor, with little glass pillars by the altar.", say: "Stained-Glass Morning! Colored light on the floor.",
-    tile: { wall: "#f1e6cf", glass: ["#e86a6a", "#5a8de8"], extra: () => [[8, 50, "#e86a6a"], [26, 50, "#5a8de8"], [64, 50, "#f2cd4a"], [78, 50, "#5fc27a"], [4, 66, "#5fc27a"], [22, 66, "#e86a6a"], [66, 66, "#5a8de8"], [82, 66, "#f2cd4a"], [10, 84, "#f2cd4a"], [30, 84, "#b06ae0"], [60, 84, "#e86a6a"], [78, 84, "#5a8de8"]].map(([x, y, c]) => PG([[x, y], [x + 10, y], [x + 7, y + 6], [x - 3, y + 6]], c)).join("") + [8, 12, 16].map((x, i) => R(x + 1, 24 - i * 2, 3, 5 + i * 2, ["#e86a6a", "#5a8de8", "#f2cd4a"][i], ' opacity=".9"')).join("") },
-  },
-  {
     id: "advent", name: "Advent Wreath", short: "Advent", icon: "🕯️", season: adventSeason, goal: { title: "Waiting for Jesus", text: "Seat 120 people", stat: "people", target: 120 },
     swatch: sw("#6b3fa0", "#b894e8", "#e58fb3"), blurb: "Violet: a big Advent wreath that lights one more candle each week, violet banners and flowers. Open all Advent, yours to keep once earned.", say: "Advent Wreath! One more candle each week.",
     tile: { wall: "#e6dcf0", glass: ["#6b3fa0", "#b894e8"], extra: (T) => `<ellipse cx="22" cy="40" rx="11" ry="4" fill="#3d9a4a"/><ellipse cx="22" cy="40" rx="6" ry="1.8" fill="#7a9a6a"/>` + [[14, 38, "#6b3fa0"], [22, 35, "#6b3fa0"], [30, 38, "#e58fb3"], [22, 43, "#6b3fa0"]].map(([x, y, c], i) => R(x - 1.2, y - 7, 2.4, 7, c) + (i < 3 ? `<ellipse cx="${x}" cy="${y - 9}" rx="1.1" ry="2" fill="#ffb02e"/>` : "")).join("") + T.banner(74, 4, 10, 22, "#6b3fa0", "#e58fb3", "x") + T.bow(36, 58, "#6b3fa0", "#e58fb3") + T.bow(60, 58, "#6b3fa0", "#e58fb3") + T.flowers(76, 40, ["#e58fb3", "#6b3fa0", "#fff"], 7, 5) },
@@ -69,13 +63,13 @@ export const CHURCH_STYLES = [
   },
   {
     id: "lent", name: "Lent", short: "Lent", icon: "✝️", season: lentSeason, goal: { title: "Forty Days", text: "Earn 3 stars on Divine Liturgy", stage: "liturgy", stars: 3 },
-    swatch: sw("#4b2c70", "#6b3fa0", "#9a8aa8"), blurb: "Violet veils and plain wooden crosses, small bowls of stones and dry branches, no flowers. Open from Ash Wednesday to Holy Saturday, yours to keep once earned.", say: "Lent! Violet veils and bare crosses.",
-    tile: { wall: "#d9d0de", glass: ["#4b2c70", "#4b2c70"], floor: ["#c4bcb0", "#a8a094"], rug: "#4b2c70", extra: (T) => R(4, 8, 14, 30, "#6b3fa0") + R(78, 8, 14, 30, "#6b3fa0") + R(5, 6, 12, 2, "#9a8aa8") + R(79, 6, 12, 2, "#9a8aa8") + R(21, 24, 2.6, 18, "#7a5a3a") + R(17, 28, 10, 2.6, "#7a5a3a") + R(73, 24, 2.6, 18, "#7a5a3a") + R(69, 28, 10, 2.6, "#7a5a3a") + `<ellipse cx="14" cy="86" rx="8" ry="3" fill="#6a5a4a"/><ellipse cx="14" cy="84" rx="6" ry="2" fill="#d9c79a"/>` + R(34, 55, 2, 2, "#6b3fa0") + R(60, 55, 2, 2, "#6b3fa0") },
+    swatch: sw("#4b2c70", "#6b3fa0", "#cdb98f"), blurb: "Bare and quiet: violet veils over the crosses and statues, a rough wooden cross, bare branches, bowls of stones and sand, plain violet cloths. No flowers, no gold.", say: "Lent! Violet veils and a bare wooden cross.",
+    tile: { wall: "#cfc8c4", floor: ["#d3c6a6", "#bfb08c"], rug: "#4b2c70", glass: ["#4b2c70", "#4b2c70"], night: true, extra: (T) => R(6, 6, 22, 34, "#6b3fa0") + R(68, 6, 22, 34, "#6b3fa0") + R(6, 4, 22, 3, "#cdb98f") + R(68, 4, 22, 3, "#cdb98f") + R(45, 6, 6, 40, "#7a5a3a") + R(35, 14, 26, 6, "#7a5a3a") + PG([[52, 18], [64, 18], [64, 36], [58, 31], [52, 36]], "#6b3fa0") + R(46, 8, 1.6, 36, "#5e4328") + bare(14, 46, 22) + bare(82, 46, 22) + `<ellipse cx="22" cy="87" rx="11" ry="4" fill="#6a5a4a"/><ellipse cx="22" cy="85" rx="9" ry="2.6" fill="#e0d2a8"/><ellipse cx="76" cy="88" rx="9" ry="3.4" fill="#6a5a4a"/><ellipse cx="76" cy="86" rx="7" ry="2" fill="#e0d2a8"/>` + R(18, 83, 4, 3, "#8a8782") + R(25, 84, 3, 2.5, "#8a8782") + R(72, 84, 3, 2.5, "#8a8782") + R(34, 55, 3, 2, "#6b3fa0") + R(60, 55, 3, 2, "#6b3fa0") },
   },
   {
     id: "easter", name: "Easter Lilies", short: "Easter", icon: "🐣", season: easterSeason, goal: { title: "He Is Risen", text: "Earn 3 stars on Pascha", stage: "pascha", stars: 3 },
-    swatch: sw("#f6f1e6", "#f2c64d", "#5aa860"), blurb: "White and gold: tall Easter lilies, the paschal candle, white banners with a golden sun. Open from Easter to Pentecost, yours to keep once earned.", say: "Easter Lilies! White and gold, Christ is risen!",
-    tile: { wall: "#f8f3e6", glass: ["#f2c64d", "#f2c64d"], extra: (T) => [10, 16, 22].map((x, i) => T.lily(x, 26 + (i % 2) * 2)).join("") + [74, 80, 86].map((x, i) => T.lily(x, 26 + (i % 2) * 2)).join("") + `<circle cx="48" cy="10" r="4" fill="#f2c64d"/>` + [0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const a = (i / 8) * 6.283; return `<line x1="${f(48 + Math.cos(a) * 5.5)}" y1="${f(10 + Math.sin(a) * 5.5)}" x2="${f(48 + Math.cos(a) * 8.5)}" y2="${f(10 + Math.sin(a) * 8.5)}" stroke="#f2c64d" stroke-width="1.2"/>`; }).join("") + T.bow(34, 58, "#fff", "#f2c64d") + T.bow(62, 58, "#fff", "#f2c64d") + T.lily(14, 84) + T.lily(20, 86) + T.lily(80, 84) + T.lily(86, 86) },
+    swatch: sw("#ffffff", "#f2c64d", "#fff2b0"), blurb: "Only white and gold: tall white lilies, a golden risen cross, the paschal candle, white banners with golden suns and gold cloths on the pews.", say: "Easter Lilies! White and gold, Christ is risen!",
+    tile: { wall: "#fffaf0", floor: ["#f3ead2", "#e6d9b6"], rug: "#e8b82e", glass: ["#f2c64d", "#fff2b0"], extra: (T) => R(44.6, 8, 6.4, 34, "#e8b82e") + R(32, 15, 32, 6.4, "#e8b82e") + R(47, 11, 1.8, 28, "#fff2b0") + PG([[52, 20], [64, 20], [64, 38], [58, 33], [52, 38]], "#fff") + R(52, 19, 12, 2, "#b8862a") + [10, 17, 24].map((x, i) => T.lily(x, 24 + (i % 2) * 2)).join("") + [72, 79, 86].map((x, i) => T.lily(x, 24 + (i % 2) * 2)).join("") + `<circle cx="14" cy="8" r="3.4" fill="#f2c64d"/>` + [0, 1, 2, 3, 4, 5, 6, 7].map((i) => { const a = (i / 8) * 6.283; return `<line x1="${f(14 + Math.cos(a) * 4.6)}" y1="${f(8 + Math.sin(a) * 4.6)}" x2="${f(14 + Math.cos(a) * 7)}" y2="${f(8 + Math.sin(a) * 7)}" stroke="#f2c64d" stroke-width="1.2"/>`; }).join("") + `<circle cx="82" cy="8" r="3.4" fill="#f2c64d"/>` + R(14, 70, 14, 5, "#e8b82e") + R(68, 70, 14, 5, "#e8b82e") + R(78, 60, 5, 24, "#fbf6ea") + R(76.6, 56, 8, 5, "#fff") + `<ellipse cx="80.5" cy="53" rx="1.6" ry="3" fill="#ffd24c"/>` + R(79, 66, 3, 1.4, "#e8b82e") + R(78, 84, 5, 2, "#b8862a") + T.lily(20, 84) + T.lily(25, 86) + T.lily(70, 84) },
   },
 ].map((st) => ({
   ...st, category: "churchStyle", dress: st.id, img: churchTile(st.tile, st.id),

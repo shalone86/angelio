@@ -1,4 +1,4 @@
-// "Your church" (church-styles.js): 13 looks, complete items, goals the game can feed, seasons, tiles that differ.
+// "Your church" (church-styles.js): 11 looks, complete items, goals the game can feed, seasons, tiles that differ.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { CHURCH_STYLES, churchItems, churchStyleById } from "../public/js/church-styles.js";
@@ -9,9 +9,9 @@ import { goalMet } from "../public/js/kit/unlocks.js";
 import { christmasSeason, easterSeason, adventSeason, lentSeason, adventWeek } from "../public/js/style-season.js";
 import * as Styles from "../public/js/styles.js";
 
-test("13 looks, ids unique, one starter (Parish Plain), every look has a builder", () => {
-  assert.equal(CHURCH_STYLES.length, 13);
-  assert.equal(new Set(CHURCH_STYLES.map((s) => s.id)).size, 13);
+test("11 looks, ids unique, one starter (Parish Plain), every look has a builder", () => {
+  assert.equal(CHURCH_STYLES.length, 11);
+  assert.equal(new Set(CHURCH_STYLES.map((s) => s.id)).size, 11);
   assert.deepEqual(CHURCH_STYLES.filter((s) => s.starter).map((s) => s.id), ["plain"]);
   assert.equal(churchStyleById("nope").id, "plain");
   assert.deepEqual([...LOOK_IDS].sort(), CHURCH_STYLES.map((s) => s.id).sort());
@@ -30,7 +30,7 @@ test("every item is complete (the item shape of kit/unlocks.js)", () => {
     if (s.season) assert.equal(typeof s.season, "function");
   }
   assert.equal(CHURCH_STYLES.filter((s) => s.season).map((s) => s.id).join(), "advent,christmas,lent,easter");
-  assert.equal(new Set(CHURCH_STYLES.map((s) => s.img)).size, 13, "no two tiles alike");
+  assert.equal(new Set(CHURCH_STYLES.map((s) => s.img)).size, 11, "no two tiles alike");
 });
 test("goals open when met", () => {
   const f = churchStyleById("flowers"), m = churchStyleById("marian");
@@ -49,6 +49,6 @@ test("seasons: Advent (with its week), Christmas Dec 6 to Jan 6, Lent, Easter to
   assert.ok(by("christmas")(d(2026, 12, 19)) && !by("easter")(d(2026, 12, 19)) && by("advent")(d(2026, 12, 1)));
 });
 test("styles.js gives the picker everything", () => {
-  assert.equal(Styles.churchItems().length, 13); assert.equal(typeof Styles.previewChurch, "function"); assert.equal(Styles.churchStyleById("lent").id, "lent");
+  assert.equal(Styles.churchItems().length, 11); assert.equal(typeof Styles.previewChurch, "function"); assert.equal(Styles.churchStyleById("lent").id, "lent");
   assert.equal(Styles.previewChurch(null, Styles.churchStyleById("lent"))(), undefined, "no canvas / no WebGL: a no-op stop");
 });

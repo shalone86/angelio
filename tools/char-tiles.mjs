@@ -48,7 +48,16 @@ export async function charTiles() {
   const { OUTFITS } = await import("../apps/usher/public/js/outfits.js");
   const usherVox = (u) => [`${u.model[0]}-idle`, `${u.model[1]}-idle`, u.woman ? "woman-idle" : "server-idle"].find((n) => voxFile(n));
   for (const u of USHERS) out.push({ app: "usher", id: u.id, name: u.name, vox: usherVox(u), look: usherLook(u, OUTFITS[0]) });
-  for (const o of OUTFITS) for (const who of [USHERS[0], USHERS[1]]) out.push({ app: "usher", id: `outfit-${o.id}${who.woman ? "-w" : ""}`, name: `${o.name}`, vox: usherVox(who), look: usherLook(who, o), map: outfitMap(who, o) });
+  // the outfits' capes, epaulets, sashes, hats and veils are the very boxes the game draws on the usher (outfit-pieces.js), baked in beside the coat colors
+  const { outfitPieces, fitOf } = await import("../apps/usher/public/js/outfit-pieces.js");
+  const { readVox, toScene } = await import("../apps/usher/public/js/vox.js");
+  const piecesFor = (who, o) => {
+    const slug = usherVox(who), vox = readVox(fs.readFileSync(voxFile(slug)));
+    const all = vox.frames.flatMap((_, f) => toScene(vox, f)), mid = (k) => (Math.min(...all.map((c) => c[k])) + Math.max(...all.map((c) => c[k]))) / 2, cx = mid(0), cz = mid(2); // (as the game centers its models: nave.js meshFor)
+    const fit = fitOf(toScene(vox, 0).map(([x, y, z, c]) => [x - cx, y, z - cz, c]));
+    return outfitPieces(o, fit, { woman: !!who.model[3], ownPin: who.pin && slug === `${who.model[0]}-idle` }).filter((p) => !p.halo).map((p) => ({ ...p, x: p.x + cx, z: p.z + cz }));
+  };
+  for (const o of OUTFITS) for (const who of [USHERS[0], USHERS[1]]) out.push({ app: "usher", id: `outfit-${o.id}${who.woman ? "-w" : ""}`, name: `${o.name}`, vox: usherVox(who), look: usherLook(who, o), map: outfitMap(who, o), boxes: piecesFor(who, o) });
   return out;
 }
 
@@ -57,7 +66,7 @@ export function tileSvg(t) {
   if (t.sticker) return fs.readFileSync(path.join(STICKERS, `${t.sticker}.svg`), "utf8");
   const f = voxFile(t.vox);
   if (!f) throw new Error(`no model ${t.vox}`);
-  return renderVoxSvg(fs.readFileSync(f), { name: t.name, look: t.look, map: t.map });
+  return renderVoxSvg(fs.readFileSync(f), { name: t.name, look: t.look, map: t.map, boxes: t.boxes });
 }
 export const tilePath = (t) => path.join(ROOT, "apps", t.app, "public/img/chars", `${t.id}.svg`);
 

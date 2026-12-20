@@ -48,8 +48,7 @@ const mass = (k, x, z, { w = 3.8, h = 3.4, cols = ["#e0453f", "#f6f1e6", "#f2c64
   k.wall(x, z, w + 0.4, w + 0.4, "flowers");
 };
 /** A bow along a pew end (x is the end's middle; the bow lies along the pew, so it stays on top of the end). */
-const bow = (k, x, z, col, trim = null, greens = true) => {
-  const y = 3.6;
+const bow = (k, x, z, col, trim = null, greens = true, y = 3.6) => {
   if (greens) { k.S(0.6, 0.6, 3.8, x, y, z, GREEN); k.S(0.5, 0.4, 2.8, x, y + 0.6, z, GREEN_DK); }
   k.S(0.62, 2.2, 2.2, x, y + 0.5, z - 1.5, col); k.S(0.62, 2.2, 2.2, x, y + 0.5, z + 1.5, col);
   k.S(0.64, 1.4, 1.4, x, y + 0.7, z, trim ?? col); k.S(0.5, 1.8, 0.8, x, y - 0.1, z + 0.4, col);
@@ -89,28 +88,51 @@ const tetrapod = (k, x, z) => {
   k.wall(x, z, 6, 4, "a tetrapod");
 };
 /** The paschal candle: a very tall candle, red and gold, on a standing stand with flowers round its foot. */
-const paschal = (k, x, z) => {
+const paschal = (k, x, z, { band = RED, ring = ["#f6f1e6", "#f2c64d", "#e87a9a"] } = {}) => {
   k.S(3.4, 0.7, 3.4, x, 0, z, "#4a3220"); k.S(2.2, 1.2, 2.2, x, 0.7, z, "#c49532"); k.S(0.6, 3.2, 0.6, x, 1.9, z, "#c49532"); k.S(2.4, 0.4, 2.4, x, 5, z, "#c49532");
-  k.S(1.5, 8, 1.5, x, 5.4, z, "#fbf6ea"); k.S(1.6, 0.8, 1.6, x, 12.6, z, RED); k.S(1.6, 0.8, 1.6, x, 6.4, z, RED);
+  k.S(1.5, 8, 1.5, x, 5.4, z, "#fbf6ea"); k.S(1.6, 0.8, 1.6, x, 12.6, z, band); k.S(1.6, 0.8, 1.6, x, 6.4, z, band);
   k.S(0.45, 3.4, 0.2, x, 7.8, z + 0.8, GOLD); k.S(2, 0.45, 0.2, x, 9, z + 0.8, GOLD); k.flame(x, 14.6, z, { size: 1.2 });
-  for (let i = 0; i < 10; i++) { const a = (i / 10) * 6.283; k.S(0.9, 0.9, 0.9, x + Math.cos(a) * 1.9, 0.2 + (i % 2) * 0.4, z + Math.sin(a) * 1.8, ["#f6f1e6", "#f2c64d", "#e87a9a"][i % 3]); }
+  for (let i = 0; i < 10; i++) { const a = (i / 10) * 6.283; k.S(0.9, 0.9, 0.9, x + Math.cos(a) * 1.9, 0.2 + (i % 2) * 0.4, z + Math.sin(a) * 1.8, ring[i % ring.length]); }
   k.wall(x, z, 3.4, 3.4, "the paschal candle");
 };
 /** A wall bracket with a candle (self-lit glow). */
 const sconce = (k, x, y, z) => { k.S(1.6, 0.4, 1.0, x, y, z, "#c49532"); k.S(0.35, 1.6, 0.35, x, y - 1.2, z, "#c49532"); k.S(0.7, 1.5, 0.7, x, y + 0.4, z + 0.1, "#f7ecd2"); k.flame(x, y + 1.9, z + 0.1, { size: 0.8 }); };
-/** A paper-bag lantern (a luminaria): a tan bag with a warm light in it. */
-const luminaria = (k, x, z) => { k.S(1.5, 1.6, 1.5, x, 0, z, "#cfa86a"); k.S(1.1, 0.25, 1.1, x, 1.6, z, "#e8c88a"); k.L(0.9, 0.7, 0.9, x, 1.0, z, "#ffb347"); };
-/** A string of red chiles hung on the wall. */
-const ristra = (k, x, yTop, z) => { k.S(0.3, 0.3, 0.3, x, yTop, z, "#6a4528"); for (let i = 0; i < 9; i++) { const dx = (i % 2) * 0.5 - 0.25; k.S(0.8, 1.6, 0.6, x + dx, yTop - 1.8 - i * 1.5, z, i % 3 === 2 ? "#a81c2c" : RED); k.S(0.5, 0.4, 0.5, x + dx, yTop - 0.4 - i * 1.5, z, GREEN); } };
 /** A flat pool of warm light on the floor (not a light: a see-through disc). */
 const pool = (c, k, x, z, r, hex = "#ffb347", op = 0.17) => {
   const m = new c.THREE.Mesh(c.disc, c.basic(hex, op)); m.rotation.x = -Math.PI / 2; m.scale.set(r, r, 1); m.position.set(x, 0.05 + (k === c.Pk ? 0 : 0), z); k.group.add(m);
 };
-/** A flat patch of colored floor (sunlight through glass, petals): `cells` is a grid of colors, each cell `t` big. */
-const patch = (k, x, z, cols, t, nx, nz, y = 0.02, h = 0.05) => {
-  for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const col = cols[(i * 7 + j * 3 + (i >> 1)) % cols.length]; k.L(t * 0.94, h, t * 0.94, x + (i - (nx - 1) / 2) * t, y, z + (j - (nz - 1) / 2) * t, col); }
-};
 const cross = (k, x, y, z, hex = GOLD, s = 1) => { k.S(0.7 * s, 4 * s, 0.4, x, y, z, hex); k.S(2.6 * s, 0.7 * s, 0.4, x, y + 2.4 * s, z, hex); };
+
+
+const SKY = "#4fa8ee", SKY_LT = "#d6ebfc", SAND = "#cdb98f", ASH = "#a39a8c", BARK = "#6a5038";
+/** A bare branch: a dark stem with a few forks and no leaves at all (Lent). */
+const branch = (k, x, z, h = 8, lean = 1) => {
+  k.S(0.4, h, 0.4, x, 0, z, BARK);
+  for (const [t, dx, len] of [[0.45, -1.1, 0.34], [0.62, 1.2, 0.3], [0.8, -0.9, 0.2]]) { const y = h * t; k.S(Math.abs(dx) + 0.4, 0.3, 0.3, x + dx * 0.5 * lean, y, z, BARK); k.S(0.3, h * len, 0.3, x + dx * lean, y, z, BARK); }
+};
+/** A plain jar of bare branches. */
+const bareJar = (k, x, z, h = 8) => { k.S(2.4, 2, 2.4, x, 0, z, "#8a7a62"); branch(k, x - 0.5, z, h + 1); branch(k, x + 0.6, z + 0.2, h - 1, -1); k.wall(x, z, 2.6, 2.6, "branches"); };
+/** A big rough wooden cross (thick, knotty, no gold), a violet cloth over its arm, a few stones round the foot. */
+const roughCross = (k, x, z, h = 16) => {
+  for (const [dx, dz, w] of [[-2, 0.3, 1.6], [0.4, -1.4, 1.2], [2, 0.6, 1.4]]) k.S(w, 0.9, w, x + dx, 0, z + dz, "#8a8782");
+  k.S(1.6, h, 1.3, x, 0.6, z, "#7a5a3a"); k.S(0.6, h * 0.7, 1.35, x - 0.4, 2, z + 0.05, "#5e4328"); k.S(8, 1.5, 1.3, x, h - 5.4, z, "#7a5a3a"); k.S(7.4, 0.4, 1.35, x, h - 4.4, z + 0.04, "#5e4328");
+  k.S(2.6, 6, 1.9, x + 2.6, h - 10.8, z + 0.1, VIOLET); k.S(2.9, 0.8, 2.0, x + 2.6, h - 4.9, z + 0.1, "#4b2c70");
+  k.wall(x, z, 5, 3.6, "a rough cross");
+};
+/** A cross with a violet veil over it (Lent: the crosses are covered). */
+const veiledCross = (k, x, z, h = 12) => {
+  k.S(3, 0.7, 3, x, 0, z, "#5a4030"); k.S(3.4, h - 2, 2.4, x, 0.7, z, VIOLET); k.S(8, 2.6, 2.4, x, h - 4.6, z, VIOLET); k.S(2, 1.6, 2, x, h - 2, z, "#4b2c70"); k.S(0.5, 2.6, 0.5, x, h - 0.6, z, "#7a5a3a");
+  k.S(3.6, 0.4, 2.6, x, h * 0.45, z, "#d8c8e8");
+  k.wall(x, z, 4, 3.2, "a veiled cross");
+};
+/** The risen cross: a tall gold cross with a white cloth over its arm, lilies at the foot (Easter). */
+const risenCross = (k, x, z, h = 17) => {
+  k.S(4, 1, 3.4, x, 0, z, "#f3e3b8"); k.S(3, 0.4, 2.6, x, 1, z, "#b8862a");
+  k.S(1.5, h, 1.2, x, 1.4, z, "#e8b82e"); k.S(8, 1.5, 1.2, x, h - 5, z, "#e8b82e"); k.L(4.4, 1.0, 0.5, x, h - 4.8, z + 0.5, "#fff2b0");
+  k.S(2.8, 7, 1.8, x + 2.8, h - 11.6, z + 0.2, WHITE); k.S(3, 0.5, 1.9, x + 2.8, h - 4.6, z + 0.2, GOLD); k.S(1.6, 4, 1.8, x - 2.8, h - 9.4, z + 0.2, WHITE);
+  for (const dx of [-3.2, 3.2]) { k.S(0.25, 4, 0.25, x + dx, 1.4, z + 1.5, GREEN); k.S(1.1, 1.1, 1.1, x + dx, 5.2, z + 1.5, "#ffffff"); k.S(1.5, 0.4, 1.5, x + dx, 6.3, z + 1.5, "#ffffff"); }
+  k.wall(x, z, 5, 3.6, "the risen cross");
+};
 
 // ───────── what a feast adds (always, for that stage) ─────────
 const FEASTS = {
@@ -155,18 +177,19 @@ const FEASTS = {
 // ───────── the looks ─────────
 const LOOKS = {
   plain() {}, // today's church, nothing added
-  flowers(c) { // Flower Sunday
-    const cols = ["#e0453f", "#f2c64d", "#e87a9a", "#f6f1e6", "#5a8de8"];
-    c.put("P1", (x, z, s, k) => mass(k, x, z, { w: 4.4, h: 4.4, cols, n: 34 }));
-    c.put("P2", (x, z, s, k) => mass(k, x, z, { w: 4.4, h: 4, cols: [...cols].reverse(), n: 28, pot: "#c8a458" }));
-    c.put("P3", (x, z, s, k) => { mass(k, x, z, { w: 4.4, h: 5, cols, n: 40 }); P.lilies(k, x - s * 3, z, { h: 9, n: 5 }); });
-    c.put("W1", (x, z, s, k) => P.wreath(k, x, 19.5, z, { r: 4.4, col: "#4c9a55", dots: ["#e87a9a", "#f2c64d", WHITE], ribbon: "#e87a9a", size: 1.7 }));
-    c.put("W2", (x, z, s, k) => P.banner(k, x, 28.5, z, { w: 6, h: 14, col: "#e87a9a", trim: "#f6f1e6", emblem: "rose", ecol: WHITE }));
-    c.put("D1", (x, z, s, k) => mass(k, x, z, { w: 5, h: 4, cols, n: 30 }));
-    c.put("D2", (x, z, s, k) => mass(k, x, z, { w: 4.4, h: 3.6, cols: [...cols].reverse() }));
-    c.ends((x, z, k) => bow(k, x, z, "#e87a9a", "#f2c64d"));
-    c.side((k, x, z0, z1, y) => swagZ(k, x, z0, z1, y, { col: "#4c9a55", dots: ["#e87a9a", "#f2c64d", WHITE, "#e0453f"] }));
-    c.fall(["#f4a6c0", "#ffffff", "#f6d44a"]);
+  flowers(c) { // Flower Sunday: every color of the garden, in pots, bunches, garlands and on every pew end
+    const cols = ["#f06a9a", "#f6d44a", "#4a8ae8", "#f28a30", "#a86ae0", "#e0453f", "#f6f1e6"], rev = [...cols].reverse();
+    c.put("P1", (x, z, s, k) => mass(k, x, z, { w: 4.8, h: 4.8, cols, n: 40 }));
+    c.put("P2", (x, z, s, k) => mass(k, x, z, { w: 4.8, h: 4.4, cols: rev, n: 36, pot: "#c8a458" }));
+    c.put("P3", (x, z, s, k) => { mass(k, x, z, { w: 4.8, h: 5.4, cols, n: 44 }); mass(k, x - s * 4.2, z + 0.4, { w: 3.2, h: 3, cols: rev, n: 20, pot: "#e8b84a" }); });
+    c.put("W1", (x, z, s, k) => P.wreath(k, x, 19.5, z, { r: 4.4, col: "#4c9a55", dots: ["#f06a9a", "#f6d44a", "#4a8ae8", "#f28a30"], ribbon: "#f6d44a", size: 1.7 }));
+    c.put("W2", (x, z, s, k) => P.banner(k, x, 28.5, z, { w: 6, h: 14, col: "#f6d44a", trim: "#f06a9a", emblem: "rose", ecol: "#e0453f" }));
+    c.put("D1", (x, z, s, k) => { mass(k, x, z, { w: 5.4, h: 4.4, cols, n: 38 }); mass(k, x + s * 4.4, z + 0.6, { w: 3.4, h: 3, cols: rev, n: 20, pot: "#e8b84a" }); });
+    c.put("D2", (x, z, s, k) => mass(k, x, z, { w: 4.4, h: 4, cols: rev, n: 30 }));
+    const bc = [["#f06a9a", "#f6d44a"], ["#f6d44a", "#4a8ae8"], ["#4a8ae8", "#f28a30"], ["#f28a30", "#a86ae0"], ["#a86ae0", "#f06a9a"]];
+    c.ends((x, z, k, i) => bow(k, x, z, bc[i % 5][0], bc[i % 5][1]));
+    c.side((k, x, z0, z1, y) => swagZ(k, x, z0, z1, y, { col: "#4c9a55", dots: ["#f06a9a", "#f6d44a", "#4a8ae8", "#f28a30", "#a86ae0"], n: 33 }));
+    c.fall(["#f4a6c0", "#f6d44a", "#8ab8f4", "#f8b070"]);
   },
   harvest(c) { // Harvest Thanksgiving
     c.put("P1", (x, z, s, k) => { P.sheaf(k, x + s * 0.8, z, { h: 12 }); P.pumpkin(k, x + s * 1.6, z + 0.2, 1.2); P.pumpkin(k, x + s * 3, z - 0.4, 0.8, "#d86a1a"); });
@@ -180,18 +203,18 @@ const LOOKS = {
     c.side((k, x, z0, z1, y) => swagZ(k, x, z0, z1, y, { col: "#b8782a", dots: ["#e8832a", "#e8c85a", "#8a2a1a"] }));
     c.fall(["#e8832a", "#c8262f", "#e8c85a"]);
   },
-  marian(c) { // blue and white, roses
-    const blue = "#3d6fc4";
-    c.put("P1L", (x, z, s, k) => (c.byz ? P.iconStand(k, x, z, { frame: "#e87a9a", robe: blue }) : P.mary(k, x, z, { s: 1.0, base: 3 })));
-    c.put("P1R", (x, z, s, k) => (c.byz ? P.iconStand(k, x, z, { frame: GOLD, robe: blue }) : P.angel(k, x, z, 1.0)));
-    c.put("P2", (x, z, s, k) => P.roseBush(k, x, z, { w: 4.2, h: 4 }));
-    c.put("P3", (x, z, s, k) => { P.lilies(k, x, z, { h: 11, n: 7, pot: "#dfeaff" }); P.roseBush(k, x - s * 3, z + 0.2, { w: 3, h: 2.4 }); });
-    c.put("W1", (x, z, s, k) => P.wreath(k, x, 19.5, z, { r: 4.4, col: WHITE, dots: ["#d83b5c", "#f4a6c0"], ribbon: blue, size: 1.7 }));
-    c.put("W2", (x, z, s, k) => P.banner(k, x, 28.5, z, { w: 6, h: 14, col: blue, trim: WHITE, emblem: "lily", ecol: WHITE }));
-    c.put("D1", (x, z, s, k) => P.roseBush(k, x, z, { w: 4.2, h: 3.6 }));
-    c.put("D2", (x, z, s, k) => P.lilies(k, x, z, { h: 8, n: 5, pot: "#dfeaff" }));
-    c.ends((x, z, k) => bow(k, x, z, blue, WHITE, false));
-    c.side((k, x, z0, z1, y) => swagZ(k, x, z0, z1, y, { col: WHITE, dots: [blue, "#d83b5c", "#f4a6c0"] }));
+  marian(c) { // Mary's month: sky blue and white, Mary with roses, blue banners with stars
+    const rosy = ["#d83b5c", "#f08da2", "#f4c6cf"];
+    c.put("P1L", (x, z, s, k) => { if (c.byz) P.iconStand(k, x, z, { frame: GOLD, robe: SKY }); else P.mary(k, x, z, { s: 1.0, base: 3, mantle: SKY, crown: ["#f2c64d", WHITE] }); P.roseBush(k, x + s * 3.8, z + 0.6, { w: 2.8, h: 2.6, cols: rosy }); });
+    c.put("P1R", (x, z, s, k) => { if (c.byz) P.iconStand(k, x, z, { frame: "#f6f1e6", robe: SKY }); else P.mary(k, x, z, { s: 1.0, base: 3, mantle: SKY, crown: ["#f2c64d", WHITE] }); P.roseBush(k, x + s * 3.8, z + 0.6, { w: 2.8, h: 2.6, cols: rosy }); });
+    c.put("P2", (x, z, s, k) => poleBanner(k, x, z, { h: 14, cloth: SKY, trim: WHITE, emblem: "star", ecol: WHITE }));
+    c.put("P3", (x, z, s, k) => { P.lilies(k, x, z, { h: 11, n: 7, pot: SKY_LT }); P.roseBush(k, x - s * 3.4, z + 0.2, { w: 3.2, h: 2.8, cols: rosy }); });
+    c.put("W1", (x, z, s, k) => P.wreath(k, x, 19.5, z, { r: 4.4, col: WHITE, dots: ["#d83b5c", "#f4a6c0"], ribbon: SKY, size: 1.7 }));
+    c.put("W2", (x, z, s, k) => P.banner(k, x, 28.5, z, { w: 6, h: 14, col: SKY, trim: WHITE, emblem: "star", ecol: WHITE }));
+    c.put("D1", (x, z, s, k) => { poleBanner(k, x, z, { h: 12, cloth: SKY, trim: WHITE, emblem: "star", ecol: WHITE }); P.roseBush(k, x + s * 3.8, z + 0.6, { w: 3.4, h: 3, cols: rosy }); });
+    c.put("D2", (x, z, s, k) => { P.roseBush(k, x, z, { w: 5, h: 4.2, cols: rosy }); });
+    c.ends((x, z, k, i) => bow(k, x, z, i % 2 ? WHITE : SKY, i % 2 ? SKY : WHITE, false));
+    c.side((k, x, z0, z1, y) => { for (let z = z0; z < z1; z += 5.2) { const w = ((z - z0) / 5.2 | 0) % 2; k.S(0.5, 8, 4.2, x, y - 8, z + 2.2, w ? WHITE : SKY); k.S(0.6, 0.5, 4.4, x, y - 0.4, z + 2.2, w ? SKY : WHITE); k.S(0.7, 1.8, 1.8, x, y - 5, z + 2.2, w ? SKY : WHITE); k.S(0.7, 0.7, 3.2, x, y - 4.4, z + 2.2, w ? SKY : WHITE); } });
   },
   banners(c) { // Feast Day banners
     const sets = [[RED, GOLD, "cross"], ["#3d6fc4", WHITE, "star"], ["#237a45", GOLD, "crown"], ["#6b3fa0", GOLD, "sun"]];
@@ -229,38 +252,6 @@ const LOOKS = {
     c.side((k, x, z0, z1, y) => swagZ(k, x, z0, z1, y, { col: WHITE, dots: [pink, WHITE, "#fbe0ea"], bows: pink }));
     c.floor((k) => { for (let z = FRONT_Z + 2; z < DOORS_Z - 2; z += 2.3) for (const dx of [-1.9, 0.3, 1.6]) k.S(0.7, 0.05, 0.5, dx + Math.sin(z) * 0.4, 0.13, z, ((z * 3) | 0) % 2 ? pink : WHITE); });
   },
-  mission(c) { // wood and adobe
-    const ad = "#c9744a", wood = "#7a5230";
-    c.put("P1", (x, z, s, k) => { k.S(1.0, 12, 1.0, x, 0, z, wood); k.S(5, 1.0, 1.0, x, 7.4, z, wood); k.S(1.6, 1.6, 0.6, x, 7.1, z + 0.6, "#a8222a"); k.S(3.4, 0.7, 3, x, 0, z, "#5a4030"); k.wall(x, z, 3.4, 3, "a wooden cross"); });
-    c.put("P2", (x, z, s, k) => { k.S(4, 3.8, 3.2, x, 0, z, ad); k.S(2.6, 1.2, 2.4, x, 3.8, z, "#3f9a4a"); k.S(0.5, 3.2, 0.5, x - 0.5, 4.8, z, "#3f9a4a"); k.S(0.5, 2.2, 0.5, x + 0.8, 4.8, z, "#4aa856"); k.S(2.4, 0.8, 0.4, x, 0.4, z + 1.7, "#e8b948"); k.wall(x, z, 4.2, 3.4, "a clay pot"); });
-    c.put("P3", (x, z, s, k) => { k.S(0.9, 10, 0.9, x, 0, z, "#6e8a52"); k.S(0.8, 3.4, 0.8, x - 1.5, 3, z, "#6e8a52"); k.S(1.7, 0.8, 0.8, x - 0.8, 3, z, "#6e8a52"); k.S(0.8, 3, 0.8, x + 1.5, 4.6, z, "#6e8a52"); k.S(1.7, 0.8, 0.8, x + 0.8, 4.6, z, "#6e8a52"); k.S(4, 1.6, 3.2, x, 0, z, ad); k.wall(x, z, 4, 3.2, "a cactus"); });
-    c.put("W1", (x, z, s, k) => { ristra(k, x - 2.4, 28, z); ristra(k, x + 2.4, 27, z); });
-    c.put("W2", (x, z, s, k) => P.banner(k, x, 28.5, z, { w: 6, h: 14, col: "#b8532f", trim: "#e8b948", emblem: "cross", ecol: "#f6e6c0" }));
-    c.put("D1", (x, z, s, k) => { k.S(4.6, 5.2, 3.6, x, 0, z, ad); k.S(3.4, 1.4, 2.8, x, 5.2, z, "#3f9a4a"); k.S(0.5, 3.4, 0.5, x - 1, 6.6, z, "#4aa856"); k.S(0.5, 2.6, 0.5, x + 1, 6.6, z, "#3f9a4a"); k.wall(x, z, 4.8, 3.8, "a big clay pot"); });
-    c.put("D2", (x, z, s, k) => { for (let i = 0; i < 2; i++) luminaria(k, x - 1.4 + i * 2.8, z + i * 0.8); });
-    c.ends((x, z, k) => { k.S(0.7, 0.9, 3.3, x, 3.6, z, wood); k.S(0.55, 0.6, 0.9, x, 4.5, z - 1, "#e8b948"); k.S(0.55, 0.6, 0.9, x, 4.5, z + 1, RED); });
-    c.row((x, z, s, k) => luminaria(k, x, z));
-    c.side((k, x, z0, z1, y) => { for (let z = z0; z < z1; z += 2.4) { k.S(0.7, 0.7, 1.7, x, y - 0.4, z, wood); k.S(0.5, 0.9, 1.2, x, y - 1.3, z + 0.2, z % 4.8 < 2.4 ? "#c9744a" : "#e8b948"); } });
-  },
-  glass(c) { // sunlight through stained glass falls on the floor
-    const cols = ["#e86a6a", "#5a8de8", "#f2cd4a", "#5fc27a", "#b06ae0"];
-    c.floor((k) => {
-      const g = c.g, L = [];
-      for (const s of [-1, 1]) for (let r = 0; r < 4; r++) { // each gap between the pews gets a streak, tilted so each row's light is a little further along
-        const z = FRONT_Z + r * ROW_GAP + 5.3, x0 = s * (11 + r * 2);
-        patch(k, x0 + s * 8, z, cols.slice(r % 3, r % 3 + 3).concat(cols), 3.3, 5, 1, 0.02, 0.05);
-        L.push(z);
-      }
-      for (const s of [-1, 1]) for (let r = 4; r < 5; r++) patch(k, s * (14 + 8), FRONT_Z + r * ROW_GAP + 5.3, cols, 3.3, 6, 1, 0.02, 0.05);
-      void g;
-    });
-    c.floorPlat((k) => { for (const s of [-1, 1]) patch(k, s * 17.5, c.g.byz ? -37.6 : -39.2, cols, 3.4, 4, 2, 0.02, 0.05); });
-    c.put("P3", (x, z, s, k) => { for (let i = 0; i < 5; i++) { k.S(1.2, 6 - i * 0.5, 1.2, x + (i - 2) * 1.3, 0, z + (i % 2) * 0.5, "#8a8d88"); k.L(0.9, 0.9, 0.5, x + (i - 2) * 1.3, 6 - i * 0.5, z + 0.2, cols[i % 5]); } });
-    c.put("P2", (x, z, s, k) => { for (let i = 0; i < 4; i++) { k.S(1.2, 4 + (i % 2), 1.2, x + (i - 1.5) * 1.3, 0, z, "#8a8d88"); k.L(0.9, 0.9, 0.5, x + (i - 1.5) * 1.3, 4.4 + (i % 2), z + 0.2, cols[(i + 2) % 5]); } });
-    c.put("W1", (x, z, s, k) => { for (let i = 0; i < 6; i++) k.L(1.6, 1.6, 0.4, x - 4 + (i % 3) * 3.2, 16 + ((i / 3) | 0) * 3.2, z, cols[i % 5]); });
-    c.put("W2", (x, z, s, k) => { for (let i = 0; i < 6; i++) k.L(1.6, 1.6, 0.4, x - 4 + (i % 3) * 3.2, 16 + ((i / 3) | 0) * 3.2, z, cols[(i + 2) % 5]); });
-    c.ends((x, z, k, i) => { k.S(0.5, 0.5, 0.5, x, 3.6, z, "#d9d2c0"); k.L(0.6, 1.1, 0.9, x, 4.1, z, cols[i % 5]); });
-  },
   advent(c) { // violet, a wreath whose candles follow the weeks
     const wk = c.week;
     c.put("P1L", (x, z, s, k) => adventStand(k, x, z, wk, 0.85));
@@ -277,27 +268,30 @@ const LOOKS = {
   christmas(c) { // the Christmas season
     FEASTS.christmas({ ...c, nightGlass() {}, dim() {} });
   },
-  lent(c) { // violet veils, bare
-    c.put("P1", (x, z, s, k) => (c.byz ? P.bareCross(k, x, z, { h: 12 }) : P.mary(k, x, z, { veil: VIOLET, s: 0.95, base: 3.4 })));
-    c.put("P2", (x, z, s, k) => P.bareCross(k, x, z, { h: 12 }));
-    c.put("P3", (x, z, s, k) => { P.lentBowl(k, x - s * 2, z); P.lentBowl(k, x + s * 0.6, z + 0.6); k.S(0.3, 6, 0.3, x, 0, z - 1.4, "#5a4030"); k.S(2.2, 0.3, 0.3, x, 4.4, z - 1.4, "#5a4030"); k.S(1.2, 0.3, 0.3, x - 0.9, 3.2, z - 1.4, "#5a4030"); });
+  lent(c) { // bare: violet veils, a rough cross, bare branches, sand and ash, no flowers, no gold, dimmer
+    c.put("P1", (x, z, s, k) => (c.byz ? veiledCross(k, x, z, 12) : P.mary(k, x, z, { veil: VIOLET, mantle: VIOLET, s: 0.95, base: 3.4 })));
+    c.put("P2", (x, z, s, k) => roughCross(k, x, z, 16));
+    c.put("P3", (x, z, s, k) => { bareJar(k, x + s * 1.2, z, 9); P.lentBowl(k, x - s * 2.2, z + 0.4); });
     c.put("W1", (x, z, s, k) => { k.S(7, 10, 0.4, x, 14, z, VIOLET); cross(k, x, 16.4, z + 0.3, "#d8c8e8", 1.4); }); // a veiled panel with a bare cross
-    c.put("W2", (x, z, s, k) => P.banner(k, x, 28.5, z, { w: 6, h: 14, col: "#4b2c70", trim: "#9a8aa8", emblem: "cross", ecol: "#d8c8e8" }));
-    c.put("D1", (x, z, s, k) => P.lentBowl(k, x, z));
-    c.put("D2", (x, z, s, k) => { P.lentBowl(k, x, z); });
-    c.ends((x, z, k) => { k.S(0.6, 0.35, 3.6, x, 3.6, z, VIOLET); k.S(0.6, 0.9, 0.5, x, 3.95, z, "#9a8aa8"); });
-    c.side((k, x, z0, z1, y) => { for (let z = z0; z < z1; z += 5.2) { k.S(0.5, 8, 4.2, x, y - 8, z + 2.2, VIOLET); k.S(0.6, 0.5, 4.4, x, y - 0.4, z + 2.2, "#9a8aa8"); } });
+    c.put("W2", (x, z, s, k) => { k.S(6, 14, 0.4, x, 14, z, "#4b2c70"); k.S(0.5, 8, 0.2, x, 17, z + 0.3, SAND); k.S(3.4, 0.5, 0.2, x, 21, z + 0.3, SAND); });
+    c.put("D1", (x, z, s, k) => { bareJar(k, x, z, 10); pool(c, k, x, z, 4.6, SAND, 0.5); });
+    c.put("D2", (x, z, s, k) => { P.lentBowl(k, x, z); pool(c, k, x, z, 4.2, ASH, 0.45); });
+    c.row((x, z, s, k, i) => { if (i % 2) k.S(1.4, 0.9, 1.2, x, 0, z, "#8a8782"); });
+    c.ends((x, z, k) => { k.S(0.7, 0.5, 3.8, x, 3.6, z, VIOLET); k.S(0.75, 0.2, 1, x, 4.1, z, SAND); });
+    c.side((k, x, z0, z1, y) => { for (let z = z0; z < z1; z += 5.2) { k.S(0.5, 10.4, 4.4, x, y - 10.4, z + 2.2, VIOLET); k.S(0.6, 0.5, 4.6, x, y - 0.4, z + 2.2, SAND); k.S(0.55, 0.4, 4.4, x, y - 10.4, z + 2.2, "#4b2c70"); } });
+    c.dim(0.9, "#e6e0ec");
   },
-  easter(c) { // white and gold, lilies
-    c.put("P1", (x, z, s, k) => (s < 0 ? paschal(k, x, z) : P.lilies(k, x, z, { h: 12, n: 9, pot: "#e8e2d2" })));
-    c.put("P2", (x, z, s, k) => P.lilies(k, x, z, { h: 10, n: 8, pot: "#e8e2d2" }));
-    c.put("P3", (x, z, s, k) => { P.lilies(k, x, z, { h: 13, n: 9, pot: "#e8e2d2" }); mass(k, x - s * 3.2, z, { w: 3.4, h: 2.6, cols: [WHITE, "#f2c64d"], pot: "#e8e2d2" }); });
-    c.put("W1", (x, z, s, k) => P.banner(k, x, 28.5, z, { w: 6, h: 14, col: WHITE, trim: GOLD, emblem: "lily", ecol: "#5aa860" }));
-    c.put("W2", (x, z, s, k) => P.banner(k, x, 28.5, z, { w: 6, h: 14, col: "#faf6ec", trim: GOLD, emblem: "sun", ecol: "#e0a826" }));
-    c.put("D1", (x, z, s, k) => P.lilies(k, x, z, { h: 9, n: 7, pot: "#e8e2d2" }));
-    c.put("D2", (x, z, s, k) => P.eggs(k, x, z));
-    c.ends((x, z, k) => bow(k, x, z, WHITE, GOLD, false));
-    c.side((k, x, z0, z1, y) => swagZ(k, x, z0, z1, y, { col: WHITE, dots: [GOLD, "#f6f1e6", "#f2c64d"], bows: GOLD }));
+  easter(c) { // only white and gold: lilies, the paschal candle, the risen cross, white banners with gold suns
+    const gl = { band: GOLD, ring: ["#f6f1e6", "#f2c64d"] };
+    c.put("P1", (x, z, s, k) => (s < 0 ? paschal(k, x, z, gl) : P.lilies(k, x, z, { h: 13, n: 9, pot: "#e8e2d2" })));
+    c.put("P2", (x, z, s, k) => risenCross(k, x, z, 14));
+    c.put("P3", (x, z, s, k) => { P.lilies(k, x, z, { h: 14, n: 9, pot: "#e8e2d2" }); P.lilies(k, x - s * 3.4, z + 0.3, { h: 10, n: 6, pot: "#e8e2d2" }); });
+    c.put("W1", (x, z, s, k) => P.banner(k, x, 28.5, z, { w: 6, h: 14, col: WHITE, trim: GOLD, emblem: "sun", ecol: "#e0a826" }));
+    c.put("W2", (x, z, s, k) => P.banner(k, x, 28.5, z, { w: 6, h: 14, col: "#faf6ec", trim: GOLD, emblem: "cross", ecol: "#e0a826" }));
+    c.put("D1", (x, z, s, k) => { poleBanner(k, x, z, { h: 12, cloth: WHITE, trim: GOLD, emblem: "sun", ecol: "#e0a826" }); P.lilies(k, x + s * 3.8, z + 0.6, { h: 9, n: 6, pot: "#e8e2d2" }); });
+    c.put("D2", (x, z, s, k) => { P.lilies(k, x, z, { h: 12, n: 9, pot: "#e8e2d2" }); });
+    c.ends((x, z, k) => { k.S(0.75, 0.5, 4.2, x, 3.6, z, "#e8b82e"); bow(k, x, z, "#f3e3b8", "#fff2b0", false, 4.0); });
+    c.side((k, x, z0, z1, y) => { for (let z = z0; z < z1; z += 5.2) { k.S(0.5, 10, 4.4, x, y - 10, z + 2.2, WHITE); k.S(0.6, 0.6, 4.6, x, y - 0.5, z + 2.2, GOLD); k.S(0.6, 0.6, 4.6, x, y - 10.2, z + 2.2, GOLD); k.S(0.7, 2.2, 0.7, x, y - 6.5, z + 2.2, GOLD); k.S(0.7, 0.7, 2.2, x, y - 5.6, z + 2.2, GOLD); } });
     c.fall(["#ffffff", "#f6f1e6", "#f2c64d"]);
   },
 };

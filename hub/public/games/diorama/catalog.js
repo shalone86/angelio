@@ -784,6 +784,50 @@ export const PIECES = [
     blurb: "Sang the psalms and played the harp for the Lord.", sound: "pop",
   },
 
+  // ── From Mass Usher (7): the ushers who had only stand-ins (tools/char-variation.py: usher_woman, usher_man). Hair, skin and eyes are looks. His upload with the same slug wins. ──
+  {
+    id: "usher-woman", name: "Woman Usher", category: "people", rarity: "common",
+    vox: ["usher-woman-idle"],
+    look: { hair: "#2e1d12", skin: "#efc6a0", eyes: "#5a3a1e", belt: "#d8a248" },
+    blurb: "Welcomes families in a navy blazer and her brass pin.", sound: "pop",
+  },
+  {
+    id: "usher-young-girl", name: "Young Girl Usher", category: "people", rarity: "common",
+    vox: ["usher-young-girl-idle"],
+    look: { hair: "#d9b25f", skin: "#efc6a0", eyes: "#3f7a4a", belt: "#d8a248" },
+    blurb: "The fastest usher, with a red ribbon at her collar.", sound: "pop",
+  },
+  {
+    id: "usher-old-woman", name: "Experienced Woman Usher", category: "people", rarity: "rare",
+    vox: ["usher-old-woman-idle"],
+    look: { hair: "#b3b0aa", skin: "#f6d7b8", eyes: "#2f6db5", belt: "#d8a248" },
+    blurb: "She has seated families for fifty years.", sound: "pop",
+  },
+  {
+    id: "usher-respected-woman", name: "Respected Woman Usher", category: "people", rarity: "rare",
+    vox: ["usher-respected-woman-idle"],
+    look: { hair: "#2e1d12", skin: "#b97f55", eyes: "#3b2414", belt: "#d8a248" },
+    blurb: "In her Sunday hat, everyone listens when she asks.", sound: "pop",
+  },
+  {
+    id: "usher-greeter", name: "Greeter", category: "people", rarity: "common",
+    vox: ["usher-greeter-idle"],
+    look: { hair: "#6b4226", skin: "#cf9a6c", eyes: "#3f7a4a", belt: "#d8a248" },
+    blurb: "Chats with everyone at the church doors.", sound: "pop",
+  },
+  {
+    id: "usher-sacristan", name: "Sacristan", category: "people", rarity: "rare",
+    vox: ["usher-sacristan-idle"],
+    look: { hair: "#4a2c1a", skin: "#efc6a0", eyes: "#3b2414", belt: "#d8a248" },
+    blurb: "Knows every pew, and keeps the church ready.", sound: "pop",
+  },
+  {
+    id: "usher-choir", name: "Choir Member", category: "people", rarity: "rare",
+    vox: ["usher-choir-idle"],
+    look: { hair: "#6b4226", skin: "#f6d7b8", eyes: "#5a3a1e", belt: "#d8a248" },
+    blurb: "Sings the hymns with her hymnal in hand.", sound: "pop",
+  },
+
   // ── Convent Kitchen (26 food voxels) ──
   ...FOOD_CATALOG.filter((f) => f.id !== "burnt_lump").map((f) => ({
     id: `kitchen-${f.id}`,

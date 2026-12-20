@@ -282,6 +282,18 @@ test("Bell Tower's four newest ringers have a sticker, a Sticker World thing to 
   }
 });
 
+test("Mass Usher's seven ushers with a model of their own have a sticker, a Sticker World thing to add and a baked picture", async () => {
+  const { USHER_STICKERS } = await import("../../tools/vox-stickers.mjs");
+  const worldSrc = fs.readFileSync(new URL("../public/stickers/world.js", import.meta.url), "utf8");
+  const toAdd = new Set(PROPS.flatMap((p) => p.items));
+  assert.deepEqual(USHER_STICKERS.map((v) => v.slug), ["usher-woman", "usher-young-girl", "usher-old-woman", "usher-respected-woman", "usher-greeter", "usher-sacristan", "usher-choir"]);
+  for (const v of USHER_STICKERS) {
+    assert.ok(toAdd.has(`vox:${v.slug}`), `${v.slug} is a thing to add`);
+    assert.ok(worldSrc.includes(`"${v.slug}": "`), `world.js names ${v.slug}`);
+    assert.ok(fs.readFileSync(new URL(`../public/stickers/vox/${v.slug}.svg`, import.meta.url), "utf8").length > 500, `${v.slug}.svg is baked (node tools/vox-stickers.mjs)`);
+  }
+});
+
 test("every Convent Kitchen chef has a sticker, a Sticker World thing to add and a baked picture without marker colors", async () => {
   const { CHEF_STICKERS } = await import("../../tools/vox-stickers.mjs");
   const worldSrc = fs.readFileSync(new URL("../public/stickers/world.js", import.meta.url), "utf8");
