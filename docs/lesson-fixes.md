@@ -55,3 +55,5 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - People of long ago wear the clothes of long ago: every woman a veil, the men robes and head cloths (his robed
   figures, recolored), in church and at home.
 - Shadows are whole: light from nearly overhead with a set shadow camera, and walls take no shadows (no stripes).
+- A model taller than 12 blocks (a bishop in his crown) is drawn at half size: give it `size:` and check it beside the
+  people (Saint Basil: 1.4). Board sentences stay short enough to fit (about 50 letters).
