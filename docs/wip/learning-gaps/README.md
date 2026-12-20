@@ -1,7 +1,8 @@
 # Learning apps: planned vs built (Dec 20, 2026)
 
 **Status:** audit done (read-only, against `ROADMAP.md`). Nothing built yet. Details per app: `math.md`, `reading.md`.
-**Next step:** he picks what to build first.
+**His picks (Dec 20):** build Letter Lane sentences (teach the missing words as heart words first), Doubles times tables, PreK Math to 20; then Read Aloud stories **last, so he can look over each one**. Redo the blind-spot audit and write the list down this time (`blind-spots.md`).
+**Next step:** the three builds and the audit are running on side branches; merge each when tested, ask him before main.
 
 Checked from the code's level tables (repo copy; the Studio's live reading lessons were not read). Nothing was played.
 
