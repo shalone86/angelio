@@ -4,6 +4,7 @@
 //
 import { PATTERNS, makePhonics, patternById } from "./phonics.js";
 import "./content.js"; // the Studio's lessons, in place before the levels below are built
+import { STORIES } from "./stories.js"; // 1st grade's Stories: readings with questions, also from the Studio (stories.js)
 
 // Letter order follows the common early-phonics groups: s a t p i n, then m d g o c k, then e u r h b f l,
 // then the rest (j v w x y z q).
@@ -96,6 +97,9 @@ const withHearts = (list) => list.flatMap((s) => [
 const phonics = (grade, level) => PATTERNS.filter((p) => p.grade === grade && p.level === level && !p.hidden)
   .map((p) => ({ id: p.id, grade, level, type: "phonics", pattern: p.id, title: p.title, emoji: p.emoji }));
 
+/** The Stories of a grade, after its phonics levels: one level each, id "story-<reading id>". Empty until the readings have loaded. */
+const storyStages = (grade) => STORIES.filter((s) => s.grade === grade).map((s) => ({ id: `story-${s.id}`, grade, level: 3, type: "story", title: s.title, emoji: "📖", story: s }));
+
 export const allStages = () => [
   // PreK, Level 1: the letters
   { id: "p-letters-1", grade: 1, level: 1, type: "letters", group: 0, title: "Letters s a t p i n", emoji: "🌱" },
@@ -116,7 +120,7 @@ export const allStages = () => [
   ...withHearts(phonics(2, 1)),
   ...withHearts(phonics(2, 2)),
   // 1st to 5th grade (Read Aloud): phonics.js, two levels each
-  ...[3, 4, 5, 6, 7].flatMap((g) => [...phonics(g, 1), ...phonics(g, 2)]),
+  ...[3, 4, 5, 6, 7].flatMap((g) => [...phonics(g, 1), ...phonics(g, 2), ...storyStages(g)]),
 ];
 export let STAGES = allStages().filter((s) => APP_GRADES.includes(s.grade));
 /** Build the levels again after the lessons change (the Studio's preview, or a fresher copy). */

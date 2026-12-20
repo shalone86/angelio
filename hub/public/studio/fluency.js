@@ -6,7 +6,7 @@ import * as P from "/letters/js/phonics.js";
 import { loadDraft, draftJson } from "./draft-merge.js";
 const DRAFT_SPEC = { lists: ["passages"], maps: ["words", "hearts"] };
 import { makeLexicon, pieces, LEVELS } from "/js/fluency-words.js";
-import { checkPassage, validateFluency, kindOf, checkSpec } from "/js/fluency-content.js";
+import { checkPassage, validateFluency, kindOf, checkSpec, checkQuiz, textHash, QUIZ_SKILLS, MAX_QUIZ, MIN_QUIZ } from "/js/fluency-content.js";
 
 const $ = (id) => document.getElementById(id);
 function h(tag, attrs = {}, ...kids) {
@@ -27,6 +27,7 @@ const toast = (t, ms = 2600) => { const el = $("toast"); el.textContent = t; el.
 const slug = (t) => String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "reading";
 
 let key = (() => { try { return localStorage.getItem("angelio:admin") || sessionStorage.getItem("angelio:admin") || ""; } catch { return ""; } })();
+let drafts = {}; // draft questions written for some stories (data/fluency-quiz.json), used by Read Aloud until a reading has its own
 let doc = null, version = null, saved = "", savedIds = new Set(), sel = null, query = "";
 const notes = new Set(), DRAFT = "studio:fluency:draft";
 const list = () => doc.passages;
@@ -52,6 +53,7 @@ async function load() {
     const k = loadDraft(localStorage, DRAFT, version, doc, "doc", DRAFT_SPEC, confirm, alert);
     if (k) { doc = k.value; k.notes.forEach((n) => notes.add(n)); localStorage.setItem(DRAFT, draftJson(version, saved, "doc", doc, [...notes])); }
   } catch { /* ignore */ }
+  try { const d = await (await fetch("/data/fluency-quiz.json")).json(); if (d && typeof d === "object") drafts = d; } catch { /* no drafts */ }
   sel = new URLSearchParams(location.search).get("id") ?? list()[0]?.id;
   renderList(); renderEditor(); state();
   $("frame").src = "/read-together/?studio=1";
@@ -135,6 +137,7 @@ const labeled = (t, el) => h("div", {}, h("label", { class: "f" }, t), el);
 
 /** Problems with this reading, each word with its fix; and every word as a coloured chip. */
 function problems() {
+  quizProblems();
   const box = $("problems"), p = current();
   if (!box || !p) return;
   box.innerHTML = "";
@@ -151,6 +154,44 @@ function problems() {
     chips.append(h("span", { class: res.kind === "heart" ? "h" : bad ? "bad" : "", title: res.kind === "heart" ? "heart word: we just know it" : bad ? res.why ?? "too hard here" : `${res.spec} · level ${res.level}` }, res.kind === "heart" ? `❤️ ${word}` : word));
   }));
   $("wordchips").replaceChildren(chips);
+}
+/** What is wrong with this reading's questions, in the questions card. */
+function quizProblems() {
+  const box = $("quizErrors"), p = current();
+  if (!box || !p) return;
+  const errs = checkQuiz(p.quiz);
+  box.hidden = !errs.length;
+  box.className = p.hidden ? "warns" : "problems";
+  box.replaceChildren(...errs.map((e) => h("li", {}, e)));
+}
+const NEW_QUESTION = () => ({ q: "", choices: ["", "", ""], answer: 0, skill: "who-where" });
+/** Questions for Read Aloud: 3 or 4 tap-the-answer questions after a story. */
+function quizCard(p) {
+  const name = `Questions for “${label(p)}”`, redraw = () => changed(name, { editor: true });
+  const draft = !p.quiz && drafts[p.id]?.text === textHash(p.pages) ? drafts[p.id] : null;
+  const kids = [h("p", { class: "muted", style: "margin:0" }, `Read Aloud (1st grade) shows this as a story: the child reads it, then taps the right answer to each question. ${MIN_QUIZ} or ${MAX_QUIZ} questions, three answers each, one of them right. Leave it empty for no questions.`)];
+  if (draft) kids.push(h("div", { class: "help", style: "margin:8px 0" },
+    h("b", {}, `Draft questions are showing in Read Aloud now (${draft.quiz.length}). `), "They go away the moment you save questions of your own, or change this story's words. ",
+    h("button", { class: "small blue", onclick: () => { p.quiz = structuredClone(draft.quiz); redraw(); } }, "✏️ Use these to edit"),
+    ...draft.quiz.map((x) => h("div", { style: "margin-top:6px" }, h("b", {}, x.q), h("div", { class: "muted" }, x.choices.map((c, i) => `${i === x.answer ? "✓ " : "· "}${c}`).join("   ")))))); // what he'd see in the app
+  (p.quiz ?? []).forEach((x, k) => {
+    const group = `ans-${p.id}-${k}`;
+    kids.push(h("div", { class: "qz" },
+      h("div", { class: "row" }, h("b", {}, `Question ${k + 1}`), h("span", { class: "grow" }),
+        (() => { const sk = h("select", { title: "What kind of question is it?", onchange: () => { x.skill = sk.value; changed(name, { list: false }); } },
+          ...Object.entries(QUIZ_SKILLS).map(([id, t]) => h("option", { value: id, selected: x.skill === id }, t))); return sk; })(),
+        h("button", { class: "small danger", title: "Remove this question", onclick: () => { p.quiz.splice(k, 1); if (!p.quiz.length) delete p.quiz; redraw(); } }, "✕")),
+      input(x.q, (v) => { x.q = v; }, { note: name, placeholder: "Where did Chad find the chick?" }),
+      ...[0, 1, 2].map((i) => h("label", { class: "row qa" },
+        h("input", { type: "radio", name: group, checked: x.answer === i, title: "This is the right answer", onchange: () => { x.answer = i; changed(name, { list: false }); } }),
+        h("span", { class: "grow" }, input(x.choices[i], (v) => { x.choices[i] = v; }, { note: name, placeholder: i === 0 ? "An answer" : "Another answer" }))))));
+  });
+  if (p.quiz?.length) kids.push(h("p", { class: "muted", style: "margin:2px 0 6px" }, "The round button marks the right answer."));
+  kids.push(h("ul", { id: "quizErrors", hidden: true }));
+  kids.push(h("div", { class: "row" },
+    (p.quiz?.length ?? 0) < MAX_QUIZ ? h("button", { class: "small", onclick: () => { (p.quiz ??= []).push(NEW_QUESTION()); redraw(); } }, "+ Add a question") : null,
+    p.quiz ? h("button", { class: "small danger", onclick: () => { if (!confirm("Remove all the questions from this story?")) return; delete p.quiz; redraw(); } }, "Remove all") : null));
+  return card(["❓ Questions for Read Aloud", h("span", { class: "muted" }, `(optional · ${p.quiz?.length ?? 0} so far)`)], ...kids);
 }
 function fixRow(p, pr, lex) {
   const guess = pr.guess ?? lex.analyze(pr.word).spec ?? pr.word.split("").join("|");
@@ -201,6 +242,7 @@ function renderEditor() {
     h("p", { class: "muted", style: "margin:0" }, "Questions to talk over together after the reading, one per line (up to 3). The grown-up asks them, so any words are fine."),
     input((p.talk ?? []).join("\n"), (v) => { const qs = v.split("\n").map((x) => x.trim()).filter(Boolean); if (qs.length) p.talk = qs; else delete p.talk; },
       { area: true, rows: 3, note: `Questions for “${label(p)}”`, placeholder: "What would you have done?\nWhy do you think she smiled?" })));
+  col.append(quizCard(p));
   col.append(card(["🔤 Every word", h("span", { class: "muted" }, "(pink: a heart word; red: needs fixing)")], h("div", { id: "wordchips" })));
   const mine = Object.entries(doc.words), hearts = Object.entries(doc.hearts);
   if (mine.length || hearts.length) col.append(card("🧩 Words added here",
