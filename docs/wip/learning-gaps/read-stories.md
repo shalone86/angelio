@@ -69,7 +69,7 @@
 4. **What is this story mostly about?** _(main idea)_
    - A frog who can not swim
    - A fish that sits on logs
-   - ✓ A frog gets away from a fish
+   - ✓ A frog gets away
 
 ### 3. Fun at the Lake (Read Together level 3)
 

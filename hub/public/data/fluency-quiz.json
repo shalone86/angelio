@@ -9,7 +9,7 @@
     {"q":"Where did Chip sit at the start?","choices":["On a log","On the bank","On a rock"],"answer":0,"skill":"who-where"},
     {"q":"Why did Chip yell for help?","choices":["He could not swim","A big fish swam up","The log was gone"],"answer":1,"skill":"why"},
     {"q":"What did Chip do last?","choices":["He jumped off the log","He sat on the log","He got to the bank"],"answer":2,"skill":"sequence"},
-    {"q":"What is this story mostly about?","choices":["A frog who can not swim","A fish that sits on logs","A frog gets away from a fish"],"answer":2,"skill":"main"}
+    {"q":"What is this story mostly about?","choices":["A frog who can not swim","A fish that sits on logs","A frog gets away"],"answer":2,"skill":"main"}
   ] },
   "l3-lake": { "text": "0fef88720f6207", "quiz": [
     {"q":"Who got the fish in the net?","choices":["Mike","Jane","Dad"],"answer":2,"skill":"who-where"},
