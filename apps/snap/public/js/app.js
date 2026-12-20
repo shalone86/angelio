@@ -16,10 +16,11 @@ import { vary, leadIn, praise } from "./kit/vary.js";
 import { esc, pick, starsHtml, starsFor, nextButton, say, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { LEVELS, PER_LEVEL, makeLevel, choicesFor, sentence } from "./problems.js";
 import { PREK_LEVELS, TOPICS, makePrekLevel } from "./prek.js";
+import { TWENTY_LEVELS } from "./twenty.js";
 import { runPrekQuestion, prekLessonFor } from "./prek-view.js";
 
 // Every level, in order: numbers (blocks, problems.js), then shapes, colors & sorting, patterns, more or fewer (prek.js).
-const ALL = [...LEVELS.map((l) => ({ ...l, topic: "numbers" })), ...PREK_LEVELS];
+const ALL = [...LEVELS.map((l) => ({ ...l, topic: "numbers" })), ...PREK_LEVELS.filter((l) => l.topic !== "estimate"), ...TWENTY_LEVELS, ...PREK_LEVELS.filter((l) => l.topic === "estimate")];
 const levelById = (id) => ALL.find((l) => l.id === id);
 
 import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
@@ -35,7 +36,7 @@ const route = createRouter([
   [/^grownups$/, () => viewGrownups(app, {
     extraToggles: [["sentences", "Show number sentences", "After each problem, show 3 + 2 = 5 under the blocks."]],
     about: `<p>PreK Math is math for PreK, for ages 3 to 5: numbers (counting, putting together and taking apart, up to 10), shapes,
-      colors and sorting, patterns, and comparing (more, fewer, the same, bigger, longer, taller). Everything is said out loud, so no reading is needed.</p>
+      colors and sorting, patterns, and comparing (more, fewer, the same, bigger, longer, taller). For Kindergarten there is "To 20": counting 11 to 20, teen numbers as ten and some more, making 10, and bridging to 20 with two ten-frames. Everything is said out loud, so no reading is needed.</p>
       <p><b>Snap:</b> a blue group and a yellow group. Kids tap the blocks and they snap together into a ten-frame (two rows of five). The colors stay, so they can still see the 3 and the 2 inside the 5.</p>
       <p><b>Split:</b> kids tap blocks to take them away. Each one moves into the "take away" box, so both parts stay visible.</p>
       <p><b>Counting:</b> tapping a block counts it out loud (one, two, three…). Answer buttons show the number and its dots.</p>

@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { TWENTY_LEVELS } from "../public/js/twenty.js";
 import { PREK_LEVELS, TOPICS, makePrekLevel, SHAPES, COLORS, nearestOpt, aboutOk } from "../public/js/prek.js";
 
 const key = (c) => `${c.shape}/${c.color}/${c.scale ?? 1}`;
@@ -61,7 +62,7 @@ test("every level: five questions, each with one right answer that's really righ
 
 test("level ids are unique and every topic has levels", () => {
   assert.equal(new Set(PREK_LEVELS.map((l) => l.id)).size, PREK_LEVELS.length);
-  for (const t of TOPICS.filter((t) => t.id !== "numbers")) assert.ok(PREK_LEVELS.filter((l) => l.topic === t.id).length >= 3, t.id);
+  for (const t of TOPICS.filter((t) => t.id !== "numbers")) assert.ok([...PREK_LEVELS, ...TWENTY_LEVELS].filter((l) => l.topic === t.id).length >= 3, t.id);
 });
 
 test("About how many?: one nearest guess, close guesses still count, the jar is a sensible size", () => {

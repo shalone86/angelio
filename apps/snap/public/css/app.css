@@ -209,3 +209,33 @@
 .about-card b { font: 800 2.2rem/1 var(--font-display); }
 .about-card.right { background: var(--good-soft); border-color: var(--good); } .about-card.wrong { opacity: .4; border-style: dashed; }
 .lesson-example .jar { font-size: 1.6rem; min-height: 0; line-height: 1.2; }
+
+/* To 20: ten-frames of dots (twenty.js draws them; two frames stacked so 20 dots stay big enough to count) */
+.tfs { display: flex; flex-direction: column; align-items: center; gap: 8px; --tc: min(50px, 12.5vw); }
+.tf { display: grid; grid-template-columns: repeat(5, var(--tc)); gap: 4px; padding: 6px; border-radius: 14px; background: var(--surface); border: 3px solid var(--border); box-shadow: var(--shadow); }
+.tcell { width: var(--tc); height: var(--tc); border-radius: 8px; background: var(--surface-2); display: grid; place-items: center; }
+.dot { position: relative; display: block; width: 76%; height: 76%; border-radius: 50%; box-shadow: inset -3px -3px 0 rgb(0 0 0 / .18), inset 2px 2px 0 rgb(255 255 255 / .35); transition: opacity .35s, transform .35s; }
+.dot.a { background: var(--blue); } .dot.b { background: var(--yellow); }
+.dot.off { opacity: 0; transform: scale(.3); }
+.tfs.counting { cursor: pointer; }
+.dot.counted::after { content: attr(data-n); position: absolute; top: -8px; right: -8px; min-width: 18px; height: 18px; border-radius: 9px; padding: 0 3px; display: grid; place-items: center;
+  background: var(--accent); color: #fff; font: 800 .7rem var(--font-display); box-shadow: 0 2px 0 var(--accent-strong); }
+.tray { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 8px 10px; min-height: 52px; border-radius: 18px; border: 3px dashed color-mix(in srgb, var(--yellow) 70%, transparent); background: var(--yellow-soft); max-width: 300px; }
+.tray .dot { width: var(--tc, 34px); height: var(--tc, 34px); }
+.tray.tap-here { cursor: pointer; }
+.stage.prek .tray { --tc: min(40px, 10vw); }
+.teen-sum { margin: 0; font: 800 2rem/1 var(--font-display); letter-spacing: .03em; }
+.teen-big { font: 800 clamp(4rem, 22vw, 6.5rem)/1 var(--font-display); color: var(--accent-strong); }
+.big-num { font-size: 2.6rem; }
+.teen-choices .num-choice { min-width: 88px; min-height: 80px; }
+.pic-choices { flex-direction: column; flex-wrap: nowrap; align-items: stretch; width: 100%; gap: 8px; }
+.pic-choice { padding: 6px 10px; min-height: 56px; display: grid; place-items: center; }
+.tfs.mini { flex-direction: row; gap: 8px; --tc: 21px; }
+.tfs.mini .tf { padding: 3px; gap: 3px; border-width: 2px; border-radius: 8px; box-shadow: none; }
+.tfs.mini .tcell { border-radius: 4px; }
+.lesson-example .tfs { --tc: 22px; }
+.lesson-example .tfs:not(.mini) { gap: 5px; }
+.lesson-example .tf { padding: 4px; gap: 3px; }
+@media (max-height: 560px), (max-width: 400px) { .stage.prek-teen-count .tfs, .stage.prek-teen-ten .tfs, .stage.prek-bridge .tfs { --tc: min(34px, 9vw); } }
+@media (max-width: 400px) { .teen-choices .num-choice { min-width: 76px; min-height: 66px; } .pic-choices { gap: 6px; } }
+.tray:empty { display: none; }
