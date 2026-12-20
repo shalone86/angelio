@@ -7,6 +7,7 @@ import * as FX from "./kit/fx.js";
 import { vary, leadIn, praise } from "./kit/vary.js";
 import { say } from "./kit/ui.js";
 import { COLORS } from "./prek.js";
+import { runTwentyQuestion, TWENTY_LESSONS } from "./twenty-view.js";
 
 // ───────── drawing ─────────
 const star = (() => { const p = []; for (let i = 0; i < 10; i++) { const r = i % 2 ? 19 : 46, a = -Math.PI / 2 + (i * Math.PI) / 5; p.push(`${(50 + r * Math.cos(a)).toFixed(1)},${(52 + r * Math.sin(a)).toFixed(1)}`); } return p.join(" "); })();
@@ -65,11 +66,11 @@ export const PREK_LESSONS = {
 PREK_LESSONS.about = { emoji: "🫙", title: "About how many?", rule: "Too many to count fast? Make a <b>good guess</b>! <b>About</b> means <b>close</b>, not exact. Is it about 5, about 10, or about 20?",
   exampleHtml: `<div class="jar lesson-focus" aria-hidden="true">${"🍎".repeat(11)}</div><p class="lesson-say lesson-focus">Looks like <b>about 10</b>!</p>`,
   voice: "Sometimes there are too many to count fast. Then we make a good guess! About means close, not exact. This jar has a lot of apples. Is it about five, about ten, or about twenty? It looks like about ten. Then we count to see how close we were!" };
-export const prekLessonFor = (level) => PREK_LESSONS[level.id === "shapes-2" ? "find-shape-2" : level.id === "more-same" ? "compare-same" : level.type];
+export const prekLessonFor = (level) => PREK_LESSONS[level.id === "shapes-2" ? "find-shape-2" : level.id === "more-same" ? "compare-same" : level.type] ?? TWENTY_LESSONS[level.type];
 
 // ───────── answering ─────────
 /** Taps on `buttons` (index = data-i); resolves after the right one, or after 2 misses with it shown. */
-function choose(ctx, buttons, answer, { hint, right, reveal }) {
+export function choose(ctx, buttons, answer, { hint, right, reveal }) {
   let tries = 0;
   return new Promise((resolve) => {
     buttons.forEach((b) => b.onclick = () => {
@@ -100,6 +101,7 @@ export async function runPrekQuestion(q, ctx) {
   const { stage, dock, bubble } = ctx;
   stage.innerHTML = ""; dock.innerHTML = "";
   stage.className = `stage prek prek-${q.type}`;
+  if (/^(teen-|make-ten|bridge)/.test(q.type)) return runTwentyQuestion(q, ctx);
   switch (q.type) {
     case "find-shape":
     case "find-color": {

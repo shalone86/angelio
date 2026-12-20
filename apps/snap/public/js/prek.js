@@ -1,6 +1,8 @@
 // PreK math beyond counting: shapes, colors and sorting, patterns, and more / fewer / same / sizes.
 // Pure question making (no DOM), seeded so a level can be replayed; tested in test/prek.test.js.
-// app.js draws everything (shapes are drawn, not emoji, so a red circle is really red everywhere).
+// To 20 (Kindergarten) lives in twenty.js. app.js draws everything (shapes are drawn, not emoji, so a red circle is really red everywhere).
+
+import { makeTwentyQuestion } from "./twenty.js";
 
 export const SHAPES = {
   circle: { name: "circle", sides: 0 }, square: { name: "square", sides: 4 }, triangle: { name: "triangle", sides: 3 },
@@ -26,6 +28,7 @@ export const TOPICS = [
   { id: "colors", title: "Colors & sorting", emoji: "🎨", blurb: "Find colors, sort into baskets, and spot the one that doesn't belong." },
   { id: "patterns", title: "Patterns", emoji: "🔁", blurb: "Red, blue, red, blue… what comes next?" },
   { id: "compare", title: "More or fewer", emoji: "⚖️", blurb: "More, fewer or the same; big and small; long and short." },
+  { id: "twenty", title: "To 20", emoji: "🔟", blurb: "Count to 20, teen numbers (ten and some more), make 10, and bridge to 20." },
   { id: "estimate", title: "About how many?", emoji: "🫙", blurb: "Too many to count fast? Make a good guess: about 5, about 10, about 20." },
 ];
 export const PREK_LEVELS = [
@@ -68,6 +71,7 @@ const same = (x, y) => x.shape === y.shape && x.color === y.color;
 
 /** Question `k` of a level. Every question: { type, say (spoken), prompt (shown), … } */
 export function makePrekQuestion(level, k, rand) {
+  if (level.topic === "twenty") return makeTwentyQuestion(level, k, rand);
   switch (level.type) {
     case "find-shape": {
       const target = level.pool[(k + Math.floor(rand() * level.pool.length)) % level.pool.length];
