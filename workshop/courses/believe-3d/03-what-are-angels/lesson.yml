@@ -42,7 +42,7 @@ stage:
     nazareth:
       set: nazareth-home
       cast:
-        gabriel: { body: woman, figure: gabriel-idle, mark: angel, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        gabriel: { body: woman, figure: gabriel-orans, mark: angel, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         mary:    { body: woman, figure: mary-idle, mark: mary, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
     heaven:
       set: heaven

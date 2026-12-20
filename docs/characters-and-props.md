@@ -5,7 +5,7 @@ what exists. Made by `node tools/asset-list.mjs` (don't edit by hand); the Studi
 (angelio.org/studio/assets/). Each line: `slug`: name (how it's made; where it's used). "Not made yet" means a game or
 lesson wants it and uses a stand-in until it's made.
 
-## Characters (669)
+## Characters (670)
 
 - `abbot-idle`: The visiting abbot, standing (not made yet; Monastery Porter)
 - `abbot-walk`: The visiting abbot, walking (not made yet; Monastery Porter)
@@ -179,6 +179,7 @@ lesson wants it and uses a stand-in until it's made.
 - `frank-spearman-idle`: Frank spearman idle (pixel art; not used yet)
 - `frank-spearman-walk`: Frank spearman walk (pixel art; not used yet)
 - `gabriel-idle`: Gabriel (voxel variation; Lesson: What Are Angels? (believe-3d))
+- `gabriel-orans`: Gabriel, arms in the orans pose (voxel variation; Lesson: What Are Angels? (believe-3d))
 - `girl-idle`: Girl idle (pixel art; not used yet)
 - `girl-walk`: Girl walk (pixel art; not used yet)
 - `grandfather-idle`: Grandfather, standing to pray (his voxel model; Bell Tower, Candle Rack, Convent Kitchen, Lesson: Is Christmas Really Jesus' Birthday? (celebrate-3d), Lesson: What Is Christmas? (celebrate-3d), Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is Philip's Fast? (celebrate-3d), Lesson: What Is Theophany? (celebrate-3d), Lesson: What Is a Jesse Tree? (celebrate-3d), Lesson: What Is the Christmas Vigil? (celebrate-3d), Lesson: What Is the Trinity? (believe-3d), Procession!, Saints Match, Sticker World, Voxel Diorama)

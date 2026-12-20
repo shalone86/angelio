@@ -75,5 +75,5 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Angels always look the same: a little see-through, softly glowing, a glowing halo, hands joined in prayer (`angel-halo-pray`). The engine does the look for any angel figure; never cast a plain angel or one in his default colors (his notes, Dec 20).
 - A zoom needs a reason: change the shot only when something changes or needs to be looked at. Otherwise the camera stays (his note, Dec 20).
 - A zoom on a window shows something out there (an angel on the `window-out` mark), never a plain window (Dec 20).
-- "Mary said yes": her hands joined in the center (`mary-pray`), in a low shot so they show under her chin (Dec 20).
+- "Mary said yes": her hands joined in the center, his own prayer hands (`mary-pray`); Gabriel beside her in the orans pose (`gabriel-orans`); a low shot so they show under her chin (Dec 20).
 - Someone reaching or pointing faces what he points at: the child at the board stands turned to it (`board-side`) (Dec 20).
