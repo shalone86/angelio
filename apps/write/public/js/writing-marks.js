@@ -44,7 +44,7 @@ function typedWords(raw) {
   const spaces = [];
   for (const m of sameQuotes(raw).matchAll(/\S+/g)) {
     const w = parseWord(m[0], m.index);
-    const prev = words.at(-1);
+    const prev = words.slice(-1)[0];
     if (!w.key && prev) {
       spaces.push([prev.end, w.start]);
       prev.trail += m[0];

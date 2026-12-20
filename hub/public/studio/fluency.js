@@ -3,6 +3,8 @@
 // the rules are /js/fluency-words.js and /js/fluency-content.js, the same ones the server and the page use.
 // Words the rules can't split get their chunks added here ("sh|i|p"); they're saved in the same document.
 import * as P from "/letters/js/phonics.js";
+import { loadDraft, draftJson } from "./draft-merge.js";
+const DRAFT_SPEC = { lists: ["passages"], maps: ["words", "hearts"] };
 import { makeLexicon, pieces, LEVELS } from "/js/fluency-words.js";
 import { checkPassage, validateFluency, kindOf, checkSpec } from "/js/fluency-content.js";
 
@@ -47,9 +49,8 @@ async function load() {
   doc = j.library; doc.words ??= {}; doc.hearts ??= {}; version = j.version; saved = JSON.stringify(doc);
   savedIds = new Set(list().map((p) => p.id));
   try {
-    const d = JSON.parse(localStorage.getItem(DRAFT) || "null");
-    if (d?.base === version && JSON.stringify(d.doc) !== saved && confirm("You have changes that weren't saved yet. Keep working on them?")) { doc = d.doc; (d.notes ?? []).forEach((n) => notes.add(n)); }
-    else if (d && d.base !== version) localStorage.removeItem(DRAFT);
+    const k = loadDraft(localStorage, DRAFT, version, doc, "doc", DRAFT_SPEC, confirm, alert);
+    if (k) { doc = k.value; k.notes.forEach((n) => notes.add(n)); localStorage.setItem(DRAFT, draftJson(version, saved, "doc", doc, [...notes])); }
   } catch { /* ignore */ }
   sel = new URLSearchParams(location.search).get("id") ?? list()[0]?.id;
   renderList(); renderEditor(); state();
@@ -60,7 +61,7 @@ const dirty = () => JSON.stringify(doc) !== saved;
 let previewTimer, ready = false;
 function changed(note, { list: l = true, editor = false } = {}) {
   if (note) notes.add(note);
-  try { localStorage.setItem(DRAFT, JSON.stringify({ base: version, doc, notes: [...notes] })); } catch { /* ignore */ }
+  try { localStorage.setItem(DRAFT, draftJson(version, saved, "doc", doc, [...notes])); } catch { /* ignore */ }
   if (l) renderList();
   if (editor) renderEditor(); else problems();
   state();

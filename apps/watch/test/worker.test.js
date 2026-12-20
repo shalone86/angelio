@@ -36,11 +36,16 @@ test("errors let the app use the device voice", async () => {
 });
 
 test("sizes.json lists every video, song and picture size from R2, in a few list calls, cached", async () => {
-  const objects = { "audio/a-song.mp3": 1_951_807, "files/2023/07/a.mp4": 5_000_000, "files/2024/05/a.mp3": 900, "images/size/w600/2023/06/1.png": 40_000, "content/watch/library.json": 10 };
+  const objects = { "audio/a-song.mp3": 1_951_807, "files/2023/07/a.mp4": 5_000_000, "files/2024/05/a.mp3": 900, "images/size/w600/2023/06/1.png": 40_000, "studio/2026/12/click-along-a.json": 777, "content/watch/library.json": 10 };
   const MEDIA = { calls: 0, async list({ prefix }) { this.calls++; return { truncated: false, objects: Object.entries(objects).filter(([k]) => k.startsWith(prefix)).map(([key, size]) => ({ key, size })) }; } };
   const r = await call({ MEDIA }, "/data/sizes.json");
-  assert.deepEqual(await r.json(), { "files/2023/07/a.mp4": 5_000_000, "files/2024/05/a.mp3": 900, "images/size/w600/2023/06/1.png": 40_000, "audio/a-song.mp3": 1_951_807 });
-  assert.equal(MEDIA.calls, 3);
+  assert.deepEqual(await r.json(), { "files/2023/07/a.mp4": 5_000_000, "files/2024/05/a.mp3": 900, "images/size/w600/2023/06/1.png": 40_000, "audio/a-song.mp3": 1_951_807, "studio/2026/12/click-along-a.json": 777 });
+  assert.equal(MEDIA.calls, 4);
   await call({ MEDIA }, "/data/sizes.json");
-  assert.equal(MEDIA.calls, 3, "the second ask comes from the edge cache");
+  assert.equal(MEDIA.calls, 4, "the second ask comes from the edge cache");
+});
+
+test("a broken % in a media address is a 400, not a crash", async () => {
+  const r = await call({ MEDIA: { get: async () => null } }, "/media/%E0%A4%A");
+  assert.equal(r.status, 400);
 });

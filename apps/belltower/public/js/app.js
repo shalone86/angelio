@@ -358,7 +358,7 @@ function viewPlay(stageId) {
       next: opens ? { href: `#/play/${next.id}`, label: `${next.icon} ${next.name}` } : null,
     });
     if (starsById("guido") >= 2) learn("ut-do");
-    const h = hymnById(out.endless?.kind === "medley" ? out.rang.at(-1) : run.sing); // the whole verse of what they rang
+    const h = hymnById(out.endless?.kind === "medley" ? out.rang.slice(-1)[0] : run.sing); // the whole verse of what they rang
     const what = out.endless?.kind === "change" ? (out.rows ? `You rang ${out.rows} ${out.rows === 1 ? "row" : "rows"} of changes!` : "Ring a whole row in its new order, and it counts!")
       : out.endless?.kind === "medley" ? (out.hymns ? `You rang ${out.hymns} ${out.hymns === 1 ? "hymn" : "hymns"} in a row!` : "Ring a whole hymn, and it counts!")
       : h ? `You rang ${h.title}!` : "You rang the bells!";

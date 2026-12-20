@@ -18,7 +18,8 @@ permissions:
 
 jobs:
   deploy:
-    if: ${{ !startsWith(github.event.head_commit.message, 'Studio backup:') }}
+    # Only main goes live (a manual run of another branch is skipped); head_commit is null on a manual run, so that run passes the backup check.
+    if: ${{ github.ref == 'refs/heads/main' && !startsWith(github.event.head_commit.message || '', 'Studio backup:') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

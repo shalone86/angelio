@@ -110,7 +110,7 @@ export function parseSheet(text) {
   const lines = String(text ?? "").replace(/\r/g, "").split("\n");
   const meta = {}, sections = [];
   let cur = null;
-  const ensure = () => (cur ??= (sections.push({ name: "Song", kind: "song", lines: [] }), sections.at(-1)));
+  const ensure = () => (cur ??= (sections.push({ name: "Song", kind: "song", lines: [] }), sections.slice(-1)[0]));
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i].replace(/\t/g, "    ");
     if (!line.trim()) continue;
@@ -157,7 +157,7 @@ export function parseSheet(text) {
 /** The chords of a section in order (a chord held over several lines counts once). */
 function chordsOf(section) {
   const out = [];
-  for (const l of section.lines) for (const c of l.type === "chords" ? l.chords : l.chords.map((x) => x.chord)) if (out.at(-1) !== c) out.push(c);
+  for (const l of section.lines) for (const c of l.type === "chords" ? l.chords : l.chords.map((x) => x.chord)) if (out.slice(-1)[0] !== c) out.push(c);
   return out;
 }
 /** A section's vamp: "Loop:" if given, else its chords, shortened to the part that repeats. */
@@ -165,7 +165,7 @@ export function loopOf(section) {
   if (section.loop?.length) return section.loop;
   let ch = chordsOf(section);
   for (let n = 1; n <= ch.length / 2; n++) if (ch.length % n === 0 && ch.every((c, i) => c === ch[i % n])) { ch = ch.slice(0, n); break; }
-  if (ch.length > 2 && ch.at(-1) === ch[0]) ch = ch.slice(0, -1); // C G F Dm C: the last C starts the loop again
+  if (ch.length > 2 && ch.slice(-1)[0] === ch[0]) ch = ch.slice(0, -1); // C G F Dm C: the last C starts the loop again
   return ch;
 }
 /** One vamp per kind of section (Verses, Chorus, Bridge…), from the first section of that kind with chords. */
@@ -301,7 +301,7 @@ export function melodyAbc(melody, sectionLines, { key = "C", meter = [4, 4], tem
   // A chord on a held syllable (_) or past the words still goes on that note.
   const flats = usesFlats(key), sig = keySignature(key), bar = barLength(meter);
   const notes = [...melody].sort((a, b) => a[1] - b[1]);
-  const end = notes.length ? Math.ceil((notes.at(-1)[1] + notes.at(-1)[2]) / bar) * bar : bar;
+  const end = notes.length ? Math.ceil((notes.slice(-1)[0][1] + notes.slice(-1)[0][2]) / bar) * bar : bar;
   const music = [[]], words = [[]];
   let t = 0, ni = 0, state = {};
   const newBar = () => { state = {}; };
@@ -314,12 +314,12 @@ export function melodyAbc(melody, sectionLines, { key = "C", meter = [4, 4], tem
       parts.forEach((pn, k) => {
         const isFirst = first && k === 0, last = left - n === 0 && k === parts.length - 1;
         const head = isFirst && opts.chord ? `"${opts.chord.replace(/"/g, "")}"` : "";
-        music.at(-1).push(head + tok(isFirst) + pn + (opts.note && !last ? "-" : ""));
-        if (opts.note) words.at(-1).push(isFirst ? opts.word : "*");
+        music.slice(-1)[0].push(head + tok(isFirst) + pn + (opts.note && !last ? "-" : ""));
+        if (opts.note) words.slice(-1)[0].push(isFirst ? opts.word : "*");
       });
       first = false; left -= n; t += n;
       if (t % bar === 0) {
-        music.at(-1).push("|"); newBar();
+        music.slice(-1)[0].push("|"); newBar();
         if ((t / bar) % barsPerLine === 0 && t < end) { music.push([]); words.push([]); }
       }
     }

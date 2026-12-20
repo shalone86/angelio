@@ -381,7 +381,7 @@ export class Game {
       };
       const removeOne = async (el) => {
         if (busy || this.tray.a[i] <= 0) return;
-        el = el?.classList.contains("pc") && !el.classList.contains("incoming") ? el : [...tray.children].at(-1);
+        el = el?.classList.contains("pc") && !el.classList.contains("incoming") ? el : [...tray.children].slice(-1)[0];
         if (!el) return;
         busy = true;
         removed++;
@@ -593,7 +593,7 @@ export class Game {
     this.q(k, ".carry").innerHTML = this.carry[k];
     B.pop(this.q(k, ".carry .d"), 1.5);
     sfx.pop();
-    const rod = [...this.q(k, ".ta").children].at(-1);
+    const rod = [...this.q(k, ".ta").children].slice(-1)[0];
     rod?.classList.add("lifted");
     sfx.lift();
 

@@ -102,7 +102,9 @@ addEventListener("beforeunload", (e) => { if (changed()) e.preventDefault(); });
 function askKey(msg = "") { $("key").hidden = false; $("keyErr").textContent = msg; $("keyIn").focus(); }
 $("keyGo").onclick = () => { key = $("keyIn").value.trim(); store.set("angelio:admin", key); $("key").hidden = true; save(); };
 $("keyIn").onkeydown = (e) => { if (e.key === "Enter") $("keyGo").click(); };
+let loaded = false; // saving before a good load would replace his layout with an empty one
 async function save() {
+  if (!loaded) { $("status").textContent = "Couldn't load, reload first"; return; }
   if (!key) return askKey();
   $("status").textContent = "Saving…";
   try {
@@ -118,7 +120,7 @@ $("save").onclick = save;
 
 // ── start ──
 (async () => {
-  try { edits = await (await fetch("/api/candles/layout")).json(); } catch { edits = {}; }
+  try { const r = await fetch("/api/candles/layout"); const j = await r.json(); if (!r.ok || !j || typeof j !== "object" || Array.isArray(j)) throw new Error("bad"); edits = j; loaded = true; } catch { edits = {}; $("status").textContent = "Couldn't load, reload first"; }
   saved = JSON.stringify(edits);
   models = await loadModels();
   $("loading").remove();

@@ -44,7 +44,9 @@ export async function syncApi(request, url, env, now = Date.now()) {
     return json({ error: "Please try again." }, 503);
   }
 
-  const code = normalizeSyncCode(decodeURIComponent(m[1]));
+  let rawCode;
+  try { rawCode = decodeURIComponent(m[1]); } catch { return json({ error: NOT_FOUND }, 400); }
+  const code = normalizeSyncCode(rawCode);
   const method = request.method;
   if (!["GET", "POST", "DELETE"].includes(method)) return json({ error: "not found" }, 405);
   if (await tooMany(env, request, method === "GET" ? "read" : "write", now)) return slow();
