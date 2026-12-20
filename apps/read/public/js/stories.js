@@ -1,14 +1,14 @@
 // Read Aloud's Stories: short readings with questions, picked from Read Together's content (Studio → Read Together).
 // A reading becomes a story here when it has questions: its own (saved in the Studio), or a draft written for exactly its text
 // (hub/public/data/fluency-quiz.json: story-quiz.js decides). Only readings at the levels in STORY_GRADE are shown, and each
-// level of Read Together belongs to one Read Aloud grade: 1st grade first (Read Aloud's grade 3), the others come later.
+// level of Read Together belongs to one Read Aloud grade: levels 2 to 4 are 1st grade (Read Aloud's grade 3), 5 and 6 are 2nd grade (4); the others come later.
 // Loading follows content.js: the copy saved on this device last time (works offline), else the hub's files, waited for briefly
 // on a first visit; a fresher copy found later is saved for next time and onStoriesFresh() can redraw the home page.
 // The hub's files are on the same site (angelio.org/api/content/fluency, /data/fluency.json, /data/fluency-quiz.json).
 import { pickQuiz, cleanQuiz } from "./story-quiz.js";
 
 /** Read Together level → Read Aloud grade id (3 = 1st grade). A level not listed is not shown here yet. */
-export const STORY_GRADE = { 2: 3, 3: 3, 4: 3 };
+export const STORY_GRADE = { 2: 3, 3: 3, 4: 3, 5: 4, 6: 4 };
 export const STORIES = [];
 const STORE = "angelio:read-stories";
 

@@ -1,29 +1,557 @@
 {
-  "l2-chicks": { "text": "0019ed90038f32", "quiz": [
-    {"q":"Where did Chad find the lost chick?","choices":["In the pen","In the mud","In the barn"],"answer":1,"skill":"who-where"},
-    {"q":"What did Chad do first?","choices":["He hugged the chick","He ran and yelled","He checked the chicks"],"answer":2,"skill":"sequence"},
-    {"q":"Why did Chad run and yell?","choices":["One chick was missing","The chicks were hungry","It started to rain"],"answer":0,"skill":"why"},
-    {"q":"How did Chad feel when he found the chick?","choices":["Mad at the chick","Happy to find it","Sad and tired"],"answer":1,"skill":"infer"}
-  ] },
-  "l2-splash": { "text": "1b19a8d2004881", "quiz": [
-    {"q":"Where did Chip sit at the start?","choices":["On a log","On the bank","On a rock"],"answer":0,"skill":"who-where"},
-    {"q":"Why did Chip yell for help?","choices":["He could not swim","A big fish swam up","The log was gone"],"answer":1,"skill":"why"},
-    {"q":"What did Chip do last?","choices":["He jumped off the log","He sat on the log","He got to the bank"],"answer":2,"skill":"sequence"},
-    {"q":"What is this story mostly about?","choices":["A frog who can not swim","A fish that sits on logs","A frog gets away"],"answer":2,"skill":"main"}
-  ] },
-  "l3-lake": { "text": "0fef88720f6207", "quiz": [
-    {"q":"Who got the fish in the net?","choices":["Mike","Jane","Dad"],"answer":2,"skill":"who-where"},
-    {"q":"Why did Mike tug and tug?","choices":["His hat fell off","A fish bit the line","Jane said to stop"],"answer":1,"skill":"why"},
-    {"q":"What happened last?","choices":["They took the fish home","They went to the lake","A fish bit the line"],"answer":0,"skill":"sequence"}
-  ] },
-  "l4-rainy": { "text": "07325c079cae6a", "quiz": [
-    {"q":"Why could Dean not play at the beach?","choices":["It rained and rained","Mom said no","The beach was far"],"answer":0,"skill":"why"},
-    {"q":"What happened last?","choices":["Dean felt sad","Mom got a pen","Dean said he likes rain"],"answer":2,"skill":"sequence"},
-    {"q":"What is this story mostly about?","choices":["A fun day at the beach","A rainy day turns out fun","A boy who is always sad"],"answer":1,"skill":"main"}
-  ] },
-  "l4-seed": { "text": "1e1b940070652b", "quiz": [
-    {"q":"Where did Dean put the seed?","choices":["In a cup","In a pot","In a box"],"answer":1,"skill":"who-where"},
-    {"q":"What came up first?","choices":["A red rose","A bud","A green leaf"],"answer":2,"skill":"sequence"},
-    {"q":"What is this story mostly about?","choices":["Dean grows a rose","Dean buys a red rose","Dean loses his pot"],"answer":0,"skill":"main"}
-  ] }
+  "l2-chicks": {
+    "text": "0019ed90038f32",
+    "quiz": [
+      {
+        "q": "Where did Chad find the lost chick?",
+        "choices": [
+          "In the pen",
+          "In the mud",
+          "In the barn"
+        ],
+        "answer": 1,
+        "skill": "who-where"
+      },
+      {
+        "q": "What did Chad do first?",
+        "choices": [
+          "He hugged the chick",
+          "He ran and yelled",
+          "He checked the chicks"
+        ],
+        "answer": 2,
+        "skill": "sequence"
+      },
+      {
+        "q": "Why did Chad run and yell?",
+        "choices": [
+          "One chick was missing",
+          "The chicks were hungry",
+          "It started to rain"
+        ],
+        "answer": 0,
+        "skill": "why"
+      },
+      {
+        "q": "How did Chad feel when he found the chick?",
+        "choices": [
+          "Mad at the chick",
+          "Happy to find it",
+          "Sad and tired"
+        ],
+        "answer": 1,
+        "skill": "infer"
+      }
+    ]
+  },
+  "l2-splash": {
+    "text": "1b19a8d2004881",
+    "quiz": [
+      {
+        "q": "Where did Chip sit at the start?",
+        "choices": [
+          "On a log",
+          "On the bank",
+          "On a rock"
+        ],
+        "answer": 0,
+        "skill": "who-where"
+      },
+      {
+        "q": "Why did Chip yell for help?",
+        "choices": [
+          "He could not swim",
+          "A big fish swam up",
+          "The log was gone"
+        ],
+        "answer": 1,
+        "skill": "why"
+      },
+      {
+        "q": "What did Chip do last?",
+        "choices": [
+          "He jumped off the log",
+          "He sat on the log",
+          "He got to the bank"
+        ],
+        "answer": 2,
+        "skill": "sequence"
+      },
+      {
+        "q": "What is this story mostly about?",
+        "choices": [
+          "A frog who can not swim",
+          "A fish that sits on logs",
+          "A frog gets away"
+        ],
+        "answer": 2,
+        "skill": "main"
+      }
+    ]
+  },
+  "l3-lake": {
+    "text": "0fef88720f6207",
+    "quiz": [
+      {
+        "q": "Who got the fish in the net?",
+        "choices": [
+          "Mike",
+          "Jane",
+          "Dad"
+        ],
+        "answer": 2,
+        "skill": "who-where"
+      },
+      {
+        "q": "Why did Mike tug and tug?",
+        "choices": [
+          "His hat fell off",
+          "A fish bit the line",
+          "Jane said to stop"
+        ],
+        "answer": 1,
+        "skill": "why"
+      },
+      {
+        "q": "What happened last?",
+        "choices": [
+          "They took the fish home",
+          "They went to the lake",
+          "A fish bit the line"
+        ],
+        "answer": 0,
+        "skill": "sequence"
+      }
+    ]
+  },
+  "l4-rainy": {
+    "text": "07325c079cae6a",
+    "quiz": [
+      {
+        "q": "Why could Dean not play at the beach?",
+        "choices": [
+          "It rained and rained",
+          "Mom said no",
+          "The beach was far"
+        ],
+        "answer": 0,
+        "skill": "why"
+      },
+      {
+        "q": "What happened last?",
+        "choices": [
+          "Dean felt sad",
+          "Mom got a pen",
+          "Dean said he likes rain"
+        ],
+        "answer": 2,
+        "skill": "sequence"
+      },
+      {
+        "q": "What is this story mostly about?",
+        "choices": [
+          "A fun day at the beach",
+          "A rainy day turns out fun",
+          "A boy who is always sad"
+        ],
+        "answer": 1,
+        "skill": "main"
+      }
+    ]
+  },
+  "l4-seed": {
+    "text": "1e1b940070652b",
+    "quiz": [
+      {
+        "q": "Where did Dean put the seed?",
+        "choices": [
+          "In a cup",
+          "In a pot",
+          "In a box"
+        ],
+        "answer": 1,
+        "skill": "who-where"
+      },
+      {
+        "q": "What came up first?",
+        "choices": [
+          "A red rose",
+          "A bud",
+          "A green leaf"
+        ],
+        "answer": 2,
+        "skill": "sequence"
+      },
+      {
+        "q": "What is this story mostly about?",
+        "choices": [
+          "Dean grows a rose",
+          "Dean buys a red rose",
+          "Dean loses his pot"
+        ],
+        "answer": 0,
+        "skill": "main"
+      }
+    ]
+  },
+  "l5-storm-farm": {
+    "text": "127f04993df26f",
+    "quiz": [
+      {
+        "q": "Where are Vince and Grace?",
+        "choices": [
+          "At the park",
+          "At the farm",
+          "At church"
+        ],
+        "answer": 1,
+        "skill": "who-where"
+      },
+      {
+        "q": "Why did they get the pigs and the cow in the barn?",
+        "choices": [
+          "A storm was near",
+          "It was time to eat",
+          "The barn was new"
+        ],
+        "answer": 0,
+        "skill": "why"
+      },
+      {
+        "q": "What happened last?",
+        "choices": [
+          "The sky turns dark",
+          "Rain falls",
+          "They let the cows out"
+        ],
+        "answer": 2,
+        "skill": "sequence"
+      },
+      {
+        "q": "What is this story mostly about?",
+        "choices": [
+          "A pig gets lost",
+          "A storm at the farm",
+          "A day with no rain"
+        ],
+        "answer": 1,
+        "skill": "main"
+      }
+    ]
+  },
+  "l5-girl-church": {
+    "text": "1ce99839a782e6",
+    "quiz": [
+      {
+        "q": "Who went to church with Gail?",
+        "choices": [
+          "Mom",
+          "Dad",
+          "Gran"
+        ],
+        "answer": 0,
+        "skill": "who-where"
+      },
+      {
+        "q": "What did Gail do after she heard the bells?",
+        "choices": [
+          "Got a new skirt",
+          "Went to the farm",
+          "Put a coin in the box"
+        ],
+        "answer": 2,
+        "skill": "sequence"
+      },
+      {
+        "q": "How did Gail feel at the end?",
+        "choices": [
+          "Mad",
+          "Glad",
+          "Sad"
+        ],
+        "answer": 1,
+        "skill": "infer"
+      },
+      {
+        "q": "What is this story mostly about?",
+        "choices": [
+          "Gail goes to church",
+          "Gail gets a new purse",
+          "Gail loses a coin"
+        ],
+        "answer": 0,
+        "skill": "main"
+      }
+    ]
+  },
+  "l5-mouse": {
+    "text": "036400f6995e0b",
+    "quiz": [
+      {
+        "q": "Where does the mouse sit?",
+        "choices": [
+          "In a big barn",
+          "In a shoe",
+          "In a small house"
+        ],
+        "answer": 2,
+        "skill": "who-where"
+      },
+      {
+        "q": "Why did Mark run to the stairs?",
+        "choices": [
+          "He heard a sound",
+          "He was late",
+          "Mom called him"
+        ],
+        "answer": 0,
+        "skill": "why"
+      },
+      {
+        "q": "What happened last?",
+        "choices": [
+          "The mouse got out",
+          "Mark put it in its house",
+          "Mark heard a sound"
+        ],
+        "answer": 1,
+        "skill": "sequence"
+      },
+      {
+        "q": "What is this story mostly about?",
+        "choices": [
+          "A cat gets a mouse",
+          "Mark gets a new pet",
+          "A pet mouse gets out"
+        ],
+        "answer": 2,
+        "skill": "main"
+      }
+    ]
+  },
+  "l5-toy": {
+    "text": "13180033484129",
+    "quiz": [
+      {
+        "q": "Who is Joy's pal?",
+        "choices": [
+          "Mark",
+          "Troy",
+          "Gail"
+        ],
+        "answer": 1,
+        "skill": "who-where"
+      },
+      {
+        "q": "Why was Joy sad?",
+        "choices": [
+          "The car was hurt",
+          "Troy went home",
+          "The hill was too big"
+        ],
+        "answer": 0,
+        "skill": "why"
+      },
+      {
+        "q": "What happened after the car hit a rock?",
+        "choices": [
+          "They went down a hill",
+          "Joy got a new car",
+          "Troy fixed the car"
+        ],
+        "answer": 2,
+        "skill": "sequence"
+      },
+      {
+        "q": "How did Joy feel at the end?",
+        "choices": [
+          "Happy",
+          "Sad",
+          "Mad"
+        ],
+        "answer": 0,
+        "skill": "infer"
+      }
+    ]
+  },
+  "l6-lost-mitten": {
+    "text": "0d0af3084905b7",
+    "quiz": [
+      {
+        "q": "Where was the mitten?",
+        "choices": [
+          "In his pocket",
+          "Under the kitten",
+          "In his basket"
+        ],
+        "answer": 1,
+        "skill": "who-where"
+      },
+      {
+        "q": "Why did the kitten sit on the mitten?",
+        "choices": [
+          "It was a good bed",
+          "It wanted to play",
+          "It was hiding from Mom"
+        ],
+        "answer": 0,
+        "skill": "why"
+      },
+      {
+        "q": "What happened last?",
+        "choices": [
+          "Marco saw the kitten",
+          "Marco looked in his basket",
+          "Mom made a new mitten"
+        ],
+        "answer": 2,
+        "skill": "sequence"
+      },
+      {
+        "q": "How did Marco feel when he found the mitten?",
+        "choices": [
+          "Mad at the kitten",
+          "He thought it was funny",
+          "Sad and upset"
+        ],
+        "answer": 1,
+        "skill": "infer"
+      }
+    ]
+  },
+  "l6-mass-helper": {
+    "text": "09d8e4c95f9e5e",
+    "quiz": [
+      {
+        "q": "Who is the altar helper?",
+        "choices": [
+          "Peter",
+          "Dad",
+          "The priest"
+        ],
+        "answer": 0,
+        "skill": "who-where"
+      },
+      {
+        "q": "Why does Peter step slowly?",
+        "choices": [
+          "He is very sleepy",
+          "His robe is too long",
+          "He is holding the candle"
+        ],
+        "answer": 2,
+        "skill": "why"
+      },
+      {
+        "q": "What happened after Mass?",
+        "choices": [
+          "Peter put on a robe",
+          "The priest thanked Peter",
+          "Peter lit the candle"
+        ],
+        "answer": 1,
+        "skill": "sequence"
+      },
+      {
+        "q": "How did Mom and Dad feel?",
+        "choices": [
+          "Proud",
+          "Upset",
+          "Sleepy"
+        ],
+        "answer": 0,
+        "skill": "infer"
+      }
+    ]
+  },
+  "l6-garden": {
+    "text": "0cf571ed6ff41c",
+    "quiz": [
+      {
+        "q": "Who helps Grandpa water the garden?",
+        "choices": [
+          "Mom",
+          "Peter",
+          "Monica"
+        ],
+        "answer": 2,
+        "skill": "who-where"
+      },
+      {
+        "q": "What happened first?",
+        "choices": [
+          "Grandpa planted carrots",
+          "They made a cake",
+          "Monica saw a sprout"
+        ],
+        "answer": 0,
+        "skill": "sequence"
+      },
+      {
+        "q": "Why does Monica look at the garden every morning?",
+        "choices": [
+          "To pick a carrot",
+          "To find green sprouts",
+          "To see the kitten"
+        ],
+        "answer": 1,
+        "skill": "why"
+      },
+      {
+        "q": "What is this story mostly about?",
+        "choices": [
+          "A trip to the shop",
+          "A kitten gets lost",
+          "A garden with Grandpa"
+        ],
+        "answer": 2,
+        "skill": "main"
+      }
+    ]
+  },
+  "l6-bubble": {
+    "text": "163d68fa081cf2",
+    "quiz": [
+      {
+        "q": "Where did the bubble float?",
+        "choices": [
+          "Up to the top",
+          "Down to the pond",
+          "Into the bottle"
+        ],
+        "answer": 0,
+        "skill": "who-where"
+      },
+      {
+        "q": "What did Tasha do after the pop?",
+        "choices": [
+          "Went to bed",
+          "Filled her bottle again",
+          "Gave the bottle away"
+        ],
+        "answer": 1,
+        "skill": "sequence"
+      },
+      {
+        "q": "Why is Tasha jumping and clapping?",
+        "choices": [
+          "She is cold",
+          "She wants to go home",
+          "She likes the big bubble"
+        ],
+        "answer": 2,
+        "skill": "infer"
+      },
+      {
+        "q": "What is this story mostly about?",
+        "choices": [
+          "Tasha has fun with bubbles",
+          "Tasha loses her bottle",
+          "Tasha gets a kitten"
+        ],
+        "answer": 0,
+        "skill": "main"
+      }
+    ]
+  }
 }

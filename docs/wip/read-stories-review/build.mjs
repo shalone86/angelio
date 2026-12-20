@@ -10,7 +10,7 @@ const here = path.dirname(new URL(import.meta.url).pathname), repo = path.resolv
 const put = (f, data) => { fs.mkdirSync(path.dirname(path.join(out, f)), { recursive: true }); fs.writeFileSync(path.join(out, f), data); };
 const read = (f) => fs.readFileSync(path.join(repo, f));
 const fluency = JSON.parse(read("hub/public/data/fluency.json")), drafts = JSON.parse(read("hub/public/data/fluency-quiz.json"));
-const stories = Object.entries(drafts).map(([id, d]) => { const p = fluency.passages.find((x) => x.id === id); return { id, title: p.title, level: p.level, pages: p.pages, quiz: d.quiz }; });
+const stories = Object.entries(drafts).map(([id, d]) => { const p = fluency.passages.find((x) => x.id === id); return { id, title: p.title, level: p.level, pages: p.pages, quiz: d.quiz }; }).filter((s) => s.level >= 5 && s.level <= 6).sort((a, b) => a.level - b.level); // this round: 2nd grade
 put("stories.json", JSON.stringify(stories, null, 1));
 put("names.json", fs.readFileSync(path.join(here, "names.json")));
 const css = read("docs/wip/usher-review/index.html").toString().match(/<style>([\s\S]*?)<\/style>/)[1];
