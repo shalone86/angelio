@@ -14,8 +14,8 @@ import { APP_GRADES } from "./grades.js";
 const ALL_GRADES = [
   { n: 1, title: "PreK", emoji: "🐣", blurb: "Big and little letters and all 26 letter sounds, then first sounds, rhymes and beats.",
     levels: ["Letters and their sounds", "Listening for sounds"] },
-  { n: 2, title: "Kindergarten", emoji: "🦊", blurb: "Short vowels one at a time, blending and building words, -ck, sh ch th, two words in one, adding -s, and little sentences.",
-    levels: ["Short a, i, o: blend and build", "Short u and e, and more"] },
+  { n: 2, title: "Kindergarten", emoji: "🦊", blurb: "Blending and building words, short vowels one at a time, -ck, sh ch th, two words in one, adding -s, and little sentences.",
+    levels: ["Blend and build, then short a, i, o", "Short u and e, and more"] },
   { n: 3, title: "1st Grade", emoji: "🦉", blurb: "Blends at the start and end, two-part words, and the endings -ing, -er, -ed, -es and -ly.",
     levels: ["Blends", "Two-part words and endings"] },
   { n: 4, title: "2nd Grade", emoji: "🦅", blurb: "Long vowels (magic e, ai, ee, oa, igh, y), bossy r, oi and ou, soft c and g, silent letters, tch and dge.",
@@ -107,11 +107,13 @@ export const allStages = () => [
   { id: "p-first-sounds", grade: 1, level: 2, type: "first", title: "First Sounds", emoji: "👂" },
   { id: "p-rhymes", grade: 1, level: 2, type: "rhyme", title: "Rhyme Time", emoji: "🎵" },
   { id: "p-beats", grade: 1, level: 2, type: "beats", title: "Clap the Beats", emoji: "🥁" },
-  // Kindergarten: short vowels one at a time (phonics.js), then blend and build any short-vowel word
-  { id: "k-sight", grade: 2, level: 1, type: "sight", title: "Meet the and a", emoji: "👋", before: "k-short-a" },
-  ...withHearts(phonics(2, 1)),
+  // Kindergarten: blending and building come first (PreK taught every letter's sound, so a child can already blend
+  // c-a-t), because every short-vowel lesson after them says "Sound it out!". Then short vowels one at a time (phonics.js).
+  // The order lives here, not in the Studio's saved lessons, so it holds whatever the Studio copy says.
   { id: "k-blend", grade: 2, level: 1, type: "blend", title: "Blend It!", emoji: "🧩" },
   { id: "k-build", grade: 2, level: 1, type: "build", title: "Build It!", emoji: "🏗️" },
+  { id: "k-sight", grade: 2, level: 1, type: "sight", title: "Meet the and a", emoji: "👋", before: "k-short-a" },
+  ...withHearts(phonics(2, 1)),
   ...withHearts(phonics(2, 2)),
   // 1st to 5th grade (Read Aloud): phonics.js, two levels each
   ...[3, 4, 5, 6, 7].flatMap((g) => [...phonics(g, 1), ...phonics(g, 2)]),

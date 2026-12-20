@@ -239,8 +239,8 @@ export const LEVELS = [
   },
   {
     id: "g3-y-to-i", grade: 5, level: 1, kind: "rule", title: "Change y to i", emoji: "🍓",
-    teach: "Consonant + <b>y</b>? Change the y to <b>i</b> before -es or -ed: bab<b>y</b> → bab<b>ies</b>, cr<b>y</b> → cr<b>ied</b>. A vowel + y keeps the y: toy<b>s</b>.",
-    say: "When a word ends with a consonant and then y, change the y to i before you add e, s, or e, d. Baby, babies. Cry, cried. But a vowel and then y keeps its y: toy, toys.",
+    teach: "The vowels are <b>a e i o u</b>; every other letter is a <b>consonant</b>. Consonant + <b>y</b>? Change the y to <b>i</b> before -es or -ed: bab<b>y</b> → bab<b>ies</b>, cr<b>y</b> → cr<b>ied</b>. A vowel + y keeps the y: toy<b>s</b>.",
+    say: "The vowels are a, e, i, o, and u. Every other letter is a consonant. When a word ends with a consonant and then y, change the y to i before you add e, s, or e, d. Baby, babies. Cry, cried. But a vowel and then y keeps its y: toy, toys.",
     words: [["babies", "baby", "es", "👶👶", ["babys", "babyes"]], ["puppies", "puppy", "es", "🐶🐶", ["puppys", "puppyes"]], ["berries", "berry", "es", "🍓🍓", ["berrys", "berryes"]],
       ["bunnies", "bunny", "es", "🐰🐰", ["bunnys", "bunnyes"]], ["flies", "fly", "es", "🪰🪰", ["flys", "flyes"]], ["cried", "cry", "ed", "😢", ["cryed", "cryd"]],
       ["fried", "fry", "ed", "🍳", ["fryed", "fryd"]], ["toys", "toy", "s", "🧸🧸", ["toies", "toyes"]], ["keys", "key", "s", "🔑🔑", ["keies", "kees"]], ["played", "play", "ed", "🛝", ["plaied", "playd"]]],

@@ -353,3 +353,10 @@ test("f to ves: no foil is itself an accepted plural, and every foil is wrong", 
     const word = c.word ?? c; if (word !== q.answer) assert.ok(!ACCEPTED.has(word) || word === q.answer, `${q.answer}: choice ${word}`);
   }
 });
+
+test("Change y to i: the card says what vowels and consonants are (shown and spoken) before it uses them", () => {
+  const l = LEVELS.find((x) => x.id === "g3-y-to-i");
+  assert.match(l.teach, /vowels are <b>a e i o u<\/b>; every other letter is a <b>consonant<\/b>/);
+  assert.match(l.say, /vowels are a, e, i, o, and u\. Every other letter is a consonant/);
+  assert.ok(l.teach.indexOf("consonant</b>") < l.teach.indexOf("Consonant + "), "defined before the rule uses it");
+});
