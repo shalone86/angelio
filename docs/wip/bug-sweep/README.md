@@ -1,7 +1,7 @@
 # Whole-site bug sweep (Dec 20, 2026)
 
-**Status:** all eight areas reviewed and fixed on `claude/intelligent-mendel-zw4z4h` (all 24 suites pass; every app and key hub page loads clean at phone size; Match, Procession, Bell Tower and Mass Usher each played to the finish screen, alone and together). Not on main yet.
-**Next step:** his go-ahead for main. `workshop/` was not covered.
+**Status:** all eight areas reviewed and fixed; **on main** (`f3fbaa7c`, Dec 20). Kitchen's streak cheer (his pick) is on the branch, waiting for his go-ahead.
+**Next step:** his calls below. `workshop/` was not covered.
 
 Each area's findings: `kit.md` · `hub-pages.md` · `hub-server-studio.md` · `games-a.md` · `games-b.md` · `math-apps.md` · `reading-apps.md` · `watch.md`.
 
@@ -35,9 +35,8 @@ Each area's findings: `kit.md` · `hub-pages.md` · `hub-server-studio.md` · `g
 
 ## Needs his call (not changed)
 
-- **Kitchen ×2/×3 badge adds no points.** Make it count, or drop the badge?
 - **Studio:** change "climb" to `c|l|i:eye|mb` in the Studio too if his saved lessons have it (the repo is only the fallback).
-- **Spell:** rule "after an s it's -sion" sits with the word "question".
+- **Spell:** rule "after an s it's -sion" sits with the word "question" (he wasn't sure, Dec 20: left as is).
 - **Reading sounds:** "read"/"bow" (two ways to say), "few"/"new" sound out as "foo"/"noo", "q" first-sound offers c/k.
 - **Server, low risk:** two Studio saves in the same second can lose one; Stripe can undo a manual revoke; nightly backup stops on one corrupt document; anyone can use up the daily voice allowance.
 - **Two tabs of the same app** can overwrite each other's progress.
