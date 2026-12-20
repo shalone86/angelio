@@ -467,6 +467,8 @@
         a.pose(s.pose, clamp((t - s.poseAt) / 0.35), s.walk, idle, s.prev);
         const sway = still || a.spec.head === false ? 0 : 1;
         if (a.setHead) a.setHead(s.head[0] + sway * Math.sin(idle * 0.5 + a.group.id) * 0.03, s.head[1] + sway * Math.sin(idle * 0.31 + a.group.id * 1.7) * 0.07);   // and a tiny slow sway, so nobody is a statue
+        // a blink every 3 to 5 seconds, each person at his own moment (a pure function of the clock)
+        if (a.blink) { const every = 3.2 + (a.group.id % 7) * 0.3, p = (idle + a.group.id * 1.37) % every; a.blink(still ? 0 : p < 0.09 ? p / 0.09 : p < 0.2 ? 1 : p < 0.3 ? 1 - (p - 0.2) / 0.1 : 0); }
         if (a.censer) (a.smoke ??= smoke(THREE, a)).tick(t);          // incense from his censer
       }
       // glows always face the camera
@@ -680,6 +682,33 @@
     const lieMinZ = lie ? (torsoZs.length ? Math.min(...torsoZs) : Math.min(...frames[0].map((c) => c[2]))) : -Infinity;
     const haloCol = opts.halo === true ? "#ffd75e" : typeof opts.halo === "string" ? opts.halo.toLowerCase() : null;
     let haloGlowAdded = false;
+    // His eyes get a white shine and a lid that blinks (his picks on the eye page, Dec 20): flat pieces smaller than a
+    // voxel, just in front of the eye, riding on the head. Flat planes with a depth nudge, so no edge shows and nothing flickers.
+    const lids = [], plane = new THREE.PlaneGeometry(1, 1), eyeCol = String(opts.eyes || "").toLowerCase();
+    const flatMat = (c, n, basic) => new THREE[basic ? "MeshBasicMaterial" : "MeshLambertMaterial"]({ color: c, polygonOffset: true, polygonOffsetFactor: -2 * n, polygonOffsetUnits: -2 * n });
+    function eyeParts(cells, split, mesh) {
+      if (!eyeCol) return;
+      const topAll = Math.max(...cells.map((c) => c[1])), big = tall > 12 ? 2 : 1, low = (c) => String(c[3]).toLowerCase();
+      const ec = cells.filter((c) => low(c) === eyeCol && c[1] > topAll - 7 * big);
+      if (!ec.length || ec.length > 4 * big * big) return;
+      const zf = Math.max(...ec.map((c) => c[2])), front = ec.filter((c) => c[2] === zf).sort((a, b) => a[0] - b[0]), groups = [];
+      for (const c of front) { const g = groups[groups.length - 1]; if (g && c[0] - g[g.length - 1][0] <= 1) g.push(c); else groups.push([c]); }
+      if (groups.length !== 2) return;
+      const ymid = front.reduce((a, c) => a + c[1], 0) / front.length, xmid = front.reduce((a, c) => a + c[0], 0) / front.length;
+      const near = cells.filter((c) => c[2] === zf && low(c) !== eyeCol && Math.abs(c[1] - ymid) < big).sort((a, b) => Math.abs(a[0] - xmid) - Math.abs(b[0] - xmid))[0];
+      const lidCol = new THREE.Color(near ? near[3] : "#e0b080").multiplyScalar(0.86);
+      const host = split ? mesh.userData.headPivot : mesh, oy = split ? split.neck : 0, oz = split ? split.mid : 0;
+      for (const g of groups) {
+        const xs = g.map((c) => c[0]), ys = g.map((c) => c[1]), x0 = Math.min(...xs) - 0.5, y0 = Math.min(...ys) - 0.5, w = Math.max(...xs) + 0.5 - x0, h = Math.max(...ys) + 0.5 - y0, z = (zf + 0.5 - oz) * V;
+        const shine = new THREE.Mesh(plane, flatMat("#ffffff", 1, true)); shine.scale.set(0.3 * w * V, 0.3 * h * V, 1); shine.position.set((x0 + 0.72 * w) * V, (y0 + 0.74 * h - oy) * V, z + 0.01 * V);
+        const lid = new THREE.Mesh(plane, flatMat(lidCol, 2)); lid.position.set((x0 + w / 2) * V, 0, z + 0.02 * V); lid.visible = false;
+        lid.userData = { top: (y0 + h - oy) * V, w: w * V, h: h * V };
+        for (const o of [shine, lid]) { o.userData.ignoreBounds = true; host.add(o); }
+        lids.push(lid);
+      }
+    }
+    /** Blink: k 0 (open) to 1 (shut); the lid comes down from the top of the eye and covers the shine. */
+    function blink(k) { for (const l of lids) { const u = l.userData; l.visible = k > 0.02; if (l.visible) { l.scale.set(u.w, u.h * k, 1); l.position.y = u.top - u.h * k / 2; } } }
     const build = (f0, i) => {
       // his #00FF00 voxel is the hand: drawn in the skin color three.mjs gives it (c[4]), else the nearest other voxel's
       const isHand = (c) => String(c[3]).toLowerCase() === HAND, hand = f0.filter(isHand), rest = f0.filter((c) => !isHand(c));
@@ -710,6 +739,7 @@
         split.head.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, (y - split.neck) * V, (z - split.mid) * V); hm.setMatrixAt(j, m4); hm.setColorAt(j, col.set(c)); });
         hm.castShadow = true; hm.receiveShadow = true; piv.add(hm); mesh.add(piv); mesh.userData.headPivot = piv; piv.userData.y = split.neck * V; piv.userData.lift = split.lift * V;
       }
+      if (!lie) eyeParts(drawCells, split, mesh);
       if (hand.length) mesh.userData.hand = [0, 1, 2].map((k) => hand.reduce((a, c) => a + c[k], 0) / hand.length * V);
       const cen = f0.find((c) => c[5] === 1);                         // his censer voxel (three.mjs marks it): the smoke's source
       if (cen) mesh.userData.censer = [cen[0] * V, (cen[1] + 0.6) * V, cen[2] * V];
@@ -781,7 +811,7 @@
     const censer = cens.length ? new THREE.Vector3(...[0, 1, 2].map((k) => cens.reduce((a, c) => a + c[k], 0) / cens.length)) : null;
     /** Turn only the head: rx tips it (minus looks up, plus bows), ry turns it (plus is to his own left). */
     function setHead(rx, ry) { for (const m of all) { const p = m.userData.headPivot; if (p) { p.rotation.set(rx, ry, 0); p.position.y = p.userData.y + (rx > 0 ? Math.sin(rx) * p.userData.lift : 0); } } }
-    return { group, pose, head, setHead, hand: handSpot, standIn: false, label: name, censer, V };
+    return { group, pose, head, setHead, blink: lids.length ? blink : null, hand: handSpot, standIn: false, label: name, censer, V };
   }
 
   // Incense smoke (like the Candle Rack game's): soft gray-white puffs rise from a censer, spread and fade. Worked out from
