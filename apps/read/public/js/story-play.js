@@ -1,4 +1,4 @@
-// Playing a Story: read it page by page (tap any word to hear it, or "Read it to me"), then 3 or 4 questions, one at a time:
+// Playing a Story: read it page by page (tap any word: it splits into its sounds and is sounded out, like Read Together; see tapword.js, or "Read it to me"), then 3 or 4 questions, one at a time:
 // the question is said out loud, three big answers to tap (each with its own 🔊), "Look back at the story" any time.
 // A wrong tap is kind and lets them try again; after two misses the answer shows, with the sentence from the story that tells
 // it when that is easy to find (stories.js clueFor). Stars come from the questions answered right the first time.
@@ -10,12 +10,38 @@ import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
 import { esc, nextButton, markDot, showFinish, wireVoiceToggle } from "./kit/ui.js";
 import { clueFor } from "./stories.js";
 import { starsFor } from "./reading.js";
-
-const LETTERS_ONLY = /[^A-Za-z']/g;
+import { look, soundOutWord, stopWord } from "./tapword.js";
 
 /** One page of the story as tappable words. */
 export function pageHtml(text) {
   return `<p class="sentence story-text" lang="en">${text.split(/\s+/).map((w, i) => `<button type="button" class="sw" data-own-sound data-w="${i}">${esc(w)}</button>`).join(" ")}</p>`;
+}
+
+/** The tapped word, in a tray under the text (the story above stays where it is): its sounds as big chunks that light up as they are said, then the word;
+ * a heart word says itself whole with a ❤️; ✕ closes it. Tapping a chunk says just that sound. */
+export function showWord(tray, lk, close) {
+  const say = () => soundOutWord(lk, (n) => {
+    tray.querySelectorAll(".wt-ch").forEach((c, i) => c.classList.toggle("on", n === i));
+    tray.querySelector(".wt-whole")?.classList.toggle("on", n === -1);
+  });
+  const chunks = lk.kind === "chunks";
+  tray.hidden = false;
+  tray.innerHTML = `
+    <div class="wt-word" role="group" aria-label="${esc(lk.word)}${chunks ? ", in sounds" : ""}">
+      ${chunks ? lk.parts.map((c, i) => `<button type="button" class="wt-ch${c.silent ? " silent" : ""}" data-own-sound data-c="${i}" aria-label="${c.silent ? "quiet " : ""}${esc(c.t)}${c.silent ? "" : `, says ${esc(c.s)}`}">${esc(c.t)}</button>`).join("")
+        : `<span class="wt-whole${lk.kind === "heart" ? " heart" : ""}">${esc(lk.word)}</span>`}
+    </div>
+    ${lk.kind === "heart" ? `<p class="wt-tip">❤️ A word we just know!</p>` : chunks ? `<p class="wt-tip">Tap a sound to hear it.</p>` : ""}
+    <div class="wt-btns"><button type="button" class="btn small" data-own-sound data-wt-say>🔊 ${chunks ? "Sound it out" : "Say it"}</button><button type="button" class="icon-btn wt-x" data-own-sound data-wt-x aria-label="Close">✕</button></div>`;
+  tray.querySelector("[data-wt-say]").onclick = say;
+  tray.querySelector("[data-wt-x]").onclick = close;
+  tray.querySelectorAll(".wt-ch").forEach((b) => b.onclick = () => {
+    const c = lk.parts[+b.dataset.c];
+    if (!c || c.silent) return;
+    stopWord(); b.classList.add("on");
+    speak(`{{${c.s}}}`, { force: true }).then(() => b.classList.remove("on"));
+  });
+  say();
 }
 
 /** Play one story. `stage.story` is { title, pages, quiz }. Returns the clean-up function the router wants. */
@@ -57,18 +83,28 @@ export function playStory(app, stage, { route, next }) {
           <div class="story-card">
             <div class="story-head"><h2 class="story-title">${esc(story.title)}</h2>${back ? `<button type="button" class="btn small" data-back>↩ Back to the question</button>` : ""}</div>
             ${pageHtml(story.pages[page])}
+            <div class="word-tray" hidden aria-live="polite"></div>
             <button class="btn small read-me" data-own-sound>🔊 Read it to me</button>
             <div class="page-dots" aria-label="Page ${page + 1} of ${story.pages.length}">${story.pages.map((_, i) => `<i class="${i === page ? "on" : ""}"></i>`).join("")}</div>
           </div>`;
-        const words = story.pages[page].split(/\s+/);
-        board.querySelectorAll(".sw").forEach((b) => b.onclick = () => { b.classList.add("heard"); stop(); speak(words[+b.dataset.w].replace(LETTERS_ONLY, ""), { force: true }); });
-        board.querySelector(".read-me").onclick = () => speak(story.pages[page], { force: true });
+        const words = story.pages[page].split(/\s+/), tray = board.querySelector(".word-tray");
+        const closeTray = () => { stopWord(); tray.hidden = true; tray.innerHTML = ""; board.querySelectorAll(".sw.open").forEach((x) => x.classList.remove("open")); };
+        board.querySelectorAll(".sw").forEach((b) => b.onclick = (e) => {
+          e.stopPropagation();
+          const lk = look(words[+b.dataset.w], story.level, story.ex);
+          if (!lk.word) return;
+          board.querySelectorAll(".sw.open").forEach((x) => x.classList.remove("open"));
+          b.classList.add("heard", "open");
+          showWord(tray, lk, closeTray);
+        });
+        app.onclick = (e) => { if (!tray.hidden && !e.target.closest(".word-tray, button")) closeTray(); }; // tap anywhere else (not a word or button): it goes away
+        board.querySelector(".read-me").onclick = () => { closeTray(); speak(story.pages[page], { force: true }); };
         if (back) board.querySelector("[data-back]").onclick = () => { stop(); resolve(); };
         dock.innerHTML = `<div class="story-nav">
           <button class="btn big" data-prev ${page ? "" : "disabled"} aria-label="Back a page">◀</button>
           <button class="btn big primary${last ? " pulse" : ""}" data-go>${last ? doneLabel : "Next page ▶"}</button></div>`;
-        dock.querySelector("[data-prev]").onclick = () => { stop(); page--; draw(); window.scrollTo({ top: 0 }); };
-        dock.querySelector("[data-go]").onclick = () => { stop(); if (last) resolve(); else { page++; draw(); window.scrollTo({ top: 0 }); } };
+        dock.querySelector("[data-prev]").onclick = () => { stop(); stopWord(); page--; draw(); window.scrollTo({ top: 0 }); };
+        dock.querySelector("[data-go]").onclick = () => { stop(); stopWord(); if (last) resolve(); else { page++; draw(); window.scrollTo({ top: 0 }); } };
       };
       draw();
       if (hello) tell(hello); // said once, when the story first opens
@@ -133,7 +169,7 @@ export function playStory(app, stage, { route, next }) {
   }
 
   (async () => {
-    await readStory({ doneLabel: "Questions ▶", hello: "Read the story. Tap any word to hear it!" });
+    await readStory({ doneLabel: "Questions ▶", hello: "Read the story. Tap any word to sound it out!" });
     if (!alive) return;
     for (let k = 0; k < n && alive; k++) {
       app.querySelectorAll("[data-dot]").forEach((d) => d.classList.toggle("now", +d.dataset.dot === k));
@@ -155,5 +191,5 @@ export function playStory(app, stage, { route, next }) {
       next: next ? { href: `#/play/${next.id}`, label: `Next: ${next.emoji} ${next.title} ▶` } : null,
     });
   })();
-  return () => { alive = false; dockRoom?.disconnect(); };
+  return () => { alive = false; app.onclick = null; stopWord(); dockRoom?.disconnect(); };
 }

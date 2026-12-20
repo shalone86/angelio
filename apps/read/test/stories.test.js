@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { storiesFrom, applyStories, STORIES, clueFor, sentencesOf, fetchStories, STORY_GRADE } from "../public/js/stories.js";
 import { cleanQuiz } from "../public/js/story-quiz.js";
+import { look, wordIn } from "../public/js/tapword.js";
 import { STAGES, rebuildStages, stageById, starsFor } from "../public/js/reading.js";
 import { stagesFor, isDone, starsOf } from "../public/js/today.js";
 
@@ -116,7 +117,25 @@ test("loading: the Studio's copy when there is one, else the built-in readings; 
 
 test("the files the app needs offline are listed, and the questions' own rules are the hub's", () => {
   const sw = fs.readFileSync(at("../public/sw.js"), "utf8");
-  for (const f of ["js/stories.js", "js/story-quiz.js", "js/story-play.js"]) { assert.ok(sw.includes(`"${f}"`), f); assert.ok(fs.existsSync(at(`../public/${f}`))); }
+  for (const f of ["js/stories.js", "js/story-quiz.js", "js/story-play.js", "js/tapword.js", "js/fluency-words.js"]) { assert.ok(sw.includes(`"${f}"`), f); assert.ok(fs.existsSync(at(`../public/${f}`))); }
   assert.equal(fs.readFileSync(at("../public/js/story-quiz.js"), "utf8"), fs.readFileSync(at("../../../hub/public/js/story-quiz.js"), "utf8"));
   assert.ok(cleanQuiz(drafts["l4-seed"].quiz));
+});
+
+test("tapping a story word is Read Together's: the word lists are the hub's exact copy; chunks, hearts, names", () => {
+  assert.equal(fs.readFileSync(at("../public/js/fluency-words.js"), "utf8"), fs.readFileSync(at("../../../hub/public/js/fluency-words.js"), "utf8"), "drifted from the hub's copy");
+  assert.equal(look("chicks.", 2).kind, "chunks");
+  assert.equal(look("chicks.", 2).parts.map((c) => c.t).join(""), "chicks");
+  assert.ok(look("chicks", 2).parts.some((c) => c.t === "ch" && c.s), "each chunk has a sound to say");
+  assert.equal(look("the", 2).kind, "heart");
+  assert.equal(look("The", 2).kind, "heart", "a capital letter is the same word");
+  const name = look("Chad", 2);
+  assert.ok(["chunks", "plain"].includes(name.kind) && name.word === "Chad");
+  assert.deepEqual(wordIn("“Help!”"), { key: "help", word: "Help" });
+  assert.equal(wordIn("—"), null);
+  assert.equal(look("—", 2).word, "");
+  // the Studio's own heart words come with the story
+  assert.equal(look("zzyx", 2, { hearts: { zzyx: 1 } }).kind, "heart");
+  // every word of every 1st grade story can be tapped without a problem
+  for (const s of storiesFrom(doc, drafts)) for (const t of s.pages.join(" ").split(/\s+/)) { const lk = look(t, s.level, s.ex); assert.ok(lk.word && ["heart", "chunks", "plain"].includes(lk.kind), t); }
 });

@@ -133,3 +133,8 @@
    - ✓ Dean grows a rose
    - Dean buys a red rose
    - Dean loses his pot
+
+## Tapping a story word (Dec 2026)
+Same help as Read Together, not just the word said. Tap a word and a tray opens **under the text** (the story doesn't move): a decodable word splits into big chunks (`ch i ck s`) that light up as each sound is said (Mom's/Dad's recordings first), then the whole word. A ❤️ "word we just know" is said whole. Names are split too when they can be, else said whole. Tap a chunk to hear one sound; 🔊 repeats; ✕ or a tap elsewhere closes it.
+Code: `apps/read/public/js/tapword.js` + `story-play.js` (`showWord`); word rules are an exact copy of `hub/public/js/fluency-words.js` (drift tested on both sides).
+![](read-stories-tapword.png) ![](read-stories-tapword-heart.png) — compare Read Together: ![](read-together-tapword.png)

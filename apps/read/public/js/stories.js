@@ -15,6 +15,7 @@ const STORE = "angelio:read-stories";
 /** The stories in a Read Together document (the Studio's, or the built-in one) with their questions: [{ id, level, grade, title, pages, quiz, from }]. */
 export function storiesFrom(doc, drafts) {
   const out = [], ids = new Set();
+  const ex = { words: doc?.words && typeof doc.words === "object" ? doc.words : {}, hearts: doc?.hearts && typeof doc.hearts === "object" ? doc.hearts : {} }; // the Studio's extra words, for tapping a word (tapword.js)
   for (const p of Array.isArray(doc?.passages) ? doc.passages : []) {
     try {
       if (!p || p.hidden || typeof p.id !== "string" || !/^[a-z0-9][a-z0-9-]{0,59}$/.test(p.id) || ids.has(p.id)) continue;
@@ -23,7 +24,7 @@ export function storiesFrom(doc, drafts) {
       const got = pickQuiz(p, drafts);
       if (!got) continue;
       ids.add(p.id);
-      out.push({ id: p.id, level: p.level, grade, title: String(p.title ?? "").trim() || "A story", pages: p.pages.map((t) => t.trim()), quiz: got.quiz, from: got.from });
+      out.push({ id: p.id, level: p.level, grade, title: String(p.title ?? "").trim() || "A story", pages: p.pages.map((t) => t.trim()), quiz: got.quiz, from: got.from, ex });
     } catch { /* one bad reading is skipped */ }
   }
   return out;

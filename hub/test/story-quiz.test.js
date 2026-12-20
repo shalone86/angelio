@@ -142,6 +142,12 @@ test("Read Aloud's copy of the quiz rules is exactly the hub's (a test, because 
   assert.equal(b, a);
 });
 
+test("Read Aloud's copy of the word lists (tap a story word) is exactly the hub's", () => {
+  const a = fs.readFileSync(new URL("../public/js/fluency-words.js", import.meta.url), "utf8");
+  const b = fs.readFileSync(new URL("../../apps/read/public/js/fluency-words.js", import.meta.url), "utf8");
+  assert.equal(b, a);
+});
+
 test("the pages that need the files have them: hub offline list, Studio page", () => {
   const sw = fs.readFileSync(new URL("../public/sw.js", import.meta.url), "utf8");
   for (const f of ["/js/story-quiz.js", "/data/fluency-quiz.json"]) assert.ok(sw.includes(`"${f}"`), f);
