@@ -1,6 +1,6 @@
 # Mass Usher upgrade pass (WIP)
 
-**Status (Dec 19):** built on the branch (tests green): three cards, 12 ushers (4 new), feast dressing, 11 church looks (Mission Adobe and Stained-Glass Morning dropped by him), an usher each in Play together. His standing instruction: never undo the Byzantine cropping or the servers out of the deacon's doors (guard tests in `apps/usher/test/dress.test.js`, check picture `usher-entrance-check.png`). Review page: `docs/wip/usher-review/` (build: `node docs/wip/usher-review/build.mjs docs/wip/usher-review/<fresh dist> origin/main`, publish every file). **Next step:** his answers, apply them, ask before main.
+**Status (Dec 20):** on main (review answers applied: Sacristan pin, real models for the stand-in ushers, outfit pictures with accessories, Mission and Stained-Glass dropped (11 looks), pairs told apart, ten church things as diorama pieces and stickers). His standing instruction stays: never undo the Byzantine cropping or the servers out of the deacon's doors. **Next step:** none; open: not checked on a real phone; trip total is about 41 MB (stickers).
 
 Before: `usher-before-home.png`, `usher-before-play.png`.
 
