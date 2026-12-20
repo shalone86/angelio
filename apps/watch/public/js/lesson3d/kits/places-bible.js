@@ -1,0 +1,281 @@
+// Places of the Bible and the early Church, used again and again (his plan, Dec 19, 2026). Loaded after core.js.
+// Code-made (places: his rule allows that; the people are his). Homes and rooms of long ago are small and rough.
+//   SETS["upper-room"]    the upper room in Jerusalem: stone walls, arched windows, hanging oil lamps, big jars, a low
+//                         table with bread and the cup. Options: `night` (default true), `table: false` (Pentecost).
+//                         Marks: jesus, a1…a12 (round the table), mary, s1…s12 (standing together). Shots: wide, table,
+//                         cup, group. Parts: `room.fire` (a flame over each one standing, and Mary), `room.wind`.
+//   SETS["calvary"]       the hill outside Jerusalem with three crosses, and the garden tomb cut in the rock beside it.
+//                         Options: `time` (dusk, dawn), `crosses: false`. Marks: mary, john, woman-1, woman-2,
+//                         tomb-front, tomb-side, angel, risen, garden. Shots: wide, cross, tomb, garden.
+//                         Part `tomb.stone` rolls the stone away and light shines out.
+//   SETS["galilee"]       a green hillside over the Sea of Galilee, with a fishing boat pulled up on the shore.
+//                         Marks: jesus (on the rise), c1…c10 (the crowd, in rows), shore-1…shore-4, boat. Shots: wide,
+//                         jesus, crowd, shore, boat.
+//   SETS["roman-street"]  a street in a Roman city: paving, houses with tile roofs, a columned porch with steps, a
+//                         fountain, a market stall, an arch at the end. Option `night`. Marks: speaker (on the steps),
+//                         c1…c8 (listeners), walk-a, walk-b, stall, fountain, arch. Shots: wide, steps, crowd, arch.
+(function (root) {
+  "use strict";
+  const { SETS } = root.LessonCore;
+  const hash = (i, j) => (((Math.imul(i + 11, 73856093) ^ Math.imul(j + 7, 19349663)) >>> 0) % 1000) / 1000;
+  const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+  const smooth = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+  const boxer = (THREE, into) => (w, h, d, color, x, y, z, o = {}) => {
+    const { cast, recv, ry, rx, rz, ...mo } = o;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color, ...mo }));
+    m.position.set(x, y, z); if (ry) m.rotation.y = ry; if (rx) m.rotation.x = rx; if (rz) m.rotation.z = rz;
+    m.castShadow = cast ?? true; m.receiveShadow = recv ?? true; into.add(m); return m;
+  };
+  // one light from nearly overhead with a set shadow camera: whole shadows (docs/lesson-fixes.md)
+  const sun = (THREE, scene, color, power, at, to, r = 8) => {
+    const key = new THREE.DirectionalLight(color, power); key.position.set(...at); key.target.position.set(...to); scene.add(key.target);
+    key.castShadow = true; key.shadow.mapSize.set(2048, 2048);
+    Object.assign(key.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 0.5, far: 24 }); key.shadow.bias = -0.002; key.shadow.normalBias = 0.03;
+    scene.add(key); return key;
+  };
+  const fire = (THREE, box, x, y, z) => box(0.03, 0.06, 0.03, "#ffb347", x, y, z, { cast: false, emissive: new THREE.Color("#ff9a2a") });
+  const olive = (box, x, z, s = 1) => {
+    box(0.24 * s, 1.1 * s, 0.24 * s, "#6a5438", x, 0.55 * s, z); box(0.14 * s, 0.5 * s, 0.14 * s, "#6a5438", x + 0.14 * s, 1.2 * s, z + 0.04);
+    for (const [dx, dy, dz, k] of [[0, 1.6, 0, 1.2], [-0.5, 1.4, 0.1, 0.8], [0.5, 1.45, -0.1, 0.9], [0.1, 1.95, 0, 0.7]]) box(k * s, k * 0.55 * s, k * s, dy > 1.8 ? "#7a9060" : "#6a8052", x + dx * s, dy * s, z + dz * s);
+  };
+  const stars = (THREE, scene, n, z0 = -20) => { const m = new THREE.MeshBasicMaterial({ color: "#fff6d8" }); for (let i = 0; i < n; i++) { const s = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), m); s.position.set((hash(i, 21) - 0.5) * 46, 3.5 + hash(i, 22) * 10, z0 - hash(i, 23) * 3); s.scale.setScalar(0.6 + hash(i, 24) * 1.2); scene.add(s); } };
+  const STONES = ["#b8a888", "#a89878", "#c4b494", "#9e8e70", "#b0a080"];
+
+  // ───────── the upper room ─────────
+  SETS["upper-room"] = function (THREE, scene, opts = {}) {
+    const night = opts.night !== false, table = opts.table !== false, LAMP = night ? 0.75 : 0.25;
+    scene.background = new THREE.Color(night ? "#0c1230" : "#a8cdee");
+    const box = boxer(THREE, scene), HX = 5.4, WZ = -2.6, H = 2.9, WALL = "#c8b490", WALL2 = "#b8a480";
+    for (let i = -6; i < 6; i++) for (let j = -3; j < 4; j++) box(0.9, 0.1, 0.9, (i + j) & 1 ? "#a89474" : "#9c8868", i * 0.9 + 0.45, -0.05, j * 0.9 + 0.2, { cast: false });   // flagstones
+    // the back wall with three arched windows (real openings), and the side walls: walls take no shadows
+    const wins = [-3.3, 0, 3.3], WW = 0.7, S0 = 1.2, S1 = 2.2;
+    let x0 = -HX - 0.15;
+    for (const wx of [...wins, null]) { const x1 = wx === null ? HX + 0.15 : wx - WW / 2; box(x1 - x0, H, 0.3, WALL, (x0 + x1) / 2, H / 2, WZ, { recv: false }); if (wx !== null) x0 = wx + WW / 2; }
+    for (const wx of wins) {
+      box(WW, S0, 0.3, WALL, wx, S0 / 2, WZ, { recv: false }); box(WW, H - S1, 0.3, WALL, wx, (H + S1) / 2, WZ, { recv: false });
+      for (const sx of [-1, 1]) box(0.16, 0.16, 0.3, WALL, wx + sx * (WW / 2 - 0.08), S1 - 0.08, WZ + 0.001, { recv: false });   // the arch's corners
+      box(WW + 0.16, 0.07, 0.36, WALL2, wx, S0 + 0.035, WZ + 0.01, { recv: false });
+      if (night) box(0.2, 0.2, 0.05, "#eef0ff", wx + 0.1, S1 - 0.35, WZ - 6, { cast: false, recv: false, emissive: new THREE.Color("#eef0ff"), emissiveIntensity: wx === 0 ? 1 : 0 }).visible = wx === 0;   // the Passover moon
+    }
+    box(0.3, H, 6.6, WALL2, -HX - 0.15, H / 2, 0.6, { recv: false }); box(0.3, H, 6.6, WALL2, HX + 0.15, H / 2, 0.6, { recv: false });
+    for (let i = 0; i < 90; i++) { const w = 0.24 + hash(i, 51) * 0.3, h = 0.14 + hash(i, 52) * 0.14, x = -HX + 0.2 + hash(i, 53) * (2 * HX - 0.4), y = 0.1 + hash(i, 54) * (H - 0.3); if (wins.some((wx) => Math.abs(x - wx) < WW / 2 + 0.3 && y > S0 - 0.2 && y < S1 + 0.2)) continue; box(w, h, 0.06, STONES[i % 5], x, y, WZ + 0.16 + hash(i, 55) * 0.02, { cast: false, recv: false }); }
+    for (let i = 0; i < 7; i++) box(2 * HX, 0.16, 0.18, i % 2 ? "#5e3a1e" : "#6a4a2a", 0, H - 0.08, -2.2 + i * 0.9, { cast: false, recv: false });   // roof beams
+    box(2 * HX + 0.3, 0.1, 6.6, "#8a7a5a", 0, H + 0.05, 0.6, { cast: false, recv: false });
+    // hanging oil lamps, tall jars, a basin and towel by the door side, a bench along the wall
+    const flames = [], lamps = [];
+    for (const [x, z] of [[-2.6, -0.5], [2.6, -0.5], [0, -1.7]]) {
+      box(0.02, 0.7, 0.02, "#3a3028", x, H - 0.45, z, { cast: false }); box(0.2, 0.06, 0.14, "#a8623a", x, H - 0.83, z, { cast: false });
+      flames.push(fire(THREE, box, x + 0.07, H - 0.77, z));
+      const l = new THREE.PointLight("#ffc880", LAMP, 7, 1.4); l.position.set(x, H - 1.0, z); scene.add(l); lamps.push(l);
+    }
+    for (const [x, s] of [[-4.9, 1], [-4.4, 0.8], [4.9, 0.9]]) { box(0.36 * s, 0.6 * s, 0.36 * s, "#a8623a", x, 0.3 * s, -2.1); box(0.22 * s, 0.12 * s, 0.22 * s, "#8a4a2a", x, 0.66 * s, -2.1); }
+    box(0.4, 0.12, 0.4, "#b87a4a", 4.8, 0.06, 1.6); box(0.3, 0.02, 0.3, "#5a8ab0", 4.8, 0.125, 1.6, { cast: false }); box(0.3, 0.04, 0.2, "#f0e8d8", 4.8, 0.02, 2.05, { cast: false, ry: 0.3 });   // the basin and the towel
+    box(0.4, 0.36, 2.2, "#7a5a3a", -5.05, 0.18, 1.8); box(0.42, 0.04, 2.2, "#a8584a", -5.05, 0.38, 1.8, { cast: false });
+    // the low table with bread, the cup, bowls; cushions round it
+    if (table) {
+      box(8.2, 0.07, 0.9, "#7a4e2c", 0, 0.34, -0.5); for (const [dx, dz] of [[-4.0, -0.38], [4.0, -0.38], [-4.0, 0.38], [4.0, 0.38], [-1.4, -0.38], [-1.4, 0.38], [1.4, -0.38], [1.4, 0.38]]) box(0.09, 0.31, 0.09, "#5e3a1e", dx, 0.155, -0.5 + dz);
+      box(7.8, 0.012, 0.6, "#f0e8d8", 0, 0.381, -0.5, { cast: false });
+      box(0.14, 0.16, 0.14, "#c8a04a", 0, 0.46, -0.45, { emissive: new THREE.Color("#4a3608") }); box(0.2, 0.03, 0.2, "#b8902a", 0, 0.395, -0.45);   // the cup
+      for (const [x, z] of [[-0.6, -0.5], [0.65, -0.4], [-1.9, -0.45], [1.95, -0.55], [-3.2, -0.5], [3.2, -0.45]]) box(0.26, 0.05, 0.2, "#c8904a", x, 0.41, z, { ry: x });   // flat bread
+      for (const [x, z] of [[-1.25, -0.6], [1.3, -0.6], [-2.55, -0.4], [2.6, -0.4], [-3.7, -0.5], [3.7, -0.55]]) box(0.14, 0.06, 0.14, "#a8623a", x, 0.415, z);
+         // cushions on the near side
+    }
+    box(3.4, 0.012, 1.6, "#8a4a3a", 0, 0.006, 1.6, { cast: false });
+    scene.add(new THREE.HemisphereLight(night ? "#b8b4e0" : "#fff2dc", "#6a5a48", night ? 0.6 : 0.8));
+    const fill = new THREE.PointLight("#ffd8a8", 0.5, 8, 1.3); fill.position.set(0, 2.0, 3.4); scene.add(fill);
+    sun(THREE, scene, night ? "#ffd8a8" : "#fff0d0", night ? 0.28 : 0.42, [0.5, 8, 2.4], [0, 0, -0.4], 7);
+    // Pentecost: a tongue of fire over each one, and a rushing wind
+    const standing = Array.from({ length: 12 }, (_, i) => i < 6 ? [-3.5 + i * 1.4, -1.5] : [[-4.2, -2.8, -1.4, 1.4, 2.8, 4.2][i - 6], -0.1]);   // two rows, all facing us
+    const maryAt = [0, 0.1];
+    const fmat = new THREE.MeshBasicMaterial({ color: "#ff9a2a", transparent: true, opacity: 0 }), fmat2 = new THREE.MeshBasicMaterial({ color: "#ffe08a", transparent: true, opacity: 0 });
+    const tongues = [...standing, maryAt].map(([x, z]) => { const g = new THREE.Group(); const a = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.18, 0.12), fmat), b = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.14, 0.07), fmat2); b.position.y = 0.12; g.add(a, b); g.position.set(x, 1.55, z); scene.add(g); return g; });
+    const pl = new THREE.PointLight("#ffb060", 0, 10, 1.2); pl.position.set(0, 2.0, 0); scene.add(pl);
+    const wmat = new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0 });
+    const gusts = Array.from({ length: 18 }, (_, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.5 + hash(i, 81) * 0.5, 0.02, 0.02), wmat); scene.add(m); return m; });
+    let fk = 0, wk = 0;
+    return {
+      marks: {
+        jesus: { pos: [0, 0, -1.55], face: 0 },                             // behind the table, in the middle
+        ...Object.fromEntries([-3.9, -2.6, -1.3, 1.3, 2.6, 3.9].map((x, i) => [`a${i + 1}`, { pos: [x, 0, -1.55], face: 0 }])),   // a1…a6 beside him
+        a7: { pos: [-4.75, 0, -0.5], face: Math.PI / 2 }, a8: { pos: [4.75, 0, -0.5], face: -Math.PI / 2 },                     // at the two ends
+        ...Object.fromEntries([-3.3, -2.0, 2.0, 3.3].map((x, i) => [`a${i + 9}`, { pos: [x, 0, 0.8], face: Math.PI }])),         // a9…a12 on the near side, backs to us, the middle left open
+        mary: { pos: [maryAt[0], 0, maryAt[1]], face: 0 },
+        ...Object.fromEntries(standing.map(([x, z], i) => [`s${i + 1}`, { pos: [x, 0, z], face: 0 }])),
+      },
+      solids: [...(table ? [[0, -0.5, 8.2, 0.9, 0.4]] : []), [-5.05, 1.8, 0.4, 2.2, 0.4], [0, WZ, 2 * HX, 0.3, H]],
+      solidNames: [...(table ? ["the table"] : []), "the bench", "the wall"],
+      shots: {
+        wide: { pos: [0.3, 2.5, 6.6], look: [0, 0.8, -1.0] },
+        table: { pos: [0.2, 1.7, 3.2], look: [0, 0.7, -1.0] },
+        cup: { pos: [0.5, 1.15, 1.5], look: [0, 0.55, -0.7] },
+        group: { pos: [0.3, 2.7, 6.2], look: [0, 0.9, -0.6] },
+      },
+      parts: { "room.fire": { fade: 1.6, set(k) { fk = k; } }, "room.wind": { fade: 1.0, set(k) { wk = k; } } },
+      tick(t, idle) {
+        flames.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 10 + i * 2) * 0.2; }); lamps.forEach((l, i) => { l.intensity = LAMP + Math.sin(idle * 8 + i) * 0.04; });
+        fmat.opacity = fk * 0.95; fmat2.opacity = fk; pl.intensity = fk * 0.35;
+        tongues.forEach((g, i) => { g.visible = fk > 0.01; g.scale.set(1, (0.4 + 0.6 * fk) * (1 + Math.sin(idle * 9 + i * 1.7) * 0.18), 1); g.rotation.y = idle * 1.5 + i; g.position.y = 1.5 + 0.08 * fk; });
+        wmat.opacity = wk * 0.35;
+        gusts.forEach((m, i) => { m.visible = wk > 0.01; const p = (idle * (0.5 + hash(i, 82) * 0.5) + hash(i, 83)) % 1; m.position.set(-4 + p * 8, 0.6 + hash(i, 84) * 1.9, -2.0 + hash(i, 85) * 3.6); });
+      },
+    };
+  };
+
+  // ───────── Calvary and the garden tomb ─────────
+  SETS.calvary = function (THREE, scene, opts = {}) {
+    const dawn = opts.time === "dawn", crosses = opts.crosses !== false;
+    scene.background = new THREE.Color(dawn ? "#f0c8a0" : "#5a4670"); scene.fog = new THREE.Fog(dawn ? "#f0d0b0" : "#5a4670", 16, 40);
+    const box = boxer(THREE, scene), ROCK = ["#9a8e7a", "#8a7e6a", "#a69a86", "#7e7260"];
+    box(40, 0.1, 30, dawn ? "#a89a6a" : "#7e7460", 0, -0.05, -2, { cast: false });
+    box(10, 3, 0.3, dawn ? "#e8b888" : "#b8604a", 0, 1.6, -19, { cast: false, recv: false }); if (dawn) box(1.6, 1.6, 0.1, "#fff0b0", -3, 2.0, -18.8, { cast: false, recv: false, emissive: new THREE.Color("#ffe08a"), emissiveIntensity: 1 });
+    // the far wall of Jerusalem
+    box(18, 2.2, 0.6, dawn ? "#d8c49a" : "#6e6258", 6, 1.1, -12, { cast: false, recv: false }); for (let i = 0; i < 16; i++) box(0.5, 0.4, 0.62, dawn ? "#cbb588" : "#62564e", -2.4 + i * 1.1, 2.4, -12, { cast: false, recv: false });
+    // the hill: a stepped mound of rock on the left, the crosses on top
+    const hx = -2.6, hz = -3.2;
+    for (let k = 0; k < 5; k++) box(5.6 - k * 1.0, 0.36, 4.4 - k * 0.8, ROCK[k % 4], hx + k * 0.08, 0.18 + k * 0.36, hz - k * 0.1);
+    for (let i = 0; i < 14; i++) box(0.3 + hash(i, 1) * 0.4, 0.2 + hash(i, 2) * 0.3, 0.3 + hash(i, 3) * 0.3, ROCK[i % 4], hx - 3 + hash(i, 4) * 6, 0.12, hz + 2.3 + hash(i, 5) * 0.6);
+    const top = 1.8;
+    if (crosses) for (const [dx, h, dz] of [[-1.15, 2.3, -0.1], [0.3, 2.9, 0], [1.6, 2.3, -0.1]]) {
+      box(0.16, h, 0.16, "#4a3420", hx + dx, top + h / 2, hz - 0.3 + dz); box(dx === 0.3 ? 1.5 : 1.2, 0.16, 0.16, "#4a3420", hx + dx, top + h - 0.5, hz - 0.3 + dz + 0.001);
+      if (dx === 0.3) box(0.34, 0.12, 0.04, "#e8dcc0", hx + dx, top + h - 0.12, hz - 0.3 + 0.09, { cast: false });   // the sign over the middle one
+    }
+    // the garden beside it: the tomb cut in a rock face, its round stone, olive trees, flowers
+    const tx = 3.0, tz = -2.6;
+    box(4.4, 2.4, 2.0, ROCK[0], tx, 1.2, tz - 0.6); box(3.6, 0.5, 1.8, ROCK[2], tx + 0.1, 2.6, tz - 0.7); box(1.6, 0.4, 1.4, ROCK[1], tx - 0.4, 3.0, tz - 0.8);
+    box(1.0, 1.3, 0.3, "#1a1410", tx, 0.65, tz + 0.3, { cast: false, recv: false });         // the dark doorway
+    box(1.3, 0.14, 0.4, ROCK[3], tx, 1.37, tz + 0.36); for (const sx of [-1, 1]) box(0.16, 1.3, 0.4, ROCK[3], tx + sx * 0.58, 0.65, tz + 0.36);
+    const glowM = box(0.96, 1.26, 0.02, "#fff4c8", tx, 0.65, tz + 0.46, { cast: false, recv: false, emissive: new THREE.Color("#ffe8a0"), emissiveIntensity: 1, transparent: true, opacity: 0 });
+    const tl = new THREE.PointLight("#ffe8a0", 0, 7, 1.3); tl.position.set(tx, 0.9, tz + 1.0); scene.add(tl);
+    const stone = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.78, 0.22, 16), new THREE.MeshLambertMaterial({ color: "#b0a48e" })); stone.rotation.x = Math.PI / 2; stone.castShadow = true; scene.add(stone);
+    box(2.6, 0.08, 0.3, ROCK[1], tx + 0.6, 0.04, tz + 0.72);                                 // the groove it rolls in
+    olive(box, 5.6, -0.6, 1.1); olive(box, 0.9, -4.6, 0.9); olive(box, 6.4, -3.6, 1.0);
+    for (let i = 0; i < 26; i++) { const x = 0.6 + hash(i, 31) * 6, z = -1.6 + hash(i, 32) * 3.2; if (Math.abs(x - tx) < 1.4 && z < -1.2) continue; box(0.07, 0.12, 0.07, "#5a8a4a", x, 0.06, z, { cast: false }); if (i % 2) box(0.06, 0.06, 0.06, ["#ffffff", "#e8a0b0", "#f0d060"][i % 3], x, 0.15, z, { cast: false }); }
+    box(1.4, 0.012, 5.0, dawn ? "#b8a880" : "#787060", 1.2, 0.006, 0.6, { cast: false, ry: 0.5 });   // a path
+    scene.add(new THREE.HemisphereLight(dawn ? "#fff0dc" : "#b8a8d0", dawn ? "#a89a6a" : "#5a5468", dawn ? 0.85 : 0.78));
+    const fill = new THREE.PointLight(dawn ? "#ffe8c8" : "#c8c0e8", 0.5, 12, 1.2); fill.position.set(0.5, 2.6, 3.2); scene.add(fill);
+    sun(THREE, scene, dawn ? "#fff0d0" : "#c8b8e0", dawn ? 0.5 : 0.36, [1.0, 9, 3], [0, 0, -1.5], 9);
+    let open = 0;
+    const place = () => { const p = smooth(open); stone.position.set(tx + p * 1.35, 0.8, tz + 0.72); stone.rotation.z = -p * 1.9; glowM.material.opacity = p * 0.9; tl.intensity = p * 1.4; };
+    place();
+    return {
+      marks: {
+        mary: { pos: [hx - 0.5, 0, hz + 3.2], face: Math.PI - 0.15 }, john: { pos: [hx + 0.9, 0, hz + 3.2], face: Math.PI + 0.15 },   // at the foot of the hill, looking to the cross
+        "woman-1": { pos: [hx - 1.9, 0, hz + 3.5], face: Math.PI - 0.3 }, "woman-2": { pos: [hx + 2.2, 0, hz + 3.6], face: Math.PI + 0.3 },
+        "tomb-front": { pos: [tx - 1.1, 0, tz + 2.3], face: 2.7 }, "tomb-side": { pos: [tx - 2.4, 0, tz + 2.0], face: 2.4 },
+        angel: { pos: [tx + 1.75, 0, tz + 1.35], face: -0.5 }, risen: { pos: [0.5, 0, 1.0], face: 0.3 }, garden: { pos: [2.6, 0, 1.2], face: Math.PI - 0.4 },
+      },
+      solids: [[hx, hz, 5.6, 4.4, 1.8], [tx, tz - 0.6, 4.4, 2.0, 2.4], [5.6, -0.6, 0.4, 0.4, 2]],
+      solidNames: ["the hill", "the rock of the tomb", "an olive tree"],
+      shots: {
+        wide: { pos: [0.6, 2.2, 7.2], look: [0, 1.5, -2.8] },
+        cross: { pos: [-1.2, 2.3, 5.6], look: [-2.4, 2.4, -3.4] },
+        tomb: { pos: [3.4, 1.6, 2.8], look: [3.0, 0.8, -2.2] },
+        garden: { pos: [0.2, 1.7, 4.4], look: [2.6, 0.8, -1.4] },
+      },
+      parts: { "tomb.stone": { fade: 2.6, set(k) { open = k; place(); } } },
+    };
+  };
+
+  // ───────── Galilee: the hillside and the lake ─────────
+  SETS.galilee = function (THREE, scene, opts = {}) {
+    scene.background = new THREE.Color("#a8d4f4"); scene.fog = new THREE.Fog("#c8e0f4", 22, 60);
+    const box = boxer(THREE, scene), G = ["#7aa858", "#6e9c4e", "#84b060", "#74a254"];
+    box(40, 0.1, 16, G[0], 0, -0.05, 2, { cast: false });
+    // the lake behind, and hills across it
+    const water = box(60, 0.06, 26, "#4a86c0", 0, -0.1, -19, { cast: false, emissive: new THREE.Color("#0c2038") });
+    const glints = Array.from({ length: 30 }, (_, i) => box(0.5 + hash(i, 1) * 0.6, 0.012, 0.06, "#dff0ff", (hash(i, 2) - 0.5) * 34, -0.06, -8 - hash(i, 3) * 18, { cast: false, recv: false }));
+    for (let i = 0; i < 9; i++) box(7, 1.6 + hash(i, 5) * 2.2, 2, i % 2 ? "#8aa07a" : "#7a906a", -28 + i * 7, 0.6, -33 - hash(i, 6) * 2, { cast: false, recv: false });
+    box(40, 0.1, 1.6, "#d8c89a", 0, -0.045, -5.6, { cast: false });                          // the beach
+    // the hillside rises to the left in grassy terraces; a rock on the rise to sit or stand by
+    for (let k = 0; k < 4; k++) box(7.5 - k * 1.5, 0.22, 5.4 - k * 0.9, G[(k + 1) % 4], -4.4 - k * 0.5, 0.11 + k * 0.22, -1.6 - k * 0.2);
+    box(0.7, 0.4, 0.5, "#a8a08e", -3.2, 0.88 + 0.2, -2.7); box(0.4, 0.26, 0.4, "#989080", -2.7, 0.88 + 0.13, -2.9);
+    olive(box, -6.4, -3.2, 1.2); olive(box, 5.6, -2.6, 1.0); olive(box, 7.2, 1.2, 1.1);
+    for (let i = 0; i < 60; i++) { const x = (hash(i, 11) - 0.5) * 16, z = -3.6 + hash(i, 12) * 7; if (x < -1.2 && z < 1.2) continue; box(0.06, 0.1 + hash(i, 13) * 0.08, 0.06, "#5a8a40", x, 0.06, z, { cast: false }); if (i % 3 === 0) box(0.07, 0.07, 0.07, ["#e8574a", "#f0d060", "#ffffff", "#b07ad0"][i % 4], x, 0.17, z, { cast: false }); }
+    for (let i = 0; i < 8; i++) box(0.3 + hash(i, 15) * 0.3, 0.16 + hash(i, 16) * 0.14, 0.3, "#a8a08e", (hash(i, 17) - 0.5) * 16, 0.08, -4.4 + hash(i, 18) * 0.6);
+    // the fishing boat on the shore: hull, mast, a furled sail, a net with floats, baskets of fish
+    const bx = 3.4, bz = -5.4, hull = "#7a4e2c";
+    box(2.6, 0.3, 0.9, hull, bx, 0.15, bz, { ry: 0.25 }); box(2.9, 0.1, 1.06, "#5e3a1e", bx, 0.33, bz, { ry: 0.25 }); box(0.5, 0.42, 0.5, hull, bx + 1.35, 0.3, bz - 0.34, { ry: 0.25 }); box(0.4, 0.4, 0.5, hull, bx - 1.35, 0.3, bz + 0.34, { ry: 0.25 });
+    box(0.08, 2.0, 0.08, "#5e3a1e", bx, 1.3, bz); box(1.7, 0.16, 0.16, "#e8dcc0", bx, 2.0, bz, { ry: 0.25 }); box(1.8, 0.05, 0.05, "#5e3a1e", bx, 2.12, bz, { ry: 0.25 });
+    box(1.2, 0.03, 0.9, "#8a7a5a", bx - 1.6, 0.02, bz + 1.5, { cast: false, ry: 0.5 }); for (let i = 0; i < 6; i++) box(0.08, 0.06, 0.08, "#c8a878", bx - 2.1 + i * 0.2, 0.05, bz + 1.1 + (i % 2) * 0.5, { cast: false });
+    for (const [x, z] of [[bx + 0.4, bz + 1.3], [bx + 1.0, bz + 1.6]]) { box(0.36, 0.26, 0.36, "#b89a5a", x, 0.13, z); for (let i = 0; i < 4; i++) box(0.16, 0.05, 0.07, "#a8b8c8", x - 0.06 + (i % 2) * 0.1, 0.29 + (i >> 1) * 0.04, z - 0.06 + (i >> 1) * 0.1, { cast: false, ry: i }); }
+    scene.add(new THREE.HemisphereLight("#eaf4ff", "#8aa860", 0.86));
+    sun(THREE, scene, "#fff4d8", 0.6, [2, 10, 4], [0, 0, -1], 10);
+    const rise = 0.88;
+    return {
+      marks: {
+        jesus: { pos: [-3.6, rise, -1.9], face: 0.9 },                       // on the rise, turned to the crowd
+        ...Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`c${i + 1}`, { pos: [0.2 + (i % 5) * 1.25 + (i >= 5 ? 0.5 : 0), 0, i < 5 ? -1.4 : 0.1], face: -1.95 }])),
+        ...Object.fromEntries([0, 1, 2, 3].map((i) => [`shore-${i + 1}`, { pos: [-1.6 + i * 1.35, 0, -4.6], face: 0.3 - i * 0.2 }])),
+        boat: { pos: [bx + 2.2, 0, bz + 1.5], face: -2.3 },
+      },
+      solids: [[bx, bz, 2.9, 1.3, 0.5], [-3.2, -2.7, 0.7, 0.5, 1.3], [bx + 0.4, bz + 1.3, 0.36, 0.36, 0.3], [bx + 1.0, bz + 1.6, 0.36, 0.36, 0.3], [5.6, -2.6, 0.4, 0.4, 2]],
+      solidNames: ["the boat", "a rock", "a basket of fish", "a basket of fish", "an olive tree"],
+      shots: {
+        wide: { pos: [1.2, 2.4, 6.4], look: [-0.6, 1.0, -2.6] },
+        jesus: { pos: [-1.4, 1.9, 0.9], look: [-3.6, 1.5, -1.9] },
+        crowd: { pos: [-4.6, 2.8, 1.6], look: [2.4, 0.4, -1.0] },           // over his shoulder, down at the people
+        shore: { pos: [0.2, 2.0, -0.4], look: [0.6, 0.6, -5.6] },
+        boat: { pos: [1.2, 1.9, -1.2], look: [3.2, 0.7, -5.2] },
+      },
+      tick(t, idle) { glints.forEach((g, i) => { g.visible = Math.sin(idle * 1.4 + i * 2.1) > 0; g.position.x += Math.sin(idle * 0.5 + i) * 0.001; }); water.material.emissiveIntensity = 0.9 + Math.sin(idle * 0.8) * 0.1; },
+    };
+  };
+
+  // ───────── a street in a Roman city ─────────
+  SETS["roman-street"] = function (THREE, scene, opts = {}) {
+    const night = !!opts.night;
+    scene.background = new THREE.Color(night ? "#101638" : "#a8d0f0"); scene.fog = new THREE.Fog(night ? "#101638" : "#c8dcf0", 20, 50);
+    const box = boxer(THREE, scene), TILE = ["#b8623a", "#a85632", "#c06e44"], PLASTER = ["#e8d8b8", "#e0c8a0", "#d8b890", "#ecdcc0"];
+    box(30, 0.1, 26, "#a89c88", 0, -0.05, -4, { cast: false });
+    for (let i = -6; i < 6; i++) for (let j = -9; j < 4; j++) box(0.94, 0.012, 0.94, (i * 3 + j * 5) & 1 ? "#b4a894" : "#9e9280", i * 1.0 + 0.5 + (j & 1) * 0.3, 0.006, j * 1.0 + 0.5, { cast: false });   // paving stones
+    if (night) stars(THREE, scene, 70);
+    // houses down both sides: plaster walls, tile roofs, doors and small windows, awnings
+    const house = (x, z, w, h, d, i) => {
+      box(w, h, d, PLASTER[i % 4], x, h / 2, z, { recv: false });
+      for (let k = 0; k < 4; k++) box(w + 0.3 - k * 0.02, 0.09, d / 4 + 0.08, TILE[(i + k) % 3], x, h + 0.05 + k * 0.07, z + d / 2 - d / 8 - k * d / 4 * 0.5 + (k * 0.02), { cast: false, recv: false });
+      const front = x < 0 ? x + w / 2 + 0.011 : x - w / 2 - 0.011;
+      box(0.03, 1.5, 0.7, "#5e3a1e", front, 0.75, z + 0.3, { cast: false, recv: false });   // a door on the street side
+      box(0.03, 0.4, 0.4, night ? "#ffc870" : "#3a3028", front, h - 0.9, z - 0.5, { cast: false, recv: false, ...(night ? { emissive: new THREE.Color("#ffb050"), emissiveIntensity: 0.8 } : {}) });
+      if (i % 2 === 0) box(0.7, 0.04, 1.2, ["#a8202c", "#2f5a8a", "#d8b040"][i % 3], front + (x < 0 ? 0.35 : -0.35), 1.75, z + 0.3, { rz: x < 0 ? -0.25 : 0.25, cast: false });
+    };
+    [[-4.6, 1.6, 2.6, 2.8, 2.6], [-4.8, -1.4, 3.0, 3.6, 3.0], [-4.6, -4.4, 2.6, 2.9, 2.6], [-4.9, -7.4, 3.2, 3.4, 3.0]].forEach((a, i) => house(...a, i));
+    [[4.7, 2.0, 2.8, 3.0, 2.8], [4.9, -7.2, 3.2, 3.5, 3.0]].forEach((a, i) => house(...a, i + 1));
+    // on the right: a porch of columns up three steps (a basilica or a court), where someone can speak to the people
+    const px = 4.6, pz = -2.6;
+    for (let k = 0; k < 3; k++) box(3.4 - k * 0.3, 0.16, 4.6 - k * 0.3, k % 2 ? "#e0d6c2" : "#d0c6b0", px - 0.2 + k * 0.15, 0.08 + k * 0.16, pz);
+    box(2.4, 3.2, 4.2, "#e8dece", px + 0.6, 0.48 + 1.6, pz, { recv: false }); box(0.03, 2.0, 1.2, "#5e3a1e", px - 0.61, 0.48 + 1.0, pz, { cast: false, recv: false });
+    for (const dz of [-1.7, -0.6, 0.6, 1.7]) { box(0.36, 0.14, 0.36, "#cfc4ae", px - 1.15, 0.55, pz + dz); box(0.26, 2.6, 0.26, "#f2ece0", px - 1.15, 1.9, pz + dz); box(0.36, 0.14, 0.36, "#cfc4ae", px - 1.15, 3.25, pz + dz); }
+    box(3.2, 0.3, 4.8, "#e0d6c2", px + 0.1, 3.47, pz, { recv: false }); for (let k = 0; k < 3; k++) box(3.2 - k * 0.9, 0.22, 4.8, k % 2 ? "#d8cdb8" : "#e0d6c2", px + 0.1, 3.73 + k * 0.22, pz, { recv: false });
+    // a fountain in the street, a market stall with jars and fruit, an arch across the far end
+    box(1.3, 0.3, 1.3, "#c8beaa", -0.4, 0.15, -3.2); box(1.06, 0.02, 1.06, "#5a9ad0", -0.4, 0.3, -3.2, { cast: false, emissive: new THREE.Color("#1a3a6a") }); box(0.2, 0.7, 0.2, "#d8cebc", -0.4, 0.5, -3.2); box(0.4, 0.08, 0.4, "#c8beaa", -0.4, 0.88, -3.2);
+    const jet = box(0.06, 0.2, 0.06, "#cfe8ff", -0.4, 1.0, -3.2, { cast: false, transparent: true, opacity: 0.8 });
+    box(1.5, 0.06, 0.7, "#7a4e2c", -2.7, 0.7, 0.3); for (const [dx, dz] of [[-0.7, -0.3], [0.7, -0.3], [-0.7, 0.3], [0.7, 0.3]]) box(0.07, 1.7, 0.07, "#5e3a1e", -2.7 + dx, 0.85, 0.3 + dz); box(1.7, 0.05, 0.9, "#d8b040", -2.7, 1.72, 0.3, { rx: 0.12, cast: false });
+    for (let i = 0; i < 5; i++) box(0.18, 0.14 + (i % 2) * 0.1, 0.18, ["#a8623a", "#c8904a", "#e8574a", "#8aa84a", "#d8b040"][i], -3.3 + i * 0.3, 0.8 + (i % 2) * 0.05, 0.3);
+    const az = -10.2; for (const sx of [-1, 1]) box(1.1, 4.4, 1.0, "#e0d6c2", sx * 2.3, 2.2, az, { recv: false }); box(5.7, 1.2, 1.0, "#e8dece", 0, 5.0, az, { recv: false }); box(3.5, 0.5, 1.02, "#d8cdb8", 0, 4.15, az, { recv: false }); box(6.0, 0.2, 1.2, "#d0c6b0", 0, 5.7, az, { recv: false });
+    for (const sx of [-1, 1]) box(8, 3.0, 0.4, "#d8c8a8", sx * 7, 1.5, az, { cast: false, recv: false });
+    box(9, 2.6, 0.3, night ? "#2a2848" : "#c8d0c0", 0, 1.3, az - 8, { cast: false, recv: false });
+    const torches = [];
+    if (night) for (const [x, z] of [[-3.2, -2.6], [2.9, 0.4]]) { box(0.06, 1.4, 0.06, "#3a3028", x, 0.7, z); const f = box(0.12, 0.18, 0.12, "#ffb347", x, 1.5, z, { cast: false, emissive: new THREE.Color("#ff9a2a") }); const l = new THREE.PointLight("#ff9a4a", 1.0, 7, 1.4); l.position.set(x, 1.8, z); scene.add(l); torches.push([f, l]); }
+    scene.add(new THREE.HemisphereLight(night ? "#a8b0e0" : "#f0f6ff", night ? "#4a4458" : "#b8a888", night ? 0.6 : 0.84));
+    const fill = new THREE.PointLight(night ? "#c8d0ff" : "#fff0d8", 0.45, 14, 1.2); fill.position.set(0, 3, 4); scene.add(fill);
+    sun(THREE, scene, night ? "#c8d0ff" : "#fff4d8", night ? 0.3 : 0.58, [1.2, 10, 3], [0, 0, -2], 10);
+    return {
+      marks: {
+        speaker: { pos: [px - 1.9, 0.48, pz + 0.0], face: -Math.PI / 2 },    // on the top step, turned to the street
+        ...Object.fromEntries(Array.from({ length: 8 }, (_, i) => [`c${i + 1}`, { pos: [i < 4 ? 1.3 : 0.4, 0, i < 4 ? -0.6 - i * 1.3 : [-0.1, -1.3, -4.6, -5.8][i - 4]], face: Math.PI / 2 }])),
+        "walk-a": { pos: [-1.6, 0, 3.2], face: Math.PI }, "walk-b": { pos: [0.2, 0, -8.6], face: Math.PI },
+        stall: { pos: [-2.7, 0, 1.3], face: Math.PI }, fountain: { pos: [-1.6, 0, -2.8], face: Math.PI / 2 }, arch: { pos: [0, 0, -8.2], face: 0 },
+      },
+      solids: [[-0.4, -3.2, 1.3, 1.3, 0.9], [-2.7, 0.3, 1.5, 0.7, 0.8], [px + 0.6, pz, 2.4, 4.2, 3], [-2.3, az, 1.1, 1.0, 4], [2.3, az, 1.1, 1.0, 4],
+        ...[[-4.6, 1.6, 2.6, 2.6], [-4.8, -1.4, 3.0, 3.0], [-4.6, -4.4, 2.6, 2.6], [-4.9, -7.4, 3.2, 3.0], [4.7, 2.0, 2.8, 2.8], [4.9, -7.2, 3.2, 3.0]].map(([x, z, w, d]) => [x, z, w, d, 3])],
+      solidNames: ["the fountain", "the market stall", "the porch", "the arch", "the arch", ...Array(6).fill("a house")],
+      shots: {
+        wide: { pos: [-0.6, 2.2, 6.2], look: [0.6, 1.4, -4.0] },
+        steps: { pos: [-1.4, 2.7, 0.2], look: [2.7, 1.2, -2.7] },
+        crowd: { pos: [2.6, 3.4, 1.6], look: [0.9, 0.5, -2.8] },            // from the porch, down at the listeners
+        arch: { pos: [0.9, 1.9, -4.6], look: [0, 2.4, -10] },
+      },
+      tick(t, idle) { jet.scale.y = 1 + Math.sin(idle * 6) * 0.25; torches.forEach(([f, l], i) => { const k = 1 + Math.sin(idle * 11 + i * 2) * 0.15; f.scale.y = k; l.intensity = k; }); },
+    };
+  };
+})(typeof window !== "undefined" ? window : globalThis);
