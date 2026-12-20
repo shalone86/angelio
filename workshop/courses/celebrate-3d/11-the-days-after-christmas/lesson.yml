@@ -37,7 +37,7 @@ stage:
     home-star: { kit: night-star, mark: window }
     icon:      { kit: picture-frame, mark: icon, image: nativity }
     board:     { kit: chalkboard, mark: board, title: After Christmas, hidden: true }
-  touch: [[basil, the tetrapod], [sleeper, angel], [sleeper, joseph], [angel, joseph], [sleeper, baby-z], [mary-z, baby-z], [mary-z, mary], [baby-z, mary], [sleeper, mary]]   # the angel bends over the sleeper; Joseph rises where he lay
+  touch: [[basil, the tetrapod], [sleeper, angel], [sleeper, joseph], [angel, joseph], [mary-z, baby-z], [mary-z, mary], [baby-z, mary]]   # the angel bends over the sleeper; Joseph rises where he lay
   away:                       # whole scenes the lesson cuts to (`go:`), and back (`go: home`)
     gate:
       set: jerusalem-gate

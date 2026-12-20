@@ -105,27 +105,29 @@
     for (let i = 0; i < 5; i++) { const m = box(0.34, 0.03, 1.95, i % 2 ? "#8a4a3a" : "#c8b08a", -2.36 + i * 0.38, 1.36, -1.32); m.rotation.x = 0.197; }
     box(1.3, 0.03, 1.62, "#7a5a8a", -1.6, 0.016, -1.32, { cast: false }); box(1.2, 0.032, 0.1, "#c8a85a", -1.6, 0.017, -1.32, { cast: false });   // the blanket
     box(0.3, 0.2, 0.26, "#8a6a4a", -0.45, 0.1, -2.1); box(0.2, 0.26, 0.2, "#a8623a", -0.1, 0.13, -2.0);              // a bundle, a water jar
+    box(1.35, 0.03, 0.66, "#8a6a4a", -1.3, 0.016, 0.5, { cast: false }); box(1.25, 0.032, 0.08, "#5a7a6a", -1.3, 0.017, 0.5, { cast: false });   // Joseph's own mat, by the fire
     // a small fire, burned low
-    for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; box(0.1, 0.07, 0.1, "#6a6470", -0.4 + Math.cos(a) * 0.22, 0.035, 1.1 + Math.sin(a) * 0.22); }
-    const ember = box(0.16, 0.06, 0.16, "#e8541a", -0.4, 0.05, 1.1, { cast: false, emissive: new THREE.Color("#ff6a1a") });
-    const flame = box(0.07, 0.12, 0.07, "#ffb347", -0.4, 0.13, 1.1, { cast: false, emissive: new THREE.Color("#ff9a2a") });
-    const fire = new THREE.PointLight("#ff9a4a", 1.1, 6, 1.5); fire.position.set(-0.4, 0.5, 1.1); scene.add(fire);
+    for (let i = 0; i < 7; i++) { const a = i / 7 * Math.PI * 2; box(0.1, 0.07, 0.1, "#6a6470", 0.1 + Math.cos(a) * 0.22, 0.035, 1.5 + Math.sin(a) * 0.22); }
+    const ember = box(0.16, 0.06, 0.16, "#e8541a", 0.1, 0.05, 1.5, { cast: false, emissive: new THREE.Color("#ff6a1a") });
+    const flame = box(0.07, 0.12, 0.07, "#ffb347", 0.1, 0.13, 1.5, { cast: false, emissive: new THREE.Color("#ff9a2a") });
+    const fire = new THREE.PointLight("#ff9a4a", 1.1, 6, 1.5); fire.position.set(0.1, 0.5, 1.5); scene.add(fire);
     const fill = new THREE.PointLight("#c8d4ff", 0.6, 9, 1.3); fill.position.set(-1.0, 2.2, 2.2); scene.add(fill);     // on their faces
     scene.add(new THREE.HemisphereLight("#a8b4e8", "#4a4458", 0.72));
     sun(THREE, scene, "#c8d4ff", 0.34, [-1.2, 8, 2.6], [0, 0, -0.8]);                        // the moon
     return {
       marks: {
-        sleeper: { pos: [-1.6, 0.03, -0.8], face: Math.PI / 2 }, "baby-z": { pos: [-1.75, 0.03, -1.33], face: Math.PI / 2 }, "mary-z": { pos: [-1.6, 0.03, -1.85], face: Math.PI / 2 },
+        // Joseph sleeps apart, on his own mat by the fire, like a guard at the door (his OK, Dec 19: Mary ever-virgin, Joseph her guardian)
+        sleeper: { pos: [-1.3, 0.03, 0.5], face: Math.PI / 2 }, "baby-z": { pos: [-1.75, 0.03, -0.95], face: Math.PI / 2 }, "mary-z": { pos: [-1.6, 0.03, -1.5], face: Math.PI / 2 },
         mary: { pos: [-0.3, 0, -1.2], face: 0.35 },
-        angel: { pos: [-2.95, 0, -0.95], face: 1.35 }, glory: { pos: [-3.0, 0, -1.2] }, wake: { pos: [-2.2, 0, -0.9] },
-        "joseph-up": { pos: [-1.3, 0, -0.1], face: 1.2 },
+        angel: { pos: [-2.75, 0, 0.45], face: 1.5 }, glory: { pos: [-2.85, 0, 0.2] }, wake: { pos: [-2.0, 0, 0.5] },
+        "joseph-up": { pos: [-1.3, 0, 0.5], face: 1.2 },
         "joseph-go": { pos: [5.2, 0, 0.45], face: Math.PI / 2 }, "mary-go": { pos: [4.6, 0, -0.95], face: Math.PI / 2 },
       },
-      solids: [[-0.4, 1.1, 0.5, 0.5, 0.1]],
+      solids: [[0.1, 1.5, 0.5, 0.5, 0.1]],
       solidNames: ["the fire"],
       shots: {
         wide: { pos: [-0.5, 1.7, 3.9], look: [-1.0, 0.75, -1.2] },
-        dream: { pos: [-1.2, 1.5, 2.5], look: [-1.75, 0.6, -1.0] },
+        dream: { pos: [-0.7, 1.6, 3.3], look: [-1.8, 0.55, -0.3] },
         road: { pos: [0.9, 1.6, 3.4], look: [4.3, 0.8, -1.0] },
       },
       tick(t, idle) {
