@@ -192,6 +192,7 @@ export function createGate(canvas, { models = {}, night = false, porter: who = {
   function resize(newPad) {
     if (newPad) pad = newPad;
     const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return; // hidden or zero-size canvas: skip, never a NaN aspect
     R.setSize(w, h, false); cam.aspect = w / h; cam.clearViewOffset();
     if (closeUp) { // the porter, close: the camera in front of him, at his height (the preview when a kid taps a porter)
       const sh = closeShot({ x: CLOSE_AT.x + (who.dog ? 2.5 : 0), z: CLOSE_AT.z }, w / h, { h: 14.5, w: who.dog ? 20 : 11, lift: 0.25 });

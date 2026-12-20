@@ -177,7 +177,7 @@ function viewHome(menu = false, silent = false) {
         const p = S.progress(progressId(stg));
         const best = S.settings()[bestKey(stg)] || 0;
         const req = stg.after ? stageById(stg.after) : STAGES[i - 1];
-        const tag = stg.endless ? "Endless" : `0:${String(stg.length).padStart(2, "0")}`;
+        const tag = stg.endless ? "Endless" : `${Math.floor(stg.length / 60)}:${String(stg.length % 60).padStart(2, "0")}`;
         return open
           ? `<a class="stage card${stg.endless ? " endless" : ""}" href="#/play/${stg.id}">
               <div class="stage-top"><span class="stage-icon">${stg.icon}</span><span class="stage-tag">${tag}</span></div>
