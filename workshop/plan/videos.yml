@@ -33,11 +33,12 @@ courses:
 videos:
   # ── Pillar 1: what we believe (the Creed) ──
   - {id: who-is-god, title: "Who Is God?", course: believe, status: script, lesson: believe/01-who-is-god, note: "God the Father, Creator of all"}
-  - {id: what-is-the-trinity, title: "What Is the Trinity?", course: believe, status: todo}
+  - {id: what-is-the-trinity, title: "What Is the Trinity?", course: believe, status: done, lesson: believe-3d/02-what-is-the-trinity}
   - id: what-are-angels
     title: "What Are Angels?"
     course: believe
-    status: todo
+    status: script
+    lesson: believe-3d/03-what-are-angels
     replaces: [what-are-angels, what-are-cherubim, what-are-seraphim, what-is-the-order-and-number-of-angels, what-are-evil-angels]
     note: "fold the choirs of angels and the fallen angels into one kids lesson"
     voxels:

@@ -6,7 +6,7 @@
 //                           pyramids, stars. Marks: sleeper, baby-z, mary-z (asleep), mary, angel, glory, wake, joseph-up, joseph-go,
 //                           mary-go. Shots: wide, dream, road.
 //   SETS["nazareth-home"]   the Holy Family's home by day, open to the camera: one small room of field stones
-//                           under a reed roof: Joseph's plank bench, a clay oven, a hand mill, jars, mats. Marks: joseph, mary.
+//                           under a reed roof: Joseph's plank bench, a clay oven, a hand mill, jars, mats. Marks: joseph, mary, angel.
 //                           Shots: wide, family, bench.
 //   PROPS["wake-tap"]       nothing to see: a tap box over the angel and the sleeper (hit and spot `angel`).
 (function (root) {
@@ -207,6 +207,7 @@
       marks: {
         joseph: { pos: [-1.05, 0, -0.75], face: 0.35 },
         mary: { pos: [0.55, 0, -0.55], face: -0.25 },
+        angel: { pos: [-0.85, 0, -0.2], face: 0.6 },                        // a visitor (Gabriel), clear of the workbench, turned to Mary
       },
       solids: [[-1.3, -1.45, 1.4, 0.5, 0.7], [0.15, 0.55, 0.7, 0.45, 0.1], [1.72, 1.0, 0.62, 0.62, 0.56], [1.9, -1.35, 0.36, 0.8, 0.6], [-1.75, 0.95, 0.36, 0.36, 0.2], [0, WZ, 4.6, 0.3, H]],
       solidNames: ["the workbench", "the low board", "the oven", "the water jars", "the hand mill", "the wall"],
