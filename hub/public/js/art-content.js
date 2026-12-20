@@ -922,6 +922,7 @@ export const CHECKLISTS = [
       { slug: "joseph-holding-baby-idle", label: "Joseph holding the baby (double size)", size: [16, 24], download: "variation:joseph-holding-baby-idle" },
       { slug: "elizabeth-holding-baby-idle", label: "Elizabeth holding baby John (double size)", size: [16, 24], download: "variation:elizabeth-holding-baby-idle" },
       { slug: "joseph-asleep", label: "Joseph asleep (lying down)", size: [16, 24], download: "variation:joseph-asleep" },
+      { slug: "mary-asleep", label: "Mary asleep (lying down)", size: [16, 24], download: "variation:mary-asleep" },
       { slug: "mary-walk", label: "Mary walking", size: [16, 24], download: "variation:mary-walk" },
       { slug: "mary-kneel", label: "Mary praying", size: [16, 24], download: "variation:mary-kneel" },
       { slug: "joseph-walk", label: "Joseph walking", size: [16, 24], download: "variation:joseph-walk" },
