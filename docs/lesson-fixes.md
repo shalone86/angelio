@@ -61,3 +61,11 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
   Nothing planed smooth or painted (the house at Nazareth).
 - When the story has people asleep, everyone there sleeps (Mary and the Child too, not standing by). Joseph sleeps
   apart from Mary, on his own mat, as her guardian: never side by side.
+- Byzantine confession is before the icon of Christ, on the right of the royal doors (never the left side).
+- The risen Jesus wears all white (`jesus-risen-idle`). (Dec 20)
+- Calvary shows Jesus and the two thieves on the crosses (`jesus-crucified`, `thief-crucified`, `thief-beard-crucified` at the `cross-…` marks). (Dec 20)
+- Small props (food, fish, baskets, a boat) are designed big, with many small blocks, and shrunk down: use `LessonCore.fine.put` (places-bible.js), never a few plain boxes. (Dec 20)
+- Someone at a desk sits on the stool with his hands forward (a `…-writing` figure). Table and desk legs are evenly spaced. (Dec 20)
+- A lying figure is only his front: everything behind the chest is deleted so it lies flat; nothing is moved forward or added (`lying()`; his pick, Dec 20).
+- Every eye has the white shine and blinks (the engine does it): no eyebrows, no smiling-eye arch, no moving pupil (his picks, Dec 20).
+- Kneeling with other arms (forward, up in front, raised, out): use a `<body>-kneel-<pose>` figure, never a standing prayer pose on the floor. A child's arms are a sleeve and a hand (Dec 20).

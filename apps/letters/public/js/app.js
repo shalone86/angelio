@@ -50,8 +50,8 @@ const ABOUT = `
 // ───────── home ─────────
 
 function viewHome() {
-  // "Meet the and a" came later: anyone already past Short a doesn't get sent back to it.
-  const next = STAGES.find((s) => !S.progress(s.id).done && !(s.id === "k-sight" && S.progress("k-short-a").done)) ?? STAGES[0];
+  // "Meet …" word lessons came later: anyone already past the lesson they sit before isn't sent back to them.
+  const next = STAGES.find((s) => !S.progress(s.id).done && !(s.type === "sight" && S.progress(s.before).done)) ?? STAGES[0];
   app.innerHTML = `
     <section class="hero">
       <h1 class="title">Letter Lane</h1>

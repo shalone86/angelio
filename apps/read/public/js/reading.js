@@ -70,12 +70,33 @@ export const CVC = [
 
 /** Words we "just know" (not sounded out): taught once, before the first short-vowel sentences. */
 export const SIGHT = [["the", "the cat"], ["a", "a hat"]];
+/**
+ * Heart-word lessons ("Meet is and I"): each word with a short phrase that says it, taught just before the first
+ * lesson whose sentences need it (`before`). They are built in here, not in the Studio's saved lessons, so they always
+ * show. `npm test` (hearts.test.js) walks the menu and fails if a sentence word is neither sounded out from the sounds
+ * taught so far nor taught here first. Never reword a sentence to dodge a word: add the word here.
+ */
+export const HEART_LESSONS = [
+  { id: "k-heart-is-i", title: "Meet is and I", emoji: "🙋", before: "k-short-i", words: [["is", "it is hot"], ["I", "I can hop"]] },
+  { id: "k-heart-see-on", title: "Meet see and on", emoji: "👀", before: "k-short-i", words: [["see", "I see a bug"], ["on", "on the bed"]] },
+  { id: "k-heart-has-to", title: "Meet has and to", emoji: "✋", before: "k-short-o", words: [["has", "Mom has a hat"], ["to", "go to bed"]] },
+  { id: "k-heart-have-fast", title: "Meet have and fast", emoji: "💨", before: "k-short-e", words: [["have", "I have a pen"], ["fast", "a fast car"]] },
+  { id: "k-heart-my-quack", title: "Meet my and quack", emoji: "🦆", before: "k-ck", words: [["my", "my hat"], ["quack", "the duck says quack"]] },
+  { id: "k-heart-for-ate-two", title: "Meet for, ate and two", emoji: "🎁", before: "k-compound", words: [["for", "a hat for you"], ["ate", "he ate a pear"], ["two", "two cats"]] },
+];
+/** Lesson id → [word, phrase] pairs, for every "words we just know" lesson. */
+export const SIGHT_LESSONS = { "k-sight": SIGHT, ...Object.fromEntries(HEART_LESSONS.map((h) => [h.id, h.words])) };
 const SIGHT_DECOYS = ["cat", "hat", "sat", "map", "dad", "pan"];
+/** Put each heart-word lesson just before the lesson it is `before`, if that lesson is in the list (the Studio may have removed it). */
+const withHearts = (list) => list.flatMap((s) => [
+  ...HEART_LESSONS.filter((h) => h.before === s.id).map((h) => ({ id: h.id, grade: s.grade, level: s.level, type: "sight", title: h.title, emoji: h.emoji, before: h.before })),
+  s,
+]);
 
 const phonics = (grade, level) => PATTERNS.filter((p) => p.grade === grade && p.level === level && !p.hidden)
   .map((p) => ({ id: p.id, grade, level, type: "phonics", pattern: p.id, title: p.title, emoji: p.emoji }));
 
-const allStages = () => [
+export const allStages = () => [
   // PreK, Level 1: the letters
   { id: "p-letters-1", grade: 1, level: 1, type: "letters", group: 0, title: "Letters s a t p i n", emoji: "🌱" },
   { id: "p-letters-2", grade: 1, level: 1, type: "letters", group: 1, title: "Letters m d g o c k", emoji: "🌿" },
@@ -87,11 +108,11 @@ const allStages = () => [
   { id: "p-rhymes", grade: 1, level: 2, type: "rhyme", title: "Rhyme Time", emoji: "🎵" },
   { id: "p-beats", grade: 1, level: 2, type: "beats", title: "Clap the Beats", emoji: "🥁" },
   // Kindergarten: short vowels one at a time (phonics.js), then blend and build any short-vowel word
-  { id: "k-sight", grade: 2, level: 1, type: "sight", title: "Meet the and a", emoji: "👋" },
-  ...phonics(2, 1),
+  { id: "k-sight", grade: 2, level: 1, type: "sight", title: "Meet the and a", emoji: "👋", before: "k-short-a" },
+  ...withHearts(phonics(2, 1)),
   { id: "k-blend", grade: 2, level: 1, type: "blend", title: "Blend It!", emoji: "🧩" },
   { id: "k-build", grade: 2, level: 1, type: "build", title: "Build It!", emoji: "🏗️" },
-  ...phonics(2, 2),
+  ...withHearts(phonics(2, 2)),
   // 1st to 5th grade (Read Aloud): phonics.js, two levels each
   ...[3, 4, 5, 6, 7].flatMap((g) => [...phonics(g, 1), ...phonics(g, 2)]),
 ];
@@ -166,9 +187,11 @@ export function makeQuestion(stage, k, rand) {
       return { type: "case", letter: l, prompt: `Find little ${l}`, say: `This is big ${l.toUpperCase()}. Find little ${l}.`, answer: l, choices, big: l.toUpperCase(), shown: l.toUpperCase() };
     }
     case "sight": {
-      // Words we just know: hear "the" or "a" and tap it, among the other word and a sounded-out one. Alternates.
-      const [w, phrase] = SIGHT[k % SIGHT.length];
-      const choices = [w, ...SIGHT.map(([x]) => x).filter((x) => x !== w), pick(rand, SIGHT_DECOYS)];
+      // Words we just know: hear one and tap it, among the lesson's other words and a sounded-out one. Takes turns.
+      const set = SIGHT_LESSONS[stage.id] ?? SIGHT;
+      const [w, phrase] = set[k % set.length];
+      const choices = [w, ...shuffle(set.map(([x]) => x).filter((x) => x !== w), rand), pick(rand, SIGHT_DECOYS), pick(rand, SIGHT_DECOYS)]
+        .filter((x, i, a) => a.indexOf(x) === i).slice(0, 3); // the word, the lesson's other words, then sounded-out decoys
       return { type: "sight", word: w, phrase, prompt: `Find the word “${w}”`, say: `Find the word: ${w}. Like in ${phrase}.`,
         answer: w, choices: shuffle(choices, rand).map((x) => ({ word: x })) };
     }
