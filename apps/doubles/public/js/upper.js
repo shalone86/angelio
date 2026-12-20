@@ -390,7 +390,7 @@ export const piecesValue = (c) => c[0] * 100 + c[1] * 10 + c[2];
 export function describePieces(c, isMoney = false) {
   const parts = c.map((n, i) => (n ? `${n} ${pieceName(i, n, isMoney)}` : "")).filter(Boolean);
   if (!parts.length) return `0 ${pieceName(0, 0, isMoney)}`;
-  return parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(", ")} and ${parts.at(-1)}`;
+  return parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(", ")} and ${parts.slice(-1)[0]}`;
 }
 /** Trade 10 small pieces for 1 bigger one, one trade per step, smallest pieces first. */
 export function tradeUpSteps(c) {
@@ -708,7 +708,7 @@ const BUILD = {
     const trades = steps.filter((x) => x.type !== "double" && x.type !== "half");
     const hint = kind === "double"
       ? `${said(c)}, doubled, is ${said(steps[0].counts)}.${trades.length ? ` ${tradeText(trades, isMoney)}.` : ""} Double ${start} is ${ans}!`
-      : `${trades.length ? `${tradeText(trades, isMoney)} to make ${said(trades.at(-1).counts)}. ` : ""}Half of each is ${said(steps.at(-1).counts)}. Half of ${start} is ${ans}!`;
+      : `${trades.length ? `${tradeText(trades, isMoney)} to make ${said(trades.slice(-1)[0].counts)}. ` : ""}Half of each is ${said(steps.slice(-1)[0].counts)}. Half of ${start} is ${ans}!`;
     return {
       ...base(s, idx, `dd-${kind}-${raw}`), op: kind, value: start, hundredths: h, result: out, money: isMoney, pieces: c, steps,
       answer: ans, choices: choices3(ans, wrongs.filter((w) => w && w !== ans && !w.includes("-")), seed + idx),

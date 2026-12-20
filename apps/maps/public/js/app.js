@@ -392,7 +392,7 @@ function renderGridHtml(q, { clickable = false, trail = null, showNumbers = fals
   for (let r = 0; r < q.rows; r++) {
     for (let c = 0; c < q.cols; c++) {
       const cell = q.grid?.[r]?.[c];
-      const isHero = trail ? eqPos(trail.at(-1), [r, c]) : false;
+      const isHero = trail ? eqPos(trail.slice(-1)[0], [r, c]) : false;
       const isVisited = trail ? trail.slice(0, -1).some((p) => eqPos(p, [r, c])) : false;
       const isAnchor = eqPos(q.anchor, [r, c]);
       const isHi = eqPos(q.highlight, [r, c]);
@@ -649,7 +649,7 @@ const ASK = {
     const ok = await new Promise((resolve) => {
       const move = (dir) => {
         if (done || !ctx.alive()) return;
-        const cur = trail.at(-1);
+        const cur = trail.slice(-1)[0];
         const nxt = stepPos(cur, dir, q.rows, q.cols);
         if (eqPos(cur, nxt)) { sfx.oops(); FX.shake(ctx.board.querySelector(".grid-wrap")); return; }
         trail.push(nxt); sfx.key(Math.min(trail.length, 8)); paint();
@@ -660,7 +660,7 @@ const ASK = {
       };
       const submit = () => {
         if (done || !ctx.alive()) return;
-        const cur = trail.at(-1);
+        const cur = trail.slice(-1)[0];
         if (eqPos(cur, q.target)) {
           done = true; unbind(); paint(true); resolve(true); return;
         }

@@ -334,7 +334,7 @@ export function lookAlikes(word, rand = Math.random) {
   // a double letter made single, or a single last consonant doubled
   const dbl = w.findIndex((c, i) => i > 0 && c === w[i - 1]);
   if (dbl > 0) out.add(word.slice(0, dbl) + word.slice(dbl + 1));
-  else if (!VOWELS.includes(w.at(-1))) out.add(word + w.at(-1));
+  else if (!VOWELS.includes(w.slice(-1)[0])) out.add(word + w.slice(-1)[0]);
   // a quiet e added or dropped at the end
   out.add(word.endsWith("e") ? word.slice(0, -1) : word + "e");
   // two letters in the middle swapped
@@ -345,7 +345,7 @@ export function lookAlikes(word, rand = Math.random) {
       for (const v of shuffle([...VOWELS].filter((c) => c !== w[i]), rand)) out.add(word.slice(0, i) + v + word.slice(i + 1));
     }
     if (word.includes("y")) for (const rep of ["i", "ie", "ee"]) out.add(word.replace("y", rep));
-    out.add(word + w.at(-1));
+    out.add(word + w.slice(-1)[0]);
   }
   return [...out].filter((x) => !badFoil(word, x));
 }

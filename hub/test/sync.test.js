@@ -111,3 +111,8 @@ test("the cron handler runs the cleanup, wrangler binds SYNC, and the hub copies
   assert.match(cfg, /"binding": "SYNC"/); assert.match(cfg, /angelio-sync/);
   for (const f of ["sync-merge.js", "sync.js"]) assert.equal(readFileSync(new URL(`../public/js/${f}`, import.meta.url), "utf8"), readFileSync(new URL(`../../kit/${f}`, import.meta.url), "utf8"));
 });
+
+test("a broken % in the sync code is a 400, not a 500", async () => {
+  const r = await call({ SYNC: { prepare: () => { throw new Error("no db"); } } }, "GET", "/api/sync/%E0%A4%A");
+  assert.equal(r.status, 400);
+});

@@ -22,7 +22,7 @@ function miniGrid({
   for (let r = 0; r < rows; r++) {
     for (let c = 0; c < cols; c++) {
       const cell = grid?.[r]?.[c];
-      const isHero = trail ? eqPos(trail.at(-1), [r, c]) : false;
+      const isHero = trail ? eqPos(trail.slice(-1)[0], [r, c]) : false;
       const isVisited = trail ? trail.slice(0, -1).some((p) => eqPos(p, [r, c])) : false;
       const isAnchor = eqPos(anchor, [r, c]);
       const isHi = eqPos(highlight, [r, c]);
@@ -106,7 +106,7 @@ function buildFrames(id) {
       g[1][2] = { e: "🥕" };
       const frame = (trail, text, say, sound = "pop") => ({
         caption: text, say, sound,
-        visual: `${miniGrid({ rows: 4, cols: 4, grid: g, trail, hero: "🐰", highlight: trail.at(-1)[0] === 1 && trail.at(-1)[1] === 2 ? [1, 2] : null })}
+        visual: `${miniGrid({ rows: 4, cols: 4, grid: g, trail, hero: "🐰", highlight: trail.slice(-1)[0][0] === 1 && trail.slice(-1)[0][1] === 2 ? [1, 2] : null })}
           <div class="step-pill">Steps taken: <b>${trail.length - 1}</b></div>`,
       });
       return [

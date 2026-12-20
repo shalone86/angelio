@@ -14,7 +14,7 @@ import { esc } from "./kit/ui.js";
 import { showMatchExample } from "./match-demo.js";
 
 const shuffle = (a) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
-const listed = (cs) => (cs.length === 2 ? cs.join(", or ") : `${cs.slice(0, -1).join(", ")}, or ${cs.at(-1)}`);
+const listed = (cs) => (cs.length === 2 ? cs.join(", or ") : `${cs.slice(0, -1).join(", ")}, or ${cs.slice(-1)[0]}`);
 
 /** What the voice says for a question. */
 export function spoken(q) {

@@ -28,3 +28,15 @@ test("placements: saved with the admin key (old one kept), read by anyone", asyn
   assert.ok([...files.keys()].some((k) => k.startsWith("content/candles/history/")));
   assert.equal((await (await call("/candles")).json()).layout.byzantine.endPriest.x, 1);
 });
+
+test("an empty or wrong-shaped save is refused and wipes nothing (candles and diorama)", async () => {
+  await call("/candles", { layout: { byzantine: { endPriest: { x: 2, z: -8, turn: 0 } } } });
+  const before = files.get("content/candles/layout.json");
+  for (const bad of [{}, { layout: null }, { layout: [] }, { layout: "x" }, null]) assert.equal((await call("/candles", bad)).status, 400);
+  assert.equal(files.get("content/candles/layout.json"), before);
+  await call("/diorama", { scenes: [{ name: "Keep me", emoji: "🏠" }] });
+  const dio = files.get("content/diorama/scenes.json");
+  for (const bad of [{}, { scenes: null }, { scenes: {} }, { scenes: "x" }, null]) assert.equal((await call("/diorama", bad)).status, 400);
+  assert.equal(files.get("content/diorama/scenes.json"), dio);
+  assert.equal((await call("/diorama", { scenes: [] })).status, 200); // an empty list on purpose is still allowed
+});

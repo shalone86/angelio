@@ -182,6 +182,7 @@ async function studioRoutes(request, url, env) {
   if (route === "POST /candles") {
     let body;
     try { body = JSON.parse(await request.text()); } catch { return json({ error: "That wasn't readable." }, 400); }
+    if (!body || typeof body.layout !== "object" || body.layout === null || Array.isArray(body.layout)) return json({ error: "That layout wasn't complete, so nothing was saved." }, 400);
     const layout = cleanLayout(body.layout);
     const old = await env.WATCH_MEDIA.get(CANDLES_LAYOUT);
     if (old) await env.WATCH_MEDIA.put(`content/candles/history/${stamp()}.json`, await old.text(), { httpMetadata: { contentType: "application/json" } });
@@ -198,6 +199,7 @@ async function studioRoutes(request, url, env) {
   if (route === "POST /diorama") {
     let body;
     try { body = JSON.parse(await request.text()); } catch { return json({ error: "That wasn't readable." }, 400); }
+    if (!body || !Array.isArray(body.scenes)) return json({ error: "Those scenes weren't complete, so nothing was saved." }, 400);
     const scenes = cleanDioramaScenes(body.scenes);
     const old = await env.WATCH_MEDIA.get(DIORAMA_SCENES);
     if (old) await env.WATCH_MEDIA.put(`content/diorama/history/${stamp()}.json`, await old.text(), { httpMetadata: { contentType: "application/json" } });
