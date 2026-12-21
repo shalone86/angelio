@@ -174,6 +174,7 @@ export const ABOUT = {
   "fractions/g2-parts": "Fractions: how many equal parts, thirds, fourths, halves.", "fractions/g2-shade": "Fractions: shade the parts, numerator and denominator.",
   "fractions/g3-meet": "Sixths and eighths: unit fractions.", "fractions/g3-name": "Name the fraction of a shape: numerator and denominator.",
   "fractions/g3-line": "Fractions on a number line.", "fractions/g3-equal": "Equivalent fractions: equal fractions.", "fractions/g3-compare": "Comparing fractions: greater than, less than, bigger and smaller.",
+  "fractions/g3-whole": "A whole as a fraction: 4/4 = 1, the same top and bottom number.", "fractions/g4-halves-dec": "Fractions as decimals: 1/2 = 0.5, 1/4 = 0.25, 3/4 = 0.75.",
   "measure/k1-compare": "Measurement: compare length, height and weight. Longer, shorter, taller, heavier.", "measure/k1-coins-intro": "Money: penny, nickel, dime, quarter.",
   "measure/k1-coins-count": "Money: counting pennies, nickels and dimes. Coins.", "measure/k1-clock-intro": "Telling time: the clock, hour hand and minute hand.",
   "measure/k1-clock-half": "Telling time: hours and half hours, o'clock and half past.", "measure/k1-calendar-tally": "Calendar, days of the week, months, and tally marks.",

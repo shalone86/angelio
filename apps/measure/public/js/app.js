@@ -18,6 +18,7 @@ import { mountScratchpad } from "./kit/scratch.js";
 import { pointTo } from "./kit/point.js";
 import { AGAIN_BUTTON, BACK_LABEL, wireAgain } from "./kit/lesson.js";
 import { levelScenes, sceneKey } from "./scenes.js";
+import { dataSvg } from "./stats.js";
 import {
   MONEY_META, fracLabel, compareLengthSvg, rulerSvg, clockSvg, coinSvg,
   moneyTraySvg, scaleSvg, pitcherSvg, chartSvg, calendarSvg, rectGridSvg,
@@ -59,6 +60,7 @@ function renderSpecVisual(spec, { compact = false, interactivePlot = false } = {
   }
   if (spec.moneyTray) parts.push(`<div class="vis-box">${moneyTraySvg(spec.moneyTray, { size: 332 })}</div>`);
   if (spec.calendar) parts.push(`<div class="vis-box">${calendarSvg({ ...spec.calendar, size: 280 })}</div>`);
+  if (spec.dataset) parts.push(`<div class="vis-box">${dataSvg({ ...spec.dataset, size: compact ? 260 : 336 })}</div>`);
   if (spec.chart) parts.push(`<div class="vis-box">${chartSvg({ ...spec.chart, interactive: interactivePlot, size: 336 })}</div>`);
   if (spec.rectGrid) parts.push(`<div class="vis-box">${rectGridSvg({ ...spec.rectGrid, size: compact ? 140 : 224 })}</div>`);
   return parts.join("");

@@ -120,7 +120,7 @@ function checkAnswer(q) {
 }
 
 test("every grade 4-5 question: right answer, unique choices, sizes in range, said in words", () => {
-  for (const L of SENSE_LEVELS.filter((x) => x.kind)) {
+  for (const L of SENSE_LEVELS.filter((x) => x.kind && x.kind !== "evenodd")) { // Even & Odd: sense12.test.js
     for (let seed = 1; seed <= 150; seed++) {
       const round = roundFor(L, seed);
       assert.equal(round.length, 8);

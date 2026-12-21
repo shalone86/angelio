@@ -20,13 +20,13 @@ import { levelScenes, buildScene, sceneKey, evalStep, endOfStep, plainTarget, st
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PUB = path.resolve(HERE, "../public");
 
-test("curriculum structure: 4 grade bands, 27 unique levels, 8 Montessori intros", () => {
+test("curriculum structure: 4 grade bands, 33 unique levels, 8 Montessori intros", () => {
   assert.equal(PER_LEVEL, 6);
   assert.equal(GRADES.length, 4);
-  assert.equal(LEVELS.length, 27);
+  assert.equal(LEVELS.length, 33);
 
   const ids = LEVELS.map((l) => l.id);
-  assert.equal(new Set(ids).size, 27, "every level has a unique id");
+  assert.equal(new Set(ids).size, 33, "every level has a unique id");
   for (const id of ids) {
     assert.equal(levelById(id)?.id, id);
     assert.ok(levelScenes(levelById(id)).length >= 1, `animated scene exists for ${id}`);
@@ -43,7 +43,7 @@ test("curriculum structure: 4 grade bands, 27 unique levels, 8 Montessori intros
   }
 });
 
-test("all 27 levels × 200 seeds produce valid 6-question rounds without undefined/NaN", () => {
+test("all 33 levels × 200 seeds produce valid 6-question rounds without undefined/NaN", () => {
   const validTypes = new Set(["choose", "intro-match", "align-ruler", "set-clock", "build-money", "pour-jug", "plot-x"]);
 
   for (const lvl of LEVELS) {
@@ -372,7 +372,7 @@ test("saved progress is by level id: inserting levels locks nobody out, and old 
   const OLD = ["k1-compare", "k1-coins-intro", "k1-coins-count", "k1-clock-intro", "k1-clock-half", "k1-calendar-tally", "g2-ruler-intro", "g2-ruler-measure", "g2-coins-dollar", "g2-clock-5min", "g2-graphs", "g2-estimate-unit", "g3-elapsed-time", "g3-money-change", "g3-quarter-lineplot", "g3-liquid-mass-intro", "g3-pour-weigh", "g3-perimeter-area", "g4-convert-intro", "g4-convert-units", "g4-schedules", "g5-budget-change", "g5-frac-lineplot"];
   const ids = idsList();
   for (const id of OLD) assert.ok(ids.includes(id), `${id} still exists`);
-  assert.equal(ids.length, OLD.length + 4);
+  assert.equal(ids.length, OLD.length + 10);
   const mem = { "measure:v1": JSON.stringify({ levels: Object.fromEntries(OLD.map((id) => [id, { plays: 1, done: 1, stars: 2 }])), stickers: [], solved: 9, settings: {} }) };
   globalThis.localStorage = { getItem: (k) => mem[k] ?? null, setItem: (k, v) => { mem[k] = String(v); } };
   const S = await import("../public/js/kit/store.js?measure-progress");

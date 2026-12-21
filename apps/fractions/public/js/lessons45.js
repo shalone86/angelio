@@ -26,6 +26,14 @@ export const LESSONS45 = {
   "g4-review": mixUp("Grade 4 mix-up", "🎈", "equal fractions, adding, mixed numbers, times a whole number and decimals"),
   "g5-review": mixUp("Grade 5 mix-up", "🎈", "unlike denominators, sharing, fractions of fractions, percent and word problems"),
 
+  // A whole as a fraction (Grade 3, between Equal Fractions and Bigger or Smaller)
+  "g3-whole": {
+    emoji: "🍩", title: "Meet a whole as a fraction",
+    rule: `When <b>every part</b> is shaded, you have <b>1 whole</b>. Cut into 4 equal parts and shade all 4: <b>4/4 = 1</b>. The top number is the <b>same</b> as the bottom number.`,
+    exampleHtml: `<div class="bars">${row(f(4, 4), barSvg(4, 4))}${row(f(2, 2), barSvg(2, 2, "b"))}</div>${eqn(step(f(4, 4)), sym("="), step("1"), sym("="), step(f(2, 2)))}`,
+    voice: "When every part is shaded, you have one whole. Cut a bar into four equal parts and shade all four. That is four fourths, and four fourths is the same as one whole. Two halves make one whole too. The top number is the same as the bottom number.",
+  },
+
   // ───────── Grade 4 ─────────
   "g4-equiv": {
     emoji: "✖️", title: "Meet equal fractions ×",
@@ -74,6 +82,12 @@ export const LESSONS45 = {
     rule: `<b>3/10</b> is the same as <b>0.3</b>. Cut each tenth into 10 and you get <b>30/100</b>, which is <b>0.30</b>. They are all the same amount!`,
     exampleHtml: `<div class="bars">${row(f(3, 10), barSvg(3, 10))}${row(f(30, 100), barSvg(30, 100, "b"))}</div>${eqn(step(f(3, 10)), sym("="), step("0.3"), sym("="), step(f(30, 100)))}`,
     voice: "Tenths and hundredths can be written as decimals. Three tenths is zero point three. Cut each tenth into ten smaller pieces, and you get thirty hundredths, zero point three zero. They are all the same amount.",
+  },
+  "g4-halves-dec": {
+    emoji: "🥛", title: "Meet halves and quarters as decimals",
+    rule: `<b>1/2 = 5/10 = 0.5</b>. <b>1/4 = 25/100 = 0.25</b>. <b>3/4 = 75/100 = 0.75</b>. Cut into tenths or hundredths, then write the decimal.`,
+    exampleHtml: `<div class="bars">${row(f(1, 2), barSvg(1, 2))}${row(f(5, 10), barSvg(5, 10, "b"))}${row(f(1, 4), barSvg(1, 4))}${row(f(25, 100), barSvg(25, 100, "b"))}</div>${eqn(step(f(1, 2)), sym("="), step("0.5"))}${eqn(step(f(1, 4)), sym("="), step("0.25"))}${eqn(step(f(3, 4)), sym("="), step("0.75"))}`,
+    voice: "Halves and quarters can be written as decimals. One half is the same as five tenths, which is zero point five. One fourth is the same as twenty-five hundredths, which is zero point two five. Three fourths is seventy-five hundredths, zero point seven five.",
   },
   "g4-decimals": {
     emoji: "🔢", title: "Comparing decimals",

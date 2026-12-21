@@ -1,5 +1,6 @@
-// Measurement, Time & Money (Grades K to 5, 27 levels). Pure logic & generators (no DOM); tested in test/measure.test.js.
+// Measurement, Time & Money (Grades K to 5, 33 levels). Pure logic & generators (no DOM); tested in test/measure.test.js.
 import { fracLabel, plural, unitWord } from "./measure-svg.js";
+import { genBarRead, genBarProblems, genMode, genMedian, genMean, genDataMix } from "./stats.js";
 
 export { plural, unitWord };
 
@@ -18,13 +19,13 @@ export const GRADES = [
   },
   {
     n: 3, title: "3rd Grade", emoji: "⏱️",
-    blurb: "Meet Exact Minutes, elapsed time, dollars & making change, quarter-inch line plots, Meet Liquids & Mass, and Meet Perimeter & Area.",
-    levels: ["Time, change & quarter-inch plots", "Liquids, mass & perimeter/area"],
+    blurb: "Meet Exact Minutes, elapsed time, dollars & making change, quarter-inch line plots, bar graphs, Meet Liquids & Mass, and Meet Perimeter & Area.",
+    levels: ["Time, change, plots & bar graphs", "Liquids, mass & perimeter/area"],
   },
   {
     n: 4, title: "Grades 4–5", emoji: "🚀",
-    blurb: "Meet Unit Conversions, converting customary & metric units, multi-step schedules, decimal budgets, adding fractions on a number line, and fractional line plots.",
-    levels: ["Unit conversions & schedules", "Decimal budgets & fractional plots"],
+    blurb: "Meet Unit Conversions, converting customary & metric units, multi-step schedules, decimal budgets, adding fractions on a number line, fractional line plots, bar graph problems, and Meet Mode, Median & Mean.",
+    levels: ["Unit conversions, schedules & bar graphs", "Decimal budgets, fractional plots & data"],
   },
 ];
 
@@ -1385,7 +1386,7 @@ function genG5FracLinePlot(rand) {
   ], rand);
 }
 
-// ───────── LEVELS (23 levels across Grades K–5) ─────────
+// ───────── LEVELS (33 levels across Grades K–5) ─────────
 
 export const LEVELS = [
   // Grades K–1 · Level 1
@@ -1517,6 +1518,13 @@ export const LEVELS = [
     example: `<div class="ex-line">¼ · ½ (two fourths) · ¾</div>`,
     gen: genG3QuarterLinePlot,
   },
+  {
+    id: "g3-bar-graphs", grade: 3, level: 1, title: "Read & Compare Bar Graphs", emoji: "📊",
+    teach: "Read the <b>numbers on the side</b> first. Follow the top of a bar across to find its number. To find how many <b>more</b>, take away: <b>big bar − small bar</b>.",
+    say: "Read the numbers on the side of the bar graph first. Follow the top of a bar across to find its number. To find how many more, take away: the big bar minus the small bar.",
+    example: `<div class="ex-line">Dogs 10 · Cats 6 → 10 − 6 = <b>4 more</b></div>`,
+    gen: genBarRead,
+  },
   // 3rd Grade · Level 2
   {
     id: "g3-liquid-mass-intro", grade: 3, level: 2, title: "Meet Liquids & Mass", emoji: "🧪",
@@ -1571,6 +1579,13 @@ export const LEVELS = [
     example: `<div class="ex-line">11:45 → 12:00 (15m) → 12:35 (50m total)</div><div class="ex-line">9:20 → 10:20 (1 hr) → 10:55 (35 min): <b>1 hr 35 min</b> elapsed</div>`,
     gen: genG4Schedules,
   },
+  {
+    id: "g4-bar-problems", grade: 4, level: 1, title: "Bar Graph Problems", emoji: "📉",
+    teach: "Read each bar first. <b>Add</b> to put bars together. <b>Take away</b> to find how many <b>more</b> or <b>fewer</b>. Check the number scale: it can count by 5s, 10s or 20s!",
+    say: "Read each bar first. Add to put bars together. Take away to find how many more or how many fewer. Check the number scale: it can count by fives, tens, or twenties.",
+    example: `<div class="ex-line">15 + 20 = <b>35</b> together · 20 − 5 = <b>15</b> fewer</div>`,
+    gen: genBarProblems,
+  },
   // Grades 4–5 · Level 2
   {
     id: "g5-budget-change", grade: 4, level: 2, title: "Prices, Totals & Change", emoji: "🛒",
@@ -1593,6 +1608,34 @@ export const LEVELS = [
     example: `<div class="ex-line">2¼ + 2¼ = 4½ · 2¾ − 1¼ = 1½</div>`,
     gen: genG5FracLinePlot,
   },
+  {
+    id: "g4-mode", grade: 4, level: 2, title: "Meet Mode", emoji: "🎯",
+    teach: "The <b>mode</b> is the number that shows up the <b>most</b>. In <b>2, 5, 5, 7</b> the mode is <b>5</b>, because it shows up twice.",
+    say: "The mode is the number that shows up the most. In the numbers 2, 5, 5, 7, the number 5 shows up twice. So the mode is 5.",
+    example: `<div class="ex-line">2, 5, 5, 7 → 5 shows up the most → mode = <b>5</b></div>`,
+    gen: genMode,
+  },
+  {
+    id: "g4-median", grade: 4, level: 2, title: "Meet Median", emoji: "📍",
+    teach: "The <b>median</b> is the number in the <b>middle</b>. First put the numbers <b>in order</b>: <b>3, 9, 5, 7, 4</b> becomes <b>3, 4, 5, 7, 9</b>. The median is <b>5</b>.",
+    say: "The median is the number in the middle. First put the numbers in order. 3, 9, 5, 7, 4 becomes 3, 4, 5, 7, 9. Two numbers on each side. The median is 5.",
+    example: `<div class="ex-line">3, 9, 5, 7, 4 → 3, 4, <b>5</b>, 7, 9 → median = <b>5</b></div>`,
+    gen: genMedian,
+  },
+  {
+    id: "g5-mean", grade: 4, level: 2, title: "Meet Mean", emoji: "🍪",
+    teach: "The <b>mean</b> is what each one gets when everything is <b>shared equally</b>. <b>Add</b> the numbers, then <b>divide</b> by how many numbers there are.",
+    say: "The mean is what each one gets when everything is shared equally. Add the numbers, then divide by how many numbers there are. 2 plus 4 plus 6 is 12. 12 divided by 3 is 4. The mean is 4.",
+    example: `<div class="ex-line">2 + 4 + 6 = 12 → 12 ÷ 3 = <b>4</b> → mean = <b>4</b></div>`,
+    gen: genMean,
+  },
+  {
+    id: "g5-data-mix", grade: 4, level: 2, title: "Mode, Median or Mean?", emoji: "🧠",
+    teach: "<b>Mode</b> = the number that shows up the <b>most</b>. <b>Median</b> = the <b>middle</b> number, in order. <b>Mean</b> = <b>share equally</b>: add, then divide.",
+    say: "Mode is the number that shows up the most. Median is the middle number, after you put them in order. Mean is what you get when you share equally: add, then divide.",
+    example: `<div class="ex-line">2, 4, 4, 6, 9 → mode <b>4</b> · median <b>4</b> · mean <b>5</b></div>`,
+    gen: genDataMix,
+  },
 ];
 
 export const levelById = (id) => LEVELS.find((l) => l.id === id);
@@ -1606,7 +1649,7 @@ export function makeLevel(level, seed = Date.now()) {
 export const starsFor = (mistakes) => (mistakes === 0 ? 3 : mistakes <= 3 ? 2 : 1);
 
 /** Levels where every question has numbers to work out (money, time, conversion, multi-step): the ✏️ scratchpad is always offered. */
-const SCRATCH_LEVELS = new Set(["g2-coins-dollar", "g3-elapsed-time", "g3-money-change", "g3-pour-weigh", "g3-perimeter-area", "g4-convert-units", "g4-schedules", "g5-budget-change", "g5-frac-bridge", "g5-frac-lineplot"]);
+const SCRATCH_LEVELS = new Set(["g3-bar-graphs", "g4-bar-problems", "g4-median", "g5-mean", "g5-data-mix", "g2-coins-dollar", "g3-elapsed-time", "g3-money-change", "g3-pour-weigh", "g3-perimeter-area", "g4-convert-units", "g4-schedules", "g5-budget-change", "g5-frac-bridge", "g5-frac-lineplot"]);
 
 /** Does this question get the ✏️ scratchpad? Grades 2-5 only (never the Montessori intros) and only with numbers to work with. */
 export function wantsScratch(level, q) {

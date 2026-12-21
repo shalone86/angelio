@@ -40,8 +40,8 @@ const ABOUT = `
   <ul>
     <li><b>Grade 1:</b> fair shares (equal parts), halves and fourths of a shape.</li>
     <li><b>Grade 2:</b> halves, thirds and fourths; naming the parts and shading a fraction.</li>
-    <li><b>Grade 3:</b> fractions as numbers: naming them, placing them on a number line from 0 to 1, equal fractions, and comparing.</li>
-    <li><b>Grade 4:</b> equal fractions by multiplying, comparing unlike fractions, breaking a fraction apart, adding and subtracting, mixed numbers, a whole number times a fraction, and tenths and hundredths as decimals.</li>
+    <li><b>Grade 3:</b> fractions as numbers: naming them, placing them on a number line from 0 to 1, equal fractions, a whole as a fraction (4/4 = 1), and comparing.</li>
+    <li><b>Grade 4:</b> equal fractions by multiplying, comparing unlike fractions, breaking a fraction apart, adding and subtracting, mixed numbers, a whole number times a fraction, and tenths, hundredths, halves and quarters as decimals.</li>
     <li><b>Grade 5:</b> adding and subtracting unlike fractions, fractions as sharing, fraction times fraction, a fraction of a number, dividing with unit fractions, word problems, and a first look at percent.</li>
   </ul>
   <p>Every level has 8 questions and they get harder as you go. Some you tap, some you build (shade, cut, place on the number line) and some you type. <b>3 stars</b> means no hints used and at most one mistake, so stars show real mastery. Each grade ends with a mix-up level.</p>
