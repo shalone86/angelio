@@ -14,6 +14,60 @@ export const SPEEDS = [
   { id: "normal", label: "🐇 Normal", k: 0.95 },
 ];
 
+// Four looks for the notes, from easiest to a hymnal's: one button steps through them and the tower remembers the last.
+// The staff looks are written in C (do is always the note under the staff), with real note shapes for how long each lasts.
+export const LOOKS = [
+  { id: "colors", label: "🎨 Colors" },
+  { id: "names", label: "🎨 do re mi" },
+  { id: "staff", label: "🎼 Color notes" },
+  { id: "ink", label: "🎼 Notes" },
+  { id: "book", label: "📖 As in the book" }, // only for a hymn whose printed key we know (hymn.key)
+];
+/** The looks a hymn can wear: "As in the book" needs the key its source prints (hymns.js `key`, never guessed). */
+export const looksFor = (hymn) => LOOKS.filter((l) => l.id !== "book" || !!KEYS[hymn?.key]);
+// A printed key: how many letter steps do sits above C, how many semitones, and its sharps or flats as staff positions
+// (0 = the bottom line, E; so F on the top line is 8, C is 5, B is 4, E is 7).
+export const KEYS = {
+  C: { step: 0, semi: 0, sharps: [], flats: [] },
+  D: { step: 1, semi: 2, sharps: [8, 5], flats: [] },
+  F: { step: 3, semi: 5, sharps: [], flats: [4] },
+  G: { step: 4, semi: 7, sharps: [8], flats: [] },
+  Bb: { step: 6, semi: 10, sharps: [], flats: [4, 7] },
+};
+/** "As in the book": how far the hymn moves from C. `steps` up the staff and `semis` in pitch, in the octave where its
+ *  notes sit best on the staff (as a hymnal prints a tune for singing). Null when the hymn's key isn't known. */
+export function bookShift(hymn) {
+  const k = KEYS[hymn?.key];
+  if (!k) return null;
+  const ps = notesOf(hymn).filter((n) => n.d != null).map((n) => staffPos(n.d));
+  if (!ps.length) return null;
+  const mean = ps.reduce((a, b) => a + b, 0) / ps.length, lo = Math.min(...ps), hi = Math.max(...ps);
+  const cost = (s) => Math.max(0, -2 - (lo + s)) * 10 + Math.max(0, hi + s - 10) * 10 + Math.abs(mean + s - 4);
+  const up = cost(k.step) <= cost(k.step - 7);
+  return { steps: up ? k.step : k.step - 7, semis: up ? k.semi : k.semi - 12, sharps: k.sharps, flats: k.flats };
+}
+/** The short ledger lines a note at a staff position needs. */
+export function ledgersAt(p) {
+  const out = [];
+  for (let q = -2; q >= p; q -= 2) out.push(q);
+  for (let q = 10; q <= p; q += 2) out.push(q);
+  return out;
+}
+const LOOK_KEY = "belltower:songlook";
+const savedLook = (hymn) => { try { const v = localStorage.getItem(LOOK_KEY); return looksFor(hymn).some((l) => l.id === v) ? v : v === "book" ? "ink" : "colors"; } catch { return "colors"; } };
+/** The staff in the ribbon, in pixels: the top line's height and the gap of one step (line to space). */
+export const STAFF = { top: 34, step: 7 };
+/** Where a note sits on the ribbon's staff (px from the top): the top line is staff position 8. */
+export const staffY = (d, steps = 0) => STAFF.top + (8 - staffPos(d) - steps) * STAFF.step;
+/** A note's shape from its beats: filled or open head, stem, dot, flag (a quarter note is one beat). */
+export function noteShape(beats) {
+  const b = Number(beats) || 1;
+  if (b >= 4) return { open: true, stem: false, dot: b >= 6 && b < 8, flag: false }; // whole (dotted: 6)
+  if (b >= 2) return { open: true, stem: true, dot: b >= 3, flag: false };           // half (dotted: 3)
+  if (b >= 1) return { open: false, stem: true, dot: b >= 1.5, flag: false };        // quarter (dotted: 1.5)
+  return { open: false, stem: true, dot: b >= 0.75, flag: true };                    // eighth
+}
+
 /** Words to sing along with: some lines sung one syllable a note, or every line lit up whole (a chant set to its Slavonic). */
 const hasWords = (h) => !!h.lines?.length && (h.lines.some((l) => l.w) || h.lines.every((l) => l.t));
 /** Every hymn that has words kids can sing along with (a short part is left out when the whole hymn is here too). */
@@ -72,6 +126,10 @@ export function lineSpan(track, line) {
 /** Beats of quiet before a repeated line starts again. */
 export const LOOP_GAP = 2;
 
+/** Opened from Watch & Sing's hymn cards (?from=watch): the back buttons lead there, not into the tower. */
+const fromWatch = () => { try { return new URLSearchParams(globalThis.location?.search ?? "").get("from") === "watch"; } catch { return false; } };
+const WATCH = "/watch/";
+
 const SEASON_TAG = {
   christmas: "⭐ Christmas", easter: "🌅 Easter", lent: "🌿 Lent", ordinary: "⛪ Hymn",
 };
@@ -96,7 +154,7 @@ export function mountSongbook(app, hymnId = "") {
             </a>`;
           }).join("")}
         </div>
-        <p class="center"><a class="btn" href="#/menu">🏠 Back to the tower</a></p>
+        <p class="center">${fromWatch() ? `<a class="btn" href="${WATCH}">◀ Back to Watch &amp; Sing</a>` : `<a class="btn" href="#/menu">🏠 Back to the tower</a>`}</p>
       </section>`;
     return () => {};
   }
@@ -110,7 +168,9 @@ export function mountSongbook(app, hymnId = "") {
   let voice = hymn.eastern ? "choir" : "bells";
   const langs = languagesOf(hymn);
   let lang = langs[0];
-  let names = false; // do-re-mi on the note pills: off, so the words are what gets sung
+  const myLooks = looksFor(hymn), book = bookShift(hymn);
+  const moved = () => (look === "book" && book ? book : null); // "As in the book": notes and sound move to the printed key
+  let look = savedLook(hymn); // how the notes are drawn (LOOKS): colors unless the child picked another
   const speedK = () => (SPEEDS.find((s) => s.id === speedId) ?? SPEEDS[1]).k;
   let track = buildTrack(hymn, speedK(), lang);
   let curTime = 0;
@@ -131,7 +191,7 @@ export function mountSongbook(app, hymnId = "") {
   app.innerHTML = `
     <section class="sing-stage">
       <div class="sing-head">
-        <a class="icon-btn" href="#/songs" aria-label="All songs">◀</a>
+        ${fromWatch() ? `<a class="icon-btn" href="${WATCH}" aria-label="Back to Watch and Sing">◀</a>` : `<a class="icon-btn" href="#/songs" aria-label="All songs">◀</a>`}
         <div class="sing-title-box">
           <h1>🎵 ${esc(hymn.title)}</h1>
           <p class="muted small">${esc(hymn.credit ?? "Public domain hymn")} · Sing along!</p>
@@ -141,6 +201,7 @@ export function mountSongbook(app, hymnId = "") {
 
       <div class="sing-ribbon" aria-label="Scrolling words and notes">
         <div class="sing-staff" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="sing-clef" aria-hidden="true">𝄞<span data-keysig></span></div>
         <div class="sing-playhead" aria-hidden="true"></div>
         <div class="sing-lane" data-lane></div>
       </div>
@@ -152,7 +213,7 @@ export function mountSongbook(app, hymnId = "") {
           ${SPEEDS.map((s) => `<button type="button" class="sing-pill${s.id === speedId ? " on" : ""}" data-speed="${s.id}">${s.label}</button>`).join("")}
         </div>
         <button type="button" class="sing-pill" data-voice-mode>${voice === "choir" ? "🎶 Choir" : "🔔 Bells"}</button>
-        <button type="button" class="sing-pill" data-names aria-pressed="false">do re mi</button>
+        <button type="button" class="sing-pill" data-look aria-label="How the notes look"></button>
         ${langs.length > 1 ? `<div class="sing-pills" role="group" aria-label="Language">
           ${langs.map((l) => `<button type="button" class="sing-pill${l === lang ? " on" : ""}" data-lang="${l}">${esc(LANG_NAMES[l] ?? l)}</button>`).join("")}
         </div>` : ""}
@@ -173,7 +234,8 @@ export function mountSongbook(app, hymnId = "") {
   const toggleBtn = app.querySelector("[data-toggle]");
   const restartBtn = app.querySelector("[data-restart]");
   const voiceBtn = app.querySelector("[data-voice-mode]");
-  const namesBtn = app.querySelector("[data-names]");
+  const lookBtn = app.querySelector("[data-look]");
+  const keysigEl = app.querySelector("[data-keysig]");
   const lyricsEl = app.querySelector("[data-lyrics]");
   let lyricSpans = [];
   let lyricVerses = [];
@@ -220,7 +282,21 @@ export function mountSongbook(app, hymnId = "") {
         dot.style.top = `${noteY(ev.pitchPos)}%`;
         dot.style.width = `${w}px`;
         dot.style.setProperty("--nc", ev.color);
-        dot.innerHTML = `<span>${esc(ev.name)}</span>`; // shown only with "do re mi" on (CSS)
+        // The staff looks (CSS): the pill becomes a note head at its real height, with a stem, dot or flag for its length.
+        const shape = noteShape(ev.beats);
+        const up = moved()?.steps ?? 0;
+        dot.style.setProperty("--sy", `${staffY(ev.d, up)}px`);
+        dot.classList.toggle("open", shape.open);
+        dot.classList.toggle("nostem", !shape.stem);
+        dot.classList.toggle("down", ev.pitchPos + up >= 4);
+        dot.innerHTML = `<span>${esc(ev.name)}</span>${shape.dot ? '<u class="dot"></u>' : ""}${shape.flag ? '<u class="flag"></u>' : ""}`; // the name shows only with "do re mi" on (CSS)
+        for (const q of ledgersAt(ev.pitchPos + up)) {
+          const line = document.createElement("i");
+          line.className = "sing-ledger";
+          line.style.left = `${x - 6}px`;
+          line.style.top = `${STAFF.top + (8 - q) * STAFF.step}px`;
+          laneEl.append(line);
+        }
         laneEl.append(dot);
         noteEls.push({ idx: ev.idx, el: dot, t0: ev.t0, t1: ev.t1 });
       }
@@ -271,8 +347,9 @@ export function mountSongbook(app, hymnId = "") {
       if (ev.d == null || ev.t0 < curTime - 0.05) continue;
       if (loopLine >= 0 && ev.line !== loopLine) continue;
       const at = audioZero + ev.t0;
-      if (voice === "choir") A.sing(ev.d, { at, dur: Math.max(0.18, (ev.t1 - ev.t0) * 0.92), vol: 0.78 });
-      else A.ring(ev.d, { at, vol: 0.58 });
+      const tonic = moved() ? 261.63 * 2 ** (moved().semis / 12) : undefined;
+      if (voice === "choir") A.sing(ev.d, { at, dur: Math.max(0.18, (ev.t1 - ev.t0) * 0.92), vol: 0.78, tonic });
+      else A.ring(ev.d, { at, vol: 0.58, tonic });
     }
   };
 
@@ -367,12 +444,24 @@ export function mountSongbook(app, hymnId = "") {
     voice = voice === "choir" ? "bells" : "choir";
     voiceBtn.textContent = voice === "choir" ? "🎶 Choir" : "🔔 Bells";
   });
-  namesBtn.addEventListener("click", () => {
-    names = !names;
-    namesBtn.classList.toggle("on", names);
-    namesBtn.setAttribute("aria-pressed", String(names));
-    ribbonEl.classList.toggle("names", names);
+  const paintLook = () => {
+    lookBtn.textContent = (LOOKS.find((l) => l.id === look) ?? LOOKS[0]).label;
+    ribbonEl.classList.toggle("names", look === "names");
+    ribbonEl.classList.toggle("staffy", look === "staff" || look === "ink" || look === "book");
+    ribbonEl.classList.toggle("ink", look === "ink" || look === "book");
+    // The key's sharps or flats sit after the clef, each on its own line or space.
+    const m = moved(), at = (p) => STAFF.top + (8 - p) * STAFF.step;
+    keysigEl.innerHTML = m ? [...m.sharps.map((p, i) => `<b style="left:${i * 11}px;top:${at(p)}px">♯</b>`), ...m.flats.map((p, i) => `<b style="left:${i * 10}px;top:${at(p) - 4}px">♭</b>`)].join("") : "";
+    ribbonEl.style.setProperty("--sig", String(m ? m.sharps.length + m.flats.length : 0));
+  };
+  lookBtn.addEventListener("click", () => {
+    const wasMoved = !!moved();
+    look = myLooks[(myLooks.findIndex((l) => l.id === look) + 1) % myLooks.length].id;
+    try { localStorage.setItem(LOOK_KEY, look); } catch { /* not kept */ }
+    paintLook();
+    if (wasMoved !== !!moved()) { buildLane(); paintFrame(); } // the notes sit at other heights in the printed key
   });
+  paintLook();
   app.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
     if (b.dataset.lang === lang) return;
     setPlaying(false);

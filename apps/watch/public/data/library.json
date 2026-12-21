@@ -1,6 +1,6 @@
 {
  "source": "Angelio Studio",
- "built": "2026-12-20",
+ "built": "2026-12-21",
  "courses": [
   {
    "id": "intro-to-byzantine-rite",
@@ -134,7 +134,9 @@
    "emoji": "✝️",
    "items": [
     "who-is-god",
-    "what-is-the-trinity"
+    "what-is-the-trinity",
+    "what-are-angels",
+    "who-is-saint-michael-the-archangel"
    ]
   },
   {
@@ -2032,101 +2034,211 @@
   },
   {
    "id": "who-is-saint-michael-the-archangel",
-   "title": "Who is Saint Michael the Archangel?",
+   "title": "Michael, Gabriel and Raphael",
    "about": null,
-   "video": "media/files/2023/07/Who-is-Saint-Michael-for-Kids.mp4",
-   "poster": "media/images/size/w600/2023/07/Screenshot-2023-07-06-204623.png",
+   "poster": "media/studio/2026/12/poster-27f5a9.jpg",
    "tags": [
     "angels",
     "catholic-kids-video-lessons"
    ],
-   "date": "2023-07-06",
+   "date": "2026-12-21",
    "quiz": [
     {
      "type": "choice",
-     "q": "What does the name Michael mean?",
+     "q": "How many angels does the Bible call by name? Three, ten, or one hundred?",
      "choices": [
-      "Who is like God?",
-      "Strong horse",
-      "Little star"
+      "Three",
+      "Ten",
+      "One hundred"
      ],
      "answer": 0,
-     "why": "In the video: the name Michael means “Who is like God?”"
+     "why": "The Bible names three angels, Michael, Gabriel and Raphael; we call them archangels."
     },
     {
      "type": "choice",
-     "q": "Who did Michael and the good angels fight?",
+     "q": "What does the name Michael mean? Who is like God? God is far away? Or, God is asleep?",
      "choices": [
-      "The devil and his followers",
-      "The Romans",
-      "The giants"
+      "Who is like God?",
+      "God is far away",
+      "God is asleep"
      ],
      "answer": 0,
-     "why": "In the video: in a big battle in heaven, Michael and the good angels fought against the devil and his followers."
+     "why": "Michael led the good angels against the fallen ones; his name means \"Who is like God?\""
     },
     {
-     "type": "blank",
-     "q": "Saint Michael helps and ____ people.",
-     "words": [
-      "protects",
-      "scares",
-      "forgets"
+     "type": "choice",
+     "q": "What is Gabriel's special job? Bringing God's messages, guarding a castle, or counting the stars?",
+     "choices": [
+      "Bringing God's messages",
+      "Guarding a castle",
+      "Counting the stars"
      ],
-     "answer": "protects",
-     "why": "In the video: Saint Michael's main job is to help and protect people and to fight against Satan."
+     "answer": 0,
+     "why": "Gabriel is God's messenger; he announced the births of John the Baptist and of Jesus."
+    },
+    {
+     "type": "choice",
+     "q": "Who walked with Tobias and kept him safe? Raphael, Michael, or Gabriel?",
+     "choices": [
+      "Raphael",
+      "Michael",
+      "Gabriel"
+     ],
+     "answer": 0,
+     "why": "Raphael, whose name means \"God has healed\", traveled with Tobias, healed his father's blindness, and then said who he was."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? Gabriel told Mary that she would be the Mother of Jesus.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "why": "Gabriel is God's messenger; he announced the births of John the Baptist and of Jesus."
     }
    ],
-   "transcript": null,
-   "quizDraft": true
+   "transcript": [
+    "God made more angels than we can count. But the Bible tells us the names of just a few. An Eastern Catholic catechism says",
+    "“Holy Scripture refers to some of them by name ... Michael ... Raphael ... Gabriel.” (Christ – Our Pascha 117)",
+    "Michael, Gabriel, and Raphael. We call them archangels. That means they are leaders among the angels, and God gives them very big jobs. Let's meet them, one at a time!",
+    "How many angels does the Bible call by name? Three, ten, or one hundred?",
+    "Three! First, meet Michael. The same catechism says",
+    "“The Archangel Michael who led the battle against the fallen spirits, is called ... the chief commander of God’s army.” (Christ – Our Pascha 143)",
+    "Long ago, some angels turned against God. Michael stood up and said, Who is like God? That is what his name means. He led the good angels, and they won. That is why pictures show Michael with a sword. When something bad frightens us, we can ask Saint Michael to defend us.",
+    "What does the name Michael mean? Who is like God? God is far away? Or, God is asleep?",
+    "Who is like God! Next, meet Gabriel. Gabriel is God's messenger. The Catechism says",
+    "“The angel Gabriel announced the birth of the Precursor and that of Jesus himself.” (Catechism 332)",
+    "Precursor is a big word for John the Baptist, who came to get people ready for Jesus. Gabriel announced that John would be born. Then God sent Gabriel to Mary, to tell her that she would be the Mother of Jesus. And Mary said yes! Gabriel brought the best news the world has ever heard.",
+    "What is Gabriel's special job? Bringing God's messages, guarding a castle, or counting the stars?",
+    "Bringing God's messages! And now, meet Raphael. His name means, God has healed. The Catholic Encyclopedia tells his story from the Bible. It says",
+    "“He was sent by the Lord to heal him of his blindness.” (Catholic Encyclopedia, St. Raphael)",
+    "A young man named Tobias had to go on a long trip. A friendly traveler walked with him and kept him safe the whole way. Tobias thought he was just a man. When they came home, the traveler helped to heal Tobias's father, who was blind. Then he told them his secret. I am the angel Raphael! Raphael reminds us that God takes care of us when we travel, and when we are sick.",
+    "Who walked with Tobias and kept him safe? Raphael, Michael, or Gabriel?",
+    "Raphael! The Church loves these three archangels, and she remembers them when she prays. The Catechism says",
+    "“She celebrates the memory of certain angels more particularly ... Michael ... Gabriel ... Raphael ... and the guardian angels.” (Catechism 335)",
+    "The archangels even have their own feast days. In Roman Catholic churches, Saint Michael's feast is September twenty-ninth, and Gabriel and Raphael are remembered with him. In Eastern Catholic churches, the feast is November eighth. On those days we thank God for Michael, who defends us, Gabriel, who brings good news, and Raphael, who heals.",
+    "Now you're the teacher! Your class wants to know about the archangels. Which sentence goes on the board? Michael defends, Gabriel brings news, Raphael heals. The archangels are three kings. Or, the archangels are people who died?",
+    "Your class learned it! Michael defends, Gabriel brings news, and Raphael heals. You're a great teacher.",
+    "Let's remember! Four quick questions.",
+    "Great remembering! Saint Michael, Saint Gabriel, and Saint Raphael, pray for us!"
+   ],
+   "quizDraft": true,
+   "lesson3d": "media/studio/2026/12/click-along-bbe1c2.json",
+   "sources": [
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catholic Encyclopedia: St. Raphael",
+     "url": "https://www.newadvent.org/cathen/12640b.htm"
+    },
+    {
+     "label": "Catechism of the Catholic Church",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1A.HTM"
+    },
+    {
+     "label": "Catholic Encyclopedia: St. Michael the Archangel",
+     "url": "https://www.newadvent.org/cathen/10275b.htm"
+    }
+   ]
   },
   {
    "id": "what-are-angels",
-   "title": "What are Angels",
+   "title": "What Are Angels?",
    "about": null,
-   "video": "media/files/2023/07/angels-basics-for-kids.mp4",
-   "poster": "media/images/size/w600/2023/06/kids-course-thumbnails-1.png",
+   "poster": "media/studio/2026/12/poster-339dee.jpg",
    "tags": [
     "angels",
     "catholic-kids-video-lessons"
    ],
-   "date": "2023-10-30",
+   "date": "2026-12-21",
    "quiz": [
     {
      "type": "choice",
-     "q": "Do angels have bodies like ours?",
+     "q": "What are angels? God's servants and messengers, little gods, or people with wings?",
      "choices": [
-      "No, they are spirits",
-      "Yes, just like us",
-      "Only on Sundays"
+      "God's servants and messengers",
+      "Little gods",
+      "People with wings"
      ],
      "answer": 0,
-     "why": "In the video, from Catechism 328–330: angels are helpers from heaven who don't have physical bodies."
-    },
-    {
-     "type": "blank",
-     "q": "Angels are God's ____.",
-     "words": [
-      "messengers",
-      "pets",
-      "toys"
-     ],
-     "answer": "messengers",
-     "why": "In the video: angels are God's messengers, like at the Annunciation and at Christ's birth."
+     "why": "Angels are spirits without bodies, servants and messengers of God."
     },
     {
      "type": "choice",
-     "q": "Which angel told Mary she would have baby Jesus?",
+     "q": "Which angel brought God's message to Mary? Gabriel, Michael, or Raphael?",
      "choices": [
       "Gabriel",
       "Michael",
       "Raphael"
      ],
      "answer": 0,
-     "why": "In the video: the angel Gabriel told Mary she would have a baby who would be the Savior of the world."
+     "why": "Angels bring God's messages; Gabriel was sent to Mary."
+    },
+    {
+     "type": "choice",
+     "q": "What do the angels sing to God? Holy, holy, holy. Happy birthday. Or row, row, row your boat?",
+     "choices": [
+      "Holy, holy, holy",
+      "Happy birthday",
+      "Row, row, row your boat"
+     ],
+     "answer": 0,
+     "why": "The angels praise God, and at the liturgy we join them."
+    },
+    {
+     "type": "choice",
+     "q": "True or false? People turn into angels when they die.",
+     "choices": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "why": "Angels are spirits without bodies, servants and messengers of God."
     }
    ],
-   "transcript": null,
-   "quizDraft": true
+   "transcript": [
+    "God made everything we can see. And he made things we cannot see, too. He made the angels! What is an angel? The Catechism tells us.",
+    "“With their whole beings the angels are servants and messengers of God.” (Catechism 329)",
+    "Angels are spirits. They have no bodies like we do, so most of the time we cannot see them. But they are real. They are very smart and very strong, and they never die. Everything an angel does, it does for God.",
+    "So what are angels? God's servants and messengers, little gods, or people with wings?",
+    "God's servants and messengers! The word angel even means messenger. An Eastern Catholic catechism says",
+    "“Angels manifest the presence of God in the world, announcing to human beings the will of God.” (Christ – Our Pascha 117)",
+    "One day God sent the angel Gabriel to a town called Nazareth, to a young woman named Mary. Gabriel told her that she would be the Mother of Jesus, the Son of God. And Mary said yes! It was the most important message ever.",
+    "Which angel brought God's message to Mary? Gabriel, Michael, or Raphael?",
+    "Gabriel! But the angels' favorite thing to do is to praise God. There are more angels than we can count, and they never stop singing. The Catechism says",
+    "“In her liturgy, the Church joins with the angels to adore the thrice-holy God.” (Catechism 335)",
+    "In heaven the angels stand around God and sing, Holy, holy, holy! The angels closest to him are called seraphim and cherubim. And here is something wonderful. When we go to church, we sing Holy, holy, holy too. We are singing together with the angels!",
+    "What do the angels sing to God? Holy, holy, holy. Happy birthday. Or row, row, row your boat?",
+    "Holy, holy, holy! Now, God made every angel good. But long ago, some angels chose to turn away from God. The Catechism says",
+    "“The devil and the other demons were indeed created naturally good by God, but they became evil by their own doing.” (Catechism 391)",
+    "Those angels were proud. They wanted to be as great as God. But the good angels stayed with God, and their leader was the archangel Michael. His name means, Who is like God? No one is like God! We do not need to be afraid, because God is stronger than every bad angel, and Michael and the good angels are on our side.",
+    "And here is the best part. God gave one of his angels to you! The Catechism says",
+    "“Beside each believer stands an angel as protector and shepherd leading him to life.” (Catechism 336)",
+    "This is your guardian angel. Your angel stays beside you all day and all night, watches over you, and prays for you. You can talk to your guardian angel any time. Angel of God, my guardian dear, be at my side today!",
+    "Now you're the teacher! Your class wants to know about angels. Which sentence goes on the board? Angels are spirits who serve God. Angels are people who died. Or angels are little gods?",
+    "Your class learned it! Angels are spirits who serve God. You're a great teacher.",
+    "Let's remember! Four quick questions.",
+    "Great remembering! Angels serve God, bring his messages, sing his praise, and watch over you. Say hello to your guardian angel today!"
+   ],
+   "quizDraft": true,
+   "lesson3d": "media/studio/2026/12/click-along-2b606e.json",
+   "sources": [
+    {
+     "label": "Catechism of the Catholic Church",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1A.HTM"
+    },
+    {
+     "label": "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church",
+     "url": "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+    },
+    {
+     "label": "Catechism of the Catholic Church",
+     "url": "https://www.vatican.va/archive/ENG0015/__P1C.HTM"
+    }
+   ]
   },
   {
    "id": "what-is-advent",
@@ -5181,8 +5293,8 @@
   {
    "id": "the-days-after-christmas-3d",
    "title": "The Days After Christmas",
-   "lesson3d": "media/studio/2026/12/click-along-7bd33a.json",
-   "poster": "media/studio/2026/12/poster-8d21cf.jpg",
+   "lesson3d": "media/studio/2026/12/click-along-2b0898.json",
+   "poster": "media/studio/2026/12/poster-0a9535.jpg",
    "quiz": [
     {
      "type": "choice",
