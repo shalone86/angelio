@@ -6,6 +6,7 @@
 //     No drawn frames or highlights. Glass is a real glass material (palette color 9), on every side of the house.
 //   - doors sit one voxel back too (the knob stands one voxel out from the door), run down to the ground, and are at least 8 wide and 9 tall: as wide as his
 //     people's widest head (8) and taller than his people (8). A person in a tall hat bends down to go in.
+//     That is a single door, with one knob. A double door must fit two heads side by side: at least 16 wide.
 //   - a flat roof slab that overhangs: two trim rows, then the roof color speckled, a darker line on the front and
 //     back edges; chimneys are 4 × 4 with a trim cap
 //   - any colors (his are stand-ins). Every color has a fixed palette number (ROLE), so a lesson or game can recolor a
@@ -91,7 +92,9 @@ export function buildHouse(spec) {
       const face = w.door.face ?? "front";
       open(face, w.door.a, 0, dw, dh, (u, z) => (hash(u, z, 77) < 0.5 ? ROLE.doorA : ROLE.doorB));
       // the knobs stand one voxel out from the door (in the wall's outer layer), as on his house
-      for (const u of [w.door.a + mid - 1, w.door.a + mid]) {
+      // One knob: a single door. A double door (`double: true`, a knob on each leaf) must fit two heads side by side.
+      if (w.door.double && dw < 2 * DOOR_W) throw new Error(`${spec.name}: a double door must be at least ${2 * DOOR_W} wide (two of his people's heads side by side)`);
+      for (const u of w.door.double ? [w.door.a + mid - 1, w.door.a + mid] : [w.door.a + dw - 2]) {
         const [kx, ky] = face === "front" ? [w.x + u, w.y] : face === "back" ? [w.x + u, y1] : face === "left" ? [w.x, w.y + u] : [x1, w.y + u];
         set(kx, ky, w.z + 4, ROLE.knob);
       }
