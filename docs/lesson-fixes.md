@@ -66,7 +66,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Calvary shows Jesus and the two thieves on the crosses (`jesus-crucified`, `thief-crucified`, `thief-beard-crucified` at the `cross-…` marks). (Dec 20)
 - Small props (food, fish, baskets, a boat) are designed big, with many small blocks, and shrunk down: use `LessonCore.fine.put` (places-bible.js), never a few plain boxes. (Dec 20)
 - Someone at a desk sits on the stool with his hands forward (a `…-writing` figure). Table and desk legs are evenly spaced. (Dec 20)
-- A lying figure is only his front: everything behind the chest is deleted so it lies flat; nothing is moved forward or added (`lying()`; his pick, Dec 20).
+- A lying figure is only his front: everything behind the chest is deleted so it lies flat; nothing is moved forward or added (`lying()`; his pick, Dec 20) Use a `lying()` figure (`joseph-asleep`, `old-man-lying`...) with no `lie: true`; `lie: true` on a standing figure squashes the back into the chest instead (his reminder, Dec 21). Check that the whole head rests on the bed or the deck.
 - Every eye has the white shine and blinks (the engine does it): no eyebrows, no smiling-eye arch, no moving pupil (his picks, Dec 20).
 - Kneeling with other arms (forward, up in front, raised, out): use a `<body>-kneel-<pose>` figure, never a standing prayer pose on the floor. A child's arms are a sleeve and a hand (Dec 20).
 - The sign of the cross is a cue (`cross`, or `cross-east` in a Byzantine church), never a wave or a reach standing in for it (Dec 20).
@@ -116,3 +116,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Later: made standing poses (pockets, hands-back, arms-crossed, think) have no idle bob, so they look odd mixed with bobbing people.
 - A raised hand goes beside the head, never in front of the cheek: same color, so it looks like part of the face.
 - Saint Nicholas: the shoes belong in his lesson. Children leave their shoes out on the eve of December 6 and find treats (prop `nicholas-shoes`, camera `window-floor`) (his note, Dec 21). For a feast, check the family customs kids know, not only the story.
+- Pose cues are a must, above all with a large crowd: check every scene for people all standing (or sitting) the same way (his reminder, Dec 21). In a storm or another fright use `eyes: sad`, not a relaxed pose.

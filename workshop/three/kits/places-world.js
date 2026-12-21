@@ -278,7 +278,7 @@
     box(BW + 0.1, 1.1, 0.1, "#7a4b28", bx, 0.55, WZ + 0.06); box(BW + 0.1, 0.6, 0.1, "#7a4b28", bx, 0.3, bz + BL / 2 + 0.05); box(BW, 0.2, BL, "#6e4526", bx, 0.26, bz);
     box(BW - 0.04, 0.2, BL - 0.04, "#f4f1e8", bx, TOP - 0.1, bz); box(0.8, 0.1, 0.4, "#ffffff", bx, TOP + 0.04, bz - BL / 2 + 0.32);
     const QUILT = ["#c0473a", "#f0e8d0", "#3f6fb0", "#e8c060"];
-    for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) box(BW / 5 + 0.012, 0.035, 1.5 / 4, QUILT[(i + j * 2) % 4], bx - BW / 2 + (i + 0.5) * BW / 5, TOP + 0.016, bz - 0.1 + (j + 0.5) * 1.5 / 4 - 0.25, { cast: false });
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) box(BW / 5, 0.035, 1.5 / 4, QUILT[(i + j * 2) % 4], bx - BW / 2 + (i + 0.5) * BW / 5, TOP + 0.016, bz - 0.1 + (j + 0.5) * 1.5 / 4 - 0.25, { cast: false });
     box(BW + 0.02, 0.3, 0.02, QUILT[0], bx, TOP - 0.13, bz + BL / 2 - 0.021, { cast: false });
     // over the bed: a crucifix; beside it a holy picture and family photos
     box(0.07, 0.5, 0.04, "#4a2f1c", bx, 1.95, WZ + 0.03, { cast: false }); box(0.32, 0.07, 0.04, "#4a2f1c", bx, 2.06, WZ + 0.031, { cast: false }); box(0.05, 0.2, 0.02, "#e8dcc0", bx, 2.0, WZ + 0.055, { cast: false }); box(0.2, 0.04, 0.02, "#e8dcc0", bx, 2.07, WZ + 0.056, { cast: false });

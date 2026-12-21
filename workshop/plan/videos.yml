@@ -72,7 +72,7 @@ videos:
   - {id: the-story-of-salvation, title: "The Story of Salvation, from Adam to Jesus", course: believe, status: done,
      note: "goes with the salvation history timeline"}
   - {id: why-did-god-become-man, title: "Why Did God Become Man?", course: believe, status: script, note: "the Incarnation"}
-  - {id: the-life-of-jesus, title: "Jesus' Life and Miracles", course: believe, status: todo}
+  - {id: the-life-of-jesus, title: "Jesus' Life and Miracles", course: believe, status: script}
   - {id: why-did-jesus-die-on-the-cross, title: "Why Did Jesus Die on the Cross?", course: believe, status: todo}
   - id: what-is-the-resurrection-of-christ
     title: "Jesus Is Risen!"

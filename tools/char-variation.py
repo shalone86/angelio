@@ -2194,6 +2194,25 @@ def samuel_idle():
     return h, k, p, out
 
 
+def jesus_boy_idle():
+    """Jesus as a boy at Nazareth: his boy in a plain robe of the same red as grown-up Jesus's tunic, a gold belt, and
+    the halo. Skin and hair stay his markers (use the same look as jesus-idle)."""
+    h, k, p, f = dressed_as("child-idle", "#9a2a2a", shoes=LEATHER, belt="#c9a640")
+    return h, k, p, put_hat(f, "halo")
+
+
+def fisherman(kind):
+    """Peter, Andrew, James and John the day Jesus called them by the lake: the same men and colors as their saint
+    cards (saints_match_extra), but plain fishermen, with no keys, cross, staff, pilgrim hat or scroll yet."""
+    if kind == "peter":
+        h, k, p, fs = clergy(["#2a4f8f", "#2a4f8f", "#e3b341", "#e3b341"], "#6b4226")
+        return h, k, p, _with_old_head(fs, beard_col="#e8e5de")
+    if kind == "andrew":
+        return monk("#2e5fa8", None, "#6b4226", BEARD=True)                  # not gray yet, so the brothers don't look alike
+    if kind == "james": return monk("#6b4423", None, "#4a2c1a", BEARD=True)
+    return clergy(["#2f8a4c", "#2f8a4c", "#c8262f", "#c8262f"], "#6b4226")   # John, the youngest: no beard
+
+
 def jesse_idle():
     """Jesse of Bethlehem, the shepherd: his old man, gray beard, a striped brown and cream shepherd's cloak, a head
     cloth, and a shepherd's crook."""
@@ -2381,7 +2400,8 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "isaac-idle": isaac_idle,
           "jacob-asleep": lambda: lying(jacob_idle), "joseph-coat-idle": joseph_coat_idle,
           "moses-idle": moses_idle, "manna-idle": manna_idle, "joshua-idle": joshua_idle, "priest-trumpet-idle": priest_trumpet_idle,
-          "ruth-idle": ruth_idle, "naomi-idle": naomi_idle, "samuel-idle": samuel_idle, "jesse-idle": jesse_idle,
+          "ruth-idle": ruth_idle, "naomi-idle": naomi_idle, "samuel-idle": samuel_idle, "jesus-boy-idle": jesus_boy_idle, "jesus-asleep": lambda: lying(jesus_idle), "old-man-lying": lambda: lying(old_man_idle),
+          **{f"{n}-fisherman-idle": (lambda n=n: fisherman(n)) for n in ("peter", "andrew", "james", "john")}, "jesse-idle": jesse_idle,
           "david-young-idle": david_young_idle,
           "manna-father-idle": manna_father_idle, "manna-boy-idle": manna_boy_idle, "manna-girl-idle": manna_girl_idle, "eli-idle": eli_idle,
           "king-david-idle": king_david_idle, "solomon-idle": solomon_idle, **{f"pray-{k}": (lambda k=k: solomon_idle(k)) for k in [*PRAYER_POSES, *HIS_PRAYER]}, "elijah-idle": elijah_idle, "widow-idle": widow_idle,

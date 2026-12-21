@@ -104,6 +104,7 @@
   const fineCache = new Map();
   const fine = {
     kinds: Object.keys(MODELS),
+    model(kind) { const v = new Vox(); MODELS[kind](v); return v; },       // its voxels, for a lesson's own .vox file
     put(THREE, parent, kind, x, y, z, { size = 0.02, ry = 0, rz = 0 } = {}) {
       if (!fineCache.has(kind)) { const v = new Vox(); MODELS[kind](v); let a = [1e9, 1e9, 1e9], b = [-1e9, -1e9, -1e9]; for (const c of v.m.values()) for (let i = 0; i < 3; i++) { a[i] = Math.min(a[i], c[i]); b[i] = Math.max(b[i], c[i]); } fineCache.set(kind, [v, a, b]); }
       const [v, a, b] = fineCache.get(kind), m = v.mesh(THREE, size), g = new THREE.Group();

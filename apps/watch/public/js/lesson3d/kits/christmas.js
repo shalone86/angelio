@@ -529,13 +529,14 @@
   };
 
   // A few sheep (animals may be made by code; each is his to replace): white wool, dark faces and legs.
-  function sheep(THREE, Vox, seed) {
+  function sheepVox(Vox, seed) {
     const v = new Vox(), wool = (x, y, z) => (hash(x + seed, y, z) < 0.5 ? "#e9e4da" : "#d9d3c7");
     v.box(-4, 4, -2, 4, 8, 2, wool); v.box(-3, 9, -1, 3, 9, 1, wool);
     for (const [x, z] of [[-3, -2], [3, -2], [-3, 1], [3, 1]]) v.box(x, 0, z, x, 3, z + 1 > 2 ? z : z, "#2a2522");
     v.box(5, 6, -1, 7, 9, 1, "#2f2a26"); v.set(5, 9, -2, "#2f2a26"); v.set(5, 9, 2, "#2f2a26"); v.set(7, 8, -1, "#e9e4da");
-    return v.mesh(THREE, 0.035);
+    return v;
   }
+  const sheep = (THREE, Vox, seed) => sheepVox(Vox, seed).mesh(THREE, 0.035);
   PROPS.flock = function (THREE, { Vox }) {
     const group = new THREE.Group(), list = [];
     [[0, 0, 0.3], [0.55, -0.35, -0.5], [-0.45, -0.6, 2.6], [0.9, 0.3, 1.9], [0.2, -1.0, 0.9]].forEach(([x, z, r], i) => {
@@ -544,6 +545,8 @@
     });
     return { group, pieces: list, tick(t, idle) { list.forEach((g, i) => { g.children[0].position.y = Math.max(0, Math.sin(idle * 0.8 + i * 1.7)) * 0.01; g.children[0].rotation.z = Math.sin(idle * 0.6 + i) * 0.02; }); } };
   };
+
+  PROPS.flock.sheepVox = sheepVox;                                     // one sheep, for other kits (life-of-jesus.js)
 
   // The ox and the donkey, by the manger (a tradition from Isaiah 1:3; Luke names only the manger).
   PROPS.ox = function (THREE, { Vox }) {
