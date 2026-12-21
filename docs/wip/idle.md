@@ -21,4 +21,3 @@
 - Found: his idle frame 2 drops the head a whole block and swallows a body row, so a child's arm is only a hand there: poses can't be put on it. Poses hold frame 1 and breathe instead.
 - A hand on the face disappears (skin on skin): the thinking hand sits just under the chin.
 - Source: `docs/wip/idle-review/` (`poses.js` = the poses, `index.html` = the page and the fidgets). Build: `node docs/wip/idle-review/build.mjs <out-dir>`, then publish the files in it.
-- Hair test: he answered on the page (his answers live in his browser only); ask him to paste them. See `docs/wip/hair.md`.
