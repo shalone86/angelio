@@ -11,7 +11,7 @@ course: celebrate-3d
 number: 12
 watch_id: how-we-celebrate-three-kings-day-3d
 seasons: [christmas]
-kits: [christmas, epiphany, nicholas, three-kings]   # the star (christmas), the room with its door (epiphany), the shoes (nicholas), the cake and street (three-kings)
+kits: [christmas, epiphany, nicholas, town, three-kings]   # the star (christmas), the room and door board (epiphany), the shoes (nicholas), the houses (town), the cake and street (three-kings)
 kicker: How We Celebrate · Christmas
 voice: { speaker: "qwen:presenter-woman" }   # the Warm woman
 music: { song: we-three-kings-bossa, volume: 0.08 }
@@ -53,11 +53,11 @@ stage:
         c4: { body: child, figure: child-idle, mark: c4, look: { hair: "#1a1010", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#c0262d", shoes: "#3a2a20" } }
       props:
         sweets: { kit: kings-sweets, mark: sweets }
-        h1: { kit: model, model: town-house-tri-wing, mark: h1 }        # his houses (art/vox, from his Procession set)
-        h2: { kit: model, model: town-house-twin-chimney, mark: h2 }
-        h3: { kit: model, model: town-house-narrow-box, mark: h3 }
-        h4: { kit: model, model: town-house-stacked-annex, mark: h4 }
-        h5: { kit: model, model: town-house-twin-chimney, mark: h5 }
+        h1: { kit: model, model: town-house-cottage, mark: h1, lit: true }          # town houses in his style (tools/town-houses.mjs)
+        h2: { kit: model, model: town-house-twin-chimney, mark: h2, lit: true }   # the one he finished himself
+        h3: { kit: model, model: town-house-narrow-box, mark: h3, lit: true }
+        h4: { kit: model, model: town-house-stacked-annex, mark: h4, lit: true }
+        h5: { kit: model, model: town-house-corner, mark: h5, lit: true }
     singers:
       set: kings-street-day   # the days around January 6
       cast:
@@ -67,12 +67,12 @@ stage:
         k3: { body: man, figure: magi-young-idle, mark: s3, size: 0.68, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#1d6b3b", shoes: "#3b2314" } }
         host: { body: woman, figure: woman-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", dress: "#7a4a3a", belt: "#2a2020", shoes: "#2a2020" } }
       props:
-        h1: { kit: model, model: town-house-tri-wing, mark: h1 }        # his houses (art/vox, from his Procession set)
-        h2: { kit: model, model: town-house-twin-chimney, mark: h2 }
+        h1: { kit: model, model: town-house-cottage, mark: h1 }          # town houses in his style (tools/town-houses.mjs)
+        h2: { kit: model, model: town-house-twin-chimney, mark: h2 }   # the one he finished himself
         h3: { kit: model, model: town-house-narrow-box, mark: h3 }
         h4: { kit: model, model: town-house-stacked-annex, mark: h4 }
-        h5: { kit: model, model: town-house-twin-chimney, mark: h5 }
-        door: { kit: house-door, mark: door, year: 2027, lintelOnly: true, lintelW: 1.05, lintelY: 1.48 }   # the chalk board over his narrow house's own door
+        h5: { kit: model, model: town-house-corner, mark: h5 }
+        door: { kit: house-door, mark: door, year: 2027, lintelOnly: true, lintelW: 1.3, lintelY: 1.5 }   # the chalk board over the narrow house's own door
         star: { kit: singer-star, mark: star }
 
 sections:
