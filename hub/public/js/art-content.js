@@ -794,6 +794,8 @@ export const CHECKLISTS = [
       { slug: "lesson-latin-window-cross", label: "Latin church: side window (cross)", size: [12, 30], download: "lesson3d:lesson-latin-window-cross", note: "On the side walls; glows in the lesson." },
       { slug: "lesson-latin-window-side-dove", label: "Latin church: side window (dove)", size: [12, 30], download: "lesson3d:lesson-latin-window-side-dove", note: "On the side wall and above the doors; glows in the lesson." },
       { slug: "lesson-latin-window-side-chalice", label: "Latin church: side window (chalice)", size: [12, 30], download: "lesson3d:lesson-latin-window-side-chalice", note: "On the side wall; glows in the lesson." },
+      { slug: "lesson-king-cake", label: "King cake", size: [36, 8], download: "lesson3d:lesson-king-cake", note: "How We Celebrate Three Kings Day: a ring of sweet bread with sugar and candied fruit on a plate, the little baby Jesus and a gold paper crown beside it. In the lesson a slice slides out to show the baby, then the crown appears." },
+      { slug: "lesson-kings-sweets", label: "Sweets from the kings' parade", size: [21, 8], download: "lesson3d:lesson-kings-sweets", note: "How We Celebrate Three Kings Day: six wrapped sweets; the kings throw them to the children in the parade." },
     ],
   },
   {

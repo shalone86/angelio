@@ -13,7 +13,7 @@ const r3 = (x) => Math.round(x * 1000) / 1000;
 
 // His characters for 3D lessons (a cast member's `figure: <slug>`): his own uploads (voxels/, `npm run voxels`), then
 // the variations made from them (Angelio's hub/public/studio/variations/), each with the lesson's `look` on his markers.
-const VOX_DIRS = [path.join(import.meta.dirname, '..', 'voxels'), path.join(import.meta.dirname, '..', '..', 'hub', 'public', 'studio', 'variations')];
+const VOX_DIRS = [path.join(import.meta.dirname, '..', 'voxels'), path.join(import.meta.dirname, '..', '..', 'hub', 'public', 'studio', 'variations'), path.join(import.meta.dirname, '..', '..', 'art', 'vox')];   // art/vox: his library (houses, churches…)
 /** His character's idle frames for the 3D player, in a look, or null if there is no such model here. */
 // His files that paint a part in a plain color instead of its marker (his boy's poses: a white shirt, black shoes),
 // read as the markers so each lesson's look still dresses them.
@@ -201,11 +201,17 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
     }
   }
   // a code-made prop he has drawn himself (his Drawings checklist, "3D lessons: props"; tools/lesson3d-props.mjs): his voxels
-  const OWN_PROPS = { tetrapod: 'lesson-tetrapod' };
+  const OWN_PROPS = { tetrapod: 'lesson-tetrapod', 'king-cake': 'lesson-king-cake', 'kings-sweets': 'lesson-kings-sweets' };
   for (const p of [...Object.values(L.stage?.props ?? {}), ...Object.values(L.stage?.away ?? {}).flatMap((a) => Object.values(a?.props ?? {}))]) {
     const slug = OWN_PROPS[p?.kit];
     const cells = slug ? (deps.figure ?? figureCells)(slug, null) : null;
     if (cells?.length) p.cells = Array.isArray(cells[0]?.[0]) ? cells[0] : cells;
+  }
+  // any of his models as scenery: a prop `{ kit: model, model: <slug> }` (kits/three-kings.js draws it at his people's scale)
+  for (const p of [...Object.values(L.stage?.props ?? {}), ...Object.values(L.stage?.away ?? {}).flatMap((a) => Object.values(a?.props ?? {}))]) {
+    if (p?.kit !== 'model' || !p.model) continue;
+    const cells = (deps.figure ?? figureCells)(p.model, null);
+    if (cells?.length) p.cells = Array.isArray(cells[0]?.[0]) ? cells[0] : cells; else notes.push(`I can't find his model "${p.model}".`);
   }
   // the Latin church's statues by its doors: his Mary and Jesus (kits/latin.js; the looks his Advent lesson gives them)
   for (const sp of [L.stage, ...Object.values(L.stage?.away ?? {})]) {
