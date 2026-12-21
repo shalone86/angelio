@@ -23,6 +23,8 @@ import { createRunTracker, equippedItem, isItemOpen, getUnlockState, renderUnloc
 import { createChurch, loadModels, loadLayout, MODELS } from "./church.js";
 import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
 import { TIP_LINES, darkenForTutorial } from "./start.js";
+import { lockPageZoom } from "./kit/no-zoom.js";
+lockPageZoom({ active: () => document.body.classList.contains("candle-game") }); // a pinch during play never zooms the whole page (kit/no-zoom.js)
 
 const app = document.getElementById("app");
 const season = seasonOf(new Date());

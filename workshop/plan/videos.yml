@@ -21,7 +21,7 @@
 courses:
   believe: {title: "What We Believe", pillar: 1}
   celebrate: {title: "How We Celebrate", pillar: 2}
-  live: {title: "How We Live", pillar: 3}
+  live: {title: "How We Live", pillar: 3}   # host: a monk, voice qwen:live (his picks, Dec 21, 2026)
   pray: {title: "How We Pray", pillar: 4}
   history: {title: "The Church Through the Ages", pillar: history}
   # Side series (owner, Dec 16, 2026): beyond the main "whole Catechism" set (about 30 core videos, which stays the
@@ -460,8 +460,9 @@ videos:
   # ── Side series: feasts and fasts, East and West (owner, Dec 16, 2026) ──
   - {id: what-is-midnight-mass, title: "What Is Midnight Mass at Christmas?", course: feasts, status: done, note: "Latin: the Mass during the Night (Christmas). Made as a 3D click-along Dec 19, 2026 (celebrate-3d/08-midnight-mass); he approved it the same day."}
   - {id: what-is-the-christmas-vigil, title: "What Is the Christmas Vigil?", course: feasts, status: done, note: "Made as a 3D click-along Dec 19, 2026 (celebrate-3d/09-christmas-vigil), approved and sent the same day. His pick, Dec 19, 2026: the Byzantine night of Christmas gets its own lesson (Royal Hours, Vespers with the Liturgy of St. Basil, Great Compline with 'God is with us'). Sources he named: mci.archpitt.org and the Ruthenian eparchies' sites; archpitt.org/?p=7357."}
-  - {id: who-is-saint-nicholas, title: "Who Is Saint Nicholas?", course: feasts, status: done, note: "Made as a 3D click-along Dec 19, 2026 (celebrate-3d/10-saint-nicholas), approved and sent Dec 19. His pick, Dec 19, 2026: for the Christmas section. Dec 6; the bishop of Myra, and where Santa Claus comes from."}
+  - {id: who-is-saint-nicholas, title: "Who Is Saint Nicholas?", course: feasts, status: done, note: "Made as a 3D click-along Dec 19, 2026 (celebrate-3d/10-saint-nicholas), approved and sent Dec 19. His pick, Dec 19, 2026: for the Christmas section. Dec 6; the bishop of Myra, and where Santa Claus comes from. Dec 21: the shoes left out for him added (his note); voice for its two changed lines made on his Mac and sent again Dec 21."}
   - {id: the-days-after-christmas, title: "The Days After Christmas", course: feasts, status: done, note: "Made as a 3D click-along Dec 19, 2026 (celebrate-3d/11-the-days-after-christmas), approved and sent Dec 19. His pick, Dec 19, 2026: one video with all the feast days following Christmas (Saint Stephen, Holy Innocents, Holy Family, Mary Mother of God / Saint Basil and the Circumcision on Jan 1), East and West. For the Christmas section."}
+  - {id: how-we-celebrate-three-kings-day, title: "How We Celebrate Three Kings Day", course: feasts, status: todo, note: "His ask, Dec 21, 2026: the Three Kings Day celebration, for the Christmas section. What Is Epiphany? already has the wise men, their gifts and the chalk blessing of the door; this one is how families keep the day (its own short video: his pick, Dec 21). His picks, Dec 21: all four customs (king cake; shoes and hay for the camels, gifts from the kings in the morning; star singers; the kings' parade on January 5), Latin customs only (Theophany has its own lesson). Host: the woman teacher, voice qwen:presenter-woman. Not written yet."}
   - {id: what-is-the-easter-vigil, title: "What Is the Easter Vigil?", course: feasts, status: todo, note: "Latin: the Easter Vigil in the night (fire, Paschal candle, Exsultet, readings, baptisms). East: the Paschal procession and Matins at midnight."}
   - {id: what-is-ash-wednesday, title: "What Is Ash Wednesday?", course: feasts, status: todo, note: "Specific to the Latin Church: say so. The Byzantine Lent starts on Clean Monday (its own video)."}
   - {id: what-is-clean-monday-and-great-lent, title: "Clean Monday and Great Lent", course: feasts, status: todo, note: "Byzantine: Forgiveness Vespers, Clean Monday, the Great Fast; on Lenten weekdays the services have prostrations and bows (the Prayer of St. Ephrem). Uses the byzantine-church set."}

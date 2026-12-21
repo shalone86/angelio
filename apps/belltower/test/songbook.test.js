@@ -1,7 +1,7 @@
 // Songbook tests: lyrical hymns filtered cleanly and monotonic beat-aligned note timelines.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { singableHymns, buildTrack, VERSE_GAP, lineSpan, noteShape, staffY, STAFF, LOOKS, looksFor, bookShift, KEYS, ledgersAt } from "../public/js/songbook.js";
+import { singableHymns, buildTrack, noteWords, HOLD, VERSE_GAP, lineSpan, noteShape, staffY, STAFF, LOOKS, looksFor, bookShift, KEYS, ledgersAt } from "../public/js/songbook.js";
 import { languagesOf } from "../public/js/hymns.js";
 
 test("singableHymns includes lyrical hymns and excludes wordless chimes", () => {
@@ -137,4 +137,14 @@ test("As in the book: only hymns whose printed key is known, and their notes sti
   assert.deepEqual(bookShift(tris).sharps, [8, 5], "D major: F sharp on the top line, C sharp in the third space");
   assert.deepEqual(ledgersAt(-2), [-2]);
   assert.deepEqual(ledgersAt(4), []);
+});
+
+test("each note shows its own part of the word: a dash when the word goes on, a line when the note is held", () => {
+  assert.deepEqual(noteWords({ n: "do re mi fa sol", w: "Je- sus Lord _ God" }), ["Je-", "sus", "Lord", HOLD, "God"]);
+  assert.deepEqual(noteWords({ n: "do re mi", w: "morn- _ ing" }), ["morn-", HOLD, "ing"]);
+  assert.equal(noteWords({ n: "do", t: "A whole line" }), null);
+  for (const h of singableHymns()) {
+    const tr = buildTrack(h, 0.78);
+    for (const e of tr.events) if (e.d != null && e.wordIdx >= 0 && tr.words[e.line][e.wordIdx].to !== Infinity) assert.ok(e.syl, `${h.id}: a note without its syllable`);
+  }
 });

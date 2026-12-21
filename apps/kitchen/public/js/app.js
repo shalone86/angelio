@@ -27,6 +27,8 @@ import { createKitchenScene, loadModels, MODELS } from "./scene.js";
 import { playSfx } from "./sfx.js";
 import { togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, stageChoices } from "./kit/together.js";
 import { viewPlayTogether } from "./coop-view.js";
+import { lockPageZoom } from "./kit/no-zoom.js";
+lockPageZoom({ active: () => document.body.classList.contains("kitchen-game") }); // a pinch during play never zooms the whole page (kit/no-zoom.js)
 
 const app = document.getElementById("app");
 const GAMES = "https://angelio.org/games/";

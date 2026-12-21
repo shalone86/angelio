@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { CARRY, CARRY_SLUGS, carryVoxels, carrySpot, carrySide } from "../public/js/carry.js";
 import { VISITORS, OUTGOING } from "../public/js/visitors.js";
-import { MODELS } from "../public/js/gate.js";
+import { MODELS, SHARED_MODELS } from "../public/js/gate.js";
 import { CHECKLISTS } from "../../../hub/public/js/art-content.js";
 
 test("people carry what they bring: bread, a box of candles, flowers, a basket to and from the garden", () => {
@@ -60,4 +60,11 @@ test("an outgoing brother walks away from the camera, so his errand is held at h
   const gate = fs.readFileSync(new URL("../public/js/gate.js", import.meta.url), "utf8");
   assert.match(gate, /attachCarry\(a\.g, b\.carry, true\)/);
   assert.ok(OUTGOING.every((o) => !o.carry || CARRY[o.carry]));
+});
+
+test("robes everyone wears don't hide what a visitor carries: only a character of their own does (his phone check, Dec 18)", () => {
+  for (const m of ["monk", "nun", "man-beard"]) assert.ok(SHARED_MODELS.includes(m), m);
+  const gate = fs.readFileSync(new URL("../public/js/gate.js", import.meta.url), "utf8");
+  assert.match(gate, /v\.carry && !ownCharacter\(v\)/);
+  assert.doesNotMatch(gate, /v\.carry && !extra\.some/);
 });

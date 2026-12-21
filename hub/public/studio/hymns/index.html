@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Hymns · Angelio Studio</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2b2b2e">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="../draw/pixel.css">
+  <style>
+    body { padding: 0 max(16px, env(safe-area-inset-left)) 0 max(16px, env(safe-area-inset-right)); }
+    .hy { max-width: 980px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) 0 calc(40px + env(safe-area-inset-bottom)); display: grid; gap: 12px; }
+    .hy h1 { font: 800 28px/1.1 var(--serif); margin: 0; }
+    .hy h2 { font: 800 20px/1.2 var(--serif); margin: 0; }
+    .hy nav { display: flex; gap: 14px; flex-wrap: wrap; font: 600 14px var(--sans); }
+    .hy nav a { color: var(--muted); }
+    .note { font-size: 14px; color: var(--muted); margin: 0; }
+    .cols { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 14px; align-items: start; }
+    @media (max-width: 720px) { .cols { grid-template-columns: 1fr; } }
+    .list { display: grid; gap: 4px; max-height: 72vh; overflow: auto; padding: 2px; }
+    .list button { display: flex; gap: 8px; align-items: center; text-align: left; font: 600 15px/1.25 var(--sans); padding: 10px 12px; min-height: 44px; border-radius: 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); cursor: pointer; }
+    .list button[aria-current="true"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+    .list .dot { flex: none; width: 22px; text-align: center; }
+    .list small { color: var(--muted); font-weight: 600; }
+    .card { background: var(--paper); border: 1px solid var(--rule); border-radius: 16px; padding: 14px; display: grid; gap: 10px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pillb { font: 700 15px/1 var(--sans); padding: 11px 14px; border-radius: 99px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); cursor: pointer; min-height: 44px; }
+    .pillb[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .pillb:disabled, .btn:disabled { opacity: .45; cursor: default; }
+    label.pillb { display: inline-flex; gap: 8px; align-items: center; }
+    .count { font: 800 44px/1 var(--serif); min-height: 48px; color: var(--rec); }
+    .words { display: grid; gap: 2px; max-height: 46vh; overflow: auto; padding: 4px 2px; }
+    .words h3 { font: 700 13px/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 10px 0 4px; }
+    .words p { margin: 0; padding: 5px 10px; border-radius: 8px; font: 600 20px/1.35 var(--sans); }
+    .words p.now { background: var(--ink); color: var(--bg); }
+    .words p.done { color: var(--muted); }
+    .status { font: 600 14px var(--sans); color: var(--muted); min-height: 20px; }
+    .status.bad { color: var(--rec); }
+    .meter { height: 10px; border-radius: 99px; background: var(--rule); overflow: hidden; }
+    .meter i { display: block; height: 100%; width: 0; background: var(--ok); }
+    .key { position: fixed; inset: 0; display: grid; place-items: center; background: rgb(0 0 0 / .5); z-index: 20; }
+    .key div { background: var(--paper); color: var(--ink); padding: 20px; border-radius: 16px; display: grid; gap: 10px; width: min(92vw, 360px); }
+    .key input { font: 16px var(--sans); padding: 10px; border-radius: 10px; border: 1px solid var(--rule); }
+  </style>
+</head>
+<body>
+  <main class="hy">
+    <nav><a href="/studio/">← Studio</a><a href="/studio/jesse.html">🌿 Jesse Tree</a><a href="/studio/draw/">🎨 Drawings</a><a href="/studio/assets/">🔎 Characters &amp; props</a><a href="/studio/candles/">🕯️ Candle Rack</a><a href="/studio/diorama/">🧱 Diorama</a><a href="/belltower/#/songs">🔔 Open the Songbook</a></nav>
+    <h1>🎵 Hymns: sing them for the Songbook</h1>
+    <p class="note">Pick a hymn, put on headphones, and sing every verse along with the tune. Once you save, the Songbook plays
+      your voice for that hymn. A hymn with no recording keeps the choir and the bells.</p>
+    <div class="cols">
+      <section>
+        <div class="row" style="margin-bottom:8px"><span class="status" id="tally"></span></div>
+        <div class="list" id="list"></div>
+      </section>
+      <section class="card" id="work" hidden>
+        <div class="row"><h2 id="title" style="flex:1"></h2><span class="row" id="langs"></span></div>
+        <p class="note" id="about"></p>
+
+        <div class="row" id="setup">
+          <label class="pillb"><input type="checkbox" id="optTune" checked> Play the tune</label>
+          <label class="pillb"><input type="checkbox" id="optClick" checked> Click on the beat</label>
+          <button class="pillb" id="optLow" aria-pressed="false">Tune an octave lower</button>
+          <button class="pillb" id="hear">▶ Hear the guide</button>
+        </div>
+
+        <div class="row">
+          <button class="btn rec big" id="rec">● Record</button>
+          <button class="btn stop big" id="stop" hidden>■ Stop</button>
+          <span class="count" id="count" aria-live="polite"></span>
+        </div>
+        <div class="meter" id="meterBox" hidden><i id="meter"></i></div>
+        <div class="words" id="words"></div>
+
+        <div class="card" id="review" hidden>
+          <b id="reviewTitle">Your take</b>
+          <div class="row">
+            <button class="pillb" id="play">▶ Listen</button>
+            <label class="pillb"><input type="checkbox" id="withTune" checked> with the tune</label>
+          </div>
+          <div class="row">
+            <span class="note">Voice and tune not together?</span>
+            <button class="pillb" id="earlier" title="Your voice sounds late: move it earlier">◀ Voice earlier</button>
+            <b id="nudge">0 ms</b>
+            <button class="pillb" id="later" title="Your voice sounds early: move it later">Voice later ▶</button>
+          </div>
+          <div class="row">
+            <button class="btn primary big" id="save">Save: use it in the Songbook</button>
+            <button class="pillb" id="remove" hidden>Take it down</button>
+            <a class="pillb" id="open" target="_blank" rel="noopener" hidden style="text-decoration:none">Open it in the Songbook ↗</a>
+          </div>
+        </div>
+
+        <details>
+          <summary class="note">Recorded it somewhere else?</summary>
+          <div class="row" style="margin-top:8px">
+            <button class="pillb" id="download">⬇ Download the guide</button>
+            <label class="pillb">⬆ Bring in a recording <input type="file" id="file" accept="audio/*,.wav,.m4a,.mp3,.aif,.aiff" hidden></label>
+          </div>
+          <p class="note" style="margin-top:6px">Sing along with the downloaded guide and start your recording exactly where the guide starts (bar 1 in Logic). Bounce only your voice.</p>
+        </details>
+        <span class="status" id="status" aria-live="polite"></span>
+      </section>
+    </div>
+  </main>
+  <div class="key" id="key" hidden><div><b>The Studio key</b><span class="note" id="keyErr"></span>
+    <input id="keyIn" type="password" autocomplete="current-password" placeholder="Your admin key"><button class="btn primary" id="keyGo">OK</button></div></div>
+  <script type="module" src="hymns.js"></script>
+</body>
+</html>

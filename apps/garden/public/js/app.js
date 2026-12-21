@@ -21,6 +21,8 @@ import { PLAYERS, togetherChip, wireTogetherChip, openTogetherSetup, armTogether
 import { createPlot, loadModels, MODELS } from "./plot.js";
 import { STYLES, styleById } from "./styles.js";
 import { createRunTracker, equippedItem, isItemOpen, getUnlockState, equipItem, renderUnlockPair, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts } from "./kit/unlocks.js";
+import { lockPageZoom } from "./kit/no-zoom.js";
+lockPageZoom({ active: () => document.body.classList.contains("garden-game") }); // a pinch during play never zooms the whole page (kit/no-zoom.js)
 
 const app = document.getElementById("app");
 const GAMES = "https://angelio.org/games/";

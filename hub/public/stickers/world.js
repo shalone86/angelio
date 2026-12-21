@@ -5,6 +5,11 @@
 import { SCENES, PROPS } from "./scenes.js";
 import { loadStickers, pointsFor, loadWorld, saveWorld, markNew } from "./data.js";
 import { jingleOnce, playJingle } from "../js/jingle.js";
+import { initGamepad } from "/js/gamepad.js";
+initGamepad(); // a game controller moves around this page too (kit/gamepad.js: A opens, B goes back)
+import { lockPageZoom } from "../js/no-zoom.js";
+
+lockPageZoom(); // a pinch never zooms the whole page (kit/no-zoom.js)
 
 const $ = (s, el = document) => el.querySelector(s);
 // Stickers are emoji, or our own drawings ("art:mary") / voxel characters ("vox:priest-bless"), sized like emoji.
