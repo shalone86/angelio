@@ -32,6 +32,8 @@ import { CardStage3D, attachSignThumbs, previewCardBack } from "./card3d.js";
 import { togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherSummaryHtml, stageChoices, addPlayTogetherAgain } from "./kit/together.js";
 import { playRace } from "./race.js";
 import { renderBoardCards, syncBoardCards, cardSpeech, fitBoard } from "./board.js";
+import { lockPageZoom } from "./kit/no-zoom.js";
+lockPageZoom({ active: () => document.body.classList.contains("match-game") }); // a pinch during play never zooms the whole page (kit/no-zoom.js)
 
 const app = document.getElementById("app");
 const GAMES = "https://angelio.org/games/";
