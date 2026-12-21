@@ -577,6 +577,35 @@ def john_baptist_idle():
 LILY = [(7, 3, z, "#3f7a3a") for z in range(1, 5)] + [(7, 3, 5, "#fbf8ee"), (7, 2, 5, "#fbf8ee"), (8, 3, 5, "#fbf8ee"), (7, 3, 6, "#fbf8ee"), (7, 2, 6, GOLD)]
 
 
+def angel_with(thing, **robe):
+    """A named angel with the halo holding something in his hand: his own one-hand hold (his ask, Dec 20, 2026: the
+    thing is in the hand, not beside it). thing(hx, hy, hz, top) gives the voxels for a hand at (hx, hy, hz)."""
+    h, k, p, woman = read("woman-idle")
+    posed, hands = hold_one(woman)
+    _, _, _, f = angel_idle(frames=posed, **robe)
+    f = put_hat(f, "halo")
+    out = []
+    for fr, (hx, hy, hz) in zip(f, hands):
+        have = {v[:3] for v in fr}
+        out.append(fr + [t for t in thing(hx + 1, hy, hz, max(z for _, _, z, _ in fr)) if t[:3] not in have])
+    return h, k, p, out
+
+
+def michael_idle():
+    """Saint Michael (made Dec 20, 2026, for him to look at): the angel with the halo, a red tunic under gold armor on the
+    chest, a sword held up in his hand."""
+    sword = lambda x, y, z, top: [(x, y - 1, z - 1, "#6b4226"), (x, y - 1, z, "#6b4226"), (x - 1, y - 1, z + 1, GOLD), (x, y - 1, z + 1, GOLD), (x + 1, y - 1, z + 1, GOLD)] + \
+        [(x, y - 1, zz, "#dfe4ec") for zz in range(z + 2, z + 7)]
+    return angel_with(sword, dress="#a32a2a", sash="#6b4226", top="#d4a83a")
+
+
+def raphael_idle():
+    """Saint Raphael (made Dec 20, 2026, for him to look at): the angel with the halo in a traveler's green robe with a
+    gold sash, a tall walking staff with a crook in his hand (the Book of Tobit). The staff stands on the ground and stays put."""
+    crook = lambda x, y, z, top: [(x, y - 1, zz, ROD) for zz in range(0, 9)] + [(x - 1, y - 1, 8, ROD), (x - 2, y - 1, 8, ROD), (x - 2, y - 1, 7, ROD)]  # a crook bent outward at the top (his ask; forward would leave his grid)
+    return angel_with(crook, dress="#3f7a5a")
+
+
 def gabriel_idle():
     """The archangel: the angel with the halo behind, holding a white lily."""
     h, k, p, f = angel_idle()
@@ -604,15 +633,38 @@ def lying(maker):
 WING, WING_EDGE = "#fbf8ee", "#e6d39a"
 
 
-def angel_idle(pose=None):
+def hold_one(frames, body="woman"):
+    """His own one-hand hold (frame 12 of <body>-poses) put on idle frames: what his pose changed from his standing
+    frame is done to each frame at its own height, so the figure still bobs. Returns the frames and, for each, where
+    the holding hand is (his #00ff00 voxel, painted skin)."""
+    _, _, _, ps = read(body + "-poses")
+    base, posed = {v[:3]: v[3] for v in ps[0] if v[3] != INSIDE}, {v[:3]: v[3] for v in ps[11] if v[3] != INSIDE}
+    t0 = max(z for _, _, z in base)
+    add = {k: c for k, c in posed.items() if base.get(k) != c}
+    gone = [k for k in base if k not in posed]
+    out, hands = [], []
+    for f in frames:
+        dz = max(z for _, _, z, _ in f) - t0
+        v = {(x, y, z): c for x, y, z, c in f}
+        for x, y, z in gone: v.pop((x, y, z + dz), None)
+        for (x, y, z), c in add.items():
+            if c.lower() == "#00ff00": hands.append((x, y, z + dz)); c = "#cccc99"
+            v[(x, y, z + dz)] = c
+        out.append([(*k, c) for k, c in v.items()])
+    return out, hands
+
+
+def angel_idle(pose=None, dress=None, sash=None, top=None, frames=None):
     """His woman in a white robe with a gold sash, and two wings behind the shoulders (shifted 1 to the right to make
     room for the left wing). pose: one of his own prayer poses, or "together" (hands joined on the chest) from
     PRAYER_POSES (his note, Dec 20, 2026: angels keep their hands in prayer)."""
     head_b, kids, pal, woman = read("woman-idle")
-    if pose: woman = pray(woman, pose) if pose in PRAYER_POSES else his_pray(woman, pose)
+    if frames: woman = frames
+    if pose: woman = pray(woman, pose) if pose in PRAYER_POSES else his_pray(woman, pose, bob=True)
     out = []
     for f in woman:
-        v = {(x + 1, y, z): (SURPLICE if c in (DRESS, SHOES) else GOLD if c == BELT else c) for x, y, z, c in f if c != INSIDE}
+        v = {(x + 1, y, z): ((top if top and c == DRESS and z >= 2 else dress or SURPLICE) if c in (DRESS, SHOES) else (sash or GOLD) if c == BELT else c)
+             for x, y, z, c in f if c != INSIDE}   # dress / sash / top: another robe, sash and chest (armor) color for a named angel
         ex = [x for (x, _, _), c in v.items() if c == "#0066ff"]
         off = (min(ex) + max(ex)) // 2 - 4                      # a pose with the arms out moves the body over: the wings follow it
         shape = {6: (0, 1), 5: (0, 1, 2), 4: (0, 1, 2), 3: (1, 2), 2: (1,)}
@@ -1901,7 +1953,7 @@ def pray(frames, how):
 HIS_PRAYER = {"raised": 1, "out": 2, "up-front": 3, "forward": 0}  # his man-pray.vox (Dec 18): one pose per model
 
 
-def his_pray(frames, pose):
+def his_pray(frames, pose, bob=False):
     """One of his own prayer poses (art/vox/man-pray.vox) put on any of his people: what his pose changed from his
     man-idle (the arms lifted off, the new arms added) is done to each frame, the sleeves in that frame's own color."""
     _, _, _, man = read("man-idle")
@@ -1913,11 +1965,14 @@ def his_pray(frames, pose):
     add = {k: c for k, c in posed.items() if base.get(k) != c}
     gone = [k for k in base if k not in posed]
     out = []
+    t0 = max(z for _, _, z, _ in man[0])                     # his pose was drawn on his standing man: heights are counted from his head top
     for f in frames:
         v = {(x, y, z): c for x, y, z, c in f}
         sleeve = v.get((1, 3, 2), v.get((5, 3, 2)))
-        for k in gone: v.pop(k, None)
-        v.update({k: (SKIN if c == SKIN else sleeve) for k, c in add.items()})
+        dz = max(z for _, _, z, _ in f) - t0 if bob else 0   # bob: the arms go down with the body on the idle's low frame (his note, Dec 20)
+        for x, y, z in gone: v.pop((x, y, z + dz), None)
+        if dz: [v.pop(k, None) for k in gone]                # and nothing of the old arms is left behind
+        v.update({(x, y, z + dz): (SKIN if c == SKIN else sleeve) for (x, y, z), c in add.items()})
         out.append([(*k, c) for k, c in v.items()])
     lo = min(min(x for x, _, _, _ in f) for f in out)
     ly = min(min(y for _, y, _, _ in f) for f in out)
@@ -2210,7 +2265,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "augustine-idle": augustine_idle, "east-priest-sprinkle": east_priest_sprinkle, "priest-mass-orans": priest_mass_orans, "isaiah-idle": isaiah_idle, "zechariah-idle": zechariah_idle,
           "elizabeth-idle": elizabeth_idle, "john-baptist-idle": john_baptist_idle, "gabriel-idle": gabriel_idle,
           "angel-halo-idle": lambda: with_hat(angel_idle, "halo"), "mary-pray": lambda: stand_pray(mary_idle("poses")),
-          "gabriel-orans": lambda: with_hat(lambda: angel_idle("out"), "halo"),  # "orans" to him is his own arms-straight-out pose (Dec 20)
+          "st-michael-idle": michael_idle, "st-raphael-idle": raphael_idle, "gabriel-orans": lambda: with_hat(lambda: angel_idle("out"), "halo"),  # "orans" to him is his own arms-straight-out pose (Dec 20)
           "angel-halo-pray": lambda: with_hat(lambda: angel_idle("together"), "halo"), "baby-idle": baby_idle, "baby-lying-idle": baby_lying_idle, "angel-idle": angel_idle,
           "pope-triregnum-idle": lambda: with_hat(lambda: recolor_top("priest-mass-idle", pallium), "triregnum"),
           "magi-bearded-idle": lambda: with_hat(lambda: monk_free("man-beard-idle"), "crown-blue"),

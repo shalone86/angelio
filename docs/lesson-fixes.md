@@ -79,3 +79,8 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Someone reaching or pointing faces what he points at: the child at the board stands turned to it (`board-side`) (Dec 20).
 - A pose made as its own figure keeps both idle frames, so the person still bobs while holding it (Mary praying stood frozen; Dec 20).
 - A head turn goes toward the person being listened to: check the side in a picture (`head: left` is the person's own left; Mary turned away from Gabriel; Dec 20).
+- A held thing (staff, sword) is in the hand: use his one-hand hold arm (`hold_one()` / `angel_with()`), never standing beside a hand at the side (Dec 20).
+- Arms in a prayer pose go up and down with the idle: a pose put on idle frames moves with each frame's height (`his_pray(..., bob=True)`) (Dec 20).
+- Raphael with Tobias is disguised as a man for the trip (a plain traveler); the angel appears only when he says who he is (`hide` the man, `show` the angel on the same mark) (Dec 20).
+- A mark stands clear of every step in the ground (a terrace edge clipped a man's legs): look at the feet in a picture (Dec 20).
+- The computer voice trips on "St.": in a spoken quote leave the abbreviation out with "..." (Dec 20).

@@ -365,6 +365,13 @@ body.bell-game .topbar { display: none; }
 .sing-lyrics p { margin: 4px 0; font: 700 clamp(1.05rem, 3.6vw, 1.32rem)/1.65 var(--font-display); }
 .sing-lyrics span { padding: 2px 5px; border-radius: 8px; transition: background .12s, color .12s; }
 .sing-lyrics span.on { background: #fde047; color: #1f1606; }
+/* Repeat a line: each line is a big tap target; the one being repeated wears a ring and a 🔁 */
+.sing-hint { margin: 0; text-align: center; font-weight: 700; }
+.sing-lyrics p[data-line] { cursor: pointer; padding: 6px 8px; border-radius: 14px; border: 2px solid transparent; -webkit-tap-highlight-color: transparent; }
+.sing-lyrics p[data-line]:hover { background: rgb(217 119 6 / .08); }
+.sing-lyrics p[data-line]:focus-visible { outline: 3px solid #d97706; }
+.sing-lyrics p[data-line].loop { border-color: #d97706; background: rgb(253 230 138 / .35); }
+.sing-lyrics p[data-line].loop::before { content: "🔁 "; }
 .sing-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 12px; }
 @media (prefers-color-scheme: dark) {
   .sing-ribbon { background: linear-gradient(180deg, #1b2236 0%, #222b44 68%, #2a2417 100%); }
