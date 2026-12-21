@@ -35,15 +35,16 @@ Other scene types exist (`workshop/video/scenes/`); use one when it fits better 
 
 ## Pictures: real first
 
-1. **Real icons and sacred art** (public domain): the Timing tab's free picture search, his Free Catholic Gallery, Wikimedia.
+1. **His own gallery, sdcason.com** (The Free Catholic Gallery: thousands of CC0 Catholic images). Look here first, always.
    For Eastern topics, use an icon before a Western painting.
-2. **Real photos** for places, churches, vestments, holy things.
+2. **Only if the gallery has nothing that fits:** other public-domain art and real photos (the Timing tab's free picture
+   search, Wikimedia) for places, churches, vestments, holy things.
 3. **Generated images only for neutral things**: a background, a landscape, a plain object.
 
 Never generate Christ, the Mother of God, a saint, an icon, a liturgy or a vestment. Generated versions get hands,
 gestures and vestments wrong, and this audience will notice.
 
-Every picture keeps its credit line.
+Every picture keeps its credit line; his gallery's is "The Free Catholic Gallery (sdcason.com)".
 
 ## Never
 
