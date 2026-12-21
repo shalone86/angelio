@@ -205,7 +205,7 @@ sections:
       - { at: 0, go: home, camera: wide, dad: stand }
 
   - id: quote-5
-    say: "She celebrates the memory of certain angels more particularly ... St. Michael, St. Gabriel, St. Raphael, and the guardian angels."
+    say: "She celebrates the memory of certain angels more particularly ... Michael ... Gabriel ... Raphael ... and the guardian angels."
     quote: { cite: Catechism 335, highlight: celebrates the memory }
     cues:
       - { at: 0, card: quote }

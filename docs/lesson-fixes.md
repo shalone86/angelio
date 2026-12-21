@@ -82,3 +82,5 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A held thing (staff, sword) is in the hand: use his one-hand hold arm (`hold_one()` / `angel_with()`), never standing beside a hand at the side (Dec 20).
 - Arms in a prayer pose go up and down with the idle: a pose put on idle frames moves with each frame's height (`his_pray(..., bob=True)`) (Dec 20).
 - Raphael with Tobias is disguised as a man for the trip (a plain traveler); the angel appears only when he says who he is (`hide` the man, `show` the angel on the same mark) (Dec 20).
+- A mark stands clear of every step in the ground (a terrace edge clipped a man's legs): look at the feet in a picture (Dec 20).
+- The computer voice trips on "St.": in a spoken quote leave the abbreviation out with "..." (Dec 20).
