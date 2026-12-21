@@ -2,7 +2,7 @@
 
 **Status (Dec 21, 2026):** "Repeat a line" is live in Bell Tower's Songbook (PR 58). Hymns in Watch & Sing are built on branch
 `claude/fervent-hawking-nq55l8` (not merged, not live): a **Hymn of the day** card and a **Hymns** row below Songs.
-**Next step:** he says merge; then recording family voices in the Studio.
+**Next step:** he says put "As in the book" live; the AI singing try-out once his Mac is connected; then recording family voices.
 
 | Hymn of the day | Hymns row, below Songs | Repeat a line (live) |
 |---|---|---|
@@ -15,21 +15,24 @@
 - **Cards are a made copy:** after changing a hymn in `apps/belltower/public/js/hymns.js`, run `node tools/hymn-cards.mjs`
   (`npm test` fails until you do). The local pictures show an empty Jesse Tree card: only the local stand-in.
 
-## Four looks for the notes (built Dec 21, on the branch, not live)
+## Five looks for the notes
 
-One button in the sing-along steps through them and remembers the last: 🎨 Colors → 🎨 do re mi → 🎼 Color notes → 🎼 Notes.
+One button in the sing-along steps through them and remembers the last:
+🎨 Colors → 🎨 do re mi → 🎼 Color notes → 🎼 Notes → 📖 As in the book. The first four are live (PR 60); the fifth is on the branch.
 
-| 🎼 Color notes | 🎼 Notes |
-|---|---|
-| ![Color notes on a staff](../img/songbook-look-color-notes.png) | ![Black notes on a staff](../img/songbook-look-notes.png) |
+| 🎼 Color notes | 🎼 Notes | 📖 As in the book (Holy God, in D) |
+|---|---|---|
+| ![Color notes](../img/songbook-look-color-notes.png) | ![Black notes](../img/songbook-look-notes.png) | ![As in the book](../img/songbook-look-book.png) |
 
 - **Does:** a real five-line staff with a treble clef; note shapes show the length (eighth, quarter, half, whole, dotted).
 - **Doesn't:** show rests, bar lines or a time signature (the hymn data has no measures), or join eighth notes with a beam.
-- **Always in C:** do sits on the line under the staff for every hymn, no sharps or flats.
-- **Open (he found it interesting, Dec 21):** a fifth look in the key the book prints (Holy God in D, with its sharps). Needs a
-  `key` on each hymn in hymns.js: today the printed key is only in the comments.
+- **Looks 3 and 4 are always in C:** do sits on the line under the staff for every hymn, no sharps or flats.
+- **As in the book:** notes, sharps or flats, and the sound move to the key the source prints (`key` on the hymn in hymns.js,
+  taken from the source noted there, never guessed). 16 hymns have it. Five don't, so the button skips it for them: Brother
+  Guido's Notes, Joyful Joyful, Joy to the World, Praise God from Whom, Silent Night. To add one: its key from a public-domain score.
 - **AI singing try-out (his pick, Dec 21):** try one English hymn with a free singing tool on his Mac. Waiting: his Mac was not
-  connected to the session. Slavonic stays real voices. Bell Tower's About text promises "no AI voices": his call after he hears it.
+  connected to the session. Slavonic: try AI too; real voices only if it says the words wrong. Bell Tower's "no AI voices" line is gone
+  (his rule, Dec 21: AI wherever it does the job, no notes about AI on the site; see CLAUDE.md).
 
 ## Why
 
@@ -53,7 +56,7 @@ to learn the most common hymns West and East, and Slavonic hymns with the right 
 ## Later
 
 - Grow toward the 40 or so most common hymns, West and East. Never write words or translations ourselves.
-- Family voices in the choir, replacing the coded "ah" hymn by hymn. Bell Tower's About text says "no recordings": change it then.
+- Sung voices in the choir (AI first, family where AI can't), replacing the coded "ah" hymn by hymn.
 - Hymn list editable in the Studio (the Studio comes first).
 
 ## To check before building

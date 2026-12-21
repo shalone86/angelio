@@ -485,8 +485,7 @@ function viewGrown() {
     off a staff, first in color and then in plain black. Every tune is a real hymn from an old hymnal (public domain), and along the
     way the bells get their names (do, re, mi) the way Brother Guido named them a thousand years ago. One-line facts are read aloud
     once and kept in the Bell Ringer's Book.</p>
-    <p>Every sound is made in code: the bells, the Eastern choir's "ah" and the wooden board. No recordings, no AI voices or music.
-    Saints who join the ringing are drawn by hand; until they're drawn, a stand-in shows. Nothing is collected; progress stays on this device.</p>
+    <p>Nothing is collected; progress stays on this device.</p>
     <p class="muted small">Hymns still to type in from a hymnal: ${WAITING.map(esc).join(", ")}.</p>` });
   const cur = S.settings().season || "";
   app.querySelector("section > .card:not([data-voice-picker])")?.insertAdjacentHTML("afterend", `

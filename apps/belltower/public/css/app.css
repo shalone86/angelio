@@ -351,9 +351,11 @@ body.bell-game .topbar { display: none; }
 .sing-ribbon.staffy { height: 196px; --ink: #2b1d07; }
 .sing-ribbon.staffy .sing-staff { inset: 34px 0 auto; height: 57.5px; }
 .sing-ribbon.staffy .sing-staff i { background: rgb(60 45 20 / .55); }
-.sing-ribbon.staffy .sing-clef { display: block; position: absolute; left: 0; top: 0; bottom: 50px; width: 46px; z-index: 2; pointer-events: none;
+.sing-ribbon.staffy .sing-clef { display: block; position: absolute; left: 0; top: 0; bottom: 50px; width: calc(46px + var(--sig, 0) * 12px); box-sizing: border-box; z-index: 2; pointer-events: none;
   font: 62px/1 "Noto Music", "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols2", serif; color: var(--ink); padding: 26px 0 0 6px;
   background: linear-gradient(90deg, #fbf7ee 70%, transparent); }
+.sing-clef [data-keysig] { position: absolute; left: 40px; top: 0; }
+.sing-clef [data-keysig] b { position: absolute; font: 700 22px/1 "Noto Music", "Apple Symbols", "Segoe UI Symbol", serif; transform: translateY(-50%); }
 .sing-ribbon.staffy .sing-ledger { display: block; position: absolute; width: 30px; height: 1.5px; margin-top: -.75px; background: rgb(60 45 20 / .55); }
 .sing-ribbon.staffy .sing-note { top: var(--sy) !important; width: 18px !important; height: 13px; margin-top: -6.5px; background: none; box-shadow: none; border-radius: 0; filter: none; }
 .sing-ribbon.staffy .sing-note::before { content: ""; position: absolute; inset: 0; box-sizing: border-box; border-radius: 50%; background: var(--nc); transform: rotate(-22deg); }
@@ -399,7 +401,9 @@ body.bell-game .topbar { display: none; }
   .sing-ribbon { background: linear-gradient(180deg, #1b2236 0%, #222b44 68%, #2a2417 100%); }
   .sing-staff i { background: rgb(255 255 255 / .14); }
   .sing-ribbon.staffy { --ink: #f6e7c8; }
-  .sing-ribbon.staffy .sing-staff i, .sing-ribbon.staffy .sing-ledger { background: rgb(255 255 255 / .5); }
+  .sing-ribbon.staffy .sing-staff i, .sing-clef [data-keysig] { position: absolute; left: 40px; top: 0; }
+.sing-clef [data-keysig] b { position: absolute; font: 700 22px/1 "Noto Music", "Apple Symbols", "Segoe UI Symbol", serif; transform: translateY(-50%); }
+.sing-ribbon.staffy .sing-ledger { background: rgb(255 255 255 / .5); }
   .sing-ribbon.staffy .sing-clef { background: linear-gradient(90deg, #1b2236 70%, transparent); }
   .sing-rword { color: #f6e7c8; }
   .sing-rword.on { background: #f59e0b; color: #1c1204; }

@@ -26,7 +26,7 @@ export const HYMNS = [
   {
     // The whole hymn for the Songbook: NICAEA read note for note from the public-domain score on hymnary.org
     // (D major, so do is D), with Heber's four verses; each verse holds a note in its own places.
-    id: "holy-full", title: "Holy, Holy, Holy", tune: "NICAEA", credit: "Words: Reginald Heber, 1826. Tune: John B. Dykes, 1861.",
+    id: "holy-full", key: "D", title: "Holy, Holy, Holy", tune: "NICAEA", credit: "Words: Reginald Heber, 1826. Tune: John B. Dykes, 1861.",
     bpm: 84, seasons: null,
     lines: [
       { n: "do do mi mi sol:2 sol:2 la:1.5 la:.5 la la sol:2 mi:2", w: "Ho- ly, ho- ly, ho- ly! Lord _ God Al- might- y!" },
@@ -143,7 +143,7 @@ export const HYMNS = [
     // says the other verses are sung the same way, each followed by the troparion: verses 2-4 keep verse 1's chant
     // (start on ti, do; say the words on re; its turn and its ending), with their words as that book prints them on
     // pages 84-85. English: Isabel F. Hapgood's Service Book (1906), which lights up a line at a time.
-    id: "christ-risen-1906", title: "Christ Is Risen", tune: "Paschal troparion (Prostopinije)",
+    id: "christ-risen-1906", key: "G", title: "Christ Is Risen", tune: "Paschal troparion (Prostopinije)",
     credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
     bpm: 92, seasons: ["pascha"], eastern: true, songbook: true,
     lines: [
@@ -184,7 +184,7 @@ export const HYMNS = [
     // Prostopinije (Uzhhorod, 1906), page 160 (D major, so do is D), with its Church Slavonic words one per note.
     // The book sings it three times; its "Glory… now and ever…" part is left out for now.
     // English: Isabel F. Hapgood's Service Book (1906), a line at a time.
-    id: "trisagion", title: "Holy God (Trisagion)", tune: "Trisagion No. 1 (Prostopinije)",
+    id: "trisagion", key: "D", title: "Holy God (Trisagion)", tune: "Trisagion No. 1 (Prostopinije)",
     credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
     bpm: 84, seasons: null, eastern: true, songbook: true,
     lines: [
@@ -206,7 +206,7 @@ export const HYMNS = [
     // "Lord, have mercy" for the Songbook: the answers of the Great Litany at the start of the Divine Liturgy, read note
     // for note from Bokšay & Malinič, Cerkovnoje Prostopinije (Uzhhorod, 1906), page 156 (G major, so do is G):
     // "Amen", "Lord, have mercy" twice (two melodies), "To thee, O Lord". English: Hapgood's Service Book (1906).
-    id: "lord-have-mercy", title: "Lord, Have Mercy", tune: "Great Litany (Prostopinije)",
+    id: "lord-have-mercy", key: "G", title: "Lord, Have Mercy", tune: "Great Litany (Prostopinije)",
     credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906. English: Isabel F. Hapgood, Service Book, 1906.",
     bpm: 84, seasons: null, eastern: true, songbook: true,
     lines: [
@@ -228,7 +228,7 @@ export const HYMNS = [
     // VENI EMMANUEL read note for note from the public-domain score on hymnary.org (G major, so do is G).
     // Words: the four verses as printed in Hymns Ancient and Modern (1874 edition, archive.org), each with its refrain,
     // set to the notes the way the score sets its verses ("victory" and "heavenly" sung in two syllables).
-    id: "emmanuel", title: "O Come, O Come, Emmanuel", tune: "VENI EMMANUEL",
+    id: "emmanuel", key: "G", title: "O Come, O Come, Emmanuel", tune: "VENI EMMANUEL",
     credit: "Words: John M. Neale, 1851, as in Hymns Ancient and Modern. Tune: French processional, arr. Thomas Helmore, 1856.",
     bpm: 84, seasons: ["advent"], songbook: true,
     lines: [
@@ -255,7 +255,7 @@ export const HYMNS = [
     // square notes run from C to A with no B, so do is C and the chant ends on mi. Plainsong has no beat, so each note
     // gets one beat here and each line's last note two, for a breath. Words: the six verses as printed there
     // ("medicine" sung in two syllables); the Amen is left out.
-    id: "creator-stars", title: "Creator of the Stars of Night", tune: "CONDITOR ALME",
+    id: "creator-stars", key: "C", title: "Creator of the Stars of Night", tune: "CONDITOR ALME",
     credit: "Words: Latin, 7th century, tr. John M. Neale, as in The English Hymnal, 1906. Tune: plainsong, Mode 4.",
     bpm: 88, seasons: ["advent"], songbook: true,
     lines: [
@@ -277,7 +277,7 @@ export const HYMNS = [
     // STUTTGART read note for note from The Church Hymnal (Episcopal, 1915 edition, hymn 48, archive.org) and checked
     // against The English Hymnal (1906, hymn 40): both in G major, so do is G, with no sharps or flats outside the key.
     // Words: Charles Wesley's four verses as printed in that 1915 book.
-    id: "long-expected", title: "Come, Thou Long-Expected Jesus", tune: "STUTTGART",
+    id: "long-expected", key: "G", title: "Come, Thou Long-Expected Jesus", tune: "STUTTGART",
     credit: "Words: Charles Wesley, 1744, as in The Church Hymnal, 1915. Tune: adapted from Psalmodia Sacra, Gotha, 1715.",
     bpm: 84, seasons: ["advent"], songbook: true,
     lines: [
@@ -299,7 +299,7 @@ export const HYMNS = [
     // ADESTE FIDELES read note for note from the public-domain score on hymnary.org (G major, so do is G), verse 1 set
     // syllable for syllable as the score sets it. Words: Hymns Ancient and Modern (1874 edition, hymn 42, archive.org).
     // Verses 2 to 4 don't have verse 1's syllables, so their lines light up whole; every refrain is sung note for note.
-    id: "adeste", title: "O Come, All Ye Faithful", tune: "ADESTE FIDELES",
+    id: "adeste", key: "G", title: "O Come, All Ye Faithful", tune: "ADESTE FIDELES",
     credit: "Words: Latin, 18th century, tr. Frederick Oakeley, 1841. Tune: John F. Wade, about 1751.",
     bpm: 96, seasons: ["christmas"], songbook: true,
     lines: [
@@ -325,7 +325,7 @@ export const HYMNS = [
     // archive.org), F major, so do is F, with no sharps or flats outside the key. The Gloria is sung twice, the second
     // time ending on do. Words: the four verses as printed there; verses 3 and 4 are printed as words only, so they go
     // to the notes the way verses 1 and 2 do ("Bethlehem" and "The Infant Christ" take the tune's two extra notes).
-    id: "angels-heard", title: "Angels We Have Heard on High", tune: "GLORIA",
+    id: "angels-heard", key: "F", title: "Angels We Have Heard on High", tune: "GLORIA",
     credit: "Words: French carol, tr. Bishop James Chadwick, as in St. Basil's Hymnal, 1918. Tune: old French melody.",
     bpm: 92, seasons: ["christmas"], songbook: true,
     lines: [
@@ -361,7 +361,7 @@ export const HYMNS = [
     // twice (the book's repeat signs). Words: verses 1 and 10 of the book's ten on page 11 (two verses at most, for
     // kids), copied as printed, spelling and all.
     // The English versions are newer, so it is sung in its own language only.
-    id: "boh-predvicnyj", title: "God Eternal Is Born (Boh predvičnyj)", tune: "BOH PREDVIČNYJ",
+    id: "boh-predvicnyj", key: "G", title: "God Eternal Is Born (Boh predvičnyj)", tune: "BOH PREDVIČNYJ",
     credit: "Carpatho-Rusyn carol, as printed in Kacan, Kolady, Bridgeport, 1958.",
     bpm: 104, seasons: ["christmas"], eastern: true, carol: true, songbook: true, lang: "cu",
     lines: [
@@ -389,7 +389,7 @@ export const HYMNS = [
     // PASSION CHORALE read note for note from the public-domain score on hymnary.org (no sharps or flats, so do is C;
     // the tune sits on la). Words: Henry W. Baker's three verses as printed in Hymns Ancient and Modern (1874 edition,
     // hymn 97, archive.org). Each line of the tune is two lines of the hymn; one syllable in each holds two notes.
-    id: "sacred-head", title: "O Sacred Head Surrounded", tune: "PASSION CHORALE",
+    id: "sacred-head", key: "C", title: "O Sacred Head Surrounded", tune: "PASSION CHORALE",
     credit: "Words: Henry W. Baker, 1861. Tune: Hans Leo Hassler, 1601, as harmonized by J. S. Bach.",
     bpm: 76, seasons: ["lent", "holy-week"], songbook: true,
     lines: [
@@ -411,7 +411,7 @@ export const HYMNS = [
     // STABAT MATER (Mainz Gesangbuch, 1661) read note for note from Hymns Ancient and Modern (1874 edition, hymn 98, second
     // tune, archive.org), checked against the public-domain score on hymnary.org (F major, so do is F; the only natural
     // sign is in the alto). The tune is sung twice for each six-line verse. Words: the five verses as printed there.
-    id: "stabat-mater", title: "At the Cross Her Station Keeping", tune: "STABAT MATER (Mainz)",
+    id: "stabat-mater", key: "F", title: "At the Cross Her Station Keeping", tune: "STABAT MATER (Mainz)",
     credit: "Words: Latin, 13th century, English as in Hymns Ancient and Modern, 1874. Tune: Mainz Gesangbuch, 1661.",
     bpm: 84, seasons: ["lent", "holy-week"], songbook: true,
     lines: [
@@ -437,7 +437,7 @@ export const HYMNS = [
     // ST. FLAVIAN read note for note from The Church Hymnal (Episcopal, 1915 edition, hymn 78, page 103, archive.org):
     // F major, so do is F, with no sharps or flats outside the key. Here in place of Forty Days and Forty Nights, whose
     // tune (HEINLEIN, hymn 79 on the same page) needs a B and a B flat. Words: the five verses as printed there.
-    id: "forty-days", title: "Lord, Who Throughout These Forty Days", tune: "ST. FLAVIAN",
+    id: "forty-days", key: "F", title: "Lord, Who Throughout These Forty Days", tune: "ST. FLAVIAN",
     credit: "Words: Claudia F. Hernaman, 1873, as in The Church Hymnal, 1915. Tune: Day's Psalter, 1562.",
     bpm: 78, seasons: ["lent", "holy-week"], songbook: true,
     lines: [
@@ -460,7 +460,7 @@ export const HYMNS = [
     // once, with its sample words; this keeps its lines' notes and sings the repeated (reciting) note more or fewer times so
     // these words fit, and some short lines leave out the short climb before the ending. English: Hapgood's Service Book
     // (1906), page 247, as printed. Slavonic: the usual church text (the troparion itself is centuries old), Rusyn spelling.
-    id: "blessed-are-you", title: "Blessed Are You, O Christ Our God", tune: "Tone 8 troparion (Prostopinije)",
+    id: "blessed-are-you", key: "F", title: "Blessed Are You, O Christ Our God", tune: "Tone 8 troparion (Prostopinije)",
     credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906 (tone 8). English: Isabel F. Hapgood, Service Book, 1906.",
     bpm: 96, seasons: ["pentecost"], eastern: true, songbook: true,
     lines: [
@@ -489,7 +489,7 @@ export const HYMNS = [
     // Tone 6 sticheron from Cerkovnoje Prostopinije (Uzhhorod, 1906), page 32, 2 flats ending on G, so do is B flat. Fitted
     // the same way as Blessed Are You; the book's third line needs a B natural, which the bells don't have, so it is left
     // out. English: Hapgood's Service Book (1906), page 250, as printed. Slavonic: the usual church text, Rusyn spelling.
-    id: "heavenly-king", title: "O Heavenly King", tune: "Tone 6 sticheron (Prostopinije)",
+    id: "heavenly-king", key: "Bb", title: "O Heavenly King", tune: "Tone 6 sticheron (Prostopinije)",
     credit: "Chant: Cerkovnoje Prostopinije, Uzhhorod, 1906 (tone 6). English: Isabel F. Hapgood, Service Book, 1906.",
     bpm: 92, seasons: ["pentecost"], eastern: true, songbook: true,
     lines: [
@@ -525,7 +525,7 @@ export const HYMNS = [
     // 218-219, archive.org), G major, so do is G (the only sharp outside the key is in the alto). The book sings the chorus
     // first and again after each verse (D.S. al Fine); here each verse is the chorus then that verse, so the chorus after
     // verse 3 is left out. Verse 3 is printed as words only, so it goes to the notes the way verses 1 and 2 do.
-    id: "come-holy-ghost", title: "Come, Holy Ghost", tune: "LAMBILLOTTE",
+    id: "come-holy-ghost", key: "G", title: "Come, Holy Ghost", tune: "LAMBILLOTTE",
     credit: "Words: Veni Creator Spiritus, 9th century, English as in St. Basil's Hymnal, 1918. Tune: Louis Lambillotte (d. 1855).",
     bpm: 96, seasons: ["pentecost"], songbook: true,
     lines: [

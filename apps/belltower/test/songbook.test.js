@@ -1,7 +1,7 @@
 // Songbook tests: lyrical hymns filtered cleanly and monotonic beat-aligned note timelines.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { singableHymns, buildTrack, VERSE_GAP, lineSpan, noteShape, staffY, STAFF, LOOKS } from "../public/js/songbook.js";
+import { singableHymns, buildTrack, VERSE_GAP, lineSpan, noteShape, staffY, STAFF, LOOKS, looksFor, bookShift, KEYS, ledgersAt } from "../public/js/songbook.js";
 import { languagesOf } from "../public/js/hymns.js";
 
 test("singableHymns includes lyrical hymns and excludes wordless chimes", () => {
@@ -99,7 +99,7 @@ test("repeat a line: every line of every hymn, in every language, has its own st
 });
 
 test("the staff looks: note shapes follow the beats, and every note of every hymn fits on the ribbon's staff", () => {
-  assert.deepEqual(LOOKS.map((l) => l.id), ["colors", "names", "staff", "ink"], "easiest first");
+  assert.deepEqual(LOOKS.map((l) => l.id), ["colors", "names", "staff", "ink", "book"], "easiest first");
   assert.deepEqual(noteShape(0.5), { open: false, stem: true, dot: false, flag: true }, "eighth");
   assert.deepEqual(noteShape(1), { open: false, stem: true, dot: false, flag: false }, "quarter");
   assert.deepEqual(noteShape(1.5), { open: false, stem: true, dot: true, flag: false }, "dotted quarter");
@@ -115,4 +115,26 @@ test("the staff looks: note shapes follow the beats, and every note of every hym
       assert.ok(y >= 16 && y <= 134, `${h.id}: a note at ${y}px falls off the staff or onto the words`);
     }
   }
+});
+
+test("As in the book: only hymns whose printed key is known, and their notes still fit on the staff", () => {
+  const withKey = singableHymns().filter((h) => h.key);
+  assert.ok(withKey.length >= 15);
+  for (const h of singableHymns()) {
+    assert.equal(looksFor(h).some((l) => l.id === "book"), !!h.key, h.id);
+    if (!h.key) { assert.equal(bookShift(h), null, h.id); continue; }
+    assert.ok(KEYS[h.key], `${h.id}: key ${h.key}`);
+    const m = bookShift(h);
+    assert.ok(m.steps === KEYS[h.key].step || m.steps === KEYS[h.key].step - 7, h.id);
+    assert.equal(m.semis - KEYS[h.key].semi, m.steps === KEYS[h.key].step ? 0 : -12, `${h.id}: sound and staff move together`);
+    for (const e of buildTrack(h, 0.78).events) {
+      if (e.d == null) continue;
+      const y = staffY(e.d, m.steps);
+      assert.ok(y >= 16 && y <= 134, `${h.id} in ${h.key}: a note at ${y}px falls off the staff or onto the words`);
+    }
+  }
+  const tris = singableHymns().find((h) => h.id === "trisagion");
+  assert.deepEqual(bookShift(tris).sharps, [8, 5], "D major: F sharp on the top line, C sharp in the third space");
+  assert.deepEqual(ledgersAt(-2), [-2]);
+  assert.deepEqual(ledgersAt(4), []);
 });
