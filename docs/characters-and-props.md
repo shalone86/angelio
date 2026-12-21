@@ -5,7 +5,7 @@ what exists. Made by `node tools/asset-list.mjs` (don't edit by hand); the Studi
 (angelio.org/studio/assets/). Each line: `slug`: name (how it's made; where it's used). "Not made yet" means a game or
 lesson wants it and uses a stand-in until it's made.
 
-## Characters (674)
+## Characters (676)
 
 - `abbot-idle`: The visiting abbot, standing (not made yet; Monastery Porter)
 - `abbot-walk`: The visiting abbot, walking (not made yet; Monastery Porter)
@@ -257,13 +257,15 @@ lesson wants it and uses a stand-in until it's made.
 - `jesse-cast-28-mary`: Jesse Tree 28, The Nativity: Mary (voxel variation, his voxel model; Jesse Tree (home page, Advent))
 - `jesse-cast-28-shepherds`: Jesse Tree 28, The Nativity: The shepherds (voxel variation, his voxel model; Jesse Tree (home page, Advent))
 - `jesse-idle`: Jesse the shepherd (voxel variation; Lesson: What Is a Jesse Tree? (celebrate-3d))
+- `jesus`: Jesus (not made yet; Sticker World)
 - `jesus-and-peter`: Jesus and peter (pixel art; not used yet)
 - `jesus-ascension`: Jesus ascension (pixel art; not used yet)
 - `jesus-ascension-grace-down`: Jesus ascension grace down (pixel art; not used yet)
-- `jesus-crucified`: Jesus on the cross (bruised) (voxel variation; not used yet)
-- `jesus-idle`: Jesus (voxel variation; Lesson: What Is Advent? (celebrate), Lesson: What Is Christmas? (celebrate), Lesson: What Is Epiphany? (celebrate-3d), Lesson: What Is Theophany? (celebrate-3d), Lesson: What Is the Trinity? (believe-3d))
+- `jesus-crucified`: Jesus on the cross (bruised) (voxel variation; Sticker World, Voxel Diorama)
+- `jesus-idle`: Jesus (voxel variation; Lesson: What Is Advent? (celebrate), Lesson: What Is Christmas? (celebrate), Lesson: What Is Epiphany? (celebrate-3d), Lesson: What Is Theophany? (celebrate-3d), Lesson: What Is the Trinity? (believe-3d), Voxel Diorama)
+- `jesus-risen`: Risen Jesus (not made yet; Sticker World, Voxel Diorama)
 - `jesus-risen-idle`: Jesus risen (all white) (voxel variation; not used yet)
-- `jesus-risen-orans`: Jesus risen, arms out (voxel variation; Lesson: The Story of Salvation, from Adam to Jesus (believe-3d), Lesson: What Is Advent? (celebrate-3d))
+- `jesus-risen-orans`: Jesus risen, arms out (voxel variation; Lesson: The Story of Salvation, from Adam to Jesus (believe-3d), Lesson: What Is Advent? (celebrate-3d), Voxel Diorama)
 - `john-baptist-idle`: John the Baptist (voxel variation; Lesson: What Is Epiphany? (celebrate-3d), Lesson: What Is Theophany? (celebrate-3d), Lesson: What Is the Trinity? (believe-3d))
 - `john-the-baptist-point`: John the baptist point (not made yet; Lesson: What Is Advent? (celebrate), Lesson: What Is Christmas? (celebrate))
 - `joseph-asleep`: Joseph asleep (lying down) (voxel variation; Lesson: The Days After Christmas (celebrate-3d))
