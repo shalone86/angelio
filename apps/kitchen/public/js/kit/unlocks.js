@@ -517,7 +517,7 @@ export function mountUnlockReveal(root, { items = [], S, category, onEquip, onCl
 // with that style into the canvas and returns a stop function (or a promise of one). Until it has drawn, or if it
 // can't, the style's color and icon show. A tap anywhere closes it.
 let peekClose = null;
-export function showStylePreview(item, { render, locked = false, tall = false, state, starsById } = {}) {
+export function showStylePreview(item, { render, locked = false, tall = false, state, starsById, onClose } = {}) {
   if (typeof document === "undefined" || !item) return { close() {} };
   ensureStyle();
   peekClose?.();
@@ -543,6 +543,7 @@ export function showStylePreview(item, { render, locked = false, tall = false, s
     try { stop?.(); } catch { /* the scene is gone either way */ }
     back.remove();
     removeEventListener("keydown", onKey);
+    onClose?.();
   };
   const onKey = (e) => { if (e.key === "Escape") close(); };
   addEventListener("keydown", onKey);
@@ -619,6 +620,8 @@ function compactDockInner({ items, category, label, S, starsById, surprise, icon
  * The grid of every item, as a sheet over the page: tap an open one to wear it (and see it, with `preview`), a locked one
  * to hear how to earn it. Returns { close }.
  */
+/** How long a picked tile shows as picked before the sheet closes (with no "see it in the game" pop-up). */
+export const PICK_CLOSE_MS = 350;
 export function openUnlockSheet({ items, category, label = "Style", S, starsById, preview, onPick, onClose, surprise = false, icon = "🎨", kind } = {}) {
   if (typeof document === "undefined") return { close() {} };
   ensureStyle();
@@ -655,7 +658,9 @@ export function openUnlockSheet({ items, category, label = "Style", S, starsById
   addEventListener("keydown", onKey);
   sheetClose = close;
   back.addEventListener("click", (e) => { if (e.target === back || e.target.closest("[data-unlock-close]")) close(); });
-  wirePicks(back, { items, category, S, starsById, onPick, preview, surprise, kind });
+  // a pick takes them back where they came from (his phone check, Dec 21: "When I pick a character, it goes back to the
+  // character select screen, it should take me to the previous screen"): once they've seen it in the game, or at once
+  wirePicks(back, { items, category, S, starsById, onPick, preview, surprise, kind, done: close });
   return { close };
 }
 
@@ -726,7 +731,8 @@ export function wireUnlockDock(root, { items, category, S, starsById, onPick, pr
 }
 
 /** Taps on the open and locked items inside `dock` (the row of pills or the grid of tiles). */
-function wirePicks(dock, { items, category, S, starsById, onPick, preview, surprise = false, kind } = {}) {
+/** `done`: in a sheet, what closes it after a pick (when the "see it in the game" pop-up closes, or right away). */
+function wirePicks(dock, { items, category, S, starsById, onPick, preview, surprise = false, kind, done } = {}) {
   const perk = dock.querySelector("[data-unlock-perk]");
   dock.querySelectorAll("[data-unlock-pick]").forEach((btn) => btn.addEventListener("click", () => {
     const item = items.find((i) => i.id === btn.dataset.unlockPick);
@@ -741,8 +747,9 @@ function wirePicks(dock, { items, category, S, starsById, onPick, preview, surpr
     if (perk) perk.innerHTML = `<b>${item.icon ?? ""} ${escHtml(item.name)}:</b> ${escHtml(item.blurb ?? "")}`;
     sfx.select();
     if (item.say) speak(item.say);
-    if (preview) showStylePreview(item, { render: preview, tall: kind === "who", state: getUnlockState(S), starsById });
+    if (preview) showStylePreview(item, { render: preview, tall: kind === "who", state: getUnlockState(S), starsById, onClose: done });
     onPick?.(item);
+    if (done && !preview) setTimeout(done, PICK_CLOSE_MS);
   }));
   dock.querySelectorAll("[data-unlock-locked]").forEach((btn) => btn.addEventListener("click", () => {
     const item = items.find((i) => i.id === btn.dataset.unlockLocked);
