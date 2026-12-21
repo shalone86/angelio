@@ -1,6 +1,7 @@
 import { USAGE_BANKS, USAGE_INSTRUCTIONS, USAGE_INTROS } from "./usage.js";
 import { UPPER_BANKS, UPPER_INTROS, upperQuestion } from "./upper.js";
 import { marksFor } from "./marks.js";
+import { proofIntro, meetPool, meetQuestion, markQuestions } from "./proof.js";
 // Grammar! Curriculum data, Montessori parts of speech, question banks, and generators for Grades 1 to 5
 // (grades 4 and 5 keep their banks in upper.js).
 // Pure ES module with no external dependencies. Tested in test/grammar.test.js.
@@ -459,6 +460,28 @@ export const STAGES = [
     why: "One person now adds -s; I, you, we, they don't. Already happened: saw, ran, gave.",
   },
   {
+    id: "g2-proof-meet",
+    world: 2,
+    title: "Meet Proofreading Marks",
+    emoji: "✏️",
+    mode: "proof-meet",
+    marks: ["capital", "lower", "period", "delete"],
+    readsAll: true,
+    blurb: "Editors fix writing with little drawings: capital, small letter, period, take out.",
+    why: "Each proofreading mark is a picture that tells the writer what to change.",
+  },
+  {
+    id: "g2-proof-mark",
+    world: 2,
+    title: "Mark the Mistake",
+    emoji: "🔍",
+    mode: "proof-mark",
+    marks: ["capital", "lower", "period", "delete"],
+    readsAll: true,
+    blurb: "Find the mistake, tap it, and pick the mark that fixes it.",
+    why: "Editors find one mistake and mark it so the writer can fix it.",
+  },
+  {
     id: "g2-mix",
     world: 2,
     title: "Grade 2 All-Stars",
@@ -579,6 +602,39 @@ export const STAGES = [
     mode: "commas-intro",
     blurb: "When the bell rang, we went inside.",
     why: "Words like When, After, Before, and Although start a beginning part. A comma goes where it ends.",
+  },
+  {
+    id: "g3-proof-meet",
+    world: 3,
+    title: "Meet More Marks",
+    emoji: "📝",
+    mode: "proof-meet",
+    marks: ["comma", "insert", "paragraph", "spell"],
+    readsAll: true,
+    blurb: "Four more marks: comma, add a word, new paragraph, spelling.",
+    why: "These marks show a missing comma, a missing word, a new idea, or a misspelled word.",
+  },
+  {
+    id: "g3-proof-mark",
+    world: 3,
+    title: "Mark More Mistakes",
+    emoji: "🔍",
+    mode: "proof-mark",
+    marks: ["comma", "insert", "paragraph", "spell"],
+    readsAll: true,
+    blurb: "Tap the mistake (a word or a space) and pick its mark.",
+    why: "A missing word or comma sits in the space between words, so tap the space.",
+  },
+  {
+    id: "g3-proof-mix",
+    world: 3,
+    title: "Proofreader All-Stars",
+    emoji: "🏅",
+    mode: "proof-mark",
+    marks: ["capital", "lower", "period", "delete", "comma", "insert", "paragraph", "spell"],
+    readsAll: true,
+    blurb: "All eight marks in one round.",
+    why: "A good proofreader knows every mark.",
   },
   {
     id: "g3-montessori-analysis",
@@ -1939,6 +1995,14 @@ function buildStage(s, seed, avoidKeys) {
       }));
     }
 
+    case "proof-meet": {
+      const sh = pickRotating(meetPool(s.marks), seed, avoidKeys);
+      return sh.map((e, idx) => meetQuestion(s, e, idx, seed, shuffle));
+    }
+
+    case "proof-mark":
+      return markQuestions(s, seed, avoidKeys, { shuffle, pickRotating, count: QUESTIONS_PER_STAGE });
+
     case "irregular-intro":
       return irregularQuestions(s, seed, avoidKeys);
 
@@ -2294,6 +2358,11 @@ export function lessonIntroFor(stage) {
       rule: ex.rule,
       exampleHtml: `<div class="onboarding-example-row">${wordsHtml}</div><div class="onboarding-caption">${ex.caption}</div>`,
     };
+  }
+
+  if (s.mode === "proof-meet" || s.mode === "proof-mark") {
+    const it = proofIntro(s);
+    return it && { title: s.title, ...it };
   }
 
   switch (s.mode) {

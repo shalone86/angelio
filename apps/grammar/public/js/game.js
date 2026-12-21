@@ -26,6 +26,7 @@ import {
   initCapitalExercise,
 } from "./board.js";
 import { markPunct } from "./marks.js";
+import { markSvg, MARKS, sentenceHtml, trayHtml } from "./proof.js";
 
 /** A choice sentence on screen: book titles written *like this* show slanted (grade 5 titles). */
 const titleHtml = (t) => esc(t).replace(/\*([^*]+)\*/g, '<i class="title-i">$1</i>');
@@ -63,6 +64,7 @@ export class Game {
   /** What 💬 reads: the instruction, the sentence (never in a way that gives the answer away) and the choices. */
   readAloudText(q) {
     const plain = (t) => String(t ?? "").replace(/<[^>]+>/g, "").replace(/\*/g, "").replace(/_{2,}/g, " blank ").replace(/\s+/g, " ").trim();
+    if (q.speakAll) return q.speakAll; // proofreading levels say it their own way
     if (q.readText) return `${plain(q.instruction)} ${q.readText} Is it ${q.choices.join(", ").replace(/, ([^,]*)$/, ", or $1")}?`;
     const parts = [plain(q.instruction)];
     const words = (list) => (list ?? []).map((w) => (typeof w === "string" ? w : w.word)).join(" ");
@@ -153,6 +155,7 @@ export class Game {
         : q.mode === "classify" ? this.playClassify(q)
         : q.mode === "analysis" ? this.playAnalysis(q)
         : q.mode === "montessori-intro" ? this.playMontessoriIntro(q)
+        : q.mode === "proof" ? this.playProof(q)
         : this.playChoice(q);
       this.addHearAgain(q);
       result = await playing;
@@ -566,6 +569,13 @@ export class Game {
             </button>
           `).join("")}
         </div>`;
+    } else if (q.subMode === "proof-meet") {
+      const marks = q.dir === "mark";
+      const shown = q.dir === "sentence" ? sentenceHtml(q.words, { drawn: q.drawn }) : q.dir === "bare" ? `<div class="pf-big">${markSvg(q.markId, 120)}</div>` : "";
+      this.stageEl.innerHTML = `<div class="choice-stage pf-meet-stage">${shown}</div>`;
+      this.dock.innerHTML = marks
+        ? `<div class="choices pf-mark-choices">${choices.map((c, idx) => `<button class="choice-card pf-mark-btn pf-only" data-choice-idx="${idx}" aria-label="${esc(MARKS[c].name)}">${markSvg(c, 64)}</button>`).join("")}</div>`
+        : `<div class="choices phrase-choices">${choices.map((c, idx) => `<button class="choice-card" data-choice-idx="${idx}">${esc(c)}</button>`).join("")}</div>`;
     } else if (q.subMode === "sentence-pick") {
       // Commas & Dialogue Quotations: ONLY show the 3 clickable sentence options!
       // In the commas lessons every comma gets its own color, so kids see what changes between them.
@@ -682,6 +692,96 @@ export class Game {
           }
         };
       });
+    });
+  }
+
+  /**
+   * Proofreading: tap the one mistake (a word, or the space between words), then pick the mark that fixes it.
+   * The mark is then drawn on the sentence. Mistakes count like everywhere: the second one shows the answer.
+   */
+  async playProof(q) {
+    let questionMistakes = 0;
+    let stage = "spot"; // then "mark", then "done"
+    let found = null;
+    const draw = (spot, opts = {}) => {
+      this.stageEl.innerHTML = `<div class="choice-stage pf-stage">${sentenceHtml(q.words, { interactive: stage === "spot", found, drawn: spot ? { mark: q.markId, spot } : null })}
+        <p class="pf-fixed" data-pf-fixed hidden></p></div>`;
+      if (opts.fixed) {
+        const f = this.stageEl.querySelector("[data-pf-fixed]");
+        f.hidden = false;
+        f.innerHTML = `✔ ${q.fixedLines.map(esc).join(" <span class=\"pf-pil\">¶</span> ")}`;
+      }
+    };
+    this.dock.innerHTML = "";
+    draw(null);
+    this.stageEl.revealSolution = () => {
+      stage = "done";
+      this.dock.innerHTML = "";
+      draw(q.draw, { fixed: true });
+      FX.pop(this.stageEl.querySelector(".pf-sentence"), 1.04);
+    };
+    return new Promise((resolve) => {
+      const wire = () => {
+        this.stageEl.querySelectorAll("[data-spot]").forEach((b) => {
+          b.onclick = async () => {
+            if (stage !== "spot") return;
+            const id = b.dataset.spot;
+            if (q.spots.includes(id)) {
+              sfx.select();
+              stage = "mark";
+              found = id;
+              drawSpot = q.markId === "delete" ? id : q.draw;
+              draw(null);
+              say(this.bubble, "Yes, that's the mistake! Now pick the mark that fixes it.", { speakText: true });
+              this.dock.innerHTML = trayHtml(q.choices);
+              this.dock.querySelectorAll("[data-mark]").forEach((m) => {
+                m.onclick = async () => {
+                  if (stage !== "mark") return;
+                  const mk = m.dataset.mark;
+                  if (mk === q.answer) {
+                    stage = "done";
+                    this.dock.querySelectorAll("[data-mark]").forEach((x) => { x.disabled = true; });
+                    m.classList.add("right");
+                    sfx.right();
+                    FX.confetti(20);
+                    draw(drawSpot, { fixed: true });
+                    FX.pop(this.stageEl.querySelector(".pf-sentence"), 1.04);
+                    speak(q.spoken, { force: true });
+                    resolve({ solvedByChild: true });
+                  } else {
+                    m.classList.add("wrong");
+                    m.disabled = true;
+                    sfx.oops();
+                    FX.shake(m);
+                    questionMistakes++;
+                    if (this.handleMistake(questionMistakes, q, mk)) {
+                      this.dock.querySelectorAll("[data-mark]").forEach((x) => { x.disabled = true; });
+                      this.dock.querySelector(`[data-mark="${q.answer}"]`)?.classList.add("right");
+                      await this.revealAnswer(q);
+                      resolve({ solvedByChild: false });
+                    }
+                  }
+                };
+              });
+            } else {
+              sfx.oops();
+              FX.shake(b);
+              questionMistakes++;
+              if (questionMistakes >= 2) {
+                this.mistakes++;
+                say(this.bubble, `I'll show you! ${q.hint}`);
+                await this.revealAnswer(q);
+                resolve({ solvedByChild: false });
+              } else {
+                this.mistakes++;
+                say(this.bubble, "Not that spot. Read it again slowly. You can tap 💬 to hear it!");
+              }
+            }
+          };
+        });
+      };
+      let drawSpot = q.draw;
+      wire();
     });
   }
 
