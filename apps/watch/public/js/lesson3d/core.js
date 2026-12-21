@@ -924,12 +924,14 @@
       if (k === "sheet") { const { L, ids } = sheetFrames(list, opts.eyes); extra.sheet = L.map((f) => (f?.length ? build(f, 1) : null)); sheetIds = ids; continue; }   // frame numbers matter here
       if (fr.length) extra[k] = fr.map((f) => build(f, 1));
     }
-    // his made standing poses (MADE), from his stand frame; and no more head-drop bob where he can breathe instead
-    const made = {}, standCells = poses?.sheet?.[0]?.length ? poses.sheet[0] : frames[0], topOf = (f) => Math.max(...f.map((c) => c[1]));
-    if (!lie) for (const id of Object.keys(MADE)) { const f = madeFrame(standCells, id, opts.eyes); if (f) made[id] = build(f, 1); }
-    const idleCells = poses?.sheet?.[0]?.length ? poses.sheet[1] : frames[1];
-    const noBob = !lie && !!meshes[0].userData.split && !!idleCells?.length && topOf(idleCells) === topOf(standCells) - 1;   // his idle frame is his stand with the head a block lower
-    const all = [...meshes, ...Object.values(extra).flat().filter(Boolean), ...Object.values(made)];
+    // his made standing poses (MADE), from his stand frame, and from his idle frame too where its arms allow, so a
+    // posed person still bobs (he kept his bob, Dec 21; a child's idle frame has no sleeve, so a posed child holds still)
+    const made = {}, bySheet = poses?.sheet?.[0]?.length, standCells = bySheet ? poses.sheet[0] : frames[0], idleCells = bySheet ? poses.sheet[1] : frames[1];
+    if (!lie) for (const id of Object.keys(MADE)) {
+      const f = madeFrame(standCells, id, opts.eyes), f1 = f && idleCells?.length ? madeFrame(idleCells, id, opts.eyes) : null;
+      if (f) { const m = build(f, 1); made[id] = [m, f1 ? build(f1, 1) : m]; }
+    }
+    const all = [...new Set([...meshes, ...Object.values(extra).flat().filter(Boolean), ...Object.values(made).flat()])];
     let cur = meshes[0], rise = 0, headLean = 0;
     const show = (m) => { all.forEach((x) => { x.visible = false; }); m.visible = true; cur = m; };
     if (lie) {                                                          // lying on his back, head toward -z (back hair squished flush with torso)
@@ -942,13 +944,12 @@
     function pose(poseName, k, walk, idle, prev, since = 0) {
       // walking: his walk frames in step (else the idle, bobbing); kneel or pray: his kneel model; else his idle
       // his poses file has them all: each pose its frames (SHEET), the hand where he painted it
-      if (!walk && made[poseName]) { show(made[poseName]); body.position.y = 0; return; }
+      if (!walk && made[poseName]) { show(made[poseName][Math.floor(idle / 0.6) % 2]); body.position.y = 0; return; }
       if (extra.sheet) {
         // the sign of the cross plays once (0.7 s a touch) from its cue, then he stands
         const step = Math.floor(since / 0.7), sign = !walk && /^cross/.test(poseName) && S_cross(poseName) && step < 4;
         const S = sheetIds, ids = (walk ? S.walk : sign ? [S[poseName][step]] : (!/^cross/.test(poseName) && S[poseName]) || S.stand).filter((k) => extra.sheet[k]);
-        // a stand-and-idle pair holds its first frame: he breathes now instead of bobbing (his pick, Dec 21)
-        const k = walk ? Math.floor(walk.phase / Math.PI) % ids.length : noBob && ids.length === 2 ? 0 : Math.floor(idle / 0.6) % ids.length;
+        const k = walk ? Math.floor(walk.phase / Math.PI) % ids.length : Math.floor(idle / 0.6) % ids.length;
         const m = extra.sheet[ids[k]] ?? extra.sheet[0] ?? meshes[0];
         show(m);
         if (m.userData.hand) handSpot.position.set(...m.userData.hand);
@@ -961,7 +962,7 @@
         : meshes;
       const f = walk && set === extra.walk ? Math.floor(walk.phase / Math.PI) % set.length
         : set === extra.bless ? Math.floor(idle / 0.28) % set.length
-        : walk ? 0 : noBob && set === meshes && set.length === 2 ? 0 : Math.floor(idle / 0.6) % set.length;
+        : walk ? 0 : Math.floor(idle / 0.6) % set.length;
       show(set[f]);
       if (!lie) body.position.y = walk && set !== extra.walk ? Math.abs(Math.sin(walk.phase)) * V * 0.8 : 0;
     }
@@ -970,7 +971,7 @@
     const censer = cens.length ? new THREE.Vector3(...[0, 1, 2].map((k) => cens.reduce((a, c) => a + c[k], 0) / cens.length)) : null;
     /** Turn only the head: rx tips it (minus looks up, plus bows), ry turns it (plus is to his own left). */
     function setHead(rx, ry) { for (const m of all) { const p = m.userData.headPivot; if (p) { p.rotation.set(rx, ry, headLean); p.position.y = p.userData.y + rise + (rx > 0 ? Math.sin(rx) * p.userData.lift : 0); } } }
-    // Standing still, alive (his picks, Dec 21, 2026): he breathes (the chest rows grow a part of a block and the head
+    // Standing still, alive (his picks, Dec 21, 2026; on top of his bob, which he kept): he breathes (the chest rows grow a part of a block and the head
     // rides up), leans his weight a little (the head stays level), and his hair trails on two springs: `swing` moves
     // the loose parts (a tail, shoulder locks) when he walks, stops or kneels; `bounce` lifts the top and flares them
     // when his head drops. No block changes place at rest. Call after pose() and before setHead().

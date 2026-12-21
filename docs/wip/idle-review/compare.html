@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bob or breathe: one lesson, both ways</title>
-<meta name="claude:search" content="A before and after page for a kids' 3D voxel lesson about Advent. One switch at the top flips the same lesson, at the same moment, between two versions of how the blocky people stand still: bobbing up and down, or breathing with small fidgets. Below, a choice of which to keep and a notes box, with a button that copies the answer as text. Also called an A/B comparison or animation review.">
+<title>Today or new: one lesson, both ways</title>
+<meta name="claude:search" content="A before and after page for a kids' 3D voxel lesson about Advent. One switch at the top flips the same lesson, at the same moment, between two versions of how the blocky people stand still: as they are today, or with breathing, small fidgets and hair that swings added to their bob. Below, a choice of which to keep and a notes box, with a button that copies the answer as text. Also called an A/B comparison or animation review.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -36,19 +36,19 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px
 </head>
 <body>
 <main>
-  <h1>Bob or breathe: What Is Advent?, both ways</h1>
+  <h1>Today or new: What Is Advent?, both ways</h1>
   <p class="lede">Press play, then flip the switch: the lesson carries on from the same moment in the other version.</p>
   <div class="top">
-    <span class="seg" role="group" aria-label="Version"><button type="button" id="b-before" aria-pressed="false">Bob (today)</button><button type="button" id="b-after" aria-pressed="true">Breathe (new)</button></span>
-    <span class="hint" id="hint">New: breathing, a lean, a rare glance, hair that swings. No bob.</span>
+    <span class="seg" role="group" aria-label="Version"><button type="button" id="b-before" aria-pressed="false">Today</button><button type="button" id="b-after" aria-pressed="true">New</button></span>
+    <span class="hint" id="hint">New: your bob, plus breathing, a lean, a rare glance and hair that swings.</span>
   </div>
-  <div class="frames"><iframe id="f-before" src="before.html" title="The lesson with the bob"></iframe><iframe id="f-after" class="on" src="after.html" title="The lesson with breathing"></iframe></div>
+  <div class="frames"><iframe id="f-before" src="before.html" title="The lesson as it is today"></iframe><iframe id="f-after" class="on" src="after.html" title="The lesson with the new fidgets and hair"></iframe></div>
   <article class="card">
-    <h2>Which one for the videos?</h2>
+    <h2>Keep the new one?</h2>
     <div class="pick">
-      <label><input type="radio" name="pick" id="r-breathe" value="Breathe (new)"> Breathe (new)</label>
-      <label><input type="radio" name="pick" id="r-bob" value="Bob (today)"> Bob (today)</label>
-      <label><input type="radio" name="pick" id="r-both" value="Breathe, with a small bob too"> Breathe, with a small bob too</label>
+      <label><input type="radio" name="pick" id="r-breathe" value="Yes"> Yes</label>
+      <label><input type="radio" name="pick" id="r-bob" value="No, as today"> No, as today</label>
+      <label><input type="radio" name="pick" id="r-both" value="Yes, with changes"> Yes, with changes</label>
     </div>
     <textarea id="notes" placeholder="Notes" aria-label="Notes"></textarea>
     <button type="button" class="copy" id="copy">Copy my answer</button>
@@ -57,7 +57,7 @@ button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px
 </main>
 <script>
 const F = { before: document.getElementById("f-before"), after: document.getElementById("f-after") };
-const HINT = { before: "Today: everyone's head drops a block and comes back, about every half second.", after: "New: breathing, a lean, a rare glance, hair that swings. No bob." };
+const HINT = { before: "Today: the lesson as it is on the site.", after: "New: your bob, plus breathing, a lean, a rare glance and hair that swings." };
 let cur = "after";
 const doc = (k) => { try { return F[k].contentDocument; } catch (e) { return null; } }, player = (k) => { try { return F[k].contentWindow.LessonPlayer; } catch (e) { return null; } };
 // both play "Just watch" (the questions answer themselves), so they stay the same lesson at the same time
@@ -77,7 +77,7 @@ document.getElementById("b-before").addEventListener("click", () => flip("before
 document.getElementById("b-after").addEventListener("click", () => flip("after"));
 document.getElementById("copy").addEventListener("click", async () => {
   const p = document.querySelector('input[name="pick"]:checked'), n = document.getElementById("notes").value.trim(), out = document.getElementById("out"), btn = document.getElementById("copy");
-  const text = `Bob or breathe: ${p ? p.value : "(no answer)"}${n ? " — " + n : ""}`;
+  const text = `Today or new: ${p ? p.value : "(no answer)"}${n ? " — " + n : ""}`;
   out.value = text; out.classList.add("open");
   try { await navigator.clipboard.writeText(text); btn.textContent = "Copied. Paste it to Claude"; } catch { out.select(); btn.textContent = "Select the text below and copy it"; }
 });
