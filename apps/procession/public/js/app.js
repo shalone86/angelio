@@ -22,6 +22,8 @@ import {
   starsFor, multiplierOf, KINDS, MOVING_KINDS, isNight, FRONT_Z, SPAWN_Z, ROAD_HALF, LANE_X, spawnFlock, GEESE_INTRO, GEESE_LINES, GEESE_DONE,
 } from "./procession.js";
 import { createRoad, loadModels, MODELS } from "./road.js";
+import { lockPageZoom } from "./kit/no-zoom.js";
+lockPageZoom({ active: () => document.body.classList.contains("proc-game") }); // a pinch during play never zooms the whole page (kit/no-zoom.js)
 
 // Preload Shalone's .vox art immediately on launch so starting a stage never flashes stand-ins.
 const modelsPromise = loadModels(MODELS);

@@ -1,7 +1,7 @@
 // The lesson builder (angelio.org/today/build/, For grown-ups): a grown-up picks the lessons the playing kid practices in
 // Today's Lesson, for Language and/or Math, for a few days or until changed. Every change is saved at once (custom.js);
 // a track with no lessons picked is automatic again. The games are read from each app's own js/today.js, like the Today page.
-import { FACES, GRADES, gradeName, activeKid } from "/js/kids.js";
+import { FACES, GRADES, gradeName, activeKid, faceHtml } from "/js/kids.js";
 import { TODAY_APPS, TRACKS, gradeOf, dateKey } from "/js/today.js";
 import { DAY_CHOICES, MAX_STEPS, customOf, saveCustom, clearCustom, lastDay } from "../custom.js";
 
@@ -90,7 +90,7 @@ function card(t, kid) {
 function draw() {
   const kid = store ? activeKid(store) : null;
   const who = kid ? `<a class="who" href="/kids/?back=${encodeURIComponent("/today/build/")}" aria-label="Switch kid. Now: ${esc(kid.name || "a kid")}">
-      <span class="face" style="--kc:${esc(kid.color)}" aria-hidden="true">${esc(kid.face)}</span>
+      <span class="face" style="--kc:${esc(kid.color)}" aria-hidden="true">${faceHtml(kid.face)}</span>
       <span class="hi">Lessons for ${esc(kid.name || "this kid")}<small>Switch kid</small></span></a>`
     : `<p class="who"><span class="face" aria-hidden="true">${FACES[0]}</span><span class="hi">Lessons for this device<small><a href="/kids/?back=${encodeURIComponent("/today/build/")}">Add your kids</a> to give each their own.</small></span></p>`;
   app.innerHTML = `${who}

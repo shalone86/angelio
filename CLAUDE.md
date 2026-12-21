@@ -58,6 +58,9 @@
   Articulate carry copies via kit-sync). Menus move by a big highlight (A opens, B back, LB/RB jump sections, the first press only shows it).
   Mark a page with `data-gp-tile`, `data-gp-section`, `data-gp-autofocus`, `<body data-gp-hints>` (attributes listed at the top of the
   file; the Games home is the example). Games keep their own controls with `registerGamepadHandler`. Tests: `hub/test/gamepad-menu.test.js`.
+- **Kid face looks** (Dec 2026, his ask: siblings wanted the same animal): each of the 12 faces in "Who's playing?" has 4 more
+  looks (another coat plus a crown, halo, bow, glasses…), saved as ids like `lion-2` (FACE_LOOKS in `kit/kids.js`; show a face
+  with `faceHtml`/`setFace`, never as raw text). Pictures: `node tools/kid-faces.mjs` → `hub/public/faces/` (Twemoji, recolored).
 - **Newer emoji on old browsers** (Dec 2026): emoji from 2019 on (🪁 🪙 🫏, joined ones like 🧑‍🌾) show as empty boxes on old browsers, so
   `kit/emoji-fallback.js` (loaded by kids.js) swaps them for Twemoji pictures in `hub/public/emoji/` there; elsewhere it does nothing.
   `npm test` fails if a page uses one with no picture: `node tools/emoji-check.mjs --add` downloads it (then bump the hub sw.js VERSION).

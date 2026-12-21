@@ -142,7 +142,9 @@ test("cleanDoc: only kid keys, strings, limits, capped times, known profile valu
   assert.equal(cleanDoc({ keys: {}, profile: { name: { v: "x".repeat(21), t: 1 } } }).value.profile.name, undefined); // …an odd one is left behind
   assert.equal(cleanDoc({ keys: {}, profile: { name: { v: "<b>", t: 1 }, face: { v: "🦁", t: 1 } } }).value.profile.face.v, "🦁"); // …not the whole sync
   assert.equal(cleanDoc({ keys: {}, profile: { last: { v: "x", t: 1 } } }).value.profile.last, undefined); // unknown fields are dropped
-  assert.equal(ok({ keys: {}, profile: { face: { v: "👾", t: 1 } } }), false);
+  assert.equal(cleanDoc({ keys: {}, profile: { face: { v: "👾", t: 1 } } }).value.profile.face, undefined); // a face this copy doesn't know stays behind (a newer look)
+  assert.equal(cleanDoc({ keys: {}, profile: { face: { v: "lion-2", t: 1 } } }).value.profile.face.v, "lion-2"); // a look comes along
+  assert.equal(ok({ keys: {}, profile: { face: { v: 5, t: 1 } } }), false);
   assert.equal(ok({ keys: Object.fromEntries(Array.from({ length: 201 }, (_, i) => [`a${i}:v1`, { v: "x", t: 1 }])) }), false);
   assert.equal(ok({ keys: { "a:v1": { v: "x".repeat(1024 * 1024 + 1), t: 1 } } }), false);
   assert.equal(cleanDoc({ keys: { "a:v1": { v: "x", t: 9e15 } } }, 1000).value.keys["a:v1"].t, 1000 + 600000);
