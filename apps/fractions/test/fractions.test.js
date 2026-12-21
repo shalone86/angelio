@@ -191,7 +191,7 @@ test("Today's Lesson lists every stage of every grade, in order, with a title", 
     for (const id of OLD_IDS) assert.ok(all.includes(id), `${id} still listed`);
     // "Meet …" stages are flagged intro and sit before what they introduce (Meet Sixths & Eighths, then naming; Meet Percent, then the grade mix-up)
     const intros = all.filter((id) => stagesFor("3").concat(stagesFor("5")).find((s) => s.id === id)?.intro);
-    assert.deepEqual(intros, ["g3-meet", "g5-percent"]);
+    assert.deepEqual(intros, ["g3-meet", "g3-whole", "g5-percent"]);
     for (const g of [3, 5]) { const list = stagesFor(String(g)); for (const [i, s] of list.entries()) if (s.intro) assert.ok(i < list.length - 1, `${s.id} introduces something after it`); }
     assert.ok(stagesFor("3").findIndex((s) => s.id === "g3-meet") < stagesFor("3").findIndex((s) => s.id === "g3-name"));
     assert.deepEqual(stagesFor("PreK"), []);
