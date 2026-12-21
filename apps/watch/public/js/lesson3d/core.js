@@ -953,6 +953,23 @@
     geo.setAttribute("position", F(at.flatMap((i) => [corners[i].x * V, corners[i].y * V, corners[i].z * V]))); geo.setAttribute("normal", F(nor)); geo.setAttribute("color", F(color)); geo.setIndex(index);
     return { geo, corners, at, nor };
   }
+  // His halo: 37 blocks of this gold behind a head (Mary's 3 gold blocks are her trim, and a held baby's 24 are blanket or trim).
+  const HALO = "#ffd75e", hasHalo = (cells) => cells.filter((c) => String(c[3]).toLowerCase() === HALO).length >= 30;
+  /** A halo is light, not a block: see-through, its own light (no shade on it), brightest by the head and fainter toward
+   *  the edge. One skin, and its depth goes first, so no walls show inside. Lessons and thumbnails both draw it with this. */
+  function haloLight(THREE, cells, V) {
+    const geo = skinOf(THREE, cells, V).geo, g = new THREE.Group(), xs = cells.map((c) => c[0]), ys = cells.map((c) => c[1]);
+    const mid = (a) => (Math.min(...a) + Math.max(...a)) / 2 * V, r = (Math.max(...xs) - Math.min(...xs) + 1) / 2 * V;
+    const depth = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 }));
+    const light = new THREE.Mesh(geo, new THREE.ShaderMaterial({
+      uniforms: { mid: { value: new THREE.Vector2(mid(xs), mid(ys)) }, r: { value: r } }, transparent: true, depthWrite: false, premultipliedAlpha: true,
+      vertexShader: "varying vec3 vP; varying vec3 vN; void main(){ vP = position; vN = normal; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
+      // adds light and covers only a little, so what is behind it shows through
+      fragmentShader: "uniform vec2 mid; uniform float r; varying vec3 vP; varying vec3 vN; void main(){ float d = clamp(length(vP.xy - mid) / (r * 1.15), 0.0, 1.0); float k = mix(0.78, 0.3, smoothstep(0.35, 1.0, d)) * (abs(vN.z) > 0.5 ? 1.0 : 0.8); vec3 c = mix(vec3(1.0, 0.95, 0.68), vec3(1.0, 0.82, 0.36), d); gl_FragColor = vec4(c * k, k * 0.72); }",
+    }));
+    depth.renderOrder = 1.9; light.renderOrder = 2; depth.userData.ignoreBounds = light.userData.ignoreBounds = true;
+    g.add(depth, light); return g;
+  }
   function voxFigure(THREE, cells, name, size = 1, lie = false, poses = {}, opts = {}) {
     const frames = (Array.isArray(cells[0]?.[0]) ? cells : [cells]).filter((f) => f.length);
     const group = new THREE.Group(), body = new THREE.Group(); group.add(body);
@@ -960,7 +977,7 @@
     const V = FIG_V * size * (tall > 12 ? 8 / Math.round(tall / 8) / 8 : 1), geo = new THREE.BoxGeometry(V, V, V), m4 = new THREE.Matrix4(), col = new THREE.Color();
     const torsoZs = lie ? frames[0].filter((c) => c[1] <= 3.0).map((c) => c[2]) : [];
     const lieMinZ = lie ? (torsoZs.length ? Math.min(...torsoZs) : Math.min(...frames[0].map((c) => c[2]))) : -Infinity;
-    const haloCol = opts.halo === true ? "#ffd75e" : typeof opts.halo === "string" ? opts.halo.toLowerCase() : null;
+    const haloCol = typeof opts.halo === "string" ? opts.halo.toLowerCase() : opts.halo === true || (opts.halo !== false && hasHalo(frames[0])) ? HALO : null;
     let haloGlowAdded = false;
     // His eyes get a white shine and a lid that blinks (his picks on the eye page, Dec 20): flat pieces smaller than a
     // voxel, just in front of the eye, riding on the head. Flat planes with a depth nudge, so no edge shows and nothing flickers.
@@ -1072,20 +1089,14 @@
       mesh.castShadow = true; mesh.receiveShadow = true; mesh.visible = i === 0; body.add(mesh);
       if (opts.angel) mesh.add(angelDepth(THREE, mesh));
       if (haloCells.length && bodyCells.length) {
-        // one shape: no walls inside, and only its nearest side is drawn (its depth goes first)
-        const hGeo = skinOf(THREE, haloCells, V).geo, hMesh = new THREE.Mesh(hGeo, new THREE.MeshLambertMaterial({
-          color: 0xffffff, vertexColors: true, transparent: true, opacity: 0.44, emissive: new THREE.Color(haloCol), emissiveIntensity: 0.95, depthWrite: false,
-        })), hDepth = new THREE.Mesh(hGeo, new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 4 }));
-        hDepth.renderOrder = 1.9; hDepth.userData.ignoreBounds = true; mesh.add(hDepth);
-        hMesh.castShadow = false; hMesh.receiveShadow = false; hMesh.renderOrder = 2; hMesh.userData.ignoreBounds = true;
-        mesh.add(hMesh);
+        mesh.add(haloLight(THREE, haloCells, V));
         if (!haloGlowAdded) {
           haloGlowAdded = true;
           const center = [0, 1, 2].map((k) => haloCells.reduce((s, c) => s + c[k], 0) / haloCells.length * V);
           if (!opts.angel) { const hl = new THREE.PointLight(haloCol, 1.0, 2.8, 1.6); hl.position.set(...center); body.add(hl); }   // an angel glows by itself (a choir would be a dozen lamps)
           if (opts.glow) {
-            const hg = opts.glow(haloCol, 1.15);
-            hg.material.uniforms.amt.value = opts.angel ? 0.22 : 0.52;
+            const hg = opts.glow(haloCol, V * 15);
+            hg.material.uniforms.amt.value = opts.angel ? 0.35 : 0.45; hg.material.uniforms.push.value = 0;   // light behind the head, never over the face
             hg.position.set(...center);
             hg.renderOrder = 1;
             body.add(hg);
@@ -1981,5 +1992,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, walkWay, walkAlong, voxFigure };
+  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, walkWay, walkAlong, voxFigure, haloLight, hasHalo, HALO };
 })(typeof window !== "undefined" ? window : globalThis);
