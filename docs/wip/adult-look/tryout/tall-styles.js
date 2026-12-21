@@ -115,6 +115,7 @@
     point: { arms: { r: { from: [0, -1.5, -1], pts: [[0, -0.5, 13]], hand: "point" } } },
     "point-up": { arms: { r: { from: [0, -1.5, -1], pts: [[0, 5, 11.5]], hand: "point" } } },
     pray: { arms: BOTH(PRAY_ARM), extra: JOINED, nod: 0.18 },
+    bless: { arms: { r: { pts: [[0.5, -5.5, 3.5], [-0.5, 2, 6.5]], hand: "open" } } },   // the right hand raised, open (a blessing; absolution)
   };
   // What an outfit changes in the rig. sx: the shoulder, blocks from the middle; sleeveK: the sleeve's shade; sleeve: how
   // far down the arm it goes (none: to the hand); shoe: [wide, back, front]; skirt: how far down the legs the robe or
@@ -200,6 +201,7 @@
       const cut = O.sleeve ?? len - (A.hand === "none" ? 0 : 2.5);                                    // where the sleeve ends
       limb(T, pts, ARM, (d) => (d > cut ? who.skin : d > cut - 1 && (O.sleeve || A.cuff !== false) ? mul(sleeve, 0.8) : sleeve));
       if (!A.from) for (let z = -2; z <= 0; z++) T.del(O.sx, 33 + up, z);                           // the rounded shoulder
+      if (A.hand === "open") { const b = pts[pts.length - 1]; T.box(Math.round(b[0] - 1), Math.round(b[0]), Math.round(b[1]), Math.round(b[1]) + 1, Math.round(b[2] - 1), Math.round(b[2]), who.skin); }   // fingers: the hand two blocks taller
       if (A.hand === "point") {                                                                     // the first finger, straight on from the top of the fist
         const a = pts[pts.length - 2], b = pts[pts.length - 1], n = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), u = [0, 1, 2].map((j) => (b[j] - a[j]) / n);
         for (let k = 0.6; k <= 2.6; k += 0.5) T.set(Math.round(b[0] - 1 + u[0] * k), Math.round(b[1] + 0.5 + u[1] * k), Math.round(b[2] - 0.5 + u[2] * k), who.skin);
@@ -457,4 +459,14 @@
   };
   if (SETS["gallery-lineup"]) SETS["gallery-poses"] = posed("gallery-lineup", { keep: 0.2, from: [-3.3, 3.1, 0.8], at: [-0.75, 0.92, -0.65], power: 1.7, angle: 0.4, bounce: [0.5, 0.25, 0.7] });
   if (SETS["church-lineup"]) SETS["church-poses"] = posed("church-lineup", { keep: 0.16, from: [-3.4, 4.2, 1.2], at: [0.1, 1.05, -2.1], power: 1.85, angle: 0.4, bounce: [0.7, 0.5, -0.9] });
+  // His confessional and his wedding (kits/places.js: load `places` before this kit), in the same light.
+  if (SETS["latin-confession"]) {
+    const lit = posed("latin-confession", { keep: 0.16, from: [0.6, 3.4, -0.6], at: [2.85, 0.8, 1.2], power: 1.8, angle: 0.5, bounce: [2.3, 0.3, 1.2] });
+    SETS["confession-poses"] = function (THREE, scene, opts) {
+      const base = lit(THREE, scene, opts);
+      scene.traverse((o) => { if (o.isPointLight && Math.abs(o.position.x - 2.6) < 0.01 && Math.abs(o.position.z - 1.5) < 0.01) o.intensity = 0.1; });   // the confessional's own glow sits right at the priest's face: he came out white
+      return base;
+    };
+  }
+  if (SETS["latin-wedding"]) SETS["wedding-poses"] = posed("latin-wedding", { keep: 0.16, from: [-3.2, 3.6, -0.3], at: [0, 0.9, -1.2], power: 1.85, angle: 0.55, bounce: [0.4, 0.3, -0.6] });
 })(typeof window !== "undefined" ? window : globalThis);

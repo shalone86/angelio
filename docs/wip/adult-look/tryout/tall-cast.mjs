@@ -1,13 +1,15 @@
-// node docs/wip/adult-look/tryout/tall-cast.mjs: the grown-up host as a real cast member. Writes his two character
-// files the way his own people have them (docs/diorama-poses.md), so the lesson engine walks, seats and turns him with
-// the code it already has:
-//   vox/cast/tall-host-idle.vox    1 frame: standing
-//   vox/cast/tall-host-poses.vox   16 frames, his order: 0 stand · 2, 3 walk · 4 kneel (praying) · 5 sit · 12 point ·
-//                                  13, 14 the walk's in-between frames · 15 praying standing up. Empty for now:
-//                                  1 idle (a grown-up stands still: the engine sways his head and blinks him),
-//                                  6 wave, 7 reach, 8 peek, 9 to 11 holds (the engine shows him standing for those).
-// Real colors (a lesson tells the engine his eyes and hair: `look: { eyes: "#2a1a10", hair: "#2e1c10" }`).
-// To try him: tryout/cast-install.sh copies these into workshop/voxels/ (never commit them there while he is a try-out).
+// node docs/wip/adult-look/tryout/tall-cast.mjs: the grown-ups as real cast members (the host, the priest, the woman).
+// Writes each one's two character files the way his own people have them (docs/diorama-poses.md), so the lesson engine
+// walks, seats and turns them with the code it already has:
+//   vox/cast/tall-<who>-idle.vox    1 frame: standing
+//   vox/cast/tall-<who>-poses.vox   16 frames, his order: 0 stand · 2, 3 walk · 4 kneel (praying) · 5 sit · 7 the right
+//                                   hand raised (`bless`; his `reach` place) · 12 point · 13, 14 the walk's in-between
+//                                   frames · 15 praying standing up. Empty for now: 1 idle (a grown-up stands still:
+//                                   the engine sways the head and blinks), 6 wave, 8 peek, 9 to 11 holds (the engine
+//                                   shows them standing for those).
+// Real colors (a lesson tells the engine the eyes and hair: `look: { eyes: "#2a1a10", hair: "#2e1c10" }`; the priest's
+// hair is #77777c, the woman's #4a2a16). Another dress or jacket: `recolor:` on the cast line (three-cast.lesson.yml).
+// To try them: tryout/cast-install.sh copies these into workshop/voxels/ (never commit them there while they are try-outs).
 import fs from "node:fs";
 import vm from "node:vm";
 import path from "node:path";
@@ -19,13 +21,15 @@ globalThis.LessonCore = { SETS: {}, PROPS: {}, Vox: class {} };
 vm.runInThisContext(fs.readFileSync(path.join(here, "tall-styles.js"), "utf8"));
 const { WHO, hostPose } = globalThis.TallStyles;
 
-// One grid for every frame, his feet on the same spot (16 wide, 32 deep, 43 high): the engine's x is x + 0.5 and its
-// z is z + 0.5, so he turns round the middle of his body.
-const SIZE = [16, 32, 43];
-// Sitting down, his feet stay where he stood and he goes back onto the seat: the sit frame is 7 blocks further back.
+// One grid for every frame, the feet on the same spot (18 wide, 32 deep, 43 high): the engine's x is x + 0.5 and its
+// z is z + 0.5, so they turn round the middle of the body.
+const SIZE = [18, 32, 43];
+// Sitting down, the feet stay where they stood and the body goes back onto the seat: the sit frame is 7 blocks further back.
 const SIT_BACK = 7;
-const frame = (name, dz = 0) => hostPose(WHO.host, name).cells.map(([x, y, z, c]) => [x + 8, 15 - (z - dz), y, c]);
-const SHEET = { 0: frame("stand"), 2: frame("walk-1"), 3: frame("walk-3"), 4: frame("kneel"), 5: frame("sit", SIT_BACK), 12: frame("point"), 13: frame("walk-2"), 14: frame("walk-4"), 15: frame("pray") };
+const sheet = (who) => {
+  const frame = (name, dz = 0) => hostPose(WHO[who], name).cells.map(([x, y, z, c]) => [x + 9, 15 - (z - dz), y, c]);
+  return { 0: frame("stand"), 2: frame("walk-1"), 3: frame("walk-3"), 4: frame("kneel"), 5: frame("sit", SIT_BACK), 7: frame("bless"), 12: frame("point"), 13: frame("walk-2"), 14: frame("walk-4"), 15: frame("pray") };
+};
 
 /** A .vox with one model a frame and one palette (vox.js reads the models as frames). */
 function writeFrames(size, frames) {
@@ -47,10 +51,12 @@ function writeFrames(size, frames) {
 }
 
 fs.mkdirSync(out, { recursive: true });
-const files = { "tall-host-idle": [SHEET[0]], "tall-host-poses": Array.from({ length: 16 }, (_, i) => SHEET[i] || []) };
-for (const [slug, frames] of Object.entries(files)) {
-  const bytes = writeFrames(SIZE, frames);
-  fs.writeFileSync(path.join(out, slug + ".vox"), bytes);
-  const back = readVox(bytes);
-  console.log(`cast/${slug}.vox  ${SIZE.join(" × ")}  ${back.frames.length} frames: ${back.frames.map((f) => f.voxels.length).join(", ")} voxels  (${Math.round(bytes.length / 1024)} KB)`);
+for (const who of ["host", "priest", "woman"]) {
+  const S = sheet(who), files = { [`tall-${who}-idle`]: [S[0]], [`tall-${who}-poses`]: Array.from({ length: 16 }, (_, i) => S[i] || []) };
+  for (const [slug, frames] of Object.entries(files)) {
+    const bytes = writeFrames(SIZE, frames);
+    fs.writeFileSync(path.join(out, slug + ".vox"), bytes);
+    const back = readVox(bytes);
+    console.log(`cast/${slug}.vox  ${SIZE.join(" × ")}  ${back.frames.length} frames: ${back.frames.map((f) => f.voxels.length).join(", ")} voxels  (${Math.round(bytes.length / 1024)} KB)`);
+  }
 }

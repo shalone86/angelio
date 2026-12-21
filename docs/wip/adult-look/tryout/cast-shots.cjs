@@ -1,6 +1,6 @@
 // node cast-shots.cjs <out folder> <t,t,…>        stills of the cast try-out at those seconds
 // node cast-shots.cjs <out folder> film <from> <to> [fps]   every frame from..to (f-0001.jpg…), for ffmpeg
-// The studio must be running on 5178 with the try-out put in (cast-install.sh). LESSON=04-host-cast, DPR=1, W=1280.
+// The studio must be running on 5178 with the try-out put in (cast-install.sh). LESSON=04-host-cast (or 05-three-cast), DPR=1, W=1280.
 // Blinks and the head's sway follow the lesson's clock here (not the wall clock), so a film comes out the same each time.
 const { chromium } = require("playwright");
 const [out, mode, ...rest] = process.argv.slice(2);
