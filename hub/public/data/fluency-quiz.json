@@ -633,14 +633,14 @@
         "skill": "sequence"
       },
       {
-        "q": "How did Mary feel about her baby?",
+        "q": "What did Mary ride on?",
         "choices": [
-          "She was worried",
-          "She was very tired",
-          "She loved him dearly"
+          "A camel",
+          "A horse",
+          "A donkey"
         ],
         "answer": 2,
-        "skill": "infer"
+        "skill": "who-where"
       }
     ]
   },
@@ -668,14 +668,14 @@
         "skill": "sequence"
       },
       {
-        "q": "Why did the plants grow well?",
+        "q": "What did Daniel do every morning?",
         "choices": [
-          "It rained every day",
-          "The cooks watered them",
-          "Daniel took care of them"
+          "Sold tomatoes",
+          "Made the sauce",
+          "Watered the plants"
         ],
         "answer": 2,
-        "skill": "infer"
+        "skill": "who-where"
       },
       {
         "q": "What is this story mostly about?",
@@ -768,14 +768,14 @@
         "skill": "sequence"
       },
       {
-        "q": "How did Marco feel about the ocean after the trip?",
+        "q": "What does Marco want to do someday?",
         "choices": [
-          "Curious about it",
-          "Afraid of it",
-          "Bored by it"
+          "Explore the ocean",
+          "Drive a school bus",
+          "Work at a museum"
         ],
         "answer": 0,
-        "skill": "infer"
+        "skill": "who-where"
       }
     ]
   },
@@ -838,11 +838,11 @@
         "skill": "who-where"
       },
       {
-        "q": "Why did the storyteller feel better before the play?",
+        "q": "Why did Lucy practice at home?",
         "choices": [
-          "The play was called off",
-          "Lucy said her word",
-          "Grandpa was in the front row"
+          "She wanted a bigger part",
+          "She was the director",
+          "She kept forgetting her word"
         ],
         "answer": 2,
         "skill": "why"
@@ -883,21 +883,21 @@
         "skill": "who-where"
       },
       {
-        "q": "What happened when the storyteller first tried to ride?",
+        "q": "Where did the child land after wobbling?",
         "choices": [
-          "Rode down the street",
-          "Landed in the grass",
-          "Broke the wheel"
+          "In the street",
+          "In the grass",
+          "On the mailbox"
         ],
         "answer": 1,
         "skill": "sequence"
       },
       {
-        "q": "Why could the storyteller ride by August?",
+        "q": "What did the child do every day that summer?",
         "choices": [
-          "Practice every day",
-          "A new unicycle",
-          "Uncle Ray pushed"
+          "Practiced riding",
+          "Fixed the unicycle",
+          "Watched Uncle Ray"
         ],
         "answer": 0,
         "skill": "why"
@@ -948,14 +948,14 @@
         "skill": "sequence"
       },
       {
-        "q": "How do you know the class met its goal?",
+        "q": "What is this story mostly about?",
         "choices": [
-          "They got over four hundred cans",
-          "They got only two hundred",
-          "The box stayed empty"
+          "A class collects cans for families",
+          "A class paints a soup can",
+          "A contest to eat soup"
         ],
         "answer": 0,
-        "skill": "infer"
+        "skill": "main"
       }
     ]
   },
@@ -983,24 +983,24 @@
         "skill": "sequence"
       },
       {
-        "q": "Why did Grandpa give away his telescope?",
+        "q": "What is this story mostly about?",
         "choices": [
-          "It was broken",
-          "To pass it on",
-          "He bought a new one"
+          "A trip to the moon",
+          "Grandpa shares his telescope",
+          "A lost leather case"
         ],
         "answer": 1,
-        "skill": "why"
+        "skill": "main"
       },
       {
-        "q": "How did the storyteller feel seeing Jupiter's moons?",
+        "q": "What did they see on the moon?",
         "choices": [
-          "Amazed",
-          "Sleepy",
-          "Scared"
+          "Mountains and craters",
+          "Rivers and trees",
+          "A flag and a flagpole"
         ],
         "answer": 0,
-        "skill": "infer"
+        "skill": "who-where"
       }
     ]
   },
@@ -1018,11 +1018,11 @@
         "skill": "who-where"
       },
       {
-        "q": "Why did the penny and the spoon not move?",
+        "q": "Why was Priya surprised?",
         "choices": [
-          "The magnet was too weak",
-          "They were too heavy",
-          "They are not made of iron"
+          "The magnet broke in two",
+          "She lost her notebook",
+          "The penny did not stick"
         ],
         "answer": 2,
         "skill": "why"
@@ -1108,11 +1108,11 @@
         "skill": "who-where"
       },
       {
-        "q": "What did Leo find first?",
+        "q": "Where did the last clue send Leo?",
         "choices": [
-          "The chocolate coins",
-          "A clue under a rock",
-          "The secret code"
+          "To the mailbox",
+          "To the garage",
+          "To the swing set"
         ],
         "answer": 1,
         "skill": "sequence"
@@ -1128,14 +1128,14 @@
         "skill": "why"
       },
       {
-        "q": "How did the storyteller feel at the end?",
+        "q": "What was the treasure?",
         "choices": [
-          "Tired and grumpy",
-          "Glad to make Leo happy",
-          "Sorry about the mess"
+          "A red toy car",
+          "Chocolate coins and a book",
+          "A bag of marbles"
         ],
         "answer": 1,
-        "skill": "infer"
+        "skill": "who-where"
       }
     ]
   },
