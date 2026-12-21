@@ -10,9 +10,9 @@
 
 ## Round 2 (Dec 21, 2026)
 
-**Status:** built on `claude/intelligent-mendel-zw4z4h`, not on main. Waiting for his yes.
+**Status:** live Dec 21 (he said: blind-read it, then push). Not reviewed by him; the page stays up for notes.
 **Next step:** on yes: merge `origin/main`, bump sw VERSIONs above main's, `npm test`, push main, check the deploy, update the gap list and both roadmaps.
 
 - 31 levels + 250 spelling sentences: `round2.json` (round 1 is `round1.json`).
 - Page: `node build.mjs <out> round2`, artifact slug `cc75a83c-2274-4c4d-818d-e9bff38fcdf9` (https://claude.ai/artifact/SFMjaksxJ56iLPtcTJ4PuJ).
-- Not blind-read: Grammar "more" items, spelling sentences. Not heard by ear: any of it.
+- Blind read: grammar 146/146; spelling 250 read, 2 sentences reworded (lip, day). Not heard by ear: any of it.
