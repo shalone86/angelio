@@ -4,7 +4,7 @@
 //   - walls two voxels thick, speckled with two close shades; a trim line at the ground; the house is hollow, with a floor
 //   - windows: the opening is cut out of the outer layer and the GLASS sits in the inner layer (one voxel back).
 //     No drawn frames or highlights. Glass is a real glass material (palette color 9), on every side of the house.
-//   - doors sit one voxel back too, run down to the ground, and are at least 8 wide and 9 tall: as wide as his
+//   - doors sit one voxel back too (the knob stands one voxel out from the door), run down to the ground, and are at least 8 wide and 9 tall: as wide as his
 //     people's widest head (8) and taller than his people (8). A person in a tall hat bends down to go in.
 //   - a flat roof slab that overhangs: two trim rows, then the roof color speckled, a darker line on the front and
 //     back edges; chimneys are 4 × 4 with a trim cap
@@ -88,7 +88,13 @@ export function buildHouse(spec) {
     if (w.door) {
       const dw = w.door.w ?? DOOR_W, dh = w.door.h ?? DOOR_H, mid = dw / 2;
       if (dw < DOOR_W || dh < DOOR_H) throw new Error(`${spec.name}: a door must be at least ${DOOR_W} wide and ${DOOR_H} tall`);
-      open(w.door.face ?? "front", w.door.a, 0, dw, dh, (u, z) => (z === 4 && (u === mid - 1 || u === mid) ? ROLE.knob : hash(u, z, 77) < 0.5 ? ROLE.doorA : ROLE.doorB));
+      const face = w.door.face ?? "front";
+      open(face, w.door.a, 0, dw, dh, (u, z) => (hash(u, z, 77) < 0.5 ? ROLE.doorA : ROLE.doorB));
+      // the knobs stand one voxel out from the door (in the wall's outer layer), as on his house
+      for (const u of [w.door.a + mid - 1, w.door.a + mid]) {
+        const [kx, ky] = face === "front" ? [w.x + u, w.y] : face === "back" ? [w.x + u, y1] : face === "left" ? [w.x, w.y + u] : [x1, w.y + u];
+        set(kx, ky, w.z + 4, ROLE.knob);
+      }
     }
     for (const c of [w.chimney ?? []].flat()) {
       const cx = w.x + c.a, cy = w.y + c.b, roof = sp(ROLE.roofA, ROLE.roofB), ch = c.h ?? 4;
