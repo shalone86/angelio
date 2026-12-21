@@ -18,6 +18,7 @@ music: { song: we-three-kings-bossa, volume: 0.08 }
 thumb:
   bg: ["#25134d", "#512687", "#9a5d1c"]
   cam: [0.3, 0.22, 1.0]
+  lower: 90      # his note, Dec 21: the three kings lower
   hero:
     - { figure: magi-old-idle, pos: [-0.82, 0, 0.0], face: 0.12, size: 1.08, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#e2b085", shirt: "#8f1d2c", shoes: "#4a2c1a" } }
     - { figure: magi-bearded-idle, pos: [0, 0, 0.14], face: -0.12, size: 1.12, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#a8744a", shirt: "#1f4a9a", shoes: "#3b2314" } }
