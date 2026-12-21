@@ -5,13 +5,25 @@
 // (an app's icon, the Watch library…). The Studio, the recording pages and the API go straight to the network.
 // ASSETS is written by `node tools/offline-assets.mjs` (it follows each page's files); bump VERSION when files change.
 
-const VERSION = "v91";
+const VERSION = "v92";
 const SHELL = `hub-shell-${VERSION}`;
 importScripts("/js/sw-offline.js"); // trip downloads and the offline fallback, shared by every app (kit/sw-offline.js)
 
 const ASSETS = [
   "/", "/css/hub.css", "/css/skill-search.css", "/data/fluency-quiz.json",
-  "/data/fluency.json", "/fonts/andika-400.woff2", "/fonts/andika-700.woff2", "/fonts/baloo2-400-800.woff2",
+  "/data/fluency.json", "/faces/bear-1.svg", "/faces/bear-2.svg", "/faces/bear-3.svg",
+  "/faces/bear-4.svg", "/faces/cat-1.svg", "/faces/cat-2.svg", "/faces/cat-3.svg",
+  "/faces/cat-4.svg", "/faces/dog-1.svg", "/faces/dog-2.svg", "/faces/dog-3.svg",
+  "/faces/dog-4.svg", "/faces/fox-1.svg", "/faces/fox-2.svg", "/faces/fox-3.svg",
+  "/faces/fox-4.svg", "/faces/frog-1.svg", "/faces/frog-2.svg", "/faces/frog-3.svg",
+  "/faces/frog-4.svg", "/faces/koala-1.svg", "/faces/koala-2.svg", "/faces/koala-3.svg",
+  "/faces/koala-4.svg", "/faces/lion-1.svg", "/faces/lion-2.svg", "/faces/lion-3.svg",
+  "/faces/lion-4.svg", "/faces/monkey-1.svg", "/faces/monkey-2.svg", "/faces/monkey-3.svg",
+  "/faces/monkey-4.svg", "/faces/panda-1.svg", "/faces/panda-2.svg", "/faces/panda-3.svg",
+  "/faces/panda-4.svg", "/faces/rabbit-1.svg", "/faces/rabbit-2.svg", "/faces/rabbit-3.svg",
+  "/faces/rabbit-4.svg", "/faces/tiger-1.svg", "/faces/tiger-2.svg", "/faces/tiger-3.svg",
+  "/faces/tiger-4.svg", "/faces/unicorn-1.svg", "/faces/unicorn-2.svg", "/faces/unicorn-3.svg",
+  "/faces/unicorn-4.svg", "/fonts/andika-400.woff2", "/fonts/andika-700.woff2", "/fonts/baloo2-400-800.woff2",
   "/fonts/fonts.css", "/fonts/nunito-400-800.woff2", "/icon.svg", "/icons/apple-touch-icon.png",
   "/icons/icon-192.png", "/jesse-tree/", "/jesse-tree/jesse-tree-page.js", "/jesse-tree/jesse-tree.css",
   "/js/apps.js", "/js/day-picks.js", "/js/did-you-know.js", "/js/emoji-fallback.js",
