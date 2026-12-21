@@ -18,7 +18,7 @@ from mlx_audio.tts import load
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # voice.py runs this with -I, which leaves it out
 from clip_check import CUT, ending
 
-SEED, TRIES = 11, 6
+SEED, TRIES = 11, 10
 
 home, ref, out = sys.argv[1:4]
 speed = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0
