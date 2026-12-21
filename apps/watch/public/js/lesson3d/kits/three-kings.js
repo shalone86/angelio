@@ -137,8 +137,50 @@
     }
     return v;
   }
+  function firstCake(THREE, { glow }) {   // the cake he liked (Dec 21, 2026): bread pieces set in a ring, not voxels
+    const group = new THREE.Group();
+    const mat = (color, o = {}) => new THREE.MeshLambertMaterial({ color, ...o });
+    const box = (to, w, h, d, m, x, y, z, ry = 0) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.rotation.y = ry; b.castShadow = true; b.receiveShadow = true; to.add(b); return b; };
+    const plate = mat("#f4f0e6"), bread = mat("#c98a3e"), crust = mat("#a8682a"), sugar = mat("#fbf6ea");
+    const fruit = [mat("#d8262f"), mat("#3f9a3a"), mat("#f2b632"), mat("#e0702a")];
+    box(group, 0.46, 0.015, 0.46, plate, 0, 0.0075, 0);
+    const N = 16, R = 0.15, SLICE = 3;                                 // the ring, piece by piece; pieces 0..2 are the slice
+    const slice = new THREE.Group(); group.add(slice);
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * Math.PI * 2, x = Math.cos(a) * R, z = Math.sin(a) * R, to = i < SLICE ? slice : group;
+      box(to, 0.085, 0.06, 0.07, bread, x, 0.045, z, -a);
+      box(to, 0.08, 0.012, 0.065, crust, x, 0.081, z, -a);
+      box(to, 0.03, 0.012, 0.03, sugar, x + 0.01, 0.092, z, -a);
+      if (i % 2 === 0) box(to, 0.03, 0.02, 0.03, fruit[(i / 2) % 4], x - 0.015, 0.095, z + 0.01, -a);
+    }
+    // the little baby Jesus, wrapped in white, hidden in the slice
+    const baby = new THREE.Group(); baby.position.set(Math.cos(0.4) * R, 0.09, Math.sin(0.4) * R); baby.scale.setScalar(1.7); group.add(baby);
+    box(baby, 0.05, 0.022, 0.026, mat("#fbf6ea"), 0, 0, 0); box(baby, 0.02, 0.02, 0.02, mat("#f0c69a"), 0.03, 0.004, 0);
+    const halo = glow("#ffd75e", 0.25); baby.add(halo); baby.visible = false;
+    // a paper crown, gold, beside the plate
+    const crown = new THREE.Group(); crown.position.set(-0.3, 0.012, 0.08); group.add(crown);
+    const gold = mat("#f2c21a", { emissive: new THREE.Color("#5a4000") });
+    for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; box(crown, 0.045, 0.05, 0.008, gold, Math.cos(a) * 0.06, 0.025, Math.sin(a) * 0.06, -a + Math.PI / 2); box(crown, 0.018, 0.03, 0.008, gold, Math.cos(a) * 0.06, 0.064, Math.sin(a) * 0.06, -a + Math.PI / 2); }
+    crown.visible = false;
+    const hit = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.3, 0.55), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = 0.1; group.add(hit);
+    const spot = new THREE.Object3D(); spot.position.set(0, 0.2, 0); group.add(spot);
+    group.scale.setScalar(1.2);
+    return {
+      group, hits: { cake: hit }, spots: { cake: spot },
+      parts: {
+        slice: { fade: 1.0, set(k, idle) {
+          const p = smooth(k);
+          slice.position.set(Math.cos(0.4) * 0.16 * p, 0, Math.sin(0.4) * 0.16 * p + 0.06 * p);
+          baby.visible = k > 0.001; baby.position.y = 0.06 + 0.1 * p;
+          halo.material.uniforms.amt.value = k > 0.001 ? p * (0.5 + Math.sin((idle || 0) * 3) * 0.12) : 0;
+        } },
+        crown: { fade: 0.8, set(k) { crown.visible = k > 0.001; crown.scale.setScalar(Math.max(0.001, smooth(k))); } },
+      },
+    };
+  }
   const ownVox = (cells) => { const v = new Vox(); cells.forEach(([x, y, z, c]) => v.set(x, y, z, c)); return v; };
   PROPS["king-cake"] = function (THREE, { glow, spec }) {
+    if (!spec?.cells?.length) return firstCake(THREE, { glow });        // the lesson's cake; the voxel one below is its .vox for his checklist
     const group = new THREE.Group(), body = new THREE.Group(); group.add(body);
     const slice = new THREE.Group(); body.add(slice);
     if (spec?.cells?.length) body.add(ownVox(spec.cells).mesh(THREE, CV));   // his own king cake (Drawings checklist) wins: no slice then
