@@ -124,14 +124,14 @@ sections:
       - { at: 0, camera: holy-family }
 
   - id: who
-    say: Who is Jesus? True God and true man, only a man, or an angel?
+    say: Who is Jesus? Only a man, true God and true man, or an angel?
     ask:
       choose:
-        - { text: True God and true man, say: True God and true man }
-        - { text: Only a man, say: only a man }
+        - { text: Only a man, say: Only a man }
+        - { text: True God and true man, say: true God and true man }
         - { text: An angel, say: an angel }
-      answer: 1
-      recap: { say: "Who is Jesus? True God and true man, only a man, or an angel?", q: "Who is Jesus?" }
+      answer: 2
+      recap: { say: "Who is Jesus? Only a man, true God and true man, or an angel?", q: "Who is Jesus?" }
     cues: []
 
   # 2. To save us
@@ -155,14 +155,14 @@ sections:
     cues: []
 
   - id: save
-    say: What does reconciling mean? Making friends again, running away, or building a house?
+    say: What does reconciling mean? Running away, building a house, or making friends again?
     ask:
       choose:
-        - { text: Making friends again, say: Making friends again }
-        - { text: Running away, say: running away }
+        - { text: Running away, say: Running away }
         - { text: Building a house, say: building a house }
-      answer: 1
-      recap: { say: "What does reconciling mean? Making friends again, running away, or building a house?", q: "What does reconciling mean?" }
+        - { text: Making friends again, say: making friends again }
+      answer: 3
+      recap: { say: "What does reconciling mean? Running away, building a house, or making friends again?", q: "What does reconciling mean?" }
     cues: []
 
   # 3. To show us God's love
@@ -222,14 +222,14 @@ sections:
       - { at: And he told us, camera: jesus }
 
   - id: model
-    say: What did Jesus tell us to do? Love one another, only love our friends, or love nobody?
+    say: What did Jesus tell us to do? Only love our friends, love one another, or love nobody?
     ask:
       choose:
-        - { text: Love one another, say: Love one another }
-        - { text: Only love our friends, say: only love our friends }
+        - { text: Only love our friends, say: Only love our friends }
+        - { text: Love one another, say: love one another }
         - { text: Love nobody, say: love nobody }
-      answer: 1
-      recap: { say: "What did Jesus tell us to do? Love one another, only love our friends, or love nobody?", q: "What did Jesus tell us to do?" }
+      answer: 2
+      recap: { say: "What did Jesus tell us to do? Only love our friends, love one another, or love nobody?", q: "What did Jesus tell us to do?" }
     cues: []
 
   # 5. To make us God's children
@@ -255,14 +255,14 @@ sections:
   - id: teach
     say: >-
       Now you're the teacher! Your class asks, why did God become man? Which sentence goes on the board?
-      God became man to save us and make us his children. God became man because he was bored. Or, God never
-      became man?
+      God became man because he was bored. God never became man. Or, God became man to save us and make us his
+      children?
     ask:
       choose:
-        - { text: "God became man to save us and make us his children.", say: "God became man to save us and make us his children" }
-        - { text: God became man because he was bored., say: because he was bored }
+        - { text: God became man because he was bored., say: God became man because he was bored }
         - { text: God never became man., say: God never became man }
-      answer: 1
+        - { text: "God became man to save us and make us his children.", say: "God became man to save us and make us his children" }
+      answer: 3
       write: board
       hold: 4.4
       then: { kid: reach, s1: wave, s2: wave }

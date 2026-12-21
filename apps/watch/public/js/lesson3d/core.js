@@ -508,7 +508,8 @@
         if (a.life && !still) {
           const breath = 0.5 - 0.5 * Math.cos((idle + id * 1.9) * 2 * Math.PI / (/^child/.test(a.spec.body) ? 3.1 : 4.2));
           const lu = idle / 7.5 + id * 0.37, ln = Math.floor(lu), lp = (lu - ln) * 7.5, lh = hash(ln, id, 5);
-          a.life(idle, s.walk ? 0 : breath, standing && lh < 0.45 ? (lh < 0.225 ? -1 : 1) * smooth(lp / 1.2) * smooth((7.5 - lp) / 1.2) : 0);
+          a.life(idle, s.walk ? 0 : breath * (/^child/.test(a.spec.body) ? 1.7 : 1),   // a child's chest is one small row: at the grown-up strength it did not show ("kids in the classroom aren't using fidget animations")
+             standing && lh < 0.45 ? (lh < 0.225 ? -1 : 1) * smooth(lp / 1.2) * smooth((7.5 - lp) / 1.2) : 0);
           const gu = idle / 12 + id * 0.61, gn = Math.floor(gu), gp = (gu - gn) * 12;
           if (sway && standing && quietHead && !thinkK && hash(gn, id, 9) < 0.2 && gp > 3 && gp < 5.2) {
             const k = smooth((gp - 3) / 0.45) * smooth((5.2 - gp) / 0.45);
@@ -774,8 +775,19 @@
   /** What each hair voxel of a head may do (hair = the look's hair color, joined to the head's hair): m = how loose
    *  (0 on the scalp; 1 to 3 down a lock or the tail), n = the way out from the head, up = a scalp voxel with nothing
    *  on top (it may grow a little). A beard (hair right under skin) never moves. */
-  function hairPlan(split, hairCol, big) {
-    const hc = String(hairCol || "").toLowerCase(), low = (c) => String(c[3]).toLowerCase().slice(0, 7), key = (x, y, z) => `${x},${y},${z}`;
+  function hairPlan(split, hairCol, big, eyeCol) {
+    let hc = String(hairCol || "").toLowerCase(); const low = (c) => String(c[3]).toLowerCase().slice(0, 7), key = (x, y, z) => `${x},${y},${z}`;
+    // A veil, a head cloth or painted grey hair is not the look's hair color, so nothing on that head moved (Mary,
+    // grandma, grandpa: his note, Dec 21, 2026). Then the cover is what the top of the head is made of, unless that
+    // is skin (a bald head) or gold (a crown).
+    if (!hc || !split.head.some((c) => low(c) === hc)) {
+      const top = Math.max(...split.head.map((c) => c[1])), n = {}, ec = String(eyeCol || "").toLowerCase();
+      for (const c of split.head) if (c[1] === top) n[low(c)] = (n[low(c)] || 0) + 1;
+      const cover = Object.keys(n).sort((p, q) => n[q] - n[p])[0] || "", skin = new Set();
+      for (const e of split.head) if (low(e) === ec) for (const c of split.head) if (c[1] === e[1] - 1 && c[0] === e[0] && c[2] === e[2]) skin.add(low(c));
+      const r = parseInt(cover.slice(1, 3), 16), g = parseInt(cover.slice(3, 5), 16), bl = parseInt(cover.slice(5, 7), 16);
+      hc = skin.has(cover) || cover === ec || (r > 180 && g > 130 && bl < 110) ? "" : cover;
+    }
     const headHair = hc ? split.head.filter((c) => low(c) === hc) : [], solid = split.head.filter((c) => low(c) !== hc);
     if (!headHair.length || !solid.length) return [];
     const SIDES = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], S = new Set(solid.map((c) => key(c[0], c[1], c[2])));
@@ -883,7 +895,7 @@
         hm.castShadow = true; hm.receiveShadow = true; piv.add(hm); if (opts.angel) hm.add(angelDepth(THREE, hm)); mesh.add(piv); mesh.userData.headPivot = piv; piv.userData.y = split.neck * V; piv.userData.lift = split.lift * V;
       }
       if (split) {                                                      // what breathes (the two rows under the neck) and what hair may move
-        const big = tall > 12 ? 2 : 1, hair = hairPlan(split, opts.hair, big), mine = new Set(hair.filter((h) => !h.head).map((h) => h.j));
+        const big = tall > 12 ? 2 : 1, hair = hairPlan(split, opts.hair, big, opts.eyes), mine = new Set(hair.filter((h) => !h.head).map((h) => h.j));
         mesh.userData.split = split; mesh.userData.hair = hair; mesh.userData.waist = split.neck - 2 * big;
         mesh.userData.chest = torso.map((c, j) => [j, c]).filter(([j, c]) => c[1] > split.neck - 2 * big && !mine.has(j));
       }

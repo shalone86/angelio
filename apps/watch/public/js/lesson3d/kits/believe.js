@@ -85,7 +85,7 @@
     { const flagC = ["#e8574a", "#f0b632", "#4f9a48", "#3a78c2", "#8a5ac2"]; box(4.1, 0.012, 0.012, "#8a5a32", 1.1, 2.66, -2.48, { cast: false });
       for (let k = 0; k < 17; k++) { const f = box(0.16, 0.16, 0.01, flagC[k % 5], -0.9 + k * 0.25, 2.58 - Math.sin((k / 16) * Math.PI) * 0.05, -2.487 + (k % 2) * 0.004, { cast: false }); f.rotation.z = Math.PI / 4; } }
     // the children's drawings, pinned to the left wall: a sun, a house, a heart, a cross on a hill
-    const doodle = (z, y, paper, draw) => { box(0.012, 0.34, 0.42, paper, -3.132, y, z, { cast: false }); for (const [dy, dz, c, h = 0.05, w = 0.05] of draw) box(0.008, h, w, c, -3.124, y + dy, z + dz, { cast: false }); };
+    const doodle = (z, y, paper, draw) => { box(0.012, 0.34, 0.42, paper, -3.132, y, z, { cast: false }); draw.forEach(([dy, dz, c, h = 0.05, w = 0.05], i) => box(0.008, h, w, c, -3.124 + i * 0.003, y + dy, z + dz, { cast: false })); };   // each piece a hair further out: two in one plane flickered (his note, Dec 21)
     doodle(-1.75, 1.72, "#fff8e0", [[0.04, 0, "#f0b632", 0.13, 0.13], [0.04, 0, "#f6cf5a", 0.07, 0.19], [-0.12, 0, "#4f9a48", 0.05, 0.36]]);
     doodle(-1.2, 1.5, "#e6f2ff", [[-0.05, 0, "#e8574a", 0.14, 0.2], [0.05, 0, "#8a5a32", 0.07, 0.26], [-0.08, 0.02, "#6e4526", 0.08, 0.05], [-0.13, 0, "#4f9a48", 0.03, 0.38]]);
     doodle(-1.7, 1.25, "#ffeef2", [[0.02, -0.05, "#e8574a", 0.11, 0.1], [0.02, 0.05, "#e8574a", 0.11, 0.1], [-0.05, 0, "#e8574a", 0.1, 0.12]]);

@@ -110,3 +110,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Jesus blessing someone uses `jesus-bless`; Jesus teaching a crowd uses `jesus-teach` (one-arm poses: `arms()` in `tools/char-variation.py`) (Dec 21).
 - The manna boy (`manna-boy-idle`) holds manna that does not move with him: for a plain biblical boy use `samuel-idle` (Dec 21).
 - The "Let's remember" card is never widened (it covered the question and answers); on a small screen only the words and gaps shrink (Dec 21).
+- Quiz answers: the right answer's place changes from question to question (first, second, third), in the words and on the buttons; never always first.
+- A set mark on raised ground takes the real top of the ground under it; rocks too (Jesus and a rock floated on the Galilee hillside).
+- A held thing is made for each idle frame from that frame's hands; hair that sinks over a hand is tucked.
+- Later: made standing poses (pockets, hands-back, arms-crossed, think) have no idle bob, so they look odd mixed with bobbing people.

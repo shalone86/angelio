@@ -1864,12 +1864,27 @@ def manna_idle():
     in front in both hands (his woman's veil, in cream)."""
     h, k, p, f = dressed_as("woman-idle", "#6f8a4a", shoes=LEATHER, belt=CORD_B)
     f = veiled(f, "#d8c7a0")
-    return h, k, p, in_front(f, manna_basket(f))
+    return h, k, p, each_frame(f, manna_basket)
+
+
+def each_frame(frames, make):
+    """Something held, made for every frame from that frame's own hands, so it goes up and down with them (his notes,
+    Dec 21, 2026: a basket and a bowl stayed put while the child bobbed through them). Moved back like in_front()."""
+    out = []
+    for f in frames:
+        things = make(f)
+        spots = {t[:3] for t in things}
+        cover = {(x, y - 1, z) for x, y, z in hand_spots(f)} - spots   # hair that sinks over a hand on the low frame looked like it went into the basket: tuck it
+        f = [v for v in f if not (v[:3] in cover and v[3] != SKIN)]
+        have = {v[:3] for v in f}
+        out.append(f + [t for t in things if t[:3] not in have])
+    lo = min(y for f in out for _, y, _, _ in f)
+    return [[(x, y - lo, z, c) for x, y, z, c in f] for f in out] if lo < 0 else out
 
 
 def manna_basket(f):
-    """A basket of manna held in front in both hands: woven brown, white manna inside the rim."""
-    hs = hand_spots(f[0])
+    """A basket of manna held in front in both hands: woven brown, white manna inside the rim. f: one frame."""
+    hs = hand_spots(f)
     x0, x1 = min(x for x, _, _ in hs), max(x for x, _, _ in hs)
     hz = min(z for _, _, z in hs)
     y0 = min(y for _, y, _ in hs) - 1
@@ -1882,21 +1897,22 @@ def manna_father_idle():
     """The father of the manna family: his bearded man in a brown desert tunic and a head cloth, a basket of manna."""
     h, k, p, f = dressed_as("man-beard-idle", "#8a6a3a", shoes=LEATHER, belt=CORD_B)
     f = headcloth(f, hair=(HAIR,), cloth="#e6d8b5", band="#5a3b26")
-    return h, k, p, in_front(f, manna_basket(f))
+    return h, k, p, each_frame(f, manna_basket)
 
 
 def manna_boy_idle():
     """The boy of the manna family: his boy in a rust tunic, a clay bowl of manna in one hand."""
     h, k, p, f = dressed_as("child-idle", "#a8542e", shoes=LEATHER, belt=CORD_B)
-    hx, hy, hz = one_hand(f[0], 1)
-    bowl = [(hx, hy - 1, hz, "#b0683a"), (hx, hy - 2, hz, "#b0683a"), (hx, hy - 1, hz + 1, "#f8f4e8"), (hx, hy - 2, hz + 1, "#f8f4e8")]
-    return h, k, p, in_front(f, bowl)
+    def bowl(fr):
+        hx, hy, hz = one_hand(fr, 1)
+        return [(hx, hy - 1, hz, "#b0683a"), (hx, hy - 2, hz, "#b0683a"), (hx, hy - 1, hz + 1, "#f8f4e8"), (hx, hy - 2, hz + 1, "#f8f4e8")]
+    return h, k, p, each_frame(f, bowl)
 
 
 def manna_girl_idle():
     """The girl of the manna family: his girl in a sky-blue dress, a little basket of manna in both hands."""
     h, k, p, f = dressed_as("child-girl-idle", "#5a8ac0", shoes=LEATHER, belt="#e6d8b5")
-    return h, k, p, in_front(f, manna_basket(f))
+    return h, k, p, each_frame(f, manna_basket)
 
 
 def eli_idle():
@@ -1951,7 +1967,7 @@ def pray(frames, how):
 
 
 ONE_ARM = {  # one arm at a time, as (dx out from the shoulder, dy, dz) for the shoulder sleeve, the lower sleeve and the hand
-    "bless": [(0, 0, 0), (0, -1, 0), (0, -1, 1)],        # forearm forward at the shoulder, the hand raised above it (a blessing)
+    "bless": [(0, 0, 0), (0, -1, 0), (0, -2, 1)],        # forearm forward at the shoulder, the hand raised in front of it, a block clear of the face (it merged with the face one block nearer: his note)
     "teach": [(0, 0, 0), (1, 0, 0), (1, 0, 1)],          # elbow out, the hand up beside the head (speaking to a crowd)
     "offer": [(0, 0, 0), (0, -1, 0), (0, -2, 0)],        # the arm held out forward, the hand open
 }
@@ -2013,6 +2029,10 @@ def his_pray(frames, pose, bob=False):
         for x, y, z in gone: v.pop((x, y, z + dz), None)
         if dz: [v.pop(k, None) for k in gone]                # and nothing of the old arms is left behind
         v.update({(x, y, z + dz): (SKIN if c == SKIN else sleeve) for (x, y, z), c in add.items()})
+        if dz:                                               # on the low frame the shoulder was taken off with the old arm: the arm floated one block from the body (his note, Dec 21)
+            for y, z in {(y, z + dz) for (x, y, z), c in add.items() if c != SKIN}:
+                xs = [x for (x, yy, zz) in v if yy == y and zz == z]
+                for x in range(min(xs), max(xs) + 1): v.setdefault((x, y, z), sleeve)
         out.append([(*k, c) for k, c in v.items()])
     lo = min(min(x for x, _, _, _ in f) for f in out)
     ly = min(min(y for _, y, _, _ in f) for f in out)

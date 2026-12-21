@@ -262,7 +262,7 @@
     box(40, 0.1, 1.6, "#d8c89a", 0, -0.045, -5.6, { cast: false });                          // the beach
     // the hillside rises to the left in grassy terraces; a rock on the rise to sit or stand by
     for (let k = 0; k < 4; k++) box(7.5 - k * 1.5, 0.22, 5.4 - k * 0.9, G[(k + 1) % 4], -4.4 - k * 0.5, 0.11 + k * 0.22, -1.6 - k * 0.2);
-    box(0.7, 0.4, 0.5, "#a8a08e", -3.2, 0.88 + 0.2, -2.7); box(0.4, 0.26, 0.4, "#989080", -2.7, 0.88 + 0.13, -2.9);
+    box(0.7, 0.4, 0.5, "#a8a08e", -3.75, 0.66 + 0.2, -2.8); box(0.4, 0.26, 0.4, "#989080", -3.4, 0.66 + 0.13, -3.15);   // on the third terrace (top 0.66): at 0.88 they and Jesus floated (his note, Dec 21)
     olive(box, -6.4, -3.2, 1.2); olive(box, 5.6, -2.6, 1.0); olive(box, 7.2, 1.2, 1.1);
     for (let i = 0; i < 60; i++) { const x = (hash(i, 11) - 0.5) * 16, z = -3.6 + hash(i, 12) * 7; if (x < -1.2 && z < 1.2) continue; box(0.06, 0.1 + hash(i, 13) * 0.08, 0.06, "#5a8a40", x, 0.06, z, { cast: false }); if (i % 3 === 0) box(0.07, 0.07, 0.07, ["#e8574a", "#f0d060", "#ffffff", "#b07ad0"][i % 4], x, 0.17, z, { cast: false }); }
     for (let i = 0; i < 8; i++) box(0.3 + hash(i, 15) * 0.3, 0.16 + hash(i, 16) * 0.14, 0.3, "#a8a08e", (hash(i, 17) - 0.5) * 16, 0.08, -4.4 + hash(i, 18) * 0.6);
@@ -274,7 +274,7 @@
     for (const [x, z, r] of [[bx - 1.3, bz + 1.45, 0.4], [bx - 1.75, bz + 1.8, 2.2], [bx + 0.1, bz + 1.85, 1.1]]) fine.put(THREE, scene, "fish", x, 0.02, z, { size: 0.014, ry: r });
     scene.add(new THREE.HemisphereLight("#eaf4ff", "#8aa860", 0.86));
     sun(THREE, scene, "#fff4d8", 0.6, [2, 10, 4], [0, 0, -1], 10);
-    const rise = 0.88;
+    const rise = 0.66;                                                    // the top of the terrace under the mark (x -3.6): the fourth, 0.88, ends at x -4.4
     return {
       marks: {
         jesus: { pos: [-3.6, rise, -1.9], face: 0.9 },                       // on the rise, turned to the crowd
