@@ -12,6 +12,9 @@ Each `<name>.wav` is the clip a lesson's voice is copied from (`voice: { speaker
 | Church History | `qwen:history` | a wise grandfather |
 | Male saints | `qwen:men-saints` | a deep narrator |
 | Female saints | `qwen:women-saints` | a mellow grandmother |
+| For Grown-Ups (catholiccourses.org) | `qwen:storyteller` (speed 0.9) | the calm storyteller man again (Dec 21: used for Confession; his to change once he has heard it) |
 
 Not in use: `presenter-woman-first` (his first woman pick), `storyteller-lively` (too excited).
 Before voicing a whole lesson in a new voice, let him hear it read real lesson lines, short and long.
+After voicing: `node scripts/three-speech-check.mjs <course>/<lesson>` (Whisper listens to every line and lists the
+ones where a word differs from the script).

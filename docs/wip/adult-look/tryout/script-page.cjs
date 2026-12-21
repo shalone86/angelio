@@ -33,8 +33,8 @@ for (const s of L.sections) {
 }
 const head = `# Confession: the script
 
-**Status (Dec 21, 2026):** he approved this script and its five questions ("Good, go on to the voice"). The video is
-not approved yet. The quotations are exact and checked against their sources (\`npm run check\`). ${words} words, about 6 minutes 40. No intro or outro (his to write if he
+**Status (Dec 21, 2026):** he approved this script and its five questions ("Good, go on to the voice"). The voice is
+his storyteller (made on his Mac, every line checked with Whisper). The video is not approved yet. The quotations are exact and checked against their sources (\`npm run check\`). ${words} words, about 6 minutes 40. No intro or outro (his to write if he
 wants them). The lesson: \`workshop/courses/${ID}/lesson.yml\`. This page: \`node docs/wip/adult-look/tryout/script-page.cjs\`.
 
 Lines in *italics* are what is on screen.

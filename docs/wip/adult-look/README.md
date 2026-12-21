@@ -1,7 +1,8 @@
 # The grown-up look for the Catechism series (try-out)
 
 **Status (Dec 21, 2026):** the first real grown-up lesson, **Confession** (section 9): **he approved the script and
-its five questions** ("Good, go on to the voice"). The video is not approved yet. The three tall people are real character files on his Drawings checklist, the
+its five questions** ("Good, go on to the voice"). **The voice is made** (his storyteller, on his Mac) and **the
+video is made** (6:40, with voice and music): it waits for his approval. Not approved yet. The three tall people are real character files on his Drawings checklist, the
 Caravaggio light and the gallery are in the engine, and the missal cards are in the real player (section 8). His
 kids lessons are unchanged, and `npm test` checks that.
 **His choices (Dec 21, 2026):** tall style **2, double detail** (his head doubled, a finer body), and **Caravaggio
@@ -16,8 +17,8 @@ and build the script for you to approve").
 His answers on the draft (Dec 21): the music stays (**Amazing Grace, quiet**); the tall people are for the **grown-up
 site only** (not in the kids' Voxel Diorama, no stickers); the voice is made **on his Mac** (his local voices, not
 Cloudflare: "to save on cloudflare tokens, and the voices sound better").
-**Next step:** the voice (`qwen:storyteller`, speed 0.9, his calm man), checked word by word with Whisper; then a
-look at every scene with the real timing, and the video for his approval. After that:
+**Next step:** he watches the video and says what to change (voice, words, scenes) or approves it; only his
+approval sets `status: reviewed`. After that:
 the marriage lesson (the wedding set is ready, section 6), and getting finished videos onto the courses site.
 **Where it lives (his choice, Dec 21):** the lessons are made here, in `workshop/`, because the engine, his church,
 the confessional and the wedding set are here and are shared with the kids lessons; a second copy in the courses repo
@@ -149,7 +150,8 @@ him Dec 21: **`confession-script.md`**.
 
 ![Stills: the aisle, the confessional, a quotation, the East, kneeling, the absolution, the painting, a question](confession.jpg)
 
-The clip: `confession.mp4` (six stretches of the lesson, 1 minute 46, no sound).
+The clip: `confession.mp4` (the first minute of the video, with its voice and music). The whole video (6:40,
+1280 × 720, 30 frames a second) is not in the repo (too big): `node tryout/lesson-video.cjs` makes it again.
 
 - **Does:** six exact quotations (Catechism 1446, 1441, 1491, 1467, 1468; Christ – Our Pascha 456, East beside
   West), five questions, the list at the end. The host goes to confession himself, so the three acts are seen:
@@ -157,8 +159,10 @@ The clip: `confession.mp4` (six stretches of the lesson, 1 minute 46, no sound).
   penance in a pew, and the woman takes her turn. Three cut-aways: the nave, an Eastern Catholic church (before the
   icon of Christ, the priest standing beside), and a gallery with Rembrandt's prodigal son. Every card was checked
   at video size and at phone width: no face is under one. Nobody walks into anything (the engine's check).
-- **Doesn't:** no voice yet (beeps; his recording or the computer voice is made on his Mac), so the clip is silent
-  and its timing is a guess. No intro or outro. 717 words, over the 550 to 650 guide (he approved it as it is). Nobody makes the sign of the cross at the absolution (the tall people
+- **The voice:** `qwen:storyteller` at 0.9 (his calm storyteller man, his own voice set on his Mac, not Cloudflare),
+  30 lines, 344 seconds. Whisper heard all 30 as written. Every scene was looked at again with the real timing
+  (nobody inside anything, no face under a card). The music is Amazing Grace at 8%, 18 dB under the voice.
+- **Doesn't:** no intro or outro. 717 words, over the 550 to 650 guide (he approved it as it is). Nobody makes the sign of the cross at the absolution (the tall people
   have no such pose yet). It can't go to Watch & Sing (`watch: false` on the course): how it gets
   onto catholiccourses.org is not built.
 
@@ -195,6 +199,11 @@ grown-ups-3d/01-confession confession 0-26 114.8-131 146-164 184-195 277-298 325
 `python3 tryout/cast-sheet.py <out>/frames 8 confession.jpg "2.5:He walks up the aisle" …` for the stills. Its
 checks: `node tryout/collide.cjs grown-ups-3d/01-confession` (nobody inside anything) and `node tryout/card-check.cjs`
 (no face under a card). Its script page: `node tryout/script-page.cjs`.
+**Its voice** (on his Mac): `cd workshop && node scripts/three-voice.mjs grown-ups-3d/01-confession`, then
+`node scripts/three-speech-check.mjs grown-ups-3d/01-confession`. **Its video with sound**, anywhere the studio runs
+(no graphics card needed): `node tryout/lesson-video.cjs grown-ups-3d/01-confession <work folder> confession.mp4 30`
+(about half an hour in a cloud session; `2` in place of `30` is a two-minute look at every scene). On his Mac the
+Lesson Studio's "Make the video" does the same.
 
 The cast clips (sections 5 and 6): `node tools/tall-cast.mjs` (their six files, into `hub/public/studio/variations/`),
 `tryout/cast-install.sh` (puts the try-out lessons into the workshop; `cast-install.sh out` takes it out again), start the studio, then

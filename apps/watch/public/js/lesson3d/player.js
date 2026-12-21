@@ -232,7 +232,8 @@
   function drawOverlay(c, st, t, o) {
     const W = o.VW, H = W * 9 / 16, cam = o.camera, hits = o.hits || [];
     const live = o.live;                                               // a child is playing along (not watching, not the MP4)
-    c.save(); c.setTransform(o.scale, 0, 0, o.scale, 0, 0); c.clearRect(0, 0, W, H);
+    c.save(); c.setTransform(o.scale, 0, 0, o.scale, 0, 0);
+    if (!o.over) c.clearRect(0, 0, W, H);                              // over: a video frame, the 3D picture is already on this canvas
     c.textBaseline = "alphabetic";
     const recapOn = TL.recapAt != null && t >= TL.recapAt;
     if (recapOn) {                                                     // a soft dim behind the recap
@@ -945,7 +946,7 @@
         const ft = i / FPS, st = xs.update(ft, ft);
         xr.render(xs.scene, xs.camera);
         cc2.drawImage(xc, 0, 0);
-        drawOverlay(cc2, st, ft, { VW: W, scale: 1, camera: xs.camera, stageRef: xs, cc: true, tags: false, live: false, now: ft });
+        drawOverlay(cc2, st, ft, { VW: W, scale: 1, camera: xs.camera, stageRef: xs, cc: true, tags: false, live: false, now: ft, over: true });
         const vf = new VideoFrame(comp, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
         venc.encode(vf, { keyFrame: i % (FPS * 2) === 0 }); vf.close();
         while (venc.encodeQueueSize > 6) await new Promise((r) => setTimeout(r, 4));

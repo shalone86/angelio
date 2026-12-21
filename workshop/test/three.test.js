@@ -345,6 +345,33 @@ test("the Script tab's edits change a 3D lesson's line and choices, and never a 
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
+test("3D video frames: the cards are drawn over the 3D picture, never on a wiped canvas (both ways of making the video)", () => {
+  // drawOverlay() clears its canvas for the screen (the overlay has a canvas of its own there); a video frame has the
+  // 3D picture on the same canvas already, so both exports say over: true (Dec 21, 2026: videos came out black with cards)
+  const player = fs.readFileSync(path.join(THREE, "player.js"), "utf8"), exp = fs.readFileSync(path.join(THREE, "export.js"), "utf8");
+  assert.match(player, /if \(!o\.over\) c\.clearRect\(0, 0, W, H\);/);
+  for (const [name, src] of [["player.js", player], ["export.js", exp]]) {
+    const calls = [...src.matchAll(/\.drawImage\(xc, 0, 0\);\s*(?:P\.)?drawOverlay\(([^;]*)\);/g)];
+    assert.ok(calls.length === 1, `${name}: one video frame loop`);
+    assert.match(calls[0][1], /over: true/, `${name}: the video frame keeps its 3D picture`);
+  }
+});
+
+test("3D speech check: what Whisper hears against the script, word by word; marks, capitals and small numbers don't count", needsYaml, async () => {
+  const { sounds, differences } = await import("../scripts/three-speech-check.mjs");
+  const said = sounds("Only God forgives sins. ... by virtue of his divine authority he gives this power to men, 3 times.");
+  assert.deepEqual(differences(said, sounds(" Only God forgives sins by virtue of his divine authority. He gives this power to men three times")), []);
+  assert.deepEqual(differences(said, sounds("Only God forgive sins by virtue of his authority he gives this power to men three times")),
+    [{ said: ["forgives"], heard: ["forgive"] }, { said: ["divine"], heard: [] }]);
+  assert.deepEqual(differences(sounds("Christ – Our Pascha"), sounds("Christ, our Pasca!")), [{ said: ["pascha"], heard: ["pasca"] }]);
+  assert.deepEqual(differences(sounds("the penitent’s three acts"), sounds("The penitent's three acts.")), []);
+  assert.deepEqual(differences(sounds("Christ himself, our Saviour, at this hour"), sounds("Christ Himself, our Savior, at this hour.")), []);
+  // the voice itself: a "sentence" with nothing to say (the "..." of a shortened quotation) is a pause, never sent to a voice
+  const py = fs.readFileSync(path.join(THREE, "voice.py"), "utf8");
+  assert.match(py, /for x in sentences\(t\) if not silent\(x\)/);
+  assert.match(py, /if silent\(sent\):/);
+});
+
 test("the lesson animals in core.js match the games' (run node tools/lesson-animals.mjs)", async () => {
   const { withBlock } = await import("../../tools/lesson-animals.mjs");
   const src = fs.readFileSync(path.join(THREE, "core.js"), "utf8");

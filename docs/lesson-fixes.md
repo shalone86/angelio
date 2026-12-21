@@ -92,4 +92,10 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
   - Someone kneeling behind a pew or a half wall is hidden: stand him, or move the camera to the side.
   - In Caravaggio light a lamp at face height turns the face white: mark it `userData.fill` in the kit, or lower the key.
   - Nobody waits in the way of someone else's walk (the woman at the candles, clear of the way to the line).
+- Found voicing it (Dec 21; ours):
+  - A lone "..." in a spoken quotation is a pause: it is never sent to the voice (Qwen stopped on it; `voice.py`).
+  - The speech check is `node scripts/three-speech-check.mjs <course>/<lesson>`. Whisper can skip a small word or
+    spell it the American way: listen to that stretch again by itself before respelling anything.
+  - A video frame keeps its 3D picture: the cards are drawn over it (`over: true`), never on a wiped canvas (the
+    studio's "Make the video" made black frames with cards only; `npm test` checks both video makers now).
 - Grown-up lessons (the tall people, Caravaggio light): `stage.smooth: true`, so no block is outlined ("the voxels are all shaded and look like individual voxels"). Turning in one frame is fine (Dec 21).

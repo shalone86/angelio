@@ -51,6 +51,10 @@ cuts there (its own shots and parts, e.g. `light: creation.bang`), and `go: home
 
 A cue pinned to words you took out of a line moves to the line's start, and the 3D preview tab says so.
 
+A lesson's `voice: { speaker: "qwen:<name>" }` is one of his own voices (`voices/README.md`), made on his Mac by
+`node scripts/three-voice.mjs <course>/<lesson>`. Then `node scripts/three-speech-check.mjs <course>/<lesson>`:
+Whisper listens to every line and lists the ones where a word differs from the script.
+
 **Setting up the computer voice on the Mac** (once): `python3 -m pip install kokoro-onnx==0.4.9 pyyaml numpy`, then
 put its two model files from the kokoro-onnx releases (`kokoro-v1.0.int8.onnx`, `voices-v1.0.bin`, about 115 MB)
 in `three/models/` (or point `KOKORO_MODELS` at them). Advent, Christmas, Epiphany and Theophany already have theirs.

@@ -45,6 +45,11 @@ def sentences(text):
     return [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if s]
 
 
+def silent(sent):
+    """Nothing to say: the "..." of a shortened quotation, standing after a full stop. A pause, never sent to a voice."""
+    return not re.search(r"\w", sent)
+
+
 def envelope(x, sr):
     n = int(sr * 0.01)
     return np.convolve(np.abs(x), np.ones(n) / n, mode="same")
@@ -161,7 +166,7 @@ def main():
         py = os.path.join(QWEN, ".venv", "bin", "python")
         if not os.path.exists(py):
             sys.exit(f"The Qwen voice isn't set up on this Mac: {py} is missing.")
-        want = sorted({respelled(x) for _, t, _ in todo for x in sentences(t)})
+        want = sorted({respelled(x) for _, t, _ in todo for x in sentences(t) if not silent(x)})
         print(f"Qwen: {len(want)} sentences in {speaker[5:]}'s voice", flush=True)
         with tempfile.TemporaryDirectory() as d:
             subprocess.run([py, "-I", os.path.join(HERE, "qwen_say.py"), QWEN, clip, d], input=json.dumps(want), text=True, check=True)
@@ -214,6 +219,9 @@ def main():
         print(f"STEP {i}/{len(todo)} Computer voice: {name}", flush=True)
         parts, words, t = [np.zeros(int(RATE * LEAD), np.float32)], [], LEAD
         for sent in sentences(text):
+            if silent(sent):                                      # kept as a word in the pause, so the card still shows it
+                words.append([round(max(t - GAP, 0), 3), round(t, 3), sent])
+                continue
             x, sr = speak(sent, speed * rate)
             for a, b, w in time_words(sent.split(), x, sr, weight):
                 words.append([round(t + a, 3), round(t + b, 3), w])

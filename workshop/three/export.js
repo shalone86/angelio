@@ -58,7 +58,7 @@
           const ft = i / FPS, st = xs.update(ft, ft);
           xr.render(xs.scene, xs.camera);
           c2.drawImage(xc, 0, 0);
-          P.drawOverlay(c2, st, ft, { VW: W, scale: 1, camera: xs.camera, stageRef: xs, cc: true, tags: false, live: false, now: ft, video: true });
+          P.drawOverlay(c2, st, ft, { VW: W, scale: 1, camera: xs.camera, stageRef: xs, cc: true, tags: false, live: false, now: ft, video: true, over: true });
           blobs.push(await jpeg(comp));
           if (blobs.length === 30 || i === N - 1) {
             await send("frames", batch(blobs)); blobs = [];
