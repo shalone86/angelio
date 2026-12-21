@@ -1,0 +1,147 @@
+<!doctype html>
+<!-- Mock-up (not the engine): five grown-up looks for the lesson cards, drawn over real stills of the smooth look
+     (per look: the quote card full size, the title and a question half size).
+     Each frame is the engine's 1280 x 720 space with its cards where the engine puts them (title low left, quote top
+     right, choices in a row above the words bar). cards-mock.cjs turns it into ../cards.jpg.
+     The quotation is exact (Catechism 1424, vatican.va); the title and the question are placeholders, not a script. -->
+<meta charset="utf-8">
+<style>
+@font-face{font-family:"EB Garamond";font-weight:400;src:url(FONTS/eb-garamond/files/eb-garamond-latin-400-normal.woff2)}
+@font-face{font-family:"EB Garamond";font-weight:400;font-style:italic;src:url(FONTS/eb-garamond/files/eb-garamond-latin-400-italic.woff2)}
+@font-face{font-family:"EB Garamond";font-weight:500;src:url(FONTS/eb-garamond/files/eb-garamond-latin-500-normal.woff2)}
+@font-face{font-family:"EB Garamond";font-weight:600;src:url(FONTS/eb-garamond/files/eb-garamond-latin-600-normal.woff2)}
+@font-face{font-family:"Cormorant Garamond";font-weight:500;src:url(FONTS/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2)}
+@font-face{font-family:"Cormorant Garamond";font-weight:600;src:url(FONTS/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2)}
+@font-face{font-family:"Cormorant Garamond";font-weight:700;src:url(FONTS/cormorant-garamond/files/cormorant-garamond-latin-700-normal.woff2)}
+@font-face{font-family:"Spectral";font-weight:400;src:url(FONTS/spectral/files/spectral-latin-400-normal.woff2)}
+@font-face{font-family:"Spectral";font-weight:500;src:url(FONTS/spectral/files/spectral-latin-500-normal.woff2)}
+@font-face{font-family:"Spectral";font-weight:600;src:url(FONTS/spectral/files/spectral-latin-600-normal.woff2)}
+@font-face{font-family:"Spectral";font-weight:500;font-style:italic;src:url(FONTS/spectral/files/spectral-latin-500-italic.woff2)}
+@font-face{font-family:"Nunito";font-weight:700;src:url(FONTS/nunito/files/nunito-latin-700-normal.woff2)}
+@font-face{font-family:"Nunito";font-weight:800;src:url(FONTS/nunito/files/nunito-latin-800-normal.woff2)}
+@font-face{font-family:"Nunito";font-weight:900;src:url(FONTS/nunito/files/nunito-latin-900-normal.woff2)}
+@font-face{font-family:"Baloo 2";font-weight:800;src:url(FONTS/baloo-2/files/baloo-2-latin-800-normal.woff2)}
+@font-face{font-family:"Inter";font-weight:500;src:url(FONTS/inter/files/inter-latin-500-normal.woff2)}
+@font-face{font-family:"Inter";font-weight:600;src:url(FONTS/inter/files/inter-latin-600-normal.woff2)}
+@font-face{font-family:"Inter";font-weight:800;src:url(FONTS/inter/files/inter-latin-800-normal.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#17131f;font-family:Inter,sans-serif;width:1970px;padding:8px 20px 22px}
+h2{color:#fff;font:800 34px Inter,sans-serif;margin:26px 0 8px}
+h2 small{font:500 24px Inter,sans-serif;color:#c9c2d6;margin-left:14px}
+.row{display:grid;grid-template-columns:1280px 640px;grid-template-rows:355px 355px;gap:10px}
+.tile{width:640px;height:355px;overflow:hidden;position:relative}
+.tile.big{width:1280px;height:720px;grid-row:1 / 3}
+.f{width:1280px;height:720px;transform:scale(.5);transform-origin:0 0;position:relative;background-size:cover;background-position:center;overflow:hidden}
+.big .f{transform:none}
+.f>*{position:absolute}
+.un{opacity:.34}
+/* where the engine puts things */
+.shade{left:0;right:0;bottom:0;height:56%}
+.kick{left:56px;bottom:124px;white-space:nowrap}
+.title{left:52px;bottom:34px;white-space:nowrap;line-height:1}
+.quote{right:28px;top:26px;width:500px}
+.cite{display:block;text-align:right}
+.ch{left:0;right:0;top:506px;display:flex;justify-content:center;gap:18px}
+.c{height:84px;display:flex;align-items:center;gap:14px;padding:0 24px 0 16px;white-space:nowrap}
+.n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none}
+.cap{left:0;right:0;bottom:22px;display:flex;justify-content:center}
+.cap span{padding:9px 18px 10px}
+.cap i{font-style:normal}
+
+/* A. the cards he has, in grown-up colors */
+.a .shade{background:linear-gradient(rgba(14,9,8,0),rgba(14,9,8,.88))}
+.a .kick{font:800 24px Nunito;color:#d9a441}
+.a .title{font:800 72px "Baloo 2";color:#fff4e0;bottom:24px}
+.a .quote{background:rgba(246,237,219,.96);border-radius:18px;padding:22px 24px 16px 28px;font:700 26px/1.28 Nunito;color:#2a1a14}
+.a .quote:before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:6px;background:#8a2433}
+.a .hl{color:#8a2433;font-weight:900;border-bottom:3px solid #8a2433}
+.a .cite{font:800 18px Nunito;color:#8a2433;margin-top:10px}
+.a .c{background:rgba(246,237,219,.96);border-radius:18px;font:800 30px Nunito;color:#2a1a14;box-shadow:2px 5px 0 rgba(10,5,4,.3)}
+.a .n{background:#8a2433;color:#fff;font:900 17px Nunito}
+.a .c.ok{background:#d9a441}.a .c.ok .n{background:#2a1a10;color:#d9a441}
+.a .cap span{background:rgba(20,12,10,.76);border-radius:16px;font:800 24px Nunito;color:#fff4e0}
+.a .cap b{color:#d9a441}
+
+/* B. museum label */
+.b .shade{background:linear-gradient(rgba(10,8,6,0),rgba(10,8,6,.82))}
+.b .kick{font:600 17px Inter;letter-spacing:.22em;text-transform:uppercase;color:#e9e4d8;bottom:126px}
+.b .kick:after{content:"";position:absolute;left:0;top:34px;width:64px;height:1px;background:#e9e4d8}
+.b .title{font:500 84px "EB Garamond";color:#fbf8f1;left:54px;bottom:30px}
+.b .quote{background:#f7f4ec;border-radius:2px;padding:26px 30px 20px;font:400 27px/1.3 "EB Garamond";color:#1d1a16;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.b .un{opacity:.36}
+.b .hl{font-style:italic;border-bottom:1px solid #1d1a16}
+.b .cite{font:600 13px Inter;letter-spacing:.16em;text-transform:uppercase;color:#77706a;margin-top:16px;text-align:left;border-top:1px solid #cfc8bb;padding-top:10px}
+.b .c{background:#f7f4ec;border-radius:2px;font:500 31px "EB Garamond";color:#1d1a16;box-shadow:0 8px 22px rgba(0,0,0,.4);padding:0 28px 0 20px}
+.b .n{border-radius:0;width:auto;height:44px;padding-right:14px;border-right:1px solid #b9b2a6;font:600 15px Inter;color:#77706a}
+.b .c.ok{background:#1d1a16;color:#f7f4ec}.b .c.ok .n{color:#f7f4ec;border-color:#77706a}
+.b .cap span{background:#f7f4ec;border-radius:2px;font:500 25px "EB Garamond";color:#1d1a16;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.b .cap b{font-weight:500;border-bottom:1px solid #1d1a16}
+
+/* C. dark and gold */
+.c3 .shade{background:linear-gradient(rgba(8,5,3,0),rgba(8,5,3,.9))}
+.c3 .kick{font:600 17px Inter;letter-spacing:.24em;text-transform:uppercase;color:#d8b25a;bottom:132px}
+.c3 .title{font:600 96px "Cormorant Garamond";color:#f6ead2;bottom:26px}
+.c3 .quote{background:rgba(12,8,5,.8);border-left:2px solid #d8b25a;padding:24px 30px 18px 30px;font:500 31px/1.24 "Cormorant Garamond";color:#f6ead2}
+.c3 .hl{color:#e8c46a}
+.c3 .cite{font:600 13px Inter;letter-spacing:.2em;text-transform:uppercase;color:#d8b25a;margin-top:14px;text-align:left}
+.c3 .c{background:rgba(12,8,5,.8);border:1px solid rgba(216,178,90,.75);font:600 33px "Cormorant Garamond";color:#f6ead2;padding:0 28px 0 20px}
+.c3 .n{background:none;font:600 34px "Cormorant Garamond";color:#d8b25a;width:auto}
+.c3 .c.ok{background:#d8b25a;color:#1a1208;border-color:#d8b25a}.c3 .c.ok .n{color:#1a1208}
+.c3 .cap span{background:rgba(12,8,5,.8);font:600 28px "Cormorant Garamond";color:rgba(246,234,210,.72)}
+.c3 .cap b{color:#e8c46a;font-weight:600}.c3 .cap i{font-style:normal;color:#f6ead2}
+
+/* D. missal page */
+.d .shade{background:linear-gradient(rgba(12,6,4,0),rgba(12,6,4,.88))}
+.d .kick{font:600 21px Spectral;letter-spacing:.14em;text-transform:uppercase;color:#e2574c;bottom:122px}
+.d .kick:before{content:"✠ ";letter-spacing:0}
+.d .title{font:600 78px Spectral;color:#f5ead2;bottom:30px}
+.d .quote{background:#f3e8cf;border-radius:3px;padding:26px 30px 18px;font:400 24.5px/1.34 Spectral;color:#1b1410;box-shadow:0 10px 28px rgba(0,0,0,.45);outline:1px solid #b3231d;outline-offset:-8px}
+.d .quote .drop{float:left;font:600 76px/0.82 Spectral;color:#b3231d;padding:6px 5px 0 0}
+.d .hl{color:#b3231d;font-weight:500}
+.d .cite{font:500 italic 19px Spectral;color:#b3231d;margin-top:10px}
+.d .c{background:#f3e8cf;border-radius:3px;font:500 29px Spectral;color:#1b1410;box-shadow:0 8px 22px rgba(0,0,0,.4);outline:1px solid #b3231d;outline-offset:-6px;padding:0 28px 0 22px}
+.d .n{background:none;font:600 30px Spectral;color:#b3231d;width:auto}
+.d .c.ok{background:#b3231d;color:#f8eeda;outline-color:#f3e8cf}.d .c.ok .n{color:#f8eeda}
+.d .cap span{background:#f3e8cf;border-radius:3px;font:500 24px Spectral;color:#1b1410}
+.d .cap b{color:#b3231d;font-weight:600}
+
+/* E. no boxes */
+.e .shade{background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.86))}
+.e .kick{font:600 18px Inter;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.78);bottom:128px;left:58px}
+.e .title{font:800 88px Inter;letter-spacing:-.035em;color:#fff;left:54px;bottom:32px}
+.e .qshade{left:0;right:0;bottom:0;height:64%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.9))}
+.e .quote{right:auto;top:auto;left:56px;bottom:40px;width:800px;font:600 33px/1.32 Inter;letter-spacing:-.012em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.e .un{opacity:.4}
+.e .hl{box-shadow:inset 0 -11px 0 rgba(242,184,75,.85)}
+.e .cite{font:600 15px Inter;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.74);margin-top:16px;text-align:left}
+.e .c{background:rgba(0,0,0,.42);border:1.5px solid rgba(255,255,255,.9);border-radius:42px;font:600 28px Inter;color:#fff;padding:0 30px 0 22px}
+.e .n{background:none;font:600 17px Inter;color:rgba(255,255,255,.7);width:auto}
+.e .c.ok{background:#fff;color:#111}.e .c.ok .n{color:#111}
+.e .cap span{font:600 26px Inter;color:rgba(255,255,255,.62);text-shadow:0 2px 10px #000,0 0 3px #000}
+.e .cap b{color:#fff;font-weight:600}.e .cap i{font-style:normal;color:#fff}
+</style>
+<body>
+<script>
+const LOOKS = [
+  ["a", "A. The cards you have, grown-up colors", "same shapes and letters as Angelio; wine and old gold instead of violet and pink"],
+  ["b", "B. Museum label", "white label, book letters, like the card beside a painting"],
+  ["c3", "C. Dark and gold", "dark glass, gold line; sits inside the Caravaggio light"],
+  ["d", "D. Missal page", "parchment, red rubrics, a red first letter"],
+  ["e", "E. No boxes", "words straight on the picture, like a documentary"],
+];
+// read so far / not yet read (dim); the highlighted words
+const read = `It is called the sacrament of forgiveness, since by the priest's sacramental absolution God grants the penitent`;
+const quote = (k) => k === "d"
+  ? `<span class="drop">I</span>${read.slice(1)} <span class="hl">“pardon</span> <span class="hl un">and peace.”</span>`
+  : `“${read} <span class="hl">‘pardon</span> <span class="hl un">and peace.’</span><span class="un">”</span>`;
+const row = ([k, name, sub]) => `<h2>${name}<small>${sub}</small></h2><div class="row ${k}">
+  <div class="tile big"><div class="f" style="background-image:url(BG/confess.png)">${k === "e" ? '<div class="qshade"></div>' : ""}
+    <div class="quote">${quote(k)}<span class="cite">Catechism 1424</span></div></div></div>
+  <div class="tile"><div class="f" style="background-image:url(BG/aisle.png)"><div class="shade"></div>
+    <div class="kick">The Seven Sacraments</div><div class="title">Confession</div></div></div>
+  <div class="tile"><div class="f" style="background-image:url(BG/wed.png)">${k === "e" ? '<div class="qshade" style="height:50%"></div>' : ""}
+    <div class="ch"><div class="c"><span class="n">1</span>Confirmation</div><div class="c ok"><span class="n">${k === "a" ? "✓" : "2"}</span>Reconciliation</div><div class="c"><span class="n">3</span>Holy Orders</div></div>
+    <div class="cap"><span><i>What is this sacrament</i> <b>also</b> called?</span></div></div></div>
+</div>`;
+document.body.innerHTML = LOOKS.map(row).join("");
+</script>

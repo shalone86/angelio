@@ -24,6 +24,10 @@ from `voxels/` or Angelio's variations; without one, a grey stand-in).
 new random order every play. **After changing anything in `three/`**, run `node tools/lesson3d-sync.mjs` at the repo root
 and bump `apps/watch/public/sw.js` VERSION (`npm test` fails while the copies differ).
 
+**The smooth look** (Dec 2026): `stage.smooth: true` draws every person and voxel prop as one skin instead of a pile of
+cubes, so no grid shows between the blocks (`soft` and `round` go further; `docs/3d-tricks.md`). Lessons without it are
+unchanged.
+
 **Cutting away** (Dec 2026): `stage.away: { creation: { set: creation } }` adds a whole other place; a cue `go: creation`
 cuts there (its own shots and parts, e.g. `light: creation.bang`), and `go: home` cuts back to the room. The classroom
 (`kits/believe.js`) is home base; cut away whenever something can be shown as a whole scene.

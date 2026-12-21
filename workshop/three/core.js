@@ -264,8 +264,10 @@
     box(x0, y0, z0, x1, y1, z1, c) { for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) this.set(x, y, z, c); }
     mesh(THREE, size, opts = {}) {
       const list = [...this.m.values()];
-      const geo = new THREE.BoxGeometry(size, size, size);
       const mat = opts.material ?? new THREE.MeshLambertMaterial({ color: 0xffffff, ...opts.mat });   // opts.material: its own (e.g. gold foil)
+      const field = SMOOTH && !opts.material ? skinField([list], false) : null;   // a smooth lesson: one skin, not a pile of cubes (props keep flat faces)
+      if (field) { const sk = skinMesh(THREE, field, 0, list, size, mat, [-0.5, -0.5, -0.5]); sk.castShadow = opts.shadow !== false; sk.receiveShadow = true; return sk; }
+      const geo = new THREE.BoxGeometry(size, size, size);
       const mesh = new THREE.InstancedMesh(geo, mat, list.length);
       const m4 = new THREE.Matrix4(), col = new THREE.Color();
       list.forEach(([x, y, z, c], i) => {
@@ -279,11 +281,123 @@
       return mesh;
     }
   }
+  /** A model's blocks ([[x, y, z, color]], middles at (x, y, z) * size) as one mesh: cubes, or one skin in a smooth lesson
+   *  (`smooth`: as `stage.smooth`, to ask for it whatever the lesson says). */
+  function blocks(THREE, cells, size, mat = new THREE.MeshLambertMaterial({ color: 0xffffff }), smooth) {
+    const sm = smooth === undefined ? SMOOTH : smoothOf(smooth), field = sm ? skinField([cells], sm.soft > 0, sm.round) : null;
+    if (field) return skinMesh(THREE, field, 0, cells, size, mat, [0, 0, 0], sm.soft);
+    const mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(size, size, size), mat, cells.length), m4 = new THREE.Matrix4(), col = new THREE.Color();
+    cells.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * size, y * size, z * size); mesh.setMatrixAt(j, m4); mesh.setColorAt(j, col.set(c)); });
+    return mesh;
+  }
   const tint = (hex, amt) => (x, y, z) => {
     const n = parseInt(hex.slice(1), 16), k = 1 + (hash(x, y, z) - 0.5) * 2 * amt;
     const ch = (v) => Math.max(0, Math.min(255, Math.round(v * k))).toString(16).padStart(2, "0");
     return "#" + ch((n >> 16) & 255) + ch((n >> 8) & 255) + ch(n & 255);
   };
+
+  // ───────── the smooth look: one skin instead of a pile of cubes ─────────
+  // His note (Dec 21, 2026): "the voxels are all shaded and look like individual voxels, how do we make it look more
+  // smooth?" A pile of cubes has a hidden face between every two blocks, and each one fights the surface for the pixels
+  // along its edge: a fine grid over every sweater, face and altar cloth. A lesson with `stage.smooth` draws its voxel
+  // people and props as ONE SKIN: only the faces that show, joined corner to corner (no seams, fewer triangles).
+  // `smooth: soft` (or a number 0 to 1) also lets the light fall as on a rounded shape: each corner leans the way the
+  // whole model slopes there, not the way its own block faces. Lessons without it are drawn exactly as before.
+  let SMOOTH = null;                                                       // the lesson being built: null, or { soft: 0 to 1, round: passes }
+  const smoothOf = (v) => (v == null || v === false ? null : v === "soft" ? { soft: 1, round: 0 } : v === "round" ? { soft: 1, round: 3 }
+    : typeof v === "number" ? { soft: clamp(v), round: 0 } : typeof v === "object" ? { soft: clamp(v.soft ?? 0), round: v.round ?? 0 } : { soft: 0, round: 0 });
+  /** What a skin needs to know of the whole model: which blocks are where (parts: [cells, cells…], e.g. body and head,
+   *  so a part knows what it touches), and for a soft skin the way the surface leans. Null when the blocks aren't on
+   *  one grid (or the model is huge): the caller draws cubes then. */
+  function skinField(parts, soft, round = 0) {
+    const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    for (const cells of parts) for (const c of cells) for (let a = 0; a < 3; a++) { if (c[a] < lo[a]) lo[a] = c[a]; if (c[a] > hi[a]) hi[a] = c[a]; }
+    if (!(hi[0] >= lo[0])) return null;
+    const P = 3, n = [0, 1, 2].map((a) => Math.round(hi[a] - lo[a]) + 1 + 2 * P), N = n[0] * n[1] * n[2];
+    if (N > 6e6) return null;
+    const S = [1, n[0], n[0] * n[1]], occ = new Uint8Array(N);
+    const cell = (c) => { let i = 0; for (let a = 0; a < 3; a++) { const k = Math.round(c[a] - lo[a]); if (Math.abs(c[a] - lo[a] - k) > 1e-6) return -1; i += (k + P) * S[a]; } return i; };
+    for (let p = 0; p < parts.length; p++) for (const c of parts[p]) { const i = cell(c); if (i < 0) return null; occ[i] = p + 1; }
+    let lean = null;
+    if (soft) {                                                            // how much stuff is near each block: blurred twice, about two blocks wide
+      let d = Float32Array.from(occ, (v) => (v ? 1 : 0));
+      for (let pass = 0; pass < 2; pass++) for (const s of S) { const b = new Float32Array(N); for (let i = s; i < N - s; i++) b[i] = (d[i - s] + d[i] + d[i + s]) / 3; d = b; }
+      lean = d;
+    }
+    // round: the corners themselves move (the steps of an arm become a slope). Each corner goes toward the middle of the
+    // corners joined to it, then a little back out, so the model doesn't shrink (Taubin's two steps), `round` times.
+    let moved = null;
+    if (round > 0) {
+      const pts = new Map(), q = [0, 0, 0], ids = [0, 0, 0, 0];
+      for (const cells of parts) for (const c of cells) {
+        const i = cell(c);
+        for (let a = 0; a < 3; a++) for (let s = -1; s <= 1; s += 2) {
+          if (occ[i + s * S[a]]) continue;
+          const u = (a + 1) % 3, v = (a + 2) % 3;
+          [[0, 0], [1, 0], [1, 1], [0, 1]].forEach(([du, dv], k) => {
+            q[a] = Math.round(c[a] - lo[a]) + (s > 0 ? 1 : 0); q[u] = Math.round(c[u] - lo[u]) + du; q[v] = Math.round(c[v] - lo[v]) + dv;
+            const id = (q[0] + P) + (q[1] + P) * S[1] + (q[2] + P) * S[2]; ids[k] = id;
+            if (!pts.has(id)) pts.set(id, { p: [q[0], q[1], q[2]], o: [q[0], q[1], q[2]], n: new Set() });
+          });
+          for (let k = 0; k < 4; k++) { pts.get(ids[k]).n.add(ids[(k + 1) % 4]); pts.get(ids[(k + 1) % 4]).n.add(ids[k]); }
+        }
+      }
+      for (let it = 0; it < round; it++) for (const f of [0.5, -0.53]) {
+        const next = new Map();
+        for (const [id, pt] of pts) { const m = [0, 0, 0]; for (const nb of pt.n) { const o = pts.get(nb).p; m[0] += o[0]; m[1] += o[1]; m[2] += o[2]; } const k = f / pt.n.size; next.set(id, [pt.p[0] * (1 - f) + m[0] * k, pt.p[1] * (1 - f) + m[1] * k, pt.p[2] * (1 - f) + m[2] * k]); }
+        for (const [id, pt] of pts) pt.p = next.get(id);
+      }
+      moved = new Map(); for (const [id, pt] of pts) moved.set(id, [pt.p[0] - pt.o[0], pt.p[1] - pt.o[1], pt.p[2] - pt.o[2]]);
+    }
+    return { lo, P, S, occ, cell, lean, moved };
+  }
+  /** One part of a model as a skin. cells: [[x, y, z, color]] (middles at (x, y, z) - origin, times V); `part` is its place
+   *  in the field's parts. `mesh.setColorAt(j, color)` repaints block j (the sad eye uses it), as on an InstancedMesh. */
+  function skinMesh(THREE, field, part, cells, V, mat, origin = [0, 0, 0], soft = 0) {
+    const { lo, P, S, occ, cell, lean, moved } = field, id = part + 1, col = new THREE.Color();
+    const pos = [], nor = [], rgb = [], idx = [], faces = new Array(cells.length), g3 = [0, 0, 0], p = [0, 0, 0], q = [0, 0, 0];
+    cells.forEach((c, j) => {
+      const i = cell(c); col.set(c[3]);
+      for (let a = 0; a < 3; a++) for (let s = -1; s <= 1; s += 2) {
+        const nb = occ[i + s * S[a]];
+        if (nb === id) continue;                                           // a block of this part is there: no face
+        const u = (a + 1) % 3, v = (a + 2) % 3, base = pos.length / 3;
+        for (const [du, dv] of s > 0 ? [[0, 0], [1, 0], [1, 1], [0, 1]] : [[0, 0], [0, 1], [1, 1], [1, 0]]) {
+          // corners counted in whole steps from the model's low corner, so two blocks get the very same number for a shared corner
+          q[a] = Math.round(c[a] - lo[a]) + (s > 0 ? 1 : 0); q[u] = Math.round(c[u] - lo[u]) + du; q[v] = Math.round(c[v] - lo[v]) + dv;
+          for (let k = 0; k < 3; k++) p[k] = lo[k] - 0.5 + q[k];
+          const ci = (q[0] + P) + (q[1] + P) * S[1] + (q[2] + P) * S[2], mv = moved && moved.get(ci);
+          if (mv) for (let k = 0; k < 3; k++) p[k] += mv[k];              // a rounded model: the corner has moved
+          if (nb) p[a] -= s * 0.03;                                        // where it touches another part (head on neck): a hair inside, so it never fights the surface
+          pos.push((p[0] - origin[0]) * V, (p[1] - origin[1]) * V, (p[2] - origin[2]) * V);
+          g3[0] = g3[1] = g3[2] = 0; g3[a] = s;
+          if (lean && soft > 0 && !nb) {                                   // lean away from where the stuff is
+            let gx = 0, gy = 0, gz = 0;
+            for (let m = 0; m < 4; m++) {
+              const e = m & 1, f = m >> 1;
+              gx += lean[ci - e * S[1] - f * S[2]] - lean[ci - S[0] - e * S[1] - f * S[2]];
+              gy += lean[ci - e * S[0] - f * S[2]] - lean[ci - S[1] - e * S[0] - f * S[2]];
+              gz += lean[ci - e * S[0] - f * S[1]] - lean[ci - S[2] - e * S[0] - f * S[1]];
+            }
+            const L = Math.hypot(gx, gy, gz), w = [-gx / L, -gy / L, -gz / L];
+            if (L > 1e-6 && w[a] * s > 0.15) { for (let k = 0; k < 3; k++) g3[k] = g3[k] * (1 - soft) + w[k] * soft; const M = Math.hypot(...g3); for (let k = 0; k < 3; k++) g3[k] /= M; }
+          }
+          nor.push(g3[0], g3[1], g3[2]); rgb.push(col.r, col.g, col.b);
+        }
+        idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+        (faces[j] || (faces[j] = [])).push(base);
+      }
+    });
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(pos), 3));
+    geo.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(nor), 3));
+    geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(rgb), 3));
+    geo.setIndex(new THREE.BufferAttribute(new (pos.length / 3 > 65535 ? Uint32Array : Uint16Array)(idx), 1));
+    mat.vertexColors = true;
+    const mesh = new THREE.Mesh(geo, mat); mesh.userData.skin = true;
+    mesh.setColorAt = (j, c) => { const ca = geo.attributes.color; for (const b of faces[j] || []) for (let k = 0; k < 4; k++) ca.setXYZ(b + k, c.r, c.g, c.b); ca.needsUpdate = true; };
+    return mesh;
+  }
 
   // ───────── 3. the stage ─────────
   /** opts.makeCanvas(w, h): a 2D canvas for the class board and pictures (the browser's by default; node passes one).
@@ -296,6 +410,7 @@
     scene.background = new THREE.Color("#120c1e");
     scene.fog = new THREE.Fog("#120c1e", 7, 14);
     const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.05, 40);
+    SMOOTH = smoothOf(lesson.stage.smooth);                               // before any set, prop or person is built
     const set = SETS[lesson.stage.set](THREE, scene, lesson.stage);
     // Away scenes (`stage.away: { creation: { set: creation } }`): whole other places the lesson cuts to with a cue
     // `go: creation`, and back with `go: home`. Each is its own scene with its own camera shots and parts.
@@ -576,6 +691,9 @@
               m.userData.localBox = lb;
             }
             b.copy(m.userData.localBox).applyMatrix4(m.matrixWorld);
+          } else if (m.userData.skin) {
+            if (!m.geometry.boundingBox) m.geometry.computeBoundingBox();
+            b.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);
           } else b.setFromObject(m);
           box.union(b);
         });
@@ -722,8 +840,10 @@
   const angelMat = (THREE) => new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.82, emissive: new THREE.Color("#fff1c8"), emissiveIntensity: 0.14 });   // gentler than the Jesse Tree (0.4): lesson rooms are bright, and 0.4 washed the faces out
   // Drawn first and writing only depth, so the see-through body shows what is behind the angel and never its own insides.
   const angelDepth = (THREE, of) => {
-    const d = new THREE.InstancedMesh(of.geometry, new THREE.MeshBasicMaterial({ colorWrite: false }), of.count);
-    d.instanceMatrix = of.instanceMatrix; d.renderOrder = 1; d.userData.ignoreBounds = true; return d;
+    const dm = new THREE.MeshBasicMaterial({ colorWrite: false });
+    const d = of.isInstancedMesh ? new THREE.InstancedMesh(of.geometry, dm, of.count) : new THREE.Mesh(of.geometry, dm);   // a skin (smooth lessons) is one plain mesh
+    if (of.isInstancedMesh) d.instanceMatrix = of.instanceMatrix;
+    d.renderOrder = 1; d.userData.ignoreBounds = true; return d;
   };
   function voxFigure(THREE, cells, name, size = 1, lie = false, poses = {}, opts = {}) {
     const frames = (Array.isArray(cells[0]?.[0]) ? cells : [cells]).filter((f) => f.length);
@@ -806,18 +926,25 @@
       // seated frame turns its own head. No eyes found (or a lying figure): the head stays part of the body.
       const split = lie ? null : splitHead(drawCells, opts.eyes, tall > 12 ? 2 : 1, opts.hair);
       const torso = split ? split.body : drawCells;
-      const mesh = new THREE.InstancedMesh(geo, opts.angel ? angelMat(THREE) : new THREE.MeshLambertMaterial({ color: 0xffffff }), torso.length);
+      // a smooth lesson (stage.smooth): body and head are each one skin; else his blocks as cubes
+      const field = SMOOTH ? skinField(split ? [split.body, split.head] : [drawCells], SMOOTH.soft > 0, SMOOTH.round) : null;
+      const lump = (list, part, oy, oz) => {
+        const mat = opts.angel ? angelMat(THREE) : new THREE.MeshLambertMaterial({ color: 0xffffff });
+        if (field) return skinMesh(THREE, field, part, list, V, mat, [0, oy, oz], SMOOTH.soft);
+        const im = new THREE.InstancedMesh(geo, mat, list.length);
+        list.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, (y - oy) * V, (z - oz) * V); im.setMatrixAt(j, m4); im.setColorAt(j, col.set(c)); });
+        return im;
+      };
+      const mesh = lump(torso, 0, 0, 0);
       if (split) {
-        const hm = new THREE.InstancedMesh(geo, opts.angel ? angelMat(THREE) : new THREE.MeshLambertMaterial({ color: 0xffffff }), split.head.length), piv = new THREE.Group();
+        const hm = lump(split.head, 1, split.neck, split.mid), piv = new THREE.Group();
         piv.position.set(0, split.neck * V, split.mid * V);
-        split.head.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, (y - split.neck) * V, (z - split.mid) * V); hm.setMatrixAt(j, m4); hm.setColorAt(j, col.set(c)); });
         hm.castShadow = true; hm.receiveShadow = true; piv.add(hm); if (opts.angel) hm.add(angelDepth(THREE, hm)); mesh.add(piv); mesh.userData.headPivot = piv; piv.userData.y = split.neck * V; piv.userData.lift = split.lift * V;
       }
       if (!lie) eyeParts(drawCells, split, mesh);
       if (hand.length) mesh.userData.hand = [0, 1, 2].map((k) => hand.reduce((a, c) => a + c[k], 0) / hand.length * V);
       const cen = f0.find((c) => c[5] === 1);                         // his censer voxel (three.mjs marks it): the smoke's source
       if (cen) mesh.userData.censer = [cen[0] * V, (cen[1] + 0.6) * V, cen[2] * V];
-      torso.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, y * V, z * V); mesh.setMatrixAt(j, m4); mesh.setColorAt(j, col.set(c)); });
       mesh.castShadow = true; mesh.receiveShadow = true; mesh.visible = i === 0; body.add(mesh);
       if (opts.angel) mesh.add(angelDepth(THREE, mesh));
       if (haloCells.length && bodyCells.length) {
@@ -1131,9 +1258,8 @@
     statue(THREE, scene, cells, x, y, z, { S = 0.045, face = 0 } = {}) {
       if (!cells) return null;
       const f = Array.isArray(cells[0]?.[0]) ? cells[0] : cells, tall = Math.max(...f.map((c) => c[1])) + 0.5, s = S * (tall > 12 ? 8 / Math.round(tall / 8) / 8 : 1);
-      const m4 = new THREE.Matrix4(), col = new THREE.Color(), mesh = new THREE.InstancedMesh(new THREE.BoxGeometry(s, s, s), new THREE.MeshLambertMaterial({ color: 0xffffff }), f.length);
       const MARK = { "#cccc99": "#f0d8c0", "#fad689": "#f0d8c0", "#00ff00": "#f0d8c0", "#0066ff": "#2a1a10" };          // his skin and eye markers
-      f.forEach(([cx, cy, cz, c], j) => { m4.makeTranslation(cx * s, cy * s, cz * s); mesh.setMatrixAt(j, m4); const k = String(c).toLowerCase(); mesh.setColorAt(j, col.set(MARK[k] || k)); });
+      const mesh = blocks(THREE, f.map(([cx, cy, cz, c]) => { const k = String(c).toLowerCase(); return [cx, cy, cz, MARK[k] || k]; }), s);
       mesh.castShadow = true; mesh.position.set(x, y, z); mesh.rotation.y = face; scene.add(mesh); return mesh;
     },
     /** A votive candle in colored glass. */
@@ -1657,5 +1783,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, walkWay, walkAlong, sheetFrames, splitHead };
+  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, blocks, POSES, drawPicture, outside, furnish, critters, walkWay, walkAlong, sheetFrames, splitHead };
 })(typeof window !== "undefined" ? window : globalThis);

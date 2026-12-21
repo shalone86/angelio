@@ -1,15 +1,22 @@
 # The grown-up look for the Catechism series (try-out)
 
 **Status (Dec 21, 2026):** the host, the priest and the woman are real cast in the lesson engine (sections 5 and 6),
-still a try-out: no lesson uses them and their files are not in the workshop. The engine learned three small things
-for them (a four-frame walk, praying standing up, a doubled head that turns whole); his people today are unchanged,
-and `npm test` checks that.
+still a try-out: no lesson uses them and their files are not in the workshop. The engine learned four small things
+for them (a four-frame walk, praying standing up, a doubled head that turns whole, the smooth look: section 7); his
+people today are unchanged, and `npm test` checks that. Five card looks are mocked up for him to pick (section 8).
 **His choices (Dec 21, 2026):** tall style **2, double detail** (his head doubled, a finer body), and **Caravaggio
 light everywhere** in the adult videos. The kids videos don't change. His rule the same day: "AI can make anything as
 long as it looks good", so the poses are code-made (section 4). Then: "Make him real cast", then "Priest and woman too".
-**Next step:** he watches `three-cast.mp4` and says what to change. Then, in the order he picks: smooth turns (the
-engine turns people in one frame); the three on his Drawings checklist with the downloads; the gallery and the light
-in a real kit; a grown-up card style; a first real adult lesson (confession).
+Then: "the voxels are all shaded and look like individual voxels, how do we make it look more smooth?" (section 7),
+"after that I want to do the cards" (section 8), and **one-frame turns are fine**.
+**Next step:** he picks how smooth (section 7: one skin is on; softer light and rounded are there to try) and a card
+look (section 8, five mock-ups); then the picked card look goes into the engine's player (a theme, kids cards
+unchanged). After that, in the order he picks: the three on his Drawings checklist with the downloads; the gallery and
+the light in a real kit; a first real adult lesson (confession).
+**Where it lives (his question, Dec 21):** the lessons are made here, in `workshop/`, because the engine, his church,
+the confessional and the wedding set are here and are shared with the kids lessons; a second copy in the courses repo
+would drift. `shalone86/catholic-courses` is The Catholic Sketchbook site (reader and books, no video engine): it
+gets the finished videos. His call is still open (asked in chat).
 Not on the master roadmap yet (picoparish ROADMAP.md has no line for catholiccourses.org).
 
 For catholiccourses.org: the kids videos stay as they are; the adult-only topics (confession, marriage…) get this look.
@@ -90,7 +97,30 @@ The clip itself: `three-cast.mp4` (27 seconds, no sound).
   (the engine's own check).
 - **Doesn't:** the priest's face isn't seen at the wedding (his back is to us). Nobody sits in his pews (his seats
   are 0.49 high, theirs 0.33). The couple kneel on the floor behind the kneelers, not on them (people walk and
-  kneel at floor height). Two side by side only just fit his aisle (arms linked). Turns still happen in one frame.
+  kneel at floor height). Two side by side only just fit his aisle (arms linked). Turns happen in one frame (fine
+  by him, Dec 21).
+
+## 7. The smooth look
+
+![Before, one skin, softer light, rounded](smooth.jpg)
+
+Each block used to be its own cube; the hidden faces between blocks drew a fine grid over everything. Now a lesson
+with `stage.smooth: true` draws each person and voxel prop as one skin (`docs/3d-tricks.md`). The clip in section 6
+is in this look.
+
+- **Does:** no grid on people, statues or voxel props; same shapes, same colors; heads turn, eyes blink; a little
+  faster to draw. `smooth: soft` and `smooth: round` are in the engine to try.
+- **Doesn't:** change the kids lessons (they don't ask for it). Soft light washes out white clothes; rounded is
+  lumpy, not a real sculpt. The steps of an arm are still steps: that is the model, not the drawing.
+
+## 8. Cards: five looks (mock-ups, not the engine yet)
+
+![Five card looks: quote, title, question](cards.jpg)
+
+A, the cards he has in grown-up colors; B, museum label; C, dark and gold; D, missal page; E, no boxes. Drawn over
+real stills with the cards where the engine puts them. The quotation is exact (Catechism 1424); the title and the
+question are placeholders, not a script. The book letters (EB Garamond, Cormorant Garamond, Spectral: free, open
+licence) would be kept in the repo, not loaded from another site.
 
 ## Earlier: the gallery with a real painting
 
@@ -121,6 +151,9 @@ The cast clips (sections 5 and 6): `node tryout/tall-cast.mjs` (their six files)
 whole try-out into the workshop; `cast-install.sh out` takes it out again), start the studio, then
 `sh tryout/cast-film.sh <out> three` (or `host`; 10 minutes). Stills at any second:
 `LESSON=05-three-cast node tryout/cast-shots.cjs <out> 9,22.6`.
+
+The card mock-ups (section 8): `tryout/cards-mock.html`, made into `cards.jpg` by `node tryout/cards-mock.cjs <fonts> <stills>`
+(the fonts from npm, `@fontsource/…`; three stills of the clip named aisle, confess and wed).
 
 The .vox files: `node docs/wip/adult-look/tryout/tall-vox.mjs` (run from anywhere; needs nothing running).
 

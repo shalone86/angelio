@@ -85,6 +85,55 @@ test("3D cast: a doubled head (the grown-up host) turns whole, chin and beard to
   assert.equal(C.splitHead(hat, EYE, 2, HAIR).neck, 5.5 + 4 - 7);
 });
 
+/** The few three.js pieces a skin is made of (real numbers, no drawing). */
+function tinyThree() {
+  class Color { set(c) { if (c instanceof Color) { this.r = c.r; this.g = c.g; this.b = c.b; } else { const n = parseInt(String(c).slice(1), 16); this.r = (n >> 16) / 255; this.g = ((n >> 8) & 255) / 255; this.b = (n & 255) / 255; } return this; } }
+  class BufferAttribute { constructor(array, size) { this.array = array; this.itemSize = size; } setXYZ(i, x, y, z) { this.array.set([x, y, z], i * 3); } }
+  class BufferGeometry { constructor() { this.attributes = {}; } setAttribute(k, a) { this.attributes[k] = a; } setIndex(a) { this.index = a; } }
+  class Mesh { constructor(geometry, material) { this.geometry = geometry; this.material = material; this.userData = {}; } }
+  class InstancedMesh extends Mesh { constructor(g, m, count) { super(g, m); this.isInstancedMesh = true; this.count = count; } setMatrixAt() {} setColorAt() {} }
+  class Matrix4 { makeTranslation() { return this; } }
+  return { Color, BufferAttribute, BufferGeometry, Mesh, InstancedMesh, Matrix4, BoxGeometry: class {}, MeshLambertMaterial: class {} };
+}
+
+test("3D smooth look: a model is one skin (only the faces that show, corners shared exactly); without it, his cubes as before", () => {
+  const core = loadCore(), T = tinyThree();
+  // an L of three blocks and one more block touching only by a corner (middles at whole and half numbers alike)
+  const cells = [[0.5, 0, 0, "#ff0000"], [1.5, 0, 0, "#00ff00"], [1.5, 1, 0, "#0000ff"], [2.5, 2, 1, "#ffffff"]];
+  assert.ok(core.blocks(T, cells, 0.1, new T.MeshLambertMaterial()).isInstancedMesh, "no smooth asked: cubes");
+  for (const smooth of [true, "soft", "round"]) {
+    const mat = new T.MeshLambertMaterial(), skin = core.blocks(T, cells, 0.1, mat, smooth), g = skin.geometry;
+    assert.ok(!skin.isInstancedMesh && skin.userData.skin && mat.vertexColors, `${smooth}: one plain mesh with its colors on the corners`);
+    // 4 blocks have 24 faces; the L hides 2 pairs (4 faces): 20 show, two triangles each
+    assert.equal(g.index.array.length, 20 * 6, `${smooth}: only the faces that show`);
+    assert.equal(g.attributes.position.array.length, 20 * 4 * 3);
+    // the same corner is the very same number for every face that uses it (no hairline gaps): few distinct corners
+    const P = g.attributes.position.array, seen = new Set();
+    for (let i = 0; i < P.length; i += 3) seen.add(`${P[i]},${P[i + 1]},${P[i + 2]}`);
+    assert.ok(seen.size <= 24, `${smooth}: ${seen.size} different corners for 20 faces (shared ones must match exactly)`);
+    // every face looks outward: its corners go round counter-clockwise seen from outside (the middle of the L is inside)
+    const N = g.attributes.normal.array, I = g.index.array;
+    for (let f = 0; f < I.length; f += 3) {
+      const [a, b, c] = [I[f], I[f + 1], I[f + 2]].map((k) => [P[k * 3], P[k * 3 + 1], P[k * 3 + 2]]);
+      const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+      const face = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+      const n = [N[I[f] * 3], N[I[f] * 3 + 1], N[I[f] * 3 + 2]];
+      assert.ok(face[0] * n[0] + face[1] * n[1] + face[2] * n[2] > 0, `${smooth}: a face is wound the wrong way round`);
+      assert.ok(Math.abs(Math.hypot(...n) - 1) < 1e-4, `${smooth}: a normal isn't length 1`);
+    }
+    // repainting one block (the sad eye does this) changes its faces and nobody else's
+    const C = g.attributes.color.array, reds = () => { let k = 0; for (let i = 0; i < C.length; i += 3) if (C[i] === 1 && C[i + 1] === 0 && C[i + 2] === 0) k++; return k; };
+    assert.equal(reds(), 5 * 4, "the first block shows five faces");
+    skin.setColorAt(0, new T.Color().set("#00ff00"));
+    assert.equal(reds(), 0); assert.ok(g.attributes.color.needsUpdate);
+  }
+  // flat faces keep their own straight normals; soft ones lean
+  const flat = core.blocks(T, cells, 0.1, new T.MeshLambertMaterial(), true).geometry.attributes.normal.array;
+  assert.ok(flat.every((v) => v === 0 || Math.abs(v) === 1), "flat: every normal is straight along one axis");
+  const soft = core.blocks(T, cells, 0.1, new T.MeshLambertMaterial(), "soft").geometry.attributes.normal.array;
+  assert.ok(soft.some((v) => v !== 0 && Math.abs(v) < 0.99), "soft: corners lean the way the model slopes");
+});
+
 test("3D lines: each say and recap line, with its choices and its right answer (counted from 1)", () => {
   const lines = threeLines(sample);
   assert.deepEqual(lines.map((l) => l.name), ["intro", "quote", "comings", "comings-recap", "pick", "pick-recap", "remember", "outro"]);
