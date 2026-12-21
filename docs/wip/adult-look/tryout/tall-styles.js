@@ -1,0 +1,337 @@
+// TRY-OUT ONLY (docs/wip/adult-look/): six ways a grown-up, tall character could look, all 1.2 high like his people
+// today, so every room still fits. Code-made to choose a direction; the one he picks becomes a real model for him to redraw.
+//   blocks  his own head, voxel for voxel, on a tall body in the same big blocks (20 high)
+//   double  his head at double detail (the engine already takes those), a tall body with a little more to it (43 high)
+//   fine    small blocks, real proportions, rounded shapes, a real face and clothes (96 high)
+//   peg     a turned-wood figure, painted: no legs, dot eyes
+//   glass   a flat stained-glass figure with lead lines, lit from inside
+//   lowpoly smooth faceted shapes, not voxels
+(function (root) {
+  "use strict";
+  const { SETS, PROPS, Vox } = root.LessonCore;
+  const C = { skin: "#e2b085", hair: "#2e1c10", eye: "#2a1a10", sweater: "#3f6796", trousers: "#3b3b47", shoe: "#4a2c1a", collar: "#efe8d8", wood: "#b98a56" };
+  const hash = (x, y, z) => (((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 3, 83492791)) >>> 0) % 1000) / 1000;
+  const mul = (hex, k) => { const n = parseInt(hex.slice(1), 16), ch = (v) => Math.max(0, Math.min(255, Math.round(v * k))).toString(16).padStart(2, "0"); return "#" + ch((n >> 16) & 255) + ch((n >> 8) & 255) + ch(n & 255); };
+  const tn = (hex, amt = 0.05) => (x, y, z) => mul(hex, 1 + (hash(x, y, z) - 0.5) * 2 * amt);
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lerp = (a, b, k) => a + (b - a) * k;
+
+  // a little voxel sculptor: boxes, ellipsoids and tapering tubes, measured in voxels
+  function model() {
+    const m = new Map(), key = (x, y, z) => x + "," + y + "," + z, col = (c, x, y, z) => (typeof c === "function" ? c(x, y, z) : c);
+    const M = {
+      set(x, y, z, c) { m.set(key(x, y, z), [x, y, z, col(c, x, y, z)]); },
+      get: (x, y, z) => m.get(key(x, y, z)), del(x, y, z) { m.delete(key(x, y, z)); },
+      box(x0, x1, y0, y1, z0, z1, c) { for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) for (let z = z0; z <= z1; z++) M.set(x, y, z, c); },
+      ell(cx, cy, cz, rx, ry, rz, c, ok) {
+        for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++) for (let z = Math.floor(cz - rz); z <= Math.ceil(cz + rz); z++) {
+          const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry, dz = (z + 0.5 - cz) / rz;
+          if (dx * dx + dy * dy + dz * dz <= 1 && (!ok || ok(x + 0.5, y + 0.5, z + 0.5))) M.set(x, y, z, c);
+        }
+      },
+      /** pts: [[cx, y, cz, rx, rz], …] going up; an ellipse at every height between */
+      tube(pts, c) {
+        for (let i = 0; i + 1 < pts.length; i++) {
+          const [ax, ay, az, arx, arz] = pts[i], [bx, by, bz, brx, brz] = pts[i + 1];
+          for (let y = Math.floor(ay); y < Math.ceil(by); y++) {
+            const k = clamp((y + 0.5 - ay) / (by - ay)), cx = lerp(ax, bx, k), cz = lerp(az, bz, k), rx = lerp(arx, brx, k), rz = lerp(arz, brz, k);
+            for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++) for (let z = Math.floor(cz - rz); z <= Math.ceil(cz + rz); z++) {
+              const dx = (x + 0.5 - cx) / rx, dz = (z + 0.5 - cz) / rz;
+              if (dx * dx + dz * dz <= 1) M.set(x, y, z, c);
+            }
+          }
+        }
+      },
+      /** the frontmost voxel at (x, y) */
+      front(x, y) { for (let z = 40; z >= -40; z--) if (m.has(key(x, y, z))) return z; return null; },
+      paint(x, y, c, out = 0) { const z = M.front(x, y); if (z != null) M.set(x, y, z + out, c); },
+      cells: () => [...m.values()],
+    };
+    return M;
+  }
+
+  // His heads, voxel for voxel, read from his own files (man-beard-idle, man-idle, woman-idle): everything from the chin
+  // up, plus the hair that hangs a row lower (the beard, her locks and the hair down her back). "x,y,z,kind": y 0 is the
+  // chin row, z 1 the face; kind H hair, S skin, E eye. The crown sits half a block off-centre, as he drew it.
+  const HEADS = {
+    "man-beard": "-1,-1,1,H 0,-1,1,H 1,-1,1,H -2,0,1,H -1,0,1,S 0,0,1,S 1,0,1,S 2,0,1,H -2,0,0,H 2,0,0,H -1,0,-1,H 0,0,-1,H 1,0,-1,H -2,1,1,S -1,1,1,E 0,1,1,S 1,1,1,E 2,1,1,S -2,1,0,H -1,1,0,E 1,1,0,E 2,1,0,H -2,1,-1,H -1,1,-1,H 0,1,-1,H 1,1,-1,H 2,1,-1,H -2,1,-2,H -1,1,-2,H 0,1,-2,H 1,1,-2,H 2,1,-2,H -2,2,1,H -1,2,1,S 0,2,1,S 1,2,1,S 2,2,1,H -2,2,0,H 2,2,0,H -2,2,-1,H -1,2,-1,H 0,2,-1,H 1,2,-1,H 2,2,-1,H -2,2,-2,H -1,2,-2,H 0,2,-2,H 1,2,-2,H 2,2,-2,H -1,3,1,H 0,3,1,H 1,3,1,H 2,3,1,H -1,3,0,H 0,3,0,H 1,3,0,H 2,3,0,H -1,3,-1,H 0,3,-1,H 1,3,-1,H 2,3,-1,H",
+    "man": "-2,0,1,H -1,0,1,S 0,0,1,S 1,0,1,S 2,0,1,H -2,0,0,H 2,0,0,H -1,0,-1,H 0,0,-1,H 1,0,-1,H -2,1,1,S -1,1,1,E 0,1,1,S 1,1,1,E 2,1,1,S -2,1,0,H -1,1,0,E 1,1,0,E 2,1,0,H -2,1,-1,H -1,1,-1,H 0,1,-1,H 1,1,-1,H 2,1,-1,H -2,1,-2,H -1,1,-2,H 0,1,-2,H 1,1,-2,H 2,1,-2,H -2,2,1,H -1,2,1,S 0,2,1,S 1,2,1,S 2,2,1,H -2,2,0,H 2,2,0,H -2,2,-1,H -1,2,-1,H 0,2,-1,H 1,2,-1,H 2,2,-1,H -2,2,-2,H -1,2,-2,H 0,2,-2,H 1,2,-2,H 2,2,-2,H -1,3,1,H 0,3,1,H 1,3,1,H 2,3,1,H -1,3,0,H 0,3,0,H 1,3,0,H 2,3,0,H -1,3,-1,H 0,3,-1,H 1,3,-1,H 2,3,-1,H",
+    "woman": "-2,-1,1,H 2,-1,1,H -1,-1,-2,H 0,-1,-2,H 1,-1,-2,H -1,-1,-3,H 0,-1,-3,H 1,-1,-3,H -3,0,1,H -2,0,1,H -1,0,1,S 0,0,1,S 1,0,1,S 2,0,1,H 3,0,1,H -3,0,0,H -2,0,0,H 2,0,0,H 3,0,0,H -3,0,-1,H -2,0,-1,H -1,0,-1,H 0,0,-1,H 1,0,-1,H 2,0,-1,H 3,0,-1,H -3,0,-2,H -2,0,-2,H -1,0,-2,H 0,0,-2,H 1,0,-2,H 2,0,-2,H 3,0,-2,H -3,1,1,H -2,1,1,S -1,1,1,E 0,1,1,S 1,1,1,E 2,1,1,S 3,1,1,H -3,1,0,H -2,1,0,H -1,1,0,E 1,1,0,E 2,1,0,H 3,1,0,H -2,1,-1,H -1,1,-1,H 0,1,-1,H 1,1,-1,H 2,1,-1,H -2,1,-2,H -1,1,-2,H 0,1,-2,H 1,1,-2,H 2,1,-2,H -2,2,1,H -1,2,1,S 0,2,1,S 1,2,1,S 2,2,1,H -2,2,0,H 2,2,0,H -2,2,-1,H -1,2,-1,H 0,2,-1,H 1,2,-1,H 2,2,-1,H -2,2,-2,H -1,2,-2,H 0,2,-2,H 1,2,-2,H 2,2,-2,H -1,3,1,H 0,3,1,H 1,3,1,H 2,3,1,H -1,3,0,H 0,3,0,H 1,3,0,H 2,3,0,H -1,3,-1,H 0,3,-1,H 1,3,-1,H 2,3,-1,H",
+  };
+  const head = (who) => HEADS[who.head].split(" ").map((t) => { const [x, y, z, k] = t.split(","); return [+x, +y, +z, k === "H" ? who.hair : k === "S" ? who.skin : C.eye, k]; });
+  // Who wears what (the same three people in both of his-head styles)
+  const WHO = {
+    host: { head: "man-beard", hair: C.hair, skin: C.skin, outfit: "sweater", main: C.sweater, legs: C.trousers, shoe: C.shoe },
+    priest: { head: "man", hair: "#77777c", skin: C.skin, outfit: "cassock", main: "#1d1d24", stole: "#5b2a86", shoe: "#101014" },
+    woman: { head: "woman", hair: "#4a2a16", skin: "#f0c69a", outfit: "dress", main: "#8a3a48", shoe: "#3a2018" },
+  };
+  const GOLD = "#c79a3e";
+
+  const BUILD = {
+    // 1. Tall blocks: 20 high, one block = 6 cm (today's are 15 cm)
+    blocks(who = WHO.host) {
+      const M = model(), HY = 16, m = who.main, shine = [];
+      for (const [x, y, z, c, k] of head(who)) { M.set(x, HY + y, z, c); if (k === "E" && z === 1) shine.push([x, HY + y, 1, 1]); }
+      if (who.outfit === "sweater") {
+        M.box(-2, 2, 8, 15, -1, 0, m); M.box(-2, 2, 8, 8, -1, 0, mul(m, 0.82));
+        for (const x of [-3, 3]) { M.box(x, x, 9, 14, -1, 0, mul(m, 0.9)); M.box(x, x, 8, 8, -1, 0, who.skin); }
+        for (const x of [-2, 1]) { M.box(x, x + 1, 1, 7, -1, 0, who.legs); M.box(x, x + 1, 0, 0, -1, 1, who.shoe); }
+      } else if (who.outfit === "cassock") {
+        M.box(-2, 2, 1, 15, -1, 0, m);
+        for (const x of [-3, 3]) { M.box(x, x, 9, 14, -1, 0, mul(m, 1.25)); M.box(x, x, 8, 8, -1, 0, who.skin); }
+        for (const x of [-2, 1]) M.box(x, x + 1, 0, 0, -1, 1, who.shoe);
+        M.set(0, 15, 0, "#ffffff");                                                  // the collar
+        for (const x of [-1, 1]) { for (let y = 6; y <= 15; y++) M.set(x, y, 0, who.stole); M.set(x, 5, 0, GOLD); }
+      } else {
+        M.box(-2, 2, 6, 15, -1, 0, m); M.box(-3, 3, 3, 5, -1, 0, m); M.box(-2, 2, 9, 9, -1, 0, mul(m, 0.7));
+        for (const x of [-3, 3]) { M.box(x, x, 12, 14, -1, 0, mul(m, 0.9)); M.box(x, x, 8, 11, -1, 0, who.skin); }
+        for (const x of [-1, 1]) { M.box(x, x, 1, 2, -1, 0, who.skin); M.box(x, x, 0, 0, -1, 1, who.shoe); }
+      }
+      return { cells: M.cells(), V: 1.2 / 20, shine };
+    },
+
+    // 2. Double detail: his head with every block made 2 × 2 × 2 (his eye shine kept), on a body with a little more to it
+    double(who = WHO.host) {
+      const M = model(), HY = 35, m = who.main, shine = [];
+      for (const [x, y, z, c, k] of head(who)) {
+        for (let i = 0; i < 8; i++) M.set(2 * x - 1 + (i & 1), HY + 2 * y + ((i >> 1) & 1), 2 * z + ((i >> 2) & 1), c);
+        if (k === "E" && z === 1) shine.push([2 * x - 1, HY + 2 * y, 3, 2]);
+      }
+      const arms = (c, skinFrom, x0s = [[-8, -8], [6, 7]], top = 33) => { for (const [x0, edge] of x0s) {
+        M.box(x0, x0 + 1, skinFrom, top, -2, 0, c); M.box(x0, x0 + 1, skinFrom, skinFrom, -2, 0, mul(c, 0.8));
+        M.box(x0, x0 + 1, 19, skinFrom - 1, -2, 0, who.skin);
+        for (let z = -2; z <= 0; z++) M.del(edge, top, z);
+      } };
+      if (who.outfit === "sweater") {
+        M.box(-6, 5, 27, 34, -2, 1, m); M.box(-5, 4, 21, 26, -2, 1, m); M.box(-5, 4, 21, 21, -2, 1, mul(m, 0.8));
+        for (const x of [-6, 5]) for (let z = -2; z <= 1; z++) M.del(x, 34, z);
+        for (const x of [-4, 3]) { M.set(x, 34, 1, C.collar); M.set(x, 34, 0, C.collar); }
+        arms(mul(m, 0.93), 22);
+        M.box(-5, 4, 17, 20, -2, 1, who.legs);
+        for (const x0 of [-5, 1]) {
+          M.box(x0, x0 + 3, 2, 16, -2, 1, who.legs);
+          for (let y = 2; y <= 16; y++) M.set(x0 + (x0 < 0 ? 2 : 1), y, 1, mul(who.legs, 1.14));      // the crease
+          M.box(x0, x0 + 3, 0, 1, -2, 3, who.shoe); M.box(x0, x0 + 3, 0, 0, -2, 3, mul(who.shoe, 0.6));
+        }
+      } else if (who.outfit === "cassock") {
+        M.box(-6, 5, 27, 34, -2, 1, m); M.box(-5, 4, 8, 26, -2, 1, m); M.box(-6, 5, 2, 7, -2, 1, m);
+        for (const x of [-6, 5]) for (let z = -2; z <= 1; z++) M.del(x, 34, z);
+        for (let y = 4; y <= 31; y += 3) { M.set(-1, y, 1, "#4a4a56"); M.set(0, y, 1, "#4a4a56"); }       // buttons
+        for (const x of [-1, 0]) M.set(x, 34, 1, "#ffffff");                             // the collar
+        for (const x0 of [-4, 2]) {                                                       // the stole: over the shoulders, down the front
+          M.box(x0, x0 + 1, 13, 34, 1, 1, who.stole); M.box(x0, x0 + 1, 34, 34, -2, 1, who.stole);
+          M.box(x0, x0 + 1, 12, 12, 1, 1, GOLD); M.box(x0, x0 + 1, 16, 16, 1, 1, GOLD);
+        }
+        arms(mul(m, 1.25), 22);
+        for (const x0 of [-5, 1]) M.box(x0, x0 + 3, 0, 1, -2, 3, who.shoe);
+      } else {
+        M.box(-5, 4, 28, 34, -2, 1, m); M.box(-4, 3, 22, 27, -2, 1, m); M.box(-4, 3, 21, 21, -2, 1, mul(m, 0.7));
+        for (const x of [-5, 4]) for (let z = -2; z <= 1; z++) M.del(x, 34, z);
+        for (const x of [-1, 0]) M.set(x, 34, 1, who.skin);                              // the neckline
+        for (let y = 7; y <= 20; y++) { const hw = 4 + Math.round(((20 - y) / 13) * 3), d = hw >= 6 ? 1 : 0; M.box(-hw, hw - 1, y, y, -2 - d, 1 + d, y === 7 ? mul(m, 0.82) : m); }
+        arms(mul(m, 0.93), 28, [[-7, -7], [5, 6]]);
+        for (const x0 of [-4, 2]) { M.box(x0, x0 + 1, 2, 6, -1, 0, who.skin); M.box(x0, x0 + 1, 0, 1, -1, 2, who.shoe); }
+      }
+      return { cells: M.cells(), V: 1.2 / 43, shine };
+    },
+
+    // 3. Fine: small blocks (1.25 cm), 8 heads tall, rounded, with a real face and clothes
+    fine() {
+      const M = model(), skin = tn(C.skin, 0.025), hair = tn(C.hair, 0.12), tr = tn(C.trousers, 0.05);
+      const knit = (k) => (x, y, z) => mul(C.sweater, k * (y % 2 ? 0.93 : 1) * (1 + (hash(x, y, z) - 0.5) * 0.06));
+      const sw = (x, y, z) => knit(y < 47 ? 0.78 : 1)(x, y, z), arm = (x, y, z) => knit(y < 47 ? 0.78 : 0.95)(x, y, z);
+      for (const s of [-1, 1]) {
+        M.ell(s * 4.3, 1.2, 1.6, 3.1, 3.0, 6.4, tn(C.shoe, 0.06), (x, y) => y > 0);
+        M.tube([[s * 4.1, 2, 0, 2.7, 3.0], [s * 4.3, 24, 0.3, 3.1, 3.4], [s * 4.6, 46, 0, 4.1, 4.5]], tr);
+      }
+      for (let x = -9; x <= 8; x++) for (let z = -6; z <= 9; z++) if (M.get(x, 0, z)) M.set(x, 0, z, mul(C.shoe, 0.55));
+      M.ell(0, 45.5, 0, 8.7, 4.5, 4.9, tr);
+      M.tube([[0, 44, 0, 8.7, 5.1], [0, 52, 0, 8.5, 5.0], [0, 64, 0.3, 9.9, 5.8], [0, 71, 0, 10.5, 5.1], [0, 75.5, 0, 6.0, 4.3]], sw);
+      for (const s of [-1, 1]) {
+        M.ell(s * 10.2, 69.3, 0, 3.2, 3.2, 3.5, arm);
+        M.tube([[s * 12.9, 44, 1.7, 2.3, 2.6], [s * 12.6, 57, 0.5, 2.7, 3.0], [s * 11.3, 70.4, 0, 3.0, 3.3]], arm);
+        M.ell(s * 13.0, 40.8, 2.0, 1.9, 3.7, 2.4, skin);
+        M.ell(s * 11.9, 41.6, 3.6, 1.0, 1.9, 1.2, skin);                              // thumb
+      }
+      M.tube([[0, 74, 0, 5.0, 4.5], [0, 77.4, 0, 4.4, 4.1]], C.collar);
+      M.tube([[0, 74, 0.2, 3.2, 3.2], [0, 82, 0.2, 3.3, 3.4]], skin);
+      for (let y = 74; y <= 77; y++) for (let x = -2; x <= 1; x++) if (Math.abs(x + 0.5) < (y - 73.5) * 0.5) for (let z = 2; z <= 5; z++) if (M.get(x, y, z)) M.set(x, y, z, skin);   // the open collar
+      const HC = 87.5, RX = 5.9, RY = 7.6, RZ = 6.5, HZ = 0.3;
+      M.ell(0, HC, HZ, RX, RY, RZ, skin);
+      for (const s of [-1, 1]) M.ell(s * 6.0, 86.4, 0, 0.9, 1.8, 1.2, tn(C.skin, 0.02));
+      // hair: over the top and down the back, a little lower on one side of the brow; a full beard round the jaw
+      M.ell(0, HC, HZ, RX + 0.9, RY + 1.0, RZ + 0.9, hair, (x, y, z) => y > 92.9 - (x < -0.5 && z > 2 ? 0.9 : 0) - clamp((2.4 - z) / 6) * 10.8);
+      M.ell(0, 93.4, -0.4, 5.9, 3.2, 6.5, hair, (x, y, z) => z < 5.0);
+      M.ell(0, HC, HZ, RX + 0.6, RY + 0.5, RZ + 0.7, hair, (x, y, z) => z > -1.2 && y < 83.9 + (Math.abs(x) / RX) ** 2 * 4.6);
+      M.ell(0, 80.3, 2.3, 4.5, 2.7, 4.2, hair);
+      for (let x = -2; x <= 1; x++) M.paint(x, 82, "#7a3f34");                       // mouth
+      for (const x0 of [-4, 1]) {
+        for (let i = 0; i < 3; i++) { M.paint(x0 + i, 87, i === 1 ? C.eye : "#f4ece0"); M.paint(x0 + i, 89, mul(C.hair, 1.25)); }
+      }
+      for (const y of [84, 85, 86]) for (const x of [-1, 0]) { const z = M.front(x, y); M.set(x, y, z + 1, mul(C.skin, y === 84 ? 0.93 : 1.0)); }
+      return { cells: M.cells(), V: 1.2 / 97 };
+    },
+
+    // 4. Peg figure: turned on a lathe and painted, like a wooden saint doll but tall and slim
+    peg() {
+      const M = model(), HC = 80.5, HR = 8.6, skin = tn(C.skin, 0.02), hair = tn(C.hair, 0.08), sw = tn(C.sweater, 0.03);
+      const r = (y) => (y < 2 ? 11.2 : y < 58 ? 10.4 - ((y - 2) / 56) * 2.0 : y < 69 ? 3.8 + 4.6 * Math.sqrt(Math.max(0, 1 - ((y - 58) / 11) ** 2)) : 3.8);
+      const paint = (x, y, z) => y < 2 ? tn(C.wood, 0.04)(x, y, z)
+        : y < 7 && z > 1.5 && Math.abs(x) > 1.2 && Math.abs(x) < 8.2 ? C.shoe
+        : y < 30 ? (z > 0 && Math.abs(x) < 0.9 ? mul(C.trousers, 0.55) : tn(C.trousers, 0.03)(x, y, z)) : y < 33 ? mul(C.sweater, 0.78) : y < 67 ? sw(x, y, z)
+        : y < 69 ? (z > 0 && Math.abs(x) < (y - 66) * 0.8 ? C.skin : C.collar) : skin(x, y, z);
+      for (let y = 0; y < 72; y++) { const R = r(y + 0.5); for (let x = -12; x <= 11; x++) for (let z = -12; z <= 11; z++) if ((x + 0.5) ** 2 + (z + 0.5) ** 2 <= R * R) M.set(x, y, z, paint(x + 0.5, y, z + 0.5)); }
+      for (const s of [-1, 1]) {
+        M.tube([[s * 9.7, 35, 1.6, 2.3, 2.9], [s * 8.5, 62, 0.4, 2.7, 3.1]], tn(mul(C.sweater, 0.88), 0.03));
+        M.ell(s * 10.0, 32.6, 2.2, 2.2, 2.9, 2.5, skin);
+      }
+      M.ell(0, HC, 0, HR, HR, HR, skin);
+      M.ell(0, HC, 0, HR + 0.8, HR + 0.8, HR + 0.8, hair, (x, y, z) => y > HC + 5.4 - clamp((3.5 - z) / 7) * 10.5);
+      M.ell(0, HC, 0, HR + 0.6, HR + 0.6, HR + 0.6, hair, (x, y, z) => z > 0.5 && y < HC - 3.7 + (Math.abs(x) / HR) ** 2 * 4.4);
+      for (const x0 of [-4, 2]) for (const y of [82, 83]) for (const x of [x0, x0 + 1]) M.paint(x, y, C.eye);
+      return { cells: M.cells(), V: 1.2 / 90 };
+    },
+
+    // 5. Stained glass: a flat figure three blocks thick, colored panes with dark lead between them, lit from inside
+    glass() {
+      const G = { skin: "#f2cfa2", hair: "#6a3a14", sweater: "#2f6fd0", trousers: "#9a6226", shoe: "#3a2416", collar: "#f6f0e0", lead: "#15100c" };
+      const region = (x, y) => {
+        const ax = Math.abs(x), side = x < 0 ? "l" : "r";
+        const dh = Math.hypot(x, y - 78);
+        if (dh <= 8.6) {
+          if (y > 82.2 - (ax / 8.6) ** 3 * 5.5) return ["hair", G.hair];
+          if (y < 74.4 + (ax / 8.6) ** 2 * 3.2) return ["beard", mul(G.hair, 0.8)];
+          if ((y === 78.5 || y === 79.5) && ax > 2.9 && ax < 4.6) return ["face", G.lead];
+          return ["face", G.skin];
+        }
+        if (y >= 66 && y < 70 && ax < 2.7) return ["neck", G.skin];
+        if (y >= 64.5 && y < 68 && ax < 5.2 && ax >= 2.7) return ["collar" + side, G.collar];
+        if (y >= 62 && y < 67.5 && ax < 13.3 - ((y - 62) / 5.5) ** 2 * 8.5) return ["yoke" + side, G.sweater];
+        if (y >= 40 && y < 62) {
+          const hw = lerp(8.6, 9.5, (y - 40) / 22);
+          if (ax < hw) return ["torso" + Math.floor((y - 40 + ax * 0.7) / 9), G.sweater];
+        }
+        if (y >= 35 && y < 62) {
+          const hw = lerp(8.6, 9.5, clamp((y - 40) / 22)), outer = lerp(12.9, 13.3, (y - 35) / 27);
+          if (ax >= hw && ax < outer) return y < 40.5 ? ["hand" + side, G.skin] : ["arm" + side + Math.floor((y - 40.5) / 11), G.sweater];
+        }
+        if (y >= 4 && y < 40 && ax < lerp(7.0, 8.7, (y - 4) / 36) && ax > 0.01) return ["leg" + side + Math.floor((y - 4) / 12.5), G.trousers];
+        if (y >= 0 && y < 4 && ax > 0.9 && ax < 8.2) return ["shoe" + side, G.shoe];
+        return null;
+      };
+      const M = model(), at = (x, y) => region(x + 0.5, y + 0.5), paneK = (id) => { let h = 7; for (const ch of id) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return 0.8 + ((h % 1000) / 1000) * 0.42; };
+      for (let x = -16; x <= 15; x++) for (let y = 0; y < 90; y++) {
+        const a = at(x, y); if (!a) continue;
+        const R = at(x + 1, y), U = at(x, y + 1), L = at(x - 1, y), D = at(x, y - 1);
+        const lead = !R || !U || !L || !D || R[0] !== a[0] || U[0] !== a[0];
+        const c = lead || a[1] === G.lead ? G.lead : a[1] === G.skin || a[1] === G.collar ? a[1] : mul(a[1], paneK(a[0]));
+        for (let z = -1; z <= 1; z++) M.set(x, y, z, c);
+      }
+      return { cells: M.cells(), V: 1.2 / 87, basic: true };
+    },
+  };
+
+  // 6. Low-poly: smooth faceted shapes (the "higher-res 3D model" idea), in the same colors
+  function lowpoly(THREE) {
+    const g = new THREE.Group(), mat = (c) => new THREE.MeshLambertMaterial({ color: c, flatShading: true });
+    const add = (geo, c, x, y, z, o = {}) => { const m = new THREE.Mesh(geo, mat(c)); m.position.set(x, y, z); if (o.s) m.scale.set(...o.s); if (o.r) m.rotation.set(...o.r); m.castShadow = true; m.receiveShadow = true; g.add(m); return m; };
+    for (const s of [-1, 1]) {
+      add(new THREE.CylinderGeometry(0.05, 0.036, 0.5, 6), C.trousers, s * 0.058, 0.29, 0);
+      add(new THREE.CylinderGeometry(0.036, 0.05, 0.045, 5), C.shoe, s * 0.058, 0.0225, 0.022, { s: [1, 1, 1.9] });
+      add(new THREE.CylinderGeometry(0.036, 0.028, 0.36, 6), mul(C.sweater, 0.94), s * 0.158, 0.765, 0, { r: [0, 0, s * 0.1] });
+      add(new THREE.IcosahedronGeometry(0.031, 0), C.skin, s * 0.178, 0.565, 0.005);
+          }
+    add(new THREE.CylinderGeometry(0.128, 0.098, 0.4, 8), C.sweater, 0, 0.74, 0, { s: [1, 1, 0.62] });
+    add(new THREE.CylinderGeometry(0.1, 0.1, 0.035, 8), mul(C.sweater, 0.8), 0, 0.5575, 0, { s: [1, 1, 0.62] });
+    add(new THREE.CylinderGeometry(0.046, 0.128, 0.05, 8), C.sweater, 0, 0.965, 0, { s: [1, 1, 0.62] });
+    add(new THREE.CylinderGeometry(0.04, 0.046, 0.02, 8), C.collar, 0, 0.998, 0);
+    add(new THREE.CylinderGeometry(0.03, 0.033, 0.05, 6), C.skin, 0, 1.012, 0);
+    // the head: one faceted ball; the hair and beard are the same ball a little bigger, keeping only their faces
+    const HY = 1.098, R = 0.094, ball = new THREE.IcosahedronGeometry(1, 2).toNonIndexed(), P = ball.attributes.position.array;
+    const shell = (keep, k, c) => {
+      const out = [];
+      for (let i = 0; i < P.length; i += 9) {
+        const cx = (P[i] + P[i + 3] + P[i + 6]) / 3, cy = (P[i + 1] + P[i + 4] + P[i + 7]) / 3, cz = (P[i + 2] + P[i + 5] + P[i + 8]) / 3;
+        if (keep(cx, cy, cz)) for (let j = 0; j < 9; j++) out.push(P[i + j]);
+      }
+      const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(out, 3)); geo.computeVertexNormals();
+      add(geo, c, 0, HY, 0, { s: [R * 0.88 * k, R * 1.08 * k, R * 0.96 * k] });
+    };
+    shell(() => true, 1, C.skin);
+    shell((x, y, z) => y > 0.58 - Math.max(0, Math.min(1, (0.15 - z) / 0.75)) * 1.15, 1.07, C.hair);
+    shell((x, y, z) => z > 0.05 && y < -0.42 + x * x * 0.75, 1.05, C.hair);
+    add(new THREE.BoxGeometry(0.017, 0.034, 0.02), mul(C.skin, 0.95), 0, HY + 0.004, 0.09, { r: [-0.2, 0, 0] });
+    for (const s of [-1, 1]) {
+      add(new THREE.BoxGeometry(0.016, 0.02, 0.008), C.eye, s * 0.033, HY + 0.026, 0.084);
+      add(new THREE.BoxGeometry(0.026, 0.007, 0.008), C.hair, s * 0.034, HY + 0.046, 0.083, { r: [0, 0, -s * 0.12] });
+    }
+    return g;
+  }
+
+  /** One of the six, standing at a mark: `{ kit: tall, style: fine }`. */
+  PROPS.tall = function (THREE, { spec }) {
+    const group = new THREE.Group();
+    if (spec.style === "lowpoly") { group.add(lowpoly(THREE)); return { group }; }
+    const b = BUILD[spec.style](WHO[spec.who] || WHO.host), v = new Vox(), xs = b.cells.map((c) => c[0]), zs = b.cells.map((c) => c[2]);
+    for (const [x, y, z, c] of b.cells) v.set(x, y, z, c);
+    const mesh = v.mesh(THREE, b.V, b.basic ? { material: new THREE.MeshBasicMaterial({ color: 0xffffff }) } : {});
+    const inner = new THREE.Group(); inner.add(mesh);
+    inner.position.set(-((Math.min(...xs) + Math.max(...xs) + 1) / 2) * b.V, 0, -((Math.min(...zs) + Math.max(...zs) + 1) / 2) * b.V);
+    for (const [x, y, z, k] of b.shine || []) {                             // his white eye shine (k: how many blocks wide the eye is)
+      const m = new THREE.Mesh(new THREE.BoxGeometry(b.V * 0.36 * k, b.V * 0.36 * k, b.V * 0.06), new THREE.MeshBasicMaterial({ color: "#ffffff" }));
+      m.position.set((x + 0.72 * k) * b.V, (y + 0.72 * k) * b.V, (z + 1.02) * b.V); inner.add(m);
+    }
+    if (b.basic) { const l = new THREE.PointLight("#ffe9c0", 0.35, 1.6, 2); l.position.set(0, 0.7, 0.25); group.add(l); }
+    group.add(inner);
+    return { group };
+  };
+  root.TallStyles = { BUILD, C, WHO };
+
+  // The gallery with a row of marks (l0 … l6) to compare them, and one spot (solo) to look at each alone.
+  if (SETS.gallery) SETS["gallery-lineup"] = function (THREE, scene, opts) {
+    const base = SETS.gallery(THREE, scene, opts);
+    const fill = new THREE.DirectionalLight("#fff0dc", 0.22); fill.position.set(0.5, 3.2, 5); fill.target.position.set(0, 0.6, -1); scene.add(fill, fill.target);
+    const marks = { ...base.marks, solo: { pos: [-0.8, 0, -0.6], face: 0.12 } };
+    for (let i = 0; i < 7; i++) marks["l" + i] = { pos: [-2.7 + i * 0.9, 0, -0.9], face: 0 };
+    return { ...base, marks, solids: [], solidNames: [], shots: { ...base.shots,
+      lineup: { pos: [0, 1.2, 4.5], look: [0, 0.66, -0.9] },
+      solo: { pos: [-0.62, 0.78, 2.0], look: [-0.68, 0.64, -0.6] },
+      face: { pos: [-0.66, 1.07, 0.42], look: [-0.8, 1.04, -0.6] },
+      turn: { pos: [0.75, 1.0, 0.55], look: [-0.8, 0.72, -0.6] } } };
+  };
+  // His church as it is in the kids lessons, with the same row on the sanctuary step.
+  if (SETS["latin-church"]) SETS["church-lineup"] = function (THREE, scene, opts) {
+    const base = SETS["latin-church"](THREE, scene, opts), P = base.marks.priest.pos[1], marks = { ...base.marks };
+    marks.c0 = { pos: [-2.75, P, -1.95], face: 0.15 };
+    Object.assign(marks, { "trio-m": { pos: [-0.72, P, -1.85], face: 0.3 }, "trio-w": { pos: [0.72, P, -1.85], face: -0.3 }, "trio-p": { pos: [0, P, -2.45], face: 0 } });
+    for (let i = 1; i < 7; i++) marks["c" + i] = { pos: [-2.45 + i * 0.78, P, -1.95], face: 0 };
+    return { ...base, marks, shots: { ...base.shots, lineup: { pos: [-0.25, 2.5, 2.7], look: [-0.25, 0.8, -1.95] },
+      trio: { pos: [0, 1.4, 0.75], look: [0, 1.02, -2.1] }, far: { pos: [0.4, 2.1, 4.6], look: [0, 1.1, -2.4] }, pair: { pos: [-0.9, 1.3, 0.5], look: [-1.2, 0.95, -1.95] } } };
+  };
+
+  // Caravaggio light (his wish, Dec 21, 2026): almost no fill, and one strong warm light from high on the left that
+  // comes from one side. His blocks have flat faces, so a head seen straight on is one flat tone: turn the person a
+  // little toward the light (about 0.5) and the camera sees a bright face and a dark side, which is the whole effect.
+  // The soft-edged pool is aimed at heads and chests, so legs and the room fade out. A faint warm bounce from the floor
+  // keeps the dark side's shape. `keep` is how much of the room's own light stays.
+  function drama(THREE, scene, { keep = 0.13, from, at, power = 1.6, angle = 0.5, bounce, dark = "#0a0706" }) {
+    scene.traverse((o) => { if (o.isLight) o.intensity *= o.isPointLight ? 0.7 : keep; });
+    scene.background = new THREE.Color(dark); scene.fog = new THREE.Fog(dark, 7, 18);
+    const key = new THREE.SpotLight("#ffe0b4", power, 16, angle, 0.8, 1.0);
+    key.position.set(...from); key.target.position.set(...at);
+    key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0008; key.shadow.normalBias = 0.012; key.shadow.radius = 2.5;
+    key.shadow.camera.near = 1; key.shadow.camera.far = 14;      // a tight range, or the blocks speckle
+    scene.add(key, key.target);
+    if (bounce) { const b = new THREE.PointLight("#b5602c", 0.5, 4.5, 1.4); b.position.set(...bounce); scene.add(b); }
+  }
+  if (SETS["gallery-lineup"]) SETS["gallery-drama"] = function (THREE, scene, opts) {
+    const base = SETS["gallery-lineup"](THREE, scene, opts);
+    drama(THREE, scene, { keep: 0.2, from: [-3.3, 3.1, 0.8], at: [-0.75, 0.92, -0.65], power: opts.power ?? 1.7, angle: 0.4, bounce: [0.5, 0.25, 0.7] });
+    base.marks["solo-d"] = { pos: [-0.8, 0, -0.6], face: -0.55 };            // turned toward the light
+    return base;
+  };
+  if (SETS["church-lineup"]) SETS["church-drama"] = function (THREE, scene, opts) {
+    const base = SETS["church-lineup"](THREE, scene, opts);
+    drama(THREE, scene, { keep: 0.16, from: [-3.4, 4.2, 1.2], at: [0.1, 1.05, -2.1], power: opts.power ?? 1.85, angle: 0.4, bounce: [0.7, 0.5, -0.9] });
+    return base;
+  };
+})(typeof window !== "undefined" ? window : globalThis);

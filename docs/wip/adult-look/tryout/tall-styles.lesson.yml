@@ -1,0 +1,244 @@
+# TRY-OUT ONLY, not a lesson (docs/wip/adult-look/): tall character styles side by side, in the gallery and in his church.
+# Every group stands in its own copy of the room (a hidden prop still casts its shadow). Made by the notes in README.md.
+title: Tall character styles
+slug: adult-mock-tall-styles
+status: draft
+course: adult-mock
+number: 2
+kits: [adult-mock, latin, tall-styles]
+kicker: Try-out
+images:
+  prodigal: { file: images/prodigal.jpg, credit: "Rembrandt, The Return of the Prodigal Son (about 1668), Hermitage. Wikimedia Commons" }
+stage:
+  set: gallery-lineup
+  cast:
+    dad: { body: man-beard, figure: man-beard-idle, mark: l0, look: { hair: "#2e1c10", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6796", belt: "#2a1a12", shoes: "#4a2c1a" } }
+  props:
+    art: { kit: painting, mark: painting, image: prodigal }
+    p1: { kit: tall, style: blocks, mark: l1 }
+    s1: { kit: tall, style: blocks, mark: solo }
+    p2: { kit: tall, style: double, mark: l2 }
+    s2: { kit: tall, style: double, mark: solo }
+    p3: { kit: tall, style: fine, mark: l3 }
+    s3: { kit: tall, style: fine, mark: solo }
+    p4: { kit: tall, style: peg, mark: l4 }
+    s4: { kit: tall, style: peg, mark: solo }
+    p5: { kit: tall, style: glass, mark: l5 }
+    s5: { kit: tall, style: glass, mark: solo }
+    p6: { kit: tall, style: lowpoly, mark: l6 }
+    s6: { kit: tall, style: lowpoly, mark: solo }
+  away:
+    church:
+      set: church-lineup
+      cast:
+        dad-c: { body: man-beard, figure: man-beard-idle, mark: c0, look: { hair: "#2e1c10", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6796", belt: "#2a1a12", shoes: "#4a2c1a" } }
+      props:
+        c1: { kit: tall, style: blocks, mark: c1 }
+        c2: { kit: tall, style: double, mark: c2 }
+        c3: { kit: tall, style: fine, mark: c3 }
+        c4: { kit: tall, style: peg, mark: c4 }
+        c5: { kit: tall, style: glass, mark: c5 }
+        c6: { kit: tall, style: lowpoly, mark: c6 }
+    altar-0:
+      set: church-lineup
+      cast:
+        t-man: { body: man-beard, figure: man-beard-idle, mark: trio-m, look: { hair: "#2e1c10", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6796", belt: "#2a1a12", shoes: "#4a2c1a" } }
+        t-woman: { body: woman, figure: woman-idle, mark: trio-w, look: { hair: "#4a2a16", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a3a48", belt: "#5a2630", shoes: "#3a2018" } }
+        t-priest: { body: man, figure: priest-idle, mark: trio-p, look: { hair: "#77777c", eyes: "#2a1a10", skin: "#e2b085" } }
+    altar-1:
+      set: church-lineup
+      props:
+        a1-m: { kit: tall, style: blocks, who: host, mark: trio-m }
+        a1-w: { kit: tall, style: blocks, who: woman, mark: trio-w }
+        a1-p: { kit: tall, style: blocks, who: priest, mark: trio-p }
+    adrama-1:
+      set: church-drama
+      props:
+        ad1-m: { kit: tall, style: blocks, who: host, mark: trio-m }
+        ad1-w: { kit: tall, style: blocks, who: woman, mark: trio-w }
+        ad1-p: { kit: tall, style: blocks, who: priest, mark: trio-p }
+    gflat-1:
+      set: gallery-lineup
+      props:
+        gf1-art: { kit: painting, mark: painting, image: prodigal }
+        gf1-host: { kit: tall, style: blocks, mark: solo }
+    gdrama-1:
+      set: gallery-drama
+      props:
+        gd1-art: { kit: painting, mark: painting, image: prodigal, dim: 0.8 }
+        gd1-host: { kit: tall, style: blocks, mark: solo-d }
+    altar-2:
+      set: church-lineup
+      props:
+        a2-m: { kit: tall, style: double, who: host, mark: trio-m }
+        a2-w: { kit: tall, style: double, who: woman, mark: trio-w }
+        a2-p: { kit: tall, style: double, who: priest, mark: trio-p }
+    adrama-2:
+      set: church-drama
+      props:
+        ad2-m: { kit: tall, style: double, who: host, mark: trio-m }
+        ad2-w: { kit: tall, style: double, who: woman, mark: trio-w }
+        ad2-p: { kit: tall, style: double, who: priest, mark: trio-p }
+    gflat-2:
+      set: gallery-lineup
+      props:
+        gf2-art: { kit: painting, mark: painting, image: prodigal }
+        gf2-host: { kit: tall, style: double, mark: solo }
+    gdrama-2:
+      set: gallery-drama
+      props:
+        gd2-art: { kit: painting, mark: painting, image: prodigal, dim: 0.8 }
+        gd2-host: { kit: tall, style: double, mark: solo-d }
+sections:
+  - id: lineup
+    hold: 3
+    cues:
+      - { at: 0.05, camera: lineup, hide: [s1, s2, s3, s4, s5, s6], card: none }
+  - id: solo-1
+    hold: 3
+    cues:
+      - { at: 0.05, camera: solo, hide: [dad, p1, p2, p3, p4, p5, p6, s2, s3, s4, s5, s6], show: s1, card: none }
+  - id: face-1
+    hold: 3
+    cues:
+      - { at: 0.05, camera: face, hide: [dad, p1, p2, p3, p4, p5, p6, s2, s3, s4, s5, s6], show: s1, card: none }
+  - id: turn-1
+    hold: 3
+    cues:
+      - { at: 0.05, camera: turn, hide: [dad, p1, p2, p3, p4, p5, p6, s2, s3, s4, s5, s6], show: s1, card: none }
+  - id: solo-2
+    hold: 3
+    cues:
+      - { at: 0.05, camera: solo, hide: [dad, p1, p2, p3, p4, p5, p6, s1, s3, s4, s5, s6], show: s2, card: none }
+  - id: face-2
+    hold: 3
+    cues:
+      - { at: 0.05, camera: face, hide: [dad, p1, p2, p3, p4, p5, p6, s1, s3, s4, s5, s6], show: s2, card: none }
+  - id: turn-2
+    hold: 3
+    cues:
+      - { at: 0.05, camera: turn, hide: [dad, p1, p2, p3, p4, p5, p6, s1, s3, s4, s5, s6], show: s2, card: none }
+  - id: solo-3
+    hold: 3
+    cues:
+      - { at: 0.05, camera: solo, hide: [dad, p1, p2, p3, p4, p5, p6, s1, s2, s4, s5, s6], show: s3, card: none }
+  - id: face-3
+    hold: 3
+    cues:
+      - { at: 0.05, camera: face, hide: [dad, p1, p2, p3, p4, p5, p6, s1, s2, s4, s5, s6], show: s3, card: none }
+  - id: turn-3
+    hold: 3
+    cues:
+      - { at: 0.05, camera: turn, hide: [dad, p1, p2, p3, p4, p5, p6, s1, s2, s4, s5, s6], show: s3, card: none }
+  - id: solo-4
+    hold: 3
+    cues:
+      - { at: 0.05, camera: solo, hide: [dad, p1, p2, p3, p4, p5, p6, s1, s2, s3, s5, s6], show: s4, card: none }
+  - id: face-4
+    hold: 3
+    cues:
+      - { at: 0.05, camera: face, hide: [dad, p1, p2, p3, p4, p5, p6, s1, s2, s3, s5, s6], show: s4, card: none }
+  - id: turn-4
+    hold: 3
+    cues:
+      - { at: 0.05, camera: turn, hide: [dad, p1, p2, p3, p4, p5, p6, s1, s2, s3, s5, s6], show: s4, card: none }
+  - id: solo-5
+    hold: 3
+    cues:
+      - { at: 0.05, camera: solo, hide: [dad, p1, p2, p3, p4, p5, p6, s1, s2, s3, s4, s6], show: s5, card: none }
+  - id: face-5
+    hold: 3
+    cues:
+      - { at: 0.05, camera: face, hide: [dad, p1, p2, p3, p4, p5, p6, s1, s2, s3, s4, s6], show: s5, card: none }
+  - id: turn-5
+    hold: 3
+    cues:
+      - { at: 0.05, camera: turn, hide: [dad, p1, p2, p3, p4, p5, p6, s1, s2, s3, s4, s6], show: s5, card: none }
+  - id: solo-6
+    hold: 3
+    cues:
+      - { at: 0.05, camera: solo, hide: [dad, p1, p2, p3, p4, p5, p6, s1, s2, s3, s4, s5], show: s6, card: none }
+  - id: face-6
+    hold: 3
+    cues:
+      - { at: 0.05, camera: face, hide: [dad, p1, p2, p3, p4, p5, p6, s1, s2, s3, s4, s5], show: s6, card: none }
+  - id: turn-6
+    hold: 3
+    cues:
+      - { at: 0.05, camera: turn, hide: [dad, p1, p2, p3, p4, p5, p6, s1, s2, s3, s4, s5], show: s6, card: none }
+  - id: church
+    hold: 3
+    cues:
+      - { at: 0.05, go: church, camera: lineup, card: none }
+  - id: trio-0
+    hold: 3
+    cues:
+      - { at: 0.05, go: altar-0, camera: trio, card: none }
+  - id: far-0
+    hold: 3
+    cues:
+      - { at: 0.05, go: altar-0, camera: far, card: none }
+  - id: trio-1
+    hold: 3
+    cues:
+      - { at: 0.05, go: altar-1, camera: trio, card: none }
+  - id: far-1
+    hold: 3
+    cues:
+      - { at: 0.05, go: altar-1, camera: far, card: none }
+  - id: trio-2
+    hold: 3
+    cues:
+      - { at: 0.05, go: altar-2, camera: trio, card: none }
+  - id: far-2
+    hold: 3
+    cues:
+      - { at: 0.05, go: altar-2, camera: far, card: none }
+  - id: fsolo-1
+    hold: 3
+    cues:
+      - { at: 0.05, go: gflat-1, camera: solo, card: none }
+  - id: dsolo-1
+    hold: 3
+    cues:
+      - { at: 0.05, go: gdrama-1, camera: solo, card: none }
+  - id: fface-1
+    hold: 3
+    cues:
+      - { at: 0.05, go: gflat-1, camera: face, card: none }
+  - id: dface-1
+    hold: 3
+    cues:
+      - { at: 0.05, go: gdrama-1, camera: face, card: none }
+  - id: dtrio-1
+    hold: 3
+    cues:
+      - { at: 0.05, go: adrama-1, camera: trio, card: none }
+  - id: dfar-1
+    hold: 3
+    cues:
+      - { at: 0.05, go: adrama-1, camera: far, card: none }
+  - id: fsolo-2
+    hold: 3
+    cues:
+      - { at: 0.05, go: gflat-2, camera: solo, card: none }
+  - id: dsolo-2
+    hold: 3
+    cues:
+      - { at: 0.05, go: gdrama-2, camera: solo, card: none }
+  - id: fface-2
+    hold: 3
+    cues:
+      - { at: 0.05, go: gflat-2, camera: face, card: none }
+  - id: dface-2
+    hold: 3
+    cues:
+      - { at: 0.05, go: gdrama-2, camera: face, card: none }
+  - id: dtrio-2
+    hold: 3
+    cues:
+      - { at: 0.05, go: adrama-2, camera: trio, card: none }
+  - id: dfar-2
+    hold: 3
+    cues:
+      - { at: 0.05, go: adrama-2, camera: far, card: none }
