@@ -120,6 +120,15 @@ export function storyOrder(lessons, id) {
   return lessons.map((l, i) => [l, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([l]) => l);
 }
 
+/** A season's lessons as one course (Dec 21, 2026, his ask: a season card on angelio.org's home opens its own lessons,
+ *  never the Watch & Sing home): the ids of the lessons on that season's shelf, in the shelf's order (newest first,
+ *  then story order). `lessons` is the library's list; hidden ones are left out. */
+export function seasonLessons(lessons, id) {
+  if (!SEASONS[id] || id === "ordinary") return [];
+  const shown = (Array.isArray(lessons) ? lessons : []).filter((l) => l && !l.hidden);
+  return storyOrder([...shown].reverse().filter((l) => matchesSeason(l, id)), id).map((l) => l.id);
+}
+
 /** Getting ready (his pick, Dec 19, 2026): from Dec 17 through Christmas Eve the lessons a child needs before the
  *  feast (what Christmas is, the Vigil, Midnight Mass) are out already, on their own "Christmas is coming!" shelf. */
 export const COMING = { label: "Christmas is coming!", emoji: "⭐", color: "#c99a14", line: "Christmas is almost here! Let's get ready to welcome Jesus.",
