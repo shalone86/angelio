@@ -91,7 +91,7 @@
   // the outcome happens. A build question has one step per piece, each with its own wait. Played straight through
   // (or exported), the clock just runs past every wait, so the video shows the outcomes with no one there.
   /** His pose frames: one <body>-poses.vox per body (Angelio's docs/diorama-poses.md). point (10) is new, for hosts. */
-  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, bless: 7, pour: 7, "hold-wide": 9, "hold-close": 9, "hold-one": 9, "hold-left": 9, cross: 1, "cross-east": 1, "sit-long": 5, "sit-cross": 5 };
+  const POSES = { stand: 1, walk: [2, 3], kneel: 4, sit: 5, wave: 6, reach: 7, peek: 8, hold: 9, point: 10, pray: 4, bless: 7, pour: 7, "hold-wide": 9, "hold-close": 9, "hold-one": 9, "hold-left": 9, cross: 1, "cross-east": 1, "sit-long": 5, "sit-cross": 5, "pray-stand": 1 };
   /** His <body>-poses.vox (Dec 15, 2026): 12 frames, counted from 0 here. stand plays 0 and 1 (his idle); hold is two hands close. */
   const SHEET = { stand: [0, 1], walk: [2, 3], kneel: [4], pray: [4], sit: [5], wave: [6], reach: [7], bless: [7], pour: [7], peek: [8], "hold-wide": [9], "hold-close": [10], hold: [10], "hold-one": [11], point: [0, 1] };
   const HAND = "#00ff00";                                         // his hand voxel in a hold pose: held things sit on it
@@ -109,6 +109,11 @@
     const xs = L[0].map((c) => c[0]), mid = (Math.min(...xs) + Math.max(...xs)) / 2, floor = Math.min(...L[0].map((c) => c[1]));
     if (has(11)) ids["hold-left"] = [L.push(apply(L[0], diff(L[0], L[11]), (c) => [2 * mid - c[0], ...c.slice(1)])) - 1];
     if (has(12)) ids.point = [12];
+    // A tall body (the grown-up host, docs/wip/adult-look) may carry more: 13 and 14 are the walk's in-between frames
+    // (each foot coming through), played stride, through, stride, through; 15 is praying standing up (`pray-stand`).
+    // A body without them walks on his two frames, and stands.
+    if (has(13) && has(14)) ids.walk = [2, 13, 3, 14];
+    if (has(15)) ids["pray-stand"] = [15];
     else if (has(7)) {
       const d = diff(L[0], L[7]), up = d.add.filter((c) => c[1] > floor);
       if (up.length) {
@@ -690,8 +695,10 @@
     const e = String(eyes || "").toLowerCase(); if (!e) return null;
     const topAll = Math.max(...cells.map((c) => c[1]));
     const eyeCells = cells.filter((c) => String(c[3]).toLowerCase() === e && c[1] > topAll - 7 * big);
-    if (!eyeCells.length || eyeCells.length > 4 * big * big) return null;
-    const top = Math.max(...eyeCells.map((c) => c[1])) + 2 * big, neck = top - 3.5 * big, key = (c) => `${c[0]},${c[1]},${c[2]}`;
+    if (!eyeCells.length || eyeCells.length > 4 * big ** 3) return null;   // his two eyes, each two deep; doubled, 8 blocks for each of his
+    // (a head drawn at double detail has eyes two rows high: its neck is half a row lower, so the whole chin row goes with the head)
+    const eyeYs = eyeCells.map((c) => c[1]), top = Math.max(...eyeYs) + 2 * big, doubled = big > 1 && Math.max(...eyeYs) - Math.min(...eyeYs) === big - 1;
+    const neck = top - 3.5 * big - (doubled ? (big - 1) / 2 : 0), key = (c) => `${c[0]},${c[1]},${c[2]}`;
     // a beard hangs a row below the chin: it goes with the head (his note on Jesse), so it never stays behind on the shirt
     const h = String(hair || "").toLowerCase(), isBeard = (c) => h && c[1] > neck - big && c[1] <= neck && String(c[3]).toLowerCase().slice(0, 7) === h;
     const above = new Map(cells.filter((c) => c[1] > neck || isBeard(c)).map((c) => [key(c), c])), inHead = new Set(), todo = eyeCells.map(key).filter((k) => above.has(k));
@@ -735,7 +742,7 @@
       if (!eyeCol) return;
       const topAll = Math.max(...cells.map((c) => c[1])), big = tall > 12 ? 2 : 1, low = (c) => String(c[3]).toLowerCase();
       const ec = cells.filter((c) => low(c) === eyeCol && c[1] > topAll - 7 * big);
-      if (!ec.length || ec.length > 4 * big * big) return;
+      if (!ec.length || ec.length > 4 * big ** 3) return;
       const zf = Math.max(...ec.map((c) => c[2])), front = ec.filter((c) => c[2] === zf).sort((a, b) => a[0] - b[0]), groups = [];
       for (const c of front) { const g = groups[groups.length - 1]; if (g && c[0] - g[g.length - 1][0] <= 1) g.push(c); else groups.push([c]); }
       if (groups.length !== 2) return;
@@ -860,7 +867,7 @@
         // the sign of the cross plays once (0.7 s a touch) from its cue, then he stands
         const step = Math.floor(since / 0.7), sign = !walk && /^cross/.test(poseName) && S_cross(poseName) && step < 4;
         const S = sheetIds, ids = (walk ? S.walk : sign ? [S[poseName][step]] : (!/^cross/.test(poseName) && S[poseName]) || S.stand).filter((k) => extra.sheet[k]);
-        const k = walk ? Math.floor(walk.phase / Math.PI) % ids.length : Math.floor(idle / 0.6) % ids.length;
+        const k = walk ? Math.floor(walk.phase / Math.PI * ids.length / 2) % ids.length : Math.floor(idle / 0.6) % ids.length;   // two steps a turn of the phase, in two frames or four
         const m = extra.sheet[ids[k]] ?? extra.sheet[0] ?? meshes[0];
         all.forEach((x) => { x.visible = false; }); m.visible = true;
         if (m.userData.hand) handSpot.position.set(...m.userData.hand);
@@ -1650,5 +1657,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, walkWay, walkAlong };
+  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, walkWay, walkAlong, sheetFrames, splitHead };
 })(typeof window !== "undefined" ? window : globalThis);

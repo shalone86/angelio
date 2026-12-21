@@ -49,6 +49,42 @@ const sample = {
   claims: [{ says: "Advent gets us ready for two comings.", in: ["comings"], quotes: [{ from: "ccc", cite: "CCC 524", text: "the faithful renew their ardent desire" }] }],
 };
 
+test("3D cast: a poses file with frames 13 to 15 walks on four frames and can pray standing up; his 12 frames are as before", () => {
+  const C = loadCore(), one = (n) => [[0, 0.5 + n, 0, "#111111"]];
+  const tall = C.sheetFrames(Array.from({ length: 16 }, (_, i) => ([0, 2, 3, 4, 5, 12, 13, 14, 15].includes(i) ? one(i) : [])), "#0066ff").ids;
+  assert.deepEqual([...tall.walk], [2, 13, 3, 14]);                       // stride, the foot coming through, stride, the other foot
+  assert.deepEqual([...tall["pray-stand"]], [15]);
+  assert.deepEqual([...tall.point], [12]);
+  const his = C.sheetFrames(Array.from({ length: 12 }, (_, i) => one(i)), "#0066ff").ids;
+  assert.deepEqual([...his.walk], [2, 3]);
+  assert.equal(his["pray-stand"], undefined);                         // the engine shows him standing
+  assert.ok("pray-stand" in C.POSES);
+});
+
+test("3D cast: a doubled head (the grown-up host) turns whole, chin and beard too; his own head splits as before", () => {
+  const C = loadCore(), EYE = "#0066ff", HAIR = "#255359", SKIN = "#cccc99", SHIRT = "#ffcc99";
+  // a little man like his: shirt rows 0 to 3, a beard row in front of the shirt's top, chin, eyes (two deep), hair
+  const man = [];
+  for (let y = 0; y < 4; y++) for (let x = -1; x <= 1; x++) for (let z = -1; z <= 0; z++) man.push([x, y + 0.5, z, SHIRT]);
+  for (let x = -1; x <= 1; x++) man.push([x, 3.5, 1, HAIR]);
+  for (let y = 4; y < 8; y++) for (let x = -1; x <= 1; x++) for (let z = -1; z <= 1; z++)
+    man.push([x, y + 0.5, z, y === 5 && x !== 0 && z >= 0 ? EYE : y >= 6 || z < 0 ? HAIR : SKIN]);
+  const small = C.splitHead(man, EYE, 1, HAIR);
+  assert.equal(small.neck, 4);
+  assert.equal(small.head.length, 3 + 4 * 9);                         // the beard row and the four rows of the head
+  assert.ok(small.body.every((c) => c[3] === SHIRT));
+  // the same man, every block made 2 x 2 x 2 (centers on the half, as his files come in)
+  const twice = man.flatMap(([x, y, z, c]) => [0, 1, 2, 3, 4, 5, 6, 7].map((i) => [2 * x + (i & 1) - 0.5, 2 * (y - 0.5) + ((i >> 1) & 1) + 0.5, 2 * z + ((i >> 2) & 1) - 0.5, c]));
+  const big = C.splitHead(twice, EYE, 2, HAIR);
+  assert.ok(big, "32 eye blocks are still his two eyes");
+  assert.equal(big.neck, 8);
+  assert.equal(big.head.length, 8 * small.head.length);
+  assert.ok(big.body.every((c) => c[3] === SHIRT));
+  // a tall hat on one of his 8-high people (eyes one row high) keeps the neck it had
+  const hat = [...man, ...[8, 9, 10, 11, 12, 13].map((y) => [0, y + 0.5, 0, "#ffffff"])];
+  assert.equal(C.splitHead(hat, EYE, 2, HAIR).neck, 5.5 + 4 - 7);
+});
+
 test("3D lines: each say and recap line, with its choices and its right answer (counted from 1)", () => {
   const lines = threeLines(sample);
   assert.deepEqual(lines.map((l) => l.name), ["intro", "quote", "comings", "comings-recap", "pick", "pick-recap", "remember", "outro"]);

@@ -1,13 +1,14 @@
 # The grown-up look for the Catechism series (try-out)
 
-**Status (Dec 21, 2026):** pictures only. Nothing here is live, in a lesson, or in the tests.
+**Status (Dec 21, 2026):** the host is real cast in the lesson engine (section 5), still a try-out: no lesson uses
+him and his files are not in the workshop. The engine learned three small things for him (a four-frame walk, praying
+standing up, a doubled head that turns whole); his people today are unchanged, and `npm test` checks that.
 **His choices (Dec 21, 2026):** tall style **2, double detail** (his head doubled, a finer body), and **Caravaggio
 light everywhere** in the adult videos. The kids videos don't change. His rule the same day: "AI can make anything as
-long as it looks good", so the host's poses are code-made (section 4).
-**Next step:** he says if the host and his poses are good, or what to change (the .vox files are in `vox/` and
-`vox/poses/`). Then: the host as a real cast member in the engine (walks with `kit/steer.js`, sits, kneels, turns his
-head), on his Drawings checklist with the downloads; the same poses for the priest and the woman; the gallery and the
-light in a real kit; a grown-up card style.
+long as it looks good", so the host's poses are code-made (section 4). Then: "Make him real cast".
+**Next step:** he watches `host-cast.mp4` and says what to change. Then, in the order he picks: the same for the
+priest and the woman; the host on his Drawings checklist with the downloads; the gallery and the light in a real kit;
+a grown-up card style; a first real adult lesson (confession).
 Not on the master roadmap yet (picoparish ROADMAP.md has no line for catholiccourses.org).
 
 For catholiccourses.org: the kids videos stay as they are; the adult-only topics (confession, marriage…) get this look.
@@ -48,8 +49,27 @@ toward the light, so the camera sees a bright face and a dark side.
 
 - **Does:** stand, idle, walk (4 frames), kneel, sit, point, point up, pray. Either hand (`flip`). The head is a
   separate piece, so it bows and turns. Sit fits any seat height (the bench here is 0.33). Each pose is also a .vox.
-- **Doesn't:** he isn't a cast member yet: these are still pictures of a prop, so no walking along a path, no
-  talking, no blinking. No wave, hold or peek. Only the host: the priest and the woman still just stand.
+- **Doesn't:** no wave, hold or peek. Only the host: the priest and the woman still just stand.
+
+## 5. The host as real cast
+
+He is one of the engine's people now: a lesson says `host: { walk: seat }`, `host: { pose: sit }`,
+`host: { head: left }`, the same words as for his people today.
+
+![Stills from the clip](host-cast.jpg)
+
+![The clip, small](host-cast.gif)
+
+The clip itself: `host-cast.mp4` (30 seconds, no sound).
+
+- **Does:** walks (the engine's shared route code, round the bench and the pews), four walk frames; points; sits
+  down with his feet staying put; kneels; prays standing up (`pose: pray-stand`, new); turns, lifts and bows his
+  head, beard and all; blinks; the eye shine. His files are his usual layout: `vox/cast/tall-host-idle.vox` and
+  `tall-host-poses.vox` (16 frames).
+- **Doesn't:** he turns on the spot in one frame, like his people today (a cut hides it here). No idle bob: a
+  grown-up stands still, his head sways a little. No wave, hold or peek yet (he stands). His walk needs
+  `speed: 0.62` so his feet don't slide. The poses file doesn't open as an animation in MagicaVoxel yet (the
+  single poses in `vox/poses/` do). Not on his Drawings checklist, the Diorama or the stickers: he is a try-out.
 
 ## Earlier: the gallery with a real painting
 
@@ -76,7 +96,12 @@ The poses: copy `tryout/host-poses.lesson.yml` to `workshop/courses/adult-mock/0
 Fast check without the studio: `node tryout/pose-shot.cjs out.png "light=flat&poses=kneel,kneel,kneel&faces=0,0.75,1.57"`
 (2 seconds). The sheet and the walk film: `sh tryout/pose-pictures.sh <out>`, then `python3 tryout/pose-sheets.py <out> docs/wip/adult-look`.
 
+The cast clip (section 5): `node tryout/tall-cast.mjs` (his two files), `tryout/cast-install.sh` (puts the whole
+try-out into the workshop; `cast-install.sh out` takes it out again), start the studio, then
+`sh tryout/cast-film.sh <out>` (10 minutes). Stills at any second: `node tryout/cast-shots.cjs <out> 3,10.6`.
+
 The .vox files: `node docs/wip/adult-look/tryout/tall-vox.mjs` (run from anywhere; needs nothing running).
 
-Don't commit steps 1 and 2: `workshop/test/three.test.js` plays every lesson in `courses/`.
+Don't commit steps 1 and 2 (or what `cast-install.sh` copies): `workshop/test/three.test.js` plays every lesson in
+`courses/`, and `tools/lesson3d-sync.mjs` would send the try-out kits to Watch & Sing.
 (The first try, one painting scene: `tryout/lesson.yml` and `tryout/shots.cjs`, same steps.)
