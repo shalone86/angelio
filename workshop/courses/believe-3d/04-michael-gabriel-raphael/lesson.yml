@@ -184,6 +184,7 @@ sections:
       his secret. I am the angel Raphael! Raphael reminds us that God takes care of us when we travel, and when we
       are sick.
     cues:
+      - { at: 0, traveler: { head: left }, raphael: { head: left } }
       - { at: A friendly traveler, tobias: { head: right } }
       - { at: I am the angel, hide: traveler, show: raphael, tobias: wave }
 
