@@ -5,7 +5,7 @@
 import * as P from "/letters/js/phonics.js";
 import { makeLexicon, pieces, sentences, LEVELS, MAX_LEVEL } from "/js/fluency-words.js";
 import { cleanFluency, sampleFor } from "/js/fluency-content.js";
-import { activeKid, safeBack } from "/js/kids.js";
+import { activeKid, safeBack, faceHtml } from "/js/kids.js";
 import * as St from "./state.js";
 import * as Snd from "./sound.js";
 
@@ -133,7 +133,7 @@ const who = () => { try { return activeKid(store); } catch { return null; } };
 function renderWho() {
   const el = document.getElementById("who"), k = who();
   el.hidden = !k;
-  if (k) { el.innerHTML = `<span class="face" style="--kc:${esc(k.color)}" aria-hidden="true">${esc(k.face)}</span>${esc(k.name || "Friend")}`; el.setAttribute("aria-label", `Reading for ${k.name || "Friend"}. Change who is reading`); }
+  if (k) { el.innerHTML = `<span class="face" style="--kc:${esc(k.color)}" aria-hidden="true">${faceHtml(k.face)}</span>${esc(k.name || "Friend")}`; el.setAttribute("aria-label", `Reading for ${k.name || "Friend"}. Change who is reading`); }
 }
 const levelOf = (n) => LEVELS.find((l) => l.id === n);
 

@@ -22,7 +22,7 @@
 //   today:v1          `done` (day → tracks) unioned per day; the rest (grade, plans, custom, last) from the newer side.
 //   jessetree:v1      same year: `opened` unioned, `placed` per ornament (newer side first); another year: the newer side whole.
 //   anything else (angelio:world, unknown kid keys)  the whole key from the newer side.
-import { isKidKey, FACES, COLORS, GRADES } from "./kids.js";
+import { isKidKey, ALL_FACES, COLORS, GRADES } from "./kids.js";
 
 export const DOC_VERSION = 1;
 export const MAX_KEYS = 200;
@@ -349,11 +349,12 @@ export function cleanDoc(d, now = Date.now()) {
   }
   if (bytes > MAX_DOC_BYTES) return bad("That's too much to sync at once.");
   const isName = { includes: (v) => typeof v === "string" && v.length <= 20 && !/[\u0000-\u001f\u007f<>]/.test(v) };
-  const allowed = { name: isName, face: FACES, color: COLORS, grade: GRADES, mathGrade: GRADES };
+  const allowed = { name: isName, face: ALL_FACES, color: COLORS, grade: GRADES, mathGrade: GRADES };
   for (const f of PROFILE) {
     const r = d.profile?.[f];
     if (r === undefined) continue;
     if (f === "name" && isObj(r) && !isName.includes(r.v)) continue; // an odd name is left behind, not the whole sync
+    if (f === "face" && isObj(r) && typeof r.v === "string" && !allowed.face.includes(r.v)) continue; // so is a face this copy doesn't know (a newer look)
     if (!isObj(r) || !allowed[f].includes(r.v) || !Number.isFinite(r.t)) return bad(msg);
     out.profile[f] = { v: r.v, t: Math.min(tOf(r.t), cap) };
   }

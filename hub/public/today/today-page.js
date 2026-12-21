@@ -1,7 +1,7 @@
 // Today's Lesson (angelio.org/today/): a few short stages from different apps for the kid's grade, one plan for language and
 // one for math. Each app's own js/today.js says which stages it has for a grade and which are done; the picking rules, the
 // grade table and the running plan live in /js/today.js (a copy of kit/today.js). The apps do the playing.
-import { FACES, GRADES, gradeName, activeKid, updateKid } from "/js/kids.js";
+import { FACES, GRADES, gradeName, activeKid, updateKid, faceHtml } from "/js/kids.js";
 import {
   TODAY_APPS, TRACKS, appsFor, startPlan, stageHref, readPlan, endToday, gradeOf, saveGrade, doneToday, recordDone, doneLine, dateKey,
   readSaved, savePlan, progressOf, stepKey,
@@ -94,7 +94,7 @@ async function home() {
   const shown = Object.values(info).filter((v) => v.state !== "empty");
   const allDone = shown.length > 0 && shown.every((v) => v.state === "done");
   const who = kid ? `<a class="who" href="/kids/?back=${encodeURIComponent("/today/")}" aria-label="Who's playing? Now playing: ${esc(kid.name || "a kid")}">
-      <span class="face" style="--kc:${esc(kid.color)}" aria-hidden="true">${esc(kid.face)}</span>
+      <span class="face" style="--kc:${esc(kid.color)}" aria-hidden="true">${faceHtml(kid.face)}</span>
       <span class="hi">${kid.name ? `Hi, ${esc(kid.name)}!` : "Hi there!"}</span></a>` : `<p class="who"><span class="face" aria-hidden="true">${FACES[0]}</span><span class="hi">Hi there!</span></p>`;
   // A tip for grown-ups, a few times only: an app moved a kid up a grade, and they may want to pick the lessons instead.
   const upTrack = Object.keys(TRACKS).find((t) => info[t].fresh && info[t].plan?.steps.some((s) => s.why?.kind === "next"));
