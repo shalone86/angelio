@@ -61,21 +61,21 @@ stage:
       # "Let the children come to me": Jesus with children by the sea
       set: galilee
       cast:
-        jesus:  { body: man-beard, figure: jesus-idle, mark: walk-1, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        boy:    { body: child, figure: manna-boy-idle, mark: walk-2, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080" } }
+        jesus:  { body: man-beard, figure: jesus-bless, mark: walk-1, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        boy:    { body: child, figure: samuel-idle, mark: walk-2, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080" } }   # not the manna boy: his manna did not move with him (his note)
         girl:   { body: child-girl, figure: manna-girl-idle, mark: walk-3, look: { hair: "#141014", eyes: "#2a1a10", skin: "#b08a5a" } }
         mother: { body: woman, figure: manna-idle, mark: walk-4, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
     teach:
       # Jesus teaching the crowd on the hillside
       set: galilee
       cast:
-        jesus-t: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        jesus-t: { body: man-beard, figure: jesus-teach, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         c1:  { body: man-beard, figure: manna-father-idle, mark: c1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
         c2:  { body: woman, figure: manna-idle, mark: c2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
         c3:  { body: man-beard, figure: shepherd-idle, mark: c3, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         c4:  { body: woman, figure: ruth-idle, mark: c4, look: { hair: "#2e1c10", eyes: "#2a1a10", skin: "#d8b080" } }
         c5:  { body: man-beard, figure: old-man-idle, mark: c5, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
-        c6:  { body: child, figure: manna-boy-idle, mark: c6, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080" } }
+        c6:  { body: child, figure: samuel-idle, mark: c6, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080" } }
         c7:  { body: woman, figure: naomi-idle, mark: c7, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#d8a878" } }
         c8:  { body: man-beard, figure: joseph-idle, mark: c8, recolor: { "#3f6b4a": "#7a5a3a", "#b8863b": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
         c9:  { body: child-girl, figure: manna-girl-idle, mark: c9, look: { hair: "#141014", eyes: "#2a1a10", skin: "#c89060" } }
@@ -117,7 +117,7 @@ sections:
 
   - id: explain-1
     say: >-
-      Nobody can see God. But on the first Christmas, people could see him, and hold him, and hear him cry! Jesus
+      Nobody can see God. But on the first Christmas, people could see him, and hold him, and hear him coo! Jesus
       is truly God, and he became truly man, with a real body and a real family. He did not stop being God. We
       call this the Incarnation. But why did God do it? There are four big reasons.
     cues:
@@ -217,7 +217,8 @@ sections:
       even people nobody else liked. He forgave people who hurt him. And he told us, love one another as I have
       loved you. When we want to know what is good, we look at Jesus and do what he did.
     cues:
-      - { at: 0, camera: crowd }
+      # people who only stand get a standing pose, each a different one (his note); those holding things stay as they are
+      - { at: 0, camera: crowd, c5: hands-back, c8: arms-crossed, c10: think, c7: hands-back, c6: arms-crossed }
       - { at: And he told us, camera: jesus }
 
   - id: model

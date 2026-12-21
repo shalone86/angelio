@@ -5,7 +5,7 @@ what exists. Made by `node tools/asset-list.mjs` (don't edit by hand); the Studi
 (angelio.org/studio/assets/). Each line: `slug`: name (how it's made; where it's used). "Not made yet" means a game or
 lesson wants it and uses a stand-in until it's made.
 
-## Characters (676)
+## Characters (678)
 
 - `abbot-idle`: The visiting abbot, standing (not made yet; Monastery Porter)
 - `abbot-walk`: The visiting abbot, walking (not made yet; Monastery Porter)
@@ -261,11 +261,13 @@ lesson wants it and uses a stand-in until it's made.
 - `jesus-and-peter`: Jesus and peter (pixel art; not used yet)
 - `jesus-ascension`: Jesus ascension (pixel art; not used yet)
 - `jesus-ascension-grace-down`: Jesus ascension grace down (pixel art; not used yet)
+- `jesus-bless`: Jesus blessing (voxel variation; Lesson: Why Did God Become Man? (believe-3d))
 - `jesus-crucified`: Jesus on the cross (bruised) (voxel variation; Sticker World, Voxel Diorama)
 - `jesus-idle`: Jesus (voxel variation; Lesson: What Is Advent? (celebrate), Lesson: What Is Christmas? (celebrate), Lesson: What Is Epiphany? (celebrate-3d), Lesson: What Is Theophany? (celebrate-3d), Lesson: What Is the Trinity? (believe-3d), Lesson: Why Did God Become Man? (believe-3d), Voxel Diorama)
 - `jesus-risen`: Risen Jesus (not made yet; Sticker World, Voxel Diorama)
 - `jesus-risen-idle`: Jesus risen (all white) (voxel variation; not used yet)
 - `jesus-risen-orans`: Jesus risen, arms out (voxel variation; Lesson: The Story of Salvation, from Adam to Jesus (believe-3d), Lesson: What Is Advent? (celebrate-3d), Lesson: Why Did God Become Man? (believe-3d), Voxel Diorama)
+- `jesus-teach`: Jesus teaching (voxel variation; Lesson: Why Did God Become Man? (believe-3d))
 - `john-baptist-idle`: John the Baptist (voxel variation; Lesson: What Is Epiphany? (celebrate-3d), Lesson: What Is Theophany? (celebrate-3d), Lesson: What Is the Trinity? (believe-3d))
 - `john-the-baptist-point`: John the baptist point (not made yet; Lesson: What Is Advent? (celebrate), Lesson: What Is Christmas? (celebrate))
 - `joseph-asleep`: Joseph asleep (lying down) (voxel variation; Lesson: The Days After Christmas (celebrate-3d))
@@ -321,7 +323,7 @@ lesson wants it and uses a stand-in until it's made.
 - `man-sit`: Man, sitting in a pew (not made yet; Mass Usher, Voxel Diorama)
 - `man-walk`: Man, walking (his voxel model; Bell Tower, Candle Rack, Garden Givers, Lesson: Who Is God? (believe), Mass Usher, Procession!, Saints Match, Sticker World)
 - `man-walk-cycle`: Man Walk Cycle (pixel art; not used yet)
-- `manna-boy-idle`: Boy with a bowl of manna (voxel variation; Lesson: The Story of Salvation, from Adam to Jesus (believe-3d), Lesson: Why Did God Become Man? (believe-3d))
+- `manna-boy-idle`: Boy with a bowl of manna (voxel variation; Lesson: The Story of Salvation, from Adam to Jesus (believe-3d))
 - `manna-father-idle`: Father gathering manna (voxel variation; Lesson: The Story of Salvation, from Adam to Jesus (believe-3d), Lesson: Why Did God Become Man? (believe-3d))
 - `manna-girl-idle`: Girl with a basket of manna (voxel variation; Lesson: The Days After Christmas (celebrate-3d), Lesson: The Story of Salvation, from Adam to Jesus (believe-3d), Lesson: Who Is Saint Nicholas? (celebrate-3d), Lesson: Why Did God Become Man? (believe-3d))
 - `manna-idle`: Gathering manna (voxel variation; Lesson: The Story of Salvation, from Adam to Jesus (believe-3d), Lesson: Why Did God Become Man? (believe-3d))
@@ -529,7 +531,7 @@ lesson wants it and uses a stand-in until it's made.
 - `saint-vladimir-idle`: St. Vladimir (voxel variation; Saints Match)
 - `saint-zita-idle`: St. Zita (voxel variation; Convent Kitchen)
 - `saintly-priest-idle`: Saintly priest idle (pixel art; not used yet)
-- `samuel-idle`: Samuel in his little robe (voxel variation; Lesson: The Days After Christmas (celebrate-3d), Lesson: Who Is Saint Nicholas? (celebrate-3d))
+- `samuel-idle`: Samuel in his little robe (voxel variation; Lesson: The Days After Christmas (celebrate-3d), Lesson: Who Is Saint Nicholas? (celebrate-3d), Lesson: Why Did God Become Man? (believe-3d))
 - `server-candle-idle`: Altar server with candle, standing (his voxel model; Candle Rack, Lesson: What Is Midnight Mass? (celebrate-3d), Mass Usher, Procession!, Sticker World, Voxel Diorama)
 - `server-candle-walk`: Altar server with candle, walking (his voxel model; Candle Rack, Mass Usher, Procession!)
 - `server-cross-idle`: Altar server with cross, standing (his voxel model; Candle Rack, Mass Usher, Procession!, Sticker World, Voxel Diorama)

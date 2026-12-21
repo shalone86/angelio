@@ -133,6 +133,8 @@ frames are matched by the head drop, not by position.
 | `angel-idle` | his woman in white with a gold sash and two wings behind the shoulders (shifted 1 right) |
 | `joseph-asleep` | his Joseph turned 90 degrees, lying on his back (`lying()`). **His rule for every sleeper (picked Dec 20, 2026): only the front.** Everything behind the chest is deleted, so the body lies flat; the front is exactly his standing front; nothing is moved forward and nothing is added |
 | `mary-asleep` | his Mary lying down the same way (`lying(mary_idle)`), for the camp on the road to Egypt (his note, Dec 19, 2026) |
+| `jesus-bless` | Jesus with his right hand raised in blessing (forearm forward, hand up), bobbing with the idle (his ask, Dec 21, 2026) |
+| `jesus-teach` | Jesus teaching: right hand up beside him, left hand held out (his ask, Dec 21, 2026) |
 | `jesus-risen-idle` | his Jesus all in white, for Easter (his note, Dec 20, 2026) |
 | `jesus-risen-orans` | the risen Jesus with his arms straight out (his arms-out prayer pose), bobbing with the idle (his ask, Dec 21, 2026) |
 | `jesus-crucified`, `thief-crucified`, `thief-beard-crucified` | on the cross: his man in his own "arms straight out" prayer pose, the body skin color with one strip of cloth; Jesus has red hands and feet and his halo (`crucified()`; his note, Dec 20) |

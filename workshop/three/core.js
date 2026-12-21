@@ -228,7 +228,7 @@
     for (const c of cues) for (const name of castNames) {
       const v = c[name];
       const p = typeof v === "string" ? v : v && typeof v === "object" ? v.pose : null;
-      if (p && !(p in POSES)) throw new Error(`"${name}: ${p}" in section "${c.from}": the poses are ${Object.keys(POSES).join(", ")}.`);
+      if (p && !(p in POSES) && !(p in MADE)) throw new Error(`"${name}: ${p}" in section "${c.from}": the poses are ${[...Object.keys(POSES), ...Object.keys(MADE)].join(", ")}.`);   // the made standing poses are cues too (they were refused here)
     }
     cues.sort((a, b) => a.t - b.t);
     return { lesson, sections, cues, asks, duration: t, recapAt };

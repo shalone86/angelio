@@ -405,28 +405,28 @@
     if (recapOn && RECAPS.length) {
       const k = smooth((t - TL.recapAt) / 0.5) * (1 - smooth((t - TL.duration + 1.0) / 0.8));
       const last = RECAPS[RECAPS.length - 1], learned = t >= last.t1;
-      let pw = Math.min(W * (learned ? 0.5 : 0.44), learned ? 600 : 500); const py = 28;
-      let fs = 22, lines, total;
+      const pw = Math.min(W * (learned ? 0.5 : 0.44), learned ? 600 : 500), py = 28;
+      let fs = 22, lines, total; const small = () => fs < 14, gap = () => (small() ? 7 : 16), head = () => (small() ? 56 : 76);
       const measure = () => {
         lines = RECAPS.map((r) => {
           c.font = `800 ${fs}px ${FONT_T}`; const q = wrapText(c, r.q, pw - 124);
           c.font = `900 ${fs}px ${FONT_T}`; const ans = wrapText(c, r.choices.find((x) => x.right).text, pw - 124);
-          return { r, q, ans, h: (q.length + ans.length) * fs * 1.25 + 16 };
+          return { r, q, ans, h: (q.length + ans.length) * fs * 1.25 + gap() };
         });
-        total = 76 + lines.reduce((s, l) => s + l.h, 0) + 18;
+        total = head() + lines.reduce((s, l) => s + l.h, 0) + 18;
       };
       measure();
       while (total > H - 150 && fs > 14) { fs -= 1; measure(); }
-      // a small screen with five questions still ran past the bottom (his note): widen the card, then shrink the words
-      while (total > H - 44 && pw < W - 56) { pw = Math.min(W - 56, pw + 40); measure(); }
-      while (total > H - 44 && fs > 10) { fs -= 1; measure(); }
+      // a small screen with five questions ran past the bottom (his note): shrink the words and the gaps further. The
+      // card is never widened: that covered the question and its answers on the right (his note, Dec 21).
+      while (total > H - 44 && fs > 9) { fs -= 1; measure(); }
       const px = learned ? (W - pw) / 2 : 28;
       c.globalAlpha = k;
       c.fillStyle = "rgba(10,5,20,0.3)"; rr(c, px + 3, py + 6, pw, total, 20); c.fill();
       c.fillStyle = CREAM; rr(c, px, py, pw, total, 20); c.fill();
       c.fillStyle = "#e58fb5"; c.fillRect(px, py + 22, 6, total - 44);
-      c.fillStyle = VIOLET; c.font = `800 34px ${FONT_D}`; c.fillText(learned ? "What we learned" : "Let's remember", px + 30, py + 50);
-      let y = py + 76;
+      c.fillStyle = VIOLET; c.font = `800 ${small() ? 24 : 34}px ${FONT_D}`; c.fillText(learned ? "What we learned" : "Let's remember", px + 30, py + (small() ? 38 : 50));
+      let y = py + head();
       lines.forEach((l, i) => {
         const r = l.r, s = r.steps[0], shown = t >= s.autoAt, now = st.section.id === r.section, ahead = t < r.t0;
         c.globalAlpha = k * (ahead ? 0.45 : 1);

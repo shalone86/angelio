@@ -106,3 +106,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A held thing keeps its length on every idle frame: move the whole thing with the hand, never clamp one end to the ground (David's staff stretched) (Dec 21).
 - **Fidgets stay small (Dec 21, 2026):** glances only sparingly, "to not distract"; breathing, leaning and hair at the lowest strength (0.4). No hand on hip, no hands together in front, no random pose changes: a standing pose is set by a cue.
 - **Standing poses, mixed (his wish, Dec 21, 2026):** in new videos, give people who are just standing a pose cue when it fits (`pockets`, `hands-back`, `arms-crossed`, `think`), picked differently for each: "I don't want every idling background character doing exactly the same thing." Not everyone, not all the same one, never the speaker's hands mid-gesture; plain standing stays in the mix. Pockets: trousers only.
+- The baby Jesus coos; we do not say he cried (Dec 21).
+- Jesus blessing someone uses `jesus-bless`; Jesus teaching a crowd uses `jesus-teach` (one-arm poses: `arms()` in `tools/char-variation.py`) (Dec 21).
+- The manna boy (`manna-boy-idle`) holds manna that does not move with him: for a plain biblical boy use `samuel-idle` (Dec 21).
+- The "Let's remember" card is never widened (it covered the question and answers); on a small screen only the words and gaps shrink (Dec 21).

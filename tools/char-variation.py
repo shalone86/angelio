@@ -1950,6 +1950,46 @@ def pray(frames, how):
     return [[(x - min(lo, 0), y - min(ly, 0), z, c) for x, y, z, c in f] for f in out]
 
 
+ONE_ARM = {  # one arm at a time, as (dx out from the shoulder, dy, dz) for the shoulder sleeve, the lower sleeve and the hand
+    "bless": [(0, 0, 0), (0, -1, 0), (0, -1, 1)],        # forearm forward at the shoulder, the hand raised above it (a blessing)
+    "teach": [(0, 0, 0), (1, 0, 0), (1, 0, 1)],          # elbow out, the hand up beside the head (speaking to a crowd)
+    "offer": [(0, 0, 0), (0, -1, 0), (0, -2, 0)],        # the arm held out forward, the hand open
+}
+
+
+def arms(frames, right=None, left=None):
+    """One arm (or both) put in a ONE_ARM pose, the other left as it is. Like pray(): each arm stays his 3 voxels (2 of
+    sleeve and a hand) and is moved on every frame from that frame's own shoulder, so it goes up and down with the idle.
+    right is his right arm (the low-x side, where his one-hand hold is)."""
+    out = []
+    tall = max(frames, key=lambda f: head_at(f)[0])          # the raised hand keeps its place under the head on the low frame too
+    ttop = head_at(tall)[0]
+    drop = ttop - (min(z for x, y, z, c in tall if c == SKIN and z < ttop - 3) + 2)
+    for f in frames:
+        v = {(x, y, z): c for x, y, z, c in f}
+        top = head_at(f)[0]
+        hands = sorted((x, y, z) for (x, y, z), c in v.items() if c == SKIN and z < top - 3)
+        xs = [x for x, _, _ in hands]
+        for side, hx, how in ((1, max(xs), left), (-1, min(xs), right)):
+            if not how: continue
+            hx, hy, hz = min((h for h in hands if h[0] == hx), key=lambda h: h[2])
+            arm = [(hx, hy, hz + 2), (hx, hy, hz + 1), (hx, hy, hz)]
+            cols = [v.pop(a) for a in arm]
+            sx, sy, sz = hx, hy, top - drop
+            for i, d in enumerate(ONE_ARM[how]): v[(sx + side * d[0], sy + d[1], sz + d[2])] = cols[i] if i < 2 else SKIN
+        out.append([(*k, c) for k, c in v.items()])
+    lo = min(min(x for x, _, _, _ in f) for f in out)
+    ly = min(min(y for _, y, _, _ in f) for f in out)
+    return [[(x - min(lo, 0), y - min(ly, 0), z, c) for x, y, z, c in f] for f in out]
+
+
+def jesus_posed(right, left=None):
+    """Jesus (his jesus-idle) with an arm pose: blessing (right hand raised in front) or teaching (right hand up beside
+    him, left hand held out), his asks on Why Did God Become Man?, Dec 21, 2026."""
+    h, k, p, f = clergy(["#9a2a2a", "#9a2a2a", "#2f5fae", "#2f5fae"], "#c9a640", beard=True)
+    return h, k, p, put_hat(arms(f, right, left), "halo")
+
+
 HIS_PRAYER = {"raised": 1, "out": 2, "up-front": 3, "forward": 0}  # his man-pray.vox (Dec 18): one pose per model
 
 
@@ -2278,7 +2318,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "nun-marker-walk": lambda: nun("#eeeeee", HAIR, DRESS, BELT, pose="walk"),
           "monk-marker-walk": lambda: monk(DRESS, DRESS, BELT, pose="walk"),
           # the mayor visiting Monastery Porter: his man (markers kept, the game dresses him) in a top hat
-          "jesus-idle": jesus_idle,
+          "jesus-idle": jesus_idle, "jesus-bless": lambda: jesus_posed("bless"), "jesus-teach": lambda: jesus_posed("teach", "offer"),
           "mayor-idle": lambda: with_hat(lambda: read("man-idle"), "top-hat"),
           "mayor-walk": lambda: with_hat(lambda: read("man-walk"), "top-hat"),
           "joseph-idle": joseph_idle,

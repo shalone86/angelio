@@ -932,6 +932,8 @@ export const CHECKLISTS = [
       { slug: "child-girl-asleep", label: "Girl asleep (lying down)", size: [16, 24], download: "variation:child-girl-asleep" },
       { slug: "mary-asleep", label: "Mary asleep (lying down)", size: [16, 24], download: "variation:mary-asleep" },
       { slug: "jesus-idle", label: "Jesus", size: [16, 24], download: "variation:jesus-idle", note: "The everyday Jesus of the lessons. Risen: the two below. On the cross, bruised: Jesus on the cross." },
+      { slug: "jesus-bless", label: "Jesus blessing", size: [16, 24], download: "variation:jesus-bless" },
+      { slug: "jesus-teach", label: "Jesus teaching", size: [16, 24], download: "variation:jesus-teach" },
       { slug: "jesus-risen-idle", label: "Jesus risen (all white)", size: [16, 24], download: "variation:jesus-risen-idle" },
       { slug: "jesus-risen-orans", label: "Jesus risen, arms out", size: [16, 24], download: "variation:jesus-risen-orans" },
       { slug: "jesus-crucified", label: "Jesus on the cross (bruised)", size: [16, 24], download: "variation:jesus-crucified" },
