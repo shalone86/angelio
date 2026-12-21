@@ -729,7 +729,7 @@ lesson wants it and uses a stand-in until it's made.
 - `squirrel-idle`: Squirrel, sitting (built in code; Garden Givers)
 - `squirrel-walk`: Squirrel, scampering (built in code; Garden Givers)
 
-## Props (457)
+## Props (458)
 
 - `advent-wreath`: Advent wreath (built in code, SVG; Lesson: What Is Advent? (celebrate), Lesson: What Is Advent? (celebrate-3d), Monastery Porter, Regroup, Sticker World, Voxel Diorama)
 - `agnus-dei`: Lamb of God (SVG; Regroup, Sticker World)
@@ -1064,6 +1064,7 @@ lesson wants it and uses a stand-in until it's made.
 - `monstrance`: Monstrance (SVG; Mass Usher, Regroup, Sticker World)
 - `nativity-gifts`: Nativity gifts (built in code; Lesson: What Is Christmas? (celebrate-3d))
 - `nicholas-gold`: Nicholas gold (built in code; Lesson: Who Is Saint Nicholas? (celebrate-3d))
+- `nicholas-shoes`: Nicholas shoes (built in code; Lesson: Who Is Saint Nicholas? (celebrate-3d))
 - `night-star`: Night star (built in code; Lesson: The Days After Christmas (celebrate-3d), Lesson: What Is Advent? (celebrate-3d), Lesson: What Is Christmas? (celebrate-3d), Lesson: What Is Epiphany? (celebrate-3d), Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is Philip's Fast? (celebrate-3d), Lesson: What Is the Christmas Vigil? (celebrate-3d), Lesson: Who Is Saint Nicholas? (celebrate-3d))
 - `parish-van`: Parish van (pixel art; not used yet)
 - `paschal-candle`: Easter candle (SVG; Lesson: Is Easter Pagan? (celebrate), Monastery Porter, Sticker World, Voxel Diorama)

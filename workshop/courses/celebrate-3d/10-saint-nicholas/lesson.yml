@@ -34,6 +34,7 @@ stage:
     home-star: { kit: night-star, mark: window }
     icon:      { kit: picture-frame, mark: icon, image: nativity }
     board:     { kit: chalkboard, mark: board, title: Saint Nicholas, hidden: true }
+    shoes:     { kit: nicholas-shoes, mark: window-floor }   # the child's shoes, left out for December 6 (his note, Dec 21)
   touch: [[nick, the wall], [nick, gold], [nick-ch, the tetrapod]]   # he stands outside, at the window
   away:                       # whole scenes the lesson cuts to (`go:`), and back (`go: home`)
     church:
@@ -139,18 +140,25 @@ sections:
       - { at: Jesus taught us, camera: window }
 
   # 3. December 6 and Santa Claus
+  - id: shoes
+    say: >-
+      The feast of Saint Nicholas is December sixth. The night before, children in many countries leave their shoes
+      out. In the morning, they find little treats inside, like coins, oranges, and sweets!
+    cues:
+      - { at: 0, go: home, camera: dad, kid: { head: up-left } }
+      - { at: leave their shoes, camera: window-floor }
+      - { at: In the morning, light: shoes.treats }
+
   - id: santa
     say: >-
-      The feast of Saint Nicholas is December sixth. In some countries, children find little gifts that day. And the
-      name Santa Claus comes from Saint Nicholas! True or false? The name Santa Claus comes from Saint Nicholas.
+      And the name Santa Claus comes from Saint Nicholas! True or false? The name Santa Claus comes from Saint Nicholas.
     ask:
       choose: ["True", "False"]
       answer: 1
       q: "True or false? The name Santa Claus comes from Saint Nicholas."
       recap: { say: "True or false? The name Santa Claus comes from Saint Nicholas." }
     cues:
-      - { at: 0, go: home, camera: dad, kid: { head: up-left } }
-      - { at: And the name, dad: point }
+      - { at: 0, camera: dad, dad: point, kid: { head: up-left } }
 
   - id: after
     say: True! So every gift at Christmas can remind us of a holy bishop who loved Jesus and loved the poor.
@@ -227,8 +235,9 @@ claims:
       - { from: matthew, cite: Matthew 6:4, text: "so that your almsgiving may be secret. And your Father who sees in secret will repay you." }
 
   - says: His feast is December 6, when children in some countries are given gifts, and the name Santa Claus comes from his.
-    in: [santa, after]
+    in: [shoes, santa, after]
     quotes:
       - { from: cathen, cite: "Catholic Encyclopedia, St. Nicholas of Myra", text: "the secret purveyor of gifts to children on 6 December, the day on which the Church celebrates his feast" }
       - { from: cathen, cite: "Catholic Encyclopedia, St. Nicholas of Myra", text: "St. Nicholas has become identified with Santa Claus" }
       - { from: franciscan, cite: "Franciscan Media, Saint Nicholas", text: "Saint Nicholas became, by a twist of the tongue, Santa Claus" }
+    note: Leaving shoes out on the eve of December 6, to find coins, fruit and sweets in the morning, is a family custom in many countries (the Netherlands, Germany, Poland, Ukraine and others).

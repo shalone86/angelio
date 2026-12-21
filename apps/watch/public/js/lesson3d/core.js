@@ -1584,6 +1584,7 @@
           "board-side": { pos: [2.15, 0, -0.5], face: -0.75 },
           "class-a": { pos: [1.05, 0, 1.05], face: 1.9 },
           "class-b": { pos: [1.05, 0, 0.2], face: 1.38 },
+          "window-floor": { pos: [1.5, 0, -2.05], face: -0.25 },   // on the floor under the window (shoes for Saint Nicholas)
         },
         shots: {
           wide: { pos: [0.7, 1.85, 3.7], look: [-0.3, 0.95, -1.1] },
@@ -1595,6 +1596,7 @@
           end: { pos: [0.2, 2.15, 4.2], look: [-0.1, 0.9, -1.2] },
           icon: { pos: [0.1, 1.55, -0.85], look: [0.22, 1.5, -2.5] },
           class: { pos: [-0.2, 1.75, 2.4], look: [2.3, 0.75, 0.2] },
+          "window-floor": { pos: [1.2, 0.5, -1.0], look: [1.5, 0.15, -2.05] },   // down low, at what stands under the window
           board: { pos: [1.05, 1.45, 0.05], look: [2.62, 1.08, 0.4] },   // square on to the wall: never past the room's open front (his note, Dec 19)
         },
         parts: {

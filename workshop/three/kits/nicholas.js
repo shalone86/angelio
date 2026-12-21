@@ -5,6 +5,8 @@
 //                           window), gold (the window's middle). Shots: wide, window, family.
 //   PROPS["nicholas-gold"]  three bags of gold that fly in through the window onto the little table under it. Put it
 //                           at mark `gold`. Tap `window`; parts bag1, bag2, bag3 (one bag each).
+//   PROPS["nicholas-shoes"] a child's pair of shoes left out for Saint Nicholas (December 6). Put it at mark
+//                           `window-floor` (the prayer corner). Part `treats`: coins, an orange and a candy cane grow in.
 (function (root) {
   "use strict";
   const { SETS, PROPS } = root.LessonCore;
@@ -109,5 +111,38 @@
       bag.sh.material.uniforms.amt.value = k > 0.001 ? 0.45 + Math.sin((idle || 0) * 3 + bag.i) * 0.12 : 0;
     } });
     return { group, hits: { window: hit }, spots: { window: spot }, parts: { bag1: part(bags[0]), bag2: part(bags[1]), bag3: part(bags[2]) } };
+  };
+
+  PROPS["nicholas-shoes"] = function (THREE, { glow }) {
+    const group = new THREE.Group();
+    const mat = (color, o = {}) => new THREE.MeshLambertMaterial({ color, ...o });
+    const box = (to, w, h, d, m, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = true; b.receiveShadow = true; to.add(b); return b; };
+    const leather = mat("#8a3a2a"), dark = mat("#4a2018"), inside = mat("#2a1410");
+    const fills = [-0.075, 0.075].map((x) => {
+      box(group, 0.11, 0.02, 0.24, dark, x, 0.01, 0);                       // the sole
+      box(group, 0.1, 0.05, 0.1, leather, x, 0.045, 0.065);                 // the toe
+      for (const dx of [-0.045, 0.045]) box(group, 0.015, 0.09, 0.13, leather, x + dx, 0.065, -0.05);   // the sides of the opening
+      box(group, 0.1, 0.09, 0.015, leather, x, 0.065, -0.11);               // the heel
+      box(group, 0.075, 0.012, 0.115, inside, x, 0.026, -0.05);             // dark inside, until the treats come
+      const g = new THREE.Group(); g.position.set(x, 0.03, -0.05); group.add(g); return g;
+    });
+    const gold = mat("#f2c21a", { emissive: new THREE.Color("#7a5a00") });
+    // right shoe: gold coins heaped over the top
+    [[-0.015, 0.075, 0.02, 0], [0.02, 0.09, -0.015, 0.5], [0, 0.105, 0.005, 1.1], [-0.02, 0.085, -0.03, 0.3]].forEach(([x, y, z, r]) => { const c = box(fills[1], 0.05, 0.014, 0.05, gold, x, y, z); c.rotation.y = r; });
+    // left shoe: an orange, and a candy cane leaning out
+    box(fills[0], 0.066, 0.066, 0.066, mat("#f08a1e"), 0, 0.085, 0.01); box(fills[0], 0.018, 0.012, 0.018, mat("#3f7a3a"), 0, 0.124, 0.01);
+    const cane = new THREE.Group(); cane.position.set(0.012, 0.02, -0.04); cane.rotation.x = -0.25; fills[0].add(cane);
+    for (let i = 0; i < 8; i++) box(cane, 0.022, 0.024, 0.022, mat(i % 2 ? "#d8262f" : "#f6f1e8"), 0, 0.012 + i * 0.024, 0);
+    box(cane, 0.022, 0.024, 0.022, mat("#f6f1e8"), 0, 0.204, 0); box(cane, 0.022, 0.024, 0.022, mat("#d8262f"), -0.022, 0.204, 0);   // the crook
+    box(cane, 0.022, 0.024, 0.022, mat("#f6f1e8"), -0.044, 0.204, 0); box(cane, 0.022, 0.024, 0.022, mat("#d8262f"), -0.044, 0.18, 0);
+    const sh = glow("#ffd75e", 0.5); sh.position.set(0, 0.16, 0); group.add(sh);
+    for (const g of fills) g.scale.setScalar(0.001);
+    group.scale.setScalar(1.3);
+    const treats = { fade: 0.9, set(k, idle) {
+      const p = smooth(k), pop = p + Math.sin(p * Math.PI) * 0.18;           // they grow in with a little pop
+      for (const g of fills) { g.visible = k > 0.001; g.scale.setScalar(Math.max(0.001, pop)); }
+      sh.material.uniforms.amt.value = k > 0.001 ? p * (0.4 + Math.sin((idle || 0) * 3) * 0.1) : 0;
+    } };
+    return { group, parts: { treats } };
   };
 })(typeof window !== "undefined" ? window : globalThis);
