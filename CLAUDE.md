@@ -92,7 +92,7 @@
   lesson: `{ kit: model, model: town-house-cottage, mark: … }` (kit `town`; `colors:` recolors, `lit: true` for night).
   Need another house? Add a spec to that tool, don't draw one from boxes. Any building must follow his: walls two voxels
   thick and speckled, windows cut into the wall with real glass set one voxel back (no drawn frames, glass on every
-  side, always glass whatever the colors), doors set in and at least 8 voxels wide and 9 tall (his people's widest head
+  side, always glass whatever the colors), doors set in (the knob one voxel out from the door) and at least 8 voxels wide and 9 tall (his people's widest head
   is 8, his people are 8 tall; someone in a tall hat bends down), hollow with a floor, and a little furniture inside.
   Colors are free: his are stand-ins. He rarely uploads replacements now, so what a chat makes must be finished.
 - **Search before you make one:** every character and prop and where it's used is in `docs/characters-and-props.md`
