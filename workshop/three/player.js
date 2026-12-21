@@ -869,13 +869,15 @@
       const xs = LessonCore.buildStage(THREE, LESSON, { images: IMAGES, makeCanvas: newCanvas });
       xs.camera.aspect = W / H; xs.camera.updateProjectionMatrix();
       const comp = newCanvas(W, H), cc2 = comp.getContext("2d");
+      const ov = newCanvas(W, H), ov2 = ov.getContext("2d");               // drawOverlay clears its canvas first, so the words get their own
       for (let i = 0; i < N; i++) {
         if (cancel) throw new Error("cancelled");
         if (fail) throw fail;
         const ft = i / FPS, st = xs.update(ft, ft);
         xr.render(xs.scene, xs.camera);
         cc2.drawImage(xc, 0, 0);
-        drawOverlay(cc2, st, ft, { VW: W, scale: 1, camera: xs.camera, stageRef: xs, cc: true, tags: false, live: false, now: ft });
+        drawOverlay(ov2, st, ft, { VW: W, scale: 1, camera: xs.camera, stageRef: xs, cc: true, tags: false, live: false, now: ft });
+        cc2.drawImage(ov, 0, 0);
         const vf = new VideoFrame(comp, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
         venc.encode(vf, { keyFrame: i % (FPS * 2) === 0 }); vf.close();
         while (venc.encodeQueueSize > 6) await new Promise((r) => setTimeout(r, 4));
