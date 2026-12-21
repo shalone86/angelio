@@ -60,7 +60,7 @@ export const LINK_BE = [
   ["The apples are ripe.", "are", "apples", "ripe"], ["Tom was late.", "was", "Tom", "late"],
 ].map(([text, verb, subject, last]) => ({ text, verb, subject, last, key: `be:${text}` }));
 
-// Level 2: action or linking? Linking: be, seem, become, and a few look/feel ones with a describing word.
+// Level 2: action or linking? Linking: be, seem, become only (look and feel can be either, so they are left out).
 const swap = (t) => ` Try "is" instead: it still makes sense, so it links.`;
 export const LINK_PICK = [
   // linking
@@ -70,8 +70,8 @@ export const LINK_PICK = [
   ["The pup seems sad.", "seems", "pup", "sad"], ["Mia became a big sister.", "became", "Mia", "sister"],
   ["The tadpole became a frog.", "became", "tadpole", "frog"], ["Ben became a good reader.", "became", "Ben", "reader"],
   ["The weather is cold.", "is", "weather", "cold"], ["My dad is a pilot.", "is", "dad", "pilot"],
-  ["The sky looks gray.", "looks", "sky", "gray", true], ["The cake looks yummy.", "looks", "cake", "yummy", true],
-  ["Grandma feels happy.", "feels", "Grandma", "happy", true], ["The cat looked sleepy.", "looked", "cat", "sleepy", true],
+  ["The sky became gray.", "became", "sky", "gray", true], ["The cake seems yummy.", "seems", "cake", "yummy", true],
+  ["Grandma was happy.", "was", "Grandma", "happy", true], ["The cat seemed sleepy.", "seemed", "cat", "sleepy", true],
 ].map(([text, verb, subject, last, s]) => ({ text, answer: "Linking verb", key: `link:${text}`,
   hint: `"${verb}" links "${subject}" to "${last}". It shows no action.${s ? swap() : ""}` }));
 export const ACTION = [

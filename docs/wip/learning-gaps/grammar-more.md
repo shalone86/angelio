@@ -9,7 +9,7 @@
 | `g2-sentence-kinds` Four Kinds of Sentences | 2 | right after | Telling / Asking / Exclaiming / Command; every round has a command | No "Can you...?" requests, no commands with "!" |
 | `g2-abbrev-meet` Meet Short Forms | 2 | before the proofreading levels | What word does Mr. / Dr. / Mon. / Dec. / Ave. stand for? | No St., Sept., Tue., Thu., in., ft. |
 | `g3-linking-meet` Meet Linking Verbs | 3 | after Subject-Verb Agreement | Tap the linking verb (only am/is/are/was/were + a noun or describing word) | No "is running", no "looked at" |
-| `g3-linking-pick` Action or Linking? | 3 | right after | Action verb or linking verb; adds seem, become, and a few looks/feels + a describing word | Never uses look/feel as an action |
+| `g3-linking-pick` Action or Linking? | 3 | right after | Action verb or linking verb; adds seem and become | No look or feel at all (they can be either) |
 | `g3-abbrev-write` Short Forms: Write It Right | 3 | before Sentence Builder | Pick the one written right: capital letter + period (Dr. not dr. or Dr) | No writing |
 
 Open any with `#/play/<id>`: the card first, then play. Reused: the plain choice screen (sentence card + big buttons). New: only a question maker (`public/js/more.js`, mode `more-pick`); no new screens or menus. Short forms are spelled to the voice ("M R"), never read as written, so "Dr." can't be said "Drive".
@@ -37,7 +37,7 @@ Other shots: `grammar-more-<id>-card|q|wrong.png`.
 
 **Linking, level 1** (18): The cake **is** sweet. · Mia **is** my sister. · The kittens **are** tiny. · I **am** happy. · Dad **was** a baker. · The flowers **were** pretty. · My coat **is** red. · The soup **was** hot. · We **are** friends. · Grandpa **is** kind. · The sky **was** gray. · My shoes **are** wet. · Mom **is** a nurse. · The puppy **was** sleepy. · You **are** my pal. · The moon **is** bright. · The apples **are** ripe. · Tom **was** late.
 
-**Action or linking** — linking (16): The soup is hot. · The kittens were soft. · I am ready. · We were tired. · The baby seems sleepy. · The room seemed quiet. · The pup seems sad. · Mia became a big sister. · The tadpole became a frog. · Ben became a good reader. · The weather is cold. · My dad is a pilot. · The sky looks gray. · The cake looks yummy. · Grandma feels happy. · The cat looked sleepy.
+**Action or linking** — linking (16): The soup is hot. · The kittens were soft. · I am ready. · We were tired. · The baby seems sleepy. · The room seemed quiet. · The pup seems sad. · Mia became a big sister. · The tadpole became a frog. · Ben became a good reader. · The weather is cold. · My dad is a pilot. · The sky became gray. · The cake seems yummy. · Grandma was happy. · The cat seemed sleepy.
 
 Action (16): The dog runs fast. · Mia kicks the ball. · We sang a song. · Dad cooked soup. · The bird flew away. · Tom jumped over the log. · I ate an apple. · The kids clap. · Grandma baked a pie. · The frog hops into the pond. · We pray before dinner. · She drew a picture. · The wind blew the leaves. · Ben carried the box. · The baby crawled to Mom. · I wash the dishes.
 
