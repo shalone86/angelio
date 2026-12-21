@@ -471,6 +471,11 @@ function viewClickAlong(l, course, list, next, back) {
   const onMsg = (e) => {
     if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data || typeof e.data.three !== "string") return;
     const d = e.data;
+    if (d.three === "full") {   // an iPhone has no full screen for a page: the frame covers the whole screen instead
+      const box = frame.parentElement, on = !!d.on;
+      box.classList.toggle("full", on);
+      document.documentElement.classList.toggle("click-along-full", on);
+    }
     if (d.three === "size" && Number.isFinite(d.h)) frame.style.height = `${Math.min(2000, Math.max(200, Math.ceil(d.h)))}px`;
     if (d.three === "end") {
       markWatched(l.id);
@@ -486,7 +491,7 @@ function viewClickAlong(l, course, list, next, back) {
     }
   };
   addEventListener("message", onMsg);
-  return () => removeEventListener("message", onMsg);
+  return () => { removeEventListener("message", onMsg); document.documentElement.classList.remove("click-along-full"); };
 }
 
 // ───────── the quiz ─────────
