@@ -400,6 +400,34 @@
   }
 
   // ───────── 3. the stage ─────────
+  // Caravaggio light (his wish for the grown-up lessons, Dec 21, 2026; docs/3d-tricks.md): `caravaggio: { from, at,
+  // power, angle, keep, bounce }` beside a room's `set:` (the stage, or an away place) turns the room's own lights down
+  // to `keep` and adds one strong warm spot from high on one side: the only light that casts shadows (two spot shadows
+  // in one room came out mixed up). His blocks have flat faces, so a head seen straight on is one flat tone: turn the
+  // person a little toward the light (about 0.5) and the camera sees a bright face and a dark side, which is the whole
+  // effect. The pool is aimed at heads and chests, so legs and the room fade out; `bounce` is a faint warm glow from
+  // the floor that keeps the dark side's shape. A set's lamp marked `userData.fill` (one that is only there to light a
+  // face, like the confessional's) is turned down further, or the face under it comes out white.
+  function caravaggio(THREE, scene, o) {
+    const { keep = 0.16, from = [-3.2, 3.8, 0.5], at = [0, 0.95, -0.5], power = 1.7, angle = 0.5, bounce, dark = "#0a0706" } = o && typeof o === "object" ? o : {};
+    scene.traverse((l) => { if (l.isLight) { l.intensity *= l.userData && l.userData.fill ? 0.2 : l.isPointLight ? 0.7 : keep; l.castShadow = false; } });
+    scene.background = new THREE.Color(dark); scene.fog = new THREE.Fog(dark, 7, 18);
+    const key = new THREE.SpotLight("#ffe0b4", power, 16, angle, 0.8, 1.0);
+    key.position.set(...from); key.target.position.set(...at);
+    key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0008; key.shadow.normalBias = 0.012; key.shadow.radius = 2.5;
+    key.shadow.camera.near = 1; key.shadow.camera.far = 14;      // a tight range, or the blocks speckle
+    scene.add(key, key.target);
+    if (bounce) { const b = new THREE.PointLight("#b5602c", 0.5, 4.5, 1.4); b.position.set(...bounce); scene.add(b); }
+  }
+  /** A room from its spec (the stage, or one away place): the set, the lesson's own `marks:` and `shots:` added to the
+   *  set's (so a lesson can stand people and point the camera where the set's maker didn't), and `caravaggio:`. */
+  function room(THREE, scene, spec) {
+    const set = SETS[spec.set](THREE, scene, spec);
+    if (spec.marks) set.marks = { ...set.marks, ...spec.marks };
+    if (spec.shots) set.shots = { ...set.shots, ...spec.shots };
+    if (spec.caravaggio) caravaggio(THREE, scene, spec.caravaggio);
+    return set;
+  }
   /** opts.makeCanvas(w, h): a 2D canvas for the class board and pictures (the browser's by default; node passes one).
    *  opts.images: { name: image or canvas } for the lesson's real pictures (missing ones show a "your picture" card). */
   function buildStage(THREE, lesson, opts = {}) {
@@ -411,13 +439,13 @@
     scene.fog = new THREE.Fog("#120c1e", 7, 14);
     const camera = new THREE.PerspectiveCamera(38, 16 / 9, 0.05, 40);
     SMOOTH = smoothOf(lesson.stage.smooth);                               // before any set, prop or person is built
-    const set = SETS[lesson.stage.set](THREE, scene, lesson.stage);
+    const set = room(THREE, scene, lesson.stage);
     // Away scenes (`stage.away: { creation: { set: creation } }`): whole other places the lesson cuts to with a cue
     // `go: creation`, and back with `go: home`. Each is its own scene with its own camera shots and parts.
     const away = {};
     for (const [name, a] of Object.entries(lesson.stage.away || {})) {
       const sc = new THREE.Scene(); sc.background = new THREE.Color("#000000");
-      away[name] = { scene: sc, set: SETS[a.set](THREE, sc, a), spec: a };
+      away[name] = { scene: sc, set: room(THREE, sc, a), spec: a };
     }
     // Eliminates shadow-map acne seams between touching voxel faces on outdoor/church sets.
     for (const sc of [scene, ...Object.values(away).map((a) => a.scene)]) {
@@ -1783,5 +1811,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, blocks, POSES, drawPicture, outside, furnish, critters, walkWay, walkAlong, sheetFrames, splitHead };
+  root.LessonCore = { compile, buildStage, room, resolveAt, SETS, PROPS, Vox, blocks, POSES, drawPicture, outside, furnish, critters, walkWay, walkAlong, sheetFrames, splitHead };
 })(typeof window !== "undefined" ? window : globalThis);

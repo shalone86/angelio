@@ -5,7 +5,7 @@ slug: adult-mock-tall-styles
 status: draft
 course: adult-mock
 number: 2
-kits: [adult-mock, latin, tall-styles]
+kits: [gallery, adult-mock, latin, tall-styles]
 kicker: Try-out
 images:
   prodigal: { file: images/prodigal.jpg, credit: "Rembrandt, The Return of the Prodigal Son (about 1668), Hermitage. Wikimedia Commons" }

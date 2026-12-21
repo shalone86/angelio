@@ -45,6 +45,8 @@ if (!arg) throw new Error('usage: node scripts/send-to-angelio.mjs <course>/<les
 if (!KEY) throw new Error('No ANGELIO_ADMIN_KEY in .env yet: type the Studio admin key there (ANGELIO_ADMIN_KEY=…).');
 const dir = lessonDir(arg);
 const info = loadLesson(dir);
+// A course for another site (the grown-up lessons, catholiccourses.org) says `watch: false`: Watch & Sing is for kids.
+if (info.course.watch === false) throw new Error(`"${info.course.title}" doesn't go to Watch & Sing, which is for kids (its course.yml says watch: false).`);
 if (info.lesson.status !== 'reviewed') throw new Error('Not approved yet (status: reviewed).');
 const dist = outDir(info.id);
 // A 3D lesson goes as its click-along (the studio writes click-along.json when he approves); others as their video.

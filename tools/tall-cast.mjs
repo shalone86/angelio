@@ -1,22 +1,25 @@
-// node docs/wip/adult-look/tryout/tall-cast.mjs: the grown-ups as real cast members (the host, the priest, the woman).
-// Writes each one's two character files the way his own people have them (docs/diorama-poses.md), so the lesson engine
-// walks, seats and turns them with the code it already has:
-//   vox/cast/tall-<who>-idle.vox    1 frame: standing
-//   vox/cast/tall-<who>-poses.vox   16 frames, his order: 0 stand · 2, 3 walk · 4 kneel (praying) · 5 sit · 7 the right
-//                                   hand raised (`bless`; his `reach` place) · 12 point · 13, 14 the walk's in-between
-//                                   frames · 15 praying standing up. Empty for now: 1 idle (a grown-up stands still:
-//                                   the engine sways the head and blinks), 6 wave, 8 peek, 9 to 11 holds (the engine
-//                                   shows them standing for those).
+// node tools/tall-cast.mjs: the grown-up lessons' tall people (the host, the priest, the woman) as character files, the
+// way his own people have them (docs/diorama-poses.md), so the lesson engine walks, seats and turns them with the code
+// it already has. They are code-made (his rule, Dec 21, 2026: "AI can make anything as long as it looks good"): his
+// heads with every block doubled, on a finer body. The code that builds them is docs/wip/adult-look/tryout/tall-styles.js
+// (style 2, "double detail"). Written to hub/public/studio/variations/ (on his Drawings checklist, group "Grown-up
+// lessons: the tall people"; his upload with the same slug wins):
+//   tall-<who>-idle.vox    1 frame: standing
+//   tall-<who>-poses.vox   16 frames, his order: 0 stand · 2, 3 walk · 4 kneel (praying) · 5 sit · 7 the right hand
+//                          raised (`bless`; his `reach` place) · 12 point · 13, 14 the walk's in-between frames ·
+//                          15 praying standing up. Empty for now: 1 idle (a grown-up stands still: the engine sways
+//                          the head and blinks), 6 wave, 8 peek, 9 to 11 holds (the engine shows them standing).
 // Real colors (a lesson tells the engine the eyes and hair: `look: { eyes: "#2a1a10", hair: "#2e1c10" }`; the priest's
-// hair is #77777c, the woman's #4a2a16). Another dress or jacket: `recolor:` on the cast line (three-cast.lesson.yml).
-// To try them: tryout/cast-install.sh copies these into workshop/voxels/ (never commit them there while they are try-outs).
+// hair is #77777c, the woman's #4a2a16). Another dress or jacket: `recolor:` on the cast line. In a lesson they are
+// `size: 0.9302` (43 blocks high, drawn as tall as his people).
 import fs from "node:fs";
 import vm from "node:vm";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { readVox } from "../../../../hub/public/js/vox.js";
+import { readVox } from "../hub/public/js/vox.js";
 
-const here = path.dirname(fileURLToPath(import.meta.url)), out = path.join(here, "..", "vox", "cast");
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."), here = path.join(root, "docs", "wip", "adult-look", "tryout");
+const out = path.join(root, "hub", "public", "studio", "variations");
 globalThis.LessonCore = { SETS: {}, PROPS: {}, Vox: class {} };
 vm.runInThisContext(fs.readFileSync(path.join(here, "tall-styles.js"), "utf8"));
 const { WHO, hostPose } = globalThis.TallStyles;
@@ -57,6 +60,6 @@ for (const who of ["host", "priest", "woman"]) {
     const bytes = writeFrames(SIZE, frames);
     fs.writeFileSync(path.join(out, slug + ".vox"), bytes);
     const back = readVox(bytes);
-    console.log(`cast/${slug}.vox  ${SIZE.join(" × ")}  ${back.frames.length} frames: ${back.frames.map((f) => f.voxels.length).join(", ")} voxels  (${Math.round(bytes.length / 1024)} KB)`);
+    console.log(`${slug}.vox  ${SIZE.join(" × ")}  ${back.frames.length} frames: ${back.frames.map((f) => f.voxels.length).join(", ")} voxels  (${Math.round(bytes.length / 1024)} KB)`);
   }
 }

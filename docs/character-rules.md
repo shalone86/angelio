@@ -229,6 +229,16 @@ already want (never used until he uploads one there):
 - Monastery Porter's monk and nun (marker-color versions: `monk-marker-idle`, `nun-marker-idle`, so the game recolors
   the habits) and bishop; Watch & Sing's Pope.
 
+## The tall people (grown-up lessons only)
+
+For catholiccourses.org (his picks, Dec 21, 2026: "double detail", and "AI can make anything as long as it looks
+good"). `tall-host`, `tall-priest`, `tall-woman`: 43 blocks high, **his head with every block doubled** (his eye
+shine kept), a finer code-made body, every pose code-made. Each is two files, `-idle` and `-poses` (16 frames, his
+frame order plus a four-frame walk, pray standing, bless), made by `node tools/tall-cast.mjs` and on his checklist
+(group "Grown-up lessons: the tall people"; his upload with that slug wins). In a lesson: `size: 0.9302`,
+`look: { eyes, hair }` with the file's real colors, another dress or stole with `recolor:`. They never stand in a
+kids lesson beside his 8-high people. Not in the Voxel Diorama and no stickers yet: those are the kids' and his call.
+
 ## Clergy clothes
 
 ![Priest, bishop, cardinal, Pope, Eastern bishop](img/character-clergy.png)

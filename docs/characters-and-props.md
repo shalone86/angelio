@@ -5,7 +5,7 @@ what exists. Made by `node tools/asset-list.mjs` (don't edit by hand); the Studi
 (angelio.org/studio/assets/). Each line: `slug`: name (how it's made; where it's used). "Not made yet" means a game or
 lesson wants it and uses a stand-in until it's made.
 
-## Characters (672)
+## Characters (678)
 
 - `abbot-idle`: The visiting abbot, standing (not made yet; Monastery Porter)
 - `abbot-walk`: The visiting abbot, walking (not made yet; Monastery Porter)
@@ -561,6 +561,12 @@ lesson wants it and uses a stand-in until it's made.
 - `st-paul-idle`: St paul idle (not made yet; Lesson: Is Easter Pagan? (celebrate), Lesson: What Is the Byzantine Rite? (byzantine-rite-for-kids))
 - `st-peter-idle`: St peter idle (not made yet; Lesson: Married Priests (byzantine-rite-for-kids), Lesson: What Is the Byzantine Rite? (byzantine-rite-for-kids))
 - `st-raphael-idle`: Saint Raphael (voxel variation; Lesson: Michael, Gabriel and Raphael (believe-3d))
+- `tall-host-idle`: The host (standing) (voxel variation; Grown-up lessons (catholiccourses.org), Lesson: Confession (grown-ups-3d))
+- `tall-host-poses`: The host: his poses (voxel variation; Grown-up lessons (catholiccourses.org))
+- `tall-priest-idle`: The priest in cassock and stole (standing) (voxel variation; Grown-up lessons (catholiccourses.org), Lesson: Confession (grown-ups-3d))
+- `tall-priest-poses`: The priest: his poses (voxel variation; Grown-up lessons (catholiccourses.org))
+- `tall-woman-idle`: The woman (standing) (voxel variation; Grown-up lessons (catholiccourses.org), Lesson: Confession (grown-ups-3d))
+- `tall-woman-poses`: The woman: her poses (voxel variation; Grown-up lessons (catholiccourses.org))
 - `thick-beard-guy-blessing`: Thick beard guy blessing (pixel art; not used yet)
 - `thick-beard-guy-cross`: Thick beard guy cross (pixel art; not used yet)
 - `thick-beard-guy-idle`: Thick beard guy idle (pixel art; not used yet)
@@ -725,7 +731,7 @@ lesson wants it and uses a stand-in until it's made.
 - `squirrel-idle`: Squirrel, sitting (built in code; Garden Givers)
 - `squirrel-walk`: Squirrel, scampering (built in code; Garden Givers)
 
-## Props (457)
+## Props (458)
 
 - `advent-wreath`: Advent wreath (built in code, SVG; Lesson: What Is Advent? (celebrate), Lesson: What Is Advent? (celebrate-3d), Monastery Porter, Regroup, Sticker World, Voxel Diorama)
 - `agnus-dei`: Lamb of God (SVG; Regroup, Sticker World)
@@ -1061,6 +1067,7 @@ lesson wants it and uses a stand-in until it's made.
 - `nativity-gifts`: Nativity gifts (built in code; Lesson: What Is Christmas? (celebrate-3d))
 - `nicholas-gold`: Nicholas gold (built in code; Lesson: Who Is Saint Nicholas? (celebrate-3d))
 - `night-star`: Night star (built in code; Lesson: The Days After Christmas (celebrate-3d), Lesson: What Is Advent? (celebrate-3d), Lesson: What Is Christmas? (celebrate-3d), Lesson: What Is Epiphany? (celebrate-3d), Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is Philip's Fast? (celebrate-3d), Lesson: What Is the Christmas Vigil? (celebrate-3d), Lesson: Who Is Saint Nicholas? (celebrate-3d))
+- `painting`: Painting (built in code; Lesson: Confession (grown-ups-3d))
 - `parish-van`: Parish van (pixel art; not used yet)
 - `paschal-candle`: Easter candle (SVG; Lesson: Is Easter Pagan? (celebrate), Monastery Porter, Sticker World, Voxel Diorama)
 - `picture-frame`: Picture frame (built in code; Lesson: Is Christmas Really Jesus' Birthday? (celebrate-3d), Lesson: The Days After Christmas (celebrate-3d), Lesson: What Is Advent? (celebrate-3d), Lesson: What Is Christmas? (celebrate-3d), Lesson: What Is Epiphany? (celebrate-3d), Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is Philip's Fast? (celebrate-3d), Lesson: What Is Theophany? (celebrate-3d), Lesson: What Is a Jesse Tree? (celebrate-3d), Lesson: What Is the Christmas Vigil? (celebrate-3d), Lesson: Who Is God? (believe-3d), Lesson: Who Is Saint Nicholas? (celebrate-3d))
@@ -1185,7 +1192,7 @@ lesson wants it and uses a stand-in until it's made.
 - `wake-tap`: Wake tap (built in code; Lesson: The Days After Christmas (celebrate-3d))
 - `water-blessing`: Water blessing (built in code; Lesson: What Is Theophany? (celebrate-3d))
 
-## Places (136)
+## Places (137)
 
 - `a-frame-house`: A frame house (pixel art; not used yet)
 - `artist`: Artist (built in code; Lesson: Who Is God? (believe-3d))
@@ -1231,7 +1238,7 @@ lesson wants it and uses a stand-in until it's made.
 - `diorama-bg-suburb`: Backdrop: Sunny Suburb (built in code; Voxel Diorama)
 - `diorama-bg-theater`: Backdrop: Puppet Theater (built in code; Voxel Diorama)
 - `east-baptism`: East baptism (built in code; not used yet)
-- `east-confession`: East confession (built in code; not used yet)
+- `east-confession`: East confession (built in code; Lesson: Confession (grown-ups-3d))
 - `east-crowning`: East crowning (built in code; not used yet)
 - `egypt-road`: Egypt road (built in code; Lesson: The Days After Christmas (celebrate-3d))
 - `epiphany-corner`: Epiphany corner (built in code; Lesson: What Is Epiphany? (celebrate-3d))
@@ -1239,6 +1246,7 @@ lesson wants it and uses a stand-in until it's made.
 - `family-bedroom`: Family bedroom (built in code; Lesson: What Are Angels? (believe-3d))
 - `font`: Font (built in code, SVG; Lesson: What Is the Trinity? (believe-3d), Sticker World)
 - `galilee`: Galilee (built in code; Lesson: Michael, Gabriel and Raphael (believe-3d))
+- `gallery`: Gallery (built in code; Lesson: Confession (grown-ups-3d))
 - `giving`: Giving (built in code; Lesson: What Is Philip's Fast? (celebrate-3d))
 - `heaven`: Heaven (built in code; Lesson: Michael, Gabriel and Raphael (believe-3d), Lesson: What Are Angels? (believe-3d))
 - `hills`: Hills (built in code; Lesson: What Is Epiphany? (celebrate-3d), Lesson: What Is a Jesse Tree? (celebrate-3d))
@@ -1252,7 +1260,7 @@ lesson wants it and uses a stand-in until it's made.
 - `jesse-corner`: Jesse corner (built in code; Lesson: What Is a Jesse Tree? (celebrate-3d))
 - `jordan`: Jordan (built in code; Lesson: What Is Epiphany? (celebrate-3d), Lesson: What Is Theophany? (celebrate-3d), Lesson: What Is the Trinity? (believe-3d))
 - `latin-church`: Latin church (built in code; not used yet)
-- `latin-confession`: Latin confession (built in code; not used yet)
+- `latin-confession`: Latin confession (built in code; Lesson: Confession (grown-ups-3d))
 - `latin-confirmation`: Latin confirmation (built in code; not used yet)
 - `latin-wedding`: Latin wedding (built in code; not used yet)
 - `midnight-church`: Midnight church (built in code; Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is the Christmas Vigil? (celebrate-3d))

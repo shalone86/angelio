@@ -1,6 +1,7 @@
 // node cast-shots.cjs <out folder> <t,t,…>        stills of the cast try-out at those seconds
 // node cast-shots.cjs <out folder> film <from> <to> [fps]   every frame from..to (f-0001.jpg…), for ffmpeg
 // The studio must be running on 5178 with the try-out put in (cast-install.sh). LESSON=04-host-cast (or 05-three-cast), DPR=1, W=1280.
+// A real lesson: ID=grown-ups-3d/01-confession (no install needed).
 // Blinks and the head's sway follow the lesson's clock here (not the wall clock), so a film comes out the same each time.
 const { chromium } = require("playwright");
 const [out, mode, ...rest] = process.argv.slice(2);
@@ -11,7 +12,7 @@ const [out, mode, ...rest] = process.argv.slice(2);
   p.on("console", (m) => { if (m.type() === "error" && !/404/.test(m.text())) console.log("CONSOLE", m.text()); });
   // the studio's "Beeps for the voice" mark is not in a video (badgeInVideo: false): leave it out of these pictures too
   await p.route(/\/three\?id=/, async (r) => { const res = await r.fetch(); await r.fulfill({ response: res, body: (await res.text()).replace(/"badge":"[^"]*"/, '"badge":""') }); });
-  await p.goto("http://localhost:5178/three?id=adult-mock/" + (process.env.LESSON || "04-host-cast"));
+  await p.goto("http://localhost:5178/three?id=" + (process.env.ID || "adult-mock/" + (process.env.LESSON || "04-host-cast")));
   await p.waitForFunction(() => window.LessonPlayer && LessonPlayer.stage, null, { timeout: 120000 }).catch(() => {});
   await p.waitForTimeout(6000);
   const err = await p.evaluate(() => document.body.innerText.match(/can't find[^\n]*|Error[^\n]*|No mark[^\n]*|stand-in[^\n]*/)?.[0]); if (err) console.log("PAGE", err);

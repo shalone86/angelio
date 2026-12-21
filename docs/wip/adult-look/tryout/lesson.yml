@@ -5,12 +5,14 @@ slug: adult-mock-confession
 status: draft
 course: adult-mock
 number: 1
-kits: [adult-mock, latin, places]
+kits: [gallery, adult-mock, latin, places]
 kicker: The Sacraments · Confession
 images:
   prodigal: { file: images/prodigal.jpg, credit: "Rembrandt, The Return of the Prodigal Son (about 1668), Hermitage. Wikimedia Commons" }
 stage:
   set: gallery
+  marks:
+    host-b: { pos: [-1.35, 0, -0.75], face: 0.25 }
   cast:
     dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#2e1c10", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3a3f4a", belt: "#2a1a12", shoes: "#2a1a12" } }
   props:

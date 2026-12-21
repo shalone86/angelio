@@ -84,4 +84,12 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Raphael with Tobias is disguised as a man for the trip (a plain traveler); the angel appears only when he says who he is (`hide` the man, `show` the angel on the same mark) (Dec 20).
 - A mark stands clear of every step in the ground (a terrace edge clipped a man's legs): look at the feet in a picture (Dec 20).
 - The computer voice trips on "St.": in a spoken quote leave the abbreviation out with "..." (Dec 20).
+- Found staging the first grown-up lesson (Confession, Dec 21; ours, from looking at every scene, not his notes yet):
+  - A card never covers a face: frame for the card (`docs/3d-tricks.md`, "Faces clear of the cards"), at video size
+    **and** at phone width. Stills narrower than 1280 draw the cards bigger than the video does: judge at 1280 and 420.
+  - The priest in his confessional stands high enough that his stole shows over the half door (a head alone "peeks").
+  - Film from the lit side. From behind the light a person is a black shape (the host in his pew).
+  - Someone kneeling behind a pew or a half wall is hidden: stand him, or move the camera to the side.
+  - In Caravaggio light a lamp at face height turns the face white: mark it `userData.fill` in the kit, or lower the key.
+  - Nobody waits in the way of someone else's walk (the woman at the candles, clear of the way to the line).
 - Grown-up lessons (the tall people, Caravaggio light): `stage.smooth: true`, so no block is outlined ("the voxels are all shaded and look like individual voxels"). Turning in one frame is fine (Dec 21).

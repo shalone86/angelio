@@ -27,7 +27,7 @@ const GROUP_KIND = {
   "saints-match-apostles": "character", "saints-match-early": "character", "saints-match-eastern": "character",
   "saints-match-western": "character", "saints-match-modern": "character", "saints-match-patrons": "character",
   "diorama-poses": "character", "watch-course-people": "character", "procession-crew": "character",
-  "parish-kitchen-people": "character", "bell-tower-ringers": "character", "character-variations": "character",
+  "parish-kitchen-people": "character", "bell-tower-ringers": "character", "character-variations": "character", "grown-up-people": "character",
   "monastery-porter-animals": "animal", "garden-givers-critters": "animal", "procession-geese": "animal",
   "diorama-backdrops": "place", "watch-course-scenes": "place",
 };

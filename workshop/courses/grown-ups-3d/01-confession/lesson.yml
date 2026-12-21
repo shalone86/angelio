@@ -1,0 +1,375 @@
+# The first grown-up lesson (Dec 21, 2026), for catholiccourses.org: Confession. The grown-up look: the tall people
+# (tools/tall-cast.mjs), Caravaggio light (`caravaggio:`), the smooth look (`smooth: true`) and the missal cards
+# (`cards: missal`). The host walks in, goes to confession himself and prays his penance, so the three acts are seen,
+# not only said; the woman is next in line. Three cut-aways: the nave he walks up, an Eastern church for the East's own
+# words, and a picture gallery with Rembrandt's prodigal son.
+# A DRAFT for him: he approves the script and the questions first, then the video. No intro or outro. No voice yet.
+title: Confession
+slug: confession
+status: draft
+course: grown-ups-3d
+number: 1
+excerpt: >-
+  Why Christ gave the Church this sacrament, why we confess to a priest, what the penitent does, the seal, and what
+  it gives. For teens and adults.
+kits: [latin, east, places, gallery, missal]
+kicker: The Seven Sacraments
+cards: missal                  # the grown-up card look (three/README.md)
+music:                         # a first pick for the draft (the music is his to choose), quiet under the voice
+  song: amazing-grace-lofi
+  volume: 0.08
+
+images:
+  prodigal: { file: images/prodigal.jpg, credit: "Rembrandt, The Return of the Prodigal Son (about 1668), Hermitage Museum. Wikimedia Commons" }
+
+stage:
+  smooth: true                 # one skin a person, no grid between the blocks (docs/3d-tricks.md)
+  set: latin-confession
+  caravaggio: { from: [0.4, 3.5, -0.4], at: [2.85, 0.8, 1.6], power: 1.65, angle: 0.5, bounce: [2.2, 0.3, 1.7] }
+  marks:
+    inside: { pos: [3.15, 0.36, 1.5], face: -1.5708 }      # the priest, forward in his bay so the light finds him, and high enough that his stole shows over the half door
+    back: { pos: [0.2, 0, 3.3], face: 1.5708 }             # behind the pews, out of the first picture: he walks in from there
+    line: { pos: [2.64, 0, 2.55], face: 3.1416 }
+    bay: { pos: [2.68, 0, 0.88], face: 1.5708 }            # kneeling at the side bay, facing the grille
+    rack: { pos: [3.0, 0, 3.3], face: 0 }                  # at the candles before the statue, clear of the way to the line
+  shots:
+    wide: { pos: [-1.7, 2.4, 1.6], look: [3.0, 0.9, 1.9] }      # the confessional and the back of the church
+    all: { pos: [-0.2, 2.4, 1.5], look: [3.0, 0.8, 2.4] }       # the booth in the left third: a quotation has the right
+    three: { pos: [0.5, 2.0, 1.3], look: [3.1, 0.85, 1.65] }    # the bay, the priest, the one in line
+    line: { pos: [0.3, 2.0, 1.6], look: [3.0, 0.9, 2.05] }      # the one in line and the priest
+    priest: { pos: [1.5, 1.85, 1.5], look: [3.2, 1.25, 1.95] }  # close on him, in the left third
+    ask: { pos: [-1.7, 2.4, 0.9], look: [3.0, 0.95, 0.4] }      # everyone in the right third: the answers have the rest
+    seal: { pos: [0.6, 2.4, -0.8], look: [2.0, 0.75, 2.4] }     # from the front, over the first pew: the bay, the priest, the next one far off
+    pew: { pos: [0.1, 1.8, -0.9], look: [1.2, 0.95, 1.2] }      # the first pew from the front, the lit side
+    between: { pos: [0.9, 2.0, 2.0], look: [3.1, 1.0, 2.0] }    # the priest on the left, the one in line on the right: a true or false sits between them
+  touch: [[priest, the confessional], [host, the confessional], [woman, the confessional]]
+  cast:
+    priest: { body: man, figure: tall-priest-idle, size: 0.9302, mark: inside, look: { eyes: "#2a1a10", hair: "#77777c" } }
+    host: { body: man, figure: tall-host-idle, size: 0.9302, mark: back, look: { eyes: "#2a1a10", hair: "#2e1c10" } }
+    woman: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: rack, pose: pray-stand, look: { eyes: "#2a1a10", hair: "#4a2a16" } }
+  away:
+    # the same church, lit down the middle: the host walks in
+    nave:
+      set: latin-confession
+      caravaggio: { from: [-2.4, 3.9, -3.0], at: [0, 0.85, 0.4], power: 1.85, angle: 0.55, bounce: [0.3, 0.3, 0.2] }
+      marks:
+        p0: { pos: [0, 0, 2.6], face: 3.1416 }
+        p1: { pos: [0, 0, -0.4], face: 3.1416 }
+      shots:
+        come: { pos: [0.5, 1.95, -2.5], look: [-0.02, 0.75, 1.0] }
+      cast:
+        host-n: { body: man, figure: tall-host-idle, size: 0.9302, mark: p0, look: { eyes: "#2a1a10", hair: "#2e1c10" } }
+    # an Eastern Catholic church: confession before the icon of Christ, the priest standing beside
+    east:
+      set: east-confession
+      caravaggio: { from: [-1.4, 3.6, 1.8], at: [1.6, 0.8, -0.8], power: 0.95, angle: 0.5, bounce: [1.7, 0.3, 0.1] }
+      shots:
+        east: { pos: [-0.6, 1.9, 1.9], look: [3.5, 0.9, -0.2] }    # the two of them in the left third: the quotation has the right
+      cast:
+        priest-e: { body: man, figure: tall-priest-idle, size: 0.9302, mark: confessor, look: { eyes: "#2a1a10", hair: "#77777c" },
+                    recolor: { "#5b2a86": "#b8923a" } }                                   # a gold stole (epitrachelion)
+        woman-e: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: penitent, pose: pray-stand, look: { eyes: "#2a1a10", hair: "#1c1410" },
+                   recolor: { "#4a2a16": "#1c1410", "#8a3a48": "#2f5a52", "#803643": "#2b534b", "#71303b": "#254840", "#662b36": "#22423b", "#612932": "#1f3c36" } }
+    # a picture gallery: Rembrandt's prodigal son, for what the sacrament gives
+    gallery:
+      set: gallery
+      caravaggio: { from: [-2.8, 3.3, 2.4], at: [-1.1, 0.9, -0.9], power: 1.5, angle: 0.55, keep: 0.6, bounce: [-0.6, 0.3, 0.2] }
+      shots:
+        room: { pos: [-1.35, 1.5, 2.3], look: [-0.15, 1.2, -2.0] }      # the tall host whole, the painting beside him
+        father: { pos: [0.42, 1.5, -1.3], look: [0.42, 1.5, -2.49] }    # the father's face and his hands on the son's back, clear of the caption
+      cast:
+        host-g: { body: man, figure: tall-host-idle, size: 0.9302, mark: host-look, look: { eyes: "#2a1a10", hair: "#2e1c10" } }
+      props:
+        art: { kit: painting, mark: painting, image: prodigal }
+
+sections:
+  - id: title
+    hold: 4
+    cues:
+      - { at: 0, go: nave, camera: come, card: title }
+      - { at: 0.3, host-n: { walk: p1, speed: 0.62 } }
+
+  # 1. Why the sacrament exists
+  - id: lead-1
+    say: >-
+      Most Catholic churches have a small room, or a booth like this one. Many people walk past it for years. What
+      happens in there, and why would anyone go in? The Catechism starts with why it exists.
+    cues:
+      - { at: 0, card: none }
+      - { at: a booth, go: home, camera: wide }
+      - { at: What happens, camera: all, ease: 5 }
+
+  - id: quote-1
+    say: Christ instituted the sacrament of Penance for all sinful members of his Church
+    quote: { cite: Catechism 1446, highlight: for all sinful members }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      In Baptism we were washed clean. But Baptism does not take away our weakness, and sooner or later we fall. Some
+      sins are grave: they cost us the grace we were given. Christ did not leave us there. He gave his Church a
+      sacrament for coming back. It has several names: Penance, Reconciliation, Confession. The Eastern Churches call
+      it the Holy Mystery of Repentance.
+    cues:
+      - { at: 0, camera: wide, host: { walk: line, speed: 0.62 } }
+      - { at: Christ did not, camera: line, ease: 4, host: { head: down } }
+
+  - id: who
+    say: Who is this sacrament for? Only great sinners, only priests, or every member of the Church who has sinned?
+    ask:
+      choose:
+        - { text: Only great sinners, say: Only great sinners }
+        - { text: Only priests, say: only priests }
+        - { text: Every member who has sinned, say: every member of the Church who has sinned }
+      answer: 3
+      recap: { say: "Who is this sacrament for? Only great sinners, only priests, or every member of the Church who has sinned?", q: "Who is this sacrament for?" }
+    cues:
+      - { at: 0, camera: ask }
+
+  # 2. Why a priest
+  - id: lead-2
+    say: Every member who has sinned. But why tell a priest? Why not go straight to God? The Catechism says
+    cues:
+      - { at: 0, camera: priest, ease: 3 }
+
+  - id: quote-2
+    say: "Only God forgives sins. ... by virtue of his divine authority he gives this power to men to exercise in his name."
+    quote: { cite: Catechism 1441, highlight: in his name }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      On the evening of Easter, the risen Jesus breathed on his apostles and said, "Receive the Holy Spirit. If you
+      forgive the sins of any, they are forgiven." The apostles handed this ministry on, and bishops and priests carry
+      it today. So the priest does not forgive by his own power. The Catechism calls him not the master of God's
+      forgiveness, but its servant.
+    cues:
+      - { at: 0, camera: line, ease: 5 }
+      - { at: its servant, priest: { head: down } }
+
+  - id: lead-east
+    say: In the Eastern Catholic Churches, before the confession begins, the priest tells the penitent who is listening.
+    cues:
+      - { at: 0, go: east, camera: east, priest: { head: ahead }, woman-e: { head: down } }
+
+  - id: quote-east
+    say: Know, O child, that Christ himself, our Saviour, who knows all the hidden secrets of people's hearts, is invisibly present, accepting your confession.
+    quote: { cite: Christ – Our Pascha 456, highlight: is invisibly present }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: power
+    say: True or false? The priest forgives sins by his own power.
+    ask:
+      choose: ["True", "False"]
+      answer: 2
+      recap: { say: "True or false? The priest forgives sins by his own power.", q: "True or false? The priest forgives sins by his own power." }
+    cues:
+      - { at: 0, go: home, camera: between }
+
+  # 3. What the penitent does
+  - id: lead-3
+    say: False. He acts in the name of Christ. So what do you do when you go? The Catechism says
+    cues:
+      - { at: 0, camera: all, host: { walk: bay, speed: 0.62 } }
+
+  - id: quote-3
+    say: The sacrament of Penance is a whole consisting in three actions of the penitent and the priest's absolution.
+    quote: { cite: Catechism 1491, highlight: three actions of the penitent }
+    cues:
+      - { at: 0, card: quote, host: kneel, light: confession.light }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      First, contrition: sorrow for the sin, with the resolve not to sin again. Second, confession: you tell the
+      priest your sins, plainly, every grave sin you can remember. Third, satisfaction: he gives you a penance, often
+      a prayer or a work of mercy, to begin to repair the harm. Then he says the words of absolution: "I absolve you
+      from your sins in the name of the Father, and of the Son and of the Holy Spirit."
+    cues:
+      - { at: 0, camera: three, ease: 4 }
+      - { at: I absolve, priest: bless }
+      - { at: end, priest: stand }
+
+  - id: first
+    say: Which of the three comes first? Confession, contrition, or satisfaction?
+    ask:
+      choose:
+        - { text: Confession, say: Confession }
+        - { text: Contrition, say: contrition }
+        - { text: Satisfaction, say: satisfaction }
+      answer: 2
+      recap: { say: "Which of the three comes first? Confession, contrition, or satisfaction?", q: "Which of the penitent's three acts comes first?" }
+    cues:
+      - { at: 0, camera: all }
+
+  # 4. The seal
+  - id: lead-4
+    say: Contrition comes first. And the priest? Could he ever repeat what he hears? The Catechism says
+    cues:
+      - { at: 0, camera: seal, woman: { walk: line, speed: 0.62 } }
+
+  - id: quote-4
+    say: Every priest who hears confessions is bound under very severe penalties to keep absolute secrecy regarding the sins that his penitents have confessed to him.
+    quote: { cite: Catechism 1467, highlight: absolute secrecy }
+    cues:
+      - { at: 0, card: quote, woman: pray-stand }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      This is called the sacramental seal, and it has no exceptions. The priest may not repeat a single sin, to
+      anyone, for any reason. He may not even use what he has learned. The Eastern Catholic catechism adds that the secrecy
+      holds even after the penitent's death. What is said there stays sealed.
+    cues:
+      - { at: 0, camera: seal, ease: 5, woman: { head: down } }
+
+  - id: seal
+    say: True or false? The seal of confession has no exceptions.
+    ask:
+      choose: ["True", "False"]
+      answer: 1
+      recap: { say: "True or false? The seal of confession has no exceptions.", q: "True or false? The seal of confession has no exceptions." }
+    cues:
+      - { at: 0, camera: between }
+
+  # 5. What it gives
+  - id: lead-5
+    say: True. No exceptions. And what do you carry out of that booth? The Catechism says
+    cues:
+      - { at: 0, camera: all, host: stand, off: confession.light }
+      - { at: And what, camera: pew, host: { walk: pew1-e, speed: 0.62 } }
+
+  - id: quote-5
+    say: The whole power of the sacrament of Penance consists in restoring us to God's grace and joining us with him in an intimate friendship.
+    quote: { cite: Catechism 1468, highlight: an intimate friendship }
+    cues:
+      - { at: 0, card: quote, host: pray-stand }      # standing: kneeling there, the pew in front shades all of him
+      - { at: end, card: none }
+
+  - id: explain-5
+    say: >-
+      Jesus described it in the parable of the prodigal son. A son wastes everything, comes home ashamed, and finds
+      his father waiting for him. Rembrandt painted that welcome near the end of his life. The Catechism says the
+      priest carries out the ministry of that father. The sacrament also reconciles us with the Church, and it
+      usually brings peace of conscience.
+    cues:
+      - { at: 0, go: gallery, camera: room, host-g: point }
+      - { at: A son wastes, camera: painting, ease: 3 }
+      - { at: Rembrandt painted, camera: father, ease: 5 }
+      - { at: The sacrament also, go: home, camera: three, woman: { walk: bay, speed: 0.62 } }
+      - { at: peace of conscience, woman: kneel, light: confession.light }
+
+  # How often
+  - id: often
+    say: >-
+      How often? The Church asks every Catholic to confess serious sins at least once a year, and anyone aware of a
+      grave sin to go before receiving Communion. She recommends going regularly, even for everyday faults. In the
+      Eastern Churches, the fasts of the year are the customary times.
+    cues:
+      - { at: 0, camera: three, ease: 6 }
+
+  - id: year
+    say: At least how often does the Church ask us to confess serious sins? Once a week, once a year, or once in a lifetime?
+    ask:
+      choose:
+        - { text: Once a week, say: Once a week }
+        - { text: Once a year, say: once a year }
+        - { text: Once in a lifetime, say: once in a lifetime }
+      answer: 2
+      recap: { say: "At least how often does the Church ask us to confess serious sins? Once a week, once a year, or once in a lifetime?", q: "At least how often must serious sins be confessed?" }
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: remember
+    say: Before you go, five questions.
+    recap: all
+    cues:
+      - { at: 0, camera: all }
+
+  - id: goodbye
+    say: >-
+      If it has been a long time, do not be afraid. As the Eastern Catholic catechism says, the Lord awaits our repentance.
+    cues:
+      - { at: 0, camera: wide, ease: 6 }
+
+sources:
+  - { id: ccc-1423, label: "Catechism of the Catholic Church 1423–1424", url: "https://www.vatican.va/archive/ENG0015/__P47.HTM" }
+  - { id: ccc-1425, label: "Catechism of the Catholic Church 1425–1426", url: "https://www.vatican.va/archive/ENG0015/__P48.HTM" }
+  - { id: ccc-1434, label: "Catechism of the Catholic Church 1434–1439", url: "https://www.vatican.va/archive/ENG0015/__P4B.HTM" }
+  - { id: ccc-1440, label: "Catechism of the Catholic Church 1440–1449", url: "https://www.vatican.va/archive/ENG0015/__P4C.HTM" }
+  - { id: ccc-1450, label: "Catechism of the Catholic Church 1450–1460", url: "https://www.vatican.va/archive/ENG0015/__P4D.HTM" }
+  - { id: ccc-1461, label: "Catechism of the Catholic Church 1461–1467", url: "https://www.vatican.va/archive/ENG0015/__P4E.HTM" }
+  - { id: ccc-1468, label: "Catechism of the Catholic Church 1468–1470", url: "https://www.vatican.va/archive/ENG0015/__P4F.HTM" }
+  - { id: ccc-1485, label: "Catechism of the Catholic Church 1485–1498", url: "https://www.vatican.va/archive/ENG0015/__P4I.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+  - { id: wiki-rembrandt, label: "Wikipedia: The Return of the Prodigal Son (Rembrandt)", url: "https://en.wikipedia.org/wiki/The_Return_of_the_Prodigal_Son_(Rembrandt)", reference: true }
+
+claims:
+  - says: Christ gave the Church this sacrament for the baptized who sin; Baptism does not take away our weakness; grave sin costs baptismal grace. Its names in West and East.
+    in: [lead-1, quote-1, explain-1, who]
+    quotes:
+      - { from: ccc-1440, cite: CCC 1446, text: "Christ instituted the sacrament of Penance for all sinful members of his Church" }
+      - { from: ccc-1440, cite: CCC 1446, text: "have fallen into grave sin, and have thus lost their baptismal grace" }
+      - { from: ccc-1425, cite: CCC 1426, text: "has not abolished the frailty and weakness of human nature" }
+      - { from: ccc-1423, cite: CCC 1424, text: "It is called the sacrament of confession" }
+      - { from: ccc-1423, cite: CCC 1424, text: "It is called the sacrament of Reconciliation" }
+      - { from: cop, cite: Christ – Our Pascha 449, text: "The Holy Mystery of Repentance (or Confession)" }
+  - says: Only God forgives sins; Christ gave this power to the apostles, and bishops and priests carry on the ministry; the priest is the servant of God's forgiveness, not its master.
+    in: [lead-2, quote-2, explain-2, power, lead-3]
+    quotes:
+      - { from: ccc-1440, cite: CCC 1441, text: "Only God forgives sins" }
+      - { from: ccc-1440, cite: CCC 1441, text: "by virtue of his divine authority he gives this power to men to exercise in his name" }
+      - { from: ccc-1485, cite: CCC 1485 (John 20), text: "Receive the Holy Spirit. If you forgive the sins of any, they are forgiven" }
+      - { from: ccc-1461, cite: CCC 1461, text: "bishops who are their successors, and priests, the bishops' collaborators, continue to exercise this ministry" }
+      - { from: ccc-1461, cite: CCC 1466, text: "The confessor is not the master of God's forgiveness, but its servant" }
+  - says: In the Eastern rite the priest tells the penitent that Christ himself is present, accepting the confession.
+    in: [lead-east, quote-east]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 456, text: "Know, O child, that Christ himself, our Saviour, who knows all the hidden secrets of people's hearts, is invisibly present, accepting your confession" }
+      - { from: cop, cite: Christ – Our Pascha 456, text: "Confession is made before a priest, who is a witness of the sinner's repentance" }
+  - says: The penitent's three acts are contrition, confession and satisfaction; contrition comes first; then the priest absolves.
+    in: [quote-3, explain-3, first, lead-4]
+    quotes:
+      - { from: ccc-1485, cite: CCC 1491, text: "The sacrament of Penance is a whole consisting in three actions of the penitent and the priest's absolution" }
+      - { from: ccc-1440, cite: CCC 1448, text: "namely, contrition, confession, and satisfaction" }
+      - { from: ccc-1450, cite: CCC 1451, text: "Among the penitent's acts contrition occupies first place" }
+      - { from: ccc-1450, cite: CCC 1451, text: "sorrow of the soul and detestation for the sin committed, together with the resolution not to sin again" }
+      - { from: ccc-1450, cite: CCC 1456, text: "All mortal sins of which penitents after a diligent self-examination are conscious must be recounted by them in confession" }
+      - { from: ccc-1450, cite: CCC 1459, text: "One must do what is possible in order to repair the harm" }
+      - { from: ccc-1450, cite: CCC 1460, text: "It can consist of prayer, an offering, works of mercy" }
+      - { from: ccc-1440, cite: CCC 1449, text: "I absolve you from your sins in the name of the Father, and of the Son and of the Holy Spirit" }
+  - says: The seal of confession has no exceptions; the priest may not use what he learns; it holds even after the penitent's death.
+    in: [quote-4, explain-4, seal, lead-5]
+    quotes:
+      - { from: ccc-1461, cite: CCC 1467, text: "every priest who hears confessions is bound under very severe penalties to keep absolute secrecy regarding the sins that his penitents have confessed to him" }
+      - { from: ccc-1461, cite: CCC 1467, text: "This secret, which admits of no exceptions" }
+      - { from: ccc-1461, cite: CCC 1467, text: "He can make no use of knowledge that confession gives him about penitents' lives" }
+      - { from: cop, cite: Christ – Our Pascha 456, text: "the priest is obliged to maintain the strictest secrecy, even after the penitent's death" }
+  - says: The sacrament restores us to God's grace and friendship; Jesus described it in the prodigal son; the priest carries out the ministry of the father; it reconciles us with the Church and usually brings peace of conscience.
+    in: [quote-5, explain-5]
+    quotes:
+      - { from: ccc-1468, cite: CCC 1468, text: "The whole power of the sacrament of Penance consists in restoring us to God's grace and joining us with him in an intimate friendship" }
+      - { from: ccc-1434, cite: CCC 1439, text: "The process of conversion and repentance was described by Jesus in the parable of the prodigal son" }
+      - { from: ccc-1461, cite: CCC 1465, text: "of the Father who awaits the prodigal son and welcomes him on his return" }
+      - { from: ccc-1468, cite: CCC 1469, text: "This sacrament reconciles us with the Church" }
+      - { from: ccc-1468, cite: CCC 1468, text: "is usually followed by peace and serenity of conscience" }
+    note: >-
+      Rembrandt's Return of the Prodigal Son is dated about 1668 or 1669; he died in October 1669 (the Hermitage's dating;
+      Wikipedia is the background here, not a quotation).
+  - says: Serious sins must be confessed at least once a year, and before Communion; regular confession is recommended; in the East the fasts are the customary times; the Lord awaits our repentance.
+    in: [often, year, goodbye]
+    quotes:
+      - { from: ccc-1450, cite: CCC 1457, text: "each of the faithful is bound by an obligation faithfully to confess serious sins at least once a year" }
+      - { from: ccc-1450, cite: CCC 1457, text: "Anyone who is aware of having committed a mortal sin must not receive Holy Communion" }
+      - { from: ccc-1450, cite: CCC 1458, text: "confession of everyday faults (venial sins) is nevertheless strongly recommended by the Church" }
+      - { from: cop, cite: Christ – Our Pascha 461, text: "Appropriate occasions for Confession are the [four] fasts of the liturgical year" }
+      - { from: cop, cite: Christ – Our Pascha 449, text: "the Lord awaits our repentance" }

@@ -1,10 +1,9 @@
 # The grown-up look for the Catechism series (try-out)
 
-**Status (Dec 21, 2026):** the host, the priest and the woman are real cast in the lesson engine (sections 5 and 6),
-still a try-out: no lesson uses them and their files are not in the workshop. The engine learned four small things
-for them (a four-frame walk, praying standing up, a doubled head that turns whole, the smooth look: section 7); his
-people today are unchanged, and `npm test` checks that. The cards have a grown-up look too: the missal page
-(section 8), in the real player.
+**Status (Dec 21, 2026):** the first real grown-up lesson is drafted: **Confession** (section 9), with its script
+and a clip. Nothing is approved. The three tall people are real character files on his Drawings checklist, the
+Caravaggio light and the gallery are in the engine, and the missal cards are in the real player (section 8). His
+kids lessons are unchanged, and `npm test` checks that.
 **His choices (Dec 21, 2026):** tall style **2, double detail** (his head doubled, a finer body), and **Caravaggio
 light everywhere** in the adult videos. The kids videos don't change. His rule the same day: "AI can make anything as
 long as it looks good", so the poses are code-made (section 4). Then: "Make him real cast", then "Priest and woman too".
@@ -12,9 +11,11 @@ Then: "the voxels are all shaded and look like individual voxels, how do we make
 "after that I want to do the cards" (section 8), and **one-frame turns are fine**.
 His answers (Dec 21): **one skin** (not softer, not rounded), cards **D, missal page**, and the lessons are **made
 in Angelio and shown on the courses site**.
-**Next step:** he looks at the real missal cards (section 8) and says what to change. After that, in the order he
-picks: the three on his Drawings checklist with the downloads; the gallery and the light in a real kit; a first real
-adult lesson (confession); getting finished videos onto the courses site.
+His pick after the cards (Dec 21): **the first real lesson** ("you choose the topic, I find 3 to 5 Catechism quotes
+and build the script for you to approve").
+**Next step:** he reads the Confession script and its five questions (`confession-script.md`) and says what to
+change; then the voice (his recording, or the computer voice on his Mac) and the video for his approval. After that:
+the marriage lesson (the wedding set is ready, section 6), and getting finished videos onto the courses site.
 **Where it lives (his choice, Dec 21):** the lessons are made here, in `workshop/`, because the engine, his church,
 the confessional and the wedding set are here and are shared with the kids lessons; a second copy in the courses repo
 would drift. `shalone86/catholic-courses` is The Catholic Sketchbook site (reader and books, no video engine): it
@@ -74,12 +75,13 @@ The clip itself: `host-cast.mp4` (30 seconds, no sound).
 
 - **Does:** walks (the engine's shared route code, round the bench and the pews), four walk frames; points; sits
   down with his feet staying put; kneels; prays standing up (`pose: pray-stand`, new); turns, lifts and bows his
-  head, beard and all; blinks; the eye shine. His files are his usual layout: `vox/cast/tall-host-idle.vox` and
-  `tall-host-poses.vox` (16 frames).
+  head, beard and all; blinks; the eye shine. His files are his usual layout: `tall-host-idle.vox` and
+  `tall-host-poses.vox` (16 frames) in `hub/public/studio/variations/`.
 - **Doesn't:** he turns on the spot in one frame, like his people today (a cut hides it here). No idle bob: a
   grown-up stands still, his head sways a little. No wave, hold or peek yet (he stands). His walk needs
   `speed: 0.62` so his feet don't slide. The poses file doesn't open as an animation in MagicaVoxel yet (the
-  single poses in `vox/poses/` do). Not on his Drawings checklist, the Diorama or the stickers: he is a try-out.
+  single poses in `vox/poses/` do). On his Drawings checklist now ("Grown-up lessons: the tall people", with the
+  downloads); not in the kids' Voxel Diorama and no stickers.
 
 ## 6. The priest and the woman: a confession and a wedding
 
@@ -137,6 +139,29 @@ E, no boxes):
 
 ![Five card looks: quote, title, question](cards.jpg)
 
+## 9. The first real lesson: Confession
+
+`workshop/courses/grown-ups-3d/01-confession/` (a draft, `status: draft`). The script to read: **`confession-script.md`**.
+
+![Stills: the aisle, the confessional, a quotation, the East, kneeling, the absolution, the painting, a question](confession.jpg)
+
+The clip: `confession.mp4` (six stretches of the lesson, 1 minute 46, no sound).
+
+- **Does:** six exact quotations (Catechism 1446, 1441, 1491, 1467, 1468; Christ – Our Pascha 456, East beside
+  West), five questions, the list at the end. The host goes to confession himself, so the three acts are seen:
+  he waits in line, kneels (the light over the door goes on), the priest raises his hand to absolve, he prays his
+  penance in a pew, and the woman takes her turn. Three cut-aways: the nave, an Eastern Catholic church (before the
+  icon of Christ, the priest standing beside), and a gallery with Rembrandt's prodigal son. Every card was checked
+  at video size and at phone width: no face is under one. Nobody walks into anything (the engine's check).
+- **Doesn't:** no voice yet (beeps; his recording or the computer voice is made on his Mac), so the clip is silent
+  and its timing is a guess. No intro or outro. 717 words, over the 550 to 650 guide. The music is a first pick
+  (Amazing Grace, quiet), his to change. Nobody makes the sign of the cross at the absolution (the tall people
+  have no such pose yet). It can't go to Watch & Sing (`watch: false` on the course): how it gets
+  onto catholiccourses.org is not built.
+
+New in the engine for it (`docs/3d-tricks.md`): `caravaggio:` beside any room, a lesson's own `marks:` and `shots:`,
+the `gallery` kit, and the three tall people as real files (`tools/tall-cast.mjs`).
+
 ## Earlier: the gallery with a real painting
 
 ![The four looks](compare.jpg)
@@ -145,8 +170,7 @@ E, no boxes):
 
 **Does:** his real engine and rooms; his real heads, read from `man-beard-idle`, `man-idle`, `woman-idle`; a real
 public-domain painting (Rembrandt, Wikimedia Commons).
-**Doesn't:** the bodies are code-made, not his drawings; the light and the poses are only in this try-out; the
-engine's cards are still the kids style; no words here are a script.
+**Doesn't:** the bodies are code-made, not his drawings; outside section 9, no words here are a script.
 
 ## To see it again
 
@@ -162,8 +186,14 @@ The poses: copy `tryout/host-poses.lesson.yml` to `workshop/courses/adult-mock/0
 Fast check without the studio: `node tryout/pose-shot.cjs out.png "light=flat&poses=kneel,kneel,kneel&faces=0,0.75,1.57"`
 (2 seconds). The sheet and the walk film: `sh tryout/pose-pictures.sh <out>`, then `python3 tryout/pose-sheets.py <out> docs/wip/adult-look`.
 
-The cast clips (sections 5 and 6): `node tryout/tall-cast.mjs` (their six files), `tryout/cast-install.sh` (puts the
-whole try-out into the workshop; `cast-install.sh out` takes it out again), start the studio, then
+The Confession lesson (section 9) needs none of these steps: start the studio and open
+`http://localhost:5178/three?id=grown-ups-3d/01-confession`. Its clip: `sh tryout/lesson-film.sh <out>
+grown-ups-3d/01-confession confession 0-26 114.8-131 146-164 184-195 277-298 325.5-339.4` (about 20 minutes). Its
+checks: `node tryout/collide.cjs grown-ups-3d/01-confession` (nobody inside anything) and `node tryout/card-check.cjs`
+(no face under a card). Its script page: `node tryout/script-page.cjs`.
+
+The cast clips (sections 5 and 6): `node tools/tall-cast.mjs` (their six files, into `hub/public/studio/variations/`),
+`tryout/cast-install.sh` (puts the try-out lessons into the workshop; `cast-install.sh out` takes it out again), start the studio, then
 `sh tryout/cast-film.sh <out> three` (or `host`; 10 minutes). Stills at any second:
 `LESSON=05-three-cast node tryout/cast-shots.cjs <out> 9,22.6`.
 

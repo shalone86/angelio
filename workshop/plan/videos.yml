@@ -29,6 +29,9 @@ courses:
   feasts: {title: "Feasts and Fasts, East and West", pillar: side}
   liturgy-walk: {title: "A Walk Through the Divine Liturgy", pillar: side}
   mass-walk: {title: "A Walk Through the Mass", pillar: side}
+  # For teens and adults, on catholiccourses.org, never in Watch & Sing (owner, Dec 21, 2026): the kids videos go there
+  # as they are; these are the grown-up topics (confession, marriage…) in the grown-up look (docs/wip/adult-look/).
+  grown-ups: {title: "For Grown-Ups (catholiccourses.org)", pillar: side}
 
 videos:
   # ── Pillar 1: what we believe (the Creed) ──
@@ -468,6 +471,9 @@ videos:
   # ── Side series: walk-throughs (owner, Dec 16, 2026): one service, step by step, in its church ──
   - {id: walk-through-divine-liturgy, title: "A Walk Through the Divine Liturgy", course: liturgy-walk, status: todo, note: "Byzantine church set (east.js): may split into several short videos."}
   - {id: walk-through-the-mass, title: "A Walk Through the Mass", course: mass-walk, status: todo, note: "The Latin church set, updated first (sanctuary three steps up: altar, tabernacle with the red lamp, chairs, ambo, credence table): may split into several short videos."}
+
+  # ── For grown-ups (catholiccourses.org; not sent to Watch & Sing: its course.yml says watch: false) ──
+  - {id: grown-ups-confession, title: "Confession (for grown-ups)", course: grown-ups, status: script, lesson: grown-ups-3d/01-confession, note: "The first grown-up 3D lesson, Dec 21, 2026: tall people, Caravaggio light, missal cards. Six quotations (CCC 1446, 1441, 1491, 1467, 1468; Christ – Our Pascha 456), five questions. A draft: he approves the script and quiz, then the video."}
 
 # The bonus shelf: old videos that stay up as they are (saints, popes, comics). Not part of the stopping point; redo any
 # of them only if he wants to.

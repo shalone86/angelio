@@ -309,7 +309,7 @@
       // two lines tall, the words beside it; the highlighted words red. Words still come up as they are read.
       c.globalAlpha = kq;
       // (typewriter quotation marks and apostrophes inside the quotation are set as a book sets them; the words don't change)
-      const curly = (w) => w.replace(/^"/, "“").replace(/^'/, "‘").replace(/"(?=[.,;:!?]*$)/, "”").replace(/'(?=[.,;:!?]*$)/, "’").replace(/'/g, "’");
+      const curly = (w) => w.replace(/^\.\.\.$/, "…").replace(/^"/, "“").replace(/^'/, "‘").replace(/"(?=[.,;:!?]*$)/, "”").replace(/'(?=[.,;:!?]*$)/, "’").replace(/'/g, "’");
       const words = qs.words.map((w) => curly(w[2])), cap = /^[A-Za-z]/.test(words[0]) ? words[0][0].toUpperCase() : "";
       if (cap) words[0] = words[0].slice(1);
       const pw = Math.min(Math.max(W * 0.42, 370), 500), px = W - pw - 28, py = 26 + (1 - kq) * 10, pad = 30;

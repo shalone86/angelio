@@ -6,7 +6,7 @@ slug: adult-mock-cards
 status: draft
 course: adult-mock
 number: 6
-kits: [adult-mock, latin, places, tall-styles, missal]
+kits: [gallery, adult-mock, latin, places, tall-styles, missal]
 kicker: The Seven Sacraments
 cards: missal                 # the grown-up card look; the letters come with the missal kit
 badge: ""

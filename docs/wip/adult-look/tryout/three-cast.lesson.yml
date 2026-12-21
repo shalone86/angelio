@@ -7,7 +7,7 @@ slug: adult-mock-three-cast
 status: draft
 course: adult-mock
 number: 5
-kits: [adult-mock, latin, places, tall-styles]
+kits: [gallery, adult-mock, latin, places, tall-styles]
 kicker: Try-out
 stage:
   smooth: true                 # one skin per person and prop, no grid between the blocks (docs/3d-tricks.md)

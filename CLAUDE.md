@@ -49,6 +49,10 @@
   Its 3D lessons (three.js, click-along; Advent to Theophany in `workshop/courses/celebrate-3d/`): `workshop/three/README.md`.
   Watch & Sing plays them as click-alongs (`lesson3d`), with a copy of the engine: after changing `workshop/three/`, run
   `node tools/lesson3d-sync.mjs` and bump the Watch sw.js VERSION.
+- **Grown-up lessons** (Dec 21, 2026, for catholiccourses.org; never in Watch & Sing): `workshop/courses/grown-ups-3d/` (first: Confession).
+  The kids videos go to that site as they are; the adult topics get the grown-up look: the tall people (`tall-host`, `tall-priest`,
+  `tall-woman`; `tools/tall-cast.mjs`), `caravaggio:` light, `stage.smooth: true`, `cards: missal`, real paintings (`gallery` kit).
+  What it does and doesn't, his choices, the next step: `docs/wip/adult-look/README.md`.
 - **Read Together** (Dec 2026, angelio.org/read-together/, parents section): fluency practice, parent + child. Words and levels: `hub/public/js/fluency-words.js`
   (hearts, rules, overrides; chunk sounds come from `apps/letters/public/js/phonics.js`), rules: `fluency-content.js` (every passage word must be decodable at its
   level or a heart word; `npm test` checks), state `readtogether:v1`. Master content: Studio → Read Together (`content/reading/fluency.json`); `hub/public/data/fluency.json` is the fallback.

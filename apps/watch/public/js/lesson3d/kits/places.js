@@ -81,6 +81,7 @@
     }
     const lamp = box(0.09, 0.09, 0.05, "#3a8a4a", 0, H + 0.02, D / 2 + 0.03, { cast: false, emissive: new THREE.Color("#2fbf5a"), emissiveIntensity: 0.9 });
     const glow = new THREE.PointLight("#ffd8a0", 0.5, 3, 1.4); glow.position.set(2.6, 1.6, 1.5); scene.add(glow);
+    glow.userData.fill = true;   // only there to light the priest's face: Caravaggio light turns it far down (core.js), or he comes out white
     return {
       ...base,
       marks: {

@@ -148,6 +148,40 @@ test("3D missal look (`cards: missal`): the missal kit brings a face for every l
   assert.ok(src.includes('LESSON.cards === "missal"'), "the look is asked for with `cards: missal`");
 });
 
+test("3D rooms: `caravaggio:` turns the room's lights down and adds one warm shadow-casting spot; a lesson's own marks and shots join the set's", () => {
+  const C = loadCore();
+  class Color { constructor(c) { this.c = c; } }
+  class Fog { constructor(c, near, far) { Object.assign(this, { c, near, far }); } }
+  class Obj { constructor() { this.position = { set: (...a) => { this.at = a; } }; this.userData = {}; } }
+  class SpotLight extends Obj { constructor(color, intensity) { super(); Object.assign(this, { isLight: true, isSpotLight: true, color, intensity, castShadow: false, target: new Obj() }); this.shadow = { mapSize: { set() {} }, camera: {} }; } }
+  class PointLight extends Obj { constructor(color, intensity) { super(); Object.assign(this, { isLight: true, isPointLight: true, color, intensity }); } }
+  const T = { Color, Fog, SpotLight, PointLight };
+  const made = () => {
+    const sun = { isLight: true, intensity: 1, castShadow: true, userData: {} }, candle = { isLight: true, isPointLight: true, intensity: 1, userData: {} };
+    const lamp = { isLight: true, isPointLight: true, intensity: 1, userData: { fill: true } }, pew = { userData: {} };
+    const all = [sun, candle, lamp, pew];
+    return { sun, candle, lamp, all, scene: { traverse: (f) => all.forEach(f), add: (...o) => all.push(...o) } };
+  };
+  C.SETS["test-room"] = () => ({ marks: { door: { pos: [0, 0, 0] }, seat: { pos: [1, 0, 0] } }, shots: { wide: { pos: [0, 2, 5], look: [0, 1, 0] } }, solids: [], parts: {} });
+
+  const plain = made(), set0 = C.room(T, plain.scene, { set: "test-room" });
+  assert.deepEqual([plain.sun.intensity, plain.candle.intensity, plain.all.length], [1, 1, 4], "a room without it is lit as before");
+  assert.deepEqual(Object.keys(set0.marks), ["door", "seat"]);
+
+  const r = made(), set = C.room(T, r.scene, {
+    set: "test-room", caravaggio: { from: [1, 3, 1], at: [2, 1, 0], bounce: [0, 0.3, 0] },
+    marks: { seat: { pos: [2, 0, 0] }, line: { pos: [3, 0, 0] } }, shots: { close: { pos: [0, 1, 2], look: [0, 1, 0] } },
+  });
+  assert.deepEqual([r.sun.intensity, r.candle.intensity, r.lamp.intensity].map((v) => +v.toFixed(2)), [0.16, 0.7, 0.2], "the room's light to 16%, candles to 70%, a fill lamp (userData.fill) to 20%");
+  assert.equal(r.sun.castShadow, false, "the room's own lights stop casting shadows (two shadow lights mix up)");
+  const spots = r.all.filter((o) => o.isSpotLight), bounce = r.all.filter((o) => o.isPointLight && o !== r.candle && o !== r.lamp);
+  assert.equal(spots.length, 1); assert.equal(spots[0].castShadow, true); assert.deepEqual(spots[0].at, [1, 3, 1]); assert.deepEqual(spots[0].target.at, [2, 1, 0]);
+  assert.equal(bounce.length, 1, "the faint warm bounce from the floor");
+  assert.ok(r.scene.background instanceof Color && r.scene.fog instanceof Fog, "the room fades into the dark");
+  assert.equal(JSON.stringify(set.marks), JSON.stringify({ door: { pos: [0, 0, 0] }, seat: { pos: [2, 0, 0] }, line: { pos: [3, 0, 0] } }), "the lesson's marks join the set's, and win");
+  assert.deepEqual(Object.keys(set.shots), ["wide", "close"]);
+});
+
 test("3D lines: each say and recap line, with its choices and its right answer (counted from 1)", () => {
   const lines = threeLines(sample);
   assert.deepEqual(lines.map((l) => l.name), ["intro", "quote", "comings", "comings-recap", "pick", "pick-recap", "remember", "outro"]);
@@ -211,7 +245,7 @@ test("every 3D lesson opens and plays: its words, cues, rooms, marks and props",
     assert.deepEqual(notes, [], `${where}: a cue's words aren't in its line`);
     const C = loadCore(kitNames(info.lesson));
     const tl = C.compile(lesson); // throws on a cue word that isn't in the line, a wrong pose, a question with no right answer
-    const set = C.SETS[lesson.stage.set]?.(fakeThree(), fakeThree(), lesson.stage);   // the room is built from its spec (table, cast seats)
+    const set = C.SETS[lesson.stage.set] && C.room(fakeThree(), fakeThree(), lesson.stage);   // the room is built from its spec (table, cast seats, the lesson's own marks and shots)
     assert.ok(set, `${where}: no room "${lesson.stage.set}"`);
     const props = {};
     for (const [name, p] of Object.entries(lesson.stage.props ?? {})) {
@@ -237,7 +271,7 @@ test("every 3D lesson opens and plays: its words, cues, rooms, marks and props",
     // away scenes (`stage.away`, cut to with `go:`): their own rooms, shots and parts
     const away = {};
     for (const [name, a] of Object.entries(lesson.stage.away ?? {})) {
-      away[name] = C.SETS[a.set]?.(fakeThree(), fakeThree(), a); assert.ok(away[name], `${where}: no room "${a.set}" for away scene ${name}`);
+      away[name] = C.SETS[a.set] && C.room(fakeThree(), fakeThree(), a); assert.ok(away[name], `${where}: no room "${a.set}" for away scene ${name}`);
       for (const [pn, p] of Object.entries(a.props ?? {})) {                     // props there, on that scene's marks
         assert.ok(C.PROPS[p.kit], `${where}: prop ${pn} has no kit "${p.kit}"`);
         assert.ok(away[name].marks[p.mark], `${where}: prop ${pn} stands on no mark "${p.mark}" in ${a.set}`);

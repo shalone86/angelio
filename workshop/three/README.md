@@ -33,6 +33,12 @@ question, recap and words bar a missal's look: parchment, red rubrics, a big red
 letters (Spectral, packed into `kits/missal.js` by `tools/missal-kit.mjs`; its licence: `fonts/Spectral-OFL.txt`).
 Lessons without it keep the kids cards.
 
+**Grown-up light and a lesson's own staging** (Dec 2026): beside any room's `set:` (the stage or an away place),
+`caravaggio: { from, at, power, angle, keep, bounce }` turns the room's lights down and adds one warm spotlight with
+soft shadows; `marks:` and `shots:` there add the lesson's own places and camera shots to the set's (the lesson's win).
+The tall people are cast like anyone: `figure: tall-host-idle`, `size: 0.9302`, `look: { eyes, hair }`. A big painting:
+the `gallery` kit. First lesson: `courses/grown-ups-3d/01-confession`. Lessons without these are unchanged.
+
 **Cutting away** (Dec 2026): `stage.away: { creation: { set: creation } }` adds a whole other place; a cue `go: creation`
 cuts there (its own shots and parts, e.g. `light: creation.bang`), and `go: home` cuts back to the room. The classroom
 (`kits/believe.js`) is home base; cut away whenever something can be shown as a whole scene.

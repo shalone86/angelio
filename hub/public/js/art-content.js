@@ -976,6 +976,18 @@ export const CHECKLISTS = [
     ],
   },
   {
+    id: "grown-up-people", title: "Grown-up lessons: the tall people", game: "Grown-up lessons (catholiccourses.org)",
+    note: "Only for the grown-up lessons: your heads with every block doubled, on a taller, finer body, in real colors. Each has a standing model and a sheet of poses (stand, walk, kneel, sit, bless, point, pray). Download one, change anything, and upload it: once uploaded, it's yours.",
+    items: [
+      { slug: "tall-host-idle", label: "The host (standing)", size: [18, 43], download: "variation:tall-host-idle" },
+      { slug: "tall-host-poses", label: "The host: his poses", size: [18, 43], download: "variation:tall-host-poses" },
+      { slug: "tall-priest-idle", label: "The priest in cassock and stole (standing)", size: [18, 43], download: "variation:tall-priest-idle" },
+      { slug: "tall-priest-poses", label: "The priest: his poses", size: [18, 43], download: "variation:tall-priest-poses" },
+      { slug: "tall-woman-idle", label: "The woman (standing)", size: [18, 43], download: "variation:tall-woman-idle" },
+      { slug: "tall-woman-poses", label: "The woman: her poses", size: [18, 43], download: "variation:tall-woman-poses" },
+    ],
+  },
+  {
     id: "character-hats", title: "Characters: hats", game: "None yet",
     note: "Each hat snaps onto any of your characters (it follows the head). Drawn on your man's head, idle frames.",
     items: [
