@@ -84,3 +84,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Raphael with Tobias is disguised as a man for the trip (a plain traveler); the angel appears only when he says who he is (`hide` the man, `show` the angel on the same mark) (Dec 20).
 - A mark stands clear of every step in the ground (a terrace edge clipped a man's legs): look at the feet in a picture (Dec 20).
 - The computer voice trips on "St.": in a spoken quote leave the abbreviation out with "..." (Dec 20).
+- A camera never sits between two people standing close (the manger shot cut through Mary's and Joseph's heads): use the shot from in front (Dec 20).
+- A night scene keeps the sky open and the ground light enough to see faces; a tall mountain hides the stars (Dec 20).
+- Two people who share a scene but not a moment (David and Isaiah) stand well apart, never on marks made for an embrace or anointing (Dec 20).

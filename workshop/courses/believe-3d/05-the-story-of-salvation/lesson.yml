@@ -1,0 +1,325 @@
+# The fifth "What We Believe" lesson, a 3D click-along (Dec 20, 2026). Home base is the classroom; it cuts away to
+# five scenes down the long road from the first promise to Jesus: Adam and Eve in the garden, Abraham under the stars,
+# Moses and the people at Mount Sinai, King David and the prophet Isaiah on the hills of Bethlehem, and the manger.
+# It ends at the empty tomb. No intro or outro. Computer voice. All characters are his (the Jesse Tree people).
+title: The Story of Salvation, from Adam to Jesus
+slug: the-story-of-salvation
+status: draft
+course: believe-3d
+number: 5
+excerpt: >-
+  God made a promise to Adam and Eve, and kept it. Follow the promise through Abraham, Moses, David and the prophets, all the way to Jesus. For kids.
+watch_id: the-story-of-salvation
+kits: [believe, jesse-tree, christmas, places-bible, places-world]
+kicker: What We Believe · Lesson 5
+voice:
+  speaker: "qwen:storyteller"
+  speed: 0.9
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#3a2a6a", "#7a4aa8", "#f0b86a"]
+  title: "The Story of Salvation"
+  lead: "From Adam to Jesus"
+  cam: [0.0, 0.2, 1.0]
+  hero:
+    - { figure: moses-idle, size: 1.05, pos: [0.0, 0, 0.15], face: 0.0, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: adam-idle, size: 0.9, pos: [-1.05, 0, -0.1], face: 0.25, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c68c5a" } }
+    - { figure: king-david-idle, size: 0.9, pos: [1.0, 0, -0.1], face: -0.3, look: { hair: "#a0542a", eyes: "#2a1a10", skin: "#d8a878" } }
+
+stage:
+  set: classroom
+  cast:
+    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
+    s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
+    s2:  { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, title: "God's Promise" }
+    globe: { kit: globe, mark: table }
+  away:
+    eden:
+      set: eden
+      cast:
+        adam: { body: man, figure: adam-idle, mark: adam, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c68c5a" } }
+        eve:  { body: woman, figure: eve-idle, mark: eve, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c68c5a" } }
+    stars:
+      set: wilderness
+      night: true
+      cast:
+        abraham: { body: man-beard, figure: abraham-idle, mark: one, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
+        sarah:   { body: woman, figure: old-woman-idle, mark: tent, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
+    sinai:
+      set: wilderness
+      cast:
+        moses:  { body: man-beard, figure: moses-idle, mark: one, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
+        father: { body: man-beard, figure: manna-father-idle, mark: two, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        mother: { body: woman, figure: manna-idle, mark: three, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a" } }
+        boy:    { body: child, figure: manna-boy-idle, mark: kid-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        girl:   { body: child-girl, figure: manna-girl-idle, mark: kid-r, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a" } }
+    hills:
+      set: hills
+      cast:
+        david:  { body: man-beard, figure: king-david-idle, mark: david, look: { hair: "#a0542a", eyes: "#2a1a10", skin: "#d8a878" } }
+        isaiah: { body: man-beard, figure: isaiah-idle, mark: jesse, hidden: true, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#c89060" } }
+      props:
+        flock: { kit: flock, mark: flock }
+    bethlehem:
+      set: bethlehem-cave
+      cast:
+        mary:   { body: woman, figure: mary-idle, mark: mary-side, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        joseph: { body: man-beard, figure: joseph-idle, mark: joseph-side, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
+        baby:   { body: child, figure: baby-lying-idle, mark: baby, size: 0.55, glow: "#ffe7a8", look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
+      props:
+        manger: { kit: manger, mark: manger, baby: false }
+        ox:     { kit: ox, mark: ox }
+        donkey: { kit: donkey, mark: donkey }
+        star:   { kit: bethlehem-star, mark: star }
+    easter:
+      set: calvary
+      time: dawn
+      cast:
+        jesus: { body: man-beard, figure: jesus-risen-idle, mark: risen, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. Adam and Eve, and the first promise
+  - id: lead-1
+    say: The Bible tells one big story, and it starts with a promise. In the beginning, Adam and Eve turned away from God. An Eastern Catholic catechism says
+    cues:
+      - { at: 0, camera: host, card: none, dad: wave }
+      - { at: An Eastern, dad: point }
+
+  - id: quote-1
+    say: Immediately after their fall, God announces to Adam and Eve his promise of salvation.
+    quote: { cite: Christ – Our Pascha 160, highlight: his promise of salvation }
+    cues:
+      - { at: 0, go: eden, camera: wide, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      God gave Adam and Eve a beautiful garden. But they did not listen to God. That was the first sin, and it
+      hurt the whole world. Did God stop loving them? No! Right away, God promised that one day someone would come
+      to save us. Salvation means being saved. The rest of the story is God keeping that promise.
+    cues:
+      - { at: 0, camera: pair }
+      - { at: Did God stop, adam: { head: left }, eve: { head: right } }
+
+  - id: promise
+    say: What did God promise Adam and Eve? Someone would come to save us, a bigger garden, or nothing at all?
+    ask:
+      choose:
+        - { text: Someone would come to save us, say: Someone would come to save us }
+        - { text: A bigger garden, say: a bigger garden }
+        - { text: Nothing at all, say: nothing at all }
+      answer: 1
+      recap: { say: "What did God promise Adam and Eve? Someone would come to save us, a bigger garden, or nothing at all?", q: "What did God promise Adam and Eve?" }
+    cues: []
+
+  # 2. Abraham: a blessing for all nations
+  - id: lead-2
+    say: Someone would come to save us! Many years later, God chose a man named Abraham. The Catechism tells us what God said to him
+    cues:
+      - { at: 0, go: home, camera: wide, dad: point }
+
+  - id: quote-2
+    say: In you all the nations of the earth shall be blessed.
+    quote: { cite: Catechism 59, highlight: all the nations }
+    cues:
+      - { at: 0, go: stars, camera: wide, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Abraham and his wife Sarah were old, and they had no children. One night, God told Abraham to look up and
+      count the stars. Your family will be that big, God said. Abraham believed God. And God promised that from
+      Abraham's family, a blessing would come for every person in the whole world.
+    cues:
+      - { at: One night, camera: sky, abraham: { head: up-left } }
+      - { at: Abraham believed, camera: close, abraham: { head: ahead } }
+
+  - id: stars
+    say: What did God tell Abraham to count? The stars, his sheep, or his coins?
+    ask:
+      choose:
+        - { text: The stars, say: The stars }
+        - { text: His sheep, say: his sheep }
+        - { text: His coins, say: his coins }
+      answer: 1
+      recap: { say: "What did God tell Abraham to count? The stars, his sheep, or his coins?", q: "What did God tell Abraham to count?" }
+    cues: []
+
+  # 3. Moses: God frees his people and gives the Law
+  - id: lead-3
+    say: The stars! Abraham's family grew and grew into a people called Israel. But they became slaves in the land of Egypt. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: point }
+
+  - id: quote-3
+    say: God formed Israel as his people by freeing them from slavery in Egypt.
+    quote: { cite: Catechism 62, highlight: freeing them from slavery }
+    cues:
+      - { at: 0, go: sinai, camera: wide, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      God sent Moses to lead his people out of Egypt. They walked through the desert to a mountain called Sinai.
+      There, God gave them the Ten Commandments, so they would know how to love God and each other. God said, I
+      will be your God, and you will be my people. And the people kept waiting for the Savior God had promised.
+    cues:
+      - { at: They walked, camera: mount }
+      - { at: "There, God gave", light: mount.fire }
+      - { at: And the people, camera: wide }
+
+  - id: moses
+    say: Who led God's people out of Egypt? Moses, Adam, or David?
+    ask:
+      choose:
+        - { text: Moses, say: Moses }
+        - { text: Adam, say: Adam }
+        - { text: David, say: David }
+      answer: 1
+      recap: { say: "Who led God's people out of Egypt? Moses, Adam, or David?", q: "Who led God's people out of Egypt?" }
+    cues: []
+
+  # 4. David and the prophets
+  - id: lead-4
+    say: Moses! Later, God chose a shepherd boy from Bethlehem to be the king. His name was David. And God sent prophets to speak for him. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: point }
+
+  - id: quote-4
+    say: Through the prophets, God forms his people in the hope of salvation.
+    quote: { cite: Catechism 64, highlight: the hope of salvation }
+    cues:
+      - { at: 0, go: hills, camera: wide, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      God made a promise to King David. One day, a king from your family will rule forever. Then the prophets,
+      like Isaiah, told the people more. The Savior will be born in Bethlehem. A virgin will be his mother. He will
+      be called Emmanuel, which means God is with us. So the people hoped, and prayed, and waited.
+    cues:
+      - { at: 0, camera: close }
+      - { at: Then the prophets, show: isaiah, camera: wide }
+
+  - id: town
+    say: Where did the prophets say the Savior would be born? Bethlehem, Egypt, or Rome?
+    ask:
+      choose:
+        - { text: Bethlehem, say: Bethlehem }
+        - { text: Egypt, say: Egypt }
+        - { text: Rome, say: Rome }
+      answer: 1
+      recap: { say: "Where did the prophets say the Savior would be born? Bethlehem, Egypt, or Rome?", q: "Where did the prophets say the Savior would be born?" }
+    cues: []
+
+  # 5. Jesus, the promised Savior
+  - id: lead-5
+    say: Bethlehem! And at last, the waiting was over. Mary had a baby in Bethlehem, and the angel gave him a name. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand }
+
+  - id: quote-5
+    say: "Jesus means in Hebrew: God saves."
+    quote: { cite: Catechism 430, highlight: God saves }
+    cues:
+      - { at: 0, go: bethlehem, camera: wide, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-5
+    say: >-
+      Jesus is the Savior God promised to Adam and Eve. He is the blessing for all nations that God promised to
+      Abraham. He is the king from David's family who rules forever. Jesus died on the cross and rose again to
+      save us from sin and death. God kept every promise!
+    cues:
+      - { at: 0, camera: holy-family }
+      - { at: Jesus died, go: easter, camera: garden }
+
+  - id: teach
+    say: >-
+      Now you're the teacher! Your class wants to know how the big story ends. Which sentence goes on the board?
+      God promised a Savior, and Jesus is the Savior. God forgot his promise. Or, the story has no ending?
+    ask:
+      choose:
+        - { text: "God promised a Savior, and Jesus is the Savior.", say: "God promised a Savior, and Jesus is the Savior" }
+        - { text: God forgot his promise., say: God forgot his promise }
+        - { text: The story has no ending., say: the story has no ending }
+      answer: 1
+      write: board
+      hold: 4.4
+      then: { kid: reach, s1: wave, s2: wave }
+      recap:
+        say: True or false? God stopped loving Adam and Eve after they sinned.
+        q: "True or false? God stopped loving Adam and Eve after they sinned."
+        choose: ["True", "False"]
+        answer: 2
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], dad: { walk: host-aside }, kid: { head: ahead } }
+      - { at: Your class, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board }
+
+  - id: taught
+    say: Your class learned it! God promised a Savior, and Jesus is the Savior. You're a great teacher.
+    cues:
+      - { at: 0, camera: class }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: stand }
+
+  - id: goodbye
+    say: Great remembering! From Adam to Jesus, God always keeps his promises. See you next time!
+    cues:
+      - { at: 0, camera: end, dad: wave }
+
+sources:
+  - { id: ccc-fall, label: "Catechism of the Catholic Church (the fall)", url: "https://www.vatican.va/archive/ENG0015/__P1C.HTM" }
+  - { id: ccc-rev, label: "Catechism of the Catholic Church (God reveals his plan)", url: "https://www.vatican.va/archive/ENG0015/__PG.HTM" }
+  - { id: ccc-jesus, label: "Catechism of the Catholic Church (Jesus)", url: "https://www.vatican.va/archive/ENG0015/__P1E.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: Right after the first sin, God promised to save us; he did not abandon Adam and Eve.
+    in: [lead-1, quote-1, explain-1, promise, teach]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 160, text: "Immediately after their fall, God announces to Adam and Eve his" }
+      - { from: cop, cite: Christ – Our Pascha 160, text: "promise of salvation" }
+      - { from: ccc-fall, cite: CCC 410, text: "After his fall, man was not abandoned by God." }
+  - says: God chose Abraham and promised that all nations would be blessed through him; Abraham believed.
+    in: [lead-2, quote-2, explain-2, stars]
+    quotes:
+      - { from: ccc-rev, cite: CCC 59, text: "In you all the nations of the earth shall be blessed." }
+    note: >-
+      Abraham and Sarah being old and childless, and God telling Abraham to count the stars, are from Genesis 15:5 and 18:11.
+  - says: God freed Israel from slavery in Egypt through Moses and gave them his law at Mount Sinai; they looked for the promised Savior.
+    in: [lead-3, quote-3, explain-3, moses]
+    quotes:
+      - { from: ccc-rev, cite: CCC 62, text: "God formed Israel as his people by freeing them from slavery in Egypt." }
+      - { from: ccc-rev, cite: CCC 62, text: "through Moses, gave them his law" }
+      - { from: ccc-rev, cite: CCC 62, text: "so that they would look for the promised Saviour" }
+  - says: God promised David a kingdom that lasts forever, and the prophets told of the Savior to come (Emmanuel, born of a virgin).
+    in: [lead-4, quote-4, explain-4, town]
+    quotes:
+      - { from: ccc-rev, cite: CCC 64, text: "Through the prophets, God forms his people in the hope of salvation" }
+      - { from: cop, cite: Christ – Our Pascha 167, text: "covenant with King David prefigures the kingdom of God" }
+      - { from: cop, cite: Christ – Our Pascha 162, text: "Behold, the virgin shall conceive and bear a son," }
+    note: >-
+      David the shepherd boy from Bethlehem is 1 Samuel 16; the Savior born in Bethlehem is the prophet Micah 5:1 (quoted in Matthew 2:6).
+  - says: Jesus is the promised Savior; his name means "God saves".
+    in: [lead-5, quote-5, explain-5, taught, goodbye]
+    quotes:
+      - { from: ccc-jesus, cite: CCC 430, text: 'Jesus means in Hebrew: "God saves."' }
