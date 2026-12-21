@@ -37,7 +37,7 @@ videos:
   - id: what-are-angels
     title: "What Are Angels?"
     course: believe
-    status: script
+    status: done
     lesson: believe-3d/03-what-are-angels
     replaces: [what-are-angels, what-are-cherubim, what-are-seraphim, what-is-the-order-and-number-of-angels, what-are-evil-angels]
     note: "fold the choirs of angels and the fallen angels into one kids lesson"
