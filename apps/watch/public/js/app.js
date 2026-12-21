@@ -19,17 +19,29 @@ import { afterVoice, beforeWhy } from "./quiz-voice.js";
 import { quizTip, QUIZ_TIP } from "./quiz-tip.js";
 import { SCENES, sceneIdForCourse } from "./course-scenes.js";
 import { mountScene } from "./scene-hero.js";
-import { seasonOn, matchesSeason, jesseTreeShows } from "./season.js";
+import { seasonOn, matchesSeason, jesseTreeShows, storyOrder, christmasComing, COMING, STORY } from "./season.js";
 import { vary } from "./kit/vary.js";
 import { cleanPlayer, playable, timedLines } from "./song3d/data.js";
 import { backTarget, lengthLabel } from "./nav.js";
 import { search, resultLine } from "./search.js";
+import { HYMN_CARDS } from "./hymn-cards.js";
 
 const app = document.getElementById("app");
 let LIB = { courses: [], albums: [], lessons: [], songs: [] };
 const lessonById = (id) => LIB.lessons.find((l) => l.id === id);
 const songById = (id) => LIB.songs.find((s) => s.id === id);
-const courseById = (id) => LIB.courses.find((c) => c.id === id);
+// The Christmas cards on angelio.org's home open these two as courses (Shalone, Dec 21: "Christmas is coming!" landed on the
+// Watch & Sing home, not the Christmas lessons). Built from season.js, never saved in the library; a real course with the same id wins.
+const SEASON_COURSES = {
+  "christmas-coming": { title: COMING.label, emoji: COMING.emoji, items: COMING.lessons },
+  christmas: { title: "Christmas", emoji: "⭐", items: STORY.christmas },
+};
+const seasonCourse = (id) => {
+  const c = Object.prototype.hasOwnProperty.call(SEASON_COURSES, id) && SEASON_COURSES[id];
+  const items = c ? c.items.filter((i) => lessonById(i)) : [];
+  return items.length ? { id, ...c, items } : undefined;
+};
+const courseById = (id) => LIB.courses.find((c) => c.id === id) ?? seasonCourse(id);
 const albumById = (id) => LIB.albums.find((a) => a.id === id);
 const personById = (id) => LIB.people?.find((p) => p.id === id);
 const personId = (name) => name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -57,7 +69,7 @@ const route = createRouter([
   [/^quiz\/([\w-]+)$/, (l) => viewQuiz(l)],
   [/^course\/([\w-]+)\/([\w-]+)\/quiz$/, (c, l) => viewQuiz(l, c)],
   [/^person\/([\w-]+)$/, viewPerson],
-  [/^all\/(courses|lessons|albums|songs)$/, viewAll],
+  [/^all\/(courses|lessons|albums|songs|hymns)$/, viewAll],
   [/^album\/([\w-]+)$/, (a) => viewSongs(albumById(a)?.items[0], a)],
   [/^album\/([\w-]+)\/([\w-]+)$/, (a, s) => viewSongs(s, a)],
   [/^song\/([\w-]+)$/, (s) => viewSongs(s)],
@@ -112,7 +124,7 @@ function start(video) {
 
 // Songs that have a lead sheet (made at angelio.org/admin/leadsheet.html), asked once.
 let sheetIds;
-const leadSheets = () => (sheetIds ??= fetch("/api/leadsheets").then((r) => (r.ok ? r.json() : { ids: [] })).then((j) => j.ids ?? []).catch(() => []));
+const leadSheets = () => (sheetIds ??= fetch("/api/leadsheets").then((r) => (r.ok ? r.json() : Promise.reject(new Error("no sheets")))).then((j) => j.ids ?? []).catch(() => { sheetIds = undefined; return []; })); // a failed ask is tried again next time
 
 // ───────── home ─────────
 
@@ -135,6 +147,30 @@ const groupCard = (href, g, list, noun) => {
       <span class="tag">${g.items.length} ${noun}</span>
       ${done ? `<span class="muted small">${done} of ${g.items.length} watched</span>` : ""}
     </a>`;
+};
+// Hymns to sing along with (Bell Tower's Songbook; the cards are made by tools/hymn-cards.mjs). A hymn has no picture,
+// so its card shows its first notes in the bell colors. Tapping one opens the sing-along, with a way back here.
+const HYMN_SKY = { advent: ["#3a2f6b", "#6a55a8"], christmas: ["#1e2a5a", "#3b4a8c"], lent: ["#4b2a63", "#7a4a8f"], easter: ["#b8860b", "#f0c95a"] };
+const HYMN_KIND = { eastern: "🎶 Eastern chant", carol: "⭐ Carol", hymn: "⛪ Hymn" };
+const hymnHref = (h) => `/belltower/?from=watch#/songs/${h.id}`;
+const hymnThumb = (h) => {
+  const sky = HYMN_SKY[h.seasons[0]] ?? (h.kind === "eastern" ? ["#7a1f2b", "#c9973a"] : ["#2f6f8f", "#8fc7d9"]);
+  return `<span class="thumb hymn-thumb" style="--sky1:${sky[0]};--sky2:${sky[1]}">${h.notes.map(([c, x, w, y]) => `<i style="left:${x}%;width:${w}%;top:${y}%;background:${c}"></i>`).join("")}<b aria-hidden="true">▶</b></span>`;
+};
+const hymnTag = (h) => `${HYMN_KIND[h.kind] ?? HYMN_KIND.hymn}${h.slavonic ? " · Slavonic too" : ""}`;
+const hymnCard = (h) => `
+  <a class="video-card hymn-card" href="${hymnHref(h)}">
+    ${hymnThumb(h)}
+    <span class="video-title">${esc(h.title)}</span>
+    <span class="tag">${hymnTag(h)}</span>
+  </a>`;
+/** The hymns for a season's shelves: the season's own first, then the all-year ones, then the rest. */
+const hymnsInOrder = (seasonId, list = HYMN_CARDS) => [
+  ...list.filter((h) => h.seasons.includes(seasonId)), ...list.filter((h) => !h.seasons.length), ...list.filter((h) => h.seasons.length && !h.seasons.includes(seasonId))];
+/** The hymns a "Hymn of the day" is picked from: the season's own, or the all-year ones when it has none. */
+const hymnsOfSeason = (seasonId, list = HYMN_CARDS) => {
+  const fit = list.filter((h) => h.seasons.includes(seasonId));
+  return fit.length ? fit : list.filter((h) => !h.seasons.length);
 };
 const mountCourseThumbs = (root) => {
   const stops = [...root.querySelectorAll(".course-thumb-canvas")].map((cv) => mountScene(cv, cv.dataset.scene, { still: true }));
@@ -173,6 +209,7 @@ const LISTS = {
   lessons: { emoji: "📚", title: "Lessons", blurb: "Watch, and try the quiz.", cards: () => newest(LIB.lessons).map((l) => card(`#/lesson/${l.id}`, l, l.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(l.id).stars)}</span>` : "")) },
   albums: { emoji: "💿", title: "Albums", blurb: "Songs that play one after another.", cards: () => LIB.albums.map((a) => groupCard(`#/album/${a.id}`, a, LIB.songs, "songs")) },
   songs: { emoji: "🎵", title: "Songs", blurb: "Sing and dance!", cards: () => newest(LIB.songs).map((s) => card(`#/song/${s.id}`, s)) },
+  hymns: { emoji: "🎶", title: "Hymns", blurb: "Tap one and sing along. The words light up.", cards: () => hymnsInOrder(seasonOn(seasonToday())?.id).map(hymnCard) },
 };
 
 // A course and a song of the day: the same for everyone on a given day, new the next day.
@@ -189,11 +226,27 @@ function seasonToday() {
   if (!d) { try { d = localStorage.getItem("watch:date"); } catch { /* none */ } }
   return /^\d{4}-\d{2}-\d{2}$/.test(d ?? "") ? d : new Date();
 }
+// Dec 17 to Christmas Eve: "Christmas is coming!", the lessons to know before the feast (his pick, Dec 19, 2026)
+function comingShelf() {
+  if (!christmasComing(seasonToday())) return "";
+  const cards = COMING.lessons.map((id) => LIB.lessons.find((l) => l.id === id)).filter(Boolean)
+    .map((l) => card(`#/lesson/${l.id}`, l, l.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(l.id).stars)}</span>` : ""));
+  if (!cards.length) return "";
+  return `
+  <section class="shelf season-shelf" style="--season:${COMING.color}" data-season="christmas-coming">
+    <div class="season-head">
+      <h2 class="shelf-title"><span aria-hidden="true">${COMING.emoji}</span> ${esc(COMING.label)}</h2>
+      <button class="btn season-say" data-say="${esc(COMING.line)}" aria-label="Hear it read aloud">🔊 Hear it</button>
+    </div>
+    <p class="shelf-blurb season-line">${esc(COMING.line)}</p>
+    <div class="shelf-row">${cards.join("")}</div>
+  </section>`;
+}
 function seasonShelf() {
   const se = seasonOn(seasonToday());
   if (se.id === "ordinary") return "";
   const courses = LIB.courses.filter((c) => matchesSeason(c, se.id)), albums = LIB.albums.filter((a) => matchesSeason(a, se.id));
-  const lessons = newest(LIB.lessons).filter((l) => matchesSeason(l, se.id));
+  const lessons = storyOrder(newest(LIB.lessons).filter((l) => matchesSeason(l, se.id)), se.id);   // Christmas: in story order, the old videos last
   const songs = newest(LIB.songs).filter((x) => matchesSeason(x, se.id));
   const cards = [
     ...(se.id === "advent" ? jesseCard() : []),
@@ -262,7 +315,7 @@ const HOME_SCROLL = "watch:homeScroll";
 function viewHome() {
   // in a church season (Advent, Christmas, Lent…), the lesson and song of the day come from that season's own, when it has some (his ask, Dec 17)
   const se = seasonOn(seasonToday()), inSeason = (list) => { const fit = se ? list.filter((x) => matchesSeason(x, se.id)) : []; return fit.length ? fit : list; };
-  const lesson = ofTheDay(inSeason(LIB.lessons), 0), song = ofTheDay(inSeason(LIB.songs), 3);
+  const lesson = ofTheDay(inSeason(LIB.lessons), 0), song = ofTheDay(inSeason(LIB.songs), 3), hymn = ofTheDay(hymnsOfSeason(se?.id), 5);
   const today = (href, label, item, extra = "") => `<a class="today-card" href="${href}">
         <span class="today-label">${label}</span>
         <span class="thumb"><img src="${esc(item.poster ?? "")}" alt=""></span>
@@ -276,8 +329,13 @@ function viewHome() {
     <section class="today">
       ${lesson ? today(`#/lesson/${lesson.id}`, "📚 Lesson of the day", lesson, lesson.quiz ? `<span class="tag">📝 Quiz ${starsHtml(S.progress(lesson.id).stars)}</span>` : "") : ""}
       ${song ? today(`#/song/${song.id}`, "🎵 Song of the day", song) : ""}
+      ${hymn ? `<a class="today-card hymn-today" href="${hymnHref(hymn)}">
+        <span class="today-label">🎶 Hymn of the day</span>
+        ${hymnThumb(hymn)}
+        <span class="video-title">${esc(hymn.title)}</span><span class="tag">${hymnTag(hymn)}</span></a>` : ""}
     </section>
     ${seasonShelf()}
+    ${comingShelf()}
     ${Object.entries(LISTS).map(([k, L]) => shelf(L.emoji, L.title, L.blurb, L.cards().slice(0, 12).join(""), k)).join("")}
     ${stickerBook()}
     ${STICKER_WORLD && !S.stickers().length ? `<p class="center"><a class="btn world-link" href="${STICKER_WORLD}">🌍 Play in Sticker World</a></p>` : ""}`;
@@ -605,6 +663,7 @@ function viewSongs(songId, albumId) {
   const video = app.querySelector("video"), list = app.querySelector(".playlist");
   const slot = app.querySelector(".s3d-slot"), wrap = app.querySelector(".video-wrap"), switchRow = app.querySelector(".s3d-switch");
   let s3d = null, token = 0;
+  slot.addEventListener("s3d-offline", (e) => speak(e.detail)); // once per page, not once per song
   // "Song · 3 min" (the length once the video knows it), with the album's name after it.
   const paintSub = (secs) => { app.querySelector(".page-sub").textContent = lengthLabel("Song", secs) + (album ? ` · ${album.emoji} ${album.title}` : ""); };
   video.onloadedmetadata = () => paintSub(video.duration);
@@ -618,6 +677,13 @@ function viewSongs(songId, albumId) {
   };
   const playVideo = (song) => {
     stop3d(); slot.hidden = true; wrap.hidden = false;
+    if (!song.video) { // an animated-only song whose stage can't start: say so kindly instead of a broken player
+      wrap.hidden = true; slot.hidden = false;
+      const line = "The animated song can't start on this device. Try another one!";
+      slot.innerHTML = `<p class="center muted offline-note" role="status">🎵 ${esc(line)}</p>`;
+      speak(line);
+      return;
+    }
     if (video.getAttribute("src") !== song.video) { video.poster = song.poster ?? ""; video.src = song.video; }
     start(video);
   };
@@ -628,10 +694,9 @@ function viewSongs(songId, albumId) {
     slot.innerHTML = `<p class="center muted s3d-loading">Getting the stage ready… 🎶</p>`;
     try {
       const mod = await import("./song3d/player.js");
-      const built = await mod.mountSong(slot, { item: song, player: p.player, audioUrl: p.audio, onEnd: next, threeSrc: "vendor/three-r128.min.js", virtual: new URLSearchParams(location.search).has("virtual") });
-      if (mine !== token) { built.destroy(); return; }
+      const built = await mod.mountSong(slot, { item: song, player: p.player, audioUrl: p.audio, onEnd: next, threeSrc: "vendor/three-r128.min.js", virtual: new URLSearchParams(location.search).has("virtual"), stale: () => mine !== token });
+      if (mine !== token) { built?.destroy(); return; }
       s3d = built;
-      slot.addEventListener("s3d-offline", (e) => speak(e.detail));
       built.play();
     } catch (e) {
       if (mine !== token) return;

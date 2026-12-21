@@ -1,6 +1,6 @@
 // Sound for Read Together: the grown-ups' recorded sounds first (Mom's set f or Dad's set m, chosen on the Angelio pages:
 // localStorage "angelio:voice"), the games' voice for everything else (/regroup/api/tts, like the Who's playing page), and the
-// device's own voice when offline. One <audio> element is reused (iPads only let a page play after a tap). Every play settles.
+// device's own voice when offline. One <audio> element is reused (iPads only let a page play after a tap). Every play settles (true: it played; false: it couldn't, so the next voice takes over).
 const CLIPS = "/api/clips", CLIP = "/api/clip", TTS = "/regroup/api/tts?voice=helena&text=";
 let index = { f: {}, m: {} };
 let player = null;
@@ -21,12 +21,13 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 function play(url) {
   player ??= new Audio();
   return new Promise((resolve) => {
-    const done = () => { player.onended = player.onerror = null; clearTimeout(t); resolve(); };
-    const t = setTimeout(done, 6000);
-    player.onended = player.onerror = done;
+    const done = (ok) => { player.onended = player.onerror = null; clearTimeout(t); resolve(ok === true); };
+    const t = setTimeout(() => done(false), 6000);
+    player.onended = () => done(true);
+    player.onerror = () => done(false);
     player.src = url;
     const p = player.play();
-    if (p?.catch) p.catch(done);
+    if (p?.catch) p.catch(() => done(false));
   });
 }
 async function speak(text) {
@@ -38,7 +39,7 @@ async function speak(text) {
       url = URL.createObjectURL(await r.blob());
       blobs.set(text, url);
     }
-    await play(url);
+    if (!(await play(url))) throw new Error("couldn't play");
   } catch {
     try { await new Promise((res) => { const u = new SpeechSynthesisUtterance(text); u.rate = 0.9; u.onend = u.onerror = res; speechSynthesis.cancel(); speechSynthesis.speak(u); setTimeout(res, 5000); }); } catch { /* no voice at all */ }
   }
@@ -46,7 +47,7 @@ async function speak(text) {
 /** One sound: the recording if there is one, else the voice says it. */
 export async function say(item) {
   const url = item.clip ? clipUrl(item.clip, chosenSet()) : null;
-  if (url) { try { await play(url); return; } catch { /* fall through to the voice */ } }
+  if (url) { try { if (await play(url)) return; } catch { /* fall through to the voice */ } } // a clip that fails to load or play is spoken instead
   await speak(item.text ?? item.clip);
 }
 /** Stop what is playing now. */

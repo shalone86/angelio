@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { loadStickers, pointsFor, normalize, markNew, SHARED } from "../public/stickers/data.js";
+import { loadStickers, loadWorld, saveWorld, pointsFor, normalize, markNew, SHARED } from "../public/stickers/data.js";
 import { SCENES, PROPS } from "../public/stickers/scenes.js";
 import { VOX_STICKERS, VOX_NAMES, stickerBook } from "../../kit/ui.js";
 import { bellsForRound, awardBells, prizeBoxStatus, mysteryBoxCost, STAGE_BOX_COST, bonusBells, DIORAMA_KEY } from "../../kit/stickers.js";
@@ -47,7 +47,7 @@ test("every voxel sticker in kit/ui.js has a baked SVG and Sticker World mapping
     const svgPath = new URL(`../public/stickers/vox/${slug}.svg`, import.meta.url);
     assert.ok(fs.existsSync(svgPath), `${slug}.svg exists`);
     const svg = fs.readFileSync(svgPath, "utf8");
-    assert.ok(svg.includes("<svg ") && svg.includes("<polygon"), `${slug}.svg renders voxel polygons`);
+    assert.ok(svg.includes("<svg ") && svg.includes("<path"), `${slug}.svg renders voxel polygons`);
   }
 });
 
@@ -203,6 +203,58 @@ test("Convent Kitchen's hearth, dome oven, pot rack, gingerbread house and St. J
   }
 });
 
+test("Saints Match's table things have a sticker, a Sticker World thing to add and a baked picture", async () => {
+  const { MATCH_STICKERS } = await import("../../tools/vox-stickers.mjs");
+  const { MATCH_KINDS } = await import("../public/games/diorama/match-props.js");
+  const worldSrc = fs.readFileSync(new URL("../public/stickers/world.js", import.meta.url), "utf8");
+  const toAdd = new Set(PROPS.flatMap((p) => p.items));
+  assert.deepEqual(MATCH_STICKERS.map((c) => c.kind).sort(), [...MATCH_KINDS].sort());
+  for (const c of MATCH_STICKERS) {
+    assert.ok(toAdd.has(`vox:${c.slug}`), `${c.slug} is a thing to add`);
+    assert.ok(worldSrc.includes(`"${c.slug}": "`), `world.js names ${c.slug}`);
+    assert.ok(fs.existsSync(new URL(`../public/stickers/vox/${c.slug}.svg`, import.meta.url)), `${c.slug}.svg exists (node tools/vox-stickers.mjs)`);
+  }
+});
+
+test("Procession!'s road things have a sticker, a Sticker World thing to add and a baked picture", async () => {
+  const { PROCESSION_STICKERS } = await import("../../tools/vox-stickers.mjs");
+  const { PROCESSION_KINDS } = await import("../public/games/diorama/procession-props.js");
+  const worldSrc = fs.readFileSync(new URL("../public/stickers/world.js", import.meta.url), "utf8");
+  const toAdd = new Set(PROPS.flatMap((p) => p.items));
+  assert.deepEqual(PROCESSION_STICKERS.map((c) => c.kind).sort(), [...PROCESSION_KINDS].sort());
+  for (const c of PROCESSION_STICKERS) {
+    assert.ok(toAdd.has(`vox:${c.slug}`), `${c.slug} is a thing to add`);
+    assert.ok(worldSrc.includes(`"${c.slug}": "`), `world.js names ${c.slug}`);
+    assert.ok(fs.existsSync(new URL(`../public/stickers/vox/${c.slug}.svg`, import.meta.url)), `${c.slug}.svg exists (node tools/vox-stickers.mjs)`);
+  }
+});
+
+test("Bell Tower's tower things have a sticker, a Sticker World thing to add and a baked picture", async () => {
+  const { BELLTOWER_STICKERS } = await import("../../tools/vox-stickers.mjs");
+  const { BELLTOWER_KINDS } = await import("../public/games/diorama/belltower-props.js");
+  const worldSrc = fs.readFileSync(new URL("../public/stickers/world.js", import.meta.url), "utf8");
+  const toAdd = new Set(PROPS.flatMap((p) => p.items));
+  assert.deepEqual(BELLTOWER_STICKERS.map((c) => c.kind).sort(), [...BELLTOWER_KINDS].sort());
+  for (const c of BELLTOWER_STICKERS) {
+    assert.ok(toAdd.has(`vox:${c.slug}`), `${c.slug} is a thing to add`);
+    assert.ok(worldSrc.includes(`"${c.slug}": "`), `world.js names ${c.slug}`);
+    assert.ok(fs.existsSync(new URL(`../public/stickers/vox/${c.slug}.svg`, import.meta.url)), `${c.slug}.svg exists (node tools/vox-stickers.mjs)`);
+  }
+});
+
+test("Mass Usher's church things have a sticker, a Sticker World thing to add and a baked picture", async () => {
+  const { USHER_PROP_STICKERS } = await import("../../tools/vox-stickers.mjs");
+  const { USHER_KINDS } = await import("../public/games/diorama/usher-props.js");
+  const worldSrc = fs.readFileSync(new URL("../public/stickers/world.js", import.meta.url), "utf8");
+  const toAdd = new Set(PROPS.flatMap((p) => p.items));
+  assert.deepEqual(USHER_PROP_STICKERS.map((c) => c.kind).sort(), [...USHER_KINDS].sort());
+  for (const c of USHER_PROP_STICKERS) {
+    assert.ok(toAdd.has(`vox:${c.slug}`), `${c.slug} is a thing to add`);
+    assert.ok(worldSrc.includes(`"${c.slug}": "`), `world.js names ${c.slug}`);
+    assert.ok(fs.existsSync(new URL(`../public/stickers/vox/${c.slug}.svg`, import.meta.url)), `${c.slug}.svg exists (node tools/vox-stickers.mjs)`);
+  }
+});
+
 test("every Mass Porter visitor has a sticker, a Sticker World thing to add and a baked picture without marker colors", async () => {
   const { PORTER_STICKERS } = await import("../../tools/vox-stickers.mjs");
   const worldSrc = fs.readFileSync(new URL("../public/stickers/world.js", import.meta.url), "utf8");
@@ -231,6 +283,42 @@ test("every Candle Rack helper and person who prays has a sticker, a Sticker Wor
   }
 });
 
+test("Bell Tower's four newest ringers have a sticker, a Sticker World thing to add and a baked picture", async () => {
+  const { RINGER_STICKERS } = await import("../../tools/vox-stickers.mjs");
+  const worldSrc = fs.readFileSync(new URL("../public/stickers/world.js", import.meta.url), "utf8");
+  const toAdd = new Set(PROPS.flatMap((p) => p.items));
+  assert.deepEqual(RINGER_STICKERS.map((v) => v.slug), ["saint-gregory", "saint-romanos", "saint-agatha", "king-david"]);
+  for (const v of RINGER_STICKERS) {
+    assert.ok(toAdd.has(`vox:${v.slug}`), `${v.slug} is a thing to add`);
+    assert.ok(worldSrc.includes(`"${v.slug}": "`), `world.js names ${v.slug}`);
+    assert.ok(fs.readFileSync(new URL(`../public/stickers/vox/${v.slug}.svg`, import.meta.url), "utf8").length > 500, `${v.slug}.svg is baked (node tools/vox-stickers.mjs)`);
+  }
+});
+
+test("Jesus, three ways, has a sticker, a Sticker World thing to add and a baked picture", async () => {
+  const { JESUS_STICKERS } = await import("../../tools/vox-stickers.mjs");
+  const worldSrc = fs.readFileSync(new URL("../public/stickers/world.js", import.meta.url), "utf8");
+  const toAdd = new Set(PROPS.flatMap((p) => p.items));
+  assert.deepEqual(JESUS_STICKERS.map((v) => v.slug), ["jesus", "jesus-risen", "jesus-crucified"]);
+  for (const v of JESUS_STICKERS) {
+    assert.ok(toAdd.has(`vox:${v.slug}`), `${v.slug} is a thing to add`);
+    assert.ok(worldSrc.includes(`"${v.slug}": "`), `world.js names ${v.slug}`);
+    assert.ok(fs.readFileSync(new URL(`../public/stickers/vox/${v.slug}.svg`, import.meta.url), "utf8").length > 500, `${v.slug}.svg is baked (node tools/vox-stickers.mjs)`);
+  }
+});
+
+test("Mass Usher's seven ushers with a model of their own have a sticker, a Sticker World thing to add and a baked picture", async () => {
+  const { USHER_STICKERS } = await import("../../tools/vox-stickers.mjs");
+  const worldSrc = fs.readFileSync(new URL("../public/stickers/world.js", import.meta.url), "utf8");
+  const toAdd = new Set(PROPS.flatMap((p) => p.items));
+  assert.deepEqual(USHER_STICKERS.map((v) => v.slug), ["usher-woman", "usher-young-girl", "usher-old-woman", "usher-respected-woman", "usher-greeter", "usher-sacristan", "usher-choir"]);
+  for (const v of USHER_STICKERS) {
+    assert.ok(toAdd.has(`vox:${v.slug}`), `${v.slug} is a thing to add`);
+    assert.ok(worldSrc.includes(`"${v.slug}": "`), `world.js names ${v.slug}`);
+    assert.ok(fs.readFileSync(new URL(`../public/stickers/vox/${v.slug}.svg`, import.meta.url), "utf8").length > 500, `${v.slug}.svg is baked (node tools/vox-stickers.mjs)`);
+  }
+});
+
 test("every Convent Kitchen chef has a sticker, a Sticker World thing to add and a baked picture without marker colors", async () => {
   const { CHEF_STICKERS } = await import("../../tools/vox-stickers.mjs");
   const worldSrc = fs.readFileSync(new URL("../public/stickers/world.js", import.meta.url), "utf8");
@@ -242,5 +330,22 @@ test("every Convent Kitchen chef has a sticker, a Sticker World thing to add and
     const svg = fs.readFileSync(new URL(`../public/stickers/vox/${v.slug}.svg`, import.meta.url), "utf8");
     assert.ok(v.look?.hair && v.look?.skin && v.look?.eyes, `${v.slug} has a look`);
     assert.ok(svg.length > 500, `${v.slug}.svg is baked (node tools/vox-stickers.mjs)`);
+  }
+});
+
+test("the Things tray lists each thing once", () => {
+  const all = PROPS.flatMap((p) => p.items);
+  assert.deepEqual(all.filter((e, i) => all.indexOf(e) !== i), []);
+});
+
+test("blocked storage (even naming localStorage throws) doesn't break Sticker World's data", () => {
+  const had = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  Object.defineProperty(globalThis, "localStorage", { configurable: true, get() { throw new Error("SecurityError"); } });
+  try {
+    assert.deepEqual(loadStickers(), []);
+    assert.equal(loadWorld().scene, "meadow");
+    assert.doesNotThrow(() => saveWorld({ scene: "meadow" }));
+  } finally {
+    if (had) Object.defineProperty(globalThis, "localStorage", had); else delete globalThis.localStorage;
   }
 });

@@ -577,6 +577,35 @@ def john_baptist_idle():
 LILY = [(7, 3, z, "#3f7a3a") for z in range(1, 5)] + [(7, 3, 5, "#fbf8ee"), (7, 2, 5, "#fbf8ee"), (8, 3, 5, "#fbf8ee"), (7, 3, 6, "#fbf8ee"), (7, 2, 6, GOLD)]
 
 
+def angel_with(thing, **robe):
+    """A named angel with the halo holding something in his hand: his own one-hand hold (his ask, Dec 20, 2026: the
+    thing is in the hand, not beside it). thing(hx, hy, hz, top) gives the voxels for a hand at (hx, hy, hz)."""
+    h, k, p, woman = read("woman-idle")
+    posed, hands = hold_one(woman)
+    _, _, _, f = angel_idle(frames=posed, **robe)
+    f = put_hat(f, "halo")
+    out = []
+    for fr, (hx, hy, hz) in zip(f, hands):
+        have = {v[:3] for v in fr}
+        out.append(fr + [t for t in thing(hx + 1, hy, hz, max(z for _, _, z, _ in fr)) if t[:3] not in have])
+    return h, k, p, out
+
+
+def michael_idle():
+    """Saint Michael (made Dec 20, 2026, for him to look at): the angel with the halo, a red tunic under gold armor on the
+    chest, a sword held up in his hand."""
+    sword = lambda x, y, z, top: [(x, y - 1, z - 1, "#6b4226"), (x, y - 1, z, "#6b4226"), (x - 1, y - 1, z + 1, GOLD), (x, y - 1, z + 1, GOLD), (x + 1, y - 1, z + 1, GOLD)] + \
+        [(x, y - 1, zz, "#dfe4ec") for zz in range(z + 2, z + 7)]
+    return angel_with(sword, dress="#a32a2a", sash="#6b4226", top="#d4a83a")
+
+
+def raphael_idle():
+    """Saint Raphael (made Dec 20, 2026, for him to look at): the angel with the halo in a traveler's green robe with a
+    gold sash, a tall walking staff with a crook in his hand (the Book of Tobit). The staff stands on the ground and stays put."""
+    crook = lambda x, y, z, top: [(x, y - 1, zz, ROD) for zz in range(0, 9)] + [(x - 1, y - 1, 8, ROD), (x - 2, y - 1, 8, ROD), (x - 2, y - 1, 7, ROD)]  # a crook bent outward at the top (his ask; forward would leave his grid)
+    return angel_with(crook, dress="#3f7a5a")
+
+
 def gabriel_idle():
     """The archangel: the angel with the halo behind, holding a white lily."""
     h, k, p, f = angel_idle()
@@ -584,40 +613,64 @@ def gabriel_idle():
 
 
 def lying(maker):
-    """Any of his characters lying on his back, face up (asleep): turned 90 degrees, nothing else changed (his idea).
-    Frame 1 only, on both frames (someone asleep holds still)."""
+    """Any of his characters lying on his back, face up (asleep): turned 90 degrees (his idea). Frame 1 only, on both
+    frames (someone asleep holds still).
+    His rule (picked Dec 20, 2026, after three tries): ONLY THE FRONT. Everything behind the chest plane is deleted (the
+    back of the head, back hair, a veil's tail, the few back voxels of the shirt), so the body lies flat on the bed and
+    the front is exactly his standing front. Nothing is ever moved toward the front and nothing is added: resting each
+    column on the ground pushed bumps up through the shirt, and filling in underneath looked like two people stacked."""
     head_b, kids, pal, frames = maker()
-    f = max(frames, key=lambda f: max(z for _, _, z, _ in f))
-    ymax = max(y for _, y, _, _ in f)
-    # front (low y) becomes the top; feet toward the front. Hair hanging behind the head (the woman's back tip) is
-    # squished flat against the pillow: anything behind the back of the head (y 5) moves up to it.
-    # His note (Dec 18): the hair at the back of the head stuck out under a sleeper, so it goes (the pillow side, never
-    # seen), and every part then rests on the ground: the body is thinner than the head, so it doesn't float.
-    hair = (HAIR,) + GRAY
-    v = {}
-    for x, y, z, c in sorted(f, key=lambda t: t[1]):
-        if c in hair and y >= 5: continue
-        v.setdefault((x, z, ymax - min(y, 5)), c)
-    low = {}
-    for (x, l, h) in v: low[(x, l)] = min(h, low.get((x, l), h))
-    down = [(x, l, h - low[(x, l)], c) for (x, l, h), c in v.items()]
+    f = [v for v in max(frames, key=lambda f: max(z for _, _, z, _ in f)) if v[3] != INSIDE]
+    top = max(z for _, _, z, _ in f)
+    front = {}
+    for x, y, z, _ in f:
+        if z < top - 3: front[(x, z)] = min(y, front.get((x, z), 99))  # below the head: where each column's front is
+    chest = max(set(front.values()), key=list(front.values()).count)
+    down = [(x, z, chest - y, c) for x, y, z, c in f if y <= chest]
     return head_b, kids, pal, [down for _ in frames]
 
 
 WING, WING_EDGE = "#fbf8ee", "#e6d39a"
 
 
-def angel_idle():
+def hold_one(frames, body="woman"):
+    """His own one-hand hold (frame 12 of <body>-poses) put on idle frames: what his pose changed from his standing
+    frame is done to each frame at its own height, so the figure still bobs. Returns the frames and, for each, where
+    the holding hand is (his #00ff00 voxel, painted skin)."""
+    _, _, _, ps = read(body + "-poses")
+    base, posed = {v[:3]: v[3] for v in ps[0] if v[3] != INSIDE}, {v[:3]: v[3] for v in ps[11] if v[3] != INSIDE}
+    t0 = max(z for _, _, z in base)
+    add = {k: c for k, c in posed.items() if base.get(k) != c}
+    gone = [k for k in base if k not in posed]
+    out, hands = [], []
+    for f in frames:
+        dz = max(z for _, _, z, _ in f) - t0
+        v = {(x, y, z): c for x, y, z, c in f}
+        for x, y, z in gone: v.pop((x, y, z + dz), None)
+        for (x, y, z), c in add.items():
+            if c.lower() == "#00ff00": hands.append((x, y, z + dz)); c = "#cccc99"
+            v[(x, y, z + dz)] = c
+        out.append([(*k, c) for k, c in v.items()])
+    return out, hands
+
+
+def angel_idle(pose=None, dress=None, sash=None, top=None, frames=None):
     """His woman in a white robe with a gold sash, and two wings behind the shoulders (shifted 1 to the right to make
-    room for the left wing)."""
+    room for the left wing). pose: one of his own prayer poses, or "together" (hands joined on the chest) from
+    PRAYER_POSES (his note, Dec 20, 2026: angels keep their hands in prayer)."""
     head_b, kids, pal, woman = read("woman-idle")
+    if frames: woman = frames
+    if pose: woman = pray(woman, pose) if pose in PRAYER_POSES else his_pray(woman, pose, bob=True)
     out = []
     for f in woman:
-        v = {(x + 1, y, z): (SURPLICE if c in (DRESS, SHOES) else GOLD if c == BELT else c) for x, y, z, c in f if c != INSIDE}
+        v = {(x + 1, y, z): ((top if top and c == DRESS and z >= 2 else dress or SURPLICE) if c in (DRESS, SHOES) else (sash or GOLD) if c == BELT else c)
+             for x, y, z, c in f if c != INSIDE}   # dress / sash / top: another robe, sash and chest (armor) color for a named angel
+        ex = [x for (x, _, _), c in v.items() if c == "#0066ff"]
+        off = (min(ex) + max(ex)) // 2 - 4                      # a pose with the arms out moves the body over: the wings follow it
         shape = {6: (0, 1), 5: (0, 1, 2), 4: (0, 1, 2), 3: (1, 2), 2: (1,)}
         for z, xs in shape.items():
             for x in xs:
-                for wx in (x, 8 - x):
+                for wx in (x + off, 8 - x + off):
                     v[(wx, 6, z)] = WING_EDGE if x == 0 or z == 2 else WING
         out.append([(*k, c) for k, c in v.items()])
     return head_b, kids, pal, out
@@ -654,6 +707,24 @@ def east_priest_sprinkle():
             v.update({(1, 3, top - 1): "#ffcc66", (1, 3, top): "#cccc99", (1, 3, top + 1): BRUSH, (1, 3, top + 2): BRUSH, (1, 3, top + 3): TUFT, (1, 2, top + 3): TUFT})
         else:
             v.update({(1, 3, top - 1): "#ffcc66", (1, 2, top - 1): "#ffcc66", (1, 1, top - 1): "#cccc99", (1, 0, top - 1): BRUSH, (1, 0, top - 2): TUFT})
+        out.append([(*k, c) for k, c in v.items()])
+    return head_b, kids, pal, out
+
+
+def priest_mass_orans():
+    """His priest in the chasuble praying at the altar, in his own "arms out" prayer pose (man-pray.vox)."""
+    head_b, kids, pal, frames = read("priest-mass-idle")
+    _, _, _, man = read("man-idle")
+    eye = lambda f: min(x for x, _, _, c in f if c == "#0066ff")
+    sx = eye(frames[0]) - eye(man[0])  # his priest stands a voxel over from his man: lined up for the pose
+    frames = [[(x - sx, y, z, c) for x, y, z, c in f if c != INSIDE] for f in frames]
+    out = []
+    for f in his_pray(frames, "out"):  # his note (Dec 19): the arms one voxel lower on the priest, at the shoulders under his head
+        lo, hi = min(x for x, _, _, c in f if c == "#255359"), max(x for x, _, _, c in f if c == "#255359")
+        neck = min(z for _, _, z, c in f if c == "#0066ff") - 1
+        v = {(x, y, neck - 1 if x < lo or x > hi else z): c for x, y, z, c in f}
+        sleeve = v[(lo - 1, 3, neck - 1)]
+        for x in range(lo, hi + 1): v.setdefault((x, 3, neck - 1), sleeve)  # the sleeves join his shoulders
         out.append([(*k, c) for k, c in v.items()])
     return head_b, kids, pal, out
 
@@ -1023,14 +1094,17 @@ def _apron(frames, color="#f4f1e8", max_z=3):
     return _add_prop(frames, extras)
 
 
-def usher_variant(base_name, coat, badge="#f2c94c", tie=None, old_head=False, child=False):
-    """Mass Usher characters in uniform blazer/vest, crisp collar, and gold badge."""
+def usher_variant(base_name, coat, badge="#f2c94c", tie=None, old_head=False, child=False, trim=None):
+    """Mass Usher characters in uniform blazer/vest, crisp collar, and gold badge. Everything sits on the SHOULDER ROW of
+    its own frame (the body bobs: the head drops a voxel on every other frame), so the pin and the tie stay on the same spot of
+    the body in every frame instead of sliding (his note, Dec 19: the Sacristan's button slid off). A voxel is only placed
+    where the body is (never floating)."""
     head_b, kids, pal, frames = read(base_name)
     if old_head:
         frames = _with_old_head(frames)
     out = []
     for f in frames:
-        top = head_at(f)[0] - 3
+        t = head_at(f)[0] - 4  # the top row of the body (its shoulders)
         v = {}
         for x, y, z, c in f:
             if c == INSIDE:
@@ -1040,19 +1114,103 @@ def usher_variant(base_name, coat, badge="#f2c94c", tie=None, old_head=False, ch
             elif c == "#ffcccc":
                 c = "#1a1e28"
             v[(x, y, z)] = c
-        collar_z = top - 1
-        if collar_z >= 1:
-            v[(3, 3, collar_z)] = "#f4f1e8"
-        if child:
-            if top >= 2:
-                v[(3, 3, 1)] = tie or "#f4f1e8"
-                v[(2, 3, 1)] = badge
-        else:
-            if 2 < top:
-                v[(2, 3, 2)] = badge
-                v[(3, 3, 2)] = tie or "#f4f1e8"
-            if tie and 1 < top:
-                v[(3, 3, 1)] = tie
+        usher_trim(v, t, coat, badge, tie, trim or ("kid" if child else "man"))
+        out.append([(*k, c) for k, c in v.items()])
+    return head_b, kids, pal, out
+
+
+def usher_trim(v, t, coat, badge, tie, kind):
+    """The usher's collar, tie and pin on a frame's front (y 3) whose body ends at row `t`. kind man: collar on the shoulder row, pin
+    and tie one row below it; kid / woman (a shorter body): all on the shoulder row (the pin left, the tie in the middle)."""
+    def put(x, z, c):
+        if (x, 3, z) in v and v[(x, 3, z)] in (coat, "#f4f1e8", "#ff9966", "#ffcc99", BELT):
+            v[(x, 3, z)] = c
+    if kind == "man":
+        put(3, t, "#f4f1e8")
+        put(2, t - 1, badge)
+        put(3, t - 1, tie or "#f4f1e8")
+        if tie:
+            put(3, t - 2, tie)
+    else:
+        put(2, t, badge)
+        put(3, t, tie or "#f4f1e8")
+
+
+WOMAN_PIN = "#f2c94c"
+
+
+def _old_woman_head(frames):
+    """Swap the woman's head and hair for his grandmother's gray ones (as old_woman_idle does), on every frame of a pose."""
+    _, _, _, gm = read("grandmother-idle")
+    g1 = max(gm, key=lambda f: max(z for _, _, z, _ in f))
+    head = [(x, y, z, c) for x, y, z, c in g1 if y >= 2 and (z >= 4 or c in ("#aaaaaa", "#777777")) and c != INSIDE]
+    out = []
+    for f in frames:
+        dz = 7 - max(z for _, _, z, _ in f)
+        body = [v for v in f if v[2] < 4 - dz and v[3] not in (HAIR, INSIDE)]
+        out.append(body + [(x, y, z - dz, c) for x, y, z, c in head])
+    return out
+
+
+def usher_woman(pose="idle", role="usher"):
+    """His woman (or girl) as an usher: a blazer in the role's coat (fixed color, which the outfits repaint), a white blouse collar, a
+    brass pin on her shoulder row, and a touch per role. role: usher, girl (child size: a red ribbon), old (his grandmother's gray head,
+    a mauve cardigan), respected (a Sunday hat, a burgundy scarf), choir (a burgundy robe, a white yoke, a hymnal that moves with her hand)."""
+    base = "child-girl" if role == "girl" else "woman"
+    head_b, kids, pal, frames = read(f"{base}-{pose}")
+    if role == "old":
+        frames = _old_woman_head(frames)
+    COAT = {"usher": "#233759", "girl": "#2e5fa8", "old": "#6a5a78", "respected": "#1f293d", "choir": "#7a2a3a"}[role]
+    out = []
+    for f in frames:
+        t = head_at(f)[0] - 4
+        v = {}
+        for x, y, z, c in f:
+            if c == INSIDE:
+                continue
+            if c in (DRESS, "#ffcc99"):
+                c = COAT
+            elif c == SHOES:
+                c = "#1a1e28"
+            elif role == "girl" and c == BELT:
+                c = "#f4f1e8"
+            v[(x, y, z)] = c
+        scarf = {"respected": "#9e222b", "girl": "#c8262f", "old": None, "usher": None, "choir": "#f4f1e8"}[role]
+        usher_trim(v, t, COAT, WOMAN_PIN, scarf, "woman")
+        if role in ("usher", "old", "respected") and v.get((3, 3, t - 1)) == COAT:
+            v[(3, 3, t - 1)] = "#f4f1e8"  # the white blouse under the blazer, one row below the collar when the body has the room
+        if role == "choir" and (4, 3, t) in v:  # a white surplice yoke across the shoulders (beside her pin)
+            v[(4, 3, t)] = "#f4f1e8"
+        out.append([(*k, c) for k, c in v.items()])
+    if role == "respected":
+        out = put_hat(out, "church-hat")
+    if role == "choir":  # the hymnal: a blue book with a gold edge in her hand, in front of her, on each frame
+        def book(f):
+            hx, hy, hz = _hand_xy(f, "right")
+            return {(hx, hy - 1, hz): "#2b4a8a", (hx, hy - 1, hz + 1): "#e0b84a"}
+        out = _add_prop(out, book)
+    return head_b, kids, pal, out
+
+
+def usher_man(kind, pose="idle"):
+    """The Greeter (his bearded man, a forest-green blazer with a gold tie, a red boutonniere) and the Sacristan (his man, a violet cassock-colored blazer
+    with a white cincture and a gold knot on the hip row, which does not bob)."""
+    if kind == "greeter":
+        head_b, kids, pal, frames = usher_variant(f"man-beard-{pose}", "#2f6b4b", tie="#e0b84a")
+        out = []
+        for f in frames:
+            t = head_at(f)[0] - 4
+            v = {(x, y, z): c for x, y, z, c in f}
+            if (4, 3, t) in v: v[(4, 3, t)] = "#c8262f"  # a boutonniere on the lapel, on the shoulder row
+            out.append([(*k, c) for k, c in v.items()])
+        return head_b, kids, pal, out
+    head_b, kids, pal, frames = usher_variant(f"man-{pose}", "#4b3a6e", trim="kid")  # (the pin on the collar row: the cincture takes the hip row)
+    out = []
+    for f in frames:
+        v = {(x, y, z): c for x, y, z, c in f}
+        for x in (2, 3, 4):  # the cincture: the hip row (z 1) is the same row in every frame
+            if (x, 3, 1) in v: v[(x, 3, 1)] = "#f4f1e8"
+        if (3, 3, 1) in v: v[(3, 3, 1)] = "#e0b84a"
         out.append([(*k, c) for k, c in v.items()])
     return head_b, kids, pal, out
 
@@ -1795,7 +1953,7 @@ def pray(frames, how):
 HIS_PRAYER = {"raised": 1, "out": 2, "up-front": 3, "forward": 0}  # his man-pray.vox (Dec 18): one pose per model
 
 
-def his_pray(frames, pose):
+def his_pray(frames, pose, bob=False):
     """One of his own prayer poses (art/vox/man-pray.vox) put on any of his people: what his pose changed from his
     man-idle (the arms lifted off, the new arms added) is done to each frame, the sleeves in that frame's own color."""
     _, _, _, man = read("man-idle")
@@ -1807,15 +1965,75 @@ def his_pray(frames, pose):
     add = {k: c for k, c in posed.items() if base.get(k) != c}
     gone = [k for k in base if k not in posed]
     out = []
+    t0 = max(z for _, _, z, _ in man[0])                     # his pose was drawn on his standing man: heights are counted from his head top
     for f in frames:
         v = {(x, y, z): c for x, y, z, c in f}
         sleeve = v.get((1, 3, 2), v.get((5, 3, 2)))
-        for k in gone: v.pop(k, None)
-        v.update({k: (SKIN if c == SKIN else sleeve) for k, c in add.items()})
+        dz = max(z for _, _, z, _ in f) - t0 if bob else 0   # bob: the arms go down with the body on the idle's low frame (his note, Dec 20)
+        for x, y, z in gone: v.pop((x, y, z + dz), None)
+        if dz: [v.pop(k, None) for k in gone]                # and nothing of the old arms is left behind
+        v.update({(x, y, z + dz): (SKIN if c == SKIN else sleeve) for (x, y, z), c in add.items()})
         out.append([(*k, c) for k, c in v.items()])
     lo = min(min(x for x, _, _, _ in f) for f in out)
     ly = min(min(y for _, y, _, _ in f) for f in out)
     return [[(x - min(lo, 0), y - min(ly, 0), z, c) for x, y, z, c in f] for f in out]
+
+
+def stand_pray(made):
+    """Standing with the joined hands of his own prayer frame (frame 5 of <body>-poses, which kneels): his standing
+    frame, its arms taken off, and the sleeves and joined hands of his prayer frame put on at the same height under the
+    head (his ask, Dec 20, 2026). made: a maker's result over all 12 pose frames."""
+    h, k, p, f = made
+    kn = f[4]
+    t4 = max(z for _, _, z, _ in kn)
+    two = []
+    for stand in f[:2]:                                    # his two idle frames, so she still bobs while she prays (his note)
+        t0 = max(z for _, _, z, _ in stand)
+        v = {(x, y, z): c for x, y, z, c in stand if not (x in (1, 5) and y == 3 and z <= t0 - 4)}
+        v.update({(x, y, z + t0 - t4): c for x, y, z, c in kn if y <= 2 and z == t4 - 4})
+        two.append([(*key, c) for key, c in v.items()])
+    return h, k, p, [two[i % 2] for i in range(len(f))]
+
+
+def kneel_pray(body, pose):
+    """Kneeling with the arms of one of his standing prayer poses (his picks, Dec 20, 2026): his own kneel frame (frame
+    5 of <body>-poses), its joined hands and forearms taken off the chest, and what his man-pray pose changed from his
+    man-idle put on at the shoulders. A child's arm is one voxel shorter (a sleeve and a hand, like his standing child).
+    Nothing new is drawn. Holds still."""
+    head_b, kids, pal, frames = man_beard_poses() if body == "man-beard" else read(body + "-poses")
+    k = [v for v in frames[4] if v[3] != INSIDE]
+    _, _, _, man = read("man-idle")
+    _, _, _, mine = read("man-pray")
+    m = mine[HIS_PRAYER[pose]]
+    EYE = "#0066ff"
+    sx = min(x for x, _, _, c in m if c == EYE) - min(x for x, _, _, c in man[0] if c == EYE)
+    base = {v[:3]: v[3] for v in man[0]}
+    posed = {(x - sx, y, z): c for x, y, z, c in m}
+    add = {q: c for q, c in posed.items() if base.get(q) != c}
+    gone = [q for q in base if q not in posed]
+    dz = max(z for _, _, z, c in man[0] if c == EYE) - max(z for _, _, z, c in k if c == EYE)   # kneeling is shorter: line the heads up
+    v = {(x, y, z + dz): c for x, y, z, c in k}
+    sh = max(z for _, _, z, c in man[0] if c == EYE) - 2                                         # the shoulder row
+    sleeve = v.get((1, 3, sh)) or v.get((5, 3, sh))
+    chest = min(y for _, y, _, c in man[0] if c == EYE) + 1
+    for q in [q for q, c in v.items() if q[2] <= sh and q[1] < chest and c != HAIR]: v.pop(q)    # his joined hands and forearms
+    if v.get((3, chest, sh)) != v.get((2, chest, sh)) == v.get((4, chest, sh)): v[(3, chest, sh)] = v[(2, chest, sh)]   # what the hands hid
+    for q in gone:
+        if q[2] >= sh - 1: v.pop(q, None)
+    for q in [q for q in v if q[0] in (1, 5) and q[2] == sh and q not in posed]: v.pop(q)
+    arm = {q: (SKIN if c == SKIN else sleeve) for q, c in add.items()}
+    if body.startswith("child"):
+        d = lambda a, b: sum(abs(a[i] - b[i]) for i in range(3))
+        for side in (lambda q: q[0] < 3, lambda q: q[0] > 3):
+            sl = [q for q, c in arm.items() if c != SKIN and side(q)]
+            for h in [q for q, c in arm.items() if c == SKIN and side(q)]:
+                if len(sl) + ((1 if h[0] < 3 else 5, 3, sh) in v) < 2: continue                  # already a 2-voxel arm
+                arm.pop(h); arm[min(sl, key=lambda q: d(q, h))] = SKIN
+    v.update(arm)
+    out = [(x, y, z - dz, c) for (x, y, z), c in v.items()]
+    lo, ly = min(x for x, _, _, _ in out), min(y for _, y, _, _ in out)
+    out = [(x - min(lo, 0), y - min(ly, 0), z, c) for x, y, z, c in out]
+    return head_b, kids, pal, [out for _ in frames]
 
 
 def solomon_idle(how="out"):
@@ -1934,6 +2152,83 @@ def david_young_idle():
     sling = [(hx, hy - 1, hz, "#5a3b26"), (hx, hy - 2, hz, "#8a5a2e"), (hx, hy - 2, hz + 1, "#9a9a9a")]
     return h, k, p, in_front(f, sling)
 
+
+BLOOD, LOIN = "#a3121c", "#e8e0d0"
+
+
+def jesus_risen_idle():
+    """The risen Jesus: his Jesus, all in white (his note, Dec 20, 2026)."""
+    h, k, p, f = clergy([WHITE] * 4, "#e6dfcc", beard=True)
+    return h, k, p, put_hat(f, "halo")
+
+
+def jesus_risen_orans():
+    """The risen Jesus with his arms straight out (his "orans": his own arms-out prayer pose), the arms going up and
+    down with the idle (his ask, Dec 21, 2026)."""
+    h, k, p, f = clergy([WHITE] * 4, "#e6dfcc", beard=True)
+    return h, k, p, put_hat(his_pray(f, "out", bob=True), "halo")
+
+
+def king_david_staff():
+    """King David holding a staff in his hand (his ask, Dec 21, 2026): his own one-hand hold on each idle frame, the
+    sleeve in the robe's purple, and a wooden staff with a gold top that goes up and down with the hand."""
+    h, k, p, f = clergy(["#5a2a7a", "#5a2a7a", "#6b3a8a", "#6b3a8a"], GOLD, beard=True)
+    posed, hands = hold_one(f, "man")
+    out, low = [], min(h[2] for h in hands)
+    for before, fr, (hx, hy, hz) in zip(f, posed, hands):
+        old = {v[:3]: v[3] for v in before}
+        robe = old.get((1, 3, 2), old.get((5, 3, 2), "#5a2a7a"))
+        fr = [(x, y, z, c if (x, y, z) in old and old[(x, y, z)] == c or c == SKIN else robe) for x, y, z, c in fr]
+        have = {v[:3] for v in fr}
+        x = hx - 1 if hx < 3 else hx + 1                     # outside the holding hand, never across the face
+        b = hz - low                                         # the whole staff moves with the hand: same length on every frame (it stretched: his note)
+        staff = [(x, hy - 1, zz, ROD) for zz in range(b, b + low + 5)] + [(x, hy - 1, b + low + 5, GOLD)]
+        out.append(fr + [t for t in staff if t[:3] not in have])
+    return h, k, p, put_hat(out, "crown-red")
+
+
+def crucified(base, blood=False, halo=False):
+    """On the cross (his note, Dec 20, 2026): his man in his own "arms straight out" prayer pose, the body in skin
+    color with one strip of cloth; with blood, red hands and feet. Holds still (both frames the same)."""
+    head_b, kids, pal, frames = read(base)
+    f = max(frames, key=lambda f: max(z for _, _, z, _ in f))
+    posed = [v for v in his_pray([f], "out")[0] if v[3] != INSIDE]
+    arm = max(z for _, _, z, c in posed if c in (SHIRT, SHOES))
+    xs = [x for x, _, z, _ in posed if z == arm]
+    out = []
+    for x, y, z, c in posed:
+        if c in (SHIRT, SHOES): c = LOIN if z == 1 else SKIN
+        if blood and c == SKIN and (z == 0 or (z == arm and x in (min(xs), max(xs)))): c = BLOOD
+        out.append((x, y, z, c))
+    fs = [out for _ in frames]
+    return head_b, kids, pal, put_hat(fs, "halo") if halo else fs
+
+
+def monk_writing(ROBE, HOOD, CORD, BEARD=False):
+    """A monk sitting with his hands forward (at a desk): his sit pose with the arms of his hold-close pose (his note,
+    Dec 20, 2026: two of his poses combined). Holds still."""
+    head_b, kids, pal, frames = monk(ROBE, HOOD, CORD, BEARD)
+    P = monk_poses()[3]
+    stand, sit, hold = ({v[:3]: v[3] for v in P[i]} for i in (0, 5, 10))
+    dz = max(k[2] for k in sit) - max(k[2] for k in stand)
+    v = dict(sit)
+    for k in stand:
+        if k not in hold: v.pop((k[0], k[1], k[2] + dz), None)
+    for k, c in hold.items():
+        if stand.get(k) != c: v[(k[0], k[1], k[2] + dz)] = c
+    top = 4 + dz
+    if BEARD:
+        _, _, _, mb = read("man-beard-idle")
+        b = max(mb, key=lambda f: max(z for _, _, z, _ in f))
+        for x, y, z, c in b:
+            if c == HAIR and y == 2 and z < 4: v[(x, y, z + dz)] = c
+    color = {DRESS: ROBE, SHOES: ROBE, BELT: CORD, "#00ff00": SKIN}
+    out = {k: color.get(c, c) for k, c in v.items() if c != INSIDE}
+    if HOOD:
+        for x in range(2, 5): out.setdefault((x, 5, top), HOOD)
+    return head_b, kids, pal, [[(*k, c) for k, c in out.items()] for _ in frames]
+
+
 MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old-man-poses": old_man_poses,
           "grandmother-poses": grandmother_poses, "priest-poses": priest_poses,
           "server-poses": lambda: server_poses(False), "east-server-poses": lambda: server_poses(True),
@@ -1957,6 +2252,8 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           **{f"usher-young-{pose}": (lambda pose=pose: usher_variant(f"child-{pose}", "#2e5fa8", child=True)) for pose in ("idle", "walk")},
           **{f"usher-old-{pose}": (lambda pose=pose: usher_variant(f"man-{pose}", "#50545c", tie="#8a3a3a", old_head=True)) for pose in ("idle", "walk")},
           **{f"usher-respected-{pose}": (lambda pose=pose: usher_variant(f"man-beard-{pose}", "#1f293d", tie="#9e222b")) for pose in ("idle", "walk")},
+          **{f"usher-{slug}-{pose}": (lambda role=role, pose=pose: usher_woman(pose, role)) for slug, role in (("woman", "usher"), ("young-girl", "girl"), ("old-woman", "old"), ("respected-woman", "respected"), ("choir", "choir")) for pose in ("idle", "walk")},
+          **{f"usher-{kind}-{pose}": (lambda kind=kind, pose=pose: usher_man(kind, pose)) for kind in ("greeter", "sacristan") for pose in ("idle", "walk")},
           **{f"porter-{k}-{pose}": (lambda k=k, pose=pose: porter_variant(k, pose))
              for k in ("brother", "andre", "old", "dog", "sister", "bell", "respected", "novice", "cat") for pose in ("idle", "walk")},
           "bishop-walk": lambda: with_hat(lambda: clergy([CASSOCK] * 4, PURPLE, trim=PURPLE, chest=CROSS, pose="walk"), "zucchetto-purple"),
@@ -1990,15 +2287,24 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           **{f"magi-old-{pose}": (lambda pose=pose: with_hat(lambda: old_man_idle(pose), "crown-red")) for pose in ("walk", "kneel")},
           **{f"magi-bearded-{pose}": (lambda pose=pose: with_hat(lambda: monk_free(f"man-beard-{pose}"), "crown-blue")) for pose in ("walk", "kneel")},
           **{f"magi-young-{pose}": (lambda pose=pose: with_hat(lambda: monk_free(f"man-{pose}"), "crown-green")) for pose in ("walk", "kneel")},
-          "augustine-idle": augustine_idle, "east-priest-sprinkle": east_priest_sprinkle, "isaiah-idle": isaiah_idle, "zechariah-idle": zechariah_idle,
+          "augustine-idle": augustine_idle, "east-priest-sprinkle": east_priest_sprinkle, "priest-mass-orans": priest_mass_orans, "isaiah-idle": isaiah_idle, "zechariah-idle": zechariah_idle,
           "elizabeth-idle": elizabeth_idle, "john-baptist-idle": john_baptist_idle, "gabriel-idle": gabriel_idle,
-          "angel-halo-idle": lambda: with_hat(angel_idle, "halo"), "baby-idle": baby_idle, "baby-lying-idle": baby_lying_idle, "angel-idle": angel_idle,
+          "angel-halo-idle": lambda: with_hat(angel_idle, "halo"), "mary-pray": lambda: stand_pray(mary_idle("poses")),
+          "st-michael-idle": michael_idle, "st-raphael-idle": raphael_idle, "gabriel-orans": lambda: with_hat(lambda: angel_idle("out"), "halo"),  # "orans" to him is his own arms-straight-out pose (Dec 20)
+          "angel-halo-pray": lambda: with_hat(lambda: angel_idle("together"), "halo"), "baby-idle": baby_idle, "baby-lying-idle": baby_lying_idle, "angel-idle": angel_idle,
           "pope-triregnum-idle": lambda: with_hat(lambda: recolor_top("priest-mass-idle", pallium), "triregnum"),
           "magi-bearded-idle": lambda: with_hat(lambda: monk_free("man-beard-idle"), "crown-blue"),
           "magi-young-idle": lambda: with_hat(lambda: monk_free("man-idle"), "crown-green"),
           "mary-holding-baby-idle": lambda: holding_baby(mary_idle, "#2a4f8f"),
           "elizabeth-holding-baby-idle": lambda: holding_baby(elizabeth_idle, "#6e3f63"),
-          "joseph-asleep": lambda: lying(joseph_idle),
+          "child-asleep": lambda: lying(lambda: read("child-idle")), "child-girl-asleep": lambda: lying(lambda: read("child-girl-idle")),   # his sleeper rule, for a bedroom
+          "joseph-asleep": lambda: lying(joseph_idle), "mary-asleep": lambda: lying(mary_idle),
+          "jesus-risen-idle": jesus_risen_idle, "jesus-risen-orans": jesus_risen_orans, "king-david-staff-idle": king_david_staff, "jesus-crucified": lambda: crucified("man-beard-idle", blood=True, halo=True),
+          **{f"{b}-kneel-{p}": (lambda b=b, p=p: kneel_pray(b, p)) for b in ("man", "man-beard", "woman", "child") for p in HIS_PRAYER},
+          # the girl: no arms raised, her side hair covers it (his note, Dec 20)
+          "child-girl-kneel-forward": lambda: kneel_pray("child-girl", "forward"), "child-girl-kneel-up-front": lambda: kneel_pray("child-girl", "up-front"), "child-girl-kneel-out": lambda: kneel_pray("child-girl", "out"),
+          "thief-crucified": lambda: crucified("man-idle"), "thief-beard-crucified": lambda: crucified("man-beard-idle"),
+          **{k.replace("-idle", "-writing"): (lambda v=v: monk_writing(*v)) for k, v in MONKS.items()},
           "old-woman-idle": old_woman_idle,
           "joseph-holding-baby-idle": lambda: holding_baby(joseph_idle, "#3f6b4a"),
           "priest-cassock-idle": lambda: with_hat(lambda: clergy([CASSOCK] * 4, CASSOCK, chest=COLLAR), "biretta-black"),
@@ -2229,6 +2535,37 @@ def kitchen_chef(kind, pose="idle"):
 KITCHEN_CHEFS = ("sister", "novice", "autochop", "fastcook", "autoskillet", "automeasure", "autobake", "autoplate", "patient",
                  "brigid", "elizabeth", "honoratus", "anthony")
 MAKERS.update({f"kitchen-chef-{k}-idle": (lambda k=k: kitchen_chef(k)) for k in KITCHEN_CHEFS})
+
+def bell_saint(kind):
+    """Bell Tower's four newest ringers (Dec 19, 2026): St. Gregory (chant), St. Romanos (Eastern hymns), St. Agatha (bell
+    founders). King David is king_david_idle. Each keeps his heads and hair; clothes and one small held thing change."""
+    if kind == "gregory":  # Pope Gregory the Great: white chasuble with the pallium, white cap, and a chant scroll
+        h, k, p, fs = recolor_top("priest-mass-idle", pallium)
+        # (his note, Dec 19, 2026: "a black voxel inside his robes is distracting": the pallium's lone black cross voxel is now robe
+        # white, and a small gold pectoral cross sits mid-chest on both frames)
+        fs = [[(x, y, z, "#f4f1e8" if c in ("#ff77a8", CASSOCK) else "#e3b341" if c in STOLE or (x, y, z) == (4, 3, 2) else c)
+               for x, y, z, c in f if c != INSIDE] for f in fs]
+        scroll = lambda f: {(0, 2, 1): PARCHMENT, (0, 2, 2): PARCHMENT, (0, 2, 3): PARCHMENT, (0, 1, 2): "#2b2416", (0, 1, 3): ROD, (0, 1, 1): ROD}
+        return h, k, p, put_hat(_add_prop(fs, scroll), "zucchetto-white")
+    if kind == "romanos":  # the Melodist, a deacon: his Eastern vestment in blue, a bare head, the kontakion scroll
+        h, k, p, fs = read("east-priest-phelonion-idle")
+        fs = [[(x, y, z, "#2e5f8a" if c in ("#ffcc66", "#ffff33") else c) for x, y, z, c in f if c != INSIDE] for f in fs]
+        scroll = lambda f: {(0, 2, 1): PARCHMENT, (0, 2, 2): PARCHMENT, (0, 2, 3): PARCHMENT, (0, 1, 2): "#2b2416", (0, 1, 3): ROD, (0, 1, 1): ROD}
+        return h, k, p, _add_prop(bare_head(fs), scroll)
+    if kind == "agatha":  # patroness of bell founders: a red gown, a white veil, a little golden bell in her hand
+        h, k, p, fs = read("woman-idle")
+        out = []
+        for f in fs:
+            top = head_at(f)[0]
+            out.append([(x, y, z, ("#f4efe2" if (z >= top - 1 or (y >= 5 and z >= top - 4)) else "#4a2c1a") if c == HAIR
+                         else "#b8222a" if c in (DRESS, SHOES) else "#e3b341" if c == BELT else c)
+                        for x, y, z, c in f if c != INSIDE])
+        bell = lambda f: {(0, 2, 3): "#6b4226", (0, 2, 2): "#e8b838", (0, 2, 1): "#f2c94c", (0, 1, 1): "#e8b838", (0, 3, 1): "#e8b838", (0, 2, 0): "#3a2a1a"}
+        return h, k, p, _add_prop(out, bell)
+    raise KeyError(kind)
+
+
+MAKERS.update({f"saint-{k}-idle": (lambda k=k: bell_saint(k)) for k in ("gregory", "romanos", "agatha")})
 
 if __name__ == "__main__":
     for name in (sys.argv[1:] or MAKERS):  # no names: make them all

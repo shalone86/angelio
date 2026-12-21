@@ -133,9 +133,9 @@ export const USAGE_INSTRUCTIONS = {
 export const USAGE_INTROS = {
   "a-an": {
     badge: "🍎",
-    rule: 'Say <b>"an"</b> before a vowel sound (<i>a, e, i, o, u</i>): <b>an</b> apple, <b>an</b> owl. Say <b>"a"</b> before other sounds: <b>a</b> dog.',
+    rule: 'Say <b>"an"</b> before a vowel sound (<i>a, e, i, o, u</i>): <b>an</b> apple, <b>an</b> owl. Say <b>"a"</b> before other sounds, the <b>consonants</b> (all the other letters): <b>a</b> dog.',
     words: ["I", "ate", "an", "apple."], focus: 2,
-    voice: "Say an before a word that starts with a vowel sound, like an apple, or an owl. Say a before other sounds, like a dog, or a candle. Listen to the next word to choose!",
+    voice: "Say an before a word that starts with a vowel sound, like an apple, or an owl. Say a before the other sounds. The other letters are called consonants. A dog. A candle. Listen to the next word to choose!",
   },
   "i-me": {
     badge: "🙋",

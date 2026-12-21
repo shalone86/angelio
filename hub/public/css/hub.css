@@ -309,13 +309,27 @@ footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top:
 .today-banner:active { box-shadow: 0 4px 0 #9fd9bb; }
 .today-banner .wb-em { font-size: 2.2rem; }
 @media (prefers-color-scheme: dark) { .today-banner { background: linear-gradient(135deg, #17382e, #3a3213); } }
-/* Today's Lesson with the Jesse Tree button beside it (Advent only); stacked on a phone */
-.lesson-row { display: flex; gap: 14px; max-width: 760px; margin: 0 auto 14px; }
-.lesson-row > .world-banner { flex: 1 1 0; margin: 0; max-width: none; }
+/* Today's Lesson with the Jesse Tree (Advent) and Christmas cards beside it; stacked on a phone.
+   Three cards get the full width, and a card too narrow for its words turns into a tile: picture and ▶ on top,
+   words underneath (Dec 21: on a tablet the words were squeezed a word or two to a line). */
+.lesson-row { display: flex; flex-wrap: wrap; gap: 14px; max-width: 760px; margin: 0 auto 14px; }
+.lesson-row:has(> .world-banner:not([hidden]) ~ .world-banner:not([hidden]) ~ .world-banner:not([hidden])) { max-width: none; }
+.lesson-row > .world-banner { flex: 1 1 240px; min-width: 0; margin: 0; max-width: none; container-type: inline-size; flex-wrap: wrap; align-content: center; row-gap: 4px; }
+.lesson-row > [hidden] { display: none; }
+.wb-text { flex: 1 1 0; min-width: 0; text-wrap: pretty; }
+@container (max-width: 310px) {
+  .lesson-row > .world-banner > .wb-em { order: 1; }
+  .lesson-row > .world-banner > .wb-go { order: 2; width: 42px; height: 42px; font-size: 1.25rem; }
+  .lesson-row > .world-banner > .wb-text { order: 3; flex: 1 0 100%; line-height: 1.4; }
+}
 .jesse-banner { border: 0; font: inherit; text-align: left; cursor: pointer; min-height: 76px; background: linear-gradient(135deg, #f1e8ff, #fff4cc); box-shadow: 0 8px 0 #c9b2ea, 0 16px 30px rgb(107 63 160 / .15); }
 .jesse-banner:active { box-shadow: 0 4px 0 #c9b2ea; }
 .jesse-banner .wb-em { font-size: 2.2rem; }
 .jesse-banner[aria-expanded="true"] .wb-go { transform: rotate(90deg); }
+.xmas-banner { min-height: 76px; background: linear-gradient(135deg, #ffe9e6, #fff4cc); box-shadow: 0 8px 0 #e3b0a4, 0 16px 30px rgb(170 60 40 / .15); }
+.xmas-banner:active { box-shadow: 0 4px 0 #e3b0a4; }
+.xmas-banner[hidden] { display: none; }
+@media (prefers-color-scheme: dark) { .xmas-banner { background: linear-gradient(135deg, #40201f, #3a3213); box-shadow: 0 8px 0 #0b1526; } }
 @media (max-width: 640px) { .lesson-row { flex-direction: column; } .lesson-row > .world-banner { flex: none; } } /* stacked: each card as tall as its words */
 @media (prefers-color-scheme: dark) { .jesse-banner { background: linear-gradient(135deg, #2b2440, #3a3213); box-shadow: 0 8px 0 #0b1526; } }
 /* The Jesse Tree (Advent and Christmas only): an olive tree with the day's prize box at its foot (js/jesse-home.js) */

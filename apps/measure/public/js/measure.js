@@ -1,5 +1,6 @@
-// Measurement, Time & Money (Grades K to 5, 27 levels). Pure logic & generators (no DOM); tested in test/measure.test.js.
+// Measurement, Time & Money (Grades K to 5, 33 levels). Pure logic & generators (no DOM); tested in test/measure.test.js.
 import { fracLabel, plural, unitWord } from "./measure-svg.js";
+import { genBarRead, genBarProblems, genMode, genMedian, genMean, genDataMix } from "./stats.js";
 
 export { plural, unitWord };
 
@@ -18,13 +19,13 @@ export const GRADES = [
   },
   {
     n: 3, title: "3rd Grade", emoji: "⏱️",
-    blurb: "Meet Exact Minutes, elapsed time, dollars & making change, quarter-inch line plots, Meet Liquids & Mass, and Meet Perimeter & Area.",
-    levels: ["Time, change & quarter-inch plots", "Liquids, mass & perimeter/area"],
+    blurb: "Meet Exact Minutes, elapsed time, dollars & making change, quarter-inch line plots, bar graphs, Meet Liquids & Mass, and Meet Perimeter & Area.",
+    levels: ["Time, change, plots & bar graphs", "Liquids, mass & perimeter/area"],
   },
   {
     n: 4, title: "Grades 4–5", emoji: "🚀",
-    blurb: "Meet Unit Conversions, converting customary & metric units, multi-step schedules, decimal budgets, adding fractions on a number line, and fractional line plots.",
-    levels: ["Unit conversions & schedules", "Decimal budgets & fractional plots"],
+    blurb: "Meet Unit Conversions, converting customary & metric units, multi-step schedules, decimal budgets, adding fractions on a number line, fractional line plots, bar graph problems, and Meet Mode, Median & Mean.",
+    levels: ["Unit conversions, schedules & bar graphs", "Decimal budgets, fractional plots & data"],
   },
 ];
 
@@ -177,8 +178,8 @@ const INTRO_CLOCK = [
   { id: "c630", name: "Half past 6 (6:30)", badge: "half hour :30", clue: "Red hand sits halfway past 6; blue long hand points down at 6.", say: "Half past 6, or 6:30! When the long blue minute hand points straight down to 6, it means 30 minutes.", clock: { hour: 6, minute: 30, showMinuteRing: true } },
   { id: "c900", name: "9 o'clock (9:00)", badge: "on the hour", clue: "Red short hand points left to 9; blue long hand points up to 12.", say: "This clock shows 9 o'clock! Short red hand on 9, long blue hand on 12.", clock: { hour: 9, minute: 0, showMinuteRing: true } },
   { id: "c1230", name: "Half past 12 (12:30)", badge: "half hour :30", clue: "Red hand sits halfway past 12; blue long hand points down to 6.", say: "This shows 12:30, half past 12! The red hand is halfway between 12 and 1.", clock: { hour: 12, minute: 30, showMinuteRing: true } },
-  { id: "c1015", name: "Quarter past 10 (10:15)", badge: ":15 minutes", clue: "Blue hand points right to 3 — count 5, 10, 15 minutes!", say: "At 10:15, count by fives around the edge: 5, 10, 15 when the blue hand points to 3!", clock: { hour: 10, minute: 15, showMinuteRing: true } },
-  { id: "c445", name: "4:45 (Count by 5s)", badge: ":45 minutes", clue: "Blue hand points to 9 (9 × 5 = 45); red hour hand nears 5.", say: "Notice at 4:45 the red hour hand gets close to 5, and the blue minute hand points to 9 for 45 minutes.", clock: { hour: 4, minute: 45, showMinuteRing: true } },
+  { id: "c1100", name: "11 o'clock (11:00)", badge: "on the hour", clue: "Red short hand points to 11; blue long hand points straight up at 12.", say: "This clock shows 11 o'clock! Short red hand on 11, long blue hand on 12.", clock: { hour: 11, minute: 0, showMinuteRing: true } },
+  { id: "c230", name: "Half past 2 (2:30)", badge: "half hour :30", clue: "Red hand sits halfway past 2; blue long hand points down at 6.", say: "Half past 2, or 2:30! The long blue minute hand points straight down to 6.", clock: { hour: 2, minute: 30, showMinuteRing: true } },
 ];
 
 const INTRO_RULER = [
@@ -708,8 +709,8 @@ function genG2Clock5Min(rand) {
       say: "Look only at the long blue minute hand. Count by 5s to find the minutes!",
       choices: uniqueChoices(ans, [minWords(numClock), minWords(m < 55 ? m + 5 : m - 10), minWords(m > 5 ? m - 5 : m + 10)], rand, 3),
       answer: ans,
-      hint: `The long blue hand is on ${numClock}. Count by 5s ${numClock} times.`,
-      why: `The long blue hand is on ${numClock}, and ${numClock} fives make ${m}: ${ans}!`,
+      hint: `The long blue hand is on ${numClock}. Count by 5s ${numClock} time${numClock === 1 ? "" : "s"}.`,
+      why: `The long blue hand is on ${numClock}, and ${numClock} five${numClock === 1 ? " makes" : "s make"} ${m}: ${ans}!`,
     };
   })();
 
@@ -1385,7 +1386,7 @@ function genG5FracLinePlot(rand) {
   ], rand);
 }
 
-// ───────── LEVELS (23 levels across Grades K–5) ─────────
+// ───────── LEVELS (33 levels across Grades K–5) ─────────
 
 export const LEVELS = [
   // Grades K–1 · Level 1
@@ -1517,6 +1518,13 @@ export const LEVELS = [
     example: `<div class="ex-line">¼ · ½ (two fourths) · ¾</div>`,
     gen: genG3QuarterLinePlot,
   },
+  {
+    id: "g3-bar-graphs", grade: 3, level: 1, title: "Read & Compare Bar Graphs", emoji: "📊",
+    teach: "Read the <b>numbers on the side</b> first. Follow the top of a bar across to find its number. To find how many <b>more</b>, take away: <b>big bar − small bar</b>.",
+    say: "Read the numbers on the side of the bar graph first. Follow the top of a bar across to find its number. To find how many more, take away: the big bar minus the small bar.",
+    example: `<div class="ex-line">Dogs 10 · Cats 6 → 10 − 6 = <b>4 more</b></div>`,
+    gen: genBarRead,
+  },
   // 3rd Grade · Level 2
   {
     id: "g3-liquid-mass-intro", grade: 3, level: 2, title: "Meet Liquids & Mass", emoji: "🧪",
@@ -1552,24 +1560,31 @@ export const LEVELS = [
   {
     id: "g4-convert-intro", grade: 4, level: 1, title: "Meet Unit Conversions", emoji: "🔄",
     introCards: INTRO_CONVERT,
-    teach: "Learn the key conversion rules connecting inches/feet/yards, cm/m, min/hr, qt/gal, oz/lb, and g/kg!",
+    teach: "Learn the key conversion rules connecting inches/feet/yards, cm/m, min/hr, qt/gal, oz/lb, and g/kg! Big to small, multiply. Small to big, divide.",
     say: "Let's explore how bigger and smaller units trade cleanly before converting numbers! Tap every card below.",
     example: `<div class="ex-line">12 in = 1 ft · 60 min = 1 hr · 1,000 g = 1 kg</div>`,
     gen: (rand) => genIntroMatch(INTRO_CONVERT, rand),
   },
   {
     id: "g4-convert-units", grade: 4, level: 1, title: "Convert Units", emoji: "🔁",
-    teach: "Changing from a <b>larger unit</b> to a <b>smaller unit</b> makes MORE pieces — multiply by 12, 3, 4, 16, 60, 100, or 1,000!",
-    say: "Use the conversion clue on each card to convert between feet, inches, meters, centimeters, hours, pounds, and liters!",
-    example: `<div class="ex-line">4 ft × 12 = <b>48 in</b></div>`,
+    teach: "<b>Big unit → small unit</b> makes MORE pieces: <b>multiply</b> (× 12, 60, 1,000…). <b>Small → big</b>: <b>divide</b>.",
+    say: "Use the conversion clue on each card to convert between feet, inches, meters, centimeters, hours, pounds, and liters! Big to small, multiply. Small to big, divide.",
+    example: `<div class="ex-line">4 ft × 12 = <b>48 in</b> · 2,000 mL ÷ 1,000 = <b>2 L</b></div>`,
     gen: genG4ConvertUnits,
   },
   {
     id: "g4-schedules", grade: 4, level: 1, title: "Schedules & Elapsed Time", emoji: "🗓️",
-    teach: "When crossing an hour or noon, jump to the <b>next whole hour</b> first, then add the leftover minutes!",
-    say: "Bridge cleanly across whole hours and noon to solve schedules and elapsed-time challenges!",
-    example: `<div class="ex-line">11:45 → 12:00 (15m) → 12:35 (50m total)</div>`,
+    teach: "<b>Elapsed time</b> = how long from start to end. Jump to the <b>next whole hour</b> first, then add the rest!",
+    say: "Elapsed time is how long it takes from the start to the end. Bridge cleanly across whole hours and noon to solve schedules and elapsed-time challenges!",
+    example: `<div class="ex-line">11:45 → 12:00 (15m) → 12:35 (50m total)</div><div class="ex-line">9:20 → 10:20 (1 hr) → 10:55 (35 min): <b>1 hr 35 min</b> elapsed</div>`,
     gen: genG4Schedules,
+  },
+  {
+    id: "g4-bar-problems", grade: 4, level: 1, title: "Bar Graph Problems", emoji: "📉",
+    teach: "Read each bar first. <b>Add</b> to put bars together. <b>Take away</b> to find how many <b>more</b> or <b>fewer</b>. Check the number scale: it can count by 5s, 10s or 20s!",
+    say: "Read each bar first. Add to put bars together. Take away to find how many more or how many fewer. Check the number scale: it can count by fives, tens, or twenties.",
+    example: `<div class="ex-line">15 + 20 = <b>35</b> together · 20 − 5 = <b>15</b> fewer</div>`,
+    gen: genBarProblems,
   },
   // Grades 4–5 · Level 2
   {
@@ -1593,6 +1608,34 @@ export const LEVELS = [
     example: `<div class="ex-line">2¼ + 2¼ = 4½ · 2¾ − 1¼ = 1½</div>`,
     gen: genG5FracLinePlot,
   },
+  {
+    id: "g4-mode", grade: 4, level: 2, title: "Meet Mode", emoji: "🎯",
+    teach: "The <b>mode</b> is the number that shows up the <b>most</b>. In <b>2, 5, 5, 7</b> the mode is <b>5</b>, because it shows up twice.",
+    say: "The mode is the number that shows up the most. In the numbers 2, 5, 5, 7, the number 5 shows up twice. So the mode is 5.",
+    example: `<div class="ex-line">2, 5, 5, 7 → 5 shows up the most → mode = <b>5</b></div>`,
+    gen: genMode,
+  },
+  {
+    id: "g4-median", grade: 4, level: 2, title: "Meet Median", emoji: "📍",
+    teach: "The <b>median</b> is the number in the <b>middle</b>. First put the numbers <b>in order</b>: <b>3, 9, 5, 7, 4</b> becomes <b>3, 4, 5, 7, 9</b>. The median is <b>5</b>.",
+    say: "The median is the number in the middle. First put the numbers in order. 3, 9, 5, 7, 4 becomes 3, 4, 5, 7, 9. Two numbers on each side. The median is 5.",
+    example: `<div class="ex-line">3, 9, 5, 7, 4 → 3, 4, <b>5</b>, 7, 9 → median = <b>5</b></div>`,
+    gen: genMedian,
+  },
+  {
+    id: "g5-mean", grade: 4, level: 2, title: "Meet Mean", emoji: "🍪",
+    teach: "The <b>mean</b> is what each one gets when everything is <b>shared equally</b>. <b>Add</b> the numbers, then <b>divide</b> by how many numbers there are.",
+    say: "The mean is what each one gets when everything is shared equally. Add the numbers, then divide by how many numbers there are. 2 plus 4 plus 6 is 12. 12 divided by 3 is 4. The mean is 4.",
+    example: `<div class="ex-line">2 + 4 + 6 = 12 → 12 ÷ 3 = <b>4</b> → mean = <b>4</b></div>`,
+    gen: genMean,
+  },
+  {
+    id: "g5-data-mix", grade: 4, level: 2, title: "Mode, Median or Mean?", emoji: "🧠",
+    teach: "<b>Mode</b> = the number that shows up the <b>most</b>. <b>Median</b> = the <b>middle</b> number, in order. <b>Mean</b> = <b>share equally</b>: add, then divide.",
+    say: "Mode is the number that shows up the most. Median is the middle number, after you put them in order. Mean is what you get when you share equally: add, then divide.",
+    example: `<div class="ex-line">2, 4, 4, 6, 9 → mode <b>4</b> · median <b>4</b> · mean <b>5</b></div>`,
+    gen: genDataMix,
+  },
 ];
 
 export const levelById = (id) => LEVELS.find((l) => l.id === id);
@@ -1606,7 +1649,7 @@ export function makeLevel(level, seed = Date.now()) {
 export const starsFor = (mistakes) => (mistakes === 0 ? 3 : mistakes <= 3 ? 2 : 1);
 
 /** Levels where every question has numbers to work out (money, time, conversion, multi-step): the ✏️ scratchpad is always offered. */
-const SCRATCH_LEVELS = new Set(["g2-coins-dollar", "g3-elapsed-time", "g3-money-change", "g3-pour-weigh", "g3-perimeter-area", "g4-convert-units", "g4-schedules", "g5-budget-change", "g5-frac-bridge", "g5-frac-lineplot"]);
+const SCRATCH_LEVELS = new Set(["g3-bar-graphs", "g4-bar-problems", "g4-median", "g5-mean", "g5-data-mix", "g2-coins-dollar", "g3-elapsed-time", "g3-money-change", "g3-pour-weigh", "g3-perimeter-area", "g4-convert-units", "g4-schedules", "g5-budget-change", "g5-frac-bridge", "g5-frac-lineplot"]);
 
 /** Does this question get the ✏️ scratchpad? Grades 2-5 only (never the Montessori intros) and only with numbers to work with. */
 export function wantsScratch(level, q) {

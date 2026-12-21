@@ -1,0 +1,41 @@
+<style>
+#nt-btn{position:fixed;left:10px;top:10px;z-index:99990;background:#ffd23f;color:#2a1a10;border:0;border-radius:999px;padding:10px 16px;font:700 15px system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+#nt-panel{position:fixed;left:0;right:0;bottom:0;z-index:99991;background:#fffaf0;color:#2a1a10;border-radius:16px 16px 0 0;box-shadow:0 -4px 18px rgba(0,0,0,.4);padding:12px 14px 16px;max-height:70vh;overflow:auto;font:15px system-ui,sans-serif}
+#nt-panel[hidden]{display:none}
+#nt-panel h3{margin:0 0 6px;font-size:16px;text-wrap:balance}
+#nt-at{font-size:13px;color:#6a5a4a;margin-bottom:8px}
+#nt-text{width:100%;box-sizing:border-box;min-height:84px;font:16px system-ui,sans-serif;padding:8px;border:2px solid #d8c8a8;border-radius:10px;background:#fff;color:#2a1a10}
+.nt-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.nt-row button{flex:1;min-height:44px;border-radius:10px;border:2px solid #d8c8a8;background:#fff;color:#2a1a10;font:700 15px system-ui,sans-serif}
+#nt-save{background:#3f6fb0!important;color:#fff!important;border-color:#3f6fb0!important}
+#nt-good{background:#4f9a48!important;color:#fff!important;border-color:#4f9a48!important}
+#nt-msg{font-size:13px;margin-top:6px;min-height:18px;color:#6a5a4a}
+#nt-list{margin:10px 0 0;padding:0;list-style:none}
+#nt-list li{border-top:1px solid #e8dcc0;padding:8px 0;display:flex;gap:8px;align-items:flex-start}
+#nt-list .t{flex:1;white-space:pre-wrap;overflow-wrap:anywhere}
+#nt-list .w{font-size:12px;color:#6a5a4a;display:block}
+#nt-list button{border:0;background:none;color:#a32a2a;font:700 14px system-ui;min-width:44px;min-height:44px}
+</style>
+<button id="nt-btn" type="button">Notes</button>
+<div id="nt-panel" hidden>
+  <h3>My notes for Claude</h3>
+  <div id="nt-at"></div>
+  <textarea id="nt-text" placeholder="What should change here?"></textarea>
+  <div class="nt-row"><button id="nt-save" type="button">Save note</button><button id="nt-good" type="button">It's all good</button><button id="nt-close" type="button">Back to video</button></div>
+  <div id="nt-msg" role="status"></div>
+  <ul id="nt-list"></ul>
+</div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)}, btn=$("nt-btn"), panel=$("nt-panel"), text=$("nt-text"), msg=$("nt-msg"), list=$("nt-list"), at=$("nt-at");
+  var db=null, where={time:"",words:""}, rows=[];
+  function grab(){ var t=$("time"), P=window.LessonPlayer, sec=""; try{ var now=P.t; (P.sections||[]).forEach(function(x){ if(now>=x.t0&&now<x.t1) sec=x.id; }); }catch(e){} where={time:t?String(t.textContent||"").trim():"",words:sec}; at.textContent=(where.time?"At "+where.time:"")+(where.words?" · part: "+where.words:""); }
+  function draw(){ list.textContent=""; rows.slice().sort(function(a,b){return (b.d.at||0)-(a.d.at||0)}).forEach(function(r){ var li=document.createElement("li"), s=document.createElement("span"), w=document.createElement("span"), x=document.createElement("button"); s.className="t"; w.className="w"; w.textContent=(r.d.kind==="good"?"Good":"Note")+(r.d.time?" · at "+r.d.time:""); s.appendChild(w); s.appendChild(document.createTextNode(r.d.text||"")); x.type="button"; x.textContent="Delete"; x.onclick=function(){ if(db) db.doc("notes/"+r.id).delete().then(function(){msg.textContent="Deleted."},function(){msg.textContent="Could not delete."}); }; li.appendChild(s); li.appendChild(x); list.appendChild(li); }); btn.textContent=rows.length?"Notes ("+rows.length+")":"Notes"; }
+  function save(kind){ var v=text.value.trim(); if(kind==="note"&&!v){msg.textContent="Type a note first.";return;} if(!db){msg.textContent="Notes can't be saved in this view. Open the page signed in.";return;} msg.textContent="Saving…"; var id="n"+Date.now(); db.doc("notes/"+id).set({kind:kind,text:kind==="good"?(v||"It's good."):v,time:where.time,words:where.words,at:Date.now()}).then(function(){ text.value=""; msg.textContent="Saved. Claude can read it now."; },function(){ msg.textContent="Could not save. Try again."; }); }
+  btn.onclick=function(){ grab(); panel.hidden=false; };
+  $("nt-close").onclick=function(){ panel.hidden=true; };
+  $("nt-save").onclick=function(){ save("note"); };
+  $("nt-good").onclick=function(){ save("good"); };
+  if(window.claude&&claude.use) claude.use("db").then(function(d){ db=d; if(!d) return; d.collection("notes").onSnapshot(function(snap){ rows=snap.docs.map(function(s){return {id:s.id,d:s.data()||{}}}); draw(); },function(){}); });
+})();
+</script>

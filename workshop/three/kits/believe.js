@@ -14,7 +14,7 @@
   // ───────── the set: a bright classroom by day ─────────
   // Plank floor, a sunny window on the back wall, the chalkboard (a prop, at `board`), a table for things to look at,
   // a picture on the wall, a bookshelf and a round rug where the class sits.
-  SETS.classroom = function (THREE, scene) {
+  SETS.classroom = function (THREE, scene, opts = {}) {
     scene.background = new THREE.Color("#cfe4f5");
     scene.fog = new THREE.Fog("#cfe4f5", 9, 18);
     const box = (w, h, d, color, x, y, z, o = {}) => {
@@ -64,6 +64,35 @@
     }
     const rugM = rug.mesh(THREE, 0.06, { shadow: false }); rugM.scale.y = 0.15; rugM.position.set(1.0, 0, 0.9); scene.add(rugM);
 
+    // a cheerful Catholic classroom (his note, Dec 19: never bare): his Mary on a shelf with flowers, a blessed palm behind
+    // the cross, the children's drawings and a pennant string, a low shelf of books, cushions for reading, a clock, plants
+    const { furnish } = root.LessonCore;
+    furnish.curtains(THREE, scene, wx, ww, wy, wy + wh, -2.33, { color: "#f0b632", rod: "#fbf6ea" });
+    furnish.palm(THREE, scene, -1.5, 2.38, -2.494);
+    furnish.shelf(THREE, scene, 0.88, 1.9, -2.495, 0.56, { things: false, books: false, wood: "#fbf6ea" });
+    furnish.statue(THREE, scene, opts.statues?.mary, 0.88, 1.9175, -2.38);
+    for (const dx of [-0.2, 0.2]) furnish.plant(THREE, scene, 0.88 + dx, -2.37, { kind: "flowers", size: 0.3, y: 1.9175, bloom: dx < 0 ? "#f4efe2" : "#e88aa8", pot: "#7ab8e0" });
+    furnish.clock(THREE, scene, -2.62, 2.3, -2.495, { rim: "#3a78c2" });
+    // a map of the world over the low shelf: blue sea, green land
+    box(0.74, 0.5, 0.02, "#fbf6ea", -2.62, 1.6, -2.49, { cast: false }); box(0.68, 0.44, 0.02, "#6aa8dc", -2.62, 1.6, -2.486, { cast: false });
+    for (const [dx, dy, w, h] of [[-0.2, 0.06, 0.14, 0.2], [-0.16, -0.1, 0.08, 0.14], [0.02, 0.08, 0.1, 0.12], [0.04, -0.06, 0.1, 0.16], [0.2, 0.07, 0.2, 0.14], [0.24, -0.12, 0.08, 0.06]]) box(w, h, 0.02, "#5a9a4a", -2.62 + dx, 1.6 + dy, -2.482, { cast: false });
+    furnish.bookcase(THREE, scene, -2.62, -2.495, { w: 0.9, h: 0.85, seed: 11, wood: "#a8743f", top: "flowers" });
+    furnish.plant(THREE, scene, 2.85, -2.1, { kind: "snake", size: 1.2, pot: "#3a78c2" });
+    furnish.ivy(THREE, scene, 2.92, 2.35, -2.15, { ceil: 3.2 });
+    furnish.holyWater(THREE, scene, -3.135, 1.3, -0.6, { face: Math.PI / 2 });
+    for (const x of [-1.0, 0.9]) furnish.pendant(THREE, scene, x, 2.75, -1.2, { ceil: 3.2, shade: "#fbf6ea" });
+    // a pennant string along the top of the back wall
+    { const flagC = ["#e8574a", "#f0b632", "#4f9a48", "#3a78c2", "#8a5ac2"]; box(4.1, 0.012, 0.012, "#8a5a32", 1.1, 2.66, -2.48, { cast: false });
+      for (let k = 0; k < 17; k++) { const f = box(0.16, 0.16, 0.01, flagC[k % 5], -0.9 + k * 0.25, 2.58 - Math.sin((k / 16) * Math.PI) * 0.05, -2.487 + (k % 2) * 0.004, { cast: false }); f.rotation.z = Math.PI / 4; } }
+    // the children's drawings, pinned to the left wall: a sun, a house, a heart, a cross on a hill
+    const doodle = (z, y, paper, draw) => { box(0.012, 0.34, 0.42, paper, -3.132, y, z, { cast: false }); for (const [dy, dz, c, h = 0.05, w = 0.05] of draw) box(0.008, h, w, c, -3.124, y + dy, z + dz, { cast: false }); };
+    doodle(-1.75, 1.72, "#fff8e0", [[0.04, 0, "#f0b632", 0.13, 0.13], [0.04, 0, "#f6cf5a", 0.07, 0.19], [-0.12, 0, "#4f9a48", 0.05, 0.36]]);
+    doodle(-1.2, 1.5, "#e6f2ff", [[-0.05, 0, "#e8574a", 0.14, 0.2], [0.05, 0, "#8a5a32", 0.07, 0.26], [-0.08, 0.02, "#6e4526", 0.08, 0.05], [-0.13, 0, "#4f9a48", 0.03, 0.38]]);
+    doodle(-1.7, 1.25, "#ffeef2", [[0.02, -0.05, "#e8574a", 0.11, 0.1], [0.02, 0.05, "#e8574a", 0.11, 0.1], [-0.05, 0, "#e8574a", 0.1, 0.12]]);
+    doodle(-0.65, 1.78, "#f2ffe6", [[0.02, 0, "#8a5a32", 0.2, 0.035], [0.06, 0, "#8a5a32", 0.035, 0.13], [-0.11, 0, "#4f9a48", 0.07, 0.3]]);
+    // two cushions for reading by the bookshelf
+    for (const [x, z, c] of [[-2.45, 1.75, "#e8574a"], [-2.2, 2.3, "#3a78c2"]]) { box(0.42, 0.1, 0.42, c, x, 0.05, z); box(0.3, 0.03, 0.3, "#fbf6ea", x, 0.105, z, { cast: false }); }
+
     // light: a sunny day, warm sun through the window, soft fill
     scene.add(new THREE.HemisphereLight("#ffffff", "#c9a67a", 0.75));
     const sun = new THREE.DirectionalLight("#fff1d6", 0.7);
@@ -78,12 +107,13 @@
       marks: {
         board: { pos: [-1.55, 0, -1.55], face: 0.35 },
         host: { pos: [-0.2, 0, -1.1], face: -0.15 },
-        "board-side": { pos: [-0.6, 0, -1.05], face: -0.45 },
+        "board-side": { pos: [-0.6, 0, -1.05], face: -1.7 },        // turned to the board, so a reaching hand points at it (his note, Dec 20)
         table: { pos: [1.25, 0.74, -1.75] },
         "table-b": { pos: [0.7, 0.74, -1.75], face: 0.3 },
         "table-front": { pos: [0.95, 0, -0.95], face: Math.PI },
         picture: { pos: [-0.05, 1.75, -2.49] },
         window: { pos: [wx, wy + wh / 2, -2.85] },
+        "window-out": { pos: [wx + 0.2, 1.0, -3.6], face: -0.3 },         // someone outside, seen through the window (an angel)
         kid: { pos: [1.6, 0, -0.55], face: -1.1 },
         "host-aside": { pos: [-0.15, 0, -1.95], face: 0.3 },             // where the catechist steps so the kid can pass
         "class-a": { pos: [1.55, 0, 1.0], face: -2.2 },
@@ -100,8 +130,8 @@
         class: { pos: [2.4, 1.6, 2.5], look: [-0.7, 0.75, -0.9] },
         end: { pos: [0.2, 2.2, 4.4], look: [-0.1, 0.85, -1.2] },
       },
-      solids: [[1.0, -1.75, 1.1, 0.66, 0.74], [-2.96, 0.7, 0.32, 1.1, 1.3]],
-      solidNames: ["the table", "the bookshelf"],
+      solids: [[1.0, -1.75, 1.1, 0.66, 0.74], [-2.96, 0.7, 0.32, 1.1, 1.3], [-2.62, -2.34, 0.92, 0.32, 1.1], [2.85, -2.1, 0.4, 0.4, 0.9]],
+      solidNames: ["the table", "the bookshelf", "the low shelf", "the plant"],
       parts: {},
       tick() {},
     };
@@ -337,7 +367,7 @@
   };
 
   // ───────── away scene: a kid's day. A bedroom (morning, then night with part day.night) and a schoolyard ─────────
-  SETS.day = function (THREE, scene) {
+  SETS.day = function (THREE, scene, opts = {}) {
     scene.background = new THREE.Color("#bfe0f7");
     const box = boxer(THREE, scene);
     // the bedroom, around x = 0
@@ -368,6 +398,20 @@
     const rug = new Vox(); for (let x = -10; x <= 10; x++) for (let z = -7; z <= 7; z++) if ((x / 10) ** 2 + (z / 7) ** 2 <= 1) rug.set(x, 0, z, ((x + z) & 3) === 0 ? "#f0b632" : "#e8746a");
     const rugM = rug.mesh(THREE, 0.06, { shadow: false }); rugM.scale.y = 0.15; rugM.position.set(0.3, 0, 0.2); scene.add(rugM);
     box(0.5, 0.06, 0.25, "#ffffff", 2.0, 1.3, -2.05); [["#e8574a", 1.85], ["#3a78c2", 2.0], ["#f0b632", 2.15]].forEach(([c, x]) => box(0.1, 0.14, 0.1, c, x, 1.4, -2.05));
+    // a Catholic child's room (his note, Dec 19: never bare): a cross with a blessed palm over the bed, a rosary by the
+    // nightstand, the M of Mary, a family photo, curtains, a low bookcase, a toy chest with blocks, a pennant string
+    const { furnish } = root.LessonCore;
+    box(0.06, 0.34, 0.03, "#8a5a32", -1.6, 1.75, -2.125); box(0.22, 0.06, 0.032, "#8a5a32", -1.6, 1.82, -2.124);
+    furnish.palm(THREE, scene, -1.6, 1.75, -2.134);
+    furnish.rosary(THREE, scene, -0.98, 1.42, -2.135, { bead: "#3a78c2" });
+    furnish.holyPicture(THREE, scene, -0.42, 1.55, -2.135, { kind: "marian", w: 0.26, frame: "#ffffff" });
+    furnish.photo(THREE, scene, 0.28, 1.95, -2.127, { seed: 4, frame: "#ffffff" });
+    furnish.curtains(THREE, scene, wx, ww, wy, wy + wh, -2.08, { color: "#5a8ad0", rod: "#ffffff" });
+    furnish.bookcase(THREE, scene, 2.25, -2.135, { w: 0.8, h: 0.9, seed: 13, wood: "#a8743f", top: "snake" });
+    box(0.8, 0.34, 0.4, "#3a78c2", 0.25, 0.17, -1.9); box(0.84, 0.05, 0.44, "#f0b632", 0.25, 0.365, -1.9);        // the toy chest by the wall
+    [["#e8574a", 0.02, 0.44], ["#4f9a48", 0.16, 0.44], ["#f0b632", 0.09, 0.57], ["#8a5ac2", 0.5, 0.44]].forEach(([c, x, y]) => box(0.12, 0.12, 0.12, c, x, y + 0.01, -1.9));
+    { const flagC = ["#e8574a", "#f0b632", "#4f9a48", "#3a78c2"]; box(2.5, 0.012, 0.012, "#8a5a32", -1.5, 2.38, -2.125, { cast: false });
+      for (let k = 0; k < 10; k++) { const f = box(0.15, 0.15, 0.01, flagC[k % 4], -2.6 + k * 0.25, 2.3 - Math.sin((k / 9) * Math.PI) * 0.06, -2.132 + (k % 2) * 0.004, { cast: false }); f.rotation.z = Math.PI / 4; } }
     // the schoolyard, around x = 40: grass, a brick school with a bell tower and a cross, a tree, a fence
     const S = 85;
     box(14, 0.06, 12, "#7cc35a", S, -0.03, -1, { cast: false });
@@ -399,6 +443,8 @@
         school: { pos: [S + 0.3, 1.75, 4.7], look: [S, 1.65, -2.6] },
         night: { pos: [0.9, 2.2, 0.6], look: [-1.5, 0.55, -1.35] },
       },
+      solids: [[0.25, -1.9, 0.84, 0.44, 0.6], [2.25, -1.98, 0.82, 0.32, 1.0]],
+      solidNames: ["the toy chest", "the bookcase"],
       parts: { "day.night": { fade: 1.2, set(v) { night = v; } } },
       tick(t, idle) {
         scene.background.set("#bfe0f7").lerp(new THREE.Color("#1a2250"), night);
@@ -463,6 +509,8 @@
 
   // ───────── away scene: the river Jordan. Part jordan.open (heaven opens, light pours down), jordan.dove (the dove comes) ─────────
   SETS.jordan = function (THREE, scene) {
+    // a blue jay flies over the river now and then
+    const beasts = root.LessonCore.critters(THREE, scene, [{ is: "bird-b", from: [-5, 2.6, -3.5], to: [5, 3.0, -4.2], first: 6, every: 21 }]);
     scene.background = new THREE.Color("#9fd0f0");
     const box = boxer(THREE, scene);
     // sandy/pebbled riverbed below the river + green grass and golden desert banks
@@ -531,6 +579,7 @@
       },
       parts: { "jordan.open": { fade: 2, set(v) { open = v; } }, "jordan.dove": { fade: 3, set(v) { come = v; } } },
       tick(t, idle) {
+        beasts(idle);
         stripMeshes.forEach((m, i) => { m.position.y = -0.42 + Math.sin(idle * 2.4 + i * 0.9) * 0.018; });
         glints.forEach((g) => { g.m.position.x = ((g.x0 + idle * g.spd + 6) % 12) - 6; g.m.position.y = -0.168 + Math.sin(idle * 2.2 + g.x0) * 0.008; });
         ripples.forEach((r) => {
@@ -626,7 +675,8 @@
   };
 
   // ───────── away scene: a family at supper. Part family.love (little hearts float up from the table) ─────────
-  SETS.family = function (THREE, scene) {
+  SETS.family = function (THREE, scene, opts = {}) {
+    const L = +opts.table || 1.6;                          // the table's length: 1.6, or 2.4 for a big family (stage `table: 2.4`)
     scene.background = new THREE.Color("#3a2a3a");
     const box = boxer(THREE, scene);
     for (let i = 0; i < 18; i++) box(0.3, 0.04, 5, ["#a8743f", "#b07c46", "#9a6a38"][i % 3], -2.6 + i * 0.31, -0.02, 0, { cast: false });
@@ -636,6 +686,7 @@
     box(ww, wy, 0.12, wall, wx, wy / 2, -2.2);
     box(ww, 3 - wy - wh, 0.12, wall, wx, wy + wh + (3 - wy - wh) / 2, -2.2);
     box(0.12, 3, 4.6, "#e8cfa4", -2.75, 1.5, 0);
+    box(0.12, 3, 4.6, "#e8cfa4", 2.75, 1.5, 0, { cast: false });          // the right wall (the long table's wide shot sees it)
     // real window cutout with sill, jambs, mullions and the night sky outside
     box(ww + 0.1, 0.06, 0.16, "#ffffff", wx, wy, -2.16);
     box(ww + 0.1, 0.06, 0.14, "#ffffff", wx, wy + wh, -2.16);
@@ -646,8 +697,9 @@
     outside(THREE, scene, { x: wx, z: -2.28, day: 0 });
     box(0.07, 0.45, 0.04, "#7a4b28", -1.0, 2.0, -2.12); box(0.28, 0.07, 0.04, "#7a4b28", -1.0, 2.1, -2.12);
     // the table (one of his voxels lower than before, his note), a cloth, a braided voxel loaf, soup bowls, cups, and a hanging lamp
-    box(1.6, 0.06, 0.9, "#8a5a32", 0, 0.47, -0.7); for (const [x, z] of [[-0.72, -1.08], [0.72, -1.08], [-0.72, -0.32], [0.72, -0.32]]) box(0.06, 0.45, 0.06, "#6e4526", x, 0.225, z);
-    box(1.0, 0.01, 0.92, "#f4efe2", 0, 0.505, -0.7, { cast: false });
+    box(L, 0.06, 0.9, "#8a5a32", 0, 0.47, -0.7); for (const [x, z] of [[-L / 2 + 0.08, -1.08], [L / 2 - 0.08, -1.08], [-L / 2 + 0.08, -0.32], [L / 2 - 0.08, -0.32]]) box(0.06, 0.45, 0.06, "#6e4526", x, 0.225, z);
+    box(L - 0.6, 0.01, 0.92, "#f4efe2", 0, 0.505, -0.7, { cast: false });
+    if (L > 2) for (const sx of [-1, 1]) { box(0.2, 0.05, 0.2, "#9a6a3f", sx * 0.78, 0.535, -0.62); box(0.14, 0.02, 0.14, sx < 0 ? "#c88636" : "#d86b3a", sx * 0.78, 0.556, -0.62, { cast: false }); box(0.07, 0.1, 0.07, "#f2eadc", sx * 0.62, 0.56, -0.9); }   // more bowls and cups
     const supper = new Vox();
     // round braided loaf in the middle
     supper.box(-3, 0, -3, 2, 1, 2, "#c98a3e"); supper.box(-2, 2, -2, 1, 2, 1, "#d99a4c"); supper.set(-1, 3, 0, "#e2b268"); supper.set(0, 3, -1, "#e2b268");
@@ -659,6 +711,23 @@
       supper.box(bx - 1, 1, bz - 1, bx + 1, 1, bz + 1, soup);
     }
     const supperM = supper.mesh(THREE, 0.032); supperM.position.set(0.02, 0.51, -0.7); scene.add(supperM);
+    // a full Catholic home (his notes, Dec 18 and 19: like a YouTuber's set): a bookcase with his Mary and a candle on
+    // top, a blessed palm behind the cross and a red lamp under it, the Sacred Heart over a shelf, holy water by the
+    // door, photos, a clock, a rug, a little tree; and stools for a family of any size (furnish.supper)
+    const { furnish } = root.LessonCore;
+    const sup = furnish.supper(THREE, scene, opts, { cx: 0, cz: -0.7, len: L, depth: 0.9 });
+    furnish.rug(THREE, scene, 0, -0.6, L + 1.5, 2.5, { colors: ["#2f4a7a", "#d9b45a", "#7a2f3a"] });
+    furnish.curtains(THREE, scene, wx, ww, wy, wy + wh, -2.08, { color: "#3f6b4a" });
+    furnish.bookcase(THREE, scene, -2.15, -2.135, { w: 0.9, h: 1.75, seed: 2, top: false });
+    furnish.statue(THREE, scene, opts.statues?.mary, -2.25, 1.785, -1.98); furnish.votive(THREE, scene, -1.93, 1.785, -1.96);
+    furnish.shelf(THREE, scene, 0.0, 1.3, -2.135, 0.8, { seed: 3 });
+    furnish.holyPicture(THREE, scene, 0.0, 1.8, -2.135, { kind: "heart", w: 0.26 });           // under the hanging lamp, as the camera sees it
+    furnish.palm(THREE, scene, -1.0, 2.05, -2.134);
+    furnish.lampada(THREE, scene, -1.0, 1.6, -2.0);
+    furnish.photo(THREE, scene, -1.45, 1.4, -2.127, { seed: 3 }); furnish.photo(THREE, scene, -0.62, 1.62, -2.127, { w: 0.2, h: 0.26, seed: 2 });
+    furnish.clock(THREE, scene, -1.55, 1.88, -2.135);
+    furnish.holyWater(THREE, scene, -2.685, 1.3, 0.2, { face: Math.PI / 2 });
+    furnish.plant(THREE, scene, 2.3, -1.85, { kind: "tall" });
     for (const x of [0.38, 0.54]) box(0.07, 0.1, 0.07, "#f2eadc", x, 0.56, -0.52);
     box(0.02, 0.9, 0.02, "#333", 0, 2.55, -0.7); const shade = box(0.4, 0.18, 0.4, "#ffe0a0", 0, 2.05, -0.7, { emissive: new THREE.Color("#c08a30") });
     const lamp = new THREE.PointLight("#ffc87a", 1.3, 6, 1.4); lamp.position.set(0, 1.9, -0.7); scene.add(lamp);
@@ -672,14 +741,15 @@
       marks: {
         dad: { pos: [-0.55, 0, -1.55], face: 0.2 },
         mom: { pos: [0.55, 0, -1.72], face: -0.2 },
-        kid: { pos: [-1.2, 0, -0.6], face: 1.4 },
-        sis: { pos: [1.38, 0, -0.6], face: -1.4 },
+        kid: { pos: [-1.34, 0, -0.6], face: 1.4 },     // a step back, behind the chairs
+        sis: { pos: [1.4, 0, -0.6], face: -1.4 },
+        ...sup.marks,                                    // dad-seat, mom-seat, kid-seat, sis-seat; back-1…, end-l, end-r, front-1… (pose: sit)
       },
-      solids: [[0, -0.7, 1.6, 0.9, 0.53]],
-      solidNames: ["the table"],
+      solids: [[0, -0.7, L, 0.9, 0.53], [-2.15, -1.98, 0.92, 0.32, 1.9], [2.3, -1.85, 0.48, 0.48, 1.1], ...sup.solids],
+      solidNames: ["the table", "the bookcase", "the plant", ...sup.solidNames],
       shots: {
-        wide: { pos: [0.2, 1.6, 2.8], look: [0, 0.8, -0.8] },
-        close: { pos: [0.9, 1.5, 1.9], look: [0, 0.8, -0.9] },
+        wide: L > 2 ? { pos: [0.15, 1.95, 3.7], look: [0, 0.75, -0.8] } : { pos: [0.2, 1.6, 2.8], look: [0, 0.8, -0.8] },   // further back for the long table
+        close: L > 2 ? { pos: [0.7, 1.8, 3.0], look: [0, 0.8, -0.8] } : { pos: [0.9, 1.5, 1.9], look: [0, 0.8, -0.9] },
       },
       parts: { "family.love": { fade: 1.5, set(v) { love = v; } } },
       tick(t, idle) {

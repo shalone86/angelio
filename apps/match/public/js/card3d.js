@@ -4,6 +4,7 @@
 // Gracefully sets `ready = false` if WebGL is unavailable so DOM cards continue to work normally.
 import { saintById } from "./saints.js";
 import { SIGN_BY_ID, buildSign, signToScene } from "./sign-voxels.js";
+import { BACKS, BACK_FX_FRAG, drawBack } from "./card-backs.js";
 
 const signUrlCache = new Map();
 
@@ -354,7 +355,8 @@ const GLASS_FRAG = `
 `;
 
 export class CardStage3D {
-  constructor() {
+  /** `canvas`: draw into this canvas instead of the board's overlay and don't run the board loop (the card-back preview, `previewCardBack`). */
+  constructor({ canvas: given = null } = {}) {
     this.ready = false;
     this.slots = new Map();
     this.imgCache = new Map();
@@ -366,8 +368,8 @@ export class CardStage3D {
     const THREE = window.THREE;
     if (!THREE) return;
 
-    const canvas = document.createElement("canvas");
-    canvas.className = "match-card3d-overlay";
+    const canvas = given ?? document.createElement("canvas");
+    if (!given) canvas.className = "match-card3d-overlay";
     let renderer;
     try {
       renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "high-performance" });
@@ -375,8 +377,7 @@ export class CardStage3D {
       return;
     }
 
-    const host = document.querySelector(".match-play") ?? document.body;
-    host.appendChild(canvas);
+    if (!given) (document.querySelector(".match-play") ?? document.body).appendChild(canvas);
     this.THREE = THREE;
     this.canvas = canvas;
     this.renderer = renderer;
@@ -422,7 +423,7 @@ export class CardStage3D {
     window.visualViewport?.addEventListener("resize", this._onResize);
     this.resize();
     this.ready = true;
-    this._startLoop();
+    if (!given) this._startLoop();
   }
 
   resize() {
@@ -557,6 +558,15 @@ export class CardStage3D {
 
       drawCross(ctx, W / 2, H / 2, 200, 138, 32, "#f3f7fc", "#68778c");
       drawCross(rctx, W / 2, H / 2, 198, 136, 32, "rgb(255,140,0)");
+    } else if (BACKS[designKey]) {
+      drawBack(ctx, designKey);
+      drawBack(rctx, designKey, true);
+      if (golden || swapped) {
+        ctx.strokeStyle = golden ? "#ffd45c" : "#45c4b0";
+        ctx.lineWidth = 24;
+        roundRectPath(ctx, 12, 12, W - 24, H - 24, 26);
+        ctx.stroke();
+      }
     } else if (designKey === "glass") {
       const cx = W / 2, cy = H / 2;
       const jewels = ["#d4223e", "#1b55c4", "#eba31c", "#198c58", "#8732b5", "#e26820"];
@@ -723,7 +733,7 @@ export class CardStage3D {
     // Harmonious contrast medallion behind sign art (saint portraits already have their own 3D glow halo)
     if (card.kind !== "saint") {
       const medCy = 304, medR = 196;
-      const isLightPaper = designKey === "classic" || designKey === "glass";
+      const isLightPaper = designKey === "classic" || designKey === "glass" || Boolean(BACKS[designKey]);
       const medColor = isLightPaper
         ? darkenColor(s.cardBg || "#e6dec8", 0.80, 0.14)
         : darkenColor(s.cardBg || "#e6dec8", 0.54, 0.36);
@@ -827,6 +837,8 @@ export class CardStage3D {
       color = 0x282a34; metalness = 0.65; roughness = 0.38;
     } else if (designKey === "holo") {
       color = 0xbecbf2; metalness = 0.72; roughness = 0.25;
+    } else if (BACKS[designKey]) {
+      color = BACKS[designKey].rim; metalness = 0.55; roughness = 0.34;
     }
     return new this.THREE.MeshStandardMaterial({ color, metalness, roughness, emissive });
   }
@@ -838,6 +850,21 @@ export class CardStage3D {
         map: maps.baseTex,
         roughness: isFront ? 0.84 : 0.58,
         metalness: isFront ? 0.02 : 0.05,
+      });
+    }
+    if (BACKS[designKey]) {
+      // the newer backs: a plain paper front, and a back with the one shared shader (card-backs.js)
+      if (isFront) return new THREE.MeshStandardMaterial({ map: maps.baseTex, roughness: 0.84, metalness: 0.02 });
+      return new THREE.ShaderMaterial({
+        vertexShader: VERT_SHADER,
+        fragmentShader: BACK_FX_FRAG,
+        uniforms: {
+          uBase: { value: maps.baseTex },
+          uRelief: { value: maps.relTex },
+          uLightDir: { value: this.sharedUniforms.uLightDir },
+          uTime: { value: 0 },
+          uFx: { value: BACKS[designKey].fx },
+        },
       });
     }
     const frag = designKey === "holo" ? HOLO_FRAG : designKey === "silver" ? SILVER_FRAG : GLASS_FRAG;
@@ -1146,4 +1173,64 @@ export class CardStage3D {
     this.renderer?.forceContextLoss?.();
     this.canvas?.remove();
   }
+}
+
+/**
+ * One real card slab with the back `designKey`, in the given canvas (the card-back pop-up, kit `preview`): it tilts gently,
+ * turns over to show a saint's face, and turns back. Same textures and shaders as the board. Returns a stop function (or null
+ * if WebGL isn't there). With reduced motion it just shows the back, still. `art`: a saint picture URL (optional; else his emoji).
+ */
+export function previewCardBack(canvas, { designKey = "classic", saintId = "peter", art = "" } = {}) {
+  const stage = new CardStage3D({ canvas });
+  if (!stage.ready) return null;
+  const THREE = stage.THREE;
+  const s = saintById(saintId) ?? saintById("peter");
+  const card = { id: "preview", saintId: s.id, kind: "saint", faceUp: false, golden: false, matched: false, hinted: false, swapped: false };
+  const group = new THREE.Group();
+  const rimMesh = new THREE.Mesh(stage.rimGeo, new THREE.MeshBasicMaterial());
+  const frontMesh = new THREE.Mesh(stage.frontGeo, new THREE.MeshBasicMaterial());
+  frontMesh.position.z = 0.044;
+  const backMesh = new THREE.Mesh(stage.backGeo, new THREE.MeshBasicMaterial());
+  backMesh.position.z = -0.044;
+  group.add(rimMesh, frontMesh, backMesh);
+  const entry = { id: "preview", card, saint: s, designKey, group, rimMesh, frontMesh, backMesh, faceUp: false, frameIdx: 0, frontSpec: "", backSpec: "", rimSpec: "" };
+  stage.slots.set(entry.id, entry);
+  const pic = { frames: art ? [art] : [] };
+  stage._refreshCardVisuals(entry, pic);
+  stage.scene.add(group);
+
+  const reduce = stage.reduceMotion.matches;
+  const size = () => {
+    const w = Math.max(40, canvas.clientWidth || canvas.parentElement?.clientWidth || 240), h = Math.max(40, canvas.clientHeight || canvas.parentElement?.clientHeight || 200);
+    stage.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    stage.renderer.setSize(w, h, false);
+    stage.renderer.setScissorTest(false);
+    const tanHalf = Math.tan((31 * Math.PI) / 360), aspect = w / h;
+    stage.cam.aspect = aspect;
+    stage.cam.position.set(0, 0, Math.max(CARD_H / 0.9 / (2 * tanHalf), CARD_W / 0.9 / aspect / (2 * tanHalf)));
+    stage.cam.lookAt(0, 0, 0);
+    stage.cam.updateProjectionMatrix();
+  };
+  size();
+
+  // 0 to 6 s: the back (2.4 s), turning over (.6), the face (1.8), turning back (.6), a pause (.6)
+  const ease = (x) => x * x * (3 - 2 * x);
+  const flipAt = (t) => { const u = t % 6; return u < 2.4 ? Math.PI : u < 3 ? Math.PI * (1 - ease((u - 2.4) / 0.6)) : u < 4.8 ? 0 : u < 5.4 ? Math.PI * ease((u - 4.8) / 0.6) : Math.PI; };
+  let raf = 0, stopped = false;
+  const t0 = performance.now();
+  const frame = (now) => {
+    if (stopped) return;
+    const t = reduce ? 0 : (now - t0) / 1000;
+    stage.sharedUniforms.uLightDir.set(reduce ? 0.45 : Math.sin(t * 0.95) * 0.65, reduce ? 0.55 : 0.42 + Math.cos(t * 0.7) * 0.25, reduce ? 0.85 : 0.95).normalize();
+    const f = reduce ? Math.PI : flipAt(t);
+    group.rotation.set(reduce ? 0 : Math.cos(t * 0.64) * 0.09, (reduce ? 0 : Math.sin(t * 0.85) * 0.2) + f, 0);
+    entry.faceUp = f < Math.PI / 2;
+    for (const face of [frontMesh, backMesh]) if (face.material.uniforms?.uTime) face.material.uniforms.uTime.value = t;
+    stage.renderer.render(stage.scene, stage.cam);
+    if (!reduce) raf = requestAnimationFrame(frame);
+  };
+  // the saint's picture may load a moment after the first frame: repaint the face then (the loop repaints every frame; a still one needs a nudge)
+  if (reduce) { frame(performance.now()); const again = setInterval(() => { if (stopped) clearInterval(again); else frame(performance.now()); }, 800); stage._reduceTimer = again; }
+  else raf = requestAnimationFrame(frame);
+  return () => { stopped = true; cancelAnimationFrame(raf); clearInterval(stage._reduceTimer); stage.scene.remove(group); stage.destroy(); };
 }

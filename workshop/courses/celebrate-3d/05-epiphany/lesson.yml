@@ -110,7 +110,7 @@ sections:
     ask:
       choose: [ A star, A map, An angel ]
       answer: 1
-      recap: { say: "What led the wise men to Jesus?" }
+      recap: { say: "What led the wise men to Jesus? A star, a map, or an angel?", q: "What led the wise men to Jesus?" }
     cues:
       - { at: 0, camera: wide, card: none, show: star }
 
@@ -192,7 +192,7 @@ sections:
       write: board
       hold: 4.4
       then: { kid: reach, s1: wave, s2: wave }
-      recap: { say: "What is the Epiphany?" }
+      recap: { say: "What is the Epiphany? The wise men came to worship Jesus, the night Jesus was born, or the day Jesus went back to heaven?", q: "What is the Epiphany?" }
     cues:
       - { at: 0, camera: class, show: [ s1, s2 ], kid: { walk: table-front }, dad: { walk: lectern-side } }
       - { at: Which sentence, camera: board, kid: { walk: board-side } }

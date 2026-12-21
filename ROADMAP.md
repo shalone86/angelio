@@ -33,7 +33,7 @@ A parents-section page (`/read-together/`, not a game): a parent sits with a chi
 ## Next up (Nov 30, 2026, after he tests today's work)
 
 - **Fill every app up to 5th grade** where it stops short. Grammar!, Spelling and Writing reached 5th grade on Dec 6, 2026, then Doubles, and Read Aloud (draft PR, live once merged: syllable types, ph/gh, prefixes, Greek and Latin roots, word cousins). One app at a time, with "Meet …" intros where a new idea starts.
-- Then **blind-spot batch 2** (~30 smaller lesson-card fixes from the Nov 30 audit, plus short-i/short-o sentences in Letter Lane that use untaught words).
+- ~~**Blind-spot batch 2**~~: redone Dec 20, 2026 (the old list was never written down): 40 found, 34 fixed, list in `docs/wip/learning-gaps/blind-spots.md`. Letter Lane's sentences: six "Meet …" heart-word lessons (is, I, see, on, has, to, have, fast, my, quack, for, ate, two) so every Kindergarten sentence is readable when met; Blend It! and Build It! now come before the short vowels. Also Dec 20: PreK Math "To 20" (count to 20, teen numbers, make 10, bridge to 20), Doubles ×0, 1, 3, 6, 7, 8, 9, 11, 12 strategy levels. What's still missing per app: `docs/wip/learning-gaps/README.md`.
 
 ## Characters and catechism lessons (Dec 15, 2026)
 
@@ -164,6 +164,14 @@ saints, popes and seasonal extras beyond that are a bonus shelf. Music stays ope
   since the 3D lessons are made in code, side series are cheap: Feasts and Fasts, East and West (Midnight Mass, the Easter
   Vigil, Ash Wednesday (Latin), Clean Monday and Great Lent with the Lenten bows), A Walk Through the Divine Liturgy, and
   A Walk Through the Mass. In `workshop/plan/videos.yml` (courses feasts, liturgy-walk, mass-walk).
+- **A host for each section, and a "whole Catechism" place (owner, Dec 19, 2026; a note, to work out with him later):**
+  - Each section of the Catechism series gets its own host: What We Believe, How We Worship, How We Live, How We Pray,
+    and Church History (the five courses in `workshop/plan/videos.yml`). Sometimes the host is a monk or a nun.
+  - Watch & Sing gets a new tab for learning the whole Catechism in order. Like Today's Lesson, parents should reach it
+    in one tap from the Watch page, and maybe from the home page too.
+  - It also gets its own section, like courses: each section of the Catechism is a course of its own.
+  - Supper scenes show big families (at least 2 adults and 4 kids, a different family in each video, sometimes
+    grandparents or a priest, monk or nun as a guest): `docs/3d-tricks.md`.
 - **"Is it pagan?" videos (owner, Dec 4, 2026):** three new 2–3 minute videos, any age, to send anyone who says a feast is
   pagan: Christmas (first, as soon as it's ready: Tom Schmidt's 2026 find that Victorinus had December 25 from a bishop
   who died about 251, before Rome's sun temple), Halloween (All Hallows' Eve, the vigil of All Saints) and Easter (Pascha
@@ -504,18 +512,22 @@ wherever a sound is marked `{{tuh}}` in spoken text (kit `tts.js` → `setClips`
   -ful/-less/-ness/-ly, Meet homophones, Meet guide words; i before e, doubling in longer words, -able/-ible,
   -sion/-tion, Meet word roots, more homophones, guide words to the 3rd letter, more silent letters. Every 4th–5th
   word has a sentence read aloud and shown with a blank. there/their/they're, to/too/two, your/you're, its/it's stay
-  in Grammar!. Next: recorded word lists, sentences for 1st–3rd grade words.
+  in Grammar!. **1st–3rd grade words got sentences too** (all 248, Dec 21, 2026; `docs/wip/learning-gaps/spell-sentences.md`). Next: recorded word lists.
 - ~~**Writing skills**~~ (1–4, live Nov 26, 2026 in `apps/write/`, `angelio.org/write/`): 29 levels across Grades 1–4
   (21 concept/sentence/paragraph/letter levels + 8 dedicated `⌨️ Write` QWERTY keyboard levels with glowing beginner hints,
   draft editing in place, and a live Grade 3–4 Writer's Checklist) — complete sentences, building/finishing/expanding/combining
   sentences, fixing run-ons, beginning/middle/end, how-to steps, friendly letters & envelopes, topic/closing sentences,
   "what doesn't belong", transitions, fact vs. opinion + reasons, ordering paragraphs, "show don't tell", summaries, and editing drafts.
+  **Dec 21, 2026: +12 levels (51 total), built, not yet checked by the owner** (`docs/wip/learning-gaps/writing-units.md`): personal story
+  (My Story in Order, Beginnings and Endings), persuading paragraph (Opinion and Reasons, Because/Also/So, Build a Persuading Paragraph),
+  poems (rhyming words in 3rd; clap the beats and AABB in 4th), book report (parts, fill it in), and proofreading with Grammar!'s eight
+  marks (two levels, 4th grade). 4th grade now has 16 levels. Not done: free typed story/poem/report, a saint story unit.
   **5th grade** (Dec 2026, 9 levels, now 39 in all): Meet the Essay (tap the introduction, body and conclusion), Build the Essay,
   Back It Up (evidence for a reason), Give an Example (free writing), Link Your Ideas (in contrast, similarly, consequently,
   specifically, in addition), Hook the Reader, Let Them Talk (dialogue), Trim the Extra Words, Link & Type.
 - ~~**Fractions**~~: live as **Fraction Feast** (angelio.org/fractions/). Next ideas: animate equivalent fractions (cut each half into 2 → 4 quarters), fractions greater than 1, grade 4.
 - **Multiplication & division beyond Doubles** (folded into **Doubles**, G4–5 cap): arrays → area model, dealing into groups, remainders. Built Dec 6, 2026.
-- ~~**Measurement, Time & Money**~~ (K–5, built Nov 28, 2026 in `apps/measure/`, `angelio.org/measure/`, ready to deploy): 23 levels across Grades K–5 (18 core levels + 5 Montessori-style concept introductions before coins, clocks, rulers starting at `0`, liquids/mass, and unit conversions), plus animated **🎬 Watch how** demos and K–1 answer audio previews — draggable align-to-`0` ruler (`in`, `¼`/`½`/`¾` in, `cm`), spinning analog clock (`:00`, `:30`, 5 min, exact min, elapsed time, schedules), US coins & bills (`build-money` & making change), tilting balance scale, pouring liquid pitchers (`cups/pt/qt/gal`, `mL/L`), perimeter & area grids, calendars, tally/picture/bar graphs, and fractional (`⅛`/`¼`/`½`) line plots.
+- ~~**Measurement, Time & Money**~~ (K–5, built Nov 28, 2026 in `apps/measure/`, `angelio.org/measure/`, ready to deploy): 33 levels across Grades K–5 (mean, median, mode and 2 more bar-graph levels added Dec 21, 2026; 18 core levels + 5 Montessori-style concept introductions before coins, clocks, rulers starting at `0`, liquids/mass, and unit conversions), plus animated **🎬 Watch how** demos and K–1 answer audio previews — draggable align-to-`0` ruler (`in`, `¼`/`½`/`¾` in, `cm`), spinning analog clock (`:00`, `:30`, 5 min, exact min, elapsed time, schedules), US coins & bills (`build-money` & making change), tilting balance scale, pouring liquid pitchers (`cups/pt/qt/gal`, `mL/L`), perimeter & area grids, calendars, tally/picture/bar graphs, and fractional (`⅛`/`¼`/`½`) line plots.
 - ~~**Maps, Grids & Geometry**~~ (K–5, built Nov 27, 2026 in `apps/maps/`, `angelio.org/maps/`, ready to deploy): 23 levels across Grades K–5 (18 core levels + 5 Montessori-style concept introductions before polygons, lines, angles, quadrilaterals, and protractors), plus animated **🎬 Watch how** problem walkthroughs on every level and K–1 answer audio previews —
   position words (`Find the picture left of the kitten`), grid step paths, sides & corners, Match/No match symmetry + lines of symmetry, town/parish map keys, grid addresses (`A3`, `B4`),
   compass rose (`The School is ___ of the Bakery`) & block scale (exit-edge dashed trail starting past the start square), polygons, varied-prompt mirror grid, points/segments/rays/lines,
@@ -532,11 +544,11 @@ wherever a sound is marked `{{tuh}}` in spoken text (kit `tts.js` → `setClips`
 Topics only: we write all our own sentences, pictures and wording.
 
 **Grammar! (existing app): new levels**
-- **Proofreading marks** (grades 2–3), a good "editor" level: tap a mistake, choose the real mark, and see it
+- ~~**Proofreading marks**~~ **built (Dec 21, 2026, branch not yet merged; 5 levels, grades 2–3, eight marks; `docs/wip/learning-gaps/grammar-proofreading.md`)**. Original idea: (grades 2–3), a good "editor" level: tap a mistake, choose the real mark, and see it
   drawn on the sentence: ≡ capitalize, ⊙ add a period, ? add a question mark, ∧ add a word, the loop to take
   out, a circle for spelling, ¶ indent, and quotation marks. A final "fix this paragraph" round uses them all.
 - ~~**Usage pairs**~~: done (Nov 2026): A or An, I/Me & We/Us (grade 1); Is/Are & Was/Were, Has/Have/Had & Do/Does,
-  Sees/Runs/Gives & Saw/Ran/Gave (grade 2). Next up: **proofreading marks**.
+  Sees/Runs/Gives & Saw/Ran/Gave (grade 2). Proofreading marks: done.
 - **Verbs**: helping verbs, verbs that don't show action (is, am, are, was), adding -ed/-ing with spelling changes
   (hop → hopped, make → making), irregular verbs (already partly there).
 - **Sentences**: naming part and action part (subject and predicate), kinds of sentences (telling, asking,
@@ -546,6 +558,7 @@ Topics only: we write all our own sentences, pictures and wording.
   holidays (with feast days: All Saints' Day, Christmas, Easter), titles of books and songs, commas in place
   names and dates, apostrophes.
 - **Words** (folded into **Read Aloud**, **Grammar!**, and **Spelling** — no separate "Word Workshop" app): rhyming words, synonyms and antonyms, homographs, homophones
+  **Dec 21, 2026: built in Read Aloud** — 13 "what does it mean?" levels, 1st to 5th grade (opposites, same-meaning words, synonyms, antonyms, word clues, prefix, suffix and root meanings, two-meaning words): `docs/wip/learning-gaps/read-meaning.md`. Homophones and rhyme-sets still open.
   (Articulate already has a homophone list), troublesome words (to/too/two, their/there/they're), compound
   words, prefixes and suffixes.
 - **Research skills**: ABC order (to the 1st, 2nd letter), dictionary guide words, parts of a book (title page,
@@ -575,20 +588,20 @@ Reviewed against PreK–5 Math & ELA scopes (IXL PreK–Grade 5). Core rule: **z
 
 ### Math (6 tiles total)
 - **PreK Math** (was Snap & Split) *(PreK → PreK–K)*: Add **count to 20 / teen numbers**, **Make 10 & bridge to 20** (two ten-frames), **3D solid shapes**, **sides & corners**, and **position words**.
-- **Regroup!** *(1–3 → extend to 4–5)*: Add **compare (`< > =`) & order**, **even/odd**, **rounding (10/100)**, and **word problems**, plus **G4–5 cap** (**Decimals** world using the same colored trading lanes, multi-digit arithmetic). **Number Sense 4–5 (Dec 6, 2026):** big numbers to 999,999, compare & order (`< > =`), ten times as much, decimal places to thousandths, comparing decimals, ten times & one tenth.
-- **Doubles** *(1–5)*: **Grades 4–5 built (Dec 6, 2026)**, each worked by tapping: times tens and hundreds, Meet the Area Model (1 × 2-digit, 1 × 3-digit, 2 × 2-digit), Meet Remainders, leftover stories (round up, full groups, leftovers), sharing tens then ones, factor pairs and primes; Meet Order of Operations, words to expressions, × and ÷ by 10, 100, 1,000 and powers of 10, Meet the Stacked Way, 2-digit divisors (partial quotients), decimal and money doubles and halves, groups of tenths; an All-Stars round each. Still to add: the strategy levels and Area & Perimeter below, Doubles Sense for 4–5. Earlier plan: Add **`×0, 1, 3, 6, 7, 8, 9` strategy levels** (facts to 12), **Area & Perimeter** on the existing array grid, and **word problems**, plus **G4–5 cap** (area-model multi-digit ×, division with remainders, factors/primes, order of operations).
-- **Fraction Feast** *(1–3 → extend to 4–5)*: Add **fractions = whole numbers** and ordering, plus **G4–5 cap** (mixed numbers / fractions > 1, add/subtract fractions, multiply fractions, fractions ↔ decimals).
+- **Regroup!** *(1–3 → extend to 4–5)*: **`< > =` for 2- and 3-digit numbers (1st/2nd) and even/odd (2nd) built Dec 21, 2026.** Add **compare (`< > =`) & order**, **even/odd**, **rounding (10/100)**, and **word problems**, plus **G4–5 cap** (**Decimals** world using the same colored trading lanes, multi-digit arithmetic). **Number Sense 4–5 (Dec 6, 2026):** big numbers to 999,999, compare & order (`< > =`), ten times as much, decimal places to thousandths, comparing decimals, ten times & one tenth.
+- **Doubles** *(1–5)*: **Grades 4–5 built (Dec 6, 2026)**, each worked by tapping: times tens and hundreds, Meet the Area Model (1 × 2-digit, 1 × 3-digit, 2 × 2-digit), Meet Remainders, leftover stories (round up, full groups, leftovers), sharing tens then ones, factor pairs and primes; Meet Order of Operations, words to expressions, × and ÷ by 10, 100, 1,000 and powers of 10, Meet the Stacked Way, 2-digit divisors (partial quotients), decimal and money doubles and halves, groups of tenths; an All-Stars round each. Strategy levels for ×0, 1, 3, 6, 7, 8, 9, 11, 12 built (Dec 20, 2026; `docs/wip/learning-gaps/doubles-tables.md`). Still to add: Area & Perimeter below, Doubles Sense for 4–5. Earlier plan: Add **`×0, 1, 3, 6, 7, 8, 9` strategy levels** (facts to 12), **Area & Perimeter** on the existing array grid, and **word problems**, plus **G4–5 cap** (area-model multi-digit ×, division with remainders, factors/primes, order of operations).
+- **Fraction Feast** *(1–3 → extend to 4–5)*: **n/n = 1 (3rd) and ½ = 0.5, ¼ = 0.25, ¾ = 0.75 (4th) built Dec 21, 2026** (`docs/wip/learning-gaps/math-small-gaps.md`). Add **fractions = whole numbers** and ordering, plus **G4–5 cap** (mixed numbers / fractions > 1, add/subtract fractions, multiply fractions, fractions ↔ decimals).
 - **Measurement, Time & Money** *(K–5 — expands planned A8 into 4 tabs)*:
   1. **Rulers, Weight & Volume** *(+ G4–5 unit conversions)*
   2. **Clocks, Elapsed Time & Calendars**
   3. **Money** *(coins, bills, counting, making change)*
-  4. **Charts & Graphs** *(tallies, picture/bar graphs, line plots; G4–5 mean/median/mode)*
+  4. **Charts & Graphs** *(tallies, picture/bar graphs, line plots; G4–5 mean/median/mode, built Dec 21, 2026)*
 - **Maps, Grids & Geometry** *(K–5, built Nov 27, 2026 in `apps/maps/`, ready to deploy)*: Directions, grid paths & addresses, compass rose & block scale, polygons, mirror grid & lines of symmetry, points/segments/rays/lines, angles (+ Corner Tester), quadrilaterals, Quadrant I `(x, y)` coordinates, protractors & missing angles, and 3D unit-cube volume.
 
 ### Reading & Writing (6 tiles total — no new tiles)
-- **Letter Lane** *(PreK–K)*: Add **Sight / Heart words**, **ending & middle sounds**, **Swap-a-Sound** (phoneme manipulation), **confused letters** (`b/d`, `p/q`), **vowels vs. consonants**, and `wh/qu/x` + `-ff/-ll/-ss/-zz`.
+- **Letter Lane** *(PreK–K)*: ~~Sight / Heart words, ending & middle sounds, Swap-a-Sound, confused letters (`b/d`, `p/q`), vowels vs. consonants, `wh/qu`, `-ff/-ll/-ss/-zz`~~ all built Dec 21, 2026 (built into the code so a Studio save can't remove them; `docs/wip/learning-gaps/letters-skills.md`). Not built: `x` words, letter tracing.
 - **Read Aloud** *(1–3, optional G4–5)*: Add **Sight / Heart words** (G1–2), **open vs. closed syllables**, **Short Stories with comprehension questions** (4–6 graded stories per grade covering sequence, main idea, character/setting, cause/effect, inference; G4–5 theme/POV/author's purpose), and **Word Meaning** (synonyms/antonyms, context clues, affix meanings; G4–5 Greek/Latin roots & similes/idioms).
-- **Grammar!** *(1–5)*: **Grades 4–5 built (Dec 6, 2026)**: Meet Subject & Predicate, run-ons, and/but/so/or, prepositional phrases, Meet the Helping Verbs (-ing), who/which/whose/where, sound-alike words, adjective or adverb; Meet the Perfect Tenses, keeping the time the same, because/although/unless, either/neither/both, myself/themselves, commas (yes, names, little questions), titles; an All-Stars round each. **Grammar Sense 4–5 built (Dec 6, 2026)**: one quick question per 4th or 5th grade topic each round, new sentences (5th adds one 4th-grade review). Still to add: proofreading marks, 4 sentence types, abbreviations, modal verbs. Earlier plan: Add **Proofreading marks** *(next up)*, **run-ons**, **4 sentence types**, **subject & predicate**, **helping/linking verbs & future tense**, **confused homophones** (`to/too/two`, `there/their/they're`, `your/you're`, `its/it's`), and **abbreviations/titles**. *(G4–5 cap: 6 compact levels — compound/complex sentences, prepositional phrases, progressive/perfect/modal verbs, reflexive/relative pronouns, adj vs. adv, title formatting.)*
+- **Grammar!** *(1–5)*: **Grades 4–5 built (Dec 6, 2026)**: Meet Subject & Predicate, run-ons, and/but/so/or, prepositional phrases, Meet the Helping Verbs (-ing), who/which/whose/where, sound-alike words, adjective or adverb; Meet the Perfect Tenses, keeping the time the same, because/although/unless, either/neither/both, myself/themselves, commas (yes, names, little questions), titles; an All-Stars round each. **Grammar Sense 4–5 built (Dec 6, 2026)**: one quick question per 4th or 5th grade topic each round, new sentences (5th adds one 4th-grade review). Proofreading marks built Dec 21, 2026 (grades 2–3). Writing's "proofread with the marks" can now use them (not wired: see the notes file). Commands + four kinds of sentences (grade 2), linking verbs (grade 3) and abbreviations (grades 2–3) built Dec 21, 2026 (`docs/wip/learning-gaps/grammar-more.md`). Still to add: modal verbs. Earlier plan: Add **Proofreading marks** *(next up)*, **run-ons**, **4 sentence types**, **subject & predicate**, **helping/linking verbs & future tense**, **confused homophones** (`to/too/two`, `there/their/they're`, `your/you're`, `its/it's`), and **abbreviations/titles**. *(G4–5 cap: 6 compact levels — compound/complex sentences, prepositional phrases, progressive/perfect/modal verbs, reflexive/relative pronouns, adj vs. adv, title formatting.)*
 - **Spelling** *(1–5; 1–3 built Nov 26, 4–5 Dec 6, 2026, in `apps/spell/`)*: Phonics-order spelling + parent lists + **suffix spelling rules** (drop `e`, double consonant, `y → i`, `-f/-fe`) + **ABC order**; 4th–5th: prefixes, suffixes, homophones in sentences, **guide words**, word roots *(Dec 6, 2026)*.
 - **Writing Skills** *(live Nov 26, 2026 in `apps/write/`, `angelio.org/write/`, 39 levels through Grade 5)*: Sentence building/expanding/combining, scaffolded QWERTY typing (`⌨️ Write` track across Grades 1–5), paragraph ordering + **"doesn't belong"**, **topic & concluding sentences**, transitions, **fact vs. opinion + reasons**, friendly letters & envelopes. *(G4: show don't tell, short summarizing, in-place draft editing & open-ended checklist writing. G5: essay structure, evidence and examples, bigger linking words, hooks, dialogue, trimming wordy sentences.)*
 - **Articulate**: Keep as-is.

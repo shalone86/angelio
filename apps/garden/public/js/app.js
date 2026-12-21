@@ -539,15 +539,19 @@ function viewPlay(stageId) {
           demo = { id: ++g.pestIds, type: def.id, name: def.name, emoji: def.emoji, isBug: def.isBug, points: def.points, hp: 1, maxHp: 1, spotId: sp.id, x: sp.x, z: sp.z, age: 0, left: 99, max: 99 };
           g.pests.push(demo);
           await wait(700);
+          if (!alive) break;
           const id = demo.id;
           hand.pointAt(() => pestPins.get(id));
           await wait(900);
+          if (!alive) break;
           await spoke(line);
-          if (skipTour) break;
+          if (skipTour || !alive) break;
           hand.tap(); await wait(450);
+          if (!alive || !plot) break;
           sfx.tap(); plot.shoo(id); pop("+5", plot.spotTop(sp.id), side ?? "");
           g.pests = g.pests.filter((x) => x.id !== id); demo = null;
           await wait(700);
+          if (!alive) break;
         } else {
           const need = new Set(g.orders.flatMap((o) => o.items.filter((it) => !it.done).map((it) => it.crop)));
           const busy = new Set(g.pests.map((x) => x.spotId));
@@ -555,17 +559,22 @@ function viewPlay(stageId) {
           if (!sp) continue;
           hand.pointAt(() => spotPins.get(sp.id));
           await wait(900);
+          if (!alive) break;
           await spoke(line);
-          if (skipTour) break;
+          if (skipTour || !alive) break;
           hand.tap(); await wait(450);
+          if (!alive || !plot) break;
           sfx.pop(); plot.focusSpot(sp.id); pop(cropById(sp.crop).emoji, plot.spotTop(sp.id), side ?? "");
           await wait(700);
+          if (!alive) break;
         }
       }
       if (demo) { g.pests = g.pests.filter((x) => x.id !== demo.id); }
       hand.hide();
-      if (!skipTour && alive) { say(bubble, vary("tour-done", TUTORIAL_DONE)); await Promise.race([whenQuiet(), wait(3000)]); }
-      S.setSetting("guideSeen", true);
+      if (!alive) { touring = false; return; } // the child left mid-tour: show it again next time
+      if (!skipTour) { say(bubble, vary("tour-done", TUTORIAL_DONE)); await Promise.race([whenQuiet(), wait(3000)]); }
+      if (!alive) { touring = false; return; }
+      S.setSetting("guideSeen", true); // finished or skipped
       touring = false; skipTour = false; paused = false;
       if (alive) say(bubble, two ? introTwo() : stage.rule, { speakText: false });
     }

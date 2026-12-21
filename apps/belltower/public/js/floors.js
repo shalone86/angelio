@@ -92,7 +92,7 @@ const speedOf = (ctx, k) => k * (ctx.speed ?? 1) * (ctx.ringer?.speedScale ?? 1)
 export function planRun(floor, ctx = {}) {
   const rand = ctx.rand ?? Math.random, tags = ctx.tags ?? [], plays = ctx.plays ?? 0;
   const christmas = tags.includes("christmas"), pascha = tags.includes("pascha");
-  const grace = (bells) => ({ every: ctx.ringer?.graceMore ? 2 : 3, bells, rand });
+  const grace = (bells) => (ctx.ringer?.noGrace ? null : { every: ctx.ringer?.graceMore ? 2 : 3, bells, rand }); // (St. Gregory: no golden notes)
   const parts = [];
   let sing = null;
   const timed = (style, bells, hymnId, lines, k, extra = {}) => {
@@ -150,7 +150,7 @@ export function planRun(floor, ctx = {}) {
       parts.push({ kind: "timed", style: "board", bells: [BOARD], notes: boardKnocks(), bpm: 80, speed: speedOf(ctx, 1), label: "The wooden board", fact: "semantron" });
       if (pascha) {
         const h = hymnById("christ-risen"), lines = [0, 1, 7, 8];
-        parts.push({ kind: "hold", bells: rangeOf(notesOf(h, lines)), notes: notesOf(h, lines), bpm: h.bpm, speed: speedOf(ctx, 0.75), label: h.title, hymn: h.id, fact: "eight-tones" });
+        parts.push({ kind: "hold", bells: rangeOf(notesOf(h, lines)), notes: notesOf(h, lines), bpm: h.bpm, speed: speedOf(ctx, 0.75), label: h.title, hymn: h.id, endsHymn: true, fact: "eight-tones" });
         sing = h.id;
       }
       break;
@@ -237,5 +237,5 @@ export const medleyHymns = (tags) => HYMNS.filter((h) => h.lines.length && !h.so
 export function medleyPart(h, i, ctx = {}) {
   const notes = notesOf(h), r = rangeOf(notes);
   const bells = r[0] >= 0 && r[r.length - 1] <= 7 ? EIGHT : r;
-  return { kind: "timed", style: "ink", bells, notes, bpm: h.bpm, speed: speedOf(ctx, 0.9 * 1.06 ** i), label: h.title, hymn: h.id, endsHymn: true, grace: { every: ctx.ringer?.graceMore ? 2 : 3, bells, rand: ctx.rand ?? Math.random }, names: true };
+  return { kind: "timed", style: "ink", bells, notes, bpm: h.bpm, speed: speedOf(ctx, 0.9 * 1.06 ** i), label: h.title, hymn: h.id, endsHymn: true, grace: ctx.ringer?.noGrace ? null : { every: ctx.ringer?.graceMore ? 2 : 3, bells, rand: ctx.rand ?? Math.random }, names: true };
 }

@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v99";
+const VERSION = "v129";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "watch";
@@ -14,13 +14,13 @@ const ASSETS = [
   "css/base.css", "css/app.css", "css/search.css", "js/app.js", "js/nav.js", "js/search.js", "js/quiz.js", "js/quiz-voice.js", "js/quiz-tip.js", "js/match-demo.js", "js/kit/point.js", "data/library.json",
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
   "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js",
-  "js/course-scenes.js", "js/season.js", "js/scene-draw.js", "js/scene-hero.js", "js/vox.js",
+  "js/course-scenes.js", "js/hymn-cards.js", "js/season.js", "js/scene-draw.js", "js/scene-hero.js", "js/vox.js",
   // animated songs: loaded when one opens (three.js is the same pinned r128 file the games use)
   "js/song3d/data.js", "js/song3d/player.js", "js/song3d/stage.js", "js/song3d/vox-mesh.js", "vendor/three-r128.min.js",
   // 3D click-along lessons (lesson3d.html; the engine is the workshop's, copied by tools/lesson3d-sync.mjs)
   "lesson3d.html", "js/lesson3d/core.js", "js/lesson3d/boba-synth.js", "js/lesson3d/vcsl-pack.js", "js/lesson3d/music.js", "js/lesson3d/player.js",
   "js/lesson3d/kits/advent.js", "js/lesson3d/kits/believe.js", "js/lesson3d/kits/christmas.js", "js/lesson3d/kits/christmas-date.js", "js/lesson3d/kits/east.js", "js/lesson3d/kits/epiphany.js", "js/lesson3d/kits/jesse-tree.js", "js/lesson3d/kits/latin.js",
-  "js/lesson3d/kits/philips-fast.js", "js/lesson3d/kits/theophany.js",
+  "js/lesson3d/kits/midnight-mass.js", "js/lesson3d/kits/nicholas.js", "js/lesson3d/kits/places.js", "js/lesson3d/kits/places-bible.js", "js/lesson3d/kits/places-world.js", "js/lesson3d/kits/after-christmas.js", "js/lesson3d/kits/philips-fast.js", "js/lesson3d/kits/theophany.js",
   "js/kit/sw-offline.js",
 ];
 

@@ -19,7 +19,7 @@ export const SENSE_LEVELS = [
     grade: 2,
     title: "Grade 2 Sense",
     emoji: "🦊",
-    blurb: "Proper nouns, commas in lists, contractions, and adverbs.",
+    blurb: "Proper nouns, contractions, adverbs, is and are, and complete sentences.",
   },
   {
     id: "sense-g3",
@@ -121,15 +121,11 @@ const G2_ITEMS = [
     hint: "Adverbs often end in -ly and describe actions!",
   },
   {
-    q: "Which sentence has correct commas in a list?",
-    answer: "I like apples, pears, and plums.",
-    choices: [
-      "I like apples, pears, and plums.",
-      "I like, apples pears, and plums.",
-      "I like apples pears, and plums.",
-    ],
-    hint: "Separate items with commas: apples, pears, and plums.",
-    marks: ",", // commas questions color every comma in the choices (marks.js)
+    q: "Which word fits: is or are?",
+    sentence: "The birds _____ singing.",
+    answer: "are",
+    choices: ["are", "is"],
+    hint: "More than one bird: are!",
   },
   {
     q: "What is the past tense of 'run'?",
@@ -151,11 +147,10 @@ const G2_ITEMS = [
     hint: "Pronouns take the place of nouns!",
   },
   {
-    q: "Which date has the correct comma?",
-    answer: "July 4, 1776",
-    choices: ["July 4, 1776", "July, 4 1776", "July 4 1776,"],
-    hint: "Put the comma between the day and the year!",
-    marks: ",",
+    q: "Which one is a complete sentence?",
+    answer: "The cat sat on the mat.",
+    choices: ["The cat sat on the mat.", "Sat on the mat.", "The cat on the mat."],
+    hint: "A complete sentence tells who, and what they did!",
   },
 ];
 

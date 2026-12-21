@@ -7,12 +7,13 @@
 // A word comes back in later readings until it has been read 3 times without a tap, then it's learned and forgotten.
 
 import { MAX_LEVEL } from "../js/fluency-words.js";
+import { dateKey } from "../js/today.js";
 
 export const KEY = "readtogether:v1";
 export const SIZES = 6, LEARNED_AFTER = 3, SESSION_LENGTH = 5;
 export const defaultState = () => ({ level: 0, size: 3, roomy: true, one: false, finger: false, done: {}, words: {} });
 
-const today = (d = new Date()) => d.toISOString().slice(0, 10);
+const today = (d = new Date()) => dateKey(d); // the family's own day (not UTC: an evening reading is still today), same YYYY-MM-DD as before
 const int = (v, lo, hi, dflt) => (Number.isInteger(v) && v >= lo && v <= hi ? v : dflt);
 
 /** Anything stored, made safe: unknown fields dropped, numbers in range. */

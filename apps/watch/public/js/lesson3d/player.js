@@ -139,6 +139,7 @@
     return cv;
   }
 
+  const tapOf = (a, step) => (Array.isArray(a.tap) ? a.tap[step.i] : a.tap);
   /** One card: a choice, a recap answer or a tray piece. look: idle | read | hover | right | dim. */
   function drawCard(c, r, o) {
     const { lines, font, lh, num, icon, look = "idle", alpha = 1, dx = 0, count } = o;
@@ -271,7 +272,7 @@
       const words = qs.words.map((w) => w[2]);
       words[0] = "“…" + words[0]; words[words.length - 1] += "”";
       // a long quote gets smaller words, so the card stays about three lines tall and leaves the scene in view (his note)
-      const pw = Math.min(W * 0.42, 500), px = W - pw - 28, py = 26 + (1 - kq) * 10;
+      const pw = Math.min(Math.max(W * 0.42, 370), 500), px = W - pw - 28, py = 26 + (1 - kq) * 10;
       let fs = 26, lines, sp;
       for (fs of [26, 23, 20, 18]) { c.font = `700 ${fs}px ${FONT_T}`; ({ lines, sp } = wrap(c, words, pw - 56)); if (lines.length <= 3) break; }
       const lh = Math.round(fs * 1.28), ph = 44 + lines.length * lh + 32;
@@ -290,14 +291,16 @@
           x += drawW + sp;
         }
       });
-      c.globalAlpha = kq; c.fillStyle = VIOLET; c.font = `800 18px ${FONT_T}`; c.textAlign = "right";
+      c.globalAlpha = kq; c.fillStyle = VIOLET; c.textAlign = "right";
+      for (const cf of [18, 16, 14, 12]) { c.font = `800 ${cf}px ${FONT_T}`; if (c.measureText(qs.quote.cite).width <= pw - 52) break; }   // a long source name shrinks to fit
       c.fillText(qs.quote.cite, px + pw - 24, py + ph - 16); c.textAlign = "left";
       c.globalAlpha = 1;
     }
     const a = st.ask;
     // ── tap: a ring where to tap, the tap itself, sparkles after
     if (a && a.kind === "tap") {
-      const s = a.steps[0], p = project(cam, o.stageRef.anchor(a.tap), W, H);
+      // (several taps, `tap: [a, b, b]`: the one that is waiting now, else the last one done)
+      const s = a.steps.find((x) => t < x.autoAt) || a.steps[a.steps.length - 1], p = project(cam, o.stageRef.anchor(tapOf(a, s)), W, H);
       if (p.ok) {
         if (live && o.waiting && o.waiting.id === s.id && o.waitedFor > (a.hint ?? 4)) ring(c, p.x, p.y, 38 + Math.sin(o.waitedFor * 5) * 5, smooth((o.waitedFor - (a.hint ?? 4)) / 0.6));
         if (!live) pretend(c, p.x, p.y, t, s.waitAt - 0.2, s.autoAt);
@@ -312,17 +315,23 @@
       const ord = (o.order && o.order(a, a.choices.length)) || a.choices.map((_, i) => i);   // shuffled when a child plays
       const placed = layoutCards(c, ord.map((i) => a.choices[i]), W, H, a.recapOf ? "right" : a.write ? "low" : "auto");
       const rects = a.choices.map((_, i) => placed[ord.indexOf(i)]), spot = (i) => ord.indexOf(i) + 1;
+      const tf = a.choices.length === 2 && a.choices.every((ch) => /^(true|false)$/i.test(String(ch.text ?? ch).trim()));
+      const qfs = W < 900 ? 23 : 28, qlh = Math.round(qfs * 1.15);       // the question's words: smaller on a phone
+      if (a.recapOf) {                                                  // a long recap question: its cards move down so it is never cut off at the top
+        c.font = `800 ${qfs}px ${FONT_D}`;
+        const need = 18 + (wrapText(c, a.q, placed[0].w).length - 1) * qlh + qfs + 34, top = Math.min(...placed.map((r) => r.y));
+        if (top < need) placed.forEach((r) => { r.y += need - top; });
+      }
       const base = a.recapOf ? a.t0 + 0.35 : s.waitAt - 0.6;
       const end = a.kind === "teach" ? s.autoAt + 0.5 : a.t1 - 0.45;
       const out = 1 - smooth((t - end) / 0.45);
       const wrongs = (o.wrongs && o.wrongs.get(s.id)) || new Map();
-      const tf = a.choices.length === 2 && a.choices.every((ch) => /^(true|false)$/i.test(String(ch.text ?? ch).trim()));
       if (a.recapOf || tf) {                                            // the question, over its cards (true/false: always)
         const r0 = placed[0], x0 = Math.min(...placed.map((r) => r.x)), x1 = Math.max(...placed.map((r) => r.x + r.w));
         const top = Math.min(...placed.map((r) => r.y)), qw = a.recapOf ? r0.w : x1 - x0, qx = a.recapOf ? r0.x : x0, qy = a.recapOf ? r0.y : top;
-        c.globalAlpha = smooth((t - a.t0) / 0.4) * out; c.fillStyle = "#fff4e0"; c.font = `800 28px ${FONT_D}`;
+        c.globalAlpha = smooth((t - a.t0) / 0.4) * out; c.fillStyle = "#fff4e0"; c.font = `800 ${qfs}px ${FONT_D}`;
         c.save(); c.shadowColor = "rgba(0,0,0,0.75)"; c.shadowBlur = 8;
-        wrapText(c, a.q, qw).forEach((l, i, arr) => c.fillText(l, qx, qy - 18 - (arr.length - 1 - i) * 32));
+        wrapText(c, a.q, qw).forEach((l, i, arr) => c.fillText(l, qx, qy - 18 - (arr.length - 1 - i) * qlh));
         c.restore();
         c.globalAlpha = 1;
       }
@@ -396,7 +405,7 @@
     if (recapOn && RECAPS.length) {
       const k = smooth((t - TL.recapAt) / 0.5) * (1 - smooth((t - TL.duration + 1.0) / 0.8));
       const last = RECAPS[RECAPS.length - 1], learned = t >= last.t1;
-      const pw = Math.min(W * (learned ? 0.5 : 0.44), learned ? 600 : 500), px = learned ? (W - pw) / 2 : 28, py = 28;
+      let pw = Math.min(W * (learned ? 0.5 : 0.44), learned ? 600 : 500); const py = 28;
       let fs = 22, lines, total;
       const measure = () => {
         lines = RECAPS.map((r) => {
@@ -408,6 +417,10 @@
       };
       measure();
       while (total > H - 150 && fs > 14) { fs -= 1; measure(); }
+      // a small screen with five questions still ran past the bottom (his note): widen the card, then shrink the words
+      while (total > H - 44 && pw < W - 56) { pw = Math.min(W - 56, pw + 40); measure(); }
+      while (total > H - 44 && fs > 10) { fs -= 1; measure(); }
+      const px = learned ? (W - pw) / 2 : 28;
       c.globalAlpha = k;
       c.fillStyle = "rgba(10,5,20,0.3)"; rr(c, px + 3, py + 6, pw, total, 20); c.fill();
       c.fillStyle = CREAM; rr(c, px, py, pw, total, 20); c.fill();
@@ -445,16 +458,16 @@
       c.beginPath(); c.arc(m.x, m.y, 12 + k * 26, 0, Math.PI * 2); c.stroke(); c.globalAlpha = 1;
     }
     // captions, word by word (not during the quote card: it is the text)
-    if (o.cc && kq < 0.3) {
+    if (o.cc && kq < 0.3 && !(a && a.recapOf)) {                        // (nor during a recap question: it is on screen with its cards)
       const ch = chunks.find((x) => t >= x.a - 0.15 && t < x.until);
       if (ch) {
-        c.font = `800 30px ${FONT_T}`;
-        const { lines, sp } = wrap(c, ch.words.map((w) => w[2]), W - 160), lh = 40;
+        c.font = `800 24px ${FONT_T}`;                                    // a fifth smaller than at first (his note, Dec 19): they covered the scene
+        const { lines, sp } = wrap(c, ch.words.map((w) => w[2]), W - 160), lh = 32;
         const widths = lines.map((l) => l.reduce((s, x) => s + x.ww, 0) + sp * (l.length - 1));
-        const bw = Math.max(...widths) + 44, bh = lines.length * lh + 22, bx = (W - bw) / 2, by = H - bh - 26;
+        const bw = Math.max(...widths) + 36, bh = lines.length * lh + 18, bx = (W - bw) / 2, by = H - bh - 22;
         c.fillStyle = "rgba(20,12,32,0.74)"; rr(c, bx, by, bw, bh, 16); c.fill();
         lines.forEach((l, li) => {
-          let x = (W - widths[li]) / 2; const y = by + 41 + li * lh;
+          let x = (W - widths[li]) / 2; const y = by + 33 + li * lh;
           for (const { word, i, ww } of l) {
             const [wa, wb] = ch.words[i];
             c.fillStyle = t >= wa && t < wb + 0.08 ? GOLD : t >= wa ? "#fff4e0" : "rgba(255,244,224,0.6)";
@@ -558,6 +571,12 @@
 
   // ───────── the clock ─────────
   let t = 0, playing = false, waiting = null, waitStart = 0, mode = "play", cc = true, tags = !document.body.classList.contains("app");
+  // Two ways to play: "play" (the child answers every question) and "watch" (the questions in the lesson answer
+  // themselves; only the "Let's remember" quiz at the end waits for the child, and "Skip quiz" jumps past it).
+  let quizSkipped = false;
+  const inQuiz = () => TL.recapAt != null && t >= TL.recapAt - 0.01;
+  const live = () => mode === "play" || (mode === "watch" && !quizSkipped && inQuiz());
+  const waitsFor = (s) => mode === "play" || (mode === "watch" && !quizSkipped && !!s.ask.recapOf);
   let answered = new Set(), wrongs = new Map(), firstTry = new Map(), note = null, hover = null, lastHits = [];
   // Where each question's cards sit, shuffled for every play-through, so a child who plays again has to know the answer
   // and not just where it was. The MP4 keeps the script's order.
@@ -599,7 +618,7 @@
     if (actx && actx.state === "suspended") actx.resume().catch(() => {});
     if (!voiceBuf) { const pb = document.getElementById("play"), was = pb && pb.textContent; if (pb) pb.textContent = "Getting the sound ready…"; await voiceReady; if (pb) pb.textContent = was; }   // (a slow phone: say so)
     await voiceReady;
-    if (t >= TL.duration - 0.05) { t = 0; answered.clear(); wrongs.clear(); firstTry.clear(); orders = new Map(); }
+    if (t >= TL.duration - 0.05) { t = 0; quizSkipped = false; answered.clear(); wrongs.clear(); firstTry.clear(); orders = new Map(); }
     playing = true; if (!waiting) startAudio(t);
     startMusic();
     ui();
@@ -645,16 +664,17 @@
   ov.addEventListener("pointerleave", () => { hover = null; });
   ov.addEventListener("pointerdown", (e) => {
     const v = toV(e);
-    if (mode === "play") {
+    if (live()) {
       const h = hitAt(v);
       if (h) return pick(h);
       const a = stage.state(t).ask;
       if (a && t < a.autoAt && (waiting || playing)) {
         if (a.kind === "tap") {
           ray.setFromCamera({ x: v.px / v.r.width * 2 - 1, y: -(v.py / v.r.height) * 2 + 1 }, stage.camera);
-          const hitBox = stage.target(a.tap), p = project(stage.camera, stage.anchor(a.tap), v.r.width, v.r.height);
+          const cur = a.steps.find((x) => t < x.autoAt) || a.steps[0], what = tapOf(a, cur);
+          const hitBox = stage.target(what), p = project(stage.camera, stage.anchor(what), v.r.width, v.r.height);
           const near = p.ok && Math.hypot(p.x - v.px, p.y - v.py) < Math.max(34, v.r.width * 0.045);   // generous for small fingers
-          if ((hitBox && ray.intersectObject(hitBox).length) || near) return answer(a.steps[0], true);
+          if ((hitBox && ray.intersectObject(hitBox).length) || near) return answer(cur, true);
         }
         if (waiting) { misses.push({ x: v.x, y: v.y, at: performance.now() / 1000 }); return; }
       }
@@ -708,19 +728,24 @@
   playBtn.addEventListener("click", () => (playing ? pause() : play()));
   bigPlay.addEventListener("click", play);
   $("skip").addEventListener("click", () => waiting && answer(waiting, false));
+  if ($("skipquiz")) $("skipquiz").addEventListener("click", () => {    // just watching: past the quiz, to the goodbye
+    const after = TL.sections.find((x) => x.t0 > TL.recapAt && !x.recapOf && x.src.recap !== "all");
+    quizSkipped = true; waiting = null; seek(after ? after.t0 : TL.duration); if (!playing) play();
+  });
   $("cc").addEventListener("click", (e) => { cc = !cc; e.currentTarget.setAttribute("aria-pressed", cc); });
   $("tags").addEventListener("click", (e) => { tags = !tags; e.currentTarget.setAttribute("aria-pressed", tags); });
   for (const b of document.querySelectorAll("[data-mode]")) b.addEventListener("click", () => {
-    mode = b.dataset.mode;
+    mode = b.dataset.mode; quizSkipped = false;
+    try { localStorage.setItem("lesson3d-mode", mode); } catch (e) {}
     for (const x of document.querySelectorAll("[data-mode]")) x.setAttribute("aria-pressed", x === b);
-    if (mode === "watch" && waiting) { waiting = null; if (playing) startAudio(t); }
+    if (waiting && !waitsFor(waiting)) { waiting = null; if (playing) startAudio(t); }
     ui();
   });
   document.addEventListener("keydown", (e) => {
     if (e.target.closest && e.target.closest("button, input, textarea, select, a")) return;
     if (e.key === " ") { e.preventDefault(); waiting ? answer(waiting, false) : playing ? pause() : play(); return; }
     const n = +e.key, h = n && lastHits.find((x) => x.num === n);   // number keys pick a card
-    if (h && mode === "play") pick(h);
+    if (h && live()) pick(h);
   });
   const pic = $("pic");                                                // try a real picture in place of the "your picture" card
   if (pic) pic.addEventListener("change", () => {
@@ -731,13 +756,19 @@
     img.onerror = () => { $("pic-msg").textContent = "That file isn't a picture this browser can show."; };
     img.src = URL.createObjectURL(f);
   });
-  let lastSec = null;
+  let lastSec = null, wasQuiz = false;
+  const quizEnd = TL.recapAt == null ? 0 : Math.max(...TL.sections.filter((x) => x.recapOf).map((x) => x.t1), TL.recapAt);
+  const quizOn = () => mode === "watch" && !quizSkipped && inQuiz() && t < quizEnd - 0.2;
   function ui() {
     playBtn.textContent = playing ? "Pause" : t >= TL.duration - 0.05 ? "Play again" : "Play";
     playBtn.setAttribute("aria-label", playBtn.textContent);
     bigPlay.hidden = playing || !!waiting;
-    waitBar.hidden = !waiting;
-    if (waiting) waitText.textContent = WAIT[waiting.ask.kind] || "Waiting";
+    const quiz = quizOn();                                              // just watching: "Skip quiz" stays up for the whole quiz
+    waitBar.hidden = !waiting && !quiz;
+    waitText.textContent = waiting ? WAIT[waiting.ask.kind] || "Waiting" : "Quiz time";
+    $("skip").hidden = !waiting;
+    if ($("skipquiz")) $("skipquiz").hidden = !quiz;
+    wasQuiz = quiz;
   }
 
   // ───────── the loop ─────────
@@ -747,23 +778,24 @@
     if (MUSIC && mus) duckMusic();
     if (playing && !waiting) {
       let nt = clockNow();
-      if (mode === "play") for (const s of STEPS) {
-        if (!answered.has(s.id) && t < s.waitAt && nt >= s.waitAt) { nt = s.waitAt; waiting = s; waitStart = now; stopAudio(); ui(); break; }
+      for (const s of STEPS) {
+        if (waitsFor(s) && !answered.has(s.id) && t < s.waitAt && nt >= s.waitAt) { nt = s.waitAt; waiting = s; waitStart = now; stopAudio(); ui(); break; }
       }
       if (nt >= TL.duration) {
         nt = TL.duration; playing = false; stopAudio(); if (musGain) musGain.gain.setTargetAtTime(0, actx.currentTime, 0.8); setTimeout(stopMusic, 4000); ui();
         // the end: tell the page around it (Watch & Sing) how many questions the child got right the first time
-        if (mode === "play" && parent !== window) try {
-          const right = STEPS.filter((s) => firstTry.get(s.id)).length;
-          parent.postMessage({ three: "end", total: STEPS.length, right }, location.origin);
+        if (parent !== window) try {                                   // (just watching: only the quiz at the end counts; skipped, none)
+          const mine = STEPS.filter(waitsFor), right = mine.filter((s) => firstTry.get(s.id)).length;
+          parent.postMessage({ three: "end", total: mine.length, right }, location.origin);
         } catch (e) {}
       }
       t = nt;
     }
+    if (quizOn() !== wasQuiz) ui();
     const st = stage.update(t, now);
     renderer.render(stage.scene, stage.camera);
-    lastHits = drawOverlay(octx, st, t, { VW, scale, camera: stage.camera, stageRef: stage, cc, tags, live: mode === "play",
-      waiting, waitedFor: waiting ? now - waitStart : -1, misses, now: performance.now() / 1000, wrongs, firstTry, note, hover, hits: [], order: mode === "play" ? order : null });
+    lastHits = drawOverlay(octx, st, t, { VW, scale, camera: stage.camera, stageRef: stage, cc, tags, live: live(),
+      waiting, waitedFor: waiting ? now - waitStart : -1, misses, now: performance.now() / 1000, wrongs, firstTry, note, hover, hits: [], order: live() ? order : null });
     if (document.activeElement !== scrub) scrub.value = t.toFixed(2);
     timeEl.textContent = `${fmt(t)} / ${fmt(TL.duration)}`;
     if (st.section.id !== lastSec) {
@@ -775,6 +807,10 @@
   // the thumbnail (page with class "poster", studio /three?poster=1): the title card, a moment in, nothing else on top
   if (document.body.classList.contains("poster")) t = Math.min(1.5, TL.duration);
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(frame));
+  try {                                                                 // the family's last choice (Play along / Just watch)
+    const m = localStorage.getItem("lesson3d-mode"), b = m && document.querySelector(`[data-mode="${m}"]`);
+    if (b && !document.body.classList.contains("export") && !document.body.classList.contains("poster")) { mode = m; for (const x of document.querySelectorAll("[data-mode]")) x.setAttribute("aria-pressed", x === b); }
+  } catch (e) {}
   ui();
   window.LessonPlayer = { get t() { return t; }, get waiting() { return waiting; }, get hits() { return lastHits; }, stage, steps: STEPS, sections: TL.sections,
     // for the studio's video export (three/export.js): the same overlay and sound, drawn frame by frame

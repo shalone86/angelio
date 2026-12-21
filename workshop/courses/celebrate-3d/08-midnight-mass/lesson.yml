@@ -1,0 +1,269 @@
+# What Is Midnight Mass at Christmas? A 3D click-along (three/README.md), made Dec 19, 2026 from the checklist entry
+# `what-is-midnight-mass` (Latin: the Mass during the Night). The Byzantine night services get their own lesson next
+# (his pick, Dec 19: two lessons). The prayer corner is home base; three cut-aways: the shepherds' field at night, the
+# Latin church at Midnight Mass, and one look into a Byzantine church. No intro or outro; computer voice until he records.
+title: What Is Midnight Mass?
+slug: what-is-midnight-mass
+status: reviewed
+course: celebrate-3d
+number: 8
+watch_id: what-is-midnight-mass-3d
+kits: [christmas, latin, midnight-mass, east]   # the field (christmas), the church at night (latin, midnight-mass), the Byzantine church (east)
+kicker: How We Celebrate · Christmas
+voice: { speaker: "qwen:presenter-woman" }   # the Warm woman (a woman teaches, as in What Is Christmas?)
+music: { song: silent-night, volume: 0.08 }  # Silent Night under the voice
+thumb:
+  bg: ["#141a44", "#27307a", "#4a54b0"]
+  cam: [0.10, 0.28, 1.0]
+  hero:
+    - { kit: church-crib, pos: [0, 0, 0], scale: 0.9 }
+    - { figure: baby-lying-idle, size: 0.25, pos: [0, 0.38, 0], face: 1.57, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
+
+images:
+  nativity: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
+
+stage:
+  set: prayer-corner
+  cast:                       # his characters (`figure:`), dressed with `look`
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", dress: "#7a2f3a", belt: "#3a2a20", shoes: "#3a2a20" } }   # a woman teaches this one (the cue name stays dad)
+    kid: { body: child-girl, figure: child-girl-idle, mark: rug, bow: "#c0262d", look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f6a4a", shoes: "#3a2a20" } }
+    s1:  { body: child, figure: child-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#f0b632", shoes: "#5a3a1e" } }
+    s2:  { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#3f6fb0", shoes: "#3a2a20" } }
+  props:
+    home-star: { kit: night-star, mark: window }
+    icon:      { kit: picture-frame, mark: icon, image: nativity }
+    board:     { kit: chalkboard, mark: board, title: Midnight Mass, hidden: true }
+  # people standing in the pews: the check sees each person as a circle as wide as his shoulders, which reaches the
+  # pew behind; facing the altar they are thin front to back and touch nothing
+  touch: [[mom-ch, "a pew"], [dad-ch, "a pew"], [kid-ch, "a pew"], [bro-ch, "a pew"], [teen-ch, "a pew"], [sis-ch, "a pew"], [gma-ch, "a pew"], [gpa-ch, "a pew"], [man-ch, "a pew"], [woman-ch, "a pew"], [girl-ch, "a pew"], [nun-ch, "a pew"], [man2-ch, "a pew"], [angel, flock], [priest, the altar], [priest, the tabernacle], [priest, the sanctuary lamp]]   # the priest stands at the altar
+  away:                       # whole scenes the lesson cuts to (`go:`), and back (`go: home`)
+    field:
+      set: bethlehem-cave
+      cast:
+        mary:     { body: woman, figure: mary-idle, mark: mary-side, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        joseph:   { body: man-beard, figure: joseph-idle, mark: joseph-side, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
+        baby:     { body: child, figure: baby-lying-idle, mark: baby, size: 0.55, glow: "#ffe7a8", look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
+        shepherd: { body: man-beard, figure: shepherd-idle, mark: shepherd, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        angel:    { body: man, figure: angel-halo-idle, mark: angel, hidden: true, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+      props:
+        manger: { kit: manger, mark: manger, baby: false }
+        glory:  { kit: angel-glory, mark: glory, hidden: true }
+        fire:   { kit: campfire, mark: fire }
+        flock:  { kit: flock, mark: flock }
+        ox:     { kit: ox, mark: ox }
+        donkey: { kit: donkey, mark: donkey }
+    mass:
+      set: midnight-church
+      cast:
+        priest:   { body: man, figure: priest-mass-orans, mark: priest-altar, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+        server-a: { body: child, figure: server-candle-idle, mark: server-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
+        server-b: { body: child, figure: server-candle-idle, mark: server-r, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        baby-ch:  { body: child, figure: baby-lying-idle, mark: crib-baby, size: 0.55, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
+        # the people in the pews, in neat rows (his rule): a big family in front, the parish behind
+        mom-ch:  { body: woman, figure: woman-idle, mark: pew1-c, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", dress: "#7a2f3a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        dad-ch:  { body: man-beard, figure: man-beard-idle, mark: pew1-f, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+        kid-ch:  { body: child-girl, figure: child-girl-idle, mark: pew1-e, bow: "#c0262d", look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f6a4a", shoes: "#3a2a20" } }
+        bro-ch:  { body: child, figure: child-idle, mark: pew1-d, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#c0262d", shoes: "#3a2a20" } }
+        teen-ch: { body: man, figure: man-idle, mark: pew1-b, size: 0.9, streaks: 2, look: { hair: "#4a2c16", eyes: "#2a1a10", skin: "#e8b890", shirt: "#2f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        sis-ch:  { body: child-girl, figure: child-girl-idle, mark: pew1-a, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0b632", shoes: "#3a2a20" } }
+        gma-ch:   { body: grandmother, figure: grandmother-idle, mark: pew2-a, look: { eyes: "#2a1a10", skin: "#e8c0a0", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        gpa-ch:   { body: grandfather, figure: grandfather-idle, mark: pew2-b, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        man-ch:   { body: man, figure: man-idle, mark: pew2-e, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#4a4a5a", belt: "#2a2020", shoes: "#2a2020" } }
+        woman-ch: { body: woman, figure: woman-idle, mark: pew2-d, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
+        girl-ch:  { body: child-girl, figure: child-girl-idle, mark: pew2-f, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#c04a7a", shoes: "#2a2020" } }
+        nun-ch:   { body: woman, figure: nun-idle, mark: pew3-b, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
+        man2-ch:  { body: man, figure: man-idle, mark: pew3-e, look: { hair: "#8a8a8a", eyes: "#2a1a10", skin: "#e2b085", shirt: "#5a3a2a", belt: "#2a2020", shoes: "#2a2020" } }
+      props:
+        crib:   { kit: church-crib, mark: crib }
+        tree-l: { kit: church-tree, mark: tree-l }
+        tree-r: { kit: church-tree, mark: tree-r }
+    east:
+      set: byzantine-church
+      cast:
+        priest-e: { body: man-beard, figure: east-priest-cense, mark: priest-cense, recolor: { "#3399cc": "#d4a436", "#ffff33": "#f7f0dc", "#ccffff": "#ff8a2a" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#d4a436" } }
+        e1: { body: grandmother, figure: grandmother-idle, mark: row1-b, look: { eyes: "#2a1a10", skin: "#e8c0a0", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        e2: { body: man-beard, figure: man-beard-idle, mark: row1-c, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", shirt: "#6a3a2a", belt: "#2a2020", shoes: "#2a2020" } }
+        e3: { body: woman, figure: woman-idle, mark: row1-d, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", dress: "#2f5fae", belt: "#2a2020", shoes: "#2a2020" } }
+        e4: { body: child, figure: child-idle, mark: row2-c, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", shirt: "#f0b632", shoes: "#2a2020" } }
+        e5: { body: child-girl, figure: child-girl-idle, mark: row2-b, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#c04a7a", shoes: "#2a2020" } }
+        e6: { body: grandfather, figure: grandfather-idle, mark: row1-a, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#4a5a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+      props:
+        tetrapod: { kit: tetrapod, mark: tetrapod, image: nativity }
+
+sections:
+  - id: title
+    hold: 3.2
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. Born in the night
+  - id: lead
+    say: It's Christmas Eve. It's dark outside, and very late. But the church is full of people! They came for Midnight Mass. The Gospel tells us what happened on this night.
+    cues:
+      - { at: 0, camera: dad, card: none, kid: { head: up-left } }
+      - { at: The Gospel, dad: point }
+
+  - id: quote
+    say: For today in the city of David a savior has been born for you who is Messiah and Lord.
+    quote: { cite: "Luke 2:11", highlight: a savior has been born }
+    cues:
+      - { at: 0, go: field, camera: field, card: quote, dad: stand, show: [angel, glory], light: sky.glory }
+      - { at: end, card: none }
+
+  - id: explain
+    say: >-
+      Jesus was born at night. Shepherds were watching their sheep in the dark when the angel came with the good news.
+      So on Christmas, we don't wait for morning. We go to Mass in the night, to welcome Jesus right when he came.
+    cues:
+      - { at: 0, camera: angel }
+      - { at: Shepherds were watching, camera: field }
+      - { at: So on Christmas, camera: wide, shepherd: { walk: shepherd-path } }
+      - { at: to welcome Jesus, camera: nativity, shepherd: { walk: shepherd-visit } }
+
+  # quiz: pick a card
+  - id: why-night
+    say: So, why do we go to Mass in the night? Because Jesus was born at night, because the church is closed all day, or because nobody is sleepy?
+    ask:
+      choose:
+        - { text: Jesus was born at night., say: Jesus was born at night }
+        - { text: The church is closed all day., say: closed all day }
+        - { text: Nobody is sleepy., say: nobody is sleepy }
+      answer: 1
+      recap: { say: "Why do we go to Mass in the night? Because Jesus was born at night, because the church is closed all day, or because nobody is sleepy?", q: "Why do we go to Mass in the night?" }
+    cues:
+      - { at: 0, camera: nativity, shepherd: kneel }
+
+  # 2. At the Mass
+  - id: mass
+    say: >-
+      At Midnight Mass, the priest wears white, the color of joy. The church is quiet and dark. Then everyone sings the
+      angels' own song. Glory to God in the highest!
+    cues:
+      - { at: 0, go: mass, camera: people, kid-ch: { head: nod }, bro-ch: { head: nod } }
+      - { at: the priest wears white, camera: altar }
+      - { at: The church is quiet, camera: wide }
+      - { at: Glory to God, camera: gloria, light: church.glory, priest: hold-wide }
+
+  # true or false
+  - id: three
+    say: And Christmas is so big that it has three Masses. One in the night, one at dawn, and one in the day. True or false? Christmas has three different Masses.
+    ask:
+      choose: ["True", "False"]
+      answer: 1
+      q: "True or false? Christmas has three different Masses."
+      recap: { say: "True or false? Christmas has three different Masses." }
+    cues:
+      - { at: 0, camera: people, priest: stand }
+
+  # 3. The Child in the crib (tap)
+  - id: crib-lead
+    say: True! Night, dawn, and day. When Midnight Mass ends, something lovely happens. Baby Jesus is laid in the manger of the church's crib.
+    cues:
+      - { at: 0, camera: wide }
+      - { at: When Midnight Mass ends, camera: crib }
+
+  - id: lay
+    say: Now you try! Tap the manger to lay baby Jesus in it.
+    ask:
+      tap: crib.manger
+      q: Tap the manger to lay baby Jesus in it.
+      hint: 4
+      auto: 1.6
+      hold: 3.6
+      then: { show: baby-ch, camera: crib-close }
+      recap:
+        say: Who is laid in the manger when Midnight Mass ends? Baby Jesus, a shepherd, or a lamb?
+        q: Who is laid in the manger when Midnight Mass ends?
+        choose: [{ text: Baby Jesus, say: baby Jesus }, { text: A shepherd, say: a shepherd }, { text: A lamb, say: a lamb }]
+        answer: 1
+    cues:
+      - { at: 0, camera: crib }
+
+  # the one line about the East (its own lesson is next)
+  - id: east
+    say: Byzantine Catholics keep this night too. Just before midnight they go to church, and they sing, God is with us!
+    cues:
+      - { at: 0, go: east, camera: liturgy, light: church.candles, kid: { walk: board-side } }   # while we're away, so she's at the board when we're back
+
+  # teach: the child is the teacher
+  - id: teach
+    say: >-
+      Now you're the teacher! Your class wants to know what Midnight Mass is. Which sentence goes on the board? We
+      welcome Jesus in the night he was born, we stay up for a New Year's party, or it's a Mass only for grown-ups?
+    ask:
+      choose:
+        - { text: "At Midnight Mass, we welcome Jesus in the night he was born.", say: we welcome Jesus }
+        - { text: "Midnight Mass is a New Year's party.", say: "New Year's party" }
+        - { text: Midnight Mass is only for grown-ups., say: only for grown-ups }
+      answer: 1
+      write: board
+      hold: 4.4
+      then: { kid: reach, s1: wave, s2: wave }
+      recap: { say: "What is Midnight Mass? We welcome Jesus in the night he was born, we stay up for a New Year's party, or it's a Mass only for grown-ups?", q: "What is Midnight Mass?" }
+    cues:
+      - { at: 0, go: home, camera: class, show: [board, s1, s2] }
+      - { at: Which sentence, camera: board }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class }
+
+  - id: remember
+    say: Let's remember! Four quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, s1: sit, s2: sit, kid: stand }
+
+  - id: goodbye
+    say: Great remembering! Maybe this Christmas, you'll go to Mass in the night too. Merry Christmas!
+    cues:
+      - { at: 0, camera: end, kid: { pose: wave, head: ahead }, dad: { pose: wave, head: ahead } }
+
+# Where each thing the lesson teaches comes from (the Sources page for parents). Every `text` is the source's exact
+# words; `note:` lines are ours. check_sources.py checks each quote against the real text.
+sources:
+  - { id: luke, label: The Bible, url: "https://bible.usccb.org/bible/luke/2" }
+  - { id: dppl, label: Directory on Popular Piety and the Liturgy, url: "https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html" }
+  - { id: girm, label: General Instruction of the Roman Missal, url: "https://www.usccb.org/prayer-and-worship/the-mass/general-instruction-of-the-roman-missal/girm-chapter-6" }
+  - { id: cathen, label: "Catholic Encyclopedia: Christmas", url: "https://www.newadvent.org/cathen/03724b.htm" }
+  - { id: archpitt, label: "Byzantine Catholic Archeparchy of Pittsburgh: The Traditional Byzantine Celebration of the Feast of the Nativity", url: "https://archpitt.org/?p=7357" }
+
+claims:
+  - says: On Christmas night an angel told shepherds that the Savior was born.
+    in: [lead, quote, explain]
+    quotes:
+      - { from: luke, cite: Luke 2:11, text: "For today in the city of David a savior has been born for you who is Messiah and Lord." }
+      - { from: luke, cite: Luke 2:8, text: "Now there were shepherds in that region living in the fields and keeping the night watch over their flock." }
+    note: Luke's "night watch" is why the Church keeps a Mass in the night. The Roman Missal calls it the Mass during the Night; "Midnight Mass" is its common name, and it need not begin exactly at midnight.
+
+  - says: Midnight Mass is a great celebration of the Church, and the faithful go to it in the night.
+    in: [lead, explain, why-night, teach]
+    quotes:
+      - { from: dppl, cite: DPPL 111, text: "At Midnight Mass, an event of major liturgical significance and of strong resonance in popular piety" }
+      - { from: dppl, cite: DPPL 110, text: "the Church desires that the faithful should prepare for the celebration of Midnight Mass on the 24 December" }
+
+  - says: The priest wears white at Christmas, and the angels' song, Glory to God in the highest, is sung.
+    in: [mass]
+    quotes:
+      - { from: girm, cite: GIRM 346, text: "The color white is used in the Offices and Masses during Easter Time and Christmas Time" }
+      - { from: luke, cite: Luke 2:14, text: "Glory to God in the highest" }
+    note: The Gloria of the Mass begins with the angels' words in Luke 2:14.
+
+  - says: Christmas has three Masses, in the night, at dawn and in the day.
+    in: [three, crib-lead]
+    quotes:
+      - { from: cathen, cite: "Catholic Encyclopedia, Christmas", text: "The Gelasian and Gregorian Sacramentaries give three Masses to this feast" }
+      - { from: cathen, cite: "Catholic Encyclopedia, Christmas", text: "These Masses, at midnight, dawn, and in die" }
+    note: "\"In die\" is Latin for \"in the day\"."
+
+  - says: When Midnight Mass ends, the image of the Child Jesus is laid in the church's crib.
+    in: [crib-lead, lay]
+    quotes:
+      - { from: dppl, cite: DPPL 111, text: "at the end of Mass, the faithful could be invited to kiss the image of the Child Jesus, which is then placed in a crib erected in the church or somewhere nearby." }
+
+  - says: Byzantine Catholics go to church just before midnight and sing "God is with us".
+    in: [east]
+    quotes:
+      - { from: archpitt, cite: "Archeparchy of Pittsburgh", text: "just before midnight, all generally go to church to meet Emmanuel" }
+      - { from: archpitt, cite: "Archeparchy of Pittsburgh", text: "the joyous singing of the Song of Isaiah" }

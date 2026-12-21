@@ -1,8 +1,7 @@
 # Convent Kitchen: styles, kitchen decor and chefs (started Dec 19, 2026)
 
-**Status (Dec 19):** built on the branch: 20 kitchens, 13 chefs, who/where picker cards with a live chef preview. Review page: `docs/wip/kitchen-review/` (build: `node docs/wip/kitchen-review/build.mjs docs/wip/kitchen-review/dist origin/main`, publish every file in `dist`). **Next step:** his answers on the review page, apply them, ask before main.
+**Status (Dec 19):** on main (`eb4bf48`): 20 kitchens, 13 chefs (they hold nothing; signs hang as small pictures, `chef-signs.js`), who/where cards with live preview, one chef row on the finish and Play together screens, five kitchen things in the diorama and stickers. His answers: all good. **Later (his word):** guests at a serving hatch ("maybe that will clutter up the play area?"). Open for him to judge: sign pictures small on a phone; St. Brigid still holds her cross.
 
-**Next step:** build (below), then a before/after review page like Candle Rack's (`docs/wip/candles-review/`), wait for his answers, ask before main.
 
 ## What's there now (`kitchen-before-styles.png`: the 10 styles; `kitchen-before-chefs.png`: the 9 chefs, in order)
 

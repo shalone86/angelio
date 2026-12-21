@@ -21,7 +21,7 @@
 courses:
   believe: {title: "What We Believe", pillar: 1}
   celebrate: {title: "How We Celebrate", pillar: 2}
-  live: {title: "How We Live", pillar: 3}
+  live: {title: "How We Live", pillar: 3}   # host: a monk, voice qwen:live (his picks, Dec 21, 2026)
   pray: {title: "How We Pray", pillar: 4}
   history: {title: "The Church Through the Ages", pillar: history}
   # Side series (owner, Dec 16, 2026): beyond the main "whole Catechism" set (about 30 core videos, which stays the
@@ -33,11 +33,12 @@ courses:
 videos:
   # ── Pillar 1: what we believe (the Creed) ──
   - {id: who-is-god, title: "Who Is God?", course: believe, status: script, lesson: believe/01-who-is-god, note: "God the Father, Creator of all"}
-  - {id: what-is-the-trinity, title: "What Is the Trinity?", course: believe, status: todo}
+  - {id: what-is-the-trinity, title: "What Is the Trinity?", course: believe, status: done, lesson: believe-3d/02-what-is-the-trinity}
   - id: what-are-angels
     title: "What Are Angels?"
     course: believe
-    status: todo
+    status: done
+    lesson: believe-3d/03-what-are-angels
     replaces: [what-are-angels, what-are-cherubim, what-are-seraphim, what-is-the-order-and-number-of-angels, what-are-evil-angels]
     note: "fold the choirs of angels and the fallen angels into one kids lesson"
     voxels:
@@ -54,7 +55,8 @@ videos:
   - id: who-is-saint-michael-the-archangel
     title: "Michael, Gabriel and Raphael"
     course: believe
-    status: todo
+    status: done
+    lesson: believe-3d/04-michael-gabriel-raphael
     replaces: [who-is-saint-michael-the-archangel, who-is-saint-gabriel-the-archangel, who-is-saint-raphael-the-archangel]
     voxels:
       characters:
@@ -67,7 +69,7 @@ videos:
         - {slug: dragon-serpent, label: Dragon, note: "Defeated by Saint Michael (shared with What Are Angels?)"}
         - {slug: white-lily, label: White lily, note: "Messenger symbol for Saint Gabriel at the Annunciation"}
         - {slug: fish, label: Fish, note: "Sign of Saint Raphael and Tobias's journey and healing"}
-  - {id: the-story-of-salvation, title: "The Story of Salvation, from Adam to Jesus", course: believe, status: todo,
+  - {id: the-story-of-salvation, title: "The Story of Salvation, from Adam to Jesus", course: believe, status: done,
      note: "goes with the salvation history timeline"}
   - {id: why-did-god-become-man, title: "Why Did God Become Man?", course: believe, status: todo, note: "the Incarnation"}
   - {id: the-life-of-jesus, title: "Jesus' Life and Miracles", course: believe, status: todo}
@@ -243,9 +245,9 @@ videos:
         - {slug: full-moon, label: Full moon, note: "First Sunday after the first spring full moon"}
   # "Is it pagan?" (his idea, Dec 4, 2026): three new 2–3 minute videos, any age, to send anyone who says a feast is
   # pagan. New videos (they replace nothing). Christmas first, as soon as it's ready.
-  - {id: is-christmas-really-jesus-birthday, title: "Is Christmas Really Jesus' Birthday?", course: celebrate, status: todo,
+  - {id: is-christmas-really-jesus-birthday, title: "Is Christmas Really Jesus' Birthday?", course: celebrate, status: done,
      lesson: celebrate/03-is-christmas-really-jesus-birthday,
-     note: "Made as a 3D click-along Dec 15, 2026 (celebrate-3d/07-is-christmas-really-jesus-birthday), waiting for your OK. The starter script (celebrate/03) keeps the background notes"}
+     note: "Made as a 3D click-along Dec 15, 2026 (celebrate-3d/07-is-christmas-really-jesus-birthday), approved and sent Dec 19, 2026. The starter script (celebrate/03) keeps the background notes"}
   - {id: is-halloween-pagan, title: "Is Halloween Pagan?", course: celebrate, status: todo, lesson: celebrate/04-is-halloween-pagan,
      note: "Outline: quotes and facts per point; All Hallows' Eve, Gregory III's November 1, saints' birthdays in heaven"}
   - {id: is-easter-pagan, title: "Is Easter Pagan?", course: celebrate, status: todo, lesson: celebrate/05-is-easter-pagan,
@@ -456,7 +458,11 @@ videos:
   - {id: history-today, title: "Today: One Church in Every Country", course: history, status: todo}
 
   # ── Side series: feasts and fasts, East and West (owner, Dec 16, 2026) ──
-  - {id: what-is-midnight-mass, title: "What Is Midnight Mass at Christmas?", course: feasts, status: todo, note: "Latin: the Mass during the Night (Christmas). Pair with the Byzantine Christmas vigil (Royal Hours, Vespers, Compline/Matins)."}
+  - {id: what-is-midnight-mass, title: "What Is Midnight Mass at Christmas?", course: feasts, status: done, note: "Latin: the Mass during the Night (Christmas). Made as a 3D click-along Dec 19, 2026 (celebrate-3d/08-midnight-mass); he approved it the same day."}
+  - {id: what-is-the-christmas-vigil, title: "What Is the Christmas Vigil?", course: feasts, status: done, note: "Made as a 3D click-along Dec 19, 2026 (celebrate-3d/09-christmas-vigil), approved and sent the same day. His pick, Dec 19, 2026: the Byzantine night of Christmas gets its own lesson (Royal Hours, Vespers with the Liturgy of St. Basil, Great Compline with 'God is with us'). Sources he named: mci.archpitt.org and the Ruthenian eparchies' sites; archpitt.org/?p=7357."}
+  - {id: who-is-saint-nicholas, title: "Who Is Saint Nicholas?", course: feasts, status: done, note: "Made as a 3D click-along Dec 19, 2026 (celebrate-3d/10-saint-nicholas), approved and sent Dec 19. His pick, Dec 19, 2026: for the Christmas section. Dec 6; the bishop of Myra, and where Santa Claus comes from. Dec 21: the shoes left out for him added (his note); its two changed lines need their computer voice made, then sending again."}
+  - {id: the-days-after-christmas, title: "The Days After Christmas", course: feasts, status: done, note: "Made as a 3D click-along Dec 19, 2026 (celebrate-3d/11-the-days-after-christmas), approved and sent Dec 19. His pick, Dec 19, 2026: one video with all the feast days following Christmas (Saint Stephen, Holy Innocents, Holy Family, Mary Mother of God / Saint Basil and the Circumcision on Jan 1), East and West. For the Christmas section."}
+  - {id: how-we-celebrate-three-kings-day, title: "How We Celebrate Three Kings Day", course: feasts, status: todo, note: "His ask, Dec 21, 2026: the Three Kings Day celebration, for the Christmas section. What Is Epiphany? already has the wise men, their gifts and the chalk blessing of the door; this one is how families keep the day (its own short video: his pick, Dec 21. To settle with him: king cake, gifts from the kings, shoes or hay for the camels, parades, star singers)."}
   - {id: what-is-the-easter-vigil, title: "What Is the Easter Vigil?", course: feasts, status: todo, note: "Latin: the Easter Vigil in the night (fire, Paschal candle, Exsultet, readings, baptisms). East: the Paschal procession and Matins at midnight."}
   - {id: what-is-ash-wednesday, title: "What Is Ash Wednesday?", course: feasts, status: todo, note: "Specific to the Latin Church: say so. The Byzantine Lent starts on Clean Monday (its own video)."}
   - {id: what-is-clean-monday-and-great-lent, title: "Clean Monday and Great Lent", course: feasts, status: todo, note: "Byzantine: Forgiveness Vespers, Clean Monday, the Great Fast; on Lenten weekdays the services have prostrations and bows (the Prayer of St. Ephrem). Uses the byzantine-church set."}

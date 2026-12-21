@@ -215,7 +215,7 @@ export async function bundle(fromTray, toTray, i, commit) {
  */
 export async function breakApart(fromTray, toTray, i, commit) {
   syncSizes(fromTray);
-  const srcEl = live(fromTray).at(-1);
+  const srcEl = live(fromTray).slice(-1)[0];
   if (!srcEl) { commit(); return; }
   const S = plain(R(srcEl));
   commit();

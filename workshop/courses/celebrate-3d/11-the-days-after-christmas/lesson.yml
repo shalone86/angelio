@@ -1,0 +1,321 @@
+# The Days After Christmas: a 3D click-along (three/README.md), made Dec 19, 2026 from the checklist entry
+# `the-days-after-christmas` (his pick: one video with the feast days that follow Christmas, for the Christmas
+# section). The prayer corner is home base; cut-aways: outside the gate of Jerusalem (Saint Stephen), a camp on the
+# road to Egypt at night (the angel wakes Joseph), the home at Nazareth (the Holy Family), a Byzantine church (Saint
+# Basil). No intro or outro; computer voice until he records.
+title: The Days After Christmas
+slug: the-days-after-christmas
+status: reviewed
+course: celebrate-3d
+number: 11
+watch_id: the-days-after-christmas-3d
+seasons: [christmas]
+kits: [christmas, east, after-christmas]   # the room's star and the angel's light (christmas), the Byzantine church (east), this lesson's three places
+kicker: How We Celebrate · Christmas
+voice: { speaker: "qwen:storyteller", speed: 0.9 }   # Dad teaches
+music: { song: silent-night, volume: 0.08 }   # Silent Night under the voice, at his 8%
+thumb:
+  bg: ["#5a1420", "#a8262f", "#d4a436"]
+  cam: [0.10, 0.28, 1.0]
+  zoom: 1.15
+  hero:
+    - { figure: candle-helper-deacon-idle, size: 1.0, pos: [-0.85, 0, 0], face: 0.3, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: mary-holding-baby-idle, size: 1.0, pos: [0.05, 0, 0.1], face: 0, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { figure: joseph-idle, size: 1.0, pos: [0.9, 0, 0], face: -0.3, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
+
+images:
+  nativity: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
+
+stage:
+  set: prayer-corner
+  cast:                       # his characters (`figure:`), dressed with `look`
+    dad: { body: man-beard, figure: man-beard-idle, mark: lectern-side, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", shirt: "#2f4a7a", belt: "#2a2020", shoes: "#2a2020" } }
+    kid: { body: child-girl, figure: child-girl-idle, mark: rug, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#c0262d", shoes: "#3a2a20" } }
+    s1:  { body: child, figure: child-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#2f6a4a", shoes: "#2a2020" } }
+    s2:  { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#3f6fb0", shoes: "#3a2a20" } }
+  props:
+    home-star: { kit: night-star, mark: window }
+    icon:      { kit: picture-frame, mark: icon, image: nativity }
+    board:     { kit: chalkboard, mark: board, title: After Christmas, hidden: true }
+  touch: [[basil, the tetrapod], [sleeper, angel], [sleeper, joseph], [angel, joseph], [mary-z, baby-z], [mary-z, mary], [baby-z, mary]]   # the angel bends over the sleeper; Joseph rises where he lay
+  away:                       # whole scenes the lesson cuts to (`go:`), and back (`go: home`)
+    gate:
+      set: jerusalem-gate
+      cast:
+        stephen: { body: man, figure: candle-helper-deacon-idle, halo: true, mark: stephen, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+      props:
+        heaven: { kit: angel-glory, mark: heaven, hidden: true }
+    road:
+      set: egypt-road
+      cast:
+        sleeper: { body: man-beard, figure: joseph-asleep, mark: sleeper, hidden: true, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
+        joseph:  { body: man-beard, figure: joseph-idle, mark: joseph-up, hidden: true, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
+        mary-z:  { body: woman, figure: mary-asleep, mark: mary-z, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }   # his note, Dec 19: Mary sleeps too
+        baby-z:  { body: child, figure: baby-lying-idle, mark: baby-z, size: 0.55, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
+        mary:    { body: woman, figure: mary-holding-baby-idle, mark: mary, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        angel:   { body: man, figure: angel-halo-idle, mark: angel, hidden: true, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+      props:
+        glory: { kit: angel-glory, mark: glory, hidden: true }
+        wake:  { kit: wake-tap, mark: wake }
+    nazareth:
+      set: nazareth-home
+      cast:
+        joseph-n: { body: man-beard, figure: joseph-idle, mark: joseph, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
+        mary-n:   { body: woman, figure: mary-holding-baby-idle, mark: mary, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+    church:
+      set: byzantine-church
+      cast:
+        basil: { body: man-beard, figure: east-bishop-liturgy-idle, halo: true, mark: priest, size: 1.4, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060" } }
+        # his flock, in neat rows, in the clothes of long ago: robes, veils, head cloths
+        c1: { body: man-beard, figure: joseph-idle, mark: row1-c, recolor: { "#3f6b4a": "#7a5a3a", "#b8863b": "#c8a878" }, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a" } }
+        c2: { body: woman, figure: woman-veil-idle, mark: row1-d, recolor: { "#f4efe6": "#6a4a7a" }, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a", dress: "#8a6a9a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        c3: { body: child, figure: samuel-idle, mark: row2-c, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a" } }
+        c4: { body: child-girl, figure: manna-girl-idle, mark: row2-d, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        c5: { body: man, figure: shepherd-idle, mark: row1-a, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        c6: { body: grandmother, figure: naomi-idle, mark: row1-b, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        c7: { body: man-beard, figure: joseph-idle, mark: row2-a, recolor: { "#3f6b4a": "#4a5a7a", "#b8863b": "#8a6a4a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        c8: { body: woman, figure: woman-veil-idle, mark: row2-b, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#7a4a3a", belt: "#2a2020", shoes: "#2a2020" } }
+
+sections:
+  - id: title
+    hold: 3.2
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  - id: lead
+    say: >-
+      Christmas is so big that it does not fit in one day! In the days right after Christmas, the Church remembers
+      some of the first friends of Jesus. Let's meet them.
+    cues:
+      - { at: 0, camera: dad, card: none, kid: { head: up-left } }
+      - { at: In the days, dad: point }
+
+  # 1. Saint Stephen, the first martyr
+  - id: stephen
+    say: >-
+      First comes Saint Stephen. He was a deacon, and he told everyone about Jesus. Some people grew very angry, and
+      they killed him. Stephen was the first martyr. A martyr is someone who dies for Jesus.
+    cues:
+      - { at: 0, go: gate, camera: wide, dad: stand }
+      - { at: He was a deacon, camera: stephen }
+
+  - id: quote
+    say: Lord, do not hold this sin against them.
+    quote: { cite: "Saint Stephen, Acts 7:60", highlight: do not hold this sin }
+    cues:
+      - { at: 0, camera: heaven, card: quote, stephen: { head: up-left }, show: [heaven] }
+      - { at: end, card: none }
+
+  - id: forgave
+    say: >-
+      Stephen looked up and saw Jesus in heaven. And he forgave the people who hurt him, just like Jesus did. Latin
+      Catholics keep his feast on December twenty-sixth. Byzantine Catholics keep it on December twenty-seventh.
+    cues:
+      - { at: 0, camera: heaven }
+      - { at: Latin Catholics, camera: wide, stephen: { head: ahead } }
+
+  # quiz: pick a card
+  - id: martyr
+    say: So, what is a martyr? Someone who dies for Jesus, someone who sings in church, or someone who bakes bread?
+    ask:
+      choose:
+        - { text: Someone who dies for Jesus., say: dies for Jesus }
+        - { text: Someone who sings in church., say: sings in church }
+        - { text: Someone who bakes bread., say: bakes bread }
+      answer: 1
+      recap: { say: "What is a martyr? Someone who dies for Jesus, someone who sings in church, or someone who bakes bread?", q: "What is a martyr?" }
+    cues:
+      - { at: 0, camera: stephen }
+
+  # 2. The flight into Egypt and the Holy Innocents
+  - id: herod
+    say: >-
+      Yes! Next comes a sad story with a brave ending. A wicked king named Herod wanted to hurt baby Jesus. So one
+      night, an angel came to Joseph in a dream.
+    cues:
+      - { at: 0, go: road, camera: wide, show: [sleeper, mary-z, baby-z] }
+      - { at: an angel came, camera: dream, show: [angel, glory] }
+
+  - id: flee
+    say: Rise, take the child and his mother, flee to Egypt.
+    quote: { cite: "Matthew 2:13", highlight: flee to Egypt }
+    cues:
+      - { at: 0, camera: dream, card: quote, angel: { head: down } }
+      - { at: end, card: none }
+
+  - id: wake
+    say: Joseph is still asleep! Tap the angel to wake him up.
+    ask:
+      tap: wake.angel
+      q: Tap the angel to wake Joseph.
+      hint: 4
+      auto: 1.6
+      hold: 5.5
+      then: { camera: road, hide: [sleeper, mary-z, baby-z, angel, glory], show: [joseph, mary], joseph: { walk: joseph-go }, mary: { walk: mary-go } }
+      recap:
+        say: Where did the angel tell Joseph to go? To Egypt, to Rome, or to the sea?
+        q: Where did the angel tell Joseph to go?
+        choose: [{ text: To Egypt, say: to Egypt }, { text: To Rome, say: to Rome }, { text: To the sea, say: to the sea }]
+        answer: 1
+    cues:
+      - { at: 0, camera: dream }
+
+  - id: innocents
+    say: >-
+      Joseph got up that very night, and the Holy Family escaped to Egypt. But Herod hurt the little children of
+      Bethlehem. We call them the Holy Innocents. Now they live with God in heaven. The Church remembers them on
+      December twenty-eighth in the West, and December twenty-ninth in the East.
+    cues:
+      - { at: 0, camera: road }
+      - { at: We call them, camera: wide }
+
+  # 3. The Holy Family
+  - id: family
+    say: >-
+      Later, the Holy Family came home to Nazareth. On the Sunday after Christmas, Latin Catholics celebrate the Holy
+      Family: Jesus, Mary, and Joseph.
+    cues:
+      - { at: 0, go: nazareth, camera: wide }
+      - { at: On the Sunday, camera: family, joseph-n: { head: right }, mary-n: { head: down } }
+
+  - id: obey
+    say: He went down with them and came to Nazareth, and was obedient to them.
+    quote: { cite: "Luke 2:51", highlight: obedient to them }
+    cues:
+      - { at: 0, camera: family, card: quote }
+      - { at: end, card: none }
+
+  - id: obeyed
+    say: >-
+      Jesus is God, and he still obeyed his mother and Saint Joseph! True or false? Jesus obeyed Mary and Joseph.
+    ask:
+      choose: ["True", "False"]
+      answer: 1
+      q: "True or false? Jesus obeyed Mary and Joseph."
+      recap: { say: "True or false? Jesus obeyed Mary and Joseph." }
+    cues:
+      - { at: 0, camera: wide, joseph-n: { head: left } }
+      - { at: True or false, camera: family }
+
+  # 4. January 1
+  - id: mary
+    say: >-
+      True! Then comes January first, the eighth day of Christmas. Latin Catholics celebrate Mary, the Mother of God.
+      Jesus is God, so Mary is truly God's mother! Byzantine Catholics give her special praise on the day after
+      Christmas.
+    cues:
+      - { at: 0, go: home, camera: icon, kid: { head: up } }
+      - { at: Jesus is God, dad: point }
+      - { at: Byzantine Catholics give, dad: stand, kid: { walk: board-side, head: ahead } }
+
+  - id: basil
+    say: >-
+      And on January first, Byzantine Catholics remember the day the baby was named Jesus. They also celebrate Saint
+      Basil the Great, a holy bishop who cared for the poor and the sick.
+    cues:
+      - { at: 0, go: church, camera: liturgy, light: church.candles }
+      - { at: They also celebrate, camera: celebrant }
+
+  # teach: the child is the teacher
+  - id: teach
+    say: >-
+      Now you're the teacher! Your class asks what happens after Christmas Day. Which sentence goes on the board? The
+      Church keeps celebrating with saints and feasts, Christmas is over after one day, or nothing happens until
+      Easter?
+    ask:
+      choose:
+        - { text: The Church keeps celebrating with saints and feasts., say: keeps celebrating }
+        - { text: Christmas is over after one day., say: over after one day }
+        - { text: Nothing happens until Easter., say: nothing happens }
+      answer: 1
+      write: board
+      hold: 4.4
+      then: { kid: reach, s1: wave, s2: wave }
+      recap: { say: "What happens after Christmas Day? The Church keeps celebrating with saints and feasts, Christmas is over after one day, or nothing happens until Easter?", q: "What happens after Christmas Day?" }
+    cues:
+      - { at: 0, go: home, camera: class, dad: stand, show: [board, s1, s2] }
+      - { at: Which sentence, camera: board }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class }
+
+  - id: remember
+    say: Let's remember! Four quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, s1: sit, s2: sit, kid: stand }
+
+  - id: goodbye
+    say: Great remembering! Keep celebrating, all the days of Christmas. Saint Stephen, pray for us!
+    cues:
+      - { at: 0, camera: end, kid: { pose: wave, head: ahead }, dad: { pose: wave, head: ahead } }
+
+# Where each thing the lesson teaches comes from (the Sources page for parents). Every `text` is the source's exact
+# words; `note:` lines are ours. check_sources.py checks each quote against the real text.
+sources:
+  - { id: acts, label: The Bible, url: "https://bible.usccb.org/bible/acts/7" }
+  - { id: matthew, label: The Bible, url: "https://bible.usccb.org/bible/matthew/2" }
+  - { id: luke, label: The Bible, url: "https://bible.usccb.org/bible/luke/2" }
+  - { id: ccc, label: Catechism of the Catholic Church, url: "https://www.vatican.va/archive/ENG0015/__P1K.HTM" }
+  - { id: stephen, label: "Catholic Encyclopedia: St. Stephen", url: "https://www.newadvent.org/cathen/14286b.htm" }
+  - { id: innocents, label: "Catholic Encyclopedia: Holy Innocents", url: "https://www.newadvent.org/cathen/07419a.htm" }
+  - { id: mci26, label: "Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): Menaion, December 26", url: "https://mci.archpitt.org/menaion/12-26.html" }
+  - { id: mci27, label: "Metropolitan Cantor Institute: Menaion, December 27", url: "https://mci.archpitt.org/menaion/12-27.html" }
+  - { id: mci29, label: "Metropolitan Cantor Institute: Menaion, December 29", url: "https://mci.archpitt.org/menaion/12-29.html" }
+  - { id: mci01, label: "Metropolitan Cantor Institute: Menaion, January 1", url: "https://mci.archpitt.org/menaion/01-01.html" }
+  - { id: vnews, label: "Vatican News: Feast of the Holy Family of Jesus, Mary and Joseph", url: "https://www.vaticannews.va/en/liturgical-holidays/feast-of-the-holy-family-of-jesus--mary-and-joseph-.html" }
+  - { id: franciscan, label: "Franciscan Media: Mary, Mother of God", url: "https://www.franciscanmedia.org/saint-of-the-day/mary-mother-of-god/" }
+
+claims:
+  - says: Saint Stephen was a deacon and the first martyr. He saw Jesus in heaven and forgave those who killed him.
+    in: [stephen, quote, forgave, martyr]
+    quotes:
+      - { from: stephen, cite: "Catholic Encyclopedia, St. Stephen", text: "One of the first deacons and the first Christian martyr" }
+      - { from: acts, cite: "Acts 7:55", text: "looked up intently to heaven and saw the glory of God and Jesus standing at the right hand of God" }
+      - { from: acts, cite: "Acts 7:60", text: "“Lord, do not hold this sin against them”" }
+    note: Stephen was stoned to death outside Jerusalem (Acts 7:58). The lesson shows him praying, not the stoning.
+
+  - says: The Latin Church keeps Saint Stephen on December 26; the Byzantine Church on December 27.
+    in: [forgave]
+    quotes:
+      - { from: stephen, cite: "Catholic Encyclopedia, St. Stephen", text: "feast on 26 December" }
+      - { from: mci27, cite: "Menaion, December 27", text: "THE HOLY APOSTLE, FIRST MARTYR, AND ARCHDEACON STEPHEN" }
+
+  - says: An angel told Joseph in a dream to flee to Egypt, because King Herod wanted to kill the child. Joseph left that night.
+    in: [herod, flee, wake, innocents]
+    quotes:
+      - { from: matthew, cite: "Matthew 2:13", text: "“Rise, take the child and his mother, flee to Egypt, and stay there until I tell you. Herod is going to search for the child to destroy him.”" }
+      - { from: matthew, cite: "Matthew 2:14", text: "Joseph rose and took the child and his mother by night and departed for Egypt." }
+
+  - says: Herod had the little boys of Bethlehem killed. The Church honors them as martyrs, the Holy Innocents, on December 28 in the West and December 29 in the East.
+    in: [innocents]
+    quotes:
+      - { from: matthew, cite: "Matthew 2:16", text: "He ordered the massacre of all the boys in Bethlehem and its vicinity two years old and under" }
+      - { from: mci29, cite: "Menaion, December 29", text: "They have been honored as martyrs from the first ages of the Church" }
+      - { from: mci29, cite: "Menaion, December 29", text: "They are now residents of the Kingdom on high" }
+      - { from: innocents, cite: "Catholic Encyclopedia, Holy Innocents", text: "The Latins keep it on 28 December, the Greeks on 29 December" }
+    note: The lesson says only that Herod "hurt" the children. Parents can tell more when a child is ready.
+
+  - says: The Latin Church celebrates the Holy Family on the Sunday after Christmas. At Nazareth, Jesus obeyed Mary and Joseph.
+    in: [family, obey, obeyed]
+    quotes:
+      - { from: vnews, cite: "Vatican News", text: "The Feast of the Holy Family of Jesus, Mary and Joseph is normally celebrated on the Sunday after Christmas." }
+      - { from: luke, cite: "Luke 2:51", text: "He went down with them and came to Nazareth, and was obedient to them" }
+    note: When Christmas itself falls on a Sunday, the feast is kept on December 30. Check your parish calendar.
+
+  - says: January 1 is the eighth day of Christmas. The Latin Church celebrates Mary, the Mother of God.
+    in: [mary]
+    quotes:
+      - { from: ccc, cite: CCC 495, text: "the Church confesses that Mary is truly \"Mother of God\" (Theotokos)" }
+      - { from: franciscan, cite: "Franciscan Media, Mary, Mother of God (January 1)", text: "It is the Octave of Christmas: Our remembrance of Mary’s divine motherhood injects a further note of Christmas joy." }
+    note: An octave is eight days of celebrating one feast. January 1 is the eighth day, counting Christmas Day.
+
+  - says: The Byzantine Church praises Mary on December 26. On January 1 it keeps the Circumcision and naming of Jesus, and Saint Basil the Great.
+    in: [mary, basil]
+    quotes:
+      - { from: mci26, cite: "Menaion, December 26", text: "On the second day of the Christmas feast, the Church gives glory and praise to the most holy Theotokos" }
+      - { from: mci01, cite: "Menaion, January 1", text: "Coming eight days after the birth of Christ, this feast commemorates his naming and his becoming a member of the Covenant of Moses." }
+      - { from: luke, cite: "Luke 2:21", text: "he was named Jesus, the name given him by the angel before he was conceived in the womb" }
+      - { from: mci01, cite: "Menaion, January 1", text: "shone forth by his pastoral care for the poor and sick" }

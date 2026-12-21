@@ -14,9 +14,9 @@ import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wi
 import { registerGamepadHandler } from "./kit/gamepad.js";
 import { sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, addPlayTogetherAgain } from "./kit/together.js";
 import { STAGES, stageById, isOpen, togetherSetupFor } from "./stages.js";
-import { CREW, crewById, crewOpen } from "./crew.js";
+import { CREW, crewById, crewOpen, crewItems } from "./crew.js";
 import { FLAIR, flairById } from "./flair.js";
-import { getUnlockState, isItemOpen, equippedItem, createRunTracker, renderUnlockDock, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts } from "./kit/unlocks.js";
+import { getUnlockState, isItemOpen, equippedItem, equipItem, createRunTracker, renderUnlockDock, renderUnlockPair, wireUnlockDock, openUnlockSheet, mountUnlockReveal, clearToasts } from "./kit/unlocks.js";
 import {
   newGame, tick, steerProcession, setTarget, setStick, runnerOf, sideOfOb, canFix,
   starsFor, multiplierOf, KINDS, MOVING_KINDS, isNight, FRONT_Z, SPAWN_Z, ROAD_HALF, LANE_X, spawnFlock, GEESE_INTRO, GEESE_LINES, GEESE_DONE,
@@ -49,13 +49,29 @@ const myFlair = () => equippedItem(S, FLAIR, "flair", { starsById }) ?? FLAIR[0]
 async function previewRoad(canvas, item) {
   const models = await modelsPromise;
   const crew = myCrew(), g = newGame(STAGES[0], { crewId: crew.id, rng: () => 0.5 });
-  const road = createRoad(canvas, { models, crewInfo: crew, flairId: item.id });
+  let road; try { road = createRoad(canvas, { models, crewInfo: crew, flairId: item.id }); } catch { return () => {}; } // (no WebGL: no picture, no error)
   road.resize();
   let raf = 0;
   const frame = () => { road.sync(g); raf = requestAnimationFrame(frame); };
   raf = requestAnimationFrame(frame);
   return () => { cancelAnimationFrame(raf); road.dispose(); };
 }
+// Tapping a helper (open or not yet) shows it close, standing on the road: the same person as its picture and the game (fixed looks, crew.js).
+async function previewHelper(canvas, item) {
+  const models = await modelsPromise;
+  const crew = crewById(item.id), g = newGame(STAGES[0], { crewId: crew.id, rng: () => 0.5 });
+  let road; try { road = createRoad(canvas, { models, crewInfo: crew, flairId: myFlair().id, closeUp: true }); } catch { return () => {}; } // (no WebGL: no picture, no error)
+  road.resize();
+  let raf = 0;
+  const frame = () => { road.sync(g); raf = requestAnimationFrame(frame); };
+  raf = requestAnimationFrame(frame);
+  return () => { cancelAnimationFrame(raf); road.dispose(); };
+}
+// The two cards (like Saints Match and Convent Kitchen): WHO is your helper, the banner is the other card (a surprise until earned).
+const HELPER_DOCK = { items: crewItems(), category: "crew", label: "Your helper", icon: "🕯️", kind: "who" };
+const BANNER_DOCK = { items: FLAIR, category: "flair", label: "Your banner", icon: "🚩", kind: "what", tag: "BANNER", surprise: true };
+// keep the kit's saved pick (shown on the card) in step with the game's own setting
+const syncCrewPick = () => { if (getUnlockState(S).equipped.crew !== myCrew().id) equipItem(S, "crew", myCrew().id); };
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 
 // the stage "Play" with no stage (#/play, the Games page's ▶ Play) starts: a new kid the first, then the next one not finished yet
@@ -65,6 +81,7 @@ function viewHome(menu = false) {
   // a kid who has never played goes straight into the first stage; #/menu (the Games page's "Menu") always shows this menu
   const first = menu ? null : firstVisit(S, STAGES);
   if (first) { location.replace(`#/play/${first.id}`); return; }
+  syncCrewPick();
   const cur = myCrew();
   const dKey = todayKey(), dStage = dailyStage(STAGES, "procession", dKey), dRec = S.dailyRecord(dKey);
   app.innerHTML = `
@@ -101,56 +118,61 @@ function viewHome(menu = false) {
               <span class="stage-req">2★ ${esc(req.name)}</span></div>`;
       }).join("")}
     </section>
-    <section class="char-dock" aria-label="Your Advance Crew">
-      <div class="char-pills">
-        ${CREW.map((c) => {
-          const open = crewOpen(c, starsById), picked = cur.id === c.id;
-          const req = c.opens ? `Get 3★ in ${stageById(c.opens.stage).name} to unlock ${c.name}.` : "";
-          return open
-            ? `<button type="button" class="char-pill${picked ? " picked" : ""}" data-crew="${c.id}" aria-pressed="${picked}"><span>${c.icon}</span><span>${esc(c.short)}</span></button>`
-            : `<button type="button" class="char-pill locked" data-locked="1" data-locked-name="${esc(c.name)}" data-locked-req="${esc(req)}" title="${esc(req)}"><span>🔒</span><span>${esc(c.short)}</span></button>`;
-        }).join("")}
-      </div>
-      <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(cur.blurb)}</p>
-    </section>
-    ${renderUnlockDock({ items: FLAIR, category: "flair", icon: "🚩", label: "Outfits & Banner Flair", S, starsById })}
+    ${renderUnlockPair({ ...HELPER_DOCK, S, starsById }, { ...BANNER_DOCK, S, starsById })}
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  wireUnlockDock(app, { items: FLAIR, category: "flair", icon: "🚩", S, starsById, preview: previewRoad });
+  wireUnlockDock(app, { ...BANNER_DOCK, S, starsById, preview: previewRoad });
+  wireUnlockDock(app, { ...HELPER_DOCK, S, starsById, preview: previewHelper, onPick: (item) => S.setSetting("crew", item.id) });
   // "Play together": a small chip, a short setup, then one procession for two (the next one starts solo again)
   wireTogetherChip(app, () => {
     const open = STAGES.filter((st, i) => isOpen(i, starsOf));
     const { choices: openChoices, chosen } = togetherSetupFor(open, S.settings().lastStage);
-    // every stage, Endless too (the locked ones show what opens them), and the advance crew (each runner has their own: a perk helps that runner's side of the road)
+    // every stage, Endless too (the locked ones show what opens them); each runner has their own helper (a perk helps that runner's side of the road)
     const choices = STAGES.map((st, i) => openChoices.find((c) => c.id === st.id)
       ?? { id: st.id, label: `${st.icon} ${st.endless ? "Endless" : st.name}`, locked: `Get two stars in ${(st.after ? stageById(st.after) : STAGES[i - 1]).name} to open ${st.name}.` });
     const flUnlock = getUnlockState(S);
+    // each player's own helper: a row each (below), opening the same picture grid as the home screen
+    const pair = pairCrews ? { ...pairCrews } : { blue: myCrew().id, red: (CREW.find((c) => c.id !== myCrew().id && crewOpen(c, starsById)) ?? myCrew()).id };
     openTogetherSetup({ choices, chosen,
       characters: [
-        { label: "advance crew", perPlayer: true, chosen: pairCrews ?? { blue: myCrew().id, red: (CREW.find((c) => c.id !== myCrew().id && crewOpen(c, starsById)) ?? myCrew()).id },
-          choices: CREW.map((c) => ({ id: c.id, label: `${c.icon} ${c.short}`, ...(crewOpen(c, starsById) ? {} : { locked: `Get 3 stars in ${stageById(c.opens.stage).name} to meet ${c.name}.` }) })) },
         { label: "Banner & Outfit", chosen: pendingFlair ?? myFlair().id,
           choices: FLAIR.map((fl) => ({ id: fl.id, label: `${fl.icon} ${fl.short}`, ...(isItemOpen(fl, { state: flUnlock, starsById }) ? {} : { locked: fl.goal?.text ?? "Play more to unlock" }) })) },
       ],
-      onPlay: (id, _2, [crew, flairId]) => { pairCrews = crew; pendingFlair = flairId; armTogether(); location.hash = `#/play/${id}`; } });
+      onPlay: (id, _2, [flairId]) => { pairCrews = { blue: pair.blue, red: pair.red }; pendingFlair = flairId; armTogether(); location.hash = `#/play/${id}`; } });
+    addHelperRows(pair);
   });
 
-  const perk = app.querySelector(".char-perk");
-  app.querySelectorAll("[data-crew]").forEach((b) => b.addEventListener("click", () => {
-    const c = crewById(b.dataset.crew);
-    S.setSetting("crew", c.id);
-    app.querySelectorAll("[data-crew]").forEach((x) => { const on = x === b; x.classList.toggle("picked", on); x.setAttribute("aria-pressed", on); });
-    app.querySelectorAll(".peek-locked").forEach((x) => x.classList.remove("peek-locked"));
-    if (perk) perk.innerHTML = `<b>${c.icon} ${esc(c.name)}:</b> ${esc(c.blurb)}`;
-    speak(c.say);
-  }));
-  app.querySelectorAll("[data-locked]").forEach((b) => b.addEventListener("click", () => {
-    app.querySelectorAll(".peek-locked").forEach((x) => x.classList.toggle("peek-locked", x === b));
-    if (perk) perk.innerHTML = `<b>🔒 ${esc(b.dataset.lockedName)}:</b> ${esc(b.dataset.lockedReq)}`;
-    speak(b.dataset.lockedReq);
-  }));
   speak("Pick a route in Procession!");
+}
+
+// Play together: one compact row per player (Blue, Red) that opens the same picture grid as the home screen. Each player's pick lives in
+// its own small in-memory copy of the unlock state, so choosing for one never changes the other (or the saved helper).
+function addHelperRows(pair) {
+  const sheet = [...document.querySelectorAll(".tg-back .tg-sheet")].pop();
+  if (!sheet) return;
+  const items = crewItems();
+  const rows = ["blue", "red"].map((who) => {
+    let mem = getUnlockState(S);
+    mem.equipped.crew = pair[who];
+    const SS = { settings: () => ({ ...S.settings(), unlocks: mem }), setSetting: (k, v) => { if (k === "unlocks") mem = v; } };
+    const row = document.createElement("div");
+    row.className = `tg-who tg-chef-row ${who}`;
+    const paint = () => {
+      const ch = items.find((i) => i.id === pair[who]);
+      row.innerHTML = `<span class="tg-who-label ${who}">${who === "blue" ? "🔵 Blue" : "🔴 Red"}: Your helper</span>
+        <button type="button" class="tg-chef-open ${who}" data-tg-helper="${who}" aria-haspopup="dialog" aria-label="Change helper for ${who === "blue" ? "Blue" : "Red"}, now ${esc(ch.name)}">
+          <span class="tg-chef-pic" style="background:${esc(ch.swatch)}" aria-hidden="true"><span class="sw-emoji">${ch.icon}</span><img class="sw-img" data-uimg src="${esc(ch.img)}" alt=""></span>
+          <b>${esc(ch.name)}</b><span class="tg-chef-change">Change ›</span></button>`;
+      row.querySelector("button").addEventListener("click", () =>
+        openUnlockSheet({ items, category: "crew", label: `${who === "blue" ? "Blue" : "Red"}'s helper`, icon: "🕯️", kind: "who", S: SS, starsById, preview: previewHelper,
+          onPick: (item) => { pair[who] = item.id; }, onClose: paint }));
+    };
+    paint();
+    return row;
+  });
+  const anchor = sheet.querySelector(".tg-who:not(.tg-chef-row)") ?? sheet.querySelector("[data-go]");
+  rows.forEach((r) => anchor.before(r));
 }
 
 function viewPlay(stageId) {
@@ -511,35 +533,24 @@ function viewPlay(stageId) {
     if (dailyNote) app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", `<p class="muted">${esc(dailyNote)}</p>`);
     if (newlyOpen.length) app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", `<p class="finish-unlock">${newlyOpen.map((c) => `${c.icon} ${esc(c.name)} joined!`).join(" · ")}</p>`);
 
-    const openCrew = CREW.filter((c) => crewOpen(c, starsById));
-    if (openCrew.length > 1 && !two) {
-      const picked = myCrew();
-      const pickHtml = `<div class="finish-pick">
-        <p class="finish-pick-label">Advance crew for next run</p>
-        <div class="finish-picks">${openCrew.map((c) => `<button type="button" class="pick-chip${picked.id === c.id ? " picked" : ""}" data-pick-crew="${c.id}" aria-pressed="${picked.id === c.id}">${c.icon} ${esc(c.short)}${newlyOpen.some((n) => n.id === c.id) ? ` <span class="pick-new">NEW!</span>` : ""}</button>`).join("")}</div>
-      </div>`;
-      app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", pickHtml);
-      app.querySelectorAll("[data-pick-crew]").forEach((b) => b.onclick = () => {
-        S.setSetting("crew", b.dataset.pickCrew);
-        app.querySelectorAll("[data-pick-crew]").forEach((x) => { const on = x === b; x.classList.toggle("picked", on); x.setAttribute("aria-pressed", on); });
-        sfx.pop();
-      });
-    }
     tracker.checkNow({ starsById });
     const freshFlair = tracker.takeFresh();
-    const freshFlairIds = new Set(freshFlair.map((x) => x.id));
-    let flairPickCtl = null;
+    // one card for the helper and one for the banner (the same picture grids and live previews as the home screen), not rows of chips
+    const mountBanner = () => {
+      const host = app.querySelector("[data-finish-banner]");
+      if (!host) return;
+      host.innerHTML = renderUnlockDock({ ...BANNER_DOCK, S, starsById, compact: true, solo: true });
+      wireUnlockDock(app, { ...BANNER_DOCK, S, starsById, preview: previewRoad });
+    };
     if (!two) {
-      const flairPickHtml = renderFinishUnlockPick({ items: FLAIR, category: "flair", icon: "🚩", label: "Banner & outfit for next run", S, starsById, freshIds: freshFlairIds });
-      if (flairPickHtml) {
-        const finishPicks = app.querySelectorAll(".finish .finish-pick");
-        const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
-        anchor?.insertAdjacentHTML("afterend", flairPickHtml);
-        flairPickCtl = wireFinishUnlockPick(app, { items: FLAIR, category: "flair", icon: "🚩", S, preview: previewRoad });
-      }
+      syncCrewPick();
+      app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", `<div class="finish-pick" data-finish-banner></div>`);
+      mountBanner();
+      app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", `<div class="finish-pick finish-chef" data-finish-helper>${renderUnlockDock({ ...HELPER_DOCK, S, starsById, compact: true, solo: true })}</div>`);
+      wireUnlockDock(app, { ...HELPER_DOCK, S, starsById, preview: previewHelper, onPick: (item) => S.setSetting("crew", item.id) });
     }
     if (freshFlair.length) {
-      mountUnlockReveal(app, { items: freshFlair, S, category: "flair", preview: previewRoad, onEquip: (item) => flairPickCtl?.sync?.(item.id) });
+      mountUnlockReveal(app, { items: freshFlair, S, category: "flair", preview: previewRoad, onEquip: () => mountBanner() });
     }
   }
 
@@ -589,7 +600,8 @@ function viewPlay(stageId) {
   // Wait for decoded .vox models BEFORE building the 3D scene so stand-in characters never flash.
   modelsPromise.then((models) => {
     if (!alive || !canvas.isConnected) return;
-    road = createRoad(canvas, { models, crewInfo: who, crews, together: two, flairId: activeFlair.id });
+    try { road = createRoad(canvas, { models, crewInfo: who, crews, together: two, flairId: activeFlair.id }); }
+    catch { road = null; say(bubble, "This screen can't show the road. Tap the ✕ to go back and pick another game!"); return; } // (no WebGL: a gentle message, the page stays usable)
     road.sync(g);
     syncHud();
     renderPins();

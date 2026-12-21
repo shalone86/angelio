@@ -647,3 +647,45 @@
 .irreg-choice .choice-card { flex: 1; min-height: 60px; font-size: 1.6rem; }
 .hear-choice { flex: 0 0 60px; min-height: 60px; border-radius: 18px; border: 3px solid var(--border); background: var(--blue-soft, #e3f0ff); font-size: 1.4rem; cursor: pointer; touch-action: manipulation; }
 .hear-choice:active { transform: translateY(3px); }
+
+/* ── Proofreading marks: the sentence as tap spots (words and the spaces between), and the drawn marks ── */
+.pf-stage, .pf-meet-stage { flex-direction: column; align-items: center; gap: 10px; }
+.pf-sentence { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; row-gap: 10px; width: 100%; padding: 14px 8px 18px;
+  background: var(--surface); border: 2px solid var(--border); border-radius: 22px; box-shadow: var(--shadow); }
+.pf-pair { display: inline-flex; align-items: center; }
+.pf-word, .pf-gap { position: relative; appearance: none; font: inherit; color: var(--text); background: none; border: 0; touch-action: manipulation; }
+.pf-word { min-height: 48px; padding: 8px 8px 12px; border-radius: 12px; font: 800 1.3rem var(--font-display); }
+.pf-word b { font-weight: 800; }
+.pf-gap { width: 22px; min-height: 48px; padding: 0; display: inline-flex; justify-content: center; align-items: center; }
+.pf-gap i { display: block; width: 0; height: 26px; border-left: 2px dotted #cfd2d8; }
+.pf-live .pf-word, .pf-live .pf-gap { cursor: pointer; }
+.pf-live .pf-word:active, .pf-live .pf-gap:active { background: var(--surface-2); }
+.pf-live .pf-gap:active i { border-color: var(--accent); }
+.pf-found { background: #fff3b0 !important; border-radius: 12px; box-shadow: 0 0 0 3px #f2c94c; }
+.pf-newline { flex-basis: auto; }
+.pf-mark { position: absolute; pointer-events: none; }
+.pf-m-capital { left: 4px; bottom: -3px; }
+.pf-m-lower { left: 0; top: 2px; }
+.pf-m-period { right: -12px; bottom: 0; z-index: 2; }
+.pf-m-comma { right: -13px; bottom: -4px; z-index: 2; }
+.pf-m-insert { left: 50%; margin-left: -15px; bottom: 2px; z-index: 2; }
+.pf-m-paragraph { left: -14px; top: -8px; z-index: 2; }
+.pf-m-strike { left: -2px; right: -2px; top: 50%; border-top: 3px solid #d62828; border-radius: 3px; }
+.pf-m-loop { right: -22px; top: -8px; z-index: 2; }
+.pf-m-ring { inset: 2px -4px 4px; border: 3px solid #d62828; border-radius: 50%; }
+.pf-m-sp { right: -10px; top: -10px; font: italic 800 .95rem Georgia, serif; color: #d62828; }
+.pf-fixed { margin: 0; font: 800 1.1rem/1.4 var(--font-display); color: var(--good); text-align: center; }
+.pf-pil { color: #d62828; }
+.pf-big { display: grid; place-items: center; padding: 8px; background: var(--surface); border: 2px solid var(--border); border-radius: 22px; width: 100%; max-width: 220px; }
+.pf-tray { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 520px; margin: 0 auto; }
+.pf-mark-btn { display: flex !important; align-items: center; gap: 8px; min-height: 64px; padding: 4px 10px !important; font: 800 1.05rem var(--font-display) !important; text-align: left; justify-content: flex-start; }
+.pf-mark-btn.pf-only { justify-content: center; min-width: 88px; min-height: 84px; }
+.pf-mark-choices { display: flex; gap: 10px; justify-content: center; }
+.pf-icon { flex: 0 0 auto; }
+.pf-wall .verb-to { font-size: .85rem; line-height: 1.15; }
+.pf-wall-4 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+.pf-wall-8 { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+.pf-wall-8 .verb-to { display: none; }
+.pf-example { display: block; background: transparent; }
+@media (max-width: 400px) { .pf-word { font-size: 1.2rem; padding: 8px 6px 12px; } .pf-gap { width: 18px; } }
+.pf-wall-8 .meet-card .verb-from { font-size: .62rem; letter-spacing: 0; }

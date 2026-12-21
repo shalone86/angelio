@@ -9,7 +9,7 @@ const PAIRS = [ // longest first; the first word's case is kept for each word
   ["Father Abbot", "Mother Abbess"],
   ["brothers", "sisters"], ["brother", "sister"], ["monks", "nuns"], ["monk", "nun"], ["monastery", "convent"],
 ];
-const ABBOT = /\b(?<!visiting )(abbot)\b/gi;
+const ABBOT = /\b(abbot)\b/gi; // (not after "visiting ": checked in houseWords, no lookbehind for old Safari)
 
 const cased = (from, to) => (from === from.toUpperCase() && from.length > 1 ? to.toUpperCase() : from[0] === from[0].toUpperCase() ? to[0].toUpperCase() + to.slice(1) : to);
 const caseWords = (from, to) => { // "Father Abbot" → "Mother Abbess": word by word
@@ -23,7 +23,7 @@ export function houseWords(text, sisters) {
   const one = /\bbrother\b/i.test(text); // (one brother: "wait for him" is her; "the brothers … welcome him" is the bishop)
   let s = String(text);
   for (const [from, to] of PAIRS) s = s.replace(new RegExp(`\\b${from}\\b`, "gi"), (m) => (from.includes(" ") ? caseWords(m, to) : cased(m, to)));
-  s = s.replace(ABBOT, (m) => cased(m, "abbess"));
+  s = s.replace(ABBOT, (m, _, at, all) => (all.slice(Math.max(0, at - 9), at).toLowerCase() === "visiting " ? m : cased(m, "abbess")));
   if (one) s = s.replace(/\b(him|he|his)\b/gi, (m) => cased(m, { him: "her", he: "she", his: "her" }[m.toLowerCase()]));
   return s;
 }

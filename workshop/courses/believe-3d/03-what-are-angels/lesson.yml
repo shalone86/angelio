@@ -1,0 +1,284 @@
+# The third "What We Believe" lesson, a 3D click-along (Dec 20, 2026). Home base is the classroom; it cuts away to three
+# scenes: Gabriel with Mary at Nazareth, the angels praising God in heaven, a child asleep with a guardian angel.
+# It takes the place of five old videos (angels, cherubim, seraphim, the orders of angels, evil angels). No intro or
+# outro. Computer voice. There is no Saint Michael model yet: his haloed angel stands in for him (told him, Dec 20).
+title: What Are Angels?
+slug: what-are-angels
+status: reviewed
+course: believe-3d
+number: 3
+excerpt: >-
+  Angels are spirits God made to serve him, bring his messages, praise him, and watch over us. For kids.
+replaces: [what-are-angels, what-are-cherubim, what-are-seraphim, what-is-the-order-and-number-of-angels, what-are-evil-angels]
+kits: [believe, after-christmas, places-bible, places-world]
+kicker: What We Believe · Lesson 3
+voice:
+  speaker: "qwen:storyteller"
+  speed: 0.9
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#16306a", "#3a62b8", "#8fb8ee"]
+  cam: [0.3, 0.26, 1.0]
+  hero:
+    - { figure: angel-halo-pray, size: 1.0, pos: [-0.85, 0, 0], face: 0.3, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { figure: gabriel-idle, size: 1.0, pos: [0.05, 0, 0.1], face: 0, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#e2b085" } }
+    - { figure: angel-halo-pray, size: 1.0, pos: [0.9, 0, 0], face: -0.3, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a" } }
+
+stage:
+  set: classroom
+  cast:
+    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
+    s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
+    wangel: { body: woman, figure: angel-halo-pray, mark: window-out, hidden: true, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+    s2:  { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, title: "Angels" }
+    globe: { kit: globe, mark: table }
+  touch: [[sleeper, the bed]]
+  away:
+    nazareth:
+      set: nazareth-home
+      cast:
+        gabriel: { body: woman, figure: gabriel-orans, mark: angel, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        mary:    { body: woman, figure: mary-idle, mark: mary, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+    heaven:
+      set: heaven
+      cast:
+        michael: { body: woman, figure: angel-halo-pray, mark: center, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085" } }
+        a1: { body: woman, figure: angel-halo-pray, mark: saint-l1, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        a2: { body: woman, figure: angel-halo-pray, mark: saint-l2, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a" } }
+        a3: { body: woman, figure: angel-halo-pray, mark: saint-l3, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#e2b085" } }
+        a4: { body: woman, figure: angel-halo-pray, mark: saint-r1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#b07a4a" } }
+        a5: { body: woman, figure: angel-halo-pray, mark: saint-r2, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0" } }
+        a6: { body: woman, figure: angel-halo-pray, mark: saint-r3, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#8a5a3a" } }
+        seraph-l: { body: woman, figure: angel-halo-pray, mark: angel-l, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        seraph-r: { body: woman, figure: angel-halo-pray, mark: angel-r, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c68c5a" } }
+    bedroom:
+      set: family-bedroom
+      night: true
+      cast:
+        sleeper:  { body: child, figure: child-asleep, mark: bed, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#7fb0e0", shoes: "#7fb0e0" } }
+        guardian: { body: woman, figure: angel-halo-pray, mark: bedside-2, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. What angels are
+  - id: lead-1
+    say: God made everything we can see. And he made things we cannot see, too. He made the angels! What is an angel? The Catechism tells us.
+    cues:
+      - { at: 0, camera: host, card: none, dad: wave }
+      - { at: The Catechism, dad: point }
+
+  - id: quote-1
+    say: With their whole beings the angels are servants and messengers of God.
+    quote: { cite: Catechism 329, highlight: servants and messengers of God }
+    cues:
+      - { at: 0, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Angels are spirits. They have no bodies like we do, so most of the time we cannot see them. But they are real.
+      They are very smart and very strong, and they never die. Everything an angel does, it does for God.
+    cues:
+      - { at: But they are real, camera: window, show: wangel, kid: { head: up-left } }
+      - { at: Everything an angel, camera: wide, kid: { head: ahead } }
+
+  - id: what
+    say: So what are angels? God's servants and messengers, little gods, or people with wings?
+    ask:
+      choose:
+        - { text: God's servants and messengers, say: God's servants and messengers }
+        - { text: Little gods, say: little gods }
+        - { text: People with wings, say: people with wings }
+      answer: 1
+      recap: { say: "What are angels? God's servants and messengers, little gods, or people with wings?", q: "What are angels?" }
+    cues:
+      - { at: 0, hide: wangel }
+
+  # 2. Messengers: Gabriel and Mary
+  - id: lead-2
+    say: God's servants and messengers! The word angel even means messenger. An Eastern Catholic catechism says
+    cues:
+      - { at: 0, dad: point }
+
+  - id: quote-2
+    say: Angels manifest the presence of God in the world, announcing to human beings the will of God.
+    quote: { cite: Christ – Our Pascha 117, highlight: announcing to human beings the will of God }
+    cues:
+      - { at: 0, go: nazareth, camera: wide, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      One day God sent the angel Gabriel to a town called Nazareth, to a young woman named Mary. Gabriel told her that
+      she would be the Mother of Jesus, the Son of God. And Mary said yes! It was the most important message ever.
+    cues:
+      - { at: Gabriel told her, mary: { head: right } }
+      - { at: And Mary said yes, camera: yes, mary: pray }
+
+  - id: who
+    say: Which angel brought God's message to Mary? Gabriel, Michael, or Raphael?
+    ask:
+      choose:
+        - { text: Gabriel, say: Gabriel }
+        - { text: Michael, say: Michael }
+        - { text: Raphael, say: Raphael }
+      answer: 1
+      recap: { say: "Which angel brought God's message to Mary? Gabriel, Michael, or Raphael?", q: "Which angel brought God's message to Mary?" }
+    cues:
+      - { at: 0, go: home, camera: wide }
+
+  # 3. Angels praise God
+  - id: lead-3
+    say: Gabriel! But the angels' favorite thing to do is to praise God. There are more angels than we can count, and they never stop singing. The Catechism says
+    cues:
+      - { at: 0, dad: point }
+
+  - id: quote-3
+    say: In her liturgy, the Church joins with the angels to adore the thrice-holy God.
+    quote: { cite: Catechism 335, highlight: joins with the angels }
+    cues:
+      - { at: 0, go: heaven, camera: wide, card: quote, light: heaven.glory }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      In heaven the angels stand around God and sing, Holy, holy, holy! The angels closest to him are called seraphim
+      and cherubim. And here is something wonderful. When we go to church, we sing Holy, holy, holy too. We are singing
+      together with the angels!
+    cues:
+      - { at: 0, camera: saints }
+      - { at: The angels closest, camera: wide }
+
+  - id: sing
+    say: What do the angels sing to God? Holy, holy, holy. Happy birthday. Or row, row, row your boat?
+    ask:
+      choose:
+        - { text: "Holy, holy, holy", say: "Holy, holy, holy" }
+        - { text: Happy birthday, say: Happy birthday }
+        - { text: "Row, row, row your boat", say: "row, row, row your boat" }
+      answer: 1
+      recap: { say: "What do the angels sing to God? Holy, holy, holy. Happy birthday. Or row, row, row your boat?", q: "What do the angels sing to God?" }
+    cues: []
+
+  # 4. Some angels said no; Michael stayed faithful
+  - id: lead-4
+    say: Holy, holy, holy! Now, God made every angel good. But long ago, some angels chose to turn away from God. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand }
+
+  - id: quote-4
+    say: The devil and the other demons were indeed created naturally good by God, but they became evil by their own doing.
+    quote: { cite: Catechism 391, highlight: created naturally good by God }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      Those angels were proud. They wanted to be as great as God. But the good angels stayed with God, and their leader
+      was the archangel Michael. His name means, Who is like God? No one is like God! We do not need to be afraid,
+      because God is stronger than every bad angel, and Michael and the good angels are on our side.
+    cues:
+      - { at: But the good angels, go: heaven, camera: saints, light: heaven.glory }
+
+  # 5. Guardian angels
+  - id: lead-5
+    say: And here is the best part. God gave one of his angels to you! The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: point, kid: { head: up-left } }
+
+  - id: quote-5
+    say: Beside each believer stands an angel as protector and shepherd leading him to life.
+    quote: { cite: Catechism 336, highlight: an angel as protector and shepherd }
+    cues:
+      - { at: 0, go: bedroom, camera: wide, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-5
+    say: >-
+      This is your guardian angel. Your angel stays beside you all day and all night, watches over you, and prays for
+      you. You can talk to your guardian angel any time. Angel of God, my guardian dear, be at my side today!
+    cues:
+      - { at: 0, camera: bed, guardian: { head: down } }
+
+  - id: teach
+    say: >-
+      Now you're the teacher! Your class wants to know about angels. Which sentence goes on the board? Angels are
+      spirits who serve God. Angels are people who died. Or angels are little gods?
+    ask:
+      choose:
+        - { text: Angels are spirits who serve God., say: spirits who serve God }
+        - { text: Angels are people who died., say: people who died }
+        - { text: Angels are little gods., say: little gods }
+      answer: 1
+      write: board
+      hold: 4.4
+      then: { kid: reach, s1: wave, s2: wave }
+      recap:
+        say: True or false? People turn into angels when they die.
+        q: "True or false? People turn into angels when they die."
+        choose: ["True", "False"]
+        answer: 2
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], dad: { walk: host-aside }, kid: { head: ahead } }
+      - { at: Your class, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board }
+
+  - id: taught
+    say: Your class learned it! Angels are spirits who serve God. You're a great teacher.
+    cues:
+      - { at: 0, camera: class }
+
+  - id: remember
+    say: Let's remember! Four quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: stand }
+
+  - id: goodbye
+    say: Great remembering! Angels serve God, bring his messages, sing his praise, and watch over you. Say hello to your guardian angel today!
+    cues:
+      - { at: 0, camera: end, dad: wave }
+
+sources:
+  - { id: ccc, label: Catechism of the Catholic Church, url: "https://www.vatican.va/archive/ENG0015/__P1A.HTM" }
+  - { id: ccc-fall, label: Catechism of the Catholic Church, url: "https://www.vatican.va/archive/ENG0015/__P1C.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: Angels are spirits without bodies, servants and messengers of God.
+    in: [lead-1, quote-1, explain-1, what, teach, taught]
+    quotes:
+      - { from: ccc, cite: CCC 329, text: "With their whole beings the angels are servants and messengers of God." }
+      - { from: ccc, cite: CCC 330, text: "As purely spiritual creatures angels have intelligence and will: they are personal and immortal creatures" }
+  - says: Angels bring God's messages; Gabriel was sent to Mary.
+    in: [lead-2, quote-2, explain-2, who]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 117, text: "angels manifest the presence of God in the world" }
+  - says: The angels praise God, and at the liturgy we join them.
+    in: [lead-3, quote-3, explain-3, sing]
+    quotes:
+      - { from: ccc, cite: CCC 335, text: "In her liturgy, the Church joins with the angels to adore the thrice-holy God." }
+      - { from: cop, cite: Christ – Our Pascha 116, text: "around you stand the Seraphim" }
+  - says: Some angels, made good, turned from God; Michael led the faithful angels.
+    in: [lead-4, quote-4, explain-4]
+    quotes:
+      - { from: ccc-fall, cite: CCC 391, text: "The devil and the other demons were indeed created naturally good by God, but they became evil by their own doing." }
+      - { from: cop, cite: Christ – Our Pascha 143, text: "The fall of the angels was a consequence of pride" }
+  - says: Each of us has a guardian angel.
+    in: [lead-5, quote-5, explain-5, goodbye]
+    quotes:
+      - { from: ccc, cite: CCC 336, text: "Beside each believer stands an angel as protector and shepherd leading him to life." }
+watch_id: what-are-angels

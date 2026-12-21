@@ -27,8 +27,10 @@ identical by `test/copies.test.js`.
 - Ushers (`public/js/ushers.js`, picked on the home page, saved on the device): the Usher; the Young Usher (two stars on
   Sunday Mass) walks 1.5× as fast but can't make anyone scoot; the Experienced Usher (two stars on the Divine Liturgy)
   gets people to scoot the most useful way as soon as he reaches the pew (`autoScoot`) but walks at 0.7×; the Respected
-  Usher (two stars on Christmas) moves even people with a 📌. Stand-ins until his usher-young / usher-old /
-  usher-respected models (Drawings page, "Mass Usher: people").
+  Usher (two stars on Christmas) moves even people with a 📌. Every usher has a model of their own (`usher-*`, woman, girl,
+  greeter, sacristan, choir; Hospitality is Procession's `crew-hospitality`): tools/char-variation.py, Drawings page "Mass Usher: people".
+  Their brass pin sits on the shoulder row of every frame, and each outfit's capes, epaulets, sashes, hats and veils come from
+  `outfit-pieces.js`: drawn on every frame in play and baked into the outfit pictures (`test/pins.test.js`).
 - The servers' candles glow and the censing priest's incense rises (both from Candle Rack). The Drawings page can
   download the game's pew as a .vox (Mass Usher: the church → Pew) to try his sitting people in it.
 - Points: 10 a person seated together; a split family scores less, and less again the farther apart its parts are

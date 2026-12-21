@@ -477,7 +477,7 @@ function genG2Polygons(rand) {
   ];
   return shuffle(POLYS, rand).slice(0, PER_LEVEL).map((p, i) => {
     if (i % 2 === 0) {
-      const foils = shuffle(POLYS.filter((x) => x.name !== p.name), rand).slice(0, 2).map((x) => x.name);
+      const foils = shuffle(POLYS.filter((x) => x.name !== p.name && !namesClash(x.name, p.name)), rand).slice(0, 2).map((x) => x.name);
       return {
         type: "choose", shape: p,
         prompt: "What is the name of this polygon?",
@@ -621,6 +621,12 @@ function genG3Quadrilaterals(rand) {
     { kind: "parallelogram", name: "Parallelogram", prop: "2 pairs of parallel sides without right angles" },
   ];
   const names = QUADS.map((q) => q.name);
+  // Wrong answers must be false for the shape: never a broader name that is also true (square = rectangle too).
+  const foilsFor = (name) => {
+    const pool = shuffle(names.filter((n) => n !== name && !namesClash(n, name)), rand);
+    for (const extra of shuffle(["Pentagon", "Hexagon", "Triangle"], rand)) if (pool.length < 2) pool.push(extra);
+    return pool.slice(0, 2);
+  };
   const order = shuffle(QUADS, rand);
   const items = [...order, pick(QUADS, rand)].slice(0, PER_LEVEL);
   const picSay = [
@@ -630,7 +636,7 @@ function genG3Quadrilaterals(rand) {
   ];
   return items.map((q, i) => {
     if (i < 4) {
-      const foils = shuffle(names.filter((n) => n !== q.name), rand).slice(0, 2);
+      const foils = foilsFor(q.name);
       return {
         type: "choose", shape: { kind: q.kind }, showDecor: true,
         prompt: "Name this quadrilateral from its marks and sides.",
@@ -641,7 +647,7 @@ function genG3Quadrilaterals(rand) {
         why: `That shape has ${q.prop} — it is a ${q.name}!`,
       };
     }
-    const foils = shuffle(names.filter((n) => n !== q.name), rand).slice(0, 2);
+    const foils = foilsFor(q.name);
     return {
       type: "choose",
       text: `Clue: ${q.prop.charAt(0).toUpperCase() + q.prop.slice(1)}.`,
@@ -943,6 +949,20 @@ const INTRO_PROTRACTOR = [
   { id: "supp", name: "180° Line Split", badge: "add to 180°", clue: "Two parts along a straight line add up to 180° (110° + 70° = 180°).", say: "When a flat 180-degree line splits into two parts, subtract from 180 to find the missing part!", angle: { split: { total: 180, known: 110, showAnswer: true } } },
 ];
 
+// Names that are ALSO true of a shape (a square is a rectangle, a rhombus, a parallelogram...). Such a name is never
+// offered as a wrong answer next to the shape it describes (a child who picks it would be right, but marked wrong).
+const ALSO_TRUE = {
+  square: ["rectangle", "rhombus", "parallelogram", "quadrilateral"],
+  rectangle: ["parallelogram", "quadrilateral"],
+  rhombus: ["parallelogram", "quadrilateral"],
+  parallelogram: ["quadrilateral"],
+  trapezoid: ["quadrilateral"],
+};
+export const namesClash = (a, b) => {
+  const x = String(a).toLowerCase(), y = String(b).toLowerCase();
+  return (ALSO_TRUE[x] || []).includes(y) || (ALSO_TRUE[y] || []).includes(x);
+};
+
 function introQuestion(cards, card, askType, i, rand) {
   const visualPrompts = [
     (c) => `Tap the picture that shows a ${c.name}!`,
@@ -954,7 +974,7 @@ function introQuestion(cards, card, askType, i, rand) {
     "Look at the visual clues. What do we call this?",
     "Match this picture to its geometry name!",
   ];
-  const others = shuffle(cards.filter((x) => x.id !== card.id), rand).slice(0, 2);
+  const others = shuffle(cards.filter((x) => x.id !== card.id && !namesClash(x.name, card.name)), rand).slice(0, 2);
   const opts = shuffle([card, ...others], rand);
   const visualSpec = card.shape ? { shape: card.shape, showDecor: Boolean(card.showDecor), fold: card.fold, showSym: Boolean(card.showSym) }
     : card.lineKind ? { lineKind: card.lineKind }
@@ -1180,6 +1200,8 @@ const spinnerOf = (counts, caption) => ({ spinner: { sections: sectionsFrom(coun
 const fracKey = (n, d) => `${n / gcd(n, d)}/${d / gcd(n, d)}`;
 const fracSay = (c) => { const [n, d] = c.split("/").map(Number); return `${NW[n]} out of ${NW[d]}`; };
 const wordsOf = (counts) => Object.entries(counts).map(([c, k]) => `${NW[k]} ${c}`);
+// "nine green marbles and one yellow marble": each count gets its own singular/plural noun.
+const marbleText = (counts) => Object.entries(counts).map(([c, k]) => `${NW[k]} ${c} marble${k === 1 ? "" : "s"}`).join(" and ");
 
 const INTRO_CHANCE = [
   { id: "impossible", name: "Impossible", badge: "never happens", clue: "No chance at all. It can never happen.", say: "Impossible means it can never happen. You cannot pull a red marble from a bag that only has blue marbles.",
@@ -1224,8 +1246,8 @@ function genChanceIntro(rand) {
     const col = majority ? colA : colB, fav = counts[col], word = chanceWord(fav, tot);
     return {
       type: "choose", chance: bagOf(counts), chanceColor: col, hearChoices: true,
-      prompt: `A bag has ${wordsOf(counts).join(" and ")} marbles. Is pulling ${col} likely or unlikely?`,
-      say: `A bag has ${wordsOf(counts).join(" and ")} marbles. Is pulling a ${col} marble likely or unlikely?`,
+      prompt: `A bag has ${marbleText(counts)}. Is pulling ${col} likely or unlikely?`,
+      say: `A bag has ${marbleText(counts)}. Is pulling a ${col} marble likely or unlikely?`,
       choices: shuffle(["Likely", "Unlikely"], rand), answer: cap(word),
       hint: `Count the ${col} marbles. Are there a lot of them, or just a few?`,
       why: `${cap(NW[fav])} of the ${NW[tot]} marbles are ${col}, so pulling ${col} is ${word}.`,
@@ -1392,7 +1414,7 @@ function genChanceFraction(rand) {
   out.push(fracQuestion({
     chance: bagOf({ [c1]: a1, [c2]: t1 - a1 }), n: a1, d: t1, rand,
     prompt: `A bag has ${a1} ${c1} and ${t1 - a1} ${c2} marbles. What is the chance of pulling ${c1}?`,
-    say: `A bag has ${wordsOf({ [c1]: a1, [c2]: t1 - a1 }).join(" and ")} marbles. What is the chance of pulling ${c1}? Say how many ${c1} out of how many marbles.`,
+    say: `A bag has ${marbleText({ [c1]: a1, [c2]: t1 - a1 })}. What is the chance of pulling ${c1}? Say how many ${c1} out of how many marbles.`,
     hint: `Count the ${c1} marbles for the top number. Count all the marbles for the bottom number.`,
     why: `${cap(NW[a1])} out of ${NW[t1]} marbles are ${c1}, so the chance of ${c1} is ${NW[a1]} out of ${NW[t1]}.`,
   }));
@@ -1470,9 +1492,9 @@ export const LEVELS = [
   },
   {
     id: "k1-sides-corners", grade: 1, level: 1, title: "Sides & Corners", emoji: "🔷",
-    teach: "Count the <b>straight sides</b> and pointy <b>corners</b> around each shape. A smooth circle has <b>0</b>!",
-    say: "Count every straight side and pointy corner around each shape. Circles have zero straight sides and zero corners!",
-    example: `<div class="ex-line">Triangle: <b>3</b> sides · Square: <b>4</b> · Hexagon: <b>6</b></div>`,
+    teach: "Count the <b>straight sides</b> and pointy <b>corners</b> around each shape. A smooth circle has <b>0</b>! Some names tell the count: <b>pentagon</b> 5, <b>hexagon</b> 6, <b>octagon</b> 8.",
+    say: "Count every straight side and pointy corner around each shape. Circles have zero straight sides and zero corners! A pentagon has five sides, a hexagon has six, and an octagon has eight.",
+    example: `<div class="ex-line">Triangle: <b>3</b> sides · Square: <b>4</b> · ⬠ Pentagon: <b>5</b> · ⬡ Hexagon: <b>6</b> · 🛑 Octagon: <b>8</b></div>`,
     gen: genK1SidesCorners,
   },
   // Grades K–1 · Level 2
@@ -1530,8 +1552,8 @@ export const LEVELS = [
   },
   {
     id: "g2-mirror-grid", grade: 2, level: 2, title: "Mirror Grid", emoji: "🪞",
-    teach: "Reflect the colored tiles across the dashed <b>mirror line</b>: near squares stay near the mirror, and far squares stay far!",
-    say: "Paint the matching mirror reflection on the right side of the dashed line! Tap any square to toggle it on or off.",
+    teach: "A <b>reflection</b> is the mirror picture. Reflect the colored tiles across the dashed <b>mirror line</b>: near squares stay near the mirror, and far squares stay far!",
+    say: "A reflection is the mirror picture. Paint the matching mirror reflection on the right side of the dashed line! Tap any square to toggle it on or off.",
     example: `<div class="ex-line">Left edge ↔ Right edge · Middle ↔ Middle</div>`,
     gen: genG2MirrorGrid,
   },
@@ -1548,8 +1570,8 @@ export const LEVELS = [
   {
     id: "g3-lines-intro", grade: 3, level: 1, title: "Meet Lines & Rays", emoji: "🔎",
     introCards: INTRO_LINES,
-    teach: "Tap each geometry card to learn <b>Points, Segments, Rays, Lines, Parallel, Intersecting,</b> and <b>Perpendicular Lines</b>.",
-    say: "Let's meet points, segments, rays, and lines before we practice! Tap each card to see the dots and arrows and hear what they mean.",
+    teach: "Tap each geometry card to learn <b>Points, Segments, Rays, Lines, Parallel, Intersecting,</b> and <b>Perpendicular Lines</b>. Perpendicular lines make a square corner of <b>90°</b>. The ° means <b>degrees</b>.",
+    say: "Let's meet points, segments, rays, and lines before we practice! Tap each card to see the dots and arrows and hear what they mean. Perpendicular lines make a square corner of 90 degrees.",
     example: `<div class="ex-line">• Point · •—• Segment · •→ Ray · ↔ Line</div>`,
     gen: (rand) => genIntroMatch(INTRO_LINES, rand),
   },
@@ -1563,8 +1585,8 @@ export const LEVELS = [
   {
     id: "g3-angles-intro", grade: 3, level: 1, title: "Meet Angles", emoji: "🔎",
     introCards: INTRO_ANGLES,
-    teach: "Explore <b>Right (90°)</b>, <b>Acute (&lt; 90°)</b>, <b>Obtuse (&gt; 90°)</b>, and <b>Straight (180°)</b> angles before quizzing!",
-    say: "Let's meet the four angle types! Tap each angle card to see how wide it opens and hear its name.",
+    teach: "Explore <b>Right (90°)</b>, <b>Acute (&lt; 90°)</b>, <b>Obtuse (&gt; 90°)</b>, and <b>Straight (180°)</b> angles before quizzing! The ° means <b>degrees</b>, how wide an angle opens: a square corner is 90°. <b>&lt;</b> means smaller than, and <b>&gt;</b> means bigger than.",
+    say: "Let's meet the four angle types! Tap each angle card to see how wide it opens and hear its name. Degrees tell how wide an angle opens. A square corner is 90 degrees. The sign that points left means smaller than, and the sign that points right means bigger than.",
     example: `<div class="ex-line">Acute &lt; 90° · Right = 90° · Obtuse &gt; 90° · Straight = 180°</div>`,
     gen: (rand) => genIntroMatch(INTRO_ANGLES, rand),
   },
@@ -1594,8 +1616,8 @@ export const LEVELS = [
   {
     id: "g3-symmetry-intro", grade: 3, level: 2, title: "Meet Lines of Symmetry", emoji: "🔎",
     introCards: INTRO_SYMMETRY,
-    teach: "A <b>line of symmetry</b> is a fold where both halves match. Some shapes have <b>many</b>, some <b>one</b>, and some have <b>none</b>!",
-    say: "Let's meet lines of symmetry! Tap each shape to see its fold lines. Some shapes fold many ways, and a parallelogram has none.",
+    teach: "A <b>line of symmetry</b> is a fold where both halves match. Some shapes have <b>many</b>, some <b>one</b>, and some have <b>none</b>! A <b>regular</b> shape has all its sides and angles equal.",
+    say: "Let's meet lines of symmetry! Tap each shape to see its fold lines. Some shapes fold many ways, and a parallelogram has none. A regular shape has all its sides and angles equal.",
     example: `<div class="ex-line">Square 4 · Rectangle 2 · Triangle 3 · Parallelogram 0</div>`,
     gen: genSymmetryIntro,
   },

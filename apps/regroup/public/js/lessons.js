@@ -3,6 +3,7 @@
 
 import { PLACES, WORLDS, count, exampleFor, zeroExampleFor, hasZeroDemo, plan, digits, placesFor, fmtProb, meetTasks } from "./math.js";
 import { spoken } from "./spoken.js";
+import { pairsHtml } from "./sense12.js";
 import { placeDigits, placeClass, placeInfo, splitNum, fmtN, words, expandedParts } from "./sense.js";
 
 const c = (i, text) => `<b class="c${i}">${text}</b>`; // text in a place's color
@@ -70,7 +71,7 @@ function subCard(stage, w) {
   return {
     emoji: w.emoji,
     title: "Taking away with a trade",
-    rule: `Take away one lane at a time, starting with the ${c(0, name(0))}. If there aren't enough, trade 1 from the next lane for 10. It moves <b>right ➡</b>.`,
+    rule: `Take away one lane at a time, starting with the ${c(0, name(0))}. If there aren't enough, trade 1 from the next lane for 10. It moves <b>right ➡</b>.${z ? " A <b>0</b> has nothing to give, so the trade <b>passes along</b>." : ""}`,
     exampleHtml: `
       <p class="lesson-problem">${colored(ex.a, P, ex)} − ${colored(ex.b, P, ex)}</p>
       ${step(`${c(i, `${col.top} − ${col.bot}`)}? Not enough ${c(i, name(i))}!`)}
@@ -110,8 +111,10 @@ function kindCard(stage, w) {
         exampleHtml: `
           ${step(`10 ${c(L, name(L))} → 1 ${c(L + 1, one(L + 1))} ⬅ <span class="muted">(trade)</span>`)}
           ${step(`1 ${c(L + 1, one(L + 1))} → 10 ${c(L, name(L))} ➡ <span class="muted">(break)</span>`)}
-          ${dec ? step(`Like 10 pennies = 1 dime, and 10 dimes = 1 dollar!`) : ""}`,
-        voice: `Ten ${name(L)} can trade for one ${one(L + 1)}, and it moves to the left. And one ${one(L + 1)} can break into ten ${name(L)}, and they move to the right. The number stays the same!${dec ? " It's like ten pennies make a dime, and ten dimes make a dollar." : ""} Let's try it on the mat.`,
+          ${dec ? step(`Like 10 pennies = 1 dime, and 10 dimes = 1 dollar!`) : ""}
+          ${dec ? step(`The dot is the <b>decimal point</b>. Ones are on its left. Then come <b>tenths</b> (1 of 10 equal parts of a whole) and <b>hundredths</b> (1 of 100).`) : ""}
+          ${stage.world === 1 ? step(`A <b>lane</b> is one column on the mat. A <b>digit</b> is one number in a lane. The <b>sign</b>, + or −, says what to do.`) : ""}`,
+        voice: `Ten ${name(L)} can trade for one ${one(L + 1)}, and it moves to the left. And one ${one(L + 1)} can break into ten ${name(L)}, and they move to the right. The number stays the same!${dec ? " It's like ten pennies make a dime, and ten dimes make a dollar. The dot is the decimal point. The ones are on its left. Then come the tenths, which is one of ten equal parts of a whole, and the hundredths, which is one of a hundred." : ""}${stage.world === 1 ? " A lane is one column on the mat. A digit is one number in a lane. The sign, plus or minus, says what to do." : ""} Let's try it on the mat.`,
       };
     }
     case "warm":
@@ -220,6 +223,35 @@ const pname = (i) => pc(i, placeInfo(i).name);
 const exp = (x) => expandedParts(x).map((p) => pc(p.place, fmtN(p.value))).join(" + ");
 
 const SENSE_CARDS = {
+  "sense-cmp2": () => ({
+    title: "Meet Greater & Less",
+    rule: `Look at the <b>${pname(1)}</b> first: more tens is the bigger number. If the tens are the same, look at the ${pname(0)}. <b>&gt;</b> is greater than, <b>&lt;</b> is less than, <b>=</b> is the same. The open side faces the bigger number.`,
+    exampleHtml: `
+      <p class="lesson-problem">${num(47)} ? ${num(52)}</p>
+      ${step(`The ${pname(1)} decide: ${pc(1, "4 tens")} &lt; ${pc(1, "5 tens")}`)}
+      ${step(`${num(47)} &lt; ${num(52)} ✅`)}`,
+    voice: "Look at the tens first. More tens is the bigger number. If the tens are the same, look at the ones. For example, 47 and 52: 4 tens is less than 5 tens, so 47 is less than 52. The open side of the sign faces the bigger number. And the equal sign means they are the same.",
+  }),
+  "sense-cmp3": () => ({
+    title: "Meet Greater & Less: Hundreds",
+    rule: `Start with the <b>${pname(2)}</b>. If they are the same, look at the ${pname(1)}, then the ${pname(0)}. The first place that's different decides.`,
+    exampleHtml: `
+      <p class="lesson-problem">${num(364)} ? ${num(349)}</p>
+      ${step(`Same ${pname(2)}: 3 and 3.`)}
+      ${step(`The ${pname(1)} decide: ${pc(1, "6 tens")} &gt; ${pc(1, "4 tens")}`)}
+      ${step(`${num(364)} &gt; ${num(349)} ✅`)}`,
+    voice: "Start with the hundreds. If they are the same, look at the tens, then the ones. The first place that's different decides. For example, 364 and 349 have the same hundreds. The tens decide: 6 tens is more than 4 tens, so 364 is greater than 349.",
+  }),
+  "sense-evenodd": () => ({
+    title: "Meet Even & Odd",
+    rule: `<b>Even</b>: dots make pairs with <b>none left over</b>. <b>Odd</b>: <b>one is left over</b>. Look at the ${pname(0)} digit: 0, 2, 4, 6 and 8 are even. 1, 3, 5, 7 and 9 are odd.`,
+    exampleHtml: `
+      <div class="lesson-pairs">${pairsHtml(6)}${pairsHtml(7)}</div>
+      ${step(`6 is <b>even</b>: 3 pairs, none left over.`)}
+      ${step(`7 is <b>odd</b>: 3 pairs and 1 left over.`)}
+      ${step(`${num(38)} ends in ${pc(0, "8")}: even. ${num(45)} ends in ${pc(0, "5")}: odd.`)}`,
+    voice: "A number is even if you can make pairs with none left over. It is odd if one is left over. Six dots make three pairs, so 6 is even. Seven dots make three pairs and one left over, so 7 is odd. Just look at the ones digit. 0, 2, 4, 6 and 8 are even. 1, 3, 5, 7 and 9 are odd. So 38 is even, and 45 is odd.",
+  }),
   "sense-6": () => ({
     title: "Meet Big Numbers",
     rule: `After the ${pname(3)} come the ${pname(4)} and the ${pname(5)}. A <b>comma</b> marks the thousands: say the part before it, then <b>thousand</b>.`,
@@ -250,12 +282,12 @@ const SENSE_CARDS = {
   }),
   "sense-dec": () => ({
     title: "Meet Decimal Places",
-    rule: `After the <b>point</b> come the ${pname(-1)}, ${pname(-2)} and ${pname(-3)}. Say the whole number, then <b>and</b>, then the part after the point and the last place's name.`,
+    rule: `After the <b>point</b> come the ${pname(-1)}, ${pname(-2)} and ${pname(-3)}. Say the whole number, then <b>and</b>, then the part after the point and the last place's name. A zero at the end of a decimal doesn't change it: ${num("0.5")} = ${num("0.50")}.`,
     exampleHtml: `
       <p class="lesson-problem">${num("3.475")}</p>
       ${step(exp("3.475"))}
       ${step(`${pc(0, "three")} and ${pc(-1, "four hundred")} ${pc(-2, "seventy")}${pc(-3, "-five thousandths")}`)}`,
-    voice: "After the point come the tenths, the hundredths and the thousandths. Look at this number: 3, then the point, then 4, 7, 5. It's 3, plus 4 tenths, plus 7 hundredths, plus 5 thousandths. We say it: three and four hundred seventy-five thousandths.",
+    voice: "After the point come the tenths, the hundredths and the thousandths. Look at this number: 3, then the point, then 4, 7, 5. It's 3, plus 4 tenths, plus 7 hundredths, plus 5 thousandths. We say it: three and four hundred seventy-five thousandths. A zero at the end of a decimal doesn't change it. Five tenths is the same as fifty hundredths.",
   }),
   "sense-dcmp": () => ({
     title: "Line up the points",
@@ -288,11 +320,11 @@ export function senseIntro(level) {
   return {
     emoji: level.emoji,
     title: "Every digit has a place",
-    rule: `Each digit's <b>place</b> tells what it's worth: ${parts.map(({ i }) => c(i, PLACES[i].name)).join(", ")}.`,
+    rule: `Each digit's <b>place</b> tells what it's worth: ${parts.map(({ i }) => c(i, PLACES[i].name)).join(", ")}. Showing each part, ${parts.map(({ d, i }) => d * 10 ** i).join(" + ")}, is called <b>expanded form</b>.`,
     exampleHtml: `
       <p class="lesson-problem">${colored(n, P)}</p>
       ${step(parts.map(({ d, i }) => c(i, d * 10 ** i)).join(" + "))}
       ${step(words)}`,
-    voice: `Each digit's place tells what it's worth. ${n} is ${parts.map(({ d, i }) => d * 10 ** i).join(" plus ")}. We say it: ${words}.`,
+    voice: `Each digit's place tells what it's worth. ${n} is ${parts.map(({ d, i }) => d * 10 ** i).join(" plus ")}. That is called expanded form. We say it: ${words}.`,
   };
 }

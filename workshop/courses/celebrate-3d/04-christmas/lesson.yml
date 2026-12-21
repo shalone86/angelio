@@ -13,7 +13,8 @@ watch_id: what-is-christmas-3d             # its own place in Watch & Sing; `rep
 kits: [christmas, east]                    # Bethlehem and the Holy Eve room (christmas), the church (east)
 kicker: How We Celebrate · Christmas
 voice:                        # Cloudflare's Aura-2 voice, as on the website (his pick, Dec 16: Helena for a woman teacher)
-  speaker: helena
+  speaker: "qwen:presenter-woman"   # his pick, Dec 19: the Warm woman, local Qwen (was Aura Helena)
+  respell: { myrrh: murr }   # the plain spelling came out as "mirth"
 music: { song: adeste, volume: 0.08 }   # O Come, All Ye Faithful (three/music.js), under the voice; volume: his knob (he picked 8%, Dec 16)
 thumb:
   bg: ["#0e4038", "#1c7864", "#299e7e"]
@@ -59,13 +60,16 @@ stage:
         donkey: { kit: donkey, mark: donkey }
     eve:
       set: holy-eve
+      table: 2.4   # his note, Dec 19: a big family, different in every video. Here: Mom, Dad, four kids (two of them teens)
       cast:
-        dad-eve: { body: man-beard, figure: man-beard-idle, mark: dad, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
-        mom-eve: { body: woman, figure: woman-idle, mark: mom, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a2a3a", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        kid-eve: { body: child, figure: child-idle, mark: kid, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#2f8a4a", shoes: "#3a2a20" } }
-        sis-eve: { body: child-girl, figure: child-girl-idle, mark: sis, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0b632", shoes: "#3a2a20" } }
+        dad-eve: { body: man-beard, figure: man-beard-idle, mark: dad-seat, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" }, pose: sit }
+        mom-eve: { body: woman, figure: woman-idle, mark: mom-seat, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#8a2a3a", belt: "#4a2c1a", shoes: "#3a2a20" }, pose: sit }
+        kid-eve: { body: child, figure: child-idle, mark: back-1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#2f8a4a", shoes: "#3a2a20" }, pose: sit }
+        sis-eve: { body: child-girl, figure: child-girl-idle, mark: back-4, bow: "#c0262d", look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#f0b632", shoes: "#3a2a20" }, pose: sit }
+        teen-eve: { body: man, figure: man-idle, mark: end-l, pose: sit, size: 0.9, streaks: 2, look: { hair: "#4a2c16", eyes: "#2a1a10", skin: "#e8b890", shirt: "#7a2f3a", belt: "#4a2c1a", shoes: "#3a2a20" } }   # a teen: the grown-up's model, a little smaller
+        big-sis-eve: { body: woman, figure: woman-idle, mark: end-r, pose: sit, size: 0.88, streaks: 3, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f6a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }   # a teen: the grown-up's model, a little smaller
       props:
-        table: { kit: holy-eve-table, mark: table }
+        table: { kit: holy-eve-table, mark: table, len: 2.4 }
         eve-icon: { kit: picture-frame, mark: icon, image: nativity, w: 0.42, h: 0.54 }   # a real icon in the icon corner (his note)
     church:
       set: byzantine-church
@@ -78,8 +82,8 @@ stage:
         # the Divine Liturgy (his note): servers with ripidia, and more of the parish
         server-l: { body: east-server, figure: east-server-ripidion-idle, mark: server-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
         server-r: { body: east-server, figure: east-server-ripidion-idle, mark: server-r, look: { hair: "#c08a4a", eyes: "#2a1a10", skin: "#e8b890" } }
-        gma-ch:   { body: grandmother, figure: grandmother-idle, mark: row1-b, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
-        gpa-ch:   { body: grandfather, figure: grandfather-idle, mark: row1-a, look: { eyes: "#2a1a10", skin: "#e8c0a0" } }
+        gma-ch:   { body: grandmother, figure: grandmother-idle, mark: row1-b, look: { eyes: "#2a1a10", skin: "#e8c0a0", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        gpa-ch:   { body: grandfather, figure: grandfather-idle, mark: row1-a, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }   # a shirt of his own (his note, Dec 19: it was the bare marker color)
         man-ch:   { body: man, figure: man-idle, mark: row2-d, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#4a4a5a", belt: "#2a2020", shoes: "#2a2020" } }
         woman-ch: { body: woman, figure: woman-idle, mark: row2-a, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
         girl-ch:  { body: child-girl, figure: child-girl-idle, mark: row2-b, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#c04a7a", shoes: "#2a2020" } }
@@ -125,13 +129,13 @@ sections:
     ask:
       choose: [Shepherds, Kings and queens, Soldiers]
       answer: 1
-      recap: { say: "Who were the first to see baby Jesus?" }
+      recap: { say: "Who were the first to see baby Jesus? Shepherds, kings and queens, or soldiers?", q: "Who were the first to see baby Jesus?" }
     cues:
       - { at: 0, camera: nativity }
 
   # 2. Everyone brings a gift (his draft)
   - id: gifts-lead
-    say: A Byzantine catechism tells us how all of creation welcomed baby Jesus.
+    say: An Eastern Catholic catechism tells us how all of creation welcomed baby Jesus.
     cues:
       - { at: 0, camera: wide, show: wiseman, wiseman: { walk: wiseman-visit } }
       - { at: end, wiseman: kneel }
@@ -234,7 +238,7 @@ sections:
       write: board
       hold: 4.4
       then: { kid: reach, s1: wave, s2: wave }
-      recap: { say: "What is Christmas?" }
+      recap: { say: "What is Christmas? God's Son was born as a baby for us, Jesus comes back at the end of time, or Christmas is only about presents?", q: "What is Christmas?" }
     cues:
       - { at: 0, go: home, camera: class, show: [board, s1, s2] }
       - { at: Which sentence, camera: board }

@@ -4,6 +4,7 @@
 
 import { numberToWords } from "./kit/speech.js";
 import { UPPER_WORLDS, UPPER_STAGES, makeUpperRaw, upperIntro } from "./upper.js";
+import { TABLE_STAGES_G2, TABLE_STAGES_G3, TABLE_IDS, makeTablesRaw, tablesIntro } from "./tables.js";
 
 export const QUESTIONS_PER_STAGE = 5;
 
@@ -182,6 +183,7 @@ export const STAGES = [
     mode: "ten-five",
     blurb: "Use Golden Ten-Bars for ×10, and take half of ×10 to solve ×5!",
   },
+  ...TABLE_STAGES_G2, // ×0, ×1 and ×3 (tables.js)
 
   // ── WORLD 3 (Grade 3) ──
   {
@@ -216,6 +218,7 @@ export const STAGES = [
     mode: "missing-factor",
     blurb: "Find the missing multiplier that completes the equation!",
   },
+  ...TABLE_STAGES_G3, // ×6, ×7, ×8, ×9, ×11, ×12 and the all-tables round (tables.js)
   {
     id: "g3-master-mix",
     world: 3,
@@ -821,7 +824,7 @@ function makeStageRaw(s, seed = 1, avoidKeys = []) {
     }
 
     case "mix": {
-      const worldStages = STAGES.filter((st) => st.mode !== "mix" && (!s.mixWorlds || s.mixWorlds.includes(st.world)));
+      const worldStages = STAGES.filter((st) => st.mode !== "mix" && (s.mixIds ? s.mixIds.includes(st.id) : (!s.mixWorlds || s.mixWorlds.includes(st.world))));
       const chosenStages = shuffle(worldStages, seed).slice(0, QUESTIONS_PER_STAGE);
       return chosenStages.map((sub, i) => {
         const subProblems = makeStage(sub, seed + i * 19, avoidKeys);
@@ -834,6 +837,7 @@ function makeStageRaw(s, seed = 1, avoidKeys = []) {
     }
 
     default:
+      if (s.mode === "tbl") return makeTablesRaw(s, seed, avoidKeys); // the times-table strategy levels (tables.js)
       return makeUpperRaw(s, seed, avoidKeys); // Grades 4 and 5 (upper.js); [] for anything else
   }
 }
@@ -855,6 +859,7 @@ export function lessonIntroFor(stage) {
 }
 
 function lessonIntroRaw(s) {
+  if (TABLE_IDS.has(s.id)) return { title: s.title, badgeHtml: s.emoji, ...tablesIntro(s) };
   switch (s.mode) {
     case "mirror-double":
       return {
@@ -1104,10 +1109,14 @@ function lessonIntroRaw(s) {
  */
 export function analyzeMathInput(raw) {
   const str = String(raw ?? "").trim();
+  // Never show a different problem from the one typed: anything outside the board's range is "can't show".
+  const cant = (message) => ({ kind: "error", message });
+  const inRange = (n, lo, hi) => Number.isInteger(n) && n >= lo && n <= hi;
   const mulMatch = str.match(/^(\d+)\s*[×✕*xX]\s*(\d+)$/);
   if (mulMatch) {
-    const a = Math.max(1, Math.min(20, Number(mulMatch[1])));
-    const b = Math.max(1, Math.min(20, Number(mulMatch[2])));
+    const a = Number(mulMatch[1]);
+    const b = Number(mulMatch[2]);
+    if (!inRange(a, 1, 20) || !inRange(b, 1, 20)) return cant("I can show times facts from 1 × 1 up to 20 × 20. Try a smaller one!");
     const product = a * b;
     const isEven = product % 2 === 0;
     return {
@@ -1143,9 +1152,11 @@ export function analyzeMathInput(raw) {
 
   const divMatch = str.match(/^(\d+)\s*[÷/]\s*(\d+)$/);
   if (divMatch) {
-    const total = Math.max(1, Math.min(200, Number(divMatch[1])));
-    const divisor = Math.max(1, Math.min(20, Number(divMatch[2])));
-    const quotient = Math.max(1, Math.floor(total / divisor));
+    const total = Number(divMatch[1]);
+    const divisor = Number(divMatch[2]);
+    if (divisor === 0) return cant("We can't share into 0 groups. Try a different number to divide by!");
+    if (!inRange(total, 1, 200) || !inRange(divisor, 1, 20)) return cant("I can share numbers from 1 to 200 into 1 to 20 groups. Try a smaller one!");
+    const quotient = Math.floor(total / divisor);
     const rem = total % divisor;
     const isEven = quotient % 2 === 0;
     const prod = divisor * quotient;
@@ -1172,7 +1183,7 @@ export function analyzeMathInput(raw) {
           `${quotient} × ${divisor} = ${prod}`,
           `${prod} ÷ ${divisor} = ${quotient}`,
           `${prod} ÷ ${quotient} = ${divisor}`,
-        ],
+        ].filter((e) => !e.includes("÷ 0 ")),
       },
       standardMul: `${divisor} × ${quotient} = ${prod}`,
       standardDiv: rem === 0 ? `${total} ÷ ${divisor} = ${quotient}` : `${total} ÷ ${divisor} = ${quotient} R${rem}`,
@@ -1183,8 +1194,9 @@ export function analyzeMathInput(raw) {
 
   const addMatch = str.match(/^(\d+)\s*\+\s*(\d+)$/);
   if (addMatch) {
-    const left = Math.max(1, Math.min(50, Number(addMatch[1])));
-    const right = Math.max(1, Math.min(50, Number(addMatch[2])));
+    const left = Number(addMatch[1]);
+    const right = Number(addMatch[2]);
+    if (!inRange(left, 1, 50) || !inRange(right, 1, 50)) return cant("I can add numbers from 1 to 50. Try a smaller one!");
     const sum = left + right;
     const isEven = sum % 2 === 0;
     return {
@@ -1215,8 +1227,11 @@ export function analyzeMathInput(raw) {
     };
   }
 
-  const baseNum = Number(str.replace(/[^0-9]/g, "")) || 6;
-  const n = Math.max(1, Math.min(100, baseNum));
+  if (!/^\d+$/.test(str)) {
+    return cant(str ? "I can only show whole numbers, or + × ÷ with whole numbers. Try something like 6 + 6!" : "Type a number or a sum, like 6 + 6!");
+  }
+  const n = Number(str);
+  if (!inRange(n, 1, 100)) return cant("I can show whole numbers from 1 to 100. Try a different one!");
   const dbl = n * 2;
   const dblDbl = n * 4;
   const isEven = n % 2 === 0;

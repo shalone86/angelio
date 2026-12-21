@@ -76,7 +76,7 @@ test("crew facing looks away (PI) when idle, walking ahead, or fixing, and faces
   const starter = g.obs[0];
   setTarget(g, starter.x, starter.z, starter.id);
   tick(g, 0.05);
-  assert.ok(Math.abs(Math.abs(g.crew.dir) - Math.PI) < 0.15, "faces away while running up to pothole");
+  assert.ok(Math.abs(Math.abs(g.crew.dir) - Math.PI) < 0.5, "faces up the road while running up to pothole (the helper starts beside the column now, so it angles in)");
 
   // Reaches right on top of the clicked item (distance === 0), stays facing away while riding/fixing, and finishes in one tap
   let fixedEv = null;
@@ -241,9 +241,9 @@ test("the runner bumps into the church instead of walking through it, and ends o
   g.crew.x = 2; g.crew.z = -1; outOfChurch(g); assert.equal(g.crew.z, CHURCH.front + CREW_R);
 });
 
-test("road obstacles idle when stopped, procession ignores sideways lane shift, and sacristan walk rate is capped", async () => {
+test("road obstacles idle when stopped, and the column's walk is beat-based", async () => {
   const fs = await import("node:fs");
-  const { MODELS, isObstacleWalking, idleSlugFor, capStepDelta } = await import("../public/js/road.js");
+  const { MODELS, isObstacleWalking, idleSlugFor } = await import("../public/js/road.js");
   assert.equal(isObstacleWalking({ kind: "person", targetX: 0, vx: 0 }), true);
   assert.equal(isObstacleWalking({ kind: "person", targetX: null, vx: 0, done: false }), false, "person stopped in road idles");
   assert.equal(isObstacleWalking({ kind: "person", targetX: null, vx: 18, done: true }), true, "person walking off road walks");
@@ -258,15 +258,9 @@ test("road obstacles idle when stopped, procession ignores sideways lane shift, 
     assert.ok(MODELS.includes(s), `MODELS includes ${s}`);
   }
 
-  // Sacristan (server-walk: cycleLen = 5.25) running 36 u/s at dt=1/60 without cap would step ~0.27/cycle/frame -> capped at 2.5 cycles/sec
-  const cycleLen = 5.25;
-  const capped = capStepDelta(36 * (1 / 60) / (1.12 * 2.8), 1 / 60, cycleLen, 2.5);
-  assert.ok(capped <= cycleLen * 2.5 * (1 / 60) + 1e-9);
-  assert.equal(capStepDelta(0.01, 1 / 60, cycleLen, 2.5), 0.01);
-
+  // (walk rhythm, the column's beat and its lean into a lane change: test/gait.test.js)
   const src = fs.readFileSync(new URL("../public/js/road.js", import.meta.url), "utf8");
-  assert.doesNotMatch(src, /pm\.step\(procGroup\.position\.x/);
-  assert.match(src, /pm\.step\(0,\s*procGroup\.position\.z/);
+  assert.doesNotMatch(src, /pm\.step\(/, "no distance-based stepping left: the column marches to a beat");
 });
 
 test("every unlockable advance crew has bespoke idle and walk slugs in road MODELS", async () => {

@@ -1,1757 +1,1733 @@
 {
- "speaker": "helena",
+ "speaker": "qwen:presenter-woman",
  "lines": {
   "lead": {
    "text": "Merry Christmas! Today we celebrate the day Jesus was born. The Catechism tells us where the King of the world was born.",
-   "key": "helena|1.0|Merry Christmas! Today we celebrate the day Jesus was born. The Catechism tells us where the King of the world was born.",
+   "key": "qwen:presenter-woman|1.0|Merry Christmas! Today we celebrate the day Jesus was born. The Catechism tells us where the King of the world was born.",
    "words": [
     [
-     0.267,
-     0.684,
+     0.413,
+     0.721,
      "Merry"
     ],
     [
-     0.711,
-     1.399,
+     0.741,
+     1.251,
      "Christmas!"
     ],
     [
-     1.871,
-     2.215,
+     2.248,
+     2.601,
      "Today"
     ],
     [
-     2.237,
-     2.397,
+     2.624,
+     2.788,
      "we"
     ],
     [
-     2.407,
-     2.997,
+     2.798,
+     3.404,
      "celebrate"
     ],
     [
-     3.035,
-     3.194,
+     3.443,
+     3.607,
      "the"
     ],
     [
-     3.205,
-     3.426,
+     3.617,
+     3.844,
      "day"
     ],
     [
-     3.44,
-     3.846,
+     3.859,
+     4.275,
      "Jesus"
     ],
     [
-     3.872,
-     4.093,
+     4.301,
+     4.529,
      "was"
     ],
     [
-     4.107,
-     4.39,
+     4.543,
+     4.833,
      "born."
     ],
     [
-     4.824,
-     4.982,
+     5.722,
+     5.864,
      "The"
     ],
     [
-     4.992,
-     5.635,
+     5.873,
+     6.454,
      "Catechism"
     ],
     [
-     5.676,
-     5.955,
+     6.491,
+     6.743,
      "tells"
     ],
     [
-     5.973,
-     6.131,
+     6.759,
+     6.901,
      "us"
     ],
     [
-     6.141,
-     6.359,
+     6.91,
+     7.108,
      "where"
     ],
     [
-     6.373,
-     6.531,
+     7.12,
+     7.263,
      "the"
     ],
     [
-     6.541,
-     6.76,
+     7.272,
+     7.469,
      "King"
     ],
     [
-     6.774,
-     6.932,
+     7.481,
+     7.624,
      "of"
     ],
     [
-     6.942,
-     7.099,
+     7.633,
+     7.775,
      "the"
     ],
     [
-     7.109,
-     7.389,
+     7.784,
+     8.036,
      "world"
     ],
     [
-     7.407,
-     7.625,
+     8.053,
+     8.25,
      "was"
     ],
     [
-     7.639,
-     7.918,
+     8.262,
+     8.514,
      "born."
     ]
    ],
-   "dur": 8.03
+   "dur": 8.63
   },
   "quote": {
    "text": "Jesus was born in a humble stable, into a poor family. Simple shepherds were the first witnesses to this event.",
-   "key": "helena|0.9|Jesus was born in a humble stable, into a poor family. Simple shepherds were the first witnesses to this event.",
+   "key": "qwen:presenter-woman|0.9|Jesus was born in a humble stable, into a poor family. Simple shepherds were the first witnesses to this event.",
    "words": [
     [
-     0.156,
-     0.516,
+     0.567,
+     0.964,
      "Jesus"
     ],
     [
-     0.539,
-     0.735,
+     0.989,
+     1.206,
      "was"
     ],
     [
-     0.747,
-     0.997,
+     1.22,
+     1.497,
      "born"
     ],
     [
-     1.013,
-     1.155,
+     1.514,
+     1.671,
      "in"
     ],
     [
-     1.164,
-     1.306,
+     1.681,
+     1.837,
      "a"
     ],
     [
-     1.315,
-     1.674,
+     1.847,
+     2.244,
      "humble"
     ],
     [
-     1.697,
-     2.11,
+     2.27,
+     2.727,
      "stable,"
     ],
     [
-     2.246,
-     2.566,
+     3.319,
+     3.625,
      "into"
     ],
     [
-     2.587,
-     2.767,
+     3.644,
+     3.817,
      "a"
     ],
     [
-     2.779,
-     3.029,
+     3.828,
+     4.067,
      "poor"
     ],
     [
-     3.045,
-     3.504,
+     4.082,
+     4.521,
      "family."
     ],
     [
-     3.985,
-     4.379,
+     5.055,
+     5.481,
      "Simple"
     ],
     [
-     4.404,
-     4.798,
+     5.508,
+     5.934,
      "shepherds"
     ],
     [
-     4.824,
-     4.979,
+     5.961,
+     6.128,
      "were"
     ],
     [
-     4.989,
-     5.144,
+     6.139,
+     6.307,
      "the"
     ],
     [
-     5.154,
-     5.428,
+     6.317,
+     6.614,
      "first"
     ],
     [
-     5.446,
-     5.959,
+     6.633,
+     7.188,
      "witnesses"
     ],
     [
-     5.992,
-     6.147,
+     7.223,
+     7.391,
      "to"
     ],
     [
-     6.157,
-     6.372,
+     7.402,
+     7.634,
      "this"
     ],
     [
-     6.386,
-     6.72,
+     7.649,
+     8.01,
      "event."
     ]
    ],
-   "dur": 6.87
+   "dur": 8.159
   },
   "explain": {
    "text": "God's Son could have been born in a palace. Instead he was born where animals lived, and the first visitors were shepherds from the fields. That shows us God loves the little and the poor, and he came for everyone.",
-   "key": "helena|1.0|God's Son could have been born in a palace. Instead he was born where animals lived, and the first visitors were shepherds from the fields. That shows us God loves the little and the poor, and he came for everyone.",
+   "key": "qwen:presenter-woman|1.0|God's Son could have been born in a palace. Instead he was born where animals lived, and the first visitors were shepherds from the fields. That shows us God loves the little and the poor, and he came for everyone.",
    "words": [
     [
-     0.349,
-     0.641,
+     0.706,
+     0.964,
      "God's"
     ],
     [
-     0.66,
-     0.889,
+     0.98,
+     1.182,
      "Son"
     ],
     [
-     0.903,
-     1.132,
+     1.195,
+     1.396,
      "could"
     ],
     [
-     1.147,
-     1.376,
+     1.409,
+     1.611,
      "have"
     ],
     [
-     1.39,
-     1.619,
+     1.624,
+     1.826,
      "been"
     ],
     [
-     1.634,
-     1.926,
+     1.838,
+     2.096,
      "born"
     ],
     [
-     1.945,
-     2.11,
+     2.113,
+     2.258,
      "in"
     ],
     [
-     2.121,
-     2.286,
+     2.267,
+     2.413,
      "a"
     ],
     [
-     2.297,
-     2.653,
+     2.422,
+     2.736,
      "palace."
     ],
     [
-     3.171,
-     3.637,
+     3.494,
+     3.875,
      "Instead"
     ],
     [
-     3.667,
-     3.85,
+     3.899,
+     4.049,
      "he"
     ],
     [
-     3.862,
-     4.116,
+     4.059,
+     4.266,
      "was"
     ],
     [
-     4.132,
-     4.457,
+     4.279,
+     4.545,
      "born"
     ],
     [
-     4.478,
-     4.732,
+     4.562,
+     4.769,
      "where"
     ],
     [
-     4.748,
-     5.285,
+     4.782,
+     5.221,
      "animals"
     ],
     [
-     5.319,
-     5.644,
+     5.249,
+     5.514,
      "lived,"
     ],
     [
-     6.044,
-     6.254,
+     5.88,
+     6.065,
      "and"
     ],
     [
-     6.268,
-     6.42,
+     6.076,
+     6.21,
      "the"
     ],
     [
-     6.43,
-     6.699,
+     6.218,
+     6.454,
      "first"
     ],
     [
-     6.717,
-     7.162,
+     6.469,
+     6.859,
      "visitors"
     ],
     [
-     7.19,
-     7.342,
+     6.884,
+     7.017,
      "were"
     ],
     [
-     7.352,
-     7.739,
+     7.026,
+     7.364,
      "shepherds"
     ],
     [
-     7.763,
-     8.033,
+     7.386,
+     7.622,
      "from"
     ],
     [
-     8.05,
-     8.202,
+     7.637,
+     7.77,
      "the"
     ],
     [
-     8.212,
-     8.54,
+     7.778,
+     8.066,
      "fields."
     ],
     [
-     9.01,
-     9.324,
+     9.09,
+     9.305,
      "That"
     ],
     [
-     9.344,
-     9.746,
+     9.319,
+     9.594,
      "shows"
     ],
     [
-     9.772,
-     9.998,
+     9.612,
+     9.767,
      "us"
     ],
     [
-     10.013,
-     10.327,
+     9.777,
+     9.992,
      "God"
     ],
     [
-     10.347,
-     10.749,
+     10.006,
+     10.281,
      "loves"
     ],
     [
-     10.774,
-     11.001,
+     10.299,
+     10.454,
      "the"
     ],
     [
-     11.016,
-     11.505,
+     10.464,
+     10.799,
      "little"
     ],
     [
-     11.536,
-     11.85,
+     10.821,
+     11.036,
      "and"
     ],
     [
-     11.87,
-     12.097,
+     11.05,
+     11.205,
      "the"
     ],
     [
-     12.111,
-     12.426,
+     11.215,
+     11.431,
      "poor,"
     ],
     [
-     12.776,
-     13.006,
+     11.949,
+     12.123,
      "and"
     ],
     [
-     13.021,
-     13.187,
+     12.134,
+     12.26,
      "he"
     ],
     [
-     13.197,
-     13.491,
+     12.268,
+     12.491,
      "came"
     ],
     [
-     13.51,
-     13.74,
+     12.505,
+     12.679,
      "for"
     ],
     [
-     13.755,
-     14.241,
+     12.691,
+     13.059,
      "everyone."
     ]
    ],
-   "dur": 14.31
+   "dur": 13.35
   },
   "shepherds": {
    "text": "So, who were the first to see baby Jesus? Shepherds, kings and queens, or soldiers?",
-   "key": "helena|1.0|So, who were the first to see baby Jesus? Shepherds, kings and queens, or soldiers?",
+   "key": "qwen:presenter-woman|1.0|So, who were the first to see baby Jesus? Shepherds, kings and queens, or soldiers?",
    "words": [
     [
-     0.308,
-     0.938,
+     0.487,
+     1.285,
      "So,"
     ],
     [
-     1.108,
-     1.27,
+     1.426,
+     1.534,
      "who"
     ],
     [
-     1.28,
-     1.442,
+     1.541,
+     1.649,
      "were"
     ],
     [
-     1.452,
-     1.614,
+     1.656,
+     1.764,
      "the"
     ],
     [
-     1.624,
-     1.91,
+     1.771,
+     1.962,
      "first"
     ],
     [
-     1.929,
-     2.09,
+     1.975,
+     2.083,
      "to"
     ],
     [
-     2.101,
-     2.262,
+     2.09,
+     2.198,
      "see"
     ],
     [
-     2.273,
-     2.621,
+     2.205,
+     2.437,
      "baby"
     ],
     [
-     2.643,
-     3.054,
+     2.452,
+     2.727,
      "Jesus?"
     ],
     [
-     3.598,
-     4.294,
+     3.673,
+     4.156,
      "Shepherds,"
     ],
     [
-     4.498,
-     4.922,
+     4.447,
+     4.714,
      "kings"
     ],
     [
-     4.949,
-     5.28,
+     4.731,
+     4.94,
      "and"
     ],
     [
-     5.301,
-     5.817,
+     4.953,
+     5.278,
      "queens,"
     ],
     [
-     6.264,
-     6.448,
+     5.398,
+     5.546,
      "or"
     ],
     [
-     6.46,
-     7.069,
+     5.556,
+     6.046,
      "soldiers?"
-    ]
-   ],
-   "dur": 7.19
-  },
-  "shepherds-recap": {
-   "text": "Who were the first to see baby Jesus?",
-   "key": "helena|1.0|Who were the first to see baby Jesus?",
-   "words": [
-    [
-     0.174,
-     0.36,
-     "Who"
-    ],
-    [
-     0.372,
-     0.557,
-     "were"
-    ],
-    [
-     0.569,
-     0.754,
-     "the"
-    ],
-    [
-     0.766,
-     1.094,
-     "first"
-    ],
-    [
-     1.115,
-     1.301,
-     "to"
-    ],
-    [
-     1.313,
-     1.498,
-     "see"
-    ],
-    [
-     1.51,
-     1.91,
-     "baby"
-    ],
-    [
-     1.935,
-     2.406,
-     "Jesus?"
-    ]
-   ],
-   "dur": 2.47
-  },
-  "gifts-lead": {
-   "text": "A Byzantine catechism tells us how all of creation welcomed baby Jesus.",
-   "key": "helena|1.0|A Byzantine catechism tells us how all of creation welcomed baby Jesus.",
-   "words": [
-    [
-     0.16,
-     0.318,
-     "A"
-    ],
-    [
-     0.328,
-     0.852,
-     "Byzantine"
-    ],
-    [
-     0.885,
-     1.531,
-     "catechism"
-    ],
-    [
-     1.572,
-     1.852,
-     "tells"
-    ],
-    [
-     1.87,
-     2.028,
-     "us"
-    ],
-    [
-     2.038,
-     2.258,
-     "how"
-    ],
-    [
-     2.272,
-     2.43,
-     "all"
-    ],
-    [
-     2.44,
-     2.598,
-     "of"
-    ],
-    [
-     2.608,
-     3.132,
-     "creation"
-    ],
-    [
-     3.166,
-     3.628,
-     "welcomed"
-    ],
-    [
-     3.658,
-     3.999,
-     "baby"
-    ],
-    [
-     4.021,
-     4.423,
-     "Jesus."
-    ]
-   ],
-   "dur": 4.55
-  },
-  "build": {
-   "text": "Everyone gave baby Jesus what they had. Let's bring their gifts! Put each one by the manger.",
-   "key": "helena|1.0|Everyone gave baby Jesus what they had. Let's bring their gifts! Put each one by the manger.",
-   "words": [
-    [
-     0.277,
-     0.723,
-     "Everyone"
-    ],
-    [
-     0.751,
-     1.021,
-     "gave"
-    ],
-    [
-     1.038,
-     1.367,
-     "baby"
-    ],
-    [
-     1.388,
-     1.775,
-     "Jesus"
-    ],
-    [
-     1.8,
-     2.011,
-     "what"
-    ],
-    [
-     2.024,
-     2.235,
-     "they"
-    ],
-    [
-     2.249,
-     2.46,
-     "had."
-    ],
-    [
-     3.157,
-     3.421,
-     "Let's"
-    ],
-    [
-     3.438,
-     3.701,
-     "bring"
-    ],
-    [
-     3.718,
-     3.925,
-     "their"
-    ],
-    [
-     3.938,
-     4.259,
-     "gifts!"
-    ],
-    [
-     4.677,
-     4.873,
-     "Put"
-    ],
-    [
-     4.885,
-     5.081,
-     "each"
-    ],
-    [
-     5.093,
-     5.289,
-     "one"
-    ],
-    [
-     5.302,
-     5.497,
-     "by"
-    ],
-    [
-     5.51,
-     5.651,
-     "the"
-    ],
-    [
-     5.66,
-     6.073,
-     "manger."
     ]
    ],
    "dur": 6.15
   },
-  "build-recap": {
-   "text": "What did the angels bring baby Jesus? A song, gold, or a star?",
-   "key": "helena|1.0|What did the angels bring baby Jesus? A song, gold, or a star?",
+  "gifts-quote": {
+   "text": "angels \u2014 their song; the heavens \u2014 a star; the magi \u2014 gold, frankincense, and myrrh; the shepherds \u2014 their wonder",
+   "key": "qwen:presenter-woman|0.9|angels \u2014 their song; the heavens \u2014 a star; the magi \u2014 gold, frankincense, and myrrh; the shepherds \u2014 their wonder|{\"myrrh\": \"murr\"}",
    "words": [
     [
-     0.174,
-     0.388,
-     "What"
-    ],
-    [
-     0.402,
-     0.616,
-     "did"
-    ],
-    [
-     0.63,
-     0.785,
-     "the"
-    ],
-    [
-     0.795,
-     1.307,
+     0.371,
+     1.019,
      "angels"
-    ],
-    [
-     1.339,
-     1.613,
-     "bring"
-    ],
-    [
-     1.631,
-     1.964,
-     "baby"
-    ],
-    [
-     1.985,
-     2.378,
-     "Jesus?"
-    ],
-    [
-     2.924,
-     3.185,
-     "A"
-    ],
-    [
-     3.202,
-     3.563,
-     "song,"
-    ],
-    [
-     3.586,
-     4.147,
-     "gold,"
-    ],
-    [
-     4.183,
-     4.444,
-     "or"
-    ],
-    [
-     4.461,
-     4.721,
-     "a"
-    ],
-    [
-     4.738,
-     5.199,
-     "star?"
-    ]
-   ],
-   "dur": 5.27
-  },
-  "gifts-done": {
-   "text": "The angels sang, the sky gave a star, the wise men brought treasure, and the shepherds gave their wonder. That's what a nativity scene shows. What can you give Jesus this Christmas?",
-   "key": "helena|1.0|The angels sang, the sky gave a star, the wise men brought treasure, and the shepherds gave their wonder. That's what a nativity scene shows. What can you give Jesus this Christmas?",
-   "words": [
-    [
-     0.174,
-     0.367,
-     "The"
-    ],
-    [
-     0.379,
-     1.016,
-     "angels"
-    ],
-    [
-     1.056,
-     1.323,
-     "sang,"
-    ],
-    [
-     1.624,
-     1.795,
-     "the"
-    ],
-    [
-     1.806,
-     2.109,
-     "sky"
-    ],
-    [
-     2.128,
-     2.431,
-     "gave"
-    ],
-    [
-     2.451,
-     2.622,
-     "a"
-    ],
-    [
-     2.633,
-     2.936,
-     "star,"
-    ],
-    [
-     3.453,
-     3.608,
-     "the"
-    ],
-    [
-     3.618,
-     3.894,
-     "wise"
-    ],
-    [
-     3.911,
-     4.126,
-     "men"
-    ],
-    [
-     4.14,
-     4.415,
-     "brought"
-    ],
-    [
-     4.433,
-     4.768,
-     "treasure,"
-    ],
-    [
-     5.254,
-     5.444,
-     "and"
-    ],
-    [
-     5.456,
-     5.593,
-     "the"
-    ],
-    [
-     5.602,
-     5.95,
-     "shepherds"
-    ],
-    [
-     5.972,
-     6.215,
-     "gave"
-    ],
-    [
-     6.23,
-     6.42,
-     "their"
-    ],
-    [
-     6.432,
-     6.727,
-     "wonder."
-    ],
-    [
-     7.21,
-     7.556,
-     "That's"
-    ],
-    [
-     7.578,
-     7.849,
-     "what"
-    ],
-    [
-     7.866,
-     8.062,
-     "a"
-    ],
-    [
-     8.075,
-     8.722,
-     "nativity"
-    ],
-    [
-     8.763,
-     9.034,
-     "scene"
-    ],
-    [
-     9.051,
-     9.397,
-     "shows."
-    ],
-    [
-     9.772,
-     10.014,
-     "What"
-    ],
-    [
-     10.029,
-     10.271,
-     "can"
-    ],
-    [
-     10.286,
-     10.46,
-     "you"
-    ],
-    [
-     10.471,
-     10.713,
-     "give"
-    ],
-    [
-     10.728,
-     11.171,
-     "Jesus"
-    ],
-    [
-     11.199,
-     11.44,
-     "this"
-    ],
-    [
-     11.456,
-     11.965,
-     "Christmas?"
-    ]
-   ],
-   "dur": 12.07
-  },
-  "holy-eve-lead": {
-   "text": "In Byzantine families, Christmas Eve is a very special night. Their catechism explains.",
-   "key": "helena|1.0|In Byzantine families, Christmas Eve is a very special night. Their catechism explains.",
-   "words": [
-    [
-     0.332,
-     0.533,
-     "In"
-    ],
-    [
-     0.546,
-     1.213,
-     "Byzantine"
-    ],
-    [
-     1.255,
-     1.844,
-     "families,"
-    ],
-    [
-     2.221,
-     2.721,
-     "Christmas"
-    ],
-    [
-     2.753,
-     2.924,
-     "Eve"
-    ],
-    [
-     2.935,
-     3.106,
-     "is"
-    ],
-    [
-     3.117,
-     3.288,
-     "a"
-    ],
-    [
-     3.299,
-     3.602,
-     "very"
-    ],
-    [
-     3.622,
-     4.056,
-     "special"
-    ],
-    [
-     4.084,
-     4.387,
-     "night."
-    ],
-    [
-     5.046,
-     5.271,
-     "Their"
-    ],
-    [
-     5.286,
-     5.949,
-     "catechism"
-    ],
-    [
-     5.991,
-     6.592,
-     "explains."
-    ]
-   ],
-   "dur": 6.67
-  },
-  "home": {
-   "text": "Every home becomes a Bethlehem of the family",
-   "key": "helena|0.9|Every home becomes a Bethlehem of the family",
-   "words": [
-    [
-     0.172,
-     0.469,
-     "Every"
-    ],
-    [
-     0.487,
-     0.784,
-     "home"
-    ],
-    [
-     0.803,
-     1.229,
-     "becomes"
-    ],
-    [
-     1.256,
-     1.424,
-     "a"
-    ],
-    [
-     1.435,
-     1.989,
-     "Bethlehem"
-    ],
-    [
-     2.025,
-     2.192,
-     "of"
-    ],
-    [
-     2.203,
-     2.371,
-     "the"
-    ],
-    [
-     2.382,
-     2.807,
-     "family"
-    ]
-   ],
-   "dur": 2.99
-  },
-  "holy-eve": {
-   "text": "On Holy Eve, the table becomes Bethlehem: straw goes under the tablecloth like the manger, a candle shines like the star, and the family shares a meatless supper. Then everyone goes to church to celebrate Jesus' birth!",
-   "key": "helena|1.0|On Holy Eve, the table becomes Bethlehem: straw goes under the tablecloth like the manger, a candle shines like the star, and the family shares a meatless supper. Then everyone goes to church to celebrate Jesus' birth!",
-   "words": [
-    [
-     0.171,
-     0.436,
-     "On"
-    ],
-    [
-     0.453,
-     1.024,
-     "Holy"
     ],
     [
      1.06,
-     1.325,
-     "Eve,"
+     1.181,
+     "\u2014"
     ],
     [
-     1.71,
-     1.865,
+     1.189,
+     1.46,
+     "their"
+    ],
+    [
+     1.477,
+     1.748,
+     "song;"
+    ],
+    [
+     1.766,
+     1.961,
      "the"
     ],
     [
-     1.874,
-     2.267,
-     "table"
+     1.974,
+     2.471,
+     "heavens"
     ],
     [
-     2.292,
-     2.684,
-     "becomes"
+     2.503,
+     2.623,
+     "\u2014"
     ],
     [
-     2.709,
-     3.22,
-     "Bethlehem:"
-    ],
-    [
-     3.782,
-     4.063,
-     "straw"
-    ],
-    [
-     4.081,
-     4.363,
-     "goes"
-    ],
-    [
-     4.381,
-     4.662,
-     "under"
-    ],
-    [
-     4.68,
-     4.839,
-     "the"
-    ],
-    [
-     4.849,
-     5.497,
-     "tablecloth"
-    ],
-    [
-     5.539,
-     5.82,
-     "like"
-    ],
-    [
-     5.838,
-     5.997,
-     "the"
-    ],
-    [
-     6.007,
-     6.472,
-     "manger,"
-    ],
-    [
-     6.915,
-     7.07,
+     2.631,
+     2.827,
      "a"
     ],
     [
-     7.08,
-     7.475,
-     "candle"
+     2.839,
+     3.186,
+     "star;"
     ],
     [
-     7.5,
-     7.836,
-     "shines"
-    ],
-    [
-     7.857,
-     8.132,
-     "like"
-    ],
-    [
-     8.15,
-     8.305,
+     3.208,
+     3.404,
      "the"
     ],
     [
-     8.315,
-     8.591,
-     "star,"
-    ],
-    [
-     8.979,
-     9.196,
-     "and"
-    ],
-    [
-     9.209,
-     9.366,
-     "the"
-    ],
-    [
-     9.376,
-     9.774,
-     "family"
-    ],
-    [
-     9.799,
-     10.076,
-     "shares"
-    ],
-    [
-     10.094,
-     10.251,
-     "a"
-    ],
-    [
-     10.261,
-     10.659,
-     "meatless"
-    ],
-    [
-     10.684,
-     10.961,
-     "supper."
-    ],
-    [
-     11.45,
-     11.714,
-     "Then"
-    ],
-    [
-     11.731,
-     12.289,
-     "everyone"
-    ],
-    [
-     12.324,
-     12.662,
-     "goes"
-    ],
-    [
-     12.683,
-     12.874,
-     "to"
-    ],
-    [
-     12.886,
-     13.297,
-     "church"
-    ],
-    [
-     13.324,
-     13.514,
-     "to"
-    ],
-    [
-     13.527,
-     14.231,
-     "celebrate"
-    ],
-    [
-     14.276,
-     14.76,
-     "Jesus'"
-    ],
-    [
-     14.791,
-     15.055,
-     "birth!"
-    ]
-   ],
-   "dur": 15.23
-  },
-  "light-candle": {
-   "text": "Back home, let's light the Holy Eve candle, like the star. Tap it!",
-   "key": "helena|1.0|Back home, let's light the Holy Eve candle, like the star. Tap it!",
-   "words": [
-    [
-     0.264,
-     0.508,
-     "Back"
-    ],
-    [
-     0.523,
-     0.835,
-     "home,"
-    ],
-    [
-     0.855,
-     1.166,
-     "let's"
-    ],
-    [
-     1.186,
-     1.497,
-     "light"
-    ],
-    [
-     1.517,
-     1.693,
-     "the"
-    ],
-    [
-     1.704,
-     2.083,
-     "Holy"
-    ],
-    [
-     2.108,
-     2.284,
-     "Eve"
-    ],
-    [
-     2.295,
-     2.742,
-     "candle,"
-    ],
-    [
-     2.77,
-     3.081,
-     "like"
-    ],
-    [
-     3.101,
-     3.277,
-     "the"
-    ],
-    [
-     3.289,
-     3.6,
-     "star."
+     3.416,
+     3.989,
+     "magi"
     ],
     [
      4.025,
-     4.285,
-     "Tap"
+     4.146,
+     "\u2014"
     ],
     [
-     4.302,
-     4.489,
-     "it!"
+     4.154,
+     4.575,
+     "gold,"
+    ],
+    [
+     4.602,
+     5.476,
+     "frankincense,"
+    ],
+    [
+     5.532,
+     5.803,
+     "and"
+    ],
+    [
+     5.82,
+     6.016,
+     "myrrh;"
+    ],
+    [
+     6.029,
+     6.225,
+     "the"
+    ],
+    [
+     6.237,
+     6.734,
+     "shepherds"
+    ],
+    [
+     6.766,
+     6.886,
+     "\u2014"
+    ],
+    [
+     6.894,
+     7.165,
+     "their"
+    ],
+    [
+     7.183,
+     7.604,
+     "wonder"
     ]
    ],
-   "dur": 4.51
+   "dur": 7.685
   },
-  "light-candle-recap": {
-   "text": "True or false? On Holy Eve, Byzantine families put straw under the tablecloth, like the manger.",
-   "key": "helena|1.0|True or false? On Holy Eve, Byzantine families put straw under the tablecloth, like the manger.",
+  "build": {
+   "text": "Everyone gave baby Jesus what they had. Let's bring their gifts! Put each one by the manger.",
+   "key": "qwen:presenter-woman|1.0|Everyone gave baby Jesus what they had. Let's bring their gifts! Put each one by the manger.",
    "words": [
     [
-     0.38,
-     0.634,
-     "True"
+     0.518,
+     0.913,
+     "Everyone"
     ],
     [
-     0.65,
-     0.833,
-     "or"
+     0.938,
+     1.176,
+     "gave"
     ],
     [
-     0.845,
-     1.169,
-     "false?"
-    ],
-    [
-     1.53,
-     1.81,
-     "On"
-    ],
-    [
-     1.827,
-     2.43,
-     "Holy"
-    ],
-    [
-     2.469,
-     2.748,
-     "Eve,"
-    ],
-    [
-     3.008,
-     3.57,
-     "Byzantine"
-    ],
-    [
-     3.606,
-     4.103,
-     "families"
-    ],
-    [
-     4.135,
-     4.37,
-     "put"
-    ],
-    [
-     4.385,
-     4.686,
-     "straw"
-    ],
-    [
-     4.705,
-     5.006,
-     "under"
-    ],
-    [
-     5.025,
-     5.195,
-     "the"
-    ],
-    [
-     5.206,
-     5.899,
-     "tablecloth,"
-    ],
-    [
-     6.218,
-     6.496,
-     "like"
-    ],
-    [
-     6.514,
-     6.671,
-     "the"
-    ],
-    [
-     6.681,
-     7.141,
-     "manger."
-    ]
-   ],
-   "dur": 7.23
-  },
-  "lit": {
-   "text": "It's shining, just like the star over Bethlehem!",
-   "key": "helena|1.0|It's shining, just like the star over Bethlehem!",
-   "words": [
-    [
-     0.277,
-     0.588,
-     "It's"
-    ],
-    [
-     0.608,
-     1.178,
-     "shining,"
-    ],
-    [
-     1.538,
-     1.874,
-     "just"
-    ],
-    [
-     1.895,
-     2.171,
-     "like"
-    ],
-    [
-     2.189,
-     2.345,
-     "the"
-    ],
-    [
-     2.355,
-     2.631,
-     "star"
-    ],
-    [
-     2.648,
-     2.924,
-     "over"
-    ],
-    [
-     2.942,
-     3.457,
-     "Bethlehem!"
-    ]
-   ],
-   "dur": 3.51
-  },
-  "teach": {
-   "text": "Now you're the teacher! Your class wants to know what Christmas is. Which sentence goes on the board? God's Son was born as a baby for us, Jesus comes back at the end of time, or Christmas is only about presents?",
-   "key": "helena|1.0|Now you're the teacher! Your class wants to know what Christmas is. Which sentence goes on the board? God's Son was born as a baby for us, Jesus comes back at the end of time, or Christmas is only about presents?",
-   "words": [
-    [
-     0.256,
-     0.546,
-     "Now"
-    ],
-    [
-     0.564,
-     0.854,
-     "you're"
-    ],
-    [
-     0.873,
-     1.082,
-     "the"
-    ],
-    [
-     1.096,
-     1.547,
-     "teacher!"
-    ],
-    [
-     1.96,
-     2.172,
-     "Your"
-    ],
-    [
-     2.185,
-     2.457,
-     "class"
-    ],
-    [
-     2.474,
-     2.804,
-     "wants"
-    ],
-    [
-     2.825,
-     2.979,
-     "to"
-    ],
-    [
-     2.988,
-     3.201,
-     "know"
-    ],
-    [
-     3.214,
-     3.427,
-     "what"
-    ],
-    [
-     3.44,
-     3.888,
-     "Christmas"
-    ],
-    [
-     3.917,
-     4.07,
-     "is."
-    ],
-    [
-     4.531,
-     4.816,
-     "Which"
-    ],
-    [
-     4.834,
-     5.305,
-     "sentence"
-    ],
-    [
-     5.335,
-     5.62,
-     "goes"
-    ],
-    [
-     5.638,
-     5.8,
-     "on"
-    ],
-    [
-     5.81,
-     5.971,
-     "the"
-    ],
-    [
-     5.981,
-     6.266,
-     "board?"
-    ],
-    [
-     6.729,
-     7.062,
-     "God's"
-    ],
-    [
-     7.084,
-     7.345,
-     "Son"
-    ],
-    [
-     7.361,
-     7.622,
-     "was"
-    ],
-    [
-     7.639,
-     7.973,
-     "born"
-    ],
-    [
-     7.994,
-     8.183,
-     "as"
-    ],
-    [
-     8.195,
-     8.383,
-     "a"
-    ],
-    [
-     8.395,
-     8.801,
+     1.192,
+     1.482,
      "baby"
     ],
     [
-     8.827,
-     9.088,
-     "for"
-    ],
-    [
-     9.105,
-     9.294,
-     "us,"
-    ],
-    [
-     9.715,
-     10.104,
+     1.501,
+     1.843,
      "Jesus"
     ],
     [
-     10.129,
-     10.399,
-     "comes"
+     1.865,
+     2.051,
+     "what"
     ],
     [
-     10.416,
-     10.628,
-     "back"
+     2.063,
+     2.25,
+     "they"
     ],
     [
-     10.642,
-     10.795,
-     "at"
+     2.262,
+     2.449,
+     "had."
     ],
     [
-     10.805,
-     10.958,
+     3.492,
+     3.756,
+     "Let's"
+    ],
+    [
+     3.773,
+     4.037,
+     "bring"
+    ],
+    [
+     4.054,
+     4.26,
+     "their"
+    ],
+    [
+     4.274,
+     4.595,
+     "gifts!"
+    ],
+    [
+     5.122,
+     5.316,
+     "Put"
+    ],
+    [
+     5.328,
+     5.521,
+     "each"
+    ],
+    [
+     5.533,
+     5.727,
+     "one"
+    ],
+    [
+     5.739,
+     5.932,
+     "by"
+    ],
+    [
+     5.945,
+     6.084,
      "the"
     ],
     [
-     10.967,
-     11.179,
-     "end"
-    ],
-    [
-     11.193,
-     11.346,
-     "of"
-    ],
-    [
-     11.355,
-     11.626,
-     "time,"
-    ],
-    [
-     12.191,
-     12.321,
-     "or"
-    ],
-    [
-     12.33,
-     12.71,
-     "Christmas"
-    ],
-    [
-     12.734,
-     12.864,
-     "is"
-    ],
-    [
-     12.872,
-     13.152,
-     "only"
-    ],
-    [
-     13.17,
-     13.45,
-     "about"
-    ],
-    [
-     13.468,
-     13.898,
-     "presents?"
+     6.093,
+     6.501,
+     "manger."
     ]
    ],
-   "dur": 14.19
+   "dur": 6.71
   },
-  "teach-recap": {
-   "text": "What is Christmas?",
-   "key": "helena|1.0|What is Christmas?",
+  "build-recap": {
+   "text": "What did the angels bring baby Jesus? A song, gold, or a star?",
+   "key": "qwen:presenter-woman|1.0|What did the angels bring baby Jesus? A song, gold, or a star?",
    "words": [
     [
-     0.213,
-     0.466,
+     0.668,
+     0.875,
      "What"
     ],
     [
-     0.482,
-     0.665,
-     "is"
+     0.888,
+     1.096,
+     "did"
     ],
     [
-     0.676,
-     1.211,
-     "Christmas?"
-    ]
-   ],
-   "dur": 1.27
-  },
-  "taught": {
-   "text": "Your class learned it! You're a great teacher.",
-   "key": "helena|1.0|Your class learned it! You're a great teacher.",
-   "words": [
-    [
-     0.261,
-     0.553,
-     "Your"
+     1.109,
+     1.259,
+     "the"
     ],
     [
-     0.571,
-     0.944,
-     "class"
+     1.268,
+     1.763,
+     "angels"
     ],
     [
-     0.968,
-     1.34,
-     "learned"
+     1.795,
+     2.06,
+     "bring"
     ],
     [
-     1.364,
-     1.575,
-     "it!"
+     2.077,
+     2.399,
+     "baby"
     ],
     [
-     2.12,
-     2.316,
-     "You're"
+     2.42,
+     2.8,
+     "Jesus?"
     ],
     [
-     2.328,
-     2.47,
+     3.631,
+     3.876,
+     "A"
+    ],
+    [
+     3.892,
+     4.231,
+     "song,"
+    ],
+    [
+     4.576,
+     4.863,
+     "gold,"
+    ],
+    [
+     5.2,
+     5.361,
+     "or"
+    ],
+    [
+     5.372,
+     5.534,
      "a"
     ],
     [
+     5.544,
+     5.83,
+     "star?"
+    ]
+   ],
+   "dur": 6.07
+  },
+  "gifts-done": {
+   "text": "The angels sang, the sky gave a star, the wise men brought treasure, and the shepherds gave their wonder. That's what a nativity scene shows. What can you give Jesus this Christmas?",
+   "key": "qwen:presenter-woman|1.0|The angels sang, the sky gave a star, the wise men brought treasure, and the shepherds gave their wonder. That's what a nativity scene shows. What can you give Jesus this Christmas?",
+   "words": [
+    [
+     0.592,
+     0.771,
+     "The"
+    ],
+    [
+     0.782,
+     1.376,
+     "angels"
+    ],
+    [
+     1.414,
+     1.662,
+     "sang,"
+    ],
+    [
+     1.678,
+     1.857,
+     "the"
+    ],
+    [
+     1.869,
+     2.186,
+     "sky"
+    ],
+    [
+     2.206,
+     2.524,
+     "gave"
+    ],
+    [
+     2.544,
+     2.723,
+     "a"
+    ],
+    [
+     2.735,
+     3.052,
+     "star,"
+    ],
+    [
+     3.072,
+     3.252,
+     "the"
+    ],
+    [
+     3.263,
+     3.581,
+     "wise"
+    ],
+    [
+     3.601,
+     3.849,
+     "men"
+    ],
+    [
+     3.865,
+     4.183,
+     "brought"
+    ],
+    [
+     4.203,
+     4.589,
+     "treasure,"
+    ],
+    [
+     4.614,
+     4.862,
+     "and"
+    ],
+    [
+     4.878,
+     5.058,
+     "the"
+    ],
+    [
+     5.069,
+     5.524,
+     "shepherds"
+    ],
+    [
+     5.553,
+     5.871,
+     "gave"
+    ],
+    [
+     5.891,
+     6.139,
+     "their"
+    ],
+    [
+     6.155,
+     6.542,
+     "wonder."
+    ],
+    [
+     7.212,
+     7.481,
+     "That's"
+    ],
+    [
+     7.498,
+     7.708,
+     "what"
+    ],
+    [
+     7.722,
+     7.874,
+     "a"
+    ],
+    [
+     7.883,
+     8.386,
+     "nativity"
+    ],
+    [
+     8.418,
+     8.628,
+     "scene"
+    ],
+    [
+     8.642,
+     8.91,
+     "shows."
+    ],
+    [
+     9.93,
+     10.137,
+     "What"
+    ],
+    [
+     10.151,
+     10.358,
+     "can"
+    ],
+    [
+     10.372,
+     10.522,
+     "you"
+    ],
+    [
+     10.531,
+     10.739,
+     "give"
+    ],
+    [
+     10.752,
+     11.133,
+     "Jesus"
+    ],
+    [
+     11.157,
+     11.365,
+     "this"
+    ],
+    [
+     11.378,
+     11.817,
+     "Christmas?"
+    ]
+   ],
+   "dur": 11.99
+  },
+  "holy-eve-lead": {
+   "text": "In Byzantine families, Christmas Eve is a very special night. Their catechism explains.",
+   "key": "qwen:presenter-woman|1.0|In Byzantine families, Christmas Eve is a very special night. Their catechism explains.",
+   "words": [
+    [
+     0.507,
+     0.663,
+     "In"
+    ],
+    [
+     0.673,
+     1.191,
+     "Byzantine"
+    ],
+    [
+     1.224,
+     1.682,
+     "families,"
+    ],
+    [
+     2.01,
+     2.451,
+     "Christmas"
+    ],
+    [
      2.479,
-     2.783,
+     2.63,
+     "Eve"
+    ],
+    [
+     2.639,
+     2.79,
+     "is"
+    ],
+    [
+     2.799,
+     2.95,
+     "a"
+    ],
+    [
+     2.96,
+     3.226,
+     "very"
+    ],
+    [
+     3.243,
+     3.626,
+     "special"
+    ],
+    [
+     3.65,
+     3.917,
+     "night."
+    ],
+    [
+     4.658,
+     4.84,
+     "Their"
+    ],
+    [
+     4.851,
+     5.386,
+     "catechism"
+    ],
+    [
+     5.42,
+     5.905,
+     "explains."
+    ]
+   ],
+   "dur": 5.99
+  },
+  "home": {
+   "text": "Every home becomes a Bethlehem of the family",
+   "key": "qwen:presenter-woman|0.9|Every home becomes a Bethlehem of the family",
+   "words": [
+    [
+     0.377,
+     0.664,
+     "Every"
+    ],
+    [
+     0.682,
+     0.969,
+     "home"
+    ],
+    [
+     0.987,
+     1.398,
+     "becomes"
+    ],
+    [
+     1.425,
+     1.587,
+     "a"
+    ],
+    [
+     1.597,
+     2.133,
+     "Bethlehem"
+    ],
+    [
+     2.167,
+     2.329,
+     "of"
+    ],
+    [
+     2.339,
+     2.501,
+     "the"
+    ],
+    [
+     2.512,
+     2.923,
+     "family"
+    ]
+   ],
+   "dur": 3.059
+  },
+  "holy-eve": {
+   "text": "On Holy Eve, the table becomes Bethlehem: straw goes under the tablecloth like the manger, a candle shines like the star, and the family shares a meatless supper. Then everyone goes to church to celebrate Jesus' birth!",
+   "key": "qwen:presenter-woman|1.0|On Holy Eve, the table becomes Bethlehem: straw goes under the tablecloth like the manger, a candle shines like the star, and the family shares a meatless supper. Then everyone goes to church to celebrate Jesus' birth!",
+   "words": [
+    [
+     0.529,
+     0.687,
+     "On"
+    ],
+    [
+     0.697,
+     1.035,
+     "Holy"
+    ],
+    [
+     1.057,
+     1.214,
+     "Eve,"
+    ],
+    [
+     1.224,
+     1.382,
+     "the"
+    ],
+    [
+     1.392,
+     1.791,
+     "table"
+    ],
+    [
+     1.816,
+     2.216,
+     "becomes"
+    ],
+    [
+     2.241,
+     2.761,
+     "Bethlehem:"
+    ],
+    [
+     2.794,
+     3.073,
+     "straw"
+    ],
+    [
+     3.091,
+     3.369,
+     "goes"
+    ],
+    [
+     3.387,
+     3.665,
+     "under"
+    ],
+    [
+     3.683,
+     3.84,
+     "the"
+    ],
+    [
+     3.85,
+     4.491,
+     "tablecloth"
+    ],
+    [
+     4.532,
+     4.81,
+     "like"
+    ],
+    [
+     4.828,
+     4.985,
+     "the"
+    ],
+    [
+     4.995,
+     5.455,
+     "manger,"
+    ],
+    [
+     5.484,
+     5.642,
+     "a"
+    ],
+    [
+     5.652,
+     6.051,
+     "candle"
+    ],
+    [
+     6.076,
+     6.415,
+     "shines"
+    ],
+    [
+     6.437,
+     6.715,
+     "like"
+    ],
+    [
+     6.733,
+     6.89,
+     "the"
+    ],
+    [
+     6.9,
+     7.178,
+     "star,"
+    ],
+    [
+     7.196,
+     7.414,
+     "and"
+    ],
+    [
+     7.428,
+     7.585,
+     "the"
+    ],
+    [
+     7.595,
+     7.994,
+     "family"
+    ],
+    [
+     8.02,
+     8.298,
+     "shares"
+    ],
+    [
+     8.316,
+     8.473,
+     "a"
+    ],
+    [
+     8.483,
+     8.882,
+     "meatless"
+    ],
+    [
+     8.908,
+     9.186,
+     "supper."
+    ],
+    [
+     9.97,
+     10.168,
+     "Then"
+    ],
+    [
+     10.181,
+     10.599,
+     "everyone"
+    ],
+    [
+     10.626,
+     10.879,
+     "goes"
+    ],
+    [
+     10.895,
+     11.038,
+     "to"
+    ],
+    [
+     11.047,
+     11.356,
+     "church"
+    ],
+    [
+     11.375,
+     11.518,
+     "to"
+    ],
+    [
+     11.527,
+     12.056,
+     "celebrate"
+    ],
+    [
+     12.089,
+     12.452,
+     "Jesus'"
+    ],
+    [
+     12.476,
+     12.674,
+     "birth!"
+    ]
+   ],
+   "dur": 12.79
+  },
+  "light-candle": {
+   "text": "Back home, let's light the Holy Eve candle, like the star. Tap it!",
+   "key": "qwen:presenter-woman|1.0|Back home, let's light the Holy Eve candle, like the star. Tap it!",
+   "words": [
+    [
+     0.743,
+     0.959,
+     "Back"
+    ],
+    [
+     0.973,
+     1.249,
+     "home,"
+    ],
+    [
+     1.693,
+     1.936,
+     "let's"
+    ],
+    [
+     1.952,
+     2.195,
+     "light"
+    ],
+    [
+     2.211,
+     2.349,
+     "the"
+    ],
+    [
+     2.357,
+     2.654,
+     "Holy"
+    ],
+    [
+     2.673,
+     2.81,
+     "Eve"
+    ],
+    [
+     2.819,
+     3.168,
+     "candle,"
+    ],
+    [
+     3.689,
+     3.96,
+     "like"
+    ],
+    [
+     3.977,
+     4.13,
+     "the"
+    ],
+    [
+     4.14,
+     4.411,
+     "star."
+    ],
+    [
+     5.252,
+     5.441,
+     "Tap"
+    ],
+    [
+     5.453,
+     5.589,
+     "it!"
+    ]
+   ],
+   "dur": 5.67
+  },
+  "light-candle-recap": {
+   "text": "True or false? On Holy Eve, Byzantine families put straw under the tablecloth, like the manger.",
+   "key": "qwen:presenter-woman|1.0|True or false? On Holy Eve, Byzantine families put straw under the tablecloth, like the manger.",
+   "words": [
+    [
+     0.407,
+     0.684,
+     "True"
+    ],
+    [
+     0.701,
+     0.901,
+     "or"
+    ],
+    [
+     0.914,
+     1.267,
+     "false?"
+    ],
+    [
+     1.916,
+     2.107,
+     "On"
+    ],
+    [
+     2.119,
+     2.528,
+     "Holy"
+    ],
+    [
+     2.554,
+     2.744,
+     "Eve,"
+    ],
+    [
+     3.338,
+     3.794,
+     "Byzantine"
+    ],
+    [
+     3.823,
+     4.225,
+     "families"
+    ],
+    [
+     4.251,
+     4.442,
+     "put"
+    ],
+    [
+     4.454,
+     4.698,
+     "straw"
+    ],
+    [
+     4.713,
+     4.957,
+     "under"
+    ],
+    [
+     4.973,
+     5.11,
+     "the"
+    ],
+    [
+     5.119,
+     5.681,
+     "tablecloth,"
+    ],
+    [
+     5.905,
+     6.145,
+     "like"
+    ],
+    [
+     6.161,
+     6.297,
+     "the"
+    ],
+    [
+     6.305,
+     6.703,
+     "manger."
+    ]
+   ],
+   "dur": 6.87
+  },
+  "lit": {
+   "text": "It's shining, just like the star over Bethlehem!",
+   "key": "qwen:presenter-woman|1.0|It's shining, just like the star over Bethlehem!",
+   "words": [
+    [
+     0.43,
+     0.652,
+     "It's"
+    ],
+    [
+     0.666,
+     1.073,
+     "shining,"
+    ],
+    [
+     1.556,
+     1.827,
+     "just"
+    ],
+    [
+     1.844,
+     2.067,
+     "like"
+    ],
+    [
+     2.081,
+     2.207,
+     "the"
+    ],
+    [
+     2.215,
+     2.437,
+     "star"
+    ],
+    [
+     2.451,
+     2.674,
+     "over"
+    ],
+    [
+     2.688,
+     3.104,
+     "Bethlehem!"
+    ]
+   ],
+   "dur": 3.67
+  },
+  "teach": {
+   "text": "Now you're the teacher! Your class wants to know what Christmas is. Which sentence goes on the board? God's Son was born as a baby for us, Jesus comes back at the end of time, or Christmas is only about presents?",
+   "key": "qwen:presenter-woman|1.0|Now you're the teacher! Your class wants to know what Christmas is. Which sentence goes on the board? God's Son was born as a baby for us, Jesus comes back at the end of time, or Christmas is only about presents?",
+   "words": [
+    [
+     0.59,
+     0.871,
+     "Now"
+    ],
+    [
+     0.889,
+     1.17,
+     "you're"
+    ],
+    [
+     1.188,
+     1.391,
+     "the"
+    ],
+    [
+     1.404,
+     1.841,
+     "teacher!"
+    ],
+    [
+     2.826,
+     3.003,
+     "Your"
+    ],
+    [
+     3.014,
+     3.241,
+     "class"
+    ],
+    [
+     3.255,
+     3.531,
+     "wants"
+    ],
+    [
+     3.548,
+     3.676,
+     "to"
+    ],
+    [
+     3.685,
+     3.862,
+     "know"
+    ],
+    [
+     3.873,
+     4.05,
+     "what"
+    ],
+    [
+     4.062,
+     4.436,
+     "Christmas"
+    ],
+    [
+     4.46,
+     4.588,
+     "is."
+    ],
+    [
+     5.141,
+     5.369,
+     "Which"
+    ],
+    [
+     5.384,
+     5.761,
+     "sentence"
+    ],
+    [
+     5.785,
+     6.014,
+     "goes"
+    ],
+    [
+     6.028,
+     6.158,
+     "on"
+    ],
+    [
+     6.166,
+     6.295,
+     "the"
+    ],
+    [
+     6.303,
+     6.532,
+     "board?"
+    ],
+    [
+     7.158,
+     7.402,
+     "God's"
+    ],
+    [
+     7.418,
+     7.608,
+     "Son"
+    ],
+    [
+     7.62,
+     7.811,
+     "was"
+    ],
+    [
+     7.823,
+     8.067,
+     "born"
+    ],
+    [
+     8.083,
+     8.22,
+     "as"
+    ],
+    [
+     8.229,
+     8.367,
+     "a"
+    ],
+    [
+     8.376,
+     8.672,
+     "baby"
+    ],
+    [
+     8.691,
+     8.882,
+     "for"
+    ],
+    [
+     8.894,
+     9.032,
+     "us,"
+    ],
+    [
+     9.564,
+     9.938,
+     "Jesus"
+    ],
+    [
+     9.962,
+     10.222,
+     "comes"
+    ],
+    [
+     10.239,
+     10.443,
+     "back"
+    ],
+    [
+     10.456,
+     10.603,
+     "at"
+    ],
+    [
+     10.612,
+     10.76,
+     "the"
+    ],
+    [
+     10.769,
+     10.973,
+     "end"
+    ],
+    [
+     10.986,
+     11.133,
+     "of"
+    ],
+    [
+     11.142,
+     11.403,
+     "time,"
+    ],
+    [
+     11.611,
+     11.744,
+     "or"
+    ],
+    [
+     11.752,
+     12.139,
+     "Christmas"
+    ],
+    [
+     12.164,
+     12.296,
+     "is"
+    ],
+    [
+     12.304,
+     12.59,
+     "only"
+    ],
+    [
+     12.608,
+     12.893,
+     "about"
+    ],
+    [
+     12.911,
+     13.349,
+     "presents?"
+    ]
+   ],
+   "dur": 13.51
+  },
+  "taught": {
+   "text": "Your class learned it! You're a great teacher.",
+   "key": "qwen:presenter-woman|1.0|Your class learned it! You're a great teacher.",
+   "words": [
+    [
+     0.417,
+     0.644,
+     "Your"
+    ],
+    [
+     0.658,
+     0.947,
+     "class"
+    ],
+    [
+     0.966,
+     1.255,
+     "learned"
+    ],
+    [
+     1.274,
+     1.437,
+     "it!"
+    ],
+    [
+     2.144,
+     2.337,
+     "You're"
+    ],
+    [
+     2.349,
+     2.489,
+     "a"
+    ],
+    [
+     2.498,
+     2.798,
      "great"
     ],
     [
-     2.802,
-     3.107,
+     2.817,
+     3.117,
      "teacher."
     ]
    ],
@@ -1759,224 +1735,398 @@
   },
   "remember": {
    "text": "Let's remember! Four quick questions.",
-   "key": "helena|1.0|Let's remember! Four quick questions.",
+   "key": "qwen:presenter-woman|1.0|Let's remember! Four quick questions.",
    "words": [
     [
-     0.168,
-     0.557,
+     0.379,
+     0.627,
      "Let's"
     ],
     [
-     0.582,
-     1.225,
+     0.643,
+     1.051,
      "remember!"
     ],
     [
-     1.939,
-     2.199,
+     1.781,
+     2.006,
      "Four"
     ],
     [
-     2.216,
-     2.547,
+     2.02,
+     2.307,
      "quick"
     ],
     [
-     2.569,
-     3.261,
+     2.325,
+     2.924,
      "questions."
     ]
    ],
-   "dur": 3.31
+   "dur": 3.59
   },
   "goodbye": {
    "text": "Great remembering! Merry Christmas! And as Byzantine Christians say, Christ is born! Glorify him!",
-   "key": "helena|1.0|Great remembering! Merry Christmas! And as Byzantine Christians say, Christ is born! Glorify him!",
+   "key": "qwen:presenter-woman|1.0|Great remembering! Merry Christmas! And as Byzantine Christians say, Christ is born! Glorify him!",
    "words": [
     [
-     0.22,
-     0.641,
+     0.415,
+     0.717,
      "Great"
     ],
     [
-     0.668,
-     1.464,
+     0.737,
+     1.309,
      "remembering!"
     ],
     [
-     1.987,
-     2.404,
+     2.013,
+     2.321,
      "Merry"
     ],
     [
-     2.431,
-     3.119,
+     2.341,
+     2.851,
      "Christmas!"
     ],
     [
-     3.569,
-     3.829,
+     3.476,
+     3.673,
      "And"
     ],
     [
-     3.846,
-     4.033,
+     3.685,
+     3.827,
      "as"
     ],
     [
-     4.045,
-     4.666,
+     3.836,
+     4.306,
      "Byzantine"
     ],
     [
-     4.705,
-     5.398,
+     4.336,
+     4.861,
      "Christians"
     ],
     [
-     5.442,
-     5.702,
+     4.895,
+     5.091,
      "say,"
     ],
     [
-     6.109,
-     6.664,
+     5.555,
+     5.924,
      "Christ"
     ],
     [
-     6.7,
-     6.918,
+     5.948,
+     6.093,
      "is"
     ],
     [
-     6.932,
-     7.319,
+     6.102,
+     6.359,
      "born!"
     ],
     [
-     7.731,
-     8.403,
+     7.022,
+     7.591,
      "Glorify"
     ],
     [
-     8.446,
-     8.728,
+     7.627,
+     7.865,
      "him!"
     ]
    ],
-   "dur": 8.79
+   "dur": 7.91
   },
-  "gifts-quote": {
-   "text": "angels \u2014 their song; the heavens \u2014 a star; the magi \u2014 gold, frankincense, and myrrh; the shepherds \u2014 their wonder",
-   "key": "helena|0.9|angels \u2014 their song; the heavens \u2014 a star; the magi \u2014 gold, frankincense, and myrrh; the shepherds \u2014 their wonder",
+  "shepherds-recap": {
+   "text": "Who were the first to see baby Jesus? Shepherds, kings and queens, or soldiers?",
+   "key": "qwen:presenter-woman|1.0|Who were the first to see baby Jesus? Shepherds, kings and queens, or soldiers?",
    "words": [
     [
-     0.169,
-     0.175,
-     "angels"
+     0.422,
+     0.578,
+     "Who"
     ],
     [
-     0.175,
-     0.176,
-     "\u2014"
+     0.588,
+     0.744,
+     "were"
     ],
     [
-     0.176,
-     0.179,
-     "their"
-    ],
-    [
-     0.179,
-     0.181,
-     "song;"
-    ],
-    [
-     0.42,
-     0.741,
+     0.754,
+     0.909,
      "the"
     ],
     [
-     0.762,
-     1.578,
-     "heavens"
+     0.919,
+     1.195,
+     "first"
     ],
     [
-     1.63,
-     1.828,
-     "\u2014"
+     1.212,
+     1.368,
+     "to"
     ],
     [
-     1.84,
-     2.162,
-     "a"
+     1.378,
+     1.534,
+     "see"
     ],
     [
-     2.182,
-     2.751,
-     "star;"
+     1.544,
+     1.879,
+     "baby"
     ],
     [
-     3.092,
-     3.174,
-     "the"
+     1.901,
+     2.296,
+     "Jesus?"
     ],
     [
-     3.179,
-     3.418,
-     "magi"
+     3.113,
+     3.596,
+     "Shepherds,"
     ],
     [
-     3.433,
-     3.483,
-     "\u2014"
+     3.887,
+     4.154,
+     "kings"
     ],
     [
-     3.486,
-     3.662,
-     "gold,"
-    ],
-    [
-     4.187,
-     6.433,
-     "frankincense,"
-    ],
-    [
-     7.134,
-     7.491,
+     4.171,
+     4.38,
      "and"
     ],
     [
-     7.514,
-     7.772,
-     "myrrh;"
+     4.393,
+     4.718,
+     "queens,"
     ],
     [
-     8.292,
-     8.365,
+     4.838,
+     4.986,
+     "or"
+    ],
+    [
+     4.996,
+     5.486,
+     "soldiers?"
+    ]
+   ],
+   "dur": 5.59
+  },
+  "gifts-lead": {
+   "text": "An Eastern Catholic catechism tells us how all of creation welcomed baby Jesus.",
+   "key": "qwen:presenter-woman|1.0|An Eastern Catholic catechism tells us how all of creation welcomed baby Jesus.",
+   "words": [
+    [
+     0.178,
+     0.345,
+     "An"
+    ],
+    [
+     0.356,
+     0.714,
+     "Eastern"
+    ],
+    [
+     0.737,
+     1.16,
+     "Catholic"
+    ],
+    [
+     1.187,
+     1.866,
+     "catechism"
+    ],
+    [
+     1.909,
+     2.203,
+     "tells"
+    ],
+    [
+     2.222,
+     2.389,
+     "us"
+    ],
+    [
+     2.399,
+     2.63,
+     "how"
+    ],
+    [
+     2.645,
+     2.811,
+     "all"
+    ],
+    [
+     2.822,
+     2.988,
+     "of"
+    ],
+    [
+     2.999,
+     3.55,
+     "creation"
+    ],
+    [
+     3.585,
+     4.072,
+     "welcomed"
+    ],
+    [
+     4.103,
+     4.461,
+     "baby"
+    ],
+    [
+     4.484,
+     4.907,
+     "Jesus."
+    ]
+   ],
+   "dur": 4.95
+  },
+  "teach-recap": {
+   "text": "What is Christmas? God's Son was born as a baby for us, Jesus comes back at the end of time, or Christmas is only about presents?",
+   "key": "qwen:presenter-woman|1.0|What is Christmas? God's Son was born as a baby for us, Jesus comes back at the end of time, or Christmas is only about presents?",
+   "words": [
+    [
+     0.336,
+     0.553,
+     "What"
+    ],
+    [
+     0.567,
+     0.724,
+     "is"
+    ],
+    [
+     0.734,
+     1.191,
+     "Christmas?"
+    ],
+    [
+     1.798,
+     2.042,
+     "God's"
+    ],
+    [
+     2.058,
+     2.248,
+     "Son"
+    ],
+    [
+     2.26,
+     2.451,
+     "was"
+    ],
+    [
+     2.463,
+     2.707,
+     "born"
+    ],
+    [
+     2.723,
+     2.86,
+     "as"
+    ],
+    [
+     2.869,
+     3.007,
+     "a"
+    ],
+    [
+     3.016,
+     3.312,
+     "baby"
+    ],
+    [
+     3.331,
+     3.522,
+     "for"
+    ],
+    [
+     3.534,
+     3.672,
+     "us,"
+    ],
+    [
+     4.204,
+     4.578,
+     "Jesus"
+    ],
+    [
+     4.602,
+     4.862,
+     "comes"
+    ],
+    [
+     4.879,
+     5.083,
+     "back"
+    ],
+    [
+     5.096,
+     5.243,
+     "at"
+    ],
+    [
+     5.252,
+     5.4,
      "the"
     ],
     [
-     8.37,
-     8.557,
-     "shepherds"
+     5.409,
+     5.613,
+     "end"
     ],
     [
-     8.569,
-     8.614,
-     "\u2014"
+     5.626,
+     5.773,
+     "of"
     ],
     [
-     8.617,
-     8.719,
-     "their"
+     5.782,
+     6.043,
+     "time,"
     ],
     [
-     8.726,
-     8.885,
-     "wonder"
+     6.251,
+     6.384,
+     "or"
+    ],
+    [
+     6.392,
+     6.779,
+     "Christmas"
+    ],
+    [
+     6.804,
+     6.936,
+     "is"
+    ],
+    [
+     6.944,
+     7.23,
+     "only"
+    ],
+    [
+     7.248,
+     7.533,
+     "about"
+    ],
+    [
+     7.551,
+     7.989,
+     "presents?"
     ]
    ],
-   "dur": 9.03
+   "dur": 8.15
   }
  }
 }

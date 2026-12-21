@@ -11,7 +11,7 @@ import { LETTERS } from "./letter-sounds.js";
 
 /** How each chunk is said (spelled so the voice says it well). Single letters fall back to LETTERS. */
 export const CHUNK_SOUNDS = {
-  sh: "shh", ch: "chuh", th: "thuh", wh: "wuh", ck: "kuh", ink: "ink", unk: "unk", ong: "ong", ll: "lll", ss: "sss", ff: "fff",
+  sh: "shh", ch: "chuh", th: "thuh", wh: "wuh", ck: "kuh", ink: "ink", unk: "unk", ong: "ong", ll: "lll", ss: "sss", ff: "fff", zz: "zzz",
   ee: "ee", ea: "ee", ai: "ay", ay: "ay", oa: "oh", igh: "eye", ar: "ar", or: "or", er: "er", ir: "er", ur: "er",
   oi: "oy", oy: "oy", ou: "ow", ow: "ow", tch: "chuh", dge: "juh", kn: "nnn", wr: "rrr", mb: "mmm",
   tion: "shun", ture: "cher", le: "ul", qu: "kwuh", ph: "fff", gh: "fff", ie: "ee", ei: "ay", eigh: "ay",
@@ -246,7 +246,7 @@ export const PATTERNS = [
     teach: "Some letters are <b>silent</b>! In <b>kn</b> the k is quiet (<b>kn</b>ot), in <b>wr</b> the w is quiet (<b>wr</b>ite), and in <b>mb</b> the b is quiet (la<b>mb</b>).",
     say: "Some letters are silent, they don't make any sound! In k, n, the k is quiet: knot, knit. In w, r, the w is quiet: write. And in m, b, the b is quiet: lamb, thumb.",
     pictures: [["kn|o|t", "🪢"], ["kn|i:eye|f|e:", "🔪"], ["kn|i|t", "🧶"], ["wr|i:eye|t|e:", "✍️"], ["wr|e|n|ch", "🔧"], ["l|a|mb", "🐑"], ["th|u|mb", "👍"]],
-    words: ["kn|o|ck", "kn|ee", "kn|ow:oh", "wr|a|p", "wr|ong", "wr|i|s|t", "c|l|i|mb", "c|r|u|mb", "b|o|mb", "kn|igh|t"],
+    words: ["kn|o|ck", "kn|ee", "kn|ow:oh", "wr|a|p", "wr|ong", "wr|i|s|t", "c|l|i:eye|mb", "c|r|u|mb", "b|o|mb", "kn|igh|t"],
     sentences: [
       ["Grandma likes to knit warm hats for all of us.", "🧶"],
       ["I hurt my thumb when I used the wrench.", "🔧"],
@@ -530,7 +530,30 @@ export const PATTERNS = [
     ],
   },
 ];
-export const patternById = (id) => PATTERNS.find((p) => p.id === id);
+/**
+ * Lessons built in here, not in the Studio's saved lessons (like HEART_LESSONS in reading.js), so a Studio save never
+ * wipes them: -ff -ll -ss -zz (the floss rule) and wh / qu. Same shape as PATTERNS; reading.js places them (skills.js).
+ */
+export const CODE_PATTERNS = [
+  {
+    id: "k-floss", grade: 2, level: 2, title: "ff, ll, ss, zz", emoji: "🔔", focus: ["ff", "ll", "ss", "zz"],
+    teach: "At the end of a short word, <b>f</b>, <b>l</b>, <b>s</b> and <b>z</b> come <b>twice</b>: pu<b>ff</b>, be<b>ll</b>, ki<b>ss</b>, bu<b>zz</b>. Two letters, one sound!",
+    say: "At the end of a short word, the last letter often comes twice. F, f says {{fff}}, like puff. L, l says {{lll}}, like bell. S, s says {{sss}}, like kiss. Z, z says {{zzz}}, like buzz. Two letters, one sound!",
+    pictures: [["p|u|ff", "💨"], ["s|n|i|ff", "👃"], ["b|e|ll", "🔔"], ["h|i|ll", "⛰️"], ["sh|e|ll", "🐚"], ["k|i|ss", "💋"], ["d|r|e|ss", "👗"], ["c|r|o|ss", "✝️"], ["b|u|zz", "🐝"], ["j|a|zz", "🎷"]],
+    words: ["c|u|ff", "h|u|ff", "o|ff", "f|i|ll", "w|i|ll", "t|e|ll", "y|e|ll", "w|e|ll", "m|e|ss", "m|i|ss", "b|o|ss", "t|o|ss", "f|i|zz", "f|u|zz", "f|l|o|ss"],
+    sentences: [["The bell is big.", "🔔"], ["Sit on the hill.", "⛰️"], ["I see a shell.", "🐚"], ["A red dress.", "👗"], ["I kiss Mom.", "💋"], ["A big cross.", "✝️"], ["Jazz is fun.", "🎷"], ["Buzz, buzz!", "🐝"]],
+  },
+  {
+    id: "k-wh-qu", grade: 2, level: 2, title: "wh and qu", emoji: "🐋", focus: ["wh", "qu"],
+    teach: "<b>wh</b> says <b>w</b>, like in <b>wh</b>en. <b>qu</b> says <b>kw</b>, like in <b>qu</b>ack. The letter <b>q</b> always has <b>u</b> with it.",
+    say: "W, h together say {{wuh}}, like when, and whiff. Q, u together say {{kwuh}}, like quack, and quilt. The letter q always comes with its friend u. Two letters, one sound!",
+    pictures: [["wh|a|m", "💥"], ["wh|i|ff", "👃"], ["qu|a|ck", "🦆"], ["qu|i|l|t", "🛏️"], ["qu|i|z", "❓"]],
+    words: ["wh|e|n", "wh|i|p", "wh|i|z", "wh|i|ch", "qu|i|t", "qu|i|ck"],
+    sentences: [["The duck can quack.", "🦆"], ["A red quilt.", "🛏️"], ["Wham! Pop!", "💥"], ["I get a whiff.", "👃"], ["Quick, run!", "🏃"], ["It is a quiz.", "❓"]],
+  },
+];
+
+export const patternById = (id) => PATTERNS.find((p) => p.id === id) ?? CODE_PATTERNS.find((p) => p.id === id);
 
 // ───────── questions ─────────
 const pick = (rand, a) => a[Math.floor(rand() * a.length)];
@@ -590,6 +613,9 @@ export function spellQuestion(pattern, spec, emoji, rand) {
     answer: w, tiles: shuffle([...ch.map((c) => c.t), ...extra], rand) };
 }
 
+/** Do the tapped tiles (indexes into q.tiles) spell the word? Any split counts: r·ei·n·d·e·er and r·ei·n·d·ee·r both spell reindeer. */
+export const tilesSpell = (tiles, picked, word) => picked.every((t) => t != null) && picked.map((t) => tiles[t]).join("") === word;
+
 /**
  * Pick the sentence: the picture of one sentence and three sentences of the lesson to read (each has its own
  * picture, so exactly one goes with it). Reading all three, not just the first word, finds it.
@@ -616,6 +642,14 @@ export function focusIndexes(pattern, ch) {
   return [...out];
 }
 
+/** An ending (-ed, -ing, -ly…) only counts when something with a vowel comes before it: "jumped" yes; "red", "shed", "king", "fly" no. */
+function endsWithPart(w, f) {
+  if (!w.endsWith(f) || w.length <= f.length + 1) return false;
+  const stem = w.slice(0, -f.length);
+  if (!/[aeiou]/.test(stem)) return false;
+  return !(f === "ed" && /e[ae]d$/.test(w)); // need, seed, head, bread: the ed is part of the word
+}
+
 /** Words in a sentence that show the pattern (for highlighting), e.g. "night" for igh. */
 export function patternWord(pattern, word) {
   const w = word.toLowerCase().replace(/[^a-z]/g, "");
@@ -628,7 +662,7 @@ export function patternWord(pattern, word) {
   if (pattern.start) return pattern.focus.some((f) => w.startsWith(f) && w.length > f.length + 2);
   if (pattern.magic) return /[aeiou][^aeiou]e$/.test(w) && !/ee$/.test(w);
   const multi = pattern.focus.filter((f) => !f.includes("|"));
-  if (multi.length) return multi.some((f) => (pattern.syllables ? w.endsWith(f) : w.includes(f)));
+  if (multi.length) return multi.some((f) => (pattern.syllables ? endsWithPart(w, f) : w.includes(f)));
   const blends = pattern.focus.filter((f) => f.includes("|")).map((f) => f.replace("|", ""));
   return blends.some((b) => w.includes(b));
 }

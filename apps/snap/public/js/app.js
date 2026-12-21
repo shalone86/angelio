@@ -16,10 +16,11 @@ import { vary, leadIn, praise } from "./kit/vary.js";
 import { esc, pick, starsHtml, starsFor, nextButton, say, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { LEVELS, PER_LEVEL, makeLevel, choicesFor, sentence } from "./problems.js";
 import { PREK_LEVELS, TOPICS, makePrekLevel } from "./prek.js";
+import { TWENTY_LEVELS } from "./twenty.js";
 import { runPrekQuestion, prekLessonFor } from "./prek-view.js";
 
 // Every level, in order: numbers (blocks, problems.js), then shapes, colors & sorting, patterns, more or fewer (prek.js).
-const ALL = [...LEVELS.map((l) => ({ ...l, topic: "numbers" })), ...PREK_LEVELS];
+const ALL = [...LEVELS.map((l) => ({ ...l, topic: "numbers" })), ...PREK_LEVELS.filter((l) => l.topic !== "estimate"), ...TWENTY_LEVELS, ...PREK_LEVELS.filter((l) => l.topic === "estimate")];
 const levelById = (id) => ALL.find((l) => l.id === id);
 
 import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
@@ -35,7 +36,7 @@ const route = createRouter([
   [/^grownups$/, () => viewGrownups(app, {
     extraToggles: [["sentences", "Show number sentences", "After each problem, show 3 + 2 = 5 under the blocks."]],
     about: `<p>PreK Math is math for PreK, for ages 3 to 5: numbers (counting, putting together and taking apart, up to 10), shapes,
-      colors and sorting, patterns, and comparing (more, fewer, the same, bigger, longer, taller). Everything is said out loud, so no reading is needed.</p>
+      colors and sorting, patterns, and comparing (more, fewer, the same, bigger, longer, taller). For Kindergarten there is "To 20": counting 11 to 20, teen numbers as ten and some more, making 10, and bridging to 20 with two ten-frames. Everything is said out loud, so no reading is needed.</p>
       <p><b>Snap:</b> a blue group and a yellow group. Kids tap the blocks and they snap together into a ten-frame (two rows of five). The colors stay, so they can still see the 3 and the 2 inside the 5.</p>
       <p><b>Split:</b> kids tap blocks to take them away. Each one moves into the "take away" box, so both parts stay visible.</p>
       <p><b>Counting:</b> tapping a block counts it out loud (one, two, three…). Answer buttons show the number and its dots.</p>
@@ -69,24 +70,24 @@ const LESSONS = {
   },
   join: {
     emoji: "🧲", title: "Snap them together",
-    rule: "Two groups <b>snap together</b> into one bigger group. Then count them <b>all</b>!",
+    rule: "Two groups <b>snap together</b> into one bigger group. Then count them <b>all</b>! The <b>+</b> means <b>and</b>, and the <b>=</b> means <b>makes</b>.",
     exampleHtml: `<div class="lesson-row">${blocksHtml(2, "a")}<span class="snap-plus">+</span>${blocksHtml(1, "b")}</div>
       <p class="lesson-say"><span class="lesson-focus">Snap!</span> <span class="lesson-focus">2 and 1 make <b>3</b>.</span></p>`,
-    voice: "Two groups snap together into one bigger group. Two blue blocks and one yellow block. Snap! Then count them all. Two and one make three!",
+    voice: "Two groups snap together into one bigger group. Two blue blocks and one yellow block. Snap! Then count them all. Two and one make three! The plus sign means and. The equals sign means makes.",
   },
   split: {
     emoji: "✂️", title: "Split some away",
-    rule: "Tap blocks to <b>take them away</b>. Then count how many are <b>left</b>.",
+    rule: "Tap blocks to <b>take them away</b>. Then count how many are <b>left</b>. The <b>−</b> means <b>take away</b>.",
     exampleHtml: `<div class="lesson-row">${blocksHtml(3, "a")}<span class="lesson-focus">${blocksHtml(1, "a taken")}</span></div>
       <p class="lesson-say"><span class="lesson-focus">4 take away 1…</span> <span class="lesson-focus"><b>3</b> are left!</span></p>`,
-    voice: "Tap blocks to take them away. Then count how many are left. Four blocks, take away one. Three are left!",
+    voice: "Tap blocks to take them away. Then count how many are left. Four blocks, take away one. Three are left! The minus sign means take away.",
   },
 };
 LESSONS.mix = {
   emoji: "🔀", title: "Snap or split?",
-  rule: "Listen carefully! Sometimes you <b>snap</b> groups together, and sometimes you <b>split</b> some away.",
+  rule: "Listen carefully! Sometimes you <b>snap</b> groups together (<b>+</b> means <b>and</b>), and sometimes you <b>split</b> some away (<b>−</b> means <b>take away</b>).",
   exampleHtml: `${LESSONS.join.exampleHtml}${LESSONS.split.exampleHtml}`,
-  voice: "Listen carefully! Sometimes you snap groups together and count them all. Sometimes you take some away and count what's left.",
+  voice: "Listen carefully! Sometimes you snap groups together and count them all. Sometimes you take some away and count what's left. The plus sign means and. The minus sign means take away.",
 };
 const introFor = (level) => LESSONS[level.type];
 
@@ -328,7 +329,7 @@ async function runProblem(p, ctx) {
     const on = async (e) => {
       if (busy || !frame.contains(e.target) || left <= 0) return;
       const live = [...frame.querySelectorAll(".blk")];
-      let b = e.target.closest(".blk") ?? live.at(-1);
+      let b = e.target.closest(".blk") ?? live.slice(-1)[0];
       if (!b) return;
       busy = true;
       left--;

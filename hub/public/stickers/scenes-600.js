@@ -405,4 +405,31 @@ export const GROW_PROPS = [
   // Convent Kitchen's kitchen things, baked from the voxels (tools/vox-stickers.mjs)
   { need: 527, items: ["vox:kitchen-hearth", "vox:kitchen-dome-oven", "vox:kitchen-hanging-pots"] },
   { need: 529, items: ["vox:kitchen-gingerbread-house", "vox:kitchen-joseph-table"] },
+  // Saints Match's table things, baked from the voxels (tools/vox-stickers.mjs)
+  { need: 531, items: ["vox:match-lighthouse", "vox:match-sailboat", "vox:match-icon-lamp"] },
+  { need: 533, items: ["vox:match-quill-inkwell", "vox:match-pilgrim-staff", "vox:match-signpost"] },
+  { need: 535, items: ["vox:match-turtle", "vox:match-corn", "vox:match-pumpkins"] },
+  { need: 537, items: ["vox:match-egg-basket", "vox:match-ashes-bowl"] },
+  // Procession!'s road things, baked from the voxels (tools/vox-stickers.mjs)
+  { need: 539, items: ["vox:procession-market-stall", "vox:procession-market-crates", "vox:procession-garland-gate"] },
+  { need: 541, items: ["vox:procession-iron-arch", "vox:procession-lantern-string", "vox:procession-feast-flag"] },
+  { need: 543, items: ["vox:procession-canopy", "vox:procession-mary-float", "vox:procession-luminarias"] },
+  { need: 545, items: ["vox:procession-flower-carpet", "vox:procession-tilma", "vox:procession-lily-staff"] },
+  { need: 547, items: ["vox:procession-icon-standard"] },
+  // Bell Tower's newest ringers, baked from the voxels (tools/vox-stickers.mjs)
+  { need: 549, items: ["vox:saint-gregory", "vox:saint-romanos", "vox:saint-agatha", "vox:king-david"] },
+  // Bell Tower's tower things, baked from the voxels (tools/vox-stickers.mjs)
+  { need: 551, items: ["vox:belltower-feast-bunting", "vox:belltower-seaside-anchor", "vox:belltower-mission-cactus"] },
+  { need: 553, items: ["vox:belltower-ivy-wall", "vox:belltower-marian-banners", "vox:belltower-painted-bells"] },
+  { need: 555, items: ["vox:belltower-christmas-bells", "vox:belltower-eastern-bells", "vox:belltower-copper-bells"] },
+  // Mass Usher's ushers (a model of their own each), baked from the voxels (tools/vox-stickers.mjs)
+  { need: 557, items: ["vox:usher-woman", "vox:usher-young-girl", "vox:usher-old-woman", "vox:usher-respected-woman"] },
+  { need: 559, items: ["vox:usher-greeter", "vox:usher-sacristan", "vox:usher-choir"] },
+  // Mass Usher's church things, baked from the voxels (tools/vox-stickers.mjs)
+  { need: 561, items: ["vox:usher-adoration-candles", "vox:usher-pew-bows", "vox:usher-feast-banner-poles"] },
+  { need: 563, items: ["vox:usher-flower-pots", "vox:usher-poinsettias", "vox:usher-rough-cross"] },
+  { need: 565, items: ["vox:usher-lent-branches", "vox:usher-risen-cross", "vox:usher-tetrapod"] },
+  { need: 567, items: ["vox:usher-rose-bushes"] },
+  // Jesus, three ways (the Voxel Diorama's), baked from the voxels (tools/vox-stickers.mjs)
+  { need: 569, items: ["vox:jesus", "vox:jesus-risen", "vox:jesus-crucified"] },
 ];

@@ -17,13 +17,14 @@ import { pickPlay, firstVisit, coachFor } from "./kit/playfirst.js";
 import { vary, todayKey, todayLabel, dailySeed, dailyStage } from "./kit/vary.js";
 import { esc, say, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { registerGamepadHandler } from "./kit/gamepad.js";
-import { newGame, tick, tapPew, scoot, autoScoot, current, starsFor, sideOfPew, TOGETHER, religious } from "./usher.js";
+import { newGame, tick, tapPew, scoot, autoScoot, current, starsFor, sideOfPew, TOGETHER, religious, longestRun } from "./usher.js";
 import { sideOfX, togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, togetherCounters, togetherSummaryHtml, stageChoices, addPlayTogetherAgain } from "./kit/together.js";
-import { USHERS, usherById, usherOpen } from "./ushers.js";
+import { USHERS, usherById, usherItems } from "./ushers.js";
+import { churchItems, previewChurch } from "./styles.js";
 import { STAGES, stageById, isOpen } from "./stages.js";
 import { createNave, loadModels, MODELS } from "./nave.js";
 import { OUTFITS, outfitById } from "./outfits.js";
-import { createRunTracker, equippedItem, isItemOpen, getUnlockState, renderUnlockDock, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts } from "./kit/unlocks.js";
+import { createRunTracker, equippedItem, equipItem, isItemOpen, getUnlockState, renderUnlockDock, renderUnlockPair, wireUnlockDock, openUnlockSheet, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts } from "./kit/unlocks.js";
 
 const app = document.getElementById("app");
 const GAMES = "https://angelio.org/games/"; // all the Angelio games (angelio.org/games/)
@@ -45,22 +46,35 @@ const progressId = (st) => st.progress ?? `usher-${st.id}`;
 const bestKey = (st, two = false) => (two ? `best2-${st.id}` : st.id === "sunday" ? "best" : `best-${st.id}`); // two players keep their own best
 const starsOf = (st) => S.progress(progressId(st)).stars;
 const starsById = (id) => starsOf(stageById(id));
-// The style pop-up (kit/unlocks.js): the usher at the doors in that outfit, the camera circling him
+// The pop-ups (kit/unlocks.js): the usher at the doors, the camera circling him: in the outfit you tap, or (tapping an usher) as that usher in your outfit.
 let peekArt = null;
-async function previewOutfit(canvas, item) {
+async function previewNave(canvas, opts) {
   peekArt ??= loadModels(MODELS);
   const models = await peekArt;
+  if (!Object.keys(models).length) peekArt = null; // a failed first load isn't kept: the next preview tries again
   const last = STAGES.find((st) => st.id === S.settings().lastStage) ?? STAGES[0];
-  const nave = createNave(canvas, { models, rite: last.rite, usherId: myUsher().id, outfitId: item.id });
+  const nave = createNave(canvas, { models, rite: last.rite, usherId: myUsher().id, outfitId: myOutfit().id, ...opts });
   nave.resize({ top: 0, bottom: 0 }); nave.closeUp();
   let raf = 0, t0 = performance.now();
   const frame = (t) => { nave.update(Math.min(0.05, (t - t0) / 1000)); t0 = t; raf = requestAnimationFrame(frame); };
   raf = requestAnimationFrame(frame);
   return () => { cancelAnimationFrame(raf); nave.dispose(); };
 }
-const myOutfit = () => equippedItem(S, OUTFITS, "outfit", { starsById }) ?? OUTFITS[0];
+const previewOutfit = (canvas, item) => previewNave(canvas, { outfitId: item.id });
+const previewUsher = (canvas, item) => previewNave(canvas, { usherId: item.id });
+// The three cards (like Bell Tower's ringer, tower and bells): who ushers, where, and what he wears. Locked ones show how to earn them.
+const USHER_DOCK = { items: usherItems((id) => stageById(id).name), category: "usher", label: "Your usher", icon: "🧑", kind: "who" };
+const CHURCH_DOCK = { items: churchItems(), category: "churchStyle", label: "Your church", icon: "⛪", kind: "where" };
+// the outfit pictures show the usher you picked: his coat on the man, hers on the woman (img/chars/outfit-<id>[-w].svg)
+const OUTFIT_DOCK = { items: OUTFITS.map((o) => ({ ...o })), category: "outfit", label: "Your outfit", icon: "👔", kind: "what", tag: "OUTFIT" };
+const outfitPics = (woman) => { for (const o of OUTFIT_DOCK.items) o.img = `img/chars/outfit-${o.id}${woman ? "-w" : ""}.svg`; };
+outfitPics(false);
+const ALL_ITEMS = [...USHER_DOCK.items, ...OUTFIT_DOCK.items, ...CHURCH_DOCK.items];
+const wornLook = (dock) => equippedItem(S, dock.items, dock.category, { starsById })?.id;
+const myOutfit = () => equippedItem(S, OUTFIT_DOCK.items, "outfit", { starsById }) ?? OUTFITS[0];
 const gamesLink = `<p class="center games-link"><a class="btn small ghosty" href="${GAMES}">🎮 All the Angelio games</a></p>`;
 let pendingOutfit = null;
+const usherIsOpen = (u) => isItemOpen(USHER_DOCK.items.find((i) => i.id === u.id), { state: getUnlockState(S), starsById });
 
 // the stage "Play" with no stage (#/play, the Games page's ▶ Play) starts: a new kid the first, then the next one not finished yet
 const playStage = () => pickPlay({ stages: STAGES, isOpen, starsOf, last: S.settings().lastStage });
@@ -69,9 +83,9 @@ function viewHome(menu = false) {
   // a kid who has never played goes straight into the first stage; #/menu (the Games page's "Menu") always shows this menu
   const first = menu ? null : firstVisit(S, STAGES);
   if (first) { location.replace(`#/play/${first.id}`); return; }
-  const cur = myUsher();
+  syncUsherPick();
   const dKey = todayKey(), dStage = dailyStage(STAGES, "usher", dKey), dRec = S.dailyRecord(dKey);
-  const shortName = (u) => u.short ?? (u.name === "Usher" ? "Usher" : u.name.replace(/ Usher$/, ""));
+  outfitPics(!!myUsher().woman);
   app.innerHTML = `
     <section class="home-head">
       <div class="home-title-wrap">
@@ -106,60 +120,76 @@ function viewHome(menu = false) {
               <span class="stage-req">2★ ${esc(req.name)}</span></div>`;
       }).join("")}
     </section>
-    <section class="char-dock" aria-label="Your usher">
-      <div class="char-pills">
-        ${USHERS.map((u) => {
-          const open = usherOpen(u, (id) => starsOf(stageById(id))), picked = cur.id === u.id;
-          const req = u.opensAfter ? `Get 3★ in ${stageById(u.opensAfter).name} to meet ${u.name}.` : "";
-          return open
-            ? `<button type="button" class="char-pill${picked ? " picked" : ""}" data-usher="${u.id}" aria-pressed="${picked}"><span>${u.icon}</span><span>${esc(shortName(u))}</span></button>`
-            : `<button type="button" class="char-pill locked" data-locked="1" data-locked-name="${esc(u.name)}" data-locked-req="${esc(req)}" title="${esc(req)}"><span>🔒</span><span>${esc(shortName(u))}</span></button>`;
-        }).join("")}
-      </div>
-      <p class="char-perk"><b>${cur.icon} ${esc(cur.name)}:</b> ${esc(cur.blurb)}</p>
-    </section>
-    ${renderUnlockDock({ items: OUTFITS, category: "outfit", icon: "👔", label: "Usher Outfit", S, starsById })}
+    ${renderUnlockPair({ ...USHER_DOCK, S, starsById }, { ...CHURCH_DOCK, S, starsById })}
+    ${renderUnlockDock({ ...OUTFIT_DOCK, compact: true, solo: true, S, starsById })}
     ${togetherChip()}
     ${stickerBook({ byStars: true })}
     ${gamesLink}`;
-  wireUnlockDock(app, { items: OUTFITS, category: "outfit", icon: "👔", S, starsById, preview: previewOutfit });
+  const wireOutfit = () => wireUnlockDock(app, { ...OUTFIT_DOCK, S, starsById, preview: previewOutfit });
+  // picking an usher repaints the outfit card with that usher in it (the man's coat or hers)
+  const onUsher = (item) => {
+    S.setSetting("usher", item.id);
+    outfitPics(!!usherById(item.id).woman);
+    const old = app.querySelector('[data-unlock-dock="outfit"]');
+    if (old) { old.outerHTML = renderUnlockDock({ ...OUTFIT_DOCK, compact: true, solo: true, S, starsById }); wireOutfit(); }
+  };
+  wireUnlockDock(app, { ...USHER_DOCK, S, starsById, preview: previewUsher, onPick: onUsher });
+  wireUnlockDock(app, { ...CHURCH_DOCK, S, starsById, preview: previewChurch });
+  wireOutfit();
   // "Play together": a small chip, a short setup, then a round for two (the next round starts solo again)
   wireTogetherChip(app, () => {
     const last = STAGES.find((st, i) => st.id === S.settings().lastStage && isOpen(i, starsOf)) ?? STAGES[0];
-    const starsId = (id) => starsOf(stageById(id));
-    const mine = myUsher().id, pair0 = { blue: pair.blue ?? mine, red: pair.red ?? mine };
-    const stUnlock = getUnlockState(S);
+    const mine = myUsher().id, pair0 = { blue: pair.blue && usherIsOpen(usherById(pair.blue)) ? pair.blue : mine, red: pair.red && usherIsOpen(usherById(pair.red)) ? pair.red : (USHERS.find((u) => u.id !== mine && !u.opensAfter && !u.opensStat) ?? USHERS[0]).id };
+    const pick0 = { outfit: pendingOutfit && isItemOpen(outfitById(pendingOutfit), { state: getUnlockState(S), starsById }) ? pendingOutfit : myOutfit().id };
     openTogetherSetup({
       choices: stageChoices(STAGES, (i) => isOpen(i, starsOf), (st, i) => `Get two stars in ${(st.opensAfter ? stageById(st.opensAfter) : STAGES[i - 1]).name} to open ${st.name}.`), chosen: last.id,
-      characters: [
-        { label: "usher", perPlayer: true, chosen: pair0,
-          choices: USHERS.map((u) => ({ id: u.id, label: `${u.icon} ${u.short ?? u.name.replace(/ Usher$/, "")}`, ...(usherOpen(u, starsId) ? {} : { locked: `Get 3 stars in ${stageById(u.opensAfter).name} to meet ${u.name}.` }) })) },
-        { label: "Usher Outfit", chosen: pendingOutfit ?? myOutfit().id,
-          choices: OUTFITS.map((o) => ({ id: o.id, label: `${o.icon} ${o.short}`, ...(isItemOpen(o, { state: stUnlock, starsById }) ? {} : { locked: `${o.goal?.text ?? "Play more to unlock"}` }) })) },
-      ],
-      ask: "Each of you picks an usher and has your own families. Ready?",
-      onPlay: (id, _2, [chars, outfitId]) => { pair = { ...chars }; pendingOutfit = outfitId; armTogether(); location.hash = `#/play/${id}`; } });
+      ask: "Pick an usher each. Ready?",
+      onPlay: (id) => { pair = { ...pair0 }; pendingOutfit = pick0.outfit; armTogether(); location.hash = `#/play/${id}`; } });
+    addUsherRows(pair0, pick0);
   });
-  const perk = app.querySelector(".char-perk");
-  app.querySelectorAll("[data-usher]").forEach((b) => b.addEventListener("click", () => {
-    const u = usherById(b.dataset.usher);
-    S.setSetting("usher", u.id);
-    app.querySelectorAll("[data-usher]").forEach((x) => { const on = x === b; x.classList.toggle("picked", on); x.setAttribute("aria-pressed", on); });
-    app.querySelectorAll(".peek-locked").forEach((x) => x.classList.remove("peek-locked"));
-    if (perk) perk.innerHTML = `<b>${u.icon} ${esc(u.name)}:</b> ${esc(u.blurb)}`;
-    speak(u.say);
-  }));
-  app.querySelectorAll("[data-locked]").forEach((b) => b.addEventListener("click", () => {
-    app.querySelectorAll(".peek-locked").forEach((x) => x.classList.toggle("peek-locked", x === b));
-    if (perk) perk.innerHTML = `<b>🔒 ${esc(b.dataset.lockedName)}:</b> ${esc(b.dataset.lockedReq)}`;
-    speak(b.dataset.lockedReq);
-  }));
   speak("Families are coming to Mass! Can you find everyone a seat? Pick a church.");
 }
 /** The ushers Blue and Red picked on the setup sheet (kept for "Play together again"). */
 let pair = {};
 /** The usher you picked (if it's open; else the first). */
-function myUsher() { const u = usherById(S.settings().usher); return usherOpen(u, (id) => starsOf(stageById(id))) ? u : USHERS[0]; }
+function myUsher() { const u = usherById(S.settings().usher); return usherIsOpen(u) ? u : USHERS[0]; }
+/** The unlock kit remembers the worn usher too (its card): keep it the same as the game's own setting. */
+const syncUsherPick = () => { const u = myUsher(); if (getUnlockState(S).equipped.usher !== u.id) equipItem(S, "usher", u.id); };
+
+// Play together: each player picks their own usher (their rules for their side's pews), and you wear one outfit. Each row opens the same picture grid
+// as the home cards; each pick lives in its own small in-memory copy of the unlock state, so the saved usher and outfit never change here.
+function addUsherRows(pair, pick) {
+  const sheet = [...document.querySelectorAll(".tg-back .tg-sheet")].pop();
+  if (!sheet) return;
+  const mk = (who, { dock, label, get, set, preview, say: sayIt }) => {
+    const Who = who === "blue" ? "Blue" : who === "red" ? "Red" : "";
+    let mem = getUnlockState(S);
+    mem.equipped[dock.category] = get();
+    const SS = { settings: () => ({ ...S.settings(), unlocks: mem }), setSetting: (k, v) => { if (k === "unlocks") mem = v; } };
+    const row = document.createElement("div");
+    row.className = `tg-who tg-chef-row ${dock.category} ${who}`;
+    const paint = () => {
+      const it = dock.items.find((i) => i.id === get());
+      row.innerHTML = `<span class="tg-who-label ${who === "shared" ? "" : who}">${who === "blue" ? "🔵" : who === "red" ? "🔴" : "👔"} ${esc(label)}</span>
+        <button type="button" class="tg-chef-open ${who}" data-tg-pick="${dock.category}-${who}" aria-haspopup="dialog" aria-label="Change ${esc(label)}, now ${esc(it.name)}">
+          <span class="tg-chef-pic" style="background:${esc(it.swatch ?? "#eee")}" aria-hidden="true"><span class="sw-emoji">${it.icon}</span><img class="sw-img" data-uimg src="${esc(it.img)}" alt=""></span>
+          <b>${esc(it.name)}</b><span class="tg-chef-change">Change ›</span></button>`;
+      row.querySelector("button").addEventListener("click", () => {
+        speak(sayIt);
+        openUnlockSheet({ ...dock, label, S: SS, starsById, preview, onPick: (item) => set(item.id), onClose: paint });
+      });
+    };
+    paint();
+    return row;
+  };
+  const rows = [
+    mk("blue", { dock: USHER_DOCK, label: "Blue's usher", get: () => pair.blue, set: (id) => { pair.blue = id; }, preview: previewUsher, say: "Blue, pick your usher!" }),
+    mk("red", { dock: USHER_DOCK, label: "Red's usher", get: () => pair.red, set: (id) => { pair.red = id; }, preview: previewUsher, say: "Red, pick your usher!" }),
+    mk("shared", { dock: OUTFIT_DOCK, label: "Your outfit", get: () => pick.outfit, set: (id) => { pick.outfit = id; }, preview: previewOutfit, say: "Pick the outfit you both wear!" }),
+  ];
+  const anchor = sheet.querySelector(".tg-who:not(.tg-chef-row)") ?? sheet.querySelector("[data-go]");
+  rows.forEach((r) => anchor.before(r));
+}
 
 // what to say: most lines once a round, never too close together
 function talker(bubble) {
@@ -188,9 +218,8 @@ function viewPlay(stageId) {
   if (!daily && !isOpen(si, starsOf)) { location.hash = "#/"; return; }
   if (!daily) S.setSetting("lastStage", stage.id);
   const service = stage.rite === "byzantine" ? "Liturgy" : "Mass"; // a Byzantine church: the Divine Liturgy, not Mass
-  const unlockedBefore = new Set(USHERS.filter((u) => usherOpen(u, starsById)).map((u) => u.id));
   const outfit = two && pendingOutfit && isItemOpen(outfitById(pendingOutfit), { state: getUnlockState(S), starsById }) ? outfitById(pendingOutfit) : myOutfit();
-  const tracker = createRunTracker({ S, items: OUTFITS, starsById });
+  const tracker = createRunTracker({ S, items: ALL_ITEMS, starsById });
   document.body.classList.add("in-game", "usher-game");
   app.innerHTML = `
     <section class="ush-play${stage.endless ? " night" : ""}">
@@ -216,7 +245,9 @@ function viewPlay(stageId) {
   const coach = two || daily ? null : coachFor(S, (line) => talk(line, { urgent: true }));
   const tip = (id, lines, at) => !!coach?.tip(id, vary(`tip-${id}`, lines), at);
   const tipDone = (id) => coach?.done(id);
-  let alive = true, raf = 0, nave = null;
+  let alive = true, raf = 0, nave = null, stopGp = null, onResize = null;
+  // the round's window/controller hooks: released on every way out (finish, back, a new round)
+  const releaseInput = () => { stopGp?.(); stopGp = null; if (onResize) removeEventListener("resize", onResize); onResize = null; };
   // each side (or the one solo line) has its own state: is its usher walking, and which family is at its doors
   const sides = two ? ["blue", "red"] : [undefined];
   const lane = new Map(sides.map((side) => [side, { walking: false, lastFront: null }]));
@@ -226,14 +257,14 @@ function viewPlay(stageId) {
     say(bubble, "Opening the church doors…", { speakText: false });
     const models = await loadModels(MODELS);
     if (!alive) return;
-    const openUsher = (id) => { const u = usherById(id); return usherOpen(u, starsById) ? u : myUsher(); };
+    const openUsher = (id) => { const u = usherById(id); return usherIsOpen(u) ? u : myUsher(); };
     const whoBy = two ? { blue: openUsher(pair.blue), red: openUsher(pair.red) } : null;
     const who = whoBy?.blue ?? myUsher();
     nave = createNave(canvas, { models, rite: stage.rite, night: !!stage.endless, usherId: who.id, speed: who.speed, two,
-      usherIds: two ? { blue: whoBy.blue.id, red: whoBy.red.id } : {}, speeds: two ? { blue: whoBy.blue.speed, red: whoBy.red.speed } : {}, outfitId: outfit.id,
+      usherIds: two ? { blue: whoBy.blue.id, red: whoBy.red.id } : {}, speeds: two ? { blue: whoBy.blue.speed, red: whoBy.red.speed } : {}, outfitId: outfit.id, churchStyle: wornLook(CHURCH_DOCK), feast: stage.id,
       seats: two ? TOGETHER.seats : undefined }); // two players: longer pews (and a wider church to hold them)
     const fitView = () => nave?.resize({ top: ($(".hud")?.offsetHeight ?? 56) + 6, bottom: (bubble.offsetHeight || 60) + ($(".line-up")?.offsetHeight ?? 40) + 20 });
-    fitView(); addEventListener("resize", fitView);
+    fitView(); onResize = fitView; addEventListener("resize", fitView);
     const g = newGame({ seed: daily ? dailySeed("usher", dateKey) : Math.floor(Math.random() * 1e9), stage, usher: who, players: two ? 2 : 1, ushers: whoBy ?? {} });
     window.__usher = { game: g, nave }; // (for the browser tests)
     const laneAt = (side) => (two ? g.lanes[side].at : g.at);
@@ -266,18 +297,18 @@ function viewPlay(stageId) {
         if (autoScoot(g, id).type === "scooted") { tracker.bump("scoots", 1); sfx.whoosh(); nave.sync(g); talk.once("auto", "Scoot over, please! People make room right away for the experienced usher."); }
         const empty = g.pews[id].seats.filter((s) => !s).length;
         if (current(g, side) && empty === 0) talk("This pew is full. Tap a different pew!");
-        else if (!tip("sit", ["Now tap the button again to seat them!", "Tap the button to sit the family down!"], spotOf(id))) talk.once("at-pew", who.noScoot ? "Tap the pew again to seat them!" : "Swipe to make room, then tap the button again to seat them!");
+        else if (!tip("sit", ["Now tap the button again to seat them!", "Tap the button to sit the family down!"], spotOf(id))) talk.once("at-pew", (whoBy?.[side ?? "blue"] ?? who).noScoot ? "Tap the pew again to seat them!" : "Swipe to make room, then tap the button again to seat them!");
         return;
       }
       if (r.type === "full") { sfx.tap(); talk("This pew is full. Tap a different pew!", { urgent: true }); return; }
       if (r.type === "some") {
-        tracker.bump("people", r.placed.length);
+        tracker.bump("people", r.placed.length); if (g.pews[id].standing) tracker.bump("standing", r.placed.length);
         tipDone("sit"); L.walking = true; sfx.chime(); await nave.sync(g); L.walking = false;
         if (two) counters.set(side, g.by[side].people);
         if (!g.over) talk(`${NUM[r.left] ?? r.left} more to seat. Tap another pew!`, { urgent: true }); return;
       }
       if (r.type === "seated") {
-        tracker.bump("people", r.placed.length);
+        tracker.bump("people", r.placed.length); if (g.pews[id].standing) tracker.bump("standing", r.placed.length);
         if (r.together) tracker.bump("together", 1);
         if (r.quick) tracker.bump("quick", 1);
         tipDone("sit"); L.walking = true; const entered = nave.sync(g);
@@ -301,7 +332,7 @@ function viewPlay(stageId) {
       choose(id, two ? (e.detail === 0 ? sideOfPew(id) : sideOfX(e.clientX, innerWidth)) : undefined);
     });
     const gpSide = new Map();
-    const stopGp = registerGamepadHandler((cur, prev, _dt, padIdx) => {
+    stopGp = registerGamepadHandler((cur, prev, _dt, padIdx) => {
       if (ended || g.over) return false;
       const side = two ? (padIdx === 1 ? "red" : "blue") : undefined;
       const sidePews = g.pews.filter((p) => !two || sideOfPew(p.id) === side);
@@ -381,6 +412,17 @@ function viewPlay(stageId) {
           b.classList.toggle("here", here); b.disabled = lane.get(two ? sideOfPew(id) : undefined).walking;
           b.setAttribute("aria-label", here ? (standing ? "Have them stand here" : "Seat them in this pew") : standing ? "Standing room at the back" : `Pew ${id + 1}`);
         }
+        // the Sacristan knows every pew: the ones with room for the whole family glow (each player's own side when two)
+        if (sides.some((side) => (two ? whoBy[side] : who).glow)) {
+          const ids = [];
+          for (const side of sides) {
+            const fam = current(g, side);
+            if (!(two ? whoBy[side] : who).glow || !fam) continue;
+            const need = fam.size - fam.seated;
+            for (const p of g.pews) if (!p.standing && (!two || sideOfPew(p.id) === side) && longestRun(p) >= need) ids.push(p.id);
+          }
+          nave.hintPews(ids);
+        }
         // the 📌 over anyone who won't scoot
         const seen = new Set();
         for (const st of nave.stayers()) {
@@ -430,28 +472,11 @@ function viewPlay(stageId) {
         bestLine = `<p class="final-score">${two ? "Together you scored" : "You scored"} <b>${g.score}</b>${newBest ? " · a new best!" : ` · ${two ? "your best together" : "your best"}: ${best}`}</p>`;
         if (two) bestLine = `<p class="final-score">${newBest ? "A new best together!" : `Your best together: ${best}`}</p>`; // (the big score is in the card below)
       }
-      cancelAnimationFrame(raf); stopGp(); nave.dispose(); nave = null;
+      cancelAnimationFrame(raf); releaseInput(); nave.dispose(); nave = null;
       document.body.classList.remove("usher-game");
       showFinish(app, { id: daily ? `daily-${dateKey}` : progressId(stage), stars, mistakes: 0, byStars: true, newBest: beatBest,
         title: daily ? (newBest ? "New daily best!" : "Today's Challenge!") : newBest ? "A new best!" : stage.endless ? "What a night!" : `Everyone's ready for ${service === "Liturgy" ? "the Liturgy" : "Mass"}!`,
         done: `${two ? "Together you scored" : "You scored"} ${g.score}.`, again: daily ? "#/play/daily" : `#/play/${stage.id}`, onAgain: route, next: opens ? { href: `#/play/${nextStage.id}`, label: `${nextStage.icon} ${nextStage.name}` } : null });
-      const fresh = USHERS.filter((u) => usherOpen(u, starsById) && !unlockedBefore.has(u.id));
-      if (fresh.length) app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", `<p class="finish-unlock">🎉 You can play as ${fresh.map((u) => `<b>${esc(u.name)}</b>`).join(" and ")} now!</p>`);
-      const openUshers = USHERS.filter((u) => usherOpen(u, starsById)), pickedId = myUsher().id;
-      if (openUshers.length >= 2 && !two) {
-        app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", `
-          <div class="finish-pick">
-            <p class="finish-pick-label">Pick your usher for next time:</p>
-            <div class="finish-picks">
-              ${openUshers.map((u) => `<button type="button" class="pick-chip${u.id === pickedId ? " picked" : ""}" data-pick="${u.id}" aria-pressed="${u.id === pickedId}"><span>${u.icon}</span><b>${esc(u.name)}</b>${!unlockedBefore.has(u.id) ? `<span class="pick-new">✨ New!</span>` : ""}</button>`).join("")}
-            </div>
-          </div>`);
-        app.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => {
-          const u = usherById(b.dataset.pick); S.setSetting("usher", u.id);
-          app.querySelectorAll("[data-pick]").forEach((x) => { const on = x === b; x.classList.toggle("picked", on); x.setAttribute("aria-pressed", String(on)); });
-          sfx.select(); speak(u.say);
-        }));
-      }
       if (two) {
         const sum = togetherSummaryHtml({ blue: g.by.blue.people, red: g.by.red.people }, { verb: "seated", thing: "person", things: "people", score: g.score, stars, need: stars < 3 ? `${g.stage.star3} for three stars` : "" });
         app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", sum.html);
@@ -460,28 +485,38 @@ function viewPlay(stageId) {
       }
       app.querySelector(".finish h1")?.insertAdjacentHTML("afterend", `${bestLine}
         <p class="muted">${stage.endless ? `ushered ${Math.floor(g.t / 60)}:${String(Math.floor(g.t % 60)).padStart(2, "0")} · ${g.left} went home · ` : ""}${g.together} families together · ${g.split} split up · ${g.seatedPeople} people seated${stars < 3 ? ` · ${g.stage.star3} for three stars` : ""}</p>`);
+      // like Bell Tower: one card for the usher (the same picture grid and live look as the home screen), the outfit and church to pick for next time,
+      // and the prize reveals one after another: a new usher, then a new outfit, then a new church look
       tracker.checkNow({ starsById });
-      const freshOutfits = tracker.takeFresh();
-      const freshOutfitIds = new Set(freshOutfits.map((x) => x.id));
-      let outfitPickCtl = null;
+      const freshAll = tracker.takeFresh(), freshOf = (cat) => freshAll.filter((i) => i.category === cat);
+      const onUsher = (item) => S.setSetting("usher", item.id);
+      let outfitCtl = null, churchCtl = null;
       if (!two) {
-        const outfitPickHtml = renderFinishUnlockPick({ items: OUTFITS, category: "outfit", icon: "👔", label: "Pick your Usher Outfit for next time", S, starsById, freshIds: freshOutfitIds });
-        if (outfitPickHtml) {
-          const finishPicks = app.querySelectorAll(".finish .finish-pick");
-          const anchor = finishPicks[finishPicks.length - 1] ?? app.querySelector(".finish .row.center");
-          anchor?.insertAdjacentHTML("afterend", outfitPickHtml);
-          outfitPickCtl = wireFinishUnlockPick(app, { items: OUTFITS, category: "outfit", icon: "👔", S, preview: previewOutfit });
-        }
+        syncUsherPick(); outfitPics(!!myUsher().woman);
+        const after = (html) => app.querySelector(".finish .row.center")?.insertAdjacentHTML("afterend", html);
+        // (added bottom-up: the last one added sits right under the buttons)
+        const pickOf = (dock, preview) => {
+          const html = renderFinishUnlockPick({ ...dock, label: `Pick ${dock.label.replace(/^Your /, "your ")} for next time`, S, starsById, freshIds: new Set(freshOf(dock.category).map((i) => i.id)), max: 4 });
+          if (html) after(html);
+          return html ? wireFinishUnlockPick(app, { ...dock, S, preview, starsById }) : null;
+        };
+        churchCtl = pickOf(CHURCH_DOCK, previewChurch); outfitCtl = pickOf(OUTFIT_DOCK, previewOutfit);
+        after(`<div class="finish-pick finish-chef" data-finish-usher>${renderUnlockDock({ ...USHER_DOCK, S, starsById, compact: true, solo: true })}</div>`);
+        wireUnlockDock(app, { ...USHER_DOCK, S, starsById, preview: previewUsher, onPick: onUsher });
       }
-      if (freshOutfits.length) {
-        mountUnlockReveal(app, { items: freshOutfits, S, category: "outfit", preview: previewOutfit, onEquip: (item) => outfitPickCtl?.sync?.(item.id) });
-      }
+      const reveals = [
+        [freshOf("usher"), { category: "usher", preview: previewUsher, onEquip: onUsher }],
+        [freshOf("outfit"), { category: "outfit", preview: previewOutfit, onEquip: (item) => outfitCtl?.sync?.(item.id) }],
+        [freshOf("churchStyle"), { category: "churchStyle", preview: previewChurch, onEquip: (item) => churchCtl?.sync?.(item.id) }],
+      ].filter(([items]) => items.length);
+      const next = (k) => { if (reveals[k]) mountUnlockReveal(app, { items: reveals[k][0], S, ...reveals[k][1], onClose: () => next(k + 1) }); };
+      next(0);
       // the finish screen's "All Angelio games" goes to the games page here, not the home page
       const all = app.querySelector(".finish .finish-links a[href=\"https://angelio.org/\"]"); if (all) all.href = "https://angelio.org/games/";
     }
   })();
 
-  return () => { alive = false; coach?.stop(); cancelAnimationFrame(raf); nave?.dispose(); nave = null; };
+  return () => { alive = false; coach?.stop(); cancelAnimationFrame(raf); releaseInput(); nave?.dispose(); nave = null; };
 }
 
 installClickSounds();

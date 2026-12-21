@@ -1,5 +1,5 @@
 // 3D Voxel Diorama & Prize Box controller (angelio.org/games/diorama/).
-import { CATEGORIES, DEFAULT_BASES, PIECES, SEASON_PIECES, pieceById, baseById, mergeBases, isLightPiece } from "./catalog.js";
+import { CATEGORIES, DEFAULT_BASES, PIECES, SEASON_PIECES, pieceById, baseById, mergeBases, isLightPiece, esc } from "./catalog.js";
 import { DIORAMA_SEASONS, dioramaSeason } from "./seasons.js";
 import {
   loadBells, saveBells, loadDiorama, saveDiorama, demoDiorama, topWorldTabs, lockedRewards, nextBoxCost, DIORAMA_KEY,
@@ -373,8 +373,8 @@ function renderTopBar() {
   $("#base-tabs").innerHTML = tabs.map((b) => {
     const active = diorama.base === b.id;
     const count = (diorama.placed[b.id] ?? []).length;
-    return `<button type="button" class="base-tab" data-base="${b.id}" aria-pressed="${active}">
-      <span>${b.emoji} ${b.short ?? b.name}</span>
+    return `<button type="button" class="base-tab" data-base="${esc(b.id)}" aria-pressed="${active}">
+      <span>${esc(b.emoji)} ${esc(b.short ?? b.name)}</span>
       ${showQty && count ? `<span class="tab-qty">${count}</span>` : ""}
     </button>`;
   }).join("");
@@ -490,13 +490,13 @@ function openWorldsModal() {
     const placedCount = (diorama.placed[b.id] ?? []).length;
     const swatch = `background:linear-gradient(135deg, ${b.palette.sky} 0%, ${b.palette.tileA} 68%, ${b.palette.accent} 100%)`;
     const badge = active ? "✓ Here" : isOwned ? `${placedCount} 🧱` : "🔒 Prize Box";
-    return `<button type="button" class="world-card${active ? " active" : ""}${isOwned ? "" : " locked"}" data-world="${b.id}" data-owned="${isOwned ? "1" : "0"}">
+    return `<button type="button" class="world-card${active ? " active" : ""}${isOwned ? "" : " locked"}" data-world="${esc(b.id)}" data-owned="${isOwned ? "1" : "0"}">
       <div class="world-swatch" style="${swatch}">
-        <span>${b.emoji}</span>
+        <span>${esc(b.emoji)}</span>
         <span class="world-chip">${badge}</span>
       </div>
-      <b>${b.name}</b>
-      <small>${isOwned ? b.blurb : "Unlock inside the Prize Box!"}</small>
+      <b>${esc(b.name)}</b>
+      <small>${isOwned ? esc(b.blurb) : "Unlock inside the Prize Box!"}</small>
     </button>`;
   }).join("");
 }
@@ -546,9 +546,9 @@ function openPrizeModal(forceReveal = null) {
       body.innerHTML = `
         <div class="reveal-stage"><canvas id="prize-canvas" class="world-spot" width="360" height="220"></canvas></div>
         <span class="rarity-tag rare">🌍 NEW WORLD UNLOCKED!</span>
-        <h2 id="prize-heading">${b.emoji} ${b.name}</h2>
-        <p>${b.blurb}</p>
-        <button type="button" class="prize-cta teal" id="visit-won">🌍 Visit ${b.short ?? b.name}!</button>
+        <h2 id="prize-heading">${esc(b.emoji)} ${esc(b.name)}</h2>
+        <p>${esc(b.blurb)}</p>
+        <button type="button" class="prize-cta teal" id="visit-won">🌍 Visit ${esc(b.short ?? b.name)}!</button>
         ${anotherButton()}
       `;
       spot(() => createBaseSpotlight($("#prize-canvas"), b, models));
@@ -693,10 +693,10 @@ function openStageChoices() {
   body.innerHTML = `
     <h2 id="prize-heading">Pick a new stage!</h2>
     <div class="stage-pick">${offer.map((b) => `
-      <button type="button" class="world-card stage-card" data-stage="${b.id}" aria-pressed="false">
-        <div class="world-swatch" style="${worldSwatch(b)}"><span>${b.emoji}</span></div>
-        <b>${b.name}</b>
-        <small>${b.blurb}</small>
+      <button type="button" class="world-card stage-card" data-stage="${esc(b.id)}" aria-pressed="false">
+        <div class="world-swatch" style="${worldSwatch(b)}"><span>${esc(b.emoji)}</span></div>
+        <b>${esc(b.name)}</b>
+        <small>${esc(b.blurb)}</small>
       </button>`).join("")}
     </div>
     <button type="button" class="prize-cta teal" id="take-stage" hidden></button>

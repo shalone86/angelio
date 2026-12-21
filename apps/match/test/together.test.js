@@ -109,9 +109,9 @@ test("take turns: 3 stars within reach of a pair that remembers a few cards; a s
   }
   assert.equal(TOGETHER.calmMisses, 9, "calm mode: 3 stars for two allows 9 misses (6 for one)");
 });
-test("the setup offers every stage, the Patron Helper and the card style; end screens (turns and race) show the shared score and Play together again", () => {
+test("the setup offers every stage, the Patron Helper, card back and table (rows that open the grid); end screens (turns and race) show the shared score and Play together again", () => {
   const src = readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8"), race = readFileSync(new URL("../public/js/race.js", import.meta.url), "utf8");
-  assert.match(src, /stageChoices\(STAGES/); assert.match(src, /label: "Patron Helper"/); assert.match(src, /label: "Card style"/);
+  assert.match(src, /stageChoices\(STAGES/); assert.match(src, /addPickRows\(shared\)/); assert.match(src, /label: "Your helper"/); assert.match(src, /label: "Card back"/); assert.match(src, /label: "Your table"/);
   assert.match(src, /addPlayTogetherAgain\(app/); assert.match(src, /score: Math\.round\(g\.score\), stars/);
   assert.match(race, /addPlayTogetherAgain\(app/); assert.match(race, /score: Math\.round\(b\.g\.score \+ r\.g\.score\), stars/);
 });

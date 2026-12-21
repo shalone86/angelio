@@ -1,6 +1,8 @@
 // Unlockable Patron Helpers in Saints Match: the Altar Server starter plus 3 male & 3 female saints
 // unlocked with 3 stars on each stage. Every patron brings a signature strength and trade-off.
 // Pure data: used by match.js, app.js and test/match.test.js.
+import { saintById } from "./saints.js";
+import { stageById } from "./stages.js";
 
 export const HELPERS = [
   {
@@ -51,6 +53,24 @@ export const HELPERS = [
     say: "St. Cecilia brings calm music: no wind swaps, and your combo timer lasts much longer!",
   },
 ];
+
+/** Each helper's picture (img/chars/<id>.svg, baked by tools/char-tiles.mjs from the saint's own model and look). */
+export const helperModel = (h) => (h.saintId ? `saint-${h.saintId}-idle` : "server-idle");
+export const helperLook = (h) => (h.saintId ? saintById(h.saintId).look : { hair: "#4a2c1a", skin: "#efc6a0", eyes: "#2a1a10", shirt: "#f4efe2", belt: "#c8262f", shoes: "#1b1410" });
+for (const h of HELPERS) h.img = `img/chars/${h.id}.svg`;
+
+export const HELPER_SHORT = { starter: "Server", anthony: "Anthony", lucy: "Lucy", chrysostom: "Chrysostom", clare: "Clare", carlo: "Carlo", cecilia: "Cecilia" };
+
+/** The helpers as unlock-kit items (kit/unlocks.js cards and grid): open at 3★ on the helper's stage. */
+export const helperItems = () => HELPERS.map((h) => ({
+  id: h.id, category: "helper", name: h.name, short: HELPER_SHORT[h.id], icon: h.icon, img: h.img,
+  swatch: h.saintId ? saintById(h.saintId).cardBg : "#fff3d6", starter: !h.opens,
+  blurb: h.blurb, say: h.say,
+  goal: h.opens ? { title: "Meet " + h.name, text: `Get ${h.opens.stars}★ in ${stageById(h.opens.stage).name}`, stage: h.opens.stage, stars: h.opens.stars } : undefined,
+}));
+
+/** The helper's face for the in-play bubble: his picture, with the emoji showing until (or if) it loads (kit/unlocks.js marks `.has-img`). */
+export const helperFace = (h) => `<span class="sw-emoji">${h.icon}</span><img class="sw-img" data-uimg src="${h.img}" alt="" decoding="async">`;
 
 export const helperById = (id) => HELPERS.find((h) => h.id === id) ?? HELPERS[0];
 

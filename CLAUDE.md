@@ -1,6 +1,14 @@
 # Notes for AI assistants working in this repo
 
 - **The owner is Shalone Cason, a man (he/him).** In the recordings he is Dad; his wife is Mom. Never call him "she".
+- **Use AI wherever it does the job (owner's rule, Dec 21, 2026):** "if AI can do it, I'll let it do it for the sake of time and
+  quality. If AI can't do it, either we'll find a workaround or have humans do it." He doesn't have time to make everything
+  (recording Letter Lane's sounds was hard enough, done only because AI wasn't up to par): the choice is this site with AI, or no
+  site. His part is reviewing: he and his kids use the apps every day and find the glitches. So: reach for AI first (voices,
+  singing, art, music), hand-make only what AI does badly, and say plainly when it does badly.
+  **No notes about AI on the site** ("people don't care"): no "made without AI", "no AI voices", "drawn by hand" promises. Remove any you find.
+- **Questions for him come as a box he can click or type in (owner's wish, Dec 19, 2026):** "I always forget and have to scroll
+  back to see what I'm answering." Use the question tool (choices, with room to type), not a question buried in a long message.
 - **Keep docs short and visual:** Human time is valuable — never write walls of text or thousands of words. Make what a feature **does and doesn't** do clear in as few words as possible, and add real screenshots (`docs/img/`) wherever an image explains it faster than prose.
 - **UI and UX come first (owner's rule, Dec 2026):** it is of the utmost importance not to burden players with a bunch of
   menus before they even get to play. Tapping a game should drop you straight into play (last or easiest stage, current
@@ -65,6 +73,10 @@
 - **Search before you make one:** every character and prop and where it's used is in `docs/characters-and-props.md`
   (also the Studio's 🔎 Characters & props page, angelio.org/studio/assets/, and a Lesson Studio tab). Reuse what's there
   instead of making a second copy. After adding or changing one, run `node tools/asset-list.mjs` (`npm test` fails until you do).
+  Before making or changing a lesson's scenes, run `node tools/cast-check.mjs <course>/<lesson>`: it lists the
+  checklist's characters that match the lesson's words (his note, Dec 19, 2026: Saint Augustine was a generic bishop while `augustine-idle` existed).
+- **His repeat fixes (Dec 19, 2026):** `docs/lesson-fixes.md` lists every note he has given on a 3D lesson. Go down it before
+  showing him a lesson, and add a line for each new note, so he never gives one twice.
 - **3D tricks master list (owner's rule, Dec 18, 2026):** `docs/3d-tricks.md` lists every technique we use to animate his
   people and scenes (head turns and tilts, lying down, grow-in props, effects, camera moves…). Read it before any 3D lesson,
   scene or game. Whenever you design a new technique, add a row there in the same change.

@@ -18,7 +18,7 @@ test("the rules catch what would break a lesson", () => {
     [(p) => { p.level = 3; }, /Level 1 or Level 2/],
     [(p) => { p.teach = "<script>x</script>"; }, /bold/],
     [(p) => { p.pictures = p.pictures.slice(0, 3); }, /at least 6 picture words/],
-    [(p) => { p.words[0] = "zz|qq"; }, /chunk “zz” has no sound/],
+    [(p) => { p.words[0] = "xx|qq"; }, /chunk “xx” has no sound/],
   ];
   for (const [breakIt, want] of cases) {
     const p = base(); breakIt(p);

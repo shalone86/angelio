@@ -246,11 +246,14 @@ function ensureStyle() {
 /* The home cards: WHO (your character) and WHERE (your scenery) are two different-looking cards, side by side */
 .unlock-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 2px 0 8px; align-items: stretch; }
 .unlock-pair > .unlock-dock { margin: 0; }
-.unlock-dock.ucard { --uc: #d9822b; --uc-soft: color-mix(in srgb, var(--uc) 14%, var(--surface, #fff)); gap: 4px; margin: 2px 0 8px; align-content: start; }
+.unlock-dock.ucard { --uc: #d9822b; --uc-soft: #fdf1e3; gap: 4px; margin: 2px 0 8px; align-content: start; }
 .unlock-dock.ucard.where { --uc: #1f9b74; }
+.unlock-dock.ucard.what { --uc: #6a4fd0; }
+@supports not (color: color-mix(in srgb, red, blue)) { .unlock-dock.ucard.where { --uc-soft: #e5f5ef; } .unlock-dock.ucard.what { --uc-soft: #efebfa; } }
+@supports (color: color-mix(in srgb, red, blue)) { .unlock-dock.ucard { --uc-soft: color-mix(in srgb, var(--uc) 14%, var(--surface, #fff)); } }
 .unlock-dock.ucard .unlock-open { position: relative; display: grid; justify-items: center; align-content: start; gap: 3px; width: 100%; padding: 20px 8px 8px; text-align: center;
-  border-radius: 18px; border: 2px solid var(--uc); background: var(--uc-soft); color: var(--text); box-shadow: 0 3px 0 color-mix(in srgb, var(--uc) 55%, #000); font: 800 .95rem var(--font-display); }
-.unlock-dock.ucard .unlock-open:active { transform: translateY(2px); box-shadow: 0 1px 0 color-mix(in srgb, var(--uc) 55%, #000); }
+  border-radius: 18px; border: 2px solid var(--uc); background: var(--uc-soft); color: var(--text); box-shadow: 0 3px 0 rgb(0 0 0 / .3); box-shadow: 0 3px 0 color-mix(in srgb, var(--uc) 55%, #000); font: 800 .95rem var(--font-display); }
+.unlock-dock.ucard .unlock-open:active { transform: translateY(2px); box-shadow: 0 1px 0 rgb(0 0 0 / .3); box-shadow: 0 1px 0 color-mix(in srgb, var(--uc) 55%, #000); }
 .uc-tag { position: absolute; top: 6px; left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--uc); color: #fff; font: 900 .62rem/1.2 var(--font-display); letter-spacing: .08em; }
 .uc-pic { display: grid; place-items: center; position: relative; overflow: hidden; flex: none; font-size: 2.6rem; line-height: 1; }
 .uc-pic img.sw-img { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); object-fit: contain; }
@@ -258,6 +261,8 @@ function ensureStyle() {
 .unlock-dock.ucard.where .uc-pic::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34%; background: rgb(0 0 0 / .16); }
 .unlock-dock.ucard.where .uc-pic .sw-emoji { position: relative; z-index: 1; filter: drop-shadow(0 2px 2px rgb(0 0 0 / .3)); }
 .unlock-dock.ucard.where .uc-pic { width: 100%; height: 76px; border-radius: 12px; border: 3px solid var(--uc); font-size: 2.6rem; }
+.unlock-dock.ucard.what .uc-pic { width: 54px; height: 64px; border-radius: 9px; border: 3px solid var(--uc); background: #fff; box-shadow: 2px 3px 0 rgb(0 0 0 / .18); transform: rotate(-3deg); }
+.unlock-dock.ucard.what .uc-pic img.sw-img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .uc-what { margin-top: 2px; font: 800 .74rem/1.1 var(--font-display); text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .uc-name { font: 900 1.02rem/1.1 var(--font-display); color: var(--text); overflow-wrap: anywhere; }
 .uc-change { display: inline-flex; align-items: center; gap: 7px; margin-top: 3px; padding: 6px 12px; border-radius: 999px; background: var(--uc); color: #fff; font: 900 .9rem/1 var(--font-display); }
@@ -271,6 +276,7 @@ function ensureStyle() {
 .unlock-dock.ucard.solo .uc-pic { grid-row: 1 / span 3; }
 .unlock-dock.ucard.solo.where .uc-pic { width: 112px; height: 76px; }
 .unlock-dock.ucard.solo.who .uc-pic { width: 76px; height: 76px; }
+.unlock-dock.ucard.solo.what .uc-pic { width: 58px; height: 69px; }
 .unlock-dock.ucard.solo .uc-tag { position: static; justify-self: start; }
 .unlock-dock.ucard.solo .unlock-open { grid-template-rows: auto auto auto; }
 .unlock-dock.ucard.solo .uc-change { grid-column: 2; justify-self: start; }
@@ -410,6 +416,15 @@ export function clearToasts() {
 
 // ────────────────────────── End-of-stage Prize-Box Reveal ──────────────────────────
 
+// Leaving the page (route change, tab hidden) closes whichever overlay is open, through its own close path so its preview and key listener go too.
+let revealClose = null, sheetClose = null;
+if (typeof window !== "undefined" && window.addEventListener && !globalThis.__kitUnlockLeave) {
+  globalThis.__kitUnlockLeave = true;
+  const leave = () => { const fns = [sheetClose, peekClose, revealClose]; for (const f of fns) { try { f?.(); } catch { /* already gone */ } } };
+  window.addEventListener("hashchange", leave);
+  window.addEventListener("pagehide", leave);
+}
+
 export function mountUnlockReveal(root, { items = [], S, category, onEquip, onClose, preview } = {}) {
   if (typeof document === "undefined" || !items?.length) return null;
   clearToasts();
@@ -431,10 +446,13 @@ export function mountUnlockReveal(root, { items = [], S, category, onEquip, onCl
   let stopScene = null;
   const endScene = () => { try { stopScene?.(); } catch { /* gone either way */ } stopScene = null; };
   const close = () => {
+    if (revealClose === close) revealClose = null;
+    if (!back.isConnected) return;
     endScene();
     back.remove();
     onClose?.();
   };
+  revealClose = close;
 
   function showBox() {
     const first = items[0];
@@ -557,8 +575,8 @@ export function nextUnlock(items, { state, starsById } = {}) {
   return locked.map((item, k) => ({ item, k, pct: itemProgress(item, { state, starsById }).pct })).sort((a, b) => b.pct - a.pct || a.k - b.k)[0].item;
 }
 
-/** What each kind of dock is called on its card: "who" (a character) or "where" (the scenery). Anything else: the old look. */
-export const DOCK_KINDS = { who: { tag: "WHO", cls: "who" }, where: { tag: "WHERE", cls: "where" } };
+/** What each kind of dock is called on its card: "who" (a character), "where" (the scenery) or "what" (a card back, shown in a card-shaped frame; tag text from `tag`). Anything else: the old look. */
+export const DOCK_KINDS = { who: { tag: "WHO", cls: "who" }, where: { tag: "WHERE", cls: "where" }, what: { tag: "CARDS", cls: "what" } };
 export const dockKind = (kind) => (kind && DOCK_KINDS[kind] ? kind : null);
 
 // `surprise`: a locked item keeps its name and picture secret (a question mark) until it is earned; how to earn it still shows.
@@ -570,7 +588,7 @@ const nextLine = (item, prog, surprise = false) => `Next: ${surprise ? "❓ <b>A
         <span class="unlock-bar-wrap"><span class="unlock-bar"><i style="width:${prog.pct}%"></i></span><span class="unlock-bar-txt">${escHtml(prog.label)}</span></span>`;
 
 /** The one-row dock: what's on now, how many are open, and what opens next. Tapping it opens the grid (openUnlockSheet). */
-function compactDockInner({ items, category, label, S, starsById, surprise, icon = "🎨", kind }) {
+function compactDockInner({ items, category, label, S, starsById, surprise, icon = "🎨", kind, tag }) {
   const state = getUnlockState(S);
   const cur = equippedItem(S, items, category, { starsById });
   const openCount = items.filter((i) => isItemOpen(i, { state, starsById })).length;
@@ -579,7 +597,7 @@ function compactDockInner({ items, category, label, S, starsById, surprise, icon
     const k = DOCK_KINDS[kind];
     return `
       <button type="button" class="unlock-open" data-unlock-open aria-haspopup="dialog" aria-label="Change: ${escHtml(label)}, now ${escHtml(cur?.name ?? "")}">
-        <span class="uc-tag">${k.tag}</span>
+        <span class="uc-tag">${escHtml(tag || k.tag)}</span>
         <span class="uc-pic" style="${kind === "where" ? `background:${escHtml(cur?.swatch || "#9bd")}` : ""}" aria-hidden="true">${swatchInner(cur)}</span>
         <span class="uc-what">${escHtml(label)}</span>
         <b class="uc-name">${escHtml(cur?.name ?? "")}</b>
@@ -632,9 +650,10 @@ export function openUnlockSheet({ items, category, label = "Style", S, starsById
     </div>`;
   document.body.appendChild(back);
   let closed = false;
-  const close = () => { if (closed) return; closed = true; back.remove(); removeEventListener("keydown", onKey); onClose?.(); };
+  const close = () => { if (closed) return; closed = true; if (sheetClose === close) sheetClose = null; back.remove(); removeEventListener("keydown", onKey); onClose?.(); };
   const onKey = (e) => { if (e.key === "Escape") close(); };
   addEventListener("keydown", onKey);
+  sheetClose = close;
   back.addEventListener("click", (e) => { if (e.target === back || e.target.closest("[data-unlock-close]")) close(); });
   wirePicks(back, { items, category, S, starsById, onPick, preview, surprise, kind });
   return { close };
@@ -645,12 +664,12 @@ export function openUnlockSheet({ items, category, label = "Style", S, starsById
  * CARD instead: a picture, what it changes ("Your porter"), the name, a "Change 5/10" button, and what opens next. `solo: true`
  * for a card on its own (a wide row); two cards go side by side in renderUnlockPair. Items may carry `img` (a picture URL).
  */
-export function renderUnlockDock({ items, category, label = "Style", S, starsById, compact = false, surprise = false, icon = "🎨", kind, solo = false }) {
+export function renderUnlockDock({ items, category, label = "Style", S, starsById, compact = false, surprise = false, icon = "🎨", kind, solo = false, tag }) {
   ensureStyle();
   if (compact) {
     const k = dockKind(kind);
     return `
-    <section class="unlock-dock compact${k ? ` ucard ${k}${solo ? " solo" : ""}` : ""}" data-unlock-dock="${escHtml(category)}" data-unlock-compact${k ? ` data-kind="${k}"` : ""} aria-label="${escHtml(label)}">${compactDockInner({ items, category, label, S, starsById, surprise, icon, kind: k })}
+    <section class="unlock-dock compact${k ? ` ucard ${k}${solo ? " solo" : ""}` : ""}" data-unlock-dock="${escHtml(category)}" data-unlock-compact${k ? ` data-kind="${k}"${tag ? ` data-tag="${escHtml(tag)}"` : ""}` : ""} aria-label="${escHtml(label)}">${compactDockInner({ items, category, label, S, starsById, surprise, icon, kind: k, tag })}
     </section>`;
   }
   const state = getUnlockState(S);
@@ -684,7 +703,7 @@ export function renderUnlockDock({ items, category, label = "Style", S, starsByI
     </section>`;
 }
 
-/** Two cards side by side (a WHO and a WHERE): `a` and `b` are renderUnlockDock options (with `kind`). */
+/** Two cards side by side (a WHO and a WHERE): `a` and `b` are renderUnlockDock options (with `kind`). A third (a "what") goes full width below with `solo: true`. */
 export function renderUnlockPair(a, b) {
   return `<div class="unlock-pair">${renderUnlockDock({ ...a, compact: true })}${renderUnlockDock({ ...b, compact: true })}</div>`;
 }
@@ -694,10 +713,11 @@ export function wireUnlockDock(root, { items, category, S, starsById, onPick, pr
   const dock = root?.querySelector?.(`[data-unlock-dock="${category}"]`);
   if (!dock) return;
   kind = dockKind(kind) ?? dockKind(dock.dataset.kind) ?? undefined;
+  const tag = dock.dataset.tag || undefined;
   if (dock.hasAttribute("data-unlock-compact")) {
     const wire = () => dock.querySelector("[data-unlock-open]")?.addEventListener("click", () => {
       sfx.click();
-      openUnlockSheet({ items, category, label, S, starsById, preview, onPick, surprise, icon, kind, onClose: () => { dock.innerHTML = compactDockInner({ items, category, label, S, starsById, surprise, icon, kind }); wire(); } });
+      openUnlockSheet({ items, category, label, S, starsById, preview, onPick, surprise, icon, kind, onClose: () => { dock.innerHTML = compactDockInner({ items, category, label, S, starsById, surprise, icon, kind, tag }); wire(); } });
     });
     wire();
     return;

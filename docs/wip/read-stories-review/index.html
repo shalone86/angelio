@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read Aloud stories review</title>
+<meta name="claude:search" content="A review page for short first-grade reading stories with tap-the-answer questions in a kids reading app. Play each story in the real player, read every story and question with the right answer marked, choose good or change for each, write notes, and copy all answers as text. Also called a content review or feedback form.">
+<style>
+/*SHARED-CSS*/
+/* this page */
+.player { position: sticky; top: 0; z-index: 30; background: var(--bg); padding: 8px 0; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+.player iframe { width: 100%; height: min(80vh, 660px); border: 1.5px solid var(--line); border-radius: 14px; background: #fffaf0; display: block; }
+.player.small iframe { display: none; }
+.player .acts { justify-content: space-between; }
+.player .now { font: 800 .9rem var(--display); color: var(--muted); }
+.story { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: grid; gap: 6px; font-size: 1.05rem; }
+.story p::before { content: attr(data-n); font: 800 .7rem var(--display); color: var(--muted); margin-right: 6px; }
+.q { border-top: 1px dashed var(--line); padding-top: 10px; display: grid; gap: 6px; }
+.q h4 { margin: 0; font: 800 1rem var(--display); }
+.q .skill { font: 800 .72rem var(--display); color: var(--honey); background: var(--honey-soft); border-radius: 99px; padding: 2px 8px; margin-left: 6px; white-space: nowrap; }
+.q ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.q li { border: 1.5px solid var(--line); border-radius: 10px; padding: 5px 10px; }
+.q li.right { border-color: var(--leaf); background: var(--leaf-soft); font-weight: 800; }
+.q li.right::after { content: " ✓"; color: var(--leaf); }
+.nm { background: var(--honey-soft); border-radius: 5px; padding: 0 3px; }
+.hint { color: var(--muted); font-size: .9rem; margin: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Read Aloud: stories with questions (3rd, 4th and 5th grade)</h1>
+  <p class="lede">Fourteen of your Read Together stories: 4 for 3rd grade, 5 for 4th, 5 for 5th, each with 4 draft questions. That is every longer story you have, so this is the last round. Your story words are unchanged. 1st and 2nd grade are live and works the same way, so this page is only the stories and questions. Mark each one, add a note where you want a change, then copy your answers at the bottom.</p>
+
+  <div class="player small" id="player">
+    <div class="acts">
+      <span class="now" id="now">Tap ▶ Play it on a story to try the real thing here.</span>
+      <button type="button" class="show alt" id="size" hidden>Hide</button>
+    </div>
+    <iframe id="frame" title="Read Aloud, the real app"></iframe>
+  </div>
+
+  
+
+  <section class="sec">
+    <h2>The stories</h2>
+    <p class="first">✓ marks the answer counted right. The tag says what the question practices.</p>
+    <div id="stories" style="display:grid;gap:14px"></div>
+  </section>
+
+  
+
+  
+
+  <section class="sec">
+    <h2>What next</h2>
+    <div id="next" style="display:grid;gap:10px"></div>
+  </section>
+
+  <div class="done">
+    <button type="button" class="copy" id="copy">Copy my answers</button>
+    <span class="count" id="count"></span>
+    <textarea id="out" readonly aria-label="Your answers as text"></textarea>
+  </div>
+</main>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const SKILL = { sequence: "what happened when", main: "main idea", "who-where": "who and where", why: "why", infer: "figuring it out" };
+const HOWS = []; const OLD_HOWS = [
+  ["flow", "The flow: read the story page by page (tap a word to hear it, or “Read it to me”), then the questions one at a time."],
+  ["wrong", "A wrong tap: a kind line, try again, and “Look back at the story” glows. After two misses the answer is shown, with the story sentence that tells it."],
+  ["menu", "Where it lives: a “Stories” row at the end of 1st grade in Read Aloud, one card per story with stars. No new menu."],
+  ["studio", "The Studio: each Read Together story has a “Questions for Read Aloud” part where you add, change or remove questions. Yours always win over these drafts."],
+];
+const SHOTS = [["read-stories-menu.png", "The Stories row"], ["read-stories-story.png", "A story page"], ["read-stories-question.png", "A question"], ["read-stories-wrong.png", "After a wrong tap"], ["read-stories-shown.png", "Answer shown after two misses"], ["read-stories-finish.png", "Finish"], ["read-stories-studio.png", "The Studio's question editor"]];
+const NEXT = [
+  ["live", "Put 3rd, 4th and 5th grade live once your changes are in", [["yes", "Yes"], ["wait", "Wait", 1]]],
+];
+const stories = await (await fetch("stories.json")).json();
+const names = [];
+const TAP = []; const OLD_TAP = [["tapword", "First tap sounds it out straight away (Read Together waits for a second tap, since a parent is there). Tap one tile for just that sound. ✕ or a tap elsewhere closes it."]];
+const LEVEL = { 1: "Short vowels", 2: "Digraphs & blends", 3: "Magic e", 4: "Vowel teams", 5: "Bossy r & more", 6: "Two-part words" };
+const mark = (t, ws) => ws.reduce((h, w) => h.replace(new RegExp(`\\b${w}\\b`, "g"), `<b class="nm">${w}</b>`), esc(t));
+
+// ---- his answers (kept in this browser, and across a republish) ----
+const KEY = "read-stories-review:g3";
+let state = { pick: {}, notes: {} };
+try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { /* fine without */ }
+const hot = window.claude?.hot;
+if (hot?.data?.pick) state = { pick: { ...state.pick, ...hot.data.pick }, notes: { ...state.notes, ...hot.data.notes } };
+hot?.snapshot?.(() => state);
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* fine without */ } count(); };
+const TWO = [["good", "Good"], ["change", "Change"]];
+const pickRow = (id, opts = TWO) => `<div class="pick">${opts.map(([v, label, no]) => `<label class="${no ? "no" : ""}"><input type="radio" name="p-${id}" id="p-${id}-${v}" value="${v}"> ${esc(label)}</label>`).join("")}</div><button type="button" class="notebtn" data-note="${id}" aria-expanded="false">✎ Note</button>`;
+const picks = (id, opts) => `<div class="pickrow">${pickRow(id, opts)}</div><textarea id="n-${id}" hidden placeholder="Notes" aria-label="Notes on ${esc(id)}"></textarea>`;
+
+const GRADE = { 7: "3rd grade", 8: "4th grade", 9: "5th grade" };
+$("stories").innerHTML = stories.map((s, i) => `${i === 0 || stories[i - 1].level !== s.level ? `<h2 style="margin:8px 0 0">${GRADE[s.level]}</h2>` : ""}
+  <article class="card" id="card-${s.id}">
+    <header><h3>${i + 1}. ${esc(s.title)}</h3><button type="button" class="show main" data-play="${s.id}" data-title="${esc(s.title)}">▶ Play it</button></header>
+    <div class="story">${s.pages.map((p, n) => `<p data-n="page ${n + 1}">${esc(p)}</p>`).join("")}</div>
+    ${s.quiz.map((q, k) => `<div class="q"><h4>${k + 1}. ${esc(q.q)}<span class="skill">${esc(SKILL[q.skill] ?? q.skill)}</span></h4>
+      <ul>${q.choices.map((c, a) => `<li class="${a === q.answer ? "right" : ""}">${esc(c)}</li>`).join("")}</ul>${picks(`q-${s.id}-${k}`)}</div>`).join("")}
+    <div class="q"><h4>Anything missing in this story's questions?</h4>${picks(`s-${s.id}`, [["fine", "Enough"], ["more", "Add one (say what)"]])}</div>
+  </article>`).join("");
+$("next").innerHTML = NEXT.map(([id, t, opts]) => `<article class="card"><h3>${esc(t)}</h3>${picks(`x-${id}`, opts)}</article>`).join("");
+
+const ALL = [...HOWS.map(([id]) => `h-${id}`), ...stories.flatMap((s) => [...s.quiz.map((_, k) => `q-${s.id}-${k}`), `s-${s.id}`]), ...TAP.map(([id]) => `h-${id}`), ...names.map((e) => `n-${e.id}`), ...NEXT.map(([id]) => `x-${id}`)];
+function noteMark(b) { const t = $(`n-${b.dataset.note}`); b.classList.toggle("has", !!t.value.trim()); b.textContent = t.value.trim() ? "✎ Note ✓" : "✎ Note"; b.setAttribute("aria-expanded", String(!t.hidden)); }
+function count() { $("count").textContent = `${ALL.filter((id) => state.pick[id]).length} of ${ALL.length} chosen`; }
+for (const [id, v] of Object.entries(state.pick)) { const r = $(`p-${id}-${v}`); if (r) r.checked = true; }
+for (const [id, v] of Object.entries(state.notes)) { const t = $(`n-${id}`); if (t) { t.value = v; if (v.trim()) t.hidden = false; } }
+document.querySelectorAll("[data-note]").forEach(noteMark); count();
+
+document.addEventListener("change", (e) => {
+  if (e.target.type !== "radio") return;
+  const id = e.target.name.slice(2); state.pick[id] = e.target.value; save();
+  if (["change", "more"].includes(e.target.value)) { const t = $(`n-${id}`); t.hidden = false; t.focus(); noteMark(document.querySelector(`[data-note="${id}"]`)); } // a change needs a word on what
+});
+document.addEventListener("input", (e) => { if (e.target.tagName === "TEXTAREA" && e.target.id.startsWith("n-")) { const id = e.target.id.slice(2); state.notes[id] = e.target.value; save(); noteMark(document.querySelector(`[data-note="${id}"]`)); } });
+document.addEventListener("click", (e) => {
+  const nb = e.target.closest("[data-note]");
+  if (nb) { const t = $(`n-${nb.dataset.note}`); t.hidden = !t.hidden; noteMark(nb); if (!t.hidden) t.focus(); }
+  const pl = e.target.closest("[data-play]");
+  if (pl) { // the real app, at that story
+    $("frame").src = `app/index.html?r=${Date.now()}#/play/story-${pl.dataset.play}`;
+    $("player").classList.remove("small"); $("size").hidden = false; $("size").textContent = "Hide";
+    $("now").textContent = `Playing: ${pl.dataset.title}`;
+    document.querySelectorAll(".card.on").forEach((c) => c.classList.remove("on")); pl.closest(".card").classList.add("on");
+  }
+  if (e.target.id === "size") { const small = $("player").classList.toggle("small"); e.target.textContent = small ? "Show the story player" : "Hide"; }
+  const im = e.target.closest(".menus img"); if (im) im.closest("figure").style.width = im.closest("figure").style.width ? "" : "320px";
+});
+
+function answers() {
+  const W = { good: "GOOD", change: "CHANGE", fine: "ENOUGH", more: "ADD ONE", one: "4TH GRADE NEXT", all: "4TH AND 5TH IN ONE GO", stop: "STOP HERE FOR NOW", yes: "YES", wait: "WAIT", keep: "KEEP THE OLD NAME" };
+  const line = (id, name) => `- ${name}: ${state.pick[id] ? W[state.pick[id]] : "(not chosen)"}${state.notes[id]?.trim() ? `\n    note: ${state.notes[id].trim()}` : ""}`;
+  return ["Read Aloud stories review (3rd to 5th grade)", "",
+    ...stories.flatMap((s) => [`${s.title} (${s.id}):`, ...s.quiz.map((q, k) => line(`q-${s.id}-${k}`, `Q${k + 1} "${q.q}"`)), line(`s-${s.id}`, "More questions?"), ""]),
+    "What next:", ...NEXT.map(([id, t]) => line(`x-${id}`, t))].join("\n");
+}
+$("copy").addEventListener("click", async () => {
+  const text = answers(), out = $("out"), btn = $("copy");
+  out.value = text; out.classList.add("open");
+  try { await navigator.clipboard.writeText(text); btn.textContent = "Copied. Paste it to Claude"; } catch { out.select(); btn.textContent = "Select the text below and copy it"; }
+});
+addEventListener("claude:export", (e) => e.detail.setRows?.("#stories", ALL.map((id) => ({ item: id, choice: state.pick[id] ?? "", note: state.notes[id] ?? "" }))));
+</script>
+</body>
+</html>

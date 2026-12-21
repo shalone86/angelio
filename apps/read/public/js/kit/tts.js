@@ -193,14 +193,25 @@ export function stop({ count = true } = {}) {
   }
 }
 
+/** Split after . ! ? where whitespace follows (the whitespace is dropped). Same pieces as a lookbehind split, which old Safari cannot parse. */
+export function splitSentences(text) {
+  const out = [], s = String(text);
+  let from = 0;
+  for (const m of s.matchAll(/[.!?]\s+/g)) { out.push(s.slice(from, m.index + 1)); from = m.index + m[0].length; }
+  out.push(s.slice(from));
+  return out;
+}
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function playThrough(url, rate) {
   return new Promise((resolve, reject) => {
-    const done = () => { player.onended = player.onpause = player.onerror = null; clearTimeout(timer); resolve(); };
+    let timer;
+    const arm = () => { clearTimeout(timer); timer = setTimeout(done, 20000); }; // gives up only after 20 s of NO progress, so long clips finish
+    const done = () => { player.onended = player.onpause = player.onerror = null; player.removeEventListener?.("timeupdate", arm); clearTimeout(timer); resolve(); };
     player.onended = player.onpause = done;
     player.onerror = () => { done(); reject(new Error("Audio could not be played.")); };
-    const timer = setTimeout(done, 20000);
+    player.addEventListener?.("timeupdate", arm);
+    arm();
     player.src = url;
     player.preservesPitch = true;
     player.playbackRate = rate;
@@ -298,12 +309,12 @@ export const unmark = (t) => String(t ?? "").replace(MARK, "$1");
 /** Sentence by sentence: a sentence someone recorded (marks and all) plays as it is; the rest as before. */
 function pieces(text) {
   const out = [];
-  for (const sentence of String(text).split(/(?<=[.!?])\s+/)) {
+  for (const sentence of splitSentences(String(text))) {
     if (!sentence.trim()) continue;
     const rec = lineClip(sentence) || lineClip(sentence.replace(/\.$/, "")); // the voice may have added the full stop
     if (rec) out.push({ clip: rec, text: unmark(sentence) }); else out.push(...piecesOf(sentence));
   }
-  while (out.at(-1)?.pause) out.pop(); // no wait after the last word
+  while (out[out.length - 1]?.pause) out.pop(); // no wait after the last word
   return out;
 }
 // A sound-out inside a sentence: lowercase parts (or {{sounds}}) joined by " · ", like "ba · na · na".
@@ -330,7 +341,7 @@ function markedPieces(text) {
     buf = "";
     if (!t || !/[\p{L}\p{N}]/u.test(t)) return; // nothing to say (a lone "." between two sounds)
     // One clip per sentence, so stock lines ("Great job!") are made once and reused.
-    for (const s of t.split(/(?<=[.!?])\s+/)) if (s) out.push({ text: s });
+    for (const s of splitSentences(t)) if (s) out.push({ text: s });
   };
   for (const m of text.matchAll(MARK)) {
     buf += text.slice(last, m.index);
@@ -449,7 +460,7 @@ async function speakNow(raw, { force = false, rate: speed = 1 } = {}) {
         if (!force && id === playId) cutoffs.onFinish();
         return;
       } catch (e) {
-        if (!/play/i.test(String(e?.message))) serverFailedAt = Date.now();
+        if (!/play/i.test(String(e?.message)) && e?.name !== "NotAllowedError" && e?.name !== "AbortError") serverFailedAt = Date.now();
         if (id !== playId) return;
         console.warn("Server voice failed, using the device voice", e);
       }

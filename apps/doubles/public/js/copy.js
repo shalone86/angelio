@@ -43,7 +43,7 @@ export function renderCopyBoard(mount) {
       el("h2", { style: "margin:0", text: "✏️ Parent Show & Copy Board" }),
       el("div", {
         style: "color:var(--ink-soft);font-size:14px",
-        text: "Type any number (0–100) or equation (6+6, 4×5, 20÷4) to display & copy",
+        text: "Type any number (1–100) or equation (6+6, 4×5, 20÷4) to display & copy",
       }),
     ]),
   ]);
@@ -96,6 +96,19 @@ export function renderCopyBoard(mount) {
   function updateBoard(raw) {
     const info = analyzeMathInput(raw);
     displayWrap.innerHTML = "";
+
+    if (info.kind === "error") {
+      displayWrap.append(
+        el("div", { class: "card copy-hero-card" }, [
+          el("div", { class: "copy-card-head" }, [
+            el("span", { class: "copy-tag", text: "🤔 Hmm, that one is tricky" }),
+            el("button", { class: "btn small pill", html: "🔊 Speak", onclick: () => speak(info.message) }),
+          ]),
+          el("div", { class: "copy-written-line", text: info.message }),
+        ])
+      );
+      return;
+    }
 
     // 1. Giant Standard Equation / Number Card + Written Form
     const mainCard = el("div", { class: "card copy-hero-card" }, [
@@ -150,25 +163,34 @@ export function renderCopyBoard(mount) {
     ]);
 
     // 3. Visual Montessori Array Card
-    const arrRows = Math.max(1, Math.min(10, info.rows || 2));
-    const arrCols = Math.max(1, Math.min(10, info.cols || 6));
+    const trueRows = info.rows || 2;
+    const trueCols = info.cols ?? 6;
+    const arrRows = Math.max(1, Math.min(10, trueRows));
+    const arrCols = Math.max(0, Math.min(10, trueCols));
+    const clipped = arrRows !== trueRows || arrCols !== trueCols;
     let arrayHtml = `<div class="copy-array-bars">`;
-    for (let r = 0; r < arrRows; r++) {
-      arrayHtml += `<div class="copy-array-row"><span>Row ${r + 1}:</span> ${beadBarSvg(arrCols, 10)} <b>${(r + 1) * arrCols}</b></div>`;
+    if (arrCols === 0) {
+      arrayHtml += `<div class="copy-written-line">Nothing in each group yet: ${trueRows} groups of 0.</div>`;
+    } else {
+      for (let r = 0; r < arrRows; r++) {
+        arrayHtml += `<div class="copy-array-row"><span>Row ${r + 1}:</span> ${beadBarSvg(arrCols, 10)} <b>${(r + 1) * arrCols}</b></div>`;
+      }
     }
     arrayHtml += `</div>`;
+    const arrTitle = clipped
+      ? `🍫 Montessori Bead Array (first ${arrRows} rows of ${trueRows} × ${trueCols})`
+      : `🍫 Montessori Bead Array (${arrRows} × ${arrCols} = ${arrRows * arrCols})`;
+    const arrSpeech = clipped
+      ? `Here are the first ${arrRows} rows of ${trueRows} rows of ${trueCols}.`
+      : `${arrRows} rows of ${arrCols} make ${arrRows * arrCols}.`;
 
     const arrayCard = el("div", { class: "card copy-sub-card" }, [
       el("div", { class: "copy-card-head" }, [
-        el("span", {
-          class: "copy-tag",
-          text: `🍫 Montessori Bead Array (${arrRows} × ${arrCols} = ${arrRows * arrCols})`,
-        }),
+        el("span", { class: "copy-tag", text: arrTitle }),
         el("button", {
           class: "btn small pill",
           html: "🔊 Speak",
-          onclick: () =>
-            speak(`${arrRows} rows of ${arrCols} make ${arrRows * arrCols}.`),
+          onclick: () => speak(arrSpeech),
         }),
       ]),
       el("div", { html: arrayHtml }),
@@ -223,6 +245,7 @@ export function renderCopyBoard(mount) {
       primary: true,
       onClick: () => {
         const info = analyzeMathInput(inputEl.value);
+        if (info.kind === "error") return speak(info.message);
         speak(
           `${spoken(info.equationText)}. Double ${info.value} is ${info.doubleVal}.`
         );

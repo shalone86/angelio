@@ -167,7 +167,7 @@
     for (const bz of [-4.6, -3.2, 2.2, 4.0]) box(8.0, 0.16, 0.16, "#5e3a1e", 0, H - 0.08, bz, { cast: false });
     for (const s of [-1, 1]) {
       box(4.4, 0.14, 0.18, "#c9a640", dcx, H - 0.04, dcz + s * dHalf, { cast: false });
-      box(0.18, 0.14, 4.4, "#c9a640", dcx + s * dHalf, H - 0.04, dcz, { cast: false });
+      box(0.19, 0.15, 4.4, "#c9a640", dcx + s * dHalf, H - 0.04, dcz, { cast: false });   // a hair bigger: no flicker at the corners
     }
     // Sunlit Byzantine dome drum (y: 6.2..7.8) with 8 glowing arched clerestory windows + golden cupola + 3-bar cross
     const drumH = 1.6, drumTop = H + drumH;
@@ -201,7 +201,8 @@
     const ix = -2.9;
     box(7.8, 0.12, 0.25, "#6e4526", 0, 0.06, -2.9);
     box(7.8, 0.14, 0.25, "#c9a640", 0, 2.02, -2.9); box(7.8, 0.14, 0.25, "#c9a640", 0, 2.98, -2.9);
-    for (const x of [-3.7, -2.35, -1.0, 1.0, 2.35, 3.7]) box(0.14, 3.0, 0.25, "#c9a640", x, 1.5, -2.9);
+    // the columns stand 1 cm proud of the beams: with the same front face the two flickered where they cross (his note, Dec 18)
+    for (const x of [-3.7, -2.35, -1.0, 1.0, 2.35, 3.7]) box(0.14, 3.0, 0.27, "#c9a640", x, 1.5, -2.9);
     [-3.0, -1.65, 1.65, 3.0].forEach((x, i) => {
       const m = iconPanel(THREE, i); m.scale.setScalar(2.2); m.position.set(x, 0.28, ix); scene.add(m);
     });
@@ -291,9 +292,8 @@
       marks: {
         priest: { pos: [-0.3, 0, -2.2], face: 0.2 },
         stand: { pos: [1.2, 0, -1.4], face: -2.6 },
-        "kid-pray": { pos: [0.75, 0, 0.1], face: 2.7 },
-        "mom-pray": { pos: [-1.2, 0, 0.3], face: -2.7 },
-        "dad-pray": { pos: [1.5, 0, 0.6], face: 2.6 },
+        // one family praying: in the rows like everyone (his note, Dec 19: always neat rows, never scattered)
+        "kid-pray": { pos: [1.4, 0, 1.4], face: Math.PI }, "mom-pray": { pos: [2.6, 0, 0.2], face: Math.PI }, "dad-pray": { pos: [1.4, 0, 0.2], face: Math.PI },
         "holy-table": { pos: [0, 0, -4.95], face: 0 },
         "bishop-chair": { pos: [1.85, 0, -4.55], face: -0.55 },
         "priest-chair": { pos: [1.15, 0, -4.85], face: -0.28 },
@@ -309,7 +309,7 @@
         "row2-c": { pos: [1.4, 0, 1.4], face: Math.PI }, "row2-d": { pos: [2.6, 0, 1.4], face: Math.PI },
         // Theophany: the water blessing before the icon screen
         "blessing-table": { pos: [-0.95, 0, -1.2] }, "blessing-top": { pos: [-0.95, 0.726, -1.2], face: 0.3 },
-        "priest-blessing": { pos: [-1.05, 0, -1.75], face: 0.2 },
+        "priest-blessing": { pos: [-0.95, 0, -1.95], face: 0 },
       },
       solids: [
         [1.65, -1.9, 0.7, 0.45, 0.85], [0, -2.9, 7.6, 0.25, 3.0], [0, -4.25, 1.0, 0.8, 1.1],
@@ -323,14 +323,17 @@
         wide: { pos: [0.4, 1.7, 4.4], look: [0, 1.6, -3.2] },
         liturgy: { pos: [0.3, 3.5, 5.2], look: [-0.05, 0.9, -1.3] },        // from up high at the back, over the people's heads
         icons: { pos: [0.2, 1.5, 0.9], look: [0, 1.6, -2.9] },
+        icon: { pos: [0.3, 1.75, 0.35], look: [0, 0.95, -1.3] },             // close on the feast's icon on the tetrapod (his note, Dec 19: a zoom is on something)
+        celebrant: { pos: [-0.95, 1.7, 0.75], look: [-0.3, 0.85, -2.2] },      // close on whoever stands at mark `priest` (Saint Nicholas the bishop)
+        tetrapod: { pos: [0.5, 3.0, 2.2], look: [-0.3, 1.2, -1.5] },  // over the people: the feast's icon on the tetrapod, and the priest censing it
         stand: { pos: [0.6, 1.3, -0.4], look: [1.6, 0.95, -2.0] },
         sanctuary: { pos: [-1.6, 1.65, -3.4], look: [0.7, 1.3, -5.0] },
         entrance: { pos: [0.2, 1.85, -0.4], look: [0, 2.0, 5.7] },
         dome: { pos: [0.2, 1.5, 2.8], look: [0, 6.8, -0.6] },
         mural: { pos: [0.2, 2.3, 0.6], look: [0, 3.1, -5.8] },
         outside: { pos: [6.8, 3.6, 13.5], look: [0, 3.0, 1.5] },
-        blessing: { pos: [-0.5, 1.6, -0.1], look: [-0.98, 0.9, -1.35] },
-        "blessing-wide": { pos: [0.9, 1.75, 1.7], look: [-0.85, 0.9, -1.45] },
+        blessing: { pos: [-0.4, 1.7, 0.3], look: [-0.95, 0.85, -1.4] },
+        "blessing-wide": { pos: [0.2, 1.9, 1.0], look: [-0.9, 0.9, -1.5] },
       },
       parts: { "church.candles": { fade: 2.5, set(v) { lit = v; } } },
       tick(t, idle) {

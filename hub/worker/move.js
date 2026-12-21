@@ -79,7 +79,9 @@ export async function moveApi(request, url, env) {
   const m = url.pathname.match(/^\/api\/move\/([^/]+)$/);
   if (m && request.method === "GET") {
     if (await tooMany(env, request, "lookups", MAX_LOOKUPS)) return slow();
-    const code = normalizeMoveCode(decodeURIComponent(m[1]));
+    let rawCode;
+    try { rawCode = decodeURIComponent(m[1]); } catch { return json({ error: NOT_FOUND }, 400); }
+    const code = normalizeMoveCode(rawCode);
     if (code.length !== 6) return json({ error: NOT_FOUND }, 404);
     const raw = await env.CODES.get(`move:${code}`);
     if (!raw) return json({ error: NOT_FOUND }, 404);

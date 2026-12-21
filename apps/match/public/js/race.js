@@ -10,11 +10,13 @@ import { esc, say, showFinish, wireVoiceToggle } from "./kit/ui.js";
 import { PLAYERS, togetherSummaryHtml, addPlayTogetherAgain } from "./kit/together.js";
 import { saintById, saintsForStage } from "./saints.js";
 import { TABLES } from "./tables.js";
+import { designItems } from "./designs.js";
 import { createRunTracker, mountUnlockReveal } from "./kit/unlocks.js";
 import { newGame, tick, flip } from "./match.js";
 import { loadPortraits } from "./portraits.js";
 import { CardStage3D, attachSignThumbs } from "./card3d.js";
 import { renderBoardCards, syncBoardCards, cardSpeech, animatePortraits, fitBoard } from "./board.js";
+import { helperFace } from "./helpers.js";
 
 const GAMES = "https://angelio.org/games/";
 export const RACE_WAVE = 2; // six pairs on every stage
@@ -27,7 +29,7 @@ const START = ["Race! Blue plays one board, Red plays the other. Peek fast!", "R
 export function playRace({ app, stage, helper, design = { id: "classic" }, table = { id: "parchment" }, route }) {
   document.body.classList.add("in-game", "match-game");
   const quiet = { ...helper, noSwap: true, hint: false, forgivePerWave: 0 }; // no wind swaps or hints: a calm, fair race
-  const tracker = createRunTracker({ S, items: TABLES });
+  const tracker = createRunTracker({ S, items: [...TABLES, ...designItems()] });
   app.innerHTML = `
     <section class="match-play race-play" data-table="${esc(table.id)}">
       <div class="hud">
@@ -42,7 +44,7 @@ export function playRace({ app, stage, helper, design = { id: "classic" }, table
           <div class="board-wrap"><div class="board" data-board></div></div>
         </div>`).join("")}
       </div>
-      <div class="bubble match-bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${helper.icon}</span><p class="say"></p></div>
+      <div class="bubble match-bubble" aria-live="polite"><span class="mascot" aria-hidden="true">${helperFace(helper)}</span><p class="say"></p></div>
       <div class="pops" aria-hidden="true"></div>
     </section>`;
   wireVoiceToggle(app.querySelector("[data-voice]"));

@@ -175,7 +175,7 @@ test("each side can have its own usher: its rules apply to its own pews only", (
 
 test("the app: all stages and an usher for each player in the setup, Play together again, the shared score on the end screen", () => {
   const app = readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
-  assert.ok(/stageChoices\(STAGES/.test(app) && /perPlayer: true/.test(app) && /choices: USHERS\.map/.test(app), "every stage, an usher each");
+  assert.ok(/stageChoices\(STAGES/.test(app) && /addUsherRows\(pair0, pick0\)/.test(app) && /Blue's usher/.test(app), "every stage, an usher each");
   assert.ok(/addPlayTogetherAgain\(app/.test(app) && /score: g\.score, stars/.test(app), "play together again + score and stars");
   assert.ok(/ushers: whoBy/.test(app) && /usherIds:/.test(app));
 });
@@ -218,8 +218,8 @@ test("the setup sheet offers every stage (locked ones marked) and a character fo
   assert.equal(all.length, STAGES.length); assert.ok(all.some((c) => c.id === "adoration"), "the endless night is offered");
   assert.equal(all.filter((c) => c.locked).length, STAGES.length - 1);
   const src = readFileSync(new URL("../public/js/app.js", import.meta.url), "utf8");
-  assert.match(src, /characters:[\s\S]*\{ label: "usher", perPlayer: true/); assert.match(src, /USHERS\.map/);
-  assert.match(src, /onPlay: \(id, _2, \[?chars(?:,\s*\w+)?\]?\) => \{ pair = \{ \.\.\.chars \}/);
+  assert.match(src, /mk\("blue", \{ dock: USHER_DOCK/); assert.match(src, /mk\("red", \{ dock: USHER_DOCK/);
+  assert.match(src, /onPlay: \(id\) => \{ pair = \{ \.\.\.pair0 \}; pendingOutfit = pick0\.outfit;/);
 });
 
 test("two players get longer pews (his kids filled the whole church before Mass); one player's church is unchanged", () => {

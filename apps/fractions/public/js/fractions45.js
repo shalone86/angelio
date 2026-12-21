@@ -8,6 +8,7 @@
 // `math` says what the question is really asking, so the tests can check it without trusting the maker.
 
 import { numWord, sameValue, lcm, reduce, pick, int, shuffle, choicesOf } from "./words.js";
+import { whole, halfDec } from "./bridges.js";
 
 const F = (a, b) => `${a}/${b}`;
 const L = {
@@ -145,7 +146,9 @@ function compare(i, rand) {
 }
 
 function decompose(i, rand) {
-  const n = pick(rand, i < 3 ? [3, 4, 5, 6, 8] : [4, 5, 6, 8, 10, 12]);
+  // The bar picture shows k of n parts (never more than one whole), so k stays <= n here.
+  // "Which is NOT a way to make k/n" needs k >= 4 (to have two other true splits), so it never uses thirds.
+  const n = pick(rand, i === 2 ? [4, 5, 6, 8] : i < 3 ? [3, 4, 5, 6, 8] : [4, 5, 6, 8, 10, 12]);
   const sumText = (parts) => parts.map((p) => F(p, n)).join(" + ");
   const bars = (k) => ({ kind: "bars", rows: [{ k, n }] });
   switch (i) {
@@ -158,7 +161,7 @@ function decompose(i, rand) {
         hint: `${F(k, n)} means ${k} pieces. Each piece is ${F(1, n)}.`, explain: `${F(k, n)} = ${sumText(units)}: ${k} pieces of ${F(1, n)}.` });
     }
     case 1: case 4: {
-      const k = int(rand, 4, n);
+      const k = int(rand, Math.min(4, n), n);
       const p1 = int(rand, 1, k - 2), p2 = int(rand, 1, k - p1 - 1), t = k - p1 - p2;
       const front = i === 4;
       return ent({ prompt: `Fill in the missing number so the pieces add up to ${F(k, n)}.`, visual: bars(k),
@@ -202,11 +205,13 @@ function decompose(i, rand) {
       const nn = m, kk = Math.min(k, nn - 1);
       return ent({ prompt: `${mixedStr(w, kk, nn)} = ${F(w * nn, nn)} + ?/${nn}. Fill in the missing number.`,
         layout: [L.txt(`${mixedStr(w, kk, nn)} = ${w * nn}/${nn} +`), L.ffr("t", nn)], answer: { t: kk },
-        math: { op: "mixsplit", w, k: kk, n: nn }, hint: `${w} wholes is ${w * nn}/${nn}. What's left over?`,
-        explain: `${mixedStr(w, kk, nn)} is ${w} whole${w > 1 ? "s" : ""} and ${F(kk, nn)}. ${w} wholes = ${F(w * nn, nn)}.` });
+        math: { op: "mixsplit", w, k: kk, n: nn }, hint: `${wholes(w)} is ${w * nn}/${nn}. What's left over?`,
+        explain: `${mixedStr(w, kk, nn)} is ${wholes(w)} and ${F(kk, nn)}. ${wholes(w)} = ${F(w * nn, nn)}.` });
     }
   }
 }
+/** "1 whole", "2 wholes". */
+const wholes = (w) => `${w} whole${w === 1 ? "" : "s"}`;
 const partNamePlural = (n) => ({ 2: "halves", 3: "thirds", 4: "fourths", 5: "fifths", 6: "sixths", 8: "eighths", 10: "tenths", 12: "twelfths" }[n] ?? "pieces");
 
 function addsub(i, rand) {
@@ -266,7 +271,7 @@ function mixed(i, rand) {
       hint: `Each whole is ${F(n, n)}. Count all the ${partNamePlural(n)}.`, explain: `${w} × ${n} = ${w * n}, and ${w * n} + ${k} = ${K}. So ${mixedStr(w, k, n)} = ${F(K, n)}.` });
     case 1: case 4: return ent({ prompt: `${mixedStr(w, k, n)} = ?/${n}. Fill in the top number.`, visual: vis,
       layout: [L.txt(`${mixedStr(w, k, n)} =`), L.ffr("t", n)], answer: { t: K }, math,
-      hint: `${w} wholes is ${w} × ${n}. Then add ${k} more.`, explain: `${w} × ${n} = ${w * n}, and ${w * n} + ${k} = ${K}.` });
+      hint: `${wholes(w)} is ${w} × ${n}. Then add ${k} more.`, explain: `${w} × ${n} = ${w * n}, and ${w * n} + ${k} = ${K}.` });
     case 2: return mc(rand, { prompt: `Write ${F(K, n)} as a mixed number.`, answer: mixedStr(w, k, n), visual: vis,
       wrongs: [mixedStr(w + 1, k, n), mixedStr(w, n - k, n), `${k} ${w}/${n}`, mixedStr(Math.max(1, w - 1), k, n)].filter((s) => s !== mixedStr(w, k, n)), math,
       hint: `How many wholes fit? Each whole is ${n} pieces.`, explain: `${K} ÷ ${n} = ${w} with ${k} left over, so ${F(K, n)} = ${mixedStr(w, k, n)}.` });
@@ -307,8 +312,8 @@ function mixedop(i, rand) {
   const math = { op: "mixop", sign: add ? 1 : -1, a: [w1, k1, n], b: [w2, k2, n], r: [w, t, n] };
   const how = add ? (regroup ? `Add the wholes, add the pieces. If the pieces make a whole or more, trade ${n} pieces for 1 whole.` : "Add the wholes, then add the pieces.")
     : (regroup ? `You can't take ${k2} pieces from ${k1}. Trade 1 whole for ${n} pieces first.` : "Subtract the wholes, then subtract the pieces.");
-  const explain = add ? (regroup ? `${w1} + ${w2} = ${w1 + w2} wholes, ${k1} + ${k2} = ${k1 + k2} pieces. That's one more whole and ${t} left: ${mixedStr(w, t, n)}.` : `${w1} + ${w2} = ${w} wholes and ${k1} + ${k2} = ${t} pieces: ${mixedStr(w, t, n)}.`)
-    : (regroup ? `Trade a whole for ${n} pieces: ${k1} + ${n} = ${k1 + n} pieces, minus ${k2} is ${t}. Wholes: ${w1 - 1} − ${w2} = ${w}. So ${mixedStr(w, t, n)}.` : `${w1} − ${w2} = ${w} wholes and ${k1} − ${k2} = ${t} pieces: ${mixedStr(w, t, n)}.`);
+  const explain = add ? (regroup ? `${w1} + ${w2} = ${wholes(w1 + w2)}, ${k1} + ${k2} = ${k1 + k2} piece${k1 + k2 === 1 ? "" : "s"}. That's one more whole and ${t} left: ${mixedStr(w, t, n)}.` : `${w1} + ${w2} = ${wholes(w)} and ${k1} + ${k2} = ${t} piece${t === 1 ? "" : "s"}: ${mixedStr(w, t, n)}.`)
+    : (regroup ? `Trade a whole for ${n} pieces: ${k1} + ${n} = ${k1 + n} pieces, minus ${k2} is ${t}. Wholes: ${w1 - 1} − ${w2} = ${w}. So ${mixedStr(w, t, n)}.` : `${w1} − ${w2} = ${wholes(w)} and ${k1} − ${k2} = ${t} piece${t === 1 ? "" : "s"}: ${mixedStr(w, t, n)}.`);
   const vis = { kind: "mixed", w: w1, k: k1, n };
   if (i === 2) return mc(rand, { prompt: `${expr} = ?`, answer: mixedStr(w, t, n), visual: vis,
     wrongs: [mixedStr(w + 1, t, n), mixedStr(w, Math.min(t + 1, n - 1), n), mixedStr(Math.max(w - 1, 1), t, n), mixedStr(w, t, n * 2)].filter((s) => s !== mixedStr(w, t, n)), math, hint: how, explain });
@@ -501,7 +506,7 @@ function division(i, rand) {
   const mixedOk = a % b !== 0;
   const kids = who(rand);
   const share = `${a} ÷ ${b}`;
-  const expl = `Sharing ${a} among ${b} makes ${F(a, b)} each, because each of the ${a} wholes is cut into ${b} pieces and everyone gets one. ${share} = ${F(a, b)}.`;
+  const expl = `Sharing ${a} among ${b} makes ${F(a, b)} each, because the ${wholes(a)} ${a === 1 ? "is" : "are each"} cut into ${b} pieces and everyone gets one. ${share} = ${F(a, b)}.`;
   switch (i) {
     case 0: return mc(rand, { prompt: `${numWord(a)} pizza${a > 1 ? "s" : ""} shared fairly by ${b} kids. How much does each kid get?`, answer: F(a, b), visual: { kind: "share", pizzas: a, kids: b },
       wrongs: [F(b, a), F(1, b), F(a, a + b), F(a + 1, b)].filter((s) => s !== F(a, b)), math, hint: "Cut each pizza into equal pieces, one for each kid.", explain: expl });
@@ -614,7 +619,7 @@ function divwhole(i, rand) {
   const r = w * d;
   const math = { op: "divwhole", w, d, r };
   const vis = { kind: "pack", whole: w, den: d };
-  const expl = `Each whole has ${d} pieces of ${F(1, d)}. ${w} wholes have ${w} × ${d} = ${r} pieces.`;
+  const expl = `Each whole has ${d} pieces of ${F(1, d)}. ${wholes(w)} ${w === 1 ? "has" : "have"} ${w} × ${d} = ${r} pieces.`;
   switch (i) {
     case 0: case 2: case 6: return mc(rand, { prompt: `How many ${partNamePlural(d)} fit in ${w}? ${w} ÷ ${F(1, d)} = ?`, answer: r, visual: vis, wrongs: [w + d, w, d, r + d, Math.max(1, r - w)].filter((x) => x !== r), math,
       hint: `One whole has ${d} pieces of ${F(1, d)}. How many wholes?`, explain: expl });
@@ -693,7 +698,7 @@ function percent(i, rand) {
 }
 
 const G45 = {
-  equiv, compare, decompose, addsub, mixed, mixedop, times, tenths, decimals,
+  equiv, compare, decompose, addsub, mixed, mixedop, times, tenths, decimals, whole, halfdec: halfDec,
   addunlike: (i, r) => unlike(i, r, false), subunlike: (i, r) => unlike(i, r, true),
   division, timesfrac, ofset, divunit, divwhole, words, percent,
 };

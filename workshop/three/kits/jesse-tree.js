@@ -478,6 +478,11 @@
   // oil from Samuel's horn, and a soft light over David. The flock is the Christmas kit's (load christmas too). ─────────
   SETS.hills = function (THREE, scene) {
     const { Vox } = LC;
+    // who comes by now and then, behind and above the people
+    const beasts = LC.critters(THREE, scene, [
+      { is: "rabbit-a", from: [-2.3, 0, -3.1], to: [2.2, 0, -2.9], first: 4, every: 23 },
+      { is: "bird-c", from: [4.5, 2.1, -4.5], to: [-4.5, 2.5, -3.6], first: 11, every: 19 },
+    ]);
     const hash = (x, y, z) => (((Math.imul(x + 11, 73856093) ^ Math.imul(y + 7, 19349663) ^ Math.imul(z + 3, 83492791)) >>> 0) % 1000) / 1000;
     const box = (w, h, d, color, x, y, z, o = {}) => {
       const { cast, ...mo } = o;
@@ -500,7 +505,8 @@
     // olive trees
     for (const [x, z] of [[-2.6, -1.6], [2.8, -2.4], [-3.4, -4.2], [3.8, 0.4]]) {
       box(0.16, 0.9, 0.16, "#7a5a3a", x, 0.45, z);
-      for (let k = 0; k < 5; k++) box(0.55, 0.35, 0.55, k % 2 ? "#7a9a5a" : "#6a8a50", x + Math.sin(k * 2.1) * 0.25, 1.0 + (k % 3) * 0.15, z + Math.cos(k * 2.1) * 0.25);
+      // each leaf clump a little different in size and height: clumps with faces in the same plane flickered (his note, Dec 18)
+      for (let k = 0; k < 5; k++) box(0.55 - k * 0.017, 0.35 - k * 0.013, 0.55 - k * 0.021, k % 2 ? "#7a9a5a" : "#6a8a50", x + Math.sin(k * 2.1) * 0.25, 1.0 + (k % 3) * 0.15 + k * 0.009, z + Math.cos(k * 2.1) * 0.25);
     }
     // the oil: drops from the horn, and a soft light on David
     const drops = []; for (let i = 0; i < 8; i++) { const d = box(0.03, 0.05, 0.03, "#e8c860", 0, 0, 0, { cast: false, emissive: new THREE.Color("#a07820") }); d.visible = false; drops.push(d); }
@@ -524,6 +530,7 @@
       },
       parts: { "hills.oil": { fade: 2.5, set(v) { oil = v; } } },
       tick(t, idle) {
+        beasts(idle);
         drops.forEach((d, i) => { const k = (idle * 1.1 + i / drops.length) % 1; d.visible = oil > 0 && oil < 1; d.position.set(-0.35 + Math.sin(i * 3) * 0.03, 1.28 - k * 0.3, -1.0 + Math.cos(i * 5) * 0.03); });
         glowL.intensity = oil * 1.2;
       },

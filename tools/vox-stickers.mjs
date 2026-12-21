@@ -13,6 +13,10 @@ import { belfryVox } from "../hub/public/games/diorama/belfry-props.js";
 import { gardenVox } from "../hub/public/games/diorama/garden-props.js";
 import { churchVox } from "../hub/public/games/diorama/church-props.js";
 import { kitchenVox } from "../hub/public/games/diorama/kitchen-props.js";
+import { matchVox } from "../hub/public/games/diorama/match-props.js";
+import { processionVox } from "../hub/public/games/diorama/procession-props.js";
+import { belltowerVox } from "../hub/public/games/diorama/belltower-props.js";
+import { usherVox } from "../hub/public/games/diorama/usher-props.js";
 import { carryVox } from "../hub/public/js/carry-props.js";
 import { PIECES } from "../hub/public/games/diorama/catalog.js";
 import { PUBLISHED_VARIATIONS } from "../hub/public/js/published-variations.js";
@@ -116,6 +120,64 @@ export const KITCHEN_STICKERS = [
   { slug: "kitchen-gingerbread-house", kind: "gingerbread-house", name: "Gingerbread House" },
   { slug: "kitchen-joseph-table", kind: "joseph-table", name: "St. Joseph's Table" },
 ];
+// Saints Match's table things, made in code (hub/public/games/diorama/match-props.js) until he uploads his.
+// The crib, Advent wreath, Christmas tree, bells, lamb, egg, lantern, candles and book are already diorama pieces: not made twice.
+// Procession!'s road things, made in code (hub/public/games/diorama/procession-props.js) until he uploads his.
+// Bell Tower's tower things, made in code (hub/public/games/diorama/belltower-props.js) until he uploads his.
+export const BELLTOWER_STICKERS = [
+  { slug: "belltower-feast-bunting", kind: "feast-bunting", name: "Feast Bunting" },
+  { slug: "belltower-seaside-anchor", kind: "seaside-anchor", name: "Seaside Anchor" },
+  { slug: "belltower-mission-cactus", kind: "mission-cactus", name: "Mission Cactus" },
+  { slug: "belltower-ivy-wall", kind: "ivy-wall", name: "Ivy and Roses Wall" },
+  { slug: "belltower-marian-banners", kind: "marian-banners", name: "Marian Banners" },
+  { slug: "belltower-painted-bells", kind: "painted-bells", name: "Painted Flower Bells" },
+  { slug: "belltower-christmas-bells", kind: "christmas-bells", name: "Christmas Bells" },
+  { slug: "belltower-eastern-bells", kind: "eastern-bells", name: "Eastern Bells" },
+  { slug: "belltower-copper-bells", kind: "copper-bells", name: "Old Copper Bells" },
+];
+
+// Mass Usher's church things, made in code (hub/public/games/diorama/usher-props.js) until he uploads his.
+export const USHER_PROP_STICKERS = [
+  { slug: "usher-adoration-candles", kind: "adoration-candles", name: "Adoration Candles" },
+  { slug: "usher-pew-bows", kind: "pew-bows", name: "Pew with Bows" },
+  { slug: "usher-feast-banner-poles", kind: "feast-banner-poles", name: "Feast Banner Poles" },
+  { slug: "usher-flower-pots", kind: "flower-pots", name: "Flower Sunday Pots" },
+  { slug: "usher-poinsettias", kind: "poinsettias", name: "Poinsettias" },
+  { slug: "usher-rough-cross", kind: "rough-cross", name: "Rough Lent Cross" },
+  { slug: "usher-lent-branches", kind: "lent-branches", name: "Lent Branches" },
+  { slug: "usher-risen-cross", kind: "risen-cross", name: "Risen Cross" },
+  { slug: "usher-tetrapod", kind: "tetrapod", name: "Tetrapod" },
+  { slug: "usher-rose-bushes", kind: "rose-bushes", name: "Rose Bushes" },
+];
+
+export const PROCESSION_STICKERS = [
+  { slug: "procession-market-stall", kind: "market-stall", name: "Market Stall" },
+  { slug: "procession-market-crates", kind: "market-crates", name: "Market Crates" },
+  { slug: "procession-garland-gate", kind: "garland-gate", name: "Garland Gate" },
+  { slug: "procession-iron-arch", kind: "iron-arch", name: "Bridge Arch" },
+  { slug: "procession-lantern-string", kind: "lantern-string", name: "Lantern String" },
+  { slug: "procession-feast-flag", kind: "feast-flag", name: "Feast Flag" },
+  { slug: "procession-canopy", kind: "canopy", name: "Procession Canopy" },
+  { slug: "procession-mary-float", kind: "mary-float", name: "Mary's Float" },
+  { slug: "procession-luminarias", kind: "luminarias", name: "Luminarias" },
+  { slug: "procession-flower-carpet", kind: "flower-carpet", name: "Flower Carpet" },
+  { slug: "procession-tilma", kind: "tilma", name: "Tilma Standard" },
+  { slug: "procession-lily-staff", kind: "lily-staff", name: "Lily Staff" },
+  { slug: "procession-icon-standard", kind: "icon-standard", name: "Icon Standard" },
+];
+export const MATCH_STICKERS = [
+  { slug: "match-lighthouse", kind: "lighthouse", name: "Lighthouse" },
+  { slug: "match-sailboat", kind: "sailboat", name: "Sailboat" },
+  { slug: "match-icon-lamp", kind: "icon-lamp", name: "Icon Lamp" },
+  { slug: "match-quill-inkwell", kind: "quill-inkwell", name: "Quill and Inkwell" },
+  { slug: "match-pilgrim-staff", kind: "pilgrim-staff", name: "Pilgrim's Staff" },
+  { slug: "match-signpost", kind: "signpost", name: "Signpost" },
+  { slug: "match-turtle", kind: "turtle", name: "Turtle" },
+  { slug: "match-corn", kind: "corn", name: "Corn Stalks" },
+  { slug: "match-pumpkins", kind: "pumpkins", name: "Pumpkins" },
+  { slug: "match-egg-basket", kind: "egg-basket", name: "Egg Basket" },
+  { slug: "match-ashes-bowl", kind: "ashes-bowl", name: "Bowl of Ashes" },
+];
 // Mass Porter's carried props, made in code (hub/public/js/carry-props.js) until he uploads his.
 export const CARRY_STICKERS = [
   { slug: "porter-candle-box", kind: "candle-box", name: "Box of Candles" },
@@ -136,6 +198,21 @@ export const CANDLE_STICKERS = PIECES.filter((p) => /^candle-(helper|pray)-/.tes
 
 // Convent Kitchen's chefs (13): the diorama pieces "kitchen-chef-*".
 export const CHEF_STICKERS = PIECES.filter((p) => /^kitchen-chef-/.test(p.id)).map((p) => ({
+  slug: p.id, file: PUBLISHED_VARIATIONS[p.vox[0]], name: p.name, look: p.look,
+}));
+
+// Bell Tower's four newest ringers (the diorama pieces below): their own slugs.
+export const RINGER_STICKERS = PIECES.filter((p) => ["saint-gregory", "saint-romanos", "saint-agatha", "king-david"].includes(p.id)).map((p) => ({
+  slug: p.id, file: PUBLISHED_VARIATIONS[p.vox[0]], name: p.name, look: p.look,
+}));
+
+// Jesus, three ways (the diorama pieces below): the everyday Jesus, risen, on the cross.
+export const JESUS_STICKERS = PIECES.filter((p) => ["jesus", "jesus-risen", "jesus-crucified"].includes(p.id)).map((p) => ({
+  slug: p.id, file: PUBLISHED_VARIATIONS[p.vox[0]], name: p.name, look: p.look,
+}));
+
+// Mass Usher's seven ushers who had only stand-ins (the diorama pieces: tools/char-variation.py usher_woman, usher_man).
+export const USHER_STICKERS = PIECES.filter((p) => /^usher-/.test(p.id)).map((p) => ({
   slug: p.id, file: PUBLISHED_VARIATIONS[p.vox[0]], name: p.name, look: p.look,
 }));
 
@@ -181,7 +258,7 @@ function project(x, y, z) {
   return [rx, -(y * CP - rz * SP)]; // [screenX, svgY]
 }
 
-export function renderVoxSvg(voxBytes, { name, look, vestment, rawColor = false, outsideOnly = false }) {
+export function renderVoxSvg(voxBytes, { name, look, vestment, rawColor = false, outsideOnly = false, map, boxes }) {
   const vox = readVox(voxBytes);
   const { size: [sx, sy, sz], voxels } = vox.frames[0];
   const filled = new Set(voxels.map(([x, y, z]) => `${x},${y},${z}`));
@@ -206,7 +283,7 @@ export function renderVoxSvg(voxBytes, { name, look, vestment, rawColor = false,
     const y = mvz + 0.5;
     const z = -(mvy - sy / 2 + 0.5);
     const rawHex = vox.palette[c] ?? "#ff00ff";
-    const baseHex = rawColor ? rawHex : recolor(rawHex, look, vestment);
+    const baseHex = rawColor ? rawHex : (rawHex.toLowerCase() === "#00ff00" ? look?.skin : undefined) ?? map?.[rawHex.toLowerCase()] ?? recolor(rawHex, look, vestment); // `map`: an outfit's colors (the game's voxelMap)
     const depth = x * CAM.x + y * CAM.y + z * CAM.z;
     return { mvx, mvy, mvz, x, y, z, baseHex, depth };
   }).sort((a, b) => a.depth - b.depth);
@@ -226,9 +303,32 @@ export function renderVoxSvg(voxBytes, { name, look, vestment, rawColor = false,
         if (p[1] > maxY) maxY = p[1];
         return p;
       });
-      polys.push({ fill: shadeHex(v.baseHex, f.light), pts });
+      polys.push({ fill: shadeHex(v.baseHex, f.light), pts, ...(boxes?.length ? { key: v.depth + 0.5 * (f.dMv[0] * CAM.x + f.dMv[2] * CAM.y - f.dMv[1] * CAM.z) } : {}) });
     }
   }
+  // `boxes` (Mass Usher's outfit pieces, outfit-pieces.js): thin boxes {w, h, d, x, y, z, color} in the same scene units (x, z centered, y the bottom),
+  // drawn as their three visible faces; with them every face is sorted by its own center, so a cape behind or a band around the body lands in the right order.
+  for (const b of boxes ?? []) {
+    const [x0, x1, y0, y1, z0, z1] = [b.x - b.w / 2, b.x + b.w / 2, b.y, b.y + b.h, b.z - b.d / 2, b.z + b.d / 2];
+    const faces = [
+      { light: 1.07, c: [[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]] },
+      { light: 0.96, c: [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]] },
+      { light: 0.78, c: [[x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]] },
+    ];
+    for (const f of faces) {
+      const cx = f.c.reduce((a, p) => a + p[0], 0) / 4, cy = f.c.reduce((a, p) => a + p[1], 0) / 4, cz = f.c.reduce((a, p) => a + p[2], 0) / 4;
+      const pts = f.c.map(([x, y, z]) => {
+        const q = project(x, y, z);
+        if (q[0] < minX) minX = q[0];
+        if (q[0] > maxX) maxX = q[0];
+        if (q[1] < minY) minY = q[1];
+        if (q[1] > maxY) maxY = q[1];
+        return q;
+      });
+      polys.push({ fill: shadeHex(b.color, f.light), pts, key: cx * CAM.x + cy * CAM.y + cz * CAM.z + 0.001 });
+    }
+  }
+  if (boxes?.length) polys.sort((a, b) => a.key - b.key);
 
   const w = Math.max(1e-3, maxX - minX);
   const h = Math.max(1e-3, maxY - minY);
@@ -238,14 +338,27 @@ export function renderVoxSvg(voxBytes, { name, look, vestment, rawColor = false,
   const oy = 31 - ((minY + maxY) / 2) * scale;
   const fmt = (n) => Number(n.toFixed(2));
 
-  const body = polys.map(({ fill, pts }) => {
-    const d = pts.map(([px, py]) => `${fmt(px * scale + ox)},${fmt(py * scale + oy)}`).join(" ");
-    return `<polygon points="${d}" fill="${fill}" stroke="${fill}" stroke-width="0.22" stroke-linejoin="round"/>`;
-  }).join("");
+  // Small files (trip mode saves every sticker): faces drawn one after another in the same color share one <path>, the order kept,
+  // so the picture is the same as one <polygon> a face; the stroke's width and join are said once on the group.
+  let body = "", run = null, d = "";
+  const flush = () => { if (run !== null) body += `<path fill="${run}" stroke="${run}" d="${d}"/>`; };
+  for (const { fill, pts } of polys) {
+    if (fill !== run) { flush(); run = fill; d = ""; }
+    // each face: where it starts, then three short steps (hundredths, no leading zero, no space before a minus)
+    const q = pts.map(([px, py]) => [Math.round(fmt(px * scale + ox) * 100), Math.round(fmt(py * scale + oy) * 100)]);
+    // every face goes round the same way, so two faces of one <path> that overlap never cut a hole in each other
+    let area = 0; for (let i = 0; i < 4; i++) { const a = q[i], b = q[(i + 1) % 4]; area += a[0] * b[1] - b[0] * a[1]; }
+    if (area < 0) q.reverse();
+    const num = (n) => { const t = String(Math.abs(n) / 100).replace(/^0\./, "."); return (n < 0 ? "-" : "") + t; };
+    const pair = (a, b, first) => { const A = num(a), B = num(b); return (first || A[0] === "-" ? "" : " ") + A + (B[0] === "-" ? "" : " ") + B; };
+    d += "M" + pair(q[0][0], q[0][1], true) + "l" + [1, 2, 3].map((i) => pair(q[i][0] - q[i - 1][0], q[i][1] - q[i - 1][1], i === 1)).join("") + "z";
+  }
+  flush();
+  body = `<g stroke-width="0.22" stroke-linejoin="round">${body}</g>`;
 
   const footY = fmt(maxY * scale + oy);
   const shadowRx = fmt(Math.min(20, Math.max(10, (w * scale) * 0.44)));
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>${name}</title><ellipse cx="32" cy="${footY}" rx="${shadowRx}" ry="3.2" fill="#0f172a" opacity="0.16"/>${body}</svg>\n`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><title>${String(name).replace(/&/g, "&amp;")}</title><ellipse cx="32" cy="${footY}" rx="${shadowRx}" ry="3.2" fill="#0f172a" opacity="0.16"/>${body}</svg>\n`;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -278,13 +391,29 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const { size, voxels } = kitchenVox(c.kind);
     writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
   }
+  for (const c of MATCH_STICKERS) {
+    const { size, voxels } = matchVox(c.kind);
+    writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
+  }
+  for (const c of BELLTOWER_STICKERS) {
+    const { size, voxels } = belltowerVox(c.kind);
+    writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
+  }
+  for (const c of USHER_PROP_STICKERS) {
+    const { size, voxels } = usherVox(c.kind);
+    writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
+  }
+  for (const c of PROCESSION_STICKERS) {
+    const { size, voxels } = processionVox(c.kind);
+    writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
+  }
   for (const c of CARRY_STICKERS) {
     const { size, voxels } = carryVox(c.kind);
     writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
   }
-  for (const v of [...PORTER_STICKERS, ...CANDLE_STICKERS, ...CHEF_STICKERS]) {
+  for (const v of [...PORTER_STICKERS, ...CANDLE_STICKERS, ...CHEF_STICKERS, ...RINGER_STICKERS, ...USHER_STICKERS, ...JESUS_STICKERS]) {
     const bytes = readFileSync(join(ROOT, "hub", "public", "studio", "variations", `${v.file}.vox`));
     writeFileSync(join(OUT_DIR, `${v.slug}.svg`), renderVoxSvg(bytes, { name: v.name, look: v.look }), "utf8");
   }
-  console.log(`Generated ${VOX_MANIFEST.length + foods.length + BELFRY_STICKERS.length + GARDEN_STICKERS.length + CHURCH_STICKERS.length + KITCHEN_STICKERS.length + CARRY_STICKERS.length + PORTER_STICKERS.length + CANDLE_STICKERS.length + CHEF_STICKERS.length} voxel stickers in ${OUT_DIR}`);
+  console.log(`Generated ${VOX_MANIFEST.length + foods.length + BELFRY_STICKERS.length + GARDEN_STICKERS.length + CHURCH_STICKERS.length + KITCHEN_STICKERS.length + MATCH_STICKERS.length + PROCESSION_STICKERS.length + BELLTOWER_STICKERS.length + USHER_PROP_STICKERS.length + CARRY_STICKERS.length + PORTER_STICKERS.length + CANDLE_STICKERS.length + CHEF_STICKERS.length + RINGER_STICKERS.length + USHER_STICKERS.length} voxel stickers in ${OUT_DIR}`);
 }

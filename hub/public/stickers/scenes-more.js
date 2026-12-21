@@ -274,14 +274,14 @@ export const MORE_PROPS = [
   { need: 44, items: ["⛄", "❄️", "🛷", "🧣"] },
   { need: 48, items: ["🐟", "🛶", "🍞", "🕊️"] },
   { need: 52, items: ["🦜", "🐒", "🐍", "🌴"] },
-  { need: 56, items: ["📿", "🙏", "⛲", "🏛️"] },
+  { need: 56, items: ["📿", "🙏", "🏛️"] },
   { need: 64, items: ["🐪", "🌵", "🦂", "🏜️"] },
   { need: 72, items: ["🧑‍🚀", "🛰️", "🌍", "🌕"] },
   { need: 78, items: ["🦕", "🦖", "🌋", "🥚"] },
   { need: 88, items: ["🐧", "🐻‍❄️", "🦭", "🧊"] },
   { need: 98, items: ["🦒", "🦓", "🐘", "🦁"] },
   { need: 108, items: ["🏴‍☠️", "💰", "🗺️", "⚓"] },
-  { need: 126, items: ["🌈", "☁️", "✨", "🎶"] },
+  { need: 126, items: ["✨", "🎶"] },
 ];
 
 // The drawing helpers, shared with the next playsets (scenes-600.js).

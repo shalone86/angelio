@@ -14,6 +14,7 @@ import { pointTo } from "./kit/point.js";
 import { watchStuck, placeholderFor } from "./stuck.js";
 import { markTyped, markFreeWrite, editMarks, isSpot } from "./writing-marks.js";
 import { isIntro } from "./kit/today.js";
+import { sentenceHtml, trayHtml, spotOf } from "./proof.js"; // Grammar!'s proofreading marks (exact copy, test/proof-copy.test.js)
 import { leadIn, praise, tryAgain, vary } from "./kit/vary.js";
 import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrownups, installClickSounds, wireVoiceToggle } from "./kit/ui.js";
 import { GRADES, LEVELS, PER_LEVEL, itemsPerLevel, levelById, makeLevel, starsFor, QWERTY_ROWS, normalizeSpaces, nextGuidedKey, detectMissedMark, detectMissedFreeMark, checkTypedSentence, evaluateChecklist, checkFreeWrite, passageLines, todoParts, todoVoice } from "./writing.js";
@@ -566,6 +567,61 @@ const ASK = {
         ctx.tell("Here's the answer.", `Here's the answer. ${q.why}`);
         setTimeout(resolve, 1700);
       });
+    });
+  },
+
+  // Proofread: tap the one mistake (a word, or the little space between words), then pick the mark that fixes it.
+  async proof(q, ctx) {
+    const d = spotOf({ mark: q.mark, broken: q.broken, fixed: q.fixed });
+    let stage = "spot", found = null, wrongTaps = 0, wrongMarks = 0;
+    const fixedHtml = () => `✔ ${d.fixedLines.map(esc).join(' <span class="pf-pil">¶</span> ')}`;
+    const draw = (spot, fixed) => {
+      ctx.board.innerHTML = `<div class="pf-stage">${sentenceHtml(d.words, { interactive: stage === "spot", found, drawn: spot ? { mark: q.mark, spot } : null })}
+        <p class="pf-fixed"${fixed ? "" : " hidden"}>${fixed ? fixedHtml() : ""}</p>
+        <button type="button" class="btn small read-me" data-own-sound data-read-board>🔊 Read it to me</button></div>`;
+      ctx.board.querySelector("[data-read-board]").onclick = () => speak(q.say.replace(/^Find the mistake\.\s*/, ""), { force: true });
+    };
+    ctx.dock.innerHTML = "";
+    draw(null, false);
+    return new Promise((resolve) => {
+      const reveal = (msg) => {
+        stage = "done"; ctx.dock.innerHTML = "";
+        draw(d.draw, true); FX.pop(ctx.board.querySelector(".pf-sentence"), 1.04);
+        ctx.tell(msg, `${msg} ${q.why}`);
+        setTimeout(resolve, 1800);
+      };
+      const wireSpots = () => ctx.board.querySelectorAll("[data-spot]").forEach((b) => b.onclick = () => {
+        if (stage !== "spot" || !ctx.alive()) return;
+        const id = b.dataset.spot;
+        if (d.spots.includes(id)) {
+          sfx.select(); stage = "mark"; found = id;
+          const at = q.mark === "delete" ? id : d.draw;
+          draw(null, false); wireSpots();
+          ctx.tell("Yes, that's the mistake! Now pick the mark that fixes it.");
+          ctx.dock.innerHTML = trayHtml(q.choices);
+          ctx.dock.querySelectorAll("[data-mark]").forEach((m) => m.onclick = () => {
+            if (stage !== "mark" || !ctx.alive()) return;
+            if (m.dataset.mark === q.answer) {
+              stage = "done"; ctx.dock.querySelectorAll("[data-mark]").forEach((x) => { x.disabled = true; });
+              m.classList.add("right"); sfx.right(); FX.confetti(18);
+              draw(at, true); FX.pop(ctx.board.querySelector(".pf-sentence"), 1.04);
+              const p = praise(); ctx.tell(p, `${p} ${q.why}`);
+              resolve();
+              return;
+            }
+            ctx.miss(); wrongMarks++;
+            m.classList.add("wrong"); m.disabled = true; sfx.oops(); FX.shake(m);
+            if (wrongMarks < 2) { const t = tryAgain(); ctx.tell(t, `${t} Which mark means that? ${q.hint}`); return; }
+            ctx.dock.querySelectorAll("[data-mark]").forEach((x) => { x.disabled = true; if (x.dataset.mark === q.answer) x.classList.add("right"); });
+            reveal("Here's the answer.");
+          });
+        } else {
+          ctx.miss(); wrongTaps++; sfx.oops(); FX.shake(b);
+          if (wrongTaps < 2) { const t = tryAgain(); ctx.tell(t, `${t} ${q.hint}`); return; }
+          reveal("I'll show you.");
+        }
+      });
+      wireSpots();
     });
   },
 

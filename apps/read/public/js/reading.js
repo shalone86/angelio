@@ -3,7 +3,10 @@
 // Pure data and question making (no DOM); tested in test/reading.test.js.
 //
 import { PATTERNS, makePhonics, patternById } from "./phonics.js";
+import { withSkills, makeSkillQuestion } from "./skills.js";
 import "./content.js"; // the Studio's lessons, in place before the levels below are built
+import { withMeaning, makeMeaningQuestion, roundOrder } from "./meaning.js"; // "what does it mean?" levels (meaning.js)
+import { STORIES } from "./stories.js"; // 1st grade's Stories: readings with questions, also from the Studio (stories.js)
 
 // Letter order follows the common early-phonics groups: s a t p i n, then m d g o c k, then e u r h b f l,
 // then the rest (j v w x y z q).
@@ -12,10 +15,10 @@ import "./content.js"; // the Studio's lessons, in place before the levels below
 import { APP_GRADES } from "./grades.js";
 
 const ALL_GRADES = [
-  { n: 1, title: "PreK", emoji: "🐣", blurb: "Big and little letters and all 26 letter sounds, then first sounds, rhymes and beats.",
+  { n: 1, title: "PreK", emoji: "🐣", blurb: "Big and little letters and all 26 letter sounds, then first sounds, last sounds, look-alike letters, rhymes and beats.",
     levels: ["Letters and their sounds", "Listening for sounds"] },
-  { n: 2, title: "Kindergarten", emoji: "🦊", blurb: "Short vowels one at a time, blending and building words, -ck, sh ch th, two words in one, adding -s, and little sentences.",
-    levels: ["Short a, i, o: blend and build", "Short u and e, and more"] },
+  { n: 2, title: "Kindergarten", emoji: "🦊", blurb: "Blending and building words, vowels and consonants, short vowels one at a time, middle sounds, Swap-a-Sound, -ck, ff ll ss zz, sh ch th, wh and qu, two words in one, adding -s, and little sentences.",
+    levels: ["Blend and build, then short a, i, o", "Short u and e, and more"] },
   { n: 3, title: "1st Grade", emoji: "🦉", blurb: "Blends at the start and end, two-part words, and the endings -ing, -er, -ed, -es and -ly.",
     levels: ["Blends", "Two-part words and endings"] },
   { n: 4, title: "2nd Grade", emoji: "🦅", blurb: "Long vowels (magic e, ai, ee, oa, igh, y), bossy r, oi and ou, soft c and g, silent letters, tch and dge.",
@@ -70,12 +73,36 @@ export const CVC = [
 
 /** Words we "just know" (not sounded out): taught once, before the first short-vowel sentences. */
 export const SIGHT = [["the", "the cat"], ["a", "a hat"]];
+/**
+ * Heart-word lessons ("Meet is and I"): each word with a short phrase that says it, taught just before the first
+ * lesson whose sentences need it (`before`). They are built in here, not in the Studio's saved lessons, so they always
+ * show. `npm test` (hearts.test.js) walks the menu and fails if a sentence word is neither sounded out from the sounds
+ * taught so far nor taught here first. Never reword a sentence to dodge a word: add the word here.
+ */
+export const HEART_LESSONS = [
+  { id: "k-heart-is-i", title: "Meet is and I", emoji: "🙋", before: "k-short-i", words: [["is", "it is hot"], ["I", "I can hop"]] },
+  { id: "k-heart-see-on", title: "Meet see and on", emoji: "👀", before: "k-short-i", words: [["see", "I see a bug"], ["on", "on the bed"]] },
+  { id: "k-heart-has-to", title: "Meet has and to", emoji: "✋", before: "k-short-o", words: [["has", "Mom has a hat"], ["to", "go to bed"]] },
+  { id: "k-heart-have-fast", title: "Meet have and fast", emoji: "💨", before: "k-short-e", words: [["have", "I have a pen"], ["fast", "a fast car"]] },
+  { id: "k-heart-my-quack", title: "Meet my and quack", emoji: "🦆", before: "k-ck", words: [["my", "my hat"], ["quack", "the duck says quack"]] },
+  { id: "k-heart-for-ate-two", title: "Meet for, ate and two", emoji: "🎁", before: "k-compound", words: [["for", "a hat for you"], ["ate", "he ate a pear"], ["two", "two cats"]] },
+];
+/** Lesson id → [word, phrase] pairs, for every "words we just know" lesson. */
+export const SIGHT_LESSONS = { "k-sight": SIGHT, ...Object.fromEntries(HEART_LESSONS.map((h) => [h.id, h.words])) };
 const SIGHT_DECOYS = ["cat", "hat", "sat", "map", "dad", "pan"];
+/** Put each heart-word lesson just before the lesson it is `before`, if that lesson is in the list (the Studio may have removed it). */
+const withHearts = (list) => list.flatMap((s) => [
+  ...HEART_LESSONS.filter((h) => h.before === s.id).map((h) => ({ id: h.id, grade: s.grade, level: s.level, type: "sight", title: h.title, emoji: h.emoji, before: h.before })),
+  s,
+]);
 
 const phonics = (grade, level) => PATTERNS.filter((p) => p.grade === grade && p.level === level && !p.hidden)
   .map((p) => ({ id: p.id, grade, level, type: "phonics", pattern: p.id, title: p.title, emoji: p.emoji }));
 
-const allStages = () => [
+/** The Stories of a grade, after its phonics levels: one level each, id "story-<reading id>". Empty until the readings have loaded. */
+const storyStages = (grade) => STORIES.filter((s) => s.grade === grade).map((s) => ({ id: `story-${s.id}`, grade, level: 3, type: "story", title: s.title, emoji: "📖", story: s }));
+
+export const allStages = () => withMeaning(withSkills([
   // PreK, Level 1: the letters
   { id: "p-letters-1", grade: 1, level: 1, type: "letters", group: 0, title: "Letters s a t p i n", emoji: "🌱" },
   { id: "p-letters-2", grade: 1, level: 1, type: "letters", group: 1, title: "Letters m d g o c k", emoji: "🌿" },
@@ -86,15 +113,17 @@ const allStages = () => [
   { id: "p-first-sounds", grade: 1, level: 2, type: "first", title: "First Sounds", emoji: "👂" },
   { id: "p-rhymes", grade: 1, level: 2, type: "rhyme", title: "Rhyme Time", emoji: "🎵" },
   { id: "p-beats", grade: 1, level: 2, type: "beats", title: "Clap the Beats", emoji: "🥁" },
-  // Kindergarten: short vowels one at a time (phonics.js), then blend and build any short-vowel word
-  { id: "k-sight", grade: 2, level: 1, type: "sight", title: "Meet the and a", emoji: "👋" },
-  ...phonics(2, 1),
+  // Kindergarten: blending and building come first (PreK taught every letter's sound, so a child can already blend
+  // c-a-t), because every short-vowel lesson after them says "Sound it out!". Then short vowels one at a time (phonics.js).
+  // The order lives here, not in the Studio's saved lessons, so it holds whatever the Studio copy says.
   { id: "k-blend", grade: 2, level: 1, type: "blend", title: "Blend It!", emoji: "🧩" },
   { id: "k-build", grade: 2, level: 1, type: "build", title: "Build It!", emoji: "🏗️" },
-  ...phonics(2, 2),
+  { id: "k-sight", grade: 2, level: 1, type: "sight", title: "Meet the and a", emoji: "👋", before: "k-short-a" },
+  ...withHearts(phonics(2, 1)),
+  ...withHearts(phonics(2, 2)),
   // 1st to 5th grade (Read Aloud): phonics.js, two levels each
-  ...[3, 4, 5, 6, 7].flatMap((g) => [...phonics(g, 1), ...phonics(g, 2)]),
-];
+  ...[3, 4, 5, 6, 7].flatMap((g) => [...phonics(g, 1), ...phonics(g, 2), ...storyStages(g)]),
+]));
 export let STAGES = allStages().filter((s) => APP_GRADES.includes(s.grade));
 /** Build the levels again after the lessons change (the Studio's preview, or a fresher copy). */
 export function rebuildStages() { STAGES = allStages().filter((s) => APP_GRADES.includes(s.grade)); }
@@ -166,9 +195,11 @@ export function makeQuestion(stage, k, rand) {
       return { type: "case", letter: l, prompt: `Find little ${l}`, say: `This is big ${l.toUpperCase()}. Find little ${l}.`, answer: l, choices, big: l.toUpperCase(), shown: l.toUpperCase() };
     }
     case "sight": {
-      // Words we just know: hear "the" or "a" and tap it, among the other word and a sounded-out one. Alternates.
-      const [w, phrase] = SIGHT[k % SIGHT.length];
-      const choices = [w, ...SIGHT.map(([x]) => x).filter((x) => x !== w), pick(rand, SIGHT_DECOYS)];
+      // Words we just know: hear one and tap it, among the lesson's other words and a sounded-out one. Takes turns.
+      const set = SIGHT_LESSONS[stage.id] ?? SIGHT;
+      const [w, phrase] = set[k % set.length];
+      const choices = [w, ...shuffle(set.map(([x]) => x).filter((x) => x !== w), rand), pick(rand, SIGHT_DECOYS), pick(rand, SIGHT_DECOYS)]
+        .filter((x, i, a) => a.indexOf(x) === i).slice(0, 3); // the word, the lesson's other words, then sounded-out decoys
       return { type: "sight", word: w, phrase, prompt: `Find the word “${w}”`, say: `Find the word: ${w}. Like in ${phrase}.`,
         answer: w, choices: shuffle(choices, rand).map((x) => ({ word: x })) };
     }
@@ -184,6 +215,8 @@ export function makeQuestion(stage, k, rand) {
       return { type: "build", word: w, emoji: e, letters: [...w], prompt: `Build the word`, say: `Let's build ${w}. ${[...w].map((l) => snd(LETTERS[l].sound)).join("... ")}. ${w}!`,
         answer: w, tiles: shuffle([...w, ...extra], rand) };
     }
+    case "meaning": return makeMeaningQuestion(stage, k, rand);
+    default: return makeSkillQuestion(stage, k, rand); // last sounds, b/d, vowels, middle sounds, Swap-a-Sound (skills.js)
   }
   throw new Error(`unknown stage type ${stage.type}`);
 }
@@ -198,6 +231,7 @@ export function makeStage(stage, seed = Date.now()) {
   const rand = seeded(seed);
   if (stage.type === "phonics") return makePhonics(patternById(stage.pattern), rand).map((q) => ({ ...q, pattern: stage.pattern }));
   if (stage.type === "letters") stage = { ...stage, _order: shuffle(GROUPS[stage.group], rand) }; // six different letters each round
+  if (stage.type === "meaning") stage = { ...stage, _order: roundOrder(stage, rand) }; // every item once before any repeats
   const out = [];
   for (let k = 0; k < PER_STAGE; k++) {
     let q, tries = 0;

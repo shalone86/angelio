@@ -4,17 +4,26 @@
 # intro or outro; computer voice until he records. In Watch & Sing kids play it there (`lesson3d`).
 title: What Is a Jesse Tree?
 slug: what-is-a-jesse-tree
-status: draft
+status: reviewed
 course: celebrate-3d
 number: 3
 watch_id: what-is-a-jesse-tree-3d             # its own place in Watch & Sing; `replaces: what-is-a-jesse-tree` would put it over the old video
 kits: [jesse-tree, christmas, east]   # the tree and the hills; Bethlehem; the Byzantine church
 kicker: How We Celebrate · The Jesse Tree
-voice: { tts: kokoro, speaker: am_michael }
+music: { song: lo-how-a-rose-harp, volume: 0.08 }   # Lo, How a Rose E'er Blooming (music box), his pick at his 8%
+voice: { speaker: "qwen:storyteller", speed: 0.9, respell: { harp: harrp, prays: praiz } }   # the lively storyteller said "ark" and "praised"; kept, harmless
+
+thumb:   # his pick, Dec 18: option 4 (the new shoot, night blue), the tree 20% bigger with fewer ornaments
+  bg: ["#12224f", "#27408f", "#4a5fb8"]
+  cam: [0.30, 0.14, 1.0]
+  zoom: 1.2
+  hero:
+    - { kit: jesse-tree, hang: { o1: creation, o2: noah, o3: abraham, o4: king-david, top: nativity }, place: [o1, o2, o3, o4, top], light: [glow, shoot] }
 
 images:                       # real pictures, saved with the lesson
   jesse-window: { file: images/jesse-window.jpg, credit: "Tree of Jesse window (about 1145), Chartres Cathedral. Wikimedia Commons" }
   nativity: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
+  forefathers: { file: images/forefathers.jpg, credit: "The Sunday of the Holy Forefathers, Menologion of Basil II (about 1000), Vatican Library. Wikimedia Commons" }
 
 stage:
   set: jesse-corner           # the Advent prayer corner, with camera spots for the tree (kit.js)
@@ -39,8 +48,8 @@ stage:
       set: hills
       cast:
         samuel:    { body: man-beard, figure: old-man-idle, mark: samuel, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
-        david:     { body: child, figure: child-idle, mark: david, look: { hair: "#a0542a", eyes: "#2a1a10", skin: "#d8a878", shirt: "#c8a060", shoes: "#6a4a2a" } }
-        jesse:     { body: man-beard, figure: grandfather-idle, mark: jesse, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#c89060" } }
+        david:     { body: child, figure: david-young-idle, mark: david, look: { hair: "#a0542a", eyes: "#2a1a10", skin: "#d8a878", shirt: "#c8a060", shoes: "#6a4a2a" } }
+        jesse:     { body: man-beard, figure: jesse-idle, mark: jesse, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#c89060" } }
         brother-a: { body: man-beard, figure: man-beard-idle, mark: brother-a, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", shirt: "#8a4a2a", belt: "#4a2c1a", shoes: "#4a2c1a" } }
         brother-b: { body: man, figure: man-idle, mark: brother-b, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878", shirt: "#5a6a3a", shoes: "#4a2c1a" } }
       props:
@@ -59,10 +68,21 @@ stage:
     church:
       set: byzantine-church
       cast:
-        priest: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair }, mark: priest, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
-        kid-ch: { body: child, figure: child-idle, mark: kid-pray, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#3a2a20" } }
-        mom-ch: { body: woman, figure: woman-idle, mark: mom-pray, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        dad-ch: { body: man-beard, figure: man-beard-idle, mark: dad-pray, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+        # the same Divine Liturgy as Philip's Fast: his priest censing in the fast's purple, altar boys with ripidia,
+        # and the parish standing in neat rows (his note)
+        priest:   { body: man-beard, figure: east-priest-cense, mark: priest-cense, recolor: { "#3399cc": "#6e2a6a", "#ffff33": "#e0b84c", "#ccffff": "#ff8a2a" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#6e2a6a" } }
+        server-l: { body: east-server, figure: east-server-ripidion-idle, mark: server-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#f0c69a" } }
+        server-r: { body: east-server, figure: east-server-ripidion-idle, mark: server-r, look: { hair: "#c08a4a", eyes: "#2a1a10", skin: "#e8b890" } }
+        kid-ch:   { body: child, figure: child-idle, mark: row2-c, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        mom-ch:   { body: woman, figure: woman-idle, mark: row1-d, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-ch:   { body: man-beard, figure: man-beard-idle, mark: row1-c, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+        gma-ch:   { body: grandmother, figure: grandmother-idle, mark: row1-b, look: { eyes: "#2a1a10", skin: "#e8c0a0", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        gpa-ch:   { body: grandfather, figure: grandfather-idle, mark: row1-a, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }   # a shirt of his own (his note, Dec 19: it was the bare marker color)
+        man-ch:   { body: man, figure: man-idle, mark: row2-d, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#4a4a5a", belt: "#2a2020", shoes: "#2a2020" } }
+        woman-ch: { body: woman, figure: woman-idle, mark: row2-a, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
+        girl-ch:  { body: child-girl, figure: child-girl-idle, mark: row2-b, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#c04a7a", shoes: "#2a2020" } }
+      props:
+        tetrapod: { kit: tetrapod, mark: tetrapod, image: forefathers }   # a real icon of the Holy Forefathers (his note)
 
 sections:
   - id: title
@@ -110,7 +130,7 @@ sections:
         - { text: "King David's dad", say: "King David's dad" }
         - { text: A fisherman, say: a fisherman }
       answer: 2
-      recap: { say: "Who was Jesse?" }
+      recap: { say: "Who was Jesse? One of the Three Kings, King David's dad, or a fisherman?" }
     cues:
       - { at: 0, go: home, camera: wide, kid: stand }
 
@@ -197,8 +217,8 @@ sections:
       Jesus' family. First, the Sunday of the Holy Forefathers: Jesus' ancestors. Then the Sunday before Christmas,
       when we hear his family tree from Saint Matthew. Jesse is in it!
     cues:
-      - { at: 0, go: church, camera: wide, light: church.candles }
-      - { at: Holy Forefathers, camera: icons }
+      - { at: 0, go: church, camera: liturgy, light: church.candles }
+      - { at: Holy Forefathers, camera: tetrapod }
       - { at: Jesse is in it, go: home, camera: tree, dad: stand }
 
   - id: west
@@ -224,7 +244,7 @@ sections:
       write: board
       hold: 4.4
       then: { kid: reach, s1: wave, s2: wave }
-      recap: { say: "What is a Jesse Tree?" }
+      recap: { say: "What is a Jesse Tree? It tells God's story, from Creation to Jesus. It holds the Easter eggs. Or, it's a tree that Jesse planted." }
     cues:
       - { at: 0, camera: class, show: [s1, s2], kid: { walk: board-side }, dad: stand }
       - { at: Which sentence, camera: board }

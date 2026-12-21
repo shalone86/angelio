@@ -2,7 +2,7 @@
 // `<slug>-idle.vox` (or recolored stand-in) with a warm 3D golden glow halo anchored behind the
 // head/hair region via ONE shared offscreen three.js WebGLRenderer.
 import { readVox, toScene } from "./vox.js";
-import { isPriest, recolor } from "./looks.js";
+import { isPriest, recolor, MARK } from "./looks.js";
 
 const ART = typeof location !== "undefined" && /(^|\.)angelio\.org$/.test(location.hostname) ? "" : "https://angelio.org";
 const BASE_CAM = { x: 4.0, y: 9.8, z: 17.6 };
@@ -78,6 +78,42 @@ function svgFallback(saint) {
   return { frames: [`data:image/svg+xml;utf8,${encodeURIComponent(svg)}`], fps: 1 };
 }
 
+
+/**
+ * Rope-pull poses (Bell Tower, opt-in: loadPortraits(saints, { poses: true })). Each pose is the SAME model with its body (everything
+ * below the lowest face row) squashed or stretched about his feet, and his head, face and hair carried rigidly up or down, never
+ * stretched (docs/character-rules.md). Two sleeved arms are added on the shoulders, hands up on the rope: raised, then pulled down by `drop` voxels.
+ * sy: how tall the body is (1 = as drawn).
+ */
+export const POSES = { reach: { sy: 1.2, drop: 0 }, pull: { sy: 0.72, drop: 1.6 }, pullBig: { sy: 0.55, drop: 2.8 } };
+const isSkin = (hex) => MARK.skin.includes(String(hex).toLowerCase());
+/** [x, y, z, hex] cells → [x, y, z, hex, sx, sy] cells for a pose: sx and sy are each voxel's width and height (a squashed body stays gap-free). */
+export function posedCells(cells, pose) {
+  if (!cells.length) return [];
+  const ys = cells.map((c) => c[1]), minY = Math.min(...ys), maxY = Math.max(...ys), tall = maxY - minY + 1, base = minY - 0.5;
+  const face = cells.filter((c) => isSkin(c[3]) && c[1] >= minY + 0.35 * tall);
+  const headY = face.length ? Math.min(...face.map((c) => c[1])) : maxY - 0.4 * tall; // the lowest face row
+  const isHead = (c) => c[1] >= headY - 0.01;
+  const sy = pose.sy, sx = 1 + (1 - sy) * 0.35, dy = (headY - 0.5 - base) * (sy - 1);
+  const cx = mid(cells.map((c) => c[0]));
+  const out = cells.map((c) => (isHead(c) ? [c[0], c[1] + dy, c[2], c[3], 1, 1] : [cx + (c[0] - cx) * sx, base + (c[1] - base) * sy, c[2], c[3], sx, sy]));
+  // the arms: on the outer columns of the top body row
+  const rowY = Math.max(...cells.filter((c) => !isHead(c)).map((c) => c[1]).concat([minY]));
+  const row = out.filter((c, i) => !isHead(cells[i]) && cells[i][1] === rowY);
+  if (!row.length) return out;
+  const xl = Math.min(...row.map((c) => c[0])), xr = Math.max(...row.map((c) => c[0]));
+  const z = Math.max(...cells.map((c) => c[2])), sh = base + (rowY - base) * sy;
+  const tally = new Map(); for (const c of row) tally.set(c[3], (tally.get(c[3]) ?? 0) + 1);
+  const sleeve = [...tally.entries()].sort((a, b) => b[1] - a[1])[0][0]; // the robe's own color (the one most of the shoulder row has)
+  const add = (x, y, zz, hex) => out.push([x, y, zz, hex, 1, 1]);
+  const SKIN = MARK.skin[0];
+  // both hands stay on the rope: raised, then brought down with the pull (the arms are columns on the shoulders, hand on top)
+  const R = Math.max(2, Math.min(5, Math.round((maxY - headY) * 0.8))), handY = base + (rowY - base) * POSES.reach.sy + R - (pose.drop ?? 0);
+  const n = Math.max(1, Math.round(handY - sh));
+  for (const x of [xl, xr]) { for (let i = 1; i < n; i++) add(x, sh + i, z, i >= n - 1 && n > 2 ? SKIN : sleeve); add(x, sh + n, z, SKIN); } // (bare forearms and hands: they show against the robe)
+  return out;
+}
+
 async function getCatalog() {
   if (catalogCache.list && Date.now() - catalogCache.at < 60_000) return catalogCache.list;
   try {
@@ -104,7 +140,7 @@ async function fetchVox(slug, saved) {
   }
 }
 
-export async function loadPortraits(saints) {
+export async function loadPortraits(saints, { poses = false } = {}) {
   const out = new Map();
   if (!saints?.length) return out;
   const catalog = await getCatalog();
@@ -119,7 +155,7 @@ export async function loadPortraits(saints) {
     else slug = s.fallbacks?.find((f) => catalog[f]) ?? null;
     const meta = slug ? catalog[slug] : null;
     const saved = meta ? meta.saved : "standin";
-    const cacheKey = `${s.id}:${slug ?? "standin"}:${saved}:head-glow-v1`;
+    const cacheKey = `${s.id}:${slug ?? "standin"}:${saved}:head-glow-v1${poses ? ":poses" : ""}`;
     if (portraitCache.has(cacheKey)) {
       out.set(s.id, portraitCache.get(cacheKey));
       continue;
@@ -180,26 +216,32 @@ export async function loadPortraits(saints) {
     const isWalk = !!slug && /-walk$/.test(slug);
     const fps = isWalk ? Math.min(rawFps, 2.2) : rawFps;
 
-    const frames = [];
-    for (let f = 0; f < count; f++) {
+    const frames = [], poseFrames = {};
+    const poseList = poses && model ? Object.keys(POSES) : [];
+    let k0 = 1, mid0 = [0, 0]; // frame 0's camera pull-back and centering: the pose frames use the same, so he stays the same size and place
+    for (let f = 0; f < count + poseList.length; f++) {
+      const pose = f >= count ? POSES[poseList[f - count]] : null;
       const root = new THREE.Group();
       const disposables = [];
       let haloCells;
 
       if (model) {
-        const cells = toScene(model, f % bodyFrames);
-        const cx = cells.length ? mid(cells.map((c) => c[0])) : 0;
-        const cz = cells.length ? mid(cells.map((c) => c[2])) : 0;
-        haloCells = cells.map(([x, y, z, hex]) => [x - cx, y, z - cz, hex]);
+        const base = toScene(model, pose ? 0 : f % bodyFrames);
+        const cells = pose ? posedCells(base, pose) : base;
+        const cx = pose ? mid0[0] : base.length ? mid(base.map((c) => c[0])) : 0;
+        const cz = pose ? mid0[1] : base.length ? mid(base.map((c) => c[2])) : 0;
+        if (f === 0) mid0 = [cx, cz];
+        haloCells = cells.map(([x, y, z, hex, sx = 1, sy = 1]) => [x - cx, y, z - cz, hex, sx, sy]);
         const mat = new THREE.MeshLambertMaterial();
         disposables.push(mat);
         const im = new THREE.InstancedMesh(boxGeo, mat, haloCells.length);
         const dummy = new THREE.Object3D();
         const col = new THREE.Color();
         const vestment = !custom && isPriest(slug) ? saint.vestment : null;
-        const look = custom ? null : saint.look;
-        haloCells.forEach(([x, y, z, hex], i) => {
+        const look = saint.look; // his own model too: only the marker colors (hair, skin, eyes) change
+        haloCells.forEach(([x, y, z, hex, sx = 1, sy = 1], i) => {
           dummy.position.set(x, y, z);
+          dummy.scale.set(sx, sy, 1);
           dummy.updateMatrix();
           im.setMatrixAt(i, dummy.matrix);
           im.setColorAt(i, col.set(recolor(hex, look, vestment)));
@@ -228,11 +270,12 @@ export async function loadPortraits(saints) {
       // Soft golden head-region glow sprite anchored behind the back-most head tiles
       const halo = headHaloSpot(haloCells, BASE_CAM);
       const topEdge = halo.y + halo.size * 0.48;
-      const k = topEdge > 11.3 ? Math.max(1, topEdge / 11.3) : 1;
+      const k = pose ? k0 : topEdge > 11.3 ? Math.max(1, topEdge / 11.3) : 1;
+      if (f === 0) k0 = k;
       cam.position.set(BASE_CAM.x * k, lookY + (BASE_CAM.y - lookY) * k, BASE_CAM.z * k);
       cam.lookAt(0, lookY, 0);
 
-      const phase = (f / count) * Math.PI * 2;
+      const phase = pose ? 0 : (f / count) * Math.PI * 2;
       const spriteMat = new THREE.SpriteMaterial({
         map: haloTex,
         transparent: true,
@@ -249,12 +292,12 @@ export async function loadPortraits(saints) {
 
       scene.add(root);
       R.render(scene, cam);
-      frames.push(canvas.toDataURL("image/png"));
+      if (pose) poseFrames[poseList[f - count]] = canvas.toDataURL("image/png"); else frames.push(canvas.toDataURL("image/png"));
       scene.remove(root);
       disposables.forEach((m) => m.dispose());
     }
 
-    const portrait = { frames, fps };
+    const portrait = { frames, fps, ...(poseList.length ? { poses: poseFrames } : {}) };
     portraitCache.set(cacheKey, portrait);
     out.set(id, portrait);
   }

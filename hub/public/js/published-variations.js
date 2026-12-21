@@ -2,7 +2,7 @@
 // and served automatically through GET /api/art and GET /api/art/vox when he hasn't uploaded a custom
 // replacement in R2 yet. His own R2 upload with the same slug ALWAYS wins.
 
-export const PUBLISHED_VERSION = "var-2026-12-19c";
+export const PUBLISHED_VERSION = "var-2026-12-21a";
 
 const entries = [
   // Shared marker-colored monastic bases
@@ -40,11 +40,14 @@ const entries = [
   ["gardener-green-walk", "gardener-green-walk"],
 
   // Unlockable Ushers, Porters, Procession Crew, and Bell Ringers
-  ...["usher", "usher-young", "usher-old", "usher-respected"].flatMap((u) => [[`${u}-idle`, `${u}-idle`], [`${u}-walk`, `${u}-walk`]]),
+  ...["usher", "usher-young", "usher-old", "usher-respected", "usher-woman", "usher-young-girl", "usher-old-woman", "usher-respected-woman", "usher-greeter", "usher-sacristan", "usher-choir"].flatMap((u) => [[`${u}-idle`, `${u}-idle`], [`${u}-walk`, `${u}-walk`]]),
+  // (the men's pins now sit on the shoulder row of every frame, and the women and the four newer roles have models of their own: tools/char-variation.py usher_variant, usher_woman, usher_man)
   ...["andre", "old", "dog", "sister", "bell", "respected"].flatMap((p) => [[`porter-${p}-idle`, `porter-${p}-idle`], [`porter-${p}-walk`, `porter-${p}-walk`]]),
   ...["sacristan", "hospitality", "groundskeeper", "choir", "monsignor"].flatMap((c) => [[`crew-${c}-idle`, `crew-${c}-idle`], [`crew-${c}-walk`, `crew-${c}-walk`]]),
   ["bell-ringer-brother-idle", "bell-ringer-brother-idle"],
   ["bell-ringer-sister-idle", "bell-ringer-sister-idle"],
+  ["jesus-idle", "jesus-idle"], ["jesus-risen-orans", "jesus-risen-orans"], ["jesus-crucified", "jesus-crucified"], // (the Voxel Diorama's three; his wish, Dec 21)
+  ["king-david-idle", "king-david-idle"], // (his harp: a Bell Tower ringer; first made for the Jesse Tree)
 
   // Saints (Convent Kitchen, Bell Tower, and all 36 Saints Match decks)
   ...[
@@ -55,6 +58,7 @@ const entries = [
     "john-paul-ii", "kolbe", "carlo", "therese", "teresa-calcutta", "bakhita",
     "george", "lawrence", "anthony", "cecilia", "lucy", "kateri",
     "dunstan", "hildegard", "euphrosynos", "paschal", "zita", "martha",
+    "gregory", "romanos", "agatha", // Bell Tower's newest ringers
   ].map((s) => [`saint-${s}-idle`, `saint-${s}-idle`]),
 
   // Candle Rack (tools/char-variation.py: candle_helper, pray_variant): "Your helper" beside the priest, and more people who come to pray

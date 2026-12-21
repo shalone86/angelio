@@ -12,7 +12,7 @@
   // ───────── the set: the Advent prayer corner at Christmastide ─────────
   // Same room, a front door on the left wall (for the chalk blessing) and a white runner in place of the violet one.
   SETS["epiphany-corner"] = function (THREE, scene, opts) {
-    const base = SETS["prayer-corner"](THREE, scene, opts);
+    const base = SETS["prayer-corner"](THREE, scene, { ...opts, clearCorner: true });   // no corner bookcase where the door goes
     scene.traverse((o) => { if (o.isMesh && o.material && o.material.color && o.material.color.getHex() === 0x5b2d86) o.material.color.set("#f1e8d2"); });
     return {
       ...base,

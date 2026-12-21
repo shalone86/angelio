@@ -175,6 +175,203 @@
    ],
    "dur": 3.39
   },
+  "explain-1": {
+   "text": "Before anything else existed, there was God. He made the sky, the sea, the animals, the plants, and people too. Nothing made itself. Everything we can see, and even things we can't see, like angels, comes from God.",
+   "key": "arcas|1.0|Before anything else existed, there was God. He made the sky, the sea, the animals, the plants, and people too. Nothing made itself. Everything we can see, and even things we can't see, like angels, comes from God.",
+   "words": [
+    [
+     0.548,
+     0.844,
+     "Before"
+    ],
+    [
+     0.863,
+     1.212,
+     "anything"
+    ],
+    [
+     1.234,
+     1.425,
+     "else"
+    ],
+    [
+     1.437,
+     1.891,
+     "existed,"
+    ],
+    [
+     2.398,
+     2.586,
+     "there"
+    ],
+    [
+     2.598,
+     2.786,
+     "was"
+    ],
+    [
+     2.797,
+     2.985,
+     "God."
+    ],
+    [
+     3.818,
+     4.033,
+     "He"
+    ],
+    [
+     4.046,
+     4.426,
+     "made"
+    ],
+    [
+     4.45,
+     4.665,
+     "the"
+    ],
+    [
+     4.679,
+     5.059,
+     "sky,"
+    ],
+    [
+     5.083,
+     5.298,
+     "the"
+    ],
+    [
+     5.311,
+     5.526,
+     "sea,"
+    ],
+    [
+     5.54,
+     5.754,
+     "the"
+    ],
+    [
+     5.768,
+     6.396,
+     "animals,"
+    ],
+    [
+     6.436,
+     6.65,
+     "the"
+    ],
+    [
+     6.664,
+     7.209,
+     "plants,"
+    ],
+    [
+     7.244,
+     7.541,
+     "and"
+    ],
+    [
+     7.56,
+     8.023,
+     "people"
+    ],
+    [
+     8.052,
+     8.267,
+     "too."
+    ],
+    [
+     9.032,
+     9.279,
+     "Nothing"
+    ],
+    [
+     9.295,
+     9.497,
+     "made"
+    ],
+    [
+     9.51,
+     9.8,
+     "itself."
+    ],
+    [
+     10.783,
+     11.206,
+     "Everything"
+    ],
+    [
+     11.233,
+     11.378,
+     "we"
+    ],
+    [
+     11.387,
+     11.587,
+     "can"
+    ],
+    [
+     11.6,
+     11.745,
+     "see,"
+    ],
+    [
+     12.47,
+     12.64,
+     "and"
+    ],
+    [
+     12.651,
+     12.868,
+     "even"
+    ],
+    [
+     12.881,
+     13.098,
+     "things"
+    ],
+    [
+     13.112,
+     13.235,
+     "we"
+    ],
+    [
+     13.243,
+     13.46,
+     "can't"
+    ],
+    [
+     13.473,
+     13.596,
+     "see,"
+    ],
+    [
+     14.067,
+     14.271,
+     "like"
+    ],
+    [
+     14.285,
+     14.667,
+     "angels,"
+    ],
+    [
+     15.061,
+     15.255,
+     "comes"
+    ],
+    [
+     15.267,
+     15.461,
+     "from"
+    ],
+    [
+     15.473,
+     15.625,
+     "God."
+    ]
+   ],
+   "dur": 15.79
+  },
   "tap-world": {
    "text": "God made the whole world! Tap the world.",
    "key": "arcas|1.0|God made the whole world! Tap the world.",
@@ -280,37 +477,37 @@
    "dur": 3.35
   },
   "lead-2": {
-   "text": "When you draw something you love, you look at it and smile. A Byzantine catechism says God is like that.",
-   "key": "arcas|1.0|When you draw something you love, you look at it and smile. A Byzantine catechism says God is like that.",
+   "text": "When you draw something you love, you look at it and smile. An Eastern Catholic catechism says God is like that.",
+   "key": "arcas|1.0|When you draw something you love, you look at it and smile. An Eastern Catholic catechism says God is like that.",
    "words": [
     [
-     0.15,
-     0.38,
+     0.57,
+     0.736,
      "When"
     ],
     [
-     0.394,
-     0.56,
+     0.747,
+     0.867,
      "you"
     ],
     [
-     0.57,
-     0.8,
+     0.875,
+     1.041,
      "draw"
     ],
     [
-     0.814,
-     1.235,
+     1.052,
+     1.357,
      "something"
     ],
     [
-     1.262,
-     1.427,
+     1.377,
+     1.497,
      "you"
     ],
     [
-     1.438,
-     1.667,
+     1.505,
+     1.671,
      "love,"
     ],
     [
@@ -344,47 +541,52 @@
      "smile."
     ],
     [
-     4.52,
-     4.648,
-     "A"
+     4.596,
+     4.727,
+     "An"
     ],
     [
-     4.656,
-     5.077,
-     "Byzantine"
+     4.735,
+     5.016,
+     "Eastern"
     ],
     [
-     5.104,
-     5.624,
+     5.034,
+     5.365,
+     "Catholic"
+    ],
+    [
+     5.386,
+     5.917,
      "catechism"
     ],
     [
-     5.657,
-     5.834,
+     5.951,
+     6.132,
      "says"
     ],
     [
-     5.845,
-     6.021,
+     6.143,
+     6.324,
      "God"
     ],
     [
-     6.033,
-     6.16,
+     6.335,
+     6.466,
      "is"
     ],
     [
-     6.168,
-     6.394,
+     6.474,
+     6.705,
      "like"
     ],
     [
-     6.408,
-     6.585,
+     6.719,
+     6.9,
      "that."
     ]
    ],
-   "dur": 6.83
+   "dur": 7.19
   },
   "quote-2": {
    "text": "Like an artist, God creates a masterpiece; he examines his creation with attention, and he delights in it.",
@@ -686,48 +888,6 @@
     ]
    ],
    "dur": 5.75
-  },
-  "masterpiece-recap": {
-   "text": "Like an artist, God creates a what?",
-   "key": "arcas|1.0|Like an artist, God creates a what?",
-   "words": [
-    [
-     0.511,
-     0.709,
-     "Like"
-    ],
-    [
-     0.721,
-     0.833,
-     "an"
-    ],
-    [
-     0.84,
-     1.123,
-     "artist,"
-    ],
-    [
-     1.141,
-     1.296,
-     "God"
-    ],
-    [
-     1.306,
-     1.632,
-     "creates"
-    ],
-    [
-     1.652,
-     1.764,
-     "a"
-    ],
-    [
-     1.771,
-     1.926,
-     "what?"
-    ]
-   ],
-   "dur": 2.19
   },
   "lead-3": {
    "text": "A masterpiece! So why did God make the world? The Catechism gives a beautiful answer.",
@@ -1163,8 +1323,8 @@
    "dur": 6.39
   },
   "why-world-recap": {
-   "text": "Why did God make the world?",
-   "key": "arcas|1.0|Why did God make the world?",
+   "text": "Why did God make the world? Because he loves, because he was bored, or because he needed help?",
+   "key": "arcas|1.0|Why did God make the world? Because he loves, because he was bored, or because he needed help?",
    "words": [
     [
      0.496,
@@ -1195,13 +1355,73 @@
      1.311,
      1.507,
      "world?"
+    ],
+    [
+     2.474,
+     2.856,
+     "Because"
+    ],
+    [
+     2.881,
+     3.058,
+     "he"
+    ],
+    [
+     3.069,
+     3.383,
+     "loves,"
+    ],
+    [
+     3.755,
+     4.064,
+     "because"
+    ],
+    [
+     4.083,
+     4.227,
+     "he"
+    ],
+    [
+     4.236,
+     4.434,
+     "was"
+    ],
+    [
+     4.447,
+     4.7,
+     "bored,"
+    ],
+    [
+     5.15,
+     5.258,
+     "or"
+    ],
+    [
+     5.264,
+     5.496,
+     "because"
+    ],
+    [
+     5.51,
+     5.618,
+     "he"
+    ],
+    [
+     5.625,
+     5.856,
+     "needed"
+    ],
+    [
+     5.87,
+     6.06,
+     "help?"
     ]
    ],
-   "dur": 1.79
+   "dur": 6.39
   },
   "lead-4": {
-   "text": "Because he loves! And God didn't make the world and then leave. The same Byzantine catechism tells us.",
-   "key": "arcas|1.0|Because he loves! And God didn't make the world and then leave. The same Byzantine catechism tells us.",
+   "text": "Because he loves! And God didn't make the world and then leave. The same catechism tells us.",
+   "key": "arcas|1.0|Because he loves! And God didn't make the world and then leave. The same catechism tells us.",
    "words": [
     [
      0.525,
@@ -1225,76 +1445,71 @@
     ],
     [
      2.315,
-     2.468,
+     2.467,
      "God"
     ],
     [
      2.477,
-     2.715,
+     2.714,
      "didn't"
     ],
     [
-     2.73,
-     2.925,
+     2.729,
+     2.924,
      "make"
     ],
     [
-     2.937,
-     3.048,
+     2.936,
+     3.046,
      "the"
     ],
     [
-     3.055,
-     3.25,
+     3.053,
+     3.248,
      "world"
     ],
     [
-     3.262,
-     3.415,
+     3.261,
+     3.413,
      "and"
     ],
     [
-     3.425,
-     3.577,
+     3.423,
+     3.575,
      "then"
     ],
     [
-     3.587,
-     3.74,
+     3.585,
+     3.737,
      "leave."
     ],
     [
-     4.558,
-     4.7,
+     4.598,
+     4.741,
      "The"
     ],
     [
-     4.709,
-     4.96,
+     4.75,
+     5.002,
      "same"
     ],
     [
-     4.976,
-     5.444,
-     "Byzantine"
-    ],
-    [
-     5.474,
-     6.052,
+     5.018,
+     5.6,
      "catechism"
     ],
     [
-     6.089,
-     6.34,
+     5.637,
+     5.89,
      "tells"
     ],
     [
-     6.356,
-     6.497,
+     5.906,
+     6.049,
      "us."
     ]
    ],
-   "dur": 6.67
+   "dur": 6.19
   },
   "quote-4": {
    "text": "God is the Creator. This means that God not only created the world, but that he is always present in his creation",
@@ -1412,6 +1627,173 @@
     ]
    ],
    "dur": 7.63
+  },
+  "explain-4": {
+   "text": "God is like a parent who never leaves the room. He's with you when you wake up, at school, and when you sleep. You can talk to him anytime. That's called prayer!",
+   "key": "arcas|1.0|God is like a parent who never leaves the room. He's with you when you wake up, at school, and when you sleep. You can talk to him anytime. That's called prayer!",
+   "words": [
+    [
+     0.439,
+     0.604,
+     "God"
+    ],
+    [
+     0.614,
+     0.734,
+     "is"
+    ],
+    [
+     0.741,
+     0.952,
+     "like"
+    ],
+    [
+     0.965,
+     1.085,
+     "a"
+    ],
+    [
+     1.092,
+     1.395,
+     "parent"
+    ],
+    [
+     1.414,
+     1.533,
+     "who"
+    ],
+    [
+     1.541,
+     1.752,
+     "never"
+    ],
+    [
+     1.765,
+     1.976,
+     "leaves"
+    ],
+    [
+     1.99,
+     2.109,
+     "the"
+    ],
+    [
+     2.116,
+     2.281,
+     "room."
+    ],
+    [
+     3.252,
+     3.4,
+     "He's"
+    ],
+    [
+     3.409,
+     3.557,
+     "with"
+    ],
+    [
+     3.566,
+     3.672,
+     "you"
+    ],
+    [
+     3.679,
+     3.827,
+     "when"
+    ],
+    [
+     3.836,
+     3.943,
+     "you"
+    ],
+    [
+     3.95,
+     4.138,
+     "wake"
+    ],
+    [
+     4.15,
+     4.257,
+     "up,"
+    ],
+    [
+     4.466,
+     4.655,
+     "at"
+    ],
+    [
+     4.667,
+     5.001,
+     "school,"
+    ],
+    [
+     5.396,
+     5.534,
+     "and"
+    ],
+    [
+     5.543,
+     5.681,
+     "when"
+    ],
+    [
+     5.689,
+     5.789,
+     "you"
+    ],
+    [
+     5.795,
+     5.971,
+     "sleep."
+    ],
+    [
+     6.913,
+     7.026,
+     "You"
+    ],
+    [
+     7.033,
+     7.189,
+     "can"
+    ],
+    [
+     7.199,
+     7.355,
+     "talk"
+    ],
+    [
+     7.365,
+     7.478,
+     "to"
+    ],
+    [
+     7.485,
+     7.641,
+     "him"
+    ],
+    [
+     7.651,
+     7.98,
+     "anytime."
+    ],
+    [
+     8.865,
+     9.099,
+     "That's"
+    ],
+    [
+     9.114,
+     9.349,
+     "called"
+    ],
+    [
+     9.364,
+     9.598,
+     "prayer!"
+    ]
+   ],
+   "dur": 9.75
   },
   "teach": {
    "text": "Now you're the teacher! Your class wants to know about God. Which sentence goes on the board? God is always with us, God made the world and then went away, or God only made the stars?",
@@ -1878,369 +2260,82 @@
    ],
    "dur": 7.19
   },
-  "explain-1": {
-   "text": "Before anything else existed, there was God. He made the sky, the sea, the animals, the plants, and people too. Nothing made itself. Everything we can see, and even things we can't see, like angels, comes from God.",
-   "key": "arcas|1.0|Before anything else existed, there was God. He made the sky, the sea, the animals, the plants, and people too. Nothing made itself. Everything we can see, and even things we can't see, like angels, comes from God.",
+  "masterpiece-recap": {
+   "text": "Like an artist, God creates a what? A masterpiece, a mess, or a mistake?",
+   "key": "arcas|1.0|Like an artist, God creates a what? A masterpiece, a mess, or a mistake?",
    "words": [
     [
-     0.548,
-     0.844,
-     "Before"
+     0.511,
+     0.709,
+     "Like"
     ],
     [
-     0.863,
-     1.212,
-     "anything"
+     0.721,
+     0.833,
+     "an"
     ],
     [
-     1.234,
-     1.425,
-     "else"
+     0.84,
+     1.123,
+     "artist,"
     ],
     [
-     1.437,
-     1.891,
-     "existed,"
-    ],
-    [
-     2.398,
-     2.586,
-     "there"
-    ],
-    [
-     2.598,
-     2.786,
-     "was"
-    ],
-    [
-     2.797,
-     2.985,
-     "God."
-    ],
-    [
-     3.818,
-     4.033,
-     "He"
-    ],
-    [
-     4.046,
-     4.426,
-     "made"
-    ],
-    [
-     4.45,
-     4.665,
-     "the"
-    ],
-    [
-     4.679,
-     5.059,
-     "sky,"
-    ],
-    [
-     5.083,
-     5.298,
-     "the"
-    ],
-    [
-     5.311,
-     5.526,
-     "sea,"
-    ],
-    [
-     5.54,
-     5.754,
-     "the"
-    ],
-    [
-     5.768,
-     6.396,
-     "animals,"
-    ],
-    [
-     6.436,
-     6.65,
-     "the"
-    ],
-    [
-     6.664,
-     7.209,
-     "plants,"
-    ],
-    [
-     7.244,
-     7.541,
-     "and"
-    ],
-    [
-     7.56,
-     8.023,
-     "people"
-    ],
-    [
-     8.052,
-     8.267,
-     "too."
-    ],
-    [
-     9.032,
-     9.279,
-     "Nothing"
-    ],
-    [
-     9.295,
-     9.497,
-     "made"
-    ],
-    [
-     9.51,
-     9.8,
-     "itself."
-    ],
-    [
-     10.783,
-     11.206,
-     "Everything"
-    ],
-    [
-     11.233,
-     11.378,
-     "we"
-    ],
-    [
-     11.387,
-     11.587,
-     "can"
-    ],
-    [
-     11.6,
-     11.745,
-     "see,"
-    ],
-    [
-     12.47,
-     12.64,
-     "and"
-    ],
-    [
-     12.651,
-     12.868,
-     "even"
-    ],
-    [
-     12.881,
-     13.098,
-     "things"
-    ],
-    [
-     13.112,
-     13.235,
-     "we"
-    ],
-    [
-     13.243,
-     13.46,
-     "can't"
-    ],
-    [
-     13.473,
-     13.596,
-     "see,"
-    ],
-    [
-     14.067,
-     14.271,
-     "like"
-    ],
-    [
-     14.285,
-     14.667,
-     "angels,"
-    ],
-    [
-     15.061,
-     15.255,
-     "comes"
-    ],
-    [
-     15.267,
-     15.461,
-     "from"
-    ],
-    [
-     15.473,
-     15.625,
-     "God."
-    ]
-   ],
-   "dur": 15.79
-  },
-  "explain-4": {
-   "text": "God is like a parent who never leaves the room. He's with you when you wake up, at school, and when you sleep. You can talk to him anytime. That's called prayer!",
-   "key": "arcas|1.0|God is like a parent who never leaves the room. He's with you when you wake up, at school, and when you sleep. You can talk to him anytime. That's called prayer!",
-   "words": [
-    [
-     0.439,
-     0.604,
+     1.141,
+     1.296,
      "God"
     ],
     [
-     0.614,
-     0.734,
-     "is"
+     1.306,
+     1.632,
+     "creates"
     ],
     [
-     0.741,
-     0.952,
-     "like"
-    ],
-    [
-     0.965,
-     1.085,
+     1.652,
+     1.764,
      "a"
     ],
     [
-     1.092,
-     1.395,
-     "parent"
+     1.771,
+     1.926,
+     "what?"
     ],
     [
-     1.414,
-     1.533,
-     "who"
+     2.822,
+     3.015,
+     "A"
     ],
     [
-     1.541,
-     1.752,
-     "never"
+     3.028,
+     3.665,
+     "masterpiece,"
     ],
     [
-     1.765,
-     1.976,
-     "leaves"
+     4.041,
+     4.247,
+     "a"
     ],
     [
-     1.99,
-     2.109,
-     "the"
+     4.26,
+     4.545,
+     "mess,"
     ],
     [
-     2.116,
-     2.281,
-     "room."
+     4.988,
+     5.085,
+     "or"
     ],
     [
-     3.252,
-     3.4,
-     "He's"
+     5.091,
+     5.189,
+     "a"
     ],
     [
-     3.409,
-     3.557,
-     "with"
-    ],
-    [
-     3.566,
-     3.672,
-     "you"
-    ],
-    [
-     3.679,
-     3.827,
-     "when"
-    ],
-    [
-     3.836,
-     3.943,
-     "you"
-    ],
-    [
-     3.95,
-     4.138,
-     "wake"
-    ],
-    [
-     4.15,
-     4.257,
-     "up,"
-    ],
-    [
-     4.466,
-     4.655,
-     "at"
-    ],
-    [
-     4.667,
-     5.001,
-     "school,"
-    ],
-    [
-     5.396,
-     5.534,
-     "and"
-    ],
-    [
-     5.543,
-     5.681,
-     "when"
-    ],
-    [
-     5.689,
-     5.789,
-     "you"
-    ],
-    [
-     5.795,
-     5.971,
-     "sleep."
-    ],
-    [
-     6.913,
-     7.026,
-     "You"
-    ],
-    [
-     7.033,
-     7.189,
-     "can"
-    ],
-    [
-     7.199,
-     7.355,
-     "talk"
-    ],
-    [
-     7.365,
-     7.478,
-     "to"
-    ],
-    [
-     7.485,
-     7.641,
-     "him"
-    ],
-    [
-     7.651,
-     7.98,
-     "anytime."
-    ],
-    [
-     8.865,
-     9.099,
-     "That's"
-    ],
-    [
-     9.114,
-     9.349,
-     "called"
-    ],
-    [
-     9.364,
-     9.598,
-     "prayer!"
+     5.195,
+     5.48,
+     "mistake?"
     ]
    ],
-   "dur": 9.75
+   "dur": 5.75
   }
  }
 }

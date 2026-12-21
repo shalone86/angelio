@@ -12,7 +12,7 @@ export const AMEN = 200, GRACE = 50, HOME = 30; // the hidden last note, a golde
 // rings well earns the stars whoever rings with them, on short floors and long ones alike.
 export const STAR2 = 0.6, STAR3 = 0.85;
 
-export const multFor = (streak, max = 4) => Math.min(max, 1 + Math.floor(streak / 4));
+export const multFor = (streak, max = 4, step = 4) => Math.min(max, 1 + Math.floor(streak / step)); // (step: King David climbs every 3 bells)
 export const windowsFor = (ringer = {}) => {
   const k = ringer.widen ?? 1;
   return { perfect: WIN.perfect * k, good: WIN.good * k, ok: WIN.ok * k };
@@ -36,11 +36,11 @@ export const feasting = (st, now) => now < st.feastUntil;
 
 /** A melody note rung right. quality: perfect | good | ok. Returns what happened, for the screen and the sound. */
 export function hit(st, quality, now, d = null) {
-  const mult = multFor(st.streak, st.r.maxMult ?? 4);
+  const mult = multFor(st.streak, st.r.maxMult ?? 4, st.r.multStep ?? 4);
   const feast = feasting(st, now);
   let points = Math.round(pointsOf(st, quality) * mult * (feast ? 2 : 1));
   const home = d !== null && st.lastD !== null && ((st.lastD % 7) + 7) % 7 === 6 && d === st.lastD + 1;
-  if (home) { points += HOME; st.homes++; }
+  if (home) { points += Math.round(HOME * (st.r.homeScale ?? 1)); st.homes++; } // (St. Romanos: going home pays more)
   st.score += points; st.rung += POINTS[quality]; st.streak++; st.hits++; st.people++;
   if (quality === "perfect") st.perfects++;
   st.best = Math.max(st.best, st.streak);
@@ -48,7 +48,7 @@ export function hit(st, quality, now, d = null) {
   let feastStarted = false, families = 0;
   if (st.streak % 8 === 0) { families = 4; st.people += families; }
   if (!st.r.noFeast && !feast && st.streak > 0 && st.streak % (st.r.feastAt ?? FEAST_AT) === 0) {
-    st.feastUntil = now + FEAST_SECONDS; st.feasts++; feastStarted = true;
+    st.feastUntil = now + (st.r.feastSeconds ?? FEAST_SECONDS); st.feasts++; feastStarted = true;
   }
   return { points, mult, feast: feast || feastStarted, feastStarted, home, families };
 }
@@ -114,10 +114,11 @@ export function judge(chart, bell, now, win = WIN) {
   return null;
 }
 
-/** Notes whose time has passed without a tap: marked missed (golden ones just fade) and returned. */
-export function sweep(chart, now, win = WIN) {
+/** Notes whose time has passed without a tap: marked missed (golden ones just fade) and returned. `only(note)`: just those notes (Play together
+ * sweeps each side's notes with its own ringer's timing window). */
+export function sweep(chart, now, win = WIN, only = null) {
   const gone = [];
-  for (const n of chart.notes) if (!n.state && now > n.t + win.ok) { n.state = n.grace ? "gone" : "miss"; if (!n.grace) gone.push(n); }
+  for (const n of chart.notes) if (!n.state && now > n.t + win.ok && (!only || only(n))) { n.state = n.grace ? "gone" : "miss"; if (!n.grace) gone.push(n); }
   return gone;
 }
 

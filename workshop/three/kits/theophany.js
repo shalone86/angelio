@@ -18,7 +18,7 @@
 
   // ───────── the set ─────────
   SETS["prayer-corner-theophany"] = function (THREE, scene, opts) {
-    const base = SETS["prayer-corner"](THREE, scene, opts);
+    const base = SETS["prayer-corner"](THREE, scene, { ...opts, clearCorner: true });   // the priest comes in through that corner
     const box = (w, h, d, color, x, y, z, o = {}) => {
       const { cast, ...mo } = o;
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial({ color, ...mo }));
@@ -62,13 +62,14 @@
       "blessing-stand": { pos: [sx, 0.726, sz] },
       "blessing-mid": { pos: [-0.3, 0, -0.8], face: -2.2 },
       "priest-bless": { pos: [-0.35, 0, -0.3], face: 0.96 },
-      sprinkle: { pos: [-0.15, 1.32, -0.16], face: 0.96 },
+      sprinkle: { pos: [-0.23, 1.3, 0.54], face: 1.2 },
+      "priest-mid": { pos: [-0.6, 0, 0.4], face: 1.2 },      // the home blessing: in the open middle of the room, sprinkling toward the family
       "priest-out": { pos: [-2.4, 0, 1.9], face: 2.4 },
     });
     Object.assign(base.shots, {
       "icon-board": { pos: [0.2, 1.22, -0.4], look: [0.2, 1.1, -1.45] },
       "blessing-wide": { pos: [0.9, 1.6, 0.3], look: [-1.0, 0.95, -1.75] },
-      heaven: { pos: [1.15, 1.55, -0.75], look: [1.55, 1.85, -2.7] },
+      heaven: { pos: [1.45, 1.6, -1.35], look: [1.55, 1.95, -2.85] },
       blessing: { pos: [-0.55, 1.55, -0.75], look: [-0.8, 0.85, -1.75] },
       home: { pos: [1.7, 1.85, 3.1], look: [-0.3, 0.95, -0.6] },
     });
@@ -268,6 +269,18 @@
     const crossSpot = new THREE.Object3D(); crossSpot.position.y = 0.14; cross.add(crossSpot);
     const hit = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.34, 0.16), new THREE.MeshBasicMaterial({ visible: false })); hit.position.y = 0.13; cross.add(hit);
     const bowlSpot = new THREE.Object3D(); bowlSpot.position.set(bx, 0.1, 0); group.add(bowlSpot);
+    const bowlHit = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.2, 0.34), new THREE.MeshBasicMaterial({ visible: false })); bowlHit.position.set(bx, 0.08, 0); group.add(bowlHit);
+    // tap by tap (`lift`, then `dip1`…`dip3`): the child lifts the cross over the bowl, then dips it three times
+    const taps = { lift: 0, dips: [0, 0, 0] };
+    const tapPose = (idle) => {
+      const p = smooth(taps.lift), cur = taps.dips.findIndex((d) => d > 0.001 && d < 0.999), d = cur < 0 ? 0 : taps.dips[cur];
+      cross.position.set(lerp(rest[0], bx, p), (p < 1 ? 0.03 + 0.17 * Math.sin(p * Math.PI / 2) : 0.2) - 0.17 * Math.sin(d * Math.PI), lerp(rest[2], 0, p));
+      if (d > 0.45) { const r = 0.02 + (d - 0.45) * 0.2; ripple.scale.setScalar(r); rippleMat.opacity = 0.8 * (1 - (d - 0.45) / 0.55); } else rippleMat.opacity = 0;
+      const blessed = taps.dips.reduce((a, b) => a + smooth(b), 0) / 3;
+      waterMat.emissive.set("#0b1d33").lerp(new THREE.Color("#5fb6e6"), blessed * (0.85 + Math.sin(idle * 2.2) * 0.1));
+      shine.material.uniforms.amt.value = blessed * (0.75 + Math.sin(idle * 2.6) * 0.12);
+    };
+    const dipPart = (i) => ({ fade: 1.1, set(k) { taps.dips[i] = k; } });
     // the three-branched candle
     const tri = new THREE.Group(); tri.position.set(-0.08, 0, -0.19); group.add(tri);
     const goldM = new THREE.MeshLambertMaterial({ color: "#c9a44e" }), wax = new THREE.MeshLambertMaterial({ color: "#f3e7c4" });
@@ -288,7 +301,7 @@
 
     return {
       group,
-      hits: { cross: hit },
+      hits: { cross: hit, bowl: bowlHit },
       spots: { cross: crossSpot, bowl: bowlSpot },
       parts: {
         candles: {
@@ -301,9 +314,12 @@
             candleLight.intensity = k * 0.9 * (1 + Math.sin(idle * 11) * 0.05);
           },
         },
+        lift: { fade: 0.7, set(k) { taps.lift = k; } },
+        dip1: dipPart(0), dip2: dipPart(1), dip3: dipPart(2),
         dip: {
           fade: 4.4,
           set(k, idle) {
+            if (k <= 0) return tapPose(idle);                             // not the whole dip: the tap-by-tap parts move the cross
             let x = rest[0], y = rest[1], z = rest[2], u = -1;
             if (k > 0 && k < 0.14) { const p = smooth(k / 0.14); x = lerp(rest[0], bx, p); z = lerp(rest[2], 0, p); y = 0.03 + 0.17 * Math.sin(p * Math.PI / 2); }
             else if (k >= 0.14 && k < 0.86) { u = (k - 0.14) / 0.72 * 3; x = bx; z = 0; y = 0.2 - 0.17 * Math.sin((u % 1) * Math.PI); }

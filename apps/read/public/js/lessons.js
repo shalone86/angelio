@@ -1,8 +1,10 @@
 // "How it works" cards, one per level, read aloud before the first question.
 
-import { GROUPS, LETTERS, keyword } from "./reading.js";
+import { GROUPS, LETTERS, keyword, HEART_LESSONS } from "./reading.js";
 import { snd } from "./letter-sounds.js";
-import { PATTERNS, chunks, focusIndexes, wordOf } from "./phonics.js";
+import { SKILL_CARDS } from "./skills.js";
+import { MEANING_CARDS } from "./meaning.js";
+import { PATTERNS, CODE_PATTERNS, chunks, focusIndexes, wordOf } from "./phonics.js";
 import { APP_GRADES } from "./grades.js";
 import "./content.js"; // the Studio's lessons first
 
@@ -52,13 +54,30 @@ export const LESSONS = {
   },
 };
 
+// "Meet is and I" and the other heart-word lessons: the words are shown big, with a phrase that says each one, read aloud.
+const nums = ["", "", "Two", "Three"];
+for (const h of HEART_LESSONS) {
+  const ws = h.words.map(([w]) => w), say = (w) => (w === "I" ? "I" : w);
+  const list = ws.length === 2 ? `<b>${ws[0]}</b> and <b>${ws[1]}</b>` : `<b>${ws[0]}</b>, <b>${ws[1]}</b> and <b>${ws[2]}</b>`;
+  LESSONS[h.id] = {
+    emoji: h.emoji, title: h.title,
+    rule: `Some words we don't sound out. We just <b>know</b> them. ${nums[ws.length]} of them are ${list}. You will see them in lots of sentences!`,
+    exampleHtml: `<div class="lesson-pair">${h.words.map(([w]) => `<span class="lesson-focus abc">${w}</span>`).join("")}</div>
+      <p class="muted small" style="text-align:center;margin:8px 0 0">${h.words.map(([, ph]) => ph).join(" · ")}</p>`,
+    voice: `Some words we don't sound out. We just know them! ${h.words.map(([w, ph], i) => `${i === ws.length - 1 ? "And this word is" : "This word is"} ${say(w)}. ${ph[0].toUpperCase()}${ph.slice(1)}.`).join(" ")} You will see them in lots of sentences. Let's find them!`,
+  };
+}
+
+Object.assign(LESSONS, MEANING_CARDS); // "what does it mean?" cards (meaning.js): built in too
+Object.assign(LESSONS, SKILL_CARDS); // last sounds, b/d, p/q, vowels, middle sounds, Swap-a-Sound: built in, never from the Studio
+
 // Phonics levels: how to say the pattern, three example words in chunks, then "let's practice".
 const patternIds = new Set();
 /** The "How it works" card of every phonics lesson (again after the lessons change). */
 export function buildPatternLessons() {
   for (const id of patternIds) delete LESSONS[id];
   patternIds.clear();
-  for (const p of PATTERNS.filter((x) => APP_GRADES.includes(x.grade))) {
+  for (const p of [...PATTERNS, ...CODE_PATTERNS].filter((x) => APP_GRADES.includes(x.grade))) { // CODE_PATTERNS: wh/qu and ff/ll/ss/zz
     const ex = p.pictures.slice(0, 3);
     const word = ([spec, emoji]) => {
       const ch = chunks(spec, p.syllables), f = new Set(focusIndexes(p, ch));

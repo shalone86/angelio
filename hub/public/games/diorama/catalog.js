@@ -490,6 +490,186 @@ export const PIECES = [
     vox: ["kitchen-joseph-table"], blurb: "Three tiers of bread and lemons, candles, and St. Joseph with his lily.", sound: "chime",
   },
 
+  // ── From Saints Match's table things (11): lighthouse, sailboat, icon lamp, quill and inkwell, pilgrim's staff, signpost, turtle, corn, pumpkins, egg basket and the Lent bowl of ashes. Made in match-props.js; his upload with the same slug wins. The crib is Christmas Crib, the Advent wreath is in Seasons, the bells are Church Bell and Bell Arch, the lamb is the Woolly Lamb, and the tree, egg, lantern, candles and book are already here: not made twice. ──
+  {
+    id: "prop-match-lighthouse", name: "Lighthouse", category: "props", rarity: "rare", match: "lighthouse", fit: [13, 14],
+    vox: ["match-lighthouse"], blurb: "A red and white lighthouse with a bright light that shows the way home.", sound: "chime",
+  },
+  {
+    id: "prop-match-sailboat", name: "Sailboat", category: "props", rarity: "common", match: "sailboat", fit: [9, 11],
+    vox: ["match-sailboat"], blurb: "A little wooden sailboat bobbing on the waves.", sound: "pop",
+  },
+  {
+    id: "prop-match-icon-lamp", name: "Icon Lamp", category: "props", rarity: "special", match: "icon-lamp", fit: [5, 11],
+    vox: ["match-icon-lamp"], blurb: "A gold stand with a red glass lamp hanging from it, like the one by the icons.", sound: "chime",
+  },
+  {
+    id: "prop-match-quill-inkwell", name: "Quill and Inkwell", category: "props", rarity: "common", match: "quill-inkwell", fit: [8, 8],
+    vox: ["match-quill-inkwell"], blurb: "A feather quill in a blue inkwell, ready to write on the parchment.", sound: "pop",
+  },
+  {
+    id: "prop-match-pilgrim-staff", name: "Pilgrim's Staff", category: "props", rarity: "special", match: "pilgrim-staff", fit: [6, 12],
+    vox: ["match-pilgrim-staff"], blurb: "A walking staff with a water gourd and a scallop shell, for the long road.", sound: "chime",
+  },
+  {
+    id: "prop-match-signpost", name: "Signpost", category: "props", rarity: "common", match: "signpost", fit: [8, 12],
+    vox: ["match-signpost"], blurb: "A post with two arrows pointing different ways down the road.", sound: "pop",
+  },
+  {
+    id: "prop-match-turtle", name: "Turtle", category: "nature", rarity: "common", match: "turtle", fit: [6, 4],
+    vox: ["match-turtle"], blurb: "A slow green turtle with a shell like a little hill.", sound: "pop",
+  },
+  {
+    id: "prop-match-corn", name: "Corn Stalks", category: "nature", rarity: "common", match: "corn", fit: [9, 10],
+    vox: ["match-corn"], blurb: "Three tall corn stalks with golden ears.", sound: "pop",
+  },
+  {
+    id: "prop-match-pumpkins", name: "Pumpkins", category: "nature", rarity: "common", match: "pumpkins", fit: [9, 5],
+    vox: ["match-pumpkins"], blurb: "Three pumpkins on a patch of straw. One is pale!", sound: "pop",
+  },
+  {
+    id: "prop-match-egg-basket", name: "Egg Basket", category: "props", rarity: "common", match: "egg-basket", fit: [7, 7],
+    vox: ["match-egg-basket"], blurb: "A woven basket full of painted eggs and a pink bow.", sound: "pop",
+  },
+  {
+    id: "prop-match-ashes-bowl", name: "Bowl of Ashes", category: "props", rarity: "special", match: "ashes-bowl", fit: [7, 4],
+    vox: ["match-ashes-bowl"], blurb: "A clay bowl of ashes on a purple Lenten cloth.", sound: "chime",
+  },
+
+  // ── From Procession!'s road things (13): market stall, crates and barrel, garland gate, bridge arch, lantern string, feast flag, canopy, Mary's float, luminarias, flower carpet, tilma, lily staff and icon standard. Made in procession-props.js; his upload with the same slug wins. The harvest wagon, sheaves, hay, pumpkins, palms, Advent wreath, star, lanterns, lambs and boat are already here: not made twice. ──
+  {
+    id: "prop-procession-market-stall", name: "Market Stall", category: "props", rarity: "common", procession: "market-stall", fit: [8, 7],
+    vox: ["procession-market-stall"], blurb: "A market stall with a striped awning and a counter full of fruit.", sound: "pop",
+  },
+  {
+    id: "prop-procession-market-crates", name: "Market Crates", category: "props", rarity: "common", procession: "market-crates", fit: [11, 6],
+    vox: ["procession-market-crates"], blurb: "Crates of red, orange and green fruit, a barrel and a basket of apples.", sound: "pop",
+  },
+  {
+    id: "prop-procession-garland-gate", name: "Garland Gate", category: "props", rarity: "special", procession: "garland-gate", fit: [16, 16],
+    vox: ["procession-garland-gate"], blurb: "A stone gate with a green garland, bright flowers and a golden cross.", sound: "chime",
+  },
+  {
+    id: "prop-procession-iron-arch", name: "Bridge Arch", category: "props", rarity: "special", procession: "iron-arch", fit: [14, 10],
+    vox: ["procession-iron-arch"], blurb: "A bridge with an iron arch and three warm lanterns hanging from it.", sound: "chime",
+  },
+  {
+    id: "prop-procession-lantern-string", name: "Lantern String", category: "props", rarity: "special", procession: "lantern-string", fit: [16, 13],
+    vox: ["procession-lantern-string"], blurb: "Seven glowing lanterns on a cord between two tall posts.", sound: "chime",
+  },
+  {
+    id: "prop-procession-feast-flag", name: "Feast Flag", category: "props", rarity: "common", procession: "feast-flag", fit: [7, 14],
+    vox: ["procession-feast-flag"], blurb: "A tall flagpole with a big red flag and a little blue one.", sound: "pop",
+  },
+  {
+    id: "prop-procession-canopy", name: "Procession Canopy", category: "props", rarity: "rare", procession: "canopy", fit: [8, 12],
+    vox: ["procession-canopy"], blurb: "A cream and gold canopy on four poles, to carry over something precious.", sound: "chime",
+  },
+  {
+    id: "prop-procession-mary-float", name: "Mary's Float", category: "props", rarity: "rare", procession: "mary-float", fit: [9, 10],
+    vox: ["procession-mary-float"], blurb: "A flowery float carrying a statue of Mary in blue, with a crown of flowers and stars.", sound: "chime",
+  },
+  {
+    id: "prop-procession-luminarias", name: "Luminarias", category: "props", rarity: "common", procession: "luminarias", fit: [12, 4],
+    vox: ["procession-luminarias"], blurb: "Paper-bag lanterns with little flames, glowing in rows.", sound: "pop",
+  },
+  {
+    id: "prop-procession-flower-carpet", name: "Flower Carpet", category: "props", rarity: "special", procession: "flower-carpet", fit: [14, 1],
+    vox: ["procession-flower-carpet"], blurb: "A carpet made of flower petals, with a golden cross in the middle.", sound: "pop",
+  },
+  {
+    id: "prop-procession-tilma", name: "Tilma Standard", category: "props", rarity: "rare", procession: "tilma", fit: [10, 17],
+    vox: ["procession-tilma"], blurb: "A picture with a teal cloak on a gold pole, with golden rays all around.", sound: "chime",
+  },
+  {
+    id: "prop-procession-lily-staff", name: "Lily Staff", category: "props", rarity: "special", procession: "lily-staff", fit: [6, 14],
+    vox: ["procession-lily-staff"], blurb: "A tall staff with white lilies and a blue ribbon, like St. Joseph's.", sound: "chime",
+  },
+  {
+    id: "prop-procession-icon-standard", name: "Icon Standard", category: "props", rarity: "special", procession: "icon-standard", fit: [4, 15],
+    vox: ["procession-icon-standard"], blurb: "A gold-framed icon on a pole, with two red tassels.", sound: "chime",
+  },
+
+  // ── From Bell Tower's tower things (9): feast bunting, seaside anchor, mission cactus, ivy wall, Marian banners and four sets of bells on a beam. Made in belltower-props.js; his upload with the same slug wins. The crib, Advent wreath, pumpkins, sheaves, snowman, lilies, veiled cross and church bell are already in the diorama. ──
+  {
+    id: "prop-belltower-feast-bunting", name: "Feast Bunting", category: "props", rarity: "special", belltower: "feast-bunting", fit: [14, 12],
+    vox: ["belltower-feast-bunting"], blurb: "Two striped poles with strings of little red, yellow, green and blue flags.", sound: "pop",
+  },
+  {
+    id: "prop-belltower-seaside-anchor", name: "Seaside Anchor", category: "props", rarity: "special", belltower: "seaside-anchor", fit: [11, 9],
+    vox: ["belltower-seaside-anchor"], blurb: "A dock with a big iron anchor, a coil of rope and a red and white buoy.", sound: "chime",
+  },
+  {
+    id: "prop-belltower-mission-cactus", name: "Mission Cactus", category: "props", rarity: "common", belltower: "mission-cactus", fit: [9, 8],
+    vox: ["belltower-mission-cactus"], blurb: "A tall cactus with pink flowers, a little pot and red chilies hung to dry.", sound: "pop",
+  },
+  {
+    id: "prop-belltower-ivy-wall", name: "Ivy and Roses Wall", category: "props", rarity: "common", belltower: "ivy-wall", fit: [14, 9],
+    vox: ["belltower-ivy-wall"], blurb: "A stone wall with ivy climbing it and pink and red roses.", sound: "pop",
+  },
+  {
+    id: "prop-belltower-marian-banners", name: "Marian Banners", category: "props", rarity: "special", belltower: "marian-banners", fit: [9, 17],
+    vox: ["belltower-marian-banners"], blurb: "Two tall blue banners with white stars on a gold-topped pole.", sound: "chime",
+  },
+  {
+    id: "prop-belltower-painted-bells", name: "Painted Flower Bells", category: "props", rarity: "special", belltower: "painted-bells", fit: [14, 7],
+    vox: ["belltower-painted-bells"], blurb: "Three cream bells painted with little red, blue and yellow flowers.", sound: "bell",
+  },
+  {
+    id: "prop-belltower-christmas-bells", name: "Christmas Bells", category: "props", rarity: "rare", belltower: "christmas-bells", fit: [12, 7],
+    vox: ["belltower-christmas-bells"], blurb: "Two gold bells with red ribbons, bows and holly, under a green garland.", sound: "bell",
+  },
+  {
+    id: "prop-belltower-eastern-bells", name: "Eastern Bells", category: "props", rarity: "special", belltower: "eastern-bells", fit: [14, 7],
+    vox: ["belltower-eastern-bells"], blurb: "Three old-gold bells, each with a dark Eastern cross on its shoulder.", sound: "bell",
+  },
+  {
+    id: "prop-belltower-copper-bells", name: "Old Copper Bells", category: "props", rarity: "special", belltower: "copper-bells", fit: [14, 7],
+    vox: ["belltower-copper-bells"], blurb: "Three old copper bells that have gone green with age.", sound: "bell",
+  },
+
+  // ── From Mass Usher's church things (10): Adoration candles, a pew with bows, feast banner poles, flower pots, poinsettias, the rough Lent cross, Lent branches, the risen cross, the tetrapod and rose bushes. Made in usher-props.js; his upload with the same slug wins. The crib, tree, paschal candle, Advent wreath, veiled cross, lilies and Mary already exist. ──
+  {
+    id: "prop-usher-adoration-candles", name: "Adoration Candles", category: "props", rarity: "special", usher: "adoration-candles", fit: [15, 13],
+    vox: ["usher-adoration-candles"], blurb: "A tall iron candelabrum with two shorter ones and a row of little candles on a red mat.", sound: "chime",
+  },
+  {
+    id: "prop-usher-pew-bows", name: "Pew with Bows", category: "props", rarity: "common", usher: "pew-bows", fit: [14, 10],
+    vox: ["usher-pew-bows"], blurb: "An oak pew with a red bow and green leaves on each end.", sound: "pop",
+  },
+  {
+    id: "prop-usher-feast-banner-poles", name: "Feast Banner Poles", category: "props", rarity: "special", usher: "feast-banner-poles", fit: [13, 17],
+    vox: ["usher-feast-banner-poles"], blurb: "Three tall poles with red, blue and green banners: a cross, a star and a crown.", sound: "chime",
+  },
+  {
+    id: "prop-usher-flower-pots", name: "Flower Sunday Pots", category: "props", rarity: "common", usher: "flower-pots", fit: [13, 9],
+    vox: ["usher-flower-pots"], blurb: "Three pots heaped with pink, yellow, blue and orange flowers.", sound: "pop",
+  },
+  {
+    id: "prop-usher-poinsettias", name: "Poinsettias", category: "props", rarity: "common", usher: "poinsettias", fit: [10, 6],
+    vox: ["usher-poinsettias"], blurb: "Red and white poinsettias in shiny pots for Christmas.", sound: "pop",
+  },
+  {
+    id: "prop-usher-rough-cross", name: "Rough Lent Cross", category: "props", rarity: "special", usher: "rough-cross", fit: [9, 14],
+    vox: ["usher-rough-cross"], blurb: "A big rough wooden cross with a purple cloth and stones at its foot.", sound: "chime",
+  },
+  {
+    id: "prop-usher-lent-branches", name: "Lent Branches", category: "props", rarity: "common", usher: "lent-branches", fit: [13, 12],
+    vox: ["usher-lent-branches"], blurb: "A jar of bare branches and a bowl of sand and stones on a purple cloth.", sound: "pop",
+  },
+  {
+    id: "prop-usher-risen-cross", name: "Risen Cross", category: "props", rarity: "rare", usher: "risen-cross", fit: [10, 15],
+    vox: ["usher-risen-cross"], blurb: "A tall gold cross with a white cloth, and white lilies at its foot. Alleluia!", sound: "chime",
+  },
+  {
+    id: "prop-usher-tetrapod", name: "Tetrapod", category: "props", rarity: "rare", usher: "tetrapod", fit: [8, 9],
+    vox: ["usher-tetrapod"], blurb: "A little table with the icon of the Resurrection, two candles and flowers for Pascha.", sound: "chime",
+  },
+  {
+    id: "prop-usher-rose-bushes", name: "Rose Bushes", category: "props", rarity: "common", usher: "rose-bushes", fit: [12, 8],
+    vox: ["usher-rose-bushes"], blurb: "Pink and red roses in tubs with blue ribbons, for Mary's month.", sound: "pop",
+  },
+
   // ── Garden, Nature & Animals (6) ──
   {
     id: "prop-pine", name: "Evergreen Pine", category: "nature", rarity: "common", starter: true,
@@ -618,6 +798,97 @@ export const PIECES = [
     vox: ["kitchen-chef-anthony-idle"],
     look: { hair: "#4a2c1a", skin: "#efc6a0", eyes: "#2a1a10" },
     blurb: "St. Anthony's bread is for the poor.", sound: "pop",
+  },
+
+  // ── From Bell Tower (4): the newest ringers (tools/char-variation.py: bell_saint, king_david_idle). Hair, skin and eyes are looks. His upload with the same slug wins. ──
+  {
+    id: "saint-gregory", name: "St. Gregory the Great", category: "people", rarity: "special",
+    vox: ["saint-gregory-idle"],
+    look: { hair: "#8a8478", skin: "#e2b085", eyes: "#2a1a10" },
+    blurb: "The pope who gathered the chants of the Church.", sound: "pop",
+  },
+  {
+    id: "saint-romanos", name: "St. Romanos the Melodist", category: "people", rarity: "special",
+    vox: ["saint-romanos-idle"],
+    look: { hair: "#2e1d12", skin: "#d9a679", eyes: "#2a1a10" },
+    blurb: "A deacon who sang long hymns he wrote himself.", sound: "pop",
+  },
+  {
+    id: "saint-agatha", name: "St. Agatha", category: "people", rarity: "rare",
+    vox: ["saint-agatha-idle"],
+    look: { hair: "#4a2c1a", skin: "#f6d7b8", eyes: "#2a1a10" },
+    blurb: "Bell founders ask her to watch over their bells.", sound: "pop",
+  },
+  {
+    id: "king-david", name: "King David", category: "people", rarity: "special",
+    vox: ["king-david-idle"],
+    look: { hair: "#a8481f", skin: "#e2b085", eyes: "#2a1a10" },
+    blurb: "Sang the psalms and played the harp for the Lord.", sound: "pop",
+  },
+
+  // ── Jesus (3; his wish, Dec 21, 2026: "we can add those Jesus' to the diorama"): the lessons' everyday Jesus, the risen
+  // Jesus in white with his arms open, and Jesus on the cross (tools/char-variation.py: jesus_idle, jesus_risen_orans, crucified). ──
+  {
+    id: "jesus", name: "Jesus", category: "people", rarity: "special",
+    vox: ["jesus-idle"],
+    look: { hair: "#3a2414", skin: "#c89060", eyes: "#2a1a10" },
+    blurb: "Jesus, the Son of God. He loves you!", sound: "chime",
+  },
+  {
+    id: "jesus-risen", name: "Risen Jesus", category: "people", rarity: "special",
+    vox: ["jesus-risen-orans"],
+    look: { hair: "#3a2414", skin: "#c89060", eyes: "#2a1a10" },
+    blurb: "Jesus is risen! Alleluia!", sound: "chime",
+  },
+  {
+    id: "jesus-crucified", name: "Jesus on the Cross", category: "people", rarity: "special",
+    vox: ["jesus-crucified"],
+    look: { hair: "#3a2414", skin: "#c89060", eyes: "#2a1a10" },
+    blurb: "Jesus gave his life for us on the cross.", sound: "chime",
+  },
+
+  // ── From Mass Usher (7): the ushers who had only stand-ins (tools/char-variation.py: usher_woman, usher_man). Hair, skin and eyes are looks. His upload with the same slug wins. ──
+  {
+    id: "usher-woman", name: "Woman Usher", category: "people", rarity: "common",
+    vox: ["usher-woman-idle"],
+    look: { hair: "#2e1d12", skin: "#efc6a0", eyes: "#5a3a1e", belt: "#d8a248" },
+    blurb: "Welcomes families in a navy blazer and her brass pin.", sound: "pop",
+  },
+  {
+    id: "usher-young-girl", name: "Young Girl Usher", category: "people", rarity: "common",
+    vox: ["usher-young-girl-idle"],
+    look: { hair: "#d9b25f", skin: "#efc6a0", eyes: "#3f7a4a", belt: "#d8a248" },
+    blurb: "The fastest usher, with a red ribbon at her collar.", sound: "pop",
+  },
+  {
+    id: "usher-old-woman", name: "Experienced Woman Usher", category: "people", rarity: "rare",
+    vox: ["usher-old-woman-idle"],
+    look: { hair: "#b3b0aa", skin: "#f6d7b8", eyes: "#2f6db5", belt: "#d8a248" },
+    blurb: "She has seated families for fifty years.", sound: "pop",
+  },
+  {
+    id: "usher-respected-woman", name: "Respected Woman Usher", category: "people", rarity: "rare",
+    vox: ["usher-respected-woman-idle"],
+    look: { hair: "#2e1d12", skin: "#b97f55", eyes: "#3b2414", belt: "#d8a248" },
+    blurb: "In her Sunday hat, everyone listens when she asks.", sound: "pop",
+  },
+  {
+    id: "usher-greeter", name: "Greeter", category: "people", rarity: "common",
+    vox: ["usher-greeter-idle"],
+    look: { hair: "#6b4226", skin: "#cf9a6c", eyes: "#3f7a4a", belt: "#d8a248" },
+    blurb: "Chats with everyone at the church doors.", sound: "pop",
+  },
+  {
+    id: "usher-sacristan", name: "Sacristan", category: "people", rarity: "rare",
+    vox: ["usher-sacristan-idle"],
+    look: { hair: "#4a2c1a", skin: "#efc6a0", eyes: "#3b2414", belt: "#d8a248" },
+    blurb: "Knows every pew, and keeps the church ready.", sound: "pop",
+  },
+  {
+    id: "usher-choir", name: "Choir Member", category: "people", rarity: "rare",
+    vox: ["usher-choir-idle"],
+    look: { hair: "#6b4226", skin: "#f6d7b8", eyes: "#5a3a1e", belt: "#d8a248" },
+    blurb: "Sings the hymns with her hymnal in hand.", sound: "pop",
   },
 
   // ── Convent Kitchen (26 food voxels) ──
@@ -979,6 +1250,9 @@ export function cleanScene(raw) {
   };
   return { id, name, short, emoji, starter: !!raw.starter, rarity, say, blurb, backdropSlug, style, palette };
 }
+
+/** Text from the Studio (world names, blurbs) made safe to put inside HTML. */
+export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 /** Merge Studio-saved scenes over built-in worlds (matching IDs replace in place; new IDs append). */
 export function mergeBases(builtIn = BASES, custom = []) {

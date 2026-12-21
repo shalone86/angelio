@@ -49,7 +49,7 @@ stage:
     sky:
       set: second-coming
       cast:
-        jesus:   { body: man-beard, figure: jesus-idle, mark: jesus, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        jesus:   { body: man-beard, figure: jesus-risen-orans, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }   # his note, Dec 21: the risen Jesus in white, giving light, arms open (as in The Story of Salvation)
         angel-1: { body: man, figure: angel-halo-idle, mark: angel-l, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         angel-2: { body: man, figure: angel-halo-idle, mark: angel-r, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
     church:
@@ -96,7 +96,7 @@ sections:
     ask:
       choose: [One, Two, Three]
       answer: 2
-      recap: { say: "How many comings of Jesus does Advent get us ready for?" }
+      recap: { say: "How many comings of Jesus does Advent get us ready for? One, two, or three?", q: "How many comings of Jesus does Advent get us ready for?" }
     cues:
       - { at: 0, camera: wide }
 
@@ -169,7 +169,7 @@ sections:
       write: board            # the right answer is chalked on this prop
       hold: 4.4
       then: { kid: reach, s1: wave, s2: wave }
-      recap: { say: "What is Advent?" }
+      recap: { say: "What is Advent? Four weeks of getting ready for Jesus, the week we open our presents, or the end of the Christmas season?", q: "What is Advent?" }
     cues:
       - { at: 0, camera: class, show: [s1, s2], kid: { walk: board-side }, dad: stand }
       - { at: Which sentence, camera: board }

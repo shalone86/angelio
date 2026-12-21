@@ -1,7 +1,7 @@
 // Songbook tests: lyrical hymns filtered cleanly and monotonic beat-aligned note timelines.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { singableHymns, buildTrack, VERSE_GAP } from "../public/js/songbook.js";
+import { singableHymns, buildTrack, VERSE_GAP, lineSpan, noteShape, staffY, STAFF, LOOKS, looksFor, bookShift, KEYS, ledgersAt } from "../public/js/songbook.js";
 import { languagesOf } from "../public/js/hymns.js";
 
 test("singableHymns includes lyrical hymns and excludes wordless chimes", () => {
@@ -80,4 +80,61 @@ test("Boh predvičnyj: the 1958 carol at Christmas, line 1 then lines 2 to 4 twi
   ]);
   assert.equal(lines[7], "Slava Bohu zaspivajme;");
   assert.equal(lines.at(-1), "Poklon otdajmo.");
+});
+
+test("repeat a line: every line of every hymn, in every language, has its own stretch of the track", () => {
+  for (const h of singableHymns()) {
+    for (const lang of languagesOf(h)) {
+      const tr = buildTrack(h, 0.65, lang);
+      let end = 0;
+      for (let li = 0; li < tr.words.length; li++) {
+        const span = lineSpan(tr, li);
+        assert.ok(span && span.t1 > span.t0, `${h.id} ${lang} line ${li}`);
+        assert.ok(span.t0 >= end - 1e-9, `${h.id} ${lang} line ${li} starts after the line before`);
+        end = span.t1;
+      }
+      assert.equal(lineSpan(tr, tr.words.length), null);
+    }
+  }
+});
+
+test("the staff looks: note shapes follow the beats, and every note of every hymn fits on the ribbon's staff", () => {
+  assert.deepEqual(LOOKS.map((l) => l.id), ["colors", "names", "staff", "ink", "book"], "easiest first");
+  assert.deepEqual(noteShape(0.5), { open: false, stem: true, dot: false, flag: true }, "eighth");
+  assert.deepEqual(noteShape(1), { open: false, stem: true, dot: false, flag: false }, "quarter");
+  assert.deepEqual(noteShape(1.5), { open: false, stem: true, dot: true, flag: false }, "dotted quarter");
+  assert.deepEqual(noteShape(2), { open: true, stem: true, dot: false, flag: false }, "half");
+  assert.deepEqual(noteShape(3), { open: true, stem: true, dot: true, flag: false }, "dotted half");
+  assert.deepEqual(noteShape(4), { open: true, stem: false, dot: false, flag: false }, "whole");
+  assert.equal(staffY(2), STAFF.top + 8 * STAFF.step, "mi sits on the bottom line");
+  assert.equal(staffY(0), STAFF.top + 10 * STAFF.step, "do sits on its ledger line under the staff");
+  for (const h of singableHymns()) {
+    for (const e of buildTrack(h, 0.78).events) {
+      if (e.d == null) continue;
+      const y = staffY(e.d);
+      assert.ok(y >= 16 && y <= 134, `${h.id}: a note at ${y}px falls off the staff or onto the words`);
+    }
+  }
+});
+
+test("As in the book: only hymns whose printed key is known, and their notes still fit on the staff", () => {
+  const withKey = singableHymns().filter((h) => h.key);
+  assert.ok(withKey.length >= 15);
+  for (const h of singableHymns()) {
+    assert.equal(looksFor(h).some((l) => l.id === "book"), !!h.key, h.id);
+    if (!h.key) { assert.equal(bookShift(h), null, h.id); continue; }
+    assert.ok(KEYS[h.key], `${h.id}: key ${h.key}`);
+    const m = bookShift(h);
+    assert.ok(m.steps === KEYS[h.key].step || m.steps === KEYS[h.key].step - 7, h.id);
+    assert.equal(m.semis - KEYS[h.key].semi, m.steps === KEYS[h.key].step ? 0 : -12, `${h.id}: sound and staff move together`);
+    for (const e of buildTrack(h, 0.78).events) {
+      if (e.d == null) continue;
+      const y = staffY(e.d, m.steps);
+      assert.ok(y >= 16 && y <= 134, `${h.id} in ${h.key}: a note at ${y}px falls off the staff or onto the words`);
+    }
+  }
+  const tris = singableHymns().find((h) => h.id === "trisagion");
+  assert.deepEqual(bookShift(tris).sharps, [8, 5], "D major: F sharp on the top line, C sharp in the third space");
+  assert.deepEqual(ledgersAt(-2), [-2]);
+  assert.deepEqual(ledgersAt(4), []);
 });

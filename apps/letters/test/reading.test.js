@@ -40,16 +40,20 @@ test("thousands of questions: the answer is always a choice, no repeats in a cho
 // ── "Meet the and a": sight words come before the first short-vowel sentences ──
 import { PATTERNS, wordOf, makePhonics } from "../public/js/phonics.js";
 import { LESSONS } from "../public/js/lessons.js";
-import { seeded } from "../public/js/reading.js";
+import { seeded, allStages, rebuildStages } from "../public/js/reading.js";
+import { applyPatterns } from "../public/js/content.js";
 
 // Every level id that has ever shipped: saved progress is keyed by these, so none may disappear or move grade.
 const SHIPPED = ["p-letters-1", "p-letters-2", "p-letters-3", "p-letters-4", "k-big-little", "p-first-sounds", "p-rhymes", "p-beats",
   "k-short-a", "k-short-i", "k-short-o", "k-blend", "k-build", "k-short-u", "k-short-e"];
 
-test("Meet the and a comes first in Kindergarten; blend and build stay after Short a; no shipped level is lost", () => {
+test("Blend It! and Build It! come before every short-vowel lesson (which ask Sound it out); no shipped level is lost", () => {
   const ids = STAGES.map((s) => s.id);
   for (const id of SHIPPED) assert.ok(ids.includes(id), `${id} still exists (saved progress is keyed by it)`);
   assert.ok(ids.indexOf("k-sight") >= 0 && ids.indexOf("k-sight") < ids.indexOf("k-short-a"), "sight words before short a");
+  for (const v of ["k-short-a", "k-short-i", "k-short-o", "k-short-u", "k-short-e"]) for (const b of ["k-blend", "k-build"]) assert.ok(ids.indexOf(b) < ids.indexOf(v), `${b} before ${v}`);
+  assert.ok(ids.indexOf("k-blend") < ids.indexOf("k-build"), "blend, then build");
+  assert.equal(ids.indexOf("k-blend"), STAGES.filter((x) => x.grade === 1).length, "Blend It! is the first Kindergarten level, straight after PreK");
   const s = STAGES.find((x) => x.id === "k-sight");
   assert.equal(s.grade, 2); assert.equal(s.level, 1);
   assert.ok(LESSONS["k-sight"].voice.includes("the") && LESSONS["k-sight"].voice.includes(" a"), "a card that is read aloud");
@@ -90,4 +94,17 @@ test("picture-word choice questions read all 3 choices aloud in display order", 
       }
     }
   }
+});
+
+test("Blend and build stay first even when the Studio's saved lessons come in another order", () => {
+  const built = PATTERNS.map((p) => JSON.parse(JSON.stringify(p)));
+  try {
+    applyPatterns(built.slice().reverse()); rebuildStages();
+    const ids = allStages().map((s) => s.id);
+    for (const v of ["k-short-a", "k-short-i", "k-short-o", "k-short-u", "k-short-e"]) assert.ok(ids.indexOf("k-build") < ids.indexOf(v), v);
+  } finally { applyPatterns(built); rebuildStages(); }
+});
+
+test("Blend It! and Build It! only use words a PreK child can sound out: every letter's sound was taught in PreK", () => {
+  for (const [w] of CVC) for (const l of w) assert.ok(LETTERS[l] && LETTERS[l].sound, `${w}: ${l}`);
 });

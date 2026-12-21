@@ -1,0 +1,243 @@
+# Who Is Saint Nicholas? A 3D click-along (three/README.md), made Dec 19, 2026 from the checklist entry
+# `who-is-saint-nicholas` (his pick: for the Christmas section). The prayer corner is home base; cut-aways: a
+# Byzantine church (Nicholas the bishop) and a poor family's house in Myra at night (the gold through the window).
+# No intro or outro; computer voice until he records.
+title: Who Is Saint Nicholas?
+slug: who-is-saint-nicholas
+status: reviewed
+course: celebrate-3d
+number: 10
+watch_id: who-is-saint-nicholas-3d
+seasons: [advent, christmas]   # December 6 is in Advent; he is in the Christmas section too (his pick)
+kits: [christmas, east, nicholas]   # the room's star (christmas), the Byzantine church (east), the house in Myra (nicholas)
+kicker: How We Celebrate · Christmas
+voice: { speaker: "qwen:presenter-woman" }   # the Warm woman
+music: { song: adeste, volume: 0.08 }
+thumb:
+  bg: ["#5a1420", "#a8262f", "#d4a436"]
+  cam: [0.10, 0.28, 1.0]
+  zoom: 1.2
+  hero:
+    - { figure: saint-nicholas-idle, size: 1.08, pos: [0, 0, 0], face: 0.2, halo: true, look: { hair: "#eeeeee", eyes: "#2a1a10", skin: "#e2b085" } }
+
+images:
+  nativity: { file: images/nativity.jpg, credit: "The Nativity, icon (15th century), Annunciation Cathedral, Moscow. Wikimedia Commons" }
+
+stage:
+  set: prayer-corner
+  cast:                       # his characters (`figure:`), dressed with `look`
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f6a5a", belt: "#3a2a20", shoes: "#3a2a20" } }   # a woman teaches this one (the cue name stays dad)
+    kid: { body: child, figure: child-idle, mark: rug, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#c0262d", shoes: "#3a2a20" } }
+    s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
+    s2:  { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", shirt: "#3f6fb0", shoes: "#3a2a20" } }
+  props:
+    home-star: { kit: night-star, mark: window }
+    icon:      { kit: picture-frame, mark: icon, image: nativity }
+    board:     { kit: chalkboard, mark: board, title: Saint Nicholas, hidden: true }
+    shoes:     { kit: nicholas-shoes, mark: window-floor }   # the child's shoes, left out for December 6 (his note, Dec 21)
+  touch: [[nick, the wall], [nick, gold], [nick-ch, the tetrapod]]   # he stands outside, at the window
+  away:                       # whole scenes the lesson cuts to (`go:`), and back (`go: home`)
+    church:
+      set: byzantine-church
+      cast:
+        nick-ch: { body: man-beard, figure: saint-nicholas-idle, halo: true, mark: priest, look: { hair: "#eeeeee", eyes: "#2a1a10", skin: "#e2b085" } }
+        # his flock, in neat rows, in the clothes of long ago (his note, Dec 19): robes, veils, head cloths
+        c1: { body: man-beard, figure: joseph-idle, mark: row1-c, recolor: { "#3f6b4a": "#7a5a3a", "#b8863b": "#c8a878" }, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a" } }
+        c2: { body: woman, figure: woman-veil-idle, mark: row1-d, recolor: { "#f4efe6": "#6a4a7a" }, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a", dress: "#8a6a9a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        c3: { body: child, figure: samuel-idle, mark: row2-c, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a" } }
+        c4: { body: child-girl, figure: manna-girl-idle, mark: row2-d, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        c5: { body: man, figure: shepherd-idle, mark: row1-a, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        c6: { body: grandmother, figure: naomi-idle, mark: row1-b, look: { eyes: "#2a1a10", skin: "#c89060" } }
+        c7: { body: man-beard, figure: joseph-idle, mark: row2-a, recolor: { "#3f6b4a": "#4a5a7a", "#b8863b": "#8a6a4a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        c8: { body: woman, figure: woman-veil-idle, mark: row2-b, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#7a4a3a", belt: "#2a2020", shoes: "#2a2020" } }
+    myra:
+      set: myra-house
+      cast:
+        nick:   { body: man-beard, figure: saint-nicholas-idle, halo: true, mark: nick-far, look: { hair: "#eeeeee", eyes: "#2a1a10", skin: "#e2b085" } }
+        father: { body: man-beard, figure: joseph-idle, mark: father, recolor: { "#3f6b4a": "#7a6a5a", "#b8863b": "#5a4a3a" }, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#c89060" } }
+        # his woman with a veil (his note, Dec 19: women wore veils in ancient times), each veil and dress its own color
+        d1: { body: woman, figure: woman-veil-idle, mark: d1, recolor: { "#f4efe6": "#8a4a3a" }, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c89060", dress: "#8a6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        d2: { body: woman, figure: woman-veil-idle, mark: d2, size: 0.94, recolor: { "#f4efe6": "#4a6a5a" }, look: { hair: "#4a2c16", eyes: "#2a1a10", skin: "#c89060", dress: "#6a6a4a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        d3: { body: woman, figure: woman-veil-idle, mark: d3, size: 0.88, recolor: { "#f4efe6": "#4a5a8a" }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", dress: "#7a5a5a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+      props:
+        gold: { kit: nicholas-gold, mark: gold }
+
+sections:
+  - id: title
+    hold: 3.2
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. A bishop who gave
+  - id: lead
+    say: Do you know who Saint Nicholas is? He lived long, long ago, in a city called Myra. He was a bishop, and he loved to give.
+    cues:
+      - { at: 0, camera: dad, card: none, kid: { head: up-left } }
+      - { at: He was a bishop, dad: point }
+
+  - id: quote
+    say: When his parents died, he gave his entire inheritance to the poor.
+    quote: { cite: "The Byzantine Menaion, December 6", highlight: to the poor }
+    cues:
+      - { at: 0, go: church, camera: celebrant, card: quote, dad: stand, light: church.candles }
+      - { at: end, card: none }
+
+  - id: explain
+    say: >-
+      An inheritance is the money your parents leave you. Nicholas gave his away to people who had nothing. As a
+      bishop, he was a shepherd for God's people. Catholics in the East and the West both love him.
+    cues:
+      - { at: 0, camera: wide }
+      - { at: As a bishop, camera: liturgy }
+
+  # quiz: pick a card
+  - id: gave
+    say: So, what did Nicholas do with his money? He gave it to the poor, he hid it in a cave, or he bought a ship?
+    ask:
+      choose:
+        - { text: He gave it to the poor., say: gave it to the poor }
+        - { text: He hid it in a cave., say: hid it in a cave }
+        - { text: He bought a ship., say: bought a ship }
+      answer: 1
+      recap: { say: "What did Nicholas do with his money? He gave it to the poor, he hid it in a cave, or he bought a ship?", q: "What did Nicholas do with his money?" }
+    cues:
+      - { at: 0, camera: celebrant }
+
+  # 2. The gold through the window
+  - id: story
+    say: >-
+      Yes! Here is his most famous story. A poor father had three daughters, and no money at all. One night, Nicholas
+      came to their window in secret. He tossed in a bag of gold! And he did it three times.
+    cues:
+      - { at: 0, go: myra, camera: family, father: { head: down }, d1: { head: down }, d2: { head: down-left }, d3: { head: down } }
+      - { at: One night, camera: wide, nick: { walk: nick-out } }
+      - { at: He tossed, camera: window }
+
+  - id: toss
+    say: Now you try! Tap the window three times to toss in the gold.
+    ask:
+      tap: [gold.window, gold.window, gold.window]
+      each: [{ light: gold.bag1 }, { light: gold.bag2 }, { light: gold.bag3 }]
+      q: Tap the window three times to toss in the gold.
+      hint: 4
+      auto: 1.6
+      hold: 3.6
+      then: { camera: family, father: { pose: wave, head: ahead }, d1: { head: ahead }, d2: { head: ahead }, d3: { pose: wave, head: ahead } }
+      recap:
+        say: How many bags of gold did Nicholas toss in the window? One, three, or one hundred?
+        q: How many bags of gold did Nicholas toss in the window?
+        choose: [{ text: One, say: one }, { text: Three, say: three }, { text: One hundred, say: one hundred }]
+        answer: 2
+    cues:
+      - { at: 0, camera: window }
+
+  - id: secret
+    say: >-
+      The family was saved! And nobody saw who did it. Jesus taught us to give that way. When you give, give in
+      secret. Your Father in heaven sees it.
+    cues:
+      - { at: 0, camera: wide }
+      - { at: Jesus taught us, camera: window }
+
+  # 3. December 6 and Santa Claus
+  - id: shoes
+    say: >-
+      The feast of Saint Nicholas is December sixth. The night before, children in many countries leave their shoes
+      out. In the morning, they find little treats inside, like coins, oranges, and sweets!
+    cues:
+      - { at: 0, go: home, camera: dad, kid: { head: up-left } }
+      - { at: leave their shoes, camera: window-floor }
+      - { at: In the morning, light: shoes.treats }
+
+  - id: santa
+    say: >-
+      And the name Santa Claus comes from Saint Nicholas! True or false? The name Santa Claus comes from Saint Nicholas.
+    ask:
+      choose: ["True", "False"]
+      answer: 1
+      q: "True or false? The name Santa Claus comes from Saint Nicholas."
+      recap: { say: "True or false? The name Santa Claus comes from Saint Nicholas." }
+    cues:
+      - { at: 0, camera: dad, dad: point, kid: { head: up-left } }
+
+  - id: after
+    say: True! So every gift at Christmas can remind us of a holy bishop who loved Jesus and loved the poor.
+    cues:
+      - { at: 0, camera: wide, dad: stand, kid: { walk: board-side } }
+
+  # teach: the child is the teacher
+  - id: teach
+    say: >-
+      Now you're the teacher! Your class wants to know who Saint Nicholas is. Which sentence goes on the board? A
+      bishop who gave to the poor in secret, a king with a golden crown, or a sailor who found a treasure?
+    ask:
+      choose:
+        - { text: "Saint Nicholas was a bishop who gave to the poor in secret.", say: a bishop who gave }
+        - { text: He was a king with a golden crown., say: a king }
+        - { text: He was a sailor who found a treasure., say: a sailor }
+      answer: 1
+      write: board
+      hold: 4.4
+      then: { kid: reach, s1: wave, s2: wave }
+      recap: { say: "Who is Saint Nicholas? A bishop who gave to the poor in secret, a king with a golden crown, or a sailor who found a treasure?", q: "Who is Saint Nicholas?" }
+    cues:
+      - { at: 0, camera: class, show: [board, s1, s2] }
+      - { at: Which sentence, camera: board }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class }
+
+  - id: remember
+    say: Let's remember! Four quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, s1: sit, s2: sit, kid: stand }
+
+  - id: goodbye
+    say: Great remembering! Maybe you can give a secret gift, too. Saint Nicholas, pray for us!
+    cues:
+      - { at: 0, camera: end, kid: { pose: wave, head: ahead }, dad: { pose: wave, head: ahead } }
+
+# Where each thing the lesson teaches comes from (the Sources page for parents). Every `text` is the source's exact
+# words; `note:` lines are ours. check_sources.py checks each quote against the real text.
+sources:
+  - { id: mci, label: "Metropolitan Cantor Institute (Byzantine Catholic Archeparchy of Pittsburgh): Menaion, December 6", url: "https://mci.archpitt.org/menaion/12-06.html" }
+  - { id: cathen, label: "Catholic Encyclopedia: St. Nicholas of Myra", url: "https://www.newadvent.org/cathen/11063b.htm" }
+  - { id: franciscan, label: "Franciscan Media: Saint Nicholas", url: "https://www.franciscanmedia.org/saint-of-the-day/saint-nicholas/" }
+  - { id: matthew, label: The Bible, url: "https://bible.usccb.org/bible/matthew/6" }
+
+claims:
+  - says: Nicholas was the bishop of Myra, and he gave what he had to the poor.
+    in: [lead, quote, explain, gave]
+    quotes:
+      - { from: mci, cite: "Menaion, December 6", text: "When his parents died, he gave his entire inheritance to the poor." }
+      - { from: mci, cite: "Menaion, December 6", text: "He was chosen as archbishop of Myra, and was a model shepherd in his care for the people of his flock." }
+      - { from: cathen, cite: "Catholic Encyclopedia, St. Nicholas of Myra", text: "he was Bishop of Myra in the fourth century" }
+    note: The Catholic Encyclopedia says little is historically certain about him beyond his being Bishop of Myra; the rest comes from the Church's long tradition.
+
+  - says: He is loved in the East and in the West.
+    in: [explain]
+    quotes:
+      - { from: cathen, cite: "Catholic Encyclopedia, St. Nicholas of Myra", text: "he is one of the most popular saints in the Greek as well as the Latin Church" }
+
+  - says: The best-known story tells how he secretly tossed a bag of gold through a poor man's window three times, for his three daughters.
+    in: [story, toss]
+    quotes:
+      - { from: franciscan, cite: "Franciscan Media, Saint Nicholas", text: "Nicholas secretly tossed a bag of gold through the poor man’s window on three separate occasions" }
+    note: This is a legend handed down about him, not a certain fact of history. The gold was for the daughters' dowries, so that they could marry.
+
+  - says: Jesus taught us to give in secret.
+    in: [secret]
+    quotes:
+      - { from: matthew, cite: Matthew 6:3, text: "But when you give alms, do not let your left hand know what your right is doing," }
+      - { from: matthew, cite: Matthew 6:4, text: "so that your almsgiving may be secret. And your Father who sees in secret will repay you." }
+
+  - says: His feast is December 6, when children in some countries are given gifts, and the name Santa Claus comes from his.
+    in: [shoes, santa, after]
+    quotes:
+      - { from: cathen, cite: "Catholic Encyclopedia, St. Nicholas of Myra", text: "the secret purveyor of gifts to children on 6 December, the day on which the Church celebrates his feast" }
+      - { from: cathen, cite: "Catholic Encyclopedia, St. Nicholas of Myra", text: "St. Nicholas has become identified with Santa Claus" }
+      - { from: franciscan, cite: "Franciscan Media, Saint Nicholas", text: "Saint Nicholas became, by a twist of the tongue, Santa Claus" }
+    note: Leaving shoes out on the eve of December 6, to find coins, fruit and sweets in the morning, is a family custom in many countries (the Netherlands, Germany, Poland, Ukraine and others).

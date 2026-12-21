@@ -16,7 +16,9 @@ import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrown
 import { GRADES, STAGES, stageById, PER_STAGE, makeStage, LETTERS, soundSay, starsFor, rebuildStages } from "./reading.js";
 import { LESSONS, buildPatternLessons } from "./lessons.js";
 import { applyPatterns, onFresh } from "./content.js";
-import { patternById, chunks, focusIndexes, patternWord, writtenParts } from "./phonics.js";
+import { onStoriesFresh } from "./stories.js";
+import { playStory } from "./story-play.js";
+import { patternById, chunks, focusIndexes, patternWord, writtenParts, tilesSpell } from "./phonics.js";
 import { snd } from "./letter-sounds.js";
 
 import { mountKeepGoing } from "./kit/today.js"; // "▶ Keep going" at the top of Home: the kid's next lesson (kit/today.js)
@@ -50,6 +52,9 @@ const ABOUT = `
     sentences matches a picture (they differ by one word, so every word has to be read). Sentences grow with
     each grade, to two sentences from 3rd grade on. Reading the sentences out loud together helps. For letters and first
     sounds (PreK and Kindergarten), try <a href="https://angelio.org/letters/">Letter Lane</a>.</p>
+  <p><b>Stories</b> (1st grade): short stories picked from Read Together, each with three or four questions. Your child reads the story
+    (tap any word to hear it, or press <em>Read it to me</em>), then taps the answer to each question. The questions are read aloud, every
+    answer has its own speaker, and <em>Look back at the story</em> is always there. You can change the stories and their questions in the Studio.</p>
   <p>A mistake gets a hint and a second try; after that the answer is shown, and the game moves on.</p>`;
 
 // ───────── home ─────────
@@ -77,6 +82,7 @@ function viewHome() {
               <span class="emoji">${s.emoji}</span>${esc(s.title)}${starsHtml(S.progress(s.id).stars)}
             </a>`).join("")}
         </div>`).join("")}
+        ${storiesHtml(g.n, next)}
       </section>`).join("")}
     ${stickerBook()}`;
   app.querySelectorAll("[data-grade]").forEach((btn) => {
@@ -89,12 +95,27 @@ function viewHome() {
   if (lastG > 1) setTimeout(() => document.getElementById(`grade-${lastG}`)?.scrollIntoView({ behavior: "auto", block: "start" }), 0);
 }
 
+/** A grade's Stories (readings with questions): a few more levels after the phonics ones, none until there are some. */
+function storiesHtml(grade, next) {
+  const list = STAGES.filter((s) => s.grade === grade && s.type === "story");
+  if (!list.length) return "";
+  return `
+        <h3 class="level-title">Stories<span>Read, then answer questions</span></h3>
+        <div class="level-grid">
+          ${list.map((s) => `
+            <a class="level-card${s.id === next.id ? " next" : ""}" href="#/play/${s.id}">
+              <span class="emoji">${s.emoji}</span>${esc(s.title)}${starsHtml(S.progress(s.id).stars)}
+            </a>`).join("")}
+        </div>`;
+}
+
 // ───────── play ─────────
 
 function viewPlay(id) {
   const stage = stageById(id);
   if (!stage) { location.hash = "#/"; return; }
   S.setSetting("lastGrade", stage.grade);
+  if (stage.type === "story") return playStory(app, stage, { route, next: STAGES[STAGES.indexOf(stage) + 1] });
   document.body.classList.add("in-game");
   app.innerHTML = `
     <section class="play">
@@ -190,6 +211,7 @@ function hintFor(q) {
     case "beats": return `Say it slowly and clap: ${q.parts.join(" · ")}.`;
     case "case": return `Little ${q.letter} is the small shape of big ${q.big}. Trace them in the air!`;
     case "build-chunks": return `Say it slowly: ${q.chunks.filter((c) => !c.silent).map((c) => snd(c.s)).join(patternById(q.pattern)?.syllables ? " · " : "… ")}. Find each chunk in order.${owTip(q)}`;
+    case "meaning": return q.hint;
     case "pick-sentence": return "Read each sentence, then look at the picture. Which one tells about it?";
     case "blend": return "Tap each letter to hear its sound, then press Blend and listen.";
     case "build": return `Say it slowly: ${q.letters.map((l) => snd(LETTERS[l].sound)).join("… ")}. One letter for each sound.`;
@@ -210,7 +232,7 @@ const pictureBtn = (c) => `<button class="choice-card picture-card" data-v="${es
 
 /** Choices in the dock; resolves on the right one (or after two misses, with the answer shown). */
 function choose(ctx, q, html, { onWrong } = {}) {
-  const kind = q.type === "pick-sentence" ? "sentence-choices" : q.choices && typeof q.choices[0] === "string" ? "letter-choices" : "picture-choices";
+  const kind = q.type === "pick-sentence" || q.rows ? "sentence-choices" : q.choices && typeof q.choices[0] === "string" ? "letter-choices" : "picture-choices";
   ctx.dock.innerHTML = `<div class="choices ${kind}">${html}</div>`;
   ctx.dock.querySelectorAll("[data-say-row]").forEach((b) => b.onclick = () => speak(b.dataset.sayRow, { force: true }));
   let tries = 0;
@@ -249,6 +271,7 @@ function rightLine(q) {
     case "find-word": return `That's ${q.word}!`;
     case "read-sentence": return q.text;
     case "pick-sentence": return q.text;
+    case "meaning": return q.right;
   }
   return "";
 }
@@ -311,6 +334,25 @@ const ASK = {
       : sayInOrder(tiles, q.chunks.map((c) => c.s)); // the sounds, not the word: blending is the child's job
     await choose(ctx, q, q.choices.map(pictureOnly).join(""), { onWrong: (v) => `That's ${v}. Tap the chunks and sound it out again.${owTip(q)}` });
   },
+  // What does it mean? (meaning.js) opposites, same-meaning words, clues in a sentence, prefix, suffix and root meanings.
+  async meaning(q, ctx) {
+    const words = q.sentence ? q.sentence.split(/\s+/) : [];
+    const target = q.word.toLowerCase();
+    const lead = { opposite: "The opposite of", same: "Means the same as", prefix: "What does this mean?", suffix: "What does this mean?" }[q.kind];
+    const top = q.sentence && q.kind !== "root"
+      ? `<p class="sentence" lang="en">${words.map((w, i) => `<button class="sw${w.replace(/[^A-Za-z]/g, "").toLowerCase() === target ? " focus" : ""}" data-own-sound data-w="${i}">${esc(w)}</button>`).join(" ")}</p><button class="btn small read-me" data-own-sound>🔊 Read it to me</button>`
+      : q.kind === "root" ? `<p class="meaning-ask">${esc(q.prompt)}</p>`
+      : `<p class="meaning-ask">${lead}</p><button class="meaning-word" data-own-sound aria-label="Hear ${esc(q.word)}">${esc(q.word)} 🔊</button>`;
+    const ask = q.sentence && q.kind !== "root" ? `<p class="meaning-ask">${q.kind === "multi" ? "In this sentence, what does" : "What does"} <b>${esc(q.word)}</b> mean?</p>` : "";
+    ctx.board.innerHTML = `${q.root ? `<p class="meaning-root">${esc(q.root)}</p>` : ""}${top}${ask}`;
+    ctx.board.querySelectorAll(".sw").forEach((b) => b.onclick = () => { b.classList.add("heard"); speak(words[+b.dataset.w].replace(/[^A-Za-z']/g, ""), { force: true }); });
+    ctx.board.querySelector(".read-me")?.addEventListener("click", () => speak(q.root ? q.say : q.sentence, { force: true }));
+    ctx.board.querySelector(".meaning-word")?.addEventListener("click", () => speak(q.word, { force: true }));
+    const html = q.rows
+      ? q.choices.map((c) => `<div class="pick-row"><button class="choice-card sentence-card" data-v="${esc(c.word)}">${esc(c.word)}</button><button class="icon-btn say-row" data-own-sound data-say-row="${esc(c.word)}" aria-label="Hear it">🔊</button></div>`).join("")
+      : q.choices.map((c) => `<button class="choice-card word-card" data-v="${esc(c.word)}"><span class="chunked"><span class="chunk">${esc(c.word)}</span></span></button>`).join("");
+    await choose(ctx, q, html, { onWrong: () => q.hint });
+  },
   // Words we just know (the, a): hear one, tap it. Tapping a word also says it.
   async sight(q, ctx) {
     ctx.board.innerHTML = `<button class="hear-big" data-own-sound aria-label="Hear the word">🔊<span>Hear the word</span></button>`;
@@ -355,7 +397,7 @@ const ASK = {
     return new Promise((resolve) => {
       const check = () => {
         if (filled.some((t) => t == null)) return;
-        if (filled.every((t, i) => q.tiles[t] === want[i])) { done = true; sfx.right(); FX.confetti(20); const p = praise(); ctx.tell(p, `${p} ${q.word}!`); resolve(); return; }
+        if (tilesSpell(q.tiles, filled, q.word)) { done = true; sfx.right(); FX.confetti(20); const p = praise(); ctx.tell(p, `${p} ${q.word}!`); resolve(); return; }
         ctx.miss(); tries++; sfx.oops(); FX.shake(ctx.board.querySelector(".sound-boxes"));
         if (tries < 2) {
           filled.forEach((t, i) => { if (q.tiles[t] !== want[i]) { tiles[t].disabled = false; filled[i] = null; } }); // keep the right ones
@@ -502,6 +544,7 @@ const ASK = {
 const STUDIO = new URLSearchParams(location.search).has("studio");
 function lessonsChanged() { rebuildStages(); buildPatternLessons(); }
 onFresh(() => { lessonsChanged(); if (/^#?\/?$/.test(location.hash)) route(); });
+onStoriesFresh(() => { rebuildStages(); if (/^#?\/?$/.test(location.hash)) route(); }); // the stories arrived after the home page was drawn
 if (STUDIO) {
   addEventListener("message", (e) => {
     if (e.origin !== location.origin || e.data?.type !== "studio") return;

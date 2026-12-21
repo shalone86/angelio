@@ -1,6 +1,8 @@
 import { USAGE_BANKS, USAGE_INSTRUCTIONS, USAGE_INTROS } from "./usage.js";
 import { UPPER_BANKS, UPPER_INTROS, upperQuestion } from "./upper.js";
 import { marksFor } from "./marks.js";
+import { proofIntro, meetPool, meetQuestion, markQuestions } from "./proof.js";
+import { moreQuestions, moreIntro } from "./more.js";
 // Grammar! Curriculum data, Montessori parts of speech, question banks, and generators for Grades 1 to 5
 // (grades 4 and 5 keep their banks in upper.js).
 // Pure ES module with no external dependencies. Tested in test/grammar.test.js.
@@ -429,6 +431,26 @@ export const STAGES = [
     why: "A sentence is a complete thought: who, what they did, and nothing left hanging.",
   },
   {
+    id: "g2-commands-meet",
+    world: 2,
+    title: "Meet Commands",
+    emoji: "📢",
+    mode: "more-pick",
+    readsAll: true,
+    blurb: "A command tells someone to do something: Close the door.",
+    why: "A command starts with an action word and ends with a period. The word you is hidden.",
+  },
+  {
+    id: "g2-sentence-kinds",
+    world: 2,
+    title: "Four Kinds of Sentences",
+    emoji: "🎭",
+    mode: "more-pick",
+    readsAll: true,
+    blurb: "Telling, asking, exclaiming, or a command?",
+    why: "Every sentence tells, asks, shows a big feeling, or gives a command.",
+  },
+  {
     id: "g2-is-are",
     world: 2,
     title: "Is or Are? Was or Were?",
@@ -457,6 +479,38 @@ export const STAGES = [
     bank: "see-run",
     blurb: "Mia runs. We run. Yesterday we ran.",
     why: "One person now adds -s; I, you, we, they don't. Already happened: saw, ran, gave.",
+  },
+  {
+    id: "g2-abbrev-meet",
+    world: 2,
+    title: "Meet Short Forms",
+    emoji: "🏷️",
+    mode: "more-pick",
+    readsAll: true,
+    blurb: "Mr. is Mister. Dr. is Doctor. Mon. is Monday.",
+    why: "A short form is a short way to write a word: a capital letter and a period.",
+  },
+  {
+    id: "g2-proof-meet",
+    world: 2,
+    title: "Meet Proofreading Marks",
+    emoji: "✏️",
+    mode: "proof-meet",
+    marks: ["capital", "lower", "period", "delete"],
+    readsAll: true,
+    blurb: "Editors fix writing with little drawings: capital, small letter, period, take out.",
+    why: "Each proofreading mark is a picture that tells the writer what to change.",
+  },
+  {
+    id: "g2-proof-mark",
+    world: 2,
+    title: "Mark the Mistake",
+    emoji: "🔍",
+    mode: "proof-mark",
+    marks: ["capital", "lower", "period", "delete"],
+    readsAll: true,
+    blurb: "Find the mistake, tap it, and pick the mark that fixes it.",
+    why: "Editors find one mistake and mark it so the writer can fix it.",
   },
   {
     id: "g2-mix",
@@ -536,6 +590,26 @@ export const STAGES = [
     why: "One subject takes a verb ending in s (he runs). More than one takes a verb without s (they run).",
   },
   {
+    id: "g3-linking-meet",
+    world: 3,
+    title: "Meet Linking Verbs",
+    emoji: "🔗",
+    mode: "more-pick",
+    readsAll: true,
+    blurb: "The cake is sweet. Is links cake to sweet.",
+    why: "A linking verb links the subject to a word that tells about it. It shows no action.",
+  },
+  {
+    id: "g3-linking-pick",
+    world: 3,
+    title: "Action or Linking?",
+    emoji: "🔀",
+    mode: "more-pick",
+    readsAll: true,
+    blurb: "Does the verb show action, or does it link?",
+    why: "Action verbs show what someone does. Linking verbs (is, was, seems, became) link the subject to a word that tells about it.",
+  },
+  {
     id: "g3-comparatives",
     world: 3,
     title: "Comparatives & Superlatives",
@@ -579,6 +653,49 @@ export const STAGES = [
     mode: "commas-intro",
     blurb: "When the bell rang, we went inside.",
     why: "Words like When, After, Before, and Although start a beginning part. A comma goes where it ends.",
+  },
+  {
+    id: "g3-proof-meet",
+    world: 3,
+    title: "Meet More Marks",
+    emoji: "📝",
+    mode: "proof-meet",
+    marks: ["comma", "insert", "paragraph", "spell"],
+    readsAll: true,
+    blurb: "Four more marks: comma, add a word, new paragraph, spelling.",
+    why: "These marks show a missing comma, a missing word, a new idea, or a misspelled word.",
+  },
+  {
+    id: "g3-proof-mark",
+    world: 3,
+    title: "Mark More Mistakes",
+    emoji: "🔍",
+    mode: "proof-mark",
+    marks: ["comma", "insert", "paragraph", "spell"],
+    readsAll: true,
+    blurb: "Tap the mistake (a word or a space) and pick its mark.",
+    why: "A missing word or comma sits in the space between words, so tap the space.",
+  },
+  {
+    id: "g3-proof-mix",
+    world: 3,
+    title: "Proofreader All-Stars",
+    emoji: "🏅",
+    mode: "proof-mark",
+    marks: ["capital", "lower", "period", "delete", "comma", "insert", "paragraph", "spell"],
+    readsAll: true,
+    blurb: "All eight marks in one round.",
+    why: "A good proofreader knows every mark.",
+  },
+  {
+    id: "g3-abbrev-write",
+    world: 3,
+    title: "Short Forms: Write It Right",
+    emoji: "📬",
+    mode: "more-pick",
+    readsAll: true,
+    blurb: "Doctor is Dr. Monday is Mon. Pick the right one.",
+    why: "A written short form has a capital letter and ends with a period.",
   },
   {
     id: "g3-montessori-analysis",
@@ -1562,10 +1679,10 @@ export const BANK_G3_COMMAS_ADDRESS = [
 /** Grade 3: comma after an introductory clause (When…, After…, Before…, Although…, While…) */
 export const BANK_G3_COMMAS_INTRO = [
   { lead: "After we prayed the rosary we ate dinner.", correct: "After we prayed the rosary, we ate dinner.", choices: ["After we prayed the rosary, we ate dinner.", "After, we prayed the rosary we ate dinner.", "After we prayed, the rosary we ate dinner."], hint: "Put a comma after the starting part: After we prayed the rosary,", spoken: "After we prayed the rosary, we ate dinner." },
-  { lead: "When the school bell rang we lined up.", correct: "When the school bell rang, we lined up.", choices: ["When the school bell rang, we lined up.", "When, the school bell rang we lined up.", "When the school, bell rang we lined up."], hint: "Put a comma after the introductory clause: When the school bell rang,", spoken: "When the school bell rang, we lined up." },
-  { lead: "Although it was chilly we played soccer outside.", correct: "Although it was chilly, we played soccer outside.", choices: ["Although it was chilly, we played soccer outside.", "Although, it was chilly we played soccer outside.", "Although it was chilly we played soccer, outside."], hint: "Introductory clause comma: Although it was chilly,", spoken: "Although it was chilly, we played soccer outside." },
-  { lead: "Before the sun rose the rooster crowed loudly.", correct: "Before the sun rose, the rooster crowed loudly.", choices: ["Before the sun rose, the rooster crowed loudly.", "Before, the sun rose the rooster crowed loudly.", "Before the sun rose the rooster, crowed loudly."], hint: "Comma after introductory part: Before the sun rose,", spoken: "Before the sun rose, the rooster crowed loudly." },
-  { lead: "After the rain stopped a rainbow appeared.", correct: "After the rain stopped, a rainbow appeared.", choices: ["After the rain stopped, a rainbow appeared.", "After, the rain stopped a rainbow appeared.", "After the rain, stopped a rainbow appeared."], hint: "Put a comma after the introductory clause: After the rain stopped,", spoken: "After the rain stopped, a rainbow appeared." },
+  { lead: "When the school bell rang we lined up.", correct: "When the school bell rang, we lined up.", choices: ["When the school bell rang, we lined up.", "When, the school bell rang we lined up.", "When the school, bell rang we lined up."], hint: "Put a comma after the beginning part: When the school bell rang,", spoken: "When the school bell rang, we lined up." },
+  { lead: "Although it was chilly we played soccer outside.", correct: "Although it was chilly, we played soccer outside.", choices: ["Although it was chilly, we played soccer outside.", "Although, it was chilly we played soccer outside.", "Although it was chilly we played soccer, outside."], hint: "Comma after the beginning part: Although it was chilly,", spoken: "Although it was chilly, we played soccer outside." },
+  { lead: "Before the sun rose the rooster crowed loudly.", correct: "Before the sun rose, the rooster crowed loudly.", choices: ["Before the sun rose, the rooster crowed loudly.", "Before, the sun rose the rooster crowed loudly.", "Before the sun rose the rooster, crowed loudly."], hint: "Comma after the beginning part: Before the sun rose,", spoken: "Before the sun rose, the rooster crowed loudly." },
+  { lead: "After the rain stopped a rainbow appeared.", correct: "After the rain stopped, a rainbow appeared.", choices: ["After the rain stopped, a rainbow appeared.", "After, the rain stopped a rainbow appeared.", "After the rain, stopped a rainbow appeared."], hint: "Put a comma after the beginning part: After the rain stopped,", spoken: "After the rain stopped, a rainbow appeared." },
   { lead: "While Mom cooked dinner we set the table.", correct: "While Mom cooked dinner, we set the table.", choices: ["While Mom cooked dinner, we set the table.", "While, Mom cooked dinner we set the table.", "While Mom cooked, dinner we set the table."], hint: "Put a comma after the opening part: While Mom cooked dinner,", spoken: "While Mom cooked dinner, we set the table." },
 ];
 
@@ -1939,6 +2056,17 @@ function buildStage(s, seed, avoidKeys) {
       }));
     }
 
+    case "proof-meet": {
+      const sh = pickRotating(meetPool(s.marks), seed, avoidKeys);
+      return sh.map((e, idx) => meetQuestion(s, e, idx, seed, shuffle));
+    }
+
+    case "more-pick":
+      return moreQuestions(s, seed, avoidKeys, { shuffle, pickRotating, count: QUESTIONS_PER_STAGE });
+
+    case "proof-mark":
+      return markQuestions(s, seed, avoidKeys, { shuffle, pickRotating, count: QUESTIONS_PER_STAGE });
+
     case "irregular-intro":
       return irregularQuestions(s, seed, avoidKeys);
 
@@ -2296,13 +2424,23 @@ export function lessonIntroFor(stage) {
     };
   }
 
+  if (s.mode === "more-pick") {
+    const it = moreIntro(s);
+    return it && { title: s.title, ...it };
+  }
+
+  if (s.mode === "proof-meet" || s.mode === "proof-mark") {
+    const it = proofIntro(s);
+    return it && { title: s.title, ...it };
+  }
+
   switch (s.mode) {
     case "order":
       return {
         title: s.title,
         badgeHtml: "🧱",
-        voice: "Let's build sentences! Every sentence starts with a capital letter and ends with a punctuation mark. Tap or drag the words in order so the sentence makes sense!",
-        rule: "Start with the <b>Capital Word</b> and end with the word that has a <b>. ? or !</b>",
+        voice: "Let's build sentences! Every sentence starts with a capital letter, a big letter, and ends with a punctuation mark. Tap or drag the words in order so the sentence makes sense!",
+        rule: "Start with the <b>Capital Word</b> (the one with a big letter) and end with the word that has a <b>. ? or !</b>",
         exampleHtml: `<div class="onboarding-example-row">
           <div class="word-tile pos-article onboarding-focus"><span class="cap-highlight">T</span>he</div>
           <div class="word-tile pos-noun">dog</div>
@@ -2527,8 +2665,8 @@ export function lessonIntroFor(stage) {
       return {
         title: s.title,
         badgeHtml: "🤝",
-        voice: "Subjects and verbs must agree! When the subject is just one person or animal, the present-tense action verb adds an S, like The puppy eats. When the subject is more than one, the verb does not add S, like The kittens dance!",
-        rule: "<b>One</b> subject → verb with <b>-s</b> (<i>puppy eats</i>). <b>More than one</b> → base verb (<i>kittens dance</i>).",
+        voice: "Subjects and verbs must agree! The subject is who or what the sentence is about. Present tense means it is happening now. When the subject is just one person or animal, the action verb adds an S, like The puppy eats. When the subject is more than one, the verb does not add S, like The kittens dance!",
+        rule: "The <b>subject</b> is who or what the sentence is about. <b>One</b> subject → verb with <b>-s</b> (<i>puppy eats</i>). <b>More than one</b> → base verb (<i>kittens dance</i>).",
         exampleHtml: `<div class="onboarding-example-row">
           <div class="word-tile">The</div>
           <div class="word-tile">puppy</div>

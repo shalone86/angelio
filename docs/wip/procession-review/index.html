@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procession review</title>
+<meta name="claude:search" content="A review page for a kids voxel parade game (Procession). One live road scene with a Before / After switch shows the walking fix, the helper you can see, 5 stages, 20 banners and 5 helpers; choose good, change or drop for each, write notes, and copy all answers as text. Also called a design review or feedback form.">
+<style>
+/* One live road stays pinned at the top while the cards scroll under it. One column, phone first. (Same look as the Saints Match review.) */
+:root {
+  --bg: #fbf6ea; --card: #fffdf7; --ink: #2b2416; --muted: #6f6450; --line: #e4d9c0;
+  --leaf: #2e7d46; --leaf-soft: #dff0dc; --honey: #b9790f; --honey-soft: #fbeccb; --no: #a8432f; --no-soft: #f8dfd8;
+  --display: "Trebuchet MS", "Baloo 2", system-ui, sans-serif; --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #171a17; --card: #20251f; --ink: #f1ecdd; --muted: #a9a48f; --line: #363c33;
+  --leaf: #7fd08f; --leaf-soft: #23382a; --honey: #f0bb55; --honey-soft: #3a3020; --no: #f0957f; --no-soft: #40261f; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #171a17; --card: #20251f; --ink: #f1ecdd; --muted: #a9a48f; --line: #363c33;
+  --leaf: #7fd08f; --leaf-soft: #23382a; --honey: #f0bb55; --honey-soft: #3a3020; --no: #f0957f; --no-soft: #40261f; color-scheme: dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.45 var(--body); }
+main { max-width: 720px; margin: 0 auto; padding: 0 16px 80px; display: grid; gap: 14px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: 1.7rem; padding-top: 18px; }
+h2 { font-size: 1.3rem; margin-top: 14px; }
+h3 { font-size: 1.08rem; }
+p { margin: 0; }
+.lede { color: var(--muted); }
+.first { background: var(--honey-soft); border: 1.5px solid var(--honey); border-radius: 12px; padding: 9px 12px; font-weight: 800; }
+.sec { display: grid; gap: 14px; }
+.sec > h2 { margin-top: 18px; }
+.list { display: grid; gap: 14px; }
+
+.stage { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+.stage .row { display: flex; gap: 10px; align-items: flex-start; justify-content: center; }
+#roadbox { position: relative; flex: none; height: min(40vh, 380px); aspect-ratio: 0.62; border-radius: 14px; overflow: hidden; background: #8fd0f4; border: 1px solid var(--line); }
+#roadbox canvas { width: 100%; height: 100%; display: block; }
+#roadbox .wait { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #fff; font: 800 .9rem var(--display); text-shadow: 0 1px 3px #0008; pointer-events: none; padding: 8px; }
+.ctl { display: grid; gap: 6px; min-width: 0; flex: 1 1 130px; max-width: 220px; }
+.ctl .seg { width: 100%; } .ctl .seg button { flex: 1; }
+.ctl .tool { text-align: left; }
+.stage.zoomed .row { flex-direction: column; align-items: center; }
+.stage.zoomed #roadbox { height: min(46vh, 420px); }
+.stage.zoomed .ctl { max-width: none; width: 100%; grid-template-columns: 1fr 1fr; }
+.tagline { font: 800 .78rem var(--display); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 4px 10px; justify-self: start; }
+.seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 99px; overflow: hidden; background: var(--card); }
+.seg button, .tool { font: 800 .8rem var(--display); color: var(--ink); background: transparent; border: 0; padding: 5px 10px; cursor: pointer; min-height: 36px; }
+.seg button[aria-pressed="true"] { background: var(--leaf); color: var(--bg); }
+.seg button:disabled { opacity: .4; cursor: default; }
+.tool { border: 1.5px solid var(--line); border-radius: 99px; background: var(--card); }
+.tool[aria-pressed="true"] { background: var(--honey-soft); border-color: var(--honey); }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; }
+.hint { color: var(--muted); font-size: .8rem; margin: 0; }
+.hint:empty { display: none; }
+
+.card { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 14px; display: grid; gap: 8px; scroll-margin-top: calc(40vh + 150px); }
+.card.on { border-color: var(--leaf); box-shadow: 0 0 0 2px var(--leaf-soft); }
+.card header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.card header h3 { flex: 1; min-width: 9em; }
+.pill { font: 800 .72rem var(--display); padding: 2px 9px; border-radius: 99px; background: var(--honey-soft); color: var(--honey); white-space: nowrap; }
+.pill.new { background: var(--leaf-soft); color: var(--leaf); }
+.pill.old { background: var(--card); border: 1px solid var(--line); color: var(--muted); }
+.show { font: 800 .84rem var(--display); border: 1.5px solid var(--leaf); color: var(--leaf); background: transparent; border-radius: 99px; padding: 6px 12px; cursor: pointer; min-height: 36px; }
+dl { margin: 0; display: grid; gap: 4px; }
+dl div { display: grid; grid-template-columns: 5.2em 1fr; gap: 8px; }
+dt { font: 800 .8rem var(--display); color: var(--muted); padding-top: 2px; }
+dd { margin: 0; }
+.note { background: var(--honey-soft); border-radius: 10px; padding: 8px 12px; font-weight: 700; }
+.pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.pick label, .checks label { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); border-radius: 12px; padding: 7px 11px; cursor: pointer; font-weight: 700; min-height: 40px; }
+.pick label:has(input:checked) { border-color: var(--leaf); background: var(--leaf-soft); }
+.pick label.no:has(input:checked) { border-color: var(--no); background: var(--no-soft); }
+.pick.three label, .pick.two label { flex: 1 1 auto; justify-content: center; }
+.checks { display: grid; gap: 6px; grid-template-columns: 1fr 1fr; }
+.checks label:has(input:checked) { border-color: var(--leaf); background: var(--leaf-soft); }
+textarea { width: 100%; min-height: 44px; border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 10px; font: 400 1rem var(--body); color: var(--ink); background: var(--bg); resize: vertical; }
+.pic { width: 64px; height: 64px; flex: none; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); object-fit: contain; }
+.pic.tile { background: #eef4fb; }
+.num { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.num th, .num td { padding: 5px 6px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.num th { font: 800 .76rem var(--display); color: var(--muted); border-top: 0; }
+.num td.b { color: var(--no); font-weight: 800; } .num td.a { color: var(--leaf); font-weight: 800; }
+.menus { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; }
+.menus figure { margin: 0; display: grid; gap: 4px; flex: 0 0 auto; width: 210px; }
+.menus img { width: 100%; border-radius: 10px; border: 1px solid var(--line); }
+.menus figcaption { font: 800 .8rem var(--display); color: var(--muted); }
+.done { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 8px 0 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.copy { font: 800 .95rem var(--display); background: var(--leaf); color: var(--bg); border: 0; border-radius: 99px; padding: 9px 18px; cursor: pointer; }
+.count { color: var(--muted); font-weight: 700; }
+#out { display: none; width: 100%; min-height: 160px; font: 400 .85rem ui-monospace, Menlo, monospace; }
+#out.open { display: block; }
+@media (max-width: 420px) { dl div { grid-template-columns: 1fr; gap: 0; } .checks { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Procession: walking, helper, stages, banners</h1>
+  <p class="first">Tap ▶ Show, then Before / After. The walking is the main thing to check.</p>
+  <p class="lede">Before and after the upgrade pass, using the game's own code. The road at the top stays put while you scroll. Pick <b>Good</b>, <b>Change</b> or <b>Drop</b>, add a note if you like, then <b>Copy my answers</b> at the bottom.</p>
+
+  <div id="livezone" class="list">
+    <section class="stage" aria-label="Live road">
+      <div class="row">
+        <div id="roadbox"><span class="wait" id="rwait">Opening the road…</span></div>
+        <div class="ctl">
+          <span class="tagline" id="rtag">After</span>
+          <span class="seg" role="group" aria-label="Version"><button type="button" id="v-before" aria-pressed="false">Before</button><button type="button" id="v-after" aria-pressed="true">After</button></span>
+          <button type="button" class="tool" id="b-lane">↔ Change lane</button>
+          <button type="button" class="tool" id="b-helper" aria-pressed="true">🏃 Helper runs</button>
+          <button type="button" class="tool" id="b-zoom" aria-pressed="false">🔍 Bigger view</button>
+        </div>
+      </div>
+      <p class="hint" id="rhint"></p>
+    </section>
+
+    <section class="sec" id="sec-walk">
+      <h2>1. Walking</h2>
+      <p class="lede">You said: "walking in procession is glitched; the sacristan's animation is far too fast". Watch the feet on Before, then After. Then tap <b>Change lane</b> and <b>Helper stands / runs</b>.</p>
+      <article class="card">
+        <h3>How fast the people flip their pictures (a second)</h3>
+        <table class="num">
+          <tr><th>Who</th><th>Before</th><th>After</th></tr>
+          <tr><td>Cross, candles, priest (walking)</td><td class="b">9 to 10.7</td><td class="a">about 5 (drawn at 4)</td></tr>
+          <tr><td>Families (walking)</td><td class="b">2.3 to 2.5, out of step</td><td class="a">about 1, all in step</td></tr>
+          <tr><td>Sacristan standing</td><td class="b">4.2</td><td class="a">1.3</td></tr>
+          <tr><td>Sacristan walking</td><td class="b">7.9</td><td class="a">3.7 (drawn at 4)</td></tr>
+        </table>
+        <p class="hint">Lane change: Before the feet freeze while the column slides. After they take real steps and lean into the turn. Everyone now turns smoothly, never snaps.</p>
+      </article>
+      <article class="card" id="card-w-col" data-id="w-col">
+        <h3>The column</h3>
+        <div class="pick two" data-pick="w-col"></div>
+        <textarea id="n-w-col" placeholder="Notes" aria-label="Notes on the column"></textarea>
+      </article>
+      <article class="card" id="card-w-help" data-id="w-help">
+        <h3>The sacristan / helper</h3>
+        <div class="pick two" data-pick="w-help"></div>
+        <textarea id="n-w-help" placeholder="Notes" aria-label="Notes on the helper walking"></textarea>
+      </article>
+    </section>
+
+    <section class="sec" id="sec-see">
+      <h2>2. Seeing your helper</h2>
+      <article class="card" id="card-see" data-id="see">
+        <header><h3>Your helper stands out</h3><button type="button" class="show" data-show="see">▶ Show</button></header>
+        <p>It starts beside the column (not hidden behind it), a bit bigger, with a ring under its feet and a gold arrow above.</p>
+        <div class="pick two" data-pick="see"></div>
+        <textarea id="n-see" placeholder="Notes" aria-label="Notes on seeing your helper"></textarea>
+      </article>
+      <article class="card" id="card-same" data-id="same">
+        <header><h3>Same people every round</h3><button type="button" class="show" data-show="same">▶ New round</button></header>
+        <p>The 5 helpers and the 9 marchers each have fixed hair, skin and eyes. Before, they were random every round. Tap New round: the same faces return.</p>
+        <div class="pick two" data-pick="same"></div>
+        <textarea id="n-same" placeholder="Notes" aria-label="Notes on the same people"></textarea>
+      </article>
+    </section>
+
+    <section class="sec" id="sec-stages">
+      <h2>3. The 5 stages</h2>
+      <p class="lede">Before, a stage only changed the sky color. Now each has its own road and roadside.</p>
+      <div id="stages" class="list"></div>
+    </section>
+
+    <section class="sec" id="sec-banners">
+      <h2>4. The 20 banners</h2>
+      <p class="lede">A banner used to change the cloth and the runner's colors. Now it also dresses the road and the column.</p>
+      <h3>Your 10 banners, with things added</h3>
+      <div id="bold" class="list"></div>
+      <h3>10 new banners</h3>
+      <div id="bnew" class="list"></div>
+      <article class="card" id="card-add">
+        <h3>Two ideas I left out. Add any?</h3>
+        <div class="checks" id="addchecks"></div>
+        <textarea id="n-add" placeholder="Notes" aria-label="Notes on the banners to add"></textarea>
+      </article>
+    </section>
+
+    <section class="sec" id="sec-helpers">
+      <h2>5. The 5 helpers</h2>
+      <div id="helpers" class="list"></div>
+    </section>
+  </div>
+
+  <section class="sec" id="sec-menu">
+    <h2>6. The menu</h2>
+    <article class="card" id="card-menu" data-id="menu">
+      <div class="menus">
+        <figure><img src="menu-home.png" alt="The home screen" onerror="this.closest('figure').remove()"><figcaption>Home: WHO and BANNER cards.</figcaption></figure>
+        <figure><img src="menu-helper.png" alt="A helper close-up" onerror="this.closest('figure').remove()"><figcaption>Tap a helper: a close-up.</figcaption></figure>
+        <figure><img src="menu-together.png" alt="Play together" onerror="this.closest('figure').remove()"><figcaption>Play together: a helper each.</figcaption></figure>
+      </div>
+      <p>Home has two cards: <b>WHO</b> (your helper, with a live picture) and <b>BANNER</b>. Play together uses the same rows.</p>
+      <div class="pick two" data-pick="menu"></div>
+      <textarea id="n-menu" placeholder="Notes on the menu" aria-label="Notes on the menu"></textarea>
+    </article>
+  </section>
+
+  <h2>Ideas, not built</h2>
+  <div id="ideas" class="list"></div>
+
+  <div class="done">
+    <button type="button" class="copy" id="copy">Copy my answers</button>
+    <span class="count" id="count"></span>
+    <textarea id="out" readonly aria-label="Your answers as text"></textarea>
+  </div>
+</main>
+
+<script src="./vendor/three-r128.min.js"></script>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ---- words ----
+const STAGE_LINES = {
+  town: "Cobbles, a zebra crossing, hedges, flower boxes, neighbours, a garland arch.",
+  market: "Brick pavers, stalls, crates, shoppers, bunting.",
+  river: "A stone deck, a parapet, the river with boats, a lantern arch.",
+  night: "Candle jars, praying onlookers, lit windows, a string of lanterns.",
+  endless: "A red-and-white curb, a waving crowd, flagpoles, streamers.",
+};
+const BRINGS = {
+  classic: "Crimson and gold streamers on the banner poles, banner posts along the road.",
+  marian: "Blue and white posts and bunting, petals falling, a statue of Mary on a float behind.",
+  swift: "Teal and gold wind streamers, speed streaks in the air.",
+  flocks: "Hedge tufts and bunting, four little lambs trotting beside the column, leaves falling.",
+  streak: "Gold lamp posts, a gold canopy over the priest, gold glints.",
+  feast: "Red and gold bunting over the road, confetti.",
+  market: "Festival pennants over the road, flower boxes, confetti.",
+  river: "Blue and aqua flags, a small boat carried behind the column, spray.",
+  vigil: "Candle jars at the roadside, lanterns on poles, warm glints.",
+  byzantine: "Purple and gold standards, an icon and lamps carried, incense smoke.",
+  christmas: "Luminarias, red and green bunting, a gold star on a pole, farolitos, snow.",
+  easter: "Lilies along the road, alleluia streamers, white petals.",
+  advent: "Wreath posts, an Advent wreath on a pole (one more candle lit each week), purple streamers.",
+  lent: "Palm posts, palms carried up, a plain wooden cross with a purple cloth, falling leaves.",
+  corpus: "A carpet of flower petals on the road, a white canopy with a golden sunburst, petals falling.",
+  francis: "Birds flying over the column, a roadside of stones and logs, falling leaves.",
+  guadalupe: "Roses along the road, a framed picture of Our Lady with golden rays on a pole, petals.",
+  harvest: "Wheat sheaves, pumpkins on a cart, autumn leaves.",
+  joseph: "A staff of white lilies, a saw and a hammer, wood shavings floating down.",
+  pentecost: "Long flame-colored streamers, doves flying over, glowing embers.",
+};
+const SEASON = {
+  christmas: "Opens for everyone from St. Nicholas Day (Dec 6) to Epiphany (Jan 6).", easter: "Opens for everyone from Easter to Pentecost.",
+  advent: "Opens for everyone from the first Sunday of Advent to Christmas Eve.", lent: "Opens for everyone from Ash Wednesday to Holy Saturday.",
+};
+const ADD = ["All Saints (many small banners)", "Rogation Days (green boughs)"];
+const IDEAS = [
+  ["wander", "People wandering on the road step around your helper (they follow fixed paths today)."],
+  ["diorama", "The new road things (market stalls, lantern arch, flower carpet, statue float, luminarias…) become Voxel Diorama pieces and stickers."],
+  ["hint", "A short \"find your helper\" hint the first time only."],
+];
+
+// ---- his answers ----
+const KEY = "procession-review:v1";
+let state = { pick: {}, notes: {}, add: [] };
+try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { /* fine without */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch { /* fine without */ } count(); };
+const PICKS = {
+  three: [["good", "Good"], ["change", "Change"], ["drop", "Drop", 1]], two: [["good", "Good"], ["change", "Change"]], idea: [["yes", "Yes"], ["later", "Later"], ["no", "No", 1]],
+};
+const pickHtml = (id, kind) => PICKS[kind].map(([v, label, no]) => `<label class="${no ? "no" : ""}"><input type="radio" name="p-${id}" id="p-${id}-${v}" value="${v}"> ${label}</label>`).join("");
+const row = (k, v) => (v ? `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>` : "");
+const card = (id, head, body, pickKind = "three", show = true) => `
+  <article class="card" id="card-${id}" data-id="${id}">
+    <header>${head}${show ? `<button type="button" class="show" data-show="${id}">▶ Show</button>` : ""}</header>
+    ${body}
+    <div class="pick ${pickKind === "idea" ? "" : pickKind}" data-pick="${id}">${pickHtml(id, pickKind)}</div>
+    <textarea id="n-${id}" placeholder="Notes" aria-label="Notes on ${esc(id)}"></textarea>
+  </article>`;
+for (const id of ["w-col", "w-help", "see", "same", "menu"]) document.querySelector(`[data-pick="${id}"]`).innerHTML = pickHtml(id, "two");
+$("ideas").innerHTML = IDEAS.map(([id, t]) => card(`i-${id}`, `<h3>${esc(t)}</h3>`, "", "idea", false)).join("");
+$("addchecks").innerHTML = ADD.map((n) => `<label><input type="checkbox" data-add="${esc(n)}" ${state.add.includes(n) ? "checked" : ""}> ${esc(n)}</label>`).join("");
+
+let ALL = [];
+function fill() {
+  for (const [id, v] of Object.entries(state.pick)) { const r = document.getElementById(`p-${id}-${v}`); if (r) r.checked = true; }
+  for (const [id, v] of Object.entries(state.notes)) { const t = document.getElementById(`n-${id}`); if (t) t.value = v; }
+  document.querySelectorAll("[data-add]").forEach((c) => { c.checked = state.add.includes(c.dataset.add); });
+  count();
+}
+function count() { $("count").textContent = `${ALL.filter((id) => state.pick[id]).length} of ${ALL.length} chosen`; }
+document.addEventListener("change", (e) => {
+  if (e.target.type === "radio") { state.pick[e.target.name.slice(2)] = e.target.value; save(); }
+  else if (e.target.dataset?.add) { const n = e.target.dataset.add; state.add = state.add.filter((x) => x !== n); if (e.target.checked) state.add.push(n); save(); }
+});
+document.addEventListener("input", (e) => { if (e.target.tagName === "TEXTAREA" && e.target.id.startsWith("n-")) { state.notes[e.target.id.slice(2)] = e.target.value; save(); } });
+
+// ---- the game's own code, Before (main) and After (this branch) ----
+// The game fetches his models from angelio.org/api/art: answer those calls from the packed copies in ./models, so nothing leaves this folder.
+const realFetch = window.fetch.bind(window);
+let PACK = null;
+window.fetch = (u, o) => {
+  const s = String(u?.url ?? u), m = s.match(/\/api\/art(\/vox)?(?:\?(.*))?$/);
+  if (!m) return realFetch(u, o);
+  if (!m[1]) return realFetch("./models/catalog.json");
+  // (the page host serves no .vox files: the models travel packed in one JSON file, base64)
+  return (PACK ||= realFetch("./models/models.json").then((r) => r.json())).then((p) => {
+    const b = p[new URLSearchParams(m[2]).get("slug")];
+    if (!b) return new Response("", { status: 404 });
+    return new Response(Uint8Array.from(atob(b), (c) => c.charCodeAt(0)).buffer, { headers: { "content-type": "application/octet-stream" } });
+  });
+};
+const code = { before: null, after: null }, models = {};
+const loadSide = async (dir) => {
+  if (code[dir]) return code[dir];
+  const [P, R, C, S, F] = await Promise.all(["procession", "road", "crew", "stages", "flair"].map((f) => import(`./${dir}/js/${f}.js`)));
+  code[dir] = { P, R, C, S, F };
+  models[dir] = await R.loadModels(R.MODELS);
+  return code[dir];
+};
+let A = null, B = null, OLDB = new Set();
+try {
+  A = await loadSide("after"); B = await loadSide("before");
+  OLDB = new Set(B.F.FLAIR.map((f) => f.id));
+} catch (err) { console.error(err); }
+
+const stageName = (id) => A?.S.stageById(id)?.name ?? id;
+const goalText = (g) => (g.stage ? `${g.title}: get ${g.stars}★ on ${stageName(g.stage)}.` : `${g.title}: ${g.text.toLowerCase()}.`);
+
+// ---- the cards ----
+const stageCard = (st) => card(`s-${st.id}`, `<h3>${esc(st.icon)} ${esc(st.name)}</h3>`, `<dl>${row("On it", STAGE_LINES[st.id])}${row("Before", "Only the sky color changed.")}</dl>`, "two");
+const bannerCard = (f) => { const old = OLDB.has(f.id);
+  return card(`b-${f.id}`, `<img class="pic tile" src="${esc(f.img)}" alt=""><h3>${esc(f.icon)} ${esc(f.name)}</h3><span class="pill ${old ? "old" : "new"}">${old ? "Yours" : "New"}</span>`,
+    `<dl>${row("Brings", BRINGS[f.id])}${row("Earned", f.starter ? "Always yours: the starter." : f.season ? `${SEASON[f.id]} Otherwise: ${goalText(f.goal)}` : goalText(f.goal))}${old ? "" : row("Before", "Not in the game today.")}</dl>`); };
+const helperCard = (c) => card(`h-${c.id}`, `<img class="pic" src="img/chars/${esc(c.id)}.svg" alt=""><h3>${esc(c.name)}</h3>`,
+  `<dl>${row("Perk", c.blurb)}${row("Earned", c.opens ? `Get 3★ in ${stageName(c.opens.stage)}.` : "Always yours: the starter.")}</dl>`, "two");
+let FL = [], CR = [], ST = [];
+if (A) {
+  FL = A.F.FLAIR; CR = A.C.CREW; ST = A.S.STAGES;
+  $("stages").innerHTML = ST.map(stageCard).join("");
+  $("bold").innerHTML = FL.filter((f) => OLDB.has(f.id)).map(bannerCard).join("");
+  $("bnew").innerHTML = FL.filter((f) => !OLDB.has(f.id)).map(bannerCard).join("");
+  $("helpers").innerHTML = CR.map(helperCard).join("");
+}
+ALL = ["w-col", "w-help", "see", "same", ...ST.map((s) => `s-${s.id}`), ...FL.map((f) => `b-${f.id}`), ...CR.map((c) => `h-${c.id}`), "menu", ...IDEAS.map(([id]) => `i-${id}`)];
+
+function answers() {
+  const W = { good: "GOOD", change: "CHANGE", drop: "DROP", yes: "YES", later: "LATER", no: "NO" };
+  const line = (id, name) => `- ${name}: ${state.pick[id] ? W[state.pick[id]] : "(not chosen)"}${state.notes[id]?.trim() ? `\n    note: ${state.notes[id].trim()}` : ""}`;
+  return ["Procession review", "",
+    "Walking:", line("w-col", "The column"), line("w-help", "The sacristan / helper"), "",
+    "Seeing your helper:", line("see", "Starts beside the column, bigger, ring and gold arrow"), line("same", "Same people every round"), "",
+    "Stages (5):", ...ST.map((s) => line(`s-${s.id}`, s.name)), "",
+    "Banners (old 10):", ...FL.filter((f) => OLDB.has(f.id)).map((f) => line(`b-${f.id}`, f.name)), "",
+    "Banners (new 10):", ...FL.filter((f) => !OLDB.has(f.id)).map((f) => line(`b-${f.id}`, f.name)), "",
+    `Add any of these banners? ${state.add.length ? state.add.join(", ") : "(none picked)"}${state.notes.add?.trim() ? `\n    note: ${state.notes.add.trim()}` : ""}`, "",
+    "Helpers:", ...CR.map((c) => line(`h-${c.id}`, c.name)), "", line("menu", "Menu (WHO + BANNER cards)"), "",
+    "Ideas:", ...IDEAS.map(([id, t]) => line(`i-${id}`, t))].join("\n");
+}
+$("copy").addEventListener("click", async () => {
+  const text = answers(), out = $("out"), btn = $("copy");
+  out.value = text; out.classList.add("open");
+  try { await navigator.clipboard.writeText(text); btn.textContent = "Copied. Paste it to Claude"; } catch { out.select(); btn.textContent = "Select the text below and copy it"; }
+});
+
+// ---- the live road: ONE canvas; the game's own ticks, drawn by the game's own road.js ----
+const live = { ver: "after", stage: "town", flair: "classic", crew: "sacristan", runs: true, zoom: false, on: false, nonce: 0 };
+let run = null, laneStep = 0;
+const mulberry = (a) => () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+function stopRoad() {
+  if (!run) return;
+  cancelAnimationFrame(run.raf);
+  try { run.road.dispose(); } catch { /* fine */ }
+  try { const gl = run.canvas.getContext("webgl2") || run.canvas.getContext("webgl"); gl?.getExtension("WEBGL_lose_context")?.loseContext(); } catch { /* fine */ }
+  run.canvas.remove(); run = null;
+}
+const isNewBanner = () => !OLDB.has(live.flair);
+async function drawRoad() {
+  const token = ++live.nonce;
+  stopRoad();
+  if (!A || !live.on) return;
+  if (isNewBanner()) live.ver = "after";
+  const side = live.ver, X = await loadSide(side);
+  if (token !== live.nonce) return;
+  const { P, R, C, S, F } = X, canvas = document.createElement("canvas");
+  $("roadbox").prepend(canvas);
+  const stage = S.stageById(live.stage), crew = C.crewById(live.crew), g = P.newGame(stage, { crewId: crew.id, rng: mulberry(7) });
+  const flairId = F.flairById(live.flair).id;
+  const road = R.createRoad(canvas, { models: models[side], crewInfo: crew, flairId });
+  road.resize(); road.sync(g); laneStep = 3;
+  const r = { canvas, road, g, raf: 0, prev: performance.now(), helpAt: 0 };
+  run = r;
+  $("rwait").style.display = "none";
+  const frame = (now) => {
+    if (run !== r) return;
+    const dt = Math.min(0.08, (now - r.prev) / 1000); r.prev = now;
+    drive(r, X, dt);
+    P.tick(g, dt);
+    road.sync(g);
+    r.raf = requestAnimationFrame(frame);
+  };
+  r.raf = requestAnimationFrame(frame);
+  paintBar();
+}
+// What the player does, done for them (the game's own calls): keep the candles up and the round going, send the helper to the nearest
+// hazard (or let it stand), and let a hazard about to hit the column count as passed, so nothing shakes the picture while you look at feet.
+function drive(r, X, dt) {
+  const { P } = X, g = r.g, FRONT = P.FRONT_Z, SPAWN = P.SPAWN_Z;
+  g.candles = g.maxCandles; g.over = false;
+  if (!g.stage.endless && g.elapsed > g.stage.length - 10) g.elapsed = g.stage.length - 40;
+  for (const o of g.obs) if (!o.done && o.z + o.halfZ >= FRONT - 8) { o.done = true; o.pr = o.need; }
+  r.helpAt -= dt;
+  const c = g.crew;
+  if (!live.runs) { c.target = null; return; }
+  if (r.helpAt > 0 || c.target) return;
+  r.helpAt = 0.35;
+  let best = null, bd = 1e9;
+  for (const o of g.obs) {
+    if (o.done || o.boss || o.z < SPAWN + 22 || o.z > FRONT - 14) continue;
+    const d = Math.hypot(o.x - c.x, o.z - c.z);
+    if (d < bd) { bd = d; best = o; }
+  }
+  if (best) P.setTarget(g, best.x, best.z, P.MOVING_KINDS.has(best.kind) ? null : best.id);
+}
+function paintBar() {
+  const nb = isNewBanner();
+  $("v-before").disabled = nb;
+  $("v-before").setAttribute("aria-pressed", live.ver === "before"); $("v-after").setAttribute("aria-pressed", live.ver === "after");
+  $("b-helper").setAttribute("aria-pressed", live.runs); $("b-helper").textContent = live.runs ? "🏃 Helper runs" : "🧍 Helper stands";
+  $("b-zoom").setAttribute("aria-pressed", live.zoom);
+  document.querySelector("#livezone .stage").classList.toggle("zoomed", live.zoom);
+  const fl = FL.find((f) => f.id === live.flair), st = ST.find((s) => s.id === live.stage), cr = CR.find((c) => c.id === live.crew);
+  $("rtag").textContent = `${live.ver === "before" ? "Before" : "After"}: ${st?.name ?? ""} · ${fl?.short ?? ""} · ${cr?.short ?? ""}`;
+  $("rhint").textContent = nb ? "New banner: not in the game today, so there is no Before." : live.ver === "before" ? "Before: the game on main today. Only the sky and the cloth change." : "";
+  document.querySelectorAll("#livezone .card[data-id]").forEach((el) => el.classList.toggle("on", [`s-${live.stage}`, `b-${live.flair}`, `h-${live.crew}`].includes(el.dataset.id)));
+}
+const setVer = (v) => { live.ver = v; drawRoad(); };
+$("v-before").addEventListener("click", () => { if (!isNewBanner()) setVer("before"); });
+$("v-after").addEventListener("click", () => setVer("after"));
+$("b-lane").addEventListener("click", () => { if (!run) return; const seq = [0, 1, 2, 1]; laneStep = (laneStep + 1) % seq.length; run.g.procLane = seq[laneStep]; });
+$("b-helper").addEventListener("click", () => { live.runs = !live.runs; paintBar(); });
+$("b-zoom").addEventListener("click", () => { live.zoom = !live.zoom; paintBar(); setTimeout(() => run?.road.resize(), 50); });
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-show]");
+  if (!b) return;
+  const id = b.dataset.show;
+  if (id.startsWith("s-")) live.stage = id.slice(2);
+  else if (id.startsWith("b-")) live.flair = id.slice(2);
+  else if (id.startsWith("h-")) live.crew = id.slice(2);
+  else if (id === "see") { live.ver = "after"; live.runs = false; live.crew = "sacristan"; }
+  drawRoad();
+});
+addEventListener("resize", () => run?.road.resize());
+
+// the road exists only while its sections are on screen (one WebGL view, and phones lose contexts when there are too many)
+new IntersectionObserver((list) => {
+  const on = list.some((en) => en.isIntersecting);
+  if (live.on === on) return;
+  live.on = on; drawRoad();
+}).observe($("livezone"));
+
+fill(); if (A) paintBar();
+if (!A) { $("rwait").textContent = "The live road could not load here. The cards below still work."; }
+</script>
+</body>
+</html>

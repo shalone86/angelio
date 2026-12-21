@@ -48,24 +48,24 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,'Segoe 
 progress{width:100%;height:10px;accent-color:var(--gold);margin:8px 0 4px}
 #make-msg{font-weight:700;min-height:1.5em;margin:0}
 body.poster{padding:0;overflow:hidden}body.poster #stage{border-radius:0;box-shadow:none}body.poster .bar,body.poster #chips,body.poster #bigplay,body.poster #waitbar{display:none!important}
-body.export .preview-only,body.preview .export-only,body.app .preview-only,body.app .export-only,[hidden]{display:none!important}
+body.export .not-export,body.export .preview-only,body.preview .export-only,body.app .preview-only,body.app .export-only,[hidden]{display:none!important}
 </style>
 </head>
 <body class="app">
 <div id="stage">
   <button id="bigplay" type="button" aria-label="Play the lesson"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z" fill="currentColor"/></svg></button>
-  <div id="waitbar" hidden><span id="waittext">Waiting</span><button id="skip" type="button">Skip</button></div>
+  <div id="waitbar" hidden><span id="waittext">Waiting</span><button id="skip" type="button">Skip</button><button id="skipquiz" type="button" hidden>Skip quiz</button></div>
 </div>
 <div class="bar">
   <button id="play" class="btn" type="button">Play</button>
   <span id="time">0:00 / 0:00</span>
   <div class="track"><input id="scrub" type="range" min="0" step="0.01" value="0" aria-label="Lesson time"><div id="marks"></div></div>
+  <div class="seg not-export" role="group" aria-label="How it plays">
+    <button type="button" data-mode="play" aria-pressed="true" title="Answer the questions as you go">Play along</button>
+    <button type="button" data-mode="watch" aria-pressed="false" title="The questions answer themselves; a short quiz waits at the end">Just watch</button>
+  </div>
 </div>
 <div class="bar preview-only">
-  <div class="seg" role="group" aria-label="How it plays">
-    <button type="button" data-mode="play" aria-pressed="true">Child plays along</button>
-    <button type="button" data-mode="watch" aria-pressed="false">Watch straight through (like the video)</button>
-  </div>
   <button id="cc" class="tog" type="button" aria-pressed="true">Captions</button>
   <button id="tags" class="tog" type="button" aria-pressed="true">Stand-in labels</button>
 </div>
@@ -96,7 +96,7 @@ if (window.ResizeObserver && parent !== window) new ResizeObserver(() => {
 // Made by tools/lesson3d-sync.mjs from workshop/three/page.html: don't edit here. Loads the lesson file (?src=), then
 // three.js, the engine, the lesson's kits and the player, all from this app (so a saved trip plays it offline).
 (async () => {
-  const KITS = ["advent","believe","christmas-date","christmas","east","epiphany","jesse-tree","latin","philips-fast","theophany"];
+  const KITS = ["advent","after-christmas","believe","christmas-date","christmas","east","epiphany","jesse-tree","latin","midnight-mass","nicholas","philips-fast","places-bible","places-world","places","theophany"];
   const src = new URLSearchParams(location.search).get("src") || "";
   const fail = (m) => { const d = document.getElementById("err"); d.hidden = false; d.textContent = m; try { parent.postMessage({ three: "error", message: m }, location.origin); } catch (e) {} };
   if (!/^media\/[\w./-]+\.json$/.test(src) || src.includes("..")) return fail("This lesson can't be found.");

@@ -4,16 +4,20 @@
 # computer voice until he records.
 title: What Is Theophany?
 slug: what-is-theophany
-status: draft
+status: reviewed
 course: celebrate-3d
 number: 6
 watch_id: what-is-theophany-3d             # its own place in Watch & Sing; `replaces: what-is-theophany` would put it over the old video
 kits: [theophany, believe, east, advent, latin]   # the room and the icon (theophany), the Jordan (believe), the churches (east, advent)
 kicker: How We Celebrate · Theophany
-voice:
-  tts: kokoro
-  speaker: am_michael
-  say_as: { Theophany: θiˈɑːfəni }          # thee-AH-fuh-nee
+voice: { speaker: "qwen:storyteller", speed: 0.9 }   # the storyteller man (Dad teaches), as in What We Believe
+music: { song: holy-god, volume: 0.08 }              # Holy God, We Praise Thy Name: the feast shows us the Trinity
+thumb:
+  bg: ["#0f2f6b", "#1f5fae", "#4aa3df"]
+  cam: [0.10, 0.28, 1.0]
+  hero:
+    - { figure: jesus-idle, size: 1.08, pos: [-0.42, 0, 0], face: 0.3, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: john-baptist-idle, size: 1.08, pos: [0.42, 0, 0], face: -0.3, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a" } }
 
 images:
   theophany: { file: images/theophany.jpg, credit: "The Baptism of Christ, icon (late 19th century), Vetka Museum. Wikimedia Commons" }
@@ -25,7 +29,7 @@ stage:
     kid:    { body: child, figure: child-idle, mark: rug, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#ffffff", shoes: "#3a2a20" } }
     s1:     { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
     s2:     { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
-    priest: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair }, mark: priest-door, hidden: true, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
+    priest: { body: man-beard, figure: east-priest-sprinkle, recolor: { "#000011": hair }, mark: priest-out, hidden: true, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
   props:
     icon:     { kit: theophany-icon, mark: table, start: empty }     # built piece by piece in the build question
     picture:  { kit: picture-frame, mark: icon, image: theophany }
@@ -43,9 +47,15 @@ stage:
       set: byzantine-church
       cast:
         priest-ch: { body: man-beard, figure: east-priest-phelonion-idle, recolor: { "#000011": hair }, mark: priest-blessing, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#f4f1e8" } }
-        kid-ch:    { body: child, figure: child-idle, mark: kid-pray, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#ffffff", shoes: "#3a2a20" } }
-        mom-ch:    { body: woman, figure: woman-idle, mark: mom-pray, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
-        dad-ch:    { body: man-beard, figure: man-beard-idle, mark: dad-pray, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+        kid-ch:    { body: child, figure: child-idle, mark: row1-c, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#ffffff", shoes: "#3a2a20" } }
+        mom-ch:    { body: woman, figure: woman-idle, mark: row2-c, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        dad-ch:    { body: man-beard, figure: man-beard-idle, mark: row1-d, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+        # the parish, in neat rows (his rule: never scattered, never looking up)
+        gma-ch:   { body: grandmother, figure: grandmother-idle, mark: row1-b, look: { eyes: "#2a1a10", skin: "#e8c0a0", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        gpa-ch:   { body: grandfather, figure: grandfather-idle, mark: row1-a, look: { eyes: "#2a1a10", skin: "#e8c0a0", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        man-ch:   { body: man, figure: man-idle, mark: row2-d, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#4a4a5a", belt: "#2a2020", shoes: "#2a2020" } }
+        woman-ch: { body: woman, figure: woman-idle, mark: row2-a, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
+        girl-ch:  { body: child-girl, figure: child-girl-idle, mark: row2-b, look: { hair: "#1a1410", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#c04a7a", shoes: "#2a2020" } }
       props:
         stand:          { kit: blessing-table, mark: blessing-table }
         church-water:   { kit: water-blessing, mark: blessing-top }
@@ -87,7 +97,7 @@ sections:
     say: Theophany is a Greek word. It means God appears! At the river Jordan, God shows us who he is.
     cues:
       - { at: 0, go: home, camera: dad, dad: point }
-      - { at: At the river Jordan, camera: heaven, show: dove, light: window.dawn, kid: peek }
+      - { at: At the river Jordan, camera: heaven, show: dove, light: [window.dawn, dove.descend], kid: { pose: peek, head: up } }
 
   # 1. quiz
   - id: persons
@@ -97,7 +107,7 @@ sections:
     ask:
       choose: [One, Two, Three]
       answer: 3
-      recap: { say: "How many Persons of the Holy Trinity showed themselves at the Jordan?" }
+      recap: { say: "How many Persons of the Holy Trinity showed themselves at the Jordan? One, two, or three?", q: "How many Persons of the Holy Trinity showed themselves at the Jordan?" }
     cues:
       - { at: 0, camera: wide, dad: stand, kid: stand }
 
@@ -139,20 +149,21 @@ sections:
       On Theophany, the priest blesses water at church. He sings, At your baptism in the Jordan, O Lord, worship of the
       Trinity was revealed. Then he dips the cross into the water three times.
     cues:
-      - { at: 0, go: church, camera: blessing-wide, light: [church.candles, church-water.candles] }
-      - { at: sings, priest-ch: hold }
+      - { at: 0, go: church, camera: liturgy, light: [church.candles, church-water.candles], kid-ch: { head: nod }, mom-ch: { head: nod }, dad-ch: { head: nod } }
+      - { at: sings, camera: blessing-wide, priest-ch: hold }
       - { at: dips the cross, camera: blessing }
 
   # 3. tap: touch the thing in the scene
   - id: dip
-    say: Now you try! Tap the cross to dip it in the water.
+    say: Now you try! Tap the cross to pick it up. Then tap the water three times.
     ask:
-      tap: church-water.cross
-      q: Tap the cross to dip it in the water.
+      tap: [church-water.cross, church-water.bowl, church-water.bowl, church-water.bowl]   # his note: the cross, then the water three times
+      each: [{ light: church-water.lift }, { light: church-water.dip1 }, { light: church-water.dip2 }, { light: church-water.dip3 }]
+      q: Tap the cross, then tap the water three times.
       hint: 4
       auto: 1.6
-      hold: 5.4
-      then: { light: church-water.dip }
+      gap: 1.7
+      hold: 3.4
       recap:
         say: How many times is the cross dipped in the water? One time, three times, or ten times?
         choose: [{ text: One time, say: one time }, { text: Three times, say: three times }, { text: Ten times, say: ten times }]
@@ -166,7 +177,7 @@ sections:
       sprinkling it with holy water.
     cues:
       - { at: 0, camera: blessing }
-      - { at: Families, go: home, camera: wide, show: priest, priest: { walk: priest-bless } }
+      - { at: Families, go: home, camera: wide, show: priest, unlight: church-water.lift, priest: { walk: priest-mid } }
       - { at: sprinkling, camera: home, priest: wave, light: sprinkle.spray, dad: wave }
 
   # 4. teach: the child is the teacher
@@ -183,7 +194,7 @@ sections:
       write: board
       hold: 4.4
       then: { kid: reach, s1: wave, s2: wave }
-      recap: { say: "What is Theophany?" }
+      recap: { say: "What is Theophany? Jesus is baptized and God shows us the Trinity, Jesus is born in a stable, or Jesus rises from the dead?", q: "What is Theophany?" }
     cues:
       - { at: 0, camera: class, show: [s1, s2], kid: { walk: board-side }, dad: stand, priest: { walk: priest-out } }
       - { at: Which sentence, camera: board }

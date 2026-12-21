@@ -2,6 +2,7 @@
 // Pure data (no DOM); tested in test/writing.test.js.
 
 import { WRITE_LEVELS } from "./writing-write-data.js";
+import { UNIT_LEVELS } from "./writing-units-data.js";
 
 export const GRADES = [
   {
@@ -16,13 +17,13 @@ export const GRADES = [
   },
   {
     n: 3, title: "3rd Grade", emoji: "🦁",
-    blurb: "Topic and closing sentences, rewriting run-ons, transitions, facts vs. opinions, ordering paragraphs, and writing original sentences.",
-    levels: ["Building & rewriting paragraphs", "Transitions, order & writing your own"],
+    blurb: "Topic and closing sentences, rewriting run-ons, transitions, facts vs. opinions, ordering paragraphs, rhyming words, and writing original sentences.",
+    levels: ["Building & rewriting paragraphs", "Transitions, order, rhymes & writing your own"],
   },
   {
     n: 4, title: "4th Grade", emoji: "🏔️",
-    blurb: "Show don't tell, editing drafts in place, and writing your own short summaries.",
-    levels: ["Polish and summarize", "Write and edit on your own"],
+    blurb: "Show don't tell, editing drafts, personal stories, opinion paragraphs, poems, book reports, proofreading marks, and writing your own short summaries.",
+    levels: ["Polish, summarize, tell a story & give an opinion", "Poems, book reports, proofreading & writing on your own"],
   },
   {
     n: 5, title: "5th Grade", emoji: "🚀",
@@ -37,8 +38,8 @@ const BASE_LEVELS = [
   // ════════════════════════════════════════════════════════════════
   {
     id: "g1-complete", grade: 1, level: 1, kind: "choose", title: "Complete Sentence?", emoji: "🧩",
-    teach: "A <b>complete sentence</b> tells <b>who or what</b> and <b>what happened</b>, starts with a capital, and ends with a mark.",
-    say: "A complete sentence has two parts: who or what it is about, and what happened. The brown dog barked is complete. Ran down the street needs a who!",
+    teach: "A <b>complete sentence</b> tells <b>who or what</b> and <b>what happened</b>, starts with a capital, and ends with a mark. The who or what is the <b>naming part</b>; what happened is the <b>action part</b>.",
+    say: "A complete sentence has two parts: who or what it is about, and what happened. The who or what is called the naming part. What happened is called the action part. The brown dog barked is complete. Ran down the street needs a who!",
     example: `<div class="ex-stack"><div class="ex-chip good lesson-focus">✓ The brown dog barked.</div><div class="ex-chip warn lesson-focus">✗ Ran down the street.</div></div>`,
     items: [
       {
@@ -557,8 +558,8 @@ const BASE_LEVELS = [
   // ════════════════════════════════════════════════════════════════
   {
     id: "g2-expand", grade: 2, level: 1, kind: "choose", title: "Stretch the Sentence", emoji: "📏",
-    teach: "Stretch a short sentence by answering <b>where</b>, <b>when</b>, or <b>how</b>—without turning it into a run-on.",
-    say: "You can stretch a short sentence by telling where, when, or how something happened. Pick the clearest stretched sentence!",
+    teach: "Stretch a short sentence by answering <b>where</b>, <b>when</b>, or <b>how</b>—without turning it into a run-on. A <b>run-on</b> is two sentences squished together; a <b>fragment</b> is a sentence with a part missing.",
+    say: "You can stretch a short sentence by telling where, when, or how something happened. But don't make a run-on, which is two sentences squished together, or a fragment, which is a sentence with a part missing. Pick the clearest stretched sentence!",
     example: `<div class="ex-stack"><div class="ex-chip">The rabbit hopped.</div><div class="ex-chip good lesson-focus">📏 The brown rabbit hopped into the garden at dawn.</div></div>`,
     items: [
       {
@@ -2120,8 +2121,8 @@ const BASE_LEVELS = [
   },
   {
     id: "g4-revise", grade: 4, level: 1, kind: "choose", title: "Be the Editor", emoji: "🔎",
-    teach: "Good editors check every draft for <b>repeated words</b>, <b>off-topic lines</b>, <b>fragments</b>, and <b>run-ons</b> so every sentence earns its spot.",
-    say: "Put on your editor glasses! Read each short draft, find the sentence with a problem, and pick the best way to revise it.",
+    teach: "Good editors check every draft for <b>repeated words</b>, <b>off-topic lines</b>, <b>fragments</b>, and <b>run-ons</b> so every sentence earns its spot. A <b>fragment</b> is missing a part, like the <b>subject</b> (who or what). A <b>run-on</b> squishes two sentences together. A <b>comma splice</b> joins two sentences with only a comma.",
+    say: "Put on your editor glasses! A fragment is a sentence missing a part, like the subject, which is who or what. A run-on squishes two sentences together. A comma splice joins two sentences with only a comma. Read each short draft, find the sentence with a problem, and pick the best way to revise it.",
     example: `<div class="ex-stack"><div class="ex-chip warn">Draft: The dog was huge. The dog was very big.</div><div class="ex-chip good lesson-focus">🔎 Revision: The huge hound towered over the fence.</div></div>`,
     items: [
       {
@@ -2765,8 +2766,8 @@ const BASE_LEVELS = [
   },
   {
     id: "g5-dialogue", grade: 5, level: 2, kind: "choose", title: "Let Them Talk", emoji: "💬",
-    teach: "In a story, <b>dialogue</b> lets characters speak for themselves. Their words can <b>show</b> how they feel, so the narrator doesn't have to tell.",
-    say: "Read what the narrator tells. Then pick the line where the character's own words show the same feeling.",
+    teach: "In a story, <b>dialogue</b> lets characters speak for themselves. Their words can <b>show</b> how they feel, so the narrator doesn't have to tell. The <b>narrator</b> is the voice telling the story.",
+    say: "The narrator is the voice telling the story. Read what the narrator tells. Then pick the line where the character's own words show the same feeling.",
     example: `<div class="ex-stack"><div class="ex-chip warn">Telling: Mia was upset.</div><div class="ex-chip good lesson-focus">“You ate the last cookie?” Mia cried.</div></div>`,
     items: [
       {
@@ -3005,5 +3006,6 @@ const BASE_LEVELS = [
 const byBucket = (list, g, lv) => list.filter((l) => l.grade === g && l.level === lv);
 export const LEVELS = GRADES.flatMap((g) => [1, 2].flatMap((lv) => [
   ...byBucket(BASE_LEVELS, g.n, lv),
+  ...byBucket(UNIT_LEVELS, g.n, lv),
   ...byBucket(WRITE_LEVELS, g.n, lv),
 ]));

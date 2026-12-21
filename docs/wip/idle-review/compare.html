@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today or new: one lesson, both ways</title>
+<meta name="claude:search" content="A before and after page for a kids' 3D voxel lesson about Advent. One switch at the top flips the same lesson, at the same moment, between two versions of how the blocky people stand still: as they are today, or with breathing, small fidgets and hair that swings added to their bob. Below, a choice of which to keep and a notes box, with a button that copies the answer as text. Also called an A/B comparison or animation review.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #171a17; --card: #20251f; --ink: #f1ecdd; --muted: #a9a48f; --line: #363c33; --leaf: #7fd08f; --leaf-soft: #23382a; --honey: #f0bb55;
+  --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif; --body: "Nunito", system-ui, sans-serif; color-scheme: dark; }
+* { box-sizing: border-box; } html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.45 var(--body); }
+main { max-width: 980px; margin: 0 auto; padding: 0 12px 40px; display: grid; gap: 12px; }
+h1 { font: 800 1.5rem/1.15 var(--display); margin: 0; padding-top: 14px; }
+p { margin: 0; } .lede { color: var(--muted); }
+.top { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 99px; overflow: hidden; background: var(--card); }
+.seg button { font: 800 1rem var(--display); color: var(--ink); background: transparent; border: 0; padding: 9px 18px; cursor: pointer; min-height: 44px; }
+.seg button[aria-pressed="true"] { background: var(--leaf); color: var(--bg); }
+.hint { color: var(--muted); font-size: .9rem; }
+.frames { position: relative; width: 100%; height: min(72vh, 640px); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+.frames iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; visibility: hidden; }
+.frames iframe.on { visibility: visible; }
+.card { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 14px; display: grid; gap: 8px; }
+.card h2 { font: 800 1.1rem var(--display); margin: 0; }
+.pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.pick label { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); border-radius: 12px; padding: 7px 11px; cursor: pointer; font-weight: 700; min-height: 40px; }
+.pick label:has(input:checked) { border-color: var(--leaf); background: var(--leaf-soft); }
+textarea { width: 100%; min-height: 44px; border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 10px; font: 400 1rem var(--body); color: var(--ink); background: var(--bg); resize: vertical; }
+.copy { font: 800 .95rem var(--display); background: var(--leaf); color: var(--bg); border: 0; border-radius: 99px; padding: 9px 18px; cursor: pointer; justify-self: start; }
+#out { display: none; min-height: 90px; font: 400 .85rem ui-monospace, Menlo, monospace; } #out.open { display: block; }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Today or new: What Is Advent?, both ways</h1>
+  <p class="lede">Press play, then flip the switch: the lesson carries on from the same moment in the other version.</p>
+  <div class="top">
+    <span class="seg" role="group" aria-label="Version"><button type="button" id="b-before" aria-pressed="false">Today</button><button type="button" id="b-after" aria-pressed="true">New</button></span>
+    <span class="hint" id="hint">New: your bob, plus breathing, a lean, a rare glance and hair that swings.</span>
+  </div>
+  <div class="frames"><iframe id="f-before" src="before.html" title="The lesson as it is today"></iframe><iframe id="f-after" class="on" src="after.html" title="The lesson with the new fidgets and hair"></iframe></div>
+  <article class="card">
+    <h2>Keep the new one?</h2>
+    <div class="pick">
+      <label><input type="radio" name="pick" id="r-breathe" value="Yes"> Yes</label>
+      <label><input type="radio" name="pick" id="r-bob" value="No, as today"> No, as today</label>
+      <label><input type="radio" name="pick" id="r-both" value="Yes, with changes"> Yes, with changes</label>
+    </div>
+    <textarea id="notes" placeholder="Notes" aria-label="Notes"></textarea>
+    <button type="button" class="copy" id="copy">Copy my answer</button>
+    <textarea id="out" readonly aria-label="Your answer"></textarea>
+  </article>
+</main>
+<script>
+const F = { before: document.getElementById("f-before"), after: document.getElementById("f-after") };
+const HINT = { before: "Today: the lesson as it is on the site.", after: "New: your bob, plus breathing, a lean, a rare glance and hair that swings." };
+let cur = "after";
+const doc = (k) => { try { return F[k].contentDocument; } catch (e) { return null; } }, player = (k) => { try { return F[k].contentWindow.LessonPlayer; } catch (e) { return null; } };
+// both play "Just watch" (the questions answer themselves), so they stay the same lesson at the same time
+for (const k of ["before", "after"]) F[k].addEventListener("load", () => { const b = doc(k)?.querySelector('[data-mode="watch"]'); if (b) b.click(); });
+function flip(to) {
+  if (to === cur) return;
+  const a = doc(cur), b = doc(to), pa = player(cur);
+  const t = pa ? pa.t : 0, was = !!a && /pause/i.test(a.getElementById("play")?.textContent || "");
+  if (pa) pa.pause();
+  const s = b?.getElementById("scrub"); if (s) { s.value = t.toFixed(2); s.dispatchEvent(new Event("input", { bubbles: true })); }
+  if (was) b?.getElementById("play")?.click();
+  F[cur].classList.remove("on"); F[to].classList.add("on"); cur = to;
+  document.getElementById("b-before").setAttribute("aria-pressed", to === "before"); document.getElementById("b-after").setAttribute("aria-pressed", to === "after");
+  document.getElementById("hint").textContent = HINT[to];
+}
+document.getElementById("b-before").addEventListener("click", () => flip("before"));
+document.getElementById("b-after").addEventListener("click", () => flip("after"));
+document.getElementById("copy").addEventListener("click", async () => {
+  const p = document.querySelector('input[name="pick"]:checked'), n = document.getElementById("notes").value.trim(), out = document.getElementById("out"), btn = document.getElementById("copy");
+  const text = `Today or new: ${p ? p.value : "(no answer)"}${n ? " — " + n : ""}`;
+  out.value = text; out.classList.add("open");
+  try { await navigator.clipboard.writeText(text); btn.textContent = "Copied. Paste it to Claude"; } catch { out.select(); btn.textContent = "Select the text below and copy it"; }
+});
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
