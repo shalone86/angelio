@@ -101,7 +101,10 @@ export const TYPES = ["blocks", "toExpanded", "fromExpanded", "toWords", "fromWo
  */
 export const SENSE_LEVELS = [
   { id: "sense-2", grade: 1, places: 2, title: "Tens & Ones", emoji: "🐸", chips: [1, 0] },
+  { id: "sense-cmp2", grade: 1, kind: "compare", digits: [2, 2], title: "Greater & Less", emoji: "🐢", chips: [1, 0] },
   { id: "sense-3", grade: 2, places: 3, title: "Hundreds", emoji: "🦊", chips: [2, 1, 0] },
+  { id: "sense-cmp3", grade: 2, kind: "compare", digits: [3, 3], title: "Greater & Less: Hundreds", emoji: "🦉", chips: [2, 1, 0] },
+  { id: "sense-evenodd", grade: 2, kind: "evenodd", title: "Even & Odd", emoji: "👟", chips: [0] },
   { id: "sense-4", grade: 3, places: 4, title: "Thousands", emoji: "🐳", chips: [3, 2, 1, 0] },
   { id: "sense-6", grade: 4, places: [5, 6], title: "Big Numbers", emoji: "🚀", chips: [5, 4, 3] },
   { id: "sense-cmp", grade: 4, kind: "compare", title: "Compare & Order", emoji: "🐊", chips: [5, 4, 3] },
