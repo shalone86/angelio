@@ -30,6 +30,8 @@ import { playRun, runLines } from "./play.js";
 import { loadPortraits } from "./portraits.js";
 import { towerItems, bellItems, previewTower, previewBells } from "./styles.js"; // "Your tower" and "Your bells" (the looks)
 import * as A from "./audio.js";
+import { lockPageZoom } from "./kit/no-zoom.js";
+lockPageZoom({ active: () => document.body.classList.contains("bell-game") }); // a pinch during play never zooms the whole page (kit/no-zoom.js)
 
 const app = document.getElementById("app");
 // The voice in play: one line at a time (voice.js). Leaving a screen drops what's still waiting to be said.

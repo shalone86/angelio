@@ -21,6 +21,9 @@ const syncSoon = () => import("/js/sync.js").then((m) => m.noteChange()).catch((
 if (!new URLSearchParams(location.search).has("demo")) import("/js/sync.js").then((m) => m.startAutoSync()).catch(() => {});
 import { loadModels, createDioramaScene, renderThumbnails, createSpotlight, createBaseSpotlight } from "./scene.js";
 import { initGamepad, registerGamepadHandler } from "/js/gamepad.js";
+import { lockPageZoom } from "/js/no-zoom.js";
+
+lockPageZoom(); // a pinch zooms the diorama, never the whole page (his 3-year-old got stuck zoomed in, Dec 21, 2026)
 
 initGamepad();
 registerGamepadHandler((cur, prev) => {
