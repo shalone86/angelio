@@ -604,17 +604,21 @@ def lying(maker):
 WING, WING_EDGE = "#fbf8ee", "#e6d39a"
 
 
-def angel_idle():
+def angel_idle(pose=None):
     """His woman in a white robe with a gold sash, and two wings behind the shoulders (shifted 1 to the right to make
-    room for the left wing)."""
+    room for the left wing). pose: one of his own prayer poses, or "together" (hands joined on the chest) from
+    PRAYER_POSES (his note, Dec 20, 2026: angels keep their hands in prayer)."""
     head_b, kids, pal, woman = read("woman-idle")
+    if pose: woman = pray(woman, pose) if pose in PRAYER_POSES else his_pray(woman, pose)
     out = []
     for f in woman:
         v = {(x + 1, y, z): (SURPLICE if c in (DRESS, SHOES) else GOLD if c == BELT else c) for x, y, z, c in f if c != INSIDE}
+        ex = [x for (x, _, _), c in v.items() if c == "#0066ff"]
+        off = (min(ex) + max(ex)) // 2 - 4                      # a pose with the arms out moves the body over: the wings follow it
         shape = {6: (0, 1), 5: (0, 1, 2), 4: (0, 1, 2), 3: (1, 2), 2: (1,)}
         for z, xs in shape.items():
             for x in xs:
-                for wx in (x, 8 - x):
+                for wx in (x + off, 8 - x + off):
                     v[(wx, 6, z)] = WING_EDGE if x == 0 or z == 2 else WING
         out.append([(*k, c) for k, c in v.items()])
     return head_b, kids, pal, out
@@ -1920,6 +1924,22 @@ def his_pray(frames, pose):
     return [[(x - min(lo, 0), y - min(ly, 0), z, c) for x, y, z, c in f] for f in out]
 
 
+def stand_pray(made):
+    """Standing with the joined hands of his own prayer frame (frame 5 of <body>-poses, which kneels): his standing
+    frame, its arms taken off, and the sleeves and joined hands of his prayer frame put on at the same height under the
+    head (his ask, Dec 20, 2026). made: a maker's result over all 12 pose frames."""
+    h, k, p, f = made
+    kn = f[4]
+    t4 = max(z for _, _, z, _ in kn)
+    two = []
+    for stand in f[:2]:                                    # his two idle frames, so she still bobs while she prays (his note)
+        t0 = max(z for _, _, z, _ in stand)
+        v = {(x, y, z): c for x, y, z, c in stand if not (x in (1, 5) and y == 3 and z <= t0 - 4)}
+        v.update({(x, y, z + t0 - t4): c for x, y, z, c in kn if y <= 2 and z == t4 - 4})
+        two.append([(*key, c) for key, c in v.items()])
+    return h, k, p, [two[i % 2] for i in range(len(f))]
+
+
 def kneel_pray(body, pose):
     """Kneeling with the arms of one of his standing prayer poses (his picks, Dec 20, 2026): his own kneel frame (frame
     5 of <body>-poses), its joined hands and forearms taken off the chest, and what his man-pray pose changed from his
@@ -2189,12 +2209,15 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           **{f"magi-young-{pose}": (lambda pose=pose: with_hat(lambda: monk_free(f"man-{pose}"), "crown-green")) for pose in ("walk", "kneel")},
           "augustine-idle": augustine_idle, "east-priest-sprinkle": east_priest_sprinkle, "priest-mass-orans": priest_mass_orans, "isaiah-idle": isaiah_idle, "zechariah-idle": zechariah_idle,
           "elizabeth-idle": elizabeth_idle, "john-baptist-idle": john_baptist_idle, "gabriel-idle": gabriel_idle,
-          "angel-halo-idle": lambda: with_hat(angel_idle, "halo"), "baby-idle": baby_idle, "baby-lying-idle": baby_lying_idle, "angel-idle": angel_idle,
+          "angel-halo-idle": lambda: with_hat(angel_idle, "halo"), "mary-pray": lambda: stand_pray(mary_idle("poses")),
+          "gabriel-orans": lambda: with_hat(lambda: angel_idle("out"), "halo"),  # "orans" to him is his own arms-straight-out pose (Dec 20)
+          "angel-halo-pray": lambda: with_hat(lambda: angel_idle("together"), "halo"), "baby-idle": baby_idle, "baby-lying-idle": baby_lying_idle, "angel-idle": angel_idle,
           "pope-triregnum-idle": lambda: with_hat(lambda: recolor_top("priest-mass-idle", pallium), "triregnum"),
           "magi-bearded-idle": lambda: with_hat(lambda: monk_free("man-beard-idle"), "crown-blue"),
           "magi-young-idle": lambda: with_hat(lambda: monk_free("man-idle"), "crown-green"),
           "mary-holding-baby-idle": lambda: holding_baby(mary_idle, "#2a4f8f"),
           "elizabeth-holding-baby-idle": lambda: holding_baby(elizabeth_idle, "#6e3f63"),
+          "child-asleep": lambda: lying(lambda: read("child-idle")), "child-girl-asleep": lambda: lying(lambda: read("child-girl-idle")),   # his sleeper rule, for a bedroom
           "joseph-asleep": lambda: lying(joseph_idle), "mary-asleep": lambda: lying(mary_idle),
           "jesus-risen-idle": jesus_risen_idle, "jesus-crucified": lambda: crucified("man-beard-idle", blood=True, halo=True),
           **{f"{b}-kneel-{p}": (lambda b=b, p=p: kneel_pray(b, p)) for b in ("man", "man-beard", "woman", "child") for p in HIS_PRAYER},
