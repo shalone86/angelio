@@ -1,7 +1,10 @@
 # Sing: the hymn Songbook as a shelf in Watch & Sing (ideas, WIP)
 
-**Status (Dec 21, 2026):** idea session only, nothing built. His three picks are below.
-**Next step:** sketch Learn mode on one Slavonic hymn (Boh predvičnyj or Holy God) and show him.
+**Status (Dec 21, 2026):** "Repeat a line" is built in Bell Tower's Songbook, on branch `claude/fervent-hawking-nq55l8`
+(not merged, not live). Tap a line: it plays at Slow, again and again; tap it again to sing on. Nothing else built.
+**Next step:** he tries it and says merge; then the "Sing" door in Watch & Sing, then recording family voices in the Studio.
+
+![Repeating a Slavonic line](../img/songbook-repeat-line.png)
 
 ## Why
 
