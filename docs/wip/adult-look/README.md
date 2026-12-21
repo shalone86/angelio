@@ -188,7 +188,8 @@ Fast check without the studio: `node tryout/pose-shot.cjs out.png "light=flat&po
 
 The Confession lesson (section 9) needs none of these steps: start the studio and open
 `http://localhost:5178/three?id=grown-ups-3d/01-confession`. Its clip: `sh tryout/lesson-film.sh <out>
-grown-ups-3d/01-confession confession 0-26 114.8-131 146-164 184-195 277-298 325.5-339.4` (about 20 minutes). Its
+grown-ups-3d/01-confession confession 0-26 114.8-131 146-164 184-195 277-298 325.5-339.4` (about 20 minutes), then
+`python3 tryout/cast-sheet.py <out>/frames 8 confession.jpg "2.5:He walks up the aisle" …` for the stills. Its
 checks: `node tryout/collide.cjs grown-ups-3d/01-confession` (nobody inside anything) and `node tryout/card-check.cjs`
 (no face under a card). Its script page: `node tryout/script-page.cjs`.
 
