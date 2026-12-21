@@ -2,7 +2,7 @@
 
 **Status (Dec 21, 2026):** "Repeat a line" is live in Bell Tower's Songbook (PR 58). Hymns in Watch & Sing are built on branch
 `claude/fervent-hawking-nq55l8` (not merged, not live): a **Hymn of the day** card and a **Hymns** row below Songs.
-**Next step:** the AI singing try-out once his Mac is connected.
+**Next step:** he listens to the first AI-sung clip (`docs/wip/sing-tryout/holy-verse1-chiaki.m4a`) and says whether the voice is good enough.
 
 | Hymn of the day | Hymns row, below Songs | Repeat a line (live) |
 |---|---|---|
@@ -25,13 +25,29 @@ One button in the sing-along steps through them and remembers the last:
 | ![Color notes](../img/songbook-look-color-notes.png) | ![Black notes](../img/songbook-look-notes.png) | ![As in the book](../img/songbook-look-book.png) |
 
 - **Does:** a real five-line staff with a treble clef; note shapes show the length (eighth, quarter, half, whole, dotted).
+- **One syllable under each note (his rule, Dec 21):** the ribbon shows "Ho-" then "ly," each under its own note and lit with
+  it, never the whole word under the first note; a held note shows a line (—). On the branch, not live. The verse text
+  below the ribbon still shows whole words.
 - **Doesn't:** show rests, bar lines or a time signature (the hymn data has no measures), or join eighth notes with a beam.
 - **Looks 3 and 4 are always in C:** do sits on the line under the staff for every hymn, no sharps or flats.
 - **As in the book:** notes, sharps or flats, and the sound move to the key the source prints (`key` on the hymn in hymns.js,
   taken from the source noted there, never guessed). 16 hymns have it. Five don't, so the button skips it for them: Brother
   Guido's Notes, Joyful Joyful, Joy to the World, Praise God from Whom, Silent Night. To add one: its key from a public-domain score.
 - **AI singing try-out (his picks, Dec 21):** Holy, Holy, Holy (English, one verse), with a free singing tool, on his Mac.
-  Waiting: no folder of his Mac was shared with the session (Claude desktop app: Settings, Claude Code, Remote Control).
+  Verse 1 is ready as a MIDI file with the words on the notes: `docs/wip/sing-tryout/holy-verse1.mid`, made by
+  `node tools/sing-midi.mjs holy-full <out.mid>` (any hymn id; it sounds in the hymn's printed key).
+  Tried on his Mac, Dec 21: VOCALOID6 (his pick) is there only as a plug-in for Logic Pro, and it has **no voice installed**
+  ("No voice has been installed"), so it can't sing yet. No clip made. Either he installs a VOCALOID6 voice, or try a free
+  program (OpenUtau or Synthesizer V Basic).
+  His pick after that: OpenUtau (free). Installed Dec 21: OpenUtau 0.1.576 in Applications, and the free CHiAKi v1.8.2
+  voice (huggingface.co/chiakic/chiaki-diffsinger) in `~/Library/OpenUtau/Singers/Chiaki`. Its terms, read Dec 21: works may
+  be published in a free app, with a credit to CHiAKi as the singing voice (a credit names the voice: weigh it against
+  "no notes about AI on the site").
+  **First clip made, Dec 21:** `docs/wip/sing-tryout/holy-verse1-chiaki.m4a` (46 s, verse 1, in D). How: `node tools/sing-midi.mjs
+  holy-full <out.mid> --openutau`, then in OpenUtau: File, Open the .mid; singer CHiAKi; phonemizer "DIFFS EN"; File, Export
+  Audio, Mixdown To Wav File. Nothing tuned: default settings. He hasn't heard it yet. A speech-to-text model got about
+  half the words from it (it heard "Holy, holy, holy", "in the morning our song shall", "mighty God", "blessed"; it missed
+  "Lord God Almighty", "rise to Thee", "merciful", "three Persons", "Trinity"): such models do badly on singing, so his ear decides.
   Before using a voice: read its terms for use in a free app. Slavonic: try AI too; real voices only if it says the words wrong. Bell Tower's "no AI voices" line is gone
   (his rule, Dec 21: AI wherever it does the job, no notes about AI on the site; see CLAUDE.md).
 

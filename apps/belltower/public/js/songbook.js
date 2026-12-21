@@ -1,7 +1,7 @@
 // Bell Tower's Songbook: pure sing-along mode (notes and words scroll across together with no score or misses).
 // The words are what kids sing: the note pills are plain colors, with do-re-mi only when "do re mi" is switched on.
 // It sings every verse (hymns.js versesOf), in English or another language the hymn comes in.
-import { HYMNS, notesOf, wordsOf, versesOf, languagesOf, LANG_NAMES } from "./hymns.js";
+import { HYMNS, notesOf, wordsOf, syllables, versesOf, languagesOf, LANG_NAMES } from "./hymns.js";
 import { colorOf, nameOf, staffPos } from "./notes.js";
 import * as A from "./audio.js";
 
@@ -77,6 +77,23 @@ export const singableHymns = () => HYMNS.filter((h) => hasWords(h)
 /** Beats of quiet between two verses. */
 export const VERSE_GAP = 2;
 
+/** What a held note shows under it: the syllable before is stretched over this note too. */
+export const HOLD = "—";
+/**
+ * What to show under each note of a line, so a kid sees which part of a word goes on which note (his rule, Dec 21, 2026):
+ * "Je-" then "sus", never "Jesus" under the first note alone. A syllable with more of its word to come ends in "-";
+ * a held note shows HOLD. null for a line that lights up whole (no words on its notes).
+ */
+export function noteWords(line) {
+  const syl = syllables(line);
+  if (!syl) return null;
+  return syl.map((s, i) => {
+    if (s.syl === null) return HOLD;
+    const more = syl.slice(i + 1).some((o) => o.word === s.word && o.syl !== null);
+    return more ? `${s.syl}-` : s.syl;
+  });
+}
+
 /** Flatten a hymn (every verse, in one language) into a monotonic timeline of notes aligned with their lyric words. */
 export function buildTrack(hymn, speed = 0.78, lang = "en") {
   const bpm = Math.max(30, Number(hymn?.bpm) || 80);
@@ -86,6 +103,7 @@ export function buildTrack(hymn, speed = 0.78, lang = "en") {
   const lines = verses.flat();
   const notes = notesOf({ ...hymn, lines });
   const words = lines.map((l) => wordsOf(l));
+  const under = lines.map((l) => noteWords(l));
   const events = [];
   let t = 0;
   let lastWordKey = "";
@@ -109,6 +127,8 @@ export function buildTrack(hymn, speed = 0.78, lang = "en") {
       wordIdx,
       text: wordIdx >= 0 ? lineWords[wordIdx].text : "",
       isWordStart,
+      // Under the note on the ribbon: its own syllable, or the whole line's text once where the line lights up whole.
+      syl: n.d == null ? "" : under[n.line] ? under[n.line][n.at] ?? "" : isWordStart && wordIdx >= 0 ? lineWords[wordIdx].text : "",
       pitchPos: n.d == null ? null : staffPos(n.d),
       color: n.d == null ? null : colorOf(n.d),
       name: n.d == null ? "" : nameOf(n.d),
@@ -300,14 +320,16 @@ export function mountSongbook(app, hymnId = "") {
         laneEl.append(dot);
         noteEls.push({ idx: ev.idx, el: dot, t0: ev.t0, t1: ev.t1 });
       }
-      if (ev.isWordStart && ev.text) {
+      if (ev.syl) {
+        // One syllable under each note. It lights with its own note; a line that lights up whole keeps its one label.
         const wEl = document.createElement("span");
-        wEl.className = "sing-rword";
+        wEl.className = ev.syl === HOLD ? "sing-rword hold" : "sing-rword";
         wEl.style.left = `${ev.t0 * PX_PER_SEC}px`;
         wEl.dataset.key = `${ev.line}-${ev.wordIdx}`;
-        wEl.textContent = ev.text;
+        wEl.textContent = ev.syl;
         laneEl.append(wEl);
-        ribbonWordEls.push({ key: `${ev.line}-${ev.wordIdx}`, el: wEl });
+        const whole = !track.words[ev.line]?.[ev.wordIdx] || track.words[ev.line][ev.wordIdx].to === Infinity;
+        ribbonWordEls.push({ key: whole ? `${ev.line}-${ev.wordIdx}` : `n${ev.idx}`, el: wEl });
       }
     }
   };
@@ -319,6 +341,7 @@ export function mountSongbook(app, hymnId = "") {
     const playX = (ribbonEl.clientWidth || 360) * 0.24;
     laneEl.style.transform = `translate3d(${playX - now * PX_PER_SEC}px, 0, 0)`;
     let activeKey = "";
+    let activeNote = "";
     let verse = 0;
     for (const ev of track.events) { if (ev.t0 > now) break; verse = ev.verse; }
     if (verse !== shownVerse) {
@@ -334,10 +357,11 @@ export function mountSongbook(app, hymnId = "") {
       if (on) {
         const ev = track.events[n.idx];
         if (ev.wordIdx >= 0) activeKey = `${ev.line}-${ev.wordIdx}`;
+        activeNote = `n${ev.idx}`;
       }
     }
     for (const s of lyricSpans) s.classList.toggle("on", s.dataset.lw === activeKey);
-    for (const rw of ribbonWordEls) rw.el.classList.toggle("on", rw.key === activeKey);
+    for (const rw of ribbonWordEls) rw.el.classList.toggle("on", rw.key === activeKey || rw.key === activeNote);
   };
 
   const scheduleNotes = () => {
