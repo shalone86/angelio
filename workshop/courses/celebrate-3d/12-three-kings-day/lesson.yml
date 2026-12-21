@@ -1,0 +1,318 @@
+# How We Celebrate Three Kings Day: a 3D click-along (three/README.md), made Dec 21, 2026 from the checklist entry
+# `how-we-celebrate-three-kings-day` (his ask: for the Christmas section, its own short video). His picks, Dec 21: four
+# customs (the shoes with hay for the camels, the kings' parade, the king cake, the star singers), Latin customs only
+# (Theophany has its own lesson). What Is Epiphany? already tells the story of the magi; this one is how families keep the
+# day. The prayer corner (with its front door) is home base; cut-aways: the town street on the evening of January 5 (the
+# parade) and by day (the star singers). No intro or outro; computer voice until he records.
+title: How We Celebrate Three Kings Day
+slug: how-we-celebrate-three-kings-day
+status: reviewed
+course: celebrate-3d
+number: 12
+watch_id: how-we-celebrate-three-kings-day-3d
+seasons: [christmas]
+kits: [christmas, epiphany, nicholas, town, three-kings]   # the star (christmas), the room and door board (epiphany), the shoes (nicholas), the houses (town), the cake and street (three-kings)
+kicker: How We Celebrate · Christmas
+voice: { speaker: "qwen:presenter-woman" }   # the Warm woman
+music: { song: we-three-kings-bossa, volume: 0.08 }
+thumb:
+  bg: ["#25134d", "#512687", "#9a5d1c"]
+  cam: [0.3, 0.22, 1.0]
+  lower: 90      # his note, Dec 21: the three kings lower
+  hero:
+    - { figure: magi-old-idle, pos: [-0.82, 0, 0.0], face: 0.12, size: 1.08, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#e2b085", shirt: "#8f1d2c", shoes: "#4a2c1a" } }
+    - { figure: magi-bearded-idle, pos: [0, 0, 0.14], face: -0.12, size: 1.12, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#a8744a", shirt: "#1f4a9a", shoes: "#3b2314" } }
+    - { figure: magi-young-idle, pos: [0.82, 0, 0.02], face: -0.32, size: 1.08, look: { hair: "#1a1010", eyes: "#2a1a10", skin: "#6a4028", shirt: "#1d6b3b", shoes: "#3b2314" } }
+
+images:
+  magi: { file: images/adoration-of-the-magi.jpg, credit: "The Adoration of the Magi, icon by Emmanuel Tzanes (1667). Wikimedia Commons" }
+
+stage:
+  set: kings-corner          # the Epiphany prayer corner, with a place for the cake on the table
+  cast:                       # his characters (`figure:`), dressed with `look`
+    dad: { body: woman, figure: woman-idle, mark: lectern-side, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#f0c69a", dress: "#2f6a5a", belt: "#3a2a20", shoes: "#3a2a20" } }   # a woman teaches this one (the cue name stays dad)
+    kid: { body: child, figure: child-idle, mark: rug, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878", shirt: "#d8a020", shoes: "#3a2a20" } }
+    s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#c0262d", shoes: "#5a3a1e" } }
+    s2:  { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#3f6fb0", shoes: "#3a2a20" } }
+  props:
+    star:  { kit: night-star, mark: window }
+    icon:  { kit: picture-frame, mark: icon, image: magi }
+    board: { kit: chalkboard, mark: board, title: Three Kings Day, hidden: true }
+    shoes: { kit: kings-shoes, mark: window-floor }
+    cake:  { kit: king-cake, mark: cake }
+  away:                       # whole scenes the lesson cuts to (`go:`), and back (`go: home`)
+    parade:
+      set: kings-street       # the evening of January 5
+      cast:
+        magi-1: { body: man-beard, figure: magi-old-idle, mark: k1-in, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#e2b085", shirt: "#8f1d2c", shoes: "#4a2c1a" } }
+        magi-2: { body: man-beard, figure: magi-bearded-idle, mark: k2-in, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#a8744a", shirt: "#1f4a9a", shoes: "#3b2314" } }
+        magi-3: { body: man, figure: magi-young-idle, mark: k3-in, look: { hair: "#1a1010", eyes: "#2a1a10", skin: "#6a4028", shirt: "#1d6b3b", shoes: "#3b2314" } }
+        # the children watching from the pavement, each looking their own way (the standing poses of his Dec 21 wish are not in the engine on main yet)
+        c1: { body: child-girl, figure: child-girl-idle, mark: c1, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
+        c2: { body: child, figure: child-idle, mark: c2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        c3: { body: child-girl, figure: child-girl-idle, mark: c3, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", dress: "#7a3aa8", shoes: "#3a2a20" } }
+        c4: { body: child, figure: child-idle, mark: c4, look: { hair: "#1a1010", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#c0262d", shoes: "#3a2a20" } }
+      props:
+        sweets: { kit: kings-sweets, mark: sweets }
+        h1: { kit: model, model: town-house-cottage, mark: h1, lit: true }          # town houses in his style (tools/town-houses.mjs)
+        h2: { kit: model, model: town-house-twin-chimney, mark: h2, lit: true }   # the one he finished himself
+        h3: { kit: model, model: town-house-narrow-box, mark: h3, lit: true }
+        h4: { kit: model, model: town-house-stacked-annex, mark: h4, lit: true }
+        h5: { kit: model, model: town-house-corner, mark: h5, lit: true }
+    singers:
+      set: kings-street-day   # the days around January 6
+      cast:
+        # children dressed up as the three kings (his kings, made child-sized)
+        k1: { body: man, figure: magi-young-idle, mark: s1, size: 0.66, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#8f1d2c", shoes: "#3b2314" } }
+        k2: { body: man, figure: magi-young-idle, mark: s2, size: 0.62, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#1f4a9a", shoes: "#3b2314" } }
+        k3: { body: man, figure: magi-young-idle, mark: s3, size: 0.68, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#1d6b3b", shoes: "#3b2314" } }
+        host: { body: woman, figure: woman-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", dress: "#7a4a3a", belt: "#2a2020", shoes: "#2a2020" } }
+      props:
+        h1: { kit: model, model: town-house-cottage, mark: h1 }          # town houses in his style (tools/town-houses.mjs)
+        h2: { kit: model, model: town-house-twin-chimney, mark: h2 }   # the one he finished himself
+        h3: { kit: model, model: town-house-narrow-box, mark: h3 }
+        h4: { kit: model, model: town-house-stacked-annex, mark: h4 }
+        h5: { kit: model, model: town-house-corner, mark: h5 }
+        door: { kit: house-door, mark: door, year: 2027, lintelOnly: true, lintelW: 1.3, lintelY: 1.5 }   # the chalk board over the narrow house's own door
+        star: { kit: singer-star, mark: star }
+
+sections:
+  - id: title
+    hold: 3.2
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  - id: lead
+    say: >-
+      Three Kings Day is coming! On January sixth, the Church celebrates the Epiphany, when the wise men came to worship
+      baby Jesus. The Catechism tells us what it means.
+    cues:
+      - { at: 0, camera: dad, card: none, kid: { head: up-left } }
+      - { at: Catechism, dad: point }
+
+  - id: quote
+    say: The Epiphany is the manifestation of Jesus as Messiah of Israel, Son of God and Saviour of the world.
+    quote: { cite: Catechism 528, highlight: "Saviour of the world" }
+    cues:
+      - { at: 0, camera: lectern, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: explain
+    say: >-
+      Manifestation means showing. God showed the whole world who Jesus is! Families all over the world keep this day
+      with happy customs. Let's look at four of them.
+    cues:
+      - { at: 0, camera: icon }
+      - { at: Families all over, camera: wide }
+
+  # 1. Shoes, and hay for the camels
+  - id: shoes
+    say: >-
+      First, the night before. On January fifth, children in Spain, Mexico, and many other places leave their shoes
+      out. Next to them, they put hay for the kings' camels. The camels came a long, long way!
+    cues:
+      - { at: 0, camera: dad, kid: { head: up-left } }
+      - { at: leave their shoes, camera: window-floor }
+
+  - id: camels
+    say: So, what do children leave out for the camels? Ice cream, hay, or toys?
+    ask:
+      choose:
+        - { text: Ice cream, say: ice cream }
+        - { text: Hay, say: hay }
+        - { text: Toys, say: toys }
+      answer: 2
+      recap: { say: "What do children leave out for the kings' camels? Toys, ice cream, or hay?", q: "What do children leave out for the kings' camels?" }
+    cues:
+      - { at: 0, camera: window-floor }
+
+  - id: morning
+    say: >-
+      Hay! And in the morning, the hay is gone, and the shoes have little gifts, from the three kings! The kings brought
+      gifts to Jesus, so on this day, children get gifts too.
+    cues:
+      - { at: 0, camera: window-floor }
+      - { at: in the morning, light: shoes.gifts }
+      - { at: The kings brought, camera: icon }
+
+  # 2. The kings' parade
+  - id: parade
+    say: >-
+      In Spain, on the evening of January fifth, the three kings come to town in a big parade! The children cheer and
+      wave. And the kings throw sweets to them!
+    cues:
+      - { at: 0, go: parade, camera: wide, c2: { head: up-right }, c4: { head: up-left } }
+      - { at: the three kings come, camera: parade, magi-1: { walk: k1, speed: 0.6 }, magi-2: { walk: k2, speed: 0.6 }, magi-3: { walk: k3, speed: 0.6 } }
+      - { at: The children cheer, camera: crowd, c1: wave, c3: wave }
+      - { at: throw sweets, camera: wide, light: sweets.toss, magi-1: wave, magi-2: wave, magi-3: wave }
+
+  - id: sweets-q
+    say: True or false? In the parade, the kings throw snowballs at the children.
+    ask:
+      choose: ["True", "False"]
+      answer: 2
+      q: "True or false? In the parade, the kings throw snowballs at the children."
+      recap: { say: "True or false? In the parade, the kings throw snowballs at the children." }
+    cues:
+      - { at: 0, camera: crowd, c2: wave, c4: wave }
+
+  # 3. The king cake
+  - id: cake
+    say: >-
+      False! They throw sweets. On Three Kings Day, families share a king cake. It's a round, sweet bread, shaped like a crown, with fruit
+      on top like jewels. And hidden inside, there's a tiny baby Jesus!
+    cues:
+      - { at: 0, go: home, camera: wide, kid: { walk: table-front } }
+      - { at: a king cake, camera: cake }
+
+  - id: cut
+    say: Now you try! Tap the cake to cut a slice.
+    ask:
+      tap: [cake.cake]
+      each: [{ light: cake.slice }]
+      q: Tap the cake to cut a slice.
+      hint: 4
+      auto: 1.6
+      hold: 3.0
+      recap:
+        say: What is hidden inside a king cake? A gold coin, a key, or a tiny baby Jesus?
+        q: What is hidden inside a king cake?
+        choose: [{ text: A gold coin, say: a gold coin }, { text: A key, say: a key }, { text: A tiny baby Jesus, say: baby Jesus }]
+        answer: 3
+    cues:
+      - { at: 0, camera: cake }
+
+  - id: crown
+    say: >-
+      You found the baby Jesus! Whoever finds him is the king or queen of the day, and gets to wear the paper crown.
+    cues:
+      - { at: 0, camera: cake }
+      - { at: the paper crown, light: cake.crown }
+      - { at: end, camera: wide, kid: { pose: wave, head: ahead } }
+
+  # 4. The star singers
+  - id: singers
+    say: >-
+      In Germany, Austria, and many other countries, children dress up as the three kings. They carry a star from house
+      to house, and they sing. They are called star singers!
+    cues:
+      - { at: 0, go: singers, camera: wide, host: { head: down } }
+      - { at: They carry a star, camera: singers, light: star.shine }
+
+  - id: bless
+    say: >-
+      At each house, they write a blessing over the door in chalk. And they collect money, to help children in need all
+      over the world.
+    cues:
+      - { at: 0, camera: lintel, light: door.chalk }
+      - { at: And they collect, camera: door, host: wave }
+
+  - id: star-q
+    say: What do the star singers carry from house to house? A lantern, a drum, or a star?
+    ask:
+      choose:
+        - { text: A lantern, say: a lantern }
+        - { text: A drum, say: a drum }
+        - { text: A star, say: a star }
+      answer: 3
+      recap: { say: "What do the star singers carry from house to house? A drum, a star, or a lantern?", q: "What do the star singers carry from house to house?" }
+    cues:
+      - { at: 0, camera: singers }
+
+  - id: after
+    say: >-
+      A star, like the star that led the wise men to Jesus! Every one of these customs helps us remember the wise men,
+      who came from far away to worship him.
+    cues:
+      - { at: 0, go: home, camera: icon }
+      - { at: Every one, camera: wide, kid: { walk: board-side } }
+
+  # teach: the child is the teacher
+  - id: teach
+    say: >-
+      Now you're the teacher! Your class wants to know about Three Kings Day. Which sentence goes on the board? It is
+      a party for camels, we remember the wise men who came to worship Jesus, or it is the first day of summer?
+    ask:
+      choose:
+        - { text: It is a party for camels., say: a party for camels }
+        - { text: "On Three Kings Day, we remember the wise men who came to worship Jesus.", say: the wise men }
+        - { text: It is the first day of summer., say: the first day of summer }
+      answer: 2
+      write: board
+      hold: 4.4
+      then: { kid: reach, s1: wave, s2: wave }
+      recap: { say: "What do we remember on Three Kings Day? A party for camels, the first day of summer, or the wise men who came to worship Jesus?", q: "What do we remember on Three Kings Day?" }
+    cues:
+      - { at: 0, camera: class, show: [board, s1, s2] }
+      - { at: Which sentence, camera: board }
+
+  - id: taught
+    say: Your class learned it! You're a great teacher.
+    cues:
+      - { at: 0, camera: class }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, s1: sit, s2: sit, kid: stand }
+
+  - id: goodbye
+    say: Great remembering! Happy Three Kings Day! Like the wise men, let's bring Jesus our love.
+    cues:
+      - { at: 0, camera: end, kid: { pose: wave, head: ahead }, dad: { pose: wave, head: ahead } }
+
+# Where each thing the lesson teaches comes from (the Sources page for parents). Every `text` is the source's exact
+# words; `note:` lines are ours. check_sources.py checks each quote against the real text.
+sources:
+  - { id: ccc, label: Catechism of the Catholic Church, url: "https://www.vatican.va/archive/ENG0015/__P1L.HTM" }
+  - { id: norms, label: Universal Norms on the Liturgical Year and the Calendar, url: "https://www.catholicculture.org/culture/library/view.cfm?id=10842" }
+
+  - { id: sadlier, label: "Sadlier: Reyes Magos in Spain, Faith, Tradition, and the Joy of Epiphany", url: "https://www.sadlier.com/religion/blog/reyes-magos-in-spain-faith-tradition-and-the-joy-of-epiphany" }
+  - { id: america, label: "America Magazine (Jesuit): Happy Kings' Day", url: "https://www.americamagazine.org/all-things/2010/01/06/happy-kings-day/" }
+  - { id: cakes, label: "Catholic Culture: King Cake", url: "https://www.catholicculture.org/culture/liturgicalyear/recipes/view.cfm?id=1664" }
+  - { id: ewtn, label: "EWTN News: Star Singers continue the tradition of bringing Christ's blessings for the New Year", url: "https://www.ewtnnews.com/world/europe/tens-of-thousands-of-star-singers-continue-the-tradition-of-bringing-christ-s-blessings-for-the-new-year" }
+  - { id: francis, label: "Pope Francis, Angelus, January 6, 2020", url: "https://www.vatican.va/content/francesco/en/angelus/2020/documents/papa-francesco_angelus_20200106.html" }
+
+claims:
+  - says: The Epiphany shows the whole world who Jesus is; it is kept on January 6.
+    in: [lead, quote, explain]
+    quotes:
+      - { from: ccc, cite: CCC 528, text: "The Epiphany is the manifestation of Jesus as Messiah of Israel, Son of God and Saviour of the world." }
+      - { from: norms, cite: Norms 37, text: "The Epiphany of the Lord is celebrated on 6 January, unless, where it is not observed as a Holyday of Obligation, it has been assigned to the Sunday occurring between 2 and 8 January (see no. 7)." }
+    note: Manifestation means showing. Where the feast moves to a Sunday, the Sunday in 2027 is January 3; the customs are often kept on January 6 all the same.
+
+  - says: On the night of January 5, children leave their shoes out, with hay and water for the kings' camels, and find gifts from the kings in the morning.
+    in: [shoes, camels, morning]
+    quotes:
+      - { from: sadlier, cite: "Sadlier, Reyes Magos in Spain", text: "On the night of January 5, Spanish children carefully place their shoes in a special spot at home, hoping they’ll be filled with sweets or small gifts from the “Kings.”" }
+      - { from: sadlier, cite: "Sadlier, Reyes Magos in Spain", text: "Families may also leave out water or treats for their camels, a thoughtful and hospitable gesture." }
+      - { from: america, cite: "America Magazine, Happy Kings' Day", text: "in Mexico, apparently, children leave their shoes filled with hay for the camels to eat" }
+    note: The kings' gifts recall the gifts the magi brought to Jesus (Matthew 2:11). Families do this in Spain, Mexico, Puerto Rico, Argentina and other places, each in its own way.
+
+  - says: In Spain, the three kings come to town in a parade on the evening of January 5 and toss sweets to the children.
+    in: [parade, sweets-q]
+    quotes:
+      - { from: sadlier, cite: "Sadlier, Reyes Magos in Spain", text: "Across Spain, Epiphany begins on the evening of January 5, when cities and villages host the vibrant Cabalgata de Reyes." }
+      - { from: sadlier, cite: "Sadlier, Reyes Magos in Spain", text: "the “Three Kings” greet the crowds and toss candies to eager children lining the streets." }
+      - { from: francis, cite: "Pope Francis, Angelus, January 6, 2020", text: "And I also extend it to the parade of Magi in many cities and villages of Poland." }
+
+  - says: Families share a king cake, with a little figure of baby Jesus baked inside; whoever finds it is king or queen of the day.
+    in: [cake, cut, crown]
+    quotes:
+      - { from: america, cite: "America Magazine, Happy Kings' Day", text: "Baked inside was the figure of baby Jesus and a bean" }
+      - { from: cakes, cite: "Catholic Culture, King Cake", text: "Each cake has a bean, small token or miniature doll inside." }
+    note: Spain's roscón de reyes, France's galette des rois and Mexico's rosca de reyes are all king cakes. Many come with a paper crown for whoever finds the figure or the bean, who is king or queen for the day.
+
+  - says: Star singers, children dressed as the three kings, go from door to door with a star, sing, chalk the blessing over the door, and collect for children in need.
+    in: [singers, bless, star-q, after]
+    quotes:
+      - { from: ewtn, cite: "EWTN News, Star Singers", text: "hundreds of thousands of children go from door to door dressed as the three Wise Men to bring the blessing of Christ around the turn of the year." }
+      - { from: ewtn, cite: "EWTN News, Star Singers", text: "Equipped with white chalk, or stickers, they inscribe on the door lintels the letters C+M+B, which stand for the Latin “Christus mansionem benedicat” (“Christ bless this house”)" }
+      - { from: ewtn, cite: "EWTN News, Star Singers", text: "Collecting donations for disadvantaged and children in need all over the world is an important part of the event." }
+    note: They carry a star on a pole and sing at each door. In Germany they are the Sternsinger, run by the children's mission society (Kindermissionswerk). The chalk blessing itself is in What Is Epiphany?.
+
+  - says: These customs remember the wise men, and the Pope asks that they keep their Christian meaning.
+    in: [after, teach]
+    quotes:
+      - { from: francis, cite: "Pope Francis, Angelus, January 6, 2020", text: "traditions that should be kept in their genuine Christian meaning." }

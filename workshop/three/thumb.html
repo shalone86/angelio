@@ -209,6 +209,8 @@ html, body { margin: 0; width: 1280px; height: 720px; overflow: hidden; backgrou
     const target = center.clone().addScaledVector(right, (minR + maxR) / 2).addScaledVector(up, (minU + maxU) / 2);
     cam.position.copy(target).addScaledVector(dir, dz);
     cam.lookAt(target);
+    // thumb.lower: the figures this many pixels lower in the 1280 x 720 picture (his note on Three Kings Day, Dec 21, 2026)
+    if (+T.lower) { canvas.style.top = 18 + +T.lower + "px"; document.getElementById("halo").style.top = 256 + +T.lower + "px"; }
     scene.traverse((o) => { if (o.userData.billboard) o.quaternion.copy(cam.quaternion); });
     renderer.render(scene, cam);
   }

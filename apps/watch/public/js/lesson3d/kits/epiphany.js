@@ -186,14 +186,19 @@
       const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), new THREE.MeshLambertMaterial({ color, ...o }));
       m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; group.add(m); return m;
     };
+    // `lintelOnly: true` (with `lintelW`, `lintelY`): only the chalked board, for over a door that is already there
+    // (his houses in How We Celebrate Three Kings Day)
+    const only = !!spec.lintelOnly;
     // the door: a stained panel door in a frame
+    if (!only) {
     add(w, h, 0.04, "#6a4426", 0, h / 2, 0.04);
     for (const [x, y, ph] of [[-0.2, 1.48, 0.72], [0.2, 1.48, 0.72], [-0.2, 0.52, 0.72], [0.2, 0.52, 0.72]]) add(0.3, ph, 0.012, "#5a381e", x, y, 0.066);
     add(0.05, 0.05, 0.05, "#c9a24a", -0.34, 1.0, 0.085, { emissive: new THREE.Color("#3a2a10") });   // the knob, on the room side
     add(0.07, h + 0.07, 0.06, "#7a5130", -w / 2 - 0.035, (h + 0.07) / 2, 0.05);
     add(0.07, h + 0.07, 0.06, "#7a5130", w / 2 + 0.035, (h + 0.07) / 2, 0.05);
+    }
     // the lintel board over the door, where the blessing is chalked
-    const lw = w + 0.24, lh = 0.24, ly = h + 0.07 + lh / 2;
+    const lw = only ? (spec.lintelW ?? 1.0) : w + 0.24, lh = only ? 0.2 : 0.24, ly = only ? (spec.lintelY ?? 1.5) : h + 0.07 + lh / 2;
     add(lw, lh, 0.06, "#5e3c21", 0, ly, 0.05);
     const W = 1024, H = Math.round((W * lh) / lw), cv = makeCanvas(W, H), c = cv.getContext("2d");
     const tex = new THREE.CanvasTexture(cv); tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false;
