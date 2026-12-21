@@ -5,7 +5,7 @@
 # Raphael is a plain bearded man (disguised) until he says who he is; then the angel appears in his place (his note).
 title: Michael, Gabriel and Raphael
 slug: michael-gabriel-raphael
-status: draft
+status: reviewed
 course: believe-3d
 number: 4
 excerpt: >-
@@ -20,12 +20,14 @@ music:
   song: holy-god
   volume: 0.08
 thumb:
-  bg: ["#2a2466", "#5a4ab8", "#e0b060"]
+  bg: ["#16306a", "#3a62b8", "#8fb8ee"]
+  title: "Michael, Gabriel & Raphael"
+  lead: "The Archangels"
   cam: [0.0, 0.2, 1.0]
   hero:
-    - { figure: st-michael-idle, size: 1.0, pos: [-0.95, 0, 0], face: 0.0, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085" } }
-    - { figure: gabriel-orans, size: 1.0, pos: [0.0, 0, 0.1], face: 0, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
-    - { figure: st-raphael-idle, size: 1.0, pos: [0.95, 0, 0], face: -0.3, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+    - { figure: st-michael-idle, size: 1.15, pos: [0.0, 0, 0.15], face: 0.0, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085" } }
+    - { figure: gabriel-orans, size: 0.9, pos: [-1.05, 0, -0.1], face: 0.25, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { figure: st-raphael-idle, size: 0.9, pos: [1.0, 0, -0.1], face: -0.3, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
 
 stage:
   set: classroom

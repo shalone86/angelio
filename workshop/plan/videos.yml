@@ -55,7 +55,7 @@ videos:
   - id: who-is-saint-michael-the-archangel
     title: "Michael, Gabriel and Raphael"
     course: believe
-    status: script
+    status: done
     lesson: believe-3d/04-michael-gabriel-raphael
     replaces: [who-is-saint-michael-the-archangel, who-is-saint-gabriel-the-archangel, who-is-saint-raphael-the-archangel]
     voxels:
