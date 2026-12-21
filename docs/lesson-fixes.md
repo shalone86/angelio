@@ -97,3 +97,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Outdoor desert scenes get a little wind and dust (the `wilderness` set has it) (Dec 21).
 - The "Let's remember" list must fit a phone with five questions (the player now widens the card and shrinks the words) (Dec 21).
 - People of Israel vary: skin from olive to peach, hair brown and black; never one family all the same color. Hair is never the eye color (that removes the eye shine) (Dec 21).
+- A mountain is far wider than the people near it and stands well back; show a person at its foot to check the size. His pick is the one rough peak (`wilderness`, the default); flat step pyramids are dropped (Dec 21).
+- A wheel or round stone that rolls spins about its own axle (`rotation.y` on a cylinder laid on its side); `rotation.z` tipped the tomb stone into the rock (Dec 21).
+- Eyelids take shadows like the rest of the face (`receiveShadow` on the lid) (Dec 21).

@@ -14,7 +14,7 @@
 //   SETS["eden"]          the garden of Eden: trees, flowers, a river, the fruit tree in the middle. Marks: adam, eve,
 //                         walk-a, walk-b. Shots: wide, pair, tree.
 //   SETS["wilderness"]    desert under a mountain, tents, stones. Option `night` (stars). Marks: one, two, three,
-//                         tent, mount. Option `mount`: steps (default), peak, crags, range. Shots: wide, close, sky, mount. Part `mount.fire` (fire and cloud on the top). A little dust blows across.
+//                         tent, mount. Option `mount`: peak (default, his pick), range, crags. Shots: wide, close, sky, mount, foot. Part `mount.fire` (fire and cloud on the top). A little dust blows across.
 //   SETS["roman-street"]  a street in a Roman city: paving, houses with tile roofs, a columned porch with steps, a
 //                         fountain, a market stall, an arch at the end. Option `night`. Marks: speaker (on the steps),
 //                         c1…c8 (listeners), walk-a, walk-b, stall, fountain, arch. Shots: wide, steps, crowd, arch.
@@ -227,7 +227,7 @@
     const fill = new THREE.PointLight(dawn ? "#ffe8c8" : "#c8c0e8", 0.5, 12, 1.2); fill.position.set(0.5, 2.6, 3.2); scene.add(fill);
     sun(THREE, scene, dawn ? "#fff0d0" : "#c8b8e0", dawn ? 0.5 : 0.36, [1.0, 9, 3], [0, 0, -1.5], 9);
     let open = 0;
-    const place = () => { const p = smooth(open); stone.position.set(tx + p * 1.35, 0.8, tz + 0.72); stone.rotation.z = -p * 1.9; glowM.material.opacity = p * 0.9; tl.intensity = p * 1.4; };
+    const place = () => { const p = smooth(open); stone.position.set(tx + p * 1.35, 0.86, tz + 0.74); stone.rotation.y = -p * 1.9; glowM.material.opacity = p * 0.9; tl.intensity = p * 1.4; };   // it rolls about its own axle (rotation.z tipped it into the rock: his note), on top of the groove
     place();
     return {
       marks: {
@@ -409,8 +409,8 @@
     for (let i = 0; i < 26; i++) box(2 + hash(i, 1) * 3, 0.03, 1.4 + hash(i, 2) * 2, S[1 + (i % 2)], (hash(i, 3) - 0.5) * 26, 0.004 + i * 0.002, -11 + hash(i, 4) * 14, { cast: false });
     // the mountain: stepped rock rising at the back
     const R = night ? ["#4a4450", "#544e5a", "#3e3a46"] : ["#b08a62", "#a47e58", "#bc966c"];
-    const mk = night ? 2 : 7;                                                                      // at night only its foot shows: the sky is the point
-    // the mountain's shape (option `mount`): steps (flat terraces), peak (one rough summit), crags (granite towers),
+    const mk = 2;                                                                      // at night only its foot shows: the sky is the point
+    // the mountain's shape (option `mount`): peak (one rough summit), crags (granite towers),
     // range (three summits, the far ones paler). All are columns of blocks on a grid, heights in whole steps.
     const style = opts.mount || "steps", mix = (a, b, k) => "#" + new THREE.Color(a).lerp(new THREE.Color(b), k).getHexString();
     const columns = (cx, cz, wide, deep, tall, cell, seed, rough, pale = 0, sharp = 1.5) => {
@@ -423,14 +423,17 @@
         box(cell, h, cell, col, cx + (i + 0.5 - nx / 2) * cell, h / 2, cz + (j + 0.5 - nz / 2) * cell, { cast: pale === 0, recv: pale === 0 });
       }
     };
-    if (night || style === "steps") for (let k = 0; k < mk; k++) box(13 - k * 1.8, 0.9, 6 - k * 0.7, R[k % 3], -1.5 + k * 0.25, 0.45 + k * 0.9, -12 - k * 0.25);
-    else if (style === "peak") columns(-0.5, -13.5, 15, 8, 7.4, 0.75, 3, 0.22);
-    else if (style === "crags") { columns(-0.5, -13.5, 14, 7, 4.2, 0.75, 5, 0.3, 0, 1.1); for (const [x, z, w, t, sd] of [[-0.2, -13.6, 3.2, 7.6, 11], [-3.2, -13.0, 2.6, 5.6, 12], [2.6, -13.2, 2.8, 6.2, 13], [-5.6, -13.8, 2.2, 4.2, 14], [5.2, -14.0, 2.2, 4.6, 15]]) columns(x, z, w, w * 0.9, t, 0.55, sd, 0.16, 0, 0.55); }
-    else if (style === "range") { columns(-8, -19, 14, 6, 8.2, 0.9, 21, 0.2, 0.5); columns(7.5, -18.5, 13, 6, 7.2, 0.9, 22, 0.2, 0.42); columns(-0.5, -13.5, 13, 7, 6.6, 0.75, 23, 0.22); }
+    // his picks (mountain workshop, Dec 21): one peak is the mountain; a range is good too. A mountain is far wider
+    // than the people at its foot, so it stands well back and is big.
+    let top = [0, 2, -12], foot = -9;
+    if (night) for (let k = 0; k < mk; k++) box(13 - k * 1.8, 0.9, 6 - k * 0.7, R[k % 3], -1.5 + k * 0.25, 0.45 + k * 0.9, -12 - k * 0.25);
+    else if (style === "crags") { columns(-0.5, -13.5, 14, 7, 4.2, 0.75, 5, 0.3, 0, 1.1); for (const [x, z, w, t, sd] of [[-0.2, -13.6, 3.2, 7.6, 11], [-3.2, -13.0, 2.6, 5.6, 12], [2.6, -13.2, 2.8, 6.2, 13], [-5.6, -13.8, 2.2, 4.2, 14], [5.2, -14.0, 2.2, 4.6, 15]]) columns(x, z, w, w * 0.9, t, 0.55, sd, 0.16, 0, 0.55); top = [-0.2, 7.6, -13.6]; foot = -9.6; }
+    else if (style === "range") { columns(-21, -31, 34, 12, 17, 1.3, 21, 0.2, 0.45); columns(20, -30, 32, 12, 15, 1.3, 22, 0.2, 0.38); columns(-0.5, -22, 30, 13, 13, 1.2, 23, 0.2); top = [-0.5, 13, -22]; foot = -14.6; }
+    else { columns(-0.5, -22, 34, 14, 15, 1.2, 3, 0.2); top = [-0.5, 15, -22]; foot = -14.2; }
     for (let i = 0; i < 8; i++) box(6, 1.2 + hash(i, 5) * 1.6, 2, R[(i + 1) % 3], -26 + i * 7.4, 0.6, -19, { cast: false, recv: false });
-    const flame = box(1.3, 0.9, 1.0, "#ffb347", 0.0, 7.0, -13.4, { cast: false, recv: false, emissive: new THREE.Color("#ff8a1e"), emissiveIntensity: 1, transparent: true, opacity: 0 });
-    const cloud = [[-1.2, 7.7, 2.6], [0.6, 8.1, 3.0], [1.9, 7.6, 2.2]].map(([x, y, w]) => box(w, 0.7, 1.6, "#e8e4ee", x, y, -13.6, { cast: false, recv: false, transparent: true, opacity: 0 }));
-    const fireL = new THREE.PointLight("#ffb060", 0, 30, 1.4); fireL.position.set(0, 7.2, -11.5); scene.add(fireL);
+    const flame = box(2.4, 1.6, 2.0, "#ffb347", top[0], top[1] + 0.5, top[2], { cast: false, recv: false, emissive: new THREE.Color("#ff8a1e"), emissiveIntensity: 1, transparent: true, opacity: 0 });
+    const cloud = [[-2.4, 1.6, 5.0], [1.0, 2.4, 6.0], [3.6, 1.4, 4.4]].map(([x, y, w]) => box(w, 1.2, 3.0, "#e8e4ee", top[0] + x, top[1] + y, top[2] - 0.2, { cast: false, recv: false, transparent: true, opacity: 0 }));
+    const fireL = new THREE.PointLight("#ffb060", 0, 46, 1.2); fireL.position.set(top[0], top[1] * 0.8, top[2] + 9); scene.add(fireL);
     // stones, thorn bushes, two goat-hair tents with a little fire between them
     for (let i = 0; i < 22; i++) { const x = (hash(i, 11) - 0.5) * 20, z = -8 + hash(i, 12) * 9; if (Math.abs(x) < 3.5 && z > -2.6) continue; box(0.3 + hash(i, 13) * 0.5, 0.16 + hash(i, 14) * 0.22, 0.3 + hash(i, 15) * 0.3, night ? "#5a5660" : "#b8a488", x, 0.1, z); }
     for (let i = 0; i < 14; i++) { const x = (hash(i, 21) - 0.5) * 19, z = -7 + hash(i, 22) * 8; if (Math.abs(x) < 3.5 && z > -2.6) continue; box(0.4, 0.26, 0.4, night ? "#3a4a34" : "#7a8a4a", x, 0.13, z); box(0.2, 0.2, 0.2, night ? "#44563c" : "#8a9a58", x + 0.1, 0.34, z); }
@@ -446,13 +449,14 @@
     return {
       marks: {
         one: { pos: [0, 0, -0.9], face: 0 }, two: { pos: [-1.35, 0, -0.5], face: 0.4 }, three: { pos: [1.35, 0, -0.5], face: -0.4 },
-        tent: { pos: [-3.0, 0, -2.0], face: 0.7 }, "kid-l": { pos: [-2.2, 0, 0.1], face: 0.7 }, "kid-r": { pos: [2.2, 0, 0.1], face: -0.7 }, mount: { pos: [-1.3, 0.9, -9.8], face: 0 },
+        tent: { pos: [-3.0, 0, -2.0], face: 0.7 }, "kid-l": { pos: [-2.2, 0, 0.1], face: 0.7 }, "kid-r": { pos: [2.2, 0, 0.1], face: -0.7 }, mount: { pos: [-1.5, 0, foot + 1.2], face: 0 },                       // a person at the mountain's foot (shows its size)
       },
       shots: {
         wide: { pos: [0.3, 1.9, 5.4], look: [0, 1.6, -3.0] },
         close: { pos: [0.1, 1.3, 2.4], look: [0, 0.8, -0.8] },
         sky: { pos: [0.5, 0.6, 2.7], look: [0, 2.1, -4] },
-        mount: { pos: [0.6, 1.7, 4.6], look: [0, 4.2, -12] },
+        mount: { pos: [0.6, 1.7, 4.6], look: [0, top[1] * 0.55, top[2]] },
+        foot: { pos: [1.6, 0.9, foot + 7.5], look: [-1.0, 2.6, foot] },   // close to the person at the foot, the whole mountain over him
       },
       parts: { "mount.fire": { fade: 2.2, set(k) { fireOn = k; } } },
       tick(t, idle) {
