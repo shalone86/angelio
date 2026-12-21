@@ -15,7 +15,7 @@ Checked from the code's level tables (repo copy; the Studio's live reading lesso
 | 2 | Doubles | No levels for the ×0, 1, 3, 6, 7, 8, 9 tables (only ×2, 4, 5, 10). 2nd and 3rd grade have 5 levels each |
 | 3 | PreK Math | Stops at 10: no count to 20, teen numbers, or make 10 |
 | 4 | Read Aloud | No stories with questions; nothing asks "what does it mean?" (synonyms, context clues, roots) |
-| 5 | Letter Lane | Planned skills not built: ending and middle sounds, Swap-a-Sound, b/d and p/q, vowels vs consonants, wh/qu, -ff/-ll/-ss/-zz |
+| 5 | Letter Lane | ~~Planned skills not built~~ built Dec 21 (8 new levels, `letters-skills.md`): ending and middle sounds, Swap-a-Sound, b/d and p/q, vowels vs consonants, wh/qu, -ff/-ll/-ss/-zz |
 | 6 | Measure | No mean, median, mode (4th–5th); only one bar-graph level |
 | 7 | Regroup! | No even/odd; `< > =` only from 4th grade |
 | 8 | Fraction Feast | No "4/4 = 1" level; decimals only tenths and hundredths (no ½ = 0.5) |

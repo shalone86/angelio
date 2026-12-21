@@ -2,7 +2,8 @@
 
 import { GROUPS, LETTERS, keyword, HEART_LESSONS } from "./reading.js";
 import { snd } from "./letter-sounds.js";
-import { PATTERNS, chunks, focusIndexes, wordOf } from "./phonics.js";
+import { SKILL_CARDS } from "./skills.js";
+import { PATTERNS, CODE_PATTERNS, chunks, focusIndexes, wordOf } from "./phonics.js";
 import { APP_GRADES } from "./grades.js";
 import "./content.js"; // the Studio's lessons first
 
@@ -66,13 +67,15 @@ for (const h of HEART_LESSONS) {
   };
 }
 
+Object.assign(LESSONS, SKILL_CARDS); // last sounds, b/d, p/q, vowels, middle sounds, Swap-a-Sound: built in, never from the Studio
+
 // Phonics levels: how to say the pattern, three example words in chunks, then "let's practice".
 const patternIds = new Set();
 /** The "How it works" card of every phonics lesson (again after the lessons change). */
 export function buildPatternLessons() {
   for (const id of patternIds) delete LESSONS[id];
   patternIds.clear();
-  for (const p of PATTERNS.filter((x) => APP_GRADES.includes(x.grade))) {
+  for (const p of [...PATTERNS, ...CODE_PATTERNS].filter((x) => APP_GRADES.includes(x.grade))) { // CODE_PATTERNS: wh/qu and ff/ll/ss/zz
     const ex = p.pictures.slice(0, 3);
     const word = ([spec, emoji]) => {
       const ch = chunks(spec, p.syllables), f = new Set(focusIndexes(p, ch));
