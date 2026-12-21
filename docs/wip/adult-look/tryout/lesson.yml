@@ -1,0 +1,62 @@
+# TRY-OUT ONLY, not a lesson (docs/wip/adult-look/): what a grown-up Catechism video could look like in his engine.
+# The words below are placeholders for the pictures, not a script: he chooses topics and approves scripts.
+title: Why Confess to a Priest?
+slug: adult-mock-confession
+status: draft
+course: adult-mock
+number: 1
+kits: [adult-mock, latin, places]
+kicker: The Sacraments · Confession
+images:
+  prodigal: { file: images/prodigal.jpg, credit: "Rembrandt, The Return of the Prodigal Son (about 1668), Hermitage. Wikimedia Commons" }
+stage:
+  set: gallery
+  cast:
+    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#2e1c10", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3a3f4a", belt: "#2a1a12", shoes: "#2a1a12" } }
+  props:
+    art: { kit: painting, mark: painting, image: prodigal }
+    fine: { kit: host-fine, mark: host-b }
+  away:
+    church:
+      set: confession-evening
+      cast:
+        priest: { body: man, figure: priest-idle, mark: confessor, look: { hair: "#5a5a5a", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#5b2a86" } }
+        woman:  { body: woman, figure: woman-idle, mark: penitent, pose: kneel, look: { hair: "#4a2a16", eyes: "#2a1a10", skin: "#f0c69a", dress: "#3f5a7a", belt: "#2a1a12", shoes: "#2a1a12" } }
+        man:    { body: man, figure: man-idle, mark: waiting, pose: kneel, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#5a4a3a", shoes: "#2a1a12" } }
+sections:
+  - id: host
+    say: A son comes home with nothing left. His father runs to meet him.
+    cues:
+      - { at: 0, camera: host, card: none, dad: point, hide: fine }
+  - id: wide
+    say: Rembrandt painted it near the end of his own life.
+    cues:
+      - { at: 0, camera: wide, card: none, dad: stand, hide: fine }
+  - id: painting
+    say: Look at the father's hands.
+    cues:
+      - { at: 0, camera: painting, card: none }
+  - id: detail
+    say: Look at the father's hands.
+    cues:
+      - { at: 0, camera: detail, card: none }
+  - id: quote
+    hold: 4
+    cues:
+      - { at: 0, camera: detail, card: none }
+  - id: fine-host
+    say: A son comes home with nothing left. His father runs to meet him.
+    cues:
+      - { at: 0, camera: host, card: none, hide: dad, show: fine }
+  - id: fine-wide
+    say: Rembrandt painted it near the end of his own life.
+    cues:
+      - { at: 0, camera: wide, card: none, hide: dad, show: fine }
+  - id: church
+    say: The Church gives us the same welcome in the confessional.
+    cues:
+      - { at: 0, go: church, camera: side, card: none }
+  - id: church-wide
+    say: The Church gives us the same welcome in the confessional.
+    cues:
+      - { at: 0, go: church, camera: confessional-wide, card: none }
