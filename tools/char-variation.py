@@ -577,6 +577,26 @@ def john_baptist_idle():
 LILY = [(7, 3, z, "#3f7a3a") for z in range(1, 5)] + [(7, 3, 5, "#fbf8ee"), (7, 2, 5, "#fbf8ee"), (8, 3, 5, "#fbf8ee"), (7, 3, 6, "#fbf8ee"), (7, 2, 6, GOLD)]
 
 
+SWORD = [(7, 2, 1, "#6b4226"), (7, 1, 1, "#6b4226"), (6, 1, 2, GOLD), (7, 1, 2, GOLD), (8, 1, 2, GOLD)] + [(7, 1, z, "#dfe4ec") for z in range(3, 8)]  # in front of the hair
+SHIELD = [(1, 2, z, "#c9ccd6") for z in (1, 2, 3)] + [(0, 2, 2, "#c9ccd6"), (2, 2, 2, "#c9ccd6")]
+SHIELD = [(x, y, z, "#a32a2a" if (x, z) == (1, 2) else c) for x, y, z, c in SHIELD]
+
+
+def michael_idle():
+    """Saint Michael (made Dec 20, 2026, for him to look at): the angel with the halo, a red tunic under gold armor on the
+    chest, a sword held up in one hand and a small round shield in front of the other."""
+    h, k, p, f = angel_idle(dress="#a32a2a", sash="#6b4226", top="#d4a83a")
+    return h, k, p, holding(put_hat(f, "halo"), SWORD + SHIELD)
+
+
+def raphael_idle():
+    """Saint Raphael (made Dec 20, 2026, for him to look at): the angel with the halo in a traveler's green robe with a
+    gold sash, a tall walking staff in his hand (the Book of Tobit)."""
+    h, k, p, f = angel_idle(dress="#3f7a5a")
+    f = put_hat(f, "halo")
+    return h, k, p, holding(f, staff_for(f, side=1, crook=False))
+
+
 def gabriel_idle():
     """The archangel: the angel with the halo behind, holding a white lily."""
     h, k, p, f = angel_idle()
@@ -604,7 +624,7 @@ def lying(maker):
 WING, WING_EDGE = "#fbf8ee", "#e6d39a"
 
 
-def angel_idle(pose=None):
+def angel_idle(pose=None, dress=None, sash=None, top=None):
     """His woman in a white robe with a gold sash, and two wings behind the shoulders (shifted 1 to the right to make
     room for the left wing). pose: one of his own prayer poses, or "together" (hands joined on the chest) from
     PRAYER_POSES (his note, Dec 20, 2026: angels keep their hands in prayer)."""
@@ -612,7 +632,8 @@ def angel_idle(pose=None):
     if pose: woman = pray(woman, pose) if pose in PRAYER_POSES else his_pray(woman, pose)
     out = []
     for f in woman:
-        v = {(x + 1, y, z): (SURPLICE if c in (DRESS, SHOES) else GOLD if c == BELT else c) for x, y, z, c in f if c != INSIDE}
+        v = {(x + 1, y, z): ((top if top and c == DRESS and z >= 2 else dress or SURPLICE) if c in (DRESS, SHOES) else (sash or GOLD) if c == BELT else c)
+             for x, y, z, c in f if c != INSIDE}   # dress / sash / top: another robe, sash and chest (armor) color for a named angel
         ex = [x for (x, _, _), c in v.items() if c == "#0066ff"]
         off = (min(ex) + max(ex)) // 2 - 4                      # a pose with the arms out moves the body over: the wings follow it
         shape = {6: (0, 1), 5: (0, 1, 2), 4: (0, 1, 2), 3: (1, 2), 2: (1,)}
@@ -2210,7 +2231,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "augustine-idle": augustine_idle, "east-priest-sprinkle": east_priest_sprinkle, "priest-mass-orans": priest_mass_orans, "isaiah-idle": isaiah_idle, "zechariah-idle": zechariah_idle,
           "elizabeth-idle": elizabeth_idle, "john-baptist-idle": john_baptist_idle, "gabriel-idle": gabriel_idle,
           "angel-halo-idle": lambda: with_hat(angel_idle, "halo"), "mary-pray": lambda: stand_pray(mary_idle("poses")),
-          "gabriel-orans": lambda: with_hat(lambda: angel_idle("out"), "halo"),  # "orans" to him is his own arms-straight-out pose (Dec 20)
+          "st-michael-idle": michael_idle, "st-raphael-idle": raphael_idle, "gabriel-orans": lambda: with_hat(lambda: angel_idle("out"), "halo"),  # "orans" to him is his own arms-straight-out pose (Dec 20)
           "angel-halo-pray": lambda: with_hat(lambda: angel_idle("together"), "halo"), "baby-idle": baby_idle, "baby-lying-idle": baby_lying_idle, "angel-idle": angel_idle,
           "pope-triregnum-idle": lambda: with_hat(lambda: recolor_top("priest-mass-idle", pallium), "triregnum"),
           "magi-bearded-idle": lambda: with_hat(lambda: monk_free("man-beard-idle"), "crown-blue"),

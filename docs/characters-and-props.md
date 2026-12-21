@@ -5,7 +5,7 @@ what exists. Made by `node tools/asset-list.mjs` (don't edit by hand); the Studi
 (angelio.org/studio/assets/). Each line: `slug`: name (how it's made; where it's used). "Not made yet" means a game or
 lesson wants it and uses a stand-in until it's made.
 
-## Characters (670)
+## Characters (672)
 
 - `abbot-idle`: The visiting abbot, standing (not made yet; Monastery Porter)
 - `abbot-walk`: The visiting abbot, walking (not made yet; Monastery Porter)
@@ -557,8 +557,10 @@ lesson wants it and uses a stand-in until it's made.
 - `st-francis`: St. Francis (SVG; Regroup, Sticker World)
 - `st-joseph`: St. Joseph (SVG; Regroup, Sticker World)
 - `st-joseph-idle`: St joseph idle (not made yet; Lesson: Is Christmas Really Jesus' Birthday? (celebrate), Lesson: What Is Christmas? (celebrate))
+- `st-michael-idle`: Saint Michael (voxel variation; not used yet)
 - `st-paul-idle`: St paul idle (not made yet; Lesson: Is Easter Pagan? (celebrate), Lesson: What Is the Byzantine Rite? (byzantine-rite-for-kids))
 - `st-peter-idle`: St peter idle (not made yet; Lesson: Married Priests (byzantine-rite-for-kids), Lesson: What Is the Byzantine Rite? (byzantine-rite-for-kids))
+- `st-raphael-idle`: Saint Raphael (voxel variation; not used yet)
 - `thick-beard-guy-blessing`: Thick beard guy blessing (pixel art; not used yet)
 - `thick-beard-guy-cross`: Thick beard guy cross (pixel art; not used yet)
 - `thick-beard-guy-idle`: Thick beard guy idle (pixel art; not used yet)
