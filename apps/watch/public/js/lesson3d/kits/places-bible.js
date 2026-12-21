@@ -14,7 +14,7 @@
 //   SETS["eden"]          the garden of Eden: trees, flowers, a river, the fruit tree in the middle. Marks: adam, eve,
 //                         walk-a, walk-b. Shots: wide, pair, tree.
 //   SETS["wilderness"]    desert under a mountain, tents, stones. Option `night` (stars). Marks: one, two, three,
-//                         tent, mount. Shots: wide, close, sky, mount. Part `mount.fire` (fire and cloud on the top). A little dust blows across.
+//                         tent, mount. Option `mount`: steps (default), peak, crags, range. Shots: wide, close, sky, mount. Part `mount.fire` (fire and cloud on the top). A little dust blows across.
 //   SETS["roman-street"]  a street in a Roman city: paving, houses with tile roofs, a columned porch with steps, a
 //                         fountain, a market stall, an arch at the end. Option `night`. Marks: speaker (on the steps),
 //                         c1…c8 (listeners), walk-a, walk-b, stall, fountain, arch. Shots: wide, steps, crowd, arch.
@@ -410,7 +410,23 @@
     // the mountain: stepped rock rising at the back
     const R = night ? ["#4a4450", "#544e5a", "#3e3a46"] : ["#b08a62", "#a47e58", "#bc966c"];
     const mk = night ? 2 : 7;                                                                      // at night only its foot shows: the sky is the point
-    for (let k = 0; k < mk; k++) box(13 - k * 1.8, 0.9, 6 - k * 0.7, R[k % 3], -1.5 + k * 0.25, 0.45 + k * 0.9, -12 - k * 0.25);
+    // the mountain's shape (option `mount`): steps (flat terraces), peak (one rough summit), crags (granite towers),
+    // range (three summits, the far ones paler). All are columns of blocks on a grid, heights in whole steps.
+    const style = opts.mount || "steps", mix = (a, b, k) => "#" + new THREE.Color(a).lerp(new THREE.Color(b), k).getHexString();
+    const columns = (cx, cz, wide, deep, tall, cell, seed, rough, pale = 0, sharp = 1.5) => {
+      const nx = Math.round(wide / cell), nz = Math.round(deep / cell), step = cell * 0.6;
+      for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) {
+        const u = (i + 0.5) / nx * 2 - 1, v = (j + 0.5) / nz * 2 - 1, d = Math.sqrt(u * u + v * v * 0.8);
+        let h = tall * Math.pow(Math.max(0, 1 - d), sharp) + (hash(i * 31 + seed, j * 17 + seed) - 0.5) * rough * tall * (1 - d * 0.6);
+        h = Math.round(h / step) * step; if (h < step) continue;
+        const k = h / tall, col = mix(mix(R[(i + j) % 3], night ? "#6a6470" : "#e8cfa4", Math.max(0, k - 0.55) * 1.2), night ? "#131c40" : "#cfe6f4", pale);
+        box(cell, h, cell, col, cx + (i + 0.5 - nx / 2) * cell, h / 2, cz + (j + 0.5 - nz / 2) * cell, { cast: pale === 0, recv: pale === 0 });
+      }
+    };
+    if (night || style === "steps") for (let k = 0; k < mk; k++) box(13 - k * 1.8, 0.9, 6 - k * 0.7, R[k % 3], -1.5 + k * 0.25, 0.45 + k * 0.9, -12 - k * 0.25);
+    else if (style === "peak") columns(-0.5, -13.5, 15, 8, 7.4, 0.75, 3, 0.22);
+    else if (style === "crags") { columns(-0.5, -13.5, 14, 7, 4.2, 0.75, 5, 0.3, 0, 1.1); for (const [x, z, w, t, sd] of [[-0.2, -13.6, 3.2, 7.6, 11], [-3.2, -13.0, 2.6, 5.6, 12], [2.6, -13.2, 2.8, 6.2, 13], [-5.6, -13.8, 2.2, 4.2, 14], [5.2, -14.0, 2.2, 4.6, 15]]) columns(x, z, w, w * 0.9, t, 0.55, sd, 0.16, 0, 0.55); }
+    else if (style === "range") { columns(-8, -19, 14, 6, 8.2, 0.9, 21, 0.2, 0.5); columns(7.5, -18.5, 13, 6, 7.2, 0.9, 22, 0.2, 0.42); columns(-0.5, -13.5, 13, 7, 6.6, 0.75, 23, 0.22); }
     for (let i = 0; i < 8; i++) box(6, 1.2 + hash(i, 5) * 1.6, 2, R[(i + 1) % 3], -26 + i * 7.4, 0.6, -19, { cast: false, recv: false });
     const flame = box(1.3, 0.9, 1.0, "#ffb347", 0.0, 7.0, -13.4, { cast: false, recv: false, emissive: new THREE.Color("#ff8a1e"), emissiveIntensity: 1, transparent: true, opacity: 0 });
     const cloud = [[-1.2, 7.7, 2.6], [0.6, 8.1, 3.0], [1.9, 7.6, 2.2]].map(([x, y, w]) => box(w, 0.7, 1.6, "#e8e4ee", x, y, -13.6, { cast: false, recv: false, transparent: true, opacity: 0 }));
