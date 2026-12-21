@@ -147,8 +147,8 @@ frames are matched by the head drop, not by position.
 | `gabriel-idle` | the angel with the halo behind, holding a white lily |
 | `angel-halo-pray` | the angel with the halo, hands joined in the center of the chest ("together"; his note, Dec 20) |
 | `mary-pray` | Mary standing with the joined hands of his own prayer frame (frame 5 of `woman-poses`, which kneels), put on his standing frame (`stand_pray()`; his pick, Dec 20) |
-| `st-michael-idle` | the angel with the halo, red tunic, gold armor on the chest, a sword held up, a small shield (waiting for his look, Dec 20) |
-| `st-raphael-idle` | the angel with the halo, a traveler's green robe, a tall walking staff (waiting for his look, Dec 20) |
+| `st-michael-idle` | the angel with the halo, red tunic, gold armor on the chest, a sword held up in his hand with his own one-hand hold (`angel_with()`; waiting for his look, Dec 20) |
+| `st-raphael-idle` | the angel with the halo, a traveler's green robe, a tall walking staff in his hand with his own one-hand hold (waiting for his look, Dec 20) |
 | `gabriel-orans` | Gabriel with the halo, in his own "arms straight out" prayer pose, no lily (his ask, Dec 20) |
 | `isaiah-idle` | his old man, gray beard, blue tunic and red mantle, holding a scroll |
 | `zechariah-idle` | his old man, gray beard, white linen robe, blue/purple/red sash, white turban (a cap hat) |

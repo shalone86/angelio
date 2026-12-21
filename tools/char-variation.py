@@ -577,24 +577,32 @@ def john_baptist_idle():
 LILY = [(7, 3, z, "#3f7a3a") for z in range(1, 5)] + [(7, 3, 5, "#fbf8ee"), (7, 2, 5, "#fbf8ee"), (8, 3, 5, "#fbf8ee"), (7, 3, 6, "#fbf8ee"), (7, 2, 6, GOLD)]
 
 
-SWORD = [(7, 2, 1, "#6b4226"), (7, 1, 1, "#6b4226"), (6, 1, 2, GOLD), (7, 1, 2, GOLD), (8, 1, 2, GOLD)] + [(7, 1, z, "#dfe4ec") for z in range(3, 8)]  # in front of the hair
-SHIELD = [(1, 2, z, "#c9ccd6") for z in (1, 2, 3)] + [(0, 2, 2, "#c9ccd6"), (2, 2, 2, "#c9ccd6")]
-SHIELD = [(x, y, z, "#a32a2a" if (x, z) == (1, 2) else c) for x, y, z, c in SHIELD]
+def angel_with(thing, **robe):
+    """A named angel with the halo holding something in his hand: his own one-hand hold (his ask, Dec 20, 2026: the
+    thing is in the hand, not beside it). thing(hx, hy, hz, top) gives the voxels for a hand at (hx, hy, hz)."""
+    h, k, p, woman = read("woman-idle")
+    posed, hands = hold_one(woman)
+    _, _, _, f = angel_idle(frames=posed, **robe)
+    f = put_hat(f, "halo")
+    out = []
+    for fr, (hx, hy, hz) in zip(f, hands):
+        have = {v[:3] for v in fr}
+        out.append(fr + [t for t in thing(hx + 1, hy, hz, max(z for _, _, z, _ in fr)) if t[:3] not in have])
+    return h, k, p, out
 
 
 def michael_idle():
     """Saint Michael (made Dec 20, 2026, for him to look at): the angel with the halo, a red tunic under gold armor on the
-    chest, a sword held up in one hand and a small round shield in front of the other."""
-    h, k, p, f = angel_idle(dress="#a32a2a", sash="#6b4226", top="#d4a83a")
-    return h, k, p, holding(put_hat(f, "halo"), SWORD + SHIELD)
+    chest, a sword held up in his hand."""
+    sword = lambda x, y, z, top: [(x, y - 1, z - 1, "#6b4226"), (x, y - 1, z, "#6b4226"), (x - 1, y - 1, z + 1, GOLD), (x, y - 1, z + 1, GOLD), (x + 1, y - 1, z + 1, GOLD)] + \
+        [(x, y - 1, zz, "#dfe4ec") for zz in range(z + 2, z + 7)]
+    return angel_with(sword, dress="#a32a2a", sash="#6b4226", top="#d4a83a")
 
 
 def raphael_idle():
     """Saint Raphael (made Dec 20, 2026, for him to look at): the angel with the halo in a traveler's green robe with a
-    gold sash, a tall walking staff in his hand (the Book of Tobit)."""
-    h, k, p, f = angel_idle(dress="#3f7a5a")
-    f = put_hat(f, "halo")
-    return h, k, p, holding(f, staff_for(f, side=1, crook=False))
+    gold sash, a tall walking staff in his hand (the Book of Tobit). The staff stands on the ground and stays put."""
+    return angel_with(lambda x, y, z, top: [(x, y - 1, zz, ROD) for zz in range(0, 9)], dress="#3f7a5a")
 
 
 def gabriel_idle():
@@ -624,11 +632,33 @@ def lying(maker):
 WING, WING_EDGE = "#fbf8ee", "#e6d39a"
 
 
-def angel_idle(pose=None, dress=None, sash=None, top=None):
+def hold_one(frames, body="woman"):
+    """His own one-hand hold (frame 12 of <body>-poses) put on idle frames: what his pose changed from his standing
+    frame is done to each frame at its own height, so the figure still bobs. Returns the frames and, for each, where
+    the holding hand is (his #00ff00 voxel, painted skin)."""
+    _, _, _, ps = read(body + "-poses")
+    base, posed = {v[:3]: v[3] for v in ps[0] if v[3] != INSIDE}, {v[:3]: v[3] for v in ps[11] if v[3] != INSIDE}
+    t0 = max(z for _, _, z in base)
+    add = {k: c for k, c in posed.items() if base.get(k) != c}
+    gone = [k for k in base if k not in posed]
+    out, hands = [], []
+    for f in frames:
+        dz = max(z for _, _, z, _ in f) - t0
+        v = {(x, y, z): c for x, y, z, c in f}
+        for x, y, z in gone: v.pop((x, y, z + dz), None)
+        for (x, y, z), c in add.items():
+            if c.lower() == "#00ff00": hands.append((x, y, z + dz)); c = "#cccc99"
+            v[(x, y, z + dz)] = c
+        out.append([(*k, c) for k, c in v.items()])
+    return out, hands
+
+
+def angel_idle(pose=None, dress=None, sash=None, top=None, frames=None):
     """His woman in a white robe with a gold sash, and two wings behind the shoulders (shifted 1 to the right to make
     room for the left wing). pose: one of his own prayer poses, or "together" (hands joined on the chest) from
     PRAYER_POSES (his note, Dec 20, 2026: angels keep their hands in prayer)."""
     head_b, kids, pal, woman = read("woman-idle")
+    if frames: woman = frames
     if pose: woman = pray(woman, pose) if pose in PRAYER_POSES else his_pray(woman, pose)
     out = []
     for f in woman:
