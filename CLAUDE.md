@@ -54,6 +54,10 @@
   shows one small line a few times, then it's gone (✕ closes it). Used on Today's Lesson (lesson builder on "change"; "Moved up a grade").
   Watch & Sing's quiz has its own (`apps/watch/public/js/quiz-tip.js`, 🎬 on quizzes 2 to 4). For grown-ups opens with one rotating
   "Did you know?" card: add a feature as one line in `FACTS` (`hub/public/js/did-you-know.js`).
+- **Game controllers** (Dec 21, 2026, his wish: picking games "similar to Steam Big Picture"): one module, `kit/gamepad.js` (hub and
+  Articulate carry copies via kit-sync). Menus move by a big highlight (A opens, B back, LB/RB jump sections, the first press only shows it).
+  Mark a page with `data-gp-tile`, `data-gp-section`, `data-gp-autofocus`, `<body data-gp-hints>` (attributes listed at the top of the
+  file; the Games home is the example). Games keep their own controls with `registerGamepadHandler`. Tests: `hub/test/gamepad-menu.test.js`.
 - **Newer emoji on old browsers** (Dec 2026): emoji from 2019 on (🪁 🪙 🫏, joined ones like 🧑‍🌾) show as empty boxes on old browsers, so
   `kit/emoji-fallback.js` (loaded by kids.js) swaps them for Twemoji pictures in `hub/public/emoji/` there; elsewhere it does nothing.
   `npm test` fails if a page uses one with no picture: `node tools/emoji-check.mjs --add` downloads it (then bump the hub sw.js VERSION).

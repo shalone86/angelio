@@ -8,6 +8,8 @@ import { cleanFluency, sampleFor } from "/js/fluency-content.js";
 import { activeKid, safeBack } from "/js/kids.js";
 import * as St from "./state.js";
 import * as Snd from "./sound.js";
+import { initGamepad } from "/js/gamepad.js";
+initGamepad(); // a game controller moves around this page too (kit/gamepad.js: A opens, B goes back)
 
 const app = document.getElementById("app");
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
