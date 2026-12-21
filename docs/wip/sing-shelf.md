@@ -15,6 +15,22 @@
 - **Cards are a made copy:** after changing a hymn in `apps/belltower/public/js/hymns.js`, run `node tools/hymn-cards.mjs`
   (`npm test` fails until you do). The local pictures show an empty Jesse Tree card: only the local stand-in.
 
+## Four looks for the notes (built Dec 21, on the branch, not live)
+
+One button in the sing-along steps through them and remembers the last: 🎨 Colors → 🎨 do re mi → 🎼 Color notes → 🎼 Notes.
+
+| 🎼 Color notes | 🎼 Notes |
+|---|---|
+| ![Color notes on a staff](../img/songbook-look-color-notes.png) | ![Black notes on a staff](../img/songbook-look-notes.png) |
+
+- **Does:** a real five-line staff with a treble clef; note shapes show the length (eighth, quarter, half, whole, dotted).
+- **Doesn't:** show rests, bar lines or a time signature (the hymn data has no measures), or join eighth notes with a beam.
+- **Always in C:** do sits on the line under the staff for every hymn, no sharps or flats.
+- **Open (he found it interesting, Dec 21):** a fifth look in the key the book prints (Holy God in D, with its sharps). Needs a
+  `key` on each hymn in hymns.js: today the printed key is only in the comments.
+- **AI singing try-out (his pick, Dec 21):** try one English hymn with a free singing tool on his Mac. Waiting: his Mac was not
+  connected to the session. Slavonic stays real voices. Bell Tower's About text promises "no AI voices": his call after he hears it.
+
 ## Why
 
 His daughter doesn't like the Bell Tower game but loves singing from its Songbook. He wants families, kids above all,

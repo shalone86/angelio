@@ -2,7 +2,7 @@
 // The words are what kids sing: the note pills are plain colors, with do-re-mi only when "do re mi" is switched on.
 // It sings every verse (hymns.js versesOf), in English or another language the hymn comes in.
 import { HYMNS, notesOf, wordsOf, versesOf, languagesOf, LANG_NAMES } from "./hymns.js";
-import { colorOf, nameOf, staffPos } from "./notes.js";
+import { colorOf, nameOf, staffPos, ledgers } from "./notes.js";
 import * as A from "./audio.js";
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
@@ -13,6 +13,29 @@ export const SPEEDS = [
   { id: "easy", label: "🎵 Easy", k: 0.78 },
   { id: "normal", label: "🐇 Normal", k: 0.95 },
 ];
+
+// Four looks for the notes, from easiest to a hymnal's: one button steps through them and the tower remembers the last.
+// The staff looks are written in C (do is always the note under the staff), with real note shapes for how long each lasts.
+export const LOOKS = [
+  { id: "colors", label: "🎨 Colors" },
+  { id: "names", label: "🎨 do re mi" },
+  { id: "staff", label: "🎼 Color notes" },
+  { id: "ink", label: "🎼 Notes" },
+];
+const LOOK_KEY = "belltower:songlook";
+const savedLook = () => { try { const v = localStorage.getItem(LOOK_KEY); return LOOKS.some((l) => l.id === v) ? v : "colors"; } catch { return "colors"; } };
+/** The staff in the ribbon, in pixels: the top line's height and the gap of one step (line to space). */
+export const STAFF = { top: 34, step: 7 };
+/** Where a note sits on the ribbon's staff (px from the top): the top line is staff position 8. */
+export const staffY = (d) => STAFF.top + (8 - staffPos(d)) * STAFF.step;
+/** A note's shape from its beats: filled or open head, stem, dot, flag (a quarter note is one beat). */
+export function noteShape(beats) {
+  const b = Number(beats) || 1;
+  if (b >= 4) return { open: true, stem: false, dot: b >= 6 && b < 8, flag: false }; // whole (dotted: 6)
+  if (b >= 2) return { open: true, stem: true, dot: b >= 3, flag: false };           // half (dotted: 3)
+  if (b >= 1) return { open: false, stem: true, dot: b >= 1.5, flag: false };        // quarter (dotted: 1.5)
+  return { open: false, stem: true, dot: b >= 0.75, flag: true };                    // eighth
+}
 
 /** Words to sing along with: some lines sung one syllable a note, or every line lit up whole (a chant set to its Slavonic). */
 const hasWords = (h) => !!h.lines?.length && (h.lines.some((l) => l.w) || h.lines.every((l) => l.t));
@@ -114,7 +137,7 @@ export function mountSongbook(app, hymnId = "") {
   let voice = hymn.eastern ? "choir" : "bells";
   const langs = languagesOf(hymn);
   let lang = langs[0];
-  let names = false; // do-re-mi on the note pills: off, so the words are what gets sung
+  let look = savedLook(); // how the notes are drawn (LOOKS): colors unless the child picked another
   const speedK = () => (SPEEDS.find((s) => s.id === speedId) ?? SPEEDS[1]).k;
   let track = buildTrack(hymn, speedK(), lang);
   let curTime = 0;
@@ -145,6 +168,7 @@ export function mountSongbook(app, hymnId = "") {
 
       <div class="sing-ribbon" aria-label="Scrolling words and notes">
         <div class="sing-staff" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="sing-clef" aria-hidden="true">𝄞</div>
         <div class="sing-playhead" aria-hidden="true"></div>
         <div class="sing-lane" data-lane></div>
       </div>
@@ -156,7 +180,7 @@ export function mountSongbook(app, hymnId = "") {
           ${SPEEDS.map((s) => `<button type="button" class="sing-pill${s.id === speedId ? " on" : ""}" data-speed="${s.id}">${s.label}</button>`).join("")}
         </div>
         <button type="button" class="sing-pill" data-voice-mode>${voice === "choir" ? "🎶 Choir" : "🔔 Bells"}</button>
-        <button type="button" class="sing-pill" data-names aria-pressed="false">do re mi</button>
+        <button type="button" class="sing-pill" data-look aria-label="How the notes look"></button>
         ${langs.length > 1 ? `<div class="sing-pills" role="group" aria-label="Language">
           ${langs.map((l) => `<button type="button" class="sing-pill${l === lang ? " on" : ""}" data-lang="${l}">${esc(LANG_NAMES[l] ?? l)}</button>`).join("")}
         </div>` : ""}
@@ -177,7 +201,7 @@ export function mountSongbook(app, hymnId = "") {
   const toggleBtn = app.querySelector("[data-toggle]");
   const restartBtn = app.querySelector("[data-restart]");
   const voiceBtn = app.querySelector("[data-voice-mode]");
-  const namesBtn = app.querySelector("[data-names]");
+  const lookBtn = app.querySelector("[data-look]");
   const lyricsEl = app.querySelector("[data-lyrics]");
   let lyricSpans = [];
   let lyricVerses = [];
@@ -224,7 +248,20 @@ export function mountSongbook(app, hymnId = "") {
         dot.style.top = `${noteY(ev.pitchPos)}%`;
         dot.style.width = `${w}px`;
         dot.style.setProperty("--nc", ev.color);
-        dot.innerHTML = `<span>${esc(ev.name)}</span>`; // shown only with "do re mi" on (CSS)
+        // The staff looks (CSS): the pill becomes a note head at its real height, with a stem, dot or flag for its length.
+        const shape = noteShape(ev.beats);
+        dot.style.setProperty("--sy", `${staffY(ev.d)}px`);
+        dot.classList.toggle("open", shape.open);
+        dot.classList.toggle("nostem", !shape.stem);
+        dot.classList.toggle("down", ev.pitchPos >= 4);
+        dot.innerHTML = `<span>${esc(ev.name)}</span>${shape.dot ? '<u class="dot"></u>' : ""}${shape.flag ? '<u class="flag"></u>' : ""}`; // the name shows only with "do re mi" on (CSS)
+        for (const q of ledgers(ev.d)) {
+          const line = document.createElement("i");
+          line.className = "sing-ledger";
+          line.style.left = `${x - 6}px`;
+          line.style.top = `${STAFF.top + (8 - q) * STAFF.step}px`;
+          laneEl.append(line);
+        }
         laneEl.append(dot);
         noteEls.push({ idx: ev.idx, el: dot, t0: ev.t0, t1: ev.t1 });
       }
@@ -371,12 +408,18 @@ export function mountSongbook(app, hymnId = "") {
     voice = voice === "choir" ? "bells" : "choir";
     voiceBtn.textContent = voice === "choir" ? "🎶 Choir" : "🔔 Bells";
   });
-  namesBtn.addEventListener("click", () => {
-    names = !names;
-    namesBtn.classList.toggle("on", names);
-    namesBtn.setAttribute("aria-pressed", String(names));
-    ribbonEl.classList.toggle("names", names);
+  const paintLook = () => {
+    lookBtn.textContent = (LOOKS.find((l) => l.id === look) ?? LOOKS[0]).label;
+    ribbonEl.classList.toggle("names", look === "names");
+    ribbonEl.classList.toggle("staffy", look === "staff" || look === "ink");
+    ribbonEl.classList.toggle("ink", look === "ink");
+  };
+  lookBtn.addEventListener("click", () => {
+    look = LOOKS[(LOOKS.findIndex((l) => l.id === look) + 1) % LOOKS.length].id;
+    try { localStorage.setItem(LOOK_KEY, look); } catch { /* not kept */ }
+    paintLook();
   });
+  paintLook();
   app.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
     if (b.dataset.lang === lang) return;
     setPlaying(false);

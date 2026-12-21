@@ -1,7 +1,7 @@
 // Songbook tests: lyrical hymns filtered cleanly and monotonic beat-aligned note timelines.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { singableHymns, buildTrack, VERSE_GAP, lineSpan } from "../public/js/songbook.js";
+import { singableHymns, buildTrack, VERSE_GAP, lineSpan, noteShape, staffY, STAFF, LOOKS } from "../public/js/songbook.js";
 import { languagesOf } from "../public/js/hymns.js";
 
 test("singableHymns includes lyrical hymns and excludes wordless chimes", () => {
@@ -94,6 +94,25 @@ test("repeat a line: every line of every hymn, in every language, has its own st
         end = span.t1;
       }
       assert.equal(lineSpan(tr, tr.words.length), null);
+    }
+  }
+});
+
+test("the staff looks: note shapes follow the beats, and every note of every hymn fits on the ribbon's staff", () => {
+  assert.deepEqual(LOOKS.map((l) => l.id), ["colors", "names", "staff", "ink"], "easiest first");
+  assert.deepEqual(noteShape(0.5), { open: false, stem: true, dot: false, flag: true }, "eighth");
+  assert.deepEqual(noteShape(1), { open: false, stem: true, dot: false, flag: false }, "quarter");
+  assert.deepEqual(noteShape(1.5), { open: false, stem: true, dot: true, flag: false }, "dotted quarter");
+  assert.deepEqual(noteShape(2), { open: true, stem: true, dot: false, flag: false }, "half");
+  assert.deepEqual(noteShape(3), { open: true, stem: true, dot: true, flag: false }, "dotted half");
+  assert.deepEqual(noteShape(4), { open: true, stem: false, dot: false, flag: false }, "whole");
+  assert.equal(staffY(2), STAFF.top + 8 * STAFF.step, "mi sits on the bottom line");
+  assert.equal(staffY(0), STAFF.top + 10 * STAFF.step, "do sits on its ledger line under the staff");
+  for (const h of singableHymns()) {
+    for (const e of buildTrack(h, 0.78).events) {
+      if (e.d == null) continue;
+      const y = staffY(e.d);
+      assert.ok(y >= 16 && y <= 134, `${h.id}: a note at ${y}px falls off the staff or onto the words`);
     }
   }
 });
