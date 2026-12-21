@@ -5,6 +5,8 @@ import { FACES, FACE_LOOKS, faceEmoji, faceHtml, faceName, GRADES, gradeName, ki
 import { createCode, linkKid, unlinkKid, syncNow, SYNC_API } from "/js/sync.js";
 import { WORDS, CODE_ALPHABET } from "/js/sync-merge.js";
 import { syncStatus, syncStateOf, codeParts, sayChar, isFinalWord, parseCodeInput, assembleCode, kidLinkedTo, hasKidSaves } from "/js/sync-ui.js";
+import { initGamepad } from "/js/gamepad.js";
+initGamepad(); // a game controller moves around this page too (kit/gamepad.js: A opens, B goes back)
 
 const app = document.getElementById("app");
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };

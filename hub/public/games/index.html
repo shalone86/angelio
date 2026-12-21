@@ -14,11 +14,11 @@
   <link rel="stylesheet" href="/fonts/fonts.css">
   <link rel="stylesheet" href="/css/hub.css">
 </head>
-<body>
+<body data-gp-hints>
 <div class="sky" aria-hidden="true"><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="cloud c4"></div></div>
 <main>
-  <header class="section-header">
-    <a class="section-feather" href="/" aria-label="Angelio home" title="Angelio home"><img src="/icon.svg" alt="" width="34" height="34"></a>
+  <header class="section-header" data-gp-section>
+    <a class="section-feather" href="/" data-gp-no-back aria-label="Angelio home" title="Angelio home"><img src="/icon.svg" alt="" width="34" height="34"></a>
     <a class="section-feather" href="/games/" aria-current="page" aria-label="Angelio Games home" title="Angelio Games home"><img src="/games/icon.svg" alt="" width="34" height="34"></a>
     <a class="bell-pill" id="bell-pill" href="/games/diorama/" aria-label="Parish Bells and Voxel Diorama"></a>
   </header>
@@ -27,9 +27,9 @@
     <h1>Pick a game!</h1>
     <p class="lede">Games in and around the church. Tap 🔊 to hear what a game is.</p>
   </section>
-  <section class="game-tiles" id="games" aria-label="Games"></section>
-  <section class="diorama-banner" id="diorama-banner" aria-label="Prize Box and Voxel Diorama"></section>
-  <p class="sticker-world-action"><a class="sticker-world-button" href="/stickers/">🌍 Play in Sticker World</a></p>
+  <section class="game-tiles" id="games" aria-label="Games" data-gp-section></section>
+  <section class="diorama-banner" id="diorama-banner" aria-label="Prize Box and Voxel Diorama" data-gp-section></section>
+  <p class="sticker-world-action" data-gp-section><a class="sticker-world-button" href="/stickers/">🌍 Play in Sticker World</a></p>
   <footer><p><a href="/">All of Angelio</a> · <a href="/privacy">Privacy</a></p></footer>
 </main>
 <script type="module" src="/games/games.js"></script>

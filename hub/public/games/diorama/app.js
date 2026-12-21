@@ -34,7 +34,7 @@ registerGamepadHandler((cur, prev) => {
     if (document.body.classList.contains("sheet-open")) { closeSheets(); return true; }
   }
   return false;
-});
+}, { passive: true }); // only B (closing its panels): the rest of the page moves like any menu
 
 const $ = (s, el = document) => el.querySelector(s);
 const DEMO = new URLSearchParams(location.search).has("demo") || location.hash === "#demo";
