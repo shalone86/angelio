@@ -554,6 +554,7 @@ Topics only: we write all our own sentences, pictures and wording.
   holidays (with feast days: All Saints' Day, Christmas, Easter), titles of books and songs, commas in place
   names and dates, apostrophes.
 - **Words** (folded into **Read Aloud**, **Grammar!**, and **Spelling** — no separate "Word Workshop" app): rhyming words, synonyms and antonyms, homographs, homophones
+  **Dec 21, 2026: built in Read Aloud** — 13 "what does it mean?" levels, 1st to 5th grade (opposites, same-meaning words, synonyms, antonyms, word clues, prefix, suffix and root meanings, two-meaning words): `docs/wip/learning-gaps/read-meaning.md`. Homophones and rhyme-sets still open.
   (Articulate already has a homophone list), troublesome words (to/too/two, their/there/they're), compound
   words, prefixes and suffixes.
 - **Research skills**: ABC order (to the 1st, 2nd letter), dictionary guide words, parts of a book (title page,
