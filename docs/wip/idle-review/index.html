@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standing still: poses and fidgets</title>
+<meta name="claude:search" content="A try-out page for blocky voxel characters who are standing still. A live 3D stage at the top shows a woman, a girl, a man and a boy in standing poses such as hand on hip, hands in pockets, hands behind the back, arms crossed and thinking, with switches for small fidgets: breathing, shifting weight and glancing about. Below, cards say what each pose and fidget does and doesn't do and let you pick yes, no or yes with changes, and a button copies the answers as text. Also called an idle animation test or design review.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: the live stage stays pinned at the top; the cards scroll under it. One column, phone first. (Same look as the hair test.) */
+:root {
+  --bg: #fbf6ea; --card: #fffdf7; --ink: #2b2416; --muted: #6f6450; --line: #e4d9c0;
+  --leaf: #2e7d46; --leaf-soft: #dff0dc; --honey: #b9790f; --honey-soft: #fbeccb; --no: #a8432f; --no-soft: #f8dfd8;
+  --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif; --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #171a17; --card: #20251f; --ink: #f1ecdd; --muted: #a9a48f; --line: #363c33;
+  --leaf: #7fd08f; --leaf-soft: #23382a; --honey: #f0bb55; --honey-soft: #3a3020; --no: #f0957f; --no-soft: #40261f; color-scheme: dark; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 400 1rem/1.45 var(--body); }
+main { max-width: 720px; margin: 0 auto; padding: 0 16px 80px; display: grid; gap: 14px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: 1.7rem; padding-top: 18px; }
+h3 { font-size: 1.08rem; }
+p { margin: 0; }
+.lede { color: var(--muted); }
+.stage { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 8px 0; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
+.view { position: relative; width: 100%; height: 38vh; min-height: 220px; border-radius: 14px; overflow: hidden; background: #bfe3f2; border: 1px solid var(--line); touch-action: pan-y; cursor: grab; }
+.view canvas { width: 100%; height: 100%; display: block; }
+.view .tag { position: absolute; left: 8px; top: 8px; background: rgba(20, 20, 20, .72); color: #fff; font: 800 .8rem var(--display); padding: 3px 10px; border-radius: 99px; pointer-events: none; }
+.view .wait { position: absolute; inset: 0; display: grid; place-items: center; color: #234; font: 800 1rem var(--display); pointer-events: none; }
+.bar { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 99px; overflow: hidden; background: var(--card); }
+.seg button, .tool { font: 800 .78rem var(--display); color: var(--ink); background: transparent; border: 0; padding: 5px 9px; cursor: pointer; min-height: 34px; }
+.seg button[aria-pressed="true"] { background: var(--leaf); color: var(--bg); }
+.tool { border: 1.5px solid var(--line); border-radius: 99px; background: var(--card); }
+.tool[aria-pressed="true"] { background: var(--honey-soft); border-color: var(--honey); }
+.sw { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--line); cursor: pointer; padding: 0; }
+.sw[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--honey); }
+.amt { display: inline-flex; align-items: center; gap: 6px; font: 800 .78rem var(--display); color: var(--muted); }
+.amt input { width: 110px; accent-color: var(--leaf); }
+button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--honey); outline-offset: 2px; }
+.card { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 12px 14px; display: grid; gap: 8px; }
+.card.on { border-color: var(--leaf); box-shadow: 0 0 0 2px var(--leaf-soft); }
+.card header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.card header h3 { flex: 1; min-width: 9em; }
+.show { font: 800 .84rem var(--display); border: 1.5px solid var(--leaf); color: var(--leaf); background: transparent; border-radius: 99px; padding: 6px 12px; cursor: pointer; min-height: 36px; }
+dl { margin: 0; display: grid; gap: 4px; }
+dl div { display: grid; grid-template-columns: 5.2em 1fr; gap: 8px; }
+dt { font: 800 .8rem var(--display); color: var(--muted); padding-top: 2px; }
+dd { margin: 0; }
+.pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.pick label { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid var(--line); border-radius: 12px; padding: 7px 11px; cursor: pointer; font-weight: 700; min-height: 40px; }
+.pick label:has(input:checked) { border-color: var(--leaf); background: var(--leaf-soft); }
+.pick label.no:has(input:checked) { border-color: var(--no); background: var(--no-soft); }
+textarea { width: 100%; min-height: 44px; border: 1.5px solid var(--line); border-radius: 12px; padding: 8px 10px; font: 400 1rem var(--body); color: var(--ink); background: var(--bg); resize: vertical; }
+.done { position: sticky; bottom: 0; background: var(--bg); border-top: 1px solid var(--line); padding: 8px 0 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.copy { font: 800 .95rem var(--display); background: var(--leaf); color: var(--bg); border: 0; border-radius: 99px; padding: 9px 18px; cursor: pointer; }
+.count { color: var(--muted); font-weight: 700; }
+#out { display: none; width: 100%; min-height: 140px; font: 400 .85rem ui-monospace, Menlo, monospace; }
+#out.open { display: block; }
+@media (max-width: 420px) { dl div { grid-template-columns: 1fr; gap: 0; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Standing still: poses and fidgets</h1>
+  <p class="lede">Your own man, woman, boy and girl. Each pose is your stand frame with only the arms moved: same sleeves, same hands, never longer. Drag the picture to look round.</p>
+  <section class="stage" aria-label="Live stage">
+    <div class="view" id="view"><canvas id="cv"></canvas><span class="tag" id="tag"></span><span class="wait" id="wait">Getting everyone ready…</span></div>
+    <div class="bar" id="poses" role="group" aria-label="Pose"></div>
+    <div class="bar" id="fids">
+      <button type="button" class="tool" data-fid="bob" aria-pressed="false">Bob (today)</button>
+      <button type="button" class="tool" data-fid="breathe" aria-pressed="true">A Breathe</button>
+      <button type="button" class="tool" data-fid="shift" aria-pressed="true">B Shift</button>
+      <button type="button" class="tool" data-fid="glance" aria-pressed="true">C Glance</button>
+      <label class="amt">How much <input type="range" id="amount" min="0.4" max="2.5" step="0.1" value="1"></label>
+    </div>
+    <div class="bar">
+      <span class="seg" role="group" aria-label="Who to watch" id="who">
+        <button type="button" data-who="-1" aria-pressed="true">Everyone</button><button type="button" data-who="0" aria-pressed="false">👩</button><button type="button" data-who="1" aria-pressed="false">👧</button><button type="button" data-who="2" aria-pressed="false">👨</button><button type="button" data-who="3" aria-pressed="false">👦</button>
+      </span>
+      <button type="button" class="tool" id="back" aria-pressed="false">From the back</button>
+    </div>
+  </section>
+  <div id="cards" style="display:grid;gap:14px"></div>
+  <article class="card">
+    <h3>Anything else?</h3>
+    <textarea id="n-other" placeholder="Other poses you want, who should stand how, how much…" aria-label="Other notes"></textarea>
+  </article>
+  <div class="done">
+    <button type="button" class="copy" id="copy">Copy my answers</button><span class="count" id="count"></span>
+    <textarea id="out" readonly aria-label="Your answers"></textarea>
+  </div>
+</main>
+<script src="three-r128.min.js"></script>
+<script type="module">
+import { POSES, poseFrame } from "./poses.js";
+
+// what he answers on: the poses, then the fidgets. `does` / `not` are the card's two lines.
+const ITEMS = [
+  { id: "hip", kind: "pose", name: "Hand on hip", does: "One elbow out, hand on the hip; the other arm hangs.", not: "Grown-ups only: a child's arm is a sleeve and a hand, too short for an elbow." },
+  { id: "pockets", kind: "pose", name: "Hands in pockets", does: "The hands disappear into the trousers; the arms end at the sleeve.", not: "Trousers only: not Mom or the girl in a dress. On the boy the arm is one block, so it can look like no arm." },
+  { id: "back", kind: "pose", name: "Hands behind back", does: "The arms go back and the hands meet behind. Reads best from the side and the back.", not: "From the front you only see the arms stop at the elbow." },
+  { id: "crossed", kind: "pose", name: "Arms crossed", does: "A bar of sleeve across the chest, one hand showing.", not: "Uses one block more than the arms have (the fold). On children it sits right under the chin." },
+  { id: "think", kind: "pose", name: "Thinking", does: "One hand up under the chin, the head turned and tipped up a little; a grown-up's other arm folds across.", not: "The hand can't go on the face (skin on skin disappears), so it sits just below. A child only raises the one hand." },
+  { id: "front", kind: "pose", name: "Hands together in front", does: "My extra, for dresses (no pockets): the hands rest in front of the hips.", not: "The two hands sit a block apart, not touching." },
+  { id: "mix", kind: "mode", name: "Mix", does: "Each person takes a pose that suits them and changes it now and then (every 6 to 10 seconds here; in a lesson it would be on cue or far slower).", not: "Doesn't know the story: a pose could land at the wrong moment unless the lesson sets it." },
+  { id: "breathe", kind: "fid", name: "A Breathe", does: "The chest and shoulders rise and fall slowly, a small part of a block; the head rides along. Children a little faster.", not: "No block changes place. Takes the place of today's bob, which drops the head a whole block." },
+  { id: "shift", kind: "fid", name: "B Shift", does: "Now and then he leans his weight to one side, the head staying level, then back.", not: "The feet don't move. Not for someone sitting or kneeling." },
+  { id: "glance", kind: "fid", name: "C Glance", does: "Now and then the head turns a little to look at something, then back (the head turn the lessons already have, done by itself).", not: "Looks nowhere in particular: it should stop while someone is speaking to him." },
+];
+const POSE_IDS = ["stand", ...Object.keys(POSES)], FIDS = ["bob", "breathe", "shift", "glance"];
+const fid = { bob: false, breathe: true, shift: true, glance: true };
+let pose = "mix", who = -1, amount = 1, fromBack = false;
+
+const LOOKS = [{ "#ff9966": "#b8508a" }, { "#ff9966": "#e9a13b", "#ffcc99": "#f3ead2" }, { "#ffcc99": "#4f7fd0", "#ffcccc": "#3a2a22" }, { "#ffcc99": "#3f9a63" }];
+const COMMON = { "#255359": "#6b3f1f", "#0066ff": "#2a3a6a", "#cccc99": "#e8b98a", "#3399cc": "#e8b98a", "#ff9999": "#6b4423", "#ffcccc": "#3a2a22" };
+const V = 0.15, SIZE = [1, 0.8, 1, 0.8], SLUGS = ["woman", "child-girl", "man", "child"];
+
+const cv = document.getElementById("cv"), view = document.getElementById("view");
+const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+const scene = new THREE.Scene(); scene.background = new THREE.Color("#bfe3f2");
+const cam = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
+scene.add(new THREE.HemisphereLight(0xffffff, 0xb9c7a0, 0.78));
+const sun = new THREE.DirectionalLight(0xfff4de, 0.62); sun.position.set(2.5, 4, 3); scene.add(sun);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(6, 48), new THREE.MeshLambertMaterial({ color: "#a9d18e" })); ground.rotation.x = -Math.PI / 2; scene.add(ground);
+
+const m4 = new THREE.Matrix4(), col = new THREE.Color(), box = new THREE.BoxGeometry(V, V, V);
+function blocks(cells, at) {
+  const m = new THREE.InstancedMesh(box, new THREE.MeshLambertMaterial({ color: 0xffffff }), cells.length);
+  cells.forEach(([x, y, z, c], j) => { m4.makeTranslation((x - at[0]) * V, (y - at[1]) * V, (z - at[2]) * V); m.setMatrixAt(j, m4); m.setColorAt(j, col.set(c)); });
+  return m;
+}
+/** One frame: the legs, the chest (apart, so it can breathe) and the head on a pivot at the neck. */
+function buildFrame(raw, look) {
+  const low = raw.map((c) => [c[0], c[1], c[2], c[3].toLowerCase()]), eyes = low.filter((c) => c[3] === "#0066ff");
+  const cx = eyes.reduce((a, c) => a + c[0], 0) / eyes.length, zs0 = low.map((c) => c[2]), cz = (Math.min(...zs0) + Math.max(...zs0)) / 2, y0 = Math.min(...low.map((c) => c[1]));
+  const cells = low.map(([x, y, z, c]) => [x - cx, y - y0 + 0.5, z - cz, look[c] ?? COMMON[c] ?? c]);
+  const eyeY = Math.max(...eyes.map((c) => c[1])) - y0 + 0.5, neck = eyeY + 2 - 3.5, waist = neck - 2;
+  const head = cells.filter((c) => c[1] > neck), chest = cells.filter((c) => c[1] <= neck && c[1] > waist), legs = cells.filter((c) => c[1] <= waist);
+  const zs = head.map((c) => c[2]), mid = (Math.min(...zs) + Math.max(...zs)) / 2;
+  const g = new THREE.Group(), up = new THREE.Group(), pivot = new THREE.Group();
+  up.position.y = waist * V; pivot.position.set(0, neck * V, mid * V);
+  g.add(blocks(legs, [0, 0, 0])); up.add(blocks(chest, [0, waist, 0])); pivot.add(blocks(head, [0, neck, mid])); g.add(up, pivot);
+  return { g, up, pivot, neckY: neck * V, chestH: (neck - waist) * V };
+}
+
+const figs = [], rnd = (a, b) => a + Math.random() * (b - a);
+function makeFig(i, frames) {
+  const group = new THREE.Group(), inner = new THREE.Group(); inner.scale.setScalar(SIZE[i]); group.add(inner);
+  const sets = {};
+  for (const id of POSE_IDS) {
+    const f0 = id === "stand" ? frames[0] : poseFrame(frames[0], id); if (!f0) continue;
+    const f1 = id === "stand" ? frames[1] : frames[1] && poseFrame(frames[1], id);
+    sets[id] = [f0, f1 || f0].map((f) => { const fr = buildFrame(f, LOOKS[i]); fr.g.visible = false; inner.add(fr.g); return fr; });
+  }
+  const shadow = new THREE.Mesh(new THREE.CircleGeometry(0.42 * SIZE[i], 24), new THREE.MeshBasicMaterial({ color: "#3d5a2a", transparent: true, opacity: 0.28 })); shadow.rotation.x = -Math.PI / 2; shadow.position.set((i - 1.5) * 1.15, 0.004, 0); scene.add(shadow);
+  group.position.x = (i - 1.5) * 1.15; scene.add(group);
+  figs.push({ i, group, inner, sets, cur: null, mine: "stand", nextPose: rnd(0.5, 3), pop: 1, lean: 0, leanWant: 0, nextLean: rnd(2, 5), yaw: 0, tip: 0, look: [0, 0], nextLook: rnd(1, 4), lookEnd: 0, phase: i * 1.9, period: SIZE[i] < 1 ? 3.1 : 4.2 });
+}
+function drive(f, t, dt) {
+  // which pose: the one picked (a body that can't do it stands), or in Mix its own, changed now and then
+  if (pose === "mix") { if (t > f.nextPose) { const all = Object.keys(f.sets).filter((k) => k !== f.mine); f.mine = all[Math.floor(Math.random() * all.length)]; f.nextPose = t + rnd(6, 10); } }
+  else f.mine = f.sets[pose] ? pose : "stand";
+  const fr = f.sets[f.mine][fid.bob && Math.floor(t / 0.6 + f.i * 0.37) % 2 ? 1 : 0];
+  if (fr !== f.cur) { if (f.cur) { f.cur.g.visible = false; if (f.cur !== f.sets[f.mine][0] && f.cur !== f.sets[f.mine][1]) f.pop = 0; } fr.g.visible = true; f.cur = fr; }
+  f.pop = Math.min(1, f.pop + dt / 0.22);                              // a new pose settles with a small dip, not a snap
+  const A = amount, b = fid.breathe ? 0.5 - 0.5 * Math.cos((t + f.phase) * 2 * Math.PI / f.period) : 0, rise = 0.06 * A * b;
+  fr.up.scale.set(1 + 0.02 * A * b, 1 + rise, 1 + 0.07 * A * b);
+  if (fid.shift) { if (t > f.nextLean) { f.leanWant = f.leanWant ? 0 : Math.random() < 0.5 ? -1 : 1; f.nextLean = t + rnd(4, 8); } } else f.leanWant = 0;
+  f.lean += (f.leanWant - f.lean) * (1 - Math.exp(-2.2 * dt));
+  if (fid.glance) {
+    if (t > f.nextLook) { f.look = [rnd(-0.12, 0.1), rnd(0.25, 0.5) * (Math.random() < 0.5 ? -1 : 1)]; f.lookEnd = t + rnd(1.2, 2.4); f.nextLook = f.lookEnd + rnd(3, 8); }
+    if (t > f.lookEnd) f.look = [0, 0];
+  } else f.look = [0, 0];
+  const base = POSES[f.mine]?.head || [0, 0], e = 1 - Math.exp(-7 * dt);
+  f.tip += (base[0] + f.look[0] - f.tip) * e; f.yaw += (base[1] + f.look[1] - f.yaw) * e;
+  const dip = Math.sin(f.pop * Math.PI) * 0.035;
+  f.inner.rotation.z = f.lean * 0.045 * A; f.inner.position.x = -f.lean * 0.03 * A; f.inner.scale.set(SIZE[f.i], SIZE[f.i] * (1 - dip), SIZE[f.i]);
+  fr.pivot.position.y = fr.neckY + fr.chestH * rise; fr.pivot.rotation.set(f.tip, f.yaw, -f.lean * 0.045 * A, "YXZ");
+}
+
+let az = 0.45, azWant = 0.45, drag = null;
+view.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, az: azWant }; view.setPointerCapture(e.pointerId); });
+view.addEventListener("pointermove", (e) => { if (drag) azWant = drag.az - (e.clientX - drag.x) * 0.012; });
+for (const ev of ["pointerup", "pointercancel"]) view.addEventListener(ev, () => { drag = null; });
+const target = new THREE.Vector3(0, 0.6, 0), want = new THREE.Vector3();
+function aim(dt) {
+  const w = view.clientWidth, h = view.clientHeight;
+  if (cv.width !== Math.round(w * renderer.getPixelRatio()) || cv.height !== Math.round(h * renderer.getPixelRatio())) { renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+  const f = figs[who], half = Math.tan(cam.fov * Math.PI / 360);
+  const wide = f ? 1.5 : 4.9, tall = f ? 1.75 : 2.1, dist = Math.max(wide / (2 * half * cam.aspect), tall / (2 * half));
+  want.set(f ? f.group.position.x : 0, f ? 0.62 * SIZE[f.i] : 0.62, 0);
+  const k = 1 - Math.exp(-6 * dt); target.lerp(want, k); az += (azWant - az) * k;
+  cam.position.set(target.x + Math.sin(az) * dist, target.y + 0.45, Math.cos(az) * dist); cam.lookAt(target);
+}
+const nameOf = (id) => (id === "stand" ? "Stand" : id === "mix" ? "Mix" : POSES[id].name);
+let last = performance.now(), T = 0;
+function tick(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; T += dt;
+  for (const f of figs) drive(f, T, dt);
+  const f = figs[who], cant = pose !== "mix" && pose !== "stand" && (f ? !f.sets[pose] : figs.some((x) => !x.sets[pose]));
+  document.getElementById("tag").textContent = nameOf(pose) + (pose === "mix" && f ? ": " + nameOf(f.mine) : "") + (cant ? (f ? " (can't: stands)" : " (some can't: they stand)") : "");
+  aim(dt); renderer.render(scene, cam); requestAnimationFrame(tick);
+}
+window.idleTest = { figs, set(o) { Object.assign(fid, o.fid || {}); if (o.pose) pose = o.pose; if (o.who != null) who = o.who; if (o.az != null) az = azWant = o.az; if (o.amount) amount = o.amount; paintUI(); } };
+
+// ── the switches and the cards ──
+const $$ = (s) => [...document.querySelectorAll(s)], el = (tag, props = {}, kids = []) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+for (const id of ["mix", ...POSE_IDS]) document.getElementById("poses").append(el("button", { type: "button", className: "tool", textContent: nameOf(id), onclick: () => { pose = id; paintUI(); } }, []));
+$$("#poses button").forEach((b, k) => { b.dataset.pose = ["mix", ...POSE_IDS][k]; });
+for (const it of ITEMS) {
+  const show = el("button", { type: "button", className: "show", textContent: it.kind === "fid" ? "Show only this" : "Show" });
+  show.onclick = () => { if (it.kind === "fid") { FIDS.forEach((k) => { fid[k] = k === it.id; }); pose = "stand"; } else pose = it.id; paintUI(); };
+  const pick = el("div", { className: "pick" }, [["Yes", "yes", ""], ["No", "no", "no"], ["Yes, with changes", "chg", ""]].map(([v, s, cls]) => el("label", { className: cls }, [el("input", { type: "radio", name: it.id, id: `r-${it.id}-${s}`, value: v }), " " + v])));
+  const row = (a, b) => el("div", {}, [el("dt", { textContent: a }), el("dd", { textContent: b })]);
+  document.getElementById("cards").append(el("article", { className: "card" }, [el("header", {}, [el("h3", { textContent: it.name }), show]), el("dl", {}, [row("Does", it.does), row("Doesn't", it.not)]), pick, el("textarea", { id: "n-" + it.id, placeholder: "Notes", ariaLabel: "Notes on " + it.name })]));
+  document.getElementById("cards").lastChild.dataset.item = it.id;
+}
+function paintUI() {
+  for (const b of $$("#poses button")) b.setAttribute("aria-pressed", b.dataset.pose === pose);
+  for (const b of $$("#fids [data-fid]")) b.setAttribute("aria-pressed", !!fid[b.dataset.fid]);
+  for (const b of $$("#who button")) b.setAttribute("aria-pressed", +b.dataset.who === who);
+  for (const c of $$(".card[data-item]")) c.classList.toggle("on", c.dataset.item === pose || !!fid[c.dataset.item]);
+  document.getElementById("back").setAttribute("aria-pressed", fromBack);
+}
+for (const b of $$("#fids [data-fid]")) b.addEventListener("click", () => { const k = b.dataset.fid; fid[k] = !fid[k]; if (k === "bob" && fid.bob) fid.breathe = false; if (k === "breathe" && fid.breathe) fid.bob = false; paintUI(); });
+for (const b of $$("#who button")) b.addEventListener("click", () => { who = +b.dataset.who; paintUI(); });
+document.getElementById("back").addEventListener("click", () => { fromBack = !fromBack; azWant = fromBack ? Math.PI - 0.5 : 0.45; paintUI(); });
+document.getElementById("amount").addEventListener("input", (e) => { amount = +e.target.value; });
+
+function answers() {
+  const val = (id) => document.getElementById(id).value.trim(), lines = ["Standing still answers"];
+  for (const it of ITEMS) { const p = document.querySelector(`input[name="${it.id}"]:checked`); lines.push(`${it.name}: ${p ? p.value : "(no answer)"}${val("n-" + it.id) ? " — " + val("n-" + it.id) : ""}`); }
+  lines.push(`How much: ${amount}`); if (val("n-other")) lines.push(`Other: ${val("n-other")}`);
+  return lines.join("\n");
+}
+const count = () => { document.getElementById("count").textContent = `${ITEMS.filter((it) => document.querySelector(`input[name="${it.id}"]:checked`)).length} of ${ITEMS.length} answered`; };
+document.addEventListener("change", count); count();
+document.getElementById("copy").addEventListener("click", async () => {
+  const text = answers(), out = document.getElementById("out"), btn = document.getElementById("copy");
+  out.value = text; out.classList.add("open");
+  try { await navigator.clipboard.writeText(text); btn.textContent = "Copied. Paste it to Claude"; } catch { out.select(); btn.textContent = "Select the text below and copy it"; }
+});
+
+const models = Object.fromEntries((await (await fetch("models.json")).json()).map((m) => [m.slug, m.frames]));
+SLUGS.forEach((s, i) => makeFig(i, models[s]));
+document.getElementById("wait").remove(); paintUI(); requestAnimationFrame(tick);
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

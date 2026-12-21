@@ -17,8 +17,8 @@
 </head>
 <body>
 <main>
-  <h1>New levels: Letter Lane, math, Grammar!</h1>
-  <p class="lede">24 new levels from the gap list. Tap ▶ Play it to try the real level right here (the first screen is its teaching card). Mark each one, add a note where you want a change, then copy your answers at the bottom. You don't have to play them all: one or two per app tells you a lot.</p>
+  <h1 id="h1"></h1>
+  <p class="lede" id="lede"></p>
 
   <div class="player small" id="player">
     <div class="acts">
@@ -45,16 +45,9 @@
 <script type="module">
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const levels = await (await fetch("levels.json")).json();
-const NOTES = {
-  letters: "No voice here: on this page the sounds may be silent or a robot voice. On the real site Mom's and Dad's recordings play.",
-  grammar: "Not built: commands, linking verbs, abbreviations, and Writing's proofreading. The roadmap gives no grade or shape for them.",
-};
-const NEXT = [
-  ["live", "Put these live once your changes are in", [["yes", "Yes"], ["wait", "Wait", 1]]],
-  ["grammar-more", "Grammar!: commands, linking verbs, abbreviations", [["build", "Build them, you pick the grades"], ["later", "Later", 1]]],
-];
-const KEY = "new-levels-review:v1";
+const cfg = await (await fetch("levels.json")).json(), levels = cfg.levels;
+$("h1").textContent = cfg.h1; $("lede").textContent = cfg.lede;
+const NOTES = cfg.notes, NEXT = cfg.next, KEY = cfg.key;
 let state = { pick: {}, notes: {} };
 try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { /* fine without */ }
 const hot = window.claude?.hot;
@@ -97,7 +90,7 @@ document.addEventListener("click", (e) => {
 function answers() {
   const W = { good: "GOOD", change: "CHANGE", yes: "YES", wait: "WAIT", build: "BUILD THEM", later: "LATER" };
   const line = (id, name) => `- ${name}: ${state.pick[id] ? W[state.pick[id]] : "(not chosen)"}${state.notes[id]?.trim() ? `\n    note: ${state.notes[id].trim()}` : ""}`;
-  return ["New levels review", "", ...apps.flatMap((a) => { const ls = levels.filter((l) => l.app === a); return [`${ls[0].appName}:`, ...ls.map((l) => line(key(l), `${l.title} (${l.id})`)), ""]; }),
+  return [cfg.h1, "", ...apps.flatMap((a) => { const ls = levels.filter((l) => l.app === a); return [`${ls[0].appName}:`, ...ls.map((l) => line(key(l), `${l.title} (${l.id})`)), ""]; }),
     "What next:", ...NEXT.map(([id, t]) => line(`x-${id}`, t))].join("\n");
 }
 $("copy").addEventListener("click", async () => {

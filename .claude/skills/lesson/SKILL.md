@@ -47,3 +47,8 @@ Angelio" button, or his saying so in chat (then `npm run send -- <course>/<lesso
 
 Sending puts the video, thumbnail, quiz and words with source links in Watch & Sing, in place of the old video it
 replaces. Set the checklist entry to `done`, commit and push (`main`).
+
+## 3D lessons: people standing around
+
+His wish (Dec 21, 2026): background characters must not all stand the same way. Where it fits the scene, cue a standing pose
+for some of them, a different one each (`dad: pockets`, `hands-back`, `arms-crossed`, `think`), and leave some plain. Rules: `docs/lesson-fixes.md`, how they work: `docs/3d-tricks.md`.

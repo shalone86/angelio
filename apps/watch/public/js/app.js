@@ -19,7 +19,7 @@ import { afterVoice, beforeWhy } from "./quiz-voice.js";
 import { quizTip, QUIZ_TIP } from "./quiz-tip.js";
 import { SCENES, sceneIdForCourse } from "./course-scenes.js";
 import { mountScene } from "./scene-hero.js";
-import { seasonOn, matchesSeason, jesseTreeShows, storyOrder, christmasComing, COMING } from "./season.js";
+import { seasonOn, matchesSeason, jesseTreeShows, storyOrder, christmasComing, COMING, SEASONS, seasonLessons } from "./season.js";
 import { vary } from "./kit/vary.js";
 import { cleanPlayer, playable, timedLines } from "./song3d/data.js";
 import { backTarget, lengthLabel } from "./nav.js";
@@ -30,7 +30,17 @@ const app = document.getElementById("app");
 let LIB = { courses: [], albums: [], lessons: [], songs: [] };
 const lessonById = (id) => LIB.lessons.find((l) => l.id === id);
 const songById = (id) => LIB.songs.find((s) => s.id === id);
-const courseById = (id) => LIB.courses.find((c) => c.id === id);
+// The season cards on angelio.org's home open these as courses (Shalone, Dec 21: they landed on the Watch & Sing home,
+// not the season's lessons): "christmas-coming" (Dec 17 to 24) and one per season (advent, christmas, lent, holyweek,
+// easter: the lessons on that season's shelf). Built from season.js, never saved in the library; a real course with the same id wins.
+const seasonCourse = (id) => {
+  const c = id === "christmas-coming" ? { title: COMING.label, emoji: COMING.emoji, items: COMING.lessons }
+    : Object.prototype.hasOwnProperty.call(SEASONS, id) && id !== "ordinary"
+      ? { title: SEASONS[id].label, emoji: SEASONS[id].emoji, items: seasonLessons(LIB.lessons, id) } : null;
+  const items = c ? c.items.filter((i) => lessonById(i)) : [];
+  return items.length ? { id, ...c, items } : undefined;
+};
+const courseById = (id) => LIB.courses.find((c) => c.id === id) ?? seasonCourse(id);
 const albumById = (id) => LIB.albums.find((a) => a.id === id);
 const personById = (id) => LIB.people?.find((p) => p.id === id);
 const personId = (name) => name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -461,6 +471,11 @@ function viewClickAlong(l, course, list, next, back) {
   const onMsg = (e) => {
     if (e.origin !== location.origin || e.source !== frame.contentWindow || !e.data || typeof e.data.three !== "string") return;
     const d = e.data;
+    if (d.three === "full") {   // an iPhone has no full screen for a page: the frame covers the whole screen instead
+      const box = frame.parentElement, on = !!d.on;
+      box.classList.toggle("full", on);
+      document.documentElement.classList.toggle("click-along-full", on);
+    }
     if (d.three === "size" && Number.isFinite(d.h)) frame.style.height = `${Math.min(2000, Math.max(200, Math.ceil(d.h)))}px`;
     if (d.three === "end") {
       markWatched(l.id);
@@ -476,7 +491,7 @@ function viewClickAlong(l, course, list, next, back) {
     }
   };
   addEventListener("message", onMsg);
-  return () => removeEventListener("message", onMsg);
+  return () => { removeEventListener("message", onMsg); document.documentElement.classList.remove("click-along-full"); };
 }
 
 // ───────── the quiz ─────────

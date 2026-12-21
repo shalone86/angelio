@@ -84,3 +84,26 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Raphael with Tobias is disguised as a man for the trip (a plain traveler); the angel appears only when he says who he is (`hide` the man, `show` the angel on the same mark) (Dec 20).
 - A mark stands clear of every step in the ground (a terrace edge clipped a man's legs): look at the feet in a picture (Dec 20).
 - The computer voice trips on "St.": in a spoken quote leave the abbreviation out with "..." (Dec 20).
+- A camera never sits between two people standing close (the manger shot cut through Mary's and Joseph's heads): use the shot from in front (Dec 20).
+- A night scene keeps the sky open and the ground light enough to see faces; a tall mountain hides the stars (Dec 20).
+- Two people who share a scene but not a moment (David and Isaiah) stand well apart, never on marks made for an embrace or anointing (Dec 20).
+- Ground patches each get their own height (`0.004 + i * 0.002`); patches on shared heights flickered in the Abraham scene (Dec 21).
+- A draft page carries the notes panel (`tools/lesson-notes-panel.html`, put before `</body>`; the artifact declares `db`): he types notes there and they are read from the `notes` collection; he does not use artifact comments (Dec 21).
+- Questions are spaced evenly: one after every point, so no long stretch of video without one, most of all in long lessons (he called the Story of Salvation's pacing the best; old lessons stay as they are) (Dec 21).
+- The class and the presenters are a mix: Black, Asian, Hispanic and white children and grown-ups, not all white (Dec 21).
+- A person shorter than what they look at looks up at it: the kid at the board gets `head: up` (Dec 21).
+- The risen Jesus gives off light: `glow` with `glowAmount: 0.12` so his face stays clear (Dec 21).
+- A king is shown in a throne room (`throne-hall`), not in a field (Dec 21).
+- Outdoor desert scenes get a little wind and dust (the `wilderness` set has it) (Dec 21).
+- The "Let's remember" list must fit a phone with five questions (the player now widens the card and shrinks the words) (Dec 21).
+- People of Israel vary: skin from olive to peach, hair brown and black; never one family all the same color. Hair is never the eye color (that removes the eye shine) (Dec 21).
+- A mountain is far wider than the people near it and stands well back; show a person at its foot to check the size. His pick is the one rough peak (`wilderness`, the default); flat step pyramids are dropped (Dec 21).
+- A wheel or round stone that rolls spins about its own axle (`rotation.y` on a cylinder laid on its side); `rotation.z` tipped the tomb stone into the rock (Dec 21).
+- Eyelids take shadows like the rest of the face (`receiveShadow` on the lid) (Dec 21).
+- The risen Jesus stands with his arms straight out (`jesus-risen-orans`) (Dec 21). Jesus after Easter or coming again (Advent's second coming) is always this one, giving light (`glow: "#fff2c0", glowAmount: 0.12`), never the everyday `jesus-idle` (his note on What Is Advent?, Dec 21).
+- A thing someone holds goes up and down with the idle and sits outside the hand, never across the face; check from the camera the scene uses (King David's staff) (Dec 21).
+- Mountains are reused in other colors with the `rock` option: snow, green, blue, gray (Dec 21).
+- A held thing keeps its length on every idle frame: move the whole thing with the hand, never clamp one end to the ground (David's staff stretched) (Dec 21).
+- **Fidgets stay small (Dec 21, 2026):** glances only sparingly, "to not distract"; breathing, leaning and hair at the lowest strength (0.4). No hand on hip, no hands together in front, no random pose changes: a standing pose is set by a cue.
+- **Standing poses, mixed (his wish, Dec 21, 2026):** in new videos, give people who are just standing a pose cue when it fits (`pockets`, `hands-back`, `arms-crossed`, `think`), picked differently for each: "I don't want every idling background character doing exactly the same thing." Not everyone, not all the same one, never the speaker's hands mid-gesture; plain standing stays in the mix. Pockets: trousers only.
+- Saint Nicholas: the shoes belong in his lesson. Children leave their shoes out on the eve of December 6 and find treats (prop `nicholas-shoes`, camera `window-floor`) (his note, Dec 21). For a feast, check the family customs kids know, not only the story.

@@ -2,6 +2,7 @@ import { USAGE_BANKS, USAGE_INSTRUCTIONS, USAGE_INTROS } from "./usage.js";
 import { UPPER_BANKS, UPPER_INTROS, upperQuestion } from "./upper.js";
 import { marksFor } from "./marks.js";
 import { proofIntro, meetPool, meetQuestion, markQuestions } from "./proof.js";
+import { moreQuestions, moreIntro } from "./more.js";
 // Grammar! Curriculum data, Montessori parts of speech, question banks, and generators for Grades 1 to 5
 // (grades 4 and 5 keep their banks in upper.js).
 // Pure ES module with no external dependencies. Tested in test/grammar.test.js.
@@ -430,6 +431,26 @@ export const STAGES = [
     why: "A sentence is a complete thought: who, what they did, and nothing left hanging.",
   },
   {
+    id: "g2-commands-meet",
+    world: 2,
+    title: "Meet Commands",
+    emoji: "📢",
+    mode: "more-pick",
+    readsAll: true,
+    blurb: "A command tells someone to do something: Close the door.",
+    why: "A command starts with an action word and ends with a period. The word you is hidden.",
+  },
+  {
+    id: "g2-sentence-kinds",
+    world: 2,
+    title: "Four Kinds of Sentences",
+    emoji: "🎭",
+    mode: "more-pick",
+    readsAll: true,
+    blurb: "Telling, asking, exclaiming, or a command?",
+    why: "Every sentence tells, asks, shows a big feeling, or gives a command.",
+  },
+  {
     id: "g2-is-are",
     world: 2,
     title: "Is or Are? Was or Were?",
@@ -458,6 +479,16 @@ export const STAGES = [
     bank: "see-run",
     blurb: "Mia runs. We run. Yesterday we ran.",
     why: "One person now adds -s; I, you, we, they don't. Already happened: saw, ran, gave.",
+  },
+  {
+    id: "g2-abbrev-meet",
+    world: 2,
+    title: "Meet Short Forms",
+    emoji: "🏷️",
+    mode: "more-pick",
+    readsAll: true,
+    blurb: "Mr. is Mister. Dr. is Doctor. Mon. is Monday.",
+    why: "A short form is a short way to write a word: a capital letter and a period.",
   },
   {
     id: "g2-proof-meet",
@@ -559,6 +590,26 @@ export const STAGES = [
     why: "One subject takes a verb ending in s (he runs). More than one takes a verb without s (they run).",
   },
   {
+    id: "g3-linking-meet",
+    world: 3,
+    title: "Meet Linking Verbs",
+    emoji: "🔗",
+    mode: "more-pick",
+    readsAll: true,
+    blurb: "The cake is sweet. Is links cake to sweet.",
+    why: "A linking verb links the subject to a word that tells about it. It shows no action.",
+  },
+  {
+    id: "g3-linking-pick",
+    world: 3,
+    title: "Action or Linking?",
+    emoji: "🔀",
+    mode: "more-pick",
+    readsAll: true,
+    blurb: "Does the verb show action, or does it link?",
+    why: "Action verbs show what someone does. Linking verbs (is, was, seems, became) link the subject to a word that tells about it.",
+  },
+  {
     id: "g3-comparatives",
     world: 3,
     title: "Comparatives & Superlatives",
@@ -635,6 +686,16 @@ export const STAGES = [
     readsAll: true,
     blurb: "All eight marks in one round.",
     why: "A good proofreader knows every mark.",
+  },
+  {
+    id: "g3-abbrev-write",
+    world: 3,
+    title: "Short Forms: Write It Right",
+    emoji: "📬",
+    mode: "more-pick",
+    readsAll: true,
+    blurb: "Doctor is Dr. Monday is Mon. Pick the right one.",
+    why: "A written short form has a capital letter and ends with a period.",
   },
   {
     id: "g3-montessori-analysis",
@@ -2000,6 +2061,9 @@ function buildStage(s, seed, avoidKeys) {
       return sh.map((e, idx) => meetQuestion(s, e, idx, seed, shuffle));
     }
 
+    case "more-pick":
+      return moreQuestions(s, seed, avoidKeys, { shuffle, pickRotating, count: QUESTIONS_PER_STAGE });
+
     case "proof-mark":
       return markQuestions(s, seed, avoidKeys, { shuffle, pickRotating, count: QUESTIONS_PER_STAGE });
 
@@ -2358,6 +2422,11 @@ export function lessonIntroFor(stage) {
       rule: ex.rule,
       exampleHtml: `<div class="onboarding-example-row">${wordsHtml}</div><div class="onboarding-caption">${ex.caption}</div>`,
     };
+  }
+
+  if (s.mode === "more-pick") {
+    const it = moreIntro(s);
+    return it && { title: s.title, ...it };
   }
 
   if (s.mode === "proof-meet" || s.mode === "proof-mark") {

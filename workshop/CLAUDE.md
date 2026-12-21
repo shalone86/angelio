@@ -322,3 +322,5 @@ override; it's mixed low under the voice automatically.
 ## Master roadmap
 
 Master roadmap for all my projects: `shalone86/picoparish` → `ROADMAP.md` (private repo; attach it with add_repo to read it from another project). Check it before suggesting what to build next, and update it when something ships.
+  **Standing poses (his wish, Dec 21, 2026):** in new lessons, mix the pose cues (`pockets`, `hands-back`, `arms-crossed`, `think`)
+  among people who are just standing, where it fits: never every background character doing the same thing.

@@ -1,7 +1,7 @@
 // Offline support: network first for the app (updates show right away), cache first for fonts
 // and voice clips. Bump VERSION when you change files, and list new files in ASSETS.
 
-const VERSION = "v97";
+const VERSION = "v101";
 // Cache names start with the app id: several apps can share one site (angelio.org/regroup/, /snap/…),
 // and each must only clean up its own caches.
 const APP = "usher";
@@ -14,7 +14,7 @@ const ASSETS = [
   "css/base.css", "css/app.css", "js/app.js", "js/usher.js", "js/stages.js", "js/ushers.js", "js/outfits.js", "js/outfit-pieces.js", "js/nave.js", "js/church-kit.js", "js/church-dress.js", "js/church-img.js", "js/church-preview.js", "js/church-styles.js", "js/styles.js", "js/decor-kit.js", "js/decor-props.js", "js/season.js", "js/style-season.js", "js/vox.js", "js/looks.js", "vendor/three-r128.min.js",
   "js/kit/api.js", "js/kit/dock.js", "js/kit/fx.js", "js/kit/router.js", "js/kit/sound.js", "js/kit/speech.js",
   "js/kit/store.js", "js/kit/tts.js", "js/kit/ui.js", "js/kit/gamepad.js", "js/kit/lesson.js", "js/kit/point.js", "js/kit/playfirst.js", "js/kit/vary.js", "js/kit/stickers.js", "js/kit/jingle.js", "js/kit/walk.js", "js/kit/steer.js", "js/kit/kids.js", "js/kit/emoji-fallback.js", "js/kit/sync.js", "js/kit/sync-merge.js", "js/kit/sync-ui.js", "js/kit/sync-banner.js", "js/kit/today.js",
-  "js/kit/sw-offline.js", "js/kit/together.js", "js/kit/unlocks.js",
+  "js/kit/sw-offline.js", "js/kit/no-zoom.js", "js/kit/together.js", "js/kit/unlocks.js",
   "img/chars/choir.svg", "img/chars/experienced.svg", "img/chars/experienced-woman.svg", "img/chars/greeter.svg", "img/chars/hospitality.svg", "img/chars/outfit-byzantine.svg", "img/chars/outfit-byzantine-w.svg", "img/chars/outfit-christmas.svg", "img/chars/outfit-christmas-w.svg", "img/chars/outfit-classic.svg", "img/chars/outfit-classic-w.svg", "img/chars/outfit-crimson.svg", "img/chars/outfit-crimson-w.svg", "img/chars/outfit-emerald.svg", "img/chars/outfit-emerald-w.svg", "img/chars/outfit-knights.svg", "img/chars/outfit-knights-w.svg", "img/chars/outfit-navy.svg", "img/chars/outfit-navy-w.svg", "img/chars/outfit-pascha.svg", "img/chars/outfit-pascha-w.svg", "img/chars/outfit-swift.svg", "img/chars/outfit-swift-w.svg", "img/chars/outfit-vigil.svg", "img/chars/outfit-vigil-w.svg", "img/chars/respected.svg", "img/chars/respected-woman.svg", "img/chars/sacristan.svg", "img/chars/usher.svg", "img/chars/usher-woman.svg", "img/chars/young.svg", "img/chars/young-girl.svg",
 ];
 

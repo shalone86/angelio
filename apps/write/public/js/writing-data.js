@@ -2,6 +2,7 @@
 // Pure data (no DOM); tested in test/writing.test.js.
 
 import { WRITE_LEVELS } from "./writing-write-data.js";
+import { UNIT_LEVELS } from "./writing-units-data.js";
 
 export const GRADES = [
   {
@@ -16,13 +17,13 @@ export const GRADES = [
   },
   {
     n: 3, title: "3rd Grade", emoji: "🦁",
-    blurb: "Topic and closing sentences, rewriting run-ons, transitions, facts vs. opinions, ordering paragraphs, and writing original sentences.",
-    levels: ["Building & rewriting paragraphs", "Transitions, order & writing your own"],
+    blurb: "Topic and closing sentences, rewriting run-ons, transitions, facts vs. opinions, ordering paragraphs, rhyming words, and writing original sentences.",
+    levels: ["Building & rewriting paragraphs", "Transitions, order, rhymes & writing your own"],
   },
   {
     n: 4, title: "4th Grade", emoji: "🏔️",
-    blurb: "Show don't tell, editing drafts in place, and writing your own short summaries.",
-    levels: ["Polish and summarize", "Write and edit on your own"],
+    blurb: "Show don't tell, editing drafts, personal stories, opinion paragraphs, poems, book reports, proofreading marks, and writing your own short summaries.",
+    levels: ["Polish, summarize, tell a story & give an opinion", "Poems, book reports, proofreading & writing on your own"],
   },
   {
     n: 5, title: "5th Grade", emoji: "🚀",
@@ -3005,5 +3006,6 @@ const BASE_LEVELS = [
 const byBucket = (list, g, lv) => list.filter((l) => l.grade === g && l.level === lv);
 export const LEVELS = GRADES.flatMap((g) => [1, 2].flatMap((lv) => [
   ...byBucket(BASE_LEVELS, g.n, lv),
+  ...byBucket(UNIT_LEVELS, g.n, lv),
   ...byBucket(WRITE_LEVELS, g.n, lv),
 ]));

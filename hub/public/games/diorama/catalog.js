@@ -826,6 +826,27 @@ export const PIECES = [
     blurb: "Sang the psalms and played the harp for the Lord.", sound: "pop",
   },
 
+  // ── Jesus (3; his wish, Dec 21, 2026: "we can add those Jesus' to the diorama"): the lessons' everyday Jesus, the risen
+  // Jesus in white with his arms open, and Jesus on the cross (tools/char-variation.py: jesus_idle, jesus_risen_orans, crucified). ──
+  {
+    id: "jesus", name: "Jesus", category: "people", rarity: "special",
+    vox: ["jesus-idle"],
+    look: { hair: "#3a2414", skin: "#c89060", eyes: "#2a1a10" },
+    blurb: "Jesus, the Son of God. He loves you!", sound: "chime",
+  },
+  {
+    id: "jesus-risen", name: "Risen Jesus", category: "people", rarity: "special",
+    vox: ["jesus-risen-orans"],
+    look: { hair: "#3a2414", skin: "#c89060", eyes: "#2a1a10" },
+    blurb: "Jesus is risen! Alleluia!", sound: "chime",
+  },
+  {
+    id: "jesus-crucified", name: "Jesus on the Cross", category: "people", rarity: "special",
+    vox: ["jesus-crucified"],
+    look: { hair: "#3a2414", skin: "#c89060", eyes: "#2a1a10" },
+    blurb: "Jesus gave his life for us on the cross.", sound: "chime",
+  },
+
   // ── From Mass Usher (7): the ushers who had only stand-ins (tools/char-variation.py: usher_woman, usher_man). Hair, skin and eyes are looks. His upload with the same slug wins. ──
   {
     id: "usher-woman", name: "Woman Usher", category: "people", rarity: "common",

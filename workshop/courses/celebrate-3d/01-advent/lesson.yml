@@ -49,7 +49,7 @@ stage:
     sky:
       set: second-coming
       cast:
-        jesus:   { body: man-beard, figure: jesus-idle, mark: jesus, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        jesus:   { body: man-beard, figure: jesus-risen-orans, mark: jesus, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }   # his note, Dec 21: the risen Jesus in white, giving light, arms open (as in The Story of Salvation)
         angel-1: { body: man, figure: angel-halo-idle, mark: angel-l, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
         angel-2: { body: man, figure: angel-halo-idle, mark: angel-r, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
     church:

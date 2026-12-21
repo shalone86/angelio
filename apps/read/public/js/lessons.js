@@ -3,6 +3,7 @@
 import { GROUPS, LETTERS, keyword, HEART_LESSONS } from "./reading.js";
 import { snd } from "./letter-sounds.js";
 import { SKILL_CARDS } from "./skills.js";
+import { MEANING_CARDS } from "./meaning.js";
 import { PATTERNS, CODE_PATTERNS, chunks, focusIndexes, wordOf } from "./phonics.js";
 import { APP_GRADES } from "./grades.js";
 import "./content.js"; // the Studio's lessons first
@@ -67,6 +68,7 @@ for (const h of HEART_LESSONS) {
   };
 }
 
+Object.assign(LESSONS, MEANING_CARDS); // "what does it mean?" cards (meaning.js): built in too
 Object.assign(LESSONS, SKILL_CARDS); // last sounds, b/d, p/q, vowels, middle sounds, Swap-a-Sound: built in, never from the Studio
 
 // Phonics levels: how to say the pattern, three example words in chunks, then "let's practice".
