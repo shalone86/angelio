@@ -114,3 +114,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A set mark on raised ground takes the real top of the ground under it; rocks too (Jesus and a rock floated on the Galilee hillside).
 - A held thing is made for each idle frame from that frame's hands; hair that sinks over a hand is tucked.
 - Later: made standing poses (pockets, hands-back, arms-crossed, think) have no idle bob, so they look odd mixed with bobbing people.
+- A raised hand goes beside the head, never in front of the cheek: same color, so it looks like part of the face.

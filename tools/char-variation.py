@@ -1967,7 +1967,7 @@ def pray(frames, how):
 
 
 ONE_ARM = {  # one arm at a time, as (dx out from the shoulder, dy, dz) for the shoulder sleeve, the lower sleeve and the hand
-    "bless": [(0, 0, 0), (0, -1, 0), (0, -2, 1)],        # forearm forward at the shoulder, the hand raised in front of it, a block clear of the face (it merged with the face one block nearer: his note)
+    "bless": [(0, 0, 0), (1, 0, 0), (1, 0, 1)],          # elbow out, the hand raised beside the head: in front of the face it merged with the cheek (his note)
     "teach": [(0, 0, 0), (1, 0, 0), (1, 0, 1)],          # elbow out, the hand up beside the head (speaking to a crowd)
     "offer": [(0, 0, 0), (0, -1, 0), (0, -2, 0)],        # the arm held out forward, the hand open
 }

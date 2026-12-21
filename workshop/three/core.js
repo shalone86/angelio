@@ -780,13 +780,18 @@
     // A veil, a head cloth or painted grey hair is not the look's hair color, so nothing on that head moved (Mary,
     // grandma, grandpa: his note, Dec 21, 2026). Then the cover is what the top of the head is made of, unless that
     // is skin (a bald head) or gold (a crown).
-    if (!hc || !split.head.some((c) => low(c) === hc)) {
+    // Hair color only in a beard, under a cloth that hangs past the eyes: the cloth is what moves (a hat stays still).
+    const eyeY = Math.max(...split.head.filter((c) => low(c) === String(eyeCol || "").toLowerCase()).map((c) => c[1]));
+    const beardOnly = hc && split.head.some((c) => low(c) === hc) && !split.head.some((c) => low(c) === hc && c[1] >= eyeY);
+    if (!hc || beardOnly || !split.head.some((c) => low(c) === hc)) {
       const top = Math.max(...split.head.map((c) => c[1])), n = {}, ec = String(eyeCol || "").toLowerCase();
       for (const c of split.head) if (c[1] === top) n[low(c)] = (n[low(c)] || 0) + 1;
       const cover = Object.keys(n).sort((p, q) => n[q] - n[p])[0] || "", skin = new Set();
       for (const e of split.head) if (low(e) === ec) for (const c of split.head) if (c[1] === e[1] - 1 && c[0] === e[0] && c[2] === e[2]) skin.add(low(c));
       const r = parseInt(cover.slice(1, 3), 16), g = parseInt(cover.slice(3, 5), 16), bl = parseInt(cover.slice(5, 7), 16);
-      hc = skin.has(cover) || cover === ec || (r > 180 && g > 130 && bl < 110) ? "" : cover;
+      const none = skin.has(cover) || cover === ec || (r > 180 && g > 130 && bl < 110);
+      if (!beardOnly) hc = none ? "" : cover;
+      else if (!none && split.head.some((c) => low(c) === cover && c[1] < eyeY)) hc = cover;
     }
     const headHair = hc ? split.head.filter((c) => low(c) === hc) : [], solid = split.head.filter((c) => low(c) !== hc);
     if (!headHair.length || !solid.length) return [];
