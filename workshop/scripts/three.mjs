@@ -13,12 +13,30 @@ const r3 = (x) => Math.round(x * 1000) / 1000;
 
 // His characters for 3D lessons (a cast member's `figure: <slug>`): his own uploads (voxels/, `npm run voxels`), then
 // the variations made from them (Angelio's hub/public/studio/variations/), each with the lesson's `look` on his markers.
-const VOX_DIRS = [path.join(import.meta.dirname, '..', 'voxels'), path.join(import.meta.dirname, '..', '..', 'hub', 'public', 'studio', 'variations')];
+const VOX_DIRS = [path.join(import.meta.dirname, '..', 'voxels'), path.join(import.meta.dirname, '..', '..', 'hub', 'public', 'studio', 'variations'), path.join(import.meta.dirname, '..', '..', 'art', 'vox')];   // art/vox: his library (houses, churches…)
 /** His character's idle frames for the 3D player, in a look, or null if there is no such model here. */
 // His files that paint a part in a plain color instead of its marker (his boy's poses: a white shirt, black shoes),
 // read as the markers so each lesson's look still dresses them.
 const AS_MARKERS = { 'child-poses': { '#dddddd': '#ffcc99', '#111111': '#ffcccc' } };
 const shade = (hex, k) => '#' + [1, 3, 5].map((i) => Math.max(0, Math.min(255, Math.round(parseInt(String(hex).slice(i, i + 2), 16) * k))).toString(16).padStart(2, '0')).join('');
+
+/** A voxel model for the `model` prop, packed small: its size, the colors it uses, which are glass, and the voxels
+ * (x, y, z, color number, as MagicaVoxel has them) in base64. */
+export function modelVox(slug, dirs = [path.join(import.meta.dirname, '..', '..', 'hub', 'public', 'studio', 'lesson3d'), ...VOX_DIRS]) {
+  if (!/^[\w-]+$/.test(slug ?? '')) return null;
+  const file = dirs.map((d) => path.join(d, `${slug}.vox`)).find((f) => fs.existsSync(f));
+  if (!file) return null;
+  const u8 = fs.readFileSync(file), raw = readVox(u8), f = raw.frames[0];
+  const used = [...new Set(f.voxels.map((v) => v[3]))].sort((a, b) => a - b);
+  // MATL chunks: the color numbers whose material is glass
+  const glass = [], dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), str = (o) => { const n = dv.getUint32(o, true); return [u8.subarray(o + 4, o + 4 + n).toString('latin1'), o + 4 + n]; };
+  for (let o = 20; o + 12 <= u8.length;) {
+    const id = u8.subarray(o, o + 4).toString('latin1'), n = dv.getUint32(o + 4, true);
+    if (id === 'MATL') { let q = o + 12; const mid = dv.getInt32(q, true), cnt = dv.getUint32(q + 4, true); q += 8; for (let k = 0; k < cnt; k++) { let key, val; [key, q] = str(q); [val, q] = str(q); if (key === '_type' && val === '_glass' && used.includes(mid)) glass.push(mid); } }
+    o += 12 + n;
+  }
+  return { size: f.size, pal: Object.fromEntries(used.map((i) => [i, raw.palette[i]])), glass, data: Buffer.from(f.voxels.flat()).toString('base64') };
+}
 
 export function figureCells(slug, look, dirs = VOX_DIRS) {
   if (!/^[\w-]+$/.test(slug ?? '')) return null;
@@ -201,11 +219,18 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
     }
   }
   // a code-made prop he has drawn himself (his Drawings checklist, "3D lessons: props"; tools/lesson3d-props.mjs): his voxels
-  const OWN_PROPS = { tetrapod: 'lesson-tetrapod' };
+  const OWN_PROPS = { tetrapod: 'lesson-tetrapod', 'king-cake': 'lesson-king-cake', 'kings-sweets': 'lesson-kings-sweets' };
   for (const p of [...Object.values(L.stage?.props ?? {}), ...Object.values(L.stage?.away ?? {}).flatMap((a) => Object.values(a?.props ?? {}))]) {
     const slug = OWN_PROPS[p?.kit];
     const cells = slug ? (deps.figure ?? figureCells)(slug, null) : null;
     if (cells?.length) p.cells = Array.isArray(cells[0]?.[0]) ? cells[0] : cells;
+  }
+  // a voxel model as scenery: a prop `{ kit: model, model: <slug> }` (kits/town.js draws it at his people's scale).
+  // The town houses (tools/town-houses.mjs) and anything in his library; glass stays glass.
+  for (const p of [...Object.values(L.stage?.props ?? {}), ...Object.values(L.stage?.away ?? {}).flatMap((a) => Object.values(a?.props ?? {}))]) {
+    if (p?.kit !== 'model' || !p.model) continue;
+    const m = (deps.model ?? modelVox)(p.model);
+    if (m) p.vox = m; else notes.push(`I can't find the model "${p.model}".`);
   }
   // the Latin church's statues by its doors: his Mary and Jesus (kits/latin.js; the looks his Advent lesson gives them)
   for (const sp of [L.stage, ...Object.values(L.stage?.away ?? {})]) {

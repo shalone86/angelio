@@ -280,10 +280,114 @@
     return "#" + ch((n >> 16) & 255) + ch((n >> 8) & 255) + ch(n & 255);
   };
 
+  // ───────── soft shadows, for every lesson ─────────
+  // three r128's own soft shadows blur 2 shadow-map pixels, whatever the light covers: a hard stair-stepped line. Its
+  // Lambert material also takes the light of EVERY lamp away in the shadow of one, so shadows were near black.
+  // Here the edge is a set width in the room (SOFT, in meters), and a shadow takes away its own light, plus a share
+  // (SHARE) of the lamps that throw none, so people still stand on the floor. Works for the player, the export and tests:
+  // buildStage calls softShadows() before anything is drawn, and softLight() for each light.
+  const SOFT = 0.075, SHARE = 0.4, TAP = 3;
+  function softShadows(THREE) {
+    const C = THREE.ShaderChunk, L = THREE.ShaderLib && THREE.ShaderLib.lambert;
+    if (!C || !L || C.softShadows) return;
+    const swap = (src, from, to) => { if (!src.includes(from)) throw new Error("soft shadows: this three.js is not r128"); return src.split(from).join(to); };
+    let f = C.shadowmap_pars_fragment;
+    // directional and spot lights: 6 x 6 pixels under a smooth round-topped weight. Each tap is compared with the depth the lit
+    // face itself has there (its slope), so a wide edge makes no stripes and needs no big offset that lifts shadows off the feet.
+    f = swap(f, "float getShadow( sampler2D", `vec4 softWeight( vec4 d, float r ) { vec4 w = max( vec4( 0.0 ), 1.0 - d * d / ( r * r ) ); return w * w; }
+	float getShadow( sampler2D shadowMap, vec2 shadowMapSize, float shadowBias, float shadowRadius, vec4 shadowCoord ) {
+		vec3 p = shadowCoord.xyz / shadowCoord.w;
+		vec2 slope = vec2( 0.0 );
+		#if __VERSION__ >= 300
+			vec3 px = dFdx( p ), py = dFdy( p );
+			float det = px.x * py.y - px.y * py.x;
+			if ( abs( det ) > 1e-14 ) slope = vec2( px.z * py.y - py.z * px.y, py.z * px.x - px.z * py.x ) / ( det * shadowMapSize );
+			slope = clamp( slope, vec2( 25.0 * shadowBias ), vec2( -25.0 * shadowBias ) );
+		#else
+			p.z += 3.0 * shadowBias;
+		#endif
+		p.z += shadowBias;
+		if ( p.x < 0.0 || p.x > 1.0 || p.y < 0.0 || p.y > 1.0 || p.z > 1.0 ) return 1.0;
+		vec2 at = p.xy * shadowMapSize - 0.5, base = floor( at ), f = at - base;
+		vec4 wx = softWeight( vec4( -1.0, 0.0, 1.0, 2.0 ) - f.x, shadowRadius ), wy = softWeight( vec4( -1.0, 0.0, 1.0, 2.0 ) - f.y, shadowRadius );
+		vec4 ox = softWeight( vec4( -2.0, 3.0, 9.0, 9.0 ) - f.x, shadowRadius ), oy = softWeight( vec4( -2.0, 3.0, 9.0, 9.0 ) - f.y, shadowRadius );
+		float sum = 0.0;
+		for ( int j = 0; j < 6; j ++ ) {
+			float y = float( j ) - 2.0, w = j == 0 ? oy.x : j == 1 ? wy.x : j == 2 ? wy.y : j == 3 ? wy.z : j == 4 ? wy.w : oy.y;
+			#define SOFT_TAP( X ) texture2DCompare( shadowMap, ( base + vec2( X, y ) + 0.5 ) / shadowMapSize, p.z + dot( slope, vec2( X, y ) - f ) )
+			sum += w * ( ox.x * SOFT_TAP( -2.0 ) + wx.x * SOFT_TAP( -1.0 ) + wx.y * SOFT_TAP( 0.0 ) + wx.z * SOFT_TAP( 1.0 ) + wx.w * SOFT_TAP( 2.0 ) + ox.y * SOFT_TAP( 3.0 ) );
+		}
+		float lit = sum / ( ( dot( wx, vec4( 1.0 ) ) + ox.x + ox.y ) * ( dot( wy, vec4( 1.0 ) ) + oy.x + oy.y ) );
+		vec2 edge = min( p.xy, 1.0 - p.xy );                              // the light's own border fades, never a cut line
+		return mix( 1.0, lit, smoothstep( 0.0, 0.03, min( edge.x, edge.y ) ) );
+	}
+	float hardShadow( sampler2D`);
+    // lamps that throw shadows all round: 20 taps in a spiral, each compared with where its own ray meets the lit face
+    f = swap(f, "float getPointShadow( sampler2D", `float getPointShadow( sampler2D shadowMap, vec2 shadowMapSize, float shadowBias, float shadowRadius, vec4 shadowCoord, float shadowCameraNear, float shadowCameraFar ) {
+		vec3 p = shadowCoord.xyz; float len = length( p ), range = shadowCameraFar - shadowCameraNear, ty = 0.5 / shadowMapSize.y;
+		vec3 d = p / len, n = d;
+		#if __VERSION__ >= 300
+			n = cross( dFdx( p ), dFdy( p ) ); n = dot( n, n ) > 0.0 ? normalize( n ) : d;
+		#endif
+		float pn = dot( p, n ), sum = 0.0, all_ = 0.0;
+		vec3 u = normalize( cross( d, abs( d.y ) < 0.9 ? vec3( 0.0, 1.0, 0.0 ) : vec3( 1.0, 0.0, 0.0 ) ) ), v = cross( d, u );
+		for ( int i = 0; i < 20; i ++ ) {
+			float k = ( float( i ) + 0.5 ) / 20.0, a = float( i ) * 2.399963, w = ( 1.0 - k ) * ( 1.0 - k );
+			vec3 e = normalize( d + ( u * cos( a ) + v * sin( a ) ) * sqrt( k ) * shadowRadius / len );
+			float dn = dot( e, n ), hit = abs( dn ) > 0.02 ? clamp( pn / dn, len - 0.1, len + 0.1 ) : len;
+			sum += w * texture2DCompare( shadowMap, cubeToUV( e, ty ), ( hit - shadowCameraNear ) / range + shadowBias ); all_ += w;
+		}
+		return sum / all_;
+	}
+	float hardPointShadow( sampler2D`);
+    // Lambert: the light that throws the shadow is added up apart from the rest
+    const v = C.lights_lambert_vertex.replace(/(NUM_(POINT|SPOT|DIR)_LIGHTS; i \+\+ \) \{)([\s\S]*?)(#pragma unroll_loop_end)/g, (_, head, kind, body, end) =>
+      head + body.replace("vLightFront += saturate( dotNL ) * directLightColor_Diffuse;", `#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_${kind}_LIGHT_SHADOWS )
+			vKeyFront += saturate( dotNL ) * directLightColor_Diffuse;
+			#ifdef DOUBLE_SIDED
+				vKeyBack += saturate( -dotNL ) * directLightColor_Diffuse;
+			#endif
+		#else
+			vLightFront += saturate( dotNL ) * directLightColor_Diffuse;
+			#ifdef DOUBLE_SIDED
+				vLightBack += saturate( -dotNL ) * directLightColor_Diffuse;
+			#endif
+		#endif`).replace(/(#endif)(\s*)#ifdef DOUBLE_SIDED\s*vLightBack \+= saturate\( -dotNL \) \* directLightColor_Diffuse;\s*#endif(?=\s*\}\s*$)/, "$1$2") + end);
+    if ((v.match(/vKeyFront \+=/g) || []).length !== 3) throw new Error("soft shadows: this three.js is not r128");
+    const vary = "#ifdef USE_SHADOWMAP\n\tvarying vec3 vKeyFront;\n\t#ifdef DOUBLE_SIDED\n\t\tvarying vec3 vKeyBack;\n\t#endif\n#endif\n";
+    const frag = swap(L.fragmentShader, "reflectedLight.directDiffuse *= BRDF_Diffuse_Lambert( diffuseColor.rgb ) * getShadowMask();", `#ifdef USE_SHADOWMAP
+		#ifdef DOUBLE_SIDED
+			vec3 keyLight = gl_FrontFacing ? vKeyFront : vKeyBack;
+		#else
+			vec3 keyLight = vKeyFront;
+		#endif
+		float mask = getShadowMask();
+		reflectedLight.directDiffuse = reflectedLight.directDiffuse * mix( 1.0, mask, ${SHARE.toFixed(2)} ) + keyLight * mask;
+	#endif
+	reflectedLight.directDiffuse *= BRDF_Diffuse_Lambert( diffuseColor.rgb );`);
+    C.shadowmap_pars_fragment = f;
+    C.lights_lambert_vertex = "#ifdef USE_SHADOWMAP\n\tvKeyFront = vec3( 0.0 );\n\t#ifdef DOUBLE_SIDED\n\t\tvKeyBack = vec3( 0.0 );\n\t#endif\n#endif\n" + v;
+    L.vertexShader = vary + L.vertexShader; L.fragmentShader = vary + frag;
+    C.softShadows = "// done";   // once: the export builds a second stage on the same page
+  }
+  /** One light's shadow in room sizes: the map has just enough pixels for the edge (sharper only costs), and the offset that
+   *  stops stripes is a centimeter, whatever the light's reach (a reach of 500 made it a whole meter: shadows with no feet). */
+  function softLight(l) {
+    const s = l.shadow, c = s.camera, range = c.far - c.near;
+    s.bias = -0.012 / range; s.normalBias = 0.02;
+    if (l.isPointLight) { s.mapSize.set(512, 512); s.radius = SOFT; return; }
+    if (!c.isOrthographicCamera) { s.mapSize.set(1024, 1024); s.radius = TAP; return; }
+    for (const k of ["left", "right", "top", "bottom"]) c[k] *= 1.25;   // a wider reach: people near the border of a set lost their shadow
+    c.updateProjectionMatrix();
+    const w = c.right - c.left, h = c.top - c.bottom, px = (m) => Math.min(2048, Math.ceil(m * TAP / SOFT));
+    s.mapSize.set(px(w), px(h)); s.radius = TAP;
+  }
+
   // ───────── 3. the stage ─────────
   /** opts.makeCanvas(w, h): a 2D canvas for the class board and pictures (the browser's by default; node passes one).
    *  opts.images: { name: image or canvas } for the lesson's real pictures (missing ones show a "your picture" card). */
   function buildStage(THREE, lesson, opts = {}) {
+    softShadows(THREE);
     const tl = compile(lesson);
     const makeCanvas = opts.makeCanvas || ((w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; });
     const images = opts.images || {};
@@ -299,16 +403,7 @@
       const sc = new THREE.Scene(); sc.background = new THREE.Color("#000000");
       away[name] = { scene: sc, set: SETS[a.set](THREE, sc, a), spec: a };
     }
-    // Eliminates shadow-map acne seams between touching voxel faces on outdoor/church sets.
-    for (const sc of [scene, ...Object.values(away).map((a) => a.scene)]) {
-      sc.traverse((o) => {
-        if (o.isLight && o.castShadow && o.shadow) {
-          if (o.shadow.mapSize.width <= 512) o.shadow.mapSize.set(1024, 1024);
-          if (!o.shadow.bias) o.shadow.bias = -0.002;
-          if (!o.shadow.normalBias) o.shadow.normalBias = 0.035;
-        }
-      });
-    }
+    for (const sc of [scene, ...Object.values(away).map((a) => a.scene)]) sc.traverse((o) => { if (o.isLight && o.castShadow && o.shadow) softLight(o); });
     let active = scene;
     const glowMats = [];
     const glow = (color, size) => {
@@ -718,6 +813,21 @@
       const [x, y, z] = k.split(",").map(Number);
       for (const [dx, dy, dz] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { const n = `${x + dx},${y + dy},${z + dz}`; if (above.has(n) && !inHead.has(n)) todo.push(n); }
     }
+    // A raised hand, or a staff, lily, candle or wing, that touches the hair is joined to the head too, but it stays with
+    // the body: Jesus' blessing hand turned with his head on one idle frame and not on the other (his note, Dec 21). His
+    // heads are 5 wide, so out past that (or in front of the face, below the eyes; a red nose in the middle is his) skin is a hand, and a color the head
+    // has nowhere else that stands on something of the body (Gabriel's lily: with a lock of hair between) is a held thing. What joins them goes along, never the
+    // head's own colors (hair, a veil, a hat, a halo).
+    const low = (c) => String(c[3]).toLowerCase(), at = new Map(cells.map((c) => [key(c), c])), cell = (k) => at.get(k);
+    const ex = eyeCells.map((c) => c[0]), cx = (Math.min(...ex) + Math.max(...ex)) / 2, eyeLow = Math.min(...eyeCells.map((c) => c[1])), front = Math.max(...eyeCells.map((c) => c[2]));
+    const beside = (c) => Math.abs(c[0] - cx) > 2.5 * big, outside = (c) => beside(c) || c[2] > front + 0.1;
+    const under = (c) => `${c[0]},${c[1] - 1},${c[2]}`;
+    const skin = new Set(eyeCells.map((c) => cell(under(c))).filter((c) => c && c[2] > front - 0.1 && low(c) !== e && low(c) !== h).map(low));
+    const own = new Set([h, "#ffd75e", ...[...inHead].map(cell).filter((c) => !outside(c) && c[2] > front - 3.5 * big && !skin.has(low(c))).map(low)]);
+    const around = (c) => { const r = []; for (let dx = -1; dx < 2; dx++) for (let dy = -1; dy < 2; dy++) for (let dz = -1; dz < 2; dz++) { const n = cell(`${c[0] + dx},${c[1] + dy},${c[2] + dz}`); if (n && n !== c && outside(n)) r.push(n); } return r; };
+    const onBody = (c) => { let u = cell(under(c)); for (let i = 0; i < 2 * big && u && own.has(low(u)); i++) u = cell(under(u)); return (u && !inHead.has(key(u)) && !own.has(low(u))) || around(c).some((n) => skin.has(low(n)) && !inHead.has(key(n))); };
+    const held = [...inHead].map(cell).filter((c) => outside(c) && (skin.has(low(c)) ? beside(c) || c[1] < eyeLow : !own.has(low(c)) && ((!beside(c) && c[1] < eyeLow && Math.abs(c[0] - cx) > 0.6 * big) || onBody(c))));
+    while (held.length) { const c = held.pop(); if (inHead.delete(key(c))) held.push(...around(c).filter((n) => inHead.has(key(n)) && !own.has(low(n)))); }
     const head = cells.filter((c) => inHead.has(key(c))), body = cells.filter((c) => !inHead.has(key(c)));
     if (!head.length || !body.length) return null;
     const zs = head.map((c) => c[2]), mid = (Math.min(...zs) + Math.max(...zs)) / 2, beard = head.filter(isBeard);
@@ -749,24 +859,33 @@
       2: { R: [[-2, 0, 0, "s"], [-1, 0, 1, "h"]], L: [[2, 0, 0, "s"], [1, 0, 1, "s"], [0, 0, 1, "s"]] } },
     think: { 3: { R: [[-2, 0, 0, "s"], [-1, -1, 1, "s"], [-1, 0, 1, "h"]], L: [[2, 0, 0, "s"], [1, -1, 1, "s"], [0, -1, 1, "h"]] }, 2: { R: [[-2, 0, 0, "s"], [-1, 0, 1, "h"]] } },
   };
+  // A beard covers the place under the chin (the pose was refused, so a bearded man just stood): his hand is on the beard.
+  const BEARD_THINK = { R: [[-2, 0, 0, "s"], [-1, -1, 1, "s"], [-1, 0, 2, "h"]], L: [[2, 0, 0, "s"], [1, -1, 1, "s"], [0, -1, 1, "h"]] };
+  // A child's idle frame has only the hand left of his arm: the same pose one row lower, its sleeve color from the stand frame.
+  const CHILD_IDLE = { pockets: MADE.pockets[2], "hands-back": { both: [[-2, 0, 0, "s"], [-1, 0, -1, "h"]] }, "arms-crossed": MADE["arms-crossed"][2], think: MADE.think[2] };
   const THINK_HEAD = [-0.1, 0.3];                                       // thinking: the head tips up and turns a little
   /** His stand frame in a made pose, or null when this body can't do it (no plain arms, a dress for pockets, something in the way). */
-  function madeFrame(cells, id, eyes) {
+  function madeFrame(cells, id, eyes, stand = null, use = null) {
     const P = MADE[id], e = String(eyes || "").toLowerCase(), low = (c) => String(c[3]).toLowerCase(), key = (x, y, z) => `${x},${y},${z}`;
     const eyeC = e ? cells.filter((c) => low(c) === e) : [];
     if (!P || !eyeC.length || eyeC.length > 4) return null;
     const ex = eyeC.map((c) => c[0]), cX = (Math.min(...ex) + Math.max(...ex)) / 2, sh = Math.max(...eyeC.map((c) => c[1])) - 2, zb = Math.max(...eyeC.map((c) => c[2])) - 1;
     const M = new Map(cells.map((c) => [key(c[0], c[1], c[2]), c])), arms = {};
     for (const s of [-1, 1]) { const a = []; for (let i = 0; i < 3 && M.get(key(cX + 2 * s, sh - i, zb)); i++) a.push(M.get(key(cX + 2 * s, sh - i, zb))); arms[s] = a; }
-    const n = arms[-1].length, spec = P[n];
-    if (n < 2 || arms[1].length !== n || low(arms[-1][0]) === low(arms[-1][n - 1]) || Math.max(...ex) - Math.min(...ex) !== 2 || !spec) return null;
+    const n = arms[-1].length; if (use && n < 2) return null;              // those are grown-up arms
+    if (n === 1 && arms[1].length === 1 && stand) {                      // a child's idle frame: the sleeve is one above the hand in his stand frame
+      const S = new Map(stand.map((c) => [key(c[0], c[1], c[2]), c]));
+      for (const s of [-1, 1]) { const hand = arms[s][0], up = S.get(key(hand[0], hand[1] + 1, hand[2])), was = S.get(key(...hand)); if (!up || !was || low(was) !== low(hand)) return null; arms[s] = [up, hand]; }
+    }
+    const spec = use || (n === 1 ? CHILD_IDLE[id] : P[n]), last = arms[-1].length - 1;
+    if (last < 1 || arms[1].length !== last + 1 || low(arms[-1][0]) === low(arms[-1][last]) || Math.max(...ex) - Math.min(...ex) !== 2 || !spec) return null;
     if (P.trousers && M.has(key(cX, Math.min(...cells.map((c) => c[1])), zb))) return null;
     const sides = spec.both ? [[-1, spec.both], [1, spec.both.map(([dx, ...r]) => [-dx, ...r])]] : [[-1, spec.R], [1, spec.L]].filter((x) => x[1]);
     for (const [s] of sides) for (const c of arms[s]) M.delete(key(c[0], c[1], c[2]));
     for (const [s, pts] of sides) for (const [dx, dy, pl, kind] of pts) {
       const x = cX + dx, y = sh + dy, z = zb + pl, k = key(x, y, z);
       if (M.has(k)) return null;
-      M.set(k, [x, y, z, ...(kind === "h" ? arms[s][n - 1] : arms[s][0]).slice(3)]);
+      M.set(k, [x, y, z, ...(kind === "h" ? arms[s][last] : arms[s][0]).slice(3)]);
     }
     return [...M.values()];
   }
@@ -944,10 +1063,14 @@
       if (fr.length) extra[k] = fr.map((f) => build(f, 1));
     }
     // his made standing poses (MADE), from his stand frame, and from his idle frame too where its arms allow, so a
-    // posed person still bobs (he kept his bob, Dec 21; a child's idle frame has no sleeve, so a posed child holds still)
+    // posed person still bobs (he kept his bob, Dec 21), a child too
     const made = {}, bySheet = poses?.sheet?.[0]?.length, standCells = bySheet ? poses.sheet[0] : frames[0], idleCells = bySheet ? poses.sheet[1] : frames[1];
     if (!lie) for (const id of Object.keys(MADE)) {
-      const f = madeFrame(standCells, id, opts.eyes), f1 = f && idleCells?.length ? madeFrame(idleCells, id, opts.eyes) : null;
+      let f = madeFrame(standCells, id, opts.eyes); const beard = !f && id === "think" ? BEARD_THINK : null;
+      if (beard) f = madeFrame(standCells, id, opts.eyes, null, beard);
+      // his idle frame drops a beard onto the arms: then they go one row lower, as on the stand frame
+      let f1 = null; if (f && idleCells?.length) for (const use of [beard, MADE[id][3], id === "think" ? BEARD_THINK : null]) if ((f1 = madeFrame(idleCells, id, opts.eyes, standCells, use))) break;
+      if (beard && !f1) f = null;                                       // something in front of him on the idle frame (a jar): he keeps standing and bobbing
       if (f) { const m = build(f, 1); made[id] = [m, f1 ? build(f1, 1) : m]; }
     }
     const all = [...new Set([...meshes, ...Object.values(extra).flat().filter(Boolean), ...Object.values(made).flat()])];

@@ -22,6 +22,8 @@ export const LESSON3D_PROPS = {
   "latin-window-cross": { slug: "lesson-latin-window-cross", file: "latin.js" },
   "latin-window-side-dove": { slug: "lesson-latin-window-side-dove", file: "latin.js" },
   "latin-window-side-chalice": { slug: "lesson-latin-window-side-chalice", file: "latin.js" },
+  "king-cake": { slug: "lesson-king-cake", file: "three-kings.js" },
+  "kings-sweets": { slug: "lesson-kings-sweets", file: "three-kings.js" },
 };
 
 const ctx = { console };
