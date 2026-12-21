@@ -2162,6 +2162,30 @@ def jesus_risen_idle():
     return h, k, p, put_hat(f, "halo")
 
 
+def jesus_risen_orans():
+    """The risen Jesus with his arms straight out (his "orans": his own arms-out prayer pose), the arms going up and
+    down with the idle (his ask, Dec 21, 2026)."""
+    h, k, p, f = clergy([WHITE] * 4, "#e6dfcc", beard=True)
+    return h, k, p, put_hat(his_pray(f, "out", bob=True), "halo")
+
+
+def king_david_staff():
+    """King David holding a staff in his hand (his ask, Dec 21, 2026): his own one-hand hold on each idle frame, the
+    sleeve in the robe's purple, and a wooden staff with a gold top that goes up and down with the hand."""
+    h, k, p, f = clergy(["#5a2a7a", "#5a2a7a", "#6b3a8a", "#6b3a8a"], GOLD, beard=True)
+    posed, hands = hold_one(f, "man")
+    out = []
+    for before, fr, (hx, hy, hz) in zip(f, posed, hands):
+        old = {v[:3]: v[3] for v in before}
+        robe = old.get((1, 3, 2), old.get((5, 3, 2), "#5a2a7a"))
+        fr = [(x, y, z, c if (x, y, z) in old and old[(x, y, z)] == c or c == SKIN else robe) for x, y, z, c in fr]
+        have = {v[:3] for v in fr}
+        x = hx - 1 if hx < 3 else hx + 1                     # outside the holding hand, never across the face
+        staff = [(x, hy - 1, zz, ROD) for zz in range(max(0, hz - 3), hz + 5)] + [(x, hy - 1, hz + 5, GOLD)]
+        out.append(fr + [t for t in staff if t[:3] not in have])
+    return h, k, p, put_hat(out, "crown-red")
+
+
 def crucified(base, blood=False, halo=False):
     """On the cross (his note, Dec 20, 2026): his man in his own "arms straight out" prayer pose, the body in skin
     color with one strip of cloth; with blood, red hands and feet. Holds still (both frames the same)."""
@@ -2274,7 +2298,7 @@ MAKERS = {"old-man-idle": old_man_idle, "man-beard-poses": man_beard_poses, "old
           "elizabeth-holding-baby-idle": lambda: holding_baby(elizabeth_idle, "#6e3f63"),
           "child-asleep": lambda: lying(lambda: read("child-idle")), "child-girl-asleep": lambda: lying(lambda: read("child-girl-idle")),   # his sleeper rule, for a bedroom
           "joseph-asleep": lambda: lying(joseph_idle), "mary-asleep": lambda: lying(mary_idle),
-          "jesus-risen-idle": jesus_risen_idle, "jesus-crucified": lambda: crucified("man-beard-idle", blood=True, halo=True),
+          "jesus-risen-idle": jesus_risen_idle, "jesus-risen-orans": jesus_risen_orans, "king-david-staff-idle": king_david_staff, "jesus-crucified": lambda: crucified("man-beard-idle", blood=True, halo=True),
           **{f"{b}-kneel-{p}": (lambda b=b, p=p: kneel_pray(b, p)) for b in ("man", "man-beard", "woman", "child") for p in HIS_PRAYER},
           # the girl: no arms raised, her side hair covers it (his note, Dec 20)
           "child-girl-kneel-forward": lambda: kneel_pray("child-girl", "forward"), "child-girl-kneel-up-front": lambda: kneel_pray("child-girl", "up-front"), "child-girl-kneel-out": lambda: kneel_pray("child-girl", "out"),

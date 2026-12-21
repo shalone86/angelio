@@ -134,6 +134,7 @@ frames are matched by the head drop, not by position.
 | `joseph-asleep` | his Joseph turned 90 degrees, lying on his back (`lying()`). **His rule for every sleeper (picked Dec 20, 2026): only the front.** Everything behind the chest is deleted, so the body lies flat; the front is exactly his standing front; nothing is moved forward and nothing is added |
 | `mary-asleep` | his Mary lying down the same way (`lying(mary_idle)`), for the camp on the road to Egypt (his note, Dec 19, 2026) |
 | `jesus-risen-idle` | his Jesus all in white, for Easter (his note, Dec 20, 2026) |
+| `jesus-risen-orans` | the risen Jesus with his arms straight out (his arms-out prayer pose), bobbing with the idle (his ask, Dec 21, 2026) |
 | `jesus-crucified`, `thief-crucified`, `thief-beard-crucified` | on the cross: his man in his own "arms straight out" prayer pose, the body skin color with one strip of cloth; Jesus has red hands and feet and his halo (`crucified()`; his note, Dec 20) |
 | `man-kneel-forward`, `-up-front`, `-raised`, `-out` (also `man-beard-`, `woman-`, `child-`) | kneeling with the arms of his standing prayer poses: his kneel frame, its joined hands taken off, his man-pray arms put on; a child's arm is one voxel shorter (`kneel_pray()`; his picks, Dec 20). Hands together is his own kneel frame. The girl has `child-girl-kneel-forward`, `-up-front` and `-out`, not raised: her side hair covers it (his note) |
 | `monk-black-writing` (also brown, white, orthodox) | a monk sitting with his hands forward, for a desk: his sit pose with the arms of his hold-close pose (`monk_writing()`; his note, Dec 20) |
@@ -192,6 +193,7 @@ A staff stands one voxel out from the hand, so it doesn't run into the ear from 
 | Variation | What it is |
 |---|---|
 | `king-david-idle` | his bearded man, purple royal robe, gold belt, crown (red jewel), wooden harp at his side |
+| `king-david-staff-idle` | King David holding a staff with a gold top in his hand (his one-hand hold); the staff goes up and down with him (his ask, Dec 21, 2026) |
 | `priest-mass-orans` | his priest in the chasuble in his "arms straight out" prayer pose, the arms one voxel lower (his note, Dec 19) |
 | `solomon-idle` | his man, crimson royal robe, crown (blue jewel), his "arms straight out" prayer pose; the scene tips his head up |
 | `elijah-idle` | his old man, shaggy brown hair cloak, leather belt, barefoot |

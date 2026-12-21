@@ -100,3 +100,6 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A mountain is far wider than the people near it and stands well back; show a person at its foot to check the size. His pick is the one rough peak (`wilderness`, the default); flat step pyramids are dropped (Dec 21).
 - A wheel or round stone that rolls spins about its own axle (`rotation.y` on a cylinder laid on its side); `rotation.z` tipped the tomb stone into the rock (Dec 21).
 - Eyelids take shadows like the rest of the face (`receiveShadow` on the lid) (Dec 21).
+- The risen Jesus stands with his arms straight out (`jesus-risen-orans`) (Dec 21).
+- A thing someone holds goes up and down with the idle and sits outside the hand, never across the face; check from the camera the scene uses (King David's staff) (Dec 21).
+- Mountains are reused in other colors with the `rock` option: snow, green, blue, gray (Dec 21).

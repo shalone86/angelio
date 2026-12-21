@@ -14,7 +14,7 @@
 //   SETS["eden"]          the garden of Eden: trees, flowers, a river, the fruit tree in the middle. Marks: adam, eve,
 //                         walk-a, walk-b. Shots: wide, pair, tree.
 //   SETS["wilderness"]    desert under a mountain, tents, stones. Option `night` (stars). Marks: one, two, three,
-//                         tent, mount. Option `mount`: peak (default, his pick), range, crags. Shots: wide, close, sky, mount, foot. Part `mount.fire` (fire and cloud on the top). A little dust blows across.
+//                         tent, mount. Option `mount`: peak (default, his pick), range, crags. Option `rock`: sand (default), snow, green, blue, gray. Shots: wide, close, sky, mount, foot. Part `mount.fire` (fire and cloud on the top). A little dust blows across.
 //   SETS["roman-street"]  a street in a Roman city: paving, houses with tile roofs, a columned porch with steps, a
 //                         fountain, a market stall, an arch at the end. Option `night`. Marks: speaker (on the steps),
 //                         c1…c8 (listeners), walk-a, walk-b, stall, fountain, arch. Shots: wide, steps, crowd, arch.
@@ -408,7 +408,11 @@
     box(44, 0.1, 34, S[0], 0, -0.05, -5, { cast: false });
     for (let i = 0; i < 26; i++) box(2 + hash(i, 1) * 3, 0.03, 1.4 + hash(i, 2) * 2, S[1 + (i % 2)], (hash(i, 3) - 0.5) * 26, 0.004 + i * 0.002, -11 + hash(i, 4) * 14, { cast: false });
     // the mountain: stepped rock rising at the back
-    const R = night ? ["#4a4450", "#544e5a", "#3e3a46"] : ["#b08a62", "#a47e58", "#bc966c"];
+    // the mountain's rock (option `rock`): the same shapes serve other lands (his note, Dec 21): snow (Switzerland,
+    // Greenland), green (South America), blue (the Appalachians), gray (the Himalayas). Each is three rock tones and the
+    // color the heights fade to.
+    const ROCKS = { sand: ["#b08a62", "#a47e58", "#bc966c", "#e8cfa4"], snow: ["#8a909c", "#7c8290", "#9aa0ac", "#ffffff"], green: ["#4f8a48", "#457c40", "#5a9a52", "#8ac070"], blue: ["#5a78a8", "#506c9a", "#6686b6", "#a8c0e0"], gray: ["#7a7a80", "#6e6e74", "#88888e", "#f2f2f6"] };
+    const RK = ROCKS[opts.rock] || ROCKS.sand, R = night ? ["#4a4450", "#544e5a", "#3e3a46"] : RK.slice(0, 3);
     const mk = 2;                                                                      // at night only its foot shows: the sky is the point
     // the mountain's shape (option `mount`): peak (one rough summit), crags (granite towers),
     // range (three summits, the far ones paler). All are columns of blocks on a grid, heights in whole steps.
@@ -419,7 +423,7 @@
         const u = (i + 0.5) / nx * 2 - 1, v = (j + 0.5) / nz * 2 - 1, d = Math.sqrt(u * u + v * v * 0.8);
         let h = tall * Math.pow(Math.max(0, 1 - d), sharp) + (hash(i * 31 + seed, j * 17 + seed) - 0.5) * rough * tall * (1 - d * 0.6);
         h = Math.round(h / step) * step; if (h < step) continue;
-        const k = h / tall, col = mix(mix(R[(i + j) % 3], night ? "#6a6470" : "#e8cfa4", Math.max(0, k - 0.55) * 1.2), night ? "#131c40" : "#cfe6f4", pale);
+        const k = h / tall, col = mix(mix(R[(i + j) % 3], night ? "#6a6470" : RK[3], Math.min(1, Math.max(0, k - 0.55) * (opts.rock === "snow" || opts.rock === "gray" ? 4 : 1.2))), night ? "#131c40" : "#cfe6f4", pale);
         box(cell, h, cell, col, cx + (i + 0.5 - nx / 2) * cell, h / 2, cz + (j + 0.5 - nz / 2) * cell, { cast: pale === 0, recv: pale === 0 });
       }
     };

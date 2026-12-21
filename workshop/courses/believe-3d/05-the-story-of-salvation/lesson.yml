@@ -26,7 +26,7 @@ thumb:
   hero:
     - { figure: moses-idle, size: 1.05, pos: [0.0, 0, 0.15], face: 0.0, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
     - { figure: adam-idle, size: 0.9, pos: [-1.05, 0, -0.1], face: 0.25, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c68c5a" } }
-    - { figure: king-david-idle, size: 0.9, pos: [1.0, 0, -0.1], face: -0.3, look: { hair: "#a0542a", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { figure: king-david-staff-idle, size: 0.9, pos: [1.0, 0, -0.1], face: -0.3, look: { hair: "#a0542a", eyes: "#2a1a10", skin: "#d8a878" } }
 
 stage:
   set: classroom
@@ -63,7 +63,7 @@ stage:
       # King David belongs in a throne room (his note, Dec 21)
       set: throne-hall
       cast:
-        david:  { body: man-beard, figure: king-david-idle, mark: king, look: { hair: "#a0542a", eyes: "#2a1a10", skin: "#d8a878" } }
+        david:  { body: man-beard, figure: king-david-staff-idle, mark: king, look: { hair: "#a0542a", eyes: "#2a1a10", skin: "#d8a878" } }
         isaiah: { body: man-beard, figure: isaiah-idle, mark: advisor-r, hidden: true, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#c89060" } }
         guard-l: { body: man-beard, figure: man-beard-idle, mark: guard-l, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#7a2a2a", belt: "#c9a640", shoes: "#4a2c1a" } }
         guard-r: { body: man, figure: man-idle, mark: guard-r, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", shirt: "#7a2a2a", belt: "#c9a640", shoes: "#4a2c1a" } }
@@ -82,7 +82,7 @@ stage:
       set: calvary
       time: dawn
       cast:
-        jesus: { body: man-beard, figure: jesus-risen-idle, mark: risen, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
+        jesus: { body: man-beard, figure: jesus-risen-orans, mark: risen, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
 
 sections:
   - id: title
@@ -210,8 +210,8 @@ sections:
       like Isaiah, told the people more. The Savior will be born in Bethlehem. A virgin will be his mother. He will
       be called Emmanuel, which means God is with us. So the people hoped, and prayed, and waited.
     cues:
-      - { at: 0, camera: throne }
-      - { at: Then the prophets, show: isaiah, camera: court }
+      - { at: 0, camera: court }                    # straight on: from the side his staff crossed his face
+      - { at: Then the prophets, show: isaiah }
 
   - id: town
     say: Where did the prophets say the Savior would be born? Bethlehem, Egypt, or Rome?

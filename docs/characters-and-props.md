@@ -5,7 +5,7 @@ what exists. Made by `node tools/asset-list.mjs` (don't edit by hand); the Studi
 (angelio.org/studio/assets/). Each line: `slug`: name (how it's made; where it's used). "Not made yet" means a game or
 lesson wants it and uses a stand-in until it's made.
 
-## Characters (672)
+## Characters (674)
 
 - `abbot-idle`: The visiting abbot, standing (not made yet; Monastery Porter)
 - `abbot-walk`: The visiting abbot, walking (not made yet; Monastery Porter)
@@ -262,7 +262,8 @@ lesson wants it and uses a stand-in until it's made.
 - `jesus-ascension-grace-down`: Jesus ascension grace down (pixel art; not used yet)
 - `jesus-crucified`: Jesus on the cross (voxel variation; not used yet)
 - `jesus-idle`: Jesus idle (voxel variation; Lesson: What Is Advent? (celebrate), Lesson: What Is Advent? (celebrate-3d), Lesson: What Is Christmas? (celebrate), Lesson: What Is Epiphany? (celebrate-3d), Lesson: What Is Theophany? (celebrate-3d), Lesson: What Is the Trinity? (believe-3d))
-- `jesus-risen-idle`: Jesus risen (all white) (voxel variation; Lesson: The Story of Salvation, from Adam to Jesus (believe-3d))
+- `jesus-risen-idle`: Jesus risen (all white) (voxel variation; not used yet)
+- `jesus-risen-orans`: Jesus risen, arms out (voxel variation; Lesson: The Story of Salvation, from Adam to Jesus (believe-3d))
 - `john-baptist-idle`: John the Baptist (voxel variation; Lesson: What Is Epiphany? (celebrate-3d), Lesson: What Is Theophany? (celebrate-3d), Lesson: What Is the Trinity? (believe-3d))
 - `john-the-baptist-point`: John the baptist point (not made yet; Lesson: What Is Advent? (celebrate), Lesson: What Is Christmas? (celebrate))
 - `joseph-asleep`: Joseph asleep (lying down) (voxel variation; Lesson: The Days After Christmas (celebrate-3d))
@@ -273,7 +274,8 @@ lesson wants it and uses a stand-in until it's made.
 - `joseph-walk`: Joseph walking (voxel variation; not used yet)
 - `joshua-idle`: Joshua (voxel variation; not used yet)
 - `king-david`: King David with his Harp (not made yet; Bell Tower, Jesse Tree (home page, Advent), Sticker World, Voxel Diorama, angelio.org (jesse-tree/index.html))
-- `king-david-idle`: King David with his harp (voxel variation; Lesson: The Story of Salvation, from Adam to Jesus (believe-3d), Voxel Diorama)
+- `king-david-idle`: King David with his harp (voxel variation; Voxel Diorama)
+- `king-david-staff-idle`: King David with his staff (voxel variation; Lesson: The Story of Salvation, from Adam to Jesus (believe-3d))
 - `kitchen-chef-anthony`: St. Anthony with Lily and Bread (not made yet; Sticker World, Voxel Diorama)
 - `kitchen-chef-autobake`: St. Zita with Loaf and Keys (not made yet; Sticker World, Voxel Diorama)
 - `kitchen-chef-autochop`: St. Euphrosynos the Cook (not made yet; Sticker World, Voxel Diorama)
