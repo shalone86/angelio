@@ -1,0 +1,180 @@
+// Made by tools/hymn-cards.mjs from Bell Tower's Songbook (apps/belltower/public/js/hymns.js). Don't edit: run the tool.
+export const HYMN_CARDS = [
+ { "id": "holy-full", "title": "Holy, Holy, Holy", "kind": "hymn", "seasons": [], "slavonic": false, "first": "Holy, holy, holy! Lord God Almighty!", "notes": [
+   ["#e5484d", 6, 7.3, 59],
+   ["#e5484d", 15.3, 7.3, 59],
+   ["#f2c230", 24.5, 7.3, 45],
+   ["#f2c230", 33.8, 7.3, 45],
+   ["#2a9fd6", 43.1, 16.5, 31],
+   ["#2a9fd6", 61.6, 16.5, 31],
+   ["#4b5fd1", 80.1, 11.9, 24]]
+ },
+ { "id": "guido", "title": "Brother Guido's Notes", "kind": "hymn", "seasons": [], "slavonic": false, "first": "Ut re mi fa sol la", "notes": [
+   ["#e5484d", 6, 10.6, 59.5],
+   ["#f08a24", 18.6, 10.6, 52.5],
+   ["#f2c230", 31.1, 10.6, 45.5],
+   ["#3fae5a", 43.7, 10.6, 38.5],
+   ["#2a9fd6", 56.3, 10.6, 31.5],
+   ["#4b5fd1", 68.9, 23.1, 24.5]]
+ },
+ { "id": "joyful", "title": "Joyful, Joyful", "kind": "hymn", "seasons": [], "slavonic": false, "first": "Joyful, joyful, we adore Thee, God of glory, Lord of love;", "notes": [
+   ["#f2c230", 6, 10.6, 48],
+   ["#f2c230", 18.6, 10.6, 48],
+   ["#3fae5a", 31.1, 10.6, 41],
+   ["#2a9fd6", 43.7, 10.6, 34],
+   ["#2a9fd6", 56.3, 10.6, 34],
+   ["#3fae5a", 68.9, 10.6, 41],
+   ["#f2c230", 81.4, 10.6, 48]]
+ },
+ { "id": "joy-world", "title": "Joy to the World", "kind": "hymn", "seasons": [], "slavonic": false, "first": "Joy to the world! the Lord is come;", "notes": [
+   ["#e5484d", 6, 12.7, 21],
+   ["#9b4fd1", 20.7, 9, 28],
+   ["#4b5fd1", 31.7, 1.7, 35],
+   ["#2a9fd6", 35.3, 20, 42],
+   ["#3fae5a", 57.3, 5.3, 49],
+   ["#f2c230", 64.7, 12.7, 56],
+   ["#f08a24", 79.3, 12.7, 63]]
+ },
+ { "id": "old-hundredth", "title": "Praise God, from Whom All Blessings Flow", "kind": "hymn", "seasons": [], "slavonic": false, "first": "Praise God, from whom all blessings flow;", "notes": [
+   ["#e5484d", 6, 20, 37],
+   ["#e5484d", 28, 9, 37],
+   ["#9b4fd1", 39, 9, 44],
+   ["#4b5fd1", 50, 9, 51],
+   ["#2a9fd6", 61, 9, 58],
+   ["#e5484d", 72, 9, 37],
+   ["#f08a24", 83, 9, 30]]
+ },
+ { "id": "silent-night", "title": "Silent Night", "kind": "hymn", "seasons": ["christmas"], "slavonic": false, "first": "Silent night,", "notes": [
+   ["#2a9fd6", 6, 20, 40.3],
+   ["#4b5fd1", 28, 5.3, 33.3],
+   ["#2a9fd6", 35.3, 12.7, 40.3],
+   ["#f2c230", 50, 42, 54.3]]
+ },
+ { "id": "christ-risen-1906", "title": "Christ Is Risen", "kind": "eastern", "seasons": ["easter"], "slavonic": true, "first": "Let God arise, and let his enemies be scattered,", "notes": [
+   ["#9b4fd1", 6, 10.6, 53],
+   ["#e5484d", 18.6, 10.6, 46],
+   ["#f08a24", 31.1, 10.6, 39],
+   ["#f08a24", 43.7, 10.6, 39],
+   ["#f08a24", 56.3, 10.6, 39],
+   ["#f08a24", 68.9, 10.6, 39],
+   ["#f08a24", 81.4, 10.6, 39]]
+ },
+ { "id": "trisagion", "title": "Holy God (Trisagion)", "kind": "eastern", "seasons": [], "slavonic": true, "first": "O Holy God,", "notes": [
+   ["#2a9fd6", 6, 23.1, 33.3],
+   ["#f2c230", 31.1, 10.6, 47.3],
+   ["#3fae5a", 43.7, 23.1, 40.3],
+   ["#f2c230", 68.9, 23.1, 47.3]]
+ },
+ { "id": "lord-have-mercy", "title": "Lord, Have Mercy", "kind": "eastern", "seasons": [], "slavonic": true, "first": "Amen.", "notes": [
+   ["#e5484d", 6, 27.3, 44.3],
+   ["#f08a24", 35.3, 27.3, 37.3],
+   ["#e5484d", 64.7, 27.3, 44.3]]
+ },
+ { "id": "emmanuel", "title": "O Come, O Come, Emmanuel", "kind": "hymn", "seasons": ["advent"], "slavonic": false, "first": "O come, O come, Emmanuel,", "notes": [
+   ["#4b5fd1", 6, 10.6, 64],
+   ["#e5484d", 18.6, 10.6, 50],
+   ["#f2c230", 31.1, 10.6, 36],
+   ["#f2c230", 43.7, 10.6, 36],
+   ["#f2c230", 56.3, 10.6, 36],
+   ["#f08a24", 68.9, 10.6, 43],
+   ["#3fae5a", 81.4, 10.6, 29]]
+ },
+ { "id": "creator-stars", "title": "Creator of the Stars of Night", "kind": "hymn", "seasons": ["advent"], "slavonic": false, "first": "Creator of the stars of night,", "notes": [
+   ["#f2c230", 6, 10.6, 49],
+   ["#e5484d", 18.6, 10.6, 63],
+   ["#f2c230", 31.1, 10.6, 49],
+   ["#2a9fd6", 43.7, 10.6, 35],
+   ["#4b5fd1", 56.3, 10.6, 28],
+   ["#4b5fd1", 68.9, 10.6, 28],
+   ["#3fae5a", 81.4, 10.6, 42]]
+ },
+ { "id": "long-expected", "title": "Come, Thou Long-Expected Jesus", "kind": "hymn", "seasons": ["advent"], "slavonic": false, "first": "Come, Thou long expected Jesus,", "notes": [
+   ["#2a9fd6", 6, 10.6, 61],
+   ["#2a9fd6", 18.6, 10.6, 61],
+   ["#e5484d", 31.1, 10.6, 40],
+   ["#e5484d", 43.7, 10.6, 40],
+   ["#f08a24", 56.3, 10.6, 33],
+   ["#f08a24", 68.9, 10.6, 33],
+   ["#f2c230", 81.4, 10.6, 26]]
+ },
+ { "id": "adeste", "title": "O Come, All Ye Faithful", "kind": "hymn", "seasons": ["christmas"], "slavonic": false, "first": "O come, all ye faithful,", "notes": [
+   ["#e5484d", 6, 7.8, 36.2],
+   ["#e5484d", 15.8, 17.6, 36.2],
+   ["#2a9fd6", 35.3, 7.8, 57.2],
+   ["#e5484d", 45.1, 7.8, 36.2],
+   ["#f08a24", 54.9, 17.6, 29.2],
+   ["#2a9fd6", 74.4, 17.6, 57.2]]
+ },
+ { "id": "angels-heard", "title": "Angels We Have Heard on High", "kind": "hymn", "seasons": ["christmas"], "slavonic": false, "first": "Angels we have heard on high,", "notes": [
+   ["#f2c230", 6, 12.7, 47],
+   ["#f2c230", 20.7, 12.7, 47],
+   ["#f2c230", 35.3, 12.7, 47],
+   ["#f2c230", 50, 5.3, 47],
+   ["#2a9fd6", 57.3, 5.3, 33],
+   ["#2a9fd6", 64.7, 12.7, 33],
+   ["#3fae5a", 79.3, 12.7, 40]]
+ },
+ { "id": "boh-predvicnyj", "title": "God Eternal Is Born (Boh predvičnyj)", "kind": "eastern", "seasons": ["christmas"], "slavonic": false, "first": "Boh predvičny narodilsja,", "notes": [
+   ["#e5484d", 6, 15.6, 42],
+   ["#9b4fd1", 23.6, 6.8, 49],
+   ["#4b5fd1", 32.4, 6.8, 56],
+   ["#2a9fd6", 41.2, 15.6, 63],
+   ["#f2c230", 58.8, 15.6, 28],
+   ["#f08a24", 76.4, 6.8, 35],
+   ["#3fae5a", 85.2, 6.8, 21]]
+ },
+ { "id": "sacred-head", "title": "O Sacred Head Surrounded", "kind": "hymn", "seasons": ["lent", "holyweek"], "slavonic": false, "first": "O sacred Head, surrounded By crown of piercing thorn!", "notes": [
+   ["#f2c230", 6, 9, 47],
+   ["#4b5fd1", 17, 9, 26],
+   ["#2a9fd6", 28, 9, 33],
+   ["#3fae5a", 39, 9, 40],
+   ["#f2c230", 50, 9, 47],
+   ["#f08a24", 61, 20, 54],
+   ["#f2c230", 83, 9, 47]]
+ },
+ { "id": "stabat-mater", "title": "At the Cross Her Station Keeping", "kind": "hymn", "seasons": ["lent", "holyweek"], "slavonic": false, "first": "At the Cross her station keeping", "notes": [
+   ["#e5484d", 6, 10.6, 55],
+   ["#f08a24", 18.6, 10.6, 48],
+   ["#f2c230", 31.1, 10.6, 41],
+   ["#f08a24", 43.7, 10.6, 48],
+   ["#f2c230", 56.3, 10.6, 41],
+   ["#2a9fd6", 68.9, 10.6, 27],
+   ["#3fae5a", 81.4, 10.6, 34]]
+ },
+ { "id": "forty-days", "title": "Lord, Who Throughout These Forty Days", "kind": "hymn", "seasons": ["lent", "holyweek"], "slavonic": false, "first": "Lord, Who throughout these forty days,", "notes": [
+   ["#e5484d", 6, 10.6, 45],
+   ["#e5484d", 18.6, 10.6, 45],
+   ["#9b4fd1", 31.1, 10.6, 52],
+   ["#e5484d", 43.7, 10.6, 45],
+   ["#f2c230", 56.3, 10.6, 31],
+   ["#f08a24", 68.9, 10.6, 38],
+   ["#f08a24", 81.4, 10.6, 38]]
+ },
+ { "id": "blessed-are-you", "title": "Blessed Are You, O Christ Our God", "kind": "eastern", "seasons": ["easter"], "slavonic": true, "first": "Blessed art thou, O Christ our God,", "notes": [
+   ["#e5484d", 6, 15.6, 57],
+   ["#f2c230", 23.6, 15.6, 43],
+   ["#f08a24", 41.2, 15.6, 50],
+   ["#f2c230", 58.8, 6.8, 43],
+   ["#3fae5a", 67.6, 6.8, 36],
+   ["#2a9fd6", 76.4, 6.8, 29],
+   ["#3fae5a", 85.2, 6.8, 36]]
+ },
+ { "id": "heavenly-king", "title": "O Heavenly King", "kind": "eastern", "seasons": ["easter"], "slavonic": true, "first": "O heavenly King, the Comforter,", "notes": [
+   ["#3fae5a", 6, 10.6, 53],
+   ["#2a9fd6", 18.6, 10.6, 46],
+   ["#4b5fd1", 31.1, 10.6, 39],
+   ["#4b5fd1", 43.7, 10.6, 39],
+   ["#4b5fd1", 56.3, 10.6, 39],
+   ["#2a9fd6", 68.9, 10.6, 46],
+   ["#9b4fd1", 81.4, 10.6, 32]]
+ },
+ { "id": "come-holy-ghost", "title": "Come, Holy Ghost", "kind": "hymn", "seasons": ["easter"], "slavonic": false, "first": "Come, Holy Ghost, Creator blest,", "notes": [
+   ["#2a9fd6", 6, 7.8, 57],
+   ["#2a9fd6", 15.8, 7.8, 57],
+   ["#2a9fd6", 25.6, 7.8, 57],
+   ["#e5484d", 35.3, 27.3, 36],
+   ["#f08a24", 64.7, 7.8, 29],
+   ["#f08a24", 74.4, 7.8, 29],
+   ["#f08a24", 84.2, 7.8, 29]]
+ }
+];

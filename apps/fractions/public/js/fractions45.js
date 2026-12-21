@@ -8,6 +8,7 @@
 // `math` says what the question is really asking, so the tests can check it without trusting the maker.
 
 import { numWord, sameValue, lcm, reduce, pick, int, shuffle, choicesOf } from "./words.js";
+import { whole, halfDec } from "./bridges.js";
 
 const F = (a, b) => `${a}/${b}`;
 const L = {
@@ -697,7 +698,7 @@ function percent(i, rand) {
 }
 
 const G45 = {
-  equiv, compare, decompose, addsub, mixed, mixedop, times, tenths, decimals,
+  equiv, compare, decompose, addsub, mixed, mixedop, times, tenths, decimals, whole, halfdec: halfDec,
   addunlike: (i, r) => unlike(i, r, false), subunlike: (i, r) => unlike(i, r, true),
   division, timesfrac, ofset, divunit, divwhole, words, percent,
 };

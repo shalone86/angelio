@@ -53,7 +53,7 @@ test("Blend It! and Build It! come before every short-vowel lesson (which ask So
   assert.ok(ids.indexOf("k-sight") >= 0 && ids.indexOf("k-sight") < ids.indexOf("k-short-a"), "sight words before short a");
   for (const v of ["k-short-a", "k-short-i", "k-short-o", "k-short-u", "k-short-e"]) for (const b of ["k-blend", "k-build"]) assert.ok(ids.indexOf(b) < ids.indexOf(v), `${b} before ${v}`);
   assert.ok(ids.indexOf("k-blend") < ids.indexOf("k-build"), "blend, then build");
-  assert.equal(ids.indexOf("k-blend"), 8, "Blend It! is the first Kindergarten level, straight after PreK");
+  assert.equal(ids.indexOf("k-blend"), STAGES.filter((x) => x.grade === 1).length, "Blend It! is the first Kindergarten level, straight after PreK");
   const s = STAGES.find((x) => x.id === "k-sight");
   assert.equal(s.grade, 2); assert.equal(s.level, 1);
   assert.ok(LESSONS["k-sight"].voice.includes("the") && LESSONS["k-sight"].voice.includes(" a"), "a card that is read aloud");

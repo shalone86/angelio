@@ -6,6 +6,7 @@
 import { INT_PLACES } from "./math.js";
 import { wordParts, expandedParts, explain, words, senseLevel, SENSE_LEVELS, QUESTIONS_PER_ROUND, placeDigits, placeInfo, placeClass, fmtN, splitNum } from "./sense.js";
 import { roundFor } from "./sense45.js";
+import { pairsHtml } from "./sense12.js";
 import * as B from "./board.js";
 import { speak } from "./kit/tts.js";
 import { wireVoiceToggle } from "./kit/ui.js";
@@ -67,6 +68,7 @@ function showHtml(q) {
       const hear = s.left.kind === "words" ? `<button class="icon-btn hear" aria-label="Hear the words">🔊</button>` : "";
       return `<div class="cmp"><span class="cmp-side cmp-${s.left.kind}">${formHtml(s.left.kind, s.left.value)}</span><span class="cmp-circle" aria-label="Which sign?">?</span><span class="cmp-side">${formHtml(s.right.kind, s.right.value)}</span></div>${hear}`;
     }
+    case "pairs": return pairsHtml(s.n);
     case "text": return `<span class="q-text">${s.text}</span>`;
     case "list": return listHtml(s.values);
     case "eq": return `<div class="eq">${s.items.map((it) => (it.t ? `<span class="eq-t">${it.t}</span>` : it.place !== undefined ? placeHtml(it.place) : numberHtml(it.n))).join("")}</div>`;

@@ -3,6 +3,7 @@
 // Pure data and question making (no DOM); tested in test/reading.test.js.
 //
 import { PATTERNS, makePhonics, patternById } from "./phonics.js";
+import { withSkills, makeSkillQuestion } from "./skills.js";
 import "./content.js"; // the Studio's lessons, in place before the levels below are built
 
 // Letter order follows the common early-phonics groups: s a t p i n, then m d g o c k, then e u r h b f l,
@@ -12,9 +13,9 @@ import "./content.js"; // the Studio's lessons, in place before the levels below
 import { APP_GRADES } from "./grades.js";
 
 const ALL_GRADES = [
-  { n: 1, title: "PreK", emoji: "🐣", blurb: "Big and little letters and all 26 letter sounds, then first sounds, rhymes and beats.",
+  { n: 1, title: "PreK", emoji: "🐣", blurb: "Big and little letters and all 26 letter sounds, then first sounds, last sounds, look-alike letters, rhymes and beats.",
     levels: ["Letters and their sounds", "Listening for sounds"] },
-  { n: 2, title: "Kindergarten", emoji: "🦊", blurb: "Blending and building words, short vowels one at a time, -ck, sh ch th, two words in one, adding -s, and little sentences.",
+  { n: 2, title: "Kindergarten", emoji: "🦊", blurb: "Blending and building words, vowels and consonants, short vowels one at a time, middle sounds, Swap-a-Sound, -ck, ff ll ss zz, sh ch th, wh and qu, two words in one, adding -s, and little sentences.",
     levels: ["Blend and build, then short a, i, o", "Short u and e, and more"] },
   { n: 3, title: "1st Grade", emoji: "🦉", blurb: "Blends at the start and end, two-part words, and the endings -ing, -er, -ed, -es and -ly.",
     levels: ["Blends", "Two-part words and endings"] },
@@ -96,7 +97,7 @@ const withHearts = (list) => list.flatMap((s) => [
 const phonics = (grade, level) => PATTERNS.filter((p) => p.grade === grade && p.level === level && !p.hidden)
   .map((p) => ({ id: p.id, grade, level, type: "phonics", pattern: p.id, title: p.title, emoji: p.emoji }));
 
-export const allStages = () => [
+export const allStages = () => withSkills([
   // PreK, Level 1: the letters
   { id: "p-letters-1", grade: 1, level: 1, type: "letters", group: 0, title: "Letters s a t p i n", emoji: "🌱" },
   { id: "p-letters-2", grade: 1, level: 1, type: "letters", group: 1, title: "Letters m d g o c k", emoji: "🌿" },
@@ -117,7 +118,7 @@ export const allStages = () => [
   ...withHearts(phonics(2, 2)),
   // 1st to 5th grade (Read Aloud): phonics.js, two levels each
   ...[3, 4, 5, 6, 7].flatMap((g) => [...phonics(g, 1), ...phonics(g, 2)]),
-];
+]);
 export let STAGES = allStages().filter((s) => APP_GRADES.includes(s.grade));
 /** Build the levels again after the lessons change (the Studio's preview, or a fresher copy). */
 export function rebuildStages() { STAGES = allStages().filter((s) => APP_GRADES.includes(s.grade)); }
@@ -209,6 +210,7 @@ export function makeQuestion(stage, k, rand) {
       return { type: "build", word: w, emoji: e, letters: [...w], prompt: `Build the word`, say: `Let's build ${w}. ${[...w].map((l) => snd(LETTERS[l].sound)).join("... ")}. ${w}!`,
         answer: w, tiles: shuffle([...w, ...extra], rand) };
     }
+    default: return makeSkillQuestion(stage, k, rand); // last sounds, b/d, vowels, middle sounds, Swap-a-Sound (skills.js)
   }
   throw new Error(`unknown stage type ${stage.type}`);
 }

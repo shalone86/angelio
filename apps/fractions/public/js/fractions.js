@@ -44,9 +44,10 @@ export const STAGES = [
     kinds: ["line", "line", "readline", "place", "place", "readline", "placeFree", "placeFree"] }),
   S("g3-equal", 3, "equal", "Equal Fractions", "🟰", {
     kinds: ["equal", "equal", "buildeq", "notequal", "equalHard", "buildeq", "notequal", "equalHard"] }),
+  S("g3-whole", 3, "g3", "Meet a Whole as a Fraction", "🍩", { make: "whole", bridge: true, intro: true }),
   S("g3-compare", 3, "compare", "Bigger or Smaller?", "⚖️", {
     kinds: ["compare0", "compare1", "compare2", "order", "compare0", "order", "compareWhole", "compare1"] }),
-  S("g3-review", 3, "review", "Grade 3 Mix-Up", "🎈", { bridge: true, pool: ["g3-meet", "g3-name", "g3-line", "g3-equal", "g3-compare"] }),
+  S("g3-review", 3, "review", "Grade 3 Mix-Up", "🎈", { bridge: true, pool: ["g3-meet", "g3-name", "g3-line", "g3-equal", "g3-whole", "g3-compare"] }),
   // ── Grade 4 ──
   S("g4-equiv", 4, "g4", "Equal Fractions ×", "✖️", { make: "equiv" }),
   S("g4-compare", 4, "g4", "Compare Unlike Fractions", "⚖️", { make: "compare" }),
@@ -56,8 +57,9 @@ export const STAGES = [
   S("g4-mixedop", 4, "g4", "Add & Subtract Mixed Numbers", "🍰", { make: "mixedop" }),
   S("g4-times", 4, "g4", "Times a Whole Number", "🔁", { make: "times" }),
   S("g4-tenths", 4, "g4", "Tenths & Hundredths", "💯", { make: "tenths" }),
+  S("g4-halves-dec", 4, "g4", "Halves & Quarters as Decimals", "🥛", { make: "halfdec", bridge: true }),
   S("g4-decimals", 4, "g4", "Compare Decimals", "🔢", { make: "decimals" }),
-  S("g4-review", 4, "review", "Grade 4 Mix-Up", "🎈", { bridge: true, pool: ["g4-equiv", "g4-compare", "g4-decompose", "g4-addsub", "g4-mixed", "g4-mixedop", "g4-times", "g4-tenths", "g4-decimals"] }),
+  S("g4-review", 4, "review", "Grade 4 Mix-Up", "🎈", { bridge: true, pool: ["g4-equiv", "g4-compare", "g4-decompose", "g4-addsub", "g4-mixed", "g4-mixedop", "g4-times", "g4-tenths", "g4-halves-dec", "g4-decimals"] }),
   // ── Grade 5 ──
   S("g5-addunlike", 5, "g5", "Add Unlike Fractions", "🍕", { make: "addunlike" }),
   S("g5-subunlike", 5, "g5", "Subtract Unlike Fractions", "🥖", { make: "subunlike" }),
@@ -491,7 +493,7 @@ export function makeQuestion(stage, index, rand) {
     const target = stageById(stage.pool[index % stage.pool.length]);
     return makeQuestion(target, REVIEW_AT[index % REVIEW_AT.length], rand);
   }
-  if (stage.type === "g4" || stage.type === "g5") return make45(stage.make, index, rand);
+  if (stage.make) return make45(stage.make, index, rand);
   const kind = stage.kinds[index % stage.kinds.length];
   const make = MAKERS[kind];
   if (!make) throw new Error(`unknown question kind ${kind} in ${stage.id}`);

@@ -379,3 +379,17 @@ html.s3d-lock, html.s3d-lock body { overflow: hidden; }
 .s3d-switch { display: flex; justify-content: center; }
 .s3d-switch .btn { min-height: 48px; }
 @media (prefers-reduced-motion: reduce) { .s3d-big, .s3d-wipe.go, .s3d-line.pop { animation: none; } .s3d-line .w, .s3d-line .w.now { transition: none; transform: none; } }
+
+/* Hymns to sing along with: no picture, so the card shows the hymn's first notes in the bell colors */
+.hymn-thumb { aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: linear-gradient(160deg, var(--sky1, #2f6f8f), var(--sky2, #8fc7d9)); }
+.hymn-thumb i { position: absolute; height: 13%; border-radius: 99px; border: 2px solid rgb(255 255 255 / .55); box-shadow: 0 2px 0 rgb(0 0 0 / .25); }
+.hymn-thumb b { position: absolute; right: 8px; bottom: 8px; width: 38px; height: 38px; border-radius: 50%; background: #fff; color: #d97706; display: grid; place-items: center; font-size: 1.05rem; box-shadow: 0 2px 0 rgb(0 0 0 / .2); }
+/* Hymn of the day: the third card. On a phone it lies across the bottom, short, so the page doesn't grow much. */
+.watch-app .today-card.hymn-today .hymn-thumb { border-radius: 0; }
+@media (min-width: 760px) { .watch-app .today:has(.hymn-today) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 759px) {
+  .watch-app .today-card.hymn-today { grid-column: 1 / -1; display: grid; grid-template-columns: 42% 1fr; column-gap: 4px; align-content: center; padding-bottom: 0; }
+  .watch-app .today-card.hymn-today .hymn-thumb { grid-row: 1 / span 3; width: 100%; height: 100%; min-height: 96px; aspect-ratio: auto; }
+  .watch-app .today-card.hymn-today .today-label { align-self: end; padding-top: 8px; }
+  .watch-app .today-card.hymn-today .tag { padding-bottom: 8px; }
+}

@@ -9,6 +9,7 @@
 //          | { pct: [fx, fy] }        a fraction of the demo stage
 //          | { fn: (state) => target } follows something that moves
 // Order inside an act: the finger glides, taps, `set` happens (at the tap), `to` tweens, then `then`.
+import { dataSvg } from "./stats.js";
 import { LEVELS, makeLevel, formatTime, formatMoney, plural, unitWord, sayAmount, clockButtons } from "./measure.js";
 import {
   numberLineSvg, numberLineGeom, unitPicSvg, fracLabel, compareLengthSvg, COMPARE_GEOM, rulerSvg, rulerGeom, clockSvg, clockPoint, CLOCK, coinSvg, moneyTraySvg,
@@ -112,6 +113,7 @@ export const SCENE_TITLES = {
   tally: "Reading tally marks",
   picture: "Reading a picture graph",
   bar: "Reading a bar graph",
+  dataset: "Mode, median and mean",
   lineplot: "Reading a line plot",
   pitcher: "Pouring a little more",
   grid: "Perimeter: around the border",
@@ -127,7 +129,7 @@ export const SCENE_SHORT = {
   "intro-find": "Find", "intro-name": "Name", compare: "Longer", "compare-diff": "How much", towers: "Taller",
   scale: "Heavier", "scale-balance": "Balance", clock: "Clock", "clock-ampm": "a.m./p.m.", "clock-elapsed": "Elapsed",
   "money-count": "Coins", calendar: "Calendar", "calendar-count": "Days", tally: "Tally", picture: "Picture",
-  bar: "Bar graph", lineplot: "Line plot", pitcher: "Pitcher", grid: "Perimeter", "grid-area": "Area", numline: "Number line", convert: "Convert", text: "Word problem",
+  bar: "Bar graph", dataset: "Numbers", lineplot: "Line plot", pitcher: "Pitcher", grid: "Perimeter", "grid-area": "Area", numline: "Number line", convert: "Convert", text: "Word problem",
 };
 
 /** The kind of animated example a question needs (one per question MODE, split by what the art shows). */
@@ -146,6 +148,7 @@ export function sceneKey(q) {
   if (q.clock) return "clock-elapsed";
   if (q.moneyTray) return "money-count";
   if (q.calendar) return /days after/i.test(q.prompt) ? "calendar-count" : "calendar";
+  if (q.dataset) return "dataset";
   if (q.chart) return q.chart.kind;
   if (q.pitcher) return "pitcher";
   if (q.numberLine) return "numline";
@@ -841,6 +844,21 @@ function barGraph(q) {
     ],
   };
 }
+/** Mode, median and mean: the number tiles (or cube stacks) change step by step as the walkthrough says what to do. */
+function datasetScene(q) {
+  const D = q.dataset, W = D.walk;
+  const at = (st) => W[Math.max(1, Math.min(W.length, Math.round(st.w))) - 1];
+  return {
+    key: "dataset", prompt: q.prompt,
+    state0: { w: 0, pick: 0 },
+    render: (st) => { const s = st.w >= 0.5 ? at(st) : null; return dataSvg({ ...D, values: s ? s.values : D.values, hl: s ? s.hl : [], size: 360 }); },
+    hud: (st) => `${banner(q)}${chips(q, st)}`,
+    steps: [
+      ...W.map((w, i) => ({ caption: w.caption, acts: [{ finger: { svg: D.kind === "stacks" ? [296, 60] : [160, 104] }, set: { w: i + 1 }, wait: 1200 }] })),
+      pickStep(q, `Tap ${q.answer}. ${q.why}`),
+    ],
+  };
+}
 function linePlotRead(q) {
   const C = q.chart;
   const geom = lineplotGeom({ range: C.range, points: C.points });
@@ -1025,6 +1043,7 @@ export function buildScene(key, q, level) {
     case "tally": return tally(q);
     case "picture": return pictureGraph(q);
     case "bar": return barGraph(q);
+    case "dataset": return datasetScene(q);
     case "lineplot": return linePlotRead(q);
     case "pitcher": return pitcherMore(q);
     case "grid": case "grid-area": return gridScene(q);

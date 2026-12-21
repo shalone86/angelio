@@ -8,6 +8,7 @@
 // A whole number is a JS number; a decimal is a string ("3.475"), so its zeros stay exactly as written ("0.70").
 
 import { seeded } from "./math.js";
+import { evenOddQuestion, EVENODD_ROUND } from "./sense12.js";
 import {
   words, expanded, expandedParts, fmtN, placeInfo, placeClass, placeDigits, placeValue, digitAt, countOf, splitNum,
   makeRound, pickNumber, lookalikes, QUESTIONS_PER_ROUND,
@@ -231,17 +232,17 @@ function changeOne(a, rand, { minPlace = 0 } = {}) {
 }
 
 /** Two whole numbers to compare (4 to 6 digits): one place different, digits swapped, or a different number of digits. */
-function wholePair(rand) {
+function wholePair(rand, dig) {
   const r = rand();
-  const P = randInt(rand, 5, 6);
+  const P = dig ? randInt(rand, dig[0], dig[1]) : randInt(rand, 5, 6);
   let a = pickNumber(P, rand), b;
   if (r < 0.5) b = changeOne(a, rand);
-  else if (r < 0.75) {
+  else if (r < 0.75 || dig) { // digits swapped (grades 1-2 never get the "more digits" trap: their numbers all have the same length)
     const ds = String(a).split("");
-    const k = randInt(rand, 1, ds.length - 2);
+    const k = dig ? randInt(rand, 0, ds.length - 2) : randInt(rand, 1, ds.length - 2);
     [ds[k], ds[k + 1]] = [ds[k + 1], ds[k]];
     b = Number(ds.join(""));
-    if (b === a) b = changeOne(a, rand);
+    if (b === a || String(b).length !== ds.length) b = changeOne(a, rand);
   } else {
     a = randInt(rand, 100000, 199999); // more digits but a small first digit…
     b = randInt(rand, 90000, 99999); // …is still greater than a big 5-digit number
@@ -273,16 +274,16 @@ function decPair(rand) {
 }
 
 /** A few numbers that look alike, all different in value: for greatest, least and order. */
-function family(dec, k, rand) {
+function family(dec, k, rand, dig) {
   if (dec) {
     const a = pickDecimal(rand, { wholeLen: pickOf([0, 0, 1], rand), fracLen: randInt(rand, 1, 3) });
     const out = [a, ...decWrongs(a, k - 1, rand)];
     return out.length === k ? out : family(dec, k, rand);
   }
-  const P = randInt(rand, 5, 6);
+  const P = dig ? randInt(rand, dig[0], dig[1]) : randInt(rand, 5, 6);
   const a = pickNumber(P, rand, { distinct: true });
-  const others = shuffle(lookalikes(a, P).filter((x) => String(x).length >= 5), rand).slice(0, k - 1);
-  return [a, ...others];
+  const others = shuffle(lookalikes(a, P).filter((x) => (dig ? String(x).length === P : String(x).length >= 5)), rand).slice(0, k - 1);
+  return others.length === k - 1 ? [a, ...others] : family(dec, k, rand, dig);
 }
 
 const CMP_HINTS = {
@@ -290,11 +291,11 @@ const CMP_HINTS = {
   dec: "Not quite. Line up the points. Add zeros so both have the same number of places, then compare from the left.",
 };
 
-function compareQuestion(type, rand, dec) {
+function compareQuestion(type, rand, dec, dig = null) {
   const hint = dec ? CMP_HINTS.dec : CMP_HINTS.whole;
   switch (type) {
     case "compare": case "mixed": {
-      let [a, b] = dec ? decPair(rand) : wholePair(rand);
+      let [a, b] = dec ? decPair(rand) : wholePair(rand, dig);
       let left = { kind: "number", value: a };
       if (type === "mixed") {
         // One side in words or expanded form: is it the same number?
@@ -316,7 +317,7 @@ function compareQuestion(type, rand, dec) {
     }
     case "greatest": case "least": {
       const most = type === "greatest";
-      const vals = family(dec, 4, rand);
+      const vals = family(dec, 4, rand, dig);
       const sorted = [...vals].sort((x, y) => num(x) - num(y));
       const answer = most ? sorted[3] : sorted[0], next = most ? sorted[2] : sorted[1];
       const why = compareWhy(answer, next);
@@ -330,7 +331,7 @@ function compareQuestion(type, rand, dec) {
     }
     case "order": {
       const up = rand() < 0.6;
-      const vals = family(dec, 3, rand);
+      const vals = family(dec, 3, rand, dig);
       const sorted = [...vals].sort((x, y) => (up ? num(x) - num(y) : num(y) - num(x)));
       const join = (a) => a.join("|");
       const wrong = [[sorted[1], sorted[0], sorted[2]], [sorted[0], sorted[2], sorted[1]], [...sorted].reverse()];
@@ -539,16 +540,18 @@ export const ROUNDS = {
   dcompare: ["compare", "compare", "compare", "mixed", "mixed", "greatest", "least", "order"],
   times: ["times10", "over10", "howMany", "rename", "rename", "twin", "twin", "placeUp"],
   decimal: ["toExpanded", "fromExpanded", "toWords", "fromWords", "digitIn", "placeOf", "valueOf", "sameValue"],
+  evenodd: EVENODD_ROUND,
   tenth: ["times10d", "tenthOf", "tenthOf", "twinD", "twinD", "placeDown", "renameD", "renameD"],
 };
 const MAKERS = {
-  compare: (t, rand) => compareQuestion(t, rand, false),
+  compare: (t, rand, level) => compareQuestion(t, rand, false, level?.digits ?? null),
+  evenodd: evenOddQuestion,
   dcompare: (t, rand) => compareQuestion(t, rand, true),
   times: timesQuestion,
   decimal: decQuestion,
   tenth: tenthQuestion,
 };
-export const makeQuestion45 = (kind, type, rand = Math.random) => MAKERS[kind](type, rand);
+export const makeQuestion45 = (kind, type, rand = Math.random, level = null) => MAKERS[kind](type, rand, level);
 
 /** A level's round of 8: the classic round (sense.js) for levels with no kind, else this file's. No question twice. */
 export function roundFor(level, seed = Date.now()) {
@@ -558,7 +561,7 @@ export function roundFor(level, seed = Date.now()) {
   const seen = new Set();
   return [first, ...shuffle(rest, rand)].slice(0, QUESTIONS_PER_ROUND).map((t) => {
     let q, tries = 0;
-    do q = MAKERS[level.kind](t, rand); while (seen.has(q.key) && ++tries < 40);
+    do q = MAKERS[level.kind](t, rand, level); while (seen.has(q.key) && ++tries < 40);
     seen.add(q.key);
     return q;
   });

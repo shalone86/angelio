@@ -37,9 +37,9 @@ const ABOUT = `
   <ul>
     <li><b>PreK, Level 1:</b> all 26 letters and their sounds in four small groups (s a t p i n · m d g o c k · e u r h b f l ·
       j v w x y z q), and big and little letters both ways.</li>
-    <li><b>PreK, Level 2:</b> the first sound in a word, rhymes, and clapping the beats (syllables).</li>
-    <li><b>Kindergarten, Level 1:</b> the words <i>the</i> and <i>a</i> (words we just know), then short a, i and o one at a time, then blending and building any three-letter word.</li>
-    <li><b>Kindergarten, Level 2:</b> short u and e, -ck at the end (duck), sh ch th, two words in one (sunset), adding -s (cats, runs),
+    <li><b>PreK, Level 2:</b> the first and last sounds in a word, telling the look-alike letters b and d, and p and q, apart, rhymes, and clapping the beats (syllables).</li>
+    <li><b>Kindergarten, Level 1:</b> the words <i>the</i> and <i>a</i> (words we just know), vowels and consonants, then short a, i and o one at a time, then blending and building any three-letter word.</li>
+    <li><b>Kindergarten, Level 2:</b> short u and e, middle sounds, Swap-a-Sound (cat, hat), -ck, -ff -ll -ss -zz (puff, bell, kiss, buzz) and wh and qu, sh ch th, two words in one (sunset), adding -s (cats, runs),
       and little sentences.</li>
   </ul>
   <p>Each phonics level has 8 questions, easy to hard: sound it out, find the word you hear, spell it from its chunks, then read sentences.</p>
@@ -165,6 +165,11 @@ function hintFor(q) {
     case "sound-out": return `Tap each chunk and say its sound: ${q.chunks.filter((c) => !c.silent).map((c) => snd(c.s)).join(patternById(q.pattern)?.syllables ? " · " : "… ")}. Now say them faster!`;
     case "sight": return `This word is “${q.word}”, like in ${q.phrase}. Hear it again, then find it.`;
     case "find-word": return `Listen again: ${q.word}. Look at each word and sound it out, chunk by chunk.`;
+    case "end": return `Say it slowly: ${q.word}. Listen for the very last sound.`;
+    case "middle": return `Say it slowly: ${q.word}. The middle sound is the vowel in the middle.`;
+    case "look": return `Look at which side the stick is on. Then listen: ${q.word}.`;
+    case "vowel": return q.kind === "vowel" ? "The vowels are a, e, i, o, and u." : "The vowels are a, e, i, o, and u. Find a letter that is not one of them.";
+    case "swap": return `Say ${q.from} slowly. Change the ${q.where} sound: ${snd(LETTERS[q.old].sound)} becomes ${snd(LETTERS[q.now].sound)}.`;
     case "read-sentence": return "Tap any word you're not sure about to hear it. Then read the whole sentence again.";
   }
   return "Take your time!";
@@ -216,6 +221,11 @@ function rightLine(q) {
     case "sound-out": return `${q.chunks.filter((c) => !c.silent).map((c) => snd(c.s)).join(", ")}: ${q.word}!`;
     case "sight": return `That's ${q.word}, like in ${q.phrase}!`;
     case "find-word": return `That's ${q.word}!`;
+    case "end": return `${q.word} ends with ${snd(LETTERS[q.answer].sound)}, ${q.answer}!`;
+    case "middle": return `${q.word} has ${snd(LETTERS[q.answer].sound)} in the middle: ${q.answer}!`;
+    case "look": return `${q.word} starts with ${q.answer}!`;
+    case "vowel": return `${q.answer} is a ${q.kind}!`;
+    case "swap": return `${q.from} becomes ${q.to}!`;
     case "read-sentence": return q.text;
     case "pick-sentence": return q.text;
   }
@@ -362,13 +372,45 @@ const ASK = {
   },
   // PreK: which picture starts with this letter?
   async "letters-picture"(q, ctx) {
-    ctx.board.innerHTML = `<div class="big-letter"><span class="abc">${q.letter}</span></div>`;
+    ctx.board.innerHTML = `<div class="big-letter${q.look ? " look" : ""}"><span class="abc">${q.letter}</span></div>`;
     await choose(ctx, q, q.choices.map(pictureBtn).join(""), { onWrong: (v) => `${v} starts with ${snd(LETTERS[v[0]]?.sound) ?? v[0]}. We need ${soundSay(q.letter)}.` });
   },
   // PreK: the first sound of a picture word.
   async first(q, ctx) {
     ctx.board.innerHTML = `<div class="sound-card"><span class="pic big" aria-hidden="true">${q.emoji}</span><span class="pic-word">${esc(q.word)}</span></div>`;
     await choose(ctx, q, q.choices.map((l) => letterBtn(l)).join(""), { onWrong: (v) => `${v} says ${snd(LETTERS[v].sound)}. Listen: ${q.word}.` });
+  },
+  // PreK: the last sound of a picture word.
+  async end(q, ctx) {
+    ctx.board.innerHTML = `<div class="sound-card"><button class="hear-sound" data-own-sound aria-label="Hear the word">🔊</button><span class="pic big" aria-hidden="true">${q.emoji}</span><span class="pic-word">${esc(q.word)}</span></div>`;
+    ctx.board.querySelector(".hear-sound").onclick = () => speak(q.word, { force: true });
+    await choose(ctx, q, q.choices.map((l) => letterBtn(l)).join(""), { onWrong: (v) => `${v} says ${snd(LETTERS[v].sound)}. Listen to the end of ${q.word}.` });
+  },
+  // K: the vowel in the middle of a picture word.
+  async middle(q, ctx) {
+    ctx.board.innerHTML = `<div class="sound-card"><button class="hear-sound" data-own-sound aria-label="Hear the word">🔊</button><span class="pic big" aria-hidden="true">${q.emoji}</span><span class="pic-word">${esc(q.word)}</span></div>`;
+    ctx.board.querySelector(".hear-sound").onclick = () => speak(q.word, { force: true });
+    await choose(ctx, q, q.choices.map((l) => letterBtn(l)).join(""), { onWrong: (v) => `${v} says ${snd(LETTERS[v].sound)}. Listen to the middle of ${q.word}.` });
+  },
+  // PreK: b/d and p/q: hear a word, tap its first letter (the other kind of question is "letters-picture").
+  async look(q, ctx) {
+    ctx.board.innerHTML = `<div class="sound-card"><button class="hear-sound" data-own-sound aria-label="Hear the word">🔊</button><span class="pic big" aria-hidden="true">${q.emoji}</span><span class="pic-word">${esc(q.word)}</span></div>`;
+    ctx.board.querySelector(".hear-sound").onclick = () => speak(q.word, { force: true });
+    await choose(ctx, q, q.choices.map((l) => letterBtn(l, " look-card")).join(""), { onWrong: (v) => `That's ${v}, it says ${snd(LETTERS[v].sound)}. Listen: ${q.word}.` });
+  },
+  // K: vowel or consonant?
+  async vowel(q, ctx) {
+    ctx.board.innerHTML = `<div class="sound-card"><span class="pic big" aria-hidden="true">${q.kind === "vowel" ? "🅰️" : "🔠"}</span><span class="pic-word">Find the ${q.kind}</span></div>`;
+    await choose(ctx, q, q.choices.map((l) => letterBtn(l)).join(""), { onWrong: (v) => `${v} is a ${q.kind === "vowel" ? "consonant" : "vowel"}.` });
+  },
+  // K: Swap-a-Sound: one box changes; which new word do you make?
+  async swap(q, ctx) {
+    preloadSounds([LETTERS[q.old].sound, LETTERS[q.now].sound]);
+    const boxes = (word, mark) => `<div class="sound-boxes">${[...word].map((l, i) => `<div class="sound-box${i === mark ? " swap-box" : ""}"><span class="abc">${l}</span></div>`).join("")}</div>`;
+    ctx.board.innerHTML = `<div class="sound-card small"><span class="pic big" aria-hidden="true">${q.fromEmoji}</span></div>${boxes(q.from, q.i)}
+      <p class="swap-line"><span class="abc">${q.old}</span> <span aria-hidden="true">➜</span> <span class="abc">${q.now}</span></p>`;
+    await choose(ctx, q, q.choices.map(pictureOnly).join(""), { onWrong: (v) => `That's ${v}. Change only the ${q.where} sound of ${q.from}: ${snd(LETTERS[q.old].sound)} becomes ${snd(LETTERS[q.now].sound)}.` });
+    ctx.board.innerHTML = `<div class="sound-card small"><span class="pic big" aria-hidden="true">${q.emoji}</span></div>${boxes(q.to, q.i)}`;
   },
   // PreK: rhymes.
   async rhyme(q, ctx) {
