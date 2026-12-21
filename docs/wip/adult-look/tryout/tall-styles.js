@@ -110,50 +110,103 @@
     "walk-2": { legs: { l: { parts: [[[16.5, 0], [5.5, 0]]], shoe: { heel: [4.5, -2.5], toe: [3, 2.5] } } } },
     "walk-3": { mirror: "walk-1" }, "walk-4": { mirror: "walk-2" },
     kneel: { up: -8, legs: BOTH({ parts: [[[8.5, 0], [0.5, 0]], { shin: [[1.5, -2.5], [1.5, -6.5]] }], shoe: { back: -8 } }), arms: BOTH(PRAY_ARM), extra: JOINED },
-    sit: { up: -5, legs: BOTH({ out: 1, parts: [[[14, -1.5], [14, 8.5]], [[11.5, 7], [2.5, 7]]], shoe: { at: 7 } }),
+    sit: { up: -5, lap: true, legs: BOTH({ out: 1, parts: [[[14, -1.5], [14, 8.5]], [[11.5, 7], [2.5, 7]]], shoe: { at: 7 } }),
       arms: BOTH({ pts: [[0, -7, 0.5], [-1, -10.5, 4.5]], hand: "none" }), extra: [[4, 5, 21, 22, 5, 7, "skin"], [-6, -5, 21, 22, 5, 7, "skin"]] },
     point: { arms: { r: { from: [0, -1.5, -1], pts: [[0, -0.5, 13]], hand: "point" } } },
     "point-up": { arms: { r: { from: [0, -1.5, -1], pts: [[0, 5, 11.5]], hand: "point" } } },
     pray: { arms: BOTH(PRAY_ARM), extra: JOINED, nod: 0.18 },
   };
+  // What an outfit changes in the rig. sx: the shoulder, blocks from the middle; sleeveK: the sleeve's shade; sleeve: how
+  // far down the arm it goes (none: to the hand); shoe: [wide, back, front]; skirt: how far down the legs the robe or
+  // skirt goes, in blocks from the hip (a cassock: all the way); thin: bare legs two blocks thick below the hem.
+  const OUTFITS = {
+    sweater: { sx: 7, sleeveK: 0.93, shoe: [4, -2, 3], sole: true },
+    cassock: { sx: 7, sleeveK: 1.25, shoe: [4, -2, 3], skirt: 99 },
+    dress: { sx: 6, sleeveK: 0.93, sleeve: 5.5, shoe: [2, -1, 2], skirt: 9.5, thin: true },
+  };
+  const LEG2 = { x: [1, 2, 2], y: [2, 1, 2], z: [2, 2, 1] }, FOOT2 = { x: [1, 2, 2], y: [2, 1, 2], z: [2, 2, 1] };
   function hostPose(who, name) {
     const P = HOST_POSES[name]; if (!P) throw new Error("no pose " + name);
     if (P.mirror) { const b = hostPose(who, P.mirror); b.body = b.body.map(([x, y, z, c]) => [-1 - x, y, z, c]); b.cells = [...b.body, ...b.head.cells]; return b; }
-    const M = model(), up = P.up || 0, m = who.main, sleeve = mul(m, 0.93), shine = [], HY = 35 + up, sole = mul(who.shoe, 0.6);
-    const hips = Math.max(P.legs?.r?.out || 0, P.legs?.l?.out || 0);
-    M.box(-6, 5, 27 + up, 34 + up, -2, 1, m); M.box(-5, 4, 21 + up, 26 + up, -2, 1, m); M.box(-5, 4, 21 + up, 21 + up, -2, 1, mul(m, 0.8));
-    for (const x of [-6, 5]) for (let z = -2; z <= 1; z++) M.del(x, 34 + up, z);
-    for (const x of [-4, 3]) { M.set(x, 34 + up, 1, C.collar); M.set(x, 34 + up, 0, C.collar); }
-    M.box(-5 - hips, 4 + hips, 17 + up, 20 + up, -2, 1, who.legs);
-    const side = (s, make) => { const T = model(); make(T); for (const [x, y, z, c] of T.cells()) M.set(s < 0 ? -1 - x : x, y, z, c); };
-    for (const s of [-1, 1]) side(s, (T) => {                                                       // a leg and its shoe
-      const L = P.legs?.[s < 0 ? "r" : "l"] || { parts: [[[16.5 + up, 0], [2.5, 0]]], shoe: { at: 0 } }, x0 = 1 + (L.out || 0), cx = x0 + 2;
+    const O = OUTFITS[who.outfit], M = model(), up = P.up || 0, m = who.main, sleeve = mul(m, O.sleeveK), shine = [], HY = 35 + up;
+    const sole = O.sole ? mul(who.shoe, 0.6) : who.shoe, robe = O.skirt != null, dress = who.outfit === "dress";
+    const outOf = (L) => (dress ? 0 : L?.out || 0), hips = Math.max(outOf(P.legs?.r), outOf(P.legs?.l));
+    if (who.outfit === "sweater") {
+      M.box(-6, 5, 27 + up, 34 + up, -2, 1, m); M.box(-5, 4, 21 + up, 26 + up, -2, 1, m); M.box(-5, 4, 21 + up, 21 + up, -2, 1, mul(m, 0.8));
+      for (const x of [-6, 5]) for (let z = -2; z <= 1; z++) M.del(x, 34 + up, z);
+      for (const x of [-4, 3]) { M.set(x, 34 + up, 1, C.collar); M.set(x, 34 + up, 0, C.collar); }
+      M.box(-5 - hips, 4 + hips, 17 + up, 20 + up, -2, 1, who.legs);
+    } else if (who.outfit === "cassock") {
+      M.box(-6, 5, 27 + up, 34 + up, -2, 1, m); M.box(-5, 4, 21 + up, 26 + up, -2, 1, m); M.box(-5 - hips, 4 + hips, 17 + up, 20 + up, -2, 1, m);
+      for (const x of [-6, 5]) for (let z = -2; z <= 1; z++) M.del(x, 34 + up, z);
+    } else {
+      M.box(-5, 4, 28 + up, 34 + up, -2, 1, m); M.box(-4, 3, 22 + up, 27 + up, -2, 1, m); M.box(-4, 3, 21 + up, 21 + up, -2, 1, mul(m, 0.7));
+      for (const x of [-5, 4]) for (let z = -2; z <= 1; z++) M.del(x, 34 + up, z);
+      for (const x of [-1, 0]) M.set(x, 34 + up, 1, who.skin);                                       // the neckline
+      for (let y = 17 + up; y <= 20 + up; y++) { const hw = 4 + Math.round((20 + up - y) * 3 / 13); M.box(-hw, hw - 1, y, y, -2, 1, m); }
+    }
+    const covered = [];                                             // the leg blocks under a robe or skirt: [x, y, z, blocks from the hip]
+    const side = (s, make) => { const T = model(); make(T, (x) => (s < 0 ? -1 - x : x)); for (const [x, y, z, c] of T.cells()) M.set(s < 0 ? -1 - x : x, y, z, c); };
+    for (const s of [-1, 1]) side(s, (T, mx) => {                                                   // a leg and its shoe
+      const L = P.legs?.[s < 0 ? "r" : "l"] || { parts: [[[16.5 + up, 0], [2.5, 0]]], shoe: { at: 0 } }, cx = 3 + outOf(L), x0 = cx - 2;
+      let far = 0;
       for (const part of L.parts) {
-        const got = limb(T, (part.shin || part).map(([y, z]) => [cx, y, z]), part.shin ? SHIN : LEG, () => who.legs), best = new Map();
-        for (const [x, y, z, , D] of got) if (x === x0 + 1) { const k = D === 1 ? "y" + y : "z" + z, v = D === 1 ? z : y; if (!best.has(k) || v > best.get(k)[3]) best.set(k, [x, y, z, v]); }
-        for (const [x, y, z] of best.values()) T.set(x, y, z, mul(who.legs, 1.14));                 // the crease: down the front, or along the top of a thigh
+        const pts = (part.shin || part).map(([y, z]) => [cx, y, z]);
+        if (!robe) {
+          const got = limb(T, pts, part.shin ? SHIN : LEG, () => who.legs), best = new Map();
+          for (const [x, y, z, , D] of got) if (x === x0 + 1) { const k = D === 1 ? "y" + y : "z" + z, v = D === 1 ? z : y; if (!best.has(k) || v > best.get(k)[3]) best.set(k, [x, y, z, v]); }
+          for (const [x, y, z] of best.values()) T.set(x, y, z, mul(who.legs, 1.14));               // the crease: down the front, or along the top of a thigh
+          continue;
+        }
+        // under the cloth a leg is as thick as the host's, so it fills the skirt; below the hem it is bare and thin
+        for (const [x, y, z, d] of limb(model(), pts, part.shin ? SHIN : LEG, () => m)) if (far + d <= O.skirt) { T.set(x, y, z, m); covered.push([mx(x), y, z, far + d]); }
+        if (O.thin) for (const [x, y, z, d] of limb(model(), pts, LEG2, () => who.skin)) if (far + d > O.skirt) T.set(x, y, z, who.skin);
+        for (let i = 0; i + 1 < pts.length; i++) far += Math.hypot(pts[i + 1][1] - pts[i][1], pts[i + 1][2] - pts[i][2]);
       }
-      const sh = L.shoe;
+      const sh = L.shoe, [W, zb, zf] = O.shoe, a = cx - W / 2, b = cx + W / 2 - 1;
       if (sh.heel) {                                                                                // tipped: the heel up
-        const got = limb(T, [[cx, ...sh.heel], [cx, ...sh.toe]], FOOT, () => who.shoe), low = new Map();
+        const got = limb(T, [[cx, ...sh.heel], [cx, ...sh.toe]], O.thin ? FOOT2 : FOOT, () => who.shoe), low = new Map();
         for (const [x, y, z] of got) { const k = x + "," + z; if (!low.has(k) || y < low.get(k)[1]) low.set(k, [x, y, z]); }
         for (const [x, y, z] of low.values()) T.set(x, y, z, sole);
-      } else if (sh.back != null) { T.box(x0, x0 + 3, 0, 1, sh.back - 4, sh.back, who.shoe); T.box(x0, x0 + 3, 1, 1, sh.back - 4, sh.back, sole); }   // kneeling: the foot lies behind, sole up
-      else { const y = sh.y || 0; T.box(x0, x0 + 3, y, y + 1, sh.at - 2, sh.at + 3, who.shoe); T.box(x0, x0 + 3, y, y, sh.at - 2, sh.at + 3, sole); }
+      } else if (sh.back != null) { const n = O.thin ? 3 : 4; T.box(a, b, 0, 1, sh.back - n, sh.back, who.shoe); T.box(a, b, 1, 1, sh.back - n, sh.back, sole); }   // kneeling: the foot lies behind, sole up
+      else { const y = sh.y || 0; T.box(a, b, y, y + 1, sh.at + zb, sh.at + zf, who.shoe); T.box(a, b, y, y, sh.at + zb, sh.at + zf, sole); }
     });
+    if (robe) {
+      // the cloth: at each height, one piece round both legs (a stride swings it; kneeling, it lies over the shins)
+      const rows = new Map();
+      for (const [x, y, z, d] of covered) { const r = rows.get(y); if (!r) rows.set(y, { x0: x, x1: x, z0: z, z1: z, d }); else { r.x0 = Math.min(r.x0, x); r.x1 = Math.max(r.x1, x); r.z0 = Math.min(r.z0, z); r.z1 = Math.max(r.z1, z); r.d = Math.min(r.d, d); } }
+      for (const [y, r] of rows) {
+        const hw = dress ? 4 + Math.round((4 + r.d) * 3 / 13) : r.d >= 8.5 ? 6 : 5, dz = dress && hw >= 6 ? 1 : 0;
+        M.box(Math.min(-hw, r.x0), Math.max(hw - 1, r.x1), y, y, Math.min(-2 - dz, r.z0), Math.max(1 + dz, r.z1), dress && r.d > O.skirt - 1 ? mul(m, 0.82) : m);
+      }
+    }
+    if (who.outfit === "cassock") {
+      // buttons, the collar and the stole go on the front of the robe, wherever the pose puts it; seated, the stole lies along the lap
+      const front = (x, y) => { for (let z = 14; z >= -14; z--) if (M.get(x, y, z)?.[3] === m) return z; return null; };
+      for (let y = 31 + up; y >= (P.lap ? 21 + up : 3); y -= 3) for (const x of [-1, 0]) { const z = front(x, y); if (z != null) M.set(x, y, z, "#4a4a56"); }
+      for (const x of [-1, 0]) M.set(x, 34 + up, 1, "#ffffff");
+      for (const x0 of [-4, 2]) for (const x of [x0, x0 + 1]) {
+        const way = [];
+        for (let y = 34 + up; y >= (P.lap ? 21 + up : 0); y--) { const z = front(x, y); if (z != null) way.push([y, z]); }
+        if (P.lap) { const top = 20 + up, zf = front(x, top); for (let z = 2; z <= zf; z++) way.push([top, z]); for (let y = top - 1; y >= 0; y--) { const z = front(x, y); if (z != null) way.push([y, z]); } }
+        way.slice(0, 23).forEach(([y, z], i) => M.set(x, y, z, i === 18 || i === 22 ? GOLD : who.stole));
+        M.box(x, x, 34 + up, 34 + up, -2, 1, who.stole);
+      }
+    }
     for (const s of [-1, 1]) side(s, (T) => {                                                       // an arm
-      const A = P.arms?.[s < 0 ? "r" : "l"] || {}, S = [7, 33.5 + up, -0.5], rel = ([dx, dy, dz]) => [S[0] + dx, S[1] + dy, S[2] + dz];
+      const A = P.arms?.[s < 0 ? "r" : "l"] || {}, S = [O.sx, 33.5 + up, -0.5], rel = ([dx, dy, dz]) => [S[0] + dx, S[1] + dy, S[2] + dz];
       const pts = [rel(A.from || [0, 0, 0]), ...(A.pts || [[0, -7, 0], [0, -14, 0]]).map(rel)];
       let len = 0; for (let i = 0; i + 1 < pts.length; i++) len += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1], pts[i + 1][2] - pts[i][2]);
-      const bare = A.hand === "none" ? 0 : 2.5;
-      limb(T, pts, ARM, (d) => (d > len - bare ? who.skin : d > len - bare - 1 && A.cuff !== false ? mul(sleeve, 0.8) : sleeve));
-      if (!A.from) for (let z = -2; z <= 0; z++) T.del(7, 33 + up, z);                              // the rounded shoulder
+      const cut = O.sleeve ?? len - (A.hand === "none" ? 0 : 2.5);                                    // where the sleeve ends
+      limb(T, pts, ARM, (d) => (d > cut ? who.skin : d > cut - 1 && (O.sleeve || A.cuff !== false) ? mul(sleeve, 0.8) : sleeve));
+      if (!A.from) for (let z = -2; z <= 0; z++) T.del(O.sx, 33 + up, z);                           // the rounded shoulder
       if (A.hand === "point") {                                                                     // the first finger, straight on from the top of the fist
         const a = pts[pts.length - 2], b = pts[pts.length - 1], n = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), u = [0, 1, 2].map((j) => (b[j] - a[j]) / n);
         for (let k = 0.6; k <= 2.6; k += 0.5) T.set(Math.round(b[0] - 1 + u[0] * k), Math.round(b[1] + 0.5 + u[1] * k), Math.round(b[2] - 0.5 + u[2] * k), who.skin);
       }
     });
-    for (const [x0, x1, y0, y1, z0, z1, c] of P.extra || []) M.box(x0, x1, y0 + up, y1 + up, z0, z1, c === "skin" ? who.skin : c);
+    const near = 7 - O.sx;                                                                          // narrower shoulders: resting hands come in as much
+    for (const [x0, x1, y0, y1, z0, z1, c] of P.extra || []) { const dx = x0 > 0 ? -near : x1 < -1 ? near : 0; M.box(x0 + dx, x1 + dx, y0 + up, y1 + up, z0, z1, c === "skin" ? who.skin : c); }
     const H = [];
     for (const [x, y, z, c, k] of head(who)) {
       for (let i = 0; i < 8; i++) H.push([2 * x - 1 + (i & 1), HY + 2 * y + ((i >> 1) & 1), 2 * z + ((i >> 2) & 1), c]);
@@ -187,50 +240,7 @@
     },
 
     // 2. Double detail: his head with every block made 2 × 2 × 2 (his eye shine kept), on a body with a little more to it
-    double(who = WHO.host, pose) {
-      if (who.outfit === "sweater") return hostPose(who, pose || "stand");
-      const M = model(), HY = 35, m = who.main, shine = [];
-      for (const [x, y, z, c, k] of head(who)) {
-        for (let i = 0; i < 8; i++) M.set(2 * x - 1 + (i & 1), HY + 2 * y + ((i >> 1) & 1), 2 * z + ((i >> 2) & 1), c);
-        if (k === "E" && z === 1) shine.push([2 * x - 1, HY + 2 * y, 3, 2]);
-      }
-      const arms = (c, skinFrom, x0s = [[-8, -8], [6, 7]], top = 33) => { for (const [x0, edge] of x0s) {
-        M.box(x0, x0 + 1, skinFrom, top, -2, 0, c); M.box(x0, x0 + 1, skinFrom, skinFrom, -2, 0, mul(c, 0.8));
-        M.box(x0, x0 + 1, 19, skinFrom - 1, -2, 0, who.skin);
-        for (let z = -2; z <= 0; z++) M.del(edge, top, z);
-      } };
-      if (who.outfit === "sweater") {
-        M.box(-6, 5, 27, 34, -2, 1, m); M.box(-5, 4, 21, 26, -2, 1, m); M.box(-5, 4, 21, 21, -2, 1, mul(m, 0.8));
-        for (const x of [-6, 5]) for (let z = -2; z <= 1; z++) M.del(x, 34, z);
-        for (const x of [-4, 3]) { M.set(x, 34, 1, C.collar); M.set(x, 34, 0, C.collar); }
-        arms(mul(m, 0.93), 22);
-        M.box(-5, 4, 17, 20, -2, 1, who.legs);
-        for (const x0 of [-5, 1]) {
-          M.box(x0, x0 + 3, 2, 16, -2, 1, who.legs);
-          for (let y = 2; y <= 16; y++) M.set(x0 + (x0 < 0 ? 2 : 1), y, 1, mul(who.legs, 1.14));      // the crease
-          M.box(x0, x0 + 3, 0, 1, -2, 3, who.shoe); M.box(x0, x0 + 3, 0, 0, -2, 3, mul(who.shoe, 0.6));
-        }
-      } else if (who.outfit === "cassock") {
-        M.box(-6, 5, 27, 34, -2, 1, m); M.box(-5, 4, 8, 26, -2, 1, m); M.box(-6, 5, 2, 7, -2, 1, m);
-        for (const x of [-6, 5]) for (let z = -2; z <= 1; z++) M.del(x, 34, z);
-        for (let y = 4; y <= 31; y += 3) { M.set(-1, y, 1, "#4a4a56"); M.set(0, y, 1, "#4a4a56"); }       // buttons
-        for (const x of [-1, 0]) M.set(x, 34, 1, "#ffffff");                             // the collar
-        for (const x0 of [-4, 2]) {                                                       // the stole: over the shoulders, down the front
-          M.box(x0, x0 + 1, 13, 34, 1, 1, who.stole); M.box(x0, x0 + 1, 34, 34, -2, 1, who.stole);
-          M.box(x0, x0 + 1, 12, 12, 1, 1, GOLD); M.box(x0, x0 + 1, 16, 16, 1, 1, GOLD);
-        }
-        arms(mul(m, 1.25), 22);
-        for (const x0 of [-5, 1]) M.box(x0, x0 + 3, 0, 1, -2, 3, who.shoe);
-      } else {
-        M.box(-5, 4, 28, 34, -2, 1, m); M.box(-4, 3, 22, 27, -2, 1, m); M.box(-4, 3, 21, 21, -2, 1, mul(m, 0.7));
-        for (const x of [-5, 4]) for (let z = -2; z <= 1; z++) M.del(x, 34, z);
-        for (const x of [-1, 0]) M.set(x, 34, 1, who.skin);                              // the neckline
-        for (let y = 7; y <= 20; y++) { const hw = 4 + Math.round(((20 - y) / 13) * 3), d = hw >= 6 ? 1 : 0; M.box(-hw, hw - 1, y, y, -2 - d, 1 + d, y === 7 ? mul(m, 0.82) : m); }
-        arms(mul(m, 0.93), 28, [[-7, -7], [5, 6]]);
-        for (const x0 of [-4, 2]) { M.box(x0, x0 + 1, 2, 6, -1, 0, who.skin); M.box(x0, x0 + 1, 0, 1, -1, 2, who.shoe); }
-      }
-      return { cells: M.cells(), V: 1.2 / 43, shine };
-    },
+    double(who = WHO.host, pose) { return hostPose(who, pose || "stand"); },
 
     // 3. Fine: small blocks (1.25 cm), 8 heads tall, rounded, with a real face and clothes
     fine() {
