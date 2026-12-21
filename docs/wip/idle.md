@@ -2,6 +2,7 @@
 
 **Status (Dec 21, 2026):** his picks are in the 3D lesson engine (`workshop/three/core.js`, synced to Watch & Sing, sw v125; rows in `docs/3d-tricks.md`). **Yes:** pockets, behind back, arms crossed, thinking, Breathe, Shift, Glance ("sparingly to not distract"), all at 0.4. **No:** hand on hip, hands together in front, Mix.
 Checked: `npm test` (every lesson plays), and the figures in a browser (each pose, walking). Not yet watched inside a whole lesson: the timing of leaning and glancing.
+**Open question (his, Dec 21):** he is partial to his bob ("good for games, maybe not for videos: a sameness vibe when everyone bobs"). Sent him What Is Advent? both ways to decide: `node docs/wip/idle-review/lesson-compare.mjs <out-dir>` (needs `npm install` in `workshop/`), then publish the three files. If he keeps the bob: set `noBob` to false in `voxFigure`.
 **Next step:** use the new cues in lessons (`dad: arms-crossed`…); the games (Diorama, Candle Rack…) don't have any of this yet.
 
 ![The stage in Mix: everyone in a pose of their own](idle-review/stage.png)
