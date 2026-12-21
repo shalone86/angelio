@@ -1,6 +1,6 @@
 # Standing still: idle poses and fidgets (code only)
 
-**Status (Dec 21, 2026):** his picks are in the 3D lesson engine (`workshop/three/core.js`, synced to Watch & Sing, sw v125; rows in `docs/3d-tricks.md`). **Yes:** pockets, behind back, arms crossed, thinking, Breathe, Shift, Glance ("sparingly to not distract"), all at 0.4. **No:** hand on hip, hands together in front, Mix.
+**Status (Dec 21, 2026):** **live on main (Dec 21)**: his picks are in the 3D lesson engine (`workshop/three/core.js`, synced to Watch & Sing, sw v125; rows in `docs/3d-tricks.md`). **Yes:** pockets, behind back, arms crossed, thinking, Breathe, Shift, Glance ("sparingly to not distract"), all at 0.4. **No:** hand on hip, hands together in front, Mix.
 Checked: `npm test` (every lesson plays), and the figures in a browser (each pose, walking). Not yet watched inside a whole lesson: the timing of leaning and glancing.
 **Bob (his answer, Dec 21):** "keep bob, but add the new hair and fidget animations to it". Done: the bob is back; breathing, lean, glance and hair run on top. Compare page: `node docs/wip/idle-review/lesson-compare.mjs <out-dir>` (needs `npm install` in `workshop/`), then publish the three files.
 **Next step:** use the new cues in lessons (`dad: arms-crossed`…); the games (Diorama, Candle Rack…) don't have any of this yet.
