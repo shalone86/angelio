@@ -388,14 +388,14 @@
         "skill": "who-where"
       },
       {
-        "q": "Why did the kitten sit on the mitten?",
+        "q": "What was the mitten for the kitten?",
         "choices": [
-          "It was a good bed",
-          "It wanted to play",
-          "It was hiding from Mom"
+          "A little bed",
+          "A toy ball",
+          "A warm hat"
         ],
         "answer": 0,
-        "skill": "why"
+        "skill": "who-where"
       },
       {
         "q": "What happened last?",
@@ -433,14 +433,14 @@
         "skill": "who-where"
       },
       {
-        "q": "Why does Peter step slowly?",
+        "q": "What does Peter hold?",
         "choices": [
-          "He is very sleepy",
-          "His robe is too long",
-          "He is holding the candle"
+          "A book",
+          "A bell",
+          "A candle"
         ],
         "answer": 2,
-        "skill": "why"
+        "skill": "who-where"
       },
       {
         "q": "What happened after Mass?",
@@ -533,14 +533,14 @@
         "skill": "sequence"
       },
       {
-        "q": "Why is Tasha jumping and clapping?",
+        "q": "What happened to the big bubble?",
         "choices": [
-          "She is cold",
-          "She wants to go home",
-          "She likes the big bubble"
+          "It sank",
+          "It got smaller",
+          "It popped"
         ],
         "answer": 2,
-        "skill": "infer"
+        "skill": "sequence"
       },
       {
         "q": "What is this story mostly about?",
