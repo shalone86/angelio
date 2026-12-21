@@ -3,7 +3,7 @@
 **Status:** audit done (read-only, against `ROADMAP.md`). Nothing built yet. Details per app: `math.md`, `reading.md`.
 **His picks (Dec 20):** build Letter Lane sentences (teach the missing words as heart words first), Doubles times tables, PreK Math to 20; then Read Aloud stories **last, so he can look over each one**. Redo the blind-spot audit and write the list down this time (`blind-spots.md`).
 **Built and on main (Dec 20):** Letter Lane heart words (`letters-heart-words.md`), Doubles tables (`doubles-tables.md`), PreK Math to 20 (`prek-to-20.md`). Blind-spot list written down: `blind-spots.md` (40 items: 34 fixed, on main).
-**Next step:** Read Aloud stories for 1st grade are live (5 stories, 17 questions he approved; tap a word sounds it out; 23 Read Together stories got new sound-out names, `docs/wip/read-stories-review/`). Next: stories for 2nd grade, then one grade at a time, each shown to him in the review page first.
+**Next step:** Read Aloud stories are live for 1st to 5th grade (27 stories, 105 questions; tap a word sounds it out; 23 Read Together stories got new sound-out names, `docs/wip/read-stories-review/`). Next: the rest of the gap list below.
 
 Checked from the code's level tables (repo copy; the Studio's live reading lessons were not read). Nothing was played.
 

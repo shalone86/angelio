@@ -85,15 +85,15 @@ test("a draft is used only when the reading has no questions of its own and its 
   for (const bad of [null, [], "x", { "l2-chicks": null }, { "l2-chicks": { text: textHash(p.pages), quiz: "x" } }]) assert.equal(pickQuiz(p, bad), null);
 });
 
-test("the draft questions: five real little stories, written by the rules the owner will judge them by", () => {
+test("the draft questions: twenty-seven real little stories, written by the rules the owner will judge them by", () => {
   const ids = Object.keys(drafts);
-  assert.equal(ids.length, 5);
+  assert.equal(ids.length, 27);
   const skills = new Set(), spots = [0, 0, 0];
   for (const id of ids) {
     const p = doc.passages.find((x) => x.id === id), d = drafts[id];
     assert.ok(p, `${id} is a reading in Read Together`);
     assert.ok(p.pages.length >= 3 && sentencesIn(p) >= 6, `${id} is a story with things happening`);
-    assert.ok(p.level >= 2 && p.level <= 4, `${id} is a 1st grade level`);
+    assert.ok(p.level >= 2 && p.level <= 9, `${id} is a 1st to 5th grade level`);
     assert.equal(d.text, textHash(p.pages), `${id}: the text hash matches the story`);
     assert.deepEqual(checkQuiz(d.quiz), [], id);
     assert.ok(d.quiz.length >= 3 && d.quiz.length <= 4, id);
@@ -110,7 +110,7 @@ test("the draft questions: five real little stories, written by the rules the ow
     }
     assert.equal(new Set(d.quiz.map((x) => x.q)).size, d.quiz.length, `${id}: no question twice`);
   }
-  assert.deepEqual([...skills].sort(), Object.keys(QUIZ_SKILLS).sort(), "all five kinds of question are covered across the five stories");
+  assert.deepEqual([...skills].sort(), Object.keys(QUIZ_SKILLS).sort(), "all five kinds of question are covered across the stories");
   assert.ok(spots.every((n) => n >= 3), `the right answer is in every position: ${spots}`);
   assert.ok(Math.max(...spots) - Math.min(...spots) <= 2, `and about evenly: ${spots}`);
 });

@@ -3,7 +3,9 @@
 **Status:** his answers are in (Dec 15, 2026). First variation: the old man standing idle (below), waiting for his OK.
 **Next step:** he animates every frame on one man, woman, boy and girl; variations copy those frames. Idle only until then.
 
-Variations keep his head, face and hair exactly; only hats, veils, beards and clothes change. Each is shown to him beside the original first.
+Variations keep his head, face and hair exactly; only hats, veils, beards and clothes change.
+
+**When a lesson or game needs a character (his rule, Dec 20, 2026):** 1. look in `docs/characters-and-props.md`; 2. if it is there, use it; 3. if not, make it as a variation by these rules and show him a picture. Never wait for him to draw it, and never use a stand-in.
 
 ![Front, right side, back and top of ten of his characters](img/character-views.png)
 
@@ -143,6 +145,11 @@ frames are matched by the head drop, not by position.
 | File | What |
 |---|---|
 | `gabriel-idle` | the angel with the halo behind, holding a white lily |
+| `angel-halo-pray` | the angel with the halo, hands joined in the center of the chest ("together"; his note, Dec 20) |
+| `mary-pray` | Mary standing with the joined hands of his own prayer frame (frame 5 of `woman-poses`, which kneels), put on his standing frame (`stand_pray()`; his pick, Dec 20) |
+| `st-michael-idle` | the angel with the halo, red tunic, gold armor on the chest, a sword held up in his hand with his own one-hand hold (`angel_with()`; his OK, Dec 20) |
+| `st-raphael-idle` | the angel with the halo, a traveler's green robe, a tall walking staff with a crook at the top, in his hand with his own one-hand hold (his OK, Dec 20) |
+| `gabriel-orans` | Gabriel with the halo, in his own "arms straight out" prayer pose, no lily (his ask, Dec 20) |
 | `isaiah-idle` | his old man, gray beard, blue tunic and red mantle, holding a scroll |
 | `zechariah-idle` | his old man, gray beard, white linen robe, blue/purple/red sash, white turban (a cap hat) |
 | `elizabeth-idle` | his old woman: cream veil over her gray hair, plum dress |
@@ -197,6 +204,19 @@ A staff stands one voxel out from the hand, so it doesn't run into the ear from 
 - **Arms are 2 sleeve voxels and a 1-voxel hand.** A pose moves them; it never makes them longer (his note).
 - His own poses are in `art/vox/man-pray.vox`, one pose per model: `raised`, `out`, `up-front`, `forward`.
   `his_pray(frames, pose)` puts one on any of his people, the sleeves in their own color.
+- **Pose shorthand** (say the short name; his ask, Dec 20):
+
+  | Say | Means | In a lesson |
+  |---|---|---|
+  | `together` | standing, hands joined in the center of the chest (his own joined hands: `stand_pray()`) | a `<name>-pray` figure (`mary-pray`, `angel-halo-pray`) |
+  | `orans` (= `out`) | **his arms-straight-out prayer pose. When he says "orans" he means this one** (Dec 20) | `gabriel-orans`, `priest-mass-orans`, `pray-out` |
+| `forward` / `up-front` / `raised` | his other three prayer arms: forward, up in front, raised | `pray-<name>`; kneeling: `<body>-kneel-<name>` |
+  | `forearms-up` / `up` / `open` | arms out with forearms up (the file calls it `pray-orans`) / both arms straight up / open hands in front | `pray-orans`, `pray-up`, `pray-open` |
+  | `kneel` | his kneel, hands joined | cue `kneel` |
+  | `sit`, `sit-long`, `sit-cross` | sitting, legs out, legs crossed | cue of the same name |
+  | `cross`, `cross-east` | the sign of the cross, Latin / Byzantine | cue of the same name |
+  | `wave`, `point`, `reach`, `peek`, `hold` | his arm poses | cue of the same name |
+  | `sad` | sad eyes with a tear | cue `eyes: sad` |
 - Solomon uses `out`. `together` (hands meeting on the chest) is also good.
 
 ## On his Drawings checklist

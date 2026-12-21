@@ -107,12 +107,13 @@
       marks: {
         board: { pos: [-1.55, 0, -1.55], face: 0.35 },
         host: { pos: [-0.2, 0, -1.1], face: -0.15 },
-        "board-side": { pos: [-0.6, 0, -1.05], face: -0.45 },
+        "board-side": { pos: [-0.6, 0, -1.05], face: -1.7 },        // turned to the board, so a reaching hand points at it (his note, Dec 20)
         table: { pos: [1.25, 0.74, -1.75] },
         "table-b": { pos: [0.7, 0.74, -1.75], face: 0.3 },
         "table-front": { pos: [0.95, 0, -0.95], face: Math.PI },
         picture: { pos: [-0.05, 1.75, -2.49] },
         window: { pos: [wx, wy + wh / 2, -2.85] },
+        "window-out": { pos: [wx + 0.2, 1.0, -3.6], face: -0.3 },         // someone outside, seen through the window (an angel)
         kid: { pos: [1.6, 0, -0.55], face: -1.1 },
         "host-aside": { pos: [-0.15, 0, -1.95], face: 0.3 },             // where the catechist steps so the kid can pass
         "class-a": { pos: [1.55, 0, 1.0], face: -2.2 },

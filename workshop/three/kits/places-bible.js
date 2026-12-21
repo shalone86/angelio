@@ -10,7 +10,7 @@
 //                         Part `tomb.stone` rolls the stone away and light shines out.
 //   SETS["galilee"]       a green hillside over the Sea of Galilee, with a fishing boat pulled up on the shore, a net, baskets of fish and bread.
 //                         Marks: jesus (on the rise), c1…c10 (the crowd, in rows), shore-1…shore-4, boat. Shots: wide,
-//                         jesus, crowd, shore, boat.
+//                         jesus, crowd, shore, boat, pair (the two at walk-1 and walk-2). Marks also: walk-1, walk-2.
 //   SETS["roman-street"]  a street in a Roman city: paving, houses with tile roofs, a columned porch with steps, a
 //                         fountain, a market stall, an arch at the end. Option `night`. Marks: speaker (on the steps),
 //                         c1…c8 (listeners), walk-a, walk-b, stall, fountain, arch. Shots: wide, steps, crowd, arch.
@@ -277,6 +277,8 @@
         ...Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`c${i + 1}`, { pos: [0.2 + (i % 5) * 1.25 + (i >= 5 ? 0.5 : 0), 0, i < 5 ? -1.4 : 0.1], face: -1.95 }])),
         ...Object.fromEntries([0, 1, 2, 3].map((i) => [`shore-${i + 1}`, { pos: [-1.6 + i * 1.35, 0, -4.6], face: 0.3 - i * 0.2 }])),
         boat: { pos: [bx + 2.2, 0, bz + 1.5], face: -2.3 },
+        "walk-1": { pos: [0.35, 0, -2.7], face: 0.3 }, "walk-2": { pos: [1.7, 0, -2.7], face: -0.3 },   // clear of the terrace edge at x -0.65 (he clipped into it)
+          // two travelers on the grass above the shore
       },
       solids: [[bx, bz, 3.2, 1.4, 0.6], [-3.2, -2.7, 0.7, 0.5, 1.3], [bx + 0.4, bz + 1.3, 0.4, 0.4, 0.25], [bx + 1.0, bz + 1.7, 0.4, 0.4, 0.25], [bx - 3.0, bz + 1.5, 0.4, 0.4, 0.25], [5.6, -2.6, 0.4, 0.4, 2]],
       solidNames: ["the boat", "a rock", "a basket of fish", "a basket of fish", "a basket of bread", "an olive tree"],
@@ -285,6 +287,7 @@
         jesus: { pos: [-1.4, 1.9, 0.9], look: [-3.6, 1.5, -1.9] },
         crowd: { pos: [-4.6, 2.8, 1.6], look: [2.4, 0.4, -1.0] },           // over his shoulder, down at the people
         shore: { pos: [0.2, 2.0, -0.4], look: [0.6, 0.6, -5.6] },
+        pair: { pos: [1.0, 1.35, 0.9], look: [1.0, 0.6, -2.7] },                // on the two travelers at walk-1 and walk-2, the sea behind
         boat: { pos: [1.2, 1.9, -1.2], look: [3.2, 0.7, -5.2] },
       },
       tick(t, idle) { glints.forEach((g, i) => { g.visible = Math.sin(idle * 1.4 + i * 2.1) > 0; g.position.x += Math.sin(idle * 0.5 + i) * 0.001; }); water.material.emissiveIntensity = 0.9 + Math.sin(idle * 0.8) * 0.1; },
