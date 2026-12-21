@@ -35,6 +35,7 @@ to learn the most common hymns West and East, and Slavonic hymns with the right 
   - Recordings: "may be freely downloaded for personal study; it may not be redistributed without permission."
   - Words and translations: no rule stated. Nothing about other websites or apps.
   - So: fine to link to MCI and to learn from it. To copy its notes, words or recordings into Angelio, ask MCI first.
+  - **His pick (Dec 21): public domain only.** Nothing copied from MCI; link to it for more.
   - Needs no permission: the 1906 Bokšay tunes, Hapgood's 1906 English (both public domain), and our own family recordings.
 - Where the hymn list lives once two apps share it (`apps/belltower/public/js/hymns.js` now): one master, copies tested.
 - Bells only have sol, to sol' with no sharps or flats. A sung shelf doesn't need that limit: which waiting tunes it frees.
