@@ -2174,14 +2174,15 @@ def king_david_staff():
     sleeve in the robe's purple, and a wooden staff with a gold top that goes up and down with the hand."""
     h, k, p, f = clergy(["#5a2a7a", "#5a2a7a", "#6b3a8a", "#6b3a8a"], GOLD, beard=True)
     posed, hands = hold_one(f, "man")
-    out = []
+    out, low = [], min(h[2] for h in hands)
     for before, fr, (hx, hy, hz) in zip(f, posed, hands):
         old = {v[:3]: v[3] for v in before}
         robe = old.get((1, 3, 2), old.get((5, 3, 2), "#5a2a7a"))
         fr = [(x, y, z, c if (x, y, z) in old and old[(x, y, z)] == c or c == SKIN else robe) for x, y, z, c in fr]
         have = {v[:3] for v in fr}
         x = hx - 1 if hx < 3 else hx + 1                     # outside the holding hand, never across the face
-        staff = [(x, hy - 1, zz, ROD) for zz in range(max(0, hz - 3), hz + 5)] + [(x, hy - 1, hz + 5, GOLD)]
+        b = hz - low                                         # the whole staff moves with the hand: same length on every frame (it stretched: his note)
+        staff = [(x, hy - 1, zz, ROD) for zz in range(b, b + low + 5)] + [(x, hy - 1, b + low + 5, GOLD)]
         out.append(fr + [t for t in staff if t[:3] not in have])
     return h, k, p, put_hat(out, "crown-red")
 

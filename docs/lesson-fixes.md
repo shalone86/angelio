@@ -103,3 +103,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - The risen Jesus stands with his arms straight out (`jesus-risen-orans`) (Dec 21).
 - A thing someone holds goes up and down with the idle and sits outside the hand, never across the face; check from the camera the scene uses (King David's staff) (Dec 21).
 - Mountains are reused in other colors with the `rock` option: snow, green, blue, gray (Dec 21).
+- A held thing keeps its length on every idle frame: move the whole thing with the hand, never clamp one end to the ground (David's staff stretched) (Dec 21).
