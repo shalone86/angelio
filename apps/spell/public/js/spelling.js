@@ -87,7 +87,7 @@ export const LEVELS = [
     teach: "Listen for the sound in the middle: <b>a</b> says ah (c<b>a</b>t), <b>i</b> says ih (p<b>i</b>g).",
     say: "Listen for the sound in the middle of the word. A says {{ah}}, like cat. I says {{ih}}, like pig. Say the word slowly, then spell each sound!",
     words: [["c(a)t", "🐱", "Our cat purrs on my lap."], ["h(a)t", "🎩", "Dad wears a hat on his head."], ["b(a)t", "🦇", "A bat sleeps upside down in the cave."], ["m(a)p", "🗺️", "Dad looked at the map to find the road."], ["p(a)n", "🍳", "Mom fries an egg in the pan."], ["v(a)n", "🚐", "We rode in the big van to church."], ["j(a)m", "🍯", "I spread red jam on my toast."], ["b(a)g", "👜", "She packed her lunch in a bag."],
-      ["p(i)g", "🐷", "The pig rolls in the mud."], ["p(i)n", "📌", "Mom put a pin in the cloth."], ["f(i)n", "🦈", "The shark has a big fin on its back."], ["l(i)p", "👄", "She has a small bump on her lip."], ["s(i)x", "6️⃣", "Four plus two is six."], ["k(i)d", "🧒", "The kid waved at her mom."]],
+      ["p(i)g", "🐷", "The pig rolls in the mud."], ["p(i)n", "📌", "Mom put a pin in the cloth."], ["f(i)n", "🦈", "The shark has a big fin on its back."], ["l(i)p", "👄", "I licked the jam off my lip."], ["s(i)x", "6️⃣", "Four plus two is six."], ["k(i)d", "🧒", "The kid waved at her mom."]],
   },
   {
     id: "g1-short-oue", grade: 3, level: 1, kind: "pattern", title: "Short o, u and e", emoji: "🐶", alt: SHORT,
@@ -160,7 +160,7 @@ export const LEVELS = [
     teach: "The ay sound has two teams: <b>ai</b> in the middle (r<b>ai</b>n), <b>ay</b> at the end (pl<b>ay</b>).",
     say: "The {{ay}} sound has two vowel teams. A, i goes in the middle of a word: rain, snail. A, y goes at the end: play, pray.",
     words: [["r(ai)n", "🌧️", "Wet drops of rain fell from the sky."], ["sn(ai)l", "🐌", "A snail moves slowly with its shell."], ["tr(ai)n", "🚂", "The train rolls down the track."], ["n(ai)l", "💅", "Dad hit the nail with a hammer."], ["br(ai)n", "🧠", "You think with your brain."], ["ch(ai)n", "⛓️", "The chain on my bike came off."], ["pl(ay)", "🛝", "Let us play ball at recess."], ["pr(ay)", "🙏", "Let us pray before we eat."],
-      ["h(ay)", "🌾", "The cows eat hay in the barn."], ["cl(ay)", "🏺", "I shaped the wet clay into a bowl."], ["d(ay)", "🌞", "Monday is the first day of school."]],
+      ["h(ay)", "🌾", "The cows eat hay in the barn."], ["cl(ay)", "🏺", "I shaped the wet clay into a bowl."], ["d(ay)", "🌞", "Sunday is the day we go to church."]],
   },
   {
     id: "g2-ee-ea", grade: 4, level: 1, kind: "pattern", title: "ee and ea", emoji: "🐝",
