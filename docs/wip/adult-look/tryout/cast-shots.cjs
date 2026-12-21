@@ -9,6 +9,8 @@ const [out, mode, ...rest] = process.argv.slice(2);
   const W = +(process.env.W || 1280), p = await b.newPage({ viewport: { width: W, height: Math.round(W * 0.72) }, deviceScaleFactor: +(process.env.DPR || 1) });
   p.on("pageerror", (e) => console.log("ERR", e.message));
   p.on("console", (m) => { if (m.type() === "error" && !/404/.test(m.text())) console.log("CONSOLE", m.text()); });
+  // the studio's "Beeps for the voice" mark is not in a video (badgeInVideo: false): leave it out of these pictures too
+  await p.route(/\/three\?id=/, async (r) => { const res = await r.fetch(); await r.fulfill({ response: res, body: (await res.text()).replace(/"badge":"[^"]*"/, '"badge":""') }); });
   await p.goto("http://localhost:5178/three?id=adult-mock/" + (process.env.LESSON || "04-host-cast"));
   await p.waitForFunction(() => window.LessonPlayer && LessonPlayer.stage, null, { timeout: 120000 }).catch(() => {});
   await p.waitForTimeout(6000);

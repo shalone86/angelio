@@ -134,6 +134,20 @@ test("3D smooth look: a model is one skin (only the faces that show, corners sha
   assert.ok(soft.some((v) => v !== 0 && Math.abs(v) < 0.99), "soft: corners lean the way the model slopes");
 });
 
+test("3D missal look (`cards: missal`): the missal kit brings a face for every letter weight the player asks for", () => {
+  const core = loadCore(["missal"]);
+  const have = new Set(core.missalFaces.map((f) => `${f.family}|${f.weight}|${f.style}`));
+  const src = fs.readFileSync(path.join(THREE, "player.js"), "utf8"), family = { FONT_T: "Missal", FONT_D: "Missal Display" };
+  const asked = new Set();
+  // c.font = `800 ${fs}px ${FONT_T}`, `${hl ? 900 : 700} …`, `italic 800 …`
+  for (const m of src.matchAll(/`(italic )?([^`]*?)px \$\{(FONT_[DT])\}`/g)) for (const w of m[2].match(/\b[1-9]00\b/g) || []) asked.add(`${family[m[3]]}|${w}|${m[1] ? "italic" : "normal"}`);
+  // fitFont(c, text, width, [sizes], 800, FONT_D)
+  for (const m of src.matchAll(/\], (\d+), (FONT_[DT])\)/g)) asked.add(`${family[m[2]]}|${m[1]}|normal`);
+  assert.ok(asked.size >= 4, "the player's fonts were found");
+  for (const a of asked) assert.ok(have.has(a), `the player asks for ${a.replaceAll("|", " ")}: add that face in tools/missal-kit.mjs (or use 700, 800 or 900)`);
+  assert.ok(src.includes('LESSON.cards === "missal"'), "the look is asked for with `cards: missal`");
+});
+
 test("3D lines: each say and recap line, with its choices and its right answer (counted from 1)", () => {
   const lines = threeLines(sample);
   assert.deepEqual(lines.map((l) => l.name), ["intro", "quote", "comings", "comings-recap", "pick", "pick-recap", "remember", "outro"]);

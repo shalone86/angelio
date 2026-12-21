@@ -28,6 +28,11 @@ and bump `apps/watch/public/sw.js` VERSION (`npm test` fails while the copies di
 cubes, so no grid shows between the blocks (`soft` and `round` go further; `docs/3d-tricks.md`). Lessons without it are
 unchanged.
 
+**Grown-up cards** (Dec 2026): `cards: missal` on a lesson, with `missal` in its `kits:`, gives the title, quotation,
+question, recap and words bar a missal's look: parchment, red rubrics, a big red first letter on the quotation, book
+letters (Spectral, packed into `kits/missal.js` by `tools/missal-kit.mjs`; its licence: `fonts/Spectral-OFL.txt`).
+Lessons without it keep the kids cards.
+
 **Cutting away** (Dec 2026): `stage.away: { creation: { set: creation } }` adds a whole other place; a cue `go: creation`
 cuts there (its own shots and parts, e.g. `light: creation.bang`), and `go: home` cuts back to the room. The classroom
 (`kits/believe.js`) is home base; cut away whenever something can be shown as a whole scene.

@@ -14,8 +14,12 @@
   const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
   const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9' ]+/g, " ").trim();
   const hashStr = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) / 4294967296; };
-  const FONT_D = "'Baloo 2', 'Trebuchet MS', sans-serif", FONT_T = "Nunito, 'Segoe UI', sans-serif";
-  const INK = "#2a1a3a", CREAM = "rgba(255,246,228,0.96)", GOLD = "#f2b84b", VIOLET = "#6a2fa3";
+  // The cards' look. `cards: missal` on a lesson (the grown-up videos; his pick, Dec 21, 2026): a missal's page: parchment,
+  // red rubrics, a big red first letter on a quotation, square corners, a book's letters (kits/missal.js brings them;
+  // Georgia when that kit isn't loaded). Any other lesson: the kids look, exactly as it was.
+  const MISSAL = LESSON.cards === "missal", SERIF = "Georgia, 'Times New Roman', serif", RED = "#b3231d";
+  const FONT_D = MISSAL ? `'Missal Display', ${SERIF}` : "'Baloo 2', 'Trebuchet MS', sans-serif", FONT_T = MISSAL ? `Missal, ${SERIF}` : "Nunito, 'Segoe UI', sans-serif";
+  const INK = MISSAL ? "#1b1410" : "#2a1a3a", CREAM = MISSAL ? "#f3e8cf" : "rgba(255,246,228,0.96)", GOLD = MISSAL ? "#d9a441" : "#f2b84b", VIOLET = MISSAL ? RED : "#6a2fa3";
   const newCanvas = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
 
   // the lesson's real pictures, once loaded (a picture picked on this page goes here too); shared with the MP4 stage
@@ -70,7 +74,11 @@
   }
 
   // ───────── drawing helpers ─────────
-  function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+  /** The missal look's thin line just inside a card's edge. */
+  function rule(c, x, y, w, h, inset = 6, color = RED) { if (!MISSAL) return; c.strokeStyle = color; c.lineWidth = 1; c.strokeRect(x + inset + 0.5, y + inset + 0.5, w - inset * 2 - 1, h - inset * 2 - 1); }
+  /** Capitals set apart (a rubric); returns the width. Letter by letter, so every browser's canvas draws it the same. */
+  function spaced(c, text, x, y, gap, draw = true) { let w = 0; for (const ch of String(text).toUpperCase()) { if (draw) c.fillText(ch, x + w, y); w += c.measureText(ch).width + gap; } return w - gap; }
+  function rr(c, x, y, w, h, r) { if (MISSAL) r = Math.min(r, 3); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
   function project(cam, v, W, H) { if (!v) return { ok: false }; const p = v.clone().project(cam); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H, ok: p.z < 1 && Math.abs(p.x) < 1.2 && Math.abs(p.y) < 1.2 }; }
   function wrap(c, words, maxW) {
     const lines = []; let line = [], w = 0;
@@ -78,6 +86,18 @@
     words.forEach((word, i) => {
       const ww = c.measureText(word).width;
       if (line.length && w + sp + ww > maxW) { lines.push(line); line = []; w = 0; }
+      line.push({ word, i, ww }); w += (line.length > 1 ? sp : 0) + ww;
+    });
+    if (line.length) lines.push(line);
+    return { lines, sp };
+  }
+  /** wrap() for lines of different widths (`widthAt(lineNumber)`): the first lines of a quotation are shorter beside its big first letter. */
+  function wrapVar(c, words, widthAt) {
+    const lines = []; let line = [], w = 0;
+    const sp = c.measureText(" ").width;
+    words.forEach((word, i) => {
+      const ww = c.measureText(word).width;
+      if (line.length && w + sp + ww > widthAt(lines.length)) { lines.push(line); line = []; w = 0; }
       line.push({ word, i, ww }); w += (line.length > 1 ? sp : 0) + ww;
     });
     if (line.length) lines.push(line);
@@ -148,10 +168,18 @@
     c.globalAlpha = alpha * (look === "dim" ? 0.38 : 1);
     c.translate(r.x + r.w / 2 + dx, r.y + r.h / 2); c.scale(lift * (o.pop ?? 1), lift * (o.pop ?? 1)); c.translate(-r.w / 2, -r.h / 2);
     c.fillStyle = "rgba(10,5,20,0.28)"; rr(c, 2, 5, r.w, r.h, 18); c.fill();
-    c.fillStyle = look === "right" ? GOLD : CREAM; rr(c, 0, 0, r.w, r.h, 18); c.fill();
-    if (look === "read" || look === "hover") { c.strokeStyle = look === "read" ? GOLD : "#9a6be0"; c.lineWidth = 5; rr(c, 0, 0, r.w, r.h, 18); c.stroke(); }
+    c.fillStyle = look === "right" ? (MISSAL ? RED : GOLD) : CREAM; rr(c, 0, 0, r.w, r.h, 18); c.fill();
+    if (look === "read" || look === "hover") { c.strokeStyle = look === "read" ? (MISSAL ? RED : GOLD) : MISSAL ? "#8a6a4a" : "#9a6be0"; c.lineWidth = MISSAL ? 3 : 5; rr(c, 0, 0, r.w, r.h, 18); c.stroke(); }
+    rule(c, 0, 0, r.w, r.h, 6, look === "right" ? CREAM : RED);
+    const onRight = MISSAL ? "#f8eeda" : "#2a1a10";                    // the words on the right answer
     let x = 16;
-    if (num != null || look === "right") {                             // the number to press, or a tick once it's right
+    if (MISSAL && (num != null || look === "right")) {                 // a red numeral, no disc; a tick once it's right
+      if (look === "right") {
+        c.strokeStyle = onRight; c.lineWidth = 3; c.lineCap = "round"; c.beginPath();
+        c.moveTo(x + 7, r.h / 2 + 1); c.lineTo(x + 12, r.h / 2 + 6); c.lineTo(x + 21, r.h / 2 - 6); c.stroke(); c.lineCap = "butt";
+      } else { c.fillStyle = RED; c.font = `900 ${Math.round(Math.min(26, r.h * 0.36))}px ${FONT_T}`; c.textAlign = "center"; c.fillText(String(num), x + 13, r.h / 2 + 9); c.textAlign = "left"; }
+      x += 38;
+    } else if (num != null || look === "right") {                      // the number to press, or a tick once it's right
       c.fillStyle = look === "right" ? "#2a1a10" : VIOLET;
       c.beginPath(); c.arc(x + 15, r.h / 2, 15, 0, Math.PI * 2); c.fill();
       if (look === "right") {
@@ -161,7 +189,7 @@
       x += 42;
     }
     if (icon && ICONS[icon]) { ICONS[icon](c, x + 12, r.h / 2 + 2, Math.min(1.25, r.h / 70)); x += 36; }
-    c.fillStyle = look === "right" ? "#2a1a10" : INK; c.font = font;
+    c.fillStyle = look === "right" ? onRight : INK; c.font = font;
     const top = r.h / 2 - (lines.length * lh) / 2 + lh * 0.74;
     lines.forEach((l, i) => c.fillText(l, x, top + i * lh));
     if (count != null) {                                                // how many of this piece are left
@@ -227,13 +255,21 @@
     if (kt > 0) {
       c.globalAlpha = kt;
       const g = c.createLinearGradient(0, H * 0.45, 0, H);
-      g.addColorStop(0, "rgba(18,10,30,0)"); g.addColorStop(1, "rgba(18,10,30,0.85)");
+      g.addColorStop(0, MISSAL ? "rgba(12,6,4,0)" : "rgba(18,10,30,0)"); g.addColorStop(1, MISSAL ? "rgba(12,6,4,0.88)" : "rgba(18,10,30,0.85)");
       c.fillStyle = g; c.fillRect(0, H * 0.45, W, H * 0.55);
       const lift = (1 - kt) * 14;
       // (a long title or a small screen: smaller words, so they never run off the side)
       const kicker = LESSON.kicker || "A Catechism lesson for Advent";
+      if (MISSAL) {                                                    // a rubric: a small red cross, then red capitals set apart
+        let kf = 21; for (kf of [21, 19, 17, 15, 13]) { c.font = `900 ${kf}px ${FONT_T}`; if (spaced(c, kicker, 0, 0, kf * 0.14, false) <= W - 140) break; }
+        const ky = H - 132 + lift, a = kf * 0.36;
+        c.fillStyle = "#e2574c"; c.fillRect(56 + a - 1.5, ky - kf * 0.36 - a, 3, a * 2); c.fillRect(56, ky - kf * 0.36 - 1.5, a * 2, 3);
+        spaced(c, kicker, 56 + a * 2 + 10, ky, kf * 0.14);
+        c.fillStyle = "#f5ead2"; fitFont(c, LESSON.title, W - 104, [78, 68, 58, 50, 42, 36, 30, 26], 800, FONT_D); c.fillText(LESSON.title, 53, H - 56 + lift);
+      } else {
       c.fillStyle = GOLD; fitFont(c, kicker, W - 108, [24, 21, 18, 16, 14], 800, FONT_T); c.fillText(kicker, 56, H - 128 + lift);
       c.fillStyle = "#fff4e0"; fitFont(c, LESSON.title, W - 104, [72, 64, 56, 48, 42, 36, 30, 26], 800, FONT_D); c.fillText(LESSON.title, 52, H - 62 + lift);
+      }
       c.globalAlpha = 1;
     }
     // picture card: one of the lesson's real pictures, with a caption
@@ -257,7 +293,8 @@
       const px = W - pw - 44, py = y0 + (1 - ki) * 14;
       c.globalAlpha = ki;
       c.fillStyle = "rgba(10,5,20,0.35)"; rr(c, px + 3, py + 7, pw + 24, ph + 12 + capH, 16); c.fill();
-      c.fillStyle = "#fbf1e3"; rr(c, px, py, pw + 24, ph + 12 + capH, 16); c.fill();
+      c.fillStyle = MISSAL ? CREAM : "#fbf1e3"; rr(c, px, py, pw + 24, ph + 12 + capH, 16); c.fill();
+      rule(c, px, py, pw + 24, ph + 12 + capH, 5);
       c.drawImage(picCanvas(cd.image, pw, ph), px + 12, py + 12, pw, ph);
       c.fillStyle = INK; c.font = `800 ${fs}px ${FONT_D}`; c.textAlign = "center";
       lines.forEach((l, i) => c.fillText(l, px + 12 + pw / 2, py + 12 + ph + 14 + fs + i * Math.round(fs * 1.15)));
@@ -267,7 +304,44 @@
     // quote card: the words light up as they are read
     const kq = cardK(st, t, "quote");
     const qc = st.card && (st.card.kind ? st.card : st.card.was), qs = (qc && TL.sections.find((s) => s.quote && s.id === qc.from)) || TL.sections.find((s) => s.quote);
-    if (kq > 0 && qs) {
+    if (kq > 0 && qs && MISSAL) {
+      // The missal look: no quotation marks (the source under it says whose words they are); the first letter big and red,
+      // two lines tall, the words beside it; the highlighted words red. Words still come up as they are read.
+      c.globalAlpha = kq;
+      // (typewriter quotation marks and apostrophes inside the quotation are set as a book sets them; the words don't change)
+      const curly = (w) => w.replace(/^"/, "“").replace(/^'/, "‘").replace(/"(?=[.,;:!?]*$)/, "”").replace(/'(?=[.,;:!?]*$)/, "’").replace(/'/g, "’");
+      const words = qs.words.map((w) => curly(w[2])), cap = /^[A-Za-z]/.test(words[0]) ? words[0][0].toUpperCase() : "";
+      if (cap) words[0] = words[0].slice(1);
+      const pw = Math.min(Math.max(W * 0.42, 370), 500), px = W - pw - 28, py = 26 + (1 - kq) * 10, pad = 30;
+      let fs = 25, lines, sp, lh, capFs, capW;
+      for (fs of [25, 23, 21, 19, 17]) {
+        lh = Math.round(fs * 1.34); capFs = Math.round((lh + fs * 0.66) / 0.66);   // its top at the first line's capitals, its foot on the second line
+        c.font = `900 ${capFs}px ${FONT_T}`; capW = cap ? c.measureText(cap).width + Math.round(fs * 0.14) : 0;
+        c.font = `700 ${fs}px ${FONT_T}`; ({ lines, sp } = wrapVar(c, words, (n) => pw - pad * 2 - (n < 2 ? capW : 0)));
+        if (lines.length <= 4) break;
+      }
+      const top = py + 24 + Math.round(fs * 0.86), ph = 24 + Math.round(fs * 0.86) + (Math.max(lines.length, cap ? 2 : 1) - 1) * lh + 58;
+      c.fillStyle = "rgba(10,5,4,0.35)"; rr(c, px + 3, py + 7, pw, ph, 3); c.fill();
+      c.fillStyle = CREAM; rr(c, px, py, pw, ph, 3); c.fill();
+      rule(c, px, py, pw, ph, 8);
+      if (cap) { c.globalAlpha = kq * (t >= qs.words[0][0] - 0.05 ? 1 : 0.32); c.fillStyle = RED; c.font = `900 ${capFs}px ${FONT_T}`; c.fillText(cap, px + pad - 2, top + lh); }
+      lines.forEach((line, li) => {
+        let x = px + pad + (li < 2 ? capW : 0); const y = top + li * lh;
+        for (const { word, i, ww } of line) {
+          const said = t >= qs.words[i][0] - 0.05, hl = qs.hl && qs.hl.has(i);
+          c.globalAlpha = kq * (said ? 1 : 0.32);
+          c.fillStyle = hl ? RED : INK;
+          c.font = `${hl ? 800 : 700} ${fs}px ${FONT_T}`;
+          const drawW = hl ? c.measureText(word).width : ww;
+          c.fillText(word, x, y);
+          x += drawW + (word ? sp : 0);
+        }
+      });
+      c.globalAlpha = kq; c.fillStyle = RED; c.textAlign = "right";
+      for (const cf of [19, 17, 15, 13]) { c.font = `italic 800 ${cf}px ${FONT_T}`; if (c.measureText(qs.quote.cite).width <= pw - pad * 2) break; }
+      c.fillText(qs.quote.cite, px + pw - pad + 4, py + ph - 22); c.textAlign = "left";
+      c.globalAlpha = 1;
+    } else if (kq > 0 && qs) {
       c.globalAlpha = kq;
       const words = qs.words.map((w) => w[2]);
       words[0] = "“…" + words[0]; words[words.length - 1] += "”";
@@ -420,14 +494,14 @@
       c.globalAlpha = k;
       c.fillStyle = "rgba(10,5,20,0.3)"; rr(c, px + 3, py + 6, pw, total, 20); c.fill();
       c.fillStyle = CREAM; rr(c, px, py, pw, total, 20); c.fill();
-      c.fillStyle = "#e58fb5"; c.fillRect(px, py + 22, 6, total - 44);
+      if (MISSAL) rule(c, px, py, pw, total, 8); else { c.fillStyle = "#e58fb5"; c.fillRect(px, py + 22, 6, total - 44); }
       c.fillStyle = VIOLET; c.font = `800 34px ${FONT_D}`; c.fillText(learned ? "What we learned" : "Let's remember", px + 30, py + 50);
       let y = py + 76;
       lines.forEach((l, i) => {
         const r = l.r, s = r.steps[0], shown = t >= s.autoAt, now = st.section.id === r.section, ahead = t < r.t0;
         c.globalAlpha = k * (ahead ? 0.45 : 1);
-        if (now && !shown) { c.fillStyle = "rgba(154,107,224,0.18)"; rr(c, px + 14, y - 6, pw - 28, l.h, 10); c.fill(); }
-        c.fillStyle = shown ? "#3d8a4f" : VIOLET; c.beginPath(); c.arc(px + 44, y + fs * 0.55, 13, 0, Math.PI * 2); c.fill();
+        if (now && !shown) { c.fillStyle = MISSAL ? "rgba(179,35,29,0.1)" : "rgba(154,107,224,0.18)"; rr(c, px + 14, y - 6, pw - 28, l.h, 10); c.fill(); }
+        c.fillStyle = shown ? (MISSAL ? INK : "#3d8a4f") : VIOLET; c.beginPath(); c.arc(px + 44, y + fs * 0.55, 13, 0, Math.PI * 2); c.fill();
         const cy = y + fs * 0.55;
         if (shown) { c.strokeStyle = "#fff"; c.lineWidth = 3; c.lineCap = "round"; c.beginPath(); c.moveTo(px + 38, cy); c.lineTo(px + 42, cy + 4); c.lineTo(px + 50, cy - 5); c.stroke(); c.lineCap = "butt"; }
         else { c.fillStyle = "#fff"; c.font = `900 15px ${FONT_T}`; c.textAlign = "center"; c.fillText(String(i + 1), px + 44, cy + 5); c.textAlign = "left"; }
@@ -435,7 +509,7 @@
         l.q.forEach((q, j) => c.fillText(q, px + 68, y + fs * 0.9 + j * fs * 1.25));
         if (shown) {
           c.globalAlpha = k * smooth((t - s.autoAt) / 0.4);
-          c.fillStyle = "#8a5a00"; c.font = `900 ${fs}px ${FONT_T}`;
+          c.fillStyle = MISSAL ? RED : "#8a5a00"; c.font = `900 ${fs}px ${FONT_T}`;
           l.ans.forEach((q, j) => c.fillText(q, px + 68, y + fs * 0.9 + (l.q.length + j) * fs * 1.25));
           if (o.firstTry && o.firstTry.get(s.id)) {                    // a star for a first-try answer (playing along only)
             const sx = px + pw - 34, sy = y + fs * 0.6;
@@ -461,12 +535,12 @@
         const { lines, sp } = wrap(c, ch.words.map((w) => w[2]), W - 160), lh = 32;
         const widths = lines.map((l) => l.reduce((s, x) => s + x.ww, 0) + sp * (l.length - 1));
         const bw = Math.max(...widths) + 36, bh = lines.length * lh + 18, bx = (W - bw) / 2, by = H - bh - 22;
-        c.fillStyle = "rgba(20,12,32,0.74)"; rr(c, bx, by, bw, bh, 16); c.fill();
+        c.fillStyle = MISSAL ? "rgba(243,232,207,0.96)" : "rgba(20,12,32,0.74)"; rr(c, bx, by, bw, bh, 16); c.fill();
         lines.forEach((l, li) => {
           let x = (W - widths[li]) / 2; const y = by + 33 + li * lh;
           for (const { word, i, ww } of l) {
             const [wa, wb] = ch.words[i];
-            c.fillStyle = t >= wa && t < wb + 0.08 ? GOLD : t >= wa ? "#fff4e0" : "rgba(255,244,224,0.6)";
+            c.fillStyle = MISSAL ? (t >= wa && t < wb + 0.08 ? RED : t >= wa ? INK : "rgba(27,20,16,0.5)") : t >= wa && t < wb + 0.08 ? GOLD : t >= wa ? "#fff4e0" : "rgba(255,244,224,0.6)";
             c.fillText(word, x, y); x += ww + sp;
           }
         });

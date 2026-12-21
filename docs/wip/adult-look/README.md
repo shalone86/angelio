@@ -3,20 +3,22 @@
 **Status (Dec 21, 2026):** the host, the priest and the woman are real cast in the lesson engine (sections 5 and 6),
 still a try-out: no lesson uses them and their files are not in the workshop. The engine learned four small things
 for them (a four-frame walk, praying standing up, a doubled head that turns whole, the smooth look: section 7); his
-people today are unchanged, and `npm test` checks that. Five card looks are mocked up for him to pick (section 8).
+people today are unchanged, and `npm test` checks that. The cards have a grown-up look too: the missal page
+(section 8), in the real player.
 **His choices (Dec 21, 2026):** tall style **2, double detail** (his head doubled, a finer body), and **Caravaggio
 light everywhere** in the adult videos. The kids videos don't change. His rule the same day: "AI can make anything as
 long as it looks good", so the poses are code-made (section 4). Then: "Make him real cast", then "Priest and woman too".
 Then: "the voxels are all shaded and look like individual voxels, how do we make it look more smooth?" (section 7),
 "after that I want to do the cards" (section 8), and **one-frame turns are fine**.
-**Next step:** he picks how smooth (section 7: one skin is on; softer light and rounded are there to try) and a card
-look (section 8, five mock-ups); then the picked card look goes into the engine's player (a theme, kids cards
-unchanged). After that, in the order he picks: the three on his Drawings checklist with the downloads; the gallery and
-the light in a real kit; a first real adult lesson (confession).
-**Where it lives (his question, Dec 21):** the lessons are made here, in `workshop/`, because the engine, his church,
+His answers (Dec 21): **one skin** (not softer, not rounded), cards **D, missal page**, and the lessons are **made
+in Angelio and shown on the courses site**.
+**Next step:** he looks at the real missal cards (section 8) and says what to change. After that, in the order he
+picks: the three on his Drawings checklist with the downloads; the gallery and the light in a real kit; a first real
+adult lesson (confession); getting finished videos onto the courses site.
+**Where it lives (his choice, Dec 21):** the lessons are made here, in `workshop/`, because the engine, his church,
 the confessional and the wedding set are here and are shared with the kids lessons; a second copy in the courses repo
 would drift. `shalone86/catholic-courses` is The Catholic Sketchbook site (reader and books, no video engine): it
-gets the finished videos. His call is still open (asked in chat).
+gets the finished videos.
 Not on the master roadmap yet (picoparish ROADMAP.md has no line for catholiccourses.org).
 
 For catholiccourses.org: the kids videos stay as they are; the adult-only topics (confession, marriage…) get this look.
@@ -113,14 +115,27 @@ is in this look.
 - **Doesn't:** change the kids lessons (they don't ask for it). Soft light washes out white clothes; rounded is
   lumpy, not a real sculpt. The steps of an arm are still steps: that is the model, not the drawing.
 
-## 8. Cards: five looks (mock-ups, not the engine yet)
+## 8. Cards: the missal look
+
+His pick (Dec 21) out of five mock-ups: **D, missal page**. It is in the real player now: a lesson with
+`cards: missal` (and `missal` in its `kits:`) gets it; every other lesson keeps the kids cards.
+
+![The real cards: title, words, quotation, question, answer, true or false](cards-missal.jpg)
+
+The clip: `cards-missal.mp4` (31 seconds, no sound: the words come up as they would be read).
+
+- **Does:** title (a red rubric over it), the words bar, the quotation (a big red first letter, the key words red,
+  words coming up as they are read, the source in red italics), questions and their answers, true or false, the
+  "Let's remember" list, picture cards. Book letters (Spectral, a free font, packed into the lesson's own files, so
+  nothing loads from another site and it works offline and in the video).
+- **Doesn't:** change the page around the video (buttons stay as they are). The tap rings and sparkles are still
+  the kids ones. No Studio switch yet: it is one line in the lesson file. The words in the pictures are
+  placeholders, except the quotation (exact, Catechism 1424).
+
+The five mock-ups he chose from (A, his cards in grown-up colors; B, museum label; C, dark and gold; D, missal page;
+E, no boxes):
 
 ![Five card looks: quote, title, question](cards.jpg)
-
-A, the cards he has in grown-up colors; B, museum label; C, dark and gold; D, missal page; E, no boxes. Drawn over
-real stills with the cards where the engine puts them. The quotation is exact (Catechism 1424); the title and the
-question are placeholders, not a script. The book letters (EB Garamond, Cormorant Garamond, Spectral: free, open
-licence) would be kept in the repo, not loaded from another site.
 
 ## Earlier: the gallery with a real painting
 
@@ -152,8 +167,9 @@ whole try-out into the workshop; `cast-install.sh out` takes it out again), star
 `sh tryout/cast-film.sh <out> three` (or `host`; 10 minutes). Stills at any second:
 `LESSON=05-three-cast node tryout/cast-shots.cjs <out> 9,22.6`.
 
-The card mock-ups (section 8): `tryout/cards-mock.html`, made into `cards.jpg` by `node tryout/cards-mock.cjs <fonts> <stills>`
-(the fonts from npm, `@fontsource/…`; three stills of the clip named aisle, confess and wed).
+The cards (section 8): `sh tryout/cast-film.sh <out> cards` films lesson `06-cards` (`tryout/cards.lesson.yml`). The
+five mock-ups: `tryout/cards-mock.html`, made into `cards.jpg` by `node tryout/cards-mock.cjs <fonts> <stills>` (the
+fonts from npm, `@fontsource/…`; three stills of the clip named aisle, confess and wed).
 
 The .vox files: `node docs/wip/adult-look/tryout/tall-vox.mjs` (run from anywhere; needs nothing running).
 
