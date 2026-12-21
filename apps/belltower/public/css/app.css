@@ -374,6 +374,7 @@ body.bell-game .topbar { display: none; }
 .sing-rword { position: absolute; bottom: 8px; transform: translateX(-8px); font: 800 clamp(1.3rem, 4.6vw, 1.6rem) var(--font-display); color: #4b391e;
   padding: 2px 7px; border-radius: 999px; white-space: nowrap; transition: background .12s, color .12s, transform .12s; }
 .sing-rword.on { background: #fde68a; color: #2b1d07; transform: translateX(-8px) scale(1.12); }
+.sing-rword.hold { opacity: .7; } /* a held note: the syllable before stretches over it */
 
 .sing-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
 .sing-pills { display: flex; gap: 6px; flex-wrap: wrap; }

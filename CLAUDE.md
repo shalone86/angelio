@@ -70,6 +70,9 @@
   in the repo (`apps/watch/public/data/library.json`, phonics.js PATTERNS) are only fallbacks and nightly backups: changing
   them doesn't change what people see once he has saved in the Studio. To change content, change it in the Studio (or ask
   him to), or update R2 and say so. Backup commits ("Studio backup: …") land on main: pull before working.
+  Hymns he sings for Bell Tower's Songbook are recorded on the Studio's Hymns page (angelio.org/studio/hymns/) and live only
+  in R2 (`content/hymns/`, not in the nightly backup yet); a hymn with no recording keeps the coded choir and bells
+  (`docs/wip/sing-shelf.md`).
 
 - **Characters and props (owner's rule, Dec 17, 2026; changed Dec 18, his words: "whatever we make can go straight to the
   diorama, I don't need to approve everything any more. My main thing for approving is the videos, I do those 1 by 1"):**
