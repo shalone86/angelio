@@ -1,0 +1,194 @@
+[
+ {
+  "app": "letters",
+  "appName": "Letter Lane",
+  "id": "p-last-sounds",
+  "title": "Last Sounds",
+  "grade": "PreK",
+  "does": "Hear a word, pick its last letter. Choices never sound alike (no t with d, no m with n)."
+ },
+ {
+  "app": "letters",
+  "appName": "Letter Lane",
+  "id": "p-b-d",
+  "title": "b or d?",
+  "grade": "PreK",
+  "does": "Hear a word and tap b or d, or see the letter and tap its picture. Words never hold the twin letter (no \"bed\")."
+ },
+ {
+  "app": "letters",
+  "appName": "Letter Lane",
+  "id": "p-p-q",
+  "title": "p or q?",
+  "grade": "PreK",
+  "does": "The same for p and q (pig, queen, quilt, quack)."
+ },
+ {
+  "app": "letters",
+  "appName": "Letter Lane",
+  "id": "k-vowels",
+  "title": "Vowels and Consonants",
+  "grade": "Kindergarten",
+  "does": "Find the vowel, or the consonant, among three letters. y and w are never asked."
+ },
+ {
+  "app": "letters",
+  "appName": "Letter Lane",
+  "id": "k-middle-sounds",
+  "title": "Middle Sounds",
+  "grade": "Kindergarten",
+  "does": "Hear a word, pick its middle vowel. Three choices, never close ones like e and i."
+ },
+ {
+  "app": "letters",
+  "appName": "Letter Lane",
+  "id": "k-swap",
+  "title": "Swap-a-Sound",
+  "grade": "Kindergarten",
+  "does": "New game: a word's letters show, one box changes (c to h), pick the new word's picture."
+ },
+ {
+  "app": "letters",
+  "appName": "Letter Lane",
+  "id": "k-floss",
+  "title": "ff, ll, ss, zz",
+  "grade": "Kindergarten",
+  "does": "puff, bell, kiss, buzz in the usual four phonics games. No ball or full (a and u change there)."
+ },
+ {
+  "app": "letters",
+  "appName": "Letter Lane",
+  "id": "k-wh-qu",
+  "title": "wh and qu",
+  "grade": "Kindergarten",
+  "does": "when, whiff, quack, quilt, quiz. wh is only read, never asked by ear (it sounds like w)."
+ },
+ {
+  "app": "regroup",
+  "appName": "Regroup!",
+  "id": "sense-cmp2",
+  "title": "Greater & Less",
+  "grade": "1st grade",
+  "does": "< > = with two-digit numbers."
+ },
+ {
+  "app": "regroup",
+  "appName": "Regroup!",
+  "id": "sense-cmp3",
+  "title": "Greater & Less: Hundreds",
+  "grade": "2nd grade",
+  "does": "< > = with three-digit numbers."
+ },
+ {
+  "app": "regroup",
+  "appName": "Regroup!",
+  "id": "sense-evenodd",
+  "title": "Even & Odd",
+  "grade": "2nd grade",
+  "does": "Dots in pairs: is it even or odd, pick the even one, what even number comes next."
+ },
+ {
+  "app": "fractions",
+  "appName": "Fraction Feast",
+  "id": "g3-whole",
+  "title": "Meet a Whole as a Fraction",
+  "grade": "3rd grade",
+  "does": "4/4 = 1, 2/2 = 1. No fractions above 1."
+ },
+ {
+  "app": "fractions",
+  "appName": "Fraction Feast",
+  "id": "g4-halves-dec",
+  "title": "Halves & Quarters as Decimals",
+  "grade": "4th grade",
+  "does": "1/2 = 0.5, 1/4 = 0.25, 3/4 = 0.75. No other fractions."
+ },
+ {
+  "app": "measure",
+  "appName": "Measure",
+  "id": "g3-bar-graphs",
+  "title": "Read & Compare Bar Graphs",
+  "grade": "3rd grade",
+  "does": "Read a bar, compare two, how many more, tallest, total."
+ },
+ {
+  "app": "measure",
+  "appName": "Measure",
+  "id": "g4-bar-problems",
+  "title": "Bar Graph Problems",
+  "grade": "4th grade",
+  "does": "Fewer, total, more, spread, twice, on bigger scales."
+ },
+ {
+  "app": "measure",
+  "appName": "Measure",
+  "id": "g4-mode",
+  "title": "Meet Mode",
+  "grade": "4th to 5th grade",
+  "does": "The number that shows up most. Always exactly one mode, no ties."
+ },
+ {
+  "app": "measure",
+  "appName": "Measure",
+  "id": "g4-median",
+  "title": "Meet Median",
+  "grade": "4th to 5th grade",
+  "does": "The middle number. Always an odd count, so there is one middle."
+ },
+ {
+  "app": "measure",
+  "appName": "Measure",
+  "id": "g5-mean",
+  "title": "Meet Mean",
+  "grade": "4th to 5th grade",
+  "does": "Share equally. Answers are always whole numbers."
+ },
+ {
+  "app": "measure",
+  "appName": "Measure",
+  "id": "g5-data-mix",
+  "title": "Mode, Median or Mean?",
+  "grade": "4th to 5th grade",
+  "does": "Says which one to find, then you find it."
+ },
+ {
+  "app": "grammar",
+  "appName": "Grammar!",
+  "id": "g2-proof-meet",
+  "title": "Meet Proofreading Marks",
+  "grade": "2nd grade",
+  "does": "Capital, small letter, period, take out: what each mark means."
+ },
+ {
+  "app": "grammar",
+  "appName": "Grammar!",
+  "id": "g2-proof-mark",
+  "title": "Mark the Mistake",
+  "grade": "2nd grade",
+  "does": "One mistake in a sentence: tap it, pick the mark. The mark is drawn and the fixed sentence shows."
+ },
+ {
+  "app": "grammar",
+  "appName": "Grammar!",
+  "id": "g3-proof-meet",
+  "title": "Meet More Marks",
+  "grade": "3rd grade",
+  "does": "Comma, add a word, new paragraph, spelling."
+ },
+ {
+  "app": "grammar",
+  "appName": "Grammar!",
+  "id": "g3-proof-mark",
+  "title": "Mark More Mistakes",
+  "grade": "3rd grade",
+  "does": "Practice with those four marks."
+ },
+ {
+  "app": "grammar",
+  "appName": "Grammar!",
+  "id": "g3-proof-mix",
+  "title": "Proofreader All-Stars",
+  "grade": "3rd grade",
+  "does": "All eight marks mixed."
+ }
+]
