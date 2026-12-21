@@ -601,8 +601,9 @@ def michael_idle():
 
 def raphael_idle():
     """Saint Raphael (made Dec 20, 2026, for him to look at): the angel with the halo in a traveler's green robe with a
-    gold sash, a tall walking staff in his hand (the Book of Tobit). The staff stands on the ground and stays put."""
-    return angel_with(lambda x, y, z, top: [(x, y - 1, zz, ROD) for zz in range(0, 9)], dress="#3f7a5a")
+    gold sash, a tall walking staff with a crook in his hand (the Book of Tobit). The staff stands on the ground and stays put."""
+    crook = lambda x, y, z, top: [(x, y - 1, zz, ROD) for zz in range(0, 9)] + [(x - 1, y - 1, 8, ROD), (x - 2, y - 1, 8, ROD), (x - 2, y - 1, 7, ROD)]  # a crook bent outward at the top (his ask; forward would leave his grid)
+    return angel_with(crook, dress="#3f7a5a")
 
 
 def gabriel_idle():
