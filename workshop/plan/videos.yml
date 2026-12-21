@@ -71,7 +71,7 @@ videos:
         - {slug: fish, label: Fish, note: "Sign of Saint Raphael and Tobias's journey and healing"}
   - {id: the-story-of-salvation, title: "The Story of Salvation, from Adam to Jesus", course: believe, status: done,
      note: "goes with the salvation history timeline"}
-  - {id: why-did-god-become-man, title: "Why Did God Become Man?", course: believe, status: todo, note: "the Incarnation"}
+  - {id: why-did-god-become-man, title: "Why Did God Become Man?", course: believe, status: script, note: "the Incarnation"}
   - {id: the-life-of-jesus, title: "Jesus' Life and Miracles", course: believe, status: todo}
   - {id: why-did-jesus-die-on-the-cross, title: "Why Did Jesus Die on the Cross?", course: believe, status: todo}
   - id: what-is-the-resurrection-of-christ

@@ -1,0 +1,328 @@
+# The sixth "What We Believe" lesson, a 3D click-along (Dec 21, 2026). Home base is the classroom; it cuts away to
+# the manger (God became man), the empty tomb (to save us), Jesus blessing children by the sea (to show God's love),
+# Jesus teaching the crowd (to show us how to live), and a Byzantine church (to make us God's children).
+# A question after every point (his pacing note). No intro or outro. Computer voice. All characters are his.
+title: Why Did God Become Man?
+slug: why-did-god-become-man
+status: draft
+course: believe-3d
+number: 6
+excerpt: >-
+  The Son of God became a real man, Jesus. Why? To save us, to show us God's love, to show us how to live, and to make us God's children. For kids.
+watch_id: why-did-god-become-man
+kits: [believe, christmas, east, places-bible, places-world]
+kicker: What We Believe · Lesson 6
+voice:
+  speaker: "qwen:storyteller"
+  speed: 0.9
+music:
+  song: veni-emmanuel
+  volume: 0.08
+thumb:
+  bg: ["#1c2f6e", "#4a78c8", "#ffe2a0"]
+  title: "Why Did God Become Man?"
+  lead: "God With Us"
+  cam: [0.0, 0.2, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: jesus-idle, size: 1.2, pos: [0.0, 0, 0.1], face: 0.0, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: mary-idle, size: 0.95, pos: [-1.15, 0, -0.2], face: 0.3, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { figure: joseph-idle, size: 0.95, pos: [1.15, 0, -0.2], face: -0.3, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
+
+stage:
+  set: classroom
+  cast:
+    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    # the class is a mix of children (his note, Dec 21)
+    kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#c0448a", shoes: "#3a2a20" } }
+    s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", dress: "#f0b632", shoes: "#3a2a20" } }
+    s2:  { body: child-girl, figure: child-girl-idle, mark: class-b, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", dress: "#4f9a48", shoes: "#5a3a1e" } }
+  props:
+    board: { kit: chalkboard, mark: board, title: "God With Us" }
+    globe: { kit: globe, mark: table }
+  away:
+    bethlehem:
+      set: bethlehem-cave
+      cast:
+        mary:   { body: woman, figure: mary-idle, mark: mary-side, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+        joseph: { body: man-beard, figure: joseph-idle, mark: joseph-side, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c89060" } }
+        baby:   { body: child, figure: baby-lying-idle, mark: baby, size: 0.55, glow: "#ffe7a8", look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e8b890" } }
+      props:
+        manger: { kit: manger, mark: manger, baby: false }
+        ox:     { kit: ox, mark: ox }
+        donkey: { kit: donkey, mark: donkey }
+        star:   { kit: bethlehem-star, mark: star }
+    easter:
+      set: calvary
+      time: dawn
+      cast:
+        jesus-r: { body: man-beard, figure: jesus-risen-orans, mark: risen, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    bless:
+      # "Let the children come to me": Jesus with children by the sea
+      set: galilee
+      cast:
+        jesus:  { body: man-beard, figure: jesus-idle, mark: walk-1, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        boy:    { body: child, figure: manna-boy-idle, mark: walk-2, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080" } }
+        girl:   { body: child-girl, figure: manna-girl-idle, mark: walk-3, look: { hair: "#141014", eyes: "#2a1a10", skin: "#b08a5a" } }
+        mother: { body: woman, figure: manna-idle, mark: walk-4, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+    teach:
+      # Jesus teaching the crowd on the hillside
+      set: galilee
+      cast:
+        jesus-t: { body: man-beard, figure: jesus-idle, mark: jesus, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        c1:  { body: man-beard, figure: manna-father-idle, mark: c1, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        c2:  { body: woman, figure: manna-idle, mark: c2, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+        c3:  { body: man-beard, figure: shepherd-idle, mark: c3, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+        c4:  { body: woman, figure: ruth-idle, mark: c4, look: { hair: "#2e1c10", eyes: "#2a1a10", skin: "#d8b080" } }
+        c5:  { body: man-beard, figure: old-man-idle, mark: c5, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
+        c6:  { body: child, figure: manna-boy-idle, mark: c6, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080" } }
+        c7:  { body: woman, figure: naomi-idle, mark: c7, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#d8a878" } }
+        c8:  { body: man-beard, figure: joseph-idle, mark: c8, recolor: { "#3f6b4a": "#7a5a3a", "#b8863b": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        c9:  { body: child-girl, figure: manna-girl-idle, mark: c9, look: { hair: "#141014", eyes: "#2a1a10", skin: "#c89060" } }
+        c10: { body: man, figure: pray-traveler-idle, mark: c10, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+    church:
+      set: byzantine-church
+      cast:
+        priest:   { body: man-beard, figure: east-priest-cense, mark: priest-cense, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085" } }
+        server-l: { body: east-server, figure: east-server-ripidion-idle, mark: server-l, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a" } }
+        server-r: { body: east-server, figure: east-server-ripidion-idle, mark: server-r, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090" } }
+        gpa-ch:   { body: grandfather, figure: grandfather-idle, mark: row1-a, look: { eyes: "#2a1a10", skin: "#c89060", shirt: "#6a7a8a", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        gma-ch:   { body: grandmother, figure: grandmother-idle, mark: row1-b, look: { eyes: "#2a1a10", skin: "#c89060", dress: "#5a4a7a", belt: "#3a2a4a", shoes: "#3a2a20" } }
+        dad-ch:   { body: man-beard, figure: man-beard-idle, mark: row1-c, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#3a6a5a", belt: "#2a2020", shoes: "#2a2020" } }
+        mom-ch:   { body: woman, figure: woman-idle, mark: row1-d, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#2f5fae", belt: "#4a2c1a", shoes: "#3a2a20" } }
+        woman-ch: { body: woman, figure: woman-idle, mark: row2-a, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#a83a4a", belt: "#2a2020", shoes: "#2a2020" } }
+        girl-ch:  { body: child-girl, figure: child-girl-idle, mark: row2-b, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#f0b632", shoes: "#2a2020" } }
+        kid-ch:   { body: child, figure: child-idle, mark: row2-c, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4f9a48", shoes: "#3a2a20" } }
+        man-ch:   { body: man, figure: man-idle, mark: row2-d, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#4a4a5a", belt: "#2a2020", shoes: "#2a2020" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. God became man
+  - id: lead-1
+    say: Here is the most amazing thing that ever happened. God the Son, who made the whole world, became a tiny baby. An Eastern Catholic catechism says
+    cues:
+      - { at: 0, camera: host, card: none, dad: wave }
+      - { at: An Eastern, dad: point }
+
+  - id: quote-1
+    say: "The invisible one is seen ... the Son of God becomes the Son of Man."
+    quote: { cite: Christ – Our Pascha 179, highlight: the Son of God becomes the Son of Man }
+    cues:
+      - { at: 0, go: bethlehem, camera: wide, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Nobody can see God. But on the first Christmas, people could see him, and hold him, and hear him cry! Jesus
+      is truly God, and he became truly man, with a real body and a real family. He did not stop being God. We
+      call this the Incarnation. But why did God do it? There are four big reasons.
+    cues:
+      - { at: 0, camera: holy-family }
+
+  - id: who
+    say: Who is Jesus? True God and true man, only a man, or an angel?
+    ask:
+      choose:
+        - { text: True God and true man, say: True God and true man }
+        - { text: Only a man, say: only a man }
+        - { text: An angel, say: an angel }
+      answer: 1
+      recap: { say: "Who is Jesus? True God and true man, only a man, or an angel?", q: "Who is Jesus?" }
+    cues: []
+
+  # 2. To save us
+  - id: lead-2
+    say: True God and true man! Reason number one. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: point }
+
+  - id: quote-2
+    say: The Word became flesh for us in order to save us by reconciling us with God.
+    quote: { cite: Catechism 457, highlight: in order to save us }
+    cues:
+      - { at: 0, go: easter, camera: garden, card: quote, light: tomb.stone }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      The Word is a name for God the Son. Became flesh means he became man. Sin had pulled people far away from
+      God, and we could not fix it by ourselves. So Jesus came to bring us back. He died on the cross and rose
+      again. Reconciling is a big word for making friends again. Jesus made us friends with God again.
+    cues: []
+
+  - id: save
+    say: What does reconciling mean? Making friends again, running away, or building a house?
+    ask:
+      choose:
+        - { text: Making friends again, say: Making friends again }
+        - { text: Running away, say: running away }
+        - { text: Building a house, say: building a house }
+      answer: 1
+      recap: { say: "What does reconciling mean? Making friends again, running away, or building a house?", q: "What does reconciling mean?" }
+    cues: []
+
+  # 3. To show us God's love
+  - id: lead-3
+    say: Making friends again! Reason number two. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: point }
+
+  - id: quote-3
+    say: The Word became flesh so that thus we might know God's love.
+    quote: { cite: Catechism 458, highlight: know God's love }
+    cues:
+      - { at: 0, go: bless, camera: group, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      How do you know someone loves you? They come close to you. God did not stay far away. He came to live with
+      us. Jesus hugged children and blessed them. He healed sick people, and he fed hungry people. When we look at
+      Jesus, we see how much God loves us.
+    cues:
+      - { at: 0, jesus: { head: left }, boy: { head: right }, girl: { head: right }, mother: { head: right } }
+      - { at: Jesus hugged, boy: wave }
+
+  - id: love
+    say: What do we see when we look at Jesus? How much God loves us, how far away God is, or nothing at all?
+    ask:
+      choose:
+        - { text: How much God loves us, say: How much God loves us }
+        - { text: How far away God is, say: how far away God is }
+        - { text: Nothing at all, say: nothing at all }
+      answer: 1
+      recap: { say: "What do we see when we look at Jesus? How much God loves us, how far away God is, or nothing at all?", q: "What do we see when we look at Jesus?" }
+    cues: []
+
+  # 4. To show us how to live
+  - id: lead-4
+    say: How much God loves us! Reason number three. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: point }
+
+  - id: quote-4
+    say: The Word became flesh to be our model of holiness.
+    quote: { cite: Catechism 459, highlight: our model of holiness }
+    cues:
+      - { at: 0, go: teach, camera: wide, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      A model is someone you copy. Jesus shows us how to live. He prayed to his Father. He was kind to everyone,
+      even people nobody else liked. He forgave people who hurt him. And he told us, love one another as I have
+      loved you. When we want to know what is good, we look at Jesus and do what he did.
+    cues:
+      - { at: 0, camera: crowd }
+      - { at: And he told us, camera: jesus }
+
+  - id: model
+    say: What did Jesus tell us to do? Love one another, only love our friends, or love nobody?
+    ask:
+      choose:
+        - { text: Love one another, say: Love one another }
+        - { text: Only love our friends, say: only love our friends }
+        - { text: Love nobody, say: love nobody }
+      answer: 1
+      recap: { say: "What did Jesus tell us to do? Love one another, only love our friends, or love nobody?", q: "What did Jesus tell us to do?" }
+    cues: []
+
+  # 5. To make us God's children
+  - id: lead-5
+    say: Love one another! And reason number four is the biggest surprise of all. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand }
+
+  - id: quote-5
+    say: The Word became flesh to make us partakers of the divine nature.
+    quote: { cite: Catechism 460, highlight: partakers of the divine nature }
+    cues:
+      - { at: 0, go: church, camera: liturgy, card: quote, light: church.candles }
+      - { at: end, card: none }
+
+  - id: explain-5
+    say: >-
+      Partakers means people who share. God the Son shared our life, so that we could share his life! He became
+      a child of Mary, so that we could become children of God. That starts at our baptism, and it grows every time
+      we pray and receive Holy Communion. God wants us to live with him forever.
+    cues: []
+
+  - id: teach
+    say: >-
+      Now you're the teacher! Your class asks, why did God become man? Which sentence goes on the board?
+      God became man to save us and make us his children. God became man because he was bored. Or, God never
+      became man?
+    ask:
+      choose:
+        - { text: "God became man to save us and make us his children.", say: "God became man to save us and make us his children" }
+        - { text: God became man because he was bored., say: because he was bored }
+        - { text: God never became man., say: God never became man }
+      answer: 1
+      write: board
+      hold: 4.4
+      then: { kid: reach, s1: wave, s2: wave }
+      recap:
+        say: True or false? When God the Son became man, he stopped being God.
+        q: "True or false? When God the Son became man, he stopped being God."
+        choose: ["True", "False"]
+        answer: 2
+    cues:
+      - { at: 0, go: home, camera: class, show: [s1, s2], dad: { walk: host-aside }, kid: { head: ahead } }
+      - { at: Your class, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board, kid: { head: up } }
+
+  - id: taught
+    say: Your class learned it! God became man to save us and make us his children. You're a great teacher.
+    cues:
+      - { at: 0, camera: class, kid: { head: ahead } }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: stand }
+
+  - id: goodbye
+    say: Great remembering! Jesus is God with us. Thank you, Jesus, for coming to us! See you next time.
+    cues:
+      - { at: 0, camera: end, dad: wave }
+
+sources:
+  - { id: ccc, label: "Catechism of the Catholic Church (why the Word became flesh)", url: "https://www.vatican.va/archive/ENG0015/__P1J.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+
+claims:
+  - says: The Son of God became truly man while remaining truly God; this is the Incarnation.
+    in: [lead-1, quote-1, explain-1, who, teach]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 179, text: "the invisible one is seen" }
+      - { from: cop, cite: Christ – Our Pascha 179, text: "the Son of God" }
+      - { from: cop, cite: Christ – Our Pascha 179, text: "becomes the Son of Man" }
+      - { from: ccc, cite: CCC 464, text: "He became truly man while remaining truly God. Jesus Christ is true God and true man." }
+      - { from: ccc, cite: CCC 461, text: "The Church calls \"Incarnation\" the fact that the Son of God assumed a human nature" }
+  - says: He became man to save us by reconciling us with God.
+    in: [lead-2, quote-2, explain-2, save]
+    quotes:
+      - { from: ccc, cite: CCC 457, text: "The Word became flesh for us in order to save us by reconciling us with God" }
+  - says: He became man so that we might know God's love.
+    in: [lead-3, quote-3, explain-3, love]
+    quotes:
+      - { from: ccc, cite: CCC 458, text: "The Word became flesh so that thus we might know God's love" }
+    note: Jesus blessing the children is Mark 10:13-16.
+  - says: He became man to be our model of holiness; "Love one another as I have loved you."
+    in: [lead-4, quote-4, explain-4, model]
+    quotes:
+      - { from: ccc, cite: CCC 459, text: "The Word became flesh to be our model of holiness" }
+      - { from: ccc, cite: CCC 459, text: "Love one another as I have loved you." }
+  - says: He became man to make us sharers in God's life, children of God.
+    in: [lead-5, quote-5, explain-5, taught, goodbye]
+    quotes:
+      - { from: ccc, cite: CCC 460, text: "The Word became flesh to make us \"partakers of the divine nature\"" }
+      - { from: ccc, cite: CCC 460, text: "might become a son of God" }
