@@ -113,6 +113,11 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Quiz answers: the right answer's place changes from question to question (first, second, third), in the words and on the buttons; never always first.
 - A set mark on raised ground takes the real top of the ground under it; rocks too (Jesus and a rock floated on the Galilee hillside).
 - A held thing is made for each idle frame from that frame's hands; hair that sinks over a hand is tucked.
-- Later: made standing poses (pockets, hands-back, arms-crossed, think) have no idle bob, so they look odd mixed with bobbing people.
+- Made standing poses (pockets, hands-back, arms-crossed, think) bob with everyone else, children and bearded men too (Dec 21). Not on the manna figures: the jar and basket are in the way.
 - A raised hand goes beside the head, never in front of the cheek: same color, so it looks like part of the face.
 - Saint Nicholas: the shoes belong in his lesson. Children leave their shoes out on the eve of December 6 and find treats (prop `nicholas-shoes`, camera `window-floor`) (his note, Dec 21). For a feast, check the family customs kids know, not only the story.
+- A hand or held thing that jumps when the head turns: compare both idle frames with the head turned left and right; the arm must be the same voxels in the sleeve color on both (Jesus blessing) (Dec 21).
+- The teacher does not just stand there: while he talks he shifts pose on the phrase it belongs to (think at a question, point at the quote, pockets or hands-back between), every few seconds at most, not the same in each section. The class children get different poses at different moments, and recap questions have cues too (`recap: { cues: [...] }`) (his note, Dec 21).
+- After the board question the child walks back to her place (`kid: { walk: kid }`), so she does not hide the teacher in the recap and goodbye (Dec 21).
+- The Qwen voice sometimes stops before a sentence's last word is finished ("He prayed to his Fath-"). New lines are checked and retaken by themselves; run `python3 three/clip_check.py <lesson folder>` on lessons made before Dec 21. Louder than -15 dB at the stop is most suspect. Speech recognition does not catch it.
+- Shadows are soft in every lesson: the engine sets it (`softShadows`, `softLight` in core.js). A kit only says `castShadow = true` and the shadow camera's size; its own mapSize, bias and radius are ignored. One shadow-casting light per set (his note, Dec 21).

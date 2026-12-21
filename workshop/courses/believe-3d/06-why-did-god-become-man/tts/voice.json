@@ -522,6 +522,160 @@
    ],
    "dur": 24.55
   },
+  "who": {
+   "text": "Who is Jesus? Only a man, true God and true man, or an angel?",
+   "key": "qwen:storyteller|0.9|Who is Jesus? Only a man, true God and true man, or an angel?",
+   "words": [
+    [
+     0.756,
+     0.971,
+     "Who"
+    ],
+    [
+     0.984,
+     1.2,
+     "is"
+    ],
+    [
+     1.213,
+     1.759,
+     "Jesus?"
+    ],
+    [
+     3.027,
+     3.439,
+     "Only"
+    ],
+    [
+     3.466,
+     3.657,
+     "a"
+    ],
+    [
+     3.669,
+     3.934,
+     "man,"
+    ],
+    [
+     4.486,
+     4.763,
+     "true"
+    ],
+    [
+     4.781,
+     5.058,
+     "God"
+    ],
+    [
+     5.075,
+     5.353,
+     "and"
+    ],
+    [
+     5.37,
+     5.647,
+     "true"
+    ],
+    [
+     5.665,
+     5.942,
+     "man,"
+    ],
+    [
+     6.649,
+     6.756,
+     "or"
+    ],
+    [
+     6.762,
+     6.869,
+     "an"
+    ],
+    [
+     6.876,
+     7.186,
+     "angel?"
+    ]
+   ],
+   "dur": 7.367
+  },
+  "who-recap": {
+   "text": "Who is Jesus? Only a man, true God and true man, or an angel?",
+   "key": "qwen:storyteller|0.9|Who is Jesus? Only a man, true God and true man, or an angel?",
+   "words": [
+    [
+     0.756,
+     0.971,
+     "Who"
+    ],
+    [
+     0.984,
+     1.2,
+     "is"
+    ],
+    [
+     1.213,
+     1.759,
+     "Jesus?"
+    ],
+    [
+     3.027,
+     3.439,
+     "Only"
+    ],
+    [
+     3.466,
+     3.657,
+     "a"
+    ],
+    [
+     3.669,
+     3.934,
+     "man,"
+    ],
+    [
+     4.486,
+     4.763,
+     "true"
+    ],
+    [
+     4.781,
+     5.058,
+     "God"
+    ],
+    [
+     5.075,
+     5.353,
+     "and"
+    ],
+    [
+     5.37,
+     5.647,
+     "true"
+    ],
+    [
+     5.665,
+     5.942,
+     "man,"
+    ],
+    [
+     6.649,
+     6.756,
+     "or"
+    ],
+    [
+     6.762,
+     6.869,
+     "an"
+    ],
+    [
+     6.876,
+     7.186,
+     "angel?"
+    ]
+   ],
+   "dur": 7.367
+  },
   "lead-2": {
    "text": "True God and true man! Reason number one. The Catechism says",
    "key": "qwen:storyteller|0.9|True God and true man! Reason number one. The Catechism says",
@@ -1767,374 +1921,471 @@
      "copy."
     ],
     [
-     3.439,
-     3.814,
+     3.475,
+     3.849,
      "Jesus"
     ],
     [
-     3.838,
-     4.099,
+     3.873,
+     4.134,
      "shows"
     ],
     [
-     4.115,
-     4.263,
+     4.151,
+     4.298,
      "us"
     ],
     [
-     4.272,
-     4.476,
+     4.308,
+     4.512,
      "how"
     ],
     [
-     4.489,
-     4.637,
+     4.525,
+     4.672,
      "to"
     ],
     [
-     4.646,
-     4.907,
+     4.682,
+     4.943,
      "live."
     ],
     [
-     6.088,
-     6.228,
+     6.048,
+     6.189,
      "He"
     ],
     [
-     6.237,
-     6.538,
+     6.198,
+     6.503,
      "prayed"
     ],
     [
-     6.558,
-     6.697,
+     6.522,
+     6.664,
      "to"
     ],
     [
-     6.706,
-     6.9,
+     6.673,
+     6.869,
      "his"
     ],
     [
-     6.912,
-     7.16,
+     6.882,
+     7.132,
      "Father."
     ],
     [
-     7.651,
-     7.785,
+     7.728,
+     7.861,
      "He"
     ],
     [
-     7.793,
-     7.978,
+     7.87,
+     8.055,
      "was"
     ],
     [
-     7.99,
-     8.277,
+     8.066,
+     8.354,
      "kind"
     ],
     [
-     8.296,
-     8.429,
+     8.372,
+     8.506,
      "to"
     ],
     [
-     8.438,
-     8.828,
+     8.514,
+     8.905,
      "everyone,"
     ],
     [
-     9.299,
-     9.542,
+     9.376,
+     9.619,
      "even"
     ],
     [
-     9.557,
-     9.853,
+     9.634,
+     9.929,
      "people"
     ],
     [
-     9.872,
-     10.272,
+     9.948,
+     10.349,
      "nobody"
     ],
     [
-     10.298,
-     10.488,
+     10.374,
+     10.564,
      "else"
     ],
     [
-     10.5,
-     10.795,
+     10.576,
+     10.872,
      "liked."
     ],
     [
-     11.861,
-     12.026,
+     11.956,
+     12.121,
      "He"
     ],
     [
-     12.037,
-     12.457,
+     12.132,
+     12.552,
      "forgave"
     ],
     [
-     12.484,
-     12.84,
+     12.579,
+     12.935,
      "people"
     ],
     [
-     12.863,
-     13.028,
+     12.958,
+     13.123,
      "who"
     ],
     [
-     13.039,
-     13.268,
+     13.134,
+     13.363,
      "hurt"
     ],
     [
-     13.283,
-     13.512,
+     13.378,
+     13.607,
      "him."
     ],
     [
-     14.468,
-     14.659,
+     14.572,
+     14.763,
      "And"
     ],
     [
-     14.671,
-     14.809,
+     14.775,
+     14.913,
      "he"
     ],
     [
-     14.817,
-     15.114,
+     14.922,
+     15.219,
      "told"
     ],
     [
-     15.133,
-     15.271,
+     15.238,
+     15.376,
      "us,"
     ],
     [
-     15.614,
-     15.838,
+     15.718,
+     15.943,
      "love"
     ],
     [
-     15.853,
-     16.077,
+     15.957,
+     16.182,
      "one"
     ],
     [
-     16.092,
-     16.441,
+     16.196,
+     16.545,
      "another"
     ],
     [
-     16.463,
-     16.625,
+     16.567,
+     16.73,
      "as"
     ],
     [
-     16.636,
-     16.798,
+     16.74,
+     16.902,
      "I"
     ],
     [
-     16.808,
-     17.033,
+     16.912,
+     17.137,
      "have"
     ],
     [
-     17.047,
-     17.334,
+     17.151,
+     17.438,
      "loved"
     ],
     [
-     17.352,
-     17.514,
+     17.456,
+     17.619,
      "you."
     ],
     [
-     18.803,
-     19.005,
+     18.943,
+     19.145,
      "When"
     ],
     [
-     19.018,
-     19.164,
+     19.157,
+     19.303,
      "we"
     ],
     [
-     19.173,
-     19.431,
+     19.312,
+     19.57,
      "want"
     ],
     [
-     19.447,
-     19.593,
+     19.587,
+     19.732,
      "to"
     ],
     [
-     19.602,
-     19.804,
+     19.742,
+     19.943,
      "know"
     ],
     [
-     19.817,
-     20.018,
+     19.956,
+     20.158,
      "what"
     ],
     [
-     20.031,
-     20.177,
+     20.171,
+     20.316,
      "is"
     ],
     [
-     20.186,
-     20.388,
+     20.326,
+     20.527,
      "good,"
     ],
     [
-     20.961,
-     21.153,
+     21.101,
+     21.293,
      "we"
     ],
     [
-     21.165,
-     21.431,
+     21.305,
+     21.571,
      "look"
     ],
     [
-     21.448,
-     21.64,
+     21.588,
+     21.78,
      "at"
     ],
     [
-     21.653,
-     22.14,
+     21.792,
+     22.28,
      "Jesus"
     ],
     [
-     22.171,
-     22.437,
+     22.311,
+     22.577,
      "and"
     ],
     [
-     22.454,
-     22.646,
+     22.594,
+     22.786,
      "do"
     ],
     [
-     22.659,
-     22.924,
+     22.798,
+     23.064,
      "what"
     ],
     [
-     22.941,
-     23.134,
+     23.081,
+     23.273,
      "he"
     ],
     [
-     23.146,
-     23.412,
+     23.285,
+     23.551,
      "did."
     ]
    ],
-   "dur": 23.515
+   "dur": 23.67
   },
-  "lead-5": {
-   "text": "Love one another! And reason number four is the biggest surprise of all. The Catechism says",
-   "key": "qwen:storyteller|0.9|Love one another! And reason number four is the biggest surprise of all. The Catechism says",
+  "model": {
+   "text": "What did Jesus tell us to do? Only love our friends, love one another, or love nobody?",
+   "key": "qwen:storyteller|0.9|What did Jesus tell us to do? Only love our friends, love one another, or love nobody?",
    "words": [
     [
-     0.324,
-     0.545,
-     "Love"
+     0.703,
+     0.92,
+     "What"
     ],
     [
-     0.559,
-     0.781,
+     0.934,
+     1.151,
+     "did"
+    ],
+    [
+     1.164,
+     1.562,
+     "Jesus"
+    ],
+    [
+     1.587,
+     1.804,
+     "tell"
+    ],
+    [
+     1.818,
+     1.974,
+     "us"
+    ],
+    [
+     1.984,
+     2.141,
+     "to"
+    ],
+    [
+     2.151,
+     2.307,
+     "do?"
+    ],
+    [
+     2.882,
+     3.204,
+     "Only"
+    ],
+    [
+     3.225,
+     3.432,
+     "love"
+    ],
+    [
+     3.445,
+     3.652,
+     "our"
+    ],
+    [
+     3.665,
+     4.045,
+     "friends,"
+    ],
+    [
+     4.512,
+     4.756,
+     "love"
+    ],
+    [
+     4.771,
+     5.016,
      "one"
     ],
     [
-     0.795,
-     1.139,
-     "another!"
+     5.031,
+     5.411,
+     "another,"
     ],
     [
-     1.866,
-     2.122,
-     "And"
+     6.092,
+     6.22,
+     "or"
     ],
     [
-     2.138,
-     2.537,
-     "reason"
+     6.228,
+     6.405,
+     "love"
     ],
     [
-     2.563,
-     2.962,
-     "number"
-    ],
-    [
-     2.987,
-     3.244,
-     "four"
-    ],
-    [
-     3.26,
-     3.445,
-     "is"
-    ],
-    [
-     3.457,
-     3.642,
-     "the"
-    ],
-    [
-     3.654,
-     4.124,
-     "biggest"
-    ],
-    [
-     4.154,
-     4.696,
-     "surprise"
-    ],
-    [
-     4.73,
-     4.916,
-     "of"
-    ],
-    [
-     4.927,
-     5.113,
-     "all."
-    ],
-    [
-     6.201,
-     6.364,
-     "The"
-    ],
-    [
-     6.374,
-     7.037,
-     "Catechism"
-    ],
-    [
-     7.08,
-     7.305,
-     "says"
+     6.417,
+     6.791,
+     "nobody?"
     ]
    ],
-   "dur": 7.663
+   "dur": 7.094
+  },
+  "model-recap": {
+   "text": "What did Jesus tell us to do? Only love our friends, love one another, or love nobody?",
+   "key": "qwen:storyteller|0.9|What did Jesus tell us to do? Only love our friends, love one another, or love nobody?",
+   "words": [
+    [
+     0.703,
+     0.92,
+     "What"
+    ],
+    [
+     0.934,
+     1.151,
+     "did"
+    ],
+    [
+     1.164,
+     1.562,
+     "Jesus"
+    ],
+    [
+     1.587,
+     1.804,
+     "tell"
+    ],
+    [
+     1.818,
+     1.974,
+     "us"
+    ],
+    [
+     1.984,
+     2.141,
+     "to"
+    ],
+    [
+     2.151,
+     2.307,
+     "do?"
+    ],
+    [
+     2.882,
+     3.204,
+     "Only"
+    ],
+    [
+     3.225,
+     3.432,
+     "love"
+    ],
+    [
+     3.445,
+     3.652,
+     "our"
+    ],
+    [
+     3.665,
+     4.045,
+     "friends,"
+    ],
+    [
+     4.512,
+     4.756,
+     "love"
+    ],
+    [
+     4.771,
+     5.016,
+     "one"
+    ],
+    [
+     5.031,
+     5.411,
+     "another,"
+    ],
+    [
+     6.092,
+     6.22,
+     "or"
+    ],
+    [
+     6.228,
+     6.405,
+     "love"
+    ],
+    [
+     6.417,
+     6.791,
+     "nobody?"
+    ]
+   ],
+   "dur": 7.094
   },
   "quote-5": {
    "text": "The Word became flesh to make us partakers of the divine nature.",
@@ -2490,6 +2741,218 @@
    ],
    "dur": 20.961
   },
+  "teach": {
+   "text": "Now you're the teacher! Your class asks, why did God become man? Which sentence goes on the board? God became man because he was bored. God never became man. Or, God became man to save us and make us his children?",
+   "key": "qwen:storyteller|0.9|Now you're the teacher! Your class asks, why did God become man? Which sentence goes on the board? God became man because he was bored. God never became man. Or, God became man to save us and make us his children?",
+   "words": [
+    [
+     0.614,
+     0.857,
+     "Now"
+    ],
+    [
+     0.873,
+     1.116,
+     "you're"
+    ],
+    [
+     1.132,
+     1.307,
+     "the"
+    ],
+    [
+     1.319,
+     1.697,
+     "teacher!"
+    ],
+    [
+     2.347,
+     2.676,
+     "Your"
+    ],
+    [
+     2.697,
+     3.116,
+     "class"
+    ],
+    [
+     3.143,
+     3.563,
+     "asks,"
+    ],
+    [
+     4.041,
+     4.297,
+     "why"
+    ],
+    [
+     4.313,
+     4.569,
+     "did"
+    ],
+    [
+     4.586,
+     4.842,
+     "God"
+    ],
+    [
+     4.858,
+     5.257,
+     "become"
+    ],
+    [
+     5.282,
+     5.539,
+     "man?"
+    ],
+    [
+     6.677,
+     6.927,
+     "Which"
+    ],
+    [
+     6.943,
+     7.357,
+     "sentence"
+    ],
+    [
+     7.383,
+     7.634,
+     "goes"
+    ],
+    [
+     7.65,
+     7.791,
+     "on"
+    ],
+    [
+     7.8,
+     7.942,
+     "the"
+    ],
+    [
+     7.951,
+     8.201,
+     "board?"
+    ],
+    [
+     9.386,
+     9.606,
+     "God"
+    ],
+    [
+     9.62,
+     10.024,
+     "became"
+    ],
+    [
+     10.05,
+     10.27,
+     "man"
+    ],
+    [
+     10.284,
+     10.627,
+     "because"
+    ],
+    [
+     10.649,
+     10.808,
+     "he"
+    ],
+    [
+     10.818,
+     11.038,
+     "was"
+    ],
+    [
+     11.052,
+     11.334,
+     "bored."
+    ],
+    [
+     11.964,
+     12.191,
+     "God"
+    ],
+    [
+     12.206,
+     12.496,
+     "never"
+    ],
+    [
+     12.515,
+     12.932,
+     "became"
+    ],
+    [
+     12.958,
+     13.186,
+     "man."
+    ],
+    [
+     14.338,
+     14.632,
+     "Or,"
+    ],
+    [
+     15.134,
+     15.348,
+     "God"
+    ],
+    [
+     15.362,
+     15.754,
+     "became"
+    ],
+    [
+     15.779,
+     15.993,
+     "man"
+    ],
+    [
+     16.007,
+     16.162,
+     "to"
+    ],
+    [
+     16.171,
+     16.445,
+     "save"
+    ],
+    [
+     16.462,
+     16.617,
+     "us"
+    ],
+    [
+     16.627,
+     16.841,
+     "and"
+    ],
+    [
+     16.855,
+     17.128,
+     "make"
+    ],
+    [
+     17.146,
+     17.3,
+     "us"
+    ],
+    [
+     17.31,
+     17.524,
+     "his"
+    ],
+    [
+     17.538,
+     18.049,
+     "children?"
+    ]
+   ],
+   "dur": 18.178
+  },
   "teach-recap": {
    "text": "True or false? When God the Son became man, he stopped being God.",
    "key": "qwen:storyteller|0.9|True or false? When God the Son became man, he stopped being God.",
@@ -2711,241 +3174,87 @@
      "remembering!"
     ],
     [
-     2.288,
-     2.853,
+     2.296,
+     2.86,
      "Jesus"
     ],
     [
-     2.889,
-     3.111,
+     2.896,
+     3.119,
      "is"
     ],
     [
-     3.125,
-     3.433,
+     3.133,
+     3.441,
      "God"
     ],
     [
-     3.453,
-     3.761,
+     3.46,
+     3.768,
      "with"
     ],
     [
-     3.78,
-     4.003,
+     3.788,
+     4.01,
      "us."
     ],
     [
-     4.74,
-     5.007,
+     4.756,
+     5.022,
      "Thank"
     ],
     [
-     5.024,
-     5.175,
+     5.039,
+     5.19,
      "you,"
     ],
     [
-     5.184,
-     5.567,
+     5.2,
+     5.582,
      "Jesus,"
     ],
     [
-     5.591,
-     5.8,
+     5.606,
+     5.815,
      "for"
     ],
     [
-     5.813,
-     6.138,
+     5.828,
+     6.153,
      "coming"
     ],
     [
-     6.159,
-     6.309,
+     6.174,
+     6.324,
      "to"
     ],
     [
-     6.319,
-     6.47,
+     6.334,
+     6.485,
      "us!"
     ],
     [
-     7.373,
-     7.492,
+     7.471,
+     7.605,
      "See"
     ],
     [
-     7.5,
-     7.619,
+     7.614,
+     7.749,
      "you"
     ],
     [
-     7.627,
-     7.883,
+     7.757,
+     8.047,
      "next"
     ],
     [
-     7.899,
-     8.11,
+     8.066,
+     8.304,
      "time."
     ]
    ],
-   "dur": 8.17
-  },
-  "who": {
-   "text": "Who is Jesus? Only a man, true God and true man, or an angel?",
-   "key": "qwen:storyteller|0.9|Who is Jesus? Only a man, true God and true man, or an angel?",
-   "words": [
-    [
-     0.756,
-     0.971,
-     "Who"
-    ],
-    [
-     0.984,
-     1.2,
-     "is"
-    ],
-    [
-     1.213,
-     1.759,
-     "Jesus?"
-    ],
-    [
-     3.027,
-     3.439,
-     "Only"
-    ],
-    [
-     3.466,
-     3.657,
-     "a"
-    ],
-    [
-     3.669,
-     3.934,
-     "man,"
-    ],
-    [
-     4.486,
-     4.763,
-     "true"
-    ],
-    [
-     4.781,
-     5.058,
-     "God"
-    ],
-    [
-     5.075,
-     5.353,
-     "and"
-    ],
-    [
-     5.37,
-     5.647,
-     "true"
-    ],
-    [
-     5.665,
-     5.942,
-     "man,"
-    ],
-    [
-     6.649,
-     6.756,
-     "or"
-    ],
-    [
-     6.762,
-     6.869,
-     "an"
-    ],
-    [
-     6.876,
-     7.186,
-     "angel?"
-    ]
-   ],
-   "dur": 7.367
-  },
-  "who-recap": {
-   "text": "Who is Jesus? Only a man, true God and true man, or an angel?",
-   "key": "qwen:storyteller|0.9|Who is Jesus? Only a man, true God and true man, or an angel?",
-   "words": [
-    [
-     0.756,
-     0.971,
-     "Who"
-    ],
-    [
-     0.984,
-     1.2,
-     "is"
-    ],
-    [
-     1.213,
-     1.759,
-     "Jesus?"
-    ],
-    [
-     3.027,
-     3.439,
-     "Only"
-    ],
-    [
-     3.466,
-     3.657,
-     "a"
-    ],
-    [
-     3.669,
-     3.934,
-     "man,"
-    ],
-    [
-     4.486,
-     4.763,
-     "true"
-    ],
-    [
-     4.781,
-     5.058,
-     "God"
-    ],
-    [
-     5.075,
-     5.353,
-     "and"
-    ],
-    [
-     5.37,
-     5.647,
-     "true"
-    ],
-    [
-     5.665,
-     5.942,
-     "man,"
-    ],
-    [
-     6.649,
-     6.756,
-     "or"
-    ],
-    [
-     6.762,
-     6.869,
-     "an"
-    ],
-    [
-     6.876,
-     7.186,
-     "angel?"
-    ]
-   ],
-   "dur": 7.367
+   "dur": 8.488
   },
   "save": {
    "text": "What does reconciling mean? Running away, building a house, or making friends again?",
@@ -2972,52 +3281,52 @@
      "mean?"
     ],
     [
-     3.328,
-     3.729,
+     3.439,
+     3.824,
      "Running"
     ],
     [
-     3.755,
-     4.084,
+     3.849,
+     4.165,
      "away,"
     ],
     [
-     4.662,
-     5.07,
+     4.658,
+     5.03,
      "building"
     ],
     [
-     5.096,
-     5.257,
+     5.053,
+     5.2,
      "a"
     ],
     [
-     5.267,
-     5.552,
+     5.209,
+     5.468,
      "house,"
     ],
     [
-     6.144,
-     6.284,
+     6.037,
+     6.158,
      "or"
     ],
     [
-     6.293,
-     6.647,
+     6.166,
+     6.471,
      "making"
     ],
     [
-     6.67,
-     7.025,
+     6.491,
+     6.796,
      "friends"
     ],
     [
-     7.047,
-     7.295,
+     6.816,
+     7.029,
      "again?"
     ]
    ],
-   "dur": 7.371
+   "dur": 7.314
   },
   "save-recap": {
    "text": "What does reconciling mean? Running away, building a house, or making friends again?",
@@ -3044,448 +3353,139 @@
      "mean?"
     ],
     [
-     3.328,
-     3.729,
+     3.439,
+     3.824,
      "Running"
     ],
     [
-     3.755,
-     4.084,
+     3.849,
+     4.165,
      "away,"
     ],
     [
-     4.662,
-     5.07,
+     4.658,
+     5.03,
      "building"
     ],
     [
-     5.096,
-     5.257,
+     5.053,
+     5.2,
      "a"
     ],
     [
-     5.267,
-     5.552,
+     5.209,
+     5.468,
      "house,"
     ],
     [
-     6.144,
-     6.284,
+     6.037,
+     6.158,
      "or"
     ],
     [
-     6.293,
-     6.647,
+     6.166,
+     6.471,
      "making"
     ],
     [
-     6.67,
-     7.025,
+     6.491,
+     6.796,
      "friends"
     ],
     [
-     7.047,
-     7.295,
+     6.816,
+     7.029,
      "again?"
     ]
    ],
-   "dur": 7.371
+   "dur": 7.314
   },
-  "model": {
-   "text": "What did Jesus tell us to do? Only love our friends, love one another, or love nobody?",
-   "key": "qwen:storyteller|0.9|What did Jesus tell us to do? Only love our friends, love one another, or love nobody?",
+  "lead-5": {
+   "text": "Love one another! And reason number four is the biggest surprise of all. The Catechism says",
+   "key": "qwen:storyteller|0.9|Love one another! And reason number four is the biggest surprise of all. The Catechism says",
    "words": [
     [
-     0.703,
-     0.92,
-     "What"
+     0.649,
+     0.858,
+     "Love"
     ],
     [
-     0.934,
-     1.151,
-     "did"
-    ],
-    [
-     1.164,
-     1.562,
-     "Jesus"
-    ],
-    [
-     1.587,
-     1.804,
-     "tell"
-    ],
-    [
-     1.818,
-     1.974,
-     "us"
-    ],
-    [
-     1.984,
-     2.141,
-     "to"
-    ],
-    [
-     2.151,
-     2.307,
-     "do?"
-    ],
-    [
-     2.882,
-     3.204,
-     "Only"
-    ],
-    [
-     3.225,
-     3.432,
-     "love"
-    ],
-    [
-     3.445,
-     3.652,
-     "our"
-    ],
-    [
-     3.665,
-     4.045,
-     "friends,"
-    ],
-    [
-     4.512,
-     4.756,
-     "love"
-    ],
-    [
-     4.771,
-     5.016,
+     0.872,
+     1.081,
      "one"
     ],
     [
-     5.031,
-     5.411,
-     "another,"
+     1.095,
+     1.421,
+     "another!"
     ],
     [
-     6.092,
-     6.22,
-     "or"
+     2.25,
+     2.464,
+     "And"
     ],
     [
-     6.228,
-     6.405,
-     "love"
+     2.478,
+     2.812,
+     "reason"
     ],
     [
-     6.417,
-     6.791,
-     "nobody?"
-    ]
-   ],
-   "dur": 7.094
-  },
-  "model-recap": {
-   "text": "What did Jesus tell us to do? Only love our friends, love one another, or love nobody?",
-   "key": "qwen:storyteller|0.9|What did Jesus tell us to do? Only love our friends, love one another, or love nobody?",
-   "words": [
-    [
-     0.703,
-     0.92,
-     "What"
+     2.833,
+     3.167,
+     "number"
     ],
     [
-     0.934,
-     1.151,
-     "did"
+     3.188,
+     3.402,
+     "four"
     ],
     [
-     1.164,
-     1.562,
-     "Jesus"
+     3.416,
+     3.571,
+     "is"
     ],
     [
-     1.587,
-     1.804,
-     "tell"
-    ],
-    [
-     1.818,
-     1.974,
-     "us"
-    ],
-    [
-     1.984,
-     2.141,
-     "to"
-    ],
-    [
-     2.151,
-     2.307,
-     "do?"
-    ],
-    [
-     2.882,
-     3.204,
-     "Only"
-    ],
-    [
-     3.225,
-     3.432,
-     "love"
-    ],
-    [
-     3.445,
-     3.652,
-     "our"
-    ],
-    [
-     3.665,
-     4.045,
-     "friends,"
-    ],
-    [
-     4.512,
-     4.756,
-     "love"
-    ],
-    [
-     4.771,
-     5.016,
-     "one"
-    ],
-    [
-     5.031,
-     5.411,
-     "another,"
-    ],
-    [
-     6.092,
-     6.22,
-     "or"
-    ],
-    [
-     6.228,
-     6.405,
-     "love"
-    ],
-    [
-     6.417,
-     6.791,
-     "nobody?"
-    ]
-   ],
-   "dur": 7.094
-  },
-  "teach": {
-   "text": "Now you're the teacher! Your class asks, why did God become man? Which sentence goes on the board? God became man because he was bored. God never became man. Or, God became man to save us and make us his children?",
-   "key": "qwen:storyteller|0.9|Now you're the teacher! Your class asks, why did God become man? Which sentence goes on the board? God became man because he was bored. God never became man. Or, God became man to save us and make us his children?",
-   "words": [
-    [
-     0.614,
-     0.857,
-     "Now"
-    ],
-    [
-     0.873,
-     1.116,
-     "you're"
-    ],
-    [
-     1.132,
-     1.307,
+     3.581,
+     3.735,
      "the"
     ],
     [
-     1.319,
-     1.697,
-     "teacher!"
+     3.745,
+     4.138,
+     "biggest"
     ],
     [
-     2.347,
-     2.676,
-     "Your"
+     4.164,
+     4.616,
+     "surprise"
     ],
     [
-     2.697,
-     3.116,
-     "class"
+     4.645,
+     4.8,
+     "of"
     ],
     [
-     3.143,
-     3.563,
-     "asks,"
+     4.81,
+     4.965,
+     "all."
     ],
     [
-     4.041,
-     4.297,
-     "why"
+     6.147,
+     6.309,
+     "The"
     ],
     [
-     4.313,
-     4.569,
-     "did"
+     6.32,
+     6.983,
+     "Catechism"
     ],
     [
-     4.586,
-     4.842,
-     "God"
-    ],
-    [
-     4.858,
-     5.257,
-     "become"
-    ],
-    [
-     5.282,
-     5.539,
-     "man?"
-    ],
-    [
-     6.677,
-     6.927,
-     "Which"
-    ],
-    [
-     6.943,
-     7.357,
-     "sentence"
-    ],
-    [
-     7.383,
-     7.634,
-     "goes"
-    ],
-    [
-     7.65,
-     7.791,
-     "on"
-    ],
-    [
-     7.8,
-     7.942,
-     "the"
-    ],
-    [
-     7.951,
-     8.201,
-     "board?"
-    ],
-    [
-     9.386,
-     9.606,
-     "God"
-    ],
-    [
-     9.62,
-     10.024,
-     "became"
-    ],
-    [
-     10.05,
-     10.27,
-     "man"
-    ],
-    [
-     10.284,
-     10.627,
-     "because"
-    ],
-    [
-     10.649,
-     10.808,
-     "he"
-    ],
-    [
-     10.818,
-     11.038,
-     "was"
-    ],
-    [
-     11.052,
-     11.334,
-     "bored."
-    ],
-    [
-     11.964,
-     12.191,
-     "God"
-    ],
-    [
-     12.206,
-     12.496,
-     "never"
-    ],
-    [
-     12.515,
-     12.932,
-     "became"
-    ],
-    [
-     12.958,
-     13.186,
-     "man."
-    ],
-    [
-     14.338,
-     14.632,
-     "Or,"
-    ],
-    [
-     15.134,
-     15.348,
-     "God"
-    ],
-    [
-     15.362,
-     15.754,
-     "became"
-    ],
-    [
-     15.779,
-     15.993,
-     "man"
-    ],
-    [
-     16.007,
-     16.162,
-     "to"
-    ],
-    [
-     16.171,
-     16.445,
-     "save"
-    ],
-    [
-     16.462,
-     16.617,
-     "us"
-    ],
-    [
-     16.627,
-     16.841,
-     "and"
-    ],
-    [
-     16.855,
-     17.128,
-     "make"
-    ],
-    [
-     17.146,
-     17.3,
-     "us"
-    ],
-    [
-     17.31,
-     17.524,
-     "his"
-    ],
-    [
-     17.538,
-     18.049,
-     "children?"
+     7.025,
+     7.251,
+     "says"
     ]
    ],
-   "dur": 18.178
+   "dur": 7.634
   }
  }
 }
