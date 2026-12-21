@@ -28,6 +28,8 @@ import { GATES, gateById } from "./gates.js";
 import { createRunTracker, equippedItem, equipItem, isItemOpen, getUnlockState, renderUnlockDock, renderUnlockPair, wireUnlockDock, renderFinishUnlockPick, wireFinishUnlockPick, mountUnlockReveal, clearToasts } from "./kit/unlocks.js";
 import { togetherChip, wireTogetherChip, openTogetherSetup, armTogether, takeTogether, stageChoices } from "./kit/together.js";
 import { playTwo } from "./duo-view.js";
+import { lockPageZoom } from "./kit/no-zoom.js";
+lockPageZoom({ active: () => document.body.classList.contains("porter-game") }); // a pinch during play never zooms the whole page (kit/no-zoom.js)
 
 const app = document.getElementById("app");
 const GAMES = "https://angelio.org/games/"; // all the Angelio games (angelio.org/games/)

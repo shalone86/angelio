@@ -19,7 +19,7 @@ import { afterVoice, beforeWhy } from "./quiz-voice.js";
 import { quizTip, QUIZ_TIP } from "./quiz-tip.js";
 import { SCENES, sceneIdForCourse } from "./course-scenes.js";
 import { mountScene } from "./scene-hero.js";
-import { seasonOn, matchesSeason, jesseTreeShows, storyOrder, christmasComing, COMING, STORY } from "./season.js";
+import { seasonOn, matchesSeason, jesseTreeShows, storyOrder, christmasComing, COMING, SEASONS, seasonLessons } from "./season.js";
 import { vary } from "./kit/vary.js";
 import { cleanPlayer, playable, timedLines } from "./song3d/data.js";
 import { backTarget, lengthLabel } from "./nav.js";
@@ -30,14 +30,13 @@ const app = document.getElementById("app");
 let LIB = { courses: [], albums: [], lessons: [], songs: [] };
 const lessonById = (id) => LIB.lessons.find((l) => l.id === id);
 const songById = (id) => LIB.songs.find((s) => s.id === id);
-// The Christmas cards on angelio.org's home open these two as courses (Shalone, Dec 21: "Christmas is coming!" landed on the
-// Watch & Sing home, not the Christmas lessons). Built from season.js, never saved in the library; a real course with the same id wins.
-const SEASON_COURSES = {
-  "christmas-coming": { title: COMING.label, emoji: COMING.emoji, items: COMING.lessons },
-  christmas: { title: "Christmas", emoji: "⭐", items: STORY.christmas },
-};
+// The season cards on angelio.org's home open these as courses (Shalone, Dec 21: they landed on the Watch & Sing home,
+// not the season's lessons): "christmas-coming" (Dec 17 to 24) and one per season (advent, christmas, lent, holyweek,
+// easter: the lessons on that season's shelf). Built from season.js, never saved in the library; a real course with the same id wins.
 const seasonCourse = (id) => {
-  const c = Object.prototype.hasOwnProperty.call(SEASON_COURSES, id) && SEASON_COURSES[id];
+  const c = id === "christmas-coming" ? { title: COMING.label, emoji: COMING.emoji, items: COMING.lessons }
+    : Object.prototype.hasOwnProperty.call(SEASONS, id) && id !== "ordinary"
+      ? { title: SEASONS[id].label, emoji: SEASONS[id].emoji, items: seasonLessons(LIB.lessons, id) } : null;
   const items = c ? c.items.filter((i) => lessonById(i)) : [];
   return items.length ? { id, ...c, items } : undefined;
 };
