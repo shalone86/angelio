@@ -64,6 +64,14 @@ export function buildTrack(hymn, speed = 0.78, lang = "en") {
   return { events, words, verses: verses.length, perVerse, totalSec: t, beatSec };
 }
 
+/** Where one line of the track starts and ends (seconds), for "repeat a line"; null when the line has no notes. */
+export function lineSpan(track, line) {
+  const evs = (track?.events ?? []).filter((e) => e.line === line);
+  return evs.length ? { t0: evs[0].t0, t1: evs[evs.length - 1].t1 } : null;
+}
+/** Beats of quiet before a repeated line starts again. */
+export const LOOP_GAP = 2;
+
 const SEASON_TAG = {
   christmas: "⭐ Christmas", easter: "🌅 Easter", lent: "🌿 Lent", ordinary: "⛪ Hymn",
 };
@@ -111,6 +119,8 @@ export function mountSongbook(app, hymnId = "") {
   let schedIdx = 0;
   let raf = 0;
   let alive = true;
+  let loopLine = -1; // the line being repeated ("tap a line to practice it"), or -1
+  const loopSpan = () => (loopLine < 0 ? null : lineSpan(track, loopLine));
 
   const noteY = (pos) => {
     const pct = 54 - (pos - 3) * 4.2;
@@ -148,6 +158,7 @@ export function mountSongbook(app, hymnId = "") {
         </div>` : ""}
       </div>
 
+      <p class="sing-hint muted small" data-loop-hint>🔁 Tap a line to practice it</p>
       <div class="sing-lyrics card" data-lyrics></div>
 
       <div class="sing-nav">
@@ -175,12 +186,22 @@ export function mountSongbook(app, hymnId = "") {
       ${many ? `<p class="sing-vnum">Verse ${v + 1}</p>` : ""}
       ${track.words.slice(v * track.perVerse, (v + 1) * track.perVerse).map((line, i) => {
         const li = v * track.perVerse + i;
-        return `<p>${line.map((w, wi) => `<span data-lw="${li}-${wi}">${esc(w.text)}</span>`).join(" ")}</p>`;
+        return `<p role="button" tabindex="0" data-line="${li}" aria-pressed="false">${line.map((w, wi) => `<span data-lw="${li}-${wi}">${esc(w.text)}</span>`).join(" ")}</p>`;
       }).join("")}
     </div>`).join("");
     lyricSpans = [...lyricsEl.querySelectorAll("[data-lw]")];
     lyricVerses = [...lyricsEl.querySelectorAll("[data-verse]")];
     shownVerse = -1;
+    paintLoop();
+  };
+  const hintEl = app.querySelector("[data-loop-hint]");
+  const paintLoop = () => {
+    for (const p of lyricsEl.querySelectorAll("[data-line]")) {
+      const on = Number(p.dataset.line) === loopLine;
+      p.classList.toggle("loop", on);
+      p.setAttribute("aria-pressed", String(on));
+    }
+    hintEl.textContent = loopLine < 0 ? "🔁 Tap a line to practice it" : "🔁 Repeating this line. Tap it again to sing on.";
   };
   let noteEls = [];
   let ribbonWordEls = [];
@@ -216,19 +237,22 @@ export function mountSongbook(app, hymnId = "") {
   };
 
   const paintFrame = () => {
+    // While a line repeats, the picture waits on its last note through the breath before it starts again.
+    const span = loopSpan();
+    const now = span ? Math.min(curTime, span.t1 - 0.05) : curTime;
     const playX = (ribbonEl.clientWidth || 360) * 0.24;
-    laneEl.style.transform = `translate3d(${playX - curTime * PX_PER_SEC}px, 0, 0)`;
+    laneEl.style.transform = `translate3d(${playX - now * PX_PER_SEC}px, 0, 0)`;
     let activeKey = "";
     let verse = 0;
-    for (const ev of track.events) { if (ev.t0 > curTime) break; verse = ev.verse; }
+    for (const ev of track.events) { if (ev.t0 > now) break; verse = ev.verse; }
     if (verse !== shownVerse) {
       shownVerse = verse;
       lyricVerses.forEach((el, v) => el.classList.toggle("now", v === verse));
-      if (track.verses > 1 && curTime > 0) lyricsEl.scrollTo?.({ top: Math.max(0, (lyricVerses[verse]?.offsetTop ?? 0) - 8), behavior: "smooth" });
+      if (track.verses > 1 && now > 0) lyricsEl.scrollTo?.({ top: Math.max(0, (lyricVerses[verse]?.offsetTop ?? 0) - 8), behavior: "smooth" });
     }
     for (const n of noteEls) {
-      const on = curTime >= n.t0 - 0.04 && curTime < n.t1;
-      const past = curTime >= n.t1;
+      const on = now >= n.t0 - 0.04 && now < n.t1;
+      const past = now >= n.t1;
       n.el.classList.toggle("on", on);
       n.el.classList.toggle("past", past);
       if (on) {
@@ -245,6 +269,7 @@ export function mountSongbook(app, hymnId = "") {
     while (schedIdx < track.events.length && track.events[schedIdx].t0 <= horizon) {
       const ev = track.events[schedIdx++];
       if (ev.d == null || ev.t0 < curTime - 0.05) continue;
+      if (loopLine >= 0 && ev.line !== loopLine) continue;
       const at = audioZero + ev.t0;
       if (voice === "choir") A.sing(ev.d, { at, dur: Math.max(0.18, (ev.t1 - ev.t0) * 0.92), vol: 0.78 });
       else A.ring(ev.d, { at, vol: 0.58 });
@@ -254,6 +279,8 @@ export function mountSongbook(app, hymnId = "") {
   const step = () => {
     if (!alive || !playing) return;
     curTime = Math.max(0, A.now() - audioZero);
+    const span = loopSpan();
+    if (span && curTime >= span.t1 + LOOP_GAP * track.beatSec) seek(span.t0);
     if (curTime >= track.totalSec + 0.5) {
       playing = false;
       curTime = 0;
@@ -265,6 +292,14 @@ export function mountSongbook(app, hymnId = "") {
     scheduleNotes();
     paintFrame();
     raf = requestAnimationFrame(step);
+  };
+
+  /** Jump to a time, playing or not. */
+  const seek = (t) => {
+    curTime = t;
+    audioZero = A.now() - curTime + 0.05;
+    schedIdx = track.events.findIndex((e) => e.t0 >= curTime - 0.02);
+    if (schedIdx < 0) schedIdx = track.events.length;
   };
 
   const setPlaying = (on) => {
@@ -288,24 +323,46 @@ export function mountSongbook(app, hymnId = "") {
   restartBtn.addEventListener("click", () => {
     const was = playing;
     setPlaying(false);
-    curTime = 0;
+    curTime = loopSpan()?.t0 ?? 0;
     schedIdx = 0;
     paintFrame();
     if (was) setPlaying(true);
   });
-  app.querySelectorAll("[data-speed]").forEach((b) => b.addEventListener("click", () => {
+  const setSpeed = (id) => {
+    if (id === speedId) return;
     const was = playing;
     const prevTotal = track.totalSec || 1;
     const ratio = curTime / prevTotal;
     setPlaying(false);
-    speedId = b.dataset.speed;
-    app.querySelectorAll("[data-speed]").forEach((x) => x.classList.toggle("on", x === b));
+    speedId = id;
+    app.querySelectorAll("[data-speed]").forEach((x) => x.classList.toggle("on", x.dataset.speed === id));
     track = buildTrack(hymn, speedK(), lang);
-    curTime = ratio * track.totalSec;
+    curTime = loopSpan()?.t0 ?? ratio * track.totalSec;
     buildLane();
     paintFrame();
     if (was) setPlaying(true);
-  }));
+  };
+  app.querySelectorAll("[data-speed]").forEach((b) => b.addEventListener("click", () => setSpeed(b.dataset.speed)));
+
+  // Repeat a line: tap a line and it plays slowly, over and over; tap it again and the song sings on from there.
+  const pickLine = (p) => {
+    const li = Number(p.dataset.line);
+    if (li === loopLine) { loopLine = -1; paintLoop(); if (playing) seek(curTime); return; }
+    setPlaying(false);
+    loopLine = li;
+    setSpeed("slow");
+    const span = loopSpan();
+    if (!span) { loopLine = -1; paintLoop(); return; }
+    curTime = span.t0;
+    paintLoop();
+    paintFrame();
+    setPlaying(true);
+  };
+  lyricsEl.addEventListener("click", (e) => { const p = e.target.closest("[data-line]"); if (p) pickLine(p); });
+  lyricsEl.addEventListener("keydown", (e) => {
+    const p = e.target.closest("[data-line]");
+    if (p && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pickLine(p); }
+  });
   voiceBtn.addEventListener("click", () => {
     voice = voice === "choir" ? "bells" : "choir";
     voiceBtn.textContent = voice === "choir" ? "🎶 Choir" : "🔔 Bells";
@@ -320,6 +377,7 @@ export function mountSongbook(app, hymnId = "") {
     if (b.dataset.lang === lang) return;
     setPlaying(false);
     lang = b.dataset.lang;
+    loopLine = -1;
     app.querySelectorAll("[data-lang]").forEach((x) => x.classList.toggle("on", x === b));
     track = buildTrack(hymn, speedK(), lang);
     curTime = 0;

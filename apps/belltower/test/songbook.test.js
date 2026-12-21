@@ -1,7 +1,7 @@
 // Songbook tests: lyrical hymns filtered cleanly and monotonic beat-aligned note timelines.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { singableHymns, buildTrack, VERSE_GAP } from "../public/js/songbook.js";
+import { singableHymns, buildTrack, VERSE_GAP, lineSpan } from "../public/js/songbook.js";
 import { languagesOf } from "../public/js/hymns.js";
 
 test("singableHymns includes lyrical hymns and excludes wordless chimes", () => {
@@ -80,4 +80,20 @@ test("Boh predvičnyj: the 1958 carol at Christmas, line 1 then lines 2 to 4 twi
   ]);
   assert.equal(lines[7], "Slava Bohu zaspivajme;");
   assert.equal(lines.at(-1), "Poklon otdajmo.");
+});
+
+test("repeat a line: every line of every hymn, in every language, has its own stretch of the track", () => {
+  for (const h of singableHymns()) {
+    for (const lang of languagesOf(h)) {
+      const tr = buildTrack(h, 0.65, lang);
+      let end = 0;
+      for (let li = 0; li < tr.words.length; li++) {
+        const span = lineSpan(tr, li);
+        assert.ok(span && span.t1 > span.t0, `${h.id} ${lang} line ${li}`);
+        assert.ok(span.t0 >= end - 1e-9, `${h.id} ${lang} line ${li} starts after the line before`);
+        end = span.t1;
+      }
+      assert.equal(lineSpan(tr, tr.words.length), null);
+    }
+  }
 });
