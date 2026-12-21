@@ -24,3 +24,15 @@ for (const [who, slug] of [["host", "tall-man-beard-idle"], ["priest", "tall-pri
   const back = readVox(bytes).frames[0];
   console.log(`${slug}.vox  ${size.join(" × ")}  ${back.voxels.length} voxels, ${new Set(vox.map((v) => v[3])).size} colors`);
 }
+
+// The host's poses (vox/poses/): one file a pose, all on the same 16 × 30 × 43 grid with his feet on the same spot,
+// so they line up as frames. The head is upright in the file: the lessons bow and turn it themselves.
+const { HOST_POSES, hostPose } = globalThis.TallStyles, poses = path.join(out, "poses"), X0 = -8, Z1 = 15, SIZE = [16, 30, 43];
+fs.mkdirSync(poses, { recursive: true });
+for (const name of Object.keys(HOST_POSES)) {
+  const vox = hostPose(WHO.host, name).cells.map(([x, y, z, c]) => [x - X0, Z1 - z, y, c]);
+  if (vox.some((v) => v.slice(0, 3).some((n, i) => n < 0 || n >= SIZE[i]))) throw new Error(name + " does not fit the grid");
+  const bytes = writeVox(SIZE, vox);
+  fs.writeFileSync(path.join(poses, `tall-host-${name}.vox`), bytes);
+  console.log(`poses/tall-host-${name}.vox  ${readVox(bytes).frames[0].voxels.length} voxels`);
+}

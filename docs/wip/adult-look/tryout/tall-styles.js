@@ -66,6 +66,103 @@
   };
   const GOLD = "#c79a3e";
 
+  // ───────── The host's poses (style 2: his pick, Dec 21, 2026) ─────────
+  // The double-detail body as a little rig, measured in blocks (43 = 1.2 high). The pelvis and all above it can go down
+  // (`up`); arms and legs are boxes swept along bent lines (shoulder, elbow, hand; hip, knee, ankle). Each side is made
+  // as his left and mirrored for his right (x < 0), so both match. The head is kept apart, so it can turn and bow the
+  // way his people's heads do in the lessons today.
+  const ARM = { x: [1, 2, 3], y: [2, 1, 3], z: [2, 3, 1] }, LEG = { x: [1, 4, 4], y: [4, 1, 4], z: [4, 4, 1] }, SHIN = { x: [1, 3, 4], y: [4, 1, 3], z: [4, 3, 1] }, FOOT = { x: [1, 2, 4], y: [4, 1, 2], z: [4, 2, 1] };
+  /** A limb: a box swept along a bent line. pts: its joints; base: the box for each main direction (thin along the way
+   *  it goes); paint(d): the color, by how far along the limb a block is. Gives back the blocks: [x, y, z, d, main axis]. */
+  function limb(M, pts, base, paint) {
+    const out = new Map(); let d0 = 0;
+    for (let i = 0; i + 1 < pts.length; i++) {
+      const a = pts[i], b = pts[i + 1], v = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], len = Math.hypot(...v) || 1e-6;
+      const ax = [0, 1, 2].sort((p, q) => Math.abs(v[q]) - Math.abs(v[p])), D = ax[0], size = base["xyz"[D]].slice();
+      for (const S of ax.slice(1)) size[S] = Math.round(size[S] * Math.hypot(1, v[S] / v[D]));       // a slanted limb keeps its thickness
+      const n = Math.ceil(len * 3);
+      for (let s = 0; s <= n; s++) {
+        const o = a.map((p, j) => Math.round(p + v[j] * (s / n) - size[j] / 2 + 1e-4));
+        for (let x = o[0]; x < o[0] + size[0]; x++) for (let y = o[1]; y < o[1] + size[1]; y++) for (let z = o[2]; z < o[2] + size[2]; z++) {
+          const k = x + "," + y + "," + z; if (out.has(k)) continue;
+          const t = clamp(((x + 0.5 - a[0]) * v[0] + (y + 0.5 - a[1]) * v[1] + (z + 0.5 - a[2]) * v[2]) / (len * len));
+          out.set(k, [x, y, z, d0 + t * len, D]);
+        }
+      }
+      d0 += len;
+    }
+    for (const [x, y, z, d] of out.values()) M.set(x, y, z, paint(d, x, y, z));
+    return [...out.values()];
+  }
+  // Arms: joints from the shoulder, [out to the side, up, forward]; `from` moves the start (a raised arm turns lower in
+  // the shoulder); hand "none" = the hands are drawn apart, in `extra` (joined, or resting). Legs: `parts`, each a line
+  // of [height, forward] (`shin`: a flatter piece), `out`: that many blocks further from the middle; `shoe`: { at } flat
+  // on the floor (y: lifted), { heel, toe } tipped, { back } lying behind a kneeling leg.
+  const PRAY_ARM = { pts: [[0, -9, 1], [-5.5, -6.5, 3.5]], hand: "none", cuff: false }, JOINED = [[-1, 0, 27, 29, 2, 4, "skin"], [-1, 0, 30, 31, 3, 4, "skin"]];
+  const BOTH = (a) => ({ r: a, l: a });
+  const HOST_POSES = {
+    stand: {},
+    idle: { up: -1 },                                                        // his idle: the same, one block lower
+    // the walk, 4 frames (1 and 3 alone are his two-frame walk): a stride, the back foot coming through, the other stride, the other foot
+    "walk-1": { up: -1,
+      legs: { r: { parts: [[[15.5, 0], [9, 2.5], [2.5, 5]]], shoe: { at: 5 } }, l: { parts: [[[15.5, 0], [9, -1.5], [4, -5.5]]], shoe: { heel: [3, -7], toe: [1, -2.5] } } },
+      arms: { l: { pts: [[0, -7, 1.5], [0, -13, 5]] }, r: { pts: [[0, -7, -1], [0, -13.5, -3.5]] } } },
+    "walk-2": { legs: { l: { parts: [[[16.5, 0], [5.5, 0]]], shoe: { heel: [4.5, -2.5], toe: [3, 2.5] } } } },
+    "walk-3": { mirror: "walk-1" }, "walk-4": { mirror: "walk-2" },
+    kneel: { up: -8, legs: BOTH({ parts: [[[8.5, 0], [0.5, 0]], { shin: [[1.5, -2.5], [1.5, -6.5]] }], shoe: { back: -8 } }), arms: BOTH(PRAY_ARM), extra: JOINED },
+    sit: { up: -5, legs: BOTH({ out: 1, parts: [[[14, -1.5], [14, 8.5]], [[11.5, 7], [2.5, 7]]], shoe: { at: 7 } }),
+      arms: BOTH({ pts: [[0, -7, 0.5], [-1, -10.5, 4.5]], hand: "none" }), extra: [[4, 5, 21, 22, 5, 7, "skin"], [-6, -5, 21, 22, 5, 7, "skin"]] },
+    point: { arms: { r: { from: [0, -1.5, -1], pts: [[0, -0.5, 13]], hand: "point" } } },
+    "point-up": { arms: { r: { from: [0, -1.5, -1], pts: [[0, 5, 11.5]], hand: "point" } } },
+    pray: { arms: BOTH(PRAY_ARM), extra: JOINED, nod: 0.18 },
+  };
+  function hostPose(who, name) {
+    const P = HOST_POSES[name]; if (!P) throw new Error("no pose " + name);
+    if (P.mirror) { const b = hostPose(who, P.mirror); b.body = b.body.map(([x, y, z, c]) => [-1 - x, y, z, c]); b.cells = [...b.body, ...b.head.cells]; return b; }
+    const M = model(), up = P.up || 0, m = who.main, sleeve = mul(m, 0.93), shine = [], HY = 35 + up, sole = mul(who.shoe, 0.6);
+    const hips = Math.max(P.legs?.r?.out || 0, P.legs?.l?.out || 0);
+    M.box(-6, 5, 27 + up, 34 + up, -2, 1, m); M.box(-5, 4, 21 + up, 26 + up, -2, 1, m); M.box(-5, 4, 21 + up, 21 + up, -2, 1, mul(m, 0.8));
+    for (const x of [-6, 5]) for (let z = -2; z <= 1; z++) M.del(x, 34 + up, z);
+    for (const x of [-4, 3]) { M.set(x, 34 + up, 1, C.collar); M.set(x, 34 + up, 0, C.collar); }
+    M.box(-5 - hips, 4 + hips, 17 + up, 20 + up, -2, 1, who.legs);
+    const side = (s, make) => { const T = model(); make(T); for (const [x, y, z, c] of T.cells()) M.set(s < 0 ? -1 - x : x, y, z, c); };
+    for (const s of [-1, 1]) side(s, (T) => {                                                       // a leg and its shoe
+      const L = P.legs?.[s < 0 ? "r" : "l"] || { parts: [[[16.5 + up, 0], [2.5, 0]]], shoe: { at: 0 } }, x0 = 1 + (L.out || 0), cx = x0 + 2;
+      for (const part of L.parts) {
+        const got = limb(T, (part.shin || part).map(([y, z]) => [cx, y, z]), part.shin ? SHIN : LEG, () => who.legs), best = new Map();
+        for (const [x, y, z, , D] of got) if (x === x0 + 1) { const k = D === 1 ? "y" + y : "z" + z, v = D === 1 ? z : y; if (!best.has(k) || v > best.get(k)[3]) best.set(k, [x, y, z, v]); }
+        for (const [x, y, z] of best.values()) T.set(x, y, z, mul(who.legs, 1.14));                 // the crease: down the front, or along the top of a thigh
+      }
+      const sh = L.shoe;
+      if (sh.heel) {                                                                                // tipped: the heel up
+        const got = limb(T, [[cx, ...sh.heel], [cx, ...sh.toe]], FOOT, () => who.shoe), low = new Map();
+        for (const [x, y, z] of got) { const k = x + "," + z; if (!low.has(k) || y < low.get(k)[1]) low.set(k, [x, y, z]); }
+        for (const [x, y, z] of low.values()) T.set(x, y, z, sole);
+      } else if (sh.back != null) { T.box(x0, x0 + 3, 0, 1, sh.back - 4, sh.back, who.shoe); T.box(x0, x0 + 3, 1, 1, sh.back - 4, sh.back, sole); }   // kneeling: the foot lies behind, sole up
+      else { const y = sh.y || 0; T.box(x0, x0 + 3, y, y + 1, sh.at - 2, sh.at + 3, who.shoe); T.box(x0, x0 + 3, y, y, sh.at - 2, sh.at + 3, sole); }
+    });
+    for (const s of [-1, 1]) side(s, (T) => {                                                       // an arm
+      const A = P.arms?.[s < 0 ? "r" : "l"] || {}, S = [7, 33.5 + up, -0.5], rel = ([dx, dy, dz]) => [S[0] + dx, S[1] + dy, S[2] + dz];
+      const pts = [rel(A.from || [0, 0, 0]), ...(A.pts || [[0, -7, 0], [0, -14, 0]]).map(rel)];
+      let len = 0; for (let i = 0; i + 1 < pts.length; i++) len += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1], pts[i + 1][2] - pts[i][2]);
+      const bare = A.hand === "none" ? 0 : 2.5;
+      limb(T, pts, ARM, (d) => (d > len - bare ? who.skin : d > len - bare - 1 && A.cuff !== false ? mul(sleeve, 0.8) : sleeve));
+      if (!A.from) for (let z = -2; z <= 0; z++) T.del(7, 33 + up, z);                              // the rounded shoulder
+      if (A.hand === "point") {                                                                     // the first finger, straight on from the top of the fist
+        const a = pts[pts.length - 2], b = pts[pts.length - 1], n = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), u = [0, 1, 2].map((j) => (b[j] - a[j]) / n);
+        for (let k = 0.6; k <= 2.6; k += 0.5) T.set(Math.round(b[0] - 1 + u[0] * k), Math.round(b[1] + 0.5 + u[1] * k), Math.round(b[2] - 0.5 + u[2] * k), who.skin);
+      }
+    });
+    for (const [x0, x1, y0, y1, z0, z1, c] of P.extra || []) M.box(x0, x1, y0 + up, y1 + up, z0, z1, c === "skin" ? who.skin : c);
+    const H = [];
+    for (const [x, y, z, c, k] of head(who)) {
+      for (let i = 0; i < 8; i++) H.push([2 * x - 1 + (i & 1), HY + 2 * y + ((i >> 1) & 1), 2 * z + ((i >> 2) & 1), c]);
+      if (k === "E" && z === 1) shine.push([2 * x - 1, HY + 2 * y, 3, 2]);
+    }
+    const body = M.cells();
+    return { cells: [...body, ...H], body, head: { cells: H, neck: [0, HY, -0.5] }, V: 1.2 / 43, shine, nod: P.nod || 0, turn: P.turn || 0, centre: [0, 0] };
+  }
+
   const BUILD = {
     // 1. Tall blocks: 20 high, one block = 6 cm (today's are 15 cm)
     blocks(who = WHO.host) {
@@ -90,7 +187,8 @@
     },
 
     // 2. Double detail: his head with every block made 2 × 2 × 2 (his eye shine kept), on a body with a little more to it
-    double(who = WHO.host) {
+    double(who = WHO.host, pose) {
+      if (who.outfit === "sweater") return hostPose(who, pose || "stand");
       const M = model(), HY = 35, m = who.main, shine = [];
       for (const [x, y, z, c, k] of head(who)) {
         for (let i = 0; i < 8; i++) M.set(2 * x - 1 + (i & 1), HY + 2 * y + ((i >> 1) & 1), 2 * z + ((i >> 2) & 1), c);
@@ -271,20 +369,26 @@
   PROPS.tall = function (THREE, { spec }) {
     const group = new THREE.Group();
     if (spec.style === "lowpoly") { group.add(lowpoly(THREE)); return { group }; }
-    const b = BUILD[spec.style](WHO[spec.who] || WHO.host), v = new Vox(), xs = b.cells.map((c) => c[0]), zs = b.cells.map((c) => c[2]);
-    for (const [x, y, z, c] of b.cells) v.set(x, y, z, c);
-    const mesh = v.mesh(THREE, b.V, b.basic ? { material: new THREE.MeshBasicMaterial({ color: 0xffffff }) } : {});
-    const inner = new THREE.Group(); inner.add(mesh);
-    inner.position.set(-((Math.min(...xs) + Math.max(...xs) + 1) / 2) * b.V, 0, -((Math.min(...zs) + Math.max(...zs) + 1) / 2) * b.V);
+    const b = BUILD[spec.style](WHO[spec.who] || WHO.host, spec.pose), xs = b.cells.map((c) => c[0]), zs = b.cells.map((c) => c[2]);
+    const vox = (cells) => { const v = new Vox(); for (const [x, y, z, c] of cells) v.set(x, y, z, c); return v.mesh(THREE, b.V, b.basic ? { material: new THREE.MeshBasicMaterial({ color: 0xffffff }) } : {}); };
+    const inner = new THREE.Group(), [cx, cz] = b.centre || [(Math.min(...xs) + Math.max(...xs) + 1) / 2, (Math.min(...zs) + Math.max(...zs) + 1) / 2];
+    inner.position.set(-cx * b.V, 0, -cz * b.V);
+    let top = inner;
+    if (b.head) {                                                           // a posed host: the head on its own pivot at the neck (`nod` bows it, `turn` turns it)
+      inner.add(vox(spec.flip ? b.body.map(([x, y, z, c]) => [-1 - x, y, z, c]) : b.body));   // flip: the other hand (his head stays as he drew it)
+      const nod = spec.nod ?? b.nod, turn = spec.turn ?? b.turn, [nx, ny, nz] = b.head.neck, piv = new THREE.Group(), hold = new THREE.Group();
+      piv.position.set(nx * b.V, (ny + Math.abs(nod) * 2.2) * b.V, nz * b.V); piv.rotation.set(nod, -turn, 0, "YXZ");   // a bowed head lifts a little, so the beard clears the collar (as in his lessons)
+      hold.position.set(-nx * b.V, -ny * b.V, -nz * b.V); hold.add(vox(b.head.cells)); piv.add(hold); inner.add(piv); top = hold;
+    } else inner.add(vox(b.cells));
     for (const [x, y, z, k] of b.shine || []) {                             // his white eye shine (k: how many blocks wide the eye is)
       const m = new THREE.Mesh(new THREE.BoxGeometry(b.V * 0.36 * k, b.V * 0.36 * k, b.V * 0.06), new THREE.MeshBasicMaterial({ color: "#ffffff" }));
-      m.position.set((x + 0.72 * k) * b.V, (y + 0.72 * k) * b.V, (z + 1.02) * b.V); inner.add(m);
+      m.position.set((x + 0.72 * k) * b.V, (y + 0.72 * k) * b.V, (z + 1.02) * b.V); top.add(m);
     }
     if (b.basic) { const l = new THREE.PointLight("#ffe9c0", 0.35, 1.6, 2); l.position.set(0, 0.7, 0.25); group.add(l); }
     group.add(inner);
     return { group };
   };
-  root.TallStyles = { BUILD, C, WHO };
+  root.TallStyles = { BUILD, C, WHO, HOST_POSES, hostPose };
 
   // The gallery with a row of marks (l0 … l6) to compare them, and one spot (solo) to look at each alone.
   if (SETS.gallery) SETS["gallery-lineup"] = function (THREE, scene, opts) {
@@ -314,7 +418,7 @@
   // The soft-edged pool is aimed at heads and chests, so legs and the room fade out. A faint warm bounce from the floor
   // keeps the dark side's shape. `keep` is how much of the room's own light stays.
   function drama(THREE, scene, { keep = 0.13, from, at, power = 1.6, angle = 0.5, bounce, dark = "#0a0706" }) {
-    scene.traverse((o) => { if (o.isLight) o.intensity *= o.isPointLight ? 0.7 : keep; });
+    scene.traverse((o) => { if (o.isLight) { o.intensity *= o.isPointLight ? 0.7 : keep; o.castShadow = false; } });   // only the key casts shadows: two spot shadows in one room came out mixed up
     scene.background = new THREE.Color(dark); scene.fog = new THREE.Fog(dark, 7, 18);
     const key = new THREE.SpotLight("#ffe0b4", power, 16, angle, 0.8, 1.0);
     key.position.set(...from); key.target.position.set(...at);
@@ -334,4 +438,13 @@
     drama(THREE, scene, { keep: 0.16, from: [-3.4, 4.2, 1.2], at: [0.1, 1.05, -2.1], power: opts.power ?? 1.85, angle: 0.4, bounce: [0.7, 0.5, -0.9] });
     return base;
   };
+  // Rooms for the pose pictures: the same two rooms, but the lesson says where the light comes from
+  // (`key: { from, at, power, angle, keep, bounce }`) and adds its own `marks` and `shots`.
+  const posed = (room, light) => function (THREE, scene, opts) {
+    const base = SETS[room](THREE, scene, opts);
+    drama(THREE, scene, { ...light, ...(opts.key || {}) });
+    return { ...base, marks: { ...base.marks, ...(opts.marks || {}) }, shots: { ...base.shots, ...(opts.shots || {}) } };
+  };
+  if (SETS["gallery-lineup"]) SETS["gallery-poses"] = posed("gallery-lineup", { keep: 0.2, from: [-3.3, 3.1, 0.8], at: [-0.75, 0.92, -0.65], power: 1.7, angle: 0.4, bounce: [0.5, 0.25, 0.7] });
+  if (SETS["church-lineup"]) SETS["church-poses"] = posed("church-lineup", { keep: 0.16, from: [-3.4, 4.2, 1.2], at: [0.1, 1.05, -2.1], power: 1.85, angle: 0.4, bounce: [0.7, 0.5, -0.9] });
 })(typeof window !== "undefined" ? window : globalThis);

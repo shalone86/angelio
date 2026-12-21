@@ -1,0 +1,71 @@
+# TRY-OUT ONLY, not a lesson (docs/wip/adult-look/): the host's poses (style 2) in the gallery and in his church, under
+# the Caravaggio light. Each picture has its own copy of the room, with its own light, marks and camera.
+title: Host poses
+slug: adult-mock-host-poses
+status: draft
+course: adult-mock
+number: 3
+kits: [adult-mock, latin, tall-styles]
+kicker: Try-out
+images:
+  prodigal: { file: images/prodigal.jpg, credit: "Rembrandt, The Return of the Prodigal Son (about 1668), Hermitage. Wikimedia Commons" }
+stage:
+  set: gallery-poses
+  key: { from: [2.6, 3.2, 1.4], at: [-0.6, 1.0, -1.7], power: 1.7, angle: 0.45, bounce: [-1.6, 0.3, 0.2] }
+  marks: { spot: { pos: [-0.75, 0, -1.8], face: 1.75 } }
+  shots: { see: { pos: [1.25, 1.05, 1.15], look: [-0.05, 0.98, -2.2] } }
+  props:
+    art: { kit: painting, mark: painting, image: prodigal, dim: 0.8 }
+    host: { kit: tall, style: double, pose: point-up, flip: true, mark: spot }
+  away:
+    sit:
+      set: gallery-poses
+      key: { from: [-2.2, 3.0, -1.6], at: [0.55, 0.8, 1.15], power: 1.7, angle: 0.4, bounce: [1.6, 0.3, 0.6] }
+      marks: { spot: { pos: [0.55, 0, 1.2], face: 3.1416 } }
+      shots: { see: { pos: [-0.9, 0.9, -0.5], look: [0.5, 0.62, 1.15] } }
+      props:
+        art-s: { kit: painting, mark: painting, image: prodigal, dim: 0.8 }
+        host-s: { kit: tall, style: double, pose: sit, mark: spot }
+    walk:
+      set: gallery-poses
+      key: { from: [2.8, 3.2, 1.6], at: [-0.3, 0.9, -1.2], power: 1.7, angle: 0.45, bounce: [-1.6, 0.3, 0.4] }
+      marks: { spot: { pos: [-0.5, 0, -1.2], face: 1.2 } }
+      shots: { see: { pos: [0.35, 0.9, 1.5], look: [-0.3, 0.72, -1.2] } }
+      props:
+        art-w: { kit: painting, mark: painting, image: prodigal, dim: 0.8 }
+        host-w: { kit: tall, style: double, pose: walk-1, mark: spot }
+    kneel:
+      set: church-poses
+      key: { from: [-2.8, 3.8, -3.2], at: [0, 0.7, -1.2], power: 1.85, angle: 0.4, keep: 0.1, bounce: [0.8, 0.3, -0.4] }
+      marks: { spot: { pos: [0, 0, -1.15], face: 3.1416 } }
+      shots: { see: { pos: [-1.75, 0.95, -2.35], look: [-0.05, 0.58, -1.15] } }
+      props:
+        host-k: { kit: tall, style: double, pose: kneel, mark: spot }
+    pray:
+      set: church-poses
+      key: { from: [-1.3, 3.0, 5.0], at: [-2.6, 0.9, 3.25], power: 1.85, angle: 0.45, keep: 0.1, bounce: [-2.2, 0.3, 2.6] }
+      marks: { spot: { pos: [-2.6, 0, 3.15], face: 0.15 } }
+      shots: { see: { pos: [-0.9, 1.2, 4.35], look: [-2.45, 0.8, 3.3] } }
+      props:
+        host-p: { kit: tall, style: double, pose: pray, mark: spot }
+sections:
+  - id: point
+    hold: 3
+    cues:
+      - { at: 0.05, camera: see, card: none }
+  - id: sit
+    hold: 3
+    cues:
+      - { at: 0.05, go: sit, camera: see, card: none }
+  - id: walk
+    hold: 3
+    cues:
+      - { at: 0.05, go: walk, camera: see, card: none }
+  - id: kneel
+    hold: 3
+    cues:
+      - { at: 0.05, go: kneel, camera: see, card: none }
+  - id: pray
+    hold: 3
+    cues:
+      - { at: 0.05, go: pray, camera: see, card: none }
