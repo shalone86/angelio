@@ -4,6 +4,7 @@
 import { HYMNS, notesOf, wordsOf, syllables, versesOf, languagesOf, LANG_NAMES } from "./hymns.js";
 import { colorOf, nameOf, staffPos } from "./notes.js";
 import * as A from "./audio.js";
+import { sungFor, clipTime, voicesFor, loadSung, VOICE_LABELS } from "./sung.js";
 
 const ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ESC[c]);
@@ -185,9 +186,9 @@ export function mountSongbook(app, hymnId = "") {
   const next = list[(idx + 1) % list.length];
 
   let speedId = "easy";
-  let voice = hymn.eastern ? "choir" : "bells";
   const langs = languagesOf(hymn);
   let lang = langs[0];
+  let voice = voicesFor(hymn, lang)[0]; // a real voice when the hymn has been recorded, else the choir or the bells
   const myLooks = looksFor(hymn), book = bookShift(hymn);
   const moved = () => (look === "book" && book ? book : null); // "As in the book": notes and sound move to the printed key
   let look = savedLook(hymn); // how the notes are drawn (LOOKS): colors unless the child picked another
@@ -232,7 +233,7 @@ export function mountSongbook(app, hymnId = "") {
         <div class="sing-pills" role="group" aria-label="Speed">
           ${SPEEDS.map((s) => `<button type="button" class="sing-pill${s.id === speedId ? " on" : ""}" data-speed="${s.id}">${s.label}</button>`).join("")}
         </div>
-        <button type="button" class="sing-pill" data-voice-mode>${voice === "choir" ? "🎶 Choir" : "🔔 Bells"}</button>
+        <button type="button" class="sing-pill" data-voice-mode>${VOICE_LABELS[voice]}</button>
         <button type="button" class="sing-pill" data-look aria-label="How the notes look"></button>
         ${langs.length > 1 ? `<div class="sing-pills" role="group" aria-label="Language">
           ${langs.map((l) => `<button type="button" class="sing-pill${l === lang ? " on" : ""}" data-lang="${l}">${esc(LANG_NAMES[l] ?? l)}</button>`).join("")}
@@ -364,7 +365,28 @@ export function mountSongbook(app, hymnId = "") {
     for (const rw of ribbonWordEls) rw.el.classList.toggle("on", rw.key === activeKey || rw.key === activeNote);
   };
 
+  // The real voice: one recording of the whole hymn, kept in step with the ribbon (sung.js clipTime).
+  let clip = null, clipSrc = "", clipJump = 0;
+  const stopClip = () => { try { clip?.pause(); } catch { /* nothing playing */ } };
+  const syncClip = () => {
+    const sung = voice === "sung" ? sungFor(hymn.id, lang) : null;
+    if (!sung || !playing) { stopClip(); return; }
+    if (clipSrc !== sung.src) { stopClip(); clip = new Audio(sung.src); clip.preload = "auto"; clipSrc = sung.src; }
+    const span = loopSpan();
+    if (span && curTime >= span.t1) { stopClip(); return; } // the breath before a repeated line starts again
+    const k = speedK(), want = clipTime(sung, curTime, k);
+    try {
+      clip.preservesPitch = true;
+      if (clip.playbackRate !== k) clip.playbackRate = k;
+      // Jump only when it has drifted, and not while a jump is still under way (a jump every frame would never play).
+      const t = performance.now();
+      if (Math.abs(clip.currentTime - want) > 0.15 && !clip.seeking && t - clipJump > 400) { clip.currentTime = want; clipJump = t; }
+      if (clip.paused) clip.play()?.catch?.(() => {});
+    } catch { /* the recording isn't ready yet: the next frame tries again */ }
+  };
+
   const scheduleNotes = () => {
+    if (voice === "sung") return; // the recording sings; no coded notes on top
     const horizon = curTime + 0.22;
     while (schedIdx < track.events.length && track.events[schedIdx].t0 <= horizon) {
       const ev = track.events[schedIdx++];
@@ -386,11 +408,13 @@ export function mountSongbook(app, hymnId = "") {
       playing = false;
       curTime = 0;
       schedIdx = 0;
+      stopClip();
       toggleBtn.textContent = "▶ Sing Along";
       paintFrame();
       return;
     }
     scheduleNotes();
+    syncClip();
     paintFrame();
     raf = requestAnimationFrame(step);
   };
@@ -413,9 +437,11 @@ export function mountSongbook(app, hymnId = "") {
       schedIdx = track.events.findIndex((e) => e.t0 >= curTime - 0.02);
       if (schedIdx < 0) schedIdx = track.events.length;
       toggleBtn.textContent = "⏸ Pause";
+      syncClip();
       raf = requestAnimationFrame(step);
     } else {
       cancelAnimationFrame(raf);
+      stopClip();
       toggleBtn.textContent = "▶ Sing Along";
     }
   };
@@ -465,8 +491,11 @@ export function mountSongbook(app, hymnId = "") {
     if (p && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pickLine(p); }
   });
   voiceBtn.addEventListener("click", () => {
-    voice = voice === "choir" ? "bells" : "choir";
-    voiceBtn.textContent = voice === "choir" ? "🎶 Choir" : "🔔 Bells";
+    const all = voicesFor(hymn, lang);
+    voice = all[(all.indexOf(voice) + 1) % all.length];
+    voiceBtn.textContent = VOICE_LABELS[voice];
+    if (playing) seek(curTime); // the other voice takes over from this spot
+    syncClip();
   });
   const paintLook = () => {
     lookBtn.textContent = (LOOKS.find((l) => l.id === look) ?? LOOKS[0]).label;
@@ -490,6 +519,8 @@ export function mountSongbook(app, hymnId = "") {
     if (b.dataset.lang === lang) return;
     setPlaying(false);
     lang = b.dataset.lang;
+    if (!voicesFor(hymn, lang).includes(voice) || sungFor(hymn.id, lang)) voice = voicesFor(hymn, lang)[0];
+    voiceBtn.textContent = VOICE_LABELS[voice];
     loopLine = -1;
     app.querySelectorAll("[data-lang]").forEach((x) => x.classList.toggle("on", x === b));
     track = buildTrack(hymn, speedK(), lang);
@@ -503,6 +534,12 @@ export function mountSongbook(app, hymnId = "") {
   buildLyrics();
   buildLane();
   paintFrame();
+  // His recordings come from the Studio's list: once it answers, a hymn he has sung opens on his voice.
+  loadSung().then(() => {
+    if (!alive || playing || voice === "sung" || !sungFor(hymn.id, lang)) return;
+    voice = "sung";
+    voiceBtn.textContent = VOICE_LABELS[voice];
+  });
 
   return () => { alive = false; setPlaying(false); cancelAnimationFrame(raf); };
 }

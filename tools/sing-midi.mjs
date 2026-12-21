@@ -1,6 +1,6 @@
 // Writes one hymn's verse 1 as a MIDI file with the words on the notes, for trying a singing voice on it
 // (docs/wip/sing-shelf.md). Singing programs open such a file and sing it.
-//   node tools/sing-midi.mjs holy-full out.mid [--hold=-] [--openutau]
+//   node tools/sing-midi.mjs holy-full out.mid [--hold=-] [--openutau] [--octave=-1]
 // The tune sounds in the key its source prints (key in hymns.js), or in C when none is recorded.
 // --hold: what to write on a note that holds the syllable before ("_" in hymns.js). Programs differ: "-" or "+".
 // --openutau: words the way OpenUtau's phonemizers read them: the whole word on its first note, "+" on each note that
@@ -23,7 +23,9 @@ function tonicOf(key = "C") {
   if (pc > 6) pc -= 12;
   return 60 + pc;
 }
-const tonic = tonicOf(hymn.key);
+// --octave=-1: the whole tune an octave lower, for a low voice.
+const octave = Number((flags.find((f) => f.startsWith("--octave=")) ?? "--octave=0").slice(9)) || 0;
+const tonic = tonicOf(hymn.key) + 12 * octave;
 const TICKS = 480;
 
 /** A MIDI variable-length number. */

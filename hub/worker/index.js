@@ -36,7 +36,7 @@ import { normalizeCode, newCode, codeStatus, day, month } from "./codes.js";
 import { stripeApi } from "./stripe.js";
 import { moveApi } from "./move.js";
 import { syncApi, cleanupSync } from "./sync.js";
-import { studioApi, backupToGitHub, READING_LIVE, FLUENCY_LIVE, ART_LIVE, CANDLES_LAYOUT, DIORAMA_SCENES, voxKey } from "./studio.js";
+import { studioApi, backupToGitHub, READING_LIVE, FLUENCY_LIVE, ART_LIVE, CANDLES_LAYOUT, DIORAMA_SCENES, voxKey, HYMNS_SUNG, hymnAudioKey, hymnId, hymnLang } from "./studio.js";
 import { artSlug } from "../public/js/art-content.js";
 import { PUBLISHED_VARIATIONS, PUBLISHED_VERSION } from "../public/js/published-variations.js";
 import { voiceSet, publicClips, isPrivate, putClip, deleteClip, voiceLinkApi, voicesAdminApi } from "./voices.js";
@@ -198,6 +198,25 @@ async function api(request, url, env) {
   if (route === "GET /api/candles/layout") {
     const obj = env.WATCH_MEDIA ? await env.WATCH_MEDIA.get(CANDLES_LAYOUT) : null;
     return new Response(obj ? obj.body : "{}", { headers: { "content-type": "application/json", "cache-control": "public, max-age=20", "access-control-allow-origin": "*" } });
+  }
+  // Hymns sung by a real voice (recorded on the Studio's Hymns page): the list, and each recording. Bell Tower's Songbook
+  // plays them. Range requests are answered, so a player can jump to the middle of a hymn.
+  if (route === "GET /api/hymns/sung") {
+    const obj = env.WATCH_MEDIA ? await env.WATCH_MEDIA.get(HYMNS_SUNG) : null;
+    return new Response(obj ? obj.body : "{}", { headers: { "content-type": "application/json", "cache-control": "public, max-age=20", "access-control-allow-origin": "*" } });
+  }
+  if (route === "GET /api/hymns/audio") {
+    const id = hymnId(url.searchParams.get("id")), lang = hymnLang(url.searchParams.get("lang"));
+    const range = request.headers.get("range");
+    const obj = id && lang && env.WATCH_MEDIA ? await env.WATCH_MEDIA.get(hymnAudioKey(id, lang), range ? { range: request.headers } : {}) : null;
+    if (!obj) return json({ error: "no such recording" }, 404);
+    // ?v= names one saved take, so it can be kept a long time; a new take gets a new address.
+    const h = { "content-type": "audio/wav", "accept-ranges": "bytes", "cache-control": url.searchParams.get("v") ? "public, max-age=31536000, immutable" : "public, max-age=60", "access-control-allow-origin": "*" };
+    if (range && obj.range && obj.size != null) {
+      const r = obj.range, offset = r.offset ?? (r.suffix != null ? obj.size - r.suffix : 0), length = r.length ?? obj.size - offset;
+      return new Response(obj.body, { status: 206, headers: { ...h, "content-range": `bytes ${offset}-${offset + length - 1}/${obj.size}`, "content-length": String(length) } });
+    }
+    return new Response(obj.body, { headers: obj.size != null ? { ...h, "content-length": String(obj.size) } : h });
   }
   // Custom Voxel Diorama scenes created in Angelio Studio (/studio/diorama/)
   if (route === "GET /api/diorama/scenes") {

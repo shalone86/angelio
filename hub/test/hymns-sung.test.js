@@ -1,0 +1,60 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import worker from "../worker/index.js";
+import { cleanSung } from "../worker/studio.js";
+
+const files = new Map();
+const r2 = {
+  async get(k) {
+    const f = files.get(k);
+    if (f == null) return null;
+    const bytes = typeof f === "string" ? new TextEncoder().encode(f) : f;
+    return { body: bytes, size: bytes.length, text: async () => new TextDecoder().decode(bytes), json: async () => JSON.parse(new TextDecoder().decode(bytes)), arrayBuffer: async () => bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) };
+  },
+  async put(k, v) { files.set(k, typeof v === "string" ? v : new Uint8Array(v.buffer ?? v)); },
+  async delete(k) { files.delete(k); },
+};
+const env = { ADMIN_KEY: "secret", WATCH_MEDIA: r2, CODES: { get: async () => null }, ASSETS: { fetch: async () => new Response("hub") } };
+const admin = (path, init = {}, key = "secret") => worker.fetch(new Request(`https://angelio.org/api/admin/studio${path}`, { ...init, headers: { "x-admin-key": key, ...(init.headers ?? {}) } }), env);
+const wav = (n = 100) => { const b = new Uint8Array(44 + n); b.set(new TextEncoder().encode("RIFF"), 0); b.set(new TextEncoder().encode("WAVE"), 8); return b; };
+const pub = (path) => worker.fetch(new Request(`https://angelio.org${path}`), env);
+
+test("the list of recordings keeps only hymns, languages and numbers that make sense", () => {
+  assert.deepEqual(cleanSung({ "holy-full": { en: { lead: "2.8571", saved: "2026-12-21T00:00:00Z", bytes: 10.4, extra: 1 }, EN: { saved: "x" } }, "Bad Id": { en: { saved: "x" } }, x: { en: { lead: 1 } } }),
+    { "holy-full": { en: { lead: 2.857, saved: "2026-12-21T00:00:00Z", bytes: 10 } } });
+  assert.deepEqual(cleanSung(null), {});
+  assert.equal(cleanSung({ a: { en: { lead: -5, saved: "s" } } }).a.en.lead, 0);
+});
+
+test("a hymn recording: saved with the admin key, heard by anyone, the old take kept", async () => {
+  assert.equal((await admin("/hymns/audio?id=holy-full&lang=en&lead=2.86", { method: "POST", body: wav() }, "wrong")).status, 401);
+  assert.deepEqual(await (await pub("/api/hymns/sung")).json(), {});
+  assert.equal((await pub("/api/hymns/audio?id=holy-full&lang=en")).status, 404);
+  assert.equal((await admin("/hymns/audio?id=holy-full&lang=en", { method: "POST", body: new Uint8Array(80) })).status, 400); // not a WAV
+  assert.equal((await admin("/hymns/audio?id=Bad!&lang=en", { method: "POST", body: wav() })).status, 400);
+
+  const saved = await (await admin("/hymns/audio?id=holy-full&lang=en&lead=2.86", { method: "POST", body: wav(100) })).json();
+  assert.equal(saved.sung["holy-full"].en.lead, 2.86);
+  assert.equal(saved.sung["holy-full"].en.bytes, 144);
+  const list = await pub("/api/hymns/sung");
+  assert.equal(list.headers.get("access-control-allow-origin"), "*");
+  assert.equal((await list.json())["holy-full"].en.lead, 2.86);
+  const audio = await pub("/api/hymns/audio?id=holy-full&lang=en&v=1");
+  assert.equal(audio.headers.get("content-type"), "audio/wav");
+  assert.equal(audio.headers.get("accept-ranges"), "bytes");
+  assert.equal((await audio.arrayBuffer()).byteLength, 144);
+
+  await admin("/hymns/audio?id=holy-full&lang=en&lead=3", { method: "POST", body: wav(200) }); // a new take
+  assert.ok([...files.keys()].some((k) => k.startsWith("content/hymns/history/holy-full-en-")));
+  assert.equal((await (await admin("/hymns")).json()).sung["holy-full"].en.bytes, 244);
+});
+
+test("a hymn recording: its timing can be nudged, and it can be taken down", async () => {
+  const nudged = await (await admin("/hymns/lead", { method: "POST", body: JSON.stringify({ id: "holy-full", lang: "en", lead: 2.95 }) })).json();
+  assert.equal(nudged.sung["holy-full"].en.lead, 2.95);
+  assert.equal((await admin("/hymns/lead", { method: "POST", body: JSON.stringify({ id: "nope", lang: "en", lead: 1 }) })).status, 404);
+  const gone = await (await admin("/hymns/remove", { method: "POST", body: JSON.stringify({ id: "holy-full", lang: "en" }) })).json();
+  assert.deepEqual(gone.sung, {});
+  assert.equal((await pub("/api/hymns/audio?id=holy-full&lang=en")).status, 404);
+  assert.deepEqual(await (await pub("/api/hymns/sung")).json(), {});
+});

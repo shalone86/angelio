@@ -2,7 +2,7 @@
 
 **Status (Dec 21, 2026):** "Repeat a line" is live in Bell Tower's Songbook (PR 58). Hymns in Watch & Sing are built on branch
 `claude/fervent-hawking-nq55l8` (not merged, not live): a **Hymn of the day** card and a **Hymns** row below Songs.
-**Next step:** he listens to the first AI-sung clip (`docs/wip/sing-tryout/holy-verse1-chiaki.m4a`) and says whether the voice is good enough.
+**Next step:** deploy the branch (hub and Bell Tower), then he records Holy, Holy, Holy at angelio.org/studio/hymns/ and says how the timing and the sound are (see "Recording a hymn" below).
 
 | Hymn of the day | Hymns row, below Songs | Repeat a line (live) |
 |---|---|---|
@@ -48,8 +48,56 @@ One button in the sing-along steps through them and remembers the last:
   Audio, Mixdown To Wav File. Nothing tuned: default settings. He hasn't heard it yet. A speech-to-text model got about
   half the words from it (it heard "Holy, holy, holy", "in the morning our song shall", "mighty God", "blessed"; it missed
   "Lord God Almighty", "rise to Thee", "merciful", "three Persons", "Trinity"): such models do badly on singing, so his ear decides.
+  **More voices, Dec 21 (he asked):** five more clips in `docs/wip/sing-tryout/`, same verse, default settings.
+  - `holy-verse1-lem.m4a`, `-lem-phascogale.m4a`, `-lem-quoll.m4a`: the free Lem voice (DS 2.5, wik-wav.neocities.org), a low
+    voice in three colours, sung an octave lower (D3 to D4). Terms, read Dec 21: free, hymns allowed, the voice must be named
+    "Lem", no NFT or crypto. It needs the OpenVPI vocoder (installed in `~/Library/OpenUtau/Dependencies`). Quieter than CHiAKi.
+  - `holy-verse1-chiaki-boy.m4a`, `-chiaki-boy-deep.m4a`: CHiAKi with the gender curve at +42 and +100 (her boy voices).
+  - The speech-to-text model got nearly every word from the three Lem clips (all but "merciful and mighty"), about half
+    from CHiAKi and her light boy voice, and little from the deep boy voice. A weak signal; his ear decides.
+  - **His verdict, Dec 21: not good enough.** "A large accent that is super distracting", and "straight up robots. My kids
+    wouldn't care, but parents would." He's thinking of recording it himself. So: no free OpenUtau voice (CHiAKi, Lem) on the
+    site. Not tried: paid voices made from native English singers.
+  - How: each clip has a `.ustx` project beside it (made from `holy-verse1-lem.ustx` by changing the singer, the octave, the
+    `genc` curve or the `clr` voice colour). In OpenUtau: File, Open; File, Export Audio, Mixdown To Wav File.
   Before using a voice: read its terms for use in a free app. Slavonic: try AI too; real voices only if it says the words wrong. Bell Tower's "no AI voices" line is gone
   (his rule, Dec 21: AI wherever it does the job, no notes about AI on the site; see CLAUDE.md).
+
+## Stand-in until he records: the tune on "la" or "doo" (his idea, Dec 21): no
+
+Tried on Holy, Holy, Holy verse 1 with CHiAKi and Lem (`docs/wip/sing-tryout/holy-verse1-{chiaki,lem}-{la,doo}.m4a`).
+**His verdict (Dec 21): "there's a strong accent for some reason, even on la and doo. So just keep the choir for now."**
+So no AI voice sings in the Songbook; hymns keep the coded choir and bells until he records them.
+
+## Recording a hymn: the Studio's Hymns page (his ask, Dec 21: "in the angelio studio leave me a section where I can record the hymns")
+
+**angelio.org/studio/hymns/** (`hub/public/studio/hymns/`). Built on the branch, not live; he hasn't recorded anything yet.
+
+- **What he does:** picks a hymn (and its language), puts on headphones, presses Record: four clicks, then the tune,
+  and he sings every verse in one take while the words light up line by line. Then Listen (with the tune under it),
+  "Voice earlier / later" in 30 ms steps if they aren't together, and Save. "Take it down" removes a recording.
+  Options: the tune on or off, a click on the beat, the tune an octave lower. A hymn he has sung shows 🎤 in the list.
+- **Recorded somewhere else (Logic):** "Download the guide", sing to it from bar 1, bounce the voice alone,
+  "Bring in a recording".
+- **Where it goes:** the Studio holds the master, like its other content: R2 `content/hymns/audio/<id>-<lang>.wav`
+  (one channel, 32 kHz, cut to the hymn, evened out) and the list `content/hymns/sung.json`
+  ({ id: { lang: { lead, saved, bytes } } }; lead = seconds before the first note). A replaced or removed take is kept in
+  `content/hymns/history/`. Anyone may read `/api/hymns/sung` and `/api/hymns/audio?id=&lang=` (answers Range requests).
+- **In the Songbook:** `js/sung.js` asks for the list once (`loadSung`); a hymn with a recording opens on 🎤 Voice, and
+  the button steps Voice, Bells, Choir. The recording keeps step with the ribbon at Slow, Easy and Normal (it plays
+  slower at the same pitch) and with "repeat a line". No sw.js change is needed when he saves a recording.
+- **Code:** `take.js` (what the guide plays, cutting a take, the WAV; tested in `hub/test/hymns-take.test.js`),
+  `rec-worklet.js` (the microphone, timed on the same clock as the guide), `hymns.js` (the page), routes in
+  `hub/worker/studio.js` and `hub/worker/index.js` (`hub/test/hymns-sung.test.js`).
+- **Doesn't yet:** back the recordings up to GitHub with the nightly Studio backup (they are only in R2 and its history
+  folder); save them for Trip mode's offline download; move to another key with "As in the book" (the recording is in
+  the printed key); make the file smaller than WAV (about 3.8 MB a minute).
+- **Checked Dec 21** in a browser against the real hub worker code with a stand-in microphone (a steady tone): record,
+  listen, nudge, save, the Songbook picking 🎤 Voice and fetching the recording, reload, save the timing, take down,
+  download the guide, bring in a file. **Not checked:** a real microphone and a real voice, how close the automatic
+  timing lands on his Mac or iPad (Bluetooth headphones add delay; wired is safer), Safari.
+- **Older path, still works:** `node tools/sing-guide.mjs <id> guide.wav` and `node tools/sung-add.mjs <id> take.wav`
+  ship a recording inside the app (`SUNG` in `js/sung.js`) instead of the Studio. The Studio's recording wins.
 
 ## Why
 
