@@ -87,6 +87,14 @@
   3. The moment a new character, prop or place exists, in the same commit: put it on his Drawings checklist
      (`hub/public/js/art-content.js`) with a downloadable .vox (3D lesson props: a `.vox()` builder and an entry in
      `tools/lesson3d-props.mjs`), let his upload with that slug win, and run `node tools/asset-list.mjs`. No exceptions.
+- **Houses and buildings (his rules, Dec 21, 2026):** use the town houses (`hub/public/studio/lesson3d/town-house-*.vox`,
+  made by `tools/town-houses.mjs`; `town-house-twin-chimney` is the one he finished himself and is the pattern). In a 3D
+  lesson: `{ kit: model, model: town-house-cottage, mark: … }` (kit `town`; `colors:` recolors, `lit: true` for night).
+  Need another house? Add a spec to that tool, don't draw one from boxes. Any building must follow his: walls two voxels
+  thick and speckled, windows cut into the wall with real glass set one voxel back (no drawn frames, glass on every
+  side, always glass whatever the colors), doors set in and at least 8 voxels wide and 9 tall (his people's widest head
+  is 8, his people are 8 tall; someone in a tall hat bends down), hollow with a floor, and a little furniture inside.
+  Colors are free: his are stand-ins. He rarely uploads replacements now, so what a chat makes must be finished.
 - **Search before you make one:** every character and prop and where it's used is in `docs/characters-and-props.md`
   (also the Studio's 🔎 Characters & props page, angelio.org/studio/assets/, and a Lesson Studio tab). Reuse what's there
   instead of making a second copy. After adding or changing one, run `node tools/asset-list.mjs` (`npm test` fails until you do).

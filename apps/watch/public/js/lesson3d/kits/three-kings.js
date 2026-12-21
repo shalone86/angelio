@@ -3,7 +3,7 @@
 //   SETS["kings-corner"]     the Epiphany prayer corner (kits/epiphany.js) with a place for the king cake on the table.
 //                            Extra mark: cake. Extra shot: cake.
 //   SETS["kings-street"]     a town street on the evening of January 5: his houses along the back (marks h1..h5, for
-//                            `{ kit: model, model: town-house-… }`), strings of lights, the
+//                            `{ kit: model, model: town-house-… }` from kits/town.js), strings of lights, the
 //                            crowd at the front. Marks: k1..k3 (the kings, middle of the street), k1-in..k3-in (off to the
 //                            right, where they come from), c1..c4 (children watching, at the front), sweets (the
 //                            street's middle). Shots: wide, parade, crowd.
@@ -82,9 +82,9 @@
         "k1-in": { pos: [5.4, 0, -1.6], face: -Math.PI / 2 }, "k2-in": { pos: [6.7, 0, -1.9], face: -Math.PI / 2 }, "k3-in": { pos: [8.0, 0, -1.6], face: -Math.PI / 2 },
         c1: { pos: [-3.0, 0.16, 1.7], face: Math.PI - 0.5 }, c2: { pos: [-2.1, 0.16, 2.0], face: Math.PI - 0.4 }, c3: { pos: [2.1, 0.16, 1.9], face: Math.PI + 0.4 }, c4: { pos: [3.0, 0.16, 1.7], face: Math.PI + 0.5 },
         sweets: { pos: [0, 0, 0.4] },
-        h1: { pos: [-7.4, 0, -5.7], face: 0 }, h2: { pos: [-3.4, 0, -5.7], face: 0 }, h3: { pos: [0.4, 0, -5.7], face: 0 },
-        h4: { pos: [4.2, 0, -5.7], face: 0 }, h5: { pos: [8.2, 0, -5.7], face: 0 },
-        door: { pos: [0.925, 0, -4.62], face: 0 },   // over the door of the house on h3 (his narrow house: its door is 3.5 voxels right of the middle)
+        h1: { pos: [-7.55, 0, -5.7], face: 0 }, h2: { pos: [-3.65, 0, -5.7], face: 0 }, h3: { pos: [0.4, 0, -5.7], face: 0 },
+        h4: { pos: [4.45, 0, -5.7], face: 0 }, h5: { pos: [9.1, 0, -5.7], face: 0 },
+        door: { pos: [0.85, 0, -4.63], face: 0 },   // over the door of the house on h3 (town-house-narrow-box: its door is 3 voxels right of the middle)
         s1: { pos: [-0.15, 0, -3.3], face: Math.PI - 0.3 }, s2: { pos: [0.55, 0, -3.05], face: Math.PI }, s3: { pos: [1.3, 0, -3.15], face: Math.PI + 0.25 },
         star: { pos: [-0.65, 0, -3.25], face: 0.2 },
         host: { pos: [1.85, 0, -4.3], face: -2.5 },
@@ -97,7 +97,7 @@
         crowd: { pos: [0.3, 1.3, -0.3], look: [-2.6, 0.75, 1.9] },
         door: { pos: [0.7, 1.6, 0.6], look: [0.8, 1.1, -4.2] },
         singers: { pos: [-1.4, 1.2, -0.8], look: [0.6, 0.85, -3.6] },
-        lintel: { pos: [0.9, 1.9, -2.6], look: [0.92, 1.4, -4.6] },
+        lintel: { pos: [0.85, 1.9, -2.4], look: [0.85, 1.45, -4.6] },
       },
       tick(t, idle) { if (night) lights.forEach((m, i) => { m.visible = Math.sin(idle * 2.2 + i * 1.7) > -0.85; }); },
     };
@@ -235,11 +235,4 @@
     } } } };
   };
   PROPS["kings-sweets"].vox = () => { const v = new Vox(); SWEETS.forEach((c, i) => sweetVox(c).m.forEach(([x, y, z, cc]) => v.set(x + (i % 3) * 7, y, z + Math.floor(i / 3) * 5, cc))); return v; };
-  // ───────── any of his models as scenery (`{ kit: model, model: <slug> }`: scripts/three.mjs loads its voxels) ─────────
-  // Drawn at his people's scale (0.15 m a voxel: his people are 8 tall), standing on the mark, facing +z.
-  PROPS.model = function (THREE, { spec }) {
-    const group = new THREE.Group(), cells = spec?.cells || [];
-    if (cells.length) { const v = new Vox(), lo = Math.min(...cells.map((c) => c[1])); cells.forEach(([x, y, z, c]) => v.set(x, y - lo, z, c)); group.add(v.mesh(THREE, 0.15)); }
-    return { group };
-  };
 })(typeof window !== "undefined" ? window : globalThis);

@@ -799,6 +799,21 @@ export const CHECKLISTS = [
     ],
   },
   {
+    id: "town-houses", title: "Town houses", game: "3D lessons and games",
+    note: "Houses for any street, in the style of the one you finished. Made by tools/town-houses.mjs; a lesson places one with { kit: model, model: town-house-cottage } and can give it any colors (the windows stay glass).",
+    items: [
+      { slug: "town-house-twin-chimney", label: "Town house: twin chimney (yours, the pattern)", size: [26, 25], download: "lesson3d:town-house-twin-chimney", note: "The one you finished yourself. Every other town house follows it: thick speckled walls, windows set in with real glass, the door set in, a hollow room." },
+      { slug: "town-house-narrow-box", label: "Town house: narrow house", size: [24, 27], download: "lesson3d:town-house-narrow-box", note: "His narrow house, finished: one tall room with a lower side part. Door 8 wide and 9 tall; glass windows on every side; a table, lamp and chairs inside." },
+      { slug: "town-house-tri-wing", label: "Town house: house with three parts", size: [34, 28], download: "lesson3d:town-house-tri-wing", note: "His three-part house, finished: a tall middle with the door and a low part on each side. Door 8 wide and 9 tall; glass windows on every side; a table, lamp and chairs inside." },
+      { slug: "town-house-stacked-annex", label: "Town house: two-floor house with a side room", size: [26, 32], download: "lesson3d:town-house-stacked-annex", note: "His stacked house, finished: two floors with a roof band between them, and a small side room. Door 8 wide and 9 tall; glass windows on every side; a table, lamp and chairs inside." },
+      { slug: "town-house-cottage", label: "Town house: cottage", size: [22, 21], download: "lesson3d:town-house-cottage", note: "New: a small one-room cottage with a chimney. Door 8 wide and 9 tall; glass windows on every side; a table, lamp and chairs inside." },
+      { slug: "town-house-long", label: "Town house: long house", size: [32, 21], download: "lesson3d:town-house-long", note: "New: a long, low house with a chimney at each end. Door 8 wide and 9 tall; glass windows on every side; a table, lamp and chairs inside." },
+      { slug: "town-house-tall", label: "Town house: tall town house", size: [20, 44], download: "lesson3d:town-house-tall", note: "New: a narrow house three floors high, for a busy street. Door 8 wide and 9 tall; glass windows on every side; a table, lamp and chairs inside." },
+      { slug: "town-house-corner", label: "Town house: corner house", size: [32, 20], download: "lesson3d:town-house-corner", note: "New: an L-shaped house; the front room steps forward, the door is in the part set back. Door 8 wide and 9 tall; glass windows on every side; a table, lamp and chairs inside." },
+      { slug: "town-house-shop", label: "Town house: shop", size: [28, 33], download: "lesson3d:town-house-shop", note: "New: a shop with a wide front window and a flat upstairs. In his stand-in colors. Door 8 wide and 9 tall; glass windows on every side; a table, lamp and chairs inside." },
+    ],
+  },
+  {
     id: "garden-styles", title: "Garden Givers: garden styles", game: "Garden Givers",
     note: "The 19 garden styles you unlock. Each has scenery the game builds from plain blocks, and a hat or outfit it adds onto your Monk: both download here, to redraw in MagicaVoxel. The game does not use uploads for these yet; they are for you to review.",
     items: [
