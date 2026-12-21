@@ -693,7 +693,7 @@ lesson wants it and uses a stand-in until it's made.
 - `woman-walk`: Woman, walking (his voxel model; Bell Tower, Candle Rack, Garden Givers, Lesson: Married Priests (byzantine-rite-for-kids), Procession!, Saints Match, Voxel Diorama)
 - `zechariah-idle`: Zechariah (voxel variation; not used yet)
 
-## Animals (90)
+## Animals (92)
 
 - `bird-idle`: Crow, perched (built in code; Garden Givers)
 - `bird-walk`: Crow, flapping (built in code; Garden Givers)
@@ -759,7 +759,7 @@ lesson wants it and uses a stand-in until it's made.
 - `face-unicorn-2`: Kid face: White unicorn with a halo (SVG; Who's playing? (kid faces))
 - `face-unicorn-3`: Kid face: Purple unicorn with a bow (SVG; Who's playing? (kid faces))
 - `face-unicorn-4`: Kid face: Black unicorn with a crown (SVG; Who's playing? (kid faces))
-- `flock`: Flock (built in code; Lesson: Jesus' Life and Miracles (believe-3d), Lesson: What Is Christmas? (celebrate-3d), Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is a Jesse Tree? (celebrate-3d))
+- `flock`: Flock (built in code; Lesson: What Is Christmas? (celebrate-3d), Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is a Jesse Tree? (celebrate-3d))
 - `goat-idle`: Goat, standing (built in code; Monastery Porter)
 - `goat-walk`: Goat, walking (built in code; Monastery Porter)
 - `goose-a`: Grey goose (built in code; Monastery Porter, Procession!, Voxel Diorama)
@@ -769,6 +769,7 @@ lesson wants it and uses a stand-in until it's made.
 - `horse-idle`: Horse, standing (built in code; Monastery Porter)
 - `horse-walk`: Horse, walking (built in code; Monastery Porter)
 - `jordan-dove`: Jordan dove (built in code; not used yet)
+- `lost-sheep`: Lost sheep (built in code; Lesson: Jesus' Life and Miracles (believe-3d))
 - `ox`: Ox (built in code; Lesson: Is Christmas Really Jesus' Birthday? (celebrate-3d), Lesson: The Story of Salvation, from Adam to Jesus (believe-3d), Lesson: What Is Advent? (celebrate-3d), Lesson: What Is Christmas? (celebrate-3d), Lesson: What Is Epiphany? (celebrate-3d), Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is a Jesse Tree? (celebrate-3d), Lesson: What Is the Christmas Vigil? (celebrate-3d), Lesson: Why Did God Become Man? (believe-3d))
 - `pig-idle`: Pig, standing (built in code; Monastery Porter)
 - `pig-walk`: Pig, walking (built in code; Monastery Porter)
@@ -781,12 +782,13 @@ lesson wants it and uses a stand-in until it's made.
 - `rabbit-walk`: Rabbit, walking (built in code; Monastery Porter)
 - `raccoon-idle`: Night critter, standing (built in code; Garden Givers)
 - `raccoon-walk`: Night critter, prowling (built in code; Garden Givers)
+- `sheep-flock`: Sheep flock (built in code; Lesson: Jesus' Life and Miracles (believe-3d))
 - `sheep-idle`: Sheep, standing (built in code; Monastery Porter, Voxel Diorama)
 - `sheep-walk`: Sheep, walking (built in code; Monastery Porter)
 - `squirrel-idle`: Squirrel, sitting (built in code; Garden Givers)
 - `squirrel-walk`: Squirrel, scampering (built in code; Garden Givers)
 
-## Props (475)
+## Props (474)
 
 - `advent-wreath`: Advent wreath (built in code, SVG; Lesson: What Is Advent? (celebrate), Lesson: What Is Advent? (celebrate-3d), Monastery Porter, Regroup, Sticker World, Voxel Diorama)
 - `agnus-dei`: Lamb of God (SVG; Regroup, Sticker World)
@@ -1105,7 +1107,6 @@ lesson wants it and uses a stand-in until it's made.
 - `lesson-latin-window-side-chalice`: Latin church: side window (chalice) (3D kit name `latin-window-side-chalice`) (built in code; Watch & Sing 3D lessons)
 - `lesson-latin-window-side-dove`: Latin church: side window (dove) (3D kit name `latin-window-side-dove`) (built in code; Watch & Sing 3D lessons)
 - `lesson-loaves-fish`: Five loaves and two fish (3D kit name `loaves-fish`) (built in code; Lesson: Jesus' Life and Miracles (believe-3d), Watch & Sing 3D lessons)
-- `lesson-lost-sheep`: The lost sheep (3D kit name `lost-sheep`) (built in code; Lesson: Jesus' Life and Miracles (believe-3d), Watch & Sing 3D lessons)
 - `lesson-tetrapod`: Tetrapod (the little table before the icon screen) (3D kit name `tetrapod`) (built in code; Lesson: What Is Christmas? (celebrate-3d), Lesson: What Is Midnight Mass? (celebrate-3d), Lesson: What Is Philip's Fast? (celebrate-3d), Lesson: What Is a Jesse Tree? (celebrate-3d), Lesson: What Is the Christmas Vigil? (celebrate-3d), Watch & Sing 3D lessons)
 - `lilies`: Lilies (pixel art; not used yet)
 - `lily`: Lily (SVG; Regroup, Sticker World)

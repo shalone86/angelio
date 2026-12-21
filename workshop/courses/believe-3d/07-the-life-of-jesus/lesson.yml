@@ -10,7 +10,7 @@ number: 7
 excerpt: >-
   Jesus grew up in Nazareth, called his friends to follow him, told stories about God, and did miracles. And he still helps us today! For kids.
 watch_id: the-life-of-jesus
-kits: [believe, after-christmas, christmas, jesse-tree, places-bible, places-world, life-of-jesus]
+kits: [believe, after-christmas, jesse-tree, places-bible, places-world, life-of-jesus]
 kicker: What We Believe · Lesson 7
 voice:
   speaker: "qwen:storyteller"
@@ -60,7 +60,7 @@ stage:
       cast:
         jesus-p: { body: man-beard, figure: jesus-teach, mark: teller, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         e1: { body: woman, figure: woman-veil-idle, mark: ear-1, pose: sit, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#7a4a3a", belt: "#2a2020", shoes: "#2a2020" } }
-        e2: { body: child, figure: samuel-idle, mark: ear-2, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a" } }
+        e2: { body: child, figure: samuel-idle, mark: ear-2, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a" } }
         e3: { body: child-girl, figure: manna-girl-idle, mark: ear-3, look: { hair: "#141014", eyes: "#2a1a10", skin: "#c89060" } }
         e4: { body: man-beard, figure: manna-father-idle, mark: ear-4, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
         e5: { body: woman, figure: naomi-idle, mark: ear-5, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#d8a878" } }
@@ -70,7 +70,7 @@ stage:
       cast:
         shepherd: { body: man-beard, figure: shepherd-idle, mark: shepherd, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
       props:
-        flock: { kit: flock, mark: flock }
+        flock: { kit: sheep-flock, mark: flock }
         sheep: { kit: lost-sheep, mark: lost }
     feed:
       set: galilee-day
@@ -78,14 +78,14 @@ stage:
         jesus-f: { body: man-beard, figure: jesus-bless, mark: giver, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         andrew-f: { body: man, figure: andrew-fisherman-idle, mark: helper, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
         boy-f: { body: child, figure: samuel-idle, mark: boy, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080" } }
-        f1: { body: woman, figure: woman-veil-idle, mark: sit-1, pose: sit, recolor: { "#f4efe6": "#6a4a7a" }, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a", dress: "#8a6a9a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        f1: { body: woman, figure: woman-veil-idle, mark: sit-1, pose: sit, recolor: { "#f4efe6": "#6a4a7a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", dress: "#8a6a9a", belt: "#3a2a20", shoes: "#3a2a20" } }
         f2: { body: man-beard, figure: man-beard-idle, mark: sit-2, pose: sit-cross, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a", shirt: "#8a6a3a", belt: "#5a3b26", shoes: "#5a3b26" } }
         f3: { body: child-girl, figure: child-girl-idle, mark: sit-3, pose: sit-long, look: { hair: "#141014", eyes: "#2a1a10", skin: "#c89060", dress: "#a86a3a", shoes: "#5a3b26" } }
         f4: { body: man-beard, figure: man-beard-idle, mark: sit-4, pose: sit, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#5a7a8a", belt: "#3a2a20", shoes: "#5a3b26" } }
         f5: { body: woman, figure: woman-veil-idle, mark: sit-5, pose: sit-long, recolor: { "#f4efe6": "#c8a878" }, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878", dress: "#7a4a3a", belt: "#2a2020", shoes: "#2a2020" } }
         f6: { body: man-beard, figure: man-beard-idle, mark: sit-6, pose: sit-cross, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080", shirt: "#7a8a4a", belt: "#5a3b26", shoes: "#5a3b26" } }
         f7: { body: woman, figure: woman-veil-idle, mark: sit-7, pose: sit, recolor: { "#f4efe6": "#4a6a8a" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#b89a5a", belt: "#3a2a20", shoes: "#3a2a20" } }
-        f8: { body: man-beard, figure: man-beard-idle, mark: sit-8, pose: sit-long, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#9a5a4a", belt: "#3a2a20", shoes: "#5a3b26" } }
+        f8: { body: man-beard, figure: man-beard-idle, mark: sit-8, pose: sit-long, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#b07a4a", shirt: "#9a5a4a", belt: "#3a2a20", shoes: "#5a3b26" } }
       props:
         food: { kit: loaves-fish, mark: food }
     storm:
@@ -200,7 +200,7 @@ sections:
 
   - id: explain-3
     say: >-
-      A parable is a story that teaches us about God. Here is one that Jesus told. A shepherd had a hundred sheep, and one of
+      A parable is a story that teaches us about God. Here is one that Jesus told the people. A shepherd had a hundred sheep, and one of
       them got lost. Did he say, oh well, I have plenty more? No! He looked, and looked, until he found it. And he was so
       happy! God is like that shepherd. When we wander away from him, he comes looking for us. And he is full of joy
       when we come back.

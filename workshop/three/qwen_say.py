@@ -19,11 +19,31 @@ speed = float(sys.argv[4]) if len(sys.argv) > 4 else 1.0
 if not os.path.exists(ref):
     sys.exit(f"No Qwen voice clip at {ref}.")
 ref_text = open(os.path.splitext(ref)[0] + ".txt", encoding="utf-8").read().strip()
+
+
+def cut_off(x, sr):
+    """How loud the voice still is where it stops, next to its loudest (0.05 fades out; 0.3 and more stops mid-word)."""
+    n = int(sr * 0.01)
+    r = np.sqrt(np.array([np.mean(x[i:i + n] ** 2) for i in range(0, len(x) - n, n)]))
+    on = np.nonzero(r > r.max() * 0.02)[0]
+    return float(r[max(0, on[-1] - 4):on[-1] + 1].max() / r.max()) if len(on) else 0.0
+
+
 m = load("mlx-community/Qwen3-TTS-12Hz-1.7B-Base-bf16")
 for n, text in enumerate(json.load(sys.stdin)):
-    mx.random.seed(11)
-    res = list(m.generate(text=text.replace(" – ", ", ").replace("–", ","), ref_audio=ref, ref_text=ref_text))
-    a = np.concatenate([np.array(r.audio).reshape(-1) for r in res]).astype(np.float32)
+    best = None
+    for seed in (11, 12, 13, 14):                 # another try only when the last word is cut off ("told", his note, Dec 21)
+        mx.random.seed(seed)
+        res = list(m.generate(text=text.replace(" – ", ", ").replace("–", ","), ref_audio=ref, ref_text=ref_text))
+        x = np.concatenate([np.array(r.audio).reshape(-1) for r in res]).astype(np.float32)
+        cut = cut_off(x, res[0].sample_rate)
+        if best is None or cut < best[0]:
+            best = (cut, x)
+        if cut < 0.2:
+            break
+    cut, a = best
+    if cut >= 0.2:
+        print(f"  sentence {n + 1} may still end too soon: listen to it", flush=True)
     wav = os.path.join(out, f"{n}.wav")
     audio_write(wav, a, res[0].sample_rate)
     if abs(speed - 1) > 0.01:
