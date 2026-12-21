@@ -31,7 +31,8 @@ One button in the sing-along steps through them and remembers the last:
   taken from the source noted there, never guessed). 16 hymns have it. Five don't, so the button skips it for them: Brother
   Guido's Notes, Joyful Joyful, Joy to the World, Praise God from Whom, Silent Night. To add one: its key from a public-domain score.
 - **AI singing try-out (his pick, Dec 21):** try one English hymn with a free singing tool on his Mac. Waiting: his Mac was not
-  connected to the session. Slavonic stays real voices. Bell Tower's About text promises "no AI voices": his call after he hears it.
+  connected to the session. Slavonic: try AI too; real voices only if it says the words wrong. Bell Tower's "no AI voices" line is gone
+  (his rule, Dec 21: AI wherever it does the job, no notes about AI on the site; see CLAUDE.md).
 
 ## Why
 
@@ -55,7 +56,7 @@ to learn the most common hymns West and East, and Slavonic hymns with the right 
 ## Later
 
 - Grow toward the 40 or so most common hymns, West and East. Never write words or translations ourselves.
-- Family voices in the choir, replacing the coded "ah" hymn by hymn. Bell Tower's About text says "no recordings": change it then.
+- Sung voices in the choir (AI first, family where AI can't), replacing the coded "ah" hymn by hymn.
 - Hymn list editable in the Studio (the Studio comes first).
 
 ## To check before building

@@ -127,7 +127,7 @@ Design for the existing code, not a rewrite:
 
 - Everything in the Pixel art tab is shared by all lessons
   (`sprites/<name>.json`; see CLAUDE.md → Pixel art tab).
-- He doesn't want AI-generated art: **he draws every sprite himself.**
-  Claude builds the tooling only; don't generate pixel art for him.
+- AI may make art for him (his rule, Dec 21, 2026: use AI wherever it does the job; see the repo's CLAUDE.md).
+  His own drawing with the same name still wins.
 
 Commit and push to `main` as you go.
