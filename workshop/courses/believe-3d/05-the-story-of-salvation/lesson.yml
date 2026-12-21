@@ -55,10 +55,10 @@ stage:
       set: wilderness
       cast:
         moses:  { body: man-beard, figure: moses-idle, mark: one, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
-        father: { body: man-beard, figure: manna-father-idle, mark: two, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        mother: { body: woman, figure: manna-idle, mark: three, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a" } }
-        boy:    { body: child, figure: manna-boy-idle, mark: kid-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
-        girl:   { body: child-girl, figure: manna-girl-idle, mark: kid-r, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a" } }
+        father: { body: man-beard, figure: manna-father-idle, mark: two, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        mother: { body: woman, figure: manna-idle, mark: three, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a" } }
+        boy:    { body: child, figure: manna-boy-idle, mark: kid-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8b080" } }
+        girl:   { body: child-girl, figure: manna-girl-idle, mark: kid-r, look: { hair: "#141014", eyes: "#2a1a10", skin: "#c89060" } }
     palace:
       # King David belongs in a throne room (his note, Dec 21)
       set: throne-hall
