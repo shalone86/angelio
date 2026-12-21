@@ -76,8 +76,6 @@ How it keeps answers obvious (checked by `apps/read/test/meaning.test.js`): one 
 | child | **kid** | hot; pen |
 | rock | **stone** | hot; hat |
 | stone | **rock** | wet; fast |
-| road | **street** | pen; cold |
-| street | **road** | hat; wet |
 | tug | **pull** | hat; wet |
 | toss | **throw** | sad; tall |
 | mend | **fix** | hot; cat |
@@ -95,7 +93,6 @@ How it keeps answers obvious (checked by `apps/read/test/meaning.test.js`): one 
 |---|---|---|
 | tiny | **small** | loud; wet |
 | simple | **easy** | cold; wet |
-| tired | **sleepy** | loud; cold |
 | afraid | **scared** | wet; loud |
 | hurry | **rush** | sleep; cold |
 | leap | **jump** | sleep; cold |
@@ -320,9 +317,9 @@ How it keeps answers obvious (checked by `apps/read/test/meaning.test.js`): one 
 | vis = see | A visible star is one you can ___. | **see** | eat; carry |
 | vis = see | An invisible man cannot be ___. | **seen** | heard; washed |
 
-## `g5-suffix-meaning`: What -able and -ous Mean (5th grade)
+## `g5-suffix-meaning`: What -able, -ible and -ous Mean (5th grade)
 
-**Card "Meet what -able and -ous mean":** Able and ible mean able to be. Washable means able to be washed. Visible means able to be seen. Ous means full of. Dangerous means full of danger. Let's find what the words mean!
+**Card "Meet what -able, -ible and -ous mean":** Able and ible mean able to be. Washable means able to be washed. Visible means able to be seen. Ous means full of. Dangerous means full of danger. Let's find what the words mean!
 
 ![card](read-meaning-g5-suffix-meaning-card.png) ![question](read-meaning-g5-suffix-meaning-q1.png) ![wrong answer](read-meaning-g5-suffix-meaning-wrong.png)
 
@@ -331,7 +328,7 @@ How it keeps answers obvious (checked by `apps/read/test/meaning.test.js`): one 
 | washable | **able to be washed** | full of wash; without wash |
 | breakable | **able to be broken** | full of breaking; without breaking |
 | readable | **able to be read** | full of reading; without reading |
-| enjoyable | **able to be enjoyed** | full of joy; without joy |
+| bendable | **able to be bent** | full of bends; without bends |
 | reusable | **able to be used again** | full of use; without use |
 | edible | **able to be eaten** | full of eating; without eating |
 | visible | **able to be seen** | full of seeing; without seeing |

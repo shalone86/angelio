@@ -12,7 +12,7 @@ const IDS = ["g4-story-order", "g4-story-open", "g4-opinion-reasons", "g4-opinio
 // A checked list: every word in one family rhymes exactly with the others (standard American pronunciation).
 const FAMILIES = [
   "cat hat bat mat rat fat", "moon spoon soon balloon", "bee tree three me", "night light kite bright moonlight tight", "rain train plane", "fish dish wish", "sun fun run bun",
-  "bell well shell tell", "frog log fog dog", "king ring sing wing", "gold cold", "hop stop top", "sway day gray away stay", "bed head red", "around sound",
+  "bell well shell tell", "frog log fog dog", "bug rug hug mug", "king ring sing wing", "gold cold", "hop stop top", "sway day gray away stay", "bed head red", "around sound",
   "sand hand", "chair hair", "high sky", "tin grin", "skip trip", "done one everyone", "town gown", "blue you",
 ].map((f) => f.split(" "));
 const family = (w) => FAMILIES.findIndex((f) => f.includes(w));
