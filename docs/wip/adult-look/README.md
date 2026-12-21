@@ -74,13 +74,14 @@ The clip itself: `host-cast.mp4` (30 seconds, no sound).
 
 ## 6. The priest and the woman: a confession and a wedding
 
-All three in his confessional and his wedding set, as they are in the kids lessons, in the Caravaggio light.
+All three in his church, his confessional and his wedding set, as they are in the kids lessons, in the Caravaggio
+light: the priest comes up the aisle, a confession, a wedding.
 
 ![Stills from the clip](three-cast.jpg)
 
 ![The clip, small](three-cast.gif)
 
-The clip itself: `three-cast.mp4` (24 seconds, no sound).
+The clip itself: `three-cast.mp4` (27 seconds, no sound).
 
 - **Does:** the priest and the woman have every pose the host has, plus a raised right hand for all three
   (`pose: bless`). The cassock and the dress are cloth: they swing with the stride, pool over the shins kneeling,

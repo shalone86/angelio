@@ -1,5 +1,5 @@
 # TRY-OUT ONLY, not a lesson (docs/wip/adult-look/): the three grown-ups as real cast, in his confessional and his
-# wedding (kits/places.js), in the Caravaggio light. The engine walks, kneels and turns them from their character files
+# wedding (kits/places.js), in the Caravaggio light: the priest comes up the aisle; a confession; a wedding. The engine walks, kneels and turns them from their character files
 # (tall-cast.mjs). No voice. `speed: 0.62` on walks: their step is 0.29 m and the engine takes about two a second.
 # The bride is the woman in a white dress and the groom the host in a dark jacket: `recolor:` on their cast lines.
 title: Three as cast
@@ -15,7 +15,7 @@ stage:
   marks:
     inside: { pos: [3.15, 0.08, 1.5], face: -1.5708 }
     bay: { pos: [2.68, 0, 0.88], face: 1.5708 }
-    back: { pos: [1.2, 0, 3.15], face: 1.5708 }
+    back: { pos: [1.7, 0, 3.12], face: 1.5708 }
     line: { pos: [2.64, 0, 2.55], face: 3.1416 }
   shots:
     all: { pos: [-0.2, 2.4, 1.2], look: [3.0, 0.8, 1.7] }
@@ -26,14 +26,24 @@ stage:
     host: { body: man, figure: tall-host-idle, size: 0.9302, mark: bay, pose: kneel, look: { eyes: "#2a1a10", hair: "#2e1c10" } }
     woman: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: back, look: { eyes: "#2a1a10", hair: "#4a2a16" } }
   away:
+    arrive:
+      set: confession-poses
+      key: { from: [-2.4, 3.9, -3.0], at: [0, 0.85, 0.4], power: 1.85, angle: 0.55, bounce: [0.3, 0.3, 0.2] }
+      marks:
+        p0: { pos: [0, 0, 2.6], face: 3.1416 }
+        p1: { pos: [0, 0, -0.4], face: 3.1416 }
+      shots:
+        come: { pos: [0.5, 1.95, -2.5], look: [-0.02, 0.75, 1.0] }
+      cast:
+        priest-a: { body: man, figure: tall-priest-idle, size: 0.9302, mark: p0, look: { eyes: "#2a1a10", hair: "#77777c" } }
     wedding:
       set: wedding-poses
       key: { from: [-2.6, 3.9, -3.3], at: [0, 0.85, 0.0], power: 1.9, angle: 0.55, bounce: [-0.6, 0.9, -1.35] }
       marks:
         # side by side down his aisle (0.8 m): 0.17 each side of the middle, clear of the pew ends, their arms linked.
-        # 3 m to the pews' end is five whole steps, so the second walk (a little apart, to the kneelers) starts in step.
-        b0: { pos: [-0.17, 0, 2.75], face: 3.1416 }
-        g0: { pos: [0.17, 0, 2.75], face: 3.1416 }
+        # 2.4 m to the pews' end is four whole steps, so the second walk (a little apart, to the kneelers) starts in step.
+        b0: { pos: [-0.17, 0, 2.147], face: 3.1416 }
+        g0: { pos: [0.17, 0, 2.147], face: 3.1416 }
         bm: { pos: [-0.17, 0, -0.25], face: 3.1416 }
         gm: { pos: [0.17, 0, -0.25], face: 3.1416 }
         b1: { pos: [-0.3, 0, -0.8], face: 3.1416 }
@@ -48,28 +58,33 @@ stage:
         bride: { body: woman, figure: tall-woman-idle, size: 0.9302, mark: b0, look: { eyes: "#2a1a10", hair: "#4a2a16" },
                  recolor: { "#8a3a48": "#f3eee4", "#803643": "#e7e1d5", "#71303b": "#d6cfc2", "#662b36": "#cbc4b6", "#612932": "#bfb8aa" } }
 sections:
-  - id: confession
-    hold: 11
+  - id: arrive
+    hold: 5
     cues:
-      - { at: 0.05, camera: all, card: none }
+      - { at: 0, go: arrive, camera: come, card: none }
+      - { at: 0.3, priest-a: { walk: p1, speed: 0.62 } }
+  - id: confession
+    hold: 10.2
+    cues:
+      - { at: 0.05, go: home, camera: all, card: none }
       - { at: 0.05, host: { head: down } }
-      - { at: 0.4, woman: { walk: line, speed: 0.62 } }
-      - { at: 3.6, woman: { pose: pray-stand } }
-      - { at: 4.4, camera: three, ease: 3.5 }
-      - { at: 4.6, woman: { head: nod } }
-      - { at: 6.0, priest: { head: right } }
-      - { at: 7.2, priest: { pose: bless } }
-      - { at: 10.0, priest: { pose: stand } }
+      - { at: 0.3, woman: { walk: line, speed: 0.62 } }
+      - { at: 2.8, woman: { pose: pray-stand } }
+      - { at: 3.6, camera: three, ease: 3.5 }
+      - { at: 3.8, woman: { head: nod } }
+      - { at: 5.2, priest: { head: right } }
+      - { at: 6.4, priest: { pose: bless } }
+      - { at: 9.2, priest: { pose: stand } }
   - id: wedding
-    hold: 13
+    hold: 12
     cues:
       - { at: 0.05, go: wedding, camera: aisle, card: none }
       - { at: 0.3, bride: { walk: bm, speed: 0.62 }, groom: { walk: gm, speed: 0.62 } }
-      - { at: 4.6, camera: vows, ease: 2.8 }
-      - { at: 5.13, bride: { walk: b1, speed: 0.62 }, groom: { walk: g1, speed: 0.62 } }
-      - { at: 6.8, bride: { head: [0, -0.32] }, groom: { head: left } }
-      - { at: 8.4, bride: { head: ahead }, groom: { head: ahead } }
-      - { at: 8.8, bride: { pose: kneel }, groom: { pose: kneel } }
-      - { at: 9.6, priest-w: { pose: bless } }
-      - { at: 9.7, priest-w: { head: down } }
-      - { at: 10.2, bride: { head: down }, groom: { head: down } }
+      - { at: 3.5, camera: vows, ease: 2.8 }
+      - { at: 4.17, bride: { walk: b1, speed: 0.62 }, groom: { walk: g1, speed: 0.62 } }
+      - { at: 5.8, bride: { head: [0, -0.32] }, groom: { head: left } }
+      - { at: 7.4, bride: { head: ahead }, groom: { head: ahead } }
+      - { at: 7.8, bride: { pose: kneel }, groom: { pose: kneel } }
+      - { at: 8.6, priest-w: { pose: bless } }
+      - { at: 8.7, priest-w: { head: down } }
+      - { at: 9.2, bride: { head: down }, groom: { head: down } }
