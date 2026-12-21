@@ -44,7 +44,13 @@ Other scene types exist (`workshop/video/scenes/`); use one when it fits better 
 Never generate Christ, the Mother of God, a saint, an icon, a liturgy or a vestment. Generated versions get hands,
 gestures and vestments wrong, and this audience will notice.
 
-Every picture keeps its credit line; his gallery's is "The Free Catholic Gallery (sdcason.com)".
+**No picture credits on screen** (his rule, Dec 21, 2026: less text). His gallery's images are his own and CC0. Anything
+from elsewhere must be public domain or CC0 too; if a picture's license demands a credit, pick another picture.
+
+## Sources: theology only
+
+- Shown and linked: the Catechism, *Christ – Our Pascha*, the Catholic Encyclopedia, Scripture. Direct quotation, with its source.
+- Not shown: picture credits, music credits, anything about AI. **Never say AI was used or how** (his rule, Dec 21, 2026).
 
 ## Never
 
