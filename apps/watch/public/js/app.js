@@ -19,7 +19,7 @@ import { afterVoice, beforeWhy } from "./quiz-voice.js";
 import { quizTip, QUIZ_TIP } from "./quiz-tip.js";
 import { SCENES, sceneIdForCourse } from "./course-scenes.js";
 import { mountScene } from "./scene-hero.js";
-import { seasonOn, matchesSeason, jesseTreeShows, storyOrder, christmasComing, COMING } from "./season.js";
+import { seasonOn, matchesSeason, jesseTreeShows, storyOrder, christmasComing, COMING, STORY } from "./season.js";
 import { vary } from "./kit/vary.js";
 import { cleanPlayer, playable, timedLines } from "./song3d/data.js";
 import { backTarget, lengthLabel } from "./nav.js";
@@ -30,7 +30,18 @@ const app = document.getElementById("app");
 let LIB = { courses: [], albums: [], lessons: [], songs: [] };
 const lessonById = (id) => LIB.lessons.find((l) => l.id === id);
 const songById = (id) => LIB.songs.find((s) => s.id === id);
-const courseById = (id) => LIB.courses.find((c) => c.id === id);
+// The Christmas cards on angelio.org's home open these two as courses (Shalone, Dec 21: "Christmas is coming!" landed on the
+// Watch & Sing home, not the Christmas lessons). Built from season.js, never saved in the library; a real course with the same id wins.
+const SEASON_COURSES = {
+  "christmas-coming": { title: COMING.label, emoji: COMING.emoji, items: COMING.lessons },
+  christmas: { title: "Christmas", emoji: "⭐", items: STORY.christmas },
+};
+const seasonCourse = (id) => {
+  const c = Object.prototype.hasOwnProperty.call(SEASON_COURSES, id) && SEASON_COURSES[id];
+  const items = c ? c.items.filter((i) => lessonById(i)) : [];
+  return items.length ? { id, ...c, items } : undefined;
+};
+const courseById = (id) => LIB.courses.find((c) => c.id === id) ?? seasonCourse(id);
 const albumById = (id) => LIB.albums.find((a) => a.id === id);
 const personById = (id) => LIB.people?.find((p) => p.id === id);
 const personId = (name) => name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

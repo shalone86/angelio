@@ -15,7 +15,7 @@ const back = safeBack(new URLSearchParams(location.search).get("back"));
 document.getElementById("home").href = back === "/" ? "/" : back;
 document.getElementById("home").setAttribute("aria-label", back === "/" ? "Angelio home" : "Back to what you were playing");
 
-let view = { mode: "pick" }; // pick | synchub | form {id?, face, name, grade, synced?} | confirm {id, kind?} | move {id, state, code, ends} | bring {letters, state} | sync {id, state, status, showCode} | link {word, chars, state, error}
+let view = { mode: "pick" }; // pick | synchub | form {id?, face, name, grade, synced?} | confirm {id, kind?} | move {id, state, code, ends} | bring {letters, state} | sync {id, state, status, showCode} | link {word, chars, state, error, back? (the Add a kid form it came from)}
 let grown = false, busy = false, lastHello = -1, message = "";
 let said = "";
 let notice = "", timer = 0, spellTok = 0, boxLit = -1;
@@ -92,6 +92,7 @@ function renderForm() {
   app.innerHTML = `<div class="panel">
       <h2>${f.synced ? "Who is this on this device?" : f.id ? "Change this kid" : "Add a kid"}</h2>
       ${f.synced ? `<p class="ok" role="status">Synced! Their progress is here.</p>` : ""}
+      ${!f.id && !f.synced ? `<button class="big plain" data-have-code>🔄 Already playing on another device? Use a sync code</button>` : ""}
       <label>Pick a face</label>
       <div class="faces" role="group" aria-label="Faces">${FACES.map((e) => `<button class="face-pick" data-face="${e}" aria-pressed="${f.face === e}" aria-label="${e}">${e}</button>`).join("")}</div>
       <label for="nm">First name (you can leave it empty)</label>
@@ -118,6 +119,8 @@ function renderForm() {
     app.querySelectorAll("[data-math]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.math === (f.mathGrade || f.grade))));
   }
   app.querySelector("[data-cancel]").onclick = () => { view = { mode: "pick" }; render(); };
+  // Grown-ups look for the sync code here when the kid already plays on another device (Shalone, Dec 21): same screen as 🔄 Sync code → I have a code
+  app.querySelector("[data-have-code]")?.addEventListener("click", () => { view = { mode: "link", word: "", chars: [], back: f }; message = ""; render(); });
   app.querySelector("[data-save]").onclick = () => {
     try {
       if (f.id) updateKid(store, f.id, { name: nm.value, face: f.face, grade: f.grade, mathGrade: f.mathGrade || "" });
@@ -438,7 +441,7 @@ function renderSyncHub(st) {
   app.querySelector("[data-cancel]").onclick = () => { view = { mode: "pick" }; render(); };
 }
 
-// "I have a code" (from 🔄 Sync code): a word and 8 characters. Anything pasted is read forgivingly (spaces, dashes, case).
+// "I have a code" (from 🔄 Sync code, or from Add a kid): a word and 8 characters. Anything pasted is read forgivingly (spaces, dashes, case).
 function renderLink() {
   const v = view;
   const cell = (i) => `<input class="ch" data-i="${i}" type="text" inputmode="text" maxlength="2" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Character ${i + 1}" value="${esc(v.chars[i] || "")}">`;
@@ -492,19 +495,19 @@ function renderLink() {
     });
     b.addEventListener("focus", () => b.select());
   });
-  app.querySelector("[data-cancel]").onclick = () => { view = { mode: "pick" }; render(); };
+  app.querySelector("[data-cancel]").onclick = () => { view = v.back ? { ...v.back } : { mode: "pick" }; render(); }; // opened from Add a kid: back to it
   app.querySelector("[data-go]").onclick = () => go();
   if (!v.state && !v.error) wordEl.focus();
 
   async function go() {
     if (v.state === "loading") return;
     const { word, chars } = read();
-    const fail = (error) => { view = { mode: "link", word, chars, error }; render(); say(error); };
+    const fail = (error) => { view = { mode: "link", word, chars, error, back: v.back }; render(); say(error); };
     const code = assembleCode(word, chars);
     if (!code) return fail("That code doesn't look right. It is a word, then 8 letters or numbers.");
     const here = kidLinkedTo(store, code);
     if (here) return fail(`${kidName(here)} is already synced on this device with that code. Tap their face to play.`);
-    view = { mode: "link", word, chars, state: "loading" }; render();
+    view = { mode: "link", word, chars, state: "loading", back: v.back }; render();
     let r;
     try { r = await fetch(`${SYNC_API}/${code}`); } catch { return fail(failWords({ kind: "offline" })); }
     if (r.status === 404) return fail(failWords({ kind: "unknown-code" }));
