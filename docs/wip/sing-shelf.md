@@ -30,7 +30,11 @@ to learn the most common hymns West and East, and Slavonic hymns with the right 
 
 ## To check before building
 
-- **mci.archpitt.org:** he says it gives Ruthenians leave to use its hymns. Read the exact wording: does it cover
-  putting notes, words and recordings in a free app for everyone? The 1906 Bokšay book is public domain either way.
+- **mci.archpitt.org, read Dec 21** (`About_this_site.html`; its contact page not read). Learning there is free; copying into our app is not covered:
+  - Sheet music: "may be downloaded for private use or (with the permission of your priest or bishop) for use in church."
+  - Recordings: "may be freely downloaded for personal study; it may not be redistributed without permission."
+  - Words and translations: no rule stated. Nothing about other websites or apps.
+  - So: fine to link to MCI and to learn from it. To copy its notes, words or recordings into Angelio, ask MCI first.
+  - Needs no permission: the 1906 Bokšay tunes, Hapgood's 1906 English (both public domain), and our own family recordings.
 - Where the hymn list lives once two apps share it (`apps/belltower/public/js/hymns.js` now): one master, copies tested.
 - Bells only have sol, to sol' with no sharps or flats. A sung shelf doesn't need that limit: which waiting tunes it frees.
