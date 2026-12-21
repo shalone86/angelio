@@ -18,12 +18,12 @@ const own = () => [
 ];
 const withStories = (list, fn) => { try { applyStories(list); rebuildStages(); return fn(); } finally { applyStories([]); rebuildStages(); } };
 
-test("the draft questions make five 1st grade, eight 2nd grade and four 3rd grade stories, in level order, each marked as a draft", () => {
+test("the draft questions make five 1st grade, eight 2nd grade, four 3rd grade and five each for 4th and 5th, in level order, each marked as a draft", () => {
   const list = storiesFrom(doc, drafts);
   assert.deepEqual(list.filter((s) => s.grade === 3).map((s) => s.id), ["l2-chicks", "l2-splash", "l3-lake", "l4-rainy", "l4-seed"]);
   assert.deepEqual([...list.filter((s) => s.grade === 4).map((s) => s.id)].sort(), [...["l5-storm-farm", "l5-girl-church", "l5-mouse", "l5-toy", "l6-lost-mitten", "l6-mass-helper", "l6-garden", "l6-bubble"]].sort());
-  assert.ok(list.every((s) => s.from === "draft" && [3, 4, 5].includes(s.grade) && s.title && s.pages.length === 3 && s.quiz.length >= 3));
-  assert.deepEqual(Object.keys(STORY_GRADE).map(Number), [2, 3, 4, 5, 6, 7], "1st to 3rd grade: only these Read Together levels");
+  assert.ok(list.every((s) => s.from === "draft" && [3, 4, 5, 6, 7].includes(s.grade) && s.title && s.pages.length >= 3 && s.quiz.length >= 3));
+  assert.deepEqual(Object.keys(STORY_GRADE).map(Number), [2, 3, 4, 5, 6, 7, 8, 9], "1st to 5th grade: only these Read Together levels");
 });
 
 test("his questions win over a draft; a rewritten story loses its draft; hidden and out-of-grade readings are left out", () => {
@@ -37,8 +37,8 @@ test("his questions win over a draft; a rewritten story loses its draft; hidden 
   assert.equal(list[0].from, "studio");
   assert.deepEqual(list[0].quiz, own());
   // a reading of his at another level (no grade yet) with questions isn't shown
-  d.passages.find((p) => p.level === 8 && p.pages.length > 1).quiz = own();
-  assert.ok(!storiesFrom(d, drafts).some((s) => s.level === 8));
+  d.passages.find((p) => p.level === 1 && p.pages.length > 1).quiz = own();
+  assert.ok(!storiesFrom(d, drafts).some((s) => s.level === 1));
   // and some Studio quiz that isn't right shows nothing, without breaking the others
   d.passages.find((p) => p.id === "l4-seed").quiz = own().slice(0, 1);
   assert.deepEqual(g1(d).map((s) => s.id), ["l2-chicks", "l4-rainy"]);
@@ -62,7 +62,8 @@ test("the stories are levels of 1st grade, after its phonics, found by Today's L
     assert.ok(today.every((x) => /comprehension/.test(x.about) && x.title));
     assert.equal(stagesFor("2").filter((x) => x.id.startsWith("story-")).length, 8);
     assert.equal(stagesFor("3").filter((x) => x.id.startsWith("story-")).length, 4);
-    assert.equal(stagesFor("4").filter((x) => x.id.startsWith("story-")).length, 0);
+    assert.equal(stagesFor("4").filter((x) => x.id.startsWith("story-")).length, 5);
+    assert.equal(stagesFor("5").filter((x) => x.id.startsWith("story-")).length, 5);
     // done and stars come from the app's own save, like every level
     const save = { levels: { "story-l2-chicks": { plays: 1, done: 1, stars: 2 } } };
     assert.deepEqual([isDone(save, "story-l2-chicks"), starsOf(save, "story-l2-chicks"), isDone(save, "story-l3-lake")], [true, 2, false]);
@@ -78,7 +79,7 @@ test("stars come from the questions answered right the first time", () => {
 test("applyStories skips anything that doesn't look right, and says whether anything changed", () => {
   const good = storiesFrom(doc, drafts);
   try {
-    const bad = [null, 4, {}, { ...good[0], quiz: good[0].quiz.slice(0, 1) }, { ...good[0], pages: [] }, { ...good[0], level: 9 }, { ...good[0], pages: [""] }];
+    const bad = [null, 4, {}, { ...good[0], quiz: good[0].quiz.slice(0, 1) }, { ...good[0], pages: [] }, { ...good[0], level: 1 }, { ...good[0], pages: [""] }];
     assert.equal(applyStories(bad), false);
     assert.equal(STORIES.length, 0);
     assert.equal(applyStories([...bad, good[1]]), true);
@@ -110,7 +111,7 @@ test("loading: the Studio's copy when there is one, else the built-in readings; 
   const files = { "/data/fluency.json": doc, "/data/fluency-quiz.json": drafts };
   const get = (extra = {}) => async (u) => ({ ...files, ...extra })[u] ?? null;
   const a = await fetchStories(100, get());
-  assert.equal(a.length, 17);
+  assert.equal(a.length, 27);
   const studioDoc = structuredClone(doc); studioDoc.passages.find((p) => p.id === "l3-lake").quiz = own();
   const b = await fetchStories(100, get({ "/api/content/fluency": studioDoc }));
   assert.equal(b.find((s) => s.id === "l3-lake").from, "studio");

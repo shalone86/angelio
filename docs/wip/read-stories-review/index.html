@@ -28,8 +28,8 @@
 </head>
 <body>
 <main>
-  <h1>Read Aloud: stories with questions (3rd grade)</h1>
-  <p class="lede">Four of your Read Together stories (level 7, the longer third-grade stories), each with 4 draft questions. Your story words are unchanged. 1st and 2nd grade are live and works the same way, so this page is only the stories and questions. Mark each one, add a note where you want a change, then copy your answers at the bottom.</p>
+  <h1>Read Aloud: stories with questions (3rd, 4th and 5th grade)</h1>
+  <p class="lede">Fourteen of your Read Together stories: 4 for 3rd grade, 5 for 4th, 5 for 5th, each with 4 draft questions. That is every longer story you have, so this is the last round. Your story words are unchanged. 1st and 2nd grade are live and works the same way, so this page is only the stories and questions. Mark each one, add a note where you want a change, then copy your answers at the bottom.</p>
 
   <div class="player small" id="player">
     <div class="acts">
@@ -42,7 +42,7 @@
   
 
   <section class="sec">
-    <h2>The four stories</h2>
+    <h2>The stories</h2>
     <p class="first">✓ marks the answer counted right. The tag says what the question practices.</p>
     <div id="stories" style="display:grid;gap:14px"></div>
   </section>
@@ -75,8 +75,7 @@ const HOWS = []; const OLD_HOWS = [
 ];
 const SHOTS = [["read-stories-menu.png", "The Stories row"], ["read-stories-story.png", "A story page"], ["read-stories-question.png", "A question"], ["read-stories-wrong.png", "After a wrong tap"], ["read-stories-shown.png", "Answer shown after two misses"], ["read-stories-finish.png", "Finish"], ["read-stories-studio.png", "The Studio's question editor"]];
 const NEXT = [
-  ["live", "Put 3rd grade live once your changes are in", [["yes", "Yes"], ["wait", "Wait", 1]]],
-  ["grades", "After this", [["one", "4th grade next"], ["all", "4th and 5th in one go"], ["stop", "Stop here for now", 1]]],
+  ["live", "Put 3rd, 4th and 5th grade live once your changes are in", [["yes", "Yes"], ["wait", "Wait", 1]]],
 ];
 const stories = await (await fetch("stories.json")).json();
 const names = [];
@@ -96,7 +95,8 @@ const TWO = [["good", "Good"], ["change", "Change"]];
 const pickRow = (id, opts = TWO) => `<div class="pick">${opts.map(([v, label, no]) => `<label class="${no ? "no" : ""}"><input type="radio" name="p-${id}" id="p-${id}-${v}" value="${v}"> ${esc(label)}</label>`).join("")}</div><button type="button" class="notebtn" data-note="${id}" aria-expanded="false">✎ Note</button>`;
 const picks = (id, opts) => `<div class="pickrow">${pickRow(id, opts)}</div><textarea id="n-${id}" hidden placeholder="Notes" aria-label="Notes on ${esc(id)}"></textarea>`;
 
-$("stories").innerHTML = stories.map((s, i) => `
+const GRADE = { 7: "3rd grade", 8: "4th grade", 9: "5th grade" };
+$("stories").innerHTML = stories.map((s, i) => `${i === 0 || stories[i - 1].level !== s.level ? `<h2 style="margin:8px 0 0">${GRADE[s.level]}</h2>` : ""}
   <article class="card" id="card-${s.id}">
     <header><h3>${i + 1}. ${esc(s.title)}</h3><button type="button" class="show main" data-play="${s.id}" data-title="${esc(s.title)}">▶ Play it</button></header>
     <div class="story">${s.pages.map((p, n) => `<p data-n="page ${n + 1}">${esc(p)}</p>`).join("")}</div>
@@ -136,7 +136,7 @@ document.addEventListener("click", (e) => {
 function answers() {
   const W = { good: "GOOD", change: "CHANGE", fine: "ENOUGH", more: "ADD ONE", one: "4TH GRADE NEXT", all: "4TH AND 5TH IN ONE GO", stop: "STOP HERE FOR NOW", yes: "YES", wait: "WAIT", keep: "KEEP THE OLD NAME" };
   const line = (id, name) => `- ${name}: ${state.pick[id] ? W[state.pick[id]] : "(not chosen)"}${state.notes[id]?.trim() ? `\n    note: ${state.notes[id].trim()}` : ""}`;
-  return ["Read Aloud stories review (3rd grade)", "",
+  return ["Read Aloud stories review (3rd to 5th grade)", "",
     ...stories.flatMap((s) => [`${s.title} (${s.id}):`, ...s.quiz.map((q, k) => line(`q-${s.id}-${k}`, `Q${k + 1} "${q.q}"`)), line(`s-${s.id}`, "More questions?"), ""]),
     "What next:", ...NEXT.map(([id, t]) => line(`x-${id}`, t))].join("\n");
 }
