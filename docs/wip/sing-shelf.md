@@ -1,10 +1,15 @@
 # Sing: the hymn Songbook as a shelf in Watch & Sing (ideas, WIP)
 
-**Status (Dec 21, 2026):** "Repeat a line" is built in Bell Tower's Songbook, on branch `claude/fervent-hawking-nq55l8`
-(not merged, not live). Tap a line: it plays at Slow, again and again; tap it again to sing on. Nothing else built.
-**Next step:** he tries it and says merge; then the "Sing" door in Watch & Sing, then recording family voices in the Studio.
+**Status (Dec 21, 2026):** "Repeat a line" is live in Bell Tower's Songbook (PR 58): tap a line, it plays at Slow again and
+again; tap it again to sing on. The Sing shelf in Watch & Sing is only a picture so far (below), no code.
+**Next step:** he says yes or changes the look; then build the shelf, then recording family voices in the Studio.
 
-![Repeating a Slavonic line](../img/songbook-repeat-line.png)
+| Repeat a line (live) | Sing shelf (try-out picture only) |
+|---|---|
+| ![Repeating a Slavonic line](../img/songbook-repeat-line.png) | ![Sing shelf try-out](../img/sing-shelf-tryout.png) |
+
+Try-out: cards show the hymn's first notes in the bell colors (no posters to draw); the season's hymns and Eastern ones first.
+The Jesse Tree card's empty picture is only the local stand-in.
 
 ## Why
 
