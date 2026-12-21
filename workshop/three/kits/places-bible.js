@@ -362,10 +362,10 @@
     scene.background = new THREE.Color("#bfe6ff"); scene.fog = new THREE.Fog("#d8f0ff", 20, 48);
     const box = boxer(THREE, scene), G = ["#6fb850", "#64ac48", "#7ac45a", "#5ea444"];
     box(40, 0.1, 30, G[0], 0, -0.05, -4, { cast: false });
-    for (let i = 0; i < 30; i++) box(1.6 + hash(i, 1) * 2.4, 0.02, 1.2 + hash(i, 2) * 1.8, G[1 + (i % 3)], (hash(i, 3) - 0.5) * 22, 0.011 + (i % 3) * 0.004, -9 + hash(i, 4) * 12, { cast: false });
+    for (let i = 0; i < 30; i++) box(1.6 + hash(i, 1) * 2.4, 0.02, 1.2 + hash(i, 2) * 1.8, G[1 + (i % 3)], (hash(i, 3) - 0.5) * 22, 0.004 + i * 0.002, -9 + hash(i, 4) * 12, { cast: false });
     // far hills, and the river winding across behind the tree
     for (let i = 0; i < 9; i++) box(7, 1.8 + hash(i, 5) * 2.6, 2, i % 2 ? "#7fb86a" : "#6aa85a", -28 + i * 7, 0.8, -17 - hash(i, 6) * 2, { cast: false, recv: false });
-    for (let i = 0; i < 12; i++) box(2.6, 0.04, 1.1, "#4aa0e0", -13.5 + i * 2.4, 0.03, -5.6 + Math.sin(i * 0.9) * 0.7, { cast: false, emissive: new THREE.Color("#0c2a48") });
+    for (let i = 0; i < 12; i++) box(2.6, 0.04, 1.1, "#4aa0e0", -13.5 + i * 2.4, 0.034 + (i % 2) * 0.003, -5.6 + Math.sin(i * 0.9) * 0.7, { cast: false, emissive: new THREE.Color("#0c2a48") });
     // a leafy tree: a trunk and round clumps of leaves, with fruit when asked
     const tree = (x, z, sc = 1, fruit = null, leaf = ["#3f9a3e", "#4aa848", "#358a36"]) => {
       box(0.26 * sc, 1.2 * sc, 0.26 * sc, "#7a5632", x, 0.6 * sc, z);
@@ -406,7 +406,7 @@
     scene.background = new THREE.Color(night ? "#131c40" : "#cfe6f4"); scene.fog = new THREE.Fog(night ? "#131c40" : "#e6ecd8", 18, 46);
     const box = boxer(THREE, scene), S = night ? ["#8a8072", "#7c7266", "#968c7c"] : ["#e0c088", "#d6b47a", "#e8ca94"];
     box(44, 0.1, 34, S[0], 0, -0.05, -5, { cast: false });
-    for (let i = 0; i < 26; i++) box(2 + hash(i, 1) * 3, 0.03, 1.4 + hash(i, 2) * 2, S[1 + (i % 2)], (hash(i, 3) - 0.5) * 26, 0.012 + (i % 3) * 0.004, -11 + hash(i, 4) * 14, { cast: false });
+    for (let i = 0; i < 26; i++) box(2 + hash(i, 1) * 3, 0.03, 1.4 + hash(i, 2) * 2, S[1 + (i % 2)], (hash(i, 3) - 0.5) * 26, 0.004 + i * 0.002, -11 + hash(i, 4) * 14, { cast: false });
     // the mountain: stepped rock rising at the back
     const R = night ? ["#4a4450", "#544e5a", "#3e3a46"] : ["#b08a62", "#a47e58", "#bc966c"];
     const mk = night ? 2 : 7;                                                                      // at night only its foot shows: the sky is the point
