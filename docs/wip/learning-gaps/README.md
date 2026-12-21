@@ -3,7 +3,7 @@
 **Status:** audit done (read-only, against `ROADMAP.md`). Nothing built yet. Details per app: `math.md`, `reading.md`.
 **His picks (Dec 20):** build Letter Lane sentences (teach the missing words as heart words first), Doubles times tables, PreK Math to 20; then Read Aloud stories **last, so he can look over each one**. Redo the blind-spot audit and write the list down this time (`blind-spots.md`).
 **Built and on main (Dec 20):** Letter Lane heart words (`letters-heart-words.md`), Doubles tables (`doubles-tables.md`), PreK Math to 20 (`prek-to-20.md`). Blind-spot list written down: `blind-spots.md` (40 items: 34 fixed, on main).
-**Next step:** Read Aloud stories are live for 1st to 5th grade (27 stories, 105 questions; tap a word sounds it out; 23 Read Together stories got new sound-out names, `docs/wip/read-stories-review/`). Next: the rest of the gap list below.
+**Next step:** Read Aloud stories are live for 1st to 5th grade (27 stories, 105 questions; tap a word sounds it out; 23 Read Together stories got new sound-out names, `docs/wip/read-stories-review/`). Rows 5 to 9 built and live Dec 21 (24 levels, `docs/wip/new-levels-review/`): Letter Lane skills, Regroup even/odd and < > =, Fraction Feast 4/4 = 1 and decimals, Measure mean/median/mode and bar graphs, Grammar proofreading marks. Left: Grammar commands/linking verbs/abbreviations, Spelling sentences 1st to 3rd, Writing units.
 
 Checked from the code's level tables (repo copy; the Studio's live reading lessons were not read). Nothing was played.
 
