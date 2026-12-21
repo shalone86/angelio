@@ -1,0 +1,18 @@
+# Hair test: 4 ways to liven up his characters' hair (code only)
+
+**Status (Dec 21, 2026):** try-out page built and sent to him; waiting for his picks. Nothing is in the lesson engine or any game yet.
+**Next step:** build his pick(s) into `voxFigure` (`workshop/three/core.js`), run `node tools/lesson3d-sync.mjs`, bump the Watch sw.js VERSION, add a row to `docs/3d-tricks.md`.
+
+![The stage: his woman, girl, man and boy](hair-review/stage.png)
+
+| Way | Does | Doesn't |
+|---|---|---|
+| 1 Swing | The tail and shoulder locks trail behind on a spring when she walks, stops, turns her head, hops | Nothing for short hair; still when she stands |
+| 2 Bounce | Top lifts, long parts flare when the head drops (idle bob, steps, landing) | No side-to-side swing |
+| 3 Breeze | Gusts: long hair drifts and flutters, short hair ruffles; alive standing still | Ignores what the person does; wrong indoors |
+| 4 Shine | A shade per strand and a band of light that slides as the head turns | Moves no block; changes his flat hair color a little |
+
+- Source: `docs/wip/hair-review/` (`hair.js` = the four effects, `index.html` = the page). Build: `node docs/wip/hair-review/build.mjs <out-dir>`, then publish the files in it.
+- His models are not changed: hair is found by his marker color `#255359`; at rest every voxel is where he drew it.
+- Scalp voxels never leave their place (no hole in the head): they only grow toward their open side. Loose voxels (tail, locks) move, never into the body.
+- Test page only: all hair rides on the head pivot (in `core.js` hair below the neck stays on the body), and the pacing is a few lines of its own (turning is `kit/steer.js`).
