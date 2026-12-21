@@ -512,7 +512,7 @@ wherever a sound is marked `{{tuh}}` in spoken text (kit `tts.js` → `setClips`
   -ful/-less/-ness/-ly, Meet homophones, Meet guide words; i before e, doubling in longer words, -able/-ible,
   -sion/-tion, Meet word roots, more homophones, guide words to the 3rd letter, more silent letters. Every 4th–5th
   word has a sentence read aloud and shown with a blank. there/their/they're, to/too/two, your/you're, its/it's stay
-  in Grammar!. Next: recorded word lists, sentences for 1st–3rd grade words.
+  in Grammar!. **1st–3rd grade words got sentences too** (all 248, Dec 21, 2026; `docs/wip/learning-gaps/spell-sentences.md`). Next: recorded word lists.
 - ~~**Writing skills**~~ (1–4, live Nov 26, 2026 in `apps/write/`, `angelio.org/write/`): 29 levels across Grades 1–4
   (21 concept/sentence/paragraph/letter levels + 8 dedicated `⌨️ Write` QWERTY keyboard levels with glowing beginner hints,
   draft editing in place, and a live Grade 3–4 Writer's Checklist) — complete sentences, building/finishing/expanding/combining

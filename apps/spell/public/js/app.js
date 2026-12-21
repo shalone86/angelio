@@ -49,7 +49,7 @@ const ABOUT = `
     <li><b>5th grade:</b> i before e, doubling in longer words (beginning, visiting), -able/-ible, -sion/-tion; then word roots
       (tele, scope, graph, port), more homophones (pray, prey), guide words to the third letter, and more silent letters.</li>
   </ul>
-  <p>From 4th grade, every word comes with a short sentence, read aloud and shown with the word left out, as in a spelling bee.
+  <p>Every word comes with a short sentence, read aloud and shown with the word left out, as in a spelling bee.
     Homophones are picked by the sentence they fit. (there/their/they're, to/too/two, your/you're and its/it's are in
     <a href="https://angelio.org/grammar/">Grammar!</a>.)</p>
   <p>Each level starts with a card that explains the pattern. Then your child picks the right spelling of three, fills in the
