@@ -72,6 +72,10 @@ export function lineSpan(track, line) {
 /** Beats of quiet before a repeated line starts again. */
 export const LOOP_GAP = 2;
 
+/** Opened from Watch & Sing's hymn cards (?from=watch): the back buttons lead there, not into the tower. */
+const fromWatch = () => { try { return new URLSearchParams(globalThis.location?.search ?? "").get("from") === "watch"; } catch { return false; } };
+const WATCH = "/watch/";
+
 const SEASON_TAG = {
   christmas: "⭐ Christmas", easter: "🌅 Easter", lent: "🌿 Lent", ordinary: "⛪ Hymn",
 };
@@ -96,7 +100,7 @@ export function mountSongbook(app, hymnId = "") {
             </a>`;
           }).join("")}
         </div>
-        <p class="center"><a class="btn" href="#/menu">🏠 Back to the tower</a></p>
+        <p class="center">${fromWatch() ? `<a class="btn" href="${WATCH}">◀ Back to Watch &amp; Sing</a>` : `<a class="btn" href="#/menu">🏠 Back to the tower</a>`}</p>
       </section>`;
     return () => {};
   }
@@ -131,7 +135,7 @@ export function mountSongbook(app, hymnId = "") {
   app.innerHTML = `
     <section class="sing-stage">
       <div class="sing-head">
-        <a class="icon-btn" href="#/songs" aria-label="All songs">◀</a>
+        ${fromWatch() ? `<a class="icon-btn" href="${WATCH}" aria-label="Back to Watch and Sing">◀</a>` : `<a class="icon-btn" href="#/songs" aria-label="All songs">◀</a>`}
         <div class="sing-title-box">
           <h1>🎵 ${esc(hymn.title)}</h1>
           <p class="muted small">${esc(hymn.credit ?? "Public domain hymn")} · Sing along!</p>

@@ -1,10 +1,19 @@
 # Sing: the hymn Songbook as a shelf in Watch & Sing (ideas, WIP)
 
-**Status (Dec 21, 2026):** "Repeat a line" is built in Bell Tower's Songbook, on branch `claude/fervent-hawking-nq55l8`
-(not merged, not live). Tap a line: it plays at Slow, again and again; tap it again to sing on. Nothing else built.
-**Next step:** he tries it and says merge; then the "Sing" door in Watch & Sing, then recording family voices in the Studio.
+**Status (Dec 21, 2026):** "Repeat a line" is live in Bell Tower's Songbook (PR 58). Hymns in Watch & Sing are built on branch
+`claude/fervent-hawking-nq55l8` (not merged, not live): a **Hymn of the day** card and a **Hymns** row below Songs.
+**Next step:** he says merge; then recording family voices in the Studio.
 
-![Repeating a Slavonic line](../img/songbook-repeat-line.png)
+| Hymn of the day | Hymns row, below Songs | Repeat a line (live) |
+|---|---|---|
+| ![Hymn of the day](../img/watch-hymn-of-the-day.png) | ![Hymns row](../img/watch-hymns-row.png) | ![Repeating a line](../img/songbook-repeat-line.png) |
+
+- **His pick (Dec 21):** the front page was getting full, so no new row at the top: one card of the day, the row at the bottom.
+- **Does:** tapping a hymn opens Bell Tower's sing-along (`/belltower/?from=watch#/songs/<id>`); its ◀ leads back to Watch & Sing.
+  The season's hymns come first; the hymn of the day is one of the season's.
+- **Doesn't:** play inside Watch & Sing itself, show in search, or count as watched.
+- **Cards are a made copy:** after changing a hymn in `apps/belltower/public/js/hymns.js`, run `node tools/hymn-cards.mjs`
+  (`npm test` fails until you do). The local pictures show an empty Jesse Tree card: only the local stand-in.
 
 ## Why
 
