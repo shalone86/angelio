@@ -60,6 +60,8 @@ const VOX_NAMES = {
   "usher-adoration-candles": "Adoration Candles", "usher-pew-bows": "Pew with Bows", "usher-feast-banner-poles": "Feast Banner Poles", "usher-flower-pots": "Flower Sunday Pots", "usher-poinsettias": "Poinsettias", "usher-rough-cross": "Rough Lent Cross", "usher-lent-branches": "Lent Branches", "usher-risen-cross": "Risen Cross", "usher-tetrapod": "Tetrapod", "usher-rose-bushes": "Rose Bushes",
   // Bell Tower: the newest ringers (tools/vox-stickers.mjs)
   "saint-gregory": "St. Gregory the Great", "saint-romanos": "St. Romanos the Melodist", "saint-agatha": "St. Agatha with her Bell", "king-david": "King David with his Harp",
+  // Jesus, three ways (tools/vox-stickers.mjs)
+  "jesus": "Jesus", "jesus-risen": "Risen Jesus", "jesus-crucified": "Jesus on the Cross",
   // Mass Usher: the ushers who had only stand-ins (tools/vox-stickers.mjs)
   "usher-woman": "Woman Usher", "usher-young-girl": "Young Girl Usher", "usher-old-woman": "Experienced Woman Usher", "usher-respected-woman": "Respected Woman Usher", "usher-greeter": "Greeter", "usher-sacristan": "Sacristan", "usher-choir": "Choir Member with her Hymnal",
   // Convent Kitchen: the chefs (tools/vox-stickers.mjs)

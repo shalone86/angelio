@@ -100,7 +100,9 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A mountain is far wider than the people near it and stands well back; show a person at its foot to check the size. His pick is the one rough peak (`wilderness`, the default); flat step pyramids are dropped (Dec 21).
 - A wheel or round stone that rolls spins about its own axle (`rotation.y` on a cylinder laid on its side); `rotation.z` tipped the tomb stone into the rock (Dec 21).
 - Eyelids take shadows like the rest of the face (`receiveShadow` on the lid) (Dec 21).
-- The risen Jesus stands with his arms straight out (`jesus-risen-orans`) (Dec 21).
+- The risen Jesus stands with his arms straight out (`jesus-risen-orans`) (Dec 21). Jesus after Easter or coming again (Advent's second coming) is always this one, giving light (`glow: "#fff2c0", glowAmount: 0.12`), never the everyday `jesus-idle` (his note on What Is Advent?, Dec 21).
 - A thing someone holds goes up and down with the idle and sits outside the hand, never across the face; check from the camera the scene uses (King David's staff) (Dec 21).
 - Mountains are reused in other colors with the `rock` option: snow, green, blue, gray (Dec 21).
 - A held thing keeps its length on every idle frame: move the whole thing with the hand, never clamp one end to the ground (David's staff stretched) (Dec 21).
+- **Fidgets stay small (Dec 21, 2026):** glances only sparingly, "to not distract"; breathing, leaning and hair at the lowest strength (0.4). No hand on hip, no hands together in front, no random pose changes: a standing pose is set by a cue.
+- **Standing poses, mixed (his wish, Dec 21, 2026):** in new videos, give people who are just standing a pose cue when it fits (`pockets`, `hands-back`, `arms-crossed`, `think`), picked differently for each: "I don't want every idling background character doing exactly the same thing." Not everyone, not all the same one, never the speaker's hands mid-gesture; plain standing stays in the mix. Pockets: trousers only.

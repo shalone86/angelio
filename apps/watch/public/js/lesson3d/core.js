@@ -500,7 +500,22 @@
         a.group.scale.setScalar(vis < 1 ? 0.5 + 0.5 * smooth(vis) : 1);
         a.pose(s.pose, clamp((t - s.poseAt) / 0.35), s.walk, idle, s.prev, t - s.poseAt);
         const sway = still || a.spec.head === false ? 0 : 1;
-        if (a.setHead) a.setHead(s.head[0] + sway * Math.sin(idle * 0.5 + a.group.id) * 0.03, s.head[1] + sway * Math.sin(idle * 0.31 + a.group.id * 1.7) * 0.07);   // and a tiny slow sway, so nobody is a statue
+        // Standing still (his picks, Dec 21, 2026), all from the clock, each person at his own moment: he breathes
+        // (children a little faster); standing, he leans his weight to one side now and then; and, sparingly ("not to
+        // distract": about once a minute each, never while a cue turns his head), he glances aside.
+        const id = a.group.id, quietHead = Math.abs(s.head[0]) + Math.abs(s.head[1]) < 0.01, standing = !s.walk && !/kneel|pray|sit|peek|cross|bless|pour/.test(s.pose);
+        let glance = [0, 0], thinkK = !s.walk && s.pose === "think" && a.made?.includes("think") ? smooth((t - s.poseAt) / 0.35) : 0;
+        if (a.life && !still) {
+          const breath = 0.5 - 0.5 * Math.cos((idle + id * 1.9) * 2 * Math.PI / (/^child/.test(a.spec.body) ? 3.1 : 4.2));
+          const lu = idle / 7.5 + id * 0.37, ln = Math.floor(lu), lp = (lu - ln) * 7.5, lh = hash(ln, id, 5);
+          a.life(idle, s.walk ? 0 : breath, standing && lh < 0.45 ? (lh < 0.225 ? -1 : 1) * smooth(lp / 1.2) * smooth((7.5 - lp) / 1.2) : 0);
+          const gu = idle / 12 + id * 0.61, gn = Math.floor(gu), gp = (gu - gn) * 12;
+          if (sway && standing && quietHead && !thinkK && hash(gn, id, 9) < 0.2 && gp > 3 && gp < 5.2) {
+            const k = smooth((gp - 3) / 0.45) * smooth((5.2 - gp) / 0.45);
+            glance = [(-0.08 + 0.14 * hash(gn, id, 12)) * k, (hash(gn, id, 10) < 0.5 ? -1 : 1) * (0.25 + 0.2 * hash(gn, id, 11)) * k];
+          }
+        }
+        if (a.setHead) a.setHead(s.head[0] + glance[0] + thinkK * THINK_HEAD[0] + sway * Math.sin(idle * 0.5 + id) * 0.03, s.head[1] + glance[1] + thinkK * THINK_HEAD[1] + sway * Math.sin(idle * 0.31 + id * 1.7) * 0.07);   // and a tiny slow sway, so nobody is a statue
         // a blink every 3 to 5 seconds, each person at his own moment (a pure function of the clock)
         if (a.eyes) a.eyes(s.eyes, idle);
         if (a.blink) { const every = 3.2 + (a.group.id % 7) * 0.3, p = (idle + a.group.id * 1.37) % every; a.blink(still ? 0 : p < 0.09 ? p / 0.09 : p < 0.2 ? 1 : p < 0.3 ? 1 - (p - 0.2) / 0.1 : 0); }
@@ -720,6 +735,65 @@
     const d = new THREE.InstancedMesh(of.geometry, new THREE.MeshBasicMaterial({ colorWrite: false }), of.count);
     d.instanceMatrix = of.instanceMatrix; d.renderOrder = 1; d.userData.ignoreBounds = true; return d;
   };
+  // STANDING STILL (his picks on the try-out pages, Dec 21, 2026; docs/3d-tricks.md). Four standing poses made from his
+  // stand frame the way the sign of the cross is: only the arms move, the same sleeve and hand colors. Cues: `dad: pockets`,
+  // `hands-back`, `arms-crossed`, `think`. Each arm: [dx from his middle, dy from the shoulder row, plane, kind]; `both`
+  // is his right arm, mirrored for the left. Plane 0 is the body's, 1 the face's (just in front of the chest), -1 behind
+  // the back. Kind: s sleeve, h hand. `3`: grown-ups (sleeve, sleeve, hand); `2`: children (sleeve, hand).
+  // No hand on hip (he said no), and never a hand on the face: skin on skin disappears, so the thinking hand sits under the chin.
+  const MADE = {
+    pockets: { trousers: true, 3: { both: [[-2, 0, 0, "s"], [-2, -1, 0, "s"]] }, 2: { both: [[-2, 0, 0, "s"]] } },   // the hands are in the trousers: not in a dress
+    "hands-back": { 3: { both: [[-2, 0, 0, "s"], [-2, -1, -1, "s"], [-1, -2, -1, "h"]] }, 2: { both: [[-2, 0, 0, "s"], [-1, -1, -1, "h"]] } },
+    "arms-crossed": { 3: { R: [[-2, 0, 0, "s"], [-2, -1, 0, "s"], [-1, -1, 1, "h"]], L: [[2, 0, 0, "s"], [2, -1, 0, "s"], [1, -1, 1, "s"], [0, -1, 1, "s"]] },
+      2: { R: [[-2, 0, 0, "s"], [-1, 0, 1, "h"]], L: [[2, 0, 0, "s"], [1, 0, 1, "s"], [0, 0, 1, "s"]] } },
+    think: { 3: { R: [[-2, 0, 0, "s"], [-1, -1, 1, "s"], [-1, 0, 1, "h"]], L: [[2, 0, 0, "s"], [1, -1, 1, "s"], [0, -1, 1, "h"]] }, 2: { R: [[-2, 0, 0, "s"], [-1, 0, 1, "h"]] } },
+  };
+  const THINK_HEAD = [-0.1, 0.3];                                       // thinking: the head tips up and turns a little
+  /** His stand frame in a made pose, or null when this body can't do it (no plain arms, a dress for pockets, something in the way). */
+  function madeFrame(cells, id, eyes) {
+    const P = MADE[id], e = String(eyes || "").toLowerCase(), low = (c) => String(c[3]).toLowerCase(), key = (x, y, z) => `${x},${y},${z}`;
+    const eyeC = e ? cells.filter((c) => low(c) === e) : [];
+    if (!P || !eyeC.length || eyeC.length > 4) return null;
+    const ex = eyeC.map((c) => c[0]), cX = (Math.min(...ex) + Math.max(...ex)) / 2, sh = Math.max(...eyeC.map((c) => c[1])) - 2, zb = Math.max(...eyeC.map((c) => c[2])) - 1;
+    const M = new Map(cells.map((c) => [key(c[0], c[1], c[2]), c])), arms = {};
+    for (const s of [-1, 1]) { const a = []; for (let i = 0; i < 3 && M.get(key(cX + 2 * s, sh - i, zb)); i++) a.push(M.get(key(cX + 2 * s, sh - i, zb))); arms[s] = a; }
+    const n = arms[-1].length, spec = P[n];
+    if (n < 2 || arms[1].length !== n || low(arms[-1][0]) === low(arms[-1][n - 1]) || Math.max(...ex) - Math.min(...ex) !== 2 || !spec) return null;
+    if (P.trousers && M.has(key(cX, Math.min(...cells.map((c) => c[1])), zb))) return null;
+    const sides = spec.both ? [[-1, spec.both], [1, spec.both.map(([dx, ...r]) => [-dx, ...r])]] : [[-1, spec.R], [1, spec.L]].filter((x) => x[1]);
+    for (const [s] of sides) for (const c of arms[s]) M.delete(key(c[0], c[1], c[2]));
+    for (const [s, pts] of sides) for (const [dx, dy, pl, kind] of pts) {
+      const x = cX + dx, y = sh + dy, z = zb + pl, k = key(x, y, z);
+      if (M.has(k)) return null;
+      M.set(k, [x, y, z, ...(kind === "h" ? arms[s][n - 1] : arms[s][0]).slice(3)]);
+    }
+    return [...M.values()];
+  }
+  // His fidgets, at the strength he set on the page (0.4): small on purpose, so nobody pulls the eye from the story.
+  const BREATH = 0.024, BREATH_DEEP = 0.028, LEAN = 0.018, HAIR_AMT = 0.4, HAIR_BOUNCE = 0.4;   // the bounce again less than half ("less prominent", his note on the Advent lesson: it pulses with every bob)
+  /** What each hair voxel of a head may do (hair = the look's hair color, joined to the head's hair): m = how loose
+   *  (0 on the scalp; 1 to 3 down a lock or the tail), n = the way out from the head, up = a scalp voxel with nothing
+   *  on top (it may grow a little). A beard (hair right under skin) never moves. */
+  function hairPlan(split, hairCol, big) {
+    const hc = String(hairCol || "").toLowerCase(), low = (c) => String(c[3]).toLowerCase().slice(0, 7), key = (x, y, z) => `${x},${y},${z}`;
+    const headHair = hc ? split.head.filter((c) => low(c) === hc) : [], solid = split.head.filter((c) => low(c) !== hc);
+    if (!headHair.length || !solid.length) return [];
+    const SIDES = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], S = new Set(solid.map((c) => key(c[0], c[1], c[2])));
+    const H = new Map(), may = new Map(split.body.map((c, j) => [key(c[0], c[1], c[2]), [c, j]]).filter(([, v]) => low(v[0]) === hc && v[0][1] > split.neck - 2 * big));
+    split.head.forEach((c, j) => { if (low(c) === hc) H.set(key(c[0], c[1], c[2]), { c, j, head: true }); });
+    const grow = [...H.values()];
+    while (grow.length) { const { c } = grow.pop(); for (const [a, b, d] of SIDES) { const k = key(c[0] + a, c[1] + b, c[2] + d); if (may.has(k) && !H.has(k)) { const [bc, j] = may.get(k), e = { c: bc, j, head: false }; H.set(k, e); grow.push(e); } } }
+    const depth = new Map(), todo = [];
+    for (const [k, e] of H) if (SIDES.some(([a, b, d]) => S.has(key(e.c[0] + a, e.c[1] + b, e.c[2] + d)))) { depth.set(k, 0); todo.push(e); }
+    while (todo.length) { const e = todo.shift(), d0 = depth.get(key(e.c[0], e.c[1], e.c[2])); for (const [a, b, d] of SIDES) { const k = key(e.c[0] + a, e.c[1] + b, e.c[2] + d); if (H.has(k) && !depth.has(k)) { depth.set(k, d0 + 1); todo.push(H.get(k)); } } }
+    const bottom = Math.min(...solid.map((c) => c[1])), xs = solid.map((c) => c[0]), cx = (Math.min(...xs) + Math.max(...xs)) / 2;
+    return [...H.values()].map(({ c, j, head }) => {
+      const [x, y, z] = c, beard = S.has(key(x, y + 1, z));
+      const m = beard ? 0 : Math.min(3, Math.max(0, (depth.get(key(x, y, z)) ?? 2) - 1) + (y < bottom ? 1 : 0));
+      const len = Math.hypot(x - cx, z - split.mid), n = len < 0.01 ? [0, -1] : [(x - cx) / len, (z - split.mid) / len];
+      return { j, head, x, y, z, m, n, up: !m && head && !beard && !S.has(key(x, y + 1, z)) && !H.has(key(x, y + 1, z)) };
+    }).filter((h) => h.m || h.up);
+  }
   function voxFigure(THREE, cells, name, size = 1, lie = false, poses = {}, opts = {}) {
     const frames = (Array.isArray(cells[0]?.[0]) ? cells : [cells]).filter((f) => f.length);
     const group = new THREE.Group(), body = new THREE.Group(); group.add(body);
@@ -808,6 +882,11 @@
         split.head.forEach(([x, y, z, c], j) => { m4.makeTranslation(x * V, (y - split.neck) * V, (z - split.mid) * V); hm.setMatrixAt(j, m4); hm.setColorAt(j, col.set(c)); });
         hm.castShadow = true; hm.receiveShadow = true; piv.add(hm); if (opts.angel) hm.add(angelDepth(THREE, hm)); mesh.add(piv); mesh.userData.headPivot = piv; piv.userData.y = split.neck * V; piv.userData.lift = split.lift * V;
       }
+      if (split) {                                                      // what breathes (the two rows under the neck) and what hair may move
+        const big = tall > 12 ? 2 : 1, hair = hairPlan(split, opts.hair, big), mine = new Set(hair.filter((h) => !h.head).map((h) => h.j));
+        mesh.userData.split = split; mesh.userData.hair = hair; mesh.userData.waist = split.neck - 2 * big;
+        mesh.userData.chest = torso.map((c, j) => [j, c]).filter(([j, c]) => c[1] > split.neck - 2 * big && !mine.has(j));
+      }
       if (!lie) eyeParts(drawCells, split, mesh);
       if (hand.length) mesh.userData.hand = [0, 1, 2].map((k) => hand.reduce((a, c) => a + c[k], 0) / hand.length * V);
       const cen = f0.find((c) => c[5] === 1);                         // his censer voxel (three.mjs marks it): the smoke's source
@@ -847,7 +926,16 @@
       if (k === "sheet") { const { L, ids } = sheetFrames(list, opts.eyes); extra.sheet = L.map((f) => (f?.length ? build(f, 1) : null)); sheetIds = ids; continue; }   // frame numbers matter here
       if (fr.length) extra[k] = fr.map((f) => build(f, 1));
     }
-    const all = [...meshes, ...Object.values(extra).flat().filter(Boolean)];
+    // his made standing poses (MADE), from his stand frame, and from his idle frame too where its arms allow, so a
+    // posed person still bobs (he kept his bob, Dec 21; a child's idle frame has no sleeve, so a posed child holds still)
+    const made = {}, bySheet = poses?.sheet?.[0]?.length, standCells = bySheet ? poses.sheet[0] : frames[0], idleCells = bySheet ? poses.sheet[1] : frames[1];
+    if (!lie) for (const id of Object.keys(MADE)) {
+      const f = madeFrame(standCells, id, opts.eyes), f1 = f && idleCells?.length ? madeFrame(idleCells, id, opts.eyes) : null;
+      if (f) { const m = build(f, 1); made[id] = [m, f1 ? build(f1, 1) : m]; }
+    }
+    const all = [...new Set([...meshes, ...Object.values(extra).flat().filter(Boolean), ...Object.values(made).flat()])];
+    let cur = meshes[0], rise = 0, headLean = 0;
+    const show = (m) => { all.forEach((x) => { x.visible = false; }); m.visible = true; cur = m; };
     if (lie) {                                                          // lying on his back, head toward -z (back hair squished flush with torso)
       body.rotation.x = -Math.PI / 2; body.position.y = (-lieMinZ + 0.5) * V;
     }
@@ -858,13 +946,14 @@
     function pose(poseName, k, walk, idle, prev, since = 0) {
       // walking: his walk frames in step (else the idle, bobbing); kneel or pray: his kneel model; else his idle
       // his poses file has them all: each pose its frames (SHEET), the hand where he painted it
+      if (!walk && made[poseName]) { show(made[poseName][Math.floor(idle / 0.6) % 2]); body.position.y = 0; return; }
       if (extra.sheet) {
         // the sign of the cross plays once (0.7 s a touch) from its cue, then he stands
         const step = Math.floor(since / 0.7), sign = !walk && /^cross/.test(poseName) && S_cross(poseName) && step < 4;
         const S = sheetIds, ids = (walk ? S.walk : sign ? [S[poseName][step]] : (!/^cross/.test(poseName) && S[poseName]) || S.stand).filter((k) => extra.sheet[k]);
         const k = walk ? Math.floor(walk.phase / Math.PI) % ids.length : Math.floor(idle / 0.6) % ids.length;
         const m = extra.sheet[ids[k]] ?? extra.sheet[0] ?? meshes[0];
-        all.forEach((x) => { x.visible = false; }); m.visible = true;
+        show(m);
         if (m.userData.hand) handSpot.position.set(...m.userData.hand);
         if (!lie) body.position.y = 0;
         return;
@@ -876,15 +965,61 @@
       const f = walk && set === extra.walk ? Math.floor(walk.phase / Math.PI) % set.length
         : set === extra.bless ? Math.floor(idle / 0.28) % set.length
         : walk ? 0 : Math.floor(idle / 0.6) % set.length;
-      all.forEach((m) => { m.visible = false; }); set[f].visible = true;
+      show(set[f]);
       if (!lie) body.position.y = walk && set !== extra.walk ? Math.abs(Math.sin(walk.phase)) * V * 0.8 : 0;
     }
     // incense: the middle of where his censer swings, in the body's own space (one steady column, not one per swing)
     const cens = meshes.map((m) => m.userData.censer).filter(Boolean);
     const censer = cens.length ? new THREE.Vector3(...[0, 1, 2].map((k) => cens.reduce((a, c) => a + c[k], 0) / cens.length)) : null;
     /** Turn only the head: rx tips it (minus looks up, plus bows), ry turns it (plus is to his own left). */
-    function setHead(rx, ry) { for (const m of all) { const p = m.userData.headPivot; if (p) { p.rotation.set(rx, ry, 0); p.position.y = p.userData.y + (rx > 0 ? Math.sin(rx) * p.userData.lift : 0); } } }
-    return { group, pose, head, setHead, blink: lids.length ? blink : null, eyes: lids.length ? eyes : null, hand: handSpot, standIn: false, label: name, censer, V };
+    function setHead(rx, ry) { for (const m of all) { const p = m.userData.headPivot; if (p) { p.rotation.set(rx, ry, headLean); p.position.y = p.userData.y + rise + (rx > 0 ? Math.sin(rx) * p.userData.lift : 0); } } }
+    // Standing still, alive (his picks, Dec 21, 2026; on top of his bob, which he kept): he breathes (the chest rows grow a part of a block and the head
+    // rides up), leans his weight a little (the head stays level), and his hair trails on two springs: `swing` moves
+    // the loose parts (a tail, shoulder locks) when he walks, stops or kneels; `bounce` lifts the top and flares them
+    // when his head drops. No block changes place at rest. Call after pose() and before setHead().
+    const hs = { p1: null, v1: [0, 0, 0], p2: null, v2: [0, 0, 0], t: null }, anchor = new THREE.Vector3(), hq = new THREE.Quaternion(), hv = new THREE.Vector3(), one = new THREE.Vector3(), q0 = new THREE.Quaternion();
+    const SPRINGS = [["p1", "v1", (2 * Math.PI * 1.5) ** 2, 2 * 0.2 * 2 * Math.PI * 1.5], ["p2", "v2", (2 * Math.PI * 2.6) ** 2, 2 * 0.28 * 2 * Math.PI * 2.6]];
+    function life(clock, breath = 0, lean = 0) {
+      const m = cur, u = m.userData;
+      if (lie || !u.split) return;
+      const r = BREATH * breath, deep = BREATH_DEEP * breath;
+      if (u.chest.length && (r || u.breathed)) {
+        for (const [j, c] of u.chest) { hv.set(c[0] * V, (u.waist + (c[1] - u.waist) * (1 + r)) * V, c[2] * V); one.set(1 + r / 3, 1 + r, 1 + deep); m.setMatrixAt(j, m4.compose(hv, q0, one)); }
+        m.instanceMatrix.needsUpdate = true; u.breathed = r > 0;
+      }
+      rise = 2 * (tall > 12 ? 2 : 1) * r * V; headLean = -lean * LEAN;
+      body.rotation.z = lean * LEAN; body.position.x = -lean * LEAN * 0.3 * V * 8;
+      if (!u.hair.length) return;
+      // the springs: a weight tied to the back of his head; how far it trails (in blocks, as his body sees it) moves the hair
+      const hm = u.headPivot.children[0], Vw = V * Math.max(0.05, group.scale.x), dt = hs.t == null ? 0 : clock - hs.t; hs.t = clock;
+      m.updateWorldMatrix(true, false); anchor.set(0, (u.split.neck + 1.5) * V, (u.split.mid - 2) * V).applyMatrix4(m.matrixWorld); m.getWorldQuaternion(hq).invert();
+      const a = [anchor.x, anchor.y, anchor.z], fresh = !hs.p1 || !(dt > 0) || dt > 0.25, tr = [];
+      for (const [P, Vl, k, c] of SPRINGS) {
+        if (fresh) { hs[P] = a.slice(); hs[Vl] = [0, 0, 0]; }
+        const p = hs[P], v = hs[Vl], n = Math.max(1, Math.ceil(dt / 0.008)), h = dt / n;
+        if (!fresh) for (let s = 0; s < n; s++) for (let i = 0; i < 3; i++) { v[i] += (-k * (p[i] - a[i]) - c * v[i]) * h; p[i] += v[i] * h; }
+        for (let i = 0; i < 3; i++) { const d = p[i] - a[i], lim = 2.2 * Vw; if (Math.abs(d) > lim) { p[i] = a[i] + Math.sign(d) * lim; v[i] *= 0.5; } }
+        tr.push(hv.set(p[0] - a[0], p[1] - a[1], p[2] - a[2]).applyQuaternion(hq).divideScalar(Vw).toArray());
+      }
+      const [sw, bo] = tr, quiet = Math.abs(sw[0]) + Math.abs(sw[2]) + Math.abs(bo[1]) < 0.004;
+      if (quiet && u.hairRest) return;
+      const b = clamp(bo[1], -0.6, 1.2) * HAIR_BOUNCE, up = clamp(bo[1] * 0.4 * HAIR_AMT * HAIR_BOUNCE, -0.18, 0.55), sp = u.split;
+      for (const c of u.hair) {
+        let dx = 0, dy = 0, dz = 0;
+        if (c.m) {
+          const f = Math.max(0, b) * c.m * 0.35 * HAIR_AMT;
+          dx = sw[0] * c.m * 0.8 * HAIR_AMT + c.n[0] * f; dz = sw[2] * c.m * 0.8 * HAIR_AMT + c.n[1] * f; dy = b * c.m * 0.5 * HAIR_AMT;
+          const far = 0.85 * c.m, len = Math.hypot(dx, dz); if (len > far) { dx *= far / len; dz *= far / len; }
+          const inward = dx * c.n[0] + dz * c.n[1]; if (inward < 0) { dx -= c.n[0] * inward * 0.9; dz -= c.n[1] * inward * 0.9; }   // never into his neck or back
+          dy += 0.22 * Math.hypot(dx, dz);
+        }
+        one.set(1, c.up ? 1 + up : 1, 1); if (c.m && !quiet) one.multiplyScalar(1.02);   // a scalp block never leaves its place (no hole): it only grows upward
+        if (c.head) hm.setMatrixAt(c.j, m4.compose(hv.set((c.x + dx) * V, (c.y - sp.neck + dy + (c.up ? up / 2 : 0)) * V, (c.z - sp.mid + dz) * V), q0, one));
+        else m.setMatrixAt(c.j, m4.compose(hv.set((c.x + dx) * V, (c.y + dy) * V, (c.z + dz) * V), q0, one));
+      }
+      hm.instanceMatrix.needsUpdate = true; m.instanceMatrix.needsUpdate = true; u.hairRest = quiet;
+    }
+    return { group, pose, head, setHead, life, made: Object.keys(made), blink: lids.length ? blink : null, eyes: lids.length ? eyes : null, hand: handSpot, standIn: false, label: name, censer, V };
   }
 
   // Incense smoke (like the Candle Rack game's): soft gray-white puffs rise from a censer, spread and fade. Worked out from
@@ -1652,5 +1787,5 @@
     c.restore();
   }
 
-  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, walkWay, walkAlong };
+  root.LessonCore = { compile, buildStage, resolveAt, SETS, PROPS, Vox, POSES, drawPicture, outside, furnish, critters, walkWay, walkAlong, voxFigure };
 })(typeof window !== "undefined" ? window : globalThis);

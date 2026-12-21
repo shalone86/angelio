@@ -206,6 +206,11 @@ export const RINGER_STICKERS = PIECES.filter((p) => ["saint-gregory", "saint-rom
   slug: p.id, file: PUBLISHED_VARIATIONS[p.vox[0]], name: p.name, look: p.look,
 }));
 
+// Jesus, three ways (the diorama pieces below): the everyday Jesus, risen, on the cross.
+export const JESUS_STICKERS = PIECES.filter((p) => ["jesus", "jesus-risen", "jesus-crucified"].includes(p.id)).map((p) => ({
+  slug: p.id, file: PUBLISHED_VARIATIONS[p.vox[0]], name: p.name, look: p.look,
+}));
+
 // Mass Usher's seven ushers who had only stand-ins (the diorama pieces: tools/char-variation.py usher_woman, usher_man).
 export const USHER_STICKERS = PIECES.filter((p) => /^usher-/.test(p.id)).map((p) => ({
   slug: p.id, file: PUBLISHED_VARIATIONS[p.vox[0]], name: p.name, look: p.look,
@@ -406,7 +411,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const { size, voxels } = carryVox(c.kind);
     writeFileSync(join(OUT_DIR, `${c.slug}.svg`), renderVoxSvg(writeVox(size, voxels), { name: c.name, rawColor: true, outsideOnly: true }), "utf8");
   }
-  for (const v of [...PORTER_STICKERS, ...CANDLE_STICKERS, ...CHEF_STICKERS, ...RINGER_STICKERS, ...USHER_STICKERS]) {
+  for (const v of [...PORTER_STICKERS, ...CANDLE_STICKERS, ...CHEF_STICKERS, ...RINGER_STICKERS, ...USHER_STICKERS, ...JESUS_STICKERS]) {
     const bytes = readFileSync(join(ROOT, "hub", "public", "studio", "variations", `${v.file}.vox`));
     writeFileSync(join(OUT_DIR, `${v.slug}.svg`), renderVoxSvg(bytes, { name: v.name, look: v.look }), "utf8");
   }
