@@ -28,8 +28,8 @@
 </head>
 <body>
 <main>
-  <h1>Read Aloud: stories with questions (2nd grade)</h1>
-  <p class="lede">Eight of your Read Together stories (levels 5 and 6), each with 4 draft questions. Your story words are unchanged; they have the new names you approved. 1st grade is live and works the same way, so this page is only the stories and questions. Mark each one, add a note where you want a change, then copy your answers at the bottom.</p>
+  <h1>Read Aloud: stories with questions (3rd grade)</h1>
+  <p class="lede">Four of your Read Together stories (level 7, the longer third-grade stories), each with 4 draft questions. Your story words are unchanged. 1st and 2nd grade are live and works the same way, so this page is only the stories and questions. Mark each one, add a note where you want a change, then copy your answers at the bottom.</p>
 
   <div class="player small" id="player">
     <div class="acts">
@@ -42,7 +42,7 @@
   
 
   <section class="sec">
-    <h2>The eight stories</h2>
+    <h2>The four stories</h2>
     <p class="first">✓ marks the answer counted right. The tag says what the question practices.</p>
     <div id="stories" style="display:grid;gap:14px"></div>
   </section>
@@ -75,8 +75,8 @@ const HOWS = []; const OLD_HOWS = [
 ];
 const SHOTS = [["read-stories-menu.png", "The Stories row"], ["read-stories-story.png", "A story page"], ["read-stories-question.png", "A question"], ["read-stories-wrong.png", "After a wrong tap"], ["read-stories-shown.png", "Answer shown after two misses"], ["read-stories-finish.png", "Finish"], ["read-stories-studio.png", "The Studio's question editor"]];
 const NEXT = [
-  ["live", "Put 2nd grade live once your changes are in", [["yes", "Yes"], ["wait", "Wait", 1]]],
-  ["grades", "After this", [["one", "3rd grade next"], ["all", "3rd to 5th in one go"], ["stop", "Stop here for now", 1]]],
+  ["live", "Put 3rd grade live once your changes are in", [["yes", "Yes"], ["wait", "Wait", 1]]],
+  ["grades", "After this", [["one", "4th grade next"], ["all", "4th and 5th in one go"], ["stop", "Stop here for now", 1]]],
 ];
 const stories = await (await fetch("stories.json")).json();
 const names = [];
@@ -85,7 +85,7 @@ const LEVEL = { 1: "Short vowels", 2: "Digraphs & blends", 3: "Magic e", 4: "Vow
 const mark = (t, ws) => ws.reduce((h, w) => h.replace(new RegExp(`\\b${w}\\b`, "g"), `<b class="nm">${w}</b>`), esc(t));
 
 // ---- his answers (kept in this browser, and across a republish) ----
-const KEY = "read-stories-review:g2";
+const KEY = "read-stories-review:g3";
 let state = { pick: {}, notes: {} };
 try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { /* fine without */ }
 const hot = window.claude?.hot;
@@ -134,9 +134,9 @@ document.addEventListener("click", (e) => {
 });
 
 function answers() {
-  const W = { good: "GOOD", change: "CHANGE", fine: "ENOUGH", more: "ADD ONE", one: "3RD GRADE NEXT", all: "3RD TO 5TH IN ONE GO", stop: "STOP HERE FOR NOW", yes: "YES", wait: "WAIT", keep: "KEEP THE OLD NAME" };
+  const W = { good: "GOOD", change: "CHANGE", fine: "ENOUGH", more: "ADD ONE", one: "4TH GRADE NEXT", all: "4TH AND 5TH IN ONE GO", stop: "STOP HERE FOR NOW", yes: "YES", wait: "WAIT", keep: "KEEP THE OLD NAME" };
   const line = (id, name) => `- ${name}: ${state.pick[id] ? W[state.pick[id]] : "(not chosen)"}${state.notes[id]?.trim() ? `\n    note: ${state.notes[id].trim()}` : ""}`;
-  return ["Read Aloud stories review (2nd grade)", "",
+  return ["Read Aloud stories review (3rd grade)", "",
     ...stories.flatMap((s) => [`${s.title} (${s.id}):`, ...s.quiz.map((q, k) => line(`q-${s.id}-${k}`, `Q${k + 1} "${q.q}"`)), line(`s-${s.id}`, "More questions?"), ""]),
     "What next:", ...NEXT.map(([id, t]) => line(`x-${id}`, t))].join("\n");
 }

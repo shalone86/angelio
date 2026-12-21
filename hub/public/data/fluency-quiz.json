@@ -553,5 +553,185 @@
         "skill": "main"
       }
     ]
+  },
+  "l7-lost-dog": {
+    "text": "19599255eaaaac",
+    "quiz": [
+      {
+        "q": "Where did Emma find the puppy?",
+        "choices": [
+          "On the school bus",
+          "Behind the garden fence",
+          "Under her bed"
+        ],
+        "answer": 1,
+        "skill": "who-where"
+      },
+      {
+        "q": "What did Emma and her mother do after feeding the puppy?",
+        "choices": [
+          "Made a sign",
+          "Gave it a bath",
+          "Named it Brownie"
+        ],
+        "answer": 0,
+        "skill": "sequence"
+      },
+      {
+        "q": "Why did the old man cry?",
+        "choices": [
+          "He hurt his hand",
+          "He lost his keys",
+          "He was so happy"
+        ],
+        "answer": 2,
+        "skill": "why"
+      },
+      {
+        "q": "What is this story mostly about?",
+        "choices": [
+          "Emma helps a lost puppy",
+          "Emma buys a new puppy",
+          "Emma plants a garden"
+        ],
+        "answer": 0,
+        "skill": "main"
+      }
+    ]
+  },
+  "l7-star": {
+    "text": "101f7d328263ce",
+    "quiz": [
+      {
+        "q": "Where were Mary and Joseph going?",
+        "choices": [
+          "To Nazareth",
+          "To Egypt",
+          "To Bethlehem"
+        ],
+        "answer": 2,
+        "skill": "who-where"
+      },
+      {
+        "q": "Why did they stay in a stable?",
+        "choices": [
+          "Every inn was full",
+          "The stable was fancy",
+          "Joseph owned the stable"
+        ],
+        "answer": 0,
+        "skill": "why"
+      },
+      {
+        "q": "What happened after Jesus was born?",
+        "choices": [
+          "Mary rode a donkey",
+          "Shepherds came to visit",
+          "They found a full inn"
+        ],
+        "answer": 1,
+        "skill": "sequence"
+      },
+      {
+        "q": "How did Mary feel about her baby?",
+        "choices": [
+          "She was worried",
+          "She was very tired",
+          "She loved him dearly"
+        ],
+        "answer": 2,
+        "skill": "infer"
+      }
+    ]
+  },
+  "l7-garden-club": {
+    "text": "0a1d5e8397edd0",
+    "quiz": [
+      {
+        "q": "Where does the garden club meet?",
+        "choices": [
+          "Behind the parish hall",
+          "At the school gym",
+          "In Daniel's yard"
+        ],
+        "answer": 0,
+        "skill": "who-where"
+      },
+      {
+        "q": "What happened first?",
+        "choices": [
+          "Green shoots pushed up",
+          "Daniel planted tomatoes",
+          "The cooks made sauce"
+        ],
+        "answer": 1,
+        "skill": "sequence"
+      },
+      {
+        "q": "Why did the plants grow well?",
+        "choices": [
+          "It rained every day",
+          "The cooks watered them",
+          "Daniel took care of them"
+        ],
+        "answer": 2,
+        "skill": "infer"
+      },
+      {
+        "q": "What is this story mostly about?",
+        "choices": [
+          "A boy who hates beans",
+          "A garden that feeds the parish",
+          "A storm in the garden"
+        ],
+        "answer": 1,
+        "skill": "main"
+      }
+    ]
+  },
+  "l7-bridge": {
+    "text": "046fbdbfd6c76f",
+    "quiz": [
+      {
+        "q": "Who had the idea to build a new bridge?",
+        "choices": [
+          "Mister Lopez",
+          "The teacher",
+          "The children"
+        ],
+        "answer": 0,
+        "skill": "who-where"
+      },
+      {
+        "q": "Why could the children not get to school?",
+        "choices": [
+          "The school was closed",
+          "The bridge was washed away",
+          "The bus broke down"
+        ],
+        "answer": 1,
+        "skill": "why"
+      },
+      {
+        "q": "What happened last?",
+        "choices": [
+          "The storm came",
+          "Neighbors brought lumber",
+          "The children ran across"
+        ],
+        "answer": 2,
+        "skill": "sequence"
+      },
+      {
+        "q": "What is this story mostly about?",
+        "choices": [
+          "A village working together",
+          "A carpenter who gets lost",
+          "A river that dries up"
+        ],
+        "answer": 0,
+        "skill": "main"
+      }
+    ]
   }
 }
