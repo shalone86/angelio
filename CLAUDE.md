@@ -6,6 +6,8 @@
   (recording Letter Lane's sounds was hard enough, done only because AI wasn't up to par): the choice is this site with AI, or no
   site. His part is reviewing: he and his kids use the apps every day and find the glitches. So: reach for AI first (voices,
   singing, art, music), hand-make only what AI does badly, and say plainly when it does badly.
+  The same day, his words: **"AI can make anything as long as it looks good"** (poses and whole characters too). So look before
+  you show him: render it, check it from every side, fix what looks off.
   **No notes about AI on the site** ("people don't care"): no "made without AI", "no AI voices", "drawn by hand" promises. Remove any you find.
 - **Questions for him come as a box he can click or type in (owner's wish, Dec 19, 2026):** "I always forget and have to scroll
   back to see what I'm answering." Use the question tool (choices, with room to type), not a question buried in a long message.
