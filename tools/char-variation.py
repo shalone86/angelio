@@ -660,7 +660,7 @@ def angel_idle(pose=None, dress=None, sash=None, top=None, frames=None):
     PRAYER_POSES (his note, Dec 20, 2026: angels keep their hands in prayer)."""
     head_b, kids, pal, woman = read("woman-idle")
     if frames: woman = frames
-    if pose: woman = pray(woman, pose) if pose in PRAYER_POSES else his_pray(woman, pose)
+    if pose: woman = pray(woman, pose) if pose in PRAYER_POSES else his_pray(woman, pose, bob=True)
     out = []
     for f in woman:
         v = {(x + 1, y, z): ((top if top and c == DRESS and z >= 2 else dress or SURPLICE) if c in (DRESS, SHOES) else (sash or GOLD) if c == BELT else c)
@@ -1953,7 +1953,7 @@ def pray(frames, how):
 HIS_PRAYER = {"raised": 1, "out": 2, "up-front": 3, "forward": 0}  # his man-pray.vox (Dec 18): one pose per model
 
 
-def his_pray(frames, pose):
+def his_pray(frames, pose, bob=False):
     """One of his own prayer poses (art/vox/man-pray.vox) put on any of his people: what his pose changed from his
     man-idle (the arms lifted off, the new arms added) is done to each frame, the sleeves in that frame's own color."""
     _, _, _, man = read("man-idle")
@@ -1965,11 +1965,14 @@ def his_pray(frames, pose):
     add = {k: c for k, c in posed.items() if base.get(k) != c}
     gone = [k for k in base if k not in posed]
     out = []
+    t0 = max(z for _, _, z, _ in man[0])                     # his pose was drawn on his standing man: heights are counted from his head top
     for f in frames:
         v = {(x, y, z): c for x, y, z, c in f}
         sleeve = v.get((1, 3, 2), v.get((5, 3, 2)))
-        for k in gone: v.pop(k, None)
-        v.update({k: (SKIN if c == SKIN else sleeve) for k, c in add.items()})
+        dz = max(z for _, _, z, _ in f) - t0 if bob else 0   # bob: the arms go down with the body on the idle's low frame (his note, Dec 20)
+        for x, y, z in gone: v.pop((x, y, z + dz), None)
+        if dz: [v.pop(k, None) for k in gone]                # and nothing of the old arms is left behind
+        v.update({(x, y, z + dz): (SKIN if c == SKIN else sleeve) for (x, y, z), c in add.items()})
         out.append([(*k, c) for k, c in v.items()])
     lo = min(min(x for x, _, _, _ in f) for f in out)
     ly = min(min(y for _, y, _, _ in f) for f in out)

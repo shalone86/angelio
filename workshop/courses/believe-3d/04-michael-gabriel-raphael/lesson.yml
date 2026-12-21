@@ -1,0 +1,304 @@
+# The fourth "What We Believe" lesson, a 3D click-along (Dec 20, 2026). Home base is the classroom; it cuts away to
+# three scenes, one for each archangel: Michael with the angels in heaven, Gabriel with Mary at Nazareth, Raphael with
+# Tobias by the water. It takes the place of three old videos (one for each archangel). No intro or outro. Computer
+# voice. Michael and Raphael are new variations he approved (Dec 20); Tobias is his plain man in a traveler's colors.
+# Raphael is a plain bearded man (disguised) until he says who he is; then the angel appears in his place (his note).
+title: Michael, Gabriel and Raphael
+slug: michael-gabriel-raphael
+status: draft
+course: believe-3d
+number: 4
+excerpt: >-
+  The Bible names three angels: Michael, who defends us, Gabriel, who brings God's messages, and Raphael, who heals. For kids.
+replaces: [who-is-saint-michael-the-archangel, who-is-saint-gabriel-the-archangel, who-is-saint-raphael-the-archangel]
+kits: [believe, after-christmas, places-bible, places-world]
+kicker: What We Believe · Lesson 4
+voice:
+  speaker: "qwen:storyteller"
+  speed: 0.9
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#2a2466", "#5a4ab8", "#e0b060"]
+  cam: [0.0, 0.2, 1.0]
+  hero:
+    - { figure: st-michael-idle, size: 1.0, pos: [-0.95, 0, 0], face: 0.0, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085" } }
+    - { figure: gabriel-orans, size: 1.0, pos: [0.0, 0, 0.1], face: 0, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+    - { figure: st-raphael-idle, size: 1.0, pos: [0.95, 0, 0], face: -0.3, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+
+stage:
+  set: classroom
+  cast:
+    dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
+    kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
+    s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
+    s2:  { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+  props:
+    board: { kit: chalkboard, mark: board, title: "Archangels" }
+    globe: { kit: globe, mark: table }
+  away:
+    heaven:
+      set: heaven
+      cast:
+        michael: { body: woman, figure: st-michael-idle, mark: center, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085" } }
+        a1: { body: woman, figure: angel-halo-pray, mark: saint-l1, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        a2: { body: woman, figure: angel-halo-pray, mark: saint-l2, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a" } }
+        a3: { body: woman, figure: angel-halo-pray, mark: saint-l3, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#e2b085" } }
+        a4: { body: woman, figure: angel-halo-pray, mark: saint-r1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#b07a4a" } }
+        a5: { body: woman, figure: angel-halo-pray, mark: saint-r2, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0" } }
+        a6: { body: woman, figure: angel-halo-pray, mark: saint-r3, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#8a5a3a" } }
+    nazareth:
+      set: nazareth-home
+      cast:
+        gabriel: { body: woman, figure: gabriel-orans, mark: angel, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
+        mary:    { body: woman, figure: mary-idle, mark: mary, poses: { kneel: mary-pray }, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#d8a878" } }
+    shore:
+      set: galilee
+      cast:
+        # Raphael travels disguised as a man (Tobit 5): the traveler is shown until he says who he is, then the angel
+        traveler: { body: man-beard, figure: man-beard-idle, mark: walk-1, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a", shirt: "#3f7a5a", belt: "#c9a640", shoes: "#5a3b26" } }
+        raphael: { body: woman, figure: st-raphael-idle, mark: walk-1, hidden: true, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        tobias:  { body: man, figure: man-idle, mark: walk-2, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", shirt: "#b8763a", belt: "#5a3b26", shoes: "#5a3b26" } }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. Three angels have names in the Bible
+  - id: lead-1
+    say: God made more angels than we can count. But the Bible tells us the names of just a few. An Eastern Catholic catechism says
+    cues:
+      - { at: 0, camera: host, card: none, dad: wave }
+      - { at: An Eastern, dad: point }
+
+  - id: quote-1
+    say: "Holy Scripture refers to some of them by name ... Michael ... Raphael ... Gabriel."
+    quote: { cite: Christ – Our Pascha 117, highlight: by name }
+    cues:
+      - { at: 0, card: quote, dad: stand }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Michael, Gabriel, and Raphael. We call them archangels. That means they are leaders among the angels, and God
+      gives them very big jobs. Let's meet them, one at a time!
+    cues:
+      - { at: 0, camera: wide }
+
+  - id: count
+    say: How many angels does the Bible call by name? Three, ten, or one hundred?
+    ask:
+      choose:
+        - { text: Three, say: Three }
+        - { text: Ten, say: ten }
+        - { text: One hundred, say: one hundred }
+      answer: 1
+      recap: { say: "How many angels does the Bible call by name? Three, ten, or one hundred?", q: "How many angels does the Bible call by name?" }
+    cues: []
+
+  # 2. Michael defends
+  - id: lead-2
+    say: Three! First, meet Michael. The same catechism says
+    cues:
+      - { at: 0, dad: point }
+
+  - id: quote-2
+    say: "The Archangel Michael who led the battle against the fallen spirits, is called ... the chief commander of God’s army."
+    quote: { cite: Christ – Our Pascha 143, highlight: the chief commander of God’s army }
+    cues:
+      - { at: 0, go: heaven, camera: wide, card: quote, light: heaven.glory }
+      - { at: end, card: none }
+
+  - id: explain-2
+    say: >-
+      Long ago, some angels turned against God. Michael stood up and said, Who is like God? That is what his name
+      means. He led the good angels, and they won. That is why pictures show Michael with a sword. When something
+      bad frightens us, we can ask Saint Michael to defend us.
+    cues:
+      - { at: 0, camera: saints }
+
+  - id: name
+    say: What does the name Michael mean? Who is like God? God is far away? Or, God is asleep?
+    ask:
+      choose:
+        - { text: "Who is like God?", say: "Who is like God?" }
+        - { text: God is far away, say: God is far away }
+        - { text: God is asleep, say: God is asleep }
+      answer: 1
+      recap: { say: "What does the name Michael mean? Who is like God? God is far away? Or, God is asleep?", q: "What does the name Michael mean?" }
+    cues: []
+
+  # 3. Gabriel brings God's messages
+  - id: lead-3
+    say: Who is like God! Next, meet Gabriel. Gabriel is God's messenger. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: point }
+
+  - id: quote-3
+    say: The angel Gabriel announced the birth of the Precursor and that of Jesus himself.
+    quote: { cite: Catechism 332, highlight: announced the birth }
+    cues:
+      - { at: 0, go: nazareth, camera: wide, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Precursor is a big word for John the Baptist, who came to get people ready for Jesus. Gabriel announced that
+      John would be born. Then God sent Gabriel to Mary, to tell her that she would be the Mother of Jesus. And Mary
+      said yes! Gabriel brought the best news the world has ever heard.
+    cues:
+      - { at: Then God sent, mary: { head: right } }
+      - { at: And Mary said yes, camera: yes, mary: pray }
+
+  - id: job
+    say: What is Gabriel's special job? Bringing God's messages, guarding a castle, or counting the stars?
+    ask:
+      choose:
+        - { text: Bringing God's messages, say: Bringing God's messages }
+        - { text: Guarding a castle, say: guarding a castle }
+        - { text: Counting the stars, say: counting the stars }
+      answer: 1
+      recap: { say: "What is Gabriel's special job? Bringing God's messages, guarding a castle, or counting the stars?", q: "What is Gabriel's special job?" }
+    cues: []
+
+  # 4. Raphael heals
+  - id: lead-4
+    say: Bringing God's messages! And now, meet Raphael. His name means, God has healed. The Catholic Encyclopedia tells his story from the Bible. It says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: point }
+
+  - id: quote-4
+    say: He was sent by the Lord to heal him of his blindness.
+    quote: { cite: "Catholic Encyclopedia, St. Raphael", highlight: sent by the Lord to heal }
+    cues:
+      - { at: 0, go: shore, camera: pair, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-4
+    say: >-
+      A young man named Tobias had to go on a long trip. A friendly traveler walked with him and kept him safe the
+      whole way. Tobias thought he was just a man. When they came home, the traveler helped to heal Tobias's father, who was blind. Then he told them
+      his secret. I am the angel Raphael! Raphael reminds us that God takes care of us when we travel, and when we
+      are sick.
+    cues:
+      - { at: A friendly traveler, tobias: { head: right } }
+      - { at: I am the angel, hide: traveler, show: raphael, tobias: wave }
+
+  - id: who
+    say: Who walked with Tobias and kept him safe? Raphael, Michael, or Gabriel?
+    ask:
+      choose:
+        - { text: Raphael, say: Raphael }
+        - { text: Michael, say: Michael }
+        - { text: Gabriel, say: Gabriel }
+      answer: 1
+      recap: { say: "Who walked with Tobias and kept him safe? Raphael, Michael, or Gabriel?", q: "Who walked with Tobias and kept him safe?" }
+    cues: []
+
+  # 5. The Church remembers them
+  - id: lead-5
+    say: Raphael! The Church loves these three archangels, and she remembers them when she prays. The Catechism says
+    cues:
+      - { at: 0, go: home, camera: wide, dad: stand }
+
+  - id: quote-5
+    say: "She celebrates the memory of certain angels more particularly ... St. Michael, St. Gabriel, St. Raphael, and the guardian angels."
+    quote: { cite: Catechism 335, highlight: celebrates the memory }
+    cues:
+      - { at: 0, card: quote }
+      - { at: end, card: none }
+
+  - id: explain-5
+    say: >-
+      The archangels even have their own feast days. In Roman Catholic churches, Saint Michael's feast is September
+      twenty-ninth, and Gabriel and Raphael are remembered with him. In Eastern Catholic churches, the feast is
+      November eighth. On those days we thank God for Michael, who defends us, Gabriel, who brings good news, and
+      Raphael, who heals.
+    cues:
+      - { at: 0, camera: host }
+
+  - id: teach
+    say: >-
+      Now you're the teacher! Your class wants to know about the archangels. Which sentence goes on the board?
+      Michael defends, Gabriel brings news, Raphael heals. The archangels are three kings. Or, the archangels are
+      people who died?
+    ask:
+      choose:
+        - { text: "Michael defends, Gabriel brings news, Raphael heals.", say: "Michael defends, Gabriel brings news, Raphael heals" }
+        - { text: The archangels are three kings., say: three kings }
+        - { text: The archangels are people who died., say: people who died }
+      answer: 1
+      write: board
+      hold: 4.4
+      then: { kid: reach, s1: wave, s2: wave }
+      recap:
+        say: True or false? Gabriel told Mary that she would be the Mother of Jesus.
+        q: "True or false? Gabriel told Mary that she would be the Mother of Jesus."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: class, show: [s1, s2], dad: { walk: host-aside }, kid: { head: ahead } }
+      - { at: Your class, kid: { walk: board-side } }
+      - { at: Which sentence, camera: board }
+
+  - id: taught
+    say: Your class learned it! Michael defends, Gabriel brings news, and Raphael heals. You're a great teacher.
+    cues:
+      - { at: 0, camera: class }
+
+  - id: remember
+    say: Let's remember! Four quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: wide, kid: stand }
+
+  - id: goodbye
+    say: Great remembering! Saint Michael, Saint Gabriel, and Saint Raphael, pray for us!
+    cues:
+      - { at: 0, camera: end, dad: wave }
+
+sources:
+  - { id: ccc, label: Catechism of the Catholic Church, url: "https://www.vatican.va/archive/ENG0015/__P1A.HTM" }
+  - id: cop
+    label: "Christ – Our Pascha: Catechism of the Ukrainian Catholic Church"
+    file: sources-local/ugcc-catechism.txt
+    url: "https://ukrcatholic.org/fileadmin/user_upload/PDFs/Our_Faith/Christ-our-Pascha-Catechism-of-the-Ukrainian-Catholic-Church-by-Comission-for-the-Catehism-z-lib.org_.pdf"
+  - { id: ce-raphael, label: "Catholic Encyclopedia: St. Raphael", url: "https://www.newadvent.org/cathen/12640b.htm" }
+  - { id: ce-michael, label: "Catholic Encyclopedia: St. Michael the Archangel", url: "https://www.newadvent.org/cathen/10275b.htm" }
+
+claims:
+  - says: The Bible names three angels, Michael, Gabriel and Raphael; we call them archangels.
+    in: [lead-1, quote-1, explain-1, count]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 117, text: "Holy Scripture refers" }
+      - { from: cop, cite: Christ – Our Pascha 117, text: "to some of them by name: Michael" }
+      - { from: ce-raphael, cite: "Catholic Encyclopedia, St. Raphael", text: "only three, Gabriel, Michael and Raphael, are mentioned in the canonical Scriptures" }
+  - says: Michael led the good angels against the fallen ones; his name means "Who is like God?"
+    in: [lead-2, quote-2, explain-2, name]
+    quotes:
+      - { from: cop, cite: Christ – Our Pascha 143, text: "the Archangel Michael who led the battle against the fallen spirits" }
+      - { from: cop, cite: Christ – Our Pascha 143, text: "the chief commander of God’s army" }
+      - { from: cop, cite: Christ – Our Pascha 143, text: "“Who is like God?” (in Hebrew, Michael)" }
+  - says: Gabriel is God's messenger; he announced the births of John the Baptist and of Jesus.
+    in: [lead-3, quote-3, explain-3, job, teach]
+    quotes:
+      - { from: ccc, cite: CCC 332, text: "the angel Gabriel announced the birth of the Precursor and that of Jesus himself" }
+  - says: Raphael, whose name means "God has healed", traveled with Tobias, healed his father's blindness, and then said who he was.
+    in: [lead-4, quote-4, explain-4, who]
+    quotes:
+      - { from: ce-raphael, cite: "Catholic Encyclopedia, St. Raphael", text: "he was sent by the Lord to heal him of his blindness" }
+      - { from: ce-raphael, cite: "Catholic Encyclopedia, St. Raphael", text: "the travelling companion of the younger Tobias" }
+      - { from: ce-raphael, cite: "Catholic Encyclopedia, St. Raphael", text: "the angel Raphael, one of the seven, who stand before the Lord" }
+  - says: The Church remembers the archangels in her liturgy and on feast days (September 29 in the West, November 8 in the East).
+    in: [lead-5, quote-5, explain-5, taught, goodbye]
+    quotes:
+      - { from: ccc, cite: CCC 335, text: "she celebrates the memory of certain angels more particularly (St. Michael, St. Gabriel, St. Raphael, and the guardian angels)" }
+      - { from: ce-michael, cite: "Catholic Encyclopedia, St. Michael", text: "His feast (29 September)" }
+      - { from: cop, cite: Christ – Our Pascha 143, text: "The Church commemorates the feast of the Archangel Michael and" }
+    note: >-
+      Since 1969 the Roman calendar keeps Michael, Gabriel and Raphael together on September 29 (the Catholic Encyclopedia,
+      from 1911, gives that day for Michael alone). Eastern churches keep the feast of Michael and all the bodiless powers on
+      November 8 (November 21 on the old calendar).
