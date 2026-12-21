@@ -73,6 +73,9 @@ export function makeLevel(level, seed = Date.now()) {
         answer: item.sentences[item.oddIndex],
       };
     }
+    if (type === "proof") {
+      return { ...item, type, answer: item.mark, choices: shuffle(item.marks, rand) };
+    }
     if (type === "type-word" || type === "type-sentence" || type === "write-free") {
       return { ...item, type };
     }

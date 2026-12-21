@@ -353,6 +353,7 @@
         throne: { pos: [0.6, 1.8, -0.4], look: [0, 1.4, -4.0] },
         visitor: { pos: [1.3, 2.3, -3.3], look: [-0.2, 0.9, 0.6] },           // from beside the throne, down the hall
         side: { pos: [-2.4, 1.6, 1.6], look: [0.4, 1.1, -3.0] },
+        court: { pos: [0.5, 1.7, 0.6], look: [0.5, 1.2, -3.8] },                // the king and the advisers on the dais, close enough for faces
         council: { pos: [0.2, 3.4, 5.4], look: [0, 0.8, -1.2] },
       },
       tick(t, idle) {

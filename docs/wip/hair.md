@@ -1,7 +1,8 @@
 # Hair test: 4 ways to liven up his characters' hair (code only)
 
 **Status (Dec 21, 2026):** **his pick: 1 Swing + 2 Bounce together, at the lowest setting (`amount` 0.4).** No Breeze, no Shine. Built into the 3D lesson engine (`hairPlan`, `life` in `workshop/three/core.js`); the games don't have it yet.
-**Next step:** he watches it in a lesson; then the games if he wants it there.
+**His note on the Advent lesson (Dec 21):** "make the hair bounce less prominent": the bounce is now 0.4 of what it was (`HAIR_BOUNCE`); swing unchanged. "Everything else looks good."
+**Next step:** the games, if he wants it there.
 
 ![The stage: his woman, girl, man and boy](hair-review/stage.png)
 

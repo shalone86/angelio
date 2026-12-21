@@ -5,6 +5,7 @@
 import { PATTERNS, makePhonics, patternById } from "./phonics.js";
 import { withSkills, makeSkillQuestion } from "./skills.js";
 import "./content.js"; // the Studio's lessons, in place before the levels below are built
+import { withMeaning, makeMeaningQuestion, roundOrder } from "./meaning.js"; // "what does it mean?" levels (meaning.js)
 import { STORIES } from "./stories.js"; // 1st grade's Stories: readings with questions, also from the Studio (stories.js)
 
 // Letter order follows the common early-phonics groups: s a t p i n, then m d g o c k, then e u r h b f l,
@@ -101,7 +102,7 @@ const phonics = (grade, level) => PATTERNS.filter((p) => p.grade === grade && p.
 /** The Stories of a grade, after its phonics levels: one level each, id "story-<reading id>". Empty until the readings have loaded. */
 const storyStages = (grade) => STORIES.filter((s) => s.grade === grade).map((s) => ({ id: `story-${s.id}`, grade, level: 3, type: "story", title: s.title, emoji: "📖", story: s }));
 
-export const allStages = () => withSkills([
+export const allStages = () => withMeaning(withSkills([
   // PreK, Level 1: the letters
   { id: "p-letters-1", grade: 1, level: 1, type: "letters", group: 0, title: "Letters s a t p i n", emoji: "🌱" },
   { id: "p-letters-2", grade: 1, level: 1, type: "letters", group: 1, title: "Letters m d g o c k", emoji: "🌿" },
@@ -122,7 +123,7 @@ export const allStages = () => withSkills([
   ...withHearts(phonics(2, 2)),
   // 1st to 5th grade (Read Aloud): phonics.js, two levels each
   ...[3, 4, 5, 6, 7].flatMap((g) => [...phonics(g, 1), ...phonics(g, 2), ...storyStages(g)]),
-]);
+]));
 export let STAGES = allStages().filter((s) => APP_GRADES.includes(s.grade));
 /** Build the levels again after the lessons change (the Studio's preview, or a fresher copy). */
 export function rebuildStages() { STAGES = allStages().filter((s) => APP_GRADES.includes(s.grade)); }
@@ -214,6 +215,7 @@ export function makeQuestion(stage, k, rand) {
       return { type: "build", word: w, emoji: e, letters: [...w], prompt: `Build the word`, say: `Let's build ${w}. ${[...w].map((l) => snd(LETTERS[l].sound)).join("... ")}. ${w}!`,
         answer: w, tiles: shuffle([...w, ...extra], rand) };
     }
+    case "meaning": return makeMeaningQuestion(stage, k, rand);
     default: return makeSkillQuestion(stage, k, rand); // last sounds, b/d, vowels, middle sounds, Swap-a-Sound (skills.js)
   }
   throw new Error(`unknown stage type ${stage.type}`);
@@ -229,6 +231,7 @@ export function makeStage(stage, seed = Date.now()) {
   const rand = seeded(seed);
   if (stage.type === "phonics") return makePhonics(patternById(stage.pattern), rand).map((q) => ({ ...q, pattern: stage.pattern }));
   if (stage.type === "letters") stage = { ...stage, _order: shuffle(GROUPS[stage.group], rand) }; // six different letters each round
+  if (stage.type === "meaning") stage = { ...stage, _order: roundOrder(stage, rand) }; // every item once before any repeats
   const out = [];
   for (let k = 0; k < PER_STAGE; k++) {
     let q, tries = 0;

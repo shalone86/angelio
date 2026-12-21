@@ -405,7 +405,7 @@
     if (recapOn && RECAPS.length) {
       const k = smooth((t - TL.recapAt) / 0.5) * (1 - smooth((t - TL.duration + 1.0) / 0.8));
       const last = RECAPS[RECAPS.length - 1], learned = t >= last.t1;
-      const pw = Math.min(W * (learned ? 0.5 : 0.44), learned ? 600 : 500), px = learned ? (W - pw) / 2 : 28, py = 28;
+      let pw = Math.min(W * (learned ? 0.5 : 0.44), learned ? 600 : 500); const py = 28;
       let fs = 22, lines, total;
       const measure = () => {
         lines = RECAPS.map((r) => {
@@ -417,6 +417,10 @@
       };
       measure();
       while (total > H - 150 && fs > 14) { fs -= 1; measure(); }
+      // a small screen with five questions still ran past the bottom (his note): widen the card, then shrink the words
+      while (total > H - 44 && pw < W - 56) { pw = Math.min(W - 56, pw + 40); measure(); }
+      while (total > H - 44 && fs > 10) { fs -= 1; measure(); }
+      const px = learned ? (W - pw) / 2 : 28;
       c.globalAlpha = k;
       c.fillStyle = "rgba(10,5,20,0.3)"; rr(c, px + 3, py + 6, pw, total, 20); c.fill();
       c.fillStyle = CREAM; rr(c, px, py, pw, total, 20); c.fill();
