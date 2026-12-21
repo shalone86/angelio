@@ -31,10 +31,10 @@ for (const s of L.sections) {
   else if (s.ask) { n++; out.push(`**Question ${n}.** ${say}\n` + (s.ask.choose || []).map((x, i) => `- ${i + 1 === s.ask.answer ? "**" + (x.text ?? x) + "** ✓" : (x.text ?? x)}`).join("\n")); }
   else if (say) out.push(say);
 }
-const head = `# Confession: the script (draft for Shalone)
+const head = `# Confession: the script
 
-**Status (Dec 21, 2026):** a draft. Nothing is approved. The words are his to change; the quotations are exact and
-checked against their sources (\`npm run check\`). ${words} words, about 6 minutes 40. No intro or outro (his to write if he
+**Status (Dec 21, 2026):** he approved this script and its five questions ("Good, go on to the voice"). The video is
+not approved yet. The quotations are exact and checked against their sources (\`npm run check\`). ${words} words, about 6 minutes 40. No intro or outro (his to write if he
 wants them). The lesson: \`workshop/courses/${ID}/lesson.yml\`. This page: \`node docs/wip/adult-look/tryout/script-page.cjs\`.
 
 Lines in *italics* are what is on screen.

@@ -3,7 +3,8 @@
 # (`cards: missal`). The host walks in, goes to confession himself and prays his penance, so the three acts are seen,
 # not only said; the woman is next in line. Three cut-aways: the nave he walks up, an Eastern church for the East's own
 # words, and a picture gallery with Rembrandt's prodigal son.
-# A DRAFT for him: he approves the script and the questions first, then the video. No intro or outro. No voice yet.
+# He approved the script and the five questions on Dec 21, 2026 ("Good, go on to the voice"). The video is not approved
+# yet: status stays draft until he says so. No intro or outro.
 title: Confession
 slug: confession
 status: draft
@@ -15,7 +16,10 @@ excerpt: >-
 kits: [latin, east, places, gallery, missal]
 kicker: The Seven Sacraments
 cards: missal                  # the grown-up card look (three/README.md)
-music:                         # a first pick for the draft (the music is his to choose), quiet under the voice
+voice:                         # his calm storyteller man (his pick for a man, Dec 18), made on his Mac (Qwen)
+  speaker: "qwen:storyteller"
+  speed: 0.9
+music:                         # his choice, Dec 21: keep Amazing Grace, quiet
   song: amazing-grace-lofi
   volume: 0.08
 

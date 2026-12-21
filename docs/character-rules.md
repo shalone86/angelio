@@ -237,7 +237,8 @@ shine kept), a finer code-made body, every pose code-made. Each is two files, `-
 frame order plus a four-frame walk, pray standing, bless), made by `node tools/tall-cast.mjs` and on his checklist
 (group "Grown-up lessons: the tall people"; his upload with that slug wins). In a lesson: `size: 0.9302`,
 `look: { eyes, hair }` with the file's real colors, another dress or stole with `recolor:`. They never stand in a
-kids lesson beside his 8-high people. Not in the Voxel Diorama and no stickers yet: those are the kids' and his call.
+kids lesson beside his 8-high people. Not in the Voxel Diorama and no stickers: his choice, Dec 21 ("grown-up site
+only").
 
 ## Clergy clothes
 

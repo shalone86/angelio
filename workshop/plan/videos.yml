@@ -473,7 +473,7 @@ videos:
   - {id: walk-through-the-mass, title: "A Walk Through the Mass", course: mass-walk, status: todo, note: "The Latin church set, updated first (sanctuary three steps up: altar, tabernacle with the red lamp, chairs, ambo, credence table): may split into several short videos."}
 
   # ── For grown-ups (catholiccourses.org; not sent to Watch & Sing: its course.yml says watch: false) ──
-  - {id: grown-ups-confession, title: "Confession (for grown-ups)", course: grown-ups, status: script, lesson: grown-ups-3d/01-confession, note: "The first grown-up 3D lesson, Dec 21, 2026: tall people, Caravaggio light, missal cards. Six quotations (CCC 1446, 1441, 1491, 1467, 1468; Christ – Our Pascha 456), five questions. A draft: he approves the script and quiz, then the video."}
+  - {id: grown-ups-confession, title: "Confession (for grown-ups)", course: grown-ups, status: approved, lesson: grown-ups-3d/01-confession, note: "The first grown-up 3D lesson, Dec 21, 2026: tall people, Caravaggio light, missal cards. Six quotations (CCC 1446, 1441, 1491, 1467, 1468; Christ – Our Pascha 456), five questions. He approved the script and quiz Dec 21 (\"Good, go on to the voice\"); next the voice (qwen:storyteller, on his Mac), then the video for his approval."}
 
 # The bonus shelf: old videos that stay up as they are (saints, popes, comics). Not part of the stopping point; redo any
 # of them only if he wants to.

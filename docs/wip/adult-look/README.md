@@ -1,7 +1,7 @@
 # The grown-up look for the Catechism series (try-out)
 
-**Status (Dec 21, 2026):** the first real grown-up lesson is drafted: **Confession** (section 9), with its script
-and a clip. Nothing is approved. The three tall people are real character files on his Drawings checklist, the
+**Status (Dec 21, 2026):** the first real grown-up lesson, **Confession** (section 9): **he approved the script and
+its five questions** ("Good, go on to the voice"). The video is not approved yet. The three tall people are real character files on his Drawings checklist, the
 Caravaggio light and the gallery are in the engine, and the missal cards are in the real player (section 8). His
 kids lessons are unchanged, and `npm test` checks that.
 **His choices (Dec 21, 2026):** tall style **2, double detail** (his head doubled, a finer body), and **Caravaggio
@@ -13,8 +13,11 @@ His answers (Dec 21): **one skin** (not softer, not rounded), cards **D, missal 
 in Angelio and shown on the courses site**.
 His pick after the cards (Dec 21): **the first real lesson** ("you choose the topic, I find 3 to 5 Catechism quotes
 and build the script for you to approve").
-**Next step:** he reads the Confession script and its five questions (`confession-script.md`) and says what to
-change; then the voice (his recording, or the computer voice on his Mac) and the video for his approval. After that:
+His answers on the draft (Dec 21): the music stays (**Amazing Grace, quiet**); the tall people are for the **grown-up
+site only** (not in the kids' Voxel Diorama, no stickers); the voice is made **on his Mac** (his local voices, not
+Cloudflare: "to save on cloudflare tokens, and the voices sound better").
+**Next step:** the voice (`qwen:storyteller`, speed 0.9, his calm man), checked word by word with Whisper; then a
+look at every scene with the real timing, and the video for his approval. After that:
 the marriage lesson (the wedding set is ready, section 6), and getting finished videos onto the courses site.
 **Where it lives (his choice, Dec 21):** the lessons are made here, in `workshop/`, because the engine, his church,
 the confessional and the wedding set are here and are shared with the kids lessons; a second copy in the courses repo
@@ -141,7 +144,8 @@ E, no boxes):
 
 ## 9. The first real lesson: Confession
 
-`workshop/courses/grown-ups-3d/01-confession/` (a draft, `status: draft`). The script to read: **`confession-script.md`**.
+`workshop/courses/grown-ups-3d/01-confession/` (`status: draft` until he approves the video). The script, approved by
+him Dec 21: **`confession-script.md`**.
 
 ![Stills: the aisle, the confessional, a quotation, the East, kneeling, the absolution, the painting, a question](confession.jpg)
 
@@ -154,8 +158,7 @@ The clip: `confession.mp4` (six stretches of the lesson, 1 minute 46, no sound).
   icon of Christ, the priest standing beside), and a gallery with Rembrandt's prodigal son. Every card was checked
   at video size and at phone width: no face is under one. Nobody walks into anything (the engine's check).
 - **Doesn't:** no voice yet (beeps; his recording or the computer voice is made on his Mac), so the clip is silent
-  and its timing is a guess. No intro or outro. 717 words, over the 550 to 650 guide. The music is a first pick
-  (Amazing Grace, quiet), his to change. Nobody makes the sign of the cross at the absolution (the tall people
+  and its timing is a guess. No intro or outro. 717 words, over the 550 to 650 guide (he approved it as it is). Nobody makes the sign of the cross at the absolution (the tall people
   have no such pose yet). It can't go to Watch & Sing (`watch: false` on the course): how it gets
   onto catholiccourses.org is not built.
 
