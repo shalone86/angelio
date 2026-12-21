@@ -518,6 +518,10 @@ wherever a sound is marked `{{tuh}}` in spoken text (kit `tts.js` → `setClips`
   draft editing in place, and a live Grade 3–4 Writer's Checklist) — complete sentences, building/finishing/expanding/combining
   sentences, fixing run-ons, beginning/middle/end, how-to steps, friendly letters & envelopes, topic/closing sentences,
   "what doesn't belong", transitions, fact vs. opinion + reasons, ordering paragraphs, "show don't tell", summaries, and editing drafts.
+  **Dec 21, 2026: +12 levels (51 total), built, not yet checked by the owner** (`docs/wip/learning-gaps/writing-units.md`): personal story
+  (My Story in Order, Beginnings and Endings), persuading paragraph (Opinion and Reasons, Because/Also/So, Build a Persuading Paragraph),
+  poems (rhyming words in 3rd; clap the beats and AABB in 4th), book report (parts, fill it in), and proofreading with Grammar!'s eight
+  marks (two levels, 4th grade). 4th grade now has 16 levels. Not done: free typed story/poem/report, a saint story unit.
   **5th grade** (Dec 2026, 9 levels, now 39 in all): Meet the Essay (tap the introduction, body and conclusion), Build the Essay,
   Back It Up (evidence for a reason), Give an Example (free writing), Link Your Ideas (in contrast, similarly, consequently,
   specifically, in addition), Hook the Reader, Let Them Talk (dialogue), Trim the Extra Words, Link & Type.
