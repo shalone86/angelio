@@ -352,13 +352,13 @@
       const mark = set.marks[c.mark];
       fig.group.position.set(...mark.pos);
       fig.group.rotation.y = mark.face ?? 0;
-      scene.add(fig.group); glowFigure(THREE, fig, c.glow);
+      scene.add(fig.group); glowFigure(THREE, fig, c.glow, c.glowAmount);
       cast[name] = { ...fig, spec: c, home: c.mark, marks: set.marks, solids: set.solids };
     }
     // people in an away scene (`stage.away.<name>.cast`): his characters there, on that scene's marks (`lie: true` lies down)
     for (const a of Object.values(away)) for (const [name, c] of Object.entries(a.spec.cast || {})) {
       const fig = c.cells ? voxFigure(THREE, c.cells, name, c.size ?? (/^child/.test(c.body) ? 0.8 : 1), c.lie, c.poseCells, { halo: c.halo ?? (isAngel(c) || undefined), angel: isAngel(c), glow, eyes: c.look?.eyes ?? "#0066ff", hair: c.look?.hair ?? "#255359" }) : standIn(THREE, /^child/.test(c.body) ? 0.68 : 1, name);
-      a.scene.add(fig.group); glowFigure(THREE, fig, c.glow);
+      a.scene.add(fig.group); glowFigure(THREE, fig, c.glow, c.glowAmount);
       cast[name] = { ...fig, spec: c, home: c.mark, marks: a.set.marks, solids: a.set.solids };
     }
 
@@ -678,9 +678,11 @@
   // block size, so everyone stands the same height. `poses` ({ walk, kneel }: his walk and kneel models' frames) are
   // shown while walking and for the kneel/pray pose.
   // `glow: "#ffe7a8"` on a cast member: their whole body gives off that light (the Child in the manger)
-  function glowFigure(THREE, fig, color) {
+  // `glow: <color>` on a cast entry: the figure shines and lights what is near. `glowAmount` (default 0.3) is how
+  // strongly its own colors wash toward the glow: keep it near 0.12 for a grown figure so the face stays readable.
+  function glowFigure(THREE, fig, color, amt = 0.3) {
     if (!color) return;
-    fig.group.traverse((o) => { if (o.isMesh && o.material?.emissive) { o.material.emissive = new THREE.Color(color); o.material.emissiveIntensity = 0.3; } });
+    fig.group.traverse((o) => { if (o.isMesh && o.material?.emissive) { o.material.emissive = new THREE.Color(color); o.material.emissiveIntensity = amt; } });
     const l = new THREE.PointLight(color, 0.9, 1.6, 2); l.position.y = 0.25; fig.group.add(l);
   }
 

@@ -14,7 +14,7 @@
 //   SETS["eden"]          the garden of Eden: trees, flowers, a river, the fruit tree in the middle. Marks: adam, eve,
 //                         walk-a, walk-b. Shots: wide, pair, tree.
 //   SETS["wilderness"]    desert under a mountain, tents, stones. Option `night` (stars). Marks: one, two, three,
-//                         tent, mount. Shots: wide, close, sky, mount. Part `mount.fire` (fire and cloud on the top).
+//                         tent, mount. Shots: wide, close, sky, mount. Part `mount.fire` (fire and cloud on the top). A little dust blows across.
 //   SETS["roman-street"]  a street in a Roman city: paving, houses with tile roofs, a columned porch with steps, a
 //                         fountain, a market stall, an arch at the end. Option `night`. Marks: speaker (on the steps),
 //                         c1…c8 (listeners), walk-a, walk-b, stall, fountain, arch. Shots: wide, steps, crowd, arch.
@@ -424,6 +424,8 @@
     const campL = new THREE.PointLight("#ffb060", night ? 0.9 : 0.25, 7, 1.6); campL.position.set(3.0, 0.7, -1.7); scene.add(campL);
     if (night) { stars(THREE, scene, 150); stars(THREE, scene, 80, -26); scene.add(new THREE.HemisphereLight("#b8c4f0", "#5a5a68", 0.95)); sun(THREE, scene, "#d8e0ff", 0.5, [-3, 10, 4], [0, 0, -2], 10); }
     else { scene.add(new THREE.HemisphereLight("#fff4dc", "#c8a878", 0.86)); sun(THREE, scene, "#fff0cc", 0.64, [3, 10, 5], [0, 0, -2], 10); }
+    // a little wind: thin puffs of dust drifting low across the sand, and the thorn bushes' tops left alone (his note: just a bit)
+    const dust = Array.from({ length: 12 }, (_, i) => { const m = box(0.5 + hash(i, 61) * 0.7, 0.05 + hash(i, 62) * 0.06, 0.16 + hash(i, 63) * 0.2, night ? "#a8a094" : "#f0dcb0", 0, 0, 0, { cast: false, recv: false, transparent: true, opacity: 0 }); m.material.depthWrite = false; return { m, z: -7 + hash(i, 64) * 9, y: 0.12 + hash(i, 65) * 0.5, sp: 0.7 + hash(i, 66) * 0.9, ph: hash(i, 67) * 26 }; });
     let fireOn = 0;
     return {
       marks: {
@@ -438,6 +440,7 @@
       },
       parts: { "mount.fire": { fade: 2.2, set(k) { fireOn = k; } } },
       tick(t, idle) {
+        for (const d of dust) { const u = ((idle * d.sp + d.ph) % 26) / 26; d.m.position.set(-13 + u * 26, d.y + Math.sin(idle * 1.3 + d.ph) * 0.06, d.z); d.m.material.opacity = Math.sin(u * Math.PI) * (night ? 0.2 : 0.34); }
         flame.material.opacity = fireOn * (0.85 + Math.sin(idle * 7) * 0.12); flame.scale.y = 1 + Math.sin(idle * 9) * 0.15;
         cloud.forEach((c, i) => { c.material.opacity = fireOn * 0.85; c.position.x += Math.sin(idle * 0.3 + i) * 0.0008; });
         fireL.intensity = fireOn * 1.2; blaze.scale.y = 1 + Math.sin(idle * 10) * 0.25;

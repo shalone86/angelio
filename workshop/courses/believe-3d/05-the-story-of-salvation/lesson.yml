@@ -1,6 +1,6 @@
 # The fifth "What We Believe" lesson, a 3D click-along (Dec 20, 2026). Home base is the classroom; it cuts away to
 # five scenes down the long road from the first promise to Jesus: Adam and Eve in the garden, Abraham under the stars,
-# Moses and the people at Mount Sinai, King David and the prophet Isaiah on the hills of Bethlehem, and the manger.
+# Moses and the people at Mount Sinai, King David and the prophet Isaiah in the throne room, and the manger.
 # It ends at the empty tomb. No intro or outro. Computer voice. All characters are his (the Jesse Tree people).
 title: The Story of Salvation, from Adam to Jesus
 slug: the-story-of-salvation
@@ -10,7 +10,7 @@ number: 5
 excerpt: >-
   God made a promise to Adam and Eve, and kept it. Follow the promise through Abraham, Moses, David and the prophets, all the way to Jesus. For kids.
 watch_id: the-story-of-salvation
-kits: [believe, jesse-tree, christmas, places-bible, places-world]
+kits: [believe, jesse-tree, christmas, places, places-bible, places-world]
 kicker: What We Believe · Lesson 5
 voice:
   speaker: "qwen:storyteller"
@@ -32,9 +32,10 @@ stage:
   set: classroom
   cast:
     dad: { body: man-beard, figure: man-beard-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#4a2c1a" } }
-    kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#f0c69a", shirt: "#e8574a", shoes: "#3a2a20" } }
-    s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a", dress: "#f0b632", shoes: "#5a3a1e" } }
-    s2:  { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#e0b060", eyes: "#2a1a10", skin: "#f6d2b0", shirt: "#4f9a48", shoes: "#3a2a20" } }
+    # the class is a mix of children (his note, Dec 21): Black, Asian, Hispanic
+    kid: { body: child, figure: child-idle, mark: kid, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#e8574a", shoes: "#3a2a20" } }
+    s1:  { body: child-girl, figure: child-girl-idle, mark: class-a, hidden: true, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", dress: "#f0b632", shoes: "#5a3a1e" } }
+    s2:  { body: child, figure: child-idle, mark: class-b, hidden: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", shirt: "#4f9a48", shoes: "#3a2a20" } }
   props:
     board: { kit: chalkboard, mark: board, title: "God's Promise" }
     globe: { kit: globe, mark: table }
@@ -58,13 +59,14 @@ stage:
         mother: { body: woman, figure: manna-idle, mark: three, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a" } }
         boy:    { body: child, figure: manna-boy-idle, mark: kid-l, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
         girl:   { body: child-girl, figure: manna-girl-idle, mark: kid-r, look: { hair: "#2a1a10", eyes: "#2a1a10", skin: "#c68c5a" } }
-    hills:
-      set: hills
+    palace:
+      # King David belongs in a throne room (his note, Dec 21)
+      set: throne-hall
       cast:
-        david:  { body: man-beard, figure: king-david-idle, mark: david, look: { hair: "#a0542a", eyes: "#2a1a10", skin: "#d8a878" } }
-        isaiah: { body: man-beard, figure: isaiah-idle, mark: jesse, hidden: true, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#c89060" } }
-      props:
-        flock: { kit: flock, mark: flock }
+        david:  { body: man-beard, figure: king-david-idle, mark: king, look: { hair: "#a0542a", eyes: "#2a1a10", skin: "#d8a878" } }
+        isaiah: { body: man-beard, figure: isaiah-idle, mark: advisor-r, hidden: true, look: { hair: "#9a9a9a", eyes: "#2a1a10", skin: "#c89060" } }
+        guard-l: { body: man-beard, figure: man-beard-idle, mark: guard-l, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#7a2a2a", belt: "#c9a640", shoes: "#4a2c1a" } }
+        guard-r: { body: man, figure: man-idle, mark: guard-r, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060", shirt: "#7a2a2a", belt: "#c9a640", shoes: "#4a2c1a" } }
     bethlehem:
       set: bethlehem-cave
       cast:
@@ -80,7 +82,7 @@ stage:
       set: calvary
       time: dawn
       cast:
-        jesus: { body: man-beard, figure: jesus-risen-idle, mark: risen, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
+        jesus: { body: man-beard, figure: jesus-risen-idle, mark: risen, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
 
 sections:
   - id: title
@@ -199,7 +201,7 @@ sections:
     say: Through the prophets, God forms his people in the hope of salvation.
     quote: { cite: Catechism 64, highlight: the hope of salvation }
     cues:
-      - { at: 0, go: hills, camera: wide, card: quote }
+      - { at: 0, go: palace, camera: wide, card: quote }
       - { at: end, card: none }
 
   - id: explain-4
@@ -208,8 +210,8 @@ sections:
       like Isaiah, told the people more. The Savior will be born in Bethlehem. A virgin will be his mother. He will
       be called Emmanuel, which means God is with us. So the people hoped, and prayed, and waited.
     cues:
-      - { at: 0, camera: close }
-      - { at: Then the prophets, show: isaiah, camera: wide }
+      - { at: 0, camera: throne }
+      - { at: Then the prophets, show: isaiah, camera: court }
 
   - id: town
     say: Where did the prophets say the Savior would be born? Bethlehem, Egypt, or Rome?
@@ -242,7 +244,7 @@ sections:
       save us from sin and death. God kept every promise!
     cues:
       - { at: 0, camera: holy-family }
-      - { at: Jesus died, go: easter, camera: garden }
+      - { at: Jesus died, go: easter, camera: garden, light: tomb.stone }
 
   - id: teach
     say: >-
@@ -265,12 +267,12 @@ sections:
     cues:
       - { at: 0, go: home, camera: class, show: [s1, s2], dad: { walk: host-aside }, kid: { head: ahead } }
       - { at: Your class, kid: { walk: board-side } }
-      - { at: Which sentence, camera: board }
+      - { at: Which sentence, camera: board, kid: { head: up } }   # he is shorter than the board: he looks up at it (his note)
 
   - id: taught
     say: Your class learned it! God promised a Savior, and Jesus is the Savior. You're a great teacher.
     cues:
-      - { at: 0, camera: class }
+      - { at: 0, camera: class, kid: { head: ahead } }
 
   - id: remember
     say: Let's remember! Five quick questions.
