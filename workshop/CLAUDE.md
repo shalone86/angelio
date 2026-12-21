@@ -8,6 +8,7 @@ video checklist; the stopping point is in the Angelio ROADMAP.md, "Videos: the s
 This folder runs on his Mac only (`npm install` here once; it isn't part of the website and isn't in the repo's
 workspaces). Moved here from shalone86/sdcourses in Nov 2026; that repo is now the archive (the adult courses, the Ghost
 theme and publishing, Battles, Town, the PICO-8 game tools). His adult videos are finished: everything here is for kids.
+(Dec 21, 2026: he plans a new adult Catechism series; how to stage it: `docs/adult-video-guide.md`.)
 
 - **The owner is Shalone Cason, a man (he/him).** In the recordings he is Dad; his wife is Mom. Never call him "she".
 
