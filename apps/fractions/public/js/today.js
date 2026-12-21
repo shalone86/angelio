@@ -14,6 +14,8 @@ const ABOUT = {
   "g4-mixedop": "add subtract mixed numbers regroup",
   "g4-times": "multiply fraction by whole number",
   "g4-tenths": "decimals tenths hundredths decimal fractions",
+  "g3-whole": "whole as a fraction one whole n over n same top and bottom 4/4 equals 1",
+  "g4-halves-dec": "one half 0.5 one fourth 0.25 three fourths 0.75 fractions to decimals",
   "g4-decimals": "compare decimals order decimals number line",
   "g5-addunlike": "add fractions unlike denominators common denominator",
   "g5-subunlike": "subtract fractions unlike denominators common denominator",

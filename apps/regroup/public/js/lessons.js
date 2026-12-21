@@ -3,6 +3,7 @@
 
 import { PLACES, WORLDS, count, exampleFor, zeroExampleFor, hasZeroDemo, plan, digits, placesFor, fmtProb, meetTasks } from "./math.js";
 import { spoken } from "./spoken.js";
+import { pairsHtml } from "./sense12.js";
 import { placeDigits, placeClass, placeInfo, splitNum, fmtN, words, expandedParts } from "./sense.js";
 
 const c = (i, text) => `<b class="c${i}">${text}</b>`; // text in a place's color
@@ -222,6 +223,35 @@ const pname = (i) => pc(i, placeInfo(i).name);
 const exp = (x) => expandedParts(x).map((p) => pc(p.place, fmtN(p.value))).join(" + ");
 
 const SENSE_CARDS = {
+  "sense-cmp2": () => ({
+    title: "Meet Greater & Less",
+    rule: `Look at the <b>${pname(1)}</b> first: more tens is the bigger number. If the tens are the same, look at the ${pname(0)}. <b>&gt;</b> is greater than, <b>&lt;</b> is less than, <b>=</b> is the same. The open side faces the bigger number.`,
+    exampleHtml: `
+      <p class="lesson-problem">${num(47)} ? ${num(52)}</p>
+      ${step(`The ${pname(1)} decide: ${pc(1, "4 tens")} &lt; ${pc(1, "5 tens")}`)}
+      ${step(`${num(47)} &lt; ${num(52)} ✅`)}`,
+    voice: "Look at the tens first. More tens is the bigger number. If the tens are the same, look at the ones. For example, 47 and 52: 4 tens is less than 5 tens, so 47 is less than 52. The open side of the sign faces the bigger number. And the equal sign means they are the same.",
+  }),
+  "sense-cmp3": () => ({
+    title: "Meet Greater & Less: Hundreds",
+    rule: `Start with the <b>${pname(2)}</b>. If they are the same, look at the ${pname(1)}, then the ${pname(0)}. The first place that's different decides.`,
+    exampleHtml: `
+      <p class="lesson-problem">${num(364)} ? ${num(349)}</p>
+      ${step(`Same ${pname(2)}: 3 and 3.`)}
+      ${step(`The ${pname(1)} decide: ${pc(1, "6 tens")} &gt; ${pc(1, "4 tens")}`)}
+      ${step(`${num(364)} &gt; ${num(349)} ✅`)}`,
+    voice: "Start with the hundreds. If they are the same, look at the tens, then the ones. The first place that's different decides. For example, 364 and 349 have the same hundreds. The tens decide: 6 tens is more than 4 tens, so 364 is greater than 349.",
+  }),
+  "sense-evenodd": () => ({
+    title: "Meet Even & Odd",
+    rule: `<b>Even</b>: dots make pairs with <b>none left over</b>. <b>Odd</b>: <b>one is left over</b>. Look at the ${pname(0)} digit: 0, 2, 4, 6 and 8 are even. 1, 3, 5, 7 and 9 are odd.`,
+    exampleHtml: `
+      <div class="lesson-pairs">${pairsHtml(6)}${pairsHtml(7)}</div>
+      ${step(`6 is <b>even</b>: 3 pairs, none left over.`)}
+      ${step(`7 is <b>odd</b>: 3 pairs and 1 left over.`)}
+      ${step(`${num(38)} ends in ${pc(0, "8")}: even. ${num(45)} ends in ${pc(0, "5")}: odd.`)}`,
+    voice: "A number is even if you can make pairs with none left over. It is odd if one is left over. Six dots make three pairs, so 6 is even. Seven dots make three pairs and one left over, so 7 is odd. Just look at the ones digit. 0, 2, 4, 6 and 8 are even. 1, 3, 5, 7 and 9 are odd. So 38 is even, and 45 is odd.",
+  }),
   "sense-6": () => ({
     title: "Meet Big Numbers",
     rule: `After the ${pname(3)} come the ${pname(4)} and the ${pname(5)}. A <b>comma</b> marks the thousands: say the part before it, then <b>thousand</b>.`,

@@ -212,3 +212,13 @@ button.chunk.blending { background: var(--yellow); transform: translateY(-6px); 
   border: 3px solid var(--border, #e5d9c3); background: var(--surface); color: var(--text); }
 .vp span { font-size: 1.5rem; vertical-align: -3px; }
 .vp.on { border-color: var(--accent, #ff8a00); background: color-mix(in srgb, var(--accent, #ff8a00) 16%, var(--surface)); box-shadow: 0 3px 0 var(--accent, #ff8a00); }
+
+/* Swap-a-Sound: the box that changes, and the look-alike letters (b d p q) */
+.sound-box.swap-box { border-color: var(--accent-strong); background: var(--yellow-soft); }
+.swap-line { display: flex; gap: 14px; justify-content: center; align-items: center; margin: 10px 0 0; font-size: 1.6rem; }
+.swap-line .abc { font-size: 2.6rem; color: var(--accent-strong); }
+.look-card { min-width: 120px; }
+.look-card .abc { font-size: 4.6rem; }
+.lesson-focus.vowel-mark { color: var(--accent-strong); }
+/* b d p q: Nunito draws each as an exact mirror of its twin (Andika's are deliberately a little different), so the pair is as confusing as it is on paper */
+.look-card .abc, .big-letter.look .abc, .look-abc { font-family: "Nunito", system-ui, sans-serif; font-weight: 800; }

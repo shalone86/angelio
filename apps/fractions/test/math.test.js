@@ -120,6 +120,29 @@ function verify(q, where) {
     case "pctof": assert.equal((m.percent * m.total) / 100, m.r, where); assert.equal(q.answer.x, m.r, where); break;
     case "pctoff": assert.equal(m.total - (m.percent * m.total) / 100, m.r, where); assert.equal(q.answer.x, m.r, where); break;
     case "name": assert.equal(m.k / m.n, q.answer.t / q.answer.b, where); break;
+    case "whole": {
+      const n = m.n;
+      if (m.form === "name") assert.ok(same(parseFrac(q.answer), [1, 1]) && parseFrac(q.answer)[0] === n, `${where}: n/n`);
+      if (m.form === "name") assert.equal(q.choices.filter((c) => same(parseFrac(c), [1, 1])).length, 1, `${where}: one choice is a whole`);
+      if (m.form === "value") assert.equal(q.answer.x, 1, where);
+      if (m.form === "top") assert.equal(q.answer.t, n, where);
+      if (m.form === "bottom") assert.equal(q.answer.b, n, where);
+      if (m.form === "number") assert.equal(Number(q.answer), 1, where);
+      if (m.form === "story") assert.match(q.answer, /^the whole /, where);
+      if (q.visual?.kind === "bars") assert.deepEqual(q.visual.rows, [{ k: n, n }], `${where}: the bar is full`);
+      break;
+    }
+    case "halfdec": {
+      assert.equal(m.f[0] / m.f[1], m.d, where);
+      assert.ok([0.5, 0.25, 0.75].includes(m.d), where);
+      if (m.form === "toDec") { if (q.type === "mc") assert.equal(Number(q.answer), m.d, where); else assert.equal(q.answer.d, m.d, where); }
+      if (m.form === "toFrac") assert.ok(same(parseFrac(q.answer), m.f), where);
+      if (m.form === "top") assert.ok(m.top / m.bot === m.d && q.answer.t === m.top, where);
+      if (m.form === "topBack") assert.equal(q.answer.t / m.f[1], m.d, where);
+      if (m.form === "cmp") assert.equal(q.answer, m.d === m.other ? "=" : m.d > m.other ? ">" : "<", where);
+      if (q.type === "mc" && m.form !== "cmp") assert.equal(new Set(q.choices.map((c) => c.includes("/") ? val(parseFrac(c)) : Number(c))).size, q.choices.length, `${where}: two choices are worth the same`);
+      break;
+    }
     case "split": break;
     case "pickfair": break;
     case "pickparts": break;
@@ -144,7 +167,7 @@ test("every question maker, every stage, 300 seeds: the answer is really right",
       if (q.math) ops.add(q.math.op);
     }
   }
-  for (const op of ["equiv", "add", "sub", "mul", "timesw", "of", "divw", "divunit", "divwhole", "mixconv", "mixop", "pct", "pctof", "pctoff", "pctgrid", "pctodd", "cmp", "common", "sumfr", "tenths", "hund"]) assert.ok(ops.has(op), `${op} is used`);
+  for (const op of ["equiv", "add", "sub", "mul", "timesw", "of", "divw", "divunit", "divwhole", "mixconv", "mixop", "pct", "pctof", "pctoff", "pctgrid", "pctodd", "cmp", "common", "sumfr", "tenths", "hund", "whole", "halfdec"]) assert.ok(ops.has(op), `${op} is used`);
 });
 
 test("pick questions: exactly one option is the answer", () => {
