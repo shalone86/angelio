@@ -346,6 +346,28 @@ body.bell-game .topbar { display: none; }
   transition: transform .12s, filter .12s; }
 .sing-ribbon:not(.names) .sing-note span { display: none; } /* the words are what kids sing; do-re-mi only on request */
 .sing-note.past { opacity: .48; }
+/* The staff looks ("Color notes", "Notes"): a real five-line staff in C; each pill becomes a note head with its stem, dot or flag */
+.sing-clef, .sing-ledger { display: none; }
+.sing-ribbon.staffy { height: 196px; --ink: #2b1d07; }
+.sing-ribbon.staffy .sing-staff { inset: 34px 0 auto; height: 57.5px; }
+.sing-ribbon.staffy .sing-staff i { background: rgb(60 45 20 / .55); }
+.sing-ribbon.staffy .sing-clef { display: block; position: absolute; left: 0; top: 0; bottom: 50px; width: 46px; z-index: 2; pointer-events: none;
+  font: 62px/1 "Noto Music", "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols2", serif; color: var(--ink); padding: 26px 0 0 6px;
+  background: linear-gradient(90deg, #fbf7ee 70%, transparent); }
+.sing-ribbon.staffy .sing-ledger { display: block; position: absolute; width: 30px; height: 1.5px; margin-top: -.75px; background: rgb(60 45 20 / .55); }
+.sing-ribbon.staffy .sing-note { top: var(--sy) !important; width: 18px !important; height: 13px; margin-top: -6.5px; background: none; box-shadow: none; border-radius: 0; filter: none; }
+.sing-ribbon.staffy .sing-note::before { content: ""; position: absolute; inset: 0; box-sizing: border-box; border-radius: 50%; background: var(--nc); transform: rotate(-22deg); }
+.sing-ribbon.staffy .sing-note.open::before { background: transparent; border: 3px solid var(--nc); }
+.sing-ribbon.staffy .sing-note::after { content: ""; position: absolute; right: 0; bottom: 55%; width: 2.5px; height: 40px; border-radius: 2px; background: var(--nc); }
+.sing-ribbon.staffy .sing-note.down::after { right: auto; left: 0; bottom: auto; top: 55%; }
+.sing-ribbon.staffy .sing-note.nostem::after { display: none; }
+.sing-ribbon.staffy .sing-note u.dot { position: absolute; left: 23px; top: -1px; width: 5px; height: 5px; border-radius: 50%; background: var(--nc); }
+.sing-ribbon.staffy .sing-note u.flag { position: absolute; left: 100%; bottom: calc(55% + 20px); width: 8px; height: 17px; box-sizing: border-box;
+  border-top: 3px solid var(--nc); border-right: 3px solid var(--nc); border-top-right-radius: 11px; }
+.sing-ribbon.staffy .sing-note.down u.flag { left: 2.5px; bottom: auto; top: calc(55% + 20px); border-top: 0; border-bottom: 3px solid var(--nc); border-top-right-radius: 0; border-bottom-right-radius: 11px; }
+.sing-ribbon.staffy .sing-note.on { transform: scale(1.25); filter: none; box-shadow: none; }
+.sing-ribbon.staffy .sing-note.on::before { box-shadow: 0 0 0 3px #fbbf24; }
+.sing-ribbon.ink .sing-note { --nc: var(--ink) !important; }
 .sing-note.on { transform: scale(1.16); filter: brightness(1.15); box-shadow: 0 0 0 3px #fbbf24, 0 4px 10px rgb(0 0 0 / .22); z-index: 2; }
 .sing-rword { position: absolute; bottom: 8px; transform: translateX(-8px); font: 800 clamp(1.3rem, 4.6vw, 1.6rem) var(--font-display); color: #4b391e;
   padding: 2px 7px; border-radius: 999px; white-space: nowrap; transition: background .12s, color .12s, transform .12s; }
@@ -376,6 +398,9 @@ body.bell-game .topbar { display: none; }
 @media (prefers-color-scheme: dark) {
   .sing-ribbon { background: linear-gradient(180deg, #1b2236 0%, #222b44 68%, #2a2417 100%); }
   .sing-staff i { background: rgb(255 255 255 / .14); }
+  .sing-ribbon.staffy { --ink: #f6e7c8; }
+  .sing-ribbon.staffy .sing-staff i, .sing-ribbon.staffy .sing-ledger { background: rgb(255 255 255 / .5); }
+  .sing-ribbon.staffy .sing-clef { background: linear-gradient(90deg, #1b2236 70%, transparent); }
   .sing-rword { color: #f6e7c8; }
   .sing-rword.on { background: #f59e0b; color: #1c1204; }
   .sing-lyrics span.on { background: #f59e0b; color: #1c1204; }
