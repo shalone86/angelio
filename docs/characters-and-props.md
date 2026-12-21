@@ -263,7 +263,7 @@ lesson wants it and uses a stand-in until it's made.
 - `jesus-ascension-grace-down`: Jesus ascension grace down (pixel art; not used yet)
 - `jesus-bless`: Jesus blessing (voxel variation; Lesson: Why Did God Become Man? (believe-3d))
 - `jesus-crucified`: Jesus on the cross (bruised) (voxel variation; Sticker World, Voxel Diorama)
-- `jesus-idle`: Jesus (voxel variation; Lesson: What Is Advent? (celebrate), Lesson: What Is Christmas? (celebrate), Lesson: What Is Epiphany? (celebrate-3d), Lesson: What Is Theophany? (celebrate-3d), Lesson: What Is the Trinity? (believe-3d), Lesson: Why Did God Become Man? (believe-3d), Voxel Diorama)
+- `jesus-idle`: Jesus (voxel variation; Lesson: What Is Advent? (celebrate), Lesson: What Is Christmas? (celebrate), Lesson: What Is Epiphany? (celebrate-3d), Lesson: What Is Theophany? (celebrate-3d), Lesson: What Is the Trinity? (believe-3d), Voxel Diorama)
 - `jesus-risen`: Risen Jesus (not made yet; Sticker World, Voxel Diorama)
 - `jesus-risen-idle`: Jesus risen (all white) (voxel variation; not used yet)
 - `jesus-risen-orans`: Jesus risen, arms out (voxel variation; Lesson: The Story of Salvation, from Adam to Jesus (believe-3d), Lesson: What Is Advent? (celebrate-3d), Lesson: Why Did God Become Man? (believe-3d), Voxel Diorama)
