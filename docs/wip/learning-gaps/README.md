@@ -20,7 +20,7 @@ Checked from the code's level tables (repo copy; the Studio's live reading lesso
 | 7 | Regroup! | No even/odd; `< > =` only from 4th grade |
 | 8 | Fraction Feast | No "4/4 = 1" level; decimals only tenths and hundredths (no ½ = 0.5) |
 | 9 | Grammar! | No proofreading marks (Writing's proofreading waits on it); commands, linking verbs, abbreviations |
-| 10 | Spelling | 1st–3rd words have no sentences (0 of 250) |
+| 10 | Spelling | ~~1st–3rd words have no sentences~~ done Dec 21 (250 sentences, `spell-sentences.md`) |
 | 11 | Writing | 4th grade thin (5 levels); no personal story, poem, book report, persuading paragraph |
 
 ## Also found
