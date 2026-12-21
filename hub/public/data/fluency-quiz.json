@@ -1,0 +1,29 @@
+{
+  "l2-chicks": { "text": "0019ed90038f32", "quiz": [
+    {"q":"Where did Chad find the lost chick?","choices":["In the pen","In the mud","In the barn"],"answer":1,"skill":"who-where"},
+    {"q":"What did Chad do first?","choices":["He hugged the chick","He ran and yelled","He checked the chicks"],"answer":2,"skill":"sequence"},
+    {"q":"Why did Chad run and yell?","choices":["One chick was missing","The chicks were hungry","It started to rain"],"answer":0,"skill":"why"},
+    {"q":"How did Chad feel when he found the chick?","choices":["Mad at the chick","Happy to find it","Sad and tired"],"answer":1,"skill":"infer"}
+  ] },
+  "l2-splash": { "text": "1b19a8d2004881", "quiz": [
+    {"q":"Where did Chip sit at the start?","choices":["On a log","On the bank","On a rock"],"answer":0,"skill":"who-where"},
+    {"q":"Why did Chip yell for help?","choices":["He could not swim","A big fish swam up","The log was gone"],"answer":1,"skill":"why"},
+    {"q":"What did Chip do last?","choices":["He jumped off the log","He sat on the log","He got to the bank"],"answer":2,"skill":"sequence"},
+    {"q":"What is this story mostly about?","choices":["A frog who can not swim","A fish that sits on logs","A frog gets away"],"answer":2,"skill":"main"}
+  ] },
+  "l3-lake": { "text": "0fef88720f6207", "quiz": [
+    {"q":"Who got the fish in the net?","choices":["Mike","Jane","Dad"],"answer":2,"skill":"who-where"},
+    {"q":"Why did Mike tug and tug?","choices":["His hat fell off","A fish bit the line","Jane said to stop"],"answer":1,"skill":"why"},
+    {"q":"What happened last?","choices":["They took the fish home","They went to the lake","A fish bit the line"],"answer":0,"skill":"sequence"}
+  ] },
+  "l4-rainy": { "text": "07325c079cae6a", "quiz": [
+    {"q":"Why could Dean not play at the beach?","choices":["It rained and rained","Mom said no","The beach was far"],"answer":0,"skill":"why"},
+    {"q":"What happened last?","choices":["Dean felt sad","Mom got a pen","Dean said he likes rain"],"answer":2,"skill":"sequence"},
+    {"q":"What is this story mostly about?","choices":["A fun day at the beach","A rainy day turns out fun","A boy who is always sad"],"answer":1,"skill":"main"}
+  ] },
+  "l4-seed": { "text": "1e1b940070652b", "quiz": [
+    {"q":"Where did Dean put the seed?","choices":["In a cup","In a pot","In a box"],"answer":1,"skill":"who-where"},
+    {"q":"What came up first?","choices":["A red rose","A bud","A green leaf"],"answer":2,"skill":"sequence"},
+    {"q":"What is this story mostly about?","choices":["Dean grows a rose","Dean buys a red rose","Dean loses his pot"],"answer":0,"skill":"main"}
+  ] }
+}

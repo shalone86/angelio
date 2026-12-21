@@ -7,7 +7,9 @@ import { STAGES } from "./reading.js";
 export function stagesFor(grade) {
   const g = appGrade("read", grade);
   if (g == null) return [];
-  return STAGES.filter((s) => s.grade === g).map((s) => stageEntry(s));
+  return STAGES.filter((s) => s.grade === g).map((s) => (s.type === "story"
+    ? { ...stageEntry(s), about: "Reading comprehension: read a short story, then answer questions about it.", keywords: "reading comprehension story stories questions main idea" }
+    : stageEntry(s)));
 }
 /** Has the kid finished this stage? Reads this app's own save ("readaloud:v1"). */
 export const isDone = (saved, id) => doneIn(saved, id);

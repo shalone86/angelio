@@ -1,10 +1,14 @@
 // Read Together's content document (Studio → Read Together; R2 content/reading/fluency.json; fallback hub/public/data/fluency.json):
-//   { passages: [{ id, level 1-9, title?, pages: ["text", …], talk?: ["question", …], hidden? }], words: { word: { spec, level, syl? } }, hearts: { word: level }, saved }
+//   { passages: [{ id, level 1-9, title?, pages: ["text", …], talk?: ["question", …], quiz?: [{ q, choices, answer, skill }], hidden? }], words: { word: { spec, level, syl? } }, hearts: { word: level }, saved }
 // A passage with one page is a sentence (one sentence) or a paragraph; with several pages it is a story.
 // talk: questions to talk over together after the reading (the grown-up reads them, so they aren't word-checked).
+// quiz: 3 or 4 tap-the-answer questions for Read Aloud's "Stories" (js/story-quiz.js). Read Together ignores it, and a quiz that
+// isn't right never hides the reading here: it only stops a save (validateFluency) and Read Aloud skips it.
 // The same rules run in the Studio page, in the hub Worker's save route and in the reading page, so one bad passage can
 // never break what a family sees: cleanFluency() drops anything that doesn't pass.
 import { makeLexicon, pieces, sentences, LEVELS, MAX_LEVEL } from "./fluency-words.js";
+import { checkQuiz } from "./story-quiz.js";
+export { checkQuiz, cleanQuiz, pickQuiz, textHash, QUIZ_SKILLS, MIN_QUIZ, MAX_QUIZ } from "./story-quiz.js";
 
 export const MAX_PAGES = 6, MAX_WORDS_PAGE = 90, MAX_TALK = 3, MAX_TALK_CHARS = 160;
 export const kindOf = (p) => (p.pages.length > 1 ? "story" : sentences(p.pages[0] ?? "").length > 1 ? "paragraph" : "sentence");
@@ -101,8 +105,9 @@ export function validateFluency(doc, P) {
   const lex = makeLexicon(P, doc), seen = new Set();
   for (const p of doc.passages) {
     const r = checkPassage(p, lex, P);
-    if (p?.hidden && ID.test(p.id ?? "")) warnings.push(...r.errors.map((e) => `(hidden, not finished) ${e}`), ...r.warnings);
-    else { errors.push(...r.errors); warnings.push(...r.warnings); }
+    const qz = checkQuiz(p?.quiz).map((e) => `“${p?.title || p?.id || "a passage"}” questions: ${e}`);
+    if (p?.hidden && ID.test(p.id ?? "")) warnings.push(...[...r.errors, ...qz].map((e) => `(hidden, not finished) ${e}`), ...r.warnings);
+    else { errors.push(...r.errors, ...qz); warnings.push(...r.warnings); }
     if (seen.has(p?.id)) errors.push(`Two passages have the id “${p.id}”.`);
     seen.add(p?.id);
   }

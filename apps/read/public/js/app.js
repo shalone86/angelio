@@ -16,6 +16,8 @@ import { esc, starsHtml, nextButton, markDot, showFinish, stickerBook, viewGrown
 import { GRADES, STAGES, stageById, PER_STAGE, makeStage, LETTERS, soundSay, starsFor, rebuildStages } from "./reading.js";
 import { LESSONS, buildPatternLessons } from "./lessons.js";
 import { applyPatterns, onFresh } from "./content.js";
+import { onStoriesFresh } from "./stories.js";
+import { playStory } from "./story-play.js";
 import { patternById, chunks, focusIndexes, patternWord, writtenParts, tilesSpell } from "./phonics.js";
 import { snd } from "./letter-sounds.js";
 
@@ -50,6 +52,9 @@ const ABOUT = `
     sentences matches a picture (they differ by one word, so every word has to be read). Sentences grow with
     each grade, to two sentences from 3rd grade on. Reading the sentences out loud together helps. For letters and first
     sounds (PreK and Kindergarten), try <a href="https://angelio.org/letters/">Letter Lane</a>.</p>
+  <p><b>Stories</b> (1st grade): short stories picked from Read Together, each with three or four questions. Your child reads the story
+    (tap any word to hear it, or press <em>Read it to me</em>), then taps the answer to each question. The questions are read aloud, every
+    answer has its own speaker, and <em>Look back at the story</em> is always there. You can change the stories and their questions in the Studio.</p>
   <p>A mistake gets a hint and a second try; after that the answer is shown, and the game moves on.</p>`;
 
 // ───────── home ─────────
@@ -77,6 +82,7 @@ function viewHome() {
               <span class="emoji">${s.emoji}</span>${esc(s.title)}${starsHtml(S.progress(s.id).stars)}
             </a>`).join("")}
         </div>`).join("")}
+        ${storiesHtml(g.n, next)}
       </section>`).join("")}
     ${stickerBook()}`;
   app.querySelectorAll("[data-grade]").forEach((btn) => {
@@ -89,12 +95,27 @@ function viewHome() {
   if (lastG > 1) setTimeout(() => document.getElementById(`grade-${lastG}`)?.scrollIntoView({ behavior: "auto", block: "start" }), 0);
 }
 
+/** A grade's Stories (readings with questions): a few more levels after the phonics ones, none until there are some. */
+function storiesHtml(grade, next) {
+  const list = STAGES.filter((s) => s.grade === grade && s.type === "story");
+  if (!list.length) return "";
+  return `
+        <h3 class="level-title">Stories<span>Read, then answer questions</span></h3>
+        <div class="level-grid">
+          ${list.map((s) => `
+            <a class="level-card${s.id === next.id ? " next" : ""}" href="#/play/${s.id}">
+              <span class="emoji">${s.emoji}</span>${esc(s.title)}${starsHtml(S.progress(s.id).stars)}
+            </a>`).join("")}
+        </div>`;
+}
+
 // ───────── play ─────────
 
 function viewPlay(id) {
   const stage = stageById(id);
   if (!stage) { location.hash = "#/"; return; }
   S.setSetting("lastGrade", stage.grade);
+  if (stage.type === "story") return playStory(app, stage, { route, next: STAGES[STAGES.indexOf(stage) + 1] });
   document.body.classList.add("in-game");
   app.innerHTML = `
     <section class="play">
@@ -502,6 +523,7 @@ const ASK = {
 const STUDIO = new URLSearchParams(location.search).has("studio");
 function lessonsChanged() { rebuildStages(); buildPatternLessons(); }
 onFresh(() => { lessonsChanged(); if (/^#?\/?$/.test(location.hash)) route(); });
+onStoriesFresh(() => { rebuildStages(); if (/^#?\/?$/.test(location.hash)) route(); }); // the stories arrived after the home page was drawn
 if (STUDIO) {
   addEventListener("message", (e) => {
     if (e.origin !== location.origin || e.data?.type !== "studio") return;
