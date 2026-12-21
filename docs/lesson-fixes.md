@@ -84,3 +84,4 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Raphael with Tobias is disguised as a man for the trip (a plain traveler); the angel appears only when he says who he is (`hide` the man, `show` the angel on the same mark) (Dec 20).
 - A mark stands clear of every step in the ground (a terrace edge clipped a man's legs): look at the feet in a picture (Dec 20).
 - The computer voice trips on "St.": in a spoken quote leave the abbreviation out with "..." (Dec 20).
+- **Fidgets stay small (Dec 21, 2026):** glances only sparingly, "to not distract"; breathing, leaning and hair at the lowest strength (0.4). No hand on hip, no hands together in front, no random pose changes: a standing pose is set by a cue.

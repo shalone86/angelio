@@ -1,7 +1,7 @@
 # Hair test: 4 ways to liven up his characters' hair (code only)
 
-**Status (Dec 21, 2026):** **his pick: 1 Swing + 2 Bounce together, at the lowest setting (`amount` 0.4).** No Breeze, no Shine. Not built into the lesson engine or any game yet.
-**Next step:** build Swing + Bounce at 0.4 into `voxFigure` (`workshop/three/core.js`), run `node tools/lesson3d-sync.mjs`, bump the Watch sw.js VERSION, add a row to `docs/3d-tricks.md`.
+**Status (Dec 21, 2026):** **his pick: 1 Swing + 2 Bounce together, at the lowest setting (`amount` 0.4).** No Breeze, no Shine. Built into the 3D lesson engine (`hairPlan`, `life` in `workshop/three/core.js`); the games don't have it yet.
+**Next step:** he watches it in a lesson; then the games if he wants it there.
 
 ![The stage: his woman, girl, man and boy](hair-review/stage.png)
 

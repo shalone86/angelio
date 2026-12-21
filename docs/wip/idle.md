@@ -1,7 +1,8 @@
 # Standing still: idle poses and fidgets (code only)
 
-**Status (Dec 21, 2026):** try-out page built and sent to him; waiting for his picks. Nothing is in the lesson engine or any game yet.
-**Next step:** build his picks into `sheetFrames` / `voxFigure` (`workshop/three/core.js`) as cues (`dad: hip`…), run `node tools/lesson3d-sync.mjs`, bump the Watch sw.js VERSION, add rows to `docs/3d-tricks.md`.
+**Status (Dec 21, 2026):** his picks are in the 3D lesson engine (`workshop/three/core.js`, synced to Watch & Sing, sw v125; rows in `docs/3d-tricks.md`). **Yes:** pockets, behind back, arms crossed, thinking, Breathe, Shift, Glance ("sparingly to not distract"), all at 0.4. **No:** hand on hip, hands together in front, Mix.
+Checked: `npm test` (every lesson plays), and the figures in a browser (each pose, walking). Not yet watched inside a whole lesson: the timing of leaning and glancing.
+**Next step:** use the new cues in lessons (`dad: arms-crossed`…); the games (Diorama, Candle Rack…) don't have any of this yet.
 
 ![The stage in Mix: everyone in a pose of their own](idle-review/stage.png)
 
