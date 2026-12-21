@@ -48,6 +48,18 @@ Angelio" button, or his saying so in chat (then `npm run send -- <course>/<lesso
 Sending puts the video, thumbnail, quiz and words with source links in Watch & Sing, in place of the old video it
 replaces. Set the checklist entry to `done`, commit and push (`main`).
 
+## 3D lessons: reuse first, and list what's new
+
+Before writing the scenes, follow CLAUDE.md "Reuse first, list everything new": search the props list, the kits' sets and
+the games' scenery for every person, prop and place the script needs, and use his. New ones are voxels at the old ones'
+detail, and go on his Drawings checklist with a .vox in the same commit.
+
+## 3D lessons: reading the answers
+
+His rule (Dec 21, 2026): the voice must not always read the right answer first. In each question's `say`, put the right
+answer in a different place (first, middle or last) from question to question, and set `answer:` to match. The cards are
+shuffled on screen every play anyway.
+
 ## 3D lessons: people standing around
 
 His wish (Dec 21, 2026): background characters must not all stand the same way. Where it fits the scene, cue a standing pose

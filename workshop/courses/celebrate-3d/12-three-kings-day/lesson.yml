@@ -11,7 +11,7 @@ course: celebrate-3d
 number: 12
 watch_id: how-we-celebrate-three-kings-day-3d
 seasons: [christmas]
-kits: [christmas, epiphany, three-kings]   # the room's star (christmas), the room with its door (epiphany), the cake, shoes and street (three-kings)
+kits: [christmas, epiphany, nicholas, three-kings]   # the star (christmas), the room with its door (epiphany), the shoes (nicholas), the cake and street (three-kings)
 kicker: How We Celebrate · Christmas
 voice: { speaker: "qwen:presenter-woman" }   # the Warm woman
 music: { song: we-three-kings-bossa, volume: 0.08 }
@@ -53,6 +53,11 @@ stage:
         c4: { body: child, figure: child-idle, mark: c4, look: { hair: "#1a1010", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#c0262d", shoes: "#3a2a20" } }
       props:
         sweets: { kit: kings-sweets, mark: sweets }
+        h1: { kit: model, model: town-house-tri-wing, mark: h1 }        # his houses (art/vox, from his Procession set)
+        h2: { kit: model, model: town-house-twin-chimney, mark: h2 }
+        h3: { kit: model, model: town-house-narrow-box, mark: h3 }
+        h4: { kit: model, model: town-house-stacked-annex, mark: h4 }
+        h5: { kit: model, model: town-house-twin-chimney, mark: h5 }
     singers:
       set: kings-street-day   # the days around January 6
       cast:
@@ -62,7 +67,12 @@ stage:
         k3: { body: man, figure: magi-young-idle, mark: s3, size: 0.68, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#1d6b3b", shoes: "#3b2314" } }
         host: { body: woman, figure: woman-idle, mark: host, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#e2b085", dress: "#7a4a3a", belt: "#2a2020", shoes: "#2a2020" } }
       props:
-        door: { kit: house-door, mark: door, year: 2027 }
+        h1: { kit: model, model: town-house-tri-wing, mark: h1 }        # his houses (art/vox, from his Procession set)
+        h2: { kit: model, model: town-house-twin-chimney, mark: h2 }
+        h3: { kit: model, model: town-house-narrow-box, mark: h3 }
+        h4: { kit: model, model: town-house-stacked-annex, mark: h4 }
+        h5: { kit: model, model: town-house-twin-chimney, mark: h5 }
+        door: { kit: house-door, mark: door, year: 2027, lintelOnly: true, lintelW: 1.05, lintelY: 1.48 }   # the chalk board over his narrow house's own door
         star: { kit: singer-star, mark: star }
 
 sections:
@@ -98,20 +108,20 @@ sections:
   - id: shoes
     say: >-
       First, the night before. On January fifth, children in Spain, Mexico, and many other places leave their shoes
-      out. Next to them, they put hay and a little water for the kings' camels. The camels came a long, long way!
+      out. Next to them, they put hay for the kings' camels. The camels came a long, long way!
     cues:
       - { at: 0, camera: dad, kid: { head: up-left } }
       - { at: leave their shoes, camera: window-floor }
 
   - id: camels
-    say: So, what do children leave out for the camels? Hay, ice cream, or toys?
+    say: So, what do children leave out for the camels? Ice cream, hay, or toys?
     ask:
       choose:
-        - { text: Hay and water, say: hay }
         - { text: Ice cream, say: ice cream }
+        - { text: Hay, say: hay }
         - { text: Toys, say: toys }
-      answer: 1
-      recap: { say: "What do children leave out for the kings' camels? Hay, ice cream, or toys?", q: "What do children leave out for the kings' camels?" }
+      answer: 2
+      recap: { say: "What do children leave out for the kings' camels? Toys, ice cream, or hay?", q: "What do children leave out for the kings' camels?" }
     cues:
       - { at: 0, camera: window-floor }
 
@@ -136,19 +146,19 @@ sections:
       - { at: throw sweets, camera: wide, light: sweets.toss, magi-1: wave, magi-2: wave, magi-3: wave }
 
   - id: sweets-q
-    say: True or false? In the parade, the kings throw sweets to the children.
+    say: True or false? In the parade, the kings throw snowballs at the children.
     ask:
       choose: ["True", "False"]
-      answer: 1
-      q: "True or false? In the parade, the kings throw sweets to the children."
-      recap: { say: "True or false? In the parade, the kings throw sweets to the children." }
+      answer: 2
+      q: "True or false? In the parade, the kings throw snowballs at the children."
+      recap: { say: "True or false? In the parade, the kings throw snowballs at the children." }
     cues:
       - { at: 0, camera: crowd, c2: wave, c4: wave }
 
   # 3. The king cake
   - id: cake
     say: >-
-      True! On Three Kings Day, families share a king cake. It's a round, sweet bread, shaped like a crown, with fruit
+      False! They throw sweets. On Three Kings Day, families share a king cake. It's a round, sweet bread, shaped like a crown, with fruit
       on top like jewels. And hidden inside, there's a tiny baby Jesus!
     cues:
       - { at: 0, go: home, camera: wide, kid: { walk: table-front } }
@@ -164,10 +174,10 @@ sections:
       auto: 1.6
       hold: 3.0
       recap:
-        say: What is hidden inside a king cake? A tiny baby Jesus, a gold coin, or a key?
+        say: What is hidden inside a king cake? A gold coin, a key, or a tiny baby Jesus?
         q: What is hidden inside a king cake?
-        choose: [{ text: A tiny baby Jesus, say: baby Jesus }, { text: A gold coin, say: a gold coin }, { text: A key, say: a key }]
-        answer: 1
+        choose: [{ text: A gold coin, say: a gold coin }, { text: A key, say: a key }, { text: A tiny baby Jesus, say: baby Jesus }]
+        answer: 3
     cues:
       - { at: 0, camera: cake }
 
@@ -197,14 +207,14 @@ sections:
       - { at: And they collect, camera: door, host: wave }
 
   - id: star-q
-    say: What do the star singers carry from house to house? A star, a lantern, or a drum?
+    say: What do the star singers carry from house to house? A lantern, a drum, or a star?
     ask:
       choose:
-        - { text: A star, say: a star }
         - { text: A lantern, say: a lantern }
         - { text: A drum, say: a drum }
-      answer: 1
-      recap: { say: "What do the star singers carry from house to house? A star, a lantern, or a drum?", q: "What do the star singers carry from house to house?" }
+        - { text: A star, say: a star }
+      answer: 3
+      recap: { say: "What do the star singers carry from house to house? A drum, a star, or a lantern?", q: "What do the star singers carry from house to house?" }
     cues:
       - { at: 0, camera: singers }
 
@@ -219,18 +229,18 @@ sections:
   # teach: the child is the teacher
   - id: teach
     say: >-
-      Now you're the teacher! Your class wants to know about Three Kings Day. Which sentence goes on the board? We
-      remember the wise men who came to worship Jesus, it is a party for camels, or it is the first day of summer?
+      Now you're the teacher! Your class wants to know about Three Kings Day. Which sentence goes on the board? It is
+      a party for camels, we remember the wise men who came to worship Jesus, or it is the first day of summer?
     ask:
       choose:
-        - { text: "On Three Kings Day, we remember the wise men who came to worship Jesus.", say: the wise men }
         - { text: It is a party for camels., say: a party for camels }
+        - { text: "On Three Kings Day, we remember the wise men who came to worship Jesus.", say: the wise men }
         - { text: It is the first day of summer., say: the first day of summer }
-      answer: 1
+      answer: 2
       write: board
       hold: 4.4
       then: { kid: reach, s1: wave, s2: wave }
-      recap: { say: "What do we remember on Three Kings Day? The wise men who came to worship Jesus, a party for camels, or the first day of summer?", q: "What do we remember on Three Kings Day?" }
+      recap: { say: "What do we remember on Three Kings Day? A party for camels, the first day of summer, or the wise men who came to worship Jesus?", q: "What do we remember on Three Kings Day?" }
     cues:
       - { at: 0, camera: class, show: [board, s1, s2] }
       - { at: Which sentence, camera: board }

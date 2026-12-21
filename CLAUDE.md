@@ -80,6 +80,16 @@
   put it on his Drawings checklist (`hub/public/js/art-content.js`) with a downloadable .vox (so he can see and redraw it;
   his upload with that slug wins), add it to the Voxel Diorama (same slug) and make its sticker (`tools/vox-stickers.mjs`).
   Character variations follow `docs/character-rules.md` (his heads, faces and hair kept). Videos still need his approval, one by one.
+- **Reuse first, list everything new (his rule, said more than once; again Dec 21, 2026):**
+  1. Before making ANY character, animal, prop, room or place for a lesson or game, search `docs/characters-and-props.md`
+     AND the code that isn't on that list yet: the 3D kits' sets (`workshop/three/kits/*.js`), the games' scenery (the Bell
+     Tower town, Procession roadsides, the diorama) and the open branches. Use or vary his first. If what's there isn't
+     good enough, ask him; he may have his own to upload.
+  2. Anything new must be up to the detail of the old ones: voxels like his (`Vox`, small blocks, shaded colors), not a
+     few plain boxes.
+  3. The moment a new character, prop or place exists, in the same commit: put it on his Drawings checklist
+     (`hub/public/js/art-content.js`) with a downloadable .vox (3D lesson props: a `.vox()` builder and an entry in
+     `tools/lesson3d-props.mjs`), let his upload with that slug win, and run `node tools/asset-list.mjs`. No exceptions.
 - **Search before you make one:** every character and prop and where it's used is in `docs/characters-and-props.md`
   (also the Studio's 🔎 Characters & props page, angelio.org/studio/assets/, and a Lesson Studio tab). Reuse what's there
   instead of making a second copy. After adding or changing one, run `node tools/asset-list.mjs` (`npm test` fails until you do).
