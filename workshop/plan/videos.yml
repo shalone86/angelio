@@ -69,7 +69,7 @@ videos:
         - {slug: dragon-serpent, label: Dragon, note: "Defeated by Saint Michael (shared with What Are Angels?)"}
         - {slug: white-lily, label: White lily, note: "Messenger symbol for Saint Gabriel at the Annunciation"}
         - {slug: fish, label: Fish, note: "Sign of Saint Raphael and Tobias's journey and healing"}
-  - {id: the-story-of-salvation, title: "The Story of Salvation, from Adam to Jesus", course: believe, status: script,
+  - {id: the-story-of-salvation, title: "The Story of Salvation, from Adam to Jesus", course: believe, status: done,
      note: "goes with the salvation history timeline"}
   - {id: why-did-god-become-man, title: "Why Did God Become Man?", course: believe, status: todo, note: "the Incarnation"}
   - {id: the-life-of-jesus, title: "Jesus' Life and Miracles", course: believe, status: todo}

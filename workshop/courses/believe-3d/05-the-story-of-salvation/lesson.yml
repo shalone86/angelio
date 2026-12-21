@@ -4,7 +4,7 @@
 # It ends at the empty tomb. No intro or outro. Computer voice. All characters are his (the Jesse Tree people).
 title: The Story of Salvation, from Adam to Jesus
 slug: the-story-of-salvation
-status: draft
+status: reviewed
 course: believe-3d
 number: 5
 excerpt: >-
@@ -19,14 +19,17 @@ music:
   song: holy-god
   volume: 0.08
 thumb:
-  bg: ["#3a2a6a", "#7a4aa8", "#f0b86a"]
+  bg: ["#1c2f6e", "#4a78c8", "#ffe2a0"]
   title: "The Story of Salvation"
   lead: "From Adam to Jesus"
   cam: [0.0, 0.2, 1.0]
+  zoom: 1.45      # his note: the whole scene bigger
   hero:
-    - { figure: moses-idle, size: 1.05, pos: [0.0, 0, 0.15], face: 0.0, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
-    - { figure: adam-idle, size: 0.9, pos: [-1.05, 0, -0.1], face: 0.25, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c68c5a" } }
-    - { figure: king-david-staff-idle, size: 0.9, pos: [1.0, 0, -0.1], face: -0.3, look: { hair: "#a0542a", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { figure: jesus-risen-orans, size: 1.5, pos: [0.0, -0.25, 0.2], face: 0.0, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#d8a878" } }
+    - { figure: adam-idle, size: 1.0, pos: [-2.0, 0, -0.1], face: 0.3, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c68c5a" } }
+    - { figure: eve-idle, size: 1.0, pos: [-1.15, 0, -0.5], face: 0.2, look: { hair: "#4a2c1a", eyes: "#2a1a10", skin: "#c68c5a" } }
+    - { figure: moses-idle, size: 1.0, pos: [1.1, 0, -0.5], face: -0.2, look: { hair: "#d8d8d8", eyes: "#2a1a10", skin: "#c89060" } }
+    - { figure: king-david-staff-idle, size: 1.0, pos: [2.05, 0, -0.1], face: -0.3, look: { hair: "#a0542a", eyes: "#2a1a10", skin: "#d8a878" } }
 
 stage:
   set: classroom
