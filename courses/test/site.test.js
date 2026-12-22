@@ -27,17 +27,30 @@ test("the front page: every lesson, under its course, one tap from playing", asy
   assert.match(html, new RegExp(`<h1>${shown(site.title)}</h1>`));
   assert.ok(lessons.length >= 2, "the two approved grown-up lessons are there");
   for (const l of lessons) {
-    assert.ok(html.includes(`href="/${l.slug}/"`), `${l.slug}: linked`);
+    assert.ok(html.includes(`href="/lesson/${l.slug}/"`), `${l.slug}: linked`);
     assert.ok(html.includes(`/thumbs/${l.slug}.jpg`) && fs.existsSync(path.join(PUB, "thumbs", `${l.slug}.jpg`)), `${l.slug}: its thumbnail`);
     assert.ok(site.courses.some((c) => c.slug === l.courseSlug), `${l.slug}: its course (${l.course}) is in site.json`);
   }
   assert.doesNotMatch(html, /sign in|newsletter|subscribe/i, "no sign-in, no newsletter (his choice)");
 });
 
+test("a course page: its lessons, at the old site's kind of address", async () => {
+  for (const c of site.courses) {
+    const mine = lessons.filter((l) => l.courseSlug === c.slug);
+    const r = await get(`/course/${c.slug}/`), html = await r.text();
+    assert.equal(r.status, mine.length ? 200 : 404, c.slug);
+    if (!mine.length) continue;
+    assert.ok(html.includes(`<h1>${shown(c.title)}</h1>`), `${c.slug}: its title`);
+    for (const l of mine) assert.ok(html.includes(`href="/lesson/${l.slug}/"`), `${c.slug}: lists ${l.slug}`);
+    assert.ok((await (await get("/")).text()).includes(`href="/course/${c.slug}/"`), `${c.slug}: the front page leads to it`);
+  }
+});
+
 test("a lesson page: the player, every quotation with its source, the questions, the next lesson", async () => {
   for (const l of lessons) {
-    const r = await get(`/${l.slug}/`), html = await r.text();
+    const r = await get(`/lesson/${l.slug}/`), html = await r.text();
     assert.equal(r.status, 200, l.slug);
+    assert.ok(html.includes(`href="/course/${l.courseSlug}/"`), `${l.slug}: leads back to its course`);
     assert.ok(html.includes(`<h1>${shown(l.title)}</h1>`) && html.includes(`data-lesson="${l.slug}"`), `${l.slug}: its title`);
     assert.ok(html.includes(`href="/lesson3d.html?src=media/${l.slug}.json"`), `${l.slug}: the picture leads to its click-along (also with scripts off)`);
     assert.ok(html.includes(`${minutes(l.seconds)} · ${l.questions.length} questions`), `${l.slug}: its length`);
@@ -49,12 +62,12 @@ test("a lesson page: the player, every quotation with its source, the questions,
     }
     for (const q of l.questions) assert.ok(html.includes(`<li>${shown(q)}</li>`), `${l.slug}: the question ${q.slice(0, 40)}`);
     const mates = lessons.filter((x) => x.courseSlug === l.courseSlug);
-    if (mates.length > 1) assert.ok(html.includes(`href="/${mates[(mates.indexOf(l) + 1) % mates.length].slug}/"`), `${l.slug}: the next lesson`);
+    if (mates.length > 1) assert.ok(html.includes(`href="/lesson/${mates[(mates.indexOf(l) + 1) % mates.length].slug}/"`), `${l.slug}: the next lesson`);
   }
 });
 
 test("a page asks no other site for anything, has no script or style written inside it, and says so in its policy", async () => {
-  for (const p of ["/", ...lessons.map((l) => `/${l.slug}/`), "/no-such-page/"]) {
+  for (const p of ["/", ...lessons.map((l) => `/lesson/${l.slug}/`), ...site.courses.map((c) => `/course/${c.slug}/`), "/lesson/no-such-lesson/", "/no-such-page/"]) {
     const r = await get(p), html = await r.text();
     assert.equal(r.headers.get("content-security-policy"), SITE_POLICY, p);
     assert.match(SITE_POLICY, /default-src 'self'/); assert.doesNotMatch(SITE_POLICY, /unsafe|https?:/);
@@ -70,9 +83,9 @@ test("a page asks no other site for anything, has no script or style written ins
 
 test("addresses: a lesson without its slash is sent on, a page that isn't there says so, only reading is allowed", async () => {
   const l = lessons[0];
-  const r = await get(`/${l.slug}`);
-  assert.equal(r.status, 301); assert.equal(new URL(r.headers.get("location")).pathname, `/${l.slug}/`);
-  assert.equal((await get("/no-such-page/")).status, 404);
+  const r = await get(`/lesson/${l.slug}`);
+  assert.equal(r.status, 301); assert.equal(new URL(r.headers.get("location")).pathname, `/lesson/${l.slug}/`);
+  for (const p of ["/no-such-page/", "/lesson/no-such-lesson/", "/lesson/no-such-lesson", "/course/no-such-course/", `/${l.slug}/`]) assert.equal((await get(p)).status, 404, p);
   assert.equal((await get("/css/no-such-file.css")).status, 404);
   assert.equal((await get("/", { method: "POST" })).status, 405);
   const css = await get("/css/site.css");

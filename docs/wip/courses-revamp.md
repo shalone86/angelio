@@ -22,6 +22,10 @@ here), its own Worker, `courses-site`. Say if it should be its own repo.
 
 ![The front page in light and dark, a lesson page, and a lesson playing in its page](courses-site/site.jpg)
 
+Addresses are the old site's own: its 114 lessons are at `/lesson/<name>/`, its 53 courses at `/course/<name>/`,
+its 30 topics at `/topic/<name>/` (read from its public page lists, Dec 22), so the new pages use the same and old
+links keep working. No old lesson is named `confession` or `marriage`.
+
 A lesson's click-along plays in its page from the first tap: about 0.2 MB for the lesson, then its voice (2 MB, in
 30 small files). Tested: every quotation on the page word for word with its link, nothing loaded from another site,
 the score kept only in the browser.

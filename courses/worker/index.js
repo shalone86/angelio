@@ -1,7 +1,7 @@
 // catholiccourses.org, the new site (docs/wip/courses-revamp.md): plain pages made here from the site's content, and
 // the files in public/ (styles, the lesson player, each lesson's click-along and voice). No sign-in, no newsletter,
 // nothing kept about a visitor on a server: what someone has finished stays in their own browser (js/site.js).
-import { home, lessonPage, notFound } from "./pages.js";
+import { home, coursePage, lessonPage, notFound } from "./pages.js";
 
 // What a page may load: only this site. The pages have no script or style written inside them.
 export const SITE_POLICY = "default-src 'self'; img-src 'self' data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'";
@@ -28,12 +28,17 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url), p = url.pathname;
     if (request.method !== "GET" && request.method !== "HEAD") return new Response("Not allowed", { status: 405, headers: { allow: "GET, HEAD" } });
-    if (p === "/" || /^\/[a-z0-9-]+\/?$/.test(p)) {
+    // the pages, at the old site's addresses: /, /lesson/<name>/, /course/<name>/ (without the last slash: sent on)
+    const m = /^\/(lesson|course)\/([a-z0-9][a-z0-9_-]*)(\/?)$/.exec(p);
+    if (p === "/" || m) {
       const { site, lessons } = await content(env, url);
-      if (p === "/") return html(home(site, lessons));
-      const l = lessons.find((x) => x.slug === p.replace(/\//g, ""));
-      if (l) return p.endsWith("/") ? html(lessonPage(site, lessons, l)) : Response.redirect(new URL(`/${l.slug}/${url.search}`, url), 301);
-      return html(notFound(site), 404);
+      if (!m) return html(home(site, lessons));
+      const [, kind, slug, slash] = m;
+      const l = kind === "lesson" && lessons.find((x) => x.slug === slug);
+      const c = kind === "course" && site.courses.find((x) => x.slug === slug && lessons.some((y) => y.courseSlug === slug));
+      if (!l && !c) return html(notFound(site), 404);
+      if (!slash) return Response.redirect(new URL(`${p}/${url.search}`, url), 301);
+      return html(l ? lessonPage(site, lessons, l) : coursePage(site, lessons, c));
     }
     const r = await env.ASSETS.fetch(request);
     if (r.status === 404) { const { site } = await content(env, url); return html(notFound(site), 404); }
