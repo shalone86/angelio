@@ -148,10 +148,14 @@ E, no boxes):
 `workshop/courses/grown-ups-3d/01-confession/` (`status: draft` until he approves the video). The script, approved by
 him Dec 21: **`confession-script.md`**.
 
-![Stills: the aisle, the confessional, a quotation, the East, kneeling, the absolution, the painting, a question](confession.jpg)
+![Stills from the video: the aisle, the confessional, a quotation, the East, kneeling, the absolution, his penance, the painting, a question](confession.jpg)
 
 The clip: `confession.mp4` (the first minute of the video, with its voice and music). The whole video (6:40,
-1280 × 720, 30 frames a second) is not in the repo (too big): `node tryout/lesson-video.cjs` makes it again.
+1280 × 720, 30 frames a second, 53 MB) is not in the repo (too big): `node tryout/lesson-video.cjs` makes it again.
+**The interactive lesson** (the click-along: Play along or Just watch) is an artifact on his claude.ai account,
+"Confession (grown-up 3D lesson)" (slug `fde1b4d9-4531-4421-87d8-74cd304cdcc2`, private to him): he asked to be
+sent it that way. `node tryout/artifact-page.cjs` makes its page again (voice as MP3, title, search line); publish
+it to the same slug so his link stays.
 
 - **Does:** six exact quotations (Catechism 1446, 1441, 1491, 1467, 1468; Christ – Our Pascha 456, East beside
   West), five questions, the list at the end. The host goes to confession himself, so the three acts are seen:
@@ -196,7 +200,8 @@ Fast check without the studio: `node tryout/pose-shot.cjs out.png "light=flat&po
 The Confession lesson (section 9) needs none of these steps: start the studio and open
 `http://localhost:5178/three?id=grown-ups-3d/01-confession`. Its clip is the first minute of the
 video (`ffmpeg -t 60 -i <video> -crf 26 confession.mp4`); its stills come from the video's frames:
-`python3 tryout/cast-sheet.py <work folder>/frames 30 confession.jpg "2.5:He walks up the aisle" …`
+`python3 tryout/cast-sheet.py <work folder>/frames 30 confession.jpg "2.5:He walks up the aisle" …` (pick a
+moment nobody is mid-blink)
 (`tryout/lesson-film.sh` films silent stretches of a lesson that has no voice yet). Its
 checks: `node tryout/collide.cjs grown-ups-3d/01-confession` (nobody inside anything) and `node tryout/card-check.cjs`
 (no face under a card). Its script page: `node tryout/script-page.cjs`.
