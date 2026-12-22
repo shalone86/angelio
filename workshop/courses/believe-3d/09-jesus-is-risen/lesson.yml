@@ -125,13 +125,12 @@ sections:
     cues:
       - { at: 0, camera: wide, card: title }
 
-  # 1. The tomb is empty
+  # 1. The tomb is empty, and the women bring the news
   - id: lead-1
-    say: Have you ever been very, very sad, and then so happy you wanted to shout? That happened to the friends of Jesus. He died on a Friday, and they laid him in a tomb with a big round stone in front. Then came Sunday morning. The Catechism says
+    say: Have you ever been so sad, and then so happy you wanted to shout? Jesus died on a Friday, and his friends laid him in a tomb. Then came Sunday morning. The Catechism says
     cues:
       - { at: 0, camera: host, card: none, dad: wave, kid: hands-back }
-      - { at: That happened, dad: hands-back }
-      - { at: He died, dad: { pose: pockets, head: left } }
+      - { at: Jesus died, dad: { pose: pockets, head: left } }
       - { at: Then came, dad: { pose: think, head: ahead } }
       - { at: The Catechism, dad: point }
 
@@ -144,70 +143,37 @@ sections:
 
   - id: explain-1
     say: >-
-      He has risen! That means he is alive again! That morning, some women who loved Jesus walked to his tomb. They carried jars of sweet spices.
-      But the big stone was rolled away, and an angel was there! The angel told them that Jesus was not in the tomb. He had
-      risen from the dead on the third day, just as he said he would.
+      He has risen! He is alive again! Some women came to his tomb with sweet spices. But the big stone was rolled
+      away, and an angel was there! The tomb was empty! One of the women, Mary Magdalene, stood there crying. Then a man said her
+      name. Mary! And she knew. It was Jesus! So Mary hurried to tell the apostles, I have seen the Lord!
     cues:
-      - { at: They carried, w-b: { head: left } }
+      - { at: Some women, w-b: { head: left } }
       - { at: But the big, mary-m: think, w-b: { head: ahead } }
-      - { at: Jesus was not, camera: inside }
-      - { at: He had, camera: women, mary-m: { pose: pray-standing }, w-b: { head: left } }
-
-  - id: found
-    say: What did the women find on Easter morning? An empty tomb, a king's treasure, or Jesus asleep?
-    ask:
-      choose:
-        - { text: An empty tomb, say: An empty tomb }
-        - { text: "A king's treasure", say: "a king's treasure" }
-        - { text: Jesus asleep, say: Jesus asleep }
-      answer: 1
-      recap: { say: "What did the women find on Easter morning? An empty tomb, a king's treasure, or Jesus asleep?", q: "What did the women find on Easter morning?", cues: [{ at: 0, dad: think }, { at: or Jesus, s1: hands-back }] }
-    cues: []
-
-  # 2. The women bring the news
-  - id: lead-2
-    say: An empty tomb! Now somebody had to tell the good news. Who told it first? The Catechism says
-    cues:
-      - { at: 0, go: home, camera: wide, dad: { pose: pockets, head: left }, kid: stand }
-      - { at: Who told, dad: { pose: think, head: ahead }, kid: think }
-      - { at: The Catechism, dad: point }
-
-  - id: quote-2
-    say: the women were the first messengers of Christ's Resurrection
-    quote: { cite: Catechism 641, highlight: first messengers }
-    cues:
-      - { at: 0, go: garden, camera: meet, card: quote, hide: [w-a, w-b, angel], holds: { jar1: none, jar2: none }, mary-m: { walk: mary-weep, pose: stand, head: down, eyes: sad } }
-      - { at: end, card: none }
-
-  - id: explain-2
-    say: >-
-      A messenger is someone who brings news. One of those women was Mary Magdalene. She stood near the tomb, crying. Then she saw a
-      man, and she thought he was the gardener. But he said her name. Mary! And then she knew. It was Jesus, and he was alive!
-      Jesus sent her to tell the others. So Mary hurried to the apostles, and she said, I have seen the Lord!
-    cues:
-      - { at: Then she saw, show: jesus-g, mary-m: { head: ahead } }
-      - { at: But he said, mary-m: { walk: mary-turn, eyes: normal, pose: stand } }
-      - { at: And then she, mary-m: { pose: pray-standing, head: ahead } }
+      - { at: The tomb was, camera: inside }
+      - { at: One of the, camera: meet, hide: [w-a, w-b, angel], holds: { jar1: none, jar2: none }, mary-m: { walk: mary-weep, pose: stand, head: down, eyes: sad } }
+      - { at: Then a man, show: jesus-g, mary-m: { head: ahead } }
+      - { at: And she knew, mary-m: { walk: mary-turn, eyes: normal, pose: stand } }
+      - { at: It was Jesus, mary-m: { pose: pray-standing, head: ahead } }
       - { at: So Mary hurried, go: news, camera: news, mary-n: { walk: mary-in }, peter-n: { pose: stand, eyes: sad }, john-n: { pose: arms-crossed, head: right }, andrew-n: { pose: think }, james-n: { head: down }, philip-n: { pose: hands-back }, bart-n: { head: right } }
-      - { at: and she said, mary-n: wave, peter-n: { eyes: normal, pose: think }, john-n: { pose: stand, head: ahead }, james-n: { head: ahead } }
+      - { at: I have seen, mary-n: wave, peter-n: { eyes: normal, pose: think }, john-n: { pose: stand, head: ahead }, james-n: { head: ahead } }
 
   - id: messengers
-    say: Who first told the apostles that Jesus is risen? A king, some soldiers, or the women?
+    say: Who told the apostles first? A king, some soldiers, or the women?
     ask:
       choose:
         - { text: A king, say: A king }
         - { text: Some soldiers, say: some soldiers }
         - { text: The women, say: the women }
       answer: 3
-      recap: { say: "Who first told the apostles that Jesus is risen? A king, some soldiers, or the women?", q: "Who first told the apostles that Jesus is risen?", cues: [{ at: 0, dad: pockets }, { at: or the women, kid: hands-back }] }
+      recap: { say: "Who told the apostles first? A king, some soldiers, or the women?", q: "Who told the apostles first?", cues: [{ at: 0, dad: pockets }, { at: or the women, kid: hands-back }] }
     cues: []
 
-  # 3. It really happened
+  # 2. It really happened
   - id: lead-3
-    say: The women! But was it only a dream? Was it a story somebody made up? No! The Catechism says
+    say: The women! But was it only a dream? No! The Catechism says
     cues:
       - { at: 0, go: home, camera: wide, dad: hands-back, kid: arms-crossed }
-      - { at: Was it a story, dad: { pose: think, head: left } }
+      - { at: But was it, dad: { pose: think, head: left } }
       - { at: The Catechism, dad: { pose: point, head: ahead }, kid: stand }
 
   - id: quote-3
@@ -219,36 +185,34 @@ sections:
 
   - id: explain-3
     say: >-
-      Real means it truly happened. That same night, the apostles were together, and the doors were locked. And Jesus came and
-      stood with them! He said, peace be with you! At first they were afraid. They thought he was a ghost. But Jesus let them
-      touch him. Then he asked for something to eat. They gave him a piece of fish, and he ate it! A ghost can't do that. Later,
-      more than five hundred people saw him at one time.
+      Real means it truly happened. That night, the apostles were behind locked doors. And Jesus came and stood
+      with them! They thought he was a ghost. So he asked for something to eat. They gave him a piece of fish, and he ate it! A
+      ghost can't do that.
     cues:
       - { at: And Jesus came, show: jesus-u, peter: { pose: stand, head: left }, john: { pose: stand, head: right }, andrew: { head: right }, philip: { head: left }, matthew: { head: left }, bart: { head: right }, james: { head: right } }
-      - { at: At first, camera: wide, peter: { eyes: sad }, john: { eyes: sad }, andrew: { eyes: sad } }
-      - { at: But Jesus let, camera: risen, peter: { eyes: normal }, john: { eyes: normal, pose: hands-back }, andrew: { eyes: normal } }
+      - { at: They thought, camera: wide, peter: { eyes: sad }, john: { eyes: sad }, andrew: { eyes: sad } }
+      - { at: So he asked, camera: risen, peter: { eyes: normal }, john: { eyes: normal, pose: hands-back }, andrew: { eyes: normal } }
       - { at: They gave, jesus-u: { pose: hold-out }, andrew: { pose: hold-out }, holds: { fish: andrew } }
       - { at: and he ate, jesus-u: { head: down }, holds: { fish: jesus-u } }
       - { at: A ghost, jesus-u: { head: ahead }, andrew: { pose: stand } }
-      - { at: Later, camera: wide, jesus-u: { pose: pray }, holds: { fish: none }, peter: { pose: pray-standing }, andrew: { pose: hands-back } }
 
   - id: noghost
-    say: How did Jesus show that he was not a ghost? He hid from them, he ate some fish, or he fell asleep?
+    say: How did Jesus show he was not a ghost? He hid, he ate some fish, or he fell asleep?
     ask:
       choose:
-        - { text: He hid from them, say: He hid from them }
+        - { text: He hid, say: He hid }
         - { text: He ate some fish, say: he ate some fish }
         - { text: He fell asleep, say: he fell asleep }
       answer: 2
-      recap: { say: "How did Jesus show that he was not a ghost? He hid from them, he ate some fish, or he fell asleep?", q: "How did Jesus show that he was not a ghost?", cues: [{ at: 0, dad: stand }, { at: he ate some, s2: think }] }
+      recap: { say: "How did Jesus show he was not a ghost? He hid, he ate some fish, or he fell asleep?", q: "How did Jesus show he was not a ghost?", cues: [{ at: 0, dad: stand }, { at: he ate some, s2: think }] }
     cues: []
 
-  # 4. We will rise, too
+  # 3. We will rise, too
   - id: lead-4
-    say: He ate some fish! Now here is the best part. Jesus did not rise only for himself. He did it for you and me! The Catechism says
+    say: He ate some fish! And Jesus rose for you and me, too! The Catechism says
     cues:
       - { at: 0, go: home, camera: wide, dad: stand, kid: pockets }
-      - { at: Jesus did, dad: { pose: hands-back, head: left } }
+      - { at: And Jesus, dad: { pose: hands-back, head: left } }
       - { at: The Catechism, dad: { pose: point, head: ahead }, kid: hands-back }
 
   - id: quote-4
@@ -260,30 +224,29 @@ sections:
 
   - id: explain-4
     say: >-
-      This is how Eastern Christians show it in their icons. Jesus breaks down the doors of death! He takes Adam and Eve by the
-      hand, and pulls them up out of their graves. Kings and prophets were waiting for him, too. Jesus is stronger than death. And
-      one day he will raise us up, body and soul, to live with him forever. So when someone we love dies, we are sad. But we have
-      hope, because we can be together again.
+      This is how Eastern icons show it. Jesus breaks down the doors of death! He takes Adam and Eve by the
+      hand, and pulls them up out of their graves. One day he will raise us up, too, body and soul. So when someone we love dies,
+      we are sad, but we have hope. We can be together again.
     cues:
       - { at: He takes, camera: hands }
-      - { at: Kings and, camera: wide, baptist: { head: left } }
+      - { at: One day, camera: wide, baptist: { head: left } }
       - { at: So when, go: home, camera: wide, dad: { pose: hands-back, head: left }, kid: { pose: stand, head: down } }
-      - { at: But we have, dad: { pose: point, head: ahead }, kid: { pose: hands-back, head: ahead } }
+      - { at: but we have, dad: { pose: point, head: ahead }, kid: { pose: hands-back, head: ahead } }
 
   - id: raiseus
-    say: What will Jesus do for us one day? Raise us up to live with him, forget about us, or turn us into angels?
+    say: What will Jesus do for us one day? Raise us up, forget about us, or turn us into angels?
     ask:
       choose:
-        - { text: Raise us up to live with him, say: Raise us up to live with him }
+        - { text: Raise us up, say: Raise us up }
         - { text: Forget about us, say: forget about us }
         - { text: Turn us into angels, say: turn us into angels }
       answer: 1
-      recap: { say: "What will Jesus do for us one day? Raise us up to live with him, forget about us, or turn us into angels?", q: "What will Jesus do for us one day?", cues: [{ at: 0, dad: hands-back }, { at: forget about, s1: arms-crossed }] }
+      recap: { say: "What will Jesus do for us one day? Raise us up, forget about us, or turn us into angels?", q: "What will Jesus do for us one day?", cues: [{ at: 0, dad: hands-back }, { at: forget about, s1: arms-crossed }] }
     cues: []
 
-  # 5. We celebrate it every Sunday
+  # 4. We celebrate it every Sunday
   - id: lead-5
-    say: Raise us up to live with him! That is the best news in the whole world. So when do we celebrate it? An Eastern Catholic catechism says
+    say: Raise us up! So when do we celebrate? An Eastern Catholic catechism says
     cues:
       - { at: 0, go: home, camera: wide, dad: pockets, kid: stand }
       - { at: So when do, dad: think, kid: think }
@@ -298,33 +261,31 @@ sections:
 
   - id: explain-5
     say: >-
-      Every Sunday is like a little Easter! That is why we go to church on Sunday. And once a year comes the biggest feast of all.
-      It is Easter, and many Eastern Christians call it Pascha. In the dark of night, they walk around the church with candles. The
-      priest knocks on the doors with his cross, and the doors open wide! Everyone sings, Christ is risen from the dead,
-      trampling death by death! And they tell each other, Christ is risen! Indeed, he is risen!
+      That is why we go to church on Sunday. And once a year comes the biggest feast of all, Easter! Many Eastern Christians call
+      it Pascha. In the dark of night, they walk around the church with candles. The priest knocks on the doors with his cross,
+      and the doors open wide! And they tell each other, Christ is risen! Indeed, he is risen!
     cues:
-      - { at: That is why, camera: doors, boy-d: { walk: in-1 }, girl-d: { walk: in-2, pose: stand }, priest-d: stand, mom-d: hands-back }
+      - { at: we go to church, camera: doors, boy-d: { walk: in-1 }, girl-d: { walk: in-2, pose: stand }, priest-d: stand, mom-d: hands-back }
       - { at: In the dark, go: pascha, camera: wide, holds: { candle1: n1, candle2: n2, candle3: n3, candle4: n4, candle5: n5, candle6: n6, candle7: n7, candle8: n8, cross: priest-p }, priest-p: hold-one }
       - { at: The priest knocks, camera: doors }
       - { at: and the doors, light: church-n.doors }
-      - { at: Everyone sings, camera: wide, n2: { head: left }, n5: { head: right } }
       - { at: And they tell, camera: faces, priest-p: { walk: priest-turn, pose: hold-one }, n2: { head: ahead }, n4: { head: left }, n5: { head: ahead }, n8: { head: right } }
 
   - id: celebrate
-    say: When do we celebrate that Jesus is risen? Only one time ever, only when it snows, or every Sunday?
+    say: When do we celebrate that Jesus is risen? Only one time, when it snows, or every Sunday?
     ask:
       choose:
-        - { text: Only one time ever, say: Only one time ever }
-        - { text: Only when it snows, say: only when it snows }
+        - { text: Only one time, say: Only one time }
+        - { text: When it snows, say: when it snows }
         - { text: Every Sunday, say: every Sunday }
       answer: 3
-      recap: { say: "When do we celebrate that Jesus is risen? Only one time ever, only when it snows, or every Sunday?", q: "When do we celebrate that Jesus is risen?", cues: [{ at: 0, dad: pockets }, { at: or every, kid: hands-back }] }
+      recap: { say: "When do we celebrate that Jesus is risen? Only one time, when it snows, or every Sunday?", q: "When do we celebrate that Jesus is risen?", cues: [{ at: 0, dad: pockets }, { at: or every, kid: hands-back }] }
     cues: []
 
   - id: teach
     say: >-
-      Every Sunday! Now you're the teacher! Your class asks, what happened on Easter morning? Which sentence goes on the board?
-      Jesus was only asleep. Jesus rose from the dead. Or, Jesus' friends had a dream?
+      Every Sunday! Now you're the teacher! Which sentence goes on the board? Jesus was only asleep. Jesus rose from the dead. Or,
+      Jesus' friends had a dream?
     ask:
       choose:
         - { text: Jesus was only asleep., say: Jesus was only asleep }
@@ -342,30 +303,27 @@ sections:
         cues: [{ at: 0, dad: think }, { at: alive right, s2: hands-back }]
     cues:
       - { at: 0, go: home, camera: class, show: [s1, s2], dad: { walk: host-aside, pose: stand }, kid: { pose: stand, head: ahead }, s1: hands-back, s2: stand }
-      - { at: Your class, kid: { walk: board-side } }
-      - { at: what happened, dad: think }
+      - { at: Now you're, kid: { walk: board-side } }
       - { at: Which sentence, camera: board, kid: { head: up }, dad: hands-back }
       - { at: Or, s2: think }
 
   - id: taught
-    say: Your class learned it! Jesus rose from the dead, and he is alive! You're a great teacher.
+    say: Your class learned it! Jesus is alive!
     cues:
       - { at: 0, camera: class, kid: { head: ahead }, s2: wave }
-      - { at: Jesus rose, dad: pockets, s1: pockets }
-      - { at: "You're a great", dad: point, s2: stand }
+      - { at: Jesus is, dad: pockets, s1: pockets }
 
   - id: remember
-    say: Let's remember! Six quick questions.
+    say: Let's remember! Five quick questions.
     recap: all
     cues:
       - { at: 0, camera: wide, kid: { walk: kid }, dad: stand }
 
   - id: goodbye
-    say: Great remembering! Next Sunday, when you go to church, remember, Jesus is alive! And at Easter, when somebody tells you, Christ is risen, you can answer, indeed, he is risen! See you next time.
+    say: Great remembering! And when somebody tells you, Christ is risen, you can answer, indeed, he is risen! See you next time.
     cues:
       - { at: 0, camera: end, dad: stand, kid: stand, s1: stand }
-      - { at: remember Jesus, dad: point }
-      - { at: And at Easter, dad: hands-back, s2: stand }
+      - { at: And when, dad: hands-back, s2: stand }
       - { at: See you, dad: wave, s1: wave }
       - { at: next time, kid: wave }
 
@@ -378,14 +336,14 @@ sources:
 
 claims:
   - says: On the third day the women found the tomb empty, and heard that Jesus is risen.
-    in: [lead-1, quote-1, explain-1, found, teach]
+    in: [lead-1, quote-1, explain-1, teach]
     quotes:
       - { from: ccc, cite: CCC 640, text: "He is not here, but has risen." }
       - { from: ccc, cite: CCC 640, text: "the empty tomb was still an essential sign for all" }
       - { from: cop, cite: Christ – Our Pascha 233, text: "Angels announced to the myrrh-bearing women" }
     note: "Luke 24:1-8 (spices, the stone rolled away); one angel as in Matthew 28:2-7."
   - says: The women were the first messengers; Mary Magdalene met the risen Jesus.
-    in: [lead-2, quote-2, explain-2, messengers]
+    in: [explain-1, messengers]
     quotes:
       - { from: ccc, cite: CCC 641, text: "the women were the first messengers of Christ's Resurrection for the apostles themselves." }
     note: "Mary at the tomb, the gardener, her name, \"I have seen the Lord\": John 20:11-18."
@@ -395,7 +353,7 @@ claims:
       - { from: ccc, cite: CCC 639, text: "The mystery of Christ's resurrection is a real event" }
       - { from: ccc, cite: CCC 645, text: "By means of touch and the sharing of a meal, the risen Jesus establishes direct contact with his disciples." }
       - { from: ccc, cite: CCC 645, text: "he is not a ghost" }
-    note: "Luke 24:36-43 (a piece of fish) and John 20:19 (locked doors); more than five hundred at one time is 1 Corinthians 15:6 (CCC 642)."
+    note: "Luke 24:36-43 (a piece of fish) and John 20:19 (locked doors)."
   - says: By rising, Jesus opens the way to new life, and he will raise us, too.
     in: [lead-4, quote-4, explain-4, raiseus]
     quotes:
@@ -408,5 +366,4 @@ claims:
     quotes:
       - { from: cop, cite: Christ – Our Pascha 233, text: "the Church celebrates the Resurrection of Christ as the first day of the" }
       - { from: cop, cite: Christ – Our Pascha 235, text: "leave the church with lit candles and process three times around the" }
-      - { from: cop, cite: Christ – Our Pascha 235, text: "Christ is risen from the dead, trampling death by death" }
       - { from: cop, cite: Christ – Our Pascha 235, text: "knocking with his hand-cross" }
