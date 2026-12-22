@@ -570,7 +570,8 @@ def john_baptist_idle():
             if c == "#ffcccc": c = "#6b4a2b"
             v.append((x, y, z, c))
         out.append(v)
-    reed = [(6, 3, z, "#8a6a3a") for z in range(0, 8)] + [(6, 2, 6, "#8a6a3a"), (6, 4, 6, "#8a6a3a")]
+    # one voxel of air between the reed and his head, so it turns without touching (his note, Dec 21); the hand reaches out to it
+    reed = [(7, 3, z, "#8a6a3a") for z in range(0, 8)] + [(7, 2, 6, "#8a6a3a"), (7, 4, 6, "#8a6a3a"), (6, 3, 1, SKIN)]
     return head_b, kids, pal, holding(out, reed)
 
 
@@ -1812,15 +1813,16 @@ def in_front(frames, things):
     return [[(x, y - lo, z, c) for x, y, z, c in f] for f in out] if lo < 0 else out
 
 
-def staff_for(frames, side=1, crook=True, color=ROD):
+def staff_for(frames, side=1, crook=True, color=ROD, clear=0):
     """A tall staff in one hand, just in front of it, reaching above the head; a shepherd's crook bends forward at the top.
     It stands one voxel out from the hand, so it doesn't run into the ear from the front (his note, Dec 18)."""
     hx, hy, hz = one_hand(frames[0], side)
-    hx += side
+    grip = [(hx + side * i, hy - 1, hz, SKIN) for i in range(1, clear + 1)]  # `clear`: voxels of air beside the head; the hand reaches out to the staff
+    hx += side * (1 + clear)
     top = max(head_at(f)[0] for f in frames)
     pole = [(hx, hy - 1, z, color) for z in range(0, top + 1)]
     if crook: pole += [(hx, hy - 2, top + 1, color), (hx, hy - 3, top + 1, color), (hx, hy - 3, top, color)]
-    return pole
+    return pole + grip
 
 
 def cap_on(frames, cap):
@@ -1856,7 +1858,7 @@ def moses_idle():
     f = headcloth(f, cloth="#efe9dc", band="#8a2a2a")
     y0 = min(y for x, y, z, c in f[0] if z == 0)
     toes = [(x, y0 - 1, 0, SKIN) for x in (2, 4)]  # bare toes peeking out under the robe
-    return h, k, p, in_front(f, staff_for(f, crook=False) + toes)
+    return h, k, p, in_front(f, staff_for(f, crook=False, clear=1) + toes)
 
 
 def manna_idle():
@@ -1927,12 +1929,13 @@ def king_david_idle():
     with a red jewel, a wooden harp with a gold top standing at his side in his hand."""
     h, k, p, f = with_hat(lambda: clergy(["#5a2a7a", "#5a2a7a", "#6b3a8a", "#6b3a8a"], GOLD, beard=True), "crown-red")
     hx, hy, hz = one_hand(f[0], 1)
-    x = hx + 1  # the harp stands at his side, held by the hand: the pillar in front, the sound box behind, strings between
+    x = hx + 2  # the harp stands at his side, held by the hand: the pillar in front, the sound box behind, strings between
+    grip = [(hx + 1, hy, hz, SKIN)]  # the hand reaches out to it, so his head turns without touching the harp (his note, Dec 21)
     wood, string = "#8a5a2e", "#f2efe4"
     harp = [(x, hy - 1, z, wood) for z in range(hz, hz + 5)] + [(x, y, hz + 4, GOLD) for y in (hy, hy + 1)]
     harp += [(x, hy + 2, z, wood) for z in range(hz, hz + 4)] + [(x, hy, hz, wood), (x, hy + 1, hz, wood)]
     harp += [(x, y, z, string) for y in (hy, hy + 1) for z in range(hz + 1, hz + 4)]
-    return h, k, p, in_front(f, harp)
+    return h, k, p, in_front(f, harp + grip)
 
 
 PRAYER_POSES = {  # each arm stays his 3 voxels (2 of sleeve, 1 hand), moved as (dx, dy, dz) from the shoulder; the left arm mirrors it

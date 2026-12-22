@@ -55,6 +55,9 @@
     for (const s of [-1, 1]) box(0.02, 1.3, 1.6, "#a8906c", tx + s * 0.49, 0.65, tz - 0.4, { cast: false });
     box(0.94, 0.32, 0.5, "#cdbb9a", tx, 0.16, tz - 0.94); box(0.94, 0.05, 0.56, "#dccbaa", tx, 0.345, tz - 0.93);
     for (const [x, w, h, c] of [[-0.2, 0.34, 0.08, "#fbf8ee"], [-0.18, 0.28, 0.14, "#f1ecdc"], [0.26, 0.2, 0.1, "#ffffff"]]) box(w, h, 0.24, c, tx + x, 0.37 + h / 2, tz - 0.9 - h * 0.1, { cast: false });
+    // no garden flower where someone stands
+    const feet = [[2.0, -0.95], [1.15, -0.1], [0.25, 0.7], [4.45, -0.75], [2.1, 0.35], [0.3, 0.1]];
+    for (const o of scene.children) { const g = o.geometry?.parameters; if (o.isMesh && g?.width <= 0.2 && g.height <= 0.2 && o.position.y < 0.35 && feet.some(([a, b]) => Math.hypot(o.position.x - a, o.position.z - b) < 0.42)) o.visible = false; }
     const inside = new THREE.PointLight("#ffe6a8", 0.5, 1.5, 1.2); inside.position.set(tx, 0.95, tz - 0.6); scene.add(inside);
     return {
       ...base, held,
@@ -84,6 +87,7 @@
     box(0.44, 0.024, 0.26, "#a8623a", X - 0.14, TOP + 0.012, Z); box(0.36, 0.012, 0.19, "#b87a4a", X - 0.14, TOP + 0.03, Z, { cast: false });
     fine.put(THREE, scene, "bread", X + 0.26, TOP, Z, { size: 0.016 });
     const fish = heldThing(THREE, scene, (g) => fine.put(THREE, g, "fish", 0, 0, 0, { size: 0.02 }), [X - 0.14, TOP + 0.125, Z]);
+    fish.userData.arc = [0.24, 0.42];   // it swings before them from hand to hand, not through an arm or a chin
     const held = { fish };
     const face = new THREE.PointLight("#fff0d4", 0.68, 5.5, 1.2); face.position.set(0.1, 1.35, 1.5); scene.add(face);   // from the front, so faces before the lamps are clear
     const at = [[-3.4, -1.5], [-2.3, -1.6], [-1.2, -1.5], [1.2, -1.5], [2.3, -1.6], [3.4, -1.5], [-3.1, -0.2], [-1.95, -0.1], [2.75, -0.25], [1.5, -0.1]];
@@ -177,7 +181,7 @@
     for (const s of [-1, 1]) {
       const x = s * 1.47, z = -0.45, S = ["#c9c0b0", "#b8ae9c", "#d8d0c0"];
       box(1.0, 0.44, 0.09, S[0], x, 0.22, z + 0.46); box(1.0, 0.44, 0.09, S[1], x, 0.22, z - 0.46); for (const e of [-1, 1]) box(0.09, 0.44, 0.84, S[0], x + e * 0.455, 0.22, z);
-      box(1.08, 0.05, 0.12, S[2], x, 0.462, z + 0.46); box(1.08, 0.05, 0.12, S[2], x, 0.462, z - 0.46); box(0.82, 0.03, 0.83, "#241a22", x, 0.016, z, { cast: false });
+      box(1.08, 0.05, 0.12, S[2], x, 0.462, z + 0.46); box(1.08, 0.05, 0.12, S[2], x, 0.462, z - 0.46); box(0.82, 0.2, 0.83, "#241a22", x, 0.1, z, { cast: false });   // they are rising: their arms reach over the edge, not through it
       for (const k of [-0.28, 0, 0.28]) box(0.1, 0.2, 0.02, S[1], x + k, 0.22, z + 0.51, { cast: false });
       box(1.05, 0.09, 0.9, S[2], x + s * 1.02, 0.36, z + 0.05, { rz: -s * 0.72 });
     }
@@ -189,7 +193,7 @@
     const row = (s) => [1.95, 3.15, 4.35].map((x, i) => ({ pos: [s * x, 0.36, -2.3 + i * 0.1], face: -s * (0.35 + i * 0.12) }));
     const L = row(-1), Q = row(1);
     return {
-      marks: { risen: { pos: [0, 0, -0.62], face: 0 }, adam: { pos: [-1.22, 0.03, -0.42], face: Math.PI / 2 - 0.5 }, eve: { pos: [1.22, 0.03, -0.42], face: -Math.PI / 2 + 0.5 },
+      marks: { risen: { pos: [0, 0, -0.62], face: 0 }, adam: { pos: [-1.3, 0.21, -0.42], face: Math.PI / 2 - 0.5 }, eve: { pos: [1.3, 0.21, -0.42], face: -Math.PI / 2 + 0.5 },
         l1: L[0], l2: L[1], l3: L[2], r1: Q[0], r2: Q[1], r3: Q[2] },
       solids: [], solidNames: [],
       shots: { wide: { pos: [0.25, 1.75, 5.6], look: [0, 0.85, -1.2] }, hands: { pos: [0.55, 1.45, 2.9], look: [0, 0.75, -0.7] } },
@@ -245,10 +249,18 @@
     v.set(0, 18, 0, "#3a2a1a"); return v;
   };
   const flameVox = () => { const v = new Vox(); for (const [x, y, z, c] of [[0, 0, 0, "#ff9a2a"], [1, 0, 0, "#ffb347"], [0, 1, 0, "#ffc860"], [1, 1, 0, "#ffd878"], [0, 0, 1, "#ffb347"], [1, 0, 1, "#ff9a2a"], [0, 1, 1, "#ffd878"], [1, 1, 1, "#ffc860"], [0, 2, 0, "#ffe9a0"], [1, 2, 1, "#ffe9a0"], [0, 3, 0, "#fff6d0"]]) v.set(x, y, z, c); return v; };
+  /** The soft light round a flame. It always faces the camera, however the hand that holds it turns. */
+  const candleGlow = (THREE, size = 0.8, color = "#ffb95e") => new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.ShaderMaterial({
+    uniforms: { color: { value: new THREE.Color(color) }, amt: { value: 0.85 } },
+    vertexShader: "varying vec2 vUv; void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(0.0,0.0,0.0,1.0); mv.xyz += normalize(-mv.xyz) * 0.12; mv.xy += position.xy; gl_Position = projectionMatrix * mv; }",
+    fragmentShader: "uniform vec3 color; uniform float amt; varying vec2 vUv; void main(){ float d = length(vUv-0.5)*2.0; float a = pow(max(0.0,1.0-d),2.0)*amt; gl_FragColor = vec4(color*a, a); }",
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  }));
   PROPS["hand-candle"] = function (THREE) {
     const group = new THREE.Group(), V = 0.022; group.add(candleVox().mesh(THREE, V, { mat: { emissive: new THREE.Color("#3a2c14") } }));
     const f = flameVox().mesh(THREE, V, { material: new THREE.MeshBasicMaterial({ color: 0xffffff }) }); f.position.y += 18.5 * V; f.castShadow = false; group.add(f);
-    return { group, flame: f };
+    const halo = candleGlow(THREE); halo.position.set(V * 0.5, 20.5 * V, V * 0.5); group.add(halo);   // it glows (his note, Dec 21)
+    return { group, flame: f, halo };
   };
   PROPS["hand-candle"].vox = () => { const v = candleVox(); for (const [x, y, z, c] of flameVox().m.values()) v.set(x, y + 19, z, c); return v; };
   const handCrossVox = () => {
@@ -271,7 +283,9 @@
     const S = night ? ["#6a6a7a", "#5e5e6e", "#747484"] : ["#c2b498", "#b4a688", "#ccbfa4"];
     for (let j = 0; j < 14; j++) for (let i = 0; i < 4; i++) box(0.4, 0.03, 0.46, S[Math.floor(hash(i, j + 20) * 3)], 0.15 + (i - 1.5) * 0.42, 0.028 + hash(i, j) * 0.006, -2.62 + j * 0.48, { cast: false });
     // flowers beside it, and round bushes and trees
-    for (let i = 0; i < 40; i++) { const s = i & 1 ? 1 : -1, x = 0.15 + s * (1.2 + hash(i, 31) * 0.35), z = -2.3 + hash(i, 32) * 6.2; box(0.06, 0.13, 0.06, night ? "#3f6a4a" : "#4f8a45", x, 0.065, z, { cast: false }); box(0.11, 0.08, 0.11, ["#ffffff", "#f2a0b4", "#ffe07a", "#e8604e"][i % 4], x, 0.16, z, { cast: false }); }
+    for (let i = 0; i < 40; i++) { const s = i & 1 ? 1 : -1, x = 0.15 + s * (1.2 + hash(i, 31) * 0.35), z = -2.3 + hash(i, 32) * 6.2;
+      if ([[-1.1, -2.1], [1.4, -2.1], [-1.7, 0.25], [-1.3, 0.05], [-0.9, -0.15], [2.0, 0.25], [1.6, 0.05], [1.2, -0.15]].some(([a, b]) => Math.hypot(x - a, z - b) < 0.5)) continue;   // none where someone stands or walks
+      box(0.06, 0.13, 0.06, night ? "#3f6a4a" : "#4f8a45", x, 0.065, z, { cast: false }); box(0.11, 0.08, 0.11, ["#ffffff", "#f2a0b4", "#ffe07a", "#e8604e"][i % 4], x, 0.16, z, { cast: false }); }
     const tree = (x, z, s) => { box(0.26 * s, 1.4 * s, 0.26 * s, "#5a4030", x, 0.7 * s, z); for (const [dx, y, dz, k] of [[0, 1.7, 0, 1.4], [-0.5, 1.5, 0.2, 0.9], [0.5, 1.6, -0.1, 1.0], [0.1, 2.3, 0, 0.9]]) box(k * s, k * 0.7 * s, k * s, night ? (y > 2 ? "#3a6248" : "#2f543e") : (y > 2 ? "#6cae54" : "#5c9c48"), x + dx * s, y * s, z + dz * s); };
     tree(-4.4, -4.4, 1.15); tree(4.9, -5.2, 1.3); tree(-9.3, -3.2, 1.0); tree(9.6, -2.6, 1.1);
     if (night) {
@@ -290,10 +304,12 @@
     const warm = night ? [[-1.1, 0.9], [1.4, 0.9]].map(([x, z]) => { const l = new THREE.PointLight("#ffcc8a", 0.95, 6, 1.3); l.position.set(x, 1.45, z); scene.add(l); return l; }) : [];
     const held = {}, flames = [];
     if (night) {
-      for (let i = 1; i <= 8; i++) held[`candle${i}`] = heldThing(THREE, scene, (g) => { const c = PROPS["hand-candle"](THREE); g.add(c.group); flames.push(c.flame); });
+      for (let i = 1; i <= 8; i++) held[`candle${i}`] = heldThing(THREE, scene, (g) => { const c = PROPS["hand-candle"](THREE); g.add(c.group); flames.push(c); }), held[`candle${i}`].userData.grip = [0.11, -0.154, 0.05];
       held.cross = heldThing(THREE, scene, (g) => g.add(PROPS["hand-cross"](THREE).group));
     }
     const g = [[-1.5, -0.95], [-2.65, -0.75], [-1.7, 0.25], [-2.9, 0.55], [1.8, -0.95], [2.95, -0.75], [2.0, 0.25], [3.2, 0.55]];
+    // the two altar servers' candles glow, too (their candle is part of the figure: 3.5 child-size voxels before them, 6.5 up)
+    if (night) for (const [x, z, f] of [[-1.1, -2.1, 0.9], [1.4, -2.1, -0.9]]) { const h = candleGlow(THREE, 0.95), a = -0.06, b = 0.42; h.position.set(x + Math.cos(f) * a + Math.sin(f) * b, 0.77, z - Math.sin(f) * a + Math.cos(f) * b); scene.add(h); }
     return {
       held,
       marks: {
@@ -311,7 +327,7 @@
       },
       tick(t, idle) {
         restAll(held);
-        flames.forEach((f, i) => { f.scale.y = 1 + Math.sin(idle * 9 + i * 2.3) * 0.12; f.rotation.z = Math.sin(idle * 5 + i * 1.7) * 0.05; });
+        flames.forEach(({ flame: f, halo }, i) => { if (halo) halo.material.uniforms.amt.value = 0.92 + Math.sin(idle * 7 + i * 1.9) * 0.08; f.scale.y = 1 + Math.sin(idle * 9 + i * 2.3) * 0.12; f.rotation.z = Math.sin(idle * 5 + i * 1.7) * 0.05; });
         warm.forEach((l, i) => { l.intensity = 0.95 + Math.sin(idle * 7 + i * 2) * 0.05; });
       },
     };

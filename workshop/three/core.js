@@ -647,8 +647,8 @@
         const obj = props[thing]?.group ?? (here ? here.set.held?.[thing] : null) ?? set.held?.[thing];
         if (!obj?.parent || !h.who || !cast[h.who]?.hand) continue;
         const on = onHand(obj, cast[h.who], tmpA), k = smooth((t - h.at) / 0.8);
-        if (h.from && cast[h.from]?.hand && k < 1) on.lerp(onHand(obj, cast[h.from], tmpB), 1 - k).y += Math.sin(k * Math.PI) * 0.12;
-        if (!h.from && obj.userData.rest && k < 1) on.lerp(tmpB.set(...obj.userData.rest), 1 - k);   // picked up from where it lies
+        if (h.from && cast[h.from]?.hand && k < 1) { const [up, fwd] = obj.userData.arc || [0.12, 0], s = Math.sin(k * Math.PI); on.lerp(onHand(obj, cast[h.from], tmpB), 1 - k); on.y += s * up; on.z += s * fwd; }   // `arc`: how it swings from hand to hand, up and toward us
+        if (!h.from && obj.userData.rest && k < 1) { on.lerp(tmpB.set(...obj.userData.rest), 1 - k); if (obj.userData.arc) { const s = Math.sin(k * Math.PI); on.y += s * obj.userData.arc[0]; on.z += s * obj.userData.arc[1]; } }   // picked up from where it lies
         obj.position.copy(obj.parent.worldToLocal(on));
       }
       return st;
@@ -661,7 +661,10 @@
       const b = obj.userData.box, V = a.hand.userData.V ?? 0.15;
       a.group.updateMatrixWorld(true);
       obj.quaternion.copy(a.group.getWorldQuaternion(new THREE.Quaternion()));
-      return a.hand.localToWorld(out.set(0, V / 2 + b.y / 2, b.z / 2));
+      // `grip` [out, up, forward]: how a thing sits in the hand when not simply on top (a candle: its cup on the hand, its
+      // flame clear of the face when the head turns); out is away from the body, on whichever side the hand is
+      const g = obj.userData.grip || [0, 0, 0], side = a.hand.position.x < 0 ? -1 : 1, k = V / 0.15;
+      return a.hand.localToWorld(out.set(side * g[0] * k, V / 2 + b.y / 2 + g[1], b.z / 2 + g[2] * k));
     }
 
     /** What a tap can hit: "wreath.candle1" → its (generous) hit box. */

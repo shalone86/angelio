@@ -138,3 +138,9 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A thing for the hand is measured voxel by voxel (`heldThing` in kits/risen.js): `Box3.setFromObject` sees only one voxel of an instanced model, so the fish sat beside its dish (Dec 21).
 - An empty tomb is a room you can see into, with the folded cloths on the bench, not a white panel in the doorway (`easter-garden`) (Dec 21).
 - Lit windows at night: `lit: true, warm: true` on a house or church; without `warm` they burn out to white beside candles (Dec 21).
+- Nothing goes through anything: run `node tools/lesson-clip-check.cjs <lesson id>` (a Studio open) before showing him a draft. It looks voxel by voxel at every cue for a staff, candle or other held thing in a face or body, and for arms and feet in a tomb, table or flower (his notes on the Resurrection, Dec 21).
+- A staff, reed or harp stands one voxel of AIR away from the head, the hand reaching out to it (`staff_for(…, clear=1)`): right beside the head it cuts into the face as soon as the head turns (Dec 21).
+- A thing held beside a face gets a `grip` [out, up, forward] and a thing passed along gets an `arc` [up, forward] (kits/risen.js), so a turning head or an arm doesn't meet it (Dec 21).
+- Someone in an open tomb stands on a floor high enough that their arms reach over its edge (Dec 21).
+- Every candle glows: a soft light round the flame (`candleGlow` in kits/risen.js), also on a candle that is part of a figure (Dec 21).
+- Respell Pascha as `Paska` for the computer voice: "Pah-skuh" comes out as "Pasku" (Dec 21).

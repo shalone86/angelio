@@ -16,7 +16,7 @@ kicker: What We Believe · Lesson 9
 voice:
   speaker: "qwen:storyteller"
   speed: 0.9
-  respell: { Pascha: Pah-skuh }   # the plain spelling came out as "Passa"
+  respell: { Pascha: Paska }   # the plain spelling came out as "Passa", "Pah-skuh" as "Pasku" (his note); this one ends in a clear "ah"
 music:
   song: praise-bright
   volume: 0.08
