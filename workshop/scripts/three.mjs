@@ -9,6 +9,7 @@ import {key, lcs} from './voice.mjs';
 import {readVox, toScene} from './vox.mjs';
 import {withLook} from '../video/voxel-draw.js';
 import {FOOD_CATALOG, buildFood} from '../../hub/public/js/food-voxels.js';
+import {pickSupper} from '../../hub/public/js/dinner-voxels.js';
 import {gardenVox} from '../../hub/public/games/diorama/garden-props.js';
 import {usherVox} from '../../hub/public/games/diorama/usher-props.js';
 import {belltowerVox} from '../../hub/public/games/diorama/belltower-props.js';
@@ -36,7 +37,6 @@ function codeModel(slug) {
   return { size: m.size, pal: Object.fromEntries([...nums].map(([c, i]) => [i, c])), glass: [], data: Buffer.from(out).toString('base64') };
 }
 // Library models a set places itself (it reads them from `opts.models`).
-const SUPPER = ['dish-andrew-fish', 'dish-francis-salad', 'dish-martha-dip', 'dish-peter-pie', 'dish-brigid-scones', 'dish-martha-butter'];
 const SET_MODELS = {
   'cloister-class': ['garden-mary-shrine', 'usher-rose-bushes', 'usher-flower-pots', 'garden-beehive', 'garden-bee', 'garden-butterfly', 'garden-songbird', 'garden-sunflower', 'belltower-ivy-wall'],
 };
@@ -268,9 +268,9 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
     const m = (deps.model ?? modelVox)(p.model);
     if (m) p.vox = m; else notes.push(`I can't find the model "${p.model}".`);
   }
-  // the library models a set places itself: the garden's shrine and roses; `food: kitchen`: the family's supper in the Convent Kitchen's dishes
+  // the library models a set places itself: the garden's shrine and roses; `food: kitchen`: a supper picked by chance from the kitchen's and dinner-voxels.js's dishes (the same one each time for a lesson); `food: <word>` picks another, `food: [slug, …]` names six
   for (const sp of [L.stage, ...Object.values(L.stage?.away ?? {})]) {
-    const want = sp ? SET_MODELS[sp.set] ?? (sp.food === 'kitchen' ? SUPPER : null) : null;
+    const want = sp ? SET_MODELS[sp.set] ?? (sp.food ? (sp.supper = Array.isArray(sp.food) ? sp.food : pickSupper(sp.food === 'kitchen' ? lesson.title : sp.food)) : null) : null;
     if (want) sp.models = Object.fromEntries(want.map((s) => [s, (deps.model ?? modelVox)(s)]).filter(([, m]) => m));
   }
   // the Latin church's statues by its doors: his Mary and Jesus (kits/latin.js; the looks his Advent lesson gives them)

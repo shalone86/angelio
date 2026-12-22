@@ -2,6 +2,7 @@
 // each prop whose kit has a `.vox()` builder (PROPS.tetrapod.vox in workshop/three/kits/east.js) is written to
 // hub/public/studio/lesson3d/<checklist slug>.vox. His upload with that slug (voxels/<slug>.vox) is used instead.
 // Run: node tools/lesson3d-props.mjs
+import { DINNER_CATALOG, buildDinner } from "../hub/public/js/dinner-voxels.js";
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -34,6 +35,9 @@ export const LESSON3D_PROPS = {
   "stone-tables": { slug: "lesson-stone-tables", file: "how-we-live.js" },
   "garden-well": { slug: "lesson-garden-well", file: "how-we-live.js" },
   "riding-donkey": { slug: "lesson-riding-donkey", file: "how-we-live.js" },
+  "water-jar": { slug: "lesson-water-jar", file: "how-we-live.js" },
+  "temple-lamp": { slug: "lesson-temple-lamp", file: "how-we-live.js" },
+  "olive-tree": { slug: "lesson-olive-tree", file: "how-we-live.js" },
   "fruit-tree": { slug: "lesson-fruit-tree", file: "how-we-live.js" },
   "cypress": { slug: "lesson-cypress", file: "how-we-live.js" },
   "lavender": { slug: "lesson-lavender", file: "how-we-live.js" },
@@ -57,4 +61,9 @@ for (const [kit, { slug }] of Object.entries(LESSON3D_PROPS)) {
   const size = [0, 1, 2].map((k) => Math.max(...vox.map((c) => c[k])) + 1);
   fs.writeFileSync(path.join(out, `${slug}.vox`), writeVox(size, vox));
   console.log(`${slug}.vox  ${size.join(" × ")}, ${vox.length} voxels`);
+}
+// the dinner dishes (hub/public/js/dinner-voxels.js), already in MagicaVoxel's axes
+for (const { id, slug } of DINNER_CATALOG) {
+  const m = buildDinner(id); fs.writeFileSync(path.join(out, `${slug}.vox`), writeVox(m.size, m.voxels));
+  console.log(`${slug}.vox  ${m.size.join(" × ")}, ${m.voxels.length} voxels`);
 }

@@ -71,6 +71,8 @@
     };
     return L;
   };
+  // a few millimeters out of line, so blocks of two sizes never share a plane and flicker
+  const aside = (m, k = 1) => { m.position.set(0.003 * k, -0.004 * k, 0.003 * k); return m; };
   const unpack = (s) => { const out = [], A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"; let acc = 0, bits = 0; for (const ch of s) { const v = A.indexOf(ch); if (v < 0) continue; acc = ((acc << 6) | v) & 0xffffff; bits += 6; if (bits >= 8) { bits -= 8; out.push((acc >> bits) & 255); } } return out; };
   const mix = (hex, amt) => (x, y, z) => { const n = parseInt(hex.slice(1), 16), k = 1 + (Math.round(hash(x, y, z) * 4) / 4 - 0.5) * 2 * amt; return "#" + [16, 8, 0].map((s) => Math.max(0, Math.min(255, Math.round(((n >> s) & 255) * k))).toString(16).padStart(2, "0")).join(""); };
   const pick = (list, x, y, z = 0) => list[Math.floor(hash(x, y, z) * list.length)];
@@ -177,7 +179,7 @@
         for (let k = 0; k < (rim ? 3 : 1); k++) { const o = B.r(z) + (sgn > 0 ? k : -1 - k), at = B.r(cx) + u; axis === "x" ? B.set(at, y, o, c) : B.set(o, y, at, c); }
       }
     };
-    door(0, OZ, 1.1, 1.95); for (const s of [-1, 1]) for (const z of [-5.0, -3.0, -1.0]) door(z, s * OX, 0.8, 1.6, "z", -s);
+    door(0, OZ, 1.1, 1.95); for (const s of [-1, 1]) for (const z of [-5.0, -3.0, -1.0]) door(z, s * OX, 1.05, 1.75, "z", -s);
     A.box(-0.9, 0, OZ, 0.9, 0.1, OZ + 0.5, mix("#cabb9a", 0.05));
     // lanterns beside the door, lit
     for (const s of [-1, 1]) { B.box(s * 0.95 - 0.05, 1.75, OZ, s * 0.95 + 0.05, 1.8, OZ + 0.2, "#3a3632"); B.box(s * 0.95 - 0.1, 1.45, OZ + 0.05, s * 0.95 + 0.1, 1.75, OZ + 0.25, "#ffd98a"); B.box(s * 0.95 - 0.1, 1.4, OZ + 0.05, s * 0.95 + 0.1, 1.45, OZ + 0.25, "#3a3632"); }
@@ -203,9 +205,8 @@
         for (let y = 0; y < B.r(1.72); y++) { const base = y < 12 && y >= 8 ? 3.4 : y < 8 ? 3.4 : y > 30 ? 2.4 + (y - 30) * 0.45 : 2.3; for (let a = -4; a < 4; a++) for (let k = -4; k < 4; k++) if (Math.hypot(a + 0.5, k + 0.5) < base || ((y < 9 || y > 32) && Math.abs(a + 0.5) < 3.6 && Math.abs(k + 0.5) < 3.6)) put(c + a, y, k, y === 11 || y === 30 ? "#c2b290" : (y >> 2) % 2 ? "#efe6d2" : "#eae0ca"); } }
     };
     const ox = B.r(-GX), oz = B.r(G0);
-    span(2 * GX, 4, (u, y, k, c) => B.set(ox + u, y, oz + k, c), [2, 1].slice(0, 0).concat([]));
+    span(2 * GX, 5, (u, y, k, c) => B.set(ox + u, y, oz + k, c), [2]);
     for (const s of [-1, 1]) span(G1 - G0, 4, (u, y, k, c) => B.set(B.r(s * GX) + k, y, oz + u, c), [2]);
-    B.cut(-0.62, 0, G0 - 0.2, 0.62, 0.45, G0 + 0.2);                                                   // the way through to the church door
     // tiled lean-to roofs: rows of round tiles, some lighter, some darker
     const slope = (put, len, depth) => { for (let u = 0; u < len; u++) for (let d = 0; d < depth; d++) { const y = 27 + Math.floor(d * 0.32), c = pick(ROOF, Math.floor(u / 3), Math.floor(d / 4), 2); put(u, y, d, c); put(u, y - 1, d, "#8a4a2c"); if (u % 3 === 1) put(u, y + 1, d, mix(c, 0.05)(u, y, d)); } };
     const dep = A.r(W + 0.35);
@@ -242,7 +243,7 @@
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const x = sx * 0.66, z = cz + sz * 2.55; P.box(x - 0.12, 0, z - 0.12, x + 0.12, 0.2, z + 0.12, mix("#b8683a", 0.05)); P.box(x - 0.15, 0.2, z - 0.15, x + 0.15, 0.26, z + 0.15, mix("#a85a30", 0.05)); P.ball(x, 0.5, z, 0.25, 0.26, 0.25, (a, b, c) => pick(b > 13 ? ["#6aa450", "#5f9a48", "#78b05c"] : LEAF, a, b, c), 0.16); }
     // ivy up the columns and the church wall: it starts at the ground and wanders up, leaf by leaf, a flower here and there
     const ivy = (x, z, h, axis, seed, flower) => { for (let s = 0; s < 5; s++) { let u = s * 2 - 4, y = 0; for (let i = 0; i < h * 60; i++) { const q = hash(seed + s, i); if (q < 0.55) y++; else u += q < 0.775 ? 1 : -1; u = Math.max(-9, Math.min(9, u)); if (y * 0.04 > h) break; for (const e of [0, q > 0.6 ? 1 : -1]) { const c = flower && hash(i, seed, s) > 0.9 ? flower : pick(LEAF, u + e, y, seed); axis === "x" ? P.set(P.r(x) + u + e, y, P.r(z), c) : P.set(P.r(x), y, P.r(z) + u + e, c); } } } };
-    for (const s of [-1, 1]) { ivy(s * GX, G1 + 0.17, 2.3, "x", 3 + s, "#f0a0b8"); ivy(s * (GX + 1.1), G1 + 0.12, 0.01, "x", 9, null); ivy(s * 2.4, OZ + 0.02, 4.4, "x", 20 + s, "#fbf6ee"); ivy(s * 1.6, G0 + 0.17, 1.9, "x", 30 + s, null); }
+    for (const s of [-1, 1]) { ivy(s * GX, G1 + 0.23, 2.3, "x", 3 + s, "#f0a0b8"); ivy(s * 2.4, OZ + 0.02, 4.4, "x", 20 + s, "#fbf6ee"); ivy(s * 1.92, G0 + 0.23, 1.9, "x", 30 + s, null); }
     // ── outside: meadow, a fruit orchard and cypresses, field walls, and soft hills with little trees
     far.box(-34, -0.4, -30, 34, -0.03, 14, (x, y, z) => pick(["#86ae62", "#7ea65a", "#90b86a", "#78a056"], x >> 2, 2, z >> 2));
     for (const [hx, hz, hw, hd, hh, c] of [[-26, -8, 9, 9, 4.2, "#8fb47e"], [-22, 6, 8, 7, 3.0, "#9abd86"], [26, -9, 10, 9, 4.6, "#8fb47e"], [23, 5, 8, 7, 3.2, "#9abd86"], [-12, -27, 13, 6, 5.2, "#a2c094"], [10, -28, 15, 6, 6.2, "#98b88c"]]) {
@@ -269,7 +270,7 @@
     // little clouds
     const sky = fineLayer(0.4); for (const [x, y, z, s] of [[-9, 11, -26, 1], [8, 13, -27, 1.2], [0.5, 14.5, -28, 0.8], [-21, 10, -16, 1], [21, 11, -14, 1]]) for (const [dx, dy, r] of [[0, 0, 1.3], [1.5, -0.1, 1], [-1.5, -0.15, 0.9], [0.5, 0.5, 0.9]]) sky.ball(x + dx * s, y + dy * s, z, r * s * 1.2, r * s * 0.55, r * s * 0.7, (a, b, c) => (hash(a, b, c) > 0.5 ? "#ffffff" : "#f4f8fc"));
     const land = far.mesh(THREE, { cast: false }); land.position.y = -0.06;                               // just under the stones and the lawn, so nothing flickers and no sky shows
-    scene.add(A.mesh(THREE), B.mesh(THREE), P.mesh(THREE), land, sky.mesh(THREE, { cast: false, recv: false, mat: { fog: false, emissive: new THREE.Color("#8a94a0") } }));
+    scene.add(aside(A.mesh(THREE)), B.mesh(THREE), aside(P.mesh(THREE), 2), land, sky.mesh(THREE, { cast: false, recv: false, mat: { fog: false, emissive: new THREE.Color("#8a94a0") } }));
     scene.add(new THREE.HemisphereLight("#f2f7ff", "#a8a27e", 0.72));
     const fill = new THREE.PointLight("#fff0d8", 0.36, 16, 1.2); fill.position.set(0, 3, 4.5); scene.add(fill);
     sun(THREE, scene, "#fff2d2", 0.6, [3.2, 10.5, 5.2], [0, 0, -0.6], 9);
@@ -305,41 +306,112 @@
     };
   };
 
+  // a big round water jar of clay: two handles, a painted band, a wooden lid
+  const jarVox = () => {
+    const v = new Vox(), R = [4, 5, 6, 7, 8, 8, 9, 9, 9, 9, 8, 8, 7, 6, 5, 4, 4, 5];
+    R.forEach((r, y) => { for (let x = -r; x <= r; x++) for (let z = -r; z <= r; z++) { const d = Math.hypot(x, z); if (d <= r + 0.2 && (d > r - 1.6 || y < 1)) v.set(x, y, z, y === 10 || y === 7 ? "#7a3a22" : y > 7 && y < 10 ? ((Math.floor((Math.atan2(z, x) / Math.PI) * 9) + y) % 2 ? "#f0dcb4" : "#a8562e") : pick(["#b8693c", "#b06236", "#c07244"], x, y, z)); } });
+    for (const s of [-1, 1]) for (const [x, y] of [[6, 16], [7, 16], [8, 15], [9, 14], [9, 13], [9, 12]]) v.box(s * x, y, -1, s * x, y, 0, "#a05a30");
+    for (let x = -4; x <= 4; x++) for (let z = -4; z <= 4; z++) if (Math.hypot(x, z) <= 4.4) v.set(x, 18, z, x % 3 ? "#8a5f36" : "#764e2a"); v.box(-1, 19, -1, 0, 20, 0, "#6a4526");
+    return v;
+  };
+  // a tall bronze lampstand with a bowl of fire
+  const lampVox = () => {
+    const v = new Vox(), B = mix("#c8963a", 0.07), D = "#8a6424";
+    for (let x = -4; x <= 4; x++) for (let z = -4; z <= 4; z++) { const d = Math.hypot(x, z); if (d <= 4.4) v.set(x, 0, z, D); if (d <= 3.2) v.set(x, 1, z, B); if (d <= 4.6) v.set(x, 27, z, B); if (d <= 5.4 && d > 3.6) v.set(x, 28, z, B); if (d <= 3.6) v.set(x, 28, z, "#5a3a1a"); if (d <= 3.4) v.set(x, 26, z, D); }
+    v.box(-1, 2, -1, 0, 26, 0, B); for (const y of [8, 15, 22]) { v.box(-2, y, -2, 1, y + 1, 1, D); }
+    for (const [x, z, h] of [[-2, 0, 3], [0, -1, 5], [1, 1, 4], [-1, 2, 2], [2, -1, 2], [0, 0, 6], [-1, -2, 3]]) for (let y = 0; y < h; y++) v.set(x, 29 + y, z, y > 3 ? "#fff0a0" : y > 1 ? "#ffd04a" : "#f58a24");
+    return v;
+  };
+  const oliveVox = (seed = 3) => {                                                                   // his fruit tree's shape in silver-green, with dark olives
+    const v = new Vox(), C = { "#7ab854": "#a8b884", "#5f9f48": "#8fa372", "#4a8a3e": "#788e60", "#3a7236": "#647a52" };
+    for (const [x, y, z, c] of treeVox(seed, "#3a3444").m.values()) v.set(x, y, z, C[c] || c); return v;
+  };
+  PROPS["water-jar"] = asProp(jarVox, 0.045); PROPS["temple-lamp"] = asProp(lampVox, 0.05); PROPS["olive-tree"] = asProp(() => oliveVox(3), 0.075);
+
   // ───────── the Temple court in Jerusalem ─────────
+  // King Herod's Temple: white stone and gold, a long porch of carved columns, a floor of colored stones, and over the
+  // great doors the golden vine with its grapes (Josephus saw them).
   SETS["temple-court"] = function (THREE, scene) {
-    scene.background = new THREE.Color("#a4cdf0"); scene.fog = new THREE.Fog("#d4e4f0", 18, 46);
-    const box = boxer(THREE, scene), W = ["#eadfc6", "#e2d5b8", "#f0e7d2", "#dccfb0"], GOLD = "#dcae44";
-    box(44, 0.1, 34, "#d2c4a4", 0, -0.08, -6, { cast: false });
-    for (let i = -9; i < 9; i++) for (let j = -7; j < 5; j++) box(0.96, 0.03, 0.96, W[Math.floor(hash(i, j) * 4)], i + 0.5, -0.015, j + 0.5, { cast: false });
-    // the porch: a long roof on tall columns, on three steps; shade and a wall behind them
-    const Z = -5.2;
-    for (let k = 0; k < 3; k++) box(17 - k * 0.3, 0.14, 2.9 - k * 0.3, W[(k + 1) % 4], 0, 0.07 + k * 0.14, Z - 0.5 - k * 0.1);
-    for (const s of [-1, 1]) for (let i = 0; i < 5; i++) {
-      const x = s * (1.75 + i * 1.5);
-      box(0.52, 0.16, 0.52, W[3], x, 0.5, Z); for (let k = 0; k < 5; k++) box(0.36 - (k % 2) * 0.012, 0.46, 0.36 - (k % 2) * 0.012, W[(k + i) % 3], x, 0.81 + k * 0.46, Z);
-      box(0.48, 0.12, 0.48, GOLD, x, 2.94, Z); box(0.58, 0.12, 0.58, W[2], x, 3.06, Z);
-      if (i < 4) box(1.42, 2.6, 0.1, i % 2 ? "#c4b48e" : "#bcab84", x + s * 0.75, 1.72, Z - 1.5, { recv: false });
+    scene.background = new THREE.Color("#9fcbf0"); scene.fog = new THREE.Fog("#d8e6f0", 20, 52);
+    const A = fineLayer(0.1), B = fineLayer(0.05), far = fineLayer(0.4), Z = -5.2, T = -12.0;
+    const MARBLE = ["#f4eedd", "#efe7d2", "#f8f3e6", "#eae0c8"], STONE = ["#e6d9ba", "#ddcea9", "#ecdfc4", "#d6c69e"], G = mix("#dcae44", 0.07), GD = "#b8862a", GL = "#f2cf6a";
+    // ── the floor: big squares, each with its own pattern of colored stone
+    const tile = (x, y, z) => {
+      const n = 14, a = Math.floor(x / n), b = Math.floor(z / n), u = ((x % n) + n) % n, w = ((z % n) + n) % n, c = Math.abs(u - 7) + Math.abs(w - 7), e = Math.max(Math.abs(u - 7), Math.abs(w - 7)), k = ((a + b * 3) % 4 + 4) % 4;
+      if (u === 0 || w === 0) return "#c4b48e"; if (e === 6) return pick(["#e8dcc0", "#e0d2b2"], a, b);
+      if (k === 0) return c <= 2 ? "#b8604a" : c <= 5 ? "#efe6d0" : "#d8a878"; if (k === 1) return c <= 5 ? pick(["#dccba4", "#e4d6b4"], a, b, 3) : "#8fa6b0"; if (k === 2) return (u + w) % 6 < 3 ? "#efe6d0" : "#e0d0aa"; return c <= 3 ? "#8fa6b0" : c <= 6 ? "#efe6d0" : "#c98c6a";
+    };
+    A.box(-11, -0.1, T + 1, 11, 0, 6.6, tile);
+    // ── the porch: three steps, a paved walk, a wall of great bordered stones with doors, a ceiling of cedar beams
+    for (let k = 0; k < 3; k++) A.box(-9.6 + k * 0.2, k * 0.1, Z - 1.5, 9.6 - k * 0.2, k * 0.1 + 0.1, Z + 1.0 - k * 0.25, (x, y, z) => (z >= A.r(Z + 1.0 - k * 0.25) - 1 ? "#d8caa6" : ((x % 9) + 9) % 9 === 0 ? "#cdbd96" : pick(MARBLE, Math.floor(x / 9), k, 2)));
+    const GAP = 1.5, block = (x, y, z) => { const row = Math.floor(y / 7), u = x + (row % 2 ? 7 : 0) + row * 4, n = Math.floor(u / 14), i = ((u % 14) + 14) % 14, j = ((y % 7) + 7) % 7; return i === 0 || j === 0 ? "#b8a57c" : i === 1 || i === 13 || j === 1 || j === 6 ? "#dfd0ac" : pick(STONE, n, row, 4); };
+    for (const s of [-1, 1]) {
+      const x0 = s < 0 ? -9.8 : GAP, x1 = s < 0 ? -GAP : 9.8;
+      A.box(x0, 0, Z - 1.7, x1, 3.3, Z - 1.5, block); A.box(x0, 3.0, Z - 1.5, x1, 3.1, Z - 1.4, G);
+      A.box(x0, 3.2, Z - 1.6, x1, 3.3, Z, (x, y, z) => (((x % 8) + 8) % 8 < 2 || ((z % 6) + 6) % 6 < 1 ? "#7a4c28" : "#96633a"));        // cedar beams over the walk
+      const e = s < 0 ? x1 - 0.1 : x0; A.box(e, 0, Z - 1.7, e + 0.1, 3.3, Z - 0.9, block);
+      // a carved beam: three bands, a gold vine, little blocks under the edge, a cornice; then a wall with steps on top
+      const X0 = B.r(s < 0 ? -9.8 : GAP - 0.15), X1 = B.r(s < 0 ? -GAP + 0.15 : 9.8);
+      for (let x = X0; x < X1; x++) for (let y = 0; y < 17; y++) { const out = y < 3 ? 5 : y < 6 ? 6 : y < 11 ? 5 : y === 11 ? (((x % 4) + 4) % 4 < 2 ? 8 : 6) : y < 14 ? 9 : 10, u = ((x % 16) + 16) % 16, w = Math.round(Math.sin((u / 16) * Math.PI * 2) * 1.4) + 8;
+        for (let z = -4; z < out; z++) { if (z > -3 && z < out - 3) continue; const front = z === out - 1; B.set(x, B.r(3.1) + y, B.r(Z) + z, front && y >= 6 && y < 11 ? (y === w ? G : (u === 4 || u === 12) && y === (u === 4 ? 7 : 9) ? GL : "#e6d8b4") : y === 14 ? G : y === 5 || y === 2 ? "#d6c79e" : pick(MARBLE, x >> 4, y >> 2, 1)); } }
+      for (let i = 0; i < 11; i++) { const x = (s < 0 ? -9.7 : GAP + 0.1) + i * 0.75; for (let k = 0; k < 3; k++) A.box(x + k * 0.1, 3.95 + k * 0.13, Z - 0.1, x + 0.5 - k * 0.1, 4.1 + k * 0.13, Z + 0.2, pick(MARBLE, i, k)); }
+      A.box(x0, 3.9, Z - 1.6, x1, 4.0, Z + 0.4, "#ddcfa8");
+      for (const x of [3.25, 6.25]) {                                                                // double doors into the side rooms, wide enough for two people side by side
+        for (let u = -21; u <= 21; u++) for (let y = 0; y < 42; y++) { const rim = Math.abs(u) > 18 || y > 38, p = (Math.abs(u) - 1) % 9, q = y % 13, c = rim ? (Math.abs(u) === 19 || y === 39 ? G : "#efe4c8") : u === 0 ? "#3e2614" : p < 1 || p > 7 || q < 1 || q > 11 ? "#8a5830" : p === 4 && q === 6 ? GL : "#6e4424"; for (let k = 0; k < (rim ? 3 : 1); k++) B.set(B.r(s * x) + u, B.r(0.3) + y, B.r(Z - 1.5) + k, c); }
+        for (const u of [-2, 2]) B.box(s * x + u * 0.05, 1.05, Z - 1.45, s * x + u * 0.05 + 0.05, 1.2, Z - 1.4, GL);
+      }
+      for (const x of [1.75, 3.25, 4.75, 6.25, 7.75, 9.25]) {                                        // columns: a stepped base, grooves all the way up, a crown of carved leaves
+        const cx = B.r(s * x), cz = B.r(Z);
+        for (let y = 0; y < 57; y++) for (let a = -7; a < 7; a++) for (let b = -7; b < 7; b++) {
+          const X = a + 0.5, W = b + 0.5, d = Math.hypot(X, W), sq = Math.max(Math.abs(X), Math.abs(W)), t = Math.atan2(W, X), groove = Math.floor(((t / Math.PI) * 8 + 16.25) * 2) % 2; let c = null;
+          if (y < 3) c = sq < 6 ? "#dccda6" : null; else if (y < 5) c = d < 5.6 ? "#efe6d0" : null; else if (y === 5) c = d < 4.9 ? G : null;
+          else if (y < 45) c = d < (y > 28 ? 3.9 : 4.3) ? (groove ? "#f6f0e0" : "#dccfae") : null; else if (y === 45) c = d < 4.7 ? G : null;
+          else if (y < 54) { const h = y - 46, r = 4 + h * 0.36 + (h === 3 || h === 7 ? 0.7 : 0); c = d < r ? (h === 3 || h === 7 ? GL : (Math.floor((t / Math.PI) * 8 + 16) + (h > 3 ? 1 : 0)) % 2 ? "#f4ead0" : "#d2b878") : null; } else c = sq < 7 ? "#efe6d0" : null;
+          if (c) B.set(cx + a, B.r(0.3) + y, cz + b, c);
+        }
+      }
     }
-    for (const s of [-1, 1]) { box(7.1, 0.5, 0.7, W[1], s * 4.95, 3.37, Z, { recv: false }); box(7.2, 0.1, 0.8, GOLD, s * 4.95, 3.67, Z, { cast: false, recv: false }); box(7.0, 0.16, 2.2, W[3], s * 4.95, 3.8, Z - 0.8, { recv: false }); for (let i = 0; i < 9; i++) box(0.34, 0.26, 0.3, W[i % 3], s * (1.75 + i * 0.8), 4.01, Z + 0.05, { recv: false }); }
-    // the Temple itself behind, white and gold, seen through the opening: steps, a high front, four columns, the great doors
-    const T = -12.5;
-    for (let k = 0; k < 5; k++) box(7.4 - k * 0.5, 0.2, 2.0 - k * 0.3, W[k % 4], 0, 0.1 + k * 0.2, T + 2.0 - k * 0.12, { recv: false });
-    box(7.6, 7.2, 1.6, "#f4eddc", 0, 3.6, T, { recv: false }); box(7.9, 0.3, 1.8, GOLD, 0, 7.3, T, { recv: false }); box(7.7, 0.22, 1.72, GOLD, 0, 5.6, T + 0.001, { recv: false });
-    for (let i = -5; i <= 5; i++) box(0.4, 0.4, 0.5, i % 2 ? "#f4eddc" : GOLD, i * 0.72, 7.65, T + 0.5, { recv: false });
-    for (const x of [-2.6, -1.5, 1.5, 2.6]) { box(0.5, 4.2, 0.4, "#fbf6e8", x, 3.1, T + 0.95, { recv: false }); box(0.66, 0.26, 0.5, GOLD, x, 5.3, T + 0.95, { recv: false }); }
-    box(1.9, 3.6, 0.2, "#6a4a26", 0, 2.8, T + 0.82, { recv: false }); box(2.3, 0.3, 0.3, GOLD, 0, 4.75, T + 0.9, { recv: false });
-    for (const s of [-1, 1]) { box(0.86, 3.4, 0.06, GOLD, s * 0.47, 2.75, T + 0.95, { recv: false, emissive: new THREE.Color("#3a2808") }); for (let k = 0; k < 3; k++) box(0.5, 0.7, 0.04, "#c0902e", s * 0.47, 1.75 + k * 1.02, T + 1.0, { cast: false, recv: false }); }
-    // the city's hills far off; two tall water jars by the porch
-    for (let i = 0; i < 9; i++) box(5, 1.6 + hash(i, 8) * 1.8, 2, i % 2 ? "#c8bc96" : "#bcb088", -20 + i * 5, 0.8, -20, { cast: false, recv: false });
-    for (const [x, z] of [[-3.7, -3.1], [4.0, -3.0]]) { box(0.34, 0.12, 0.34, "#a8623a", x, 0.06, z); box(0.44, 0.4, 0.44, "#b8703f", x, 0.32, z); box(0.26, 0.16, 0.26, "#a8623a", x, 0.6, z); box(0.34, 0.06, 0.34, "#c07a48", x, 0.71, z); }
-    scene.add(new THREE.HemisphereLight("#ffffff", "#c8b48a", 0.8)); sun(THREE, scene, "#fff2d4", 0.62, [2.5, 11, 5], [0, 0, -1.5]);
+    // ── the Temple itself, seen between the porches: steps, a high white front, golden bands, four great columns
+    for (let k = 0; k < 9; k++) A.box(-4.8 + k * 0.1, k * 0.1, T, 4.8 - k * 0.1, k * 0.1 + 0.1, T + 3.0 - k * 0.24, (x, y, z) => (z === A.r(T + 3.0 - k * 0.24) - 1 ? "#dccfae" : pick(MARBLE, Math.floor(x / 8), k)));
+    const front = ashlar(MARBLE, "x", 6, 12), Y0 = 0.9;
+    A.box(-5.0, 0, T - 0.8, 5.0, 9.4, T, (x, y, z) => (y === 58 || y === 59 || y === 90 ? G(x, y, z) : y === 57 || y === 89 ? GD : front(x, y, z)));
+    A.box(-5.2, 9.4, T - 1.0, 5.2, 9.6, T + 0.2, G); A.box(-5.1, 9.2, T - 0.9, 5.1, 9.4, T + 0.1, (x, y) => (((x % 4) + 4) % 4 < 2 ? "#f4eedd" : "#d2c08e"));
+    for (let i = -6; i <= 6; i++) { for (let k = 0; k < 4; k++) A.box(i * 0.8 - 0.3 + k * 0.1, 9.6 + k * 0.15, T - 0.3, i * 0.8 + 0.3 - k * 0.1, 9.75 + k * 0.15, T + 0.1, i % 2 ? MARBLE[2] : G); }
+    for (const x of [-4.2, -2.7, 2.7, 4.2]) for (let y = 0; y < 47; y++) for (let a = -5; a < 5; a++) for (let b = 0; b < 5; b++) { const X = a + 0.5, d = Math.hypot(X, b + 0.5), t = Math.atan2(b + 0.5, X), c = y < 2 ? (Math.max(Math.abs(X), b) < 5 ? "#dccda6" : null) : y === 2 ? (d < 4.4 ? G : null) : y < 39 ? (d < 3.6 ? (Math.floor((t / Math.PI) * 9) % 2 ? "#fbf6e8" : "#e0d4b4") : null) : y < 45 ? (d < 3.4 + (y - 38) * 0.3 ? (Math.floor((t / Math.PI) * 7 + y) % 2 ? G : GL) : null) : Math.max(Math.abs(X), b) < 5 ? "#efe6d0" : null; if (c) A.set(A.r(x) + a, A.r(Y0) + y, A.r(T) + b, c); }
+    // the golden doors: panels with studs and a sun, a deep frame, rings one block out
+    const dx = B.r(0), dy = B.r(Y0), dz = B.r(T);
+    for (let u = -31; u <= 31; u++) for (let y = 0; y < 82; y++) {
+      const a = Math.abs(u), rim = a > 24 || y > 74, p = (a - 1) % 12, q = y % 18, ang = Math.hypot(p - 5.5, q - 8.5); let c;
+      if (rim) c = a === 25 || y === 75 ? GD : a > 29 || y > 79 ? "#efe4c8" : (a + y) % 4 < 2 ? GL : G(u, y, 0); else c = u === 0 ? "#6a4a18" : p === 0 || p === 11 || q === 0 || q === 17 ? GL : p === 1 || p === 10 || q === 1 || q === 16 ? GD : ang < 1.6 ? GL : ang < 3.6 && (Math.round(p - 5.5) === 0 || Math.round(q - 8.5) === 0 || Math.abs(Math.abs(p - 5.5) - Math.abs(q - 8.5)) < 0.6) ? "#f6dc88" : G(u, y, 0);
+      for (let k = 0; k < (rim ? 5 : 1); k++) B.set(dx + u, dy + y, dz + k, c);
+    }
+    for (const s of [-1, 1]) for (const [a, b] of [[3, 30], [2, 31], [4, 31], [2, 32], [4, 32], [3, 33]]) B.set(dx + s * a, dy + b, dz + 1, "#fbeeb0");
+    // the golden vine over the doors, with its leaves and hanging grapes
+    const V0 = dy + 90; for (let u = -44; u <= 44; u++) { const w = Math.round(Math.sin(u * 0.28) * 2.4); for (const o of [0, 1]) B.set(dx + u, V0 + w + o, dz + 1, GD); if (((u % 5) + 5) % 5 === 0) for (const [a, b] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1]]) B.set(dx + u + a, V0 - w + b + 3, dz + 1, GL); }
+    for (let i = -4; i <= 4; i++) for (let h = 0; h < 8; h++) { const r = [2, 3, 3, 3, 2, 2, 1, 0][h]; for (let a = -r; a <= r; a++) if ((a + h) % 2 === 0) B.box((i * 9 + a) * 0.05, (V0 - 3 - h) * 0.05, T, (i * 9 + a + 1) * 0.05, (V0 - 2 - h) * 0.05, T + 0.12, h % 3 ? G : GL); }
+    // ── the hills round the city: olive trees, terraces, and small flat-roofed houses
+    far.box(-40, -0.4, -34, 40, -0.05, 12, (x, y, z) => pick(["#d8c8a0", "#d0bf94", "#dccea8"], x >> 2, 2, z >> 2));
+    for (const [hx, hz, hw, hd, hh] of [[-20, -22, 13, 7, 7], [18, -24, 14, 7, 8], [0, -30, 18, 6, 6.4], [-26, -6, 9, 10, 6], [26, -7, 9, 10, 6.4]]) {
+      far.ball(hx, 0, hz, hw, hh, hd, (x, y, z) => (y % 3 === 0 ? "#c8b98c" : pick(["#b4b482", "#aab07c", "#bcb888"], x >> 3, y, z >> 3)));
+      for (let i = 0; i < 22; i++) { const a = hash(i, hw, 3) * 6.28, q = 0.2 + hash(i, hd, 5) * 0.62, x = hx + Math.cos(a) * hw * q, z = hz + Math.sin(a) * hd * q, y = hh * Math.sqrt(Math.max(0, 1 - q * q));
+        if (i % 4) far.ball(x, y + 0.5, z, 0.75, 0.8, 0.75, (a2, b, c2) => pick(["#7f9468", "#8a9e72", "#74885e"], a2, b, c2));
+        else { const w = 0.8 + hash(i, 9) * 0.6, h = 1.2 + hash(i, 4) * 0.8, c = pick(["#ece0c4", "#e4d4b0", "#f0e8d4"], i, hw); far.box(x - w, y - 1, z - 0.8, x + w, y + h, z + 0.8, c); far.box(x - w - 0.2, y + h, z - 1, x + w + 0.2, y + h + 0.3, z + 1, "#c8b48a"); far.box(x - 0.2, y + 0.1, z + 0.8, x + 0.2, y + 0.9, z + 0.85, "#7a5a38"); } }
+    }
+    const sky = fineLayer(0.4); for (const [x, y, z, s] of [[-7, 13, -28, 1.1], [9, 15, -30, 1.3], [-20, 12, -22, 1], [20, 14, -22, 1.1]]) for (const [a, b, r] of [[0, 0, 1.3], [1.5, -0.1, 1], [-1.5, -0.15, 0.9], [0.5, 0.5, 0.9]]) sky.ball(x + a * s, y + b * s, z, r * s * 1.2, r * s * 0.55, r * s * 0.7, "#ffffff");
+    // ── jars, tall lamps, and two olive trees in stone boxes before the porch
+    const put = (vox, size, x, y, z, ry = 0) => { const L = fineLayer(size); for (const [a, b, c, q] of vox.m.values()) L.set(a, b, c, q); const m = L.mesh(THREE); m.position.set(x, y, z); m.rotation.y = ry; scene.add(m); return m; };
+    const jar = jarVox(); for (const [x, z, s, r] of [[-3.75, -3.35, 0.05, 0.2], [-4.55, -3.55, 0.042, 1.1], [4.05, -3.3, 0.05, -0.4]]) put(jar, s, x, 0, z, r);
+    for (const s of [-1, 1]) { put(lampVox(), 0.05, s * 2.35, 0.3, Z + 0.62 - 0.3 + 0.02, 0); const x = s * 6.1, z = -3.2; B.box(x - 0.55, 0, z - 0.55, x + 0.55, 0.5, z + 0.55, ashlar(MARBLE, "x", 5, 7)); B.box(x - 0.6, 0.5, z - 0.6, x + 0.6, 0.6, z + 0.6, "#dccda6"); B.box(x - 0.45, 0.55, z - 0.45, x + 0.45, 0.65, z + 0.45, (a, b, c) => pick(["#6a5038", "#5e4632"], a, b, c)); put(oliveVox(s + 4), 0.075, x, 0.62, z, s); }
+    const land = far.mesh(THREE, { cast: false }); land.position.y = -0.08;
+    scene.add(aside(A.mesh(THREE)), B.mesh(THREE), land, sky.mesh(THREE, { cast: false, recv: false, mat: { fog: false, emissive: new THREE.Color("#8a94a0") } }));
+    scene.add(new THREE.HemisphereLight("#ffffff", "#c8b48a", 0.72)); sun(THREE, scene, "#fff2d4", 0.6, [2.5, 11, 5], [0, 0, -1.5], 10);
     const J = [0, -1.35], ears = [[-1.35, -1.75], [-2.05, -0.9], [-2.4, 0.05], [-1.45, 0.35], [2.15, -1.35], [2.75, -0.5], [2.2, 0.35], [-2.9, -1.6]];
     return {
       marks: {
         jesus: { pos: [J[0], 0, J[1]], face: 0.3 }, scribe: { pos: [1.1, 0, -0.55], face: toward(1.1, -0.55, ...J) + 0.35 },
         ...Object.fromEntries(ears.map(([x, z], i) => [`t${i + 1}`, { pos: [x, 0, z], face: toward(x, z, ...J) }])),
       },
-      solids: [[-3.7, -3.1, 0.44, 0.44, 0.75], [4.0, -3.0, 0.44, 0.44, 0.75]], solidNames: ["a water jar", "a water jar"],
+      solids: [[-3.75, -3.35, 0.95, 0.95, 1.0], [-4.55, -3.55, 0.8, 0.8, 0.9], [4.05, -3.3, 0.95, 0.95, 1.0], [-6.1, -3.2, 1.2, 1.2, 2.5], [6.1, -3.2, 1.2, 1.2, 2.5]], solidNames: ["a water jar", "a water jar", "a water jar", "an olive tree", "an olive tree"],
       shots: {
         wide: { pos: [0.4, 2.1, 5.2], look: [0, 1.25, -1.8] },
         jesus: { pos: [-0.35, 1.35, 1.75], look: [0.25, 0.9, -1.2] },
@@ -362,7 +434,7 @@
         const u = (i + 0.5) / nx * 2 - 1, v = (j + 0.5) / nz * 2 - 1, r = Math.hypot(u, v);
         let h = tall * Math.pow(Math.max(0, 1 - r), 1.05) + (hash(i + seed, j + seed) - 0.5) * tall * 0.28 * (1 - r); h = Math.round(h / st) * st; if (h < st) continue;
         const c = "#" + new THREE.Color(R[Math.floor(hash(i, j, seed) * 4)]).lerp(new THREE.Color("#e8dcc4"), pale).getHexString();
-        box(cell, h, cell, c, cx + (i + 0.5 - nx / 2) * cell, h / 2, cz + (j + 0.5 - nz / 2) * cell, { cast: !pale, recv: !pale });
+        box(cell, h, cell, c, cx + (i + 0.5 - nx / 2) * cell + seed * 0.013, h / 2 - seed * 0.004, seed * 0.011 + cz + (j + 0.5 - nz / 2) * cell, { cast: !pale, recv: !pale });
       }
     };
     hill(-6.6, -6.4, 9.5, 6.4, 4.6, 0.62, 3, 0); hill(5.6, -7.2, 10.5, 6.6, 5.4, 0.62, 9, 0); hill(-1.0, -16, 22, 8, 7.5, 1.2, 5, 0.4); hill(14, -17, 18, 8, 8, 1.2, 7, 0.45); hill(-16, -17, 18, 8, 8.6, 1.2, 8, 0.45);
@@ -384,32 +456,98 @@
   };
 
   // ───────── the schoolyard ─────────
-  SETS.schoolyard = function (THREE, scene, opts) {
-    const base = SETS.day(THREE, scene, opts), S = 85, box = boxer(THREE, scene);
-    // the grass goes on past the fence, with trees along it, so no shot sees the end of the world
-    for (const o of [...scene.children]) { if (o.isDirectionalLight) { o.position.set(S + 3, 8, 4); o.target.position.set(S, 0, -1); scene.add(o.target); o.castShadow = true; Object.assign(o.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 0.5, far: 22 }); } if (o.isMesh && o.material.color?.getHexString() === "7cc35a") o.material.color.set("#69a84e"); }
-    box(60, 0.05, 40, "#64a04a", S, -0.07, -6, { cast: false });
-    for (let i = 0; i < 9; i++) { const x = S - 14 + i * 3.5, z = -7.5 - hash(i, 5) * 2; box(0.3, 1.2, 0.3, "#7a4b28", x, 0.6, z, { cast: false }); box(1.7, 1.3, 1.5, i % 2 ? "#4f9a42" : "#458a3a", x, 1.8, z, { cast: false }); box(1.1, 0.8, 1.0, "#5aa84c", x + 0.1, 2.8, z, { cast: false }); }
-    box(1.3, 0.07, 0.4, "#a8743f", S + 3.0, 0.4, -2.2); for (const dx of [-0.5, 0.5]) box(0.1, 0.36, 0.34, "#6e4526", S + 3.0 + dx, 0.18, -2.2);   // a bench
+  // the letters over the school's door, 3 wide and 5 tall
+  const LETTERS = { S: "111100111001111", C: "111100100100111", H: "101101111101101", O: "111101101101111", L: "100100100100111" };
+  SETS.schoolyard = function (THREE, scene) {
+    scene.background = new THREE.Color("#a6d4f4"); scene.fog = new THREE.Fog("#d6e8f2", 24, 60);
+    const A = fineLayer(0.1), B = fineLayer(0.05), P = fineLayer(0.04), far = fineLayer(0.4), glass = fineLayer(0.05), F = -4.2, X0 = -5.0, X1 = 5.6, MX = 0.3, H = 3.3;   // F: the school's front
+    const BR = ["#b8503c", "#ae4834", "#c25a44", "#a8442f", "#bb5540"], TRIM = "#f2ead8", brick = (x, y, z) => { const row = Math.floor(y / 3), u = x + z + (row % 2 ? 3 : 0), i = ((u % 6) + 6) % 6; return ((y % 3) + 3) % 3 === 0 || i === 0 ? "#cd9680" : pick(BR, Math.floor(u / 6), row, 3); };
+    const stone = ashlar(["#b8b0a2", "#aca494", "#c4bcae"], "x", 4, 9), shingle = (x, y, z) => pick(["#5a6474", "#525c6c", "#647080", "#4c5564"], (x + (y % 2) * 2) >> 2, y, z >> 1);
+    // ── the front wall in brick, two layers thick, on a stone foot, with a white band under the roof
+    const wall = (x, y, z) => (y < 7 ? stone(x, y, z) : y > 61 ? TRIM : y === 60 ? "#d8ccb4" : brick(x, y, z));
+    B.box(X0, 0, F - 0.15, X1, H, F, wall); for (const x of [X0, X1 - 0.15]) B.box(x, 0, F - 3.4, x + 0.15, H, F, wall);
+    // windows: cut through, white stone round them, the glass one block back, a sill with a flower box, a sunny classroom behind
+    const W = [-3.9, -2.35, 2.95, 4.5];
+    for (const x of W) {
+      const a = x - 0.5, b = x + 0.5, y0 = 1.05, y1 = 2.45, arch = (X, Y) => Y < 2.2 || Math.abs(X - x) < 0.5 - (Y - 2.2) * 0.7;
+      B.box(a - 0.1, y0 - 0.1, F - 0.1, b + 0.1, y1 + 0.15, F + 0.05, TRIM); B.cut(a, y0, F - 0.15, b, y1, F + 0.05, arch);
+      B.box(x - 0.025, y0, F - 0.1, x + 0.025, y1, F - 0.05, TRIM); for (const y of [1.5, 1.95]) B.box(a, y, F - 0.1, b, y + 0.05, F - 0.05, TRIM);
+      B.box(a - 0.15, y0 - 0.2, F, b + 0.15, y0 - 0.1, F + 0.15, "#e2d8c2"); B.box(x - 0.1, y1 + 0.1, F, x + 0.1, y1 + 0.35, F + 0.1, "#e2d8c2");
+      B.box(a, y0 - 0.1, F + 0.02, b, y0 + 0.1, F + 0.25, mix("#8a5a34", 0.06)); for (let i = 0; i < 8; i++) { const fx = a + 0.07 + i * 0.12; P.ball(fx, y0 + 0.16, F + 0.14, 0.08, 0.08, 0.09, (p, q, r) => pick(LEAF, p, q, r)); P.box(fx - 0.04, y0 + 0.2, F + 0.12, fx + 0.04, y0 + 0.28, F + 0.2, BLOOM[[0, 1, 2, 4][(i + Math.round(x)) & 3]]); }
+      glass.box(a, y0, F - 0.15, b, y1, F - 0.1, "#ffffff");
+    }
+    const R1 = fineLayer(0.1), R2 = fineLayer(0.05);
+    // the classroom behind the glass: a yellow wall, a chalkboard, drawings, books, desks and lamps
+    R1.box(X0 + 0.2, 0, F - 2.0, X1 - 0.2, 3.2, F - 1.9, (x, y) => (y < 10 ? "#c89a5c" : y === 10 ? "#a87a42" : "#fbe6a8")); R1.box(X0 + 0.2, 0, F - 1.9, X1 - 0.2, 0.1, F - 0.2, (x) => (x % 3 ? "#c8955a" : "#b8854c"));
+    R2.box(-4.5, 1.2, F - 1.9, -3.1, 2.1, F - 1.85, "#8a5a34"); R2.box(-4.42, 1.28, F - 1.85, -3.18, 2.02, F - 1.8, "#2f6a4a");
+    ["#e8574a", "#5a8ad0", "#f0b62e", "#5fae50"].forEach((c, i) => { const x = -2.75 + i * 0.32, y = 1.5 + (i % 2) * 0.3; R2.box(x, y, F - 1.9, x + 0.25, y + 0.3, F - 1.85, "#ffffff"); R2.box(x + 0.05, y + 0.05, F - 1.85, x + 0.2, y + 0.2, F - 1.8, c); });
+    for (let k = 0; k < 3; k++) { R2.box(2.4, 0.9 + k * 0.45, F - 1.9, 3.7, 0.95 + k * 0.45, F - 1.6, "#8a5a34"); for (let i = 0; i < 12; i++) R2.box(2.45 + i * 0.1, 0.95 + k * 0.45, F - 1.88, 2.55 + i * 0.1, 1.15 + k * 0.45 + hash(i, k) * 0.12, F - 1.65, pick(["#c0392e", "#2f6fc0", "#e8b83a", "#3f9a6a", "#7a4ab0"], i, k)); }
+    R2.box(4.1, 1.35, F - 1.9, 4.9, 2.05, F - 1.85, "#8a5a34"); R2.box(4.18, 1.43, F - 1.85, 4.82, 1.97, F - 1.8, (x, y) => (Math.sin(x * 0.7) + Math.cos(y * 0.9) > 0.3 ? "#6fae5a" : "#5a9ad0"));   // a map
+    for (const x of W) { R2.box(x - 0.3, 2.35, F - 1.1, x + 0.3, 2.45, F - 0.8, "#fff0b8"); R2.box(x - 0.35, 0.7, F - 0.95, x + 0.35, 0.75, F - 0.55, "#c8955a"); }
+    // ── the way in: a white gable on two columns, double doors wide enough for two big heads, windows over them, SCHOOL in gold
+    const DW = 1.0, DH = 1.8;
+    B.box(MX - DW - 0.15, 0.2, F, MX + DW + 0.15, 2.75, F + 0.1, TRIM); B.cut(MX - DW, 0.2, F - 0.15, MX + DW, 2.6, F + 0.1);
+    for (let u = -20; u < 20; u++) for (let y = 0; y < 36; y++) { const a = u < 0 ? -1 - u : u, p = a % 20, win = y > 18 && y < 32 && p > 4 && p < 16, c = a === 0 || a === 19 || y === 0 ? "#1f4f86" : win ? null : (y > 3 && y < 15 && (p === 4 || p === 16)) || (p >= 4 && p <= 16 && (y === 4 || y === 14)) ? "#235a98" : "#2f6cb0"; const o = B.r(F) - 2; if (c) B.set(B.r(MX) + u, B.r(0.2) + y, o, c); else glass.set(B.r(MX) + u, B.r(0.2) + y, o, "#ffffff"); }
+    for (const s of [-1, 1]) { B.box(MX + s * 0.125 - 0.025, 0.95, F - 0.05, MX + s * 0.125 + 0.025, 1.05, F, "#e8c050"); }                      // the knobs, one block out from the door
+    B.box(MX - DW, 2.0, F - 0.15, MX + DW, 2.1, F, TRIM); glass.box(MX - DW, 2.1, F - 0.15, MX + DW, 2.6, F - 0.1, "#ffffff"); for (let i = -2; i <= 2; i++) B.box(MX + i * 0.4 - 0.025, 2.1, F - 0.1, MX + i * 0.4 + 0.025, 2.6, F - 0.05, TRIM);
+    for (let k = 0; k < 2; k++) B.box(MX - 1.75 + k * 0.05, k * 0.1, F, MX + 1.75 - k * 0.05, 0.1 + k * 0.1, F + 1.25 - k * 0.3, stone);
+    for (const s of [-1, 1]) { const cx = MX + s * 1.45; for (let y = 0; y < 52; y++) for (let a = -4; a < 4; a++) for (let b = -4; b < 4; b++) { const d = Math.hypot(a + 0.5, b + 0.5); if (y < 4 || y > 48 ? true : d < (y === 4 || y === 48 ? 3.9 : 3.1)) B.set(B.r(cx) + a, B.r(0.2) + y, B.r(F + 0.7) + b, y < 4 || y > 48 ? "#e6dcc8" : "#fbf7ee"); } }
+    B.box(MX - 1.8, 2.8, F, MX + 1.8, 3.2, F + 0.95, (x, y, z) => (y === B.r(2.8) ? "#d8ccb4" : TRIM));
+    [..."SCHOOL"].forEach((ch, i) => { [...LETTERS[ch]].forEach((d, k) => { if (d === "1") B.box(MX - 1.15 + i * 0.4 + (k % 3) * 0.1, 3.15 - Math.floor(k / 3) * 0.06 - 0.06, F + 0.95, MX - 1.05 + i * 0.4 + (k % 3) * 0.1, 3.15 - Math.floor(k / 3) * 0.06, F + 1.0, "#c8901e"); }); });
+    for (let k = 0; k < 20; k++) { const w = 1.95 - k * 0.1; if (w <= 0) break; B.box(MX - w, 3.2 + k * 0.05, F, MX + w, 3.25 + k * 0.05, F + 0.95, TRIM); for (const s of [-1, 1]) B.box(MX + s * w - (s > 0 ? 0 : 0.15), 3.2 + k * 0.05, F - 0.05, MX + s * w + (s > 0 ? 0.15 : 0), 3.3 + k * 0.05, F + 1.1, shingle); }
+    B.box(MX - 0.05, 3.4, F + 0.95, MX + 0.05, 3.85, F + 1.0, "#c8901e"); B.box(MX - 0.15, 3.62, F + 0.95, MX + 0.15, 3.72, F + 1.0, "#c8901e");
+    // ── the long shingled roof, chimney, and the bell tower with its clock
+    for (let k = 0; k < 19; k++) A.box(X0 - 0.3, H + k * 0.1, F + 0.3 - k * 0.12, X1 + 0.3, H + 0.1 + k * 0.1, F + 0.1 - k * 0.12, shingle); A.box(X0 - 0.3, H + 1.9, F - 2.2, X1 + 0.3, H + 2.0, F - 1.8, "#434b58"); A.box(X0 - 0.3, H - 0.1, F, X1 + 0.3, H, F + 0.3, TRIM);
+    A.box(3.7, H + 0.6, F - 1.7, 4.3, H + 2.7, F - 1.1, (x, y, z) => brick(x * 2, y * 2 + 1, z * 2)); A.box(3.6, H + 2.7, F - 1.8, 4.4, H + 2.8, F - 1.0, "#c8bca6");
+    const ty = H + 0.7, tz = F - 1.1; A.box(MX - 0.8, ty, tz - 0.8, MX + 0.8, ty + 1.7, tz + 0.8, TRIM); for (const y of [0, 1.6]) A.box(MX - 0.9, ty + y, tz - 0.9, MX + 0.9, ty + y + 0.1, tz + 0.9, "#ddd0b8");
+    for (let x = -12; x < 12; x++) for (let y = -12; y < 12; y++) { const d = Math.hypot(x + 0.5, y + 0.5); if (d < 11.6) for (let k = 0; k < (d > 10 ? 2 : 1); k++) B.set(B.r(MX) + x, B.r(ty + 0.85) + y, B.r(tz + 0.8) + k, d > 10 ? "#3a4454" : d > 8 && [0, 3, 6, 9].some((h) => Math.abs(Math.cos((h / 6) * Math.PI) * 9 - y - 0.5) < 1.1 && Math.abs(Math.sin((h / 6) * Math.PI) * 9 - x - 0.5) < 1.1) ? "#3a4454" : (x === 0 && y >= 0 && y < 8) || (y === 0 && x >= 0 && x < 6) ? "#22262e" : "#fffdf4"); }
+    for (const a of [-1, 1]) for (const b of [-1, 1]) A.box(MX + a * 0.65 - 0.1, ty + 1.7, tz + b * 0.65 - 0.1, MX + a * 0.65 + 0.1, ty + 2.8, tz + b * 0.65 + 0.1, TRIM); A.box(MX - 0.8, ty + 2.8, tz - 0.8, MX + 0.8, ty + 2.9, tz + 0.8, TRIM);
+    for (let y = 0; y < 11; y++) { const r = y < 2 ? 0.42 : y < 8 ? 0.3 : 0.18; B.ball(MX, ty + 2.05 + y * 0.05, tz, r, 0.05, r, y === 1 ? "#a87820" : mix("#d8a63a", 0.06)); } B.box(MX - 0.6, ty + 2.65, tz - 0.05, MX + 0.6, ty + 2.75, tz + 0.05, "#6a4526");
+    for (let k = 0; k < 9; k++) A.box(MX - 1 + k * 0.1, ty + 2.9 + k * 0.14, tz - 1 + k * 0.1, MX + 1 - k * 0.1, ty + 3.05 + k * 0.14, tz + 1 - k * 0.1, shingle); B.box(MX - 0.05, ty + 4.1, tz - 0.05, MX + 0.05, ty + 4.8, tz + 0.05, "#d8b04a"); B.box(MX - 0.2, ty + 4.45, tz - 0.05, MX + 0.2, ty + 4.55, tz + 0.05, "#d8b04a");
+    // ── the yard: mown grass with tufts and daisies, a brick path with a stone edge, flower beds and bushes along the wall
+    const path = (x) => Math.abs(x - MX) < 0.95;
+    for (let x = B.r(-7.4); x < B.r(8); x++) for (let z = B.r(F); z < B.r(4.4); z++) {
+      const X = (x + 0.5) * 0.05, Zz = (z + 0.5) * 0.05, on = path(X) && Zz < -1.6 + Math.sin(X * 2) * 0.1; if (on) { const row = Math.floor(z / 3), u = x + (row % 2 ? 3 : 0); B.set(x, -1, z, ((z % 3) + 3) % 3 === 0 || ((u % 6) + 6) % 6 === 0 ? "#c4a488" : pick(["#b87a5a", "#ac6e50", "#c4886a"], Math.floor(u / 6), row)); continue; }
+      B.set(x, -1, z, pick(["#7cbc58", "#74b250", "#86c662", "#6fac4c"], x >> 2, 3, z >> 2));
+      if (hash(x, 5, z) > 0.988 && !(X > -2.6 && X < 3.4 && Zz > -2.9 && Zz < 0.1)) { B.set(x, 0, z, "#8ccc66"); if (hash(x, 6, z) > 0.6) B.set(x, 1, z, pick(["#ffffff", "#f8dc60", "#f4a8c0"], x, 7, z)); }
+    }
+    for (const s of [-1, 1]) for (let i = 0; i < 3; i++) B.box(MX + s * 1.0 - 0.05, 0, F + 1.25 + i * 0.15, MX + s * 1.0 + 0.05, 0.05 + (i % 2) * 0.05, F + 1.4 + i * 0.15, i % 2 ? "#c8c0b0" : "#b4ac9c");
+    for (const [a, b] of [[-4.9, -1.6], [2.2, 5.5]]) {
+      B.box(a, 0, F, b, 0.15, F + 0.65, ashlar(["#b8b0a2", "#aca494", "#c4bcae"], "x", 3, 6)); B.box(a + 0.1, 0.1, F, b - 0.1, 0.15, F + 0.55, (x, y, z) => pick(["#5e4632", "#523c2a", "#6a5038"], x, y, z));
+      for (let i = 0; a + 0.3 + i * 0.32 < b - 0.15; i++) { const x = a + 0.3 + i * 0.32; P.ball(x, 0.35, F + 0.2, 0.17, 0.2, 0.15, (p, q, r) => pick(LEAF, p, q, r), 0.25); for (let k = 0; k < 2; k++) { const fx = x - 0.08 + k * 0.17, h = 0.24 + hash(i, k) * 0.1, c = BLOOM[(i * 2 + k) % 6]; P.box(fx - 0.02, 0.12, F + 0.42, fx + 0.02, h, F + 0.46, "#4a7a34"); P.box(fx - 0.06, h, F + 0.38, fx + 0.06, h + 0.04, F + 0.5, c); P.box(fx - 0.02, h + 0.04, F + 0.42, fx + 0.02, h + 0.08, F + 0.46, "#ffe27a"); } }
+    }
+    // ── things to play on: two swings in a red frame, a slide with a ladder
+    const sx = -6.2, sz = -2.6; for (const s of [-1, 1]) for (let k = 0; k < 22; k++) for (const t of [-1, 1]) A.box(sx + s * 1.15 - 0.05, k * 0.1, sz + t * (0.75 - k * 0.034) - 0.05, sx + s * 1.15 + 0.05, k * 0.1 + 0.1, sz + t * (0.75 - k * 0.034) + 0.05, "#d8453a"); A.box(sx - 1.3, 2.2, sz - 0.05, sx + 1.3, 2.3, sz + 0.05, "#f0b62e");
+    const swings = [-0.55, 0.55].map((o, i) => { const L = fineLayer(0.05); for (const s of [-0.2, 0.2]) for (let k = 0; k < 34; k++) L.set(L.r(s), -1 - k, 0, k % 2 ? "#8a929c" : "#aab2bc"); L.m.forEach((v) => v); L.box(-0.27, -1.8, -0.1, 0.27, -1.72, 0.12, i ? "#2f6cb0" : "#5fae50"); const g = L.mesh(THREE); g.position.set(sx + o, 2.2, sz); scene.add(g); return g; });
+    const lx = 6.7, lz = -3.0; for (const s of [-1, 1]) A.box(lx + s * 0.35 - 0.05, 0, lz - 0.1, lx + s * 0.35 + 0.05, 2.0, lz, "#2f6cb0"); for (let k = 0; k < 6; k++) A.box(lx - 0.3, 0.2 + k * 0.25, lz - 0.1, lx + 0.3, 0.3 + k * 0.25, lz, "#f0b62e"); A.box(lx - 0.4, 1.5, lz, lx + 0.4, 1.6, lz + 0.5, "#2f6cb0");
+    for (let k = 0; k < 30; k++) { const y = 1.5 - Math.min(1.35, Math.pow(k / 29, 1.05) * 1.4), z = lz + 0.5 + k * 0.05; B.box(lx - 0.35, y - 0.05, z, lx + 0.35, y, z + 0.06, "#f6c848"); for (const s of [-1, 1]) B.box(lx + s * 0.35 - 0.05, y - 0.05, z, lx + s * 0.35 + 0.05, y + 0.15, z + 0.06, "#e8a02e"); }
+    // ── the bench: curved iron legs, wooden slats, a back
+    const bx = 3.0, bz = -2.2; for (let k = 0; k < 3; k++) B.box(bx - 0.65, 0.4, bz - 0.2 + k * 0.15, bx + 0.65, 0.45, bz - 0.1 + k * 0.15, mix("#a8743f", 0.07)); for (let k = 0; k < 2; k++) B.box(bx - 0.65, 0.58 + k * 0.17, bz - 0.25, bx + 0.65, 0.7 + k * 0.17, bz - 0.2, mix("#a8743f", 0.07)); for (const s of [-1, 1]) { const x = bx + s * 0.5; B.box(x - 0.05, 0, bz - 0.25, x + 0.05, 0.9, bz - 0.2, "#3a3f48"); B.box(x - 0.05, 0, bz + 0.1, x + 0.05, 0.4, bz + 0.15, "#3a3f48"); B.box(x - 0.05, 0.35, bz - 0.2, x + 0.05, 0.4, bz + 0.15, "#3a3f48"); }
+    // ── a white picket fence, trees, meadow and hills
+    for (const [a, b] of [[-14, -5.3], [5.9, 14]]) { for (let x = a; x < b; x += 0.25) { B.box(x, 0, F - 0.55, x + 0.12, 0.85, F - 0.5, "#fbf8f0"); B.box(x + 0.05, 0.85, F - 0.55, x + 0.1, 0.92, F - 0.5, "#fbf8f0"); } for (const y of [0.25, 0.6]) B.box(a, y, F - 0.6, b, y + 0.1, F - 0.55, "#e8e2d2"); }
+    far.box(-34, -0.4, -32, 34, -0.05, 14, (x, y, z) => pick(["#7ab458", "#72aa50", "#84be62", "#6ea44c"], x >> 2, 2, z >> 2));
+    for (const [hx, hz, hw, hd, hh, c] of [[-20, -20, 14, 7, 5, "#8cbc7a"], [18, -22, 15, 7, 6, "#84b472"], [0, -28, 18, 6, 6.4, "#9cc690"], [-26, -4, 8, 9, 4, "#8cbc7a"], [27, -5, 8, 9, 4.4, "#84b472"]]) { far.ball(hx, 0, hz, hw, hh, hd, (x, y, z) => mix(c, 0.04)(x >> 3, y >> 2, z >> 3)); for (let i = 0; i < 12; i++) { const a = hash(i, hw, 3) * 6.28, q = 0.2 + hash(i, hd, 5) * 0.55, y = hh * Math.sqrt(Math.max(0, 1 - q * q)); far.ball(hx + Math.cos(a) * hw * q, y + 0.6, hz + Math.sin(a) * hd * q, 0.8, 1.0, 0.8, (a2, b, c2) => pick(["#5a9a48", "#66a654", "#4f8c40"], a2, b, c2)); } }
+    const put = (vox, size, x, z, ry = 0) => { const L = fineLayer(size); for (const [a, b, c, q] of vox.m.values()) L.set(a, b, c, q); const m = L.mesh(THREE); m.position.set(x, 0, z); m.rotation.y = ry; scene.add(m); };
+    const T = [treeVox(2), treeVox(7, "#f0b030")]; for (const [x, z, i, s] of [[-7.6, -4.9, 0, 0.1], [8.2, -5.0, 1, 0.105], [-9.6, -1.2, 1, 0.09], [9.8, -1.6, 0, 0.095], [-10.8, -6.4, 0, 0.11], [11.4, -6.6, 1, 0.11]]) put(T[i], s, x, z, x);
+    const sky = fineLayer(0.4); for (const [x, y, z, s] of [[-9, 11, -26, 1.1], [8, 12.5, -27, 1.2], [-20, 10, -18, 1], [20, 11, -17, 1]]) for (const [a, b, r] of [[0, 0, 1.3], [1.5, -0.1, 1], [-1.5, -0.15, 0.9], [0.5, 0.5, 0.9]]) sky.ball(x + a * s, y + b * s, z, r * s * 1.2, r * s * 0.55, r * s * 0.7, "#ffffff");
+    const land = far.mesh(THREE, { cast: false }); land.position.y = -0.06; const pane = glass.mesh(THREE, { cast: false, recv: false, mat: { transparent: true, opacity: 0.16, color: 0xd6eeff, depthWrite: false } });
+    const room = { cast: false, recv: false, mat: { emissive: new THREE.Color("#2c2618") } };
+    scene.add(R1.mesh(THREE, room), R2.mesh(THREE, room), aside(A.mesh(THREE)), B.mesh(THREE), aside(P.mesh(THREE), 2), land, pane, sky.mesh(THREE, { cast: false, recv: false, mat: { fog: false, emissive: new THREE.Color("#8a94a0") } }));
+    scene.add(new THREE.HemisphereLight("#f4f9ff", "#a8b088", 0.74)); sun(THREE, scene, "#fff3d6", 0.6, [3, 9, 6], [0, 0, -1.2], 9); const inside = new THREE.PointLight("#ffe9b8", 0.5, 7, 1.2); inside.position.set(MX, 2.2, F - 1.0); scene.add(inside);
     const v = new Vox(); for (let x = -5; x <= 5; x++) for (let y = -5; y <= 5; y++) for (let z = -5; z <= 5; z++) { const d = Math.hypot(x, y, z); if (d <= 5.2 && d > 3.6) v.set(x, y, z, Math.abs(y) <= 0 ? "#ffffff" : (Math.atan2(z, x) + Math.PI) % 2.1 < 1.05 ? "#e8574a" : "#3a78c2"); }
     const ball = v.mesh(THREE, 0.026); scene.add(ball);
     let still = 0;
-    const A = [-1.7, -1.0], C = [0.35, -1.0], mk = (x, z, tx, tz) => ({ pos: [S + x, 0, z], face: toward(x, z, tx, tz) });
+    const C1 = [-1.7, -1.0], C = [0.35, -1.0], mk = (x, z, tx, tz) => ({ pos: [x, 0, z], face: toward(x, z, tx, tz) });
     return {
-      ...base,
-      marks: { ...base.marks, "play-1": mk(...A, ...C), "play-2": mk(-0.7, -2.1, -0.4, -0.6), "play-3": mk(0.4, -1.15, ...A), alone: { pos: [S + 2.55, 0, -0.75], face: -0.35 }, beside: mk(1.75, -0.6, 2.55, -0.75), join: mk(1.3, -1.7, -0.5, -0.3) },
-      shots: {
-        wide: { pos: [S + 0.5, 1.9, 4.6], look: [S + 0.4, 1.0, -1.6] },
-        alone: { pos: [S + 1.9, 1.35, 2.2], look: [S + 2.0, 0.7, -0.8] },
-        together: { pos: [S + 0.2, 1.6, 3.0], look: [S - 0.1, 0.75, -1.1] },
-      },
-      solids: [[S + 3.0, -2.2, 1.3, 0.4, 0.45]], solidNames: ["the bench"],
-      parts: { ...base.parts, "yard.ball": { fade: 0.6, set(k) { still = k; } } },
+      marks: { "play-1": mk(...C1, ...C), "play-2": mk(-0.7, -2.1, -0.4, -0.6), "play-3": mk(0.4, -1.15, ...C1), alone: { pos: [2.55, 0, -0.75], face: -0.35 }, beside: mk(1.75, -0.6, 2.55, -0.75), join: mk(1.3, -1.7, -0.5, -0.3) },
+      shots: { wide: { pos: [0.5, 1.9, 4.6], look: [0.4, 1.2, -1.6] }, alone: { pos: [1.9, 1.35, 2.2], look: [2.0, 0.7, -0.8] }, together: { pos: [0.2, 1.6, 3.0], look: [-0.1, 0.75, -1.1] } },
+      solids: [[3.0, -2.2, 1.3, 0.5, 0.9], [-6.2, -2.6, 2.5, 1.6, 2.3], [6.7, -2.2, 0.9, 2.0, 1.6], [-3.25, F + 0.3, 3.3, 0.65, 0.6], [3.85, F + 0.3, 3.3, 0.65, 0.6]], solidNames: ["the bench", "the swings", "the slide", "a flower bed", "a flower bed"],
+      parts: { "yard.ball": { fade: 0.6, set(k) { still = k; } } },
       tick(t, idle) {
-        base.tick?.(t, idle);
+        swings.forEach((g, i) => { g.rotation.x = Math.sin(idle * 0.9 + i * 1.3) * 0.07; });
         // thrown back and forth between the first and third child, with one bounce; or lying on the grass
         const u = (idle * 0.42) % 2, k = u < 1 ? u : 2 - u, x = -1.35 + k * 1.4, y = 0.13 + Math.abs(Math.cos(k * Math.PI)) * 0.42;
-        ball.position.set(S + x * (1 - still) - 0.55 * still, y * (1 - still) + 0.135 * still, -0.75 * (1 - still) - 0.55 * still); ball.rotation.z = -idle * 2.2 * (1 - still);
+        ball.position.set(x * (1 - still) - 0.55 * still, y * (1 - still) + 0.135 * still, -0.75 * (1 - still) - 0.55 * still); ball.rotation.z = -idle * 2.2 * (1 - still);
       },
     };
   };

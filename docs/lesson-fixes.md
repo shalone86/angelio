@@ -158,3 +158,7 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Gardens and buildings have small detail: cut stone, roof tiles, real flower beds, his library's pieces (`cloister` in kits/how-we-live.js; `SET_MODELS` in scripts/three.mjs hands library models to a set). `fineLayer` draws only outside faces, so small voxels stay light on a phone (his note, Dec 22).
 - A word can fade to a mumble at the end and still pass the clip check ("each other"): the same words always give the same take, so change the words (Dec 22).
 - An animal people ride is big enough for a grown-up to sit on: stand it next to an adult and seat one on it before showing him (`riding-donkey`) (his note, Dec 22).
+- Every building is as detailed as his monastery garden, also one seen for a few seconds: bricks or cut stone, glass one block back with a room behind it, doors as wide as a big head (double doors: two heads) with the knob one block out (`schoolyard`, `temple-court` in kits/how-we-live.js) (his notes, Dec 22).
+- Flicker is two colors in one plane: run `node tools/lesson-flicker-check.cjs <lesson id>` (a Studio open) before showing him a draft. It was ivy level with a column's foot (his note, Dec 22).
+- Grass and stones never stick up where people stand (Dec 22).
+- Dinner scenes: `food: kitchen` picks a colorful meal by chance, the same one each time for a lesson (`pickSupper` in hub/public/js/dinner-voxels.js); `food: <word>` picks another, `food: [slug, …]` names the dishes. New dishes go in that file, not in the kitchen game (his note, Dec 22).

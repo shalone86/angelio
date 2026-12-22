@@ -678,13 +678,15 @@
   // ───────── away scene: a family at supper. Part family.love (little hearts float up from the table) ─────────
   // The supper in the Convent Kitchen's own dishes, down the middle of the long table, with a plate and a cup at each seat.
   function kitchenSupper(THREE, scene, opts, L) {
-    const Y = 0.511, S = 0.0172, put = (slug, x, z, ry = 0, size = S) => { if (!opts.models[slug]) return; const { group } = root.LessonCore.PROPS.model(THREE, { spec: { vox: opts.models[slug], size } }); group.position.set(x, Y, z); group.rotation.y = ry; scene.add(group); };
-    put("dish-francis-salad", -0.74, -0.72, 0.4); put("dish-martha-dip", -0.36, -0.7, 0.5); put("dish-andrew-fish", 0.06, -0.72, 0.08); put("dish-peter-pie", 0.48, -0.7); put("dish-brigid-scones", 0.8, -0.56, -0.3, 0.0145); put("dish-martha-butter", 0.3, -0.47, 0.3, 0.012);
+    const Y = 0.511, put = (slug, x, z, ry, wide) => { const vox = opts.models[slug]; if (!vox) return; const { group } = root.LessonCore.PROPS.model(THREE, { spec: { vox, size: Math.min(0.0172, wide / vox.size[0], 0.36 / vox.size[1]) } }); group.position.set(x, Y, z); group.rotation.y = ry; scene.add(group); };
+    [[-0.75, -0.72, 0.3, 0.36], [-0.34, -0.7, 0.12, 0.42], [0.08, -0.72, -0.1, 0.38], [0.5, -0.7, 0.1, 0.4], [0.84, -0.53, -0.3, 0.27], [0.2, -0.44, 0.15, 0.27]].forEach((at, i) => opts.supper[i] && put(opts.supper[i], ...at));   // side, main, side, fruit or main, bread, dessert
+    // a plate at each seat, each with its own food: red, yellow, brown and only a little green
+    const FOODS = [["#c8321f", "#f2cf6e", "#7a4526"], ["#c87a2e", "#f6cf58", "#ee7a24"], ["#fbeebe", "#8a2e74", "#a85a30"], ["#f6c832", "#d8302a", "#fbe39a"], ["#4f9a48", "#c87a2e", "#fbeebe"]];
+    let seat = [...opts.supper.join("")].reduce((n, c) => n + c.charCodeAt(0), 0);
     const plate = (x, z) => {
-      const v = new Vox();
-      for (let a = -5; a <= 5; a++) for (let b = -5; b <= 5; b++) { const r = Math.hypot(a, b); if (r > 5.3) continue; v.set(a, 0, b, r > 4.3 ? "#2f5fae" : "#fbf8f0"); if (r > 4.3) v.set(a, 1, b, "#e8eef8"); }
-      const h = Math.round(Math.abs(x * 7 + z * 13)) % 2;                                            // some salad and a piece of bread
-      for (const [a, b, y, c] of [[-2, -1, 1, "#4f9a48"], [-1, -1, 1, "#7ac04a"], [-2, 0, 1, "#3f8a3e"], [-1, 0, 2, "#5fae50"], [-1, 1, 1, "#7ac04a"], [1, h, 1, "#d99a4c"], [2, h, 1, "#c98a3e"], [1, h + 1, 1, "#e2b268"], [2, h + 1, 1, "#d99a4c"], [1, h, 2, "#e8bc78"]]) v.set(a, y, b, c);
+      const v = new Vox(), [f1, f2, f3] = FOODS[seat++ % 5], rim = ["#2f5fae", "#b8433a", "#2f8a7a"][seat % 3];
+      for (let a = -5; a <= 5; a++) for (let b = -5; b <= 5; b++) { const r = Math.hypot(a, b); if (r > 5.3) continue; v.set(a, 0, b, r > 4.3 ? rim : "#fbf8f0"); if (r > 4.3) v.set(a, 1, b, rim); }
+      for (const [a, b, y, c] of [[-2, -1, 1, f1], [-1, -1, 1, f1], [-2, 0, 1, f1], [-1, 0, 1, f1], [-1, -1, 2, f1], [1, -2, 1, f2], [2, -1, 1, f2], [1, -1, 1, f2], [2, -2, 1, f2], [1, -1, 2, f2], [0, 2, 1, f3], [1, 2, 1, f3], [-1, 2, 1, f3], [0, 1, 1, f3], [0, 2, 2, f3]]) v.set(a, y, b, c);
       const m = v.mesh(THREE, 0.0145, { shadow: false }); m.position.set(x, Y, z); scene.add(m);
     };
     const cup = (x, z) => { const v = new Vox(); for (let y = 0; y < 6; y++) for (let a = -2; a <= 2; a++) for (let b = -2; b <= 2; b++) { const r = Math.hypot(a, b); if (r < 2.5 && (r > 1.5 || y < 4)) v.set(a, y, b, y === 3 && r <= 1.5 ? "#8a2a4a" : y === 4 ? "#c8dcea" : "#e6f0f6"); } const m = v.mesh(THREE, 0.0125, { shadow: false }); m.position.set(x, Y, z); scene.add(m); };
@@ -717,7 +719,7 @@
     // the table (one of his voxels lower than before, his note), a cloth, a braided voxel loaf, soup bowls, cups, and a hanging lamp
     box(L, 0.06, 0.9, "#8a5a32", 0, 0.47, -0.7); for (const [x, z] of [[-L / 2 + 0.08, -1.08], [L / 2 - 0.08, -1.08], [-L / 2 + 0.08, -0.32], [L / 2 - 0.08, -0.32]]) box(0.06, 0.45, 0.06, "#6e4526", x, 0.225, z);
     box(L - 0.6, 0.01, 0.92, "#f4efe2", 0, 0.505, -0.7, { cast: false });
-    const feast = opts.food === "kitchen" && opts.models && root.LessonCore.PROPS.model;      // `food: kitchen`: the dishes of the Convent Kitchen
+    const feast = opts.supper && opts.models && root.LessonCore.PROPS.model;      // `food: kitchen`: the dishes of the Convent Kitchen
     if (feast) kitchenSupper(THREE, scene, opts, L);
     else if (L > 2) for (const sx of [-1, 1]) { box(0.2, 0.05, 0.2, "#9a6a3f", sx * 0.78, 0.535, -0.62); box(0.14, 0.02, 0.14, sx < 0 ? "#c88636" : "#d86b3a", sx * 0.78, 0.556, -0.62, { cast: false }); box(0.07, 0.1, 0.07, "#f2eadc", sx * 0.62, 0.56, -0.9); }   // more bowls and cups
     const supper = new Vox();
