@@ -20,3 +20,24 @@ West, then East, back and forth. \* = no figure of their own found yet: search a
   Thérèse, John Paul II, Teresa of Calcutta. Saint Nicholas has his own lesson.
 - **Stories:** the Franciscan site for ideas and checking, in our own words, plus Eastern sources. Say when it is a legend.
 - **To check first:** how Eastern Catholics keep Sergius and Nerses.
+
+## First three: John, Andrew, Thomas (started Dec 22, 2026)
+
+**Status:** scripts and scenes being written on branch `claude/ecstatic-carson-ujjk9y`. Nothing is voiced or sent yet.
+**Next step:** `workshop/courses/saints-3d/` + `workshop/three/kits/saints.js`, then voices (on his Mac), then he reviews all three at once.
+
+**His picks (Dec 22):** an animated life story told by a narrator, in the saint's own world: no teacher, no classroom.
+Under 5 minutes (aim for 4:30), with tap-alongs and "Let's remember". Voice for men: `qwen:men-saints` (his pick, Dec 19).
+
+| Saint | Scenes (reused sets) | New |
+|---|---|---|
+| John | called at the lake (`galilee-day`) · beside Jesus at supper (`last-supper`) · "Behold, your mother" (`mary-cross`) · the race to the tomb (`easter-garden`) | old John writing his Gospel in Ephesus |
+| Andrew | "Behold, the Lamb of God" (`jordan`) · "We have found the Messiah" and the boy's loaves (`galilee-day`) | Patras, with his X-shaped cross |
+| Thomas | "Let us also go" (a road) · the locked room, twice (`apostles-room`) | the coast of India |
+
+- **Exact quotes (checked on bible.usccb.org):** John 19:27 "Behold, your mother." · 1 John 4:8 "God is love." · John 1:41
+  "We have found the Messiah" · John 11:16 "Let us also go to die with him." · John 20:28 "My Lord and my God!" · John 20:29.
+- **Say it is tradition, not Scripture:** John's old age in Ephesus and "Little children, love one another" (Saint Jerome),
+  Andrew's X-shaped cross at Patras, Thomas in India.
+- **Same looks as other lessons:** John `john-fisherman-idle`, Andrew `andrew-fisherman-idle`, Thomas `man-idle` with a purple shirt.
+- **Other chats:** Kids Catechism 1 and 2 are on his Mac; a cloud chat can't message them, so he passes notes along.
