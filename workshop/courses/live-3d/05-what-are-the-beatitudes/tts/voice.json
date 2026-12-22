@@ -561,98 +561,6 @@
    ],
    "dur": 7.137
   },
-  "lead-2": {
-   "text": "Truly happy! But sometimes, we are sad. Jesus has a promise for sad people, too. He said",
-   "key": "qwen:live|0.9|Truly happy! But sometimes, we are sad. Jesus has a promise for sad people, too. He said",
-   "words": [
-    [
-     0.601,
-     1.087,
-     "Truly"
-    ],
-    [
-     1.118,
-     1.518,
-     "happy!"
-    ],
-    [
-     2.129,
-     2.356,
-     "But"
-    ],
-    [
-     2.371,
-     2.914,
-     "sometimes,"
-    ],
-    [
-     3.448,
-     3.625,
-     "we"
-    ],
-    [
-     3.637,
-     3.814,
-     "are"
-    ],
-    [
-     3.826,
-     4.072,
-     "sad."
-    ],
-    [
-     5.203,
-     5.597,
-     "Jesus"
-    ],
-    [
-     5.622,
-     5.837,
-     "has"
-    ],
-    [
-     5.851,
-     6.006,
-     "a"
-    ],
-    [
-     6.016,
-     6.409,
-     "promise"
-    ],
-    [
-     6.434,
-     6.649,
-     "for"
-    ],
-    [
-     6.663,
-     6.878,
-     "sad"
-    ],
-    [
-     6.891,
-     7.225,
-     "people,"
-    ],
-    [
-     7.247,
-     7.402,
-     "too."
-    ],
-    [
-     7.982,
-     8.15,
-     "He"
-    ],
-    [
-     8.161,
-     8.394,
-     "said"
-    ]
-   ],
-   "dur": 8.577
-  },
   "quote-2": {
    "text": "Blessed are those who mourn, for they shall be comforted.",
    "key": "qwen:live|0.81|Blessed are those who mourn, for they shall be comforted.",
@@ -2505,6 +2413,98 @@
     ]
    ],
    "dur": 6.301
+  },
+  "lead-2": {
+   "text": "Truly happy! But sometimes, we are sad. Jesus has a promise for sad people, too. He said",
+   "key": "qwen:live|0.9|Truly happy! But sometimes, we are sad. Jesus has a promise for sad people, too. He said",
+   "words": [
+    [
+     0.601,
+     1.087,
+     "Truly"
+    ],
+    [
+     1.118,
+     1.518,
+     "happy!"
+    ],
+    [
+     2.189,
+     2.416,
+     "But"
+    ],
+    [
+     2.431,
+     2.974,
+     "sometimes,"
+    ],
+    [
+     3.508,
+     3.685,
+     "we"
+    ],
+    [
+     3.697,
+     3.874,
+     "are"
+    ],
+    [
+     3.886,
+     4.132,
+     "sad."
+    ],
+    [
+     5.323,
+     5.717,
+     "Jesus"
+    ],
+    [
+     5.742,
+     5.957,
+     "has"
+    ],
+    [
+     5.971,
+     6.126,
+     "a"
+    ],
+    [
+     6.136,
+     6.529,
+     "promise"
+    ],
+    [
+     6.554,
+     6.769,
+     "for"
+    ],
+    [
+     6.783,
+     6.998,
+     "sad"
+    ],
+    [
+     7.011,
+     7.345,
+     "people,"
+    ],
+    [
+     7.367,
+     7.522,
+     "too."
+    ],
+    [
+     8.162,
+     8.33,
+     "He"
+    ],
+    [
+     8.341,
+     8.574,
+     "said"
+    ]
+   ],
+   "dur": 8.817
   }
  }
 }

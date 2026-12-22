@@ -7,7 +7,7 @@
 //   SETS["jericho-road"]    the lonely road from Jerusalem down to Jericho, among bare rocks (Luke 10:30). Marks: hurt (a lying
 //                           figure), in, in-2, in-3, past, past-2 (the ones who walk by), helper, donkey. Shots: wide, help.
 //   SETS.schoolyard         the schoolyard of SETS.day by itself. Marks: play-1…play-3, alone, beside (next to `alone`), join.
-//                           Shots: wide, alone, together. Part yard.ball: the ball is out of the game (0 bouncing, 1 waiting).
+//                           Shots: wide, alone, together. Part yard.ball: the ball lies on the grass; part yard.play after it: the ball is back in the game.
 //   SETS["bedtime-prayer"]  the family bedroom (places-world.js) from across the bed. Marks: kneel-1, kneel-2, stand-1, stand-2.
 //                           Shot: praying.
 //   SETS["sick-day"]        the family bedroom by day. Marks: by-bed, at-foot. Shot: care. Held: soup.
@@ -362,7 +362,7 @@
     m.position.sub(B.getCenter(new THREE.Vector3())); g.userData.box = B.getSize(new THREE.Vector3());
     if (rest) { rest = [rest[0], rest[1] + g.userData.box.y / 2, rest[2]]; g.userData.rest = rest; } g.userData.home = rest || [0, -9, 0]; g.position.set(...g.userData.home); return g;
   };
-  const putBack = (held) => Object.values(held).forEach((g) => { g.position.set(...g.userData.home); g.quaternion.identity(); });
+  const putBack = (held) => Object.values(held).forEach((g) => { g.position.set(...g.userData.home); g.rotation.set(0, g.userData.turn || 0, 0); });
 
   // ───────── the hill of the Beatitudes: the lake of life-of-jesus.js `galilee-day`, with a real hillside: grass in small
   // steps, a stone path, wildflowers, rocks and olive trees ─────────
@@ -396,7 +396,7 @@
 
   // ───────── a sick day at home: the family bedroom (places-world.js) by day, and a bowl of soup ─────────
   SETS["sick-day"] = function (THREE, scene, opts = {}) {
-    const base = SETS["family-bedroom"](THREE, scene, opts), held = { soup: heldVox(THREE, scene, soupVox(), 0.017) }; held.soup.userData.grip = [0, 0, 0.09];
+    const base = SETS["family-bedroom"](THREE, scene, opts), held = { soup: heldVox(THREE, scene, soupVox(), 0.017) }; held.soup.userData.grip = [0, 0, 0];   // for his hold-close: the bowl on both hands
     held.soup.userData.arc = [0.1, 0.2];
     return { ...base, held, marks: { ...base.marks, "by-bed": { pos: [0.34, 0, -1.2], face: -1.35 }, "at-foot": { pos: [0.45, 0, 0.55], face: -2.2 } },
       shots: { ...base.shots, care: { pos: [-1.15, 2.05, 1.75], look: [-0.45, 0.72, -1.3] } },
@@ -613,10 +613,10 @@
     scene.add(new THREE.HemisphereLight("#f4f9ff", "#a8b088", 0.74)); sun(THREE, scene, "#fff3d6", 0.6, [3, 9, 6], [0, 0, -1.2], 9); const inside = new THREE.PointLight("#ffe9b8", 0.5, 7, 1.2); inside.position.set(MX, 2.2, F - 1.0); scene.add(inside);
     const v = new Vox(); for (let x = -5; x <= 5; x++) for (let y = -5; y <= 5; y++) for (let z = -5; z <= 5; z++) { const d = Math.hypot(x, y, z); if (d <= 5.2 && d > 3.6) v.set(x, y, z, Math.abs(y) <= 0 ? "#ffffff" : (Math.atan2(z, x) + Math.PI) % 2.1 < 1.05 ? "#e8574a" : "#3a78c2"); }
     const ball = v.mesh(THREE, 0.026); scene.add(ball);
-    const held = opts.truck ? { truck: heldVox(THREE, scene, truckVox(opts.truck === "broken"), 0.02, [0.62, 0.004, -0.38]) } : {};
+    const held = opts.truck ? { truck: heldVox(THREE, scene, truckVox(opts.truck === "broken"), 0.02, [-0.24, 0.004, -0.56]) } : {};
     if (opts.truck === "broken") { const w = wheelVox().mesh(THREE, 0.02); w.position.set(-0.3, 0.012, -0.98); w.rotation.y = 0.4; scene.add(w); }   // its wheel in the grass
-    if (held.truck) { held.truck.userData.arc = [0.12, 0.3]; held.truck.userData.grip = [0, 0, 0.14]; }   // `truck: true`: a toy truck in the grass
-    let still = 0;
+    if (held.truck) { held.truck.userData.turn = -1.07; held.truck.userData.arc = [0.12, 0]; held.truck.userData.grip = [0, -0.1, 0]; }   // for his hold-wide: between the two hands   // `truck: true`: a toy truck in the grass
+    let rest = 0, play = 0;
     const C1 = [-1.7, -1.0], C = [0.35, -1.0], mk = (x, z, tx, tz) => ({ pos: [x, 0, z], face: toward(x, z, tx, tz) });
     return {
       marks: { "play-1": mk(...C1, ...C), "play-2": mk(-0.7, -2.1, -0.4, -0.6), "play-3": mk(0.4, -1.15, ...C1), alone: { pos: [2.55, 0, -0.75], face: -0.35 }, beside: mk(1.75, -0.6, 2.55, -0.75), join: mk(1.3, -1.7, -0.5, -0.3),
@@ -624,14 +624,14 @@
       held,
       shots: { wide: { pos: [0.5, 1.9, 4.6], look: [0.4, 1.2, -1.6] }, alone: { pos: [1.9, 1.35, 2.2], look: [2.0, 0.7, -0.8] }, together: { pos: [0.2, 1.6, 3.0], look: [-0.1, 0.75, -1.1] }, talk: { pos: [-0.2, 1.35, 1.95], look: [-0.26, 0.62, -1.0] } },
       solids: [[3.0, -2.2, 1.3, 0.5, 0.9], [-6.2, -2.6, 2.5, 1.6, 2.3], [6.7, -2.2, 0.9, 2.0, 1.6], [-3.25, F + 0.3, 3.3, 0.65, 0.6], [3.85, F + 0.3, 3.3, 0.65, 0.6]], solidNames: ["the bench", "the swings", "the slide", "a flower bed", "a flower bed"],
-      parts: { "yard.ball": { fade: 0.6, set(k) { still = k; } } },
+      parts: { "yard.ball": { fade: 0.6, set(k) { rest = k; } }, "yard.play": { fade: 0.8, set(k) { play = k; } } },
       tick(t, idle) {
         putBack(held);
         if (opts.truck) { ball.visible = false; return void swings.forEach((g, i) => { g.rotation.x = Math.sin(idle * 0.9 + i * 1.3) * 0.07; }); }
         swings.forEach((g, i) => { g.rotation.x = Math.sin(idle * 0.9 + i * 1.3) * 0.07; });
         // thrown back and forth between the first and third child, with one bounce; or lying on the grass
-        const u = (idle * 0.42) % 2, k = u < 1 ? u : 2 - u, x = opts.talk ? -0.62 + k * 0.68 : -1.35 + k * 1.4, y = 0.13 + Math.abs(Math.cos(k * Math.PI)) * 0.42;
-        ball.position.set(x * (1 - still) - (opts.talk ? 0.28 : 0.55) * still, y * (1 - still) + 0.135 * still, (opts.talk ? -0.45 : -0.75) * (1 - still) - 0.55 * still); ball.rotation.z = -idle * 2.2 * (1 - still);
+        const u = (idle * 0.42) % 2, k = u < 1 ? u : 2 - u, still = rest * (1 - play), x = opts.talk ? -0.62 + k * 0.68 : -1.35 + k * 1.4, y = 0.13 + Math.abs(Math.cos(k * Math.PI)) * 0.42;
+        ball.position.set(x * (1 - still) - (opts.talk ? 0.28 : 0.55) * still, y * (1 - still) + 0.135 * still, (opts.talk ? -0.45 : -0.75) * (1 - still) - 0.55 * still); ball.rotation.z = -ball.position.x / 0.135;   // it rolls as far as it goes (turned by the clock, it unwound wildly when it came to rest: his note, Dec 22)
       },
     };
   };

@@ -18,6 +18,7 @@ export const LESSON3D_PROPS = {
   "latin-priest-chair": { slug: "lesson-latin-priest-chair", file: "latin.js" },
   "latin-ambo": { slug: "lesson-latin-ambo", file: "latin.js" },
   "latin-credence": { slug: "lesson-latin-credence", file: "latin.js" },
+  "chalice-paten": { slug: "lesson-chalice-paten", file: "latin.js" },
   "latin-window-chalice": { slug: "lesson-latin-window-chalice", file: "latin.js" },
   "latin-window-dove": { slug: "lesson-latin-window-dove", file: "latin.js" },
   "latin-window-cross": { slug: "lesson-latin-window-cross", file: "latin.js" },

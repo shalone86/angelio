@@ -46,6 +46,7 @@ stage:
     mass:
       set: one-faith-latin
       season: green
+      gifts: true
       cast:
         pr: { body: man-beard, figure: priest-mass-orans, mark: priest-altar, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#e2b085", chasuble: "#3f7a48" } }
         m1: { body: man-beard, figure: man-beard-idle, mark: pew1-b, recolor: { "#3399cc": skin }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#e8c090", shirt: "#3f6fb0", belt: "#4a2c1a", shoes: "#3a2a20" } }
@@ -136,6 +137,7 @@ sections:
       So when we go to church on Sunday, we go to be with Jesus.
     cues:
       - { at: 0, go: mass, camera: sanctuary }
+      - { at: The bread and, camera: gifts }
       - { at: So when we, camera: people, m5: stand, m1: { head: right }, m8: hands-back }
 
   - id: eucharist
@@ -200,8 +202,8 @@ sections:
       sick. Mom or Dad can stay home to take care of you. And you can still pray in bed. Jesus loves you, and he is with you!
     cues:
       - { at: 0, monk: hands-back, kid: stand }
-      - { at: Then you stay, go: sick, camera: wide, monk: stand, mom-s: { pose: hold-out }, holds: { soup: mom-s } }
-      - { at: Mom or Dad, camera: care, mom-s: { head: down } }
+      - { at: Then you stay, go: sick, camera: wide, monk: stand, mom-s: { pose: hold-close }, holds: { soup: mom-s } }
+      - { at: Mom or Dad, camera: care }
 
   - id: stay-home
     say: "When is it okay to stay home from Mass? when we want to play, when we are very sick, or when it is a sunny day?"

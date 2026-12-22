@@ -86,77 +86,77 @@
      "Sunday!"
     ],
     [
-     7.738,
-     7.891,
+     7.695,
+     7.834,
      "Do"
     ],
     [
-     7.901,
-     8.054,
+     7.843,
+     7.982,
      "you"
     ],
     [
-     8.064,
-     8.276,
+     7.991,
+     8.184,
      "know"
     ],
     [
-     8.289,
-     8.501,
+     8.196,
+     8.389,
      "why?"
     ],
     [
-     9.639,
-     9.838,
+     9.283,
+     9.482,
      "Early"
     ],
     [
-     9.85,
-     10.049,
+     9.495,
+     9.694,
      "one"
     ],
     [
-     10.062,
-     10.426,
+     9.706,
+     10.071,
      "Sunday"
     ],
     [
-     10.449,
-     10.814,
+     10.094,
+     10.458,
      "morning,"
     ],
     [
-     10.837,
-     11.202,
+     10.482,
+     10.846,
      "something"
     ],
     [
-     11.225,
-     11.7,
+     10.869,
+     11.344,
      "wonderful"
     ],
     [
-     11.73,
-     12.095,
+     11.375,
+     11.739,
      "happened."
     ],
     [
-     12.999,
-     13.156,
+     12.643,
+     12.8,
      "The"
     ],
     [
-     13.166,
-     13.804,
+     12.81,
+     13.449,
      "Catechism"
     ],
     [
-     13.845,
-     14.062,
+     13.489,
+     13.706,
      "says"
     ]
    ],
-   "dur": 14.159
+   "dur": 13.803
   },
   "quote-1": {
    "text": "Jesus rose from the dead",
@@ -1238,285 +1238,6 @@
    ],
    "dur": 10.265
   },
-  "quote-3": {
-   "text": "not to neglect to meet together, as is the habit of some, but to encourage one another.",
-   "key": "qwen:live|0.81|not to neglect to meet together, as is the habit of some, but to encourage one another.",
-   "words": [
-    [
-     0.29,
-     0.542,
-     "not"
-    ],
-    [
-     0.558,
-     0.741,
-     "to"
-    ],
-    [
-     0.752,
-     1.285,
-     "neglect"
-    ],
-    [
-     1.319,
-     1.501,
-     "to"
-    ],
-    [
-     1.513,
-     1.765,
-     "meet"
-    ],
-    [
-     1.781,
-     2.244,
-     "together,"
-    ],
-    [
-     2.463,
-     2.646,
-     "as"
-    ],
-    [
-     2.657,
-     2.84,
-     "is"
-    ],
-    [
-     2.852,
-     3.034,
-     "the"
-    ],
-    [
-     3.046,
-     3.439,
-     "habit"
-    ],
-    [
-     3.464,
-     3.647,
-     "of"
-    ],
-    [
-     3.658,
-     3.911,
-     "some,"
-    ],
-    [
-     4.356,
-     4.532,
-     "but"
-    ],
-    [
-     4.543,
-     4.67,
-     "to"
-    ],
-    [
-     4.679,
-     5.1,
-     "encourage"
-    ],
-    [
-     5.127,
-     5.303,
-     "one"
-    ],
-    [
-     5.314,
-     5.588,
-     "another."
-    ]
-   ],
-   "dur": 5.681
-  },
-  "explain-3": {
-   "text": "That means, don't stop coming, and help each other be strong. In church, we pray together. We sing together. We listen to God's word. And when you pray, you help the person next to you, too!",
-   "key": "qwen:live|0.9|That means, don't stop coming, and help each other be strong. In church, we pray together. We sing together. We listen to God's word. And when you pray, you help the person next to you, too!",
-   "words": [
-    [
-     0.593,
-     0.818,
-     "That"
-    ],
-    [
-     0.832,
-     1.119,
-     "means,"
-    ],
-    [
-     1.138,
-     1.488,
-     "don't"
-    ],
-    [
-     1.51,
-     1.798,
-     "stop"
-    ],
-    [
-     1.816,
-     2.166,
-     "coming,"
-    ],
-    [
-     2.188,
-     2.413,
-     "and"
-    ],
-    [
-     2.428,
-     2.715,
-     "help"
-    ],
-    [
-     2.734,
-     2.959,
-     "each"
-    ],
-    [
-     2.973,
-     3.198,
-     "other"
-    ],
-    [
-     3.212,
-     3.375,
-     "be"
-    ],
-    [
-     3.385,
-     3.735,
-     "strong."
-    ],
-    [
-     4.633,
-     4.761,
-     "In"
-    ],
-    [
-     4.77,
-     5.046,
-     "church,"
-    ],
-    [
-     5.064,
-     5.192,
-     "we"
-    ],
-    [
-     5.2,
-     5.427,
-     "pray"
-    ],
-    [
-     5.441,
-     5.767,
-     "together."
-    ],
-    [
-     6.686,
-     6.874,
-     "We"
-    ],
-    [
-     6.886,
-     7.146,
-     "sing"
-    ],
-    [
-     7.163,
-     7.64,
-     "together."
-    ],
-    [
-     8.599,
-     8.769,
-     "We"
-    ],
-    [
-     8.78,
-     9.146,
-     "listen"
-    ],
-    [
-     9.169,
-     9.34,
-     "to"
-    ],
-    [
-     9.35,
-     9.651,
-     "God's"
-    ],
-    [
-     9.67,
-     9.906,
-     "word."
-    ],
-    [
-     10.849,
-     11.063,
-     "And"
-    ],
-    [
-     11.077,
-     11.291,
-     "when"
-    ],
-    [
-     11.304,
-     11.459,
-     "you"
-    ],
-    [
-     11.469,
-     11.742,
-     "pray,"
-    ],
-    [
-     11.759,
-     11.914,
-     "you"
-    ],
-    [
-     11.924,
-     12.197,
-     "help"
-    ],
-    [
-     12.214,
-     12.369,
-     "the"
-    ],
-    [
-     12.379,
-     12.711,
-     "person"
-    ],
-    [
-     12.733,
-     13.065,
-     "next"
-    ],
-    [
-     13.087,
-     13.241,
-     "to"
-    ],
-    [
-     13.251,
-     13.406,
-     "you,"
-    ],
-    [
-     13.415,
-     13.57,
-     "too!"
-    ]
-   ],
-   "dur": 13.786
-  },
   "together": {
    "text": "What do we do together in church? pray and sing, play video games, or sleep all day?",
    "key": "qwen:live|0.9|What do we do together in church? pray and sing, play video games, or sleep all day?",
@@ -1557,57 +1278,57 @@
      "church?"
     ],
     [
-     2.718,
-     3.009,
+     2.639,
+     2.983,
      "pray"
     ],
     [
-     3.028,
-     3.255,
+     3.005,
+     3.274,
      "and"
     ],
     [
-     3.27,
-     3.497,
+     3.291,
+     3.56,
      "sing,"
     ],
     [
-     3.511,
-     3.802,
+     3.577,
+     3.921,
      "play"
     ],
     [
-     3.821,
-     4.238,
+     3.943,
+     4.436,
      "video"
     ],
     [
-     4.264,
-     4.618,
+     4.467,
+     4.886,
      "games,"
     ],
     [
-     4.641,
-     4.805,
+     4.912,
+     5.107,
      "or"
     ],
     [
-     4.815,
-     5.106,
+     5.119,
+     5.463,
      "sleep"
     ],
     [
-     5.124,
-     5.289,
+     5.485,
+     5.679,
      "all"
     ],
     [
-     5.299,
-     5.527,
+     5.691,
+     5.96,
      "day?"
     ]
    ],
-   "dur": 5.626
+   "dur": 6.07
   },
   "together-recap": {
    "text": "What do we do together in church? pray and sing, play video games, or sleep all day?",
@@ -1649,57 +1370,57 @@
      "church?"
     ],
     [
-     2.718,
-     3.009,
+     2.639,
+     2.983,
      "pray"
     ],
     [
-     3.028,
-     3.255,
+     3.005,
+     3.274,
      "and"
     ],
     [
-     3.27,
-     3.497,
+     3.291,
+     3.56,
      "sing,"
     ],
     [
-     3.511,
-     3.802,
+     3.577,
+     3.921,
      "play"
     ],
     [
-     3.821,
-     4.238,
+     3.943,
+     4.436,
      "video"
     ],
     [
-     4.264,
-     4.618,
+     4.467,
+     4.886,
      "games,"
     ],
     [
-     4.641,
-     4.805,
+     4.912,
+     5.107,
      "or"
     ],
     [
-     4.815,
-     5.106,
+     5.119,
+     5.463,
      "sleep"
     ],
     [
-     5.124,
-     5.289,
+     5.485,
+     5.679,
      "all"
     ],
     [
-     5.299,
-     5.527,
+     5.691,
+     5.96,
      "day?"
     ]
    ],
-   "dur": 5.626
+   "dur": 6.07
   },
   "lead-4": {
    "text": "Pray and sing! Going to Mass is so important that Catholics go every Sunday, and we don't skip it. But what if you are sick? The Catechism says we go",
@@ -2586,33 +2307,33 @@
      "day."
     ],
     [
-     13.737,
-     13.938,
+     13.335,
+     13.662,
      "Or,"
     ],
     [
-     13.951,
-     14.461,
+     14.2,
+     14.593,
      "Sunday"
     ],
     [
-     14.494,
-     14.695,
+     14.618,
+     14.773,
      "is"
     ],
     [
-     14.708,
-     14.909,
+     14.783,
+     14.938,
      "the"
     ],
     [
-     14.922,
-     15.355,
+     14.948,
+     15.282,
      "Lord's"
     ],
     [
-     15.383,
-     15.661,
+     15.303,
+     15.517,
      "Day?"
     ]
    ],
@@ -2840,6 +2561,285 @@
     ]
    ],
    "dur": 7.279
+  },
+  "quote-3": {
+   "text": "not to neglect to meet together, as is the habit of some, but to encourage one another.",
+   "key": "qwen:live|0.81|not to neglect to meet together, as is the habit of some, but to encourage one another.",
+   "words": [
+    [
+     0.269,
+     0.493,
+     "not"
+    ],
+    [
+     0.507,
+     0.668,
+     "to"
+    ],
+    [
+     0.678,
+     1.149,
+     "neglect"
+    ],
+    [
+     1.179,
+     1.34,
+     "to"
+    ],
+    [
+     1.35,
+     1.573,
+     "meet"
+    ],
+    [
+     1.588,
+     1.996,
+     "together,"
+    ],
+    [
+     2.34,
+     2.521,
+     "as"
+    ],
+    [
+     2.533,
+     2.714,
+     "is"
+    ],
+    [
+     2.725,
+     2.906,
+     "the"
+    ],
+    [
+     2.918,
+     3.307,
+     "habit"
+    ],
+    [
+     3.332,
+     3.513,
+     "of"
+    ],
+    [
+     3.525,
+     3.775,
+     "some,"
+    ],
+    [
+     4.636,
+     4.804,
+     "but"
+    ],
+    [
+     4.815,
+     4.936,
+     "to"
+    ],
+    [
+     4.944,
+     5.347,
+     "encourage"
+    ],
+    [
+     5.372,
+     5.541,
+     "one"
+    ],
+    [
+     5.551,
+     5.814,
+     "another."
+    ]
+   ],
+   "dur": 6.235
+  },
+  "explain-3": {
+   "text": "That means, don't stop coming, and help each other be strong. In church, we pray together. We sing together. We listen to God's word. And when you pray, you help the person next to you, too!",
+   "key": "qwen:live|0.9|That means, don't stop coming, and help each other be strong. In church, we pray together. We sing together. We listen to God's word. And when you pray, you help the person next to you, too!",
+   "words": [
+    [
+     0.593,
+     0.818,
+     "That"
+    ],
+    [
+     0.832,
+     1.119,
+     "means,"
+    ],
+    [
+     1.138,
+     1.488,
+     "don't"
+    ],
+    [
+     1.51,
+     1.798,
+     "stop"
+    ],
+    [
+     1.816,
+     2.166,
+     "coming,"
+    ],
+    [
+     2.188,
+     2.413,
+     "and"
+    ],
+    [
+     2.428,
+     2.715,
+     "help"
+    ],
+    [
+     2.734,
+     2.959,
+     "each"
+    ],
+    [
+     2.973,
+     3.198,
+     "other"
+    ],
+    [
+     3.212,
+     3.375,
+     "be"
+    ],
+    [
+     3.385,
+     3.735,
+     "strong."
+    ],
+    [
+     4.281,
+     4.474,
+     "In"
+    ],
+    [
+     4.486,
+     4.902,
+     "church,"
+    ],
+    [
+     5.164,
+     5.289,
+     "we"
+    ],
+    [
+     5.297,
+     5.517,
+     "pray"
+    ],
+    [
+     5.531,
+     5.847,
+     "together."
+    ],
+    [
+     6.984,
+     7.172,
+     "We"
+    ],
+    [
+     7.184,
+     7.444,
+     "sing"
+    ],
+    [
+     7.461,
+     7.938,
+     "together."
+    ],
+    [
+     8.957,
+     9.127,
+     "We"
+    ],
+    [
+     9.138,
+     9.504,
+     "listen"
+    ],
+    [
+     9.527,
+     9.697,
+     "to"
+    ],
+    [
+     9.708,
+     10.009,
+     "God's"
+    ],
+    [
+     10.028,
+     10.264,
+     "word."
+    ],
+    [
+     11.267,
+     11.481,
+     "And"
+    ],
+    [
+     11.494,
+     11.708,
+     "when"
+    ],
+    [
+     11.722,
+     11.876,
+     "you"
+    ],
+    [
+     11.886,
+     12.16,
+     "pray,"
+    ],
+    [
+     12.177,
+     12.332,
+     "you"
+    ],
+    [
+     12.341,
+     12.615,
+     "help"
+    ],
+    [
+     12.632,
+     12.787,
+     "the"
+    ],
+    [
+     12.797,
+     13.129,
+     "person"
+    ],
+    [
+     13.151,
+     13.483,
+     "next"
+    ],
+    [
+     13.505,
+     13.659,
+     "to"
+    ],
+    [
+     13.669,
+     13.823,
+     "you,"
+    ],
+    [
+     13.833,
+     13.988,
+     "too!"
+    ]
+   ],
+   "dur": 14.263
   }
  }
 }

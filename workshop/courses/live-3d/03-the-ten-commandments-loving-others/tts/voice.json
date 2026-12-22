@@ -106,57 +106,57 @@
      "seven."
     ],
     [
-     8.441,
-     8.642,
+     8.361,
+     8.553,
      "They"
     ],
     [
-     8.655,
-     8.913,
+     8.565,
+     8.81,
      "teach"
     ],
     [
-     8.929,
-     9.075,
+     8.825,
+     8.964,
      "us"
     ],
     [
-     9.084,
-     9.229,
+     8.972,
+     9.111,
      "to"
     ],
     [
-     9.239,
-     9.44,
+     9.12,
+     9.311,
      "love"
     ],
     [
-     9.453,
-     9.654,
+     9.323,
+     9.515,
      "other"
     ],
     [
-     9.667,
-     9.981,
+     9.527,
+     9.825,
      "people."
     ],
     [
-     10.483,
-     10.866,
+     10.749,
+     11.133,
      "Number"
     ],
     [
-     10.89,
-     11.137,
+     11.157,
+     11.403,
      "four"
     ],
     [
-     11.153,
-     11.399,
+     11.419,
+     11.666,
      "says"
     ]
    ],
-   "dur": 11.652
+   "dur": 11.919
   },
   "quote-1": {
    "text": "Honour your father and your mother.",
@@ -1360,213 +1360,6 @@
    ],
    "dur": 3.804
   },
-  "explain-3": {
-   "text": "That means, don't tell lies about people. Look! Ben sees a toy truck in the grass. It is not his. Should he keep it? No! He gives it back, and he tells the truth. He says, I found your truck!",
-   "key": "qwen:live|0.9|That means, don't tell lies about people. Look! Ben sees a toy truck in the grass. It is not his. Should he keep it? No! He gives it back, and he tells the truth. He says, I found your truck!",
-   "words": [
-    [
-     0.614,
-     0.832,
-     "That"
-    ],
-    [
-     0.846,
-     1.124,
-     "means,"
-    ],
-    [
-     1.298,
-     1.609,
-     "don't"
-    ],
-    [
-     1.629,
-     1.829,
-     "tell"
-    ],
-    [
-     1.842,
-     2.097,
-     "lies"
-    ],
-    [
-     2.114,
-     2.425,
-     "about"
-    ],
-    [
-     2.445,
-     2.756,
-     "people."
-    ],
-    [
-     3.29,
-     3.744,
-     "Look!"
-    ],
-    [
-     4.602,
-     4.824,
-     "Ben"
-    ],
-    [
-     4.838,
-     5.059,
-     "sees"
-    ],
-    [
-     5.073,
-     5.233,
-     "a"
-    ],
-    [
-     5.243,
-     5.464,
-     "toy"
-    ],
-    [
-     5.478,
-     5.761,
-     "truck"
-    ],
-    [
-     5.779,
-     5.939,
-     "in"
-    ],
-    [
-     5.949,
-     6.108,
-     "the"
-    ],
-    [
-     6.119,
-     6.401,
-     "grass."
-    ],
-    [
-     7.172,
-     7.368,
-     "It"
-    ],
-    [
-     7.38,
-     7.576,
-     "is"
-    ],
-    [
-     7.589,
-     7.86,
-     "not"
-    ],
-    [
-     7.878,
-     8.149,
-     "his."
-    ],
-    [
-     8.793,
-     8.986,
-     "Should"
-    ],
-    [
-     8.998,
-     9.138,
-     "he"
-    ],
-    [
-     9.147,
-     9.34,
-     "keep"
-    ],
-    [
-     9.352,
-     9.492,
-     "it?"
-    ],
-    [
-     10.329,
-     10.933,
-     "No!"
-    ],
-    [
-     11.89,
-     12.05,
-     "He"
-    ],
-    [
-     12.06,
-     12.343,
-     "gives"
-    ],
-    [
-     12.361,
-     12.521,
-     "it"
-    ],
-    [
-     12.531,
-     12.752,
-     "back,"
-    ],
-    [
-     13.212,
-     13.427,
-     "and"
-    ],
-    [
-     13.44,
-     13.596,
-     "he"
-    ],
-    [
-     13.606,
-     13.88,
-     "tells"
-    ],
-    [
-     13.898,
-     14.053,
-     "the"
-    ],
-    [
-     14.063,
-     14.338,
-     "truth."
-    ],
-    [
-     15.024,
-     15.223,
-     "He"
-    ],
-    [
-     15.236,
-     15.51,
-     "says,"
-    ],
-    [
-     15.963,
-     16.089,
-     "I"
-    ],
-    [
-     16.097,
-     16.369,
-     "found"
-    ],
-    [
-     16.386,
-     16.56,
-     "your"
-    ],
-    [
-     16.572,
-     16.795,
-     "truck!"
-    ]
-   ],
-   "dur": 17.234
-  },
   "give-back": {
    "text": "You find a toy that is not yours. What should you do? keep it, hide it, or give it back?",
    "key": "qwen:live|0.9|You find a toy that is not yours. What should you do? keep it, hide it, or give it back?",
@@ -2745,6 +2538,213 @@
     ]
    ],
    "dur": 6.746
+  },
+  "explain-3": {
+   "text": "That means, don't tell lies about people. Look! Ben sees a toy truck in the grass. It is not his. Should he keep it? No! He gives it back, and he tells the truth. He says, I found your truck!",
+   "key": "qwen:live|0.9|That means, don't tell lies about people. Look! Ben sees a toy truck in the grass. It is not his. Should he keep it? No! He gives it back, and he tells the truth. He says, I found your truck!",
+   "words": [
+    [
+     0.614,
+     0.832,
+     "That"
+    ],
+    [
+     0.846,
+     1.124,
+     "means,"
+    ],
+    [
+     1.298,
+     1.609,
+     "don't"
+    ],
+    [
+     1.629,
+     1.829,
+     "tell"
+    ],
+    [
+     1.842,
+     2.097,
+     "lies"
+    ],
+    [
+     2.114,
+     2.425,
+     "about"
+    ],
+    [
+     2.445,
+     2.756,
+     "people."
+    ],
+    [
+     3.35,
+     3.805,
+     "Look!"
+    ],
+    [
+     4.722,
+     4.943,
+     "Ben"
+    ],
+    [
+     4.958,
+     5.179,
+     "sees"
+    ],
+    [
+     5.193,
+     5.353,
+     "a"
+    ],
+    [
+     5.363,
+     5.584,
+     "toy"
+    ],
+    [
+     5.598,
+     5.881,
+     "truck"
+    ],
+    [
+     5.899,
+     6.059,
+     "in"
+    ],
+    [
+     6.069,
+     6.229,
+     "the"
+    ],
+    [
+     6.239,
+     6.521,
+     "grass."
+    ],
+    [
+     7.352,
+     7.548,
+     "It"
+    ],
+    [
+     7.56,
+     7.756,
+     "is"
+    ],
+    [
+     7.769,
+     8.04,
+     "not"
+    ],
+    [
+     8.058,
+     8.329,
+     "his."
+    ],
+    [
+     9.033,
+     9.226,
+     "Should"
+    ],
+    [
+     9.238,
+     9.378,
+     "he"
+    ],
+    [
+     9.387,
+     9.58,
+     "keep"
+    ],
+    [
+     9.592,
+     9.732,
+     "it?"
+    ],
+    [
+     10.352,
+     10.888,
+     "No!"
+    ],
+    [
+     11.895,
+     12.055,
+     "He"
+    ],
+    [
+     12.065,
+     12.348,
+     "gives"
+    ],
+    [
+     12.366,
+     12.526,
+     "it"
+    ],
+    [
+     12.536,
+     12.757,
+     "back,"
+    ],
+    [
+     13.216,
+     13.431,
+     "and"
+    ],
+    [
+     13.445,
+     13.6,
+     "he"
+    ],
+    [
+     13.61,
+     13.885,
+     "tells"
+    ],
+    [
+     13.902,
+     14.058,
+     "the"
+    ],
+    [
+     14.068,
+     14.342,
+     "truth."
+    ],
+    [
+     15.089,
+     15.287,
+     "He"
+    ],
+    [
+     15.3,
+     15.575,
+     "says,"
+    ],
+    [
+     16.027,
+     16.153,
+     "I"
+    ],
+    [
+     16.161,
+     16.433,
+     "found"
+    ],
+    [
+     16.45,
+     16.625,
+     "your"
+    ],
+    [
+     16.636,
+     16.859,
+     "truck!"
+    ]
+   ],
+   "dur": 17.359
   }
  }
 }

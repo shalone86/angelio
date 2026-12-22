@@ -157,7 +157,7 @@ sections:
     say: Blessed are the merciful, for they shall obtain mercy.
     quote: { cite: Catechism 1716, highlight: "merciful" }
     cues:
-      - { at: 0, card: quote }
+      - { at: 0, card: quote, holds: { truck: sam }, sam: { pose: hold-wide, eyes: sad } }
       - { at: end, card: none }
 
   - id: explain-3
@@ -166,8 +166,8 @@ sections:
       he says, I'm sorry. And Mia says, I forgive you. That is mercy! And if someone hurts you, always tell a grown-up you trust.
     cues:
       - { at: 0, monk: hands-back }
-      - { at: Look, go: yard, camera: talk, monk: stand, sam: { pose: hold-out, eyes: sad }, holds: { truck: sam }, mia: arms-crossed }
-      - { at: He brings, mia: { pose: hold-out }, holds: { truck: mia } }
+      - { at: Look, go: yard, camera: talk, monk: stand, mia: arms-crossed }
+      - { at: He brings, mia: { pose: hold-wide }, holds: { truck: mia } }
       - { at: And Mia says, sam: { pose: stand, eyes: normal } }
       - { at: And if someone, go: home, camera: wide, monk: hands-back, kid: stand }
 
@@ -192,7 +192,7 @@ sections:
     say: Blessed are the peacemakers, for they shall be called sons of God.
     quote: { cite: Catechism 1716, highlight: "peacemakers" }
     cues:
-      - { at: 0, card: quote, monk: stand }
+      - { at: 0, card: quote, monk: stand, light: yard.ball }
       - { at: end, card: none }
 
   - id: explain-4
@@ -200,10 +200,10 @@ sections:
       Oh no! Leo and Max both want the ball, and they are getting mad. But look, here comes a peacemaker! Zoe says, let's take turns.
       Now everyone can play. When you make peace, you act like a child of God.
     cues:
-      - { at: 0, go: peace, camera: talk, light: yard.ball, leo: arms-crossed, max: arms-crossed }
+      - { at: 0, go: peace, camera: talk, leo: arms-crossed, max: arms-crossed }
       - { at: But look, camera: wide, zoe: { walk: talk-mid, speed: 1.4 } }
       - { at: Zoe says, camera: talk, leo: { pose: stand, head: left }, max: { pose: stand, head: right } }
-      - { at: Now everyone, leo: { head: ahead }, max: { head: ahead }, zoe: hands-back, light: { yard.ball: 0 } }
+      - { at: Now everyone, leo: { head: ahead }, max: { head: ahead }, zoe: hands-back, light: yard.play }
       - { at: When you make, go: home, camera: wide, monk: point, kid: hands-back }
 
   - id: peacemaker

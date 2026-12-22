@@ -127,7 +127,8 @@
   // ───────── the two churches at prayer: the shared sets, with the servers where they can be seen ─────────
   SETS["one-faith-latin"] = function (THREE, scene, opts) {
     const base = SETS["mass-today"](THREE, scene, opts), P = base.room.P;
-    return { ...base, marks: { ...base.marks, "server-l": { pos: [-1.12, P + 0.012, -2.42], face: 0.25 }, "server-r": { pos: [1.12, P + 0.012, -2.42], face: -0.25 } } };
+    return { ...base, marks: { ...base.marks, "server-l": { pos: [-1.12, P + 0.012, -2.42], face: 0.25 }, "server-r": { pos: [1.12, P + 0.012, -2.42], face: -0.25 } },
+      shots: { ...base.shots, gifts: { pos: [0, 1.95, -0.75], look: [0, 1.12, -2.95] } } };     // close on the altar, for `gifts: true`
   };
   SETS["one-faith-east"] = function (THREE, scene, opts) {
     const base = SETS["byzantine-church"](THREE, scene, opts);

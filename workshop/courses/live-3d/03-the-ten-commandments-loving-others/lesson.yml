@@ -176,9 +176,9 @@ sections:
     cues:
       - { at: 0, camera: host, monk: arms-crossed }
       - { at: Look, go: yard, camera: wide, monk: stand, ben: { walk: talk-r, speed: 1.3 } }
-      - { at: It is not, camera: talk, ben: { pose: hold-out, head: down }, holds: { truck: ben } }
+      - { at: It is not, camera: talk, ben: { pose: hold-wide }, holds: { truck: ben } }
       - { at: Should he, ben: { head: ahead }, ann: { walk: talk-l, speed: 1.3 } }
-      - { at: He gives, ann: { pose: hold-out }, holds: { truck: ann } }
+      - { at: He gives, ann: { pose: hold-wide }, holds: { truck: ann } }
       - { at: and he tells, ben: hands-back }
 
   - id: give-back

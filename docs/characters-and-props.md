@@ -792,7 +792,7 @@ lesson wants it and uses a stand-in until it's made.
 - `squirrel-idle`: Squirrel, sitting (built in code; Garden Givers)
 - `squirrel-walk`: Squirrel, scampering (built in code; Garden Givers)
 
-## Props (513)
+## Props (514)
 
 - `advent-wreath`: Advent wreath (built in code, SVG; Lesson: What Is Advent? (celebrate), Lesson: What Is Advent? (celebrate-3d), Monastery Porter, Regroup, Sticker World, Voxel Diorama)
 - `agnus-dei`: Lamb of God (SVG; Regroup, Sticker World)
@@ -1096,6 +1096,7 @@ lesson wants it and uses a stand-in until it's made.
 - `kitchen-joseph-table`: St. Joseph's table (built in code; Convent Kitchen, Sticker World, Voxel Diorama)
 - `lesson-ascension-cloud`: Bright cloud (3D kit name `ascension-cloud`) (built in code; Lesson: What Is the Ascension? (believe-3d), Watch & Sing 3D lessons)
 - `lesson-broken-doors`: Broken doors of death (3D kit name `broken-doors`) (built in code; Watch & Sing 3D lessons)
+- `lesson-chalice-paten`: Chalice and paten (3D kit name `chalice-paten`) (built in code; Watch & Sing 3D lessons)
 - `lesson-cypress`: Cypress tree (built in code; Watch & Sing 3D lessons)
 - `lesson-flower-cross`: Cross with flowers (3D kit name `flower-cross`) (built in code; Lesson: Why Did Jesus Die on the Cross? (believe-3d), Watch & Sing 3D lessons)
 - `lesson-fruit-tree`: Fruit tree (built in code; Watch & Sing 3D lessons)

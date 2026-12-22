@@ -74,17 +74,30 @@
     v.box(-4, 24, -1, -1, 24, 2, "#fbf6ea"); v.box(0, 24, -1, 3, 24, 2, "#fbf6ea"); v.box(-1, 24, -1, 0, 24, 2, "#b0222c");   // the open book, a red ribbon
     return v;
   }
+  // the chalice, and the paten with the white host, side by side on a folded linen (the corporal), in fine blocks
+  function giftsVox() {
+    const v = new Vox(), LIGHT = "#f0c860";
+    for (let x = -17; x <= 17; x++) for (let z = -9; z <= 9; z++) v.set(x, 0, z, (Math.abs(x) === 17 || Math.abs(z) === 9) ? "#e2dccb" : x === -6 || x === 6 || z === -3 || z === 3 ? "#f1ecdf" : "#fbf8f0");   // its folds
+    // the chalice: a round foot, a stem with a knot, a deep cup with the wine inside
+    const R = [5, 5, 4, 2, 1.4, 1.4, 2.4, 2.9, 2.4, 1.4, 1.4, 2.6, 3.8, 4.5, 4.9, 5, 5, 5, 5, 5];
+    R.forEach((r, y) => { for (let x = -6; x <= 6; x++) for (let z = -6; z <= 6; z++) { const d = Math.hypot(x, z); if (d > r + 0.3) continue; const wall = d > r - 0.9; if (y > 13 && !wall) { if (y === 17) v.set(x + 9, y + 1, z, "#6a1428"); continue; }
+      v.set(x + 9, y + 1, z, y === 0 || y === 7 ? GOLD2 : y === 19 || x + z < -r * 0.7 ? LIGHT : GOLD); } });
+    v.box(9, 14, 5, 9, 18, 5, GOLD2); v.box(8, 17, 5, 10, 17, 5, GOLD2);                                      // a small cross on the cup
+    // the paten: a shallow gold plate; the host lies on it, a cross pressed in it
+    for (let x = -7; x <= 7; x++) for (let z = -7; z <= 7; z++) { const d = Math.hypot(x, z); if (d <= 7.3) { v.set(x - 8, 1, z, GOLD2); if (d > 5.6) v.set(x - 8, 2, z, LIGHT); else v.set(x - 8, 2, z, GOLD); } }
+    for (let x = -5; x <= 5; x++) for (let z = -5; z <= 5; z++) if (Math.hypot(x, z) <= 5.2) v.set(x - 8, 3, z, (x === 0 && Math.abs(z) <= 3) || (z === -1 && Math.abs(x) <= 2) ? "#d8c9a4" : "#fffdf6");
+    return v;
+  }
   // the credence table, by the altar: a small table with a white cloth; on it two cruets (water, wine), the chalice with
   // its paten on top, a folded purificator (cells at half size: see the set)
-  function credenceVox() {
+  function credenceVox(gifts = false) {                    // `gifts`: the chalice and paten are on the altar, not here
     const v = new Vox();
     for (const x of [-9, 8]) for (const z of [-5, 4]) v.box(x, 0, z, x, 15, z, WOOD);
     v.box(-10, 16, -6, 9, 17, 5, WOOD); v.box(-10, 18, -6, 9, 18, 5, "#ffffff"); v.box(-10, 13, 5, 9, 17, 5, "#ffffff");
     // the cruets: clear glass with a stopper; water (pale blue) and wine (red)
     for (const [x, c] of [[-7, "#cfe6f2"], [-4, "#8a1c34"]]) { v.box(x, 19, -1, x + 1, 23, 0, c); v.box(x, 24, -1, x + 1, 24, 0, "#e8eef0"); v.box(x, 25, -1, x + 1, 25, 0, GOLD2); }
     // the chalice: foot, stem with a knot, cup; the paten (a gold plate) on it
-    v.box(2, 19, -2, 5, 19, 1, GOLD); v.box(3, 20, -1, 4, 22, 0, GOLD); v.box(2, 22, -1, 5, 22, 0, GOLD2); v.box(2, 23, -2, 5, 26, 1, GOLD);
-    v.box(1, 27, -3, 6, 27, 2, "#e8c25a");
+    if (!gifts) { v.box(2, 19, -2, 5, 19, 1, GOLD); v.box(3, 20, -1, 4, 22, 0, GOLD); v.box(2, 22, -1, 5, 22, 0, GOLD2); v.box(2, 23, -2, 5, 26, 1, GOLD); v.box(1, 27, -3, 6, 27, 2, "#e8c25a"); }
     v.box(-2, 19, 1, 0, 19, 3, "#ffffff");                                            // a folded purificator
     return v;
   }
@@ -257,7 +270,9 @@
     // the ambo, to the right, at the front of the platform
     add(amboVox(season), 1.95, P, -2.35, -0.15);
     // the credence table by the altar (its cups and cruets in finer voxels)
-    add(credenceVox(), 1.35, P, -3.1, -0.3, 0.032);
+    add(credenceVox(!!opts.gifts), 1.35, P, -3.1, -0.3, 0.032);
+    // `gifts: true`: the chalice and the paten with the host on the altar, in front of the priest (his note, Dec 22)
+    if (opts.gifts) add(giftsVox(), 0, P + 0.65, -2.6, 0, 0.015);
     // pews in the nave, an aisle down the middle
     for (const z of [0.2, 1.3, 2.4]) for (const sx of [-1, 1]) { box(1.9, 0.08, 0.45, "#8a5a32", sx * 1.35, 0.45, z); box(1.9, 0.5, 0.07, "#7a4e2c", sx * 1.35, 0.72, z + 0.22); for (const e of [-1, 1]) box(0.07, 0.45, 0.45, "#6a4024", sx * 1.35 + e * 0.92, 0.22, z); }
     // ── by the doors: Mary (left as you face the altar) and Jesus (right), statues on stone pedestals, each with the
@@ -372,7 +387,8 @@
   PROPS["latin-bishop-chair"] = piece(() => chairVox(true));
   PROPS["latin-priest-chair"] = piece(() => chairVox(false));
   PROPS["latin-ambo"] = piece(amboVox);
-  PROPS["latin-credence"] = piece(credenceVox, 0.032);
+  PROPS["latin-credence"] = piece(() => credenceVox(), 0.032);
+  PROPS["chalice-paten"] = piece(giftsVox, 0.015);
   PROPS["latin-window-chalice"] = piece(() => windowVox("chalice", 24, 36), GV);
   PROPS["latin-window-dove"] = piece(() => windowVox("dove", 24, 36), GV);
   PROPS["latin-window-cross"] = piece(() => windowVox("cross"), GV);
