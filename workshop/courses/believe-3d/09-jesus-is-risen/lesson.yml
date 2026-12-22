@@ -356,7 +356,7 @@ sections:
       - { at: "You're a great", dad: point, s2: stand }
 
   - id: remember
-    say: Let's remember! Five quick questions.
+    say: Let's remember! Six quick questions.
     recap: all
     cues:
       - { at: 0, camera: wide, kid: { walk: kid }, dad: stand }

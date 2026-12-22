@@ -68,7 +68,7 @@
       shots: {
         ...base.shots,
         women: { pos: [2.8, 1.6, 5.3], look: [2.25, 0.8, -1.0] },
-        inside: { pos: [3.05, 1.2, 0.5], look: [3.0, 0.5, -3.0] },
+        inside: { pos: [3.12, 1.15, -0.55], look: [3.0, 0.55, -3.2] },
         meet: { pos: [1.45, 1.35, 4.4], look: [1.2, 0.76, 0.1] },
       },
       tick(t, idle, since) { base.tick?.(t, idle, since); restAll(held); },
