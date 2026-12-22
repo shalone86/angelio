@@ -583,7 +583,7 @@ export const CHECKLISTS = [
     note: "Characters the course scenes would like. Until you make one, the scene uses a character you already have; make it and it takes over by itself. Characters 8 × 8 × 8, facing front.",
     items: [
       { ...p("pope-idle", "A pope, standing", "White cassock and zucchetto. Stands in front of the keys in the Popes course (until then: the priest). My variation is ready."), download: "variation:pope-idle" },
-      p("mary-magdalene-idle", "Mary Magdalene, standing", "Stands by the empty tomb in the Easter course (until then: the woman)."),
+      { ...p("mary-magdalene-idle", "Mary Magdalene, standing", "A rose red veil and cloak over a moss green dress, red-brown hair. Stands by the empty tomb in the Easter course and in Jesus Is Risen! My variation is ready."), download: "variation:mary-magdalene-idle" },
       p("penitent-kneel", "Someone kneeling in penance", "Kneels at the foot of the cross in the Lent course (until then: the kneeling man)."),
     ],
   },
@@ -798,6 +798,9 @@ export const CHECKLISTS = [
       { slug: "lesson-loaves-fish", label: "Five loaves and two fish", size: [60, 42], download: "lesson3d:lesson-loaves-fish", note: "Jesus' Life and Miracles: the boy's food on a white cloth, five round loaves and two fish (your Convent Kitchen fish). The twelve baskets are the Galilee bread basket." },
       { slug: "lesson-lake-boat", label: "Fishing boat", size: [64, 48], download: "lesson3d:lesson-lake-boat", note: "Jesus' Life and Miracles: the Galilee fishing boat, bigger, out on the lake in the storm." },
       { slug: "lesson-flower-cross", label: "Cross with flowers", size: [27, 41], download: "lesson3d:lesson-flower-cross", note: "Why Did Jesus Die on the Cross?: the three-bar cross on a tray of flowers, set on the little table in an Eastern church for people to bow to and kiss." },
+      { slug: "lesson-hand-candle", label: "Easter candle for the hand", size: [8, 23], download: "lesson3d:lesson-hand-candle", note: "Jesus Is Risen!: a thin lit candle with a red paper cup for the wax; the people hold them outside the church on Easter night." },
+      { slug: "lesson-hand-cross", label: "Priest's hand cross", size: [15, 25], download: "lesson3d:lesson-hand-cross", note: "Jesus Is Risen!: the gold three-bar cross an Eastern priest holds; he knocks on the church doors with it on Easter night." },
+      { slug: "lesson-broken-doors", label: "Broken doors of death", size: [61, 63], download: "lesson3d:lesson-broken-doors", note: "Jesus Is Risen!: the two bronze doors lying crosswise under Jesus' feet in the Eastern icon of the Resurrection, with the key, padlock, chain and nails (seen from above)." },
       { slug: "lesson-ascension-cloud", label: "Bright cloud", size: [30, 14], download: "lesson3d:lesson-ascension-cloud", note: "What Is the Ascension?: the round white cloud that hides Jesus as he goes up into heaven. Several of them gather in the lesson; one is in its picture." },
       { slug: "lesson-kings-sweets", label: "Sweets from the kings' parade", size: [21, 8], download: "lesson3d:lesson-kings-sweets", note: "How We Celebrate Three Kings Day: six wrapped sweets; the kings throw them to the children in the parade." },
     ],
@@ -806,6 +809,7 @@ export const CHECKLISTS = [
     id: "town-houses", title: "Town houses", game: "3D lessons and games",
     note: "Houses for any street, in the style of the one you finished. Made by tools/town-houses.mjs; a lesson places one with { kit: model, model: town-house-cottage } and can give it any colors (the windows stay glass).",
     items: [
+      { slug: "church-byzantine", label: "Byzantine church (yours)", size: [36, 42], download: "lesson3d:church-byzantine", note: "The church you made, as it is. In Jesus Is Risen! its gold doors open and its windows glow at night: { kit: open-church, model: church-byzantine }." },
       { slug: "town-house-twin-chimney", label: "Town house: twin chimney (yours, the pattern)", size: [26, 25], download: "lesson3d:town-house-twin-chimney", note: "The one you finished yourself. Every other town house follows it: thick speckled walls, windows set in with real glass, the door set in, a hollow room." },
       { slug: "town-house-narrow-box", label: "Town house: narrow house", size: [24, 27], download: "lesson3d:town-house-narrow-box", note: "His narrow house, finished: one tall room with a lower side part. Door 8 wide and 9 tall; glass windows on every side; a table, lamp and chairs inside." },
       { slug: "town-house-tri-wing", label: "Town house: house with three parts", size: [34, 28], download: "lesson3d:town-house-tri-wing", note: "His three-part house, finished: a tall middle with the door and a low part on each side. Door 8 wide and 9 tall; glass windows on every side; a table, lamp and chairs inside." },

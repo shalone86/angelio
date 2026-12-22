@@ -135,6 +135,16 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - A lake is one smooth surface with waves, ripples and foam, never loose blocks; its far shore is green hills with trees and houses, never a row of gray boxes (`lake`, `farShore` in kits/life-of-jesus.js) (Dec 21).
 - The computer voice sometimes stops inside a sentence's last word ("told"): qwen_say.py now tries again; listen to sentence ends (Dec 21).
 - An old man's white or gray beard turns and bobs with his face, also when it isn't his hair color (Peter's stayed on his shirt): the engine finds it (`oldBeard` in core.js) (Dec 21).
+- A thing for the hand is measured voxel by voxel (`heldThing` in kits/risen.js): `Box3.setFromObject` sees only one voxel of an instanced model, so the fish sat beside its dish (Dec 21).
+- An empty tomb is a room you can see into, with the folded cloths on the bench, not a white panel in the doorway (`easter-garden`) (Dec 21).
+- Lit windows at night: `lit: true, warm: true` on a house or church; without `warm` they burn out to white beside candles (Dec 21).
+- Nothing goes through anything: run `node tools/lesson-clip-check.cjs <lesson id>` (a Studio open) before showing him a draft. It looks voxel by voxel at every cue for a staff, candle or other held thing in a face or body, and for arms and feet in a tomb, table or flower (his notes on the Resurrection, Dec 21).
+- A staff, reed or harp stands one voxel of AIR away from the head, the hand reaching out to it (`staff_for(…, clear=1)`): right beside the head it cuts into the face as soon as the head turns (Dec 21).
+- A thing held beside a face gets a `grip` [out, up, forward] and a thing passed along gets an `arc` [up, forward] (kits/risen.js), so a turning head or an arm doesn't meet it (Dec 21).
+- Someone in an open tomb stands on a floor high enough that their arms reach over its edge (Dec 21).
+- Every candle glows: a soft light round the flame (`candleGlow` in kits/risen.js), also on a candle that is part of a figure (Dec 21).
+- Respell Pascha as `Paska` for the computer voice: "Pah-skuh" comes out as "Pasku" (Dec 21).
+- Every What We Believe thumbnail has the same sky, `bg: ["#1b3a80", "#3f7fcb", "#ffe2a0"]` (blue to gold), so the course looks like one set, and none of them says "What We Believe": the small `lead` line is only for part of the title ("Why Did God" / "Become Man?") or left out (his choice, Dec 21).
 - A lesson is 5 minutes or less by the player's clock, review questions and all; aim for about 4:30. Lessons 3 to 8 of What We Believe had crept to 5 and 6 1/2 minutes: four points, short explanations, five review questions at most (Dec 21).
 - A turned beard let the shirt show through its far corner: the head comes forward just enough (`beardRoom` in core.js) (Dec 21).
 - Bearded men can stand with hands joined too (`pray-standing`). When something holy happens, everyone watching prays; in heaven everyone has a halo (`halo: add` when his file has none) and hands joined (Dec 21).

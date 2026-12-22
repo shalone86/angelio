@@ -19,7 +19,7 @@ music:
   song: veni-emmanuel
   volume: 0.08
 thumb:
-  bg: ["#1c5fae", "#4aa3dc", "#ffe2a0"]
+  bg: ["#1b3a80", "#3f7fcb", "#ffe2a0"]
   lead: "Why Did God"
   title: "Become Man?"
   cam: [0.0, 0.2, 1.0]

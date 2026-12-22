@@ -20,7 +20,7 @@ music:
   song: holy-god
   volume: 0.08
 thumb:
-  bg: ["#16306a", "#3a62b8", "#8fb8ee"]
+  bg: ["#1b3a80", "#3f7fcb", "#ffe2a0"]
   title: "Michael, Gabriel & Raphael"
   lead: "The Archangels"
   cam: [0.0, 0.2, 1.0]

@@ -19,7 +19,7 @@ music:
   song: amazing-grace-lofi
   volume: 0.08
 thumb:
-  bg: ["#3a2a5a", "#8a5a9a", "#ffd9a0"]
+  bg: ["#1b3a80", "#3f7fcb", "#ffe2a0"]
   lead: "Why Did Jesus"
   title: "Die on the Cross?"
   cam: [0.0, 0.16, 1.0]

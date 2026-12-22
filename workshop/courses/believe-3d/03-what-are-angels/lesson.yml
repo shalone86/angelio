@@ -19,7 +19,7 @@ music:
   song: holy-god
   volume: 0.08
 thumb:
-  bg: ["#16306a", "#3a62b8", "#8fb8ee"]
+  bg: ["#1b3a80", "#3f7fcb", "#ffe2a0"]
   cam: [0.3, 0.26, 1.0]
   hero:
     - { figure: angel-halo-pray, size: 1.0, pos: [-0.85, 0, 0], face: 0.3, look: { hair: "#e8c060", eyes: "#2a1a10", skin: "#f0c69a" } }
