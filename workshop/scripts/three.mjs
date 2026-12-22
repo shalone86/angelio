@@ -202,6 +202,19 @@ export function playerLesson(lesson, tts, deps, {preview = true, checked = {}} =
       poseCells.sheet = sc;
     }
     if (Object.keys(poseCells).length) c.poseCells = poseCells;
+    // `halo: add`: a saint whose file has no halo gets his own halo, block for block from his risen Jesus, behind the head
+    // on every frame (his note on heaven, Dec 21)
+    if (c.halo === 'add') {
+      const HALO = '#ffd75e', EYE = '#2a1a10', from = (deps.figure ?? figureCells)('jesus-risen-idle', {eyes: EYE})?.[0] ?? [];
+      const at = (f, e) => { const x = f.filter((v) => String(v[3]).toLowerCase() === e); return x.length ? [Math.min(...x.map((v) => v[0])), Math.max(...x.map((v) => v[1])), Math.max(...x.map((v) => v[2]))] : null; };
+      const base = at(from, EYE), ring = from.filter((v) => String(v[3]).toLowerCase() === HALO);
+      for (const cl of [c.cells, ...Object.values(poseCells)]) for (const f of !cl ? [] : Array.isArray(cl[0]?.[0]) ? cl : [cl]) {
+        const e = base && at(f, String(c.look?.eyes ?? '').toLowerCase());
+        if (!e || f.some((v) => String(v[3]).toLowerCase() === HALO)) continue;
+        const has = new Set(f.map((v) => v.slice(0, 3).join())), add = ring.map((v) => [v[0] + e[0] - base[0], v[1] + e[1] - base[1], v[2] + e[2] - base[2], HALO]);
+        f.push(...add.filter((v) => !has.has(v.slice(0, 3).join())));
+      }
+    }
     // variety in a family (his note, Dec 19), the same in every pose: `streaks: 3` (any number: which voxels) shades some
     // of the hair a little lighter or darker, so it isn't one block of color; `bow: "#e8574a"` puts a bow in a girl's hair
     if (c.streaks || c.bow) for (const cl of [c.cells, ...Object.values(poseCells)]) for (const f of !cl ? [] : Array.isArray(cl[0]?.[0]) ? cl : [cl]) {

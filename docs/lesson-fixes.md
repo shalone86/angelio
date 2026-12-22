@@ -145,3 +145,8 @@ him any lesson**, and add a line whenever he gives a new note. "(test)" means `n
 - Every candle glows: a soft light round the flame (`candleGlow` in kits/risen.js), also on a candle that is part of a figure (Dec 21).
 - Respell Pascha as `Paska` for the computer voice: "Pah-skuh" comes out as "Pasku" (Dec 21).
 - Every What We Believe thumbnail has the same sky, `bg: ["#1b3a80", "#3f7fcb", "#ffe2a0"]` (blue to gold), so the course looks like one set, and none of them says "What We Believe": the small `lead` line is only for part of the title ("Why Did God" / "Become Man?") or left out (his choice, Dec 21).
+- A lesson is 5 minutes or less by the player's clock, review questions and all; aim for about 4:30. Lessons 3 to 8 of What We Believe had crept to 5 and 6 1/2 minutes: four points, short explanations, five review questions at most (Dec 21).
+- A turned beard let the shirt show through its far corner: the head comes forward just enough (`beardRoom` in core.js) (Dec 21).
+- Bearded men can stand with hands joined too (`pray-standing`). When something holy happens, everyone watching prays; in heaven everyone has a halo (`halo: add` when his file has none) and hands joined (Dec 21).
+- An angel's or person's hair is never exactly the eye color: the eye sparkles go missing (Dec 21).
+- Seated people sunk behind cushions read as "inside the floor": let them stand unless the scene is the meal itself (Dec 21).

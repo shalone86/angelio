@@ -30,6 +30,7 @@ export const LESSON3D_PROPS = {
   "hand-candle": { slug: "lesson-hand-candle", file: "risen.js", needs: ["places-bible.js", "places-world.js", "town.js"] },
   "hand-cross": { slug: "lesson-hand-cross", file: "risen.js", needs: ["places-bible.js", "places-world.js", "town.js"] },
   "broken-doors": { slug: "lesson-broken-doors", file: "risen.js", needs: ["places-bible.js", "places-world.js", "town.js"] },
+  "ascension-cloud": { slug: "lesson-ascension-cloud", file: "ascension.js" },
 };
 
 const ctx = { console };

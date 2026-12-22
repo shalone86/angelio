@@ -801,6 +801,7 @@ export const CHECKLISTS = [
       { slug: "lesson-hand-candle", label: "Easter candle for the hand", size: [8, 23], download: "lesson3d:lesson-hand-candle", note: "Jesus Is Risen!: a thin lit candle with a red paper cup for the wax; the people hold them outside the church on Easter night." },
       { slug: "lesson-hand-cross", label: "Priest's hand cross", size: [15, 25], download: "lesson3d:lesson-hand-cross", note: "Jesus Is Risen!: the gold three-bar cross an Eastern priest holds; he knocks on the church doors with it on Easter night." },
       { slug: "lesson-broken-doors", label: "Broken doors of death", size: [61, 63], download: "lesson3d:lesson-broken-doors", note: "Jesus Is Risen!: the two bronze doors lying crosswise under Jesus' feet in the Eastern icon of the Resurrection, with the key, padlock, chain and nails (seen from above)." },
+      { slug: "lesson-ascension-cloud", label: "Bright cloud", size: [30, 14], download: "lesson3d:lesson-ascension-cloud", note: "What Is the Ascension?: the round white cloud that hides Jesus as he goes up into heaven. Several of them gather in the lesson; one is in its picture." },
       { slug: "lesson-kings-sweets", label: "Sweets from the kings' parade", size: [21, 8], download: "lesson3d:lesson-kings-sweets", note: "How We Celebrate Three Kings Day: six wrapped sweets; the kings throw them to the children in the parade." },
     ],
   },

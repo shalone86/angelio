@@ -71,7 +71,7 @@ videos:
         - {slug: fish, label: Fish, note: "Sign of Saint Raphael and Tobias's journey and healing"}
   - {id: the-story-of-salvation, title: "The Story of Salvation, from Adam to Jesus", course: believe, status: done,
      note: "goes with the salvation history timeline"}
-  - {id: why-did-god-become-man, title: "Why Did God Become Man?", course: believe, status: script, note: "the Incarnation"}
+  - {id: why-did-god-become-man, title: "Why Did God Become Man?", course: believe, status: done, lesson: believe-3d/06-why-did-god-become-man, note: "the Incarnation"}
   - {id: the-life-of-jesus, title: "Jesus' Life and Miracles", course: believe, status: done, lesson: believe-3d/07-the-life-of-jesus, note: "approved and sent to Watch & Sing Dec 21, 2026"}
   - {id: why-did-jesus-die-on-the-cross, title: "Why Did Jesus Die on the Cross?", course: believe, status: done, lesson: believe-3d/08-why-did-jesus-die-on-the-cross, note: "approved and sent to Watch & Sing Dec 21, 2026"}
   - id: what-is-the-resurrection-of-christ
@@ -90,7 +90,7 @@ videos:
       props:
         - {slug: empty-tomb, label: Empty stone tomb, note: "Rock tomb with the round stone rolled aside (shared with Easter/Pascha)"}
         - {slug: gospel-book, label: Four Gospels, note: "Golden Gospel book for Matthew, Mark, Luke, and John (shared across lessons)"}
-  - {id: what-is-the-ascension, title: "What Is the Ascension?", course: believe, status: todo}
+  - {id: what-is-the-ascension, title: "What Is the Ascension?", course: believe, status: done, lesson: believe-3d/10-what-is-the-ascension, note: "approved Dec 21, 2026"}
   - {id: who-is-the-holy-spirit, title: "Who Is the Holy Spirit?", course: believe, status: todo, note: "and Pentecost"}
   - id: what-is-the-church
     title: "What Is the Church?"
