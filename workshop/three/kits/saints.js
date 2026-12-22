@@ -1,16 +1,16 @@
 // The Saints lessons (saints-3d, Dec 2026): life stories in the saint's own world. Loaded after places-bible, christmas,
 // life-of-jesus, risen, believe and how-we-live, whose places it wraps.
-//   SETS["john-ephesus"]   a stone house in Ephesus by the sea, where old Saint John writes his Gospel. Marks: writer (on the
+//   SETS["john-ephesus"]   a stone house in Ephesus by the sea, where old Saint John writes his Gospel. Marks: scroll (PROPS john-scroll), writer (on the
 //                          stool: a `…-writing` figure), speaker, l1…l5 (friends listening). Shots: wide, desk, friends, ask.
 //   SETS["john-race"]      the garden tomb (easter-garden) with marks for the run: far-1, far-2, john-tomb, peter-behind,
 //                          peter-tomb. Shots: race, tomb, ask.
 //   SETS["andrew-jordan"]  the bank of the Jordan. Marks: baptist, andrew, friend, pass-1, pass-2 (Jesus walking by), meet-1…3.
 //                          Shots: bank, meet, ask.
-//   SETS["patras"]         the shore at Patras in Greece: a white temple, Andrew's X-shaped cross. Marks: preach, cross-side,
+//   SETS["patras"]         the shore at Patras in Greece: a white temple, Andrew's X-shaped cross. Marks: cross, preach, cross-side,
 //                          g1…g6. Shots: wide, cross, ask.
 //   SETS["thomas-road"]    the road to Judea (jericho-road). Marks: r1…r6. Shots: wide, ask.
 //   SETS["thomas-room"]    the locked room (apostles-room) with marks thomas, thomas-near, thomas-kneel. Shots: wide, meet, ask.
-//   SETS["india-shore"]    the coast of India: coconut palms, a boat, a little church. Marks: thomas, i1…i6, king, poor-1, poor-2.
+//   SETS["india-shore"]    the coast of India: coconut palms, a boat, a little church. Marks: church, thomas, i1…i6, king, poor-1, poor-2.
 //                          Shots: wide, story, church, ask.
 //   PROPS["andrew-cross"], ["greek-temple"], ["coconut-palm"], ["thomas-church"], ["john-scroll"]: as .vox on his checklist.
 (function (root) {
@@ -26,7 +26,18 @@
   };
   /** Only the blocks with a side showing, so a big model stays light on a phone. */
   const shell = (v) => { const out = new Vox(), has = (x, y, z) => v.m.has(`${x},${y},${z}`); for (const [x, y, z, c] of v.m.values()) if (!(has(x + 1, y, z) && has(x - 1, y, z) && has(x, y + 1, z) && has(x, y - 1, z) && has(x, y, z + 1) && has(x, y, z - 1))) out.set(x, y, z, c); return out; };
-  const prop = (vox, size) => { const P = (THREE, { spec } = {}) => { const group = new THREE.Group(); group.add(shell(vox()).mesh(THREE, spec?.size ?? size)); return { group }; }; P.vox = vox; return P; };
+  /** A prop from its blocks. tap: { name, box: [w, h, d], at: [x, y, z] } is the part a child can tap. */
+  const prop = (vox, size, tap) => {
+    const P = (THREE, { spec } = {}) => {
+      const group = new THREE.Group(), out = { group }; group.add(shell(vox()).mesh(THREE, spec?.size ?? size));
+      if (tap) {
+        const hit = new THREE.Mesh(new THREE.BoxGeometry(...tap.box), new THREE.MeshBasicMaterial({ visible: false })), spot = new THREE.Group();
+        hit.position.set(...tap.at); spot.position.set(...tap.at); group.add(hit, spot); out.hits = { [tap.name]: hit }; out.spots = { [tap.name]: spot };
+      }
+      return out;
+    };
+    P.vox = vox; return P;
+  };
   const put = (THREE, scene, vox, size, x, y, z, ry = 0) => { const m = shell(vox).mesh(THREE, size); m.position.set(x, y, z); m.rotation.y = ry; scene.add(m); return m; };
   const near = (scene, x, z, r, keep = () => false) => { for (const o of scene.children) if ((o.isMesh || o.type === "Group") && Math.hypot(o.position.x - x, o.position.z - z) < r && !keep(o)) o.visible = false; };
 
@@ -95,8 +106,8 @@
     for (let k = 0; k <= 16; k++) v.set(31 + (k >> 2), 6 + k, -6 - (k >> 3), k > 11 ? "#e8dcc0" : "#b89a5a");
     return v;
   };
-  PROPS["andrew-cross"] = prop(crossVox, 0.026); PROPS["greek-temple"] = prop(templeVox, 0.042); PROPS["coconut-palm"] = prop(() => palmVox(1), 0.055);
-  PROPS["thomas-church"] = prop(churchVox, 0.056); PROPS["john-scroll"] = prop(scrollVox, 0.0135);
+  PROPS["andrew-cross"] = prop(crossVox, 0.026, { name: "cross", box: [1.5, 2.0, 0.4], at: [0, 1.0, 0.08] }); PROPS["greek-temple"] = prop(templeVox, 0.042); PROPS["coconut-palm"] = prop(() => palmVox(1), 0.055);
+  PROPS["thomas-church"] = prop(churchVox, 0.056, { name: "church", box: [3.0, 4.6, 4.0], at: [0, 2.3, 0] }); PROPS["john-scroll"] = prop(scrollVox, 0.0135, { name: "scroll", box: [0.8, 0.3, 0.5], at: [0, 0.1, 0] });
 
   // ───────── old Saint John's house in Ephesus ─────────
   SETS["john-ephesus"] = function (THREE, scene, opts) {
@@ -107,7 +118,6 @@
     const X = 0.25, Z = -0.35, DT = 0.66, SZ = -1.02;
     box(1.5, 0.06, 0.62, "#7a4e2c", X, DT - 0.03, Z); box(1.42, 0.09, 0.03, "#6a4022", X, DT - 0.105, Z + 0.26); for (const a of [-1, 1]) for (const b of [-1, 1]) box(0.08, DT - 0.06, 0.08, "#5e3a1e", X + a * 0.67, (DT - 0.06) / 2, Z + b * 0.25);
     root.LessonCore.furnish.stool(THREE, scene, X, SZ, { h: 0.5, w: 0.44 });
-    put(THREE, scene, scrollVox(), 0.0135, X - 0.05, DT + 0.004, Z + 0.04);
     // rolled books of Scripture in a chest and on the wall shelf, jars, a rug
     const roll = (x, y, z, i) => box(0.09, 0.09, 0.42, ["#efe2bc", "#e4d4a8", "#f4ead0"][i % 3], x, y, z, { ry: (hash(i, 8) - 0.5) * 0.3 });
     box(1.0, 0.44, 0.5, "#6e4526", -3.9, 0.22, -1.85); box(1.06, 0.05, 0.56, "#8a5a32", -3.9, 0.455, -1.85); for (let i = 0; i < 6; i++) roll(-4.22 + (i % 4) * 0.2, i > 3 ? 0.61 : 0.527, -1.85, i);
@@ -116,7 +126,7 @@
     const face = new THREE.PointLight("#fff0d8", 0.55, 6, 1.2); face.position.set(0.3, 1.7, 2.0); scene.add(face);
     const S = [X, SZ + 0.2];
     return { ...base,
-      marks: { ...base.marks, writer: { pos: [X, 0.5, SZ], face: 0 }, speaker: { pos: [1.75, 0, -0.75], face: -0.35 },
+      marks: { ...base.marks, scroll: { pos: [X - 0.05, DT + 0.004, Z + 0.04], face: 0 }, writer: { pos: [X, 0.5, SZ], face: 0 }, speaker: { pos: [1.75, 0, -0.75], face: -0.35 },
         l1: at(-1.75, -0.1, ...S), l2: at(-2.6, 0.75, ...S), l3: at(-1.45, 1.15, ...S), l4: at(2.95, 0.15, 1.2, -0.7), l5: at(2.35, 1.2, 1.2, -0.7) },
       solids: [[X, Z, 1.5, 0.62, 0.7], [-3.9, -1.85, 1.0, 0.5, 0.5]], solidNames: ["the desk", "the chest of scrolls"],
       shots: { ...base.shots, wide: { pos: [0.2, 2.2, 5.6], look: [0.15, 0.85, -0.7] }, desk: { pos: [0.85, 1.75, 1.75], look: [0.25, 0.92, -0.75] }, friends: { pos: [0.5, 1.9, 4.6], look: [0.45, 0.7, -0.3] }, ask: { pos: [0.2, 2.3, 6.2], look: [0.15, 0.0, -0.7] } },
@@ -145,10 +155,9 @@
     const base = SETS["galilee-day"](THREE, scene, opts);
     near(scene, -6.4, -3.2, 1.3, (o) => o.position.y < 0.9 && o.geometry?.parameters?.width > 2); near(scene, -3.6, -2.95, 0.5);   // the olive tree and rocks, where the temple and the cross stand
     put(THREE, scene, templeVox(), 0.042, -6.3, 0.88, -3.2, 0.32);
-    put(THREE, scene, crossVox(), 0.026, -3.55, 0.66, -3.05, 0.3);
     const P = [-3.2, -1.5];
     return { ...base,
-      marks: { ...base.marks, preach: { pos: [P[0], 0.44, P[1]], face: 1.0 }, "cross-side": { pos: [-2.45, 0.44, -2.45], face: 0.35 },
+      marks: { ...base.marks, cross: { pos: [-3.55, 0.66, -3.05], face: 0.3 }, preach: { pos: [P[0], 0.44, P[1]], face: 1.0 }, "cross-side": { pos: [-2.45, 0.44, -2.45], face: 0.35 },
         g1: at(-0.1, -2.2, ...P), g2: at(0.15, -1.1, ...P), g3: at(-0.05, 0.05, ...P), g4: at(1.2, -1.75, ...P), g5: at(1.3, -0.55, ...P), g6: at(1.05, 0.65, ...P) },
       shots: { ...base.shots, wide: { pos: [-1.0, 2.5, 5.2], look: [-1.9, 1.35, -2.6] }, cross: { pos: [-1.6, 1.9, 1.7], look: [-3.0, 1.35, -2.8] }, ask: { pos: [-1.0, 2.7, 5.9], look: [-1.9, 0.55, -2.6] } } };
   };
@@ -176,11 +185,10 @@
     const base = SETS["galilee-day"](THREE, scene, opts), box = boxer(THREE, scene);
     near(scene, -6.4, -3.2, 1.3, (o) => o.position.y < 0.9 && o.geometry?.parameters?.width > 2); near(scene, 5.6, -2.6, 1.3); near(scene, 7.2, 1.2, 1.3); near(scene, -3.6, -2.95, 0.5);
     box(40, 0.02, 2.2, "#ecd9a8", 0, 0.008, -4.6, { cast: false });
-    put(THREE, scene, churchVox(), 0.056, -5.2, 0.86, -3.1, 0.42);
     [[-1.75, -4.4, 1, 0.06, 0.4], [6.2, -3.4, 2, 0.06, 2.7], [7.6, -0.6, 3, 0.064, 2.2], [-8.4, 0.4, 4, 0.06, 0.3], [5.0, -5.0, 5, 0.052, 3.4]].forEach(([x, z, s, k, r]) => put(THREE, scene, palmVox(s), k, x, x < -5 ? 0.2 : 0, z, r));
     const T = [0.35, -1.7];
     return { ...base,
-      marks: { ...base.marks, land: { pos: [1.7, 0, -3.9], face: 0.1 }, thomas: { pos: [T[0], 0, T[1]], face: 0.55 }, king: at(1.75, -2.35, ...T), "poor-1": at(1.75, -1.0, ...T), "poor-2": at(1.0, -0.35, ...T), "poor-3": at(-0.45, -0.15, ...T), i1: at(2.75, -1.75, ...T), i2: at(2.6, -0.4, ...T), i3: at(-0.35, -2.75, ...T) },
+      marks: { ...base.marks, church: { pos: [-5.2, 0.86, -3.1], face: 0.42 }, land: { pos: [1.7, 0, -3.9], face: 0.1 }, thomas: { pos: [T[0], 0, T[1]], face: 0.55 }, king: at(1.75, -2.35, ...T), "poor-1": at(1.75, -1.0, ...T), "poor-2": at(1.0, -0.35, ...T), "poor-3": at(-0.45, -0.15, ...T), i1: at(2.75, -1.75, ...T), i2: at(2.6, -0.4, ...T), i3: at(-0.35, -2.75, ...T) },
       shots: { ...base.shots, wide: { pos: [0.4, 2.5, 6.6], look: [-0.5, 1.75, -2.8] }, story: { pos: [0.9, 1.7, 3.0], look: [0.85, 0.75, -1.5] }, church: { pos: [-1.2, 2.2, 4.6], look: [-3.5, 2.1, -2.9] }, ask: { pos: [0.7, 2.1, 4.8], look: [0.7, 0.15, -1.7] } } };
   };
 })(typeof window !== "undefined" ? window : globalThis);

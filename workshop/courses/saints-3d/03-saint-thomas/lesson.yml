@@ -1,0 +1,287 @@
+# The third saint: Thomas the Apostle. The road to Judea, the locked room (twice), and the coast of India.
+# An animated life story (his pick, Dec 22, 2026): a narrator tells it and the people speak their own lines; no teacher, no classroom.
+title: Saint Thomas, Who Believed
+slug: saint-thomas-the-apostle
+status: draft
+course: saints-3d
+number: 3
+excerpt: >-
+  Thomas found it hard to believe, until Jesus came to him. Then he carried the good news all the way to India. For kids.
+watch_id: saint-thomas-the-apostle
+kits: [believe, christmas, after-christmas, jesse-tree, places-bible, places-world, east, latin, places, the-cross, risen, ascension, pentecost, life-of-jesus, how-we-live, mary, saints]
+kicker: Friends of Jesus · Saint 3
+voice:
+  speaker: "qwen:men-saints"
+  speed: 0.95
+  cast:                       # who speaks: a section's `voices:` gives a sentence to one of them
+    jesus: { speaker: "qwen:jesus", speed: 0.95 }
+    thomas: { speaker: "qwen:saint-thomas", speed: 0.95 }
+    peter: { speaker: "qwen:saint-andrew", speed: 0.95 }
+music:
+  song: holy-god
+  volume: 0.08
+thumb:
+  bg: ["#2a2468", "#7a5ac0", "#ffd9a0"]
+  lead: "Saint"
+  title: "Thomas"
+  cam: [0.0, 0.14, 1.0]
+  zoom: 1.3
+  hero:
+    - { figure: saint-thomas-idle, size: 1.5, pos: [0, 0, 0.1], look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e" } }
+    - { figure: jesus-risen-idle, size: 1.1, pos: [-1.35, 0, -0.1], face: 0.35, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+stage:
+  set: thomas-road
+  cast:
+    jesus: { body: man-beard, figure: jesus-idle, mark: r1, halo: true, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    thomas: { body: man, figure: man-idle, mark: r2, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }
+    peter: { body: man, figure: peter-fisherman-idle, mark: r3, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+    john: { body: man, figure: john-fisherman-idle, mark: r4, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+    andrew: { body: man, figure: andrew-fisherman-idle, mark: r5, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+    james: { body: man-beard, figure: james-fisherman-idle, mark: r6, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+  away:
+    first:
+      set: thomas-room
+      cast:
+        peter-a: { body: man, figure: peter-fisherman-idle, mark: p3, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        john-a: { body: man, figure: john-fisherman-idle, mark: p4, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        andrew-a: { body: man, figure: andrew-fisherman-idle, mark: p10, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        james-a: { body: man-beard, figure: james-fisherman-idle, mark: p5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        philip-a: { body: man-beard, figure: joseph-idle, mark: p1, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        bart-a: { body: man-beard, figure: joseph-idle, mark: p6, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        matthew-a: { body: man-beard, figure: joseph-idle, mark: p2, recolor: { "#b8863b": "#8a6a2a", "#3f6b4a": "#6a3a2a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        jude-a: { body: man-beard, figure: joseph-idle, mark: p7, recolor: { "#b8863b": "#4a6a3a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060" } }
+        james2-a: { body: man-beard, figure: joseph-idle, mark: p8, recolor: { "#b8863b": "#a85a3a", "#3f6b4a": "#e0d0b0" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c68c5a" } }
+        simon-a: { body: man-beard, figure: joseph-idle, mark: p9, recolor: { "#b8863b": "#3f5a8a", "#3f6b4a": "#c8b48a" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#a8703e" } }
+        thomas-a: { body: man, figure: man-idle, mark: door, hidden: true, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }
+        jesus-a: { body: man-beard, figure: jesus-risen-idle, mark: risen, hidden: true, pose: pray, poses: { kneel: jesus-risen-orans }, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    again:
+      set: thomas-room
+      cast:
+        peter-b: { body: man, figure: peter-fisherman-idle, mark: p3, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c89060" } }
+        john-b: { body: man, figure: john-fisherman-idle, mark: p4, look: { hair: "#5a3018", eyes: "#2a1a10", skin: "#d8a878" } }
+        andrew-b: { body: man, figure: andrew-fisherman-idle, mark: p10, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#c68c5a" } }
+        james-b: { body: man-beard, figure: james-fisherman-idle, mark: p5, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b07a4a" } }
+        philip-b: { body: man-beard, figure: joseph-idle, mark: p1, recolor: { "#b8863b": "#7a4a6a", "#3f6b4a": "#c8a878" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#b08a5a" } }
+        bart-b: { body: man-beard, figure: joseph-idle, mark: p6, recolor: { "#b8863b": "#4a7a7a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#6a3a1e", eyes: "#2a1a10", skin: "#d8b080" } }
+        matthew-b: { body: man-beard, figure: joseph-idle, mark: p2, recolor: { "#b8863b": "#8a6a2a", "#3f6b4a": "#6a3a2a" }, look: { hair: "#33200f", eyes: "#2a1a10", skin: "#c89060" } }
+        jude-b: { body: man-beard, figure: joseph-idle, mark: p7, recolor: { "#b8863b": "#4a6a3a", "#3f6b4a": "#d8c8a0" }, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#c89060" } }
+        james2-b: { body: man-beard, figure: joseph-idle, mark: p8, recolor: { "#b8863b": "#a85a3a", "#3f6b4a": "#e0d0b0" }, look: { hair: "#4a3020", eyes: "#2a1a10", skin: "#c68c5a" } }
+        simon-b: { body: man-beard, figure: joseph-idle, mark: p9, recolor: { "#b8863b": "#3f5a8a", "#3f6b4a": "#c8b48a" }, look: { hair: "#5a3a1e", eyes: "#2a1a10", skin: "#a8703e" } }
+        thomas-b: { body: man, figure: man-idle, mark: thomas, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }
+        jesus-b: { body: man-beard, figure: jesus-risen-idle, mark: risen, hidden: true, pose: pray, poses: { kneel: jesus-risen-orans }, glow: "#fff2c0", glowAmount: 0.12, look: { hair: "#3a2414", eyes: "#2a1a10", skin: "#c89060" } }
+    india:
+      set: india-shore
+      cast:
+        thomas-i: { body: man, figure: man-idle, mark: thomas, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", shirt: "#6b3fa0", belt: "#4a3020", shoes: "#5a4030" } }
+        king: { body: man-beard, figure: persian-king-idle, mark: king, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#a8703e" } }
+        poor-a: { body: woman, figure: woman-veil-idle, mark: poor-1, recolor: { "#f4efe6": "#c8843a" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#8a5a3a", dress: "#8a4a6a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        poor-b: { body: child, figure: child-idle, mark: poor-2, look: { hair: "#141014", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#4a8a8a", shoes: "#5a3b26" } }
+        poor-c: { body: child-girl, figure: child-girl-idle, mark: poor-3, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", dress: "#d8a03a", shoes: "#5a3b26" } }
+        i1: { body: man-beard, figure: man-beard-idle, mark: i1, look: { hair: "#141014", eyes: "#2a1a10", skin: "#8a5a3a", shirt: "#a85a3a", belt: "#4a3020", shoes: "#5a4030" } }
+        i2: { body: woman, figure: woman-veil-idle, mark: i2, recolor: { "#f4efe6": "#4a7a5a" }, look: { hair: "#141014", eyes: "#2a1a10", skin: "#a8703e", dress: "#b8603a", belt: "#3a2a20", shoes: "#3a2a20" } }
+        i3: { body: man-beard, figure: man-beard-idle, mark: i3, look: { hair: "#1a1210", eyes: "#2a1a10", skin: "#7a4a2a", shirt: "#d8c8a0", belt: "#4a3020", shoes: "#5a4030" } }
+      props:
+        church: { kit: thomas-church, mark: church }
+
+sections:
+  - id: title
+    hold: 3
+    cues:
+      - { at: 0, camera: wide, card: title }
+
+  # 1. Brave Thomas
+  - id: lead-1
+    say: >-
+      This is Thomas, one of Jesus' twelve apostles. One day, Jesus wanted to go back to a place where people had tried to hurt him. His friends were worried. But Thomas said,
+    cues:
+      - { at: 0, camera: wide, card: none, peter: arms-crossed, john: hands-back, james: pockets }
+      - { at: His friends, peter: { pose: think, eyes: sad }, john: { eyes: sad }, andrew: { eyes: sad, head: down }, james: { eyes: sad } }
+      - { at: But Thomas, camera: brave }
+
+  - id: quote-1
+    say: >-
+      Let us also go to die with him.
+    voices: { "Let us also": thomas }
+    quote: { cite: "John 11:16", highlight: "with him" }
+    cues:
+      - { at: 0, card: quote, thomas: point }
+      - { at: end, card: none }
+
+  - id: explain-1
+    say: >-
+      Thomas was brave! He loved Jesus so much that he wanted to stay with him, even when it was scary.
+    cues:
+      - { at: 0, camera: wide, thomas: hands-back, peter: { eyes: normal, pose: stand }, john: { eyes: normal }, andrew: { eyes: normal, head: ahead }, james: { eyes: normal } }
+
+  - id: brave-q
+    say: "How was Thomas brave? He wanted to go with Jesus, he fought a lion, or he climbed a tower?"
+    ask:
+      choose:
+        - { text: "He wanted to go with Jesus", say: "He wanted to go with Jesus" }
+        - { text: "He fought a lion", say: "he fought a lion" }
+        - { text: "He climbed a tower", say: "he climbed a tower" }
+      answer: 1
+      recap: { say: "How was Thomas brave? He wanted to go with Jesus, he fought a lion, or he climbed a tower?", q: "How was Thomas brave?" }
+    cues: []
+
+  # 2. He was not there
+  - id: lead-2
+    say: >-
+      He wanted to go with Jesus! Then Jesus died, and on the third day, he rose! That night, he came to his friends in a locked room. But Thomas wasn't there. Later, they told him, We have seen the Lord! But Thomas said, I won't believe it until I see him and touch him!
+    voices: { "We have seen": peter, "I won't believe": thomas }
+    cues:
+      - { at: 0, go: first, camera: wide, peter-a: think, john-a: { pose: arms-crossed, head: right }, andrew-a: hands-back, philip-a: hands-back, matthew-a: arms-crossed }
+      - { at: That night, show: jesus-a, peter-a: stand, john-a: { pose: stand, head: right } }
+      - { at: But Thomas wasn't, hide: [jesus-a] }
+      - { at: Later, show: thomas-a, thomas-a: { walk: thomas } }
+      - { at: We have, peter-a: hold-wide, john-a: { head: ahead } }
+      - { at: But Thomas said, thomas-a: arms-crossed }
+
+  - id: absent-q
+    say: "Why didn't Thomas see Jesus that night? He was asleep, he was not there, or he closed his eyes?"
+    ask:
+      choose:
+        - { text: "He was asleep", say: "He was asleep" }
+        - { text: "He was not there", say: "he was not there" }
+        - { text: "He closed his eyes", say: "he closed his eyes" }
+      answer: 2
+      recap: { say: "Why didn't Thomas see Jesus that night? He was asleep, he was not there, or he closed his eyes?", q: "Why didn't Thomas see Jesus that night?" }
+    cues: []
+
+  # 3. My Lord and my God
+  - id: lead-3
+    say: >-
+      He was not there! One week later, the doors were locked again. This time, Thomas was with them. And Jesus came! Peace be with you! He showed Thomas the marks in his hands. Do not be unbelieving, but believe. And Thomas said,
+    voices: { "Peace be": jesus, "Do not be": jesus }
+    cues:
+      - { at: 0, go: again, camera: wide, john-b: hands-back, peter-b: arms-crossed, matthew-b: think }
+      - { at: And Jesus came, show: jesus-b, thomas-b: { head: right } }
+      - { at: He showed, camera: meet, thomas-b: { walk: thomas-near, head: ahead }, jesus-b: hold-out, john-b: stand, peter-b: stand }
+      - { at: And Thomas said, thomas-b: { walk: thomas-kneel, pose: kneel } }
+
+  - id: quote-2
+    say: >-
+      My Lord and my God!
+    voices: { "My Lord": thomas }
+    quote: { cite: "John 20:28", highlight: "my God" }
+    cues:
+      - { at: 0, card: quote, thomas-b: pray }
+      - { at: end, card: none }
+
+  - id: explain-3
+    say: >-
+      Thomas believed! Then Jesus said something about you and me. Blessed are those who have not seen and have believed. We can't see Jesus with our eyes, but we believe in him. And he calls us blessed!
+    voices: { "Blessed are": jesus }
+    cues:
+      - { at: 0, thomas-b: pray }
+      - { at: Blessed are, jesus-b: pray }
+      - { at: We can't, camera: wide }
+
+  - id: lord-q
+    say: "What did Thomas say to Jesus? Who are you, please go home, or My Lord and my God?"
+    ask:
+      choose:
+        - { text: "Who are you", say: "Who are you" }
+        - { text: "Please go home", say: "please go home" }
+        - { text: "My Lord and my God", say: "My Lord and my God" }
+      answer: 3
+      recap: { say: "What did Thomas say to Jesus? Who are you, please go home, or My Lord and my God?", q: "What did Thomas say to Jesus?" }
+    cues: []
+
+  # 4. India
+  - id: lead-4
+    say: >-
+      My Lord and my God! After that, Thomas traveled very far to tell people about Jesus. An old tradition says he went all the way to India! There is even a story about a king who gave him gold to build a palace. But Thomas gave the money to the poor! He said, I am building you a palace in heaven!
+    voices: { "I am building": thomas }
+    cues:
+      - { at: 0, go: india, camera: wide, hide: [church], i1: hands-back, i3: arms-crossed }
+      - { at: There is even, camera: story, king: hold-out, thomas-i: hands-back }
+      - { at: But Thomas, king: arms-crossed, thomas-i: hold-out, poor-b: hold-out }
+      - { at: He said, thomas-i: { pose: point }, king: think }
+
+  - id: india-q
+    say: "Where does the old tradition say Thomas went? The North Pole, India, or the moon?"
+    ask:
+      choose:
+        - { text: "The North Pole", say: "The North Pole" }
+        - { text: "India", say: "India" }
+        - { text: "The moon", say: "the moon" }
+      answer: 2
+      recap: { say: "Where does the old tradition say Thomas went? The North Pole, India, or the moon?", q: "Where does the old tradition say Thomas went?" }
+    cues: []
+
+  - id: explain-4
+    say: >-
+      India! Thomas gave his life for Jesus there. But the faith he brought is still alive! Today in India, there are many Christians who call themselves Saint Thomas Christians.
+    cues:
+      - { at: 0, camera: story, king: stand, thomas-i: hands-back, poor-b: stand }
+      - { at: But the faith, show: church, camera: church }
+
+  - id: church-q
+    say: >-
+      Tap the church in India!
+    ask:
+      tap: church.church
+      q: Tap the church in India!
+      hint: 4
+      auto: 1.6
+      hold: 2.4
+      recap:
+        say: "True or false? We can believe in Jesus, even though we can't see him."
+        choose: ["True", "False"]
+        answer: 1
+    cues:
+      - { at: 0, camera: church }
+
+  - id: remember
+    say: Let's remember! Five quick questions.
+    recap: all
+    cues:
+      - { at: 0, camera: ask }
+
+  - id: goodbye
+    say: >-
+      Great remembering! In Byzantine churches, Saint Thomas's feast is October 6, and in the Latin Church, July 3. When it's hard to believe, you can pray like Thomas. My Lord and my God! Saint Thomas, pray for us!
+    voices: { "My Lord": thomas }
+    cues:
+      - { at: 0, camera: story, thomas-i: stand }
+      - { at: When it's, thomas-i: { pose: hands-back } }
+      - { at: My Lord, thomas-i: pray-standing }
+      - { at: Saint Thomas pray, thomas-i: wave }
+
+sources:
+  - { id: jn11, label: "The Bible (NABRE): John 11", url: "https://bible.usccb.org/bible/john/11" }
+  - { id: jn20, label: "The Bible (NABRE): John 20", url: "https://bible.usccb.org/bible/john/20" }
+  - { id: b16, label: "Pope Benedict XVI, General Audience on Thomas the twin", url: "https://www.vatican.va/content/benedict-xvi/en/audiences/2006/documents/hf_ben-xvi_aud_20060927.html" }
+  - { id: cathen, label: "Catholic Encyclopedia: St. Thomas the Apostle", url: "https://www.newadvent.org/cathen/14658b.htm" }
+  - { id: mci, label: "Metropolitan Cantor Institute: Menaion, October 6", url: "https://mci.archpitt.org/menaion/10-06.html" }
+  - { id: letter, label: "Pope Francis, Letter to the Bishops of India, October 9, 2017", url: "https://www.vatican.va/content/francesco/en/letters/2017/documents/papa-francesco_20171009_vescovi-india.html" }
+
+claims:
+  - says: Thomas was ready to die with Jesus.
+    in: [lead-1, quote-1, explain-1, brave-q]
+    quotes:
+      - { from: jn11, cite: "John 11:16", text: "Let us also go to die with him." }
+    note: "The danger: John 11:7-8."
+  - says: Thomas was not there when the risen Jesus first came, and he did not believe the others.
+    in: [lead-2, absent-q]
+    quotes:
+      - { from: jn20, cite: "John 20:24", text: "was not with them when Jesus came" }
+    note: "Thomas's words are a short version of John 20:25, so they are not on a quote card."
+  - says: A week later Jesus came again, and Thomas believed.
+    in: [lead-3, quote-2, explain-3, lord-q]
+    quotes:
+      - { from: jn20, cite: "John 20:28", text: "My Lord and my God!" }
+      - { from: jn20, cite: "John 20:29", text: "Blessed are those who have not seen and have believed." }
+      - { from: jn20, cite: "John 20:27", text: "do not be unbelieving, but believe." }
+  - says: An ancient tradition says he preached in India.
+    in: [lead-4, india-q, explain-4, church-q]
+    quotes:
+      - { from: letter, cite: "Pope Francis, Letter to the Bishops of India", text: "The Catholic Church in India has its origins in the preaching of the Apostle Thomas." }
+      - { from: cathen, cite: "Catholic Encyclopedia, St. Thomas the Apostle", text: "Thomas undertook to build a palace for Gundafor, but spend the money entrusted to him on the poor." }
+    note: "The palace is from the old Acts of Thomas, a legend, so the lesson says story."
+  - says: His feast is October 6 in Byzantine churches and July 3 in the Latin Church.
+    in: [goodbye]
+    quotes:
+      - { from: mci, cite: "Menaion, October 6", text: "My Lord and my God" }
+    note: "July 3 is from the General Roman Calendar; check it before approval."
